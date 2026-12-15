@@ -39,18 +39,20 @@ affine schemes the fibres are again representable by affine schemes, hence have 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section Generic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hfc : f ⋙ p𝒴 = p𝒳)
+  (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴)) (f : 𝒳 ⥤ 𝒴) (hfc : f ⋙ p𝒴 = p𝒳)
   [HasSheafify (associatedTopology B S hS p𝒳 B.topology) AddCommGrpCat.{u + 1}]
   [(associatedTopology B S hS p𝒳 B.topology).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
   [HasSheafify (associatedTopology B S hS p𝒴 B.topology) AddCommGrpCat.{u + 1}]
@@ -70,12 +72,12 @@ theorem isZero_rightDerived_moduleSheafPushforward_of_isTerminal_fibre
     (hcov : ∀ T : 𝒴, ∃ U ∈ associatedTopology B S hS p𝒴 B.topology T,
       ∀ ⦃V : 𝒴⦄ (a : V ⟶ T), U a → ∃ (W : 𝒴) (b : V ⟶ W) (c : W ⟶ T), b ≫ c = a ∧ P W)
     (hfib : ∀ y : 𝒴, P y →
-      ∃ t : TwoFibreProductOver p𝒳 (Over.forget (p𝒴.obj y)) p𝒴 f
-        (Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj y) (Functor.Fiber.mk (a := y) rfl)),
+      ∃ t : CategoryTheory.TwoFibreProductOver p𝒳 (Over.forget (p𝒴.obj y)) p𝒴 f
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj y) (Functor.Fiber.mk (a := y) rfl)),
         Nonempty (IsTerminal t) ∧ Q t.x)
     (hvan : ∀ x : 𝒳, Q x →
       letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p𝒳 h𝒳 B.topology le_rfl
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         (ringStructureSheafCore B S hS p𝒳 h𝒳 B.topology le_rfl) (op x)).rightDerived n).obj F)) :
     letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS p𝒳 h𝒳 B.topology le_rfl
     IsZero (((moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS p𝒳 p𝒴 h𝒳 h𝒴 f hfc
@@ -102,9 +104,9 @@ theorem isZero_rightDerived_moduleSheafPushforward_of_isTerminal_fibre
   obtain ⟨t, ⟨ht⟩, hQ⟩ := hfib V hV
   let E := fun k : ℕ => moduleSheafPushforwardEvaluationIsoOfTerminal B S hS p𝒳
     (Over.forget (p𝒴.obj V)) p𝒴 f
-    (Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl)) h𝒳
-    (Functor.IsFiberedInGroupoids.over_forget _) h𝒴 hfc
-    (Functor.TwoYoneda.liftFunctor_w p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl))
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl)) h𝒳
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) h𝒴 hfc
+    (CategoryTheory.Functor.TwoYoneda.liftFunctor_w p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl))
     Over.mkIdTerminal ht (liftFunctorTerminalIso B S hS p𝒴 h𝒴 V) (R.cocomplex.X k)
   have nat : ∀ {k l : ℕ} (d : R.cocomplex.X k ⟶ R.cocomplex.X l)
       (z : ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).obj
@@ -116,11 +118,11 @@ theorem isZero_rightDerived_moduleSheafPushforward_of_isTerminal_fibre
     ConcreteCategory.congr_hom
       (moduleSheafPushforwardEvaluationIsoOfTerminal_naturality B S hS p𝒳
         (Over.forget (p𝒴.obj V)) p𝒴 f
-        (Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl)) h𝒳
-        (Functor.IsFiberedInGroupoids.over_forget _) h𝒴 hfc
-        (Functor.TwoYoneda.liftFunctor_w p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl))
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl)) h𝒳
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) h𝒴 hfc
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor_w p𝒴 h𝒴 (p𝒴.obj V) (Functor.Fiber.mk (a := V) rfl))
         Over.mkIdTerminal ht (liftFunctorTerminalIso B S hS p𝒴 h𝒴 V) d) z
-  have hex : (((Functor.mapHomologicalComplex (SheafOfModules.evaluation
+  have hex : (((Functor.mapHomologicalComplex (_root_.SheafOfModules.evaluation
       (ringStructureSheafCore B S hS p𝒳 h𝒳 B.topology le_rfl) (op t.x))
       (ComplexShape.up ℕ)).obj R.cocomplex).sc n).Exact := by
     rw [← HomologicalComplex.exactAt_iff, HomologicalComplex.exactAt_iff_isZero_homology]
@@ -150,10 +152,11 @@ end Generic
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology
   wEqualsLocallyBijective_fppfAssociatedTopology
@@ -165,17 +168,17 @@ over an affine scheme vanishes. Then `Rⁿf_* F = 0`. -/
 theorem isZero_fppfHigherDirectImage_of_isAffineRepresentable
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (h𝒳 : IsAffineRepresentable B S hS 𝒳)
     (h𝒴 : IsAffineRepresentable B S hS 𝒴) (F : fppfModules B S hS 𝒳) (n : ℕ)
-    (hvan : ∀ x : 𝒳.val.val.obj, IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+    (hvan : ∀ x : 𝒳.val.val.obj, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       letI := enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids B.topology le_rfl
-      IsZero (((SheafOfModules.evaluation (ringStructureSheafCore B S hS 𝒳.val.val.p
+      IsZero (((_root_.SheafOfModules.evaluation (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids B.topology le_rfl) (op x)).rightDerived n).obj F)) :
     IsZero ((fppfHigherDirectImage B S hS f n).obj F) := by
   refine isZero_rightDerived_moduleSheafPushforward_of_isTerminal_fibre B S hS 𝒳.val.val.p
     𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom) F n
-    (fun y => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)))
-    (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) ?_ ?_ hvan
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) F n
+    (fun y => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y)))
+    (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) ?_ ?_ hvan
   · intro T
     obtain ⟨I, y, a, hcov, haff, -⟩ := exists_isAffine_covering_of_object B S hS 𝒴.val T
     refine ⟨_, hcov, fun V b hb => ?_⟩
@@ -191,3 +194,4 @@ theorem isZero_fppfHigherDirectImage_of_isAffineRepresentable
     exact htaff
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

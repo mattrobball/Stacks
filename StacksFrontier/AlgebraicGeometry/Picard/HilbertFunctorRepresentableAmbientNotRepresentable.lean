@@ -98,11 +98,11 @@ lie in the punctured affine line. -/
 theorem eq_affineOrigin_of_pow_mem {k : Type u} [Field k]
     {P : PrimeSpectrum (MvPolynomial (Fin 1) k)} {m : ℕ}
     (hm : (MvPolynomial.X (0 : Fin 1) : MvPolynomial (Fin 1) k) ^ m ∈ P.asIdeal) :
-    P = affineOrigin k 1 := by
+    P = AlgebraicGeometry.affineOrigin k 1 := by
   have hy : (MvPolynomial.X (0 : Fin 1) : MvPolynomial (Fin 1) k) ∈ P.asIdeal :=
     P.isPrime.mem_of_pow_mem m hm
-  refine eq_affineOrigin_of_notMem_puncturedAffineSpace k 1 ?_
-  rw [puncturedAffineSpace_one]
+  refine AlgebraicGeometry.eq_affineOrigin_of_notMem_puncturedAffineSpace k 1 ?_
+  rw [AlgebraicGeometry.puncturedAffineSpace_one]
   exact fun hmem => (PrimeSpectrum.mem_basicOpen _ _).mp hmem hy
 
 /-- The relation defining the coordinate ring of the `(n + 1)`-st order fat point. -/
@@ -239,11 +239,11 @@ ideal. -/
 theorem doubledChartFamily_ideal (T : Over (Spec (.of (MvPolynomial (Fin 1) k))))
     (hT : T.hom ⁻¹ᵁ coordOpen k = ⊥) (i : Fin 2) :
     (doubledChartFamily k T hT i).ideal =
-      pointIdeal (Over.mk (coordinateMorphism k 1)) T (doubledChartPoint k T i) :=
+      pointIdeal (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) T (doubledChartPoint k T i) :=
   rfl
 
 variable {H : Over (Spec (.of (MvPolynomial (Fin 1) k)))}
-  (R : RepresentsHilbertFunctorOfRank (Over.mk (coordinateMorphism k 1)) H 1)
+  (R : RepresentsHilbertFunctorOfRank (Over.mk (AlgebraicGeometry.coordinateMorphism k 1)) H 1)
 
 /-- The morphism to a representing scheme classifying the family cut out by the first chart of
 the doubled origin over the `(n + 1)`-st order fat point. -/

@@ -126,7 +126,7 @@ then `Γ(X, S ⊓ V₀)` is a finite `Γ(X, V₀)`-module. -/
 @[ega "IV 7.2.4" "(e)"]
 theorem moduleFinite_sections_inf_of_isCoherent {X : Scheme.{u}} [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) (S : X.Opens)
-    (hcoh : ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _)).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward S.ι).obj (SheafOfModules.unit _)))) :
     letI := resAlgebra (inf_le_right : S ⊓ V₀ ≤ V₀); Module.Finite Γ(X, V₀) Γ(X, S ⊓ V₀) := by
   let _ := resAlgebra (inf_le_right : S ⊓ V₀ ≤ V₀)
   have : Module.Finite Γ(X, V₀)
@@ -145,7 +145,7 @@ is not a finite `Γ(X, ⊤)`-module.
 
 The scalar action is restriction of sections. -/
 theorem not_moduleFinite_sections_of_isAssociatedPrime_of_flat {X : Scheme.{u}} [IsAffine X]
-    [IsIntegral X] [IsLocallyNoetherian X] [NoetherianSpace X] {U : X.Opens} {x z : X}
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [NoetherianSpace X] {U : X.Opens} {x z : X}
     (hxz : x ⤳ z) (hxU : x ∈ U) (hzU : z ∉ U) (Λ : CommRingCat.{u}) [IsLocalRing Λ]
     [IsNoetherianRing Λ] (f : X.presheaf.stalk z ⟶ Λ) (hflat : f.hom.Flat)
     (hmax : maximalIdeal Λ = (maximalIdeal (X.presheaf.stalk z)).map f.hom)
@@ -166,15 +166,15 @@ theorem not_moduleFinite_sections_of_isAssociatedPrime_of_flat {X : Scheme.{u}} 
 `𝔭` which is the annihilator of one of its elements and satisfies `dim(𝒪^∧_{X, z} ⧸ 𝔭) = 1`, then
 `Γ(X, U)` is not a finite `Γ(X, ⊤)`-module. -/
 theorem not_moduleFinite_sections_of_isAssociatedPrime_completedStalk {X : Scheme.{u}}
-    [IsAffine X] [IsIntegral X] [IsLocallyNoetherian X] [NoetherianSpace X] {U : X.Opens}
+    [IsAffine X] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [NoetherianSpace X] {U : X.Opens}
     {x z : X} (hxz : x ⤳ z) (hxU : x ∈ U) (hzU : z ∉ U)
-    {p : PrimeSpectrum (X.completedLocalRingCat z)}
-    (hp : IsAssociatedPrimeStacks (X.completedLocalRingCat z) (X.completedLocalRingCat z)
+    {p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))}
+    (hp : IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))
       p.asIdeal)
-    (hdim : ringKrullDim (X.completedLocalRingCat z ⧸ p.asIdeal) = 1) :
+    (hdim : ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat X z) ⧸ p.asIdeal) = 1) :
     ¬ (letI := resAlgebra (le_top (a := U)); Module.Finite Γ(X, ⊤) Γ(X, U)) :=
   not_moduleFinite_sections_of_isAssociatedPrime_of_flat hxz hxU hzU
-    (X.completedLocalRingCat z) (X.toCompletedLocalRing z)
+    ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((AlgebraicGeometry.Scheme.toCompletedLocalRing X z))
     (AdicCompletion.flat_of_isNoetherian _) AdicCompletion.maximalIdeal_eq_map hp hdim
 
 /-! ### Non-coherence of the direct image -/
@@ -186,13 +186,13 @@ associated prime `𝔭` — a prime which is the annihilator of one of its eleme
 `dim(𝒪^∧_{X, z} ⧸ 𝔭) = 1`, then `j_* 𝒪_U` is not coherent. -/
 @[stacks 0AWC "second paragraph", ega "IV 7.2.4" "(e) ⇒ (f)"]
 theorem not_isCoherent_pushforward_structureSheaf_of_isAssociatedPrime_completedStalk
-    {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {U : X.Opens}
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {U : X.Opens}
     [Nonempty U.toScheme] {z : X} (hzU : z ∉ U)
-    {p : PrimeSpectrum (X.completedLocalRingCat z)}
-    (hp : IsAssociatedPrimeStacks (X.completedLocalRingCat z) (X.completedLocalRingCat z)
+    {p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))}
+    (hp : IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((AlgebraicGeometry.Scheme.completedLocalRingCat X z))
       p.asIdeal)
-    (hdim : ringKrullDim (X.completedLocalRingCat z ⧸ p.asIdeal) = 1) :
-    ¬ ((Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit _)).IsCoherent := by
+    (hdim : ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat X z) ⧸ p.asIdeal) = 1) :
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (SheafOfModules.unit _))) := by
   intro hcoh
   have hxU : genericPoint X ∈ U :=
     ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U.toScheme›)
@@ -204,7 +204,7 @@ theorem not_isCoherent_pushforward_structureSheaf_of_isAssociatedPrime_completed
     (moduleFinite_sections_inf_of_isCoherent hV₀ U hcoh)
   have : IsAffine V₀.toScheme := hV₀
   have : Nonempty V₀.toScheme := ⟨⟨z, hzV₀⟩⟩
-  have : IsNoetherian V₀.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V₀.toScheme := ⟨⟩
   set z' : V₀.toScheme := ⟨z, hzV₀⟩
   have hbij : Function.Bijective (V₀.stalkIso z').hom.hom :=
     (V₀.stalkIso z').commRingCatIsoToRingEquiv.bijective
@@ -214,10 +214,10 @@ theorem not_isCoherent_pushforward_structureSheaf_of_isAssociatedPrime_completed
   refine not_moduleFinite_sections_of_isAssociatedPrime_of_flat
     (X := V₀.toScheme) (x := ⟨genericPoint X, hxV₀⟩) (z := z') (U := V₀.ι ⁻¹ᵁ U)
     (Topology.IsEmbedding.subtypeVal.specializes_iff.mp hxz) hxU hzU
-    (X.completedLocalRingCat z) ((V₀.stalkIso z').hom ≫ X.toCompletedLocalRing z) ?_ ?_ hp hdim h₁
+    ((AlgebraicGeometry.Scheme.completedLocalRingCat X z)) ((V₀.stalkIso z').hom ≫ (AlgebraicGeometry.Scheme.toCompletedLocalRing X z)) ?_ ?_ hp hdim h₁
   · rw [CommRingCat.hom_comp]
     exact (RingHom.Flat.of_bijective (f := (V₀.stalkIso z').hom.hom) hbij).comp
-      (AdicCompletion.flat_of_isNoetherian _ : (X.toCompletedLocalRing z).hom.Flat)
+      (AdicCompletion.flat_of_isNoetherian _ : ((AlgebraicGeometry.Scheme.toCompletedLocalRing X z)).hom.Flat)
   · rw [CommRingCat.hom_comp, ← Ideal.map_map, hiso]
     exact AdicCompletion.maximalIdeal_eq_map
 

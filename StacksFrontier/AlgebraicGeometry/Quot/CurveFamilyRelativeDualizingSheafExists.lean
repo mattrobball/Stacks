@@ -40,21 +40,23 @@ construction of its relative dualizing sheaf `ω_{X/S}`:
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- The étale-transition input of the construction, which holds unconditionally
 (`AlgebraicGeometry.Scheme.Hom.hasRelDualizingTransition_of_etale`). -/
-theorem hasRelDualizingTransition_etale {Y T X' : Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T}
-    [Flat fY] [LocallyOfFinitePresentation fY] [Flat f'] [LocallyOfFinitePresentation f']
-    (e : X' ⟶ Y) [Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T) :
+theorem hasRelDualizingTransition_etale {Y T X' : AlgebraicGeometry.Scheme.{u}} {fY : Y ⟶ T} {f' : X' ⟶ T}
+    [AlgebraicGeometry.Flat fY] [AlgebraicGeometry.LocallyOfFinitePresentation fY] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
+    (e : X' ⟶ Y) [AlgebraicGeometry.Etale e] (comm : e ≫ fY = f' ≫ 𝟙 T) :
     Scheme.Hom.HasRelDualizingTransition e (𝟙 T) comm :=
   Scheme.Hom.hasRelDualizingTransition_of_etale e comm
 
@@ -102,3 +104,4 @@ theorem exists_isRelativeDualizingSheaf_of_isPrestable :
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

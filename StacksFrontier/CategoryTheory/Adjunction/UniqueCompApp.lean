@@ -21,11 +21,13 @@ This file gives the components of that comparison explicitly, in both directions
   forward component, with the roles of the two pairs of adjunctions exchanged.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₁' C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₁'] [Category* C₂]
   {Ef : C₀ ⥤ C₁'} {Ei : C₁' ⥤ C₀} {B : C₁' ⥤ C₂} {V : C₂ ⥤ C₁'}
@@ -45,8 +47,8 @@ theorem leftAdjointUniq_comp_ofNatIsoRight_inv_app
         Sf.map (Fu.map (δ.inv.app (B.obj (Ef.obj K)))) ≫
           Sf.map (adjF.counit.app (Si.obj (B.obj (Ef.obj K)))) ≫
             adjS.counit.app (B.obj (Ef.obj K)) := by
-  rw [leftAdjointUniq_inv_app, leftAdjointUniq_ofNatIsoRight_comp,
-    leftAdjointCompIso_hom_app, comp_unit_app]
+  rw [Adjunction.leftAdjointUniq_inv_app, leftAdjointUniq_ofNatIsoRight_comp,
+    Adjunction.leftAdjointCompIso_hom_app, Adjunction.comp_unit_app]
   rfl
 
 /-- **The forward component of the comparison of two composite left adjoints.**
@@ -65,10 +67,11 @@ theorem leftAdjointUniq_comp_ofNatIsoRight_hom_app
           B.map (Ef.map (δ.hom.app (Sf.obj (Fu.obj K)))) ≫
             B.map (adjE.counit.app (V.obj (Sf.obj (Fu.obj K)))) ≫
               adjB.counit.app (Sf.obj (Fu.obj K)) := by
-  rw [← leftAdjointUniq_inv_app, leftAdjointUniq_ofNatIsoRight_comp,
-    leftAdjointCompIso_inv_app, comp_counit_app]
+  rw [← Adjunction.leftAdjointUniq_inv_app, leftAdjointUniq_ofNatIsoRight_comp,
+    Adjunction.leftAdjointCompIso_inv_app, Adjunction.comp_counit_app]
   rfl
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

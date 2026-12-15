@@ -51,15 +51,17 @@ correctly over every affine chart and not merely over the chosen ones.
 * [Stacks Project, Tag 02SL](https://stacks.math.columbia.edu/tag/02SL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS),
       localRingDimension B S hS z = 0)
@@ -81,7 +83,7 @@ the affine charts over `V` cover it, so there is at most one such `p`
 def IsChartwiseTensorMul (V : SmallEtale B S hS X)
     (p : (meromorphicSectionSheaf.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N)).val.obj (op V)) : Prop :=
-  ∀ (W : SmallEtale B S hS X) (g : W ⟶ V), IsAffine (smallEtaleScheme B S hS X W) →
+  ∀ (W : SmallEtale B S hS X) (g : W ⟶ V), AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W) →
     ∀ (x : (meromorphicSectionModule B S hS X hX L).obj (op W))
       (y : (meromorphicSectionModule B S hS X hX N).obj (op W)),
       s.eval (op W) = toMeromorphicSectionSheaf B S hS X hX L W x →
@@ -98,7 +100,7 @@ it.**  The affine charts over a chart cover it
 sections restrict to the chartwise product of the representatives there, and the sheaf
 `𝒦_X(ℒ ⊗ 𝒩)` is separated
 (`AlgebraicGeometry.Space.meromorphicSectionSheaf_eq_of_cover`). -/
-theorem IsChartwiseTensorMul.eq (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+theorem IsChartwiseTensorMul.eq (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (V : SmallEtale B S hS X)
     {p q : (meromorphicSectionSheaf.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N)).val.obj (op V)}
@@ -145,15 +147,15 @@ through, and
 `AlgebraicGeometry.Space.toMeromorphicSectionSheaf_meromorphicSectionTensorMul_restrict` — whose
 affineness hypothesis is on the smaller chart, which is `W` — identifies it with the product
 over `W`. -/
-theorem exists_isChartwiseTensorMul (hLqc : L.IsQuasicoherentOnSite)
-    (hNqc : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X) :
+theorem exists_isChartwiseTensorMul (hLqc : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hNqc : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X) :
     ∃ p : (meromorphicSectionSheaf.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N)).val.obj (op V),
       IsChartwiseTensorMul B S hS hX L N s t V p := by
   classical
   set T : Sieve V := Sieve.ofArrows
     (fun i : Σ W : SmallEtale B S hS X,
-      {g : W ⟶ V // IsAffine (smallEtaleScheme B S hS X W)} ↦ i.1)
+      {g : W ⟶ V // AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W)} ↦ i.1)
     (fun i ↦ i.2.val)
   have hT : T ∈ SmallEtale.topology B S hS X V := by
     obtain ⟨I, Y, a, hYaff, hcov, -⟩ := SmallEtale.exists_affine_etale_ofArrows B S hS X V
@@ -163,7 +165,7 @@ theorem exists_isChartwiseTensorMul (hLqc : L.IsQuasicoherentOnSite)
     exact T.downward_closed (Sieve.ofArrows_mk _ _ ⟨Y i, a i, hYaff i⟩) h
   -- the representatives over each affine chart over `V`
   have hrep : ∀ i : Σ W : SmallEtale B S hS X,
-      {g : W ⟶ V // IsAffine (smallEtaleScheme B S hS X W)},
+      {g : W ⟶ V // AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W)},
       ∃ xy : (meromorphicSectionModule B S hS X hX L).obj (op i.1) ×
         (meromorphicSectionModule B S hS X hX N).obj (op i.1),
         s.eval (op i.1) = toMeromorphicSectionSheaf B S hS X hX L i.1 xy.1 ∧
@@ -175,14 +177,14 @@ theorem exists_isChartwiseTensorMul (hLqc : L.IsQuasicoherentOnSite)
       N hNqc t i.1 i.2.property
     exact ⟨⟨x, y⟩, hx, hy⟩
   set P : (i : Σ W : SmallEtale B S hS X,
-      {g : W ⟶ V // IsAffine (smallEtaleScheme B S hS X W)}) →
+      {g : W ⟶ V // AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W)}) →
       (meromorphicSectionSheaf.{u, u} B S hS X hX
         (picardTensorModule B S hS hX L N)).val.obj (op i.1) :=
     fun i ↦ toMeromorphicSectionSheaf B S hS X hX (picardTensorModule B S hS hX L N) i.1
       (meromorphicSectionTensorMul B S hS hX L N i.1 (hrep i).choose.1 (hrep i).choose.2)
   -- the products attached to two affine charts over `V` agree over any common refinement
   have hagree : ∀ (i j : Σ W : SmallEtale B S hS X,
-        {g : W ⟶ V // IsAffine (smallEtaleScheme B S hS X W)})
+        {g : W ⟶ V // AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W)})
       (Z : SmallEtale B S hS X) (k₁ : Z ⟶ i.1) (k₂ : Z ⟶ j.1),
       ((meromorphicSectionSheaf.{u, u} B S hS X hX
             (picardTensorModule B S hS hX L N)).val.map k₁.op).hom (P i) =
@@ -222,7 +224,7 @@ theorem exists_isChartwiseTensorMul (hLqc : L.IsQuasicoherentOnSite)
   refine ⟨hsh.amalgamate fam hcomp, ?_⟩
   intro W g hW x y hx hy
   have hg : T g := Sieve.ofArrows_mk _ _ (⟨W, g, hW⟩ :
-    Σ W : SmallEtale B S hS X, {g : W ⟶ V // IsAffine (smallEtaleScheme B S hS X W)})
+    Σ W : SmallEtale B S hS X, {g : W ⟶ V // AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X W)})
   refine Eq.trans (hsh.valid_glue hcomp g hg) ?_
   exact toMeromorphicSectionSheaf_meromorphicSectionTensorMul_restrict B S hS hX hwa hfin L N
     hLqc hNqc s t (Sieve.ofArrows.i hg).1 W hW (Sieve.ofArrows.h hg)
@@ -241,8 +243,8 @@ produces, and compatibility with restriction is
 `AlgebraicGeometry.Space.IsChartwiseTensorMul.restrict` followed by
 `AlgebraicGeometry.Space.IsChartwiseTensorMul.eq`: the restriction of the value over `V` has the
 property over `V'`, and so does the value over `V'`, and the property determines the section. -/
-def meromorphicSectionTensor (hLqc : L.IsQuasicoherentOnSite)
-    (hNqc : N.IsQuasicoherentOnSite) :
+def meromorphicSectionTensor (hLqc : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hNqc : (SheafOfModules.IsQuasicoherentOnSite N)) :
     MeromorphicSection.{u, u} B S hS X hX (picardTensorModule B S hS hX L N) :=
   PresheafOfModules.sectionsMk
     (fun U ↦ (exists_isChartwiseTensorMul B S hS hX hwa hfin L N s t hLqc hNqc U.unop).choose)
@@ -255,8 +257,8 @@ include hwa hfin in
 /-- **The product of two meromorphic sections restricts to the chartwise product over every
 affine chart.**  This is the formula that computes
 `AlgebraicGeometry.Space.meromorphicSectionTensor`, and the property that characterizes it. -/
-theorem isChartwiseTensorMul_meromorphicSectionTensor (hLqc : L.IsQuasicoherentOnSite)
-    (hNqc : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X) :
+theorem isChartwiseTensorMul_meromorphicSectionTensor (hLqc : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hNqc : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X) :
     IsChartwiseTensorMul B S hS hX L N s t V
       ((meromorphicSectionTensor B S hS hX hwa hfin L N s t hLqc hNqc).eval (op V)) :=
   (exists_isChartwiseTensorMul B S hS hX hwa hfin L N s t hLqc hNqc V).choose_spec
@@ -265,9 +267,9 @@ include hwa hfin in
 /-- **The value of the product over an affine chart is the chartwise product.**  Over an affine
 chart `V` the meromorphic sections `s` and `t` have representatives `x` and `y`, and the value of
 `s ⊗ t` there is `AlgebraicGeometry.Space.meromorphicSectionTensorMul` of the two. -/
-theorem eval_meromorphicSectionTensor_of_isAffine (hLqc : L.IsQuasicoherentOnSite)
-    (hNqc : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X)
-    (hV : IsAffine (smallEtaleScheme B S hS X V))
+theorem eval_meromorphicSectionTensor_of_isAffine (hLqc : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hNqc : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X)
+    (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X V))
     (x : (meromorphicSectionModule B S hS X hX L).obj (op V))
     (y : (meromorphicSectionModule B S hS X hX N).obj (op V))
     (hx : s.eval (op V) = toMeromorphicSectionSheaf B S hS X hX L V x)
@@ -285,3 +287,4 @@ theorem eval_meromorphicSectionTensor_of_isAffine (hLqc : L.IsQuasicoherentOnSit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

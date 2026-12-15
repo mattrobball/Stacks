@@ -91,7 +91,7 @@ through the first at both composites and the second in between gives
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Homology
 

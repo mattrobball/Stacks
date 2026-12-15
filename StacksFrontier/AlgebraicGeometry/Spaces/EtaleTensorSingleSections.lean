@@ -43,6 +43,7 @@ quasi-separated, and `U₀ = U ×_X X₀` with projections `j₀ : U₀ ⟶ X₀
   when the `a_{Eₘ}` are, for a presentation `Rj_*𝒪_U = hocolim Eₘ` by perfect objects.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -52,23 +53,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {T T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {T T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
   {X X₀ U U₀ : AlgebraicSpaces B S hS}
   (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
   (h₀ : X₀ ⟶ ⟨yoneda.obj T₀, isAlgebraicSpace_yoneda B S hS T₀⟩)
   (g₀ : T₀ ⟶ T) (i₀ : X₀ ⟶ X) (w₀ : i₀ ≫ h = h₀ ≫ representedSpaceMap B S hS g₀)
   (hi₀ : IsAffineHom B S hS i₀.hom)
-  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : F.IsQuasicoherentOnSite)
+  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
   (j : U ⟶ X) (j₀ : U₀ ⟶ X₀) (i' : U₀ ⟶ U) (wU : i' ≫ j = j₀ ≫ i₀)
   (hjqc : IsQuasiCompact B S hS j.hom) (hjqs : IsQuasiSeparated B S hS j.hom)
   (hG : QcohDerived B S hS X
@@ -118,7 +120,7 @@ def etaleTensorSectionsBaseChangeMap :
         ((derivedModulePushforward B S hS (j₀ ≫ h₀)).obj
           ((smallEtaleDerivedModulePullback B S hS j₀).obj
             ((DerivedCategory.singleFunctor _ 0).obj F))) :=
-  transposeUnitMap (smallEtaleDerivedTensor B S hS X)
+  CategoryTheory.transposeUnitMap (smallEtaleDerivedTensor B S hS X)
     (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS T)
     (smallEtaleDerivedModulePullback B S hS j)
     (derivedModulePushforward B S hS (j ≫ h) ⋙ representedAffineDerivedSections B S hS T)
@@ -142,7 +144,7 @@ def tensorSingleSectionsBaseChangeMap
       (smallEtaleDerivedModulePullback B S hS i₀ ⋙
         (smallEtaleDerivedTensor B S hS X₀).flip.obj ((DerivedCategory.singleFunctor _ 0).obj F) ⋙
         (derivedModulePushforward B S hS h₀ ⋙ representedAffineDerivedSections B S hS T₀)).obj E :=
-  transposeTensorMap (smallEtaleDerivedTensor B S hS X)
+  CategoryTheory.transposeTensorMap (smallEtaleDerivedTensor B S hS X)
     (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS T)
     (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
       (representedAffineCommRingCatHom B S hS g₀).hom)
@@ -173,7 +175,7 @@ theorem tensorSingleSectionsBaseChangeMap_eq
 
 /-- `F[0]` has quasi-coherent cohomology for a quasi-coherent `F`. -/
 theorem qcohDerived_singleFunctor_of_isQuasicoherentOnSite {Y : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     QcohDerived B S hS Y ((DerivedCategory.singleFunctor _ 0).obj M) := by
   intro i
   by_cases hi : i = 0
@@ -218,7 +220,7 @@ theorem isIso_etaleTensorSectionsBaseChangeMap (sq : IsPullback i' j₀ j i₀)
     (E : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (hE : ∀ m, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (E.obj m))
     (c : ∀ m, E.obj m ⟶ (derivedModulePushforward B S hS j).obj (structureDerived U))
-    (instE : HasCoproduct E.obj) (hc : haveI := instE; IsHomotopyColimitCocone E c)
+    (instE : HasCoproduct E.obj) (hc : haveI := instE; CategoryTheory.Pretriangulated.IsHomotopyColimitCocone E c)
     (hiso : ∀ m, IsIso (tensorSingleSectionsBaseChangeMap B S hS h h₀ g₀ i₀ w₀ hi₀ F hF φ
       (E.obj m))) :
     IsIso (etaleTensorSectionsBaseChangeMap B S hS h h₀ g₀ i₀ w₀ hi₀ F hF j j₀ i' sq.w hjqc hjqs
@@ -266,7 +268,7 @@ theorem isIso_etaleTensorSectionsBaseChangeMap (sq : IsPullback i' j₀ j i₀)
     (fun m => isPerfect_smallEtaleDerivedModulePullback i₀ _ (hE m)) hcL _
     (qcohDerived_singleFunctor_of_isQuasicoherentOnSite B S hS F hF)).comp_iso
       (@asIso _ _ _ _ (etaleTensorSectionsProjection B S hS h₀ i₀ F j j₀ i' sq.w) hπ')
-  exact isIso_transposeUnitMap (Lj := smallEtaleDerivedModulePullback B S hS j)
+  exact CategoryTheory.isIso_transposeUnitMap (Lj := smallEtaleDerivedModulePullback B S hS j)
     (GU := derivedModulePushforward B S hS (j ≫ h) ⋙ representedAffineDerivedSections B S hS T)
     (hπ := isIso_sectionsProjectionUnitNatTrans_app T j h hjqc hjqs _ hG) (hc := hc₁) (hc' := hc₂)
     (hiso := hiso)
@@ -274,3 +276,4 @@ theorem isIso_etaleTensorSectionsBaseChangeMap (sq : IsPullback i' j₀ j i₀)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

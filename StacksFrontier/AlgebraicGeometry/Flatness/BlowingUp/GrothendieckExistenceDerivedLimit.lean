@@ -123,12 +123,13 @@ are arguments rather than conclusions, as they are in the statements of Tag 0DIC
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+open _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Duality Stacks.Duality.Coherator
 
 universe u
@@ -260,9 +261,9 @@ theorem isDerivedLimit_coherator_obj_pushforwardSystem (adj : quasiCoherentι S.
     [DQ.CommShift ℤ] [adj.IsTriangulated]
     [HasProduct fun n : ℕ => S.derivedPushforwardSystem.obj ⟨n⟩]
     (K : DerivedCategory S.X.left.Modules)
-    (hK : IsDerivedLimit S.derivedPushforwardSystem K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit S.derivedPushforwardSystem K) :
     ∃ h : HasProduct fun n : ℕ => DQ.obj (S.derivedPushforwardSystem.obj ⟨n⟩),
-      @IsDerivedLimit (quasiCoherentDerivedCategory S.X.left) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (quasiCoherentDerivedCategory S.X.left) _ _ _ _ _ _
         (S.derivedPushforwardSystem ⋙ DQ) h (DQ.obj K) :=
   isDerivedLimit_coherator_obj adj S.derivedPushforwardSystem K hK
 
@@ -271,3 +272,4 @@ end
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

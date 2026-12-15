@@ -78,10 +78,11 @@ against the primed one, and that is the one given priority below, as in
   consumes this one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -95,7 +96,7 @@ variable {R : Type u} [CommRing R]
 over a commutative ring `R`. The image of the regular module `A` in `D(A, d)` is a weak
 generator: an object of `D(A, d)` receiving only zero morphisms from the shifts `A[k]` is zero. -/
 theorem isWeakTriangulatedGenerator_q_regularModule (A : DifferentialGradedAlgebra R) :
-    ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+    CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))) := by
   set E := (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)
   intro K hK
@@ -135,18 +136,19 @@ of `D(A, d)` and that `A ⊗_A^𝐋 N` is a compact object of `D(B, d)`. Then
 `RHom(N, -) : D(B, d) ⥤ D(A, d)` preserves direct sums indexed by any type of the universe in
 which compactness is tested. -/
 theorem preservesColimitsOfShape_discrete_derivedHomFunctor (N : Bimodule A B)
-    [IsCompactObject.{u}
+    [CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))]
-    [IsCompactObject.{u} ((derivedTensorFunctor N).obj
+    [CategoryTheory.IsCompactObject.{u} ((derivedTensorFunctor N).obj
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)))] :
     ∀ I : Type u, PreservesColimitsOfShape (Discrete I)
       (derivedHomData A B N.rightModule N.leftAction).functor := by
   have adj := derivedTensorFunctor_adj_derivedHomFunctor N
   have : (derivedHomData A B N.rightModule N.leftAction).functor.Additive :=
     adj.right_adjoint_additive
-  exact preservesCoproducts_of_isCompactObject_map adj _
+  exact CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map adj _
     (isWeakTriangulatedGenerator_q_regularModule A) ‹_› ‹_›
 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -63,11 +63,13 @@ surjective étale chart square, where the sum is cut out by the product of the c
 * [Stacks Project, Tag 0EPN](https://stacks.math.columbia.edu/tag/0EPN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,18 +90,18 @@ theorem isClosed_singleton_of_mem_of_finite {X : Type*} [TopologicalSpace X] [Ja
   exact (h.symm ▸ hy : y ∈ Z ∩ closedPoints X).2
 
 /-- The inverse image of an ideal sheaf along a morphism missing its support is the unit ideal. -/
-theorem comap_eq_top_of_forall_notMem {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
+theorem comap_eq_top_of_forall_notMem {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
     (h : ∀ z, f z ∉ (I.support : Set Y)) : I.comap f = ⊤ := by
-  rw [← Scheme.IdealSheafData.support_eq_bot_iff]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff]
   refine le_antisymm (fun z hz => ?_) bot_le
-  rw [Scheme.IdealSheafData.support_comap] at hz
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hz
   exact absurd hz (h z)
 
 /-- **Splitting off one point of a divisor with finite support.** On a locally Noetherian scheme,
 an effective Cartier divisor `E` whose support is finite and consists of closed points is the sum
 `E' + E₁` of two effective Cartier divisors, `E₁` supported in a prescribed point `x` of the
 support of `E` and `E'` supported in the rest of it. -/
-theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem exists_mul_eq_of_mem_support {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (E : X.IdealSheafData) (hE : IsEffectiveCartierDivisor E)
     (hfin : (E.support : Set X).Finite)
     (hcl : ∀ y ∈ (E.support : Set X), IsClosed ({y} : Set X))
@@ -124,25 +126,25 @@ theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
   have hcov : ∀ y : X, ∃ i, y ∈ Set.range (W i).ι := by
     intro y
     obtain ⟨i, hi⟩ := hmem y
-    exact ⟨i, by rwa [Scheme.Opens.range_ι]⟩
+    exact ⟨i, by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]⟩
   have hsup : ⨆ i, (W i).ι.opensRange = ⊤ := by
     refine eq_top_iff.2 fun y _ => ?_
     obtain ⟨i, hi⟩ := hmem y
-    exact TopologicalSpace.Opens.mem_iSup.2 ⟨i, by rwa [Scheme.Opens.opensRange_ι]⟩
+    exact TopologicalSpace.Opens.mem_iSup.2 ⟨i, by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι]⟩
   have hdisj : ∀ y ∈ (E.support : Set X), y ∈ W 0 → y ∈ W 1 → False := by
     intro y hy h0 h1
     exact (hW0 y).1 h0 ⟨hy, (hW1 y).1 h1⟩
   have hι : ∀ i (z : W i), (W i).ι z ∈ W i := fun i z => by
     have := Set.mem_range_self (f := (W i).ι) z
-    rwa [Scheme.Opens.range_ι] at this
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
   have hcross : ∀ i l, i ≠ l →
       E.comap (pullback.fst (W i).ι (W l).ι ≫ (W i).ι) = ⊤ := by
     intro i l hil
     refine comap_eq_top_of_forall_notMem E _ fun z hz => ?_
     have hzi : (pullback.fst (W i).ι (W l).ι ≫ (W i).ι) z ∈ W i := by
-      rw [Scheme.Hom.comp_apply]; exact hι i _
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]; exact hι i _
     have hzl : (pullback.fst (W i).ι (W l).ι ≫ (W i).ι) z ∈ W l := by
-      rw [pullback.condition, Scheme.Hom.comp_apply]; exact hι l _
+      rw [pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]; exact hι l _
     fin_cases i <;> fin_cases l
     · exact absurd rfl hil
     · exact hdisj _ hz hzi hzl
@@ -157,16 +159,16 @@ theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
     rw [hZ i, hZ l]
     by_cases hik : i = k <;> by_cases hlk : l = k
     · subst hik; subst hlk
-      rw [ite_eq_left rfl, ← Scheme.IdealSheafData.comap_comp,
-        ← Scheme.IdealSheafData.comap_comp, pullback.condition]
-    · rw [ite_eq_left hik, ite_eq_right hlk, Scheme.IdealSheafData.comap_top,
-        ← Scheme.IdealSheafData.comap_comp]
+      rw [ite_eq_left rfl, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+        ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, pullback.condition]
+    · rw [ite_eq_left hik, ite_eq_right hlk, AlgebraicGeometry.Scheme.IdealSheafData.comap_top,
+        ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
       exact hcross i l fun h => hlk (h ▸ hik)
-    · rw [ite_eq_right hik, ite_eq_left hlk, Scheme.IdealSheafData.comap_top,
-        ← Scheme.IdealSheafData.comap_comp, ← pullback.condition]
+    · rw [ite_eq_right hik, ite_eq_left hlk, AlgebraicGeometry.Scheme.IdealSheafData.comap_top,
+        ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← pullback.condition]
       exact (hcross i l fun h => hik (h ▸ hlk)).symm
-    · rw [ite_eq_right hik, ite_eq_right hlk, Scheme.IdealSheafData.comap_top,
-        Scheme.IdealSheafData.comap_top]
+    · rw [ite_eq_right hik, ite_eq_right hlk, AlgebraicGeometry.Scheme.IdealSheafData.comap_top,
+        AlgebraicGeometry.Scheme.IdealSheafData.comap_top]
   -- the two pieces: `E` on one open and the unit ideal on the other
   have hpiece : ∀ k : Fin 2, ∃ F : X.IdealSheafData, IsEffectiveCartierDivisor F ∧
       ∀ l, F.comap (W l).ι = if l = k then E.comap (W l).ι else ⊤ := fun k => by
@@ -192,8 +194,8 @@ theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
       ∀ y ∈ (F.support : Set X), y ∉ W l := by
     intro F l hF y hy hyl
     have : (⟨y, hyl⟩ : W l) ∈ ((F.comap (W l).ι).support : Set (W l)) := by
-      rw [Scheme.IdealSheafData.support_comap]; exact hy
-    rw [hF, Scheme.IdealSheafData.support_top] at this
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; exact hy
+    rw [hF, AlgebraicGeometry.Scheme.IdealSheafData.support_top] at this
     exact this
   refine ⟨E₁, E', hE₁c, hE'c, heq, ?_, ?_⟩
   · intro y hy
@@ -201,7 +203,7 @@ theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
     exact hsupp E₁ 1 (by rw [hE₁]; simp) y hy ((hW1 y).2 hne)
   · intro y hy
     have hyE : y ∈ (E.support : Set X) := by
-      rw [heq, Scheme.IdealSheafData.support_mul]; exact Or.inl hy
+      rw [heq, AlgebraicGeometry.Scheme.IdealSheafData.support_mul]; exact Or.inl hy
     refine ⟨hyE, fun hyx => ?_⟩
     exact hsupp E' 0 (by rw [hE']; simp) y hy ((hW0 y).2 fun h => h.2 hyx)
 
@@ -209,17 +211,17 @@ theorem exists_mul_eq_of_mem_support {X : Scheme.{u}} [IsLocallyNoetherian X]
 
 section Spaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The chart ideal sheaf of a closed subspace and the base change of its inclusion have the
 same flatness over a scheme.** -/
 theorem flat_chartKer_subschemeι_comp_iff (X : AlgebraicSpaces B S hS)
     (D : Space.ClosedSubspaces B S hS X.obj) {U V : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj)
     (α : U ⟶ V) :
-    Flat ((Space.chartKer B S hS X D p).subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) ↔
-      Flat ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p) ≫
+    AlgebraicGeometry.Flat ((Space.chartKer B S hS X D p).subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) ↔
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p) ≫
         (BigFppfOver.toScheme B S hS).map α) := by
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p)) :=
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p)) :=
     D.property.2.property_snd p
   rw [Space.chartKer_eq]
   set g := (BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p)
@@ -229,7 +231,7 @@ theorem flat_chartKer_subschemeι_comp_iff (X : AlgebraicSpaces B S hS)
     rw [← Category.assoc, ← closedImmersion_eq_kerIso_comp g]
   rw [hg]
   refine ⟨fun _ => inferInstance, fun _ => ?_⟩
-  have : Flat (e.inv ≫ e.hom ≫ g.ker.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.Flat (e.inv ≫ e.hom ≫ g.ker.subschemeι ≫ (BigFppfOver.toScheme B S hS).map α) :=
     inferInstance
   simpa using this
 
@@ -239,9 +241,9 @@ private theorem isFlat_ι_comp_of_forall_chart {X Y : AlgebraicSpaces B S hS} (f
     (D : Space.ClosedSubspaces B S hS X.obj)
     (h : ∀ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y.obj) (Uc : Space.SmallEtale B S hS X.obj)
       (α : (Space.SmallEtale.toOver B S hS X.obj).obj Uc ⟶ V),
-      (MorphismProperty.inverseImage (@Etale) (BigFppfOver.toScheme B S hS)).presheaf b →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) (BigFppfOver.toScheme B S hS)).presheaf b →
       Uc.obj.hom ≫ f.hom = yoneda.map α ≫ b →
-      Flat (Space.chartBaseChangeHom B S hS X D Uc ≫ (BigFppfOver.toScheme B S hS).map α)) :
+      AlgebraicGeometry.Flat (Space.chartBaseChangeHom B S hS X D Uc ≫ (BigFppfOver.toScheme B S hS).map α)) :
     Space.IsFlat B S hS (D.val.ι ≫ f.hom) := by
   obtain ⟨V, b, hbSurj, hbEtale⟩ := Y.property.exists_atlas
   obtain ⟨U, p, α, hcomm, hpSurj, hpEtale⟩ :=
@@ -296,9 +298,9 @@ theorem isRelativeEffectiveCartierDivisor_emptyClosedSubspace {X Y : AlgebraicSp
     isFlat_ι_comp_of_forall_chart f _ fun V b Uc α hbEtale hcomm => ?_⟩
   have : IsEmpty ((BigFppfOver.toScheme B S hS).obj
       ((Space.emptyClosedSubspace X).property.2.rep.pullback Uc.obj.hom)) :=
-    (Scheme.Hom.ker_eq_top_iff_isEmpty _).1 (Space.chartKer_eq_top_of_subspacePointSet_eq_empty X _
+    (AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty _).1 (Space.chartKer_eq_top_of_subspacePointSet_eq_empty X _
       (Space.subspacePointSet_emptyClosedSubspace X) Uc.obj.hom)
-  exact Flat.of_stalkMap _ fun x => isEmptyElim x
+  exact AlgebraicGeometry.Flat.of_stalkMap _ fun x => isEmptyElim x
 
 end Spaces
 
@@ -313,7 +315,7 @@ change along an étale morphism of bases.** Effective Cartier-ness is Stacks 0EP
 the new base is the base change of flatness over the old one along the étale morphism of
 bases. -/
 theorem isRelativeEffectiveCartierDivisor_preimage_totalMap {Y Y' : CurveFamily B hZ}
-    (φ : Y ⟶ Y') (hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap))
+    (φ : Y ⟶ Y') (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap))
     (D : Space.ClosedSubspaces B integerBase hZ Y'.total.obj)
     (hD : Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y'.toBase D) :
     Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y.toBase
@@ -324,7 +326,7 @@ theorem isRelativeEffectiveCartierDivisor_preimage_totalMap {Y Y' : CurveFamily 
   have hsq : IsPullback (D.val.fromPreimage φ.totalMap.hom)
       ((D.val.preimage φ.totalMap.hom).ι ≫ Y.toBase.hom) (D.val.ι ≫ Y'.toBase.hom)
       (schemeSpaceMap φ.baseMap).hom :=
-    (Subfunctor.isPullback_preimage φ.totalMap.hom D.val).paste_vert
+    (CategoryTheory.Subfunctor.isPullback_preimage φ.totalMap.hom D.val).paste_vert
       (Space.isPullback_hom_of_isPullback B integerBase hZ φ.cartesian)
   exact Space.isFlat_of_isPullback B integerBase hZ hsq.flip
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B integerBase hZ _ φ.baseMap).2 hφ) hD.2
@@ -333,7 +335,7 @@ theorem isRelativeEffectiveCartierDivisor_preimage_totalMap {Y Y' : CurveFamily 
 through every closed immersion `j₂` into `V` whose ideal sheaf is contained in that of `j₁`. -/
 theorem range_yoneda_map_le_of_ker_le {A₁ A₂ V : BigFppfOver B integerBase hZ}
     (j₁ : A₁ ⟶ V) (j₂ : A₂ ⟶ V)
-    [IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map j₂)]
+    [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map j₂)]
     (h : ((BigFppfOver.toScheme B integerBase hZ).map j₂).ker ≤
       ((BigFppfOver.toScheme B integerBase hZ).map j₁).ker) :
     Subfunctor.range (yoneda.map j₁) ≤ Subfunctor.range (yoneda.map j₂) := by
@@ -341,13 +343,13 @@ theorem range_yoneda_map_le_of_ker_le {A₁ A₂ V : BigFppfOver B integerBase h
   set T := BigFppfOver.toScheme B integerBase hZ
   have hle : (T.map j₂).ker ≤ (T.map (a ≫ j₁)).ker := by
     rw [Functor.map_comp]
-    exact h.trans (Scheme.Hom.le_ker_comp _ _)
-  let l : T.obj W ⟶ T.obj A₂ := IsClosedImmersion.lift (T.map j₂) (T.map (a ≫ j₁)) hle
-  let b : W ⟶ A₂ := Over.homMk ⟨l⟩ (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    exact h.trans (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _)
+  let l : T.obj W ⟶ T.obj A₂ := AlgebraicGeometry.IsClosedImmersion.lift (T.map j₂) (T.map (a ≫ j₁)) hle
+  let b : W ⟶ A₂ := Over.homMk ⟨l⟩ (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   refine ⟨b, ?_⟩
   change b ≫ j₂ = a ≫ j₁
   ext1
-  exact ObjectProperty.hom_ext _ (IsClosedImmersion.lift_fac (T.map j₂) (T.map (a ≫ j₁)) hle)
+  exact ObjectProperty.hom_ext _ (AlgebraicGeometry.IsClosedImmersion.lift_fac (T.map j₂) (T.map (a ≫ j₁)) hle)
 
 /-- **A closed subspace of a scheme of the site is determined by its ideal sheaf.** -/
 theorem closedSubspace_ext_of_chartKer_eq {V : BigFppfOver B integerBase hZ}
@@ -356,7 +358,7 @@ theorem closedSubspace_ext_of_chartKer_eq {V : BigFppfOver B integerBase hZ}
       Space.chartKer B integerBase hZ (schemeSpace V) D₂ (𝟙 (schemeSpace V).obj)) :
     D₁ = D₂ := by
   have key : ∀ D : Space.ClosedSubspaces B integerBase hZ (schemeSpace V).obj,
-      IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map
         (D.property.2.rep.snd (𝟙 (schemeSpace V).obj))) ∧
       Subfunctor.range (yoneda.map
           (D.property.2.rep.snd (𝟙 (schemeSpace V).obj))) = D.val := fun D =>
@@ -405,22 +407,22 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
     ext W f
     rfl
   -- a divisor with empty support is the unit ideal, lifted by the empty closed subspace
-  have hempty : ∀ (X : CurveFamily B hZ) (_ : IsAffine (T.obj X.base))
+  have hempty : ∀ (X : CurveFamily B hZ) (_ : AlgebraicGeometry.IsAffine (T.obj X.base))
       (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-      (_ : IsClosedImmersion (T.map P.value))
+      (_ : AlgebraicGeometry.IsClosedImmersion (T.map P.value))
       (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
       (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
       (E : (T.obj V).IdealSheafData), (E.support : Set (T.obj V)) = ∅ →
       ∃ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (t : P.siteObject ⟶ Y.base)
         (q' : yoneda.obj V ⟶ Y.total.obj)
         (D : Space.ClosedSubspaces B integerBase hZ Y.total.obj),
-        Etale (T.map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧ IsClosedImmersion (T.map t) ∧
+        AlgebraicGeometry.Etale (T.map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧ AlgebraicGeometry.IsClosedImmersion (T.map t) ∧
         IsPullback q' (yoneda.map v) Y.toBase.hom (yoneda.map t) ∧ q' ≫ φ.totalMap.hom = q ∧
-        IsAffine (T.obj Y.base) ∧
+        AlgebraicGeometry.IsAffine (T.obj Y.base) ∧
         Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y.toBase D ∧
         D.val.preimage q' = (Space.closedSubspaceOfIdeal V E).val := by
     intro X hX P hP V v q hq E hemp
-    have hE : E = ⊤ := (Scheme.IdealSheafData.support_eq_bot_iff _).1
+    have hE : E = ⊤ := (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff _).1
       (SetLike.coe_injective (by rw [hemp, TopologicalSpace.Closeds.coe_bot]))
     subst hE
     have hq0 := hq
@@ -445,14 +447,14 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
           (Space.ker_rep_snd_closedSubspaceOfIdeal V ⊤).symm)
     refine ⟨X, 𝟙 X, P.value, q, Space.emptyClosedSubspace X.total, ?_, ?_, hP, hq0, ?_, hX,
       isRelativeEffectiveCartierDivisor_emptyClosedSubspace X.toBase, congrArg Subtype.val hpre⟩
-    · change Etale (T.map (𝟙 X.base))
+    · change AlgebraicGeometry.Etale (T.map (𝟙 X.base))
       rw [CategoryTheory.Functor.map_id]
       infer_instance
     · exact Category.comp_id _
     · exact Category.comp_id _
-  suffices H : ∀ (n : ℕ) (X : CurveFamily B hZ) (_ : IsAffine (T.obj X.base))
+  suffices H : ∀ (n : ℕ) (X : CurveFamily B hZ) (_ : AlgebraicGeometry.IsAffine (T.obj X.base))
       (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-      (_ : IsClosedImmersion (T.map P.value))
+      (_ : AlgebraicGeometry.IsClosedImmersion (T.map P.value))
       (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
       (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
       (E : (T.obj V).IdealSheafData), IsEffectiveCartierDivisor E →
@@ -460,9 +462,9 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
       ∃ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (t : P.siteObject ⟶ Y.base)
         (q' : yoneda.obj V ⟶ Y.total.obj)
         (D : Space.ClosedSubspaces B integerBase hZ Y.total.obj),
-        Etale (T.map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧ IsClosedImmersion (T.map t) ∧
+        AlgebraicGeometry.Etale (T.map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧ AlgebraicGeometry.IsClosedImmersion (T.map t) ∧
         IsPullback q' (yoneda.map v) Y.toBase.hom (yoneda.map t) ∧ q' ≫ φ.totalMap.hom = q ∧
-        IsAffine (T.obj Y.base) ∧
+        AlgebraicGeometry.IsAffine (T.obj Y.base) ∧
         Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y.toBase D ∧
         D.val.preimage q' = (Space.closedSubspaceOfIdeal V E).val by
     intro X hX P hP V v q hq E hE hfin
@@ -482,14 +484,14 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
     have hV : IsPullback (ObjectProperty.homMk q : schemeSpace V ⟶ X.total) (schemeSpaceMap v)
         X.toBase (schemeSpaceMap (show P.siteObject ⟶ X.base from P.value)) :=
       IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hq0.w) hq0
-    have : LocallyOfFinitePresentation (T.map v) :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map v) :=
       X.locallyOfFinitePresentation_toScheme_map_of_isPullback hV
-    have : IsLocallyNoetherian (T.obj P.siteObject) :=
-      inferInstanceAs (IsLocallyNoetherian (Spec (.of P.carrier)))
+    have : AlgebraicGeometry.IsLocallyNoetherian (T.obj P.siteObject) :=
+      inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of P.carrier)))
     have : JacobsonSpace (T.obj P.siteObject) :=
-      inferInstanceAs (JacobsonSpace (Spec (.of P.carrier)))
-    have : IsLocallyNoetherian (T.obj V) := LocallyOfFiniteType.isLocallyNoetherian (T.map v)
-    have : JacobsonSpace (T.obj V) := LocallyOfFiniteType.jacobsonSpace (T.map v)
+      inferInstanceAs (JacobsonSpace (AlgebraicGeometry.Spec (.of P.carrier)))
+    have : AlgebraicGeometry.IsLocallyNoetherian (T.obj V) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map v)
+    have : JacobsonSpace (T.obj V) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (T.map v)
     -- split off the point `x`
     obtain ⟨E₁, E', hE₁, hE', rfl, hs₁, hs'⟩ := exists_mul_eq_of_mem_support E hE hfin
       (fun y hy => isClosed_singleton_of_mem_of_finite E.support.isClosed hfin hy) x hx
@@ -501,7 +503,7 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
     have hsing : (E₁.support : Set (T.obj V)) = {x} := by
       refine Set.Subset.antisymm hs₁ (Set.singleton_subset_iff.2 ?_)
       have hx' := hx
-      rw [Scheme.IdealSheafData.support_mul] at hx'
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_mul] at hx'
       exact hx'.resolve_left fun h => (hs' h).2 rfl
     -- lift the rest by induction
     obtain ⟨Y', φ', t', q', D', hφ'et, ht', ht'ci, hpb', hq', haff', hrel', hpre'⟩ :=
@@ -520,7 +522,7 @@ theorem divisorLiftReduction : DivisorLiftReduction B hZ := by
         φ₂.totalMap.hom D'.val Y'.total.property Y''.total.property D'.property⟩
     refine ⟨Y'', φ₂ ≫ φ', t'', q'', Space.sumClosedSubspaces B integerBase hZ Y''.total D'' D₁,
       ?_, ?_, ht''ci, hpb₂, ?_, haff₂, ?_, ?_⟩
-    · change Etale (T.map (φ₂.baseMap ≫ φ'.baseMap))
+    · change AlgebraicGeometry.Etale (T.map (φ₂.baseMap ≫ φ'.baseMap))
       rw [Functor.map_comp]
       have := hφ₂et
       have := hφ'et
@@ -553,3 +555,4 @@ end Curves
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

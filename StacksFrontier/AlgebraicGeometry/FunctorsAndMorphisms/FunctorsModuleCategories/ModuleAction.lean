@@ -52,7 +52,9 @@ exact functors can be the canonical evaluation functor rather than an unspecifie
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe w v u
 
@@ -247,9 +249,9 @@ on finitely presented `A`-modules to objects equipped with an `A`-action.  Its a
 natural transformation is its component at `A`. -/
 public def evaluationFunctor (A : Type u) (B : Type v) [Ring A]
     [Category.{w} B] [Preadditive B] [HasFiniteBiproducts B] [HasCokernels B] :
-    Functor (FPModule A ⥤ᵣ B) (ModuleAction A B) where
+    CategoryTheory.Functor (FPModule A ⥤ᵣ B) (ModuleAction A B) where
   obj F :=
-    let G : Functor (FPModule A) B := F.obj
+    let G : CategoryTheory.Functor (FPModule A) B := F.obj
     letI : G.Additive := rightExactFunctor_additive A B F
     { carrier := G.obj (regularModule A)
       action :=
@@ -271,3 +273,4 @@ public def evaluationFunctor (A : Type u) (B : Type v) [Ring A]
     rfl
 
 end ModuleCat
+end Stacks

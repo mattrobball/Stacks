@@ -43,7 +43,7 @@ and the proof would be the same four squares for the sections-over-an-object fun
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite
 
 namespace Stacks.Cohomology.ModuleSections
 

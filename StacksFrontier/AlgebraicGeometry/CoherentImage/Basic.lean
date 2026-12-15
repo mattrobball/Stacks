@@ -170,8 +170,8 @@ coherence of the pullback is [Stacks, Tag 0EBF] and needs only `Z` locally Noeth
 isomorphism is the unit of `i^* ⊣ i_*`, which [Stacks, Tag 08KS] makes invertible exactly under
 the annihilation hypothesis. -/
 theorem exists_isCoherent_pushforward_iso [AlgebraicGeometry.IsClosedImmersion i]
-    [IsLocallyNoetherian Z] (A : X.Modules) [A.IsCoherent] (hA : AnnihilatedByKer i A) :
-    ∃ G : Z.Modules, G.IsCoherent ∧
+    [IsLocallyNoetherian Z] (A : X.Modules) [(Root.SheafOfModules.IsCoherent A)] (hA : AnnihilatedByKer i A) :
+    ∃ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward i).obj G ≅ A) := by
   have hiso : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A) :=
     (Stacks.Tag08KS.isIso_unit_app_iff_of_isClosedImmersion i A).mpr
@@ -185,12 +185,12 @@ theorem exists_isCoherent_pushforward_iso [AlgebraicGeometry.IsClosedImmersion i
 This is the category in the statement of Tag 087T. -/
 abbrev CoherentAnnihilatedModules : Type _ :=
   ObjectProperty.FullSubcategory (C := X.Modules)
-    (fun M => M.IsCoherent ∧ AnnihilatedByKer i M)
+    (fun M => (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer i M)
 
 /-- The coherent `𝒪_Z`-modules, at the `SheafOfModules.IsCoherent` spelling of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/CoherentFinitePresentation.lean`. -/
 abbrev CoherentModulesOn (Z : Scheme.{u}) : Type _ :=
-  ObjectProperty.FullSubcategory (C := Z.Modules) (fun M => M.IsCoherent)
+  ObjectProperty.FullSubcategory (C := Z.Modules) (fun M => (Root.SheafOfModules.IsCoherent M))
 
 variable [AlgebraicGeometry.IsClosedImmersion i] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
 
@@ -198,16 +198,16 @@ variable [AlgebraicGeometry.IsClosedImmersion i] [IsLocallyNoetherian X] [IsLoca
 inclusion is `ι ⋙ i_*` on the nose, by `ObjectProperty.liftCompιIso`. -/
 def coherentPushforward : CoherentModulesOn Z ⥤ CoherentAnnihilatedModules i :=
   ObjectProperty.lift _
-    (ObjectProperty.ι (fun M : Z.Modules => M.IsCoherent) ⋙ Scheme.Modules.pushforward i)
+    (ObjectProperty.ι (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙ Scheme.Modules.pushforward i)
     (fun G => by
-      have hG : G.obj.IsCoherent := G.property
+      have hG : (Root.SheafOfModules.IsCoherent G.obj) := G.property
       have hGq : G.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj
       exact ⟨Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
           i G.obj,
         annihilatedByKer_pushforward i G.obj⟩)
 
 instance : (coherentPushforward i).Faithful :=
-  have : (ObjectProperty.ι (fun M : Z.Modules => M.IsCoherent) ⋙
+  have : (ObjectProperty.ι (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙
       Scheme.Modules.pushforward i).Faithful := inferInstance
   Functor.Faithful.of_comp_iso (G := ObjectProperty.ι _)
     (ObjectProperty.liftCompιIso _ _ _)
@@ -219,7 +219,7 @@ instance : (coherentPushforward i).Full :=
 
 instance : (coherentPushforward i).EssSurj where
   mem_essImage A := by
-    have : A.obj.IsCoherent := A.property.1
+    have : (Root.SheafOfModules.IsCoherent A.obj) := A.property.1
     obtain ⟨G, hG, ⟨e⟩⟩ := exists_isCoherent_pushforward_iso i A.obj A.property.2
     exact ⟨⟨G, hG⟩, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso e⟩⟩
 
@@ -236,8 +236,8 @@ functor was built as the lift of `ι ⋙ i_*`, so no identification is needed. -
 def coherentPushforwardEquivalence :
     Σ e : CoherentModulesOn Z ≌ CoherentAnnihilatedModules i,
       e.functor ⋙ ObjectProperty.ι
-          (fun M : X.Modules => M.IsCoherent ∧ AnnihilatedByKer i M) ≅
-        ObjectProperty.ι (fun M : Z.Modules => M.IsCoherent) ⋙ Scheme.Modules.pushforward i :=
+          (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer i M) ≅
+        ObjectProperty.ι (fun M : Z.Modules => (Root.SheafOfModules.IsCoherent M)) ⋙ Scheme.Modules.pushforward i :=
   ⟨(coherentPushforward i).asEquivalence, ObjectProperty.liftCompιIso _ _ _⟩
 
 end Stacks.AlgebraicGeometry.Tag087TCoherentImage

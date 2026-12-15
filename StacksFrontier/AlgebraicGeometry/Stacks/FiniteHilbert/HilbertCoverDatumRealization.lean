@@ -108,7 +108,7 @@ namespace AlgebraicGeometry
 /-- **A jointly surjective family of flat morphisms locally of finite presentation is an fpqc
 covering family.** Such a family is an fppf covering family, and every fppf covering family is an
 fpqc covering family by `AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage`. -/
-theorem mem_fpqcPrecoverage_of_flat_of_locallyOfFinitePresentation {Ts : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.mem_fpqcPrecoverage_of_flat_of_locallyOfFinitePresentation {Ts : Scheme.{u}}
     {ι : Type v} {Xs : ι → Scheme.{u}} (gs : ∀ i, Xs i ⟶ Ts)
     (hflat : ∀ i, Flat (gs i)) (hlfp : ∀ i, LocallyOfFinitePresentation (gs i))
     (hsurj : ∀ x : Ts, ∃ i, x ∈ Set.range (gs i)) :
@@ -119,9 +119,9 @@ theorem mem_fpqcPrecoverage_of_flat_of_locallyOfFinitePresentation {Ts : Scheme.
 
 namespace Stack
 
-attribute [local implicit_reducible] finiteCoverProjection CategoryTheory.Functor.Fiber
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Stack.finiteCoverProjection CategoryTheory.Functor.Fiber
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- **A cover descended as a scheme is a cover in the big fppf site of `S`.** Let
 `g i : X i ⟶ T` be a family of morphisms of the big fppf site of `S` whose underlying family of
@@ -144,39 +144,39 @@ identifications are part of the conclusion, because a further compatibility of t
 — say the one a chart of a descent datum carries — is a statement about `proj`, and the only
 route from it to the corresponding statement in the site is through them and the faithfulness
 of the canonical functor. -/
-theorem exists_objectOver_isPullback_of_isPullback_toScheme
-    {T : BigFppfOver B S hS} {ι : Type v} {X Zo : ι → BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_objectOver_isPullback_of_isPullback_toScheme
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {ι : Type v} {X Zo : ι → Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {g : ∀ i, X i ⟶ T} {c : ∀ i, Zo i ⟶ X i}
     (hc : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((BigFppfOver.toScheme B S hS).map (c i)) d)
-    (hcov : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (X i))
-      (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
-    {W : Scheme.{u}} (w : W ⟶ (BigFppfOver.toScheme B S hS).obj T)
-    (proj : ∀ i, (BigFppfOver.toScheme B S hS).obj (Zo i) ⟶ W)
-    (hpb : ∀ i, IsPullback (proj i) ((BigFppfOver.toScheme B S hS).map (c i)) w
-      ((BigFppfOver.toScheme B S hS).map (g i))) :
-    ∃ (Wo : BigFppfOver B S hS) (wo : Wo ⟶ T) (pr : ∀ i, Zo i ⟶ Wo)
-      (e : (BigFppfOver.toScheme B S hS).obj Wo ≅ W),
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (c i)) d)
+    (hcov : Presieve.ofArrows (fun i ↦ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (X i))
+      (fun i ↦ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (g i)) ∈
+        Scheme.fpqcPrecoverage ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {W : Scheme.{u}} (w : W ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
+    (proj : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Zo i) ⟶ W)
+    (hpb : ∀ i, IsPullback (proj i) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (c i)) w
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (g i))) :
+    ∃ (Wo : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (wo : Wo ⟶ T) (pr : ∀ i, Zo i ⟶ Wo)
+      (e : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Wo ≅ W),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-          ((BigFppfOver.toScheme B S hS).map wo) d ∧
-        (BigFppfOver.toScheme B S hS).map wo = e.hom ≫ w ∧
-        (∀ i, (BigFppfOver.toScheme B S hS).map (pr i) ≫ e.hom = proj i) ∧
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map wo) d ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map wo = e.hom ≫ w ∧
+        (∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pr i) ≫ e.hom = proj i) ∧
         ∀ i, IsPullback (pr i) (c i) wo (g i) := by
   have hw : Stacks.Morphisms.IsFiniteLocallyFreeOfRank w d :=
     Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_isPullback_of_mem_fpqcPrecoverage
       w proj hcov hpb hc
   have : IsFinite w := Stacks.Morphisms.isFinite_of_isFiniteLocallyFreeOfRank w d
   have hWc : B.Contains W :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact w T.left.property
+    Stacks.AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact w T.left.property
   -- the descended scheme as an object of the site, over `T`
   let Wleft : B.Schemes := B.obj hWc
   let w' : Wleft ⟶ T.left := B.inclusion.preimage w
   have hw' : B.inclusion.map w' = w :=
     B.inclusion.map_preimage (X := Wleft) (Y := T.left) w
-  let Wo : BigFppfOver B S hS := Over.mk (w' ≫ T.hom)
+  let Wo : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk (w' ≫ T.hom)
   let wo : Wo ⟶ T := Over.homMk w'
-  have hwo : (BigFppfOver.toScheme B S hS).map wo = w := hw'
+  have hwo : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map wo = w := hw'
   -- the projections, lifted to the site
   let pr' : ∀ i, (Zo i).left ⟶ Wleft := fun i ↦ B.inclusion.preimage (proj i)
   have hpr' : ∀ i, B.inclusion.map (pr' i) = proj i := fun i ↦
@@ -189,10 +189,10 @@ theorem exists_objectOver_isPullback_of_isPullback_toScheme
   let pr : ∀ i, Zo i ⟶ Wo := fun i ↦ Over.homMk (pr' i) (by
     change pr' i ≫ w' ≫ T.hom = (Zo i).hom
     rw [← Category.assoc, hsq i, Category.assoc, Over.w (g i), Over.w (c i)])
-  refine ⟨Wo, wo, pr, Iso.refl ((BigFppfOver.toScheme B S hS).obj Wo),
+  refine ⟨Wo, wo, pr, Iso.refl ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Wo),
     by rwa [hwo], by simpa using hwo, fun i ↦ (Category.comp_id _).trans (hpr' i), fun i ↦ ?_⟩
-  refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) ?_
-  rw [show (BigFppfOver.toScheme B S hS).map (pr i) = proj i from hpr' i, hwo]
+  refine IsPullback.of_map_of_faithful (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) ?_
+  rw [show (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (pr i) = proj i from hpr' i, hwo]
   exact hpb i
 
 /-- **A cover descended as a scheme is an object of the fibre of `ℋ_d` over `T`, and every cover
@@ -206,28 +206,28 @@ This is the shape in which
 `CategoryTheory.Functor.SieveDescentDatum.isEffective_of_chosenOverlaps` consumes a descended
 object: it asks for an object of the fibre over the base of the sieve together with a cartesian
 morphism out of each object of the datum. -/
-theorem exists_fiber_isCartesian_of_isPullback_toScheme
-    {T : BigFppfOver B S hS} {ι : Type v} {X Zo : ι → BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.exists_fiber_isCartesian_of_isPullback_toScheme
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {ι : Type v} {X Zo : ι → Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     {g : ∀ i, X i ⟶ T} {c : ∀ i, Zo i ⟶ X i}
     (hc : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((BigFppfOver.toScheme B S hS).map (c i)) d)
-    (hcov : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (X i))
-      (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T))
-    {W : Scheme.{u}} (w : W ⟶ (BigFppfOver.toScheme B S hS).obj T)
-    (proj : ∀ i, (BigFppfOver.toScheme B S hS).obj (Zo i) ⟶ W)
-    (hpb : ∀ i, IsPullback (proj i) ((BigFppfOver.toScheme B S hS).map (c i)) w
-      ((BigFppfOver.toScheme B S hS).map (g i))) :
-    ∃ (a : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber T)
-      (ζ : ∀ i, (⟨X i, Zo i, c i, hc i⟩ : FiniteCover B S hS d) ⟶ a.val),
-      ∀ i, (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsCartesian
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (c i)) d)
+    (hcov : Presieve.ofArrows (fun i ↦ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (X i))
+      (fun i ↦ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (g i)) ∈
+        Scheme.fpqcPrecoverage ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    {W : Scheme.{u}} (w : W ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)
+    (proj : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Zo i) ⟶ W)
+    (hpb : ∀ i, IsPullback (proj i) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (c i)) w
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (g i))) :
+    ∃ (a : (Stacks.AlgebraicGeometry.Stack.finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber T)
+      (ζ : ∀ i, (⟨X i, Zo i, c i, hc i⟩ : Stacks.AlgebraicGeometry.Stack.FiniteCover B S hS d) ⟶ a.val),
+      ∀ i, (Stacks.AlgebraicGeometry.Stack.finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsCartesian
         (g i) (ζ i) := by
   obtain ⟨Wo, wo, pr, -, hwo, -, -, hsq⟩ :=
-    exists_objectOver_isPullback_of_isPullback_toScheme (d := d) hc hcov w proj hpb
+    Stacks.AlgebraicGeometry.Stack.exists_objectOver_isPullback_of_isPullback_toScheme (d := d) hc hcov w proj hpb
   refine ⟨⟨⟨T, Wo, wo, hwo⟩, rfl⟩, fun i ↦ ⟨g i, pr i, hsq i⟩, fun i ↦ ?_⟩
-  refine isCartesian_of_isHomLift (g i) _ ?_
+  refine Stacks.AlgebraicGeometry.Stack.isCartesian_of_isHomLift (g i) _ ?_
   refine CategoryTheory.IsHomLift.of_fac'
-    (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) (g i) _ rfl rfl ?_
+    (Stacks.AlgebraicGeometry.Stack.finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) (g i) _ rfl rfl ?_
   change g i = eqToHom rfl ≫ g i ≫ eqToHom rfl
   simp
 

@@ -66,8 +66,8 @@ compatible with the `φₙ`. -/
 @[stacks 089A]
 public theorem exists_isProper_isAmple_algebraization (A : Type u) [CommRing A]
     [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A] {Xn : ℕ → Scheme.{u}}
-    (q : ∀ n, Xn n ⟶ adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (i : ∀ n, Xn n ⟶ Xn (n + 1))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (L : ∀ n, (Xn n).Modules) (hL : ∀ n, IsInvertibleModule (Xn n) (L n))
     (φ : ∀ n, (Scheme.Modules.pullback (i n)).obj (L (n + 1)) ≅ L n)
     (hproper : IsProper (q 0))
@@ -75,7 +75,7 @@ public theorem exists_isProper_isAmple_algebraization (A : Type u) [CommRing A]
     ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProper fX ∧
       ∃ (M : X.Modules) (hM : IsInvertibleModule X M), @IsAmple X M hM ∧
         ∃ (k : ∀ n, Xn n ⟶ X) (hk : ∀ n, i n ≫ k (n + 1) = k n),
-          (∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n)) ∧
+          (∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n)) ∧
           ∃ e : ∀ n, L n ≅ (Scheme.Modules.pullback (k n)).obj M,
             ∀ n, (φ n).hom ≫ (e n).hom =
               (Scheme.Modules.pullback (i n)).map (e (n + 1)).hom ≫
@@ -85,7 +85,7 @@ public theorem exists_isProper_isAmple_algebraization (A : Type u) [CommRing A]
     Stacks.AmpleFormalSystemAlgebraization.exists_isProjectiveMorphism_of_isAmple A I ‹_›
       (fun N =>
         AmpleFormalSystemTheorem.adicFiniteSystemAlgebraization_of_adicFiniteAlgebraAlgebraization
-          A I (ambientHom A N) (adicFiniteAlgebraAlgebraization_holds A I (ambientHom A N)))
+          A I (ambientHom A N) (AlgebraicGeometry.adicFiniteAlgebraAlgebraization_holds A I (ambientHom A N)))
       (Stacks.AmpleFormalSystemTheorem.adicMorphismRigidity_of_adicRigidity A I
         (Stacks.AdicClosedSubschemeRigidity.adicRigidity A I))
       q i hcart L hL hproper hample
@@ -96,7 +96,7 @@ public theorem exists_isProper_isAmple_algebraization (A : Type u) [CommRing A]
         exact ⟨d, hdd, Stacks.AmpleFormalSystemTheorem.powTransitionIso i L hL φ d, fun n =>
           Stacks.AmpleFormalSystemTheorem.surjective_transitionSections_of_isZero_h1 A I q i L hL
             φ hcart d n (hv n)⟩)
-  have := isProper_of_isProjectiveMorphism fX hfX
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
   obtain ⟨M, hM, hMample, e, hcomp⟩ :=
     Stacks.AmpleFormalSystemLineBundle.exists_isAmple_of_restriction_isEquivalence A I fX q i k hk
       hkcart L hL φ
@@ -104,7 +104,7 @@ public theorem exists_isProper_isAmple_algebraization (A : Type u) [CommRing A]
         (Stacks.AdicTowerRestriction.adicCanonicalTowerModuleAlgebraization A I) fX hfX k hk hkcart)
       (Stacks.AdicTowerInvert.adicTowerInvertibility A I q fX hfX k hkcart)
       (Stacks.AdicTowerAmple.adicTowerAmpleness A I q fX hfX k hkcart) hample
-  exact ⟨X, fX, isProper_of_isProjectiveMorphism fX hfX, M, hM, hMample, k, hk, hkcart, e, hcomp⟩
+  exact ⟨X, fX, AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX, M, hM, hMample, k, hk, hkcart, e, hcomp⟩
 
 end Stacks.GrothendieckAlgebraization
 

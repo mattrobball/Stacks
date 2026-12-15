@@ -53,6 +53,7 @@ isomorphism with the two maps out of `𝒪_{X,x}` is checked on `T` and extended
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -60,10 +61,11 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluation of the stalk of `f_* 𝒪_Y` at `x` on a point `y` of `Y` above `x`, followed by
 passage to the residue field of `Y` at `y`. -/
-public noncomputable def Scheme.Hom.pushforwardStalkResidueMap {X Y : Scheme.{u}} (f : Y ⟶ X)
+public noncomputable def Scheme.Hom.pushforwardStalkResidueMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     {x : X} (y : Y) (hy : f y = x) :
     (f.base _* Y.presheaf).stalk x →+* Y.residueField y :=
   ((Y.residue y).hom.comp
@@ -81,59 +83,59 @@ private theorem stalk_eqToHom_comp_germ {Z : TopCat.{u}} (G : TopCat.Presheaf Co
 
 /-- The prime of `Γ(Y, V)` attached to the point of an affine open `V` coming from a prime is
 that prime. -/
-private theorem primeIdealOf_fromSpec {Y : Scheme.{u}} {V : Y.Opens} (hV : IsAffineOpen V)
+private theorem primeIdealOf_fromSpec {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (q : PrimeSpectrum Γ(Y, V)) (hq : hV.fromSpec q ∈ V) :
     hV.primeIdealOf ⟨hV.fromSpec q, hq⟩ = q := by
-  have : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
   exact hV.fromSpec.isOpenEmbedding.injective
     (hV.fromSpec_primeIdealOf ⟨hV.fromSpec q, hq⟩)
 
 /-- The residue field of `Y` at a point of an affine open `V` is the residue field of the prime
 of `Γ(Y, V)` that the point determines. -/
-private noncomputable def residueFieldEquivResidueFieldPrime {Y : Scheme.{u}} {V : Y.Opens}
-    (hV : IsAffineOpen V) (q : PrimeSpectrum Γ(Y, V)) :
+private noncomputable def residueFieldEquivResidueFieldPrime {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (q : PrimeSpectrum Γ(Y, V)) :
     Y.residueField (hV.fromSpec q) ≃+* q.asIdeal.ResidueField :=
-  haveI : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  haveI : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
   haveI : IsIso (hV.fromSpec.stalkMap q) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp hV.isOpenImmersion_fromSpec).2 q
-  haveI : IsLocalRing ((Spec Γ(Y, V)).presheaf.stalk q) := (Spec Γ(Y, V)).isLocalRing q
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp hV.isOpenImmersion_fromSpec).2 q
+  haveI : IsLocalRing ((AlgebraicGeometry.Spec Γ(Y, V)).presheaf.stalk q) := (AlgebraicGeometry.Spec Γ(Y, V)).isLocalRing q
   haveI : IsIso (hV.fromSpec.residueFieldMap q) :=
     (IsLocalRing.ResidueField.mapEquiv
       (asIso (hV.fromSpec.stalkMap q)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
   (RingEquiv.ofBijective (hV.fromSpec.residueFieldMap q).hom
       (ConcreteCategory.bijective_of_isIso _)).trans
-    (Scheme.Spec.residueFieldIso (CommRingCat.of Γ(Y, V)) q).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of Γ(Y, V)) q).commRingCatIsoToRingEquiv
 
 /-- Read through the residue field of the corresponding prime, the residue of a germ at a point
 of an affine open is the image of the section in that residue field. -/
-private theorem residueFieldEquivResidueFieldPrime_comp_germ {Y : Scheme.{u}} {V : Y.Opens}
-    (hV : IsAffineOpen V) (q : PrimeSpectrum Γ(Y, V)) (hq : hV.fromSpec q ∈ V) :
+private theorem residueFieldEquivResidueFieldPrime_comp_germ {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (q : PrimeSpectrum Γ(Y, V)) (hq : hV.fromSpec q ∈ V) :
     (residueFieldEquivResidueFieldPrime hV q).toRingHom.comp
         ((Y.residue (hV.fromSpec q)).hom.comp
           (Y.presheaf.germ V (hV.fromSpec q) hq).hom) =
       algebraMap Γ(Y, V) q.asIdeal.ResidueField := by
   let T := Γ(Y, V)
   let j := hV.fromSpec
-  let specIso := Scheme.Spec.residueFieldIso (CommRingCat.of T) q
+  let specIso := AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of T) q
   have hNat : (j.residueFieldMap q).hom.comp (Y.residue (j q)).hom =
-      ((Spec T).residue q).hom.comp (j.stalkMap q).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.residue_residueFieldMap j q)
+      ((AlgebraicGeometry.Spec T).residue q).hom.comp (j.stalkMap q).hom :=
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residue_residueFieldMap j q)
   have hGermJ : (j.stalkMap q).hom.comp (Y.presheaf.germ V (j q) hq).hom =
-      ((Spec T).presheaf.germ (j ⁻¹ᵁ V) q hq).hom.comp (j.app V).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.germ_stalkMap j V q hq)
-  have hGlobal : ((Spec T).presheaf.germ (j ⁻¹ᵁ V) q hq).hom.comp (j.app V).hom =
-      ((Spec T).presheaf.germ ⊤ q trivial).hom.comp (Scheme.ΓSpecIso T).inv.hom := by
+      ((AlgebraicGeometry.Spec T).presheaf.germ (j ⁻¹ᵁ V) q hq).hom.comp (j.app V).hom :=
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.germ_stalkMap j V q hq)
+  have hGlobal : ((AlgebraicGeometry.Spec T).presheaf.germ (j ⁻¹ᵁ V) q hq).hom.comp (j.app V).hom =
+      ((AlgebraicGeometry.Spec T).presheaf.germ ⊤ q trivial).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso T).inv.hom := by
     rw [hV.fromSpec_app_self, CommRingCat.hom_comp, ← RingHom.comp_assoc]
     have hres := congrArg CommRingCat.Hom.hom
-      ((Spec T).presheaf.germ_res (eqToHom hV.fromSpec_preimage_self) q hq)
+      ((AlgebraicGeometry.Spec T).presheaf.germ_res (eqToHom hV.fromSpec_preimage_self) q hq)
     simp only [CommRingCat.hom_comp] at hres
     rw [hres]
   have hIso : specIso.hom.hom.comp
-      (((Spec T).residue q).hom.comp
-        (((Spec T).presheaf.germ ⊤ q trivial).hom.comp (Scheme.ΓSpecIso T).inv.hom)) =
+      (((AlgebraicGeometry.Spec T).residue q).hom.comp
+        (((AlgebraicGeometry.Spec T).presheaf.germ ⊤ q trivial).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso T).inv.hom)) =
       algebraMap T q.asIdeal.ResidueField := by
     have hInv := congrArg CommRingCat.Hom.hom
-      (Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of T) q)
+      (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of T) q)
     change specIso.inv.hom.comp (algebraMap T q.asIdeal.ResidueField) = _ at hInv
     calc
       _ = specIso.hom.hom.comp
@@ -142,8 +144,8 @@ private theorem residueFieldEquivResidueFieldPrime_comp_germ {Y : Scheme.{u}} {V
       _ = _ := by ext z; exact specIso.inv_hom_id_apply _
   have hCompose : (j.residueFieldMap q).hom.comp
       ((Y.residue (j q)).hom.comp (Y.presheaf.germ V (j q) hq).hom) =
-      ((Spec T).residue q).hom.comp
-        (((Spec T).presheaf.germ ⊤ q trivial).hom.comp (Scheme.ΓSpecIso T).inv.hom) := by
+      ((AlgebraicGeometry.Spec T).residue q).hom.comp
+        (((AlgebraicGeometry.Spec T).presheaf.germ ⊤ q trivial).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso T).inv.hom) := by
     rw [← RingHom.comp_assoc, hNat, RingHom.comp_assoc, hGermJ, hGlobal]
   refine RingHom.ext fun t => ?_
   change specIso.commRingCatIsoToRingEquiv
@@ -151,29 +153,29 @@ private theorem residueFieldEquivResidueFieldPrime_comp_germ {Y : Scheme.{u}} {V
       (((Y.residue (j q)).hom.comp (Y.presheaf.germ V (j q) hq).hom) t)) = _
   calc
     _ = specIso.commRingCatIsoToRingEquiv
-        ((((Spec T).residue q).hom.comp
-          (((Spec T).presheaf.germ ⊤ q trivial).hom.comp
-            (Scheme.ΓSpecIso T).inv.hom)) t) := by
+        ((((AlgebraicGeometry.Spec T).residue q).hom.comp
+          (((AlgebraicGeometry.Spec T).presheaf.germ ⊤ q trivial).hom.comp
+            (AlgebraicGeometry.Scheme.ΓSpecIso T).inv.hom)) t) := by
           congr 1
           exact RingHom.congr_fun hCompose t
     _ = _ := RingHom.congr_fun hIso t
 
 /-- The two maps from `𝒪_{X,x}` to the residue field of `Y` at a point above `x` -- through the
 residue field of `x`, and through the stalk of `f_* 𝒪_Y` -- agree. -/
-private theorem pushforwardStalkResidueMap_comp_algebraMap {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem pushforwardStalkResidueMap_comp_algebraMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (x : X) (y : Y) (hy : f y = x) :
     letI : Algebra (X.presheaf.stalk x) ((f.base _* Y.presheaf).stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map f.c).hom.toAlgebra
     ((f.residueFieldMap y).hom.comp
         (X.residueFieldCongr hy.symm).hom.hom).comp (X.residue x).hom =
-      (f.pushforwardStalkResidueMap y hy).comp
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkResidueMap f y hy)).comp
         (algebraMap (X.presheaf.stalk x) ((f.base _* Y.presheaf).stalk x)) := by
   subst hy
   change ((f.residueFieldMap y).hom.comp (X.residue (f y)).hom) = _
-  rw [← CommRingCat.hom_comp, Scheme.residue_residueFieldMap]
+  rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.residue_residueFieldMap]
   rfl
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegralHom f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegralHom f]
 
 /-- **The fibre of an integral morphism is the maximal spectrum of the pushforward stalk.** The
 points of `Y` above `x` correspond to the maximal ideals of the stalk at `x` of `f_* 𝒪_Y`, and
@@ -185,7 +187,7 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
     ∃ e : {y : Y // f y = x} ≃ MaximalSpectrum ((f.base _* Y.presheaf).stalk x),
       ∀ y : {y : Y // f y = x},
         ∃ ε : Y.residueField y.val ≃+* ((f.base _* Y.presheaf).stalk x ⧸ (e y).asIdeal),
-          ε.toRingHom.comp (f.pushforwardStalkResidueMap y.val y.property) =
+          ε.toRingHom.comp ((pushforwardStalkResidueMap f y.val y.property)) =
               Ideal.Quotient.mk (e y).asIdeal ∧
             (ε.toRingHom.comp ((f.residueFieldMap y.val).hom.comp
                 (X.residueFieldCongr y.property.symm).hom.hom)).comp (X.residue x).hom =
@@ -198,9 +200,9 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map f.c).hom.toAlgebra
   obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  change IsAffineOpen U at hU
+  change AlgebraicGeometry.IsAffineOpen U at hU
   let V := f ⁻¹ᵁ U
-  have hV : IsAffineOpen V := hU.preimage f
+  have hV : AlgebraicGeometry.IsAffineOpen V := hU.preimage f
   let R := Γ(X, U)
   let T := Γ(Y, V)
   let p : PrimeSpectrum R := hU.primeIdealOf ⟨x, hxU⟩
@@ -209,7 +211,7 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
   have : Algebra.IsIntegral R T :=
     Algebra.isIntegral_def.mpr fun z => f.isIntegral_app U hU z
   let : Algebra T S := (F.germ U x hxU).hom.toAlgebra
-  have : IsLocalization N S := hU.isLocalization_pushforwardStalk f hxU
+  have : IsLocalization N S := (AlgebraicGeometry.IsAffineOpen.isLocalization_pushforwardStalk (hU := hU) f hxU)
   let : Algebra R S := ((F.germ U x hxU).hom.comp (f.app U).hom).toAlgebra
   have : IsScalarTower R T S := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hmemV : ∀ y : Y, f y = x → y ∈ V := fun y hy => by
@@ -219,10 +221,10 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
   have hunder : ∀ (y : Y) (hy : f y = x),
       (hV.primeIdealOf ⟨y, hmemV y hy⟩).asIdeal.under R = p.asIdeal := by
     intro y hy
-    have h := IsAffineOpen.comap_primeIdealOf_appLE (f := f) (x := y) U hU V hV le_rfl
+    have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := f) (x := y) U hU V hV le_rfl
       (hmemV y hy)
     have happ : (f.appLE U V le_rfl).hom = (f.app U).hom :=
-      congrArg CommRingCat.Hom.hom (Scheme.Hom.appLE_eq_app f)
+      congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE_eq_app f)
     have hpoint : (⟨f y, hmemV y hy⟩ : U) = ⟨x, hxU⟩ := Subtype.ext hy
     rw [happ, hpoint] at h
     exact congrArg PrimeSpectrum.asIdeal h
@@ -240,14 +242,14 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
     have hq : (toPrime m).asIdeal.under R = p.asIdeal := by
       have := m.isMaximal
       exact IsLocalization.under_under_eq_of_isMaximal p.asIdeal m.asIdeal
-    have hspec : Spec.map (f.appLE U V le_rfl) (toPrime m) = p := by
+    have hspec : AlgebraicGeometry.Spec.map (f.appLE U V le_rfl) (toPrime m) = p := by
       apply PrimeSpectrum.ext
       change (toPrime m).asIdeal.comap (f.appLE U V le_rfl).hom = p.asIdeal
-      rw [Scheme.Hom.appLE_eq_app]
+      rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
       exact hq
     have hp := congrArg (fun g => g (toPrime m))
-      (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV (le_rfl : V ≤ f ⁻¹ᵁ U))
-    change hU.fromSpec (Spec.map (f.appLE U V le_rfl) (toPrime m)) =
+      (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV (le_rfl : V ≤ f ⁻¹ᵁ U))
+    change hU.fromSpec (AlgebraicGeometry.Spec.map (f.appLE U V le_rfl) (toPrime m)) =
       f (hV.fromSpec (toPrime m)) at hp
     rw [← hp, hspec]
     exact hU.fromSpec_primeIdealOf ⟨x, hxU⟩
@@ -284,7 +286,7 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
   have hqV : hV.fromSpec q ∈ V := hyEq ▸ hyV
   -- The residue field of `y`, read on the affine model.
   let eYSpec : Y.residueField y.val ≃+* q.asIdeal.ResidueField :=
-    (Scheme.residueFieldCongr (X := Y) hyEq.symm).commRingCatIsoToRingEquiv.trans
+    (AlgebraicGeometry.Scheme.residueFieldCongr (X := Y) hyEq.symm).commRingCatIsoToRingEquiv.trans
       (residueFieldEquivResidueFieldPrime hV q)
   -- Transport to the standard localization, where the residue field of a maximal ideal is the
   -- quotient by it.
@@ -314,7 +316,7 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
   let ε : Y.residueField y.val ≃+* (S ⧸ M) :=
     ((eYSpec.trans eLocal.toRingEquiv).trans eQuotL.symm).trans eQuot.symm
   -- Evaluation of the stalk at `y` is the quotient map, checked on `T`.
-  have hNchart : (f.pushforwardStalkResidueMap y.val y.property).comp (algebraMap T S) =
+  have hNchart : ((pushforwardStalkResidueMap f y.val y.property)).comp (algebraMap T S) =
       (Y.residue y.val).hom.comp (Y.presheaf.germ V y.val hyV).hom := by
     change ((Y.residue y.val).hom.comp
         (Y.presheaf.stalkPushforward CommRingCat f.base y.val).hom).comp
@@ -324,7 +326,7 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
     exact congrArg CommRingCat.Hom.hom
       (TopCat.Presheaf.stalkPushforward_germ CommRingCat f.base Y.presheaf U y.val
         (y.property.symm ▸ hxU))
-  have hPoint : (Scheme.residueFieldCongr (X := Y)
+  have hPoint : (AlgebraicGeometry.Scheme.residueFieldCongr (X := Y)
         hyEq.symm).commRingCatIsoToRingEquiv.toRingHom.comp
       ((Y.residue y.val).hom.comp (Y.presheaf.germ V y.val hyV).hom) =
       (Y.residue (hV.fromSpec q)).hom.comp
@@ -332,21 +334,21 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
     change (eqToHom (congrArg Y.residueField hyEq.symm)).hom.comp _ = _
     rw [← RingHom.comp_assoc, residueField_eqToHom_comp_residue Y hyEq.symm, RingHom.comp_assoc,
       stalk_eqToHom_comp_germ Y.presheaf hyEq.symm V hyV]
-  have hEvalY : (eYSpec.toRingHom.comp (f.pushforwardStalkResidueMap y.val y.property)).comp
+  have hEvalY : (eYSpec.toRingHom.comp ((pushforwardStalkResidueMap f y.val y.property))).comp
       (algebraMap T S) = algebraMap T q.asIdeal.ResidueField := by
     rw [RingHom.comp_assoc, hNchart]
     change (residueFieldEquivResidueFieldPrime hV q).toRingHom.comp
-      ((Scheme.residueFieldCongr (X := Y) hyEq.symm).commRingCatIsoToRingEquiv.toRingHom.comp
+      ((AlgebraicGeometry.Scheme.residueFieldCongr (X := Y) hyEq.symm).commRingCatIsoToRingEquiv.toRingHom.comp
         ((Y.residue y.val).hom.comp (Y.presheaf.germ V y.val hyV).hom)) = _
     rw [hPoint]
     exact residueFieldEquivResidueFieldPrime_comp_germ hV q hqV
-  have heval : ε.toRingHom.comp (f.pushforwardStalkResidueMap y.val y.property) =
+  have heval : ε.toRingHom.comp ((pushforwardStalkResidueMap f y.val y.property)) =
       Ideal.Quotient.mk M := by
     refine IsLocalization.ringHom_ext N (RingHom.ext fun t => ?_)
     change eQuot.symm (eQuotL.symm (eLocal
-      (eYSpec ((f.pushforwardStalkResidueMap y.val y.property) ((algebraMap T S) t))))) =
+      (eYSpec (((pushforwardStalkResidueMap f y.val y.property)) ((algebraMap T S) t))))) =
       Ideal.Quotient.mk M ((algebraMap T S) t)
-    have hval : eYSpec ((f.pushforwardStalkResidueMap y.val y.property) ((algebraMap T S) t)) =
+    have hval : eYSpec (((pushforwardStalkResidueMap f y.val y.property)) ((algebraMap T S) t)) =
         (algebraMap T q.asIdeal.ResidueField) t := by
       simpa using RingHom.congr_fun hEvalY t
     rw [hval, eLocal.commutes]
@@ -369,3 +371,4 @@ public theorem Scheme.Hom.exists_fibreEquivMaximalSpectrum (x : X) :
 end AlgebraicGeometry
 
 end
+end Stacks

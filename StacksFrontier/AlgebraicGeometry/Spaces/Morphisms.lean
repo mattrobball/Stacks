@@ -85,15 +85,17 @@ the source and target is imposed by clients, exactly as in the source definition
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Immersions and subspaces -/
 
@@ -103,7 +105,7 @@ immersion of schemes. -/
 @[stacks 02YU "part (1): open immersions"]
 abbrev IsOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) f
 
 /-- An open immersion of presheaves on the big fppf site is a monomorphism: it is representable
@@ -111,7 +113,7 @@ by open immersions of schemes, and those are monomorphisms. -/
 public theorem mono_of_isOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : IsOpenImmersion B S hS f) : Mono f := by
   let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have hQmono : Q ≤ MorphismProperty.monomorphisms (BigFppfOver B S hS) :=
     fun _ _ a ha => (BigFppfOver.toScheme B S hS).mono_of_mono_map
       (AlgebraicGeometry.IsOpenImmersion.le_monomorphisms _ ha)
@@ -131,7 +133,7 @@ immersion of schemes. -/
 @[stacks 02YU "part (3): closed immersions"]
 abbrev IsClosedImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) f
 
 /-- Being a closed immersion, as a property of morphisms of presheaves on the big fppf site of
@@ -140,7 +142,7 @@ morphism of algebraic spaces lives. -/
 abbrev closedImmersionPresheafProperty :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
 
 /-- **Stacks 02YU, part (4).** A subfunctor of a presheaf on the big fppf site of `S` is
@@ -156,7 +158,7 @@ schemes. -/
 @[stacks 02YU "part (5): immersions"]
 abbrev IsImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) f
 
 /-- Being an immersion, as a property of morphisms of presheaves on the big fppf site of `S`
@@ -165,7 +167,7 @@ algebraic spaces lives. -/
 abbrev immersionPresheafProperty :
     MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
 
 /-- **Stacks 02YU, part (6).** A subfunctor of a presheaf on the big fppf site of `S` is
@@ -184,13 +186,13 @@ with every étale morphism from a representable presheaf into its source is agai
 abbrev IsEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) : Prop :=
   ∀ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ F),
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ →
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (φ ≫ f)
 
-variable (P : MorphismProperty Scheme.{u})
+variable (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03MJ, condition (1).** A property `P` of scheme morphisms *holds on every
@@ -201,10 +203,10 @@ abbrev HoldsOnEveryEtaleChart (f : F ⟶ G) : Prop :=
   ∀ (U V : BigFppfOver B S hS)
       (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V),
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b →
     yoneda.map h ≫ b = a ≫ f →
     P ((BigFppfOver.toScheme B S hS).map h)
@@ -217,13 +219,13 @@ abbrev HoldsOnSurjectiveEtaleChart (f : F ⟶ G) : Prop :=
   ∃ (U V : BigFppfOver B S hS)
       (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V),
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a ∧
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b ∧
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a ∧
     yoneda.map h ≫ b = a ≫ f ∧
     P ((BigFppfOver.toScheme B S hS).map h)
@@ -238,7 +240,7 @@ abbrev IsQuasiCompactSpace (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
     CompactSpace ((BigFppfOver.toScheme B S hS).obj U) ∧
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ∧
     IsEtale B S hS f
 
@@ -253,7 +255,7 @@ theorem isQuasiCompact_yoneda_of_compact (T : BigFppfOver B S hS)
   intro A D g fst snd hpb
   have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
   have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
-  exact (inferInstance : Surjective ((BigFppfOver.toScheme B S hS).map snd))
+  exact (inferInstance : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd))
 
 /-- **Stacks 03HE.** A morphism of algebraic spaces over `S` is *quasi-compact* when every
 base change of it along a morphism from a quasi-compact algebraic space has quasi-compact
@@ -309,3 +311,4 @@ add_to_stacks 0260 CategoryTheory.Functor.category
 add_to_sga "4 I 1.1.1" CategoryTheory.Functor.category
 
 end
+end Stacks

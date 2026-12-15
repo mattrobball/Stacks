@@ -165,7 +165,7 @@ public theorem exists_moduleCat_finite_iso_tilde {X : Scheme.{u}} [IsAffine X] (
   let eF' : tilde M ≅ F' := @asIso _ _ _ _ (Scheme.Modules.fromTildeΓ F')
     (@Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent _ F' hqc)
   have : (tilde M).IsFiniteType := Stacks.SheafOfModules.isFiniteType_of_iso.{u} eF'.symm
-  exact ⟨M, (tilde_isFiniteType_iff M).mp ‹_›,
+  exact ⟨M, (AlgebraicGeometry.tilde_isFiniteType_iff M).mp ‹_›,
     ⟨(pullbackIsoOfIsoInv X.isoSpec eF').symm⟩⟩
 
 /-- Finite presentation of a sheaf of modules on a scheme is invariant under isomorphism, with

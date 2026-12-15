@@ -59,17 +59,19 @@ matches against the written-out spellings.
 * [Stacks Project, Tag 05ZB](https://stacks.math.columbia.edu/tag/05ZB), the consumer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ X) (hg : f ≫ g = 𝟙 X)
 
 /-- The unit `η : 𝒪_Y ⟶ f_*f⁻¹𝒪_Y` of the adjunction of Stacks 00YV on sheaves of commutative
@@ -167,3 +169,4 @@ theorem kernelSplitBase_comp_apply (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

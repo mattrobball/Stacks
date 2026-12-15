@@ -89,7 +89,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
   Stacks.Algebraization.sectionsModuleΓ Stacks.Algebraization.sectionsModuleΓSheaf
   Stacks.Algebraization.sectionsSMulCommClassΓ Stacks.Algebraization.monoSubmoduleι
   Stacks.Algebraization.sectionsModuleΓPresheaf
@@ -141,7 +141,7 @@ public theorem smul_mem_range_of_cokernel_eq_bot_affine {K : Y.IdealSheafData} {
 private theorem isQuasicoherent_obj_of_coherentModules
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf) :
     G.obj.IsQuasicoherent := by
-  have : G.obj.IsCoherent := G.property
+  have : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   exact (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G.obj).1
 
 /-! ### The levels of a completed morphism -/
@@ -172,22 +172,23 @@ public theorem idealPowerMultiple_cokernel_completionFunctor_map_eq_bot {t : ℕ
     (hcok : idealPowerMultiple K t (cokernel (C := Y.Modules) c.hom) = ⊥) (n : ℕ) :
     idealPowerMultiple K t
       (cokernel (((completionFunctor Y J).map c).hom.app (op n))) = ⊥ := by
-  have hGc : G.obj.IsCoherent := G.property
-  have hHc : H.obj.IsCoherent := H.property
+  have hGc : (Root.SheafOfModules.IsCoherent G.obj) := G.property
+  have hHc : (Root.SheafOfModules.IsCoherent H.obj) := H.property
   have hGq := isQuasicoherent_obj_of_coherentModules G
   have hHq := isQuasicoherent_obj_of_coherentModules H
   set β := ((completionFunctor Y J).map c).hom.app (op n) with hβ
-  have hGn : (((completionFunctor Y J).obj G).obj.obj (op n)).IsCoherent :=
+  have hGn : (Root.SheafOfModules.IsCoherent (((completionFunctor Y J).obj G).obj.obj (op n))) :=
     ((completionFunctor Y J).obj G).property.1 n
-  have hHn : (((completionFunctor Y J).obj H).obj.obj (op n)).IsCoherent :=
+  have hHn : (Root.SheafOfModules.IsCoherent (((completionFunctor Y J).obj H).obj.obj (op n))) :=
     ((completionFunctor Y J).obj H).property.1 n
   have hGnq : (((completionFunctor Y J).obj G).obj.obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have hHnq : (((completionFunctor Y J).obj H).obj.obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
-  have hCc : (cokernel β).IsCoherent := AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel β
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel β)) := AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel β
   have hCq : (cokernel β).IsQuasicoherent :=
-    (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
+    (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent Y
+      (cokernel β) hCc).1
   have hepi : Epi (C := Y.Modules) (cokernel.π β) := coequalizer.π_epi
   refine idealPowerMultiple_eq_bot_of_affine_sections_annihilated fun U r hr z => ?_
   obtain ⟨w, hw⟩ :=
@@ -225,8 +226,8 @@ public theorem idealPowerMultiple_kernel_completionFunctor_map_eq_bot {t : ℕ}
     (hcok : idealPowerMultiple K t (cokernel (C := Y.Modules) c.hom) = ⊥) (n : ℕ) :
     idealPowerMultiple K (2 * t)
       (kernel (((completionFunctor Y J).map c).hom.app (op n))) = ⊥ := by
-  have hGc : G.obj.IsCoherent := G.property
-  have hHc : H.obj.IsCoherent := H.property
+  have hGc : (Root.SheafOfModules.IsCoherent G.obj) := G.property
+  have hHc : (Root.SheafOfModules.IsCoherent H.obj) := H.property
   have hGq := isQuasicoherent_obj_of_coherentModules G
   have hHq := isQuasicoherent_obj_of_coherentModules H
   set β := ((completionFunctor Y J).map c).hom.app (op n) with hβ

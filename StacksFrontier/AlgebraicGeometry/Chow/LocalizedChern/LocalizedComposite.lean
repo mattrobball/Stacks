@@ -76,7 +76,7 @@ applied in that form, and Stacks 0GUI and 0GUG are not needed as separate statem
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -95,7 +95,7 @@ list `[i_n, …, i_2]` and the first index `i_1`: `Z_{i_1}` for the empty list, 
 `Z_i ×_X (Z_{i_m} ∩ ⋯ ∩ Z_{i_1})` for `i :: [i_m, …, i_2]`, together with its morphism to `X`. -/
 def iteratedIntersection (i₁ : ι) : List ι → Σ Y : Scheme.{u}, Y ⟶ X
   | [] => ⟨Z i₁, z i₁⟩
-  | i :: L => ⟨pullback (z i) (iteratedIntersection i₁ L).2,
+  | i :: L => ⟨Limits.pullback (z i) (iteratedIntersection i₁ L).2,
       pullback.fst (z i) (iteratedIntersection i₁ L).2 ≫ z i⟩
 
 /-- The iterated intersection of closed subschemes is a closed subscheme. -/
@@ -226,7 +226,7 @@ abbrev modificationSituationOf (p : ℕ)
   base := C
   X := W
   a := modificationProjection f b ≫ f
-  Z := pullback (modificationProjection f b) z
+  Z := Limits.pullback (modificationProjection f b) z
   i := pullback.fst (modificationProjection f b) z
   E := Q
   p := p

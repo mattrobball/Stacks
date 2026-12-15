@@ -38,15 +38,17 @@ each declaration here restating one of them carries its name with the suffix `_u
 them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -156,7 +158,7 @@ object of the 2-category of categories fibred in groupoids over the big fppf sit
 Unconditional: no presentation of Curves as an algebraic stack (Tag 0D5A) and no part of \
 Tag 04S6 is assumed"]
 def nodalCurvesFiberedCategory :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesFullSubcategoryFibered B hZ (isNodalCurveFamily B hZ)
     (fun a h => isNodalCurveFamily_of_hom B hZ a h)
 
@@ -224,7 +226,7 @@ one. Unconditional: no presentation of Curves as an algebraic stack (Tag 0D5A) a
 Tag 04S6 is assumed"]
 theorem lifts_nodalCurvesInclusion_iff (F : CurveFamily B hZ) :
     (∃ Y : (nodalCurvesFiberedCategory B hZ).based.obj,
-        (CatFiberedInGroupoids.homFunctor (nodalCurvesInclusion B hZ)).obj Y = F) ↔
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (nodalCurvesInclusion B hZ)).obj Y = F) ↔
       Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ F.toBase.hom :=
   lifts_curvesFullSubcategoryInclusion_iff B hZ (isNodalCurveFamily B hZ)
     (isNodalCurveFamily_of_hom B hZ) F
@@ -232,3 +234,4 @@ theorem lifts_nodalCurvesInclusion_iff (F : CurveFamily B hZ) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -73,13 +73,15 @@ here, as throughout this chapter. The source has no universes.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u' v' a'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -143,9 +145,9 @@ theorem isIso_rightDerivedExtensionUnit_app
   have := hasPointwiseRightDerivedFunctor_of_hasKInjectiveResolutions
     (hasKInjectiveResolutions_dg.{u, v, w} A) T
   have := isRightDerivedFunctor_rightDerivedExtension T
-  exact (Functor.LeftExtension.mk _ (rightDerivedExtensionUnit T)).isIso_hom_app_of_bijective
+  exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (rightDerivedExtensionUnit T))
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor _ _
-      (quasiIsomorphisms.{u, v, max u v w} A) _)
+      (quasiIsomorphisms.{u, v, max u v w} A) _))
     fun Y => bijective_toDerivedCategory_map (hasKInjectiveResolutions_dg.{u, v, w} A) Y hI.2 hI.1
 
 /-- The identification, at a graded injective K-injective right differential graded module `I`, of
@@ -319,7 +321,7 @@ functor of `T`. -/
 theorem isRightDerivedFunctor_rigidRightDerivedExtension :
     (rigidRightDerivedExtension T).IsRightDerivedFunctor (rigidRightDerivedExtensionUnit T)
       (quasiIsomorphisms.{u, v, max u v w} A) := by
-  refine Functor.isRightDerivedFunctor_of_coresolutions
+  refine CategoryTheory.Functor.isRightDerivedFunctor_of_coresolutions
     (L := toDerivedCategory.{u, v, max u v w} A) (quasiIsomorphisms.{u, v, max u v w} A) _
     (fun Z => IsKInjective Z.as ∧ GradedInjective Z.as) (exists_quasiIso_isDGInjective A)
     (fun I hI Y => bijective_toDerivedCategory_map (hasKInjectiveResolutions_dg.{u, v, w} A) Y
@@ -475,3 +477,4 @@ end DerivedInternalHomAndPushforward
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

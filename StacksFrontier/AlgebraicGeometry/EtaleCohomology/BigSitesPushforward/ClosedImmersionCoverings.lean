@@ -38,7 +38,8 @@ displayed equations record that the covering maps are morphisms over the closed 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -230,3 +231,4 @@ public theorem exists_syntomic_zariskiCover_baseChange_of_isClosedImmersion
         simp [q]
 
 end AlgebraicGeometry
+end Stacks

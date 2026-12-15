@@ -78,9 +78,10 @@ of their own.
 * [Stacks Project, Tag 04GZ](https://stacks.math.columbia.edu/tag/04GZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.OverPresheafAux
+open _root_.CategoryTheory Opposite CategoryTheory.OverPresheafAux
 
 universe v₁ u₁ v u
 
@@ -143,7 +144,7 @@ This is the adjunction of Stacks 0791 for the same equivalence as
 noncomputable def localizationShriekAdjunction :
     (localizationEquivalence X F).functor ⋙ Over.forget F ⊣
       (sheafLocalizationMorphism X F).toToposHom.inverseImage :=
-  F.property.sheafEquivalenceCostructuredArrowYoneda.shriek
+  (CategoryTheory.Presheaf.IsSheaf.sheafEquivalenceCostructuredArrowYoneda F.property).shriek
 
 /-- `localizationShriekAdjunction` in existence form. -/
 theorem localization_shriek :
@@ -176,17 +177,17 @@ theorem forget_localizationInverseImageIso_hom_app (G : X.Topos) :
         (forgetAdjToOver F).counit.app G =
       (localizationShriekAdjunction X F).counit.app G := by
   refine Eq.trans (Adjunction.rightAdjointUniq_hom_app_counit
-    (Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property) (forgetAdjToOver F) G) ?_
-  change (Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G =
+    (CategoryTheory.Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property) (forgetAdjToOver F) G) ?_
+  change (CategoryTheory.Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G =
       (Over.forget F).map ((localizationEquivalence X F).functor.map
           ((localizationEquivalence X F).unit.app
             ((sheafLocalizationMorphism X F).toToposHom.inverseImage.obj G))) ≫
         (Over.forget F).map ((localizationEquivalence X F).counit.app
             ((localizationEquivalence X F).functor.obj
               ((sheafLocalizationMorphism X F).toToposHom.inverseImage.obj G))) ≫
-          (Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G
+          (CategoryTheory.Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G
   exact (congrArg (fun z => (Over.forget F).map z ≫
-        (Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G)
+        (CategoryTheory.Stacks.Topos.Localized.forgetAdjunction F.obj X.J F.property).counit.app G)
       ((localizationEquivalence X F).functor_unit_comp
         ((sheafLocalizationMorphism X F).toToposHom.inverseImage.obj G))).symm.trans
     (Functor.map_comp_assoc (Over.forget F) _ _ _)
@@ -207,7 +208,7 @@ theorem localizationInverseImageIso_eq
     (h : ∀ G : X.Topos, (Over.forget F).map (Ψ.hom.app G) ≫ (forgetAdjToOver F).counit.app G =
       (localizationShriekAdjunction X F).counit.app G) :
     Ψ = localizationInverseImageIso X F :=
-  Iso.ext_of_left_comp_forgetAdjToOver_counit fun G ↦
+  CategoryTheory.Iso.ext_of_left_comp_forgetAdjToOver_counit fun G ↦
     (h G).trans (forget_localizationInverseImageIso_hom_app X F G).symm
 
 /-! ### Transposing a morphism out of a slice object onto its fibre sheaf -/
@@ -238,7 +239,7 @@ theorem app_fibreTranspose (T : Over F) (G : X.Topos) (β : T.left ⟶ G)
     ((localizationEquivalence_fibers X F).inv.app T ≫
         (fibreTranspose X F T G β).hom).app (op Z) p =
       β.hom.app (op Z.left) p.val :=
-  F.property.app_fibers_inv_comp_homEquiv_shriek T G β Z p
+  (CategoryTheory.Presheaf.IsSheaf.app_fibers_inv_comp_homEquiv_shriek F.property T G β Z p)
 
 /-- **The lower shriek counit recovers a section from its fibre coordinate.** A section `w` of
 `j⁻¹G` over an element `(U, s)` of `F` is, by the unit of the equivalence and the fibre
@@ -276,7 +277,7 @@ theorem counit_app_val_app_fibers_hom_unit (G : X.Topos) (Y : CostructuredArrow 
         (CategoryTheory.evaluation (elementSite X F)ᵒᵖ (Type v)).obj (op Y)).mapIso
           ((localizationEquivalence X F).unitIso.app
             ((X.sheafLocalizationMorphism F).toToposHom.inverseImage.obj G))) v
-  refine (F.property.app_fibers_inv_comp_unitInv G Y _).symm.trans ?_
+  refine ((CategoryTheory.Presheaf.IsSheaf.app_fibers_inv_comp_unitInv F.property G Y _)).symm.trans ?_
   change ((localizationEquivalence X F).unitInv.app
         ((X.sheafLocalizationMorphism F).toToposHom.inverseImage.obj G)).hom.app (op Y)
       (((localizationEquivalence_fibers X F).inv.app
@@ -337,10 +338,11 @@ theorem fibreTranspose_shriek_counit (G : X.Topos) :
       ((X.sheafLocalizationMorphism F).toToposHom.inverseImage.obj G))).inv)).1 ?_
   ext Z p
   obtain ⟨Z⟩ := Z
-  exact (F.property.app_fibers_inv_comp_homEquiv_shriek _ G
-      ((X.localizationShriekAdjunction F).counit.app G) Z p).trans
-    (F.property.app_fibers_inv_comp_unitInv G Z p).symm
+  exact ((CategoryTheory.Presheaf.IsSheaf.app_fibers_inv_comp_homEquiv_shriek F.property _ G
+      ((X.localizationShriekAdjunction F).counit.app G) Z p)).trans
+    ((CategoryTheory.Presheaf.IsSheaf.app_fibers_inv_comp_unitInv F.property G Z p)).symm
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

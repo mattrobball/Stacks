@@ -39,11 +39,13 @@ comparison of left adjoints.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Slice
 
@@ -73,12 +75,12 @@ private theorem pullbackCounit_isIso_of_full_faithful
     [HasWeakSheafify J A]
     [∀ G : (Over X)ᵒᵖ ⥤ A, (Over.map f).op.HasPointwiseRightKanExtension G]
     (F : Sheaf J A) :
-    IsIso (((Over.map f).sheafAdjunctionPullbackCocontinuous A J K).counit.app F) := by
+    IsIso (((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f) A J K)).counit.app F) := by
   have : (Over.map f).Full := overMapFullOfMono f
   have : (Over.map f).Faithful := overMapFaithfulOfMono f
-  have := Functor.isIso_sheafAdjunctionCocontinuous_counit (Over.map f) A J K
+  have := CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit (Over.map f) A J K
   rw [← Adjunction.leftAdjointUniq_hom_app_counit
-    ((Over.map f).sheafAdjunctionPullbackCocontinuous A J K)
+    ((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f) A J K))
     ((Over.map f).sheafAdjunctionCocontinuous A J K)]
   infer_instance
 
@@ -130,3 +132,4 @@ public theorem bigFppfMorphism_counit_isIso
   pullbackCounit_isIso_of_full_faithful f _ _ F
 
 end AlgebraicGeometry
+end Stacks

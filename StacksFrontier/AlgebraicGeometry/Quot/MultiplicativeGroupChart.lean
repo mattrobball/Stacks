@@ -58,55 +58,58 @@ components are pullback of the coordinate by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The integral multiplicative group is surjective onto `Spec ℤ`.** Evaluation at `T = 1` is
 a retraction of the inclusion of constants, so the structure morphism has a section. -/
 theorem surjective_multiplicativeGroupULift :
-    Surjective (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ))) := by
+    AlgebraicGeometry.Surjective (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
   let e : LaurentPolynomial (ULift.{u} ℤ) →+* ULift.{u} ℤ :=
     LaurentPolynomial.eval₂ (RingHom.id _) 1
   have he : (CommRingCat.ofHom (LaurentPolynomial.C (R := ULift.{u} ℤ)) ≫
       CommRingCat.ofHom e) = 𝟙 _ := by
     ext r
     simp [e, LaurentPolynomial.eval₂_C]
-  have : Surjective (Spec.map (CommRingCat.ofHom e) ≫
-      (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ)))) := by
-    change Surjective (Spec.map (CommRingCat.ofHom e) ≫
-      Spec.map (CommRingCat.ofHom LaurentPolynomial.C))
-    rw [← Spec.map_comp, he, Spec.map_id]
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫
+      (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) := by
+    change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C))
+    rw [← AlgebraicGeometry.Spec.map_comp, he, AlgebraicGeometry.Spec.map_id]
     infer_instance
-  exact Surjective.of_comp (Spec.map (CommRingCat.ofHom e)) _
+  exact AlgebraicGeometry.Surjective.of_comp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e)) _
 
 /-- The multiplicative group over a scheme is smooth over it. -/
-instance (X : Scheme.{u}) : Smooth (multiplicativeGroupBaseChange X ↘ X) :=
+instance (X : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Smooth (multiplicativeGroupBaseChange X ↘ X) :=
   smooth_multiplicativeGroupBaseChange X
 
 /-- The multiplicative group over a scheme is surjective onto it, by base change from
 `Spec ℤ`. -/
-instance surjective_multiplicativeGroupBaseChange (X : Scheme.{u}) :
-    Surjective (multiplicativeGroupBaseChange X ↘ X) :=
+instance surjective_multiplicativeGroupBaseChange (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Surjective (multiplicativeGroupBaseChange X ↘ X) :=
   have := surjective_multiplicativeGroupULift.{u}
-  inferInstanceAs (Surjective (pullback.snd _ _))
+  inferInstanceAs (AlgebraicGeometry.Surjective (pullback.snd _ _))
 
 /-- The multiplicative group over a scheme is affine over it, by base change from the morphism
 of affine schemes `Spec ℤ[T, T⁻¹] ⟶ Spec ℤ`. -/
 @[sga "3 IX 2.1" "a, special case"]
-instance isAffineHom_multiplicativeGroupBaseChange (X : Scheme.{u}) :
-    IsAffineHom (multiplicativeGroupBaseChange X ↘ X) :=
-  have : IsAffineHom (multiplicativeGroupULift.{u} ↘ Spec (.of (ULift.{u} ℤ))) :=
-    inferInstanceAs (IsAffineHom (Spec.map (CommRingCat.ofHom LaurentPolynomial.C)))
-  isAffineHom_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _) this
+instance isAffineHom_multiplicativeGroupBaseChange (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsAffineHom (multiplicativeGroupBaseChange X ↘ X) :=
+  have : AlgebraicGeometry.IsAffineHom (multiplicativeGroupULift.{u} ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom LaurentPolynomial.C)))
+  AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _) this
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The multiplicative group `𝐆_m × c` over an object `c` of the site**, as an object of the
 site. Its underlying scheme is the multiplicative group over the scheme of `c`, which satisfies
@@ -136,17 +139,17 @@ theorem toScheme_map_multiplicativeGroupChartHom (c : BigFppfOver B S hS) :
 projection to the integral multiplicative group, an invertible global function. -/
 def multiplicativeGroupChartCoordinate (c : BigFppfOver B S hS) :
     (Γ((BigFppfOver.toScheme B S hS).obj (multiplicativeGroupChart c), ⊤))ˣ :=
-  multiplicativeGroupPointUnit (pullback.fst (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-    (specULiftZIsTerminal.from ((BigFppfOver.toScheme B S hS).obj c)))
+  multiplicativeGroupPointUnit (pullback.fst (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+    (AlgebraicGeometry.specULiftZIsTerminal.from ((BigFppfOver.toScheme B S hS).obj c)))
 
 /-- The projection `𝐆_m × c ⟶ c` is smooth. -/
 instance smooth_multiplicativeGroupChartHom (c : BigFppfOver B S hS) :
-    Smooth ((BigFppfOver.toScheme B S hS).map (multiplicativeGroupChartHom c)) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (multiplicativeGroupChartHom c)) :=
   smooth_multiplicativeGroupBaseChange _
 
 /-- The projection `𝐆_m × c ⟶ c` is surjective. -/
 instance surjective_multiplicativeGroupChartHom (c : BigFppfOver B S hS) :
-    Surjective ((BigFppfOver.toScheme B S hS).map (multiplicativeGroupChartHom c)) :=
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (multiplicativeGroupChartHom c)) :=
   surjective_multiplicativeGroupBaseChange _
 
 /-- The projection `𝐆_m × c ⟶ c` is affine. -/
@@ -167,7 +170,7 @@ theorem existsUnique_multiplicativeGroupChart_lift (c : BigFppfOver B S hS)
   let R := multiplicativeGroupBaseChangeRepresentsGlobalUnits X
   let T : Over X := Over.mk ((BigFppfOver.toScheme B S hS).map k)
   let a' : (globalUnits X ⋙ forget GrpCat).obj (Opposite.op T) := a
-  have hR : ∀ f : T ⟶ Scheme.asOver (multiplicativeGroupBaseChange X) X,
+  have hR : ∀ f : T ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange X) X,
       (R.homEquiv f).val = f.left.appTop (multiplicativeGroupChartCoordinate c).val := by
     intro f
     have := baseChangePointsIsoGlobalUnits_hom_app X (Opposite.op T) f
@@ -178,7 +181,7 @@ theorem existsUnique_multiplicativeGroupChart_lift (c : BigFppfOver B S hS)
   have hext : ∀ {W : BigFppfOver B S hS} {g g' : V ⟶ W},
       (BigFppfOver.toScheme B S hS).map g = (BigFppfOver.toScheme B S hS).map g' → g = g' :=
     fun h => Over.OverMorphism.ext (ObjectProperty.hom_ext _ h)
-  let toG : (T ⟶ Scheme.asOver (multiplicativeGroupBaseChange X) X) →
+  let toG : (T ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange X) X) →
       (V ⟶ multiplicativeGroupChart c) := fun f =>
     Over.homMk ⟨f.left⟩ (by
       apply ObjectProperty.hom_ext
@@ -192,7 +195,7 @@ theorem existsUnique_multiplicativeGroupChart_lift (c : BigFppfOver B S hS)
   refine ⟨toG (R.homEquiv.symm a'),
     ⟨htoG _, (hR _).symm.trans (congrArg Units.val (R.homEquiv.apply_symm_apply a'))⟩, ?_⟩
   rintro g ⟨hg, hga⟩
-  let f : T ⟶ Scheme.asOver (multiplicativeGroupBaseChange X) X :=
+  let f : T ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange X) X :=
     Over.homMk ((BigFppfOver.toScheme B S hS).map g) (by
       change (BigFppfOver.toScheme B S hS).map g ≫
         (BigFppfOver.toScheme B S hS).map (multiplicativeGroupChartHom c) = _
@@ -205,3 +208,4 @@ theorem existsUnique_multiplicativeGroupChart_lift (c : BigFppfOver B S hS)
   rfl
 
 end AlgebraicGeometry.Space
+end Stacks

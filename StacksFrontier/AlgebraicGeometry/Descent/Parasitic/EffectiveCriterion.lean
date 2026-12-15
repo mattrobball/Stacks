@@ -47,13 +47,15 @@ with `R` and `A` in a single universe, while everything here keeps them independ
 * [Stacks Project, Tag 039W](https://stacks.math.columbia.edu/tag/039W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite TensorProduct
 
 universe u v w
 
 namespace ModuleCat.DescentData
+open scoped _root_.ModuleCat
 
 
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
@@ -69,7 +71,7 @@ public def cosimplicialH0 : Type _ :=
       ((((ModuleCat.descentCosimplicialModuleFunctor R A).obj D).map
         (SimplexCategory.δ (1 : Fin 2)).op.op).hom x)}
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 section
 
@@ -130,19 +132,19 @@ identity of `A` along every leg. -/
 private noncomputable def cechLegRetraction (n : SimplexCategory) :
     (AlgebraicTopology.algebraMapArrow R A).cechConerve.obj n ⟶
       (AlgebraicTopology.algebraMapArrow R A).right :=
-  WidePushout.desc (arrows := Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
     (AlgebraicTopology.algebraMapArrow R A).hom (fun _ => 𝟙 _) (fun _ => Category.comp_id _)
 
 private theorem cechι_comp_cechLegRetraction (n : SimplexCategory) (i : Fin (n.len + 1)) :
-    Arrow.cechι (f := AlgebraicTopology.algebraMapArrow R A) n i ≫ cechLegRetraction R A n =
+    CategoryTheory.Arrow.cechι (f := AlgebraicTopology.algebraMapArrow R A) n i ≫ cechLegRetraction R A n =
       𝟙 _ :=
-  WidePushout.ι_desc (Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n) _ _ _ i
+  WidePushout.ι_desc (CategoryTheory.Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n) _ _ _ i
 
 private theorem cechLeg_zero_surjective :
     Function.Surjective (ModuleCat.cechLeg R A ⟨0⟩ (Fin.last 0)) := by
   have h : cechLegRetraction R A ⟨0⟩ ≫
-      Arrow.cechι (f := AlgebraicTopology.algebraMapArrow R A) ⟨0⟩ (Fin.last 0) = 𝟙 _ := by
-    apply Arrow.cech_hom_ext
+      CategoryTheory.Arrow.cechι (f := AlgebraicTopology.algebraMapArrow R A) ⟨0⟩ (Fin.last 0) = 𝟙 _ := by
+    apply CategoryTheory.Arrow.cech_hom_ext
     intro i
     have hi : i = Fin.last 0 := by
       change i = (0 : Fin 1)
@@ -565,3 +567,4 @@ of its zeroth cohomology is an isomorphism. -/
 end ModuleCat.DescentData
 
 end
+end Stacks

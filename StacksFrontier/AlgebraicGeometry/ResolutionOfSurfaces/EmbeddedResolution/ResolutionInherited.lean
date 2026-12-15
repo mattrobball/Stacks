@@ -70,23 +70,23 @@ subscheme it is the blowup of the subscheme there ([Stacks, Tag 080E]), which is
 surjective, so it cannot raise the dimension ([Stacks, Tag 02JF]); and the subscheme has
 dimension at least one because the centre is a closed point whose closure is not everything —
 were it everything, the centre would be the zero ideal sheaf and the blowup empty. -/
-public theorem topologicalKrullDim_eq_one_of_transformIdeal {X : Scheme.{u}} [IsNoetherian X]
-    (I : X.IdealSheafData) [IsIntegral I.subscheme] (p : X) (hp : IsClosed ({p} : Set X))
-    (h : topologicalKrullDim (transformIdeal I p hp).subscheme = 1) :
+public theorem topologicalKrullDim_eq_one_of_transformIdeal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] (p : X) (hp : IsClosed ({p} : Set X))
+    (h : topologicalKrullDim (AlgebraicGeometry.transformIdeal I p hp).subscheme = 1) :
     topologicalKrullDim I.subscheme = 1 := by
-  have : IsNoetherian I.subscheme := isNoetherian_subscheme I
+  have : AlgebraicGeometry.IsNoetherian I.subscheme := AlgebraicGeometry.isNoetherian_subscheme I
   have : IsLocallyNoetherian I.subscheme := IsNoetherian.toIsLocallyNoetherian
   have : IrreducibleSpace I.subscheme := irreducibleSpace_of_isIntegral I.subscheme
   by_cases hIp : p ∈ I.support
   · obtain ⟨y, rfl⟩ : ∃ y : I.subscheme, I.subschemeι y = p := ⟨⟨p, hIp⟩, rfl⟩
-    have hy : IsClosed ({y} : Set I.subscheme) := isClosed_singleton_of_subschemeι_eq I hp y rfl
-    obtain ⟨d⟩ := nonempty_transformIdeal_subscheme_iso_blowUp I y hy hp
-    have hBl : topologicalKrullDim (blowUp (centerIdeal y hy)) = 1 :=
-      (topologicalKrullDim_eq_of_iso d).symm.trans h
-    have hNE : Nonempty (blowUp (centerIdeal y hy)) := by
+    have hy : IsClosed ({y} : Set I.subscheme) := AlgebraicGeometry.isClosed_singleton_of_subschemeι_eq I hp y rfl
+    obtain ⟨d⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_blowUp I y hy hp
+    have hBl : topologicalKrullDim (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal y hy)) = 1 :=
+      (AlgebraicGeometry.topologicalKrullDim_eq_of_iso d).symm.trans h
+    have hNE : Nonempty (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal y hy)) := by
       by_contra hcon
       rw [not_nonempty_iff] at hcon
-      have hemp : IsEmpty (IrreducibleCloseds (blowUp (centerIdeal y hy))) :=
+      have hemp : IsEmpty (IrreducibleCloseds (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal y hy))) :=
         ⟨fun Z => Z.isIrreducible'.nonempty.elim fun z _ => hcon.false z⟩
       rw [topologicalKrullDim, Order.krullDim_eq_bot_iff.mpr hemp] at hBl
       exact absurd hBl (by simp)
@@ -95,28 +95,28 @@ public theorem topologicalKrullDim_eq_one_of_transformIdeal {X : Scheme.{u}} [Is
       have htop : (⟨{y}, hy⟩ : Closeds I.subscheme) = ⊤ := by
         apply SetLike.coe_injective
         simpa using hu
-      have hbot : centerIdeal y hy = ⊥ := by
-        rw [centerIdeal, htop, Scheme.IdealSheafData.vanishingIdeal_top, Scheme.nilradical_eq_bot]
+      have hbot : AlgebraicGeometry.centerIdeal y hy = ⊥ := by
+        rw [AlgebraicGeometry.centerIdeal, htop, Scheme.IdealSheafData.vanishingIdeal_top, Scheme.nilradical_eq_bot]
       rw [hbot] at hNE
-      exact (isEmpty_blowUp_bot _).false hNE.some
+      exact (AlgebraicGeometry.isEmpty_blowUp_bot _).false hNE.some
     have hgne : genericPoint I.subscheme ≠ y := by
       intro he
       refine hyne ?_
       rw [← hy.closure_eq, ← he, genericPoint_closure]
     have h1 : (1 : WithBot ℕ∞) ≤ topologicalKrullDim I.subscheme :=
       one_le_topologicalKrullDim_of_specializes_of_ne (genericPoint_specializes y) hgne
-    have hsurj : Function.Surjective (blowUpToBase (centerIdeal y hy)).base :=
-      surjective_blowUpToBase_of_support_ne_univ _ (by
-        rw [centerIdeal, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    have hsurj : Function.Surjective (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal y hy)).base :=
+      AlgebraicGeometry.surjective_blowUpToBase_of_support_ne_univ _ (by
+        rw [AlgebraicGeometry.centerIdeal, Scheme.IdealSheafData.coe_support_vanishingIdeal]
         exact hyne)
     have hle := Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap
-      (blowUpToBase (centerIdeal y hy)).base (blowUpToBase (centerIdeal y hy)).continuous hsurj
-      (Or.inl (blowUpToBase (centerIdeal y hy)).isClosedMap.specializingMap)
+      (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal y hy)).base (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal y hy)).continuous hsurj
+      (Or.inl (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal y hy)).isClosedMap.specializingMap)
     rw [hBl] at hle
     exact le_antisymm hle h1
-  · obtain ⟨e⟩ := nonempty_transformIdeal_subscheme_iso_self I p hp
-      (transformToCurve_isIso_of_notMem_support I p hp hIp)
-    exact (topologicalKrullDim_eq_of_iso e).symm.trans h
+  · obtain ⟨e⟩ := AlgebraicGeometry.nonempty_transformIdeal_subscheme_iso_self I p hp
+      (AlgebraicGeometry.transformToCurve_isIso_of_notMem_support I p hp hIp)
+    exact (AlgebraicGeometry.topologicalKrullDim_eq_of_iso e).symm.trans h
 
 end Stacks.ResolutionOfSurfaces
 

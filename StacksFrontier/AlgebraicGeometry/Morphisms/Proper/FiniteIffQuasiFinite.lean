@@ -35,6 +35,7 @@ morphism.
 * [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,23 +43,24 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a morphism of schemes `f : X ⟶ S` the following are equivalent: `f` is finite; `f` is
 proper with finite fibres; `f` is proper and locally quasi-finite; `f` is universally closed,
 separated, locally of finite type and has finite fibres. The fibre over `s` is its underlying set
 `f ⁻¹' {s}`. -/
 @[stacks 02LS, ega "III 4.4.11" "more general", ega "IV 18.12.4"]
-theorem IsFinite.tfae_isProper_locallyQuasiFinite {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem IsFinite.tfae_isProper_locallyQuasiFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     List.TFAE
-      [IsFinite f,
-        IsProper f ∧ ∀ s : S, (f ⁻¹' {s}).Finite,
-        IsProper f ∧ LocallyQuasiFinite f,
-        UniversallyClosed f ∧ IsSeparated f ∧ LocallyOfFiniteType f ∧
+      [AlgebraicGeometry.IsFinite f,
+        AlgebraicGeometry.IsProper f ∧ ∀ s : S, (f ⁻¹' {s}).Finite,
+        AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.LocallyQuasiFinite f,
+        AlgebraicGeometry.UniversallyClosed f ∧ AlgebraicGeometry.IsSeparated f ∧ AlgebraicGeometry.LocallyOfFiniteType f ∧
           ∀ s : S, (f ⁻¹' {s}).Finite] := by
-  tfae_have 1 ↔ 3 := IsFinite.iff_isProper_and_locallyQuasiFinite f
+  tfae_have 1 ↔ 3 := AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite f
   tfae_have 2 ↔ 3 :=
-    ⟨fun ⟨_, h⟩ ↦ ⟨inferInstance, locallyQuasiFinite_iff_finite_preimage_singleton.mpr h⟩,
-      fun ⟨_, h⟩ ↦ ⟨inferInstance, locallyQuasiFinite_iff_finite_preimage_singleton.mp h⟩⟩
+    ⟨fun ⟨_, h⟩ ↦ ⟨inferInstance, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton.mpr h⟩,
+      fun ⟨_, h⟩ ↦ ⟨inferInstance, AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton.mp h⟩⟩
   tfae_have 2 ↔ 4 :=
     ⟨fun ⟨_, h⟩ ↦ ⟨inferInstance, inferInstance, inferInstance, h⟩, fun ⟨_, _, _, h⟩ ↦ ⟨⟨⟩, h⟩⟩
   tfae_finish
@@ -66,3 +68,4 @@ theorem IsFinite.tfae_isProper_locallyQuasiFinite {X S : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

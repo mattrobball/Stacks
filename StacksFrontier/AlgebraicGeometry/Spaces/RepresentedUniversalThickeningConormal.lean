@@ -152,13 +152,15 @@ sheaf of modules on a scheme.
 * [Stacks Project, Tag 06CB](https://stacks.math.columbia.edu/tag/06CB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two readings of an isomorphism inverted on one side -/
 
@@ -204,7 +206,7 @@ composition comparison `AlgebraicGeometry.Space.modulePullbackCompIso` cannot be
 in place within the heartbeat budget.  Here there is nothing to unfold, and the concrete statement
 below is obtained by instantiation. -/
 private noncomputable def factoredModulePullbackObjIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A R T : AlgebraicSpaces B S hS} {w : A ⟶ T} {r : A ⟶ R} {c : R ⟶ T}
     (h : r ≫ c = w) (M : Modules.{u, u} B S hS T.obj T.property)
     {N : Modules.{u, u} B S hS R.obj R.property}
@@ -214,7 +216,7 @@ private noncomputable def factoredModulePullbackObjIso
     ((modulePullbackCompIso B S hS r c).app M).symm ≪≫
     (modulePullback B S hS r).mapIso hN
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Changing the base of a universal first-order thickening along an isomorphism -/
 
@@ -483,3 +485,4 @@ theorem exists_schemeThickening_conormalSheafIso_of_isRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

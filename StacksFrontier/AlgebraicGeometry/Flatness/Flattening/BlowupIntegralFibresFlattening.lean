@@ -91,9 +91,10 @@ hypothesis of the source.
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -112,9 +113,9 @@ private theorem fibre_subset_closure_fiberι_iff {B T : Scheme.{u}} (g : B ⟶ T
 /-- A morphism with geometrically integral fibres has, over every point `t` of the target, a
 point `b` of the source whose closure contains the whole fibre over `t`: the generic point of
 that fibre, which exists because the fibre is an integral scheme and schemes are sober. -/
-theorem exists_fibre_dense_preimage {B T : Scheme.{u}} (g : B ⟶ T) [GeometricallyIntegral g]
+theorem exists_fibre_dense_preimage {B T : Scheme.{u}} (g : B ⟶ T) [AlgebraicGeometry.GeometricallyIntegral g]
     (t : T) : ∃ b : B, g.base b = t ∧ g.base ⁻¹' {t} ⊆ closure {b} := by
-  have hint : IsIntegral (g.fiber t) := inferInstance
+  have hint : AlgebraicGeometry.IsIntegral (g.fiber t) := inferInstance
   refine ⟨g.fiberι t (genericPoint (g.fiber t)), ?_,
     (fibre_subset_closure_fiberι_iff g t _).2 (genericPoint_spec (g.fiber t))⟩
   rw [← Set.mem_singleton_iff, ← Set.mem_preimage, ← g.range_fiberι t]
@@ -123,9 +124,9 @@ theorem exists_fibre_dense_preimage {B T : Scheme.{u}} (g : B ⟶ T) [Geometrica
 /-- A point whose closure contains its whole fibre is the generic point of the scheme-theoretic
 fibre through it. -/
 theorem asFiber_eq_genericPoint_of_fibre_subset_closure {B T : Scheme.{u}} (g : B ⟶ T)
-    [GeometricallyIntegral g] (b : B) (hb : g.base ⁻¹' {g.base b} ⊆ closure {b}) :
+    [AlgebraicGeometry.GeometricallyIntegral g] (b : B) (hb : g.base ⁻¹' {g.base b} ⊆ closure {b}) :
     g.asFiber b = genericPoint (g.fiber (g.base b)) := by
-  have hint : IsIntegral (g.fiber (g.base b)) := inferInstance
+  have hint : AlgebraicGeometry.IsIntegral (g.fiber (g.base b)) := inferInstance
   exact IsGenericPoint.eq ((fibre_subset_closure_fiberι_iff g _ _).1
     (by rwa [g.fiberι_asFiber b])) (genericPoint_spec (g.fiber (g.base b)))
 
@@ -134,7 +135,7 @@ theorem asFiber_eq_genericPoint_of_fibre_subset_closure {B T : Scheme.{u}} (g : 
 the local ring there is the function field of the fibre, a field, over which every module is
 flat. -/
 theorem flat_fibre_stalk_of_fibre_subset_closure {B T : Scheme.{u}} (g : B ⟶ T)
-    [GeometricallyIntegral g] (G : B.Modules) (b : B)
+    [AlgebraicGeometry.GeometricallyIntegral g] (G : B.Modules) (b : B)
     (hb : g.base ⁻¹' {g.base b} ⊆ closure {b}) :
     letI := Stacks.Flatness.stalkModule
       ((Scheme.Modules.pullback (g.fiberι (g.base b))).obj G) (g.asFiber b)
@@ -142,7 +143,7 @@ theorem flat_fibre_stalk_of_fibre_subset_closure {B T : Scheme.{u}} (g : B ⟶ T
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
         ((Scheme.Modules.pullback (g.fiberι (g.base b))).obj G).val.presheaf
           (g.asFiber b))) := by
-  have hint : IsIntegral (g.fiber (g.base b)) := inferInstance
+  have hint : AlgebraicGeometry.IsIntegral (g.fiber (g.base b)) := inferInstance
   rw [asFiber_eq_genericPoint_of_fibre_subset_closure g b hb]
   have : Module.Free (ToType ((g.fiber (g.base b)).presheaf.stalk
       (genericPoint (g.fiber (g.base b)))))
@@ -163,7 +164,7 @@ on a neighbourhood of that point by [Stacks, Tag 080Q], whose fibre-wise hypothe
 the local ring of an integral scheme at its generic point is a field. Taking `V` to be the union
 of those neighbourhoods gives both assertions. -/
 theorem exists_opens_forall_free_surjective_of_isFlatOverAt_fibre_dense {B T : Scheme.{u}}
-    (g : B ⟶ T) (hg : AlgebraicGeometry.FinitePresentation g) [GeometricallyIntegral g]
+    (g : B ⟶ T) (hg : AlgebraicGeometry.FinitePresentation g) [AlgebraicGeometry.GeometricallyIntegral g]
     (G : B.Modules) [G.IsFinitePresentation]
     (hflat : ∀ b : B, g.base ⁻¹' {g.base b} ⊆ closure {b} →
       IsFlatOverAt g.toLRSHom.toShHom G b) :
@@ -213,7 +214,7 @@ def GenericFibreFlatteningBlowup {S X : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
     FinitePresentation I.subschemeι ∧
     Disjoint (U : Set S) (I.support : Set S) ∧
     AlgebraicGeometry.FinitePresentation (pullback.snd f (blowUpToBase I)) ∧
-    GeometricallyIntegral (pullback.snd f (blowUpToBase I)) ∧
+    AlgebraicGeometry.GeometricallyIntegral (pullback.snd f (blowUpToBase I)) ∧
     (Stacks.StrictTransform.sheaf f (blowUpToBase I)
       (exceptionalIdeal I) F).IsFinitePresentation ∧
     ∀ z : Stacks.StrictTransform.baseChange f (blowUpToBase I),
@@ -229,7 +230,7 @@ carried along the base change: both properties are stable under base change, and
 `pullback.snd f (blowUpToBase I)` is the base change of `f` along the blowup. So what has to be
 produced is only the centre together with the two conditions on the strict transform. -/
 theorem genericFibreFlatteningBlowup_of_strictTransform {S X : Scheme.{u}} (f : X ⟶ S)
-    (hf : AlgebraicGeometry.FinitePresentation f) [GeometricallyIntegral f] (F : X.Modules)
+    (hf : AlgebraicGeometry.FinitePresentation f) [AlgebraicGeometry.GeometricallyIntegral f] (F : X.Modules)
     (U : S.Opens)
     (h : ∃ I : S.IdealSheafData,
       FinitePresentation I.subschemeι ∧
@@ -249,7 +250,7 @@ theorem genericFibreFlatteningBlowup_of_strictTransform {S X : Scheme.{u}} (f : 
       hf.locallyOfFinitePresentation
   · exact quasiCompact_isStableUnderBaseChange.of_isPullback hp hf.quasiCompact
   · exact quasiSeparated_isStableUnderBaseChange.of_isPullback hp hf.quasiSeparated
-  · exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hp ‹GeometricallyIntegral f›
+  · exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hp ‹AlgebraicGeometry.GeometricallyIntegral f›
 
 /-- **The conclusion of [Stacks, Tag 0811] from
 `AlgebraicGeometry.GenericFibreFlatteningBlowup`.** Given that input, there are a `U`-admissible
@@ -285,7 +286,7 @@ theorem exists_isAdmissibleBlowup_opens_free_surjective {S X : Scheme.{u}} (f : 
                 SheafOfModules.free (ULift.{u} (Fin n)))) ∧
         Function.Surjective (V.ι ≫ pullback.snd f (blowUpToBase I)).base := by
   obtain ⟨I, hIfp, hIdisj, hgfp, hgint, hFfp, hflat⟩ := h
-  have _ : GeometricallyIntegral (pullback.snd f (blowUpToBase I)) := hgint
+  have _ : AlgebraicGeometry.GeometricallyIntegral (pullback.snd f (blowUpToBase I)) := hgint
   have _ : (Stacks.StrictTransform.sheaf f (blowUpToBase I)
     (exceptionalIdeal I) F).IsFinitePresentation := hFfp
   refine ⟨I, hIfp, hIdisj, (Stacks.Blowup.isAdmissibleBlowup_iff U (blowUpToBase I)).mpr
@@ -298,3 +299,4 @@ theorem exists_isAdmissibleBlowup_opens_free_surjective {S X : Scheme.{u}} (f : 
 end AlgebraicGeometry
 
 end
+end Stacks

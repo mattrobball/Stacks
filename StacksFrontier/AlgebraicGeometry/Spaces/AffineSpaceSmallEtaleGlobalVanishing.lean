@@ -52,16 +52,18 @@ terminal object.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
 
 /-- **The étale chart presented by a representing isomorphism is a terminal object of the small
@@ -70,8 +72,8 @@ inverse of an isomorphism `X ≅ yoneda.obj T` is terminal among those because `
 faithful; the étale charts form a full subcategory, so terminality is inherited. -/
 def isTerminal_representingChart (i : X.obj ≅ yoneda.obj T) :
     IsTerminal (representingChart B S hS X T i) :=
-  ObjectProperty.isTerminal_of_isTerminal_obj _
-    (CostructuredArrow.mkIsoTerminal (S := yoneda) i.inv)
+  CategoryTheory.ObjectProperty.isTerminal_of_isTerminal_obj _
+    (CategoryTheory.CostructuredArrow.mkIsoTerminal (S := yoneda) i.inv)
 
 /-- The scheme underlying the chart presented by a representing isomorphism is the representing
 scheme. -/
@@ -101,7 +103,7 @@ This is `AlgebraicGeometry.Space.isZero_sheafH'_of_isQuasicoherentOnSite` at the
 by the representing isomorphism, which is affine and terminal. -/
 theorem subsingleton_sheafH_of_isQuasicoherentOnSite (hX : IsAffineSpace B S hS X.obj)
     (K : Modules.{u, u} B S hS X.obj
-        X.property) (hK : K.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q) :
+        X.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1} (J := SmallEtale.topology B S hS X.obj)
       ((SheafOfModules.toSheaf
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj K) q) := by
@@ -115,3 +117,4 @@ theorem subsingleton_sheafH_of_isQuasicoherentOnSite (hX : IsAffineSpace B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

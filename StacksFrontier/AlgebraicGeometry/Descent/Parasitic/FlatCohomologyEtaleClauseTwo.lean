@@ -95,15 +95,17 @@ one of its assertions, and the covering set of the tag is its conclusion.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-! ### The square of ringed sites -/
 
@@ -312,8 +314,8 @@ module to the associated module of the pullback, which is [Stacks, Tag 03LC] (1)
 quasi-coherent module is quasi-coherent by [Stacks, Tag 01BG]. -/
 public theorem isQuasicoherentOnSite_objSmallEtalePullback
     (H : SheafOfModules.{u} (SmallEtale.structureSheaf B.toBigEtaleSite S hS))
-    (hH : H.IsQuasicoherentOnSite) :
-    ((objSmallEtalePullback B S hS T).obj H).IsQuasicoherentOnSite := by
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((objSmallEtalePullback B S hS T).obj H)) := by
   have hM : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((SmallEtale.restrictModule B.toBigEtaleSite S hS).obj H) :=
     SmallEtale.isQuasicoherent_restrictModule B.toBigEtaleSite S hS H hH
@@ -321,7 +323,7 @@ public theorem isQuasicoherentOnSite_objSmallEtalePullback
     SmallEtale.isIso_counit B.toBigEtaleSite S hS H hH hM
   have hpb : SheafOfModules.IsQuasicoherent
       (R := (objScheme B S hS T).ringCatSheaf)
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
           (SmallEtale.schemeHom B.toBigEtaleSite (objEtaleHom B S hS T))).obj
         ((SmallEtale.restrictModule B.toBigEtaleSite S hS).obj H)) :=
     Stacks.Modules.isQuasicoherent_pullback
@@ -424,7 +426,7 @@ which clause (1) at `τ = étale` makes invertible by
 `AlgebraicGeometry.SmallEtale.isIso_counit`. -/
 public theorem isIso_map_zariskiComparisonMap_of_isIso_map_etaleComparisonMap
     {D : Type*} [Category D] (Φ : SheafOfModules.{u} (structureSheaf B S hS) ⥤ D)
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (hφ : IsIso (Φ.map (etaleComparisonMap B S hS G))) :
     IsIso (Φ.map (zariskiComparisonMap B S hS G)) := by
   have hc : IsIso ((SmallEtale.associatedModuleAdjunction B.toBigEtaleSite S hS).counit.app
@@ -480,7 +482,7 @@ This is the étale counterpart of
 `AlgebraicGeometry.BigFppfOver.zariskiComparisonRestrictIso`, and it is where clause (1) at
 `τ = étale` does its work: it makes the two sides of clause (2) comparable. -/
 public def etaleComparisonRestrictIso
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite) :
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G))) :
     (objSmallEtalePullback B S hS T).obj
         ((smallEtaleToBasePushforward B S hS .fppf).obj G) ≅
       objSmallEtaleRestrict B S hS T (etaleComparisonModule B S hS G) :=
@@ -533,7 +535,7 @@ by the restriction of `φ`**: its first two factors are
 `AlgebraicGeometry.BigFppfOver.etaleComparisonRestrictIso`, the identification
 `ε_f^*(𝒢|_{S_étale}) ≅ ℱ|_{X_étale}` for `ℱ = a_S^*(𝒢|_{S_étale})`. -/
 public theorem etaleClause2Map_eq
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite) :
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G))) :
     etaleClause2Map B S hS T G =
       (etaleComparisonRestrictIso B S hS T G h).hom ≫
         (smallEtaleToBasePushforward B (objScheme B S hS T)
@@ -548,16 +550,16 @@ site of the scheme `X` of `T`: it is then isomorphic to `ε_f^*(𝒢|_{S_étale}
 quasi-coherent on the site by
 `AlgebraicGeometry.BigFppfOver.isQuasicoherentOnSite_objSmallEtalePullback`. -/
 public theorem isQuasicoherentOnSite_objSmallEtaleRestrict
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (h2 : IsIso (etaleClause2Map B S hS T G)) :
-    (objSmallEtaleRestrict B S hS T G).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (objSmallEtaleRestrict B S hS T G)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (@asIso _ _ _ _ _ h2)
     (isQuasicoherentOnSite_objSmallEtalePullback B S hS T _ h)
 
 /-- **Clause (2) at `τ = étale` gives the restriction of `φ_étale` to `X_étale` an inverse.**
 The first factor of `AlgebraicGeometry.BigFppfOver.etaleClause2Map` is an isomorphism already. -/
 public theorem isIso_objSmallEtaleRestrict_map_etaleComparisonMap
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (h2 : IsIso (etaleClause2Map B S hS T G)) :
     IsIso ((smallEtaleToBasePushforward B (objScheme B S hS T)
         (contains_objScheme B S hS T) .fppf).map
@@ -573,7 +575,7 @@ Restriction to `X_Zar` factors as restriction to `X_étale` followed by restrict
 `AlgebraicGeometry.BigFppfOver.smallEtaleToBasePushforwardCompIso`, and the naturality square of
 that isomorphism carries the previous statement across. -/
 public theorem isIso_objZariskiRestrict_map_etaleComparisonMap
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (h2 : IsIso (etaleClause2Map B S hS T G)) :
     IsIso ((restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T)).map
       ((objRestrict B S hS T).map (etaleComparisonMap B S hS G))) := by
@@ -601,7 +603,7 @@ The first factor of the Zariski map is an isomorphism by construction, and its s
 the restriction to `X_Zar` of `φ_Zar`, which differs from that of `φ_étale` by a map clause (1)
 at `τ = étale` makes invertible. -/
 public theorem isIso_zariskiClause2Map_of_isIso_etaleClause2Map
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite)
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G)))
     (h2 : IsIso (etaleClause2Map B S hS T G)) :
     IsIso (zariskiClause2Map B S hS T G) := by
   have hz : IsIso ((restrictModule B (objScheme B S hS T)
@@ -622,3 +624,4 @@ end Clause
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

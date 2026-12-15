@@ -29,9 +29,9 @@ namespace Stacks.EtaleCohomology.TowerLimit
 open LevelChange ExtensionTorsor
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
   {F : ℕᵒᵖ ⥤ ModuleCat.{v} ℤ_[ℓ]}
-  (Φ : ∀ n, F.obj (op n) ≃+ Ext (unitSheaf (X := X) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) 1)
+  (Φ : ∀ n, F.obj (op n) ≃+ Abelian.Ext (unitSheaf (X := X) (ℓ ^ (n + 1))) (unitSheaf (ℓ ^ (n + 1))) 1)
   (h : ∀ n, ℓ ^ (n + 1) ∣ ℓ ^ (n + 1 + 1))
   (ψ : ∀ n, (restrict X (h n)).obj (unitSheaf (ℓ ^ (n + 1))) ≅
     (restrict X (h n)).obj (unitSheaf (ℓ ^ (n + 1))))

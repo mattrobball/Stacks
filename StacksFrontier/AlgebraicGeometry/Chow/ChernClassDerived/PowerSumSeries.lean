@@ -408,7 +408,7 @@ theorem powerSumTotal_congr_rank (E : X.Modules) {r r' : ℕ}
     powerSumTotal C sX E r p = powerSumTotal C sX E r' p := by
   rcases isEmpty_or_nonempty X with hX | ⟨⟨x⟩⟩
   · exact (TotalChowClass.subsingleton_of_isEmpty sX).elim _ _
-  · obtain rfl := Scheme.Modules.isFiniteLocallyFreeOfRank_unique E hr hr' x
+  · obtain rfl := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique E hr hr' x
     rfl
 
 end Additivity

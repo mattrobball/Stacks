@@ -37,13 +37,15 @@ extension (`sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom`), and the uni
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
   (A : Type w) [Category.{w'} A] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -56,20 +58,21 @@ inverse to the sheafification unit of the restricted presheaf. -/
 theorem toSheafify_comp_sheafPullbackCocontinuousIsoSheafPushforwardContinuous_hom_app
     (X : Sheaf K A) :
     toSheafify J (u.op ⋙ X.obj) ≫
-        ((u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous A J K).hom.app X).hom =
+        (((sheafPullbackCocontinuousIsoSheafPushforwardContinuous u A J K)).hom.app X).hom =
       𝟙 (u.op ⋙ X.obj) := by
-  have hiso : (u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous A J K).hom.app X =
-      ((u.sheafAdjunctionPullbackCocontinuous A J K).homEquiv X
+  have hiso : ((sheafPullbackCocontinuousIsoSheafPushforwardContinuous u A J K)).hom.app X =
+      (((sheafAdjunctionPullbackCocontinuous u A J K)).homEquiv X
           ((u.sheafPushforwardContinuous A J K).obj X)).symm
         ((u.sheafAdjunctionCocontinuous A J K).unit.app X) :=
     (Equiv.eq_symm_apply _).mpr
       (Adjunction.homEquiv_leftAdjointUniq_hom_app
-        (u.sheafAdjunctionPullbackCocontinuous A J K)
+        ((sheafAdjunctionPullbackCocontinuous u A J K))
         (u.sheafAdjunctionCocontinuous A J K) X)
   rw [hiso, toSheafify_comp_sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom,
-    sheafAdjunctionCocontinuous_unit_app_hom]
+    Functor.sheafAdjunctionCocontinuous_unit_app_hom]
   exact (u.op.ranAdjunction A).homEquiv_symm_unit X.obj
 
 end CategoryTheory.Functor
 
 end
+end Stacks

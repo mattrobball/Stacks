@@ -36,8 +36,9 @@ Let `T = R/(𝔪² + ℓR)` and write the normalized pushforward of the universa
 
 @[expose] public noncomputable section
 
-open IsLocalRing
-open scoped PowerSeries.WithPiTopology
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.PowerSeries.WithPiTopology
 
 namespace Deformation.IsUniversalFixedDeterminantDeformation
 
@@ -347,3 +348,4 @@ theorem finite_quotient_sq_sup_span [IsTopologicalGroup π]
   exact sub_left_injective h2
 
 end Deformation.IsUniversalFixedDeterminantDeformation
+end Stacks

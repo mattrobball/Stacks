@@ -65,9 +65,10 @@ projective space.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -254,3 +255,4 @@ public theorem det_residue_chartMatrix_eq_zero (u w : Fin 3 → V)
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

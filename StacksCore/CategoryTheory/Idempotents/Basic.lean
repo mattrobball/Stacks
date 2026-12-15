@@ -32,7 +32,8 @@ idempotent complete, Karoubian, pseudo-abelian, split idempotent, biproduct
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 add_to_stacks 09SG CategoryTheory.IsIdempotentComplete
 
@@ -45,11 +46,11 @@ theorem isIdempotentComplete_iff_hasCoequalizer_of_id_and_idempotent :
        HasCoequalizer (𝟙 X) (𝟙 X - p) := by
   rw [← CategoryTheory.Idempotents.isIdempotentComplete_iff_opposite,
     CategoryTheory.Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent]
-  refine ⟨fun h X p hp ↦ hasCoequalizer_iff_hasEqualizer_op _ _|>.2 <| h (op X) (𝟙 X - p).op ?_,
+  refine ⟨fun h X p hp ↦ CategoryTheory.hasCoequalizer_iff_hasEqualizer_op _ _|>.2 <| h (op X) (𝟙 X - p).op ?_,
     fun h X p hp ↦ ?_⟩
   · rw [← op_comp, idem_of_id_sub_idem p hp]
   · have := h X.unop (𝟙 X.unop - p.unop) (idem_of_id_sub_idem p.unop <| by rw [← unop_comp, hp])
-    rwa [sub_sub_cancel, hasCoequalizer_iff_hasEqualizer_op] at this
+    rwa [sub_sub_cancel, CategoryTheory.hasCoequalizer_iff_hasEqualizer_op] at this
 
 @[stacks 09SH "(1) ↔ (2)"]
 lemma isIdempotentComplete_iff_idempotents_have_cokernels :
@@ -77,7 +78,7 @@ lemma isIdempotentComplete_iff' : IsIdempotentComplete C ↔
   obtain ⟨Y, iY, rY, hiY, hrY⟩ := h.idempotents_split Z p hp
   obtain ⟨X, iX, rX, hiX, hrX⟩ := h.idempotents_split Z (𝟙 Z - p) (idem_of_id_sub_idem p hp)
   have htot : rX ≫ iX + rY ≫ iY = 𝟙 Z := by rw [hrX, hrY, sub_add_cancel]
-  refine ⟨X, Y, _, isBinaryBilimitOfTotal (BinaryBicone.mk' hiX hiY htot) htot, Iso.refl Z, ?_⟩
+  refine ⟨X, Y, _, isBinaryBilimitOfTotal (CategoryTheory.Limits.BinaryBicone.mk' hiX hiY htot) htot, Iso.refl Z, ?_⟩
   change 𝟙 Z ≫ rY ≫ iY ≫ 𝟙 Z = p
   rw [Category.id_comp, Category.comp_id]
   exact hrY
@@ -94,3 +95,4 @@ lemma isIdempotentComplete_iff_hasBinaryProduct_proj : IsIdempotentComplete C �
     ⟨BinaryBiproduct.bicone X Y, BinaryBiproduct.isBilimit X Y, e, he⟩⟩
   have : HasBinaryBiproduct X Y := ⟨b, hb⟩
   exact ⟨‹_›, e ≪≫ biprod.uniqueUpToIso X Y hb, by simpa using he⟩
+end Stacks

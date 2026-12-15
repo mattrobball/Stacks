@@ -53,7 +53,8 @@ right-tensoring convention of `tensorRightAdjunction`.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory MonoidalClosed
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory MonoidalClosed
 
 noncomputable section
 
@@ -95,3 +96,5 @@ lemma uncurry_ihomIsoTensorRight_hom_app (X X' : C) [ExactPairing X X'] (A : C) 
   exact h.trans (by simp)
 
 end CategoryTheory
+end
+end Stacks

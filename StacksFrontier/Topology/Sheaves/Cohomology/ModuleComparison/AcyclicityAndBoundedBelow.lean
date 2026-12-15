@@ -75,7 +75,7 @@ one inverse with the other, and the unit equation is then formal.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -170,10 +170,10 @@ object corepresenting `Γ(U, -)`; membership of the underlying abelian sheaf of 
 module sheaf in that class is the torsion-free argument of Tag 03FD. -/
 theorem rightAcyclic_toSheaf_obj_of_injective (R : Sheaf J RingCat.{u})
     (I : SheafOfModules.{u} R) (hI : Injective I) :
-    ((sheafSections J AddCommGrpCat.{u}).obj (op U)).rightAcyclic
-      ((SheafOfModules.toSheaf R).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections J AddCommGrpCat.{u}).obj (op U))
+      ((SheafOfModules.toSheaf R).obj I)) := by
   have := hI
-  refine Functor.le_rightAcyclic _ (ExtVanishing J U) (exists_mono_extVanishing J U)
+  refine CategoryTheory.Functor.le_rightAcyclic _ (ExtVanishing J U) (exists_mono_extVanishing J U)
     (fun S hS h₁ h₂ => extVanishing_shortExact J U S hS h₁ h₂) _ ?_
   intro n e
   exact ModuleSheafCohomology.ext_eq_zero_of_injective_toSheaf J R I U n e
@@ -191,8 +191,8 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 objects is adapted to it in the sense of [Stacks, Tag 05T8]. -/
 @[sga "4½ Etat_0 4.2.3.2" "special case"]
 theorem rightAcyclic_of_exact (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
-    [PreservesFiniteColimits F] (M : A) : F.rightAcyclic M :=
-  Functor.le_rightAcyclic F ⊤ (fun X => ⟨X, trivial, 𝟙 X, inferInstance⟩)
+    [PreservesFiniteColimits F] (M : A) : (CategoryTheory.Functor.rightAcyclic F M) :=
+  CategoryTheory.Functor.le_rightAcyclic F ⊤ (fun X => ⟨X, trivial, 𝟙 X, inferInstance⟩)
     (fun _ hS _ _ => ⟨trivial, hS.map_of_exact F⟩) M trivial
 
 end Exact
@@ -305,14 +305,14 @@ theorem abelianSectionsComparison_fac (U : Opens X.carrier) :
 /-- The comparison map `moduleSectionsComparison` is an isomorphism. -/
 instance isIso_moduleSectionsComparison (U : Opens X.carrier) :
     IsIso (moduleSectionsComparison X U) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective _ _ _
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective _ _ _
     (moduleSectionsComparison_fac X U)).2
     fun _I _ => rightAcyclic_of_exact _ _
 
 /-- The comparison map `abelianSectionsComparison` is an isomorphism. -/
 instance isIso_abelianSectionsComparison (U : Opens X.carrier) :
     IsIso (abelianSectionsComparison X U) :=
-  (Functor.isIso_iff_rightAcyclic_obj_injective
+  (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective
       (SheafOfModules.toSheaf (structureSheafRing X))
       ((sheafSections (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj (op U))
       (abelianSectionsComparison X U) (abelianSectionsComparison_fac X U)).2

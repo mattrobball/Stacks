@@ -54,15 +54,17 @@ surjective with square-zero kernel, as in the opening of the body of the proof o
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
 
 /-- The algebraic space `Xₙ` of the `n`-th family of the system. -/
@@ -101,10 +103,10 @@ variable {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
 
 include hsurj hsq he in
 /-- **The transition morphisms of the bases are closed immersions.** -/
@@ -116,15 +118,15 @@ theorem isClosedImmersion_towerBase_map {m n : ℕ} (k : m ⟶ n) :
 include e in
 /-- The bases of the system are affine. -/
 theorem isAffine_towerBase (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (towerBase ξ n)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (towerBase ξ n)) :=
   .of_isIso (e n).hom
 
 include hsurj hsq he in
 /-- **`Γ(Yₙ) ⟶ Γ(Yₘ)` is surjective with square-zero kernel.** -/
 theorem surjective_and_ker_sq_eq_bot_towerBase_map {m n : ℕ} (k : m ⟶ n) :
-    Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((ξ ⋙ cartesianProperFlatProjection B S hS).map k)).op).hom ∧
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((ξ ⋙ cartesianProperFlatProjection B S hS).map k)).op).hom ^ 2 = ⊥ :=
   surjective_and_ker_sq_eq_bot_Γ_map_of_specIso (CommRingCat.ofHom (R.map k.op).hom.toRingHom)
     (hsurj k.op) (hsq k.op) _ (e m) (e n) (he k)
@@ -206,36 +208,36 @@ def towerFibreConormalIso (n : ℕ) :
 include e in
 /-- **`Γ(Yₙ) ≅ Rₙ`**, through the identification `Yₙ ≅ Spec(Rₙ)`. -/
 def towerBaseΓIso (n : ℕ) :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (towerBase ξ n))) ≅
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj (towerBase ξ n))) ≅
       CommRingCat.of (R.obj (op n)) :=
-  (Scheme.Γ.mapIso (e n).op).symm ≪≫ Scheme.ΓSpecIso _
+  (AlgebraicGeometry.Scheme.Γ.mapIso (e n).op).symm ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso _
 
 /-- The isomorphism `Γ(Yₙ) ≅ Rₙ` is the pullback of functions along `Spec(Rₙ) ≅ Yₙ` followed by
 `Γ(Spec(Rₙ)) ≅ Rₙ`. -/
 theorem towerBaseΓIso_hom (n : ℕ) :
-    (towerBaseΓIso ξ e n).hom = (e n).inv.appTop ≫ (Scheme.ΓSpecIso _).hom :=
+    (towerBaseΓIso ξ e n).hom = (e n).inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom :=
   rfl
 
 include he in
 /-- Pullback of functions along `Yₘ ⟶ Yₙ` is `Rₙ ⟶ Rₘ` under `Γ(Y) ≅ R`. -/
 theorem towerBaseΓIso_naturality {m n : ℕ} (k : m ⟶ n) :
-    (towerBaseΓIso ξ e n).inv ≫ Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (towerBaseΓIso ξ e n).inv ≫ AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((ξ ⋙ cartesianProperFlatProjection B S hS).map k)).op =
       CommRingCat.ofHom (R.map k.op).hom.toRingHom ≫ (towerBaseΓIso ξ e m).inv := by
   have hf : (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map k) =
-      (e m).hom ≫ Spec.map (CommRingCat.ofHom (R.map k.op).hom.toRingHom) ≫ (e n).inv := by
+      (e m).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (R.map k.op).hom.toRingHom) ≫ (e n).inv := by
     rw [← Category.assoc]
     exact (Iso.eq_comp_inv _).2 (he k)
   have hc : (e m).hom.appTop ≫ (e m).inv.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.inv_hom_id]
     rfl
   have key : ((BigFppfOver.toScheme B S hS).map
       ((ξ ⋙ cartesianProperFlatProjection B S hS).map k)).appTop ≫ (towerBaseΓIso ξ e m).hom =
       (towerBaseΓIso ξ e n).hom ≫ CommRingCat.ofHom (R.map k.op).hom.toRingHom := by
-    rw [towerBaseΓIso_hom, towerBaseΓIso_hom, hf, Scheme.Hom.comp_appTop,
-      Scheme.Hom.comp_appTop]
+    rw [towerBaseΓIso_hom, towerBaseΓIso_hom, hf, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      AlgebraicGeometry.Scheme.Hom.comp_appTop]
     simp only [Category.assoc]
-    rw [reassoc_of% hc, Scheme.ΓSpecIso_naturality]
+    rw [reassoc_of% hc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
     exact (Category.assoc _ _ _).symm
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]
   exact key
@@ -369,3 +371,4 @@ theorem isLocallySurjective_towerRingReduction_app (n : ℕ) :
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

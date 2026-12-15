@@ -33,6 +33,7 @@ Let `f : X ⟶ Y` be a morphism of algebraic spaces over a scheme `S`.
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineAssociatedAdjunction_unit
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -45,13 +46,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`𝒪_Y ≅ f_*𝒪_X` as `𝒪_Y`-modules** when the structure map `f♯ : 𝒪_Y ⟶ f_*𝒪_X` of sheaves
 of rings is an isomorphism. -/
@@ -76,10 +78,10 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- `Rf_*𝒪_X` has quasi-coherent cohomology for `f` quasi-compact and quasi-separated. -/
 theorem qcohDerived_derivedModulePushforward_structureModule
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom) :
@@ -130,8 +132,8 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
   {X X' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (i : X' ⟶ X)
 
@@ -184,7 +186,7 @@ theorem exists_notMem_forall_isStrictlyPerfect_iso_derivedModulePushforward
     (hbase : StacksDraft.Perfect.CohomologyBaseChangeSurjective.{u, u} p
       ((representedAffineDerivedSections B S hS U).obj ((derivedModulePushforward B S hS f).obj
         ((DerivedCategory.singleFunctor _ 0).obj (structureModule X)))) 0) :
-    ∃ a ∉ p, ∀ (U' : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    ∃ a ∉ p, ∀ (U' : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (g : U' ⟶ U), IsEtale B S hS (schemeSpaceMap g).hom →
       (letI := (representedAffineCommRingCatHom B S hS g).hom.toAlgebra;
         IsLocalization.Away a Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)) →
@@ -226,7 +228,7 @@ attribute [local instance] HasDerivedCategory.standard
 localization of those on `V` away from `a`, along the map induced by the inclusion. -/
 theorem isLocalization_away_representedAffineRingHom_openChartInclusion
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (V : SmallEtale B S hS F) [IsAffine (chartScheme V)] (a : Γ(chartScheme V, ⊤)) :
+    (V : SmallEtale B S hS F) [AlgebraicGeometry.IsAffine (chartScheme V)] (a : Γ(chartScheme V, ⊤)) :
     haveI := isAffine_chartScheme_openChart_basicOpen B S hS F V inferInstance a
     letI := (representedAffineCommRingCatHom B S hS ((SmallEtale.toOver B S hS F).map
       (openChartInclusion B S hS F V ((chartScheme V).basicOpen a)))).hom.toAlgebra
@@ -234,10 +236,10 @@ theorem isLocalization_away_representedAffineRingHom_openChartInclusion
       Γ(chartScheme (openChart B S hS F V ((chartScheme V).basicOpen a)), ⊤) := by
   have halg : (representedAffineCommRingCatHom B S hS ((SmallEtale.toOver B S hS F).map
       (openChartInclusion B S hS F V ((chartScheme V).basicOpen a)))).hom.toAlgebra =
-      ΓRestrictAlgebra ((chartScheme V).basicOpen a) :=
-    congrArg (fun φ => (Scheme.Hom.appTop φ).hom.toAlgebra)
+      AlgebraicGeometry.ΓRestrictAlgebra ((chartScheme V).basicOpen a) :=
+    congrArg (fun φ => (AlgebraicGeometry.Scheme.Hom.appTop φ).hom.toAlgebra)
       (toScheme_map_toOver_map_openChartInclusion B S hS F V ((chartScheme V).basicOpen a))
-  exact halg ▸ Γ_restrict_isLocalization (chartScheme V) a
+  exact halg ▸ AlgebraicGeometry.Γ_restrict_isLocalization (chartScheme V) a
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -272,14 +274,14 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_affine
           (chartSpace B S hS Y V).property).IsPerfect
         ((derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V))).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            (structureModule (pullback f (chartToSpace B S hS Y V))))))
-    (hbase : ∀ (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)]
+            (structureModule (Limits.pullback f (chartToSpace B S hS Y V))))))
+    (hbase : ∀ (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
       (p : Ideal Γ(chartScheme V, ⊤)) [p.IsPrime],
         StacksDraft.Perfect.CohomologyBaseChangeSurjective.{u, u} p
           ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS Y.obj).obj V)).obj
             ((derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V))).obj
               ((DerivedCategory.singleFunctor _ 0).obj
-                (structureModule (pullback f (chartToSpace B S hS Y V)))))) 0)
+                (structureModule (Limits.pullback f (chartToSpace B S hS Y V)))))) 0)
     (U : SmallEtale B S hS Y.obj) :
     ∃ R : Presieve U, Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj U ∧
       ∀ ⦃V : SmallEtale B S hS Y.obj⦄ (g : V ⟶ U), R g →
@@ -292,7 +294,7 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_affine
           Nonempty ((derivedModulePushforward B S hS
               (pullback.snd f (chartToSpace B S hS Y V))).obj
                 ((DerivedCategory.singleFunctor _ 0).obj
-                  (structureModule (pullback f (chartToSpace B S hS Y V)))) ≅
+                  (structureModule (Limits.pullback f (chartToSpace B S hS Y V)))) ≅
             (DerivedCategory.singleFunctor _ 0).obj (structureModule (chartSpace B S hS Y V)) ⊞
               DerivedCategory.Q.obj P) := by
   refine ⟨_, ?_, fun _ _ h => h⟩
@@ -302,8 +304,8 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_affine
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp (chartScheme U).isBasis_affineOpens
       (show x ∈ (⊤ : (chartScheme U).Opens) from trivial)
   let VW := openChart B S hS Y.obj U W
-  have : IsAffine (chartScheme VW) := hW
-  have : IsIso (structureSharp B S hS (X := pullback f (chartToSpace B S hS Y VW))
+  have : AlgebraicGeometry.IsAffine (chartScheme VW) := hW
+  have : IsIso (structureSharp B S hS (X := Limits.pullback f (chartToSpace B S hS Y VW))
       (Y := ⟨yoneda.obj ((SmallEtale.toOver B S hS Y.obj).obj VW),
         isAlgebraicSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.obj).obj VW)⟩)
       (pullback.snd f (chartToSpace B S hS Y VW))) := hsharp VW
@@ -316,7 +318,7 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_affine
     (U := (SmallEtale.toOver B S hS Y.obj).obj VW) (pullback.snd f (chartToSpace B S hS Y VW))
     (hqc VW) (hqs VW) p hK (hbase VW p)
   let ι := openChartInclusion B S hS Y.obj VW ((chartScheme VW).basicOpen a)
-  have : IsAffine (chartScheme (openChart B S hS Y.obj VW ((chartScheme VW).basicOpen a))) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS Y.obj VW ((chartScheme VW).basicOpen a))) :=
     isAffine_chartScheme_openChart_basicOpen B S hS Y.obj VW inferInstance a
   obtain ⟨P, hP, hP1, ⟨e⟩⟩ := h _ ((SmallEtale.toOver B S hS Y.obj).map ι)
     (isEtale_chartMap B S hS Y ι)
@@ -324,7 +326,7 @@ theorem exists_presieve_isStrictlyPerfect_iso_derivedModulePushforward_of_affine
     (pullback.snd f (chartToSpace B S hS Y _)) _
     (isPullback_pullback_openChartInclusion B S hS f ι)
   have hxa : x' ∈ (chartScheme VW).basicOpen a := by
-    rwa [← Scheme.toSpecΓ_preimage_basicOpen]
+    rwa [← AlgebraicGeometry.Scheme.toSpecΓ_preimage_basicOpen]
   refine ⟨_, ι ≫ openChartInclusion B S hS Y.obj U W,
     Sieve.le_generate _ _ _ ⟨P, hP, hP1, ⟨e⟩⟩, ⟨⟨x', hxa⟩, ?_⟩⟩
   rw [Functor.map_comp, Functor.map_comp, toScheme_map_toOver_map_openChartInclusion,
@@ -337,7 +339,7 @@ theorem isQuasiCompact_and_isQuasiSeparated_and_isIso_structureSharp_pullback_sn
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
     (h : ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-      (globalFunctions B (Spec (.of p.carrier)) p.contained
+      (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
         (fibreOverFieldValuedPoint B S hS f.hom p))))
     {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) :
     IsQuasiCompact B S hS (pullback.snd f g).hom ∧ IsQuasiSeparated B S hS (pullback.snd f g).hom ∧
@@ -352,3 +354,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

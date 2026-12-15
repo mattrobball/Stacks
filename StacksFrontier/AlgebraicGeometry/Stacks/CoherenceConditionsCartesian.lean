@@ -64,16 +64,17 @@ available.
 * [Stacks Project, Tag 03C4](https://stacks.math.columbia.edu/tag/03C4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite Stacks.PresheafOfModules
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite Stacks.PresheafOfModules
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The presheaf of commutative rings of global functions on the schemes underlying the objects
 of a category over the big fppf category of `S`. -/
@@ -85,7 +86,7 @@ lying over affine schemes**: the comparison `𝒪(y) ⊗_{𝒪(x)} ℱ(x) ⟶ �
 the cartesian half of Stacks 0H0E, transported from the affine subcategory. -/
 theorem bijective_restrictionBaseChange_fibredRings_of_isQuasicoherentOnSite
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
-    (hF : F.IsQuasicoherentOnSite) {x y : 𝒳} (g : y ⟶ x)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {x y : 𝒳} (g : y ⟶ x)
     (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
     (hy : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj y)) :
     Function.Bijective
@@ -207,7 +208,7 @@ def IsCartesianBetweenAffines
 /-- **A quasi-coherent module on `𝒳` is cartesian between affine objects.** -/
 theorem isCartesianBetweenAffines_of_isQuasicoherentOnSite
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
-    (hF : F.IsQuasicoherentOnSite) : IsCartesianBetweenAffines hp F := fun x y g hx hy => by
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : IsCartesianBetweenAffines hp F := fun x y g hx hy => by
   have h := bijective_restrictionBaseChange_fibredRings_of_isQuasicoherentOnSite B S hS p hp F hF
     g hx hy
   rw [show (fibredSectionsBaseChange hp F g : _ → _) = _ from
@@ -347,7 +348,7 @@ theorem moduleFinite_sections_of_generates_fibred
 affine objects form a finite module.**  This is the fppf descent of finite generation. -/
 theorem moduleFinite_sections_of_isFiniteTypeOnSite_fibred
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
-    (hF : IsCartesianBetweenAffines hp F) (hft : F.IsFiniteTypeOnSite) {x : 𝒳}
+    (hF : IsCartesianBetweenAffines hp F) (hft : (Stacks.SheafOfModules.IsFiniteTypeOnSite F)) {x : 𝒳}
     (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x)) :
     letI := fibredSectionsModule hp F x
     Module.Finite (fibredSectionRing B S hS p x) (F.val.obj (op x)) := by
@@ -445,7 +446,7 @@ theorem hasFiniteGlobalPresentation_over_of_finitePresentation
     (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (hfp : letI := fibredSectionsModule hp F z
       Module.FinitePresentation (fibredSectionRing B S hS p z) (F.val.obj (op z))) :
-    (F.over z).HasFiniteGlobalPresentation := by
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation (F.over z)) := by
   classical
   let := fibredSectionsModule hp F z
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := fibredSectionRing B S hS p z)
@@ -563,3 +564,4 @@ theorem hasFiniteGlobalPresentation_over_of_finitePresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

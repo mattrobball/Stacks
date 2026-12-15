@@ -62,15 +62,17 @@ the sigma type of the chosen finite subsets, which is finite.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 variable {B S hS F hF}
@@ -214,8 +216,8 @@ theorem productSet_restrict_subset_span {A C D : AlgebraSheaf.{u, u} B S hS F hF
     (hC : IsCartesianOnAffineCharts C.underlyingModule)
     (hD : IsCartesianOnAffineCharts D.underlyingModule)
     {W V : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (g : V ⟶ W) :
     productSet c d V ⊆ Submodule.span (chartRing B S hS F hF V)
       ((fun y => A.right.obj.map g.op y) '' productSet c d W) := by
@@ -234,9 +236,9 @@ soon as its restriction to each member of a jointly faithfully flat finite famil
 charts lies in the span of the restricted family. -/
 theorem mem_span_range_of_forall_restrict (A : AlgebraSheaf.{u, u} B S hS F hF)
     (hA : IsCartesianOnAffineCharts A.underlyingModule) {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     {κ : Type u} [Finite κ] (τ : κ → A.right.obj.obj (op W))
@@ -259,9 +261,9 @@ theorem exists_finite_productSet_of_forall_restrict
     (hC : IsCartesianOnAffineCharts C.underlyingModule)
     (hD : IsCartesianOnAffineCharts D.underlyingModule)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     {a : A.right.obj.obj (op W)}
     (ha : ∀ i, A.right.obj.map (φ i).op a ∈
@@ -299,9 +301,9 @@ theorem mem_span_productSet_of_forall_restrict
     (hC : IsCartesianOnAffineCharts C.underlyingModule)
     (hD : IsCartesianOnAffineCharts D.underlyingModule)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     {a : A.right.obj.obj (op W)}
@@ -373,9 +375,9 @@ theorem mem_span_productSet_of_forall_restrict_of_isQuasicoherent
     {A C D : AlgebraSheaf.{u, u} B S hS F hF} (c : C ⟶ A) (d : D ⟶ A)
     (hA : A.IsQuasicoherent) (hC : C.IsQuasicoherent) (hD : D.IsQuasicoherent)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     {a : A.right.obj.obj (op W)}
@@ -393,3 +395,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -60,6 +60,7 @@ the coproducts and limits clauses, as in the source.
 * [Stacks Project, Tag 01G2](https://stacks.math.columbia.edu/tag/01G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
@@ -67,6 +68,7 @@ universe w' w v u
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Limits.FormalCoproduct
+open scoped _root_.CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
@@ -168,3 +170,4 @@ end Terminal
 end CategoryTheory.Limits.FormalCoproduct
 
 end
+end Stacks

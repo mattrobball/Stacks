@@ -20,11 +20,13 @@ cocontinuous functor keeps it one, and a local isomorphism between sheaves is an
 * `CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v'' v' v u'' u' u
 
@@ -55,3 +57,4 @@ theorem isIso_toSheafify_app_of_isDenseSubsite (J' : GrothendieckTopology D)
 end CategoryTheory.Presheaf
 
 end
+end Stacks

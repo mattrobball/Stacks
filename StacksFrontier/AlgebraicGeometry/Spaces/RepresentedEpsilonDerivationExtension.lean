@@ -37,22 +37,24 @@ covering every object.
 * [Stacks Project, Tag 0D0X](https://stacks.math.columbia.edu/tag/0D0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The affine charts of `X = h_U` over an affine open of `X₀`**: the étale charts `A` whose
 scheme is affine and which admit a morphism to the chart `ε(Z)` of an affine open `Z`. -/
 def representedEpsilonAffineChart : ObjectProperty (SmallEtale B S hS (yoneda.obj U)) :=
   fun A =>
-    IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
-    ∃ Z : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen Z ∧
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
+    ∃ Z : ((BigFppfOver.toScheme B S hS).obj U).Opens, AlgebraicGeometry.IsAffineOpen Z ∧
       Nonempty (A ⟶ (representedEpsilonFunctor B S hS U).obj Z)
 
 variable {V : BigFppfOver B S hS} (φ : U ⟶ V)
@@ -90,14 +92,14 @@ theorem generate_representedEpsilonAffineChart_mem (A : SmallEtale B S hS (yoned
 structure morphism of `ε(Z)`. -/
 theorem etale_representedStructureSheaf_map
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A)) :
     ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
       j.op).hom.Etale := by
-  have hetA : Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom)) :=
+  have hetA : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom)) :=
     etale_toScheme_representedChartBase B S hS U A
-  have hetZ : Etale ((BigFppfOver.toScheme B S hS).map
+  have hetZ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom)) :=
     etale_toScheme_representedChartBase B S hS U ((representedEpsilonFunctor B S hS U).obj Z)
   have hfac : (BigFppfOver.toScheme B S hS).map j.hom.left ≫
@@ -107,26 +109,26 @@ theorem etale_representedStructureSheaf_map
     rw [← Functor.map_comp]
     congr 1
     apply yoneda.map_injective
-    rw [Functor.map_comp, yoneda_map_yonedaEquiv, yoneda_map_yonedaEquiv]
+    rw [Functor.map_comp, CategoryTheory.yoneda_map_yonedaEquiv, CategoryTheory.yoneda_map_yonedaEquiv]
     exact j.hom.w
-  have h1 : Etale ((BigFppfOver.toScheme B S hS).map j.hom.left ≫
+  have h1 : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j.hom.left ≫
       (BigFppfOver.toScheme B S hS).map
         (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom)) := by
     rw [hfac]
     infer_instance
-  have h2 : Etale ((BigFppfOver.toScheme B S hS).map j.hom.left) :=
-    Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map
+  have h2 : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j.hom.left) :=
+    AlgebraicGeometry.Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map
       (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom))
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((representedEpsilonFunctor B S hS U).obj Z).obj.left) :=
     isAffine_representedEpsilonFunctor_obj B S hS U hZ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   have he : (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map j.op
       = ((BigFppfOver.toScheme B S hS).map j.hom.left).appLE ⊤ ⊤ le_rfl :=
-    (Scheme.Γ_map_op _).trans (Scheme.Hom.appLE_eq_app _).symm
+    (AlgebraicGeometry.Scheme.Γ_map_op _).trans (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm
   rw [he]
   exact ((BigFppfOver.toScheme B S hS).map j.hom.left).etale_appLE
-    (isAffineOpen_top _) (isAffineOpen_top _) le_rfl
+    (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) le_rfl
 
 attribute [local instance] isContinuous_representedToZariskiRingedToposSiteHom_u
 
@@ -143,9 +145,9 @@ theorem representedToZariskiRingedToposSiteHom_fSharp_app_topIso_hom
     (x : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op ((representedEpsilonFunctor B S hS U).obj Z)))) :
     ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
-      ((Scheme.Opens.topIso Z).hom.hom x) = x :=
+      ((AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom x) = x :=
   (representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z _).trans
-    (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).hom_inv_id x)
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Opens.topIso Z).hom_inv_id x)
 
 /-- **The seed of the extension**: `D₀` over a Zariski open `Z`, read on `𝒪_X(ε Z) = Γ(Z)`, with
 values in `T(ε Z) = (ε_*T)(Z)`. -/
@@ -153,7 +155,7 @@ def representedEpsilonDerivationSeed (Z : ((BigFppfOver.toScheme B S hS).obj U).
     ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op ((representedEpsilonFunctor B S hS U).obj Z))) →+
       T.val.obj (op ((representedEpsilonFunctor B S hS U).obj Z)) :=
-  (D₀.d (X := op Z)).comp (Scheme.Opens.topIso Z).hom.hom.toAddMonoidHom
+  (D₀.d (X := op Z)).comp (AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom.toAddMonoidHom
 
 /-- The seed satisfies the Leibniz rule over `𝒪_X(ε Z)`. -/
 theorem representedEpsilonDerivationSeed_mul (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens)
@@ -162,7 +164,7 @@ theorem representedEpsilonDerivationSeed_mul (Z : ((BigFppfOver.toScheme B S hS)
     representedEpsilonDerivationSeed B S hS φ T D₀ Z (x * y) =
       x • representedEpsilonDerivationSeed B S hS φ T D₀ Z y +
         y • representedEpsilonDerivationSeed B S hS φ T D₀ Z x := by
-  refine (congrArg (D₀.d (X := op Z)) (map_mul (Scheme.Opens.topIso Z).hom.hom x y)).trans
+  refine (congrArg (D₀.d (X := op Z)) (map_mul (AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom x y)).trans
     ((D₀.d_mul _ _).trans ?_)
   exact congrArg₂ (· + ·)
     (congrArg (fun r : ToType ((smallEtaleRingedTopos B S hS
@@ -181,8 +183,8 @@ chart of an affine open, `s ↦ T(j)(D₀ s)` extends along the étale ring map 
 a Leibniz map on `𝒪_X(A)`. -/
 theorem exists_representedEpsilonLocalDerivation
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A)) :
     ∃ δ : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
         (op A)) →+ T.val.obj (op A),
@@ -203,11 +205,11 @@ theorem exists_representedEpsilonLocalDerivation
 theorem topIso_hom_representedToZariskiRingedToposSiteHom_fSharp_app
     (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (t : ((BigFppfOver.toScheme B S hS).obj U).presheaf.obj (op Z)) :
-    (Scheme.Opens.topIso Z).hom.hom
+    (AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom
       (((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom t) = t :=
-  (congrArg (Scheme.Opens.topIso Z).hom.hom
+  (congrArg (AlgebraicGeometry.Scheme.Opens.topIso Z).hom.hom
     (representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z t)).trans
-    (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).inv_hom_id t)
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Opens.topIso Z).inv_hom_id t)
 
 /-- **The seed is natural in the Zariski open**: restricting along `Z₂ ≤ Z₁` commutes with it. -/
 theorem representedEpsilonDerivationSeed_map {Z₁ Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens}
@@ -221,16 +223,16 @@ theorem representedEpsilonDerivationSeed_map {Z₁ Z₂ : ((BigFppfOver.toScheme
         (representedEpsilonDerivationSeed B S hS φ T D₀ Z₁ s) := by
   have hnat : ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z₂)).hom
       (((BigFppfOver.toScheme B S hS).obj U).presheaf.map (homOfLE hle).op
-        ((Scheme.Opens.topIso Z₁).hom.hom s)) =
+        ((AlgebraicGeometry.Scheme.Opens.topIso Z₁).hom.hom s)) =
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
         ((representedEpsilonFunctor B S hS U).map (homOfLE hle)).op
         (((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z₁)).hom
-          ((Scheme.Opens.topIso Z₁).hom.hom s)) :=
+          ((AlgebraicGeometry.Scheme.Opens.topIso Z₁).hom.hom s)) :=
     ConcreteCategory.congr_hom
       ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.naturality (homOfLE hle).op)
-      ((Scheme.Opens.topIso Z₁).hom.hom s)
+      ((AlgebraicGeometry.Scheme.Opens.topIso Z₁).hom.hom s)
   rw [representedToZariskiRingedToposSiteHom_fSharp_app_topIso_hom B S hS Z₁ s] at hnat
-  change D₀.d ((Scheme.Opens.topIso Z₂).hom.hom
+  change D₀.d ((AlgebraicGeometry.Scheme.Opens.topIso Z₂).hom.hom
     ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
       ((representedEpsilonFunctor B S hS U).map (homOfLE hle)).op s)) = _
   rw [← hnat, topIso_hom_representedToZariskiRingedToposSiteHom_fSharp_app]
@@ -243,12 +245,12 @@ theorem generate_affineChart_le_mem {A : SmallEtale B S hS (yoneda.obj U)}
     {W : ((BigFppfOver.toScheme B S hS).obj U).Opens}
     (k : A ⟶ (representedEpsilonFunctor B S hS U).obj W) :
     Sieve.generate (fun (Y : SmallEtale B S hS (yoneda.obj U)) (_ : Y ⟶ A) =>
-      IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj Y) ∧
-        ∃ Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen Z₂ ∧ Z₂ ≤ W ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj Y) ∧
+        ∃ Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens, AlgebraicGeometry.IsAffineOpen Z₂ ∧ Z₂ ≤ W ∧
           Nonempty (Y ⟶ (representedEpsilonFunctor B S hS U).obj Z₂)) ∈
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J A := by
   have hW : Sieve.generate (fun (Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens) (_ : Z₂ ⟶ W) =>
-      IsAffineOpen Z₂) ∈ ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J W := by
+      AlgebraicGeometry.IsAffineOpen Z₂) ∈ (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J W := by
     intro x hx
     obtain ⟨_, ⟨Z₂, hZ₂, rfl⟩, hxZ, hZle⟩ :=
       ((BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open hx
@@ -256,7 +258,7 @@ theorem generate_affineChart_le_mem {A : SmallEtale B S hS (yoneda.obj U)}
     exact ⟨Z₂, homOfLE hZle, ⟨Z₂, 𝟙 _, homOfLE hZle, hZ₂, Category.id_comp _⟩, hxZ⟩
   have h1 := GrothendieckTopology.pullback_stable _ k
     ((CoverPreserving.of_isContinuous (representedToZariskiRingedToposSiteHom B S hS U).u
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).cover_preserve hW)
   refine GrothendieckTopology.transitive _ h1 _ ?_
   rintro A' g ⟨Z', q, h, ⟨Z₂, a, b, hZ₂, -⟩, -⟩
@@ -268,8 +270,8 @@ theorem generate_affineChart_le_mem {A : SmallEtale B S hS (yoneda.obj U)}
 open, chosen by `AlgebraicGeometry.Space.exists_representedEpsilonLocalDerivation`. -/
 def representedEpsilonLocalDerivation
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A)) :
     ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op A)) →+ T.val.obj (op A) :=
@@ -279,8 +281,8 @@ def representedEpsilonLocalDerivation
 `D(xy) = x • D(y) + y • D(x)`. -/
 theorem representedEpsilonLocalDerivation_mul
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
     (x y : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op A))) :
@@ -293,8 +295,8 @@ theorem representedEpsilonLocalDerivation_mul
 of `representedEpsilonDerivationSeed` on sections pulled back from the chart of `Z`. -/
 theorem representedEpsilonLocalDerivation_map
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
     (s : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op ((representedEpsilonFunctor B S hS U).obj Z)))) :
@@ -311,11 +313,11 @@ theorem representedEpsilonLocalDerivation_comp
     {A₁ A₂ : SmallEtale B S hS (yoneda.obj U)}
     {Z₁ Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens} (m : A₂ ⟶ A₁)
     (j₁ : A₁ ⟶ (representedEpsilonFunctor B S hS U).obj Z₁)
-    (j₂ : A₂ ⟶ (representedEpsilonFunctor B S hS U).obj Z₂) (hZ₁ : IsAffineOpen Z₁)
-    (hZ₂ : IsAffineOpen Z₂)
-    (hA₁ : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j₂ : A₂ ⟶ (representedEpsilonFunctor B S hS U).obj Z₂) (hZ₁ : AlgebraicGeometry.IsAffineOpen Z₁)
+    (hZ₂ : AlgebraicGeometry.IsAffineOpen Z₂)
+    (hA₁ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A₁))
-    (hA₂ : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (hA₂ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A₂))
     (hle : Z₂ ≤ Z₁)
     (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
@@ -362,9 +364,9 @@ of `A` mapping to affine opens below `Z ⊓ Z'`, to the extension there, and `T`
 theorem representedEpsilonLocalDerivation_eq
     {A : SmallEtale B S hS (yoneda.obj U)} {Z Z' : ((BigFppfOver.toScheme B S hS).obj U).Opens}
     (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z)
-    (j' : A ⟶ (representedEpsilonFunctor B S hS U).obj Z') (hZ : IsAffineOpen Z)
-    (hZ' : IsAffineOpen Z')
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j' : A ⟶ (representedEpsilonFunctor B S hS U).obj Z') (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hZ' : AlgebraicGeometry.IsAffineOpen Z')
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
     (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op A))) :
@@ -386,3 +388,4 @@ theorem representedEpsilonLocalDerivation_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,6 +38,7 @@ the image of `i` — is
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace CategoryTheory TopCat Opposite Limits
 
 universe u
@@ -123,3 +124,4 @@ theorem closedInclusion_pushforward_essImage_stalk_isZero
   intro x hx
   have h := closedInclusion_pushforward_stalk_isZero_of_not_mem_range Z X i hi 𝒜 x hx
   exact h.of_iso (stalk_iso_of_sheaf_iso X e x).symm
+end Stacks

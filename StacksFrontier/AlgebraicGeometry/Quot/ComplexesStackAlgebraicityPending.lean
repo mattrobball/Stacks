@@ -54,15 +54,17 @@ after its tag, one hypothesis per tag.
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -101,31 +103,31 @@ spectra `Spec Λ` with `Λ` of finite type over `ℤ` for the finite type case:
   (`AlgebraicGeometry.Space.ComplexesSituation.ChangeOfBaseComparison`), not a Stacks tag. -/
 theorem isAlgebraicStack_complexes_of_pending
     (h07Y4 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ)))
-      (𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
-        (BigFppfOver B (Spec (CommRingCat.of Λ)) hΛ)),
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+      (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
+        (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hΛ)),
       Stack.HasRepresentableDiagonal B _ hΛ 𝒳 →
       (∃ T : BigFppfOver B _ hΛ,
         ∀ (U : BigFppfOver B _ hΛ) (k : Type u) [Field k],
-          U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B _ hΛ U →
+          U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B _ hΛ U →
           Cardinal.lift.{u, u + 1}
-              (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
-            Cardinal.lift.{u + 1, u} T.left.obj.size) →
-      𝒳.val.p.IsStackInGroupoids.{u + 1} ((etaleTopology B).over (B.obj hΛ)) →
+              (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U)))) ≤
+            Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T.left.obj)) →
+      (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p ((etaleTopology B).over (B.obj hΛ))) →
       Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B _ hΛ 𝒳 →
       Deformation.Artin.SatisfiesRS B _ hΛ 𝒳.val.p 𝒳.property →
-      (∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ Spec (CommRingCat.of Λ))
+      (∀ (k : Type u) [Field k] (i₀ : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
           (x₀ : 𝒳.val.obj)
           (hx₀ : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ = Over.mk i₀),
-          LocallyOfFiniteType i₀ → QuasiCompact i₀ →
-          ∀ (s : Spec (CommRingCat.of Λ)), i₀ (IsLocalRing.closedPoint k) = s →
+          AlgebraicGeometry.LocallyOfFiniteType i₀ → AlgebraicGeometry.QuasiCompact i₀ →
+          ∀ (s : AlgebraicGeometry.Spec (CommRingCat.of Λ)), i₀ (IsLocalRing.closedPoint k) = s →
           ∀ (Λ' : Type u) [CommRing Λ'] [Algebra Λ' k]
-            (_hΛstalk : Λ' = (Spec (CommRingCat.of Λ)).presheaf.stalk s)
-            (iΛ : Spec (.of Λ') ⟶ Spec (CommRingCat.of Λ))
-            (_hiΛ : HEq iΛ ((Spec (CommRingCat.of Λ)).fromSpecStalk s))
-            (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ = i₀),
+            (_hΛstalk : Λ' = (AlgebraicGeometry.Spec (CommRingCat.of Λ)).presheaf.stalk s)
+            (iΛ : AlgebraicGeometry.Spec (.of Λ') ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
+            (_hiΛ : HEq iΛ ((AlgebraicGeometry.Spec (CommRingCat.of Λ)).fromSpecStalk s))
+            (hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ = i₀),
             let hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ =
-              Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ) :=
+              Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ) :=
               hx₀.trans (congrArg Over.mk hbase.symm)
             let D := Deformation.Artin.predeformationCategory iΛ
               (𝒳.val.p ⋙ Over.post B.inclusion) x₀ hx
@@ -146,56 +148,56 @@ theorem isAlgebraicStack_complexes_of_pending
               FiniteDimensional k T) →
       (∀ ξ : Deformation.Artin.FormalObject B _ hΛ 𝒳.val.p,
         Deformation.Artin.FormalObject.IsEffective B _ hΛ 𝒳.val.p 𝒳.property ξ) →
-      (∀ U : Over (Spec (CommRingCat.of Λ)), LocallyOfFiniteType U.hom →
+      (∀ U : Over (AlgebraicGeometry.Spec (CommRingCat.of Λ)), AlgebraicGeometry.LocallyOfFiniteType U.hom →
         ∀ (y : 𝒳.val.obj) (hy : (𝒳.val.p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
-          _root_.AlgebraicGeometry.IsFiniteTypePoint u →
+          AlgebraicGeometry.IsFiniteTypePoint u →
           Deformation.Artin.IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u y hy →
           ∃ V : U.left.Opens, u ∈ V.carrier ∧
-            ∀ u' : U.left, u' ∈ V.carrier → _root_.AlgebraicGeometry.IsFiniteTypePoint u' →
+            ∀ u' : U.left, u' ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u' →
               Deformation.Artin.IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u' y hy) →
-      (∀ s : Spec (CommRingCat.of Λ), _root_.AlgebraicGeometry.IsFiniteTypePoint s →
-        IsGRing ((Spec (CommRingCat.of Λ)).presheaf.stalk s)) →
+      (∀ s : AlgebraicGeometry.Spec (CommRingCat.of Λ), AlgebraicGeometry.IsFiniteTypePoint s →
+        IsGRing ((AlgebraicGeometry.Spec (CommRingCat.of Λ)).presheaf.stalk s)) →
       Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ 𝒳.val)
     (h0CXU : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
-      (U : Over (Spec (CommRingCat.of Λ))), LocallyOfFiniteType U.hom →
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (U : Over (AlgebraicGeometry.Spec (CommRingCat.of Λ))), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : ComplexesObject D) (hy : (complexesFunctor D ⋙ Over.post B.inclusion).obj y = U)
-        (u : U.left), _root_.AlgebraicGeometry.IsFiniteTypePoint u →
+        (u : U.left), AlgebraicGeometry.IsFiniteTypePoint u →
         Deformation.Artin.IsVersalAt U (complexesFunctor D ⋙ Over.post B.inclusion) u y hy →
         ∃ V : U.left.Opens, u ∈ V.carrier ∧
-          ∀ u' : U.left, u' ∈ V.carrier → _root_.AlgebraicGeometry.IsFiniteTypePoint u' →
+          ∀ u' : U.left, u' ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u' →
             Deformation.Artin.IsVersalAt U (complexesFunctor D ⋙ Over.post B.inclusion) u' y
               hy)
-    (h0DLG : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLG : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Stack.HasRepresentableDiagonal B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
           (complexesFunctor_isFiberedInGroupoids D)))
-    (h0DLH : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS))
-    (h0DLJ : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLH : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)))
+    (h0DLJ : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D)
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D)
           (complexesFunctor_isFiberedInGroupoids D)))
     (h0DLL : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
       (hRS : Deformation.Artin.SatisfiesRS B _ hΛ (complexesFunctor D)
         (complexesFunctor_isFiberedInGroupoids D))
       (Λ' k : Type u) [CommRing Λ'] [Field k] [Algebra Λ' k]
-      (iΛ : Spec (.of Λ') ⟶ Spec (CommRingCat.of Λ)) (x₀ : ComplexesObject D)
+      (iΛ : AlgebraicGeometry.Spec (.of Λ') ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ)) (x₀ : ComplexesObject D)
       (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ))
-      (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ))
-      (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ)),
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ))
+      (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ))
+      (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ' k)) ≫ iΛ)),
       FiniteDimensional k (Deformation.Artin.tangentSpaceModuleOfSatisfiesRS B _ hΛ
         (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D) hRS iΛ x₀ hx₀ hfinite
         hqc))
     (h0DLM : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
       (ξ : Deformation.Artin.FormalObject B _ hΛ (complexesFunctor D)),
       Deformation.Artin.FormalObject.IsEffective B _ hΛ (complexesFunctor D)
         (complexesFunctor_isFiberedInGroupoids D) ξ)
     (h07W3 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ)))
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
       {Z Z' Y Y' : BigFppfOver B _ hΛ} (i : Z ⟶ Z') (f : Z ⟶ Y) (a : Z' ⟶ Y') (b : Y ⟶ Y'),
       Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B _ hΛ).map i) →
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B _ hΛ).map f) →
@@ -209,7 +211,7 @@ theorem isAlgebraicStack_complexes_of_pending
         IsPullback l πZ πY (schemeSpaceMap f) → k ≫ πZ' = πZ ≫ schemeSpaceMap i →
         l ≫ n = k ≫ m → IsPushout k l m n)
     (h0DL7 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ)))
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
       {P P' Q Q' : AlgebraicSpaces B _ hΛ} (k : P ⟶ P') (l : P ⟶ Q) (m : P' ⟶ Q')
       (n : Q ⟶ Q') (hsq : IsPushout k l m n),
       IsThickeningHom B _ hΛ k → IsAffineHom B _ hΛ l.hom →
@@ -228,13 +230,13 @@ theorem isAlgebraicStack_complexes_of_pending
                 ((smallEtaleDerivedPullbackData B _ hΛ).compIso k m).hom.app N ≫
                 ((smallEtaleDerivedPullbackData B _ hΛ).pull k).map eP'.hom)
     (h0DL4 : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
       {T T' : SchemesOver D.Y} (h : T ⟶ T'),
       Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B _ hΛ).map h.left) →
       ∀ (E' : derivedModules B _ hΛ (D.space T')) (E : derivedModules B _ hΛ (D.space T)),
         (((smallEtaleDerivedPullbackData B _ hΛ).pull (D.relativeMap h)).obj E' ≅ E) →
         D.IsRelativelyPerfect T E → D.IsRelativelyPerfect T' E')
-    (h08K0 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K0 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -256,7 +258,7 @@ theorem isAlgebraicStack_complexes_of_pending
         IsFlat B S hS ((Over.pullback (limit.π D i)).map f).left →
         IsLocallyOfFinitePresentation B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsFlat B S hS ((Over.pullback (D.map e)).map f).left)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ (i : I) (Z : BigAffineFppf B S hS)
@@ -279,15 +281,15 @@ theorem isAlgebraicStack_complexes_of_pending
         IsLocallyOfFiniteType B S hS f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B S hS ((Over.pullback (D.map e)).map f).left)
     (hcomp : ChangeOfBaseComparison.{u, z} B)
-    {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (complexesBasedCategory D) := by
   -- Stacks 0DLF
-  have h0DLF : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
-      (complexesFunctor D).IsFiberedInGroupoids := fun _ D =>
+  have h0DLF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+      (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)) := fun _ D =>
     complexesFunctor_isFiberedInGroupoids D
   -- step 5: the case `S = B = Spec Λ`, `Λ` of finite type over `ℤ`, by Artin's criterion
   have hcase : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D' : ComplexesSituation B _ hΛ),
       Nonempty (IsTerminal D'.Y) →
         Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hΛ (complexesBasedCategory D') := by
     intro Λ _ _ hΛ D' _
@@ -301,27 +303,27 @@ theorem isAlgebraicStack_complexes_of_pending
         (complexesFunctor D') (h0DLF hΛ D') hRS (h0DLL Λ hΛ D' hRS))
       (h0DLM Λ hΛ D') (h0CXU Λ hΛ D')
   -- step 4: the case `S = B = Spec A` for every ring `A`
-  have haff : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+  have haff : ∀ (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
       (D' : ComplexesSituation B _ hA), Nonempty (IsTerminal D'.Y) →
         Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B _ hA (complexesBasedCategory D') :=
     fun A _ hA D' hD' =>
       isAlgebraicStack_spec_of_finiteType_case_unbounded h08K0 h08K1 hcomp h0DLF
         (fun hS D => h0DLG hS D) (fun _ D _ g => D.exists_baseChangeSquare g) hcase A hA D' hD'
   -- step 3: the case `S = B` for every scheme `S` of the site, by an affine open covering
-  have hterm : ∀ {T : Scheme.{u}} (hT : B.Contains T) (D' : ComplexesSituation B T hT),
+  have hterm : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (D' : ComplexesSituation B T hT),
       Nonempty (IsTerminal D'.Y) →
         Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B T hT (complexesBasedCategory D') := by
     intro T hT D' ⟨hY⟩
     have : LocallySmall.{u} (complexesBasedCategory D').obj :=
       Stack.locallySmall_of_isAlgebraicSpaceIsomPresheaf B T hT
-        (CatFiberedInGroupoids.mk (complexesBasedCategory D') (h0DLF hT D'))
+        (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D') (h0DLF hT D'))
         ((Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B T hT _).mp
           (h0DLG hT D'))
-    let e := BasedCategory.shrinkHomsEquivalenceOver (complexesBasedCategory D')
-    let 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT) :=
-      CatFiberedInGroupoids.mk (complexesBasedCategory D').shrinkHoms
+    let e := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver (complexesBasedCategory D')
+    let 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms (complexesBasedCategory D'))
         (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e.symm (h0DLF hT D'))
-    have hV : ∀ V : T.affineOpens, B.Contains (Spec Γ(T, V)) := fun V =>
+    have hV : ∀ V : T.affineOpens, B.Contains (AlgebraicGeometry.Spec Γ(T, V)) := fun V =>
       have := V.property.isOpenImmersion_fromSpec
       Scheme.size_lt_of_isOpenImmersion V.property.fromSpec hT
     let g : ∀ V : T.affineOpens, B.obj (hV V) ⟶ B.obj hT :=
@@ -332,10 +334,10 @@ theorem isAlgebraicStack_complexes_of_pending
     refine isAlgebraicStack_of_restrictSquare_openCover D' (h0DLF hT D') (h0DLH hT D')
       (h0DLG hT D') (h0DLJ hT D') 𝒴 e.symm U hopen ?_ ?_
     · intro s
-      obtain ⟨W, hW, hsW, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ s)
+      obtain ⟨W, hW, hsW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ s)
       refine ⟨⟨W, hW⟩, ?_⟩
       change s ∈ Set.range hW.fromSpec
-      rwa [IsAffineOpen.range_fromSpec]
+      rwa [AlgebraicGeometry.IsAffineOpen.range_fromSpec]
     · intro V
       let g' : (schemeSpaceFunctor B T hT).obj (U V) ⟶ D'.Y := hY.from _
       -- `Complexes` of the base change to `V`, read over `Spec Γ(T, V)`, is algebraic by step 4
@@ -360,3 +362,4 @@ theorem isAlgebraicStack_complexes_of_pending
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

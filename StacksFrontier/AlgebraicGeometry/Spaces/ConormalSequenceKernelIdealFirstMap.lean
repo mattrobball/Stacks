@@ -47,15 +47,17 @@ defining ideal sheaf of Stacks 03MB
   is the second arrow.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04CJ, part (3), at the kernel ideal sheaf of an arbitrary morphism.**  A section of
@@ -129,3 +131,4 @@ theorem kernelConormalFirstMap_eq_conormalSequenceIdealPullbackMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

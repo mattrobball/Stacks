@@ -34,13 +34,15 @@ faithfully flat, and a faithfully flat base change of a nonzero module is nonzer
 * [Stacks Project, Tag 03MK](https://stacks.math.columbia.edu/tag/03MK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A faithfully flat base change of a nonzero module is nonzero**, read at
 `ModuleCat.extendScalars`: the tensor product `T ⊗_R M` is nonzero for `T` faithfully flat over
@@ -52,7 +54,7 @@ theorem nontrivial_extendScalars_of_faithfullyFlat {R T : Type v} [CommRing R] [
   have : Module.FaithfullyFlat R T := hφ
   exact (Module.FaithfullyFlat.nontrivial_tensorProduct_iff_right R T).mpr ‹Nontrivial M›
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X : AlgebraicSpaces B S hS}
 
 /-- **The support of a flat pullback of a quasi-coherent module is the inverse image of the
@@ -66,7 +68,7 @@ geometric point `ȳ`, the stalk of `F` at the image geometric point is nonzero b
 quasi-coherent, and the stalk of `g^* F` at `ȳ` is its base change along the faithfully flat
 homomorphism of étale local rings of Stacks 03MK. -/
 theorem supportOfSheaf_modulePullback_eq_of_isFlat (g : X' ⟶ X) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) :
     supportOfSheaf B S hS X'.obj
         ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g).obj F)) =
       pointsMap B S hS X'.obj g.hom ⁻¹'
@@ -89,3 +91,4 @@ theorem supportOfSheaf_modulePullback_eq_of_isFlat (g : X' ⟶ X) (hg : IsFlat B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

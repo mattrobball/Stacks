@@ -55,9 +55,10 @@ of `U(ψ)` and `endProjection` the fibre of `r_ψ` over the point `[g]` of `𝐏
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -251,3 +252,4 @@ public theorem endProjection_smul_apply (c : kˣ) (g : V →ₗ[k] V)
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

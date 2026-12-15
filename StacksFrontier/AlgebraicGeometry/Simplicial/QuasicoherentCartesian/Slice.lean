@@ -42,11 +42,13 @@ sheaves of modules along these functors, the extension `μ_!` left adjoint to re
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -67,12 +69,13 @@ theorem coversTop_map_of_coversTop_obj (u : D ⥤ C) [u.IsContinuous K J] (hu : 
 end CategoryTheory.GrothendieckTopology
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- On a site, the objects over which a quasi-coherent module has a global presentation cover the
 final object. -/
 theorem coversTop_hasGlobalPresentation {D : Type*} [Category* D] {K : GrothendieckTopology D}
-    {R : Sheaf K RingCat.{u}} (F : SheafOfModules.{u} R) (hF : F.IsQuasicoherentOnSite) :
-    K.CoversTop fun i : {Z : D // (F.over Z).HasGlobalPresentation} => i.val := by
+    {R : Sheaf K RingCat.{u}} (F : SheafOfModules.{u} R) (hF : (IsQuasicoherentOnSite F)) :
+    K.CoversTop fun i : {Z : D // (HasGlobalPresentation (F.over Z))} => i.val := by
   intro X
   obtain ⟨I, V, f, hsieve, hpres⟩ := hF.locally_hasGlobalPresentation X
   refine K.superset_covering ?_ hsieve
@@ -219,3 +222,4 @@ instance isIso_sliceRestrictionAtUnitHom : IsIso (sliceRestrictionAtUnitHom S O 
 end InclusionAt
 
 end CategoryTheory.SimplicialSiteSituation.CartesianSlice
+end Stacks

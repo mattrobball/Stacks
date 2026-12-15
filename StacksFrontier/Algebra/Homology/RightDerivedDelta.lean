@@ -118,25 +118,25 @@ connecting morphism of the short exact sequence of complexes obtained by applyin
 to the resolving complexes, read through the identification of the homology of those complexes
 with the right derived functors. -/
 def delta (n : ℕ) : (Q.rightDerived n).obj S.X₃ ⟶ (Q.rightDerived (n + 1)).obj S.X₁ :=
-  (H.J₃.isoRightDerivedObj' Q n).hom ≫
-    (H.shortExact_mapSequence Q).δ n (n + 1) (ComplexShape.up_rel_succ n) ≫
-      (H.J₁.isoRightDerivedObj' Q (n + 1)).inv
+  ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)).hom ≫
+    (H.shortExact_mapSequence Q).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n) ≫
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1))).inv
 
 /-- `RⁿQ` applied to the first morphism of `S`, computed on the resolution. -/
 theorem rightDerived_map_f (n : ℕ) :
-    (Q.rightDerived n).map S.f = (H.J₁.isoRightDerivedObj' Q n).hom ≫
+    (Q.rightDerived n).map S.f = ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q n)).hom ≫
       HomologicalComplex.homologyMap
           ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map H.f) n ≫
-        (H.J₂.isoRightDerivedObj' Q n).inv := by
+        ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n)).inv := by
   rw [← assoc, Iso.eq_comp_inv]
   exact InjectiveResolution.isoRightDerivedObj_hom_naturality S.f H.J₁ H.J₂ H.f H.comm₁ Q n
 
 /-- `RⁿQ` applied to the second morphism of `S`, computed on the resolution. -/
 theorem rightDerived_map_g (n : ℕ) :
-    (Q.rightDerived n).map S.g = (H.J₂.isoRightDerivedObj' Q n).hom ≫
+    (Q.rightDerived n).map S.g = ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n)).hom ≫
       HomologicalComplex.homologyMap
           ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map H.g) n ≫
-        (H.J₃.isoRightDerivedObj' Q n).inv := by
+        ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)).inv := by
   rw [← assoc, Iso.eq_comp_inv]
   exact InjectiveResolution.isoRightDerivedObj_hom_naturality S.g H.J₂ H.J₃ H.g H.comm₂ Q n
 
@@ -154,18 +154,18 @@ theorem exact_composableArrows₅ (n : ℕ) :
       ((Q.rightDerived (n + 1)).map S.g)).Exact :=
   ComposableArrows.exact_of_iso
     (ComposableArrows.isoMk₅
-      (H.J₁.isoRightDerivedObj' Q n).symm (H.J₂.isoRightDerivedObj' Q n).symm
-      (H.J₃.isoRightDerivedObj' Q n).symm (H.J₁.isoRightDerivedObj' Q (n + 1)).symm
-      (H.J₂.isoRightDerivedObj' Q (n + 1)).symm (H.J₃.isoRightDerivedObj' Q (n + 1)).symm
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q n)).symm ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n)).symm
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)).symm ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1))).symm
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q (n + 1))).symm ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q (n + 1))).symm
       (InjectiveResolution.isoRightDerivedObj_inv_naturality S.f H.J₁ H.J₂ H.f H.comm₁ Q n).symm
       (InjectiveResolution.isoRightDerivedObj_inv_naturality S.g H.J₂ H.J₃ H.g H.comm₂ Q n).symm
-      (Iso.inv_hom_id_assoc (H.J₃.isoRightDerivedObj' Q n) _).symm
+      (Iso.inv_hom_id_assoc ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)) _).symm
       (InjectiveResolution.isoRightDerivedObj_inv_naturality S.f H.J₁ H.J₂ H.f H.comm₁ Q
         (n + 1)).symm
       (InjectiveResolution.isoRightDerivedObj_inv_naturality S.g H.J₂ H.J₃ H.g H.comm₂ Q
         (n + 1)).symm)
     (HomologicalComplex.HomologySequence.composableArrows₅_exact
-      (H.shortExact_mapSequence Q) n (n + 1) (ComplexShape.up_rel_succ n))
+      (H.shortExact_mapSequence Q) n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
 
 include H in
 /-- The morphism `R⁰Q X₁ ⟶ R⁰Q X₂` is a monomorphism. -/
@@ -191,12 +191,12 @@ theorem delta_mapSequence_naturality {S' : ShortComplex B} (H' : Horseshoe S')
     (τ₁ : H.J₁.cocomplex ⟶ H'.J₁.cocomplex) (τ₂ : H.J₂.cocomplex ⟶ H'.J₂.cocomplex)
     (τ₃ : H.J₃.cocomplex ⟶ H'.J₃.cocomplex) (hf : H.f ≫ τ₂ = τ₁ ≫ H'.f)
     (hg : H.g ≫ τ₃ = τ₂ ≫ H'.g) (n : ℕ) :
-    (H.shortExact_mapSequence Q).δ n (n + 1) (ComplexShape.up_rel_succ n) ≫
+    (H.shortExact_mapSequence Q).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n) ≫
         HomologicalComplex.homologyMap
           ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map τ₁) (n + 1) =
       HomologicalComplex.homologyMap
           ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map τ₃) n ≫
-        (H'.shortExact_mapSequence Q).δ n (n + 1) (ComplexShape.up_rel_succ n) :=
+        (H'.shortExact_mapSequence Q).δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n) :=
   HomologicalComplex.HomologySequence.δ_naturality
     { τ₁ := (Q.mapHomologicalComplex (ComplexShape.up ℕ)).map τ₁
       τ₂ := (Q.mapHomologicalComplex (ComplexShape.up ℕ)).map τ₂
@@ -204,7 +204,7 @@ theorem delta_mapSequence_naturality {S' : ShortComplex B} (H' : Horseshoe S')
       comm₁₂ := by rw [← Functor.map_comp, ← Functor.map_comp, hf]
       comm₂₃ := by rw [← Functor.map_comp, ← Functor.map_comp, hg] }
     (H.shortExact_mapSequence Q) (H'.shortExact_mapSequence Q) n (n + 1)
-    (ComplexShape.up_rel_succ n)
+    (CategoryTheory.ComplexShape.up_rel_succ n)
 
 /-- The connecting morphism is natural in the short exact sequence: let `σ : S ⟶ S'` be a
 morphism of short complexes and let `τ₁, τ₂, τ₃` lift it to the resolving complexes of two
@@ -227,16 +227,16 @@ theorem delta_naturality {S' : ShortComplex B} (H' : Horseshoe S') (σ : S ⟶ S
 
 /-- The connecting morphism is a monomorphism when `RⁿQ X₂` vanishes. -/
 theorem mono_delta (n : ℕ) (h : IsZero ((Q.rightDerived n).obj S.X₂)) : Mono (H.delta Q n) := by
-  have := (H.shortExact_mapSequence Q).mono_δ n (n + 1) (ComplexShape.up_rel_succ n)
-    (h.of_iso (H.J₂.isoRightDerivedObj' Q n).symm)
+  have := (H.shortExact_mapSequence Q).mono_δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n)
+    (h.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n)).symm)
   dsimp only [delta]
   infer_instance
 
 /-- The connecting morphism is an epimorphism when `Rⁿ⁺¹Q X₂` vanishes. -/
 theorem epi_delta (n : ℕ) (h : IsZero ((Q.rightDerived (n + 1)).obj S.X₂)) :
     Epi (H.delta Q n) := by
-  have := (H.shortExact_mapSequence Q).epi_δ n (n + 1) (ComplexShape.up_rel_succ n)
-    (h.of_iso (H.J₂.isoRightDerivedObj' Q (n + 1)).symm)
+  have := (H.shortExact_mapSequence Q).epi_δ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n)
+    (h.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q (n + 1))).symm)
   dsimp only [delta]
   infer_instance
 
@@ -256,11 +256,11 @@ theorem isIso_rightDerived_map_g (n : ℕ) (h : IsZero ((Q.rightDerived n).obj S
   have hse := H.shortExact_mapSequence Q
   have hmono : Mono (HomologicalComplex.homologyMap (H.mapSequence Q).g n) :=
     (ShortComplex.exact_iff_mono _
-      ((h.of_iso (H.J₁.isoRightDerivedObj' Q n).symm).eq_of_src _ 0)).1 (hse.homology_exact₂ n)
+      ((h.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q n)).symm).eq_of_src _ 0)).1 (hse.homology_exact₂ n)
   have hepi : Epi (HomologicalComplex.homologyMap (H.mapSequence Q).g n) :=
     (ShortComplex.exact_iff_epi _
-      ((h'.of_iso (H.J₁.isoRightDerivedObj' Q (n + 1)).symm).eq_of_tgt _ 0)).1
-      (hse.homology_exact₃ n (n + 1) (ComplexShape.up_rel_succ n))
+      ((h'.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1))).symm).eq_of_tgt _ 0)).1
+      (hse.homology_exact₃ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
   have := isIso_of_mono_of_epi (HomologicalComplex.homologyMap (H.mapSequence Q).g n)
   rw [H.rightDerived_map_g Q n]
   infer_instance
@@ -304,8 +304,8 @@ include H in
 theorem isZero_rightDerived_X₂ (n : ℕ) (h₁ : IsZero ((Q.rightDerived n).obj S.X₁))
     (h₃ : IsZero ((Q.rightDerived n).obj S.X₃)) : IsZero ((Q.rightDerived n).obj S.X₂) :=
   isZero_of_exact_of_iso ((H.shortExact_mapSequence Q).homology_exact₂ n)
-    (H.J₁.isoRightDerivedObj' Q n) (H.J₂.isoRightDerivedObj' Q n)
-    (H.J₃.isoRightDerivedObj' Q n) h₁ h₃
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q n)) ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n))
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)) h₁ h₃
 
 include H in
 /-- `RⁿQ X₃` vanishes when `RⁿQ X₂` and `Rⁿ⁺¹Q X₁` do. -/
@@ -313,9 +313,9 @@ theorem isZero_rightDerived_X₃ (n : ℕ) (h₂ : IsZero ((Q.rightDerived n).ob
     (h₁ : IsZero ((Q.rightDerived (n + 1)).obj S.X₁)) :
     IsZero ((Q.rightDerived n).obj S.X₃) :=
   isZero_of_exact_of_iso
-    ((H.shortExact_mapSequence Q).homology_exact₃ n (n + 1) (ComplexShape.up_rel_succ n))
-    (H.J₂.isoRightDerivedObj' Q n) (H.J₃.isoRightDerivedObj' Q n)
-    (H.J₁.isoRightDerivedObj' Q (n + 1)) h₂ h₁
+    ((H.shortExact_mapSequence Q).homology_exact₃ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q n)) ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n))
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1))) h₂ h₁
 
 include H in
 /-- `Rⁿ⁺¹Q X₁` vanishes when `RⁿQ X₃` and `Rⁿ⁺¹Q X₂` do. -/
@@ -323,9 +323,9 @@ theorem isZero_rightDerived_succ_X₁ (n : ℕ) (h₃ : IsZero ((Q.rightDerived 
     (h₂ : IsZero ((Q.rightDerived (n + 1)).obj S.X₂)) :
     IsZero ((Q.rightDerived (n + 1)).obj S.X₁) :=
   isZero_of_exact_of_iso
-    ((H.shortExact_mapSequence Q).homology_exact₁ n (n + 1) (ComplexShape.up_rel_succ n))
-    (H.J₃.isoRightDerivedObj' Q n) (H.J₁.isoRightDerivedObj' Q (n + 1))
-    (H.J₂.isoRightDerivedObj' Q (n + 1)) h₃ h₂
+    ((H.shortExact_mapSequence Q).homology_exact₁ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)) ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q (n + 1)))
+    ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₂ Q (n + 1))) h₃ h₂
 
 include H in
 /-- `Rⁿ⁺¹Q X₁` vanishes when `RⁿQ X₂ ⟶ RⁿQ X₃` is an epimorphism and `Rⁿ⁺¹Q X₂` vanishes. -/
@@ -335,7 +335,7 @@ theorem isZero_rightDerived_succ_X₁_of_epi (n : ℕ) (hg : Epi ((Q.rightDerive
   have hzero : H.delta Q n = 0 := zero_of_epi_comp ((Q.rightDerived n).map S.g) (by
     rw [H.rightDerived_map_g Q n]
     simp [delta, reassoc_of% ((H.shortExact_mapSequence Q).comp_δ n (n + 1)
-      (ComplexShape.up_rel_succ n))])
+      (CategoryTheory.ComplexShape.up_rel_succ n))])
   have := H.epi_delta Q n h₂
   rw [hzero] at this
   exact IsZero.of_epi_zero ((Q.rightDerived n).obj S.X₃) _
@@ -350,7 +350,7 @@ variable [EnoughInjectives B] {S : ShortComplex B} (hS : S.ShortExact) (Q : B �
 resolutions, chosen by the horseshoe lemma. -/
 noncomputable def horseshoe : Horseshoe S :=
   Classical.choice (by
-    obtain ⟨J₁, J₂, J₃, f, g, w, hse, h₁, h₂, -⟩ := hS.exists_injectiveResolution_shortExact
+    obtain ⟨J₁, J₂, J₃, f, g, w, hse, h₁, h₂, -⟩ := (CategoryTheory.ShortComplex.ShortExact.exists_injectiveResolution_shortExact hS)
     exact ⟨⟨J₁, J₂, J₃, f, g, w, hse, h₁, h₂⟩⟩)
 
 include hS in

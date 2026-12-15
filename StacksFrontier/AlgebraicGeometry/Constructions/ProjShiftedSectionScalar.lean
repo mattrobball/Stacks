@@ -52,7 +52,7 @@ action of `a` itself.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (ModuleFiber associatedModuleSheaf associatedModuleSheafSectionsEquiv moduleSections)
 open Stacks.GradedModule (shiftedGrading)
 open scoped Stacks.GradedLocalization

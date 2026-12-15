@@ -52,9 +52,10 @@ comparison with the bound of the cone construction — converts in the other dir
 * [Stacks Project, Tag 02QO](https://stacks.math.columbia.edu/tag/02QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Chow
 
 universe u
@@ -71,7 +72,7 @@ public theorem relativeDimension_eq_of_topologicalKrullDim_closure_eq (k : Type 
     (q : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType q] {n : ℕ} {x : X}
     (hdim : topologicalKrullDim ↥(closure ({x} : Set X)) = (n : WithBot ℕ∞)) :
     relativeDimension (fieldChowSituation k).dimensionFunction q x = (n : ℤ) := by
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hgen : IsGenericPoint (genericPoint (integralComponentAt x).subscheme)
       (Set.univ : Set (integralComponentAt x).subscheme) :=
     (IrreducibleSpace.isIrreducible_univ _).isGenericPoint_genericPoint isClosed_univ
@@ -168,3 +169,4 @@ public theorem ringKrullDim_stalk_le_add_ringKrullDim_quotient_localIdealAt (k :
 end AlgebraicGeometry
 
 end
+end Stacks

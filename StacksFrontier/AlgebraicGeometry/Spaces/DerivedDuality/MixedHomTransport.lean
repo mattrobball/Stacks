@@ -40,11 +40,13 @@ cochains between the restrictions to the slice at `e(V)`, and the equivalence of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite.Mixed
+open scoped _root_.AlgebraicGeometry
 
 /-- **Cochains along a fully faithful additive functor**, between categories whose Hom types lie
 in two universes: a cochain is carried to the cochain of its images, up to `ULift`. -/
@@ -362,7 +364,7 @@ theorem isZero_homology_derivedSheafHom_pull (P M : CochainComplex
     (F.map_isZero hX).of_iso
       (((DerivedCategory.homologyFunctor _ j).mapIso
         ((F.mapDerivedCategoryFactors).app (sheafHomComplex X P I).obj).symm) ≪≫
-        (F.mapDerivedCategoryHomologyIso j).app _)
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F j)).app _)
   let G := Stacks.SheafOfModules.moduleULift.{c, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (pull X J' e).O)
   have : PreservesFiniteLimits G := preservesFiniteLimits_moduleULift _
@@ -373,7 +375,7 @@ theorem isZero_homology_derivedSheafHom_pull (P M : CochainComplex
         (DerivedCategory.Q.obj HY))) :=
     (hF.of_iso ((DerivedCategory.homologyFunctor _ j).mapIso
       (DerivedCategory.Q.mapIso (sheafHomComplexIso X J' e P I)).symm)).of_iso
-      (((G.mapDerivedCategoryHomologyIso j).app _).symm ≪≫
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G j)).app _).symm ≪≫
         (DerivedCategory.homologyFunctor _ j).mapIso ((G.mapDerivedCategoryFactors).app HY))
   have hY := isZero_of_isZero_moduleULift _ hG
   have : ((pushC X J' e).obj I).IsKInjective :=
@@ -390,3 +392,4 @@ theorem isZero_homology_derivedSheafHom_pull (P M : CochainComplex
       derivedSheafHomComparison (pull X J' e) _ _))
 
 end AlgebraicGeometry.RingedSite.Mixed
+end Stacks

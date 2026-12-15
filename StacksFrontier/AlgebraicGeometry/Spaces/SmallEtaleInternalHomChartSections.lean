@@ -114,13 +114,15 @@ registered where it is built; nothing below asserts a clause of it, or of
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u t m
 
 namespace PresheafOfModules.InternalHom
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] (O : Cᵒᵖ ⥤ CommRingCat)
   (F G : PresheafOfModules.{t} (Oforget O))
@@ -172,12 +174,13 @@ theorem internalHomEvalHom_smul_apply (U : Cᵒᵖ) (r : (Oforget O).obj U)
 end PresheafOfModules.InternalHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PresheafOfModules.InternalHom
 
 universe w
 
-variable (B : BigFppfSite.{w}) (S : Scheme.{w}) (hS : B.Contains S)
+variable (B : BigFppfSite.{w}) (S : AlgebraicGeometry.Scheme.{w}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Reading a section of the internal Hom of `𝒪_F`-modules on an étale chart.**  A section of
@@ -217,3 +220,4 @@ def liftActionSheafChartEval (Z : ClosedSubspaces B S hS X'.obj) (q : Y ⟶ Bb)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

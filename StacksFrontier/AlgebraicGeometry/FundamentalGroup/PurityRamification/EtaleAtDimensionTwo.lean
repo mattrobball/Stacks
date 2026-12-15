@@ -37,27 +37,29 @@ local property, so the statement below assumes `LocallyOfFiniteType f` alone. Th
   [Stacks, Tag 0EA3].
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EA3.** Let `f : X ⟶ Spec A` be a morphism (locally) of finite type and
 `x ∈ X`. Assume `A` is an excellent regular local ring, `𝒪_{X, x}` is normal of dimension `2`,
 and `f` is étale at every point outside `closure {x}`. Then `f` is étale at `x`. -/
 @[stacks 0EA3]
 theorem etaleAt_of_etaleAt_outside_closure_of_ringKrullDim_eq_two {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) : EtaleAt f x := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨U, hU, hxU, hCMU⟩ := Stacks.PurityRamification.exists_isAffineOpen_isCohenMacaulay f x
     (isCohenMacaulayLocalRing_of_isNormalRing_of_ringKrullDim_eq_two hX hdim)
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   let xU : U.toScheme := ⟨x, hxU⟩
   let eU := (U.stalkIso xU).commRingCatIsoToRingEquiv
   have hn : IsNormalRing (U.toScheme.presheaf.stalk xU) := IsNormalRing.congr eU.symm hX
@@ -78,3 +80,4 @@ theorem etaleAt_of_etaleAt_outside_closure_of_ringKrullDim_eq_two {A : Type u} [
 end AlgebraicGeometry
 
 end
+end Stacks

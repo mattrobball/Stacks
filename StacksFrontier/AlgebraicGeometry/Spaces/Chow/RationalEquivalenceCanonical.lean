@@ -103,13 +103,15 @@ universe `v` which is a parameter of the definitions.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -236,7 +238,7 @@ def RationallyEquivalentCanonical (sX : X ⟶ D.space) (hX : D.IsGood sX) (k : �
 @[stacks 0EQ6 "part (3): ∼_rat is an equivalence relation, from the subgroup property of the \
 cycles rationally equivalent to zero"]
 theorem rationallyEquivalentCanonical_equivalence (sX : X ⟶ D.space) (hX : D.IsGood sX) (k : ℤ) :
-    Equivalence (RationallyEquivalentCanonical.{v} D sX hX k) where
+    _root_.Equivalence (RationallyEquivalentCanonical.{v} D sX hX k) where
   refl α := by
     have h := isRationallyEquivalentToZeroCanonical_zero.{v} D sX hX k
     rwa [← sub_self α] at h
@@ -383,3 +385,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

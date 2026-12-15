@@ -37,7 +37,7 @@ This is the algebraic form of the statement that the punctured cone over the sta
 
 open DirectSum TensorProduct Stacks.GradedLaurent
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.GradedLocalization
 

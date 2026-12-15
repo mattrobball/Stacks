@@ -88,13 +88,15 @@ category fibred in setoids to be a stack in setoids.
 * [StacksProject 0CKJ](https://stacks.math.columbia.edu/tag/0CKJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
 -- semireducible, so the endpoints of the composites below agree only up to unfolding them; each
@@ -119,7 +121,7 @@ hypothesis (3) of Stacks 0CKJ. The datum is pushed forward to `q`, where it desc
 compatible family for the presheaf of hypothesis (3), whose amalgamation is the object of `𝒮` the
 datum descends to. -/
 private theorem hasEffectiveDescent_of_glue (hF1 : IsFibredOneMorphism p q F) [F.Faithful]
-    (hgpdp : p.IsFiberedInGroupoids) (hgpdq : q.IsFiberedInGroupoids)
+    (hgpdp : (IsFiberedInGroupoids p)) (hgpdq : (IsFiberedInGroupoids q))
     (hdescT : HasEffectiveDescent q J)
     (hglue : ∀ {V : 𝒞} {y : 𝒯}, q.obj y = V → ∀ {R : Sieve V}, R ∈ J V →
       ∀ (xs : ∀ ⦃W : 𝒞⦄ (g : W ⟶ V), R.arrows g → 𝒮)
@@ -140,35 +142,35 @@ private theorem hasEffectiveDescent_of_glue (hF1 : IsFibredOneMorphism p q F) [F
       ∃ c : (D.obj (k ≫ g) (R.downward_closed hg k)).val ⟶ (D.obj g hg).val,
         p.IsHomLift k c ∧ F.map c ≫ ζ g hg = ζ (k ≫ g) (R.downward_closed hg k) := by
     intro W W' g hg k
-    refine ⟨Fiber.fiberInclusion.map ((pullbackFiberIdIso (D.obj (k ≫ g)
+    refine ⟨Functor.Fiber.fiberInclusion.map ((pullbackFiberIdIso (D.obj (k ≫ g)
         (R.downward_closed hg k))).inv ≫ (D.iso (R.downward_closed hg k) hg (𝟙 W') k
-          (by simp)).hom) ≫ IsPreFibered.pullbackMap (D.obj g hg).property k, ?_, ?_⟩
+          (by simp)).hom) ≫ Functor.IsPreFibered.pullbackMap (D.obj g hg).property k, ?_, ?_⟩
     · infer_instance
-    · have haux : IsPreFibered.pullbackMap (D.obj (k ≫ g)
+    · have haux : Functor.IsPreFibered.pullbackMap (D.obj (k ≫ g)
         (R.downward_closed hg k)).property (𝟙 W') ≫
-          Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj (k ≫ g)
+          Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj (k ≫ g)
             (R.downward_closed hg k))).inv = 𝟙 _ := by
-        rw [← pullbackFiberIdIso_hom_fac, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id]
+        rw [← pullbackFiberIdIso_hom_fac, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
         rfl
       have haux2 : ∀ {T : 𝒯} (t : F.obj (pullbackFiber p (D.obj (k ≫ g)
           (R.downward_closed hg k)) (𝟙 W')).val ⟶ T),
-          F.map (IsPreFibered.pullbackMap (D.obj (k ≫ g) (R.downward_closed hg k)).property
+          F.map (Functor.IsPreFibered.pullbackMap (D.obj (k ≫ g) (R.downward_closed hg k)).property
               (𝟙 W')) ≫
-            F.map (Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj (k ≫ g)
+            F.map (Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj (k ≫ g)
               (R.downward_closed hg k))).inv) ≫ t = t := by
         intro T t
-        rw [← Category.assoc, ← Functor.map_comp, haux, Functor.map_id, Category.id_comp]
+        rw [← Category.assoc, ← Functor.map_comp, haux, CategoryTheory.Functor.map_id, Category.id_comp]
       have hc := hζcompat (R.downward_closed hg k) hg (𝟙 W') k (by simp)
       simp only [SieveDescentDatum.mapF, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom,
         Functor.map_comp, Category.assoc, Fiber.fiberInclusion_map_mapOfComp_map,
         mapPbIso_inv_fac_assoc] at hc
-      have hiso : q.IsStronglyCartesian (𝟙 W') (IsPreFibered.pullbackMap
+      have hiso : q.IsStronglyCartesian (𝟙 W') (Functor.IsPreFibered.pullbackMap
           ((SieveDescentDatum.mapF hF1 D).obj (k ≫ g) (R.downward_closed hg k)).property (𝟙 W')) :=
         inferInstance
-      have : IsIso (IsPreFibered.pullbackMap
+      have : IsIso (Functor.IsPreFibered.pullbackMap
           ((SieveDescentDatum.mapF hF1 D).obj (k ≫ g) (R.downward_closed hg k)).property (𝟙 W')) :=
-        IsStronglyCartesian.isIso_of_base_isIso q (𝟙 W') _
-      rw [← cancel_epi (IsPreFibered.pullbackMap
+        Functor.IsStronglyCartesian.isIso_of_base_isIso q (𝟙 W') _
+      rw [← cancel_epi (Functor.IsPreFibered.pullbackMap
         ((SieveDescentDatum.mapF hF1 D).obj (k ≫ g) (R.downward_closed hg k)).property (𝟙 W'))]
       simp only [Functor.map_comp, Category.assoc]
       rw [← mapPbIso_hom_fac_assoc hF1 (D.obj (k ≫ g) (R.downward_closed hg k)) (𝟙 W'),
@@ -185,8 +187,8 @@ private theorem hasEffectiveDescent_of_glue (hF1 : IsFibredOneMorphism p q F) [F
   -- `f₀` lies over an identity in a category fibred in groupoids, hence is an isomorphism
   have hf₀iso : IsIso f₀ := by
     have := hgpdq.isStronglyCartesian_homLift (𝟙 U) f₀
-    exact IsStronglyCartesian.isIso_of_base_isIso q (𝟙 U) f₀
-  refine ⟨Fiber.mk hx₀, fun {V} f hf ↦ cc V f hf, fun {V} f hf ↦ ?_, ?_⟩
+    exact Functor.IsStronglyCartesian.isIso_of_base_isIso q (𝟙 U) f₀
+  refine ⟨Functor.Fiber.mk hx₀, fun {V} f hf ↦ cc V f hf, fun {V} f hf ↦ ?_, ?_⟩
   · have := hcc V f hf
     have := hgpdp.isStronglyCartesian_homLift f (cc V f hf)
     infer_instance
@@ -198,7 +200,7 @@ private theorem hasEffectiveDescent_of_glue (hF1 : IsFibredOneMorphism p q F) [F
       Functor.map_comp, Category.assoc, Fiber.fiberInclusion_map_mapOfComp_map,
       mapPbIso_inv_fac_assoc] at hc
     simp only [Functor.map_comp, Category.assoc, hccfac]
-    rw [← cancel_epi (Fiber.fiberInclusion.map (mapPbIso hF1 (D.obj f hf) ε).hom),
+    rw [← cancel_epi (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 (D.obj f hf) ε).hom),
       mapPbIso_hom_fac_assoc]
     exact hc
 
@@ -215,8 +217,8 @@ private theorem isMorSheaf_of_locally_image (hF1 : IsFibredOneMorphism p q F) [F
       ∃ e : a ⟶ b, p.IsHomLift (𝟙 V) e ∧ F.map e = β)
     (U : 𝒞) (x y : p.Fiber U) : IsMorSheaf p J U x y := by
   have hffinj : ∀ {V : 𝒞} {a b : p.Fiber V} (φ ψ : a ⟶ b),
-      F.map (Fiber.fiberInclusion.map φ) = F.map (Fiber.fiberInclusion.map ψ) → φ = ψ :=
-    fun φ ψ h ↦ Fiber.hom_ext (F.map_injective h)
+      F.map (Functor.Fiber.fiberInclusion.map φ) = F.map (Functor.Fiber.fiberInclusion.map ψ) → φ = ψ :=
+    fun φ ψ h ↦ Functor.Fiber.hom_ext (F.map_injective h)
   unfold IsMorSheaf
   refine Presheaf.isSheaf_of_injective_natural
     (P := morPresheaf p x y)
@@ -242,14 +244,14 @@ private theorem isMorSheaf_of_locally_image (hF1 : IsFibredOneMorphism p q F) [F
       rw [← cancel_epi (mapPbIso hF1 x g.hom).hom,
         ← cancel_mono (mapPbIso hF1 y g.hom).inv]
       simpa only [Category.assoc] using hmn
-    exact hffinj m n (congrArg Fiber.fiberInclusion.map h2)
+    exact hffinj m n (congrArg Functor.Fiber.fiberInclusion.map h2)
   · intro g S hS β hβloc
     have hR : Sieve.overEquiv g S ∈ J g.left := (J.mem_over_iff S).1 hS
     have hloc : ∀ ⦃W : 𝒞⦄ (γ : W ⟶ g.left), (Sieve.overEquiv g S).arrows γ →
         ∃ (z : 𝒮) (c : z ⟶ (pullbackFiber p x g.hom).val)
           (c' : z ⟶ (pullbackFiber p y g.hom).val),
           p.IsHomLift γ c ∧ p.IsHomLift γ c' ∧
-          F.map c ≫ Fiber.fiberInclusion.map ((mapPbIso hF1 x g.hom).inv ≫ β ≫
+          F.map c ≫ Functor.Fiber.fiberInclusion.map ((mapPbIso hF1 x g.hom).inv ≫ β ≫
             (mapPbIso hF1 y g.hom).hom) = F.map c' := by
       intro W γ hγ
       let k : (Over.mk (γ ≫ g.hom) : Over U) ⟶ g := Over.homMk γ
@@ -258,21 +260,21 @@ private theorem isMorSheaf_of_locally_image (hF1 : IsFibredOneMorphism p q F) [F
         pullbackFiberMap_isHomLift p x k
       have hky : p.IsHomLift γ (pullbackFiberMap p y k) :=
         pullbackFiberMap_isHomLift p y k
-      have hmlift : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map m) := m.property
-      have hkxy : p.IsHomLift γ (Fiber.fiberInclusion.map m ≫
+      have hmlift : p.IsHomLift (𝟙 W) (Functor.Fiber.fiberInclusion.map m) := m.property
+      have hkxy : p.IsHomLift γ (Functor.Fiber.fiberInclusion.map m ≫
           pullbackFiberMap p y k) := inferInstance
       refine ⟨_, pullbackFiberMap p x k,
-        Fiber.fiberInclusion.map m ≫ pullbackFiberMap p y k,
+        Functor.Fiber.fiberInclusion.map m ≫ pullbackFiberMap p y k,
         hkx, hkxy, ?_⟩
       have hscart : q.IsStronglyCartesian g.hom
-          (F.map (IsPreFibered.pullbackMap y.property g.hom)) :=
+          (F.map (Functor.IsPreFibered.pullbackMap y.property g.hom)) :=
         hF1.map_isStronglyCartesian g.hom _ inferInstance
       have hl1 : q.IsHomLift γ (F.map (pullbackFiberMap p x k)) :=
         hF1.map_isHomLift γ _
-      have hl2 : q.IsHomLift γ (F.map (Fiber.fiberInclusion.map m ≫
+      have hl2 : q.IsHomLift γ (F.map (Functor.Fiber.fiberInclusion.map m ≫
           pullbackFiberMap p y k)) := hF1.map_isHomLift γ _
-      refine IsStronglyCartesian.ext q g.hom (F.map
-          (IsPreFibered.pullbackMap y.property g.hom)) γ ?_
+      refine Functor.IsStronglyCartesian.ext q g.hom (F.map
+          (Functor.IsPreFibered.pullbackMap y.property g.hom)) γ ?_
       have hm' : (mapPbIso hF1 x (Over.mk (γ ≫ g.hom) : Over U).hom).hom ≫
           (Fiber.mapOfComp p q F hF1.comp_eq W).map m ≫
           (mapPbIso hF1 y (Over.mk (γ ≫ g.hom) : Over U).hom).inv =
@@ -281,16 +283,16 @@ private theorem isMorSheaf_of_locally_image (hF1 : IsFibredOneMorphism p q F) [F
       have hres := morRestrict_fac q ((Fiber.mapOfComp p q F hF1.comp_eq U).obj x)
         ((Fiber.mapOfComp p q F hF1.comp_eq U).obj y) k β
       rw [← hm'] at hres
-      have hcancel : Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).hom ≫
-          Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).inv = 𝟙 _ := by
-        rw [← Functor.map_comp, Iso.hom_inv_id, Functor.map_id]
+      have hcancel : Functor.Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).hom ≫
+          Functor.Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).inv = 𝟙 _ := by
+        rw [← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
       simp only [Functor.map_comp, Category.assoc, mapPbIso_hom_fac]
       rw [← Functor.map_comp F, pullbackFiberMap_fac]
-      rw [← cancel_epi (Fiber.fiberInclusion.map
+      rw [← cancel_epi (Functor.Fiber.fiberInclusion.map
         (mapPbIso hF1 x (Over.mk (γ ≫ g.hom) : Over U).hom).hom)]
       rw [← Category.assoc, ← pullbackFiberMap_mapPbIso_hom hF1 x k]
       simp only [Category.assoc, ← Functor.map_comp]
-      rw [← Category.assoc (Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).hom), hcancel,
+      rw [← Category.assoc (Functor.Fiber.fiberInclusion.map (mapPbIso hF1 x g.hom).hom), hcancel,
         Category.id_comp, ← hres]
       simp only [Functor.map_comp, Category.assoc, mapPbIso_inv_fac]
       rfl
@@ -299,7 +301,7 @@ private theorem isMorSheaf_of_locally_image (hF1 : IsFibredOneMorphism p q F) [F
     have hmap : (Fiber.mapOfComp p q F hF1.comp_eq g.left).map
         (⟨e, hehl⟩ : pullbackFiber p x g.hom ⟶ pullbackFiber p y g.hom) =
         (mapPbIso hF1 x g.hom).inv ≫ β ≫ (mapPbIso hF1 y g.hom).hom :=
-      Fiber.hom_ext he
+      Functor.Fiber.hom_ext he
     dsimp only
     rw [hmap]
     simp
@@ -320,9 +322,9 @@ Condition (3) is the two hypotheses `hsep` and `hglue`, in which a pair over `h`
 `(x₁, f₁)` along `g : W ⟶ V` when `F.map c ≫ f₁ = f₂` for some lift `c : x₂ ⟶ x₁` of `g`. -/
 @[stacks 0CKJ]
 public theorem isStack_of_faithful_of_isSheaf {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} {F : 𝒮 ⥤ 𝒯}
-    {J : GrothendieckTopology 𝒞} (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hF : F ⋙ q = p) (hT : q.IsStack J)
-    (hfaithful : ∀ U : 𝒞, (Fiber.fiberInclusion (p := p) (S := U) ⋙ F).Faithful)
+    {J : GrothendieckTopology 𝒞} (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q))
+    (hF : F ⋙ q = p) (hT : (IsStack q J))
+    (hfaithful : ∀ U : 𝒞, (Functor.Fiber.fiberInclusion (p := p) (S := U) ⋙ F).Faithful)
     (hsep : ∀ (y : 𝒯) ⦃V : 𝒞⦄ (h : V ⟶ q.obj y) (R : Sieve V), R ∈ J V →
       ∀ ⦃x x' : 𝒮⦄ (f : F.obj x ⟶ y) (f' : F.obj x' ⟶ y),
         q.IsHomLift h f → q.IsHomLift h f' →
@@ -339,7 +341,7 @@ public theorem isStack_of_faithful_of_isSheaf {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 
         ∃ (x₀ : 𝒮) (f₀ : F.obj x₀ ⟶ y), q.IsHomLift h f₀ ∧
           ∀ ⦃W : 𝒞⦄ (g : W ⟶ V) (hg : R g), ∃ c : x g hg ⟶ x₀,
             p.IsHomLift g c ∧ F.map c ≫ f₀ = f g hg) :
-    p.IsStack J := by
+    (IsStack p J) := by
   subst hF
   have hqfib : q.IsFibered := hq.isFibered
   have hpfib : (F ⋙ q).IsFibered := hp.isFibered
@@ -352,7 +354,7 @@ public theorem isStack_of_faithful_of_isSheaf {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 
     rw [IsFiberedInGroupoids.faithful_iff_forall_fiber (F ⋙ q) q hp hq F rfl]
     intro U
     have := hfaithful U
-    exact Faithful.of_comp_eq (Fiber.mapOfComp_comp_fiberInclusion (F ⋙ q) q F rfl U)
+    exact Functor.Faithful.of_comp_eq (Fiber.mapOfComp_comp_fiberInclusion (F ⋙ q) q F rfl U)
   -- hence a morphism of a fibre of `p` is determined by its image under `F`
   -- Hypothesis (3), separatedness half, in raw form: a morphism `β : F a ⟶ F b` over an identity
   -- that is locally in the image of `F` is in the image of `F`.
@@ -390,3 +392,4 @@ public theorem isStack_of_faithful_of_isSheaf {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 
 end CategoryTheory.Functor
 
 end
+end Stacks

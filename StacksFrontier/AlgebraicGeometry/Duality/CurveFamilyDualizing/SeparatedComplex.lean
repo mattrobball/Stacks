@@ -21,13 +21,15 @@ diagonal open to a smaller open still containing the diagonal, which is how two 
 dualizing complexes given relative to different opens are compared.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The standard model of `D(𝒪_T)`, for `letI`. -/
 local macro "stdᴰ[" T:term "]" : term => `(HasDerivedCategory.standard (OXMod $T))
@@ -41,7 +43,7 @@ attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImm
 
 namespace DiagonalOpen
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The coborder diagonal open.** The relative diagonal of any morphism of schemes is an
 immersion, hence a closed immersion into the coborder of its image, the largest open of
@@ -52,7 +54,7 @@ def coborder (f : X ⟶ S) : DiagonalOpen f where
   isOpenImmersion := inferInstance
   diag := (pullback.diagonal f).liftCoborder
   isClosedImmersion := inferInstance
-  fac := Scheme.Hom.liftCoborder_ι _
+  fac := AlgebraicGeometry.Scheme.Hom.liftCoborder_ι _
 
 variable {f : X ⟶ S}
 
@@ -66,16 +68,16 @@ def restrictOpen (D : DiagonalOpen f) (O : D.W.Opens) (hO : Set.range D.diag ⊆
   isOpenImmersion := by
     have := D.isOpenImmersion
     infer_instance
-  diag := IsOpenImmersion.lift O.ι D.diag (by simpa using hO)
+  diag := AlgebraicGeometry.IsOpenImmersion.lift O.ι D.diag (by simpa using hO)
   isClosedImmersion := by
     have := D.isClosedImmersion
-    have h : IsOpenImmersion.lift O.ι D.diag (by simpa using hO) ≫ O.ι = D.diag :=
-      IsOpenImmersion.lift_fac _ _ _
-    have : IsClosedImmersion (IsOpenImmersion.lift O.ι D.diag (by simpa using hO) ≫ O.ι) := by
+    have h : AlgebraicGeometry.IsOpenImmersion.lift O.ι D.diag (by simpa using hO) ≫ O.ι = D.diag :=
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.IsOpenImmersion.lift O.ι D.diag (by simpa using hO) ≫ O.ι) := by
       rw [h]; infer_instance
-    exact IsClosedImmersion.of_comp _ O.ι
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp _ O.ι
   fac := by
-    rw [← Category.assoc, IsOpenImmersion.lift_fac, D.fac]
+    rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, D.fac]
 
 /-- The inclusion of a restricted diagonal open into the original one. -/
 abbrev restrictOpenInclusion (D : DiagonalOpen f) (O : D.W.Opens) (hO : Set.range D.diag ⊆ O) :
@@ -91,7 +93,7 @@ theorem restrictOpenInclusion_ι (D : DiagonalOpen f) (O : D.W.Opens)
 
 end DiagonalOpen
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- Stacks 0E2X at the coborder diagonal open. -/
 theorem exists_isRelativeDualizingComplex_coborder :
@@ -136,8 +138,8 @@ theorem isRelativeDualizingComplex_relDualizing :
 
 section BaseChange
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  [Flat f] [LocallyOfFinitePresentation f] (hpb : IsPullback g' f' f g)
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (hpb : IsPullback g' f' f g)
 
 /-- The open of the coborder diagonal open of `f'` mapped by `g' × g'` into the coborder
 diagonal open of `f`. -/
@@ -145,7 +147,7 @@ def baseChangeOpen : (DiagonalOpen.coborder f').W.Opens :=
   ((DiagonalOpen.coborder f').ι ≫ pullbackMapOfIsPullback hpb) ⁻¹ᵁ
     (pullback.diagonal f).coborderRange
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- The diagonal of `f'` lands in `baseChangeOpen`, so that the coborder diagonal open of `f'`
 can be restricted to it. -/
 theorem range_diag_subset_baseChangeOpen :
@@ -153,8 +155,8 @@ theorem range_diag_subset_baseChangeOpen :
   rintro _ ⟨x, rfl⟩
   change ((DiagonalOpen.coborder f').ι ≫ pullbackMapOfIsPullback hpb)
     ((DiagonalOpen.coborder f').diag x) ∈ (pullback.diagonal f).coborderRange
-  rw [← Scheme.Hom.comp_apply, ← Category.assoc, (DiagonalOpen.coborder f').fac,
-    diagonal_comp_pullbackMapOfIsPullback hpb, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, (DiagonalOpen.coborder f').fac,
+    diagonal_comp_pullbackMapOfIsPullback hpb, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact subset_coborder ⟨_, rfl⟩
 
 /-- The diagonal open of `f'` on which the base change of the chosen relative dualizing complex of
@@ -165,27 +167,27 @@ def baseChangeDiagonalOpen : DiagonalOpen f' :=
 
 /-- `g' × g'` restricted to `baseChangeDiagonalOpen`, landing in the coborder of `f`. -/
 def baseChangeW : (baseChangeDiagonalOpen hpb).W ⟶ (DiagonalOpen.coborder f).W :=
-  IsOpenImmersion.lift (DiagonalOpen.coborder f).ι
+  AlgebraicGeometry.IsOpenImmersion.lift (DiagonalOpen.coborder f).ι
     ((baseChangeDiagonalOpen hpb).ι ≫ pullbackMapOfIsPullback hpb) (by
       rintro _ ⟨x, rfl⟩
       exact ⟨⟨_, x.property⟩, rfl⟩)
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- `baseChangeW` followed by the immersion of the coborder of `f` is the immersion of
 `baseChangeDiagonalOpen` followed by `g' × g'`. -/
 theorem baseChangeW_ι :
     baseChangeW hpb ≫ (DiagonalOpen.coborder f).ι =
       (baseChangeDiagonalOpen hpb).ι ≫ pullbackMapOfIsPullback hpb := by
   unfold baseChangeW
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The derived base change of the chosen pair of `f`, as a relative dualizing complex for `f'`
 relative to `baseChangeDiagonalOpen` (Stacks 0E2Y). -/
 theorem isRelativeDualizingComplex_baseChange_relDualizing :
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb
-        (inferInstance : LocallyOfFinitePresentation f)
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb
+        (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
     letI := stdᴰ[RingedSpace.inverseImage S'.toRingedSpace f'.base]
     letI := stdOpens[RingedSpace.inverseImage S'.toRingedSpace f'.base]
     IsRelativeDualizingComplex f'
@@ -202,11 +204,11 @@ theorem isRelativeDualizingComplex_baseChange_relDualizing :
   (isRelativeDualizingComplex_relDualizing f).baseChange hpb _ (baseChangeW hpb)
     (baseChangeW_ι hpb)
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- The chosen pair of `f'`, restricted to `baseChangeDiagonalOpen` (derived base change along the
 identity square), as a relative dualizing complex for `f'` there. -/
-theorem isRelativeDualizingComplex_restrict_relDualizing [Flat f']
-    [LocallyOfFinitePresentation f'] :
+theorem isRelativeDualizingComplex_restrict_relDualizing [AlgebraicGeometry.Flat f']
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] :
     letI := stdᴰ[RingedSpace.inverseImage S'.toRingedSpace f'.base]
     letI := stdOpens[RingedSpace.inverseImage S'.toRingedSpace f'.base]
     IsRelativeDualizingComplex f'
@@ -233,3 +235,4 @@ end BaseChange
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

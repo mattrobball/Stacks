@@ -99,27 +99,29 @@ which is stated for an arbitrary fpqc covering family.
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S T Y Z : Scheme.{u}} [IsAffine S] [IsAffine T]
+variable {S T Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
     {πY : Y ⟶ S} {g : T ⟶ S} {p : Z ⟶ Y} {k : Z ⟶ T}
 
 /-- The canonical map of an open of `X`, followed by `Spec` of the restriction of the global
 sections map of `f : X ⟶ A` to the open, is the canonical map of `A` after `U.ι ≫ f`. -/
-private theorem toSpecΓ_comp_specMap_appTop_comp_presheaf_map {X A : Scheme.{u}} [IsAffine A]
+private theorem toSpecΓ_comp_specMap_appTop_comp_presheaf_map {X A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A]
     (f : X ⟶ A) (U : X.Opens) :
-    U.toSpecΓ ≫ Spec.map (Scheme.Hom.appTop f ≫ X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) =
+    U.toSpecΓ ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.appTop f ≫ X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) =
       (U.ι ≫ f) ≫ A.toSpecΓ := by
-  rw [Spec.map_comp, ← Category.assoc, Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top,
-    Category.assoc, Category.assoc, ← Scheme.toSpecΓ_naturality]
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top,
+    Category.assoc, Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
 
 /-- **The canonical map of a quasi-compact open to the spectrum of its functions is stable under
 flat affine base change.**  In a Cartesian square of schemes
@@ -144,18 +146,18 @@ map on functions.
 No quasi-affineness is needed: the ring square is
 [Stacks, Tag 0APJ](https://stacks.math.columbia.edu/tag/0APJ) over one open, and the geometric
 square is cancelled out of it. -/
-theorem isPullback_toSpecΓ_appLE_of_flat (H : IsPullback p k πY g) [Flat g]
+theorem isPullback_toSpecΓ_appLE_of_flat (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g]
     [QuasiSeparatedSpace Y] (U : Y.Opens) (hU : IsCompact (U : Set Y)) :
     IsPullback (p ⁻¹ᵁ U).toSpecΓ (p ∣_ U)
-      (Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl)) U.toSpecΓ := by
-  have hcomm : (p ⁻¹ᵁ U).toSpecΓ ≫ Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl) =
+      (AlgebraicGeometry.Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl)) U.toSpecΓ := by
+  have hcomm : (p ⁻¹ᵁ U).toSpecΓ ≫ AlgebraicGeometry.Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl) =
       (p ∣_ U) ≫ U.toSpecΓ := by
-    rw [Scheme.Opens.toSpecΓ_SpecMap_appLE, Scheme.Hom.resLE_eq_morphismRestrict]
-  have tSpec := (isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_appLE_of_flat H U hU)).flip
-  have sB : IsPullback T.toSpecΓ g (Spec.map (Scheme.Hom.appTop g)) S.toSpecΓ :=
-    IsPullback.of_horiz_isIso ⟨(Scheme.toSpecΓ_naturality g).symm⟩
+    rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  have tSpec := (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_appLE_of_flat H U hU)).flip
+  have sB : IsPullback T.toSpecΓ g (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Hom.appTop g)) S.toSpecΓ :=
+    IsPullback.of_horiz_isIso ⟨(AlgebraicGeometry.Scheme.toSpecΓ_naturality g).symm⟩
   have sA : IsPullback ((p ⁻¹ᵁ U).ι ≫ k) (p ∣_ U) g (U.ι ≫ πY) :=
-    ((isPullback_morphismRestrict p U).paste_vert H).flip
+    ((AlgebraicGeometry.isPullback_morphismRestrict p U).paste_vert H).flip
   have s := sA.paste_horiz sB
   rw [← toSpecΓ_comp_specMap_appTop_comp_presheaf_map k (p ⁻¹ᵁ U),
     ← toSpecΓ_comp_specMap_appTop_comp_presheaf_map πY U] at s
@@ -169,10 +171,10 @@ This is the base change of the open immersion of
 `AlgebraicGeometry.isPullback_toSpecΓ_appLE_of_flat`, so nothing is assumed about `Z`; in
 particular `Z` need not be ind-quasi-affine, which in the proof of Stacks 0APK it is not known to
 be. -/
-theorem isOpenImmersion_toSpecΓ_preimage_of_flat (H : IsPullback p k πY g) [Flat g]
+theorem isOpenImmersion_toSpecΓ_preimage_of_flat (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g]
     [QuasiSeparatedSpace Y] [IsIndQuasiAffine Y] (U : Y.Opens) (hU : IsCompact (U : Set Y)) :
-    IsOpenImmersion (p ⁻¹ᵁ U).toSpecΓ :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion)
+    AlgebraicGeometry.IsOpenImmersion (p ⁻¹ᵁ U).toSpecΓ :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
     (isPullback_toSpecΓ_appLE_of_flat H U hU).flip
     (isOpenImmersion_toSpecΓ_of_isIndQuasiAffine Y U hU)
 
@@ -195,23 +197,23 @@ subschemes, because that is the shape in which
 images of opens: `AlgebraicGeometry.exists_iInter_iso_iInter_in_specΓ` phrases it with the subset
 `{x : U | (x : Y) ∈ W}`, so the two compose with no transport. No containment of `W` in `U` is
 required, since both sides intersect `W` with the relevant open. -/
-theorem preimage_specMap_appLE_image_toSpecΓ (H : IsPullback p k πY g) [Flat g]
+theorem preimage_specMap_appLE_image_toSpecΓ (H : IsPullback p k πY g) [AlgebraicGeometry.Flat g]
     [QuasiSeparatedSpace Y] [IsIndQuasiAffine Y] (U : Y.Opens) (hU : IsCompact (U : Set Y))
     (W : Set Y) (hW : IsOpen W) :
-    (Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl)).base ⁻¹'
+    (AlgebraicGeometry.Spec.map (p.appLE U (p ⁻¹ᵁ U) le_rfl)).base ⁻¹'
         (U.toSpecΓ.base '' {x : U | (x : Y) ∈ W}) =
       (p ⁻¹ᵁ U).toSpecΓ.base '' {z : ↥(p ⁻¹ᵁ U) | (z : Z) ∈ ⇑p ⁻¹' W} := by
-  have h1 : IsOpenImmersion U.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine Y U hU
-  have h2 : IsOpenImmersion (p ⁻¹ᵁ U).toSpecΓ :=
+  have h1 : AlgebraicGeometry.IsOpenImmersion U.toSpecΓ := isOpenImmersion_toSpecΓ_of_isIndQuasiAffine Y U hU
+  have h2 : AlgebraicGeometry.IsOpenImmersion (p ⁻¹ᵁ U).toSpecΓ :=
     isOpenImmersion_toSpecΓ_preimage_of_flat H U hU
-  have key := IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
+  have key := AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback
     (isPullback_toSpecΓ_appLE_of_flat H U hU).flip (U.ι ⁻¹ᵁ (⟨W, hW⟩ : Y.Opens))
   have hcoe := TopologicalSpace.Opens.ext_iff.mp key
-  simp only [Scheme.Hom.coe_preimage, Scheme.Hom.coe_image] at hcoe
+  simp only [AlgebraicGeometry.Scheme.Hom.coe_preimage, AlgebraicGeometry.Scheme.Hom.coe_image] at hcoe
   refine hcoe.symm.trans (congrArg (fun A => (p ⁻¹ᵁ U).toSpecΓ.base '' A) ?_)
   ext z
   have hz : U.ι.base ((p ∣_ U).base z) = p.base ((p ⁻¹ᵁ U).ι.base z) :=
-    congrArg (fun m : (p ⁻¹ᵁ U).toScheme ⟶ Y => m.base z) (morphismRestrict_ι p U)
+    congrArg (fun m : (p ⁻¹ᵁ U).toScheme ⟶ Y => m.base z) (AlgebraicGeometry.morphismRestrict_ι p U)
   change U.ι.base ((p ∣_ U).base z) ∈ W ↔ _
   rw [hz]
   exact Iff.rfl
@@ -221,3 +223,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

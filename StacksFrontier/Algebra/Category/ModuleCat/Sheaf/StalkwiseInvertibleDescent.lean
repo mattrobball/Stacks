@@ -251,7 +251,7 @@ noncomputable def sheafHomStalk (hfp : M.IsFinitePresentation) (x : Y) :
   let := stalkModule M x
   let := stalkModule (dualM M) x
   let := stalkModule (unitMod Y) x
-  have : (show _root_.SheafOfModules.{u} (_root_.structureSheaf Y.sheaf) from
+  have : (show _root_.SheafOfModules.{u} (structureSheaf Y.sheaf) from
     M).IsFinitePresentation := hfp
   show stalkType (dualM M) x ≃ₗ[ringStalkType Y x]
       (stalkType M x →ₗ[ringStalkType Y x] stalkType (unitMod Y) x) from
@@ -266,7 +266,7 @@ lemma sheafHomStalk_germ (hfp : M.IsFinitePresentation) (x : Y) {U : Opens Y} (h
   let := stalkModule M x
   let := stalkModule (dualM M) x
   let := stalkModule (unitMod Y) x
-  have : (show _root_.SheafOfModules.{u} (_root_.structureSheaf Y.sheaf) from
+  have : (show _root_.SheafOfModules.{u} (structureSheaf Y.sheaf) from
     M).IsFinitePresentation := hfp
   exact (sheafHomStalkLinearEquivOfFinitePresentation (shHom M) x).germ_apply U hx α m
 

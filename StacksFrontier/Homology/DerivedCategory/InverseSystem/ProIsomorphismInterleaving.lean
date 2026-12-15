@@ -52,11 +52,12 @@ statements name the canonical ones.
 * [Stacks Project, Tag 0H9L](https://stacks.math.columbia.edu/tag/0H9L)
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u v' u'
 
@@ -245,7 +246,7 @@ theorem nonempty_iso_of_isDerivedLimit {E : Type u} [Category.{v} E] [HasZeroObj
     [HasShift E ℤ] [Preadditive E] [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E]
     {F G : ℕᵒᵖ ⥤ E} (a : Interleaving F G) [HasProduct fun n : ℕ => F.obj (op n)]
     [HasProduct fun n : ℕ => G.obj (op n)] (K K' : E)
-    (hK : Pretriangulated.IsDerivedLimit F K) (hK' : Pretriangulated.IsDerivedLimit G K') :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit G K') :
     Nonempty (K ≅ K') :=
   Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F G K K' hK hK' a.proIso
 
@@ -256,3 +257,4 @@ end InverseSequence.ProIso
 end
 
 end
+end Stacks

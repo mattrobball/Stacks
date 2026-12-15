@@ -147,16 +147,18 @@ an argument; the value does not depend on which proof is supplied, by
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct nonZeroDivisors
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct nonZeroDivisors
 
 universe u z
 
 /-! ### The order of vanishing under a flat local homomorphism -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- Multiplying a finite element of `ℕ∞` by a natural number commutes with `ENat.toNat`. -/
 private theorem toNat_natCast_mul (m : ℕ) {k : ℕ∞} (hk : k ≠ ⊤) :
@@ -278,6 +280,7 @@ private theorem ordTotalFracInt_map_eq_mul_of_eq_mk' {A B : Type*} [CommRing A] 
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The multiplicity of a prime divisor over a prime divisor -/
 
@@ -288,7 +291,7 @@ points: the length of `𝒪^h_{X,ξ} / 𝔪^h_{Y,ξ'} 𝒪^h_{X,ξ}`.
 This is the coefficient `m_{X',X}` of Stacks 0EQA and Stacks 0EQQ, in the form in which Stacks
 02M1 computes with it: Stacks 0EE9 reads a multiplicity as the length of a stalk, and along a
 flat morphism the relevant length is this colength. -/
-def primeDivisorFlatMultiplicity (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def primeDivisorFlatMultiplicity (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hdecX : IsDecentSpace B S hS X)
     (ZX : PrimeDivisor B S hS X)
@@ -303,7 +306,7 @@ def primeDivisorFlatMultiplicity (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 
 section Pullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable (hX : IsAlgebraicSpace B S hS X) (hdecX : IsDecentSpace B S hS X)
 variable (ZX : PrimeDivisor B S hS X)
@@ -514,3 +517,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

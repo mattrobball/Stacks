@@ -73,7 +73,7 @@ genuinely needed by both; see `LaurentAway.lean` for the counterexample at degre
 
 namespace Stacks.GradedChartAssociatedPrimes
 
-open HomogeneousLocalization Stacks.GradedLaurent Stacks.GradedLaurentAssociatedPrimes
+open _root_.HomogeneousLocalization Stacks.GradedLaurent Stacks.GradedLaurentAssociatedPrimes
 open scoped TensorProduct
 
 universe u v

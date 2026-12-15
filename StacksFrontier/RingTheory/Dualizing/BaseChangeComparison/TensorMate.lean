@@ -100,9 +100,10 @@ whole reason the tensor--Hom adjunction of Stacks 0A63 is a bundled datum rather
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open scoped ChangeOfRings
 
 universe uR uA uM v v' w w'
@@ -371,3 +372,4 @@ theorem derivedTensorBaseChange_mate_symm
 end Dualizing
 
 end
+end Stacks

@@ -71,17 +71,19 @@ consequence of the hypothesis, not a clause of either.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The commuting square of étale scheme charts over the base attached to an étale scheme chart
 `A` of `X`: the chart of the final algebraic space is the identity chart of the base, and the
@@ -116,10 +118,10 @@ Let `G` be a quasi-coherent `𝒪_X`-module which is flat over the base in the s
 Stacks 05VV, and let `A` be an étale scheme chart of `X` whose scheme is affine.  Then the
 `Γ(S, ⊤)`-module `G(A)` — scalars acting through the pullback of functions along the structure
 morphism of the chart — is flat. -/
-theorem flat_sections_of_isFlatOver [IsAffine S] (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite)
+theorem flat_sections_of_isFlatOver [AlgebraicGeometry.IsAffine S] (G : Modules.{u, u} B S hS X.obj X.property)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hflat : IsFlatOver B S hS X.property ((terminalSpace_isTerminal B S hS).from X).hom G)
-    (A : SmallEtale B S hS X.obj) (hA : IsAffine (chartScheme A)) :
+    (A : SmallEtale B S hS X.obj) (hA : AlgebraicGeometry.IsAffine (chartScheme A)) :
     letI : Module Γ(S, ⊤) (G.val.obj (op A)) :=
       Module.compHom _ (chartToBase B S hS X A).appTop.hom
     Module.Flat Γ(S, ⊤) (G.val.obj (op A)) := by
@@ -146,9 +148,9 @@ theorem flat_sections_of_isFlatOver [IsAffine S] (G : Modules.{u, u} B S hS X.ob
 /-- **The sections of the target module of Stacks 0CWA over an affine étale chart are flat over
 the base.**  This is `AlgebraicGeometry.Space.flat_sections_of_isFlatOver` at the standing data
 of Stacks 0CWA, whose target module is quasi-coherent and flat over the base by hypothesis. -/
-theorem ModuleMapFlatTargetSituation.flat_sections_G [IsAffine S]
+theorem ModuleMapFlatTargetSituation.flat_sections_G [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS) (A : SmallEtale B S hS D.X.obj)
-    (hA : IsAffine (chartScheme A)) :
+    (hA : AlgebraicGeometry.IsAffine (chartScheme A)) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op A)) :=
       Module.compHom _ (chartToBase B S hS D.X A).appTop.hom
     Module.Flat Γ(S, ⊤) (D.G.val.obj (op A)) :=
@@ -157,3 +159,4 @@ theorem ModuleMapFlatTargetSituation.flat_sections_G [IsAffine S]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

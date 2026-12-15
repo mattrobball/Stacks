@@ -344,28 +344,28 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z Y X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The base change of a composite to a chart is the composite of the base changes.**  For a
 chart `q` of `X` the canonical represented base change of `i ≫ j` along `q` is isomorphic, over
 the two factors, to the base change of `i` along the chart `hj.fst q` of `Y` followed by the base
 change of `j` along `q`. -/
-private theorem exists_comparisonIso_of_comp {i : Z ⟶ Y} {j : Y ⟶ X}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_comparisonIso_of_comp {i : Z ⟶ Y} {j : Y ⟶ X}
     (hi : yoneda.relativelyRepresentable i) (hj : yoneda.relativelyRepresentable j)
-    (hij : yoneda.relativelyRepresentable (i ≫ j)) {V : BigFppfOver B S hS}
+    (hij : yoneda.relativelyRepresentable (i ≫ j)) {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (q : yoneda.obj V ⟶ X) :
-    ∃ e : (BigFppfOver.toScheme B S hS).obj (hij.pullback q) ≅
-        (BigFppfOver.toScheme B S hS).obj (hi.pullback (hj.fst q)),
-      e.hom ≫ ((BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst q)) ≫
-          (BigFppfOver.toScheme B S hS).map (hj.snd q)) =
-        (BigFppfOver.toScheme B S hS).map (hij.snd q) := by
+    ∃ e : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (hij.pullback q) ≅
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (hi.pullback (hj.fst q)),
+      e.hom ≫ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd (hj.fst q)) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hj.snd q)) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hij.snd q) := by
   have hOuter : IsPullback (hi.fst (hj.fst q))
       (yoneda.map (hi.snd (hj.fst q) ≫ hj.snd q)) (i ≫ j) q := by
     simpa only [Functor.map_comp] using
       ((hi.isPullback (hj.fst q)).flip.paste_horiz (hj.isPullback q).flip).flip
   have hPB := hij.isPullback q
-  refine ⟨(BigFppfOver.toScheme B S hS).mapIso
+  refine ⟨(Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso
     (yoneda.preimageIso (hPB.isoIsPullback _ _ hOuter)), ?_⟩
   have he : (yoneda.preimageIso (hPB.isoIsPullback _ _ hOuter)).hom ≫
       (hi.snd (hj.fst q) ≫ hj.snd q) = hij.snd q := by
@@ -374,68 +374,68 @@ private theorem exists_comparisonIso_of_comp {i : Z ⟶ Y} {j : Y ⟶ X}
     simpa only [Functor.preimageIso_hom, Functor.map_preimage] using
       hPB.isoIsPullback_hom_snd _ _ hOuter
   simpa only [Functor.mapIso_hom, Functor.map_comp] using
-    congrArg (BigFppfOver.toScheme B S hS).map he
+    congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map he
 
 /-- A representable morphism of algebraic spaces over `S` whose base change to every étale scheme
 chart of the target is an immersion of schemes with the property `P`. -/
-private abbrev ChartwiseImmersion
+private abbrev _root_.Stacks.AlgebraicGeometry.Space.ChartwiseImmersion
     (P : ∀ {A C : Scheme.{u}} (f : A ⟶ C) [_root_.AlgebraicGeometry.IsImmersion f], Prop)
     (i : Z ⟶ Y) : Prop :=
   ∃ hi : yoneda.relativelyRepresentable i,
-    ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
+    ∀ (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf q →
-      ∃ hj : _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hi.snd q)),
-        @P _ _ ((BigFppfOver.toScheme B S hS).map (hi.snd q)) hj
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf q →
+      ∃ hj : _root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd q)),
+        @P _ _ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hi.snd q)) hj
 
 /-- **Composition for algebraic spaces from composition for schemes.**  If `Pi` and `Pj` compose
 to `Pc` for immersions of schemes, and `Pc` is stable under precomposition with an isomorphism,
 then the composite of a `Pi`-chartwise and a `Pj`-chartwise immersion is `Pc`-chartwise. -/
-private theorem chartwiseImmersion_comp
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartwiseImmersion_comp
     {Pi Pj Pc : ∀ {A C : Scheme.{u}} (f : A ⟶ C) [_root_.AlgebraicGeometry.IsImmersion f], Prop}
     (hcomp : ∀ {A C D : Scheme.{u}} (f : A ⟶ C) (g : C ⟶ D)
       [_root_.AlgebraicGeometry.IsImmersion f] [_root_.AlgebraicGeometry.IsImmersion g],
       Pi f → Pj g → Pc (f ≫ g))
     (hiso : ∀ {A C D : Scheme.{u}} (e : A ≅ C) (f : C ⟶ D)
       [_root_.AlgebraicGeometry.IsImmersion f], Pc f → Pc (e.hom ≫ f))
-    {i : Z ⟶ Y} {j : Y ⟶ X} (hi : ChartwiseImmersion B S hS Pi i)
-    (hj : ChartwiseImmersion B S hS Pj j) : ChartwiseImmersion B S hS Pc (i ≫ j) := by
+    {i : Z ⟶ Y} {j : Y ⟶ X} (hi : Stacks.AlgebraicGeometry.Space.ChartwiseImmersion B S hS Pi i)
+    (hj : Stacks.AlgebraicGeometry.Space.ChartwiseImmersion B S hS Pj j) : Stacks.AlgebraicGeometry.Space.ChartwiseImmersion B S hS Pc (i ≫ j) := by
   obtain ⟨hri, hiall⟩ := hi
   obtain ⟨hrj, hjall⟩ := hj
   refine ⟨MorphismProperty.comp_mem _ i j hri hrj, fun V q hq => ?_⟩
   obtain ⟨hImmOut, hOut⟩ := hjall V q hq
   obtain ⟨hImmIn, hIn⟩ := hiall (hrj.pullback q) (hrj.fst q)
-    (presheaf_of_isPullback B S hS (hrj.isPullback q).flip hq)
-  obtain ⟨e, heSch⟩ := exists_comparisonIso_of_comp B S hS hri hrj _ q
+    (Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (hrj.isPullback q).flip hq)
+  obtain ⟨e, heSch⟩ := Stacks.AlgebraicGeometry.Space.exists_comparisonIso_of_comp B S hS hri hrj _ q
   rw [← heSch]
   exact ⟨inferInstance, hiso e _ (hcomp _ _ hIn hOut)⟩
 
 /-- **Stacks 09S0, the Koszul-regular case.**  The composite of two Koszul-regular immersions of
 algebraic spaces over `S` is a Koszul-regular immersion. -/
 @[stacks 09S0 "composition of Koszul-regular immersions"]
-theorem isKoszulRegularImmersion_comp (i : Z ⟶ Y) (j : Y ⟶ X)
-    (hi : IsKoszulRegularImmersion B S hS i) (hj : IsKoszulRegularImmersion B S hS j) :
-    IsKoszulRegularImmersion B S hS (i ≫ j) :=
-  chartwiseImmersion_comp B S hS Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isKoszulRegularImmersion_comp (i : Z ⟶ Y) (j : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS i) (hj : Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS j) :
+    Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS (i ≫ j) :=
+  Stacks.AlgebraicGeometry.Space.chartwiseImmersion_comp B S hS Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp
     Stacks.AlgebraicGeometry.isKoszulRegularImmersion_iso_hom_comp hi hj
 
 /-- **Stacks 09S0, the `H₁`-regular case.**  The composite of two `H₁`-regular immersions of
 algebraic spaces over `S` is an `H₁`-regular immersion. -/
 @[stacks 09S0 "composition of H₁-regular immersions"]
-theorem isH1RegularImmersion_comp (i : Z ⟶ Y) (j : Y ⟶ X)
-    (hi : IsH1RegularImmersion B S hS i) (hj : IsH1RegularImmersion B S hS j) :
-    IsH1RegularImmersion B S hS (i ≫ j) :=
-  chartwiseImmersion_comp B S hS Stacks.AlgebraicGeometry.isH1RegularImmersion_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isH1RegularImmersion_comp (i : Z ⟶ Y) (j : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsH1RegularImmersion B S hS i) (hj : Stacks.AlgebraicGeometry.Space.IsH1RegularImmersion B S hS j) :
+    Stacks.AlgebraicGeometry.Space.IsH1RegularImmersion B S hS (i ≫ j) :=
+  Stacks.AlgebraicGeometry.Space.chartwiseImmersion_comp B S hS Stacks.AlgebraicGeometry.isH1RegularImmersion_comp
     Stacks.AlgebraicGeometry.isH1RegularImmersion_iso_hom_comp hi hj
 
 /-- **Stacks 09S0, the mixed case.**  The composite of an `H₁`-regular immersion of algebraic
 spaces over `S` and a quasi-regular immersion of algebraic spaces over `S` is a quasi-regular
 immersion. -/
 @[stacks 09S0 "composition of an H₁-regular and a quasi-regular immersion"]
-theorem isQuasiRegularImmersion_comp_of_isH1RegularImmersion (i : Z ⟶ Y) (j : Y ⟶ X)
-    (hi : IsH1RegularImmersion B S hS i) (hj : IsQuasiRegularImmersion B S hS j) :
-    IsQuasiRegularImmersion B S hS (i ≫ j) :=
-  chartwiseImmersion_comp B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiRegularImmersion_comp_of_isH1RegularImmersion (i : Z ⟶ Y) (j : Y ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsH1RegularImmersion B S hS i) (hj : Stacks.AlgebraicGeometry.Space.IsQuasiRegularImmersion B S hS j) :
+    Stacks.AlgebraicGeometry.Space.IsQuasiRegularImmersion B S hS (i ≫ j) :=
+  Stacks.AlgebraicGeometry.Space.chartwiseImmersion_comp B S hS
     Stacks.AlgebraicGeometry.isQuasiRegularImmersion_comp_of_isH1RegularImmersion
     Stacks.AlgebraicGeometry.isQuasiRegularImmersion_iso_hom_comp hi hj
 

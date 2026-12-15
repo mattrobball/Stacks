@@ -51,13 +51,15 @@ induces a map of Chow groups.
 * [Stacks Project, Tag 0EQB](https://stacks.math.columbia.edu/tag/0EQB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -496,3 +498,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

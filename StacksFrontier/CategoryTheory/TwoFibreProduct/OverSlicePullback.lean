@@ -51,9 +51,10 @@ components of the morphism it induces into `Q`, and the two differ only by the `
 recording that the two components lie over `T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -200,3 +201,4 @@ instance instIsEquivalenceSlicePullback : (slicePullback h).IsEquivalence :=
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

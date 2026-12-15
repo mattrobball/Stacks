@@ -313,7 +313,7 @@ private lemma preservesCoproducts_of_small
 /-! ### Deriving module sections commutes with coproducts -/
 
 private lemma preservesCoproducts_rightDerived_evaluation
-    (X : RingedSite.{u, u, u})
+    (X : AlgebraicGeometry.RingedSite.{u, u, u})
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
     (hCov : ∀ (U : X.C) (E : PreZeroHypercover.{c} U), E ∈ Cov U → E.sieve₀ ∈ X.J U)
     (hfinite : ∀ (U : X.C) (E : PreZeroHypercover.{c} U), E ∈ Cov U → HasIntersectionsIn B E)
@@ -368,7 +368,7 @@ intersections, extension by zero of the unit module over `U` is compact with res
 bounded-below coproducts. -/
 @[stacks 0G22]
 public theorem extensionByZero_unit_hom_coproduct_bijective_of_hasIntersectionsIn
-    (X : RingedSite.{u, u, u})
+    (X : AlgebraicGeometry.RingedSite.{u, u, u})
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
     (hCov : ∀ (U : X.C) (E : PreZeroHypercover.{c} U), E ∈ Cov U → E.sieve₀ ∈ X.J U)
     (hfinite : ∀ (U : X.C) (E : PreZeroHypercover.{c} U), E ∈ Cov U →

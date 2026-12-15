@@ -147,19 +147,21 @@ The main theorem is therefore stated at rank `n + 1`.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The top exterior power of a module of constant rank `r` has rank one.** Its rank is
 `binom(r, r) = 1` by `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower`.
 This is the instance that makes `AlgebraicGeometry.curveDegree` applicable to `⋀ʳ ℰ`. -/
 @[sga "6 X 5.1" "special case"]
-theorem isFiniteLocallyFreeOfRank_exteriorPower_self {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
+theorem isFiniteLocallyFreeOfRank_exteriorPower_self {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (exteriorPower F (r : ℤ)) 1 := by
   simpa only [Nat.choose_self] using isFiniteLocallyFreeOfRank_exteriorPower F r r
@@ -168,13 +170,14 @@ theorem isFiniteLocallyFreeOfRank_exteriorPower_self {X : Scheme.{u}} (F : X.Mod
 `SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorPowerOneIso` for the package
 `SheafOfModules.algebras` that `AlgebraicGeometry.Scheme.Modules.exteriorPower` is defined
 from. -/
-def exteriorPowerOneIsoSelf {X : Scheme.{u}} (F : X.Modules) :
+def exteriorPowerOneIsoSelf {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     exteriorPower F (1 : ℤ) ≅ F :=
-  (_root_.SheafOfModules.algebras _ F).exteriorPowerOneIso
+  (SheafOfModules.algebras _ F).exteriorPowerOneIso
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The one-step dévissage input of [Stacks, Tag 0DJ5], with its determinant comparison.**
 For every finite locally free `𝒪_X`-module `ℰ` of constant rank `m + 2` there is a short exact
@@ -185,7 +188,7 @@ The first half is the step of [Stacks, Tag 0AYP] with the ranks recorded; the se
 isomorphism clause of [Stacks, Tag 0B38]. Neither half mentions a degree, a field or a proper
 morphism. See this file's implementation notes for why each half is carried rather than taken
 from the library. -/
-def ExteriorDevissage (X : Scheme.{u}) : Prop :=
+def ExteriorDevissage (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ (m : ℕ) (E : X.Modules),
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 2) →
     ∃ (F L : X.Modules) (i : F ⟶ E) (p : E ⟶ L) (w : i ≫ p = 0),
@@ -200,8 +203,8 @@ def ExteriorDevissage (X : Scheme.{u}) : Prop :=
 /-- **The first equality of [Stacks, Tag 0DJ5] at rank one**, with no hypothesis beyond the
 ones `AlgebraicGeometry.curveDegree` already carries: an invertible module is its own top
 exterior power, because `⋀¹ ℰ ≅ ℰ`. -/
-theorem curveDegree_exteriorPower_one_eq (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules)
+theorem curveDegree_exteriorPower_one_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 1] :
     curveDegree k f hdim E 1 =
       @curveDegree k _ X f _ hdim (Scheme.Modules.exteriorPower E ((1 : ℕ) : ℤ)) 1
@@ -227,7 +230,7 @@ not. The first equality of the tag with neither, at every rank on a proper schem
 at most one, is `AlgebraicGeometry.curveDegree_eq_curveDegree_exteriorPower_of_isProper` of
 `StacksFrontier.AlgebraicGeometry.Variety.Curve.RiemannRochFull`. -/
 theorem curveDegree_eq_curveDegree_exteriorPower_of_devissage (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdev : ExteriorDevissage X)
     (hdim : topologicalKrullDim X ≤ 1) (n : ℕ) (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] :
@@ -294,7 +297,7 @@ the determinant assumed, is the second conjunct of
 of `StacksFrontier.AlgebraicGeometry.Variety.Curve.DegreeExteriorDeterminant`, where the whole tag
 is registered. -/
 theorem curveDegree_exteriorPower_self_eq_invertibleCurveDegree (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Scheme.Modules.exteriorPower E (n : ℤ))] :
@@ -308,3 +311,4 @@ theorem curveDegree_exteriorPower_self_eq_invertibleCurveDegree (k : Type u) [Fi
 end AlgebraicGeometry
 
 end
+end Stacks

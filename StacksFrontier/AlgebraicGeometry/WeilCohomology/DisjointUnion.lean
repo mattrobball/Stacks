@@ -82,11 +82,11 @@ namespace ExternallyGradedAlgebra
 
 /-- Cup product with the unit on the right is the identity, after transporting the degree `n + 0`
 of the product back to `n`. -/
-theorem degreeCast_mul_one {R : Type v} [CommRing R] (A : ExternallyGradedAlgebra.{v, w} R)
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_one {R : Type v} [CommRing R] (A : Stacks.ExternallyGradedAlgebra.{v, w} R)
     (n : ℤ) (a : A.piece n) :
-    ExternallyGraded.degreeCast (R := R) (X := A.piece) (add_zero n) (A.mul n 0 a A.one) = a :=
+    Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) (add_zero n) (A.mul n 0 a A.one) = a :=
   eq_of_heq <|
-    (ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) (add_zero n) _).trans (A.mul_one n a)
+    (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) (add_zero n) _).trans (A.mul_one n a)
 
 end ExternallyGradedAlgebra
 

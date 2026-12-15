@@ -58,15 +58,17 @@ Deligne–Mumford and satisfies the corresponding étale-diagram test of Stacks 
 * [Stacks Project, Tag 0CJC](https://stacks.math.columbia.edu/tag/0CJC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
 /-! ### The universal étale-smooth test passes to the ambient 1-morphism -/
@@ -82,10 +84,10 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_ambient_of_flatDeformation
     (hP : Space.IsEtaleSmoothLocalOnSourceAndTarget B S hS P)
     (hPdef : ∀ D : Space.FlatDeformationDiagram B S hS, P D.f ↔ P D.f')
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -125,9 +127,9 @@ test for `P`. -/
 theorem hasPropertyOnEveryEtaleSmoothDiagram_restricted_of_etaleDiagram
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -149,28 +151,28 @@ stacks the base changes of the ambient ones along `iB`, the restricted 1-morphis
 Deligne–Mumford exactly when the ambient one is. -/
 theorem isDM_restricted_iff_ambient
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f') :
     IsDM B S hS f ↔ IsDM B S hS f' :=
   isDM_inner_iff_outer B S hS
     ({ outer := f', inner := f, comm := hrestrict } :
       ThickeningMorphism PX.fst PY.fst
         (isThickening_baseChange B S hS iB pX' PX.swap
-          (Bicategory.isTwoFibreProduct_swap hcartX) hiB)
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hcartX) hiB)
         (isThickening_baseChange B S hS iB pY' PY.swap
-          (Bicategory.isTwoFibreProduct_swap hcartY) hiB))
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hcartY) hiB))
 
 /-- Under the hypotheses of `AlgebraicGeometry.Stack.AlgebraicStacks.isFlat_iff_isFlat_ambient`,
 an unramified restricted 1-morphism has an unramified ambient 1-morphism. -/
 theorem isUnramified_ambient_of_isUnramified
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -193,10 +195,10 @@ theorem isUnramified_ambient_of_isUnramified
 an étale restricted 1-morphism has an étale ambient 1-morphism. -/
 theorem isEtale_ambient_of_isEtale
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -221,9 +223,9 @@ diagram of algebraic spaces over it has unramified top horizontal morphism, then
 1-morphism is unramified. -/
 theorem isUnramified_restricted_of_isUnramifiedOnEveryEtaleDiagram
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -242,10 +244,10 @@ diagram of algebraic spaces over it has étale top horizontal morphism, then the
 1-morphism is étale. -/
 theorem isEtale_restricted_of_etaleDiagram
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB}
     {f : PX.pt ⟶ PY.pt} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hrestrict : f ≫ PY.fst ≅ PX.fst ≫ f')
     (hinner : f ≫ PY.snd ≅ PX.snd)
@@ -263,3 +265,4 @@ theorem isEtale_restricted_of_etaleDiagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

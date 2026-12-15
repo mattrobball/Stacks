@@ -93,13 +93,15 @@ formed.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A functor preserving the cokernel of `f` identifies the image of that cokernel with any
 object exhibited as a cokernel of the image of `f`. -/
@@ -124,11 +126,12 @@ public theorem essImage_of_isColimit_cokernelCofork
     {G : B} {π : Φ.obj Y ⟶ G} (hπ : Φ.map f ≫ π = 0)
     (hc : IsColimit (CokernelCofork.ofπ π hπ)) :
     Φ.essImage G :=
-  ⟨cokernel f, ⟨Φ.cokernelObjIsoOfIsColimitCokernelCofork f hπ hc⟩⟩
+  ⟨cokernel f, ⟨(cokernelObjIsoOfIsColimitCokernelCofork Φ f hπ hc)⟩⟩
 
 end CategoryTheory.Functor
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -144,14 +147,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 functor of sites is final, the global sections of a sheaf of modules and of its pushforward
 agree. -/
 public noncomputable def sectionsEquivPushforward (M : SheafOfModules.{u} R) :
-    M.sections ≃ ((pushforward.{u} φ).obj M).sections :=
-  Equiv.ofBijective _ (bijective_pushforwardSections φ M)
+    M.sections ≃ ((_root_.SheafOfModules.pushforward.{u} φ).obj M).sections :=
+  Equiv.ofBijective _ (_root_.SheafOfModules.bijective_pushforwardSections φ M)
 
 /-- A free sheaf of modules on the target site is the pullback of the free sheaf of modules on
 the same type: the essential image of the pullback contains the free modules. -/
 public theorem essImage_pullback_free (I : Type u) :
-    (pullback.{u} φ).essImage (free I) :=
-  ⟨free I, ⟨pullbackObjFreeIso φ I⟩⟩
+    (_root_.SheafOfModules.pullback.{u} φ).essImage (_root_.SheafOfModules.free I) :=
+  ⟨_root_.SheafOfModules.free I, ⟨_root_.SheafOfModules.pullbackObjFreeIso φ I⟩⟩
 
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [K.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -160,12 +163,12 @@ omit [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
 so it preserves coproducts, and the index type is unrestricted. -/
 public theorem nonempty_iso_pullbackObj_sigma {I : Type w} (N : I → SheafOfModules.{u} S)
     [HasCoproduct N] {G : SheafOfModules.{u} R}
-    (ι : ∀ i, (pullback.{u} φ).obj (N i) ⟶ G) (hc : IsColimit (Cofan.mk G ι)) :
-    Nonempty ((pullback.{u} φ).obj (∐ N) ≅ G) := by
-  let _ : PreservesColimitsOfSize.{w, w} (pullback.{u} φ) :=
-    (pullbackPushforwardAdjunction.{u} φ).leftAdjoint_preservesColimits
-  have h : IsColimit (Cofan.mk ((pullback.{u} φ).obj (∐ N))
-      (fun i => (pullback.{u} φ).map (Sigma.ι N i))) :=
+    (ι : ∀ i, (_root_.SheafOfModules.pullback.{u} φ).obj (N i) ⟶ G) (hc : IsColimit (Cofan.mk G ι)) :
+    Nonempty ((_root_.SheafOfModules.pullback.{u} φ).obj (∐ N) ≅ G) := by
+  let _ : PreservesColimitsOfSize.{w, w} (_root_.SheafOfModules.pullback.{u} φ) :=
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).leftAdjoint_preservesColimits
+  have h : IsColimit (Cofan.mk ((_root_.SheafOfModules.pullback.{u} φ).obj (∐ N))
+      (fun i => (_root_.SheafOfModules.pullback.{u} φ).map (Sigma.ι N i))) :=
     (Cofan.isColimitMapCoconeEquiv _ _ (Cofan.mk (∐ N) (Sigma.ι N))).toFun
       (isColimitOfPreserves _ (coproductIsCoproduct N))
   exact ⟨IsColimit.coconePointUniqueUpToIso h hc⟩
@@ -176,8 +179,8 @@ omit [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
 /-- The essential image of the pullback is closed under coproducts of arbitrary size. -/
 public theorem essImage_pullback_of_isColimit_cofan {I : Type w} (N : I → SheafOfModules.{u} S)
     [HasCoproduct N] {G : SheafOfModules.{u} R}
-    (ι : ∀ i, (pullback.{u} φ).obj (N i) ⟶ G) (hc : IsColimit (Cofan.mk G ι)) :
-    (pullback.{u} φ).essImage G :=
+    (ι : ∀ i, (_root_.SheafOfModules.pullback.{u} φ).obj (N i) ⟶ G) (hc : IsColimit (Cofan.mk G ι)) :
+    (_root_.SheafOfModules.pullback.{u} φ).essImage G :=
   ⟨∐ N, nonempty_iso_pullbackObj_sigma φ N ι hc⟩
 
 omit [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
@@ -187,29 +190,29 @@ omit [HasWeakSheafify J AddCommGrpCat.{u}] [HasWeakSheafify K AddCommGrpCat.{u}]
 left adjoint, so it preserves cokernels. -/
 public theorem nonempty_iso_pullbackObj_cokernel
     {N₂ N₁ : SheafOfModules.{u} S} (β : N₂ ⟶ N₁) [HasCokernel β]
-    {G : SheafOfModules.{u} R} {π : (pullback.{u} φ).obj N₁ ⟶ G}
-    (hπ : (pullback.{u} φ).map β ≫ π = 0)
+    {G : SheafOfModules.{u} R} {π : (_root_.SheafOfModules.pullback.{u} φ).obj N₁ ⟶ G}
+    (hπ : (_root_.SheafOfModules.pullback.{u} φ).map β ≫ π = 0)
     (hc : IsColimit (CokernelCofork.ofπ π hπ)) :
-    Nonempty ((pullback.{u} φ).obj (cokernel β) ≅ G) :=
-  let : PreservesColimitsOfSize.{0, 0} (pullback.{u} φ) :=
-    (pullbackPushforwardAdjunction.{u} φ).leftAdjoint_preservesColimits
-  ⟨Functor.cokernelObjIsoOfIsColimitCokernelCofork _ β hπ hc⟩
+    Nonempty ((_root_.SheafOfModules.pullback.{u} φ).obj (cokernel β) ≅ G) :=
+  let : PreservesColimitsOfSize.{0, 0} (_root_.SheafOfModules.pullback.{u} φ) :=
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} φ).leftAdjoint_preservesColimits
+  ⟨CategoryTheory.Functor.cokernelObjIsoOfIsColimitCokernelCofork _ β hπ hc⟩
 
 /-- **A cokernel of a morphism of free modules is a pullback.**  Let `α` be a morphism of free
 sheaves of modules on the target site and let `β` be a morphism of free sheaves of modules on
 the source site whose pullback is `α`, read through the identification of the pullback of a free
 module with a free module.  Then every cokernel of `α` is the pullback of the cokernel of `β`. -/
 public theorem nonempty_iso_pullbackObj_cokernel_free
-    {I₁ I₂ : Type u} (α : free (R := R) I₂ ⟶ free I₁)
-    (β : free (R := S) I₂ ⟶ free I₁) [HasCokernel β]
-    (hβ : (pullback.{u} φ).map β =
-      (pullbackObjFreeIso φ I₂).hom ≫ α ≫ (pullbackObjFreeIso φ I₁).inv)
-    {G : SheafOfModules.{u} R} {π : free (R := R) I₁ ⟶ G} (hπ : α ≫ π = 0)
+    {I₁ I₂ : Type u} (α : _root_.SheafOfModules.free (R := R) I₂ ⟶ _root_.SheafOfModules.free I₁)
+    (β : _root_.SheafOfModules.free (R := S) I₂ ⟶ _root_.SheafOfModules.free I₁) [HasCokernel β]
+    (hβ : (_root_.SheafOfModules.pullback.{u} φ).map β =
+      (_root_.SheafOfModules.pullbackObjFreeIso φ I₂).hom ≫ α ≫ (_root_.SheafOfModules.pullbackObjFreeIso φ I₁).inv)
+    {G : SheafOfModules.{u} R} {π : _root_.SheafOfModules.free (R := R) I₁ ⟶ G} (hπ : α ≫ π = 0)
     (hc : IsColimit (CokernelCofork.ofπ π hπ)) :
-    Nonempty ((pullback.{u} φ).obj (cokernel β) ≅ G) := by
-  set e₁ := pullbackObjFreeIso φ I₁
-  set e₂ := pullbackObjFreeIso φ I₂
-  have hπ' : (pullback.{u} φ).map β ≫ (e₁.hom ≫ π) = 0 := by
+    Nonempty ((_root_.SheafOfModules.pullback.{u} φ).obj (cokernel β) ≅ G) := by
+  set e₁ := _root_.SheafOfModules.pullbackObjFreeIso φ I₁
+  set e₂ := _root_.SheafOfModules.pullbackObjFreeIso φ I₂
+  have hπ' : (_root_.SheafOfModules.pullback.{u} φ).map β ≫ (e₁.hom ≫ π) = 0 := by
     rw [hβ]
     simp [hπ]
   refine nonempty_iso_pullbackObj_cokernel φ β hπ' ?_
@@ -221,20 +224,21 @@ public theorem nonempty_iso_pullbackObj_cokernel_free
 /-- The essential image of the pullback contains every cokernel of a morphism of free modules
 that is itself the pullback of a morphism of free modules. -/
 public theorem essImage_pullback_of_isColimit_cokernelCofork_free
-    {I₁ I₂ : Type u} (α : free (R := R) I₂ ⟶ free I₁)
-    (β : free (R := S) I₂ ⟶ free I₁) [HasCokernel β]
-    (hβ : (pullback.{u} φ).map β =
-      (pullbackObjFreeIso φ I₂).hom ≫ α ≫ (pullbackObjFreeIso φ I₁).inv)
-    {G : SheafOfModules.{u} R} {π : free (R := R) I₁ ⟶ G} (hπ : α ≫ π = 0)
+    {I₁ I₂ : Type u} (α : _root_.SheafOfModules.free (R := R) I₂ ⟶ _root_.SheafOfModules.free I₁)
+    (β : _root_.SheafOfModules.free (R := S) I₂ ⟶ _root_.SheafOfModules.free I₁) [HasCokernel β]
+    (hβ : (_root_.SheafOfModules.pullback.{u} φ).map β =
+      (_root_.SheafOfModules.pullbackObjFreeIso φ I₂).hom ≫ α ≫ (_root_.SheafOfModules.pullbackObjFreeIso φ I₁).inv)
+    {G : SheafOfModules.{u} R} {π : _root_.SheafOfModules.free (R := R) I₁ ⟶ G} (hπ : α ≫ π = 0)
     (hc : IsColimit (CokernelCofork.ofπ π hπ)) :
-    (pullback.{u} φ).essImage G :=
+    (_root_.SheafOfModules.pullback.{u} φ).essImage G :=
   ⟨cokernel β, nonempty_iso_pullbackObj_cokernel_free φ α β hβ hπ hc⟩
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The global sections of a restriction.**  The global sections of a sheaf of modules on the
 big fppf site of `S` are the global sections of its restriction to the small Zariski site of
@@ -305,3 +309,4 @@ public theorem essImage_associatedModule_of_cokernelFree
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -121,7 +121,7 @@ explicitly instead of being left to the elaborator, which does not find the comp
 
 open CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.SheafOfModules.TensorStalkRingedSpace
   (toTensorSheafSection tensorSheafMap_app_toTensorSheafSection)
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul unitSection)
@@ -297,14 +297,14 @@ public theorem surjective_degreeSection_of_surjective_comp (d : ℕ)
           (SheafOfModules.unitToPushforwardObjUnit
             (AlgebraicGeometry.Proj.map ψ hψ).toRingCatSheafHom) (d : ℤ) t)))
     (hsec : Function.Surjective
-      (degreeSection 𝒮 d)) :
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 d)) :
     Function.Surjective
-      (degreeSection ℬ d) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ d) := by
   intro u
   obtain ⟨t, ht⟩ := hcomp (((λ_ (twistObj ℬ (d : ℤ))).inv.val.app (op ⊤)).hom u)
   obtain ⟨a, ha⟩ := hsec (((λ_ (twistObj 𝒮 (d : ℤ))).hom.val.app (op ⊤)).hom t)
   have h1 : ((λ_ (twistObj 𝒮 (d : ℤ))).inv.val.app (op ⊤)).hom
-        (degreeSection 𝒮 d a) = t := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 d a) = t := by
     refine Eq.trans (congrArg ((λ_ (twistObj 𝒮 (d : ℤ))).inv.val.app (op ⊤)).hom ha) ?_
     exact iso_hom_app_top_inv_app_top (λ_ (twistObj 𝒮 (d : ℤ))).symm t
   refine ⟨⟨ψ a, ψ.map_mem a.property⟩, ?_⟩
@@ -312,7 +312,7 @@ public theorem surjective_degreeSection_of_surjective_comp (d : ℕ)
     (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso_degreeSection
       ψ hψ hsurj hgen d a).symm ?_
   refine Eq.trans (leftUnitor_twistedSectionsUnitMap 𝒮 ℬ ψ hψ hsurj hgen (d : ℤ)
-    (degreeSection 𝒮 d a)).symm ?_
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 d a)).symm ?_
   refine Eq.trans (congrArg (fun z => ((λ_ (twistObj ℬ (d : ℤ))).hom.val.app (op ⊤)).hom
       (twistedSectionsUnitMap 𝒮 ℬ ψ hψ hsurj hgen (d : ℤ)
         (twistedSectionsAddHom 𝒮
@@ -338,12 +338,12 @@ of [Stacks, Tag 0AG2] for the Rees grading is: the two differ by
 Rees algebra. -/
 public theorem surjective_ambientSections_of_surjective_degreeSection {I : Ideal A} (q : ℕ)
     (h : Function.Surjective
-      (degreeSection (reesGrading I) q)) :
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q)) :
     Function.Surjective (Stacks.LocalCohomology.UniformityIII.ambientSections I q) := by
   intro u
   obtain ⟨b, hb⟩ := h u
   exact ⟨(reesGradingEquivPow I q).symm b,
-    Eq.trans (congrArg (degreeSection
+    Eq.trans (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection
       (reesGrading I) q) ((reesGradingEquivPow I q).apply_symm_apply b)) hb⟩
 
 /-- **Serre's computation of the twisted global sections on the blowup, surjective half**, for an
@@ -359,7 +359,7 @@ public theorem exists_forall_surjective_degreeSection_reesGrading {I : Ideal A} 
     (x : Fin (m + 1) → A) (hx : ∀ j, x j ∈ I) (hspan : I = Ideal.span (Set.range x)) :
     ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q →
       Function.Surjective
-        (degreeSection (reesGrading I) q) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q) := by
   have : IsClosedImmersion (AlgebraicGeometry.Proj.map (reesPresentation I x hx)
       (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
         (surjective_reesPresentation I x hx hspan))) :=

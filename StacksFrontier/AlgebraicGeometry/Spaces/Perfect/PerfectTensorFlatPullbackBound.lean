@@ -34,6 +34,7 @@ and `(P ⊗^L w^*𝒢^•) ⊗^L L(f ∘ w)^*ℱ ∈ D^{≥ c + a}`.
   bounded above for `𝒢^•` bounded above.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,15 +44,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **A uniform lower bound for `(E ⊗^L 𝒢^•) ⊗^L Lf^*ℱ`** with `X` quasi-compact, `E` perfect
 and `𝒢^•` a bounded complex of modules flat over `Y` vanishing below `a`. -/
@@ -69,7 +71,7 @@ theorem exists_isGE_smallEtaleDerivedTensor_tensor_pullback (f : X ⟶ Y)
             ((DerivedCategory.singleFunctor _ 0).obj F))).IsGE m := by
   obtain ⟨U, φ, hUa, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
   let w : schemeSpace U ⟶ X := ObjectProperty.homMk φ
   have hw : IsEtale B S hS w.hom := het
   have := faithful_modulePullback B S hS U w hw hsurj
@@ -129,7 +131,7 @@ theorem exists_isLE_smallEtaleDerivedTensor_of_isPerfect (hX : IsQuasiCompactSpa
     ∃ m : ℤ, (((smallEtaleDerivedTensor B S hS X).obj E).obj (DerivedCategory.Q.obj G)).IsLE m := by
   obtain ⟨U, φ, hUa, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUa
   let w : schemeSpace U ⟶ X := ObjectProperty.homMk φ
   have hw : IsEtale B S hS w.hom := het
   have := faithful_modulePullback B S hS U w hw hsurj
@@ -204,3 +206,4 @@ theorem exists_isGE_smallEtaleDerivedTensor_of_isFlatOver (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,13 +23,15 @@ special fibres `Y₁,ₛ` and `Y₂,ₛ` are identified by an isomorphism `φ` o
   above, with no further hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Examples _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ContractionUniquenessComplete
 
@@ -43,8 +45,8 @@ def selfObj (hc : IsAdicComplete (maximalIdeal Λ) Λ) :
   residueEquiv := AlgEquiv.refl
 
 /-- The closed point `Spec κ ⟶ Spec Λ`. -/
-abbrev closedPoint : Spec (.of (ResidueField Λ)) ⟶ Spec (.of Λ) :=
-  Spec.map (CommRingCat.ofHom (residue Λ))
+abbrev closedPoint : AlgebraicGeometry.Spec (.of (ResidueField Λ)) ⟶ AlgebraicGeometry.Spec (.of Λ) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue Λ))
 
 variable {Λ} (hc : IsAdicComplete (maximalIdeal Λ) Λ)
 
@@ -54,7 +56,7 @@ def toResidue (n : ℕ) :
   isTerminal_residueFieldBase.from _
 
 /-- The closed point of the `n`-th thickening. -/
-abbrev levelPoint (n : ℕ) : Spec (.of (ResidueField Λ)) ⟶ adicThickening Λ (maximalIdeal Λ) n :=
+abbrev levelPoint (n : ℕ) : AlgebraicGeometry.Spec (.of (ResidueField Λ)) ⟶ adicThickening Λ (maximalIdeal Λ) n :=
   baseSpecMap (toResidue hc n)
 
 /-- The closed point of the `n`-th thickening, composed with the closed immersion into `Spec Λ`,
@@ -69,10 +71,10 @@ theorem levelPoint_ι (n : ℕ) :
     exact AdicTruncation.residueEquiv_residue_mk (selfObj Λ hc) n r
   calc levelPoint hc n ≫ adicThickeningι Λ (maximalIdeal Λ) n
       = residueSpecMap (AdicTruncation.obj (selfObj Λ hc) n) ≫
-          Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal Λ ^ (n + 1))) :
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal Λ ^ (n + 1))) :
             CommRingCat.of Λ ⟶ CommRingCat.of (AdicTruncation.obj (selfObj Λ hc) n)) :=
         congrArg (· ≫ _) (baseSpecMap_eq_residueSpecMap _ (toResidue hc n))
-    _ = closedPoint Λ := (Spec.map_comp _ _).symm.trans (congrArg Spec.map e)
+    _ = closedPoint Λ := (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map e)
 
 /-- The transition map of the truncations of `Λ` induces the inclusion of the `n`-th thickening
 into the `(n + 1)`-st. -/
@@ -89,12 +91,12 @@ theorem levelPoint_succ (n : ℕ) :
 
 /-! ### The special fibre inside the truncations -/
 
-variable {X Y₁ Y : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) (fY₁ : Y₁ ⟶ Spec (.of Λ))
-  (fY : Y ⟶ Spec (.of Λ))
+variable {X Y₁ Y : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of Λ))
+  (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ))
 
 /-- The special fibre of `Y` inside its `n`-th truncation. -/
 def specialToLevel (n : ℕ) :
-    pullback fY (closedPoint Λ) ⟶ adicBaseChange Λ (maximalIdeal Λ) fY n :=
+    Limits.pullback fY (closedPoint Λ) ⟶ adicBaseChange Λ (maximalIdeal Λ) fY n :=
   pullback.map _ _ _ _ (𝟙 _) (levelPoint hc n) (𝟙 _) (by simp)
     (by rw [Category.comp_id, levelPoint_ι])
 
@@ -138,7 +140,7 @@ theorem specialToLevel_succ (n : ℕ) :
 
 /-- The special fibre of a morphism `c : X ⟶ Y` over `Spec Λ`. -/
 abbrev specialMap (c : X ⟶ Y) (h : c ≫ fY = fX) :
-    pullback fX (closedPoint Λ) ⟶ pullback fY (closedPoint Λ) :=
+    Limits.pullback fX (closedPoint Λ) ⟶ Limits.pullback fY (closedPoint Λ) :=
   pullback.map _ _ _ _ c (𝟙 _) (𝟙 _) (by simp [h]) (by simp)
 
 omit [IsNoetherianRing Λ] in
@@ -153,7 +155,7 @@ theorem specialMap_snd (c : X ⟶ Y) (h : c ≫ fY = fX) :
 variable (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c : X ⟶ Y) (hcY : c ≫ fY = fX)
 
 /-- The `n`-th truncation of `c : X ⟶ Y`, as a flat family of morphisms over `𝒞_Λ`. -/
-def levelFamily [Flat fX] [Flat fY] (n : ℕ) : SchemeMorphismFamily.{u, u} Λ (ResidueField Λ) where
+def levelFamily [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] (n : ℕ) : SchemeMorphismFamily.{u, u} Λ (ResidueField Λ) where
   base := AdicTruncation.obj (selfObj Λ hc) n
   source := adicBaseChange Λ (maximalIdeal Λ) fX n
   target := adicBaseChange Λ (maximalIdeal Λ) fY n
@@ -161,16 +163,16 @@ def levelFamily [Flat fX] [Flat fY] (n : ℕ) : SchemeMorphismFamily.{u, u} Λ (
   sourceToBase := pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)
   targetToBase := pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)
   over_base := adicBaseChangeMap_snd ..
-  source_flat := inferInstanceAs (Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
-  target_flat := inferInstanceAs (Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)))
+  source_flat := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd fX (adicThickeningι Λ (maximalIdeal Λ) n)))
+  target_flat := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd fY (adicThickeningι Λ (maximalIdeal Λ) n)))
 
-variable (τ : pullback fY₁ (closedPoint Λ) ≅ pullback fY (closedPoint Λ))
+variable (τ : Limits.pullback fY₁ (closedPoint Λ) ≅ Limits.pullback fY (closedPoint Λ))
   (hτ : τ.hom ≫ pullback.snd fY (closedPoint Λ) = pullback.snd fY₁ (closedPoint Λ))
   (hτc : specialMap fX fY₁ c₁ hc₁ ≫ τ.hom = specialMap fX fY c hcY)
 
 /-- The arrow from the `n`-th truncation of `c` to the special fibre of `c₁`, through the
 identification `τ` of special fibres. -/
-def levelHom [Flat fX] [Flat fY] (n : ℕ) :
+def levelHom [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] (n : ℕ) :
     levelFamily hc fX fY c hcY n ⟶
       schemeMorphismFamilySpecialFiber (Λ := Λ) (specialMap fX fY₁ c₁ hc₁)
         (pullback.snd fX (closedPoint Λ)) (pullback.snd fY₁ (closedPoint Λ))
@@ -210,14 +212,14 @@ def levelHom [Flat fX] [Flat fY] (n : ℕ) :
     rwa [Category.id_comp] at h
 
 /-- The `n`-th truncation of `c`, as an object of the deformation category of `c₁,ₛ`. -/
-abbrev levelObj [Flat fX] [Flat fY] (n : ℕ) :
+abbrev levelObj [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] (n : ℕ) :
     schemeMorphismDeformationCategory (Λ := Λ) (k := ResidueField Λ) (specialMap fX fY₁ c₁ hc₁)
       (pullback.snd fX (closedPoint Λ)) (pullback.snd fY₁ (closedPoint Λ))
       (specialMap_snd fX fY₁ c₁ hc₁) :=
   Over.mk (levelHom hc fX fY₁ fY c₁ hc₁ c hcY τ hτ hτc n)
 
 /-- The transition from the `(n + 1)`-st truncation of `c` to the `n`-th one. -/
-def levelTransitionFamily [Flat fX] [Flat fY] (n : ℕ) :
+def levelTransitionFamily [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] (n : ℕ) :
     levelFamily hc fX fY c hcY (n + 1) ⟶ levelFamily hc fX fY c hcY n where
   base := AdicTruncation.transition (selfObj Λ hc) n
   source := adicBaseChangeSucc Λ (maximalIdeal Λ) fX n
@@ -237,7 +239,7 @@ def levelTransitionFamily [Flat fX] [Flat fY] (n : ℕ) :
 
 /-- The transition from the `(n + 1)`-st truncation of `c` to the `n`-th one, as an arrow of the
 deformation category of `c₁,ₛ`. -/
-def levelTransition [Flat fX] [Flat fY] (n : ℕ) :
+def levelTransition [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] (n : ℕ) :
     levelObj hc fX fY₁ fY c₁ hc₁ c hcY τ hτ hτc (n + 1) ⟶
       levelObj hc fX fY₁ fY c₁ hc₁ c hcY τ hτ hτc n :=
   Over.homMk (levelTransitionFamily hc fX fY c hcY n) <| by
@@ -249,7 +251,7 @@ def levelTransition [Flat fX] [Flat fY] (n : ℕ) :
 
 /-- The image of the `n`-th truncation of `c` in the deformation category of `Xₛ` does not
 depend on `Y`, `c` or `τ`. -/
-theorem forget_obj_levelObj [Flat fX] [Flat fY] [Flat fY₁] (n : ℕ) :
+theorem forget_obj_levelObj [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] [AlgebraicGeometry.Flat fY₁] (n : ℕ) :
     (schemeMorphismSourceForgetful _ _ _ _).obj
         (levelObj hc fX fY₁ fY c₁ hc₁ c hcY τ hτ hτc n) =
       (schemeMorphismSourceForgetful _ _ _ _).obj
@@ -267,7 +269,7 @@ abbrev forget : schemeMorphismDeformationCategory (Λ := Λ) (k := ResidueField 
       (Over.mk (pullback.snd fX (closedPoint Λ))) :=
   schemeMorphismSourceForgetful _ _ _ _
 
-variable [Flat fX] [Flat fY] [Flat fY₁] [(forget fX fY₁ c₁ hc₁).Full]
+variable [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.Flat fY] [AlgebraicGeometry.Flat fY₁] [(forget fX fY₁ c₁ hc₁).Full]
   [(forget fX fY₁ c₁ hc₁).Faithful]
 
 /-- The identity of the common image of the `n`-th truncations of `c` and `c₁` in the
@@ -391,8 +393,8 @@ theorem levelIso_succ (n : ℕ) :
     (levelLift_comp_levelTransition hc fX fY₁ fY c₁ hc₁ c hcY τ hτ hτc n)
 
 /-- The `n`-th truncation of the identity of `Y` is the identity. -/
-theorem adicBaseChangeMap_id (A : Type u) [CommRing A] (I : Ideal A) {Y : Scheme.{u}}
-    (fY : Y ⟶ Spec (.of A)) (n : ℕ) :
+theorem adicBaseChangeMap_id (A : Type u) [CommRing A] (I : Ideal A) {Y : AlgebraicGeometry.Scheme.{u}}
+    (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)) (n : ℕ) :
     adicBaseChangeMap A I (𝟙 Y) (Category.id_comp fY) n = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [adicBaseChangeMap_fst, Category.comp_id, Category.id_comp]
@@ -412,9 +414,9 @@ Grothendieck's algebraization of morphisms is taken as the hypothesis `h0A42`, t
 `AlgebraicGeometry.existsUnique_algebraization_adicBaseChangeMap` without its hypotheses `halg`
 and `hrig`. -/
 theorem exists_iso_comp_eq_of_specialFibre_of_isAdicComplete
-    (h0A42 : ∀ (A : Type u) [CommRing A] (I : Ideal A) {X Y : Scheme.{u}} [IsNoetherianRing A]
-      (_hcomplete : IsAdicComplete I A) (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A))
-      [IsProper fX] [IsSeparated fY] [LocallyOfFiniteType fY] [QuasiCompact fY]
+    (h0A42 : ∀ (A : Type u) [CommRing A] (I : Ideal A) {X Y : AlgebraicGeometry.Scheme.{u}} [IsNoetherianRing A]
+      (_hcomplete : IsAdicComplete I A) (fX : X ⟶ AlgebraicGeometry.Spec (.of A)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A))
+      [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.IsSeparated fY] [AlgebraicGeometry.LocallyOfFiniteType fY] [AlgebraicGeometry.QuasiCompact fY]
       (g : ∀ n, adicBaseChange A I fX n ⟶ adicBaseChange A I fY n)
       (_g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι A I n) =
         pullback.snd fX (adicThickeningι A I n))
@@ -424,20 +426,20 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isAdicComplete
         ∀ n, adicBaseChangeMap A I algebraization.val algebraization.property n = g n)
     {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
     (hc : IsAdicComplete (maximalIdeal Λ) Λ)
-    {X Y₁ Y₂ : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) (fY₁ : Y₁ ⟶ Spec (.of Λ))
-    (fY₂ : Y₂ ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX] [IsProper fY₁] [Flat fY₁]
-    [IsProper fY₂] [Flat fY₂]
+    {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of Λ))
+    (fY₂ : Y₂ ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.IsProper fY₁] [AlgebraicGeometry.Flat fY₁]
+    [AlgebraicGeometry.IsProper fY₂] [AlgebraicGeometry.Flat fY₂]
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    (φ : pullback fY₁ (closedPoint Λ) ≅ pullback fY₂ (closedPoint Λ))
+    (φ : Limits.pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ) ≅ Limits.pullback fY₂ (ContractionUniquenessComplete.closedPoint Λ))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
     (hφc : specialMap fX fY₁ c₁ hc₁ ≫ φ.hom = specialMap fX fY₂ c₂ hc₂)
-    (h0 : IsIso (C := (pullback fY₁ (closedPoint Λ)).Modules)
+    (h0 : IsIso (C := (Limits.pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ)).Modules)
       (Scheme.Modules.unitToPushforwardUnit (specialMap fX fY₁ c₁ hc₁)))
-    (hR : IsZero (((Scheme.Modules.pushforward (specialMap fX fY₁ c₁ hc₁)).rightDerived 1).obj
-      (SheafOfModules.unit (pullback fX (closedPoint Λ)).ringCatSheaf))) :
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward (specialMap fX fY₁ c₁ hc₁)).rightDerived 1).obj
+      (SheafOfModules.unit (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
     ∃ ψ : Y₁ ≅ Y₂, ψ.hom ≫ fY₂ = fY₁ ∧ c₁ ≫ ψ.hom = c₂ ∧
       pullback.fst _ _ ≫ ψ.hom = φ.hom ≫ pullback.fst _ _ := by
-  have : (forget fX fY₁ c₁ hc₁).IsEquivalence :=
+  have : (ContractionUniquenessComplete.forget fX fY₁ c₁ hc₁).IsEquivalence :=
     schemeMorphismSourceForgetful_isEquivalence_of_specialFibre _ _ _ _ h0 hR
   have t_over := levelIso_snd hc fX fY₁ fY₂ c₁ hc₁ c₂ hc₂ φ hφ hφc
   have t_succ := levelIso_succ hc fX fY₁ fY₂ c₁ hc₁ c₂ hc₂ φ hφ hφc
@@ -450,8 +452,8 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isAdicComplete
     (fun n => by
       rw [IsIso.eq_inv_comp, ← Category.assoc, IsIso.comp_inv_eq]
       exact (t_succ n).symm)
-  have uniq : ∀ {Z W : Scheme.{u}} (fZ : Z ⟶ Spec (.of Λ)) (fW : W ⟶ Spec (.of Λ))
-      [IsProper fZ] [IsProper fW] (a b : Z ⟶ W) (ha : a ≫ fW = fZ) (hb : b ≫ fW = fZ),
+  have uniq : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (fZ : Z ⟶ AlgebraicGeometry.Spec (.of Λ)) (fW : W ⟶ AlgebraicGeometry.Spec (.of Λ))
+      [AlgebraicGeometry.IsProper fZ] [AlgebraicGeometry.IsProper fW] (a b : Z ⟶ W) (ha : a ≫ fW = fZ) (hb : b ≫ fW = fZ),
       (∀ n, adicBaseChangeMap Λ (maximalIdeal Λ) a ha n =
         adicBaseChangeMap Λ (maximalIdeal Λ) b hb n) → a = b := by
     intro Z W fZ fW _ _ a b ha hb h
@@ -484,17 +486,17 @@ special fibre is `φ`. No algebraization hypothesis is taken. -/
 theorem exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
     {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
     (hc : IsAdicComplete (maximalIdeal Λ) Λ)
-    {X Y₁ Y₂ : Scheme.{u}} (fX : X ⟶ Spec (.of Λ)) (fY₁ : Y₁ ⟶ Spec (.of Λ))
-    (fY₂ : Y₂ ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX] [IsProper fY₁] [Flat fY₁]
-    [IsProper fY₂] [Flat fY₂]
+    {X Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) (fY₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of Λ))
+    (fY₂ : Y₂ ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] [AlgebraicGeometry.IsProper fY₁] [AlgebraicGeometry.Flat fY₁]
+    [AlgebraicGeometry.IsProper fY₂] [AlgebraicGeometry.Flat fY₂]
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ fY₁ = fX) (c₂ : X ⟶ Y₂) (hc₂ : c₂ ≫ fY₂ = fX)
-    (φ : pullback fY₁ (closedPoint Λ) ≅ pullback fY₂ (closedPoint Λ))
+    (φ : Limits.pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ) ≅ Limits.pullback fY₂ (ContractionUniquenessComplete.closedPoint Λ))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
     (hφc : specialMap fX fY₁ c₁ hc₁ ≫ φ.hom = specialMap fX fY₂ c₂ hc₂)
-    (h0 : IsIso (C := (pullback fY₁ (closedPoint Λ)).Modules)
+    (h0 : IsIso (C := (Limits.pullback fY₁ (ContractionUniquenessComplete.closedPoint Λ)).Modules)
       (Scheme.Modules.unitToPushforwardUnit (specialMap fX fY₁ c₁ hc₁)))
-    (hR : IsZero (((Scheme.Modules.pushforward (specialMap fX fY₁ c₁ hc₁)).rightDerived 1).obj
-      (SheafOfModules.unit (pullback fX (closedPoint Λ)).ringCatSheaf))) :
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward (specialMap fX fY₁ c₁ hc₁)).rightDerived 1).obj
+      (SheafOfModules.unit (Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf))) :
     ∃ ψ : Y₁ ≅ Y₂, ψ.hom ≫ fY₂ = fY₁ ∧ c₁ ≫ ψ.hom = c₂ ∧
       pullback.fst _ _ ≫ ψ.hom = φ.hom ≫ pullback.fst _ _ :=
   exists_iso_comp_eq_of_specialFibre_of_isAdicComplete
@@ -505,3 +507,4 @@ theorem exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
 end AlgebraicGeometry
 
 end
+end Stacks

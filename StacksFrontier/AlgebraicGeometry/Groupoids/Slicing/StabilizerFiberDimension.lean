@@ -59,13 +59,15 @@ used by the restriction of a groupoid scheme is compared with the pullback of sc
 * [Stacks Project, Tag 04MZ](https://stacks.math.columbia.edu/tag/04MZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidScheme
 
@@ -77,7 +79,7 @@ open GroupoidScheme
 
 /-- The local dimension at a point of a fibre of a morphism out of `X` is at most the local
 dimension of `X` at the image of that point, the fibre being embedded in `X`. -/
-private theorem stabDimKrullDimAt_fiber_le {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+private theorem stabDimKrullDimAt_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (z : f.fiber y) :
     topologicalKrullDimAt (f.fiber y) z ≤ topologicalKrullDimAt X (f.fiberι y z) :=
   topologicalKrullDimAt_le_of_isEmbedding (f.fiberι y).isEmbedding z
@@ -96,17 +98,17 @@ dimension of `F_u` at `e(u)`.
 This is the inequality which makes the induction of Tag 04MZ exhaustive: that induction splits
 on `dim_{e(u)}(F_u) = dim(G_u)` versus `dim_{e(u)}(F_u) > dim(G_u)`, and the remaining case is
 excluded here. -/
-public theorem topologicalKrullDim_stabilizerFiber_le_sourceFiberIdentity {S : Scheme.{u}}
+public theorem topologicalKrullDim_stabilizerFiber_le_sourceFiberIdentity {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) (u : G.objects.left) (hu : IsFiniteTypePoint u)
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     topologicalKrullDim ((stabilizer G).hom.fiber u) ≤
       topologicalKrullDimAt (G.source.left.fiber u) (sourceFiberIdentity G u) := by
-  have hp : LocallyOfFiniteType (G.objects.left.fromSpecResidueField u) := hu.1
-  have hs : LocallyOfFiniteType
+  have hp : AlgebraicGeometry.LocallyOfFiniteType (G.objects.left.fromSpecResidueField u) := hu.1
+  have hs : AlgebraicGeometry.LocallyOfFiniteType
       (GroupoidScheme.restrict G (residueChart G u)).groupoid.source.left :=
     restrictionSource_locallyOfFiniteType G (G.objects.left.fromSpecResidueField u)
-  have ht : LocallyOfFiniteType
+  have ht : AlgebraicGeometry.LocallyOfFiniteType
       (GroupoidScheme.restrict G (residueChart G u)).groupoid.target.left :=
     restrictionTarget_locallyOfFiniteType G (G.objects.left.fromSpecResidueField u)
   set f := targetOnSourceFiber G u with hf
@@ -115,7 +117,7 @@ public theorem topologicalKrullDim_stabilizerFiber_le_sourceFiberIdentity {S : S
   let z : f.fiber y := f.asFiber (sourceFiberIdentity G u)
   let eIso := restrictedArrows_iso_sourceFiberTargetCut G u
   let e : (GroupoidScheme.restrict G (residueChart G u)).groupoid.objects.left ≅
-      Spec (.of (G.objects.left.residueField u)) :=
+      AlgebraicGeometry.Spec (.of (G.objects.left.residueField u)) :=
     eqToIso (congrArg Over.left
       (GroupoidScheme.restrict G (residueChart G u)).objects_eq)
   -- Tag 04LU: the dimension of the restricted arrow scheme is its local dimension anywhere.
@@ -139,3 +141,4 @@ public theorem topologicalKrullDim_stabilizerFiber_le_sourceFiberIdentity {S : S
 end AlgebraicGeometry
 
 end
+end Stacks

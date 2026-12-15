@@ -14,6 +14,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description (Stacks Tag 01C9)
@@ -1270,3 +1271,4 @@ theorem exists_locallyConstant_rank
     exact Trivialization.rank_eq_of_mem X O hO F x hxU (hxUx x) t (tx x)
 
 end LocallyFreeRank
+end Stacks

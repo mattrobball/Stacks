@@ -35,6 +35,7 @@ the rigidity of square-zero thickenings, étaleness across them, and étale lift
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open TensorProduct
 
 universe u v
@@ -447,7 +448,7 @@ theorem etale_of_pushOf (π : T →ₐ[A] T₀) (hπ : Function.Surjective π)
   exact Algebra.Etale.of_equiv (AlgEquiv.ofBijective φ hbij)
 
 /-- An element whose image under a surjection with nilpotent kernel is a unit is a unit. -/
-theorem _root_.isUnit_of_isUnit_map_of_isNilpotent_ker {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.isUnit_of_isUnit_map_of_isNilpotent_ker {R S : Type*} [CommRing R] [CommRing S]
     (π : R →+* S) (hπ : Function.Surjective π) (hnil : IsNilpotent (RingHom.ker π)) {x : R}
     (hx : IsUnit (π x)) : IsUnit x := by
   obtain ⟨u, hu⟩ := hx
@@ -539,3 +540,4 @@ theorem mem_sup_of_map_mem (π : T →ₐ[A] T₀) (hπ : Function.Surjective π
 end Thickening
 
 end SquareZero
+end Stacks

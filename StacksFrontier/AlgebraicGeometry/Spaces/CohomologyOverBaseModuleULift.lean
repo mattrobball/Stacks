@@ -43,8 +43,8 @@ derived functors of global sections commute with it
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -84,35 +84,35 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Cohomology.SiteModules
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X)
 
 /-- **The universe lift of the `𝒪_X`-modules on an algebraic space preserves injective
 objects.**  The small étale site is essentially small at the universe of the schemes
 (Stacks 03ED), so this is `Stacks.SheafOfModules.preservesInjectiveObjects_moduleULift`. -/
-theorem preservesInjectiveObjects_moduleULift_modules :
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesInjectiveObjects_moduleULift_modules :
     (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).PreservesInjectiveObjects := by
-  have hes : EssentiallySmall.{u} (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C :=
-    inferInstanceAs (EssentiallySmall.{u} (SmallEtale B (Spec (.of A)) hA X))
-  have : IsGrothendieckAbelian.{u} (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
-    SheafOfModules.isGrothendieckAbelian_of_essentiallySmall _
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).PreservesInjectiveObjects := by
+  have hes : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).C :=
+    inferInstanceAs (EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B (Spec (.of A)) hA X))
+  have : IsGrothendieckAbelian.{u} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+    Stacks.SheafOfModules.isGrothendieckAbelian_of_essentiallySmall _
   have := site_hasSheafify_addCommGrp.{u + 1, u, max (u + 1) w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
   have := site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, max (u + 1) w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
   have := moduleSheavesGrothendieck.{u + 1, u, u, max (u + 1) w}
-    (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+    (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
   exact Stacks.SheafOfModules.preservesInjectiveObjects_moduleULift.{max (u + 1) w, u}
 
 /-- The universe lift of the module sections of the `𝒪_X`-modules on an algebraic space is
 exact. -/
-theorem preservesFiniteLimits_moduleULift_modules :
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_moduleULift_modules :
     PreservesFiniteLimits (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) := by
-  let R := ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) := by
+  let R := ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O
   let G := _root_.SheafOfModules.forget.{max (u + 1) w} R ⋙ PresheafOfModules.toPresheaf R.obj
   have hG : PreservesFiniteLimits (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u} R ⋙ G) := by
     change PreservesFiniteLimits
@@ -124,13 +124,13 @@ theorem preservesFiniteLimits_moduleULift_modules :
 
 /-- The universe lift of the module sections of the `𝒪_X`-modules on an algebraic space
 preserves finite colimits. -/
-theorem preservesFiniteColimits_moduleULift_modules :
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_moduleULift_modules :
     PreservesFiniteColimits (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) := by
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) := by
   have := site_hasSheafify_addCommGrp.{u + 1, u, max (u + 1) w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
   have := site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, max (u + 1) w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
   exact Stacks.SheafOfModules.preservesFiniteColimits_moduleULift.{max (u + 1) w, u} _
 
 /-- **Cohomology over the base ring commutes with the universe lift of the module sections**:
@@ -138,46 +138,46 @@ for an `𝒪_X`-module `F` with sections in the universe of the structure rings,
 `Hⁱ(X, F↑) ≃ Hⁱ(X, F)` as `A`-modules, the left side being
 `AlgebraicGeometry.Space.cohomologyOverBase` of the lift and the right side
 `AlgebraicGeometry.Space.cohomologyOverBaseRingUniverse`. -/
-def cohomologyOverBaseModuleULiftLinearEquiv (M : Modules.{u, u} B (Spec (.of A)) hA X hX)
+def _root_.Stacks.AlgebraicGeometry.Space.cohomologyOverBaseModuleULiftLinearEquiv (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X hX)
     (i : ℕ) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
-    cohomologyOverBase.{u, w} A B hA X hX
+    have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+    Stacks.AlgebraicGeometry.Space.cohomologyOverBase.{u, w} A B hA X hX
         ((Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-          (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).obj M) i ≃ₗ[A]
-      cohomologyOverBaseRingUniverse A B hA X hX M i :=
+          (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).obj M) i ≃ₗ[A]
+      Stacks.AlgebraicGeometry.Space.cohomologyOverBaseRingUniverse A B hA X hX M i :=
   haveI := Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, max (u + 1) w}
-    (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
   haveI :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, max (u + 1) w}
-      (J := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
-  have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
-  have := preservesInjectiveObjects_moduleULift_modules.{u, w} A B hA X hX
-  have := preservesFiniteLimits_moduleULift_modules.{u, w} A B hA X hX
-  have := preservesFiniteColimits_moduleULift_modules.{u, w} A B hA X hX
+      (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).J)
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+  have := Stacks.AlgebraicGeometry.Space.preservesInjectiveObjects_moduleULift_modules.{u, w} A B hA X hX
+  have := Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_moduleULift_modules.{u, w} A B hA X hX
+  have := Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_moduleULift_modules.{u, w} A B hA X hX
   have : (ModuleCat.uliftFunctor.{max (u + 1) w} (GlobalSectionRing
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))).PreservesHomology :=
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))).PreservesHomology :=
     Functor.preservesHomologyOfExact _
   let N := ((globalSectionsFunctor.{u + 1, u, u, u}
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M
-  let e := ((Functor.rightDerivedIsoOfSquare
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M
+  let e := ((Stacks.CategoryTheory.Functor.rightDerivedIsoOfSquare
       (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-        (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
       (globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
       (globalSectionsFunctor.{u + 1, u, u, max (u + 1) w}
-        (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
       (ModuleCat.uliftFunctor.{max (u + 1) w} _)
       (globalSectionsModuleULiftIso.{max (u + 1) w, u} _).symm i).app M).symm
-  let d : (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
+  let d : (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).obj
       ((ModuleCat.uliftFunctor.{max (u + 1) w} _).obj N) ≃ₗ[A]
-      (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj N :=
+      (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).obj N :=
     { toFun := fun x => (show ULift.{max (u + 1) w} N from x).down
       invFun := fun x => (ULift.up x : ULift.{max (u + 1) w} N)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  ((ModuleCat.restrictScalars (baseRingHom A B hA X hX)).mapIso e).toLinearEquiv.trans d
+  ((ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).mapIso e).toLinearEquiv.trans d
 
 end AlgebraicGeometry.Space
 

@@ -48,7 +48,7 @@ universe u v w t
 attribute [local instance] ProjectiveSpectrum.isPrime
 
 /-- The grading action used for a naturally graded ring acting on an integer-graded module. -/
-local instance : VAdd ℕ ℤ where
+local instance _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.instVAddNatInt_stacksFrontier_3 : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
@@ -62,21 +62,21 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 homogeneous elements with `D₊(g) ⊆ D₊(f)`. -/
 @[stacks 01M6 "part (3), the standard-open identification intertwines the restriction map of \
 the associated sheaf with the degree-zero restriction map of Tag 01M4"]
-theorem associatedModuleSheafStandardOpenEquiv_restrict (f g : S) {d e : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_restrict (f g : S) {d e : ℕ}
     (hf : f ∈ 𝒜 d) (hd : 0 < d) (hg : g ∈ 𝒜 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
-    (s : (associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hg he
-        ((associatedModuleSheaf 𝒜 𝒨).val.map (homOfLE hfg).op s) =
-      (ProjectiveSpectrum.moduleRestrictionMaps 𝒜 𝒨 f g
+    (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hg he
+        ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.map (homOfLE hfg).op s) =
+      (Stacks.ProjectiveSpectrum.moduleRestrictionMaps 𝒜 𝒨 f g
           ⟨d, hd, hf⟩ ⟨e, he, hg⟩ hfg).degreeZeroMap
-        (associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s) := by
-  refine degreeZeroToSection_injective 𝒜 𝒨 hg he ?_
-  refine (degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hg he _).trans ?_
-  refine Eq.trans ?_ (degreeZeroToSection_restriction 𝒜 𝒨 f g ⟨d, hd, hf⟩ ⟨e, he, hg⟩ hfg
-    (associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s))
-  exact congrArg (fun z => (associatedModuleSheaf 𝒜 𝒨).val.map (homOfLE hfg).op z)
-    (degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s).symm
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s) := by
+  refine Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒜 𝒨 hg he ?_
+  refine (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hg he _).trans ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_restriction 𝒜 𝒨 f g ⟨d, hd, hf⟩ ⟨e, he, hg⟩ hfg
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s))
+  exact congrArg (fun z => (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).val.map (homOfLE hfg).op z)
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd s).symm
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 

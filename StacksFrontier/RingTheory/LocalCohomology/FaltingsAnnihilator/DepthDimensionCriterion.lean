@@ -22,7 +22,7 @@ universe u v w
 
 namespace Stacks.LocalCohomology
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 private theorem isGE_localizedComplex
     {A : Type u} [CommRing A] (q : PrimeSpectrum A)

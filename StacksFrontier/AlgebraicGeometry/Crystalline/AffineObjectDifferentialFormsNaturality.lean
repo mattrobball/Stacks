@@ -87,9 +87,10 @@ hypothesis on the morphism `k` beyond the two factorizations.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -403,3 +404,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

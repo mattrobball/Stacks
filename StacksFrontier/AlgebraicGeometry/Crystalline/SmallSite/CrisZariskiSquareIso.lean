@@ -52,6 +52,7 @@ transformation it is the base change of a right Kan extension,
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,7 +65,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -350,7 +351,7 @@ theorem crisZariskiRanBaseChange_app_app
       ((dominationProj S S' fS fX hf V).obj d) :=
     limit.pre_π _ _ _
   refine ((Category.assoc _ _ _).trans
-    (TwoSquare.ranBaseChange_app_app_comp_π _ G.obj (op V) d)).trans ?_
+    (CategoryTheory.TwoSquare.ranBaseChange_app_app_comp_π _ G.obj (op V) d)).trans ?_
   refine (congrArg (fun m ↦ ((forgetToOpens S).op.ran.obj G.obj).map m ≫
     ((forgetToOpens S).op.ranCounit.app G.obj).app
       ((Comma.snd (CrystallineThickening.ι S').op
@@ -496,3 +497,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

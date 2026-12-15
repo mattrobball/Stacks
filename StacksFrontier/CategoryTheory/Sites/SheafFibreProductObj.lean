@@ -29,6 +29,7 @@ a morphism is the underlying natural transformation, both by definition, but nei
 syntactically, so the general comparison does not match a goal about `X.obj` and `f.hom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -65,3 +66,4 @@ lemma Sheaf.pullbackObjIso_hom_snd [HasPullbacks (Sheaf J (Type w))]
 end CategoryTheory
 
 end
+end Stacks

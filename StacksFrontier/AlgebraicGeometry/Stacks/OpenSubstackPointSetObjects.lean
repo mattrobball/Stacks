@@ -33,15 +33,17 @@ those of `AlgebraicGeometry.Stack.pointsWithin 𝒳 |𝒰|`. This is the injecti
 * [Stacks Project, Tag 06FJ](https://stacks.math.columbia.edu/tag/06FJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 namespace OpenSubstack
@@ -59,20 +61,20 @@ theorem property_of_pointsWithin (U : OpenSubstack 𝒳) {x : 𝒳.val.val.obj}
   set T := p.obj x with hTdef
   obtain ⟨y, hy, ξ, hξ⟩ := StacksRepresentableCFG.exists_pointOverMap_of_obj p hfib T x rfl
   refine U.property.prop_of_iso ξ ?_
-  have hT' : (Over.map T.hom).obj (Over.mk (𝟙 T.left)) = T := Functor.overMap_obj_mkId T
+  have hT' : (Over.map T.hom).obj (Over.mk (𝟙 T.left)) = T := CategoryTheory.Functor.overMap_obj_mkId T
   set Sub := fullSubcategoryBaseChangeSubfunctor 𝒳 hP y with hSubdef
   obtain ⟨E⟩ := nonempty_equivalenceOver_fullSubcategoryBaseChange 𝒳 hP y hy
   obtain ⟨F, hF, ⟨eF⟩⟩ := U.isOpenImmersion.1 T y hy
   have hSub : IsAlgebraicSpace B T.left.obj T.left.property Sub.toFunctor :=
     isAlgebraicSpace_of_iso B T.left.obj T.left.property
-      (PresheafOfCategories.isoOfEquivalenceOver E eF) hF
+      (CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver E eF) hF
   have hOI := U.isOpenImmersion.2 T y hy Sub.toFunctor hSub ⟨E⟩
   have _ : (Space.openImmersionProperty B S hS).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hOI' : Space.IsOpenImmersion B S hS (OverShriek.relocalizeToYoneda T.hom Sub.toFunctor) :=
+  have hOI' : Space.IsOpenImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda T.hom Sub.toFunctor) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.openImmersionProperty B S hS) T
       Sub.toFunctor hSub).mp hOI
-  set Range := Subfunctor.range (OverShriek.relocalizeToYoneda T.hom Sub.toFunctor)
+  set Range := Subfunctor.range (CategoryTheory.OverShriek.relocalizeToYoneda T.hom Sub.toFunctor)
   have hRange : Space.IsOpenSubspace B S hS Range :=
     Space.isOpenSubspace_range_of_isOpenImmersion_of_isAlgebraicSpace B S hS _
       (isAlgebraicSpace_viewOver B T.left.obj S T.left.property hS T.hom Sub.toFunctor hSub) hOI'
@@ -81,7 +83,7 @@ theorem property_of_pointsWithin (U : OpenSubstack 𝒳) {x : 𝒳.val.val.obj}
   have hlift : ∀ (c : BigFppfOver B T.left.obj T.left.property) (t : c ⟶ Over.mk (𝟙 T.left)),
       p.IsHomLift ((Over.map T.hom).map t ≫ eqToHom hT') (y.map t ≫ ξ.hom) := fun c t => by
     have : p.IsHomLift ((Over.map T.hom).map t) (y.map t) :=
-      Functor.isHomLift_map_of_comp_eq hy ((Over.map T.hom).map t) t
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hy ((Over.map T.hom).map t) t
     have := hξ
     infer_instance
   have hpts : ∀ v : Space.points B S hS (yoneda.obj T),
@@ -118,7 +120,7 @@ theorem property_of_pointsWithin (U : OpenSubstack 𝒳) {x : 𝒳.val.val.obj}
     let k : y.obj a' ⟶ r.obj := Functor.IsStronglyCartesian.map p tt m' he (y.map ta ≫ ξ.hom)
     have hza : U.property (y.obj a') := hP k hr
     let W'' : BigFppfOver B S hS := (Over.map T.hom).obj a'
-    let elt : ((OverShriek.relocalizePresheafFunctor T.hom).obj Sub.toFunctor).obj (op W'') :=
+    let elt : ((CategoryTheory.OverShriek.relocalizePresheafFunctor T.hom).obj Sub.toFunctor).obj (op W'') :=
       ⟨⟨tt.left, ⟨ta, hza⟩⟩, rfl⟩
     let g : W'' ⟶ T := Over.homMk tt.left rfl
     let σ : yoneda.obj W'' ⟶ Range.toFunctor := yonedaEquiv.symm ⟨g, elt, rfl⟩
@@ -149,9 +151,9 @@ theorem property_of_pointsWithin (U : OpenSubstack 𝒳) {x : 𝒳.val.val.obj}
       simpa using this
     change B.inclusion.map tt.left w0 = B.inclusion.map pv.value.left _
     rw [htt]
-    simp only [Over.comp_left, Functor.map_comp, Scheme.Hom.comp_apply]
+    simp only [Over.comp_left, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     have hsub : Subsingleton (B.inclusion.obj a.left) := by
-      change Subsingleton (Spec (.of pv.carrier))
+      change Subsingleton (AlgebraicGeometry.Spec (.of pv.carrier))
       infer_instance
     exact congrArg (fun z => (B.inclusion.map pv.value.left) z) (@Subsingleton.elim _ hsub _ _)
   have hle : (⊤ : Subfunctor (yoneda.obj T)) ≤ Range :=
@@ -239,3 +241,4 @@ end OpenSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

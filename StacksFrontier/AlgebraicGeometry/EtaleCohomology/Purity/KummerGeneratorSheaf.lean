@@ -64,18 +64,18 @@ abbrev torsionConstantSheaf : Sheaf (smallEtaleTopology S) Ab.{u + 1} :=
 variable {S N} [NeZero N] {F : Sheaf (smallEtaleTopology S) Ab.{u + 1}}
 
 /-- The additive map `ℤ ⟶ Γ(S, F)`, `n ↦ n • s`, which kills `N` when `N • s = 0`. -/
-def torsionSectionLift (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤))))
-    (hs : N • s = 0) : {f : ℤ →+ ToType (F.obj.obj (op ((opensToEtale S).obj ⊤))) // f N = 0} :=
+def torsionSectionLift (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))))
+    (hs : N • s = 0) : {f : ℤ →+ ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))) // f N = 0} :=
   ⟨zmultiplesHom _ s, by rw [zmultiplesHom_apply, natCast_zsmul, hs]⟩
 
 /-- The additive map `ℤ/N ⟶ Γ(S, F)`, `n ↦ n • s`, for a global section `s` killed by `N`. -/
-def torsionSectionHom (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0) :
-    AddCommGrpCat.of (ULift.{u + 1} (ZMod N)) ⟶ F.obj.obj (op ((opensToEtale S).obj ⊤)) :=
+def torsionSectionHom (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0) :
+    AddCommGrpCat.of (ULift.{u + 1} (ZMod N)) ⟶ F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) :=
   AddCommGrpCat.ofHom ((ZMod.lift N (torsionSectionLift s hs)).comp
     AddEquiv.ulift.toAddMonoidHom)
 
 /-- The map `torsionSectionHom s hs` sends `n : ℤ/N` to `n.val • s`. -/
-theorem torsionSectionHom_apply (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤))))
+theorem torsionSectionHom_apply (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))))
     (hs : N • s = 0) (n : ZMod N) :
     torsionSectionHom s hs (ULift.up n) = n.val • s := by
   change ZMod.lift N (torsionSectionLift s hs) n = n.val • s
@@ -84,71 +84,71 @@ theorem torsionSectionHom_apply (s : ToType (F.obj.obj (op ((opensToEtale S).obj
   rwa [Int.cast_natCast, ZMod.natCast_zmod_val, natCast_zsmul] at h
 
 /-- **The morphism `σ_s : ℤ/N ⟶ F` of a global section `s` killed by `N`**, sending `1` to `s`. -/
-def torsionSectionSheafHom (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤))))
+def torsionSectionSheafHom (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤))))
     (hs : N • s = 0) : torsionConstantSheaf S N ⟶ F :=
   ((constantSheafAdj (smallEtaleTopology S) Ab.{u + 1}
-    (isTerminal_opensToEtale_top S)).homEquiv _ _).symm (torsionSectionHom s hs)
+    (AlgebraicGeometry.isTerminal_opensToEtale_top S)).homEquiv _ _).symm (torsionSectionHom s hs)
 
 omit [NeZero N] in
 /-- On global sections, the composite of the sheafification map of the constant presheaf `ℤ/N`
 with `torsionSectionSheafHom s hs` is `torsionSectionHom s hs`. -/
 theorem toSheafify_app_comp_torsionSectionSheafHom
-    (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0) :
+    (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0) :
     (toSheafify (smallEtaleTopology S)
         ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-        (op ((opensToEtale S).obj ⊤)) ≫
-      (torsionSectionSheafHom s hs).hom.app (op ((opensToEtale S).obj ⊤)) =
+        (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) ≫
+      (torsionSectionSheafHom s hs).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) =
     torsionSectionHom s hs := by
   rw [← Stacks.ConstantSheaf.constantSheafAdj_homEquiv_apply (smallEtaleTopology S) Ab.{u + 1}
-    (isTerminal_opensToEtale_top S), torsionSectionSheafHom, Equiv.apply_symm_apply]
+    (AlgebraicGeometry.isTerminal_opensToEtale_top S), torsionSectionSheafHom, Equiv.apply_symm_apply]
 
 variable {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ S)
 
 /-- **On the stalk at a geometric point, `σ_s` is `n ↦ n • s_x`**, the stalk of `ℤ/N` being
 identified with `ℤ/N` (`CategoryTheory.Sites.constantSheafFiberIso`). -/
 theorem stalk_torsionSectionSheafHom_apply
-    (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0)
-    (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale S).obj ⊤)) (n : ZMod N) :
+    (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0)
+    (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (n : ZMod N) :
     (smallEtaleStalkAb x).map (torsionSectionSheafHom s hs)
         ((CategoryTheory.Sites.constantSheafFiberIso (Scheme.pointSmallEtale x)
           (AddCommGrpCat.of (ULift.{u + 1} (ZMod N)))).inv (ULift.up n)) =
-      n.val • (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale S).obj ⊤) y F.obj s := by
+      n.val • (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale S).obj ⊤) y F.obj s := by
   have h1 := CategoryTheory.Sites.constantSheafFiberIso_toSheafify_app
     (J := smallEtaleTopology S) (Scheme.pointSmallEtale x)
-    (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))) ((opensToEtale S).obj ⊤) y (ULift.up n)
+    (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))) ((AlgebraicGeometry.opensToEtale S).obj ⊤) y (ULift.up n)
   set c := (toSheafify (smallEtaleTopology S)
     ((Functor.const _).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod N))))).app
-    (op ((opensToEtale S).obj ⊤)) (ULift.up n)
+    (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) (ULift.up n)
   have h2 : (CategoryTheory.Sites.constantSheafFiberIso (Scheme.pointSmallEtale x)
       (AddCommGrpCat.of (ULift.{u + 1} (ZMod N)))).inv (ULift.up n) =
-      (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale S).obj ⊤) y
+      (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale S).obj ⊤) y
         (torsionConstantSheaf S N).obj c := by
     refine (congrArg _ h1.symm).trans ?_
     simp only [Iso.hom_inv_id_apply]
     rfl
   rw [h2]
   refine (ConcreteCategory.congr_hom ((Scheme.pointSmallEtale x).toPresheafFiber_naturality
-    (torsionSectionSheafHom s hs).hom ((opensToEtale S).obj ⊤) y) c).trans ?_
-  have h5 : (torsionSectionSheafHom s hs).hom.app (op ((opensToEtale S).obj ⊤)) c = n.val • s :=
+    (torsionSectionSheafHom s hs).hom ((AlgebraicGeometry.opensToEtale S).obj ⊤) y) c).trans ?_
+  have h5 : (torsionSectionSheafHom s hs).hom.app (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)) c = n.val • s :=
     (ConcreteCategory.congr_hom (toSheafify_app_comp_torsionSectionSheafHom s hs)
       (ULift.up n)).trans (torsionSectionHom_apply s hs n)
   exact (congrArg (ConcreteCategory.hom ((Scheme.pointSmallEtale x).toPresheafFiber
-    ((opensToEtale S).obj ⊤) y F.obj)) h5).trans (map_nsmul _ _ _)
+    ((AlgebraicGeometry.opensToEtale S).obj ⊤) y F.obj)) h5).trans (map_nsmul _ _ _)
 
 /-- **The germ of `s` generates the stalk freely over `ℤ/N` if and only if `σ_s` is an
 isomorphism on that stalk.** -/
 theorem isIso_stalk_torsionSectionSheafHom_iff
-    (s : ToType (F.obj.obj (op ((opensToEtale S).obj ⊤)))) (hs : N • s = 0)
-    (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale S).obj ⊤)) :
+    (s : ToType (F.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj ⊤)))) (hs : N • s = 0)
+    (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale S).obj ⊤)) :
     IsIso ((smallEtaleStalkAb x).map (torsionSectionSheafHom s hs)) ↔
       Function.Bijective (fun n : ZMod N => n.val •
-        (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale S).obj ⊤) y F.obj s) := by
+        (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale S).obj ⊤) y F.obj s) := by
   let e := CategoryTheory.Sites.constantSheafFiberIso (Scheme.pointSmallEtale x)
     (AddCommGrpCat.of (ULift.{u + 1} (ZMod N)))
   have he : Function.Bijective (fun n : ZMod N => e.inv (ULift.up n)) :=
     ((ConcreteCategory.bijective_of_isIso e.inv).comp Equiv.ulift.symm.bijective)
   have hfun : (fun n : ZMod N => n.val •
-      (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale S).obj ⊤) y F.obj s) =
+      (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale S).obj ⊤) y F.obj s) =
       (smallEtaleStalkAb x).map (torsionSectionSheafHom s hs) ∘
         (fun n : ZMod N => e.inv (ULift.up n)) :=
     funext fun n => (stalk_torsionSectionSheafHom_apply x s hs y n).symm
@@ -210,7 +210,7 @@ theorem nsmul_kummerDirectImageδ : N • kummerDirectImageδ j hN0 hN = 0 := by
 theorem nsmul_localKummerClass (V : U.Opens) (t : Γ(U, V))
     (ht : IsUnit (puncturedFunction j V t)) : N • localKummerClass j hN0 hN V t ht = 0 := by
   exact congrArg (fun φ : _ ⟶ kummerTarget j N =>
-      ConcreteCategory.hom (φ.hom.app (op ((opensToEtale U).obj V)))
+      ConcreteCategory.hom (φ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V)))
         (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht.unit))
     (nsmul_kummerDirectImageδ j hN0 hN)
 
@@ -234,9 +234,9 @@ theorem isIsoStalksOver_affineLine_of_affineLineKummerGenerator (k : Type u) [Fi
         (nsmul_localKummerClass (punctured k).ι hN0 hN ⊤ (coordinate k) ht)) := by
   have : NeZero N := ⟨hN0⟩
   intro Ω _ _ x hx
-  let y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale (affineLine k)).obj ⊤) :=
+  let y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤) :=
     (Scheme.pointSmallEtale x).fiber.map
-      ((isTerminal_opensToEtale_top (affineLine k)).from (Scheme.Etale.mk (𝟙 (affineLine k))))
+      ((AlgebraicGeometry.isTerminal_opensToEtale_top (affineLine k)).from (Scheme.Etale.mk (𝟙 (affineLine k))))
       (Over.homMk x (by simp))
   exact (isIso_stalk_torsionSectionSheafHom_iff x _ _ y).2 (hgen N hN0 hN ht x hx y)
 

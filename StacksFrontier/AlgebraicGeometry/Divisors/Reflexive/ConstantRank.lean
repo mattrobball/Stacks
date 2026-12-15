@@ -71,7 +71,7 @@ Three points of friction in the first proof are worth recording.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -82,33 +82,33 @@ point.** The fibre rank of a finite locally free module is locally constant and 
 preconnected, so a module whose fibre rank is `s` at a single point has fibre rank `s`
 everywhere, and a finite locally free module of constant fibre rank `s` is finite locally free
 of rank `s`. -/
-theorem isFiniteLocallyFreeOfRank_of_fiberRank_eq {X : Scheme.{u}} [IsIntegral X]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq {X : Scheme.{u}} [IsIntegral X]
     (M : X.Modules)
-    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M]
-    (s : ℕ) (x₀ : X) (hx₀ : fiberRank M x₀ = s) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M s := by
+    [h : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M]
+    (s : ℕ) (x₀ : X) (hx₀ : Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank M x₀ = s) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M s := by
   obtain ⟨q, hq, hqft⟩ := h.exists_isFiniteLocallyFreeData
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u} ⟨q, hq, hqft⟩
-  have hconst : ∀ x : X, fiberRank M x = s := fun x =>
-    ((isLocallyConstant_fiberRank M).apply_eq_of_preconnectedSpace x x₀).trans hx₀
-  have hres : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u} ⟨q, hq, hqft⟩
+  have hconst : ∀ x : X, Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank M x = s := fun x =>
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyConstant_fiberRank M).apply_eq_of_preconnectedSpace x x₀).trans hx₀
+  have hres : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (M.restrict (⊤ : X.Opens).ι) s :=
-    isFiniteLocallyFreeOfRank_restrict_of_fiberRank_eq M ⊤ s fun x _ => hconst x
-  have htop : IsFiniteLocallyFreeOfRank M s :=
-    isFiniteLocallyFreeOfRank_of_iSup_eq_top (ι := PUnit.{u + 1}) (fun _ => (⊤ : X.Opens))
-      (by simp) fun _ => (isFiniteLocallyFreeOfRank_iff _ s).2 hres
-  exact (isFiniteLocallyFreeOfRank_iff M s).1 htop
+    Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_restrict_of_fiberRank_eq M ⊤ s fun x _ => hconst x
+  have htop : Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M s :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top (ι := PUnit.{u + 1}) (fun _ => (⊤ : X.Opens))
+      (by simp) fun _ => (Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ s).2 hres
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M s).1 htop
 
 /-- **A finite locally free module on an integral scheme with a single fibre of dimension one is
 invertible.** Its rank is one everywhere by
 `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq`, and a module of
 rank one on a ringed space is invertible by clause 1 of Tag 0B8M. -/
-theorem isInvertible_of_fiberRank_eq_one {X : Scheme.{u}} [IsIntegral X] (M : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M]
-    (x₀ : X) (hx₀ : fiberRank M x₀ = 1) :
-    Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property M :=
-  have := isFiniteLocallyFreeOfRank_of_fiberRank_eq M 1 x₀ hx₀
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_of_fiberRank_eq_one {X : Scheme.{u}} [IsIntegral X] (M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M]
+    (x₀ : X) (hx₀ : Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank M x₀ = 1) :
+    Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property M :=
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M 1 x₀ hx₀
   Stacks.RingedSpace.isInvertible_of_isFiniteLocallyFreeOfRank_one X.toRingedSpace M
 
 end AlgebraicGeometry.Scheme.Modules
@@ -122,7 +122,7 @@ covering family which presents the module presents the exterior power too. -/
 @[stacks 01CK "exterior powers of a quasi-coherent module"]
 theorem isQuasicoherent_exteriorPower {X : RingedSpace.{u, u}}
     (F : _root_.SheafOfModules.{u} (structureSheafRing X)) [F.IsQuasicoherent]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) :
     (A.exteriorPower n).IsQuasicoherent := by
   obtain ⟨c⟩ := _root_.SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData (M := F)

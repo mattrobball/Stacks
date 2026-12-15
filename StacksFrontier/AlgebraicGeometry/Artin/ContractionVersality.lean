@@ -30,17 +30,19 @@ is versality of `x̂ : V_{/Z} ⟶ W` at `v` in the sense of Stacks 0GI9,
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The point space of the presheaf represented by an object of the site whose underlying scheme
 is a single point `t` is a single point, and a morphism `φ : T ⟶ V` sends it to the point of
@@ -96,7 +98,7 @@ end Space
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-! ### The components of a transported triple -/
@@ -135,24 +137,24 @@ theorem uPoint_mapTriple_eq {T V : BigFppfOver B S hS} (φ : T ⟶ V) (t : Tripl
 section TestObjects
 
 variable {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A] [IsArtinianRing A]
-  [IsLocalRing A] {iΛ : Spec (.of Λ) ⟶ S} {T : BigFppfOver B S hS}
+  [IsLocalRing A] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S} {T : BigFppfOver B S hS}
 
 omit [IsLocalRing A] in
 /-- An object of the site lying over the spectrum of an Artinian ring is locally Noetherian. -/
 theorem isLocallyNoetherian_of_over_spec
-    (hT : (Over.post B.inclusion).obj T = Over.mk (Spec.map (CommRingCat.ofHom
+    (hT : (Over.post B.inclusion).obj T = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Λ A)) ≫ iΛ)) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
-  have e : (BigFppfOver.toScheme B S hS).obj T = Spec (.of A) := congrArg Over.left hT
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) := by
+  have e : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of A) := congrArg Over.left hT
   rw [e]
   infer_instance
 
 /-- An object of the site lying over the spectrum of an Artinian local ring has one point. -/
 theorem subsingleton_of_over_spec
-    (hT : (Over.post B.inclusion).obj T = Over.mk (Spec.map (CommRingCat.ofHom
+    (hT : (Over.post B.inclusion).obj T = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Λ A)) ≫ iΛ)) :
     Subsingleton ((BigFppfOver.toScheme B S hS).obj T) := by
-  have e : (BigFppfOver.toScheme B S hS).obj T = Spec (.of A) := congrArg Over.left hT
+  have e : (BigFppfOver.toScheme B S hS).obj T = AlgebraicGeometry.Spec (.of A) := congrArg Over.left hT
   rw [e]
   exact ⟨Deformation.Artin.subsingleton_spec_of_isArtinianRing A⟩
 
@@ -160,16 +162,16 @@ end TestObjects
 
 /-- If a morphism `ρ` out of the spectrum of the residue field of `v` followed by `φ : T ⟶ V` is
 the residue point of `v`, then `φ` sends some point of `T` to `v`. -/
-theorem exists_map_eq_of_residue {T V : BigFppfOver B S hS} {X : Scheme.{u}}
+theorem exists_map_eq_of_residue {T V : BigFppfOver B S hS} {X : AlgebraicGeometry.Scheme.{u}}
     (v : (BigFppfOver.toScheme B S hS).obj V) (e : X = (BigFppfOver.toScheme B S hS).obj T)
-    (ρ : Spec (((BigFppfOver.toScheme B S hS).obj V).residueField v) ⟶ X) (φ : T ⟶ V)
+    (ρ : AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj V).residueField v) ⟶ X) (φ : T ⟶ V)
     (h : ρ ≫ eqToHom e ≫ ((Over.post B.inclusion).map φ).left =
       ((BigFppfOver.toScheme B S hS).obj V).fromSpecResidueField v) :
     ∃ t, (BigFppfOver.toScheme B S hS).map φ t = v := by
-  let s : Spec (((BigFppfOver.toScheme B S hS).obj V).residueField v) :=
+  let s : AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj V).residueField v) :=
     IsLocalRing.closedPoint _
   have hs : ((BigFppfOver.toScheme B S hS).obj V).fromSpecResidueField v s = v :=
-    Scheme.fromSpecResidueField_apply _ _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   have h2 : (ρ ≫ eqToHom e ≫ ((Over.post B.inclusion).map φ).left) s = v := by
     rw [h]; exact hs
   exact ⟨(ρ ≫ eqToHom e) s, h2⟩
@@ -277,3 +279,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,6 +61,7 @@ a sheaf of modules is therefore a separate lemma, which also fixes the ringed sp
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace TopCat
 
 add_to_stacks 01AT "parts (1) and (2): sheaf support"
@@ -69,6 +70,7 @@ add_to_stacks 01AT "part (3): section support"
   AlgebraicGeometry.RingedSpace.ModuleSheaf.suppSection
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -211,7 +213,7 @@ public lemma mem_range_supportedSectionsSubsheaf_iff (Z : Set X)
 /-- A sheaf of modules over the structure sheaf of a ringed space, in the categorical sense of
 `SheafOfModules`, repackaged as a `ModuleSheaf`: the underlying presheaf of modules is the same,
 and the sheaf condition transfers verbatim. -/
-public noncomputable def moduleSheafOfModules {Y : RingedSpace.{u, u}}
+public noncomputable def moduleSheafOfModules {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     (F : _root_.SheafOfModules.{u}
       ((sheafCompose _ (forget₂ CommRingCat.{u} RingCat.{u})).obj Y.sheaf)) :
     RingedSpace.ModuleSheaf Y where
@@ -220,7 +222,7 @@ public noncomputable def moduleSheafOfModules {Y : RingedSpace.{u, u}}
 
 /-- For the abelian sheaf underlying a sheaf of modules, the sectionwise condition is exactly
 containment of the support of the section in `Z`. -/
-public lemma mem_supportedSections_moduleSheaf_iff {Y : RingedSpace}
+public lemma mem_supportedSections_moduleSheaf_iff {Y : AlgebraicGeometry.RingedSpace}
     (F : RingedSpace.ModuleSheaf Y) (Z : Set Y.carrier)
     (U : Opens Y.carrier) (s : F.toPresheaf.obj (op U)) :
     s ∈ supportedSections Z ⟨F.toPresheaf.presheaf, F.isSheaf⟩ (op U) ↔
@@ -233,3 +235,4 @@ public lemma mem_supportedSections_moduleSheaf_iff {Y : RingedSpace}
     exact hxZ (hs ⟨hxU, hne⟩).1
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

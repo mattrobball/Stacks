@@ -36,6 +36,7 @@ cospan formed by their denominators and `f`, and then uses right cancellation
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty
@@ -91,3 +92,4 @@ theorem exists_rightFraction_lift_of_commSq
   rw [hψ]
 
 end CategoryTheory.MorphismProperty
+end Stacks

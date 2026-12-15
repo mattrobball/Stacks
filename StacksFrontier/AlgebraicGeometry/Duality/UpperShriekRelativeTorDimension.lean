@@ -60,12 +60,12 @@ conjunct.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StacksDraft.TorAmplitude
+open _root_.Stacks.StacksDraft.TorAmplitude
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -148,7 +148,7 @@ theorem hasTorAmplitudeCanonical_restrictScalars_extendScalars_of_isLocalization
   have h2 : HasTorAmplitudeCanonical R (DerivedCategory.Q.obj
       ((CochainComplex.restrictScalars τ).obj ((CochainComplex.restrictScalars ψ).obj
         ((CochainComplex.extendScalars σ).obj M)))) a b :=
-    BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
+    AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso
       (DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
         (ModuleCat.restrictScalarsComp'.{u} τ ψ (σ.comp φ) hcomm) (ComplexShape.up ℤ)).app _))
       a b ((hasTorAmplitudeCanonical_iff_hasTorAmplitude0DJF _ a b).2 h1)
@@ -169,7 +169,7 @@ theorem germ_comp_appLE {X Y : Scheme.{u}} (f : X ⟶ Y) {U : X.Opens} {V : Y.Op
 
 section Chart
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- Restriction of scalars along any ring homomorphism is additive. -/
 local instance (priority := 10000) additive_restrictScalars_chart
@@ -200,8 +200,8 @@ private theorem hasTorAmplitudeCanonical_restrictScalars_objPreimage_iff
   let eR := (ModuleCat.restrictScalars φ).mapDerivedCategory.mapIso
       (DerivedCategory.Q.objObjPreimageIso ω).symm ≪≫
     (ModuleCat.restrictScalars φ).mapDerivedCategoryFactors.app (DerivedCategory.Q.objPreimage ω)
-  ⟨BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso eR a b,
-    BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso eR.symm a b⟩
+  ⟨AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso eR a b,
+    AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso eR.symm a b⟩
 
 /-- **On a chart, a Tor bound of `f^!𝒪_Y` over the base ring passes to the derived stalks.** Let
 `U ⊆ X` and `V ⊆ Y` be affine opens with `U ⊆ f⁻¹(V)` and let `E ∈ D(𝒪_X)` restrict on `U` to the
@@ -255,7 +255,7 @@ theorem hasTorAmplitudeCanonical_stalk_of_chart
   have halg := hasTorAmplitudeCanonical_restrictScalars_extendScalars_of_isLocalization φ g
     (Y.left.presheaf.germ V _ hyV).hom (f.left.stalkMap y).hom hcomm _ hloc _
     (hV.isLocalization_stalk ⟨f.left.base y, hyV⟩) M a b hab'
-  refine BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ a b halg
+  refine AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ a b halg
   let res := ModuleCat.restrictScalars.{u} (f.left.stalkMap y).hom
   let ext := ModuleCat.extendScalars.{u, u, u} g
   exact (res.mapDerivedCategoryFactors.app _).symm ≪≫
@@ -269,7 +269,7 @@ theorem hasTorAmplitudeCanonical_stalk_of_chart
 the sheaf associated to `φ^!(Γ(Y, V))` along a presentation of `φ = f.appLE V U`. Then for some
 interval `[a, b]`, and every larger one, the derived stalk of `E` at each `y ∈ U`, read over
 `𝒪_{Y, f y}`, has Tor amplitude in that interval. -/
-theorem exists_hasTorAmplitudeCanonical_stalk_of_chart [Perfect f.left]
+theorem exists_hasTorAmplitudeCanonical_stalk_of_chart [AlgebraicGeometry.Perfect f.left]
     {U : X.left.Opens} (hU : IsAffineOpen U) {V : Y.left.Opens} (hV : IsAffineOpen V)
     (hUV : U ≤ f.left ⁻¹ᵁ V) (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom)
     (E : DerivedCategory X.left.Modules)
@@ -288,7 +288,7 @@ theorem exists_hasTorAmplitudeCanonical_stalk_of_chart [Perfect f.left]
   let : Algebra Γ(Y.left, V) Γ(X.left, U) := φ.toAlgebra
   let ω := p.upperShriekFunctor.{u, u}.obj (structureModel (Y := Y) V)
   have : Algebra.Perfect Γ(Y.left, V) Γ(X.left, U) := RingHom.perfect_algebraMap.mp
-    (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+    (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
   have htor := p.relativeDualizingComplex_hasFiniteTorDimension_of_perfect
     (R := Γ(Y.left, V)) (A := Γ(X.left, U))
   let M := DerivedCategory.Q.objPreimage ω
@@ -296,17 +296,17 @@ theorem exists_hasTorAmplitudeCanonical_stalk_of_chart [Perfect f.left]
       ((CochainComplex.restrictScalars φ).obj M) a b := by
     obtain ⟨a, b, h⟩ :=
       (hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical _ _).1
-        ((AffineRelativeTorAmplitude.hasFiniteTorDimension_iff_hasFiniteTorDimensionCanonical
+        ((AlgebraicGeometry.AffineRelativeTorAmplitude.hasFiniteTorDimension_iff_hasFiniteTorDimensionCanonical
           _ _ _).1 htor)
     exact ⟨a, b,
-      (AffineRelativeTorAmplitude.hasTorAmplitudeCanonical_iff_hasTorAmplitude0DJF _ a b).1
+      (AlgebraicGeometry.AffineRelativeTorAmplitude.hasTorAmplitudeCanonical_iff_hasTorAmplitude0DJF _ a b).1
         ((hasTorAmplitudeCanonical_restrictScalars_objPreimage_iff φ ω a b).1 h)⟩
   refine ⟨a, b, fun a' b' ha hb y hy => ?_⟩
   have hab' : FaithfullyFlat.HasTorAmplitude ((CochainComplex.restrictScalars φ).obj M) a' b' :=
     fun N i hi => hab N i (by omega)
   exact hasTorAmplitudeCanonical_stalk_of_chart f hU hV hUV p E he a' b'
     ((hasTorAmplitudeCanonical_restrictScalars_objPreimage_iff φ ω a' b').2
-      ((AffineRelativeTorAmplitude.hasTorAmplitudeCanonical_iff_hasTorAmplitude0DJF _ a' b').2
+      ((AlgebraicGeometry.AffineRelativeTorAmplitude.hasTorAmplitudeCanonical_iff_hasTorAmplitude0DJF _ a' b').2
         hab')) y hy
 
 /-- The two spellings of the derived stalk of an object of `D(𝒪_X)` read over the local ring of
@@ -336,7 +336,7 @@ theorem hasTorAmplitudeCanonical_stalk_base_of_modulesStalk {Z T : Scheme.{u}} (
   have : rs₂.Additive := additive_restrictScalars_chart _
   let θ : st ⋙ rs₁ ≅ Stacks.Duality.modulesStalkFunctor y ⋙ rs₂ :=
     Functor.isoWhiskerLeft st (ModuleCat.restrictScalarsComp'.{u} ψ ρ (ρ.comp ψ) rfl)
-  refine BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ a b h
+  refine AlgebraicGeometry.BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ a b h
   exact rs₂.mapDerivedCategory.mapIso
       ((Stacks.Duality.modulesStalkFunctor y).mapDerivedCategory.mapIso e₀.symm ≪≫
         (Stacks.Duality.modulesStalkFunctor y).mapDerivedCategoryFactors.app E₀) ≪≫
@@ -356,17 +356,17 @@ theorem locallyOfFinitePresentation_left : LocallyOfFinitePresentation f.left :=
 /-- **The Tor conjunct of `Y`-perfectness of `f^!𝒪_Y`.** For `f` perfect, an object `ω` of `D(𝒪_X)`
 with the affine-chart description of `f^!𝒪_Y` locally has finite Tor dimension over
 `f^{-1}𝒪_Y`, at the genuine derived tensor product of each open subspace. -/
-theorem locallyHasFiniteTorDimension_of_isShriekOfStructureSheafOnCharts [Perfect f.left]
+theorem locallyHasFiniteTorDimension_of_isShriekOfStructureSheafOnCharts [AlgebraicGeometry.Perfect f.left]
     (ω : quasiCoherentDerivedCategory.{u + 1, u} X.left)
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
-    RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base))
-      ((Scheme.Hom.derivedScalarRestriction f.left).obj ω.obj) := by
+    AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)
+      (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base))
+      ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f.left).obj ω.obj) := by
   refine
-    Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_base_bound
-      f.left _ (Scheme.Hom.isGenuineRelativeTensorFamily_canonical f.left) ω.obj ?_
+    AlgebraicGeometry.Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_base_bound
+      f.left _ (AlgebraicGeometry.Scheme.Hom.isGenuineRelativeTensorFamily_canonical f.left) ω.obj ?_
   choose U hU V hV hUV hxU p he using hw
   choose a b hab using fun x => exists_hasTorAmplitudeCanonical_stalk_of_chart f (hU x) (hV x)
     (hUV x) (p x) ω.obj (he x)
@@ -394,8 +394,8 @@ theorem isPerfectRelativeTo_of_isShriekOfStructureSheafOnCharts [Flat f.left]
     (ω : quasiCoherentDerivedCategory.{u + 1, u} X.left)
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
     letI := locallyOfFinitePresentation_left f
-    f.left.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base))
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f.left (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)))
       ω.obj :=
   let := locallyOfFinitePresentation_left f
   ⟨isPseudoCoherent_of_isShriekOfStructureSheafOnCharts f ω hw,

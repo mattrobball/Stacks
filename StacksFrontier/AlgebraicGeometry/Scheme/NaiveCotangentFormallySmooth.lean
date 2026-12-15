@@ -136,9 +136,9 @@ theorem projective_cotangentSheaf_sections {V : Y.Opens} {U : X.Opens} (hU : IsA
 
 /-- Local projectivity of a module on a scheme transports along an isomorphism. -/
 private theorem isLocallyProjective_of_iso {M N : X.Modules} (e : N ≅ M)
-    (h : Scheme.Modules.IsLocallyProjective N) : Scheme.Modules.IsLocallyProjective M :=
+    (h : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective N) : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective M :=
   fun U hU ↦ @Module.Projective.of_equiv' Γ(X, U) _ Γ(M, U) _ (M.val.obj (.op U)).isModule
-    Γ(N, U) _ (N.val.obj (.op U)).isModule (h U hU) (sectionsLinearEquivOfIso e U)
+    Γ(N, U) _ (N.val.obj (.op U)).isModule (h U hU) (AlgebraicGeometry.sectionsLinearEquivOfIso e U)
 
 /-- **Affine-locally formally smooth morphisms have locally projective differentials.** If every
 ring map `Γ(Y, V) ⟶ Γ(X, U)` induced by `f` on a pair of affine opens with `f(U) ⊆ V` is formally
@@ -150,7 +150,7 @@ projectivity of a quasi-coherent sheaf may be read on one affine open cover by
 @[ega "IV 16.10.2" "Condition (i)", ega "IV 17.2.3"]
 theorem isLocallyProjective_cotangentSheaf_of_formallySmoothAffineLocally
     (hf : FormallySmoothAffineLocally f) :
-    Scheme.Modules.IsLocallyProjective (cotangentSheaf f) := by
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (cotangentSheaf f) := by
   have := isQuasicoherent_cotangentSheaf f
   rw [AlgebraicGeometry.isLocallyProjective_iff_exists_affineOpen_cover]
   refine ⟨{p : Y.affineOpens × X.affineOpens // p.2.val ≤ f ⁻¹ᵁ p.1.val},
@@ -173,7 +173,7 @@ smooth ring map on sections over a pair of affine opens — the implication (1) 
 [Stacks, Tag 0D0F]. -/
 @[ega "IV 16.10.2" "Condition (i)", ega "IV 17.2.3"]
 theorem isLocallyProjective_cotangentSheaf_of_formallySmooth (hf : FormallySmoothScheme f) :
-    Scheme.Modules.IsLocallyProjective (cotangentSheaf f) :=
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (cotangentSheaf f) :=
   isLocallyProjective_cotangentSheaf_of_formallySmoothAffineLocally f
     (formallySmoothAffineLocally_of_formallySmooth (formallySmooth_of_formallySmoothScheme hf))
 
@@ -188,8 +188,8 @@ form that a statement about algebraic spaces consumes. -/
 @[ega "IV 16.10.2" "Condition (i)", ega "IV 17.2.3"]
 theorem isLocallyProjective_relativeDifferentials_of_formallySmoothAffineLocally
     (hf : FormallySmoothAffineLocally f) :
-    Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f) :=
-  isLocallyProjective_of_iso (Scheme.Hom.cotangentSheafIso f).symm
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+  isLocallyProjective_of_iso (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso f).symm
     (isLocallyProjective_cotangentSheaf_of_formallySmoothAffineLocally f hf)
 
 /-- **A formally smooth morphism has locally projective differentials**, for the corepresenting
@@ -202,7 +202,7 @@ of [Stacks, Tag 0D0F]. -/
 @[ega "IV 16.10.2" "Condition (i)", ega "IV 17.2.3"]
 theorem isLocallyProjective_relativeDifferentials_of_formallySmooth
     (hf : FormallySmoothScheme f) :
-    Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f) :=
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
   isLocallyProjective_relativeDifferentials_of_formallySmoothAffineLocally f
     (formallySmoothAffineLocally_of_formallySmooth (formallySmooth_of_formallySmoothScheme hf))
 
@@ -225,8 +225,8 @@ degree-zero clause of [Stacks, Tag 0D0J],
 @[ega "IV 17.2.3"]
 theorem isLocallyProjective_homology_zero_naiveCotangentComplex_of_formallySmooth
     (hf : FormallySmoothScheme f) :
-    Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0) :=
-  isLocallyProjective_of_iso (Scheme.naiveCotangentComplexHomologyZeroIso f).symm
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) :=
+  isLocallyProjective_of_iso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f).symm
     (isLocallyProjective_relativeDifferentials_of_formallySmooth f hf)
 
 end Stacks.Smooth

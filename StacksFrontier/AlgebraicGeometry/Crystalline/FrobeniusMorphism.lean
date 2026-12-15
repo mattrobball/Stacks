@@ -82,9 +82,10 @@ of its own, so only the declarations instantiating Tag 07IC are tagged here.
 * [Stacks Project, Tag 03SM](https://stacks.math.columbia.edu/tag/03SM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Frobenius
 
 universe u
@@ -255,7 +256,7 @@ theorem isInCharacteristic_closedFiber :
 /-- **The source scheme is in characteristic `p`.**  The prime lies in the divided power ideal,
 hence vanishes on the closed fibre `S₀`, over which `X` lives. -/
 theorem isInCharacteristic : IsInCharacteristic T.global.X T.global.p :=
-  isInCharacteristic_of_hom T.global.toClosedFiber T.global.p T.isInCharacteristic_closedFiber
+  AlgebraicGeometry.isInCharacteristic_of_hom T.global.toClosedFiber T.global.p T.isInCharacteristic_closedFiber
 
 /-- The closed fibre of an affine divided power base is affine: it is a closed subscheme of an
 affine scheme. -/
@@ -335,3 +336,4 @@ end FCrystalSituation
 end Crystalline
 
 end
+end Stacks

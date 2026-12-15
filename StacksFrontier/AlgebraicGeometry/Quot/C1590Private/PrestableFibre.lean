@@ -41,11 +41,13 @@ chart (Stacks 0C59 over a field,
 * [Stacks Project, Tag 0C59](https://stacks.math.columbia.edu/tag/0C59)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,11 +77,11 @@ theorem fibre_properties_of_isPrestableCurveFamily {X : CurveFamily B hZ}
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     {V : BigFppfOver B integerBase hZ} (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (hV : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value)) :
-    let fV : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ Spec (.of P.carrier) :=
+    let fV : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ AlgebraicGeometry.Spec (.of P.carrier) :=
       (BigFppfOver.toScheme B integerBase hZ).map v
-    IsProper fV ∧ topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) = 1 ∧
-      IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fV.appTop) ∧
-      (letI : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (Spec (.of P.carrier)) := ⟨fV⟩;
+    AlgebraicGeometry.IsProper fV ∧ topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) = 1 ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fV.appTop) ∧
+      (letI : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over (AlgebraicGeometry.Spec (.of P.carrier)) := ⟨fV⟩;
         Stacks.Curves.HasAtWorstNodalSingularities P.carrier
           ((BigFppfOver.toScheme B integerBase hZ).obj V)) := by
   intro fV
@@ -87,14 +89,14 @@ theorem fibre_properties_of_isPrestableCurveFamily {X : CurveFamily B hZ}
   have h := isPullback_homMk_of_isPullback _ v q hV
   have hXP := CurveFamily.isPrestableCurveFamily_of_hom
     (curveFamilyOfIsPullbackHom X _ _ _ h) hX
-  have : IsProper fV := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap h
-  have : LocallyOfFinitePresentation fV :=
+  have : AlgebraicGeometry.IsProper fV := X.isProper_toScheme_map_of_isPullback_schemeSpaceMap h
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fV :=
     X.locallyOfFinitePresentation_toScheme_map_of_isPullback h
   have h1 := HasUniversallyBijectiveGlobalFunctions.bijective_globalFunctionsMap B hZ hXP.2
   rw [curveFamilyOfIsPullback_toBase] at h1
   have hb := bijective_appTop_of_bijective_globalFunctionsMap v h1
   have : IsIso fV.appTop := (ConcreteCategory.isIso_iff_bijective _).2 hb
-  have : IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fV.appTop) := inferInstance
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫ fV.appTop) := inferInstance
   have : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj V) :=
     (connectedSpace_of_isIso_globalSections P.carrier fV).toNonempty
   have hn := hXP.1
@@ -109,3 +111,4 @@ theorem fibre_properties_of_isPrestableCurveFamily {X : CurveFamily B hZ}
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

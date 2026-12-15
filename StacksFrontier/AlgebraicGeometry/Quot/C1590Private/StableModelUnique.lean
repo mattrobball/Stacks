@@ -27,11 +27,13 @@ is the hypothesis of Stacks 0E89,
 * [Stacks Project, Tag 0E7Q](https://stacks.math.columbia.edu/tag/0E7Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -103,10 +105,11 @@ theorem fibresContractedAlike_of_isStableModel {g : ℕ} {X Y₁ Y₂ : CurveFam
   refine ⟨⟨ε, T.map_injective ?_, T.map_injective ?_⟩, hdim.le,
     hc₁.isIso_unitToPushforwardObjUnit, hc₁.isZero_rightDerived_one⟩
   · rw [Functor.map_comp, toScheme_map_homOfToScheme]
-    refine hc₁.ext (gY' := 𝟙 (Spec (.of P.carrier))) ?_
+    refine hc₁.ext (gY' := 𝟙 (AlgebraicGeometry.Spec (.of P.carrier))) ?_
     rw [← Category.assoc, he, ← Functor.map_comp, hm₂w, ← Functor.map_comp, hm₁w]
   · rwa [Functor.map_comp, toScheme_map_homOfToScheme]
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

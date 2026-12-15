@@ -53,10 +53,11 @@ nonvanishing open of `s`, multiplication by `s` is a bijection from functions to
 * [Stacks Project, Tag 01PY](https://stacks.math.columbia.edu/tag/01PY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.SheafOfModules
 open Stacks.SheafOfModules.TensorStalkRingedSpace
   (ringStalk ringGerm grpGerm grpStalk stalkModule stalkModule_germ_smul)
@@ -348,3 +349,4 @@ end Criterion
 end AlgebraicGeometry
 
 end
+end Stacks

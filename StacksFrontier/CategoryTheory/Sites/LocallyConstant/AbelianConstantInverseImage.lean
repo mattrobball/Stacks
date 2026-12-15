@@ -61,7 +61,7 @@ an evaluation functor is computed on elements, which is
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
-open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.AbelianSheaf
 open Stacks.Topos.Skyscraper
 
 universe w v u v' u'
@@ -189,7 +189,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
   [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
   [HasWeakSheafify J AddCommGrpCat.{w}] [HasWeakSheafify K AddCommGrpCat.{w}]
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
   {T : C} (hT : IsTerminal T) {T' : D} (hT' : IsTerminal T')
 
 /-- **Stacks 093R, the constant abelian case.** The inverse image of a morphism of topoi between
@@ -198,8 +198,8 @@ abelian groups on an abelian group to the constant sheaf of abelian groups on th
 
 Both `C_K ⋙ f⁻¹` and `C_J` are left adjoint to the global sections functor of `C`, the first by
 `Stacks.ConstantSheaf.abelianPushforwardSectionsIso`, so they agree. -/
-public def abelianConstantSheafIso :
-    constantSheaf K AddCommGrpCat.{w} ⋙ CategoryTheory.Sites.abelianInverseImage f ≅
+public def _root_.Stacks.MorphismOfTopoi.abelianConstantSheafIso :
+    constantSheaf K AddCommGrpCat.{w} ⋙ abelianInverseImage f ≅
       constantSheaf J AddCommGrpCat.{w} :=
   (((constantSheafAdj K AddCommGrpCat.{w} hT').comp
       (Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward J f)).ofNatIsoRight
@@ -210,12 +210,12 @@ include f hT hT' in
 /-- **Stacks 093R, the constant abelian case.** The inverse image of a constant sheaf of abelian
 groups along a morphism of topoi is constant. -/
 @[stacks 093R "constant sheaves of abelian groups, for an arbitrary morphism of topoi"]
-public lemma isConstant_abelianInverseImage (G : Sheaf K AddCommGrpCat.{w}) [Sheaf.IsConstant K G] :
-    Sheaf.IsConstant J ((CategoryTheory.Sites.abelianInverseImage f).obj G) := by
+public lemma _root_.Stacks.MorphismOfTopoi.isConstant_abelianInverseImage (G : Sheaf K AddCommGrpCat.{w}) [Sheaf.IsConstant K G] :
+    Sheaf.IsConstant J ((abelianInverseImage f).obj G) := by
   obtain ⟨E, ⟨e⟩⟩ := Sheaf.mem_essImage_of_isConstant K G
   exact Sheaf.isConstant_of_iso J
-    ((CategoryTheory.Sites.abelianInverseImage f).mapIso e.symm ≪≫
-      (abelianConstantSheafIso f hT hT').app E)
+    ((abelianInverseImage f).mapIso e.symm ≪≫
+      (Stacks.MorphismOfTopoi.abelianConstantSheafIso f hT hT').app E)
 
 end MorphismOfTopoi
 

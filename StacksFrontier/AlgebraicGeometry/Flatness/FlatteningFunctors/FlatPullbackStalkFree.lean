@@ -52,18 +52,20 @@ along a faithfully flat extension of a local ring is
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stalk of a module at a point is free of rank `p` over the local ring at that point. -/
-def StalkFreeOfRank {X : Scheme.{u}} (F : X.Modules) (x : X) (p : ℕ) : Prop :=
+def StalkFreeOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) (p : ℕ) : Prop :=
   Nonempty (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F.val.presheaf x
     ≃ₗ[X.presheaf.stalk x] (Fin p →₀ (X.presheaf.stalk x)))
 
@@ -74,9 +76,9 @@ the stalk of the module at the image of `x` is free of rank `p`.
 The stalk of the pullback is `𝒪_{X,x} ⊗_{𝒪_{Y,f(x)}} F_{f(x)}`, the homomorphism of stalks is
 flat and local hence faithfully flat, and `F_{f(x)}` is a finite module because `F` is of finite
 type. -/
-theorem StalkFreeOfRank.of_modulePullback {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+theorem StalkFreeOfRank.of_modulePullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
     (F : Y.Modules) [F.IsFiniteType] (x : X) (p : ℕ)
-    (h : StalkFreeOfRank ((Scheme.Modules.pullback f).obj F) x p) :
+    (h : StalkFreeOfRank ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) x p) :
     StalkFreeOfRank F (f.base x) p := by
   let : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
@@ -102,16 +104,17 @@ The stalk of the restriction to a neighbourhood is free of rank `p` because the 
 finite locally free of that rank, and the inclusion of an open is flat, so
 `AlgebraicGeometry.StalkFreeOfRank.of_modulePullback` carries that back to the ambient
 scheme. -/
-theorem StalkFreeOfRank.of_isFiniteLocallyFreeOfRank_restrict {X : Scheme.{u}} (F : X.Modules)
+theorem StalkFreeOfRank.of_isFiniteLocallyFreeOfRank_restrict {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFiniteType] {U : X.Opens} {x : X} (hx : x ∈ U) (p : ℕ)
     (hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) p) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) p) :
     StalkFreeOfRank F x p := by
-  have hst : StalkFreeOfRank ((Scheme.Modules.pullback U.ι).obj F) ⟨x, hx⟩ p :=
+  have hst : StalkFreeOfRank ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) ⟨x, hx⟩ p :=
     Stacks.SheafOfModules.TopWedge.nonempty_stalkLinearEquiv_finsupp
-      (F := (Scheme.Modules.pullback U.ι).obj F) (r := p) (hF := hrank) (x := ⟨x, hx⟩)
+      (F := (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) (r := p) (hF := hrank) (x := ⟨x, hx⟩)
   exact StalkFreeOfRank.of_modulePullback U.ι F ⟨x, hx⟩ p hst
 
 end AlgebraicGeometry
 
 end
+end Stacks

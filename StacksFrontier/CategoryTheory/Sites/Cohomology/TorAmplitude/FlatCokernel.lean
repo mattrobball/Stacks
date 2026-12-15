@@ -71,14 +71,14 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 -- sheaf-condition composition that `AlgebraicGeometry.SheafOfModules.IsFlat` is stated through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+variable [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) (ComplexShape.up ℤ)]
 
@@ -87,24 +87,24 @@ variable [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
 `Tot(K ⊗_O F[0])`, because `K` is K-flat, and that total complex is the termwise complex
 `p ↦ K^p ⊗_O F`. -/
 theorem exactAt_rowComplex_of_hasTorAmplitude (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (a b i : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (a b i : ℤ)
     (hKflat : IsKFlat X.O K)
     (hamp : HasTorAmplitude T (DerivedCategory.Q.obj K) a b)
-    (F : RingedSite.Modules.{u, v, w} X) (hi : i < a) :
+    (F : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) (hi : i < a) :
     (CochainComplex.KFlatBifunctor.rowComplex
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) K F).ExactAt i := by
-  let F₀ := (HomologicalComplex.single (RingedSite.Modules.{u, v, w} X)
+  let F₀ := (HomologicalComplex.single (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (ComplexShape.up ℤ) 0).obj F
   let L := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K).obj F₀
   have hExact : L.ExactAt i := by
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     have e : L.homology i ≅
-        (DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).obj
+        (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).obj
           ((T.tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj F₀)) :=
       ((DerivedCategory.homologyFunctorFactors
-          (RingedSite.Modules.{u, v, w} X) i).app L).symm ≪≫
+          (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).app L).symm ≪≫
         (DerivedCategory.homologyFunctor
-            (RingedSite.Modules.{u, v, w} X) i).mapIso
+            (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).mapIso
           (T.comparisonLeft K F₀ hKflat).symm
     exact (hamp F i fun h => not_le.2 hi h.1).of_iso e
   exact hExact.of_iso
@@ -121,7 +121,7 @@ complex `K^{a-2} ⊗ F ⟶ K^{a-1} ⊗ F ⟶ K^a ⊗ F` exact for every `O`-modu
 D(O); the tag is \
 Stacks.SheafOfModules.DerivedTensorProduct.isFlat_cokernel_of_hasTorAmplitude_canonical"]
 theorem isFlat_cokernel_of_hasTorAmplitude (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (a b : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (a b : ℤ)
     (hbound : ∃ n : ℤ, K.IsStrictlyLE n)
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K.X i))
@@ -138,7 +138,7 @@ theorem isFlat_cokernel_of_hasTorAmplitude (T : DerivedTensorProduct.{u, v, w, d
     (Stacks.SheafOfModules.exact_sheafTensorObj_of_isFlat X.O (hflat (a - 1))).1
   have _ : PreservesFiniteLimits (T'.obj S.X₃) :=
     (Stacks.SheafOfModules.exact_sheafTensorObj_of_isFlat X.O (hflat a)).1
-  have hS (M : RingedSite.Modules.{u, v, w} X) : (S.map (T'.flip.obj M)).Exact :=
+  have hS (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) : (S.map (T'.flip.obj M)).Exact :=
     (HomologicalComplex.exactAt_iff' _ (a - 2) (a - 1) a
       ((ComplexShape.up ℤ).prev_eq' (show a - 2 + 1 = a - 1 by omega))
       ((ComplexShape.up ℤ).next_eq' (show a - 1 + 1 = a by omega))).1
@@ -147,12 +147,12 @@ theorem isFlat_cokernel_of_hasTorAmplitude (T : DerivedTensorProduct.{u, v, w, d
         (by omega))
   have _ := Stacks.Cohomology.TorAmplitude.FlatCokernel.preservesMonomorphisms_tensor_cokernel
     T' S hS
-  have _ : ∀ {M N : RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
+  have _ : ∀ {M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
       PreservesColimit (parallelPair f 0) (T'.obj (cokernel S.g)) := fun _ =>
     ((Stacks.SheafOfModules.preservesFiniteColimits_sheafTensorObj X.O
       (cokernel S.g)).preservesFiniteColimits WalkingParallelPair).preservesColimit
   have _ := Functor.preservesHomology_of_preservesMonos_and_cokernels (T'.obj (cokernel S.g))
-  have _ : ∀ {M N : RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
+  have _ : ∀ {M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
       PreservesLimit (parallelPair f 0) (T'.obj (cokernel S.g)) :=
     fun f => Functor.PreservesHomology.preservesKernel _ f
   have h : exactFunctor _ _ (T'.obj (cokernel S.g)) := by

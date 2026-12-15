@@ -169,9 +169,9 @@ theorem properChowPushforward_prodHom_id {X Y : Scheme.{u}} (sX : X ⟶ (fieldCh
 
 /-- `(iA × iB)_* x ⊗ x' = ((iA × 1) × (iB × 1))_*(x ⊗ x')`, for the canonical diagonal classes. -/
 theorem tensorInt_properChowPushforward_prodHom_left {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hP' : RelativeDimension sP' d')
-    (hB : RelativeDimension sB e) (hQ' : RelativeDimension sQ' e')
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hP' : AlgebraicGeometry.RelativeDimension sP' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hQ' : AlgebraicGeometry.RelativeDimension sQ' e')
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (r r' : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (x' : chowGroup (fieldChowSituation k) (prodBase sP' sQ') ((e' : ℤ) - r')) :
     tensorInt k sP sP' sQ sQ' (canonicalDiagonalClassFamily k) hP hP' hQ hQ' r r'
@@ -191,9 +191,9 @@ theorem tensorInt_properChowPushforward_prodHom_left {d d' e e' : ℕ}
 
 /-- `x ⊗ (iA × iB)_* x' = ((1 × iA) × (1 × iB))_*(x ⊗ x')`, for the canonical diagonal classes. -/
 theorem tensorInt_properChowPushforward_prodHom_right {d d' e e' : ℕ}
-    (hP' : RelativeDimension sP' d') (hA : RelativeDimension sA d)
-    (hQ' : RelativeDimension sQ' e') (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP d) (hQ : RelativeDimension sQ e) (r r' : ℤ)
+    (hP' : AlgebraicGeometry.RelativeDimension sP' d') (hA : AlgebraicGeometry.RelativeDimension sA d)
+    (hQ' : AlgebraicGeometry.RelativeDimension sQ' e') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP d) (hQ : AlgebraicGeometry.RelativeDimension sQ e) (r r' : ℤ)
     (x' : chowGroup (fieldChowSituation k) (prodBase sP' sQ') ((e' : ℤ) - r'))
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r)) :
     tensorInt k sP' sP sQ' sQ (canonicalDiagonalClassFamily k) hP' hP hQ' hQ r' r x'

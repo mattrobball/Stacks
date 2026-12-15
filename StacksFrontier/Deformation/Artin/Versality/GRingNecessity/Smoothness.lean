@@ -45,11 +45,12 @@ the required `A → B'`.
 * [Stacks Project, Tag 02HT](https://stacks.math.columbia.edu/tag/02HT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -139,7 +140,7 @@ end TestRingsExtension
 
 /-- An Artinian local `Λ`-algebra whose residue field is a quotient of `Λ` has its spectrum in
 every big fppf site containing `Spec Λ`. -/
-theorem contains_spec_of_artinian {Λ : Type u} [CommRing Λ] (B : BigFppfSite.{u})
+theorem contains_spec_of_artinian {Λ : Type u} [CommRing Λ] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hS : B.Contains (Spec (.of Λ))) (T : Type u) [CommRing T] [IsLocalRing T]
     [IsArtinianRing T] [Algebra Λ T]
     (hs : ∀ t : T, ∃ l : Λ, t - algebraMap Λ T l ∈ maximalIdeal T) :
@@ -149,7 +150,7 @@ theorem contains_spec_of_artinian {Λ : Type u} [CommRing Λ] (B : BigFppfSite.{
     obtain ⟨l, hl⟩ := hs t
     refine ⟨l, ?_⟩
     rwa [RingHom.comp_apply, eq_comm, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff])
-  exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ T hS
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ T hS
 
 /-! ### Artinian test algebras over the local ring of `S` at the image of `u₀` -/
 
@@ -297,7 +298,7 @@ end TestObjects
 section TestSchemes
 
 variable {Λ : Type u} [CommRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal] (C : Type u) [CommRing C]
-  [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : BigFppfSite.{u})
+  [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of Λ))) (U : Over (Spec (.of Λ))) (u₀ : U.left)
   (hkerU : RingHom.ker (residueAlgebraMap U.hom u₀) = 𝔪)
   {T : Type u} [CommRing T] [IsLocalRing T] [Algebra Λ T]
@@ -305,7 +306,7 @@ variable {Λ : Type u} [CommRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal] (C : Typ
 
 /-- The spectrum of a test algebra as an object of the big fppf site of `S`, with its structure
 morphism through the local ring of `S` at the image of `u₀`. -/
-def testSiteObj : BigFppfOver B (Spec (.of Λ)) hS :=
+def testSiteObj : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS :=
   letI := testAlgebra 𝔪 U u₀ hkerU hT
   Over.mk (ObjectProperty.homMk (X := B.obj hc) (Y := B.obj hS)
     (Spec.map (CommRingCat.ofHom (algebraMap ((Spec (.of Λ)).presheaf.stalk (basePoint U u₀)) T)) ≫
@@ -339,14 +340,14 @@ end TestSchemes
 section Smooth
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
-  (C : Type u) [CommRing C] [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : BigFppfSite.{u})
+  (C : Type u) [CommRing C] [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of Λ)))
 
 /-- A morphism in schemes between the underlying schemes of two objects of the big fppf site of
 `S`, compatible with the structure morphisms, is a morphism of the site. -/
-def siteHomOfScheme {T T' : BigFppfOver B (Spec (.of Λ)) hS}
-    (m : (BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶
-      (BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T')
+def siteHomOfScheme {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS}
+    (m : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T ⟶
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T')
     (hm : m ≫ structureHom B hS T' = structureHom B hS T) : T ⟶ T' :=
   Over.homMk (ObjectProperty.homMk m) (ObjectProperty.hom_ext _ hm)
 
@@ -523,3 +524,4 @@ end Smooth
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

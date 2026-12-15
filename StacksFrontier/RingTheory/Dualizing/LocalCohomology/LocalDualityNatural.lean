@@ -11,7 +11,8 @@ Draft.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -123,3 +124,4 @@ theorem bijective_homology_map_localCohomology_map (A : Type u) [CommRing A] (I 
     (h₃.comp (h₂.comp h₁))
 
 end Dualizing
+end Stacks

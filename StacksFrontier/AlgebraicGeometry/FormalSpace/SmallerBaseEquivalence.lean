@@ -44,15 +44,17 @@ sheaf because the big fppf topology is subcanonical.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- Presheaves with values in `Type (u + 1)` on the big fppf site of `V` are the same thing as
@@ -65,7 +67,7 @@ noncomputable def smallerBasePresheafEquivalenceULift :
     ((BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)) ≌
       Over ((uliftYoneda.{u + 1}).obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
   ((Over.iteratedSliceEquiv (Over.mk g)).op.congrLeft (E := Type (u + 1))).symm.trans
-    (OverShriek.presheafEquivalenceULift.{u + 1} (U := Over.mk g))
+    (CategoryTheory.OverShriek.presheafEquivalenceULift.{u + 1} (U := Over.mk g))
 
 /-- The universe-lifted representable presheaf of an object of the big fppf site of `S` is an
 fppf sheaf, the big fppf topology being subcanonical. -/
@@ -78,7 +80,7 @@ theorem isSheaf_uliftYoneda (T : BigFppfOver B S hS) :
 /-- The presheaves on the big fppf site of `S` over the universe-lifted representable presheaf of
 `g : V ⟶ S` whose underlying presheaf is an fppf sheaf. -/
 abbrev SheavesOverSmallerBase : Type (u + 2) :=
-  (OverShriek.IsSheafLeft.{u + 1} (U := Over.mk g) (BigFppfOver.topology B S hS)).FullSubcategory
+  (CategoryTheory.OverShriek.IsSheafLeft.{u + 1} (U := Over.mk g) (BigFppfOver.topology B S hS)).FullSubcategory
 
 /-- **Large-valued sheaves over a smaller base.** Fppf sheaves with values in `Type (u + 1)` on the
 big fppf site of `V` — the ambient category of formal algebraic spaces over `V` — are the same
@@ -89,9 +91,10 @@ noncomputable def smallerBaseSheafEquivalence :
   (Equivalence.sheafCongr ((B.topology.over (B.obj hS)).over (Over.mk g))
       (B.topology.over (Over.mk g).left) (Over.iteratedSliceEquiv (Over.mk g))
       (Type (u + 1))).symm.trans
-    (OverShriek.sheafEquivalenceULift.{u + 1} (BigFppfOver.topology B S hS)
+    (CategoryTheory.OverShriek.sheafEquivalenceULift.{u + 1} (BigFppfOver.topology B S hS)
       (isSheaf_uliftYoneda B S hS (Over.mk g)))
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

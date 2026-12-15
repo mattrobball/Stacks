@@ -70,7 +70,7 @@ comorphisms over an arbitrary open, which is the sections statement above.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

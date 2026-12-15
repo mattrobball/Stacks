@@ -171,7 +171,7 @@ variable {D : Type u₁} [Category.{v₁} D] [Preadditive D]
 a direct sum is a colimit cofan of abelian groups: that is what the bijectivity defining
 compactness says. -/
 private noncomputable def isColimitPreadditiveCoyonedaCofan
-    (K : D) (hK : IsCompactObject.{v₁} K) {α : Type v₁} (E : α → D) [HasCoproduct E] :
+    (K : D) (hK : CategoryTheory.IsCompactObject.{v₁} K) {α : Type v₁} (E : α → D) [HasCoproduct E] :
     IsColimit (Cofan.mk ((preadditiveCoyoneda.obj (op K)).obj (∐ E))
       (fun j => (preadditiveCoyoneda.obj (op K)).map (Sigma.ι E j))) := by
   classical
@@ -207,7 +207,7 @@ private noncomputable def isColimitPreadditiveCoyonedaCofan
 /-- Compactness in the sense of [Stacks, Tag 07LS] is the hypothesis of Brown representability:
 the `AddCommGrpCat`-valued functor `Hom(K, -)` preserves direct sums. -/
 private lemma preservesColimitsOfShape_preadditiveCoyoneda_of_isCompactObject
-    (K : D) (hK : IsCompactObject.{v₁} K) [HasCoproducts.{v₁} D] (α : Type v₁) :
+    (K : D) (hK : CategoryTheory.IsCompactObject.{v₁} K) [HasCoproducts.{v₁} D] (α : Type v₁) :
     PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op K)) := by
   constructor
   intro F
@@ -223,7 +223,7 @@ end CompactBridge
 
 section Core
 
-open Opposite CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
+open Opposite _root_.CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
 
 /-- For an adjunction whose right adjoint is fully faithful, the counit is an isomorphism. -/
 private lemma isIso_counit_of_full_faithful_right {C : Type*} [Category* C] {D : Type*}
@@ -340,7 +340,7 @@ private theorem isRepresentable_of_compactGenerators_adjunction
     have : PreservesLimitsOfShape (Discrete J) Fu.op := preservesLimitsOfShape_op (Discrete J) Fu
     infer_instance
   obtain ⟨L, ⟨e⟩⟩ :=
-    exists_iso_preadditiveYoneda_of_compactlyGenerated E hE (Fu.op ⋙ H)
+    CategoryTheory.Pretriangulated.exists_iso_preadditiveYoneda_of_compactlyGenerated E hE (Fu.op ⋙ H)
   -- Every morphism into `L` from an object killed by `Fu` vanishes, so the unit at `L` is a
   -- split monomorphism.
   obtain ⟨r, hηr⟩ := exists_retraction_unit_of_isZero adj (L := L) fun {N} f hFN => by
@@ -370,7 +370,7 @@ end Core
 
 section Aux
 
-open Opposite CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
+open Opposite _root_.CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
 
 /-- An object of `D(R)` right orthogonal to every shift of the regular module in degree zero
 is zero. -/
@@ -404,7 +404,7 @@ private theorem isRepresentable_of_equivalence_isGrothendieckAbelian
     Stacks.Injectives.hasCoproducts_derivedCategory A
   have : HasCoproducts.{0} (DerivedCategory A) := has_smallest_coproducts_of_hasCoproducts
   have : IsIdempotentComplete (DerivedCategory A) :=
-    (isIdempotentComplete_of_hasCountableProducts_or_coproducts (DerivedCategory A)).2
+    (CategoryTheory.Pretriangulated.isIdempotentComplete_of_hasCountableProducts_or_coproducts (DerivedCategory A)).2
   obtain ⟨G, hG⟩ : ∃ G : B, IsSeparator G := ⟨separator B, isSeparator_separator B⟩
   let hMsmall : HasDerivedCategory.{v₂} (ModuleCat.{v₂} (End G)ᵐᵒᵖ) :=
     Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian _
@@ -429,10 +429,10 @@ private theorem isRepresentable_of_equivalence_isGrothendieckAbelian
   -- the compact generator of the derived category of the module category
   have : HasCoproducts.{v₂} (DerivedCategory (ModuleCat.{v₂} (End G)ᵐᵒᵖ)) :=
     Stacks.Injectives.hasCoproducts_derivedCategory _
-  have hQcpt : IsCompactObject.{v₂}
+  have hQcpt : CategoryTheory.IsCompactObject.{v₂}
       ((DerivedCategory.singleFunctor (ModuleCat.{v₂} (End G)ᵐᵒᵖ) 0).obj
         (ModuleCat.of (End G)ᵐᵒᵖ (End G)ᵐᵒᵖ)) := by
-    have : IsCompactObject.{v₂} (ModuleCat.of (End G)ᵐᵒᵖ (End G)ᵐᵒᵖ) :=
+    have : CategoryTheory.IsCompactObject.{v₂} (ModuleCat.of (End G)ᵐᵒᵖ (End G)ᵐᵒᵖ) :=
       StacksDraft.Perfect.isCompactObject_regularModule
     exact StacksDraft.Perfect.isCompactObject_derived_single _ 0
   exact isRepresentable_of_compactGenerators_adjunction
@@ -450,7 +450,7 @@ end Aux
 
 section Main
 
-open Opposite CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
+open Opposite _root_.CategoryTheory.Pretriangulated CategoryTheory.Pretriangulated.Opposite
 
 universe z w v u u'
 

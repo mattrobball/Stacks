@@ -42,11 +42,13 @@ direction, from an equivalence to gluing, is
 * [Stacks Project, Tag 08LQ](https://stacks.math.columbia.edu/tag/08LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
 section Criterion
 
@@ -79,10 +81,10 @@ variable {p f i b a}
 /-- **The gluing criterion.** If `p` is fibred in groupoids and objects and morphisms glue along
 the square `f ≫ b = i ≫ a`, then the comparison functor `𝒳_{Y'} ⥤ 𝒳_Y ×_{𝒳_X} 𝒳_{X'}` is an
 equivalence. -/
-theorem fiberSquareComparison_isEquivalence_of_glue (hp : p.IsFiberedInGroupoids)
+theorem fiberSquareComparison_isEquivalence_of_glue (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (w : f ≫ b = i ≫ a) (hobj : ObjectsGlue p f i b a) (hmor : MorphismsGlue p f i b a) :
-    (Deformation.Artin.fiberSquareComparison p p.chosenPullbacks f i b a w).IsEquivalence := by
-  let c := p.chosenPullbacks
+    (Deformation.Artin.fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) f i b a w).IsEquivalence := by
+  let c := (CategoryTheory.Functor.chosenPullbacks p)
   let F := Deformation.Artin.fiberSquareComparison p c f i b a w
   -- the structure isomorphism of the comparison at `t`, typed through the chosen pullbacks
   have hι : ∀ t : p.Fiber Y', ∃ ι : (c.obj f (c.obj b t)).val ⟶ (c.obj i (c.obj a t)).val,
@@ -164,14 +166,14 @@ theorem fiberSquareComparison_isEquivalence_of_glue (hp : p.IsFiberedInGroupoids
       (hp.isStronglyCartesian_homLift b γ).isCartesian_of_isStronglyCartesian
     have hcδ : p.IsCartesian a δ :=
       (hp.isStronglyCartesian_homLift a δ).isCartesian_of_isStronglyCartesian
-    let E₁ : c.obj b t ≅ e.fst := fiberIsoOfCartesian b (c.map b t) γ inferInstance hcγ
-    let E₂ : c.obj a t ≅ e.snd := fiberIsoOfCartesian a (c.map a t) δ inferInstance hcδ
+    let E₁ : c.obj b t ≅ e.fst := CategoryTheory.Functor.fiberIsoOfCartesian b (c.map b t) γ inferInstance hcγ
+    let E₂ : c.obj a t ≅ e.snd := CategoryTheory.Functor.fiberIsoOfCartesian a (c.map a t) δ inferInstance hcδ
     obtain ⟨ε₁, hε₁⟩ : ∃ ε₁ : (c.obj b t).val ⟶ e.fst.val, ε₁ = E₁.hom.val := ⟨_, rfl⟩
     obtain ⟨ε₂, hε₂⟩ : ∃ ε₂ : (c.obj a t).val ⟶ e.snd.val, ε₂ = E₂.hom.val := ⟨_, rfl⟩
     have hE₁ : ε₁ ≫ γ = c.map b t := by
-      subst hε₁; exact fiberIsoOfCartesian_hom_fac b (c.map b t) γ inferInstance hcγ
+      subst hε₁; exact CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac b (c.map b t) γ inferInstance hcγ
     have hE₂ : ε₂ ≫ δ = c.map a t := by
-      subst hε₂; exact fiberIsoOfCartesian_hom_fac a (c.map a t) δ inferInstance hcδ
+      subst hε₂; exact CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac a (c.map a t) δ inferInstance hcδ
     obtain ⟨πf, hπf⟩ : ∃ πf : (c.obj f (c.obj b t)).val ⟶ (c.obj f e.fst).val,
         πf = ((c.pullbackFunctor f).map E₁.hom).val := ⟨_, rfl⟩
     obtain ⟨πi, hπi⟩ : ∃ πi : (c.obj i (c.obj a t)).val ⟶ (c.obj i e.snd).val,
@@ -210,3 +212,4 @@ end Criterion
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

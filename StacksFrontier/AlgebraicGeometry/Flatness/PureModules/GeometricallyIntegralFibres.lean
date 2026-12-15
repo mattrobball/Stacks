@@ -44,7 +44,8 @@ functor on opens is final.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
 
@@ -54,7 +55,7 @@ universe u
 point. -/
 private theorem associatedPoint_eq_genericPoint_of_integral {Z : Scheme.{u}} (z : Z)
     (hz : z ∈ Stacks.Divisors.associatedPoints (SheafOfModules.unit Z.ringCatSheaf))
-    [IsIntegral Z] : z = genericPoint Z := by
+    [AlgebraicGeometry.IsIntegral Z] : z = genericPoint Z := by
   have hweak : z ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints Z := by
     simpa [Stacks.Divisors.schemeWeaklyAssociatedPoints] using
       Stacks.Divisors.associatedPoints_subset (SheafOfModules.unit Z.ringCatSheaf) hz
@@ -115,3 +116,4 @@ theorem universallyPure_of_flat_geometricallyIntegral {X S : Scheme.{u}} (f : X 
   exact hmeet
 
 end AlgebraicGeometry
+end Stacks

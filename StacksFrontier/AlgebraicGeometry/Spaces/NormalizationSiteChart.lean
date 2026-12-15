@@ -66,9 +66,10 @@ normalization datum, in particular with the construction at any other presentati
 * [Stacks Project, Tag 0BB4](https://stacks.math.columbia.edu/tag/0BB4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -274,3 +275,4 @@ theorem existsUnique_lift_normalization {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,6 +31,7 @@ small model of the site, or between a category of modules and one over a univers
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 /-- **Stacks 0161 for an equivalence.** If `e : A ≌ B` is an equivalence of abelian categories
@@ -48,3 +49,4 @@ theorem hasFunctorialInjectiveEmbeddings_of_equivalence
     (A := A) (B := B) e.functor e.inverse e.symm.toAdjunction
     (by intro X Y f hf; infer_instance)
     (by intro X hX; exact (Functor.map_isZero e.functor hX).of_iso (e.counitIso.app X).symm) hA
+end Stacks

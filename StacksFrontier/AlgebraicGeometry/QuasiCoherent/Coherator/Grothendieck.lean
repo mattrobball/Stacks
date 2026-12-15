@@ -48,9 +48,10 @@ attribute for it is carried here.
 * [Stacks Project, Tag 077L](https://stacks.math.columbia.edu/tag/077L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.CardinalGeneration
 open Stacks.AlgebraicGeometry.Coherator
 
@@ -142,3 +143,4 @@ instance quasicoherentModules_isGrothendieckAbelian (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

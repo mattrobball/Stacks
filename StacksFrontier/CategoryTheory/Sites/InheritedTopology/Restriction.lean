@@ -21,11 +21,13 @@ morphism coming from the universal property of a strongly cartesian arrow.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒮 : Type u₂} [Category.{v₁} 𝒞] [Category.{v₂} 𝒮]
 
@@ -119,7 +121,7 @@ abbrev IsRestrictionOf (p : 𝒮 ⥤ 𝒞) {W V Ux Uy : 𝒞} (g : W ⟶ V)
 /-- In a category fibred in groupoids, every object over `U` admits a restriction along
 every base morphism `g : W ⟶ U`. -/
 noncomputable def Restriction.ofIsFiberedInGroupoids (p : 𝒮 ⥤ 𝒞)
-    (hp : p.IsFiberedInGroupoids) {W U : 𝒞} (g : W ⟶ U) (x : 𝒮) (hx : p.obj x = U) :
+    (hp : (IsFiberedInGroupoids p)) {W U : 𝒞} (g : W ⟶ U) (x : 𝒮) (hx : p.obj x = U) :
     Restriction p g x hx := by
   have hex := hp.exists_lift (g ≫ eqToHom hx.symm) x rfl
   let y := hex.choose
@@ -147,10 +149,11 @@ noncomputable def Restriction.ofIsFiberedInGroupoids (p : 𝒮 ⥤ 𝒞)
 
 /-- An endomorphism of an object of a category fibred in groupoids lying over an
 identity of the base is an isomorphism. -/
-theorem isIso_of_isHomLift_id (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids)
+theorem isIso_of_isHomLift_id (p : 𝒮 ⥤ 𝒞) (hp : (IsFiberedInGroupoids p))
     {a : 𝒮} (b : a ⟶ a) (hb : p.IsHomLift (𝟙 (p.obj a)) b) : IsIso b := by
   have : p.IsStronglyCartesian (𝟙 (p.obj a)) b :=
     (CategoryTheory.IsHomLift.eq_of_isHomLift p (𝟙 (p.obj a)) b) ▸ hp.isStronglyCartesian b
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p.obj a)) b
 
 end CategoryTheory.Functor
+end Stacks

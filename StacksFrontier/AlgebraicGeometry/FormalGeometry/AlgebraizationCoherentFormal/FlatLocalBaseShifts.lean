@@ -41,7 +41,7 @@ open scoped AlgebraicGeometry
 
 universe u v
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -227,7 +227,7 @@ theorem comp_eq_comp_of_lift {C : Type*} [Category C] {K₀ K₁ K₂ T₁ T₂ 
 theorem shiftSub_comm (l l' : maxGens S F B) (n : ℕ) :
     shiftSub S F B l' n ≫ shiftSub S F B l (n + 1) =
       shiftSub S F B l n ≫ shiftSub S F B l' (n + 1) :=
-  comp_eq_comp_of_lift _ _ _ (cancel_sheafSubmodule_ι (idealPowerSub S F (n + 1 + 1)))
+  comp_eq_comp_of_lift _ _ _ (AlgebraicGeometry.cancel_sheafSubmodule_ι (idealPowerSub S F (n + 1 + 1)))
     (shiftSub_ι S F B l' n) (shiftSub_ι S F B l n) (shiftSub_ι S F B l (n + 1))
     (shiftSub_ι S F B l' (n + 1)) (upMap_comm S F B l l' (n + 1))
 
@@ -344,7 +344,7 @@ theorem exists_sum_shiftSub {A' : Type*} [Ring A'] (G : S.U.toScheme.Modules ⥤
     (F.obj.map (homOfLE (Nat.zero_le (n + 1 + 1))).op)
     (succTrans S F (n + 1)) (F.obj.map (homOfLE (Nat.zero_le (n + 1))).op)
     (succTrans_zero S F n) (idealPowerSub S F n).ι (idealPowerSub S F (n + 1)).ι
-    (cancel_sheafSubmodule_ι (idealPowerSub S F (n + 1))) _ _ (fun l ↦ shiftSub S F B l n)
+    (AlgebraicGeometry.cancel_sheafSubmodule_ι (idealPowerSub S F (n + 1))) _ _ (fun l ↦ shiftSub S F B l n)
     (fun l ↦ upMap S F B l (n + 1)) _ _
     (fun l ↦ sectionSmul (genSection S F B l * scalarMap S (B.φ (a i l)))
       (F.obj.obj (op (n + 1 + 1))))

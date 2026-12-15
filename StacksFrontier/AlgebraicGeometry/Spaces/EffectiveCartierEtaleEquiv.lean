@@ -147,10 +147,11 @@ Stacks 04K0; it is the converse of
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space
 
@@ -260,7 +261,7 @@ theorem hasAffinePrincipalEtaleNeighborhoods_of_hasEffectiveCartierEtaleCover
     rw [hq]
   · change (D.val.preimage g).preimage (yoneda.map k) = _
     rw [hrange]
-    exact (Subfunctor.range_snd_eq_preimage_range_of_isPullback
+    exact (CategoryTheory.Subfunctor.range_snd_eq_preimage_range_of_isPullback
       (yoneda.map_isPullback (IsPullback.of_hasPullback k j).flip)).symm
 
 /-! ### The equivalence of conditions (2), (3) and (4) -/
@@ -455,3 +456,4 @@ theorem isEffectiveCartierDivisor_tfae (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

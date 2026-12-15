@@ -47,6 +47,7 @@ This module isolates the algebra of that step, at one level and with no geometry
 * [Stacks Project, Lemma 60.17.5, Tag 07L2](https://stacks.math.columbia.edu/tag/07L2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -522,3 +523,4 @@ end Quotient
 end Crystalline
 
 end
+end Stacks

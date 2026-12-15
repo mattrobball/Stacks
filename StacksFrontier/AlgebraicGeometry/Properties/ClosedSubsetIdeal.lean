@@ -23,17 +23,19 @@ sides with `U`.
 * [Stacks Project, Tag 07ZP](https://stacks.math.columbia.edu/tag/07ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open of a scheme, a closed subset with retrocompact complement is the
 zero locus of a finitely generated ideal of the ring of sections. -/
 @[stacks 07ZP "finite_ideal_for_closed_subset_on_affine"]
-lemma exists_fg_ideal_zeroLocus_eq_inter (X : Scheme.{u}) (Z : Set X)
-    (hZ : IsClosed Z) (hZc : IsRetrocompact Zᶜ) (U : X.Opens) (hU : IsAffineOpen U) :
+lemma exists_fg_ideal_zeroLocus_eq_inter (X : AlgebraicGeometry.Scheme.{u}) (Z : Set X)
+    (hZ : IsClosed Z) (hZc : IsRetrocompact Zᶜ) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ I : Ideal Γ(X, U), I.FG ∧
       Z ∩ (U : Set X) = X.zeroLocus (U := U) I ∩ (U : Set X) := by
   let f : PrimeSpectrum Γ(X, U) → X := hU.fromSpec.base
@@ -53,3 +55,4 @@ lemma exists_fg_ideal_zeroLocus_eq_inter (X : Scheme.{u}) (Z : Set X)
 end AlgebraicGeometry
 
 end
+end Stacks

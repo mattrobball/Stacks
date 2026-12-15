@@ -29,6 +29,7 @@ compatible with the unit (`Adjunction.CommShift.compatibilityUnit_unique_right`)
 * [Stacks project, Tag 001P](https://stacks.math.columbia.edu/tag/001P) (Yoneda)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- Mathlib produces the commutation of the right adjoint with the shift, its additivity, and
@@ -140,3 +141,4 @@ theorem isEquivalence_of_fullyFaithful_of_adjunction_of_ker_eq_zero
 end
 
 end
+end Stacks

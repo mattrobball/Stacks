@@ -69,9 +69,10 @@ condition below is the Stacks 06LR condition on a morphism of algebraic spaces, 
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -80,6 +81,7 @@ namespace TopologicalSpace
 end TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A value of `WithBot ℕ∞` which is at least zero and at most a natural number `n` is the image
 of a natural number at most `n`. -/
@@ -93,7 +95,7 @@ private theorem exists_nat_le_eq (d : WithBot ℕ∞) (n : ℕ) (h0 : (0 : WithB
 /-- The dimension of the scheme-theoretic fibre of a morphism at a point of the source is at
 most the dimension of the source: the fibre is a preimmersion, hence topologically embedded. No
 hypothesis on the target is needed. -/
-theorem topologicalKrullDimAt_fiber_le {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem topologicalKrullDimAt_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ topologicalKrullDim X :=
   (topologicalKrullDimAt_le_topologicalKrullDim _).trans
     (Topology.IsInducing.topologicalKrullDim_le (f.fiberι (f x)).isEmbedding.isInducing)
@@ -101,14 +103,14 @@ theorem topologicalKrullDimAt_fiber_le {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) 
 /-- The germ of a morphism of schemes whose source has dimension at most `n` has, at the given
 point, fibre dimension some natural number at most `n`. The value is not `-∞` because the point
 itself lies in the fibre, and is at most `n` because the fibre is embedded in the source. -/
-theorem exists_hasFiberDimensionAt_ofSchemeHom {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (n : ℕ)
+theorem exists_hasFiberDimensionAt_ofSchemeHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (n : ℕ)
     (hdim : topologicalKrullDim X ≤ ((n : ℕ∞) : WithBot ℕ∞)) :
     ∃ e : ℕ, e ≤ n ∧ HasFiberDimensionAt (e : ℕ∞) (MorphismOfGerms.ofSchemeHom f x) := by
-  set h : ((⊤ : X.Opens) : Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f
-  set z : ((⊤ : X.Opens) : Scheme.{u}) := ⟨x, by simp⟩
+  set h : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ Y := X.topIso.hom ≫ f
+  set z : ((⊤ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨x, by simp⟩
   have hle : topologicalKrullDimAt (h.fiber (h z)) (h.asFiber z) ≤ topologicalKrullDim X :=
     (topologicalKrullDimAt_fiber_le h z).trans
-      (IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso X.topIso).isHomeomorph).le
+      (IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso X.topIso).isHomeomorph).le
   obtain ⟨e, hen, hee⟩ := exists_nat_le_eq _ n
     (topologicalKrullDimAt_nonneg (h.asFiber z)) (hle.trans hdim)
   exact ⟨e, hen, { source := ⊤
@@ -118,7 +120,7 @@ theorem exists_hasFiberDimensionAt_ofSchemeHom {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The étale chart of a morphism of represented presheaves whose two chart edges are the
 identity, pointed at the canonical field-valued representative above the scheme point. -/
@@ -195,3 +197,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

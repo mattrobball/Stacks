@@ -29,6 +29,7 @@ of `g` is a monic divisor of `xᵐ`, hence equal to `xⁿ`, and every `aᵢ` wit
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -142,3 +143,4 @@ theorem isIntegral_coeff_and_coeff_mem_radical_of_monic_dvd {f g : K[X]} (hf : f
   exact hgf
 
 end Polynomial
+end Stacks

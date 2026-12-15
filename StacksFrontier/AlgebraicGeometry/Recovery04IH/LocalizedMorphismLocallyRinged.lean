@@ -34,9 +34,10 @@ then so is `(f', (f')^#)`.
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -156,25 +157,25 @@ theorem isPullback_localizedUnitsSquare
         (RingedSite.unitsι (toRingedTopos Y)))
       (RingedSite.unitsι (toRingedTopos X)) (fSharpSet f)) :
     IsPullback
-      ((SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
+      ((CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
           (RingedSite.units (toRingedTopos Y)) ≫
         (X.J.overPullback (Type u) (f.u.obj V)).map t)
       (((Over.post (X := V) f.u).sheafPullback (Type u) (Y.J.over V)
           (X.J.over (f.u.obj V))).map
         ((Y.J.overPullback (Type u) V).map (RingedSite.unitsι (toRingedTopos Y))))
       ((X.J.overPullback (Type u) (f.u.obj V)).map (RingedSite.unitsι (toRingedTopos X)))
-      ((SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
+      ((CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
           ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O) ≫
         (X.J.overPullback (Type u) (f.u.obj V)).map (fSharpSet f)) := by
-  have : ∀ F, IsIso ((SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app F) := fun F =>
-    SliceTopos.isIso_localizedInverseImageMate_app Y.J X.J f.u V f.isMorphismOfSites F
-  have hnat := (SliceTopos.localizedInverseImageMate Y.J X.J f.u V).naturality
+  have : ∀ F, IsIso ((CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app F) := fun F =>
+    CategoryTheory.SliceTopos.isIso_localizedInverseImageMate_app Y.J X.J f.u V f.isMorphismOfSites F
+  have hnat := (CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).naturality
     (RingedSite.unitsι (toRingedTopos Y))
   simp only [Functor.comp_map] at hnat
   refine (h.map (X.J.overPullback (Type u) (f.u.obj V))).of_iso
-    (asIso ((SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
+    (asIso ((CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
       (RingedSite.units (toRingedTopos Y)))).symm (Iso.refl _)
-    (asIso ((SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
+    (asIso ((CategoryTheory.SliceTopos.localizedInverseImageMate Y.J X.J f.u V).app
       ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O))).symm (Iso.refl _) ?_ ?_ ?_ ?_
   · simp
   · simp only [Iso.symm_hom, asIso_inv, IsIso.comp_inv_eq, Category.assoc, hnat]
@@ -207,3 +208,4 @@ end RingedSite.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

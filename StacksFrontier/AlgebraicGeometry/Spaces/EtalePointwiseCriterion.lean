@@ -49,17 +49,19 @@ implication it covers; condition (7) of the same tag is
 * [Stacks Project, Tag 06F4](https://stacks.math.columbia.edu/tag/06F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03XT, condition (2) implies condition (1).** A morphism of algebraic spaces over
 `S` which is étale at every point of its source is étale. -/
-theorem isEtale_of_forall_isEtaleAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isEtale_of_forall_isEtaleAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (h : ∀ x : points B S hS X, IsEtaleAt B S hS f x) :
@@ -87,3 +89,4 @@ theorem isEtale_of_forall_isEtaleAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

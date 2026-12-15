@@ -50,9 +50,10 @@ fibred in groupoids over `(Sch/S)_fppf`; they are registered against the tag bel
 * [Stacks Project, Tag 04TI](https://stacks.math.columbia.edu/tag/04TI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
@@ -65,8 +66,9 @@ add_to_stacks 06WV "part (6): for F, G in QCoh(𝒪_𝒳) with F finite locally 
   over (Sch/S)_fppf" AlgebraicGeometry.FibredSite.internalHomSheaf_isQuasicoherent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Every object of `𝒳` is covered by the image of an object of `[U/R]`**, for a presentation
 `[U/R] → 𝒳`: the presenting 1-morphism is essentially surjective, so each object of `𝒳` is
@@ -130,3 +132,4 @@ theorem abelianQuasicoherentModules_toPreadditive (𝒳 : AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

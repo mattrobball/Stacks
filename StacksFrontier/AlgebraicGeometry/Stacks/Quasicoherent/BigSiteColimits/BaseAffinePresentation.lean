@@ -60,15 +60,17 @@ category of sheaves for the topology, so it is a different assertion at each `τ
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine presentation assertion for a ringed site structure on the big fppf category over
 `S`: every quasi-coherent module has a global presentation on the slice at an object with affine
@@ -79,9 +81,9 @@ transported along `CategoryTheory.Functor.inheritedTopology_id`, which is an equ
 topologies and not a definitional one. -/
 public abbrev AffinePresentationProperty
     (J : GrothendieckTopology (BigFppfOver B S hS)) (R : Sheaf J RingCat.{u}) : Prop :=
-  ∀ (M : SheafOfModules.{u} R), M.IsQuasicoherentOnSite →
-    ∀ (T : BigFppfOver B S hS), IsAffine ((toScheme B S hS).obj T) →
-      (M.over T).HasGlobalPresentation
+  ∀ (M : SheafOfModules.{u} R), (SheafOfModules.IsQuasicoherentOnSite M) →
+    ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T) →
+      (SheafOfModules.HasGlobalPresentation (M.over T))
 
 /-- **A quasi-coherent module on the big fppf site of `S` is globally presented at an affine
 object.**  A quasi-coherent `𝒪`-module on `(Sch/S)_fppf` — quasi-coherent in the sense of
@@ -109,17 +111,18 @@ public theorem hasGlobalPresentation_over_of_isQuasicoherentOnSite :
       (_ : BigFppfOver.associatedTopology B S hS (𝟭 (BigFppfOver B S hS)) .fppf = J)
       (R : Sheaf J RingCat.{u}),
       R.obj = (FibredSite.ringStructureSheafCore B S hS (𝟭 (BigFppfOver B S hS))
-        Functor.isFiberedInGroupoids_id .fppf).obj →
+        CategoryTheory.Functor.isFiberedInGroupoids_id .fppf).obj →
       AffinePresentationProperty B S hS J R := by
     rintro J rfl R hR
     obtain rfl : R = FibredSite.ringStructureSheafCore B S hS (𝟭 (BigFppfOver B S hS))
-        Functor.isFiberedInGroupoids_id .fppf :=
+        CategoryTheory.Functor.isFiberedInGroupoids_id .fppf :=
       ObjectProperty.FullSubcategory.ext hR
     intro M hM T hT
     exact FibredSite.hasGlobalPresentation_over_of_isQuasicoherentOnSite B S hS
-      (𝟭 (BigFppfOver B S hS)) Functor.isFiberedInGroupoids_id M hM ⟨T, hT⟩
-  exact key _ (Functor.inheritedTopology_id _) _ rfl
+      (𝟭 (BigFppfOver B S hS)) CategoryTheory.Functor.isFiberedInGroupoids_id M hM ⟨T, hT⟩
+  exact key _ (CategoryTheory.Functor.inheritedTopology_id _) _ rfl
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -87,23 +87,25 @@ open locus (Stacks 0CEY). Neither of those is available here or in Mathlib.
 * [Stacks Project, Tag 06EM](https://stacks.math.columbia.edu/tag/06EM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The identity is étale and smooth -/
 
 /-- A property of scheme morphisms which holds for the étale morphisms holds on every étale
 chart of an identity: in a commuting square of two étale charts of `F` over the identity, the
 morphism of the site factors one chart through the other, hence is étale. -/
-public theorem holdsOnEveryEtaleChart_id_presheaf (P : MorphismProperty Scheme.{u})
-    (hP : (@Etale.{u} : MorphismProperty Scheme.{u}) ≤ P)
+public theorem holdsOnEveryEtaleChart_id_presheaf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ P)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HoldsOnEveryEtaleChart B S hS P (𝟙 F) := by
   intro U V a b h ha hb hsq
@@ -240,3 +242,4 @@ public theorem exists_etale_smooth_neighborhood_of_prop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

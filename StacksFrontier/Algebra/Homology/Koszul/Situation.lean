@@ -42,7 +42,8 @@ opens is the one they use.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.LocalCohomology (associatedAbPresheaf)
 
 universe u
@@ -114,3 +115,4 @@ theorem alternatingCechFunctor_obj (M : ModuleCat.{u} S.A) :
 end CechSituation
 
 end Koszul
+end Stacks

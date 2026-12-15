@@ -32,7 +32,8 @@ All names are in the namespace `AlgebraicGeometry.FinitePresentationAwayPointsSi
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -74,3 +75,4 @@ theorem factorsAsPointBlowups_of_baseChange_iso_unconditional
 end FinitePresentationAwayPointsSituation
 
 end AlgebraicGeometry
+end Stacks

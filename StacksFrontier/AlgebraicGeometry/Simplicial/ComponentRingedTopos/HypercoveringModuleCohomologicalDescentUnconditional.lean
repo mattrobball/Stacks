@@ -74,9 +74,10 @@ object `X`, over the slice site `C/X`, is analogous.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 attribute [local instance] HasDerivedCategory.standard
@@ -133,7 +134,7 @@ def inverseImageRingedAugmentationPullbackToSheafIso :
     ⟨fun {_ _ f g} => ((Augmentation.totalInverseImageAb S D K a).congr_map
       ((SheafOfModules.toSheaf _).map_add (f := f) (g := g))).trans
         ((Augmentation.totalInverseImageAb S D K a).map_add)⟩
-    (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+    (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
       (inverseImageRingedAugmentation S D K a OD).totalRingedHom)
 
 /-- **`a^*` of a K-injective complex of `O_D`-modules computes `Ra_*`, as soon as two abelian
@@ -156,7 +157,7 @@ theorem pullbackComputesDerivedPushforward_of_inverseImageRingedAugmentation
       IsIso ((Augmentation.derivedTotalPushforwardUnit S D K a).app
         (((Augmentation.totalInverseImageAb S D K a).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj M))) :
-    RingedToposHom.PullbackComputesDerivedPushforward.{u}
+    AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward.{u}
       (inverseImageRingedAugmentation S D K a OD).totalRingedHom := by
   intro I hI
   let A := inverseImageRingedAugmentation S D K a OD
@@ -214,7 +215,7 @@ variable {C : Type u} [SmallCategory C] [HasEqualizers C] [HasPullbacks C] (P : 
 of `a^* ⊣ a_*` on sheaves of `O_C`-modules is an isomorphism; this is the quasi-inverse clause of
 Stacks 0D9Z, `a^*` being fully faithful. -/
 theorem isIso_pullbackAdjPushforwardModules_unit_of_hypercoveringOfTerminal :
-    IsIso (RingedToposHom.pullbackAdjPushforwardModules
+    IsIso (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (hypercoveringRingedAugmentation P H OC).totalRingedHom).unit :=
   have := isIso_inverseImageRingedAugmentation_fSharpInverseImage
     (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
@@ -233,7 +234,7 @@ localization functor `j_total`) and
 `isIso_derivedTotalPushforwardUnit_app_inverseImage_of_hypercoveringOfTerminal` (Stacks 0D8G and
 Stacks 0D8E (2)). -/
 theorem pullbackComputesDerivedPushforward_of_hypercoveringOfTerminal :
-    RingedToposHom.PullbackComputesDerivedPushforward.{u}
+    AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward.{u}
       (hypercoveringRingedAugmentation P H OC).totalRingedHom :=
   pullbackComputesDerivedPushforward_of_inverseImageRingedAugmentation
     (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
@@ -249,9 +250,9 @@ naturally in `E` in the unbounded derived category `D(O_C)`. Nothing is assumed 
 hypercovering conditions on `K`. -/
 @[stacks 0DA0]
 theorem isIso_derivedPullbackPushforwardUnit_of_hypercoveringOfTerminal :
-    IsIso (RingedToposHom.derivedPullbackPushforwardUnit
+    IsIso (AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit
       (hypercoveringRingedAugmentation P H OC).totalRingedHom) :=
-  RingedToposHom.isIso_derivedPullbackPushforwardUnit
+  AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackPushforwardUnit
     (hypercoveringRingedAugmentation P H OC).totalRingedHom
     (isIso_pullbackAdjPushforwardModules_unit_of_hypercoveringOfTerminal P H OC)
     (pullbackComputesDerivedPushforward_of_hypercoveringOfTerminal P H OC)
@@ -268,7 +269,7 @@ theorem isIso_derivedPullbackPushforwardUnit_app_of_hypercoveringOfTerminal
     (E : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
       (J := (hypercoveringRingedAugmentation P H OC).augmentationRingedTopos.J))
       (hypercoveringRingedAugmentation P H OC).augmentationRingedTopos.O))) :
-    IsIso ((RingedToposHom.derivedPullbackPushforwardUnit
+    IsIso ((AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit
       (hypercoveringRingedAugmentation P H OC).totalRingedHom).app E) :=
   have := isIso_derivedPullbackPushforwardUnit_of_hypercoveringOfTerminal P H OC
   NatIso.isIso_app_of_isIso _ E
@@ -278,3 +279,4 @@ end Terminal
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -38,9 +38,10 @@ The sums are `finsum`s over `ℤ` with the signs `Int.negOnePow`, the spelling o
 * [Stacks Project, Tag 0BDJ](https://stacks.math.columbia.edu/tag/0BDJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
 
 universe u
 
@@ -143,3 +144,4 @@ theorem isLocallyConstant_finsum_negOnePow_fibreBetti (P : CochainComplex (Modul
 end StacksDraft.Perfect
 
 end
+end Stacks

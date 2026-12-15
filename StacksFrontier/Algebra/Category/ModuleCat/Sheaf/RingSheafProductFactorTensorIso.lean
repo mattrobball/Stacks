@@ -127,7 +127,7 @@ public def sheafTensorIsoRestrictScalars (n : ι)
     ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L) ≅
       (((Tensor.sheafTensor R).obj (factorModule hp n)).obj
         ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L)) :=
-  (_root_.SheafOfModules.counitIso R
+  (counitIso R
       ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L)).symm ≪≫
     ((PresheafOfModules.sheafification (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).mapIso
@@ -142,7 +142,7 @@ This is the form the diagonal terms of the assembly of the implication `(2) ⟹ 
 consume, at `L` the unit module: it says `𝒪_n ⊗_{𝒪_X} 𝒪_n ≅ 𝒪_n`. -/
 public def tensorObjIsoRestrictScalars (n : ι)
     (L : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf (factor n))) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor R
     ((_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L) ≅
       (factorModule hp n ⊗ (_root_.SheafOfModules.restrictScalars (projRing hp n)).obj L) :=
   sheafTensorIsoRestrictScalars hp n L

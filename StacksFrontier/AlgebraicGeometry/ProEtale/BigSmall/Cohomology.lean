@@ -43,18 +43,20 @@ of topoi.
 * [Stacks Project, Tag 0F69](https://stacks.math.columbia.edu/tag/0F69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section AbelianSheafComparison
 
-open CategoryTheory.MonoidalCategory CategoryTheory.Functor
+open CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor
 
 universe u' v' w' u'' v'' w''
 
@@ -358,7 +360,7 @@ public noncomputable def bigSmallCohomologyEquiv
     (DerivedCategory.singleFunctor (BigAb B S) n).mapIso
       ((projectionConstantIso B S).app (AddCommGrpCat.of (ULift ℤ)))
   exact (homAddEquivOfIso e.symm (Iso.refl M)).trans
-    ((Adjunction.mapDerivedCategory (projectionInclusionAdjunction B S)).homAddEquiv _ M)
+    ((CategoryTheory.Adjunction.mapDerivedCategory (projectionInclusionAdjunction B S)).homAddEquiv _ M)
 
 /-- Restricting a big pro-étale complex to `T` factors the big inverse image along `f` through
 the restriction to the small pro-étale site of `T`. -/
@@ -438,3 +440,4 @@ public noncomputable def bigProetaleCohomology_projectionInverseImage_self
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

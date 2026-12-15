@@ -84,7 +84,9 @@ instance at priority 2000, because the imports also carry a global
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry hiding moduleGlobalSections
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding moduleGlobalSections
+open _root_.Stacks.Root.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -143,7 +145,7 @@ theorem isFiniteType_rightDerived_of_isFinitePresentation_case
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (d : ℕ)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj G))
     (hFP : ∀ G : X.Modules, G.IsFinitePresentation →
       (((Scheme.Modules.pushforward f).rightDerived d).obj G).IsFiniteType)
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
@@ -155,16 +157,16 @@ theorem isFiniteType_rightDerived_of_isFinitePresentation_case
   have := hφ
   have : A.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation A
   have hepi := TopDegreeBaseChange.epi_rightDerivedPlus_pushforward_map_of_vanishes f d
-    (ShortComplex.shortExact_mk_kernel_ι φ) inferInstance hvan
+    (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι φ) inferInstance hvan
   have hnat := (Stacks.DerivedIndexing.rightDerivedIso
     (Scheme.Modules.pushforward f) d).hom.naturality φ
   have heq : ((Scheme.Modules.pushforward f).rightDerived d).map φ =
       (Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) d).hom.app A ≫
-        ((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map φ ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map φ ≫
           (Stacks.DerivedIndexing.rightDerivedIso
             (Scheme.Modules.pushforward f) d).inv.app F := by
     rw [← Category.assoc, ← hnat, Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
-  have : Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map φ) := hepi
+  have : Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map φ) := hepi
   have hepi₂ : Epi (((Scheme.Modules.pushforward f).rightDerived d).map φ) := by
     rw [heq]
     exact epi_comp'
@@ -182,11 +184,11 @@ private theorem isZero_rightDerivedPlus_pushforward_of_hvanFamily (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g] [IsAffine Y]
     (hdim : ∀ s : Y, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) :
     ∀ i : ℤ, (d : ℤ) < i → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj G) :=
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj G) :=
   fun i hi G hG =>
     TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_cohomology_vanishing d
       hvanFamily g inferInstance inferInstance hdim i hi G hG
@@ -208,7 +210,7 @@ theorem isFiniteType_rightDerived_of_isAffine_of_noetherianInputs (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     (hFPcase : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -240,7 +242,7 @@ theorem isFiniteType_rightDerived_of_noetherianInputs (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     (hFPcase : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -274,7 +276,7 @@ theorem isQuasicoherent_isFiniteType_rightDerived_of_noetherianInputs (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     (hFPcase : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -307,7 +309,7 @@ theorem isFiniteType_rightDerived_of_model_of_baseChange (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     (hmodelMod : ∀ {X₁ Y₁ : Scheme.{u}} (g : X₁ ⟶ Y₁), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₁ →
       (∀ s : Y₁, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -320,12 +322,12 @@ theorem isFiniteType_rightDerived_of_model_of_baseChange (d : ℕ)
     (hBC : ∀ {X₀ Y₀ X₁ Y₁ : Scheme.{u}} (g₀ : X₀ ⟶ Y₀), IsProper g₀ → IsAffine Y₀ →
       IsLocallyNoetherian Y₀ →
       (∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus i).obj G)) →
-      ∀ G₀ : X₀.Modules, G₀.IsCoherent → IsAffine Y₁ →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) i)).obj G)) →
+      ∀ G₀ : X₀.Modules, (Root.SheafOfModules.IsCoherent G₀) → IsAffine Y₁ →
       ∀ (h : X₁ ⟶ X₀) (g : X₁ ⟶ Y₁) (u : Y₁ ⟶ Y₀), IsPullback h g g₀ u →
       ∀ G : X₁.Modules, (G ≅ (Scheme.Modules.pullback h).obj G₀) →
         Module.Finite Γ(Y₁, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₁).rightDerived d).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₁).rightDerived d).obj G))) :
     ∀ {X₁ Y₁ : Scheme.{u}} (g : X₁ ⟶ Y₁), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₁ →
       (∀ s : Y₁, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →

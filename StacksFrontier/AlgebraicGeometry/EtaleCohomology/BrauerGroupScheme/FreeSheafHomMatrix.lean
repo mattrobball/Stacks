@@ -53,7 +53,7 @@ free sheaves are therefore taken on their `ULift`s, exactly as
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory TopologicalSpace
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -69,7 +69,7 @@ variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C] [Monoidal
 over `End (𝟙_ C)`.** This is `CategoryTheory.Limits.biproduct.matrixEquiv`, read at the type
 `Matrix`; the ascription matters, because instance search keys on `Matrix` and on `End` and
 cannot see either through the bare function type `biproduct.matrixEquiv` is stated at. -/
-def unitHomMatrixEquiv (I K : Type) [Finite I] [Finite K] :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.unitHomMatrixEquiv (I K : Type) [Finite I] [Finite K] :
     ((⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : K => 𝟙_ C) ≃ Matrix I K (End (𝟙_ C)) :=
   biproduct.matrixEquiv.trans
     (Equiv.piCongrRight fun _ => Equiv.piCongrRight fun _ => End.homEquiv.symm)
@@ -77,20 +77,20 @@ def unitHomMatrixEquiv (I K : Type) [Finite I] [Finite K] :
 omit [MonoidalPreadditive C] in
 /-- The `(i, k)` entry of the matrix of `F` is the `(i, k)` component of `F` as a morphism of
 biproducts. -/
-lemma unitHomMatrixEquiv_apply (I K : Type) [Finite I] [Finite K]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.unitHomMatrixEquiv_apply (I K : Type) [Finite I] [Finite K]
     (F : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : K => 𝟙_ C) (i : I) (k : K) :
     unitHomMatrixEquiv I K F i k = End.of (biproduct.components F i k) := rfl
 
 omit [MonoidalPreadditive C] in
 /-- **Composition goes to the matrix product, in the same order.** -/
-theorem unitHomMatrixEquiv_comp (I K L : Type) [Finite I] [Fintype K] [Finite L]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitHomMatrixEquiv_comp (I K L : Type) [Finite I] [Fintype K] [Finite L]
     (F : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : K => 𝟙_ C)
     (G : (⨁ fun _ : K => 𝟙_ C) ⟶ ⨁ fun _ : L => 𝟙_ C) :
     unitHomMatrixEquiv I L (F ≫ G) =
       unitHomMatrixEquiv I K F * unitHomMatrixEquiv K L G := by
   have h : F ≫ G = biproduct.matrix (fun i l =>
       ∑ k, biproduct.components F i k ≫ biproduct.components G k l) := by
-    rw [← CategoryTheory.SimplicialObject.EilenbergMacLane.biproduct_matrix_comp,
+    rw [← Stacks.CategoryTheory.SimplicialObject.EilenbergMacLane.biproduct_matrix_comp,
       biproduct.components_matrix, biproduct.components_matrix]
   funext i l
   ext
@@ -100,7 +100,7 @@ theorem unitHomMatrixEquiv_comp (I K L : Type) [Finite I] [Fintype K] [Finite L]
 
 omit [MonoidalPreadditive C] in
 /-- The dictionary is additive. -/
-theorem unitHomMatrixEquiv_add (I K : Type) [Finite I] [Finite K]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitHomMatrixEquiv_add (I K : Type) [Finite I] [Finite K]
     (F G : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : K => 𝟙_ C) :
     unitHomMatrixEquiv I K (F + G) =
       unitHomMatrixEquiv I K F + unitHomMatrixEquiv I K G := by

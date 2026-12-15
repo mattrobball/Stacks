@@ -98,7 +98,7 @@ variable {A : Type u'} [Category.{v'} A] [HasProducts.{w} A]
 /-- The functor taking an object of `A` to the product of copies of itself indexed by a fixed
 type `I`, that is, `CategoryTheory.Limits.piConst` evaluated at `I`, is the constant diagram on
 the discrete category of `I` followed by the limit functor. -/
-def piFunctorFlipObjIsoConstCompLim (I : Type w) :
+def _root_.Stacks.CategoryTheory.Limits.piFunctorFlipObjIsoConstCompLim (I : Type w) :
     (piConst.{w}.flip.obj (op I) : A ⥤ A) ≅ Functor.const (Discrete I) ⋙ lim := by
   refine NatIso.ofComponents
     (fun M => HasLimit.isoOfNatIso (Discrete.natIso (fun _ => Iso.refl M))) ?_
@@ -111,9 +111,9 @@ def piFunctorFlipObjIsoConstCompLim (I : Type w) :
 /-- The functor taking an object to the product of copies of itself indexed by a fixed type `I`
 is right exact as soon as `I`-indexed products are exact: it is a constant diagram functor, which
 is a left adjoint, followed by the limit functor. -/
-instance preservesFiniteColimits_piFunctor_flip_obj [AB4StarOfSize.{w} A] (I : Type w) :
+instance _root_.Stacks.CategoryTheory.Limits.preservesFiniteColimits_piFunctor_flip_obj [AB4StarOfSize.{w} A] (I : Type w) :
     PreservesFiniteColimits (piConst.{w}.flip.obj (op I) : A ⥤ A) :=
-  preservesFiniteColimits_of_natIso (piFunctorFlipObjIsoConstCompLim I).symm
+  preservesFiniteColimits_of_natIso (Stacks.CategoryTheory.Limits.piFunctorFlipObjIsoConstCompLim I).symm
 
 end Pi
 
@@ -131,18 +131,18 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The skyscraper presheaf functor of a point is right exact as soon as products indexed by the
 fibres of the point are exact: evaluated at an object of the site it is the product functor
 indexed by the fibre there. -/
-instance preservesFiniteColimits_skyscraperPresheafFunctor [AB4StarOfSize.{w} A] :
+instance _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.preservesFiniteColimits_skyscraperPresheafFunctor [AB4StarOfSize.{w} A] :
     PreservesFiniteColimits (Φ.skyscraperPresheafFunctor (A := A)) := by
   refine preservesFiniteColimits_of_evaluation _ fun X => ?_
   rw [skyscraperPresheafFunctor, flip_comp_evaluation]
   exact preservesFiniteColimits_of_natIso
-    (piFunctorFlipObjIsoConstCompLim (A := A) (Φ.fiber.obj X.unop)).symm
+    (Stacks.CategoryTheory.Limits.piFunctorFlipObjIsoConstCompLim (A := A) (Φ.fiber.obj X.unop)).symm
 
 variable [Abelian A] [HasSheafify J A]
 
 /-- The skyscraper sheaf functor of a point is the skyscraper presheaf functor followed by
 sheafification: a skyscraper presheaf is already a sheaf, so sheafifying it changes nothing. -/
-def skyscraperSheafFunctorIso :
+def _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctorIso :
     (Φ.skyscraperSheafFunctor (A := A) ⋙ sheafToPresheaf J A) ⋙ presheafToSheaf J A ≅
       Φ.skyscraperSheafFunctor :=
   Functor.associator _ _ _ ≪≫
@@ -152,14 +152,14 @@ def skyscraperSheafFunctorIso :
 /-- The skyscraper sheaf functor of a point is right exact as soon as products indexed by the
 fibres of the point are exact: it is the skyscraper presheaf functor, which is then right exact,
 followed by sheafification, which is a left adjoint. -/
-instance preservesFiniteColimits_skyscraperSheafFunctor [AB4StarOfSize.{w} A] :
+instance _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.preservesFiniteColimits_skyscraperSheafFunctor [AB4StarOfSize.{w} A] :
     PreservesFiniteColimits (Φ.skyscraperSheafFunctor (A := A)) := by
   have : PreservesFiniteColimits
       ((Φ.skyscraperSheafFunctor (A := A) ⋙ sheafToPresheaf J A) ⋙ presheafToSheaf J A) := by
     have : PreservesFiniteColimits (Φ.skyscraperSheafFunctor (A := A) ⋙ sheafToPresheaf J A) :=
       inferInstanceAs (PreservesFiniteColimits (Φ.skyscraperPresheafFunctor (A := A)))
     infer_instance
-  exact preservesFiniteColimits_of_natIso (skyscraperSheafFunctorIso Φ)
+  exact preservesFiniteColimits_of_natIso (Stacks.CategoryTheory.GrothendieckTopology.Point.skyscraperSheafFunctorIso Φ)
 
 end Skyscraper
 
@@ -201,7 +201,7 @@ unbounded derived categories degreewise and the adjunction between them descends
 localizations. -/
 instance smallEtaleStalkAb_mapDerivedCategory_isLeftAdjoint :
     (smallEtaleStalkAb x).mapDerivedCategory.IsLeftAdjoint :=
-  (Adjunction.mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory
     (Scheme.pointSmallEtale x).skyscraperSheafAdjunction).isLeftAdjoint
 
 end Stalk

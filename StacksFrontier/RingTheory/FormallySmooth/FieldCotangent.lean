@@ -53,7 +53,7 @@ only if `H¹(L_{K/R}) = 0`. -/
 @[stacks 031Z "Stated for a field `K` over an arbitrary commutative base ring `R`; the source's
 base field `k` is the case `R := k`, and no hypothesis on the base is used. `H_1(L_{K/k}) = 0` is
 `Subsingleton (Algebra.H1Cotangent R K)`. See the module docstring."]
-public theorem Algebra.formallySmooth_iff_subsingleton_h1Cotangent
+public theorem _root_.Stacks.Algebra.formallySmooth_iff_subsingleton_h1Cotangent
     (R K : Type*) [CommRing R] [Field K] [Algebra R K] :
     Algebra.FormallySmooth R K ↔ Subsingleton (Algebra.H1Cotangent R K) :=
   Stacks.FormallySmooth.CotangentVanishing.solution R K

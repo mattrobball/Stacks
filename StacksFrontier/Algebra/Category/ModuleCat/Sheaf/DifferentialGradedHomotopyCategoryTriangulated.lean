@@ -86,7 +86,8 @@ is placed here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 universe u v w
@@ -109,7 +110,7 @@ def Functor.FullyFaithful.liftEndofunctor {F : B ⥤ E} (hF : F.FullyFaithful) (
 /-- The lifted endofunctor is intertwined with the original one by the fully faithful functor. -/
 def Functor.FullyFaithful.liftEndofunctorIso {F : B ⥤ E} (hF : F.FullyFaithful) (r : E → B)
     (hr : ∀ Y, F.obj (r Y) = Y) (S : E ⥤ E) :
-    hF.liftEndofunctor r hr S ⋙ F ≅ F ⋙ S :=
+    (liftEndofunctor hF r hr S) ⋙ F ≅ F ⋙ S :=
   NatIso.ofComponents (fun M => eqToIso (hr _)) (by
     intro M N f
     simp [Functor.FullyFaithful.liftEndofunctor])
@@ -118,10 +119,10 @@ def Functor.FullyFaithful.liftEndofunctorIso {F : B ⥤ E} (hF : F.FullyFaithful
 theorem Functor.FullyFaithful.liftEndofunctor_additive [Preadditive B] [Preadditive E]
     {F : B ⥤ E} [F.Additive] (hF : F.FullyFaithful) (r : E → B)
     (hr : ∀ Y, F.obj (r Y) = Y) (S : E ⥤ E) [S.Additive] :
-    (hF.liftEndofunctor r hr S).Additive := by
+    ((liftEndofunctor hF r hr S)).Additive := by
   have : F.Faithful := hF.faithful
-  have : (hF.liftEndofunctor r hr S ⋙ F).Additive :=
-    Functor.additive_of_iso (hF.liftEndofunctorIso r hr S).symm
+  have : ((liftEndofunctor hF r hr S) ⋙ F).Additive :=
+    Functor.additive_of_iso ((liftEndofunctorIso hF r hr S)).symm
   exact Functor.additive_of_comp_faithful _ F
 
 /-- Composing with the inverse of a natural isomorphism and then with the isomorphism itself
@@ -190,6 +191,7 @@ noncomputable def Pretriangulated.ofEquivalence
 end CategoryTheory
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -681,17 +683,17 @@ theorem homotopyCategoryToDG_obj_dgObjPreimage
 modules, lifted from the differential graded shift. -/
 noncomputable def homotopyShiftFunctor (n : ℤ) :
     HomotopyCategory.{u, v, w} A ⥤ HomotopyCategory.{u, v, w} A :=
-  (homotopyCategoryToDGFullyFaithful A).liftEndofunctor (dgObjPreimage A)
+  (CategoryTheory.Functor.FullyFaithful.liftEndofunctor (homotopyCategoryToDGFullyFaithful A) (dgObjPreimage A)
     (homotopyCategoryToDG_obj_dgObjPreimage A)
-    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n)
+    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n))
 
 /-- The lifted translation functor is intertwined with the differential graded shift. -/
 noncomputable def homotopyShiftFunctorIso (n : ℤ) :
     homotopyShiftFunctor A n ⋙ homotopyCategoryToDG A ≅
       homotopyCategoryToDG A ⋙ shiftFunctor (dgCategoryData.{u, v, w} A).category.K n :=
-  (homotopyCategoryToDGFullyFaithful A).liftEndofunctorIso (dgObjPreimage A)
+  (CategoryTheory.Functor.FullyFaithful.liftEndofunctorIso (homotopyCategoryToDGFullyFaithful A) (dgObjPreimage A)
     (homotopyCategoryToDG_obj_dgObjPreimage A)
-    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n)
+    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n))
 
 namespace HomotopyCategory
 
@@ -718,15 +720,15 @@ namespace HomotopyCategory
 additive. -/
 instance shiftFunctor_additive (n : ℤ) :
     (shiftFunctor (HomotopyCategory.{u, v, w} A) n).Additive :=
-  (homotopyCategoryToDGFullyFaithful A).liftEndofunctor_additive (dgObjPreimage A)
+  (CategoryTheory.Functor.FullyFaithful.liftEndofunctor_additive (homotopyCategoryToDGFullyFaithful A) (dgObjPreimage A)
     (homotopyCategoryToDG_obj_dgObjPreimage A)
-    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n)
+    (shiftFunctor (dgCategoryData.{u, v, w} A).category.K n))
 
 /-- The homotopy category of right differential graded modules is pretriangulated. -/
 @[instance_reducible, stacks 0FS7 "the pre-triangulated structure"]
 noncomputable instance instPretriangulated :
     Pretriangulated (HomotopyCategory.{u, v, w} A) :=
-  Pretriangulated.ofEquivalence (homotopyCategoryToDG A)
+  CategoryTheory.Pretriangulated.ofEquivalence (homotopyCategoryToDG A)
 
 /-- **Tag 0FS7.** The homotopy category of right differential graded modules over a sheaf of
 differential graded algebras on a ringed site is a triangulated category. -/
@@ -840,3 +842,4 @@ theorem shiftFunctor_obj (M : DifferentialGradedModule.{u, v, w} A) :
 end HomotopyCategory
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

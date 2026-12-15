@@ -566,7 +566,7 @@ end QuotientStep
 
 section IndSmoothFactorization
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- A chain `A → E → L` with `A` of finite presentation over `R` and `E` ind-smooth over `R` has
 a smooth factorization: the map `A → E` already factors through a smooth `R`-algebra. -/
@@ -635,7 +635,7 @@ end IndSmoothFactorization
 
 section FinalTwist
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- **Stacks 07FJ, step 26** (tag 07GA). The factorization required by step (25) exists. Its
 twist is that `B = A[x_i, z_{ij}]/(x_i^{2N} - Σ_j z_{ij}a_j)` must send `x_i` to `π_i t_i`, not

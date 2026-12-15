@@ -51,7 +51,7 @@ The hypothesis `HasUniformConormalBound` fails in general: see
 `Stacks.ConormalApproximation.not_exists_uniform_congruence_bound`. -/
 theorem exists_finiteType_pointed_extension_conormalAlgebra_iso
     {S T Y : Scheme.{u}} (f : T ⟶ S) (p : Y ⟶ T)
-    [IsNoetherian S] [IsNoetherian T] [IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsNoetherian T] [AlgebraicGeometry.IsNoetherian Y]
     [LocallyOfFiniteType f] [QuasiCompact f]
     [LocallyOfFiniteType p] [QuasiCompact p]
     (s : S) (t : T) (ht : f t = s)

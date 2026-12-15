@@ -8,6 +8,7 @@ public import StacksFrontier.Homology.Perfect.LargeUniverse
 public import StacksFrontier.Homology.Perfect.NilpotentLifting
 public import StacksFrontier.Homology.Tor.DerivedChangeOfRingsAdjunction
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -68,7 +69,7 @@ composition.
 
 universe u v
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -133,7 +134,7 @@ private noncomputable def derivedExtensionScalarsCompOfEq (f : R →+* S) (g : S
 flat terms ([stacks 06Y4]). -/
 theorem exists_kFlat_representative (K : DerivedCategory (ModuleCat.{max u v} R)) :
     ∃ P : CochainComplex (ModuleCat.{max u v} R) ℤ,
-      P.KFlat ∧ (∀ i, Module.Flat R (P.X i)) ∧ Nonempty (K ≅ DerivedCategory.Q.obj P) := by
+      (CochainComplex.KFlat P) ∧ (∀ i, Module.Flat R (P.X i)) ∧ Nonempty (K ≅ DerivedCategory.Q.obj P) := by
   obtain ⟨P, p, hP, hflat, hp, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution (DerivedCategory.Q.objPreimage K)
   have : IsIso (DerivedCategory.Q.map p) := by rwa [DerivedCategory.isIso_Q_map_iff_quasiIso]
@@ -212,3 +213,4 @@ theorem isPerfect_derivedReduction_map (I J : Ideal R) (hIJ : I ≤ J)
 end StacksDraft.Perfect
 
 end
+end Stacks

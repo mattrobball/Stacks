@@ -86,13 +86,15 @@ the namespace `Algebra.Presentation`, in the module
 * [Stacks Project, Tag 09CG](https://stacks.math.columbia.edu/tag/09CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open KaehlerDifferential TensorProduct
+open _root_.KaehlerDifferential TensorProduct
 
 universe u₀ v₀ u u' v v' w
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 attribute [local instance] SMulCommClass.of_commMonoid
 
@@ -102,14 +104,14 @@ variable {R : Type u₀} {Sr : Type v₀} {ι τ : Type w} [CommRing R] [CommRin
 
 /-- The map `F → P` sends `p` times the basis vector of an equation to `p` times that
 equation. -/
-lemma relationMap_single (Q : Presentation R Sr ι τ) (t : τ) (p : Q.Ring) :
+lemma relationMap_single (Q : _root_.Algebra.Presentation R Sr ι τ) (t : τ) (p : Q.Ring) :
     relationMap Q (Finsupp.single t p) = p * Q.relation t := by
   rw [relationMap, Finsupp.lsum_single]
   rfl
 
 /-- The map `F → Ω_{P/R}` sends `p` times the basis vector of an equation to `p` times the
 differential of that equation. -/
-lemma relationDifferential_single (Q : Presentation R Sr ι τ) (t : τ) (p : Q.Ring) :
+lemma relationDifferential_single (Q : _root_.Algebra.Presentation R Sr ι τ) (t : τ) (p : Q.Ring) :
     relationDifferential Q (Finsupp.single t p) = p • D R Q.Ring (Q.relation t) := by
   rw [relationDifferential, Finsupp.lsum_single]
   rfl
@@ -125,16 +127,16 @@ variable {A : Type u} {A' : Type u'} {B : Type v} {B' : Type v'}
 `P → P'` of the polynomial algebras of two presentations lying over a commutative square of ring
 maps, such that the generator of the defining ideal of `P' → B'` indexed by `t ∈ T` is the image
 of the generator indexed by `t`. The remaining generators, indexed by `S`, are unconstrained. -/
-structure LichtenbaumSchlessingerHom (P : Presentation A B X T)
-    (P' : Presentation A' B' X' (T ⊕ S)) where
+structure LichtenbaumSchlessingerHom (P : _root_.Algebra.Presentation A B X T)
+    (P' : _root_.Algebra.Presentation A' B' X' (T ⊕ S)) where
   /-- The map `P → P'` of polynomial algebras over the square. -/
-  toHom : Generators.Hom P.toGenerators P'.toGenerators
+  toHom : _root_.Algebra.Generators.Hom P.toGenerators P'.toGenerators
   /-- The generator `f'_t` of the defining ideal of `P' → B'` is the image of `f_t`. -/
   relation_inl : ∀ t : T, P'.relation (Sum.inl t) = toHom.toAlgHom (P.relation t)
 
 namespace LichtenbaumSchlessingerHom
 
-variable {P : Presentation A B X T} {P' : Presentation A' B' X' (T ⊕ S)}
+variable {P : _root_.Algebra.Presentation A B X T} {P' : _root_.Algebra.Presentation A' B' X' (T ⊕ S)}
   (f : LichtenbaumSchlessingerHom P P')
 
 /-- The map `P → P'` as a ring homomorphism. -/
@@ -345,3 +347,4 @@ end LichtenbaumSchlessingerHom
 end Algebra.Presentation
 
 end
+end Stacks

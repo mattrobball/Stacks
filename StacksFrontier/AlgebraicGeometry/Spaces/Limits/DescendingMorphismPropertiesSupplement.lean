@@ -96,26 +96,28 @@ The declarations below restate, under weaker hypotheses or at more general unive
 of this file whose statements are kept as they are above. Each carries the name of the declaration
 it generalizes with the suffix `_of_chartsBounded` (or `OfChartsBounded` for a definition). -/
 
+namespace Stacks
 universe w v u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- Pullback instances of `FibreDegreeStratification`, which instance search does not find
 under Lean v4.35.0. -/
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_DescendingMorphismPropertiesSupplement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   CategoryTheory.Limits.functorCategoryHasLimitsOfShape
 
 /-- The pullback of two morphisms of presheaves on the big fppf site over `S`. -/
 local instance (priority := high) hasPullback_presheaf_DescendingMorphismPropertiesSupplement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -128,7 +130,7 @@ local instance (priority := high) hasPullback_presheaf_DescendingMorphismPropert
 
 section ChartOverRepresentableBase
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Ti Tj Vs : BigFppfOver B S hS}
 
 /-- **The base change along `h_m` of a chart `a : h_V ⟶ Z` of an algebraic space over the
@@ -137,7 +139,7 @@ representable base `h_{T_i}`**, for a morphism `m : T_j ⟶ T_i` of the site and
 being formed in the site. -/
 noncomputable def baseChangedChart (z : Z ⟶ yoneda.obj Ti) (a : yoneda.obj Vs ⟶ Z)
     (qa : Vs ⟶ Ti) (hqa : yoneda.map qa = a ≫ z) (m : Tj ⟶ Ti) :
-    yoneda.obj (pullback qa m) ⟶ pullback (yoneda.map m) z :=
+    yoneda.obj (Limits.pullback qa m) ⟶ Limits.pullback (yoneda.map m) z :=
   pullback.lift (yoneda.map (pullback.snd qa m)) (yoneda.map (pullback.fst qa m) ≫ a) (by
     rw [Category.assoc, ← hqa, ← yoneda.map_comp, ← yoneda.map_comp, pullback.condition])
 
@@ -171,8 +173,8 @@ attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
 section ChartData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- A square of affine étale charts for a morphism descent system: an affine étale surjective
 chart `V₀ ⟶ Y₀` of the target at the distinguished stage, an affine étale surjective chart
@@ -189,7 +191,7 @@ private structure ChartSquareOfChartsBounded
   targetChart : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj targetObj) ⟶ D.target₀
   /-- The chart `U₀ ⟶ X₀ ×_{Y₀} V₀` of the fibre product. -/
   cover : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj sourceObj) ⟶
-    pullback D.map₀ targetChart
+    Limits.pullback D.map₀ targetChart
   /-- The morphism `U₀ ⟶ V₀` of affine objects of the site. -/
   chartMap : (BigAffineFppf.inclusion B S hS).obj sourceObj ⟶
     (BigAffineFppf.inclusion B S hS).obj targetObj
@@ -214,11 +216,11 @@ private theorem nonempty_chartSquare_of_chartsBounded
   obtain ⟨U, chart, hU, hchartS, hchartE⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS D.target₀
       D.target₀_isAlgebraicSpace).mp D.target₀_quasiCompact
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-  have hfibSpace : IsAlgebraicSpace B S hS (pullback D.map₀ chart) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hfibSpace : IsAlgebraicSpace B S hS (Limits.pullback D.map₀ chart) :=
     isAlgebraicSpace_pullback B S hS D.map₀ chart D.source₀_isAlgebraicSpace
       (isAlgebraicSpace_yoneda B S hS U) D.target₀_isAlgebraicSpace
-  have hfib : IsQuasiCompactSpace B S hS (pullback D.map₀ chart) :=
+  have hfib : IsQuasiCompactSpace B S hS (Limits.pullback D.map₀ chart) :=
     isQuasiCompactSpace_pullback B S hS hZ D.map₀ chart D.source₀_isAlgebraicSpace
       D.target₀_isAlgebraicSpace D.source₀_quasiCompact
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) D.target₀_quasiSeparated
@@ -290,7 +292,7 @@ private noncomputable def bridge {D : MorphismDescentSystemOfChartsBounded B S h
 
 /-- The diagram of affine schemes charting the stages at or beyond the distinguished one. -/
 private noncomputable abbrev diagram {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
-    (C : ChartSquareOfChartsBounded D) : Over (op D.initial) ⥤ Scheme.{u} :=
+    (C : ChartSquareOfChartsBounded D) : Over (op D.initial) ⥤ AlgebraicGeometry.Scheme.{u} :=
   C.system.schemeDiagram
 
 /-- The limit cone of the diagram of affine schemes charting the stages. -/
@@ -305,7 +307,7 @@ private noncomputable def isLimit_cone {D : MorphismDescentSystemOfChartsBounded
 
 private theorem isAffine_diagram_obj {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
     (C : ChartSquareOfChartsBounded D)
-    (j : Over (op D.initial)) : IsAffine (C.diagram.obj j) :=
+    (j : Over (op D.initial)) : AlgebraicGeometry.IsAffine (C.diagram.obj j) :=
   C.system.isAffine_obj j
 
 private theorem isAffineHom_diagram_map {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
@@ -383,7 +385,7 @@ morphism of the descent system is. -/
 private theorem locallyOfFinitePresentation_chartMap
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
     (C : ChartSquareOfChartsBounded D) (fp : IsLocallyOfFinitePresentation B S hS D.map₀) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.chartMap) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.chartMap) :=
   fp _ _ C.sourceChart C.targetChart C.chartMap C.sourceChart_etale C.targetChart_etale C.comm
 
 /-- The pullback of the stage chart `U_j ⟶ V₀` along the chart morphism has an affine projection
@@ -394,24 +396,24 @@ private theorem isAffineHom_pullback_fst_stageChart
     _root_.AlgebraicGeometry.IsAffineHom (pullback.fst
       ((BigFppfOver.toScheme B S hS).map C.chartMap)
       ((BigFppfOver.toScheme B S hS).map (C.stageChart j))) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (C.system.siteDiagram.obj j)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.system.siteDiagram.obj j)) :=
     C.isAffine_diagram_obj j
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj C.targetObj)) := C.targetObj.property
   have : _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B S hS).map (C.stageChart j)) := isAffineHom_of_isAffine _
+      ((BigFppfOver.toScheme B S hS).map (C.stageChart j)) := AlgebraicGeometry.isAffineHom_of_isAffine _
   exact MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _).flip ‹_›
 
 /-- The pullback of the stage chart `U_j ⟶ V₀` along the chart morphism is affine. -/
 private theorem isAffine_pullback_chartMap_stageChart
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
     (C : ChartSquareOfChartsBounded D) (j : Over (op D.initial)) :
-    IsAffine (pullback ((BigFppfOver.toScheme B S hS).map C.chartMap)
+    AlgebraicGeometry.IsAffine (Limits.pullback ((BigFppfOver.toScheme B S hS).map C.chartMap)
       ((BigFppfOver.toScheme B S hS).map (C.stageChart j))) :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj C.sourceObj)) := C.sourceObj.property
   have := C.isAffineHom_pullback_fst_stageChart j
-  isAffine_of_isAffineHom (pullback.fst _ _)
+  AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst _ _)
 
 /-- The projection of the limit cone is compatible with the chart of the limit and the stage
 chart, as morphisms of schemes. -/
@@ -456,18 +458,18 @@ private theorem with_diagram_instances
   have : Nonempty I := ⟨D.initial⟩
   have := C.isAffine_diagram_obj
   k inferInstance (fun g ↦ C.isAffineHom_diagram_map g)
-    (fun _ ↦ Scheme.compactSpace_of_isAffine _) fun _ ↦ inferInstance
+    (fun _ ↦ AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) fun _ ↦ inferInstance
 
 /-- A property read off from the chart morphism, for the base change of a chart square along a
 chart `q`, holds on every étale chart as soon as it holds for the chart morphism. -/
 private theorem chartMap_prop_of_holdsOnEveryEtaleChart
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
-    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty Scheme.{u})
+    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : B' ⟶ D.base.obj (op D.initial))
     {W : BigFppfOver B S hS} (p : yoneda.obj W ⟶ B')
     (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj)
     (hp : IsPullback p (yoneda.map q) t C.baseChart)
-    (f' : pullback t D.sourceToBase ⟶ pullback t D.targetToBase)
+    (f' : Limits.pullback t D.sourceToBase ⟶ Limits.pullback t D.targetToBase)
     (hf₁ : f' ≫ pullback.fst t D.targetToBase = pullback.fst t D.sourceToBase)
     (hf₂ : f' ≫ pullback.snd t D.targetToBase = pullback.snd t D.sourceToBase ≫ D.map₀)
     (h : HoldsOnEveryEtaleChart B S hS P f') :
@@ -480,12 +482,12 @@ private theorem chartMap_prop_of_holdsOnEveryEtaleChart
 the property on a surjective family of étale charts. -/
 private theorem holdsOnSurjectiveEtaleChart_of_chartMap_prop
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
-    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty Scheme.{u})
+    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : B' ⟶ D.base.obj (op D.initial))
     {W : BigFppfOver B S hS} (p : yoneda.obj W ⟶ B')
     (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj)
     (hp : IsPullback p (yoneda.map q) t C.baseChart)
-    (f' : pullback t D.sourceToBase ⟶ pullback t D.targetToBase)
+    (f' : Limits.pullback t D.sourceToBase ⟶ Limits.pullback t D.targetToBase)
     (hf₁ : f' ≫ pullback.fst t D.targetToBase = pullback.fst t D.sourceToBase)
     (hf₂ : f' ≫ pullback.snd t D.targetToBase = pullback.snd t D.sourceToBase ≫ D.map₀)
     (h : P ((BigFppfOver.toScheme B S hS).map (pullback.snd C.chartMap q))) :
@@ -499,17 +501,17 @@ of the chart morphism along `q` is equivalent to `P` holding on every étale cha
 change `f'` of the morphism. -/
 private theorem holdsOnEveryEtaleChart_iff_chartMap_prop
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
-    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty Scheme.{u})
+    (C : ChartSquareOfChartsBounded D) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (t : B' ⟶ D.base.obj (op D.initial))
     (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ B')
     (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj)
     (hp : IsPullback p (yoneda.map q) t C.baseChart)
-    (f' : pullback t D.sourceToBase ⟶ pullback t D.targetToBase)
+    (f' : Limits.pullback t D.sourceToBase ⟶ Limits.pullback t D.targetToBase)
     (hf₁ : f' ≫ pullback.fst t D.targetToBase = pullback.fst t D.sourceToBase)
     (hf₂ : f' ≫ pullback.snd t D.targetToBase = pullback.snd t D.sourceToBase ≫ D.map₀)
-    (hX : IsAlgebraicSpace B S hS (pullback t D.sourceToBase))
-    (hY : IsAlgebraicSpace B S hS (pullback t D.targetToBase)) :
+    (hX : IsAlgebraicSpace B S hS (Limits.pullback t D.sourceToBase))
+    (hY : IsAlgebraicSpace B S hS (Limits.pullback t D.targetToBase)) :
     HoldsOnEveryEtaleChart B S hS P f' ↔
       P ((BigFppfOver.toScheme B S hS).map (pullback.snd C.chartMap q)) :=
   ⟨C.chartMap_prop_of_holdsOnEveryEtaleChart P t p q hp f' hf₁ hf₂, fun h ↦
@@ -531,18 +533,18 @@ private theorem exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
     (C : ChartSquareOfChartsBounded D)
     (Q : ∀ {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, (F ⟶ G) → Prop)
-    (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    (R : MorphismProperty Scheme.{u}) [R.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    (R : MorphismProperty AlgebraicGeometry.Scheme.{u}) [R.IsStableUnderBaseChange]
     (hR : R ((BigFppfOver.toScheme B S hS).map C.chartMap))
     (htransfer : ∀ (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (t : B' ⟶ D.base.obj (op D.initial)) (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ B')
       (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj),
       IsPullback p (yoneda.map q) t C.baseChart →
-      ∀ f' : pullback t D.sourceToBase ⟶ pullback t D.targetToBase,
+      ∀ f' : Limits.pullback t D.sourceToBase ⟶ Limits.pullback t D.targetToBase,
         f' ≫ pullback.fst t D.targetToBase = pullback.fst t D.sourceToBase →
         f' ≫ pullback.snd t D.targetToBase = pullback.snd t D.sourceToBase ≫ D.map₀ →
-        IsAlgebraicSpace B S hS (pullback t D.sourceToBase) →
-        IsAlgebraicSpace B S hS (pullback t D.targetToBase) →
+        IsAlgebraicSpace B S hS (Limits.pullback t D.sourceToBase) →
+        IsAlgebraicSpace B S hS (Limits.pullback t D.targetToBase) →
         (Q f' ↔ P ((BigFppfOver.toScheme B S hS).map (pullback.snd C.chartMap q))))
     (hdescend : ∀ (j₀ : Over (op D.initial)) (X₀ Y₀ : Over (C.diagram.obj j₀)) (f₀ : X₀ ⟶ Y₀),
       CompactSpace X₀.left → QuasiSeparatedSpace X₀.left → CompactSpace Y₀.left →
@@ -557,17 +559,17 @@ private theorem exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded
     ((BigFppfOver.toScheme B S hS).map (C.stageChart j₀))
   let X₀ : Over (C.diagram.obj j₀) := Over.mk fbase
   let Y₀ : Over (C.diagram.obj j₀) := Over.mk (𝟙 (C.diagram.obj j₀))
-  have hX₀aff : IsAffine X₀.left := C.isAffine_pullback_chartMap_stageChart j₀
-  have hY₀aff : IsAffine Y₀.left := C.isAffine_diagram_obj j₀
-  have hX₀c : CompactSpace X₀.left := Scheme.compactSpace_of_isAffine _
-  have hY₀c : CompactSpace Y₀.left := Scheme.compactSpace_of_isAffine _
+  have hX₀aff : AlgebraicGeometry.IsAffine X₀.left := C.isAffine_pullback_chartMap_stageChart j₀
+  have hY₀aff : AlgebraicGeometry.IsAffine Y₀.left := C.isAffine_diagram_obj j₀
+  have hX₀c : CompactSpace X₀.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have hY₀c : CompactSpace Y₀.left := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hf₀R : R (Over.homMk fbase : X₀ ⟶ Y₀).left :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback
       ((BigFppfOver.toScheme B S hS).map C.chartMap)
       ((BigFppfOver.toScheme B S hS).map (C.stageChart j₀))) hR
   have hover : P ((Over.pullback (C.cone.π.app j₀)).map (Over.homMk fbase : X₀ ⟶ Y₀)).left := by
-    refine (prop_overPullback_map_left_iff_pullback_snd P fbase (C.cone.π.app j₀)).mpr ?_
-    refine (prop_iteratedPullback_snd_iff (BigFppfOver.toScheme B S hS) P C.chartMap
+    refine (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd P fbase (C.cone.π.app j₀)).mpr ?_
+    refine (CategoryTheory.prop_iteratedPullback_snd_iff (BigFppfOver.toScheme B S hS) P C.chartMap
       (C.stageChart j₀) C.limitChart (C.cone.π.app j₀) (C.cone_π_comp_map_stageChart j₀)).mpr ?_
     exact (htransfer (limit D.base) (limit.π D.base (op D.initial)) C.bridge.cone.pt
       C.bridge.toLimit C.limitChart C.isPullback_limitChart D.mapLimit D.mapLimit_fst
@@ -579,10 +581,10 @@ private theorem exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded
     (C.isPullback_stageChart_baseAtToInitial j) (D.mapAt _ _) (D.mapAt_fst _ _)
     (D.mapAt_snd _ _) (D.sourceAt_isAlgebraicSpace _ _)
     (D.targetAt_isAlgebraicSpace _ _)).mpr ?_
-  exact (prop_iteratedPullback_snd_iff (BigFppfOver.toScheme B S hS) P C.chartMap
+  exact (CategoryTheory.prop_iteratedPullback_snd_iff (BigFppfOver.toScheme B S hS) P C.chartMap
     (C.stageChart j₀) (C.stageChart j) (C.diagram.map g)
     (C.diagram_map_comp_map_stageChart g)).mp
-    ((prop_overPullback_map_left_iff_pullback_snd P fbase (C.diagram.map g)).mp hstage)
+    ((CategoryTheory.prop_overPullback_map_left_iff_pullback_snd P fbase (C.diagram.map g)).mp hstage)
 
 /-! ### Reading flatness of a pulled back module on the chart square -/
 
@@ -596,45 +598,45 @@ private theorem isFlatOver_modulePullback_baseChange_iff_of_chartsBounded
     {D : MorphismDescentSystemOfChartsBounded B S hS hZ I}
     (C : ChartSquareOfChartsBounded D)
     (F₀ : Modules.{u, u} B S hS D.source₀ D.source₀_isAlgebraicSpace)
-    [F₀.IsQuasicoherentOnSite] (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    [(SheafOfModules.IsQuasicoherentOnSite F₀)] (B' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (t : B' ⟶ D.base.obj (op D.initial)) (W : BigFppfOver B S hS) (p : yoneda.obj W ⟶ B')
     (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj)
     (hp : IsPullback p (yoneda.map q) t C.baseChart)
-    (f' : pullback t D.sourceToBase ⟶ pullback t D.targetToBase)
+    (f' : Limits.pullback t D.sourceToBase ⟶ Limits.pullback t D.targetToBase)
     (hf₁ : f' ≫ pullback.fst t D.targetToBase = pullback.fst t D.sourceToBase)
     (hf₂ : f' ≫ pullback.snd t D.targetToBase = pullback.snd t D.sourceToBase ≫ D.map₀)
-    (hX : IsAlgebraicSpace B S hS (pullback t D.sourceToBase))
-    (hY : IsAlgebraicSpace B S hS (pullback t D.targetToBase)) :
+    (hX : IsAlgebraicSpace B S hS (Limits.pullback t D.sourceToBase))
+    (hY : IsAlgebraicSpace B S hS (Limits.pullback t D.targetToBase)) :
     IsFlatOver B S hS hX f' ((modulePullback B S hS
       (ObjectProperty.homMk (pullback.snd t D.sourceToBase) :
-        (⟨pullback t D.sourceToBase, hX⟩ : AlgebraicSpaces B S hS) ⟶
+        (⟨Limits.pullback t D.sourceToBase, hX⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨D.source₀, D.source₀_isAlgebraicSpace⟩)).obj F₀) ↔
-      _root_.AlgebraicGeometry.IsFlatOver
+      AlgebraicGeometry.IsFlatOver
         ((BigFppfOver.toScheme B S hS).map (pullback.snd C.chartMap q)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           ((BigFppfOver.toScheme B S hS).map (pullback.fst C.chartMap q))).obj
           (restrictToChart B S hS D.source₀_isAlgebraicSpace F₀ C.sourceSmallEtale)) := by
   obtain ⟨a', b', sa, sb, comm⟩ := exists_chart_square_baseChange D.sourceToBase D.targetToBase
     D.map₀ D.map₀_over t C.sourceChart C.targetChart (yoneda.map C.chartMap) C.comm p
     (yoneda.map q) hp ((IsPullback.of_hasPullback C.chartMap q).map yoneda) f' hf₁ hf₂
-  let π : (⟨pullback t D.sourceToBase, hX⟩ : AlgebraicSpaces B S hS) ⟶
+  let π : (⟨Limits.pullback t D.sourceToBase, hX⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨D.source₀, D.source₀_isAlgebraicSpace⟩ :=
     ObjectProperty.homMk (pullback.snd t D.sourceToBase)
-  let U : SmallEtale B S hS (pullback t D.sourceToBase) :=
+  let U : SmallEtale B S hS (Limits.pullback t D.sourceToBase) :=
     ⟨CostructuredArrow.mk a', MorphismProperty.of_isPullback sa C.sourceChart_etale⟩
-  let V : SmallEtale B S hS (pullback t D.targetToBase) :=
+  let V : SmallEtale B S hS (Limits.pullback t D.targetToBase) :=
     ⟨CostructuredArrow.mk b', MorphismProperty.of_isPullback sb C.targetChart_etale⟩
-  let d : ChartDiagram B S hS (pullback t D.sourceToBase) (pullback t D.targetToBase) f' :=
+  let d : ChartDiagram B S hS (Limits.pullback t D.sourceToBase) (Limits.pullback t D.targetToBase) f' :=
     { U := U, V := V, g := pullback.snd C.chartMap q, comm := comm.symm }
-  have qc : ((modulePullback B S hS π).obj F₀).IsQuasicoherentOnSite :=
+  have qc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS π).obj F₀)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS π F₀ inferInstance
   have hd : IsFlatOverOnChartDiagram B S hS hX ((modulePullback B S hS π).obj F₀) d ↔
-      _root_.AlgebraicGeometry.IsFlatOver
+      AlgebraicGeometry.IsFlatOver
         ((BigFppfOver.toScheme B S hS).map (pullback.snd C.chartMap q)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           ((BigFppfOver.toScheme B S hS).map (pullback.fst C.chartMap q))).obj
           (restrictToChart B S hS D.source₀_isAlgebraicSpace F₀ C.sourceSmallEtale)) :=
-    (_root_.AlgebraicGeometry.isFlatOver_iff_of_iso _
+    (AlgebraicGeometry.isFlatOver_iff_of_iso _
       (restrictToChartBaseChangeIso B S hS π F₀ inferInstance C.sourceSmallEtale U
         (pullback.fst C.chartMap q) sa.w)).symm
   refine ⟨fun h ↦ hd.mp (h d), fun h ↦ ?_⟩
@@ -642,10 +644,10 @@ private theorem isFlatOver_modulePullback_baseChange_iff_of_chartsBounded
     (surjective_iff_surjective_pointsMap B S hS _ hX _ a').mp
       (MorphismProperty.of_isPullback sa C.sourceChart_surjective)
   exact (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS
-    (Xs := ⟨pullback t D.sourceToBase, hX⟩) (Ys := ⟨pullback t D.targetToBase, hY⟩)
+    (Xs := ⟨Limits.pullback t D.sourceToBase, hX⟩) (Ys := ⟨Limits.pullback t D.targetToBase, hY⟩)
     (ObjectProperty.homMk f') ((modulePullback B S hS π).obj F₀)).mpr fun xbar ↦
       isFlatOver_of_isFlatOverOnChartDiagram_of_surjective B S hS
-        (Xs := ⟨pullback t D.sourceToBase, hX⟩) (Ys := ⟨pullback t D.targetToBase, hY⟩)
+        (Xs := ⟨Limits.pullback t D.sourceToBase, hX⟩) (Ys := ⟨Limits.pullback t D.targetToBase, hY⟩)
         (ObjectProperty.homMk f') ((modulePullback B S hS π).obj F₀) d hs (hd.mpr h) xbar
 
 namespace MorphismDescentSystemOfChartsBounded
@@ -658,10 +660,10 @@ theorem exists_isEtale_mapAt (D : MorphismDescentSystemOfChartsBounded B S hS hZ
     ∃ (i : I) (le : D.initial ≤ i), IsEtale B S hS (D.mapAt i le) := by
   obtain ⟨C⟩ := nonempty_chartSquare_of_chartsBounded D
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded C (fun {_ _} f ↦ IsEtale B S hS f)
-    (@AlgebraicGeometry.Etale.{u}) (@LocallyOfFinitePresentation)
+    (@AlgebraicGeometry.Etale.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation)
     (C.locallyOfFinitePresentation_chartMap fp) ?_ ?_ etale
   · intro B' t W p q hp f' hf₁ hf₂ hX hY
     refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -686,7 +688,7 @@ theorem exists_isSurjective_mapAt
     (fp : IsLocallyOfFinitePresentation B S hS D.map₀) :
     ∃ (i : I) (le : D.initial ≤ i), IsSurjective B S hS (D.mapAt i le) := by
   obtain ⟨C⟩ := nonempty_chartSquare_of_chartsBounded D
-  have hfibSpace : IsAlgebraicSpace B S hS (pullback D.map₀ C.targetChart) :=
+  have hfibSpace : IsAlgebraicSpace B S hS (Limits.pullback D.map₀ C.targetChart) :=
     isAlgebraicSpace_pullback B S hS D.map₀ C.targetChart D.source₀_isAlgebraicSpace
       (isAlgebraicSpace_yoneda B S hS _) D.target₀_isAlgebraicSpace
   have hcover : IsSurjective B S hS C.cover :=
@@ -696,7 +698,7 @@ theorem exists_isSurjective_mapAt
     (presheafSurjective_iff_isSurjective_yoneda B S hS _ D.target₀_isAlgebraicSpace _
       C.targetChart).mp C.targetChart_surjective
   refine exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded C (fun {_ _} f ↦ IsSurjective B S hS f)
-    (@Surjective.{u}) (@LocallyOfFinitePresentation)
+    (@AlgebraicGeometry.Surjective.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation)
     (C.locallyOfFinitePresentation_chartMap fp) ?_ ?_ surjective
   · intro B' t W p q hp f' hf₁ hf₂ hX hY
     rw [surjective_map_pullback_snd_iff, C.yoneda_map_chartMap]
@@ -718,12 +720,12 @@ theorem exists_isSmooth_mapAt (D : MorphismDescentSystemOfChartsBounded B S hS h
     (smooth : IsSmooth B S hS D.mapLimit) (fp : IsLocallyOfFinitePresentation B S hS D.map₀) :
     ∃ (i : I) (le : D.initial ≤ i), IsSmooth B S hS (D.mapAt i le) := by
   obtain ⟨C⟩ := nonempty_chartSquare_of_chartsBounded D
-  have : MorphismProperty.RespectsIso (@Smooth.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded C (fun {_ _} f ↦ IsSmooth B S hS f)
-    (@Smooth.{u}) (@LocallyOfFinitePresentation)
+    (@AlgebraicGeometry.Smooth.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation)
     (C.locallyOfFinitePresentation_chartMap fp) ?_ ?_ smooth
-  · exact C.holdsOnEveryEtaleChart_iff_chartMap_prop (@Smooth.{u})
+  · exact C.holdsOnEveryEtaleChart_iff_chartMap_prop (@AlgebraicGeometry.Smooth.{u})
       Smooth.isEtaleLocalOnSourceAndTarget
   · intro j₀ X₀ Y₀ f₀ h₁ h₂ h₃ h₄ h₅ h₆
     refine C.with_diagram_instances fun _ _ _ _ ↦ ?_
@@ -739,13 +741,13 @@ theorem exists_isFlat_mapAt
     ∃ (i : I) (le : D.initial ≤ i), IsFlat B S hS (D.mapAt i le) := by
   obtain ⟨C⟩ := nonempty_chartSquare_of_chartsBounded D
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded C (fun {_ _} f ↦ IsFlat B S hS f)
-    (@_root_.AlgebraicGeometry.Flat.{u}) (@LocallyOfFinitePresentation)
+    (@_root_.AlgebraicGeometry.Flat.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation)
     (C.locallyOfFinitePresentation_chartMap fp) ?_ ?_ flat
   · exact C.holdsOnEveryEtaleChart_iff_chartMap_prop (@_root_.AlgebraicGeometry.Flat.{u})
-      _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget
+      Flat.isEtaleLocalOnSourceAndTarget
   · intro j₀ X₀ Y₀ f₀ h₁ h₂ h₃ h₄ h₅ h₆
     refine C.with_diagram_instances fun _ _ _ _ ↦ ?_
     exact exists_flat_baseChange_of_limitBaseChange C.diagram C.cone j₀ X₀ Y₀ f₀ C.isLimit_cone
@@ -756,7 +758,7 @@ quasi-coherent `𝒪_{X₀}`-module, with pullbacks `F_i` to `X_i` and `F` to `X
 over `Y_i` for some stage `i ≥ 0`. -/
 theorem exists_isFlatOver_mapAt (D : MorphismDescentSystemOfChartsBounded B S hS hZ I)
     (F₀ : Modules.{u, u} B S hS D.source₀ D.source₀_isAlgebraicSpace)
-    [F₀.IsQuasicoherentOnSite] [F₀.IsFinitePresentationOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F₀)] [(SheafOfModules.IsFinitePresentationOnSite F₀)]
     (flat : IsFlatOver B S hS D.sourceLimit_isAlgebraicSpace D.mapLimit
       ((modulePullback B S hS (ObjectProperty.homMk
         (pullback.snd (limit.π D.base (op D.initial)) D.sourceToBase) :
@@ -781,18 +783,18 @@ theorem exists_isFlatOver_mapAt (D : MorphismDescentSystemOfChartsBounded B S hS
   let j₀ : Over (op D.initial) := Over.mk (𝟙 (op D.initial))
   let st₀ := H.map (C.stageChart j₀)
   let g := pullback.snd (H.map C.chartMap) st₀
-  let N := (Scheme.Modules.pullback (pullback.fst (H.map C.chartMap) st₀)).obj M
+  let N := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (H.map C.chartMap) st₀)).obj M
   have key : ∀ {W : BigFppfOver B S hS} (s : H.obj W ⟶ C.diagram.obj j₀)
       (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj), s ≫ st₀ = H.map q →
-      (_root_.AlgebraicGeometry.IsFlatOver (pullback.snd g s).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst g s)).obj N) ↔
-        _root_.AlgebraicGeometry.IsFlatOver (H.map (pullback.snd C.chartMap q)).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (H.map (pullback.fst C.chartMap q))).obj M)) := by
+      (AlgebraicGeometry.IsFlatOver (pullback.snd g s).toLRSHom.toShHom
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g s)).obj N) ↔
+        AlgebraicGeometry.IsFlatOver (H.map (pullback.snd C.chartMap q)).toLRSHom.toShHom
+          ((AlgebraicGeometry.Scheme.Modules.pullback (H.map (pullback.fst C.chartMap q))).obj M)) := by
     intro W s q hs
     have h₁ := (IsPullback.of_hasPullback g s).paste_horiz
       (IsPullback.of_hasPullback (H.map C.chartMap) st₀)
     rw [hs] at h₁
-    exact (_root_.AlgebraicGeometry.isFlatOver_iff_of_iso _
+    exact (AlgebraicGeometry.isFlatOver_iff_of_iso _
       ((schemeModulePullbackCompIso (pullback.fst g s) (pullback.fst (H.map C.chartMap) st₀)).app
         M)).trans (isFlatOver_modulePullback_iff_of_isPullback h₁
           ((IsPullback.of_hasPullback C.chartMap q).map H) M)
@@ -804,8 +806,8 @@ theorem exists_isFlatOver_mapAt (D : MorphismDescentSystemOfChartsBounded B S hS
   refine C.with_diagram_instances fun _ _ _ _ ↦ ?_
   have := C.isAffineHom_pullback_fst_stageChart j₀
   have := C.isAffine_pullback_chartMap_stageChart j₀
-  have : CompactSpace ↥(pullback (H.map C.chartMap) st₀) := Scheme.compactSpace_of_isAffine _
-  have : LocallyOfFinitePresentation g :=
+  have : CompactSpace ↥(Limits.pullback (H.map C.chartMap) st₀) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (H.map C.chartMap) st₀)
       (C.locallyOfFinitePresentation_chartMap fp)
   have : N.IsQuasicoherent :=
@@ -834,7 +836,7 @@ theorem exists_universallyInjective_mapAt
     ∃ (i : I) (le : D.initial ≤ i), UniversallyInjective B S hS (D.mapAt i le) := by
   let Δ : MorphismDescentSystemOfChartsBounded B S hS hZ I :=
     { D with
-      target₀ := pullback D.map₀ D.map₀
+      target₀ := Limits.pullback D.map₀ D.map₀
       targetToBase := pullback.fst D.map₀ D.map₀ ≫ D.sourceToBase
       map₀ := pullback.diagonal D.map₀
       map₀_over := by rw [pullback.diagonal_fst_assoc]
@@ -873,10 +875,10 @@ theorem exists_hasRelativeDimensionLE_mapAt (D : MorphismDescentSystemOfChartsBo
     (ft : IsLocallyOfFiniteType B S hS D.map₀) :
     ∃ (i : I) (le : D.initial ≤ i), HasRelativeDimensionLE d B S hS (D.mapAt i le) := by
   obtain ⟨C⟩ := nonempty_chartSquare_of_chartsBounded D
-  have hchartFt : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.chartMap) :=
+  have hchartFt : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map C.chartMap) :=
     ft _ _ C.sourceChart C.targetChart C.chartMap C.sourceChart_etale C.targetChart_etale C.comm
   refine exists_prop_mapAt_of_prop_mapLimit_of_chartsBounded C
-    (fun {_ _} f ↦ HasRelativeDimensionLE d B S hS f) (fiberDimensionLE d) (@LocallyOfFiniteType)
+    (fun {_ _} f ↦ HasRelativeDimensionLE d B S hS f) (fiberDimensionLE d) (@AlgebraicGeometry.LocallyOfFiniteType)
     hchartFt ?_ ?_ dimension
   · intro B' t W p q hp f' hf₁ hf₂ hX hY
     refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -943,3 +945,4 @@ end ChartData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

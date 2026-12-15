@@ -56,13 +56,13 @@ equidimensional scheme `Y` (Lemma 0FE3) is the class of Remark 0FE4.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  StrictlyPerfect
+  _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -113,7 +113,7 @@ theorem toAddMonoid_eq_sum_range {M : ℕ → Type*} [∀ p, AddCommMonoid (M p)
 
 variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y : Scheme.{u}} (sX : X ⟶ C.S)
   [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
-  [LocallyOfFiniteType f] (hf : f ≫ sY = sX) [IsNoetherian Y]
+  [LocallyOfFiniteType f] (hf : f ≫ sY = sX) [AlgebraicGeometry.IsNoetherian Y]
 
 /-- **The cap product `A^*(X ⟶ Y) ⊗ 𝐐 ⟶ CH_*(X) ⊗ 𝐐`, `c ↦ c ∩ [Y]`**, on
 `A^*(X ⟶ Y) ⊗ 𝐐 = ⨁_{p ≥ 0} A^p(X ⟶ Y) ⊗ 𝐐`: the sum of the maps
@@ -143,14 +143,14 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (a : Y ⟶ C.S) [LocallyOfFi
 
 include a in
 /-- A scheme locally of finite type over the base which is quasi-compact is Noetherian. -/
-theorem isNoetherian_of_compactSpace [CompactSpace Y] : IsNoetherian Y :=
+theorem isNoetherian_of_compactSpace [CompactSpace Y] : AlgebraicGeometry.IsNoetherian Y :=
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian a
   ⟨⟩
 
 include a i in
 /-- A closed subscheme of a quasi-compact scheme locally of finite type over the base is
 Noetherian. -/
-theorem isNoetherian_of_isClosedImmersion_of_compactSpace [CompactSpace Y] : IsNoetherian X :=
+theorem isNoetherian_of_isClosedImmersion_of_compactSpace [CompactSpace Y] : AlgebraicGeometry.IsNoetherian X :=
   have : CompactSpace X := (IsClosedImmersion.isClosedEmbedding i).compactSpace
   isNoetherian_of_compactSpace C (i ≫ a)
 
@@ -159,28 +159,28 @@ theorem isCompact_of_mem_irreducibleComponents {α : Type*} [TopologicalSpace α
     ∀ T ∈ irreducibleComponents α, IsCompact T :=
   fun T hT ↦ (isClosed_of_mem_irreducibleComponents T hT).isCompact
 
-variable (hY : IsRegular Y)
+variable (hY : AlgebraicGeometry.IsRegular Y)
 
 /-- The cohomology sheaves of `ℱ[0]`, for a coherent `𝒪_X`-module `ℱ` pushed forward to `Y`, are
 supported on the closed subscheme of `X` carried by the support of `ℱ`. -/
 theorem supp_homology_singlePushforwardSupportedPerfect_subset
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℤ) :
-    haveI : _root_.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
-      CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-    _root_.SheafOfModules.supp
+    haveI : Root.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
+      AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+    SheafOfModules.supp
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y.toRingedSpace) n).obj
-          (singlePushforwardSupportedPerfectGeneral i hY F).obj) ⊆
+          (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).obj) ⊆
       Set.range ((reducedSupport (F.obj : X.Modules)).subschemeι ≫ i).base := by
-  have : _root_.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
-    CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have : Root.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
+    AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   by_cases hn : n = 0
   · subst hn
-    refine (_root_.SheafOfModules.supp_eq_of_iso
+    refine (SheafOfModules.supp_eq_of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso (OXMod.{u, u} Y.toRingedSpace) 0).app
         ((Scheme.Modules.pushforward i).obj F.obj))).subset.trans ?_
     intro y hy
     obtain ⟨x, hx, rfl⟩ := supp_pushforward_subset_image i (F.obj : X.Modules)
-      (_root_.SheafOfModules.isClosed_supp _) hy
+      (SheafOfModules.isClosed_supp _) hy
     have hx' : x ∈ Set.range (reducedSupport (F.obj : X.Modules)).subschemeι.base := by
       rw [Scheme.IdealSheafData.range_subschemeι]
       exact (Set.ext_iff.1 (coe_support_reducedSupport (F.obj : X.Modules)) x).2 hx
@@ -188,17 +188,17 @@ theorem supp_homology_singlePushforwardSupportedPerfect_subset
     exact ⟨z, by rw [Scheme.Hom.comp_apply]⟩
   · have hz := DerivedCategory.isZero_homology_singleFunctor_obj
       (C := OXMod.{u, u} Y.toRingedSpace) ((Scheme.Modules.pushforward i).obj F.obj) hn
-    exact (_root_.SheafOfModules.supp_eq_empty_of_isZero hz).subset.trans (Set.empty_subset _)
+    exact (SheafOfModules.supp_eq_empty_of_isZero hz).subset.trans (Set.empty_subset _)
 
 /-- `ℱ[0]` as a perfect complex supported on the closed subscheme of `X` carried by the support
 of `ℱ`. -/
 def singlePushforwardSupportedPerfectOfSupport
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    haveI : _root_.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
-      CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-    supportedPerfectDerivedCategory ((reducedSupport (F.obj : X.Modules)).subschemeι ≫ i) :=
-  ⟨(singlePushforwardSupportedPerfectGeneral i hY F).obj,
-    (singlePushforwardSupportedPerfectGeneral i hY F).property.1,
+    haveI : Root.SheafOfModules.IsCoherent (F.obj : X.Modules) :=
+      AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+    AlgebraicGeometry.supportedPerfectDerivedCategory ((reducedSupport (F.obj : X.Modules)).subschemeι ≫ i) :=
+  ⟨(AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).obj,
+    (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F).property.1,
     supp_homology_singlePushforwardSupportedPerfect_subset i hY F⟩
 
 variable [CompactSpace Y]
@@ -214,24 +214,24 @@ def coherentChowCharacter :
   haveI := isNoetherian_of_compactSpace C a
   ((rationalCapFundamentalClassSum C (gysinSystemOfInvertible C) (i ≫ a) a i rfl).comp
     (localizedChernCharKMapDirectSum C a isCompact_of_mem_irreducibleComponents)).comp
-      (coherentToSupportedPerfectHomGeneral i hY)
+      (AlgebraicGeometry.coherentToSupportedPerfectHomGeneral i hY)
 
 /-- **The value of the composition of Stacks 0FEW on a coherent module**:
 `[ℱ] ↦ ch(X ⟶ Y, ℱ[0]) ∩ [Y] = ∑_p ch_p(X ⟶ Y, ℱ[0]) ∩ [Y]`, the sum running over any range of
 degrees outside of which `ch_p(X ⟶ Y, ℱ[0])` vanishes. -/
 theorem coherentChowCharacter_mk (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)
     (N : ℕ) (hN : ∀ p ≥ N, supportedLocalizedChernChar C a isCompact_of_mem_irreducibleComponents
-      (singlePushforwardSupportedPerfectGeneral i hY F) p = 0) :
+      (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F) p = 0) :
     haveI := isNoetherian_of_compactSpace C a
     coherentChowCharacter C a i hY (KZero.mk _ F) =
       ∑ p ∈ Finset.range N, rationalCapFundamentalClass C (gysinSystemOfInvertible C) (i ≫ a) a i
         rfl (p : ℤ) (supportedLocalizedChernChar C a isCompact_of_mem_irreducibleComponents
-          (singlePushforwardSupportedPerfectGeneral i hY F) p) := by
+          (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F) p) := by
   have := isNoetherian_of_compactSpace C a
   change rationalCapFundamentalClassSum C (gysinSystemOfInvertible C) (i ≫ a) a i rfl
     (localizedChernCharKMapDirectSum C a isCompact_of_mem_irreducibleComponents
-      (coherentToSupportedPerfectHomGeneral i hY (KZero.mk _ F))) = _
-  simp only [coherentToSupportedPerfectHomGeneral_mk]
+      (AlgebraicGeometry.coherentToSupportedPerfectHomGeneral i hY (KZero.mk _ F))) = _
+  simp only [AlgebraicGeometry.coherentToSupportedPerfectHomGeneral_mk]
   rw [localizedChernCharKMapDirectSum_cls,
     rationalCapFundamentalClassSum_apply _ _ _ _ _ _ _ N (by
       simpa only [coe_supportedLocalizedChernCharDirectSum] using hN)]
@@ -248,21 +248,21 @@ theorem isDimensionTriangular_coherentChowCharacter :
   have := isNoetherian_of_compactSpace C a
   have := isNoetherian_of_isClosedImmersion_of_compactSpace C a i
   intro k k' F hkk'
-  have : _root_.SheafOfModules.IsCoherent (F.obj.obj : X.Modules) :=
-    CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
+  have : Root.SheafOfModules.IsCoherent (F.obj.obj : X.Modules) :=
+    AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
   set ι := (reducedSupport (F.obj.obj : X.Modules)).subschemeι
   have hdim : schemeDeltaDimension C (ι ≫ (i ≫ a)) ≤ (k : EInt) := F.property
   have hZ : ∀ z, relativeDimension C.dimensionFunction ((ι ≫ i) ≫ a) z ≤ k := fun z ↦ by
     rw [Category.assoc, relativeDimension_comp_closedImmersion]
     exact relativeDimension_le_of_schemeDeltaDimension_le C (i ≫ a) ι hdim z
   obtain ⟨N, hN⟩ := exists_supportedLocalizedChernChar_eq_zero C a
-    isCompact_of_mem_irreducibleComponents (singlePushforwardSupportedPerfectGeneral i hY F.obj)
+    isCompact_of_mem_irreducibleComponents (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F.obj)
   rw [coherentChowCharacter_mk C a i hY F.obj N hN, DFinsupp.finsetSum_apply]
   refine Finset.sum_eq_zero fun p _ ↦ ?_
   rw [supportedLocalizedChernChar_apply,
     supportedLocalizedPowerSum_eq_bivariantProperPushforward C a (j := ι) rfl
       isCompact_of_mem_irreducibleComponents (singlePushforwardSupportedPerfectOfSupport i hY F.obj)
-      (singlePushforwardSupportedPerfectGeneral i hY F.obj) rfl p,
+      (AlgebraicGeometry.singlePushforwardSupportedPerfectGeneral i hY F.obj) rfl p,
     rationalCapFundamentalClass_tmul, DFinsupp.finsetSum_apply]
   refine Finset.sum_eq_zero fun n _ ↦ ?_
   by_cases hnk : n - (p : ℤ) = k'

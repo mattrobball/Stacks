@@ -32,7 +32,7 @@ the direct sum `P₁ ⊕ P₃[1]` at `a = 0` and the mapping cone of `φ` at `a 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 

@@ -33,13 +33,15 @@ quasi-isomorphism `π : P ⟶ M` from a K-flat complex of `R`-modules, the map o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -81,7 +83,7 @@ theorem quasiIso_of_bijective_cohomologyComparisonMap (M : CochainComplex (Modul
     (N : CochainComplex (ModuleCat.{u} A') ℤ)
     (ψ₀ : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M ⟶ N)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (π : P ⟶ ((ModuleCat.restrictScalars (algebraMap R A)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M) [QuasiIso π]
     (κ₀ : ((ModuleCat.extendScalars (algebraMap R R')).mapHomologicalComplex
@@ -153,12 +155,12 @@ theorem quasiIso_of_bijective_cohomologyComparisonMap (M : CochainComplex (Modul
   have hα : IsIso (alphaG R R' P) :=
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R R')).comparison_isIso_of_kFlat P hP
   have hc : IsIso (J.map (τ ≫ C.map (alphaH A A' M ≫ DerivedCategory.Q.map ψ₀)) ≫
-      ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')) n)).hom.app
         (DerivedCategory.Q.obj N)) :=
     (ConcreteCategory.isIso_iff_bijective _).2 (h n)
   have hc' : IsIso (J.map (τ ≫ C.map (alphaH A A' M ≫ DerivedCategory.Q.map ψ₀))) :=
     IsIso.of_isIso_comp_right _
-      (((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso n).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A')) n)).hom.app
         (DerivedCategory.Q.obj N))
   have hL : IsIso (J.map (Tg.map (DerivedCategory.Q.map π) ≫ Tg.map fM.inv ≫ τ ≫
       C.map (alphaH A A' M ≫ DerivedCategory.Q.map ψ₀))) := by
@@ -227,7 +229,7 @@ local notation "B₀" => A ⊗[R] R₀
 
 variable {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
   (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-  [Module.Flat R R₀] (hF : F.KFlat) [QuasiIso ε] (n : ℤ)
+  [Module.Flat R R₀] (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε] (n : ℤ)
 
 include hF in
 /-- For a pushout square of rings, the comparison `cohomologyComparisonMap` followed by `α` is
@@ -475,3 +477,4 @@ end Local
 end Global
 
 end RingTheory.TorIndependence
+end Stacks

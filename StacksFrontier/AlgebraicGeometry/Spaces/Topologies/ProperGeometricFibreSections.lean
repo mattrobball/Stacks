@@ -40,15 +40,17 @@ Stacks 0DG0, so the canonical map is bijective. This is Stacks 0DG1.
 * [Stacks Project, Tag 04K3](https://stacks.math.columbia.edu/tag/04K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- A geometric point `x̄ : Spec(k) ⟶ X` of an algebraic space, as a morphism of algebraic spaces
 out of the space represented by its field spectrum. This is the morphism along which Stacks 04K3
@@ -75,7 +77,7 @@ def geometricFibreSectionsMap (f : Y ⟶ X) (x : GeometricPoint B S hS X.obj) :
           stalkSetFunctor x ⟶
       (smallToposMorphism B S hS
           (pullback.fst f (geometricPointMorphism B S hS x))).inverseImage ⋙
-        Sheaf.Γ (SmallEtale.topology B S hS (pullback f (geometricPointMorphism B S hS x)).obj)
+        Sheaf.Γ (SmallEtale.topology B S hS (Limits.pullback f (geometricPointMorphism B S hS x)).obj)
           (Type (u + 1)) :=
   (Functor.isoWhiskerLeft _ (smallEtaleStalkIsoPullbackGlobalSections B S hS x)).hom ≫
     (Functor.associator _ _ _).inv ≫
@@ -127,3 +129,4 @@ theorem bijective_geometricFibreSectionsMap_of_isProper (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

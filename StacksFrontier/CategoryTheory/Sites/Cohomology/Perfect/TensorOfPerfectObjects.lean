@@ -63,12 +63,14 @@ tensor product of Stacks 06YU on a ringed site is constructed there.
 * [Stacks Project, Tag 09J8](https://stacks.math.columbia.edu/tag/09J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u d
 
@@ -190,7 +192,7 @@ private def restrictDerivedIsoOfQuasiIso
   ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       V).mapDerivedCategoryFactors.app M).symm ≪≫
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-      V).mapDerivedCategory.mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso φ hφ) ≪≫
+      V).mapDerivedCategory.mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso φ hφ) ≪≫
     (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       V).mapDerivedCategoryFactors.app N
 
@@ -250,9 +252,9 @@ theorem isPerfect_tensor_of_isPerfect
       (T.tensor.obj K).obj L :=
     (T.comparison A B hA hB).symm ≪≫
       (T.tensor.mapIso
-          (_root_.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eK)).app
+          (Stacks.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eK)).app
         (DerivedCategory.Q.obj B) ≪≫
-      (T.tensor.obj K).mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso q hqq ≪≫ eL)
+      (T.tensor.obj K).mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso q hqq ≪≫ eL)
   refine isPerfect_of_forall_coveringFamily_strictlyPerfect X _ fun U => ?_
   obtain ⟨S₁, hS₁, hd₁⟩ := hE U
   obtain ⟨S₂, hS₂, hd₂⟩ := hF U
@@ -271,10 +273,10 @@ theorem isPerfect_tensor_of_isPerfect
       Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong_general
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) u₂ hP₂
     have e₁ : DerivedCategory.Q.obj Q₁ ≅ DerivedCategory.Q.obj (restrictComplex X A V) :=
-      modelOfArrow X E u₁ P₁ (_root_.CochainComplex.derivedIsoOfQuasiIso α hα) ≪≫
+      modelOfArrow X E u₁ P₁ (Stacks.CochainComplex.derivedIsoOfQuasiIso α hα) ≪≫
         (restrictDerivedIsoOfQuasiIso X p hpq V).symm
     have e₂ : DerivedCategory.Q.obj Q₂ ≅ DerivedCategory.Q.obj (restrictComplex X B V) :=
-      modelOfArrow X F u₂ P₂ (_root_.CochainComplex.derivedIsoOfQuasiIso β hβ) ≪≫
+      modelOfArrow X F u₂ P₂ (Stacks.CochainComplex.derivedIsoOfQuasiIso β hβ) ≪≫
         (restrictDerivedIsoOfQuasiIso X q hqq V).symm
     exact ⟨((tensorComplex (X.O.over V)).obj Q₁).obj Q₂,
       Stacks.SheafOfModules.Tensor.isStrictlyPerfect_tensorComplex (X.O.over V) Q₁ Q₂ hQ₁ hQ₂,
@@ -300,3 +302,4 @@ theorem isPerfect_canonicalDerivedTensorProduct_of_isPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

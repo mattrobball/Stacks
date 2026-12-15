@@ -47,13 +47,15 @@ remaining input of the whole chain; that reduction is in
 * [Stacks Project, Tag 0570](https://stacks.math.columbia.edu/tag/0570)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 057K.** A morphism locally of finite type is, in elementary étale
 neighbourhoods of a point and of its image, finite over a smooth morphism of relative dimension
@@ -61,20 +63,20 @@ the dimension of the fibre at that point, with geometrically integral fibres and
 transcendental residue field extension; and the finite morphism is of finite presentation as
 soon as the original one is. -/
 abbrev Statement057K : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X),
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X),
     ∃ (n : ℕ) (_ : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n)
       (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x))
-      (Y : Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
+      (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ V.scheme) (π : U.scheme ⟶ Y),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = π ≫ h ≫ V.toBase) ∧
-        SmoothOfRelativeDimension n h ∧
-        (∀ s' : V.scheme, GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
-        IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
+        AlgebraicGeometry.SmoothOfRelativeDimension n h ∧
+        (∀ s' : V.scheme, AlgebraicGeometry.GeometricallyIntegral (h.fiberToSpecResidueField s')) ∧
+        AlgebraicGeometry.IsFinite π ∧ (∀ z : U.scheme, π z = π U.point ↔ z = U.point) ∧
         (∃ heq : h (π U.point) = V.point,
           letI : Algebra (V.scheme.residueField V.point) (Y.residueField (π U.point)) :=
             ((V.scheme.residueFieldCongr heq).inv ≫ h.residueFieldMap (π U.point)).hom.toAlgebra
           PurelyTranscendental (V.scheme.residueField V.point)
             (Y.residueField (π U.point))) ∧
-        (LocallyOfFinitePresentation f → FinitePresentation π)
+        (AlgebraicGeometry.LocallyOfFinitePresentation f → FinitePresentation π)
 
 /-- **Stacks Project, Tag 057K** follows from Tag 055W. This is
 `AlgebraicGeometry.exists_finite_over_smooth_geometricallyIntegral_of_statement055W` in the
@@ -99,12 +101,12 @@ geometrically reduced fibres spreads, after an affine elementary étale base cha
 quasi-compact open with geometrically connected fibres. -/
 theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected_of_statement057I
     (h057I : Statement057I.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (T : (f.fiber s).Opens)
-    (hfp : FinitePresentation f) [Flat f] [GeometricallyReduced f]
-    [GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)] :
-    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : IsAffine U.scheme)
-      (V : (pullback f U.toBase).Opens),
-      QuasiCompact V.ι ∧ GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) (T : (f.fiber s).Opens)
+    (hfp : FinitePresentation f) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyReduced f]
+    [AlgebraicGeometry.GeometricallyConnected (T.ι ≫ f.fiberToSpecResidueField s)] :
+    ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary) (_ : AlgebraicGeometry.IsAffine U.scheme)
+      (V : (Limits.pullback f U.toBase).Opens),
+      AlgebraicGeometry.QuasiCompact V.ι ∧ AlgebraicGeometry.GeometricallyConnected (V.ι ≫ pullback.snd f U.toBase) ∧
       ∀ x : (pullback.snd f U.toBase).fiber U.point,
         ((pullback.snd f U.toBase).fiberι U.point x ∈ V) ↔
           pullback.fst f U.toBase ((pullback.snd f U.toBase).fiberι U.point x) ∈
@@ -124,3 +126,4 @@ theorem statement057K_of_statement055P_statement055R
 end AlgebraicGeometry
 
 end
+end Stacks

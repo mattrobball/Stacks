@@ -41,7 +41,7 @@ invertible, the map `N_g = A_d[1/g] → A'` induced by `c` exhibits `A' ⊗_A B`
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct
 
 universe u
@@ -55,18 +55,18 @@ section Congr
 variable {R : Type*} [CommRing R]
 
 /-- The identity map between the algebras of two equal tables, as an algebra isomorphism. -/
-def carrierCongr {m n : FiniteFreeAlgebra R d} (h : m = n) : Carrier m ≃ₐ[R] Carrier n := by
+def carrierCongr {m n : AlgebraicGeometry.FiniteFreeAlgebra R d} (h : m = n) : Carrier m ≃ₐ[R] Carrier n := by
   subst h
   exact AlgEquiv.refl
 
 /-- `Stacks.FormsTrace.carrierCongr` does not change coordinates. -/
-@[simp] theorem carrierCongr_apply {m n : FiniteFreeAlgebra R d} (h : m = n) (x : Carrier m)
+@[simp] theorem carrierCongr_apply {m n : AlgebraicGeometry.FiniteFreeAlgebra R d} (h : m = n) (x : Carrier m)
     (k : Fin d) : carrierCongr h x k = x k := by
   subst h
   rfl
 
 /-- The table of the classifying map of a table is that table. -/
-theorem tableOfHom_classify (m : FiniteFreeAlgebra R d) : tableOfHom m.classify = m :=
+theorem tableOfHom_classify (m : AlgebraicGeometry.FiniteFreeAlgebra R d) : tableOfHom m.classify = m :=
   ext_coeff fun i j k => by rw [tableOfHom_coeff, classify_universalStructureConstant]
 
 end Congr
@@ -92,11 +92,11 @@ theorem span_classify_isSyntomicGood_eq_top (e : Module.Basis (Fin d) A B) (he :
   let x : PrimeSpectrum (ULift.{u} (universalRing d)) :=
     Spec.map (CommRingCat.ofHom (c.comp (ULift.ringEquiv.toRingHom :
       ULift.{u} (universalRing d) →+* universalRing d))) t
-  have hxU : (x : scheme.{u} d) ∈ (universalSyntomicOpen.{u} d : Set (scheme.{u} d)) := hU t
+  have hxU : (x : scheme.{u} d) ∈ (AlgebraicGeometry.universalSyntomicOpen.{u} d : Set (scheme.{u} d)) := hU t
   obtain ⟨_, ⟨f, rfl⟩, hxf, hfU⟩ :=
     (PrimeSpectrum.isTopologicalBasis_basic_opens
       (R := ULift.{u} (universalRing d))).exists_subset_of_mem_open hxU
-      (universalSyntomicOpen.{u} d).isOpen
+      (AlgebraicGeometry.universalSyntomicOpen.{u} d).isOpen
   exact hxf (hle (Ideal.subset_span ⟨f.down, fun y hy => hfU hy, rfl⟩))
 
 variable (A' : Type u) [CommRing A'] [Algebra A A']
@@ -125,9 +125,9 @@ theorem chartBaseLift_comp (e : Module.Basis (Fin d) A B) (he : e 0 = 1) {g : un
 of the table of `e`. -/
 theorem tableOfHom_chartBaseLift (e : Module.Basis (Fin d) A B) (he : e 0 = 1)
     {g : universalRing d} (hu : IsUnit (algebraMap A A' ((ofBasis e he).classify g))) :
-    FiniteFreeAlgebra.map (chartBaseLift A' e he hu) (tableOfHom (universalChartBaseClassify.{u}
+    AlgebraicGeometry.FiniteFreeAlgebra.map (chartBaseLift A' e he hu) (tableOfHom (universalChartBaseClassify.{u}
         g)) =
-      FiniteFreeAlgebra.map (algebraMap A A') (ofBasis e he) := by
+      AlgebraicGeometry.FiniteFreeAlgebra.map (algebraMap A A') (ofBasis e he) := by
   rw [map_tableOfHom, chartBaseLift_comp, ← map_tableOfHom, tableOfHom_classify]
 
 /-- The first vector of the base changed basis `1 ⊗ e` of `A' ⊗_A B` is `1`. -/
@@ -139,7 +139,7 @@ theorem baseChange_basis_zero_eq_one (e : Module.Basis (Fin d) A B) (he : e 0 = 
 /-- The table of `1 ⊗ e` is the base change of the table of `e`. -/
 theorem ofBasis_baseChange_eq_map (e : Module.Basis (Fin d) A B) (he : e 0 = 1) :
     ofBasis (e.baseChange A') (baseChange_basis_zero_eq_one e he) =
-      FiniteFreeAlgebra.map (algebraMap A A') (ofBasis e he) := by
+      AlgebraicGeometry.FiniteFreeAlgebra.map (algebraMap A A') (ofBasis e he) := by
   refine (ofBasis_map (algebraMap A A')
     (Algebra.TensorProduct.includeRight : B →ₐ[A] A' ⊗[A] B).toRingHom (fun r => ?_)
     e he (e.baseChange A') (baseChange_basis_zero_eq_one e he) (fun i => ?_)).symm
@@ -153,7 +153,7 @@ theorem ofBasis_baseChange_eq_map (e : Module.Basis (Fin d) A B) (he : e 0 = 1) 
 `i`-th standard basis vector (`Stacks.FormsTrace.chartBaseChangeAlgEquiv_tmul_basis`). -/
 def chartBaseChangeAlgEquiv (e : Module.Basis (Fin d) A B) (he : e 0 = 1) {g : universalRing d}
     (hu : IsUnit (algebraMap A A' ((ofBasis e he).classify g))) :
-    A' ⊗[A] B ≃ₐ[A'] Carrier (FiniteFreeAlgebra.map (chartBaseLift A' e he hu)
+    A' ⊗[A] B ≃ₐ[A'] Carrier (AlgebraicGeometry.FiniteFreeAlgebra.map (chartBaseLift A' e he hu)
       (tableOfHom (universalChartBaseClassify.{u} g))) :=
   (algEquivCarrierOfBasis (e.baseChange A') (baseChange_basis_zero_eq_one e he)).trans
     (carrierCongr ((ofBasis_baseChange_eq_map e he).trans (tableOfHom_chartBaseLift e he hu).symm))
@@ -174,7 +174,7 @@ theorem chartBaseChangeAlgEquiv_tmul_basis (e : Module.Basis (Fin d) A B) (he : 
 `x = ∑ₖ (chartBaseChangeAlgEquiv x)ₖ · (1 ⊗ e k)`. -/
 theorem chartBaseChangeAlgEquiv_symm_apply (e : Module.Basis (Fin d) A B) (he : e 0 = 1)
     {g : universalRing d} (hu : IsUnit (algebraMap A A' ((ofBasis e he).classify g)))
-    (x : Carrier (FiniteFreeAlgebra.map (chartBaseLift A' e he hu)
+    (x : Carrier (AlgebraicGeometry.FiniteFreeAlgebra.map (chartBaseLift A' e he hu)
       (tableOfHom (universalChartBaseClassify.{u} g)))) :
     (chartBaseChangeAlgEquiv e he hu).symm x = ∑ k, x k • (1 ⊗ₜ[A] e k) := by
   classical

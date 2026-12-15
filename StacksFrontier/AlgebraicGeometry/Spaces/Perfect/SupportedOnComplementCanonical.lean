@@ -28,6 +28,7 @@ is an isomorphism, and for `F` in `D(𝒪_V)` supported on `j^{-1}T` the compari
 * [Stacks Project, Tag 08GG](https://stacks.math.columbia.edu/tag/08GG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -36,15 +37,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -166,7 +168,7 @@ theorem isIso_derivedUnit_edsDerivedRestrictPushEtale_of_cohomologySupportedOn
         (edsDerivedRestrictPushEtale B S hS hsq)
         (edsTotalRightDerivedUnitEtale B S hS hsq)).app E)) :=
     (Triangle.isZero₃_iff_isIso₁ _ hδ).1 hP
-  have hsnd := isIso_biprod_snd_of_isZero_fst ((edsDerivedRestrictPushOpen B S hS hsq).obj E)
+  have hsnd := CategoryTheory.Limits.isIso_biprod_snd_of_isZero_fst ((edsDerivedRestrictPushOpen B S hS hsq).obj E)
     ((edsDerivedRestrictPushEtale B S hS hsq).obj E) hU
   simpa only [biprod.lift_snd] using IsIso.comp_isIso' hlift hsnd
 
@@ -211,3 +213,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

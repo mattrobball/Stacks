@@ -97,14 +97,14 @@ namespace AlgebraicGeometry
 /-- A morphism out of a coproduct of schemes has relative dimension `d` (Stacks 02NJ) as soon as
 its restriction to every summand does: the local dimension of a fibre at a point is computed on
 the open summand containing it. -/
-theorem RelativeDimension.of_sigmaι_comp {I : Type u} (Z : I → Scheme.{u}) {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.of_sigmaι_comp {I : Type u} (Z : I → Scheme.{u}) {S : Scheme.{u}}
     (f : (∐ Z : Scheme.{u}) ⟶ S) [LocallyOfFiniteType f] {d : ℕ}
-    (h : ∀ i, RelativeDimension (Sigma.ι Z i ≫ f) d) : RelativeDimension f d := by
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+    (h : ∀ i, Stacks.AlgebraicGeometry.RelativeDimension (Sigma.ι Z i ≫ f) d) : Stacks.AlgebraicGeometry.RelativeDimension f d := by
+  rw [Stacks.AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   intro x
   obtain ⟨i, z, rfl⟩ := Stacks.Chow.exists_mem_range_sigmaι Z x
-  rw [← fiberDimensionAt_comp_openImmersion (Sigma.ι Z i) f z]
-  exact (relativeDimension_iff_forall_topologicalKrullDimAt _ d).1 (h i) z
+  rw [← Stacks.AlgebraicGeometry.fiberDimensionAt_comp_openImmersion (Sigma.ι Z i) f z]
+  exact (Stacks.AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt _ d).1 (h i) z
 
 end AlgebraicGeometry
 
@@ -140,17 +140,17 @@ theorem finsum_mem_preimage_sigma_fst_one {X : Type*} {I : Type*} {β : I → Ty
 section Coproduct
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  {J : Type u} (Zs : J → Scheme.{u}) [∀ j, IsIntegral (Zs j)] (v : ∀ j, Zs j ⟶ X)
-  [∀ j, IsClosedImmersion (v j)] [IsProper (Sigma.desc v)] (π : J → X)
+  {J : Type u} (Zs : J → Scheme.{u}) [∀ j, AlgebraicGeometry.IsIntegral (Zs j)] (v : ∀ j, Zs j ⟶ X)
+  [∀ j, IsClosedImmersion (v j)] [IsProper (Limits.Sigma.desc v)] (π : J → X)
   (hπ : ∀ j, (v j).base (genericPoint (Zs j)) = π j) (n : ℤ)
   (hn : ∀ j, relativeDimension C.dimensionFunction sX (π j) = n)
 
-omit [LocallyOfFiniteType sX] [IsProper (Sigma.desc v)] in
+omit [LocallyOfFiniteType sX] [IsProper (Limits.Sigma.desc v)] in
 include hπ hn in
 /-- The generic point of a summand `Zⱼ` of `∐ Zⱼ ⟶ X` has the delta-dimension of its image in
 `X`. -/
 theorem relativeDimension_sigmaι_genericPoint (j : J) :
-    relativeDimension C.dimensionFunction (Sigma.ι Zs j ≫ Sigma.desc v ≫ sX)
+    relativeDimension C.dimensionFunction (Sigma.ι Zs j ≫ Limits.Sigma.desc v ≫ sX)
       (genericPoint (Zs j)) = n := by
   rw [← Category.assoc, Sigma.ι_comp_desc, relativeDimension_comp_closedImmersion, hπ, hn]
 
@@ -159,14 +159,14 @@ include hπ hn in
 /-- The fundamental cycle of a coproduct `∐ Zⱼ` of integral schemes all of delta-dimension `n` has
 coefficient one at the generic point of each summand and zero elsewhere. -/
 theorem fundamentalCycle_sigma_apply (j : J) (z : Zs j) :
-    (fundamentalCycle C (Sigma.desc v ≫ sX) n).val (Sigma.ι Zs j z) =
+    (fundamentalCycle C (Limits.Sigma.desc v ≫ sX) n).val (Sigma.ι Zs j z) =
       if z = genericPoint (Zs j) then 1 else 0 := by
   classical
   have hgen := relativeDimension_sigmaι_genericPoint C sX Zs v π hπ n hn
-  have hW : schemeDeltaDimension C (𝟙 (∐ Zs : Scheme.{u}) ≫ Sigma.desc v ≫ sX) ≤ (n : EInt) := by
+  have hW : schemeDeltaDimension C (𝟙 (∐ Zs : Scheme.{u}) ≫ Limits.Sigma.desc v ≫ sX) ≤ (n : EInt) := by
     refine schemeDeltaDimension_le_of_forall_relativeDimension_le C _ _ fun w ↦ ?_
     obtain ⟨i, y, rfl⟩ := exists_mem_range_sigmaι Zs w
-    have hZ : schemeDeltaDimension C (𝟙 (Zs i) ≫ Sigma.ι Zs i ≫ Sigma.desc v ≫ sX) ≤
+    have hZ : schemeDeltaDimension C (𝟙 (Zs i) ≫ Sigma.ι Zs i ≫ Limits.Sigma.desc v ≫ sX) ≤
         (n : EInt) := by
       rw [schemeDeltaDimension_eq_genericPoint, relativeDimension_comp_closedImmersion]
       simpa using (hgen i).le
@@ -174,7 +174,7 @@ theorem fundamentalCycle_sigma_apply (j : J) (z : Zs j) :
     rw [relativeDimension_comp_isOpenImmersion] at h1
     simpa using h1
   have h := cycleAssociatedToClosedSubscheme_apply_of_isOpenImmersion C C
-    (Sigma.ι Zs j ≫ Sigma.desc v ≫ sX) (Sigma.desc v ≫ sX) (Sigma.ι Zs j)
+    (Sigma.ι Zs j ≫ Limits.Sigma.desc v ≫ sX) (Limits.Sigma.desc v ≫ sX) (Sigma.ι Zs j)
     (𝟙 (∐ Zs : Scheme.{u})) (𝟙 (Zs j)) (Sigma.ι Zs j) (by simp) (by simp) n hW
     (fun x ↦ relativeDimension_comp_isOpenImmersion _ _ _ x) z
   change (fundamentalCycle C _ n).val z = (fundamentalCycle C _ n).val _ at h
@@ -189,19 +189,19 @@ with `∐ Zⱼ ⟶ X` proper. The pushforward of `[∐ Zⱼ]_n` to `X` has at `y
 `#{j | π j = y}`: each summand is mapped isomorphically onto its image near its generic point,
 so it contributes its multiplicity, which is one. -/
 theorem properPushforward_fundamentalCycle_sigma_apply (y : X) :
-    (properPushforward C (Sigma.desc v ≫ sX) sX (Sigma.desc v) rfl n
-      (fundamentalCycle C (Sigma.desc v ≫ sX) n)).val y = ∑ᶠ j ∈ π ⁻¹' {y}, (1 : ℤ) := by
+    (properPushforward C (Limits.Sigma.desc v ≫ sX) sX (Limits.Sigma.desc v) rfl n
+      (fundamentalCycle C (Limits.Sigma.desc v ≫ sX) n)).val y = ∑ᶠ j ∈ π ⁻¹' {y}, (1 : ℤ) := by
   classical
-  have : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc Zs v
+  have : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc Zs v
   have hres : ∀ x : (∐ Zs : Scheme.{u}),
-      Function.Bijective (((Sigma.desc v).residueFieldMap x).hom) := fun x ↦
-    bijective_residueFieldMap_of_surjective_stalkMap (Sigma.desc v) x
-      ((Sigma.desc v).stalkMap_surjective x)
-  set c := (fundamentalCycle C (Sigma.desc v ≫ sX) n).val with hcdef
+      Function.Bijective (((Limits.Sigma.desc v).residueFieldMap x).hom) := fun x ↦
+    bijective_residueFieldMap_of_surjective_stalkMap (Limits.Sigma.desc v) x
+      ((Limits.Sigma.desc v).stalkMap_surjective x)
+  set c := (fundamentalCycle C (Limits.Sigma.desc v ≫ sX) n).val with hcdef
   have hterm : ∀ x : (∐ Zs : Scheme.{u}), c x *
-      (if relativeDimension C.dimensionFunction (Sigma.desc v ≫ sX) x =
-          relativeDimension C.dimensionFunction sX ((Sigma.desc v).base x)
-        then ((Sigma.desc v).residueDegree x : ℤ) else 0) = c x := fun x ↦ by
+      (if relativeDimension C.dimensionFunction (Limits.Sigma.desc v ≫ sX) x =
+          relativeDimension C.dimensionFunction sX ((Limits.Sigma.desc v).base x)
+        then ((Limits.Sigma.desc v).residueDegree x : ℤ) else 0) = c x := fun x ↦ by
     rw [relativeDimension_comp_of_bijective_residueFieldMap C.dimensionFunction _ sX x (hres x),
       residueDegree_eq_one_of_bijective_residueFieldMap _ x (hres x)]
     simp
@@ -211,7 +211,7 @@ theorem properPushforward_fundamentalCycle_sigma_apply (y : X) :
     by_contra hne
     exact Set.disjoint_left.mp (pairwise_disjoint_range_sigmaι Zs hne) ⟨_, rfl⟩
       (hjl ▸ ⟨_, rfl⟩ : e j ∈ Set.range (Sigma.ι Zs l))
-  have hge : ∀ j, (Sigma.desc v).base (e j) = π j := fun j ↦ by
+  have hge : ∀ j, (Limits.Sigma.desc v).base (e j) = π j := fun j ↦ by
     rw [hedef, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hπ]
   have hce : ∀ j, c (e j) = 1 := fun j ↦ by
     rw [hcdef, hedef, fundamentalCycle_sigma_apply C sX Zs v π hπ n hn, ite_eq_left rfl]
@@ -221,7 +221,7 @@ theorem properPushforward_fundamentalCycle_sigma_apply (y : X) :
     by_cases hz : z = genericPoint (Zs j)
     · exact ⟨j, by rw [hedef, hz]⟩
     · simp [hz] at hx
-  calc ∑ᶠ x ∈ (Sigma.desc v).base ⁻¹' {y}, c x = ∑ᶠ x ∈ e '' (π ⁻¹' {y}), c x := by
+  calc ∑ᶠ x ∈ (Limits.Sigma.desc v).base ⁻¹' {y}, c x = ∑ᶠ x ∈ e '' (π ⁻¹' {y}), c x := by
         refine finsum_mem_inter_support_eq c _ _ (Set.ext fun x ↦ ?_)
         refine ⟨fun ⟨hx, hcx⟩ ↦ ⟨?_, hcx⟩, fun ⟨hx, hcx⟩ ↦ ⟨?_, hcx⟩⟩
         · obtain ⟨j, rfl⟩ := hsupp x hcx
@@ -289,26 +289,26 @@ theorem exists_properPushforward_fundamentalCycle_eq_multiplicity {X : Scheme.{u
           if h : y ∈ Function.support (a.val : X → ℤ) then (M ⟨y, h⟩ : ℤ) else 0 := by
   let Zs : (Σ i : ↥(Function.support (a.val : X → ℤ)), Fin (M i)) → Scheme.{u} :=
     fun j ↦ (integralComponentAt (j.1 : X)).subscheme
-  have : ∀ j, IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
+  have : ∀ j, AlgebraicGeometry.IsIntegral (Zs j) := fun j ↦ isIntegral_integralComponentAt _
   let v : ∀ j, Zs j ⟶ X := fun j ↦ (integralComponentAt (j.1 : X)).subschemeι
   have hlf : LocallyFinite fun j ↦ Set.range (v j) :=
     locallyFinite_sigma_fst (locallyFinite_range_subschemeι_support _ sX _ a)
-  have : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
+  have : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Zs v hlf
   have hπ : ∀ j, (v j).base (genericPoint (Zs j)) = (j.1 : X) := fun j ↦
     genericPointOf_integralComponentAt _
   have hn : ∀ j : (Σ i : ↥(Function.support (a.val : X → ℤ)), Fin (M i)),
       relativeDimension (fieldChowSituation k).dimensionFunction sX (j.1 : X) =
         -(-(r : ℤ)) := fun j ↦
     (mem_cyclesOfDimension_iff_forall_point _ sX _ a.val).1 a.property _ j.1.property
-  have hr : AlgebraicGeometry.RelativeDimension (Sigma.desc v ≫ sX) r :=
+  have hr : AlgebraicGeometry.RelativeDimension (Limits.Sigma.desc v ≫ sX) r :=
     AlgebraicGeometry.RelativeDimension.of_sigmaι_comp Zs _ fun j ↦ by
-      have h := relativeDimension_of_isIntegral_over_field k (Sigma.ι Zs j ≫ Sigma.desc v ≫ sX)
+      have h := relativeDimension_of_isIntegral_over_field k (Sigma.ι Zs j ≫ Limits.Sigma.desc v ≫ sX)
       have e : (relativeDimension (fieldChowSituation k).dimensionFunction
-          (Sigma.ι Zs j ≫ Sigma.desc v ≫ sX) (genericPoint (Zs j))).toNat = r := by
+          (Sigma.ι Zs j ≫ Limits.Sigma.desc v ≫ sX) (genericPoint (Zs j))).toNat = r := by
         rw [relativeDimension_sigmaι_genericPoint (fieldChowSituation k) sX Zs v
           (fun j ↦ (j.1 : X)) hπ _ hn j, neg_neg, Int.toNat_natCast]
       rwa [e] at h
-  refine ⟨_, Sigma.desc v, inferInstance, inferInstance, inferInstance, hr, fun y ↦ ?_⟩
+  refine ⟨_, Limits.Sigma.desc v, inferInstance, inferInstance, inferInstance, hr, fun y ↦ ?_⟩
   rw [properPushforward_fundamentalCycle_sigma_apply (fieldChowSituation k) sX Zs v
     (fun j ↦ (j.1 : X)) hπ _ hn y]
   by_cases hy : y ∈ Function.support (a.val : X → ℤ)

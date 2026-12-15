@@ -38,6 +38,7 @@ condition (2) of Stacks 08IL implies that `E` has Tor amplitude in `[a, b]`.
 * [Stacks Project, Tag 08EA](https://stacks.math.columbia.edu/tag/08EA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.faithful_representedAffineAssociated
 attribute [local instance]
   AlgebraicGeometry.Space.isEquivalence_representedAffineDerivedAssociatedQcoh
@@ -51,7 +52,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -62,13 +63,14 @@ universe u
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The associated module of an `R`-module is zero exactly when the module is. -/
 theorem isZero_representedAffineAssociated_obj_iff
@@ -280,3 +282,4 @@ theorem hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent_representedAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

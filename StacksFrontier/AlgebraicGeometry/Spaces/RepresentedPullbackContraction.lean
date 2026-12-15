@@ -46,17 +46,19 @@ checks a `simp` would run exhaust the heartbeat budget.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Inverse image of modules along a represented morphism is additive, at the spelling used
 below. -/
@@ -122,3 +124,4 @@ theorem representedSpaceDerivedPullbackCompIso_inv_app_comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

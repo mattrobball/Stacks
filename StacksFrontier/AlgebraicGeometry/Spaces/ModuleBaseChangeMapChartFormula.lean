@@ -30,15 +30,17 @@ commute, the base change map carries the unit section over `U'` of a section `s`
   chart formula.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Transport
 
@@ -395,3 +397,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

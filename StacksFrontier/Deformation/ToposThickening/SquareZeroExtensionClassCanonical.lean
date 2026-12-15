@@ -48,11 +48,12 @@ class); they are homotopic by **Stacks 00S1 (2)**.
 * [Stacks Project, Tag 00S1](https://stacks.math.columbia.edu/tag/00S1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.Conormal (conormalSheaf conormalDesc conormalSheafMapOfSquare conormalClass
   kernelIdeal conormalSequence)
@@ -94,7 +95,7 @@ noncomputable abbrev kernelConormalToModule :
 
 section Presentation
 
-variable (E : Functor X.Cᵒᵖ (Type u)) (α : E ⟶ underlyingPresheaf X.J X.O)
+variable (E : CategoryTheory.Functor X.Cᵒᵖ (Type u)) (α : E ⟶ underlyingPresheaf X.J X.O)
   (α' : E ⟶ underlyingPresheaf X.J Q.extension)
   (hα : α' ≫ Functor.whiskerRight Q.reduction.hom (forget CommRingCat.{u}) = α)
   [Presheaf.IsLocallySurjective X.J (Stacks.SheafOfModules.presentation X.J
@@ -126,7 +127,7 @@ end Presentation
 `NL_{𝒪/A} ⟶ NL_{𝒪/𝒪'}` of **Stacks 08TX**, followed by the inverse of the isomorphism
 `η : (Ker/Ker²)[1] ≅ NL_{𝒪/𝒪'}` and the identification `Ker/Ker² ⟶ 𝒢`, shifted. -/
 theorem squareZeroExtensionClassesEquiv_mk_eq_canonical
-    [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)] :
+    [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)] :
     squareZeroExtensionClassesEquiv f G
         (Quotient.mk (CompatibleFirstOrderThickening.isomorphicSetoid _) Q) =
       DerivedCategory.Q.map Q.naiveCotangentBaseChange ≫
@@ -155,3 +156,4 @@ theorem squareZeroExtensionClassesEquiv_mk_eq_canonical
 end Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening
 
 end
+end Stacks

@@ -79,9 +79,10 @@ of order at most `k`.
   [Tag 09CU](https://stacks.math.columbia.edu/tag/09CU), the module of principal parts.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u w m
 
@@ -332,3 +333,4 @@ end PrincipalParts
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

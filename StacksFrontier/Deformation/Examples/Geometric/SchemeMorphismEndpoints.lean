@@ -99,9 +99,10 @@ a fixed scheme, that category being given directly rather than as a slice.
 * [Stacks Project, Tag 07W6](https://stacks.math.columbia.edu/tag/07W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -472,3 +473,4 @@ end TargetForgetful
 end Deformation.Examples
 
 end
+end Stacks

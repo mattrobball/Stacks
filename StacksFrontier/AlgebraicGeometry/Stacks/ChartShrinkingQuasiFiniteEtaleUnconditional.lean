@@ -43,19 +43,21 @@ stated existentially, as the source states them.
 * [Stacks, Tag 06ME], [Stacks, Tag 06N2], [Stacks, Tag 06M3], [Stacks, Tag 06M5]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 variable (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
@@ -135,9 +137,9 @@ theorem exists_openSubstack_isLocallyQuasiFinite_unconditional
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS
         (fieldPointObject B S hS k hk toBase)) g.hom
-  have hD : Bicategory.IsTwoFibreProduct
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS f g).swap :=
-    Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)
   have hfst : IsRepresentableByAlgebraicSpaces B S hS
       ((twoFibreProductSquareAlgebraicStacks B S hS f g).swap).fst.hom.hom :=
@@ -257,9 +259,9 @@ theorem exists_openSubstack_isEtale_unconditional
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS
         (fieldPointObject B S hS k hk toBase)) g.hom
-  have hD : Bicategory.IsTwoFibreProduct
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS f g).swap :=
-    Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)
   have hfst : IsRepresentableByAlgebraicSpaces B S hS
       ((twoFibreProductSquareAlgebraicStacks B S hS f g).swap).fst.hom.hom :=
@@ -306,3 +308,4 @@ theorem exists_openSubstack_isEtale_unconditional
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

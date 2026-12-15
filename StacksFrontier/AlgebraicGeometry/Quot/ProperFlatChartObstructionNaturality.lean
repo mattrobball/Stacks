@@ -31,19 +31,21 @@ obstruction elements in condition (ii) of [Stacks, Tag 07YX], in the form
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -55,7 +57,7 @@ def problemOnChartIdealMapFun {A₁ A₂ : Type u} [CommRing A₁] [CommRing A�
     (problemOnChart x hx D₁).I.val.obj U → (problemOnChart x hx D₂).I.val.obj U :=
   fun a => (problemOnChartIdealMap h x hx).val.app U a
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
 
@@ -95,3 +97,4 @@ theorem cotangentExtTwo_map_chartObstruction {A₁ A₂ : Type u} [CommRing A₁
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

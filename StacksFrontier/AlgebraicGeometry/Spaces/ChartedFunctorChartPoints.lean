@@ -39,16 +39,18 @@ neighbourhood is then an étale algebra over `Γ(T') ⧸ J`, which lifts to an �
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal Limits Stacks.ChartedFunctor
+open _root_.CategoryTheory Opposite _root_.Cardinal Limits Stacks.ChartedFunctor
 
 universe u
 
 namespace AlgebraicGeometry.Space.OverAffine
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- A finitely presented algebra over a bounded algebra is bounded. -/
 lemma mk_lt_cutoff_of_finitePresentation {C : Type u} [CommRing C]
@@ -63,7 +65,7 @@ lemma mk_lt_cutoff_of_finitePresentation {C : Type u} [CommRing C]
 /-- For an ideal `J` of square zero, `Spec (Γ(T') ⧸ J) ⟶ Spec Γ(T')` is surjective. -/
 private lemma surjective_spec_map_quotMk_of_sq_eq_bot (J : Ideal (baseAlg T').obj)
     (hJ : J ^ 2 = ⊥) :
-    Surjective (Spec.map (ringHomOf T' (Stacks.ChartedFunctor.quotMk (baseAlg T') J))) :=
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' (Stacks.ChartedFunctor.quotMk (baseAlg T') J))) :=
   ⟨(Stacks.Smooth.isFirstOrderThickening_specMap _
     Ideal.Quotient.mk_surjective (by convert hJ; exact Ideal.mk_ker)).isThickening.2⟩
 
@@ -72,16 +74,16 @@ private lemma surjective_spec_map_quotMk_of_sq_eq_bot (J : Ideal (baseAlg T').ob
 private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^ 2 = ⊥)
     {A₁ : BoundedAlg (sectionsRing T') B.cutoff}
     (m₁ : Stacks.ChartedFunctor.quot (baseAlg T') J ⟶ A₁)
-    (hm₁E : Etale (Spec.map (ringHomOf T' m₁))) (hm₁S : Surjective (Spec.map (ringHomOf T' m₁))) :
+    (hm₁E : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' m₁))) (hm₁S : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' m₁))) :
     ∃ (P₁ : BoundedAlg (sectionsRing T') B.cutoff) (φ : baseAlg T' ⟶ P₁)
       (e : (Stacks.ChartedFunctor.quot P₁ (J.map (BoundedAlg.toAlgHom φ))).obj ≃ₐ[sectionsRing T']
         A₁.obj),
-      Etale (Spec.map (ringHomOf T' φ)) ∧ Surjective (Spec.map (ringHomOf T' φ)) ∧
-      Etale (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
+      AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' φ)) ∧ AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' φ)) ∧
+      AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' (ChartedFunctor.quotMap (J := J) φ (Ideal.le_comap_map
         (f := BoundedAlg.toAlgHom φ))))) ∧
-      Surjective (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' (ChartedFunctor.quotMap (J := J) φ (Ideal.le_comap_map
         (f := BoundedAlg.toAlgHom φ))))) ∧
-      quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
+      ChartedFunctor.quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
         BoundedAlg.ofHom e.toAlgHom = m₁ := by
   let Q₀ := Stacks.ChartedFunctor.quot (baseAlg T') J
   let A' : Type u := sectionsRing T'
@@ -89,7 +91,7 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
   have : IsScalarTower A' Q₀.obj A₁.obj := IsScalarTower.of_algebraMap_eq fun a =>
     ((BoundedAlg.toAlgHom m₁).commutes a).symm
   have : Algebra.Etale Q₀.obj A₁.obj :=
-    RingHom.etale_algebraMap.1 ((HasRingHomProperty.Spec_iff (P := @Etale)).1 hm₁E)
+    RingHom.etale_algebraMap.1 ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).1 hm₁E)
   obtain ⟨C, _, _, hCE, ψ, hψ, hψker⟩ :=
     etale_lift_along_surjection A' Q₀.obj A₁.obj Ideal.Quotient.mk_surjective
   rw [show RingHom.ker (algebraMap A' Q₀.obj) = J from Ideal.mk_ker] at hψker
@@ -100,22 +102,22 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
   have hker : RingHom.ker (ψ : C →+* A₁.obj) = J₁ := hψker
   let e : (Stacks.ChartedFunctor.quot P₁ J₁).obj ≃ₐ[A'] A₁.obj :=
     (Ideal.quotientEquivAlgOfEq A' hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hψ)
-  have hme : quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
+  have hme : ChartedFunctor.quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ)) ≫
       BoundedAlg.ofHom e.toAlgHom = m₁ := by
     apply BoundedAlg.hom_ext
     apply Ideal.Quotient.algHom_ext
     ext
   have hiso : IsIso (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom)) :=
     (ConcreteCategory.isIso_iff_bijective _).2 e.bijective
-  have : IsIso (Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) := inferInstance
-  have hSpecQ : Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
+  have : IsIso (AlgebraicGeometry.Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) := inferInstance
+  have hSpecQ : AlgebraicGeometry.Spec.map (ringHomOf T' (ChartedFunctor.quotMap (J := J) φ (Ideal.le_comap_map
       (f := BoundedAlg.toAlgHom φ)))) =
-      inv (Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) ≫
-        Spec.map (ringHomOf T' m₁) := by
-    rw [IsIso.eq_inv_comp, ← Spec.map_comp, ← hme]
+      inv (AlgebraicGeometry.Spec.map (ringHomOf T' (BoundedAlg.ofHom e.toAlgHom))) ≫
+        AlgebraicGeometry.Spec.map (ringHomOf T' m₁) := by
+    rw [IsIso.eq_inv_comp, ← AlgebraicGeometry.Spec.map_comp, ← hme]
     rfl
   refine ⟨P₁, φ, e, ?_, ?_, ?_, ?_, hme⟩
-  · exact (HasRingHomProperty.Spec_iff (P := @Etale)).2
+  · exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2
       (RingHom.etale_algebraMap (R := A') (S := C) |>.2 hCE)
   · let ψR : CommRingCat.of C ⟶ CommRingCat.of A₁.obj := CommRingCat.ofHom ψ.toRingHom
     have hcomm : ringHomOf T' φ ≫ ψR =
@@ -123,14 +125,14 @@ private theorem exists_etale_lift_of_quot (J : Ideal (baseAlg T').obj) (hJ : J ^
       ext a
       exact (ψ.commutes a).trans ((BoundedAlg.toAlgHom m₁).commutes a).symm
     have := surjective_spec_map_quotMk_of_sq_eq_bot J hJ
-    have : Surjective (Spec.map ψR ≫ Spec.map (ringHomOf T' φ)) := by
-      rw [← Spec.map_comp, hcomm, Spec.map_comp]
+    have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map ψR ≫ AlgebraicGeometry.Spec.map (ringHomOf T' φ)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, hcomm, AlgebraicGeometry.Spec.map_comp]
       infer_instance
-    exact Surjective.of_comp (Spec.map ψR) _
+    exact AlgebraicGeometry.Surjective.of_comp (AlgebraicGeometry.Spec.map ψR) _
   all_goals rw [hSpecQ]; infer_instance
 
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : X ⟶ yoneda.obj T')
-  {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
+  {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
   [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i)]
 
 /-- The section of the functor attached to `p` over `Γ(T') ⧸ I` named by a section of `X` over
@@ -146,19 +148,19 @@ noncomputable def quotSection (x : X.obj (op T)) (hx : p.app _ x = i) :
 lemma quotSection_val (x : X.obj (op T)) (hx : p.app _ x = i) :
     (quotSection X p i x hx).val = X.map (specQuotToObj i).op x := rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The morphism `q` with `a ≫ p = yoneda.map q`, for `a` étale and `p` smooth, is smooth. -/
 private theorem smooth_map_of_comp_eq_yoneda_map (hp : IsSmooth B S hS p) {U₀ : BigFppfOver B S hS}
     {a : yoneda.obj U₀ ⟶ X} {q : U₀ ⟶ T'} (haq : a ≫ p = yoneda.map q)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    Smooth ((BigFppfOver.toScheme B S hS).map q) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map q) := by
   refine hp U₀ T' a (𝟙 _) q ha ?_ ?_
-  · simpa using (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@Etale.{u}) (𝟙 T')).2
+  · simpa using (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@AlgebraicGeometry.Etale.{u}) (𝟙 T')).2
       (by rw [(BigFppfOver.toScheme B S hS).map_id]; infer_instance)
   · rw [Category.comp_id, haq]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i)] in
 /-- **A section of the functor over `Γ(T') ⧸ J` becomes a chart point after a faithfully flat
 étale extension.** Let `X` be an algebraic space and `p : X ⟶ h_{T'}` smooth. For an ideal `J`
@@ -170,17 +172,17 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
     (x : (chartedFunctor T' X p).obj (Stacks.ChartedFunctor.quot (baseAlg T') J)) :
     ∃ (P₁ : BoundedAlg (sectionsRing T') B.cutoff) (φ : baseAlg T' ⟶ P₁)
       (c : EtaleChart (chartedFunctor T' X p)),
-      Etale (Spec.map (ringHomOf T' φ)) ∧ Surjective (Spec.map (ringHomOf T' φ)) ∧
-      Etale (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
+      AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' φ)) ∧ AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' φ)) ∧
+      AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' (ChartedFunctor.quotMap (J := J) φ (Ideal.le_comap_map
         (f := BoundedAlg.toAlgHom φ))))) ∧
-      Surjective (Spec.map (ringHomOf T' (quotMap (J := J) φ (Ideal.le_comap_map
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' (ChartedFunctor.quotMap (J := J) φ (Ideal.le_comap_map
         (f := BoundedAlg.toAlgHom φ))))) ∧
       c.IsChartPoint ((chartedFunctor T' X p).map
-        (quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ))) x) := by
+        (ChartedFunctor.quotMap φ (Ideal.le_comap_map (f := BoundedAlg.toAlgHom φ))) x) := by
   let G := BigFppfOver.toScheme B S hS
   let Q₀ := Stacks.ChartedFunctor.quot (baseAlg T') J
   let TA := specOver T' Q₀
-  have : IsAffine (G.obj TA) := inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine (G.obj TA) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   obtain ⟨T₁, U₀, w, g, a₀, hT₁, hU₀, hwE, hwS, ha₀, hga⟩ :=
     exists_affine_etale_cover_through_affine_chart hX x.val
   -- the chart
@@ -194,8 +196,8 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
   obtain ⟨m₁, hm₁⟩ := exists_specOverMap_eq T' (ι₁ ≫ w) (by
     rw [Category.assoc]
     exact specAlgOfHom_comp T₁ v₁)
-  have hm₁ES : Etale (Spec.map (ringHomOf T' m₁)) ∧ Surjective (Spec.map (ringHomOf T' m₁)) := by
-    change Etale (G.map (specOverMap T' m₁)) ∧ Surjective (G.map (specOverMap T' m₁))
+  have hm₁ES : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (ringHomOf T' m₁)) ∧ AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (ringHomOf T' m₁)) := by
+    change AlgebraicGeometry.Etale (G.map (specOverMap T' m₁)) ∧ AlgebraicGeometry.Surjective (G.map (specOverMap T' m₁))
     rw [hm₁, G.map_comp]
     exact ⟨inferInstance, inferInstance⟩
   -- the chart point over `A₁`
@@ -219,7 +221,7 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
   have hee : BoundedAlg.ofHom e.toAlgHom ≫ BoundedAlg.ofHom e.symm.toAlgHom = 𝟙 _ :=
     BoundedAlg.hom_ext (AlgHom.ext e.symm_apply_apply)
   refine ⟨P₁, φ, c, hφE, hφS, hqE, hqS, ?_⟩
-  have h1 : (chartedFunctor T' X p).map (quotMap φ (Ideal.le_comap_map
+  have h1 : (chartedFunctor T' X p).map (ChartedFunctor.quotMap φ (Ideal.le_comap_map
       (f := BoundedAlg.toAlgHom φ))) x =
       (chartedFunctor T' X p).map (BoundedAlg.ofHom e.symm.toAlgHom)
         ((chartedFunctor T' X p).map m₁ x) := by
@@ -231,3 +233,4 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
 end AlgebraicGeometry.Space.OverAffine
 
 end
+end Stacks

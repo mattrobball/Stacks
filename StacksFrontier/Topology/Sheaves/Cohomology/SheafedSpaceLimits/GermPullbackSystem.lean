@@ -110,7 +110,7 @@ variable {Y Z : TopCat.{u}} (𝒢 : (Y : TopCat.{u}).Presheaf AddCommGrpCat.{u})
 /-- **An `eqToHom` between two values of a presheaf at equal opens is a restriction map.**  The
 morphisms of `Opens` between two fixed opens form a subsingleton, so the unique one between two
 *equal* opens induces the canonical identification. -/
-lemma eqToHom_eq_map {V V' : Opens ((Y : TopCat.{u}) : Type u)} (e : V = V') (k : V' ⟶ V) :
+lemma _root_.Stacks.GermPullback.eqToHom_eq_map {V V' : Opens ((Y : TopCat.{u}) : Type u)} (e : V = V') (k : V' ⟶ V) :
     eqToHom (congrArg (fun U ↦ 𝒢.obj (op U)) e) = 𝒢.map k.op := by
   subst e
   rw [Subsingleton.elim k (𝟙 _)]
@@ -120,51 +120,51 @@ lemma eqToHom_eq_map {V V' : Opens ((Y : TopCat.{u}) : Type u)} (e : V = V') (k 
 open `W` whose image lies in both `V'` and `V`, the germwise pullback of the restriction of
 `s ∈ 𝒢(V)` to `V'` is the germwise pullback of `s`, because the germ of a section at a point is
 unchanged by restricting the section to a smaller open containing that point. -/
-lemma ofSection_map_section
+lemma _root_.Stacks.GermPullback.ofSection_map_section
     {g : ((Z : TopCat.{u}) : Type u) → ((Y : TopCat.{u}) : Type u)}
     {W : Opens ((Z : TopCat.{u}) : Type u)} {V V' : Opens ((Y : TopCat.{u}) : Type u)}
     (k : V' ⟶ V) (hV : ∀ z : W, g z.val ∈ V) (hV' : ∀ z : W, g z.val ∈ V')
     (s : 𝒢.obj (op V)) :
-    ofSection (g := g) (𝒢 := typePresheaf 𝒢) hV'
+    Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) hV'
         (ConcreteCategory.hom (𝒢.map k.op) s) =
-      ofSection (g := g) (𝒢 := typePresheaf 𝒢) hV s := by
-  refine ext fun z ↦ ?_
-  rw [ofSection_val, ofSection_val]
-  exact congrArg (Sigma.mk _) ((typePresheaf 𝒢).germ_res_apply k _ (hV' z) s)
+      Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) hV s := by
+  refine Stacks.GermPullback.ext fun z ↦ ?_
+  rw [Stacks.GermPullback.ofSection_val, Stacks.GermPullback.ofSection_val]
+  exact congrArg (Sigma.mk _) ((Stacks.GermPullback.typePresheaf 𝒢).germ_res_apply k _ (hV' z) s)
 
 /-- Two germwise pullbacks agree as soon as the generating sections agree after restriction.
 This is the form in which `ofSection_map_section` absorbs the restriction maps produced by
 `AlgebraicGeometry.PresheafedSpace.congr_app`. -/
-lemma ofSection_eq_of_map_eq
+lemma _root_.Stacks.GermPullback.ofSection_eq_of_map_eq
     {g : ((Z : TopCat.{u}) : Type u) → ((Y : TopCat.{u}) : Type u)}
     {W : Opens ((Z : TopCat.{u}) : Type u)} {V₁ V₂ : Opens ((Y : TopCat.{u}) : Type u)}
     (m : V₁ ⟶ V₂) (h₁ : ∀ z : W, g z.val ∈ V₁) (h₂ : ∀ z : W, g z.val ∈ V₂)
     (s₁ : 𝒢.obj (op V₁)) (s₂ : 𝒢.obj (op V₂))
     (he : s₁ = ConcreteCategory.hom (𝒢.map m.op) s₂) :
-    ofSection (g := g) (𝒢 := typePresheaf 𝒢) h₁ s₁ =
-      ofSection (g := g) (𝒢 := typePresheaf 𝒢) h₂ s₂ := by
+    Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) h₁ s₁ =
+      Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) h₂ s₂ := by
   rw [he]
-  exact ofSection_map_section 𝒢 m h₂ h₁ s₂
+  exact Stacks.GermPullback.ofSection_map_section 𝒢 m h₂ h₁ s₂
 
 /-- **Postcomposing the mapping-out morphism.**  Composing `mapOut φ` with a map of sheaves
 `g : H ⟶ H'` gives the mapping-out morphism of `φ` followed by `f_* g`. -/
-lemma mapOut_comp {f : Z ⟶ Y} {H H' : (Z : TopCat.{u}).Presheaf AddCommGrpCat.{u}}
+lemma _root_.Stacks.GermPullback.mapOut_comp {f : Z ⟶ Y} {H H' : (Z : TopCat.{u}).Presheaf AddCommGrpCat.{u}}
     (hH : TopCat.Presheaf.IsSheaf H) (hH' : TopCat.Presheaf.IsSheaf H')
     (φ : 𝒢 ⟶ (TopCat.Presheaf.pushforward AddCommGrpCat.{u} f).obj H) (g : H ⟶ H') :
-    mapOut f (φ ≫ (TopCat.Presheaf.pushforward AddCommGrpCat.{u} f).map g) hH' =
-      mapOut f φ hH ≫ g :=
-  (mapOut_unique f _ hH' (by
-    rw [Functor.map_comp, ← Category.assoc, toPushforwardPresheaf_comp_mapOut])).symm
+    Stacks.GermPullback.mapOut f (φ ≫ (TopCat.Presheaf.pushforward AddCommGrpCat.{u} f).map g) hH' =
+      Stacks.GermPullback.mapOut f φ hH ≫ g :=
+  (Stacks.GermPullback.mapOut_unique f _ hH' (by
+    rw [Functor.map_comp, ← Category.assoc, Stacks.GermPullback.toPushforwardPresheaf_comp_mapOut])).symm
 
 /-- Restriction of a germwise pullback, in the abelian spelling. -/
-lemma abelianPresheaf_map_ofSection
+lemma _root_.Stacks.GermPullback.abelianPresheaf_map_ofSection
     {g : ((Z : TopCat.{u}) : Type u) → ((Y : TopCat.{u}) : Type u)}
     {A B : Opens ((Z : TopCat.{u}) : Type u)} (m : B ⟶ A)
     {V : Opens ((Y : TopCat.{u}) : Type u)} (hV : ∀ z : A, g z.val ∈ V)
     (hV' : ∀ z : B, g z.val ∈ V) (s : 𝒢.obj (op V)) :
-    ConcreteCategory.hom ((abelianPresheaf g 𝒢).map m.op)
-        (ofSection (g := g) (𝒢 := typePresheaf 𝒢) hV s) =
-      ofSection (g := g) (𝒢 := typePresheaf 𝒢) hV' s := rfl
+    ConcreteCategory.hom ((Stacks.GermPullback.abelianPresheaf g 𝒢).map m.op)
+        (Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) hV s) =
+      Stacks.GermPullback.ofSection (g := g) (𝒢 := Stacks.GermPullback.typePresheaf 𝒢) hV' s := rfl
 
 end GermPullback
 

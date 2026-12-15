@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.RatFunc.Basic
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 030E** (part 2).
 The field of multivariate rational functions in the variables indexed by `σ` over `R`,
 defined as the fraction ring of the multivariate polynomial ring `MvPolynomial σ R`. -/
@@ -42,3 +43,4 @@ each variable `X i`. -/
     f = g := AlgHom.toRingHom_injective <| ext_ringHom (by simp) hX
 
 end MvRatFunc
+end Stacks

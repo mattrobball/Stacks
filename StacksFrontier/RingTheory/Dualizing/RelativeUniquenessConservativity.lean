@@ -46,7 +46,8 @@ it is split by `y ↦ 1 ⊗ y`.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe w u
 
@@ -457,3 +458,4 @@ theorem isZero_of_isZero_derivedHom_diagonalDerivedExtension [Module.Flat R A]
 end Diagonal
 
 end Dualizing.Conservativity
+end Stacks

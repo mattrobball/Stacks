@@ -81,12 +81,12 @@ variable {V : Cᵒᵖ} [Nonempty (F.GenSet V)]
 /-- **Every section of the colimit comes from a stage.** -/
 theorem exists_colimit_ι_hom_eq (n : ℕ)
     (w : (colimit (cechTermDiagram F V n) : ModuleCat.{u} (R.obj V))) :
-    ∃ (S : F.GenSet V) (z : Cech.cechTerm (fam S) (R.obj V) n),
+    ∃ (S : F.GenSet V) (z : Root.Cech.cechTerm (fam S) (R.obj V) n),
       (colimit.ι (cechTermDiagram F V n) S).hom z = w :=
   Concrete.colimit_exists_rep (cechTermDiagram F V n) w
 
 /-- **A cochain of a stage dying in the colimit already dies at a later stage.** -/
-theorem exists_le_map_eq_zero (n : ℕ) (S : F.GenSet V) (z : Cech.cechTerm (fam S) (R.obj V) n)
+theorem exists_le_map_eq_zero (n : ℕ) (S : F.GenSet V) (z : Root.Cech.cechTerm (fam S) (R.obj V) n)
     (h : (colimit.ι (cechTermDiagram F V n) S).hom z = 0) :
     ∃ (T : F.GenSet V) (hST : S ≤ T), (((cechDiagram F V).map (homOfLE hST)).f n).hom z = 0 := by
   obtain ⟨T, i, hi⟩ :=
@@ -109,12 +109,12 @@ private theorem d_hom_apply_eq_zero {A : Type u} [Ring A] {c : ComplexShape ℕ}
 
 /-- The transitions of the diagram compose, on elements. -/
 theorem cechDiagram_map_map_apply (V : Cᵒᵖ) {S T U : F.GenSet V} (h₁ : S ≤ T) (h₂ : T ≤ U)
-    (n : ℕ) (z : Cech.cechTerm (fam S) (R.obj V) n) :
+    (n : ℕ) (z : Root.Cech.cechTerm (fam S) (R.obj V) n) :
     (((cechDiagram F V).map (homOfLE h₂)).f n).hom
         ((((cechDiagram F V).map (homOfLE h₁)).f n).hom z) =
       (((cechDiagram F V).map (homOfLE (h₁.trans h₂))).f n).hom z :=
   (LinearMap.congr_fun (congrArg
-    (fun m : Cech.cechComplex (fam S) (R.obj V) ⟶ Cech.cechComplex (fam U) (R.obj V) =>
+    (fun m : Root.Cech.cechComplex (fam S) (R.obj V) ⟶ Root.Cech.cechComplex (fam U) (R.obj V) =>
       ModuleCat.Hom.hom (m.f n))
     ((cechDiagram F V).map_comp (homOfLE h₁) (homOfLE h₂))) z).symm
 
@@ -122,14 +122,14 @@ theorem cechDiagram_map_map_apply (V : Cᵒᵖ) {S T U : F.GenSet V} (h₁ : S �
 Čech complex, including the zero ones outside the shape. -/
 theorem termMap_cechComplex_d {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {r : ℕ}
     (f : Fin r → A) (g : Fin r → B) (h : ∀ i, φ (f i) = g i) (i j : ℕ)
-    (x : Cech.cechTerm f A i) :
-    CechSemilinear.termMap φ f g h j (((Cech.cechComplex f A).d i j).hom x) =
-      ((Cech.cechComplex g B).d i j).hom (CechSemilinear.termMap φ f g h i x) := by
+    (x : Root.Cech.cechTerm f A i) :
+    CechSemilinear.termMap φ f g h j (((Root.Cech.cechComplex f A).d i j).hom x) =
+      ((Root.Cech.cechComplex g B).d i j).hom (CechSemilinear.termMap φ f g h i x) := by
   by_cases hij : (ComplexShape.up ℕ).Rel i j
   · obtain rfl : i + 1 = j := hij
     have hd : ∀ {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A),
-        ((Cech.cechComplex f A).d i (i + 1)).hom = Cech.cechD f A i := fun f => by
-      simp only [Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
+        ((Root.Cech.cechComplex f A).d i (i + 1)).hom = Cech.cechD f A i := fun f => by
+      simp only [Root.Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
       rfl
     rw [hd, hd]
     exact CechSemilinear.termMap_cechD φ f g h i x
@@ -140,21 +140,21 @@ theorem termMap_cechComplex_d {A B : Type u} [CommRing A] [CommRing B] (φ : A �
 cochain `z'` of `Č(g)` is the image of a boundary of a stage, then the image of `z'` at some stage
 containing `g` is a boundary. -/
 theorem exists_le_cechDiagram_map_singleLeg_eq_d {V : Cᵒᵖ} (g : F.Gen V) (i : ℕ)
-    (z' : Cech.cechTerm g.elts (R.obj V) i) (S₀ : F.GenSet V)
-    (y₀ : Cech.cechTerm (fam S₀) (R.obj V) ((ComplexShape.up ℕ).prev i))
+    (z' : Root.Cech.cechTerm g.elts (R.obj V) i) (S₀ : F.GenSet V)
+    (y₀ : Root.Cech.cechTerm (fam S₀) (R.obj V) ((ComplexShape.up ℕ).prev i))
     (hy : (legAt i g).hom z' = (colimit.ι (cechTermDiagram F V i) S₀).hom
-      (((Cech.cechComplex (fam S₀) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y₀)) :
+      (((Root.Cech.cechComplex (fam S₀) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y₀)) :
     ∃ (T₁ : F.GenSet V) (hT : single g ≤ T₁)
-      (y : Cech.cechTerm (fam T₁) (R.obj V) ((ComplexShape.up ℕ).prev i)),
+      (y : Root.Cech.cechTerm (fam T₁) (R.obj V) ((ComplexShape.up ℕ).prev i)),
       (((cechDiagram F V).map (homOfLE hT)).f i).hom (((singleLeg g).f i).hom z') =
-        ((Cech.cechComplex (fam T₁) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y := by
+        ((Root.Cech.cechComplex (fam T₁) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y := by
   have : Nonempty (F.GenSet V) := ⟨single g⟩
   have hTl : single g ≤ single g ⊔ S₀ := le_sup_left
   have hTr : S₀ ≤ single g ⊔ S₀ := le_sup_right
   have hu : (colimit.ι (cechTermDiagram F V i) (single g ⊔ S₀)).hom
       ((((cechDiagram F V).map (homOfLE hTl)).f i).hom (((singleLeg g).f i).hom z') -
         (((cechDiagram F V).map (homOfLE hTr)).f i).hom
-          (((Cech.cechComplex (fam S₀) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y₀)) =
+          (((Root.Cech.cechComplex (fam S₀) (R.obj V)).d ((ComplexShape.up ℕ).prev i) i).hom y₀)) =
       0 :=
     (map_sub _ _ _).trans (sub_eq_zero.2 ((colimit_ι_apply_of_le F _ i _ _).trans
       (hy.trans (colimit_ι_apply_of_le F _ i _ _).symm)))
@@ -218,25 +218,25 @@ cochain of a stage over `G V` whose image in the colimit is a cycle. Along every
 covering sieve of `V`, the restriction of that image is the leg of a cycle of the Čech complex of
 `f|_W`, plus two boundaries coming from stages over `G W`. -/
 theorem exists_mem_sieve_transportDesc_eq (hloc : LocallySpanEq F G J) (i : ℕ) (V : D)
-    (S₀ : F.GenSet (G.op.obj (op V))) (z₀ : Cech.cechTerm (fam S₀) (R.obj (G.op.obj (op V))) i)
+    (S₀ : F.GenSet (G.op.obj (op V))) (z₀ : Root.Cech.cechTerm (fam S₀) (R.obj (G.op.obj (op V))) i)
     (hz₀ : (colimit.ι (cechTermDiagram F (G.op.obj (op V)) ((ComplexShape.up ℕ).next i)) S₀).hom
-      (((Cech.cechComplex (fam S₀) (R.obj (G.op.obj (op V)))).d i
+      (((Root.Cech.cechComplex (fam S₀) (R.obj (G.op.obj (op V)))).d i
         ((ComplexShape.up ℕ).next i)).hom z₀) = 0) :
     ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃W : D⦄ (b : W ⟶ V), S b →
-      ∃ z' : Cech.cechTerm (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W))) i,
-        ((Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d i
+      ∃ z' : Root.Cech.cechTerm (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W))) i,
+        ((Root.Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d i
           ((ComplexShape.up ℕ).next i)).hom z' = 0 ∧
         ∃ (T₁ T₂ : F.GenSet (G.op.obj (op W)))
-          (y₁ : Cech.cechTerm (fam T₁) (R.obj (G.op.obj (op W))) ((ComplexShape.up ℕ).prev i))
-          (y₂ : Cech.cechTerm (fam T₂) (R.obj (G.op.obj (op W))) ((ComplexShape.up ℕ).prev i)),
+          (y₁ : Root.Cech.cechTerm (fam T₁) (R.obj (G.op.obj (op W))) ((ComplexShape.up ℕ).prev i))
+          (y₂ : Root.Cech.cechTerm (fam T₂) (R.obj (G.op.obj (op W))) ((ComplexShape.up ℕ).prev i)),
           (transportDesc F (G.op.map b.op) i).hom
               ((colimit.ι (cechTermDiagram F (G.op.obj (op V)) i) S₀).hom z₀) =
             (legAt i (genOf G F f hmem (op W))).hom z' +
               (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i) T₁).hom
-                (((Cech.cechComplex (fam T₁) (R.obj (G.op.obj (op W)))).d
+                (((Root.Cech.cechComplex (fam T₁) (R.obj (G.op.obj (op W)))).d
                   ((ComplexShape.up ℕ).prev i) i).hom y₁) +
               (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i) T₂).hom
-                (((Cech.cechComplex (fam T₂) (R.obj (G.op.obj (op W)))).d
+                (((Root.Cech.cechComplex (fam T₂) (R.obj (G.op.obj (op W)))).d
                   ((ComplexShape.up ℕ).prev i) i).hom y₂) := by
   set j := (ComplexShape.up ℕ).next i
   set k := (ComplexShape.up ℕ).prev i
@@ -276,7 +276,7 @@ theorem exists_mem_sieve_transportDesc_eq (hloc : LocallySpanEq F G J) (i : ℕ)
       (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i) (single (genOf G F f hmem (op W)))).hom
           z₃ +
         (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i) (GenSet.map a T)).hom
-          (((Cech.cechComplex (fam (GenSet.map a T)) (R.obj (G.op.obj (op W)))).d k i).hom y₃) :=
+          (((Root.Cech.cechComplex (fam (GenSet.map a T)) (R.obj (G.op.obj (op W)))).d k i).hom y₃) :=
     (congrArg (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i) (GenSet.map a T)).hom h₃).trans
       ((map_add _ _ _).trans (congrArg (· + _)
         (colimit_ι_apply_of_le F _ i (homOfLE hle) z₃)))
@@ -285,7 +285,7 @@ theorem exists_mem_sieve_transportDesc_eq (hloc : LocallySpanEq F G J) (i : ℕ)
       (legAt i (genOf G F f hmem (op W))).hom z₄ +
         (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i)
           (single (genOf G F f hmem (op W)))).hom
-          (((Cech.cechComplex (fam (single (genOf G F f hmem (op W))))
+          (((Root.Cech.cechComplex (fam (single (genOf G F f hmem (op W))))
             (R.obj (G.op.obj (op W)))).d k i).hom y₄) :=
     (congrArg (colimit.ι (cechTermDiagram F (G.op.obj (op W)) i)
       (single (genOf G F f hmem (op W)))).hom h₄).trans (map_add _ _ _)
@@ -298,17 +298,17 @@ of `y`. -/
 theorem cechDiagram_map_singleLeg_termMap_eq_d {V W : D} (b : W ⟶ V)
     (T₁ : F.GenSet (G.op.obj (op V))) (i : ℕ) (hT₁ : single (genOf G F f hmem (op V)) ≤ T₁)
     (hle : single (genOf G F f hmem (op W)) ≤ GenSet.map (G.op.map b.op) T₁)
-    (z' : Cech.cechTerm (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V))) i)
-    (y : Cech.cechTerm (fam T₁) (R.obj (G.op.obj (op V))) ((ComplexShape.up ℕ).prev i))
+    (z' : Root.Cech.cechTerm (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V))) i)
+    (y : Root.Cech.cechTerm (fam T₁) (R.obj (G.op.obj (op V))) ((ComplexShape.up ℕ).prev i))
     (hv : (((cechDiagram F (G.op.obj (op V))).map (homOfLE hT₁)).f i).hom
         (((singleLeg (genOf G F f hmem (op V))).f i).hom z') =
-      ((Cech.cechComplex (fam T₁) (R.obj (G.op.obj (op V)))).d
+      ((Root.Cech.cechComplex (fam T₁) (R.obj (G.op.obj (op V)))).d
         ((ComplexShape.up ℕ).prev i) i).hom y) :
     (((cechDiagram F (G.op.obj (op W))).map (homOfLE hle)).f i).hom
         (((singleLeg (genOf G F f hmem (op W))).f i).hom
           (CechSemilinear.termMap ((G.op ⋙ R).map b.op).hom (f (op V)) (f (op W)) (hf b.op) i
             z')) =
-      (((Cech.cechComplex (fam (GenSet.map (G.op.map b.op) T₁)) (R.obj (G.op.obj (op W)))).d
+      (((Root.Cech.cechComplex (fam (GenSet.map (G.op.map b.op) T₁)) (R.obj (G.op.obj (op W)))).d
         ((ComplexShape.up ℕ).prev i) i).hom
         (((cechTransport F (G.op.map b.op) T₁).f ((ComplexShape.up ℕ).prev i)).hom y)) := by
   have hsx : single (genOf G F f hmem (op W)) ≤
@@ -336,20 +336,20 @@ include hf in
 of the Čech complex of `f|_V` whose leg is the image of a boundary of a stage. Along every arrow
 of a covering sieve of `V` the restriction of `z'` is a boundary. -/
 theorem exists_mem_sieve_termMap_eq_d (hloc : LocallySpanEq F G J) (i : ℕ) (V : D)
-    (z' : Cech.cechTerm (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V))) i)
-    (hz' : ((Cech.cechComplex (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V)))).d i
+    (z' : Root.Cech.cechTerm (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V))) i)
+    (hz' : ((Root.Cech.cechComplex (genOf G F f hmem (op V)).elts (R.obj (G.op.obj (op V)))).d i
       ((ComplexShape.up ℕ).next i)).hom z' = 0)
     (S₀ : F.GenSet (G.op.obj (op V)))
-    (y₀ : Cech.cechTerm (fam S₀) (R.obj (G.op.obj (op V))) ((ComplexShape.up ℕ).prev i))
+    (y₀ : Root.Cech.cechTerm (fam S₀) (R.obj (G.op.obj (op V))) ((ComplexShape.up ℕ).prev i))
     (hy : (legAt i (genOf G F f hmem (op V))).hom z' =
       (colimit.ι (cechTermDiagram F (G.op.obj (op V)) i) S₀).hom
-        (((Cech.cechComplex (fam S₀) (R.obj (G.op.obj (op V)))).d
+        (((Root.Cech.cechComplex (fam S₀) (R.obj (G.op.obj (op V)))).d
           ((ComplexShape.up ℕ).prev i) i).hom y₀)) :
     ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃W : D⦄ (b : W ⟶ V), S b →
-      ∃ y' : Cech.cechTerm (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))
+      ∃ y' : Root.Cech.cechTerm (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))
           ((ComplexShape.up ℕ).prev i),
         CechSemilinear.termMap ((G.op ⋙ R).map b.op).hom (f (op V)) (f (op W)) (hf b.op) i z' =
-          ((Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d
+          ((Root.Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d
             ((ComplexShape.up ℕ).prev i) i).hom y' := by
   obtain ⟨T₁, hT₁, y₁, hv⟩ :=
     exists_le_cechDiagram_map_singleLeg_eq_d (genOf G F f hmem (op V)) i z' S₀ y₀ hy
@@ -358,13 +358,13 @@ theorem exists_mem_sieve_termMap_eq_d (hloc : LocallySpanEq F G J) (i : ℕ) (V 
   obtain ⟨hle, hqis⟩ := quasiIso_cechDiagram_map_genOf hf hmem b T₁
     ((single_le_iff _ _).1 hT₁) (hspan b hb)
   have hc := cechDiagram_map_singleLeg_termMap_eq_d hf hmem b T₁ i hT₁ hle z' y₁ hv
-  have hcyc₀ : ((Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d i
+  have hcyc₀ : ((Root.Cech.cechComplex (genOf G F f hmem (op W)).elts (R.obj (G.op.obj (op W)))).d i
       ((ComplexShape.up ℕ).next i)).hom
         (CechSemilinear.termMap ((G.op ⋙ R).map b.op).hom (f (op V)) (f (op W)) (hf b.op) i
           z') = 0 :=
     (termMap_cechComplex_d ((G.op ⋙ R).map b.op).hom (f (op V)) (f (op W)) (hf b.op) i _
       z').symm.trans ((congrArg _ hz').trans (map_zero _))
-  have hcyc : ((Cech.cechComplex (fam (single (genOf G F f hmem (op W))))
+  have hcyc : ((Root.Cech.cechComplex (fam (single (genOf G F f hmem (op W))))
       (R.obj (G.op.obj (op W)))).d i ((ComplexShape.up ℕ).next i)).hom
         (((singleLeg (genOf G F f hmem (op W))).f i).hom
           (CechSemilinear.termMap ((G.op ⋙ R).map b.op).hom (f (op V)) (f (op W)) (hf b.op) i
@@ -381,9 +381,9 @@ the Čech differential of the ring of sections there. -/
 theorem cechPresheafComplexNat_d_app_hom_apply {D : Type u} [Category.{u} D]
     (R' : Dᵒᵖ ⥤ CommRingCat.{u}) {r : ℕ} (f : ∀ V : Dᵒᵖ, Fin r → R'.obj V)
     (hf : ∀ {V W : Dᵒᵖ} (a : V ⟶ W) (i : Fin r), (R'.map a).hom (f V i) = f W i) (V : Dᵒᵖ)
-    (i j : ℕ) (z : Cech.cechTerm (f V) (R'.obj V) i) :
+    (i j : ℕ) (z : Root.Cech.cechTerm (f V) (R'.obj V) i) :
     (((CechPresheaf.cechPresheafComplexNat R' f hf).d i j).app V).hom z =
-      ((Cech.cechComplex (f V) (R'.obj V)).d i j).hom z := by
+      ((Root.Cech.cechComplex (f V) (R'.obj V)).d i j).hom z := by
   have hm := (CechPresheaf.cechComplexIsoEvaluation R' f hf V).hom.comm i j
   simp only [CechPresheaf.cechComplexIsoEvaluation] at hm
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom hm) z

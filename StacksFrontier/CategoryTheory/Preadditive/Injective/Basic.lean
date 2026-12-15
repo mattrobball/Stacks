@@ -16,6 +16,7 @@ embeddings (0139).
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0135 CategoryTheory.Injective
 add_to_sga "4 I 7.11" CategoryTheory.Injective
 add_to_stacks 0137 CategoryTheory.Injective.instPiObj
@@ -160,3 +161,4 @@ theorem enoughInjectives_of_hasFunctorialInjectiveEmbeddings
       mono := key (Functor.congr_obj h₁ A).symm (J.obj A).hom (h₂ A) }
 
 end
+end Stacks

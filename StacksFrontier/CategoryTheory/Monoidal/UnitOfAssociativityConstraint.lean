@@ -30,15 +30,17 @@ equivalences.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
 namespace AssociativityConstraint
 
-variable {C : Type u} [Category.{v} C] (T : C × C ⥤ C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (T : C × C ⥤ C)
 
 /-- The tensor product `f ⊗ g : X ⊗ Y ⟶ X' ⊗ Y'` of two morphisms, for `T : C × C ⥤ C`. -/
 def tensorMap {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') : T.obj (X, Y) ⟶ T.obj (X', Y') :=
@@ -69,11 +71,11 @@ def tensorIso {X X' Y Y' : C} (e : X ≅ X') (e' : Y ≅ Y') : T.obj (X, Y) ≅ 
   inv := tensorMap T e.inv e'.inv
 
 lemma sectR_comp_map (Z : C) {X Y : C} (f : X ⟶ Y) :
-    (Prod.sectR Z C ⋙ T).map f = tensorMap T (𝟙 Z) f :=
+    (CategoryTheory.Prod.sectR Z C ⋙ T).map f = tensorMap T (𝟙 Z) f :=
   rfl
 
 lemma sectL_comp_map (Z : C) {X Y : C} (f : X ⟶ Y) :
-    (Prod.sectL C Z ⋙ T).map f = tensorMap T f (𝟙 Z) :=
+    (CategoryTheory.Prod.sectL C Z ⋙ T).map f = tensorMap T f (𝟙 Z) :=
   rfl
 
 end AssociativityConstraint
@@ -84,7 +86,7 @@ open AssociativityConstraint
 `T : C × C ⥤ C`, written `X ⊗ Y = T.obj (X, Y)`: isomorphisms
 `φ_{X,Y,Z} : X ⊗ (Y ⊗ Z) ≅ (X ⊗ Y) ⊗ Z`, functorial in `X`, `Y`, `Z`, satisfying the pentagon axiom
 `φ_{X⊗Y,Z,W} ∘ φ_{X,Y,Z⊗W} = (φ_{X,Y,Z} ⊗ id_W) ∘ φ_{X,Y⊗Z,W} ∘ (id_X ⊗ φ_{Y,Z,W})`. -/
-structure AssociativityConstraint {C : Type u} [Category.{v} C] (T : C × C ⥤ C) where
+structure AssociativityConstraint {C : Type u} [CategoryTheory.Category.{v} C] (T : C × C ⥤ C) where
   /-- The isomorphism `φ_{X,Y,Z} : X ⊗ (Y ⊗ Z) ≅ (X ⊗ Y) ⊗ Z`. -/
   iso (X Y Z : C) : T.obj (X, T.obj (Y, Z)) ≅ T.obj (T.obj (X, Y), Z)
   /-- Functoriality of `φ` in `X`, `Y` and `Z`. -/
@@ -99,13 +101,13 @@ structure AssociativityConstraint {C : Type u} [Category.{v} C] (T : C × C ⥤ 
 
 namespace AssociativityConstraint
 
-variable {C : Type u} [Category.{v} C] {T : C × C ⥤ C} (φ : AssociativityConstraint T)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {T : C × C ⥤ C} (φ : AssociativityConstraint T)
 
 @[reassoc]
 lemma naturality_inv {X X' Y Y' Z Z' : C} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
     tensorMap T (tensorMap T f g) h ≫ (φ.iso X' Y' Z').inv =
       (φ.iso X Y Z).inv ≫ tensorMap T f (tensorMap T g h) := by
-  rw [Iso.eq_inv_comp, ← assoc, ← φ.naturality, assoc, Iso.hom_inv_id, comp_id]
+  rw [CategoryTheory.Iso.eq_inv_comp, ← assoc, ← φ.naturality, assoc, CategoryTheory.Iso.hom_inv_id, comp_id]
 
 /-- A *unit* (Stacks, Section "Monoidal categories") for `(C, T, φ)`: an object `𝟏` with
 isomorphisms `l_X : 𝟏 ⊗ X ≅ X` and `r_X : X ⊗ 𝟏 ≅ X`, functorial in `X`, such that
@@ -130,8 +132,8 @@ structure UnitPair where
   obj : C
   /-- The isomorphism `1 : 𝟏 ⊗ 𝟏 ≅ 𝟏`. -/
   iso : T.obj (obj, obj) ≅ obj
-  isEquivalence_left : (Prod.sectR obj C ⋙ T).IsEquivalence
-  isEquivalence_right : (Prod.sectL C obj ⋙ T).IsEquivalence
+  isEquivalence_left : (CategoryTheory.Prod.sectR obj C ⋙ T).IsEquivalence
+  isEquivalence_right : (CategoryTheory.Prod.sectL C obj ⋙ T).IsEquivalence
 
 namespace MonoidalUnit
 
@@ -146,29 +148,29 @@ lemma mk_eq (l' : ∀ X : C, T.obj (u.obj, X) ≅ X) (r' : ∀ X : C, T.obj (X, 
     (⟨u.obj, l', r', hl', hr', ht'⟩ : φ.MonoidalUnit) = u := by
   obtain ⟨o, l, r, _, _, _⟩ := u
   simp only [MonoidalUnit.mk.injEq, heq_eq_eq, true_and]
-  exact ⟨funext fun X => Iso.ext (hl X), funext fun X => Iso.ext (hr X)⟩
+  exact ⟨funext fun X => CategoryTheory.Iso.ext (hl X), funext fun X => CategoryTheory.Iso.ext (hr X)⟩
 
 lemma l_tensor_hom (X : C) : (u.l (T.obj (u.obj, X))).hom = tensorMap T (𝟙 u.obj) (u.l X).hom := by
-  rw [← cancel_mono (u.l X).hom, u.l_naturality]
+  rw [← CategoryTheory.cancel_mono (u.l X).hom, u.l_naturality]
 
 lemma r_tensor_hom (X : C) : (u.r (T.obj (X, u.obj))).hom = tensorMap T (u.r X).hom (𝟙 u.obj) := by
-  rw [← cancel_mono (u.r X).hom, u.r_naturality]
+  rw [← CategoryTheory.cancel_mono (u.r X).hom, u.r_naturality]
 
 /-- The isomorphism `𝟭 C ≅ L`, `L : X ↦ 𝟏 ⊗ X`, given by `l`. -/
-def leftIso : 𝟭 C ≅ Prod.sectR u.obj C ⋙ T :=
-  (NatIso.ofComponents (fun X => u.l X) (fun f => by
+def leftIso : 𝟭 C ≅ CategoryTheory.Prod.sectR u.obj C ⋙ T :=
+  (CategoryTheory.NatIso.ofComponents (fun X => u.l X) (fun f => by
     rw [sectR_comp_map]; exact u.l_naturality f)).symm
 
 /-- The isomorphism `𝟭 C ≅ R`, `R : X ↦ X ⊗ 𝟏`, given by `r`. -/
-def rightIso : 𝟭 C ≅ Prod.sectL C u.obj ⋙ T :=
-  (NatIso.ofComponents (fun X => u.r X) (fun f => by
+def rightIso : 𝟭 C ≅ CategoryTheory.Prod.sectL C u.obj ⋙ T :=
+  (CategoryTheory.NatIso.ofComponents (fun X => u.r X) (fun f => by
     rw [sectL_comp_map]; exact u.r_naturality f)).symm
 
-lemma isEquivalence_left : (Prod.sectR u.obj C ⋙ T).IsEquivalence :=
-  Functor.isEquivalence_of_iso u.leftIso
+lemma isEquivalence_left : (CategoryTheory.Prod.sectR u.obj C ⋙ T).IsEquivalence :=
+  CategoryTheory.Functor.isEquivalence_of_iso u.leftIso
 
-lemma isEquivalence_right : (Prod.sectL C u.obj ⋙ T).IsEquivalence :=
-  Functor.isEquivalence_of_iso u.rightIso
+lemma isEquivalence_right : (CategoryTheory.Prod.sectL C u.obj ⋙ T).IsEquivalence :=
+  CategoryTheory.Functor.isEquivalence_of_iso u.rightIso
 
 /-- The pair `(𝟏, r_𝟏)` attached to a unit `(𝟏, l, r)`. -/
 def toUnitPair : UnitPair T where
@@ -179,7 +181,7 @@ def toUnitPair : UnitPair T where
 
 /-- The monoidal category structure on `C` given by `T`, `φ⁻¹` and a unit `(𝟏, l, r)`. -/
 @[implicit_reducible]
-def monoidalCategoryStruct : MonoidalCategoryStruct C where
+def monoidalCategoryStruct : CategoryTheory.MonoidalCategoryStruct C where
   tensorObj X Y := T.obj (X, Y)
   whiskerLeft X _ _ f := tensorMap T (𝟙 X) f
   whiskerRight f Y := tensorMap T f (𝟙 Y)
@@ -191,9 +193,9 @@ def monoidalCategoryStruct : MonoidalCategoryStruct C where
 
 /-- The monoidal category structure on `C` given by `T`, `φ⁻¹` and a unit `(𝟏, l, r)`. -/
 @[implicit_reducible]
-def monoidalCategory : MonoidalCategory C :=
+def monoidalCategory : CategoryTheory.MonoidalCategory C :=
   letI := u.monoidalCategoryStruct
-  MonoidalCategory.ofTensorHom
+  CategoryTheory.MonoidalCategory.ofTensorHom
     (id_tensorHom_id := fun X Y => tensorMap_id T X Y)
     (id_tensorHom := fun _ _ _ _ => rfl)
     (tensorHom_id := fun _ _ => rfl)
@@ -209,19 +211,19 @@ def monoidalCategory : MonoidalCategory C :=
           tensorMap T (𝟙 X) (φ.iso Y Z W).inv =
         (φ.iso (T.obj (X, Y)) Z W).inv ≫ (φ.iso X Y (T.obj (Z, W))).inv
       have h : φ.iso X Y (T.obj (Z, W)) ≪≫ φ.iso (T.obj (X, Y)) Z W =
-          tensorIso T (Iso.refl X) (φ.iso Y Z W) ≪≫ φ.iso X (T.obj (Y, Z)) W ≪≫
-            tensorIso T (φ.iso X Y Z) (Iso.refl W) := Iso.ext (φ.pentagon X Y Z W)
-      have := congrArg Iso.inv h
-      simp only [Iso.trans_inv, tensorIso_inv, Iso.refl_inv, assoc] at this
+          tensorIso T (CategoryTheory.Iso.refl X) (φ.iso Y Z W) ≪≫ φ.iso X (T.obj (Y, Z)) W ≪≫
+            tensorIso T (φ.iso X Y Z) (CategoryTheory.Iso.refl W) := CategoryTheory.Iso.ext (φ.pentagon X Y Z W)
+      have := congrArg CategoryTheory.Iso.inv h
+      simp only [CategoryTheory.Iso.trans_inv, tensorIso_inv, CategoryTheory.Iso.refl_inv, assoc] at this
       exact this.symm)
     (triangle := fun X Y => by
       change (φ.iso X u.obj Y).inv ≫ tensorMap T (𝟙 X) (u.l Y).hom =
         tensorMap T (u.r X).hom (𝟙 Y)
-      rw [← u.triangle, Iso.inv_hom_id_assoc])
+      rw [← u.triangle, CategoryTheory.Iso.inv_hom_id_assoc])
 
 lemma l_obj_eq_r_obj : (u.l u.obj).hom = (u.r u.obj).hom := by
-  let _ : MonoidalCategory C := u.monoidalCategory
-  exact MonoidalCategory.unitors_equal
+  let _ : CategoryTheory.MonoidalCategory C := u.monoidalCategory
+  exact CategoryTheory.MonoidalCategory.unitors_equal
 
 end MonoidalUnit
 
@@ -230,33 +232,33 @@ namespace UnitPair
 variable {φ} (p : UnitPair T)
 
 lemma mk_eq (e : T.obj (p.obj, p.obj) ≅ p.obj)
-    (hL : (Prod.sectR p.obj C ⋙ T).IsEquivalence) (hR : (Prod.sectL C p.obj ⋙ T).IsEquivalence)
+    (hL : (CategoryTheory.Prod.sectR p.obj C ⋙ T).IsEquivalence) (hR : (CategoryTheory.Prod.sectL C p.obj ⋙ T).IsEquivalence)
     (h : e.hom = p.iso.hom) :
     (⟨p.obj, e, hL, hR⟩ : UnitPair T) = p := by
   obtain ⟨o, e', _, _⟩ := p
   simp only [UnitPair.mk.injEq, true_and]
-  exact heq_of_eq (Iso.ext h)
+  exact heq_of_eq (CategoryTheory.Iso.ext h)
 
 /-- `L : X ↦ 𝟏 ⊗ X` is fully faithful. -/
-def fullyFaithfulLeft : (Prod.sectR p.obj C ⋙ T).FullyFaithful :=
+def fullyFaithfulLeft : (CategoryTheory.Prod.sectR p.obj C ⋙ T).FullyFaithful :=
   haveI := p.isEquivalence_left
-  Functor.FullyFaithful.ofFullyFaithful _
+  CategoryTheory.Functor.FullyFaithful.ofFullyFaithful _
 
 /-- `R : X ↦ X ⊗ 𝟏` is fully faithful. -/
-def fullyFaithfulRight : (Prod.sectL C p.obj ⋙ T).FullyFaithful :=
+def fullyFaithfulRight : (CategoryTheory.Prod.sectL C p.obj ⋙ T).FullyFaithful :=
   haveI := p.isEquivalence_right
-  Functor.FullyFaithful.ofFullyFaithful _
+  CategoryTheory.Functor.FullyFaithful.ofFullyFaithful _
 
 variable (φ)
 
 /-- The isomorphism `l_X : 𝟏 ⊗ X ≅ X` characterized by `id_𝟏 ⊗ l_X = (1 ⊗ id_X) ∘ φ_{𝟏,𝟏,X}`. -/
 def l (X : C) : T.obj (p.obj, X) ≅ X :=
-  p.fullyFaithfulLeft.preimageIso (φ.iso p.obj p.obj X ≪≫ tensorIso T p.iso (Iso.refl X))
+  p.fullyFaithfulLeft.preimageIso (φ.iso p.obj p.obj X ≪≫ tensorIso T p.iso (CategoryTheory.Iso.refl X))
 
 /-- The isomorphism `r_X : X ⊗ 𝟏 ≅ X` characterized by
 `r_X ⊗ id_𝟏 = (id_X ⊗ 1) ∘ φ_{X,𝟏,𝟏}⁻¹`. -/
 def r (X : C) : T.obj (X, p.obj) ≅ X :=
-  p.fullyFaithfulRight.preimageIso ((φ.iso X p.obj p.obj).symm ≪≫ tensorIso T (Iso.refl X) p.iso)
+  p.fullyFaithfulRight.preimageIso ((φ.iso X p.obj p.obj).symm ≪≫ tensorIso T (CategoryTheory.Iso.refl X) p.iso)
 
 lemma tensorMap_l (X : C) :
     tensorMap T (𝟙 p.obj) (p.l φ X).hom =
@@ -294,28 +296,28 @@ lemma r_naturality {X Y : C} (f : X ⟶ Y) :
 
 lemma l_tensor_hom (X : C) :
     (p.l φ (T.obj (p.obj, X))).hom = tensorMap T (𝟙 p.obj) (p.l φ X).hom := by
-  rw [← cancel_mono (p.l φ X).hom, p.l_naturality]
+  rw [← CategoryTheory.cancel_mono (p.l φ X).hom, p.l_naturality]
 
 /-- The triangle axiom for `Y` of the form `𝟏 ⊗ W`. -/
 lemma triangle_tensor (X W : C) :
     (φ.iso X p.obj (T.obj (p.obj, W))).hom ≫ tensorMap T (p.r φ X).hom (𝟙 _) =
       tensorMap T (𝟙 X) (p.l φ (T.obj (p.obj, W))).hom := by
-  rw [l_tensor_hom, tensorMap_l, ← cancel_mono (φ.iso X p.obj W).hom, assoc]
+  rw [l_tensor_hom, tensorMap_l, ← CategoryTheory.cancel_mono (φ.iso X p.obj W).hom, assoc]
   have h₁ := φ.naturality (p.r φ X).hom (𝟙 p.obj) (𝟙 W)
   rw [tensorMap_id] at h₁
   rw [h₁, reassoc_of% (φ.pentagon X p.obj p.obj W), tensorMap_id_comp, assoc,
     φ.naturality (𝟙 X) p.iso.hom (𝟙 W), tensorMap_comp_tensorMap, tensorMap_r,
-    Iso.hom_inv_id_assoc]
+    CategoryTheory.Iso.hom_inv_id_assoc]
   simp
 
 lemma triangle (X Y : C) :
     (φ.iso X p.obj Y).hom ≫ tensorMap T (p.r φ X).hom (𝟙 Y) =
       tensorMap T (𝟙 X) (p.l φ Y).hom := by
   have := p.isEquivalence_left
-  let i : T.obj (p.obj, (Prod.sectR p.obj C ⋙ T).objPreimage Y) ≅ Y :=
-    (Prod.sectR p.obj C ⋙ T).objObjPreimageIso Y
-  rw [← cancel_epi (tensorIso T (Iso.refl X) (tensorIso T (Iso.refl p.obj) i)).hom]
-  simp only [tensorIso_hom, Iso.refl_hom]
+  let i : T.obj (p.obj, (CategoryTheory.Prod.sectR p.obj C ⋙ T).objPreimage Y) ≅ Y :=
+    (CategoryTheory.Prod.sectR p.obj C ⋙ T).objObjPreimageIso Y
+  rw [← CategoryTheory.cancel_epi (tensorIso T (CategoryTheory.Iso.refl X) (tensorIso T (CategoryTheory.Iso.refl p.obj) i)).hom]
+  simp only [tensorIso_hom, CategoryTheory.Iso.refl_hom]
   have e₁ : tensorMap T (tensorMap T (𝟙 X) (𝟙 p.obj)) i.hom ≫ tensorMap T (p.r φ X).hom (𝟙 Y) =
       tensorMap T (p.r φ X).hom (𝟙 _) ≫ tensorMap T (𝟙 X) i.hom := by
     simp
@@ -350,11 +352,11 @@ def unitEquivUnitPair : φ.MonoidalUnit ≃ UnitPair T where
       rw [u.toUnitPair.tensorMap_l φ]
       exact u.triangle u.obj X
     · apply u.toUnitPair.tensorMap_r_injective
-      rw [u.toUnitPair.tensorMap_r φ, Iso.inv_comp_eq]
+      rw [u.toUnitPair.tensorMap_r φ, CategoryTheory.Iso.inv_comp_eq]
       exact (congrArg (tensorMap T (𝟙 X)) u.l_obj_eq_r_obj).symm.trans (u.triangle X u.obj).symm
   right_inv p := by
     change (⟨p.obj, p.r φ p.obj, _, _⟩ : UnitPair T) = p
-    refine p.mk_eq _ _ _ (p.tensorMap_r_injective ((cancel_epi (φ.iso p.obj p.obj p.obj).hom).1 ?_))
+    refine p.mk_eq _ _ _ (p.tensorMap_r_injective ((CategoryTheory.cancel_epi (φ.iso p.obj p.obj p.obj).hom).1 ?_))
     rw [p.triangle φ, p.tensorMap_l φ]
 
 lemma unitEquivUnitPair_apply_obj (u : φ.MonoidalUnit) : (φ.unitEquivUnitPair u).obj = u.obj :=
@@ -380,3 +382,4 @@ lemma tensorMap_unitEquivUnitPair_symm_apply_r (p : UnitPair T) (X : C) :
 end AssociativityConstraint
 
 end CategoryTheory
+end Stacks

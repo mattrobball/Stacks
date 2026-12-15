@@ -26,7 +26,9 @@ the source.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
@@ -80,7 +82,7 @@ private theorem exists_algEquiv_of_pi_surjective
   exact ⟨i, ⟨AlgEquiv.ofBijective g
     ⟨g.injective, AlgHom.liftOfSurjective_surjective _ _ _ _ hf⟩⟩⟩
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private theorem isTamelyRamified_of_tensorProduct_surjective
     (A : Type u) (K : Type v) (L : Type w) (M : Type x) (F : Type y)
@@ -322,3 +324,4 @@ theorem exists_isGalois_and_common_extension_isTamelyRamifiedWithRespectTo
 end
 
 end IsDiscreteValuationRing
+end Stacks

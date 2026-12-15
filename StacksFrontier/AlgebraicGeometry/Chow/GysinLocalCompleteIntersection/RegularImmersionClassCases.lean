@@ -77,7 +77,7 @@ def RegularImmersionSmoothBaseChangeCase : Prop :=
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian sP
     letI : IsLocallyNoetherian P' := LocallyOfFiniteType.isLocallyNoetherian (p ≫ sP)
-    letI : IsLocallyNoetherian (pullback i p) :=
+    letI : IsLocallyNoetherian (Limits.pullback i p) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i p ≫ sX)
     completedBivariantRestrictionViaSequence C sX sP i hi p
         (completedVirtualNormalGysinClassOfImmersion C sX sP i hi

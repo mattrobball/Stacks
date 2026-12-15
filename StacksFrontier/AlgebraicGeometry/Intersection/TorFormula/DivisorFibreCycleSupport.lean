@@ -31,9 +31,10 @@ of `W ∩ D` and every `Tor` sheaf of the two structure sheaves are supported in
 * [Stacks Project, Tag 0AZR](https://stacks.math.columbia.edu/tag/0AZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -190,3 +191,4 @@ theorem subschemeCycle_sup_eq_intersectionProductCycle_of_mem_support
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

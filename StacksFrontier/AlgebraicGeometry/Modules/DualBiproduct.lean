@@ -97,8 +97,8 @@ public theorem dualMap_sum {F G : X.Modules} {ι : Type*} (s : Finset ι) (f : �
 
 /-- The bicone on the duals of a family, obtained by dualising a bicone on the family. The two
 families of structure maps are exchanged, since duality is contravariant. -/
-public def dualBicone {ι : Type*} {F : ι → X.Modules} (b : Bicone F) :
-    Bicone (fun j => dualSheaf (F j)) where
+public def dualBicone {ι : Type*} {F : ι → X.Modules} (b : Limits.Bicone F) :
+    Limits.Bicone (fun j => dualSheaf (F j)) where
   pt := dualSheaf b.pt
   π j := dualMap (b.ι j)
   ι j := dualMap (b.π j)
@@ -112,19 +112,19 @@ public def dualBicone {ι : Type*} {F : ι → X.Modules} (b : Bicone F) :
       simp [h]
 
 /-- The vertex of `dualBicone b` is the dual of the vertex of `b`. -/
-@[simp] public theorem dualBicone_pt {ι : Type*} {F : ι → X.Modules} (b : Bicone F) :
+@[simp] public theorem dualBicone_pt {ι : Type*} {F : ι → X.Modules} (b : Limits.Bicone F) :
     (dualBicone b).pt = dualSheaf b.pt := rfl
 
 /-- The `j`-th projection of `dualBicone b` is the dual of the `j`-th inclusion of `b`. -/
-@[simp] public theorem dualBicone_π {ι : Type*} {F : ι → X.Modules} (b : Bicone F) (j : ι) :
+@[simp] public theorem dualBicone_π {ι : Type*} {F : ι → X.Modules} (b : Limits.Bicone F) (j : ι) :
     (dualBicone b).π j = dualMap (b.ι j) := rfl
 
 /-- The `j`-th inclusion of `dualBicone b` is the dual of the `j`-th projection of `b`. -/
-@[simp] public theorem dualBicone_ι {ι : Type*} {F : ι → X.Modules} (b : Bicone F) (j : ι) :
+@[simp] public theorem dualBicone_ι {ι : Type*} {F : ι → X.Modules} (b : Limits.Bicone F) (j : ι) :
     (dualBicone b).ι j = dualMap (b.π j) := rfl
 
 /-- **The dual of a finite biproduct is the biproduct of the duals.** -/
-public def dualBicone_isBilimit {ι : Type*} [Finite ι] {F : ι → X.Modules} (b : Bicone F)
+public def dualBicone_isBilimit {ι : Type*} [Finite ι] {F : ι → X.Modules} (b : Limits.Bicone F)
     (hb : b.IsBilimit) : (dualBicone b).IsBilimit :=
   letI : Fintype ι := Fintype.ofFinite ι
   isBilimitOfTotal _ <| by

@@ -82,10 +82,10 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -97,7 +97,7 @@ variable (X : RingedSite.{u, u, u})
   [HasDerivedCategory.{d}
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O))]
   (T : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d} X)
-  (Hd : DerivedInternalHom.{u, d} X)
+  (Hd : Stacks.AlgebraicGeometry.RingedSite.DerivedInternalHom.{u, d} X)
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
@@ -108,17 +108,17 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
 /-- **The morphism induced on derived internal Homs by an isomorphism in each variable is an
 isomorphism**, with inverse the morphism induced by the two inverses, for a derived internal Hom
 datum at an arbitrary universe of morphisms. -/
-theorem isIso_derivedSheafHomMap_of_isIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomMap_of_isIso
     {A A' B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (a : A' ⟶ A) (b : B ⟶ B') [IsIso a] [IsIso b] :
-    IsIso (derivedSheafHomMap X Hd a b) := by
-  refine ⟨⟨derivedSheafHomMap X Hd (inv a) (inv b), ?_, ?_⟩⟩
-  · refine Eq.trans (derivedSheafHomMap_comp X Hd a b (inv a) (inv b)) ?_
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap X Hd a b) := by
+  refine ⟨⟨Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap X Hd (inv a) (inv b), ?_, ?_⟩⟩
+  · refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap_comp X Hd a b (inv a) (inv b)) ?_
     rw [IsIso.inv_hom_id, IsIso.hom_inv_id]
-    exact derivedSheafHomMap_id X Hd A B
-  · refine Eq.trans (derivedSheafHomMap_comp X Hd (inv a) (inv b) a b) ?_
+    exact Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap_id X Hd A B
+  · refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap_comp X Hd (inv a) (inv b) a b) ?_
     rw [IsIso.hom_inv_id, IsIso.inv_hom_id]
-    exact derivedSheafHomMap_id X Hd A' B'
+    exact Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap_id X Hd A' B'
 
 variable (A B C :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
@@ -128,75 +128,75 @@ complexes.** On a K-flat complex `A` and K-injective complexes `B` and `C`, the 
 Stacks 0A97 is the class of the evaluation morphism of internal Hom complexes of Stacks 0A92,
 conjugated by the comparisons identifying its source with `Tot(SheafHom(B, C) ⊗_O A)` and its
 target with `SheafHom(SheafHom(A, B), C)`. -/
-theorem derivedSheafHomEvaluation_eq_conjugate
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_eq_conjugate
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) [B.IsKInjective] [C.IsKInjective] :
-    derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
+    Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)
         (DerivedCategory.Q.obj C) =
-      (derivedEvaluationSourceComparison X T Hd A B C hA).hom ≫
-        DerivedCategory.Q.map (evaluationMap X A B C) ≫
-          (derivedEvaluationTargetComparison X Hd A B C).inv := by
+      (Stacks.AlgebraicGeometry.RingedSite.derivedEvaluationSourceComparison X T Hd A B C hA).hom ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.evaluationMap X A B C) ≫
+          (Stacks.AlgebraicGeometry.RingedSite.derivedEvaluationTargetComparison X Hd A B C).inv := by
   refine Eq.trans ?_ (Category.assoc _ _ _)
-  exact (Iso.eq_comp_inv _).2 (derivedSheafHomEvaluation_model X T Hd A B C hA)
+  exact (Iso.eq_comp_inv _).2 (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_model X T Hd A B C hA)
 
 /-- **Derived evaluation at representatives is invertible exactly when its complex model is.**
 Both sides of derived evaluation are identified with classes of complexes by isomorphisms, and
 derived evaluation is the class of the evaluation morphism of Stacks 0A92 read through them. -/
-theorem isIso_derivedSheafHomEvaluation_iff_isIso_Q_map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_isIso_Q_map
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) [B.IsKInjective] [C.IsKInjective] :
-    IsIso (derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A)
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A)
         (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj C)) ↔
-      IsIso (DerivedCategory.Q.map (evaluationMap X A B C)) :=
+      IsIso (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.evaluationMap X A B C)) :=
   Iff.trans
-    (Iff.of_eq (congrArg IsIso (derivedSheafHomEvaluation_eq_conjugate X T Hd A B C hA)))
+    (Iff.of_eq (congrArg IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_eq_conjugate X T Hd A B C hA)))
     (Stacks.SheafOfModules.isIso_conjugate_iff _ _ _)
 
 /-- **Derived evaluation at representatives is invertible exactly when its complex model is a
 quasi-isomorphism.** This is the previous criterion with the class of a morphism of complexes
 replaced by the morphism itself, which is the form in which the condition is a statement about
 cohomology sheaves — and hence local on the site. -/
-theorem isIso_derivedSheafHomEvaluation_iff_quasiIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_quasiIso
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) [B.IsKInjective] [C.IsKInjective] :
-    IsIso (derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A)
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd (DerivedCategory.Q.obj A)
         (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj C)) ↔
-      QuasiIso (evaluationMap X A B C) := by
-  rw [isIso_derivedSheafHomEvaluation_iff_isIso_Q_map X T Hd A B C hA,
+      QuasiIso (Stacks.AlgebraicGeometry.RingedSite.evaluationMap X A B C) := by
+  rw [Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_isIso_Q_map X T Hd A B C hA,
     DerivedCategory.isIso_Q_map_iff_quasiIso]
 
 /-- **Invertibility of derived evaluation depends only on the isomorphism classes of its three
 objects.** The three-variable functoriality of Stacks 0A97 exhibits derived evaluation at the new
 objects as a factor of a composite whose other factor and whose total are invertible. The
 intermediate object is contravariant on both sides, so its isomorphism enters inverted. -/
-theorem isIso_derivedSheafHomEvaluation_of_iso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_iso
     {K K' L L' M M' :
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (eK : K ≅ K') (eL : L ≅ L') (eM : M ≅ M')
-    (h : IsIso (derivedSheafHomEvaluation X T Hd K L M)) :
-    IsIso (derivedSheafHomEvaluation X T Hd K' L' M') := by
+    (h : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd K L M)) :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd K' L' M') := by
   have := h
-  have hsrc : IsIso (derivedTensorMap X T
-      (derivedSheafHomMap X Hd eL.inv eM.hom) eK.hom) :=
-    have := isIso_derivedSheafHomMap_of_isIso X Hd eL.inv eM.hom
-    isIso_derivedTensorMap X T _ _
-  have htgt : IsIso (derivedSheafHomMap X Hd
-      (derivedSheafHomMap X Hd eK.hom eL.inv) eM.hom) :=
-    have := isIso_derivedSheafHomMap_of_isIso X Hd eK.hom eL.inv
-    isIso_derivedSheafHomMap_of_isIso X Hd _ _
+  have hsrc : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedTensorMap X T
+      (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap X Hd eL.inv eM.hom) eK.hom) :=
+    have := Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomMap_of_isIso X Hd eL.inv eM.hom
+    Stacks.AlgebraicGeometry.RingedSite.isIso_derivedTensorMap X T _ _
+  have htgt : IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap X Hd
+      (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomMap X Hd eK.hom eL.inv) eM.hom) :=
+    have := Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomMap_of_isIso X Hd eK.hom eL.inv
+    Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomMap_of_isIso X Hd _ _
   exact IsIso.of_isIso_fac_left
-    (derivedSheafHomEvaluation_natural X T Hd eK.hom eL.inv eM.hom)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_natural X T Hd eK.hom eL.inv eM.hom)
 
 /-- **Derived evaluation is invertible as soon as its complex model is a quasi-isomorphism.**
 For arbitrary objects `K`, `L`, `M` of `D(O)` presented by a K-flat complex `A` and K-injective
 complexes `B` and `C`, the morphism of Stacks 0A97 is invertible whenever the evaluation morphism
 of internal Hom complexes of Stacks 0A92 between those complexes is a quasi-isomorphism. -/
-theorem isIso_derivedSheafHomEvaluation_of_quasiIso
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_quasiIso
     (K L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) [B.IsKInjective] [C.IsKInjective]
     (eA : DerivedCategory.Q.obj A ≅ K) (eB : DerivedCategory.Q.obj B ≅ L)
     (eC : DerivedCategory.Q.obj C ≅ M)
-    (h : QuasiIso (evaluationMap X A B C)) :
-    IsIso (derivedSheafHomEvaluation X T Hd K L M) :=
-  isIso_derivedSheafHomEvaluation_of_iso X T Hd eA eB eC
-    ((isIso_derivedSheafHomEvaluation_iff_quasiIso X T Hd A B C hA).2 h)
+    (h : QuasiIso (Stacks.AlgebraicGeometry.RingedSite.evaluationMap X A B C)) :
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation X T Hd K L M) :=
+  Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_of_iso X T Hd eA eB eC
+    ((Stacks.AlgebraicGeometry.RingedSite.isIso_derivedSheafHomEvaluation_iff_quasiIso X T Hd A B C hA).2 h)
 
 end AlgebraicGeometry.RingedSite
 

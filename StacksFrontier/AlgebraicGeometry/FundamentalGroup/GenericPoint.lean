@@ -30,19 +30,21 @@ fundamental group of its spectrum and the homomorphism induced by that inclusion
 * [Stacks Project, Tag 0BQH](https://stacks.math.columbia.edu/tag/0BQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical continuous homomorphism from the absolute Galois group of the function field of
 an irreducible scheme to its étale fundamental group, based at a geometric generic point. -/
 @[stacks 0BQH, sga "7 XIX 1.4" "partial"]
 def galoisToFundamentalGroup
-    (X : Scheme.{u}) [IrreducibleSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [IrreducibleSpace X]
     (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (X.residueField (genericPoint X)) L]
     [IsSepClosure (X.residueField (genericPoint X)) L]
@@ -66,3 +68,4 @@ def galoisToFundamentalGroup
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,18 +32,20 @@ principal (`X` dominates the blowup of `Spec(A)` in `J`). Regular local rings ar
 * [Stacks Project, Tag 0AWX](https://stacks.math.columbia.edu/tag/0AWX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally Noetherian scheme whose non-regular local rings are Gorenstein is Gorenstein:
 regular local rings are Gorenstein ([Stacks, Tag 0AWX]). -/
-theorem isGorenstein_of_forall_not_isRegularLocalRing (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem isGorenstein_of_forall_not_isRegularLocalRing (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (h : ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
       Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x)) : IsGorenstein X where
   isGorensteinLocalRing x := by
@@ -52,15 +54,15 @@ theorem isGorenstein_of_forall_not_isRegularLocalRing (X : Scheme.{u}) [IsLocall
     · exact h x hx
 
 /-- The ring map `A ⟶ 𝒪_{X,x}` of a scheme over `Spec(A)`. -/
-abbrev stalkAlgebraOfSpec (A : Type u) [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+abbrev stalkAlgebraOfSpec (A : Type u) [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (x : X) : A →+* X.presheaf.stalk x :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom
 
 /-- **Some dualizing module of `𝒪_{X,x}` is a quotient of `𝒪_{X,x} ⊗_A ω_A`.** For the dualizing
 module `ω_X` of [Stacks, Tag 0BBU] this says that the canonical map `f^*ω_A ⟶ ω_X` is surjective
 on stalks at `x`, the stalk of `f^*ω_A` being `𝒪_{X,x} ⊗_A ω_A`. -/
 def DualizingQuotientAt (A : Type u) [CommRing A] (ωA : Type u) [AddCommGroup ωA] [Module A ωA]
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (f : X ⟶ Spec (.of A)) (x : X) : Prop :=
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) : Prop :=
   letI : Algebra A (X.presheaf.stalk x) := (stalkAlgebraOfSpec A f x).toAlgebra
   ∃ (ω : Type u) (_ : AddCommGroup ω) (_ : Module (X.presheaf.stalk x) ω),
     Stacks.Duality.IsDualizingRingModule (X.presheaf.stalk x) ω ∧
@@ -72,8 +74,8 @@ from a locally Noetherian integral scheme with `A ⟶ 𝒪_{X,x}` injective. If 
 point `x` the ideal `J 𝒪_{X,x}` is principal and a dualizing module of `𝒪_{X,x}` is a quotient of
 `𝒪_{X,x} ⊗_A ω_A`, then `X` is Gorenstein. -/
 theorem isGorenstein_of_dualizingQuotientAt (A : Type u) [CommRing A] [IsDomain A]
-    (ωA : Type u) [AddCommGroup ωA] [Module A ωA] {X : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsIntegral X] (f : X ⟶ Spec (.of A))
+    (ωA : Type u) [AddCommGroup ωA] [Module A ωA] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (hinj : ∀ x : X, Function.Injective (stalkAlgebraOfSpec A f x))
     (J : Ideal A) (hJ : J ≠ ⊥) (eJ : ωA ≃ₗ[A] J)
     (hprinc : ∀ x : X, ¬ IsRegularLocalRing (X.presheaf.stalk x) →
@@ -90,3 +92,4 @@ theorem isGorenstein_of_dualizingQuotientAt (A : Type u) [CommRing A] [IsDomain 
 end AlgebraicGeometry
 
 end
+end Stacks

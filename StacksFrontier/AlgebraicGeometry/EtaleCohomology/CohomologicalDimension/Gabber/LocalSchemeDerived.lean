@@ -33,13 +33,15 @@ where the restriction of `I` is again injective. Hence
   vanishing of `R^pΨ(𝓖)` from that of `H^p(Spec 𝒪_{X,η}, g⁻¹𝓖)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace Stacks.EtaleCohomology
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -54,7 +56,7 @@ variable {A B E : Type*} [Category* A] [Category* B] [Category* E] [Abelian A] [
 /-- **The derived functors of a composite with an exact functor** ([Stacks, Tag 015M]): if `α`
 is exact and carries injective objects to objects right acyclic for `T`, then
 `R^n(α ⋙ T)(X) ≅ R^nT(α X)`. -/
-def rightDerivedCompObjIsoOfExact (hacyc : ∀ I : A, Injective I → T.rightAcyclic (α.obj I))
+def rightDerivedCompObjIsoOfExact (hacyc : ∀ I : A, Injective I → (rightAcyclic T (α.obj I)))
     (X : A) (n : ℕ) :
     ((α ⋙ T).rightDerived n).obj X ≅ (T.rightDerived n).obj (α.obj X) :=
   (rightDerivedPlusObjIso (α ⋙ T) X n).symm ≪≫
@@ -62,19 +64,20 @@ def rightDerivedCompObjIsoOfExact (hacyc : ∀ I : A, Injective I → T.rightAcy
       ((rightDerivedFunctorPlusCompIsoOfRightAcyclic α T hacyc).app _ ≪≫
         T.rightDerivedFunctorPlus.mapIso
           ((rightDerivedFunctorPlusIsoMapDerivedCategoryPlus α).app _ ≪≫
-            (α.mapDerivedCategoryPlusSingleFunctorIso 0).app X)) ≪≫
+            ((mapDerivedCategoryPlusSingleFunctorIso α 0)).app X)) ≪≫
     rightDerivedPlusObjIso T (α.obj X) n
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {X : Scheme.{u}} (η : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (η : X)
 
 /-- **The inverse image of an injective sheaf to the local scheme is acyclic.** For an injective
 abelian sheaf `I` on `X_ét`, `H^p(Spec 𝒪_{X,η}, g⁻¹I) = 0` for `p > 0`: every class comes from an
@@ -86,7 +89,7 @@ theorem subsingleton_sheafH_localSchemePullback_of_injective
   obtain ⟨V₀, -⟩ := exists_affineOpenNhds_le X η ⊤
   obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
   let W := localAffineEtaleDiagram η V₀
-  let D := W ⋙ Scheme.Etale.forget X ⋙ Over.forget X
+  let D := W ⋙ AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X
   let s : ∀ i, D.obj i ⟶ X := fun i => (W.obj i).hom
   have hs : ∀ {i j : (LocalAffineIndex η V₀)ᵒᵖ} (a : i ⟶ j), s i = D.map a ≫ s j :=
     fun a => ((W.map a).w.trans (Category.comp_id _)).symm
@@ -101,7 +104,7 @@ theorem subsingleton_sheafH_localSchemePullback_of_injective
     (fun i => (localAffineCone_π_app_comp η V₀ i).symm) (q + 1) z
   have : Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((etaleAbelianInverseImage.{u, u + 1} (s i)).obj I) (q + 1)) := by
-    have : Etale (s i) := (W.obj i).prop
+    have : AlgebraicGeometry.Etale (s i) := (W.obj i).prop
     have hJ : Injective ((smallEtalePullbackAb (s i)).obj I) :=
       (smallEtalePullbackAb (s i)).injective_obj_of_injective hI
     refine (subsingleton_H_iff_of_iso
@@ -114,8 +117,8 @@ theorem subsingleton_sheafH_localSchemePullback_of_injective
 /-- **`g⁻¹` carries injective sheaves to sheaves acyclic for global sections.** -/
 theorem rightAcyclic_localSchemePullback (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hI : Injective I) :
-    (Sheaf.Γ (Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1}).rightAcyclic
-      ((smallEtalePullbackAb (X.fromSpecStalk η)).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1})
+      ((smallEtalePullbackAb (X.fromSpecStalk η)).obj I)) := by
   rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   exact (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{u + 1, u,
@@ -125,9 +128,9 @@ theorem rightAcyclic_localSchemePullback (I : Sheaf X.smallEtaleTopology AddComm
 def localSchemeSectionsRightDerivedIso (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (p : ℕ) :
     ((localSchemeSections η).rightDerived p).obj G ≅
-      ((Sheaf.Γ (Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1}).rightDerived
+      ((Sheaf.Γ (AlgebraicGeometry.Spec (X.presheaf.stalk η)).smallEtaleTopology AddCommGrpCat.{u + 1}).rightDerived
         p).obj ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G) :=
-  Functor.rightDerivedCompObjIsoOfExact _ _ (rightAcyclic_localSchemePullback η) G p
+  CategoryTheory.Functor.rightDerivedCompObjIsoOfExact _ _ (rightAcyclic_localSchemePullback η) G p
 
 /-- **Vanishing of `R^pΨ(𝓖)` from that of `H^p(Spec 𝒪_{X,η}, g⁻¹𝓖)`.** -/
 theorem isZero_rightDerived_localSchemeSections_of_subsingleton
@@ -141,3 +144,4 @@ theorem isZero_rightDerived_localSchemeSections_of_subsingleton
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

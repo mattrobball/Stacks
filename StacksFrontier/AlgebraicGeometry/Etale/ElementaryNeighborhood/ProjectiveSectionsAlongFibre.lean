@@ -87,10 +87,11 @@ different morphisms.
 * [Stacks Project, Tag 05A3](https://stacks.math.columbia.edu/tag/05A3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -142,11 +143,11 @@ lemma sigma_sections_bijective {ι : Type u} (B : ι → Scheme.{u})
 coproduct is the pullback along that component's own morphism. -/
 def componentModuleIso {ι : Type u} (Y : ι → Scheme.{u})
     {X : Scheme.{u}} (g₀ : ∀ i, Y i ⟶ X) (F : X.Modules) (i : ι) :
-    let g : (∐ Y) ⟶ X := Sigma.desc g₀
+    let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
     let j : Y i ⟶ ∐ Y := Sigma.ι Y i
     (((Scheme.Modules.pullback g).obj F).restrict j) ≅
       (Scheme.Modules.pullback (g₀ i)).obj F := by
-  let g : (∐ Y) ⟶ X := Sigma.desc g₀
+  let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
   let j : Y i ⟶ ∐ Y := Sigma.ι Y i
   let M := (Scheme.Modules.pullback g).obj F
   let e₁ : M.restrict j ≅ (Scheme.Modules.pullback j).obj M :=
@@ -163,11 +164,11 @@ def componentModuleIso {ι : Type u} (Y : ι → Scheme.{u})
 global sections of the pullback along that component's morphism. -/
 def componentSectionIso {ι : Type u} (Y : ι → Scheme.{u})
     {X : Scheme.{u}} (g₀ : ∀ i, Y i ⟶ X) (F : X.Modules) (i : ι) :
-    let g : (∐ Y) ⟶ X := Sigma.desc g₀
+    let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
     let j : Y i ⟶ ∐ Y := Sigma.ι Y i
     let M := (Scheme.Modules.pullback g).obj F
     Γ(M, j ''ᵁ ⊤) ≅ Γ((Scheme.Modules.pullback (g₀ i)).obj F, ⊤) := by
-  let g : (∐ Y) ⟶ X := Sigma.desc g₀
+  let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
   let j : Y i ⟶ ∐ Y := Sigma.ι Y i
   let M := (Scheme.Modules.pullback g).obj F
   let e := componentModuleIso Y g₀ F i
@@ -197,11 +198,11 @@ functions. -/
 lemma componentSectionIso_smul {ι : Type u} (Y : ι → Scheme.{u})
     {X : Scheme.{u}} (g₀ : ∀ i, Y i ⟶ X) (F : X.Modules) (i : ι)
     (r : Γ(∐ Y, Sigma.ι Y i ''ᵁ ⊤))
-    (x : Γ((Scheme.Modules.pullback (Sigma.desc g₀)).obj F, Sigma.ι Y i ''ᵁ ⊤)) :
+    (x : Γ((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F, Sigma.ι Y i ''ᵁ ⊤)) :
     (componentSectionIso Y g₀ F i).hom (r • x) =
       ((Sigma.ι Y i).appIso ⊤).hom r • (componentSectionIso Y g₀ F i).hom x := by
   let j : Y i ⟶ ∐ Y := Sigma.ι Y i
-  let M := (Scheme.Modules.pullback (Sigma.desc g₀)).obj F
+  let M := (Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F
   let e := componentModuleIso Y g₀ F i
   change (e.hom.app ⊤) ((M.restrictAppIso j ⊤).inv (r • x)) =
     (j.appIso ⊤).hom r • (e.hom.app ⊤) ((M.restrictAppIso j ⊤).inv x)
@@ -216,14 +217,14 @@ lemma componentSectionMap_smul {ι : Type u} (Y : ι → Scheme.{u})
     (k : Y i ⟶ B) (b : B ⟶ T)
     (hcomm : Sigma.ι Y i ≫ h = k ≫ b)
     (r : Γ(T, ⊤))
-    (x : Γ((Scheme.Modules.pullback (Sigma.desc g₀)).obj F, ⊤)) :
-    let M := (Scheme.Modules.pullback (Sigma.desc g₀)).obj F
+    (x : Γ((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F, ⊤)) :
+    let M := (Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F
     let j : Y i ⟶ ∐ Y := Sigma.ι Y i
     let q (z : Γ(M, ⊤)) :=
       (componentSectionIso Y g₀ F i).hom
         (M.presheaf.map (homOfLE (le_top : j ''ᵁ ⊤ ≤ ⊤)).op z)
     q (h.appTop.hom r • x) = k.appTop.hom (b.appTop.hom r) • q x := by
-  let M := (Scheme.Modules.pullback (Sigma.desc g₀)).obj F
+  let M := (Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F
   let j : Y i ⟶ ∐ Y := Sigma.ι Y i
   let O : (∐ Y).Opens := j ''ᵁ ⊤
   let res : Γ(M, ⊤) ⟶ Γ(M, O) := M.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op
@@ -249,14 +250,14 @@ lemma componentSectionMap_smul {ι : Type u} (Y : ι → Scheme.{u})
 coproduct is bijective. -/
 lemma componentSectionMap_bijective {ι : Type u} (Y : ι → Scheme.{u})
     {X : Scheme.{u}} (g₀ : ∀ i, Y i ⟶ X) (F : X.Modules) :
-    Function.Bijective (fun (x : Γ((Scheme.Modules.pullback (Sigma.desc g₀)).obj F, ⊤))
+    Function.Bijective (fun (x : Γ((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F, ⊤))
       (i : ι) =>
       (componentSectionIso Y g₀ F i).hom
-        (((Scheme.Modules.pullback (Sigma.desc g₀)).obj F).presheaf.map
+        (((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F).presheaf.map
           (homOfLE (le_top : Sigma.ι Y i ''ᵁ ⊤ ≤ ⊤)).op x)) := by
   exact (Function.Bijective.piMap fun i =>
     ConcreteCategory.bijective_of_isIso (componentSectionIso Y g₀ F i).hom).comp
-    (sigma_sections_bijective Y ((Scheme.Modules.pullback (Sigma.desc g₀)).obj F))
+    (sigma_sections_bijective Y ((Scheme.Modules.pullback (Limits.Sigma.desc g₀)).obj F))
 
 /-- Global sections of the pullback to a finite coproduct are projective over an external base
 when the sections on every component are. -/
@@ -268,14 +269,14 @@ private theorem projective_sections_sigma
       let N := Γ((Scheme.Modules.pullback (g₀ i)).obj F, ⊤)
       letI : Module Γ(T, ⊤) N := Module.compHom N (h₀ i).appTop.hom
       Module.Projective Γ(T, ⊤) N) :
-    let g : (∐ Y) ⟶ X := Sigma.desc g₀
-    let h : (∐ Y) ⟶ T := Sigma.desc h₀
+    let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
+    let h : (∐ Y) ⟶ T := Limits.Sigma.desc h₀
     let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
     letI : Module Γ(T, ⊤) N := Module.compHom N h.appTop.hom
     Module.Projective Γ(T, ⊤) N := by
   classical
-  let g : (∐ Y) ⟶ X := Sigma.desc g₀
-  let h : (∐ Y) ⟶ T := Sigma.desc h₀
+  let g : (∐ Y) ⟶ X := Limits.Sigma.desc g₀
+  let h : (∐ Y) ⟶ T := Limits.Sigma.desc h₀
   let M := (Scheme.Modules.pullback g).obj F
   let R := Γ(T, ⊤)
   let N := Γ(M, ⊤)
@@ -524,7 +525,7 @@ private theorem chart_baseChange {Y₀ V A X : Scheme.{u}} [IsAffine Y₀] [IsAf
     (hproj : let M := Γ((Scheme.Modules.pullback g₀).obj F, ⊤)
       letI : Module Γ(V, ⊤) M := Module.compHom M p.appTop.hom
       Module.Projective Γ(V, ⊤) M) :
-    IsAffine (pullback p a) ∧ Etale (pullback.fst p a ≫ g₀) ∧
+    IsAffine (Limits.pullback p a) ∧ Etale (pullback.fst p a ≫ g₀) ∧
       (let N := Γ((Scheme.Modules.pullback (pullback.fst p a ≫ g₀)).obj F, ⊤)
        letI : Module Γ(A, ⊤) N := Module.compHom N (pullback.snd p a).appTop.hom
        Module.Projective Γ(A, ⊤) N) := by
@@ -573,7 +574,7 @@ theorem exists_elementary_pointed_projective_cover
   have hVa (i : t) : IsAffine (V i).scheme := (hlocal i).2.1
   have hg₀ (i : t) : Etale (g₀ i) := (hlocal i).2.2.2.1
   have hbc (i : t) := chart_baseChange (p₀ i) (a i) (g₀ i) F (hlocal i).2.2.2.2.2
-  let Y₁ (i : t) : Scheme.{u} := pullback (p₀ i) (a i)
+  let Y₁ (i : t) : Scheme.{u} := Limits.pullback (p₀ i) (a i)
   let h₁ (i : t) : Y₁ i ⟶ A.scheme := pullback.snd (p₀ i) (a i)
   let r₁ (i : t) : Y₁ i ⟶ Y₀ i := pullback.fst (p₀ i) (a i)
   let g₁ (i : t) : Y₁ i ⟶ X := r₁ i ≫ g₀ i
@@ -581,8 +582,8 @@ theorem exists_elementary_pointed_projective_cover
   have hY : IsAffine Y := by
     have : ∀ i : t, IsAffine (Y₁ i) := fun i => (hbc i).1
     infer_instance
-  let h : Y ⟶ A.scheme := Sigma.desc h₁
-  let g : Y ⟶ X := Sigma.desc g₁
+  let h : Y ⟶ A.scheme := Limits.Sigma.desc h₁
+  let g : Y ⟶ X := Limits.Sigma.desc g₁
   have hg : Etale g := by
     have : ∀ i : t, Etale (g₁ i) := fun i => (hbc i).2.1
     let : IsZariskiLocalAtSource @Etale := HasRingHomProperty.instIsZariskiLocalAtSource
@@ -645,3 +646,4 @@ theorem exists_elementaryEtaleNeighborhood_projective_sections_along_fibre
 end AlgebraicGeometry
 
 end
+end Stacks

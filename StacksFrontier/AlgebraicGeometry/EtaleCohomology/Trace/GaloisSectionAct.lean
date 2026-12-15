@@ -148,7 +148,7 @@ def etaleFiberLift :
 `(pr₁, r ∘ pr₂) : U ×_Z T ⟶ U ×_Z W` is `(pr₁, r ∘ pr₂) : V ×_Z T ⟶ V ×_Z W` followed by
 `φ ×_Z W`. -/
 lemma etaleFiberLift_naturality_aux {V : Z.Etale} (φ : V ⟶ U)
-    (m : pullback V.hom p ⟶ pullback U.hom p)
+    (m : Limits.pullback V.hom p ⟶ Limits.pullback U.hom p)
     (hm₁ : m ≫ pullback.fst U.hom p = pullback.fst V.hom p ≫ φ.left)
     (hm₂ : m ≫ pullback.snd U.hom p = pullback.snd V.hom p) :
     m ≫ pullback.lift (pullback.fst U.hom p) (pullback.snd U.hom p ≫ r)
@@ -183,7 +183,7 @@ lemma etaleFiberLift_naturality {V : Z.Etale} (φ : V ⟶ U) :
 `(pr₁, r ∘ pr₂) : U ×_Z T ⟶ U ×_Z W` is `r'` followed by `(id, t) : U ⟶ U ×_Z W`, when
 `r = t ∘ r'`. -/
 lemma smallEtaleBaseChangeLift_comp_etaleFiberLift_aux (t : U ⟶ W) {r' : T ⟶ U.left}
-    (hrt : r' ≫ t.left = r) (m : T ⟶ pullback U.hom p) (hm₁ : m ≫ pullback.fst U.hom p = r')
+    (hrt : r' ≫ t.left = r) (m : T ⟶ Limits.pullback U.hom p) (hm₁ : m ≫ pullback.fst U.hom p = r')
     (hm₂ : m ≫ pullback.snd U.hom p = 𝟙 T) :
     m ≫ pullback.lift (pullback.fst U.hom p) (pullback.snd U.hom p ≫ r)
         (etaleFiberLift_aux U p hr) =
@@ -545,7 +545,7 @@ variable {k : Type u} [Field k] (Y : Over (Spec (.of k))) (K : Type u) [Field K]
 
 /-- **The morphism `G₁|_{Y_K} ⟶ G₃|_{Y_K}` defined by a section `c` of `G₂` over the finite stage
 `Y_E`**, through the projection `Y_K ⟶ Y_E`. -/
-def fieldStageAct (i : FExt k K) (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
+def fieldStageAct (i : AlgebraicGeometry.FExt k K) (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     (etaleModuleRestrictScalars (Int.castRingHom Λ₁) (fieldBaseChange Y K)).obj
         ((etaleModuleInverseImage.{u, 0} Λ₁ (fieldBaseChangeProj Y K)).obj G₁) ⟶
       (etaleModuleRestrictScalars (Int.castRingHom Λ₃) (fieldBaseChange Y K)).obj
@@ -554,7 +554,7 @@ def fieldStageAct (i : FExt k K) (c : G₂.obj.obj (op ((fieldStageSystem Y K).o
 
 omit [Ring Λ₂] in
 /-- Restricting a section from a stage to itself is the identity. -/
-lemma fieldStageRes_refl {Λ : Type} [Ring Λ] (G : EtaleModules.{u, 0} Λ Y.left) (i : FExt k K)
+lemma fieldStageRes_refl {Λ : Type} [Ring Λ] (G : EtaleModules.{u, 0} Λ Y.left) (i : AlgebraicGeometry.FExt k K)
     (c : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageRes Λ Y K G (le_refl i) c = c := by
   change G.obj.map ((fieldStageSystem Y K).map (homOfLE (le_refl i)).op).op c = c
@@ -563,7 +563,7 @@ lemma fieldStageRes_refl {Λ : Type} [Ring Λ] (G : EtaleModules.{u, 0} Λ Y.lef
   rfl
 
 /-- **On a global section pulled back from a later stage, the morphism is the pairing there.** -/
-theorem fieldStageAct_fieldStageSection {i j : FExt k K} (h : i ≤ j)
+theorem fieldStageAct_fieldStageSection {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (a : G₁.obj.obj (op ((fieldStageSystem Y K).obj (op j)))) :
     (fieldStageAct Y K b i c).hom.app (op (Scheme.Etale.mk (𝟙 (fieldBaseChange Y K))))
@@ -573,7 +573,7 @@ theorem fieldStageAct_fieldStageSection {i j : FExt k K} (h : i ≤ j)
     (fieldStageCone_π_comp_hom Y K (op j)) ((fieldStageCone Y K).w (homOfLE h).op) a
 
 /-- **The morphism does not change when the section is restricted to a later stage.** -/
-theorem fieldStageAct_fieldStageRes {i j : FExt k K} (h : i ≤ j)
+theorem fieldStageAct_fieldStageRes {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageAct Y K b j (fieldStageRes Λ₂ Y K G₂ h c) = fieldStageAct Y K b i c :=
   sectionPairingAct_map _ b _ c ((fieldStageSystem Y K).map (homOfLE h).op)
@@ -582,7 +582,7 @@ theorem fieldStageAct_fieldStageRes {i j : FExt k K} (h : i ≤ j)
 variable [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
 
 /-- **The morphism only depends on the pull back of the section to `Y_K`.** -/
-theorem fieldStageAct_eq {i j : FExt k K} (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
+theorem fieldStageAct_eq {i j : AlgebraicGeometry.FExt k K} (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (c' : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op j))))
     (h : fieldStageSection Λ₂ Y K G₂ i c = fieldStageSection Λ₂ Y K G₂ j c') :
     fieldStageAct Y K b i c = fieldStageAct Y K b j c' := by
@@ -611,7 +611,7 @@ def galoisSectionAct
 theorem galoisSectionAct_eq
     {e : (etaleModuleGlobalSections.{u, 0} Λ₂ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ₂ (fieldBaseChangeProj Y K)).obj G₂)}
-    {i : FExt k K} {c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
+    {i : AlgebraicGeometry.FExt k K} {c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
     (h : ((etaleModuleInverseImage.{u, 0} Λ₂ (fieldBaseChangeProj Y K)).obj G₂).ΓRes
       (op (Scheme.Etale.mk (𝟙 (fieldBaseChange Y K)))) e = fieldStageSection Λ₂ Y K G₂ i c) :
     galoisSectionAct Y K b e = fieldStageAct Y K b i c :=

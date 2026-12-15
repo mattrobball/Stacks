@@ -31,11 +31,12 @@ unique lifts of `S_s → S_t` and of `S_s → H_s ⧸ N H_s`.
 * `Rig.SquareZeroLift.rho_sig`: `ρ_t ∘ σ_{s,t}` is `ρ_s` followed by `H_s → H_t`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -376,3 +377,4 @@ theorem rho_mem (s : Finset (Fin k)) (hs : s.Nonempty) {v : (L s).carrier}
 end Rig.SquareZeroLift
 
 end
+end Stacks

@@ -80,16 +80,16 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   {K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-  (H : SheafHomComplex X K L)
+  (H : Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex X K L)
 
 /-- **A section of the internal Hom complex vanishes as soon as all its evaluations do.** -/
-theorem homSection_eq_zero (U : X.C) (n : ℤ) {f : (H.obj.X n).val.obj (op U)}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homSection_eq_zero (U : X.C) (n : ℤ) {f : (H.obj.X n).val.obj (op U)}
     (h : ∀ (p q : ℤ) (hpq : p + n = q) (V : X.C) (i : V ⟶ U) (x : (K.X p).val.obj (op V)),
-      applyHomSectionOver X H U V i n p q hpq f x = 0) : f = 0 :=
-  homSection_ext X H U n fun p q hpq V i x =>
-    (h p q hpq V i x).trans (applyHomSectionOver_zero_left X H U V i n p q hpq x).symm
+      Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X H U V i n p q hpq f x = 0) : f = 0 :=
+  Stacks.AlgebraicGeometry.RingedSite.homSection_ext X H U n fun p q hpq V i x =>
+    (h p q hpq V i x).trans (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver_zero_left X H U V i n p q hpq x).symm
 
 namespace SheafHomComplex
 
@@ -97,18 +97,18 @@ namespace SheafHomComplex
 target vanishes and every evaluation of a section of the Hom complex on a section in the image
 of the differential of the source vanishes. By the Leibniz rule those two are exactly the two
 summands of the differential. -/
-theorem d_eq_zero (hL : ∀ q q' : ℤ, L.d q q' = 0)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.d_eq_zero (hL : ∀ q q' : ℤ, L.d q q' = 0)
     (hd : ∀ (U V : X.C) (i : V ⟶ U) (n p q : ℤ) (hpq : p + 1 + n = q)
       (f : (H.obj.X n).val.obj (op U)) (x : (K.X p).val.obj (op V)),
-      applyHomSectionOver X H U V i n (p + 1) q hpq f
+      Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X H U V i n (p + 1) q hpq f
         ((K.d p (p + 1)).val.app (op V) x) = 0)
     (n : ℤ) : H.obj.d n (n + 1) = 0 := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun W => ModuleCat.hom_ext
     (LinearMap.ext fun f => ?_))
   obtain ⟨U⟩ := W
-  refine homSection_eq_zero X H U (n + 1) fun p q hpq V i x => ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.homSection_eq_zero X H U (n + 1) fun p q hpq V i x => ?_
   obtain rfl : q = p + n + 1 := by omega
-  refine Eq.trans (applyHomSectionOver_differential X H U V i n p (p + n) (p + n + 1)
+  refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver_differential X H U V i n p (p + n) (p + n + 1)
     rfl rfl f x) ?_
   rw [hd U V i n p (p + n + 1) (by omega) f x, smul_zero, add_zero, hL]
   exact Stacks.SheafOfModules.zero_val_app_apply _ _
@@ -117,16 +117,16 @@ theorem d_eq_zero (hL : ∀ q q' : ℤ, L.d q q' = 0)
 vanishes** when every evaluation of a Hom section on a section in the image of the differential
 of the source *which lands in degree zero* vanishes. The other evaluations land in zero objects,
 so nothing has to be assumed about them. -/
-theorem d_eq_zero_of_single (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (H : SheafHomComplex X K
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.d_eq_zero_of_single (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (H : Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex X K
       ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) 0).obj N))
     (hd : ∀ (U V : X.C) (i : V ⟶ U) (n p : ℤ) (hp : p + 1 + n = 0)
       (f : (H.obj.X n).val.obj (op U)) (x : (K.X p).val.obj (op V)),
-      applyHomSectionOver X H U V i n (p + 1) 0 (by omega) f
+      Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X H U V i n (p + 1) 0 (by omega) f
         ((K.d p (p + 1)).val.app (op V) x) = 0)
     (n : ℤ) : H.obj.d n (n + 1) = 0 := by
-  refine d_eq_zero X H (fun q q' => HomologicalComplex.single_obj_d _ 0 N q q')
+  refine Stacks.AlgebraicGeometry.RingedSite.SheafHomComplex.d_eq_zero X H (fun q q' => HomologicalComplex.single_obj_d _ 0 N q q')
     (fun U V i m p q hpq f x => ?_) n
   by_cases hq : q = 0
   · subst hq

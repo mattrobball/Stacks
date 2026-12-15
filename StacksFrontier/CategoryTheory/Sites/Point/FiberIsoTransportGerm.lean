@@ -37,7 +37,7 @@ variable {SY : Type u₁} [Category.{v₁} SY] {SX : Type u₂} [Category.{v₂}
 /-- The mate of a conjugate: if `Q ≅ L ⋙ P` is the conjugate of an isomorphism
 `SP ⋙ R ≅ SQ` of right adjoints, the composite `Q R ⟶ P L R ⟶ P` with the counit of `L ⊣ R`
 is the transpose of `R(η^P) ≫ θ`. -/
-lemma conjugateIsoEquiv_symm_hom_app_comp_map_counit (M : SX) :
+lemma _root_.Stacks.CategoryTheory.conjugateIsoEquiv_symm_hom_app_comp_map_counit (M : SX) :
     ((conjugateIsoEquiv (adj.comp aP) aQ).symm θ).hom.app (R.obj M) ≫ P.map (adj.counit.app M) =
       (aQ.homEquiv _ _).symm (R.map (aP.unit.app M) ≫ θ.hom.app (P.obj M)) := by
   set γ := (conjugateIsoEquiv (adj.comp aP) aQ).symm θ with hγ
@@ -61,8 +61,8 @@ end CategoryTheory
 
 namespace Stacks.SitePointFiberIso
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.GrothendieckTopology
 
 universe u
 
@@ -154,7 +154,7 @@ lemma sheafFiberIsoOfFiberIsoOfAdj_hom_app_counit_toPresheafFiber (Phi : Point.{
       (pointOfFiberIso Psi e) _ V (e.hom.app V t)).trans ?_
     exact hη (e.hom.app V t)
   have h₂ := ConcreteCategory.congr_hom
-    (conjugateIsoEquiv_symm_hom_app_comp_map_counit adj Phi.skyscraperSheafAdjunction
+    (CategoryTheory.conjugateIsoEquiv_symm_hom_app_comp_map_counit adj Phi.skyscraperSheafAdjunction
       (pointOfFiberIso Psi e).skyscraperSheafAdjunction
       (eqToIso (skyscraperSheafFunctor_eq_of_fiber_eq Phi uf (pointOfFiberIso Psi e) rfl)) F)
     ((pointOfFiberIso Psi e).toPresheafFiber V (e.hom.app V t)

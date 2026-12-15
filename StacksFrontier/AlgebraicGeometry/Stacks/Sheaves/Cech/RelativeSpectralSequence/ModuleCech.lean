@@ -38,8 +38,8 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (p : 𝒰 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : 𝒰 ⥤ 𝒳)
   (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 include hp hq hf in
 /-- Each projection of the relative Čech nerve is continuous for the inherited topologies. -/
@@ -646,7 +646,7 @@ include hp hq hf in
 /-- Each term of the relative Čech nerve of a `1`-morphism of categories fibred in groupoids
 is itself fibred in groupoids over the base. -/
 public lemma tupleProjection_comp_isFiberedInGroupoids (n : ℕ) :
-    (Tuple.projection q f n ⋙ q).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Tuple.projection q f n ⋙ q)) :=
   tuple_isFiberedInGroupoids q f (hf.comp_eq.symm ▸ hp) hq n
 
 omit [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)

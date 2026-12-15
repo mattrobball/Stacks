@@ -26,9 +26,10 @@ Let `i : Z ⟶ X` be a closed quotient morphism of ringed spaces, so that pushfo
 * [Stacks Project, Tag 0A75](https://stacks.math.columbia.edu/tag/0A75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance]
@@ -56,9 +57,9 @@ noncomputable def pushforwardSheafHomComplexIsoSite
     (I : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O)) ℤ) :
     (S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (RingedSite.sheafHomComplex S.closedSite N
+        (AlgebraicGeometry.RingedSite.sheafHomComplex S.closedSite N
           ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≅
-      (RingedSite.sheafHomComplex S.ambientSite
+      (AlgebraicGeometry.RingedSite.sheafHomComplex S.ambientSite
         ((S.siteModulePushforward.mapHomologicalComplex (ComplexShape.up ℤ)).obj N) I).obj :=
   pushforwardSheafHomComplexIso S.pushforwardInternalHom
     (Stacks.SheafOfModules.sheafHomComplexComparison S.X.sheaf) N I
@@ -71,13 +72,14 @@ noncomputable def derivedSheafHomDerivedModulePushforwardIso'
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.closedSite.O)))
     (K : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O))) :
-    ((RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.ambientSite).obj
           (op (S.siteModulePushforward.mapDerivedCategory.obj M))).obj K ≅
       S.siteModulePushforward.mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor S.closedSite).obj (op M)).obj
           (S.siteDerivedSheafHomExactSupport.obj K)) :=
   S.derivedSheafHomDerivedModulePushforwardIso S.pushforwardSheafHomComplexIsoSite M K
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

@@ -21,21 +21,23 @@ images of structure sheaves is matched, section by section, with the module-leve
 * `AlgebraicGeometry.Space.isPushforwardTransposeCompatible_cartesianTransition`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If `F.map e.hom ≫ q = γ ≫ δ` and `F.map p ≫ q = r ≫ m`, then
 `F.map (p ≫ e.inv) ≫ γ ≫ δ = r ≫ m`. Stated separately so that it is applied with every
 intervening object fixed by its arguments. -/
-theorem _root_.CategoryTheory.Functor.map_comp_inv_comp_eq_of_eq {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_inv_comp_eq_of_eq {C D : Type*} [Category C]
     [Category D] (F : C ⥤ D) {a b c : C} {d y z : D} (p : a ⟶ b) (e : c ≅ b) (γ : F.obj c ⟶ d)
     (δ : d ⟶ z) (q : F.obj b ⟶ z) (r : F.obj a ⟶ y) (m : y ⟶ z)
     (hq : F.map e.hom ≫ q = γ ≫ δ) (hp : F.map p ≫ q = r ≫ m) :
@@ -44,7 +46,7 @@ theorem _root_.CategoryTheory.Functor.map_comp_inv_comp_eq_of_eq {C D : Type*} [
     Iso.inv_hom_id, F.map_id, Category.id_comp]
 
 /-- If `e₁.inv ≫ g = m ≫ e₂.inv` then `g ≫ e₂.hom = e₁.hom ≫ m`. -/
-theorem _root_.CategoryTheory.comp_hom_eq_hom_comp_of_inv_comp_eq {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_hom_eq_hom_comp_of_inv_comp_eq {C : Type*} [Category C]
     {A A' B B' : C} (e₁ : A ≅ A') (e₂ : B ≅ B') (g : A ⟶ B) (m : A' ⟶ B')
     (h : e₁.inv ≫ g = m ≫ e₂.inv) : g ≫ e₂.hom = e₁.hom ≫ m := by
   rw [← Iso.inv_comp_eq, ← Category.assoc, h, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -74,8 +76,8 @@ theorem map_pushforwardSquareMap_comp_pushforwardCompIso_hom {Z Z' : AlgebraicSp
   have hnat := pushforwardCompIso_inv_comp_map_pushforwardRingMap B S hS (X := X) (Y := Z') ι'
     (W₁ := overComp B S hS t W) (W₂ := W') (Over.homMk s hw)
   rw [pushforwardSquareMap_eq B S hS t W' W s hw]
-  exact Functor.map_comp_inv_comp_eq_of_eq _ _ _ _ _ _ _ _ hc₁
-    (comp_hom_eq_hom_comp_of_inv_comp_eq _ _ _ _ hnat)
+  exact CategoryTheory.Functor.map_comp_inv_comp_eq_of_eq _ _ _ _ _ _ _ _ hc₁
+    (CategoryTheory.comp_hom_eq_hom_comp_of_inv_comp_eq _ _ _ _ hnat)
 
 /-- `AlgebraicGeometry.Space.map_pushforwardSquareMap_comp_pushforwardCompIso_hom` for any morphism
 over `X` with underlying morphism `s`. -/
@@ -98,7 +100,7 @@ theorem map_pushforwardSquareMap_comp_pushforwardCompIso_hom' {Z Z' : AlgebraicS
 end RingLevel
 
 /-- An `eqToHom` followed by a morphism of sheaves of modules, on sections. -/
-theorem _root_.SheafOfModules.eqToHom_comp_val_app_heq.{w, w', w''} {C : Type w''}
+theorem _root_.Stacks.SheafOfModules.eqToHom_comp_val_app_heq.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M M' N : SheafOfModules.{w} R} (h : M = M') (m : M' ⟶ N) (V : Cᵒᵖ) (z : M.val.obj V)
     (z' : M'.val.obj V) (hz : HEq z z') : HEq ((eqToHom h ≫ m).val.app V z) (m.val.app V z') := by
@@ -107,7 +109,7 @@ theorem _root_.SheafOfModules.eqToHom_comp_val_app_heq.{w, w', w''} {C : Type w'
   rw [eqToHom_refl, Category.id_comp]
 
 /-- An isomorphism of sheaves of modules conjugated by `eqToIso`s, on sections. -/
-theorem _root_.SheafOfModules.eqToIso_trans_trans_eqToIso_hom_val_app_heq.{w, w', w''}
+theorem _root_.Stacks.SheafOfModules.eqToIso_trans_trans_eqToIso_hom_val_app_heq.{w, w', w''}
     {C : Type w''} [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M M' N N' : SheafOfModules.{w} R} (i : M ≅ N') (h : M = M') (e : M' ≅ N) (h' : N = N')
     (hi : i = eqToIso h ≪≫ e ≪≫ eqToIso h') (V : Cᵒᵖ)
@@ -118,7 +120,7 @@ theorem _root_.SheafOfModules.eqToIso_trans_trans_eqToIso_hom_val_app_heq.{w, w'
   simp
 
 /-- A morphism of sheaves of modules followed by an `eqToHom`, on sections. -/
-theorem _root_.SheafOfModules.comp_eqToHom_val_app_heq.{w, w', w''} {C : Type w''}
+theorem _root_.Stacks.SheafOfModules.comp_eqToHom_val_app_heq.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N N' : SheafOfModules.{w} R} (m : M ⟶ N) (h : N = N') (V : Cᵒᵖ) (z : M.val.obj V) :
     HEq ((m ≫ eqToHom h).val.app V z) (m.val.app V z) := by
@@ -127,7 +129,7 @@ theorem _root_.SheafOfModules.comp_eqToHom_val_app_heq.{w, w', w''} {C : Type w'
 
 /-- Components of a natural transformation of functors to sheaves of sets at equal objects, on
 heterogeneously equal sections. -/
-theorem _root_.CategoryTheory.NatTrans.app_hom_app_heq {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.NatTrans.app_hom_app_heq {C D : Type*} [Category C]
     {J : GrothendieckTopology C} [Category D] {F G : D ⥤ Sheaf J (Type u)} (τ : F ⟶ G)
     {P P' : D} (hP : P = P') (V : Cᵒᵖ) {z : (F.obj P).obj.obj V} {z' : (F.obj P').obj.obj V}
     (hz : HEq z z') : HEq ((τ.app P).hom.app V z) ((τ.app P').hom.app V z') := by
@@ -137,28 +139,28 @@ theorem _root_.CategoryTheory.NatTrans.app_hom_app_heq {C D : Type*} [Category C
 
 /-- A morphism of sheaves of sets is heterogeneously equal to a morphism between equal sheaves
 which agrees with it on sections. -/
-theorem _root_.CategoryTheory.Sheaf.hom_heq_of_app {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_heq_of_app {C : Type*} [Category C]
     {J : GrothendieckTopology C} {P Q P' Q' : Sheaf J (Type u)} (hP : P = P') (hQ : Q = Q')
     (f : P ⟶ Q) (f' : P' ⟶ Q')
     (h : ∀ (V : Cᵒᵖ) (x : P.obj.obj V) (x' : P'.obj.obj V), HEq x x' →
       HEq (f.hom.app V x) (f'.hom.app V x')) :
     HEq f f' := by
   subst hP hQ
-  exact heq_of_eq (Sheaf.hom_ext_sections fun V x => eq_of_heq (h V x x HEq.rfl))
+  exact heq_of_eq (CategoryTheory.Sheaf.hom_ext_sections fun V x => eq_of_heq (h V x x HEq.rfl))
 
 /-- The underlying morphism of sheaves of sets of a morphism of sheaves of modules, on a
 section. -/
-theorem _root_.CategoryTheory.Sheaf.moduleSheafFunctor_map_hom_app_heq.{w, w', w''}
+theorem _root_.Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_map_hom_app_heq.{w, w', w''}
     {C : Type w''} [Category.{w'} C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget RingCat.{w})]
     [J.HasSheafCompose (forget AddCommGrpCat.{w})] (R : Sheaf J RingCat.{w})
     {N N' : SheafOfModules.{w} R} (ψ : N ⟶ N') (V : Cᵒᵖ) (x : N.val.obj V) :
-    HEq (((Sheaf.moduleSheafFunctor R).map ψ).hom.app V x) (ψ.val.app V x) :=
+    HEq (((CategoryTheory.Sheaf.moduleSheafFunctor R).map ψ).hom.app V x) (ψ.val.app V x) :=
   HEq.rfl
 
 /-- A functor carries heterogeneously equal morphisms between equal objects to heterogeneously
 equal morphisms. -/
-theorem _root_.CategoryTheory.Functor.map_heq_map {C D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.Functor.map_heq_map {C D : Type*} [Category C] [Category D]
     (F : C ⥤ D) {a b a' b' : C} (ha : a = a') (hb : b = b') {f : a ⟶ b} {f' : a' ⟶ b'}
     (h : HEq f f') : HEq (F.map f) (F.map f') := by
   subst ha hb
@@ -240,18 +242,18 @@ theorem modulePushforwardPushforwardAlgebraIso_hom_val_app_heq {Z : AlgebraicSpa
   refine (heq_of_eq (modulePushforwardCompIso_hom_app_val_app B S hS W.hom ι _ V z')).trans ?_
   refine HEq.trans ?_ (heq_of_eq (congrArg (fun φ => φ.hom.app V z)
     (forgetRing_map_pushforwardCompIso_hom B S hS W.hom ι)).symm)
-  exact NatTrans.app_hom_app_heq (smallToposMorphismTypeU_comp B S hS W.hom ι).hom
+  exact CategoryTheory.NatTrans.app_hom_app_heq (smallToposMorphismTypeU_comp B S hS W.hom ι).hom
     (P' := structureSetSheaf B S hS W.left) rfl V hz.symm
 
 /-- On underlying sheaves of sets, the direct image of modules is the direct image of sheaves of
 sets. -/
 theorem moduleSheafFunctor_map_modulePushforward_map_geometric' {Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Z) {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforward B S hS f).map φ) =
       (smallToposMorphismTypeU B S hS f).pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map φ) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- A morphism of sheaves of modules is, as a morphism of sheaves of sets, heterogeneously equal to
 a morphism of sheaves of sets which agrees with it on heterogeneously equal sections. -/
@@ -259,14 +261,14 @@ private theorem moduleSheafFunctor_map_heq_of_app_heq {C : Type*} [Category C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget RingCat.{u})]
     [J.HasSheafCompose (forget AddCommGrpCat.{u})] (R : Sheaf J RingCat.{u})
     {N N' : SheafOfModules.{u} R} (ψ : N ⟶ N') {P Q : Sheaf J (Type u)}
-    (hP : (Sheaf.moduleSheafFunctor R).obj N = P) (hQ : (Sheaf.moduleSheafFunctor R).obj N' = Q)
+    (hP : (CategoryTheory.Sheaf.moduleSheafFunctor R).obj N = P) (hQ : (CategoryTheory.Sheaf.moduleSheafFunctor R).obj N' = Q)
     (f : P ⟶ Q)
     (h : ∀ (V : Cᵒᵖ) (x : N.val.obj V) (x' : P.obj.obj V), HEq x x' →
       HEq (ψ.val.app V x) (f.hom.app V x')) :
-    HEq ((Sheaf.moduleSheafFunctor R).map ψ) f := by
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor R).map ψ) f := by
   subst hP hQ
-  exact Sheaf.hom_heq_of_app rfl rfl _ _ fun V x x' hx =>
-    (Sheaf.moduleSheafFunctor_map_hom_app_heq R ψ V x).trans (h V x x' hx)
+  exact CategoryTheory.Sheaf.hom_heq_of_app rfl rfl _ _ fun V x x' hx =>
+    (CategoryTheory.Sheaf.moduleSheafFunctor_map_hom_app_heq R ψ V x).trans (h V x x' hx)
 
 /-- On sections, the direct image along `ι'` of the transpose of the base-change transition of a
 cartesian affine square is the direct image of the comparison of the square. -/
@@ -317,10 +319,10 @@ theorem modulePushforward_map_homEquiv_cartesianTransition_val_app_heq {Z : Alge
     (Φ := (smallEtaleRingedToposHom B S hS ι').toToposHom.pushforward)
     (pushforwardSquareMap B S hS g W'.obj W.obj s h.w)
   have hall := (heq_of_eq hgeo).trans
-    ((Functor.map_heq_map (smallToposMorphismTypeU B S hS ι').pushforward rfl rfl hsh).trans
+    ((CategoryTheory.Functor.map_heq_map (smallToposMorphismTypeU B S hS ι').pushforward rfl rfl hsh).trans
       (heq_of_eq hring.symm))
-  exact (Sheaf.moduleSheafFunctor_map_hom_app_heq (structureRingSheaf B S hS Z) _ V x).symm.trans
-    (Sheaf.hom_app_heq rfl rfl hall V x)
+  exact (CategoryTheory.Sheaf.moduleSheafFunctor_map_hom_app_heq (structureRingSheaf B S hS Z) _ V x).symm.trans
+    (CategoryTheory.Sheaf.hom_app_heq rfl rfl hall V x)
 
 /-- `AlgebraicGeometry.Space.modulePushforward_map_homEquiv_cartesianTransition_val_app_heq`, with
 the transition written as an isomorphism. -/
@@ -360,7 +362,7 @@ theorem modulePushforwardCompIso_hom_app_pushforwardAlgebra_val_app_heq
 
 /-- A composite of morphisms of sheaves of commutative rings agrees on sections with a composite
 of morphisms of sheaves of modules agreeing with it factor by factor. -/
-private theorem _root_.SheafOfModules.comp_val_app_heq_of_aux.{w, w', w''} {C : Type w''}
+private theorem _root_.Stacks.SheafOfModules.comp_val_app_heq_of_aux.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N P : SheafOfModules.{w} R} {M' N' P' : Sheaf J CommRingCat.{w}}
     (f : M ⟶ N) (g : N ⟶ P) (f' : M' ⟶ N') (g' : N' ⟶ P') (V : Cᵒᵖ)
@@ -375,7 +377,7 @@ private theorem _root_.SheafOfModules.comp_val_app_heq_of_aux.{w, w', w''} {C : 
 
 /-- A triple composite of morphisms of sheaves of modules agrees on sections with a triple
 composite of morphisms of sheaves of commutative rings agreeing with it factor by factor. -/
-theorem _root_.SheafOfModules.comp_comp_val_app_heq_of.{w, w', w''} {C : Type w''}
+theorem _root_.Stacks.SheafOfModules.comp_comp_val_app_heq_of.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N P Q : SheafOfModules.{w} R} {M' N' P' Q' : Sheaf J CommRingCat.{w}}
     (f : M ⟶ N) (g : N ⟶ P) (h : P ⟶ Q) (f' : M' ⟶ N') (g' : N' ⟶ P') (h' : P' ⟶ Q')
@@ -391,7 +393,7 @@ theorem _root_.SheafOfModules.comp_comp_val_app_heq_of.{w, w', w''} {C : Type w'
 
 /-- A composite of morphisms of sheaves of commutative rings agrees on sections with a composite
 of morphisms of sheaves of modules agreeing with it factor by factor. -/
-theorem _root_.SheafOfModules.comp_val_app_heq_of.{w, w', w''} {C : Type w''}
+theorem _root_.Stacks.SheafOfModules.comp_val_app_heq_of.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N P : SheafOfModules.{w} R} {M' N' P' : Sheaf J CommRingCat.{w}}
     (f : M ⟶ N) (g : N ⟶ P) (f' : M' ⟶ N') (g' : N' ⟶ P') (V : Cᵒᵖ)
@@ -414,7 +416,7 @@ theorem AlgebraSheaf.right_hom_app_heq_underlyingModuleMap_val_app
   rfl
 
 /-- Morphisms of sheaves of modules agreeing on sections are equal. -/
-theorem _root_.SheafOfModules.hom_ext_of_val_app_heq.{w, w', w''} {C : Type w''}
+theorem _root_.Stacks.SheafOfModules.hom_ext_of_val_app_heq.{w, w', w''} {C : Type w''}
     [Category.{w'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
     {M N : SheafOfModules.{w} R} {f g : M ⟶ N}
     (h : ∀ (V : Cᵒᵖ) (x : M.val.obj V), HEq (f.val.app V x) (g.val.app V x)) : f = g :=
@@ -424,7 +426,7 @@ theorem _root_.SheafOfModules.hom_ext_of_val_app_heq.{w, w', w''} {C : Type w''}
 /-- The right-hand side of the transposition identity, on underlying sheaves of sets. -/
 theorem transpose_rhs_sheaf_heq {Z' : AlgebraicSpaces B S hS} (ι' : Z' ⟶ X)
     (W' : AffineOver B S hS Z') {Y : Over X} (f : Y ⟶ Over.mk (W'.obj.hom ≫ ι')) :
-    HEq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    HEq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePushforwardPushforwardAlgebraIso B S hS ι' W'.obj).hom ≫
           AlgebraSheaf.underlyingModuleMap (pushforwardAlgebraMap B S hS f)))
       ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
@@ -444,13 +446,13 @@ theorem transpose_rhs_sheaf_heq {Z' : AlgebraicSpaces B S hS} (ι' : Z' ⟶ X)
       (pushforwardRingMap B S hS (X := X) (Y := Y) (Z := Over.mk (W'.obj.hom ≫ ι')) f))
     (fun V y y' hy => (AlgebraSheaf.right_hom_app_heq_underlyingModuleMap_val_app B S hS
       (pushforwardAlgebraMap B S hS f) V y' y hy.symm).symm)
-  have hcomp := comp_heq_comp rfl rfl rfl hc hg
-  refine (heq_of_eq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)).trans
+  have hcomp := CategoryTheory.comp_heq_comp rfl rfl rfl hc hg
+  refine (heq_of_eq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)).trans
     (hcomp.trans (heq_of_eq ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget CommRingCat.{u})).map_comp _ _).symm))
 
 /-- The commutativity of a cartesian square, after a further morphism. -/
-theorem _root_.CategoryTheory.comp_comp_eq_of_isPullback {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.comp_comp_eq_of_isPullback {C : Type*} [Category C]
     {Z Z' X P P' : C} (t : Z ⟶ Z') (ι' : Z' ⟶ X) {s : P ⟶ P'} {w : P ⟶ Z} {w' : P' ⟶ Z'}
     (hs : IsPullback s w w' t) : s ≫ w' ≫ ι' = w ≫ t ≫ ι' :=
   (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ ι') hs.w).trans (Category.assoc _ _ _))
@@ -478,7 +480,7 @@ theorem transpose_val_app_heq_ring {Z Z' : AlgebraicSpaces B S hS}
       (((pushforwardCompIso B S hS W'.obj.hom ι').hom ≫
         pushforwardRingMap B S hS (X := X) (Y := Over.mk (W.obj.hom ≫ t ≫ ι'))
           (Z := Over.mk (W'.obj.hom ≫ ι')) f).hom.app V x) := by
-  have hw'' := comp_comp_eq_of_isPullback t ι' hs
+  have hw'' := CategoryTheory.comp_comp_eq_of_isPullback t ι' hs
   have hring := congrArg (fun φ => φ.hom.app V x)
     (map_pushforwardSquareMap_comp_pushforwardCompIso_hom' B S hS t ι' W.obj W'.obj s hs.w hw''
       f hf)
@@ -500,8 +502,8 @@ theorem transpose_rhs_val_app_heq {Z' : AlgebraicSpaces B S hS} (ι' : Z' ⟶ X)
         pushforwardRingMap B S hS (X := X) (Y := Y) (Z := Over.mk (W'.obj.hom ≫ ι')) f).hom.app V x)
       (((modulePushforwardPushforwardAlgebraIso B S hS ι' W'.obj).hom ≫
         AlgebraSheaf.underlyingModuleMap (pushforwardAlgebraMap B S hS f)).val.app V x) :=
-  (Sheaf.hom_app_heq rfl rfl (transpose_rhs_sheaf_heq B S hS ι' W' f) V x).symm.trans
-    (Sheaf.moduleSheafFunctor_map_hom_app_heq (structureRingSheaf B S hS X) _ V x)
+  (CategoryTheory.Sheaf.hom_app_heq rfl rfl (transpose_rhs_sheaf_heq B S hS ι' W' f) V x).symm.trans
+    (CategoryTheory.Sheaf.moduleSheafFunctor_map_hom_app_heq (structureRingSheaf B S hS X) _ V x)
 
 /-- **The transposition identity of a cartesian affine square.**  For algebraic spaces `W` and
 `W'` affine over `Z` and `Z'` forming a cartesian square over `t : Z ⟶ Z'`, the base-change
@@ -524,7 +526,7 @@ theorem isPushforwardTransposeCompatible_cartesianTransition {Z Z' : AlgebraicSp
         (modulePushforwardPushforwardAlgebraIso B S hS (t ≫ ι') W.obj).hom =
     (modulePushforwardPushforwardAlgebraIso B S hS ι' W'.obj).hom ≫
       AlgebraSheaf.underlyingModuleMap (pushforwardAlgebraMap B S hS
-        (Over.homMk s (comp_comp_eq_of_isPullback t ι' hs) :
+        (Over.homMk s (CategoryTheory.comp_comp_eq_of_isPullback t ι' hs) :
           Over.mk (W.obj.hom ≫ t ≫ ι') ⟶ Over.mk (W'.obj.hom ≫ ι'))) := by
   refine SheafOfModules.hom_ext_of_val_app_heq fun V x => ?_
   exact (transpose_val_app_heq_ring B S hS t ι' W W' s hs _ rfl V x).trans
@@ -535,3 +537,4 @@ end ModuleLevel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

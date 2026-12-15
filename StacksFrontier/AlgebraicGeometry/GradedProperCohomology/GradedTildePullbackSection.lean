@@ -324,14 +324,14 @@ of equal degrees with the same underlying element of `B` have the same attached 
 the transport identifying the two degrees. -/
 theorem castHom_gradedTildePullbackSection {m m' : ℕ} (e : m = m') (a : ↥(𝒜 m)) (a' : ↥(𝒜 m'))
     (ha : (a : Bg) = (a' : Bg)) (h : (m : ℤ) = (m' : ℤ)) (V : Opens X.carrier) :
-    _root_.SheafOfModules.castHom
+    SheafOfModules.castHom
         (Stacks.Conormal.gradedPullback f (gradedTildeOf A 𝒜)).piece h (op V)
         ((gradedTildePullbackSection A 𝒜 f a).eval (op V)) =
       (gradedTildePullbackSection A 𝒜 f a').eval (op V) := by
   subst e
   obtain rfl : a = a' := Subtype.ext ha
   obtain rfl : h = rfl := Subsingleton.elim h rfl
-  exact _root_.SheafOfModules.castHom_rfl _ (op V) _
+  exact SheafOfModules.castHom_rfl _ (op V) _
 
 /-- **`a ↦ gradedTildePullbackSection a` is multiplicative.** No degree transport appears: the
 product of a section of degree `k` and one of degree `l` has degree `(k : ℤ) + (l : ℤ)`, which

@@ -26,11 +26,13 @@ compare the function fields of base changes of two schemes with isomorphic funct
   two rings induces an isomorphism of the residue fields of the two localizations.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
 
 namespace IsLocalization.AtPrime
+open scoped _root_.IsLocalization _root_.IsLocalization.AtPrime
 
 variable {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing S] [Ring.KrullDimLE 0 S]
 
@@ -98,3 +100,4 @@ theorem exists_residueField_ringEquiv_of_ringEquiv (ψ : R →+* S) (ψ' : R' �
 end IsLocalization.AtPrime
 
 end
+end Stacks

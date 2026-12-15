@@ -41,13 +41,13 @@ compactification `X` of `U` over `X`, and the map `Ri_!(K|_U) ⟶ K` is the one 
 * [Stacks Project, Tag 0G4Y](https://stacks.math.columbia.edu/tag/0G4Y)
 -/
 
-attribute [local instance] AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
-attribute [local instance] AlgebraicGeometry.full_boundedCoherentToPlusCoh
+attribute [local instance] Stacks.AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
+attribute [local instance] Stacks.AlgebraicGeometry.full_boundedCoherentToPlusCoh
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -59,24 +59,24 @@ universe v u
 
 namespace CategoryTheory.ProSeq
 
-attribute [local instance 10000] CategoryTheory.Functor.hasLeftKanExtension_of_type
-  CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
+attribute [local instance 10000] Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_type
+  Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
 
 variable {𝒟 : Type v} [Category.{v} 𝒟] {𝒟' : Type v} [Category.{v} 𝒟'] (ι : 𝒟 ⥤ 𝒟') [ι.Full]
   [ι.Faithful]
 
 /-- For `ι` fully faithful, morphisms `P ⟶ L` into a constant pro-object are the morphisms
 `ι P ⟶ ι L`: the left Kan extension along `ι` restricts back to the functor extended. -/
-def mapConstEquiv (P : ProSeq 𝒟) (L : 𝒟) :
-    (P ⟶ const.obj L) ≃ ((map ι).obj P ⟶ const.obj (ι.obj L)) :=
-  have := Functor.hasPointwiseLeftKanExtension_of_type ι P.points
-  (homConstEquiv P L).trans ((@asIso _ _ _ _ ((ι.lanUnit.app P.points).app L)
+def _root_.Stacks.CategoryTheory.ProSeq.mapConstEquiv (P : Stacks.CategoryTheory.ProSeq 𝒟) (L : 𝒟) :
+    (P ⟶ Stacks.CategoryTheory.ProSeq.const.obj L) ≃ ((Stacks.CategoryTheory.ProSeq.map ι).obj P ⟶ Stacks.CategoryTheory.ProSeq.const.obj (ι.obj L)) :=
+  have := Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type ι P.points
+  (Stacks.CategoryTheory.ProSeq.homConstEquiv P L).trans ((@asIso _ _ _ _ ((ι.lanUnit.app P.points).app L)
     (Functor.isPointwiseLeftKanExtensionLeftKanExtensionUnit ι P.points
-      (ι.obj L)).isIso_hom_app).toEquiv.trans (homConstEquiv ((map ι).obj P) (ι.obj L)).symm)
+      (ι.obj L)).isIso_hom_app).toEquiv.trans (Stacks.CategoryTheory.ProSeq.homConstEquiv ((Stacks.CategoryTheory.ProSeq.map ι).obj P) (ι.obj L)).symm)
 
 /-- `mapConstEquiv ι P L` sends `φ : P ⟶ const.obj L` to its image `mapConst ι φ` under `map ι`. -/
-theorem mapConstEquiv_apply (P : ProSeq 𝒟) (L : 𝒟) (φ : P ⟶ const.obj L) :
-    mapConstEquiv ι P L φ = mapConst ι φ :=
+theorem _root_.Stacks.CategoryTheory.ProSeq.mapConstEquiv_apply (P : Stacks.CategoryTheory.ProSeq 𝒟) (L : 𝒟) (φ : P ⟶ Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.CategoryTheory.ProSeq.mapConstEquiv ι P L φ = Stacks.CategoryTheory.ProSeq.mapConst ι φ :=
   rfl
 
 end CategoryTheory.ProSeq
@@ -92,7 +92,7 @@ theorem natural_chase_three {𝒞 : Type*} [Category 𝒞] {A A' B B' D D' F F' 
     (h₃ : gd ≫ q' = q ≫ gf) : g₀ ≫ u' ≫ p' ≫ q' = (u ≫ p ≫ q) ≫ gf := by
   rw [reassoc_of% h₁, reassoc_of% h₂, h₃, Category.assoc, Category.assoc]
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X : FTS S} (i : U ⟶ X) [IsOpenImmersion i.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U X : AlgebraicGeometry.FTS S} (i : U ⟶ X) [IsOpenImmersion i.left]
 
 /-- **`i^! = Li^*` for an open immersion `i`** ([Stacks, Tag 0AU0]), at the compactification of
 `i` by its target, at the standard model on `D^+_{Coh}`. -/
@@ -146,7 +146,7 @@ theorem openComp_chase {𝒞 : Type*} [Category 𝒞] {P₀ P₁ P₂ P₃ P₄ 
   rw [Category.comp_id, Category.assoc, Category.assoc, reassoc_of% F₁, reassoc_of% F₂,
     reassoc_of% F₃]
 
-variable {Y : FTS S} (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
+variable {Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`i^! = Li^*` turns `(f ∘ i)^! = i^! ∘ f^!` into `(f ∘ i)^! = Li^* ∘ f^!`** at the standard
 model on `D^+_{Coh}`: [Stacks, Tag 0ATX] at the compactification of `i` by its target and the
@@ -222,14 +222,14 @@ namespace CategoryTheory
 
 /-- For isomorphisms `A : P ≅ Q`, `C : Q ≅ R`, `D : S ≅ R` of functors to types, `A` after the
 inverse of `A ≪≫ C ≪≫ D⁻¹` is `D` followed by the inverse of `C`, on elements. -/
-theorem Iso.trans_trans_symm_inv_comp_hom {𝒟 : Type*} [Category 𝒟] {P P' Q R S' : 𝒟}
+theorem _root_.Stacks.CategoryTheory.Iso.trans_trans_symm_inv_comp_hom {𝒟 : Type*} [Category 𝒟] {P P' Q R S' : 𝒟}
     (A₁ : P ≅ P') (A₂ : P' ≅ Q) (C : Q ≅ R) (D : S' ≅ R) :
     ((A₁ ≪≫ A₂ ≪≫ C) ≪≫ D.symm).inv ≫ (A₁ ≪≫ A₂).hom = D.hom ≫ C.inv := by
   simp
 
 /-- The inverse of the identification `Hom(A, F -) ≅ Hom(A, Q (P -))` induced by `e : P ⋙ Q ≅ F`,
 restricted along `ι`, is composition with `e`. -/
-theorem isoWhiskerLeft_isoWhiskerRight_coyoneda_inv_app {𝒟 : Type*} [Category 𝒟] {𝒞p : Type*}
+theorem _root_.Stacks.CategoryTheory.isoWhiskerLeft_isoWhiskerRight_coyoneda_inv_app {𝒟 : Type*} [Category 𝒟] {𝒞p : Type*}
     [Category 𝒞p] {ℬ : Type*} [Category ℬ] {𝒜s : Type*} [Category.{v} 𝒜s] (ι : 𝒟 ⥤ 𝒞p)
     (P : 𝒞p ⥤ ℬ) (Q : ℬ ⥤ 𝒜s) (F : 𝒞p ⥤ 𝒜s) (e : P ⋙ Q ≅ F) (A : 𝒜s) (L : 𝒟)
     (z : A ⟶ Q.obj (P.obj (ι.obj L))) :
@@ -243,13 +243,13 @@ namespace AlgebraicGeometry
 
 open Stacks.Duality Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
 
-attribute [local instance 10000] CategoryTheory.Functor.hasLeftKanExtension_of_type
-  CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
+attribute [local instance 10000] Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_type
+  Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type
 attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafifyOpens
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 attribute [local instance] Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
-variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : FTS S}
+variable {S : Scheme.{u}} [IsNoetherian S] {U X Y : Stacks.AlgebraicGeometry.FTS S}
 
 /-- **The map `Ri_!(K|_U) ⟶ K` of [Stacks, Tag 0G4Y]** for an open immersion `i : U ⟶ X` (the
 opens `U ⊆ X ⊆ X`, with `R(id)_! K = K`), `Ri_!` computed at the compactification `X` of `U`
@@ -259,29 +259,29 @@ over `X`: the morphism which, under
 the restriction map `Hom_X(K, L) ⟶ Hom_U(K|_U, L|_U)` of the display of [Stacks, Tag 0G4Y]
 (`AlgebraicGeometry.lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit`), and by
 [Stacks, Tag 0G2X] it is the only such morphism. -/
-def lowerShriekOpenImmersionCounit (i : U ⟶ X) [IsOpenImmersion i.left]
-    (K : BoundedCoherentDerived X.left) :
-    (lowerShriek i (Stacks.Duality.openCompactification i)).obj
-        ((restrictBoundedCoherentLift i.left).obj K) ⟶ ProSeq.const.obj K :=
-  (ProSeq.mapConstEquiv (boundedCoherentToPlusCoh X.left) _ K).symm
-    ((lowerShriekHomEquiv i (Stacks.Duality.openCompactification i) _
-      ((boundedCoherentToPlusCoh X.left).obj K)).symm
-      ((restrictBoundedCoherentPullIso i).inv.app K ≫
-        (upperShriekStdOpenIso i).hom.app ((boundedCoherentToPlusCoh X.left).obj K)))
+def _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit (i : U ⟶ X) [IsOpenImmersion i.left]
+    (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left) :
+    (Stacks.AlgebraicGeometry.lowerShriek i (Stacks.Duality.openCompactification i)).obj
+        ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K) ⟶ Stacks.CategoryTheory.ProSeq.const.obj K :=
+  (Stacks.CategoryTheory.ProSeq.mapConstEquiv (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X.left) _ K).symm
+    ((Stacks.AlgebraicGeometry.lowerShriekHomEquiv i (Stacks.Duality.openCompactification i) _
+      ((Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X.left).obj K)).symm
+      ((Stacks.AlgebraicGeometry.restrictBoundedCoherentPullIso i).inv.app K ≫
+        (upperShriekStdOpenIso i).hom.app ((Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X.left).obj K)))
 
 /-- **The display of [Stacks, Tag 0G4Y] for `U ⊆ X ⊆ X`**: under the bijection of
 [Stacks, Tag 0G51] for `i` and `i^! = Li^*` ([Stacks, Tag 0AU0]), composing a morphism
 `ψ : K ⟶ N` with the map `Ri_!(K|_U) ⟶ K` is the restriction `ψ|_U : K|_U ⟶ N|_U`. -/
-theorem lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit (i : U ⟶ X)
-    [IsOpenImmersion i.left] (K : BoundedCoherentDerived X.left)
-    {N : (plusCoh X.left).FullSubcategory} (ψ : (boundedCoherentToPlusCoh X.left).obj K ⟶ N) :
-    lowerShriekHomEquiv i (Stacks.Duality.openCompactification i)
-        ((restrictBoundedCoherentLift i.left).obj K) N
-        (ProSeq.mapConst (boundedCoherentToPlusCoh X.left) (lowerShriekOpenImmersionCounit i K) ≫
-          ProSeq.const.map ψ) =
-      (restrictBoundedCoherentPullIso i).inv.app K ≫ (pull i.left).map ψ.hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit (i : U ⟶ X)
+    [IsOpenImmersion i.left] (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left)
+    {N : (plusCoh X.left).FullSubcategory} (ψ : (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X.left).obj K ⟶ N) :
+    Stacks.AlgebraicGeometry.lowerShriekHomEquiv i (Stacks.Duality.openCompactification i)
+        ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K) N
+        (Stacks.CategoryTheory.ProSeq.mapConst (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X.left) (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit i K) ≫
+          Stacks.CategoryTheory.ProSeq.const.map ψ) =
+      (Stacks.AlgebraicGeometry.restrictBoundedCoherentPullIso i).inv.app K ≫ (pull i.left).map ψ.hom ≫
         (upperShriekStdOpenIso i).hom.app N := by
-  rw [lowerShriekHomEquiv_comp_const, ← ProSeq.mapConstEquiv_apply, lowerShriekOpenImmersionCounit,
+  rw [Stacks.AlgebraicGeometry.lowerShriekHomEquiv_comp_const, ← Stacks.CategoryTheory.ProSeq.mapConstEquiv_apply, Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit,
     Equiv.apply_symm_apply, Equiv.apply_symm_apply]
   exact (Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) ((upperShriekStdOpenIso i).hom.naturality ψ).symm)
@@ -291,112 +291,112 @@ theorem lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit (i : U ⟶ X
 the morphism `Rf_! Ri_!(K|_U) ⟶ Rf_! K` of `CategoryTheory.ProSeq.bindConstMap`, preceded by
 `Rg_! = Rf_! ∘ Ri_!` ([Stacks, Tag 0G55], `AlgebraicGeometry.lowerShriekCompIso`), for any
 compactification `cU` of `g = f ∘ i`. -/
-def lowerShriekOpenImmersionCompMap (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
-    (i : U ⟶ X) [IsOpenImmersion i.left] (cU : CompactificationOf (Over.mk (i ≫ f).left))
-    (K : BoundedCoherentDerived X.left) :
-    (lowerShriek (i ≫ f) cU).obj ((restrictBoundedCoherentLift i.left).obj K) ⟶
-      (lowerShriek f c).obj K :=
-  (lowerShriekCompIso i f (Stacks.Duality.openCompactification i) c cU _).inv ≫
-    ProSeq.bindConstMap (lowerShriek f c) (lowerShriekOpenImmersionCounit i K)
+def _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap (f : X ⟶ Y) (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (i : U ⟶ X) [IsOpenImmersion i.left] (cU : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (i ≫ f).left))
+    (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left) :
+    (Stacks.AlgebraicGeometry.lowerShriek (i ≫ f) cU).obj ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K) ⟶
+      (Stacks.AlgebraicGeometry.lowerShriek f c).obj K :=
+  (Stacks.AlgebraicGeometry.lowerShriekCompIso i f (Stacks.Duality.openCompactification i) c cU _).inv ≫
+    Stacks.CategoryTheory.ProSeq.bindConstMap (Stacks.AlgebraicGeometry.lowerShriek f c) (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit i K)
 
-variable {Z : FTS S} in
+variable {Z : Stacks.AlgebraicGeometry.FTS S} in
 /-- The inverse of the isomorphism of [Stacks, Tag 0G55] on functors of points, followed by the
 identification `Hom(R(g ∘ f)_! K, L) = Hom_X(K, (g ∘ f)^! L)` of [Stacks, Tag 0G51], is the
 identification `Hom(Rg_! Rf_! K, L) = Hom_X(K, f^! g^! L)` followed by `f^! g^! = (g ∘ f)^!`. -/
-theorem lowerShriekCompIso_inv_unop_hom_comp_lowerShriekPointsFunctorIsoStd_hom_app (f : X ⟶ Y)
-    (g : Y ⟶ Z) (cf : CompactificationOf (Over.mk f.left))
-    (cg : CompactificationOf (Over.mk g.left))
-    (cfg : CompactificationOf (Over.mk (f ≫ g).left)) (K : BoundedCoherentDerived X.left) :
-    (lowerShriekCompIso f g cf cg cfg K).inv.unop.hom ≫
-        (lowerShriekPointsFunctorIsoStd (f ≫ g) cfg).hom.app (op K) =
-      (lowerShriekCompPointsUpperShriekIso f g cf cg K).hom ≫
-        (Functor.isoWhiskerLeft (boundedCoherentToPlusCoh Z.left)
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekCompIso_inv_unop_hom_comp_lowerShriekPointsFunctorIsoStd_hom_app (f : X ⟶ Y)
+    (g : Y ⟶ Z) (cf : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (cfg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left) :
+    (Stacks.AlgebraicGeometry.lowerShriekCompIso f g cf cg cfg K).inv.unop.hom ≫
+        (Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd (f ≫ g) cfg).hom.app (op K) =
+      (Stacks.AlgebraicGeometry.lowerShriekCompPointsUpperShriekIso f g cf cg K).hom ≫
+        (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Z.left)
           (Functor.isoWhiskerRight (upperShriekStdCompIso f g cf cg cfg).symm
-            (coyoneda.obj (op ((boundedCoherentDerived X.left).ι.obj K))) ≪≫
+            (coyoneda.obj (op ((Stacks.AlgebraicGeometry.boundedCoherentDerived X.left).ι.obj K))) ≪≫
             Functor.associator _ _ _)).inv :=
-  Iso.trans_trans_symm_inv_comp_hom
-    ((ProSeq.pointsFunctorIsoMap (boundedCoherentToPlusCoh Z.left)
-      (lowerShriek (f ≫ g) cfg)).app (op K))
-    (Functor.isoWhiskerLeft (boundedCoherentToPlusCoh Z.left)
-      (ProSeq.pointsIsoHomConst _ ≪≫ (lowerShriekHomIso (f ≫ g) cfg).app (op K)))
-    (Functor.isoWhiskerLeft (boundedCoherentToPlusCoh Z.left)
+  Stacks.CategoryTheory.Iso.trans_trans_symm_inv_comp_hom
+    ((Stacks.CategoryTheory.ProSeq.pointsFunctorIsoMap (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Z.left)
+      (Stacks.AlgebraicGeometry.lowerShriek (f ≫ g) cfg)).app (op K))
+    (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Z.left)
+      (Stacks.CategoryTheory.ProSeq.pointsIsoHomConst _ ≪≫ (Stacks.AlgebraicGeometry.lowerShriekHomIso (f ≫ g) cfg).app (op K)))
+    (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Z.left)
       (Functor.isoWhiskerRight (upperShriekStdCompIso f g cf cg cfg).symm
-        (coyoneda.obj (op ((boundedCoherentDerived X.left).ι.obj K))) ≪≫ Functor.associator _ _ _))
-    (lowerShriekCompPointsUpperShriekIso f g cf cg K)
+        (coyoneda.obj (op ((Stacks.AlgebraicGeometry.boundedCoherentDerived X.left).ι.obj K))) ≪≫ Functor.associator _ _ _))
+    (Stacks.AlgebraicGeometry.lowerShriekCompPointsUpperShriekIso f g cf cg K)
 
 /-- On functors of points, the first construction of [Stacks, Tag 0G56] at any compactification
 `cU` of `g = f ∘ i` is the identification of the proof of [Stacks, Tag 0G55] applied to the image
 of the point under `Rf_!` of `Ri_!(K|_U) ⟶ K`, followed by `i^! f^! = g^!`. -/
-theorem lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap_of (f : X ⟶ Y)
-    (c : CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
-    (cU : CompactificationOf (Over.mk (i ≫ f).left)) (K : BoundedCoherentDerived X.left)
-    (L : BoundedCoherentDerived Y.left) (x : ((lowerShriek f c).obj K).points.obj L) :
-    ((lowerShriekPointsFunctorIsoStd (i ≫ f) cU).hom.app
-        (op ((restrictBoundedCoherentLift i.left).obj K))).app L
-        ((lowerShriekOpenImmersionCompMap f c i cU K).unop.hom.app L x) =
-      (lowerShriekCompPointsUpperShriekIso i f (Stacks.Duality.openCompactification i) c
-          ((restrictBoundedCoherentLift i.left).obj K)).hom.app L
-          ((ProSeq.bindConstMap (lowerShriek f c) (lowerShriekOpenImmersionCounit i K)).unop.hom.app
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap_of (f : X ⟶ Y)
+    (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
+    (cU : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (i ≫ f).left)) (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left)
+    (L : Stacks.AlgebraicGeometry.BoundedCoherentDerived Y.left) (x : ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K).points.obj L) :
+    ((Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd (i ≫ f) cU).hom.app
+        (op ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K))).app L
+        ((Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap f c i cU K).unop.hom.app L x) =
+      (Stacks.AlgebraicGeometry.lowerShriekCompPointsUpperShriekIso i f (Stacks.Duality.openCompactification i) c
+          ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K)).hom.app L
+          ((Stacks.CategoryTheory.ProSeq.bindConstMap (Stacks.AlgebraicGeometry.lowerShriek f c) (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit i K)).unop.hom.app
             L x) ≫
         (upperShriekStdCompIso i f (Stacks.Duality.openCompactification i) c cU).hom.app
-          ((boundedCoherentToPlusCoh Y.left).obj L) := by
-  have h₁ : (lowerShriekOpenImmersionCompMap f c i cU K).unop.hom ≫
-      (lowerShriekPointsFunctorIsoStd (i ≫ f) cU).hom.app
-        (op ((restrictBoundedCoherentLift i.left).obj K)) =
-      (ProSeq.bindConstMap (lowerShriek f c) (lowerShriekOpenImmersionCounit i K)).unop.hom ≫
-        (lowerShriekCompPointsUpperShriekIso i f (Stacks.Duality.openCompactification i) c
-          ((restrictBoundedCoherentLift i.left).obj K)).hom ≫
-        (Functor.isoWhiskerLeft (boundedCoherentToPlusCoh Y.left)
+          ((Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y.left).obj L) := by
+  have h₁ : (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap f c i cU K).unop.hom ≫
+      (Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd (i ≫ f) cU).hom.app
+        (op ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K)) =
+      (Stacks.CategoryTheory.ProSeq.bindConstMap (Stacks.AlgebraicGeometry.lowerShriek f c) (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCounit i K)).unop.hom ≫
+        (Stacks.AlgebraicGeometry.lowerShriekCompPointsUpperShriekIso i f (Stacks.Duality.openCompactification i) c
+          ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K)).hom ≫
+        (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y.left)
           (Functor.isoWhiskerRight
             (upperShriekStdCompIso i f (Stacks.Duality.openCompactification i) c cU).symm
-            (coyoneda.obj (op ((boundedCoherentDerived U.left).ι.obj
-              ((restrictBoundedCoherentLift i.left).obj K)))) ≪≫ Functor.associator _ _ _)).inv :=
+            (coyoneda.obj (op ((Stacks.AlgebraicGeometry.boundedCoherentDerived U.left).ι.obj
+              ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K)))) ≪≫ Functor.associator _ _ _)).inv :=
     (Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
-      (lowerShriekCompIso_inv_unop_hom_comp_lowerShriekPointsFunctorIsoStd_hom_app i f
-        (Stacks.Duality.openCompactification i) c cU ((restrictBoundedCoherentLift i.left).obj K)))
+      (Stacks.AlgebraicGeometry.lowerShriekCompIso_inv_unop_hom_comp_lowerShriekPointsFunctorIsoStd_hom_app i f
+        (Stacks.Duality.openCompactification i) c cU ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K)))
   have h₂ := ConcreteCategory.congr_hom (congr_app h₁ L) x
   exact h₂.trans
     ((NatTrans.comp_app_apply _ _ _ x).trans ((NatTrans.comp_app_apply _ _ _ _).trans
-      (isoWhiskerLeft_isoWhiskerRight_coyoneda_inv_app _ _ _ _
+      (Stacks.CategoryTheory.isoWhiskerLeft_isoWhiskerRight_coyoneda_inv_app _ _ _ _
         (upperShriekStdCompIso i f (Stacks.Duality.openCompactification i) c cU) _ L _)))
 
 /-- On functors of points, the first construction of [Stacks, Tag 0G56] is restriction
 `Hom_X(K, f^! L) ⟶ Hom_U(K|_U, g^! L)`, under the identifications of [Stacks, Tag 0G51]. -/
-theorem lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap (f : X ⟶ Y)
-    (c : CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
-    (K : BoundedCoherentDerived X.left) (L : BoundedCoherentDerived Y.left)
-    (x : ((lowerShriek f c).obj K).points.obj L) :
-    ((lowerShriekPointsFunctorIsoStd (i ≫ f) (c.precompOpen i.left)).hom.app
-        (op ((restrictBoundedCoherentLift i.left).obj K))).app L
-        ((lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K).unop.hom.app L x) =
-      (restrictBoundedCoherentPullIso i).inv.app K ≫
-        (pull i.left).map (((lowerShriekPointsFunctorIsoStd f c).hom.app (op K)).app L x) ≫
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap (f : X ⟶ Y)
+    (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
+    (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left) (L : Stacks.AlgebraicGeometry.BoundedCoherentDerived Y.left)
+    (x : ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K).points.obj L) :
+    ((Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd (i ≫ f) (c.precompOpen i.left)).hom.app
+        (op ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K))).app L
+        ((Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K).unop.hom.app L x) =
+      (Stacks.AlgebraicGeometry.restrictBoundedCoherentPullIso i).inv.app K ≫
+        (pull i.left).map (((Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd f c).hom.app (op K)).app L x) ≫
         (upperShriekStdPrecompOpenIso i f c (c.precompOpen i.left)).hom.app
-          ((boundedCoherentToPlusCoh Y.left).obj L) := by
-  refine (lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap_of f c i
+          ((Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y.left).obj L) := by
+  refine (Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap_of f c i
     (c.precompOpen i.left) K L x).trans ?_
-  rw [lowerShriekCompPointsUpperShriekIso_hom_app_bindConstMap,
-    lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit, Category.assoc, Category.assoc]
+  rw [Stacks.AlgebraicGeometry.lowerShriekCompPointsUpperShriekIso_hom_app_bindConstMap,
+    Stacks.AlgebraicGeometry.lowerShriekHomEquiv_mapConst_lowerShriekOpenImmersionCounit, Category.assoc, Category.assoc]
   exact congrArg (fun t => _ ≫ _ ≫ t)
     (upperShriekStdOpenIso_hom_app_comp_upperShriekStdCompIso_hom_app i f c _)
 
 /-- The first construction of [Stacks, Tag 0G56] at `K` is the third
 (`AlgebraicGeometry.lowerShriekOpenImmersionMap`), with `Rg_!` computed at the compactification
 of `g = f ∘ i` restricted from that of `f`. -/
-theorem lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app (f : X ⟶ Y)
-    (c : CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
-    (K : BoundedCoherentDerived X.left) :
-    lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K =
-      (lowerShriekOpenImmersionMap f c i (c.precompOpen i.left)).app K := by
-  rw [← lowerShriekOpenImmersionMapOfCompactification_eq_lowerShriekOpenImmersionMap]
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app (f : X ⟶ Y)
+    (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left]
+    (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X.left) :
+    Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K =
+      (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMap f c i (c.precompOpen i.left)).app K := by
+  rw [← Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfCompactification_eq_lowerShriekOpenImmersionMap]
   apply Quiver.Hom.unop_inj
   apply ObjectProperty.hom_ext
   ext L x
-  apply ((((lowerShriekPointsFunctorIsoStd (i ≫ f) (c.precompOpen i.left)).app
-    (op ((restrictBoundedCoherentLift i.left).obj K))).app L).toEquiv).injective
-  exact (lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap
+  apply ((((Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd (i ≫ f) (c.precompOpen i.left)).app
+    (op ((Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left).obj K))).app L).toEquiv).injective
+  exact (Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionCompMap
     f c i K L x).trans
-    (lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionMapOfCompactification
+    (Stacks.AlgebraicGeometry.lowerShriekPointsFunctorIsoStd_hom_app_app_lowerShriekOpenImmersionMapOfCompactification
       f c i K L x).symm
 
 /-- In Situation [Stacks, Tag 0F42] let `f : X ⟶ Y` be a morphism of `FTS_S`, `i : U ⟶ X` an
@@ -407,37 +407,37 @@ with `Ri_!` computed at the compactification `X` of `U` over `X` and `Rg_!` at t
 compactification restricted from the compactification `c` of `f`. -/
 @[stacks 0G56 "construction (1): Rf_! applied to the map Ri_!(K|_U) ⟶ K of Tag 0G4Y, through \
 Rg_! = Rf_! ∘ Ri_! of Tag 0G55, functorial in K"]
-def lowerShriekOpenImmersionMapOfComposition (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
+def _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition (f : X ⟶ Y) (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (i : U ⟶ X) [IsOpenImmersion i.left] :
-    restrictBoundedCoherentLift i.left ⋙ lowerShriek (i ≫ f) (c.precompOpen i.left) ⟶
-      lowerShriek f c where
-  app K := lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K
+    Stacks.AlgebraicGeometry.restrictBoundedCoherentLift i.left ⋙ Stacks.AlgebraicGeometry.lowerShriek (i ≫ f) (c.precompOpen i.left) ⟶
+      Stacks.AlgebraicGeometry.lowerShriek f c where
+  app K := Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap f c i (c.precompOpen i.left) K
   naturality {K K'} k := by
-    rw [lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app,
-      lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app]
-    exact (lowerShriekOpenImmersionMap f c i (c.precompOpen i.left)).naturality k
+    rw [Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app,
+      Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app]
+    exact (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMap f c i (c.precompOpen i.left)).naturality k
 
 /-- `Rf_!` applied to the map `Ri_!(K|_U) ⟶ K` of [Stacks, Tag 0G4Y] through `Rg_! = Rf_! ∘ Ri_!`
 is the map induced by
 `Hom(Rf_! K, L) = Hom_X(K, f^! L) ⟶ Hom_U(K|_U, g^! L) = Hom(Rg_!(K|_U), L)`. -/
 @[stacks 0G56 "constructions (1) and (3) give the same arrow"]
-theorem lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMap (f : X ⟶ Y)
-    (c : CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left] :
-    lowerShriekOpenImmersionMapOfComposition f c i =
-      lowerShriekOpenImmersionMap f c i (c.precompOpen i.left) :=
-  NatTrans.ext (funext fun K => lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMap (f : X ⟶ Y)
+    (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left] :
+    Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition f c i =
+      Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMap f c i (c.precompOpen i.left) :=
+  NatTrans.ext (funext fun K => Stacks.AlgebraicGeometry.lowerShriekOpenImmersionCompMap_eq_lowerShriekOpenImmersionMap_app
     f c i K)
 
 /-- `Rf_!` applied to the map `Ri_!(K|_U) ⟶ K` of [Stacks, Tag 0G4Y] through `Rg_! = Rf_! ∘ Ri_!`
 is `Rf̄_*` applied to the map `Rj'_!(K|_U) ⟶ Rj_! K` of [Stacks, Tag 0G4Y], for the
 compactification `j : X ⟶ X̄`. -/
 @[stacks 0G56 "constructions (1) and (2) give the same arrow"]
-theorem lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMapOfCompactification
-    (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left] :
-    lowerShriekOpenImmersionMapOfComposition f c i =
-      lowerShriekOpenImmersionMapOfCompactification f c i :=
-  (lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMap f c i).trans
-    (lowerShriekOpenImmersionMapOfCompactification_eq_lowerShriekOpenImmersionMap f c i).symm
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMapOfCompactification
+    (f : X ⟶ Y) (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (i : U ⟶ X) [IsOpenImmersion i.left] :
+    Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition f c i =
+      Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfCompactification f c i :=
+  (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfComposition_eq_lowerShriekOpenImmersionMap f c i).trans
+    (Stacks.AlgebraicGeometry.lowerShriekOpenImmersionMapOfCompactification_eq_lowerShriekOpenImmersionMap f c i).symm
 
 end AlgebraicGeometry
 

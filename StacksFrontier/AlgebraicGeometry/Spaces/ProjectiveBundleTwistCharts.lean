@@ -71,16 +71,18 @@ an arbitrary chart `V` the chart `V ×_X U` is of this kind and covers `V`.
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-! ### The charts over the presenting chart -/
@@ -140,7 +142,7 @@ def projectiveBundleTwistChartOfHomReadingIso {V : SmallEtale B S hS X.obj}
   (schemeReadingPullbackIso (projectiveBundleTwist E hfree).obj
       (projectiveBundleTwist E hfree).property
       ((projectiveBundleChartFamily E hfree).siteMap m) rfl).symm ≪≫
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
       (associatedBigEtaleSite B) ((projectiveBundleChartFamily E hfree).siteMap m).left)).mapIso
       (projectiveBundleTwistChartReadingIso E hfree) ≪≫
     chartBundleTwistIso E m
@@ -149,22 +151,22 @@ def projectiveBundleTwistChartOfHomReadingIso {V : SmallEtale B S hS X.obj}
 
 /-- The base change `𝐏(g^*ℰ|_V) ⟶ P_V` of the chart bundle along a morphism of schemes
 `g : Y ⟶ V`. -/
-abbrev chartBundleBaseChange (V : SmallEtale B S hS X.obj) {Y : Scheme.{u}}
+abbrev chartBundleBaseChange (V : SmallEtale B S hS X.obj) {Y : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ chartScheme V) :
     Stacks.RelativeProj.projectiveBundle Y
-        ((Scheme.Modules.pullback g).obj (chartBundleModule E V)) ⟶ chartBundle E V :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)) ⟶ chartBundle E V :=
   Stacks.RelativeProj.projectiveBundleBaseChange g (chartBundleModule E V)
-    ((Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
 
 /-- **`𝐏(g^*ℰ|_V) = P_V ×_V Y`** (Stacks 01O3). -/
-theorem isPullback_chartBundleBaseChange (V : SmallEtale B S hS X.obj) {Y : Scheme.{u}}
+theorem isPullback_chartBundleBaseChange (V : SmallEtale B S hS X.obj) {Y : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ chartScheme V) :
     IsPullback (chartBundleBaseChange E V g)
       (Stacks.RelativeProj.projectiveBundleToBase Y
-        ((Scheme.Modules.pullback g).obj (chartBundleModule E V)))
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)))
       (chartBundleToChart E V) g :=
   Stacks.RelativeProj.isPullback_projectiveBundleBaseChange g (chartBundleModule E V)
-    ((Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
 
 /-- **The restriction of `𝒪_P(1)` to `𝐏(g^*ℰ|_V) = P_V ×_V Y` is the twist of `𝐏(g^*ℰ|_V)`**,
 for an étale chart `V` of `X` with a morphism `m : V ⟶ U` to the presenting chart and a morphism
@@ -172,15 +174,15 @@ of schemes `g : Y ⟶ V`: the pullback along `𝐏(g^*ℰ|_V) ⟶ P_V` of
 `AlgebraicGeometry.Space.projectiveBundleTwistChartOfHomReadingIso`, followed by the base change
 of the twist (Stacks 01O3). -/
 def projectiveBundleTwistBaseChangeIso {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X)
-    {Y : Scheme.{u}} (g : Y ⟶ chartScheme V) :
-    (Scheme.Modules.pullback (chartBundleBaseChange E V g)).obj
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ chartScheme V) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleBaseChange E V g)).obj
         (schemeReading (projectiveBundleTwist E hfree).obj (projectiveBundleChartOfHom E hfree m)) ≅
       Stacks.RelativeProj.tautologicalDatumTwist
-        ((Scheme.Modules.pullback g).obj (chartBundleModule E V)) :=
-  (Scheme.Modules.pullback (chartBundleBaseChange E V g)).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)) :=
+  (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleBaseChange E V g)).mapIso
       (projectiveBundleTwistChartOfHomReadingIso E hfree m) ≪≫
     Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso g (chartBundleModule E V)
-      ((Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (chartBundleModule E V)) (Iso.refl _)
 
 /-- **The fibre of a chart bundle over a point is `ℙⁿ`**: for `ℰ` of rank `n + 1` and a point `x`
 of an étale chart `V` of `X`, the base change `𝐏(ℰ|_V ⊗ κ(x)) = P_V ×_V Spec κ(x)` of
@@ -191,19 +193,19 @@ theorem exists_iso_projectiveSpaceOver_residueField (n : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
         E (n + 1))
     (V : SmallEtale B S hS X.obj) (x : chartScheme V) :
-    ∃ e : Stacks.RelativeProj.projectiveBundle (Spec ((chartScheme V).residueField x))
-        ((Scheme.Modules.pullback ((chartScheme V).fromSpecResidueField x)).obj
+    ∃ e : Stacks.RelativeProj.projectiveBundle (AlgebraicGeometry.Spec ((chartScheme V).residueField x))
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((chartScheme V).fromSpecResidueField x)).obj
           (chartBundleModule E V)) ≅
-        projectiveSpaceOver n (Spec ((chartScheme V).residueField x)),
-      e.hom ≫ (projectiveSpaceOver n (Spec ((chartScheme V).residueField x)) ↘
-          Spec ((chartScheme V).residueField x)) =
-        Stacks.RelativeProj.projectiveBundleToBase (Spec ((chartScheme V).residueField x))
-          ((Scheme.Modules.pullback ((chartScheme V).fromSpecResidueField x)).obj
+        projectiveSpaceOver n (AlgebraicGeometry.Spec ((chartScheme V).residueField x)),
+      e.hom ≫ (projectiveSpaceOver n (AlgebraicGeometry.Spec ((chartScheme V).residueField x)) ↘
+          AlgebraicGeometry.Spec ((chartScheme V).residueField x)) =
+        Stacks.RelativeProj.projectiveBundleToBase (AlgebraicGeometry.Spec ((chartScheme V).residueField x))
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((chartScheme V).fromSpecResidueField x)).obj
             (chartBundleModule E V)) := by
   have := isFiniteLocallyFreeOfRank_chartBundleModule E n hr V
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback
     ((chartScheme V).fromSpecResidueField x) (chartBundleModule E V) (n + 1)
-  obtain ⟨y⟩ : Nonempty (Spec ((chartScheme V).residueField x)) := inferInstance
+  obtain ⟨y⟩ : Nonempty (AlgebraicGeometry.Spec ((chartScheme V).residueField x)) := inferInstance
   exact Stacks.RelativeProj.exists_iso_projectiveSpaceOver_of_forall_eq_top _ n y
     fun W hyW => eq_top_iff.2 fun z _ => (Subsingleton.elim z y) ▸ hyW
 
@@ -234,24 +236,24 @@ Stacks 02TW**, through `AlgebraicGeometry.Space.chartBundleChowBundleIso`: the t
 presentation along the comparison. -/
 def chartBundleTwistChowIso :
     letI := isFiniteLocallyFree_chartBundleModule E hfree V
-    (Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).obj
         (chartBundleTwist E V) ≅ Stacks.Chow.bundleTwist (chartBundleModule E V) :=
   letI := isFiniteLocallyFree_chartBundleModule E hfree V
-  (Scheme.Modules.pullbackComp (chartBundleChowBundleIso E hfree V).hom
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartBundleChowBundleIso E hfree V).hom
       (chartBundleChowBundleIso E hfree V).inv).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (chartBundleChowBundleIso E hfree V).hom_inv_id).app _ ≪≫
-    (Scheme.Modules.pullbackId (X := Stacks.Chow.bundle (chartBundleModule E V))).app _
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (chartBundleChowBundleIso E hfree V).hom_inv_id).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackId (X := Stacks.Chow.bundle (chartBundleModule E V))).app _
 
 /-- **The restriction of `𝒪_P(1)` to a chart bundle, read on the presentation of Stacks 02TW, is
 `Stacks.Chow.bundleTwist (ℰ|_V)`**, for an étale chart `V` of `X` with a morphism `m : V ⟶ U` to
 the presenting chart. -/
 def projectiveBundleTwistChowIso (m : V ⟶ bundleBaseChart X) :
     letI := isFiniteLocallyFree_chartBundleModule E hfree V
-    (Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).obj
         (schemeReading (projectiveBundleTwist E hfree).obj (projectiveBundleChartOfHom E hfree m)) ≅
       Stacks.Chow.bundleTwist (chartBundleModule E V) :=
   letI := isFiniteLocallyFree_chartBundleModule E hfree V
-  (Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).hom).mapIso
       (projectiveBundleTwistChartOfHomReadingIso E hfree m) ≪≫
     chartBundleTwistChowIso E hfree V
 
@@ -260,3 +262,4 @@ end Chow
 end AlgebraicGeometry.Space
 
 end
+end Stacks

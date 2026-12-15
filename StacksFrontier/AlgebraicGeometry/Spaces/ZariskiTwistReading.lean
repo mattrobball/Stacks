@@ -28,19 +28,21 @@ in the proof of Stacks 0D39.
   with `ℒ'|_U` invertible.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.Ample Stacks.RelativeVeryAmple
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Inverse image -/
 
@@ -77,8 +79,8 @@ variable (U : BigFppfOver B S hS)
 /-- A twist of a quasi-coherent module by a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_twistFunctor_obj
     {X : AlgebraicSpaces B S hS} (N L' : Modules.{u, u} B S hS X.obj X.property)
-    (hN : N.IsQuasicoherentOnSite) (hL : L'.IsQuasicoherentOnSite) :
-    ((modulesTensorRightFunctor L').obj N).IsQuasicoherentOnSite :=
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L')) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulesTensorRightFunctor L').obj N)) :=
   Stacks.SheafOfModules.DerivedTensorProduct.isQuasicoherentOnSite_sheafTensor
     (X := smallEtaleRingedSite B S hS X.obj X.property) N L' hN hL
 
@@ -86,8 +88,8 @@ theorem isQuasicoherentOnSite_twistFunctor_obj
 module `ℒ'` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_twistPowFunctor_obj
     {X : AlgebraicSpaces B S hS} (N L' : Modules.{u, u} B S hS X.obj X.property)
-    (hN : N.IsQuasicoherentOnSite) (hL : L'.IsQuasicoherentOnSite) :
-    ∀ d, ((twistPowFunctor L' d).obj N).IsQuasicoherentOnSite
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L')) :
+    ∀ d, (SheafOfModules.IsQuasicoherentOnSite ((twistPowFunctor L' d).obj N))
   | 0 => hN
   | d + 1 => by
     rw [twistPowFunctor_obj_succ]
@@ -107,7 +109,7 @@ abbrev zariskiFunctor :
 `(N ⊗ ℒ')|_U ≅ N|_U ⊗ ℒ'|_U`. -/
 def zariskiModuleTwistIso
     (N L' : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (hL : L'.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L')) :
     (zariskiFunctor U).obj
       ((modulesTensorRightFunctor (X := representedAlgebraicSpace B S hS U) L').obj N) ≅
       tensorModules ((BigFppfOver.toScheme B S hS).obj U) (zariskiModule U N)
@@ -121,7 +123,7 @@ def zariskiModuleTwistIso
 `ℒ'` on `h_U` with `ℒ'|_U` invertible, `(N ⊗ ℒ'^{⊗ (d+1)})|_U ≅ N|_U ⊗ (ℒ'|_U)^{⊗ (d+1)}`. -/
 def zariskiModuleTwistPowSuccIso
     (N L' : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) (hL : L'.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L'))
     [IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj U) (zariskiModule U L')] : ∀ d : ℕ,
     (zariskiFunctor U).obj
         ((twistPowFunctor (X := representedAlgebraicSpace B S hS U) L' (d + 1)).obj N) ≅
@@ -163,3 +165,4 @@ end Zariski
 end AlgebraicGeometry.Space
 
 end
+end Stacks

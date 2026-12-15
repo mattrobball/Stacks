@@ -64,7 +64,7 @@ end Unit
 section Multiplicative
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
   (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
     relativeDimension C.dimensionFunction sX x ≤ hi)
 
@@ -73,7 +73,7 @@ local notation "CHQ" => DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX
 /-- **The map of Stacks 0FEY is multiplicative**:
 `ch(α' β') ∩ [X] = (ch(α') ∩ [X]) · (ch(β') ∩ [X])` for the product of Section 0FEX. -/
 theorem rationalChernCharacterCap_mul_apply_rationalFundamentalClass
-    (a b : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (a b : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterCap C sX (a * b) (rationalFundamentalClass C sX) =
       rationalIntersectionProduct hX hb
         (rationalChernCharacterCap C sX a (rationalFundamentalClass C sX))
@@ -125,16 +125,16 @@ end Multiplicative
 section Ring
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **The rational Chow ring** of `X`: `CH_*(X) ⊗ 𝐐` with the intersection product of
 Section 0FEX, for `X` as in Stacks 0FEY. -/
-def RationalIntersectionRing (_hX : IsRegular X)
+def RationalIntersectionRing (_hX : AlgebraicGeometry.IsRegular X)
     (_hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi) : Type u :=
   DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j
 
-variable (hX : IsRegular X)
+variable (hX : AlgebraicGeometry.IsRegular X)
   (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
     relativeDimension C.dimensionFunction sX x ≤ hi)
 
@@ -191,14 +191,14 @@ Chow ring `CH^*(X) ⊗ 𝐐 = CH_*(X) ⊗ 𝐐` with the product `rationalInters
 @[stacks 0FEX "the closing sentence of the section: for X as in 0FEY, K_0(Vect(X)) ⊗ Q → \
 CH^*(X) ⊗ Q, α' ↦ ch(α') ∩ [X], is an isomorphism of rings for the product of the section"]
 def rationalChernCharacterAlgEquiv :
-    ℚ ⊗[ℤ] VectorBundleKZero X ≃ₐ[ℚ] RationalIntersectionRing hX hb :=
+    ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X ≃ₐ[ℚ] RationalIntersectionRing hX hb :=
   AlgEquiv.ofLinearEquiv ((LinearEquiv.ofBijective _
       (bijective_flip_rationalChernCharacterCap hX hb)).trans
         (RationalIntersectionRing.equiv hX hb))
     (rationalChernCharacterCap_mul_apply_rationalFundamentalClass hX hb)
 
 /-- `rationalChernCharacterAlgEquiv` is `α' ↦ ch(α') ∩ [X]`. -/
-theorem rationalChernCharacterAlgEquiv_apply (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+theorem rationalChernCharacterAlgEquiv_apply (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterAlgEquiv hX hb a =
       RationalIntersectionRing.equiv hX hb
         (rationalChernCharacterCap C sX a (rationalFundamentalClass C sX)) :=

@@ -32,12 +32,14 @@ at an object `X` of `C` both are `r • α.app X`, the first by naturality of `�
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Category
+open _root_.CategoryTheory.Category
 
 variable (R : Type*) [Semiring R] {C D H : Type*} [Category* C] [Category* D] [Category* H]
-  [Preadditive C] [Preadditive D] [Preadditive H] [CategoryTheory.Linear R C]
+  [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive H] [CategoryTheory.Linear R C]
   [CategoryTheory.Linear R D] [CategoryTheory.Linear R H]
 
 /-- In an `R`-linear category the scalar endomorphisms `r • 𝟙` form a natural transformation of
@@ -53,25 +55,26 @@ transformation of that functor. -/
 def mapSmulNatTrans (G : D ⥤ H) (r : R) : G ⟶ G where
   app X := G.map (r • 𝟙 X)
   naturality X Y f := by
-    rw [← G.map_comp, ← G.map_comp, Linear.smul_comp, Linear.comp_smul, id_comp, comp_id]
+    rw [← G.map_comp, ← G.map_comp, CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul, id_comp, comp_id]
 
-variable {L : C ⥤ D} (W : MorphismProperty C) [L.IsLocalization W] [L.Linear R]
+variable {L : C ⥤ D} (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [L.Linear R]
   {F : C ⥤ H} [F.Linear R]
 
 /-- **A left derived functor of an `R`-linear functor along an `R`-linear localization is
 `R`-linear.** -/
 theorem linear_of_isLeftDerivedFunctor (LF : D ⥤ H) (α : L ⋙ LF ⟶ F)
     [LF.IsLeftDerivedFunctor α W] : LF.Linear R := by
-  rw [linear_iff]
+  rw [CategoryTheory.Functor.linear_iff]
   intro X r
-  have h := leftDerived_ext LF α W LF (mapSmulNatTrans R LF r) (smulNatTrans R LF r) (by
+  have h := CategoryTheory.Functor.leftDerived_ext LF α W LF (mapSmulNatTrans R LF r) (smulNatTrans R LF r) (by
     ext Y
-    simp only [comp_obj, NatTrans.comp_app, whiskerLeft_app, mapSmulNatTrans_app,
-      smulNatTrans_app, Linear.smul_comp, id_comp]
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, mapSmulNatTrans_app,
+      smulNatTrans_app, CategoryTheory.Linear.smul_comp, id_comp]
     rw [← L.map_id, ← L.map_smul]
     have := α.naturality (r • 𝟙 Y)
-    simp only [comp_obj, comp_map] at this
-    rw [this, F.map_smul, F.map_id, Linear.comp_smul, comp_id])
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at this
+    rw [this, F.map_smul, F.map_id, CategoryTheory.Linear.comp_smul, comp_id])
   exact congrArg (fun τ : LF ⟶ LF => τ.app X) h
 
 end CategoryTheory.Functor
+end Stacks

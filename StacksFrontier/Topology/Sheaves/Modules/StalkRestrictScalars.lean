@@ -35,6 +35,7 @@ The single universe `u` carries the space, the rings and the module sections tog
 everywhere in the stalk API for sheaves of modules on a space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   {O O' : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}} (α : O ⟶ O') (x : X)
@@ -110,3 +112,4 @@ def stalkFunctorRestrictScalarsFunctorIso :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

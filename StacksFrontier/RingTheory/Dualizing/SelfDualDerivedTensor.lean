@@ -52,9 +52,10 @@ instance up to definitional equality.  For an honest `Algebra R B` the actions a
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -132,3 +133,4 @@ theorem nonempty_derivedHom_iso_derivedTensorProductOver_of_selfDual_algebra [Al
 end Dualizing
 
 end
+end Stacks

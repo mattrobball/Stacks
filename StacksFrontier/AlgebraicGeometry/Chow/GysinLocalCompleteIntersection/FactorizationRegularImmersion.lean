@@ -54,7 +54,7 @@ is `Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_comp_of_
 statement of Stacks 0FF2 leaves implicit: it is what makes the Gysin class `i^!` available",
   sga "6 0 3.2", sga "6 VIII 1.2"]
 theorem SmoothFactorization.isKoszulRegularImmersion_of_lci (F : SmoothFactorization f)
-    (hf : IsLocalCompleteIntersectionMorphism f) : IsKoszulRegularImmersion F.imm :=
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) : IsKoszulRegularImmersion F.imm :=
   SmoothFactorization.isKoszulRegularImmersion
     (fun a p _ _ _ ha ↦ isKoszulRegularImmersion_comp_of_smooth a p ha) F hf
 
@@ -73,7 +73,7 @@ Gysin maps for local complete intersection morphisms uses to form `i^! = c(X ⟶
   sga "6 VIII 2.4" "special case",
   sga "6 VIII 3.1" "partial"]
 theorem SmoothFactorization.isRegularImmersion (F : SmoothFactorization f)
-    [IsLocallyNoetherian F.ambient] (hf : IsLocalCompleteIntersectionMorphism f) :
+    [IsLocallyNoetherian F.ambient] (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     IsRegularImmersion F.imm :=
   (isRegularImmersion_iff_isKoszulRegularImmersion F.imm).2 (F.isKoszulRegularImmersion_of_lci hf)
 
@@ -88,7 +88,7 @@ refinement is a Koszul-regular immersion, by Stacks 069G and the Koszul-regular 
 Stacks 067P"]
 theorem SmoothFactorization.isKoszulRegularImmersion_refinementProj_of_lci
     (F : SmoothFactorization f) {F' : SmoothFactorization f} (p : F'.ambient ⟶ F.ambient)
-    [Smooth p] (hf : IsLocalCompleteIntersectionMorphism f) :
+    [Smooth p] (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     IsKoszulRegularImmersion (F.refinementProj p) :=
   F.isKoszulRegularImmersion_refinementProj p (F.isKoszulRegularImmersion_of_lci hf)
 
@@ -102,7 +102,7 @@ where `j` is a Koszul-regular immersion and `s` a regular immersion. -/
 section `s` of `p̄` satisfying `i' = s ≫ j`, with `j` Koszul-regular (Stacks 069G, 067P) and `s` \
 regular (Stacks 067R)"]
 theorem SmoothFactorization.exists_refinement_diagram_of_lci {F F' : SmoothFactorization f}
-    (h : F'.Refines F) (hf : IsLocalCompleteIntersectionMorphism f) :
+    (h : F'.Refines F) (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     ∃ (W : Scheme.{u}) (pbar : W ⟶ X) (j : W ⟶ F'.ambient) (s : X ⟶ W),
       Smooth pbar ∧ s ≫ pbar = 𝟙 X ∧ s ≫ j = F'.imm ∧
         ∃ (hj : IsImmersion j) (hs : IsImmersion s),

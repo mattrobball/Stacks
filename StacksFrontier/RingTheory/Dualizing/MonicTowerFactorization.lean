@@ -57,6 +57,7 @@ enters only to produce such a family whose members are integral.
 * [Stacks Project, Tag 00P9](https://stacks.math.columbia.edu/tag/00P9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -211,3 +212,4 @@ theorem nonempty_monicTowerFactorization {R A : Type u} [CommRing R] [CommRing A
 end Dualizing
 
 end
+end Stacks

@@ -184,7 +184,7 @@ theorem surjective_appTop_of_isFirstOrderThickening {i : X ⟶ X'}
   exact Stacks.SerreAffinenessCriterion.surjective_app_of_isZero_hgroup_one X' ⊤
     (S := ShortComplex.kernelSequence
       (SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom))
-    (ShortComplex.shortExact_mk_kernel_ι _) (isZero_hgroup_one_idealSheafModule hi)
+    (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _) (isZero_hgroup_one_idealSheafModule hi)
 
 /-- **A first-order thickening of an affine scheme is affine.** -/
 theorem isAffine_of_isFirstOrderThickening {i : X ⟶ X'} (hi : IsFirstOrderThickening i)

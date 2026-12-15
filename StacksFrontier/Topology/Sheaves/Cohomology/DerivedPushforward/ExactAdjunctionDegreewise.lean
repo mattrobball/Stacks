@@ -88,7 +88,7 @@ instance search rather than assumed.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -117,7 +117,7 @@ This is `CategoryTheory.mapDerivedCategoryAdjunction_unit_app_Qh` read through t
 properties of the two comparisons. -/
 private theorem ofNatIso_mapDerivedCategory_unit_fac
     (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ)) :
-    ((((modulePullbackPushforwardAdjunction i).mapDerivedCategory.ofNatIsoLeft
+    ((((CategoryTheory.Adjunction.mapDerivedCategory (modulePullbackPushforwardAdjunction i)).ofNatIsoLeft
             (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory i).symm).ofNatIsoRight
           (derivedPushforwardComparisonIso i)).unit.app (DerivedCategory.Qh.obj M)) ≫
         (derivedPushforward i).map ((derivedPullbackComparison i).app M) =
@@ -151,7 +151,7 @@ private theorem ofNatIso_mapDerivedCategory_unit_fac
   simp only [Adjunction.ofNatIsoRight_unit, Adjunction.ofNatIsoLeft_unit, NatTrans.comp_app,
     Functor.whiskerRight_app, Functor.whiskerLeft_app, Iso.symm_hom, Category.assoc]
   rw [hα, hβ]
-  exact Adjunction.comparisonChase (derivedPushforwardComparisonIso i).hom _ _ _ _ _ _ hl hu
+  exact CategoryTheory.Adjunction.comparisonChase (derivedPushforwardComparisonIso i).hom _ _ _ _ _ _ hl hu
 
 /-- **The derived adjunction of an exact pullback–pushforward pair is the degreewise one.**
 For a morphism `i` of ringed spaces along which both `i^*` and `i_*` are exact, the adjunction
@@ -165,13 +165,13 @@ and both units satisfy the factorization that pins down a transformation into th
 functor `Li^* ⋙ Ri_*`. -/
 theorem derivedAdjunction_eq_ofNatIso_mapDerivedCategory :
     derivedAdjunction i =
-      ((modulePullbackPushforwardAdjunction i).mapDerivedCategory.ofNatIsoLeft
+      ((CategoryTheory.Adjunction.mapDerivedCategory (modulePullbackPushforwardAdjunction i)).ofNatIsoLeft
           (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory i).symm).ofNatIsoRight
         (derivedPushforwardComparisonIso i) := by
   have := comp_isLeftDerivedFunctor i
     (⊤ : ObjectProperty (HomotopyCategory (SheafOfModules.{u} (structureSheafRing Y))
       (ComplexShape.up ℤ))) (hasResolutions_top Y) (pullbackInvertsQuasiIso_top i)
-  refine Adjunction.eq_of_unit_comp_eq
+  refine CategoryTheory.Adjunction.eq_of_unit_comp_eq
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y)) (ComplexShape.up ℤ))
     (derivedPullbackComparison i) _ _ fun M => ?_
   exact (derivedAdjunction_unit_fac i M).trans
@@ -188,8 +188,8 @@ theorem ofNatIso_derivedAdjunction_eq_mapDerivedCategory :
     ((derivedAdjunction i).ofNatIsoLeft
           (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory i)).ofNatIsoRight
         (derivedPushforwardComparisonIso i).symm =
-      (modulePullbackPushforwardAdjunction i).mapDerivedCategory :=
-  Adjunction.ofNatIsoLeft_ofNatIsoRight_symm _ _ _ _
+      (CategoryTheory.Adjunction.mapDerivedCategory (modulePullbackPushforwardAdjunction i)) :=
+  CategoryTheory.Adjunction.ofNatIsoLeft_ofNatIsoRight_symm _ _ _ _
     (derivedAdjunction_eq_ofNatIso_mapDerivedCategory i)
 
 /-- **The mate under two derived adjunctions of the derived image of a 2-square is the derived
@@ -218,12 +218,12 @@ theorem mateEquiv_derivedAdjunction_eq_mapDerivedCategory {Z W : RingedSpace.{u,
         (((derivedAdjunction i).ofNatIsoLeft
               (DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory i)).ofNatIsoRight
             (derivedPushforwardComparisonIso i).symm)
-        β.mapDerivedCategory =
-      (mateEquiv (modulePullbackPushforwardAdjunction h)
-        (modulePullbackPushforwardAdjunction i) β).mapDerivedCategory := by
+        (CategoryTheory.TwoSquare.mapDerivedCategory β) =
+      (CategoryTheory.TwoSquare.mapDerivedCategory (mateEquiv (modulePullbackPushforwardAdjunction h)
+        (modulePullbackPushforwardAdjunction i) β)) := by
   rw [ofNatIso_derivedAdjunction_eq_mapDerivedCategory,
     ofNatIso_derivedAdjunction_eq_mapDerivedCategory]
-  exact mateEquiv_mapDerivedCategory _ _ _
+  exact CategoryTheory.mateEquiv_mapDerivedCategory _ _ _
 
 end
 

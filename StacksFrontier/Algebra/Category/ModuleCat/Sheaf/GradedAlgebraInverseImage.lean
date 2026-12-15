@@ -78,11 +78,11 @@ variable {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
 equal as soon as they agree on sections heterogeneously. -/
 public lemma heq_sheafHom_of_sections {Z L R : Sheaf K (Type w')} (hLR : L = R)
     (left : Z ⟶ L) (right : Z ⟶ R)
-    (h : ∀ (V : Dᵒᵖ) (s : (sectionsFunctor K V).obj Z),
-      HEq ((sectionsFunctor K V).map left s) ((sectionsFunctor K V).map right s)) :
+    (h : ∀ (V : Dᵒᵖ) (s : (CategoryTheory.Sheaf.sectionsFunctor K V).obj Z),
+      HEq ((CategoryTheory.Sheaf.sectionsFunctor K V).map left s) ((CategoryTheory.Sheaf.sectionsFunctor K V).map right s)) :
     HEq left right := by
   subst hLR
-  refine heq_of_eq (hom_ext_sections fun V s => ?_)
+  refine heq_of_eq (CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_)
   exact eq_of_heq (h V s)
 
 /-- Equal morphisms of sheaves of sets act equally on sections, read through any functor to
@@ -123,7 +123,7 @@ variable {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
 /-- The underlying sheaf of sets of a homogeneous piece. -/
 public noncomputable abbrev pieceSheaf (A : SheafOfModules.GradedAlgebra.{w', w'} O) (n : ℤ) :
     Sheaf K (Type w') :=
-  moduleSheaf O (A.piece n)
+  CategoryTheory.Sheaf.moduleSheaf O (A.piece n)
 
 variable (A : SheafOfModules.GradedAlgebra.{w', w'} O)
 
@@ -131,29 +131,29 @@ variable (A : SheafOfModules.GradedAlgebra.{w', w'} O)
 sheaves of sets. -/
 public noncomputable def mulSheafHom (i j : ℤ) :
     pieceSheaf A i ⨯ pieceSheaf A j ⟶ pieceSheaf A (i + j) :=
-  binaryOpHom (fun X x y => (A.mul i j).app X x y)
+  CategoryTheory.Sheaf.binaryOpHom (fun X x y => (A.mul i j).app X x y)
     (fun g x y => (A.mul i j).naturality g x y)
 
 /-- The unit of a sheaf of graded algebras, as a morphism out of the terminal sheaf of sets. -/
 public noncomputable def oneSheafHom :
     (⊤_ (Sheaf K (Type w'))) ⟶ pieceSheaf A 0 :=
-  constHom (fun X => A.one.eval X) (fun g => PresheafOfModules.sections_property A.one g)
+  CategoryTheory.Sheaf.constHom (fun X => A.one.eval X) (fun g => PresheafOfModules.sections_property A.one g)
 
 omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- On sections, `mulSheafHom` is the multiplication of homogeneous sections. -/
 public lemma sections_mulSheafHom (i j : ℤ) (X : Dᵒᵖ)
-    (x : (sectionsFunctor K X).obj (pieceSheaf A i))
-    (y : (sectionsFunctor K X).obj (pieceSheaf A j)) :
-    (sectionsFunctor K X).map (mulSheafHom A i j) (Functor.prodObjMk x y) =
+    (x : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (pieceSheaf A i))
+    (y : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (pieceSheaf A j)) :
+    (CategoryTheory.Sheaf.sectionsFunctor K X).map (mulSheafHom A i j) (CategoryTheory.Functor.prodObjMk x y) =
       (A.mul i j).app X x y :=
-  sectionsFunctor_map_binaryOpHom _ _ X x y
+  CategoryTheory.Sheaf.sectionsFunctor_map_binaryOpHom _ _ X x y
 
 omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- On sections, `oneSheafHom` is the unit section of the graded algebra. -/
 public lemma sections_oneSheafHom (X : Dᵒᵖ)
-    (p : (sectionsFunctor K X).obj (⊤_ (Sheaf K (Type w')))) :
-    (sectionsFunctor K X).map (oneSheafHom A) p = A.one.eval X :=
-  sectionsFunctor_map_constHom _ _ X p
+    (p : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (⊤_ (Sheaf K (Type w')))) :
+    (CategoryTheory.Sheaf.sectionsFunctor K X).map (oneSheafHom A) p = A.one.eval X :=
+  CategoryTheory.Sheaf.sectionsFunctor_map_constHom _ _ X p
 
 /-! ### The five laws, as equations of morphisms of sheaves of sets -/
 
@@ -163,53 +163,53 @@ omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- Additivity of the multiplication in the first variable. -/
 public lemma mulSheafHom_add_left (i j : ℤ) (x y : Z ⟶ pieceSheaf A i)
     (z : Z ⟶ pieceSheaf A j) :
-    prod.lift (prod.lift x y ≫ moduleAddHom O (A.piece i)) z ≫ mulSheafHom A i j =
+    prod.lift (prod.lift x y ≫ CategoryTheory.Sheaf.moduleAddHom O (A.piece i)) z ≫ mulSheafHom A i j =
       prod.lift (prod.lift x z ≫ mulSheafHom A i j) (prod.lift y z ≫ mulSheafHom A i j) ≫
-        moduleAddHom O (A.piece (i + j)) := by
-  refine hom_ext_sections fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, sectionsFunctor_map_moduleAddHom]
+        CategoryTheory.Sheaf.moduleAddHom O (A.piece (i + j)) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   rw [sections_mulSheafHom, sections_mulSheafHom, sections_mulSheafHom]
   exact (congrArg (fun φ : (A.piece j).val.obj V →+ (A.piece (i + j)).val.obj V =>
-      φ ((sectionsFunctor K V).map z s))
-    (map_add ((A.mul i j).app V) ((sectionsFunctor K V).map x s)
-      ((sectionsFunctor K V).map y s))).trans (AddMonoidHom.add_apply _ _ _)
+      φ ((CategoryTheory.Sheaf.sectionsFunctor K V).map z s))
+    (map_add ((A.mul i j).app V) ((CategoryTheory.Sheaf.sectionsFunctor K V).map x s)
+      ((CategoryTheory.Sheaf.sectionsFunctor K V).map y s))).trans (AddMonoidHom.add_apply _ _ _)
 
 omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- Additivity of the multiplication in the second variable. -/
 public lemma mulSheafHom_add_right (i j : ℤ) (x : Z ⟶ pieceSheaf A i)
     (y z : Z ⟶ pieceSheaf A j) :
-    prod.lift x (prod.lift y z ≫ moduleAddHom O (A.piece j)) ≫ mulSheafHom A i j =
+    prod.lift x (prod.lift y z ≫ CategoryTheory.Sheaf.moduleAddHom O (A.piece j)) ≫ mulSheafHom A i j =
       prod.lift (prod.lift x y ≫ mulSheafHom A i j) (prod.lift x z ≫ mulSheafHom A i j) ≫
-        moduleAddHom O (A.piece (i + j)) := by
-  refine hom_ext_sections fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, sectionsFunctor_map_moduleAddHom]
+        CategoryTheory.Sheaf.moduleAddHom O (A.piece (i + j)) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   rw [sections_mulSheafHom, sections_mulSheafHom, sections_mulSheafHom]
-  exact map_add ((A.mul i j).app V ((sectionsFunctor K V).map x s))
-    ((sectionsFunctor K V).map y s) ((sectionsFunctor K V).map z s)
+  exact map_add ((A.mul i j).app V ((CategoryTheory.Sheaf.sectionsFunctor K V).map x s))
+    ((CategoryTheory.Sheaf.sectionsFunctor K V).map y s) ((CategoryTheory.Sheaf.sectionsFunctor K V).map z s)
 
 /-- Linearity of the multiplication in the first variable. -/
-public lemma mulSheafHom_smul_left (i j : ℤ) (r : Z ⟶ Sheaf.ringSheaf O)
+public lemma mulSheafHom_smul_left (i j : ℤ) (r : Z ⟶ CategoryTheory.Sheaf.ringSheaf O)
     (x : Z ⟶ pieceSheaf A i) (y : Z ⟶ pieceSheaf A j) :
-    prod.lift (prod.lift r x ≫ moduleSMulHom O (A.piece i)) y ≫ mulSheafHom A i j =
+    prod.lift (prod.lift r x ≫ CategoryTheory.Sheaf.moduleSMulHom O (A.piece i)) y ≫ mulSheafHom A i j =
       prod.lift r (prod.lift x y ≫ mulSheafHom A i j) ≫
-        moduleSMulHom O (A.piece (i + j)) := by
-  refine hom_ext_sections fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, sectionsFunctor_map_moduleSMulHom]
+        CategoryTheory.Sheaf.moduleSMulHom O (A.piece (i + j)) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
   rw [sections_mulSheafHom, sections_mulSheafHom]
-  exact (A.mul i j).map_smul_left V ((sectionsFunctor K V).map r s)
-    ((sectionsFunctor K V).map x s) ((sectionsFunctor K V).map y s)
+  exact (A.mul i j).map_smul_left V ((CategoryTheory.Sheaf.sectionsFunctor K V).map r s)
+    ((CategoryTheory.Sheaf.sectionsFunctor K V).map x s) ((CategoryTheory.Sheaf.sectionsFunctor K V).map y s)
 
 /-- Linearity of the multiplication in the second variable. -/
-public lemma mulSheafHom_smul_right (i j : ℤ) (r : Z ⟶ Sheaf.ringSheaf O)
+public lemma mulSheafHom_smul_right (i j : ℤ) (r : Z ⟶ CategoryTheory.Sheaf.ringSheaf O)
     (x : Z ⟶ pieceSheaf A i) (y : Z ⟶ pieceSheaf A j) :
-    prod.lift x (prod.lift r y ≫ moduleSMulHom O (A.piece j)) ≫ mulSheafHom A i j =
+    prod.lift x (prod.lift r y ≫ CategoryTheory.Sheaf.moduleSMulHom O (A.piece j)) ≫ mulSheafHom A i j =
       prod.lift r (prod.lift x y ≫ mulSheafHom A i j) ≫
-        moduleSMulHom O (A.piece (i + j)) := by
-  refine hom_ext_sections fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, sectionsFunctor_map_moduleSMulHom]
+        CategoryTheory.Sheaf.moduleSMulHom O (A.piece (i + j)) := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom]
   rw [sections_mulSheafHom, sections_mulSheafHom]
-  exact (A.mul i j).map_smul_right V ((sectionsFunctor K V).map r s)
-    ((sectionsFunctor K V).map x s) ((sectionsFunctor K V).map y s)
+  exact (A.mul i j).map_smul_right V ((CategoryTheory.Sheaf.sectionsFunctor K V).map r s)
+    ((CategoryTheory.Sheaf.sectionsFunctor K V).map x s) ((CategoryTheory.Sheaf.sectionsFunctor K V).map y s)
 
 omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- Associativity of the multiplication. -/
@@ -219,7 +219,7 @@ public lemma mulSheafHom_assoc (i j k : ℤ) (x : Z ⟶ pieceSheaf A i) (y : Z �
       (prod.lift x (prod.lift y z ≫ mulSheafHom A j k) ≫ mulSheafHom A i (j + k)) := by
   refine heq_sheafHom_of_sections (congrArg (pieceSheaf A) (add_assoc i j k)) _ _
     fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply]
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rw [sections_mulSheafHom, sections_mulSheafHom, sections_mulSheafHom, sections_mulSheafHom]
   exact A.mul_assoc i j k V _ _ _
 
@@ -228,7 +228,7 @@ omit [K.HasSheafCompose (forget RingCat.{w'})] in
 public lemma mulSheafHom_one_mul (i : ℤ) (x : Z ⟶ pieceSheaf A i) :
     HEq (prod.lift (terminal.from Z ≫ oneSheafHom A) x ≫ mulSheafHom A 0 i) x := by
   refine heq_sheafHom_of_sections (congrArg (pieceSheaf A) (zero_add i)) _ _ fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply]
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rw [sections_mulSheafHom, sections_oneSheafHom]
   exact A.one_mul i V _
 
@@ -237,7 +237,7 @@ omit [K.HasSheafCompose (forget RingCat.{w'})] in
 public lemma mulSheafHom_mul_one (i : ℤ) (x : Z ⟶ pieceSheaf A i) :
     HEq (prod.lift x (terminal.from Z ≫ oneSheafHom A) ≫ mulSheafHom A i 0) x := by
   refine heq_sheafHom_of_sections (congrArg (pieceSheaf A) (add_zero i)) _ _ fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply]
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rw [sections_mulSheafHom, sections_oneSheafHom]
   exact A.mul_one i V _
 
@@ -253,11 +253,11 @@ variable {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
 underlying sheaves of sets. -/
 public lemma mulSheafHom_map (i j : ℤ) (x : Z ⟶ pieceSheaf A i) (y : Z ⟶ pieceSheaf A j) :
     (prod.lift x y ≫ mulSheafHom A i j) ≫
-        (Sheaf.moduleSheafFunctor O).map (g.app (i + j)) =
-      prod.lift (x ≫ (Sheaf.moduleSheafFunctor O).map (g.app i))
-          (y ≫ (Sheaf.moduleSheafFunctor O).map (g.app j)) ≫ mulSheafHom B i j := by
-  refine hom_ext_sections fun V s => ?_
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply]
+        (CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app (i + j)) =
+      prod.lift (x ≫ (CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app i))
+          (y ≫ (CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app j)) ≫ mulSheafHom B i j := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s => ?_
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply]
   rw [sections_mulSheafHom, sections_mulSheafHom]
   exact g.map_mul i j V _ _
 
@@ -281,7 +281,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 such sections for two sheaves is the same thing as one for their product, which is what lets
 the operations of a graded algebra be transported. -/
 public noncomputable def transportSections (X : Cᵒᵖ) : Sheaf K (Type w') ⥤ Type w :=
-  Φ ⋙ sectionsFunctor J X
+  Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X
 
 /-- The sections functor of a transport preserves finite products, being the composite of two
 functors that do. -/
@@ -293,7 +293,7 @@ public noncomputable instance transportSections_preservesFiniteProducts (X : C�
 /-- Restriction of sections of a transport, as a natural transformation. -/
 public noncomputable def transportRestrict {X Y : Cᵒᵖ} (g : X ⟶ Y) :
     transportSections J Φ X ⟶ transportSections J Φ Y :=
-  Functor.whiskerLeft Φ (sectionsRestrict g)
+  Functor.whiskerLeft Φ (CategoryTheory.Sheaf.sectionsRestrict g)
 
 variable (A : SheafOfModules.GradedAlgebra.{w', w'} O)
 
@@ -308,10 +308,10 @@ omit [J.HasSheafCompose (forget RingCat.{w})] in
 of the original sheaf of modules. -/
 public lemma transportSections_add (n : ℤ) (X : Cᵒᵖ)
     (x y : (transportPiece J Φ A n).val.obj X) :
-    (transportSections J Φ X).map (moduleAddHom O (A.piece n)) (Functor.prodObjMk x y) =
+    (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleAddHom O (A.piece n)) (CategoryTheory.Functor.prodObjMk x y) =
       x + y :=
   ((moduleAddHom_pullback_apply J Φ O (A.piece n) X x y).symm).trans
-    (sectionsFunctor_map_moduleAddHom (pullbackRingSheaf J Φ O)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (pullbackRingSheaf J Φ O)
       (pullbackModuleObj J Φ O (A.piece n)) X x y)
 
 /-- The scalar multiplication of sections of a transported sheaf of modules is the transport of
@@ -319,10 +319,10 @@ the scalar multiplication of the original sheaf of modules. -/
 public lemma transportSections_smul (n : ℤ) (X : Cᵒᵖ)
     (r : (pullbackRingSheaf J Φ O).obj.obj X)
     (x : (transportPiece J Φ A n).val.obj X) :
-    (transportSections J Φ X).map (moduleSMulHom O (A.piece n)) (Functor.prodObjMk r x) =
+    (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleSMulHom O (A.piece n)) (CategoryTheory.Functor.prodObjMk r x) =
       r • x :=
   ((moduleSMulHom_pullback_apply J Φ O (A.piece n) X r x).symm).trans
-    (sectionsFunctor_map_moduleSMulHom (pullbackRingSheaf J Φ O)
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (pullbackRingSheaf J Φ O)
       (pullbackModuleObj J Φ O (A.piece n)) X r x)
 
 /-- Multiplication of sections of the transported homogeneous pieces. -/
@@ -330,7 +330,7 @@ public noncomputable def transportMulApp (i j : ℤ) (X : Cᵒᵖ)
     (x : (transportSections J Φ X).obj (pieceSheaf A i))
     (y : (transportSections J Φ X).obj (pieceSheaf A j)) :
     (transportSections J Φ X).obj (pieceSheaf A (i + j)) :=
-  (transportSections J Φ X).map (mulSheafHom A i j) (Functor.prodObjMk x y)
+  (transportSections J Φ X).map (mulSheafHom A i j) (CategoryTheory.Functor.prodObjMk x y)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -339,17 +339,17 @@ public lemma transportMulApp_add_left (i j : ℤ) (X : Cᵒᵖ)
     (x y : (transportSections J Φ X).obj (pieceSheaf A i))
     (z : (transportSections J Φ X).obj (pieceSheaf A j)) :
     transportMulApp J Φ A i j X
-        ((transportSections J Φ X).map (moduleAddHom O (A.piece i))
-          (Functor.prodObjMk x y)) z =
-      (transportSections J Φ X).map (moduleAddHom O (A.piece (i + j)))
-        (Functor.prodObjMk (transportMulApp J Φ A i j X x z)
+        ((transportSections J Φ X).map (CategoryTheory.Sheaf.moduleAddHom O (A.piece i))
+          (CategoryTheory.Functor.prodObjMk x y)) z =
+      (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleAddHom O (A.piece (i + j)))
+        (CategoryTheory.Functor.prodObjMk (transportMulApp J Φ A i j X x z)
           (transportMulApp J Φ A i j X y z)) := by
-  simpa only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp] using
+  simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp] using
     sheafHom_map_apply_congr (P := transportSections J Φ X)
       (mulSheafHom_add_left A i j (Z := (pieceSheaf A i ⨯ pieceSheaf A i) ⨯ pieceSheaf A j)
         (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) prod.snd)
-      (Functor.prodObjMk (Functor.prodObjMk x y) z)
+      (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -358,53 +358,53 @@ public lemma transportMulApp_add_right (i j : ℤ) (X : Cᵒᵖ)
     (x : (transportSections J Φ X).obj (pieceSheaf A i))
     (y z : (transportSections J Φ X).obj (pieceSheaf A j)) :
     transportMulApp J Φ A i j X x
-        ((transportSections J Φ X).map (moduleAddHom O (A.piece j))
-          (Functor.prodObjMk y z)) =
-      (transportSections J Φ X).map (moduleAddHom O (A.piece (i + j)))
-        (Functor.prodObjMk (transportMulApp J Φ A i j X x y)
+        ((transportSections J Φ X).map (CategoryTheory.Sheaf.moduleAddHom O (A.piece j))
+          (CategoryTheory.Functor.prodObjMk y z)) =
+      (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleAddHom O (A.piece (i + j)))
+        (CategoryTheory.Functor.prodObjMk (transportMulApp J Φ A i j X x y)
           (transportMulApp J Φ A i j X x z)) := by
-  simpa only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp] using
+  simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp] using
     sheafHom_map_apply_congr (P := transportSections J Φ X)
       (mulSheafHom_add_right A i j (Z := pieceSheaf A i ⨯ (pieceSheaf A j ⨯ pieceSheaf A j))
         prod.fst (prod.snd ≫ prod.fst) (prod.snd ≫ prod.snd))
-      (Functor.prodObjMk x (Functor.prodObjMk y z))
+      (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk y z))
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The transported multiplication is linear in the first variable. -/
 public lemma transportMulApp_smul_left (i j : ℤ) (X : Cᵒᵖ)
-    (r : (transportSections J Φ X).obj (Sheaf.ringSheaf O))
+    (r : (transportSections J Φ X).obj (CategoryTheory.Sheaf.ringSheaf O))
     (x : (transportSections J Φ X).obj (pieceSheaf A i))
     (y : (transportSections J Φ X).obj (pieceSheaf A j)) :
     transportMulApp J Φ A i j X
-        ((transportSections J Φ X).map (moduleSMulHom O (A.piece i))
-          (Functor.prodObjMk r x)) y =
-      (transportSections J Φ X).map (moduleSMulHom O (A.piece (i + j)))
-        (Functor.prodObjMk r (transportMulApp J Φ A i j X x y)) := by
-  simpa only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp] using
+        ((transportSections J Φ X).map (CategoryTheory.Sheaf.moduleSMulHom O (A.piece i))
+          (CategoryTheory.Functor.prodObjMk r x)) y =
+      (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleSMulHom O (A.piece (i + j)))
+        (CategoryTheory.Functor.prodObjMk r (transportMulApp J Φ A i j X x y)) := by
+  simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp] using
     sheafHom_map_apply_congr (P := transportSections J Φ X)
-      (mulSheafHom_smul_left A i j (Z := (Sheaf.ringSheaf O ⨯ pieceSheaf A i) ⨯ pieceSheaf A j)
+      (mulSheafHom_smul_left A i j (Z := (CategoryTheory.Sheaf.ringSheaf O ⨯ pieceSheaf A i) ⨯ pieceSheaf A j)
         (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) prod.snd)
-      (Functor.prodObjMk (Functor.prodObjMk r x) y)
+      (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk r x) y)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The transported multiplication is linear in the second variable. -/
 public lemma transportMulApp_smul_right (i j : ℤ) (X : Cᵒᵖ)
-    (r : (transportSections J Φ X).obj (Sheaf.ringSheaf O))
+    (r : (transportSections J Φ X).obj (CategoryTheory.Sheaf.ringSheaf O))
     (x : (transportSections J Φ X).obj (pieceSheaf A i))
     (y : (transportSections J Φ X).obj (pieceSheaf A j)) :
     transportMulApp J Φ A i j X x
-        ((transportSections J Φ X).map (moduleSMulHom O (A.piece j))
-          (Functor.prodObjMk r y)) =
-      (transportSections J Φ X).map (moduleSMulHom O (A.piece (i + j)))
-        (Functor.prodObjMk r (transportMulApp J Φ A i j X x y)) := by
-  simpa only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp] using
+        ((transportSections J Φ X).map (CategoryTheory.Sheaf.moduleSMulHom O (A.piece j))
+          (CategoryTheory.Functor.prodObjMk r y)) =
+      (transportSections J Φ X).map (CategoryTheory.Sheaf.moduleSMulHom O (A.piece (i + j)))
+        (CategoryTheory.Functor.prodObjMk r (transportMulApp J Φ A i j X x y)) := by
+  simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp] using
     sheafHom_map_apply_congr (P := transportSections J Φ X)
-      (mulSheafHom_smul_right A i j (Z := pieceSheaf A i ⨯ (Sheaf.ringSheaf O ⨯ pieceSheaf A j))
+      (mulSheafHom_smul_right A i j (Z := pieceSheaf A i ⨯ (CategoryTheory.Sheaf.ringSheaf O ⨯ pieceSheaf A j))
         (prod.snd ≫ prod.fst) prod.fst (prod.snd ≫ prod.snd))
-      (Functor.prodObjMk x (Functor.prodObjMk r y))
+      (CategoryTheory.Functor.prodObjMk x (CategoryTheory.Functor.prodObjMk r y))
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -417,8 +417,8 @@ public lemma transportMulApp_naturality (i j : ℤ) {X Y : Cᵒᵖ} (g : X ⟶ Y
       transportMulApp J Φ A i j Y ((transportRestrict J Φ g).app (pieceSheaf A i) x)
         ((transportRestrict J Φ g).app (pieceSheaf A j) y) := by
   rw [transportMulApp, transportMulApp,
-    Functor.natTrans_app_map_apply (transportRestrict J Φ g) (mulSheafHom A i j),
-    Functor.prodObjMk_naturality]
+    CategoryTheory.Functor.natTrans_app_map_apply (transportRestrict J Φ g) (mulSheafHom A i j),
+    CategoryTheory.Functor.prodObjMk_naturality]
 
 /-- The unit of the transported graded algebra, on sections over an object of the source
 site. -/
@@ -433,7 +433,7 @@ public lemma transportOneApp_naturality {X Y : Cᵒᵖ} (g : X ⟶ Y) :
     (transportRestrict J Φ g).app (pieceSheaf A 0) (transportOneApp J Φ A X) =
       transportOneApp J Φ A Y := by
   rw [transportOneApp, transportOneApp,
-    Functor.natTrans_app_map_apply (transportRestrict J Φ g) (oneSheafHom A)]
+    CategoryTheory.Functor.natTrans_app_map_apply (transportRestrict J Φ g) (oneSheafHom A)]
   exact congrArg ((transportSections J Φ Y).map (oneSheafHom A)) (Subsingleton.elim _ _)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
@@ -448,9 +448,9 @@ public lemma transportMulApp_assoc (i j k : ℤ) (X : Cᵒᵖ)
   refine heq_of_map_eq_of_heq_hom (congrArg (pieceSheaf A) (add_assoc i j k))
     (mulSheafHom_assoc A i j k (Z := (pieceSheaf A i ⨯ pieceSheaf A j) ⨯ pieceSheaf A k)
       (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) prod.snd)
-    (transportSections J Φ X) (Functor.prodObjMk (Functor.prodObjMk x y) z) ?_ ?_ <;>
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp]
+    (transportSections J Φ X) (CategoryTheory.Functor.prodObjMk (CategoryTheory.Functor.prodObjMk x y) z) ?_ ?_ <;>
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
   [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -461,7 +461,7 @@ public lemma transportMulApp_one_mul (i : ℤ) (X : Cᵒᵖ)
   refine heq_of_map_eq_of_heq_hom (congrArg (pieceSheaf A) (zero_add i))
     (mulSheafHom_one_mul A i (Z := pieceSheaf A i) (𝟙 (pieceSheaf A i)))
     (transportSections J Φ X) x ?_ ((transportSections J Φ X).map_id_apply _ x)
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_terminalFrom_apply,
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_terminalFrom_apply,
     Functor.map_id_apply, transportMulApp, transportOneApp]
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
@@ -473,7 +473,7 @@ public lemma transportMulApp_mul_one (i : ℤ) (X : Cᵒᵖ)
   refine heq_of_map_eq_of_heq_hom (congrArg (pieceSheaf A) (add_zero i))
     (mulSheafHom_mul_one A i (Z := pieceSheaf A i) (𝟙 (pieceSheaf A i)))
     (transportSections J Φ X) x ?_ ((transportSections J Φ X).map_id_apply _ x)
-  simp only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_terminalFrom_apply,
+  simp only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_terminalFrom_apply,
     Functor.map_id_apply, transportMulApp, transportOneApp]
 
 /-! ### The transported graded algebra -/
@@ -548,16 +548,16 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat
 public lemma transportMulApp_map (i j : ℤ) (X : Cᵒᵖ)
     (x : (transportSections J Φ X).obj (pieceSheaf A i))
     (y : (transportSections J Φ X).obj (pieceSheaf A j)) :
-    (transportSections J Φ X).map ((Sheaf.moduleSheafFunctor O).map (g.app (i + j)))
+    (transportSections J Φ X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app (i + j)))
         (transportMulApp J Φ A i j X x y) =
       transportMulApp J Φ B i j X
-        ((transportSections J Φ X).map ((Sheaf.moduleSheafFunctor O).map (g.app i)) x)
-        ((transportSections J Φ X).map ((Sheaf.moduleSheafFunctor O).map (g.app j)) y) := by
-  simpa only [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk, transportMulApp] using
+        ((transportSections J Φ X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app i)) x)
+        ((transportSections J Φ X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app j)) y) := by
+  simpa only [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk, transportMulApp] using
     sheafHom_map_apply_congr (P := transportSections J Φ X)
       (mulSheafHom_map g i j (Z := pieceSheaf A i ⨯ pieceSheaf A j) prod.fst prod.snd)
-      (Functor.prodObjMk x y)
+      (CategoryTheory.Functor.prodObjMk x y)
 
 /-- The transport of a homomorphism of sheaves of graded algebras. -/
 public noncomputable def transportHom :

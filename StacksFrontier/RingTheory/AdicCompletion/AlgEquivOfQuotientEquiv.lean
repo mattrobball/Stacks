@@ -16,9 +16,11 @@ the given level-`n` equivalence. This file proves that these reductions determin
   level-`n` reductions as the equivalence equals it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A R S : Type*} [CommRing A] [CommRing R] [CommRing S] [Algebra A R] [Algebra A S]
 
@@ -29,12 +31,13 @@ public theorem eq_adicCompletionAlgEquivOfQuotientEquiv_of_evalₐ (I : Ideal R)
     (he : ∀ {m n : ℕ} (h : m ≤ n) (x : R ⧸ I ^ n),
       Ideal.Quotient.factorPow J h (e n x) = e m (Ideal.Quotient.factorPow I h x))
     (F : AdicCompletion I R → AdicCompletion J S)
-    (hF : ∀ (n : ℕ) (x : AdicCompletion I R), evalₐ J n (F x) = e n (evalₐ I n x))
+    (hF : ∀ (n : ℕ) (x : AdicCompletion I R), _root_.AdicCompletion.evalₐ J n (F x) = e n (_root_.AdicCompletion.evalₐ I n x))
     (x : AdicCompletion I R) :
     F x = adicCompletionAlgEquivOfQuotientEquiv I J e he x :=
-  ext_evalₐ fun n => (hF n x).trans
+  _root_.AdicCompletion.ext_evalₐ fun n => (hF n x).trans
     (evalₐ_adicCompletionAlgEquivOfQuotientEquiv I J e he n x).symm
 
 end AdicCompletion
 
 end
+end Stacks

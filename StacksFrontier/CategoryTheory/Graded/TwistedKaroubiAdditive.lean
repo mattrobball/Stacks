@@ -33,7 +33,8 @@ This is the reduction in the proof of Stacks 0FGF: for `n < m`,
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Idempotents Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Idempotents Limits
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -58,7 +59,7 @@ variable (L : Karoubi (DegreeZero R C)) (eL : (untwisted R C).obj L ≅ tateTrip
 /-- **Raising the twist.** If `K(L) ≅ T(-1)`, then `N = (Z, q, n)` is isomorphic to
 `(Z, q, n + d) ⊗ K(L^{⊗ d})`, a triple of twist `n + d`. -/
 noncomputable def raiseTwistIso (N : TwistedKaroubi R C) (d : ℕ) :
-    N ≅ { N with twist := N.twist + d } ⊗ (untwisted R C).obj (tensorPow L d) :=
+    N ≅ { N with twist := N.twist + d } ⊗ (untwisted R C).obj (MonoidalCategory.tensorPow L d) :=
   (twistCongrIso N (by ring : N.twist = N.twist + d + -1 * (d : ℤ))) ≪≫
     (tensorUnitTwistIso { N with twist := N.twist + d } (-1 * (d : ℤ))).symm ≪≫
       whiskerLeftIso _ ((tensorPowTateTripleIso (-1) d).symm ≪≫ (tensorPowIso eL d).symm ≪≫
@@ -66,7 +67,7 @@ noncomputable def raiseTwistIso (N : TwistedKaroubi R C) (d : ℕ) :
 
 /-- The triple `(Z, q, n + d) ⊗ K(L^{⊗ d})` has twist `n + d`. -/
 theorem twist_raiseTwist (N : TwistedKaroubi R C) (d : ℕ) :
-    ({ N with twist := N.twist + d } ⊗ (untwisted R C).obj (tensorPow L d)).twist =
+    ({ N with twist := N.twist + d } ⊗ (untwisted R C).obj (MonoidalCategory.tensorPow L d)).twist =
       N.twist + d := by
   simp
 
@@ -97,3 +98,4 @@ theorem hasFiniteBiproducts_of_twist_eq
   exact HasFiniteBiproducts.of_hasFiniteProducts
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

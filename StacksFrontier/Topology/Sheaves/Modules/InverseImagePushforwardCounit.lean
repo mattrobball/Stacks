@@ -142,18 +142,18 @@ end Stacks.RingedSpace
 
 namespace AlgebraicGeometry.RingedSpace
 
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
 
 /-- For an inducing `i`, the counit `i⁻¹ i_* ⟶ 𝟭` is an isomorphism on sheaves of
 `i⁻¹𝒪_X`-modules. -/
-theorem isIso_inverseImageModuleAdjunction_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isIso_inverseImageModuleAdjunction_counit
     (hi : IsInducing (ConcreteCategory.hom i))
-    (N : _root_.SheafOfModules.{u} (structureSheafRing (inverseImage X i))) :
-    IsIso ((inverseImageModuleAdjunction X i).counit.app N) :=
-  Stacks.RingedSpace.isIso_modulePullbackPushforward_counit (inverseImageProjection X i) N hi
-    (isIso_stalkMap_inverseImageProjection X i)
+    (N : _root_.SheafOfModules.{u} (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i))) :
+    IsIso ((Stacks.AlgebraicGeometry.RingedSpace.inverseImageModuleAdjunction X i).counit.app N) :=
+  Stacks.RingedSpace.isIso_modulePullbackPushforward_counit (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i) N hi
+    (Stacks.AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection X i)
 
 end AlgebraicGeometry.RingedSpace
 
@@ -164,65 +164,65 @@ variable {X Y : TopCat.{u}} (f : Y ⟶ X) (O : TopCat.Sheaf CommRingCat.{u} X)
 /-- The structure morphism of `AlgebraicGeometry.RingedSpace.inverseImageProjection`, at the type
 the module pullback takes as input, is
 `AlgebraicGeometry.SheafOfModules.inverseImageRingHom`. -/
-theorem structureSheafHom_inverseImageProjection :
-    RingedSpaceModuleAdjunction.structureSheafHom
-        (AlgebraicGeometry.RingedSpace.inverseImageProjection (ringedSpaceOfSheaf O) f) =
-      inverseImageRingHom f O :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.structureSheafHom_inverseImageProjection :
+    Stacks.RingedSpaceModuleAdjunction.structureSheafHom
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f) =
+      Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O :=
   rfl
 
 /-- The module pullback along `inverseImageProjection` is the inverse image of sheaves of modules
 `AlgebraicGeometry.SheafOfModules.inverseImageModule`. -/
-theorem modulePullback_inverseImageProjection :
-    AlgebraicGeometry.RingedSpace.inverseImageModulePullback (ringedSpaceOfSheaf O) f =
-      _root_.SheafOfModules.pullback.{u} (inverseImageRingHom f O) :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.modulePullback_inverseImageProjection :
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageModulePullback (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f =
+      _root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O) :=
   rfl
 
 /-- The module pushforward along `inverseImageProjection` is the direct image appearing in
 `AlgebraicGeometry.SheafOfModules.inverseImageAdjunction`. -/
-theorem modulePushforward_inverseImageProjection :
-    AlgebraicGeometry.RingedSpace.inverseImageModulePushforward (ringedSpaceOfSheaf O) f =
-      _root_.SheafOfModules.pushforward.{u} (inverseImageRingHom f O) :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.modulePushforward_inverseImageProjection :
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageModulePushforward (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f =
+      _root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O) :=
   rfl
 
 /-- The module adjunction of `inverseImageProjection` is
 `AlgebraicGeometry.SheafOfModules.inverseImageAdjunction`. -/
-theorem modulePullbackPushforwardAdjunction_inverseImageProjection :
-    AlgebraicGeometry.RingedSpace.inverseImageModuleAdjunction (ringedSpaceOfSheaf O) f =
-      inverseImageAdjunction f O :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.modulePullbackPushforwardAdjunction_inverseImageProjection :
+    Stacks.AlgebraicGeometry.RingedSpace.inverseImageModuleAdjunction (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f =
+      Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction f O :=
   rfl
 
 /-- For an inducing map `i : Y ⟶ X` the counit
 `i⁻¹ i_* ⟶ 𝟭` of the inverse-image/direct-image adjunction on sheaves of `i⁻¹O`-modules is an
 isomorphism. -/
-theorem isIso_inverseImageAdjunction_counit
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_inverseImageAdjunction_counit
     (hf : IsInducing (ConcreteCategory.hom f))
     (N : _root_.SheafOfModules.{u}
-      (underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))) :
-    IsIso ((inverseImageAdjunction f O).counit.app N) :=
-  AlgebraicGeometry.RingedSpace.isIso_inverseImageModuleAdjunction_counit
-    (ringedSpaceOfSheaf O) f hf N
+      (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))) :
+    IsIso ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction f O).counit.app N) :=
+  Stacks.AlgebraicGeometry.RingedSpace.isIso_inverseImageModuleAdjunction_counit
+    (Stacks.AlgebraicGeometry.SheafOfModules.ringedSpaceOfSheaf O) f hf N
 
 /-- `i⁻¹ (i_* N) ≅ N` for sheaves of modules over `i⁻¹O`, along an inducing map `i`. -/
-noncomputable def inverseImagePushforwardIso
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImagePushforwardIso
     (hf : IsInducing (ConcreteCategory.hom f))
     (N : _root_.SheafOfModules.{u}
-      (underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))) :
-    inverseImageModule f O
-        ((_root_.SheafOfModules.pushforward.{u} (inverseImageRingHom f O)).obj N) ≅ N :=
-  @asIso _ _ _ _ ((inverseImageAdjunction f O).counit.app N)
-    (isIso_inverseImageAdjunction_counit f O hf N)
+      (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))) :
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule f O
+        ((_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O)).obj N) ≅ N :=
+  @asIso _ _ _ _ ((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageAdjunction f O).counit.app N)
+    (Stacks.AlgebraicGeometry.SheafOfModules.isIso_inverseImageAdjunction_counit f O hf N)
 
 /-- For an inducing `i`, a sheaf of `O`-modules `M` isomorphic to a direct image `i_* N` has
 inverse image `i⁻¹ M ≅ N`. -/
-noncomputable def inverseImageIsoOfPushforwardIso
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageIsoOfPushforwardIso
     (hf : IsInducing (ConcreteCategory.hom f))
-    {M : _root_.SheafOfModules.{u} (underlyingRingSheaf O)}
+    {M : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O)}
     {N : _root_.SheafOfModules.{u}
-      (underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))}
-    (e : M ≅ (_root_.SheafOfModules.pushforward.{u} (inverseImageRingHom f O)).obj N) :
-    inverseImageModule f O M ≅ N :=
-  (_root_.SheafOfModules.pullback.{u} (inverseImageRingHom f O)).mapIso e ≪≫
-    inverseImagePushforwardIso f O hf N
+      (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))}
+    (e : M ≅ (_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O)).obj N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule f O M ≅ N :=
+  (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f O)).mapIso e ≪≫
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImagePushforwardIso f O hf N
 
 end AlgebraicGeometry.SheafOfModules
 

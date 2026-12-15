@@ -97,7 +97,7 @@ public theorem CoherentTriple.isZero_F₀_of_isEmpty {A : Type u} [CommRing A] [
     (hass : ¬ Stacks.Divisors.IsAssociatedPoint T.F₀
       (IsLocalRing.closedPoint (A ⧸ Ideal.span {f}))) :
     IsZero T.F₀ := by
-  have : T.F₀.IsCoherent := T.coherent_F₀
+  have : (Root.SheafOfModules.IsCoherent T.F₀) := T.coherent_F₀
   have : T.F₀.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   rw [AlgebraicGeometry.isZero_iff_associatedPoints_eq_empty]
   refine Set.eq_empty_iff_forall_notMem.2 fun y hy => hass ?_

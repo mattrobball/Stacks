@@ -34,6 +34,7 @@ along which the Gysin map of `R² g_!` is taken in the reduction of the weight b
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IntermediateField
 
 namespace Polynomial
@@ -138,3 +139,4 @@ theorem exists_monic_separable_isCoprime_map (A K : Type*) [CommRing A] [IsDomai
     exact hc.2
 
 end Polynomial
+end Stacks

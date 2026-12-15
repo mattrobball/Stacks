@@ -22,7 +22,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 
@@ -550,7 +550,7 @@ private lemma smallModel_family_descends (hc : IsLimit c)
   rw [← PreZeroHypercover.presieve₀_map]
   apply le_antisymm
   · rintro _ _ ⟨t⟩
-    apply PreZeroHypercover.presieve₀_of_eq (E'.map (smallModelToLimit D c B hD hX m)) t
+    apply CategoryTheory.PreZeroHypercover.presieve₀_of_eq (E'.map (smallModelToLimit D c B hD hX m)) t
       (E.f t) (hV t).symm
     change E.f t = eqToHom (hV t).symm ≫
       (smallModelToLimit D c B hD hX m).map (X := E'.X t) (Y := A'') (E'.f t)
@@ -561,7 +561,7 @@ private lemma smallModel_family_descends (hc : IsLimit c)
     refine (congrArg (fun z => z ≫ E.f t) (eqToHom_refl _ _)).trans ?_
     exact Category.id_comp _
   · rintro _ _ ⟨t⟩
-    exact PreZeroHypercover.presieve₀_of_eq E t _ (hV t) (hmap t)
+    exact CategoryTheory.PreZeroHypercover.presieve₀_of_eq E t _ (hV t) (hmap t)
 
 /-- Coverings of the small affine étale site of the limit are exactly the images of finite
 coverings from a stage. -/

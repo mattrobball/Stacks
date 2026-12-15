@@ -53,6 +53,7 @@ of that shape; it is read on the slice at the surjective composite chart directl
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isDenseSubsite_postcompOverEquivalence_inverse
@@ -60,11 +61,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -108,7 +110,7 @@ private theorem exists_isColimitCofan_of_iso {R : Sheaf J RingCat.{w₁}}
 
 end Generic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Objects of a local kind cover an algebraic space once they cover a surjective étale
@@ -162,8 +164,8 @@ restriction of `M` to the composite chart of `X`. -/
 theorem isFree_over_postcomp_of (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj
         X.property) (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
-    (h : (((etaleModulePullback B S hS f hf).obj M).over V).IsFree) :
-    (M.over ((ringedSitePostcomp B S hS f hf).obj V)).IsFree :=
+    (h : (Stacks.SheafOfModules.IsFree (((etaleModulePullback B S hS f hf).obj M).over V))) :
+    (Stacks.SheafOfModules.IsFree (M.over ((ringedSitePostcomp B S hS f hf).obj V))) :=
   (Stacks.SheafOfModules.isFree_reindex_iff
     (J' := (smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
     (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V)
@@ -222,7 +224,7 @@ theorem isLocallyFreeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (h : SheafOfModules.IsLocallyFreeOnSite ((modulePullback B S hS f).obj M)) :
     SheafOfModules.IsLocallyFreeOnSite M := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
-    (fun Z => (M.over Z).IsFree) fun V => by
+    (fun Z => (Stacks.SheafOfModules.IsFree (M.over Z))) fun V => by
       obtain ⟨I, W, g, hg, hfree⟩ := (SheafOfModules.isLocallyFreeOnSite_iff_isFree _).1 h V
       refine ofObjects_subtype_mem_of_ofArrows_mem _ hg fun i => ?_
       obtain ⟨Bi, hBi⟩ := hfree i
@@ -321,10 +323,10 @@ X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is of finite type then 
 theorem isFiniteTypeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (h : ((modulePullback B S hS f).obj M).IsFiniteTypeOnSite) :
-    M.IsFiniteTypeOnSite := by
+    (h : (Stacks.SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS f).obj M))) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite M) := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
-    (fun Z => (M.over Z).HasFiniteGlobalGenerators) fun V => by
+    (fun Z => (Stacks.SheafOfModules.HasFiniteGlobalGenerators (M.over Z))) fun V => by
       obtain ⟨I, W, g, hg, hgen⟩ := h.locally_finitelyGenerated V
       exact ofObjects_subtype_mem_of_ofArrows_mem _ hg fun i =>
         hasFiniteGlobalGenerators_over_postcomp B S hS f hf M (W i)
@@ -343,8 +345,8 @@ X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is quasi-coherent then 
 theorem isQuasicoherentOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (h : ((modulePullback B S hS f).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   (isQuasicoherentOnSite_etaleModulePullback_iff B S hS f hf hsurj M).2
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M) h)
@@ -403,3 +405,4 @@ morphism f : Y → X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is o
   AlgebraicGeometry.Space.isFinitePresentationOnSite_of_modulePullback
 
 end
+end Stacks

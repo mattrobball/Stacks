@@ -38,34 +38,36 @@ schemes at the corresponding scheme point.
 * [Stacks Project, Tag 0E0V](https://stacks.math.columbia.edu/tag/0E0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of germs induced by a flat morphism of schemes at a point of its source is
 flat on local rings. -/
-theorem MorphismOfGerms.isFlat_ofSchemeHom {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (x : X) :
+theorem MorphismOfGerms.isFlat_ofSchemeHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (x : X) :
     MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom f x) := by
-  exact ⟨⟨⊤, by simp, X.topIso.hom ≫ f, rfl⟩, rfl, Flat.stalkMap (X.topIso.hom ≫ f) _⟩
+  exact ⟨⟨⊤, by simp, X.topIso.hom ≫ f, rfl⟩, rfl, AlgebraicGeometry.Flat.stalkMap (X.topIso.hom ≫ f) _⟩
 
 /-- Cohen–Macaulayness of a morphism of schemes with locally Noetherian fibres at a point of
 its source is flatness there together with the fibre local ring condition on the induced
 morphism of germs. -/
-theorem Scheme.Hom.isCohenMacaulayAt_iff_germ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x : X) :
-    f.IsCohenMacaulayAt hf x ↔
+theorem Scheme.Hom.isCohenMacaulayAt_iff_germ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x : X) :
+    (IsCohenMacaulayAt f hf x) ↔
       IsFlatAt f.toLRSHom.toShHom x ∧
         HasCohenMacaulayFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) := by
-  have : IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := hf (f x)
   rw [hasCohenMacaulayFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRing]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Cohen–Macaulayness at a point is flatness and the fibre condition on the germ morphism of
 any one pointed étale chart. -/
@@ -86,12 +88,12 @@ spaces and the morphism of charts in a commuting square of étale charts over it
 theorem isCohenMacaulayAt_chart_iff
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (comm : a ≫ f = yoneda.map h ≫ b)
-    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : Spec (.of p.carrier)) :
+    (p : FieldValuedPoint B S hS (yoneda.obj U)) (t : AlgebraicGeometry.Spec (.of p.carrier)) :
     IsCohenMacaulayAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
       IsCohenMacaulayAt B S hS f
         (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) := by
@@ -106,34 +108,34 @@ theorem isCohenMacaulayAt_chart_iff
 Cohen–Macaulayness at a point of the source is Cohen–Macaulayness of the underlying morphism
 of schemes at the corresponding scheme point. -/
 theorem isCohenMacaulayAt_yoneda_iff (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    [Flat ((BigFppfOver.toScheme B S hS).map h)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h)]
     (hf : ∀ y : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber y))
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
     IsCohenMacaulayAt B S hS (yoneda.map h) (p.class B S hS (yoneda.obj U)) ↔
-      ((BigFppfOver.toScheme B S hS).map h).IsCohenMacaulayAt hf
-        (schemePoint B S hS U p) := by
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt ((BigFppfOver.toScheme B S hS).map h) hf
+        (schemePoint B S hS U p)) := by
   let g := (BigFppfOver.toScheme B S hS).map h
   let z := schemePoint B S hS U p
   let c := etaleChartAtPointOfId B S hS U V h p (IsLocalRing.closedPoint p.carrier)
   have hsource : c.sourcePoint B S hS = z := rfl
   rw [isCohenMacaulayAt_iff_of_chart B S hS _ _ c, hsource, Scheme.Hom.isCohenMacaulayAt_iff_germ]
-  exact and_congr (iff_of_true (MorphismOfGerms.isFlat_ofSchemeHom g z) (Flat.stalkMap g z))
+  exact and_congr (iff_of_true (MorphismOfGerms.isFlat_ofSchemeHom g z) (AlgebraicGeometry.Flat.stalkMap g z))
     Iff.rfl
 
 /-- For a flat morphism of represented presheaves locally of finite presentation, the set of
 points of the source at which it is Cohen–Macaulay is open in the canonical topology of
 Tag 03BX. -/
 theorem isOpen_setOf_isCohenMacaulayAt_yoneda (U V : BigFppfOver B S hS) (h : U ⟶ V)
-    [Flat ((BigFppfOver.toScheme B S hS).map h)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h)] :
     letI := pointTopology B S hS (yoneda.obj U)
     IsOpen {u : points B S hS (yoneda.obj U) |
       IsCohenMacaulayAt B S hS (yoneda.map h) u} := by
   let g := (BigFppfOver.toScheme B S hS).map h
-  let hf : ∀ y : (BigFppfOver.toScheme B S hS).obj V, IsLocallyNoetherian (g.fiber y) :=
+  let hf : ∀ y : (BigFppfOver.toScheme B S hS).obj V, AlgebraicGeometry.IsLocallyNoetherian (g.fiber y) :=
     fun y ↦ isLocallyNoetherian_fiber_of_locallyOfFinitePresentation g y
-  exact (isOpen_yoneda_iff_isSchemeOpen B S hS U _).mpr ⟨{z | g.IsCohenMacaulayAt hf z},
+  exact (isOpen_yoneda_iff_isSchemeOpen B S hS U _).mpr ⟨{z | (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt g hf z)},
     isOpen_setOf_isCohenMacaulayAt g, fun p ↦ isCohenMacaulayAt_yoneda_iff B S hS U V h hf p⟩
 
 end Space
@@ -141,3 +143,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

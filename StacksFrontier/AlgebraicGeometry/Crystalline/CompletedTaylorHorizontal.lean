@@ -50,6 +50,7 @@ The horizontality itself, for the cosimplicial base-change connections, is
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,8 +62,8 @@ attribute [local instance high]
 
 universe u v uA uI
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -72,8 +73,8 @@ variable (p : ℕ) {R : Type*} [CommRing R] {X : Type*} [AddCommGroup X] [Module
 
 /-- **An element of `pⁿ X` vanishes at the level `n` of the completion.** -/
 theorem val_of_eq_zero_of_mem (n : ℕ) {x : X}
-    (hx : x ∈ (pAdicIdeal (A := R) p) ^ n • (⊤ : Submodule R X)) :
-    (AdicCompletion.of (pAdicIdeal (A := R) p) X x).val n = 0 := by
+    (hx : x ∈ (DividedPowers.pAdicIdeal (A := R) p) ^ n • (⊤ : Submodule R X)) :
+    (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X x).val n = 0 := by
   rwa [AdicCompletion.of_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
 
 /-- **A completed connection is local at the levels** when the derivation kills the powers of
@@ -217,9 +218,9 @@ variable (p : ℕ) (A : Type u) [CommRing A] {B : Type v} [CommRing B] [Algebra 
 image of the uncompleted ring: `d(γ_{n+1}(x)) = γ_n(x) d x`. -/
 theorem completedFormsDifferential_of_dpow (x : J) (n : ℕ) :
     completedFormsDifferential p A hJ
-        (AdicCompletion.of (pAdicIdeal (A := B) p) B (hJ.dpow (n + 1) x)) =
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B (hJ.dpow (n + 1) x)) =
       hJ.dpow n x •
-        completedFormsDifferential p A hJ (AdicCompletion.of (pAdicIdeal (A := B) p) B x) := by
+        completedFormsDifferential p A hJ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B x) := by
   rw [completedFormsDifferential_of, completedFormsDifferential_of, ← map_smul]
   congr 1
   change (exteriorPower.oneEquiv B (dividedPowerDifferentials (A := A) hJ)).symm
@@ -280,10 +281,11 @@ def completedFormsDPDerivation :
 differential of the image of `b` in the `p`-adic completion. -/
 theorem completedFormsDPDerivation_apply (b : B) :
     completedFormsDPDerivation p A hJ b =
-      completedFormsDifferential p A hJ (AdicCompletion.of (pAdicIdeal (A := B) p) B b) := rfl
+      completedFormsDifferential p A hJ (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b) := rfl
 
 end ChainRule
 
 end Crystalline
 
 end
+end Stacks

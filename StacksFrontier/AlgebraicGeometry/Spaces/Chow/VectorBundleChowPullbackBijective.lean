@@ -24,13 +24,15 @@ Stacks 0ENK (`AlgebraicGeometry.Space.chowGroupCanonical`).
 * [Stacks Project, Tag 0ERV](https://stacks.math.columbia.edu/tag/0ERV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) (W : AlgebraicSpaces D.site D.base D.base_mem)
     (F : SheafOfModules.{u} (structureRingSheaf D.site D.base D.base_mem W)) (r : ℕ)
@@ -74,3 +76,4 @@ def vectorBundleChowPullbackEquiv (k : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

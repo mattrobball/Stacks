@@ -30,20 +30,22 @@ is zero: the support of the pullback is the inverse image of the support (Stacks
 * [Stacks Project, Tag 0DIL](https://stacks.math.columbia.edu/tag/0DIL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`Spec` of a surjective ring map with locally nilpotent kernel is surjective**: every prime
 contains the kernel, so it is the preimage of its image. -/
 theorem surjective_spec_map_of_locallyNilpotent_ker {R S : CommRingCat.{u}} (f : R ⟶ S)
-    (hs : Function.Surjective f.hom) (hn : (RingHom.ker f.hom).LocallyNilpotent) :
-    Surjective (Spec.map f) := by
+    (hs : Function.Surjective f.hom) (hn : (Ideal.LocallyNilpotent (RingHom.ker f.hom))) :
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map f) := by
   refine ⟨fun q ↦ ?_⟩
   let q' : PrimeSpectrum R := q
   have := q'.isPrime
@@ -58,14 +60,14 @@ theorem surjective_spec_map_of_locallyNilpotent_ker {R S : CommRingCat.{u}} (f :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Nakayama's lemma along a morphism surjective on points.** A quasi-coherent module of
 finite type whose pullback along a morphism of algebraic spaces surjective on points vanishes is
 zero: the support of the pullback is the inverse image of the support (Stacks 07TZ, part (3)). -/
 theorem isZero_of_isZero_modulePullback {X' X : AlgebraicSpaces B S hS} (g : X' ⟶ X)
     (hg : Function.Surjective (pointsMap B S hS X'.obj g.hom))
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (h : IsZero ((modulePullback B S hS g).obj F)) : IsZero F := by
   refine (supportOfSheaf_eq_empty_iff_isZero B S hS X F).1 ?_
@@ -83,7 +85,7 @@ variable (F : ℕᵒᵖ ⥤ CommRingCat.{u}) (B' : BigFppfSite.{u})
 is surjective with locally nilpotent kernel: it is the base change of `Spec Aₙ → Spec Aₙ₊₁`. -/
 theorem surjective_pointsMap_transitionSpace (n : ℕ)
     (hs : Function.Surjective (F.map (homOfLE (Nat.le_succ n)).op).hom)
-    (hn : (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent) :
+    (hn : (Ideal.LocallyNilpotent (RingHom.ker (F.map (homOfLE (Nat.le_succ n)).op).hom))) :
     Function.Surjective (pointsMap B' (limitBase F) hS' (spaceAt F B' hS' hSn X n).obj
       (transitionSpace F B' hS' hSn X n).hom) := by
   have hbase : Function.Surjective (pointsMap B' (limitBase F) hS'
@@ -102,3 +104,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

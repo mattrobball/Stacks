@@ -45,9 +45,10 @@ out of an `R_f`-algebra and an `R'`-algebra agreeing over `R'_f`.
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -55,16 +56,16 @@ namespace BeauvilleLaszlo.Space
 
 /-- The base change of an affine algebraic space along a morphism of affine bases of a big fppf
 site is an affine algebraic space. -/
-theorem isAffineSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S T : Scheme.{u})
+theorem isAffineSpace_relocalizeRestrict (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    [IsAffine S] [IsAffine T] {F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
+    [IsAffine S] [IsAffine T] {F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
     (hF : AlgebraicGeometry.Space.IsAffineSpace B T hT F) :
     AlgebraicGeometry.Space.IsAffineSpace B S hS
-      ((OverShriek.relocalizeRestrict g).obj F) := by
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) := by
   obtain ⟨T₀, hT₀, ⟨e⟩⟩ := hF
   refine ⟨(Over.pullback g).obj T₀, ?_,
-    ⟨((OverShriek.relocalizeRestrict g).mapIso e).trans
-      (OverShriek.restrictYonedaIso g T₀).symm⟩⟩
+    ⟨((CategoryTheory.OverShriek.relocalizeRestrict g).mapIso e).trans
+      (CategoryTheory.OverShriek.restrictYonedaIso g T₀).symm⟩⟩
   have hpb : IsPullback (B.inclusion.map (pullback.fst T₀.hom g))
       (B.inclusion.map (pullback.snd T₀.hom g))
       (B.inclusion.map T₀.hom) (B.inclusion.map g) :=
@@ -76,20 +77,20 @@ theorem isAffineSpace_relocalizeRestrict (B : BigFppfSite.{u}) (S T : Scheme.{u}
 
 /-- The base change of an affine algebraic space, as a functor of algebraic spaces, is
 affine. -/
-theorem isAffineSpace_baseChange (B : BigFppfSite.{u}) (S T : Scheme.{u})
+theorem isAffineSpace_baseChange (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    [IsAffine S] [IsAffine T] (Y : AlgebraicSpaces B T hT)
+    [IsAffine S] [IsAffine T] (Y : AlgebraicGeometry.AlgebraicSpaces B T hT)
     (hY : AlgebraicGeometry.Space.IsAffineSpace B T hT Y.obj) :
     AlgebraicGeometry.Space.IsAffineSpace B S hS ((baseChange B S T hS hT g).obj Y).obj :=
   isAffineSpace_relocalizeRestrict B S T hS hT g hY
 
 /-- The property of an algebraic space over `X` that it is affine. -/
-abbrev affineSpaces (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
-    ObjectProperty (AlgebraicSpaces B X hX) :=
+abbrev affineSpaces (B : AlgebraicGeometry.BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
+    ObjectProperty (AlgebraicGeometry.AlgebraicSpaces B X hX) :=
   fun Y => AlgebraicGeometry.Space.IsAffineSpace B X hX Y.obj
 
 /-- The property of a cartesian gluing triple that its three components are affine. -/
-abbrev affineComponents (B : BigFppfSite.{u})
+abbrev affineComponents (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -108,7 +109,7 @@ components.** All four schemes of the square are assumed affine, as they are in 
 Beauville--Laszlo situation, where they are the spectra of `R`, `R_f`, `R'` and `R'_f`. -/
 @[stacks 0F9Q "the functor restricts to the affine subcategories"]
 theorem isAffineSpace_components
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     [IsAffine U'] [IsAffine U] [IsAffine X'] [IsAffine X]
@@ -118,7 +119,7 @@ theorem isAffineSpace_components
     (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
     (G : GlueingFunctorSpec B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm)
-    (Y : AlgebraicSpaces B X hX)
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX)
     (hY : AlgebraicGeometry.Space.IsAffineSpace B X hX Y.obj) :
     affineComponents B U' U X' hU' hU hX' gU gX' (G.functor.obj Y) := by
   refine ⟨?_, ?_, ?_⟩
@@ -133,7 +134,7 @@ theorem isAffineSpace_components
 algebraic spaces over `X`, landing in the full subcategory of gluing triples with affine
 components. -/
 noncomputable def affineRestriction
-    (B : BigFppfSite.{u})
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
     [IsAffine U'] [IsAffine U] [IsAffine X'] [IsAffine X]
@@ -152,3 +153,4 @@ noncomputable def affineRestriction
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

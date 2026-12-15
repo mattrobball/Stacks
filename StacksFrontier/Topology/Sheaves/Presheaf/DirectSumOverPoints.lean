@@ -41,6 +41,7 @@ presheaf of abelian groups on `X`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
@@ -114,3 +115,4 @@ noncomputable def F : TopCat.Presheaf AddCommGrpCat.{u} X where
   map_comp {U V W} _ g := by
     rw [F_map_comp X M g.unop.le]
     rfl
+end Stacks

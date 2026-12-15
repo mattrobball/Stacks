@@ -140,7 +140,7 @@ the tensor product of invertible sheaves.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

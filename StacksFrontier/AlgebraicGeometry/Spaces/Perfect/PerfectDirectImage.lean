@@ -46,6 +46,7 @@ over `Y` and has finite tor dimension as an object of `D(f⁻¹𝒪_Y)`, then `R
 * [Stacks Project, Tag 0CZH](https://stacks.math.columbia.edu/tag/0CZH)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -62,17 +63,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open DerivedCategoryB
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A compact set of points of an algebraic space lies in a quasi-compact open subspace.** -/
 theorem exists_isQuasiCompactSpace_openSubspace_of_isCompact
@@ -216,7 +218,7 @@ against any derived tensor product `T` on `f⁻¹𝒪_Y`-modules (they all agree
 by their values on K-flat complexes). -/
 @[stacks 08IS, sga "6 IV 2.12" "partial"]
 theorem isPerfect_derivedModulePushforward_of_hasProperSupport
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : derivedCategoryBBounded (isCoherent.{u, u} B S hS X.obj X.property) E)
@@ -277,8 +279,8 @@ theorem isPerfect_derivedModulePushforward_of_hasProperSupport
   have hHj : ∀ q : ℤ, (DerivedCategory.homologyFunctor _ q).obj (Fj.mapDerivedCategory.obj E) ≅
       Fj.obj ((DerivedCategory.homologyFunctor _ q).obj E) := fun q =>
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso Fj q).app E
-  have hE'qc : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj
-      (Fj.mapDerivedCategory.obj E)).IsQuasicoherentOnSite := fun q =>
+  have hE'qc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj
+      (Fj.mapDerivedCategory.obj E))) := fun q =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso (hHj q).symm
       (isQuasicoherentOnSite_etaleModulePullback B S hS _ hj _ (hE.2 q).toIsQuasicoherentOnSite)
   have : (Fj.mapDerivedCategory.obj E).IsGE lo := by
@@ -303,3 +305,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

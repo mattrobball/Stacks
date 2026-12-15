@@ -36,8 +36,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [-instance] hasSheafifyEtale
 
@@ -50,12 +50,12 @@ constructible sheaf of `ℤ/ℓᵐ`-modules on `X_étale` (it is torsion). Then 
 `ℤ/ℓᵐ`-module for every `q`. This is Stacks 0GKR without the bound on the dimension of `X`, for
 the coefficient rings `ℤ/ℓᵐ`; it follows from Stacks 0GL0. `h0GKV` is Stacks 0GKV. -/
 theorem module_finite_compactlySupportedCohomologyGroup_zmod {k : Type u} [Field k]
-    [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+    [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (f : X.obj ⟶ Spec (.of k))
+    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (ℓ m : ℕ) [Fact ℓ.Prime]
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} (ZMod (ℓ ^ m)) X.obj)
     (hc : IsBigSiteConstructibleEtaleModule B X (ZMod (ℓ ^ m)) F)
@@ -77,11 +77,11 @@ theorem module_finite_compactlySupportedCohomologyGroup_zmod {k : Type u} [Field
     obtain ⟨x⟩ := hX
     exact ⟨x, Subsingleton.elim _ _⟩⟩
   have hk : B.Contains (Spec (.of k)) :=
-    Scheme.size_lt_of_flat_of_surjective_of_isStrongPrelimit B.cutoff_isStrongPrelimit f
+    AlgebraicGeometry.Scheme.size_lt_of_flat_of_surjective_of_isStrongPrelimit B.cutoff_isStrongPrelimit f
       X.property
   let K : B.Scheme := B.obj (Spec (.of k)) hk
-  have : IsNoetherian K.obj := inferInstanceAs (IsNoetherian (Spec (.of k)))
-  have hKN : IsNagataScheme K.obj := isNagataScheme_spec_of_field k
+  have : AlgebraicGeometry.IsNoetherian K.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of k)))
+  have hKN : IsNagataScheme K.obj := AlgebraicGeometry.isNagataScheme_spec_of_field k
   -- the cohomology sheaves of `Rf_! F` are constructible on `Spec k`
   let L := (derivedLowerShriek.{u, 0} f j Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj F)
   have hL : ∀ p : ℤ, IsBigSiteConstructibleEtaleModule B K Λ
@@ -98,17 +98,17 @@ theorem module_finite_compactlySupportedCohomologyGroup_zmod {k : Type u} [Field
       Module.Finite Λ
         (((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of k))).rightDerived p).obj M) :=
     fun M hM p => by
-    let j₀ := CompactificationOf.ofProper (𝟙 (Spec (.of k)))
+    let j₀ := AlgebraicGeometry.CompactificationOf.ofProper (𝟙 (Spec (.of k)))
     have h := module_finite_compactlySupportedCohomologyGroup B K (𝟙 (Spec (.of k))) hdim0 j₀ Λ M
       hM (isTorsionEtaleModule_of_natCast_eq_zero Λ (ℓ ^ m) hpos hΛ _) p
     exact Module.Finite.equiv ((compactlySupportedCohomologyGroupSingleIso Λ k (𝟙 _) j₀ p M ≪≫
       ((etaleModuleGlobalSections.{u, 0} Λ (Spec (.of k))).rightDerived p).mapIso
         ((etaleModuleExtensionByZeroIdIso Λ (Spec (.of k))).app M)).toLinearEquiv)
   have := isWeakSerreClass_isBigSiteConstructibleEtaleModule B K Λ
-  have := (etaleModuleGlobalSections.{u, 0} Λ
-    (Spec (.of k))).derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+  have := (CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj (etaleModuleGlobalSections.{u, 0} Λ
+    (Spec (.of k)))
       (IsBigSiteConstructibleEtaleModule B K Λ) (AlgebraicGeometry.DeRhamTypeComplex.moduleFinite Λ)
-      hF0 L hL
+      hF0 L hL)
   exact this.2 q
 
 end TorsionModules

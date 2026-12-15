@@ -34,19 +34,21 @@ as functors `D(𝒪_X) ⥤ D(A)`.
 * [Stacks Project, Tag 0G9P](https://stacks.math.columbia.edu/tag/0G9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-! ### A generic comparison of homotopy-category composites -/
 
@@ -78,24 +80,24 @@ end Generic
 def derivedPreimageSectionsBaseIso :
     derivedPreimageSections f.toLRSHom.toShHom ⊤ ⋙
         (ModuleCat.restrictScalars
-          (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≅
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≅
       (homotopyBaseSections f).totalRightDerived DerivedCategory.Qh
         (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
           (ComplexShape.up ℤ)) := by
   haveI := Stacks.Cohomology.SiteCohomologyPresheaf.isRightDerivedFunctor_totalRightDerived_comp
     (homotopyPreimageSections f.toLRSHom.toShHom ⊤)
-    (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory
   exact Functor.rightDerivedNatIso _ _
     (Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedCompUnit
       (homotopyPreimageSections f.toLRSHom.toShHom ⊤)
-      (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory)
+      (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory)
     ((homotopyBaseSections f).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
         (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
       (ComplexShape.up ℤ))
     (homotopyCompBaseIso (preimageSections f.toLRSHom.toShHom ⊤)
-      (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
+      (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
       (baseSections f) (Iso.refl _))
 
 /-! ### Derived global sections on the affine base, in the ringed-space spelling -/
@@ -103,31 +105,31 @@ def derivedPreimageSectionsBaseIso :
 /-- Derived sections over `⊤` of `Spec A`, read over the base ring, are
 `RΓ(Spec A, -) : D(𝒪_{Spec A}) ⥤ D(A)`. -/
 def derivedSectionsBaseIso :
-    derivedSectionsOverOpen (Spec (CommRingCat.of A)).toRingedSpace ⊤ ⋙
+    derivedSectionsOverOpen (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace ⊤ ⋙
         (ModuleCat.restrictScalars
-          (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≅
-      (homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).totalRightDerived DerivedCategory.Qh
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≅
+      (homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).totalRightDerived DerivedCategory.Qh
         (HomotopyCategory.quasiIso
-          (SheafOfModules.{u} (structureSheafRing (Spec (CommRingCat.of A)).toRingedSpace))
+          (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
           (ComplexShape.up ℤ)) := by
   haveI := Stacks.Cohomology.SiteCohomologyPresheaf.isRightDerivedFunctor_totalRightDerived_comp
-    (homotopySectionsOverOpen (Spec (CommRingCat.of A)).toRingedSpace ⊤)
-    (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory
+    (homotopySectionsOverOpen (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace ⊤)
+    (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory
   exact Functor.rightDerivedNatIso _ _
     (Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedCompUnit
-      (homotopySectionsOverOpen (Spec (CommRingCat.of A)).toRingedSpace ⊤)
-      (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory)
-    ((homotopyBaseSections (𝟙 (Spec (CommRingCat.of A)))).totalRightDerivedUnit
+      (homotopySectionsOverOpen (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace ⊤)
+      (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory)
+    ((homotopyBaseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).totalRightDerivedUnit
       DerivedCategory.Qh
       (HomotopyCategory.quasiIso
-        (SheafOfModules.{u} (structureSheafRing (Spec (CommRingCat.of A)).toRingedSpace))
+        (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
         (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso
-      (SheafOfModules.{u} (structureSheafRing (Spec (CommRingCat.of A)).toRingedSpace))
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
       (ComplexShape.up ℤ))
-    (homotopyCompBaseIso (sectionsOverOpen (Spec (CommRingCat.of A)).toRingedSpace ⊤)
-      (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
-      (baseSections (𝟙 (Spec (CommRingCat.of A)))) (Iso.refl _))
+    (homotopyCompBaseIso (sectionsOverOpen (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace ⊤)
+      (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
+      (baseSections (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))) (Iso.refl _))
 
 /-! ### Leray over the base ring -/
 
@@ -138,12 +140,12 @@ def derivedSectionsBaseIso :
 def derivedGlobalSectionsOverPushforwardIso :
     derivedGlobalSectionsOver f ≅
       derivedPushforwardModules f ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A))) :=
+        derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
   (derivedPreimageSectionsBaseIso f).symm ≪≫
     Functor.isoWhiskerRight
       (derivedSectionsPushforwardIso f.toLRSHom.toShHom ⊤).symm
       (ModuleCat.restrictScalars
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≪≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapDerivedCategory ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (derivedPushforward f.toLRSHom.toShHom)
       (derivedSectionsBaseIso (A := A))
@@ -151,3 +153,4 @@ def derivedGlobalSectionsOverPushforwardIso :
 end AlgebraicGeometry
 
 end
+end Stacks

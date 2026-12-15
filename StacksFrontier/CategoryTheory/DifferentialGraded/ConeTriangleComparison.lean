@@ -39,6 +39,7 @@ isomorphism on the third.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -876,3 +877,4 @@ public theorem shortExactTriangleIsoOfFactorization (S : ConeSituation A)
       IsIso φ.hom₃ :=
   ConeSituationIso.shortExactTriangleIsoOfFactorization S.toConeSituationIso α E π hπα s hπs hsπ
 end DGCategory
+end Stacks

@@ -153,13 +153,13 @@ def derivedSheafHomSliceToSubspaceIso
     (K L : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite Y.sheaf).over U).O))) :
     (sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.obj
-        (((RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).obj (op K)).obj L) ≅
-      ((RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).obj (op K)).obj L) ≅
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).obj
         (op ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.obj K))).obj
           ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.obj L) :=
   letI := openSubspaceEquivalenceFunctorIsContinuous U
   letI := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.siteEquivDerivedSheafHomNatIsoOfIso
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomNatIsoOfIso
     (X := (ringedSite Y.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U)
     (hlim := inferInstanceAs (PreservesFiniteLimits (sliceToSubspaceFunctor Y.sheaf U)))
@@ -175,15 +175,15 @@ theorem derivedSheafHomSliceToSubspaceIso_natural_right
       (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite Y.sheaf).over U).O))}
     (g : L ⟶ L') :
     (sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).obj (op K)).map g) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).obj (op K)).map g) ≫
         (derivedSheafHomSliceToSubspaceIso U K L').hom =
       (derivedSheafHomSliceToSubspaceIso U K L).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).obj
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).obj
           (op ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.obj K))).map
             ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.map g) :=
   let := openSubspaceEquivalenceFunctorIsContinuous U
   let := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.siteEquivDerivedSheafHomNatIsoOfIso_natural_right
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomNatIsoOfIso_natural_right
     (X := (ringedSite Y.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U)
     (hlim := inferInstanceAs (PreservesFiniteLimits (sliceToSubspaceFunctor Y.sheaf U)))
@@ -197,15 +197,15 @@ theorem derivedSheafHomSliceToSubspaceIso_natural_left
       (Stacks.SheafOfModules.Tensor.ringSheaf ((ringedSite Y.sheaf).over U).O))}
     (f : K' ⟶ K) :
     (sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.map
-        (((RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).map f.op).app L) ≫
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite Y.sheaf).over U)).map f.op).app L) ≫
         (derivedSheafHomSliceToSubspaceIso U K' L).hom =
       (derivedSheafHomSliceToSubspaceIso U K L).hom ≫
-        ((RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).map
+        ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite (openSubspace U).sheaf)).map
           ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.map f).op).app
             ((sliceToSubspaceFunctor Y.sheaf U).mapDerivedCategory.obj L) :=
   let := openSubspaceEquivalenceFunctorIsContinuous U
   let := openSubspaceEquivalenceInverseIsContinuous U
-  RingedSite.siteEquivDerivedSheafHomNatIsoOfIso_natural_left
+  AlgebraicGeometry.RingedSite.siteEquivDerivedSheafHomNatIsoOfIso_natural_left
     (X := (ringedSite Y.sheaf).over U) (Y := ringedSite (openSubspace U).sheaf)
     U.overEquivalence.symm (openSubspacePhi U) (hφ := isIso_openSubspacePhi U)
     (hlim := inferInstanceAs (PreservesFiniteLimits (sliceToSubspaceFunctor Y.sheaf U)))
@@ -320,7 +320,7 @@ theorem derivedSheafExtOpenSubspaceIso_natural_right
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
           (((derivedSheafHom Rc).obj (op A)).map b) := fun Rc A _ _ b =>
     congrArg (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-      (RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) A b)
+      (AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_left (ringedSite Rc) (derivedInternalHom Rc) A b)
   have h1 := (Stacks.Homology.derivedHomologyIso (openSubspaceRestrictFunctor U) n).inv.naturality
     (((derivedSheafHom Y.sheaf).obj (op K)).map g)
   have h2 := (CommSq.mk (derivedSheafHomOpenSubspaceIso_natural_right U K g)).map
@@ -346,7 +346,7 @@ theorem derivedSheafExtOpenSubspaceIso_natural_left
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
           (((derivedSheafHom Rc).map a.op).app B) := fun Rc _ _ a B =>
     congrArg (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map
-      (RingedSite.derivedSheafHomMap_id_right (ringedSite Rc) (derivedInternalHom Rc) a B)
+      (AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_right (ringedSite Rc) (derivedInternalHom Rc) a B)
   have h1 := (Stacks.Homology.derivedHomologyIso (openSubspaceRestrictFunctor U) n).inv.naturality
     (((derivedSheafHom Y.sheaf).map f.op).app L)
   have h2 := (CommSq.mk (derivedSheafHomOpenSubspaceIso_natural_left U f (L := L))).map

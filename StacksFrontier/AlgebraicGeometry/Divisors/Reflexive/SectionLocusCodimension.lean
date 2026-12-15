@@ -59,40 +59,42 @@ of `Maximal (fun Z => IsIrreducible Z ∧ Z ⊆ (X \ U)) (closure {ξ})`; on a s
 * [Stacks Project, Tag 02I4](https://stacks.math.columbia.edu/tag/02I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Stalkwise isomorphy across a complement of codimension at least two -/
 
 /-- The stalk map of a restricted morphism at `w` is an isomorphism exactly when the stalk map of
 the morphism itself is one at `j w`. -/
-theorem isIso_stalkMapOfHom_restrictFunctor_map_iff {W : Scheme.{u}} (j : W ⟶ X)
-    [IsOpenImmersion j] {F G : X.Modules} (f : F ⟶ G) (w : W) :
-    IsIso (stalkMapOfHom ((Scheme.Modules.restrictFunctor j).map f) w) ↔
+theorem isIso_stalkMapOfHom_restrictFunctor_map_iff {W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] {F G : X.Modules} (f : F ⟶ G) (w : W) :
+    IsIso (stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map f) w) ↔
       IsIso (stalkMapOfHom f (j w)) := by
-  have hn := (Scheme.Modules.restrictStalkNatIso j w).hom.naturality f
+  have hn := (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j w).hom.naturality f
   simp only [Functor.comp_map] at hn
   change IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} w).map
-      ((Scheme.Modules.toPresheaf W).map ((Scheme.Modules.restrictFunctor j).map f))) ↔
-    IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (j w)).map ((Scheme.Modules.toPresheaf X).map f))
-  rw [← isIso_comp_right_iff _ ((Scheme.Modules.restrictStalkNatIso j w).hom.app G), hn,
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf W).map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map f))) ↔
+    IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (j w)).map ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map f))
+  rw [← isIso_comp_right_iff _ ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j w).hom.app G), hn,
     isIso_comp_left_iff]
 
 /-- A morphism `f : ℱ ⟶ 𝒢` of coherent reflexive modules on a locally Noetherian normal scheme
 which is an isomorphism on the stalks at the points of an open `U` and whose complement consists of
 points of codimension at least two is an isomorphism. -/
-theorem isIso_of_forall_two_le_ringKrullDim_notMem [IsLocallyNoetherian X] [IsNormal X]
-    {F G : X.Modules} [_root_.SheafOfModules.IsCoherent F]
-    [_root_.SheafOfModules.IsCoherent G] (hF : IsReflexive F) (hG : IsReflexive G) (f : F ⟶ G)
+theorem isIso_of_forall_two_le_ringKrullDim_notMem [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
+    {F G : X.Modules} [Root.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent G] (hF : IsReflexive F) (hG : IsReflexive G) (f : F ⟶ G)
     (U : X.Opens) (hiso : ∀ x : X, x ∈ U → IsIso (stalkMapOfHom f x))
     (hdim : ∀ x : X, x ∉ (U : Set X) →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x)) :
@@ -105,47 +107,47 @@ theorem isIso_of_forall_two_le_ringKrullDim_notMem [IsLocallyNoetherian X] [IsNo
     Stacks.FundamentalGroup.DepthCoherence.isIso_unit_of_isReflexive U F hF hdepth
   have hGunit :=
     Stacks.FundamentalGroup.DepthCoherence.isIso_unit_of_isReflexive U G hG hdepth
-  have hres : IsIso ((Scheme.Modules.restrictFunctor U.ι).map f) :=
+  have hres : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map f) :=
     isIso_restrict_of_isIso_stalkMapOfHom_on_range U.ι _ fun x hx =>
-      hiso x (by rwa [Scheme.Opens.opensRange_ι] at hx)
+      hiso x (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hx)
   exact isIso_of_restrict_of_isIso_unit U f hFunit hGunit hres
 
 /-- If `f : ℱ ⟶ 𝒢` is a morphism of coherent reflexive modules which is an isomorphism on the
 stalks at the points of an open `U`, and if every point of an open `V` outside `U` has
 codimension at least two, then the stalk map of `f` is an isomorphism at every point of `V`. -/
-theorem isIso_stalkMapOfHom_of_forall_two_le_ringKrullDim_on_open [IsLocallyNoetherian X]
-    [IsNormal X] {F G : X.Modules} [_root_.SheafOfModules.IsCoherent F]
-    [_root_.SheafOfModules.IsCoherent G] (hF : IsReflexive F) (hG : IsReflexive G) (f : F ⟶ G)
+theorem isIso_stalkMapOfHom_of_forall_two_le_ringKrullDim_on_open [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] {F G : X.Modules} [Root.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent G] (hF : IsReflexive F) (hG : IsReflexive G) (f : F ⟶ G)
     (U V : X.Opens) (hiso : ∀ x : X, x ∈ U → IsIso (stalkMapOfHom f x))
     (hdim : ∀ x : X, x ∈ V → x ∉ (U : Set X) →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x))
     {ξ : X} (hξ : ξ ∈ V) : IsIso (stalkMapOfHom f ξ) := by
-  have hFV : _root_.SheafOfModules.IsCoherent (F.restrict V.ι) := isCoherent_restrict V F
-  have hGV : _root_.SheafOfModules.IsCoherent (G.restrict V.ι) := isCoherent_restrict V G
+  have hFV : Root.SheafOfModules.IsCoherent (F.restrict V.ι) := isCoherent_restrict V F
+  have hGV : Root.SheafOfModules.IsCoherent (G.restrict V.ι) := isCoherent_restrict V G
   have hFVr : IsReflexive (F.restrict V.ι) :=
     Stacks.AlgebraicGeometry.DepthTwoReflexiveExtension.isReflexive_restrict V F inferInstance hF
   have hGVr : IsReflexive (G.restrict V.ι) :=
     Stacks.AlgebraicGeometry.DepthTwoReflexiveExtension.isReflexive_restrict V G inferInstance hG
-  have key : IsIso ((Scheme.Modules.restrictFunctor V.ι).map f) := by
+  have key : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f) := by
     refine isIso_of_forall_two_le_ringKrullDim_notMem (X := V.toScheme) hFVr hGVr _
       (V.ι ⁻¹ᵁ U) (fun v hv => ?_) fun v hv => ?_
     · exact (isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι f v).mpr (hiso (V.ι v) hv)
     · have hdimv := hdim (V.ι v) v.property hv
-      rwa [ringKrullDim_stalk_eq_coheight, coheight_eq_of_isOpenImmersion V.ι,
-        ← ringKrullDim_stalk_eq_coheight] at hdimv
-  have hpt : IsIso (stalkMapOfHom ((Scheme.Modules.restrictFunctor V.ι).map f)
+      rwa [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.coheight_eq_of_isOpenImmersion V.ι,
+        ← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hdimv
+  have hpt : IsIso (stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f)
       (⟨ξ, hξ⟩ : V.toScheme)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
-      (bijective_stalkMapOfHom ((Scheme.Modules.restrictFunctor V.ι).map f) key ⟨ξ, hξ⟩)
+      (bijective_stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map f) key ⟨ξ, hξ⟩)
   exact (isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι f (⟨ξ, hξ⟩ : V.toScheme)).mp hpt
 
 /-! ### The locus is everything when the complement has codimension at least two -/
 
 /-- If every point outside the locus where `s` trivializes `ℱ` has a local ring of dimension at
 least two, then that locus is all of `X`. -/
-theorem sectionIsomorphismLocus_eq_univ_of_forall_two_le_ringKrullDim [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem sectionIsomorphismLocus_eq_univ_of_forall_two_le_ringKrullDim [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (s : F.sections)
     (hcodim : ∀ x : X, x ∉ sectionIsomorphismLocus F s →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x)) :
@@ -163,22 +165,22 @@ module `ℱ` trivializes it, and suppose `ξ` is *maximal* in `X \ U` for specia
 point of `X \ U` has `ξ` in its closure. On a scheme that is exactly to say that `closure {ξ}` is
 an irreducible component of `X \ U` with generic point `ξ`. Then the local ring at `ξ` has
 dimension at most one, i.e. that component has codimension at most one in `X`. -/
-theorem ringKrullDim_stalk_le_one_of_notMem_sectionIsomorphismLocus [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem ringKrullDim_stalk_le_one_of_notMem_sectionIsomorphismLocus [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (s : F.sections) {ξ : X}
     (hξ : ξ ∉ sectionIsomorphismLocus F s)
     (hmax : ∀ x : X, x ∉ sectionIsomorphismLocus F s → x ⤳ ξ → x = ξ) :
     ringKrullDim (X.presheaf.stalk ξ) ≤ 1 := by
   by_contra hgt
   have h2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk ξ) := by
-    rw [ringKrullDim_stalk_eq_coheight] at hgt ⊢
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hgt ⊢
     rw [show (2 : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) by norm_num, WithBot.coe_le_coe]
     exact not_lt.mp (ENat.lt_two_iff.not.mpr (by exact_mod_cast hgt))
   obtain ⟨N, hNaff, hξN, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (U := ⊤) (x := ξ) (by simp)
-  have hNring : IsNoetherianRing Γ(X, N) := IsLocallyNoetherian.component_noetherian ⟨N, hNaff⟩
-  have hNnoeth : NoetherianSpace ↥(N : Set X) := noetherianSpace_of_isAffineOpen N hNaff
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (U := ⊤) (x := ξ) (by simp)
+  have hNring : IsNoetherianRing Γ(X, N) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨N, hNaff⟩
+  have hNnoeth : NoetherianSpace ↥(N : Set X) := AlgebraicGeometry.noetherianSpace_of_isAffineOpen N hNaff
   obtain ⟨V, hVopen, hξV, -, hVsub⟩ :=
     exists_isOpen_inter_subset_closure_singleton
       (isOpen_sectionIsomorphismLocus X F s).isClosed_compl hmax N.isOpen hξN
@@ -188,7 +190,7 @@ theorem ringKrullDim_stalk_le_one_of_notMem_sectionIsomorphismLocus [IsIntegral 
     intro x hxV hxU
     have hle : x ≤ ξ := specializes_iff_mem_closure.mpr (hVsub ⟨hxU, hxV⟩)
     refine le_trans h2 ?_
-    rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
     exact_mod_cast Order.coheight_anti hle
   have hkey := isIso_stalkMapOfHom_of_forall_two_le_ringKrullDim_on_open (isReflexive_unit X) hF
     (F.unitHomEquiv.symm s) (sectionIsomorphismOpen X F s) ⟨V, hVopen⟩ (fun _ hx => hx) hdim hξV
@@ -200,9 +202,9 @@ scheme, `ℱ` is a coherent reflexive `𝒪_X`-module of rank one, `s` is a glob
 `sectionIsomorphismLocus F s` is the open locus `U` where `s` induces an isomorphism
 `𝒪_{X, x} ⟶ ℱ_x`. If `s` is nonzero and `ξ ∈ X \ U` is maximal there for specialization, then
 `closure {ξ}` has codimension one in `X`: the local ring at `ξ` has Krull dimension one. -/
-theorem ringKrullDim_stalk_eq_one_of_notMem_sectionIsomorphismLocus [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem ringKrullDim_stalk_eq_one_of_notMem_sectionIsomorphismLocus [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1)
     (s : F.sections) (hs : s.eval (Opposite.op (⊤ : X.Opens)) ≠ 0) {ξ : X}
     (hξ : ξ ∉ sectionIsomorphismLocus F s)
@@ -218,8 +220,8 @@ scheme, `ℱ` is a coherent reflexive `𝒪_X`-module of rank one, `s` is a glob
 `𝒪_{X, x} ⟶ ℱ_x`. If `s` is nonzero and `closure {ξ}` is an irreducible component of `X \ U`, then
 that component has codimension one in `X`: the local ring at `ξ` has Krull dimension one. -/
 theorem ringKrullDim_stalk_eq_one_of_maximal_irreducible_compl_locus
-    [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1)
     (s : F.sections) (hs : s.eval (Opposite.op (⊤ : X.Opens)) ≠ 0) {ξ : X}
     (hZ : Maximal (fun Z : Set X =>
@@ -243,9 +245,9 @@ scheme, `ℱ` is a coherent reflexive `𝒪_X`-module of rank one, `s` is a glob
 one in `X`: `Z` is the closure of a point `ξ`, its generic point, and the local ring `𝒪_{X, ξ}` has
 Krull dimension one, which is the codimension of `Z` in `X` by [Stacks, Tag 02IZ]. -/
 @[stacks 0EBP]
-theorem exists_ringKrullDim_stalk_eq_one_of_maximal_irreducible_compl_locus [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem exists_ringKrullDim_stalk_eq_one_of_maximal_irreducible_compl_locus [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1)
     (s : F.sections) (hs : s.eval (Opposite.op (⊤ : X.Opens)) ≠ 0) {Z : Set X}
     (hZ : Maximal (fun Z : Set X =>
@@ -268,9 +270,9 @@ of rank one, `s` a nonzero global section, and `U = sectionIsomorphismLocus ℱ 
 component `Z` of `X \ U` has codimension one in `X`, in the sense of [Stacks, Tag 02I3]. -/
 @[stacks 0EBP "every irreducible component of the complement of the isomorphism locus has \
 codimension one in X"]
-theorem codimension_eq_one_of_maximal_irreducible_compl_locus [IsIntegral X]
-    [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+theorem codimension_eq_one_of_maximal_irreducible_compl_locus [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hrank : Scheme.Modules.fiberRank F (genericPoint X) = 1)
     (s : F.sections) (hs : s.eval (Opposite.op (⊤ : X.Opens)) ≠ 0)
     (Z : IrreducibleCloseds X)
@@ -286,3 +288,4 @@ theorem codimension_eq_one_of_maximal_irreducible_compl_locus [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

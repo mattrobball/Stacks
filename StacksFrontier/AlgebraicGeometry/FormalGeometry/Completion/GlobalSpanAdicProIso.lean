@@ -50,11 +50,11 @@ ideals.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 

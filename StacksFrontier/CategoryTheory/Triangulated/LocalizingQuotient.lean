@@ -69,23 +69,25 @@ is not a consequence of anything here.
 
 @[expose] public section
 
+namespace Stacks
 universe v₃ v₂ v₁ u₃ u₂ u₁
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
-  {E : Type u₃} [Category.{v₃} E] [HasZeroObject E] [HasShift E ℤ] [Preadditive E]
-  [∀ (n : ℤ), (shiftFunctor E n).Additive] [Pretriangulated E]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] [HasZeroObject E] [CategoryTheory.HasShift E ℤ] [CategoryTheory.Preadditive E]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor E n).Additive] [CategoryTheory.Pretriangulated E]
 
 /-- An exact functor which sends every object of `N : ObjectProperty C` to a zero object
 inverts `N.trW`, the class of morphisms whose cone lies in `N`. Indeed a morphism of `N.trW`
 sits in a distinguished triangle whose third vertex lies in `N`; its image is a distinguished
 triangle whose third vertex is zero, and such a triangle has an invertible first morphism. -/
 @[sga "4½ Etat_0 2.2" "Inclusion φ(B(F)) ⊆ S(F)"]
-lemma trW_isInvertedBy_of_isZero (N : ObjectProperty C) (F : C ⥤ E) [F.CommShift ℤ]
+lemma trW_isInvertedBy_of_isZero (N : CategoryTheory.ObjectProperty C) (F : C ⥤ E) [F.CommShift ℤ]
     [F.IsTriangulated] (hF : ∀ X, N X → IsZero (F.obj X)) :
     N.trW.IsInvertedBy F := by
   rintro X Y s ⟨Z, g, h, hT, hZ⟩
@@ -93,9 +95,9 @@ lemma trW_isInvertedBy_of_isZero (N : ObjectProperty C) (F : C ⥤ E) [F.CommShi
 
 section Descent
 
-variable {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
-  [IsTriangulated C] (N : ObjectProperty C) [N.IsTriangulated]
+variable {D : Type u₂} [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
+  [CategoryTheory.IsTriangulated C] (N : CategoryTheory.ObjectProperty C) [N.IsTriangulated]
   (L : C ⥤ D) [L.IsLocalization N.trW] [L.CommShift ℤ] [L.IsTriangulated]
   (F : C ⥤ E) [F.CommShift ℤ] [F.IsTriangulated] (hF : ∀ X, N X → IsZero (F.obj X))
 
@@ -103,38 +105,39 @@ variable {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [HasShift D ℤ] 
 sends every object of `N` to a zero object. -/
 @[sga "4½ Etat_0 Problem1" "partial"]
 noncomputable def descend : D ⥤ E :=
-  Localization.lift F (N.trW_isInvertedBy_of_isZero F hF) L
+  CategoryTheory.Localization.lift F ((CategoryTheory.ObjectProperty.trW_isInvertedBy_of_isZero N F hF)) L
 
 /-- Restricting the descended functor along the quotient functor gives back `F`. -/
-noncomputable def descendCompIso : L ⋙ N.descend L F hF ≅ F :=
-  Localization.fac F (N.trW_isInvertedBy_of_isZero F hF) L
+noncomputable def descendCompIso : L ⋙ (CategoryTheory.ObjectProperty.descend N L F hF) ≅ F :=
+  CategoryTheory.Localization.fac F ((CategoryTheory.ObjectProperty.trW_isInvertedBy_of_isZero N F hF)) L
 
 /-- The descended functor `N.descend L F hF` is a lifting of `F` along `L`, with the isomorphism
 `N.descendCompIso L F hF`. -/
-noncomputable instance : Localization.Lifting L N.trW F (N.descend L F hF) :=
-  Localization.liftingLift F (N.trW_isInvertedBy_of_isZero F hF) L
+noncomputable instance : CategoryTheory.Localization.Lifting L N.trW F ((CategoryTheory.ObjectProperty.descend N L F hF)) :=
+  CategoryTheory.Localization.liftingLift F ((CategoryTheory.ObjectProperty.trW_isInvertedBy_of_isZero N F hF)) L
 
 /-- The descended functor is exact, for the commutation with the shift that the factorization
 through the quotient functor induces on it. -/
 @[sga "4½ Etat_0 2.3.2" "partial"]
 theorem isTriangulated_descend :
-    letI := Functor.commShiftOfLocalization L N.trW ℤ F (N.descend L F hF)
-    (N.descend L F hF).IsTriangulated :=
-  have := Localization.essSurj_mapArrow L N.trW
-  Functor.isTriangulated_of_localization L N.trW F (N.descend L F hF)
+    letI := CategoryTheory.Functor.commShiftOfLocalization L N.trW ℤ F ((CategoryTheory.ObjectProperty.descend N L F hF))
+    ((CategoryTheory.ObjectProperty.descend N L F hF)).IsTriangulated :=
+  have := CategoryTheory.Localization.essSurj_mapArrow L N.trW
+  Functor.isTriangulated_of_localization L N.trW F ((CategoryTheory.ObjectProperty.descend N L F hF))
 
 end Descent
 
 section Examples
 
-variable [IsTriangulated C] (N : ObjectProperty C) [N.IsTriangulated]
+variable [CategoryTheory.IsTriangulated C] (N : CategoryTheory.ObjectProperty C) [N.IsTriangulated]
 
-noncomputable example : Pretriangulated N.trW.Localization := inferInstance
+noncomputable example : CategoryTheory.Pretriangulated N.trW.Localization := inferInstance
 
-example : IsTriangulated N.trW.Localization := inferInstance
+example : CategoryTheory.IsTriangulated N.trW.Localization := inferInstance
 
 example : N.trW.Q.IsTriangulated := inferInstance
 
 end Examples
 
 end CategoryTheory.ObjectProperty
+end Stacks

@@ -43,15 +43,17 @@ rig-étale.
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -144,26 +146,26 @@ theorem correspondsToRigEtaleMapAfterSourceCover_pullback_snd {X Y Z : FppfSheaf
     (pullback.snd (v j) g) (isRepresentableEtale_pullback_snd B S hS (v j) g (hV.2.1 j))
   have hf5 := (isRigEtale_iff_hasPropertyOnEveryAffineEtaleDiagram B S hS f).mp hf
   have hg5 := isAdicOnEveryAffineEtaleDiagramNoetherian_of_isAdicMorphism B S hS g hg
-  let r : (x : Σ j, I j) → pullback (a x.1 x.2 ≫ pullback.snd (v x.1) f) (pullback.fst f g) ⟶
-      pullback f g := fun x ↦ pullback.snd _ _
-  have hr : Sheaf.IsLocallySurjective (Sigma.desc r) :=
-    Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f g)
+  let r : (x : Σ j, I j) → Limits.pullback (a x.1 x.2 ≫ pullback.snd (v x.1) f) (pullback.fst f g) ⟶
+      Limits.pullback f g := fun x ↦ pullback.snd _ _
+  have hr : Sheaf.IsLocallySurjective (Limits.Sigma.desc r) :=
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f g)
       (fun x : Σ j, I j ↦ a x.1 x.2 ≫ pullback.snd (v x.1) f)
       (isLocallySurjective_sigmaDesc_comp_sigma B S hS (fun j ↦ pullback.snd (v j) f)
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hV.2.2)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hV.2.2)
         (fun x : Σ j, I j ↦ a x.1 x.2) (fun j ↦ (hU j).2.2))
   let q : ∀ (x : Σ j, I j) (k : K x.1),
-      pullback (a x.1 x.2 ≫ pullback.fst (v x.1) f) (b x.1 k ≫ pullback.fst (v x.1) g) ⟶
-        pullback (a x.1 x.2 ≫ pullback.snd (v x.1) f) (pullback.fst f g) :=
+      Limits.pullback (a x.1 x.2 ≫ pullback.fst (v x.1) f) (b x.1 k ≫ pullback.fst (v x.1) g) ⟶
+        Limits.pullback (a x.1 x.2 ≫ pullback.snd (v x.1) f) (pullback.fst f g) :=
     fun x k ↦ chartLift B S hS f g (v x.1) (a x.1 x.2) (b x.1 k)
-  have hq : ∀ x : Σ j, I j, Sheaf.IsLocallySurjective (Sigma.desc fun k : K x.1 ↦ q x k) := by
+  have hq : ∀ x : Σ j, I j, Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k : K x.1 ↦ q x k) := by
     intro x
     let sq := fun k : K x.1 ↦ isPullback_chartLift B S hS f g (v x.1) (a x.1 x.2) (b x.1 k)
-    have hsnd := Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
+    have hsnd := CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd
       (chartCompare B S hS f g (v x.1) (a x.1 x.2)) (fun k : K x.1 ↦ b x.1 k) (hW x.1).2.2
-    have hfac : (Sigma.desc fun k : K x.1 ↦ q x k) =
+    have hfac : (Limits.Sigma.desc fun k : K x.1 ↦ q x k) =
         (Sigma.mapIso fun k : K x.1 ↦ (sq k).isoPullback).hom ≫
-          Sigma.desc fun k : K x.1 ↦ pullback.snd (b x.1 k)
+          Limits.Sigma.desc fun k : K x.1 ↦ pullback.snd (b x.1 k)
             (chartCompare B S hS f g (v x.1) (a x.1 x.2)) := by
       refine Sigma.hom_ext _ _ fun k ↦ ?_
       rw [Sigma.ι_comp_desc, Sigma.ι_mapIso_hom_assoc, Sigma.ι_comp_desc,
@@ -175,7 +177,7 @@ theorem correspondsToRigEtaleMapAfterSourceCover_pullback_snd {X Y Z : FppfSheaf
   have hqr : ∀ y : Σ x : Σ j, I j, K x.1, q y.1 y.2 ≫ r y.1 =
       chartPullbackMap B S hS f g (v y.1.1) (a y.1.1 y.1.2) (b y.1.1 y.2) := fun y ↦
     chartLift_comp_snd B S hS f g (v y.1.1) (a y.1.1 y.1.2) (b y.1.1 y.2)
-  have hcomp : ∀ {T P : FppfSheaf B S hS} (k : T ⟶ Y) (j : J) (c : P ⟶ pullback (v j) k),
+  have hcomp : ∀ {T P : FppfSheaf B S hS} (k : T ⟶ Y) (j : J) (c : P ⟶ Limits.pullback (v j) k),
       IsRepresentableEtale B S hS c → IsRepresentableEtale B S hS (c ≫ pullback.snd (v j) k) :=
     fun k j _ hc ↦ hc.comp B S hS (isRepresentableEtale_pullback_snd B S hS (v j) k (hV.2.1 j))
   have hcorr : ∀ y : Σ x : Σ j, I j, K x.1, CorrespondsToRigEtaleMap B S hS
@@ -242,3 +244,4 @@ theorem isRigEtale_of_comp_of_isAdicMorphism_of_mono_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -411,13 +411,15 @@ itself is `SheafOfModules.freeTensorCoeffIso` of
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w t a m z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -440,7 +442,7 @@ differential graded module `A[S]` of Tag 0FSG, and carries the tag.
 The proof is the source's. Degree `n` of `A[S] ⊗_A N` is the free graded module `N[S]` on `S`
 with coefficients in `N`, naturally in `N`, and `N ↦ N[S]` is exact because it is a direct sum of
 shifted copies of `N` followed by sheafification. -/
-theorem freeGradedModule_isGradedFlat (A : GradedAlgebra.{t, m} (toRingCat J Osharp))
+theorem freeGradedModule_isGradedFlat (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (S : SheafOfGradedSets.{m} J) :
     RelativeTensor.IsGradedFlat (freeGradedModule A S) := by
   intro N₁ N₂ N₃ f g hfg hSE n
@@ -480,7 +482,7 @@ here, and goodness is concluded at SheafOfModules.freeDGModule_isGoodToposBaseCh
 condition (3) is read over morphisms of ringed topoi as 0FSA states it. At the three \
 site-indexed readings IsGood, IsGoodCocontinuousBaseChange and IsGoodSiteBaseChange condition \
 (3) is still open -- see the implementation notes"]
-theorem freeDGModule_isGradedFlat (D : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp))
+theorem freeDGModule_isGradedFlat (D : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
     (S : SheafOfGradedSets.{m} J) :
     RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (freeDGModule S D)) :=
   freeGradedModule_isGradedFlat D.toGradedAlgebra S
@@ -494,7 +496,7 @@ section KFlat
 variable [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [HasWeakSheafify J (Type m)] [HasSheafify J AddCommGrpCat.{m}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {Osharp : Sheaf J CommRingCat.{t}}
-  (S : SheafOfGradedSets.{m} J) (D : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp))
+  (S : SheafOfGradedSets.{m} J) (D : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **Tag 0FSG, condition (2) of Tag 0FSA.** The free differential graded `D`-module `D[S]` on a
 sheaf of graded sets is K-flat: `D[S] ⊗_D N` is acyclic for every acyclic left differential
@@ -579,3 +581,4 @@ end KFlat
 end SheafOfModules
 
 end
+end Stacks

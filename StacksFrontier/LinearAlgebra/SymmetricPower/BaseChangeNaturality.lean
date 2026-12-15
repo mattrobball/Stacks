@@ -47,11 +47,13 @@ uses, and it is what a restriction map of `associatedPresheaf` satisfies on the 
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
   {B : Type*} [CommRing B] [Algebra R B] {M : Type*} [AddCommGroup M] [Module R M]
@@ -71,8 +73,8 @@ private theorem tmul_mul_eq {S : Type*} [CommRing S] [Algebra R S] {C : Type*} [
 
 /-- The generator case of `tmul_mul_eq`. -/
 private theorem tmul_ι_eq (a : A) (m : M) :
-    a ⊗ₜ[R] (ι R M m) = (a ⊗ₜ[R] (1 : SymmetricAlgebra R M)) * ((1 : A) ⊗ₜ[R] (ι R M m)) := by
-  simpa only [one_mul] using tmul_mul_eq a (1 : SymmetricAlgebra R M) (ι R M m)
+    a ⊗ₜ[R] (_root_.SymmetricAlgebra.ι R M m) = (a ⊗ₜ[R] (1 : SymmetricAlgebra R M)) * ((1 : A) ⊗ₜ[R] (_root_.SymmetricAlgebra.ι R M m)) := by
+  simpa only [one_mul] using tmul_mul_eq a (1 : SymmetricAlgebra R M) (_root_.SymmetricAlgebra.ι R M m)
 
 /-- Moving a scalar of the base ring across the tensor sign. -/
 private theorem tmul_algebraMap_eq {S : Type*} [CommRing S] [Algebra R S] {C : Type*}
@@ -140,7 +142,7 @@ theorem symmetricPowerBaseChange_tmul_mul_ι (n : ℕ) (m : M)
     (symmetricPowerBaseChange R A M (n + 1)
           ((1 : A) ⊗ₜ[R] SymPow.symMulMap n (LinearMap.id : M →ₗ[R] M) (m ⊗ₜ[R] x)) :
         SymmetricAlgebra A (A ⊗[R] M)) =
-      ι A (A ⊗[R] M) ((1 : A) ⊗ₜ[R] m) *
+      _root_.SymmetricAlgebra.ι A (A ⊗[R] M) ((1 : A) ⊗ₜ[R] m) *
         (symmetricPowerBaseChange R A M n ((1 : A) ⊗ₜ[R] x) :
           SymmetricAlgebra A (A ⊗[R] M)) := by
   rw [symmetricPowerBaseChange_apply_coe, symmetricPowerBaseChange_apply_coe,
@@ -151,3 +153,4 @@ theorem symmetricPowerBaseChange_tmul_mul_ι (n : ℕ) (m : M)
 end SymmetricAlgebra
 
 end
+end Stacks

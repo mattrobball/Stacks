@@ -85,15 +85,17 @@ for.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : AffineAlgebraAntiEquivalence B S hS) (C : BaseChangeCompatibility B S hS E)
     {X Y : AlgebraicSpaces B S hS}
 
@@ -176,3 +178,4 @@ def normalizationInPushforwardIso (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

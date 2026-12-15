@@ -61,9 +61,10 @@ identification of the graded pieces.
   [Tag 09KW](https://stacks.math.columbia.edu/tag/09KW).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -193,7 +194,7 @@ private theorem rightOrthogonal_acyclic_shift {I : DifferentialGradedModule B}
     (acyclic' B).rightOrthogonal ((toHomotopyCategory B).obj (shift I n)) := by
   have hshift : (((toHomotopyCategory B).obj I)⟦n⟧) =
       (toHomotopyCategory B).obj (shift I n) := by
-    change ((CategoryTheory.shiftFunctor (HomotopyCategory B) n).obj
+    change ((CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory B) n).obj
         ((toHomotopyCategory B).obj I)) =
       (toHomotopyCategory B).obj
         ((CategoryTheory.shiftFunctor (DifferentialGradedModule B) n).obj I)
@@ -288,3 +289,4 @@ theorem quasiIso_precompModuleHom (f : M ⟶ N)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -43,13 +43,13 @@ composition).
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Functor
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
@@ -175,97 +175,97 @@ attribute [local instance] HasDerivedCategory.standard
 
 section OneSquare
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
-  {X X' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-  (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
-  (w : g' ≫ f = f' ≫ representedSpaceMap B S hS g)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+  {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+  (f' : X' ⟶ ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
+  (w : g' ≫ f = f' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)
 
 /-- **`RΓ(X, E ⊗^L Rg'_* K') ⟶ res RΓ(X', Lg'^*E ⊗^L K')` after an identification
 `β : Rg'_* ≅ P`**, for a cartesian square over affine bases: `RΓ(X, -)` of `β⁻¹` and of the
 projection formula map, then the conjugate of the square
 (`affineBaseDerivedSectionsPushforwardIso`, Stacks 08IN). -/
-def tensorTowerSectionsHom
-    (P : smallEtaleToposDerivedCategory X' ⥤ smallEtaleToposDerivedCategory X)
-    (β : smallEtaleToposPushforward B S hS g' ≅ P) (E : smallEtaleToposDerivedCategory X)
-    (K' : smallEtaleToposDerivedCategory X') :
-    (affineBaseToposSections B S hS f).obj (((smallEtaleDerivedTensor B S hS X).obj E).obj
+def _root_.Stacks.AlgebraicGeometry.Space.tensorTowerSectionsHom
+    (P : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X' ⥤ Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X)
+    (β : Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g' ≅ P) (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X)
+    (K' : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X') :
+    (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f).obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).obj
         (P.obj K')) ⟶
       (ModuleCat.restrictScalars
-          (representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory.obj
-        ((affineBaseToposSections B S hS f').obj (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')) :=
-  Stacks.CategoryTheory.TowerStep.towerSectionsHom (affineBaseToposSections B S hS f)
-    (affineBaseToposSections B S hS f')
-    (ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory
-    (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS X')
-    (smallEtaleDerivedModulePullback B S hS g') (smallEtaleToposPushforward B S hS g') K'
-    (smallEtaleProjectionFormulaSndNatTrans g' K')
-    (conjugateEquiv ((affineBaseDerivedSectionsAdjunction B S hS f).comp
-          (smallEtaleDerivedModuleAdjunction B S hS g'))
-        ((RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-          (representedAffineCommRingCatHom B S hS g).hom).comp
-          (affineBaseDerivedSectionsAdjunction B S hS f'))
-        (affineBaseDerivedSectionsSquareIso B S hS g f f' g' w).hom) β E
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')) :=
+  Stacks.CategoryTheory.TowerStep.towerSectionsHom (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f)
+    (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f')
+    (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g') (Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g') K'
+    (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g' K')
+    (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f).comp
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g'))
+        ((Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).comp
+          (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f'))
+        (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g f f' g' w).hom) β E
 
 end OneSquare
 
 section TwoSquares
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U U' U'' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
-  {X X' X'' : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-  (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩)
-  (f'' : X'' ⟶ ⟨yoneda.obj U'', isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
-  (g₂' : X'' ⟶ X') (w : g' ≫ f = f' ≫ representedSpaceMap B S hS g)
-  (w₂ : g₂' ≫ f' = f'' ≫ representedSpaceMap B S hS g₂)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {U U' U'' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U'')] (g : U' ⟶ U) (g₂ : U'' ⟶ U')
+  {X X' X'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+  (f' : X' ⟶ ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩)
+  (f'' : X'' ⟶ ⟨yoneda.obj U'', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U''⟩) (g' : X' ⟶ X)
+  (g₂' : X'' ⟶ X') (w : g' ≫ f = f' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)
+  (w₂ : g₂' ≫ f' = f'' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₂)
   (g₃ : U'' ⟶ U) (hg : g₂ ≫ g = g₃)
-  (g₃' : X'' ⟶ X) (hg' : g₂' ≫ g' = g₃') (w₃ : g₃' ≫ f = f'' ≫ representedSpaceMap B S hS g₃)
-  (hc : (representedAffineCommRingCatHom B S hS g₃).hom =
-    (representedAffineCommRingCatHom B S hS g₂).hom.comp
-      (representedAffineCommRingCatHom B S hS g).hom)
-  (K' : smallEtaleToposDerivedCategory X') (K'' : smallEtaleToposDerivedCategory X'')
-  (φ : (smallEtaleDerivedModulePullback B S hS g₂').obj K' ⟶ K'')
-  (E : smallEtaleToposDerivedCategory X)
+  (g₃' : X'' ⟶ X) (hg' : g₂' ≫ g' = g₃') (w₃ : g₃' ≫ f = f'' ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₃)
+  (hc : (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₃).hom =
+    (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom.comp
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom)
+  (K' : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X') (K'' : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X'')
+  (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₂').obj K' ⟶ K'')
+  (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X)
 
 /-- **The canonical map of the second square**,
 `RΓ(X', Lg'^*E ⊗^L K') ⊗^L_{A'} A'' ⟶ RΓ(X'', Lg₃'^*E ⊗^L K'')`: the base change map of `RΓ`, then
 `RΓ(X'', -)` of Stacks 07A4, of `Lg₂'^* Lg'^* ≅ Lg₃'^*` and of `φ`. -/
-def transitionTensorSectionsBaseChange :
-    (representedAffineDerivedExtension B S hS g₂).functor.obj
-        ((affineBaseToposSections B S hS f').obj (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')) ⟶
-      (affineBaseToposSections B S hS f'').obj (((smallEtaleDerivedTensor B S hS X'').obj
-          ((smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K'') :=
-  Stacks.CategoryTheory.TowerStep.baseChangeTensor (affineBaseDerivedSectionsAdjunction B S hS f')
-    (affineBaseDerivedSectionsAdjunction B S hS f'')
-    (affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂)
-    (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedTensor B S hS X'')
-    (smallEtaleDerivedPullbackTensorIso g₂').hom
-    (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS hg').hom E φ
+def _root_.Stacks.AlgebraicGeometry.Space.transitionTensorSectionsBaseChange :
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₂).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K')) ⟶
+      (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f'').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K'') :=
+  Stacks.CategoryTheory.TowerStep.baseChangeTensor (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f'')
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g₂').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hg').hom E φ
 
 /-- **The transpose of `transitionTensorSectionsBaseChange`**,
 `RΓ(X', Lg'^*E ⊗^L K') ⟶ res RΓ(X'', Lg₃'^*E ⊗^L K'')`, under `- ⊗^L_{A'} A'' ⊣` restriction. -/
-def transitionTensorSectionsTranspose :
-    (affineBaseToposSections B S hS f').obj (((smallEtaleDerivedTensor B S hS X').obj
-          ((smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') ⟶
+def _root_.Stacks.AlgebraicGeometry.Space.transitionTensorSectionsTranspose :
+    (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj E)).obj K') ⟶
       (ModuleCat.restrictScalars
-          (representedAffineCommRingCatHom B S hS g₂).hom).mapDerivedCategory.obj
-        ((affineBaseToposSections B S hS f'').obj (((smallEtaleDerivedTensor B S hS X'').obj
-          ((smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K'')) :=
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom).mapDerivedCategory.obj
+        ((Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f'').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'').obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K'')) :=
   Stacks.CategoryTheory.TowerStep.baseChangeTensorTranspose
-    (affineBaseDerivedSectionsAdjunction B S hS f') (affineBaseDerivedSectionsAdjunction B S hS f'')
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-      (representedAffineCommRingCatHom B S hS g₂).hom)
-    (affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂)
-    (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedTensor B S hS X'')
-    (smallEtaleDerivedPullbackTensorIso g₂').hom
-    (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
-      smallEtaleDerivedModulePullbackCongr B S hS hg').hom E φ
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f') (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f'')
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom)
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X') (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g₂').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hg').hom E φ
 
 include hg in
 /-- **The tower step over two stacked squares, at one object `E`.** Let `X'' → X' → X` lie over
@@ -275,115 +275,115 @@ include hg in
 read through `β'` and `β''`, the map `RΓ(X, E ⊗^L s)` read through the identifications
 `tensorTowerSectionsHom` is the restriction of the transpose of the canonical map of the second
 square, followed by the composition of restrictions of scalars. -/
-theorem tensorSections_towerStep_app
-    (P' : smallEtaleToposDerivedCategory X' ⥤ smallEtaleToposDerivedCategory X)
-    (P'' : smallEtaleToposDerivedCategory X'' ⥤ smallEtaleToposDerivedCategory X)
-    (β' : smallEtaleToposPushforward B S hS g' ≅ P')
-    (β'' : smallEtaleToposPushforward B S hS g₃' ≅ P'') (s : P'.obj K' ⟶ P''.obj K'')
-    (hs : s = β'.inv.app K' ≫ ((smallEtaleToposPushforward B S hS g').map
-        ((smallEtaleDerivedModuleAdjunction B S hS g₂').homEquiv K' K'' φ) ≫
-      (conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS g').comp
-            (smallEtaleDerivedModuleAdjunction B S hS g₂'))
-          (smallEtaleDerivedModuleAdjunction B S hS g₃')
-          (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hg').inv).app K'') ≫ β''.hom.app K'') :
-    (affineBaseToposSections B S hS f).map (((smallEtaleDerivedTensor B S hS X).obj E).map s) ≫
-        tensorTowerSectionsHom B S hS g₃ f f'' g₃' w₃ P'' β'' E K'' =
-      tensorTowerSectionsHom B S hS g f f' g' w P' β' E K' ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.tensorSections_towerStep_app
+    (P' : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X' ⥤ Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X)
+    (P'' : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X'' ⥤ Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X)
+    (β' : Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g' ≅ P')
+    (β'' : Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g₃' ≅ P'') (s : P'.obj K' ⟶ P''.obj K'')
+    (hs : s = β'.inv.app K' ≫ ((Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g').map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₂').homEquiv K' K'' φ) ≫
+      (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₂'))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₃')
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hg').inv).app K'') ≫ β''.hom.app K'') :
+    (Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f).map (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X).obj E).map s) ≫
+        Stacks.AlgebraicGeometry.Space.tensorTowerSectionsHom B S hS g₃ f f'' g₃' w₃ P'' β'' E K'' =
+      Stacks.AlgebraicGeometry.Space.tensorTowerSectionsHom B S hS g f f' g' w P' β' E K' ≫
         ((ModuleCat.restrictScalars
-            (representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory.map
-            (transitionTensorSectionsTranspose B S hS g₂ f' f'' g' g₂' w₂ g₃' hg' K' K'' φ E) ≫
-          (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-            (representedAffineCommRingCatHom B S hS g).hom
-            (representedAffineCommRingCatHom B S hS g₂).hom
-            (representedAffineCommRingCatHom B S hS g₃).hom hc).hom.app
-            ((affineBaseToposSections B S hS f'').obj (((smallEtaleDerivedTensor B S hS X'').obj
-              ((smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K''))) := by
-  have h1 := affineBaseDerivedSectionsPushforwardIso_hom_comp_of_eq B S hS g g₂ f f' f'' g' g₂' w w₂
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory.map
+            (Stacks.AlgebraicGeometry.Space.transitionTensorSectionsTranspose B S hS g₂ f' f'' g' g₂' w₂ g₃' hg' K' K'' φ E) ≫
+          (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₃).hom hc).hom.app
+            ((Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f'').obj (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'').obj
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₃').obj E)).obj K''))) := by
+  have h1 := Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso_hom_comp_of_eq B S hS g g₂ f f' f'' g' g₂' w w₂
     g₃ hg g₃' hg' w₃ hc
-  simp only [affineBaseDerivedSectionsPushforwardIso_hom_eq_conjugateEquiv] at h1
+  simp only [Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsPushforwardIso_hom_eq_conjugateEquiv] at h1
   exact Stacks.CategoryTheory.TowerStep.towerSectionsHom_comp_baseChangeTensorTranspose
-    (𝒳 := smallEtaleToposDerivedCategory X) (𝒳' := smallEtaleToposDerivedCategory X')
-    (𝒳'' := smallEtaleToposDerivedCategory X'')
-    (Γ := affineBaseToposSections B S hS f) (Γ' := affineBaseToposSections B S hS f')
-    (Γ'' := affineBaseToposSections B S hS f'')
-    (P' := smallEtaleToposPushforward B S hS g') (P₂ := smallEtaleToposPushforward B S hS g₂')
-    (P₃ := smallEtaleToposPushforward B S hS g₃')
-    (Lp' := smallEtaleDerivedModulePullback B S hS g')
-    (Lp₂ := smallEtaleDerivedModulePullback B S hS g₂')
-    (Lp₃ := smallEtaleDerivedModulePullback B S hS g₃')
+    (𝒳 := Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X) (𝒳' := Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X')
+    (𝒳'' := Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory X'')
+    (Γ := Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f) (Γ' := Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f')
+    (Γ'' := Stacks.AlgebraicGeometry.Space.affineBaseToposSections B S hS f'')
+    (P' := Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g') (P₂ := Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g₂')
+    (P₃ := Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward B S hS g₃')
+    (Lp' := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g')
+    (Lp₂ := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₂')
+    (Lp₃ := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g₃')
     (r := (ModuleCat.restrictScalars
-      (representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory)
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategory)
     (r₂ := (ModuleCat.restrictScalars
-      (representedAffineCommRingCatHom B S hS g₂).hom).mapDerivedCategory)
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom).mapDerivedCategory)
     (r₃ := (ModuleCat.restrictScalars
-      (representedAffineCommRingCatHom B S hS g₃).hom).mapDerivedCategory)
-    (T := smallEtaleDerivedTensor B S hS X) (T' := smallEtaleDerivedTensor B S hS X')
-    (T'' := smallEtaleDerivedTensor B S hS X'')
-    (conjugateEquiv ((smallEtaleDerivedModuleAdjunction B S hS g').comp
-            (smallEtaleDerivedModuleAdjunction B S hS g₂'))
-          (smallEtaleDerivedModuleAdjunction B S hS g₃')
-          (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
-            smallEtaleDerivedModulePullbackCongr B S hS hg').inv)
-    (conjugateEquiv ((affineBaseDerivedSectionsAdjunction B S hS f).comp
-          (smallEtaleDerivedModuleAdjunction B S hS g'))
-        ((RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-          (representedAffineCommRingCatHom B S hS g).hom).comp
-          (affineBaseDerivedSectionsAdjunction B S hS f'))
-        (affineBaseDerivedSectionsSquareIso B S hS g f f' g' w).hom)
-    (conjugateEquiv ((affineBaseDerivedSectionsAdjunction B S hS f).comp
-          (smallEtaleDerivedModuleAdjunction B S hS g₃'))
-        ((RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-          (representedAffineCommRingCatHom B S hS g₃).hom).comp
-          (affineBaseDerivedSectionsAdjunction B S hS f''))
-        (affineBaseDerivedSectionsSquareIso B S hS g₃ f f'' g₃' w₃).hom)
-    (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g).hom
-        (representedAffineCommRingCatHom B S hS g₂).hom
-        (representedAffineCommRingCatHom B S hS g₃).hom hc).hom
-    (affineBaseDerivedSectionsAdjunction B S hS f') (affineBaseDerivedSectionsAdjunction B S hS f'')
-    (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
-      (representedAffineCommRingCatHom B S hS g₂).hom)
-    (smallEtaleDerivedModuleAdjunction B S hS g₂')
-    (affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂) h1
-    (fun W => smallEtaleProjectionFormulaSndNatTrans g' W)
-    (fun W => smallEtaleProjectionFormulaSndNatTrans g₂' W)
-    (fun W => smallEtaleProjectionFormulaSndNatTrans g₃' W)
-    (smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
-          smallEtaleDerivedModulePullbackCongr B S hS hg').hom K' K''
-    (smallEtaleProjectionFormulaSndNatTrans_comp_of_eq g₂' g' g₃' hg' K'') φ
-    (smallEtaleProjectionFormulaSndNatTrans_naturality g'
-      ((smallEtaleDerivedModuleAdjunction B S hS g₂').homEquiv K' K'' φ))
-    (smallEtaleDerivedPullbackTensorIso g₂').hom E rfl β' β'' s hs
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₃).hom).mapDerivedCategory)
+    (T := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X) (T' := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X')
+    (T'' := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X'')
+    (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g').comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₂'))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₃')
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hg').inv)
+    (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f).comp
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g'))
+        ((Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom).comp
+          (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f'))
+        (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g f f' g' w).hom)
+    (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f).comp
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₃'))
+        ((Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₃).hom).comp
+          (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f''))
+        (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g₃ f f'' g₃' w₃).hom)
+    (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₃).hom hc).hom
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f') (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsAdjunction B S hS f'')
+    (Stacks.RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₂).hom)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₂')
+    (Stacks.AlgebraicGeometry.Space.affineBaseDerivedSectionsSquareIso B S hS g₂ f' f'' g₂' w₂) h1
+    (fun W => Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g' W)
+    (fun W => Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g₂' W)
+    (fun W => Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans g₃' W)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g₂' g' ≪≫
+          Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr B S hS hg').hom K' K''
+    (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_comp_of_eq g₂' g' g₃' hg' K'') φ
+    (Stacks.AlgebraicGeometry.Space.smallEtaleProjectionFormulaSndNatTrans_naturality g'
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS g₂').homEquiv K' K'' φ))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso g₂').hom E rfl β' β'' s hs
 
 end TwoSquares
 
 namespace SeparatedDerivedExistenceSystem
 
-variable (D : SeparatedDerivedExistenceSystem.{u})
+variable (D : Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.{u})
 
 /-- **The transition maps of the tower of Situation 0DIK through `smallEtaleToposPushforward`**:
 `towerMap_eq` with its middle factor in the vocabulary of `smallEtaleDerivedModuleAdjunction`. -/
-theorem towerMap_eq_smallEtaleToposPushforward (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.towerMap_eq_smallEtaleToposPushforward (n : ℕ) :
     D.towerMap n =
       (D.stageToposDerivedPushforwardIso (n + 1)).inv.app (D.K (n + 1)) ≫
-        ((smallEtaleToposPushforward D.B (limitBase D.system) D.containsLimitBase
-            (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))).map
-          ((smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
-            (transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).homEquiv
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleToposPushforward D.B (limitBase D.system) D.containsLimitBase
+            (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
+            (Stacks.AlgebraicGeometry.Space.transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).homEquiv
             (D.K (n + 1)) (D.K n) (D.φ n)) ≫
-        (conjugateEquiv ((smallEtaleDerivedModuleAdjunction D.B (limitBase D.system)
+        (conjugateEquiv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction D.B (limitBase D.system)
             D.containsLimitBase
-            (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))).comp
-            (smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
-              (transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)))
-          (smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
-            (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
-          (smallEtaleDerivedModulePullbackCompIso D.B (limitBase D.system) D.containsLimitBase
-              (transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-              (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1)) ≪≫
-            smallEtaleDerivedModulePullbackCongr D.B (limitBase D.system) D.containsLimitBase
-              (transitionSpace_spaceProjection D.system D.B D.containsLimitBase
+            (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))).comp
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction D.B (limitBase D.system) D.containsLimitBase
+            (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+              (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1)) ≪≫
+            Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCongr D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.transitionSpace_spaceProjection D.system D.B D.containsLimitBase
                 D.containsBaseAt D.X n)).inv).app (D.K n)) ≫
         (D.stageToposDerivedPushforwardIso n).hom.app (D.K n) := by
   rw [D.towerMap_eq n, D.stageToposDerivedPushforward_map_homEquiv_eq n,
@@ -392,26 +392,26 @@ theorem towerMap_eq_smallEtaleToposPushforward (n : ℕ) :
 /-- **`RΓ(X, E ⊗^L Rpₙ,* Kₙ) ⟶ res Mₙ`** in Situation 0DIK, with `Mₙ = RΓ(Xₙ, Lpₙ^*E ⊗^L Kₙ)`:
 `tensorTowerSectionsHom` for the square `Xₙ = X ×_{Spec A} Spec Aₙ` and the identification of
 the two direct images along `pₙ`. -/
-abbrev towerTensorSectionsHom (E : smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
-  tensorTowerSectionsHom D.B (limitBase D.system) D.containsLimitBase
-    (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
-    (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.towerTensorSectionsHom (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
+  Stacks.AlgebraicGeometry.Space.tensorTowerSectionsHom D.B (limitBase D.system) D.containsLimitBase
+    (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n) D.X.hom
+    (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w
     (D.stagePushforward n) (D.stageToposDerivedPushforwardIso n) E (D.K n)
 
 /-- **The transpose `Mₙ₊₁ ⟶ res Mₙ` of the canonical map `Mₙ₊₁ ⊗^L_{Aₙ₊₁} Aₙ ⟶ Mₙ`** in
 Situation 0DIK. -/
-abbrev stageTensorSectionsTranspose (E : smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
-  transitionTensorSectionsTranspose D.B (limitBase D.system) D.containsLimitBase
-    (baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
-    (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
-    (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
-    (transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.stageTensorSectionsTranspose (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :=
+  Stacks.AlgebraicGeometry.Space.transitionTensorSectionsTranspose D.B (limitBase D.system) D.containsLimitBase
+    (Stacks.AlgebraicGeometry.Space.baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
+    (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
+    (Stacks.AlgebraicGeometry.Space.transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
     (D.isPullback_transitionSpace n).w
-    (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (transitionSpace_spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.transitionSpace_spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
     (D.K (n + 1)) (D.K n) (D.φ n) E
 
 /-- **The tower step of Situation 0DIK at one object `E`**: the transition `RΓ(X, E ⊗^L sₙ)` of
@@ -419,45 +419,45 @@ the tower `RΓ(X, E ⊗^L Rpₙ,* Kₙ)`, read through the identifications
 `RΓ(X, E ⊗^L Rpₙ,* Kₙ) ⟶ res Mₙ` (`towerTensorSectionsHom`), is the restriction of the
 transpose `Mₙ₊₁ ⟶ res Mₙ` of the canonical map `Mₙ₊₁ ⊗^L_{Aₙ₊₁} Aₙ ⟶ Mₙ`, followed by the
 composition of restrictions of scalars along `A → Aₙ₊₁ → Aₙ`. -/
-theorem tensorSections_towerStep (E : smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :
-    (affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom).map
-        (((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.tensorSections_towerStep (E : Stacks.AlgebraicGeometry.Space.smallEtaleToposDerivedCategory D.X.left) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase D.X.hom).map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase D.X.left).obj
           E).map (D.towerMap n)) ≫ D.towerTensorSectionsHom E n =
       D.towerTensorSectionsHom E (n + 1) ≫
-        ((ModuleCat.restrictScalars (representedAffineCommRingCatHom D.B (limitBase D.system)
-            D.containsLimitBase (baseObjectProjection D.system D.B D.containsLimitBase
+        ((ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom D.B (limitBase D.system)
+            D.containsLimitBase (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase
               D.containsBaseAt (n + 1))).hom).mapDerivedCategory.map
             (D.stageTensorSectionsTranspose E n) ≫
-          (StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
-            (representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
-              (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))).hom
-            (representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
-              (baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)).hom
-            (representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
-              (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom
+          (Stacks.StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u}
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))).hom
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)).hom
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)).hom
             (D.stageRingHom_comp n)).hom.app
-            ((affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase
-              (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).obj
-              (((smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
-                (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).obj
-                ((smallEtaleDerivedModulePullback D.B (limitBase D.system)
-                  D.containsLimitBase (spaceProjection D.system D.B D.containsLimitBase
+            ((Stacks.AlgebraicGeometry.Space.affineBaseToposSections D.B (limitBase D.system) D.containsLimitBase
+              (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).obj
+              (((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor D.B (limitBase D.system) D.containsLimitBase
+                (Stacks.AlgebraicGeometry.Space.spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n)).obj
+                ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback D.B (limitBase D.system)
+                  D.containsLimitBase (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase
                     D.containsBaseAt D.X n)).obj E)).obj (D.K n)))) :=
-  tensorSections_towerStep_app D.B (limitBase D.system) D.containsLimitBase
-    (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
-    (baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
+  Stacks.AlgebraicGeometry.Space.tensorSections_towerStep_app D.B (limitBase D.system) D.containsLimitBase
+    (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt (n + 1))
+    (Stacks.AlgebraicGeometry.Space.baseObjectTransition D.system D.B D.containsLimitBase D.containsBaseAt n)
     D.X.hom
-    (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
-    (spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
-    (transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1)).flip.w
+    (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
+    (Stacks.AlgebraicGeometry.Space.spaceBaseProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1))
+    (Stacks.AlgebraicGeometry.Space.transitionSpace D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X (n + 1)).flip.w
     (D.isPullback_transitionSpace n).w
-    (baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
-    (baseObjectTransition_baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
-    (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (transitionSpace_spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
-    (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w
+    (Stacks.AlgebraicGeometry.Space.baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.baseObjectTransition_baseObjectProjection D.system D.B D.containsLimitBase D.containsBaseAt n)
+    (Stacks.AlgebraicGeometry.Space.spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.transitionSpace_spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n)
+    (Stacks.AlgebraicGeometry.Space.isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip.w
     (D.stageRingHom_comp n) (D.K (n + 1)) (D.K n) (D.φ n) E (D.stagePushforward (n + 1))
     (D.stagePushforward n) (D.stageToposDerivedPushforwardIso (n + 1))
     (D.stageToposDerivedPushforwardIso n) (D.towerMap n)

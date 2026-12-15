@@ -121,7 +121,7 @@ def descUnitalHom : SheafOfModules.GradedAlgebra.UnitalHom (A.sheafify α) B :=
 unit-image of a homogeneous local section it is that morphism. -/
 theorem descUnitalHom_unit (n : ℤ) (X : Cᵒᵖ) (s : (P n).obj X) :
     ((A.descUnitalHom α g hmul hone).app n).val.app X
-        (PresheafOfModules.Hom.app (sheafifyUnit α (P n)) X s) =
+        (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) X s) =
       PresheafOfModules.Hom.app (g n) X s :=
   (A.existsUnique_desc α g hmul hone).choose_spec.1 n X s
 
@@ -154,7 +154,7 @@ theorem isUniversal_of_locallyBijective
     (hsurj : ∀ n : ℤ, Presheaf.IsLocallySurjective J ((toPresheaf R₀).map (g n)))
     {F : PresheafOfModules.{a} R₀} (gen : F ⟶ P 1)
     {Pr : ∀ D : SheafOfModules.GradedAlgebra.{t, a} R,
-      ((sheafification α).obj F ⟶ D.piece 1) → Prop}
+      ((_root_.PresheafOfModules.sheafification α).obj F ⟶ D.piece 1) → Prop}
     (hA : SheafOfModules.GradedAlgebra.IsUniversal Pr (A.sheafify α) (A.sheafifyGen α gen))
     (hPr : Pr B (A.sheafifyGen α gen ≫ (A.descUnitalHom α g hmul hone).app 1)) :
     SheafOfModules.GradedAlgebra.IsUniversal Pr B

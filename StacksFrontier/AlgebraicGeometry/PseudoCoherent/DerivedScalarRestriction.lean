@@ -81,24 +81,27 @@ is stated in.
 * [Stacks Project, Definition 20.46.4 (Tag 08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Exactness of restriction of scalars -/
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- `SheafOfModules.toSheaf` at the structure sheaf of rings of a ringed space preserves finite
 colimits. This is `Stacks.SheafOfModules.FlatShortExact.toSheafColim`, restated at the
 `StrictlyPerfect.structureSheafOfRings` spelling so that it can be used where the categories of
 the pseudo-coherence development appear. -/
-public theorem preservesFiniteColimits_toSheaf (Y : RingedSpace.{u, u}) :
+public theorem preservesFiniteColimits_toSheaf (Y : AlgebraicGeometry.RingedSpace.{u, u}) :
     PreservesFiniteColimits (SheafOfModules.toSheaf.{u, u, u, u} (structureSheafOfRings.{u} Y)) :=
   Stacks.SheafOfModules.FlatShortExact.toSheafColim Y
 
@@ -107,7 +110,7 @@ module structure, not the underlying sheaf of abelian groups. Mathlib has this a
 but instance search does not find it once the sheaves of rings are the structure sheaves of a
 scheme and of its inverse-image ringed space, so it is restated here at binders where the
 synthesis succeeds. -/
-public theorem additive_restrictScalars (Y : RingedSpace.{u, u})
+public theorem additive_restrictScalars (Y : AlgebraicGeometry.RingedSpace.{u, u})
     {R : Sheaf (Opens.grothendieckTopology Y.carrier) RingCat.{u}}
     (a : R ⟶ structureSheafOfRings.{u} Y) :
     (SheafOfModules.restrictScalars.{u, u, u, u} a).Additive :=
@@ -125,7 +128,7 @@ The finite-colimit hypothesis on the source is `preservesFiniteColimits_toSheaf`
 source sheaf of rings is itself the structure sheaf of a ringed space, which is the only case
 used; it is a hypothesis rather than an instance because `SheafOfModules.toSheaf` has no such
 global instance. -/
-public theorem exactFunctor_restrictScalars (Y : RingedSpace.{u, u})
+public theorem exactFunctor_restrictScalars (Y : AlgebraicGeometry.RingedSpace.{u, u})
     {R : Sheaf (Opens.grothendieckTopology Y.carrier) RingCat.{u}}
     (a : R ⟶ structureSheafOfRings.{u} Y)
     (hR : PreservesFiniteColimits (SheafOfModules.toSheaf.{u, u, u, u} R)) :
@@ -153,8 +156,9 @@ end RingedSpace
 /-! ### Restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X` -/
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The map of sheaves of rings `f⁻¹𝒪_S ⟶ 𝒪_X` attached to a morphism of schemes `f : X ⟶ S`:
 the morphism `AlgebraicGeometry.inverseImageStructureMap f` adjoint to `f^♯`, viewed in
@@ -286,3 +290,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

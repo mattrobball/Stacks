@@ -45,9 +45,10 @@ preserves all colimits — `colim` is a left adjoint — and preserves finite li
 AB4 holds.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -103,7 +104,7 @@ lemma sigmaOfFamily_obj (X : ∀ i, A i) :
 /-- `sigmaOfFamily F` sends a family of morphisms `f` to `Sigma.map fun i => (F i).map (f i)`. -/
 @[simp]
 lemma sigmaOfFamily_map {X Y : ∀ i, A i} (f : X ⟶ Y) :
-    (sigmaOfFamily F).map f = Sigma.map fun i => (F i).map (f i) :=
+    (sigmaOfFamily F).map f = Limits.Sigma.map fun i => (F i).map (f i) :=
   rfl
 
 /-- **A coproduct of left adjoints is left adjoint to the family of the right adjoints**:
@@ -142,3 +143,4 @@ end Coproduct
 end CategoryTheory.Limits
 
 end
+end Stacks

@@ -49,11 +49,13 @@ Stacks 0D3D
 * [Stacks Project, Tag 06CF](https://stacks.math.columbia.edu/tag/06CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -76,3 +78,4 @@ theorem isAlgebraicMorphism_forgetPolarizationOneMorphism :
 end AlgebraicGeometry
 
 end
+end Stacks

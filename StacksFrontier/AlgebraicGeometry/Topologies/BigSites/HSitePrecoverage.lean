@@ -47,20 +47,22 @@ this affine-local step by `AlgebraicGeometry.BigEtaleSite.exists_properRefinemen
 * [Stacks Project, Tag 0F0J](https://stacks.math.columbia.edu/tag/0F0J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Being an h covering is inherited along refinements.** If `E` is an h covering refining the
 family `F`, and every member of `F` is locally of finite presentation, then `F` is an h
 covering. -/
-public theorem IsHCovering.of_hom {T : Scheme.{u}} {E : PreZeroHypercover.{v} T}
+public theorem IsHCovering.of_hom {T : AlgebraicGeometry.Scheme.{u}} {E : PreZeroHypercover.{v} T}
     {F : PreZeroHypercover.{w} T} (hE : IsHCovering E.X E.f) (φ : E.Hom F)
-    (hF : ∀ i, LocallyOfFinitePresentation (F.f i)) : IsHCovering F.X F.f :=
+    (hF : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (F.f i)) : IsHCovering F.X F.f :=
   ⟨hF, hE.2.of_hom φ fun _ => inferInstance⟩
 
 namespace BigHSite
@@ -78,13 +80,13 @@ public theorem mem_precoverage_iff_isHCovering {T : B.Schemes}
   · rintro ⟨E', hR, hE'⟩
     have hE'h : IsHCovering (E'.map B.inclusion).X (E'.map B.inclusion).f := hE'.1
     refine hE'h.of_hom
-      (PreZeroHypercover.Hom.map B.inclusion (PreZeroHypercover.homOfPresieveLE hR.symm.le))
+      (CategoryTheory.PreZeroHypercover.Hom.map B.inclusion (CategoryTheory.PreZeroHypercover.homOfPresieveLE hR.symm.le))
       fun i => ?_
-    let φ := PreZeroHypercover.homOfPresieveLE hR.le
-    have hlfp : LocallyOfFinitePresentation (B.inclusion.map (E'.f (φ.s₀ i))) := hE'h.1 (φ.s₀ i)
-    change LocallyOfFinitePresentation (B.inclusion.map (E.f i))
+    let φ := CategoryTheory.PreZeroHypercover.homOfPresieveLE hR.le
+    have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (E'.f (φ.s₀ i))) := hE'h.1 (φ.s₀ i)
+    change AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (E.f i))
     have : IsIso (B.inclusion.map (φ.h₀ i)) := by
-      dsimp [φ, PreZeroHypercover.homOfPresieveLE]
+      dsimp [φ, CategoryTheory.PreZeroHypercover.homOfPresieveLE]
       infer_instance
     rw [← φ.w₀ i, Functor.map_comp]
     infer_instance
@@ -92,7 +94,7 @@ public theorem mem_precoverage_iff_isHCovering {T : B.Schemes}
     obtain ⟨⟨Vbase, Vfam⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨T, E⟩ h
     change T = Vbase at hT
     subst hT
-    exact ⟨Vfam, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hV⟩
+    exact ⟨Vfam, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hV⟩
 
 /-- **Stacks 0ETY (1), on a big h site.** The precoverage of a big h site contains the
 isomorphisms. -/
@@ -116,14 +118,14 @@ public instance precoverage_isStableUnderBaseChange : B.precoverage.IsStableUnde
         (B.inclusion.map (f i)) (B.inclusion.map g) :=
       fun i => ((h i).map B.inclusion).flip
     let φ : PreZeroHypercover.Hom
-        ⟨ι, fun i => pullback (B.inclusion.map (f i)) (B.inclusion.map g),
+        ⟨ι, fun i => Limits.pullback (B.inclusion.map (f i)) (B.inclusion.map g),
           fun i => pullback.snd (B.inclusion.map (f i)) (B.inclusion.map g)⟩
         (F.map B.inclusion) :=
       { s₀ := id
         h₀ := fun i => (hsq i).isoPullback.inv
         w₀ := fun i => (hsq i).isoPullback_inv_snd }
     refine hpb.of_hom φ fun i => ?_
-    change LocallyOfFinitePresentation (B.inclusion.map (p₁ i))
+    change AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (p₁ i))
     exact MorphismProperty.of_isPullback (hsq i) (hE.1 i)
 
 /-- **Stacks 0ETY (2), on a big h site.** The precoverage of a big h site is stable under
@@ -147,9 +149,9 @@ public instance precoverage_isStableUnderComposition :
             change 𝟙 _ ≫ B.inclusion.map (g p.1 p.2 ≫ f p.1) =
               B.inclusion.map (g p.1 p.2) ≫ B.inclusion.map (f p.1)
             rw [Category.id_comp, Functor.map_comp] }
-    · have h₁ : LocallyOfFinitePresentation (B.inclusion.map (f p.1)) := hE.1 p.1
-      have h₂ : LocallyOfFinitePresentation (B.inclusion.map (g p.1 p.2)) := (hF p.1).1 p.2
-      change LocallyOfFinitePresentation (B.inclusion.map (g p.1 p.2 ≫ f p.1))
+    · have h₁ : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (f p.1)) := hE.1 p.1
+      have h₂ : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (g p.1 p.2)) := (hF p.1).1 p.2
+      change AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (g p.1 p.2 ≫ f p.1))
       rw [Functor.map_comp]
       infer_instance
 
@@ -174,18 +176,18 @@ public theorem exists_properRefinement (U : B.Schemes) (R : Presieve U)
     (hR : R ∈ B.precoverage U) :
     ∃ S : Presieve U, S ∈ (hAssociatedBigEtaleSite B).precoverage U ∧
       ∀ ⦃V : B.Schemes⦄ (v : V ⟶ U), S v →
-        ∃ (W : B.Schemes) (f : W ⟶ V), IsProper (B.inclusion.map f) ∧
+        ∃ (W : B.Schemes) (f : W ⟶ V), AlgebraicGeometry.IsProper (B.inclusion.map f) ∧
           Presieve.singleton f ∈ B.precoverage V ∧
           ∃ T : Presieve W, T ∈ (hAssociatedBigEtaleSite B).precoverage W ∧
             T.FactorsThruAlong R (f ≫ v) :=
   (hAssociatedBigEtaleSite B).exists_properRefinement_of_affine B.precoverage fun O hO => by
     obtain ⟨E, rfl, hE⟩ := hR
     have hh : IsHCovering (E.map B.inclusion).X (E.map B.inclusion).f := hE.1
-    have : IsAffine O.toScheme := hO
+    have : AlgebraicGeometry.IsAffine O.toScheme := hO
     have hpb := isHCovering_pullback hh O.ι
     obtain ⟨J, W₀, p, V, j, hJ, hp, hps, hpfp, -, hj, hcov, hfac⟩ :=
       exists_finitePresentation_proper_refinement_of_isHCovering _ _ hpb
-    have hW : W₀.size < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p
+    have hW : (AlgebraicGeometry.Scheme.size W₀) < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p
       (Scheme.size_lt_of_isOpenImmersion O.ι U.property)
     let W : B.Schemes := ⟨W₀, hW⟩
     let f : W ⟶ B.obj O.toScheme (Scheme.size_lt_of_isOpenImmersion O.ι U.property) := ⟨p⟩
@@ -196,7 +198,7 @@ public theorem exists_properRefinement (U : B.Schemes) (R : Presieve U)
       exact (surjective_proper_isHCovering p hpfp).reindex Equiv.punitEquivPUnit
     · obtain ⟨s₀, h₀, hh₀⟩ := hfac k
       let s : E.I₀ := s₀
-      let h : V k ⟶ pullback (B.inclusion.map (E.f s)) O.ι := h₀
+      let h : V k ⟶ Limits.pullback (B.inclusion.map (E.f s)) O.ι := h₀
       have hh : h ≫ pullback.snd (B.inclusion.map (E.f s)) O.ι = j k ≫ p := hh₀
       refine ⟨E.X s, E.f s, Presieve.ofArrows.mk _,
         h ≫ pullback.fst (B.inclusion.map (E.f s)) O.ι, ?_⟩
@@ -211,3 +213,4 @@ end BigHSite
 end AlgebraicGeometry
 
 end
+end Stacks

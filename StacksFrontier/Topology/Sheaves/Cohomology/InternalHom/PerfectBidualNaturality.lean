@@ -46,7 +46,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 on an object is `Stacks.SheafOfModules.derivedDual` by definition. -/
 abbrev derivedDualFunctor :
     (DerivedCategory (StructureSheafModules Rc))ᵒᵖ ⥤ DerivedCategory (StructureSheafModules Rc) :=
-  (derivedSheafHom Rc).flip.obj (RingedSite.derivedStructureSheaf (ringedSite Rc))
+  (derivedSheafHom Rc).flip.obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))
 
 /-- The dual functor computes the dual on objects. -/
 theorem derivedDualFunctor_obj (K : DerivedCategory (StructureSheafModules Rc)) :
@@ -84,11 +84,11 @@ theorem derivedBidualMap_naturality {K K' : DerivedCategory (StructureSheafModul
     f ≫ derivedBidualMap Rc K' =
       derivedBidualMap Rc K ≫
         (derivedDualFunctor Rc).map ((derivedDualFunctor Rc).map f.op).op := by
-  let O := RingedSite.derivedStructureSheaf (ringedSite Rc)
+  let O := AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)
   let D := derivedDualFunctor Rc
   have hev := derivedSheafHomEvaluation_natural Rc f (𝟙 O) (𝟙 O)
   have h0 : derivedSheafHomMap Rc (𝟙 O) (𝟙 O) = 𝟙 (((derivedSheafHom Rc).obj (op O)).obj O) :=
-    RingedSite.derivedSheafHomMap_id _ _ _ _
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id _ _ _ _
   have hl : derivedTensorMap Rc (𝟙 (((derivedSheafHom Rc).obj (op O)).obj O)) f =
       ((derivedTensor Rc).obj (((derivedSheafHom Rc).obj (op O)).obj O)).map f :=
     bifunctor_map_id_app_comp _ _ _

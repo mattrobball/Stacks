@@ -47,7 +47,7 @@ variable {N : ℕ}
 derived categories, naturally in the sheaf. -/
 def forgetPlusSingleNatIso (Z : Scheme.{u}) :
     DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod N) Z) 0 ⋙
-        (etaleModuleUnderlyingAbelian Z (ZMod N)).mapDerivedCategoryPlus ≅
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleUnderlyingAbelian Z (ZMod N))) ≅
       etaleModuleUnderlyingAbelian Z (ZMod N) ⋙ DerivedCategory.Plus.singleFunctor _ 0 :=
   ((Functor.FullyFaithful.ofFullyFaithful DerivedCategory.Plus.ι).whiskeringRight _).preimageIso
     ((etaleModuleUnderlyingAbelian Z (ZMod N)).mapDerivedCategorySingleFunctor 0)

@@ -40,11 +40,12 @@ through the cycles, `Z^0(E^• ⊗ T) = Z^0(E^•) ⊗ T`, which is the form the
 * [Stacks Project, Tag 0E1U](https://stacks.math.columbia.edu/tag/0E1U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped ChangeOfRings TensorProduct
-open CochainComplex.HomComplex CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory
+open scoped ChangeOfRings _root_.TensorProduct
+open _root_.CochainComplex.HomComplex CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -337,3 +338,4 @@ end
 end Dualizing
 
 end
+end Stacks

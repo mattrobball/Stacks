@@ -49,13 +49,15 @@ form stays available to callers that have a descent hypothesis of their own.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03WG.** For a morphism `f : X ⟶ Y` of algebraic spaces over `S` the following are
 equivalent: `f` is representable and affine as a morphism of presheaves; `f` is affine in the
@@ -69,13 +71,13 @@ This is `AlgebraicGeometry.Space.isAffineHom_tfae` with its descent hypothesis d
 @[stacks 03WG,
   stacks 03WE "items (1) and (2): affine as a representable morphism iff every base change to"]
 theorem isAffineHom_tfae_of_isAlgebraicSpace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) :
     List.TFAE [
       (yoneda.relativelyRepresentable f ∧
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f),
       IsAffineHom B S hS f,
       (∀ (V : BigAffineFppf B S hS)
@@ -114,12 +116,12 @@ conjoins representability to the Stacks 03HA condition; representability is the 
 of the source here, and `MorphismProperty.presheaf` carries it on the left anyway. -/
 @[stacks 03WE]
 theorem presheaf_isAffineHom_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       ∀ (Z : BigAffineFppf B S hS)
         (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ Y),
@@ -134,3 +136,4 @@ theorem presheaf_isAffineHom_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

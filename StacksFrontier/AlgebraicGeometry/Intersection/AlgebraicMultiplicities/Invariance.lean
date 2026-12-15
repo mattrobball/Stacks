@@ -35,9 +35,11 @@ mathematical proposition.
 
 @[expose] public section
 
+namespace Stacks
 open Filter Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- Adding the annihilator of `M` to `I` does not change the length of `M / I^n M`. -/
 @[stacks 0B00 "invariance_under_adding_annihilator"]
@@ -96,3 +98,4 @@ theorem generalizedHilbertSamuelMultiplicity_add_annihilator_eq_map_quotientAnni
   exact generalizedHilbertFunction_add_annihilator_eq_map_quotientAnnihilator I n
 
 end Ideal
+end Stacks

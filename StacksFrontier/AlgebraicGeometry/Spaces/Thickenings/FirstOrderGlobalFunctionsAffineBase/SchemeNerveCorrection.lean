@@ -30,9 +30,10 @@ the tensor-product and kernel conditions of `SquareZeroCech.Data`.
   correction, for schemes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
@@ -70,8 +71,9 @@ theorem bijective_productMap_of_isPushout {C A Bb P : CommRingCat.{u}} {f : C �
 end SquareZeroCech
 
 namespace AlgebraicGeometry.Space.FirstOrderGlobalFunctions
+open scoped _root_.AlgebraicGeometry
 
-variable {X₀ W W₀ R R₀ R₃ R₃₀ : Scheme.{u}}
+variable {X₀ W W₀ R R₀ R₃ R₃₀ : AlgebraicGeometry.Scheme.{u}}
   {πW : W₀ ⟶ W} {πR : R₀ ⟶ R} {πR₃ : R₃₀ ⟶ R₃}
   {s t : R ⟶ W} {d₀ d₁ d₂ : R₃ ⟶ R} {q : R₃ ⟶ W}
   {sL tL : R₀ ⟶ W₀} {d₀L : R₃₀ ⟶ R₀} {qL : R₃₀ ⟶ W₀} {αW : W₀ ⟶ X₀}
@@ -82,33 +84,33 @@ along `t`, `R₃₀ = R₃ ×_R R₀` along `d₀`, `R₀ = W₀ ×_{X₀} W₀`
 affine `X₀` with `W₀ ⟶ X₀` flat and surjective, and `d₀` flat: a regular function `a` on `W`
 whose restriction to `W₀` is equalized by `sL, tL : R₀ ⇉ W₀` becomes equalized by `s, t : R ⇉ W`
 after subtracting a function `m` vanishing on `W₀`. -/
-theorem exists_sub_appTop_eq_of_isPullback [IsAffine W] [IsAffine X₀]
+theorem exists_sub_appTop_eq_of_isPullback [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine X₀]
     (hπW : Stacks.Thickenings.IsFirstOrderThickening πW)
     (hA : IsPullback πR tL t πW) (hB : IsPullback πR₃ d₀L d₀ πR)
     (hC : IsPullback sL tL αW αW) (hD : IsPullback qL d₀L αW (sL ≫ αW))
     (hsL : sL ≫ πW = πR ≫ s) (hqL : qL ≫ πW = πR₃ ≫ q)
     (h₁s : d₁ ≫ s = q) (h₂s : d₂ ≫ s = q) (h₁t : d₁ ≫ t = d₀ ≫ t) (h₂t : d₂ ≫ t = d₀ ≫ s)
-    (hd₀ : Flat d₀) (hαF : Flat αW) (hαS : Surjective αW)
+    (hd₀ : AlgebraicGeometry.Flat d₀) (hαF : AlgebraicGeometry.Flat αW) (hαS : AlgebraicGeometry.Surjective αW)
     (a : Γ(W, ⊤)) (ha : sL.appTop (πW.appTop a) = tL.appTop (πW.appTop a)) :
     ∃ m : Γ(W, ⊤), πW.appTop m = 0 ∧ s.appTop (a - m) = t.appTop (a - m) := by
   -- affineness of every scheme of the two nerves
   have := hπW.1
-  have hW₀ : IsAffine W₀ := (IsClosedImmersion.isAffine_surjective_of_isAffine πW).1
-  have hR₀ : IsAffine R₀ := IsAffine.of_isPullback hC
+  have hW₀ : AlgebraicGeometry.IsAffine W₀ := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine πW).1
+  have hR₀ : AlgebraicGeometry.IsAffine R₀ := AlgebraicGeometry.IsAffine.of_isPullback hC
   have hπR : Stacks.Thickenings.IsThickening πR :=
     Stacks.Thickenings.isThickening_of_isPullback hA hπW.isThickening
-  have hR : IsAffine R := Stacks.Thickenings.isAffine_of_isThickening hπR
-  have hR₃₀ : IsAffine R₃₀ := IsAffine.of_isPullback hD
+  have hR : AlgebraicGeometry.IsAffine R := Stacks.Thickenings.isAffine_of_isThickening hπR
+  have hR₃₀ : AlgebraicGeometry.IsAffine R₃₀ := AlgebraicGeometry.IsAffine.of_isPullback hD
   have hπR₃ : Stacks.Thickenings.IsThickening πR₃ :=
     Stacks.Thickenings.isThickening_of_isPullback hB hπR
-  have hR₃ : IsAffine R₃ := Stacks.Thickenings.isAffine_of_isThickening hπR₃
+  have hR₃ : AlgebraicGeometry.IsAffine R₃ := Stacks.Thickenings.isAffine_of_isThickening hπR₃
   have := hπR.1
   -- the rings
   let : Algebra Γ(X₀, ⊤) Γ(W₀, ⊤) := αW.appTop.hom.toAlgebra
   let : Algebra Γ(X₀, ⊤) Γ(R₀, ⊤) := (sL ≫ αW).appTop.hom.toAlgebra
   let : Algebra Γ(X₀, ⊤) Γ(R₃₀, ⊤) := (qL ≫ αW).appTop.hom.toAlgebra
-  have hC' := isPushout_appTop_of_isPullback hC
-  have hD' := isPushout_appTop_of_isPullback hD
+  have hC' := AlgebraicGeometry.isPushout_appTop_of_isPullback hC
+  have hD' := AlgebraicGeometry.isPushout_appTop_of_isPullback hD
   have hgen := SquareZeroCech.bijective_productMap_of_isPushout hC'
   have hpush := SquareZeroCech.bijective_productMap_of_isPushout hD'
   have hsq : ∀ x ∈ RingHom.ker πW.appTop.hom, ∀ y ∈ RingHom.ker πW.appTop.hom, x * y = 0 := by
@@ -122,8 +124,8 @@ theorem exists_sub_appTop_eq_of_isPullback [IsAffine W] [IsAffine X₀]
     { πD := πW.appTop.hom
       πE := πR.appTop.hom
       πE₂ := πR₃.appTop.hom
-      surj_πD := (IsClosedImmersion.isAffine_surjective_of_isAffine πW).2
-      surj_πE := (IsClosedImmersion.isAffine_surjective_of_isAffine πR).2
+      surj_πD := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine πW).2
+      surj_πE := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine πR).2
       s := s.appTop.hom
       t := t.appTop.hom
       d₀ := d₀.appTop.hom
@@ -166,12 +168,12 @@ theorem exists_sub_appTop_eq_of_isPullback [IsAffine W] [IsAffine X₀]
         rw [h₂t]
       sq_zero := hsq
       ker_πE := le_of_eq (CommRingCat.ker_eq_map_of_isPushout_of_surjective _ _ _ _
-        (isPushout_appTop_of_isPullback hA)
-        (IsClosedImmersion.isAffine_surjective_of_isAffine πW).2)
+        (AlgebraicGeometry.isPushout_appTop_of_isPullback hA)
+        (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine πW).2)
       ker_πE₂ := le_of_eq (CommRingCat.ker_eq_map_of_isPushout_of_surjective _ _ _ _
-        (isPushout_appTop_of_isPullback hB)
-        (IsClosedImmersion.isAffine_surjective_of_isAffine πR).2)
-      flat := Scheme.Hom.flat_appTop d₀
+        (AlgebraicGeometry.isPushout_appTop_of_isPullback hB)
+        (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine πR).2)
+      flat := AlgebraicGeometry.Scheme.Hom.flat_appTop d₀
       gen := hgen.2
       push := hpush }
   have : Module.FaithfullyFlat Γ(X₀, ⊤) Γ(W₀, ⊤) :=
@@ -182,3 +184,4 @@ theorem exists_sub_appTop_eq_of_isPullback [IsAffine W] [IsAffine X₀]
 end AlgebraicGeometry.Space.FirstOrderGlobalFunctions
 
 end
+end Stacks

@@ -50,28 +50,30 @@ directed preorder `Finset A`; in that case it is proved
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Model
 
 attribute [local instance] uliftIntAlgebra
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-  (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- Pullbacks of presheaves on the big fppf site over the terminal scheme (instance search
 times out without this shortcut). -/
 local instance hasPullbacks_presheaf_FiniteTypeSubalgebraModelUnbounded :
-    HasPullbacks ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_FiniteTypeSubalgebraModelUnbounded
-    {X Y Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -84,10 +86,10 @@ A limit of affine schemes indexed below the cutoff with stages bounded by one ca
 cutoff lies below the cutoff, by
 `AlgebraicGeometry.Scheme.size_lt_of_isLimit_of_isAffine_of_size_le`. -/
 theorem adjoinSiteDiagram_chartLimitsInSite :
-    ∀ (i : (Finset A)ᵒᵖ) (Z : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+    ∀ (i : (Finset A)ᵒᵖ) (Z : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (g : yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z) ⟶
         (adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i)
-      (W : Over i ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ),
+      (W : Over i ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
       (W ⋙ (BigAffineFppf.inclusion B _ hZ ⋙ yoneda) ≅
         (Over.post (X := i) (adjoinSiteDiagram B hZ A hA ⋙ yoneda) ⋙ Over.pullback g) ⋙
           Over.forget (yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z))) →
@@ -97,19 +99,19 @@ theorem adjoinSiteDiagram_chartLimitsInSite :
   classical
   intro i Z g W e c hc
   let T := adjoinSiteDiagram B hZ A hA
-  have hT : ∀ s, ((BigFppfOver.toScheme B _ hZ).obj (T.obj s)).size ≤ (Spec (.of A)).size := by
+  have hT : ∀ s, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B _ hZ).obj (T.obj s))) ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A))) := by
     intro s
-    change (Spec (.of (adjoinRing A s.unop))).size ≤ (Spec (.of A)).size
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (adjoinRing A s.unop)))) ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of A)))
     rw [Scheme.size_Spec, Scheme.size_Spec]
     exact max_le_max le_rfl (Cardinal.mk_le_of_injective Subtype.val_injective)
   have hB : BaseChangeSizeBounded B _ hZ (T ⋙ yoneda) :=
     baseChangeSizeBounded_of_isPullback B _ hZ (T ⋙ yoneda) T (fun _ => 𝟙 _)
       (fun f => IsPullback.id_vert (yoneda.map (T.map f))) hA hT
   obtain ⟨μ, hμ, hbound⟩ := hB i ((BigAffineFppf.inclusion B _ hZ).obj Z) g
-  let V : Over i ⥤ Scheme.{u} := ((W ⋙ BigAffineFppf.inclusion B _ hZ) ⋙
+  let V : Over i ⥤ AlgebraicGeometry.Scheme.{u} := ((W ⋙ BigAffineFppf.inclusion B _ hZ) ⋙
     BigFppfOver.forget B _ hZ) ⋙ B.inclusion
-  have hV : ∀ k, IsAffine (V.obj k) := fun k => (W.obj k).property
-  have hsize : ∀ k, (V.obj k).size ≤ μ := by
+  have hV : ∀ k, AlgebraicGeometry.IsAffine (V.obj k) := fun k => (W.obj k).property
+  have hsize : ∀ k, (AlgebraicGeometry.Scheme.size (V.obj k)) ≤ μ := by
     intro k
     refine hbound k ((BigAffineFppf.inclusion B _ hZ).obj (W.obj k))
       ((e.app k).hom ≫ pullback.fst _ _) ((e.app k).hom ≫ pullback.snd _ _) ?_
@@ -137,22 +139,22 @@ theorem adjoinSiteDiagram_isAlgebraicSpace_isAffineHom_qcqs :
     (∀ i, IsAbsolutelyQuasiSeparated B _ hZ hZ ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).obj i)) :=
   ⟨fun _ => isAlgebraicSpace_yoneda B _ hZ _,
     fun {i j} _ => by
-      have : IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj i)) :=
-        inferInstanceAs (IsAffine (Spec (.of (adjoinRing A i.unop))))
-      have : IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj j)) :=
-        inferInstanceAs (IsAffine (Spec (.of (adjoinRing A j.unop))))
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj i)) :=
+        inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (adjoinRing A i.unop))))
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj j)) :=
+        inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (adjoinRing A j.unop))))
       exact isAffineHom_yoneda_map B _ hZ _,
     fun i => isQuasiCompactSpace_yoneda_of_isAffine B _ hZ _
-      (inferInstanceAs (IsAffine (Spec (.of (adjoinRing A i.unop))))),
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (adjoinRing A i.unop))))),
     fun i => isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B _ hZ (yoneda.obj _) hZ
-      ⟨_, inferInstanceAs (QuasiSeparatedSpace (Spec (.of (adjoinRing A i.unop)))),
+      ⟨_, inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of (adjoinRing A i.unop)))),
         ⟨Functor.RepresentableBy.yoneda _⟩⟩⟩
 
 omit [CommRing A] hA in
 /-- The base change of `X ⟶ Over.mk (𝟙 T)`, the structure morphism of `X` read as a morphism of
 spaces over `T`, followed by the identification of the base change of `𝟙 T`, is the base change
 of the structure morphism. -/
-theorem overPullback_map_homMk_comp_snd {S : Scheme.{u}} {hS : B.Contains S}
+theorem overPullback_map_homMk_comp_snd {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (X : Over T) (g : T' ⟶ T) :
     ((Over.pullback g).map (Over.homMk X.hom (Category.comp_id _) : X ⟶ Over.mk (𝟙 T))).left ≫
         pullback.snd (𝟙 T) g = pullback.snd X.hom g :=
@@ -189,10 +191,10 @@ theorem exists_adjoinRing_model_unbounded_of_adjoinDescent
       IsLocallyOfFinitePresentation B _ hZ f.left →
       ∃ (j : (Finset A)ᵒᵖ) (e : j ⟶ i),
         IsFlat B _ hZ ((Over.pullback ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).map e)).map f).left)
-    {X₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
+    {X₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
     (p : X₀ ⟶ yoneda.obj (Over.mk (toTerminalSite B hZ hA)))
     (hp : IsProper B _ hZ p ∧ IsFlat B _ hZ p ∧ IsFinitePresentation B _ hZ p) :
-    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
       (_ : IsAlgebraicSpace B _ hZ X₁)
       (f₁ : X₁ ⟶ yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj (op s))),
       (IsProper B _ hZ f₁ ∧ IsFlat B _ hZ f₁ ∧ IsFinitePresentation B _ hZ f₁) ∧
@@ -231,7 +233,7 @@ theorem exists_adjoinRing_model_unbounded_of_adjoinDescent
     have : IsIso eX.inv.left := inferInstanceAs (IsIso ((Over.forget _).map eX.inv))
     exact (isProper_isFlat_isFinitePresentation_isIso_comp_iff B _ hZ eX.inv.left _).2
       ((isProper_isFlat_isFinitePresentation_comp_isIso_iff B _ hZ p eL.inv).2 hp)
-  have hmap : ∀ {T' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (g : T' ⟶ D.obj i),
+  have hmap : ∀ {T' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (g : T' ⟶ D.obj i),
       (IsFlat B _ hZ ((Over.pullback g).map m).left ↔ IsFlat B _ hZ (pullback.snd Xi.hom g)) ∧
       (IsProper B _ hZ ((Over.pullback g).map m).left ↔
         IsProper B _ hZ (pullback.snd Xi.hom g)) := by
@@ -251,9 +253,9 @@ theorem exists_adjoinRing_model_unbounded_of_adjoinDescent
   obtain ⟨k, a, b, hab⟩ := IsCofiltered.cospan e₁ e₂
   -- the model `X_k = (X_i ×_{B_i} B_{j₁}) ×_{B_{j₁}} B_k ⟶ B_k`
   let f₁ := pullback.snd Xi.hom (D.map e₁)
-  let Xk := pullback f₁ (D.map a)
+  let Xk := Limits.pullback f₁ (D.map a)
   let fk : Xk ⟶ D.obj k := pullback.snd f₁ (D.map a)
-  have hP₁ : IsAlgebraicSpace B _ hZ (pullback Xi.hom (D.map e₁)) :=
+  have hP₁ : IsAlgebraicSpace B _ hZ (Limits.pullback Xi.hom (D.map e₁)) :=
     isAlgebraicSpace_pullback B _ hZ Xi.hom (D.map e₁) hXi (hD j₁) (hD i)
   have hXk : IsAlgebraicSpace B _ hZ Xk :=
     isAlgebraicSpace_pullback B _ hZ f₁ (D.map a) hP₁ (hD k) (hD j₁)
@@ -271,7 +273,7 @@ theorem exists_adjoinRing_model_unbounded_of_adjoinDescent
   have hout₂ : IsPullback (pullback.fst f₁ (D.map a) ≫ pullback.fst Xi.hom (D.map e₁)) fk Xi.hom
       (D.map b ≫ D.map e₂) := hab' ▸ hout
   have hsqb := IsPullback.of_right' hout₂ hsq₂
-  have hP₂ : IsAlgebraicSpace B _ hZ (pullback Xi.hom (D.map e₂)) :=
+  have hP₂ : IsAlgebraicSpace B _ hZ (Limits.pullback Xi.hom (D.map e₂)) :=
     isAlgebraicSpace_pullback B _ hZ Xi.hom (D.map e₂) hXi (hD j₂) (hD i)
   have hflatk : IsFlat B _ hZ fk :=
     isFlat_of_isPullback_of_isAlgebraicSpace B _ hZ hsqa.flip hP₁ (hD j₁) hflat₁
@@ -318,10 +320,10 @@ theorem exists_adjoinRing_model_unbounded_of_flatDescent
       ∃ (j : (Finset A)ᵒᵖ) (e : j ⟶ i),
         IsFlat B _ hZ ((Over.pullback ((adjoinSiteDiagram B hZ A hA ⋙ yoneda).map e)).map f).left)
     (h08K1 : ∀ {I : Type u} [Category.{u} I] [IsCofiltered I]
-      (D : I ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
-      (∀ (i : I) (Z : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+      (D : I ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
+      (∀ (i : I) (Z : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
         (g : yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z) ⟶ D.obj i)
-        (W : Over i ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ),
+        (W : Over i ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         (W ⋙ (BigAffineFppf.inclusion B _ hZ ⋙ yoneda) ≅
           (Over.post (X := i) D ⋙ Over.pullback g) ⋙
             Over.forget (yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z))) →
@@ -338,10 +340,10 @@ theorem exists_adjoinRing_model_unbounded_of_flatDescent
         IsProper B _ hZ ((Over.pullback (limit.π D i)).map f).left →
         IsLocallyOfFiniteType B _ hZ f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B _ hZ ((Over.pullback (D.map e)).map f).left)
-    {X₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
+    {X₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
     (p : X₀ ⟶ yoneda.obj (Over.mk (toTerminalSite B hZ hA)))
     (hp : IsProper B _ hZ p ∧ IsFlat B _ hZ p ∧ IsFinitePresentation B _ hZ p) :
-    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
       (_ : IsAlgebraicSpace B _ hZ X₁)
       (f₁ : X₁ ⟶ yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj (op s))),
       (IsProper B _ hZ f₁ ∧ IsFlat B _ hZ f₁ ∧ IsFinitePresentation B _ hZ f₁) ∧
@@ -370,10 +372,10 @@ content in the situation of Stacks 084W, under the convention 07SD written out a
 `AlgebraicGeometry.Space.exists_model_of_finitePresentation_of_chartLimitsInSite`. -/
 theorem exists_adjoinRing_model_unbounded
     (h08K0 : ∀ {I : Type u} [Category.{u} I] [IsCofiltered I]
-      (D : I ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
-      (∀ (i : I) (Z : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+      (D : I ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
+      (∀ (i : I) (Z : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
         (g : yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z) ⟶ D.obj i)
-        (W : Over i ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ),
+        (W : Over i ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         (W ⋙ (BigAffineFppf.inclusion B _ hZ ⋙ yoneda) ≅
           (Over.post (X := i) D ⋙ Over.pullback g) ⋙
             Over.forget (yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z))) →
@@ -391,10 +393,10 @@ theorem exists_adjoinRing_model_unbounded
         IsLocallyOfFinitePresentation B _ hZ f.left →
         ∃ (j : I) (e : j ⟶ i), IsFlat B _ hZ ((Over.pullback (D.map e)).map f).left)
     (h08K1 : ∀ {I : Type u} [Category.{u} I] [IsCofiltered I]
-      (D : I ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
-      (∀ (i : I) (Z : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+      (D : I ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
+      (∀ (i : I) (Z : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
         (g : yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z) ⟶ D.obj i)
-        (W : Over i ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ),
+        (W : Over i ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         (W ⋙ (BigAffineFppf.inclusion B _ hZ ⋙ yoneda) ≅
           (Over.post (X := i) D ⋙ Over.pullback g) ⋙
             Over.forget (yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z))) →
@@ -411,10 +413,10 @@ theorem exists_adjoinRing_model_unbounded
         IsProper B _ hZ ((Over.pullback (limit.π D i)).map f).left →
         IsLocallyOfFiniteType B _ hZ f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B _ hZ ((Over.pullback (D.map e)).map f).left)
-    {X₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
+    {X₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
     (p : X₀ ⟶ yoneda.obj (Over.mk (toTerminalSite B hZ hA)))
     (hp : IsProper B _ hZ p ∧ IsFlat B _ hZ p ∧ IsFinitePresentation B _ hZ p) :
-    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
       (_ : IsAlgebraicSpace B _ hZ X₁)
       (f₁ : X₁ ⟶ yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj (op s))),
       (IsProper B _ hZ f₁ ∧ IsFlat B _ hZ f₁ ∧ IsFinitePresentation B _ hZ f₁) ∧
@@ -437,10 +439,10 @@ Stacks 08K1 remains the hypothesis `h08K1`, stated as in
 `AlgebraicGeometry.Space.exists_adjoinRing_model_unbounded`. -/
 theorem exists_adjoinRing_model_unbounded'
     (h08K1 : ∀ {I : Type u} [Category.{u} I] [IsCofiltered I]
-      (D : I ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
-      (∀ (i : I) (Z : BigAffineFppf B (⊤_ Scheme.{u}) hZ)
+      (D : I ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u),
+      (∀ (i : I) (Z : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
         (g : yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z) ⟶ D.obj i)
-        (W : Over i ⥤ BigAffineFppf B (⊤_ Scheme.{u}) hZ),
+        (W : Over i ⥤ BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
         (W ⋙ (BigAffineFppf.inclusion B _ hZ ⋙ yoneda) ≅
           (Over.post (X := i) D ⋙ Over.pullback g) ⋙
             Over.forget (yoneda.obj ((BigAffineFppf.inclusion B _ hZ).obj Z))) →
@@ -457,10 +459,10 @@ theorem exists_adjoinRing_model_unbounded'
         IsProper B _ hZ ((Over.pullback (limit.π D i)).map f).left →
         IsLocallyOfFiniteType B _ hZ f.left →
         ∃ (j : I) (e : j ⟶ i), IsProper B _ hZ ((Over.pullback (D.map e)).map f).left)
-    {X₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
+    {X₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B _ hZ X₀)
     (p : X₀ ⟶ yoneda.obj (Over.mk (toTerminalSite B hZ hA)))
     (hp : IsProper B _ hZ p ∧ IsFlat B _ hZ p ∧ IsFinitePresentation B _ hZ p) :
-    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    ∃ (s : Finset A) (X₁ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
       (_ : IsAlgebraicSpace B _ hZ X₁)
       (f₁ : X₁ ⟶ yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj (op s))),
       (IsProper B _ hZ f₁ ∧ IsFlat B _ hZ f₁ ∧ IsFinitePresentation B _ hZ f₁) ∧
@@ -478,3 +480,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

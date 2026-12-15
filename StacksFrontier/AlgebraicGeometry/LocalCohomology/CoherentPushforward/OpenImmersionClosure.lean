@@ -67,16 +67,16 @@ immersion of locally Noetherian schemes is coherent, then so is `G`: the counit 
 preserves coherence because the source is locally Noetherian ([Stacks, Tag 0EBF]). -/
 theorem isCoherent_of_isCoherent_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] [IsLocallyNoetherian Z] [IsLocallyNoetherian X] (G : Z.Modules)
-    (h : ((Scheme.Modules.pushforward i).obj G).IsCoherent) : G.IsCoherent := by
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G))) : (Root.SheafOfModules.IsCoherent G) := by
   have : (Scheme.Modules.pushforward i).Full := Stacks.ClosedImmersion.full_pushforward i
   have : (Scheme.Modules.pushforward i).Faithful :=
     Stacks.ClosedImmersion.faithful_pushforward i
   have hiso : IsIso (Scheme.Modules.pullbackPushforwardAdjunction i).counit :=
     Adjunction.counit_isIso_of_R_fully_faithful _
   -- stated at the composite functor, which is the shape the counit's source has
-  have hpull : ((Scheme.Modules.pushforward i ⋙ Scheme.Modules.pullback i).obj G).IsCoherent :=
+  have hpull : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i ⋙ Scheme.Modules.pullback i).obj G)) :=
     have := h
-    isCoherent_pullback i ((Scheme.Modules.pushforward i).obj G)
+    AlgebraicGeometry.isCoherent_pullback i ((Scheme.Modules.pushforward i).obj G)
   have := hpull
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     (asIso ((Scheme.Modules.pullbackPushforwardAdjunction i).counit.app G)).symm
@@ -96,25 +96,25 @@ theorem isCoherent_pushforward_pointClosure_of_isCoherent {U X : Scheme.{u}} (j 
         (Closeds.closure ({j x} : Set X))).subschemeι =
       (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set U))).subschemeι ≫ j)
-    (h : ((Scheme.Modules.pushforward j).obj
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
       ((Scheme.Modules.pushforward
         (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι).obj
         (SheafOfModules.unit
           (Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))).IsCoherent) :
-    ((Scheme.Modules.pushforward j').obj
+            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
       (SheafOfModules.unit
         (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent :=
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) :=
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
+    AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
   have := h
   isCoherent_of_isCoherent_pushforward
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({j x} : Set X))).subschemeι _
     (Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-      (Scheme.Modules.pushforwardPointClosureIso j x j' comm).symm)
+      (AlgebraicGeometry.Scheme.Modules.pushforwardPointClosureIso j x j' comm).symm)
 
 end Stacks.LocalCohomology
 

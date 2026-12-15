@@ -23,8 +23,9 @@ of `ψ` with the shifts is needed, because the connecting morphisms enter only a
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.CompactDevissage
 
@@ -229,7 +230,7 @@ objects, and let `E` and `F` preserve direct sums. If `ψ` is bijective at every
 theorem bijective_of_isCompactlyGenerated [HasCoproducts.{v} D]
     [∀ J : Type v, PreservesColimitsOfShape (Discrete J) E]
     [∀ J : Type v, PreservesColimitsOfShape (Discrete J) F] {ι : Type v} (G : ι → D)
-    (hGc : ∀ i, IsCompactObject.{v} (G i))
+    (hGc : ∀ i, CategoryTheory.IsCompactObject.{v} (G i))
     (hG : ∀ Y : D, ((ofObj G).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hgen : ∀ i (n : ℤ), Function.Bijective (ψ ((G i)⟦n⟧))) (X : D) :
     Function.Bijective (ψ X) := by
@@ -244,3 +245,4 @@ end Triangulated
 end HomBijection
 
 end StacksDraft.CompactDevissage
+end Stacks

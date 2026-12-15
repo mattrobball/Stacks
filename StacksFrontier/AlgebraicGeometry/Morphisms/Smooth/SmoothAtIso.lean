@@ -49,15 +49,17 @@ conditions matching because `σ.hom` is injective on points.
 * [Stacks Project, Tag 02V4](https://stacks.math.columbia.edu/tag/02V4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} (e : X ≅ X') (σ : S ≅ S') (f : X ⟶ S) (f' : X' ⟶ S')
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X') (σ : S ≅ S') (f : X ⟶ S) (f' : X' ⟶ S')
   (he : e.hom ≫ f' = f ≫ σ.hom)
 
 include he
@@ -65,15 +67,15 @@ include he
 /-- **The smooth locus is carried to the smooth locus by an isomorphism of squares.**  The
 square whose horizontal arrows are `e.hom` and `σ.hom` is cartesian, both being isomorphisms, so
 the smooth locus of `f` is the preimage of the smooth locus of `f'`. -/
-theorem Scheme.Hom.smoothLocus_eq_preimage_of_iso [LocallyOfFinitePresentation f]
-    [LocallyOfFinitePresentation f'] :
+theorem Scheme.Hom.smoothLocus_eq_preimage_of_iso [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] :
     f.smoothLocus = e.hom ⁻¹ᵁ f'.smoothLocus :=
   Scheme.Hom.smoothLocus_eq_preimage_of_isPullback
     (IsPullback.of_horiz_isIso ⟨he⟩) (Or.inr inferInstance)
 
 /-- **Smoothness at a point across an isomorphism of squares.** -/
-theorem InfinitesimalLifting.smoothAt_iso_hom_iff [LocallyOfFinitePresentation f]
-    [LocallyOfFinitePresentation f'] (x : X) :
+theorem InfinitesimalLifting.smoothAt_iso_hom_iff [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f'] (x : X) :
     InfinitesimalLifting.SmoothAt f x ↔ InfinitesimalLifting.SmoothAt f' (e.hom.base x) := by
   rw [show InfinitesimalLifting.SmoothAt f x = Stacks.SmoothAtJacobian.Condition1 f x from rfl,
     show InfinitesimalLifting.SmoothAt f' (e.hom.base x) =
@@ -88,14 +90,14 @@ theorem mem_genericPoints_asFiber_iso_hom_iff (x : X) :
     f.asFiber x ∈ genericPoints ↥(f.fiber (f.base x)) ↔
       f'.asFiber (e.hom.base x) ∈ genericPoints ↥(f'.fiber (f'.base (e.hom.base x))) := by
   have hfx : ∀ z : X, f'.base (e.hom.base z) = σ.hom.base (f.base z) := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, he]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, he]
   have hσinj : Function.Injective σ.hom.base := fun a b hab ↦ by
     have h := congrArg σ.inv.base hab
-    rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, σ.hom_inv_id] at h
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, σ.hom_inv_id] at h
   have hinv : ∀ z : X', e.hom.base (e.inv.base z) = z := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, e.inv_hom_id]; simp
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]; simp
   have hinv' : ∀ z : X, e.inv.base (e.hom.base z) = z := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, e.hom_inv_id]; simp
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id]; simp
   rw [mem_genericPoints_asFiber_iff, mem_genericPoints_asFiber_iff]
   constructor
   · intro h z hz hfz
@@ -118,3 +120,4 @@ theorem mem_genericPoints_asFiber_iso_hom_iff (x : X) :
 end AlgebraicGeometry
 
 end
+end Stacks

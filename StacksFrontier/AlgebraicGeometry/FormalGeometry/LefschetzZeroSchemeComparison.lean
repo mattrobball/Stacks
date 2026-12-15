@@ -72,8 +72,8 @@ sheaf of Q = Z(s), which is the ideal sheaf of Z(sⁿ); the zeroth term is empty
 the limit. Depth and dimension are compared in the extended integers."]
 theorem isIso_zeroSchemeComparison_of_isProper (k : Type u) [Field k] {X : Scheme.{u}}
     (π : X ⟶ Spec (.of k)) [IsProper π] (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
-    (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤)) (F : X.Modules) [F.IsCoherent] (σ : ℤ)
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hL : Stacks.Ample.IsAmple X L) (s : Γ(L, ⊤)) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (σ : ℤ)
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > (σ : EInt))
     (i : ℕ) (hi : (i : ℤ) < σ) :
     haveI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -87,7 +87,7 @@ theorem isIso_zeroSchemeComparison_of_isProper (k : Type u) [Field k] {X : Schem
   have : IsNoetherianRing (sectionRing L) := Algebra.FiniteType.isNoetherianRing k _
   have : Module.Finite (sectionRing L) (twistModule F L) :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.moduleFinite_twistModule_of_isCoherent π F L hL
-  have : IsNoetherian (sectionRing L) (twistModule F L) :=
+  have : _root_.IsNoetherian (sectionRing L) (twistModule F L) :=
     isNoetherian_of_isNoetherianRing_of_finite _ _
   obtain ⟨r, d, α, hd, hspan, hcov⟩ := exists_charts L hL
   have haff : ∀ (e : ℕ) (β : powSections L e), 0 < e → IsAffineOpen (nvOpen L β) :=

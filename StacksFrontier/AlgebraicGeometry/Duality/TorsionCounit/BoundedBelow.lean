@@ -70,10 +70,11 @@ The universe convention is the one forced by `Dualizing.derivedPowerTorsion`: th
 * [Stacks Project, Tag 0A6U](https://stacks.math.columbia.edu/tag/0A6U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Triangulated
 
 universe u v u₁ v₁
 
@@ -489,3 +490,4 @@ end Main
 end Dualizing.TorsionCounit
 
 end
+end Stacks

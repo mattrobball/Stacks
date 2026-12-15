@@ -28,17 +28,19 @@ For `X = M` this is
 * [Stacks Project, Tag 03BL](https://stacks.math.columbia.edu/tag/03BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 section Definitions
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (X : (Spec (.of (invariantRing G))).Opens)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) (X : (AlgebraicGeometry.Spec (.of (invariantRing G))).Opens)
 
 /-- The inverse image `φ⁻¹(X)` in the object scheme. -/
 abbrev quotientPreimage : G.objects.left.Opens := objectsToInvariantSpectrum G ⁻¹ᵁ X
@@ -51,7 +53,7 @@ theorem quotientPreimageArrows_le_target :
     quotientPreimageArrows G X ≤ G.target.left ⁻¹ᵁ quotientPreimage G X := by
   intro r hr
   change (objectsToInvariantSpectrum G) (G.target.left r) ∈ X
-  rw [← Scheme.Hom.comp_apply, target_comp_objectsToInvariantSpectrum, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, target_comp_objectsToInvariantSpectrum, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hr
 
 /-- The source map on the arrows with source in `φ⁻¹(X)`. -/
@@ -71,10 +73,10 @@ abbrev quotientRestrict :
 
 end Definitions
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
-  [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+  [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
-  (X : (Spec (.of (invariantRing G))).Opens)
+  (X : (AlgebraicGeometry.Spec (.of (invariantRing G))).Opens)
 
 /-- For a principal open `D(c)` contained in `X`, the object scheme of the localization of `G` at
 `c` lands in `φ⁻¹(X)`. -/
@@ -83,8 +85,8 @@ theorem range_objectsProjection_subset (c : invariantRing G)
     Set.range (localizedBaseChange G c).objectsProjection ⊆ (quotientPreimage G X : Set _) := by
   rintro _ ⟨y, rfl⟩
   change objectsToInvariantSpectrum G ((localizedBaseChange G c).objectsProjection y) ∈ X
-  rw [← Scheme.Hom.comp_apply, (localizedBaseChange G c).objects_isPullback.w,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (localizedBaseChange G c).objects_isPullback.w,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hc ⟨_, rfl⟩
 
 /-- The projection of the object scheme of the localization at `c` into `φ⁻¹(X)`, for
@@ -92,8 +94,8 @@ theorem range_objectsProjection_subset (c : invariantRing G)
 abbrev localizedLift (c : invariantRing G)
     (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _)) :
     (localizedBaseChange G c).groupoid.objects.left ⟶ (quotientPreimage G X).toScheme :=
-  IsOpenImmersion.lift (quotientPreimage G X).ι (localizedBaseChange G c).objectsProjection
-    (by rw [Scheme.Opens.range_ι]; exact range_objectsProjection_subset G X c hc)
+  AlgebraicGeometry.IsOpenImmersion.lift (quotientPreimage G X).ι (localizedBaseChange G c).objectsProjection
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact range_objectsProjection_subset G X c hc)
 
 /-- The localized lift followed by the inclusion of `φ⁻¹(X)` is the projection of the localized
 object scheme to `U`. -/
@@ -101,7 +103,7 @@ theorem localizedLift_ι (c : invariantRing G)
     (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _)) :
     localizedLift G X c hc ≫ (quotientPreimage G X).ι =
       (localizedBaseChange G c).objectsProjection :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The arrow scheme of the localization at `c` lands in the arrows with source in `φ⁻¹(X)`. -/
 theorem range_arrowsProjection_subset (c : invariantRing G)
@@ -110,35 +112,35 @@ theorem range_arrowsProjection_subset (c : invariantRing G)
       (quotientPreimageArrows G X : Set _) := by
   rintro _ ⟨y, rfl⟩
   change G.source.left ((localizedBaseChange G c).arrowsProjection y) ∈ quotientPreimage G X
-  rw [← Scheme.Hom.comp_apply, (localizedBaseChange G c).projection_source, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (localizedBaseChange G c).projection_source, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact range_objectsProjection_subset G X c hc ⟨_, rfl⟩
 
 variable {X} in
 /-- **The localized lifts of an invariant morphism are invariant.** -/
-theorem localizedLift_comp_invariant {T : Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
+theorem localizedLift_comp_invariant {T : AlgebraicGeometry.Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
     (hg : quotientPreimageTarget G X ≫ g = quotientPreimageSource G X ≫ g) (c : invariantRing G)
     (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _)) :
     (localizedBaseChange G c).groupoid.target.left ≫ localizedLift G X c hc ≫ g =
       (localizedBaseChange G c).groupoid.source.left ≫ localizedLift G X c hc ≫ g := by
   let a : (localizedBaseChange G c).groupoid.arrows.left ⟶
       (quotientPreimageArrows G X).toScheme :=
-    IsOpenImmersion.lift (quotientPreimageArrows G X).ι (localizedBaseChange G c).arrowsProjection
-      (by rw [Scheme.Opens.range_ι]; exact range_arrowsProjection_subset G X c hc)
+    AlgebraicGeometry.IsOpenImmersion.lift (quotientPreimageArrows G X).ι (localizedBaseChange G c).arrowsProjection
+      (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact range_arrowsProjection_subset G X c hc)
   have ha : a ≫ (quotientPreimageArrows G X).ι = (localizedBaseChange G c).arrowsProjection :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   clear_value a
   have ht : (localizedBaseChange G c).groupoid.target.left ≫ localizedLift G X c hc =
       a ≫ quotientPreimageTarget G X := by
     refine (cancel_mono (quotientPreimage G X).ι).1 ?_
     have e1 : quotientPreimageTarget G X ≫ (quotientPreimage G X).ι =
-        (quotientPreimageArrows G X).ι ≫ G.target.left := Scheme.Hom.resLE_comp_ι _ _
+        (quotientPreimageArrows G X).ι ≫ G.target.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     rw [Category.assoc, localizedLift_ι, Category.assoc, e1, ← Category.assoc, ha]
     exact (localizedBaseChange G c).projection_target.symm
   have hs : (localizedBaseChange G c).groupoid.source.left ≫ localizedLift G X c hc =
       a ≫ quotientPreimageSource G X := by
     refine (cancel_mono (quotientPreimage G X).ι).1 ?_
     have e1 : quotientPreimageSource G X ≫ (quotientPreimage G X).ι =
-        (quotientPreimageArrows G X).ι ≫ G.source.left := Scheme.Hom.resLE_comp_ι _ _
+        (quotientPreimageArrows G X).ι ≫ G.source.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
     rw [Category.assoc, localizedLift_ι, Category.assoc, e1, ← Category.assoc]
     exact ((congrArg (· ≫ G.source.left) ha).trans
       (localizedBaseChange G c).projection_source).symm
@@ -156,21 +158,21 @@ theorem localizedLift_comp_invariant {T : Scheme.{u}} (g : (quotientPreimage G X
 variable {X} in
 /-- **Local factorization.** Every point of `X` lies in a principal open `D(c) ⊆ X` over which an
 invariant morphism `g : φ⁻¹(X) ⟶ T` factors through `Spec C_c`. -/
-theorem exists_localized_factorization {T : Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
+theorem exists_localized_factorization {T : AlgebraicGeometry.Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
     (hg : quotientPreimageTarget G X ≫ g = quotientPreimageSource G X ≫ g) (m : X.toScheme) :
     ∃ (c : invariantRing G)
       (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _)),
       X.ι m ∈ Set.range (invariantSpectrumMap G (Localization.Away c)) ∧
-      ∃ f : Spec (.of (Localization.Away c)) ⟶ T,
+      ∃ f : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ T,
         (localizedBaseChange G c).groupoid.objects.hom ≫ f = localizedLift G X c hc ≫ g := by
   classical
-  have : UniversallyClosed (objectsToInvariantSpectrum G) :=
+  have : AlgebraicGeometry.UniversallyClosed (objectsToInvariantSpectrum G) :=
     universallyClosed_objectsToInvariantSpectrum G
   obtain ⟨x₀, hx₀⟩ := surjective_objectsToInvariantSpectrum G (X.ι m)
   have hx₀P : x₀ ∈ quotientPreimage G X := by
     change objectsToInvariantSpectrum G x₀ ∈ X
     rw [hx₀]
-    exact (Scheme.Opens.range_ι X).le ⟨m, rfl⟩
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι X).le ⟨m, rfl⟩
   let x₀' : (quotientPreimage G X).toScheme := ⟨x₀, hx₀P⟩
   have hx₀' : (quotientPreimage G X).ι x₀' = x₀ := rfl
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
@@ -192,22 +194,22 @@ theorem exists_localized_factorization {T : Scheme.{u}} (g : (quotientPreimage G
       rw [hg]
     have hsr : quotientPreimageSource G X r' = x₀' := by
       apply (quotientPreimage G X).ι.isOpenEmbedding.injective
-      rw [← Scheme.Hom.comp_apply, Scheme.Hom.resLE_comp_ι, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hrs
     have htr : (quotientPreimage G X).ι (quotientPreimageTarget G X r') = z := by
-      rw [← Scheme.Hom.comp_apply, Scheme.Hom.resLE_comp_ι, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hrt
     apply hz
     refine ⟨quotientPreimageTarget G X r', ?_, htr⟩
     change g (quotientPreimageTarget G X r') ∈ V
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hsr] at h1
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hsr] at h1
     rw [h1]
     exact hxV
-  have hopen : IsOpen ((X : Set (Spec (.of (invariantRing G)))) ∩
+  have hopen : IsOpen ((X : Set (AlgebraicGeometry.Spec (.of (invariantRing G)))) ∩
       ((objectsToInvariantSpectrum G) '' Zᶜ)ᶜ) :=
     X.isOpen.inter hW.isOpen_compl
-  have hmem : X.ι m ∈ (X : Set (Spec (.of (invariantRing G)))) ∩
-      ((objectsToInvariantSpectrum G) '' Zᶜ)ᶜ := ⟨(Scheme.Opens.range_ι X).le ⟨m, rfl⟩, hm⟩
+  have hmem : X.ι m ∈ (X : Set (AlgebraicGeometry.Spec (.of (invariantRing G)))) ∩
+      ((objectsToInvariantSpectrum G) '' Zᶜ)ᶜ := ⟨(AlgebraicGeometry.Scheme.Opens.range_ι X).le ⟨m, rfl⟩, hm⟩
   obtain ⟨_, ⟨c, rfl⟩, hmc, hcO⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hmem hopen
   have hrange := range_invariantSpectrumMap_away G c
@@ -218,7 +220,7 @@ theorem exists_localized_factorization {T : Scheme.{u}} (g : (quotientPreimage G
   refine exists_objects_hom_comp_eq G (localizedBaseChange G c) V hV _ ?_
     (localizedLift_comp_invariant G g hg c hc)
   rintro _ ⟨y, rfl⟩
-  rw [Scheme.Hom.comp_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hy : objectsToInvariantSpectrum G ((quotientPreimage G X).ι (localizedLift G X c hc y)) ∈
       ((objectsToInvariantSpectrum G) '' Zᶜ)ᶜ := by
     have key : localizedLift G X c hc ≫ (quotientPreimage G X).ι ≫ objectsToInvariantSpectrum G =
@@ -226,7 +228,7 @@ theorem exists_localized_factorization {T : Scheme.{u}} (g : (quotientPreimage G
           invariantSpectrumMap G (Localization.Away c) := by
       rw [← Category.assoc, localizedLift_ι, (localizedBaseChange G c).objects_isPullback.w]
     have := congrArg (fun k => k y) key
-    simp only [Scheme.Hom.comp_apply] at this
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at this
     rw [this]
     have hmemc : (invariantSpectrumMap G (Localization.Away c))
         ((localizedBaseChange G c).groupoid.objects.hom y) ∈
@@ -244,25 +246,25 @@ theorem exists_localized_factorization {T : Scheme.{u}} (g : (quotientPreimage G
 the localized object scheme followed by the inclusion of `D(c)` into `X`. -/
 theorem localizedLift_comp_quotientRestrict (c : invariantRing G)
     (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _))
-    (e : Spec (.of (Localization.Away c)) ⟶ X.toScheme)
+    (e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ X.toScheme)
     (he : e ≫ X.ι = invariantSpectrumMap G (Localization.Away c)) :
     localizedLift G X c hc ≫ quotientRestrict G X =
       (localizedBaseChange G c).groupoid.objects.hom ≫ e := by
   refine (cancel_mono X.ι).1 ?_
-  rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc, localizedLift_ι,
+  rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc, localizedLift_ι,
     Category.assoc, he, (localizedBaseChange G c).objects_isPullback.w]
 
 variable {X} in
 /-- **Compatibility of local factorizations.** A factorization over `D(c) ⊆ X` of an invariant
 morphism on `φ⁻¹(X)`, composed with a morphism `Spec C_{c'} ⟶ Spec C_c` over `M`, is a
 factorization over `D(c')`. -/
-theorem localized_factorization_compat {T : Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
+theorem localized_factorization_compat {T : AlgebraicGeometry.Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
     (c c' : invariantRing G)
     (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _))
     (hc' : Set.range (invariantSpectrumMap G (Localization.Away c')) ⊆ (X : Set _))
-    (f : Spec (.of (Localization.Away c)) ⟶ T)
+    (f : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ T)
     (hf : (localizedBaseChange G c).groupoid.objects.hom ≫ f = localizedLift G X c hc ≫ g)
-    (a : Spec (.of (Localization.Away c')) ⟶ Spec (.of (Localization.Away c)))
+    (a : AlgebraicGeometry.Spec (.of (Localization.Away c')) ⟶ AlgebraicGeometry.Spec (.of (Localization.Away c)))
     (ha : a ≫ invariantSpectrumMap G (Localization.Away c) =
       invariantSpectrumMap G (Localization.Away c')) :
     (localizedBaseChange G c').groupoid.objects.hom ≫ a ≫ f = localizedLift G X c' hc' ≫ g := by
@@ -287,10 +289,10 @@ variable {X} in
 open subscheme of `X` agree as soon as, for every principal open `D(c) ⊆ X` mapping into it over
 `M`, their composites with the localized object scheme are both the localized lift followed by
 `g`. -/
-theorem eq_of_localized_factorizations {T : Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
-    {Y : Scheme.{u}} (j : Y ⟶ Spec (.of (invariantRing G))) [IsOpenImmersion j]
+theorem eq_of_localized_factorizations {T : AlgebraicGeometry.Scheme.{u}} (g : (quotientPreimage G X).toScheme ⟶ T)
+    {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ AlgebraicGeometry.Spec (.of (invariantRing G))) [AlgebraicGeometry.IsOpenImmersion j]
     (hj : Set.range j ⊆ (X : Set _)) (k₁ k₂ : Y ⟶ T)
-    (h : ∀ (c : invariantRing G) (e : Spec (.of (Localization.Away c)) ⟶ Y)
+    (h : ∀ (c : invariantRing G) (e : AlgebraicGeometry.Spec (.of (Localization.Away c)) ⟶ Y)
       (hc : Set.range (invariantSpectrumMap G (Localization.Away c)) ⊆ (X : Set _)),
       e ≫ j = invariantSpectrumMap G (Localization.Away c) →
         (localizedBaseChange G c).groupoid.objects.hom ≫ e ≫ k₁ = localizedLift G X c hc ≫ g ∧
@@ -309,28 +311,28 @@ variable {X} in
 open `X` of `M = Spec C`, every morphism `g : φ⁻¹(X) ⟶ T` to a scheme which coequalizes the
 target and the source maps on the arrows with source in `φ⁻¹(X)` factors uniquely through
 `φ_X : φ⁻¹(X) ⟶ X`. -/
-theorem existsUnique_quotientRestrict_comp {T : Scheme.{u}}
+theorem existsUnique_quotientRestrict_comp {T : AlgebraicGeometry.Scheme.{u}}
     (g : (quotientPreimage G X).toScheme ⟶ T)
     (hg : quotientPreimageTarget G X ≫ g = quotientPreimageSource G X ≫ g) :
     ∃! h : X.toScheme ⟶ T, quotientRestrict G X ≫ h = g := by
   classical
   choose c hc hmc f hf using exists_localized_factorization G g hg
-  have hlift : ∀ m, ∃ e : Spec (.of (Localization.Away (c m))) ⟶ X.toScheme,
+  have hlift : ∀ m, ∃ e : AlgebraicGeometry.Spec (.of (Localization.Away (c m))) ⟶ X.toScheme,
       e ≫ X.ι = invariantSpectrumMap G (Localization.Away (c m)) := fun m =>
-    ⟨IsOpenImmersion.lift X.ι _ (by rw [Scheme.Opens.range_ι]; exact hc m),
-      IsOpenImmersion.lift_fac _ _ _⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift X.ι _ (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hc m),
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   choose e he using hlift
-  have heo : ∀ m, IsOpenImmersion (e m) := fun m => by
-    have : IsOpenImmersion (e m ≫ X.ι) := by rw [he m]; infer_instance
-    exact IsOpenImmersion.of_comp (e m) X.ι
+  have heo : ∀ m, AlgebraicGeometry.IsOpenImmersion (e m) := fun m => by
+    have : AlgebraicGeometry.IsOpenImmersion (e m ≫ X.ι) := by rw [he m]; infer_instance
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp (e m) X.ι
   have hcov : ∀ x : X.toScheme, ∃ m y, e m y = x := by
     intro x
     obtain ⟨y, hy⟩ := hmc x
     refine ⟨x, y, X.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, he x]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, he x]
     exact hy
   let 𝒱 : X.toScheme.OpenCover :=
-    Scheme.Cover.mkOfCovers X.toScheme (fun m => Spec (.of (Localization.Away (c m)))) e
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers X.toScheme (fun m => AlgebraicGeometry.Spec (.of (Localization.Away (c m)))) e
       hcov heo
   have hglue : ∀ m m' : X.toScheme,
       pullback.fst (e m) (e m') ≫ f m = pullback.snd (e m) (e m') ≫ f m' := by
@@ -340,7 +342,7 @@ theorem existsUnique_quotientRestrict_comp {T : Scheme.{u}}
     refine eq_of_localized_factorizations G g (pullback.fst (e m) (e m') ≫ e m ≫ X.ι) ?_ _ _
       fun c' e' hc' he' => ⟨?_, ?_⟩
     · rintro _ ⟨y, rfl⟩
-      exact (Scheme.Opens.range_ι X).le ⟨_, rfl⟩
+      exact (AlgebraicGeometry.Scheme.Opens.range_ι X).le ⟨_, rfl⟩
     · have := localized_factorization_compat G g (c m) c' (hc m) hc' (f m) (hf m)
         (e' ≫ pullback.fst (e m) (e m')) (by rw [Category.assoc, ← he m, ← he'])
       simpa only [Category.assoc] using this
@@ -349,7 +351,7 @@ theorem existsUnique_quotientRestrict_comp {T : Scheme.{u}}
           rw [Category.assoc, ← he m', ← he', ← pullback.condition_assoc])
       simpa only [Category.assoc] using this
   obtain ⟨H, hι⟩ : ∃ H : X.toScheme ⟶ T, ∀ m, e m ≫ H = f m :=
-    ⟨𝒱.glueMorphisms f hglue, fun m => Scheme.Cover.ι_glueMorphisms 𝒱 f hglue m⟩
+    ⟨𝒱.glueMorphisms f hglue, fun m => AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms 𝒱 f hglue m⟩
   clear_value 𝒱
   have hcovP : ∀ p : (quotientPreimage G X).toScheme,
       ∃ m y, localizedLift G X (c m) (hc m) y = p := by
@@ -357,33 +359,33 @@ theorem existsUnique_quotientRestrict_comp {T : Scheme.{u}}
     let m := quotientRestrict G X p
     obtain ⟨z, hz⟩ := hmc m
     have hp := congrArg (fun k => k p)
-      (Scheme.Hom.resLE_comp_ι (objectsToInvariantSpectrum G) (le_rfl :
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (objectsToInvariantSpectrum G) (le_rfl :
         quotientPreimage G X ≤ objectsToInvariantSpectrum G ⁻¹ᵁ X))
-    simp only [Scheme.Hom.comp_apply] at hp
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hp
     have hzp : (objectsToInvariantSpectrum G) ((quotientPreimage G X).ι p) =
         (invariantSpectrumMap G (Localization.Away (c m))) z := hp.symm.trans hz.symm
     obtain ⟨w, hw, -⟩ := exists_objects_point G (localizedBaseChange G (c m)) _ z hzp
     refine ⟨m, w, (quotientPreimage G X).ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, localizedLift_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, localizedLift_ι]
     exact hw
-  have hℓo : ∀ m, IsOpenImmersion (localizedLift G X (c m) (hc m)) := fun m => by
-    have : IsOpenImmersion (localizedBaseChange G (c m)).objectsProjection :=
+  have hℓo : ∀ m, AlgebraicGeometry.IsOpenImmersion (localizedLift G X (c m) (hc m)) := fun m => by
+    have : AlgebraicGeometry.IsOpenImmersion (localizedBaseChange G (c m)).objectsProjection :=
       MorphismProperty.of_isPullback (localizedBaseChange G (c m)).objects_isPullback.flip
         inferInstance
-    have : IsOpenImmersion (localizedLift G X (c m) (hc m) ≫ (quotientPreimage G X).ι) := by
+    have : AlgebraicGeometry.IsOpenImmersion (localizedLift G X (c m) (hc m) ≫ (quotientPreimage G X).ι) := by
       rw [localizedLift_ι]; infer_instance
-    exact IsOpenImmersion.of_comp _ (quotientPreimage G X).ι
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (quotientPreimage G X).ι
   let 𝒲 : (quotientPreimage G X).toScheme.OpenCover :=
-    Scheme.Cover.mkOfCovers _ (fun m => (localizedBaseChange G (c m)).groupoid.objects.left)
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers _ (fun m => (localizedBaseChange G (c m)).groupoid.objects.left)
       (fun m => localizedLift G X (c m) (hc m)) hcovP hℓo
   have hex : quotientRestrict G X ≫ H = g := by
-    refine Scheme.Cover.hom_ext 𝒲 _ _ fun m => ?_
+    refine AlgebraicGeometry.Scheme.Cover.hom_ext 𝒲 _ _ fun m => ?_
     change localizedLift G X (c m) (hc m) ≫ quotientRestrict G X ≫ H =
       localizedLift G X (c m) (hc m) ≫ g
     rw [← Category.assoc, localizedLift_comp_quotientRestrict G X (c m) (hc m) (e m) (he m),
       Category.assoc, hι m, hf m]
   refine ⟨H, hex, fun h hh => ?_⟩
-  refine eq_of_localized_factorizations G g X.ι (Scheme.Opens.range_ι X).le h _
+  refine eq_of_localized_factorizations G g X.ι (AlgebraicGeometry.Scheme.Opens.range_ι X).le h _
     fun c' e' hc' he' => ⟨?_, ?_⟩
   · calc _ = ((localizedBaseChange G c').groupoid.objects.hom ≫ e') ≫ h :=
           (Category.assoc _ _ _).symm
@@ -396,7 +398,7 @@ theorem existsUnique_quotientRestrict_comp {T : Scheme.{u}}
           congrArg (· ≫ H) (localizedLift_comp_quotientRestrict G X c' hc' e' he').symm
       _ = _ := (Category.assoc _ _ _).trans (congrArg (localizedLift G X c' hc' ≫ ·) hex)
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left] in
 /-- The restricted quotient map coequalizes the restricted target and source maps. -/
 theorem quotientPreimageTarget_comp_quotientRestrict :
@@ -404,17 +406,17 @@ theorem quotientPreimageTarget_comp_quotientRestrict :
       quotientPreimageSource G X ≫ quotientRestrict G X := by
   refine (cancel_mono X.ι).1 ?_
   have e1 : quotientRestrict G X ≫ X.ι = (quotientPreimage G X).ι ≫ objectsToInvariantSpectrum G :=
-    Scheme.Hom.resLE_comp_ι _ _
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have e2 : quotientPreimageTarget G X ≫ (quotientPreimage G X).ι =
-      (quotientPreimageArrows G X).ι ≫ G.target.left := Scheme.Hom.resLE_comp_ι _ _
+      (quotientPreimageArrows G X).ι ≫ G.target.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have e3 : quotientPreimageSource G X ≫ (quotientPreimage G X).ι =
-      (quotientPreimageArrows G X).ι ≫ G.source.left := Scheme.Hom.resLE_comp_ι _ _
+      (quotientPreimageArrows G X).ι ≫ G.source.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   rw [Category.assoc, Category.assoc, e1, ← Category.assoc, e2, ← Category.assoc, e3,
     Category.assoc, Category.assoc, target_comp_objectsToInvariantSpectrum]
 
 variable {X} in
 /-- **The restricted quotient map is an epimorphism of schemes.** -/
-theorem quotientRestrict_ext {T : Scheme.{u}} (h₁ h₂ : X.toScheme ⟶ T)
+theorem quotientRestrict_ext {T : AlgebraicGeometry.Scheme.{u}} (h₁ h₂ : X.toScheme ⟶ T)
     (h : quotientRestrict G X ≫ h₁ = quotientRestrict G X ≫ h₂) : h₁ = h₂ := by
   have hg : quotientPreimageTarget G X ≫ quotientRestrict G X ≫ h₁ =
       quotientPreimageSource G X ≫ quotientRestrict G X ≫ h₁ := by
@@ -428,14 +430,15 @@ theorem quotientRestrict_surjective : Function.Surjective (quotientRestrict G X)
   have hxP : x ∈ quotientPreimage G X := by
     change objectsToInvariantSpectrum G x ∈ X
     rw [hx]
-    exact (Scheme.Opens.range_ι X).le ⟨m, rfl⟩
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι X).le ⟨m, rfl⟩
   let p : (quotientPreimage G X).toScheme := ⟨x, hxP⟩
   refine ⟨p, X.ι.isOpenEmbedding.injective ?_⟩
-  have e := congrArg (fun k => k p) (Scheme.Hom.resLE_comp_ι (objectsToInvariantSpectrum G)
+  have e := congrArg (fun k => k p) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (objectsToInvariantSpectrum G)
     (le_rfl : quotientPreimage G X ≤ objectsToInvariantSpectrum G ⁻¹ᵁ X))
-  simp only [Scheme.Hom.comp_apply] at e
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at e
   exact e.trans hx
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

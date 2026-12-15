@@ -45,9 +45,9 @@ is invertible at `(j_!E, K)`. This is the proof of Tag 0GL5 in the source.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -55,7 +55,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 universe u r
 
@@ -151,13 +151,13 @@ end ExtensionByZero
 
 section LowerShriek
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The derived inverse image along `f` is the one along `j ∘ f̄`, for a compactification `j`. -/
 def etaleModuleDerivedInverseImageCompactificationIso :
     etaleModuleDerivedInverseImage.{u, r} Λ (j.immersion ≫ j.toBase) ≅
       etaleModuleDerivedInverseImage.{u, r} Λ f :=
-  eqToIso (by rw [CompactificationOf.immersion_toBase])
+  eqToIso (by rw [AlgebraicGeometry.CompactificationOf.immersion_toBase])
 
 /-- **The map `Rf_!E ⊗^L_Λ K ⟶ Rf_!(E ⊗^L_Λ f^{-1}K)` of [Stacks, Tag 0GL5]**, for
 `Rf_! = Rf̄_* ∘ j_!` computed through a compactification `j : X ⟶ X̄` of `f` with structure

@@ -84,7 +84,8 @@ universe u
 
 namespace Stacks.StrictTransform
 
-open AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 
 variable {X S S' S'' : Scheme.{u}} (f : X ⟶ S) {b' : S' ⟶ S} {b'' : S'' ⟶ S}
   (e : S' ≅ S'') (he : e.hom ≫ b'' = b') (E : S'.IdealSheafData) (E' : S''.IdealSheafData)
@@ -382,7 +383,7 @@ quotient maps out of `pr_X^* ℱ`. -/
 @[reassoc (attr := simp)]
 theorem map_cokernel_π_comp_strictTransformSheafIso_hom (ℱ : X.Modules) :
     (Scheme.Modules.pullback (blowUpPullbackIso f ℐ).hom).map
-          (cokernel.π (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+          (cokernel.π (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
             ((Scheme.Modules.pullback (blowUpPullbackToSource f ℐ)).obj ℱ)).ι) ≫
         (strictTransformSheafIso f ℐ ℱ).hom =
       (Stacks.StrictTransform.pullbackFstIso f (AlgebraicGeometry.blowUpIso ℐ)

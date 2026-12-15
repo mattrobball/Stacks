@@ -409,7 +409,7 @@ object of a covering class `ℬ`, the `j`-th cohomology of the underlying comple
 `L_i` vanishes when `p i` fails, and that for `p s` the `j`-th cohomology presheaf of `L_s` is
 the underlying presheaf of a sheaf `G_s`. Then the `j`-th cohomology sheaf of the termwise
 product `∏ L_i` is `∏_{p s} G_s`, through the cohomology of the projections. -/
-theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {I : Type*} [Small.{v} I] (L : I → CochainComplex (SheafOfModules.{v} R) ℤ) (p : I → Prop)
     (G : Subtype p → SheafOfModules.{v} R) (j : ℤ)
     (hzero : ∀ i, ¬ p i → ∀ ⦃U : C⦄, B U →
@@ -608,7 +608,7 @@ def homologyPiShiftSingleHom {I : Type} [Small.{v} I] (F : I → SheafOfModules.
 
 /-- The morphism `homologyPiShiftSingleHom` is an isomorphism when every `F_i` is acyclic on the
 objects of a covering class. -/
-theorem isIso_homologyPiShiftSingleHom {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+theorem isIso_homologyPiShiftSingleHom {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {I : Type} [Small.{v} I] (F : I → SheafOfModules.{v} R)
     (hF : ∀ i ⦃U : C⦄, B U → ∀ q : ℕ, 0 < q →
       IsZero (((SheafOfModules.evaluation R (op U)).rightDerived q).obj (F i)))
@@ -661,7 +661,7 @@ the objects of a covering class `ℬ`, then the `j`-th cohomology sheaf of the p
 `∏_i F_i[0]⟦k_i⟧` in the derived category is the product of the `F_i` with `k_i = -j`. It is
 the morphism `homologyPiShiftSingleHom` induced by the cohomology of the projections, followed
 by the canonical isomorphisms `homologyShiftSingleIso`; see `homologyPiShiftSingleIso_hom_π`. -/
-def homologyPiShiftSingleIso {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+def homologyPiShiftSingleIso {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {I : Type} [Small.{v} I] (F : I → SheafOfModules.{v} R)
     (hF : ∀ i ⦃U : C⦄, B U → ∀ q : ℕ, 0 < q →
       IsZero (((SheafOfModules.evaluation R (op U)).rightDerived q).obj (F i)))
@@ -677,7 +677,7 @@ followed by the projection onto the factor `i₀` with `k i₀ = -j`, is the coh
 projection of the product onto `F_{i₀}[0]⟦k i₀⟧`, followed by the canonical isomorphism
 `H^j(F_{i₀}[0]⟦-j⟧) ≅ F_{i₀}`. -/
 @[reassoc]
-theorem homologyPiShiftSingleIso_hom_π {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+theorem homologyPiShiftSingleIso_hom_π {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {I : Type} [Small.{v} I] (F : I → SheafOfModules.{v} R)
     (hF : ∀ i ⦃U : C⦄, B U → ∀ q : ℕ, 0 < q →
       IsZero (((SheafOfModules.evaluation R (op U)).rightDerived q).obj (F i)))
@@ -693,7 +693,7 @@ theorem homologyPiShiftSingleIso_hom_π {B : ObjectProperty C} (hB : J.HasEnough
 terms.** If `F` is acyclic on the objects of a covering class `ℬ`, the morphism
 `Z(F) ⟶ ∏_n F[0]⟦-n⟧` of the derived category induced by the projections of `Z(F)` onto its
 terms is an isomorphism. -/
-theorem isIso_zeroDifferentialComplexToPi {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+theorem isIso_zeroDifferentialComplexToPi {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (F : SheafOfModules.{v} R)
     (hF : ∀ ⦃U : C⦄, B U → ∀ q : ℕ, 0 < q →
       IsZero (((SheafOfModules.evaluation R (op U)).rightDerived q).obj F)) :

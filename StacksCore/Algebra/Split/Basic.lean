@@ -17,11 +17,13 @@ public import StacksCore.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 
+namespace Stacks
 universe u v w w'
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section General
 
@@ -40,7 +42,7 @@ theorem IsSplit.of_algEquiv (L : Type w) [CommRing L] [Algebra K L]
     {B : Type v} [Ring B] [Algebra K B]
     (h : IsSplit K A L) (e : A ≃ₐ[K] B) : IsSplit K B L := by
   obtain ⟨n, hn, ⟨iso⟩⟩ := h
-  exact ⟨n, hn, ⟨(TensorProduct.congr AlgEquiv.refl e.symm).trans iso⟩⟩
+  exact ⟨n, hn, ⟨(_root_.Algebra.TensorProduct.congr AlgEquiv.refl e.symm).trans iso⟩⟩
 
 /-- Splitting fields are upward closed: if `L` splits `A` then so does any
 extension `L'` of `L`. -/
@@ -175,3 +177,4 @@ instance instNeZeroDegree [Nontrivial A] [Module.Finite K A] : NeZero (degree K 
 end IsCentralSimple
 
 end Algebra
+end Stacks

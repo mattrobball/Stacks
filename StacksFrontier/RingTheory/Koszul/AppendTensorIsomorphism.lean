@@ -63,11 +63,12 @@ elaboration, and the instance search then fails.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -692,3 +693,4 @@ theorem powAppendFromTensor_bijective :
 end Composites
 
 end Koszul
+end Stacks

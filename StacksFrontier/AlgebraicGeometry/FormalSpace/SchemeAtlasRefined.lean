@@ -29,9 +29,10 @@ locally surjective map from one object `U` of the site has size at most that of 
   a presheaf receiving a locally surjective map from `h_U` has size at most `size U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 universe u₁ v₁
@@ -70,7 +71,7 @@ public theorem affineChart_size_le'
     (hc : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c) :
-    V.left.obj.size ≤ U.left.obj.size := by
+    (AlgebraicGeometry.Scheme.size V.left.obj) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
   let Y := uliftYoneda.{u + 1} (C := AlgebraicGeometry.BigFppfOver B S hS)
   let p : hc.rep.pullback t ⟶ U := hc.rep.snd t
   let a : hc.rep.pullback t ⟶ V := Y.preimage (hc.rep.fst t)
@@ -85,3 +86,4 @@ public theorem affineChart_size_le'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

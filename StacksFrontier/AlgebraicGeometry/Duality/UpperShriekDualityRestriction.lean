@@ -30,7 +30,7 @@ internal Hom of [Stacks, Tag 08DL].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,8 +62,8 @@ open Stacks.Duality.TwistedInverseImageDuality
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X' X Y : FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
-  (g : X ⟶ Y) (j : CompactificationOf (Over.mk g.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X' X Y : AlgebraicGeometry.FTS S} (h : X' ⟶ X) [IsOpenImmersion h.left]
+  (g : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
 
 /-- `f^!` read at the standard model, restricted to an open: `Lh^* ∘ g^!_j ≅ (h ≫ g)^!` at the
 compactification restricted along `h`. -/
@@ -144,11 +144,11 @@ theorem upperShriekStdRestrictIso_hom_app (M : (plusCoh Y.left).FullSubcategory)
 compactification restricted along `h`, through `Lh^* ∘ g^! ≅ (h ≫ g)^!` and [Stacks, Tag 08DL]. -/
 theorem upperShriekDualityIso_restrict (M : (plusCoh Y.left).FullSubcategory) :
     (pull h.left).map ((upperShriekDualityIso g j hK).hom.app M) ≫
-        pullSheafHomMap h.left ((pull g.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+        pullSheafHomMap h.left ((pull g.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
           (upperShriekDualizing g j hK) ≫
-        ((sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
-          (((sheafHom Y.left).obj (op M.obj)).obj K)).op).app _ ≫
-        ((sheafHom X'.left).obj _).map (upperShriekDualizingRestrictIso h g j hK).hom =
+        ((TwistedInverseImageDuality.sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
+          (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)).op).app _ ≫
+        ((TwistedInverseImageDuality.sheafHom X'.left).obj _).map (upperShriekDualizingRestrictIso h g j hK).hom =
       (upperShriekStdRestrictIso h g j).hom.app M ≫
         (upperShriekDualityIso (h ≫ g) (j.precompOpen h.left) hK).hom.app M := by
   have F1 := (upperShriekStdIso (h ≫ g) (j.precompOpen h.left)).inv_hom_id_app M
@@ -157,34 +157,34 @@ theorem upperShriekDualityIso_restrict (M : (plusCoh Y.left).FullSubcategory) :
   have F3 := hom_comp_eq_of_eq_inv_comp
     ((pullCompIso h.left j.immersion (h.left ≫ j.immersion) rfl).app _) _ _
     (pullSheafHomMap_comp' h.left j.immersion rfl
-      ((pull j.toBase).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+      ((pull j.toBase).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
       ((rightAdjointStd j.toBase).obj (dualizingObject hK)))
   have F4 := pullSheafHomMap_naturality h.left
     ((pullCompIso j.immersion j.toBase g.left (immersion_comp_toBase g j)).inv.app
-      (((sheafHom Y.left).obj (op M.obj)).obj K))
+      (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     ((pull j.immersion).obj ((rightAdjointStd j.toBase).obj (dualizingObject hK)))
   have F5 := pullSheafHomMap_naturality_right h.left
-    ((pull g.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+    ((pull g.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     ((pullModelConj j.immersion).app
       ((rightAdjointStd j.toBase).obj (dualizingObject hK))).inv
-  have F6 := ((sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
-      (((sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality
+  have F6 := ((TwistedInverseImageDuality.sheafHom X'.left).map ((pullCompIso h.left g.left (h ≫ g).left rfl).inv.app
+      (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality
     ((pull h.left).map ((pullModelConj j.immersion).app
       ((rightAdjointStd j.toBase).obj (dualizingObject hK))).inv)
-  have F8 := ((sheafHom X'.left).map ((pullCompIso (j.precompOpen h.left).immersion
+  have F8 := ((TwistedInverseImageDuality.sheafHom X'.left).map ((pullCompIso (j.precompOpen h.left).immersion
       (j.precompOpen h.left).toBase (h ≫ g).left
       (immersion_comp_toBase (h ≫ g) (j.precompOpen h.left))).inv.app
-        (((sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality
+        (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)).op).naturality
     ((pullCompIso h.left j.immersion (h.left ≫ j.immersion) rfl).hom.app
       ((rightAdjointStd j.toBase).obj (dualizingObject hK)))
   have F7 := sheafHom_map_comp_app_eq _ _ _ _
     (pullCompIso_assoc_inv h.left j.immersion j.toBase rfl (immersion_comp_toBase g j)
       (immersion_comp_toBase (h ≫ g) (j.precompOpen h.left)) rfl
-      (((sheafHom Y.left).obj (op M.obj)).obj K))
+      (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     ((pull h.left).obj ((pull j.immersion).obj
       ((rightAdjointStd j.toBase).obj (dualizingObject hK))))
-  have F9 := map_comp_map_eq_of_comp_eq ((sheafHom X'.left).obj
-      (op ((pull (h ≫ g).left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))))
+  have F9 := map_comp_map_eq_of_comp_eq ((TwistedInverseImageDuality.sheafHom X'.left).obj
+      (op ((pull (h ≫ g).left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))))
     ((pullCompIso h.left j.immersion (h.left ≫ j.immersion) rfl).hom.app
       ((rightAdjointStd j.toBase).obj (dualizingObject hK)))
     ((pullModelConj (h.left ≫ j.immersion)).app

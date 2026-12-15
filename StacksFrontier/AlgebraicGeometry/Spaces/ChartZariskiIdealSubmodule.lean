@@ -50,15 +50,17 @@ becomes under the two comparison equivalences. It is equal, but not definitional
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Naturality of the comparison of scalars -/
@@ -167,10 +169,11 @@ theorem mem_chartZariskiIdealSheaf_iff (A : SmallEtale B S hS X.obj)
 theorem chartZariskiIdealSheaf_eq_unitSubmodule_idealSheafDataOfChart
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules) (A : SmallEtale B S hS X.obj) :
     chartZariskiIdealSheaf B S hS X N A =
-      (idealSheafDataOfChart B S hS X N hN A).unitSubmodule :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (idealSheafDataOfChart B S hS X N hN A)) :=
   eq_unitSubmodule_idealSheafDataOfChart_of_obj_affine B S hS X N hN A
     (chartZariskiIdealSheaf B S hS X N A) fun _ => rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

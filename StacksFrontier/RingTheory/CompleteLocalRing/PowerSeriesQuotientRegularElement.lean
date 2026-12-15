@@ -28,9 +28,11 @@ deformation ring is flat over `ℤ_[ℓ]`.
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
@@ -45,7 +47,7 @@ theorem ringKrullDim_padicInt_ge (d : ℕ) :
     rw [IsDiscreteValuationRing.ringKrullDim_eq_one]
     rfl
   | succ d ih =>
-    rw [ringKrullDim_eq_of_ringEquiv (finSuccEquiv ℤ_[ℓ] d).toRingEquiv]
+    rw [ringKrullDim_eq_of_ringEquiv (_root_.MvPowerSeries.finSuccEquiv ℤ_[ℓ] d).toRingEquiv]
     refine le_trans ?_ ringKrullDim_succ_le_ringKrullDim_powerseries
     have := add_le_add_left ih (1 : WithBot ℕ∞)
     refine le_trans (le_of_eq ?_) this
@@ -157,3 +159,4 @@ theorem mem_nonZeroDivisors_of_surjective_mvPowerSeries_padicInt {ℓ : ℕ} [Fa
     rw [Submodule.Quotient.mk_eq_zero, Ideal.smul_eq_mul, Ideal.mul_top] at h2
     rw [← RingHom.mem_ker, hker]
     exact h2
+end Stacks

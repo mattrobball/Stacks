@@ -40,11 +40,11 @@ namespace AlgebraicGeometry.C1590Private
 /-- **Sections of an étale morphism extend uniquely along a thickening.** Let `i : X₀ ⟶ X` be a
 thickening and `q : E ⟶ X` étale. A morphism `s : X₀ ⟶ E` with `s ≫ q = i` is the restriction of a
 unique section of `q` (Stacks 039R, through Stacks 0BTY). -/
-theorem existsUnique_section_of_isThickening {X₀ X E : Scheme.{u}} (i : X₀ ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.existsUnique_section_of_isThickening {X₀ X E : Scheme.{u}} (i : X₀ ⟶ X)
     (hi : Stacks.Thickenings.IsThickening i) (q : E ⟶ X) [Etale q] (s : X₀ ⟶ E)
     (hs : s ≫ q = i) : ∃! t : X ⟶ E, t ≫ q = 𝟙 X ∧ i ≫ t = s := by
   have : IsClosedImmersion i := hi.1
-  have : UniversalHomeomorphism i :=
+  have : Stacks.AlgebraicGeometry.UniversalHomeomorphism i :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i hi.2
   obtain ⟨t, ht, hts⟩ := Stacks.Etale.exists_section_of_universalHomeomorphism i q s hs
   refine ⟨t, ⟨ht, hts⟩, fun t' ⟨ht', hts'⟩ => ?_⟩
@@ -68,16 +68,16 @@ theorem existsUnique_section_of_isThickening {X₀ X E : Scheme.{u}} (i : X₀ �
 
 section Site
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- **An étale limit tower.** Morphisms `κₙ : Wₙ ⟶ V` to an affine object `V` of the site, `κ₀` a
 thickening, with transition maps `ℓₙ : Wₙ ⟶ Wₙ₊₁` over `V` which are thickenings, such that for
 every affine `P` étale over `V` and base changes `Qₙ = P ×_V Wₙ` (with transition maps `cₙ` over
 those of the tower) every compatible sequence of global sections of the `Qₙ` comes from exactly one
 global section of `P`: `Γ(P) = lim Γ(Qₙ)`. -/
-structure IsEtaleLimitTower {V : BigFppfOver B S hS} (W : ℕ → BigFppfOver B S hS)
+structure _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (W : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (κ : ∀ n, W n ⟶ V) (ℓ : ∀ n, W n ⟶ W (n + 1)) : Prop where
   /-- The transition maps commute with the maps to `V`: `ℓₙ ≫ κₙ₊₁ = κₙ`. -/
   comp : ∀ n, ℓ n ≫ κ (n + 1) = κ n
@@ -89,9 +89,9 @@ structure IsEtaleLimitTower {V : BigFppfOver B S hS} (W : ℕ → BigFppfOver B 
   isAffine : IsAffine ((𝒯).obj V)
   /-- For every affine `P` étale over `V` with base changes `Qₙ = P ×_V Wₙ`, every compatible
   sequence of global sections of the `Qₙ` comes from exactly one global section of `P`. -/
-  existsUnique : ∀ ⦃P : BigFppfOver B S hS⦄ (e : P ⟶ V), Etale ((𝒯).map e) →
+  existsUnique : ∀ ⦃P : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (e : P ⟶ V), Etale ((𝒯).map e) →
     IsAffine ((𝒯).obj P) →
-    ∀ (Q : ℕ → BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
+    ∀ (Q : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
       (c : ∀ n, Q n ⟶ Q (n + 1)),
       (∀ n, IsPullback ((𝒯).map (a n)) ((𝒯).map (b n)) ((𝒯).map e) ((𝒯).map (κ n))) →
       (∀ n, c n ≫ a (n + 1) = a n) →
@@ -99,15 +99,15 @@ structure IsEtaleLimitTower {V : BigFppfOver B S hS} (W : ℕ → BigFppfOver B 
       ∀ s : ∀ n, Γ((𝒯).obj (Q n), ⊤), (∀ n, ((𝒯).map (c n)).appTop (s (n + 1)) = s n) →
         ∃! g : Γ((𝒯).obj P, ⊤), ∀ n, ((𝒯).map (a n)).appTop g = s n
 
-variable {V : BigFppfOver B S hS} {W : ℕ → BigFppfOver B S hS} {κ : ∀ n, W n ⟶ V}
+variable {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {W : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS} {κ : ∀ n, W n ⟶ V}
   {ℓ : ∀ n, W n ⟶ W (n + 1)}
 
 /-- **Morphisms to an affine scheme along an étale limit tower.** For `P` affine étale over the
 top `V` of an étale limit tower, with base changes `Qₙ`, compatible morphisms `Qₙ ⟶ X` to an affine
 scheme come from exactly one morphism `P ⟶ X`. -/
-theorem IsEtaleLimitTower.existsUnique_hom (hW : IsEtaleLimitTower W κ ℓ) {P : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.existsUnique_hom (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) {P : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (e : P ⟶ V) (he : Etale ((𝒯).map e)) (hP : IsAffine ((𝒯).obj P))
-    (Q : ℕ → BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
+    (Q : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
     (c : ∀ n, Q n ⟶ Q (n + 1))
     (hpb : ∀ n, IsPullback ((𝒯).map (a n)) ((𝒯).map (b n)) ((𝒯).map e) ((𝒯).map (κ n)))
     (hca : ∀ n, c n ≫ a (n + 1) = a n) (hcb : ∀ n, c n ≫ b (n + 1) = b n ≫ ℓ n)
@@ -150,18 +150,18 @@ theorem IsEtaleLimitTower.existsUnique_hom (hW : IsEtaleLimitTower W κ ℓ) {P 
   refine hφu x _ (fun n => ?_)
   rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hg' n]
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- **An étale limit tower restricts to affine objects étale over its top.** For `P` affine
 étale over the top of an étale limit tower, base changes `Qₙ = P ×_V Wₙ` (with transition maps over
 those of the tower) form an étale limit tower over `P`. -/
-theorem IsEtaleLimitTower.of_isPullback (hW : IsEtaleLimitTower W κ ℓ) {P : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.of_isPullback (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) {P : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (e : P ⟶ V) (he : Etale ((𝒯).map e)) (hP : IsAffine ((𝒯).obj P))
-    (Q : ℕ → BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
+    (Q : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS) (a : ∀ n, Q n ⟶ P) (b : ∀ n, Q n ⟶ W n)
     (c : ∀ n, Q n ⟶ Q (n + 1))
     (hpb : ∀ n, IsPullback ((𝒯).map (a n)) ((𝒯).map (b n)) ((𝒯).map e) ((𝒯).map (κ n)))
     (hca : ∀ n, c n ≫ a (n + 1) = a n) (hcb : ∀ n, c n ≫ b (n + 1) = b n ≫ ℓ n) :
-    IsEtaleLimitTower Q a c where
+    Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower Q a c where
   comp := hca
   isThickening_zero :=
     Stacks.Thickenings.isThickening_of_isPullback (hpb 0) hW.isThickening_zero
@@ -185,10 +185,10 @@ theorem IsEtaleLimitTower.of_isPullback (hW : IsEtaleLimitTower W κ ℓ) {P : B
     rw [← Category.assoc, hcb' n, Category.assoc, hcb n, Category.assoc]
 
 /-- **Morphisms into an étale scheme agree as soon as they agree on a thickening.** -/
-theorem ext_of_etale_of_isThickening {X₀ X E Y : Scheme.{u}} (i : X₀ ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.ext_of_etale_of_isThickening {X₀ X E Y : Scheme.{u}} (i : X₀ ⟶ X)
     (hi : Stacks.Thickenings.IsThickening i) (q : E ⟶ Y) [Etale q] {g g' : X ⟶ E}
     (hq : g ≫ q = g' ≫ q) (hig : i ≫ g = i ≫ g') : g = g' := by
-  obtain ⟨t, -, ht⟩ := existsUnique_section_of_isThickening i hi (pullback.snd q (g ≫ q))
+  obtain ⟨t, -, ht⟩ := Stacks.AlgebraicGeometry.C1590Private.existsUnique_section_of_isThickening i hi (pullback.snd q (g ≫ q))
     (pullback.lift (i ≫ g) i (by rw [Category.assoc])) (pullback.lift_snd _ _ _)
   have h1 := ht (pullback.lift g (𝟙 X) (by simp)) ⟨pullback.lift_snd _ _ _, by
     apply pullback.hom_ext
@@ -201,32 +201,32 @@ theorem ext_of_etale_of_isThickening {X₀ X E Y : Scheme.{u}} (i : X₀ ⟶ X)
   simpa only [pullback.lift_fst] using congrArg (· ≫ pullback.fst q (g ≫ q)) (h1.trans h2.symm)
 
 /-- The composite `W₀ ⟶ Wₙ` of the transition maps of a tower. -/
-def towerToLevel (ℓ : ∀ n, W n ⟶ W (n + 1)) : ∀ n, W 0 ⟶ W n
+def _root_.Stacks.AlgebraicGeometry.C1590Private.towerToLevel (ℓ : ∀ n, W n ⟶ W (n + 1)) : ∀ n, W 0 ⟶ W n
   | 0 => 𝟙 _
-  | n + 1 => towerToLevel ℓ n ≫ ℓ n
+  | n + 1 => Stacks.AlgebraicGeometry.C1590Private.towerToLevel ℓ n ≫ ℓ n
 
 /-- In an étale limit tower, the composite `W₀ ⟶ Wₙ ⟶ V` is `κ₀`. -/
-theorem IsEtaleLimitTower.towerToLevel_comp (hW : IsEtaleLimitTower W κ ℓ) (n : ℕ) :
-    towerToLevel ℓ n ≫ κ n = κ 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.towerToLevel_comp (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) (n : ℕ) :
+    Stacks.AlgebraicGeometry.C1590Private.towerToLevel ℓ n ≫ κ n = κ 0 := by
   induction n with
   | zero => exact Category.id_comp _
-  | succ n ih => rw [towerToLevel, Category.assoc, hW.comp, ih]
+  | succ n ih => rw [Stacks.AlgebraicGeometry.C1590Private.towerToLevel, Category.assoc, hW.comp, ih]
 
 /-- In an étale limit tower, the composite `W₀ ⟶ Wₙ` of the transition maps is a thickening. -/
-theorem IsEtaleLimitTower.isThickening_towerToLevel (hW : IsEtaleLimitTower W κ ℓ) (n : ℕ) :
-    Stacks.Thickenings.IsThickening ((𝒯).map (towerToLevel ℓ n)) := by
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.isThickening_towerToLevel (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) (n : ℕ) :
+    Stacks.Thickenings.IsThickening ((𝒯).map (Stacks.AlgebraicGeometry.C1590Private.towerToLevel ℓ n)) := by
   induction n with
   | zero =>
-    rw [towerToLevel, CategoryTheory.Functor.map_id]
+    rw [Stacks.AlgebraicGeometry.C1590Private.towerToLevel, CategoryTheory.Functor.map_id]
     exact ⟨inferInstance, Function.surjective_id⟩
   | succ n ih =>
-    rw [towerToLevel, Functor.map_comp]
+    rw [Stacks.AlgebraicGeometry.C1590Private.towerToLevel, Functor.map_comp]
     have := ih.1
     have := (hW.isThickening_ℓ n).1
     exact ⟨inferInstance, (hW.isThickening_ℓ n).2.comp ih.2⟩
 
 /-- **Morphisms to an affine scheme along an étale limit tower, at the top.** -/
-theorem IsEtaleLimitTower.existsUnique_hom_self (hW : IsEtaleLimitTower W κ ℓ) {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.existsUnique_hom_self (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) {X : Scheme.{u}}
     [IsAffine X] (h : ∀ n, (𝒯).obj (W n) ⟶ X) (hh : ∀ n, (𝒯).map (ℓ n) ≫ h (n + 1) = h n) :
     ∃! g : (𝒯).obj V ⟶ X, ∀ n, (𝒯).map (κ n) ≫ g = h n :=
   have := hW.isAffine
@@ -237,7 +237,7 @@ theorem IsEtaleLimitTower.existsUnique_hom_self (hW : IsEtaleLimitTower W κ ℓ
 
 /-- Two morphisms from the top of an étale limit tower into an affine open of a scheme which agree
 on every level are equal. -/
-theorem IsEtaleLimitTower.ext_of_range_subset (hW : IsEtaleLimitTower W κ ℓ) {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.ext_of_range_subset (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) {X : Scheme.{u}}
     (O : X.Opens) (hO : IsAffineOpen O) {g g' : (𝒯).obj V ⟶ X}
     (hg : Set.range g ⊆ O) (hg' : Set.range g' ⊆ O)
     (h : ∀ n, (𝒯).map (κ n) ≫ g = (𝒯).map (κ n) ≫ g') : g = g' := by
@@ -255,7 +255,7 @@ theorem IsEtaleLimitTower.ext_of_range_subset (hW : IsEtaleLimitTower W κ ℓ) 
 
 /-- Compatible morphisms from the levels of an étale limit tower into an affine open of a scheme
 come from a morphism from the top into that open. -/
-theorem IsEtaleLimitTower.exists_hom_of_range_subset (hW : IsEtaleLimitTower W κ ℓ)
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.exists_hom_of_range_subset (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ)
     {X : Scheme.{u}} (O : X.Opens) (hO : IsAffineOpen O) (h : ∀ n, (𝒯).obj (W n) ⟶ X)
     (hh : ∀ n, (𝒯).map (ℓ n) ≫ h (n + 1) = h n) (hO' : ∀ n, Set.range (h n) ⊆ O) :
     ∃ g : (𝒯).obj V ⟶ X, Set.range g ⊆ O ∧ ∀ n, (𝒯).map (κ n) ≫ g = h n := by
@@ -276,32 +276,32 @@ end Site
 
 section Slice
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {V : BigFppfOver B S hS} {W : ℕ → BigFppfOver B S hS} {κ : ∀ n, W n ⟶ V}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {W : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS} {κ : ∀ n, W n ⟶ V}
   {ℓ : ∀ n, W n ⟶ W (n + 1)}
 
 /-- The levels of a tower, as objects of the big fppf site of its top. -/
-abbrev sliceLevel (κ : ∀ n, W n ⟶ V) (n : ℕ) : BigFppfOver B V.left.obj V.left.property :=
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.sliceLevel (κ : ∀ n, W n ⟶ V) (n : ℕ) : Stacks.AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
   Over.mk (κ n).left
 
 /-- The top of a tower, as the final object of its own big fppf site. -/
-abbrev sliceTop (V : BigFppfOver B S hS) : BigFppfOver B V.left.obj V.left.property :=
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.sliceTop (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) : Stacks.AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
   Over.mk (𝟙 V.left)
 
 /-- The maps of the levels to the top, in the big fppf site of the top. -/
-abbrev sliceκ (κ : ∀ n, W n ⟶ V) (n : ℕ) : sliceLevel κ n ⟶ sliceTop V :=
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.sliceκ (κ : ∀ n, W n ⟶ V) (n : ℕ) : Stacks.AlgebraicGeometry.C1590Private.sliceLevel κ n ⟶ Stacks.AlgebraicGeometry.C1590Private.sliceTop V :=
   Over.homMk (κ n).left
 
 /-- The transition maps, in the big fppf site of the top. -/
-abbrev sliceℓ (hcomp : ∀ n, ℓ n ≫ κ (n + 1) = κ n) (n : ℕ) :
-    sliceLevel κ n ⟶ sliceLevel κ (n + 1) :=
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.sliceℓ (hcomp : ∀ n, ℓ n ≫ κ (n + 1) = κ n) (n : ℕ) :
+    Stacks.AlgebraicGeometry.C1590Private.sliceLevel κ n ⟶ Stacks.AlgebraicGeometry.C1590Private.sliceLevel κ (n + 1) :=
   Over.homMk (ℓ n).left (by
     change (ℓ n).left ≫ (κ (n + 1)).left = (κ n).left
     rw [← Over.comp_left, hcomp n])
 
 /-- **An étale limit tower over `V` is an étale limit tower in the big fppf site of `V`.** -/
-theorem IsEtaleLimitTower.slice (hW : IsEtaleLimitTower W κ ℓ) :
-    IsEtaleLimitTower (sliceLevel κ) (sliceκ κ) (sliceℓ hW.comp) where
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower.slice (hW : Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower W κ ℓ) :
+    Stacks.AlgebraicGeometry.C1590Private.IsEtaleLimitTower (Stacks.AlgebraicGeometry.C1590Private.sliceLevel κ) (Stacks.AlgebraicGeometry.C1590Private.sliceκ κ) (Stacks.AlgebraicGeometry.C1590Private.sliceℓ hW.comp) where
   comp n := Over.OverMorphism.ext (by
     change (ℓ n).left ≫ (κ (n + 1)).left = (κ n).left
     rw [← Over.comp_left, hW.comp n])
@@ -309,12 +309,12 @@ theorem IsEtaleLimitTower.slice (hW : IsEtaleLimitTower W κ ℓ) :
   isThickening_ℓ := hW.isThickening_ℓ
   isAffine := hW.isAffine
   existsUnique P' e' he' hP' Q' a' b' c' hpb' hca' hcb' s hs := by
-    let P : BigFppfOver B S hS := Over.mk (P'.hom ≫ V.hom)
+    let P : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk (P'.hom ≫ V.hom)
     let e : P ⟶ V := Over.homMk e'.left (by
       change e'.left ≫ V.hom = P'.hom ≫ V.hom
       rw [← Over.w e']
       simp)
-    let Q : ℕ → BigFppfOver B S hS := fun n => Over.mk ((Q' n).hom ≫ V.hom)
+    let Q : ℕ → Stacks.AlgebraicGeometry.BigFppfOver B S hS := fun n => Over.mk ((Q' n).hom ≫ V.hom)
     let a : ∀ n, Q n ⟶ P := fun n => Over.homMk (a' n).left (by
       change (a' n).left ≫ P'.hom ≫ V.hom = (Q' n).hom ≫ V.hom
       rw [← Category.assoc, Over.w (a' n)])

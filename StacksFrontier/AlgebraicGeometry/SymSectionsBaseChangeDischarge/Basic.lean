@@ -128,7 +128,7 @@ def sectionsBaseChangeEquiv
     letI := Stacks.SymSectionsBaseChange.baseAlgebra g hWU
     (Γ(X', W) ⊗[Γ(X, U)] Γ(E, U)) ≃ₗ[Γ(X', W)] Γ(E', W) :=
   letI := Stacks.SymSectionsBaseChange.baseAlgebra g hWU
-  (affinePullbackSectionsBaseChangeIso g E hU hW hWU).toLinearEquiv.trans
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g E hU hW hWU).toLinearEquiv.trans
     (sectionsLinearEquiv hE.symm W)
 
 /-- **The graded ring of sections of `Sym(E')` over `W` is the base change of the graded ring of

@@ -15,9 +15,10 @@ open subscheme of `R` which is still an equivalence relation on `U`, when the ge
 are bounded (also in the form over the fields of the site).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -36,13 +37,13 @@ universe u₁ u₂ v₁ v₂
 `pullback (A.ι ≫ s) (B.ι ≫ t) ⟶ R` obtained from the composition `c` of the relation by
 restricting along `A` and `B`. -/
 private noncomputable def openRelationCompMap
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R)
-    (A B : R.Opens) : pullback (A.ι ≫ s) (B.ι ≫ t) ⟶ R :=
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R)
+    (A B : R.Opens) : Limits.pullback (A.ι ≫ s) (B.ι ≫ t) ⟶ R :=
   pullback.map _ _ s t A.ι B.ι (𝟙 U) (by simp) (by simp) ≫ c
 
 /-- The composition map of two opens of `R` is étale whenever the composition morphism `c` is. -/
 private theorem etale_openRelationCompMap
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R)
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R)
     [Etale c] (A B : R.Opens) :
     Etale (openRelationCompMap s t c A B) := by
   dsimp only [openRelationCompMap]
@@ -51,7 +52,7 @@ private theorem etale_openRelationCompMap
 /-- A morphism `c : pullback s t ⟶ R` with `c ≫ t = pullback.fst s t ≫ t` is étale when `t` is,
 since then `c ≫ t` is étale. -/
 private theorem etale_of_comp_eq_pullback_fst_comp
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale t]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale t]
     (hc : c ≫ t = pullback.fst s t ≫ t) : Etale c := by
   have : Etale (c ≫ t) := by rw [hc]; infer_instance
   exact Etale.of_comp c t
@@ -59,13 +60,13 @@ private theorem etale_of_comp_eq_pullback_fst_comp
 /-- The range of the composition map of two quasi-compact opens of `R` is compact, the source of
 the map being quasi-compact because `U` is quasi-separated. -/
 private theorem isCompact_range_openRelationCompMap
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R)
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R)
     [QuasiSeparatedSpace U] (A B : R.Opens)
     (hA : IsCompact (A : Set R)) (hB : IsCompact (B : Set R)) :
     IsCompact (Set.range (openRelationCompMap s t c A B)) := by
   let : CompactSpace A := isCompact_iff_compactSpace.mp hA
   let : CompactSpace B := isCompact_iff_compactSpace.mp hB
-  let : CompactSpace (pullback (A.ι ≫ s) (B.ι ≫ t) : Scheme.{u}) := inferInstance
+  let : CompactSpace (Limits.pullback (A.ι ≫ s) (B.ι ≫ t) : Scheme.{u}) := inferInstance
   exact isCompact_range (openRelationCompMap s t c A B).continuous
 
 /-- For an étale morphism `f` and a point `g : Spec K ⟶ X` with `K` separably closed, the range of
@@ -119,7 +120,7 @@ private theorem opens_le_of_geometric_range_subset
 /-- The composite `c(A ×_{s, U, t} B)` of two opens `A, B ⊆ R`, as an open of `R`: the image of the
 composition map, open because that map is étale. -/
 private noncomputable def openRelationComp
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (A B : R.Opens) : R.Opens := by
   let := etale_openRelationCompMap s t c A B
   exact ⟨Set.range (openRelationCompMap s t c A B),
@@ -127,7 +128,7 @@ private noncomputable def openRelationComp
 
 /-- The composite of two quasi-compact opens of `R` is quasi-compact, for `U` quasi-separated. -/
 private theorem isCompact_openRelationComp
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     [QuasiSeparatedSpace U] (A B : R.Opens)
     (hA : IsCompact (A : Set R)) (hB : IsCompact (B : Set R)) :
     IsCompact (openRelationComp s t c A B : Set R) :=
@@ -149,7 +150,7 @@ private theorem range_comp_ι_subset {R T : Scheme.{u}} (A : R.Opens) (g : T ⟶
 `B` composes to the same morphism whether one restricts to the opens first or applies `c`
 directly. -/
 private theorem lift_openRelationCompMap
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R)
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R)
     (A B : R.Opens) {T : Scheme.{u}}
     (a : T ⟶ A) (b : T ⟶ B) (h : a ≫ A.ι ≫ s = b ≫ B.ι ≫ t) :
     pullback.lift a b h ≫ openRelationCompMap s t c A B =
@@ -164,7 +165,7 @@ private theorem lift_openRelationCompMap
 when it is the composite `c` of a pair of points of `R` lying in `A` and in `B` respectively and
 matching under `s` and `t`. -/
 private theorem range_subset_openRelationComp_iff
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (A B : R.Opens) {K : Type u} [Field K] [IsSepClosed K]
     (g : Spec (.of K) ⟶ R) :
     Set.range g ⊆ openRelationComp s t c A B ↔
@@ -200,14 +201,14 @@ private theorem range_subset_openRelationComp_iff
 `openRelationComp s t c (A ^ n) A` at step `n + 1`. On geometric points `A ^ n` is the set of
 pairs joined by a chain of `n` steps in `A`. -/
 private noncomputable def openRelationPow
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (E A : R.Opens) : ℕ → R.Opens
   | 0 => E
   | n + 1 => openRelationComp s t c (openRelationPow s t c E A n) A
 
 /-- Every iterate of a quasi-compact open over a quasi-compact base open is quasi-compact. -/
 private theorem isCompact_openRelationPow
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     [QuasiSeparatedSpace U] (E A : R.Opens)
     (hE : IsCompact (E : Set R)) (hA : IsCompact (A : Set R)) (n : ℕ) :
     IsCompact (openRelationPow s t c E A n : Set R) := by
@@ -217,7 +218,7 @@ private theorem isCompact_openRelationPow
 
 /-- The composite of opens of `R` is monotone in both arguments. -/
 private theorem openRelationComp_mono
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     {A B A' B' : R.Opens} (hA : A ≤ A') (hB : B ≤ B') :
     openRelationComp s t c A B ≤ openRelationComp s t c A' B' := by
   apply opens_le_of_geometric_range_subset
@@ -228,7 +229,7 @@ private theorem openRelationComp_mono
 
 /-- The iterates of an open of `R` are monotone in the base open and in the step open. -/
 private theorem openRelationPow_mono
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     {E A E' A' : R.Opens} (hE : E ≤ E') (hA : A ≤ A') (n : ℕ) :
     openRelationPow s t c E A n ≤ openRelationPow s t c E' A' n := by
   induction n with
@@ -246,7 +247,7 @@ abbrev openRelationOn
 composite of the relations: `u` and `v` are `openRelationComp s t c A B`-related exactly when
 some `w` is `A`-related to `u` and `B`-related to `v`. -/
 private theorem openRelationOn_comp_iff
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (hc_t : c ≫ t = pullback.fst s t ≫ t)
     (hc_s : c ≫ s = pullback.snd s t ≫ s)
     (A B : R.Opens) {K : Type u} [Field K] [IsSepClosed K]
@@ -315,7 +316,7 @@ private theorem exists_comp_of_equivalenceRelation
 and satisfies `c ≫ t = pullback.fst s t ≫ t` and `c ≫ s = pullback.snd s t ≫ s`. -/
 private theorem exists_etale_composition_of_equivalenceRelation
     {R U : Scheme.{u}} (s t : R ⟶ U) [IsEquivalenceRelation t s] [Etale t] :
-    ∃ c : pullback s t ⟶ R, Etale c ∧
+    ∃ c : Limits.pullback s t ⟶ R, Etale c ∧
       c ≫ t = pullback.fst s t ≫ t ∧ c ≫ s = pullback.snd s t ≫ s := by
   let e : EquivalenceRelation t s :=
     Classical.choice IsEquivalenceRelation.nonempty_equivalenceRelation
@@ -349,7 +350,7 @@ related by the `n`-th iterate `openRelationPow s t c e.opensRange A n` exactly w
 joined by a chain of `n` steps in the relation cut out by `A`, the base open being the image of
 the unit `e`. -/
 private theorem openRelationOn_pow_iff
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (hc_t : c ≫ t = pullback.fst s t ≫ t)
     (hc_s : c ≫ s = pullback.snd s t ≫ s)
     (e : U ⟶ R) [_root_.AlgebraicGeometry.IsOpenImmersion e]
@@ -378,7 +379,7 @@ values in a separably closed field is reflexive, symmetric and constant on the f
 invariant `f` whose fibres have at most `N` elements, then the `N`-th iterate of `A` cuts out an
 equivalence relation: a chain longer than `N` repeats a point of a fibre and can be shortened. -/
 private theorem equivalence_openRelationOn_pow
-    {R U : Scheme.{u}} (s t : R ⟶ U) (c : pullback s t ⟶ R) [Etale c]
+    {R U : Scheme.{u}} (s t : R ⟶ U) (c : Limits.pullback s t ⟶ R) [Etale c]
     (hc_t : c ≫ t = pullback.fst s t ≫ t)
     (hc_s : c ≫ s = pullback.snd s t ≫ s)
     (e : U ⟶ R) [_root_.AlgebraicGeometry.IsOpenImmersion e]
@@ -391,7 +392,7 @@ private theorem equivalence_openRelationOn_pow
     (hf : ∀ ⦃x y⦄, openRelationOn s t A (Spec (.of K)) x y → f x = f y)
     [∀ x, Finite {a // f a = f x}] {N : ℕ}
     (hN : ∀ x, Nat.card {a // f a = f x} ≤ N) :
-    Equivalence (openRelationOn s t (openRelationPow s t c e.opensRange A N)
+    _root_.Equivalence (openRelationOn s t (openRelationPow s t c e.opensRange A N)
       (Spec (.of K))) := by
   have h := equivalence_bounded_chains f (openRelationOn s t A (Spec (.of K)))
     hA_refl hA_symm hf hN
@@ -427,9 +428,9 @@ private theorem isEquivalenceRelation_restrict_of_geometric
     (Good : Scheme.{u} → Prop)
     (hgood : ∀ X, Good X → ∀ x : X, Good (Spec (.of (AlgebraicClosure (X.residueField x)))))
     {R U : Scheme.{u}} (s t : R ⟶ U) (E : EquivalenceRelation t s)
-    (A : R.Opens) (hU : Good U) (hA' : Good A) (hP : Good (pullback (A.ι ≫ s) (A.ι ≫ t)))
+    (A : R.Opens) (hU : Good U) (hA' : Good A) (hP : Good (Limits.pullback (A.ι ≫ s) (A.ι ≫ t)))
     (hA : ∀ (K : Type u) [Field K] [IsAlgClosed K],
-      Good (Spec (.of K)) → Equivalence (openRelationOn s t A (Spec (.of K)))) :
+      Good (Spec (.of K)) → _root_.Equivalence (openRelationOn s t A (Spec (.of K)))) :
     IsEquivalenceRelation (A.ι ≫ t) (A.ι ≫ s) := by
   classical
   -- a morphism into `R` lies in `A` once its geometric points are `A`-related
@@ -449,8 +450,8 @@ private theorem isEquivalenceRelation_restrict_of_geometric
     have hg : openRelationOn s t A (Spec (.of K)) (g ≫ A.ι ≫ t) (g ≫ A.ι ≫ s) :=
       ⟨g ≫ A.ι, range_comp_ι_subset A g, by simp, by simp⟩
     simpa only [Category.assoc, E.symmetry₁, E.symmetry₂] using (hA K hK).symm hg
-  let a : pullback (A.ι ≫ s) (A.ι ≫ t) ⟶ R := pullback.fst _ _ ≫ A.ι
-  let b : pullback (A.ι ≫ s) (A.ι ≫ t) ⟶ R := pullback.snd _ _ ≫ A.ι
+  let a : Limits.pullback (A.ι ≫ s) (A.ι ≫ t) ⟶ R := pullback.fst _ _ ≫ A.ι
+  let b : Limits.pullback (A.ι ≫ s) (A.ι ≫ t) ⟶ R := pullback.snd _ _ ≫ A.ι
   have hab : a ≫ s = b ≫ t := by
     simpa only [a, b, Category.assoc] using pullback.condition (f := A.ι ≫ s) (g := A.ι ≫ t)
   obtain ⟨m, hm₁, hm₂⟩ := exists_comp_of_equivalenceRelation E a b hab
@@ -586,7 +587,7 @@ private theorem exists_compact_open_subrelation_of_good
     {R U : Scheme.{u}} (hR : Good R) (hU : Good U) (s t : R ⟶ U) [Etale s] [Etale t]
     [CompactSpace U] [QuasiSeparatedSpace U]
     (hopen : ∀ A : R.Opens, Good A)
-    (hpb : ∀ A : R.Opens, Good (pullback (A.ι ≫ s) (A.ι ≫ t)))
+    (hpb : ∀ A : R.Opens, Good (Limits.pullback (A.ι ≫ s) (A.ι ≫ t)))
     (E : EquivalenceRelation t s) (N : ℕ)
     (hN : ∀ (K : Type u) [Field K] [IsAlgClosed K],
       Good (Spec (.of K)) → ∃ (β : Type u) (f : (Spec (.of K) ⟶ U) → β),
@@ -604,7 +605,7 @@ private theorem exists_compact_open_subrelation_of_good
   obtain ⟨A₀, hA₀, hAA₀, hrel⟩ := exists_compact_open_reflexive_symmetric s t E A hA
   let A' := openRelationPow s t c E.r.opensRange A₀ N
   have hgeom (K : Type u) [Field K] [IsAlgClosed K] (hK : Good (Spec (.of K))) :
-      Equivalence (openRelationOn s t A' (Spec (.of K))) := by
+      _root_.Equivalence (openRelationOn s t A' (Spec (.of K))) := by
     obtain ⟨β, f, hf, hfinite, hcard⟩ := hN K hK
     let := hfinite
     apply equivalence_openRelationOn_pow s t c hct hcs E.r E.reflexivity₂
@@ -668,7 +669,7 @@ private theorem algebraicClosureResidueFieldSpec_contained
   rw [Scheme.size_Spec] at hκ
   have hcard := Algebra.IsAlgebraic.cardinalMk_le_max (X.residueField x)
     (AlgebraicClosure (X.residueField x))
-  change (Spec (.of (AlgebraicClosure (X.residueField x)))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (AlgebraicClosure (X.residueField x))))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (hcard.trans_lt
     (max_lt ((le_max_right _ _).trans_lt hκ) B.aleph0_lt_cutoff))
@@ -700,3 +701,4 @@ end ReasonableApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

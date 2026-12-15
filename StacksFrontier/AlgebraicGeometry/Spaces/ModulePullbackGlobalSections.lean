@@ -23,15 +23,17 @@ diagram. In the language of `CategoryTheory.baseChangeRingHom`: the ring map
   endomorphisms of the structure sheaves is `AlgebraicGeometry.Space.chartDiagramPullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} (h : X' ⟶ X)
 
 /-- **The ring map induced by the pullback of modules on the endomorphisms of the structure
@@ -39,7 +41,7 @@ sheaves is pullback of regular functions**, at terminal charts related by a char
 theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.obj X.obj h.hom)
     (hT : IsTerminal d.V) (hT' : IsTerminal d.U)
     (a : (structureSheaf B S hS X.obj X.property).obj.obj (op d.V)) :
-    baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
+    CategoryTheory.baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
       (D := Modules.{u, u} B S hS X'.obj X'.property)
       (R := (structureSheaf B S hS X.obj X.property).obj.obj (op d.V))
       (R' := (structureSheaf B S hS X'.obj X'.property).obj.obj (op d.U))
@@ -125,7 +127,7 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.obj X.obj h
     refine (congrArg (fun x => chartDiagramPullback B S hS h d a • x) h7).trans ?_
     exact mul_one (show (structureRingSheaf B S hS X').obj.obj (op d.U) from
       chartDiagramPullback B S hS h d a)
-  have hm := map_baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
+  have hm := CategoryTheory.map_baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
     (D := Modules.{u, u} B S hS X'.obj X'.property)
     (R := (structureSheaf B S hS X.obj X.property).obj.obj (op d.V))
     (R' := (structureSheaf B S hS X'.obj X'.property).obj.obj (op d.U)) (ρ := ρ)
@@ -140,3 +142,4 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.obj X.obj h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

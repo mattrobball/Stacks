@@ -20,7 +20,8 @@ so is the tensor product of its twisted Karoubi envelope: morphisms of triples a
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -42,3 +43,4 @@ instance monoidalLinear [MonoidalLinear R C] : MonoidalLinear R (TwistedKaroubi 
   smul_whiskerRight := by intros; ext; simp [tensorHom_def]; rfl
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

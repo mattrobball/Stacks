@@ -17,13 +17,14 @@ perfect pairings of [Stacks, Tag 0G8I] on the graded pieces.
 * [Stacks Project, Tag 0G8I](https://stacks.math.columbia.edu/tag/0G8I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -33,6 +34,7 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
@@ -49,7 +51,7 @@ to the trace `Rf_*Ω^n[n] ≅ Rf_*ω^•_{X/S} ⟶ 𝒪_S` of [Stacks, Tag 0G8I]
 `Rf_*Ω^• ⊗^L Rf_*(Ω^•[2n]) ⟶ 𝒪_S`, `(ξ, ξ') ↦ t(ξ ∪ ξ')`, is a perfect pairing of perfect
 complexes. -/
 theorem isDeRhamPoincareTrace_of_topInclusion_comp
-    (ψ : (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    (ψ : ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj)
     (s : D.deRhamDirectImageTop ⟶ (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj)
@@ -84,7 +86,7 @@ theorem isDeRhamPoincareTrace_of_topInclusion_comp
       (SheafOfModules.multiplicationInt
         (SheafOfModules.wedgeProduct (Scheme.Hom.deRhamAlgebras D.f)
           (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))
-      _ (D.isZero_deRhamCx_extend_X) _ _ _ _ _ _ _ ‹_› (D.f.deRhamPushData (2 * D.n)) _ s
+      _ (D.isZero_deRhamCx_extend_X) _ _ _ _ _ _ _ ‹_› ((Scheme.Hom.deRhamPushData D.f (2 * D.n))) _ s
       (by omega) (fun k hk => HomologicalComplex.isZero_extend_X _ _ k (fun i => by simp; omega))
       (D.isZero_deRhamCx_extend_X)
       (fun k hk => HomologicalComplex.isZero_extend_X _ _ k (fun i => by simp; omega))
@@ -96,3 +98,4 @@ theorem isDeRhamPoincareTrace_of_topInclusion_comp
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

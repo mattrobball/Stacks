@@ -37,13 +37,15 @@ reaches the same conclusion by contraposition through Stacks 088L — is needed 
 * [Stacks Project, Tag 02Z1](https://stacks.math.columbia.edu/tag/02Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Examples.AffineOverAlgebraicSpace in
 /-- **Stacks 088M**: the hypothesis of Stacks 088L that `X` be locally separated cannot be
@@ -64,18 +66,18 @@ raises about quasi-separatedness is open and is not a theorem"]
 theorem exists_not_isAbsolutelyLocallySeparated_not_isImmersion'
     (k : Type u) [Field k] (hchar : (2 : k) ≠ 0)
     (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k))) (hZ : B.Contains (⊤_ Scheme.{u}))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    ∃ (Y : BigFppfOver B (Spec (.of k)) hS)
-      (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    ∃ (Y : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)
+      (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
       (f : yoneda.obj Y ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj Y) ∧
-      IsAlgebraicSpace B (Spec (.of k)) hS X ∧
-      IsFiniteType B (Spec (.of k)) hS f ∧
-      IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
-      ¬ IsAbsolutelyLocallySeparated B (Spec (.of k)) hS hZ X ∧
-      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ affineSpaceOver B (Spec (.of k)) hS X n),
-        j ≫ prod.fst = f → ¬ IsImmersion B (Spec (.of k)) hS j := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj Y) ∧
+      IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X ∧
+      IsFiniteType B (AlgebraicGeometry.Spec (.of k)) hS f ∧
+      IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of k)) hS hZ X ∧
+      ¬ IsAbsolutelyLocallySeparated B (AlgebraicGeometry.Spec (.of k)) hS hZ X ∧
+      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ affineSpaceOver B (AlgebraicGeometry.Spec (.of k)) hS X n),
+        j ≫ prod.fst = f → ¬ IsImmersion B (AlgebraicGeometry.Spec (.of k)) hS j := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have := isEtaleEquivalenceRelation_relation k B hS
   refine ⟨AffineLineInvolution.affineLineChart k B hS, quotientSpace k B hS,
@@ -91,3 +93,4 @@ theorem exists_not_isAbsolutelyLocallySeparated_not_isImmersion'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

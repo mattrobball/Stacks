@@ -51,13 +51,15 @@ for a property `P` of morphisms of schemes, and the results are proved for an ar
 * [Stacks Project, Tag 03M4](https://stacks.math.columbia.edu/tag/03M4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe v u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type u} [Category.{v} C] (P : MorphismProperty C) {F G : Cᵒᵖ ⥤ Type v}
 
@@ -65,7 +67,7 @@ variable {C : Type u} [Category.{v} C] (P : MorphismProperty C) {F G : Cᵒᵖ �
 identities and respects isomorphisms. -/
 theorem presheaf_of_isIso [P.ContainsIdentities] [P.RespectsIso] (f : F ⟶ G) [IsIso f] :
     P.presheaf f :=
-  relative.of_exists fun a g ↦
+  CategoryTheory.MorphismProperty.relative.of_exists fun a g ↦
     ⟨a, g ≫ inv f, 𝟙 a, IsPullback.of_vert_isIso ⟨by simp⟩, P.id_mem a⟩
 
 /-- If every base change of `f` to a representable presheaf satisfies `P.presheaf`, then so
@@ -73,7 +75,7 @@ does `f`. -/
 theorem presheaf_of_forall_presheaf_pullback_snd [P.RespectsIso] {f : F ⟶ G}
     (h : ∀ (Z : C) (g : yoneda.obj Z ⟶ G), P.presheaf (pullback.snd f g)) :
     P.presheaf f := by
-  refine relative.of_exists fun a g ↦ ?_
+  refine CategoryTheory.MorphismProperty.relative.of_exists fun a g ↦ ?_
   have hq := h a g
   refine ⟨hq.rep.pullback (𝟙 (yoneda.obj a)), hq.rep.fst (𝟙 _) ≫ pullback.fst f g,
     hq.rep.snd (𝟙 _), ?_, hq.property_snd (𝟙 _)⟩
@@ -83,8 +85,8 @@ theorem presheaf_of_forall_presheaf_pullback_snd [P.RespectsIso] {f : F ⟶ G}
 to a representable presheaf does. -/
 theorem presheaf_iff_forall_presheaf_pullback_snd [P.RespectsIso] (f : F ⟶ G) :
     P.presheaf f ↔ ∀ (Z : C) (g : yoneda.obj Z ⟶ G), P.presheaf (pullback.snd f g) := by
-  have := relative_isStableUnderBaseChange (F := yoneda) P
-  exact ⟨fun hf _ g ↦ pullback_snd f g hf, presheaf_of_forall_presheaf_pullback_snd P⟩
+  have := CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) P
+  exact ⟨fun hf _ g ↦ CategoryTheory.MorphismProperty.pullback_snd f g hf, presheaf_of_forall_presheaf_pullback_snd P⟩
 
 end CategoryTheory.MorphismProperty
 
@@ -116,7 +118,7 @@ isomorphism. -/
 theorem isOpenSubspace_top (hF : IsAlgebraicSpace B S hS F) :
     IsOpenSubspace B S hS (⊤ : Subfunctor F) :=
   ⟨hF.of_iso (asIso (Subfunctor.ι (⊤ : Subfunctor F))).symm,
-    MorphismProperty.presheaf_of_isIso _ _⟩
+    CategoryTheory.MorphismProperty.presheaf_of_isIso _ _⟩
 
 /-- An algebraic space over `S` is Zariski covered by the one-member family consisting of its top
 subfunctor. -/
@@ -147,7 +149,7 @@ theorem exists_surjective_etale_chart_of_presheaf [P.RespectsIso]
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g) := by
   obtain ⟨V, g, h₁, h₂⟩ := hG.exists_atlas
   exact ⟨V, g, h₁, h₂,
-    ((MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).1 hf) V g⟩
+    ((CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f).1 hf) V g⟩
 
 /-- A morphism of presheaves on the big fppf site of `S` which satisfies the presheaf
 property attached to `P` has a Zariski covering of its target along which its base change
@@ -200,7 +202,7 @@ private theorem presheaf_inverseImage_iff_forall_pullback_snd [P.RespectsIso] (f
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g) :=
   have := MorphismProperty.RespectsIso.inverseImage P (BigFppfOver.toScheme B S hS)
-  MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f
+  CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f
 
 /-- An open immersion of algebraic spaces over `S` is exactly a morphism all of whose base
 changes to a representable presheaf are open immersions of algebraic spaces over `S`. -/
@@ -238,3 +240,4 @@ two morphisms with a property stable under composition again has it"
   CategoryTheory.MorphismProperty.comp_mem
 
 end
+end Stacks

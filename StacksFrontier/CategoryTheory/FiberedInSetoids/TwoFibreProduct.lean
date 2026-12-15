@@ -33,13 +33,15 @@ comparison isomorphisms. Its structure functor `TwoFibreProd.proj` sends `(U, x,
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ u₁ v u w t s
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u} [Category.{v} 𝒳] {𝒴 : Type w} [Category.{t} 𝒴]
-variable {𝒮 : Type s} [Category.{v₁} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u} [CategoryTheory.Category.{v} 𝒳] {𝒴 : Type w} [CategoryTheory.Category.{t} 𝒴]
+variable {𝒮 : Type s} [CategoryTheory.Category.{v₁} 𝒮]
 variable (pX : 𝒳 ⥤ 𝒞) (pY : 𝒴 ⥤ 𝒞) (pS : 𝒮 ⥤ 𝒞)
 variable (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
 
@@ -64,9 +66,9 @@ structure TwoFibreProd where
   /-- The comparison morphism `f : F(x) ⟶ G(y)`. -/
   f : F.obj x ⟶ G.obj y
   /-- `f` is an isomorphism. -/
-  isIso_f : IsIso f
+  isIso_f : CategoryTheory.IsIso f
   /-- `f` lies over `𝟙 U`. -/
-  f_over : pS.map f = eqToHom hFx ≫ eqToHom hGy.symm
+  f_over : pS.map f = CategoryTheory.eqToHom hFx ≫ CategoryTheory.eqToHom hGy.symm
 
 attribute [instance] TwoFibreProd.isIso_f
 
@@ -79,8 +81,8 @@ structure TwoFibreProd.Hom (P Q : TwoFibreProd pX pY pS F G) where
   /-- The `𝒴`-component. -/
   b : P.y ⟶ Q.y
   /-- `a` and `b` induce the same morphism on bases. -/
-  base_compat : eqToHom P.hx.symm ≫ pX.map a ≫ eqToHom Q.hx
-      = eqToHom P.hy.symm ≫ pY.map b ≫ eqToHom Q.hy
+  base_compat : CategoryTheory.eqToHom P.hx.symm ≫ pX.map a ≫ CategoryTheory.eqToHom Q.hx
+      = CategoryTheory.eqToHom P.hy.symm ≫ pY.map b ≫ CategoryTheory.eqToHom Q.hy
   /-- The comparison square commutes. -/
   square : F.map a ≫ Q.f = P.f ≫ G.map b
 
@@ -94,22 +96,22 @@ variable {pX pY pS F G}
 
 /-- The category structure on `TwoFibreProd pX pY pS F G`, with `TwoFibreProd.Hom` as hom-type
 and identities and composition taken componentwise in `𝒳` and `𝒴`. -/
-instance : Category (TwoFibreProd pX pY pS F G) where
+instance : CategoryTheory.Category (TwoFibreProd pX pY pS F G) where
   Hom P Q := Hom pX pY pS F G P Q
   id P := ⟨𝟙 P.x, 𝟙 P.y, by simp, by simp⟩
   comp {P Q R} φ ψ := ⟨φ.a ≫ ψ.a, φ.b ≫ ψ.b, by
       rw [pX.map_comp, pY.map_comp]
-      calc eqToHom P.hx.symm ≫ (pX.map φ.a ≫ pX.map ψ.a) ≫ eqToHom R.hx
-          = (eqToHom P.hx.symm ≫ pX.map φ.a ≫ eqToHom Q.hx) ≫
-              (eqToHom Q.hx.symm ≫ pX.map ψ.a ≫ eqToHom R.hx) := by
+      calc CategoryTheory.eqToHom P.hx.symm ≫ (pX.map φ.a ≫ pX.map ψ.a) ≫ CategoryTheory.eqToHom R.hx
+          = (CategoryTheory.eqToHom P.hx.symm ≫ pX.map φ.a ≫ CategoryTheory.eqToHom Q.hx) ≫
+              (CategoryTheory.eqToHom Q.hx.symm ≫ pX.map ψ.a ≫ CategoryTheory.eqToHom R.hx) := by
                 simp
-        _ = (eqToHom P.hy.symm ≫ pY.map φ.b ≫ eqToHom Q.hy) ≫
-              (eqToHom Q.hy.symm ≫ pY.map ψ.b ≫ eqToHom R.hy) := by
+        _ = (CategoryTheory.eqToHom P.hy.symm ≫ pY.map φ.b ≫ CategoryTheory.eqToHom Q.hy) ≫
+              (CategoryTheory.eqToHom Q.hy.symm ≫ pY.map ψ.b ≫ CategoryTheory.eqToHom R.hy) := by
                 rw [φ.base_compat, ψ.base_compat]
-        _ = eqToHom P.hy.symm ≫ (pY.map φ.b ≫ pY.map ψ.b) ≫ eqToHom R.hy := by
+        _ = CategoryTheory.eqToHom P.hy.symm ≫ (pY.map φ.b ≫ pY.map ψ.b) ≫ CategoryTheory.eqToHom R.hy := by
                 simp, by
-      rw [F.map_comp, G.map_comp, Category.assoc, ψ.square, ← Category.assoc, φ.square,
-        Category.assoc]⟩
+      rw [F.map_comp, G.map_comp, CategoryTheory.Category.assoc, ψ.square, ← CategoryTheory.Category.assoc, φ.square,
+        CategoryTheory.Category.assoc]⟩
   id_comp := by intros; apply Hom.ext' <;> simp
   comp_id := by intros; apply Hom.ext' <;> simp
   assoc := by intros; apply Hom.ext' <;> simp
@@ -131,7 +133,7 @@ to `U`. -/
 def proj (pX : 𝒳 ⥤ 𝒞) (pY : 𝒴 ⥤ 𝒞) (pS : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮) :
     TwoFibreProd pX pY pS F G ⥤ 𝒞 where
   obj P := P.base
-  map {P Q} φ := eqToHom P.hx.symm ≫ pX.map φ.a ≫ eqToHom Q.hx
+  map {P Q} φ := CategoryTheory.eqToHom P.hx.symm ≫ pX.map φ.a ≫ CategoryTheory.eqToHom Q.hx
   map_id P := by simp
   map_comp φ ψ := by simp
 
@@ -141,50 +143,50 @@ def proj (pX : 𝒳 ⥤ 𝒞) (pY : 𝒴 ⥤ 𝒞) (pS : 𝒮 ⥤ 𝒞) (F : �
 /-- The structure functor sends a morphism to the morphism of bases its `𝒳`-component lies
 over. -/
 @[simp] lemma proj_map {P Q : TwoFibreProd pX pY pS F G} (φ : P ⟶ Q) :
-    (proj pX pY pS F G).map φ = eqToHom P.hx.symm ≫ pX.map φ.a ≫ eqToHom Q.hx := rfl
+    (proj pX pY pS F G).map φ = CategoryTheory.eqToHom P.hx.symm ≫ pX.map φ.a ≫ CategoryTheory.eqToHom Q.hx := rfl
 
 /-- A morphism of the 2-fibre product induces the morphism `w` of `𝒞` exactly when its
 `𝒳`-component lies over `w`. -/
 lemma proj_map_eq_iff_a {P Q : TwoFibreProd pX pY pS F G} (φ : P ⟶ Q) (w : P.base ⟶ Q.base) :
-    (proj pX pY pS F G).map φ = w ↔ pX.map φ.a = eqToHom P.hx ≫ w ≫ eqToHom Q.hx.symm := by
+    (proj pX pY pS F G).map φ = w ↔ pX.map φ.a = CategoryTheory.eqToHom P.hx ≫ w ≫ CategoryTheory.eqToHom Q.hx.symm := by
   rw [proj_map]
   exact ⟨by rintro rfl; simp, fun h ↦ by simp [h]⟩
 
 /-- A morphism of the 2-fibre product induces the morphism `w` of `𝒞` exactly when its
 `𝒴`-component lies over `w`. -/
 lemma proj_map_eq_iff_b {P Q : TwoFibreProd pX pY pS F G} (φ : P ⟶ Q) (w : P.base ⟶ Q.base) :
-    (proj pX pY pS F G).map φ = w ↔ pY.map φ.b = eqToHom P.hy ≫ w ≫ eqToHom Q.hy.symm := by
+    (proj pX pY pS F G).map φ = w ↔ pY.map φ.b = CategoryTheory.eqToHom P.hy ≫ w ≫ CategoryTheory.eqToHom Q.hy.symm := by
   rw [proj_map, φ.base_compat]
   exact ⟨by rintro rfl; simp, fun h ↦ by simp [h]⟩
 
 /-- The `𝒳`-component of a morphism of the 2-fibre product lies over the morphism of `𝒞` that
 the morphism induces. -/
 lemma map_a_eq {P Q : TwoFibreProd pX pY pS F G} (φ : P ⟶ Q) :
-    pX.map φ.a = eqToHom P.hx ≫ (proj pX pY pS F G).map φ ≫ eqToHom Q.hx.symm :=
+    pX.map φ.a = CategoryTheory.eqToHom P.hx ≫ (proj pX pY pS F G).map φ ≫ CategoryTheory.eqToHom Q.hx.symm :=
   (proj_map_eq_iff_a φ _).mp rfl
 
 /-- The `𝒴`-component of a morphism of the 2-fibre product lies over the morphism of `𝒞` that
 the morphism induces. -/
 lemma map_b_eq {P Q : TwoFibreProd pX pY pS F G} (φ : P ⟶ Q) :
-    pY.map φ.b = eqToHom P.hy ≫ (proj pX pY pS F G).map φ ≫ eqToHom Q.hy.symm :=
+    pY.map φ.b = CategoryTheory.eqToHom P.hy ≫ (proj pX pY pS F G).map φ ≫ CategoryTheory.eqToHom Q.hy.symm :=
   (proj_map_eq_iff_b φ _).mp rfl
 
 /-- A pair of components both lying over one morphism `w : P.base ⟶ Q.base` of `𝒞` satisfies
 the base-compatibility condition of `TwoFibreProd.Hom`. -/
 lemma base_compat_of_map_eq {P Q : TwoFibreProd pX pY pS F G} {a : P.x ⟶ Q.x} {b : P.y ⟶ Q.y}
-    {w : P.base ⟶ Q.base} (ha : pX.map a = eqToHom P.hx ≫ w ≫ eqToHom Q.hx.symm)
-    (hb : pY.map b = eqToHom P.hy ≫ w ≫ eqToHom Q.hy.symm) :
-    eqToHom P.hx.symm ≫ pX.map a ≫ eqToHom Q.hx
-      = eqToHom P.hy.symm ≫ pY.map b ≫ eqToHom Q.hy := by
+    {w : P.base ⟶ Q.base} (ha : pX.map a = CategoryTheory.eqToHom P.hx ≫ w ≫ CategoryTheory.eqToHom Q.hx.symm)
+    (hb : pY.map b = CategoryTheory.eqToHom P.hy ≫ w ≫ CategoryTheory.eqToHom Q.hy.symm) :
+    CategoryTheory.eqToHom P.hx.symm ≫ pX.map a ≫ CategoryTheory.eqToHom Q.hx
+      = CategoryTheory.eqToHom P.hy.symm ≫ pY.map b ≫ CategoryTheory.eqToHom Q.hy := by
   simp [ha, hb]
 
 /-- If `φ` lies over `g` and `p.map a` is `q.map φ` up to `eqToHom`s, then `a` lies over `g`. -/
-private theorem isHomLift_of_map_eq {𝒵 : Type*} [Category 𝒵] {q : 𝒵 ⥤ 𝒞} {p : 𝒳 ⥤ 𝒞}
+private theorem isHomLift_of_map_eq {𝒵 : Type*} [CategoryTheory.Category 𝒵] {q : 𝒵 ⥤ 𝒞} {p : 𝒳 ⥤ 𝒞}
     {z z' : 𝒵} {x y : 𝒳} {φ : z ⟶ z'} {a : x ⟶ y} {R S : 𝒞} {g : R ⟶ S}
     (hφ : q.IsHomLift g φ) (hx : p.obj x = q.obj z) (hy : p.obj y = q.obj z')
-    (ha : p.map a = eqToHom hx ≫ q.map φ ≫ eqToHom hy.symm) : p.IsHomLift g a :=
-  IsHomLift.of_fac' p g a (hx.trans (IsHomLift.domain_eq q g φ))
-    (hy.trans (IsHomLift.codomain_eq q g φ)) (by rw [ha, IsHomLift.fac' q g φ]; simp)
+    (ha : p.map a = CategoryTheory.eqToHom hx ≫ q.map φ ≫ CategoryTheory.eqToHom hy.symm) : p.IsHomLift g a :=
+  CategoryTheory.IsHomLift.of_fac' p g a (hx.trans (CategoryTheory.IsHomLift.domain_eq q g φ))
+    (hy.trans (CategoryTheory.IsHomLift.codomain_eq q g φ)) (by rw [ha, CategoryTheory.IsHomLift.fac' q g φ]; simp)
 
 /-- A morphism of the 2-fibre product lying over `g : R ⟶ S` in `𝒞` has `𝒳`-component lying
 over `g`. -/
@@ -202,59 +204,59 @@ end TwoFibreProd
 
 /-- Lifting `g : V ⟶ U` along a functor fibred in groupoids to an object over `x`, with the
 lifted morphism lying over `g` up to `eqToHom`s. -/
-private theorem exists_lift_eq {p : 𝒳 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids) {x : 𝒳} {U V : 𝒞}
+private theorem exists_lift_eq {p : 𝒳 ⥤ 𝒞} (hp : (Functor.IsFiberedInGroupoids p)) {x : 𝒳} {U V : 𝒞}
     (hx : p.obj x = U) (g : V ⟶ U) :
-    ∃ (x' : 𝒳) (a : x' ⟶ x) (h : p.obj x' = V), p.map a = eqToHom h ≫ g ≫ eqToHom hx.symm := by
-  obtain ⟨x', a, hlift⟩ := hp.exists_lift (g ≫ eqToHom hx.symm) x rfl
-  exact ⟨x', a, IsHomLift.domain_eq p (g ≫ eqToHom hx.symm) a,
-    by simpa using IsHomLift.fac' p (g ≫ eqToHom hx.symm) a⟩
+    ∃ (x' : 𝒳) (a : x' ⟶ x) (h : p.obj x' = V), p.map a = CategoryTheory.eqToHom h ≫ g ≫ CategoryTheory.eqToHom hx.symm := by
+  obtain ⟨x', a, hlift⟩ := hp.exists_lift (g ≫ CategoryTheory.eqToHom hx.symm) x rfl
+  exact ⟨x', a, CategoryTheory.IsHomLift.domain_eq p (g ≫ CategoryTheory.eqToHom hx.symm) a,
+    by simpa using CategoryTheory.IsHomLift.fac' p (g ≫ CategoryTheory.eqToHom hx.symm) a⟩
 
 /-- Existence of lifts for the structure functor of the 2-fibre product (the first axiom of
 `Functor.IsFiberedInGroupoids`): every morphism `g : V ⟶ P.base` of `𝒞` lifts to a morphism with
 target `P`. -/
 theorem TwoFibreProd.proj_exists_lift
-    (hX : pX.IsFiberedInGroupoids) (hY : pY.IsFiberedInGroupoids) (hS : pS.IsFiberedInGroupoids)
+    (hX : (Functor.IsFiberedInGroupoids pX)) (hY : (Functor.IsFiberedInGroupoids pY)) (hS : (Functor.IsFiberedInGroupoids pS))
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY)
     (P : TwoFibreProd pX pY pS F G) {V : 𝒞} (g : V ⟶ P.base) :
     ∃ (Q : TwoFibreProd pX pY pS F G) (χ : Q ⟶ P),
       (TwoFibreProd.proj pX pY pS F G).IsHomLift g χ := by
   obtain ⟨x', a, hx', ha⟩ := exists_lift_eq hX P.hx g
   obtain ⟨y', b, hy', hb⟩ := exists_lift_eq hY P.hy g
-  have eFx' : pS.obj (F.obj x') = V := (Functor.congr_obj hF x').trans hx'
-  have eGy' : pS.obj (G.obj y') = V := (Functor.congr_obj hG y').trans hy'
-  have hFmap : pS.map (F.map a) = _ := Functor.congr_hom hF a
-  have hGmap : pS.map (G.map b) = _ := Functor.congr_hom hG b
-  have hcompat : (eqToHom eFx' ≫ eqToHom eGy'.symm) ≫ pS.map (G.map b)
+  have eFx' : pS.obj (F.obj x') = V := (CategoryTheory.Functor.congr_obj hF x').trans hx'
+  have eGy' : pS.obj (G.obj y') = V := (CategoryTheory.Functor.congr_obj hG y').trans hy'
+  have hFmap : pS.map (F.map a) = _ := CategoryTheory.Functor.congr_hom hF a
+  have hGmap : pS.map (G.map b) = _ := CategoryTheory.Functor.congr_hom hG b
+  have hcompat : (CategoryTheory.eqToHom eFx' ≫ CategoryTheory.eqToHom eGy'.symm) ≫ pS.map (G.map b)
       = pS.map (F.map a ≫ P.f) := by
     rw [pS.map_comp, hGmap, hFmap, P.f_over, ha, hb]
     simp
   obtain ⟨f', ⟨hf'base, hf'eq⟩, -⟩ := hS.unique_lift (G.map b) (F.map a ≫ P.f) _ hcompat
   have hf'lift : pS.IsHomLift (𝟙 V) f' :=
-    IsHomLift.of_fac' pS (𝟙 V) f' eFx' eGy' (by rw [hf'base]; simp)
+    CategoryTheory.IsHomLift.of_fac' pS (𝟙 V) f' eFx' eGy' (by rw [hf'base]; simp)
   have := hS.isStronglyCartesian_homLift (𝟙 V) f'
-  have hf'iso : IsIso f' :=
-    Functor.IsStronglyCartesian.isIso_of_base_isIso (p := pS) (f := 𝟙 V) f'
+  have hf'iso : CategoryTheory.IsIso f' :=
+    CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso (p := pS) (f := 𝟙 V) f'
   refine ⟨⟨V, x', y', hx', hy', eFx', eGy', f', hf'iso, hf'base⟩,
     ⟨a, b, TwoFibreProd.base_compat_of_map_eq ha hb, hf'eq.symm⟩, ?_⟩
-  refine IsHomLift.of_fac' (TwoFibreProd.proj pX pY pS F G) g _ rfl rfl ?_
+  refine CategoryTheory.IsHomLift.of_fac' (TwoFibreProd.proj pX pY pS F G) g _ rfl rfl ?_
   simp [ha]
 
 /-- The comparison square of a componentwise fill-in commutes: if `a : R.x ⟶ Q.x` and
 `b : R.y ⟶ Q.y` both lie over one morphism `g` of `𝒞` and factor the components of `ψ : R ⟶ P`
 through those of `φ : Q ⟶ P`, then `F a ≫ Q.f = R.f ≫ G b`. -/
-theorem TwoFibreProd.square_of_fill_in (hS : pS.IsFiberedInGroupoids)
+theorem TwoFibreProd.square_of_fill_in (hS : (Functor.IsFiberedInGroupoids pS))
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY) {P Q R : TwoFibreProd pX pY pS F G}
     (φ : Q ⟶ P) (ψ : R ⟶ P) {g : R.base ⟶ Q.base} {a : R.x ⟶ Q.x} {b : R.y ⟶ Q.y}
-    (ha : pX.map a = eqToHom R.hx ≫ g ≫ eqToHom Q.hx.symm)
-    (hb : pY.map b = eqToHom R.hy ≫ g ≫ eqToHom Q.hy.symm)
+    (ha : pX.map a = CategoryTheory.eqToHom R.hx ≫ g ≫ CategoryTheory.eqToHom Q.hx.symm)
+    (hb : pY.map b = CategoryTheory.eqToHom R.hy ≫ g ≫ CategoryTheory.eqToHom Q.hy.symm)
     (haComp : a ≫ φ.a = ψ.a) (hbComp : b ≫ φ.b = ψ.b) :
     F.map a ≫ Q.f = R.f ≫ G.map b := by
-  have hFmap : pS.map (F.map a) = _ := Functor.congr_hom hF a
-  have hGmap : pS.map (G.map b) = _ := Functor.congr_hom hG b
+  have hFmap : pS.map (F.map a) = _ := CategoryTheory.Functor.congr_hom hF a
+  have hGmap : pS.map (G.map b) = _ := CategoryTheory.Functor.congr_hom hG b
   have hu₁ : (F.map a ≫ Q.f) ≫ G.map φ.b = F.map ψ.a ≫ P.f := by
-    rw [Category.assoc, ← φ.square, ← Category.assoc, ← F.map_comp, haComp]
+    rw [CategoryTheory.Category.assoc, ← φ.square, ← CategoryTheory.Category.assoc, ← F.map_comp, haComp]
   have hu₂ : (R.f ≫ G.map b) ≫ G.map φ.b = F.map ψ.a ≫ P.f := by
-    rw [Category.assoc, ← G.map_comp, hbComp, ψ.square]
+    rw [CategoryTheory.Category.assoc, ← G.map_comp, hbComp, ψ.square]
   have hbase : pS.map (F.map a ≫ Q.f) = pS.map (R.f ≫ G.map b) := by
     rw [pS.map_comp, pS.map_comp, hFmap, Q.f_over, hGmap, R.f_over, ha, hb]
     simp
@@ -265,15 +267,15 @@ theorem TwoFibreProd.square_of_fill_in (hS : pS.IsFiberedInGroupoids)
 /-- Existence and uniqueness of fill-ins for the structure functor of the 2-fibre product (the
 second axiom of `Functor.IsFiberedInGroupoids`). -/
 theorem TwoFibreProd.proj_unique_lift
-    (hX : pX.IsFiberedInGroupoids) (hY : pY.IsFiberedInGroupoids) (hS : pS.IsFiberedInGroupoids)
+    (hX : (Functor.IsFiberedInGroupoids pX)) (hY : (Functor.IsFiberedInGroupoids pY)) (hS : (Functor.IsFiberedInGroupoids pS))
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY) {P Q R : TwoFibreProd pX pY pS F G}
     (φ : Q ⟶ P) (ψ : R ⟶ P) (g : R.base ⟶ Q.base)
     (hg : g ≫ (TwoFibreProd.proj pX pY pS F G).map φ = (TwoFibreProd.proj pX pY pS F G).map ψ) :
     ∃! χ : R ⟶ Q, (TwoFibreProd.proj pX pY pS F G).map χ = g ∧ χ ≫ φ = ψ := by
-  have hgX : (eqToHom R.hx ≫ g ≫ eqToHom Q.hx.symm) ≫ pX.map φ.a = pX.map ψ.a := by
+  have hgX : (CategoryTheory.eqToHom R.hx ≫ g ≫ CategoryTheory.eqToHom Q.hx.symm) ≫ pX.map φ.a = pX.map ψ.a := by
     rw [TwoFibreProd.map_a_eq, TwoFibreProd.map_a_eq, ← hg]
     simp
-  have hgY : (eqToHom R.hy ≫ g ≫ eqToHom Q.hy.symm) ≫ pY.map φ.b = pY.map ψ.b := by
+  have hgY : (CategoryTheory.eqToHom R.hy ≫ g ≫ CategoryTheory.eqToHom Q.hy.symm) ≫ pY.map φ.b = pY.map ψ.b := by
     rw [TwoFibreProd.map_b_eq, TwoFibreProd.map_b_eq, ← hg]
     simp
   obtain ⟨a, ⟨haMap, haComp⟩, haUniq⟩ := hX.unique_lift φ.a ψ.a _ hgX
@@ -291,9 +293,9 @@ theorem TwoFibreProd.proj_unique_lift
 /-- The structure functor of the 2-fibre product over `𝒞` of categories fibred in groupoids is
 fibred in groupoids. -/
 theorem TwoFibreProd.proj_isFiberedInGroupoids
-    (hX : pX.IsFiberedInGroupoids) (hY : pY.IsFiberedInGroupoids) (hS : pS.IsFiberedInGroupoids)
+    (hX : (Functor.IsFiberedInGroupoids pX)) (hY : (Functor.IsFiberedInGroupoids pY)) (hS : (Functor.IsFiberedInGroupoids pS))
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY) :
-    (TwoFibreProd.proj pX pY pS F G).IsFiberedInGroupoids where
+    (Functor.IsFiberedInGroupoids (TwoFibreProd.proj pX pY pS F G)) where
   exists_lift g P hP := by
     subst hP
     exact TwoFibreProd.proj_exists_lift pX pY pS F G hX hY hS hF hG P g
@@ -304,8 +306,8 @@ over `U` is thin. -/
 private theorem eq_of_isHomLift_of_isThin {p : 𝒳 ⥤ 𝒞} {U : 𝒞} (h : Quiver.IsThin (p.Fiber U))
     {x y : 𝒳} (hx : p.obj x = U) (hy : p.obj y = U) {a a' : x ⟶ y}
     (ha : p.IsHomLift (𝟙 U) a) (ha' : p.IsHomLift (𝟙 U) a') : a = a' :=
-  congrArg Subtype.val ((h (Functor.Fiber.mk hx) (Functor.Fiber.mk hy)).elim
-    (⟨a, ha⟩ : Functor.Fiber.mk hx ⟶ Functor.Fiber.mk hy) ⟨a', ha'⟩)
+  congrArg Subtype.val ((h (CategoryTheory.Functor.Fiber.mk hx) (CategoryTheory.Functor.Fiber.mk hy)).elim
+    (⟨a, ha⟩ : CategoryTheory.Functor.Fiber.mk hx ⟶ CategoryTheory.Functor.Fiber.mk hy) ⟨a', ha'⟩)
 
 /-- If the fibres of `pX` and `pY` are thin, then every fibre of the structure functor of the
 2-fibre product over `𝒞` is thin. -/
@@ -320,7 +322,7 @@ theorem TwoFibreProd.proj_fiber_isThin
   have hyQ : pY.obj Q.y = U := Q.hy.trans hQ
   constructor
   rintro ⟨m, hm⟩ ⟨m', hm'⟩
-  exact Functor.Fiber.hom_ext (TwoFibreProd.Hom.ext'
+  exact CategoryTheory.Functor.Fiber.hom_ext (TwoFibreProd.Hom.ext'
     (eq_of_isHomLift_of_isThin (hX U) hxP hxQ (TwoFibreProd.isHomLift_a hm)
       (TwoFibreProd.isHomLift_a hm'))
     (eq_of_isHomLift_of_isThin (hY U) hyP hyQ (TwoFibreProd.isHomLift_b hm)
@@ -332,11 +334,12 @@ setoids over `𝒞` and
 over `𝒞`, with its structure functor, is again fibred in setoids over `𝒞`. -/
 @[stacks 04SB]
 theorem TwoFibreProd.proj_isFiberedInSetoids
-    (hX : pX.IsFiberedInSetoids) (hY : pY.IsFiberedInSetoids) (hS : pS.IsFiberedInSetoids)
+    (hX : (Functor.IsFiberedInSetoids pX)) (hY : (Functor.IsFiberedInSetoids pY)) (hS : (Functor.IsFiberedInSetoids pS))
     (hF : F ⋙ pS = pX) (hG : G ⋙ pS = pY) :
-    (TwoFibreProd.proj pX pY pS F G).IsFiberedInSetoids where
+    (Functor.IsFiberedInSetoids (TwoFibreProd.proj pX pY pS F G)) where
   isFiberedInGroupoids := TwoFibreProd.proj_isFiberedInGroupoids pX pY pS F G
     hX.isFiberedInGroupoids hY.isFiberedInGroupoids hS.isFiberedInGroupoids hF hG
   fiber_isThin := TwoFibreProd.proj_fiber_isThin pX pY pS F G hX.fiber_isThin hY.fiber_isThin
 
 end CategoryTheory
+end Stacks

@@ -51,7 +51,7 @@ algebras ([Stacks, Tag 01MY], [Stacks, Tag 02NC]).
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare Stacks.AlgebraicGeometry.ProjTwistTheta
 open Stacks.AlgebraicGeometry.ProjMapCard Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -66,11 +66,11 @@ universe t a v u
 namespace SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A B : GradedAlgebra.{t, t} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, t} R}
 
 /-- If a degreewise family of isomorphisms of sheaves of graded algebras preserves products of
 homogeneous local sections, then so does its inverse family. -/
-theorem inv_map_mul_of_pieces (e : ∀ n : ℤ, A.piece n ≅ B.piece n)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.inv_map_mul_of_pieces (e : ∀ n : ℤ, A.piece n ≅ B.piece n)
     (hhom : ∀ (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U),
       ((e (i + j)).hom.val.app U) ((A.mul i j).app U x y) =
         (B.mul i j).app U (((e i).hom.val.app U) x) (((e j).hom.val.app U) y))
@@ -92,22 +92,22 @@ theorem inv_map_mul_of_pieces (e : ∀ n : ℤ, A.piece n ≅ B.piece n)
 
 /-- The isomorphism of sheaves of graded algebras given by a degreewise family of isomorphisms
 preserving products of homogeneous local sections. -/
-def isoOfPieces (e : ∀ n : ℤ, A.piece n ≅ B.piece n)
+def _root_.Stacks.SheafOfModules.GradedAlgebra.isoOfPieces (e : ∀ n : ℤ, A.piece n ≅ B.piece n)
     (hhom : ∀ (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U),
       ((e (i + j)).hom.val.app U) ((A.mul i j).app U x y) =
         (B.mul i j).app U (((e i).hom.val.app U) x) (((e j).hom.val.app U) y)) :
     A ≅ B :=
   Stacks.AlgebraicGeometry.GradedVeronese.isoOfPiecesOfHoms e hhom
-    (inv_map_mul_of_pieces e hhom)
+    (Stacks.SheafOfModules.GradedAlgebra.inv_map_mul_of_pieces e hhom)
 
 /-- A homomorphism of sheaves of graded algebras whose every homogeneous component is an
 isomorphism, as an isomorphism. -/
-def isoOfIsIsoApp (f : A ⟶ B) (h : ∀ n : ℤ, IsIso (f.app n)) : A ≅ B :=
-  isoOfPieces (fun n => @asIso _ _ _ _ (f.app n) (h n)) f.map_mul
+def _root_.Stacks.SheafOfModules.GradedAlgebra.isoOfIsIsoApp (f : A ⟶ B) (h : ∀ n : ℤ, IsIso (f.app n)) : A ≅ B :=
+  Stacks.SheafOfModules.GradedAlgebra.isoOfPieces (fun n => @asIso _ _ _ _ (f.app n) (h n)) f.map_mul
 
 /-- The degree-`n` component of `isoOfIsIsoApp f h` is the degree-`n` component of `f`. -/
-@[simp] theorem isoOfIsIsoApp_hom_app (f : A ⟶ B) (h : ∀ n : ℤ, IsIso (f.app n)) (n : ℤ) :
-    (isoOfIsIsoApp f h).hom.app n = f.app n := rfl
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isoOfIsIsoApp_hom_app (f : A ⟶ B) (h : ∀ n : ℤ, IsIso (f.app n)) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.isoOfIsIsoApp f h).hom.app n = f.app n := rfl
 
 end SheafOfModules.GradedAlgebra
 
@@ -142,7 +142,7 @@ def pullbackTwistAlgebra {W : Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Proj 𝒜
 /-- The degree-`n` piece of `pullbackTwistAlgebra 𝒜 f` is `f^*𝒪_{Proj 𝒜}(n)`. -/
 theorem pullbackTwistAlgebra_piece {W : Scheme.{u}} (f : W ⟶ AlgebraicGeometry.Proj 𝒜) (n : ℤ) :
     (pullbackTwistAlgebra 𝒜 f).piece n =
-      (Scheme.Modules.pullback f).obj (twistingSheaf 𝒜 n) := rfl
+      (Scheme.Modules.pullback f).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) := rfl
 
 /-- The morphism-level multiplication of `f^*(⨁_{n ∈ ℤ} 𝒪(n))` is
 `Stacks.AlgebraicGeometry.ProjTwistTheta.pullbackTwistMultiplication`, the canonical
@@ -155,7 +155,7 @@ theorem mulSheaf_pullbackTwistAlgebra {W : Scheme.{u}} (f : W ⟶ AlgebraicGeome
   refine Eq.trans (congrArg₂ (fun p q => p ≫ (pullbackFunctor f.toLRSHom.toShHom).map q)
     (IsIso.inv_eq_of_hom_inv_id
       ((Stacks.PullbackTensorIso.pullbackTensorIso f.toLRSHom.toShHom).hom_inv_id_app
-        (twistingSheaf 𝒜 i, twistingSheaf 𝒜 j)))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j)))
     (mulSheaf_twistAlgebra 𝒜 i j)) ?_
   rfl
 
@@ -203,7 +203,7 @@ def thetaGraded (ψ : 𝒜 →+*ᵍ ℬ) :
       (SheafOfModules.GradedAlgebra.mulSheaf_unit
         (pullbackTwistAlgebra 𝒜 (mapHom 𝒜 ℬ ψ)) i j U x y).symm) ?_
     refine Eq.trans (congrArg (fun φ => Hom.app (SheafOfModules.Hom.val φ) U
-      ((tensorSheafUnit ((pullbackTwistAlgebra 𝒜 (mapHom 𝒜 ℬ ψ)).piece i)
+      ((PresheafOfModules.tensorSheafUnit ((pullbackTwistAlgebra 𝒜 (mapHom 𝒜 ℬ ψ)).piece i)
         ((pullbackTwistAlgebra 𝒜 (mapHom 𝒜 ℬ ψ)).piece j)).app U (x ⊗ₜ y)))
       (mulSheaf_comp_twistMap 𝒜 ℬ ψ i j)) ?_
     refine Eq.trans (congrArg (Hom.app (SheafOfModules.GradedAlgebra.mulSheaf

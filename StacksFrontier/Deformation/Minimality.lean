@@ -40,12 +40,13 @@ which would not be stable under the choice of pushforwards that `ξ ↦ ξ^#` de
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Normalized and minimal groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w z
 
 
@@ -149,3 +150,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

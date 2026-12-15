@@ -113,7 +113,7 @@ section Point
 its objects. -/
 local instance (priority := high) hasSheafify_etaleRingedSite_type_of_point (Λ : Type)
     [CommRing Λ] (Z : Scheme.{u}) :
-    HasSheafify (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ Z)).J
+    HasSheafify (AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ Z)).J
       (Type (u + 1)) :=
   instHasSheafifyType.{u + 1, u + 1} _
 
@@ -127,12 +127,12 @@ theorem isIso_projectionMap_of_isSepClosed (n : ℕ) [NeZero n] (k : Type u) [Fi
     [QuasiCompact g] (A : DerivedModules (ULift.{u + 1} (ZMod n)) (Spec (.of k)))
     (B : DerivedModules (ULift.{u + 1} (ZMod n)) X) :
     IsIso (projectionMap (ULift.{u + 1} (ZMod n)) g A B) := by
-  have : CompactSpace X := Scheme.compactSpace_of_finiteType k g
-  have : QuasiSeparatedSpace X := Scheme.quasiSeparatedSpace_of_finiteType k g
-  have hk : Scheme.etaleCohomologicalDimension (Spec (.of k)) < ⊤ :=
-    (Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed k).trans_lt ENat.top_pos
-  have hcd := Scheme.Hom.etaleCohomologicalDimension_lt_top_of_isSepClosed g
-    (Scheme.etaleCohomologicalDimension_lt_top_of_finiteType k g hk)
+  have : CompactSpace X := AlgebraicGeometry.Scheme.compactSpace_of_finiteType k g
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_finiteType k g
+  have hk : AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of k)) < ⊤ :=
+    (AlgebraicGeometry.Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed k).trans_lt ENat.top_pos
+  have hcd := AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_isSepClosed g
+    (AlgebraicGeometry.Scheme.etaleCohomologicalDimension_lt_top_of_finiteType k g hk)
   rw [projectionMap, Stacks.Cohomology.AbstractKunnethMap.isIso_projectionMap_iff_of_iso_objects
     _ _ _ _ ((etaleModulesDerivedComparison (ZMod n) (Spec (.of k))).objObjPreimageIso A).symm
     ((etaleModulesDerivedComparison (ZMod n) X).objObjPreimageIso B).symm, ← projectionMap,
@@ -203,7 +203,7 @@ theorem baseChangeMap_eq_abstract_symm (Λ : Type (u + 1)) [CommRing Λ]
 theorem isIso_adjunctionTensorMap_zmod_of_isProper (n : ℕ) [NeZero n] {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsProper f] (E : DerivedModules (ULift.{u + 1} (ZMod n)) X)
     (K : DerivedModules (ULift.{u + 1} (ZMod n)) Y) :
-    IsIso (adjunctionTensorMap (adjunction (ULift.{u + 1} (ZMod n)) f)
+    IsIso (CategoryTheory.adjunctionTensorMap (adjunction (ULift.{u + 1} (ZMod n)) f)
       (Functor.uncurry.obj (tensor (ULift.{u + 1} (ZMod n)) Y))
       (Functor.uncurry.obj (tensor (ULift.{u + 1} (ZMod n)) X))
       (pullbackTensorIso (ULift.{u + 1} (ZMod n)) f).hom E K) := by

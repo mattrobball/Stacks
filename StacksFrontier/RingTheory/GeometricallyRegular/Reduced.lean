@@ -6,6 +6,7 @@ public import StacksFrontier.RingTheory.GeometricallyReduced.TFAE
 public import StacksFrontier.RingTheory.GeometricallyRegular.Defs
 public import StacksFrontier.RingTheory.RegularLocalRing.Basic
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -26,6 +27,7 @@ for every field extension `L/k`. The first implies the second.
 -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A geometrically regular algebra over a field is geometrically reduced. -/
 public theorem isGeometricallyReduced_of_isGeometricallyRegular
@@ -42,3 +44,4 @@ public theorem isGeometricallyReduced_of_isGeometricallyRegular
 end Algebra
 
 end
+end Stacks

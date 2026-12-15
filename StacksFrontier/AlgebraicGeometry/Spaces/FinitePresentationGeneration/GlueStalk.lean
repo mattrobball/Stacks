@@ -48,15 +48,17 @@ lift.  No germ computation for the unit is needed.
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A map of sheaves of modules invertible on a module stalk is invertible on the stalk of
 the underlying abelian sheaves**: the two stalks differ by the forgetful functor from modules
@@ -224,3 +226,4 @@ theorem isZero_sheafFiber_etaleModuleShriek_of_isEmpty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

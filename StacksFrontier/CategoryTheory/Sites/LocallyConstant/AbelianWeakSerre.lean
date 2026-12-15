@@ -220,7 +220,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- Sheafification of presheaves of abelian groups in a universe containing the site, together
 with its left exactness: the site is essentially small in that universe. -/
 theorem hasSheafify_addCommGrp : HasSheafify J AddCommGrpCat.{max u v w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v w, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v w, v, u} J
 
 attribute [local instance] hasSheafify_addCommGrp hasSheafCompose_intCoefficients
   preservesSheafification_intCoefficients hasSheafCompose_forget₂_int
@@ -437,8 +437,8 @@ local value itself. Part (3) over `ℤ` is however what the proof reduces to, to
 local annihilation invariant `Stacks.ConstantSheaf.IsLocallyAnnihilated`. -/
 @[stacks 093U "finite_abelian", sga "4 IX 2.1" "(ii) ker/coker, (iii)"]
 theorem isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf :
-    (isFiniteLocallyConstantAbelianSheaf.{v, u, w} J).IsWeakSerreClass := by
-  apply (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (isFiniteLocallyConstantAbelianSheaf.{v, u, w} J)) := by
+  apply (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
   refine ⟨⟨0, isFiniteLocallyConstant_zero J⟩, ?_⟩
   intro S hS h₀ h₁ h₃ h₄
   have := intSheaf_isEquivalence.{v, u, w} J
@@ -446,14 +446,14 @@ theorem isWeakSerreClass_isFiniteLocallyConstantAbelianSheaf :
   apply isFiniteLocallyConstant_of_isFiniteTypeLocallyConstantModuleSheaf J (S.obj' 2)
   · let P : ObjectProperty (Sheaf J (ModuleCat.{max u v w} ℤ)) :=
       IsFiniteTypeLocallyConstantModuleSheaf.{v, u, w} J ℤ
-    have : P.IsWeakSerreClass :=
+    have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
       isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf.{v, u, w} J ℤ
-    exact P.prop_obj₂_of_exact ((intSheaf.{v, u, w} J).mapComposableArrows 4 |>.obj S)
+    exact (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P ((intSheaf.{v, u, w} J).mapComposableArrows 4 |>.obj S)
       (mapComposableArrows_exact (intSheaf.{v, u, w} J) S hS)
       (isFiniteTypeLocallyConstantModuleSheaf_intSheaf J _ h₀)
       (isFiniteTypeLocallyConstantModuleSheaf_intSheaf J _ h₁)
       (isFiniteTypeLocallyConstantModuleSheaf_intSheaf J _ h₃)
-      (isFiniteTypeLocallyConstantModuleSheaf_intSheaf J _ h₄)
+      (isFiniteTypeLocallyConstantModuleSheaf_intSheaf J _ h₄))
   · exact isLocallyAnnihilated_of_exact J (hS.sc' 1 2 3) (hS.exact' 1 2 3)
       (isLocallyAnnihilated_of_isFiniteLocallyConstant J _ h₁)
       (isLocallyAnnihilated_of_isFiniteLocallyConstant J _ h₃)

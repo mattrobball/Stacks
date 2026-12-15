@@ -33,7 +33,8 @@ derived-complete objects, is the adic completion of its cohomology.
 * [The Stacks Project, Tag 0A06](https://stacks.math.columbia.edu/tag/0A06)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,7 +50,7 @@ noncomputable section
 
 private theorem kFlat_single {A : Type u} [CommRing A]
     (M : ModuleCat.{u} A) [Module.Flat A M] :
-    ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj M).KFlat := by
+    (Stacks.CochainComplex.KFlat ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj M)) := by
   let S := (CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj M
   have (n : ℤ) : Module.Flat A (S.X n) := by
     by_cases hn : n = 0
@@ -70,7 +71,7 @@ private theorem homology_tensor_single_flat {A : Type u} [CommRing A]
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K ⊗ M) := by
   obtain ⟨P, f, hPL, _, hf, _⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage K)
-  have hP : P.KFlat := hPL
+  have hP : (Stacks.CochainComplex.KFlat P) := hPL
   have := hf
   let e : DerivedCategory.Q.obj P ≅ K :=
     asIso (DerivedCategory.Q.map f) ≪≫ DerivedCategory.Q.objObjPreimageIso K
@@ -135,7 +136,7 @@ end Truncation
 
 section Completion
 
-open CategoryTheory.MonoidalCategory CategoryTheory.Pretriangulated
+open CategoryTheory.MonoidalCategory _root_.CategoryTheory.Pretriangulated
 attribute [local instance] HasDerivedCategory.standard
 noncomputable section
 
@@ -154,7 +155,7 @@ private theorem completion_single_ring
         fun L ↦ IsDerivedComplete I L).FullSubcategory)
     (adj : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
       fun L ↦ IsDerivedComplete I L).ι)
-    (hC : ∀ K, IsDerivedLimit
+    (hC : ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K) (C.obj K).obj) :
     Nonempty ((C.obj ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
       (ModuleCat.of A A))).obj ≅
@@ -176,7 +177,7 @@ private theorem completion_pseudoCoherent
         fun L ↦ IsDerivedComplete I L).FullSubcategory)
     (adj : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
       fun L ↦ IsDerivedComplete I L).ι)
-    (hC : ∀ K, IsDerivedLimit
+    (hC : ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj K) (C.obj K).obj)
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) :
@@ -206,7 +207,7 @@ private theorem derivedComplete_stableUnderShift
     fun M ↦ IsDerivedCompleteModule I M
   obtain ⟨hD, hiff⟩ :=
     AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff.{u, u} A I
-  have : D.IsWeakSerreClass := hD
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass D) := hD
   exact ⟨fun n ↦ ⟨fun K hK ↦ (hiff (K⟦n⟧)).mp fun i ↦ D.prop_of_iso
     (((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).shiftIso n i (n + i) rfl).app K).symm
     ((hiff K).mpr hK (n + i))⟩⟩
@@ -218,7 +219,7 @@ private theorem homology_completion_pseudoCoherent
         fun L ↦ IsDerivedComplete I L).FullSubcategory)
     (adj : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
       fun L ↦ IsDerivedComplete I L).ι)
-    (hC : ∀ K, IsDerivedLimit
+    (hC : ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj K) (C.obj K).obj)
     (K : DerivedCategory (ModuleCat.{u} A))
@@ -243,7 +244,7 @@ private theorem homology_completion_of_le
         fun L ↦ IsDerivedComplete (Ideal.span (Set.range f)) L).FullSubcategory)
     (adj : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
       fun L ↦ IsDerivedComplete (Ideal.span (Set.range f)) L).ι)
-    (hC : ∀ K, IsDerivedLimit
+    (hC : ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit
       (NoetherianAdicCompletion.idealPowerQuotientSystem (Ideal.span (Set.range f)) ⋙
         (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj K) (C.obj K).obj)
     (K : DerivedCategory (ModuleCat.{u} A))
@@ -342,3 +343,4 @@ public theorem derivedCompletion_homology_iso_adicCompletion
 end
 end Completion
 end AdicCompletionCohomology
+end Stacks

@@ -157,13 +157,13 @@ theorem exists_restrict_eq_app {Z X : Scheme.{u}} (i : Z ⟶ X)
 universal differentials of local sections. This is the uniqueness half of the universal
 property of [Stacks, Tag 08RM], read on sections. -/
 theorem relativeDifferentials_hom_ext {Z S : Scheme.{u}} (q : Z ⟶ S) {F : Z.Modules}
-    (g g' : Scheme.Hom.relativeDifferentials q ⟶ F)
+    (g g' : AlgebraicGeometry.Scheme.Hom.relativeDifferentials q ⟶ F)
     (h : ∀ (V : Z.Opens) (t : Γ(Z, V)),
-      (g.val.app (op V)).hom ((Scheme.Hom.universalRelativeDerivation q).d t) =
-        (g'.val.app (op V)).hom ((Scheme.Hom.universalRelativeDerivation q).d t)) :
+      (g.val.app (op V)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d t) =
+        (g'.val.app (op V)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d t)) :
     g = g' := by
-  refine (SheafOfModules.universalDerivation_isUniversal (inverseImageStructureMap q) F
-    ((Scheme.Hom.universalRelativeDerivation q).postcomp g.val)).unique rfl ?_
+  refine (AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal (AlgebraicGeometry.inverseImageStructureMap q) F
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).postcomp g.val)).unique rfl ?_
   apply PresheafOfModulesOfCommRing.Derivation.ext
   ext V t
   exact (h V.unop t).symm
@@ -192,30 +192,30 @@ theorem comp_val_app_hom {M N K : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (U : 
 from `X`. -/
 theorem app_d_app_eq_of_comp_eq (i : Z ⟶ X) (p : X ⟶ S) {F : Z.Modules}
     (hcomm : i ≫ p = (i ≫ p) ≫ 𝟙 S)
-    {g g' : Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F}
-    (hgg : Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm ≫ g =
-      Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm ≫ g')
+    {g g' : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F}
+    (hgg : AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm ≫ g =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm ≫ g')
     (U : X.Opens) (x : Γ(X, U)) :
     (g.val.app (op (i ⁻¹ᵁ U))).hom
-        ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) =
       (g'.val.app (op (i ⁻¹ᵁ U))).hom
-        ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) := by
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) := by
   have h := congrArg (fun c => (Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv
-    (Scheme.Hom.relativeDifferentials p) F c) hgg
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) F c) hgg
   simp only [Adjunction.homEquiv_naturality_right] at h
-  have h2 := congrArg (fun φ : Scheme.Hom.relativeDifferentials p ⟶
+  have h2 := congrArg (fun φ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials p ⟶
       (Scheme.Modules.pushforward i).obj F =>
-      (φ.val.app (op U)).hom ((Scheme.Hom.universalRelativeDerivation p).d x)) h
-  have key : ∀ gg : Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F,
+      (φ.val.app (op U)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d x)) h
+  have key : ∀ gg : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F,
       ((((Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv
-            (Scheme.Hom.relativeDifferentials p) (Scheme.Hom.relativeDifferentials (i ≫ p))
-            (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm)) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm)) ≫
           (Scheme.Modules.pushforward i).map gg).val.app (op U)).hom
-        ((Scheme.Hom.universalRelativeDerivation p).d x) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d x) =
       (gg.val.app (op (i ⁻¹ᵁ U))).hom
-        ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) := fun gg => by
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x)) := fun gg => by
     refine (comp_val_app_hom _ _ U _).trans ?_
-    rw [Scheme.Hom.relativeDifferentialsMap_app_d]
+    rw [AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d]
     exact pushforward_map_val_app_hom i gg U _
   rwa [← key g, ← key g']
 
@@ -223,28 +223,28 @@ theorem app_d_app_eq_of_comp_eq (i : Z ⟶ X) (p : X ⟶ S) {F : Z.Modules}
 surjective on stalks. -/
 theorem epi_relativeDifferentialsMap (i : Z ⟶ X) [SurjectiveOnStalks i] (p : X ⟶ S)
     (hcomm : i ≫ p = (i ≫ p) ≫ 𝟙 S) :
-    Epi (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm) := by
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) hcomm) := by
   refine ⟨fun {F} g g' hgg => relativeDifferentials_hom_ext (i ≫ p) g g' fun V t => ?_⟩
   refine TopCat.Presheaf.IsSheaf.section_ext (Scheme.Modules.isSheaf F) (U := op V) ?_
   intro z hz
   obtain ⟨U, W, hWV, hWU, x, hzW, he⟩ := exists_restrict_eq_app i t z hz
   refine ⟨W, hWV, hzW, ?_⟩
-  have step : ∀ (gg : Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F) {V' : Z.Opens}
+  have step : ∀ (gg : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F) {V' : Z.Opens}
       (h : W ≤ V') (s : Γ(Z, V')),
       (F.val.map (homOfLE h).op).hom
-          ((gg.val.app (op V')).hom ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d s)) =
+          ((gg.val.app (op V')).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d s)) =
         (gg.val.app (op W)).hom
-          ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d
             (Z.presheaf.map (homOfLE h).op s)) := fun gg V' h s =>
     (PresheafOfModules.naturality_apply gg.val (homOfLE h).op _).symm.trans
       (congrArg (fun y => (gg.val.app (op W)).hom y)
-        ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d_map (homOfLE h).op s).symm)
-  have key : ∀ gg : Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F,
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d_map (homOfLE h).op s).symm)
+  have key : ∀ gg : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) ⟶ F,
       (F.val.map (homOfLE hWV).op).hom
-          ((gg.val.app (op V)).hom ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d t)) =
+          ((gg.val.app (op V)).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d t)) =
         (F.val.map (homOfLE hWU).op).hom
           ((gg.val.app (op (i ⁻¹ᵁ U))).hom
-            ((Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x))) := fun gg => by
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ p)).d ((i.app U) x))) := fun gg => by
     rw [step gg hWV, step gg hWU, he]
   exact (key g).trans
     ((congrArg (fun y => (F.val.map (homOfLE hWU).op).hom y)
@@ -255,7 +255,7 @@ schemes over `S`, the canonical map `i^*Ω_{X/S} ⟶ Ω_{Z/S}` of [Stacks, Tag 0
 epimorphism, so the conormal sequence of `i` ends in zero. -/
 @[stacks 01UZ "exactness at the right term", instance, ega "IV 16.4.21" "→ 0 (surjectivity)"]
 theorem differentialsMapOver_epi (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S) :
-    Epi (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
   epi_relativeDifferentialsMap i p _
 
 end Transfer
@@ -299,7 +299,7 @@ variable {Z W S : Scheme.{u}}
 `𝒪_Z`-module, the assignment `f ↦ D f` is an `𝒪_W`-linear map out of the defining ideal sheaf
 of `j`. -/
 noncomputable def idealDerivationHom (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
-    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       ((Scheme.Modules.pushforward j).obj F)) :
     ((definingIdealOfHom j).toSheafOfModules : W.Modules) ⟶
       (Scheme.Modules.pushforward j).obj F :=
@@ -318,7 +318,7 @@ noncomputable def idealDerivationHom (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
 /-- On sections, the restriction of a derivation to the defining ideal sheaf is the
 derivation. -/
 theorem idealDerivationHom_val_app (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
-    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       ((Scheme.Modules.pushforward j).obj F)) (V : (Opens W)ᵒᵖ)
     (f : (definingIdealOfHom j).toSheafOfModules.val.obj V) :
     ((idealDerivationHom j q F D).val.app V).hom f = D.d f.val :=
@@ -332,10 +332,10 @@ pulling it back along the closed factor and using `j^*ι^* ≅ (j ≫ ι)^* = i^
 identification. -/
 noncomputable def coborderPullbackDifferentialsIso :
     (Scheme.Modules.pullback i.liftCoborder).obj
-        (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≅
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≅
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   (Scheme.Modules.pullback i.liftCoborder).mapIso
-      (asIso (Scheme.Hom.relativeDifferentialsMap i.coborderRange.ι p
+      (asIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.coborderRange.ι p
         (i.coborderRange.ι ≫ p) (𝟙 S) (by simp))).symm ≪≫
     (Scheme.Modules.pullbackComp i.liftCoborder i.coborderRange.ι).app _ ≪≫
     (Scheme.Modules.pullbackCongr i.liftCoborder_ι).app _
@@ -345,10 +345,10 @@ values in the pushforward of `i^*Ω_{X/S}`: the universal derivation of `W` over
 by the unit of `j^* ⊣ j_*` and the identification `j^*Ω_{W/S} ≅ i^*Ω_{X/S}`. -/
 noncomputable def conormalDerivation :
     AlgebraicGeometry.SheafOfModules.SheafDerivation
-      (inverseImageStructureMap (i.coborderRange.ι ≫ p))
+      (AlgebraicGeometry.inverseImageStructureMap (i.coborderRange.ι ≫ p))
       ((Scheme.Modules.pushforward i.liftCoborder).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p))) :=
-  (Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).postcomp
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))) :=
+  (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).postcomp
     ((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app _ ≫
       (Scheme.Modules.pushforward i.liftCoborder).map
         (coborderPullbackDifferentialsIso i p).hom).val
@@ -358,7 +358,7 @@ section `f` of the defining ideal sheaf of the closed factor to `1 ⊗ d f`. -/
 noncomputable def conormalDifferentialTranspose :
     ((definingIdeal i).toSheafOfModules : (i.coborderRange.toScheme).Modules) ⟶
       (Scheme.Modules.pushforward i.liftCoborder).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) :=
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) :=
   idealDerivationHom i.liftCoborder (i.coborderRange.ι ≫ p) _ (conormalDerivation i p)
 
 /-- On sections the transpose of the first arrow is `f ↦ 1 ⊗ d f`: the universal differential
@@ -367,10 +367,10 @@ theorem conormalDifferentialTranspose_val_app (V : (Opens i.coborderRange.toSche
     (f : (definingIdeal i).toSheafOfModules.val.obj V) :
     ((conormalDifferentialTranspose i p).val.app V).hom f =
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
           (Scheme.Modules.pushforward i.liftCoborder).map
             (coborderPullbackDifferentialsIso i p).hom).val.app V).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
   rfl
 
 /-- **[Stacks, Tag 01UZ], the first arrow.** For an immersion `i : Z ⟶ X` of schemes over `S`,
@@ -379,7 +379,7 @@ the map carrying a section `f` of the defining ideal sheaf of the closed factor 
 @[stacks 01UZ "the first arrow"]
 noncomputable def conormalDifferential :
     (conormalSheaf i : Z.Modules) ⟶
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).homEquiv _ _).symm
     (conormalDifferentialTranspose i p)
 
@@ -397,7 +397,7 @@ theorem conormalComparison_comp_conormalDifferential :
 composite with the canonical map `ℐ ⟶ j_*𝒞_{Z/X}` is `f ↦ 1 ⊗ d f` is the first arrow. -/
 theorem conormalDifferential_unique
     (h : (conormalSheaf i : Z.Modules) ⟶
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p))
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))
     (hh : conormalComparison i ≫ (modulePushforward i.liftCoborder.toLRSHom.toShHom).map h =
       conormalDifferentialTranspose i p) :
     h = conormalDifferential i p :=
@@ -414,12 +414,12 @@ theorem liftCoborder_comp_coborderRange_ι_comp :
 arrow of the immersion.** -/
 theorem coborderPullbackDifferentialsIso_inv_comp :
     (coborderPullbackDifferentialsIso i p).inv ≫
-        Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
           (𝟙 S) (liftCoborder_comp_coborderRange_ι_comp i p) =
-      Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) := by
-  have hι := Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) := by
+  have hι := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
     i.coborderRange.ι p (i.coborderRange.ι ≫ p) (𝟙 S) (by simp)
-  have hj := Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
+  have hj := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap
     i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p) (𝟙 S)
     (liftCoborder_comp_coborderRange_ι_comp i p)
   refine Eq.trans ?_ (((hι.comp hj).congr_left i.liftCoborder_ι).eq_relativeDifferentialsMap
@@ -429,8 +429,8 @@ theorem coborderPullbackDifferentialsIso_inv_comp :
 /-- The same identity read on the other side of the comparison isomorphism. -/
 theorem coborderPullbackDifferentialsIso_hom_comp :
     (coborderPullbackDifferentialsIso i p).hom ≫
-        Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) =
-      Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
         (𝟙 S) (liftCoborder_comp_coborderRange_ι_comp i p) := by
   rw [← coborderPullbackDifferentialsIso_inv_comp i p, Iso.hom_inv_id_assoc]
 
@@ -438,13 +438,13 @@ theorem coborderPullbackDifferentialsIso_hom_comp :
 the second arrow of the closed factor: both carry `d a` to `d (j^♯ a)`. -/
 theorem unit_comp_coborderPullbackDifferentialsIso_comp :
     ((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-        (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
       (Scheme.Modules.pushforward i.liftCoborder).map
         (coborderPullbackDifferentialsIso i p).hom) ≫
       (Scheme.Modules.pushforward i.liftCoborder).map
-        (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) =
     (Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).homEquiv _ _
-      (Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
         (𝟙 S) (liftCoborder_comp_coborderRange_ι_comp i p)) := by
   rw [Category.assoc, ← Functor.map_comp, coborderPullbackDifferentialsIso_hom_comp,
     Adjunction.homEquiv_unit]
@@ -456,21 +456,21 @@ theorem conormalDifferentialTranspose_comp_val_app_eq_zero
     (V : Opens i.coborderRange.toScheme)
     (f : (definingIdeal i).toSheafOfModules.val.obj (op V)) :
     ((conormalDifferentialTranspose i p ≫ (Scheme.Modules.pushforward i.liftCoborder).map
-        (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))).val.app
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))).val.app
       (op V)).hom f = 0 := by
   have h1 : ((conormalDifferentialTranspose i p ≫
         (Scheme.Modules.pushforward i.liftCoborder).map
-          (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))).val.app
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))).val.app
         (op V)).hom f =
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).homEquiv _ _
-        (Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
           (𝟙 S) (liftCoborder_comp_coborderRange_ι_comp i p))).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
     congrArg (fun m => (m.val.app (op V)).hom
-      ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val))
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val))
       (unit_comp_coborderPullbackDifferentialsIso_comp i p)
   rw [h1]
-  refine Eq.trans (Scheme.Hom.relativeDifferentialsMap_app_d (f := i.liftCoborder)
+  refine Eq.trans (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (f := i.liftCoborder)
     (p := i.coborderRange.ι ≫ p) (p' := i ≫ p) (𝟙 S)
     (liftCoborder_comp_coborderRange_ι_comp i p) V f.val) ?_
   rw [show (i.liftCoborder.app V).hom f.val = 0 from f.property]
@@ -480,17 +480,17 @@ theorem conormalDifferentialTranspose_comp_val_app_eq_zero
 zero morphism. -/
 theorem conormalDifferentialTranspose_comp_eq :
     conormalDifferentialTranspose i p ≫ (Scheme.Modules.pushforward i.liftCoborder).map
-        (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) =
       conormalComparison i ≫ (modulePushforward i.liftCoborder.toLRSHom.toShHom).map
         (0 : (Scheme.Modules.pullback i.liftCoborder).obj ((definingIdeal i).toSheafOfModules) ⟶
-          Scheme.Hom.relativeDifferentials (i ≫ p)) := by
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p)) := by
   ext V f
   obtain ⟨V⟩ := V
   refine (conormalDifferentialTranspose_comp_val_app_eq_zero i p V f).trans ?_
   refine Eq.symm (Eq.trans (congrArg (fun m => ((conormalComparison i ≫ m).val.app (op V)).hom f)
     (Functor.map_zero (modulePushforward i.liftCoborder.toLRSHom.toShHom)
       ((Scheme.Modules.pullback i.liftCoborder).obj ((definingIdeal i).toSheafOfModules))
-      (Scheme.Hom.relativeDifferentials (i ≫ p)))) ?_)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p)))) ?_)
   rfl
 
 /-- **[Stacks, Tag 01UZ], the two arrows form a complex.** The composite
@@ -498,20 +498,20 @@ theorem conormalDifferentialTranspose_comp_eq :
 of the ideal sheaf to `1 ⊗ d f`, and the second carries that to `d (i^♯ f) = 0`. -/
 theorem conormalDifferential_comp_relativeDifferentialsMap :
     conormalDifferential i p ≫
-        Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) =
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp) =
       (0 : (Scheme.Modules.pullback i.liftCoborder).obj ((definingIdeal i).toSheafOfModules) ⟶
-        Scheme.Hom.relativeDifferentials (i ≫ p)) :=
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p)) :=
   (existsUnique_hom_conormalComparison i _).unique
     (by
       refine Eq.trans ?_ (conormalDifferentialTranspose_comp_eq i p)
       refine Eq.trans (congrArg (fun m => conormalComparison i ≫ m)
         ((modulePushforward i.liftCoborder.toLRSHom.toShHom).map_comp
           (conormalDifferential i p)
-          (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)))) ?_
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)))) ?_
       refine Eq.trans (Category.assoc _ _ _).symm ?_
       exact congrArg
         (fun m => m ≫ (modulePushforward i.liftCoborder.toLRSHom.toShHom).map
-          (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)))
         (conormalComparison_comp_conormalDifferential i p))
     rfl
 
@@ -519,7 +519,7 @@ theorem conormalDifferential_comp_relativeDifferentialsMap :
 short complex `𝒞_{Z/X} ⟶ i^*Ω_{X/S} ⟶ Ω_{Z/S}` of `𝒪_Z`-modules. -/
 noncomputable def conormalShortComplex : ShortComplex Z.Modules :=
   ShortComplex.mk (conormalDifferential i p)
-    (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp))
     (conormalDifferential_comp_relativeDifferentialsMap i p)
 
 /-- **The conormal sequence ends in zero**: the second arrow of
@@ -549,20 +549,20 @@ conormal sheaf of the immersion to the pullback of the relative differentials of
 scheme. -/
 noncomputable example {Z X S : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S) :
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf i : Z.Modules) ⟶
-      (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) :=
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   conormalDifferential i p
 
 /-- `01UZ "the functorial second arrow"`: the second arrow of the conormal sequence is the
 canonical map of [Stacks, Tag 01UV] for the square over the identity of `S`. -/
 noncomputable example {Z X S : Scheme.{u}} (i : Z ⟶ X) (p : X ⟶ S) :
-    (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p) ⟶
-      Scheme.Hom.relativeDifferentials (i ≫ p) :=
-  Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)
+    (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)
 
 /-- `01UZ "exactness at the right term"`: the canonical map from pulled-back relative
 differentials of `X` to relative differentials of `Z` is an epimorphism. -/
 example {Z X S : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S) :
-    Epi (Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
+    Epi (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i p (i ≫ p) (𝟙 S) (by simp)) :=
   differentialsMapOver_epi i p
 
 end Stacks.ConormalSequenceRight

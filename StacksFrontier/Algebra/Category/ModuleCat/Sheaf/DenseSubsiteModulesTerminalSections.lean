@@ -36,7 +36,7 @@ def terminalSectionsEquiv (hT : IsTerminal T) (N : SheafOfModules.{w} R) :
     N.val.obj (op T) ≃ ((moduleRestriction J K v R).obj N).sections :=
   haveI := Functor.IsDenseSubsite.isCoverDense J K v
   haveI := Functor.IsDenseSubsite.isLocallyFull J K v
-  Functor.IsCoverDense.terminalSectionsEquiv v K
+  CategoryTheory.Functor.IsCoverDense.terminalSectionsEquiv v K
     ((sheafCompose K (forget AddCommGrpCat.{w})).obj ((SheafOfModules.toSheaf R).obj N)) hT
 
 /-- The component at `Y` of the global section `terminalSectionsEquiv J K v R hT N x` is the

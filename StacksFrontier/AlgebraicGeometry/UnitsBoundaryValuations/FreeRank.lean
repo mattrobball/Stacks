@@ -159,7 +159,7 @@ closed for want of anything to close.  This is the shape of normality that
 `AlgebraicGeometry.exists_germ_top_eq_of_forall_zero_le_ord` asks for, whereas
 `AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal` supplies it only over the *nonempty*
 affine opens, where the ring of sections is a domain. -/
-theorem isIntegrallyClosed_sections_affineOpens (Y : Scheme.{u}) [IsIntegral Y]
+theorem isIntegrallyClosed_sections_affineOpens (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     [AlgebraicGeometry.IsNormal Y] (U : Y.affineOpens) : IsIntegrallyClosed Γ(Y, U.val) := by
   by_cases hne : Nonempty U.val
   · exact (AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal Y).mp inferInstance U hne
@@ -172,7 +172,7 @@ theorem isIntegrallyClosed_sections_affineOpens (Y : Scheme.{u}) [IsIntegral Y]
     infer_instance
 
 /-- The generic point of an integral scheme lies in every nonempty open subscheme. -/
-private theorem genericPoint_mem_of_nonempty {Y : Scheme.{u}} [IsIntegral Y] (V : Y.Opens)
+private theorem genericPoint_mem_of_nonempty {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (V : Y.Opens)
     [Nonempty V] : genericPoint Y ∈ V :=
   ((genericPoint_spec Y).mem_open_set_iff V.isOpen).mpr (by simpa using ‹Nonempty V›)
 

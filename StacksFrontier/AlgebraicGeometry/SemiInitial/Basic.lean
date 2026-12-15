@@ -42,6 +42,7 @@ affine charts of the factorization.
 * [Stacks Project, Tag 0H3N](https://stacks.math.columbia.edu/tag/0H3N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -49,36 +50,37 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Passing to global sections preserves dominance when source and target are
 quasi-compact. -/
 theorem specMap_appTop_isDominant
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [CompactSpace Y] [CompactSpace X]
-    [IsDominant f] : IsDominant (Scheme.Spec.map f.appTop.op) := by
-  have hcomp : IsDominant (f ≫ X.toSpecΓ) := inferInstance
-  rw [Scheme.toSpecΓ_naturality f] at hcomp
-  have : IsDominant (Y.toSpecΓ ≫ Scheme.Spec.map f.appTop.op) := hcomp
-  exact IsDominant.of_comp Y.toSpecΓ (Scheme.Spec.map f.appTop.op)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [CompactSpace Y] [CompactSpace X]
+    [AlgebraicGeometry.IsDominant f] : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map f.appTop.op) := by
+  have hcomp : AlgebraicGeometry.IsDominant (f ≫ X.toSpecΓ) := inferInstance
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality f] at hcomp
+  have : AlgebraicGeometry.IsDominant (Y.toSpecΓ ≫ AlgebraicGeometry.Scheme.Spec.map f.appTop.op) := hcomp
+  exact AlgebraicGeometry.IsDominant.of_comp Y.toSpecΓ (AlgebraicGeometry.Scheme.Spec.map f.appTop.op)
 
 /-- Restricting a dominant qcqs morphism to the inverse image of an affine open
 still gives a dominant map on the spectra of sections. -/
 theorem affineRestriction_specMap_isDominant
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens) (hU : IsAffineOpen U) :
-    IsDominant (Scheme.Spec.map (f ∣_ U).appTop.op) := by
-  have : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict ‹IsDominant f› U
-  have : IsAffine U := hU
-  have : CompactSpace U.toScheme := Scheme.compactSpace_of_isAffine U.toScheme
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Scheme.Spec.map (f ∣_ U).appTop.op) := by
+  have : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict ‹AlgebraicGeometry.IsDominant f› U
+  have : AlgebraicGeometry.IsAffine U := hU
+  have : CompactSpace U.toScheme := AlgebraicGeometry.Scheme.compactSpace_of_isAffine U.toScheme
   have : CompactSpace (f ⁻¹ᵁ U).toScheme :=
     isCompact_iff_compactSpace.mp (f.isCompact_preimage hU.isCompact)
   exact specMap_appTop_isDominant (f ∣_ U)
 
 /-- The local relative-seminormalization factorization over an affine open. -/
 noncomputable def affineSemiNormalizationFactorization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens) (hU : IsAffineOpen U) :
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     SubintegralFactorization (f ∣_ U) where
-  middle := Spec (affineSemiNormalizationAlgebra f U hU)
+  middle := AlgebraicGeometry.Spec (affineSemiNormalizationAlgebra f U hU)
   toMiddle := affineSemiNormalizationFromSource f U hU
   toBase := affineSemiNormalizationToBase f U hU
   fac := affineSemiNormalization_fac f U hU
@@ -94,10 +96,10 @@ theorem relativeSeminormalization_localization_adjoin
     [Algebra B Bₛ] [IsLocalization (S.map (algebraMap A B)) Bₛ]
     [Algebra A Bₛ] [IsScalarTower A B Bₛ]
     [Algebra Aₛ Bₛ] [IsScalarTower A Aₛ Bₛ]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hdomₛ : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdomₛ : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
     Algebra.adjoin Aₛ
       (algebraMap B Bₛ '' relativeSeminormalization A B hdom) =
         relativeSeminormalization Aₛ Bₛ hdomₛ := by
@@ -135,17 +137,17 @@ theorem relativeSeminormalization_localization_specMap_base
     [Algebra B Bₛ] [IsLocalization (S.map (algebraMap A B)) Bₛ]
     [Algebra A Bₛ] [IsScalarTower A B Bₛ]
     [Algebra Aₛ Bₛ] [IsScalarTower A Aₛ Bₛ]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hdomₛ : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdomₛ : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
     relativeSeminormalization_localization_specMap
         A B Aₛ Bₛ S hdom hdomₛ ≫
-      Scheme.Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap A (relativeSeminormalization A B hdom))).op =
-    Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap Aₛ (relativeSeminormalization Aₛ Bₛ hdomₛ))).op ≫
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op := by
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op := by
   have h : CommRingCat.ofHom (algebraMap A
       (relativeSeminormalization A B hdom)) ≫
       CommRingCat.ofHom (relativeSeminormalization_localization_algHom
@@ -156,9 +158,9 @@ theorem relativeSeminormalization_localization_specMap_base
     rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     exact congrArg CommRingCat.ofHom
       (relativeSeminormalization_localization_algHom_base A B Aₛ Bₛ S hdom hdomₛ)
-  simpa only [op_comp, Scheme.Spec.map_comp,
+  simpa only [op_comp, AlgebraicGeometry.Scheme.Spec.map_comp,
     relativeSeminormalization_localization_specMap] using
-      congrArg (fun q => Scheme.Spec.map q.op) h
+      congrArg (fun q => AlgebraicGeometry.Scheme.Spec.map q.op) h
 
 /-- Localizing an affine chart of the base gives a pullback square on the
 relative-seminormalization charts. -/
@@ -169,18 +171,18 @@ theorem relativeSeminormalization_localization_specMap_isPullback
     [Algebra B Bₛ] [IsLocalization (S.map (algebraMap A B)) Bₛ]
     [Algebra A Bₛ] [IsScalarTower A B Bₛ]
     [Algebra Aₛ Bₛ] [IsScalarTower A Aₛ Bₛ]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hdomₛ : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdomₛ : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
     IsPullback
       (relativeSeminormalization_localization_specMap
         A B Aₛ Bₛ S hdom hdomₛ)
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ
         (relativeSeminormalization Aₛ Bₛ hdomₛ))).op)
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A
         (relativeSeminormalization A B hdom))).op)
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op) := by
   let E := relativeSeminormalization A B hdom
   let Eₛ := relativeSeminormalization Aₛ Bₛ hdomₛ
   let j := (relativeSeminormalization_localization_algHom
@@ -198,7 +200,7 @@ theorem relativeSeminormalization_localization_specMap_isPullback
       (CommRingCat.ofHom (algebraMap Aₛ Eₛ)) :=
     CommRingCat.isPushout_of_isLocalization (algebraMap A E) (algebraMap Aₛ Eₛ) hbase.symm S
   simpa [relativeSeminormalization_localization_specMap, j, E, Eₛ] using
-    isPullback_SpecMap_of_isPushout (CommRingCat.ofHom (algebraMap A E))
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout (CommRingCat.ofHom (algebraMap A E))
       (CommRingCat.ofHom (algebraMap A Aₛ)) (CommRingCat.ofHom j)
       (CommRingCat.ofHom (algebraMap Aₛ Eₛ)) hpush
 
@@ -212,26 +214,27 @@ theorem relativeSeminormalization_basicOpen_specMap_isOpenImmersion
       [IsLocalization ((Submonoid.powers r).map (algebraMap A B)) Bₛ]
     [Algebra A Bₛ] [IsScalarTower A B Bₛ]
     [Algebra Aₛ Bₛ] [IsScalarTower A Aₛ Bₛ]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
-    (hdomₛ : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
-    IsOpenImmersion (relativeSeminormalization_localization_specMap
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdomₛ : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap Aₛ Bₛ)).op)) :
+    AlgebraicGeometry.IsOpenImmersion (relativeSeminormalization_localization_specMap
       A B Aₛ Bₛ (Submonoid.powers r) hdom hdomₛ) := by
-  have hbase : IsOpenImmersion
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op) :=
-    IsOpenImmersion.of_isLocalization r
+  have hbase : AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A Aₛ)).op) :=
+    AlgebraicGeometry.IsOpenImmersion.of_isLocalization r
   exact MorphismProperty.of_isPullback
     (relativeSeminormalization_localization_specMap_isPullback
       A B Aₛ Bₛ (Submonoid.powers r) hdom hdomₛ).flip hbase
 
 /-- A quasi-compact, quasi-separated, dominant morphism of schemes has an initial subintegral
 factorization (the `semi_initial` assertion of Tag 0H3N). -/
-example {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] :
+example {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] :
     ∃ F : SubintegralFactorization f, Nonempty (Limits.IsInitial F) :=
   exists_initial_subintegralFactorization f
 
 end AlgebraicGeometry
 
 end
+end Stacks

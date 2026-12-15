@@ -45,10 +45,11 @@ the axiom AB4*.
 * [Stacks Project, Tag 0947](https://stacks.math.columbia.edu/tag/0947)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  AlgebraicGeometry AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -65,7 +66,7 @@ private lemma isDerivedLimit_map_of_preservesProduct
     (F : ℕᵒᵖ ⥤ C) [HasProduct fun n : ℕ => F.obj ⟨n⟩]
     [PreservesLimit (Discrete.functor (fun n : ℕ => F.obj ⟨n⟩)) G]
     [HasProduct fun n : ℕ => (F ⋙ G).obj ⟨n⟩]
-    (L : C) (hL : IsDerivedLimit F L) : IsDerivedLimit (F ⋙ G) (G.obj L) := by
+    (L : C) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) : CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ G) (G.obj L) := by
   let : HasProduct (fun n : ℕ => G.obj (F.obj ⟨n⟩)) :=
     (inferInstance : HasProduct fun n : ℕ => (F ⋙ G).obj ⟨n⟩)
   obtain ⟨p, δ, hT⟩ := hL
@@ -84,7 +85,7 @@ private lemma isDerivedLimit_map_of_preservesProduct
     rw [← G.map_comp, Pi.lift_comp_π, G.map_sub, G.map_comp, ← Category.assoc,
       piComparison_comp_π]
   refine ⟨G.map p ≫ e.hom, e.inv ≫ G.map δ ≫ (G.commShiftIso (1 : ℤ)).hom.app L, ?_⟩
-  apply isomorphic_distinguished _ (G.map_distinguished _ hT)
+  apply Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT)
   refine Triangle.isoMk _ _ (Iso.refl _) e.symm e.symm ?_ ?_ ?_
   · change (G.map p ≫ e.hom) ≫ e.inv = 𝟙 _ ≫ G.map p
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, Category.id_comp]
@@ -134,7 +135,7 @@ private theorem isDerivedCompleteAt_of_isDerivedLimit
     [Linear A C] [HasZeroObject C] [HasShift C ℤ]
     [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
     [HasProductsOfShape ℕ C] [(shiftFunctor C (1 : ℤ)).Linear A]
-    (F : ℕᵒᵖ ⥤ C) (L : C) (hL : IsDerivedLimit F L) {f : A}
+    (F : ℕᵒᵖ ⥤ C) (L : C) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) {f : A}
     (hF : ∀ n : ℕ, IsDerivedCompleteAt (F.obj ⟨n⟩) f) :
     IsDerivedCompleteAt L f := by
   obtain ⟨_, _, hT⟩ := hL
@@ -155,7 +156,7 @@ private theorem nonempty_homologyZero_iso_limit_of_isDerivedLimit
     {A : Type*} [Category A] [Abelian A] [HasProductsOfShape ℕ A]
     [HasExactLimitsOfShape (Discrete ℕ) A] [HasLimitsOfShape ℕᵒᵖ A] [HasDerivedCategory A]
     [HasProductsOfShape ℕ (DerivedCategory A)] (F : ℕᵒᵖ ⥤ A) (L : DerivedCategory A)
-    (hL : IsDerivedLimit (F ⋙ DerivedCategory.singleFunctor A 0) L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.singleFunctor A 0) L) :
     Nonempty ((DerivedCategory.homologyFunctor A 0).obj L ≅ limit F) := by
   let K : ℕᵒᵖ ⥤ DerivedCategory A := F ⋙ DerivedCategory.singleFunctor A 0
   obtain ⟨_, _, _, hs⟩ := DerivedCategory.isDerivedLimit_homology_shortExact K L hL
@@ -218,7 +219,7 @@ public theorem isDerivedComplete_limit_of_slicedObjectsSituation
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   let K : ℕᵒᵖ ⥤ DerivedCategory A :=
     F ⋙ DerivedCategory.singleFunctor A 0
-  obtain ⟨L, hL⟩ := exists_isDerivedLimit K
+  obtain ⟨L, hL⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit K
   have hLcomplete : AlgebraicGeometry.RingedSite.IsDerivedComplete X I L := by
     apply (isDerivedComplete_iff_derivedSections_of_slicedObjectsSituation X hX I L).mpr
     intro U hU
@@ -244,7 +245,7 @@ public theorem isDerivedComplete_limit_of_slicedObjectsSituation
     let D := G.mapDerivedCategory
     let : PreservesLimitsOfShape (Discrete ℕ) G := inferInstance
     let : PreservesLimitsOfShape (Discrete ℕ) D :=
-      Functor.preservesProducts_mapDerivedCategory ℕ G
+      CategoryTheory.Functor.preservesProducts_mapDerivedCategory ℕ G
     let : PreservesLimit (Discrete.functor (fun n : ℕ => K.obj ⟨n⟩)) D := inferInstance
     refine ⟨inferInstance, inferInstance, inferInstance, inferInstance, fun f hf => ?_⟩
     refine isDerivedCompleteAt_of_isDerivedLimit (K ⋙ D) (D.obj L)
@@ -264,7 +265,7 @@ public theorem isDerivedComplete_limit_of_slicedObjectsSituation
 public theorem isDerivedComplete_limit
     (X : RingedSite.{u, v, max u v})
     [Small.{v} X.C] [HasSheafify X.J (Type v)]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (F : ℕᵒᵖ ⥤ SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -278,9 +279,10 @@ public theorem isDerivedComplete_limit
         (limit F)) :=
   isDerivedComplete_limit_of_slicedObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) I F hF
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

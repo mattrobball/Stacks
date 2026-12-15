@@ -73,9 +73,10 @@ what `Deformation.Examples.IsFlatGluing` omitted and was made uninhabited by.
 * [Stacks Project, Tag 0E3U](https://stacks.math.columbia.edu/tag/0E3U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -345,3 +346,4 @@ theorem satisfiesRS_schemeMorphismFamilyFunctor :
 end Deformation.Examples
 
 end
+end Stacks

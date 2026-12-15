@@ -37,17 +37,19 @@ core shrinks it again around the same point, so the field-valued point survives 
 neighbourhood the core returns.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -71,11 +73,11 @@ private theorem exists_elementary_chart_factorization
     ∃ (U V₀ : BigFppfOver B S hS) (ι : yoneda.obj U ⟶ Y) (p₀ : V₀ ⟶ Z₀) (α₀ : V₀ ⟶ U)
       (s₀ : FieldValuedPoint.siteObject B S hS (yoneda.obj Z₀) pt ⟶ V₀)
       (v₀ : points B S hS (yoneda.obj V₀)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧
       IsEtale B S hS ι ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map p₀) ∧
       yoneda.map p₀ ≫ g = yoneda.map α₀ ≫ ι ∧
       s₀ ≫ p₀ = pt.siteHom ∧
@@ -91,7 +93,7 @@ private theorem exists_elementary_chart_factorization
   have htk : yoneda.map t ≫ ι = yoneda.map k ≫ g := by
     rw [ht, fieldMorphism_map, hkdef, fieldMorphism_yoneda]
   have hιetP : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ι :=
     presheaf_etale_of_isEtale B S hS hιet
   have hιRep : yoneda.relativelyRepresentable ι := hιetP.rep
@@ -135,7 +137,7 @@ private theorem exists_elementary_chart_factorization
       rw [(BigFppfOver.toScheme B S hS).map_comp]
       have : AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map jW) := hjWopen
-      have : Etale ((BigFppfOver.toScheme B S hS).map (hιRep.snd g)) :=
+      have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hιRep.snd g)) :=
         hιetP.property g (hιRep.fst g) (hιRep.snd g) (hιRep.isPullback g)
       infer_instance)
   · rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, Category.assoc,
@@ -163,32 +165,32 @@ theorem exists_affine_elementary_etale_separation
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (g : yoneda.obj Z₀ ⟶ Y) (hf : IsQuasiCompact B S hS f)
     (z : points B S hS (yoneda.obj Z₀))
-    (T : Set (points B S hS (pullback f g))) (hT : IsClosed T)
-    (hz : z ∉ pointsMap B S hS (pullback f g) (pullback.snd f g) '' T) :
+    (T : Set (points B S hS (Limits.pullback f g))) (hT : IsClosed T)
+    (hz : z ∉ pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) '' T) :
     ∃ (V Z' : BigFppfOver B S hS) (p : yoneda.obj V ⟶ yoneda.obj Z₀) (pV : V ⟶ Z₀)
       (v : points B S hS (yoneda.obj V)) (a : yoneda.obj V ⟶ yoneda.obj Z')
-      (b : yoneda.obj Z' ⟶ Y) (T' : Set (points B S hS (pullback f b)))
-      (r : pullback f (p ≫ g) ⟶ pullback f g) (q : pullback f (p ≫ g) ⟶ pullback f b)
+      (b : yoneda.obj Z' ⟶ Y) (T' : Set (points B S hS (Limits.pullback f b)))
+      (r : Limits.pullback f (p ≫ g) ⟶ Limits.pullback f g) (q : Limits.pullback f (p ≫ g) ⟶ Limits.pullback f b)
       (s : FieldValuedPoint.siteObject B S hS (yoneda.obj Z₀)
         (schemePointRepresentative B S hS Z₀ (pointsToScheme B S hS Z₀ z)) ⟶ V),
       p = yoneda.map pV ∧
       s ≫ pV = (schemePointRepresentative B S hS Z₀ (pointsToScheme B S hS Z₀ z)).siteHom ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') ∧
       IsEtale B S hS p ∧
       pointsMap B S hS (yoneda.obj V) p v = z ∧
       p ≫ g = a ≫ b ∧
       IsLocallyOfFinitePresentation B S hS b ∧
       IsClosed T' ∧
       pointsMap B S hS (yoneda.obj V) a v ∉
-        pointsMap B S hS (pullback f b) (pullback.snd f b) '' T' ∧
+        pointsMap B S hS (Limits.pullback f b) (pullback.snd f b) '' T' ∧
       r ≫ pullback.fst f g = pullback.fst f (p ≫ g) ∧
       r ≫ pullback.snd f g = pullback.snd f (p ≫ g) ≫ p ∧
       IsPullback r (pullback.snd f (p ≫ g)) (pullback.snd f g) p ∧
       q ≫ pullback.fst f b = pullback.fst f (p ≫ g) ∧
       q ≫ pullback.snd f b = pullback.snd f (p ≫ g) ≫ a ∧
-      pointsMap B S hS (pullback f (p ≫ g)) q ''
-        (pointsMap B S hS (pullback f (p ≫ g)) r ⁻¹' T) ⊆ T' := by
+      pointsMap B S hS (Limits.pullback f (p ≫ g)) q ''
+        (pointsMap B S hS (Limits.pullback f (p ≫ g)) r ⁻¹' T) ⊆ T' := by
   classical
   have := subsingleton_toScheme_siteObject B S hS _
     (schemePointRepresentative B S hS Z₀ (pointsToScheme B S hS Z₀ z))
@@ -217,3 +219,4 @@ theorem exists_affine_elementary_etale_separation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

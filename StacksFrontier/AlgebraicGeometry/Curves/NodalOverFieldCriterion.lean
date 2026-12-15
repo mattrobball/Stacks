@@ -78,7 +78,7 @@ theorem forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents (k : Ty
   constructor
   · intro hd W hW
     obtain ⟨Z, hZ, hηZ, hdimZ⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X f
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X f
         hW.1.genericPoint
     have hηW : IsGenericPoint hW.1.genericPoint W :=
       hW.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents W hW)
@@ -89,7 +89,7 @@ theorem forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents (k : Ty
     rw [← hZW, hdimZ, hd]
   · intro hd x
     obtain ⟨Z, hZ, -, hdimZ⟩ :=
-      exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X f x
+      AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X f x
     rw [← hdimZ, hd Z hZ]
 
 /-- **At-worst-nodal of relative dimension one over a field.**
@@ -104,20 +104,20 @@ have dimension one. -/
 theorem isAtWorstNodalOfRelativeDimensionOne_iff_hasAtWorstNodalSingularities (k : Type u)
     [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))] :
-    IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
-      (HasAtWorstNodalSingularities k X ∧ Equidimensional X ∧
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+      (HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
         ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)) := by
   set f := X ↘ Spec (.of k)
   have hfib : ∀ x : X,
       topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) = topologicalKrullDimAt X x :=
-    fun x => topologicalKrullDimAt_fiber_eq_of_field f x
+    fun x => AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_field f x
   have hB := forall_topologicalKrullDimAt_eq_iff_forall_irreducibleComponents k f
     (1 : WithBot ℕ∞)
   have hdim : Nonempty X → (∀ x : X, topologicalKrullDimAt X x = (1 : WithBot ℕ∞)) →
       topologicalKrullDim X = (1 : WithBot ℕ∞) := fun _ hrd => by
-    have hloc : ∀ x : X, localKrullDim X x = (1 : WithBot ℕ∞) := fun x => by
-      simpa only [← topologicalKrullDimAt_eq_localKrullDim] using hrd x
-    rw [topologicalKrullDim_eq_iSup_localKrullDim]
+    have hloc : ∀ x : X, TopologicalSpace.localKrullDim X x = (1 : WithBot ℕ∞) := fun x => by
+      simpa only [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] using hrd x
+    rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
     simp [hloc]
   constructor
   · rintro ⟨⟨hsyn, hrel⟩, hunr⟩
@@ -125,7 +125,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_iff_hasAtWorstNodalSingularities (k
       rw [← hfib x]
       simpa using hrel x
     have hcomp := hB.mp hrd
-    have hequi : Equidimensional X := fun Z hZ W hW => (hcomp Z hZ).trans (hcomp W hW).symm
+    have hequi : TopologicalSpace.Equidimensional X := fun Z hZ W hW => (hcomp Z hZ).trans (hcomp W hW).symm
     refine ⟨?_, hequi, hcomp⟩
     rcases isEmpty_or_nonempty X with hX | hX
     · exact fun x _ => hX.elim x
@@ -133,9 +133,9 @@ theorem isAtWorstNodalOfRelativeDimensionOne_iff_hasAtWorstNodalSingularities (k
         hequi (hdim hX hrd)).mpr ⟨hsyn, hunr⟩
   · rintro ⟨hnodal, hequi, hcomp⟩
     have hrd := hB.mpr hcomp
-    obtain ⟨hsyn, hunr⟩ : Syntomic f ∧ Unramified ((relativeSingularIdeal f).subschemeι ≫ f) := by
+    obtain ⟨hsyn, hunr⟩ : AlgebraicGeometry.Syntomic f ∧ AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι ≫ f) := by
       rcases isEmpty_or_nonempty X with hX | hX
-      · exact ⟨fun x => hX.elim x, ⟨fun z => hX.elim ((relativeSingularIdeal f).subschemeι.base z)⟩⟩
+      · exact ⟨fun x => hX.elim x, ⟨fun z => hX.elim ((AlgebraicGeometry.relativeSingularIdeal f).subschemeι.base z)⟩⟩
       · exact (hasAtWorstNodalSingularities_iff_lci_and_unramified_relativeSingularIdeal k X
           hequi (hdim hX hrd)).mp hnodal
     exact ⟨⟨hsyn, fun x => by simpa using (hfib x).trans (hrd x)⟩, hunr⟩

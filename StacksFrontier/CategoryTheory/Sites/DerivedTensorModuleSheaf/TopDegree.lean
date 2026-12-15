@@ -50,90 +50,90 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 omit [Abelian B] [∀ X, (T.obj X).Additive] in
 /-- The image under `T(-, M)` of the projection `K^b ⟶ coker(K^{b-1} → K^b)` vanishes on the
 image of the differential of the termwise complex `p ↦ T(K^p, M)`. -/
-theorem rowComplex_d_comp_map_pOpcycles (M : B) :
-    (rowComplex T K M).d (b - 1) b ≫ (T.map (K.pOpcycles b)).app M = 0 := by
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.rowComplex_d_comp_map_pOpcycles (M : B) :
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).d (b - 1) b ≫ (T.map (K.pOpcycles b)).app M = 0 := by
   change (T.map (K.d (b - 1) b)).app M ≫ _ = 0
   rw [← NatTrans.comp_app, ← T.map_comp, K.d_pOpcycles, T.map_zero, NatTrans.app_zero]
 
 /-- The map `coker(T(K^{b-1}, M) → T(K^b, M)) ⟶ T(coker(K^{b-1} → K^b), M)` induced by the
 projection `K^b ⟶ coker(K^{b-1} → K^b)`. -/
-def rowOpcyclesToOpcycles (M : B) :
-    (rowComplex T K M).opcycles b ⟶ (T.obj (K.opcycles b)).obj M :=
-  (rowComplex T K M).descOpcycles ((T.map (K.pOpcycles b)).app M) (b - 1) (by simp)
-    (rowComplex_d_comp_map_pOpcycles T K b M)
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles (M : B) :
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).opcycles b ⟶ (T.obj (K.opcycles b)).obj M :=
+  (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).descOpcycles ((T.map (K.pOpcycles b)).app M) (b - 1) (by simp)
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex_d_comp_map_pOpcycles T K b M)
 
 omit [Abelian B] [∀ X, (T.obj X).Additive] in
 /-- `rowOpcyclesToOpcycles` is induced by `T(K^b ⟶ coker(K^{b-1} → K^b), M)`. -/
 @[reassoc (attr := simp)]
-theorem p_rowOpcyclesToOpcycles (M : B) :
-    (rowComplex T K M).pOpcycles b ≫ rowOpcyclesToOpcycles T K b M =
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.p_rowOpcyclesToOpcycles (M : B) :
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).pOpcycles b ≫ Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M =
       (T.map (K.pOpcycles b)).app M :=
   HomologicalComplex.p_descOpcycles _ _ _ _ _
 
 /-- The comparison map `H^b(p ↦ T(K^p, M)) ⟶ T(coker(K^{b-1} → K^b), M)`. -/
-def rowHomologyToOpcycles (M : B) :
-    (rowComplex T K M).homology b ⟶ (T.obj (K.opcycles b)).obj M :=
-  (rowComplex T K M).homologyι b ≫ rowOpcyclesToOpcycles T K b M
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcycles (M : B) :
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).homology b ⟶ (T.obj (K.opcycles b)).obj M :=
+  (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).homologyι b ≫ Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M
 
 /-- The comparison map `rowHomologyToOpcycles` as a natural transformation of functors of the
 coefficients. -/
-def rowHomologyToOpcyclesNatTrans :
-    rowFunctor T K ⋙ HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) b ⟶
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcyclesNatTrans :
+    Stacks.CochainComplex.KFlatBifunctor.rowFunctor T K ⋙ HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) b ⟶
       T.obj (K.opcycles b) where
-  app M := rowHomologyToOpcycles T K b M
+  app M := Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcycles T K b M
   naturality {M M'} g := by
-    have h₁ := HomologicalComplex.homologyι_naturality (K := rowComplex T K M)
-      (L := rowComplex T K M') (rowComplexMapRight T K g) b
-    have h₂ : HomologicalComplex.opcyclesMap (rowComplexMapRight T K g) b ≫
-        rowOpcyclesToOpcycles T K b M' =
-          rowOpcyclesToOpcycles T K b M ≫ (T.obj (K.opcycles b)).map g := by
-      rw [← cancel_epi ((rowComplex T K M).pOpcycles b), HomologicalComplex.p_opcyclesMap_assoc,
-        p_rowOpcyclesToOpcycles, p_rowOpcyclesToOpcycles_assoc]
+    have h₁ := HomologicalComplex.homologyι_naturality (K := Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M)
+      (L := Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M') (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight T K g) b
+    have h₂ : HomologicalComplex.opcyclesMap (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight T K g) b ≫
+        Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M' =
+          Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M ≫ (T.obj (K.opcycles b)).map g := by
+      rw [← cancel_epi ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).pOpcycles b), HomologicalComplex.p_opcyclesMap_assoc,
+        Stacks.CochainComplex.KFlatBifunctor.p_rowOpcyclesToOpcycles, Stacks.CochainComplex.KFlatBifunctor.p_rowOpcyclesToOpcycles_assoc]
       exact (T.map (K.pOpcycles b)).naturality g
-    change HomologicalComplex.homologyMap (rowComplexMapRight T K g) b ≫
-        (rowComplex T K M').homologyι b ≫ rowOpcyclesToOpcycles T K b M' =
-      ((rowComplex T K M).homologyι b ≫ rowOpcyclesToOpcycles T K b M) ≫ _
+    change HomologicalComplex.homologyMap (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight T K g) b ≫
+        (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M').homologyι b ≫ Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M' =
+      ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).homologyι b ≫ Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M) ≫ _
     rw [reassoc_of% h₁, h₂, Category.assoc]
 
 variable [K.IsStrictlyLE b] [∀ M, PreservesFiniteColimits (T.flip.obj M)]
 
 /-- The cokernel of `T(K^{b-1}, M) → T(K^b, M)` is `T(coker(K^{b-1} → K^b), M)` when `T` is
 right exact in its first variable. -/
-instance isIso_rowOpcyclesToOpcycles (M : B) : IsIso (rowOpcyclesToOpcycles T K b M) := by
+instance _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_rowOpcyclesToOpcycles (M : B) : IsIso (Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M) := by
   let hc := CokernelCofork.mapIsColimit _
     (K.opcyclesIsCokernel (b - 1) b (by simp)) (T.flip.obj M)
-  obtain ⟨inv, hinv⟩ := CokernelCofork.IsColimit.desc' hc ((rowComplex T K M).pOpcycles b)
-    ((rowComplex T K M).d_pOpcycles (b - 1) b)
+  obtain ⟨inv, hinv⟩ := CokernelCofork.IsColimit.desc' hc ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).pOpcycles b)
+    ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).d_pOpcycles (b - 1) b)
   refine ⟨inv, ?_, Cofork.IsColimit.hom_ext hc ?_⟩
-  · rw [← cancel_epi ((rowComplex T K M).pOpcycles b), p_rowOpcyclesToOpcycles_assoc,
+  · rw [← cancel_epi ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).pOpcycles b), Stacks.CochainComplex.KFlatBifunctor.p_rowOpcyclesToOpcycles_assoc,
       Category.comp_id]
     exact hinv
   · change (T.map (K.pOpcycles b)).app M ≫ _ = (T.map (K.pOpcycles b)).app M ≫ _
     rw [Category.comp_id, ← Category.assoc]
-    exact (congrArg (· ≫ rowOpcyclesToOpcycles T K b M) hinv).trans
-      (p_rowOpcyclesToOpcycles T K b M)
+    exact (congrArg (· ≫ Stacks.CochainComplex.KFlatBifunctor.rowOpcyclesToOpcycles T K b M) hinv).trans
+      (Stacks.CochainComplex.KFlatBifunctor.p_rowOpcyclesToOpcycles T K b M)
 
 /-- In the top degree of a complex vanishing above `b`, the comparison map is invertible when
 `T` is right exact in its first variable. -/
-instance isIso_rowHomologyToOpcycles (M : B) : IsIso (rowHomologyToOpcycles T K b M) := by
-  have : IsIso ((rowComplex T K M).homologyι b) :=
-    (rowComplex T K M).isIso_homologyι b (b + 1) (by simp)
+instance _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_rowHomologyToOpcycles (M : B) : IsIso (Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcycles T K b M) := by
+  have : IsIso ((Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).homologyι b) :=
+    (Stacks.CochainComplex.KFlatBifunctor.rowComplex T K M).isIso_homologyι b (b + 1) (by simp)
       (((T.flip.obj M).map_isZero (K.isZero_of_isStrictlyLE b (b + 1) (by lia))).eq_of_tgt _ _)
-  dsimp only [rowHomologyToOpcycles]
+  dsimp only [Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcycles]
   infer_instance
 
 /-- The comparison `rowHomologyToOpcyclesNatTrans` is an isomorphism of functors. -/
-instance isIso_rowHomologyToOpcyclesNatTrans : IsIso (rowHomologyToOpcyclesNatTrans T K b) :=
+instance _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_rowHomologyToOpcyclesNatTrans : IsIso (Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcyclesNatTrans T K b) :=
   @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _
-    (fun M => isIso_rowHomologyToOpcycles T K b M)
+    (fun M => Stacks.CochainComplex.KFlatBifunctor.isIso_rowHomologyToOpcycles T K b M)
 
 /-- **The top cohomology of a termwise complex.** For a complex `K` vanishing above `b` and a
 bifunctor `T` which is right exact in its first variable, `H^b(p ↦ T(K^p, M))` is
 `T(coker(K^{b-1} → K^b), M)`, naturally in `M`. -/
-def rowHomologyIsoOpcycles :
-    rowFunctor T K ⋙ HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) b ≅
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowHomologyIsoOpcycles :
+    Stacks.CochainComplex.KFlatBifunctor.rowFunctor T K ⋙ HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) b ≅
       T.obj (K.opcycles b) :=
-  asIso (rowHomologyToOpcyclesNatTrans T K b)
+  asIso (Stacks.CochainComplex.KFlatBifunctor.rowHomologyToOpcyclesNatTrans T K b)
 
 end TopDegree
 
@@ -141,7 +141,7 @@ end CochainComplex.KFlatBifunctor
 
 namespace Stacks.ModuleSheaf
 
-open CochainComplex.KFlatBifunctor
+open _root_.CochainComplex.KFlatBifunctor
 
 attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory monoidalClosed
   CochainComplex.braidedCategory derivedMonoidal
@@ -172,8 +172,8 @@ theorem nonempty_homology_tensor_single_natIso_of_isLE
     Functor.isoWhiskerRight (DerivedCategory.singleFunctorIsoCompQ _ 0)
       (tensorLeft (DerivedCategory.Q.obj F) ⋙ DerivedCategory.homologyFunctor _ b) ≪≫
     Functor.isoWhiskerRight (derivedTensorSingleIso hP) (DerivedCategory.homologyFunctor _ b) ≪≫
-    Functor.isoWhiskerLeft (rowFunctor T F) (DerivedCategory.homologyFunctorFactors _ b) ≪≫
-    rowHomologyIsoOpcycles T F b ≪≫
+    Functor.isoWhiskerLeft (Stacks.CochainComplex.KFlatBifunctor.rowFunctor T F) (DerivedCategory.homologyFunctorFactors _ b) ≪≫
+    Stacks.CochainComplex.KFlatBifunctor.rowHomologyIsoOpcycles T F b ≪≫
     T.mapIso ((F.isoHomologyι b (b + 1) (by simp)
         ((F.isZero_of_isStrictlyLE b (b + 1) (by lia)).eq_of_tgt _ _)).symm ≪≫
       ((DerivedCategory.homologyFunctorFactors _ b).app F).symm ≪≫

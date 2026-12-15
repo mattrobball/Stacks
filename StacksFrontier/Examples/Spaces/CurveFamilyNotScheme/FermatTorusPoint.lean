@@ -46,7 +46,7 @@ namespace AlgebraicGeometry.Scheme.Opens
 subscheme `U` of `X` with an affine scheme. A function `a ∈ A` gives the section
 `U.topIso.hom (ψ.inv.appTop a)` of `X` over `U`; a point `z ∈ U` lies in its basic open exactly
 when `a` is not in the prime ideal `ψ⁻¹(z)`. -/
-theorem mem_basicOpen_topIso_hom_iff {X : Scheme.{u}} {U : X.Opens} {A : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.mem_basicOpen_topIso_hom_iff {X : Scheme.{u}} {U : X.Opens} {A : CommRingCat.{u}}
     (ψ : Spec A ≅ U.toScheme) (a : A) (z : U) :
     (z : X) ∈ X.basicOpen (U.topIso.hom (ψ.inv.appTop ((Scheme.ΓSpecIso A).inv a))) ↔
       a ∉ (ψ.inv z).asIdeal := by
@@ -79,7 +79,7 @@ theorem exists_isMaximal_forall_not_zeroLocus_eq (k : Type u) [Field k] [IsAlgCl
   have := smooth_fermatCurveToSpec k h3
   have := isCurve_fermatCurveToSpec k h3
   have := irreducibleSpace_fermatCurve h3
-  have := IsCurve.isNoetherian_of_isCurve k (fermatCurveToSpec k)
+  have := AlgebraicGeometry.IsCurve.isNoetherian_of_isCurve k (fermatCurveToSpec k)
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace (fermatCurveToSpec k)
   let e : Spec A ≃ₜ {x : X // x ∈ U} := Scheme.homeoOfIso ψ
   -- closed points of `U` are the closed points of `X` lying in `U`
@@ -118,7 +118,7 @@ theorem exists_isMaximal_forall_not_zeroLocus_eq (k : Type u) [Field k] [IsAlgCl
     have hM' : M.IsMaximal := hM
     exact ⟨(PrimeSpectrum.mk M hM'.isPrime : Spec A), hM', rfl⟩
   -- (c) the chosen point
-  obtain ⟨x, hxU, hxcl, hx⟩ := IsCurve.exists_isClosed_forall_basicOpen_ne k
+  obtain ⟨x, hxU, hxcl, hx⟩ := AlgebraicGeometry.IsCurve.exists_isClosed_forall_basicOpen_ne k
     (fermatCurveToSpec k) (genus_fermatCurveToSpec k h3) U hUc hunc
   set p : Spec A := e.symm ⟨x, hxU⟩
   have hep : e p = ⟨x, hxU⟩ := e.apply_symm_apply _
@@ -131,13 +131,13 @@ theorem exists_isMaximal_forall_not_zeroLocus_eq (k : Type u) [Field k] [IsAlgCl
   · intro hz
     have hzU : z ∈ U := X.basicOpen_le _ hz
     refine ⟨hzU, fun hzx => ?_⟩
-    have := (Scheme.Opens.mem_basicOpen_topIso_hom_iff ψ a ⟨z, hzU⟩).mp hz
+    have := (AlgebraicGeometry.Scheme.Opens.mem_basicOpen_topIso_hom_iff ψ a ⟨z, hzU⟩).mp hz
     apply this
     rw [ha _ (ψ.inv ⟨z, hzU⟩).isPrime]
     subst hzx
     rfl
   · rintro ⟨hzU, hzx⟩
-    refine (Scheme.Opens.mem_basicOpen_topIso_hom_iff ψ a ⟨z, hzU⟩).mpr fun hmem => hzx ?_
+    refine (AlgebraicGeometry.Scheme.Opens.mem_basicOpen_topIso_hom_iff ψ a ⟨z, hzU⟩).mpr fun hmem => hzx ?_
     have h2 : e.symm ⟨z, hzU⟩ = e.symm ⟨x, hxU⟩ :=
       PrimeSpectrum.ext ((ha _ (ψ.inv ⟨z, hzU⟩).isPrime).mp hmem)
     exact congrArg Subtype.val (e.symm.injective h2)

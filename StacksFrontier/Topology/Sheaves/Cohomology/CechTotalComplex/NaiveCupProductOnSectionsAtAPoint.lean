@@ -53,7 +53,7 @@ universe u
 
 namespace Stacks.RingedSpace
 
-open RingedSpaceModuleAdjunction _root_.Stacks.PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.Stacks.PresheafOfModules _root_.CategoryTheory.Sheaf
 open Stacks.Cech.ModuleCupProduct Stacks.Cech.SheafTensorPairing
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedSectionsOnAPoint (onePointRingedSpace)

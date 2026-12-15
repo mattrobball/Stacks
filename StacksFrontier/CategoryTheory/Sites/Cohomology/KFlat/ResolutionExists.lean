@@ -38,7 +38,7 @@ resolving the upper truncations of `G`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 

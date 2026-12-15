@@ -52,13 +52,13 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] {k : Type u} [Field k]
 `γ₀ ∈ Ext^{2e}_N(i_* Λ_P, (n ≫ j)⁻¹ j_! Λ_W)` and some `z ∈ Ext⁰_X̄(Λ, (n ≫ j)_! i_* Λ_P)` have
 `z ∘ (n ≫ j)_! γ₀ ≠ 0`. -/
 def PointClassNonzeroAt (e : ℕ) {W : Scheme.{u}} (f : W ⟶ Spec (.of k))
-    (jc : CompactificationOf (Over.mk f)) {N P : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n]
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) {N P : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n]
     (i : P ⟶ N) : Prop :=
-  ∃ (γ₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+  ∃ (γ₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
       ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ))) (2 * e))
-    (z : Ext (unitSheaf (X := jc.space) ℓ)
+    (z : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))) 0),
     z.comp (Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ)
@@ -73,7 +73,7 @@ divisor class of a local parameter at `P` maps to the class of `𝒪(P)`, of deg
 def CurvePointClassNonzero : Prop :=
   ∀ (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f))
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
     [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)],
     PointClassNonzeroAt ℓ 1 f jc n i
@@ -86,7 +86,7 @@ generate `H²_c(C)`, and the Gysin map of `C` carries them to the two point clas
 def PointClassNonzeroMoving : Prop :=
   ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f)),
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)),
     (∃ (N' P' : Scheme.{u}) (n' : N' ⟶ W) (_ : IsOpenImmersion n') (i' : P' ⟶ N')
       (_ : IsClosedImmersion i') (_ : IrreducibleSpace P')
       (_ : SmoothOfRelativeDimension 0 (i' ≫ n' ≫ f)), PointClassNonzeroAt ℓ e f jc n' i') →
@@ -101,7 +101,7 @@ every point (`Stacks.EtaleCohomology.topCohomologyPointClassNonzero_of_exists`).
 theorem topCohomologyPointClassNonzero_of_pointClassNonzeroAt
     (h : ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
       [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-      (jc : CompactificationOf (Over.mk f))
+      (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
       (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
       [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)],
       PointClassNonzeroAt ℓ e f jc n i) :

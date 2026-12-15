@@ -39,9 +39,10 @@ derive from the tag as printed that every morphism locally of finite type has di
 * [Stacks Project, Tag 053U](https://stacks.math.columbia.edu/tag/053U)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry Limits
+open CategoryTheory _root_.AlgebraicGeometry Limits
 
 universe u
 
@@ -81,3 +82,4 @@ public theorem isClosed_asFiber_of_closure_closedPoints_between_fiber_eq {X S : 
 end AlgebraicGeometry
 
 end
+end Stacks

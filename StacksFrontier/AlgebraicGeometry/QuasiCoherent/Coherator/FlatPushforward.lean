@@ -34,11 +34,13 @@ isomorphism.
 * [Stacks Project, Tag 09T5](https://stacks.math.columbia.edu/tag/09T5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -46,46 +48,46 @@ universe w w' u
 
 /-- The inclusion `QCoh(𝒪_X) ⥤ Mod(𝒪_X)` of the quasi-coherent modules, with codomain spelled
 `AlgebraicGeometry.Scheme.Modules X`. -/
-public noncomputable def quasicoherentModulesι (X : Scheme.{u}) :
+public noncomputable def quasicoherentModulesι (X : AlgebraicGeometry.Scheme.{u}) :
     Scheme.QuasicoherentModules X ⥤ X.Modules :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
 
 /-- `AlgebraicGeometry.quasicoherentModulesι` is additive. -/
-public instance quasicoherentModulesι_additive (X : Scheme.{u}) :
+public instance quasicoherentModulesι_additive (X : AlgebraicGeometry.Scheme.{u}) :
     (quasicoherentModulesι X).Additive :=
   inferInstanceAs ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.Additive)
 
 /-- `AlgebraicGeometry.quasicoherentModulesι` is left exact, the quasi-coherent modules being a
 weak Serre subcategory. -/
-public instance quasicoherentModulesι_preservesFiniteLimits (X : Scheme.{u}) :
+public instance quasicoherentModulesι_preservesFiniteLimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteLimits (quasicoherentModulesι X) :=
   inferInstanceAs (PreservesFiniteLimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι)
 
 /-- `AlgebraicGeometry.quasicoherentModulesι` is right exact, the quasi-coherent modules being a
 weak Serre subcategory. -/
-public instance quasicoherentModulesι_preservesFiniteColimits (X : Scheme.{u}) :
+public instance quasicoherentModulesι_preservesFiniteColimits (X : AlgebraicGeometry.Scheme.{u}) :
     PreservesFiniteColimits (quasicoherentModulesι X) :=
   inferInstanceAs (PreservesFiniteColimits (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι)
 
 /-- **The coherator adjunction.**  The inclusion of the quasi-coherent modules is left adjoint to
 the coherator ([Stacks, Tag 077P]). -/
-public noncomputable def coheratorAdjunction (X : Scheme.{u}) :
+public noncomputable def coheratorAdjunction (X : AlgebraicGeometry.Scheme.{u}) :
     quasicoherentModulesι X ⊣ coherator X :=
   have := quasicoherentInclusion_isLeftAdjoint X
   Adjunction.ofIsLeftAdjoint (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι
 
 /-- **Pullback commutes with the inclusion of the quasi-coherent modules.**  Restricting pullback
 to quasi-coherent modules and then forgetting quasi-coherence is pullback of all modules. -/
-public noncomputable def quasicoherentPullbackCompιIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
+public noncomputable def quasicoherentPullbackCompιIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     quasicoherentPullback f ⋙ quasicoherentModulesι X ≅
-      quasicoherentModulesι Y ⋙ Scheme.Modules.pullback f :=
+      quasicoherentModulesι Y ⋙ AlgebraicGeometry.Scheme.Modules.pullback f :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).liftCompιIso _ _
 
 /-! ### The comparison of Stacks 08D8 -/
 
 section
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [Flat f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
   [HasDerivedCategory.{w} X.Modules] [HasDerivedCategory.{w} Y.Modules]
   [HasDerivedCategory.{w'} (Scheme.QuasicoherentModules X)]
   [HasDerivedCategory.{w'} (Scheme.QuasicoherentModules Y)]
@@ -98,7 +100,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [F
   [QY.IsLocalization
     (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))]
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
-  (RfUnit : (Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+  (RfUnit : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
       DerivedCategory.Q (C := Y.Modules) ⟶ DerivedCategory.Q (C := X.Modules) ⋙ Rf)
   [Rf.IsRightDerivedFunctor RfUnit
     (HomologicalComplex.quasiIso X.Modules (ComplexShape.up ℤ))]
@@ -125,9 +127,9 @@ derived functors of the coherators, and let `Φ` be a total right derived functo
 restricted to quasi-coherent modules. Then `Rf_* ⋙ RQ_Y ≅ RQ_X ⋙ Φ`. -/
 @[stacks 08D8]
 public noncomputable def flatPushforwardCoheratorIso : Rf ⋙ RQY ≅ RQX ⋙ Φ := by
-  have : PreservesFiniteLimits (Scheme.Modules.pullback f) :=
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f) :=
     preservesFiniteLimits_modulesPullback_of_flat f
-  have : PreservesFiniteColimits (Scheme.Modules.pullback f) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.pullback f) :=
     preservesFiniteColimits_modulesPullback f
   have : PreservesFiniteLimits (quasicoherentPullback f) :=
     quasicoherentPullback_preservesFiniteLimits f
@@ -137,9 +139,9 @@ public noncomputable def flatPushforwardCoheratorIso : Rf ⋙ RQY ≅ RQX ⋙ Φ
     (DerivedCategory.Q (C := X.Modules)) QX (coheratorAdjunction X) RQX RQXUnit
   let adjRQY := Stacks.DerivedModel.adjunctionOfExact (quasicoherentModulesι Y)
     (DerivedCategory.Q (C := Y.Modules)) QY (coheratorAdjunction Y) RQY RQYUnit
-  let adjRf := Stacks.DerivedModel.adjunctionOfExact (Scheme.Modules.pullback f)
+  let adjRf := Stacks.DerivedModel.adjunctionOfExact (AlgebraicGeometry.Scheme.Modules.pullback f)
     (DerivedCategory.Q (C := X.Modules)) (DerivedCategory.Q (C := Y.Modules))
-    (Scheme.Modules.pullbackPushforwardAdjunction f) Rf RfUnit
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f) Rf RfUnit
   let adjPhi := Stacks.DerivedModel.adjunctionOfExact (quasicoherentPullback f) QX QY
     (quasicoherentPullbackPushforwardAdjunction f) Φ ΦUnit
   let c := ComplexShape.up ℤ
@@ -148,14 +150,14 @@ public noncomputable def flatPushforwardCoheratorIso : Rf ⋙ RQY ≅ RQX ⋙ Φ
   let QtXall := Stacks.DerivedModel.homotopyLocalization (DerivedCategory.Q (C := X.Modules))
   let LincY := Stacks.DerivedModel.derivedFunctorOfExact (quasicoherentModulesι Y)
     (DerivedCategory.Q (C := Y.Modules)) QY
-  let Lpb := Stacks.DerivedModel.derivedFunctorOfExact (Scheme.Modules.pullback f)
+  let Lpb := Stacks.DerivedModel.derivedFunctorOfExact (AlgebraicGeometry.Scheme.Modules.pullback f)
     (DerivedCategory.Q (C := X.Modules)) (DerivedCategory.Q (C := Y.Modules))
   let LqcPB := Stacks.DerivedModel.derivedFunctorOfExact (quasicoherentPullback f) QX QY
   let LincX := Stacks.DerivedModel.derivedFunctorOfExact (quasicoherentModulesι X)
     (DerivedCategory.Q (C := X.Modules)) QX
   let eIncY := Stacks.DerivedModel.derivedFunctorOfExactFac (quasicoherentModulesι Y)
     (DerivedCategory.Q (C := Y.Modules)) QY
-  let ePB := Stacks.DerivedModel.derivedFunctorOfExactFac (Scheme.Modules.pullback f)
+  let ePB := Stacks.DerivedModel.derivedFunctorOfExactFac (AlgebraicGeometry.Scheme.Modules.pullback f)
     (DerivedCategory.Q (C := X.Modules)) (DerivedCategory.Q (C := Y.Modules))
   let eQcPB := Stacks.DerivedModel.derivedFunctorOfExactFac (quasicoherentPullback f) QX QY
   let eIncX := Stacks.DerivedModel.derivedFunctorOfExactFac (quasicoherentModulesι X)
@@ -163,7 +165,7 @@ public noncomputable def flatPushforwardCoheratorIso : Rf ⋙ RQY ≅ RQX ⋙ Φ
   let L1 := LincY ⋙ Lpb
   let L2 := LqcPB ⋙ LincX
   let H1 := ((quasicoherentModulesι Y).mapHomotopyCategory c ⋙
-    (Scheme.Modules.pullback f).mapHomotopyCategory c) ⋙ QtXall
+    (AlgebraicGeometry.Scheme.Modules.pullback f).mapHomotopyCategory c) ⋙ QtXall
   let H2 := ((quasicoherentPullback f).mapHomotopyCategory c ⋙
     (quasicoherentModulesι X).mapHomotopyCategory c) ⋙ QtXall
   let h1 : QtY ⋙ L1 ≅ H1 :=
@@ -178,7 +180,7 @@ public noncomputable def flatPushforwardCoheratorIso : Rf ⋙ RQY ≅ RQX ⋙ Φ
     Functor.isoWhiskerRight
       (Functor.mapHomotopyCategoryCompIso (quasicoherentPullbackCompιIso f) c) QtXall ≪≫
     Functor.isoWhiskerRight (Functor.mapHomotopyCategoryCompIso
-      (Iso.refl (quasicoherentModulesι Y ⋙ Scheme.Modules.pullback f)) c).symm QtXall
+      (Iso.refl (quasicoherentModulesι Y ⋙ AlgebraicGeometry.Scheme.Modules.pullback f)) c).symm QtXall
   let W := HomotopyCategory.quasiIso (Scheme.QuasicoherentModules Y) c
   let : Localization.Lifting QtY W H1 L1 := ⟨h1⟩
   let : Localization.Lifting QtY W H2 L2 := ⟨h2⟩
@@ -190,3 +192,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

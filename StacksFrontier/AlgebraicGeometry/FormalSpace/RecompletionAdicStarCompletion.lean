@@ -61,13 +61,15 @@ for `n ≠ 0` — a prime containing a positive power of an ideal contains the i
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology Space.pointTopologyULift
 attribute [local instance] sheaf_hasColimits
@@ -81,13 +83,13 @@ sections that closed immersion is the quotient map `R ⟶ R ⧸ 𝔟` followed b
 identifying `R ⧸ 𝔟` with the global sections of its spectrum. -/
 theorem ker_hom_ΓSpecIso_inv_comp_appTop_specMap_quotientMk {R : Type u} [CommRing R]
     (𝔟 : Ideal R) :
-    RingHom.ker (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔟))).appTop).hom) = 𝔟 := by
+    RingHom.ker (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔟))).appTop).hom) = 𝔟 := by
   have hinj : Function.Injective
-      ((Scheme.ΓSpecIso (CommRingCat.of (R ⧸ 𝔟))).inv).hom :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (R ⧸ 𝔟))).inv).hom :=
     (ConcreteCategory.bijective_of_isIso
-      (Scheme.ΓSpecIso (CommRingCat.of (R ⧸ 𝔟))).inv).injective
-  rw [← Scheme.ΓSpecIso_inv_naturality, CommRingCat.hom_comp, CommRingCat.hom_ofHom,
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (R ⧸ 𝔟))).inv).injective
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.hom_comp, CommRingCat.hom_ofHom,
     RingHom.ker_comp_of_injective _ hinj, Ideal.mk_ker]
 
 /-- **The image of `Spec (R ⧸ 𝔟) ⟶ Spec R` lies in the zero locus of `J`** whenever a positive
@@ -103,7 +105,7 @@ theorem range_comap_quotientMk_subset_zeroLocus {R : Type u} [CommRing R] {𝔟 
 
 end Rings
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   (X : FppfSheaf B S hS) (P : WeakIdealColimitPresentation B S hS A X)
 
@@ -115,12 +117,12 @@ include S hS X P in
 isomorphic to the stage of the presentation there, and `AlgebraicGeometry.Scheme.size` is
 invariant under isomorphism. -/
 theorem contains_spec_weakIdealQuotient (K : WeakIdeals A) :
-    B.Contains (Spec (.of (A ⧸ K.val))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ K.val))) :=
   (Scheme.size_congr (P.quotientIso K).symm).trans_lt (P.diagram.obj K).obj.left.property
 
 /-- The structure morphism `Spec (A ⧸ K) ⟶ S` of a stage of the presentation, read through the
 identification of that stage with the spectrum of the quotient. -/
-def weakIdealQuotientOver (K : WeakIdeals A) : Spec (.of (A ⧸ K.val)) ⟶ S :=
+def weakIdealQuotientOver (K : WeakIdeals A) : AlgebraicGeometry.Spec (.of (A ⧸ K.val)) ⟶ S :=
   (P.quotientIso K).inv ≫ (P.diagram.obj K).obj.hom.hom
 
 /-- **The spectrum of the double quotient `(A ⧸ K) ⧸ 𝔟` of a stage ring**, as an affine object
@@ -136,14 +138,14 @@ def stageQuotientToStage (K : WeakIdeals A) (𝔠 : Ideal A) :
     stageQuotientOver B S hS A X P K 𝔠 ⟶ P.diagram.obj K :=
   ObjectProperty.homMk <| Over.homMk
     (U := (stageQuotientOver B S hS A X P K 𝔠).obj) (V := (P.diagram.obj K).obj)
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫ (P.quotientIso K).inv))
     (by
       apply ObjectProperty.hom_ext
-      change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+      change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
             (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫ (P.quotientIso K).inv) ≫
           (P.diagram.obj K).obj.hom.hom =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
             (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫
           weakIdealQuotientOver B S hS A X P K
       rw [weakIdealQuotientOver]
@@ -155,16 +157,16 @@ omit [IsTopologicalRing A] [IsLinearTopology A A] in
 theorem toScheme_map_stageQuotientToStage (K : WeakIdeals A) (𝔠 : Ideal A) :
     (BigFppfOver.toScheme B S hS).map
         ((BigAffineFppf.inclusion B S hS).map (stageQuotientToStage B S hS A X P K 𝔠)) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫
         (P.quotientIso K).inv :=
   rfl
 
 /-- The point of `X` attached to the double quotient of a stage ring: the closed immersion into
 the stage, followed by the tautological point of that stage. -/
 abbrev stageQuotientPoint (K : WeakIdeals A) (𝔠 : Ideal A) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (stageQuotientOver B S hS A X P K 𝔠)) ⟶ X :=
-  (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map (stageQuotientToStage B S hS A X P K 𝔠)) ≫
     weakIdealStagePoint B S hS A P K
 
@@ -177,7 +179,7 @@ theorem isClosedImmersionInto_stageQuotientPoint
     (hA : TopologicalRing.IsWeaklyAdmissible A) (K : WeakIdeals A) (𝔠 : Ideal A) :
     IsClosedImmersionInto B S hS (stageQuotientPoint B S hS A X P K 𝔠) := by
   have hq : _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (Ideal.map (Ideal.Quotient.mk K.val) 𝔠)))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
       Ideal.Quotient.mk_surjective
@@ -202,14 +204,14 @@ theorem toScheme_map_stageQuotientToStage_comp_quotientIso (K : WeakIdeals A) (�
     (BigFppfOver.toScheme B S hS).map
           ((BigAffineFppf.inclusion B S hS).map (stageQuotientToStage B S hS A X P K 𝔠)) ≫
         (P.quotientIso K).hom =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) :=
-  ((Category.assoc (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+  ((Category.assoc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
             (Ideal.map (Ideal.Quotient.mk K.val) 𝔠)))) (P.quotientIso K).inv
           (P.quotientIso K).hom).trans
-      (congrArg (fun g : Spec (CommRingCat.of (A ⧸ K.val)) ⟶
-            Spec (CommRingCat.of (A ⧸ K.val)) ↦
-          Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+      (congrArg (fun g : AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ K.val)) ⟶
+            AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ K.val)) ↦
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
             (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))) ≫ g)
         (P.quotientIso K).inv_hom_id)).trans
     (Category.comp_id _)
@@ -221,11 +223,11 @@ theorem ker_stageQuotientRingMap_stageQuotientToStage (K : WeakIdeals A) (𝔠 :
     RingHom.ker (stageQuotientRingMap B S hS A X P K
         ((BigAffineFppf.inclusion B S hS).map (stageQuotientToStage B S hS A X P K 𝔠))) =
       Ideal.map (Ideal.Quotient.mk K.val) 𝔠 :=
-  (congrArg (fun g : Spec (CommRingCat.of
+  (congrArg (fun g : AlgebraicGeometry.Spec (CommRingCat.of
         ((A ⧸ K.val) ⧸ Ideal.map (Ideal.Quotient.mk K.val) 𝔠)) ⟶
-        Spec (CommRingCat.of (A ⧸ K.val)) ↦
-      RingHom.ker (((Scheme.ΓSpecIso (CommRingCat.of (A ⧸ K.val))).inv ≫
-        Scheme.Hom.appTop g).hom))
+        AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ K.val)) ↦
+      RingHom.ker (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ K.val))).inv ≫
+        AlgebraicGeometry.Scheme.Hom.appTop g).hom))
     (toScheme_map_stageQuotientToStage_comp_quotientIso B S hS A X P K 𝔠)).trans
       (ker_hom_ΓSpecIso_inv_comp_appTop_specMap_quotientMk
         (Ideal.map (Ideal.Quotient.mk K.val) 𝔠))
@@ -266,7 +268,7 @@ theorem range_pointsMapULift_stageQuotientPoint
           (stageQuotientToStage B S hS A X P K (𝔞 ^ n)))) z =
       (P.quotientIso K).inv.base (PrimeSpectrum.comap
         (Ideal.Quotient.mk (Ideal.map (Ideal.Quotient.mk K.val) (𝔞 ^ n))) z) :=
-    Scheme.Hom.comp_apply _ _ z
+    AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z
   refine Set.mem_of_eq_of_mem (congrArg (stagePointsMap B S hS A X P K) hz) ?_
   exact (hcuts K).ge (range_comap_quotientMk_subset_zeroLocus hn
     (le_of_eq (Ideal.map_pow (Ideal.Quotient.mk K.val) 𝔞 n).symm) ⟨z, rfl⟩)
@@ -292,7 +294,7 @@ theorem exists_isClosedImmersionInto_completionSheafULift_stageIdeal_eq
     (hcuts : ∀ K : WeakIdeals A, CutsOutAtStage B S hS A X P K T 𝔞)
     (K : WeakIdeals A) {n : ℕ} (hn : n ≠ 0) (hle : (K.val : Ideal A) ≤ 𝔞 ^ n) :
     ∃ (V : BigAffineFppf B S hS)
-      (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj V) ⟶
         Space.completionSheafULift B S hS X T),
       IsClosedImmersionInto B S hS c ∧
@@ -347,7 +349,7 @@ theorem exists_fg_quotientSystem_formalSpectrum_iso_completionSheafULift
     ⟨satisfiesSetTheoreticCondition_completionSheafULift B S hS X hXaff T hT,
       exists_affinePresentation_completionSheafULift' B S hS X hXaff T hT⟩
   have hw : ∀ (W : BigFppfOver B S hS)
-      (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶
+      (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶
         Space.completionSheafULift B S hS X T),
       IsClosedImmersionInto B S hS c →
       IsClosedImmersionInto B S hS
@@ -404,3 +406,4 @@ theorem isCompact_of_isNoetherianRing [IsNoetherianRing A]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

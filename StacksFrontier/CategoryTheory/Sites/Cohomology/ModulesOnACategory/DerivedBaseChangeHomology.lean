@@ -240,7 +240,7 @@ theorem isIso_baseChangeHomologyComparison_of_flat
       E.map ((DerivedCategory.homologyFunctorFactors _ q).hom.app X) ≫
         (adj₀.homEquiv _ _).symm
           ((HomologicalComplex.homologyFunctor _ _ q).map
-              ((adj₀.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+              (((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (ComplexShape.up ℤ))).unit.app X) ≫
             (Stacks.Homology.exactHomologyIso G q).hom.app ((E.mapHomologicalComplex _).obj X)) ≫
         (DerivedCategory.homologyFunctorFactors _ q).inv.app
           ((E.mapHomologicalComplex _).obj X) := by
@@ -251,13 +251,13 @@ theorem isIso_baseChangeHomologyComparison_of_flat
     congr 1
     have hd := homologyFunctor_map_comp_derivedHomologyIso_hom_app G c q
     have hf := (DerivedCategory.homologyFunctorFactors (ModuleCat.{max t r} R) q).hom.naturality
-      ((adj₀.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (ComplexShape.up ℤ))).unit.app X)
     have hQ := Stacks.Cohomology.HypercohomologyEdge.derivedHomologyIso_hom_app_Q G q
       ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj X)
     simp only [Functor.comp_map] at hf
     have hu' : (dBaseChangeAdj.{r, t} ψ hR hA).unit.app (DerivedCategory.Q.obj X) ≫
         G.mapDerivedCategory.map c =
-        DerivedCategory.Q.map ((adj₀.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+        DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (ComplexShape.up ℤ))).unit.app X) ≫
           G.mapDerivedCategoryFactors.inv.app
             ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) :=
       hu
@@ -274,7 +274,7 @@ theorem isIso_baseChangeHomologyComparison_of_flat
     rfl
   have hZ : IsIso ((adj₀.homEquiv _ _).symm
       ((HomologicalComplex.homologyFunctor _ _ q).map
-          ((adj₀.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj₀ (ComplexShape.up ℤ))).unit.app X) ≫
         (Stacks.Homology.exactHomologyIso G q).hom.app ((E.mapHomologicalComplex _).obj X))) :=
     isIso_homEquiv_symm_homologyMap_unit adj₀ (X.sc q)
   have h2 : IsIso (baseChangeHomologyComparison.{r, t} ψ hR hA (DerivedCategory.Q.obj X) q ≫

@@ -31,6 +31,7 @@ naturality.
   naturally in `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -39,6 +40,7 @@ open CategoryTheory.Triangulated
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
@@ -64,7 +66,7 @@ public lemma isGE_ι_obj_truncGE (n : ℤ) (X : P.FullSubcategory) :
 `t`-truncated above source, so it factors through `τ^{≤n}(ι X)`. -/
 public def ιTruncLEHom (n : ℤ) (X : P.FullSubcategory) :
     P.ι.obj (((P.tStructure t).truncLE n).obj X) ⟶ (t.truncLE n).obj (P.ι.obj X) :=
-  haveI := P.isLE_ι_obj_truncLE t n X
+  haveI := (CategoryTheory.ObjectProperty.isLE_ι_obj_truncLE P t n X)
   t.liftTruncLE (P.ι.map (((P.tStructure t).truncLEι n).app X)) n
 
 omit [IsTriangulated C] in
@@ -72,26 +74,26 @@ omit [IsTriangulated C] in
 under `ι` of `τ^{≤n}X ⟶ X`. -/
 @[reassoc (attr := simp)]
 public lemma ιTruncLEHom_ι (n : ℤ) (X : P.FullSubcategory) :
-    P.ιTruncLEHom t n X ≫ (t.truncLEι n).app (P.ι.obj X) =
+    (CategoryTheory.ObjectProperty.ιTruncLEHom P t n X) ≫ (t.truncLEι n).app (P.ι.obj X) =
       P.ι.map (((P.tStructure t).truncLEι n).app X) :=
-  have := P.isLE_ι_obj_truncLE t n X
+  have := (CategoryTheory.ObjectProperty.isLE_ι_obj_truncLE P t n X)
   t.liftTruncLE_ι _ _
 
 /-- The comparison `ι(τ^{≤n}X) ⟶ τ^{≤n}(ι X)` is an isomorphism. -/
 public instance isIso_ιTruncLEHom (n : ℤ) (X : P.FullSubcategory) :
-    IsIso (P.ιTruncLEHom t n X) := by
-  have hA := P.isLE_ι_obj_truncLE t n X
-  have h₃ := P.isGE_ι_obj_truncGE t (n + 1) X
+    IsIso ((CategoryTheory.ObjectProperty.ιTruncLEHom P t n X)) := by
+  have hA := (CategoryTheory.ObjectProperty.isLE_ι_obj_truncLE P t n X)
+  have h₃ := (CategoryTheory.ObjectProperty.isGE_ι_obj_truncGE P t (n + 1) X)
   have hv : IsIso ((t.truncLE n).map (P.ι.map (((P.tStructure t).truncLEι n).app X))) :=
     t.isIso₁_truncLE_map_of_isGE
       (P.ι.mapTriangle.obj (((P.tStructure t).triangleLEGE n (n + 1) rfl).obj X))
       (P.ι.map_distinguished _
         ((P.tStructure t).triangleLEGE_distinguished n (n + 1) rfl X)) n (n + 1) rfl h₃
-  have key : P.ιTruncLEHom t n X =
+  have key : (CategoryTheory.ObjectProperty.ιTruncLEHom P t n X) =
       inv ((t.truncLEι n).app (P.ι.obj (((P.tStructure t).truncLE n).obj X))) ≫
         (t.truncLE n).map (P.ι.map (((P.tStructure t).truncLEι n).app X)) := by
     refine t.to_truncLE_obj_ext ?_
-    rw [P.ιTruncLEHom_ι, Category.assoc]
+    rw [(CategoryTheory.ObjectProperty.ιTruncLEHom_ι P), Category.assoc]
     have hnat := (t.truncLEι n).naturality (P.ι.map (((P.tStructure t).truncLEι n).app X))
     simp only [Functor.id_obj, Functor.id_map] at hnat
     rw [hnat, IsIso.inv_hom_id_assoc]
@@ -102,15 +104,15 @@ public instance isIso_ιTruncLEHom (n : ℤ) (X : P.FullSubcategory) :
 in `X`. -/
 public def ιTruncLEIso (n : ℤ) :
     (P.tStructure t).truncLE n ⋙ P.ι ≅ P.ι ⋙ t.truncLE n :=
-  NatIso.ofComponents (fun X => asIso (P.ιTruncLEHom t n X)) (by
+  NatIso.ofComponents (fun X => asIso ((CategoryTheory.ObjectProperty.ιTruncLEHom P t n X))) (by
     intro X Y f
-    have : t.IsLE (((P.tStructure t).truncLE n ⋙ P.ι).obj X) n := P.isLE_ι_obj_truncLE t n X
+    have : t.IsLE (((P.tStructure t).truncLE n ⋙ P.ι).obj X) n := (CategoryTheory.ObjectProperty.isLE_ι_obj_truncLE P t n X)
     refine t.to_truncLE_obj_ext ?_
     dsimp only [Functor.comp_map, asIso_hom]
-    rw [Category.assoc, Category.assoc, P.ιTruncLEHom_ι]
+    rw [Category.assoc, Category.assoc, (CategoryTheory.ObjectProperty.ιTruncLEHom_ι P)]
     have hnat := (t.truncLEι n).naturality (P.ι.map f)
     simp only [Functor.id_obj, Functor.id_map] at hnat
-    rw [hnat, ← Functor.map_comp, P.ιTruncLEHom_ι_assoc, ← Functor.map_comp]
+    rw [hnat, ← Functor.map_comp, (ιTruncLEHom_ι_assoc P), ← Functor.map_comp]
     exact congrArg P.ι.map (((P.tStructure t).truncLEι n).naturality f))
 
 /-! ### Truncation below -/
@@ -119,7 +121,7 @@ public def ιTruncLEIso (n : ℤ) :
 `t`-truncated below target, so it factors through `τ^{≥n}(ι X)`. -/
 public def ιTruncGEHom (n : ℤ) (X : P.FullSubcategory) :
     (t.truncGE n).obj (P.ι.obj X) ⟶ P.ι.obj (((P.tStructure t).truncGE n).obj X) :=
-  haveI := P.isGE_ι_obj_truncGE t n X
+  haveI := (CategoryTheory.ObjectProperty.isGE_ι_obj_truncGE P t n X)
   t.descTruncGE (P.ι.map (((P.tStructure t).truncGEπ n).app X)) n
 
 omit [IsTriangulated C] in
@@ -127,26 +129,26 @@ omit [IsTriangulated C] in
 under `ι` of `X ⟶ τ^{≥n}X`. -/
 @[reassoc (attr := simp)]
 public lemma π_ιTruncGEHom (n : ℤ) (X : P.FullSubcategory) :
-    (t.truncGEπ n).app (P.ι.obj X) ≫ P.ιTruncGEHom t n X =
+    (t.truncGEπ n).app (P.ι.obj X) ≫ (CategoryTheory.ObjectProperty.ιTruncGEHom P t n X) =
       P.ι.map (((P.tStructure t).truncGEπ n).app X) :=
-  have := P.isGE_ι_obj_truncGE t n X
+  have := (CategoryTheory.ObjectProperty.isGE_ι_obj_truncGE P t n X)
   t.π_descTruncGE _ _
 
 /-- The comparison `τ^{≥n}(ι X) ⟶ ι(τ^{≥n}X)` is an isomorphism. -/
 public instance isIso_ιTruncGEHom (n : ℤ) (X : P.FullSubcategory) :
-    IsIso (P.ιTruncGEHom t n X) := by
-  have hA := P.isGE_ι_obj_truncGE t n X
-  have h₁ := P.isLE_ι_obj_truncLE t (n - 1) X
+    IsIso ((CategoryTheory.ObjectProperty.ιTruncGEHom P t n X)) := by
+  have hA := (CategoryTheory.ObjectProperty.isGE_ι_obj_truncGE P t n X)
+  have h₁ := (CategoryTheory.ObjectProperty.isLE_ι_obj_truncLE P t (n - 1) X)
   have hv : IsIso ((t.truncGE n).map (P.ι.map (((P.tStructure t).truncGEπ n).app X))) :=
     t.isIso₂_truncGE_map_of_isLE
       (P.ι.mapTriangle.obj (((P.tStructure t).triangleLEGE (n - 1) n (by lia)).obj X))
       (P.ι.map_distinguished _
         ((P.tStructure t).triangleLEGE_distinguished (n - 1) n (by lia) X)) (n - 1) n (by lia) h₁
-  have key : P.ιTruncGEHom t n X =
+  have key : (CategoryTheory.ObjectProperty.ιTruncGEHom P t n X) =
       (t.truncGE n).map (P.ι.map (((P.tStructure t).truncGEπ n).app X)) ≫
         inv ((t.truncGEπ n).app (P.ι.obj (((P.tStructure t).truncGE n).obj X))) := by
     refine t.from_truncGE_obj_ext ?_
-    rw [P.π_ιTruncGEHom, ← Category.assoc]
+    rw [(CategoryTheory.ObjectProperty.π_ιTruncGEHom P), ← Category.assoc]
     have hnat := (t.truncGEπ n).naturality (P.ι.map (((P.tStructure t).truncGEπ n).app X))
     simp only [Functor.id_obj, Functor.id_map] at hnat
     rw [← hnat, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
@@ -157,15 +159,15 @@ public instance isIso_ιTruncGEHom (n : ℤ) (X : P.FullSubcategory) :
 in `X`. -/
 public def ιTruncGEIso (n : ℤ) :
     (P.tStructure t).truncGE n ⋙ P.ι ≅ P.ι ⋙ t.truncGE n :=
-  (NatIso.ofComponents (fun X => asIso (P.ιTruncGEHom t n X)) (by
+  (NatIso.ofComponents (fun X => asIso ((CategoryTheory.ObjectProperty.ιTruncGEHom P t n X))) (by
     intro X Y f
-    have : t.IsGE (((P.tStructure t).truncGE n ⋙ P.ι).obj Y) n := P.isGE_ι_obj_truncGE t n Y
+    have : t.IsGE (((P.tStructure t).truncGE n ⋙ P.ι).obj Y) n := (CategoryTheory.ObjectProperty.isGE_ι_obj_truncGE P t n Y)
     refine t.from_truncGE_obj_ext ?_
     dsimp only [Functor.comp_map, asIso_hom]
-    rw [← Category.assoc, ← Category.assoc, P.π_ιTruncGEHom]
+    rw [← Category.assoc, ← Category.assoc, (CategoryTheory.ObjectProperty.π_ιTruncGEHom P)]
     have hnat := (t.truncGEπ n).naturality (P.ι.map f)
     simp only [Functor.id_obj, Functor.id_map] at hnat
-    rw [← hnat, Category.assoc, P.π_ιTruncGEHom, ← Functor.map_comp, ← Functor.map_comp]
+    rw [← hnat, Category.assoc, (CategoryTheory.ObjectProperty.π_ιTruncGEHom P), ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg P.ι.map (((P.tStructure t).truncGEπ n).naturality f))).symm
 
 /-! ### The interval truncation -/
@@ -176,11 +178,12 @@ public def ιTruncGEIso (n : ℤ) :
 public def ιTruncGELEIso (a b : ℤ) :
     (P.tStructure t).truncGELE a b ⋙ P.ι ≅ P.ι ⋙ t.truncGELE a b :=
   Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft ((P.tStructure t).truncLE b) (P.ιTruncGEIso t a) ≪≫
+    Functor.isoWhiskerLeft ((P.tStructure t).truncLE b) ((CategoryTheory.ObjectProperty.ιTruncGEIso P t a)) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (P.ιTruncLEIso t b) (t.truncGE a) ≪≫
+        Functor.isoWhiskerRight ((CategoryTheory.ObjectProperty.ιTruncLEIso P t b)) (t.truncGE a) ≪≫
           Functor.associator _ _ _
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

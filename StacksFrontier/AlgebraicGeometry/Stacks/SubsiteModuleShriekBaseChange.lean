@@ -65,20 +65,20 @@ namespace AlgebraicGeometry.Stack
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Subsite
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
   [EssentiallySmall.{u} X]
-  [P.ι.IsContinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
-  [P.ι.IsCocontinuous (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)]
+  [P.ι.IsContinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
+  [P.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P) (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ)]
 
 /-- The pullback of sheaves of modules along a four-field morphism of ringed topoi depends only on
 its morphism of topoi and its inverse-image structure map. -/
 theorem _root_.Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules_congr
-    {X : RingedSite.{v, w, u}} {Y : RingedSite.{v, w, u}}
+    {X : Stacks.AlgebraicGeometry.RingedSite.{v, w, u}} {Y : Stacks.AlgebraicGeometry.RingedSite.{v, w, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -99,25 +99,25 @@ whose left adjoint is `AlgebraicGeometry.Stack.subsiteModuleLowerShriek`: pullba
 modules along the morphism of ringed topoi of a full subsite is restriction of sheaves of modules
 along the inclusion. This is `AlgebraicGeometry.Stack.subsiteModulePullbackIso` across
 `AlgebraicGeometry.Stack.subsiteRingedToposHom_toModulesHom`. -/
-def subsiteModulePullbackIsoRestriction :
-    subsiteModulePullback B S hS p hp τ hτ P ≅
-      Stacks.SheafOfModules.inverseImage.{u} (subsiteTopology B S hS p τ P)
-        (associatedTopology B S hS p τ) P.ι (ringStructureSheafCore B S hS p hp τ hτ) :=
+def _root_.Stacks.AlgebraicGeometry.Stack.subsiteModulePullbackIsoRestriction :
+    Stacks.AlgebraicGeometry.Stack.subsiteModulePullback B S hS p hp τ hτ P ≅
+      Stacks.SheafOfModules.inverseImage.{u} (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) P.ι (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ) :=
   eqToIso (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules_congr
-      (subsiteRingedToposHom B S hS p hp τ hτ P).toModulesHom
-      (subsiteRingedToposModulesHom B S hS p hp τ hτ P) rfl
-      (heq_of_eq (RingedToposHom.fSharpInverseImageRing_eq_ringFsharpInverseImage
-        (subsiteRingedToposHom B S hS p hp τ hτ P)))) ≪≫
-    subsiteModulePullbackIso B S hS p hp τ hτ P
+      (Stacks.AlgebraicGeometry.Stack.subsiteRingedToposHom B S hS p hp τ hτ P).toModulesHom
+      (Stacks.AlgebraicGeometry.Stack.subsiteRingedToposModulesHom B S hS p hp τ hτ P) rfl
+      (heq_of_eq (Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImageRing_eq_ringFsharpInverseImage
+        (Stacks.AlgebraicGeometry.Stack.subsiteRingedToposHom B S hS p hp τ hτ P)))) ≪≫
+    Stacks.AlgebraicGeometry.Stack.subsiteModulePullbackIso B S hS p hp τ hτ P
 
 /-- The adjunction `g_! ⊣ g^{-1}` of **Stacks 0789** on sheaves of modules for a full subsite, with
 `g^{-1}` read as restriction along the inclusion. -/
-def subsiteModuleLowerShriekAdjunctionRestriction :
-    subsiteModuleLowerShriek B S hS p hp τ hτ P ⊣
-      Stacks.SheafOfModules.inverseImage.{u} (subsiteTopology B S hS p τ P)
-        (associatedTopology B S hS p τ) P.ι (ringStructureSheafCore B S hS p hp τ hτ) :=
-  (subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P).ofNatIsoRight
-    (subsiteModulePullbackIsoRestriction B S hS p hp τ hτ P)
+def _root_.Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunctionRestriction :
+    Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS p hp τ hτ P ⊣
+      Stacks.SheafOfModules.inverseImage.{u} (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS p τ P)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p τ) P.ι (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ) :=
+  (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunction B S hS p hp τ hτ P).ofNatIsoRight
+    (Stacks.AlgebraicGeometry.Stack.subsiteModulePullbackIsoRestriction B S hS p hp τ hτ P)
 
 end Subsite
 
@@ -128,7 +128,7 @@ variable {C : Type (u + 1)} [Category.{u} C] [EssentiallySmall.{u} C]
 
 /-- Restriction along a functor out of an essentially small category with values in a category
 with all limits of size `u` admits pointwise right Kan extensions. -/
-theorem hasPointwiseRightKanExtension_of_essentiallySmall (A : Type*) [Category A]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall (A : Type*) [Category A]
     [HasLimitsOfSize.{u, u} A] (G : Cᵒᵖ ⥤ A) : F.op.HasPointwiseRightKanExtension G :=
   fun Y => by
     have := hasLimitsOfShape_of_essentiallySmall.{u} (StructuredArrow Y F.op) A
@@ -136,7 +136,7 @@ theorem hasPointwiseRightKanExtension_of_essentiallySmall (A : Type*) [Category 
 
 /-- The forgetful functor from abelian groups to sets preserves the limits computing right Kan
 extensions along a functor out of an essentially small category. -/
-theorem preservesLimitsOfShape_structuredArrow_forget (Y : Dᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.preservesLimitsOfShape_structuredArrow_forget (Y : Dᵒᵖ) :
     PreservesLimitsOfShape (StructuredArrow Y F.op) (forget AddCommGrpCat.{u}) :=
   preservesLimitsOfShape_of_equiv (equivSmallModel.{u} (StructuredArrow Y F.op)).symm _
 
@@ -144,100 +144,100 @@ end Kan
 
 section General
 
-variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+variable {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   (P : ObjectProperty 𝒳.val.val.obj) (Q : ObjectProperty 𝒴.val.val.obj)
   (hPQ : ∀ x : P.FullSubcategory, Q (f.hom.hom.toFunctor.obj x.obj))
-  [P.ι.IsContinuous (subsiteTopology B S hS 𝒳.val.val.p τ P)
-    (associatedTopology B S hS 𝒳.val.val.p τ)]
-  [P.ι.IsCocontinuous (subsiteTopology B S hS 𝒳.val.val.p τ P)
-    (associatedTopology B S hS 𝒳.val.val.p τ)]
-  [Q.ι.IsContinuous (subsiteTopology B S hS 𝒴.val.val.p τ Q)
-    (associatedTopology B S hS 𝒴.val.val.p τ)]
-  [Q.ι.IsCocontinuous (subsiteTopology B S hS 𝒴.val.val.p τ Q)
-    (associatedTopology B S hS 𝒴.val.val.p τ)]
-  [(SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsContinuous
-    (subsiteTopology B S hS 𝒳.val.val.p τ P) (subsiteTopology B S hS 𝒴.val.val.p τ Q)]
-  [(SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsCocontinuous
-    (subsiteTopology B S hS 𝒳.val.val.p τ P) (subsiteTopology B S hS 𝒴.val.val.p τ Q)]
+  [P.ι.IsContinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ)]
+  [P.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ)]
+  [Q.ι.IsContinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒴.val.val.p τ)]
+  [Q.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒴.val.val.p τ)]
+  [(Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsContinuous
+    (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P) (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)]
+  [(Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsCocontinuous
+    (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P) (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)]
 
-omit [P.ι.IsCocontinuous (subsiteTopology B S hS 𝒳.val.val.p τ P)
-    (associatedTopology B S hS 𝒳.val.val.p τ)]
-  [Q.ι.IsCocontinuous (subsiteTopology B S hS 𝒴.val.val.p τ Q)
-    (associatedTopology B S hS 𝒴.val.val.p τ)]
-  [(SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsContinuous
-    (subsiteTopology B S hS 𝒳.val.val.p τ P) (subsiteTopology B S hS 𝒴.val.val.p τ Q)]
-  [(SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsCocontinuous
-    (subsiteTopology B S hS 𝒳.val.val.p τ P) (subsiteTopology B S hS 𝒴.val.val.p τ Q)] in
+omit [P.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ)]
+  [Q.ι.IsCocontinuous (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)
+    (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒴.val.val.p τ)]
+  [(Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsContinuous
+    (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P) (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)]
+  [(Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).IsCocontinuous
+    (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P) (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)] in
 /-- The structure presheaf of rings of a subsite of the source is the restriction along the
 restricted 1-morphism of the one of the subsite of the target. -/
-theorem subsiteRing_obj_eq :
-    (Stacks.SheafOfModules.inverseImageRing (subsiteTopology B S hS 𝒳.val.val.p τ P)
-        (associatedTopology B S hS 𝒳.val.val.p τ) P.ι
-        (ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ hτ)).obj =
-      (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).op ⋙
-        (Stacks.SheafOfModules.inverseImageRing (subsiteTopology B S hS 𝒴.val.val.p τ Q)
-          (associatedTopology B S hS 𝒴.val.val.p τ) Q.ι
-          (ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids τ hτ)).obj :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.subsiteRing_obj_eq :
+    (Stacks.SheafOfModules.inverseImageRing (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P)
+        (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ) P.ι
+        (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ hτ)).obj =
+      (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ).op ⋙
+        (Stacks.SheafOfModules.inverseImageRing (Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)
+          (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒴.val.val.p τ) Q.ι
+          (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids τ hτ)).obj :=
   congrArg (fun G => P.ι.op ⋙ G)
-    (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ)
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ)
 
 /-- **The identity `g'_!(f')^{-1} = f^{-1}g_!` of Stacks 07AT on sheaves of modules, for a
 general pair of full subsites**, given the identity `f'_*(g')^{-1} = g^{-1}f_*` on sheaves of
 sets objectwise, at the universe of the sections. -/
-def subsiteModuleShriekBaseChangeIso
+def _root_.Stacks.AlgebraicGeometry.Stack.subsiteModuleShriekBaseChangeIso
     (H : ∀ (G : (𝒳.val.val.obj)ᵒᵖ ⥤ Type u),
-      Presieve.IsSheaf (associatedTopology B S hS 𝒳.val.val.p τ) G →
+      Presieve.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ) G →
       ∀ y : Q.FullSubcategory,
-        letI := hasPointwiseRightKanExtension_of_essentiallySmall
-          (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) (Type u)
-        letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
+        letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+          (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) (Type u)
+        letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
         Function.Bijective
-          (((SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u} f.hom.hom.toFunctor P
+          (((Stacks.CategoryTheory.SubsitePushforward.subsiteRanBaseChange.{_, _, _, _, u} f.hom.hom.toFunctor P
             hPQ).app G).app (op y))) :
-    letI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).1
+    letI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).1
     _root_.SheafOfModules.pushforward.{u}
-        (F := SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ)
-        (ObjectProperty.homMk (eqToHom (subsiteRing_obj_eq B S hS f τ hτ P Q hPQ))) ⋙
-        subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ hτ P ≅
-      subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids τ hτ Q ⋙
-        modulePullback B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
+        (F := Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ)
+        (ObjectProperty.homMk (eqToHom (Stacks.AlgebraicGeometry.Stack.subsiteRing_obj_eq B S hS f τ hτ P Q hPQ))) ⋙
+        Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ hτ P ≅
+      Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids τ hτ Q ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
           𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ := by
-  letI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).1
-  letI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).2
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) (Type u)
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) AddCommGrpCat.{u}
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor AddCommGrpCat.{u}
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) RingCat.{u}
-  letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor RingCat.{u}
-  letI := preservesLimitsOfShape_structuredArrow_forget
-    (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ)
-  letI := preservesLimitsOfShape_structuredArrow_forget f.hom.hom.toFunctor
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ := by
+  letI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).1
+  letI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f τ).2
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+    (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) (Type u)
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+    (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) AddCommGrpCat.{u}
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor AddCommGrpCat.{u}
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+    (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ) RingCat.{u}
+  letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor RingCat.{u}
+  letI := Stacks.AlgebraicGeometry.Stack.preservesLimitsOfShape_structuredArrow_forget
+    (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor P hPQ)
+  letI := Stacks.AlgebraicGeometry.Stack.preservesLimitsOfShape_structuredArrow_forget f.hom.hom.toFunctor
   refine Stacks.SheafOfModules.restrictionCompLowerShriekIso
-    (J' := subsiteTopology B S hS 𝒳.val.val.p τ P)
-    (J := associatedTopology B S hS 𝒳.val.val.p τ)
-    (K' := subsiteTopology B S hS 𝒴.val.val.p τ Q)
-    (K := associatedTopology B S hS 𝒴.val.val.p τ)
-    (hsq := SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor P hPQ)
-    (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
+    (J' := Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒳.val.val.p τ P)
+    (J := Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ)
+    (K' := Stacks.AlgebraicGeometry.Stack.subsiteTopology B S hS 𝒴.val.val.p τ Q)
+    (K := Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒴.val.val.p τ)
+    (hsq := Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor P hPQ)
+    (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
       𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ)
-    (subsiteRing_obj_eq B S hS f τ hτ P Q hPQ)
-    (subsiteModuleLowerShriekAdjunctionRestriction B S hS 𝒴.val.val.p
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ)
+    (Stacks.AlgebraicGeometry.Stack.subsiteRing_obj_eq B S hS f τ hτ P Q hPQ)
+    (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunctionRestriction B S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids τ hτ Q)
-    (subsiteModuleLowerShriekAdjunctionRestriction B S hS 𝒳.val.val.p
+    (Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriekAdjunctionRestriction B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids τ hτ P) ?_
   intro M V'
   rw [isIso_iff_bijective]
   exact H _ ((isSheaf_iff_isSheaf_of_type _ _).mp
-    ((sheafCompose (associatedTopology B S hS 𝒳.val.val.p τ) (forget AddCommGrpCat.{u})).obj
+    ((sheafCompose (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p τ) (forget AddCommGrpCat.{u})).obj
       ((_root_.SheafOfModules.toSheaf _).obj M)).property) V'.unop
 
 end General
@@ -246,54 +246,54 @@ end General
 
 namespace LisseEtale
 
-variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-  (hf : AlgebraicStacks.IsSmooth B S hS f)
+variable {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS f)
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_inclusion'
 
 /-- **Stacks 07AT (1), the identity `g'_!(f')^{-1} = f^{-1}g_!` on sheaves of modules.** For a
 smooth 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks, restriction of sheaves of modules along the
 restriction `f'` of `f` to the lisse-étale sites followed by the lower shriek `g'_!` of
 **Stacks 0789** (1) for `𝒳` is the lower shriek `g_!` for `𝒴` followed by the inverse image
 `f^{-1}` of sheaves of modules on the étale sites of **Stacks 06WE**. -/
-def moduleShriekBaseChangeIso :
-    letI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-      (etaleTopology B)).1
-    letI := isContinuous_subsiteFunctor B S hS f hf
-    letI := isCocontinuous_subsiteFunctor B S hS f hf
+def _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleShriekBaseChangeIso :
+    letI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+      (Stacks.AlgebraicGeometry.etaleTopology B)).1
+    letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor B S hS f hf
+    letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor B S hS f hf
     _root_.SheafOfModules.pushforward.{u}
-        (F := SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
-          (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf))
-        (ObjectProperty.homMk (eqToHom (subsiteRing_obj_eq B S hS f (etaleTopology B)
-          (etaleTopology_le_topology B) (smoothObject.{u, w} B S hS 𝒳)
-          (smoothObject.{u, w} B S hS 𝒴) (smoothObject_map.{u, w} B S hS f hf)))) ⋙
-        subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-          (etaleTopology B) (etaleTopology_le_topology B) (smoothObject.{u, w} B S hS 𝒳) ≅
-      subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
-          (etaleTopology B) (etaleTopology_le_topology B) (smoothObject.{u, w} B S hS 𝒴) ⋙
-        AlgebraicGeometry.Stack.modulePullback B S hS 𝒳.val.val.p
+        (F := Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+          (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf))
+        (ObjectProperty.homMk (eqToHom (Stacks.AlgebraicGeometry.Stack.subsiteRing_obj_eq B S hS f (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳)
+          (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf)))) ⋙
+        Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳) ≅
+      Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴) ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback B S hS 𝒳.val.val.p
           𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (etaleTopology B)
-          (etaleTopology_le_topology B) :=
-  letI := isContinuous_subsiteFunctor B S hS f hf
-  letI := isCocontinuous_subsiteFunctor B S hS f hf
-  subsiteModuleShriekBaseChangeIso B S hS f (etaleTopology B) (etaleTopology_le_topology B)
-    (smoothObject.{u, w} B S hS 𝒳) (smoothObject.{u, w} B S hS 𝒴)
-    (smoothObject_map.{u, w} B S hS f hf) fun G hG y =>
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall
-        (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
-          (smoothObject_map.{u, w} B S hS f hf)) (Type u)
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall
-        ((smoothObject.{u, w} B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor) (Type u)
-      SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u}
-        𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
-        (ambientChoiceOfPullbacks B S hS 𝒴) (smoothObject_map.{u, w} B S hS f hf)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) :=
+  letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor B S hS f hf
+  letI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor B S hS f hf
+  Stacks.AlgebraicGeometry.Stack.subsiteModuleShriekBaseChangeIso B S hS f (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+    (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf) fun G hG y =>
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+        (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳)
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf)) (Type u)
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+        ((Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor) (Type u)
+      Stacks.CategoryTheory.SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u}
+        𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳)
+        (Stacks.AlgebraicGeometry.Stack.ambientChoiceOfPullbacks B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf)
         𝒴.val.isFiberedInGroupoids f.hom.hom.w y G
-        (ambientTwoFibreProductTopology B S hS f y .etale)
-        (isSheaf_comp_ambientProjection B S hS f y .etale G hG)
-        (hasLocalFactorizations_primedInclusion B S hS f y)
-        (hasLocallyConnectedFactorizations_primedInclusion B S hS f y)
+        (Stacks.AlgebraicGeometry.Stack.ambientTwoFibreProductTopology B S hS f y .etale)
+        (Stacks.AlgebraicGeometry.Stack.isSheaf_comp_ambientProjection B S hS f y .etale G hG)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.hasLocalFactorizations_primedInclusion B S hS f y)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.hasLocallyConnectedFactorizations_primedInclusion B S hS f y)
 
 end LisseEtale
 
@@ -301,52 +301,52 @@ end LisseEtale
 
 namespace FlatFppf
 
-variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-  (hf : AlgebraicStacks.IsFlat B S hS f)
+variable {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsFlat B S hS f)
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion'
 
 /-- **Stacks 07AT (2), the identity `g'_!(f')^{-1} = f^{-1}g_!` on sheaves of modules.** For a
 flat 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks, restriction of sheaves of modules along the
 restriction `f'` of `f` to the flat-fppf sites followed by the lower shriek `g'_!` of
 **Stacks 0789** (2) for `𝒳` is the lower shriek `g_!` for `𝒴` followed by the inverse image
 `f^{-1}` of sheaves of modules on the fppf sites of **Stacks 06WE**. -/
-def moduleShriekBaseChangeIso :
-    letI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+def _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.moduleShriekBaseChangeIso :
+    letI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
       B.topology).1
-    letI := isContinuous_subsiteFunctor B S hS f hf
-    letI := isCocontinuous_subsiteFunctor B S hS f hf
+    letI := Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_subsiteFunctor B S hS f hf
+    letI := Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_subsiteFunctor B S hS f hf
     _root_.SheafOfModules.pushforward.{u}
-        (F := SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
-          (objectProperty B S hS 𝒳) (flatObject_map B S hS f hf))
-        (ObjectProperty.homMk (eqToHom (subsiteRing_obj_eq B S hS f B.topology le_rfl
-          (objectProperty B S hS 𝒳) (objectProperty B S hS 𝒴) (flatObject_map B S hS f hf)))) ⋙
-        subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-          B.topology le_rfl (objectProperty B S hS 𝒳) ≅
-      subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
-          B.topology le_rfl (objectProperty B S hS 𝒴) ⋙
-        AlgebraicGeometry.Stack.modulePullback B S hS 𝒳.val.val.p
+        (F := Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor
+          (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS f hf))
+        (ObjectProperty.homMk (eqToHom (Stacks.AlgebraicGeometry.Stack.subsiteRing_obj_eq B S hS f B.topology le_rfl
+          (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS f hf)))) ⋙
+        Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          B.topology le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳) ≅
+      Stacks.AlgebraicGeometry.Stack.subsiteModuleLowerShriek B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+          B.topology le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒴) ⋙
+        Stacks.AlgebraicGeometry.Stack.modulePullback B S hS 𝒳.val.val.p
           𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl :=
-  letI := isContinuous_subsiteFunctor B S hS f hf
-  letI := isCocontinuous_subsiteFunctor B S hS f hf
-  subsiteModuleShriekBaseChangeIso B S hS f B.topology le_rfl
-    (objectProperty B S hS 𝒳) (objectProperty B S hS 𝒴)
-    (flatObject_map B S hS f hf) fun G hG y =>
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall
-        (SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
-          (flatObject_map B S hS f hf)) (Type u)
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
-      letI := hasPointwiseRightKanExtension_of_essentiallySmall
-        ((objectProperty B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor) (Type u)
-      SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u}
-        𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor (objectProperty B S hS 𝒳)
-        (ambientChoiceOfPullbacks B S hS 𝒴) (flatObject_map B S hS f hf)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl :=
+  letI := Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_subsiteFunctor B S hS f hf
+  letI := Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_subsiteFunctor B S hS f hf
+  Stacks.AlgebraicGeometry.Stack.subsiteModuleShriekBaseChangeIso B S hS f B.topology le_rfl
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS f hf) fun G hG y =>
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+        (Stacks.CategoryTheory.SubsitePushforward.subsiteFunctor f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)
+          (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS f hf)) (Type u)
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall f.hom.hom.toFunctor (Type u)
+      letI := Stacks.AlgebraicGeometry.Stack.hasPointwiseRightKanExtension_of_essentiallySmall
+        ((Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor) (Type u)
+      Stacks.CategoryTheory.SubsitePushforward.bijective_subsiteRanBaseChange_app_app.{_, _, _, _, _, _, u}
+        𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)
+        (Stacks.AlgebraicGeometry.Stack.ambientChoiceOfPullbacks B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.FlatFppf.flatObject_map B S hS f hf)
         𝒴.val.isFiberedInGroupoids f.hom.hom.w y G
-        (ambientTwoFibreProductTopology B S hS f y .fppf)
-        (isSheaf_comp_ambientProjection B S hS f y .fppf G hG)
-        (hasLocalFactorizations_primedInclusion B S hS f y)
-        (hasLocallyConnectedFactorizations_primedInclusion B S hS f y)
+        (Stacks.AlgebraicGeometry.Stack.ambientTwoFibreProductTopology B S hS f y .fppf)
+        (Stacks.AlgebraicGeometry.Stack.isSheaf_comp_ambientProjection B S hS f y .fppf G hG)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.hasLocalFactorizations_primedInclusion B S hS f y)
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.hasLocallyConnectedFactorizations_primedInclusion B S hS f y)
 
 end FlatFppf
 

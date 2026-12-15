@@ -43,20 +43,20 @@ objects and the naturality of the parts that do not involve the projection formu
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.FilteredComplex (higherDirectImage)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Cohomology.ClosedEmbeddingProjectionFormulaComplexes
@@ -211,11 +211,11 @@ Rham complex of `f` tensored degreewise with the inverse image of `M`. At `M = �
 def coefficientTargetTensor :
     Modules Y.toRingedSpace ⥤ CochainComplex (Modules (inverseImageBase f)) ℤ where
   obj M := ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).obj
-      ((_root_.pullback (inverseImageBaseProjection f)).obj M)).mapHomologicalComplex
+      ((pullback (inverseImageBaseProjection f)).obj M)).mapHomologicalComplex
         (ComplexShape.up ℤ) |>.obj (deRhamCochainComplex f)
   map φ := (NatTrans.mapHomologicalComplex
       ((Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf).map
-        ((_root_.pullback (inverseImageBaseProjection f)).map φ)) (ComplexShape.up ℤ)).app _
+        ((pullback (inverseImageBaseProjection f)).map φ)) (ComplexShape.up ℤ)).app _
   map_id M := by
     simp only [CategoryTheory.Functor.map_id, NatTrans.mapHomologicalComplex_id]
     rfl
@@ -277,7 +277,7 @@ def coefficientTargetTensorIsoTensorComplex (M : Modules Y.toRingedSpace) :
           ((modulePullback (inverseImageBaseProjection f)).obj M)) :=
   HomologicalComplex.singleLeftIsoMapBifunctor
       (Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf)
-      ((_root_.pullback (inverseImageBaseProjection f)).obj M) (deRhamCochainComplex f) ≪≫
+      ((pullback (inverseImageBaseProjection f)).obj M) (deRhamCochainComplex f) ≪≫
     Stacks.SheafOfModules.Tensor.tensorComplexFlipIso (inverseImageBase f).sheaf _ _
 
 /-- At `Ω^k_{Y/S}`, `coefficientTargetTensorIsoTensorComplex` is
@@ -298,11 +298,11 @@ theorem coefficientTargetTensorIsoTensorComplex_hom_naturality {M M' : Modules Y
             ((modulePullback (inverseImageBaseProjection f)).map φ)) := by
   have h₁ := HomologicalComplex.singleLeftIsoMapBifunctor_hom_naturality_single
     (Stacks.SheafOfModules.Tensor.sheafTensor (inverseImageBase f).sheaf)
-    ((_root_.pullback (inverseImageBaseProjection f)).map φ) (deRhamCochainComplex f)
+    ((pullback (inverseImageBaseProjection f)).map φ) (deRhamCochainComplex f)
   have h₂ := Stacks.SheafOfModules.Tensor.tensorComplexFlipIso_hom_naturality
     (inverseImageBase f).sheaf
     ((CochainComplex.singleFunctor (Modules (inverseImageBase f)) 0).map
-      ((_root_.pullback (inverseImageBaseProjection f)).map φ)) (𝟙 (deRhamCochainComplex f))
+      ((pullback (inverseImageBaseProjection f)).map φ)) (𝟙 (deRhamCochainComplex f))
   dsimp only [coefficientTargetTensorIsoTensorComplex, Iso.trans_hom]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h₁).trans
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h₂).trans (Category.assoc _ _ _).symm)))

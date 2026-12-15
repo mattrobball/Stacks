@@ -330,7 +330,7 @@ private theorem residueDegree_eq_one_of_closedImmersion
 /-- On an integral scheme the residue at the generic point of the function-field value of a
 rational function is its residue-field value. -/
 private theorem residue_rationalFunctionsEquivFunctionField
-    (Y : Scheme.{u}) [IsIntegral Y] (a : rationalFunctions Y) :
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (a : rationalFunctions Y) :
     Y.residue (genericPoint Y) ((rationalFunctionsEquivFunctionField Y).val a) =
       (rationalFunctionsEquivResidueField Y).val a := by
   obtain ⟨U, hηU, s, hs⟩ := Y.presheaf.exists_germ_eq
@@ -353,7 +353,7 @@ private theorem residue_rationalFunctionsEquivFunctionField
 stalk by a prime agrees with the order of vanishing, in the local ring of the subscheme, of the
 corresponding rational function. -/
 private theorem ordFrac_eq_of_closedImmersion_residueField_equiv
-    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsIntegral Y]
+    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] (i : Y ⟶ X) [IsClosedImmersion i] (y : Y)
     [Ring.KrullDimLE 1 (Y.presheaf.stalk y)]
     (p : PrimeSpectrum (X.presheaf.stalk (i y)))
@@ -437,7 +437,7 @@ private theorem finsum_subtype_eq_of_eq_zero_outside
 subscheme. -/
 private theorem principalDivisorPushforward_apply_eq_zero_of_notMem_support
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) {x : X} (hx : x ∉ (V.support : Set X)) :
     principalDivisorPushforward C f V hV g x = 0 := by
   by_contra h
@@ -447,7 +447,7 @@ private theorem principalDivisorPushforward_apply_eq_zero_of_notMem_support
 pushforward of a principal divisor is the order of vanishing of the rational function there. -/
 private theorem principalDivisorPushforward_apply_subschemeι
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) (z : V.subscheme) :
     letI := hV
@@ -474,7 +474,7 @@ private theorem principalDivisorFamilyCoefficient_eq_finsum_on_support
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
     {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : X)
@@ -501,7 +501,7 @@ delta-dimension of the support. -/
 private theorem schemeDeltaDimension_reducedSupport_le_of_pointwise
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hpoint : ∀ (x : X), x ∈ SheafOfModules.supp F →
       relativeDimension C.dimensionFunction f x ≤ k) :
     schemeDeltaDimension C
@@ -535,7 +535,7 @@ relative dimension at every point of the support. -/
 theorem relativeDimension_le_of_support_dimension_le
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt))
     (x : X) (hx : x ∈ SheafOfModules.supp F) :
@@ -576,7 +576,7 @@ theorem relativeDimension_le_of_support_dimension_le
 
 /-- The image in `X` of an irreducible component of the support of a coherent sheaf is closed. -/
 private noncomputable def supportComponentClosed {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) : Closeds X :=
   letI : F.IsFiniteType := isFiniteType_of_isCoherent F
   ⟨Subtype.val '' (Z : Set (SheafOfModules.supp F)),
@@ -586,14 +586,14 @@ private noncomputable def supportComponentClosed {X : Scheme.{u}}
 /-- The reduced closed subscheme of `X` carried by an irreducible component of the support of a
 coherent sheaf. -/
 private noncomputable def supportComponentIdeal {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) : X.IdealSheafData :=
   letI : F.IsFiniteType := isFiniteType_of_isCoherent F
   Scheme.IdealSheafData.vanishingIdeal (supportComponentClosed F Z)
 
 /-- Its underlying closed set is the component itself. -/
 private theorem supportComponentIdeal_support {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) :
     (supportComponentIdeal F Z).support =
       (Subtype.val '' (Z : Set (SheafOfModules.supp F)) : Set X) := by
@@ -604,7 +604,7 @@ private theorem supportComponentIdeal_support {X : Scheme.{u}}
 /-- A point lies on the closed subscheme of a component of the support iff it lies on the
 component. -/
 private theorem mem_supportComponentIdeal_support {X : Scheme.{u}}
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) (x : X) :
     x ∈ (supportComponentIdeal F Z).support ↔
       x ∈ Subtype.val '' (Z : Set (SheafOfModules.supp F)) := by
@@ -614,7 +614,7 @@ private theorem mem_supportComponentIdeal_support {X : Scheme.{u}}
 /-- Any subfamily of the closed subschemes cut out by the components of the support is a locally
 finite family of closed subsets of `X`. -/
 private theorem supportComponentIdeal_locallyFinite {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (P : irreducibleComponents (SheafOfModules.supp F : Set X) → Prop) :
     LocallyFinite
       (fun j : {Z : irreducibleComponents (SheafOfModules.supp F : Set X) // P Z} =>
@@ -637,37 +637,37 @@ private theorem supportComponentIdeal_locallyFinite {X : Scheme.{u}}
 
 /-- The closed subscheme attached to a component of the support is integral. -/
 private theorem supportComponentIdeal_integral {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) :
-    IsIntegral (supportComponentIdeal F Z).subscheme := by
+    AlgebraicGeometry.IsIntegral (supportComponentIdeal F Z).subscheme := by
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
   let T := supportComponentClosed F Z
   let I := supportComponentIdeal F Z
   have hsupport : (I.support : Set X) = (T : Set X) := supportComponentIdeal_support F Z
   have hirr : IsIrreducible (T : Set X) :=
     Z.property.1.image _ continuous_subtypeVal.continuousOn
-  have : IsReduced I.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal T
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal T
   have : IrreducibleSpace I.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X I (by
       rw [I.range_subschemeι, hsupport]
       exact hirr)
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
-  change IsIntegral I.subscheme
+  have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
+  change AlgebraicGeometry.IsIntegral I.subscheme
   exact inferInstance
 
 /-- Its generic point is carried to the generic point of the component. -/
 private theorem supportComponentIdeal_genericPoint {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
-    [IsIntegral (supportComponentIdeal F Z).subscheme] :
+    [AlgebraicGeometry.IsIntegral (supportComponentIdeal F Z).subscheme] :
     (supportComponentIdeal F Z).subschemeι
       (genericPoint (supportComponentIdeal F Z).subscheme) =
         (Z.property.1.genericPoint).val := by
   let I := supportComponentIdeal F Z
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
-  let : IsIntegral I.subscheme := supportComponentIdeal_integral F Z
+  let : AlgebraicGeometry.IsIntegral I.subscheme := supportComponentIdeal_integral F Z
   let Zset : Set (SheafOfModules.supp F) := Z
   have hsupport := supportComponentIdeal_support F Z
   have htop : Topology.IsClosedEmbedding (Subtype.val : SheafOfModules.supp F → X) :=
@@ -691,7 +691,7 @@ private theorem supportComponentIdeal_genericPoint {X : Scheme.{u}}
 private theorem supportComponentIdeal_schemeDeltaDimension
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [QuasiSober (SheafOfModules.supp F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X))
     (k : ℤ)
@@ -704,7 +704,7 @@ private theorem supportComponentIdeal_schemeDeltaDimension
   let : IsLocallyNoetherian X := by
     let : IsLocallyNoetherian C.S := C.isLocallyNoetherian
     exact LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsIntegral I.subscheme := supportComponentIdeal_integral F Z
+  let : AlgebraicGeometry.IsIntegral I.subscheme := supportComponentIdeal_integral F Z
   let i : I.subscheme ⟶ X := I.subschemeι
   let : LocallyOfFiniteType (i ≫ f) := inferInstance
   rw [schemeDeltaDimension_eq_genericPoint C (i ≫ f)]

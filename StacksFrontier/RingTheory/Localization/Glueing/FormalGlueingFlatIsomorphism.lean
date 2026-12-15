@@ -65,6 +65,7 @@ canonical tensor maps and the middle one is linear after restriction of scalars 
 
 /-! ### Flat base change on ideal-power torsion modules -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -346,7 +347,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open _root_.IPowerTorsion (unitMap)
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 add_to_stacks 05E9 "the base-change criterion on ideal-power torsion modules"
   IPowerTorsion.baseChange_bijective_iff_quotientMap_bijective
@@ -1367,3 +1368,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

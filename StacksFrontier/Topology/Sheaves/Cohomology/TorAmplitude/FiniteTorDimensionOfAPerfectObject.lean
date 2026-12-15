@@ -78,7 +78,7 @@ when the subcovering is empty, which happens exactly when the space is.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.TorAmplitude
 

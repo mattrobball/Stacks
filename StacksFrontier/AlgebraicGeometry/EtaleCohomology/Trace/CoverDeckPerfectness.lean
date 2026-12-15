@@ -41,22 +41,22 @@ the proof of [Stacks, Tag 03UG] uses four complexes, and this file proves that e
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
 namespace AlgebraicGeometry.CoverCompactification
 
 variable {k : Type u} [Field k] [PerfectField k] {U Ub V : Scheme.{u}}
-  {pUb : Ub ⟶ Spec (.of k)} {jU : U ⟶ Ub} {f : V ⟶ U} (C : CoverCompactification k pUb jU f)
+  {pUb : Ub ⟶ Spec (.of k)} {jU : U ⟶ Ub} {f : V ⟶ U} (C : Stacks.AlgebraicGeometry.CoverCompactification k pUb jU f)
 
 omit [PerfectField k] in
 /-- `V̄` is projective over `k`: a proper curve over a field is projective. -/
-theorem isProjective_q : IsProjective C.q :=
+theorem _root_.Stacks.AlgebraicGeometry.CoverCompactification.isProjective_q : Stacks.AlgebraicGeometry.IsProjective C.q :=
   Stacks.EtaleCohomology.isProjective_of_isProper_of_isCurve C.q
 
 /-- `j : V ⟶ V̄` as a compactification of `V` over `k`. -/
-def toCompactificationOf : CompactificationOf (Over.mk (C.j ≫ C.q)) :=
+def _root_.Stacks.AlgebraicGeometry.CoverCompactification.toCompactificationOf : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (C.j ≫ C.q)) :=
   ⟨StructuredArrow.mk (Y := Over.mk C.q) (Over.homMk (U := Over.mk (C.j ≫ C.q)) C.j rfl),
     ⟨inferInstanceAs (IsOpenImmersion C.j), inferInstanceAs (IsProper C.q)⟩⟩
 
@@ -100,7 +100,7 @@ section Cover
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U Ub V : Scheme.{u}}
   {pUb : Ub ⟶ Spec (.of k)} {jU : U ⟶ Ub} {f : V ⟶ U}
-  (C : CoverCompactification k pUb jU f) (kbar : Type u) [Field kbar]
+  (C : AlgebraicGeometry.CoverCompactification k pUb jU f) (kbar : Type u) [Field kbar]
   [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (ℓ n : ℕ) [Fact ℓ.Prime]
 
 omit [Fintype k] [PerfectField k] in
@@ -117,18 +117,18 @@ theorem isPerfect_coverCompactification_extensionByZeroConstant :
               (fieldBaseChangeProj C.toOver kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex (ZMod (ℓ ^ n)) C.toOver C.j
                 (zmodSingleComplex.{u} ℓ n))))))) := by
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({C.Vb, V} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({C.Vb, V} : Set Scheme.{u})
   let Xb : B.Scheme := ⟨C.Vb, hB _ (by simp)⟩
   have hV : B.Contains V := hB _ (by simp)
   have hctf := isCtf_restriction (B := B) (Λ := ZMod (ℓ ^ n)) hV C.j
     (isCtf_constantCoefficients B (ZMod (ℓ ^ n)) Xb)
   have : IsLocallyNoetherian C.Vb := LocallyOfFiniteType.isLocallyNoetherian C.q
   have : CompactSpace C.Vb := QuasiCompact.compactSpace_of_compactSpace C.q
-  have : IsNoetherian C.Vb := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian C.Vb := ⟨⟩
   have : TopologicalSpace.NoetherianSpace V := C.j.isOpenEmbedding.isInducing.noetherianSpace
   exact isPerfect_compactSupportFrobeniusCohomology_of_isCtf_of_isProjective B (ZMod (ℓ ^ n))
     (X := ⟨V, hV⟩) (f := C.j ≫ C.q) C.toCompactificationOf kbar Xb.property
-    (inferInstanceAs (IsCurve k C.q)) C.isProjective_q _ hctf
+    (inferInstanceAs (AlgebraicGeometry.IsCurve k C.q)) C.isProjective_q _ hctf
 
 omit [Fintype k] [PerfectField k] in
 /-- **`RΓ(V̄_k̄, A)` is perfect**, for the projective curve `V̄` ([Stacks, Tag 03TV]). -/
@@ -138,14 +138,14 @@ theorem isPerfect_coverCompactification_selfMapCohomology [Finite k] :
         (pullback.snd C.toOver.hom (specAlgebraMap k kbar))
         (etaleModuleConstantComplex (ZMod (ℓ ^ n)) kbar (zmodSingleComplex.{u} ℓ n)))) := by
   have := Fintype.ofFinite k
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({C.Vb} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({C.Vb} : Set Scheme.{u})
   exact isPerfect_selfMapCohomology_constant_of_ofProper (ZMod (ℓ ^ n)) (X := C.Vb) C.q kbar
     (zmodSingleComplex.{u} ℓ n)
     (isPerfect_compactSupportFrobeniusCohomology_constantCoefficients B (ZMod (ℓ ^ n))
       (X := ⟨C.Vb, hB _ (by simp)⟩) C.q C.isProjective_q kbar)
 
 /-- The stalk of a constant complex at a geometric point is the complex of values. -/
-def pointStalkComplexConstantIso {X : Scheme.{u}} (Λ : Type) [Ring Λ] (s : GeometricPoint X)
+def pointStalkComplexConstantIso {X : Scheme.{u}} (Λ : Type) [Ring Λ] (s : AlgebraicGeometry.GeometricPoint X)
     (N : CochainComplex.Plus (ModuleCat.{u + 1} Λ)) :
     (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -170,7 +170,7 @@ theorem isPerfect_coverCompactification_boundarySelfMapCohomology [Finite k] :
   have : Finite C.boundary := by
     have h : Set.Finite (Set.range C.boundaryι.base) := by
       rw [show Set.range C.boundaryι.base = (Set.range C.j.base)ᶜ from
-        Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _]
+        AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _]
       exact C.finite_compl
     have := h.to_subtype
     exact Finite.of_injective_finite_range C.boundaryι.isClosedEmbedding.injective

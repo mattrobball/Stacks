@@ -81,9 +81,10 @@ canonical 2-Yoneda morphism attached to an object over a scheme.
 
 * [Stacks Project, Tag 0CXM](https://stacks.math.columbia.edu/tag/0CXM)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.BaseChange
 
@@ -116,7 +117,7 @@ attribute [local implicit_reducible]
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
     (AlgebraicGeometry.BigFppfOver B S hS))
 
 attribute [local instance] schemeCutoff_isClosedUnderIsomorphisms
@@ -140,9 +141,9 @@ the ascription the two spellings reach
 instance search fails, since it does not unfold a plain `def`. -/
 private noncomputable abbrev twoYonedaLift (U : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U) : Over U ⥤ 𝒳.val.obj :=
-  (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
+  (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
 
-open TwoFibreProductOver TwoFibreProductOver.DiagonalFibre in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre in
 /-- Given a representation `e` of the 2-fibre
 product `(Sch/V) ×_𝒳 (Sch/U)` by the presheaf `F` over the big fppf site of `V`, there is a
 scheme-valued point `Y` of `𝒳 ×_S 𝒳` with values in `T₀ = V ×_S U` whose 2-fibre product with
@@ -167,63 +168,63 @@ private lemma exists_point
           (prodObj B S hS U V).left.property ⥤ Prod' 𝒳.val.p)
         (_hY : Y ⋙ ProdP 𝒳.val.p = Over.map (prodObj B S hS U V).hom),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
+          (fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
               (ProdP 𝒳.val.p) Y (Diag 𝒳.val.p) ⋙
             Over.map (prodFst B S hS U V))
-          (presheafOfCategories (F ⋙ typeToCat)).p) := by
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) := by
   have hw : twoYonedaLift B S hS 𝒳 U x hx ⋙ 𝒳.val.p = Over.forget U :=
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).w
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).w
   have ht : sliceProdCmp B S hS U V ⋙ structureFunctor (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U) =
       Over.map (prodObj B S hS U V).hom := sliceProdCmp_comp_structureFunctor B S hS U V
   refine ⟨sliceProdCmp B S hS U V ⋙
     prodMap y (twoYonedaLift B S hS 𝒳 U x hx) hy hw, ht, ?_⟩
-  have hpZ : (structureFunctor (Over.map V.hom) (Over.forget U)
+  have hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids (structureFunctor (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom)
-      (Over.forget U)).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
-      (Functor.IsFiberedInGroupoids.over_map V.hom)
-      (Functor.IsFiberedInGroupoids.over_forget U)
-      Functor.isFiberedInGroupoids_id rfl rfl
-  have hcmp := TwoFibreProductOver.isEquivalence_precomposeFst
+      (Over.forget U))) :=
+    isFiberedInGroupoids _ _ _ _ _
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U)
+      CategoryTheory.Functor.isFiberedInGroupoids_id rfl rfl
+  have hcmp := isEquivalence_precomposeFst
     (Over.map (prodObj B S hS U V).hom)
     (structureFunctor (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U))
     𝒳.val.p (ProdP 𝒳.val.p) (prodMap y (twoYonedaLift B S hS 𝒳 U x hx) hy hw)
     (Diag 𝒳.val.p) (sliceProdCmp B S hS U V) ht
     𝒳.isFiberedInGroupoids
-    (Functor.IsFiberedInGroupoids.over_map (prodObj B S hS U V).hom) hpZ
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (prodObj B S hS U V).hom) hpZ
     (isEquivalence_sliceProdCmp B S hS U V) rfl
   have hPhi := ((@Functor.asEquivalence _ _ _ _ _ hcmp).trans (@Functor.asEquivalence _ _ _ _ _
-    (TwoFibreProductOver.instIsEquivalenceProdDiagComparison y
+    (instIsEquivalenceProdDiagComparison y
       (twoYonedaLift B S hS 𝒳 U x hx) hy hw))).isEquivalence_functor
-  have hProdP : (ProdP 𝒳.val.p).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒳.val.p (𝟭 _) 𝒳.val.p 𝒳.val.p
-      𝒳.isFiberedInGroupoids 𝒳.isFiberedInGroupoids Functor.isFiberedInGroupoids_id rfl rfl
-  have hfstT : (TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
+  have hProdP : (CategoryTheory.Functor.IsFiberedInGroupoids (ProdP 𝒳.val.p)) :=
+    isFiberedInGroupoids 𝒳.val.p 𝒳.val.p (𝟭 _) 𝒳.val.p 𝒳.val.p
+      𝒳.isFiberedInGroupoids 𝒳.isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id rfl rfl
+  have hfstT : (CategoryTheory.Functor.IsFiberedInGroupoids (fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
       (ProdP 𝒳.val.p) (sliceProdCmp B S hS U V ⋙
         prodMap y (twoYonedaLift B S hS 𝒳 U x hx) hy hw)
-      (Diag 𝒳.val.p)).IsFiberedInGroupoids := by
-    refine (Functor.isFiberedInGroupoids_comp_overMap_iff (prodObj B S hS U V).hom _).1 ?_
-    rw [TwoFibreProductOver.fst_comp_eq]
-    exact TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
-      (Functor.IsFiberedInGroupoids.over_map (prodObj B S hS U V).hom)
+      (Diag 𝒳.val.p))) := by
+    refine (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff (prodObj B S hS U V).hom _).1 ?_
+    rw [fst_comp_eq]
+    exact isFiberedInGroupoids _ _ _ _ _
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (prodObj B S hS U V).hom)
       𝒳.isFiberedInGroupoids hProdP ht rfl
-  have h1 := Functor.IsFiberedInGroupoids.comp _ (Over.map (prodFst B S hS U V)) hfstT
-    (Functor.IsFiberedInGroupoids.over_map (prodFst B S hS U V))
-  have h2 : (TwoFibreProductOver.fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
-      (twoYonedaLift B S hS 𝒳 U x hx)).IsFiberedInGroupoids := by
-    refine (Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 ?_
-    rw [TwoFibreProductOver.fst_comp_eq]
-    exact TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
-      (Functor.IsFiberedInGroupoids.over_map V.hom)
-      (Functor.IsFiberedInGroupoids.over_forget U) 𝒳.isFiberedInGroupoids hy hw
+  have h1 := CategoryTheory.Functor.IsFiberedInGroupoids.comp _ (Over.map (prodFst B S hS U V)) hfstT
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map (prodFst B S hS U V))
+  have h2 : (CategoryTheory.Functor.IsFiberedInGroupoids (fst (Over.map V.hom) (Over.forget U) 𝒳.val.p y
+      (twoYonedaLift B S hS 𝒳 U x hx))) := by
+    refine (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff V.hom _).1 ?_
+    rw [fst_comp_eq]
+    exact isFiberedInGroupoids _ _ _ _ _
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) 𝒳.isFiberedInGroupoids hy hw
   refine (StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h1 h2 _ ?_
     hPhi).map (fun k => k.trans e)
   rw [← sliceProdCmp_comp_fst B S hS U V]
   rfl
 
-open TwoFibreProductOver TwoFibreProductOver.DiagonalFibre in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre in
 -- This lemma and the `sliceProdCmp` chain above are the over-the-site form of Stacks 045G.
 /-- If the diagonal of `𝒳` is representable by
 algebraic spaces, if every algebraic space representing an isomorphism presheaf of `𝒳` is
@@ -239,7 +240,7 @@ private lemma isLocallyOfFiniteType_twoFibreProduct_of_baseChangeEquiv
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -276,7 +277,7 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -298,11 +299,11 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
     (hz₀ : AlgebraicGeometry.Space.IsFiniteTypePoint B V.left.obj V.left.property F
       (z₀.class B V.left.obj V.left.property F))
     (hzu :
-      letI : Category (TwoFibreProductOver (Over.map V.hom)
+      letI : Category (CategoryTheory.TwoFibreProductOver (Over.map V.hom)
         (Over.forget U) 𝒳.val.p y
-        (Functor.TwoYoneda.liftBased 𝒳.val.p
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
           𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor) :=
-            TwoFibreProductOver.instCategory
+            CategoryTheory.TwoFibreProductOver.instCategory
       let P := e.inv.functor.obj ⟨z₀.siteObject, Discrete.mk z₀.value⟩
       ∃ hP : P.x = z₀.siteObject,
         (B.inclusion.map
@@ -319,11 +320,11 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
   subst U
   let U := 𝒳.val.p.obj x
   have hx : 𝒳.val.p.obj x = 𝒳.val.p.obj x := rfl
-  let : Category (TwoFibreProductOver (Over.map V.hom)
+  let : Category (CategoryTheory.TwoFibreProductOver (Over.map V.hom)
       (Over.forget U) 𝒳.val.p y
-      (Functor.TwoYoneda.liftBased 𝒳.val.p
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor) :=
-    TwoFibreProductOver.instCategory
+    CategoryTheory.TwoFibreProductOver.instCategory
   obtain ⟨p, hpclass, hplft⟩ := hz₀
   obtain ⟨W, aW, q, haW, hcclosed, hmaps⟩ :=
     (AlgebraicGeometry.Space.isFiniteTypePoint_iff_exists_isClosed_etaleChart
@@ -418,14 +419,14 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
     exact hp₀π
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   let α := twoYonedaLiftIsoSliceFunctor 𝒳.val.p 𝒳.isFiberedInGroupoids
-    𝒳.val.p.chosenPullbacks U ⟨x, hx⟩
+    (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) U ⟨x, hx⟩
   have hsmooth_of_finite :
       LocallyOfFiniteType (Deformation.Artin.fieldPointMap B S hS 𝒳.val.p x iR P₀.y huₗ₀) →
       Deformation.IsSmooth (Deformation.Artin.mapPredeformationCategory iR
         (Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion)
         (𝒳.val.p ⋙ Over.post B.inclusion)
-        (𝒳.val.p.chosenPullbacks.sliceFunctor ⟨x, rfl⟩)
-        (Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p 𝒳.val.p.chosenPullbacks x)
+        ((CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).sliceFunctor ⟨x, rfl⟩)
+        (Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) x)
         P₀.y huₗ₀).toBasedFunctor := by
     intro hlft
     obtain ⟨a, ha, hfac⟩ := exists_finite_residueFieldAlgebra
@@ -745,15 +746,15 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
     rw [← hn, hv]
     rfl
   let m : (⟨p₀.siteObject, Discrete.mk p₀.value⟩ :
-      (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ ⟨T, Discrete.mk aSec⟩ :=
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ ⟨T, Discrete.mk aSec⟩ :=
     ⟨ρ, Discrete.eqToHom' hFρ⟩
   let P := e.inv.functor.obj ⟨T, Discrete.mk aSec⟩
   have hP : P.x = T :=
     congrArg (fun G => G.obj ⟨T, Discrete.mk aSec⟩) e.inv.w
   let qU := Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion
   let qX := 𝒳.val.p ⋙ Over.post B.inclusion
-  let G := 𝒳.val.p.chosenPullbacks.sliceFunctor (⟨x, rfl⟩ : 𝒳.val.p.Fiber (𝒳.val.p.obj x))
-  let hG := Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p 𝒳.val.p.chosenPullbacks x
+  let G := (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p).sliceFunctor (⟨x, rfl⟩ : 𝒳.val.p.Fiber (𝒳.val.p.obj x))
+  let hG := Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) x
   have hTstruct : B.inclusion.map (T.hom ≫ V.hom) =
       σ ≫ B.inclusion.map c'.U.hom ≫ B.inclusion.map V.hom := by
     change B.inclusion.map ((tW ≫ c'.U.hom) ≫ V.hom) = _
@@ -788,7 +789,7 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
         B.inclusion.map (((Over.forget U).map ((e.inv.functor.map m).b)).left) ≫
         eqToHom (congrArg Over.left hbaseObjA) = ν
     rw [hb, Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map,
-      show ((presheafOfCategories (F ⋙ typeToCat)).p.map m).left = ρ₀ from rfl, hρ₀]
+      show ((CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map m).left = ρ₀ from rfl, hρ₀]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_trans]
     exact eqToHom_sandwich _ _ ν
   let aUobj : Deformation.Artin.DeformationObject iR qU P₀.y huₗ₀ :=
@@ -808,7 +809,7 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
       have hα : 𝒳.val.p.IsHomLift (𝟙 P.base) (α.app P.y).hom := by
         rw [← P.hy]
         exact twoYonedaLiftIsoSliceFunctor_vertical 𝒳.val.p 𝒳.isFiberedInGroupoids
-          𝒳.val.p.chosenPullbacks U ⟨x, hx⟩ P.y
+          (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) U ⟨x, hx⟩ P.y
       let := hα
       let := P.vertical
       exact IsHomLift.comp_lift_id_left 𝒳.val.p (𝟙 P.base) (α.app P.y).hom P.iso.hom
@@ -854,7 +855,7 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
       triangle := rfl
       arrow_base := hξbase }
   obtain ⟨bSec, hbSec⟩ := exists_baseChange_section_of_deformation_objects B S hS 𝒳 V x y hy F e
-    𝒳.val.p.chosenPullbacks iR P₀.y huₗ₀ hsmooth iAB aSec aUobj bXobj i₁ hsurj rfl rfl
+    (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) iR P₀.y huₗ₀ hsmooth iAB aSec aUobj bXobj i₁ hsurj rfl rfl
     (by
       change ξ = G.map (𝟙 P.y) ≫ (P.iso ≪≫ α.app P.y).inv ≫
         y.map (eqToHom hP ≫ iAB) ≫ 𝟙 (y.obj T')
@@ -879,3 +880,4 @@ public theorem isSmoothAt_baseChange_of_isVersalAt
 end Deformation.Artin.BaseChange
 
 end
+end Stacks

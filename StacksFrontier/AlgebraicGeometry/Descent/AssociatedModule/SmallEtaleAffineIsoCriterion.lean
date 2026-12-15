@@ -28,23 +28,25 @@ the final object.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of quasi-coherent modules on the small étale site of an affine scheme which is
 bijective on the sections over the final object is an isomorphism.** -/
 theorem isIso_of_bijective_app_final [AlgebraicGeometry.IsAffine S]
     {P Q : SheafOfModules.{u} (structureSheaf B S hS)}
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) (α : P ⟶ Q)
+    (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) (α : P ⟶ Q)
     (hα : Function.Bijective (α.val.app (op (final B S hS)))) : IsIso α := by
-  have key : ∀ M : SheafOfModules.{u} (structureSheaf B S hS), M.IsQuasicoherentOnSite →
+  have key : ∀ M : SheafOfModules.{u} (structureSheaf B S hS), (SheafOfModules.IsQuasicoherentOnSite M) →
       SheafOfModules.IsQuasicoherent ((restrictModule B S hS).obj M) ∧
         IsIso ((associatedModuleAdjunction B S hS).counit.app M) := fun M hM =>
     ⟨isQuasicoherent_restrictModule B S hS M hM,
@@ -75,3 +77,4 @@ theorem isIso_of_bijective_app_final [AlgebraicGeometry.IsAffine S]
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

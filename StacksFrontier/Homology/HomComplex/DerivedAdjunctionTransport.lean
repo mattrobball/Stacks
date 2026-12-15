@@ -37,7 +37,8 @@ chain map `Φ_{K,L}` of Stacks 0A62 followed by postcomposition with `h`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -170,7 +171,7 @@ end DerivedHomAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **Chain-level transpose for Stacks 0A63.** The additive equivalence
 `(derivedHomAdjunctionOverRing R).homEquiv` of Stacks 0A63 is opaque at a general object. At a
 K-flat second argument `L` and a K-injective target `I`, transported to `D(R)` along
@@ -179,7 +180,7 @@ K-flat second argument `L` and a K-injective target `I`, transported to `D(R)` a
 isomorphisms `derivedTensorModelIso` and `derivedHomModelIso`. -/
 theorem derivedHomAdjunctionOverRing_homEquiv_symm_apply {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     ((derivedHomAdjunctionOverRing.{u, v, w} R).homEquiv
         ((derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj K))
@@ -219,14 +220,14 @@ theorem derivedHomAdjunctionOverRing_homEquiv_symm_apply {R : Type u} [CommRing 
   rw [hchain, (derivedScalarEquivalence.{u, v, w} R).functor.map_comp]
   exact Category.assoc _ _ _
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **Chain-level transpose for Stacks 0A63, forward direction.** The forward reading of
 `derivedHomAdjunctionOverRing_homEquiv_symm_apply`: the transpose of the localized chain map
 `Φ_{K,L}` of Stacks 0A62 followed by postcomposition with `h`, read into derived Hom through
 `derivedHomModelIso`, is `h` itself read through `derivedTensorModelIso`. -/
 theorem derivedHomAdjunctionOverRing_homEquiv_apply {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : L.KFlat)
+    (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     (derivedHomAdjunctionOverRing.{u, v, w} R).homEquiv
         ((derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj K))
@@ -242,3 +243,4 @@ theorem derivedHomAdjunctionOverRing_homEquiv_apply {R : Type u} [CommRing R]
     (derivedHomAdjunctionOverRing_homEquiv_symm_apply.{u, v, w} K L I hL h)).symm
 
 end StacksDraft.DerivedHom
+end Stacks

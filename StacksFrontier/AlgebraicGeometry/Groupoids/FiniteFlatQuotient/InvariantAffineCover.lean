@@ -50,9 +50,10 @@ that bound is what a size-restricted site asks of a covering family.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Groupoids
 
 universe u
@@ -175,3 +176,4 @@ theorem property_restrict_source_target_of_isInvariantOpen (P : MorphismProperty
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

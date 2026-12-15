@@ -60,11 +60,13 @@ subspace of `V` of Stacks 03BZ cut out by an open set of points, which is an ope
 * [Stacks Project, Tag 0507](https://stacks.math.columbia.edu/tag/0507)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -74,15 +76,15 @@ attribute [local instance] Space.pointTopology
 a subset exactly when the image of the second factor followed by the third does, and the image
 of a morphism followed by an isomorphism lies in a subset exactly when the image of the morphism
 lies in its inverse image. -/
-theorem Scheme.range_comp_comp_subset_iff {X X' Y Y' : Scheme.{u}} (e : X ⟶ X') [IsIso e]
+theorem Scheme.range_comp_comp_subset_iff {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ X') [IsIso e]
     (g : X' ⟶ Y) (e' : Y ⟶ Y') (W : Set Y') :
     Set.range (e ≫ g ≫ e').base ⊆ W ↔ Set.range g.base ⊆ e'.base ⁻¹' W := by
   constructor
   · rintro hsub _ ⟨x', rfl⟩
     obtain ⟨x, rfl⟩ := (ConcreteCategory.bijective_of_isIso e.base).2 x'
-    exact hsub ⟨x, by simp [Scheme.Hom.comp_base]⟩
+    exact hsub ⟨x, by simp [AlgebraicGeometry.Scheme.Hom.comp_base]⟩
   · rintro hsub _ ⟨x, rfl⟩
-    simpa [Scheme.Hom.comp_base] using hsub ⟨e.base x, rfl⟩
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using hsub ⟨e.base x, rfl⟩
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
   {P : ObjectProperty (CurveFamily B hZ)}
@@ -186,7 +188,7 @@ theorem isOpenSubspace_curvesBaseChangeSubfunctor (hP : IsOpenCurvesLocus B hZ P
     rw [hU (z'.map x)]
     have hlift : (curvesFiberedCategory B hZ).val.p.IsHomLift ((Over.map V.hom).map x)
         (z'.map x) :=
-      Functor.isHomLift_map_of_comp_eq hz' ((Over.map V.hom).map x) x
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hz' ((Over.map V.hom).map x) x
     change Set.range ((BigFppfOver.toScheme B integerBase hZ).map
       ((curvesFiberedCategory B hZ).val.p.map (z'.map x))) ⊆ U ↔ _
     rw [IsHomLift.fac' (curvesFiberedCategory B hZ).val.p ((Over.map V.hom).map x) (z'.map x),
@@ -241,3 +243,4 @@ theorem factorsThrough_curvesOpenSubstack_iff (hP : IsOpenCurvesLocus B hZ P)
 end AlgebraicGeometry
 
 end
+end Stacks

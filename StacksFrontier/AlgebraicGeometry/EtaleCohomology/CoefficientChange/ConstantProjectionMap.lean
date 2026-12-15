@@ -380,7 +380,7 @@ end Stacks.SheafTensorSections
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] etaleModuleMonoidalCategory etaleModuleBraidedCategory
 

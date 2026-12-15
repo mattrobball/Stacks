@@ -87,7 +87,7 @@ namespace Stacks.AmpleCohomologicalCriterion
 morphism `δ : Fⁿ(X₃) ⟶ Fⁿ⁺¹(X₁)` is zero because its target is, and
 `CategoryTheory.DeltaFunctor.exact_δ₁` says `Fⁿ(X₂) → Fⁿ(X₃) → Fⁿ⁺¹(X₁)` is exact. -/
 theorem epi_map_g_of_isZero {A B : Type*} [Category A] [Category B] [Abelian A] [Abelian B]
-    (F : DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
+    (F : CategoryTheory.DeltaFunctor A B) {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
     (h : IsZero ((F.functor (n + 1)).obj S.X₁)) : Epi ((F.functor n).map S.g) :=
   (ShortComplex.exact_iff_epi _ (h.eq_of_tgt _ 0)).1 (F.exact_δ₁ hS n)
 
@@ -107,7 +107,7 @@ instance evaluation_additive (X : Scheme.{u}) (U : Opens X.carrier) :
 `ModuleCat Γ(X, U)`: the right derived δ-functor of the sections functor
 `SheafOfModules.evaluation X.ringCatSheaf (op U)`. -/
 noncomputable def sectionsDeltaFunctor (X : Scheme.{u}) (U : Opens X.carrier) :
-    DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf)
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} X.ringCatSheaf)
       (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op U))) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (SheafOfModules.evaluation X.ringCatSheaf (op U))

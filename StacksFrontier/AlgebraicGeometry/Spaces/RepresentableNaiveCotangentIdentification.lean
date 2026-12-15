@@ -64,17 +64,19 @@ The identification of the restriction of `NL_{X/Y}` with `NL_{h_U/h_V}` is the c
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasWeakSheafify_commRingCat_smallEtale
 
@@ -274,3 +276,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

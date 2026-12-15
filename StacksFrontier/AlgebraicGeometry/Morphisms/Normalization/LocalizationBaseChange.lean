@@ -72,13 +72,15 @@ apply, the morphism from the spectrum of a local ring not being locally of finit
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flat preimmersions -/
 
@@ -86,8 +88,8 @@ namespace AlgebraicGeometry
 irreducible component of the target is a generic point of an irreducible component of the source:
 the morphism is injective and generalizations lift along it, so the point has no proper
 generization. -/
-theorem mem_genericPoints_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [IsPreimmersion f] {x : X} (hx : f x ∈ genericPoints Y) : x ∈ genericPoints X :=
+theorem mem_genericPoints_of_flat_preimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsPreimmersion f] {x : X} (hx : f x ∈ genericPoints Y) : x ∈ genericPoints X :=
   (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).2 fun _ hbx =>
     f.isEmbedding.injective
       ((TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq (f x)).1 hx _
@@ -95,7 +97,7 @@ theorem mem_genericPoints_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 /-- The source of a flat preimmersion whose target is a normal scheme is normal: the morphism
 induces isomorphisms on local rings. -/
-theorem isNormal_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsPreimmersion f]
+theorem isNormal_of_flat_preimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsPreimmersion f]
     [IsNormal Y] : IsNormal X := by
   refine (isNormal_iff_stalk_normal X).2 fun x => ?_
   have : IsIso (f.stalkMap x) := isIso_stalkMap_of_flat_preimmersion f x
@@ -111,7 +113,7 @@ theorem isNormal_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] 
 which carries generic points of irreducible components to such generic points injectively: a
 quasi-compact open of the source is covered by the inverse images of finitely many affine opens
 of the target, and the generic points lying in each of those are finite in number. -/
-theorem finite_irreducibleComponents_of_mapsTo_injOn_genericPoints {A X : Scheme.{u}} (b : A ⟶ X)
+theorem finite_irreducibleComponents_of_mapsTo_injOn_genericPoints {A X : AlgebraicGeometry.Scheme.{u}} (b : A ⟶ X)
     (hmaps : Set.MapsTo b (genericPoints A) (genericPoints X))
     (hinj : Set.InjOn b (genericPoints A))
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
@@ -119,7 +121,7 @@ theorem finite_irreducibleComponents_of_mapsTo_injOn_genericPoints {A X : Scheme
   classical
   let V (i : X.affineCover.I₀) : X.Opens := (X.affineCover.f i).opensRange
   have hfiniteV (i : X.affineCover.I₀) : {η : genericPoints X | η.val ∈ V i}.Finite :=
-    (genericPoints.finite (hX (V i) (isAffineOpen_opensRange (X.affineCover.f i)).isCompact))
+    (genericPoints.finite (hX (V i) (AlgebraicGeometry.isAffineOpen_opensRange (X.affineCover.f i)).isCompact))
       |>.of_injective (Scheme.genericPointsInOpenEquiv X (V i))
         (Scheme.genericPointsInOpenEquiv X (V i)).injective
   intro U hU
@@ -127,7 +129,7 @@ theorem finite_irreducibleComponents_of_mapsTo_injOn_genericPoints {A X : Scheme
     (fun i => (b ⁻¹ᵁ V i).isOpen) (by
       intro y _
       obtain ⟨i, hi⟩ := X.affineCover.exists_eq (b y)
-      exact Set.mem_iUnion.mpr ⟨i, Scheme.Hom.mem_opensRange.mpr hi⟩)
+      exact Set.mem_iUnion.mpr ⟨i, AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr hi⟩)
   let S : Set (genericPoints X) :=
     ⋃ i ∈ (t : Set X.affineCover.I₀), {η : genericPoints X | η.val ∈ V i}
   have hS : S.Finite := t.finite_toSet.biUnion fun i _ => hfiniteV i
@@ -151,8 +153,8 @@ theorem finite_irreducibleComponents_of_mapsTo_injOn_genericPoints {A X : Scheme
 /-- Finiteness of the irreducible components of quasi-compact opens ascends along a flat
 preimmersion. -/
 @[ega "IV 2.3.6" "(iii), special case"]
-theorem finite_irreducibleComponents_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [IsPreimmersion f]
+theorem finite_irreducibleComponents_of_flat_preimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsPreimmersion f]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite) :
     ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite :=
   finite_irreducibleComponents_of_mapsTo_injOn_genericPoints f
@@ -163,29 +165,29 @@ theorem finite_irreducibleComponents_of_flat_preimmersion {X Y : Scheme.{u}} (f 
 
 section
 
-variable {X Y : Scheme.{u}} (φ : X ⟶ Y) [Flat φ] [IsPreimmersion φ]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) [AlgebraicGeometry.Flat φ] [AlgebraicGeometry.IsPreimmersion φ]
   (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
 
-omit [IsPreimmersion φ] in
+omit [AlgebraicGeometry.IsPreimmersion φ] in
 /-- A generic point of an irreducible component of the base change of the normalization morphism
 of `Y` along a flat `φ` lies over a generic point of an irreducible component of `Y`. -/
 private theorem mem_genericPoints_pullbackFst_normalization
-    {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY) z ∈ genericPoints Y := by
-  rw [Scheme.Hom.comp_apply]
+    {z : ↥(Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY)) z ∈ genericPoints Y := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact Scheme.normalization_mem_genericPoints Y hY
-    (mem_genericPoints_of_flat (pullback.fst (Y.normalization hY) φ) hz)
+    (mem_genericPoints_of_flat (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) hz)
 
 /-- A generic point of an irreducible component of the base change of the normalization morphism
 of `Y` along a flat preimmersion `φ` is carried by the second projection to a generic point of an
 irreducible component of `X`. -/
-private theorem mem_genericPoints_pullbackSnd {z : ↥(pullback (Y.normalization hY) φ)}
-    (hz : z ∈ genericPoints ↥(pullback (Y.normalization hY) φ)) :
-    pullback.snd (Y.normalization hY) φ z ∈ genericPoints X := by
+private theorem mem_genericPoints_pullbackSnd {z : ↥(Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)}
+    (hz : z ∈ genericPoints ↥(Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
+    pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ z ∈ genericPoints X := by
   refine mem_genericPoints_of_flat_preimmersion φ ?_
   have h := mem_genericPoints_pullbackFst_normalization φ hY hz
-  rwa [pullback.condition, Scheme.Hom.comp_apply] at h
+  rwa [pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
 
 /-- The normalization square of a flat preimmersion along which the base change of the
 normalization morphism of the target is normal is cartesian: the normalization of the source is
@@ -194,32 +196,32 @@ the base change of the normalization of the target.
 This is the conclusion of [Stacks, Tag 07TD] for a morphism which is not smooth but for which
 the three facts the proof consumes are available. -/
 theorem isPullback_normalizationSchemeMap_of_flat_preimmersion
-    (hnormal : IsNormal (pullback (Y.normalization hY) φ)) :
+    (hnormal : IsNormal (Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)) :
     IsPullback
       (normalizationSchemeMap φ (finite_irreducibleComponents_of_flat_preimmersion φ hY) hY)
-      (X.normalization (finite_irreducibleComponents_of_flat_preimmersion φ hY))
-      (Y.normalization hY) φ := by
+      ((AlgebraicGeometry.Scheme.normalization X (finite_irreducibleComponents_of_flat_preimmersion φ hY)))
+      ((AlgebraicGeometry.Scheme.normalization Y hY)) φ := by
   set hX := finite_irreducibleComponents_of_flat_preimmersion φ hY
-  have hsq : normalizationSchemeMap φ hX hY ≫ Y.normalization hY
-      = X.normalization hX ≫ φ := normalizationSchemeMap_normalization φ hX hY
-  have : IsNormal (X.normalizationScheme hX) := Scheme.isNormal_normalizationScheme X hX
-  set lift : X.normalizationScheme hX ⟶ pullback (Y.normalization hY) φ :=
-    pullback.lift (normalizationSchemeMap φ hX hY) (X.normalization hX) hsq with hliftdef
+  have hsq : normalizationSchemeMap φ hX hY ≫ (AlgebraicGeometry.Scheme.normalization Y hY)
+      = (AlgebraicGeometry.Scheme.normalization X hX) ≫ φ := normalizationSchemeMap_normalization φ hX hY
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) := Scheme.isNormal_normalizationScheme X hX
+  set lift : (AlgebraicGeometry.Scheme.normalizationScheme X hX) ⟶ Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
+    pullback.lift (normalizationSchemeMap φ hX hY) ((AlgebraicGeometry.Scheme.normalization X hX)) hsq with hliftdef
   obtain ⟨u, hu, -⟩ := Scheme.existsUnique_lift_normalization hX
-    (pullback.snd (Y.normalization hY) φ)
+    (pullback.snd ((AlgebraicGeometry.Scheme.normalization Y hY)) φ)
     (fun η ↦ mem_genericPoints_pullbackSnd φ hY η.property)
-  have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
+  have hunique := Scheme.existsUnique_lift_normalization hX ((AlgebraicGeometry.Scheme.normalization X hX))
     (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
-  have hliftu : lift ≫ u = 𝟙 (X.normalizationScheme hX) :=
+  have hliftu : lift ≫ u = 𝟙 ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
     hunique.unique (by rw [Category.assoc, hu, hliftdef, pullback.lift_snd])
       (Category.id_comp _)
   have huniqueY := Scheme.existsUnique_lift_normalization hY
-    (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY)
+    (pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ ≫ (AlgebraicGeometry.Scheme.normalization Y hY))
     (fun η ↦ mem_genericPoints_pullbackFst_normalization φ hY η.property)
-  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst (Y.normalization hY) φ :=
+  have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst ((AlgebraicGeometry.Scheme.normalization Y hY)) φ :=
     huniqueY.unique
       (by rw [Category.assoc, hsq, ← Category.assoc, hu, pullback.condition]) rfl
-  have hulift : u ≫ lift = 𝟙 (pullback (Y.normalization hY) φ) := by
+  have hulift : u ≫ lift = 𝟙 (Limits.pullback ((AlgebraicGeometry.Scheme.normalization Y hY)) φ) := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hliftdef, pullback.lift_fst, hfst, Category.id_comp]
     · rw [Category.assoc, hliftdef, pullback.lift_snd, hu, Category.id_comp]
@@ -234,19 +236,19 @@ end
 
 section
 
-variable {S W : Scheme.{u}} (f : W ⟶ S) (s : S)
+variable {S W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ S) (s : S)
 
 /-- The projection of a base change to the spectrum of a local ring of the base is flat. -/
-theorem flat_pullbackFst_fromSpecStalk : Flat (pullback.fst f (S.fromSpecStalk s)) := by
-  have : Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
+theorem flat_pullbackFst_fromSpecStalk : AlgebraicGeometry.Flat (pullback.fst f (S.fromSpecStalk s)) := by
+  have : AlgebraicGeometry.Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
   infer_instance
 
 /-- Finiteness of the irreducible components of quasi-compact opens passes to a base change to
 the spectrum of a local ring of the base. -/
 theorem finite_irreducibleComponents_pullbackFst_fromSpecStalk
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    ∀ U : (pullback f (S.fromSpecStalk s)).Opens,
-      IsCompact (U : Set ↥(pullback f (S.fromSpecStalk s))) → (irreducibleComponents U).Finite :=
+    ∀ U : (Limits.pullback f (S.fromSpecStalk s)).Opens,
+      IsCompact (U : Set ↥(Limits.pullback f (S.fromSpecStalk s))) → (irreducibleComponents U).Finite :=
   have := flat_pullbackFst_fromSpecStalk f s
   finite_irreducibleComponents_of_flat_preimmersion (pullback.fst f (S.fromSpecStalk s)) hW
 
@@ -255,13 +257,13 @@ spectrum of a local ring of `S`, has normal source: after the comparison isomorp
 base change of `L ⟶ S` along `W^ν ⟶ S`, which is a flat preimmersion with normal target. -/
 theorem isNormal_pullback_normalization_pullbackFst_fromSpecStalk
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    IsNormal (pullback (W.normalization hW) (pullback.fst f (S.fromSpecStalk s))) := by
-  have hflat : Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
-  have hν : IsNormal (W.normalizationScheme hW) := Scheme.isNormal_normalizationScheme W hW
-  have hbase : IsNormal (pullback (W.normalization hW ≫ f) (S.fromSpecStalk s)) :=
-    isNormal_of_flat_preimmersion (pullback.fst (W.normalization hW ≫ f) (S.fromSpecStalk s))
+    IsNormal (Limits.pullback ((AlgebraicGeometry.Scheme.normalization W hW)) (pullback.fst f (S.fromSpecStalk s))) := by
+  have hflat : AlgebraicGeometry.Flat (S.fromSpecStalk s) := flat_fromSpecStalk S s
+  have hν : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme W hW)) := Scheme.isNormal_normalizationScheme W hW
+  have hbase : IsNormal (Limits.pullback ((AlgebraicGeometry.Scheme.normalization W hW) ≫ f) (S.fromSpecStalk s)) :=
+    isNormal_of_flat_preimmersion (pullback.fst ((AlgebraicGeometry.Scheme.normalization W hW) ≫ f) (S.fromSpecStalk s))
   exact isNormal_of_iso
-    (pullbackRightPullbackFstIso f (S.fromSpecStalk s) (W.normalization hW))
+    (pullbackRightPullbackFstIso f (S.fromSpecStalk s) ((AlgebraicGeometry.Scheme.normalization W hW)))
 
 /-- Normalization commutes with base change to the spectrum of a local ring of the base: for
 `f : W ⟶ S` and `s : S`, the normalization of `W ×_S Spec 𝒪_{S,s}` is the base change of the
@@ -274,9 +276,9 @@ theorem isPullback_normalizationSchemeMap_pullbackFst_fromSpecStalk
     IsPullback
       (normalizationSchemeMap (pullback.fst f (S.fromSpecStalk s))
         (finite_irreducibleComponents_pullbackFst_fromSpecStalk f s hW) hW)
-      ((pullback f (S.fromSpecStalk s)).normalization
-        (finite_irreducibleComponents_pullbackFst_fromSpecStalk f s hW))
-      (W.normalization hW) (pullback.fst f (S.fromSpecStalk s)) :=
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f (S.fromSpecStalk s))
+        (finite_irreducibleComponents_pullbackFst_fromSpecStalk f s hW)))
+      ((AlgebraicGeometry.Scheme.normalization W hW)) (pullback.fst f (S.fromSpecStalk s)) :=
   let := flat_pullbackFst_fromSpecStalk f s
   isPullback_normalizationSchemeMap_of_flat_preimmersion
     (pullback.fst f (S.fromSpecStalk s)) hW
@@ -287,3 +289,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

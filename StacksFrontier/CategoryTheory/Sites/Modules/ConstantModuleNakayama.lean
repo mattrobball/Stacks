@@ -59,7 +59,7 @@ instance linear_sectionsFunctor (U : C) : (sectionsFunctor J Λ U).Linear Λ whe
 
 omit [HasSheafify J (ModuleCat.{w} Λ)] in
 /-- A cochain complex isomorphic to an acyclic complex is acyclic. -/
-theorem _root_.HomologicalComplex.acyclic_of_iso' {D : Type*} [Category D] [Abelian D]
+theorem _root_.Stacks.HomologicalComplex.acyclic_of_iso' {D : Type*} [Category D] [Abelian D]
     {K L : CochainComplex D ℤ} (e : K ≅ L) (h : L.Acyclic) : K.Acyclic := fun i => by
   have hi := h i
   rw [HomologicalComplex.exactAt_iff_isZero_homology] at hi ⊢
@@ -76,7 +76,7 @@ theorem acyclic_of_forall_acyclic_sectionsFunctor [HasSheafify J (ModuleCat.{w} 
   have hsh : ((((sheafToPresheaf J _ ⋙ presheafToSheaf J (ModuleCat.{w} Λ)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K)).Acyclic := fun i => by
     rw [HomologicalComplex.exactAt_iff]
-    exact (hpre i).map (presheafToSheaf J (ModuleCat.{w} Λ))
+    exact (HomologicalComplex.ExactAt.map (hpre i) (presheafToSheaf J (ModuleCat.{w} Λ)))
   have : IsIso (sheafificationAdjunction J (ModuleCat.{w} Λ)).counit := inferInstance
   exact HomologicalComplex.acyclic_of_iso'
     ((NatIso.mapHomologicalComplex (asIso (sheafificationAdjunction J _).counit)
@@ -246,7 +246,7 @@ def sectionsTensorBicomplexIso (U : C) (K : CochainComplex (Sheaf J (ModuleCat.{
 
 omit [HasSheafify J (ModuleCat.{w} Λ)] in
 /-- A complex whose identity is null-homotopic is acyclic. -/
-theorem _root_.HomologicalComplex.acyclic_of_homotopy_id_zero {D : Type*} [Category D] [Abelian D]
+theorem _root_.Stacks.HomologicalComplex.acyclic_of_homotopy_id_zero {D : Type*} [Category D] [Abelian D]
     {T : CochainComplex D ℤ} (H : Homotopy (𝟙 T) 0) : T.Acyclic := fun n => by
   rw [HomologicalComplex.exactAt_iff_isZero_homology, IsZero.iff_id_eq_zero]
   have := H.homologyMap_eq n
@@ -303,7 +303,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 omit [HasSheafify J (ModuleCat.{w} Λ)] in
 /-- A cochain complex is acyclic if and only if its image in the derived category is zero. -/
-theorem _root_.HomologicalComplex.acyclic_iff_isZero_Q {D : Type*} [Category D] [Abelian D]
+theorem _root_.Stacks.HomologicalComplex.acyclic_iff_isZero_Q {D : Type*} [Category D] [Abelian D]
     [HasDerivedCategory D] (K : CochainComplex D ℤ) :
     K.Acyclic ↔ IsZero (DerivedCategory.Q.obj K) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]

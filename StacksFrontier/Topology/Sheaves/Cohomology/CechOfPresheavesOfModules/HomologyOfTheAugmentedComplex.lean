@@ -158,7 +158,7 @@ public noncomputable def imagePresheaf (U : Cover X I) : ModPresheaf X where
     change (X.presheaf.map (homOfLE h).op) (r * x.val) =
       (X.presheaf.map (homOfLE h).op r) * (X.presheaf.map (homOfLE h).op) x.val
     exact map_mul _ _ _
-  map_add {W W'} h x y := Subtype.ext (map_add _ _ _)
+  map_add {W W'} h x y := Subtype.ext (_root_.map_add _ _ _)
   res_id {W} x := by
     apply Subtype.ext
     change (X.presheaf.map (homOfLE (le_refl W)).op) x.val = x.val

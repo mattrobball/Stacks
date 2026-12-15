@@ -58,15 +58,17 @@ that is exactly the hypothesis `hθ` of
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -79,7 +81,7 @@ descent datum of `M` replaced by what it is: its `i`-th component module is the 
 `M` along `f i` and its pairwise isomorphism is the canonical comparison of Stacks 04W5 of the
 two inverse images of `M`, both definitionally. -/
 theorem isEtaleEffective_of_forall_iso_canonicalComparison (D : DescentDatum B S hS Yi f)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (θ : ∀ i, D.F i ≅ (modulePullback B S hS (f i)).obj M)
     (hθ : ∀ i j, (modulePullback B S hS (pairFst B S hS Yi f i j)).map (θ i).hom ≫
         (canonicalComparison (pairFst B S hS Yi f i j) (pairSnd B S hS Yi f i j) (f i) (f j)
@@ -110,7 +112,7 @@ with the canonical comparisons, by
 `.isEtaleEffective_of_forall_iso_canonicalComparison` then identifies `D` with the canonical
 descent datum of `M`. -/
 theorem isEtaleEffective_of_memberReading (D : DescentDatum B S hS Yi f)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (τ : ∀ i, (etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M ≅ D.F i)
     (hT : ∀ (i j : I) (Z : SmallEtale B S hS (pair B S hS Yi f i j).obj)
         (σ : M.val.obj (.op ((smallEtalePostcomp B S hS (f i) (hf i)).obj
@@ -164,7 +166,7 @@ Faithfulness and fullness need nothing beyond the covering; essential surjectivi
 theorem isEquivalence_etaleCanonicalDescentFunctorOfIsZariskiCovering
     (hcov : IsZariskiCovering B S hS I (fun i => (Yi i).obj) (fun i => (f i).hom))
     (heff : ∀ D : DescentDatum B S hS Yi f,
-      ∃ (M : Modules.{u, u} B S hS X.obj X.property), M.IsQuasicoherentOnSite ∧
+      ∃ (M : Modules.{u, u} B S hS X.obj X.property), (SheafOfModules.IsQuasicoherentOnSite M) ∧
         ∃ (τ : ∀ i, (etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M ≅ D.F i),
         ∀ (i j : I) (Z : SmallEtale B S hS (pair B S hS Yi f i j).obj)
           (σ : M.val.obj (.op ((smallEtalePostcomp B S hS (f i) (hf i)).obj
@@ -191,3 +193,4 @@ theorem isEquivalence_etaleCanonicalDescentFunctorOfIsZariskiCovering
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

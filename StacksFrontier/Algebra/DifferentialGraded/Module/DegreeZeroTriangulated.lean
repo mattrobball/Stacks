@@ -60,9 +60,10 @@ the homotopy quotient.
 * [Stacks Project, Tag 09K8](https://stacks.math.columbia.edu/tag/09K8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open DifferentialGradedAlgebra
 
 universe u w
@@ -316,3 +317,4 @@ end Derived
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -89,26 +89,26 @@ commutes with the shift, so the commutation is transported by
 be supplied by hand wherever the functor is used. -/
 @[instance_reducible]
 def commShiftMapDerivedCategoryPlus (S : CohomologyComparison C) (X : C) :
-    (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus.CommShift
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)).CommShift
       ℤ :=
   Functor.commShiftOfLocalization DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso (AbelianSheaves S.coarseCoverage.toGrothendieck X)) ℤ
     ((abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh)
-    (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X))
 
 attribute [local instance] commShiftMapDerivedCategoryPlus
 
 /-- **The degreewise description of the action of `ε_X^{-1}` on bounded below derived categories
 is compatible with the shift**, for the commutation of `commShiftMapDerivedCategoryPlus`. -/
 theorem commShiftMapDerivedCategoryPlusFactorsh (S : CohomologyComparison C) (X : C) :
-    NatTrans.CommShift (abelianComparisonPullback S.fineCoverage S.coarseCoverage
-      X).mapDerivedCategoryPlusFactorsh.hom ℤ :=
+    NatTrans.CommShift (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (abelianComparisonPullback S.fineCoverage S.coarseCoverage
+      X)).hom ℤ :=
   NatTrans.commShift_iso_hom_of_localization DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso (AbelianSheaves S.coarseCoverage.toGrothendieck X)) ℤ
     ((abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh)
-    (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X))
 
 attribute [local instance] commShiftMapDerivedCategoryPlusFactorsh
 
@@ -116,7 +116,7 @@ attribute [local instance] commShiftMapDerivedCategoryPlusFactorsh
 transformation induced there by the underived unit; the two definitions agree on the nose. -/
 theorem abelianComparisonHomotopyUnit_eq (S : CohomologyComparison C) (X : C) :
     abelianComparisonHomotopyUnit S X =
-      Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonAdjunction S.fineCoverage
+      CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonAdjunction S.fineCoverage
         S.coarseCoverage S.coarse_le_fine X).unit :=
   rfl
 
@@ -124,7 +124,7 @@ theorem abelianComparisonHomotopyUnit_eq (S : CohomologyComparison C) (X : C) :
 induced on bounded below homotopy categories by an additive natural transformation. -/
 instance commShift_abelianComparisonHomotopyUnit (S : CohomologyComparison C) (X : C) :
     NatTrans.CommShift (abelianComparisonHomotopyUnit S X) ℤ :=
-  NatTrans.commShift_of_eq (abelianComparisonHomotopyUnit_eq S X)
+  CategoryTheory.NatTrans.commShift_of_eq (abelianComparisonHomotopyUnit_eq S X)
 
 /-- **The canonical map `K' ⟶ Rε_{X,*}(ε_X^{-1} K')` on bounded below derived categories
 commutes with the shift by `ℤ`.** The equation is tested after restriction along the
@@ -133,14 +133,14 @@ the five shift-compatible transformations of
 `Stacks.ComparingTopologies.derivedComparisonUnit_fac`. -/
 instance commShift_derivedComparisonUnit (S : CohomologyComparison C) (X : C) :
     NatTrans.CommShift (derivedComparisonUnit S X) ℤ := by
-  refine NatTrans.commShift_of_whiskerLeft DerivedCategory.Plus.Qh _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft DerivedCategory.Plus.Qh _ ?_
   set A := AbelianSheaves S.coarseCoverage.toGrothendieck X
   set L := abelianComparisonPullback S.fineCoverage S.coarseCoverage X
   set R := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine X
-  refine NatTrans.commShift_of_eq (θ :=
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     (Functor.rightUnitor DerivedCategory.Plus.Qh).hom ≫
     (Functor.leftUnitor DerivedCategory.Plus.Qh).inv ≫
-    Functor.whiskerRight (Functor.mapHomotopyCategoryPlusIdComparison A)
+    Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison A)
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (abelianComparisonHomotopyUnit S X) DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (L ⋙ R))).inv
@@ -150,8 +150,8 @@ instance commShift_derivedComparisonUnit (S : CohomologyComparison C) (X : C) :
     Functor.whiskerLeft L.mapHomotopyCategoryPlus R.rightDerivedFunctorPlusUnith ≫
     (Functor.associator L.mapHomotopyCategoryPlus DerivedCategory.Plus.Qh
       R.rightDerivedFunctorPlus).inv ≫
-    Functor.whiskerRight L.mapDerivedCategoryPlusFactorsh.inv R.rightDerivedFunctorPlus ≫
-    (Functor.associator DerivedCategory.Plus.Qh L.mapDerivedCategoryPlus
+    Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh L).inv R.rightDerivedFunctorPlus ≫
+    (Functor.associator DerivedCategory.Plus.Qh (CategoryTheory.Functor.mapDerivedCategoryPlus L)
       R.rightDerivedFunctorPlus).hom) ?_
   rw [derivedComparisonUnit_fac]
   ext K

@@ -52,9 +52,10 @@ automatically compatible with restriction, so the naturality hypothesis asks not
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -290,3 +291,4 @@ theorem isAlgebraicSpace_orbitQuotientSheaf_points_of_free
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,7 +55,7 @@ bound is a proposition the value of the product does not depend on which proof i
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 universe u
@@ -77,7 +77,7 @@ theorem diagonal_comp_fst_comp {Y : Scheme.{u}} (f : X ⟶ Y) :
 /-- **The diagonal preserves relative dimension.** A closed immersion does not change the
 relative dimension of a point over the base, and the diagonal composed with the structure
 morphism of `X ×_Y X` is the structure morphism of `X`. -/
-theorem relativeDimension_diagonal {Y : Scheme.{u}} (δ : DimensionFunction Y) (f : X ⟶ Y)
+theorem relativeDimension_diagonal {Y : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction Y) (f : X ⟶ Y)
     [IsSeparated f] (z : X) :
     relativeDimension δ (pullback.fst f f ≫ f) ((pullback.diagonal f).base z) =
       relativeDimension δ f z := by
@@ -89,9 +89,9 @@ theorem relativeDimension_diagonal {Y : Scheme.{u}} (δ : DimensionFunction Y) (
 `η` and `f` separated, the diagonal is a closed embedding, so the closure of the image of the
 generic point is the whole image. -/
 theorem closure_diagonal_genericPoint {Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f]
-    [IsIntegral X] :
+    [AlgebraicGeometry.IsIntegral X] :
     closure ({(pullback.diagonal f).base (genericPoint X)} :
-        Set (pullback f f : Scheme.{u})) =
+        Set (Limits.pullback f f : Scheme.{u})) =
       Set.range (pullback.diagonal f).base := by
   have : IsClosedImmersion (pullback.diagonal f) := IsSeparated.isClosedImmersion_diagonal
   have h := (genericPoint_spec X).image (pullback.diagonal f).continuous
@@ -100,10 +100,10 @@ theorem closure_diagonal_genericPoint {Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparate
 
 /-- Every point of the diagonal lies in the closure of `Δ(η)`. -/
 theorem mem_closure_diagonal_genericPoint {Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f]
-    [IsIntegral X] (z : X) :
+    [AlgebraicGeometry.IsIntegral X] (z : X) :
     (pullback.diagonal f).base z ∈
       closure ({(pullback.diagonal f).base (genericPoint X)} :
-        Set (pullback f f : Scheme.{u})) := by
+        Set (Limits.pullback f f : Scheme.{u})) := by
   rw [closure_diagonal_genericPoint f]
   exact Set.mem_range_self z
 
@@ -112,8 +112,8 @@ theorem mem_closure_diagonal_genericPoint {Y : Scheme.{u}} (f : X ⟶ Y) [IsSepa
 /-- **A point lies in the product of two reduced point closures exactly when its two projections
 lie in them.** -/
 theorem mem_closure_productPointAt_iff [IsAlgClosed k] (f : X ⟶ Spec (CommRingCat.of k))
-    [IsVariety k f] (a b : X) (p : (pullback f f : Scheme.{u})) :
-    p ∈ closure ({productPointAt f a b} : Set (pullback f f : Scheme.{u})) ↔
+    [AlgebraicGeometry.IsVariety k f] (a b : X) (p : (Limits.pullback f f : Scheme.{u})) :
+    p ∈ closure ({productPointAt f a b} : Set (Limits.pullback f f : Scheme.{u})) ↔
       (pullback.fst f f).base p ∈ closure ({a} : Set X) ∧
         (pullback.snd f f).base p ∈ closure ({b} : Set X) := by
   rw [productPointAt_eq_genericPointOf, ← support_eq_closure_genericPointOf,
@@ -126,9 +126,9 @@ theorem mem_closure_productPointAt_iff [IsAlgClosed k] (f : X ⟶ Spec (CommRing
 /-- The diagonal image of `z` lies in the product of two point closures exactly when `z` lies in
 both closures. -/
 private theorem diagonal_mem_closure_productPointAt_iff [IsAlgClosed k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] (a b z : X) :
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] (a b z : X) :
     (pullback.diagonal f).base z ∈
-        closure ({productPointAt f a b} : Set (pullback f f : Scheme.{u})) ↔
+        closure ({productPointAt f a b} : Set (Limits.pullback f f : Scheme.{u})) ↔
       z ∈ closure ({a} : Set X) ∩ closure ({b} : Set X) := by
   rw [mem_closure_productPointAt_iff, Diagonal.pullback_fst_diagonal_apply,
     Diagonal.pullback_snd_diagonal_apply]
@@ -146,11 +146,11 @@ Both coefficients are Tor-formula local intersection multiplicities of two ideal
 ring at the point, and the two multiplicities agree by the reduction to the diagonal,
 `Stacks.Intersection.Diagonal.localIntersectionMultiplicity_stalk_comap_diagonal_eq`. -/
 theorem torSubvarietyProductOfBound_diagonal_apply [IsAlgClosed k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian (pullback f f : Scheme.{u})] (hX : IsRegular X)
-    (hP : IsRegular (pullback f f : Scheme.{u})) (n : ℤ) (a b : X)
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X]
+    [IsLocallyNoetherian (Limits.pullback f f : Scheme.{u})] (hX : AlgebraicGeometry.IsRegular X)
+    (hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u})) (n : ℤ) (a b : X)
     (dX : ℕ) (hdX : topologicalKrullDim X ≤ (dX : WithBot ℕ∞))
-    (dP : ℕ) (hdP : topologicalKrullDim (pullback f f : Scheme.{u}) ≤ (dP : WithBot ℕ∞))
+    (dP : ℕ) (hdP : topologicalKrullDim (Limits.pullback f f : Scheme.{u}) ≤ (dP : WithBot ℕ∞))
     (h : TorSupportBound (fieldChowSituation k) f hX n a b)
     (h' : TorSupportBound (fieldChowSituation k) (pullback.fst f f ≫ f) hP n
       ((pullback.diagonal f).base (genericPoint X)) (productPointAt f a b))
@@ -194,13 +194,13 @@ theorem torSubvarietyProductOfBound_diagonal_apply [IsAlgClosed k]
 is the reduced closure of `Δ(η)` and the product is supported on the intersection of the two
 factors. -/
 theorem torSubvarietyProductOfBound_diagonal_apply_eq_zero
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsVariety k f]
-    [IsLocallyNoetherian (pullback f f : Scheme.{u})]
-    (hP : IsRegular (pullback f f : Scheme.{u})) (n : ℤ) (w : (pullback f f : Scheme.{u}))
-    (dP : ℕ) (hdP : topologicalKrullDim (pullback f f : Scheme.{u}) ≤ (dP : WithBot ℕ∞))
+    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.IsVariety k f]
+    [IsLocallyNoetherian (Limits.pullback f f : Scheme.{u})]
+    (hP : AlgebraicGeometry.IsRegular (Limits.pullback f f : Scheme.{u})) (n : ℤ) (w : (Limits.pullback f f : Scheme.{u}))
+    (dP : ℕ) (hdP : topologicalKrullDim (Limits.pullback f f : Scheme.{u}) ≤ (dP : WithBot ℕ∞))
     (h' : TorSupportBound (fieldChowSituation k) (pullback.fst f f ≫ f) hP n
       ((pullback.diagonal f).base (genericPoint X)) w)
-    {p : (pullback f f : Scheme.{u})} (hp : p ∉ Set.range (pullback.diagonal f).base) :
+    {p : (Limits.pullback f f : Scheme.{u})} (hp : p ∉ Set.range (pullback.diagonal f).base) :
     torSubvarietyProductOfBound (fieldChowSituation k) (pullback.fst f f ≫ f) hP n h' p = 0 := by
   refine torSubvarietyProductOfBound_apply_eq_zero_of_notMem_inter
     (fieldChowSituation k) (pullback.fst f f ≫ f) hP n h' dP hdP ?_

@@ -34,16 +34,18 @@ the kernel.
   property.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 attribute [local instance] objModule
 
@@ -97,8 +99,8 @@ include hp in
 /-- **The comodule subsheaf over `z` is spanned by its restriction from `x`**, along an arrow
 `φ : z ⟶ x` between objects over affine schemes lying over a flat morphism, when `x` has a
 universal pair over an affine scheme. -/
-theorem comoduleSubmodule_le_span (hF : F.IsQuasicoherentOnSite) {x z w : 𝒳}
-    (φ : z ⟶ x) (hφ : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)))
+theorem comoduleSubmodule_le_span (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {x z w : 𝒳}
+    (φ : z ⟶ x) (hφ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)))
     (hx : IsAffineOver B S hS (p.obj x)) (hz : IsAffineOver B S hS (p.obj z))
     (hw : IsAffineOver B S hS (p.obj w)) {pr₁ : w ⟶ x} {pr₂ : w ⟶ u}
     (hpr : IsUniversalPair B S hS p pr₁ pr₂) :
@@ -107,7 +109,7 @@ theorem comoduleSubmodule_le_span (hF : F.IsQuasicoherentOnSite) {x z w : 𝒳}
   let := AffineCategory.hasPullbacks B S hS p hp
   let a := affineCospanFst pr₁ hx hw
   let a' := affineCospanSnd φ hx hz
-  let P := pullback a a'
+  let P := Limits.pullback a a'
   let w' : 𝒳 := P.obj
   have hw' : IsAffineOver B S hS (p.obj w') := P.property
   let k' : w' ⟶ w := (pullback.fst a a').hom
@@ -128,17 +130,17 @@ theorem comoduleSubmodule_le_span (hF : F.IsQuasicoherentOnSite) {x z w : 𝒳}
   let T := p ⋙ BigFppfOver.toScheme B S hS
   have hmap : ∀ {a b c : 𝒳} (f : a ⟶ b) (g : b ⟶ c) (r : objRing B S hS p c),
       (T.map (f ≫ g)).appTop.hom r = (T.map f).appTop.hom ((T.map g).appTop.hom r) :=
-    fun f g r => by rw [Functor.map_comp, Scheme.Hom.comp_appTop]; rfl
+    fun f g r => by rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl
   have : IsScalarTower A C C' := IsScalarTower.of_algebraMap_eq (hmap k' pr₁)
   have : IsScalarTower A A' C' := IsScalarTower.of_algebraMap_eq fun r => by
     change (T.map (k' ≫ pr₁)).appTop.hom r = _
     rw [hcond]; exact hmap q φ r
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := hz
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj w)) := hw
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj w')) := hw'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)) := hx
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) := hz
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj w)) := hw
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj w')) := hw'
   have : Module.Flat A A' :=
-    HasRingHomProperty.appTop (P := @Flat) ((BigFppfOver.toScheme B S hS).map (p.map φ)) hφ
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) ((BigFppfOver.toScheme B S hS).map (p.map φ)) hφ
   have hpb : IsPullback ((BigFppfOver.toScheme B S hS).map (p.map k'))
       ((BigFppfOver.toScheme B S hS).map (p.map q))
       ((BigFppfOver.toScheme B S hS).map (p.map pr₁))
@@ -207,3 +209,4 @@ end Cartesian
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

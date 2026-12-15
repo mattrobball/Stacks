@@ -97,7 +97,7 @@ def sectionTensorFreeTerminalEquiv (I : Type (max u v r))
       (I → N.val.obj (op Z)) :=
   ((sectionTensorSheafAdjunction.{u, v, r, v} O).homEquiv _ N).trans
     ((freeSectionModuleHomEquiv O I _).trans
-      (Equiv.piCongrRight fun _ => N.val.sectionsEquivObjOfIsTerminal hZ))
+      (Equiv.piCongrRight fun _ => (PresheafOfModules.sectionsEquivObjOfIsTerminal N.val hZ)))
 
 /-- The family of sections attached to a composite is the image of the family attached to the
 first factor. -/
@@ -129,11 +129,11 @@ theorem sectionTensorFreeCofanInj_comp (I : Type (max u v r)) (i : I)
     sectionTensorFreeCofanInj hZ I i ≫ φ =
       SheafOfModules.fromUliftUnit.{u, v, r, max u v r} hZ
         (sectionTensorFreeTerminalEquiv hZ I N φ i) := by
-  apply (SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ N).injective
+  apply (Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ N).injective
   rw [SheafOfModules.uliftUnitHomEquiv_comp]
   refine ((congrArg (φ.val.app (op Z))
-    ((SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ _).apply_symm_apply _)).trans
-      ?_).trans ((SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ N).apply_symm_apply
+    ((Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ _).apply_symm_apply _)).trans
+      ?_).trans ((Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ N).apply_symm_apply
         _).symm
   rw [← sectionTensorFreeTerminalEquiv_comp, Category.id_comp]
 
@@ -143,20 +143,20 @@ def isColimitSectionTensorFreeCofan (I : Type (max u v r)) :
       (sectionTensorFreeCofanInj hZ I)) :=
   Cofan.IsColimit.mk _
     (fun s => (sectionTensorFreeTerminalEquiv hZ I s.pt).symm
-      fun i => SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt (s.inj i))
+      fun i => Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt (s.inj i))
     (fun s i => by
       change sectionTensorFreeCofanInj hZ I i ≫ _ = _
       rw [sectionTensorFreeCofanInj_comp, Equiv.apply_symm_apply]
-      exact (SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt).symm_apply_apply _)
+      exact (Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt).symm_apply_apply _)
     (fun s m hm => by
       apply (sectionTensorFreeTerminalEquiv hZ I s.pt).injective
       rw [Equiv.apply_symm_apply]
       funext i
       rw [← hm i]
-      change _ = SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt
+      change _ = Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt
         (sectionTensorFreeCofanInj hZ I i ≫ m)
       rw [sectionTensorFreeCofanInj_comp]
-      exact ((SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt).apply_symm_apply
+      exact ((Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, max u v r} hZ s.pt).apply_symm_apply
         _).symm)
 
 /-! ### The global presentation -/
@@ -208,7 +208,7 @@ a free module to a coproduct of copies of the universe lift of the structure she
 `Stacks.Cohomology.SiteModules.isColimitSectionTensorFreeCofan`. -/
 theorem hasGlobalPresentation_sectionTensor_of_isTerminal
     (M : ModuleCat.{max u r v} (GlobalFunctionRing O)) :
-    ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M)) := by
   let F := sectionTensorSheafFunctor.{u, v, r, v} O
   have hadd : F.Additive := (sectionTensorSheafAdjunction.{u, v, r, v} O).left_adjoint_additive
   have hsize : PreservesColimitsOfSize.{0, 0} F :=
@@ -233,7 +233,7 @@ include hZ in
 global functions, with no condition on the universes of the site and of the structure sheaf. -/
 theorem isQuasicoherentOnSite_sectionTensor_of_isTerminal
     (M : ModuleCat.{max u r v} (GlobalFunctionRing O)) :
-    ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_hasGlobalPresentation _
     (hasGlobalPresentation_sectionTensor_of_isTerminal hZ M)
 

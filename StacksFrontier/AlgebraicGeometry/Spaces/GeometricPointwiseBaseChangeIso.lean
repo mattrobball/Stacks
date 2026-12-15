@@ -18,20 +18,22 @@ Equation 0DKF is invertible at every geometric point of `X'` and in every degree
 
 /- Instances that come into scope here only through the base versions of imported modules,
 and that would change the elaboration below (universe joins, the small model of `D(R)`). -/
+namespace Stacks
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0DKH.** For a cartesian square of algebraic spaces with `f` quasi-compact and
 quasi-separated, `K ∈ D_QCoh(𝒪_X)`, `K' ∈ D_QCoh(𝒪_{X'})` and `φ : L(g')^*K ⟶ K'` satisfying the
@@ -55,3 +57,4 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_geometricPointwiseBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -117,17 +117,19 @@ arbitrary `U`, of Stacks 02WW, but both rest on the undischarged hypothesis `H`.
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : BigFppfOver B S hS)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   {R : Over S}
@@ -155,8 +157,8 @@ hypothesis, and the property `P` is then recovered on the descended morphism by 
 unconditional `AlgebraicGeometry.Space.presheaf_of_coveringSieve_of_descendsAlong`. -/
 @[sga "3 IV 4.6.5" "Converse direction", sga "3 VIB 9.2" "(vii)"]
 theorem presheaf_quotientChart_of_relativelyRepresentable_diag
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [IsZariskiLocalAtTarget P]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj))
     (hP : P j.target.left) :
@@ -170,7 +172,7 @@ theorem presheaf_quotientChart_of_relativelyRepresentable_diag
   have hchart : yoneda.relativelyRepresentable
       (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
     hdiag.of_diag _
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 ?_
   intro a h
   refine presheaf_of_coveringSieve_of_descendsAlong h
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -199,20 +201,20 @@ diagonal -/
 /-- Being surjective and étale is stable under base change. -/
 private theorem isStableUnderBaseChange_surjective_inf_etale :
     MorphismProperty.IsStableUnderBaseChange
-      (@Surjective.{u} ⊓ @Etale : MorphismProperty Scheme.{u}) := .inf
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) := .inf
 
 /-- Being surjective and étale is Zariski local on the target. -/
 private theorem isZariskiLocalAtTarget_surjective_inf_etale :
-    IsZariskiLocalAtTarget (@Surjective.{u} ⊓ @Etale : MorphismProperty Scheme.{u}) :=
-  have _he : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  have _he : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
   MorphismProperty.IsLocalAtTarget.inf _ _
 
 /-- Being surjective and étale satisfies fppf descent. -/
 private theorem descendsAlong_fppf_surjective_inf_etale :
     MorphismProperty.DescendsAlong
-      (@Surjective.{u} ⊓ @Etale : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have _h1 := Space.surjective_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation
   have _h2 := Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   MorphismProperty.DescendsAlong.inf
@@ -222,7 +224,7 @@ omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 definition and the reflexivity morphism of the relation is a section of it. No hypothesis on
 `U` is used. -/
 private theorem surjective_inf_etale_target :
-    (@Surjective.{u} ⊓ @Etale : MorphismProperty Scheme.{u}) j.target.left :=
+    (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) j.target.left :=
   ⟨surjective_target j, inferInstance⟩
 
 /-- The chart of the quotient sheaf is representable with surjective étale morphisms, from the
@@ -231,7 +233,7 @@ private theorem presheaf_surjective_inf_etale_quotientChart
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} ⊓ @Etale : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
   have _hbc := isStableUnderBaseChange_surjective_inf_etale.{u}
@@ -248,7 +250,7 @@ theorem presheaf_surjective_quotientChart_of_relativelyRepresentable_diag
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
   MorphismProperty.relative_monotone
@@ -264,7 +266,7 @@ theorem presheaf_etale_quotientChart_of_relativelyRepresentable_diag
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j) :=
   MorphismProperty.relative_monotone
@@ -297,7 +299,7 @@ theorem surjective_toQuotientSheaf_of_relativelyRepresentable_diag
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -314,7 +316,7 @@ theorem etale_toQuotientSheaf_of_relativelyRepresentable_diag
     (hdiag : yoneda.relativelyRepresentable
       (diag (quotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj)) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -334,7 +336,7 @@ are the conclusions of Stacks 02WW and not only of Stacks 0265.
 section DiagDescent
 
 variable (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-  (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
+  (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
 
 include hdesc in
 /-- **Stacks 0265, the algebraic-space property, conditional on effective descent along the
@@ -360,7 +362,7 @@ covering sieves at the monomorphisms locally of finite type and on nothing else.
 **not** carry `@[stacks 0265]`: the descent hypothesis is undischarged. -/
 theorem surjective_toQuotientSheaf_of_diagDescent :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -375,7 +377,7 @@ covering sieves at the monomorphisms locally of finite type and on nothing else.
 **not** carry `@[stacks 0265]`: the descent hypothesis is undischarged. -/
 theorem etale_toQuotientSheaf_of_diagDescent :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -406,12 +408,12 @@ variable (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y
   Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
   Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
   ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
     T ∈ BigFppfOver.topology B S hS a →
     (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
-      ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+      ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
         (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f (yoneda.map q ≫ h))) →
-    ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+    ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h))
 
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
@@ -424,7 +426,7 @@ affine-base reduction is discharged by `AlgebraicGeometry.Scheme.size_le_of_mono
 asked of the site's cutoff. -/
 theorem isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_locallyOfFiniteType_of_affineBase :
     IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
   have _h1 := monomorphisms_inf_locallyOfFiniteType_isZariskiLocalAtTarget.{u}
   have _h2 := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
   isEffectiveDescentAlongCoveringSieve_of_affineBase_of_le_monomorphisms
@@ -454,7 +456,7 @@ also the chart half of Stacks 02WW. It does **not** carry `@[stacks 0265]` or
 `@[stacks 02WW]`: the hypothesis `H` is undischarged. -/
 theorem surjective_toQuotientSheaf_of_affineBase :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -472,7 +474,7 @@ also the chart half of Stacks 02WW. It does **not** carry `@[stacks 0265]` or
 `@[stacks 02WW]`: the hypothesis `H` is undischarged. -/
 theorem etale_toQuotientSheaf_of_affineBase :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
       (yonedaEquiv.symm
         ((toQuotientSheaf (BigFppfOver.topology B S hS)
@@ -487,3 +489,4 @@ end AffineBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

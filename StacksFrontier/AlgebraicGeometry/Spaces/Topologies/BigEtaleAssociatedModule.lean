@@ -112,11 +112,12 @@ together with essential surjectivity of `𝓕 ↦ 𝓕ᵃ` onto them; the scheme
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 universe v w₀ w₁ w₂ w₃ u
 
@@ -212,7 +213,7 @@ theorem conjGrpHom_id {P : C ⥤ D₁} {L : D₁ ⥤ D₁} [L.Additive] (γ : �
 theorem conjGrpHom_comp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂} [L₁.Additive] [L₂.Additive] [L.Additive]
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L) (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
+    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ Functor.associator P₀ L₁ L₂) ≪≫
       (isoWhiskerLeft P₀ τ).symm)
     (M N : C) :
     conjGrpHom c M N = conjGrpHom c₁ M N ≫ conjGrpHom c₂ M N :=
@@ -231,10 +232,11 @@ end ConjHomAdditive
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The value of `𝓕ᵃ` at an object `(f : Y ⟶ X)` of `Over X`**: the morphisms
 `f^*𝒪_X ⟶ f^*𝓕` of `𝒪_Y`-modules, which
@@ -256,7 +258,7 @@ It is additive because the inverse image of modules is an additive functor,
 noncomputable def associatedSectionsMap {X : AlgebraicSpaces B S hS}
     (F : Modules.{u, u} B S hS X.obj X.property) {Y Z : Over X} (m : Z ⟶ Y) :
     associatedSections F Y ⟶ associatedSections F Z :=
-  conjGrpHom (modulePullbackTriangle B S hS (Over.w m))
+  CategoryTheory.Functor.conjGrpHom (modulePullbackTriangle B S hS (Over.w m))
     (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) F
 
 /-- **Stacks 0DGN, the rule `𝓕ᵃ`.**  For an `𝒪_X`-module `𝓕` on the small étale site of an
@@ -271,10 +273,10 @@ noncomputable def associatedPresheaf {X : AlgebraicSpaces B S hS}
   obj Y := associatedSections F Y.unop
   map m := associatedSectionsMap F m.unop
   map_id Y :=
-    conjGrpHom_id ((modulePushforwardCoherence B S hS).modulePullbackIdIso Y.unop.left).symm _
+    CategoryTheory.Functor.conjGrpHom_id ((modulePushforwardCoherence B S hS).modulePullbackIdIso Y.unop.left).symm _
       ((modulePushforwardCoherence B S hS).modulePullbackTriangle_id (Over.w (𝟙 Y.unop))) _ _
   map_comp m n :=
-    conjGrpHom_comp (modulePullbackTriangle B S hS (Over.w m.unop))
+    CategoryTheory.Functor.conjGrpHom_comp (modulePullbackTriangle B S hS (Over.w m.unop))
       (modulePullbackTriangle B S hS (Over.w n.unop))
       (modulePullbackTriangle B S hS (Over.w (n.unop ≫ m.unop)))
       (modulePullbackTriangle B S hS rfl)
@@ -317,10 +319,10 @@ the comparison `g^* ≅ f^* ⋙ h^*` of Stacks 03LU in the module. -/
 noncomputable def associatedPresheafMap {X : AlgebraicSpaces B S hS}
     {F G : Modules.{u, u} B S hS X.obj X.property} (ψ : F ⟶ G) :
     associatedPresheaf F ⟶ associatedPresheaf G where
-  app Y := rightCompGrpHom (modulePullback B S hS Y.unop.hom)
+  app Y := CategoryTheory.Functor.rightCompGrpHom (modulePullback B S hS Y.unop.hom)
     (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) ψ
   naturality _ _ m :=
-    conjGrpHom_rightCompGrpHom (modulePullbackTriangle B S hS (Over.w m.unop))
+    CategoryTheory.Functor.conjGrpHom_rightCompGrpHom (modulePullbackTriangle B S hS (Over.w m.unop))
       (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) ψ
 
 /-- **The rule `𝓕 ↦ 𝓕ᵃ` as a functor** from the `𝒪_X`-modules on the small étale site of an
@@ -332,11 +334,11 @@ noncomputable def associatedPresheafFunctor (X : AlgebraicSpaces B S hS) :
   map ψ := associatedPresheafMap ψ
   map_id F :=
     NatTrans.ext (funext fun Y =>
-      rightCompGrpHom_id (modulePullback B S hS Y.unop.hom)
+      CategoryTheory.Functor.rightCompGrpHom_id (modulePullback B S hS Y.unop.hom)
         (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) F)
   map_comp ψ χ :=
     NatTrans.ext (funext fun Y =>
-      rightCompGrpHom_comp (modulePullback B S hS Y.unop.hom)
+      CategoryTheory.Functor.rightCompGrpHom_comp (modulePullback B S hS Y.unop.hom)
         (SheafOfModules.unit _ : Modules.{u, u} B S hS X.obj X.property) ψ χ)
 
 end Space
@@ -350,7 +352,7 @@ This is `AlgebraicGeometry.Space.associatedPresheaf` read on that category; the 
 of its value with `Γ(Y, f^*𝓕)` is `AlgebraicGeometry.Space.associatedSectionsEquiv`. -/
 @[stacks 0DGN "the construction of the rule 𝓕 ↦ 𝓕ᵃ as a presheaf of abelian groups on the big
 étale site of an algebraic space; none of the seven assertions the source makes about it"]
-noncomputable def BigEtaleSpaceSite.associatedPresheaf {S : Scheme.{u}}
+noncomputable def BigEtaleSpaceSite.associatedPresheaf {S : AlgebraicGeometry.Scheme.{u}}
     (T : BigEtaleSpaceSite S) (X : T.Spaces)
     (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property) :
     (Over X)ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
@@ -359,3 +361,4 @@ noncomputable def BigEtaleSpaceSite.associatedPresheaf {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

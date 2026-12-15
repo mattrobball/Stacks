@@ -88,7 +88,8 @@ universe `max w a`. Nothing here specializes a universe beyond that.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u w a
 
@@ -196,6 +197,7 @@ end BaseChange
 end SymPow
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-! ### The presheaf of sectionwise symmetric powers in an integer degree -/
 
@@ -233,7 +235,7 @@ noncomputable def symPowIntAb (n : ℤ)
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj X => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_id X))
-      (fun m => F.map_id_apply_ungraded X m) x
+      (fun m => (map_id_apply_ungraded F X m)) x
   map_comp {X _ Z} f g := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => Subtype.ext ?_)
     exact SymmetricAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -398,7 +400,7 @@ noncomputable def symPowIntGen : F ⟶ symPowInt 1 F where
 /-- The generator carries a local section `m` of `F` to the degree-one element `ι m` of the
 symmetric algebra of the sections. -/
 theorem symPowIntVal_gen (X : Cᵒᵖ) (m : F.obj X) :
-    symPowIntVal (Hom.app (symPowIntGen F) X m) =
+    symPowIntVal (_root_.PresheafOfModules.Hom.app (symPowIntGen F) X m) =
       SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) m := rfl
 
 /-- **Degree-one local sections in the image of the generator commute.** -/
@@ -439,3 +441,4 @@ theorem symPowIntZeroEquiv_naturality {X Y : Cᵒᵖ} (f : X ⟶ Y)
 end SymPowIntAlgebra
 
 end PresheafOfModules
+end Stacks

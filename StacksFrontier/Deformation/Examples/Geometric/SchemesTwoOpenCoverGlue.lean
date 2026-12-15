@@ -83,9 +83,10 @@ that of its first component.
 * [Stacks Project, Tag 06HG](https://stacks.math.columbia.edu/tag/06HG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -471,7 +472,7 @@ def comparisonGlueHom :
 
 /-- The comparison morphism out of the glueing is vertical over `𝒞_Λ`. -/
 theorem isHomLift_comparisonGlueHom :
-    (TwoFibreProductOver.structureFunctor
+    (CategoryTheory.TwoFibreProductOver.structureFunctor
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk ((U₁ ⊓ U₂).ι ≫ X.hom)))
@@ -801,7 +802,7 @@ glueing; the equivalence of Tag 0DYZ is not proved here"]
 theorem twoOpenComparisonFunctor_map_glueDeformationHom :
     (twoOpenComparisonFunctor (Λ := Λ) X U₁ U₂).map (glueDeformationHom X U₁ U₂ Q hcover P g) =
       comparisonGlueHom X U₁ U₂ Q hcover ≫ g := by
-  refine TwoFibreProductOver.Hom.ext' ?_ ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
   · change restrictDeformationHom U₁ (glueDeformationHom X U₁ U₂ Q hcover P g) =
       glueHomLeft X U₁ U₂ Q hcover P g
     refine SchemeDeformationCategory.Hom.ext rfl ?_
@@ -860,14 +861,14 @@ categories Def_{P_i}"]
 theorem isSmooth_twoOpenComparisonBasedFunctor (hcover : U₁ ⊔ U₂ = ⊤) :
     IsSmooth (twoOpenComparisonBasedFunctor (Λ := Λ) X U₁ U₂) := by
   intro B A f _ y x gg hgg
-  have hgg' : (TwoFibreProductOver.structureFunctor
+  have hgg' : (CategoryTheory.TwoFibreProductOver.structureFunctor
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk ((U₁ ⊓ U₂).ι ≫ X.hom)))
       (openRestrictionLEFunctor (Λ := Λ) (k := k) (inf_le_left : U₁ ⊓ U₂ ≤ U₁))
       (openRestrictionLEFunctor (Λ := Λ) (k := k)
         (inf_le_right : U₁ ⊓ U₂ ≤ U₂))).IsHomLift f gg := hgg
-  have hB : (TwoFibreProductOver.structureFunctor
+  have hB : (CategoryTheory.TwoFibreProductOver.structureFunctor
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk ((U₁ ⊓ U₂).ι ≫ X.hom)))
@@ -902,3 +903,4 @@ end Smooth
 end Deformation.Examples
 
 end
+end Stacks

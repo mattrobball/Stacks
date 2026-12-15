@@ -43,7 +43,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -57,9 +57,9 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 the base-changed open immersion, and restriction to an open subscheme computes sections. -/
 theorem isZero_etaleRestriction_underlyingAbelian_fieldBaseChange_extensionByZero
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     {Λ : Type} [CommRing Λ] (M : EtaleModules.{u, 0} Λ X)
-    {V : Scheme.{u}} (v : V ⟶ pullback j.toBase (specAlgebraMap k kbar)) [IsOpenImmersion v]
+    {V : Scheme.{u}} (v : V ⟶ Limits.pullback j.toBase (specAlgebraMap k kbar)) [IsOpenImmersion v]
     (hv : Disjoint (Set.range v)
       (Set.range (compactificationFieldBaseChangeImmersion f j kbar))) :
     IsZero ((etaleRestriction.{u, 0} v).obj
@@ -84,7 +84,7 @@ section Level
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 /-- `RΓ_c(X_k̄, G)` of a sheaf placed in degree zero is `RΓ(Spec k̄, Rg_* (j_! G)|_{X̄_k̄})`. -/
@@ -131,7 +131,7 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_single_of_topologicalKrull
     infer_instance
   have : QuasiCompact (compactificationFieldBaseChangeImmersion f j kbar) :=
     QuasiCompact.of_comp _ (pullback.snd j.toBase (specAlgebraMap k kbar))
-  have hXk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
+  have hXk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ d :=
     topologicalKrullDim_pullback_le_of_fiber f d
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans hdim) _
   exact subsingleton_sheafH_of_isZero_etaleRestriction_of_disjoint
@@ -145,24 +145,24 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_single_of_topologicalKrull
 
 end Level
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar]
 
 omit [Fintype k] [IsSeparated f] in
@@ -221,7 +221,7 @@ theorem LAdicSheaf.subsingleton_rationalGeometricCompactlySupportedCohomology_of
     rcases isEmpty_or_nonempty X.obj with hX | hX
     · rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).2 hX]
       exact bot_le
-    · exact (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+    · exact (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
   exact ModuleCat.subsingleton_of_isZero
     (LAdicSheaf.isZero_rationalGeometricCompactlySupportedCohomology_of_two_mul_lt B X ℓ f j kbar
       F 1 hdim i (by omega))

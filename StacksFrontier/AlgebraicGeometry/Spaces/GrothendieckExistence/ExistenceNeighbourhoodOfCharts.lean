@@ -27,11 +27,13 @@ the open subspace `W` of `X` cut out by the union of the images is an existence 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -70,7 +72,7 @@ theorem isExistenceNeighbourhood_chartsNeighbourhood
       (T ⟶ c j) → IsZero (((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left i).obj
         K).val.obj (op T)))
     (h2 : ∀ (j : ι) (T : SmallEtale D.B D.S D.containsLimitBase D.X.left.obj),
-      IsAffine ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj ⋙
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj ⋙
         BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj T) → (T ⟶ c j) →
       Module.FinitePresentation
           (chartRing D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property T)
@@ -88,8 +90,8 @@ theorem isExistenceNeighbourhood_chartsNeighbourhood
       (D.chartsNeighbourhood c).toFunctor (D.chartsNeighbourhood c).ι) ⊆
       ⋃ j, chartPointsRange (c j) :=
     (range_chartsNeighbourhood D c).le
-  have hq : ((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj
-      K).IsQuasicoherentOnSite := hK 0
+  have hq : (SheafOfModules.IsQuasicoherentOnSite ((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj
+      K)) := hK 0
   refine ⟨?_, fun i hi => ?_, ?_, fun n => ?_⟩
   · rw [range_chartsNeighbourhood]; exact h0
   · exact isZero_modulePullback_obj_openSubspaceHom_of_forall _ hcU hUc _ (h1 i hi)
@@ -104,3 +106,4 @@ theorem isExistenceNeighbourhood_chartsNeighbourhood
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end Stacks

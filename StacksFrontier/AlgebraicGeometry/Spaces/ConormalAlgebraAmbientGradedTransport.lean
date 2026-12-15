@@ -107,16 +107,18 @@ property of `i` or `g`; it specialises to the immersions of Stacks 09RS.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' : AlgebraicSpaces B S hS}
 
 /-! ### Pulling a homomorphism out of an inverse image back along a further morphism -/
@@ -203,3 +205,4 @@ theorem conormalAlgebraAmbientMapOfPullbackHom_app (i : Z ⟶ X) (g : X ⟶ X')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

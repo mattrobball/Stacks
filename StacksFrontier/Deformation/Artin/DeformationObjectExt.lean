@@ -16,11 +16,12 @@ agree and the arrows agree up to the resulting type equality.
   arrow are equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u v w
 
@@ -45,3 +46,4 @@ public theorem deformationObject_ext
 end Deformation.Artin
 
 end
+end Stacks

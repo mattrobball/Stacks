@@ -19,11 +19,12 @@ in `S_{f i}`, `ρ_i(v_i) = h` in `H_{f i}` and `σ(v_i) = σ(v_j)` in `V_{i,j}`.
   `Rig.SquareZeroLift.GlueDatum.prV`: the projections of `T` to `S`, `H` and the `V_i`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -146,3 +147,4 @@ theorem ext_glued {x y : D.TT} (h1 : x.val.1 = y.val.1) (h2 : x.val.2.1 = y.val.
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

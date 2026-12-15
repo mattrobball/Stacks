@@ -42,6 +42,7 @@ of `E^∨` and the isomorphism `(E^∨)^∨ ≅ E`.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -52,16 +53,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The derived internal Hom** `R𝓗om(-, -)` on `D(𝒪_X)` for an algebraic space `X`,
 contravariant in its first variable: the derived internal Hom of the equi-universe model of the
@@ -100,7 +102,7 @@ def smallEtaleDerivedTensorRightIso
     Functor.isoWhiskerLeft _ (smallEtaleModelDerivedEquivalence B S hS X).unitIso ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.flipObjIsoOfUncurryIso (smallEtaleModelDerivedTensorIso B S hS X) P) _ ≪≫
+      (CategoryTheory.Functor.flipObjIsoOfUncurryIso (smallEtaleModelDerivedTensorIso B S hS X) P) _ ≪≫
     Functor.associator _ _ _
 
 /-- For `P` in `D(𝒪_X)`, tensoring with `P` is left adjoint to `R𝓗om(P, -)`:
@@ -214,3 +216,4 @@ def smallEtaleDerivedBidualIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

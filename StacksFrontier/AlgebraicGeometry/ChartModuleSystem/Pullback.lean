@@ -38,22 +38,24 @@ lying over charts (`AlgebraicGeometry.ChartModuleSystem.homOfFamily`).
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
 namespace ChartModuleSystem.MapData
 
-variable {Y' Y : Scheme.{u}} {b : Y' ⟶ Y} {I' : Y'.AffineChartIndex} {I : Y.AffineChartIndex}
+variable {Y' Y : AlgebraicGeometry.Scheme.{u}} {b : Y' ⟶ Y} {I' : (AlgebraicGeometry.Scheme.AffineChartIndex Y')} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)}
   {D : I'.MapData b I} {S : ChartModuleSystem I} {S' : ChartModuleSystem I'} (T : MapData D S S')
 
 section Lift
 
-variable {H : Y'.Modules} (ψ : S.sheaf ⟶ (Scheme.Modules.pushforward b).obj H)
+variable {H : Y'.Modules} (ψ : S.sheaf ⟶ (Modules.pushforward b).obj H)
 
 /-- The component of `ψ : S.sheaf ⟶ b_* H` on a chart, as a map into the sections of `H` over the
 preimage of the chart. -/
@@ -68,13 +70,13 @@ theorem pushApp_add (c : I.ι) (s t : Γ(S.sheaf, (I.V c).val)) :
 /-- `pushApp` is semilinear along `b.app`. -/
 theorem pushApp_smul (c : I.ι) (a : Γ(Y, (I.V c).val)) (s : Γ(S.sheaf, (I.V c).val)) :
     pushApp ψ c (a • s) = (b.app (I.V c).val).hom a • pushApp ψ c s :=
-  Scheme.Modules.Hom.app_smul ψ a s
+  Modules.Hom.app_smul ψ a s
 
 /-- `pushApp` commutes with restriction. -/
 theorem pushApp_map {c d : I.ι} (h : (I.V d).val ≤ (I.V c).val) (s : Γ(S.sheaf, (I.V c).val)) :
     pushApp ψ d (S.sheaf.presheaf.map (homOfLE h).op s) =
       H.presheaf.map (homOfLE (b.preimage_mono h)).op (pushApp ψ c s) :=
-  ψ.app_presheaf_map (homOfLE h) s
+  (_root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map ψ) (homOfLE h) s
 
 /-- The map `M c → Γ(H, V c')` induced by a morphism `ψ : S.sheaf ⟶ b_* H`, for a chart `c'` over
 `c`: a section over `V c`, pushed by `ψ` to a section of `H` over `b⁻¹(V c)`, restricted to
@@ -86,9 +88,9 @@ noncomputable def liftAux {c' : I'.ι} {c : I.ι} (h : D.Over c' c) :
   map_add' x y := by rw [map_add, pushApp_add, map_add]
   map_smul' a x := by
     rw [map_smul, pushApp_smul]
-    exact Scheme.Modules.map_smul H (homOfLE (D.le_preimage h)) ((b.app (I.V c).val).hom a) _
+    exact Modules.map_smul H (homOfLE (D.le_preimage h)) ((b.app (I.V c).val).hom a) _
 
-variable (hT : ∀ ⦃c' : I'.ι⦄ ⦃c : I.ι⦄ (h : D.Over c' c), (T.τ h).IsBaseChangeAlong)
+variable (hT : ∀ ⦃c' : I'.ι⦄ ⦃c : I.ι⦄ (h : D.Over c' c), (LinearMap.IsBaseChangeAlong (T.τ h)))
 
 /-- The `Γ(Y', V c')`-linear extension of `liftAux ψ h` along the base change `τ`. -/
 noncomputable def liftChart {c' : I'.ι} {c : I.ι} (h : D.Over c' c) :
@@ -121,7 +123,7 @@ theorem map_liftChart {e c' : I'.ι} {c : I.ι} (h : D.Over c' c) (h' : I'.Refin
       map_add' := fun y z => by rw [map_add, map_add]
       map_smul' := fun r y => by
         rw [map_smul]
-        exact Scheme.Modules.map_smul H (homOfLE (I'.le_of_refines h')) r _ }
+        exact Modules.map_smul H (homOfLE (I'.le_of_refines h')) r _ }
   let φ₂ : S'.M c' →ₛₗ[I'.res h'] Γ(H, (I'.V e).val) :=
     (T.liftChart ψ hT (D.over_of_refines h h')).comp (S'.ρ h')
   have key : φ₁ = φ₂ := (hT h).ext fun x => by
@@ -187,9 +189,9 @@ theorem map_pushforwardMap_app {c' : I'.ι} {c : I.ι} (h : D.Over c' c) (x : S.
     rw [pushApp, sectionsEquiv_pushforwardMap_app, LinearEquiv.apply_symm_apply])
 
 /-- `pushApp` of a composite with `b_* χ`. -/
-theorem pushApp_comp {H H' : Y'.Modules} (ψ : S.sheaf ⟶ (Scheme.Modules.pushforward b).obj H)
+theorem pushApp_comp {H H' : Y'.Modules} (ψ : S.sheaf ⟶ (Modules.pushforward b).obj H)
     (χ : H ⟶ H') (c : I.ι) (s : Γ(S.sheaf, (I.V c).val)) :
-    pushApp (ψ ≫ (Scheme.Modules.pushforward b).map χ) c s =
+    pushApp (ψ ≫ (Modules.pushforward b).map χ) c s =
       χ.app (b ⁻¹ᵁ (I.V c).val) (pushApp ψ c s) :=
   rfl
 
@@ -198,12 +200,12 @@ chart `c'` over `c`. -/
 theorem map_comp_app {H : Y'.Modules} (χ : S'.sheaf ⟶ H) {c' : I'.ι} {c : I.ι} (h : D.Over c' c)
     (x : S.M c) :
     H.presheaf.map (homOfLE (D.le_preimage h)).op
-      (pushApp (T.pushforwardMap ≫ (Scheme.Modules.pushforward b).map χ) c
+      (pushApp (T.pushforwardMap ≫ (Modules.pushforward b).map χ) c
         ((S.sectionsEquiv c).symm x)) =
       χ.app (I'.V c').val ((S'.sectionsEquiv c').symm (T.τ h x)) := by
-  rw [← map_pushforwardMap_app, χ.app_presheaf_map, pushApp_comp]
+  rw [← map_pushforwardMap_app, (_root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map χ), pushApp_comp]
 
-variable (hT : ∀ ⦃c' : I'.ι⦄ ⦃c : I.ι⦄ (h : D.Over c' c), (T.τ h).IsBaseChangeAlong)
+variable (hT : ∀ ⦃c' : I'.ι⦄ ⦃c : I.ι⦄ (h : D.Over c' c), (LinearMap.IsBaseChangeAlong (T.τ h)))
 
 include hT in
 /-- **Universal property of `pushforwardMap` under base change.** If every `τ` exhibits `M' c'` as
@@ -211,7 +213,7 @@ the base change of `M c`, then every morphism `S.sheaf ⟶ b_* H` factors unique
 `pushforwardMap` followed by `b_* χ` for a morphism `χ : S'.sheaf ⟶ H`. -/
 theorem bijective_pushforwardMap_comp (H : Y'.Modules) :
     Function.Bijective fun χ : S'.sheaf ⟶ H =>
-      T.pushforwardMap ≫ (Scheme.Modules.pushforward b).map χ := by
+      T.pushforwardMap ≫ (Modules.pushforward b).map χ := by
   refine ⟨fun χ₁ χ₂ hχ => ?_, fun ψ => ⟨T.liftHom ψ hT, ?_⟩⟩
   · refine S'.hom_ext_of_isBasis (fun k : OverPair D => k.val.1) (isBasis_overPair D)
       fun k x' => ?_
@@ -224,7 +226,7 @@ theorem bijective_pushforwardMap_comp (H : Y'.Modules) :
             exact (χ.app (I'.V k.val.1).val).hom.map_add _ _
           map_smul' := fun r x => by
             rw [map_smul]
-            exact Scheme.Modules.Hom.app_smul χ r _ }
+            exact Modules.Hom.app_smul χ r _ }
     have key : lin χ₁ = lin χ₂ := (hT k.property).ext fun m => by
       change χ₁.app _ _ = χ₂.app _ _
       rw [← map_comp_app, ← map_comp_app]
@@ -237,7 +239,7 @@ theorem bijective_pushforwardMap_comp (H : Y'.Modules) :
       (fun j => D.le_preimage j.property) (fun y hy => ?_) _ _ fun j => ?_
     · obtain ⟨c', h, hy', -⟩ := D.exists_over (y' := y) hy (W := ⊤) trivial
       exact ⟨⟨c', h⟩, hy'⟩
-    · change H.presheaf.map _ (pushApp (T.pushforwardMap ≫ (Scheme.Modules.pushforward b).map
+    · change H.presheaf.map _ (pushApp (T.pushforwardMap ≫ (Modules.pushforward b).map
           (T.liftHom ψ hT)) c _) = H.presheaf.map _ (pushApp ψ c _)
       rw [map_comp_app T (T.liftHom ψ hT) j.property, liftHom_app T ψ hT j.property,
           LinearEquiv.apply_symm_apply,
@@ -246,8 +248,8 @@ theorem bijective_pushforwardMap_comp (H : Y'.Modules) :
 
 /-- **The comparison map `b^* S.sheaf ⟶ S'.sheaf`**, the adjoint transpose of `pushforwardMap`
 under the adjunction `b^* ⊣ b_*`. -/
-noncomputable def pullbackMap : (Scheme.Modules.pullback b).obj S.sheaf ⟶ S'.sheaf :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _).symm T.pushforwardMap
+noncomputable def pullbackMap : (Modules.pullback b).obj S.sheaf ⟶ S'.sheaf :=
+  ((Modules.pullbackPushforwardAdjunction b).homEquiv _ _).symm T.pushforwardMap
 
 include hT in
 /-- **Base change of the chart modules gives an isomorphism `b^* S.sheaf ≅ S'.sheaf`.** If for
@@ -257,16 +259,16 @@ isomorphism. -/
 theorem isIso_pullbackMap : IsIso T.pullbackMap := by
   refine isIso_of_coyoneda_map_bijective _ fun H => ?_
   have heq : (fun χ : S'.sheaf ⟶ H => T.pullbackMap ≫ χ) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _).symm ∘
-        fun χ : S'.sheaf ⟶ H => T.pushforwardMap ≫ (Scheme.Modules.pushforward b).map χ := by
+      ((Modules.pullbackPushforwardAdjunction b).homEquiv _ _).symm ∘
+        fun χ : S'.sheaf ⟶ H => T.pushforwardMap ≫ (Modules.pushforward b).map χ := by
     funext χ
-    exact ((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv_naturality_right_symm _ _).symm
+    exact ((Modules.pullbackPushforwardAdjunction b).homEquiv_naturality_right_symm _ _).symm
   rw [heq]
   exact (Equiv.bijective _).comp (T.bijective_pushforwardMap_comp hT H)
 
 /-- **The isomorphism `b^* S.sheaf ≅ S'.sheaf`** when every `τ` is a base change; its forward
 map is `pullbackMap`. -/
-noncomputable def pullbackIso : (Scheme.Modules.pullback b).obj S.sheaf ≅ S'.sheaf :=
+noncomputable def pullbackIso : (Modules.pullback b).obj S.sheaf ≅ S'.sheaf :=
   haveI := T.isIso_pullbackMap hT
   asIso T.pullbackMap
 
@@ -279,11 +281,12 @@ end ChartModuleSystem.MapData
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.ChartModuleSystem.MapData
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
-variable {Y'' Y' Y : Scheme.{u}} {b₂ : Y'' ⟶ Y'} {b₁ : Y' ⟶ Y} {I'' : Y''.AffineChartIndex}
-  {I' : Y'.AffineChartIndex} {I : Y.AffineChartIndex} {D₂ : I''.MapData b₂ I'}
+variable {Y'' Y' Y : AlgebraicGeometry.Scheme.{u}} {b₂ : Y'' ⟶ Y'} {b₁ : Y' ⟶ Y} {I'' : (AlgebraicGeometry.Scheme.AffineChartIndex Y'')}
+  {I' : (AlgebraicGeometry.Scheme.AffineChartIndex Y')} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)} {D₂ : I''.MapData b₂ I'}
   {D₁ : I'.MapData b₁ I} {D₁₂ : I''.MapData (b₂ ≫ b₁) I} {S'' : ChartModuleSystem I''}
   {S' : ChartModuleSystem I'} {S : ChartModuleSystem I}
 
@@ -295,8 +298,8 @@ theorem pushforwardMap_comp (T₁ : MapData D₁ S S') (T₂ : MapData D₂ S' S
     (hT : ∀ {c'' : I''.ι} {c' : I'.ι} {c : I.ι} (h₂ : D₂.Over c'' c') (h₁ : D₁.Over c' c)
       (h₁₂ : D₁₂.Over c'' c) (x : S.M c), T₁₂.τ h₁₂ x = T₂.τ h₂ (T₁.τ h₁ x)) :
     T₁₂.pushforwardMap = T₁.pushforwardMap ≫
-      (Scheme.Modules.pushforward b₁).map T₂.pushforwardMap ≫
-        (Scheme.Modules.pushforwardComp b₂ b₁).hom.app S''.sheaf := by
+      (Modules.pushforward b₁).map T₂.pushforwardMap ≫
+        (Modules.pushforwardComp b₂ b₁).hom.app S''.sheaf := by
   symm
   refine T₁₂.eq_pushforwardMap fun {c'' c} h₁₂ s => ?_
   let t : Γ(S'.sheaf, b₁ ⁻¹ᵁ (I.V c).val) := pushApp T₁.pushforwardMap c s
@@ -314,7 +317,7 @@ theorem pushforwardMap_comp (T₁ : MapData D₁ S S') (T₂ : MapData D₂ S' S
     have hle₁ : (I'.V c').val ≤ b₁ ⁻¹ᵁ (I.V c).val := D₁.le_preimage h₁
     have hnat : T₂.pushforwardMap.app (I'.V c').val (S'.sheaf.presheaf.map (homOfLE hle₁).op t) =
         S''.sheaf.presheaf.map (homOfLE (b₂.preimage_mono hle₁)).op X :=
-      T₂.pushforwardMap.app_presheaf_map (homOfLE hle₁) t
+      (_root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map T₂.pushforwardMap) (homOfLE hle₁) t
     have ht : S'.sectionsEquiv c' (S'.sheaf.presheaf.map (homOfLE hle₁).op t) =
         T₁.τ h₁ (S.sectionsEquiv c s) :=
       T₁.sectionsEquiv_pushforwardMap_app h₁ s
@@ -327,3 +330,4 @@ theorem pushforwardMap_comp (T₁ : MapData D₁ S S') (T₂ : MapData D₂ S' S
       ← T₁₂.τ_ρ h₁₂ (D₁₂.over_of_refines h₁₂ hec'') (I.refines_refl c) hec'', S.ρ_refl]
 
 end AlgebraicGeometry.ChartModuleSystem.MapData
+end Stacks

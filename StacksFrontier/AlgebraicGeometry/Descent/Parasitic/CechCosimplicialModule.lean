@@ -94,14 +94,16 @@ fixing the generators. The transition map `φⁿ_{ij}` is the semilinear extensi
 * [Stacks Project, Tag 023H](https://stacks.math.columbia.edu/tag/023H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TensorProduct
 open scoped ChangeOfRings
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 section ExtendScalarsComposite
 
@@ -188,7 +190,7 @@ public noncomputable def cechCosimplicialAlgebra :
 universe lift used to form the Čech conerve is internal to this definition, so
 the notion is indexed by `R` and `A` with independent universes. -/
 public abbrev CechModule :=
-  CosimplicialModule.{max u v, max u v, max u v w} (cechCosimplicialAlgebra R A)
+  CategoryTheory.CosimplicialModule.{max u v, max u v, max u v w} (cechCosimplicialAlgebra R A)
 
 /-- The cartesian cosimplicial modules over the Čech algebra `(A / R)_•` of `R → A`, as a full
 subcategory of all cosimplicial modules over it. -/
@@ -220,7 +222,7 @@ public lemma cechRingMap_comp_cechLeg {n m : SimplexCategory} (β : n ⟶ m)
     (cechRingMap R A β).comp (cechLeg R A n i) = cechLeg R A m (β.toOrderHom i) := by
   have h : cechLegHom R A n i ≫ (cechCosimplicialAlgebra R A).map β =
       cechLegHom R A m (β.toOrderHom i) :=
-    Arrow.cechι_comp_map β i
+    CategoryTheory.Arrow.cechι_comp_map β i
   refine RingHom.ext fun x => ?_
   change (cechLegHom R A n i ≫ (cechCosimplicialAlgebra R A).map β).hom x =
     (cechLegHom R A m (β.toOrderHom i)).hom x
@@ -239,7 +241,7 @@ public lemma cechLeg_algebraMap (n : SimplexCategory) (i : Fin (n.len + 1)) (r :
   have h : (AlgebraicTopology.algebraMapArrow R A).hom ≫ cechLegHom R A n i =
       WidePushout.head
         (fun _ : Fin (n.len + 1) => (AlgebraicTopology.algebraMapArrow R A).hom) :=
-    Arrow.hom_comp_cechι n i
+    CategoryTheory.Arrow.hom_comp_cechι n i
   change ((AlgebraicTopology.algebraMapArrow R A).hom ≫ cechLegHom R A n i).hom (ULift.up r) =
     (WidePushout.head
       (fun _ : Fin (n.len + 1) => (AlgebraicTopology.algebraMapArrow R A).hom)).hom (ULift.up r)
@@ -1247,3 +1249,4 @@ end LowDegrees
 end ModuleCat
 
 end
+end Stacks

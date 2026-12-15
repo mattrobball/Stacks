@@ -83,17 +83,19 @@ ring sheaf `A` is read as one through `Stacks.SheafOfModules.opensRingedSite`, h
 * [Stacks Project, Tag 0FTX](https://stacks.math.columbia.edu/tag/0FTX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedAlgebra
 
@@ -108,7 +110,7 @@ variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
 modules over the ring sheaf of the ringed site. -/
 noncomputable def unitComplexRingHom :
     AlgebraicGeometry.RingedSite.structureSheafComplex X ⟶ A.complex :=
-  unitAlgebraComplexHom (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
+  unitAlgebraComplexHom (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
 
 /-- A morphism `A ⟶ M[n]` of `D(A, d)`, with its differential graded structure forgotten and
 precomposed with the unit `O ⟶ A`: a morphism `O ⟶ M[n]` of `D(O)`. The two ends are identified
@@ -180,7 +182,7 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
       DerivedCategory.Q.obj (M.complex⟦n⟧))
     (v : (HomotopyCategory.quotient A).obj (regularModule A) ⟶ (HomotopyCategory.quotient A).obj I)
     (hv : DerivedCategory.Qh.map (regularHomotopyHomAddEquiv
-        (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)) I v) =
+        (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) I v) =
       (((DerivedCategory.quotientCompQhIso _).app _).symm.symm.hom ≫
         (((Iso.refl _).symm.hom ≫ y) ≫ (eqToIso (congrArg DerivedCategory.Q.obj
           (HomotopyCategory.shiftFunctor_obj_complex A n M).symm) ≪≫
@@ -197,7 +199,7 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
   rw [Category.id_comp]
   obtain ⟨G, rfl⟩ := (HomotopyCategory.quotient A).map_surjective v
   replace hv := (congrArg DerivedCategory.Qh.map (regularHomotopyHomAddEquiv_quotient_map
-    (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) G).symm).trans hv
+    (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))) G).symm).trans hv
   have hN := HomotopyCategory.shiftFunctor_obj_complex A n M
   change DerivedCategory.Qh.map ((_root_.HomotopyCategory.quotient
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ)).map
@@ -229,7 +231,7 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
     (eqToIso (congrArg DerivedCategory.Q.obj hN)) y ((Functor.map_comp _ _ _).symm.trans hQ)
 
 private theorem Qh_map_regularHomotopyHomAddEquiv_symm
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (I : DifferentialGradedModule.{u, u, u} A)
     (h : Function.Bijective (DerivedCategory.Qh.mapAddHom :
       ((_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj (unitComplex X.O) ⟶
@@ -323,11 +325,12 @@ noncomputable abbrev derivedCategoryHasShift : HasShift (derivedCategory.{u, u, 
 end SheafOfModules.DifferentialGradedModule
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -376,7 +379,7 @@ theorem structureSheafEval_bijective (A : TopCat.Sheaf CommRingCat.{u} X.carrier
 
 section Algebra
 
-variable (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A))
+variable (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (underlyingRingSheaf A))
 
 /-- The complex underlying a sheaf of differential graded `A`-algebras, as an object of `D(A)`. -/
 noncomputable abbrev dgaDerivedObject :
@@ -386,10 +389,10 @@ noncomputable abbrev dgaDerivedObject :
 /-- A sheaf of differential graded `A`-algebras, as the regular right differential graded module
 over itself, in the derived category `D(𝒜, d)`. -/
 noncomputable abbrev dgaDerivedRegular :
-    _root_.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} 𝒜 :=
-  (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory 𝒜).obj
-    ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
-      (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
+    SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} 𝒜 :=
+  (SheafOfModules.DifferentialGradedModule.toDerivedCategory 𝒜).obj
+    ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
+      (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
 
 /-- The cohomology `H^n(X, 𝒜)` of the complex underlying `𝒜`, as a module over `A(X)`. -/
 noncomputable abbrev dgaCohomology (n : ℤ) :
@@ -399,9 +402,9 @@ noncomputable abbrev dgaCohomology (n : ℤ) :
 /-- The translation functors of the derived category `D(𝒜, d)` of right differential graded
 modules over `𝒜`. -/
 noncomputable instance dgaDerivedHasShift :
-    HasShift (_root_.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
+    HasShift (SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
       (𝒜)) ℤ :=
-  _root_.SheafOfModules.DifferentialGradedModule.derivedCategoryHasShift (X := baseSite A)
+  SheafOfModules.DifferentialGradedModule.derivedCategoryHasShift (X := baseSite A)
     (𝒜)
 
 /-- **Forgetting the differential graded module structure**: a morphism `𝒜 ⟶ 𝒜[n]` of the
@@ -412,13 +415,13 @@ translations. -/
 noncomputable def dgaForgetHom (n : ℤ)
     (g : dgaDerivedRegular 𝒜 ⟶ (dgaDerivedRegular 𝒜)⟦n⟧) :
     dgaDerivedObject 𝒜 ⟶ (dgaDerivedObject 𝒜)⟦n⟧ :=
-  _root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom (X := baseSite A)
-    (𝒜) ((_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) n g
+  SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom (X := baseSite A)
+    (𝒜) ((SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) n g
 
 /-- The unit `A ⟶ 𝒜`, `1 ↦ 1 ∈ Ω^0`, as a morphism of `D(A)`. -/
 noncomputable def dgaUnitHom :
     AlgebraicGeometry.RingedSite.derivedStructureSheaf (baseSite A) ⟶ dgaDerivedObject 𝒜 :=
-  DerivedCategory.Q.map (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+  DerivedCategory.Q.map (SheafOfModules.DifferentialGradedModule.unitComplexRingHom
     (X := baseSite A) (𝒜))
 
 /-- **The unit `1 ∈ H^0(X, 𝒜)`**: the image of the unit class `1 ∈ H^0(X, A)` under the unit
@@ -454,7 +457,7 @@ noncomputable def dgaOneCycle :
     (((Stacks.Cohomology.DerivedGlobalCupProduct.globalSections
       (baseRingedSpace A)).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
-        (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜))
+        (SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜))
       0) (Stacks.Cohomology.DerivedGlobalCupProduct.unitCycle (baseRingedSpace A) 0)
 
 /-- The cocycle `dgaOneCycle 𝒜` is the global section `1` of `𝒜^0`. -/
@@ -466,23 +469,23 @@ theorem iCycles_dgaOneCycle :
     (((Stacks.Cohomology.DerivedGlobalCupProduct.globalSections
       (baseRingedSpace A)).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
-        (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜)) 0)
+        (SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜)) 0)
     (Stacks.Cohomology.DerivedGlobalCupProduct.unitCycle (baseRingedSpace A) 0)).trans ?_
   refine (ConcreteCategory.comp_apply _ _ _).trans ?_
   have hu := Stacks.Cohomology.DerivedGlobalCupProduct.iCycles_unitCycle (baseRingedSpace A) 0
   refine (congrArg (fun z => ConcreteCategory.hom
     ((((Stacks.Cohomology.DerivedGlobalCupProduct.globalSections
     (baseRingedSpace A)).mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+      (SheafOfModules.DifferentialGradedModule.unitComplexRingHom
         (X := baseSite A) 𝒜)).f 0) z)
     hu).trans ?_
-  refine (_root_.SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero
-    (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+  refine (SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero
+    (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) A)) (op ⊤)
     (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection (baseRingedSpace A) 0)).trans ?_
-  have h1 : _root_.SheafOfModules.unitDGAlgebra.toScalar (Osharp := A) rfl (op ⊤)
+  have h1 : SheafOfModules.unitDGAlgebra.toScalar (Osharp := A) rfl (op ⊤)
       (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection (baseRingedSpace A) 0) = 1 :=
-    _root_.SheafOfModules.unitDGAlgebra.toScalar_ofScalar (Osharp := A) rfl (op ⊤) 1
+    SheafOfModules.unitDGAlgebra.toScalar_ofScalar (Osharp := A) rfl (op ⊤) 1
   rw [h1, one_smul]
 
 /-- **The unit `1 ∈ H^0(X, 𝒜)` is the class of the global section `1` of `𝒜^0`.** -/
@@ -490,7 +493,7 @@ theorem dgaOneClass_eq_globalClass_one :
     (dgaOneClass 𝒜 : _) = Stacks.Cohomology.DerivedGlobalCupProduct.globalClass
       (X := baseRingedSpace A) 𝒜.complex 0 (dgaOneCycle 𝒜) :=
   Stacks.Cohomology.DerivedGlobalCupProduct.globalClass_map (baseRingedSpace A)
-    (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜) 0
+    (SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A) 𝒜) 0
     (Stacks.Cohomology.DerivedGlobalCupProduct.unitCycle (baseRingedSpace A) 0)
 
 /-- The value at the unit of `f : 𝒜 ⟶ 𝒜[n]` is the value at the unit `1 ∈ H^0(X, A)` of the
@@ -592,7 +595,7 @@ end Algebra
 /-- The translation functors of the derived category `D(Ω^•, d)` of right differential graded
 modules over the relative de Rham complex. -/
 noncomputable instance deRhamDerivedHasShift :
-    HasShift (_root_.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
+    HasShift (SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
       (deRhamDifferentialGradedAlgebra B D)) ℤ :=
   dgaDerivedHasShift (deRhamDifferentialGradedAlgebra B D)
 
@@ -718,3 +721,5 @@ theorem deRhamOneClass_eq_globalClass_one :
   dgaOneClass_eq_globalClass_one (deRhamDifferentialGradedAlgebra B D)
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

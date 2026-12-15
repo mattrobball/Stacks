@@ -38,60 +38,63 @@ big fppf site containing `X`, and that `T ⟶ X` is locally of finite type.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A bundle that is affine `n`-space over every affine base change is locally of finite
 type.** -/
 theorem locallyOfFiniteType_of_forall_isAffine_pullback_iso_affineSpace
-    {n : ℕ} {T X : Scheme.{u}} (f : T ⟶ X)
-    (h : ∀ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
+    {n : ℕ} {T X : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X)
+    (h : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
       Nonempty (Over.mk (pullback.fst g f) ≅
-        Over.mk (AffineSpace.over (ULift.{u} (Fin n)) X').hom)) :
-    LocallyOfFiniteType f := by
-  have _ : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+        Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) X').hom)) :
+    AlgebraicGeometry.LocallyOfFiniteType f := by
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (@LocallyOfFiniteType.{u})
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
-    (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) fun V => ?_
-  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
-  obtain ⟨e⟩ := h (V.val : Scheme.{u}) hVaff V.val.ι
-  have hiso : IsIso e.hom.left := ((Over.forget (V.val : Scheme.{u})).mapIso e).isIso_hom
-  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.val : Scheme.{u})) ↘ (V.val : Scheme.{u})) =
+  have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u})
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
+    (fun V : X.affineOpens => (V : X.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top X) fun V => ?_
+  have hVaff : AlgebraicGeometry.IsAffine (V.val : AlgebraicGeometry.Scheme.{u}) := V.property
+  obtain ⟨e⟩ := h (V.val : AlgebraicGeometry.Scheme.{u}) hVaff V.val.ι
+  have hiso : IsIso e.hom.left := ((Over.forget (V.val : AlgebraicGeometry.Scheme.{u})).mapIso e).isIso_hom
+  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.val : AlgebraicGeometry.Scheme.{u})) ↘ (V.val : AlgebraicGeometry.Scheme.{u})) =
       pullback.fst V.val.ι f := Over.w e.hom
-  have hfst : LocallyOfFiniteType (pullback.fst V.val.ι f) := by
+  have hfst : AlgebraicGeometry.LocallyOfFiniteType (pullback.fst V.val.ι f) := by
     rw [← hw]
     infer_instance
-  have hsnd : LocallyOfFiniteType (pullback.snd f V.val.ι) := by
+  have hsnd : AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f V.val.ι) := by
     rw [← pullbackSymmetry_hom_comp_fst f V.val.ι]
     infer_instance
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f V.val] at hsnd
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict f V.val] at hsnd
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (P := @LocallyOfFiniteType.{u}) (pullbackRestrictIsoRestrict f V.val).hom _).mp hsnd
+    (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (AlgebraicGeometry.pullbackRestrictIsoRestrict f V.val).hom _).mp hsnd
 
 /-- For a quasi-affine scheme `X` satisfying the size cutoff of a big fppf site `B`, the
 affine-space bundle of Stacks 0F82 over `X` can be chosen with its total space satisfying the
 cutoff too, and its structure morphism is locally of finite type. -/
 @[stacks 0F82 "the bundle chosen inside a big fppf site"]
 theorem exists_contains_affine_pullback_iso_affineSpace (B : BigFppfSite.{u})
-    (X : Scheme.{u}) [X.IsQuasiAffine] (hX : B.Contains X) :
-    ∃ (n : ℕ) (T : Scheme.{u}), IsAffine T ∧ B.Contains T ∧
-      ∃ f : T ⟶ X, LocallyOfFiniteType f ∧
-        ∀ (X' : Scheme.{u}) (_ : IsAffine X') (g : X' ⟶ X),
+    (X : AlgebraicGeometry.Scheme.{u}) [X.IsQuasiAffine] (hX : B.Contains X) :
+    ∃ (n : ℕ) (T : AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsAffine T ∧ B.Contains T ∧
+      ∃ f : T ⟶ X, AlgebraicGeometry.LocallyOfFiniteType f ∧
+        ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (g : X' ⟶ X),
           Nonempty (Over.mk (pullback.fst g f) ≅
-            Over.mk (AffineSpace.over (ULift.{u} (Fin n)) X').hom) := by
+            Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) X').hom) := by
   obtain ⟨n, T, hTaff, f, hf⟩ := exists_affine_pullback_iso_affineSpace X
-  have _ : IsAffine T := hTaff
-  have hft : LocallyOfFiniteType f :=
+  have _ : AlgebraicGeometry.IsAffine T := hTaff
+  have hft : AlgebraicGeometry.LocallyOfFiniteType f :=
     locallyOfFiniteType_of_forall_isAffine_pullback_iso_affineSpace f hf
   exact ⟨n, T, hTaff, (Scheme.size_le_of_locallyOfFiniteType f).trans_lt hX, f, hft, hf⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -150,15 +150,17 @@ Neither route is carried out here.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The sections of the defining ideal sheaf of a closed subspace over an affine étale chart
@@ -171,7 +173,7 @@ defining ideal sheaf. -/
 theorem fg_chartIdeal_definingIdealSheaf_of_isFiniteTypeOnSite
     (hft : SheafOfModules.IsFiniteTypeOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules)
     (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A)) :
     (chartIdeal B S hS X (definingIdealSheaf B S hS X Z) A).FG :=
   Module.Finite.iff_fg.mp
     (module_finite_sections_of_isFiniteTypeOnSite
@@ -206,8 +208,8 @@ theorem fg_ideal_idealSheafDataOfChart_of_isFiniteTypeOnSite
 theorem isFiniteType_idealSheafDataOfChart_of_isFiniteTypeOnSite
     (hft : SheafOfModules.IsFiniteTypeOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules)
     (A : SmallEtale B S hS X.obj) :
-    (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
-      (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A).IsFiniteType :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
+      (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A)) :=
   fun V => fg_ideal_idealSheafDataOfChart_of_isFiniteTypeOnSite B S hS X Z hft A V
 
 /-- **Finite type of `𝓘_Z` on the small étale site gives finite generation of the ideal cut out by
@@ -229,3 +231,4 @@ theorem fg_ideal_ker_rep_snd_of_isFiniteTypeOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

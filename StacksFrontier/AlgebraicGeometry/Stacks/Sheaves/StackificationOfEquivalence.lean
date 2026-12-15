@@ -57,13 +57,15 @@ argument does not use it.
 * [Stacks Project, Tag 06WR](https://stacks.math.columbia.edu/tag/06WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe vb v u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory.Functor.IsFibredOneMorphism
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒳 : Type u₂} [Category.{v} 𝒳]
   {𝒴 : Type u₃} [Category.{v} 𝒴] {𝒳' : Type u₄} [Category.{v} 𝒳'] {𝒴' : Type u₅}
@@ -71,8 +73,8 @@ variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒳 : Type u₂} [Category.{v
   [p.IsFibered] [q.IsFibered] [p'.IsFibered] [q'.IsFibered]
 
 variable {J : GrothendieckTopology 𝒞} {f : 𝒳 ⥤ 𝒴} {GX : 𝒳 ⥤ 𝒳'} {GY : 𝒴 ⥤ 𝒴'} {f' : 𝒳' ⥤ 𝒴'}
-  (hf : p.IsFibredOneMorphism q f) {hGX : p.IsFibredOneMorphism p' GX}
-  {hGY : q.IsFibredOneMorphism q' GY} (hf' : p'.IsFibredOneMorphism q' f')
+  (hf : (IsFibredOneMorphism p q f)) {hGX : (IsFibredOneMorphism p p' GX)}
+  {hGY : (IsFibredOneMorphism q q' GY)} (hf' : (IsFibredOneMorphism p' q' f'))
   (hf'eq : IsEquivalenceOver p' q' f') (α : f ⋙ GY ≅ GX ⋙ f')
   (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a))
 
@@ -113,7 +115,7 @@ theorem isLocallyBijective_morPresheafMap_of_isEquivalenceOver'
 include hf' hf'eq α hα in
 /-- **Clause (2) of Stacks 02ZN for a 1-morphism inducing an equivalence of stackifications**, for
 a target fibred in groupoids. -/
-theorem exists_mem_essImage_pullbackFiber_of_isEquivalenceOver (hq : q.IsFiberedInGroupoids)
+theorem exists_mem_essImage_pullbackFiber_of_isEquivalenceOver (hq : (IsFiberedInGroupoids q))
     (hGXs : hGX.IsStackification J) (hGYs : hGY.IsStackification J) (U : 𝒞) (y : q.Fiber U) :
     ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃k : V ⟶ U⦄, R.arrows k →
       (fiberFunctorOfCompEq hf.comp_eq V).essImage (pullbackFiber q y k) := by
@@ -159,7 +161,7 @@ Stacks 02ZN.** Let `f : 𝒳 ⥤ 𝒴` be a 1-morphism of categories fibred in g
 `G_𝒳 : 𝒳 ⥤ 𝒳'` and `G_𝒴 : 𝒴 ⥤ 𝒴'` be stackifications, and let `f' : 𝒳' ⥤ 𝒴'` be a 1-morphism
 which is an equivalence over `𝒞`, with a vertical 2-isomorphism `f ⋙ G_𝒴 ≅ G_𝒳 ⋙ f'`. Then `f`
 satisfies `CategoryTheory.Functor.IsFibredOneMorphism.IsStackificationEquivalence'`. -/
-theorem isStackificationEquivalence'_of_isEquivalenceOver (hq : q.IsFiberedInGroupoids)
+theorem isStackificationEquivalence'_of_isEquivalenceOver (hq : (IsFiberedInGroupoids q))
     (hGXs : hGX.IsStackification J) (hGYs : hGY.IsStackification J) :
     hf.IsStackificationEquivalence' J :=
   ⟨isLocallyBijective_morPresheafMap_of_isEquivalenceOver' hf hf' hf'eq α hα hGXs hGYs,
@@ -168,3 +170,4 @@ theorem isStackificationEquivalence'_of_isEquivalenceOver (hq : q.IsFiberedInGro
 end CategoryTheory.Functor.IsFibredOneMorphism
 
 end
+end Stacks

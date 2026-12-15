@@ -46,14 +46,14 @@ reduction of the invertibility of the derived-Hom base-change map to a unit comp
 model rings.
 -/
 
-open StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
+open _root_.Stacks.StacksDraft.DerivedHom.Construction (KInjectiveObjects Q_map_surjective_of_isKInjective
     postcomp_bijective postcomp_quasiIso_of_homotopyEquivalence precomp_bijective
     precomp_quasiIso_of_homotopyEquivalence)
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex CochainComplex.HomComplex StacksDraft.DerivedHom
+open CochainComplex CochainComplex.HomComplex _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -68,28 +68,28 @@ open DiagonalModel
 
 noncomputable section
 
-open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
 set_option backward.isDefEq.respectTransparency false
 open DiagonalModel
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R : Type u} [CommRing R]
 /-- Uncurrying detects localized equality when the Hom source is K-flat. -/
 private lemma Q_map_eq_of_uncurry
-    {P K I : CochainComplex (ModuleCat.{u} R) ℤ} (hK : K.KFlat) [I.IsKInjective]
-    (a b : P ⟶ HomComplexR R K I)
+    {P K I : CochainComplex (ModuleCat.{u} R) ℤ} (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
+    (a b : P ⟶ Stacks.CochainComplex.HomComplexR R K I)
     (h : DerivedCategory.Q.map (uncurry a) = DerivedCategory.Q.map (uncurry b)) :
     DerivedCategory.Q.map a = DerivedCategory.Q.map b := by
-  apply (cancel_mono ((_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.adjunction R).homIso K
+  apply (cancel_mono ((adjunction R).homIso K
     I).inv).1
-  apply (_root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.homEquiv _ _ _).injective
+  apply (homEquiv _ _ _).injective
   rw [homEquiv_map_uncurry P K I hK a, homEquiv_map_uncurry P K I hK b, h]
 
 /-- Uncurrying the diagonal gives associativity followed by evaluation. -/
 private lemma uncurry_tensor_theta
     {P Z I K J : CochainComplex (ModuleCat.{u} R) ℤ}
-    (t : Z ⟶ HomComplexR R K I) (q : P ⊗ I ⟶ J) :
+    (t : Z ⟶ Stacks.CochainComplex.HomComplexR R K I) (q : P ⊗ I ⟶ J) :
     uncurry ((P ◁ t) ≫ Stacks.HomComplex.TensorHomComparison.theta P I K ≫
       Stacks.HomComplex.TensorHomMap.postcomp R K (P ⊗ I) J q) =
       (α_ P Z K).hom ≫ (P ◁ uncurry t) ≫ q := by
@@ -98,7 +98,7 @@ private lemma uncurry_tensor_theta
     transpose_theta]
   simp only [Category.assoc]
   rw [associator_naturality_middle_assoc]
-  have ht := chainTensorHomEquiv_naturality_left t (𝟙 (HomComplexR R K I))
+  have ht := chainTensorHomEquiv_naturality_left t (𝟙 (Stacks.CochainComplex.HomComplexR R K I))
   simp only [Category.comp_id] at ht
   change uncurry t = t ▷ K ≫ Stacks.DerivedTensorHomDiagonal.chainTensorHomEquiv _ _ _ (𝟙 _) at ht
   rw [← whiskerLeft_comp_assoc, ← ht]
@@ -106,8 +106,8 @@ private lemma uncurry_tensor_theta
 /-- A linear Hom comparison remains linear after a K-injective replacement of its target. -/
 private lemma tensor_hom_action_localized
     {P B Z L I K : CochainComplex (ModuleCat.{u} R) ℤ}
-    (hK : K.KFlat) [I.IsKInjective]
-    (s : Z ⟶ HomComplexR R K L) (aL : B ⊗ L ⟶ L) (aZ : B ⊗ Z ⟶ Z)
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
+    (s : Z ⟶ Stacks.CochainComplex.HomComplexR R K L) (aL : B ⊗ L ⟶ L) (aZ : B ⊗ Z ⟶ Z)
     (hs : (B ◁ s) ≫ Stacks.HomComplex.TensorHomComparison.theta B L K ≫
       Stacks.HomComplex.TensorHomMap.postcomp R K (B ⊗ L) L aL =
       aZ ≫ s)
@@ -152,7 +152,7 @@ end
 
 noncomputable section
 
-open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
 open scoped TensorProduct ChangeOfRings
 universe u
 attribute [local instance] HasDerivedCategory.standard
@@ -163,11 +163,11 @@ private lemma homComplexScalarAdjunction_counit
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ) :
     let E := CochainComplex.extendScalarsLarge f
     let U := CochainComplex.restrictScalarsLarge f
-    let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
     E.map (homComplexScalarAdjunction f K J) ≫
       homComplexBaseChange f K (U.obj J) ≫
         Stacks.HomComplex.TensorHomMap.postcomp A (E.obj K) (E.obj (U.obj J)) J (adj.counit.app J) =
-      adj.counit.app (HomComplexR A (E.obj K) J) := by
+      adj.counit.app (Stacks.CochainComplex.HomComplexR A (E.obj K) J) := by
   dsimp only
   ext n : 1
   apply ModuleCat.ExtendScalars.hom_ext
@@ -177,15 +177,15 @@ private lemma homComplexScalarAdjunction_counit
   apply ModuleCat.ExtendScalars.hom_ext
   intro x
   change (((Stacks.HomComplex.TensorHomMap.postcomp A _ _ J
-      (((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)).counit.app J)).f n
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))).counit.app J)).f n
         ((homComplexBaseChange f K ((CochainComplex.restrictScalarsLarge f).obj J)).f n
           ((ModuleCat.extendScalars f).map ((homComplexScalarAdjunction f K J).f n)
             ((1 : A) ⊗ₜ[R,f] z)))).v p q hpq) ((1 : A) ⊗ₜ[R,f] x) = _
   rw [ModuleCat.ExtendScalars.map_tmul]
   change ((((homComplexBaseChange f K ((CochainComplex.restrictScalarsLarge f).obj J)).f n
       ((1 : A) ⊗ₜ[R,f] ((homComplexScalarAdjunction f K J).f n z))).comp
-        (Cochain.ofHom (((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up
-          ℤ)).counit.app J))
+        (Cochain.ofHom (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up
+          ℤ))).counit.app J))
           (add_zero n)).v p q hpq) ((1 : A) ⊗ₜ[R,f] x) = _
   rw [Cochain.comp_zero_cochain_v, ModuleCat.comp_apply, homComplexBaseChange_f_tmul_v,
     homComplexScalarAdjunction_f_apply]
@@ -193,7 +193,7 @@ private lemma homComplexScalarAdjunction_counit
   change (ModuleCat.extendRestrictScalarsAdj f).counit.app (J.X q)
       ((1 : A) ⊗ₜ[R,f] (z.v p q hpq) ((1 : A) ⊗ₜ[R,f] x)) =
     (((ModuleCat.extendRestrictScalarsAdj f).counit.app
-      ((HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J).X n)
+      ((Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J).X n)
       ((1 : A) ⊗ₜ[R,f] z)).v p q hpq) ((1 : A) ⊗ₜ[R,f] x)
   erw [ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul (f := f) (J.X q)]
 
@@ -202,10 +202,10 @@ private lemma homComplexScalarAdjunction_linear
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ) :
     let E := CochainComplex.extendScalarsLarge f
     let U := CochainComplex.restrictScalarsLarge f
-    let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
     let B := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
-    let Z := HomComplexR A (E.obj K) J
+    let Z := Stacks.CochainComplex.HomComplexR A (E.obj K) J
     let c := homComplexScalarAdjunction f K J
     (B ◁ c) ≫ Stacks.HomComplex.TensorHomComparison.theta B (U.obj J) K ≫
       Stacks.HomComplex.TensorHomMap.postcomp R K (B ⊗ U.obj J) (U.obj J)
@@ -214,10 +214,10 @@ private lemma homComplexScalarAdjunction_linear
   dsimp only
   let E := CochainComplex.extendScalarsLarge f
   let U := CochainComplex.restrictScalarsLarge f
-  let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+  let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
   let B := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))
-  let Z := HomComplexR A (E.obj K) J
+  let Z := Stacks.CochainComplex.HomComplexR A (E.obj K) J
   let c := homComplexScalarAdjunction f K J
   have h := homComplexBaseChange_projection f K (U.obj J) (U.obj J) J
     (adj.counit.app J) (𝟙 _)
@@ -275,15 +275,15 @@ theorem homComplexChangeOfRingsMap_uncurry
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge f).obj J ⟶ I)
     (s : (CochainComplex.extendScalarsLarge f).obj P ⟶
-      HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) :
-    ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv (P ⊗ K) J
+      Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) :
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+            (ComplexShape.up ℤ))).homEquiv (P ⊗ K) J
           ((tensorExtendScalarsIso f K).hom.app P ≫
             StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry s) ≫ q =
       StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).homEquiv P
-            (HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) s ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+              (ComplexShape.up ℤ))).homEquiv P
+            (Stacks.CochainComplex.HomComplexR A ((CochainComplex.extendScalarsLarge f).obj K) J) s ≫
           Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q) := by
   have hg := tensorExtendScalarsIso_homEquiv f P K J
     (StacksDraft.DerivedHom.DerivedInternalHom.Model.uncurry s)
@@ -326,14 +326,14 @@ private def scalarAdjunctionWithUnitComparison
         a.unit.app (DerivedCategory.Q.obj K) ≫
             (ModuleCat.restrictScalars f).mapDerivedCategory.map (α.app K) =
           DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)).unit.app K) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))).unit.app K) ≫
             (ModuleCat.restrictScalars f).mapDerivedCategoryFactors.inv.app
               ((CochainComplex.extendScalarsLarge f).obj K)} := by
   let a := CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u} f F α
   letI := a.isLeftAdjoint
   letI := a.isRightAdjoint
   exact Stacks.DerivedHom.BaseChange.derivedAdjunctionWithUnitComparison
-    ((ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ)))
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))
     (HomologicalComplex.quasiIso (ModuleCat.{u} A) (.up ℤ))
     α (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
@@ -380,7 +380,7 @@ end ScalarAdjunctionComparison
 
 noncomputable section
 
-open CategoryTheory.MonoidalCategory CochainComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
 set_option backward.isDefEq.respectTransparency false
@@ -400,7 +400,7 @@ variable (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
 /-- The restricted derived counit is the ordinary scalar action on a K-flat resolution. -/
 private lemma extensionRestrictionResolutionIso_action
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
     (J : CochainComplex (ModuleCat.{u} A) ℤ) :
@@ -408,7 +408,7 @@ private lemma extensionRestrictionResolutionIso_action
     let Uc := CochainComplex.restrictScalarsLarge f
     let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
     let a := (scalarAdjunctionWithUnitComparison f F α).val
-    let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
     (extensionRestrictionResolutionIso f F α P hP p (Uc.obj J)).inv ≫
       U.map (F.map (β.inv.app J)) ≫ U.map (a.counit.app (DerivedCategory.Q.obj J)) ≫
         β.hom.app J =
@@ -419,7 +419,7 @@ private lemma extensionRestrictionResolutionIso_action
   let Uc := CochainComplex.restrictScalarsLarge f
   let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
   let a := scalarAdjunctionWithUnitComparison f F α
-  let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+  let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
   have hc := counit_fac_of_unit_fac adj α β a.val a.property J
   change (extensionRestrictionResolutionIso f F α P hP p (Uc.obj J)).inv ≫
       U.map (F.map (β.inv.app J)) ≫ U.map (a.val.counit.app (DerivedCategory.Q.obj J)) ≫
@@ -495,8 +495,8 @@ private lemma isIso_derivedHomBaseChange_iff_model :
           (Functor.associator _ _ _).symm)
     let _eF : E.functor ⋙ T.B ≅ F ⋙ S.functor :=
       (E.toAdjunction.comp a').leftAdjointUniq ((a.comp S.toAdjunction).ofNatIsoRight δ)
-    let HR := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
-    let _HA := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{max uR uA uM} A)
+    let HR := DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
+    let _HA := DerivedInternalHom.Model.hom (ULift.{max uR uA uM} A)
     IsIso (Stacks.DerivedHom.ExtensionOfScalars.derivedHomBaseChange.{uR,uA,uM} f F α K M) ↔
       IsIso ((a'.homEquiv _ _).symm
         (HR.map (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op (E.functor.obj K))) (a'.unit.app
@@ -530,8 +530,8 @@ private lemma isIso_derivedHomBaseChange_iff_model :
         (Functor.associator _ _ _).symm)
   let eF : E.functor ⋙ T.B ≅ F ⋙ S.functor :=
     (E.toAdjunction.comp a').leftAdjointUniq ((a.comp S.toAdjunction).ofNatIsoRight δ)
-  let HR := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
-  let HA := _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model.hom (ULift.{max uR uA uM} A)
+  let HR := DerivedInternalHom.Model.hom (ULift.{max uR uA uM} R)
+  let HA := DerivedInternalHom.Model.hom (ULift.{max uR uA uM} A)
   let H := (Functor.curry.obj (Stacks.DerivedHom.ScalarTransportedInternalHom.hom.{uR,max uR uA uM}
     R)).obj (Opposite.op K)
   let J := (Functor.curry.obj (Stacks.DerivedHom.ScalarTransportedInternalHom.hom.{uA,max uR uA uM}
@@ -592,10 +592,10 @@ end
 
 noncomputable section
 universe u
-open CategoryTheory.MonoidalCategory CochainComplex
+open CategoryTheory.MonoidalCategory _root_.CochainComplex
 attribute [local instance] HasDerivedCategory.standard
 set_option backward.isDefEq.respectTransparency false
-open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
+open _root_.Stacks.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/
 local instance : (ModuleCat.extendScalars.{u,u,u} f).IsLeftAdjoint :=
@@ -611,7 +611,7 @@ variable (F : DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{
     (α : DerivedCategory.Q ⋙ F ⟶ CochainComplex.extendScalarsLarge f ⋙ DerivedCategory.Q)
     [F.IsLeftDerivedFunctor α (HomologicalComplex.quasiIso (ModuleCat.{u} R) (.up ℤ))]
 private lemma projectionAction_resolution
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (p : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A))) [QuasiIso p]
     (J : CochainComplex (ModuleCat.{u} A) ℤ) :
@@ -620,12 +620,12 @@ private lemma projectionAction_resolution
     let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
     let a := (scalarAdjunctionWithUnitComparison f F α).val
     let proj := derivedExtensionRestrictionIso f F α
-    let G := (Functor.curry.obj (tensor R)).obj
+    let G := (Functor.curry.obj (DerivedInternalHom.Model.tensor R)).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         ((ModuleCat.restrictScalars f).obj (ModuleCat.of A A)))
-    let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj f) (.up ℤ))
     (tensorLeftIso P (Uc.obj J) hP).inv ≫
-      (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
+      (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
         (Uc.obj J)))) ≫
       G.map (β.inv.app J) ≫ (projectionAction a proj).app (DerivedCategory.Q.obj J) ≫
         β.hom.app J =
@@ -640,7 +640,7 @@ private lemma projectionAction_resolution
   let Uc := CochainComplex.restrictScalarsLarge f
   let a := (scalarAdjunctionWithUnitComparison f F α).val
   let pre := (tensorLeftIso P (Uc.obj J) hP).inv ≫
-    (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
+    (DerivedInternalHom.Model.tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
       (Uc.obj J))))
   calc
     _ = pre ≫ proj.inv.app (DerivedCategory.Q.obj (Uc.obj J)) ≫

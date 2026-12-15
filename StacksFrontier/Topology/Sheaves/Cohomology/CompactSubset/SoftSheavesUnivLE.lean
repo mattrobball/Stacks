@@ -74,8 +74,8 @@ tag is not complete until all of them are in the library; clause 8 is still unpr
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -93,13 +93,13 @@ variable {Z : TopCat.{s}} [UnivLE.{s, t}]
 /-- **The global sections functor on abelian sheaves over `Z`**, at a coefficient universe
 independent of the space. This is `Stacks.Topology.sectionsFunctor` with the coefficients freed. -/
 abbrev sectionsFunctorUnivLE (Z : TopCat.{s}) :
-    Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t} ⥤ AddCommGrpCat.{t} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t} ⥤ AddCommGrpCat.{t} :=
   sectionsAtFunctorUnivLE.{t} Z ⊤
 
 /-- The class of soft abelian sheaves on `Z`, at a coefficient universe independent of the space.
 -/
 abbrev isSoftPropertyUnivLE (Z : TopCat.{s}) :
-    ObjectProperty (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :=
+    ObjectProperty (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :=
   fun F ↦ IsSoft F
 
 /-- **Every abelian sheaf embeds into a soft one**, at a coefficient universe independent of the
@@ -107,8 +107,8 @@ space. An injective abelian sheaf has surjective restriction maps, hence is flas
 `EnoughInjectives` is not a hypothesis: at mixed universes it is
 `Stacks.Topology.enoughInjectives_sheafOpens`. -/
 theorem exists_mono_isSoft_univLE
-    (F : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :
-    ∃ (G : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t})
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :
+    ∃ (G : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t})
       (_ : isSoftPropertyUnivLE.{t} Z G) (i : F ⟶ G), Mono i := by
   have _hei : EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{t} Z) :=
     enoughInjectives_sheafOpens.{t} Z
@@ -122,7 +122,7 @@ variable [CompactSpace Z] [T2Space Z]
 /-- **The two-out-of-three property for soft sheaves, with exactness of global sections**, at a
 coefficient universe independent of the space. -/
 theorem isSoft_and_shortExact_map_sections_univLE
-    (S : ShortComplex (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}))
+    (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}))
     (hS : S.ShortExact) (h₁ : isSoftPropertyUnivLE.{t} Z S.X₁)
     (h₂ : isSoftPropertyUnivLE.{t} Z S.X₂) :
     isSoftPropertyUnivLE.{t} Z S.X₃ ∧ (S.map (sectionsFunctorUnivLE.{t} Z)).ShortExact := by
@@ -135,12 +135,12 @@ theorem isSoft_and_shortExact_map_sections_univLE
   exact (AddCommGrpCat.epi_iff_surjective _).2 (surjective_sections_of_isSoft_univLE.{t} hS h₁)
 
 variable [haveI := hasSheafify_opens.{t} Z;
-    HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t})]
+    HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{t}]
   [haveI := hasSheafify_opens.{t} Z;
     ((sectionsFunctorUnivLE.{t} Z).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}))]
+      (HomotopyCategory.Plus.quasiIso (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}))]
 
 /-- **A soft sheaf on a compact Hausdorff space is acyclic for global sections, at a coefficient
 universe independent of the space.** Its higher cohomology therefore vanishes.
@@ -150,13 +150,13 @@ sheaf to a quasi-compact subset with separated points, in the universes the deri
 [Stacks, Tag 0DCU] presents it at. -/
 @[sga "4 V 4.13" "special case", sga "6 II 2.3.1" "special case"]
 theorem rightAcyclic_sections_of_isSoft_univLE
-    (F : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) (hF : IsSoft F) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) (hF : IsSoft F) :
     haveI := hasSheafify_opens.{t} Z
-    (sectionsFunctorUnivLE.{t} Z).rightAcyclic F :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctorUnivLE.{t} Z) F) :=
   haveI := hasSheafify_opens.{t} Z
-  have _hei : EnoughInjectives (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :=
+  have _hei : EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{t}) :=
     enoughInjectives_sheafOpens.{t} Z
-  Functor.le_rightAcyclic (sectionsFunctorUnivLE.{t} Z) (isSoftPropertyUnivLE.{t} Z)
+  CategoryTheory.Functor.le_rightAcyclic (sectionsFunctorUnivLE.{t} Z) (isSoftPropertyUnivLE.{t} Z)
     exists_mono_isSoft_univLE.{t} isSoft_and_shortExact_map_sections_univLE.{t} F hF
 
 end
@@ -179,7 +179,7 @@ variable [CompactSpace Z] [T2Space Z]
 statement `surjective_sections_of_isSoft_univLE` it is proved from** — the same statement about
 the same map, in the `TopCat.Sheaf` spelling, with exactly the original's hypotheses. -/
 theorem surjective_sections_of_isSoft_of_univLE
-    {S : ShortComplex (Sheaf AddCommGrpCat.{s} Z)} (hS : S.ShortExact) (hsoft : IsSoft S.X₁) :
+    {S : ShortComplex (_root_.TopCat.Sheaf AddCommGrpCat.{s} Z)} (hS : S.ShortExact) (hsoft : IsSoft S.X₁) :
     Function.Surjective (ConcreteCategory.hom (S.g.hom.app (op (⊤ : Opens Z)))) :=
   surjective_sections_of_isSoft_univLE.{s} hS hsoft
 
@@ -187,14 +187,14 @@ theorem surjective_sections_of_isSoft_of_univLE
 `Stacks.Topology.rightAcyclic_sections_of_isSoft`** — the same conclusion about the library's own
 `Stacks.Topology.sectionsFunctor`, with exactly the original's hypotheses. -/
 theorem rightAcyclic_sections_of_isSoft_of_univLE
-    [HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s})]
+    [HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{s}]
     [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{s} Z)]
     [((sectionsFunctor Z).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s}))]
-    (F : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s}) (hF : IsSoft F) :
-    (sectionsFunctor Z).rightAcyclic F :=
+      (HomotopyCategory.Plus.quasiIso (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s}))]
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{s}) (hF : IsSoft F) :
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor Z) F) :=
   rightAcyclic_sections_of_isSoft_univLE.{w, w', s} F hF
 
 end

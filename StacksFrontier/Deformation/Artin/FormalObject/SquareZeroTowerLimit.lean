@@ -36,7 +36,8 @@ limit.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -95,7 +96,7 @@ section Rings
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
   (hf : ∀ n, Function.Surjective (f n)) (hsq : ∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of (R 0)) ⟶ S} {hA : B.Contains (Spec (.of (R 0)))}
   (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
   (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
@@ -104,7 +105,7 @@ variable {R : ℕ → Type u} [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+
 include hR in
 /-- The spectrum of `lim Rₙ` lies in the site. -/
 public theorem contains_limit : B.Contains (Spec (.of (limit f))) :=
-  Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (limit f)
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (limit f)
     (contains_spec_pi B hR)
 
 /-- The map from `R` to `lim Rₙ`, `r ↦ (β₀ r, β₁ r, …)`. -/
@@ -154,8 +155,8 @@ theorem inlMap_comp_limitAugMap :
       (differenceMap f hf hsq Λ β hβ hβ0 hR).comp (limitMap f Λ β hβ hβ0 hR) :=
   RingMap.ext (difference_comp_limitIncl f hf hsq).symm
 
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {x : X}
-  {hx : p.obj x = algebraOver (R 0) B S hS toS hA} {hp : p.IsFiberedInGroupoids}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {x : X}
+  {hx : p.obj x = algebraOver (R 0) B S hS toS hA} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- **The lift over the limit, in the proof of Stacks 0CYF.** Assume (RS*) and that the lift
 classes of `x` over `A[∏ Mₙ]` are, through the projections, the products of the lift classes over
@@ -171,8 +172,8 @@ public theorem exists_limit_classes (hRS : SatisfiesRSStar B S hS p hp)
       ∀ n, BasedSiteRing.map p x hx hp (limitProj f Λ β hβ hβ0 hR n) ξ = b n := by
   obtain ⟨η, hη, hδ⟩ := exists_classes_eq f hf hsq Λ β hβ hβ0 hR hRS hQ ξ₀ b hb
   have hpb : IsPullback
-      ((BigFppfOver.toScheme B S hS).map (limitAugMap f Λ β hβ hβ0 hR).toHom.right).appTop
-      ((BigFppfOver.toScheme B S hS).map (limitMap f Λ β hβ hβ0 hR).toHom.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (limitAugMap f Λ β hβ hβ0 hR).toHom.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (limitMap f Λ β hβ hβ0 hR).toHom.right).appTop
       (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom (R 0) (kernelProduct f hf hsq)))).appTop
       (Spec.map (CommRingCat.ofHom (difference f hf hsq))).appTop := by
     apply (isPullback_limit f hf hsq).of_iso'
@@ -199,3 +200,4 @@ public theorem exists_limit_classes (hRS : SatisfiesRSStar B S hS p hp)
 end Rings
 
 end Deformation.Artin.SquareZeroTower
+end Stacks

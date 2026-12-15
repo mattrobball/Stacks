@@ -37,9 +37,10 @@ The obstruction groups `Hom(K₀, (K₀ ⊗^L (O₀ ⊗_k V))⟦1⟧)` of Stacks
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d₀ u
 
@@ -323,3 +324,4 @@ end ExtFunctor
 end Deformation.ComplexLift
 
 end
+end Stacks

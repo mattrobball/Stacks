@@ -44,15 +44,16 @@ for ring maps in one universe: `MilnorPatching.pullback_flat_of_components`,
 * [Stacks Project, Tag 0DY2](https://stacks.math.columbia.edu/tag/0DY2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace Deformation.Examples
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Two morphisms of flat algebras into a common target, one of them surjective on the bases,
 admit a fibre product, and it is computed on the bases. -/
@@ -368,3 +369,4 @@ theorem ringDeformationCategory_isDeformationCategory
 end Deformation.Examples
 
 end
+end Stacks

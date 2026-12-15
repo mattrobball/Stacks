@@ -57,13 +57,15 @@ the set-theoretic conventions under which Stacks 081V holds.
 * [Stacks Project, Tag 03FO](https://stacks.math.columbia.edu/tag/03FO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -194,3 +196,4 @@ theorem isAffineHom_multiplicativeTorsorSpectrumProjection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

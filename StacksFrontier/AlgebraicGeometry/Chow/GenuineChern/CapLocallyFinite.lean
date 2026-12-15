@@ -67,38 +67,38 @@ immersions `vₜ : Tₜ ⟶ M` with `∐ₜ Tₜ ⟶ M` proper, the coefficient 
 a cycle `γ` on `∐ₜ Tₜ` is the locally finite sum over `t` of the coefficients at `y` of the
 pushforwards along `vₜ` of the restrictions of `γ` to the summands. -/
 theorem properPushforward_sigmaDesc_apply {J : Type u} (T : J → Scheme.{u})
-    (v : ∀ t, T t ⟶ M) [∀ t, IsClosedImmersion (v t)] [IsProper (Sigma.desc v)] (k : ℤ)
-    (γ : CycleGroup C (Sigma.desc v ≫ q) k) (y : M) :
-    (properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl k γ).val y =
+    (v : ∀ t, T t ⟶ M) [∀ t, IsClosedImmersion (v t)] [IsProper (Limits.Sigma.desc v)] (k : ℤ)
+    (γ : CycleGroup C (Limits.Sigma.desc v ≫ q) k) (y : M) :
+    (properPushforward C (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl k γ).val y =
       ∑ᶠ t, (properPushforward C (v t ≫ q) q (v t) rfl k
-        (cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t)
+        (cycleGroupRestrict C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t)
           (Sigma.ι_comp_desc_assoc _ _ _) k γ)).val y := by
   classical
-  have : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc T v
+  have : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc T v
   rw [properPushforward_apply_of_surjectiveOnStalks]
   simp_rw [properPushforward_apply_of_surjectiveOnStalks C q (v _), cycleGroupRestrict_apply]
-  have hbase : ∀ (t : J) (z : T t), (Sigma.desc v).base (Sigma.ι T t z) = (v t).base z :=
+  have hbase : ∀ (t : J) (z : T t), (Limits.Sigma.desc v).base (Sigma.ι T t z) = (v t).base z :=
     fun t z ↦ by rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   let e := (sigmaMk T).toEquiv
   have he : ∀ s : (t : J) × T t, e s = Sigma.ι T s.1 s.2 := fun s ↦ sigmaMk_mk T s.1 s.2
   set F : ((t : J) × T t) → ℤ := fun s ↦ if (v s.1).base s.2 = y then γ.val (e s) else 0
   have hfin : (Function.support F).Finite := by
-    have hK : IsCompact ((Sigma.desc v).base ⁻¹' {y}) :=
-      (Sigma.desc v).isProperMap.isCompact_preimage isCompact_singleton
+    have hK : IsCompact ((Limits.Sigma.desc v).base ⁻¹' {y}) :=
+      (Limits.Sigma.desc v).isProperMap.isCompact_preimage isCompact_singleton
     have h1 := γ.val.locallyFiniteSupport.finite_inter_support_of_isCompact hK
     refine (h1.preimage e.injective.injOn).subset fun s hs ↦ ?_
     simp only [F, Function.mem_support, ne_eq, ite_eq_right_iff, Classical.not_imp] at hs
     refine ⟨?_, hs.2⟩
-    change (Sigma.desc v).base (e s) ∈ ({y} : Set M)
+    change (Limits.Sigma.desc v).base (e s) ∈ ({y} : Set M)
     rw [he, hbase]
     exact hs.1
-  calc ∑ᶠ x ∈ (Sigma.desc v).base ⁻¹' {y}, γ.val x
-      = ∑ᶠ x, if (Sigma.desc v).base x = y then γ.val x else 0 := by
+  calc ∑ᶠ x ∈ (Limits.Sigma.desc v).base ⁻¹' {y}, γ.val x
+      = ∑ᶠ x, if (Limits.Sigma.desc v).base x = y then γ.val x else 0 := by
         rw [finsum_mem_def]
         refine finsum_congr fun x ↦ ?_
         simp [Set.indicator_apply]
-    _ = ∑ᶠ s, if (Sigma.desc v).base (e s) = y then γ.val (e s) else 0 :=
-        (finsum_comp_equiv e (f := fun x ↦ if (Sigma.desc v).base x = y then γ.val x else 0)).symm
+    _ = ∑ᶠ s, if (Limits.Sigma.desc v).base (e s) = y then γ.val (e s) else 0 :=
+        (finsum_comp_equiv e (f := fun x ↦ if (Limits.Sigma.desc v).base x = y then γ.val x else 0)).symm
     _ = ∑ᶠ s, F s := by
         refine finsum_congr fun s ↦ ?_
         simp only [F, he, hbase]
@@ -131,46 +131,46 @@ on `∐ₜ Tₜ` and `δ` on `∐ₜ Tₜ` restrict to `nₜ [Tₜ]_k` and to `n
 private theorem chernCap_mk_eq_mk_of_restrict_sigmaDesc (F : M.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (k : ℤ)
     (j : Fin (r + 1)) {J : Type u} (T : J → Scheme.{u}) (v : ∀ t, T t ⟶ M)
-    [∀ t, IsClosedImmersion (v t)] [IsProper (Sigma.desc v)]
-    (hι : ∀ t, Sigma.ι T t ≫ (Sigma.desc v ≫ q) = v t ≫ q)
+    [∀ t, IsClosedImmersion (v t)] [IsProper (Limits.Sigma.desc v)]
+    (hι : ∀ t, Sigma.ι T t ≫ (Limits.Sigma.desc v ≫ q) = v t ≫ q)
     (W : J → Scheme.{u}) (w : ∀ t, W t ⟶ T t) [∀ t, IsClosedImmersion (w t)] (n : J → ℤ)
     (hcap : ∀ t, chernCap C r (v t ≫ q) ((Scheme.Modules.pullback (v t)).obj F) k j
         (QuotientAddGroup.mk' (rationalEquivalences C (v t ≫ q) k)
           (cycleAssociatedToClosedSubscheme C (v t ≫ q) (𝟙 (T t)) k)) =
       QuotientAddGroup.mk' (rationalEquivalences C (v t ≫ q) (k - (j : ℤ)))
         (cycleAssociatedToClosedSubscheme C (v t ≫ q) (w t) (k - (j : ℤ))))
-    (γ : CycleGroup C (Sigma.desc v ≫ q) k)
-    (hγ : ∀ t, cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t) k γ =
+    (γ : CycleGroup C (Limits.Sigma.desc v ≫ q) k)
+    (hγ : ∀ t, cycleGroupRestrict C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t) k γ =
       n t • fundamentalCycle C (v t ≫ q) k)
-    (δ : CycleGroup C (Sigma.desc v ≫ q) (k - (j : ℤ)))
-    (hδ : ∀ t, cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t)
+    (δ : CycleGroup C (Limits.Sigma.desc v ≫ q) (k - (j : ℤ)))
+    (hδ : ∀ t, cycleGroupRestrict C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t)
       (k - (j : ℤ)) δ = n t • cycleAssociatedToClosedSubscheme C (v t ≫ q) (w t) (k - (j : ℤ))) :
-    chernCap C r (Sigma.desc v ≫ q) ((Scheme.Modules.pullback (Sigma.desc v)).obj F) k j
-        (QuotientAddGroup.mk' (rationalEquivalences C (Sigma.desc v ≫ q) k) γ) =
-      QuotientAddGroup.mk' (rationalEquivalences C (Sigma.desc v ≫ q) (k - (j : ℤ))) δ := by
-  refine sub_eq_zero.mp (eq_zero_of_chowGroupRestrict_eq_zero C (Sigma.desc v ≫ q)
+    chernCap C r (Limits.Sigma.desc v ≫ q) ((Scheme.Modules.pullback (Limits.Sigma.desc v)).obj F) k j
+        (QuotientAddGroup.mk' (rationalEquivalences C (Limits.Sigma.desc v ≫ q) k) γ) =
+      QuotientAddGroup.mk' (rationalEquivalences C (Limits.Sigma.desc v ≫ q) (k - (j : ℤ))) δ := by
+  refine sub_eq_zero.mp (eq_zero_of_chowGroupRestrict_eq_zero C (Limits.Sigma.desc v ≫ q)
     (fun t ↦ v t ≫ q) (Sigma.ι T) hι (isClopenDecomposition_opensRange_sigmaι T)
     (k - (j : ℤ)) _ fun t ↦ ?_)
   rw [map_sub, sub_eq_zero]
   have hr := relativeDimension_of_isOpenImmersion (Sigma.ι T t)
   let eE : (Scheme.Modules.pullback (v t)).obj F ≅
       (Scheme.Modules.pullback (Sigma.ι T t)).obj
-        ((Scheme.Modules.pullback (Sigma.desc v)).obj F) :=
+        ((Scheme.Modules.pullback (Limits.Sigma.desc v)).obj F) :=
     eqToIso (congrArg (fun g ↦ (Scheme.Modules.pullback g).obj F) (Sigma.ι_comp_desc v t).symm) ≪≫
-      ((Scheme.Modules.pullbackComp (Sigma.ι T t) (Sigma.desc v)).app F).symm
-  have h02U8 := chernCap_flatPullback_heq_general C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t)
-    (hι t) 0 hr ((Scheme.Modules.pullback (Sigma.desc v)).obj F) r
+      ((Scheme.Modules.pullbackComp (Sigma.ι T t) (Limits.Sigma.desc v)).app F).symm
+  have h02U8 := chernCap_flatPullback_heq_general C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t)
+    (hι t) 0 hr ((Scheme.Modules.pullback (Limits.Sigma.desc v)).obj F) r
     ((Scheme.Modules.pullback (v t)).obj F) eE k j
-    (QuotientAddGroup.mk' (rationalEquivalences C (Sigma.desc v ≫ q) k) γ)
-  have hγ' : flatPullbackChow C (v t ≫ q) (Sigma.desc v ≫ q) (Sigma.ι T t) (hι t) 0 hr k
+    (QuotientAddGroup.mk' (rationalEquivalences C (Limits.Sigma.desc v ≫ q) k) γ)
+  have hγ' : flatPullbackChow C (v t ≫ q) (Limits.Sigma.desc v ≫ q) (Sigma.ι T t) (hι t) 0 hr k
       (flatPullbackFactorsThroughRationalEquivalence_general C _ _ _ (hι t) 0 hr k)
-      (QuotientAddGroup.mk' (rationalEquivalences C (Sigma.desc v ≫ q) k) γ) ≍
+      (QuotientAddGroup.mk' (rationalEquivalences C (Limits.Sigma.desc v ≫ q) k) γ) ≍
       n t • QuotientAddGroup.mk' (rationalEquivalences C (v t ≫ q) k)
         (fundamentalCycle C (v t ≫ q) k) := by
-    refine (heq_chowGroupRestrict_flatPullbackChow C (Sigma.desc v ≫ q) (v t ≫ q)
+    refine (heq_chowGroupRestrict_flatPullbackChow C (Limits.Sigma.desc v ≫ q) (v t ≫ q)
       (Sigma.ι T t) (hι t) hr k _ _).symm.trans (heq_of_eq ?_)
     rw [chowGroupRestrict_mk, hγ t, map_zsmul]
-  refine eq_of_heq ((heq_chowGroupRestrict_flatPullbackChow C (Sigma.desc v ≫ q) (v t ≫ q)
+  refine eq_of_heq ((heq_chowGroupRestrict_flatPullbackChow C (Limits.Sigma.desc v ≫ q) (v t ≫ q)
     (Sigma.ι T t) (hι t) hr (k - (j : ℤ)) _ _).trans (h02U8.symm.trans ?_))
   refine (chernCap_heq_of_degree C (v t ≫ q) j (by simp) hγ').trans ?_
   rw [map_zsmul, show fundamentalCycle C (v t ≫ q) k =
@@ -200,30 +200,30 @@ theorem chernCap_mk_eq_mk_of_locallyFinite (F : M.Modules) (r : ℕ)
     chernCap C r q F k j (QuotientAddGroup.mk' (rationalEquivalences C q k) a) =
       QuotientAddGroup.mk' (rationalEquivalences C q (k - (j : ℤ))) b := by
   classical
-  have hproper : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite T v hlf
-  have hι : ∀ t, Sigma.ι T t ≫ (Sigma.desc v ≫ q) = v t ≫ q := fun t ↦ Sigma.ι_comp_desc_assoc _ _ _
-  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C T (Sigma.desc v ≫ q) (fun t ↦ v t ≫ q) hι k
+  have hproper : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite T v hlf
+  have hι : ∀ t, Sigma.ι T t ≫ (Limits.Sigma.desc v ≫ q) = v t ≫ q := fun t ↦ Sigma.ι_comp_desc_assoc _ _ _
+  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C T (Limits.Sigma.desc v ≫ q) (fun t ↦ v t ≫ q) hι k
     (fun t ↦ n t • fundamentalCycle C (v t ≫ q) k)
-  obtain ⟨δ, hδ⟩ := exists_cycleGroup_of_sigma C T (Sigma.desc v ≫ q) (fun t ↦ v t ≫ q) hι
+  obtain ⟨δ, hδ⟩ := exists_cycleGroup_of_sigma C T (Limits.Sigma.desc v ≫ q) (fun t ↦ v t ≫ q) hι
     (k - (j : ℤ)) (fun t ↦ n t • cycleAssociatedToClosedSubscheme C (v t ≫ q) (w t) (k - (j : ℤ)))
-  have hγr : ∀ t, cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t) k γ =
+  have hγr : ∀ t, cycleGroupRestrict C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t) k γ =
       n t • fundamentalCycle C (v t ≫ q) k := fun t ↦
     Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ by
       rw [cycleGroupRestrict_apply]
       exact hγ t z)
-  have hδr : ∀ t, cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t)
+  have hδr : ∀ t, cycleGroupRestrict C (Limits.Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t) (hι t)
       (k - (j : ℤ)) δ = n t • cycleAssociatedToClosedSubscheme C (v t ≫ q) (w t) (k - (j : ℤ)) :=
     fun t ↦ Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ by
       rw [cycleGroupRestrict_apply]
       exact hδ t z)
-  have hpa : properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl k γ = a := by
+  have hpa : properPushforward C (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl k γ = a := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
     rw [properPushforward_sigmaDesc_apply, ha y]
     refine finsum_congr fun t ↦ ?_
     rw [hγr t, ← properPushforwardHom_apply, map_zsmul, properPushforwardHom_apply,
       properPushforward_fundamentalCycle_of_isClosedImmersion C (v t ≫ q) q (v t) rfl k]
     rfl
-  have hpb : properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl (k - (j : ℤ)) δ = b := by
+  have hpb : properPushforward C (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl (k - (j : ℤ)) δ = b := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
     rw [properPushforward_sigmaDesc_apply, hb y]
     refine finsum_congr fun t ↦ ?_
@@ -233,12 +233,12 @@ theorem chernCap_mk_eq_mk_of_locallyFinite (F : M.Modules) (r : ℕ)
     rfl
   have hV := chernCap_mk_eq_mk_of_restrict_sigmaDesc C q F r k j T v hι W w n hcap γ hγr δ hδr
   have hfac := properPushforwardFactorsThroughRationalEquivalence_of_isProper C
-    (Sigma.desc v ≫ q) q (Sigma.desc v) rfl k
+    (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl k
   have hfacp := properPushforwardFactorsThroughRationalEquivalence_of_isProper C
-    (Sigma.desc v ≫ q) q (Sigma.desc v) rfl (k - (j : ℤ))
-  rw [← hpa, ← properChowPushforward_mk C _ q (Sigma.desc v) rfl k hfac,
-    chernCap_properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl F r
-      ((Scheme.Modules.pullback (Sigma.desc v)).obj F) (Iso.refl _) k j hfac hfacp, hV,
+    (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl (k - (j : ℤ))
+  rw [← hpa, ← properChowPushforward_mk C _ q (Limits.Sigma.desc v) rfl k hfac,
+    chernCap_properPushforward C (Limits.Sigma.desc v ≫ q) q (Limits.Sigma.desc v) rfl F r
+      ((Scheme.Modules.pullback (Limits.Sigma.desc v)).obj F) (Iso.refl _) k j hfac hfacp, hV,
     properChowPushforward_mk, hpb]
 
 end Stacks.Chow.GenuineChern

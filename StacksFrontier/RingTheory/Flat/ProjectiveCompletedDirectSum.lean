@@ -50,9 +50,10 @@ matching `AdicCompletion.flat_directSum`; the two are identified by `finsuppLEqu
 * [Stacks Project, Tag 05DJ](https://stacks.math.columbia.edu/tag/05DJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uR uA uP uN
 
@@ -60,6 +61,7 @@ add_to_stacks 05DJ "flatness; neither `IsAdicComplete` nor the shape of the dire
 so the library statement is the more general Tag 06LE" AdicCompletion.flat_directSum
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- Stacks 05D0, flatness half, with the index set in an arbitrary universe: for a Noetherian
 ring `R` and a set `A`, the `R`-module `A → R` is flat. -/
@@ -251,3 +253,4 @@ theorem isMittagLeffler_finsupp {R : Type uR} [CommRing R] (I : Ideal R) [IsNoet
 end AdicCompletion
 
 end
+end Stacks

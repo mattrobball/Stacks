@@ -86,13 +86,15 @@ is no longer an independent hypothesis of the tags that take it.
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -423,3 +425,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

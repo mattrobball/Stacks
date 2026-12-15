@@ -58,6 +58,7 @@ uniformity as a pullback along subtraction.
 * [Stacks Project, Tag 0AMV](https://stacks.math.columbia.edu/tag/0AMV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -253,3 +254,4 @@ public theorem exists_fg_isIdealOfDefinition_of_ringEquiv (e : A ≃+* C) (he : 
 end TopologicalRing
 
 end
+end Stacks

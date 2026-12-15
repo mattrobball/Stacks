@@ -71,13 +71,15 @@ whose members are locally of finite presentation.
 * [Stacks Project, Tag 0EW8](https://stacks.math.columbia.edu/tag/0EW8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The unit of `ε_X⁻¹ ⊣ ε_{X,*}` at a big étale sheaf `G` over `X` is an isomorphism exactly
 when the underlying presheaf of `G` satisfies the h sheaf condition.
@@ -92,7 +94,7 @@ public theorem isIso_hToBigEtale_unit_app_iff (B : BigHSite.{u}) (X : B.Schemes)
       Presheaf.IsSheaf (B.topology.over X) G.obj :=
   Stacks.Sites.isIso_sheafAdjunctionContinuousId_unit_app_iff _ _ G
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **Stacks 0EW8, the Zariski half of the h sheaf condition.** For a sheaf of sets `F` on the
@@ -114,7 +116,7 @@ public theorem smallEtaleInverseImage_isZariskiSheaf_h :
     (bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc (hAssociatedBigEtaleSite B) S hS F)
   refine hfpqc.isSheafFor E.presieve₀ (Precoverage.generate_mem_toGrothendieck ?_)
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-  exact Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ hE
 
 /-- The h sheaf condition for `π_S⁻¹F` reduces to descent along the proper surjective morphisms
 of finite presentation of the big h category over `S`: the Zariski half is
@@ -167,3 +169,4 @@ public theorem smallEtaleInverseImage_isIso_hToBigEtale_unit_app_of_properFinite
 end AlgebraicGeometry
 
 end
+end Stacks

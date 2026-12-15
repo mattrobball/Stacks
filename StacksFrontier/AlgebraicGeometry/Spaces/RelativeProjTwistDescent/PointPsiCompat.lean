@@ -45,11 +45,12 @@ and heterogeneous equations of morphisms; these are proved by congruence
 * [Stacks Project, Tag 01O3](https://stacks.math.columbia.edu/tag/01O3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -98,16 +99,16 @@ theorem comp_comp_eq_of_psi_squares_of_heq {C : Type*} [Category C]
     (hchart : Yψ_hchart ≫ Yκ_hchart = YσU_hchart ≫ YEψU_hchart)
     (hnat2 : YEψU_hnat2 ≫ m2_hnat2 = m1_hnat2 ≫ EψU_hnat2)
     (hbA : EψU_hbA ≫ EΘA_hbA = EchA_hbA ≫ Ec2_hbA ≫ Eψ2_hbA)
-    (hG2A : comp₂ YσU_hG2A (comp₂ m1_hG2A EchA_hG2A) =
-      comp₂ (comp₂ cA_hG2A (comp₂ c2A_hG2A trA_hG2A)) (comp₂ b1_hG2A (comp₂ b2_hG2A b3_hG2A)))
+    (hG2A : CategoryTheory.comp₂ YσU_hG2A (CategoryTheory.comp₂ m1_hG2A EchA_hG2A) =
+      CategoryTheory.comp₂ (CategoryTheory.comp₂ cA_hG2A (CategoryTheory.comp₂ c2A_hG2A trA_hG2A)) (CategoryTheory.comp₂ b1_hG2A (CategoryTheory.comp₂ b2_hG2A b3_hG2A)))
     (hpSH1 : pSH1_hpSH1 = cH_hpSH1 ≫ tr_hpSH1 ≫ cAinv_hpSH1)
     (hcA : cAinv_hcA ≫ cA_hcA = 𝟙 Y7_hcA)
     (htr : tr_htr ≫ c2A_htr ≫ trA_htr = c2B_htr ≫ trB_htr)
     (hoyc : oyc_hoyc = m3_hoyc ≫ EΘB_hoyc)
     (hnat3 : REψ_hnat3 ≫ m3_hnat3 = m4_hnat3 ≫ EψT_hnat3)
     (hbB : EψT_hbB ≫ EΘB_hbB = EchB_hbB ≫ Ec2_hbB ≫ Eψ2_hbB)
-    (hG2B : comp₂ Rσ_hG2B (comp₂ m4_hG2B EchB_hG2B) =
-      comp₂ (comp₂ cH_hG2B (comp₂ c2B_hG2B trB_hG2B)) (comp₂ b1_hG2B (comp₂ b2_hG2B b3_hG2B)))
+    (hG2B : CategoryTheory.comp₂ Rσ_hG2B (CategoryTheory.comp₂ m4_hG2B EchB_hG2B) =
+      CategoryTheory.comp₂ (CategoryTheory.comp₂ cH_hG2B (CategoryTheory.comp₂ c2B_hG2B trB_hG2B)) (CategoryTheory.comp₂ b1_hG2B (CategoryTheory.comp₂ b2_hG2B b3_hG2B)))
     (oS2_he : S2 = S2_he)
     (oZ_he : Z = Z_he)
     (oTt_he : Tt = Tt_he)
@@ -257,13 +258,13 @@ theorem modulePullback_map_psiTwistHom_comp_eq_fibrePsiHom (n : ℕ)
             (Px.alongPointToAtlas f) (Px.map_alongPointToAtlas_comp_toSpace' f) (n : ℤ))).hom) :
     (modulePullback s.site s.base s.containsBase (s.fibreToSpaceHom T f)).map
         (s.psiTwistHom Px n) ≫ e.hom = s.fibrePsiHom T f n := by
-  have i1 : ((modulePullback s.site s.base s.containsBase (s.fibreToSpaceHom T f)).obj
-      (s.psiSourceQcoh (n : ℤ)).obj).IsQuasicoherentOnSite :=
+  have i1 : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback s.site s.base s.containsBase (s.fibreToSpaceHom T f)).obj
+      (s.psiSourceQcoh (n : ℤ)).obj)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite s.site s.base s.containsBase _ _
       (s.psiSourceQcoh (n : ℤ)).property
-  have i2 : (((representedQuasicoherentSchemeEquivalence s.site s.base s.containsBase
+  have i2 : (SheafOfModules.IsQuasicoherentOnSite (((representedQuasicoherentSchemeEquivalence s.site s.base s.containsBase
       (s.relativeProjPoints.fibre T f)).functor.obj
-        (s.twistPieceQcoh T f (n : ℤ))).obj).IsQuasicoherentOnSite :=
+        (s.twistPieceQcoh T f (n : ℤ))).obj)) :=
     ((representedQuasicoherentSchemeEquivalence s.site s.base s.containsBase
       (s.relativeProjPoints.fibre T f)).functor.obj (s.twistPieceQcoh T f (n : ℤ))).property
   -- inverse image along the atlas of `T ×_X P` is injective on morphisms of quasi-coherent modules
@@ -372,3 +373,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

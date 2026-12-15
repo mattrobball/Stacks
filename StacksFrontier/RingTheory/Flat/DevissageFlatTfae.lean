@@ -72,13 +72,15 @@ the library, and the four steps it rests on are taken verbatim from
 * [Stacks Project, Tag 05I3](https://stacks.math.columbia.edu/tag/05I3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05I3, the five equivalent conditions**, with the universe of the module
 independent of that of the base ring and the algebra, and with projectivity of `S` over `R` as a
@@ -280,3 +282,4 @@ public theorem injective_of_flat_localizedModule_of_projective_finsupp
 end Module
 
 end
+end Stacks

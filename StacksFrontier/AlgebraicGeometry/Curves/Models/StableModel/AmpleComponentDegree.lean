@@ -43,18 +43,18 @@ theorem exists_isInvertible_forall_specialFiberComponentDegree_pos :
     ⟨S.flat, S.locallyOfFiniteType, S.quasiCompact, S.genericFiberIso_over_K⟩
   have hproj := isProjective_of_isModel_of_isRegular S.C_to_K S.X_to_R S.genericFiberIso hmod
     S.regular
-  obtain ⟨-, L, hL, hrel⟩ := isQuasiProjective_of_isProjective hproj
+  obtain ⟨-, L, hL, hrel⟩ := AlgebraicGeometry.isQuasiProjective_of_isProjective hproj
   have hamp : Stacks.Ample.IsAmple S.X L :=
     Stacks.HProjective.isAmple_of_isRelativelyAmple_of_isAffine S.X_to_R L hrel
   have hLag : AlgebraicGeometry.SheafOfModules.IsInvertible S.X.toRingedSpace.presheaf
       (structureSheafRing S.X.toRingedSpace).property L :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL
-  have hmodAmp : Scheme.Modules.IsAmple S.X L :=
+  have hmodAmp : AlgebraicGeometry.Scheme.Modules.IsAmple S.X L :=
     Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple S.X L hamp
   have : AlgebraicGeometry.SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L :=
     hLag
   refine ⟨L, hL, fun Z => ?_⟩
-  exact invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom S.k
+  exact AlgebraicGeometry.invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom S.k
     (S.specialFiberComponentToSpec Z) (S.topologicalKrullDim_specialFiberComponent_eq_one Z)
     (S.specialFiberComponentIdeal Z).subschemeι L hmodAmp
 

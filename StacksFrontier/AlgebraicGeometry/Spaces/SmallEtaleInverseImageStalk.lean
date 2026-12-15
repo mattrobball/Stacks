@@ -52,15 +52,17 @@ which is the statement.
 * [Stacks Project, Tag 05V1](https://stacks.math.columbia.edu/tag/05V1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The algebraic space over `S` represented by an object of the big fppf site. -/
 private def representedSpace (t : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
@@ -209,7 +211,7 @@ def smallEtaleInverseImageStalkIso (f : X ⟶ Y) (x : GeometricPoint B S hS X.ob
   let cYstar := (comparisonFunctor B S hS Y).sheafPushforwardContinuous A
     (SmallEtale.topology B S hS Y.obj) KY
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SpacesEtale.isTerminal_idObj B S hS Y)
       (isTerminal_spacesBaseChange_idObj B S hS f)
   letI : HasFiniteLimits (SpacesEtale B S hS Y) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -219,12 +221,12 @@ def smallEtaleInverseImageStalkIso (f : X ⟶ Y) (x : GeometricPoint B S hS X.ob
   let efib : u ⋙ Px.fiber ≅ Py.fiber := spacesBaseChangeFiberIso B S hS f x
   haveI : InitiallySmall.{u} (u ⋙ Px.fiber).Elements :=
     initiallySmall_of_initial_of_initiallySmall
-      (CategoryOfElements.equivalenceOfNatIso efib).inverse
+      (CategoryTheory.CategoryOfElements.equivalenceOfNatIso efib).inverse
   let Pxc := Px.comap u hcover
   let eComap : Pxc.sheafFiber (A := A) ≅ u.sheafPullback A KY KX ⋙ Px.sheafFiber :=
     Px.sheafFiberComapIso u hcover A
   let eBase : Pxc.sheafFiber (A := A) ≅ Py.sheafFiber :=
-    CategoryOfElements.sheafColimIsoOfNatIso KY efib
+    CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIso KY efib
   haveI : cXstar.IsEquivalence := comparisonFunctor_sheafEquivalence B S hS X A
   haveI : cYstar.IsEquivalence := comparisonFunctor_sheafEquivalence B S hS Y A
   let eX := cXstar.asEquivalence
@@ -269,3 +271,4 @@ def smallEtaleInverseImageStalkIso (f : X ⟶ Y) (x : GeometricPoint B S hS X.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

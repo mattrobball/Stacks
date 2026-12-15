@@ -52,16 +52,18 @@ The fppf half uses **Stacks 0771** part (1), that a member of `LQCoh^fbc(𝒪_�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w j
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Comparison
 
@@ -155,7 +157,7 @@ theorem hasSheafFlatBaseChangeProperty_of_isColimit
   intro x y φ hφ
   have : HasColimit D := ⟨c, hc⟩
   have key : IsIso ((sheafComparison B E h S hS p hp φ).app (colimit D)) :=
-    NatTrans.isIso_app_colimit _ D fun k =>
+    CategoryTheory.NatTrans.isIso_app_colimit _ D fun k =>
       (isIso_sheafComparison_app_iff B E h S hS p hp φ (D.obj k)).2 (hD k φ hφ)
   exact (isIso_sheafComparison_app_iff B E h S hS p hp φ c.pt).1
     ((NatTrans.isIso_app_iff_of_iso _
@@ -278,3 +280,4 @@ theorem lqcohSheafFbc_hasColimits_and_agree :
 end Stack
 
 end AlgebraicGeometry.Stack
+end Stacks

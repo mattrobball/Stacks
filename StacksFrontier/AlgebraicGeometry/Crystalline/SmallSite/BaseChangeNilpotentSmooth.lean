@@ -68,6 +68,7 @@ quasi-isomorphism.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -80,13 +81,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v wA wA' wB
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S S' : GlobalCrystallineSituation.{u}}
   [HasDerivedCategory.{wA} (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
@@ -115,9 +117,9 @@ theorem isIso_derivedBaseChangeTensorAdjunction_homEquiv_symm_of_complexes (f : 
     (hC' : ∀ (M : ModuleCat.{u + 1} Γ(S'.S.scheme, ⊤)) (k : ℤ), m < k →
       IsZero ((StacksDraft.TorAmplitude.tensorComplex C' M).homology k))
     (hc : QuasiIso
-      ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-        (baseChangeRingHom f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv C' C).symm c)) :
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+        (baseChangeRingHom f))
+        (ComplexShape.up ℤ))).homEquiv C' C).symm c)) :
     IsIso (((derivedBaseChangeTensorAdjunction f).homEquiv X' Y').symm φ) := by
   have hF : (derivedBaseChangeTensor f).IsLeftDerivedFunctor
       (derivedBaseChangeTensorBundle f).comparison
@@ -130,15 +132,15 @@ theorem isIso_derivedBaseChangeTensorAdjunction_homEquiv_symm_of_complexes (f : 
   have hcomp : IsIso ((derivedBaseChangeTensorBundle f).comparison.app C') :=
     (derivedBaseChangeTensorBundle f).comparison_isIso_of_isZero_homology_tensorComplex C' m hC'
   have hQ : IsIso (DerivedCategory.Q.map
-      ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-        (baseChangeRingHom f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv C' C).symm c)) :=
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+        (baseChangeRingHom f))
+        (ComplexShape.up ℤ))).homEquiv C' C).symm c)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hc
   have h2 : (derivedBaseChangeTensor f).map e.hom ≫
       ((derivedBaseChangeTensorAdjunction f).homEquiv X' Y').symm φ =
         ((derivedBaseChangeTensorBundle f).comparison.app C' ≫ DerivedCategory.Q.map
-          ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-            (baseChangeRingHom f)).mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv C' C).symm
+          ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+            (baseChangeRingHom f)) (ComplexShape.up ℤ))).homEquiv C' C).symm
               c)) ≫ e'.hom := by
     rw [← Adjunction.homEquiv_naturality_left_symm, hφ, ← Category.assoc,
       Adjunction.homEquiv_naturality_right_symm]
@@ -170,9 +172,9 @@ theorem isIso_derivedBaseChangeTensorAdjunction_homEquiv_symm_of_complexes_small
     (hC' : ∀ (M : ModuleCat.{u} Γ(S'.S.scheme, ⊤)) (k : ℤ), m < k →
       IsZero ((StacksDraft.TorAmplitude.tensorComplex C' M).homology k))
     (hc : QuasiIso
-      ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-        (baseChangeRingHom f)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).homEquiv C' C).symm c)) :
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+        (baseChangeRingHom f))
+        (ComplexShape.up ℤ))).homEquiv C' C).symm c)) :
     IsIso (((derivedBaseChangeTensorAdjunction f).homEquiv X' Y').symm φ) :=
   isIso_derivedBaseChangeTensorAdjunction_homEquiv_symm_of_complexes f φ C' C c e e' hφ m
     (fun M k hk ↦ CochainComplex.KFlat.isZero_homology_tensorComplex_of_small C' m hC' M k hk) hc
@@ -182,6 +184,7 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 /-! ### From the bounded below to the unbounded derived category -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasDerivedCategory 𝒜]
   {ℬ : Type*} [Category* ℬ] [Abelian ℬ] [HasDerivedCategory ℬ]
@@ -243,18 +246,18 @@ theorem ι_map_qhQIso_inv_comp_Qh_map_comp_mapDerivedCategoryPlus_map
       DerivedCategory.Plus.Qh.map (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map c) :
         (HomotopyCategory.Plus.quotient ℬ).obj K ⟶
           F.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient 𝒜).obj L)) ≫
-      F.mapDerivedCategoryPlusFactorsh.inv.app _ ≫
-      F.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.qhQIso L).hom ≫ E)) =
+      (mapDerivedCategoryPlusFactorsh F).inv.app _ ≫
+      (mapDerivedCategoryPlus F).map ((DerivedCategory.Plus.qhQIso L).hom ≫ E)) =
     DerivedCategory.Q.map c ≫ F.mapDerivedCategoryFactors.inv.app L.obj ≫
       F.mapDerivedCategory.map (DerivedCategory.Plus.ι.map E) := by
-  rw [Functor.map_comp F.mapDerivedCategoryPlus, ← Category.assoc, ← Category.assoc,
+  rw [Functor.map_comp (mapDerivedCategoryPlus F), ← Category.assoc, ← Category.assoc,
     ← Category.assoc, Functor.map_comp, Category.assoc, Category.assoc]
   rw [show DerivedCategory.Plus.ι.map ((DerivedCategory.Plus.qhQIso K).inv ≫
       DerivedCategory.Plus.Qh.map (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map c) :
         (HomotopyCategory.Plus.quotient ℬ).obj K ⟶
           F.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.quotient 𝒜).obj L)) ≫
-      F.mapDerivedCategoryPlusFactorsh.inv.app _ ≫
-      F.mapDerivedCategoryPlus.map (DerivedCategory.Plus.qhQIso L).hom) =
+      (mapDerivedCategoryPlusFactorsh F).inv.app _ ≫
+      (mapDerivedCategoryPlus F).map (DerivedCategory.Plus.qhQIso L).hom) =
         DerivedCategory.Q.map c ≫ F.mapDerivedCategoryFactors.inv.app L.obj from
     quotientCompQhIso_inv_app_comp_Qh_map_comp_mapDerivedCategory_map F c]
   exact Category.assoc _ _ _
@@ -264,6 +267,7 @@ end CategoryTheory.Functor
 /-! ### The Čech presentation of the comparison -/
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 open CechEnvelope Stacks.CechSite.FinalCover
 
@@ -369,7 +373,7 @@ theorem cechToDerived_comp_derivedChangeBaseBigGlobalSectionsMap (N : BigModuleS
   refine ((Functor.map_comp _ _ _).symm.trans
     (congrArg DerivedCategory.Plus.ι.map (Eq.trans ?_ key))).trans ?_
   · exact congrArg _ (derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap f g h N)
-  exact Functor.ι_map_qhQIso_inv_comp_Qh_map_comp_mapDerivedCategoryPlus_map
+  exact CategoryTheory.Functor.ι_map_qhQIso_inv_comp_Qh_map_comp_mapDerivedCategoryPlus_map
     (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))
     (K := (cechPlusFunctor (crystallineStructureSheaf S') (bigBaseRingHom S')
       (cechObjects hp' L')).obj N)
@@ -400,8 +404,8 @@ theorem isIso_baseChange_of_cech (N : BigModuleSheaf S')
         (crystallineStructureSheaf S') (bigBaseRingHom S') (cechObjects hp' L')).obj N)
           M).homology k))
     (hc : QuasiIso
-      ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-        (baseChangeRingHom f)).mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv _ _).symm
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+        (baseChangeRingHom f)) (ComplexShape.up ℤ))).homEquiv _ _).symm
           (changeBaseCechMap hp hp' L L' f g h γ N))) :
     IsIso (((derivedBaseChangeTensorAdjunction f).homEquiv _ _).symm
       (DerivedCategory.Plus.ι.map (derivedChangeBaseBigGlobalSectionsMap f g h N))) :=
@@ -421,6 +425,7 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 /-! ### The uniform bound -/
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 open CechEnvelope Stacks.CechSite.FinalCover
 
@@ -431,9 +436,9 @@ variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.S.scheme]
 divided power envelope object, whose ambient scheme is the spectrum of the envelope. -/
 theorem isAffine_inter_cechObjects_target {ι : Type} {U : ι → S.X.Opens} [∀ i, IsAffine (U i)]
     (L : ∀ i, SmoothLift S (U i).ι) (k : ℕ) (x : Fin (k + 1) → ι) :
-    IsAffine (inter (cechObjects hp L) x).thickening.target.scheme := by
+    IsAffine (CechSite.FinalCover.inter (cechObjects hp L) x).thickening.target.scheme := by
   let e := interIsoEnvelopeObject hp L x
-  let φ : (inter (cechObjects hp L) x).thickening.target.scheme ≅
+  let φ : (CechSite.FinalCover.inter (cechObjects hp L) x).thickening.target.scheme ≅
       (envelopeObject hp (fun a ↦ L (x a))).thickening.target.scheme :=
     { hom := e.hom.targetHom.hom
       inv := e.inv.targetHom.hom
@@ -493,7 +498,7 @@ theorem exists_isZero_homology_tensorComplex_cech {n : ℕ} {U : Fin n → S.X.O
     [∀ i, IsAffine (U i)] (hU : ∀ x, ∃ i, x ∈ U i) (L : ∀ i, SmoothLift S (U i).ι)
     (hL : ∀ i, ∃ (L : SmoothLift S (U i).ι) (d : ℕ) (t : Fin d → L.ring),
       (MvPolynomial.aeval (R := baseSectionsRing S) t).toRingHom.Etale) :
-    ∃ m : ℤ, ∀ (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [N.IsQuasicoherentOnSite]
+    ∃ m : ℤ, ∀ (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite N)]
       (M : ModuleCat.{u} Γ(S.S.scheme, ⊤)) (k : ℤ), m < k →
       IsZero ((StacksDraft.TorAmplitude.tensorComplex ((cechIntFunctor
         (crystallineStructureSheaf S) (bigBaseRingHom S) (cechObjects hp L)).obj
@@ -539,6 +544,7 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 /-! ### The transpose of the Čech map, flatness, and the assembly -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} {S : Type u} [CommRing R] [CommRing S] (ρ : R →+* S)
 
@@ -550,22 +556,22 @@ products. -/
 theorem isIso_homEquiv_symm_of_isLimit {κ : Type} [Finite κ] {Y : κ → ModuleCat.{max v u} R}
     {Z : κ → ModuleCat.{max v u} S} {X : ModuleCat.{max v u} R} {πX : ∀ k, X ⟶ Y k}
     (hX : IsLimit (Fan.mk X πX)) {W : ModuleCat.{max v u} S} {πW : ∀ k, W ⟶ Z k}
-    (hW : IsLimit (Fan.mk W πW)) (φ : X ⟶ (restrictScalars.{max v u} ρ).obj W)
-    (θ : ∀ k, Y k ⟶ (restrictScalars.{max v u} ρ).obj (Z k))
-    (hφ : ∀ k, φ ≫ (restrictScalars.{max v u} ρ).map (πW k) = πX k ≫ θ k)
-    (hθ : ∀ k, IsIso (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k))) :
-    IsIso (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm φ) := by
+    (hW : IsLimit (Fan.mk W πW)) (φ : X ⟶ (_root_.ModuleCat.restrictScalars.{max v u} ρ).obj W)
+    (θ : ∀ k, Y k ⟶ (_root_.ModuleCat.restrictScalars.{max v u} ρ).obj (Z k))
+    (hφ : ∀ k, φ ≫ (_root_.ModuleCat.restrictScalars.{max v u} ρ).map (πW k) = πX k ≫ θ k)
+    (hθ : ∀ k, IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k))) :
+    IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm φ) := by
   have : Fintype κ := Fintype.ofFinite κ
-  let E := extendScalars.{u, u, max v u} ρ
+  let E := _root_.ModuleCat.extendScalars.{u, u, max v u} ρ
   have hE : IsLimit (Fan.mk (E.obj X) fun k ↦ E.map (πX k)) :=
     (isLimitMapConeFanMkEquiv E Y πX).toFun (isLimitOfPreserves E hX)
   let e := hE.conePointsIsoOfNatIso hW (Discrete.natIso fun k ↦
-    @asIso _ _ _ _ (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k.as))
+    @asIso _ _ _ _ (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k.as))
       (hθ k.as))
-  have he : e.hom = ((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm φ := by
+  have he : e.hom = ((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm φ := by
     refine Fan.IsLimit.hom_ext hW _ _ fun k ↦ ?_
     refine (IsLimit.conePointsIsoOfNatIso_hom_comp hE hW _ ⟨k⟩).trans ?_
-    change E.map (πX k) ≫ ((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k) = _
+    change E.map (πX k) ≫ ((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k) = _
     rw [← Adjunction.homEquiv_naturality_left_symm, ← hφ k,
       Adjunction.homEquiv_naturality_right_symm]
     rfl
@@ -575,16 +581,17 @@ theorem isIso_homEquiv_symm_of_isLimit {κ : Type} [Finite κ] {Y : κ → Modul
 /-- The transpose of `a ≫ b ≫ res(c)` for isomorphisms `a`, `c` is an isomorphism when that of
 `b` is. -/
 theorem isIso_homEquiv_symm_comp {X X' : ModuleCat.{max v u} R} {Y Y' : ModuleCat.{max v u} S}
-    (a : X ⟶ X') [ha : IsIso a] (b : X' ⟶ (restrictScalars.{max v u} ρ).obj Y') (c : Y' ⟶ Y)
-    [hc : IsIso c] (hb : IsIso (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm b)) :
-    IsIso (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm
-      (a ≫ b ≫ (restrictScalars.{max v u} ρ).map c)) := by
+    (a : X ⟶ X') [ha : IsIso a] (b : X' ⟶ (_root_.ModuleCat.restrictScalars.{max v u} ρ).obj Y') (c : Y' ⟶ Y)
+    [hc : IsIso c] (hb : IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm b)) :
+    IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm
+      (a ≫ b ≫ (_root_.ModuleCat.restrictScalars.{max v u} ρ).map c)) := by
   rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm]
   infer_instance
 
 end ModuleCat
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- A subsingleton module is flat, as a retract of the ring. -/
 theorem of_subsingleton' (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
@@ -602,8 +609,9 @@ theorem pi_of_finite (R : Type*) [CommRing R] {κ : Type*} [Finite κ] (M : κ �
 end Module.Flat
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open CechEnvelope Stacks.CechSite.FinalCover AlgebraicGeometry
+open CechEnvelope Stacks.CechSite.FinalCover _root_.AlgebraicGeometry
 
 variable {S S' : GlobalCrystallineSituation.{u}}
   [IsAffine S.S.scheme] [IsAffine S'.S.scheme]
@@ -622,18 +630,18 @@ variable {S S' : GlobalCrystallineSituation.{u}}
 abbrev changeBaseCechComponent (N : BigModuleSheaf S') {n : ℕ} (x : Fin (n + 1) → ι) :
     ((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S')
       (bigBaseRingHom S')).obj N).obj
-        (Opposite.op (inter (cechObjects hp' L') x)) ⟶
+        (Opposite.op (CechSite.FinalCover.inter (cechObjects hp' L') x)) ⟶
       (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).obj
         (((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S) (bigBaseRingHom S)).obj
           ((changeBaseBigModulePullback S S' f g h).obj N)).obj
-            (Opposite.op (inter (cechObjects hp L) x))) :=
+            (Opposite.op (CechSite.FinalCover.inter (cechObjects hp L) x))) :=
   ((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S') (bigBaseRingHom S')).obj N).map
       (cechLiftMap (cechObjects hp' L') (cechObjects hp L) (changeBase S S' f g h) (τ := id) γ
         x).op ≫
     pushforwardSectionsHom.{0, u, u + 1, u, u, u} (crystallineStructureSheaf S') (bigBaseRingHom S')
       (crystallineStructureSheaf S) (bigBaseRingHom S) (changeBase S S' f g h)
       (changeBaseStructureHom S S' f g h) (baseChangeRingHom f)
-      (changeBaseStructureHom_app_bigBaseRingHom f g h) N (inter (cechObjects hp L) x)
+      (changeBaseStructureHom_app_bigBaseRingHom f g h) N (CechSite.FinalCover.inter (cechObjects hp L) x)
 
 /-- **The transpose of the Čech map is a quasi-isomorphism when it is one tuple by tuple**: for
 `ι` finite, if for every tuple `x` the transpose `A ⊗_{A'} N(D'_x) ⟶ N(u D_x)` of the restriction
@@ -645,8 +653,8 @@ theorem quasiIso_transpose_changeBaseCechMap [Finite ι] (N : BigModuleSheaf S')
       (((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u} (baseChangeRingHom f)).homEquiv _ _).symm
         (changeBaseCechComponent hp hp' L L' f g h γ N x))) :
     QuasiIso
-      ((((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
-        (baseChangeRingHom f)).mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv _ _).symm
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u}
+        (baseChangeRingHom f)) (ComplexShape.up ℤ))).homEquiv _ _).symm
           (changeBaseCechMap hp hp' L L' f g h γ N)) := by
   let adj := ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u} (baseChangeRingHom f)
   let res := ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)
@@ -695,10 +703,10 @@ theorem quasiIso_transpose_changeBaseCechMap [Finite ι] (N : BigModuleSheaf S')
           (cechObjects hp' L') N _ (Int.negSucc_lt_zero q))).eq_of_src _ _,
         (isZero_cechIntFunctor_X (crystallineStructureSheaf S) (bigBaseRingHom S)
           (cechObjects hp L) _ _ (Int.negSucc_lt_zero q)).eq_of_src _ _⟩⟩
-  have : ∀ i, IsIso ((((adj.mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv _ _).symm
+  have : ∀ i, IsIso (((((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).homEquiv _ _).symm
       (changeBaseCechMap hp hp' L L' f g h γ N)).f i) := hiso
   have := HomologicalComplex.Hom.isIso_of_components
-    (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).homEquiv _ _).symm
+    ((((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).homEquiv _ _).symm
       (changeBaseCechMap hp hp' L L' f g h γ N))
   infer_instance
 
@@ -708,7 +716,7 @@ they are finite products of these. -/
 theorem flat_cechIntFunctor_X [Finite ι] (N : BigModuleSheaf S')
     (hflat : ∀ (n : ℕ) (x : Fin (n + 1) → ι), Module.Flat Γ(S'.S.scheme, ⊤)
       (((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S')
-        (bigBaseRingHom S')).obj N).obj (Opposite.op (inter (cechObjects hp' L') x))))
+        (bigBaseRingHom S')).obj N).obj (Opposite.op (CechSite.FinalCover.inter (cechObjects hp' L') x))))
     (i : ℤ) : Module.Flat Γ(S'.S.scheme, ⊤) (((cechIntFunctor (crystallineStructureSheaf S')
       (bigBaseRingHom S') (cechObjects hp' L')).obj N).X i) := by
   rcases i with q | q
@@ -717,9 +725,9 @@ theorem flat_cechIntFunctor_X [Finite ι] (N : BigModuleSheaf S')
       (cechObjects hp' L')).obj N
     let Z : (Fin (q + 1) → ι) → ModuleCat.{u + 1} Γ(S'.S.scheme, ⊤) := fun x ↦
       ((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S')
-        (bigBaseRingHom S')).obj N).obj (Opposite.op (inter (cechObjects hp' L') x))
+        (bigBaseRingHom S')).obj N).obj (Opposite.op (CechSite.FinalCover.inter (cechObjects hp' L') x))
     let e := K'.extendXIso ComplexShape.embeddingUpNat h0 ≪≫
-      (isLimitFan (cechObjects hp' L') _ q).conePointUniqueUpToIso
+      (CechSite.FinalCover.isLimitFan (cechObjects hp' L') _ q).conePointUniqueUpToIso
         (ModuleCat.productConeIsLimit Z)
     have : ∀ x, Module.Flat Γ(S'.S.scheme, ⊤) (Z x) := fun x ↦ hflat q x
     have : Module.Flat Γ(S'.S.scheme, ⊤) (ModuleCat.productCone Z).pt :=
@@ -734,8 +742,9 @@ theorem flat_cechIntFunctor_X [Finite ι] (N : BigModuleSheaf S')
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 namespace Crystalline.GlobalCrystallineSituation.CechEnvelope
+open scoped _root_.Crystalline
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **Finitely many affine open charts with smooth lifts carrying étale coordinates, indexed by
 `Fin n`**, for `X` quasi-compact and smooth over `S₀`. -/
@@ -767,8 +776,9 @@ theorem exists_fin_opens_smoothLift_etaleCoordinates (S : GlobalCrystallineSitua
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open CechEnvelope Stacks.CechSite.FinalCover AlgebraicGeometry
+open CechEnvelope Stacks.CechSite.FinalCover _root_.AlgebraicGeometry
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -797,7 +807,7 @@ theorem isIso_baseChange_of_charts [IsAffine S.S.scheme] [IsAffine S'.S.scheme]
       (MvPolynomial.aeval (R := baseSectionsRing S') t).toRingHom.Etale)
     (γ : ∀ i, (changeBase S S' f g h).obj (cechObjects hp (fun i ↦ (L' i).baseChange hpb) i) ⟶
       cechObjects hp' L' i)
-    (N' : SheafOfModules.{u} (crystallineStructureSheaf S')) [N'.IsQuasicoherentOnSite]
+    (N' : SheafOfModules.{u} (crystallineStructureSheaf S')) [(Stacks.SheafOfModules.IsQuasicoherentOnSite N')]
     (hθ : ∀ (k : ℕ) (x : Fin (k + 1) → Fin n), IsIso
       (((ModuleCat.extendRestrictScalarsAdj.{u + 1, u, u} (baseChangeRingHom f)).homEquiv _ _).symm
         (changeBaseCechComponent hp hp' (fun i ↦ (L' i).baseChange hpb) L' f g h γ
@@ -805,7 +815,7 @@ theorem isIso_baseChange_of_charts [IsAffine S.S.scheme] [IsAffine S'.S.scheme]
     (hflat : ∀ (k : ℕ) (x : Fin (k + 1) → Fin n), Module.Flat Γ(S'.S.scheme, ⊤)
       (((basePresheaf.{0, u, u + 1, u, u} (crystallineStructureSheaf S')
         (bigBaseRingHom S')).obj ((bigModuleULift S').obj N')).obj
-          (Opposite.op (inter (cechObjects hp' L') x)))) :
+          (Opposite.op (CechSite.FinalCover.inter (cechObjects hp' L') x)))) :
     IsIso (((derivedBaseChangeTensorAdjunction f).homEquiv _ _).symm
       (DerivedCategory.Plus.ι.map
         (derivedChangeBaseBigGlobalSectionsMap f g h ((bigModuleULift S').obj N')))) := by
@@ -831,12 +841,13 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 /-! ### Reading tuplewise base change on the universe lifts -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} {S : Type u} [CommRing R] [CommRing S] (ρ : R →+* S)
 
 /-- An `R`-linear map `X → Y` out of a map `X ⟶ res Y` of `ModuleCat`. -/
 def restrictScalarsHomLinearMap {X : ModuleCat.{max v u} R} {Y : ModuleCat.{max v u} S}
-    (θ : X ⟶ (restrictScalars.{max v u} ρ).obj Y) :
+    (θ : X ⟶ (_root_.ModuleCat.restrictScalars.{max v u} ρ).obj Y) :
     letI : Module R Y := Module.compHom Y ρ
     X →ₗ[R] Y :=
   letI : Module R Y := Module.compHom Y ρ
@@ -848,16 +859,16 @@ def restrictScalarsHomLinearMap {X : ModuleCat.{max v u} R} {Y : ModuleCat.{max 
 `θ : X → Y` exhibits `Y` as the base change `S ⊗_R X` (`IsBaseChange`), its adjoint transpose
 `S ⊗_R X ⟶ Y` is an isomorphism. -/
 theorem isIso_homEquiv_symm_of_isBaseChange {X : ModuleCat.{max v u} R}
-    {Y : ModuleCat.{max v u} S} (θ : X ⟶ (restrictScalars.{max v u} ρ).obj Y)
+    {Y : ModuleCat.{max v u} S} (θ : X ⟶ (_root_.ModuleCat.restrictScalars.{max v u} ρ).obj Y)
     (hθ : letI := ρ.toAlgebra
       letI : Module R Y := Module.compHom Y ρ
       haveI : IsScalarTower R S Y := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
       IsBaseChange S (restrictScalarsHomLinearMap ρ θ)) :
-    IsIso (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ) := by
+    IsIso (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ) := by
   let := ρ.toAlgebra
   let : Module R Y := Module.compHom Y ρ
   have : IsScalarTower R S Y := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  have hfun : ∀ z, (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom z =
+  have hfun : ∀ z, (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom z =
       hθ.equiv z := by
     intro z
     induction z using TensorProduct.inductionOn with
@@ -865,8 +876,8 @@ theorem isIso_homEquiv_symm_of_isBaseChange {X : ModuleCat.{max v u} R}
     | add z z' hz hz' =>
       exact (map_add _ _ _).trans ((congrArg₂ _ hz hz').trans (map_add _ _ _).symm)
   have hb : Function.Bijective
-      (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom := by
-    have : ⇑(((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom = ⇑hθ.equiv :=
+      (((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom := by
+    have : ⇑(((_root_.ModuleCat.extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm θ).hom = ⇑hθ.equiv :=
       funext hfun
     rw [this]
     exact hθ.equiv.bijective
@@ -875,8 +886,9 @@ theorem isIso_homEquiv_symm_of_isBaseChange {X : ModuleCat.{max v u} R}
 end ModuleCat
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open CechEnvelope Stacks.CechSite.FinalCover AlgebraicGeometry Opposite
+open CechEnvelope Stacks.CechSite.FinalCover _root_.AlgebraicGeometry Opposite
 
 variable {S S' : GlobalCrystallineSituation.{u}} (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
   (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber)
@@ -975,6 +987,7 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 /-! ### Base change with `p` nilpotent and a smooth source -/
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 open CechEnvelope Stacks.CechSite.FinalCover
 
@@ -1025,7 +1038,7 @@ theorem isIso_baseChange_of_isNilpotent_smooth [IsAffine S.S.scheme] [IsAffine S
     refine ⟨?_⟩
     rw [show terminal.from S.X = g ≫ terminal.from S'.X from (terminal.comp_from g).symm]
     infer_instance
-  have : N'.IsQuasicoherentOnSite := hN'.isQuasicoherentOnSite
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite N') := hN'.isQuasicoherentOnSite
   choose L' hL'' using hL'
   refine isIso_baseChange_of_charts f g h hpb hp hp' hU' L' (fun i ↦ ⟨L' i, hL'' i⟩)
     (fun i ↦ changeBaseHom hpb h hp hp' (L' i)) N' (fun k x ↦ ?_) (fun k x ↦ ?_)
@@ -1041,3 +1054,6 @@ theorem isIso_baseChange_of_isNilpotent_smooth [IsAffine S.S.scheme] [IsAffine S
       (isLimitInterFan (cechObjects hp' L') x) N' hN')
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

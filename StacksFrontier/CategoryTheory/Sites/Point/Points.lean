@@ -583,7 +583,7 @@ surjective ones, and suppose the fibre functor factors as `u ⋙ ι` for some `u
 3. the composition `Sh(pt) → Sh(S, K) → Sh(C, J)` is the morphism of topoi `(p_*, p⁻¹)` of the
    point, in the sense that `i_* ⋙ f_*` is isomorphic to the skyscraper sheaf functor `p_*`. -/
 @[stacks 04EL]
-public theorem exists_equivalence_isMorphismOfSites_pushforward_iso {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.Point.exists_equivalence_isMorphismOfSites_pushforward_iso {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} [LocallySmall.{w} C] (Φ : Point.{w} J) {S : Type w}
     [SmallCategory S] (ι : S ⥤ Type w) [ι.Full] [ι.Faithful] (pt : S) (hpt : Unique (ι.obj pt))
     (K : GrothendieckTopology S)
@@ -591,7 +591,7 @@ public theorem exists_equivalence_isMorphismOfSites_pushforward_iso {C : Type u}
       ∀ (V : S) (R : Sieve V),
         R ∈ K V ↔ ∀ x : ι.obj V, ∃ (W : S) (f : W ⟶ V) (y : ι.obj W), R.arrows f ∧ ι.map f y = x)
     (u : C ⥤ S) (hu : u ⋙ ι ≅ Φ.fiber) :
-    ∃ (e : Type w ≌ Sheaf K (Type w)) (_ : _root_.IsMorphismOfSites.{w} u J K),
+    ∃ (e : Type w ≌ Sheaf K (Type w)) (_ : Stacks.IsMorphismOfSites.{w} u J K),
       e.inverse = sheafToPresheaf K (Type w) ⋙ (evaluation Sᵒᵖ (Type w)).obj (Opposite.op pt) ∧
         Nonempty
           (e.functor ⋙ u.sheafPushforwardContinuous (Type w) J K ≅

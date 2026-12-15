@@ -31,15 +31,17 @@ used for finiteness only.
 * [Stacks Project, Tag 0EMW](https://stacks.math.columbia.edu/tag/0EMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The residue field square on open charts.** Let `f : X ⟶ Y` be a morphism of decent
@@ -121,7 +123,7 @@ theorem exists_ringEquiv_residueFieldHom_comm_of_isOpenImmersion
       ((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v :=
     toScheme_map_siteHom_schemePointRepresentative B S hS CY v
   have hghspec : B.inclusion.map gh.left =
-      Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) := by
+      AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) := by
     have k1 : (BigFppfOver.toScheme B S hS).map gh ≫
           (BigFppfOver.toScheme B S hS).map qv.siteHom =
         (BigFppfOver.toScheme B S hS).map qu.siteHom ≫
@@ -137,11 +139,11 @@ theorem exists_ringEquiv_residueFieldHom_comm_of_isOpenImmersion
       rw [← e2, ← e1]
       exact k1
     have hsqScheme :
-        Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
             ((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v =
           ((BigFppfOver.toScheme B S hS).obj CX).fromSpecResidueField u ≫
             (BigFppfOver.toScheme B S hS).map h :=
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField _ u
     change (BigFppfOver.toScheme B S hS).map gh = _
     exact (cancel_mono
       (((BigFppfOver.toScheme B S hS).obj CY).fromSpecResidueField v)).1
@@ -182,18 +184,18 @@ theorem exists_ringEquiv_residueFieldHom_comm_of_isOpenImmersion
       B.inclusion.map k.left) hm
     exact ((B.inclusion.map_comp gX.left g₀.left).symm.trans e).trans
       (B.inclusion.map_comp gh.left gY.left)
-  have hA2 : Spec.map (CommRingCat.ofHom φX) ≫
-        Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
-      Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
-        Spec.map (CommRingCat.ofHom φY) := by
-    have eL : Spec.map (CommRingCat.ofHom φX) ≫
-        Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
+  have hA2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φX) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
+      AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φY) := by
+    have eL : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φX) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) =
         B.inclusion.map gX.left ≫ B.inclusion.map g₀.left := by
       rw [hgXspec, hg₀spec]
-    have eR : Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
-        Spec.map (CommRingCat.ofHom φY) =
+    have eR : AlgebraicGeometry.Spec.map ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φY) =
         B.inclusion.map gh.left ≫ B.inclusion.map gY.left :=
-      (congrArg (fun k ↦ Spec.map
+      (congrArg (fun k ↦ AlgebraicGeometry.Spec.map
           ((((BigFppfOver.toScheme B S hS).map h)).residueFieldMap u) ≫ k)
           hgYspec.symm).trans
         (congrArg (fun k ↦ k ≫ B.inclusion.map gY.left) hghspec.symm)
@@ -202,8 +204,8 @@ theorem exists_ringEquiv_residueFieldHom_comm_of_isOpenImmersion
         CommRingCat.ofHom φX =
       CommRingCat.ofHom φY ≫
         (((BigFppfOver.toScheme B S hS).map h).residueFieldMap u) :=
-    Spec.map_injective
-      ((Spec.map_comp _ _).trans (hA2.trans (Spec.map_comp _ _).symm))
+    AlgebraicGeometry.Spec.map_injective
+      ((AlgebraicGeometry.Spec.map_comp _ _).trans (hA2.trans (AlgebraicGeometry.Spec.map_comp _ _).symm))
   refine ⟨RingEquiv.ofBijective φX hφXbij, RingEquiv.ofBijective φY hφYbij, fun a ↦ ?_⟩
   exact RingHom.congr_fun (congrArg CommRingCat.Hom.hom h0) a
 
@@ -236,3 +238,4 @@ theorem finrank_residueFieldHom_eq_residueDegree_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

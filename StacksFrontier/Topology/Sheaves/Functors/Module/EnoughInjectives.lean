@@ -20,6 +20,7 @@ Instance search does not find these instances through the `forget₂ CommRingCat
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace RingedSpaceModuleAdjunction
@@ -40,3 +41,4 @@ noncomputable instance enoughInjectives_sheafOfModules
   IsGrothendieckAbelian.enoughInjectives.{u}
 
 end RingedSpaceModuleAdjunction
+end Stacks

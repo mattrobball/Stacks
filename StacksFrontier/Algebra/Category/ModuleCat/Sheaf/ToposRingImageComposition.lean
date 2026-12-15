@@ -103,35 +103,35 @@ types given by `Φ₂` followed by the sections functor over that object. -/
 noncomputable def pullbackRingSheafCompRingHom (X : C₂ᵒᵖ) :
     (pullbackRingSheaf J₂ Φ₂ (pullbackRingSheaf J₁ Φ₁ R)).obj.obj X ⟶
       (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R).obj.obj X :=
-  letI := Sheaf.ringObjRing (pullbackRingSheaf J₁ Φ₁ R) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)
-  letI := Sheaf.ringObjRing R ((Φ₁ ⋙ Φ₂) ⋙ Sheaf.sectionsFunctor J₂ X)
+  letI := CategoryTheory.Sheaf.ringObjRing (pullbackRingSheaf J₁ Φ₁ R) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
+  letI := CategoryTheory.Sheaf.ringObjRing R ((Φ₁ ⋙ Φ₂) ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
   RingCat.ofHom
     { toFun := id
       map_add' := fun x y ↦ Stacks.Sheaves.ToposPushforward.ringAddObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y
       map_mul' := fun x y ↦ Stacks.Sheaves.ToposPushforward.ringMulObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y
       map_zero' := Stacks.Sheaves.ToposPushforward.ringZeroObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
       map_one' := Stacks.Sheaves.ToposPushforward.ringOneObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) }
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) }
 
 /-- The same identity, read as a ring homomorphism in the other direction. -/
 noncomputable def pullbackRingSheafCompRingHomInv (X : C₂ᵒᵖ) :
     (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R).obj.obj X ⟶
       (pullbackRingSheaf J₂ Φ₂ (pullbackRingSheaf J₁ Φ₁ R)).obj.obj X :=
-  letI := Sheaf.ringObjRing (pullbackRingSheaf J₁ Φ₁ R) (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)
-  letI := Sheaf.ringObjRing R ((Φ₁ ⋙ Φ₂) ⋙ Sheaf.sectionsFunctor J₂ X)
+  letI := CategoryTheory.Sheaf.ringObjRing (pullbackRingSheaf J₁ Φ₁ R) (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
+  letI := CategoryTheory.Sheaf.ringObjRing R ((Φ₁ ⋙ Φ₂) ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)
   RingCat.ofHom
     { toFun := id
       map_add' := fun x y ↦ (Stacks.Sheaves.ToposPushforward.ringAddObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y).symm
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y).symm
       map_mul' := fun x y ↦ (Stacks.Sheaves.ToposPushforward.ringMulObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X) x y).symm
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X) x y).symm
       map_zero' := (Stacks.Sheaves.ToposPushforward.ringZeroObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)).symm
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)).symm
       map_one' := (Stacks.Sheaves.ToposPushforward.ringOneObj_comp J₁ Φ₁ R
-        (Φ₂ ⋙ Sheaf.sectionsFunctor J₂ X)).symm }
+        (Φ₂ ⋙ CategoryTheory.Sheaf.sectionsFunctor J₂ X)).symm }
 
 /-- The comparison morphism from the inverse image of a sheaf of rings taken in two steps to
 the inverse image taken along the composite. It is the identity on sections. -/
@@ -165,14 +165,14 @@ noncomputable def pullbackRingSheafComp :
 @[simp]
 lemma sheafCompose_map_pullbackRingSheafComp_hom :
     (sheafCompose J₂ (forget RingCat.{ww})).map (pullbackRingSheafComp J₁ J₂ Φ₁ Φ₂ R).hom =
-      𝟙 (Sheaf.ringSheaf (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R)) :=
+      𝟙 (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R)) :=
   rfl
 
 /-- The inverse comparison is also the identity on underlying sheaves of sets. -/
 @[simp]
 lemma sheafCompose_map_pullbackRingSheafComp_inv :
     (sheafCompose J₂ (forget RingCat.{ww})).map (pullbackRingSheafComp J₁ J₂ Φ₁ Φ₂ R).inv =
-      𝟙 (Sheaf.ringSheaf (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R)) :=
+      𝟙 (CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf J₂ (Φ₁ ⋙ Φ₂) R)) :=
   rfl
 
 /-- The comparison isomorphism is natural in the sheaf of rings. -/
@@ -184,7 +184,7 @@ lemma pullbackRingSheafComp_naturality {R₁ R₂ : Sheaf K RingCat.{ww}} (a : R
       Φ₂.map (Φ₁.map ((sheafCompose K (forget RingCat.{ww})).map a)) :=
     congrArg (fun m ↦ Φ₂.map m) (ringSheafMap_pullbackRingSheafMap J₁ Φ₁ a)
   refine (sheafCompose J₂ (forget RingCat.{ww})).map_injective
-    (Sheaf.hom_ext_sections fun X s ↦ ?_)
+    (CategoryTheory.Sheaf.hom_ext_sections fun X s ↦ ?_)
   exact congrFun (congrArg (fun m ↦ m.hom.app X) h) s
 
 /-- Inverse images of sheaves of rings compose, as a natural isomorphism of the inverse-image
@@ -262,7 +262,7 @@ lemma forget_map_pullbackCommRingSheafComp_hom
         (pullbackCommRingSheafComp J₁ J₂ Φ₁ Φ₂ O).hom =
       𝟙 ((sheafCompose J₂ (forget CommRingCat.{ww})).obj
         (pullbackCommRingSheaf J₂ (Φ₁ ⋙ Φ₂) O)) := by
-  refine Sheaf.hom_ext_sections fun X s ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X s ↦ ?_
   change RingCat.Hom.hom
     ((((Stacks.forgetCommRingSheaf J₂).map
       (pullbackCommRingSheafComp J₁ J₂ Φ₁ Φ₂ O).hom).hom.app X)) s = s

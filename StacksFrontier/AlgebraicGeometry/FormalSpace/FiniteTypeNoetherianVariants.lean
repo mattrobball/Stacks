@@ -20,15 +20,17 @@ variant of the declaration `X` there.
 * `isLocallyNoetherian_of_isPullback_of_setTheoreticCondition`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AQ8**, granting Stacks 0ANL and the two inputs of the general Stacks 0AJI. Let
 `f : X ⟶ Y` and `g : Z ⟶ Y` be morphisms of formal algebraic spaces over `S`. If `Z` is locally
@@ -71,3 +73,4 @@ theorem isLocallyNoetherian_of_isPullback_of_setTheoreticCondition
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

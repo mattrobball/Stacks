@@ -23,11 +23,13 @@ provides both readings and shows that they agree on canonical comparisons.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
   [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
@@ -83,7 +85,7 @@ theorem FibreHom.ofCompEq {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 
 `F.obj x` along `q.map g` in `𝒞`, when `q` is fibred in groupoids, with underlying object
 `F.obj r.pt` and cartesian arrow `F.map r.hom`. -/
 noncomputable def Restriction.map
-    (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) (hqF : q.IsFiberedInGroupoids)
+    (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) (hqF : (IsFiberedInGroupoids q))
     {V U : 𝒴} (g : V ⟶ U) (x : 𝒳) (hx : F.obj x = U)
     (r : Restriction F g x hx) :
     Restriction q (q.map g) (F.obj x) (by rw [hx]) := by
@@ -231,3 +233,4 @@ theorem Restriction.compTo_ofCompEq
   rw [hψ_uniq _ ⟨hmp_liftp, hmp_fac⟩, hψ_uniq _ ⟨hmF_liftp, hmF_fac⟩]
 
 end CategoryTheory.Functor
+end Stacks

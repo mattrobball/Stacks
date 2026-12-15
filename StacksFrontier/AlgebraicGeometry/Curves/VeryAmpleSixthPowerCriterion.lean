@@ -69,17 +69,17 @@ over its degree-zero part by finitely many homogeneous elements of positive degr
 theorem exists_homogeneous_generators (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) :
     ∃ (r : ℕ) (g : Fin r → sectionRing L) (deg : Fin r → ℕ), (∀ i, 1 ≤ deg i) ∧
-      (∀ i, g i ∈ grading L (deg i)) ∧
-        Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤ := by
+      (∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i)) ∧
+        Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤ := by
   let : Algebra k (sectionRing L) :=
     ((Stacks.SectionRingZero.sectionRingZeroHom X L).comp
       (Stacks.AlgebraicGeometry.GradedProperCohomology.specAlgebraRingHom k f)).toAlgebra
   have : Algebra.FiniteType k (sectionRing L) := RingHom.finiteType_algebraMap.mp
     (Stacks.AlgebraicGeometry.ProperAmpleCohomology.ringHomFiniteType_sectionRing f L hL)
   have : IsNoetherianRing (sectionRing L) := Algebra.FiniteType.isNoetherianRing k _
-  have h : Algebra.FiniteType ((grading L) 0) (sectionRing L) :=
-    Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing (grading L)
-  exact Stacks.Veronese.homogeneous_generators_of_finiteType (grading L) h
+  have h : Algebra.FiniteType ((AmpleFiniteAvoidance.grading L) 0) (sectionRing L) :=
+    Stacks.AlgebraicGeometry.Proj.finiteType_of_isNoetherianRing (AmpleFiniteAvoidance.grading L)
+  exact Stacks.Veronese.homogeneous_generators_of_finiteType (AmpleFiniteAvoidance.grading L) h
 
 /-- **The cohomological half of the proof of [Stacks, Tag 0E8V].** For `X` proper of dimension at
 most one over `k` and `ℒ` ample invertible with a regular global section and `H¹(X, ℒ) = 0`, the
@@ -96,8 +96,8 @@ theorem exists_generators_le_three (k : Type u) [Field k] (f : X ⟶ Spec (.of k
     (hdim : topologicalKrullDim X ≤ 1)
     (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) (hL : IsAmple X L) :
     ∃ (r : ℕ) (g : Fin r → sectionRing L) (deg : Fin r → ℕ), (∀ i, 1 ≤ deg i) ∧
-      (∀ i, deg i ≤ 3) ∧ (∀ i, g i ∈ grading L (deg i)) ∧
-        Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g) = ⊤ := by
+      (∀ i, deg i ≤ 3) ∧ (∀ i, g i ∈ AmpleFiniteAvoidance.grading L (deg i)) ∧
+        Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g) = ⊤ := by
   classical
   obtain ⟨r₀, G, D, hD1, hG, hGgen⟩ := exists_homogeneous_generators k f L hL
   obtain ⟨N₁, b₁, h₁⟩ := Stacks.VeroneseVeryAmple.exists_span_of_generators L G D hD1 hG hGgen 1
@@ -109,7 +109,7 @@ theorem exists_generators_le_three (k : Type u) [Field k] (f : X ⟶ Spec (.of k
       (fun j => DirectSum.of (powSections L) 3 (b₃ j)))
   let d' : ι → ℕ := Sum.elim (fun _ => 1) (Sum.elim (fun _ => 2) (fun _ => 3))
   let e := Fintype.equivFin ι
-  have key : ∀ j : ι, 1 ≤ d' j ∧ d' j ≤ 3 ∧ g' j ∈ grading L (d' j) := by
+  have key : ∀ j : ι, 1 ≤ d' j ∧ d' j ≤ 3 ∧ g' j ∈ AmpleFiniteAvoidance.grading L (d' j) := by
     rintro (j | j | j) <;>
       exact ⟨by simp [d'], by simp [d'], Stacks.ExternalGrading.of_mem_summand _ _⟩
   refine ⟨Fintype.card ι, g' ∘ e.symm, d' ∘ e.symm, fun i => (key _).1, fun i => (key _).2.1,
@@ -119,11 +119,11 @@ theorem exists_generators_le_three (k : Type u) [Field k] (f : X ⟶ Spec (.of k
   refine Algebra.adjoin_le ?_
   have hspan : ∀ {D N : ℕ} (b : Fin (N + 1) → powSections L D) (c : Fin (N + 1) → ι),
       (∀ j, g' (c j) = DirectSum.of (powSections L) D (b j)) →
-      (grading L D : Set (sectionRing L)) ⊆
-        (Submodule.span (Stacks.Veronese.gradeZero (grading L))
+      (AmpleFiniteAvoidance.grading L D : Set (sectionRing L)) ⊆
+        (Submodule.span (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L))
           (Set.range fun j => DirectSum.of (powSections L) D (b j)) : Set (sectionRing L)) →
-      (grading L D : Set (sectionRing L)) ⊆
-        Algebra.adjoin (Stacks.Veronese.gradeZero (grading L)) (Set.range g') := by
+      (AmpleFiniteAvoidance.grading L D : Set (sectionRing L)) ⊆
+        Algebra.adjoin (Stacks.Veronese.gradeZero (AmpleFiniteAvoidance.grading L)) (Set.range g') := by
     intro D N b c hc h z hz
     refine Algebra.adjoin_mono ?_ (Algebra.span_le_adjoin _ _ (h hz))
     rintro _ ⟨j, rfl⟩
@@ -169,7 +169,7 @@ theorem isRelativelyVeryAmple_tensorPowModule_six_of_regularSection (k : Type u)
     exists_generators_le_three k f L s hdim.le hH1 hample
   exact Stacks.VeroneseVeryAmple.isRelativelyVeryAmple_tensorPowModule_of_generators L k f
     hample g deg hdeg1 hg hgen (d := 6) (by omega)
-    (veroneseGeneratedInDegOne_six (grading L) g deg hdeg1 hdeg3 hg hgen)
+    (veroneseGeneratedInDegOne_six (AmpleFiniteAvoidance.grading L) g deg hdeg1 hdeg3 hg hgen)
 
 end Stacks.Curves.VeryAmpleSixthPower
 

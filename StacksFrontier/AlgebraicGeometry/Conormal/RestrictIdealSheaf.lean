@@ -90,7 +90,7 @@ the same fact and are what a *second* open subspace would be compared through.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 namespace Stacks.ClosedImmersion
@@ -111,11 +111,11 @@ typeclass resolution unfolds only at reducible transparency and does not identif
 isomorphism stated in one of them cannot be composed with the kernels below, which live in the
 other. -/
 def restrictPushforwardUnitIso :
-    (moduleRestrict X U).obj
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).obj
         ((modulePushforward i).obj (SheafOfModules.unit (structureSheafRing Z))) ≅
-      (modulePushforward (restrictHom i U)).obj (SheafOfModules.unit
+      (modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i U)).obj (SheafOfModules.unit
         (structureSheafRing (Z.restrict ((Opens.map i.hom.base).obj U).isOpenEmbedding))) :=
-  restrictPushforwardStructureModuleIso i U
+  AlgebraicGeometry.RingedSpace.restrictPushforwardStructureModuleIso i U
 
 /-- **The structure-sheaf map of `i` restricts to the structure-sheaf map of `i|_V`.**
 Restricting `𝒪_X ⟶ i_* 𝒪_Z` to the open subspace `U` and comparing the target along
@@ -125,16 +125,16 @@ This holds by `rfl`: the structure-sheaf map of `i|_V` is by construction `i^♯
 followed by a restriction of sections, which is precisely what the left-hand side computes. It
 is the only fact about `AlgebraicGeometry.RingedSpace.restrictHom` that this file uses. -/
 theorem moduleRestrict_map_structureSheafModuleHom :
-    (moduleRestrict X U).map (structureSheafModuleHom i) ≫
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (structureSheafModuleHom i) ≫
         (restrictPushforwardUnitIso i U).hom =
-      structureSheafModuleHom (restrictHom i U) :=
+      structureSheafModuleHom (AlgebraicGeometry.RingedSpace.restrictHom i U) :=
   rfl
 
 /-- `Stacks.ClosedImmersion.moduleRestrict_map_structureSheafModuleHom` solved for the
 restriction of the structure-sheaf map. -/
 theorem moduleRestrict_map_structureSheafModuleHom_eq :
-    (moduleRestrict X U).map (structureSheafModuleHom i) =
-      structureSheafModuleHom (restrictHom i U) ≫ (restrictPushforwardUnitIso i U).inv :=
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (structureSheafModuleHom i) =
+      structureSheafModuleHom (AlgebraicGeometry.RingedSpace.restrictHom i U) ≫ (restrictPushforwardUnitIso i U).inv :=
   (Iso.eq_comp_inv _).mpr (moduleRestrict_map_structureSheafModuleHom i U)
 
 /-! ### The ideal sheaf is local on the ambient space -/
@@ -148,8 +148,8 @@ private theorem idealSheafι_comp_hom_eq_zero {W W' : RingedSpace.{u, u}} (j : W
 /-- The restriction to `U` of the inclusion `ℐ_i ⟶ 𝒪_X` is killed by the structure-sheaf map of
 `i|_V`. This is what makes `Stacks.ClosedImmersion.restrictIdealSheafMap` exist. -/
 theorem moduleRestrict_idealSheafι_comp_structureSheafModuleHom :
-    (moduleRestrict X U).map (idealSheafι i) ≫
-      structureSheafModuleHom (restrictHom i U) = 0 := by
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i) ≫
+      structureSheafModuleHom (AlgebraicGeometry.RingedSpace.restrictHom i U) = 0 := by
   rw [← moduleRestrict_map_structureSheafModuleHom i U, ← Category.assoc,
     ← CategoryTheory.Functor.map_comp,
     idealSheafι_comp_hom_eq_zero, CategoryTheory.Functor.map_zero, zero_comp]
@@ -158,8 +158,8 @@ theorem moduleRestrict_idealSheafι_comp_structureSheafModuleHom :
 structure-sheaf map of `i`. This is what makes `Stacks.ClosedImmersion.restrictIdealSheafInv`
 exist. -/
 theorem idealSheafι_comp_moduleRestrict_map_structureSheafModuleHom :
-    idealSheafι (restrictHom i U) ≫
-      (moduleRestrict X U).map (structureSheafModuleHom i) = 0 :=
+    idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U) ≫
+      (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (structureSheafModuleHom i) = 0 :=
   by rw [moduleRestrict_map_structureSheafModuleHom_eq, ← Category.assoc,
     idealSheafι_comp_hom_eq_zero, zero_comp]
 
@@ -167,7 +167,7 @@ theorem idealSheafι_comp_moduleRestrict_map_structureSheafModuleHom :
 open subspace `U` lands in the ideal sheaf of the restricted morphism, because its image in
 `𝒪_{X|U}` is killed by the structure-sheaf map of `i|_V`. -/
 def restrictIdealSheafMap :
-    (moduleRestrict X U).obj (idealSheaf i) ⟶ idealSheaf (restrictHom i U) :=
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).obj (idealSheaf i) ⟶ idealSheaf (AlgebraicGeometry.RingedSpace.restrictHom i U) :=
   kernel.lift _ _ (moduleRestrict_idealSheafι_comp_structureSheafModuleHom i U)
 
 /-- **The characterising property of `Stacks.ClosedImmersion.restrictIdealSheafMap`.** Followed
@@ -175,27 +175,27 @@ by the inclusion of `ℐ_{i|_V}` into `𝒪_{X|U}` it is the restriction to `U` 
 `ℐ_i` into `𝒪_X`. Since those inclusions are monomorphisms, this determines the map. -/
 @[simp]
 theorem restrictIdealSheafMap_comp_ι :
-    restrictIdealSheafMap i U ≫ idealSheafι (restrictHom i U) =
-      (moduleRestrict X U).map (idealSheafι i) :=
+    restrictIdealSheafMap i U ≫ idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U) =
+      (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i) :=
   kernel.lift_ι _ _ _
 
 /-- The inverse of `Stacks.ClosedImmersion.restrictIdealSheafMap`: the inclusion
 `ℐ_{i|_V} ⟶ 𝒪_{X|U}` lifts through the restriction of the kernel defining `ℐ_i`, because
 restriction to an open subspace is left exact. -/
 def restrictIdealSheafInv :
-    idealSheaf (restrictHom i U) ⟶ (moduleRestrict X U).obj (idealSheaf i) :=
+    idealSheaf (AlgebraicGeometry.RingedSpace.restrictHom i U) ⟶ (AlgebraicGeometry.RingedSpace.moduleRestrict X U).obj (idealSheaf i) :=
   kernel.lift _ _ (idealSheafι_comp_moduleRestrict_map_structureSheafModuleHom i U) ≫
-    (PreservesKernel.iso (moduleRestrict X U) (structureSheafModuleHom i)).inv
+    (PreservesKernel.iso (AlgebraicGeometry.RingedSpace.moduleRestrict X U) (structureSheafModuleHom i)).inv
 
 /-- `Stacks.ClosedImmersion.restrictIdealSheafInv` followed by the restriction of the inclusion
 `ℐ_i ⟶ 𝒪_X` is the inclusion `ℐ_{i|_V} ⟶ 𝒪_{X|U}`. -/
 theorem restrictIdealSheafInv_comp_map_ι :
-    restrictIdealSheafInv i U ≫ (moduleRestrict X U).map (idealSheafι i) =
-      idealSheafι (restrictHom i U) :=
+    restrictIdealSheafInv i U ≫ (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i) =
+      idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U) :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun z =>
         kernel.lift _ _ (idealSheafι_comp_moduleRestrict_map_structureSheafModuleHom i U) ≫ z)
-      (PreservesKernel.iso_inv_ι (moduleRestrict X U)
+      (PreservesKernel.iso_inv_ι (AlgebraicGeometry.RingedSpace.moduleRestrict X U)
         (structureSheafModuleHom i))).trans (kernel.lift_ι _ _ _))
 
 /-- The inclusion of an ideal sheaf into the structure sheaf is a monomorphism: it is a
@@ -210,21 +210,21 @@ the restricted morphism `i|_V : Z|_V ⟶ X|_U` is the restriction to `U` of the 
 The isomorphism is `Stacks.ClosedImmersion.restrictIdealSheafMap`, so it is pinned by
 `Stacks.ClosedImmersion.restrictIdealSheafIso_hom_comp_ι`. -/
 def restrictIdealSheafIso :
-    (moduleRestrict X U).obj (idealSheaf i) ≅ idealSheaf (restrictHom i U) where
+    (AlgebraicGeometry.RingedSpace.moduleRestrict X U).obj (idealSheaf i) ≅ idealSheaf (AlgebraicGeometry.RingedSpace.restrictHom i U) where
   hom := restrictIdealSheafMap i U
   inv := restrictIdealSheafInv i U
   hom_inv_id :=
     haveI := mono_idealSheafι i
-    haveI : Mono ((moduleRestrict X U).map (idealSheafι i)) :=
-      (moduleRestrict X U).map_mono (idealSheafι i)
-    (cancel_mono ((moduleRestrict X U).map (idealSheafι i))).1
+    haveI : Mono ((AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i)) :=
+      (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map_mono (idealSheafι i)
+    (cancel_mono ((AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i))).1
       (((Category.assoc _ _ _).trans
         ((congrArg (fun z => restrictIdealSheafMap i U ≫ z)
           (restrictIdealSheafInv_comp_map_ι i U)).trans
             (restrictIdealSheafMap_comp_ι i U))).trans (Category.id_comp _).symm)
   inv_hom_id :=
-    haveI := mono_idealSheafι (restrictHom i U)
-    (cancel_mono (idealSheafι (restrictHom i U))).1
+    haveI := mono_idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U)
+    (cancel_mono (idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U))).1
       (((Category.assoc _ _ _).trans
         ((congrArg (fun z => restrictIdealSheafInv i U ≫ z)
           (restrictIdealSheafMap_comp_ι i U)).trans
@@ -235,8 +235,8 @@ compatible with the two inclusions into the structure sheaf, and because those a
 monomorphisms, that determines it. -/
 @[simp]
 theorem restrictIdealSheafIso_hom_comp_ι :
-    (restrictIdealSheafIso i U).hom ≫ idealSheafι (restrictHom i U) =
-      (moduleRestrict X U).map (idealSheafι i) :=
+    (restrictIdealSheafIso i U).hom ≫ idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U) =
+      (AlgebraicGeometry.RingedSpace.moduleRestrict X U).map (idealSheafι i) :=
   restrictIdealSheafMap_comp_ι i U
 
 /-! ### The conormal sheaf is local on the ambient space -/
@@ -257,10 +257,10 @@ The isomorphism is the pullback base-change square
 pullback of `Stacks.ClosedImmersion.restrictIdealSheafIso`. It is pinned by
 `Stacks.ClosedImmersion.restrictConormalSheafIso_hom_comp_pullback_ι`. -/
 def restrictConormalSheafIso :
-    (moduleRestrict Z ((Opens.map i.hom.base).obj U)).obj (conormalSheaf i) ≅
-      conormalSheaf (restrictHom i U) :=
-  (restrictPullbackIso i U).app (idealSheaf i) ≪≫
-    (modulePullback (restrictHom i U)).mapIso (restrictIdealSheafIso i U)
+    (AlgebraicGeometry.RingedSpace.moduleRestrict Z ((Opens.map i.hom.base).obj U)).obj (conormalSheaf i) ≅
+      conormalSheaf (AlgebraicGeometry.RingedSpace.restrictHom i U) :=
+  (AlgebraicGeometry.RingedSpace.restrictPullbackIso i U).app (idealSheaf i) ≪≫
+    (modulePullback (AlgebraicGeometry.RingedSpace.restrictHom i U)).mapIso (restrictIdealSheafIso i U)
 
 /-- **The characterising property of `Stacks.ClosedImmersion.restrictConormalSheafIso`.** Read
 inside `(i|_V)^* 𝒪_{X|U}` — that is, after mapping both conormal sheaves along the pullback of
@@ -274,15 +274,15 @@ inclusions are monomorphisms, this fixes the isomorphism rather than leaving it 
 witness of its type. -/
 theorem restrictConormalSheafIso_hom_comp_pullback_ι :
     (restrictConormalSheafIso i U).hom ≫
-        (modulePullback (restrictHom i U)).map (idealSheafι (restrictHom i U)) =
-      (modulePullback i ⋙ moduleRestrict Z ((Opens.map i.hom.base).obj U)).map (idealSheafι i) ≫
-        (restrictPullbackIso i U).hom.app (SheafOfModules.unit (structureSheafRing X)) :=
+        (modulePullback (AlgebraicGeometry.RingedSpace.restrictHom i U)).map (idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U)) =
+      (modulePullback i ⋙ AlgebraicGeometry.RingedSpace.moduleRestrict Z ((Opens.map i.hom.base).obj U)).map (idealSheafι i) ≫
+        (AlgebraicGeometry.RingedSpace.restrictPullbackIso i U).hom.app (SheafOfModules.unit (structureSheafRing X)) :=
   (Category.assoc _ _ _).trans
-    ((congrArg (fun z => (restrictPullbackIso i U).hom.app (idealSheaf i) ≫ z)
-      (((modulePullback (restrictHom i U)).map_comp _ _).symm.trans
-        (congrArg (modulePullback (restrictHom i U)).map
+    ((congrArg (fun z => (AlgebraicGeometry.RingedSpace.restrictPullbackIso i U).hom.app (idealSheaf i) ≫ z)
+      (((modulePullback (AlgebraicGeometry.RingedSpace.restrictHom i U)).map_comp _ _).symm.trans
+        (congrArg (modulePullback (AlgebraicGeometry.RingedSpace.restrictHom i U)).map
           (restrictIdealSheafIso_hom_comp_ι i U)))).trans
-      ((restrictPullbackIso i U).hom.naturality (idealSheafι i)).symm)
+      ((AlgebraicGeometry.RingedSpace.restrictPullbackIso i U).hom.naturality (idealSheafι i)).symm)
 
 end Stacks.ClosedImmersion
 

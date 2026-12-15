@@ -43,15 +43,17 @@ precomposed with it.
 * [Stacks Project, Tag 025Z](https://stacks.math.columbia.edu/tag/025Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ F)
 
 -- Monomorphy of a relative open immersion of presheaves is
@@ -83,7 +85,7 @@ theorem isOpenSubspace_range_of_isOpenImmersion (hg : IsOpenImmersion B S hS g) 
     have := e.inv_hom_id_assoc (Subfunctor.range g).ι
     rwa [show e.hom ≫ (Subfunctor.range g).ι = g from Subfunctor.toRange_ι g] at this
   have hopen : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (e.inv ≫ g) :=
     MorphismProperty.RespectsIso.precomp _ e.inv g hg
   rwa [hfac] at hopen
@@ -91,3 +93,4 @@ theorem isOpenSubspace_range_of_isOpenImmersion (hg : IsOpenImmersion B S hS g) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

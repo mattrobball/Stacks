@@ -53,7 +53,7 @@ dimension function by exactly one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open IrreducibleClosedsCodim
+open _root_.Stacks.IrreducibleClosedsCodim
 
 universe u
 
@@ -63,7 +63,7 @@ namespace Stacks.Divisors
 `n`. -/
 @[ega "0 14.1.3" "finite dimension"]
 private theorem topologicalKrullDim_component_of_equidimensional
-    {X : Type u} [TopologicalSpace X] (hX : Equidimensional X)
+    {X : Type u} [TopologicalSpace X] (hX : Stacks.TopologicalSpace.Equidimensional X)
     (n : ℕ) (hXdim : topologicalKrullDim X = (n : WithBot ℕ∞))
     (W : Set X) (hW : W ∈ irreducibleComponents X) :
     topologicalKrullDim W = (n : WithBot ℕ∞) := by
@@ -78,7 +78,7 @@ private theorem topologicalKrullDim_component_of_equidimensional
 /-- The reduced closed subscheme on an irreducible component is integral. -/
 private theorem isIntegral_vanishingIdeal_component {X : Scheme.{u}} (W : Set X)
     (hW : W ∈ irreducibleComponents X) :
-    IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       ⟨W, isClosed_of_mem_irreducibleComponents W hW⟩).subscheme := by
   let I := Scheme.IdealSheafData.vanishingIdeal
     (⟨W, isClosed_of_mem_irreducibleComponents W hW⟩ : Closeds X)
@@ -149,7 +149,7 @@ private theorem topologicalKrullDim_components_of_isEffectiveCartierDivisor
     (C : Stacks.Chow.ChowSituation.{u}) [JacobsonSpace C.S]
     (hzero : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (n : ℕ) (hX : Equidimensional X) (hXdim : topologicalKrullDim X = (n : WithBot ℕ∞))
+    (n : ℕ) (hX : Stacks.TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = (n : WithBot ℕ∞))
     (D : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D) (hDne : Nonempty D.subscheme) :
     (∀ W : Set D.subscheme, W ∈ irreducibleComponents D.subscheme →
       topologicalKrullDim W = ((n - 1 : ℕ) : WithBot ℕ∞)) ∧
@@ -175,13 +175,13 @@ private theorem topologicalKrullDim_components_of_isEffectiveCartierDivisor
     set y : X := D.subschemeι ξD with hy
     set I := Scheme.IdealSheafData.vanishingIdeal
       (⟨W, isClosed_of_mem_irreducibleComponents W hW⟩ : Closeds D.subscheme) with hI
-    have : IsIntegral I.subscheme := isIntegral_vanishingIdeal_component W hW
+    have : AlgebraicGeometry.IsIntegral I.subscheme := isIntegral_vanishingIdeal_component W hW
     set ξI : I.subscheme := genericPoint I.subscheme with hξIdef
     have hξI : IsGenericPoint ξI (Set.univ : Set I.subscheme) := genericPoint_spec I.subscheme
     have hcoheight : (Order.coheight y : WithBot ℕ∞) = 1 :=
       coheight_subschemeι_genericPoint_component D hD W hW
     have hcoheight' : Order.coheight y = (1 : ℕ∞) := by exact_mod_cast hcoheight
-    set V : IrreducibleCloseds X := IrreducibleCloseds.closureSingleton y with hV
+    set V : IrreducibleCloseds X := Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y with hV
     have hcoheightV : Order.coheight V = 1 := by
       have heV : (irreducibleSetEquivPoints (α := X)).symm y = V := IrreducibleCloseds.ext rfl
       rwa [← heV, Order.coheight_orderIso]
@@ -210,7 +210,7 @@ private theorem topologicalKrullDim_components_of_isEffectiveCartierDivisor
           exact Order.length_le_coheight_head
         simpa [hcoheightV] using hlen
       · exact one_le_topCodim_of_lt V T (lt_of_le_of_ne hVT hVTne)
-    have hTη : T = IrreducibleCloseds.closureSingleton η :=
+    have hTη : T = Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton η :=
       IrreducibleCloseds.ext hηgen.def.symm
     have hnot : η ≠ y := by
       intro heq
@@ -228,7 +228,7 @@ private theorem topologicalKrullDim_components_of_isEffectiveCartierDivisor
       rwa [Int.toNat_of_nonneg (by omega)] at hnat
     set IA := Scheme.IdealSheafData.vanishingIdeal
       (⟨A, isClosed_of_mem_irreducibleComponents A hA⟩ : Closeds X) with hIA
-    have : IsIntegral IA.subscheme := isIntegral_vanishingIdeal_component A hA
+    have : AlgebraicGeometry.IsIntegral IA.subscheme := isIntegral_vanishingIdeal_component A hA
     have hIAgeneric : IsGenericPoint (genericPoint IA.subscheme)
         (Set.univ : Set IA.subscheme) := genericPoint_spec _
     have hgenA : IA.subschemeι (genericPoint IA.subscheme) = η :=
@@ -316,15 +316,15 @@ theorem relativeDimension_subschemeι_comp_of_isRelativeEffectiveCartierDivisor
     infer_instance
   have hzero : ∀ t : C.S, IsClosed ({t} : Set C.S) → C.dimensionFunction t = 0 :=
     fun t _ ↦ Stacks.Chow.fieldChowSituation_dimensionFunction _ t
-  have hX : Equidimensional Z := Equidimensional.of_homeomorph eX hpFiber.1
+  have hX : Stacks.TopologicalSpace.Equidimensional Z := Stacks.TopologicalSpace.Equidimensional.of_homeomorph eX hpFiber.1
   have hXdim : topologicalKrullDim Z = ((r + 1 : ℕ) : WithBot ℕ∞) :=
     (IsHomeomorph.topologicalKrullDim_eq _ eX.isHomeomorph).trans hpFiber.2
   have hcomponents := topologicalKrullDim_components_of_isEffectiveCartierDivisor C hzero
     (X := Z) fZ (r + 1) hX hXdim D' hD' hD'ne
-  have hD'equi : Equidimensional D'.subscheme := by
+  have hD'equi : Stacks.TopologicalSpace.Equidimensional D'.subscheme := by
     intro V hV W hW
     rw [hcomponents.1 V hV, hcomponents.1 W hW]
-  refine ⟨Equidimensional.of_homeomorph E.hom.homeomorph.symm hD'equi, ?_⟩
+  refine ⟨Stacks.TopologicalSpace.Equidimensional.of_homeomorph E.hom.homeomorph.symm hD'equi, ?_⟩
   exact (IsHomeomorph.topologicalKrullDim_eq _ E.hom.homeomorph.isHomeomorph).symm.trans
     hcomponents.2
 

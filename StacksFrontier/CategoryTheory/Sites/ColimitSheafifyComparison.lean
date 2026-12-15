@@ -43,6 +43,7 @@ morphism between them, which is therefore invertible. That is exactly the charac
 `CategoryTheory.GrothendieckTopology.W_iff` of `J.W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w' v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {A : Type*} [Category* A]
   [HasWeakSheafify J A] {K : Type*} [Category* K] (F : K ⥤ Sheaf J A)
@@ -112,3 +114,4 @@ instance isLocallySurjective_colimitToColimitObj :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

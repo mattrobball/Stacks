@@ -47,6 +47,7 @@ square-zero kernel instead of over affine thickenings.
 * [Stacks Project, Tag 02H4](https://stacks.math.columbia.edu/tag/02H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -54,10 +55,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A composition of formally smooth morphisms is formally smooth. -/
 @[stacks 02H1]
-theorem FormallySmooth.comp {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
+theorem FormallySmooth.comp {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
     (hf : FormallySmooth f) (hg : FormallySmooth g) :
     FormallySmooth (f ≫ g) := by
   intro T T' hT hT' i hi x h hcomp
@@ -67,7 +69,7 @@ theorem FormallySmooth.comp {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
 
 /-- An arbitrary base change of a formally smooth morphism is formally smooth. -/
 @[stacks 02H2]
-theorem FormallySmooth.pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ S)
+theorem FormallySmooth.pullback_snd {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : S' ⟶ S) (hf : FormallySmooth f) :
     FormallySmooth (pullback.snd f g) := by
   intro T T' hT hT' i hi k h compat
@@ -79,7 +81,7 @@ theorem FormallySmooth.pullback_snd {X S S' : Scheme.{u}} (f : X ⟶ S)
 
 /-- Formal smoothness is preserved by restriction to compatible open subschemes. -/
 @[stacks 02H3]
-theorem FormallySmooth.resLE {X S : Scheme.{u}} {f : X ⟶ S}
+theorem FormallySmooth.resLE {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : FormallySmooth f) (U : X.Opens) (V : S.Opens)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     FormallySmooth (f.resLE V U hUV) :=
@@ -90,10 +92,11 @@ theorem FormallySmooth.resLE {X S : Scheme.{u}} {f : X ⟶ S}
 formally smooth. -/
 @[stacks 02H4]
 theorem formallySmooth_iff_appTop_formallySmooth
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) :
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) :
     FormallySmooth f ↔ f.appTop.hom.FormallySmooth :=
   (Stacks.Smooth.formallySmoothScheme_iff f).trans (Stacks.Smooth.formallySmooth_iff_of_isAffine f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

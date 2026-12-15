@@ -40,16 +40,18 @@ locus has only to be checked for *one* set of data.
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 namespace FiniteHilbert
@@ -89,7 +91,7 @@ with the object `y` of the quintuple, so the 2-Yoneda lemma extends that isomorp
 isomorphism of the points with vertical components. -/
 noncomputable def RelativeMapData.pointIso {P : Object B S hS 𝒳 𝒴 F d}
     (D₁ D₂ : RelativeMapData P) : D₁.y ≅ D₂.y :=
-  Functor.slicePointIso 𝒴.toBasedCategory.p P.U D₁.y D₂.y
+  CategoryTheory.Functor.slicePointIso 𝒴.toBasedCategory.p P.U D₁.y D₂.y
     𝒴.isStackInGroupoids.isFiberedInGroupoids D₁.y_comp D₂.y_comp
     (D₁.unitComparison D₂) (D₁.isHomLift_unitComparison D₂)
 
@@ -98,7 +100,7 @@ theorem RelativeMapData.isHomLift_pointIso_hom_app {P : Object B S hS 𝒳 𝒴 
     (D₁ D₂ : RelativeMapData P) (a : BigFppfOver B P.U.left.obj P.U.left.property) :
     𝒴.toBasedCategory.p.IsHomLift (𝟙 ((Over.map P.U.hom).obj a))
       ((D₁.pointIso D₂).hom.app a) :=
-  Functor.isHomLift_slicePointApp 𝒴.toBasedCategory.p P.U D₁.y D₂.y
+  CategoryTheory.Functor.isHomLift_slicePointApp 𝒴.toBasedCategory.p P.U D₁.y D₂.y
     𝒴.isStackInGroupoids.isFiberedInGroupoids D₁.y_comp D₂.y_comp
     (D₁.unitComparison D₂) (D₁.isHomLift_unitComparison D₂) a
 
@@ -110,7 +112,7 @@ theorem RelativeMapData.pointIso_hom_app_fac {P : Object B S hS 𝒳 𝒴 F d}
     (D₁ D₂ : RelativeMapData P) :
     (D₁.pointIso D₂).hom.app P.coverOver ≫ D₂.y.map P.coverToBase =
       D₁.y.map P.coverToBase ≫ D₁.unitComparison D₂ :=
-  Functor.slicePointApp_fac 𝒴.toBasedCategory.p P.U D₁.y D₂.y
+  CategoryTheory.Functor.slicePointApp_fac 𝒴.toBasedCategory.p P.U D₁.y D₂.y
     𝒴.isStackInGroupoids.isFiberedInGroupoids D₁.y_comp D₂.y_comp
     (D₁.unitComparison D₂) (D₁.isHomLift_unitComparison D₂) P.coverOver
 
@@ -122,7 +124,7 @@ theorem RelativeMapData.alpha_eq {P : Object B S hS 𝒳 𝒴 F d} (D₁ D₂ : 
   have hp := 𝒴.isStackInGroupoids.isFiberedInGroupoids
   have hmap₂ : 𝒴.toBasedCategory.p.IsHomLift ((Over.map P.U.hom).map P.coverToBase)
       (D₂.y.map P.coverToBase) :=
-    TwoFibreProductOver.DiagonalFibre.VertHom.isHomLift_map D₂.y_comp P.coverToBase
+    CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.isHomLift_map D₂.y_comp P.coverToBase
   have h₂u := D₂.yUnit_over
   have hrestr : 𝒴.toBasedCategory.p.IsHomLift ((Over.map P.U.hom).map P.coverToBase)
       (D₂.y.map P.coverToBase ≫ D₂.yUnit) :=
@@ -161,8 +163,8 @@ theorem RelativeMapData.exists_iso_map {P : Object B S hS 𝒳 𝒴 F d}
 
 /-- A condition on morphisms of algebraic spaces which is tested on étale charts is unchanged by
 composing with an isomorphism of the target. -/
-private theorem holdsOnEveryEtaleChart_comp_iso_iff {V : Scheme.{u}} (hV : B.Contains V)
-    (Q : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChart_comp_iso_iff {V : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y Y' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (j : Y ≅ Y') :
     Space.HoldsOnEveryEtaleChart B V hV Q (f ≫ j.hom) ↔
       Space.HoldsOnEveryEtaleChart B V hV Q f := by
@@ -191,3 +193,4 @@ end FiniteHilbert
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

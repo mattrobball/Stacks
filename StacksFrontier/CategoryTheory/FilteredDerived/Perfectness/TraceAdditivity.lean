@@ -24,9 +24,10 @@ proved on such a representative from the degreewise traces, whose lemmas are pri
   blocks.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped BigOperators
 
 universe u v
@@ -138,3 +139,4 @@ public theorem perfectDerivedTrace_eq_sum_of_sum_comp_eq_id (R : Type u) [Ring R
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

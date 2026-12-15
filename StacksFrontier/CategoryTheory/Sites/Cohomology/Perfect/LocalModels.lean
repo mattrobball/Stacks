@@ -54,13 +54,15 @@ compares a module with `SheafOfModules.free I` for `I` in the ring universe.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -272,3 +274,4 @@ theorem isPerfect_of_coveringFamily_strictlyPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

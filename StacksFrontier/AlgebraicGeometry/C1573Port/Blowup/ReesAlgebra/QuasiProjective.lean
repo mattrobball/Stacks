@@ -28,27 +28,30 @@ invertible module it is therefore H-projective (Stacks 087S, part (1)).
 * [Stacks Project, Tag 087S](https://stacks.math.columbia.edu/tag/087S)
 -/
 
+namespace Stacks
 namespace AlgebraicGeometry.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+open _root_.Stacks.AlgebraicGeometry.C1573
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- **Over a base carrying an ample invertible module, the blowup in a quasi-coherent ideal of
 finite type is H-projective.** -/
 @[ega "IV 19.4.1" "special case"]
-theorem C1573.isProjectiveMorphism_blowUpToBase (hI : I.IsFiniteType) (M : X.Modules)
+theorem C1573.isProjectiveMorphism_blowUpToBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) (M : X.Modules)
     [Stacks.Ample.IsInvertibleModule X M] (hM : Stacks.Ample.IsAmple X M) :
     IsProjectiveMorphism (blowUpToBase I) := by
-  have : IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I fun U => hI U
+  have : AlgebraicGeometry.IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I fun U => hI U
   exact isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
     ⟨isHQuasiProjective_of_isQuasiProjective _ M hM (isQuasiProjective_blowUpToBase I hI),
       inferInstance⟩
@@ -56,3 +59,4 @@ theorem C1573.isProjectiveMorphism_blowUpToBase (hI : I.IsFiniteType) (M : X.Mod
 end AlgebraicGeometry
 
 end
+end Stacks

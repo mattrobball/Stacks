@@ -27,30 +27,32 @@ sections are `Hⁿ(X, 𝓜)`
   fibres over fields have no cohomology above degree one.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
 
 /-- **A vanishing cohomology group of a space over a field kills the sections of the
 corresponding cohomology sheaf of the derived direct image.** For `f : X ⟶ Spec k` and an
 `𝒪_X`-module `𝓜` with `Hⁿ(X, 𝓜) = 0`, every morphism `𝒪 ⟶ Hⁿ(Rf_*(𝓜[0]))` is zero. -/
 theorem subsingleton_unit_hom_homology_derivedModulePushforward_of_isZero (K : Type u) [Field K]
-    (e : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of K)) (f : X ⟶ schemeSpace V)
+    (e : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of K)) (f : X ⟶ schemeSpace V)
     (M : Modules.{u, u} B S hS X.obj X.property) (n : ℕ)
     (hM : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -72,7 +74,7 @@ theorem subsingleton_unit_hom_homology_derivedModulePushforward_of_isZero (K : T
     refine IsZero.of_iso ?_ ((rightDerivedGlobalSectionsUliftIso.{u + 1} R n).app M).symm
     exact @ModuleCat.isZero_of_subsingleton _ _ _
       ⟨fun a b => ULift.ext ((ModuleCat.subsingleton_of_isZero hM).elim _ _)⟩
-  let ψ := RingHom.id (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
+  let ψ := RingHom.id (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj V)))
   have hL := ((ModuleCat.restrictScalars
       ((globalSectionsRingHom B S hS X.obj X.property f.hom).comp ψ)).map_isZero hU).of_iso
     (globalSectionsHomologyDerivedModulePushforwardFieldIso B S hS K e ψ f M n)
@@ -127,3 +129,4 @@ theorem subsingleton_unit_hom_homology_derivedModulePushforward_fiberProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

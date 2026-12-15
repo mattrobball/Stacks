@@ -4360,7 +4360,7 @@ theorem affineOpenCohomologyIsoSectionsOf_inv_eq :
     (affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f'
         (‹IsAffine (V : Scheme)› : IsAffineOpen V) F' inferInstance S.d).inv =
       (openSectionsModuleIso
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') V).inv ≫
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') V).inv ≫
         (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).map
           ((Stacks.Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).map
               (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso S.f' V S.d F').inv ≫
@@ -4443,7 +4443,7 @@ theorem rightDerivedIso_inv_comp_restrictScalars_pullbackMap :
       (cohomologyIsoGlobalSectionsRightDerivedPushforward (S.f' ∣_ V) (S.d : ℤ)).hom.app
           ⟨(Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F', inferInstance⟩ ≫
         (Stacks.Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).map
-            (((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).map
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).map
               ((Scheme.Modules.pullbackPushforwardAdjunction
                   (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                     (preimage_le_preimage_of_isPullback hsq hWV))).unit.app
@@ -4479,7 +4479,7 @@ theorem rightDerivedIso_inv_comp_restrictScalars_pullbackMap :
     (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) (preimage_le_preimage_of_isPullback hsq hWV))
     ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')
   refine cancel_comp_head
-    (map_comp_cancel _ ((Stacks.DerivedIndexing.rightDerivedIso
+    (CategoryTheory.map_comp_cancel _ ((Stacks.DerivedIndexing.rightDerivedIso
       (Stacks.Cohomology.AffineBase.moduleGlobalSections
         (S.f' ⁻¹ᵁ V : Scheme)) S.d).inv_hom_id_app _)) ?_
   exact (Functor.map_comp _ _ _).trans
@@ -4528,15 +4528,15 @@ Stated with `u` and `v` as variables carrying `hr`: the comparisons the head mat
 long, and nothing here depends on their shape. -/
 theorem sections_pullbackMap_eq_unit_comp_tail
     {Tgt : S.Y'.Modules}
-    {ξ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F' ⟶ Tgt}
+    {ξ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F' ⟶ Tgt}
     {v : (Scheme.Modules.restrictFunctor V.ι).obj Tgt ⟶
-      ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).obj
         ((Scheme.Modules.pushforward (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
               (preimage_le_preimage_of_isPullback hsq hWV))).obj
           ((Scheme.Modules.pullback (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).obj
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')))}
-    (hr : ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).map
+    (hr : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
               (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).unit.app
@@ -4653,6 +4653,7 @@ private theorem collect_three_map {C D : Type*} [Category* C] [Category* D] (G :
   rw [hm, G.map_comp, G.map_comp]
   simp only [Category.assoc]
 
+set_option maxHeartbeats 800000 in
 /-- **The two leading factors of the `ψ` side, with the transport pushed past the geometry.** For
 any morphism `Z` out of the degree-`d` cohomology of `F'|` over `f'⁻¹(V)` and any `Y` out of its
 target with the scalars restricted, [Stacks, Tag 01XK] over `V` inverted, the crossing to the
@@ -4680,7 +4681,7 @@ theorem affineOpenCohomologyIsoSectionsOf_inv_comp_restrictBase_comp
             ((ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
                 Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map Z ≫ Y) =
       (openSectionsModuleIso
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') V).inv ≫
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') V).inv ≫
         (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).map
             (((Stacks.Cohomology.AffineBase.moduleGlobalSections (V : Scheme)).map
                   (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso S.f' V S.d F').inv ≫
@@ -4785,15 +4786,15 @@ sections over `V` of that same `ξ` followed by its own tail, what the pure-tens
 owes is the identification of the two tails. -/
 theorem psi_side_eq_sections_unit_comp_tail
     {Tgt : S.Y'.Modules}
-    {ξ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F' ⟶ Tgt}
+    {ξ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F' ⟶ Tgt}
     {v : (Scheme.Modules.restrictFunctor V.ι).obj Tgt ⟶
-      ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).obj
         ((Scheme.Modules.pushforward (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
               (preimage_le_preimage_of_isPullback hsq hWV))).obj
           ((Scheme.Modules.pullback (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).obj
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')))}
-    (hr : ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).map
+    (hr : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
               (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).unit.app
@@ -4822,7 +4823,7 @@ theorem psi_side_eq_sections_unit_comp_tail
                 (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
           (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
             (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W)) =
       ξ.val.app (op V) ≫
         (openSectionsModuleIso Tgt V).inv ≫
@@ -4860,8 +4861,8 @@ theorem psi_side_eq_sections_unit_comp_tail
                     ((ModuleCat.restrictScalars ρ).obj
                       ((ModuleCat.restrictScalars (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                           (preimage_le_preimage_of_isPullback hsq hWV)).appTop.hom).obj
-                        (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-                            (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (S.d : ℤ)).obj
+                        (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+                            (f'' ⁻¹ᵁ W : Scheme)) (S.d : ℤ))).obj
                           ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
                             ((Scheme.Modules.pullback h').obj F'))))))
                 (S.restrictBase_appTop_eq_algebraMap V).symm) ≫
@@ -4870,7 +4871,7 @@ theorem psi_side_eq_sections_unit_comp_tail
                   (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
                 (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
                   (ModuleCat.of Γ(Y'', W)
-                    Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+                    Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                       ((Scheme.Modules.pullback h').obj F'), W)) := by
   refine (assoc_shift _ _ _ _).trans ?_
   refine (comp_congr_left

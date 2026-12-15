@@ -59,24 +59,26 @@ scheme, whose topology is moreover subcanonical.
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Size bounds -/
 
 /-- The empty scheme has countable size. -/
-theorem Scheme.size_empty_le_aleph0 : (∅ : Scheme.{u}).size ≤ ℵ₀ := by
+theorem Scheme.size_empty_le_aleph0 : (size (∅ : AlgebraicGeometry.Scheme.{u})) ≤ ℵ₀ := by
   unfold Scheme.size
   refine max_le le_rfl (max_le ?_ (ciSup_le' fun U => ?_))
-  · have : Subsingleton (∅ : Scheme.{u}).affineOpens :=
+  · have : Subsingleton (∅ : AlgebraicGeometry.Scheme.{u}).affineOpens :=
       ⟨fun U V => Subtype.ext (SetLike.ext fun x => isEmptyElim x)⟩
     exact (Cardinal.le_one_iff_subsingleton.mpr this).trans Cardinal.one_le_aleph0
-  · have : Subsingleton Γ((∅ : Scheme.{u}), U.val) := inferInstance
+  · have : Subsingleton Γ((∅ : AlgebraicGeometry.Scheme.{u}), U.val) := inferInstance
     exact (Cardinal.le_one_iff_subsingleton.mpr this).trans Cardinal.one_le_aleph0
 
 namespace BigFppfSite
@@ -84,21 +86,21 @@ namespace BigFppfSite
 variable (B : BigFppfSite.{u})
 
 /-- The empty scheme is contained in every big fppf site. -/
-theorem contains_empty : B.Contains (∅ : Scheme.{u}) :=
+theorem contains_empty : B.Contains (∅ : AlgebraicGeometry.Scheme.{u}) :=
   lt_of_le_of_lt Scheme.size_empty_le_aleph0 B.aleph0_lt_cutoff
 
 /-- A big fppf site is closed under binary coproducts of schemes. -/
-theorem contains_coprod {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y) :
+theorem contains_coprod {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y) :
     B.Contains (X ⨿ Y) := by
-  let Z : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.down.casesOn X Y
-  have hZ : ∀ i, (Z i).size < B.cutoff := by
+  let Z : ULift.{u} WalkingPair → AlgebraicGeometry.Scheme.{u} := fun i => i.down.casesOn X Y
+  have hZ : ∀ i, (AlgebraicGeometry.Scheme.size (Z i)) < B.cutoff := by
     intro i
     cases i with
     | up j => cases j <;> simpa [Z] using ‹_›
-  have hsum : (∐ Z).size < B.cutoff :=
+  have hsum : (AlgebraicGeometry.Scheme.size (∐ Z)) < B.cutoff :=
     Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       Cardinal.mk_le_aleph0 Z hZ
-  simpa [Scheme.size_congr (coprodIsoSigma X Y)] using hsum
+  simpa [Scheme.size_congr (AlgebraicGeometry.coprodIsoSigma X Y)] using hsum
 
 /-- The underlying category of a big fppf site is essentially small. -/
 theorem essentiallySmall_schemes : EssentiallySmall.{u} B.Schemes :=
@@ -111,18 +113,18 @@ theorem essentiallySmall_schemes : EssentiallySmall.{u} B.Schemes :=
 /-- The chosen covering families of a big fppf site are fppf coverings, so its topology is
 contained in the one induced from Mathlib's fppf precoverage. -/
 theorem topology_le_comap :
-    B.topology ≤ (Scheme.fppfPrecoverage.comap B.inclusion).toGrothendieck := by
+    B.topology ≤ (AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion).toGrothendieck := by
   apply Precoverage.toGrothendieck_mono
   rintro X R ⟨E, rfl, hE⟩
   exact B.isFppfCovering_of_isCovering hE
 
 /-- The inclusion of a big fppf site into all schemes is continuous for the fppf topology. -/
 theorem inclusion_isContinuous :
-    B.inclusion.IsContinuous B.topology Scheme.fppfTopology := by
-  let Q := Scheme.fppfPrecoverage.comap B.inclusion
-  let hQ : B.inclusion.IsContinuous Q.toGrothendieck Scheme.fppfTopology :=
+    B.inclusion.IsContinuous B.topology AlgebraicGeometry.Scheme.fppfTopology := by
+  let Q := AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion
+  let hQ : B.inclusion.IsContinuous Q.toGrothendieck AlgebraicGeometry.Scheme.fppfTopology :=
     Functor.isContinuous_toGrothendieck_of_pullbacksPreservedBy
-      (F := B.inclusion) (J := Q) (K := Scheme.fppfPrecoverage) (fun _ _ hR => hR)
+      (F := B.inclusion) (J := Q) (K := AlgebraicGeometry.Scheme.fppfPrecoverage) (fun _ _ hR => hR)
   let hId : (𝟭 B.Schemes).IsContinuous B.topology Q.toGrothendieck := by
     constructor
     intro G
@@ -130,7 +132,7 @@ theorem inclusion_isContinuous :
     exact Presieve.isSheaf_of_le G.obj B.topology_le_comap
       ((isSheaf_iff_isSheaf_of_type _ _).mp G.property)
   exact Functor.isContinuous_comp (𝟭 B.Schemes) B.inclusion B.topology
-    Q.toGrothendieck Scheme.fppfTopology
+    Q.toGrothendieck AlgebraicGeometry.Scheme.fppfTopology
 
 /-! ### Covering sieves -/
 
@@ -142,7 +144,7 @@ theorem generate_mem_topology {X : B.Schemes} (E : PreZeroHypercover X)
   have hpre : E.presieve₀ ∈ B.precoverage X := by
     obtain ⟨hX, hComb⟩ := hEquiv
     cases hX
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   exact Precoverage.generate_mem_toGrothendieck hpre
 
@@ -152,25 +154,25 @@ theorem bot_mem_topology (Y : B.Schemes) (hY : IsEmpty (B.inclusion.obj Y)) :
     (⊥ : Sieve Y) ∈ B.topology Y := by
   have hEfp : IsFppfCovering (⟨Y, PreZeroHypercover.empty Y⟩ : Covering B.Schemes) := by
     change (PreZeroHypercover.empty Y).presieve₀.map B.inclusion ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj Y)
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj Y)
     rw [PreZeroHypercover.presieve₀_empty]
     simp only [Presieve.map_bot]
     have := hY
-    simpa [Scheme.fppfPrecoverage] using
-      (Scheme.bot_mem_precoverage (@Flat ⊓ @LocallyOfFinitePresentation) (B.inclusion.obj Y))
+    simpa [AlgebraicGeometry.Scheme.fppfPrecoverage] using
+      (AlgebraicGeometry.Scheme.bot_mem_precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) (B.inclusion.obj Y))
   simpa [PreZeroHypercover.presieve₀_empty] using
     B.generate_mem_topology (PreZeroHypercover.empty Y) hEfp
 
 /-- The empty sieve covers the empty scheme in a big fppf site. -/
-theorem bot_mem_topology_obj_contains_empty (hE : B.Contains (∅ : Scheme.{u})) :
+theorem bot_mem_topology_obj_contains_empty (hE : B.Contains (∅ : AlgebraicGeometry.Scheme.{u})) :
     (⊥ : Sieve (B.obj hE)) ∈ B.topology (B.obj hE) :=
-  B.bot_mem_topology (B.obj hE) (inferInstanceAs (IsEmpty (∅ : Scheme.{u})))
+  B.bot_mem_topology (B.obj hE) (inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u})))
 
 end BigFppfSite
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf site over `S` is essentially small. -/
 instance essentiallySmall : EssentiallySmall.{u} (BigFppfOver B S hS) := by
@@ -188,18 +190,18 @@ theorem subcanonical : (topology B S hS).Subcanonical :=
 /-- The empty scheme, as an object of the big fppf site over `S`. -/
 noncomputable def empty : BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage (X := B.obj B.contains_empty) (Y := B.obj hS)
-    (Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
+    (AlgebraicGeometry.Scheme.emptyTo (B.inclusion.obj (B.obj hS))))
 
 /-- The empty scheme is an initial object of the big fppf site over `S`. -/
 noncomputable def isInitialEmpty : IsInitial (empty B S hS) :=
-  Over.isInitialOfIsInitialLeft (Y := empty B S hS)
+  CategoryTheory.Over.isInitialOfIsInitialLeft (Y := empty B S hS)
     (isInitial_schemeBelow B (by
-      change IsInitial (∅ : Scheme.{u})
+      change IsInitial (∅ : AlgebraicGeometry.Scheme.{u})
       exact AlgebraicGeometry.emptyIsInitial))
 
 /-- The empty sieve is a covering sieve of an object of the big fppf site over `S` whose
 underlying scheme has no points. -/
-theorem bot_mem_topology {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem bot_mem_topology {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (Z : BigFppfOver B S hS) (hZ : IsEmpty ((toScheme B S hS).obj Z)) :
     (⊥ : Sieve Z) ∈ topology B S hS Z := by
   rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
@@ -212,8 +214,8 @@ theorem bot_mem_topology_of_left_eq_empty (T : BigFppfOver B S hS)
   bot_mem_topology T (by
     change IsEmpty (B.inclusion.obj T.left)
     rw [hT]
-    change IsEmpty (∅ : Scheme.{u})
-    exact (inferInstance : IsEmpty (∅ : Scheme.{u})))
+    change IsEmpty (∅ : AlgebraicGeometry.Scheme.{u})
+    exact (inferInstance : IsEmpty (∅ : AlgebraicGeometry.Scheme.{u})))
 
 /-- The empty sieve covers every initial object of the big fppf site over `S`. -/
 theorem bot_mem_topology_of_isInitial (T : BigFppfOver B S hS) (hT : IsInitial T) :
@@ -225,14 +227,15 @@ theorem bot_mem_topology_of_isInitial (T : BigFppfOver B S hS) (hT : IsInitial T
 /-- The inclusion of the big fppf site over `S` into all schemes is continuous for the fppf
 topology. -/
 theorem toScheme_isContinuous :
-    (toScheme B S hS).IsContinuous (topology B S hS) Scheme.fppfTopology := by
+    (toScheme B S hS).IsContinuous (topology B S hS) AlgebraicGeometry.Scheme.fppfTopology := by
   let := B.inclusion_isContinuous
   let : (Over.forget (B.obj hS)).IsContinuous (topology B S hS) B.topology := inferInstance
   exact Functor.isContinuous_comp (Over.forget (B.obj hS)) B.inclusion (topology B S hS)
-    B.topology Scheme.fppfTopology
+    B.topology AlgebraicGeometry.Scheme.fppfTopology
 
 end BigFppfOver
 
 end AlgebraicGeometry
 
 end
+end Stacks

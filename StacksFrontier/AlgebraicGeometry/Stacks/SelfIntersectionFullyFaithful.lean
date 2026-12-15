@@ -41,24 +41,26 @@ morphism universe `u`. The presheaf-level statements are therefore made for
 lift of `𝒳`, and carried down to `𝒳` along `CategoryTheory.BasedCategory.uliftDown`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.SelfIntersection
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {f : 𝒰.val ⥤ᵇ 𝒳.val}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 f).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- If for every test object `T` of the big fppf site the functor induced on the fibres over `T`
 by the canonical morphism of the presentation datum is full and faithful, then that canonical
@@ -66,19 +68,19 @@ morphism is fully faithful. The fibrewise full faithfulness is a hypothesis. -/
 theorem nonempty_fullyFaithful_canonicalMap_of_fiber
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val)
     (hfib : ∀ T : BigFppfOver B S hS,
-      (Functor.Fiber.mapOfComp
+      (CategoryTheory.Functor.Fiber.mapOfComp
           (Stack.quotientStack (selfIntersectionGroupoid eU eR (isFiberedInSetoids_source eU))).p
           𝒳.val.p
           (canonicalMapToStack eU eR (isFiberedInSetoids_source eU) h𝒳).toFunctor
           (canonicalMapToStack eU eR (isFiberedInSetoids_source eU) h𝒳).w T).Full ∧
-      (Functor.Fiber.mapOfComp
+      (CategoryTheory.Functor.Fiber.mapOfComp
           (Stack.quotientStack (selfIntersectionGroupoid eU eR (isFiberedInSetoids_source eU))).p
           𝒳.val.p
           (canonicalMapToStack eU eR (isFiberedInSetoids_source eU) h𝒳).toFunctor
           (canonicalMapToStack eU eR (isFiberedInSetoids_source eU) h𝒳).w T).Faithful) :
     Nonempty ((selfIntersectionPresentation eU eR h𝒳).canonicalMap.toFunctor.FullyFaithful) := by
   obtain ⟨hfull, hfaith⟩ :=
-    (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+    (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
       (Stack.quotientStack (selfIntersectionGroupoid eU eR (isFiberedInSetoids_source eU))).p
       𝒳.val.p
       (Stack.isFiberedInGroupoids_quotientStack _) 𝒳.isFiberedInGroupoids _
@@ -90,29 +92,29 @@ theorem nonempty_fullyFaithful_canonicalMap_of_fiber
 
 /-- The 1-morphism from the quotient prestack of the self-intersection groupoid to the universe
 lift of `𝒳` is a 1-morphism of fibred categories over the big fppf site. -/
-theorem isFibredOneMorphism_toStackUliftOfPointwise (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
-    (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibredOneMorphism
-      (stackUlift 𝒳).p (toStackUliftOfPointwise eU eR hsetU) :=
-  (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val
+theorem isFibredOneMorphism_toStackUliftOfPointwise (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
+    (CategoryTheory.Functor.IsFibredOneMorphism (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p
+      (stackUlift 𝒳).p (toStackUliftOfPointwise eU eR hsetU)) :=
+  (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val
     𝒳.isFiberedInGroupoids).isFibredOneMorphism (toStackUliftOfPointwise_comp eU eR hsetU)
 
 /-- The extension of the 1-morphism to the universe lift of `𝒳` along the stackification is a
 1-morphism of fibred categories over the big fppf site. -/
-theorem isFibredOneMorphism_canonicalMapUlift (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem isFibredOneMorphism_canonicalMapUlift (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     (h𝒳 : IsAlgebraicStack B S hS 𝒳.val) :
-    (Stack.quotientStack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibredOneMorphism
-      (stackUlift 𝒳).p (canonicalMapUlift eU eR hsetU h𝒳) :=
-  (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val
+    (CategoryTheory.Functor.IsFibredOneMorphism (Stack.quotientStack (selfIntersectionGroupoid eU eR hsetU)).p
+      (stackUlift 𝒳).p (canonicalMapUlift eU eR hsetU h𝒳)) :=
+  (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val
     𝒳.isFiberedInGroupoids).isFibredOneMorphism (canonicalMapUlift_comp_eq eU eR hsetU h𝒳)
 
 /-- The structure functor of the quotient prestack of a self-intersection groupoid is fibred. -/
-private theorem isFibered_quotientPrestack_p (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+private theorem isFibered_quotientPrestack_p (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibered :=
   (Stack.isFiberedInGroupoids_quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).isFibered
 
 /-- The structure functor of the universe lift of `𝒳` is fibred. -/
 private theorem isFibered_stackUlift_p : (stackUlift 𝒳).p.IsFibered :=
-  (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+  (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
 
 /-- If the 1-morphism from the pointwise groupoid fibration of the self-intersection groupoid to
 the universe lift of `𝒳` induces locally injective and locally surjective maps of morphism
@@ -120,12 +122,12 @@ presheaves, then the canonical morphism of the presentation datum is fully faith
 injectivity and local surjectivity, for objects of the fibres of the quotient prestack, are a
 hypothesis. -/
 theorem nonempty_fullyFaithful_canonicalMap_of_morPresheafMap
-    (hsetU : 𝒰.val.p.IsFiberedInSetoids) (h𝒳 : IsAlgebraicStack B S hS 𝒳.val)
+    (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) (h𝒳 : IsAlgebraicStack B S hS 𝒳.val)
     (hmor : haveI : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibered :=
         (Stack.isFiberedInGroupoids_quotientPrestack
           (selfIntersectionGroupoid eU eR hsetU)).isFibered
       haveI : (stackUlift 𝒳).p.IsFibered :=
-        (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+        (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
       ∀ (T : BigFppfOver B S hS)
         (x y : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.Fiber T),
         Presheaf.IsLocallyInjective ((BigFppfOver.topology B S hS).over T)
@@ -139,35 +141,35 @@ theorem nonempty_fullyFaithful_canonicalMap_of_morPresheafMap
   have hqfib := isFibered_stackUlift_p (𝒳 := 𝒳)
   have hG := Stack.isFibredOneMorphism_toQuotientStack (selfIntersectionGroupoid eU eR hsetU)
   have hH := isFibredOneMorphism_canonicalMapUlift eU eR hsetU h𝒳
-  have hFmor := Functor.Stackification.isLocallyBijective_morPresheafMap_of_natIso
+  have hFmor := CategoryTheory.Functor.Stackification.isLocallyBijective_morPresheafMap_of_natIso
     hG hH (BigFppfOver.topology B S hS)
     (isFibredOneMorphism_toStackUliftOfPointwise eU eR hsetU)
     (unitCanonicalMapUlift eU eR hsetU h𝒳)
     (isHomLift_unitCanonicalMapUlift_app eU eR hsetU h𝒳) hmor
   have hfull : (canonicalMapUlift eU eR hsetU h𝒳).Full :=
-    Functor.Stackification.full_of_extension hG hH (BigFppfOver.topology B S hS)
+    CategoryTheory.Functor.Stackification.full_of_extension hG hH (BigFppfOver.topology B S hS)
       (Stack.isLocallyBijective_toQuotientStack (selfIntersectionGroupoid eU eR hsetU))
       (Stack.essImage_toQuotientStack (selfIntersectionGroupoid eU eR hsetU)) hFmor
       (fun T x y => (Stack.isStack_quotientStack
         (selfIntersectionGroupoid eU eR hsetU)).isMorSheaf T x y)
       (fun T x y => (isStack_stackUlift h𝒳).isMorSheaf T x y)
   have hfaith : (canonicalMapUlift eU eR hsetU h𝒳).Faithful :=
-    Functor.Stackification.faithful_of_extension hG hH (BigFppfOver.topology B S hS)
+    CategoryTheory.Functor.Stackification.faithful_of_extension hG hH (BigFppfOver.topology B S hS)
       (Stack.isLocallyBijective_toQuotientStack (selfIntersectionGroupoid eU eR hsetU))
       (Stack.essImage_toQuotientStack (selfIntersectionGroupoid eU eR hsetU)) hFmor
       (fun T x y => (Stack.isStack_quotientStack
         (selfIntersectionGroupoid eU eR hsetU)).isMorSheaf T x y)
       (fun T x y => (isStack_stackUlift h𝒳).isMorSheaf T x y)
-  have hdfaith : (BasedCategory.uliftDown 𝒳.val :
+  have hdfaith : (CategoryTheory.BasedCategory.uliftDown 𝒳.val :
       (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).Faithful :=
-    ⟨fun {_ _} _ _ h => congrArg (BasedCategory.uliftUp 𝒳.val).map h⟩
-  have hdfull : (BasedCategory.uliftDown 𝒳.val :
+    ⟨fun {_ _} _ _ h => congrArg (CategoryTheory.BasedCategory.uliftUp 𝒳.val).map h⟩
+  have hdfull : (CategoryTheory.BasedCategory.uliftDown 𝒳.val :
       (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).Full :=
-    ⟨fun {_ _} ψ => ⟨(BasedCategory.uliftUp 𝒳.val).map ψ, rfl⟩⟩
+    ⟨fun {_ _} ψ => ⟨(CategoryTheory.BasedCategory.uliftUp 𝒳.val).map ψ, rfl⟩⟩
   have h1 : (selfIntersectionPresentation eU eR h𝒳).canonicalMap.toFunctor.Full :=
-    inferInstanceAs ((canonicalMapUlift eU eR hsetU h𝒳 ⋙ BasedCategory.uliftDown 𝒳.val).Full)
+    inferInstanceAs ((canonicalMapUlift eU eR hsetU h𝒳 ⋙ CategoryTheory.BasedCategory.uliftDown 𝒳.val).Full)
   have h2 : (selfIntersectionPresentation eU eR h𝒳).canonicalMap.toFunctor.Faithful :=
-    inferInstanceAs ((canonicalMapUlift eU eR hsetU h𝒳 ⋙ BasedCategory.uliftDown 𝒳.val).Faithful)
+    inferInstanceAs ((canonicalMapUlift eU eR hsetU h𝒳 ⋙ CategoryTheory.BasedCategory.uliftDown 𝒳.val).Faithful)
   exact ⟨Functor.FullyFaithful.ofFullyFaithful
     (selfIntersectionPresentation eU eR h𝒳).canonicalMap.toFunctor⟩
 
@@ -191,7 +193,7 @@ theorem isHomLift_targetHomBase {W V : BigFppfOver B S hS}
 
 /-- Two morphisms of the pointwise groupoid fibration with the same image in `𝒳` have the same
 base morphism. -/
-theorem base_eq_of_toStackOfPointwiseGroupoidMap_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem base_eq_of_toStackOfPointwiseGroupoidMap_eq (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u u' : X ⟶ Y)
     (h : toStackOfPointwiseGroupoidMap eU eR hsetU u =
       toStackOfPointwiseGroupoidMap eU eR hsetU u') : u.base = u'.base := by
@@ -207,7 +209,7 @@ theorem base_eq_of_toStackOfPointwiseGroupoidMap_eq (hsetU : 𝒰.val.p.IsFibere
 
 /-- Two morphisms of the pointwise groupoid fibration with the same base morphism and the same
 image in `𝒳` are equal. -/
-theorem toStackOfPointwiseGroupoidMap_injective_of_base_eq (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem toStackOfPointwiseGroupoidMap_injective_of_base_eq (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj} (u u' : X ⟶ Y) (hb : u.base = u'.base)
     (h : toStackOfPointwiseGroupoidMap eU eR hsetU u =
       toStackOfPointwiseGroupoidMap eU eR hsetU u') : u = u' := by
@@ -251,7 +253,7 @@ theorem toStackOfPointwiseGroupoidMap_injective_of_base_eq (hsetU : 𝒰.val.p.I
   rw [this]
 
 /-- **The 1-morphism from the pointwise groupoid fibration to `𝒳` is faithful.** -/
-theorem faithful_toStackOfPointwiseGroupoid (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem faithful_toStackOfPointwiseGroupoid (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor.Faithful where
   map_injective {_ _} u u' h :=
     toStackOfPointwiseGroupoidMap_injective_of_base_eq eU eR hsetU u u'
@@ -259,7 +261,7 @@ theorem faithful_toStackOfPointwiseGroupoid (hsetU : 𝒰.val.p.IsFiberedInSetoi
 
 /-- Every morphism of `𝒳` between the images of two objects of the pointwise groupoid fibration
 is the image of a morphism of that fibration. -/
-theorem exists_pointwiseHom_of_targetHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
+theorem exists_pointwiseHom_of_targetHom (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p))
     {X Y : (pointwiseFibration eU eR hsetU).obj}
     (φ : f.toFunctor.obj (representingObj eU X.fiber) ⟶
       f.toFunctor.obj (representingObj eU Y.fiber)) :
@@ -307,53 +309,53 @@ theorem exists_pointwiseHom_of_targetHom (hsetU : 𝒰.val.p.IsFiberedInSetoids)
   exact hfac
 
 /-- **The 1-morphism from the pointwise groupoid fibration to `𝒳` is full.** -/
-theorem full_toStackOfPointwiseGroupoid (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem full_toStackOfPointwiseGroupoid (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor.Full where
   map_surjective {_ _} φ := exists_pointwiseHom_of_targetHom eU eR hsetU φ
 
 /-- The universe lift `CategoryTheory.BasedCategory.uliftUp` of `𝒳` is faithful. -/
 theorem faithful_uliftUp :
-    (BasedCategory.uliftUp 𝒳.val : 𝒳.val.obj ⥤ (stackUlift 𝒳).obj).Faithful :=
+    (CategoryTheory.BasedCategory.uliftUp 𝒳.val : 𝒳.val.obj ⥤ (stackUlift 𝒳).obj).Faithful :=
   ⟨fun {_ _} _ _ h =>
-    congrArg (BasedCategory.uliftDown 𝒳.val : (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).map h⟩
+    congrArg (CategoryTheory.BasedCategory.uliftDown 𝒳.val : (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).map h⟩
 
 /-- The universe lift `CategoryTheory.BasedCategory.uliftUp` of `𝒳` is full. -/
 theorem full_uliftUp :
-    (BasedCategory.uliftUp 𝒳.val : 𝒳.val.obj ⥤ (stackUlift 𝒳).obj).Full :=
+    (CategoryTheory.BasedCategory.uliftUp 𝒳.val : 𝒳.val.obj ⥤ (stackUlift 𝒳).obj).Full :=
   ⟨fun {_ _} ψ =>
-    ⟨(BasedCategory.uliftDown 𝒳.val : (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).map ψ, rfl⟩⟩
+    ⟨(CategoryTheory.BasedCategory.uliftDown 𝒳.val : (stackUlift 𝒳).obj ⥤ 𝒳.val.obj).map ψ, rfl⟩⟩
 
 /-- **The 1-morphism from the pointwise groupoid fibration to the universe lift of `𝒳` is
 faithful.** -/
-theorem faithful_toStackUliftOfPointwise (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem faithful_toStackUliftOfPointwise (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (toStackUliftOfPointwise eU eR hsetU).Faithful := by
   have := faithful_toStackOfPointwiseGroupoid eU eR hsetU
   have := faithful_uliftUp (𝒳 := 𝒳)
   change ((Stack.quotientPrestackEquivalence (selfIntersectionGroupoid eU eR hsetU)).inverse ⋙
     (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor ⋙
-    BasedCategory.uliftUp 𝒳.val).Faithful
+    CategoryTheory.BasedCategory.uliftUp 𝒳.val).Faithful
   infer_instance
 
 /-- **The 1-morphism from the pointwise groupoid fibration to the universe lift of `𝒳` is
 full.** -/
-theorem full_toStackUliftOfPointwise (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem full_toStackUliftOfPointwise (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     (toStackUliftOfPointwise eU eR hsetU).Full := by
   have := full_toStackOfPointwiseGroupoid eU eR hsetU
   have := full_uliftUp (𝒳 := 𝒳)
   change ((Stack.quotientPrestackEquivalence (selfIntersectionGroupoid eU eR hsetU)).inverse ⋙
     (toStackOfPointwiseGroupoid eU eR hsetU).toFunctor ⋙
-    BasedCategory.uliftUp 𝒳.val).Full
+    CategoryTheory.BasedCategory.uliftUp 𝒳.val).Full
   infer_instance
 
 /-- Over every test object `T`, the map of morphism presheaves induced by the 1-morphism from the
 pointwise groupoid fibration to the universe lift of `𝒳`, between any two objects of the fibre of
 the quotient prestack over `T`, is an isomorphism of presheaves. -/
-theorem isIso_morPresheafMap_toStackUliftOfPointwise (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+theorem isIso_morPresheafMap_toStackUliftOfPointwise (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     haveI : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibered :=
         (Stack.isFiberedInGroupoids_quotientPrestack
           (selfIntersectionGroupoid eU eR hsetU)).isFibered
     haveI : (stackUlift 𝒳).p.IsFibered :=
-        (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+        (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
       ∀ (T : BigFppfOver B S hS)
         (x y : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.Fiber T),
         IsIso ((isFibredOneMorphism_toStackUliftOfPointwise eU eR hsetU).morPresheafMap x y) := by
@@ -362,7 +364,7 @@ theorem isIso_morPresheafMap_toStackUliftOfPointwise (hsetU : 𝒰.val.p.IsFiber
   have := full_toStackUliftOfPointwise eU eR hsetU
   have := faithful_toStackUliftOfPointwise eU eR hsetU
   intro T x y
-  exact Comma.isIso_morPresheafMap_of_fullyFaithful
+  exact CategoryTheory.Comma.isIso_morPresheafMap_of_fullyFaithful
     (isFibredOneMorphism_toStackUliftOfPointwise eU eR hsetU) x y
 
 /-- Over every test object `T`, the map of morphism presheaves induced by the 1-morphism from the
@@ -370,12 +372,12 @@ pointwise groupoid fibration to the universe lift of `𝒳`, between any two obj
 the quotient prestack over `T`, is locally injective and locally surjective for the fppf
 topology. -/
 theorem isLocallyBijective_morPresheafMap_toStackUliftOfPointwise
-    (hsetU : 𝒰.val.p.IsFiberedInSetoids) :
+    (hsetU : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰.val.p)) :
     haveI : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.IsFibered :=
         (Stack.isFiberedInGroupoids_quotientPrestack
           (selfIntersectionGroupoid eU eR hsetU)).isFibered
     haveI : (stackUlift 𝒳).p.IsFibered :=
-        (BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
+        (CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒳.val 𝒳.isFiberedInGroupoids).isFibered
       ∀ (T : BigFppfOver B S hS)
         (x y : (Stack.quotientPrestack (selfIntersectionGroupoid eU eR hsetU)).p.Fiber T),
         Presheaf.IsLocallyInjective ((BigFppfOver.topology B S hS).over T)
@@ -400,3 +402,4 @@ theorem nonempty_fullyFaithful_canonicalMap (h𝒳 : IsAlgebraicStack B S hS �
 end AlgebraicGeometry.Stack.SelfIntersection
 
 end
+end Stacks

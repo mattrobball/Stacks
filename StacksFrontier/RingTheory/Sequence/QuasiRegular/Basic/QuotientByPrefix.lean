@@ -81,7 +81,7 @@ form of the statement the embedding is `j ↦ i + j`.
 
 namespace Stacks.QuasiregularSequence.ModPrefix
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 section Bridge
 
@@ -447,8 +447,8 @@ an `M`-quasi-regular sequence in `R`. For any `i`, the images `f̄_{i+1}, …, f
 elements in `R̄ = R/(f_1, …, f_i)` form an `M̄`-quasi-regular sequence, where
 `M̄ = M/(f_1, …, f_i)M`. -/
 public theorem solution {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {rs : List R}
-    (reg : IsQuasiRegular M rs) (i : ℕ) :
-    IsQuasiRegular (M ⧸ (Ideal.ofList (rs.take i) • ⊤ : Submodule R M))
+    (reg : RingTheory.Sequence.IsQuasiRegular M rs) (i : ℕ) :
+    RingTheory.Sequence.IsQuasiRegular (M ⧸ (Ideal.ofList (rs.take i) • ⊤ : Submodule R M))
       ((rs.drop i).map (Ideal.Quotient.mk (Ideal.ofList (rs.take i)))) := by
   classical
   have hlen :
@@ -551,9 +551,9 @@ an `M`-quasi-regular sequence in `R`. For any `i`, the images `f̄_{i+1}, …, f
 elements in `R̄ = R/(f_1, …, f_i)` form an `M̄`-quasi-regular sequence, where
 `M̄ = M/(f_1, …, f_i)M`. -/
 @[stacks 061R]
-public theorem IsQuasiRegular.quasiRegular_drop_mod_prev {R M : Type*} [CommRing R]
-    [AddCommGroup M] [Module R M] {rs : List R} (reg : IsQuasiRegular M rs) (i : ℕ) :
-    IsQuasiRegular (M ⧸ (Ideal.ofList (rs.take i) • ⊤ : Submodule R M))
+public theorem _root_.Stacks.RingTheory.Sequence.IsQuasiRegular.quasiRegular_drop_mod_prev {R M : Type*} [CommRing R]
+    [AddCommGroup M] [Module R M] {rs : List R} (reg : Stacks.RingTheory.Sequence.IsQuasiRegular M rs) (i : ℕ) :
+    Stacks.RingTheory.Sequence.IsQuasiRegular (M ⧸ (Ideal.ofList (rs.take i) • ⊤ : Submodule R M))
       ((rs.drop i).map (Ideal.Quotient.mk (Ideal.ofList (rs.take i)))) :=
   Stacks.QuasiregularSequence.ModPrefix.solution reg i
 

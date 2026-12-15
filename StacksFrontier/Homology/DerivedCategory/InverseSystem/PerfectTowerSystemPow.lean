@@ -56,7 +56,7 @@ public theorem baseChange_limMap_eq_conj :
   simp [LinearEquiv.baseChange, E]
 
 /-- Conjugation by a linear equivalence commutes with powers. -/
-public theorem _root_.LinearEquiv.conj_pow {R M N : Type*} [CommSemiring R] [AddCommMonoid M]
+public theorem _root_.Stacks.LinearEquiv.conj_pow {R M N : Type*} [CommSemiring R] [AddCommMonoid M]
     [Module R M] [AddCommMonoid N] [Module R N] (g : M ≃ₗ[R] N) (φ : Module.End R M) (m : ℕ) :
     g.conj φ ^ m = g.conj (φ ^ m) := by
   induction m with

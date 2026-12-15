@@ -338,7 +338,7 @@ noncomputable def affinePullbackSectionsIso (R S : CommRingCat.{u}) (f : R ⟶ S
   let eG : tilde ((moduleSpecΓFunctor (R := R)).obj G) ≅ G :=
     @CategoryTheory.asIso (Spec R).Modules (inferInstance : Category (Spec R).Modules)
       _ _ (Scheme.Modules.fromTildeΓ G) (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
-  let eT := (pullbackTildeIso R S f).app (moduleSpecΓFunctor.obj G)
+  let eT := (AlgebraicGeometry.pullbackTildeIso R S f).app (moduleSpecΓFunctor.obj G)
   let e := (Scheme.Modules.pullback (Spec.map f)).mapIso eG.symm ≪≫ eT
   exact (tilde.isoTop ((ModuleCat.extendScalars f.hom).obj
       ((moduleSpecΓFunctor (R := R)).obj G))) ≪≫
@@ -359,7 +359,7 @@ lemma affinePullbackSectionsIso_hom_one_tmul (R S : CommRingCat.{u})
     @CategoryTheory.asIso (Spec R).Modules (inferInstance : Category (Spec R).Modules)
       _ _ (Scheme.Modules.fromTildeΓ G)
       (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G)
-  let eT := (pullbackTildeIso R S f).app M
+  let eT := (AlgebraicGeometry.pullbackTildeIso R S f).app M
   let e := (Scheme.Modules.pullback (Spec.map f)).mapIso eG.symm ≪≫ eT
   have hΓ' (x : M) :
       (eG.hom.app ⊤) (tilde.toOpen M ⊤ x) = x := by
@@ -383,9 +383,9 @@ lemma affinePullbackSectionsIso_hom_one_tmul (R S : CommRingCat.{u})
         Scheme.Modules.Hom.id_app] at hi'
       exact hi'
     have hright : (eT.hom.app ⊤) w = z := by
-      change ((pullbackTildeIso R S f).hom.app M).val.app
+      change ((AlgebraicGeometry.pullbackTildeIso R S f).hom.app M).val.app
         (.op ⊤) _ = _
-      exact pullbackTildeIso_hom_app_unit_toOpen R S f M m
+      exact AlgebraicGeometry.pullbackTildeIso_hom_app_unit_toOpen R S f M m
     exact hleft.trans hright.symm
   change (moduleSpecΓFunctor (R := S)).map e.symm.hom
       ((tilde.isoTop ((ModuleCat.extendScalars f.hom).obj M)).hom

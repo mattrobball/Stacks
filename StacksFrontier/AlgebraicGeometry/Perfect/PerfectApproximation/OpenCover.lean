@@ -39,14 +39,14 @@ The extension is `Rj_{A,*} p`. Its restriction to `B` vanishes by base change to
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.Duality.QcqsGeneration Stacks.Duality.SupportedGeneration ZeroObject
-open CategoryTheory.ObjectProperty (isIso_map_unit_of_isIso_counit)
+open _root_.Stacks.CategoryTheory.ObjectProperty (isIso_map_unit_of_isIso_counit)
 
 universe w u
 
@@ -57,14 +57,14 @@ namespace Stacks.Duality.OpenImmersion
 /-- **Restriction along a composite of open immersions is restriction along the two in turn.** -/
 def derivedRestrictCompIso {W U Y : Scheme.{u}} (f : W ⟶ U) (g : U ⟶ Y) [IsOpenImmersion f]
     [IsOpenImmersion g] : derivedRestrict (f ≫ g) ≅ derivedRestrict g ⋙ derivedRestrict f :=
-  Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorComp f g) ≪≫
+  CategoryTheory.Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorComp f g) ≪≫
     (Stacks.DerivedQCoh.mapDerivedCategoryComp (Scheme.Modules.restrictFunctor g)
       (Scheme.Modules.restrictFunctor f))
 
 /-- Restriction along equal open immersions. -/
 def derivedRestrictCongr {U Y : Scheme.{u}} {f g : U ⟶ Y} [IsOpenImmersion f]
     [IsOpenImmersion g] (h : f = g) : derivedRestrict f ≅ derivedRestrict g :=
-  Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorCongr h)
+  CategoryTheory.Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorCongr h)
 
 /-- **The stalks of the cohomology sheaves of a restriction.** For an open immersion `j : U ⟶ Y`
 and `x ∈ U`, the stalk at `x` of `Hⁱ(K|_U)` is the stalk at `j x` of `Hⁱ(K)`. -/
@@ -77,7 +77,7 @@ def stalkHomologyDerivedRestrictIso {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImme
       TopCat.Presheaf.stalk (X := Y)
         (((DerivedCategory.homologyFunctor Y.Modules i).obj K).val.presheaf) (j x) :=
   (Scheme.Modules.toPresheaf U ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).mapIso
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso i).app K) ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) i)).app K) ≪≫
     (Scheme.Modules.restrictStalkNatIso j x).app _
 
 /-- A cohomology sheaf of `D(𝒪_U)` vanishes exactly when all of its stalks do. -/

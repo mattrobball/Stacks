@@ -72,9 +72,10 @@ source's "equidimensional of dimension `1`" in the sense of [Stacks, Tag 0058].
 * [Stacks Project, Tag 0058](https://stacks.math.columbia.edu/tag/0058)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -124,13 +125,14 @@ theorem TopologicalSpace.Equidimensional.of_forall_topologicalKrullDim_eq {T : T
   fun _ hA _ hB => (h _ hA).trans (h _ hB).symm
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable (k : Type u) [Field k] {Z : Scheme.{u}}
-  (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+  (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
 
 /-! ### Tag 0BYB -/
 
@@ -207,3 +209,4 @@ theorem projectivePlane_exists_homogeneous_eq_idealOfClosedSubscheme
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

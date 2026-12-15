@@ -34,9 +34,11 @@ after restricting scalars to `Λ[H]`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped MonoidAlgebra
 
 namespace Module.Projective
+open scoped _root_.Module _root_.Module.Projective
 
 variable (R S : Type*) [Semiring R] [Semiring S] [Module R S]
 
@@ -61,6 +63,7 @@ theorem trans_of_isScalarTower (M : Type*) [AddCommMonoid M] [Module S M] [Modul
 end Module.Projective
 
 namespace Subgroup
+open scoped _root_.Subgroup
 
 variable {G : Type*} [Group G] (H : Subgroup G)
 
@@ -112,7 +115,7 @@ namespace MonoidAlgebra
 
 /-- An element of a group algebra over a finite monoid is the sum of its monomials. -/
 theorem eq_sum_single_coeff (Λ : Type*) [Ring Λ] (G : Type*) [Monoid G] [Fintype G]
-    (a : Λ[G]) : a = ∑ g, single g (a.coeff g) := by
+    (a : Λ[G]) : a = ∑ g, MonoidAlgebra.single g (a.coeff g) := by
   classical
   ext g
   simp
@@ -122,9 +125,9 @@ variable (Λ : Type*) [Ring Λ] {G : Type*} [Group G] (H : Subgroup G)
 /-- The map `Λ[H] → Λ[G]` induced by the inclusion `H → G` commutes with scalar multiplication by
 `Λ`. -/
 theorem mapDomainRingHom_smul (r : Λ) (b : Λ[H]) :
-    mapDomainRingHom Λ H.subtype (r • b) = r • mapDomainRingHom Λ H.subtype b := by
+    MonoidAlgebra.mapDomainRingHom Λ H.subtype (r • b) = r • MonoidAlgebra.mapDomainRingHom Λ H.subtype b := by
   ext g
-  simp [mapDomainRingHom]
+  simp [MonoidAlgebra.mapDomainRingHom]
 
 section
 
@@ -133,7 +136,7 @@ variable [Fintype H]
 /-- The coefficients of an element of `Λ[G]` along the left `H`-orbit of `k`, assembled into
 an element of `Λ[H]`. -/
 noncomputable def subgroupCoeff (k : G) (a : Λ[G]) : Λ[H] :=
-  ∑ h : H, single h (a.coeff ((h : G) * k))
+  ∑ h : H, MonoidAlgebra.single h (a.coeff ((h : G) * k))
 
 /-- The coefficient of `subgroupCoeff Λ H k a` at `h` is the coefficient of `a` at `h * k`. -/
 @[simp]
@@ -157,21 +160,21 @@ theorem subgroupCoeff_smul (k : G) (r : Λ) (a : Λ[G]) :
 
 /-- The image of `subgroupCoeff Λ H k a` in `Λ[G]` is `∑ h : H, single h (a.coeff (h * k))`. -/
 theorem mapDomainRingHom_subgroupCoeff (k : G) (a : Λ[G]) :
-    mapDomainRingHom Λ H.subtype (subgroupCoeff Λ H k a) =
-      ∑ h : H, single (h : G) (a.coeff ((h : G) * k)) := by
-  simp [subgroupCoeff, map_sum, mapDomainRingHom]
+    MonoidAlgebra.mapDomainRingHom Λ H.subtype (subgroupCoeff Λ H k a) =
+      ∑ h : H, MonoidAlgebra.single (h : G) (a.coeff ((h : G) * k)) := by
+  simp [subgroupCoeff, map_sum, MonoidAlgebra.mapDomainRingHom]
 
 /-- The orbit coefficients are linear over the subgroup algebra. -/
 theorem subgroupCoeff_mul (k : G) (b : Λ[H]) (a : Λ[G]) :
-    subgroupCoeff Λ H k (mapDomainRingHom Λ H.subtype b * a) =
+    subgroupCoeff Λ H k (MonoidAlgebra.mapDomainRingHom Λ H.subtype b * a) =
       b * subgroupCoeff Λ H k a := by
   classical
   induction b using MonoidAlgebra.induction_on with
   | of h₀ =>
       ext h
-      rw [MonoidAlgebra.of_apply, show mapDomainRingHom Λ H.subtype (single h₀ (1 : Λ)) =
-        single (h₀ : G) (1 : Λ) from mapDomain_single]
-      simp only [coeff_subgroupCoeff, coeff_single_mul_apply, one_mul,
+      rw [MonoidAlgebra.of_apply, show MonoidAlgebra.mapDomainRingHom Λ H.subtype (MonoidAlgebra.single h₀ (1 : Λ)) =
+        MonoidAlgebra.single (h₀ : G) (1 : Λ) from MonoidAlgebra.mapDomain_single]
+      simp only [coeff_subgroupCoeff, MonoidAlgebra.coeff_single_mul_apply, one_mul,
         Subgroup.coe_mul, Subgroup.coe_inv]
       rw [mul_assoc]
   | add b c hb hc => rw [map_add, add_mul, subgroupCoeff_add, hb, hc, add_mul]
@@ -183,15 +186,15 @@ end
 /-- The group algebra of a finite group is projective as a module over the group algebra of a
 subgroup, the module structure being restriction of scalars along the inclusion. -/
 theorem projective_restrictScalars_subgroup [Finite G] :
-    letI : Module Λ[H] Λ[G] := Module.compHom _ (mapDomainRingHom Λ H.subtype)
+    letI : Module Λ[H] Λ[G] := Module.compHom _ (MonoidAlgebra.mapDomainRingHom Λ H.subtype)
     Module.Projective Λ[H] Λ[G] := by
   classical
-  let : Module Λ[H] Λ[G] := Module.compHom _ (mapDomainRingHom Λ H.subtype)
+  let : Module Λ[H] Λ[G] := Module.compHom _ (MonoidAlgebra.mapDomainRingHom Λ H.subtype)
   let : Fintype G := Fintype.ofFinite G
   let : Fintype H := Fintype.ofFinite H
   let : Fintype (Quotient (QuotientGroup.rightRel H)) :=
     Quotient.fintype (QuotientGroup.rightRel H)
-  have hsmul : ∀ (b : Λ[H]) (x : Λ[G]), b • x = mapDomainRingHom Λ H.subtype b * x :=
+  have hsmul : ∀ (b : Λ[H]) (x : Λ[G]), b • x = MonoidAlgebra.mapDomainRingHom Λ H.subtype b * x :=
     fun _ _ => rfl
   let i : Λ[G] →ₗ[Λ[H]] (Quotient (QuotientGroup.rightRel H) → Λ[H]) :=
     { toFun := fun a q => subgroupCoeff Λ H (Quotient.out q) a
@@ -201,27 +204,28 @@ theorem projective_restrictScalars_subgroup [Finite G] :
         rw [hsmul]
         exact subgroupCoeff_mul Λ H _ b a }
   let s : (Quotient (QuotientGroup.rightRel H) → Λ[H]) →ₗ[Λ[H]] Λ[G] :=
-    { toFun := fun x => ∑ q, mapDomainRingHom Λ H.subtype (x q) * single (Quotient.out q) 1
+    { toFun := fun x => ∑ q, MonoidAlgebra.mapDomainRingHom Λ H.subtype (x q) * MonoidAlgebra.single (Quotient.out q) 1
       map_add' := fun x y => by
         simp only [Pi.add_apply, map_add, add_mul]
         exact Finset.sum_add_distrib
       map_smul' := fun b x => by
-        change (∑ q, mapDomainRingHom Λ H.subtype (b * x q) * single (Quotient.out q) 1) =
-          mapDomainRingHom Λ H.subtype b *
-            ∑ q, mapDomainRingHom Λ H.subtype (x q) * single (Quotient.out q) 1
+        change (∑ q, MonoidAlgebra.mapDomainRingHom Λ H.subtype (b * x q) * MonoidAlgebra.single (Quotient.out q) 1) =
+          MonoidAlgebra.mapDomainRingHom Λ H.subtype b *
+            ∑ q, MonoidAlgebra.mapDomainRingHom Λ H.subtype (x q) * MonoidAlgebra.single (Quotient.out q) 1
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun q _ => by rw [map_mul, mul_assoc] }
   refine Module.Projective.of_split i s (LinearMap.ext fun a => ?_)
-  change (∑ q, mapDomainRingHom Λ H.subtype (subgroupCoeff Λ H (Quotient.out q) a) *
-    single (Quotient.out q) 1) = a
+  change (∑ q, MonoidAlgebra.mapDomainRingHom Λ H.subtype (subgroupCoeff Λ H (Quotient.out q) a) *
+    MonoidAlgebra.single (Quotient.out q) 1) = a
   calc
     _ = ∑ q : Quotient (QuotientGroup.rightRel H), ∑ h : H,
-        single ((h : G) * Quotient.out q) (a.coeff ((h : G) * Quotient.out q)) := by
+        MonoidAlgebra.single ((h : G) * Quotient.out q) (a.coeff ((h : G) * Quotient.out q)) := by
       refine Finset.sum_congr rfl fun q _ => ?_
       rw [mapDomainRingHom_subgroupCoeff, Finset.sum_mul]
-      exact Finset.sum_congr rfl fun h _ => by rw [single_mul_single, mul_one]
-    _ = ∑ g : G, single g (a.coeff g) :=
-      Subgroup.sum_coset_representatives H fun g => single g (a.coeff g)
+      exact Finset.sum_congr rfl fun h _ => by rw [MonoidAlgebra.single_mul_single, mul_one]
+    _ = ∑ g : G, MonoidAlgebra.single g (a.coeff g) :=
+      Subgroup.sum_coset_representatives H fun g => MonoidAlgebra.single g (a.coeff g)
     _ = a := (eq_sum_single_coeff Λ G a).symm
 
 end MonoidAlgebra
+end Stacks

@@ -155,12 +155,12 @@ attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardCont
   SheafOfModules.overFunctor
   SheafOfModules.toSheaf
   SheafOfModules.forget
-  structureSheafRing
-  RingedSpaceModuleAdjunction.modulePushforward
-  _root_.internalHom
-  _root_.internalHomObj
-  _root_.restrFun
-  _root_.ORestr
+  Stacks.structureSheafRing
+  Stacks.RingedSpaceModuleAdjunction.modulePushforward
+  Stacks.internalHom
+  Stacks.internalHomObj
+  Stacks.restrFun
+  Stacks.ORestr
   Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor
 
 
@@ -170,10 +170,10 @@ namespace Stacks.PresheafOfModules.InternalHom
 morphism that section is: its component at an object `W ⟶ V` of the slice site over `V` is the
 component of the original at the composite `W ⟶ U`. -/
 theorem internalHom_map_app_apply {C : Type u} [Category.{u} C] (O : Cᵒᵖ ⥤ CommRingCat.{u})
-    (F G : _root_.PresheafOfModules.{u} (_root_.Oforget O)) {V U : C} (f : V ⟶ U)
-    (α : (_root_.restrFun O U).obj F ⟶ (_root_.restrFun O U).obj G) (W : Over V)
-    (y : ((_root_.restrFun O V).obj F).obj (op W)) :
-    _root_.PresheafOfModules.Hom.app ((_root_.internalHom O F G).map f.op α) (op W) y =
+    (F G : _root_.PresheafOfModules.{u} (Oforget O)) {V U : C} (f : V ⟶ U)
+    (α : (restrFun O U).obj F ⟶ (restrFun O U).obj G) (W : Over V)
+    (y : ((restrFun O V).obj F).obj (op W)) :
+    _root_.PresheafOfModules.Hom.app ((internalHom O F G).map f.op α) (op W) y =
       _root_.PresheafOfModules.Hom.app α (op (Over.mk (W.hom ≫ f))) y :=
   rfl
 
@@ -199,10 +199,10 @@ precomposition with the restriction of the inducing morphism. -/
 theorem internalHomPrecomp_val_app
     {F F' : _root_.SheafOfModules.{u} (Tensor.ringSheaf O)} (f : F ⟶ F')
     (G : _root_.SheafOfModules.{u} (Tensor.ringSheaf O)) (U : C)
-    (α : (_root_.restrFun O.obj U).obj F'.val ⟶
-      (_root_.restrFun O.obj U).obj G.val) :
+    (α : (restrFun O.obj U).obj F'.val ⟶
+      (restrFun O.obj U).obj G.val) :
     ((internalHomPrecomp J O f G).val.app (op U)).hom α =
-      (_root_.restrFun O.obj U).map f.val ≫ α :=
+      (restrFun O.obj U).map f.val ≫ α :=
   rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
@@ -211,10 +211,10 @@ postcomposition with the restriction of the inducing morphism. -/
 theorem internalHomSecondFunctor_map_val_app
     (F : _root_.SheafOfModules.{u} (Tensor.ringSheaf O))
     {G G' : _root_.SheafOfModules.{u} (Tensor.ringSheaf O)} (g : G ⟶ G') (U : C)
-    (α : (_root_.restrFun O.obj U).obj F.val ⟶
-      (_root_.restrFun O.obj U).obj G.val) :
+    (α : (restrFun O.obj U).obj F.val ⟶
+      (restrFun O.obj U).obj G.val) :
     (((internalHomSecondFunctor.{u, u, u, u} J O F).map g).val.app (op U)).hom α =
-      α ≫ (_root_.restrFun O.obj U).map g.val :=
+      α ≫ (restrFun O.obj U).map g.val :=
   rfl
 
 end Stacks.SheafOfModules.InternalHom
@@ -302,37 +302,37 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.InternalHom
 
-variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+variable (S : Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The preimage in `Z` of an open subset of `X` along a closed quotient morphism.  Sections of
 a pushforward over `U` are sections over this open. -/
-abbrev openPreimage (U : Opens S.X) : Opens S.Z := (opensMap S.i).obj U
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.openPreimage (U : Opens S.X) : Opens S.Z := (Stacks.RingedSpaceModuleAdjunction.opensMap S.i).obj U
 
 /-- Taking preimages along `i` preserves inclusions of opens. -/
-theorem openPreimage_le_openPreimage {U V : Opens S.X} (hVU : V ≤ U) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.openPreimage_le_openPreimage {U V : Opens S.X} (hVU : V ≤ U) :
     S.openPreimage V ≤ S.openPreimage U :=
-  leOfHom ((opensMap S.i).map (homOfLE hVU))
+  leOfHom ((Stacks.RingedSpaceModuleAdjunction.opensMap S.i).map (homOfLE hVU))
 
 /-- **Stacks 0E2I, underived form.** The internal Hom out of a pushforward along a closed
 quotient morphism of ringed spaces: the natural identification
 `Hom_{𝒪_X}(i_*N, -) ≅ i_* Hom_{𝒪_Z}(N, ℰom(𝒪_Z, -))`, together with its naturality in the
 `𝒪_Z`-module `N`. -/
-structure PushforwardInternalHom where
+structure _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom where
   /-- The identification of `Hom_{𝒪_X}(i_*N, -)` with `i_* Hom_{𝒪_Z}(N, ℰom(𝒪_Z, -))`, as an
   isomorphism of functors on `𝒪_X`-modules. -/
-  iso : ∀ N : SheafOfModules.{u} (structureSheafRing S.Z),
+  iso : ∀ N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z),
     internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology S.X.carrier) S.X.sheaf
-        ((modulePushforward S.i).obj N) ≅
+        ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N) ≅
       (S.sheafHomExactSupport ⋙
           internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology S.Z.carrier)
-            S.Z.sheaf N) ⋙ modulePushforward S.i
+            S.Z.sheaf N) ⋙ Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i
   /-- The identification is natural in the contravariant variable: precomposing with `i_*g` on
   the left corresponds to precomposing with `g` on the right. -/
-  natural : ∀ {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N')
-      (F : SheafOfModules.{u} (structureSheafRing S.X)),
+  natural : ∀ {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N')
+      (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)),
     internalHomPrecomp (Opens.grothendieckTopology S.X.carrier) S.X.sheaf
-        ((modulePushforward S.i).map g) F ≫ (iso N).hom.app F =
-      (iso N').hom.app F ≫ (modulePushforward S.i).map
+        ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).map g) F ≫ (iso N).hom.app F =
+      (iso N').hom.app F ≫ (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).map
         (internalHomPrecomp (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf g
           (S.sheafHomExactSupport.obj F))
 
@@ -341,12 +341,12 @@ namespace PushforwardInternalHom
 variable {S}
 
 /-- The inverse of the underived identification is natural in the contravariant variable. -/
-theorem natural_inv (h : S.PushforwardInternalHom)
-    {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N')
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.natural_inv (h : S.PushforwardInternalHom)
+    {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N')
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :
     (h.iso N').inv.app F ≫ internalHomPrecomp (Opens.grothendieckTopology S.X.carrier)
-          S.X.sheaf ((modulePushforward S.i).map g) F =
-      (modulePushforward S.i).map
+          S.X.sheaf ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).map g) F =
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).map
           (internalHomPrecomp (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf g
             (S.sheafHomExactSupport.obj F)) ≫ (h.iso N).inv.app F :=
   ((h.iso N').app F).inv_comp_eq.mpr
@@ -357,9 +357,9 @@ theorem natural_inv (h : S.PushforwardInternalHom)
 morphism `N|_{i^{-1}U} ⟶ ℰom(𝒪_Z, F)|_{i^{-1}U}` of `𝒪_Z`-modules on the opens contained in
 `i^{-1}U`.  This is where sections of an internal Hom being morphisms of restrictions is
 used. -/
-def sliceEquiv (h : S.PushforwardInternalHom) (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) (U : Opens S.X) :
-    (((modulePushforward S.i).obj N).over U ⟶ F.over U) ≃+
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv (h : S.PushforwardInternalHom) (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (U : Opens S.X) :
+    (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N).over U ⟶ F.over U) ≃+
       (N.over (S.openPreimage U) ⟶
         (S.sheafHomExactSupport.obj F).over (S.openPreimage U)) where
   toFun w := ⟨(((h.iso N).hom.app F).val.app (op U)).hom w.val⟩
@@ -373,18 +373,18 @@ def sliceEquiv (h : S.PushforwardInternalHom) (N : SheafOfModules.{u} (structure
 
 /-- On the underlying morphisms of presheaves of modules, the identification of sections is the
 underived identification evaluated at `U`. -/
-theorem sliceEquiv_val (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) (U : Opens S.X)
-    (w : ((modulePushforward S.i).obj N).over U ⟶ F.over U) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_val (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (U : Opens S.X)
+    (w : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N).over U ⟶ F.over U) :
     (h.sliceEquiv N F U w).val = (((h.iso N).hom.app F).val.app (op U)).hom w.val :=
   rfl
 
 /-- On the underlying morphisms of presheaves of modules, the inverse identification of sections
 is the inverse of the underived identification evaluated at `U`. -/
-theorem sliceEquiv_symm_val (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_val (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X))
     (U : Opens S.X)
     (z : N.over (S.openPreimage U) ⟶
       (S.sheafHomExactSupport.obj F).over (S.openPreimage U)) :
@@ -393,9 +393,9 @@ theorem sliceEquiv_symm_val (h : S.PushforwardInternalHom)
 
 /-- The inverse identification of sections turns postcomposition with `ℰom(𝒪_Z, f)` into
 postcomposition with `f`. -/
-theorem sliceEquiv_symm_comp (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    {F F' : SheafOfModules.{u} (structureSheafRing S.X)} (f : F ⟶ F') (U : Opens S.X)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_comp (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    {F F' : SheafOfModules.{u} (Stacks.structureSheafRing S.X)} (f : F ⟶ F') (U : Opens S.X)
     (z : N.over (S.openPreimage U) ⟶
       (S.sheafHomExactSupport.obj F).over (S.openPreimage U)) :
     (h.sliceEquiv N F' U).symm
@@ -406,20 +406,20 @@ theorem sliceEquiv_symm_comp (h : S.PushforwardInternalHom)
 
 /-- The inverse identification of sections turns precomposition with `g` into precomposition
 with `i_*g`. -/
-theorem sliceEquiv_symm_precomp (h : S.PushforwardInternalHom)
-    {N N' : SheafOfModules.{u} (structureSheafRing S.Z)} (g : N ⟶ N')
-    (F : SheafOfModules.{u} (structureSheafRing S.X)) (U : Opens S.X)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_precomp (h : S.PushforwardInternalHom)
+    {N N' : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)} (g : N ⟶ N')
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (U : Opens S.X)
     (z : N'.over (S.openPreimage U) ⟶
       (S.sheafHomExactSupport.obj F).over (S.openPreimage U)) :
     (h.sliceEquiv N F U).symm (g.over (S.openPreimage U) ≫ z) =
-      ((modulePushforward S.i).map g).over U ≫ (h.sliceEquiv N' F U).symm z :=
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).map g).over U ≫ (h.sliceEquiv N' F U).symm z :=
   SheafOfModules.hom_ext
     (congrArg (fun t : _ ⟶ _ => (t.val.app (op U)).hom z.val) (h.natural_inv g F)).symm
 
 /-- The inverse identification of sections commutes with the action of the units of `ℤ`. -/
-theorem sliceEquiv_symm_units_smul (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_units_smul (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X))
     (U : Opens S.X) (c : ℤˣ)
     (z : N.over (S.openPreimage U) ⟶
       (S.sheafHomExactSupport.obj F).over (S.openPreimage U)) :
@@ -430,24 +430,24 @@ theorem sliceEquiv_symm_units_smul (h : S.PushforwardInternalHom)
 
 /-- The inverse identification of sections is compatible with restriction to a smaller open:
 two sections agreeing after restriction have identifications agreeing after restriction. -/
-theorem inv_app_app_restrict (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.inv_app_app_restrict (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X))
     {U V : Opens S.X} (hVU : V ≤ U)
-    (zU : ((modulePushforward S.i).obj
+    (zU : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj
       ((Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
         (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf N).obj
           (S.sheafHomExactSupport.obj F))).val.obj (op U))
-    (zV : ((modulePushforward S.i).obj
+    (zV : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj
       ((Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
         (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf N).obj
           (S.sheafHomExactSupport.obj F))).val.obj (op V))
-    (hz : (((modulePushforward S.i).obj
+    (hz : (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj
       ((Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
         (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf N).obj
           (S.sheafHomExactSupport.obj F))).val.map (homOfLE hVU).op) zU = zV)
     {W : Opens S.X} (hWV : W ≤ V)
-    (x : ((modulePushforward S.i).obj N).val.obj (op W)) :
+    (x : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N).val.obj (op W)) :
     PresheafOfModules.Hom.app ((((h.iso N).inv.app F).val.app (op U)) zU)
         (op (Over.mk (homOfLE (le_trans hWV hVU)))) x =
       PresheafOfModules.Hom.app ((((h.iso N).inv.app F).val.app (op V)) zV)
@@ -458,24 +458,24 @@ theorem inv_app_app_restrict (h : S.PushforwardInternalHom)
       (PresheafOfModules.naturality_apply ((h.iso N).inv.app F).val
         (homOfLE hVU).op zU)).symm
   exact (Stacks.PresheafOfModules.InternalHom.internalHom_map_app_apply S.X.sheaf.obj
-    ((modulePushforward S.i).obj N).val F.val (homOfLE hVU) _
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N).val F.val (homOfLE hVU) _
     (Over.mk (homOfLE hWV)) x).symm
 
 /-- The inverse identification of sections is `𝒪_X(U)`-linear: scaling a section scales the
 cochain it is identified with, which on a smaller open is scaling by the restricted scalar. -/
-theorem inv_app_app_smul (h : S.PushforwardInternalHom)
-    (N : SheafOfModules.{u} (structureSheafRing S.Z))
-    (F : SheafOfModules.{u} (structureSheafRing S.X))
-    (U : Opens S.X) (r : (structureSheafRing S.X).obj.obj (op U))
-    (zr z : ((modulePushforward S.i).obj
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.inv_app_app_smul (h : S.PushforwardInternalHom)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing S.Z))
+    (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X))
+    (U : Opens S.X) (r : (Stacks.structureSheafRing S.X).obj.obj (op U))
+    (zr z : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj
       ((Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
         (Opens.grothendieckTopology S.Z.carrier) S.Z.sheaf N).obj
           (S.sheafHomExactSupport.obj F))).val.obj (op U))
     (hz : zr = r • z)
-    {W : Opens S.X} (hWU : W ≤ U) (x : ((modulePushforward S.i).obj N).val.obj (op W)) :
+    {W : Opens S.X} (hWU : W ≤ U) (x : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).obj N).val.obj (op W)) :
     PresheafOfModules.Hom.app ((((h.iso N).inv.app F).val.app (op U)) zr)
         (op (Over.mk (homOfLE hWU))) x =
-      (structureSheafRing S.X).obj.map (homOfLE hWU).op r •
+      (Stacks.structureSheafRing S.X).obj.map (homOfLE hWU).op r •
         PresheafOfModules.Hom.app ((((h.iso N).inv.app F).val.app (op U)) z)
           (op (Over.mk (homOfLE hWU))) x := by
   subst hz
@@ -485,19 +485,19 @@ theorem inv_app_app_smul (h : S.PushforwardInternalHom)
 section Complexes
 
 variable (h : S.PushforwardInternalHom)
-  (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-  (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ)
+  (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+  (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ)
 
 /-- The identification of sections, in a fixed cochain degree: a cochain
 `(i_*M)|_U ⟶ I|_U` on `X` is the same thing as a cochain
 `M|_{i^{-1}U} ⟶ ℰom^•(𝒪_Z, I)|_{i^{-1}U}` on `Z`. -/
-def cochainEquiv (U : Opens S.X) (n : ℤ) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.cochainEquiv (U : Opens S.X) (n : ℤ) :
     Cochain (restrictComplex S.Z.sheaf M (S.openPreimage U))
         (restrictComplex S.Z.sheaf
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
           (S.openPreimage U)) n ≃+
       Cochain (restrictComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U)
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U)
         (restrictComplex S.X.sheaf I U) n where
   toFun z := Cochain.mk fun p q hpq => (h.sliceEquiv (M.X p) (I.X q) U).symm (z.v p q hpq)
   invFun w := Cochain.mk fun p q hpq => h.sliceEquiv (M.X p) (I.X q) U (w.v p q hpq)
@@ -512,7 +512,7 @@ def cochainEquiv (U : Opens S.X) (n : ℤ) :
     exact map_add (h.sliceEquiv (M.X p) (I.X q) U).symm (z.v p q hpq) (z'.v p q hpq)
 
 /-- The components of the identification of cochains are the identifications of sections. -/
-theorem cochainEquiv_apply_v (U : Opens S.X) (n : ℤ)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.cochainEquiv_apply_v (U : Opens S.X) (n : ℤ)
     (z : Cochain (restrictComplex S.Z.sheaf M (S.openPreimage U))
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -523,7 +523,7 @@ theorem cochainEquiv_apply_v (U : Opens S.X) (n : ℤ)
 
 /-- The identification of sections turns postcomposition with the differential of
 `ℰom^•(𝒪_Z, I)` into postcomposition with the differential of `I`. -/
-theorem sliceEquiv_symm_comp_d (U : Opens S.X) (p q' q : ℤ)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_comp_d (U : Opens S.X) (p q' q : ℤ)
     (z : (restrictComplex S.Z.sheaf M (S.openPreimage U)).X p ⟶
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -537,7 +537,7 @@ theorem sliceEquiv_symm_comp_d (U : Opens S.X) (p q' q : ℤ)
 
 /-- The identification of sections turns precomposition with the differential of `M` into
 precomposition with the differential of `i_*M`. -/
-theorem sliceEquiv_symm_precomp_d (U : Opens S.X) (p p' q : ℤ)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_precomp_d (U : Opens S.X) (p p' q : ℤ)
     (z : (restrictComplex S.Z.sheaf M (S.openPreimage U)).X p' ⟶
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -545,7 +545,7 @@ theorem sliceEquiv_symm_precomp_d (U : Opens S.X) (p p' q : ℤ)
     (h.sliceEquiv (M.X p) (I.X q) U).symm
         ((restrictComplex S.Z.sheaf M (S.openPreimage U)).d p p' ≫ z) =
       (restrictComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d p p' ≫
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d p p' ≫
         (h.sliceEquiv (M.X p') (I.X q) U).symm z :=
   h.sliceEquiv_symm_precomp (M.d p p') (I.X q) U z
 
@@ -556,7 +556,7 @@ of the Hom complex produces.
 The addition of the two morphism groups is spelled over the degrees of the restricted complexes
 here and over the restrictions of the individual sheaves of modules in the type of `sliceEquiv`,
 and only the first spelling occurs in the differential of the Hom complex. -/
-private theorem sliceEquiv_symm_add (U : Opens S.X) (p q : ℤ)
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_add (U : Opens S.X) (p q : ℤ)
     (z z' : (restrictComplex S.Z.sheaf M (S.openPreimage U)).X p ⟶
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -568,7 +568,7 @@ private theorem sliceEquiv_symm_add (U : Opens S.X) (p q : ℤ)
 /-- The identification of sections commutes with the action of the units of `ℤ`, stated at the
 source and target the differential of the Hom complex produces.  This is
 `sliceEquiv_symm_units_smul` in the spelling of `sliceEquiv_symm_add`. -/
-private theorem sliceEquiv_symm_units_smul_restrict (U : Opens S.X) (p q : ℤ) (c : ℤˣ)
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.sliceEquiv_symm_units_smul_restrict (U : Opens S.X) (p q : ℤ) (c : ℤˣ)
     (z : (restrictComplex S.Z.sheaf M (S.openPreimage U)).X p ⟶
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -578,7 +578,7 @@ private theorem sliceEquiv_symm_units_smul_restrict (U : Opens S.X) (p q : ℤ) 
   h.sliceEquiv_symm_units_smul (M.X p) (I.X q) U c z
 
 /-- The identification of cochains commutes with the differential of the Hom complex. -/
-theorem cochainEquiv_δ (U : Opens S.X) (n m : ℤ) (hnm : n + 1 = m)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardInternalHom.cochainEquiv_δ (U : Opens S.X) (n m : ℤ) (hnm : n + 1 = m)
     (z : Cochain (restrictComplex S.Z.sheaf M (S.openPreimage U))
       (restrictComplex S.Z.sheaf
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
@@ -599,12 +599,12 @@ theorem cochainEquiv_δ (U : Opens S.X) (n m : ℤ) (hnm : n + 1 = m)
         ((restrictComplex S.Z.sheaf M (S.openPreimage U)).d p (p + 1) ≫
           z.v (p + 1) q (by omega)) =
       (restrictComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d
             p (p + 1) ≫
         (h.cochainEquiv M I U n z).v (p + 1) q (by omega) :=
     (h.sliceEquiv_symm_precomp_d M I U p (p + 1) q (z.v (p + 1) q (by omega))).trans
       (congrArg (fun t ↦ (restrictComplex S.X.sheaf
-            (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d
+            (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).d
               p (p + 1) ≫ t)
         (h.cochainEquiv_apply_v M I U n z (p + 1) q (by omega)).symm)
   rw [h.cochainEquiv_apply_v M I U m (δ n m z) p q hpq,
@@ -627,21 +627,21 @@ section Realization
 
 variable {S}
 variable (h : S.PushforwardInternalHom)
-  (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-  (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ)
+  (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+  (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ)
 
 /-- The complex `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))` of `𝒪_X`-modules. -/
-abbrev pushforwardSheafHomObj : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ :=
-  ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ :=
+  ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
     (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj
 
 /-- The identification of sections of `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))` over `U` with the
 Hom complex of the restrictions `(i_*M)|_U ⟶ I|_U`, in a fixed cochain degree. -/
-def pushforwardSectionsIsoApp (U : Opens S.X) (n : ℤ) :
-    (Stacks.SheafOfModules.sectionComplex S.X.sheaf (pushforwardSheafHomObj M I) U).X n ≅
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIsoApp (U : Opens S.X) (n : ℤ) :
+    (Stacks.SheafOfModules.sectionComplex S.X.sheaf (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I) U).X n ≅
       ((Stacks.SheafOfModules.restrictComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).HomComplex
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).HomComplex
         (Stacks.SheafOfModules.restrictComplex S.X.sheaf I U)).X n :=
   HomologicalComplex.Hom.isoApp
       ((Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
@@ -659,9 +659,9 @@ def pushforwardSectionsIsoApp (U : Opens S.X) (n : ℤ) :
 /-- The cochain attached to a section of `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))` over `U`:
 read the section as a cochain on `i^{-1}U` through the realization on `Z`, then identify each
 component. -/
-theorem pushforwardSectionsIsoApp_hom_apply (U : Opens S.X) (n : ℤ)
-    (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U)) :
-    AddCommGrpCat.Hom.hom (pushforwardSectionsIsoApp h M I U n).hom s =
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIsoApp_hom_apply (U : Opens S.X) (n : ℤ)
+    (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U)) :
+    AddCommGrpCat.Hom.hom (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIsoApp h M I U n).hom s =
       h.cochainEquiv M I U n (AddCommGrpCat.Hom.hom
         (((Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).sectionsIso
@@ -671,12 +671,12 @@ theorem pushforwardSectionsIsoApp_hom_apply (U : Opens S.X) (n : ℤ)
 /-- The identification of sections of `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))` over `U` with the
 Hom complex of the restrictions `(i_*M)|_U ⟶ I|_U`, as an isomorphism of complexes of abelian
 groups. -/
-def pushforwardSectionsIso (U : Opens S.X) :
-    Stacks.SheafOfModules.sectionComplex S.X.sheaf (pushforwardSheafHomObj M I) U ≅
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso (U : Opens S.X) :
+    Stacks.SheafOfModules.sectionComplex S.X.sheaf (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I) U ≅
       (Stacks.SheafOfModules.restrictComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).HomComplex
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) U).HomComplex
         (Stacks.SheafOfModules.restrictComplex S.X.sheaf I U) :=
-  HomologicalComplex.Hom.isoOfComponents (fun n => pushforwardSectionsIsoApp h M I U n) (by
+  HomologicalComplex.Hom.isoOfComponents (fun n => Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIsoApp h M I U n) (by
     intro n m hnm
     ext s
     have hz := congrArg (fun t : _ ⟶ _ => AddCommGrpCat.Hom.hom t s)
@@ -687,9 +687,9 @@ def pushforwardSectionsIso (U : Opens S.X) :
       (congrArg (h.cochainEquiv M I U m) hz))
 
 /-- The component at `(p, q)` of the cochain attached to a section over `U`. -/
-theorem pushforwardSectionsIso_hom_f_apply_v (U : Opens S.X) (n : ℤ)
-    (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
-    (AddCommGrpCat.Hom.hom ((pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq =
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v (U : Opens S.X) (n : ℤ)
+    (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
+    (AddCommGrpCat.Hom.hom ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq =
       (h.sliceEquiv (M.X p) (I.X q) U).symm
         ((AddCommGrpCat.Hom.hom
           (((Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
@@ -702,15 +702,15 @@ theorem pushforwardSectionsIso_hom_f_apply_v (U : Opens S.X) (n : ℤ)
 `SheafHom^•_X(i_*M, I)`: its sections over an open `U ⊆ X` are the Hom complex of the
 restrictions `(i_*M)|_U ⟶ I|_U`, compatibly with further restriction and with the action of
 `𝒪_X(U)`. -/
-def pushforwardSheafHomRealization :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomRealization :
     Stacks.SheafOfModules.SheafHomComplex S.X.sheaf
-      (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I where
-  obj := pushforwardSheafHomObj M I
-  sectionsIso U := pushforwardSectionsIso h M I U
+      (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I where
+  obj := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I
+  sectionsIso U := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso h M I U
   restrict_natural := by
     intro U V hVU n p q hpq s W hWV x
-    rw [pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq,
-      pushforwardSectionsIso_hom_f_apply_v h M I V n _ p q hpq]
+    rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq,
+      Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I V n _ p q hpq]
     refine h.inv_app_app_restrict (M.X p) (I.X q) hVU _ _ ?_ hWV x
     apply PresheafOfModules.hom_ext
     intro W'
@@ -722,8 +722,8 @@ def pushforwardSheafHomRealization :
         (S.openPreimage_le_openPreimage hVU) n p q hpq s (leOfHom W'.unop.hom) y
   smul_natural := by
     intro U r n p q hpq s W hWU x
-    rw [pushforwardSectionsIso_hom_f_apply_v h M I U n (r • s) p q hpq,
-      pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq]
+    rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I U n (r • s) p q hpq,
+      Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq]
     refine h.inv_app_app_smul (M.X p) (I.X q) U r _ _ ?_ hWU x
     apply PresheafOfModules.hom_ext
     intro W'
@@ -732,7 +732,7 @@ def pushforwardSheafHomRealization :
     intro y
     exact (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).smul_natural
-        (S.openPreimage U) ((structureSheafHom S.i).hom.app (op U) r) n p q hpq s
+        (S.openPreimage U) ((Stacks.RingedSpaceModuleAdjunction.structureSheafHom S.i).hom.app (op U) r) n p q hpq s
         (leOfHom W'.unop.hom) y
 
 end Realization
@@ -746,87 +746,87 @@ variable (h : S.PushforwardInternalHom)
 /-- **Stacks 0E2I at the level of complexes.**  The isomorphism of complexes of `𝒪_X`-modules
 `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I))) ≅ SheafHom^•_X(i_*M, I)` comparing the realization above
 with the canonical internal Hom complex. -/
-def pushforwardSheafHomComplexIso
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
-    pushforwardSheafHomObj M I ≅
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) :
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I ≅
       (Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-        (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I).obj :=
-  c.iso _ _ (pushforwardSheafHomRealization h M I)
+        (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I).obj :=
+  c.iso _ _ (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomRealization h M I)
     (Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-      (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I)
+      (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I)
 
 /-- On sections over an open `U`, the comparison matches the identification of sections of the
 pushforward with the canonical identification of sections. -/
-theorem pushforwardSheafHomComplexIso_sections
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) (U : Opens S.X) (n : ℤ)
-    (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) (U : Opens S.X) (n : ℤ)
+    (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U)) :
     AddCommGrpCat.Hom.hom
         (((Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
             I).sectionsIso U).hom.f n)
-        (((pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s) =
-      AddCommGrpCat.Hom.hom ((pushforwardSectionsIso h M I U).hom.f n) s :=
-  c.sectionsIso_hom _ _ (pushforwardSheafHomRealization h M I) _ U n s
+        (((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s) =
+      AddCommGrpCat.Hom.hom ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso h M I U).hom.f n) s :=
+  c.sectionsIso_hom _ _ (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomRealization h M I) _ U n s
 
 /-- The component at `(p, q)` of the cochain the canonical internal Hom complex attaches to the
 image of a section of the pushforward realization: it is the identification of sections of the
 `𝒪_Z`-side internal Hom complex, followed in that component by the identification of
 sections of the underived Stacks 0E2I isomorphism. -/
-theorem pushforwardSheafHomComplexIso_sections_v
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) (U : Opens S.X) (n : ℤ)
-    (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections_v
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) (U : Opens S.X) (n : ℤ)
+    (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U)) (p q : ℤ) (hpq : p + n = q) :
     (AddCommGrpCat.Hom.hom
         (((Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
             I).sectionsIso U).hom.f n)
-        (((pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s)).v p q hpq =
+        (((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s)).v p q hpq =
       (h.sliceEquiv (M.X p) (I.X q) U).symm
         ((AddCommGrpCat.Hom.hom
           (((Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj
               I)).sectionsIso (S.openPreimage U)).hom.f n) s).v p q hpq) := by
-  rw [pushforwardSheafHomComplexIso_sections h c M I U n s]
-  exact pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq
+  rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections h c M I U n s]
+  exact Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq
 
 /-- The same component formula for a section first moved by the pushforward of a morphism of
 the `𝒪_Z`-side internal Hom complexes: on sections such a pushforward is the morphism itself,
 read over the preimage open. -/
-theorem pushforwardSheafHomComplexIso_sections_v_comp
-    (M₀ M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I₀ I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections_v_comp
+    (M₀ M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I₀ I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ)
     (ψ : (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M₀
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I₀)).obj ⟶
       (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj)
-    (U : Opens S.X) (n : ℤ) (s : ((pushforwardSheafHomObj M₀ I₀).X n).val.obj (op U))
+    (U : Opens S.X) (n : ℤ) (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M₀ I₀).X n).val.obj (op U))
     (p q : ℤ) (hpq : p + n = q) :
     (AddCommGrpCat.Hom.hom
         (((Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
             I).sectionsIso U).hom.f n)
-        (((((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ ≫
-            (pushforwardSheafHomComplexIso h c M I).hom).f n).val.app (op U) s)).v p q hpq =
+        (((((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ ≫
+            (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom).f n).val.app (op U) s)).v p q hpq =
       (h.sliceEquiv (M.X p) (I.X q) U).symm
         ((AddCommGrpCat.Hom.hom
           (((Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj
               I)).sectionsIso (S.openPreimage U)).hom.f n)
           ((ψ.f n).val.app (op (S.openPreimage U)) s)).v p q hpq) :=
-  pushforwardSheafHomComplexIso_sections_v h c M I U n
-    (((((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ).f n).val.app
+  Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections_v h c M I U n
+    (((((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ).f n).val.app
       (op U) s) p q hpq
 
 /-- **Postcomposition in the second variable, read through the identification of sections.**
 The cochain attached to a section over `U` of `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))`, followed
 over `i^{-1}U` by the component of `ℰom^•(𝒪_Z, f)` for `f : I ⟶ I'`, is the cochain attached to
 the same section followed over `U` by the component of `f`. -/
-theorem pushforwardSectionsIso_comp_v
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    {I I' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ} (f : I ⟶ I')
-    (U : Opens S.X) (n : ℤ) (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_comp_v
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    {I I' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ} (f : I ⟶ I')
+    (U : Opens S.X) (n : ℤ) (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U))
     (p q : ℤ) (hpq : p + n = q) :
     (h.sliceEquiv (M.X p) (I'.X q) U).symm
         (SheafOfModules.Hom.over (HomologicalComplex.Hom.f (𝟙 M) p) (S.openPreimage U) ≫
@@ -839,29 +839,29 @@ theorem pushforwardSectionsIso_comp_v
               (S.openPreimage U)) =
       SheafOfModules.Hom.over
           (HomologicalComplex.Hom.f
-            (𝟙 (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) p)
+            (𝟙 (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) p)
           U ≫
-        (AddCommGrpCat.Hom.hom ((pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq ≫
+        (AddCommGrpCat.Hom.hom ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq ≫
           SheafOfModules.Hom.over (f.f q) U := by
   have e1 : SheafOfModules.Hom.over (HomologicalComplex.Hom.f (𝟙 M) p)
       (S.openPreimage U) = 𝟙 _ :=
-    (SheafOfModules.overFunctor (structureSheafRing S.Z) (S.openPreimage U)).map_id _
+    (SheafOfModules.overFunctor (Stacks.structureSheafRing S.Z) (S.openPreimage U)).map_id _
   have e2 : SheafOfModules.Hom.over
       (HomologicalComplex.Hom.f
-        (𝟙 (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) p)
-      U = 𝟙 _ := (SheafOfModules.overFunctor (structureSheafRing S.X) U).map_id _
+        (𝟙 (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) p)
+      U = 𝟙 _ := (SheafOfModules.overFunctor (Stacks.structureSheafRing S.X) U).map_id _
   rw [e1, Category.id_comp, e2, Category.id_comp,
-    pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq]
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_hom_f_apply_v h M I U n s p q hpq]
   exact h.sliceEquiv_symm_comp (M.X p) (f.f q) U _
 
 /-- **Precomposition in the first variable, read through the identification of sections.**  The
 cochain attached to a section over `U` of `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)))`, preceded over
 `i^{-1}U` by the component of `g : M' ⟶ M`, is the cochain attached to the same section preceded
 over `U` by the component of `i_* g`. -/
-theorem pushforwardSectionsIso_precomp_v
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ)
-    (U : Opens S.X) (n : ℤ) (s : ((pushforwardSheafHomObj M I).X n).val.obj (op U))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso_precomp_v
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ)
+    (U : Opens S.X) (n : ℤ) (s : ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomObj M I).X n).val.obj (op U))
     (p q : ℤ) (hpq : p + n = q) :
     (h.sliceEquiv (M'.X p) (I.X q) U).symm
         (SheafOfModules.Hom.over (g.f p) (S.openPreimage U) ≫
@@ -871,39 +871,39 @@ theorem pushforwardSectionsIso_precomp_v
                   I)).sectionsIso (S.openPreimage U)).hom.f n) s).v p q hpq) =
       SheafOfModules.Hom.over
           (HomologicalComplex.Hom.f
-            (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) p) U ≫
-        (AddCommGrpCat.Hom.hom ((pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq :=
+            (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) p) U ≫
+        (AddCommGrpCat.Hom.hom ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSectionsIso h M I U).hom.f n) s).v p q hpq :=
   h.sliceEquiv_symm_precomp (g.f p) (I.X q) U _
 
 /-- The comparison is natural in both variables at once: for `g : M' ⟶ M` and `f : I ⟶ I'`, it
 carries `i_*(SheafHom^•_Z(g, ℰom^•(𝒪_Z, f)))` to `SheafHom^•_X(i_* g, f)`. -/
-private theorem pushforwardSheafHomComplexIso_natural
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ}
-    {I I' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ} (g : M' ⟶ M)
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ}
+    {I I' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ} (g : M' ⟶ M)
     (f : I ⟶ I') :
-    (pushforwardSheafHomComplexIso h c M I).hom ≫
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom ≫
         Stacks.SheafOfModules.sheafHomComplexMap S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f =
-      ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f =
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (Stacks.SheafOfModules.sheafHomComplexMap S.Z.sheaf g
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f)) ≫
-        (pushforwardSheafHomComplexIso h c M' I').hom := by
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M' I').hom := by
   refine Stacks.SheafOfModules.SheafHomComplex.eq_of_isInducedMap S.X.sheaf
-    (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f
-    (pushforwardSheafHomRealization h M I)
+    (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomRealization h M I)
     (Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-      (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M') I') ?_ ?_
+      (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M') I') ?_ ?_
   · intro U n p q hpq s
     have hstep := Stacks.SheafOfModules.sheafHomComplexMap_isInduced S.X.sheaf
-      (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f U n p q
-      hpq (((pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s)
-    rw [pushforwardSheafHomComplexIso_sections h c M I U n s] at hstep
+      (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) f U n p q
+      hpq (((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom.f n).val.app (op U) s)
+    rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections h c M I U n s] at hstep
     exact hstep
   · intro U n p q hpq s
     have hZ := Stacks.SheafOfModules.sheafHomComplexMap_isInduced S.Z.sheaf g
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f)
       (S.openPreimage U) n p q hpq s
-    refine Eq.trans (pushforwardSheafHomComplexIso_sections_v_comp h c M M' I I'
+    refine Eq.trans (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_sections_v_comp h c M M' I I'
       (Stacks.SheafOfModules.sheafHomComplexMap S.Z.sheaf g
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f))
       U n s p q hpq) ?_
@@ -914,34 +914,34 @@ private theorem pushforwardSheafHomComplexIso_natural
 induces `i_*(SheafHom^•_Z(M, ℰom^•(𝒪_Z, f)))` on the pushforward realization and
 `SheafHom^•_X(i_*M, f)` on the canonical internal Hom complex, and the comparison carries the
 first to the second. -/
-theorem pushforwardSheafHomComplexIso_natural_right
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    {I I' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ} (f : I ⟶ I') :
-    (pushforwardSheafHomComplexIso h c M I).hom ≫
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_right
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    {I I' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ} (f : I ⟶ I') :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom ≫
         Stacks.SheafOfModules.sheafHomComplexMap S.X.sheaf
-          (𝟙 (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f =
-      ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (𝟙 (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f =
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (Stacks.SheafOfModules.sheafHomComplexMap S.Z.sheaf (𝟙 M)
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f)) ≫
-        (pushforwardSheafHomComplexIso h c M I').hom := by
-  have := pushforwardSheafHomComplexIso_natural h c (𝟙 M) f
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I').hom := by
+  have := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural h c (𝟙 M) f
   rwa [CategoryTheory.Functor.map_id] at this
 
 /-- **The comparison is natural in the complex of `𝒪_X`-modules**, with the induced maps
 spelled as the site-level `AlgebraicGeometry.RingedSite.homMap` of the two ringed sites. -/
-theorem pushforwardSheafHomComplexIso_natural_right_homMap
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    {I I' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ} (f : I ⟶ I') :
-    ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_right_homMap
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    {I I' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ} (f : I ⟶ I') :
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (Stacks.AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
             (𝟙 M) ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f)) ≫
-        (pushforwardSheafHomComplexIso h c M I').hom =
-      (pushforwardSheafHomComplexIso h c M I).hom ≫
-        AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.X.sheaf)
-          (𝟙 (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f :=
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I').hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.X.sheaf)
+          (𝟙 (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f :=
   (by rw [← Stacks.SheafOfModules.sheafHomComplexMap_eq_homMap,
       ← Stacks.SheafOfModules.sheafHomComplexMap_eq_homMap]
-      exact (pushforwardSheafHomComplexIso_natural_right h c M f).symm)
+      exact (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_right h c M f).symm)
 
 /-- **The comparison is natural in the complex of `𝒪_Z`-modules.**  A morphism `g : M' ⟶ M`
 induces `i_*(SheafHom^•_Z(g, ℰom^•(𝒪_Z, I)))` on the pushforward realization and
@@ -953,34 +953,34 @@ The structure `…PushforwardSheafHomComplex` records only the naturality in the
 resolution of the target needs.  This is the other naturality, which a statement about the
 derived identification at a *fixed* object of `D(𝒪_Z)` needs: the derived identification is
 built at a chosen cochain representative of that object. -/
-theorem pushforwardSheafHomComplexIso_natural_left
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
-    (pushforwardSheafHomComplexIso h c M I).hom ≫
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_left
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom ≫
         Stacks.SheafOfModules.sheafHomComplexMap S.X.sheaf
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) =
-      ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) =
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (Stacks.SheafOfModules.sheafHomComplexMap S.Z.sheaf g
             (𝟙 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ≫
-        (pushforwardSheafHomComplexIso h c M' I).hom := by
-  have := pushforwardSheafHomComplexIso_natural h c g (𝟙 I)
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M' I).hom := by
+  have := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural h c g (𝟙 I)
   rwa [CategoryTheory.Functor.map_id] at this
 
 /-- **The comparison is natural in the complex of `𝒪_Z`-modules**, with the induced maps spelled
 as the site-level `AlgebraicGeometry.RingedSite.homMap` of the two ringed sites. -/
-theorem pushforwardSheafHomComplexIso_natural_left_homMap
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
-    ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.Z.sheaf) g
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_left_homMap
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) :
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (Stacks.AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.Z.sheaf) g
             (𝟙 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ≫
-        (pushforwardSheafHomComplexIso h c M' I).hom =
-      (pushforwardSheafHomComplexIso h c M I).hom ≫
-        AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.X.sheaf)
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) :=
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M' I).hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso h c M I).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite S.X.sheaf)
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) :=
   (by rw [← Stacks.SheafOfModules.sheafHomComplexMap_eq_homMap,
       ← Stacks.SheafOfModules.sheafHomComplexMap_eq_homMap]
-      exact (pushforwardSheafHomComplexIso_natural_left h c g I).symm)
+      exact (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_left h c g I).symm)
 
 
 end Comparison

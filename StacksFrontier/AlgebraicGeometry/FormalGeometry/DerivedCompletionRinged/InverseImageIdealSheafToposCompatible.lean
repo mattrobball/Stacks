@@ -111,13 +111,15 @@ attribute either.
 * [Stacks Project, Tag 099J](https://stacks.math.columbia.edu/tag/099J)
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}} (f : RingedToposHom X Y)
   (I : SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
@@ -128,10 +130,10 @@ sets. The transpose is the unit-module structure map `𝒪 ⟶ f_*𝒪'` by
 sets that is `f^♯` by
 `AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_unitStructureMap`. -/
 theorem moduleSheafFunctor_map_homEquiv_pullbackUnitStructureMap :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).homEquiv _ _ (pullbackUnitStructureMap f)) =
       forgetFSharp f :=
-  (congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+  (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       (homEquiv_pullbackUnitStructureMap f)).trans
     (moduleSheafFunctor_map_unitStructureMap f)
 
@@ -151,12 +153,12 @@ in the module documentation for what separates them.
 
 The proof is the transposition described in the module documentation. -/
 theorem moduleSheafFunctor_homEquiv_idealMapFactorThru_comp :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((pullbackAdjPushforwardModules f).homEquiv _ _ (idealMapFactorThru.{u} f I)) ≫
         f.toToposHom.pushforward.map
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
             (inverseImageIdealSheaf.{u} f I).ι) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map I.ι ≫
         forgetFSharp f := by
   have hι : idealMapFactorThru.{u} f I ≫ (inverseImageIdealSheaf.{u} f I).ι =
       (f.toModulesHom.pullbackModules).map I.ι ≫ pullbackUnitStructureMap f :=
@@ -166,7 +168,7 @@ theorem moduleSheafFunctor_homEquiv_idealMapFactorThru_comp :
       I.ι ≫ (pullbackAdjPushforwardModules f).homEquiv _ _ (pullbackUnitStructureMap f) := by
     rw [← Adjunction.homEquiv_naturality_right, hι, Adjunction.homEquiv_naturality_left]
   have h :=
-    congrArg (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map hmod
+    congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map hmod
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
     moduleSheafFunctor_map_homEquiv_pullbackUnitStructureMap f] at h
   exact h
@@ -174,3 +176,4 @@ theorem moduleSheafFunctor_homEquiv_idealMapFactorThru_comp :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

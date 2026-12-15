@@ -88,7 +88,7 @@ is why no compatibility lemma between different choices of the arguments is need
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -102,20 +102,20 @@ variable {S : Scheme.{u}} {X : Over S}
 
 /-- The ambient scheme of a compactification of a scheme over a locally Noetherian base is
 locally Noetherian: it is proper, hence locally of finite type, over the base. -/
-instance isLocallyNoetherian_space [IsLocallyNoetherian S] (j : CompactificationOf X) :
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.isLocallyNoetherian_space [IsLocallyNoetherian S] (j : Stacks.AlgebraicGeometry.CompactificationOf X) :
     IsLocallyNoetherian j.space :=
   LocallyOfFiniteType.isLocallyNoetherian j.toBase
 
 /-- The interior of a compactification over a Noetherian base is a Noetherian space: it is an
 open subspace of the ambient scheme, which is Noetherian. -/
-theorem noetherianSpace_interior [IsNoetherian S] (j : CompactificationOf X) :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.noetherianSpace_interior [IsNoetherian S] (j : Stacks.AlgebraicGeometry.CompactificationOf X) :
     TopologicalSpace.NoetherianSpace X.left :=
   j.immersion.isOpenEmbedding.isInducing.noetherianSpace
 
 /-- **The open immersion of a compactification over a Noetherian base is quasi-compact.**  The
 `AlgebraicGeometry.CompactificationOf` structure does not carry this, but over a Noetherian base
 the ambient scheme is a Noetherian space and every morphism into it is quasi-compact. -/
-instance quasiCompact_immersion_unconditional [IsNoetherian S] (j : CompactificationOf X) :
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.quasiCompact_immersion_unconditional [IsNoetherian S] (j : Stacks.AlgebraicGeometry.CompactificationOf X) :
     QuasiCompact j.immersion :=
   have := j.noetherianSpace_interior
   inferInstance
@@ -125,20 +125,20 @@ end AlgebraicGeometry.CompactificationOf
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **The twisted inverse image `ā = (j.toBase)^×` of the structure morphism of a
 compactification**, with the argument of [Stacks, Tag 08D5] part (1) and the adjointness instance
 of [Stacks, Tag 0A9E] discharged: `j.toBase` is proper, hence quasi-compact and quasi-separated,
 and the base is quasi-compact. -/
-def compactificationTwisted (j : CompactificationOf (Over.mk f.left)) :
+def compactificationTwisted (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory j.space :=
   letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase
   twistedInverseImage j.toBase (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)
 
 /-- **Restriction `j^* = Lj^*` along the open immersion of a compactification**, with the
 argument of [Stacks, Tag 08DW] part (1) discharged — that one is unconditional. -/
-abbrev compactificationRestrict (j : CompactificationOf (Over.mk f.left)) :
+abbrev compactificationRestrict (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     quasiCoherentDerivedCategory j.space ⥤ quasiCoherentDerivedCategory X.left :=
   quasiCoherentDerivedPullback j.immersion
     (isQuasicoherent_homology_derivedPullback' j.immersion)
@@ -147,7 +147,7 @@ abbrev compactificationRestrict (j : CompactificationOf (Over.mk f.left)) :
 a functor out of `D⁺_QCoh(𝒪_Y)`, and this is the first of its two factors there: the twisted
 inverse image of the structure morphism precomposed with the inclusion of the bounded-below
 part. -/
-abbrev compactificationTwistedPlus (j : CompactificationOf (Over.mk f.left)) :
+abbrev compactificationTwistedPlus (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     quasiCoherentDerivedCategoryPlusAtModel Y.left ⥤ quasiCoherentDerivedCategory j.space :=
   ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Y.left) ⋙ compactificationTwisted f j
 
@@ -163,7 +163,7 @@ where the source puts it.  [Stacks, Tag 0AA0] is the statement that it is indepe
 to canonical isomorphism, and the bounded-below restriction is what puts the comparison of two
 compactifications inside [Stacks, Tag 0A9P]; see the module documentation of
 `StacksFrontier/AlgebraicGeometry/Duality/Compactification/ShriekIndependence.lean`. -/
-def compactificationUpperShriek (j : CompactificationOf (Over.mk f.left)) :
+def compactificationUpperShriek (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     quasiCoherentDerivedCategoryPlusAtModel Y.left ⥤ quasiCoherentDerivedCategory X.left :=
   letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase
   ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Y.left) ⋙
@@ -172,7 +172,7 @@ def compactificationUpperShriek (j : CompactificationOf (Over.mk f.left)) :
 /-- `Stacks.Duality.compactificationUpperShriek` is `Stacks.Duality.upperShriek` restricted
 along the inclusion of `D⁺_QCoh(𝒪_Y)`, so everything proved about the latter — that it is an
 exact functor of triangulated categories, and its value on an object — applies to it. -/
-theorem compactificationUpperShriek_eq_upperShriek (j : CompactificationOf (Over.mk f.left)) :
+theorem compactificationUpperShriek_eq_upperShriek (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward j.toBase
     compactificationUpperShriek f j =
       ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel Y.left) ⋙
@@ -180,7 +180,7 @@ theorem compactificationUpperShriek_eq_upperShriek (j : CompactificationOf (Over
   rfl
 
 /-- `f^!` of a compactification is `ā` followed by restriction to the interior. -/
-theorem compactificationUpperShriek_eq_comp (j : CompactificationOf (Over.mk f.left)) :
+theorem compactificationUpperShriek_eq_comp (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     compactificationUpperShriek f j =
       compactificationTwistedPlus f j ⋙ compactificationRestrict f j :=
   rfl

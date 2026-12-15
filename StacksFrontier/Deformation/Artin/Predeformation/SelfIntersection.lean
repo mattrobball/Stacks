@@ -19,9 +19,10 @@ induced by `Φ` transported along `ψ(w₀)`, which is the identity at the diago
 * `Deformation.Artin.selfIntersectionPredeformationEquivalence`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u u₁ v₁ u₂ v₂
 
@@ -102,15 +103,15 @@ end Uniqueness
 
 section SelfIntersection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 : Type u₁} [Category.{v₁} 𝒳] {𝒴 : Type u₂} [Category.{v₂} 𝒴]
-variable (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (Φ : 𝒳 ⥤ 𝒴)
+variable (p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (Φ : 𝒳 ⥤ 𝒴)
   (hΦ : Φ ⋙ p𝒴 = p𝒳) (iΛ : Spec (.of Λ) ⟶ S) (x₀ : 𝒳)
   (hx₀ : (p𝒳 ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The diagonal object `(x₀, x₀, id)` of the self-intersection `𝒳 ×_{Φ, 𝒴, Φ} 𝒳`. -/
-def selfIntersectionPoint : TwoFibreProductOver p𝒳 p𝒳 p𝒴 Φ Φ :=
+def selfIntersectionPoint : CategoryTheory.TwoFibreProductOver p𝒳 p𝒳 p𝒴 Φ Φ :=
   ⟨p𝒳.obj x₀, x₀, x₀, rfl, rfl, Iso.refl _, by
     have hbase : p𝒴.obj (Φ.obj x₀) = p𝒳.obj x₀ := Functor.congr_obj hΦ x₀
     change p𝒴.IsHomLift (𝟙 (p𝒳.obj x₀)) (𝟙 (Φ.obj x₀))
@@ -121,18 +122,18 @@ include hx₀ in
 /-- The diagonal object `(x₀, x₀, id)` of the self-intersection `𝒳 ×_{Φ, 𝒴, Φ} 𝒳` lies over
 the composite `Spec k ⟶ Spec Λ ⟶ S`. -/
 theorem selfIntersectionPoint_base :
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion).obj
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion).obj
       (selfIntersectionPoint B S hS p𝒳 p𝒴 Φ hΦ x₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) := hx₀
 
-attribute [local implicit_reducible] TwoFibreProductOver.lift
-  TwoFibreProductOver.structureFunctor TwoFibreProductOver.fst TwoFibreProductOver.snd
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.lift
+  CategoryTheory.TwoFibreProductOver.structureFunctor CategoryTheory.TwoFibreProductOver.fst CategoryTheory.TwoFibreProductOver.snd
 
 /-- **Stacks 07WL at the diagonal object of a self-intersection.** The predeformation category
 of `𝒲 = 𝒳 ×_{Φ, 𝒴, Φ} 𝒳` at `(x₀, x₀, id)` is equivalent over `𝒞_Λ` to the 2-fibre product of
 `𝓕_{𝒳,k,x₀}` with itself over `𝓕_{𝒴,k,Φ(x₀)}` along the functor induced by `Φ`. -/
 noncomputable def selfIntersectionPredeformationEquivalence
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
     (hRS𝒳 : SatisfiesRS B S hS p𝒳 h𝒳) (hRS𝒴 : SatisfiesRS B S hS p𝒴 h𝒴)
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
@@ -140,7 +141,7 @@ noncomputable def selfIntersectionPredeformationEquivalence
     let hF : Φ ⋙ p𝒴 ⋙ Over.post B.inclusion = p𝒳 ⋙ Over.post B.inclusion :=
       congrArg (fun H => H ⋙ Over.post B.inclusion) hΦ
     let D𝒲 := predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion) w₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion) w₀
       (selfIntersectionPoint_base B S hS p𝒳 p𝒴 Φ hΦ iΛ x₀ hx₀)
     let D𝒳 := predeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion) x₀ hx₀
     let mF := mapPredeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
@@ -151,33 +152,33 @@ noncomputable def selfIntersectionPredeformationEquivalence
       (imageBasePoint (qY := p𝒴 ⋙ Over.post B.inclusion) iΛ (p𝒳 ⋙ Over.post B.inclusion) Φ hF
         x₀ hx₀)).category
     StacksRepresentableCFG.EquivalenceOver D𝒲.projection
-      (TwoFibreProductOver.structureFunctor D𝒳.projection D𝒳.projection
+      (CategoryTheory.TwoFibreProductOver.structureFunctor D𝒳.projection D𝒳.projection
         (predeformationCategory iΛ (p𝒴 ⋙ Over.post B.inclusion) (Φ.obj x₀)
           (imageBasePoint (qY := p𝒴 ⋙ Over.post B.inclusion) iΛ (p𝒳 ⋙ Over.post B.inclusion) Φ
             hF x₀ hx₀)).projection
         mF.toFunctor mF.toFunctor) := by
   intro w₀ hF D𝒲 D𝒳 mF
   letI : Category (predeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
+      ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
       (imageBasePoint (qY := p𝒳 ⋙ Over.post B.inclusion) iΛ
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
-        (TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) (snd_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ) w₀
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
+        (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) (snd_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ) w₀
         (selfIntersectionPoint_base B S hS p𝒳 p𝒴 Φ hΦ iΛ x₀ hx₀))).carrier := D𝒳.category
   letI : Category (predeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
       (imageBasePoint (qY := p𝒳 ⋙ Over.post B.inclusion) iΛ
-        (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
-        (TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) (fst_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ) w₀
+        (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
+        (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) (fst_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ) w₀
         (selfIntersectionPoint_base B S hS p𝒳 p𝒴 Φ hΦ iΛ x₀ hx₀))).carrier := D𝒳.category
   let hw₀base := selfIntersectionPoint_base B S hS p𝒳 p𝒴 Φ hΦ iΛ x₀ hx₀
   let hA := fst_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ
   let hB := snd_comp_post_eq B S hS p𝒳 p𝒴 p𝒳 Φ Φ
   let data := fibreProductOfPredeformationCategoriesOfEssSurj iΛ
-    (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
     (p𝒳 ⋙ Over.post B.inclusion) (p𝒳 ⋙ Over.post B.inclusion)
-    (p𝒴 ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ)
-    (TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) Φ Φ hA hB hF
-    (TwoFibreProductOver.psiIso p𝒳 p𝒳 p𝒴 Φ Φ) w₀ hw₀base hF
+    (p𝒴 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ)
+    (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) Φ Φ hA hB hF
+    (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒳 p𝒴 Φ Φ) w₀ hw₀base hF
     (isHomLift_psiIso_post B S hS p𝒳 p𝒴 p𝒳 Φ Φ)
     (exists_liftPost_iso_over_base B S hS p𝒳 p𝒴 p𝒳 Φ Φ)
     (isEquivalence_liftPost B S hS p𝒳 p𝒴 p𝒳 Φ Φ)
@@ -187,14 +188,14 @@ noncomputable def selfIntersectionPredeformationEquivalence
   letI := D𝒲.category
   letI := D𝒴.category
   letI : Category (predeformationCategory iΛ (p𝒴 ⋙ Over.post B.inclusion)
-      (Φ.obj ((TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀))
+      (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀))
       (imageBasePoint (qY := p𝒴 ⋙ Over.post B.inclusion) iΛ (p𝒳 ⋙ Over.post B.inclusion) Φ hF
-        ((TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
+        ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ).obj w₀)
         (imageBasePoint (qY := p𝒳 ⋙ Over.post B.inclusion) iΛ
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
-          (TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) hA w₀ hw₀base))).carrier := D𝒴.category
+          (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ ⋙ Over.post B.inclusion)
+          (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) hA w₀ hw₀base))).carrier := D𝒴.category
   -- the transported right leg is the induced functor, `ψ(w₀)` being the identity
-  have hpsi : (TwoFibreProductOver.psiIso p𝒳 p𝒳 p𝒴 Φ Φ).hom.app w₀ = 𝟙 _ := rfl
+  have hpsi : (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒳 p𝒴 Φ Φ).hom.app w₀ = 𝟙 _ := rfl
   -- the fields of the right leg, read in the forms of the statement
   let R : D𝒳.carrier ⥤ D𝒴.carrier := data.rightFunctor
   have Rproj : R ⋙ D𝒴.projection = D𝒳.projection := data.rightFunctor_projection
@@ -212,20 +213,20 @@ noncomputable def selfIntersectionPredeformationEquivalence
   have hR : R = mF.toFunctor := G.toFunctor_eq mF
   have hcofW : IsCofiberedInGroupoids D𝒲.projection :=
     (isDeformationCategory_predeformationCategory B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ)
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒳 p𝒴 Φ Φ h𝒳 h𝒳 h𝒴 hΦ hΦ)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒳 p𝒴 Φ Φ)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒳 p𝒴 Φ Φ h𝒳 h𝒳 h𝒴 hΦ hΦ)
       (satisfiesRS_twoFibreProductOver B S hS p𝒳 p𝒴 p𝒳 Φ Φ h𝒳 h𝒴 h𝒳 hΦ hΦ
         hRS𝒳 hRS𝒴 hRS𝒳) iΛ w₀ hw₀base hfinite hqc).predeformation.cofibered
-  letI : Category (TwoFibreProductOver D𝒳.projection D𝒳.projection D𝒴.projection mF.toFunctor
-      data.rightFunctor) := TwoFibreProductOver.instCategory
-  let mA := mapPredeformationCategory iΛ _ _ (TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) hA w₀ hw₀base
-  let mB := mapPredeformationCategory iΛ _ _ (TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) hB w₀ hw₀base
-  let L := TwoFibreProductOver.lift D𝒳.projection D𝒳.projection D𝒴.projection mF.toFunctor
+  letI : Category (CategoryTheory.TwoFibreProductOver D𝒳.projection D𝒳.projection D𝒴.projection mF.toFunctor
+      data.rightFunctor) := CategoryTheory.TwoFibreProductOver.instCategory
+  let mA := mapPredeformationCategory iΛ _ _ (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒳 p𝒴 Φ Φ) hA w₀ hw₀base
+  let mB := mapPredeformationCategory iΛ _ _ (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒳 p𝒴 Φ Φ) hB w₀ hw₀base
+  let L := CategoryTheory.TwoFibreProductOver.lift D𝒳.projection D𝒳.projection D𝒴.projection mF.toFunctor
     data.rightFunctor D𝒲.projection mA.toFunctor mB.toFunctor mA.projection_comm
     mB.projection_comm data.filler data.filler_vertical
   haveI : L.IsEquivalence := data.isEquivalence
   let E₁ := equivalenceOverOfCofibered hcofW L
-    (TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _)
+    (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _)
   refine E₁.trans (twoFibreProductEquivalenceOverOfIso mF.toFunctor (eqToIso hR) ?_)
   intro y
   have hy : (eqToIso hR).hom.app y = eqToHom (Functor.congr_obj hR y) := eqToHom_app hR y
@@ -237,3 +238,4 @@ end SelfIntersection
 end Deformation.Artin
 
 end
+end Stacks

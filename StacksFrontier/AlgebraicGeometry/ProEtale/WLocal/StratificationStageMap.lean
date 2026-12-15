@@ -49,9 +49,11 @@ the universal property of a localization.
 * [Stacks Project, Tag 0977](https://stacks.math.columbia.edu/tag/0977)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- The `j`-th factor through which a ring map out of a finite product of rings factors, given
 that it sends the `j`-th coordinate unit to `1` and every other coordinate unit to `0`. -/
@@ -96,6 +98,7 @@ theorem apply_eq_piSelectedFactor
 end RingHom
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of `A` inverted on the vanishing stratum `i` becomes a unit in the quotient of
 `B` cut out by the idempotent of the matching clopen piece of `Spec B`. -/
@@ -461,3 +464,4 @@ theorem stratificationStageMap_eq_of_idempotents
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

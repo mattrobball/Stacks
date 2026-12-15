@@ -168,7 +168,7 @@ theorem ringKrullDim_le_one_of_adicClosedFibreThrough_blowup (S : Algebraization
     ringKrullDim (completedLocalRing (blowupIdealU S) y' ⧸ p'.asIdeal) ≤ 1 := by
   obtain ⟨W, hyW, s, hs⟩ := exists_affineOpen_blowupIdealU_eq_span_singleton S y'
   obtain ⟨a, ha⟩ := exists_completedLocalIdeal_eq_span_singleton (blowupIdealU S) y' W hyW hs
-  have hfg : (IdealSheafData.stalk (blowupIdealU S) y').FG :=
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y').FG :=
     Ideal.fg_of_isNoetherianRing _
   have := AdicCompletion.isAdicComplete_self _ hfg
   have hjac : Ideal.span {a} ≤ Ideal.jacobson ⊥ := by

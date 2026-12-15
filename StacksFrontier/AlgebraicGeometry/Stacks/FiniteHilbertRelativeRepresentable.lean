@@ -101,19 +101,21 @@ supply.
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w v₁ u₁ a₁ b₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] BasedCategory.ofFunctor finiteHilbertCategory
   FiniteHilbert.Object.universalFamily
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -124,7 +126,7 @@ object.** This is `CategoryTheory.Functor.TwoYoneda.liftFunctorTautIso` for the 
 of the relative finite Hilbert category. -/
 noncomputable def universalFamilyTautIso (ξ : FiniteHilbert.Object B S hS 𝒳 𝒴 F d) :
     ξ.universalFamily.obj (Over.mk (𝟙 ξ.U.left)) ≅ ξ :=
-  Functor.TwoYoneda.liftFunctorTautIso (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  CategoryTheory.Functor.TwoYoneda.liftFunctorTautIso (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) isFiberedInGroupoids_finiteHilbertProjection ξ.U
     (Functor.Fiber.mk rfl)
 
@@ -133,7 +135,7 @@ theorem isHomLift_universalFamilyTautIso (ξ : FiniteHilbert.Object B S hS 𝒳 
     (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
       (d := d)).IsHomLift (𝟙 ((Over.map ξ.U.hom).obj (Over.mk (𝟙 ξ.U.left))))
       (universalFamilyTautIso ξ).hom :=
-  Functor.TwoYoneda.isHomLift_liftFunctorTautIso_hom _ _ _ _
+  CategoryTheory.Functor.TwoYoneda.isHomLift_liftFunctorTautIso_hom _ _ _ _
 
 /-- The assertion that the 2-fibre product of a 1-morphism `f` into `ℋ_d(𝒳/𝒴)` with the universal
 family of an object `ξ` of `ℋ_d(𝒳/𝒴)` is representable by an algebraic space over the base of
@@ -148,10 +150,10 @@ abbrev FibresOverUniversalFamiliesAlgebraic {𝒵 : BasedCategory.{a₁, b₁} (
     ∃ A : (BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p ξ.universalFamily f.toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p)
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
 
 /-- **A scheme-valued point whose value at the tautological object is a given object `ξ` has the
 same 2-fibre product as the universal family of `ξ`.** The two points agree, vertically, at the
@@ -161,18 +163,18 @@ Stacks 02Y4, and reindexing the 2-fibre product along that 2-isomorphism is an e
 the site of the base. Any property `P` of a presheaf representing the 2-fibre product over the
 universal families is therefore inherited by one representing it over an arbitrary point. -/
 theorem exists_equivalenceOver_of_obj
-    (P : ∀ (V : Scheme.{u}) (hV : B.Contains V), ((BigFppfOver B V hV)ᵒᵖ ⥤ Type u) → Prop)
+    (P : ∀ (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V), ((BigFppfOver B V hV)ᵒᵖ ⥤ Type u) → Prop)
     {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)}
     (f : 𝒵 ⥤ᵇ finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+      (d := d)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (hfam : ∀ ξ : FiniteHilbert.Object B S hS 𝒳 𝒴 F d,
       ∃ A : (BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property)ᵒᵖ ⥤ Type u,
         P (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
               (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
                 (d := d)).p ξ.universalFamily f.toFunctor)
-            (presheafOfCategories (A ⋙ typeToCat)).p))
+            (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p))
     (ξ : FiniteHilbert.Object B S hS 𝒳 𝒴 F d) (U : BigFppfOver B S hS) (hξU : ξ.U = U)
     (y : BigFppfOver B U.left.obj U.left.property ⥤
       (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
@@ -183,10 +185,10 @@ theorem exists_equivalenceOver_of_obj
     ∃ A : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
       P U.left.obj U.left.property A ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒵.p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p y f.toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p) := by
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) := by
   subst hξU
   obtain ⟨A, hA, ⟨e⟩⟩ := hfam ξ
   refine ⟨A, hA, ?_⟩
@@ -217,15 +219,15 @@ theorem exists_equivalenceOver_of_obj
     (Iso.trans (eqToIso hpt) (universalFamilyTautIso ξ).symm) hθ
   -- both 2-fibre products are fibred in groupoids over the site of the base
   have hfibre : ∀ z, z ⋙ finiteHilbertProjection = Over.map ξ.U.hom →
-      (TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
-        finiteHilbertProjection z f.toFunctor).IsFiberedInGroupoids := fun z hz =>
-    (Functor.isFiberedInGroupoids_comp_overMap_iff ξ.U.hom _).1 (by
-      rw [TwoFibreProductOver.fst_comp_eq]
-      exact TwoFibreProductOver.isFiberedInGroupoids (Over.map ξ.U.hom) 𝒵.p
+      (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom) 𝒵.p
+        finiteHilbertProjection z f.toFunctor)) := fun z hz =>
+    (CategoryTheory.Functor.isFiberedInGroupoids_comp_overMap_iff ξ.U.hom _).1 (by
+      rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
+      exact CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map ξ.U.hom) 𝒵.p
         finiteHilbertProjection z f.toFunctor
-        (Functor.IsFiberedInGroupoids.over_map ξ.U.hom) h𝒵
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map ξ.U.hom) h𝒵
         isFiberedInGroupoids_finiteHilbertProjection hz f.w)
-  obtain ⟨k⟩ := TwoFibreProductOver.nonempty_equivalenceOver_reindex α hα (hfibre y hy)
+  obtain ⟨k⟩ := CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_reindex α hα (hfibre y hy)
     (hfibre _ ξ.universalFamily_comp)
   exact ⟨k.trans e⟩
 
@@ -241,19 +243,19 @@ Given a scheme-valued point `y` over `U`, the object `ξ = y(id_U)` has base `U`
 theorem isRepresentableByAlgebraicSpaces_of_universalFamilies
     {𝒵 : BasedCategory.{a₁, b₁} (BigFppfOver B S hS)}
     (f : 𝒵 ⥤ᵇ finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+      (d := d)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     (hfam : FibresOverUniversalFamiliesAlgebraic f) :
     IsRepresentableByAlgebraicSpaces B S hS f := by
   intro U 𝒰 p𝒰 y hy
   have hξU : (y.obj (Over.mk (𝟙 U.left))).U = U :=
     (congrArg (fun K => K.obj (Over.mk (𝟙 U.left))) hy).trans
-      (Over.iteratedSliceBackward_obj_mk_id_left U)
+      (CategoryTheory.Over.iteratedSliceBackward_obj_mk_id_left U)
   exact exists_equivalenceOver_of_obj (fun V hV A => IsAlgebraicSpace B V hV A) f h𝒵 hfam
     (y.obj (Over.mk (𝟙 U.left))) U hξU y hy rfl
 
 /-! ### Stacks 05YJ -/
 
-variable {𝒳' : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
+variable {𝒳' : CategoryTheory.StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
   {G : 𝒳'.toBasedCategory ⥤ᵇ 𝒳.toBasedCategory}
@@ -273,23 +275,23 @@ theorem FiniteHilbert.Object.exists_isAlgebraicSpace_sectionSpace
     ∃ A : (BigFppfOver B (B.inclusion.obj ξ.U.left) ξ.U.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property A ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map ξ.U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map ξ.U.hom)
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳') (𝒴 := 𝒴) (F := F')
               (d := d)).p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p ξ.universalFamily
             (mapRelative B S hS d 𝒳' 𝒴 𝒳 𝒴 F' F G (𝟙 𝒴.toBasedCategory) γ).toFunctor)
-          (presheafOfCategories (A ⋙ typeToCat)).p) := by
+          (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p) := by
   obtain ⟨W, hW, hfibre⟩ := hG ξ.Z ξ.sourcePoint ξ.sourcePoint_comp
   have : Stacks.Morphisms.IsFiniteLocallyFree (B.inclusion.map (Over.mk ξ.q.left).hom) :=
     @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ d ξ.finiteLocallyFree
   exact ⟨Space.sectionSpace B (B.inclusion.obj ξ.U.left) ξ.U.left.property (Over.mk ξ.q.left)
-      ((OverShriek.relocalizePresheafFunctor ξ.q.left).obj W)
-      (OverShriek.relocalizeToYoneda ξ.q.left W),
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor ξ.q.left).obj W)
+      (CategoryTheory.OverShriek.relocalizeToYoneda ξ.q.left W),
     Space.isAlgebraicSpace_sectionSpace_of_isFiniteLocallyFree (Over.mk ξ.q.left)
       (isAlgebraicSpace_viewOver B ξ.Z.left.obj ξ.U.left.obj ξ.Z.left.property ξ.U.left.property
           ξ.q.left W hW) _,
-    ξ.nonempty_equivalenceOver_sectionSpace W (OverShriek.relocalizeToYoneda ξ.q.left W)
+    ξ.nonempty_equivalenceOver_sectionSpace W (CategoryTheory.OverShriek.relocalizeToYoneda ξ.q.left W)
       (fun _ _ => rfl) γ hfibre⟩
 
 /-- **Stacks 05YJ.** Let `G : 𝒳' ⟶ 𝒳` be a 1-morphism of stacks in groupoids over the big fppf
@@ -317,3 +319,4 @@ theorem isRepresentableByAlgebraicSpaces_mapRelative_of_representable
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

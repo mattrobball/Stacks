@@ -33,9 +33,11 @@ the comparison map of Stacks 06WC.
 * `ModuleCat.isIso_extendScalars_homEquiv_symm_of_corepresents`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory
 
@@ -130,3 +132,4 @@ theorem isIso_extendScalars_homEquiv_symm_of_corepresents' (M : ModuleCat.{u} A)
 end ModuleCat
 
 end
+end Stacks

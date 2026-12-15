@@ -34,11 +34,13 @@ functor has a right adjoint given by the chaotic topology, hence preserves colim
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 section Colimit
 
@@ -189,3 +191,4 @@ noncomputable instance preservesColimits_forget₂CommRingCat :
     exact congrFun (congrArg DFunLike.coe (congrArg Subtype.val huniq)) x
 
 end TopCommRingCat
+end Stacks

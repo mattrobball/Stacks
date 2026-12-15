@@ -54,15 +54,17 @@ section to the constant section determined by its germ at the generic point.
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.GenericPointDecomposition
   (genericPointStalkModuleOf meromorphicSections)
 
 universe u
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- An open set of an irreducible quasi-sober space that does not contain the generic point is
 empty. -/
@@ -86,9 +88,10 @@ theorem subsingleton_obj_bot {Y : TopCat.{u}} (R : TopCat.Sheaf RingCat.{u} Y)
 end CategoryTheory.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
-variable (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
 
 private abbrev constFF : (Opens X)ᵒᵖ ⥤ CommRingCat.{u} :=
   (Functor.const (Opens X)ᵒᵖ).obj X.functionField
@@ -445,15 +448,15 @@ private lemma genericPointStalkModuleOf_restriction_isIso (η : genericPoints X)
     IsIso ((genericPointStalkModuleOf X F η).presheaf.map i.op) := by
   have hη : η.val = genericPoint X := by
     simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using η.property
-  change IsIso (((Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
-    ((Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)).presheaf.map i.op)
+  change IsIso (((AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)).presheaf.map i.op)
   rw [hη]
   set f := X.fromSpecStalk (genericPoint X) with hf
   have hpre (W : X.Opens) (hW : genericPoint X ∈ W) : (Opens.map f.base).obj W = ⊤ := by
     apply top_unique
     intro z _
     change f.base z ∈ W
-    have : Subsingleton (Spec (X.presheaf.stalk (genericPoint X))) := by
+    have : Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint X))) := by
       change Subsingleton (PrimeSpectrum X.functionField)
       infer_instance
     have hz : z = IsLocalRing.closedPoint (X.presheaf.stalk (genericPoint X)) :=
@@ -466,7 +469,7 @@ private lemma genericPointStalkModuleOf_restriction_isIso (η : genericPoints X)
     have hid : (Opens.map f.base).map i = eqToHom he := Subsingleton.elim _ _
     rw [hid]
     infer_instance
-  change IsIso (((Scheme.Modules.pullback f).obj F).presheaf.map
+  change IsIso (((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).presheaf.map
     ((Opens.map f.base).map i).op)
   infer_instance
 
@@ -483,7 +486,7 @@ private lemma meromorphicSections_restriction_isIso [F.IsQuasicoherent]
       (finite_irreducibleComponents_of_isIntegral X) F).some ≪≫
     productUniqueIso (fun η : genericPoints X => genericPointStalkModuleOf X F η)
   let a : (meromorphicSections X F).presheaf ≅ (genericPointStalkModuleOf X F η).presheaf :=
-    (Scheme.Modules.toPresheaf X).mapIso e
+    (AlgebraicGeometry.Scheme.Modules.toPresheaf X).mapIso e
   have := genericPointStalkModuleOf_restriction_isIso X F η i hV
   have hh := a.hom.naturality i.op
   have hmap : IsIso (a.hom.app (op U) ≫
@@ -525,7 +528,7 @@ private lemma meromorphicSections_germ_bijective [F.IsQuasicoherent] (U : X.Open
 
 /-! ### The extension-restriction adjunction along `𝒪_X ⟶ K_X` -/
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Extension of scalars along `𝒪_X ⟶ K_X` is left adjoint to restriction of scalars: the
 adjunction at which the comparison isomorphism of Tag 01X5 part (2) is read. It is
 `Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction` along `𝒪_X ⟶ K_X`, whose
@@ -542,7 +545,7 @@ noncomputable abbrev meromorphicExtendRestrictAdjunction :
   Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction
     (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The unit of `AlgebraicGeometry.meromorphicExtendRestrictAdjunction` at a module is the
 canonical map `AlgebraicGeometry.toMeromorphicSectionSheafAsModule` into its sheaf of
 meromorphic sections. -/
@@ -576,17 +579,17 @@ private def genericLift [F.IsQuasicoherent] (U : X.Opens)
       (meromorphicSectionSheaf X.sheaf F).val.obj (op U) :=
   (meromorphicGermEquiv X F U hU).symm.toAddMonoidHom.comp
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (genericPoint X)).map
-        ((Scheme.Modules.toPresheaf X).map (adj.unit.app F))).hom
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map (adj.unit.app F))).hom
 
 private lemma genericLift_germ [F.IsQuasicoherent] (U : X.Opens)
     (hU : genericPoint X ∈ U) (m : F.val.obj (op U)) :
     genericLift X F adj U hU (F.presheaf.germ U (genericPoint X) hU m) =
       (adj.unit.app F).val.app (op U) m := by
   have hg := TopCat.Presheaf.stalkFunctor_map_germ_apply U (genericPoint X) hU
-    ((Scheme.Modules.toPresheaf X).map (adj.unit.app F)) m
+    ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map (adj.unit.app F)) m
   change (meromorphicGermEquiv X F U hU).symm
     (((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (genericPoint X)).map
-      ((Scheme.Modules.toPresheaf X).map (adj.unit.app F)))
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map (adj.unit.app F)))
         (F.presheaf.germ U (genericPoint X) hU m)) = _
   exact (congrArg _ hg).trans ((meromorphicGermEquiv X F U hU).symm_apply_apply _)
 
@@ -611,9 +614,9 @@ private lemma eq_of_genericPoint_notMem {R : TopCat.Sheaf RingCat.{u} X}
     (N : SheafOfModules.{u} R) {U : (Opens X)ᵒᵖ} (h : genericPoint X ∉ U.unop)
     (a b : N.val.obj U) : a = b := by
   have : U = op ⊥ := by
-    rw [← Opposite.op_unop U, Opens.eq_bot_of_genericPoint_notMem h]
+    rw [← Opposite.op_unop U, TopologicalSpace.Opens.eq_bot_of_genericPoint_notMem h]
   subst this
-  exact @Subsingleton.elim _ (SheafOfModules.subsingleton_obj_bot R N) a b
+  exact @Subsingleton.elim _ (CategoryTheory.SheafOfModules.subsingleton_obj_bot R N) a b
 
 private noncomputable def toConstantGenericStalk :
     F ⟶ (SheafOfModules.restrictScalars
@@ -1061,3 +1064,4 @@ noncomputable def meromorphicSectionSheafIsoConstant [F.IsQuasicoherent] :
 end AlgebraicGeometry
 
 end
+end Stacks

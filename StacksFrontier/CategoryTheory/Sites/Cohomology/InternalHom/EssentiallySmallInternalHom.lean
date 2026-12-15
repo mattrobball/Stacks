@@ -228,44 +228,44 @@ namespace AlgebraicGeometry.RingedSite
 
 /-! ### The internal Hom on an essentially small ringed site -/
 
-variable (X : RingedSite.{u, v, w}) [EssentiallySmall.{m} X.C]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) [EssentiallySmall.{m} X.C]
 
 /-- **The sections of the internal Hom sheaf are `m`-small** when the site is essentially
 `m`-small. The sections over `U` are the morphisms `A|_U ⟶ B|_U` of presheaves of modules on the
 slice site `X.C/U`, which is again essentially `m`-small, and such a category of presheaves of
 modules is locally `m`-small. This is the fact that makes the module universe `max u v m` of
 `internalHomSheaf` an artefact of the construction. -/
-instance small_internalHomSheaf_obj
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.small_internalHomSheaf_obj
     (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (Y : X.Cᵒᵖ) :
-    Small.{m} ((internalHomSheaf X A B).val.obj Y) :=
+    Small.{m} ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B).val.obj Y) :=
   haveI := Stacks.essentiallySmall_over.{m} Y.unop
-  haveI := Stacks.locallySmall_presheafOfModules_of_essentiallySmall.{m} (ORestr X.O.obj Y.unop)
-  inferInstanceAs (Small.{m} ((restrFun X.O.obj Y.unop).obj (valOf X A) ⟶
-    (restrFun X.O.obj Y.unop).obj (valOf X B)))
+  haveI := Stacks.locallySmall_presheafOfModules_of_essentiallySmall.{m} (Stacks.ORestr X.O.obj Y.unop)
+  inferInstanceAs (Small.{m} ((Stacks.restrFun X.O.obj Y.unop).obj (Stacks.AlgebraicGeometry.RingedSite.valOf X A) ⟶
+    (Stacks.restrFun X.O.obj Y.unop).obj (Stacks.AlgebraicGeometry.RingedSite.valOf X B)))
 
 /-- **The internal Hom of two sheaves of `O`-modules with sections in `m` on an essentially
 `m`-small ringed site, as a sheaf of `O`-modules with sections in `m`.** Its universe lift is
 `internalHomSheaf X A B` (`internalHomSheafSmallIso`), so this is that internal Hom and not
 another construction; what is new is that it does not leave the module universe. -/
-def internalHomSheafSmall (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmall (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   Stacks.SheafOfModules.sheafShrink.{m, max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-    (internalHomSheaf X A B)
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B)
 
 /-- The internal Hom of `internalHomSheafSmall` is the internal Hom of `internalHomSheaf`: the
 universe lift of the former is isomorphic to the latter. -/
-def internalHomSheafSmallIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso
     (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (Stacks.SheafOfModules.moduleULift.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
-        (internalHomSheafSmall X A B) ≅
-      internalHomSheaf X A B :=
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmall X A B) ≅
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B :=
   Stacks.SheafOfModules.sheafShrinkIso.{m, max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-    (internalHomSheaf X A B)
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B)
 
 omit [EssentiallySmall.{m} X.C] in
-private theorem internalHomPost_id
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomPost_id
     (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    internalHomPost X (A := A) (𝟙 B) = 𝟙 _ := by
+    Stacks.AlgebraicGeometry.RingedSite.internalHomPost X (A := A) (𝟙 B) = 𝟙 _ := by
   ext U a
   rfl
 
@@ -275,36 +275,36 @@ private theorem internalHomPost_id
 morphisms are those of `internalHomPost`, read through `internalHomSheafSmallIso` and brought
 down the universe by full faithfulness of the lift, so this functor agrees with
 `internalHomPost` on the nose after lifting. -/
-def internalHomSheafSmallFunctor
+def _root_.Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor
     (A : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) where
-  obj B := internalHomSheafSmall X A B
+  obj B := Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmall X A B
   map {B C} f :=
     (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max u v}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).preimage
-      ((internalHomSheafSmallIso X A B).hom ≫ internalHomPost X f ≫
-        (internalHomSheafSmallIso X A C).inv)
+      ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso X A B).hom ≫ Stacks.AlgebraicGeometry.RingedSite.internalHomPost X f ≫
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso X A C).inv)
   map_id B := by
     apply (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max u v}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map_injective
-    simp [internalHomPost_id]
+    simp [Stacks.AlgebraicGeometry.RingedSite.internalHomPost_id]
   map_comp {B C D} f g := by
     apply (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max u v}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map_injective
     simp only [Functor.map_comp, Functor.FullyFaithful.map_preimage, Category.assoc,
       Iso.inv_hom_id_assoc]
-    rw [← internalHomPost_comp X A f g, Category.assoc]
+    rw [← Stacks.AlgebraicGeometry.RingedSite.internalHomPost_comp X A f g, Category.assoc]
 
 /-- The universe lift of `internalHomSheafSmallFunctor` is `internalHomPost`: the functor really
 is the internal Hom. -/
-theorem moduleULift_map_internalHomSheafSmallFunctor_map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.moduleULift_map_internalHomSheafSmallFunctor_map
     (A : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {B C : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : B ⟶ C) :
     (Stacks.SheafOfModules.moduleULift.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
-        ((internalHomSheafSmallFunctor X A).map f) =
-      (internalHomSheafSmallIso X A B).hom ≫ internalHomPost X f ≫
-        (internalHomSheafSmallIso X A C).inv :=
+        ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallFunctor X A).map f) =
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso X A B).hom ≫ Stacks.AlgebraicGeometry.RingedSite.internalHomPost X f ≫
+        (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso X A C).inv :=
   (Stacks.SheafOfModules.moduleULiftFullyFaithful.{max u v}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map_preimage _
 

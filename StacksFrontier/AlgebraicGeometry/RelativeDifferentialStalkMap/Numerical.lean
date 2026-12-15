@@ -90,7 +90,7 @@ public theorem finite_relativeDifferentialStalk [LocallyOfFiniteType f] :
   exact (Module.Finite.equiv (relativeDifferentialsStalkKaehlerEquiv f x).symm :
     Module.Finite (ToType (X.sheaf.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf x)))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)))
 
 /-- **Condition (4) of Tag 01V9 implies condition (3).** If the residue-field fibre of the stalk
 of the sheaf of relative differentials is generated over `κ(x)` by at most `dim_x` elements, then

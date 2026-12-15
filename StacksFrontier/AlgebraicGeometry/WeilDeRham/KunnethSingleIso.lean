@@ -62,7 +62,7 @@ used.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite
@@ -142,7 +142,7 @@ is an isomorphism. -/
 theorem isIso_kunnethMap_singleObj {S X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) [Flat a]
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (hG : IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ) :
+    (hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ) :
     IsIso (Stacks.Cohomology.DerivedKunneth.kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
         (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
         ((pullback.fst a b).toLRSHom.toShHom ≫ a.toLRSHom.toShHom) rfl
@@ -170,12 +170,12 @@ theorem isIso_kunnethMap_singleObj {S X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶
     ((pullbackComplex (pullback.snd a b).toLRSHom.toShHom).obj
       ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G)) j eL
   have hc : IsIso ((Functor.uncurry.obj
-        (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf)).map
+        (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf)).map
         ((derivedPullbackNatTrans (pullback.fst a b).toLRSHom.toShHom).app
             ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F) ×ₘ
           (derivedPullbackNatTrans (pullback.snd a b).toLRSHom.toShHom).app
             ((HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) j).obj G)) ≫
-      (canonicalDerivedTensorProduct (pullback a b).toRingedSpace.sheaf).toTensor
+      (canonicalDerivedTensorProduct (Limits.pullback a b).toRingedSpace.sheaf).toTensor
         ((pullbackComplex (pullback.fst a b).toLRSHom.toShHom).obj
           ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) i).obj F))
         ((pullbackComplex (pullback.snd a b).toLRSHom.toShHom).obj
@@ -195,8 +195,8 @@ is an isomorphism in `D(A)`. -/
 theorem kunnethSingleIso {S X Y W : Scheme.{u}} [IsAffine S] (a : X ⟶ S) (b : Y ⟶ S) [Flat a]
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (hG : IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ) (p : W ⟶ X) (q : W ⟶ Y)
-    (e : W ≅ pullback a b) (he₁ : e.hom ≫ pullback.fst a b = p)
+    (hG : AlgebraicGeometry.IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ) (p : W ⟶ X) (q : W ⟶ Y)
+    (e : W ≅ Limits.pullback a b) (he₁ : e.hom ≫ pullback.fst a b = p)
     (he₂ : e.hom ≫ pullback.snd a b = q) (hpq : p ≫ a = q ≫ b) :
     KunnethSingleIso a b F G i j p q hpq := by
   subst he₁ he₂

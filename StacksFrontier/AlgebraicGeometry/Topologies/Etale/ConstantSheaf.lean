@@ -46,13 +46,15 @@ size bound and the étale-over property to be closed under limits of cospans.
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification of presheaves of types in a universe at least that of the objects of a site
 whose morphisms live one universe below. Instance search reaches Mathlib's `Type (max u v)`
@@ -68,14 +70,14 @@ attribute [local instance high] hasSheafify_type_max
 
 /-- Precomposing an open cover with the projection from the `ULift` of its index type is still an
 open cover. -/
-private theorem isOpenCover_comp_ulift_down {X : Scheme.{u}} {U : X → X.Opens}
+private theorem isOpenCover_comp_ulift_down {X : AlgebraicGeometry.Scheme.{u}} {U : X → X.Opens}
     (hU : TopologicalSpace.IsOpenCover U) :
     TopologicalSpace.IsOpenCover (fun i : ULift.{u + 1, u} X => U i.down) := by
   rw [TopologicalSpace.IsOpenCover] at hU ⊢
   simpa using hU
 
 /-- The inclusion of a member of the open cover built from `U ∘ ULift.down` lands in `U`. -/
-private theorem openCoverOfIsOpenCover_f_mem {X : Scheme.{u}} {U : X → X.Opens}
+private theorem openCoverOfIsOpenCover_f_mem {X : AlgebraicGeometry.Scheme.{u}} {U : X → X.Opens}
     (hU : TopologicalSpace.IsOpenCover (fun i : ULift.{u + 1, u} X => U i.down))
     (i : ULift.{u + 1, u} X) (y : (X.openCoverOfIsOpenCover _ hU).X i) :
     (X.openCoverOfIsOpenCover _ hU).f i y ∈ U i.down :=
@@ -83,7 +85,7 @@ private theorem openCoverOfIsOpenCover_f_mem {X : Scheme.{u}} {U : X → X.Opens
 
 /-- Every open cover of the scheme underlying an object of the big étale site of `S` is
 refined by a covering family of that site. -/
-public theorem bigEtaleOver_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem bigEtaleOver_openCoverData (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigEtaleOver B S hS}
       (U : (BigEtaleOver.toScheme B S hS).obj T →
@@ -128,7 +130,7 @@ public theorem bigEtaleOver_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u}
 
 /-- Every open cover of the scheme underlying an object of the small étale site of `S` is
 refined by a covering family of that site. -/
-public theorem smallEtale_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem smallEtale_openCoverData (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : SmallEtale B S hS}
       (U : (SmallEtale.toScheme B S hS).obj T →
@@ -148,19 +150,19 @@ public theorem smallEtale_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
     BigEtaleSite.exists_isCovering_tautologicallyEquivalent_openCover B T'.left O
   rcases hEq.2 with ⟨β, hβ⟩
   choose e he using hβ
-  have hVopen : ∀ i, IsOpenImmersion (B.inclusion.map (V.f i)) := by
+  have hVopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (V.f i)) := by
     intro i
-    have h : IsOpenImmersion ((e i).hom ≫ O.f (β i)) := by infer_instance
+    have h : AlgebraicGeometry.IsOpenImmersion ((e i).hom ≫ O.f (β i)) := by infer_instance
     rwa [he i] at h
   let W' : V.I₀ → BigEtaleOver B S hS := fun i => Over.mk (V.f i ≫ T'.hom)
   let a' : ∀ i, W' i ⟶ T' := fun i => Over.homMk (V.f i) (by simp [W'])
   have hW : ∀ i, BigEtaleOver.IsEtaleOver B S hS (W' i) := by
     intro i
-    change Etale (B.inclusion.map (W' i).hom)
-    change Etale (B.inclusion.map (V.f i ≫ T'.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (W' i).hom)
+    change AlgebraicGeometry.Etale (B.inclusion.map (V.f i ≫ T'.hom))
     rw [Functor.map_comp]
-    let : Etale (B.inclusion.map (V.f i)) := by infer_instance
-    let : Etale (B.inclusion.map T'.hom) := T.property
+    let : AlgebraicGeometry.Etale (B.inclusion.map (V.f i)) := by infer_instance
+    let : AlgebraicGeometry.Etale (B.inclusion.map T'.hom) := T.property
     infer_instance
   let W : V.I₀ → SmallEtale B S hS := fun i => ⟨W' i, hW i⟩
   let a : ∀ i, W i ⟶ T := fun i => (SmallEtale.inclusion B S hS).preimage (a' i)
@@ -203,7 +205,7 @@ public theorem smallEtale_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
 
 /-- Every open cover of the scheme underlying an object of the big étale site of `S` is
 refined by a family which covers for the Zariski topology restricted from schemes. -/
-public theorem bigEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem bigEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigEtaleOver B S hS}
       (U : (BigEtaleOver.toScheme B S hS).obj T →
@@ -212,7 +214,7 @@ public theorem bigEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.
       ∃ (I : Type (u + 1)) (W : I → BigEtaleOver B S hS) (a : ∀ i, W i ⟶ T)
         (r : I → (BigEtaleOver.toScheme B S hS).obj T),
         Sieve.ofArrows W a ∈
-          (BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology T ∧
+          (BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology T ∧
           ∀ i y, (BigEtaleOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
   let F := BigEtaleOver.toScheme B S hS
@@ -236,7 +238,7 @@ public theorem bigEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.
 
 /-- Every open cover of the scheme underlying an object of the small étale site of `S` is
 refined by a family which covers for the Zariski topology restricted from schemes. -/
-public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : SmallEtale B S hS}
       (U : (SmallEtale.toScheme B S hS).obj T →
@@ -245,7 +247,7 @@ public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Schem
       ∃ (I : Type (u + 1)) (W : I → SmallEtale B S hS) (a : ∀ i, W i ⟶ T)
         (r : I → (SmallEtale.toScheme B S hS).obj T),
         Sieve.ofArrows W a ∈
-          (SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology T ∧
+          (SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology T ∧
           ∀ i y, (SmallEtale.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
   let F := SmallEtale.toScheme B S hS
@@ -266,14 +268,14 @@ public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Schem
   let a' : ∀ i, W' i ⟶ T' := fun i => Over.homMk (f i) (by simp [W'])
   have hW : ∀ i, BigEtaleOver.IsEtaleOver B S hS (W' i) := by
     intro i
-    change Etale (B.inclusion.map (W' i).hom)
-    change Etale (B.inclusion.map (f i ≫ T'.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (W' i).hom)
+    change AlgebraicGeometry.Etale (B.inclusion.map (f i ≫ T'.hom))
     rw [Functor.map_comp]
-    let : IsOpenImmersion (B.inclusion.map (f i)) := by
+    let : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (f i)) := by
       rw [hfm i]
       infer_instance
-    let : Etale (B.inclusion.map (f i)) := by infer_instance
-    let : Etale (B.inclusion.map T'.hom) := T.property
+    let : AlgebraicGeometry.Etale (B.inclusion.map (f i)) := by infer_instance
+    let : AlgebraicGeometry.Etale (B.inclusion.map T'.hom) := T.property
     infer_instance
   let W : O.I₀ → SmallEtale B S hS := fun i => ⟨W' i, hW i⟩
   let a : ∀ i, W i ⟶ T := fun i => (SmallEtale.inclusion B S hS).preimage (a' i)
@@ -301,38 +303,38 @@ public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Schem
 /-- Being étale over `S` inside a big étale site is closed under limits of cospans, because
 étale morphisms are stable under composition and base change and are detected after
 postcomposition with an étale morphism. -/
-public theorem smallEtaleProperty_closedUnderCospans (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem smallEtaleProperty_closedUnderCospans (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigEtaleOver.IsEtaleOver B S hS).IsClosedUnderLimitsOfShape Limits.WalkingCospan := by
   have : (schemeSizeBelow B.cutoff).IsClosedUnderLimitsOfShape Limits.WalkingCospan :=
     schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
-  let P : MorphismProperty B.Scheme := fun {X Y} f => Etale (B.inclusion.map f)
+  let P : MorphismProperty B.Scheme := fun {X Y} f => AlgebraicGeometry.Etale (B.inclusion.map f)
   have : P.IsStableUnderComposition := ⟨by
     intro X Y Z f g hf hg
-    change Etale (B.inclusion.map f) at hf
-    change Etale (B.inclusion.map g) at hg
-    change Etale (B.inclusion.map (f ≫ g))
+    change AlgebraicGeometry.Etale (B.inclusion.map f) at hf
+    change AlgebraicGeometry.Etale (B.inclusion.map g) at hg
+    change AlgebraicGeometry.Etale (B.inclusion.map (f ≫ g))
     rw [Functor.map_comp]
     infer_instance⟩
   have : P.IsStableUnderBaseChange := ⟨by
     intro X Y Y' Z f g f' g' h hg
-    change Etale (B.inclusion.map g) at hg
+    change AlgebraicGeometry.Etale (B.inclusion.map g) at hg
     have h' := Functor.map_isPullback B.inclusion h
-    change Etale (B.inclusion.map g')
+    change AlgebraicGeometry.Etale (B.inclusion.map g')
     exact (MorphismProperty.IsStableUnderBaseChange.of_isPullback h') hg⟩
   have : P.HasOfPostcompProperty P := ⟨by
     intro X Y Z f g hg hfg
-    change Etale (B.inclusion.map g) at hg
-    change Etale (B.inclusion.map (f ≫ g)) at hfg
+    change AlgebraicGeometry.Etale (B.inclusion.map g) at hg
+    change AlgebraicGeometry.Etale (B.inclusion.map (f ≫ g)) at hfg
     rw [Functor.map_comp] at hfg
-    exact Etale.of_comp (B.inclusion.map f) (B.inclusion.map g)⟩
+    exact AlgebraicGeometry.Etale.of_comp (B.inclusion.map f) (B.inclusion.map g)⟩
   change (P.overObj (X := B.obj S hS)).IsClosedUnderLimitsOfShape Limits.WalkingCospan
   infer_instance
 
 /-! ### The sheaf condition for locally constant maps -/
 
 /-- Locally constant `G`-valued maps form a sheaf on the big étale site of `S`. -/
-public theorem locallyConstantMaps_isSheaf_bigEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem locallyConstantMaps_isSheaf_bigEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (BigEtaleOver.topology B S hS)
       ((BigEtaleOver.toScheme B S hS).op ⋙
@@ -341,7 +343,7 @@ public theorem locallyConstantMaps_isSheaf_bigEtale (B : BigEtaleSite.{u}) (S : 
     (locallyConstantMapsOver_isSheaf_fpqc S G)
 
 /-- Locally constant `G`-valued maps form a sheaf on the small étale site of `S`. -/
-public theorem locallyConstantMaps_isSheaf_smallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem locallyConstantMaps_isSheaf_smallEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (SmallEtale.topology B S hS)
       ((SmallEtale.toScheme B S hS).op ⋙
@@ -352,9 +354,9 @@ public theorem locallyConstantMaps_isSheaf_smallEtale (B : BigEtaleSite.{u}) (S 
 /-- Locally constant `G`-valued maps form a sheaf on the big étale site of `S` for the Zariski
 topology restricted from schemes. -/
 public theorem locallyConstantMaps_isSheaf_bigEtaleZariski (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       ((BigEtaleOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) := by
   let F := BigEtaleOver.toScheme B S hS
@@ -366,9 +368,9 @@ public theorem locallyConstantMaps_isSheaf_bigEtaleZariski (B : BigEtaleSite.{u}
 /-- Locally constant `G`-valued maps form a sheaf on the small étale site of `S` for the
 Zariski topology restricted from schemes. -/
 public theorem locallyConstantMaps_isSheaf_smallEtaleZariski (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       ((SmallEtale.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) := by
   let F := SmallEtale.toScheme B S hS
@@ -384,7 +386,7 @@ public theorem locallyConstantMaps_isSheaf_smallEtaleZariski (B : BigEtaleSite.{
 /-- Constant sheaves on the chosen big étale site have locally constant sections. -/
 @[stacks 03P5 "big étale site"]
 public def constantSheafIsoLocallyConstantMaps_bigEtale (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (BigEtaleOver.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((BigEtaleOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -397,24 +399,24 @@ public def constantSheafIsoLocallyConstantMaps_bigEtale (B : BigEtaleSite.{u})
 /-- The Zariski sheafification on a chosen big étale site has locally constant sections. -/
 @[stacks 03P5 "Zariski sheafification on the big étale site"]
 public def zariskiConstantSheafIsoLocallyConstantMaps_bigEtale (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((BigEtaleOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
   constantSheafIsoLocallyConstantMapsOn (BigEtaleOver.toScheme B S hS) G
-    ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigEtaleZariski_openCoverData B S hS)
     (openCoverData_bottom (BigEtaleOver.toScheme B S hS)
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigEtaleZariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigEtaleZariski B S hS G)
 
 /-- Constant sheaves on the chosen small étale site have locally constant sections. -/
 @[stacks 03P5 "small étale site"]
 public def constantSheafIsoLocallyConstantMaps_smallEtale (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (SmallEtale.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((SmallEtale.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -427,17 +429,17 @@ public def constantSheafIsoLocallyConstantMaps_smallEtale (B : BigEtaleSite.{u})
 /-- The Zariski sheafification on a chosen small étale site has locally constant sections. -/
 @[stacks 03P5 "Zariski sheafification on the small étale site"]
 public def zariskiConstantSheafIsoLocallyConstantMaps_smallEtale (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((SmallEtale.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
   constantSheafIsoLocallyConstantMapsOn (SmallEtale.toScheme B S hS) G
-    ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (smallEtaleZariski_openCoverData B S hS)
     (openCoverData_bottom (SmallEtale.toScheme B S hS)
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (smallEtaleZariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_smallEtaleZariski B S hS G)
 
@@ -446,7 +448,7 @@ public def zariskiConstantSheafIsoLocallyConstantMaps_smallEtale (B : BigEtaleSi
 /-- The specified-topology identification on the big etale site preserves constant sections. -/
 @[stacks 03P5 "tau unit on the big etale site"]
 public theorem constantSheafIsoLocallyConstantMaps_bigEtale_unit (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigEtaleOver.toScheme B S hS)
       (BigEtaleOver.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_bigEtale B S hS G) :=
@@ -459,16 +461,16 @@ public theorem constantSheafIsoLocallyConstantMaps_bigEtale_unit (B : BigEtaleSi
 /-- The Zariski-topology identification on the big etale site preserves constant sections. -/
 @[stacks 03P5 "Zariski unit on the big etale site"]
 public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigEtale_unit
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigEtaleOver.toScheme B S hS)
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G
       (zariskiConstantSheafIsoLocallyConstantMaps_bigEtale B S hS G) :=
   constantSheafIsoLocallyConstantMapsOn_unit (BigEtaleOver.toScheme B S hS) G
-    ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigEtaleZariski_openCoverData B S hS)
     (openCoverData_bottom (BigEtaleOver.toScheme B S hS)
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigEtaleZariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigEtaleZariski B S hS G)
 
@@ -476,7 +478,7 @@ public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigEtale_unit
 sections. -/
 @[stacks 03P5 "tau unit on the small etale site"]
 public theorem constantSheafIsoLocallyConstantMaps_smallEtale_unit (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (SmallEtale.toScheme B S hS)
       (SmallEtale.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_smallEtale B S hS G) :=
@@ -490,16 +492,16 @@ public theorem constantSheafIsoLocallyConstantMaps_smallEtale_unit (B : BigEtale
 sections. -/
 @[stacks 03P5 "Zariski unit on the small etale site"]
 public theorem zariskiConstantSheafIsoLocallyConstantMaps_smallEtale_unit
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (SmallEtale.toScheme B S hS)
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G
       (zariskiConstantSheafIsoLocallyConstantMaps_smallEtale B S hS G) :=
   constantSheafIsoLocallyConstantMapsOn_unit (SmallEtale.toScheme B S hS) G
-    ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (smallEtaleZariski_openCoverData B S hS)
     (openCoverData_bottom (SmallEtale.toScheme B S hS)
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (smallEtaleZariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_smallEtaleZariski B S hS G)
 
@@ -508,7 +510,7 @@ public theorem zariskiConstantSheafIsoLocallyConstantMaps_smallEtale_unit
 /-- Representation of the constant group sheaf on the chosen big étale site. -/
 @[stacks 03P5 "group-valued representation on the big étale site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_bigEtale (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj S hS) B.inclusion)
       (BigEtaleOver.topology B S hS) G := by
   let H := Over.post (X := B.obj S hS) B.inclusion
@@ -527,7 +529,7 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_bigEtale (B : BigE
 /-- Representation of the constant group sheaf on the chosen small étale site. -/
 @[stacks 03P5 "group-valued representation on the small étale site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_smallEtale
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S
       (SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion)
@@ -547,13 +549,13 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_smallEtale
 
 /-- The Zariski constant group sheaf on the chosen big étale site is represented by `G_S`. -/
 @[stacks 03P5 "Zariski group sheaf on the big étale site"]
-public def zariskiGroupSheafRepresented_bigEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public def zariskiGroupSheafRepresented_bigEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj S hS) B.inclusion)
-      ((BigEtaleOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G := by
+      ((BigEtaleOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G := by
   let H := Over.post (X := B.obj S hS) B.inclusion
   let F := BigEtaleOver.toScheme B S hS
-  let J := F.restrictedTopology Scheme.zariskiTopology
+  let J := F.restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology
   have hSet : Presheaf.IsSheaf J (H.op ⋙ locallyConstantMapsOver G S ⋙ forget GrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (relativeLocallyConstantMapsIsoOnScheme S H G)).mpr
       (locallyConstantMaps_isSheaf_bigEtaleZariski B S hS G)
@@ -567,14 +569,14 @@ public def zariskiGroupSheafRepresented_bigEtale (B : BigEtaleSite.{u}) (S : Sch
 
 /-- The Zariski constant group sheaf on the chosen small étale site is represented by `G_S`. -/
 @[stacks 03P5 "Zariski group sheaf on the small étale site"]
-public def zariskiGroupSheafRepresented_smallEtale (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public def zariskiGroupSheafRepresented_smallEtale (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S
       (SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion)
-      ((SmallEtale.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G := by
+      ((SmallEtale.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G := by
   let H := SmallEtale.inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion
   let F := SmallEtale.toScheme B S hS
-  let J := F.restrictedTopology Scheme.zariskiTopology
+  let J := F.restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology
   have hSet : Presheaf.IsSheaf J (H.op ⋙ locallyConstantMapsOver G S ⋙ forget GrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (relativeLocallyConstantMapsIsoOnScheme S H G)).mpr
       (locallyConstantMaps_isSheaf_smallEtaleZariski B S hS G)
@@ -589,3 +591,4 @@ public def zariskiGroupSheafRepresented_smallEtale (B : BigEtaleSite.{u}) (S : S
 end AlgebraicGeometry
 
 end
+end Stacks

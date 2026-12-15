@@ -165,8 +165,8 @@ coherent multiplication of `L'`. Both degrees are arbitrary integers.
 
 This is `...LaurentCongr.congrIso_mul` transported along `congrCmpTP_eq_congrIso`. -/
 theorem congrCmpTP_mul (n m : ℤ) :
-    (mulIso L n m).hom ≫ (congrCmpTP e (n + m)).hom =
-      ((congrCmpTP e n).hom ⊗ₘ (congrCmpTP e m).hom) ≫ (mulIso L' n m).hom := by
+    (LaurentPullback.mulIso L n m).hom ≫ (congrCmpTP e (n + m)).hom =
+      ((congrCmpTP e n).hom ⊗ₘ (congrCmpTP e m).hom) ≫ (LaurentPullback.mulIso L' n m).hom := by
   rw [congrCmpTP_eq_congrIso e (n + m), congrCmpTP_eq_congrIso e n, congrCmpTP_eq_congrIso e m]
   exact congrIso_mul e n m
 

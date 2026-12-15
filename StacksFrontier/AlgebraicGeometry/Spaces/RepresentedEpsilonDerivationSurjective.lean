@@ -46,15 +46,17 @@ isomorphism.
 * [Stacks Project, Tag 0D0X](https://stacks.math.columbia.edu/tag/0D0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- **A Leibniz map vanishing on the image of a formally unramified ring map kills everything
@@ -72,9 +74,9 @@ theorem leibnizHom_comp_eq_zero_of_formallyUnramified {R A Bb : CommRingCat.{u}}
   exact hmul _ _
 
 /-- Global sections along two factorizations of one morphism of schemes agree. -/
-theorem Γ_map_apply_of_comp_eq {P Q Q' R : Scheme.{u}} {a : P ⟶ Q} {c : Q ⟶ R} {k : P ⟶ Q'}
-    {ι : Q' ⟶ R} (h : a ≫ c = k ≫ ι) (x : ToType (Scheme.Γ.obj (op R))) :
-    Scheme.Γ.map a.op (Scheme.Γ.map c.op x) = Scheme.Γ.map k.op (Scheme.Γ.map ι.op x) := by
+theorem Γ_map_apply_of_comp_eq {P Q Q' R : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ Q} {c : Q ⟶ R} {k : P ⟶ Q'}
+    {ι : Q' ⟶ R} (h : a ≫ c = k ≫ ι) (x : ToType (AlgebraicGeometry.Scheme.Γ.obj (op R))) :
+    AlgebraicGeometry.Scheme.Γ.map a.op (AlgebraicGeometry.Scheme.Γ.map c.op x) = AlgebraicGeometry.Scheme.Γ.map k.op (AlgebraicGeometry.Scheme.Γ.map ι.op x) := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, h, op_comp, Functor.map_comp,
     ConcreteCategory.comp_apply]
 
@@ -117,7 +119,7 @@ open: it agrees with the local extension along any morphism `j : A ⟶ ε(Z)`, `
 theorem representedEpsilonGlueFamily_eq {A : SmallEtale B S hS (yoneda.obj U)}
     (hA : representedEpsilonAffineChart B S hS U A)
     {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
     (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
       (op A))) :
     representedEpsilonGlueFamily B S hS φ T D₀ A hA r =
@@ -219,8 +221,8 @@ theorem representedEpsilonLocalDerivation_chartDiagram_eq_zero
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
     {W : ((BigFppfOver.toScheme B S hS).obj V).Opens}
     (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : IsAffineOpen Z)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z) (hZ : AlgebraicGeometry.IsAffineOpen Z)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
     (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
       (op ((representedEpsilonFunctor B S hS V).obj W)))) :
@@ -246,7 +248,7 @@ theorem toScheme_map_toOver_map_comp_yonedaEquiv {A₁ A₂ : SmallEtale B S hS 
   rw [← Functor.map_comp]
   congr 1
   apply yoneda.map_injective
-  rw [Functor.map_comp, yoneda_map_yonedaEquiv, yoneda_map_yonedaEquiv]
+  rw [Functor.map_comp, CategoryTheory.yoneda_map_yonedaEquiv, CategoryTheory.yoneda_map_yonedaEquiv]
   exact h.hom.w
 
 /-- The vertical morphism of a diagram of charts over `h_φ` lies over `f₀`. -/
@@ -260,7 +262,7 @@ theorem toScheme_map_chartDiagram_g_comp_yonedaEquiv
   rw [← Functor.map_comp, ← Functor.map_comp]
   congr 1
   apply yoneda.map_injective
-  rw [Functor.map_comp, Functor.map_comp, yoneda_map_yonedaEquiv, yoneda_map_yonedaEquiv]
+  rw [Functor.map_comp, Functor.map_comp, CategoryTheory.yoneda_map_yonedaEquiv, CategoryTheory.yoneda_map_yonedaEquiv]
   exact d.comm.symm
 
 /-- An étale chart of `h_U` whose structure morphism to `X₀` lands in a Zariski open `Z` maps to
@@ -277,32 +279,32 @@ with `Z ⊆ f₀⁻¹W` affine, and `k : A ⟶ O` lying over `f₀`.  Then the l
 satisfies `δ(k^*(x|_O)) = 0` for every `x ∈ Γ(C)`. -/
 theorem representedEpsilonLocalDerivation_pullback_eq_zero
     {A : SmallEtale B S hS (yoneda.obj U)} {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-    {W : ((BigFppfOver.toScheme B S hS).obj V).Opens} {C : Scheme.{u}} (O : C.Opens)
-    (hA : IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
+    {W : ((BigFppfOver.toScheme B S hS).obj V).Opens} {C : AlgebraicGeometry.Scheme.{u}} (O : C.Opens)
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj
       A))
-    (hZ : IsAffineOpen Z) (hW : IsAffineOpen W) (hO : IsAffineOpen O)
+    (hZ : AlgebraicGeometry.IsAffineOpen Z) (hW : AlgebraicGeometry.IsAffineOpen W) (hO : AlgebraicGeometry.IsAffineOpen O)
     (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
     (b : C ⟶ (BigFppfOver.toScheme B S hS).obj V)
-    [Etale b] (hOW : O ≤ b ⁻¹ᵁ W) (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z)
+    [AlgebraicGeometry.Etale b] (hOW : O ≤ b ⁻¹ᵁ W) (j : A ⟶ (representedEpsilonFunctor B S hS U).obj Z)
     (k : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj A) ⟶ O.toScheme)
     (hk : k ≫ O.ι ≫ b = (BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom) ≫
       (BigFppfOver.toScheme B S hS).map φ)
     (x : Γ(C, ⊤)) :
     representedEpsilonLocalDerivation B S hS φ T D₀ j hZ hA
-      (Scheme.Γ.map k.op (Scheme.Γ.map O.ι.op x)) = 0 := by
+      (AlgebraicGeometry.Scheme.Γ.map k.op (AlgebraicGeometry.Scheme.Γ.map O.ι.op x)) = 0 := by
   have hrange : Set.range (O.ι ≫ b) ⊆ Set.range W.ι := by
     rintro _ ⟨y, rfl⟩
-    rw [Scheme.Opens.range_ι]
-    exact hOW ((Scheme.Opens.range_ι O).le ⟨y, rfl⟩)
-  let q : O.toScheme ⟶ W.toScheme := IsOpenImmersion.lift W.ι (O.ι ≫ b) hrange
-  have hq : q ≫ W.ι = O.ι ≫ b := IsOpenImmersion.lift_fac _ _ _
-  have : Etale (q ≫ W.ι) := by rw [hq]; infer_instance
-  have : Etale q := Etale.of_comp q W.ι
-  have : IsAffine W.toScheme := hW
-  have : IsAffine O.toScheme := hO
-  have hfu : (Scheme.Γ.map q.op).hom.FormallyUnramified := by
-    rw [(Scheme.Γ_map_op _).trans (Scheme.Hom.appLE_eq_app _).symm]
-    exact q.formallyUnramified_appLE (isAffineOpen_top _) (isAffineOpen_top _) le_rfl
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
+    exact hOW ((AlgebraicGeometry.Scheme.Opens.range_ι O).le ⟨y, rfl⟩)
+  let q : O.toScheme ⟶ W.toScheme := AlgebraicGeometry.IsOpenImmersion.lift W.ι (O.ι ≫ b) hrange
+  have hq : q ≫ W.ι = O.ι ≫ b := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.Etale (q ≫ W.ι) := by rw [hq]; infer_instance
+  have : AlgebraicGeometry.Etale q := AlgebraicGeometry.Etale.of_comp q W.ι
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have : AlgebraicGeometry.IsAffine O.toScheme := hO
+  have hfu : (AlgebraicGeometry.Scheme.Γ.map q.op).hom.FormallyUnramified := by
+    rw [(AlgebraicGeometry.Scheme.Γ_map_op _).trans (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm]
+    exact q.formallyUnramified_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) le_rfl
   have hεW := toScheme_representedChartBase_representedOpenChart B S hS V W
   have hg := toScheme_map_chartDiagram_g_comp_yonedaEquiv B S hS φ
     (representedEpsilonChartDiagram B S hS φ hZW)
@@ -317,15 +319,15 @@ theorem representedEpsilonLocalDerivation_pullback_eq_zero
     rw [Category.assoc, hq, hk, Category.assoc, ← hj, Category.assoc]
     refine congrArg (_ ≫ ·) ?_
     exact hg.symm.trans (congrArg (dg ≫ ·) hεW)
-  refine leibnizHom_comp_eq_zero_of_formallyUnramified (Scheme.Γ.map q.op) hfu
-    (show Scheme.Γ.obj (op O.toScheme) ⟶
+  refine leibnizHom_comp_eq_zero_of_formallyUnramified (AlgebraicGeometry.Scheme.Γ.map q.op) hfu
+    (show AlgebraicGeometry.Scheme.Γ.obj (op O.toScheme) ⟶
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj (op A) from
-      Scheme.Γ.map k.op) (M := ToType (T.val.obj (op A)))
+      AlgebraicGeometry.Scheme.Γ.map k.op) (M := ToType (T.val.obj (op A)))
     (representedEpsilonLocalDerivation B S hS φ T D₀ j hZ hA)
     (representedEpsilonLocalDerivation_mul B S hS φ T D₀ j hZ hA) (fun w => ?_) _
-  have e : Scheme.Γ.map k.op (Scheme.Γ.map q.op w) =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
-        ((SmallEtale.toOver B S hS (yoneda.obj U)).map j)).op (Scheme.Γ.map dg.op w) := by
+  have e : AlgebraicGeometry.Scheme.Γ.map k.op (AlgebraicGeometry.Scheme.Γ.map q.op w) =
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        ((SmallEtale.toOver B S hS (yoneda.obj U)).map j)).op (AlgebraicGeometry.Scheme.Γ.map dg.op w) := by
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, hkq, op_comp,
       Functor.map_comp, ConcreteCategory.comp_apply]
   refine (congrArg (representedEpsilonLocalDerivation B S hS φ T D₀ j hZ hA) e).trans ?_
@@ -349,14 +351,14 @@ theorem representedEpsilonGlueValue_chartPullback (V' : SmallEtale B S hS (yoned
     rw [← Functor.map_comp, ← Functor.map_comp]
     congr 1
     apply yoneda.map_injective
-    rw [Functor.map_comp, Functor.map_comp, yoneda_map_yonedaEquiv, yoneda_map_yonedaEquiv]
+    rw [Functor.map_comp, Functor.map_comp, CategoryTheory.yoneda_map_yonedaEquiv, CategoryTheory.yoneda_map_yonedaEquiv]
     exact hc.symm
   refine representedEpsilonSheaf_ext B S hS T (R := Sieve.generate fun Y (h : Y ⟶ j.right.unop) =>
-      IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj Y) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (yoneda.obj U) ⋙ BigFppfOver.toScheme B S hS).obj Y) ∧
       ∃ (Z₂ : ((BigFppfOver.toScheme B S hS).obj U).Opens)
         (W : ((BigFppfOver.toScheme B S hS).obj V).Opens)
         (O : ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS _).obj V')).Opens),
-        IsAffineOpen Z₂ ∧ IsAffineOpen W ∧ IsAffineOpen O ∧
+        AlgebraicGeometry.IsAffineOpen Z₂ ∧ AlgebraicGeometry.IsAffineOpen W ∧ AlgebraicGeometry.IsAffineOpen O ∧
         Z₂ ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W ∧
         O ≤ (BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom) ⁻¹ᵁ W ∧
         Nonempty (Y ⟶ (representedEpsilonFunctor B S hS U).obj Z₂) ∧
@@ -373,21 +375,21 @@ theorem representedEpsilonGlueValue_chartPullback (V' : SmallEtale B S hS (yoned
             (chartBaseChangeMap B S hS (representedSpaceMap B S hS φ) V' j) x) ∈
             (⊤ : Set _) from trivial) isOpen_univ
     obtain ⟨_, ⟨O, hO, rfl⟩, hyO, hOle⟩ :=
-      (Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
         (show (BigFppfOver.toScheme B S hS).map
             (chartBaseChangeMap B S hS (representedSpaceMap B S hS φ) V' j) x ∈
           (BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom) ⁻¹ᵁ W from hpW)
         ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom) ⁻¹ᵁ W).isOpen
     have hx₀ : (BigFppfOver.toScheme B S hS).map φ
         ((BigFppfOver.toScheme B S hS).map (yonedaEquiv j.right.unop.obj.hom) x) ∈ W := by
-      rwa [← Scheme.Hom.comp_apply, ← hk, Scheme.Hom.comp_apply]
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hk, AlgebraicGeometry.Scheme.Hom.comp_apply]
     obtain ⟨_, ⟨Z₂, hZ₂, rfl⟩, hxZ, hZle⟩ :=
-      (Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
         (show (BigFppfOver.toScheme B S hS).map (yonedaEquiv j.right.unop.obj.hom) x ∈
           (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W from hx₀)
         ((BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W).isOpen
     obtain ⟨_, ⟨N, hN, rfl⟩, hxN, hNle⟩ :=
-      (Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens _).exists_subset_of_mem_open
         (show x ∈ (BigFppfOver.toScheme B S hS).map
             (chartBaseChangeMap B S hS (representedSpaceMap B S hS φ) V' j) ⁻¹ᵁ O ⊓
             (BigFppfOver.toScheme B S hS).map (yonedaEquiv j.right.unop.obj.hom) ⁻¹ᵁ Z₂ from
@@ -411,14 +413,14 @@ theorem representedEpsilonGlueValue_chartPullback (V' : SmallEtale B S hS (yoned
       have hy : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map
           (openChartInclusion B S hS _ j.right.unop N)) y ∈ N := by
         rw [hι]
-        exact (Scheme.Opens.range_ι N).le ⟨y, rfl⟩
+        exact (AlgebraicGeometry.Scheme.Opens.range_ι N).le ⟨y, rfl⟩
       exact (hNle hy).2
-    · exact (Scheme.Hom.resLE_comp_ι _ _).trans (congrArg (· ≫ _) hι.symm)
+    · exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _).trans (congrArg (· ≫ _) hι.symm)
     · rw [hι]
       exact ⟨⟨x, hxN⟩, rfl⟩
   · rintro Y h ⟨Y', h', g', ⟨hY', Z₂, W, O, hZ₂, hW, hO, hZW, hOW, ⟨j₂⟩, k, hkc⟩, rfl⟩
     have hY : representedEpsilonAffineChart B S hS U Y' := ⟨hY', Z₂, hZ₂, ⟨j₂⟩⟩
-    have : Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom)) :=
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom)) :=
       etale_toScheme_representedChartBase B S hS V V'
     have hk' : k ≫ O.ι ≫ (BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom) =
         (BigFppfOver.toScheme B S hS).map (yonedaEquiv Y'.obj.hom) ≫
@@ -427,7 +429,7 @@ theorem representedEpsilonGlueValue_chartPullback (V' : SmallEtale B S hS (yoned
         toScheme_map_toOver_map_comp_yonedaEquiv]
     have e : (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map g'.op
         (chartPullback B S hS (representedSpaceMap B S hS φ) V' j g) =
-        Scheme.Γ.map k.op (Scheme.Γ.map O.ι.op g) :=
+        AlgebraicGeometry.Scheme.Γ.map k.op (AlgebraicGeometry.Scheme.Γ.map O.ι.op g) :=
       Γ_map_apply_of_comp_eq hkc.symm g
     have key : T.val.presheaf.map g'.op (representedEpsilonGlueValue B S hS φ T D₀ j.right.unop
         (chartPullback B S hS (representedSpaceMap B S hS φ) V' j g)) = 0 := by
@@ -497,3 +499,4 @@ theorem isIso_representedEpsilonCokernelHom_adjunct :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

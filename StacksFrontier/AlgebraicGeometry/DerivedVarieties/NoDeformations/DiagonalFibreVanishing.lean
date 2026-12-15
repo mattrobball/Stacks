@@ -155,14 +155,14 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 /-- The stalk functor on sheaves of modules is additive and preserves finite limits and colimits. -/
-private theorem stalkFunctor_additive_and_preserves {X : TopCat.{u}}
+private theorem _root_.Stacks.stalkFunctor_additive_and_preserves {X : TopCat.{u}}
     (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X) :
-    (AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).Additive ∧
-      PreservesFiniteLimits (AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x) ∧
-      PreservesColimits (AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x) :=
-  ⟨AlgebraicGeometry.SheafOfModules.stalkFunctor_additive 𝒪 x,
-    AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesFiniteLimits 𝒪 x,
-    AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits 𝒪 x⟩
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).Additive ∧
+      PreservesFiniteLimits (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x) ∧
+      PreservesColimits (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x) :=
+  ⟨Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_additive 𝒪 x,
+    Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesFiniteLimits 𝒪 x,
+    Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor_preservesColimits 𝒪 x⟩
 
 /-! ### Disjoint cohomological supports kill a derived tensor product -/
 
@@ -285,21 +285,21 @@ each degree `i` with the bound `i - 1`.
 
 It bears no `stacks` attribute: the covering declaration for 0G03 in this library is the one
 cited above, and this is that statement with an equivalent hypothesis. -/
-theorem exists_mem_forall_stalkHomology_isZero_of_stalkHomology_isZero
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_forall_stalkHomology_isZero_of_stalkHomology_isZero
     (X : Scheme.{u}) [IsNoetherian X] (x : X)
     [HasDerivedCategory (SheafOfModules.{u} X.ringCatSheaf)]
     (K : DerivedCategory.Bounded (SheafOfModules.{u} X.ringCatSheaf))
     (hK : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj).IsCoherent)
+      (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+        (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj)))
     (hx : ∀ i : ℤ,
-      IsZero (OXModule.stalk
+      IsZero (Stacks.OXModule.stalk
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj) x)) :
     ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U → ∀ i : ℤ,
-      IsZero (OXModule.stalk
+      IsZero (Stacks.OXModule.stalk
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj K.obj) y) :=
-  exists_mem_forall_stalkHomology_isZero_of_hom_residueFieldSkyscraper X x K hK fun i =>
-    (stalkHomology_isZero_iff_hom_residueFieldSkyscraper_subsingleton X x K hK (i - 1)).mp
+  Stacks.AlgebraicGeometry.exists_mem_forall_stalkHomology_isZero_of_hom_residueFieldSkyscraper X x K hK fun i =>
+    (Stacks.AlgebraicGeometry.stalkHomology_isZero_iff_hom_residueFieldSkyscraper_subsingleton X x K hK (i - 1)).mp
       (fun j _ => hx j) i (by omega)
 
 /-! ### The two halves joined -/
@@ -328,20 +328,20 @@ and not a statement about stalks.
 
 No `stacks` attribute is carried: this is part (6) with a hypothesis strictly stronger than the
 source's, and the covering declaration for 0G03 is the one cited above. -/
-theorem exists_mem_forall_isZero_stalkHomology_of_isZero_derivedTensorSkyscraper
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_forall_isZero_stalkHomology_of_isZero_derivedTensorSkyscraper
     (X : Scheme.{u}) [IsNoetherian X] (x : X)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
-    (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
-    (h : IsZero (derivedTensorResidueFieldSkyscraper X x K)) :
+    (hK : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) K)
+    (h : IsZero (Stacks.AlgebraicGeometry.derivedTensorResidueFieldSkyscraper X x K)) :
     ∃ U : Opens X.carrier, x ∈ U ∧ ∀ y : X, y ∈ U → ∀ i : ℤ,
-      IsZero (SheafOfModules.stalkObj X.ringCatSheaf y
+      IsZero (Stacks.AlgebraicGeometry.SheafOfModules.stalkObj X.ringCatSheaf y
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) i).obj K)) := by
-  obtain ⟨_, _, _⟩ := stalkFunctor_additive_and_preserves X.ringCatSheaf x
-  refine exists_mem_forall_isZero_stalkHomology_of_derivedTensor_residueField X x K hK fun _ => ?_
-  let : (SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.Additive :=
+  obtain ⟨_, _, _⟩ := Stacks.stalkFunctor_additive_and_preserves X.ringCatSheaf x
+  refine Stacks.AlgebraicGeometry.exists_mem_forall_isZero_stalkHomology_of_derivedTensor_residueField X x K hK fun _ => ?_
+  let : (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.Additive :=
     inferInstance
-  have hstalk : IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj
-      (derivedTensorResidueFieldSkyscraper X x K)) :=
+  have hstalk : IsZero ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).mapDerivedCategory.obj
+      (Stacks.AlgebraicGeometry.derivedTensorResidueFieldSkyscraper X x K)) :=
     Functor.map_isZero _ h
   exact Functor.map_isZero _ hstalk
 

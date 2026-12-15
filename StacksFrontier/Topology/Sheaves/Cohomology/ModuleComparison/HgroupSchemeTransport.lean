@@ -82,7 +82,7 @@ The inverse image along `e.hom` is the direct image along `e.inv`, by
 def hfunctorPullbackIso (e : X ≅ Y) (n : ℕ) :
     Scheme.Modules.pullback e.hom ⋙ Hfunctor X.ringCatSheaf ⊤ n ≅
       Hfunctor Y.ringCatSheaf ⊤ n :=
-  Functor.isoWhiskerRight (Scheme.Modules.pullbackIsoPushforward e.symm)
+  Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackIsoPushforward e.symm)
       (Hfunctor X.ringCatSheaf ⊤ n) ≪≫
     (hfunctorIsoPushforward e.inv n).symm
 

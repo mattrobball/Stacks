@@ -66,13 +66,15 @@ needs, the same workaround as in
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Composing two restrictions of sections -/
 
@@ -91,12 +93,12 @@ theorem pushforward_id_comp_eq {C : Type*} [Category C] {D : Type*} [Category D]
       PresheafOfModules.pushforward.{v} (F := K ⋙ G) φ :=
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two halves of the restriction to a chart's scheme -/
 
 /-- Zariski sheafification of a presheaf of modules on a scheme. -/
-noncomputable def zariskiSheafify (T : Scheme.{u})
+noncomputable def zariskiSheafify (T : AlgebraicGeometry.Scheme.{u})
     (P : PresheafOfModules.{u} T.ringCatSheaf.obj) : SheafOfModules.{u} T.ringCatSheaf := by
   let : HasSheafify (Opens.grothendieckTopology T) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite _ _
@@ -246,3 +248,4 @@ end IdChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

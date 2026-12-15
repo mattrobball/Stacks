@@ -36,9 +36,10 @@ identified with the given algebras on sections over affine opens
 * [Stacks Project, Tag 088F](https://stacks.math.columbia.edu/tag/088F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.AffineAlgebraEquivalence Stacks.Algebraization
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
@@ -46,14 +47,15 @@ open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 universe u
 
 namespace AlgebraicGeometry.AdicFiniteAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
-variable {A : Type u} [CommRing A] {I : Ideal A} {X : Scheme.{u}} {f : X ⟶ Spec (.of A)}
+variable {A : Type u} [CommRing A] {I : Ideal A} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
 variable (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
   [hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n)]
   (e : ∀ n, (algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n)
-  [hfin : ∀ n, IsFinite (sysy B n)] [IsLocallyNoetherian X]
+  [hfin : ∀ n, AlgebraicGeometry.IsFinite (sysy B n)] [AlgebraicGeometry.IsLocallyNoetherian X]
   (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (ε : (completionFunctor X (baseIdealSheaf A I f)).obj M ≅ sysAdic B e)
 
@@ -152,7 +154,7 @@ public def liftData [(completionFunctor X (baseIdealSheaf A I f)).Full]
       (ObjectProperty.homMk ψ) h)
 
 /-- An isomorphism of sheaves of modules is bijective on sections. -/
-public theorem bijective_iso_app {Z : Scheme.{u}} {P Q : Z.Modules} (E : P ≅ Q) (U : Z.Opens) :
+public theorem bijective_iso_app {Z : AlgebraicGeometry.Scheme.{u}} {P Q : Z.Modules} (E : P ≅ Q) (U : Z.Opens) :
     Function.Bijective (E.hom.val.app (op U)) :=
   ⟨Function.LeftInverse.injective (g := E.inv.val.app (op U)) fun x =>
       congrArg (fun ψ : P ⟶ P => ψ.val.app (op U) x) E.hom_inv_id,
@@ -191,6 +193,7 @@ public theorem κ_ker (n : ℕ) (U : X.affineOpens) (x : Γ(coherentObj M, U.val
 end AlgebraicGeometry.AdicFiniteAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open AdicFiniteAlgebra
 
@@ -207,30 +210,30 @@ algebra structure on `F`, and the identification of its pullbacks with the given
 read on sections over affine opens. -/
 public theorem adicFiniteAlgebraAlgebraization_of_isEquivalence
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
-    (hEquiv : letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    (hEquiv : letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
       (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence) :
     AdicFiniteAlgebraAlgebraization A I f := by
   intro B hqc hBfin hBtrans _
-  let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   let _ : (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence := hEquiv
   have := hqc
   have e : ∀ n, (algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n :=
     fun n => (hBtrans n).some
-  have hfin : ∀ n, IsFinite (sysy B n) := fun n => isFinite_relativeSpecToBase (B n) (hBfin n)
+  have hfin : ∀ n, AlgebraicGeometry.IsFinite (sysy B n) := fun n => isFinite_relativeSpecToBase (B n) (hBfin n)
   obtain ⟨M, ⟨ε⟩⟩ := Functor.EssSurj.mem_essImage
     (F := completionFunctor X (baseIdealSheaf A I f)) (sysAdic B e)
   let L := liftData B e M ε
   have hC := L.isQuasicoherent_algebra
   refine ⟨L.algebra, hC, L.isFinite_algebra, ?_, fun n => ?_⟩
-  · have : IsFinite (relativeSpecToBase L.algebra) :=
+  · have : AlgebraicGeometry.IsFinite (relativeSpecToBase L.algebra) :=
       isFinite_relativeSpecToBase L.algebra L.isFinite_algebra
     infer_instance
   · obtain ⟨E⟩ := nonempty_algebraPullback_iso_of_sections
       (pullback.fst f (adicThickeningι A I n)) L.algebra (sysy B n) (L.c n)
       (fun U => L.c_surjective n (op U.val) (κ_surjective B e M ε n U))
       (fun U => by
-        rw [ker_adicBaseChange_fst, Scheme.IdealSheafData.ideal_pow]
+        rw [ker_adicBaseChange_fst, AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]
         exact L.ker_c_le n U.val _ (κ_ker B e M ε n U))
     exact ⟨E ≪≫ pushforwardAlgebraIso (B n)⟩
 
@@ -245,7 +248,7 @@ for coherent modules, Stacks 088C
 (`Stacks.Algebraization.isEquivalence_completionFunctor_of_isProper`), as its input. -/
 public theorem adicFiniteAlgebraAlgebraization_of_isProper
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
     AdicFiniteAlgebraAlgebraization A I f :=
   adicFiniteAlgebraAlgebraization_of_isEquivalence A I f
     (isEquivalence_completionFunctor_of_isProper A I f)
@@ -254,3 +257,4 @@ end AlgebraicGeometry
 
 
 end
+end Stacks

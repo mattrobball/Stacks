@@ -126,7 +126,7 @@ of the identification `(f⁻¹g⁻¹𝒪_Z)_x ≅ 𝒪_{Z,g(f(x))}`.  This is th
 abbrev algebraStalkBase :
     Algebra Γ(Z, W)
       ↑((inverseImageBaseRing f.toLRSHom.toShHom g.toLRSHom.toShHom).presheaf.stalk x) :=
-  ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom.comp
+  ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom.comp
     (Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom).toAlgebra
 
 /-- **`(f⁻¹g⁻¹𝒪_Z)_x = Γ(Z, W)_𝔯`**: for `W` an affine open of `Z` containing `g(f(x))`, the
@@ -141,7 +141,7 @@ theorem isLocalization_stalkBase (hW : IsAffineOpen W) :
   let := Z.presheaf.algebra_section_stalk (⟨(f ≫ g).base x, hgfx⟩ : W)
   exact (IsLocalization.isLocalization_iff_of_ringEquiv
     (hW.primeIdealOf ⟨(f ≫ g).base x, hgfx⟩).asIdeal.primeCompl
-    (BaseChangeStalk.stalkInverseImageBaseRingIso g f x).symm.commRingCatIsoToRingEquiv).mp
+    (AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).symm.commRingCatIsoToRingEquiv).mp
       (hW.isLocalization_stalk ⟨(f ≫ g).base x, hgfx⟩)
 
 /-- **The tower `Γ(Z, W) → (f⁻¹g⁻¹𝒪_Z)_x → (f⁻¹𝒪_Y)_x`.**  The germ at `g(f(x))` of a section of
@@ -187,37 +187,37 @@ theorem isScalarTower_stalkBase {U : Y.Opens} (hUW : U ≤ g ⁻¹ᵁ W) (hfx : 
       ((Y.presheaf.germ U (f.base x) hfx).hom ((g.appLE W U hUW).hom r))) =
     ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map
         (inverseImageFirstRingMap f.toLRSHom.toShHom g.toLRSHom.toShHom).hom).hom
-      ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+      ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
         ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))
   rw [show ((Y.presheaf.germ U (f.base x) hfx).hom ((g.appLE W U hUW).hom r)) =
       (g.stalkMap (f.base x)).hom ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r) from
     RingHom.congr_fun (germ_comp_appLE g hUW hfx hgfx) r]
   have happ := CommRingCat.hom_ext_iff.mp
-    (BaseChangeStalk.stalkInverseImageBaseRingIso_hom_comp_stalkMap g f x)
+    (AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso_hom_comp_stalkMap g f x)
   have h2 := RingHom.congr_fun happ
-    ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+    ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
       ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))
   change (Stacks.SheafifyStalk.stalkInverseImageStructureSheafIso f x).hom.hom
       (((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map
         (inverseImageFirstRingMap f.toLRSHom.toShHom g.toLRSHom.toShHom).hom).hom
-        ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+        ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
           ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))) =
     (g.stalkMap (f.base x)).hom
-      ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).hom.hom
-        ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+      ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).hom.hom
+        ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
           ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))) at h2
-  rw [show ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).hom.hom
-        ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+  rw [show ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).hom.hom
+        ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
           ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))) =
       ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r) from
     congrArg (fun φ : CommRingCat.Hom _ _ => φ.hom
         ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))
-      (BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv_hom_id] at h2
+      (AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv_hom_id] at h2
   rw [← h2]
   exact congrArg (fun φ : CommRingCat.Hom _ _ => φ.hom
       (((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map
         (inverseImageFirstRingMap f.toLRSHom.toShHom g.toLRSHom.toShHom).hom).hom
-        ((BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
+        ((AlgebraicGeometry.BaseChangeStalk.stalkInverseImageBaseRingIso g f x).inv.hom
           ((Z.presheaf.germ W ((f ≫ g).base x) hgfx).hom r))))
     (Stacks.SheafifyStalk.stalkInverseImageStructureSheafIso f x).hom_inv_id
 
@@ -243,7 +243,7 @@ The statement holds for every morphism of extensions inducing the comparison, an
 homotopic; the one the stalk of the canonical map of Stacks 0E1Z produces is
 `Stacks.NaiveCotangentTowerStalk.stalkTowerHomBase`. -/
 theorem injective_onH₁_nlExtensionBaseChangeMap_stalk_of_lci
-    (hf : IsLocalCompleteIntersectionMorphism f) (x : X) :
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (x : X) :
     letI : Algebra
         ↑((inverseImageBaseRing f.toLRSHom.toShHom g.toLRSHom.toShHom).presheaf.stalk x)
         ↑(((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf).presheaf.stalk x) :=

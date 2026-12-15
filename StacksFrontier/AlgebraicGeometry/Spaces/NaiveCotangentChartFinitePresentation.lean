@@ -52,7 +52,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Op
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] Stacks.CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace Stacks.NaiveCotangent
 
@@ -109,118 +109,118 @@ end Stacks.NaiveCotangent
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### Modules over the chart ring, read over the global functions of the slice -/
 
 /-- The ring `A = 𝒪_X(V)` of the chart of `X`. -/
-abbrev chartSourceRing : Type u := ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartSourceRing : Type u := ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U))
 
 /-- **An `A`-module read as a `Γ`-module**, through evaluation `Γ → A` at the final object of the
 slice, with its elements lifted to the universe of the sections of `NL_{X/Y}`. -/
-def chartModuleLift :
-    ModuleCat.{u} (chartSourceRing B S hS f d) ⥤ ModuleCat.{u + 1} (chartGlobalRing B S hS f d) :=
-  ModuleCat.restrictScalars (chartEvalTop B S hS f d) ⋙ ModuleCat.uliftFunctor.{u + 1, u} _
+def _root_.Stacks.AlgebraicGeometry.Space.chartModuleLift :
+    ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) ⥤ ModuleCat.{u + 1} (Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS f d) :=
+  ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.chartEvalTop B S hS f d) ⋙ ModuleCat.uliftFunctor.{u + 1, u} _
 
 /-- The functor `chartModuleLift` is additive. -/
-theorem additive_chartModuleLift : (chartModuleLift B S hS f d).Additive := by
-  dsimp only [chartModuleLift]
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_chartModuleLift : (Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).Additive := by
+  dsimp only [Stacks.AlgebraicGeometry.Space.chartModuleLift]
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.additive_chartModuleLift
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_chartModuleLift
 
 /-- The functor `N ↦ N ⊗_A 𝒪` on the slice at `V`: an `A`-module, read over `Γ`, tensored with
 the structure sheaf. -/
-abbrev chartTensorFunctor :
-    ModuleCat.{u} (chartSourceRing B S hS f d) ⥤
-      _root_.SheafOfModules.{u + 1} (chartSliceRingSheaf B S hS f d) :=
-  chartModuleLift B S hS f d ⋙
-    sectionTensorSheafFunctor.{u + 1, u, u, u} (chartSliceRing B S hS f d)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartTensorFunctor :
+    ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) ⥤
+      _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d) :=
+  Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d ⋙
+    sectionTensorSheafFunctor.{u + 1, u, u, u} (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)
 
 /-- The functor `N ↦ N ⊗_A 𝒪` is additive. -/
-theorem additive_chartTensorFunctor : (chartTensorFunctor B S hS f d).Additive :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_chartTensorFunctor : (Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).Additive :=
   have := (sectionTensorSheafAdjunction.{u + 1, u, u, u}
-    (chartSliceRing B S hS f d)).left_adjoint_additive
+    (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).left_adjoint_additive
   inferInstance
 
-attribute [local instance] AlgebraicGeometry.Space.additive_chartTensorFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_chartTensorFunctor
 
 /-! ### Sections over `V` as global sections of the slice -/
 
 /-- The restriction of a sheaf of `𝒪_X`-modules to the slice at `V`, read over the structure
 sheaf of the slice in the spelling of the global-sections API. -/
-abbrev chartSliceModule (G : _root_.SheafOfModules.{u + 1}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)) :
-    _root_.SheafOfModules.{u + 1} (chartSliceRingSheaf B S hS f d) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartSliceModule (G : _root_.SheafOfModules.{u + 1}
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)) :
+    _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d) :=
   G.over d.U
 
 section Theta
 
 variable (G : _root_.SheafOfModules.{u + 1}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
-  {N : ModuleCat.{u} (chartSourceRing B S hS f d)} (s : N →+ G.val.obj (op d.U))
-  (hs : ∀ (a : chartSourceRing B S hS f d) (n : N),
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
+  {N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d)} (s : N →+ G.val.obj (op d.U))
+  (hs : ∀ (a : Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) (n : N),
     s (a • n) = (show (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS X).O).obj.obj (op d.U) from a) • s n)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj (op d.U) from a) • s n)
 
 include hs in
 /-- **An `A`-linear map into the sections over `V` of a sheaf of `𝒪_X`-modules, as a `Γ`-linear
 map into the global sections of its restriction to the slice at `V`.** -/
-def chartSectionsTheta :
-    (chartModuleLift B S hS f d).obj N ⟶
-      (globalSectionsFunctor (chartSliceRingSheaf B S hS f d)).obj
-        (chartSliceModule B S hS f d G) :=
-  ModuleCat.ofHom (X := (chartModuleLift B S hS f d).obj N)
-      (Y := (globalSectionsFunctor (chartSliceRingSheaf B S hS f d)).obj
-        (chartSliceModule B S hS f d G))
-    { toFun := fun m => (chartSliceModule B S hS f d G).val.sectionsOfIsTerminal
-        (chartTopIsTerminal B S hS f d) (s (ULift.down m))
+def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsTheta :
+    (Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N ⟶
+      (globalSectionsFunctor (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d)).obj
+        (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G) :=
+  ModuleCat.ofHom (X := (Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N)
+      (Y := (globalSectionsFunctor (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d)).obj
+        (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G))
+    { toFun := fun m => (Stacks.PresheafOfModules.sectionsOfIsTerminal (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val
+        (Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d) (s (ULift.down m)))
       map_add' := fun m₁ m₂ => by
         refine PresheafOfModules.sections_ext _ _ fun U => ?_
-        change (chartSliceModule B S hS f d G).val.map
-              ((chartTopIsTerminal B S hS f d).from U.unop).op
+        change (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map
+              ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op
             (s (ULift.down m₁ + ULift.down m₂)) =
-          (chartSliceModule B S hS f d G).val.map ((chartTopIsTerminal B S hS f d).from U.unop).op
+          (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op
               (s (ULift.down m₁)) +
-            (chartSliceModule B S hS f d G).val.map ((chartTopIsTerminal B S hS f d).from U.unop).op
+            (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op
               (s (ULift.down m₂))
-        exact (congrArg ((chartSliceModule B S hS f d G).val.map
-          ((chartTopIsTerminal B S hS f d).from U.unop).op)
+        exact (congrArg ((Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map
+          ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op)
           (map_add s _ _)).trans (map_add _ _ _)
       map_smul' := fun γ m => by
         refine PresheafOfModules.sections_ext _ _ fun U => ?_
-        have e := hs (chartEvalTop B S hS f d γ) (ULift.down m)
-        change (chartSliceModule B S hS f d G).val.map
-              ((chartTopIsTerminal B S hS f d).from U.unop).op
-            (s (chartEvalTop B S hS f d γ • ULift.down m)) =
-          γ.val U • ((chartSliceModule B S hS f d G).val.map
-              ((chartTopIsTerminal B S hS f d).from U.unop).op
-            (s (ULift.down m)) : (chartSliceModule B S hS f d G).val.obj U)
-        refine (congrArg ((chartSliceModule B S hS f d G).val.map
-          ((chartTopIsTerminal B S hS f d).from U.unop).op) e).trans ?_
-        exact ((chartSliceModule B S hS f d G).val.map_smul _ _ _).trans
+        have e := hs (Stacks.AlgebraicGeometry.Space.chartEvalTop B S hS f d γ) (ULift.down m)
+        change (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map
+              ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op
+            (s (Stacks.AlgebraicGeometry.Space.chartEvalTop B S hS f d γ • ULift.down m)) =
+          γ.val U • ((Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map
+              ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op
+            (s (ULift.down m)) : (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.obj U)
+        refine (congrArg ((Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map
+          ((Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d).from U.unop).op) e).trans ?_
+        exact ((Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G).val.map_smul _ _ _).trans
           (congrArg (· • _) (globalSectionEvalHom_naturality _ γ)) }
 
 include hs in
 /-- The section of `chartSectionsTheta` at `m`, evaluated on an object `U` of the slice, is the
 restriction of `s m` along `U ⟶ V`. -/
-theorem chartSectionsTheta_apply_val (m : (chartModuleLift B S hS f d).obj N) (U : Over d.U) :
-    ((chartSectionsTheta B S hS f d G s hs).hom m).val (op U) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsTheta_apply_val (m : (Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N) (U : Over d.U) :
+    ((Stacks.AlgebraicGeometry.Space.chartSectionsTheta B S hS f d G s hs).hom m).val (op U) =
       G.val.map U.hom.op (s (ULift.down m)) :=
   rfl
 
 /-- **The morphism `N ⊗_A 𝒪 ⟶ G|_V`** attached to an `A`-linear map `N → G(V)`, through the
 universal property of `M ⊗_Γ 𝒪`. -/
-def chartSectionsTensorHom : (chartTensorFunctor B S hS f d).obj N ⟶ G.over d.U :=
-  ((sectionTensorSheafAdjunction.{u + 1, u, u, u} (chartSliceRing B S hS f d)).homEquiv _
-    (chartSliceModule B S hS f d G)).symm (chartSectionsTheta B S hS f d G s hs)
+def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom : (Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N ⟶ G.over d.U :=
+  ((sectionTensorSheafAdjunction.{u + 1, u, u, u} (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).homEquiv _
+    (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G)).symm (Stacks.AlgebraicGeometry.Space.chartSectionsTheta B S hS f d G s hs)
 
 /-- The adjunction transports `chartSectionsTensorHom` back to `chartSectionsTheta`. -/
-theorem chartSectionsTensorHom_homEquiv :
-    (sectionTensorSheafAdjunction.{u + 1, u, u, u} (chartSliceRing B S hS f d)).homEquiv _
-      (chartSliceModule B S hS f d G) (chartSectionsTensorHom B S hS f d G s hs) =
-        chartSectionsTheta B S hS f d G s hs :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom_homEquiv :
+    (sectionTensorSheafAdjunction.{u + 1, u, u, u} (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).homEquiv _
+      (Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d G) (Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom B S hS f d G s hs) =
+        Stacks.AlgebraicGeometry.Space.chartSectionsTheta B S hS f d G s hs :=
   Equiv.apply_symm_apply _ _
 
 end Theta
@@ -231,181 +231,181 @@ section ChainMap
 
 open Stacks.NaiveCotangentFinitePresentation HomologicalComplex
 
-attribute [local instance] chartDiagramAlgebraInst
+attribute [local instance] Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst
 
 /-- The ring `R = 𝒪_Y(W)` of the chart of `Y`. -/
-abbrev chartTargetRing : Type u := ToType ((smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartTargetRing : Type u := ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V))
 
 /-- The final object of the slice at `V`. -/
-abbrev chartTop : Over d.U := Over.mk (𝟙 d.U)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartTop : Over d.U := Over.mk (𝟙 d.U)
 
 /-- The canonical presentation of `A` over `R`. -/
-abbrev chartCanonicalGenerators :=
-  NaiveCotangent.canonicalGenerators (chartTargetRing B S hS f d) (chartSourceRing B S hS f d)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators :=
+  Stacks.NaiveCotangent.canonicalGenerators (Stacks.AlgebraicGeometry.Space.chartTargetRing B S hS f d) (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d)
 
 /-- **`NL_{X/Y}|_V`**, the restriction of the naive cotangent complex of `f` (Stacks 0D0V) to the
 small étale site of `X` localized at `V`. -/
-abbrev chartNaiveCotangentSlice :
-    CochainComplex (_root_.SheafOfModules.{u + 1} (chartSliceRingSheaf B S hS f d)) ℤ :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartNaiveCotangentSlice :
+    CochainComplex (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d)) ℤ :=
   ((_root_.SheafOfModules.overFunctor.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
         d.U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (naiveCotangentComplex B S hS f)
+    (Stacks.AlgebraicGeometry.Space.naiveCotangentComplex B S hS f)
 
 /-- The conormal sequence of the canonical presentation of `f♯`, whose left-hand map is the
 differential of `NL_{X/Y}`. -/
-abbrev chartCS := naiveCotangentConormalSequence B S hS f
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartCS := Stacks.AlgebraicGeometry.Space.naiveCotangentConormalSequence B S hS f
 
 /-- The degree `-1` comparison on sections over `V`: the map of conormal modules of the square
 `R → (f⁻¹𝒪_Y)(V)`, `A → 𝒪_X(V)`, followed by the comparison of sections of
 `Stacks.SheafOfModules.sectionsConormalComparison`. -/
-def chartConormalSection :
-    nlMod₁ (chartCanonicalGenerators B S hS f d) →+
-      (chartCS B S hS f).X₁.val.obj (op d.U) :=
-  letI := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U)
-  letI := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-    (op (chartTop B S hS f d).left)
+def _root_.Stacks.AlgebraicGeometry.Space.chartConormalSection :
+    nlMod₁ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d) →+
+      (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₁.val.obj (op d.U) :=
+  letI := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)
+  letI := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+    (op (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d).left)
   (Stacks.SheafOfModules.sectionsConormalComparison.{u, u + 1, u, u} _
-    (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-    (structureSharpInverseImage B S hS f) (op d.U)).toAddMonoidHom.comp
-    (Stacks.NaiveCotangent.cotangentMapOfSquare (chartDiagramRestrictBase B S hS f d
-      (chartTop B S hS f d)) (chartDiagramRestrictO B S hS f d (chartTop B S hS f d))
-      (chartSquare_comm B S hS f d (chartTop B S hS f d)))
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)).toAddMonoidHom.comp
+    (Stacks.NaiveCotangent.cotangentMapOfSquare (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS f d
+      (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+      (Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)))
 
 /-- The degree `0` comparison on sections over `V`: the map of cotangent spaces of the square,
 followed by the comparison of sections of `Stacks.SheafOfModules.sectionsTensorComparison`. -/
-def chartTensorSection :
-    nlMod₀ (chartCanonicalGenerators B S hS f d) →+
-      (chartCS B S hS f).X₂.val.obj (op d.U) :=
-  letI := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U)
-  letI := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-    (op (chartTop B S hS f d).left)
+def _root_.Stacks.AlgebraicGeometry.Space.chartTensorSection :
+    nlMod₀ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d) →+
+      (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₂.val.obj (op d.U) :=
+  letI := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)
+  letI := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+    (op (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d).left)
   (Stacks.SheafOfModules.sectionsTensorComparison.{u, u + 1, u, u} _
-    (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-    (structureSharpInverseImage B S hS f) (op d.U)).toAddMonoidHom.comp
-    (Stacks.NaiveCotangent.cotangentSpaceMapOfSquare (chartDiagramRestrictBase B S hS f d
-      (chartTop B S hS f d)) (chartDiagramRestrictO B S hS f d (chartTop B S hS f d))
-      (chartSquare_comm B S hS f d (chartTop B S hS f d)))
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)).toAddMonoidHom.comp
+    (Stacks.NaiveCotangent.cotangentSpaceMapOfSquare (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS f d
+      (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+      (Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)))
 
 /-- Restriction along the identity of `V`, on the regular functions. -/
-theorem chartDiagramRestrictO_top (a : chartSourceRing B S hS f d) :
-    chartDiagramRestrictO B S hS f d (chartTop B S hS f d) a = a :=
-  ConcreteCategory.congr_hom ((smallEtaleRingedTopos B S hS X).O.obj.map_id (op d.U)) a
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO_top (a : Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) :
+    Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d) a = a :=
+  ConcreteCategory.congr_hom ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.map_id (op d.U)) a
 
 /-- A linear map composed with an additive map which is semilinear is semilinear. -/
-private theorem comp_apply_smul_of_eq {A T P Q N : Type*} [SMul A P] [Semiring T]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_apply_smul_of_eq {A T P Q N : Type*} [SMul A P] [Semiring T]
     [AddCommMonoid Q] {_ : Module T Q} [AddCommMonoid N] {_ : Module T N} [AddZeroClass P]
     (c : Q →ₗ[T] N) (g : P →+ Q) {a : A} {x : P} {t : T} (e : g (a • x) = t • g x) :
     (c.toAddMonoidHom.comp g) (a • x) = t • (c.toAddMonoidHom.comp g) x := by
   simp [e]
 
 /-- The degree `-1` comparison `chartConormalSection` is `A`-linear. -/
-theorem chartConormalSection_smul (a : chartSourceRing B S hS f d)
-    (x : nlMod₁ (chartCanonicalGenerators B S hS f d)) :
-    chartConormalSection B S hS f d (a • x) =
-      (show (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).obj.obj
-        (op d.U) from a) • chartConormalSection B S hS f d x := by
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U)
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-    (op (chartTop B S hS f d).left)
-  unfold chartConormalSection
-  exact comp_apply_smul_of_eq _ _ ((Stacks.NaiveCotangent.cotangentMapOfSquare_smul
-    (chartDiagramRestrictBase B S hS f d (chartTop B S hS f d))
-    (chartDiagramRestrictO B S hS f d (chartTop B S hS f d))
-    (chartSquare_comm B S hS f d (chartTop B S hS f d)) a x).trans
-      (congrArg (· • _) (chartDiagramRestrictO_top B S hS f d a)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartConormalSection_smul (a : Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d)
+    (x : nlMod₁ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) :
+    Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d (a • x) =
+      (show (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj
+        (op d.U) from a) • Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d x := by
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+    (op (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d).left)
+  unfold Stacks.AlgebraicGeometry.Space.chartConormalSection
+  exact Stacks.AlgebraicGeometry.Space.comp_apply_smul_of_eq _ _ ((Stacks.NaiveCotangent.cotangentMapOfSquare_smul
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+    (Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)) a x).trans
+      (congrArg (· • _) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO_top B S hS f d a)))
 
 /-- The degree `0` comparison `chartTensorSection` is `A`-linear. -/
-theorem chartTensorSection_smul (a : chartSourceRing B S hS f d)
-    (x : nlMod₀ (chartCanonicalGenerators B S hS f d)) :
-    chartTensorSection B S hS f d (a • x) =
-      (show (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).obj.obj
-        (op d.U) from a) • chartTensorSection B S hS f d x := by
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U)
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-    (op (chartTop B S hS f d).left)
-  unfold chartTensorSection
-  exact comp_apply_smul_of_eq _ _ ((Stacks.NaiveCotangent.cotangentSpaceMapOfSquare_smul
-    (chartDiagramRestrictBase B S hS f d (chartTop B S hS f d))
-    (chartDiagramRestrictO B S hS f d (chartTop B S hS f d))
-    (chartSquare_comm B S hS f d (chartTop B S hS f d)) a x).trans
-      (congrArg (· • _) (chartDiagramRestrictO_top B S hS f d a)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartTensorSection_smul (a : Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d)
+    (x : nlMod₀ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) :
+    Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d (a • x) =
+      (show (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj
+        (op d.U) from a) • Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d x := by
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+    (op (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d).left)
+  unfold Stacks.AlgebraicGeometry.Space.chartTensorSection
+  exact Stacks.AlgebraicGeometry.Space.comp_apply_smul_of_eq _ _ ((Stacks.NaiveCotangent.cotangentSpaceMapOfSquare_smul
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d))
+    (Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS f d (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d)) a x).trans
+      (congrArg (· • _) (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO_top B S hS f d a)))
 
 /-- **The two comparisons commute with the differentials**: the differential of `NL_{X/Y}` over
 `V` after the degree `-1` comparison is the degree `0` comparison after the differential of
 `NL_{A/R}`. -/
-theorem chartSection_comm (x : nlMod₁ (chartCanonicalGenerators B S hS f d)) :
-    (chartCS B S hS f).f.val.app (op d.U) (chartConormalSection B S hS f d x) =
-      chartTensorSection B S hS f d ((nlModD (chartCanonicalGenerators B S hS f d)).hom x) := by
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U)
-  let := Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-    (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-    (op (chartTop B S hS f d).left)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSection_comm (x : nlMod₁ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) :
+    (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).f.val.app (op d.U) (Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d x) =
+      Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d ((nlModD (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)).hom x) := by
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)
+  let := Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+    (op (Stacks.AlgebraicGeometry.Space.chartTop B S hS f d).left)
   refine (LinearMap.congr_fun (Stacks.SheafOfModules.sectionsComparison_comm.{u, u + 1, u, u} _
-    (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-    (structureSharpInverseImage B S hS f) (op d.U)) _).trans ?_
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U)) _).trans ?_
   exact congrArg (Stacks.SheafOfModules.sectionsTensorComparison.{u, u + 1, u, u} _
-    (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-    (structureSharpInverseImage B S hS f) (op d.U))
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U))
     (Stacks.NaiveCotangent.cotangentMapOfSquare_cotangentComplex _ _ _ x)
 
 /-- The degree `-1` component `(I/I²) ⊗_A 𝒪 ⟶ 𝒞|_V` into the restricted conormal sheaf. -/
-def chartConormalTensorHom :
-    (chartTensorFunctor B S hS f d).obj (nlMod₁ (chartCanonicalGenerators B S hS f d)) ⟶
-      chartSliceModule B S hS f d (chartCS B S hS f).X₁ :=
-  chartSectionsTensorHom B S hS f d _ (chartConormalSection B S hS f d)
-    (chartConormalSection_smul B S hS f d)
+def _root_.Stacks.AlgebraicGeometry.Space.chartConormalTensorHom :
+    (Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj (nlMod₁ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) ⟶
+      Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₁ :=
+  Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom B S hS f d _ (Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d)
+    (Stacks.AlgebraicGeometry.Space.chartConormalSection_smul B S hS f d)
 
 /-- The degree `0` component `(Ω ⊗ A) ⊗_A 𝒪 ⟶ (𝒪 ⊗ Ω)|_V`. -/
-def chartTensorTensorHom :
-    (chartTensorFunctor B S hS f d).obj (nlMod₀ (chartCanonicalGenerators B S hS f d)) ⟶
-      chartSliceModule B S hS f d (chartCS B S hS f).X₂ :=
-  chartSectionsTensorHom B S hS f d _ (chartTensorSection B S hS f d)
-    (chartTensorSection_smul B S hS f d)
+def _root_.Stacks.AlgebraicGeometry.Space.chartTensorTensorHom :
+    (Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj (nlMod₀ (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) ⟶
+      Stacks.AlgebraicGeometry.Space.chartSliceModule B S hS f d (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₂ :=
+  Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom B S hS f d _ (Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d)
+    (Stacks.AlgebraicGeometry.Space.chartTensorSection_smul B S hS f d)
 
 /-- **The two components commute with the differentials.** -/
-theorem chartTensorHom_comm :
-    (chartTensorFunctor B S hS f d).map (nlModD (chartCanonicalGenerators B S hS f d)) ≫
-        chartTensorTensorHom B S hS f d =
-      chartConormalTensorHom B S hS f d ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartTensorHom_comm :
+    (Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).map (nlModD (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) ≫
+        Stacks.AlgebraicGeometry.Space.chartTensorTensorHom B S hS f d =
+      Stacks.AlgebraicGeometry.Space.chartConormalTensorHom B S hS f d ≫
         (_root_.SheafOfModules.overFunctor.{u + 1}
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O) d.U).map
-              (chartCS B S hS f).f := by
-  apply ((sectionTensorSheafAdjunction.{u + 1, u, u, u} (chartSliceRing B S hS f d)).homEquiv _
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O) d.U).map
+              (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).f := by
+  apply ((sectionTensorSheafAdjunction.{u + 1, u, u, u} (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).homEquiv _
     _).injective
   refine ((sectionTensorSheafAdjunction.{u + 1, u, u, u}
-    (chartSliceRing B S hS f d)).homEquiv_naturality_left _ _).trans ?_
+    (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).homEquiv_naturality_left _ _).trans ?_
   refine Eq.trans ?_ ((sectionTensorSheafAdjunction.{u + 1, u, u, u}
-    (chartSliceRing B S hS f d)).homEquiv_naturality_right _ _).symm
-  refine (congrArg (fun t => (chartModuleLift B S hS f d).map
-    (nlModD (chartCanonicalGenerators B S hS f d)) ≫ t)
-    (chartSectionsTensorHom_homEquiv B S hS f d _ (chartTensorSection B S hS f d)
-      (chartTensorSection_smul B S hS f d))).trans ?_
+    (Stacks.AlgebraicGeometry.Space.chartSliceRing B S hS f d)).homEquiv_naturality_right _ _).symm
+  refine (congrArg (fun t => (Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).map
+    (nlModD (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)) ≫ t)
+    (Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom_homEquiv B S hS f d _ (Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d)
+      (Stacks.AlgebraicGeometry.Space.chartTensorSection_smul B S hS f d))).trans ?_
   refine Eq.trans ?_ (congrArg (fun t => t ≫ (globalSectionsFunctor
-    (chartSliceRingSheaf B S hS f d)).map ((_root_.SheafOfModules.overFunctor.{u + 1}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O) d.U).map
-      (chartCS B S hS f).f))
-    (chartSectionsTensorHom_homEquiv B S hS f d _ (chartConormalSection B S hS f d)
-      (chartConormalSection_smul B S hS f d))).symm
+    (Stacks.AlgebraicGeometry.Space.chartSliceRingSheaf B S hS f d)).map ((_root_.SheafOfModules.overFunctor.{u + 1}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O) d.U).map
+      (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).f))
+    (Stacks.AlgebraicGeometry.Space.chartSectionsTensorHom_homEquiv B S hS f d _ (Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d)
+      (Stacks.AlgebraicGeometry.Space.chartConormalSection_smul B S hS f d))).symm
   refine ModuleCat.hom_ext (LinearMap.ext fun m => PresheafOfModules.sections_ext _ _ fun U => ?_)
-  change (chartCS B S hS f).X₂.val.map U.unop.hom.op
-      (chartTensorSection B S hS f d ((nlModD (chartCanonicalGenerators B S hS f d)).hom
+  change (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₂.val.map U.unop.hom.op
+      (Stacks.AlgebraicGeometry.Space.chartTensorSection B S hS f d ((nlModD (Stacks.AlgebraicGeometry.Space.chartCanonicalGenerators B S hS f d)).hom
         (ULift.down m))) =
-    (chartCS B S hS f).f.val.app (op U.unop.left)
-      ((chartCS B S hS f).X₁.val.map U.unop.hom.op (chartConormalSection B S hS f d
+    (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).f.val.app (op U.unop.left)
+      ((Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₁.val.map U.unop.hom.op (Stacks.AlgebraicGeometry.Space.chartConormalSection B S hS f d
         (ULift.down m)))
-  refine (congrArg ((chartCS B S hS f).X₂.val.map U.unop.hom.op)
-    (chartSection_comm B S hS f d (ULift.down m)).symm).trans ?_
-  exact (PresheafOfModules.naturality_apply (chartCS B S hS f).f.val U.unop.hom.op _).symm
+  refine (congrArg ((Stacks.AlgebraicGeometry.Space.chartCS B S hS f).X₂.val.map U.unop.hom.op)
+    (Stacks.AlgebraicGeometry.Space.chartSection_comm B S hS f d (ULift.down m)).symm).trans ?_
+  exact (PresheafOfModules.naturality_apply (Stacks.AlgebraicGeometry.Space.chartCS B S hS f).f.val U.unop.hom.op _).symm
 
 end ChainMap
 

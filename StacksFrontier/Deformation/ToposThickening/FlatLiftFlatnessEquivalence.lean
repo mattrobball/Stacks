@@ -105,10 +105,11 @@ the same object, but a composite written with the second spelling is not type-co
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -1902,3 +1903,4 @@ end Deformation.ToposThickening
 end
 
 
+end Stacks

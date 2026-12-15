@@ -22,12 +22,14 @@ complex of the double complex `Hom_A(Pᐧ, Iᐧ)`.
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TotalComplexQuasiIso
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -162,8 +164,8 @@ public noncomputable def homBicomplexRowIso (P : ChainComplex (ModuleCat.{v} A) 
     (hq : ComplexShape.embeddingUpNat.f q = q') :
     (Module.homBicomplex P I).flip.X q' ≅
       (Module.homComplex (P.X q) I).extend ComplexShape.embeddingUpNat :=
-  (HomologicalComplex.eval (ModuleCat.{v} A) (ComplexShape.up ℤ) q').mapExtendIso
-      (Module.homBicomplexInner P I) ComplexShape.embeddingUpNat ≪≫
+  (CategoryTheory.Functor.mapExtendIso (HomologicalComplex.eval (ModuleCat.{v} A) (ComplexShape.up ℤ) q')
+      (Module.homBicomplexInner P I) ComplexShape.embeddingUpNat) ≪≫
     (ComplexShape.embeddingUpNat.extendFunctor (ModuleCat.{v} A)).mapIso
       ((NatIso.mapHomologicalComplex
         (ComplexShape.embeddingUpNat.extendFunctorCompEvalIso (ModuleCat.{v} A) hq)
@@ -831,3 +833,4 @@ end
 end Module
 
 end
+end Stacks

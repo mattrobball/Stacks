@@ -30,21 +30,23 @@ space `h_V`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.Cohomology.SiteModules
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.hasInjectiveResolutions_modules
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The statement that, for a quasi-coherent module `M` on a scheme `V` of the site, the vanishing
 of its Zariski `H¹` gives the vanishing of the étale `H¹` of the associated module `Φ M` on the
@@ -63,7 +65,7 @@ gives the vanishing of the étale `H¹` of the associated module `Φ M` on `h_V`
 theorem representedFirstCohomologyVanishing : RepresentedFirstCohomologyVanishing B S hS := by
   intro W M hMq hM
   let K := (Space.representedAssociatedModule B S hS W (isAlgebraicSpace_yoneda B S hS W)).obj M
-  have hK : K.IsQuasicoherentOnSite :=
+  have hK : (SheafOfModules.IsQuasicoherentOnSite K) :=
     Space.isQuasicoherentOnSite_representedAssociatedModule B S hS W _ M hMq
   let O := Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS
     (schemeSpace W).obj (schemeSpace W).property).O
@@ -75,8 +77,8 @@ theorem representedFirstCohomologyVanishing : RepresentedFirstCohomologyVanishin
     ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf ⊤ 1 M).2 hM
   have hZar := (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
     (Space.chartScheme A).ringCatSheaf ⊤ 1 _).1 (hZar0.of_iso (Functor.mapIso _ e))
-  have : (SheafOfModules.evaluation O X).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  have h0 : IsZero (((SheafOfModules.evaluation O X).rightDerived 1).obj K) :=
+  have : (_root_.SheafOfModules.evaluation O X).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have h0 : IsZero (((_root_.SheafOfModules.evaluation O X).rightDerived 1).obj K) :=
     Space.isZero_rightDerived_evaluation_of_isZero_hgroup B S hS (schemeSpace W) A K hK 1
       (by omega) hZar
   let e' := globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O X hX
@@ -84,11 +86,11 @@ theorem representedFirstCohomologyVanishing : RepresentedFirstCohomologyVanishin
       (((globalSectionsFunctor.{u + 1, u, u, u} O).rightDerived 1).obj K)) :=
     IsZero.of_iso (Functor.map_isZero (forget₂ (ModuleCat.{u} (O.obj.obj X)) AddCommGrpCat.{u} ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}) h0)
-      (((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
+      (((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
           (forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1}) 1).app K).symm
               ≪≫
         (ModuleSheafCohomology.rightDerivedIso e' 1).app K ≪≫
-          (Functor.rightDerivedCompIso (SheafOfModules.evaluation O X)
+          (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation O X)
             (forget₂ (ModuleCat.{u} (O.obj.obj X)) AddCommGrpCat.{u} ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u}) 1).app K)
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -97,3 +99,4 @@ theorem representedFirstCohomologyVanishing : RepresentedFirstCohomologyVanishin
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

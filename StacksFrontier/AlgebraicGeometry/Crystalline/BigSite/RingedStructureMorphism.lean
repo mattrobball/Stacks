@@ -146,9 +146,10 @@ coarser, `AlgebraicGeometry.zariskiTopologyOver_le_fpqcTopologyOver`.
 * [Stacks Project, Tag 07IN](https://stacks.math.columbia.edu/tag/07IN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
@@ -587,8 +588,8 @@ functor is restriction along that functor, this structure sheaf is
 `(U, T, δ) ↦ Γ(U, 𝒪_U)`, the sheaf `\underline{𝐆_a}` of [Stacks, Tag 07IN]. -/
 @[stacks 07IE "the big crystalline topoi of the diagram, as ringed topoi"]
 noncomputable abbrev crystallineZariskiRingedTopos (S : GlobalCrystallineSituation.{u}) :
-    RingedSite.{u + 1, u, u + 1} :=
-  inverseImageRingedTopos (Thickening S) (topology S) (zariskiOverRingedTopos S.X)
+    AlgebraicGeometry.RingedSite.{u + 1, u, u + 1} :=
+  AlgebraicGeometry.inverseImageRingedTopos (Thickening S) (topology S) (AlgebraicGeometry.zariskiOverRingedTopos S.X)
     (zariskiComparison S)
 
 /-- **Stacks Project, Tag 07IE.**  The comparison with the Zariski site
@@ -599,8 +600,8 @@ the identity. -/
 @[stacks 07IE "the crystalline-to-Zariski comparisons of the diagram, as ringed topoi",
   stacks 07ID "the comparison as a morphism of ringed topoi"]
 noncomputable def zariskiComparisonRinged (S : GlobalCrystallineSituation.{u}) :
-    RingedToposHom (crystallineZariskiRingedTopos S) (zariskiOverRingedTopos S.X) :=
-  inverseImageRingedToposHom (Thickening S) (topology S) (zariskiOverRingedTopos S.X)
+    AlgebraicGeometry.RingedToposHom (crystallineZariskiRingedTopos S) (AlgebraicGeometry.zariskiOverRingedTopos S.X) :=
+  AlgebraicGeometry.inverseImageRingedToposHom (Thickening S) (topology S) (AlgebraicGeometry.zariskiOverRingedTopos S.X)
     (zariskiComparison S)
 
 @[simp]
@@ -612,8 +613,8 @@ structure sheaf of `(X/S)_CRIS` *is* the inverse image of the big Zariski struct
 theorem zariskiComparisonRinged_fSharpInverseImage (S : GlobalCrystallineSituation.{u}) :
     (zariskiComparisonRinged S).fSharpInverseImage =
       𝟙 (crystallineZariskiRingedTopos S).O :=
-  inverseImageRingedToposHom_fSharpInverseImage (Thickening S) (topology S)
-    (zariskiOverRingedTopos S.X) (zariskiComparison S)
+  AlgebraicGeometry.inverseImageRingedToposHom_fSharpInverseImage (Thickening S) (topology S)
+    (AlgebraicGeometry.zariskiOverRingedTopos S.X) (zariskiComparison S)
 
 /-! ## The structure morphism as a morphism of ringed topoi -/
 
@@ -624,15 +625,15 @@ of the remark, which is what defines the structure morphism whether or not `p` i
 nilpotent on the closed fibre. -/
 @[stacks 07IE "the structure morphism, as a morphism of ringed topoi"]
 noncomputable def structureMorphismRinged (S : GlobalCrystallineSituation.{u}) :
-    RingedToposHom (crystallineZariskiRingedTopos S) (zariskiOverRingedTopos S.S.scheme) :=
-  RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-    (Y := zariskiOverRingedTopos S.X) (Z := zariskiOverRingedTopos S.S.scheme)
-    (zariskiOverRingedMorphism (sourceToBase S)) (zariskiComparisonRinged S)
+    AlgebraicGeometry.RingedToposHom (crystallineZariskiRingedTopos S) (AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme) :=
+  AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+    (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X) (Z := AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme)
+    (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S)) (zariskiComparisonRinged S)
 
 @[simp]
 theorem structureMorphismRinged_toToposHom (S : GlobalCrystallineSituation.{u}) :
     (structureMorphismRinged S).toToposHom =
-      (zariskiOverMorphism (sourceToBase S)).comp (zariskiComparison S) := rfl
+      (AlgebraicGeometry.zariskiOverMorphism (sourceToBase S)).comp (zariskiComparison S) := rfl
 
 /-! ## The closed fibre: the top and right arrows of the diagram -/
 
@@ -646,15 +647,15 @@ variable (S : GlobalCrystallineSituation.{u})
 ringed topos: the upper right corner of the diagram of the remark, available because `p` is
 locally nilpotent on `S₀`. -/
 @[stacks 07IE "the crystalline topos of the closed fibre, as a ringed topos"]
-noncomputable abbrev closedFiberZariskiRingedTopos : RingedSite.{u + 1, u, u + 1} :=
+noncomputable abbrev closedFiberZariskiRingedTopos : AlgebraicGeometry.RingedSite.{u + 1, u, u + 1} :=
   crystallineZariskiRingedTopos (closedFiberSituation S hp)
 
 /-- **Stacks Project, Tag 07IE.**  The comparison `U_{S₀/S} : (S₀/S)_CRIS ⟶ Sh((Sch/S₀)_Zar)` as
 a morphism of ringed topoi: the right vertical arrow of the diagram. -/
 @[stacks 07IE "the right vertical arrow of the diagram, as ringed topoi"]
 noncomputable def closedFiberZariskiComparisonRinged :
-    RingedToposHom (closedFiberZariskiRingedTopos S hp)
-      (zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S)) :=
+    AlgebraicGeometry.RingedToposHom (closedFiberZariskiRingedTopos S hp)
+      (AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S)) :=
   zariskiComparisonRinged (closedFiberSituation S hp)
 
 @[simp]
@@ -668,11 +669,11 @@ left adjoint is determined by its right adjoint up to canonical isomorphism. -/
 noncomputable def comparisonSquareInverseImage :
     ((zariskiComparison (closedFiberSituation S hp)).comp
         (closedFiberMorphism S hp)).inverseImage ≅
-      ((zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).inverseImage :=
+      ((AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).inverseImage :=
   Adjunction.leftAdjointUniq
     (((zariskiComparison (closedFiberSituation S hp)).comp
       (closedFiberMorphism S hp)).adj.ofNatIsoRight (comparisonSquare S hp).symm)
-    ((zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).adj
+    ((AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber).comp (zariskiComparison S)).adj
 
 /-- **The inverse image along `f_CRIS` of the structure sheaf of `(S₀/S)_CRIS` is the structure
 sheaf of `(X/S)_CRIS`.**  Both are the inverse image of `T ↦ Γ(T, 𝒪_T)` along a route from
@@ -684,14 +685,14 @@ noncomputable def closedFiberStructureInverseImageIso :
       (crystallineZariskiRingedTopos S).O :=
   (inverseImageCommRingComp (zariskiComparison (closedFiberSituation S hp))
         (closedFiberMorphism S hp)).app
-      (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≪≫
+      (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≪≫
     pullbackCommRingSheafCongr (topology S) (comparisonSquareInverseImage S hp)
-      (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≪≫
-    ((inverseImageCommRingComp (zariskiOverMorphism S.toClosedFiber)
+      (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≪≫
+    ((inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)
         (zariskiComparison S)).app
-      (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).symm ≪≫
+      (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).symm ≪≫
     (inverseImageCommRingFunctor (zariskiComparison S)).mapIso
-      (zariskiOverStructureInverseImageIso S.toClosedFiber)
+      (AlgebraicGeometry.zariskiOverStructureInverseImageIso S.toClosedFiber)
 
 /-- **Stacks Project, Tag 07IE.**  The top arrow `f_CRIS : (X/S)_CRIS ⟶ (S₀/S)_CRIS` of the
 diagram as a morphism of ringed topoi, for `f : X ⟶ S₀` the structure morphism.  Its structure
@@ -699,8 +700,8 @@ map is invertible, being the identification of the two routes to the big Zariski
 `S₀`. -/
 @[stacks 07IE "the top arrow of the diagram, as ringed topoi"]
 noncomputable def closedFiberRingedMorphism :
-    RingedToposHom (crystallineZariskiRingedTopos S) (closedFiberZariskiRingedTopos S hp) :=
-  RingedToposHom.ofInverseImageIso (X := crystallineZariskiRingedTopos S)
+    AlgebraicGeometry.RingedToposHom (crystallineZariskiRingedTopos S) (closedFiberZariskiRingedTopos S hp) :=
+  AlgebraicGeometry.RingedToposHom.ofInverseImageIso (X := crystallineZariskiRingedTopos S)
     (Y := closedFiberZariskiRingedTopos S hp) (closedFiberMorphism S hp)
     (closedFiberStructureInverseImageIso S hp)
 
@@ -711,7 +712,7 @@ theorem closedFiberRingedMorphism_toToposHom :
 /-- **The structure map of the ringed top arrow is invertible.** -/
 theorem isIso_closedFiberRingedMorphism_fSharpInverseImage :
     IsIso (closedFiberRingedMorphism S hp).fSharpInverseImage :=
-  RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso
+  AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso
     (X := crystallineZariskiRingedTopos S) (Y := closedFiberZariskiRingedTopos S hp)
     (closedFiberMorphism S hp) (closedFiberStructureInverseImageIso S hp)
 
@@ -721,20 +722,20 @@ the upper route of the diagram: `f_CRIS`, then `U_{S₀/S}`, then the big Zarisk
 when `p` is locally nilpotent on the closed fibre. -/
 @[stacks 07IE "the structure morphism through the closed fibre, as ringed topoi"]
 noncomputable def closedFiberStructureMorphismRinged :
-    RingedToposHom (crystallineZariskiRingedTopos S) (zariskiOverRingedTopos S.S.scheme) :=
-  RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-    (Y := closedFiberZariskiRingedTopos S hp) (Z := zariskiOverRingedTopos S.S.scheme)
-    (RingedToposHom.comp (X := closedFiberZariskiRingedTopos S hp)
-      (Y := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
-      (Z := zariskiOverRingedTopos S.S.scheme)
-      (zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))
+    AlgebraicGeometry.RingedToposHom (crystallineZariskiRingedTopos S) (AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme) :=
+  AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+    (Y := closedFiberZariskiRingedTopos S hp) (Z := AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme)
+    (AlgebraicGeometry.RingedToposHom.comp (X := closedFiberZariskiRingedTopos S hp)
+      (Y := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+      (Z := AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme)
+      (AlgebraicGeometry.zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))
       (closedFiberZariskiComparisonRinged S hp))
     (closedFiberRingedMorphism S hp)
 
 @[simp]
 theorem closedFiberStructureMorphismRinged_toToposHom :
     (closedFiberStructureMorphismRinged S hp).toToposHom =
-      ((zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
+      ((AlgebraicGeometry.zariskiOverMorphism (DividedPowerScheme.closedFiberι S.S)).comp
           (zariskiComparison (closedFiberSituation S hp))).comp
         (closedFiberMorphism S hp) := rfl
 
@@ -751,7 +752,7 @@ theorem closedFiberZariskiComparisonRinged_fSharpInverseImage :
 theorem closedFiberRingedMorphism_fSharpInverseImage :
     (closedFiberRingedMorphism S hp).fSharpInverseImage =
       (closedFiberStructureInverseImageIso S hp).hom :=
-  RingedToposHom.ofInverseImageIso_fSharpInverseImage
+  AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage
     (X := crystallineZariskiRingedTopos S) (Y := closedFiberZariskiRingedTopos S hp)
     (closedFiberMorphism S hp) (closedFiberStructureInverseImageIso S hp)
 
@@ -761,27 +762,27 @@ theorem closedFiberStructureInverseImageIso_hom :
     (closedFiberStructureInverseImageIso S hp).hom =
       (inverseImageCommRingComp (zariskiComparison (closedFiberSituation S hp))
             (closedFiberMorphism S hp)).hom.app
-          (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
+          (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
         (pullbackCommRingSheafCongr (topology S) (comparisonSquareInverseImage S hp)
-            (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).hom ≫
-          (inverseImageCommRingComp (zariskiOverMorphism S.toClosedFiber)
+            (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).hom ≫
+          (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)
               (zariskiComparison S)).inv.app
-            (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
+            (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
             (inverseImageCommRingFunctor (zariskiComparison S)).map
-              (zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
+              (AlgebraicGeometry.zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
   rfl
 
 /-- **The topos-level square of [Stacks, Tag 07IE], at the spelling of its type carried by the
 two composites of morphisms of ringed topoi.** -/
 noncomputable def comparisonSquareRingedPushforward :
-    (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-      (Y := zariskiOverRingedTopos S.X)
-      (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
-      (zariskiOverRingedMorphism S.toClosedFiber)
+    (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+      (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X)
+      (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+      (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber)
       (zariskiComparisonRinged S)).toToposHom.pushforward ≅
-    (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+    (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
       (Y := closedFiberZariskiRingedTopos S hp)
-      (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+      (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
       (closedFiberZariskiComparisonRinged S hp)
       (closedFiberRingedMorphism S hp)).toToposHom.pushforward :=
   comparisonSquare S hp
@@ -792,16 +793,16 @@ the underlying 2-isomorphism of topoi being
 `Crystalline.GlobalCrystallineSituation.comparisonSquare`. -/
 @[stacks 07IE "the square of the diagram, as ringed topoi"]
 noncomputable def comparisonSquareRinged :
-    RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-        (Y := zariskiOverRingedTopos S.X)
-        (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
-        (zariskiOverRingedMorphism S.toClosedFiber) (zariskiComparisonRinged S))
-      (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+        (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X)
+        (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+        (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber) (zariskiComparisonRinged S))
+      (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
         (Y := closedFiberZariskiRingedTopos S hp)
-        (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+        (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
         (closedFiberZariskiComparisonRinged S hp) (closedFiberRingedMorphism S hp)) :=
-  RingedToposHom.TwoIso.ofPushforwardIsoCommRing.{u, u + 1, u + 1, u, u + 1, u + 1}
+  AlgebraicGeometry.RingedToposHom.TwoIso.ofPushforwardIsoCommRing.{u, u + 1, u + 1, u, u + 1, u + 1}
     (comparisonSquareRingedPushforward S hp) (by
       have h1 : (inverseImageCommRingFunctor (closedFiberMorphism S hp)).map
           (closedFiberZariskiComparisonRinged S hp).fSharpInverseImage =
@@ -810,47 +811,47 @@ noncomputable def comparisonSquareRinged :
         (congrArg (inverseImageCommRingFunctor (closedFiberMorphism S hp)).map
           (closedFiberZariskiComparisonRinged_fSharpInverseImage S hp)).trans
           (CategoryTheory.Functor.map_id _ _)
-      have hf : (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
-            (Y := zariskiOverRingedTopos S.X)
-            (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
-            (zariskiOverRingedMorphism S.toClosedFiber)
+      have hf : (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+            (Y := AlgebraicGeometry.zariskiOverRingedTopos S.X)
+            (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+            (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber)
             (zariskiComparisonRinged S)).fSharpInverseImage =
-          (inverseImageCommRingComp (zariskiOverMorphism S.toClosedFiber)
+          (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)
                 (zariskiComparison S)).inv.app
-              (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
+              (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
             (inverseImageCommRingFunctor (zariskiComparison S)).map
-              (zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
-        (RingedToposHom.comp_fSharpInverseImage_eq
-            (zariskiOverRingedMorphism S.toClosedFiber) (zariskiComparisonRinged S)).trans
-          (congrArg (fun m ↦ (inverseImageCommRingComp (zariskiOverMorphism S.toClosedFiber)
+              (AlgebraicGeometry.zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
+        (AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_eq
+            (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber) (zariskiComparisonRinged S)).trans
+          (congrArg (fun m ↦ (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)
                 (zariskiComparison S)).inv.app
-              (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫ m)
+              (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫ m)
             (((congrArg (fun m ↦ (inverseImageCommRingFunctor (zariskiComparison S)).map m ≫
                     (zariskiComparisonRinged S).fSharpInverseImage)
-                  (zariskiOverRingedMorphism_fSharpInverseImage S.toClosedFiber)).trans
+                  (AlgebraicGeometry.zariskiOverRingedMorphism_fSharpInverseImage S.toClosedFiber)).trans
                 (congrArg (fun m ↦ (inverseImageCommRingFunctor (zariskiComparison S)).map
-                    (zariskiOverStructureInverseImageIso S.toClosedFiber).hom ≫ m)
+                    (AlgebraicGeometry.zariskiOverStructureInverseImageIso S.toClosedFiber).hom ≫ m)
                   (zariskiComparisonRinged_fSharpInverseImage S))).trans
               (Category.comp_id _)))
-      have hg : (RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
+      have hg : (AlgebraicGeometry.RingedToposHom.comp (X := crystallineZariskiRingedTopos S)
             (Y := closedFiberZariskiRingedTopos S hp)
-            (Z := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+            (Z := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
             (closedFiberZariskiComparisonRinged S hp)
             (closedFiberRingedMorphism S hp)).fSharpInverseImage =
           (pullbackCommRingSheafCongr (topology S) (comparisonSquareInverseImage S hp)
-              (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).hom ≫
-            (inverseImageCommRingComp (zariskiOverMorphism S.toClosedFiber)
+              (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S))).hom ≫
+            (inverseImageCommRingComp (AlgebraicGeometry.zariskiOverMorphism S.toClosedFiber)
                   (zariskiComparison S)).inv.app
-                (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
+                (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫
               (inverseImageCommRingFunctor (zariskiComparison S)).map
-                (zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
-        (RingedToposHom.comp_fSharpInverseImage_eq
+                (AlgebraicGeometry.zariskiOverStructureInverseImageIso S.toClosedFiber).hom :=
+        (AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_eq
             (closedFiberZariskiComparisonRinged S hp)
             (closedFiberRingedMorphism S hp)).trans
           ((congrArg (fun m ↦ (inverseImageCommRingComp
                   (zariskiComparison (closedFiberSituation S hp))
                   (closedFiberMorphism S hp)).inv.app
-                (zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫ m)
+                (AlgebraicGeometry.zariskiOverStructureSheaf (DividedPowerScheme.closedFiber S.S)) ≫ m)
               (((congrArg (fun m ↦ (inverseImageCommRingFunctor
                       (closedFiberMorphism S hp)).map
                         (closedFiberZariskiComparisonRinged S hp).fSharpInverseImage ≫ m)
@@ -868,15 +869,15 @@ noncomputable def comparisonSquareRinged :
 ringed topoi, to the one along `X ⟶ S`. -/
 @[stacks 07IE "the big Zariski triangle of the diagram, as ringed topoi"]
 noncomputable def zariskiStructureTriangleRinged :
-    RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
-      (RingedToposHom.comp
-        (X := zariskiOverRingedTopos S.X)
-        (Y := zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
-        (Z := zariskiOverRingedTopos S.S.scheme)
-        (zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))
-        (zariskiOverRingedMorphism S.toClosedFiber))
-      (zariskiOverRingedMorphism (sourceToBase S)) :=
-  zariskiOverRingedMorphismComp S.toClosedFiber (DividedPowerScheme.closedFiberι S.S)
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
+      (AlgebraicGeometry.RingedToposHom.comp
+        (X := AlgebraicGeometry.zariskiOverRingedTopos S.X)
+        (Y := AlgebraicGeometry.zariskiOverRingedTopos (DividedPowerScheme.closedFiber S.S))
+        (Z := AlgebraicGeometry.zariskiOverRingedTopos S.S.scheme)
+        (AlgebraicGeometry.zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))
+        (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber))
+      (AlgebraicGeometry.zariskiOverRingedMorphism (sourceToBase S)) :=
+  AlgebraicGeometry.zariskiOverRingedMorphismComp S.toClosedFiber (DividedPowerScheme.closedFiberι S.S)
 
 /-- **Stacks Project, Tag 07IE.**  The diagram of *ringed* topoi commutes: the structure
 morphism of the big crystalline site read along the upper route -- `f_CRIS`, then `U_{S₀/S}`,
@@ -887,18 +888,18 @@ remark, pasted out of the square and the big Zariski triangle. -/
 @[stacks 07IE "the commutativity of the diagram of ringed topoi: the two routes from (X/S)_CRIS
   to the big Zariski topos of S agree"]
 noncomputable def closedFiberStructureTriangleRinged :
-    RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
+    AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u + 1, u, u + 1, u + 1}
       (closedFiberStructureMorphismRinged S hp) (structureMorphismRinged S) :=
-  ((RingedToposHom.TwoIso.associator (closedFiberRingedMorphism S hp)
+  ((AlgebraicGeometry.RingedToposHom.TwoIso.associator (closedFiberRingedMorphism S hp)
           (closedFiberZariskiComparisonRinged S hp)
-          (zariskiOverRingedMorphism
+          (AlgebraicGeometry.zariskiOverRingedMorphism
             (DividedPowerScheme.closedFiberι S.S))).symm.trans
-      (RingedToposHom.TwoIso.whiskerRight (comparisonSquareRinged S hp).symm
-        (zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S)))).trans
-    ((RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
-          (zariskiOverRingedMorphism S.toClosedFiber)
-          (zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))).trans
-      (RingedToposHom.TwoIso.whiskerLeft.{u, u + 1, u + 1, u, u + 1, u + 1,
+      (AlgebraicGeometry.RingedToposHom.TwoIso.whiskerRight (comparisonSquareRinged S hp).symm
+        (AlgebraicGeometry.zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S)))).trans
+    ((AlgebraicGeometry.RingedToposHom.TwoIso.associator (zariskiComparisonRinged S)
+          (AlgebraicGeometry.zariskiOverRingedMorphism S.toClosedFiber)
+          (AlgebraicGeometry.zariskiOverRingedMorphism (DividedPowerScheme.closedFiberι S.S))).trans
+      (AlgebraicGeometry.RingedToposHom.TwoIso.whiskerLeft.{u, u + 1, u + 1, u, u + 1, u + 1,
           u, u + 1, u + 1} (zariskiComparisonRinged S)
         (zariskiStructureTriangleRinged S)))
 
@@ -907,3 +908,4 @@ end ClosedFiber
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

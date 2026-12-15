@@ -23,19 +23,21 @@ canonical isomorphism `x ×_y z ≅ w` with `a`.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- In a fibred category every morphism of the base lifts to a *strongly* cartesian
 morphism, not merely a cartesian one. -/
 lemma Functor.IsFibered.exists_isStronglyCartesian
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {Y : 𝒮} {R : 𝒞} (f : R ⟶ p.obj Y) :
     ∃ (W : 𝒮) (a : W ⟶ Y), p.IsStronglyCartesian f a := by
-  obtain ⟨W, a, _⟩ := Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y) f
-  exact ⟨W, a, Functor.IsFibered.isStronglyCartesian_of_isCartesian p f a⟩
+  obtain ⟨W, a, _⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y) f
+  exact ⟨W, a, CategoryTheory.Functor.IsFibered.isStronglyCartesian_of_isCartesian p f a⟩
 
 /-- A morphism that is strongly cartesian over some morphism `f` of the base is
 strongly cartesian over its own image: being a lift of `f` forces `f` to agree
@@ -44,7 +46,7 @@ lemma Functor.IsStronglyCartesian.isStronglyCartesian_map
     (p : 𝒮 ⥤ 𝒞) {a b : 𝒮} (φ : a ⟶ b)
     {R S : 𝒞} (f : R ⟶ S) [p.IsStronglyCartesian f φ] :
     p.IsStronglyCartesian (p.map φ) φ := by
-  cases (Functor.IsStronglyCartesian.toIsHomLift : p.IsHomLift f φ)
+  cases (CategoryTheory.Functor.IsStronglyCartesian.toIsHomLift : p.IsHomLift f φ)
   assumption
 
 /-- The lift `w = pr₂^* z` of the fibre product of the images, together with the two
@@ -52,25 +54,25 @@ projections `b : w ⟶ x`, `a : w ⟶ z` and the proof that they exhibit `w` as 
 Fibredness supplies `a`, and Stacks 06N4 supplies `b` and the limit property. -/
 private lemma exists_isLimit_pullbackCone_of_isFibered
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered] {x y z : 𝒮} (φ : x ⟶ y) (g : z ⟶ y)
-    [Functor.IsStronglyCartesian p (p.map φ) φ]
-    [Limits.HasPullback (p.map φ) (p.map g)] :
+    [CategoryTheory.Functor.IsStronglyCartesian p (p.map φ) φ]
+    [CategoryTheory.Limits.HasPullback (p.map φ) (p.map g)] :
     ∃ (w : 𝒮) (a : w ⟶ z) (b : w ⟶ x)
-      (hw : p.obj w = Limits.pullback (p.map φ) (p.map g)) (hba : b ≫ φ = a ≫ g),
+      (hw : p.obj w = CategoryTheory.Limits.pullback (p.map φ) (p.map g)) (hba : b ≫ φ = a ≫ g),
       p.IsStronglyCartesian (p.map a) a ∧
-      p.map a = eqToHom hw ≫ Limits.pullback.snd (p.map φ) (p.map g) ∧
-      p.map b = eqToHom hw ≫ Limits.pullback.fst (p.map φ) (p.map g) ∧
-      Nonempty (Limits.IsLimit (Limits.PullbackCone.mk b a hba)) := by
+      p.map a = CategoryTheory.eqToHom hw ≫ CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g) ∧
+      p.map b = CategoryTheory.eqToHom hw ≫ CategoryTheory.Limits.pullback.fst (p.map φ) (p.map g) ∧
+      Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.PullbackCone.mk b a hba)) := by
   obtain ⟨w, a, hacart⟩ := Functor.IsFibered.exists_isStronglyCartesian p
-    (Limits.pullback.snd (p.map φ) (p.map g))
-  have : Functor.IsStronglyCartesian p
-      (Limits.pullback.snd (p.map φ) (p.map g)) a := hacart
-  have hw : p.obj w = Limits.pullback (p.map φ) (p.map g) :=
-    IsHomLift.domain_eq p (Limits.pullback.snd (p.map φ) (p.map g)) a
-  have hamap : p.map a = eqToHom hw ≫ Limits.pullback.snd (p.map φ) (p.map g) := by
-    simpa using IsHomLift.fac' p (Limits.pullback.snd (p.map φ) (p.map g)) a
+    (CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g))
+  have : CategoryTheory.Functor.IsStronglyCartesian p
+      (CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g)) a := hacart
+  have hw : p.obj w = CategoryTheory.Limits.pullback (p.map φ) (p.map g) :=
+    CategoryTheory.IsHomLift.domain_eq p (CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g)) a
+  have hamap : p.map a = CategoryTheory.eqToHom hw ≫ CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g) := by
+    simpa using CategoryTheory.IsHomLift.fac' p (CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g)) a
   have : p.IsStronglyCartesian (p.map a) a :=
     Functor.IsStronglyCartesian.isStronglyCartesian_map p a
-      (Limits.pullback.snd (p.map φ) (p.map g))
+      (CategoryTheory.Limits.pullback.snd (p.map φ) (p.map g))
   obtain ⟨b, hba, hbmap, hlim⟩ :=
     exists_isLimit_pullbackCone_of_isStronglyCartesian p φ g w a hw hamap
   exact ⟨w, a, b, hw, hba, inferInstance, hamap, hbmap, hlim⟩
@@ -78,15 +80,15 @@ private lemma exists_isLimit_pullbackCone_of_isFibered
 /-- A limit cone over the cospan `φ, g` is isomorphic to `pullback φ g`, compatibly with
 both projections. -/
 private lemma exists_iso_pullback_comp_eq {x y z w : 𝒮} {φ : x ⟶ y} {g : z ⟶ y}
-    [Limits.HasPullback φ g] {a : w ⟶ z} {b : w ⟶ x} {hba : b ≫ φ = a ≫ g}
-    (hlim : Limits.IsLimit (Limits.PullbackCone.mk b a hba)) :
-    ∃ e : Limits.pullback φ g ≅ w,
-      e.hom ≫ b = Limits.pullback.fst φ g ∧ e.hom ≫ a = Limits.pullback.snd φ g :=
-  ⟨Limits.IsLimit.conePointUniqueUpToIso (Limits.pullback.isLimit φ g) hlim,
-    Limits.IsLimit.conePointUniqueUpToIso_hom_comp
-      (Limits.pullback.isLimit φ g) hlim Limits.WalkingCospan.left,
-    Limits.IsLimit.conePointUniqueUpToIso_hom_comp
-      (Limits.pullback.isLimit φ g) hlim Limits.WalkingCospan.right⟩
+    [CategoryTheory.Limits.HasPullback φ g] {a : w ⟶ z} {b : w ⟶ x} {hba : b ≫ φ = a ≫ g}
+    (hlim : CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.PullbackCone.mk b a hba)) :
+    ∃ e : CategoryTheory.Limits.pullback φ g ≅ w,
+      e.hom ≫ b = CategoryTheory.Limits.pullback.fst φ g ∧ e.hom ≫ a = CategoryTheory.Limits.pullback.snd φ g :=
+  ⟨CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso (CategoryTheory.Limits.pullback.isLimit φ g) hlim,
+    CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso_hom_comp
+      (CategoryTheory.Limits.pullback.isLimit φ g) hlim CategoryTheory.Limits.WalkingCospan.left,
+    CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso_hom_comp
+      (CategoryTheory.Limits.pullback.isLimit φ g) hlim CategoryTheory.Limits.WalkingCospan.right⟩
 
 /-- **Stacks 06N5, existence half.**
 In a fibred category `p : 𝒮 ⥤ 𝒞`, if `φ : x ⟶ y` is strongly cartesian over `p` and
@@ -96,9 +98,9 @@ the fibre product of `p φ` and `p g` exists in `𝒞`, then the fibre product o
 theorem Functor.IsFibered.hasPullback_of_isStronglyCartesian
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
     {x y z : 𝒮} (φ : x ⟶ y) (g : z ⟶ y)
-    [Functor.IsStronglyCartesian p (p.map φ) φ]
-    [Limits.HasPullback (p.map φ) (p.map g)] :
-    Limits.HasPullback φ g := by
+    [CategoryTheory.Functor.IsStronglyCartesian p (p.map φ) φ]
+    [CategoryTheory.Limits.HasPullback (p.map φ) (p.map g)] :
+    CategoryTheory.Limits.HasPullback φ g := by
   obtain ⟨w, a, b, hw, hba, -, -, -, ⟨hlim⟩⟩ :=
     exists_isLimit_pullbackCone_of_isFibered p φ g
   exact ⟨⟨⟨_, hlim⟩⟩⟩
@@ -111,11 +113,11 @@ followed by the strongly cartesian morphism `a`. -/
 theorem Functor.IsFibered.snd_isStronglyCartesian
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
     {x y z : 𝒮} (φ : x ⟶ y) (g : z ⟶ y)
-    [Functor.IsStronglyCartesian p (p.map φ) φ]
-    [Limits.HasPullback (p.map φ) (p.map g)]
-    [Limits.HasPullback φ g] :
-    Functor.IsStronglyCartesian p
-      (p.map (Limits.pullback.snd φ g)) (Limits.pullback.snd φ g) := by
+    [CategoryTheory.Functor.IsStronglyCartesian p (p.map φ) φ]
+    [CategoryTheory.Limits.HasPullback (p.map φ) (p.map g)]
+    [CategoryTheory.Limits.HasPullback φ g] :
+    CategoryTheory.Functor.IsStronglyCartesian p
+      (p.map (CategoryTheory.Limits.pullback.snd φ g)) (CategoryTheory.Limits.pullback.snd φ g) := by
   obtain ⟨w, a, b, hw, hba, hacart, -, -, ⟨hlim⟩⟩ :=
     exists_isLimit_pullbackCone_of_isFibered p φ g
   have : p.IsStronglyCartesian (p.map a) a := hacart
@@ -131,19 +133,20 @@ projections, is the fibre product of `p φ` and `p g`. -/
 theorem Functor.IsFibered.map_isPullback_of_isStronglyCartesian
     (p : 𝒮 ⥤ 𝒞) [p.IsFibered]
     {x y z : 𝒮} (φ : x ⟶ y) (g : z ⟶ y)
-    [Functor.IsStronglyCartesian p (p.map φ) φ]
-    [Limits.HasPullback (p.map φ) (p.map g)]
-    [Limits.HasPullback φ g] :
-    IsPullback (p.map (Limits.pullback.fst φ g)) (p.map (Limits.pullback.snd φ g))
+    [CategoryTheory.Functor.IsStronglyCartesian p (p.map φ) φ]
+    [CategoryTheory.Limits.HasPullback (p.map φ) (p.map g)]
+    [CategoryTheory.Limits.HasPullback φ g] :
+    CategoryTheory.IsPullback (p.map (CategoryTheory.Limits.pullback.fst φ g)) (p.map (CategoryTheory.Limits.pullback.snd φ g))
       (p.map φ) (p.map g) := by
   obtain ⟨w, a, b, hw, hba, -, hamap, hbmap, ⟨hlim⟩⟩ :=
     exists_isLimit_pullbackCone_of_isFibered p φ g
   obtain ⟨e, hfst, hsnd⟩ := exists_iso_pullback_comp_eq hlim
-  refine IsPullback.of_iso_pullback ?_ (p.mapIso e ≪≫ eqToIso hw) ?_ ?_
-  · exact ⟨by rw [← p.map_comp, ← p.map_comp, Limits.pullback.condition]⟩
-  · rw [Iso.trans_hom, Functor.mapIso_hom, eqToIso.hom, Category.assoc, ← hbmap,
+  refine CategoryTheory.IsPullback.of_iso_pullback ?_ (p.mapIso e ≪≫ CategoryTheory.eqToIso hw) ?_ ?_
+  · exact ⟨by rw [← p.map_comp, ← p.map_comp, CategoryTheory.Limits.pullback.condition]⟩
+  · rw [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.eqToIso.hom, CategoryTheory.Category.assoc, ← hbmap,
       ← p.map_comp, hfst]
-  · rw [Iso.trans_hom, Functor.mapIso_hom, eqToIso.hom, Category.assoc, ← hamap,
+  · rw [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.eqToIso.hom, CategoryTheory.Category.assoc, ← hamap,
       ← p.map_comp, hsnd]
 
 end CategoryTheory
+end Stacks

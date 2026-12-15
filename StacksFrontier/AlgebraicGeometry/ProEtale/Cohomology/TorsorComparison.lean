@@ -68,22 +68,24 @@ and 099T are proved. Torsors and sheaves of groups have their sections in the un
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The inverse image `ε⁻¹` of sheaves of sets along the inclusion of the small étale site into
 the small pro-étale site is left exact: it is the sheafification of a left exact left Kan
 extension. -/
 instance preservesFiniteLimits_sheafPullback_etaleToProetale :
-    PreservesFiniteLimits (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)) := by
-  have : RepresentablyFlat X.etaleToProetale := flat_of_preservesFiniteLimits _
-  have : PreservesFiniteLimits (X.etaleToProetale.op.lan :
+    PreservesFiniteLimits (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)) := by
+  have : RepresentablyFlat (Scheme.etaleToProetale X) := flat_of_preservesFiniteLimits _
+  have : PreservesFiniteLimits ((Scheme.etaleToProetale X).op.lan :
       (X.Etaleᵒᵖ ⥤ Type (max (u + 1) v)) ⥤ _) :=
     Stacks.Topology.lan_preservesFiniteLimits_of_flat _ (fun _ ↦ inferInstance)
   infer_instance
@@ -91,10 +93,10 @@ instance preservesFiniteLimits_sheafPullback_etaleToProetale :
 /-- The inverse image `ε⁻¹` of sheaves of sets along the inclusion of the small étale site into
 the small pro-étale site is a left adjoint. -/
 instance isLeftAdjoint_sheafPullback_etaleToProetale :
-    (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).IsLeftAdjoint :=
-  (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
-    (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).isLeftAdjoint
+    (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).IsLeftAdjoint :=
+  (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (Scheme.etaleToProetale X)
+    (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).isLeftAdjoint
 
 
 /-! ### Coverings of the small pro-étale site are jointly surjective -/
@@ -104,34 +106,34 @@ variable {X} in
 
 section Stages
 
-variable {X} {U : X.ProEt} [IsAffine U.left] (E : PreZeroHypercover.{u} U)
-  [∀ k, IsAffine (E.X k).left]
+variable {X} {U : X.ProEt} [AlgebraicGeometry.IsAffine U.left] (E : PreZeroHypercover.{u} U)
+  [∀ k, AlgebraicGeometry.IsAffine (E.X k).left]
   {Λ : Type u} [SmallCategory Λ] [IsCofiltered Λ] (M : E.I₀ → Λ ⥤ X.ProEt)
   (m : ∀ k, M k ⟶ (Functor.const Λ).obj U)
   (πM : ∀ k, (Functor.const Λ).obj (E.X k) ⟶ M k)
   (hπ : ∀ k j, (πM k).app j ≫ (m k).app j =
     E.f k ≫ NatTrans.app (𝟙 ((Functor.const Λ).obj U)) j)
-  (hMa : ∀ k j, IsAffine ((M k).obj j).left)
-  (hB : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+  (hMa : ∀ k j, AlgebraicGeometry.IsAffine ((M k).obj j).left)
+  (hB : IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
     (Cone.mk U (𝟙 ((Functor.const Λ).obj U)))))
-  (hM : ∀ k, IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+  (hM : ∀ k, IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
     (Cone.mk (E.X k) (πM k))))
   (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
 
-omit [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 include hMa in
 /-- The iterated fibre products at the stages have affine underlying schemes. -/
 lemma isAffine_stageFibreProduct_obj (n : ℕ) (t : Fin (n + 1) → E.I₀) (j : Λ) :
-    IsAffine ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j).left :=
-  have : IsAffine (((Functor.const Λ).obj U).obj j).left := ‹IsAffine U.left›
+    AlgebraicGeometry.IsAffine ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j).left :=
+  have : AlgebraicGeometry.IsAffine (((Functor.const Λ).obj U).obj j).left := ‹AlgebraicGeometry.IsAffine U.left›
   isAffine_left_prod (stageFamily E _ M m j) (fun k ↦ hMa k j) n t
 
 include hB hM in
 /-- The iterated fibre products of `E` are the limits of those at the stages. -/
 def isLimitStageFibreProductCone (n : ℕ) (t : Fin (n + 1) → E.I₀) :
-    IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
+    IsLimit ((AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X).mapCone
       (stageFibreProductCone E _ M m (𝟙 _) πM hπ n t)) := by
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
   have : ∀ (n : ℕ) (t : Fin (n + 1) → E.I₀),
       PreservesLimit (Discrete.functor fun a ↦ Over.mk (E.f (t a))) (Over.post q) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost q E (fun _ _ _ ↦ inferInstance)
@@ -143,65 +145,65 @@ def isLimitStageFibreProductCone (n : ℕ) (t : Fin (n + 1) → E.I₀) :
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance)
   exact isLimitMapConeStageFibreProductCone E _ M m (𝟙 _) πM hπ q hB hM n t
 
-omit [∀ k, IsAffine (E.X k).left] in
+omit [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] in
 include hMa hB hM in
 /-- **Stacks 099S, surjectivity, on iterated fibre products.** Every section of `ε⁻¹F` over an
 iterated fibre product of `E` comes from a section over the corresponding iterated fibre product
 at some stage. -/
 lemma exists_stage_map_eq (n : ℕ) (t : Fin (n + 1) → E.I₀)
-    (x : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.obj
+    (x : ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.obj
         (op (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left)) :
-    ∃ (j : Λ) (y : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.obj
+    ∃ (j : Λ) (y : ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.obj
         (op ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j))),
-      ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.map
+      ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
           ((stageFibreProductCone E _ M m (𝟙 _) πM hπ n t).π.app j).op y = x := by
   have := isAffine_stageFibreProduct_obj E M m hMa n t
   have : ∀ {i j : Λ} (f : i ⟶ j),
-      IsAffineHom ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).map f).left :=
+      AlgebraicGeometry.IsAffineHom ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).map f).left :=
     fun _ ↦ inferInstance
   exact Scheme.proetaleInverseImage_jointly_surjective_of_isLimit.{u, v} X _ _
     (isLimitStageFibreProductCone E M m πM hπ hB hM n t) F x
 
-omit [∀ k, IsAffine (E.X k).left] in
+omit [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] in
 include hMa hB hM in
 /-- **Stacks 099S, injectivity, on iterated fibre products.** Two sections of `ε⁻¹F` over an
 iterated fibre product at a stage which agree over the iterated fibre product of `E` agree at a
 later stage. -/
 lemma exists_stage_map_eq_map (n : ℕ) (t : Fin (n + 1) → E.I₀) (j : Λ)
-    (y y' : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.obj
+    (y y' : ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.obj
       (op ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j)))
-    (h : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.map
+    (h : ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
           ((stageFibreProductCone E _ M m (𝟙 _) πM hπ n t).π.app j).op y =
-      ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.map
+      ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
           ((stageFibreProductCone E _ M m (𝟙 _) πM hπ n t).π.app j).op y') :
     ∃ (i : Λ) (g : i ⟶ j),
-      ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.map
+      ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
           ((stageFibreProduct E _ M m n t).map g).op y =
-        ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-          (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.map
+        ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+          (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj.map
             ((stageFibreProduct E _ M m n t).map g).op y' := by
   have := isAffine_stageFibreProduct_obj E M m hMa n t
   have : ∀ {i j : Λ} (f : i ⟶ j),
-      IsAffineHom ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).map f).left :=
+      AlgebraicGeometry.IsAffineHom ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).map f).left :=
     fun _ ↦ inferInstance
   exact Scheme.proetaleInverseImage_exists_map_eq_of_isLimit.{u, v} X _ _
     (isLimitStageFibreProductCone E M m πM hπ hB hM n t) (fun _ ↦ inferInstance)
     (fun _ ↦ inferInstance) F j y y' h
 
-omit [∀ k, IsAffine (E.X k).left] in
+omit [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] in
 include hMa hB hM in
 /-- `AlgebraicGeometry.ProEtale.exists_stage_map_eq` for a presheaf isomorphic to the
 underlying presheaf of `ε⁻¹F`. -/
 lemma exists_stage_map_eq_of_iso {Q : X.ProEtᵒᵖ ⥤ Type (max (u + 1) v)}
-    (e : Q ≅ ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj)
+    (e : Q ≅ ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj)
     (n : ℕ) (t : Fin (n + 1) → E.I₀) (x : Q.obj (op (∏ᶜ fun a ↦ Over.mk (E.f (t a))).left)) :
     ∃ (j : Λ) (y : Q.obj (op ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j))),
       Q.map ((stageFibreProductCone E _ M m (𝟙 _) πM hπ n t).π.app j).op y = x := by
@@ -210,13 +212,13 @@ lemma exists_stage_map_eq_of_iso {Q : X.ProEtᵒᵖ ⥤ Type (max (u + 1) v)}
   rw [← NatTrans.naturality_apply, hy]
   exact congrFun (congrArg (fun f ↦ f.app _) e.hom_inv_id) x
 
-omit [∀ k, IsAffine (E.X k).left] in
+omit [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] in
 include hMa hB hM in
 /-- `AlgebraicGeometry.ProEtale.exists_stage_map_eq_map` for a presheaf isomorphic to the
 underlying presheaf of `ε⁻¹F`. -/
 lemma exists_stage_map_eq_map_of_iso {Q : X.ProEtᵒᵖ ⥤ Type (max (u + 1) v)}
-    (e : Q ≅ ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj)
+    (e : Q ≅ ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj)
     (n : ℕ) (t : Fin (n + 1) → E.I₀) (j : Λ)
     (y y' : Q.obj (op ((stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j)))
     (h : Q.map ((stageFibreProductCone E _ M m (𝟙 _) πM hπ n t).π.app j).op y =
@@ -241,7 +243,7 @@ def stageEval {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
     (hy : ∀ a, y a ≫ (m (t a)).app j = w) : Q.obj (op W) :=
   Q.map (cechProductLift (stageFamily E _ M m j) n t w y hy).op γ
 
-omit [IsAffine U.left] [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 /-- `AlgebraicGeometry.ProEtale.stageEval` is the restriction along any morphism with the given
 components. -/
 lemma stageEval_eq_map {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
@@ -258,7 +260,7 @@ lemma stageEval_eq_map {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
       rw [cechProductLift_π_left, hh]
   rw [stageEval, this]
 
-omit [IsAffine U.left] [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 /-- Restriction of an evaluation is evaluation at the restricted tuple. -/
 lemma map_stageEval {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
     (γ : Q.obj
@@ -272,7 +274,7 @@ lemma map_stageEval {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
     Functor.map_comp_apply]
   rfl
 
-omit [IsAffine U.left] [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 /-- Evaluation of a section restricted along a transition map of the stages. -/
 lemma stageEval_map_transition {n : ℕ} {t : Fin (n + 1) → E.I₀} {i j : Λ} (g : i ⟶ j)
     (γ : Q.obj
@@ -287,7 +289,7 @@ lemma stageEval_map_transition {n : ℕ} {t : Fin (n + 1) → E.I₀} {i j : Λ}
   rw [Category.assoc, stageFibreProduct_map, cechProductMap_stageFamilyHomOver_comp_π_left,
     cechProductLift_π_left_assoc, hyy']
 
-omit [IsAffine U.left] [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 /-- Evaluation of a section at the images of maps into the members of `E` is the restriction of
 its image over the iterated fibre product of `E`. -/
 lemma stageEval_comp_πM {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
@@ -303,7 +305,7 @@ lemma stageEval_comp_πM {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
   rw [Category.assoc, stageFibreProductCone_π_app, cechProductMap_toStageFamily_comp_π_left,
     cechProductLift_π_left_assoc, hby]
 
-omit [IsAffine U.left] [∀ k, IsAffine (E.X k).left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [∀ k, AlgebraicGeometry.IsAffine (E.X k).left] [IsCofiltered Λ] in
 /-- Two tuples with the same components have the same evaluation. -/
 lemma stageEval_congr {n : ℕ} {t : Fin (n + 1) → E.I₀} {j : Λ}
     (γ : Q.obj
@@ -346,7 +348,7 @@ lemma tuple₃_comp {C : Type*} [Category* C] {ι : Type*} {Z : ι → C} {W B :
 
 section Coboundary
 
-variable {X} {U : X.ProEt} [IsAffine U.left] (E : PreZeroHypercover.{u} U)
+variable {X} {U : X.ProEt} [AlgebraicGeometry.IsAffine U.left] (E : PreZeroHypercover.{u} U)
   {Λ : Type u} [SmallCategory Λ] [IsCofiltered Λ] (M : E.I₀ → Λ ⥤ X.ProEt)
   (m : ∀ k, M k ⟶ (Functor.const Λ).obj U) {Q : X.ProEtᵒᵖ ⥤ Type*}
 
@@ -360,7 +362,7 @@ abbrev stageBase {n : ℕ} (t : Fin (n + 1) → E.I₀) (j : Λ) :
     (stageFibreProduct E ((Functor.const Λ).obj U) M m n t).obj j ⟶ U :=
   (∏ᶜ fun a ↦ Over.mk ((stageFamily E ((Functor.const Λ).obj U) M m j).f (t a))).hom
 
-omit [IsAffine U.left] [IsCofiltered Λ] in
+omit [AlgebraicGeometry.IsAffine U.left] [IsCofiltered Λ] in
 /-- The projection `stageπ` to a factor, composed with the structure morphism of that factor, is
 the structure morphism `stageBase` of the iterated fibre product. -/
 lemma stageπ_comp {n : ℕ} (t : Fin (n + 1) → E.I₀) (j : Λ) (a : Fin (n + 1)) :
@@ -390,28 +392,28 @@ the inverse image `ε⁻¹F` of a sheaf of sets on `X_étale` (for instance `H =
 groups `G` on `X_étale`), and let `T` be a pseudo-`H`-torsor. If `T` has sections on a pro-étale
 covering of an affine object `U` of `X_étale`, then it has sections on an étale covering of `U`. -/
 theorem exists_covering_nonempty_of_isAffine
-    (H : SheafOfGroups.{max (u + 1) v} (Scheme.ProEt.topology X))
+    (H : SheafOfGroups.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology X))
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
-    (e : H.presheaf ≅ ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj)
-    (T : PseudoTorsor.{max (u + 1) v} H) (U : X.Etale) [IsAffine U.left]
-    (hT : ∃ S ∈ Scheme.ProEt.topology X (X.etaleToProetale.obj U),
-      ∀ ⦃V : X.ProEt⦄ ⦃f : V ⟶ X.etaleToProetale.obj U⦄, S f → Nonempty (T.presheaf.obj (op V))) :
+    (e : H.presheaf ≅ ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj)
+    (T : PseudoTorsor.{max (u + 1) v} H) (U : X.Etale) [AlgebraicGeometry.IsAffine U.left]
+    (hT : ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X ((Scheme.etaleToProetale X).obj U),
+      ∀ ⦃V : X.ProEt⦄ ⦃f : V ⟶ (Scheme.etaleToProetale X).obj U⦄, S f → Nonempty (T.presheaf.obj (op V))) :
     ∃ S ∈ X.smallEtaleTopology U, ∀ ⦃V : X.Etale⦄ ⦃f : V ⟶ U⦄, S f →
-      Nonempty (T.presheaf.obj (op (X.etaleToProetale.obj V))) := by
+      Nonempty (T.presheaf.obj (op ((Scheme.etaleToProetale X).obj V))) := by
   classical
-  let U' := X.etaleToProetale.obj U
-  have : IsAffine U'.left := ‹IsAffine U.left›
+  let U' := (Scheme.etaleToProetale X).obj U
+  have : AlgebraicGeometry.IsAffine U'.left := ‹AlgebraicGeometry.IsAffine U.left›
   -- a finite covering by affine objects ind-étale over `U` trivializing `T`
   let R : Sieve U' :=
     { arrows := fun V _ => Nonempty (T.presheaf.obj (op V))
       downward_closed := fun ⟨s⟩ h => ⟨T.presheaf.map h.op s⟩ }
-  have hR : R ∈ Scheme.ProEt.topology X U' := by
+  have hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology X U' := by
     obtain ⟨S, hS, hs⟩ := hT
-    exact (Scheme.ProEt.topology X).superset_covering (fun V g hg => hs hg) hS
+    exact (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering (fun V g hg => hs hg) hS
   obtain ⟨E, hfin, hE, hER, hEaff⟩ := exists_indEtale_covering_le R hR
   have := hfin
-  have : ∀ k, IsAffine (E.X k).left := fun k => (hEaff k).1
+  have : ∀ k, AlgebraicGeometry.IsAffine (E.X k).left := fun k => (hEaff k).1
   let s : ∀ k, T.presheaf.obj (op (E.X k)) := fun k => Classical.choice (hER _ (E.sieve₀_f k))
   obtain ⟨Λ, _, _, M, m, πM, hπ, ⟨hB⟩, hM, hMa, hMe⟩ :=
     exists_cofilteredSystem_of_indEtale E (fun k => (hEaff k).2)
@@ -595,19 +597,19 @@ theorem exists_covering_nonempty_of_isAffine
     (m := fun k ↦ (m k).app μ) (π := fun k ↦ (πM k).app μ) (hπ := fun k ↦ hπμ k) (γ := γ) hE
     hnat hlift hcocycle l
   -- the stages at `μ` form an étale covering of `U`
-  have hMet : ∀ l, Etale (((m l).app μ).left ≫ U.hom) := fun l ↦
-    have : MorphismProperty.IsStableUnderComposition (@Etale : MorphismProperty Scheme.{u}) :=
+  have hMet : ∀ l, AlgebraicGeometry.Etale (((m l).app μ).left ≫ U.hom) := fun l ↦
+    have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-    MorphismProperty.comp_mem @Etale _ _ (hMe l μ) U.prop
-  let Wl (l : E.I₀) : X.Etale := @Scheme.Etale.mk _ _ (((m l).app μ).left ≫ U.hom) (hMet l)
+    MorphismProperty.comp_mem @AlgebraicGeometry.Etale _ _ (hMe l μ) U.prop
+  let Wl (l : E.I₀) : X.Etale := @AlgebraicGeometry.Scheme.Etale.mk _ _ (((m l).app μ).left ≫ U.hom) (hMet l)
   let wl (l : E.I₀) : Wl l ⟶ U := MorphismProperty.Over.homMk ((m l).app μ).left rfl
-  let el (l : E.I₀) : X.etaleToProetale.obj (Wl l) ⟶ (M l).obj μ :=
+  let el (l : E.I₀) : (Scheme.etaleToProetale X).obj (Wl l) ⟶ (M l).obj μ :=
     MorphismProperty.Over.homMk (𝟙 _) (by
       change 𝟙 _ ≫ ((M l).obj μ).hom = ((m l).app μ).left ≫ U.hom
       rw [Category.id_comp]
       exact (MorphismProperty.Over.w ((m l).app μ)).symm)
   refine ⟨Sieve.ofArrows Wl wl, ?_, ?_⟩
-  · rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
+  · rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff]
     refine Set.eq_univ_of_forall fun x ↦ ?_
     obtain ⟨V, h, hh, y, rfl⟩ := Scheme.ProEt.exists_mem_range_of_mem_topology hE x
     obtain ⟨_, a, _, ⟨k⟩, rfl⟩ := hh
@@ -616,7 +618,7 @@ theorem exists_covering_nonempty_of_isAffine
     rw [Category.assoc, hπμ]
   · rintro V f ⟨_, h, _, ⟨l⟩, rfl⟩
     obtain ⟨t⟩ := hsec l
-    exact ⟨T.presheaf.map (X.etaleToProetale.map h ≫ el l).op t⟩
+    exact ⟨T.presheaf.map ((Scheme.etaleToProetale X).map h ≫ el l).op t⟩
 
 
 variable {X} in
@@ -627,27 +629,27 @@ covering of an object `U` of `X_étale`, then it has sections on an étale cover
 holds over the affine objects (`AlgebraicGeometry.ProEtale.exists_covering_nonempty_of_isAffine`),
 which cover `U`. -/
 theorem exists_covering_nonempty
-    (H : SheafOfGroups.{max (u + 1) v} (Scheme.ProEt.topology X))
+    (H : SheafOfGroups.{max (u + 1) v} (AlgebraicGeometry.Scheme.ProEt.topology X))
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
-    (e : H.presheaf ≅ ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj)
+    (e : H.presheaf ≅ ((Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)).obj F).obj)
     (T : PseudoTorsor.{max (u + 1) v} H) (U : X.Etale)
-    (hT : ∃ S ∈ Scheme.ProEt.topology X (X.etaleToProetale.obj U),
-      ∀ ⦃V : X.ProEt⦄ ⦃f : V ⟶ X.etaleToProetale.obj U⦄, S f → Nonempty (T.presheaf.obj (op V))) :
+    (hT : ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X ((Scheme.etaleToProetale X).obj U),
+      ∀ ⦃V : X.ProEt⦄ ⦃f : V ⟶ (Scheme.etaleToProetale X).obj U⦄, S f → Nonempty (T.presheaf.obj (op V))) :
     ∃ S ∈ X.smallEtaleTopology U, ∀ ⦃V : X.Etale⦄ ⦃f : V ⟶ U⦄, S f →
-      Nonempty (T.presheaf.obj (op (X.etaleToProetale.obj V))) := by
+      Nonempty (T.presheaf.obj (op ((Scheme.etaleToProetale X).obj V))) := by
   let S : Sieve U :=
-    { arrows := fun V _ => Nonempty (T.presheaf.obj (op (X.etaleToProetale.obj V)))
-      downward_closed := fun ⟨t⟩ h => ⟨T.presheaf.map (X.etaleToProetale.map h).op t⟩ }
+    { arrows := fun V _ => Nonempty (T.presheaf.obj (op ((Scheme.etaleToProetale X).obj V)))
+      downward_closed := fun ⟨t⟩ h => ⟨T.presheaf.map ((Scheme.etaleToProetale X).map h).op t⟩ }
   refine ⟨S, ?_, fun V f hf => hf⟩
   obtain ⟨P, hP, hPaff⟩ := exists_affine_presieve_mem_smallEtaleTopology X U
   refine X.smallEtaleTopology.transitive hP S fun W f hf => ?_
   obtain ⟨W', h, f', hf', rfl⟩ := hf
-  have : IsAffine W'.left := hPaff f' hf'
+  have : AlgebraicGeometry.IsAffine W'.left := hPaff f' hf'
   obtain ⟨R, hR, hr⟩ := hT
   obtain ⟨S', hS', hs'⟩ := exists_covering_nonempty_of_isAffine H F e T W'
-    ⟨R.pullback (X.etaleToProetale.map f'),
-      (Scheme.ProEt.topology X).pullback_stable _ hR, fun _ _ hg => hr hg⟩
+    ⟨R.pullback ((Scheme.etaleToProetale X).map f'),
+      (AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable _ hR, fun _ _ hg => hr hg⟩
   rw [Sieve.pullback_comp]
   exact X.smallEtaleTopology.pullback_stable h
     (X.smallEtaleTopology.superset_covering (fun V g hg => hs' hg) hS')
@@ -659,11 +661,11 @@ covering by objects over which `T` has a section. -/
 theorem exists_covering_nonempty_of_isTorsor
     (G : SheafOfGroups.{max (u + 1) v} X.smallEtaleTopology)
     (T : PseudoTorsor.{max (u + 1) v} (G.map
-      (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X))))
+      (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))))
     (hT : T.IsTorsor) (U : X.Etale) :
     ∃ S ∈ X.smallEtaleTopology U, ∀ ⦃V : X.Etale⦄ ⦃f : V ⟶ U⦄, S f →
-      Nonempty (T.presheaf.obj (op (X.etaleToProetale.obj V))) :=
+      Nonempty (T.presheaf.obj (op ((Scheme.etaleToProetale X).obj V))) :=
   exists_covering_nonempty _ G.sheaf (Iso.refl _) T U (hT _)
 
 /-! ### Stacks 099X -/
@@ -678,12 +680,12 @@ Cohomology on Sites, Section 21.4); the map sends the class of a `G`-torsor `F` 
 `ε⁻¹G`-torsor `ε⁻¹F`. -/
 theorem bijective_torsorClassesMap (G : SheafOfGroups.{max (u + 1) v} X.smallEtaleTopology) :
     Function.Bijective (SheafOfGroups.TorsorClasses.map (G := G)
-      (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-        (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X))) :=
+      (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+        (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))) :=
   have := Scheme.isIso_proetaleInverseImageAdjunction_unit.{u, v} X
-  SheafOfGroups.TorsorClasses.map_bijective_of_adjunction X.etaleToProetale
-    (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
-      (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X))
+  SheafOfGroups.TorsorClasses.map_bijective_of_adjunction (Scheme.etaleToProetale X)
+    (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (Scheme.etaleToProetale X)
+      (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))
     (fun T hT U => exists_covering_nonempty_of_isTorsor G T hT U)
 
 /-- The identification `H¹(X_étale, G) = H¹(X_proétale, ε⁻¹G)` of Stacks 099X, as an
@@ -691,8 +693,8 @@ equivalence of sets. -/
 def torsorClassesEquiv (G : SheafOfGroups.{max (u + 1) v} X.smallEtaleTopology) :
     SheafOfGroups.TorsorClasses.{max (u + 1) v} G ≃
       SheafOfGroups.TorsorClasses.{max (u + 1) v} (G.map
-        (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-          (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X))) :=
+        (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+          (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X))) :=
   Equiv.ofBijective _ (bijective_torsorClassesMap X G)
 
 /-- The equivalence of Stacks 099X sends the class of a torsor to the class of its inverse
@@ -701,9 +703,10 @@ theorem torsorClassesEquiv_mk (G : SheafOfGroups.{max (u + 1) v} X.smallEtaleTop
     (F : PseudoTorsor.{max (u + 1) v} G) (hF : F.IsTorsor) :
     torsorClassesEquiv X G (SheafOfGroups.TorsorClasses.mk F hF) =
       SheafOfGroups.TorsorClasses.mk
-        (F.map (Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
-          (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)))
+        (F.map (Functor.sheafPullbackConstruction.sheafPullback (Scheme.etaleToProetale X)
+          (Type (max (u + 1) v)) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)))
         (PseudoTorsor.isTorsor_map _ hF) :=
   rfl
 
 end AlgebraicGeometry.ProEtale
+end Stacks

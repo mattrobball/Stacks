@@ -51,13 +51,15 @@ coordinates outside `J` of the other one.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A split epimorphism is the coequalizer of its own kernel pair -/
 
@@ -80,7 +82,7 @@ theorem eq_comp_of_kernelPair_eq {C : Type*} [Category.{v} C] {X Y Z : C} (π : 
     _ = π ≫ σ ≫ h := by rw [pullback.lift_snd, Category.assoc]
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-! ### The projection onto a subset of the coordinates is split -/
 
@@ -221,7 +223,7 @@ indexed by `Iᶜ ⊕ I` by `AlgebraicGeometry.Space.isPullback_subsetKernelPair`
 thing the contraction step of [Stacks, Tag 0AEM] needs of [Stacks, Tag 0AEL]: no descent, no
 flatness and no finite presentation. -/
 theorem exists_eq_subsetProjection_comp_of_kernelPair_eq
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u} {I J : Finset (Fin n)}
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u} {I J : Finset (Fin n)}
     (h : J ⊆ I) (g : projectiveLinePower k B hk I ⟶ Z)
     (hg : subsetKernelPairFst k B hk I J ≫ g = subsetKernelPairSnd k B hk I J ≫ g) :
     ∃ g' : projectiveLinePower k B hk J ⟶ Z, g = subsetProjection k B hk h ≫ g' := by
@@ -238,3 +240,4 @@ theorem exists_eq_subsetProjection_comp_of_kernelPair_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

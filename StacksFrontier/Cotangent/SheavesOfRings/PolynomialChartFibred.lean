@@ -22,6 +22,7 @@ Zariski category of open subschemes of `X`. A chart `(U ⟶ A)` is pulled back a
 * [Stacks Project, Tag 08V9](https://stacks.math.columbia.edu/tag/08V9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -29,11 +30,12 @@ universe u
 open CategoryTheory
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
-variable {Λ : Type u} [CommRing Λ] {X : Scheme.{u}}
-  {structureMap : X ⟶ Spec (CommRingCat.of Λ)}
+variable {Λ : Type u} [CommRing Λ] {X : AlgebraicGeometry.Scheme.{u}}
+  {structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ)}
 
 /-- The restriction of a polynomial chart to a smaller open subscheme, with the same affine
 space and the same arrow to it. -/
@@ -98,8 +100,8 @@ end
 /-- **Stacks 08V9.** Polynomial charts over `X` form a category fibred over the Zariski
 category of `X`. -/
 @[stacks 08V9]
-instance openFunctor_isFibered (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ)) :
+instance openFunctor_isFibered (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ)) :
     (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).IsFibered :=
   .of_exists_isStronglyCartesian fun Q R f =>
     ⟨restrict Q R f.down.down, restrictHom Q R f.down.down, restrict_isStronglyCartesian Q f⟩
@@ -107,3 +109,4 @@ instance openFunctor_isFibered (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

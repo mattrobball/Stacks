@@ -145,7 +145,7 @@ section Isomorphism
 /-- **A quasi-compact scheme locally of finite type over the base is Noetherian**, the base being
 locally Noetherian. -/
 theorem isNoetherian_of_compactSpace {C : ChowSituation.{u}} {X : Scheme.{u}} (sX : X ⟶ C.S)
-    [LocallyOfFiniteType sX] [CompactSpace X] : IsNoetherian X :=
+    [LocallyOfFiniteType sX] [CompactSpace X] : AlgebraicGeometry.IsNoetherian X :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   ⟨⟩
 
@@ -153,7 +153,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 
 /-- The map `α' ↦ ch(α') ∩ [X]` of Stacks 0FEY, read as the operators `ch(α') ∩ -` evaluated at
 `[X]`, is `Stacks.Chow.rationalChernCharacterCapFundamentalClass`. -/
-theorem flip_rationalChernCharacterCap_rationalFundamentalClass [IsNoetherian X] :
+theorem flip_rationalChernCharacterCap_rationalFundamentalClass [AlgebraicGeometry.IsNoetherian X] :
     (rationalChernCharacterCap C sX).flip (rationalFundamentalClass C sX) =
       rationalChernCharacterCapFundamentalClass C sX :=
   LinearMap.ext fun x => (rationalChernCharacterCapFundamentalClass_apply C sX x).symm
@@ -177,7 +177,7 @@ for `X = Y`, Remark 0FEU) applied to Lemma 0FEG
 diagonal and δ_{X/S} bounded, α ↦ ch(α) ∩ [X], K_0(Vect(X)) ⊗ Q → A^*(X) ⊗ Q → CH_*(X) ⊗ Q, is \
 bijective; ch is the ring map of 0FEM into ∏_p A^p(X) ⊗ Q, whose cap with [X] is a finite sum \
 since δ_{X/S} is bounded"]
-theorem bijective_rationalChernCharacterCapFundamentalClass [CompactSpace X] (hX : IsRegular X)
+theorem bijective_rationalChernCharacterCapFundamentalClass [CompactSpace X] (hX : AlgebraicGeometry.IsRegular X)
     (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi) :
     haveI := isNoetherian_of_compactSpace sX
@@ -188,11 +188,11 @@ theorem bijective_rationalChernCharacterCapFundamentalClass [CompactSpace X] (hX
     (isRegularImmersionChernFormula_of_compactSpace C) hX
     ⟨lo, by rintro _ ⟨x, rfl⟩; exact (hb x).1⟩
 
-variable [IsNoetherian X] {C sX}
+variable [AlgebraicGeometry.IsNoetherian X] {C sX}
 
 /-- **Stacks 0FEY, read through the cap product operator**
 `Stacks.Chow.rationalChernCharacterCap`: the form in which the product of Section 0FEX is built. -/
-theorem bijective_flip_rationalChernCharacterCap (hX : IsRegular X)
+theorem bijective_flip_rationalChernCharacterCap (hX : AlgebraicGeometry.IsRegular X)
     (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
       relativeDimension C.dimensionFunction sX x ≤ hi) :
     Function.Bijective ((rationalChernCharacterCap C sX).flip (rationalFundamentalClass C sX)) := by
@@ -206,7 +206,7 @@ end Isomorphism
 section Product
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
   (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
     relativeDimension C.dimensionFunction sX x ≤ hi)
 
@@ -233,7 +233,7 @@ theorem rationalIntersectionProduct_apply (α β : CHQ) :
   rfl
 
 /-- **The defining property of the product:** `(ch(α') ∩ [X]) · β = ch(α') ∩ β`. -/
-theorem rationalIntersectionProduct_rationalChernCharacterCap (a : ℚ ⊗[ℤ] VectorBundleKZero X)
+theorem rationalIntersectionProduct_rationalChernCharacterCap (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X)
     (β : CHQ) :
     rationalIntersectionProduct hX hb
         (rationalChernCharacterCap C sX a (rationalFundamentalClass C sX)) β =
@@ -242,7 +242,7 @@ theorem rationalIntersectionProduct_rationalChernCharacterCap (a : ℚ ⊗[ℤ] 
 
 /-- If `α = ch(α') ∩ [X]` then `α · β = ch(α') ∩ β`. -/
 theorem rationalIntersectionProduct_eq_rationalChernCharacterCap {α : CHQ}
-    {a : ℚ ⊗[ℤ] VectorBundleKZero X}
+    {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X}
     (ha : rationalChernCharacterCap C sX a (rationalFundamentalClass C sX) = α) (β : CHQ) :
     rationalIntersectionProduct hX hb α β = rationalChernCharacterCap C sX a β := by
   subst ha
@@ -298,21 +298,21 @@ local notation "CHQ" => DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX
 /-- **The operator `ch_p(α') ∩ -`** on `CH_*(X) ⊗ 𝐐` of `α' ∈ K_0(Vect(X)) ⊗ 𝐐`: the cap operation
 of the degree `p` component of the Chern character, `𝐐`-linear in `α'`. -/
 def rationalChernCharacterComponentCap (p : ℕ) :
-    ℚ ⊗[ℤ] VectorBundleKZero X →ₗ[ℚ] Module.End ℚ CHQ :=
+    ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X →ₗ[ℚ] Module.End ℚ CHQ :=
   rationalChowCap C (gysinSystemOfInvertible C) sX p ∘ₗ
     LinearMap.proj (R := ℚ)
       (φ := fun q : ℕ => rationalChowCohomologyComponent C (gysinSystemOfInvertible C) sX q) p ∘ₗ
     rationalChernCharacterVectorBundle C sX
 
 /-- `ch_p(α') ∩ -` is the cap operation of the degree `p` component of `ch(α')`. -/
-theorem rationalChernCharacterComponentCap_apply (p : ℕ) (a : ℚ ⊗[ℤ] VectorBundleKZero X) :
+theorem rationalChernCharacterComponentCap_apply (p : ℕ) (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterComponentCap C sX p a =
       rationalChowCap C (gysinSystemOfInvertible C) sX p
         (rationalChernCharacterVectorBundle C sX a p) :=
   rfl
 
 /-- `ch_p(r ⊗ α) ∩ - = r (ch_p(α) ∩ -)`. -/
-theorem rationalChernCharacterComponentCap_tmul (p : ℕ) (r : ℚ) (a : VectorBundleKZero X) :
+theorem rationalChernCharacterComponentCap_tmul (p : ℕ) (r : ℚ) (a : AlgebraicGeometry.VectorBundleKZero X) :
     rationalChernCharacterComponentCap C sX p (r ⊗ₜ[ℤ] a) =
       r • rationalChowCap C (gysinSystemOfInvertible C) sX p
         (chernCharacterVectorBundle C sX a p) := by
@@ -322,7 +322,7 @@ theorem rationalChernCharacterComponentCap_tmul (p : ℕ) (r : ℚ) (a : VectorB
 /-- **The operators `ch_p(α') ∩ -` and `ch_q(β') ∩ -` commute**, for all
 `α', β' ∈ K_0(Vect(X)) ⊗ 𝐐` and all `p`, `q`. -/
 theorem commute_rationalChernCharacterComponentCap (p q : ℕ)
-    (x y : ℚ ⊗[ℤ] VectorBundleKZero X) :
+    (x y : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X) :
     Commute (rationalChernCharacterComponentCap C sX p x)
       (rationalChernCharacterComponentCap C sX q y) := by
   induction x using TensorProduct.inductionOn with
@@ -360,8 +360,8 @@ theorem rationalChernCharacterCap_eq_sum {lo hi : ℤ}
 /-- **Capping with a rational class of degree `p` raises the codimension by `p`**: for `X`
 Cohen–Macaulay and Noetherian and `c ∈ A^p(X) ⊗ 𝐐`, the operator `c ∩ -` maps `CH^i(X) ⊗ 𝐐` into
 `CH^{i+p}(X) ⊗ 𝐐`. -/
-theorem rationalChowCap_mem_codimensionChowSubmodule_add [IsNoetherian X]
-    (G : GysinSystem C) (hX : IsCohenMacaulay X) (p : ℕ)
+theorem rationalChowCap_mem_codimensionChowSubmodule_add [AlgebraicGeometry.IsNoetherian X]
+    (G : GysinSystem C) (hX : AlgebraicGeometry.IsCohenMacaulay X) (p : ℕ)
     (c : rationalChowCohomologyComponent C G sX p) {i : ℕ} {v : CHQ}
     (hv : v ∈ codimensionChowSubmodule C sX i) :
     rationalChowCap C G sX p c v ∈ codimensionChowSubmodule C sX (i + p) := by
@@ -378,7 +378,7 @@ end Components
 section Grading
 
 variable {C : ChowSituation.{u}} {X : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
-  [IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X)
+  [AlgebraicGeometry.IsNoetherian X] [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X)
   (hb : ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x ∧
     relativeDimension C.dimensionFunction sX x ≤ hi)
 
@@ -391,7 +391,7 @@ source. -/
 α · β = ch(α') ∩ β = ch_i(α') ∩ β, for X as in 0FEY"]
 theorem rationalIntersectionProduct_eq_rationalChernCharacterComponentCap
     {i : ℕ} {α : CHQ} (hα : α ∈ codimensionChowSubmodule C sX i)
-    {a : ℚ ⊗[ℤ] VectorBundleKZero X}
+    {a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero X}
     (ha : rationalChernCharacterCap C sX a (rationalFundamentalClass C sX) = α) (β : CHQ) :
     rationalIntersectionProduct hX hb α β = rationalChernCharacterComponentCap C sX i a β := by
   classical
@@ -406,7 +406,7 @@ theorem rationalIntersectionProduct_eq_rationalChernCharacterComponentCap
     (isInternal_codimensionChowSubmodule_of_isRegular C sX hX).submodule_iSupIndep hsum
     (fun p _ q _ => commute_rationalChernCharacterComponentCap C sX p q)
     (fun p _ a j x hx => rationalChowCap_mem_codimensionChowSubmodule_add C sX _
-      (isCohenMacaulay_of_isRegular hX) p _ hx)
+      (AlgebraicGeometry.isCohenMacaulay_of_isRegular hX) p _ hx)
     (directSumRight_one_tmul_totalFundamentalClass_mem_codimensionChowSubmodule_zero C sX) hα,
     ite_eq_left hrange]
   congr 2
@@ -423,7 +423,7 @@ theorem rationalIntersectionProduct_mem_codimensionChowSubmodule
     rationalIntersectionProduct hX hb α β ∈ codimensionChowSubmodule C sX (i + j) := by
   obtain ⟨a, ha⟩ := (bijective_flip_rationalChernCharacterCap hX hb).2 α
   rw [rationalIntersectionProduct_eq_rationalChernCharacterComponentCap hX hb hα ha, add_comm]
-  exact rationalChowCap_mem_codimensionChowSubmodule_add C sX _ (isCohenMacaulay_of_isRegular hX) i
+  exact rationalChowCap_mem_codimensionChowSubmodule_add C sX _ (AlgebraicGeometry.isCohenMacaulay_of_isRegular hX) i
     _ hβ
 
 end Grading
@@ -443,15 +443,15 @@ theorem locallyOfFiniteType_of_comp_eq {X Y S : Scheme.{u}} {f : X ⟶ Y} {sY : 
 `S` with `X` and `Y` regular is a local complete intersection morphism (Stacks 0E9K). -/
 theorem isLocalCompleteIntersectionMorphism_of_comp_eq_of_isRegular {X Y S : Scheme.{u}}
     {f : X ⟶ Y} {sY : Y ⟶ S} {sX : X ⟶ S} (hf : f ≫ sY = sX) [LocallyOfFiniteType sX]
-    (hX : IsRegular X) (hY : IsRegular Y) : IsLocalCompleteIntersectionMorphism f :=
+    (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f :=
   have := locallyOfFiniteType_of_comp_eq hf
-  isLocalCompleteIntersectionMorphism_of_isRegular f hX hY
+  AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegular f hX hY
 
 variable {C : ChowSituation.{u}} {X Y : Scheme.{u}} {sX : X ⟶ C.S} [LocallyOfFiniteType sX]
   {sY : Y ⟶ C.S} [LocallyOfFiniteType sY] {f : X ⟶ Y} (hf : f ≫ sY = sX)
 
 /-- A Noetherian scheme of finite dimension has `δ_{X/S}` bounded below. -/
-theorem bddBelow_range_relativeDimension [IsNoetherian X] (hdim : topologicalKrullDim X ≠ ⊤) :
+theorem bddBelow_range_relativeDimension [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≠ ⊤) :
     BddBelow (Set.range (relativeDimension C.dimensionFunction sX)) := by
   obtain ⟨lo, hi, hb⟩ := exists_bounds_relativeDimension C sX hdim
   exact ⟨lo, by rintro _ ⟨x, rfl⟩; exact (hb x).1⟩
@@ -468,8 +468,8 @@ morphism (Stacks 0E9K), and suppose that the Gysin map of `f` exists. Then
 
 for the products of Section 0FEX: writing `α = ch(α') ∩ [Y]`, the Gysin map commutes with
 `ch(α') ∩ -` (Stacks 0FF6) and `f^![Y] = [X]` (Stacks 0FF7). -/
-theorem lciGysinRational_rationalIntersectionProduct [IsNoetherian X] [IsNoetherian Y]
-    (hXreg : IsRegular X) (hYreg : IsRegular Y) (hXdim : topologicalKrullDim X ≠ ⊤)
+theorem lciGysinRational_rationalIntersectionProduct [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hXreg : AlgebraicGeometry.IsRegular X) (hYreg : AlgebraicGeometry.IsRegular Y) (hXdim : topologicalKrullDim X ≠ ⊤)
     (hYdim : topologicalKrullDim Y ≠ ⊤) (h : GysinMapExists f)
     (α β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
     haveI := locallyOfFiniteType_of_comp_eq hf
@@ -507,9 +507,9 @@ for the intersection products of Section 0FEX, on `CH^*(-) ⊗ 𝐐 = CH_*(-) �
 dimension, with affine diagonal, f is a local complete intersection morphism, and if the Gysin map \
 of f exists then f^!(α · β) = f^!α · f^!β for the products of 0FEX on CH^*(-) ⊗ Q = CH_*(-) ⊗ Q"]
 theorem isLocalCompleteIntersectionMorphism_and_lciGysinRational_rationalIntersectionProduct
-    [CompactSpace X] [CompactSpace Y] (hXreg : IsRegular X) (hYreg : IsRegular Y)
+    [CompactSpace X] [CompactSpace Y] (hXreg : AlgebraicGeometry.IsRegular X) (hYreg : AlgebraicGeometry.IsRegular Y)
     (hXdim : topologicalKrullDim X ≠ ⊤) (hYdim : topologicalKrullDim Y ≠ ⊤) :
-    IsLocalCompleteIntersectionMorphism f ∧
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f ∧
       ∀ (h : GysinMapExists f) (α β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j),
         haveI := isNoetherian_of_compactSpace sX
         haveI := isNoetherian_of_compactSpace sY
@@ -538,8 +538,8 @@ finite dimension and with affine diagonal, so that `f` is a local complete inter
 for the products of Section 0FEX: writing `β = ch(β') ∩ [Y]`, `α · f^!β = ch(f^*β') ∩ α` and the
 projection formula gives `f_*(ch(f^*β') ∩ α) = ch(β') ∩ f_*α`. -/
 theorem rationalProperChowPushforward_rationalIntersectionProduct_lciGysinRational [IsProper f]
-    [IsNoetherian X] [IsNoetherian Y]
-    (hXreg : IsRegular X) (hYreg : IsRegular Y) (hXdim : topologicalKrullDim X ≠ ⊤)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hXreg : AlgebraicGeometry.IsRegular X) (hYreg : AlgebraicGeometry.IsRegular Y) (hXdim : topologicalKrullDim X ≠ ⊤)
     (hYdim : topologicalKrullDim Y ≠ ⊤) (h : GysinMapExists f)
     (α : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j)
     (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j) :
@@ -575,9 +575,9 @@ dimension, with affine diagonal, f is a local complete intersection morphism, an
 of f exists and f is proper then f_*(α · f^!β) = f_*α · β for the products of 0FEX on \
 CH^*(-) ⊗ Q = CH_*(-) ⊗ Q"]
 theorem isLocalCompleteIntersectionMorphism_and_projectionFormula_rationalIntersection
-    [CompactSpace X] [CompactSpace Y] (hXreg : IsRegular X) (hYreg : IsRegular Y)
+    [CompactSpace X] [CompactSpace Y] (hXreg : AlgebraicGeometry.IsRegular X) (hYreg : AlgebraicGeometry.IsRegular Y)
     (hXdim : topologicalKrullDim X ≠ ⊤) (hYdim : topologicalKrullDim Y ≠ ⊤) :
-    IsLocalCompleteIntersectionMorphism f ∧
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f ∧
       ∀ [IsProper f] (h : GysinMapExists f)
         (α : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j)
         (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sY j),
@@ -607,7 +607,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation
 /-- **Over a field `δ` is bounded on a Noetherian scheme**: it takes values in `[0, hi]`, being
 the dimension of the closure of a point. -/
 theorem exists_bounds_relativeDimension_fieldChowSituation [LocallyOfFiniteType sX]
-    [IsNoetherian X] :
+    [AlgebraicGeometry.IsNoetherian X] :
     ∃ lo hi : ℤ, ∀ x : X, lo ≤ relativeDimension (fieldChowSituation k).dimensionFunction sX x ∧
       relativeDimension (fieldChowSituation k).dimensionFunction sX x ≤ hi := by
   obtain ⟨hi, hhi⟩ := exists_relativeDimension_le (fieldChowSituation k) sX
@@ -670,14 +670,14 @@ Writing `α = ch(α') ∩ [X]`, the left side is `(ch(α') ∩ β)|_{X_d}`, and 
 on `X_d`
 (`Stacks.Chow.rationalRestrictPart_totalRationalChowCap_eq_canonicalRationalIntersectionProduct`).
 -/
-theorem rationalRestrictPart_rationalIntersectionProduct [IsNoetherian X]
+theorem rationalRestrictPart_rationalIntersectionProduct [AlgebraicGeometry.IsNoetherian X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] {d : ℕ}
     (hd : d ∈ nonemptyDimParts k sX) (x y : CHQ(sX)) :
-    rationalRestrictPart k sX d (rationalIntersectionProduct (isRegular_of_smooth_over_field sX)
+    rationalRestrictPart k sX d (rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX) x y) =
       canonicalRationalIntersectionProduct k (partBase sX d) d (relativeDimension_partBase sX d)
         (rationalRestrictPart k sX d x) (rationalRestrictPart k sX d y) := by
-  obtain ⟨a, rfl⟩ := (bijective_flip_rationalChernCharacterCap (isRegular_of_smooth_over_field sX)
+  obtain ⟨a, rfl⟩ := (bijective_flip_rationalChernCharacterCap (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
     (exists_bounds_relativeDimension_fieldChowSituation k sX)).2 x
   rw [LinearMap.flip_apply, rationalIntersectionProduct_rationalChernCharacterCap]
   exact rationalRestrictPart_totalRationalChowCap_eq_canonicalRationalIntersectionProduct k sX hd
@@ -689,10 +689,10 @@ Section 0FEX of their classes in `CH_*(X) ⊗ 𝐐` is the class of their produc
 `α · β ∈ CH^{i+j}(X)` of Section 0FC0 (`Stacks.Chow.codimensionIntersectionProduct`): both sides
 restrict on each nonempty part `X_d` to `α_d · β_d`
 (`Stacks.Chow.rationalRestrictPart_rationalIntersectionProduct`). -/
-theorem rationalIntersectionProduct_codimensionToRationalChow [IsNoetherian X]
+theorem rationalIntersectionProduct_codimensionToRationalChow [AlgebraicGeometry.IsNoetherian X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (i j : ℤ)
     (a : codimensionChowGroup k sX i) (b : codimensionChowGroup k sX j) :
-    rationalIntersectionProduct (isRegular_of_smooth_over_field sX)
+    rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)
         (codimensionToRationalChow k sX i a) (codimensionToRationalChow k sX j b) =
       codimensionToRationalChow k sX (i + j) (codimensionIntersectionProduct k sX i j a b) := by
@@ -710,10 +710,10 @@ theorem rationalIntersectionProduct_codimensionToRationalChow [IsNoetherian X]
 quasi-compact over `k` with affine diagonal, `α ∈ CH_n(X)` and `β ∈ CH^j(X)`, the product of
 Section 0FEX of `1 ⊗ α` with the class of `β` is `1 ⊗ (α · β)`, with `α · β ∈ CH_{n-j}(X)` the
 integral product of Section 0FC0, `Stacks.Chow.dimensionCodimensionIntersectionProduct`. -/
-theorem rationalIntersectionProduct_of_one_tmul_codimensionToRationalChow [IsNoetherian X]
+theorem rationalIntersectionProduct_of_one_tmul_codimensionToRationalChow [AlgebraicGeometry.IsNoetherian X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (n j : ℤ)
     (a : chowGroup (fieldChowSituation k) sX n) (b : codimensionChowGroup k sX j) :
-    rationalIntersectionProduct (isRegular_of_smooth_over_field sX)
+    rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)
         (DirectSum.of (fun l : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX l) n (1 ⊗ₜ a))
         (codimensionToRationalChow k sX j b) =
@@ -735,10 +735,10 @@ theorem rationalIntersectionProduct_of_one_tmul_codimensionToRationalChow [IsNoe
 affine diagonal, `α ∈ CH_n(X)` and `β ∈ CH_m(X)`, the product of Section 0FEX of `1 ⊗ α` and
 `1 ⊗ β` is `1` tensored with the sum over the parts `X_d` of the pushforwards of the integral
 products `α|_{X_d} · β|_{X_d} ∈ CH_{n+m-d}(X_d)` of Section 0FC0. -/
-theorem rationalIntersectionProduct_of_one_tmul [IsNoetherian X]
+theorem rationalIntersectionProduct_of_one_tmul [AlgebraicGeometry.IsNoetherian X]
     [IsAffineHom (pullback.diagonal (terminal.from X))] (n m : ℤ)
     (α : chowGroup (fieldChowSituation k) sX n) (β : chowGroup (fieldChowSituation k) sX m) :
-    rationalIntersectionProduct (isRegular_of_smooth_over_field sX)
+    rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)
         (DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) n (1 ⊗ₜ α))
         (DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sX j) m (1 ⊗ₜ β)) =
@@ -917,7 +917,7 @@ theorem codimensionRationalChowEquiv_codimensionIntersectionProduct [CompactSpac
     codimensionRationalChowEquiv k sX ((q * q') ⊗ₜ[ℤ]
         DirectSum.of (codimensionChowGroup k sX) (i + j)
           (codimensionIntersectionProduct k sX i j a b)) =
-      rationalIntersectionProduct (isRegular_of_smooth_over_field sX)
+      rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)
         (codimensionRationalChowEquiv k sX (q ⊗ₜ[ℤ] DirectSum.of (codimensionChowGroup k sX) i a))
         (codimensionRationalChowEquiv k sX

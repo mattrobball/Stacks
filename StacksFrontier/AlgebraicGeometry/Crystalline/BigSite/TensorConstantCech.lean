@@ -42,6 +42,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.TensorCon
   occur.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,7 +55,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u
 
@@ -182,7 +183,7 @@ section Cech
 open Stacks.CechSite.FinalCover
 
 variable {S : GlobalCrystallineSituation.{u}}
-  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [N.IsQuasicoherentOnSite]
+  (N : SheafOfModules.{u} (crystallineStructureSheaf S)) [(SheafOfModules.IsQuasicoherentOnSite N)]
   (M : ModuleCat.{u} (BaseRing S))
 
 /-- The sheaves of `𝒪_{X/S}`-modules at the module universe `u + 1` as presheaves of `A`-modules,
@@ -224,7 +225,7 @@ def cechTensorSectionsEquiv (B : BigAffineThickening S) :
     ((tensorConstantModuleBaseSectionsIso N M B.obj).toLinearEquiv.trans
       (TensorProduct.congr (uliftBaseSectionsEquiv N B.obj).symm (LinearEquiv.refl _ _)))
 
-omit [N.IsQuasicoherentOnSite] in
+omit [(SheafOfModules.IsQuasicoherentOnSite N)] in
 /-- The universe lift of the map `N(T) ⊗_A M ⟶ N(T') ⊗_A M`. -/
 theorem uliftTensor_tensorRestrict {T T' : Thickening S} (g : T' ⟶ T)
     (z : TensorSections N.val M T) :
@@ -349,3 +350,5 @@ end Cech
 end Crystalline.GlobalCrystallineSituation.TensorConstant
 
 end
+end
+end Stacks

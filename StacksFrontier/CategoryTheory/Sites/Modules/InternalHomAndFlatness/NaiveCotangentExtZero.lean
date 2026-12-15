@@ -46,7 +46,7 @@ degrees `-1` and `0`, so `Ext^i_B(NL(α), 𝒢)` vanishes for `i < 0` and
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 universe v u w z t
 
@@ -55,7 +55,7 @@ namespace Stacks.SheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : Functor Cᵒᵖ (Type w))
+  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
   [HasSheafify J AddCommGrpCat.{max w u v z}]
@@ -96,7 +96,7 @@ variable (G : _root_.SheafOfModules.{max w u v z} (Stacks.SheafOfModules.Tensor.
 /-- The extension group `Ext^i_B(NL(α), 𝒢)` of the naive cotangent complex of a polynomial
 presentation by a sheaf of `B`-modules. -/
 noncomputable abbrev presentationNaiveCotangentExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (presentationNaiveCotangentObj.{v, u, w, z, t} J A B a E α)
+  CategoryTheory.DerivedCategory.Ext (presentationNaiveCotangentObj.{v, u, w, z, t} J A B a E α)
     ((DerivedCategory.singleFunctor _ 0).obj G) i
 
 /-- The identification of `Ext⁰_B(NL(α), 𝒢)` with the group of homomorphisms to `𝒢` out of the

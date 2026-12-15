@@ -102,7 +102,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {V : Y.Opens} {U : X.Opens}
 `H⁻¹(NL_{X/Y}) = 0` implies that the differential of `NL_{Γ(X,U)⁄Γ(Y,V)} ⊗_{Γ(X,U)} 𝒪_{X,x}` is
 injective. -/
 theorem subsingleton_ker_baseChange_cotangentComplex_stalk
-    (hneg : IsZero ((Scheme.naiveCotangentComplex f).homology (-1))) (hU : IsAffineOpen U)
+    (hneg : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1))) (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U) :
     letI := algebraAppLE f hUV
     letI := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
@@ -134,7 +134,7 @@ theorem subsingleton_ker_baseChange_cotangentComplex_stalk
 /-- For affine opens `U ⊆ X` and `V ⊆ Y` with `f(U) ⊆ V`, the vanishing `H⁻¹(NL_{X/Y}) = 0`
 implies that `H¹(L_{Γ(X,U)⁄Γ(Y,V)})` is zero. -/
 theorem subsingleton_h1Cotangent_appLE_of_isZero_homology_negOne
-    (hneg : IsZero ((Scheme.naiveCotangentComplex f).homology (-1))) (hU : IsAffineOpen U)
+    (hneg : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1))) (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     letI := algebraAppLE f hUV
     Subsingleton (Algebra.H1Cotangent Γ(Y, V) Γ(X, U)) := by
@@ -156,27 +156,27 @@ theorem subsingleton_h1Cotangent_appLE_of_isZero_homology_negOne
 /-- For affine opens `U ⊆ X` and `V ⊆ Y` with `f(U) ⊆ V`, local projectivity of `H⁰(NL_{X/Y})`
 implies that `Ω[Γ(X,U)⁄Γ(Y,V)]` is a projective `Γ(X, U)`-module. -/
 theorem projective_kaehlerDifferential_appLE_of_isLocallyProjective_homology_zero
-    (hproj : Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0))
+    (hproj : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0))
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     letI := algebraAppLE f hUV
     Module.Projective Γ(X, U) Ω[Γ(X, U)⁄Γ(Y, V)] := by
   let := algebraAppLE f hUV
-  have h₁ : Module.Projective Γ(X, U) Γ(Scheme.Hom.relativeDifferentials f, U) :=
+  have h₁ : Module.Projective Γ(X, U) Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U) :=
     @Module.Projective.of_equiv' Γ(X, U) _
-      Γ(Scheme.Hom.relativeDifferentials f, U) _
-      ((Scheme.Hom.relativeDifferentials f).val.obj (.op U)).isModule
-      Γ((Scheme.naiveCotangentComplex f).homology 0, U) _
-      (((Scheme.naiveCotangentComplex f).homology 0).val.obj (.op U)).isModule
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U) _
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (.op U)).isModule
+      Γ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0, U) _
+      (((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0).val.obj (.op U)).isModule
       (hproj U hU)
       (AlgebraicGeometry.sectionsLinearEquivOfIso
-        (Scheme.naiveCotangentComplexHomologyZeroIso f) U)
+        (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f) U)
   have h₂ : Module.Projective Γ(X, U) Γ(cotangentSheaf f, U) :=
     @Module.Projective.of_equiv' Γ(X, U) _
       Γ(cotangentSheaf f, U) _ ((cotangentSheaf f).val.obj (.op U)).isModule
-      Γ(Scheme.Hom.relativeDifferentials f, U) _
-      ((Scheme.Hom.relativeDifferentials f).val.obj (.op U)).isModule
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U) _
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.obj (.op U)).isModule
       h₁
-      (AlgebraicGeometry.sectionsLinearEquivOfIso (Scheme.Hom.cotangentSheafIso f) U)
+      (AlgebraicGeometry.sectionsLinearEquivOfIso (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso f) U)
   exact @Module.Projective.of_equiv' Γ(X, U) _
     Ω[Γ(X, U)⁄Γ(Y, V)] _ _
     Γ(cotangentSheaf f, U) _ ((cotangentSheaf f).val.obj (.op U)).isModule h₂
@@ -185,8 +185,8 @@ theorem projective_kaehlerDifferential_appLE_of_isLocallyProjective_homology_zer
 /-- If `H⁻¹(NL_{X/Y}) = 0` and `H⁰(NL_{X/Y})` is locally projective, then for affine opens
 `U ⊆ X` and `V ⊆ Y` with `f(U) ⊆ V` the ring map `Γ(Y, V) ⟶ Γ(X, U)` is formally smooth. -/
 theorem formallySmooth_appLE_of_isZero_homology_negOne_of_isLocallyProjective
-    (hneg : IsZero ((Scheme.naiveCotangentComplex f).homology (-1)))
-    (hproj : Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0))
+    (hneg : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)))
+    (hproj : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0))
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     (f.appLE V U hUV).hom.FormallySmooth := by
   let := algebraAppLE f hUV
@@ -199,8 +199,8 @@ theorem formallySmooth_appLE_of_isZero_homology_negOne_of_isLocallyProjective
 /-- If the degree `-1` cohomology sheaf of the naive cotangent complex of `f : X ⟶ Y` vanishes
 and its degree `0` cohomology sheaf is locally projective, then `f` is formally smooth. -/
 theorem formallySmooth_of_isZero_homology_negOne_of_isLocallyProjective_homology_zero
-    (hneg : IsZero ((Scheme.naiveCotangentComplex f).homology (-1)))
-    (hproj : Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0)) :
+    (hneg : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)))
+    (hproj : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0)) :
     AlgebraicGeometry.FormallySmooth f :=
   formallySmooth_of_formallySmooth_appLE f fun _ hU _ hV hUV =>
     formallySmooth_appLE_of_isZero_homology_negOne_of_isLocallyProjective f hneg hproj hU hV hUV
@@ -211,8 +211,8 @@ locally projective. -/
 @[stacks 0D0L]
 theorem formallySmooth_iff_isZero_homology_negOne_and_isLocallyProjective_homology_zero :
     AlgebraicGeometry.FormallySmooth f ↔
-      (IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ∧
-        Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0)) :=
+      (IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ∧
+        AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0)) :=
   ⟨fun hf => ⟨isZero_homology_negOne_naiveCotangentComplex_of_formallySmooth f hf,
     isLocallyProjective_homology_zero_naiveCotangentComplex_of_formallySmooth f hf⟩,
   fun h => formallySmooth_of_isZero_homology_negOne_of_isLocallyProjective_homology_zero f

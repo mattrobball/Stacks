@@ -79,8 +79,8 @@ public theorem rightAcyclic_cechMonadPresheaf_obj (f : X ⟶ S) (A : Over X) [Is
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from S))]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      (((relativeMonad X).flip.obj F.obj).obj (op A)) :=
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      (((relativeMonad X).flip.obj F.obj).obj (op A))) :=
   Stacks.AlgebraicGeometry.RelativeCechAcyclic.rightAcyclic_relativeCechFactor f A F
 
 /-- **Every term of the absolute Čech resolution of a finite affine open cover is right acyclic
@@ -102,13 +102,13 @@ public theorem rightAcyclic_absoluteCechComplex_X (f : X ⟶ S) (T : X.AffineOpe
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from S))]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℕ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (((CategoryTheory.cechComplexFunctor (fun i ↦ (Over.mk (T.f i) : Over X))).obj
-        ((relativeMonad X).flip.obj F.obj)).X n) := by
-  have key : (Scheme.Modules.pushforward f).rightAcyclic
+        ((relativeMonad X).flip.obj F.obj)).X n)) := by
+  have key : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (∏ᶜ (fun (i : Fin (n + 1) → T.I₀) ↦
         ((relativeMonad X).flip.obj F.obj).obj
-          (op (∏ᶜ (fun a ↦ (Over.mk (T.f (i a)) : Over X)))))) := by
+          (op (∏ᶜ (fun a ↦ (Over.mk (T.f (i a)) : Over X))))))) := by
     refine rightAcyclic_pi _ _ (fun i ↦ ?_)
     have hoi : ∀ a : Fin (n + 1), IsOpenImmersion (Over.mk (T.f (i a)) : Over X).hom :=
       fun a ↦ inferInstanceAs (IsOpenImmersion (T.f (i a)))

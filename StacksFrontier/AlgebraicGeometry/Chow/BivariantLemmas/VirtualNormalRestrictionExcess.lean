@@ -53,7 +53,7 @@ under the tag.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
@@ -72,7 +72,7 @@ variable (C : ChowSituation.{u}) {Z X X' : Scheme.{u}}
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle (m' + e)]
   (𝒩' : VirtualNormalBundle (pullback.snd i f))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle m']
-  (Eb : (pullback i f).Modules)
+  (Eb : (Limits.pullback i f).Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Eb e]
   (inc : 𝒩'.bundle ⟶
     (modulePullback (pullback.fst i f).toLRSHom.toShHom).obj N.bundle)

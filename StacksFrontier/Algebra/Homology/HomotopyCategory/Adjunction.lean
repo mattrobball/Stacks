@@ -19,14 +19,16 @@ the homotopy categories, whose unit and counit are the images of the degreewise 
 * [Stacks Project, Tag 09T5](https://stacks.math.columbia.edu/tag/09T5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v u v' u'
 
-variable {ι : Type*} {V : Type u} [Category.{v} V] [Preadditive V] {W : Type u'}
-  [Category.{v'} W] [Preadditive W]
+variable {ι : Type*} {V : Type u} [CategoryTheory.Category.{v} V] [CategoryTheory.Preadditive V] {W : Type u'}
+  [CategoryTheory.Category.{v'} W] [CategoryTheory.Preadditive W]
 
 /-- An adjunction `F ⊣ G` of additive functors induces an adjunction between the induced
 functors on the homotopy categories of homological complexes, with the degreewise unit and
@@ -36,31 +38,31 @@ def Adjunction.mapHomotopyCategory {F : V ⥤ W} {G : W ⥤ V} [F.Additive] [G.A
     F.mapHomotopyCategory c ⊣ G.mapHomotopyCategory c where
   unit :=
     { app := fun X ↦ (HomotopyCategory.quotient V c).map
-        ((NatTrans.mapHomologicalComplex adj.unit c).app X.as)
+        ((CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app X.as)
       naturality := by
         rintro ⟨K⟩ ⟨L⟩ ⟨f : K ⟶ L⟩
         change (HomotopyCategory.quotient V c).map f ≫ (HomotopyCategory.quotient V c).map _ =
           (HomotopyCategory.quotient V c).map _ ≫ (HomotopyCategory.quotient V c).map _
         exact ((HomotopyCategory.quotient V c).map_comp _ _).symm.trans
           ((congrArg (HomotopyCategory.quotient V c).map
-            ((NatTrans.mapHomologicalComplex adj.unit c).naturality f)).trans
+            ((CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).naturality f)).trans
               ((HomotopyCategory.quotient V c).map_comp _ _)) }
   counit :=
     { app := fun X ↦ (HomotopyCategory.quotient W c).map
-        ((NatTrans.mapHomologicalComplex adj.counit c).app X.as)
+        ((CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app X.as)
       naturality := by
         rintro ⟨K⟩ ⟨L⟩ ⟨f : K ⟶ L⟩
         change (HomotopyCategory.quotient W c).map _ ≫ (HomotopyCategory.quotient W c).map _ =
           (HomotopyCategory.quotient W c).map _ ≫ (HomotopyCategory.quotient W c).map f
         exact ((HomotopyCategory.quotient W c).map_comp _ _).symm.trans
           ((congrArg (HomotopyCategory.quotient W c).map
-            ((NatTrans.mapHomologicalComplex adj.counit c).naturality f)).trans
+            ((CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).naturality f)).trans
               ((HomotopyCategory.quotient W c).map_comp _ _)) }
   left_triangle_components := by
     rintro ⟨K⟩
     refine ((HomotopyCategory.quotient W c).map_comp
-      ((F.mapHomologicalComplex c).map ((NatTrans.mapHomologicalComplex adj.unit c).app K))
-      ((NatTrans.mapHomologicalComplex adj.counit c).app
+      ((F.mapHomologicalComplex c).map ((CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app K))
+      ((CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app
         ((F.mapHomologicalComplex c).obj K))).symm.trans
       ((congrArg (HomotopyCategory.quotient W c).map ?_).trans
         ((HomotopyCategory.quotient W c).map_id _))
@@ -69,9 +71,9 @@ def Adjunction.mapHomotopyCategory {F : V ⥤ W} {G : W ⥤ V} [F.Additive] [G.A
   right_triangle_components := by
     rintro ⟨K⟩
     refine ((HomotopyCategory.quotient V c).map_comp
-      ((NatTrans.mapHomologicalComplex adj.unit c).app ((G.mapHomologicalComplex c).obj K))
+      ((CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app ((G.mapHomologicalComplex c).obj K))
       ((G.mapHomologicalComplex c).map
-        ((NatTrans.mapHomologicalComplex adj.counit c).app K))).symm.trans
+        ((CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app K))).symm.trans
       ((congrArg (HomotopyCategory.quotient V c).map ?_).trans
         ((HomotopyCategory.quotient V c).map_id _))
     ext n
@@ -82,17 +84,18 @@ variable {F : V ⥤ W} {G : W ⥤ V} [F.Additive] [G.Additive] (adj : F ⊣ G) (
 /-- The unit of `Adjunction.mapHomotopyCategory` is the degreewise unit. -/
 @[simp]
 lemma Adjunction.mapHomotopyCategory_unit_app (X : HomotopyCategory V c) :
-    (adj.mapHomotopyCategory c).unit.app X = (HomotopyCategory.quotient V c).map
-      ((NatTrans.mapHomologicalComplex adj.unit c).app X.as) :=
+    ((mapHomotopyCategory adj c)).unit.app X = (HomotopyCategory.quotient V c).map
+      ((CategoryTheory.NatTrans.mapHomologicalComplex adj.unit c).app X.as) :=
   rfl
 
 /-- The counit of `Adjunction.mapHomotopyCategory` is the degreewise counit. -/
 @[simp]
 lemma Adjunction.mapHomotopyCategory_counit_app (X : HomotopyCategory W c) :
-    (adj.mapHomotopyCategory c).counit.app X = (HomotopyCategory.quotient W c).map
-      ((NatTrans.mapHomologicalComplex adj.counit c).app X.as) :=
+    ((mapHomotopyCategory adj c)).counit.app X = (HomotopyCategory.quotient W c).map
+      ((CategoryTheory.NatTrans.mapHomologicalComplex adj.counit c).app X.as) :=
   rfl
 
 end CategoryTheory
 
 end
+end Stacks

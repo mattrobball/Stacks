@@ -105,16 +105,16 @@ theorem moduleGlobalSectionsCorepresentation_hom_app_twist (G : C ⥤ C) [G.IsCo
   apply (cT'.homEquiv _ M).injective
   -- the left side
   have hL : cT'.homEquiv _ M f₁ = cT.homEquiv _ _ g := by
-    rw [← Adjunction.homEquiv_comp_rightAdjointUniq_hom_app cΓ cT' _ _ f₁, hf₁,
+    rw [← CategoryTheory.Adjunction.homEquiv_comp_rightAdjointUniq_hom_app cΓ cT' _ _ f₁, hf₁,
       moduleULiftHomAddEquiv_symm_apply_hom, Category.assoc, ← hΓ hGT, hθ M, hΓ hT,
-      ← Adjunction.homEquiv_comp_rightAdjointUniq_hom_app cΓ cT _ _ g, hg]
+      ← CategoryTheory.Adjunction.homEquiv_comp_rightAdjointUniq_hom_app cΓ cT _ _ g, hg]
     rfl
   have h4 : (cT.comp adj).homEquiv _ _ ((adj.homEquiv _ _).symm g) = cT.homEquiv _ _ g := by
     rw [Adjunction.comp_homEquiv]
     simp only [Functor.comp_obj, Functor.flip_obj_obj, ObjectProperty.ι_obj, Equiv.trans_apply,
       Equiv.apply_symm_apply]
     rfl
-  exact hL.trans (h4.symm.trans (Adjunction.homEquiv_leftAdjointUniq_inv_app_comp (cT.comp adj) cT'
+  exact hL.trans (h4.symm.trans (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp (cT.comp adj) cT'
     (ModuleCat.of R (ULift.{u} R)) ((adj.homEquiv _ _).symm g)).symm)
 
 end Stacks.Cohomology.GlobalSections

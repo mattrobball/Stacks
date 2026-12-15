@@ -71,20 +71,20 @@ No `@[stacks]` attribute is attached here.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
 open Stacks.Perfect.SupportedFraction (supportPush supportPushSingle supportCohomologySheaf
   cechToDerivedSupport cechToSupport isIso_cechToSupport derivedQHomologyIso)
 open Stacks.Perfect.SupportedDerivedBaseChange (equationsClosedSet_pullback
   isClosed_equationsClosedSet_pullback equationsClosedSet_pullback_subset supportedPullbackRoute)
 open Stacks.Perfect.CechDegreeCBaseChange (supportPushSingle_congr)
-open AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (derivedPullbackSingleObj)
 
 universe u
 

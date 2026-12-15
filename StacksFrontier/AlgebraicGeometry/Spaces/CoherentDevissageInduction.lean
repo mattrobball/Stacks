@@ -40,17 +40,19 @@ which is automatic when `X` has a point.
 * [Stacks Project, Tag 03IQ](https://stacks.math.columbia.edu/tag/03IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reduced closed subspaces with irreducible space of points -/
 
@@ -172,8 +174,8 @@ theorem not_forall_property_of_isEmpty (X : AlgebraicSpaces B S hS)
 
 /-- The object of the big fppf site over `S` whose underlying scheme is empty. -/
 abbrev emptyOver : BigFppfOver B S hS :=
-  BigFppfOver.mk B S hS (B.contains_of_isEmpty (Z := (∅ : Scheme.{u})) inferInstance)
-    (Scheme.emptyTo S)
+  BigFppfOver.mk B S hS (B.contains_of_isEmpty (Z := (∅ : AlgebraicGeometry.Scheme.{u})) inferInstance)
+    (AlgebraicGeometry.Scheme.emptyTo S)
 
 /-- There is a Noetherian algebraic space over `S` with no points. -/
 theorem exists_isNoetherian_isEmpty_points :
@@ -181,13 +183,13 @@ theorem exists_isNoetherian_isEmpty_points :
       IsNoetherian B S hS B.contains_terminal X.obj ∧ IsEmpty (points B S hS X.obj) := by
   let E := emptyOver B S hS
   have hE : IsEmpty ((BigFppfOver.toScheme B S hS).obj E) :=
-    inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
+    inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))
   refine ⟨⟨yoneda.obj E, isAlgebraicSpace_yoneda B S hS E⟩, ⟨?_, ?_, ?_⟩, ?_⟩
   · exact isQuasiCompactSpace_yoneda B S hS E inferInstance
   · exact isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS (yoneda.obj E)
       B.contains_terminal ⟨E, inferInstance, ⟨Functor.RepresentableBy.yoneda E⟩⟩
   · exact ⟨E, 𝟙 _, presheaf_surjective_id B S hS E, presheaf_etale_id B S hS E,
-      inferInstanceAs (IsLocallyNoetherian (∅ : Scheme.{u}))⟩
+      inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (∅ : AlgebraicGeometry.Scheme.{u}))⟩
   · exact (pointsEquivScheme B S hS E).isEmpty
 
 /-- There are a Noetherian algebraic space `X` over `S` and a property `P` of `𝒪_X`-modules
@@ -211,3 +213,4 @@ theorem exists_isNoetherian_not_forall_property :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

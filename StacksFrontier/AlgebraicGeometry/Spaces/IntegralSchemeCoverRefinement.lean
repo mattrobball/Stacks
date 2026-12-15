@@ -64,17 +64,19 @@ No hypothesis is placed on `X` beyond being a quasi-compact algebraic space, and
 * [Stacks Project, Tag 0415](https://stacks.math.columbia.edu/tag/0415)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness of the source -/
 
@@ -153,7 +155,7 @@ theorem exists_finite_affine_cover_factoring_of_isIntegralHom
     ∃ (ι : Type u) (_ : Finite ι) (Z : ι → BigFppfOver B S hS) (q : ∀ i, Z i ⟶ Y),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (q i))) ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z i))) ∧
       (∀ y : (BigFppfOver.toScheme B S hS).obj Y,
         ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (q i))) ∧
       ∀ i, ∃ g : yoneda.obj (Z i) ⟶ U, yoneda.map (q i) ≫ f = g ≫ p :=
@@ -194,3 +196,4 @@ theorem exists_isOpenSubspace_isRepresentable_factoring_of_isIntegralHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

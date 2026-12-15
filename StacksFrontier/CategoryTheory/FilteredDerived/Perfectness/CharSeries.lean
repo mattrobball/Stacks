@@ -49,7 +49,8 @@ characteristic series `(1 - T) ^ ℓ = 1 - T ^ ℓ` and `1`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped BigOperators TensorProduct
 
 universe w u v
@@ -526,7 +527,7 @@ public theorem perfectDerivedCharSeries_eq_alternatingCharSeries
     HomotopyCategory.homotopyOfEq g0 (u ≫ g ≫ v) (hg0.trans hcomp.symm)
   have hHomVU : Homotopy (v ≫ u) (𝟙 P) :=
     HomotopyCategory.homotopyOfEq (v ≫ u) (𝟙 P)
-      (by rw [Functor.map_comp, hu, hv, hVU, Functor.map_id])
+      (by rw [Functor.map_comp, hu, hv, hVU, CategoryTheory.Functor.map_id])
   change alternatingCharSeries R P0 hP0 g0 = alternatingCharSeries R P hP g
   calc
     alternatingCharSeries R P0 hP0 g0 = alternatingCharSeries R P0 hP0 (u ≫ g ≫ v) :=
@@ -539,3 +540,4 @@ public theorem perfectDerivedCharSeries_eq_alternatingCharSeries
 end Derived
 
 end CategoryTheory.FilteredDerived
+end Stacks

@@ -183,7 +183,7 @@ theorem isFlat_and_isZero_of_sectionsComplex_iso {U : Scheme.{u}} [IsAffine U]
         ((sectionsFunctor U.toRingedSpace ⊤).obj (N.X n)) :=
       (Module.isFiniteLocallyFree_iff_finite_projective _ _).mpr ⟨hfin, hproj⟩
     exact AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mp
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp
         (@Stacks.BlowUpComplexes.isFiniteLocallyFree_of_module_affineOpens U _ hqcn
           fun _ => ⟨⟨⊤, isAffineOpen_top U⟩, trivial, hlf⟩))
   · have hsub : Subsingleton ((sectionsFunctor U.toRingedSpace ⊤).obj (N.X n)) :=

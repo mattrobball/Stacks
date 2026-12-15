@@ -38,14 +38,16 @@ well.
 * [Stacks Project, Lemma 20.50.4 (Tag 0G40)](https://stacks.math.columbia.edu/tag/0G40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor Stacks.SheafOfModules.UliftTensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.tensorComplex
@@ -161,3 +163,4 @@ theorem evaluationMap_restrict_square :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

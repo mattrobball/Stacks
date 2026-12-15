@@ -66,15 +66,17 @@ That the comparison map exhibits a right derived functor is then
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (isRightDerivedFunctor_of_isIso_app_isKInjective)
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **Carrying K-injective complexes to K-injective complexes is invariant under a natural
 isomorphism.** If `F ≅ G` are additive functors of abelian categories and `F` carries the
@@ -83,10 +85,10 @@ complexes, and K-injectivity is invariant under an isomorphism of complexes. -/
 public theorem isKInjective_mapHomologicalComplex_of_natIso
     {A : Type u₁} [Category.{v₁} A] [Abelian A] {D : Type u₂} [Category.{v₂} D] [Abelian D]
     {F G : A ⥤ D} [F.Additive] [G.Additive] (e : F ≅ G) (I : CochainComplex A ℤ)
-    (h : IsKInjective ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    IsKInjective ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+    (h : _root_.CochainComplex.IsKInjective ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
+    _root_.CochainComplex.IsKInjective ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   have := h
-  isKInjective_of_iso ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).app I)
+  _root_.CochainComplex.isKInjective_of_iso ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).app I)
 
 /-- **The quasi-inverse of an equivalence of abelian categories carries K-injective complexes to
 K-injective complexes.** It is a right adjoint whose left adjoint, the functor of the
@@ -94,7 +96,7 @@ equivalence, is exact, so this is the adjoint criterion [Stacks, Tag 08BJ]. -/
 public theorem isKInjective_mapHomologicalComplex_inverse
     {A : Type u₁} [Category.{v₁} A] [Abelian A] {D : Type u₂} [Category.{v₂} D] [Abelian D]
     (e : A ≌ D) (I : CochainComplex D ℤ) [I.IsKInjective] :
-    IsKInjective ((e.inverse.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
+    _root_.CochainComplex.IsKInjective ((e.inverse.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   have : e.inverse.Additive := Functor.additive_of_preserves_binary_products _
   isKInjective_mapHomologicalComplex_of_exact e.inverse e.functor e.toAdjunction I
@@ -102,9 +104,10 @@ public theorem isKInjective_mapHomologicalComplex_inverse
 end CochainComplex
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- **[Stacks, Tag 08FI] for the open complement of a closed immersion.** Restriction to the
 open complement carries a K-injective cochain complex of abelian sheaves on the small étale site
@@ -164,7 +167,7 @@ public instance hasPointwiseRightDerivedFunctor_complementPushforward :
           DerivedCategory.Qh)
       (HomotopyCategory.quasiIso (SmallEtaleAbelianSheaf B (closedComplement B i))
         (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0} _
     (exists_quasiIso_isKInjective_smallEtaleAbelianSheaf B (closedComplement B i))).1
 
@@ -243,7 +246,7 @@ public theorem isRightDerivedFunctor_complementRestrictPush :
           (closedComplementInclusion B i)).mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient (SmallEtaleAbelianSheaf B X)
           (ComplexShape.up ℤ)).obj I))) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective _
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective _
       (exists_quasiIso_isKInjective_smallEtaleAbelianSheaf B (closedComplement B i))).2
       DerivedCategory.Qh (complementDerivedPushforward B i)
       (complementDerivedPushforwardUnit B i) _ hK
@@ -302,3 +305,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

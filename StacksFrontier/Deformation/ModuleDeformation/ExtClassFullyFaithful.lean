@@ -30,11 +30,12 @@ subspace proper over the field, where Stacks 0D0T applies.
   of a copower extension.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.ModuleDeformation
 
-open CategoryTheory CategoryTheory.Limits Abelian
+open _root_.CategoryTheory CategoryTheory.Limits Abelian
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -102,3 +103,4 @@ theorem extensionClass_mem_range_extTransfer {G : 𝒜} {V : FGModuleCat.{v} k}
 end Deformation.ModuleDeformation
 
 end
+end Stacks

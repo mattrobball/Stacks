@@ -29,6 +29,7 @@ one 2-isomorphism each.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -98,6 +99,7 @@ theorem isIso_of_isIso_whiskerLeft_of_isEquivalence {𝒞 : Type*} [Category* �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,7 +110,7 @@ open AlgebraicGeometry.RingedToposHom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)} {Z : AlgebraicSpaces B S hS}
   (a : X ⟶ (Functor.const _).obj Z)
 
@@ -353,7 +355,7 @@ theorem strictComponentDerivedTransitionIso_hom_app_eq
         (Z := (strictSituation X).componentRingedTopos (strictStructureSheaf X) m)
         (spacesEtaleRingedToposHom (X.map φ.op))
         (strictComponentRingedToposHom X m)).inv.app Y := by
-  open SimplicialSiteSituation in
+  open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
   simp only [strictComponentDerivedTransitionIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     derivedTransitionPullbackIsoDerivedPullbackSimplicialSmallEtaleStrictBridge,
     derivedPullbackCompIso_hom]
@@ -399,7 +401,7 @@ the composition isomorphism followed by the derived pullback isomorphism of
 def StrictAugmentationTriangleUnfolds : Prop :=
   ∀ ⦃m n : SimplexCategory⦄ (φ : m ⟶ n) (hk : X.map φ.op ≫ a.app (op m) = a.app (op n))
     (M : spacesEtaleDerivedModules B S hS Z),
-    (hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
+    (CategoryTheory.hypercoverPullTriangle (fun f => spacesEtaleDerivedPull B S hS f)
         (fun f g => spacesEtaleDerivedPullComp B S hS f g) hk).inv.app M =
       (derivedPullbackCompComparison (X := spacesEtaleRingedTopos B S hS (X.obj (op n)))
         (Y := spacesEtaleRingedTopos B S hS (X.obj (op m))) (Z := spacesEtaleRingedTopos B S hS Z)
@@ -479,3 +481,4 @@ end Coherent
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

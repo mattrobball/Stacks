@@ -62,24 +62,26 @@ with the shift and with the localization functors `Q`).
 * [Stacks Project, Tag 08TN](https://stacks.math.columbia.edu/tag/08TN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe w u
 
 namespace AlgebraicGeometry.RingedSpaceThickening
+open scoped _root_.AlgebraicGeometry
 
 /-! ### `Ext¹_{𝒪_X}(NL_{X/S}, 𝒢)` at an arbitrary model -/
 
 section Model
 
-variable {X S : RingedSpace.{u, u}}
+variable {X S : AlgebraicGeometry.RingedSpace.{u, u}}
   [H : HasDerivedCategory.{w} (RingedSpace.siteModules X)]
 
 variable (H) in
@@ -137,7 +139,7 @@ end Model
 
 /-! ### The principal homogeneous space -/
 
-variable {X S S' : RingedSpace.{u, u}} {t : S ⟶ S'} {ht : IsFirstOrderThickening t} {f : X ⟶ S}
+variable {X S S' : AlgebraicGeometry.RingedSpace.{u, u}} {t : S ⟶ S'} {ht : IsFirstOrderThickening t} {f : X ⟶ S}
   {G : RingedSpace.siteModules X}
   {c : (modulePullback f).obj
     ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
@@ -187,3 +189,4 @@ theorem exists_addTorsor_solutionClasses (h : Nonempty (DeformationSolution t ht
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

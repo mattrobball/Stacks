@@ -64,15 +64,17 @@ and `W ⟶ X` is a base change of `h_U ⟶ Y`, which is representable by objects
 * [Stacks Project, Tag 0AJH](https://stacks.math.columbia.edu/tag/0AJH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf isomorphic to a universe-lifted representable presheaf is an algebraic space. -/
 private theorem isAlgebraicSpaceULift_of_iso_uliftYoneda {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
@@ -107,10 +109,10 @@ private theorem isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable
 /-- The sheafified Yoneda embedding of the big fppf site of `S`, followed by the forgetful
 functor to presheaves, is the universe-lifted Yoneda embedding. -/
 private noncomputable def sheafifiedYonedaCompSheafToPresheafIso :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
         sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅ uliftYoneda.{u + 1} :=
   haveI := bigFppfOver_subcanonical B S hS
-  Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
+  Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS))
       (sheafToPresheaf _ _) ≪≫
     GrothendieckTopology.uliftYonedaCompSheafToPresheaf (BigFppfOver.topology B S hS)
 
@@ -122,7 +124,7 @@ surjective and étale after every represented base change. -/
 private theorem exists_representable_epi_of_isAlgebraicSpaceULift (A : FppfSheaf B S hS)
     (hA : Space.IsAlgebraicSpaceULift.{u + 1} B S hS A.obj) :
     ∃ (V : BigFppfOver B S hS)
-      (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ A),
+      (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ A),
       Epi α ∧ Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS α.hom := by
   let J := BigFppfOver.topology B S hS
   have _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
@@ -158,18 +160,18 @@ theorem satisfiesSetTheoreticCondition_of_representable_over_affineFormal
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom) :
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
-  let Fy := Sheaf.sheafifiedYoneda J
+  let Fy := CategoryTheory.Sheaf.sheafifiedYoneda J
   let Gp := sheafToPresheaf J (Type (u + 1))
   have _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let ee : Fy ⋙ Gp ≅ uliftYoneda.{u + 1} := sheafifiedYonedaCompSheafToPresheafIso B S hS
   -- A representable surjection onto `Y`, from the set-theoretic condition on `Y`.
   obtain ⟨U, -, hU, -, hUrep, -, p, hp, -⟩ := hY.1
   let eU : hU ≅ Fy.obj U := (Functor.FullyFaithful.ofFullyFaithful Gp).preimageIso
-    (Classical.choice hUrep ≪≫ (Gp.mapIso ((Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app U)).symm)
+    (Classical.choice hUrep ≪≫ (Gp.mapIso ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).app U)).symm)
   let p' : Fy.obj U ⟶ Y := eU.inv ≫ p
   -- `h_U ⟶ Y` is representable by objects of the site, hence by algebraic spaces.
   -- `W = h_U ×_Y X` is an algebraic space, and `W ⟶ X` is a surjection of sheaves.
-  let W := pullback p' f
+  let W := Limits.pullback p' f
   let w₂ : W ⟶ X := pullback.snd p' f
   have hw₂ : Epi w₂ := Sheaf.epi_pullback_snd p' f (inferInstanceAs (Epi (eU.inv ≫ p)))
   have h0 : IsPullback (pullback.fst p' f).hom w₂.hom p'.hom f.hom :=
@@ -190,7 +192,7 @@ theorem satisfiesSetTheoreticCondition_of_representable_over_affineFormal
   obtain ⟨V, c, hc, hcrep⟩ := exists_representable_epi_of_isAlgebraicSpaceULift B S hS W hWalg
   let a : Fy.obj V ⟶ X := c ≫ w₂
   -- The relation `h_V ×_X h_V` is an algebraic space, so it too has an atlas.
-  have hKalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback a a).obj :=
+  have hKalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback a a).obj :=
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (((IsPullback.of_hasPullback a a).map Gp).isoIsPullback _ _
         (IsPullback.of_hasPullback a.hom a.hom)).symm
@@ -198,10 +200,11 @@ theorem satisfiesSetTheoreticCondition_of_representable_over_affineFormal
         (Space.isRepresentableByAlgebraicSpacesULift_comp B S hS c.hom w₂.hom hcrep hw₂rep)
         (isAlgebraicSpaceULift_of_iso_uliftYoneda B S hS V (ee.app V).symm))
   obtain ⟨R, g, hg, -⟩ :=
-    exists_representable_epi_of_isAlgebraicSpaceULift B S hS (pullback a a) hKalg
+    exists_representable_epi_of_isAlgebraicSpaceULift B S hS (Limits.pullback a a) hKalg
   exact ⟨V, R, Fy.obj V, Fy.obj R, ⟨ee.app V⟩, ⟨ee.app R⟩, a,
     inferInstanceAs (Epi (c ≫ w₂)), g, hg⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

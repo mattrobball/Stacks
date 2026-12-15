@@ -47,9 +47,9 @@ bundle**, the section of `𝐕(𝒪_P(1)|_W) ⟶ W` cut out by the augmentation
 vector bundle, the section cut out by the augmentation Sym → O_W"]
 theorem zeroSectionRestrict_comp_coneRestrictIsoVectorBundle_hom_eq_vectorBundleZeroSection :
     zeroSectionRestrict 𝒜 ≫ (coneRestrictIsoVectorBundle 𝒜).hom =
-      vectorBundleZeroSection (locus 𝒜).toScheme (twistOneRestrict 𝒜) :=
+      Scheme.Modules.vectorBundleZeroSection (locus 𝒜).toScheme (twistOneRestrict 𝒜) :=
   (zeroSectionRestrict_comp_coneRestrictIsoVectorBundle_hom 𝒜).trans
-    (vectorBundleOverZeroSection_left (twistOneRestrict 𝒜))
+    (Scheme.Modules.vectorBundleOverZeroSection_left (twistOneRestrict 𝒜))
 
 end Stacks.AlgebraicGeometry.ProjAndSpecInvertibleLocus
 

@@ -76,9 +76,10 @@ because its underlying morphism of topoi does.
 * [Stacks Project, Lemma 18.29.2 (Tag 08M3)](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe v u w v' u' w'
@@ -120,8 +121,8 @@ underlying sheaf of sets, naturally in the module: neither the Stacks 03D1 direc
 restriction of scalars changes the underlying sheaf of sets. -/
 noncomputable def pushforwardModulesUnderlyingIso :
     f.pushforwardModules ⋙
-        Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) ≅
-      Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+        CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) ≅
+      CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
         f.toToposHom.pushforward :=
   Iso.refl _
 
@@ -164,3 +165,4 @@ end ClosedRingedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

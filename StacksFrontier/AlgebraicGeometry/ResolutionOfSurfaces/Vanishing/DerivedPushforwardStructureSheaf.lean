@@ -134,21 +134,23 @@ motive being elaborated at reducible transparency.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **`RΓ(X, 𝒪_X)` as an object of `D(A)`.** The unbounded derived functor of `A`-linear global
 sections, applied to the structure sheaf placed in cohomological degree zero. -/
@@ -585,3 +587,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -21,6 +21,7 @@ the crystal over the envelope of `W` with that of its pullback over the envelope
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -30,8 +31,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -46,7 +47,7 @@ variable {A : Type u} [CommRing A] {E E' : CosimplicialDPAlgebra.{u, u} A} {p : 
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
   (hδ : ∀ x : V.carrier 0,
@@ -59,10 +60,10 @@ variable {A : Type u} [CommRing A] {E E' : CosimplicialDPAlgebra.{u, u} A} {p : 
 /-- The modules of the pair of base-change connections are those of the cosimplicial module, so
 they are `p`-adically complete when those are. -/
 instance baseChangePair_isAdicComplete07Q9
-    [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (V.carrier b)] (b : ℕ) :
-    IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p)
+    [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (V.carrier b)] (b : ℕ) :
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
       ((V.baseChangePair nabla beta hbeta hδ hint).carrier b) :=
-  inferInstanceAs (IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (V.carrier b))
+  inferInstanceAs (IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (V.carrier b))
 
 /-- **The base change along `g` of the cosimplicial pair of base-change connections**: the pair
 `baseChangePair` of the base-changed data `(M'(•), ∇', β')` over `E'`. -/
@@ -83,3 +84,5 @@ def pairPullbackHom07Q9 :
   nabla_app b x := V.baseChangeConnection_pullbackApp07Q9 g nabla beta hbeta b x
 
 end Crystalline.CosimplicialCompletedModule
+end
+end Stacks

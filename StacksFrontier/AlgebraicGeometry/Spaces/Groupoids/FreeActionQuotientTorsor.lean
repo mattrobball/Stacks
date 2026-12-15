@@ -93,22 +93,24 @@ inside the small site, whose points lift by [Stacks, Tag 03H4].
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms of the spaces-étale site are equal when their underlying morphisms of
 presheaves are. -/
-private theorem spacesEtale_hom_ext {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem spacesEtale_hom_ext {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} {A A' : SpacesEtale B S hS X} {f f' : A ⟶ A'}
     (h : f.hom.left.hom = f'.hom.left.hom) : f = f' :=
   ObjectProperty.hom_ext _ (Over.OverMorphism.ext (ObjectProperty.hom_ext _ h))
 
-variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   (V : BigFppfOver B S hS) (a : G →* Aut (underlyingOver B hS V))
 
@@ -329,7 +331,7 @@ theorem exists_pointsMap_siteActionRelationInclusion_eq
   obtain ⟨q, rfl⟩ := Quot.exists_rep r
   obtain ⟨g, w, hw⟩ := exists_sigmaι_factorization_actionRelationScheme
     (underlyingOver B hS V) G
-    (inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier) : Type u)))
+    (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier) : Type u)))
     (IsLocalRing.closedPoint q.carrier)
     ((Over.post (X := B.obj hS) B.inclusion).map
       (q.value : q.siteObject ⟶ siteActionRelationScheme G B hS V hR))
@@ -412,7 +414,7 @@ small site, of the given morphism with that summand. -/
 theorem summandSieve_mem_freeActionRelationChart
     {A : SpacesEtale B S hS (actionQuotientSpace G B S hS V a ha)}
     (d : A ⟶ freeActionRelationChart G B S hS V a ha) :
-    summandSieve (freeActionChartSummand G B S hS V a ha) d ∈
+    CategoryTheory.summandSieve (freeActionChartSummand G B S hS V a ha) d ∈
       SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha) A := by
   classical
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
@@ -502,7 +504,7 @@ The base of the kernel pair is the final object of the site, which receives exac
 morphism from every object by `AlgebraicGeometry.Space.SpacesEtale.final_unique`; that is the
 subterminality `CategoryTheory.isTorsorObject_of_isPullback` asks for. -/
 theorem isTorsorObject_freeActionChartAut :
-    IsTorsorObject (freeActionChartAut G B S hS V a ha)
+    CategoryTheory.IsTorsorObject (freeActionChartAut G B S hS V a ha)
       (SpacesEtale.topology B S hS (actionQuotientSpace G B S hS V a ha)) := by
   have htest : ∀ A : SpacesEtale B S hS (actionQuotientSpace G B S hS V a ha),
       (⊥ : Sieve A) ∉ SpacesEtale.topology B S hS
@@ -512,7 +514,7 @@ theorem isTorsorObject_freeActionChartAut :
           (actionQuotientSpace G B S hS V a ha)).obj A').obj) ∧ Nonempty (A' ⟶ A) :=
     fun A hbot ↦ ⟨A, nonempty_points_of_bot_notMem_topology B S hS
       (actionQuotientSpace G B S hS V a ha) A hbot, ⟨𝟙 A⟩⟩
-  exact isTorsorObject_of_isPullback
+  exact CategoryTheory.isTorsorObject_of_isPullback
     (fun _ _ _ ↦ Subsingleton.elim _ _)
     (isPullback_freeActionRelationChart G B S hS V a ha).flip
     (freeActionChartSummand G B S hS V a ha)
@@ -526,3 +528,4 @@ theorem isTorsorObject_freeActionChartAut :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

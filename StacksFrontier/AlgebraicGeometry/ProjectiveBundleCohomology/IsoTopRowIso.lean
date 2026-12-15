@@ -17,7 +17,7 @@ dual of `Sym^{-n-1-d}(e⁻¹) ⊗ ⋀ⁿ⁺¹(e⁻¹)`.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap dualFunctor)
 
 universe u
@@ -36,7 +36,7 @@ variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
 /-- The row `q = n` for `d ≤ -n - 1` as a composite. -/
 public theorem topRowIso_hom_of_le {d : ℤ} (h : d ≤ -(n : ℤ) - 1) :
     (topRowIso E hqc D hn hfree d).hom =
-      ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).map
           (twistPairingCurry E hqc D (-(n : ℤ) - 1 - d).toNat d (-(n : ℤ) - 1) (by omega)) ≫
         (higherDirectImageSheafHomIso E hqc D hn hfree _ d (by omega)).hom := by
   rw [topRowIso, dite_eq_left h]
@@ -67,7 +67,7 @@ public theorem higherDirectImagePullback_rightDerivedIso_of (q : ℕ) (M : X.Mod
     (M' : X'.Modules)
     (x : (Scheme.Modules.pullback f).obj M ⟶ M') :
     higherDirectImagePullback f p p' hbase (q : ℤ) M ≫
-        ((Scheme.Modules.pushforward p').rightDerivedPlus (q : ℤ)).map x ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward p') (q : ℤ))).map x ≫
         ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward p') q).app M').inv =
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward p) q).app M).inv ≫
         (directImageComparisonApp p p' (Scheme.Modules.pullback f)
@@ -122,7 +122,7 @@ public theorem higherDirectImagePullback_projectionFormula (q : ℕ) {F : X.Modu
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj
           ((Scheme.Modules.pullback p).obj G)) ≫
-      ((Scheme.Modules.pushforward p').rightDerivedPlus (q : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward p') (q : ℤ))).map
         (tensorPullbackIso f.toLRSHom.toShHom θ (pullbackPullbackIso' f p p' hbase g)).hom ≫
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward p') q).app
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -288,10 +288,10 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
 public theorem twistPairingCurry_dual_iso_map (hd : d + k = -(n : ℤ) - 1) :
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E' hfree'
-    ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
       ((Scheme.Modules.pullback (bundleMap hfree hfree' e)).map
       (twistPairingCurry E hqE D k d (-(n : ℤ) - 1) hd)) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         ((Scheme.Modules.pullback (bundleMap hfree hfree' e)).map
         (sheafHomIsoTensorDual
           ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E hfree)).toBase).obj
@@ -300,18 +300,18 @@ public theorem twistPairingCurry_dual_iso_map (hd : d + k = -(n : ℤ) - 1) :
             (Stacks.FundamentalGroup.pullbackDualSheafIso
               (relativeProj (bundleAlgebra E hfree)).toBase ((bundleAlgebra E hfree).piece (k : ℤ))
               hA).symm).hom) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (tensorPullbackIso (bundleMap hfree hfree' e).toLRSHom.toShHom
           (twistPullbackIso hfree hfree' e D D' (-(n : ℤ) - 1))
           (pullbackPullbackIso' (bundleMap hfree hfree' e)
             (relativeProj (bundleAlgebra E hfree)).toBase
             (relativeProj (bundleAlgebra E' hfree')).toBase
             (bundleMap_comp_toBase hfree hfree' e) (symDualIso hfree hfree' e k))).hom =
-    ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
       (twistPullbackIso hfree hfree' e D D' d).hom ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
       (twistPairingCurry E' hqE' D' k d (-(n : ℤ) - 1) hd) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E' hfree')).toBase).obj
         ((bundleAlgebra E' hfree').piece (k : ℤ))) (D'.algebra.piece (-(n : ℤ) - 1)) ≪≫
@@ -322,14 +322,14 @@ public theorem twistPairingCurry_dual_iso_map (hd : d + k = -(n : ℤ) - 1) :
               ((bundleAlgebra E' hfree').piece (k : ℤ)) hA').symm).hom := by
   have := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
   have := isQuasicoherent_of_isFiniteLocallyFreeOfRank E' hfree'
-  have h := congrArg ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+  have h := congrArg ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
     (twistPairingCurry_dual_iso hfree hfree' e D D' k hd)
-  exact ((((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map_comp _ _).trans
-      (congrArg (((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map _ ≫ ·)
-        (((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map_comp _ _))).symm.trans
-    (h.trans ((((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map_comp _ _).trans
-      (congrArg (((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map _ ≫ ·)
-        (((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map_comp _ _))))
+  exact ((((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map_comp _ _).trans
+      (congrArg (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map _ ≫ ·)
+        (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map_comp _ _))).symm.trans
+    (h.trans ((((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map_comp _ _).trans
+      (congrArg (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map _ ≫ ·)
+        (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map_comp _ _))))
 
 /-- The diagram chase behind `topRowCurry_iso`. -/
 private theorem curryRow_chase {C : Type*} [Category C] {P Q W P' Q' W' Z T₁ T₂ : C}
@@ -347,9 +347,9 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
 public theorem topRowCurry_iso (hd : d + k = -(n : ℤ) - 1) :
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E' hfree'
-    ((bundlePushforward E hqE).rightDerivedPlus ((n : ℕ) : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) ((n : ℕ) : ℤ))).map
       (twistPairingCurry E hqE D k d (-(n : ℤ) - 1) hd) ≫
-      ((bundlePushforward E hqE).rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) ((n : ℕ) : ℤ))).map
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E hfree)).toBase).obj
         ((bundleAlgebra E hfree).piece (k : ℤ))) (D.algebra.piece (-(n : ℤ) - 1)) ≪≫
@@ -360,7 +360,7 @@ public theorem topRowCurry_iso (hd : d + k = -(n : ℤ) - 1) :
       higherDirectImagePullback (bundleMap hfree hfree' e) _ _
         (bundleMap_comp_toBase hfree hfree' e)
           ((n : ℕ) : ℤ) _ ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (tensorPullbackIso (bundleMap hfree hfree' e).toLRSHom.toShHom
           (twistPullbackIso hfree hfree' e D D' (-(n : ℤ) - 1))
           (pullbackPullbackIso' (bundleMap hfree hfree' e)
@@ -369,11 +369,11 @@ public theorem topRowCurry_iso (hd : d + k = -(n : ℤ) - 1) :
             (bundleMap_comp_toBase hfree hfree' e) (symDualIso hfree hfree' e k))).hom =
     higherDirectImagePullback (bundleMap hfree hfree' e) _ _ (bundleMap_comp_toBase hfree hfree' e)
           ((n : ℕ) : ℤ) (D.algebra.piece d) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (twistPullbackIso hfree hfree' e D D' d).hom ≫
-        ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (twistPairingCurry E' hqE' D' k d (-(n : ℤ) - 1) hd) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E' hfree')).toBase).obj
         ((bundleAlgebra E' hfree').piece (k : ℤ))) (D'.algebra.piece (-(n : ℤ) - 1)) ≪≫
@@ -409,9 +409,9 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
 public theorem topRowCurry_iso' (hd : d + k = -(n : ℤ) - 1) :
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
     haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E' hfree'
-    ((bundlePushforward E hqE).rightDerivedPlus ((n : ℕ) : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) ((n : ℕ) : ℤ))).map
       (twistPairingCurry E hqE D k d (-(n : ℤ) - 1) hd) ≫
-      (((bundlePushforward E hqE).rightDerivedPlus ((n : ℕ) : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) ((n : ℕ) : ℤ))).mapIso
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E hfree)).toBase).obj
         ((bundleAlgebra E hfree).piece (k : ℤ))) (D.algebra.piece (-(n : ℤ) - 1)) ≪≫
@@ -422,7 +422,7 @@ public theorem topRowCurry_iso' (hd : d + k = -(n : ℤ) - 1) :
       higherDirectImagePullback (bundleMap hfree hfree' e) _ _
         (bundleMap_comp_toBase hfree hfree' e)
           ((n : ℕ) : ℤ) _ ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (tensorPullbackIso (bundleMap hfree hfree' e).toLRSHom.toShHom
           (twistPullbackIso hfree hfree' e D D' (-(n : ℤ) - 1))
           (pullbackPullbackIso' (bundleMap hfree hfree' e)
@@ -431,11 +431,11 @@ public theorem topRowCurry_iso' (hd : d + k = -(n : ℤ) - 1) :
             (bundleMap_comp_toBase hfree hfree' e) (symDualIso hfree hfree' e k))).hom =
     higherDirectImagePullback (bundleMap hfree hfree' e) _ _ (bundleMap_comp_toBase hfree hfree' e)
           ((n : ℕ) : ℤ) (D.algebra.piece d) ≫
-      ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (twistPullbackIso hfree hfree' e D D' d).hom ≫
-        ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
         (twistPairingCurry E' hqE' D' k d (-(n : ℤ) - 1) hd) ≫
-      (((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).mapIso
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E' hfree')).toBase).obj
         ((bundleAlgebra E' hfree').piece (k : ℤ))) (D'.algebra.piece (-(n : ℤ) - 1)) ≪≫
@@ -502,7 +502,7 @@ public theorem topRowProjectionTail_iso :
             (D.algebra.piece (-(n : ℤ) - 1))).obj
             ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E hfree)).toBase).obj
             (dualSheaf ((bundleAlgebra E hfree).piece (k : ℤ))))) ≫
-            ((bundlePushforward E' hqE').rightDerivedPlus ((n : ℕ) : ℤ)).map
+            ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqE') ((n : ℕ) : ℤ))).map
             (tensorPullbackIso (bundleMap hfree hfree' e).toLRSHom.toShHom
           (twistPullbackIso hfree hfree' e D D' (-(n : ℤ) - 1))
           (pullbackPullbackIso' (bundleMap hfree hfree' e)
@@ -650,7 +650,7 @@ public theorem higherDirectImageSheafHomIso_hom_eq (k : ℕ) {d : ℤ}
     haveI := Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf _
       (isFiniteLocallyFree_piece E hqE hfree k)
     (higherDirectImageSheafHomIso E hqE D hn hfree k d hd).hom =
-      (((bundlePushforward E hqE).rightDerivedPlus ((n : ℕ) : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqE) ((n : ℕ) : ℤ))).mapIso
         (sheafHomIsoTensorDual
         ((Scheme.Modules.pullback (relativeProj (bundleAlgebra E hfree)).toBase).obj
         ((bundleAlgebra E hfree).piece (k : ℤ))) (D.algebra.piece (-(n : ℤ) - 1)) ≪≫

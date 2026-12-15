@@ -18,13 +18,15 @@ Let `e : Y ⟶ T` be an étale surjective morphism of algebraic spaces with kern
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒴 : AlgebraicStacks.{u, w} B S hS} {T Y R : AlgebraicSpaces B S hS} {e : Y ⟶ T}
   {t s : R ⟶ Y}
 
@@ -200,3 +202,4 @@ theorem exists_hom_of_kernelPair
   exact (congrArg (_ ≫ ·) hk).symm.trans h
 
 end AlgebraicGeometry.Stack
+end Stacks

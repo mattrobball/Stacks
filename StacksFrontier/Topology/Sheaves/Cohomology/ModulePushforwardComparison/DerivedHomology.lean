@@ -41,7 +41,7 @@ the device of `chain_cancel` in
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -87,17 +87,17 @@ theorem derivedModulePushforwardCompToSheafIso_homology (n : ℤ)
     (DerivedCategory.homologyFunctor
             (Sheaf (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}) n).map
           ((derivedModulePushforwardCompToSheafIso f).hom.app A) ≫
-        ((abelianPushforward f).mapDerivedCategoryHomologyFunctorIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (abelianPushforward f) n)).hom.app
           ((_root_.SheafOfModules.toSheaf
             (structureSheafRing X)).mapDerivedCategory.obj A) ≫
         (abelianPushforward f).map
-          (((_root_.SheafOfModules.toSheaf
-            (structureSheafRing X)).mapDerivedCategoryHomologyFunctorIso n).hom.app A) =
-      ((_root_.SheafOfModules.toSheaf
-            (structureSheafRing Y)).mapDerivedCategoryHomologyFunctorIso n).hom.app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (_root_.SheafOfModules.toSheaf
+            (structureSheafRing X)) n)).hom.app A) =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (_root_.SheafOfModules.toSheaf
+            (structureSheafRing Y)) n)).hom.app
           ((modulePushforward f).mapDerivedCategory.obj A) ≫
         (_root_.SheafOfModules.toSheaf (structureSheafRing Y)).map
-          (((modulePushforward f).mapDerivedCategoryHomologyFunctorIso n).hom.app A) ≫
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward f) n)).hom.app A) ≫
         (modulePushforwardCompToSheafIso f).hom.app
           ((DerivedCategory.homologyFunctor
             (_root_.SheafOfModules.{u} (structureSheafRing X)) n).obj A) := by
@@ -115,11 +115,11 @@ theorem derivedModulePushforwardCompToSheafIso_homology (n : ℤ)
     (DerivedCategory.homologyFunctor
       (Sheaf (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}) n)
     _ _ _ _ _
-    (((modulePushforward f ⋙
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (modulePushforward f ⋙
         _root_.SheafOfModules.toSheaf
-          (structureSheafRing Y)).mapDerivedCategoryHomologyFunctorIso n).hom.app A)
-    (((_root_.SheafOfModules.toSheaf (structureSheafRing X) ⋙
-        abelianPushforward f).mapDerivedCategoryHomologyFunctorIso n).hom.app A)
+          (structureSheafRing Y)) n)).hom.app A)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (_root_.SheafOfModules.toSheaf (structureSheafRing X) ⋙
+        abelianPushforward f) n)).hom.app A)
     _ _ _ _ hsplit (Iso.hom_inv_id_app _ A) ?_ ?_ ?_
   · exact CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp_app
       (modulePushforward f) (_root_.SheafOfModules.toSheaf (structureSheafRing Y)) n A

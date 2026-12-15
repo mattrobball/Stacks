@@ -65,21 +65,21 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section BaseChange
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [IsProper f] [GeometricallyIrreducible f] (kbar : Type u) [Field kbar] [Algebra k kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (kbar : Type u) [Field kbar] [Algebra k kbar]
   (ℓ p : ℕ) [Fact ℓ.Prime] [Fact p.Prime] [CharP k p]
 
 /-- For a smooth proper geometrically irreducible curve `X` over `k` and a prime `ℓ ≠ p`, the
 base change `X_k̄` is a smooth proper curve over `k̄` and `ℓ` is invertible in `k̄`. -/
 theorem isCurve_smooth_isProper_pullback_snd_and_isUnit (hℓp : ℓ ≠ p) :
-    IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
+    AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
       Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧
       IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ∧ IsUnit (ℓ : kbar) := by
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
-  have : IsCurve k (Over.mk f).hom := ‹IsCurve k f›
+  have : AlgebraicGeometry.IsCurve k (Over.mk f).hom := ‹AlgebraicGeometry.IsCurve k f›
   have : Smooth (Over.mk f).hom := ‹Smooth f›
   have : IsProper (Over.mk f).hom := ‹IsProper f›
-  have : GeometricallyIrreducible (Over.mk f).hom := ‹GeometricallyIrreducible f›
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := ‹AlgebraicGeometry.GeometricallyIrreducible f›
   refine ⟨Stacks.Picard.isCurve_baseChange_of_geometricallyIrreducible (Over.mk f) kbar,
     inferInstance, inferInstance, Ne.isUnit fun h => hℓp ?_⟩
   exact ((Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) (Fact.out : ℓ.Prime)).1
@@ -87,20 +87,20 @@ theorem isCurve_smooth_isProper_pullback_snd_and_isUnit (hℓp : ℓ ≠ p) :
 
 end BaseChange
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProjectiveVariety k f] [GeometricallyIrreducible f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety k f] [AlgebraicGeometry.GeometricallyIrreducible f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (p r : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ r)
 
@@ -114,10 +114,10 @@ include hcard in
 /-- **`dim H¹(X_k̄, ℚ_ℓ) = 2g`**, `g` the genus of `X`. -/
 theorem LAdicSheaf.finrank_rationalCohomology_one_of_smoothProjectiveCurve (hℓp : ℓ ≠ p) :
     Module.finrank ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
-      2 * genus f := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
+      2 * AlgebraicGeometry.genus f := by
   obtain ⟨h1, h2, h3, hℓ⟩ := isCurve_smooth_isProper_pullback_snd_and_isUnit f kbar ℓ p hℓp
-  rw [← genus_baseChange k kbar (pullback.fst _ _) _ f (IsPullback.of_hasPullback _ _)]
+  rw [← AlgebraicGeometry.genus_baseChange k kbar (pullback.fst _ _) _ f (IsPullback.of_hasPullback _ _)]
   exact LAdicSheaf.finrank_rationalGeometricCompactlySupportedCohomology_constant_one B X ℓ f kbar
     p r hcard hℓ
 
@@ -126,7 +126,7 @@ include hcard in
 /-- `H¹(X_k̄, ℚ_ℓ)` is finite dimensional. -/
 theorem LAdicSheaf.finite_rationalCohomology_one_of_smoothProjectiveCurve (hℓp : ℓ ≠ p) :
     Module.Finite ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) := by
   obtain ⟨h1, h2, h3, hℓ⟩ := isCurve_smooth_isProper_pullback_snd_and_isUnit f kbar ℓ p hℓp
   obtain ⟨-, hfin⟩ := LAdicSheaf.free_finite_constant_one B X ℓ f kbar p r hcard hℓ
   change Module.Finite ℚ_[ℓ] (TensorProduct ℤ_[ℓ] ℚ_[ℓ] _)
@@ -139,7 +139,7 @@ theorem LAdicSheaf.natCast_natCard_fieldValuedPoints_eq_one_sub_trace_add (hℓp
     (Nat.card (fieldValuedPoints f K) : ℚ_[ℓ]) =
       1 - LinearMap.trace ℚ_[ℓ] _
           ((LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-            (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+            (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
               ((1 : ℕ) : ℤ)).hom ^ m) +
         (Fintype.card k : ℚ_[ℓ]) ^ m := by
   obtain ⟨h1, h2, h3, hℓ⟩ := isCurve_smooth_isProper_pullback_snd_and_isUnit f kbar ℓ p hℓp
@@ -167,14 +167,14 @@ theorem LAdicSheaf.natCast_natCard_fieldValuedPoints_eq_one_sub_trace_add (hℓp
 theorem LAdicSheaf.hpoint_of_smoothProjectiveCurve (hℓp : ℓ ≠ p) {g : ℕ}
     (bV : Module.Basis (Fin (2 * g)) ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
     (n : ℕ) (hn : n ≠ 0) :
     ((∑ x ∈ (closedPointsDegreeLE f n).filter fun x => residueDegree f x.val ∣ n,
         residueDegree f x.val : ℕ) : ℚ_[ℓ]) =
       ∑ a : Fin 3, (if Even (curveDeg a) then (1 : ℚ_[ℓ]) else -1) *
         ((curveFrobenius (Fintype.card k) (LinearMap.toMatrix bV bV
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-            (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+            (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
               ((1 : ℕ) : ℤ)).hom) a) ^ n).trace := by
   have : NeZero n := ⟨hn⟩
   obtain ⟨K', hK'fin, hK'⟩ := exists_intermediateField_finrank_eq k kbar p n
@@ -216,16 +216,16 @@ polynomial det(1 - pi_X^* T | H^1) is the image of the integral numerator of the
 X, a polynomial over Z determined by the Euler product of X, in which ell does not occur"]
 theorem LAdicSheaf.exists_integral_curveNumerator_of_smoothProjectiveCurve (hℓp : ℓ ≠ p) :
     Module.finrank ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
-      2 * genus f ∧
-    ∀ bV : Module.Basis (Fin (2 * genus f)) ℚ_[ℓ]
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
+      2 * AlgebraicGeometry.genus f ∧
+    ∀ bV : Module.Basis (Fin (2 * AlgebraicGeometry.genus f)) ℚ_[ℓ]
         (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-          (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)),
-      ∃ P : Polynomial ℤ, P.natDegree ≤ 2 * genus f ∧ P.coeff 0 = 1 ∧
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)),
+      ∃ P : Polynomial ℤ, P.natDegree ≤ 2 * AlgebraicGeometry.genus f ∧ P.coeff 0 = 1 ∧
         (P : PowerSeries ℤ) = integralCurveNumerator f (Fintype.card k) ∧
         P.map (Int.castRingHom ℚ_[ℓ]) = localCharPolynomial (LinearMap.toMatrix bV bV
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-            (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+            (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
               ((1 : ℕ) : ℤ)).hom) 1 :=
   ⟨LAdicSheaf.finrank_rationalCohomology_one_of_smoothProjectiveCurve B X ℓ f kbar p r hcard hℓp,
     fun bV => exists_integral_curveNumerator (Fintype.card k) _ _ (by intros; rfl)
@@ -237,16 +237,16 @@ theorem LAdicSheaf.exists_integral_curveNumerator_of_smoothProjectiveCurve (hℓ
 are algebraic integers, being the reciprocal roots of the integral numerator of the zeta \
 function, of constant coefficient 1"]
 theorem LAdicSheaf.isIntegral_curveEigenvalue_of_smoothProjectiveCurve (hℓp : ℓ ≠ p)
-    (bV : Module.Basis (Fin (2 * genus f)) ℚ_[ℓ]
+    (bV : Module.Basis (Fin (2 * AlgebraicGeometry.genus f)) ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
-    {Ω : Type*} [CommRing Ω] (φ : ℚ_[ℓ] →+* Ω) (α : Fin (2 * genus f) → Ω)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
+    {Ω : Type*} [CommRing Ω] (φ : ℚ_[ℓ] →+* Ω) (α : Fin (2 * AlgebraicGeometry.genus f) → Ω)
     (hα : (localCharPolynomial (LinearMap.toMatrix bV bV
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom) 1).map φ =
       ∏ i, (1 - Polynomial.C (α i) * Polynomial.X))
-    (i : Fin (2 * genus f)) : IsIntegral ℤ (α i) :=
+    (i : Fin (2 * AlgebraicGeometry.genus f)) : _root_.IsIntegral ℤ (α i) :=
   isIntegral_curveEigenvalue (Fintype.card k) _ _ (by intros; rfl)
     (LAdicSheaf.hpoint_of_smoothProjectiveCurve B X ℓ f kbar p r hcard hℓp bV) φ α hα i
 
@@ -257,13 +257,13 @@ degree `n ≥ 1` is `#X(k_n) = 1 - ∑_{i=1}^{2g} α_i^n + q^n`, `α_i` the eige
 of degree n >= 1, alpha_i the eigenvalues of pi_X^* on H^1(X_kbar, Q_ell)"]
 theorem LAdicSheaf.natCard_fieldValuedPoints_eq_one_sub_sum_add_of_smoothProjectiveCurve
     (hℓp : ℓ ≠ p)
-    (bV : Module.Basis (Fin (2 * genus f)) ℚ_[ℓ]
+    (bV : Module.Basis (Fin (2 * AlgebraicGeometry.genus f)) ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
-    {Ω : Type*} [CommRing Ω] (φ : ℚ_[ℓ] →+* Ω) (α : Fin (2 * genus f) → Ω)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
+    {Ω : Type*} [CommRing Ω] (φ : ℚ_[ℓ] →+* Ω) (α : Fin (2 * AlgebraicGeometry.genus f) → Ω)
     (hα : (localCharPolynomial (LinearMap.toMatrix bV bV
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom) 1).map φ =
       ∏ i, (1 - Polynomial.C (α i) * Polynomial.X))
     {n : ℕ} (hn : n ≠ 0) (K : Type u) [Field K] [Algebra k K] [Finite K]
@@ -276,19 +276,19 @@ theorem LAdicSheaf.natCard_fieldValuedPoints_eq_one_sub_sum_add_of_smoothProject
 /-- **The Riemann hypothesis for the eigenvalues of `π_X^*` on `H¹(X_k̄, ℚ_ℓ)`**, which the source
 states after Tag 03V8: read in `ℂ`, every `α_i` has `|α_i| = √q`. -/
 theorem LAdicSheaf.norm_curveEigenvalue_eq_sqrt_of_smoothProjectiveCurve (hℓp : ℓ ≠ p)
-    (bV : Module.Basis (Fin (2 * genus f)) ℚ_[ℓ]
+    (bV : Module.Basis (Fin (2 * AlgebraicGeometry.genus f)) ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
-    (φ : ℚ_[ℓ] →+* ℂ) (α : Fin (2 * genus f) → ℂ)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
+    (φ : ℚ_[ℓ] →+* ℂ) (α : Fin (2 * AlgebraicGeometry.genus f) → ℂ)
     (hα : (localCharPolynomial (LinearMap.toMatrix bV bV
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom) 1).map φ =
       ∏ i, (1 - Polynomial.C (α i) * Polynomial.X))
-    (i : Fin (2 * genus f)) : ‖α i‖ = Real.sqrt (Fintype.card k) := by
+    (i : Fin (2 * AlgebraicGeometry.genus f)) : ‖α i‖ = Real.sqrt (Fintype.card k) := by
   obtain ⟨h1, h2, h3, hℓ⟩ := isCurve_smooth_isProper_pullback_snd_and_isUnit f kbar ℓ p hℓp
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  have : GeometricallyIntegral f :=
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
+  have : AlgebraicGeometry.GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   obtain ⟨J, hJ, hAJ⟩ := LAdicSheaf.exists_isUnit_det_transpose_mul_mul_eq_card_smul B X ℓ f kbar p
     r hcard hℓ bV
@@ -301,7 +301,7 @@ theorem LAdicSheaf.norm_curveEigenvalue_eq_sqrt_of_smoothProjectiveCurve (hℓp 
   exact Stacks.BombieriStepanov.norm_curveEigenvalue_eq_sqrt (k := k) p f N hN
     (LinearMap.toMatrix bV bV
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-        (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
           ((1 : ℕ) : ℤ)).hom) J
     (LAdicSheaf.hpoint_of_smoothProjectiveCurve B X ℓ f kbar p r hcard hℓp bV) hJ hAJ φ α hα i
 
@@ -311,16 +311,16 @@ a ring map `ℚ_ℓ → ℂ`, has `|α_i| < q`. -/
 Q_ell) read in C; it follows from the Riemann hypothesis |alpha_i| = sqrt q, which the source \
 states right after the lemma"]
 theorem LAdicSheaf.norm_curveEigenvalue_lt_of_smoothProjectiveCurve (hℓp : ℓ ≠ p)
-    (bV : Module.Basis (Fin (2 * genus f)) ℚ_[ℓ]
+    (bV : Module.Basis (Fin (2 * AlgebraicGeometry.genus f)) ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
-    (φ : ℚ_[ℓ] →+* ℂ) (α : Fin (2 * genus f) → ℂ)
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
+    (φ : ℚ_[ℓ] →+* ℂ) (α : Fin (2 * AlgebraicGeometry.genus f) → ℂ)
     (hα : (localCharPolynomial (LinearMap.toMatrix bV bV
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p r hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom) 1).map φ =
       ∏ i, (1 - Polynomial.C (α i) * Polynomial.X))
-    (i : Fin (2 * genus f)) : ‖α i‖ < (Fintype.card k : ℝ) := by
+    (i : Fin (2 * AlgebraicGeometry.genus f)) : ‖α i‖ < (Fintype.card k : ℝ) := by
   rw [LAdicSheaf.norm_curveEigenvalue_eq_sqrt_of_smoothProjectiveCurve B X ℓ f kbar p r hcard hℓp
     bV φ α hα i, Real.sqrt_lt_self_iff]
   exact_mod_cast Fintype.one_lt_card

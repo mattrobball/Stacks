@@ -16,11 +16,13 @@ it stays exact after tensoring with a flat `A`-algebra `R`: the annihilator of `
 * `Algebra.mem_span_singleton_of_flat_of_mul_eq_zero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {A R : Type*} [CommRing A] [CommRing R] [Algebra A R] [Module.Flat A R]
 
@@ -52,3 +54,4 @@ theorem mem_span_singleton_of_flat_of_mul_eq_zero (ε : A)
 end Algebra
 
 end
+end Stacks

@@ -62,7 +62,7 @@ theorem isInvertible_dualSheaf :
 /-- **The evaluation pairing `ℒ^∨ ⊗ ℒ ≅ 𝒪_X`** of an invertible module (Stacks 01CT), at the
 spelling of the tensor product of Stacks 02SP. -/
 def tensorObjDualSheafIso :
-    Scheme.Modules.tensorObj (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf L) L ≅
+    AlgebraicGeometry.Scheme.Modules.tensorObj (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf L) L ≅
       SheafOfModules.unit X.ringCatSheaf :=
   haveI : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L :=
@@ -84,7 +84,7 @@ end Stacks.Chow
 
 namespace Stacks.LineBundle
 
-open AlgebraicGeometry.Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 variable (D : Situation.{u})
 
@@ -92,10 +92,10 @@ variable (D : Situation.{u})
 point of `𝐕(ℒ)`, carried to the total space, has as module morphism the one of the functor of
 points of `𝐕(ℒ)`. -/
 theorem Situation.totalSpaceHomEquiv_comp_vectorBundleToTotalSpace {Y : Scheme.{u}}
-    (k : Y ⟶ vectorBundle D.X D.L) :
+    (k : Y ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle D.X D.L) :
     D.totalSpaceHomEquiv Y (k ≫ D.vectorBundleToTotalSpace) =
-      ⟨k ≫ vectorBundleToBase D.X D.L,
-        vectorBundleHomEquiv D.L (Over.mk (k ≫ vectorBundleToBase D.X D.L))
+      ⟨k ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.X D.L,
+        AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv D.L (Over.mk (k ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.X D.L))
           (Over.homMk k rfl)⟩ := by
   refine (congrArg (D.totalSpaceHomEquiv Y) ((congrArg (k ≫ ·)
     D.vectorBundleToTotalSpace_eq_pairToHom).trans
@@ -108,25 +108,25 @@ theorem Situation.totalSpaceHomEquiv_comp_vectorBundleToTotalSpace {Y : Scheme.{
 /-- **The zero section of the vector bundle of `ℒ`, carried to the total space, is the zero
 section of the total space.** -/
 theorem Situation.vectorBundleOverZeroSection_comp_vectorBundleToTotalSpace :
-    (vectorBundleOverZeroSection D.L).left ≫ D.vectorBundleToTotalSpace = D.zeroSection := by
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L).left ≫ D.vectorBundleToTotalSpace = D.zeroSection := by
   have h2 : (D.totalSpaceHomEquiv D.X
-      ((vectorBundleOverZeroSection D.L).left ≫ D.vectorBundleToTotalSpace)).2 = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L).left ≫ D.vectorBundleToTotalSpace)).2 = 0 := by
     rw [D.totalSpaceHomEquiv_comp_vectorBundleToTotalSpace]
-    have he : (Over.homMk (vectorBundleOverZeroSection D.L).left rfl :
-        Over.mk ((vectorBundleOverZeroSection D.L).left ≫ vectorBundleToBase D.X D.L) ⟶
-          vectorBundleOver D.X (F := D.L)) =
-        Over.homMk (U := Over.mk ((vectorBundleOverZeroSection D.L).left ≫
-          vectorBundleToBase D.X D.L)) (V := Over.mk (𝟙 D.X)) (𝟙 D.X)
-          (by simp [vectorBundleOverZeroSection_left_comp]) ≫ vectorBundleOverZeroSection D.L :=
+    have he : (Over.homMk (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L).left rfl :
+        Over.mk ((AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L).left ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.X D.L) ⟶
+          AlgebraicGeometry.Scheme.Modules.vectorBundleOver D.X (F := D.L)) =
+        Over.homMk (U := Over.mk ((AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L).left ≫
+          AlgebraicGeometry.Scheme.Modules.vectorBundleToBase D.X D.L)) (V := Over.mk (𝟙 D.X)) (𝟙 D.X)
+          (by simp [AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_left_comp]) ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection D.L :=
       Over.OverMorphism.ext (Category.id_comp _).symm
-    exact (congrArg (vectorBundleHomEquiv D.L _) he).trans
-      (vectorBundleHomEquiv_comp_vectorBundleOverZeroSection D.L _)
+    exact (congrArg (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv D.L _) he).trans
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp_vectorBundleOverZeroSection D.L _)
   obtain ⟨g, hg⟩ := (D.factorsThrough_zeroSection_iff _).mpr h2
   have hg1 : g = 𝟙 D.X := by
     have := congrArg (· ≫ D.totalSpaceToBase) hg
     simp only [Category.assoc, D.zeroSection_comp_totalSpaceToBase, Category.comp_id,
       D.vectorBundleToTotalSpace_comp_totalSpaceToBase] at this
-    exact this.trans (vectorBundleOverZeroSection_left_comp D.L)
+    exact this.trans (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_left_comp D.L)
   rw [← hg, hg1, Category.id_comp]
 
 end Stacks.LineBundle

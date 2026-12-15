@@ -47,13 +47,13 @@ functor, on the image of the localization.** Being a lift along `Qh` of
 isomorphism componentwise on bounded below complexes. -/
 theorem exactMapDerivedCategoryPlusIso_hom_app_Qh (N : HomotopyCategory.Plus C) :
     (exactMapDerivedCategoryPlusIso F).hom.app (DerivedCategory.Plus.Qh.obj N) =
-      (F.mapDerivedCategoryPlusFactorsh ≪≫ asIso F.rightDerivedFunctorPlusUnith).hom.app N := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F) ≪≫ asIso F.rightDerivedFunctorPlusUnith).hom.app N := by
   simp [exactMapDerivedCategoryPlusIso]
 
 /-- The inverse half of `exactMapDerivedCategoryPlusIso_hom_app_Qh`. -/
 theorem exactMapDerivedCategoryPlusIso_inv_app_Qh (N : HomotopyCategory.Plus C) :
     (exactMapDerivedCategoryPlusIso F).inv.app (DerivedCategory.Plus.Qh.obj N) =
-      (F.mapDerivedCategoryPlusFactorsh ≪≫ asIso F.rightDerivedFunctorPlusUnith).inv.app N := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F) ≪≫ asIso F.rightDerivedFunctorPlusUnith).inv.app N := by
   simp [exactMapDerivedCategoryPlusIso]
 
 end Exact

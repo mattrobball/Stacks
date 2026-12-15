@@ -63,15 +63,17 @@ As in Stacks 0DEA, the reduction of `X` is a given datum
 * [Stacks Project, Tag 0DEA](https://stacks.math.columbia.edu/tag/0DEA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The objects of the category of Stacks 0DEH are among those of the category of Stacks 0DEG:
 an affine formal algebraic space is a formal algebraic space. -/
@@ -129,18 +131,18 @@ theorem affineEtaleChartsToSpacesEtale_obj_mem_essImage {X : FppfSheaf B S hS}
   let f : schemeSpace T ⟶ R.space := e.hom ≫ RU.map R U.obj.hom
   have hetale : Space.IsEtale B S hS (RU.map R U.obj.hom).hom :=
     ((affineEtaleChartsToSpacesEtale hX R).obj U).property
-  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have he : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e.hom.hom := by
     have : IsIso e.hom.hom := Functor.map_isIso (ObjectProperty.ι _) e.hom
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda e.hom.hom,
       fun A C g fst snd hpb ↦ ?_⟩
     have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
     have : IsIso snd := Functor.FullyFaithful.isIso_of_isIso_map Yoneda.fullyFaithful snd
-    change Etale ((BigFppfOver.toScheme B S hS).map snd)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
     infer_instance
   let V : R.AffineEtale := ⟨⟨CostructuredArrow.mk f.hom, hetale T e.hom.hom he⟩, hTaff⟩
   exact ⟨V, ⟨ObjectProperty.isoMk _ (Over.isoMk e rfl)⟩⟩
@@ -247,3 +249,4 @@ def affineEtaleReductionEquivalence {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

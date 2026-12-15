@@ -110,13 +110,15 @@ along an isomorphism of schemes is needed and the goal is reached by a rewrite.
 * [Stacks Project, Tag 0BLF](https://stacks.math.columbia.edu/tag/0BLF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two general facts about essential images of composites -/
 
@@ -136,7 +138,7 @@ private lemma essImage_of_essImage_comp {C D E : Type*} [Category C] [Category D
 
 /-- A cover in the essential image of base change along `r` lies in the essential image of base
 change along `r ≫ j` when base change along `j` is essentially surjective. -/
-private lemma essImage_finiteEtaleBaseChange_comp_of_essSurj {X U U₀ : Scheme.{u}} {j : U ⟶ X}
+private lemma essImage_finiteEtaleBaseChange_comp_of_essSurj {X U U₀ : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X}
     {r : U₀ ⟶ U} (hj : (finiteEtaleBaseChange j).EssSurj) {W₀ : FiniteEtaleOver U₀}
     (hr : (finiteEtaleBaseChange r).essImage W₀) :
     (finiteEtaleBaseChange (r ≫ j)).essImage W₀ :=
@@ -153,7 +155,7 @@ along `r` is also the base change of a cover along `j₀`.
 In the application `j` and `j₀` are the inclusions of the punctured spectra of `A` and of
 `A / fA`, `g` is the closed immersion `X₀ ⟶ X` and `r` is the restriction `U₀ ⟶ U`: a cover of
 `U₀` coming from `U` comes from `X₀`, because by purity it comes from `X`. -/
-theorem essImage_finiteEtaleBaseChange_of_commSq {X X₀ U U₀ : Scheme.{u}} {g : X₀ ⟶ X}
+theorem essImage_finiteEtaleBaseChange_of_commSq {X X₀ U U₀ : AlgebraicGeometry.Scheme.{u}} {g : X₀ ⟶ X}
     {j : U ⟶ X} {j₀ : U₀ ⟶ X₀} {r : U₀ ⟶ U} (hsq : r ≫ j = j₀ ≫ g)
     (hj : (finiteEtaleBaseChange j).EssSurj) {W₀ : FiniteEtaleOver U₀}
     (hr : (finiteEtaleBaseChange r).essImage W₀) :
@@ -167,7 +169,7 @@ theorem essImage_finiteEtaleBaseChange_of_commSq {X X₀ U U₀ : Scheme.{u}} {g
 `AlgebraicGeometry.essImage_finiteEtaleBaseChange_of_commSq`: for a commuting square
 `r ≫ j = j₀ ≫ g`, essential surjectivity of base change along `j` and along `r` gives essential
 surjectivity of base change along `j₀`. -/
-theorem essSurj_finiteEtaleBaseChange_of_commSq {X X₀ U U₀ : Scheme.{u}} {g : X₀ ⟶ X}
+theorem essSurj_finiteEtaleBaseChange_of_commSq {X X₀ U U₀ : AlgebraicGeometry.Scheme.{u}} {g : X₀ ⟶ X}
     {j : U ⟶ X} {j₀ : U₀ ⟶ X₀} {r : U₀ ⟶ U} (hsq : r ≫ j = j₀ ≫ g)
     (hj : (finiteEtaleBaseChange j).EssSurj) (hr : (finiteEtaleBaseChange r).EssSurj) :
     (finiteEtaleBaseChange j₀).EssSurj :=
@@ -181,10 +183,10 @@ the comap of the maximal ideal along a ring isomorphism of local rings is the ma
 theorem puncturedSpectrum_eq_preimage_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) :
     Stacks.puncturedSpectrum S =
-      Spec.map e.toCommRingCatIso.hom ⁻¹ᵁ Stacks.puncturedSpectrum R := by
+      AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom ⁻¹ᵁ Stacks.puncturedSpectrum R := by
   ext x
   change (x ∉ ({IsLocalRing.closedPoint S} : Set (PrimeSpectrum S))) ↔
-    (Spec.map e.toCommRingCatIso.hom x ∉
+    (AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom x ∉
       ({IsLocalRing.closedPoint R} : Set (PrimeSpectrum R)))
   apply not_congr
   constructor
@@ -204,12 +206,12 @@ theorem hasPurity_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] [IsLocal
     [IsLocalRing S] (e : R ≃+* S) (h : HasPurity R) : HasPurity S := by
   have heq := puncturedSpectrum_eq_preimage_of_ringEquiv e
   let ε : (Stacks.puncturedSpectrum S).toScheme ≅ (Stacks.puncturedSpectrum R).toScheme :=
-    (Spec (.of S)).isoOfEq heq ≪≫
-      (Spec.map e.toCommRingCatIso.hom).preimageIso (Stacks.puncturedSpectrum R)
+    (AlgebraicGeometry.Spec (.of S)).isoOfEq heq ≪≫
+      (AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom).preimageIso (Stacks.puncturedSpectrum R)
   have hsq : ε.hom ≫ (Stacks.puncturedSpectrum R).ι
-      = (Stacks.puncturedSpectrum S).ι ≫ Spec.map e.toCommRingCatIso.hom := by
-    rw [Iso.trans_hom, Category.assoc, Scheme.Hom.preimageIso_hom_ι, ← Category.assoc,
-      Scheme.isoOfEq_hom_ι]
+      = (Stacks.puncturedSpectrum S).ι ≫ AlgebraicGeometry.Spec.map e.toCommRingCatIso.hom := by
+    rw [Iso.trans_hom, Category.assoc, AlgebraicGeometry.Scheme.Hom.preimageIso_hom_ι, ← Category.assoc,
+      AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
   exact essSurj_finiteEtaleBaseChange_of_commSq hsq h
     (essSurj_finiteEtaleBaseChange_of_isIso ε.hom)
 
@@ -280,13 +282,13 @@ theorem essImage_finiteEtaleBaseChange_U₀ToU_of_hasPurity (W : S.U.Opens)
     (hW : Set.range S.U₀ToU.base ⊆ Set.range W.ι.base)
     (hpur : ∀ x : S.U, x ∉ W → HasPurity (S.U.presheaf.stalk x))
     {W₀ : FiniteEtaleOver S.U₀}
-    (hW₀ : (finiteEtaleBaseChange (IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀) :
+    (hW₀ : (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀) :
     (finiteEtaleBaseChange S.U₀ToU).essImage W₀ := by
   have hWess : (finiteEtaleBaseChange W.ι).EssSurj :=
     essSurj_finiteEtaleBaseChange_of_hasPurity W.ι fun x hx =>
-      hpur x (by rwa [Scheme.Opens.opensRange_ι] at hx)
+      hpur x (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hx)
   have h₂ := essImage_finiteEtaleBaseChange_comp_of_essSurj hWess hW₀
-  rwa [IsOpenImmersion.lift_fac] at h₂
+  rwa [AlgebraicGeometry.IsOpenImmersion.lift_fac] at h₂
 
 /-- The functor form of
 `AlgebraicGeometry.LocalLefschetzSituation.essImage_finiteEtaleBaseChange_U₀ToU_of_hasPurity`:
@@ -296,7 +298,7 @@ point of `U` outside `W`, then restriction `FÉt_U ⥤ FÉt_{U₀}` is essential
 theorem essSurj_finiteEtaleBaseChange_U₀ToU_of_hasPurity (W : S.U.Opens)
     (hW : Set.range S.U₀ToU.base ⊆ Set.range W.ι.base)
     (hpur : ∀ x : S.U, x ∉ W → HasPurity (S.U.presheaf.stalk x))
-    (hess : (finiteEtaleBaseChange (IsOpenImmersion.lift W.ι S.U₀ToU hW)).EssSurj) :
+    (hess : (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift W.ι S.U₀ToU hW)).EssSurj) :
     (finiteEtaleBaseChange S.U₀ToU).EssSurj :=
   ⟨fun W₀ => S.essImage_finiteEtaleBaseChange_U₀ToU_of_hasPurity W hW hpur
     (hess.mem_essImage W₀)⟩
@@ -315,7 +317,7 @@ theorem hasPurity_quotientRing_of_forall_exists_open
     (h : ∀ W₀ : FiniteEtaleOver S.U₀, ∃ (W : S.U.Opens)
       (hW : Set.range S.U₀ToU.base ⊆ Set.range W.ι.base),
       (∀ x : S.U, x ∉ W → HasPurity (S.U.presheaf.stalk x)) ∧
-        (finiteEtaleBaseChange (IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀)
+        (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀)
     (hpurity : HasPurity S.A) :
     HasPurity S.quotientRing := by
   have hess : (finiteEtaleBaseChange S.U₀ToU).EssSurj := ⟨fun W₀ => by
@@ -343,7 +345,7 @@ theorem hasPurity_quotientRing_of_forall_exists_open_of_hasPurity_away
       (hW : Set.range S.U₀ToU.base ⊆ Set.range W.ι.base),
       (∀ x : S.U, x ∉ W → ∃ (p : Ideal (Localization.Away S.f)) (_ : p.IsMaximal),
           x.val.asIdeal = p.comap (algebraMap S.A (Localization.Away S.f))) ∧
-        (finiteEtaleBaseChange (IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀)
+        (finiteEtaleBaseChange (AlgebraicGeometry.IsOpenImmersion.lift W.ι S.U₀ToU hW)).essImage W₀)
     (hpurity : HasPurity S.A) :
     HasPurity S.quotientRing := by
   refine S.hasPurity_quotientRing_of_forall_exists_open (fun W₀ => ?_) hpurity
@@ -359,3 +361,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

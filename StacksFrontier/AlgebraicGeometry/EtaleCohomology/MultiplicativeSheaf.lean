@@ -68,51 +68,51 @@ namespace AlgebraicGeometry
 /-- The multiplicative group of units of global functions on each object of a category of
 schemes. This is the sheaf written `𝒪^*` or `𝐆_m` in Tag 03P4. -/
 @[ega "0 5.4.7" "partial", sga "4 IX 3.0" "partial", sga "4½ Arcata 2.2.2"]
-def unitsGroupPresheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.unitsGroupPresheaf {C : Type v} [Category C]
     (F : C ⥤ Scheme.{u}) : Cᵒᵖ ⥤ CommGrpCat.{u} :=
   F.op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units
 
 /-- The units functor, written additively to regard it as an abelian presheaf. -/
-def unitsPresheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.unitsPresheaf {C : Type v} [Category C]
     (F : C ⥤ Scheme.{u}) : Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  unitsGroupPresheaf F ⋙ CommGrpCat.toAddCommGrp
+  Stacks.AlgebraicGeometry.unitsGroupPresheaf F ⋙ CommGrpCat.toAddCommGrp
 
 /-- The natural `n`-th-power endomorphism of the units presheaf. -/
-def powerPresheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.powerPresheaf {C : Type v} [Category C]
     (F : C ⥤ Scheme.{u}) (n : ℕ) :
-    unitsPresheaf F ⟶ unitsPresheaf F :=
-  n • 𝟙 (unitsPresheaf F)
+    Stacks.AlgebraicGeometry.unitsPresheaf F ⟶ Stacks.AlgebraicGeometry.unitsPresheaf F :=
+  n • 𝟙 (Stacks.AlgebraicGeometry.unitsPresheaf F)
 
 /-- The sheaf of units, from the sheaf property of the units presheaf. -/
-def unitsSheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.unitsSheaf {C : Type v} [Category C]
     (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) : Sheaf J AddCommGrpCat.{u} :=
-  ⟨unitsPresheaf F, h⟩
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) : Sheaf J AddCommGrpCat.{u} :=
+  ⟨Stacks.AlgebraicGeometry.unitsPresheaf F, h⟩
 
 /-- The canonical `n`-th power map on the sheaf of units. -/
-def powerSheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.powerSheaf {C : Type v} [Category C]
     (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ) :
-    unitsSheaf J F h ⟶ unitsSheaf J F h :=
-  ObjectProperty.homMk (powerPresheaf F n)
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) (n : ℕ) :
+    Stacks.AlgebraicGeometry.unitsSheaf J F h ⟶ Stacks.AlgebraicGeometry.unitsSheaf J F h :=
+  ObjectProperty.homMk (Stacks.AlgebraicGeometry.powerPresheaf F n)
 
 /-- The sheaf of `n`-th roots of unity, canonically the kernel of the `n`-th power map on
 the sheaf of units. -/
 @[sga "4 IX 3.0", sga "4½ Arcata 2.2.4", sga "5 VI 3.2"]
-def rootsOfUnitySheaf {C : Type v} [Category C]
+def _root_.Stacks.AlgebraicGeometry.rootsOfUnitySheaf {C : Type v} [Category C]
     (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ) :
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) (n : ℕ) :
     Sheaf J AddCommGrpCat.{u} :=
-  Limits.kernel (powerSheaf J F h n)
+  Limits.kernel (Stacks.AlgebraicGeometry.powerSheaf J F h n)
 
 /-- The units in global sections form a sheaf for the fpqc topology on the schemes over a
 base: the functor is represented by the multiplicative group scheme over the base, and the
 fpqc topology is subcanonical. -/
 @[sga "4 IX 3.0" "partial", sga "4½ Arcata 2.2.2" "more general"]
-private theorem unitsPresheaf_isSheaf_fpqc (S : Scheme.{u}) :
+private theorem _root_.Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_fpqc (S : Scheme.{u}) :
     Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat) := by
-  let X : Over S := Scheme.asOver (multiplicativeGroupBaseChange S) S
+      (Stacks.AlgebraicGeometry.unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat) := by
+  let X : Over S := Scheme.asOver (Stacks.AlgebraicGeometry.multiplicativeGroupBaseChange S) S
   have hYon : Presheaf.IsSheaf (Scheme.fpqcTopology.over S) (yoneda.obj X) :=
     (CategoryTheory.isSheaf_iff_isSheaf_of_type (J := Scheme.fpqcTopology.over S)
       (yoneda.obj X)).2 <|
@@ -124,40 +124,40 @@ private theorem unitsPresheaf_isSheaf_fpqc (S : Scheme.{u}) :
     intro Y Z f
     ext g
     rfl
-  have eUnits : globalUnits S ⋙ CategoryTheory.forget GrpCat ≅
-      unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat := by
+  have eUnits : Stacks.AlgebraicGeometry.globalUnits S ⋙ CategoryTheory.forget GrpCat ≅
+      Stacks.AlgebraicGeometry.unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat := by
     refine NatIso.ofComponents (fun _ => Iso.refl _) ?_
     intro Y Z f
     ext g
     rfl
   exact (Presheaf.isSheaf_of_iso_iff eUnits).mp <|
-    (Presheaf.isSheaf_of_iso_iff (Functor.isoWhiskerRight (baseChangePointsIsoGlobalUnits S)
+    (Presheaf.isSheaf_of_iso_iff (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.baseChangePointsIsoGlobalUnits S)
       (CategoryTheory.forget GrpCat))).mp <| (Presheaf.isSheaf_of_iso_iff eYon).mp hYon
 
 /-- The units in global sections form a sheaf on a chosen small étale site: the fpqc sheaf
 property restricts along the continuous inclusion of the small étale site into the schemes
 over the base. -/
-theorem unitsPresheaf_isSheaf_smallEtale
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    Presheaf.IsSheaf (SmallEtale.topology B S hS)
-      (unitsPresheaf (SmallEtale.toScheme B S hS)) :=
+theorem _root_.Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_smallEtale
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+      (Stacks.AlgebraicGeometry.unitsPresheaf (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS)) :=
   Presheaf.isSheaf_of_isSheaf_comp _ _ (CategoryTheory.forget AddCommGrpCat) <|
-    isSheaf_chosenSmallEtale_of_isSheaf_fpqc B S hS
-      (unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat)
-      (unitsPresheaf_isSheaf_fpqc S)
+    Stacks.AlgebraicGeometry.isSheaf_chosenSmallEtale_of_isSheaf_fpqc B S hS
+      (Stacks.AlgebraicGeometry.unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat)
+      (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_fpqc S)
 
 end AlgebraicGeometry
 
 namespace Stacks.Sites
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (S : Scheme.{u})
 
 /-- The presheaf of types of invertible global functions on the schemes over `S`.  It is the
 underlying presheaf of types of `𝐆_m` on the schemes over `S`. -/
 abbrev globalUnitsOver : (Over S)ᵒᵖ ⥤ Type u :=
-  unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat
+  AlgebraicGeometry.unitsPresheaf (Over.forget S) ⋙ CategoryTheory.forget AddCommGrpCat
 
 /-- Invertible global functions on the schemes over `S` are a sheaf of types for the fpqc
 topology induced on `Over S`: the functor is represented by the multiplicative group scheme
@@ -165,7 +165,7 @@ over `S`, and the fpqc topology is subcanonical. -/
 @[sga "4 IX 3.0" "partial", sga "4½ Arcata 2.2.2" "more general"]
 theorem isSheaf_fpqcOver_globalUnits :
     Presheaf.IsSheaf (Scheme.fpqcTopology.over S) (globalUnitsOver S) :=
-  unitsPresheaf_isSheaf_fpqc S
+  AlgebraicGeometry.unitsPresheaf_isSheaf_fpqc S
 
 end Stacks.Sites
 

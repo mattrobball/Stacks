@@ -46,7 +46,7 @@ immediately to the affine case and then `f^! = f_new^!` by Lemma 0AUE" of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -58,23 +58,23 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std comparison plusCoh pull
   stdMonoidal stdSymmetric stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed
+open _root_.CategoryTheory.MonoidalClosed
 
 /-- `H^i` at the standard model commutes with restriction to an open. -/
 def homologyPullIsoOfDegree {X : Scheme.{u}} (V : X.Opens) (K : Std X) (i : ℤ) :
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) i).obj ((pull V.ι).obj K) ≅
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) i).obj ((pull V.ι).obj K) ≅
       ((@DerivedCategory.homologyFunctor X.Modules _ _
-        (PerfectApproximation.standardModel X) i).obj K).restrict V.ι :=
-  letI := PerfectApproximation.standardModel X
-  letI := PerfectApproximation.standardModel V.toScheme
+        (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj K).restrict V.ι :=
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme
   (DerivedCategory.homologyFunctor V.toScheme.Modules i).mapIso
-      ((Scheme.Modules.derivedRestrictIsoDerivedPullback V.ι).app K).symm ≪≫
-    ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryHomologyIso i).app K
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback V.ι).app K).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor V.ι) i)).app K
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} (f : X ⟶ Y) {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -103,7 +103,7 @@ def newShriekStructureSheafRestrictIso (V : X.Opens) (hV : IsShriekable (V.ι �
   haveI := hq.source_noetherian
   (fNewShriekRestrictIso V.ι f (V.ι ≫ f) rfl (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).app
       (structureStd Y) ≪≫
-    (Functor.isoWhiskerLeft ((dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
+    (Functor.isoWhiskerLeft ((CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
       (dualIntoMapIso (stdComplexRestrictIso c 𝒦X V).symm)).app (structureStd Y) ≪≫
     ((upperShriekStdIsoFNewShriek c (comp_structure_ι hpe V) hωS hV (𝒦X.restrict V) 𝒦Y).app
       ⟨structureStd Y, plusCoh_structureStd Y⟩).symm
@@ -112,27 +112,27 @@ def newShriekStructureSheafRestrictIso (V : X.Opens) (hV : IsShriekable (V.ι �
 def upperShriekStdStructureHomologyIso (V : X.Opens) (hV : IsShriekable (V.ι ≫ f)) (i : ℤ) :
     haveI := hq.source_noetherian
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) i).obj
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) i).obj
         ((UpperShriekDuality.upperShriekStd (ftsHomSelf hV) (c _ hV)).obj
           ⟨structureStd Y, plusCoh_structureStd Y⟩) ≅
       (DerivedCategory.homologyFunctor (ftsOf (V.ι ≫ f) hV.separatedFiniteType).left.Modules i).obj
         (relativeDualizingComplexObj (ftsHomSelf hV) (c _ hV)) :=
   haveI := hq.source_noetherian
-  (PerfectApproximation.homologyStandardIso _ i).symm
+  (AlgebraicGeometry.PerfectApproximation.homologyStandardIso _ i).symm
 
 /-- **The cohomology sheaves of `f_new^! 𝒪_Y` on an open separated over the target.** For an
 open `V ⊆ X` with `V → Y` separated, `H^i(f_new^! 𝒪_Y)|_V ≅ H^i((V → Y)^! 𝒪_Y)`, the right hand
 side at the locally small model. -/
 def newShriekHomologyRestrictIso (V : X.Opens) (hV : IsShriekable (V.ι ≫ f)) (i : ℤ) :
     haveI := hq.source_noetherian
-    ((@DerivedCategory.homologyFunctor X.Modules _ _ (PerfectApproximation.standardModel X)
+    ((@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel X)
         i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)).restrict V.ι ≅
       (DerivedCategory.homologyFunctor (ftsOf (V.ι ≫ f) hV.separatedFiniteType).left.Modules i).obj
         (relativeDualizingComplexObj (ftsHomSelf hV) (c _ hV)) :=
   haveI := hq.source_noetherian
   (homologyPullIsoOfDegree V _ i).symm ≪≫
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) i).mapIso
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) i).mapIso
         (newShriekStructureSheafRestrictIso c 𝒦X 𝒦Y hpe hωS V hV) ≪≫
     upperShriekStdStructureHomologyIso c (hq := hq) V hV i
 
@@ -143,14 +143,14 @@ theorem nontrivial_stalk_homology_newShriek_iff (V : X.Opens) (hV : IsShriekable
     (i : ℤ) (x : V.toScheme) :
     haveI := hq.source_noetherian
     Nontrivial (((@DerivedCategory.homologyFunctor X.Modules _ _
-        (PerfectApproximation.standardModel X) i).obj
+        (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
           (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk (V.ι x)) ↔
       Nontrivial (((DerivedCategory.homologyFunctor
         (ftsOf (V.ι ≫ f) hV.separatedFiniteType).left.Modules i).obj
           (relativeDualizingComplexObj (ftsHomSelf hV) (c _ hV))).presheaf.stalk x) := by
   have := hq.source_noetherian
   let F := (@DerivedCategory.homologyFunctor X.Modules _ _
-    (PerfectApproximation.standardModel X) i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)
+    (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)
   have e₁ : ((Scheme.Modules.restrictFunctor V.ι).obj F).presheaf.stalk x ≅
       F.presheaf.stalk (V.ι x) :=
     (Scheme.Modules.restrictStalkNatIso V.ι x).app F

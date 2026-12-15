@@ -94,11 +94,13 @@ the scheme-level section bring into scope.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 /-! ### The centre of `ModuleCat R`, read on morphisms -/
 
@@ -161,7 +163,7 @@ theorem ringEquivOfEquivalence_congr
 /-- An invertible module is a two-sided tensor inverse in `ModuleCat`, its inverse being its
 dual. -/
 noncomputable def hasInverse_of_invertible (B : Type u) [CommRing B] (L : ModuleCat.{u} B)
-    [Module.Invertible B L] : HasInverse L where
+    [Module.Invertible B L] : CategoryTheory.MonoidalCategory.HasInverse L where
   inv := ModuleCat.of B (Module.Dual B L)
   isoLeft := (TensorProduct.comm B L (Module.Dual B L) ≪≫ₗ
     Module.Invertible.linearEquiv B L).toModuleIso
@@ -310,12 +312,13 @@ theorem eq_of_iso_extendScalars_comp_tensorRight
 end ModuleCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-variable {W X : Scheme.{u}} [IsAffine W] [IsAffine X]
+variable {W X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine X]
 
 /-! ### Pullback along a morphism of affine schemes is extension of scalars -/
 
@@ -329,20 +332,20 @@ isomorphism was the comparison of `g` with the induced morphism of spectra, and 
 noncomputable def pullbackCompAffineQuasicoherentEquivOfHom (g : W ⟶ X) :
     ((affineQuasicoherentModulesEquiv X).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf)) ⋙
-        Scheme.Modules.pullback g ≅
+        AlgebraicGeometry.Scheme.Modules.pullback g ≅
       ModuleCat.extendScalars g.appTop.hom ⋙
         (affineQuasicoherentModulesEquiv W).functor ⋙
           ObjectProperty.ι (SheafOfModules.isQuasicoherent W.ringCatSheaf) :=
   Functor.isoWhiskerRight (affineQuasicoherentModulesEquivCompι X)
-      (Scheme.Modules.pullback g) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackComp g X.isoSpec.hom) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackCongr (Scheme.isoSpec_hom_naturality g).symm) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackComp W.isoSpec.hom (Spec.map g.appTop)).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp g X.isoSpec.hom) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Scheme.isoSpec_hom_naturality g).symm) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp W.isoSpec.hom (AlgebraicGeometry.Spec.map g.appTop)).symm ≪≫
     Functor.isoWhiskerRight (extendScalarsCompTildeIso g.appTop).symm
-      (Scheme.Modules.pullback W.isoSpec.hom) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback W.isoSpec.hom) ≪≫
     Functor.isoWhiskerLeft (ModuleCat.extendScalars g.appTop.hom)
       (affineQuasicoherentModulesEquivCompι W).symm
 
@@ -359,7 +362,7 @@ noncomputable def extendScalarsCompAffineQuasicoherentEquivOfHom (g : W ⟶ X) :
 
 /-- Read through the affine comparison, `AlgebraicGeometry.affineTensorFunctor` is tensoring
 with the module itself: the comparison cancels against its own unit. -/
-noncomputable def affineQuasicoherentEquivCompAffineTensor (W : Scheme.{u}) [IsAffine W]
+noncomputable def affineQuasicoherentEquivCompAffineTensor (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W]
     (L : ModuleCat.{u} Γ(W, ⊤)) :
     (affineQuasicoherentModulesEquiv W).functor ⋙ affineTensorFunctor W L ≅
       tensorRight L ⋙ (affineQuasicoherentModulesEquiv W).functor :=
@@ -384,7 +387,7 @@ theorem eq_of_iso_quasicoherentPullbackAffineTensor (g g' : W ⟶ X)
     (i : quasicoherentPullback g ⋙ affineTensorFunctor W L ≅
       quasicoherentPullback g' ⋙ affineTensorFunctor W M) :
     g = g' := by
-  refine ext_of_isAffine (CommRingCat.hom_ext ?_)
+  refine AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext ?_)
   refine ModuleCat.eq_of_iso_extendScalars_comp_tensorRight Γ(X, ⊤) Γ(W, ⊤)
     g.appTop.hom g'.appTop.hom L M ?_
   refine Functor.fullyFaithfulCancelRight (affineQuasicoherentModulesEquiv W).functor ?_
@@ -411,9 +414,9 @@ them. -/
 theorem eq_of_iso_pullbackTensorFunctor (g g' : W ⟶ X)
     (L M : ModuleCat.{u} Γ(W, ⊤)) [Module.Invertible Γ(W, ⊤) M]
     (i : pullbackTensorFunctor g ((Stacks.RingedSpace.pullbackFunctor
-          W.isoSpec.hom.toLRSHom.toShHom).obj (tilde L)) ≅
+          W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L)) ≅
         pullbackTensorFunctor g' ((Stacks.RingedSpace.pullbackFunctor
-          W.isoSpec.hom.toLRSHom.toShHom).obj (tilde M))) :
+          W.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde M))) :
     g = g' := by
   refine eq_of_iso_quasicoherentPullbackAffineTensor g g' L M ?_
   refine Functor.fullyFaithfulCancelRight
@@ -423,3 +426,4 @@ theorem eq_of_iso_pullbackTensorFunctor (g g' : W ⟶ X)
     (Functor.isoWhiskerLeft (quasicoherentPullback g') (affineTensorFunctorCompι W M)).symm
 
 end AlgebraicGeometry
+end Stacks

@@ -50,11 +50,13 @@ shift being inserted so that both sides have the same type.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {D : Type*} [Category* D] {P₁ P₂ : ObjectProperty D}
 
@@ -81,6 +83,7 @@ instance isClosedUnderColimitsOfShape_inf (J : Type*) [Category* J]
 end CategoryTheory.ObjectProperty
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -89,19 +92,19 @@ section lift
 variable (P : ObjectProperty (CochainComplex C ℤ))
   [PreservesFiniteLimits P.ι] [PreservesFiniteColimits P.ι]
   (P' : ObjectProperty (DerivedCategory C)) [P'.IsTriangulated]
-  (hP : ∀ K : P.FullSubcategory, P' (Q.obj K.obj))
+  (hP : ∀ K : P.FullSubcategory, P' (DerivedCategory.Q.obj K.obj))
 
 /-- The connecting morphism of the restriction `P ⥤ P'` of `Q`: the unique morphism of `P'`
 whose image in `D(𝒜)` is `DerivedCategory.triangleOfSESδ = -p ∘ q⁻¹`. -/
 noncomputable def liftδ {S : ShortComplex P.FullSubcategory} (hS : S.ShortExact) :
-    (P'.lift (P.ι ⋙ Q) hP).obj S.X₃ ⟶ ((P'.lift (P.ι ⋙ Q) hP).obj S.X₁)⟦(1 : ℤ)⟧ :=
-  P'.fullyFaithfulι.preimage (triangleOfSESδ (hS.map_of_exact P.ι) ≫
-    (P'.ι.commShiftIso (1 : ℤ)).inv.app ((P'.lift (P.ι ⋙ Q) hP).obj S.X₁))
+    (P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S.X₃ ⟶ ((P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S.X₁)⟦(1 : ℤ)⟧ :=
+  P'.fullyFaithfulι.preimage (DerivedCategory.triangleOfSESδ (hS.map_of_exact P.ι) ≫
+    (P'.ι.commShiftIso (1 : ℤ)).inv.app ((P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S.X₁))
 
 lemma ι_map_liftδ {S : ShortComplex P.FullSubcategory} (hS : S.ShortExact) :
     P'.ι.map (liftδ P P' hP hS) ≫
-        (P'.ι.commShiftIso (1 : ℤ)).hom.app ((P'.lift (P.ι ⋙ Q) hP).obj S.X₁) =
-      triangleOfSESδ (hS.map_of_exact P.ι) := by
+        (P'.ι.commShiftIso (1 : ℤ)).hom.app ((P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S.X₁) =
+      DerivedCategory.triangleOfSESδ (hS.map_of_exact P.ι) := by
   simp [liftδ]
 
 /-- **The restriction of the canonical `δ`-functor.** Let `P` be a property of cochain complexes
@@ -110,17 +113,17 @@ into `Comp(𝒜)` is exact), and let `P'` be a triangulated subcategory of `D(�
 image of `P` under `Q`. Then the restriction `P ⥤ P'` of `Q` has a `δ`-functor structure whose
 connecting morphism has image `DerivedCategory.triangleOfSESδ = -p ∘ q⁻¹` in `D(𝒜)`. -/
 theorem exists_deltaFunctorStructure_lift_δ_eq :
-    ∃ h : Functor.DeltaFunctorStructure P.FullSubcategory P'.FullSubcategory
-        (P'.lift (P.ι ⋙ Q) hP),
+    ∃ h : CategoryTheory.Functor.DeltaFunctorStructure P.FullSubcategory P'.FullSubcategory
+        (P'.lift (P.ι ⋙ DerivedCategory.Q) hP),
       ∀ {S : ShortComplex P.FullSubcategory} (hS : S.ShortExact),
         P'.ι.map (h.δ hS) ≫
-            (P'.ι.commShiftIso (1 : ℤ)).hom.app ((P'.lift (P.ι ⋙ Q) hP).obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact P.ι) := by
-  refine ⟨Functor.DeltaFunctorStructure.mk (liftδ P P' hP) ?_ ?_,
+            (P'.ι.commShiftIso (1 : ℤ)).hom.app ((P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact P.ι) := by
+  refine ⟨CategoryTheory.Functor.DeltaFunctorStructure.mk (liftδ P P' hP) ?_ ?_,
     fun hS ↦ ι_map_liftδ P P' hP hS⟩
   · intro S hS
     rw [← P'.ι.map_distinguished_iff]
-    refine isomorphic_distinguished _ (triangleOfSES_distinguished (hS.map_of_exact P.ι)) _
+    refine isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished (hS.map_of_exact P.ι)) _
       (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_)
     · exact (comp_id _).trans (id_comp _).symm
     · exact (comp_id _).trans (id_comp _).symm
@@ -130,9 +133,9 @@ theorem exists_deltaFunctorStructure_lift_δ_eq :
   · intro S₁ S₂ h₁ h₂ φ
     apply P'.fullyFaithfulι.map_injective
     rw [← cancel_mono ((P'.ι.commShiftIso (1 : ℤ)).hom.app
-      ((P'.lift (P.ι ⋙ Q) hP).obj S₂.X₁)), Functor.map_comp, Functor.map_comp, assoc, assoc,
+      ((P'.lift (P.ι ⋙ DerivedCategory.Q) hP).obj S₂.X₁)), Functor.map_comp, Functor.map_comp, assoc, assoc,
       Functor.commShiftIso_hom_naturality, ι_map_liftδ, ← assoc, ι_map_liftδ]
-    exact triangleOfSESδ_naturality (h₁.map_of_exact P.ι) (h₂.map_of_exact P.ι)
+    exact DerivedCategory.triangleOfSESδ_naturality (h₁.map_of_exact P.ι) (h₂.map_of_exact P.ι)
       (P.ι.mapShortComplex.map φ)
 
 end lift
@@ -169,33 +172,33 @@ noncomputable def Bounded.Q :
 below complexes to the bounded below derived category has a `δ`-functor structure whose
 connecting morphism has image `-p ∘ q⁻¹ = DerivedCategory.triangleOfSESδ` in `D(𝒜)`. -/
 theorem Plus.exists_deltaFunctorStructure_δ_eq :
-    ∃ h : Functor.DeltaFunctorStructure (CochainComplex.Plus C) (DerivedCategory.Plus C) Plus.Q,
+    ∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex.Plus C) (DerivedCategory.Plus C) DerivedCategory.Plus.Q,
       ∀ {S : ShortComplex (CochainComplex.Plus C)} (hS : S.ShortExact),
-        Plus.ι.map (h.δ hS) ≫ (Plus.ι.commShiftIso (1 : ℤ)).hom.app (Plus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.Plus.ι C)) :=
+        DerivedCategory.Plus.ι.map (h.δ hS) ≫ (DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Plus.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.Plus.ι C)) :=
   exists_deltaFunctorStructure_lift_δ_eq (CochainComplex.plus C) _ _
 
 /-- **Stacks 0152 for `Comp⁻(𝒜) ⥤ D⁻(𝒜)`.** The functor `DerivedCategory.Minus.Q` from bounded
 above complexes to the bounded above derived category has a `δ`-functor structure whose
 connecting morphism has image `-p ∘ q⁻¹ = DerivedCategory.triangleOfSESδ` in `D(𝒜)`. -/
 theorem Minus.exists_deltaFunctorStructure_δ_eq :
-    ∃ h : Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
+    ∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
       ∀ {S : ShortComplex (CochainComplex.Minus C)} (hS : S.ShortExact),
-        Minus.ι.map (h.δ hS) ≫ (Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C)) :=
+        DerivedCategory.Minus.ι.map (h.δ hS) ≫ (DerivedCategory.Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C)) :=
   exists_deltaFunctorStructure_lift_δ_eq (CochainComplex.minus C) _ _
 
 /-- **Stacks 0152 for `Compᵇ(𝒜) ⥤ Dᵇ(𝒜)`.** The functor `DerivedCategory.Bounded.Q` from bounded
 complexes to the bounded derived category has a `δ`-functor structure whose connecting morphism
 has image `-p ∘ q⁻¹ = DerivedCategory.triangleOfSESδ` in `D(𝒜)`. -/
 theorem Bounded.exists_deltaFunctorStructure_δ_eq :
-    ∃ h : Functor.DeltaFunctorStructure
+    ∃ h : CategoryTheory.Functor.DeltaFunctorStructure
         (CochainComplex.plus C ⊓ CochainComplex.minus C).FullSubcategory
         (DerivedCategory.Bounded C) Bounded.Q,
       ∀ {S : ShortComplex (CochainComplex.plus C ⊓ CochainComplex.minus C).FullSubcategory}
         (hS : S.ShortExact),
-        Bounded.ι.map (h.δ hS) ≫ (Bounded.ι.commShiftIso (1 : ℤ)).hom.app (Bounded.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.plus C ⊓ CochainComplex.minus C).ι) :=
+        DerivedCategory.Bounded.ι.map (h.δ hS) ≫ (DerivedCategory.Bounded.ι.commShiftIso (1 : ℤ)).hom.app (Bounded.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.plus C ⊓ CochainComplex.minus C).ι) :=
   exists_deltaFunctorStructure_lift_δ_eq (CochainComplex.plus C ⊓ CochainComplex.minus C) _ _
 
 /-- **The canonical `δ`-functors** ([Stacks, Tag 0152]). Let `𝒜` be an abelian category. Each of
@@ -205,25 +208,26 @@ sequence `0 → A^• → B^• → C^• → 0` is `δ = -p ∘ q⁻¹ = Derive
 three bounded variants: its image in `D(𝒜)` under the fully faithful inclusion is). -/
 @[stacks 0152]
 theorem exists_deltaFunctorStructure_δ_eq_and_plus_minus_bounded :
-    (∃ h : Functor.DeltaFunctorStructure (CochainComplex C ℤ) (DerivedCategory C) Q,
+    (∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex C ℤ) (DerivedCategory C) DerivedCategory.Q,
       ∀ {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact),
-        h.δ hS = triangleOfSESδ hS) ∧
-    (∃ h : Functor.DeltaFunctorStructure (CochainComplex.Plus C) (DerivedCategory.Plus C) Plus.Q,
+        h.δ hS = DerivedCategory.triangleOfSESδ hS) ∧
+    (∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex.Plus C) (DerivedCategory.Plus C) DerivedCategory.Plus.Q,
       ∀ {S : ShortComplex (CochainComplex.Plus C)} (hS : S.ShortExact),
-        Plus.ι.map (h.δ hS) ≫ (Plus.ι.commShiftIso (1 : ℤ)).hom.app (Plus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.Plus.ι C))) ∧
-    (∃ h : Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
+        DerivedCategory.Plus.ι.map (h.δ hS) ≫ (DerivedCategory.Plus.ι.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Plus.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.Plus.ι C))) ∧
+    (∃ h : CategoryTheory.Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
       ∀ {S : ShortComplex (CochainComplex.Minus C)} (hS : S.ShortExact),
-        Minus.ι.map (h.δ hS) ≫ (Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C))) ∧
-    (∃ h : Functor.DeltaFunctorStructure
+        DerivedCategory.Minus.ι.map (h.δ hS) ≫ (DerivedCategory.Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C))) ∧
+    (∃ h : CategoryTheory.Functor.DeltaFunctorStructure
         (CochainComplex.plus C ⊓ CochainComplex.minus C).FullSubcategory
         (DerivedCategory.Bounded C) Bounded.Q,
       ∀ {S : ShortComplex (CochainComplex.plus C ⊓ CochainComplex.minus C).FullSubcategory}
         (hS : S.ShortExact),
-        Bounded.ι.map (h.δ hS) ≫ (Bounded.ι.commShiftIso (1 : ℤ)).hom.app (Bounded.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.plus C ⊓ CochainComplex.minus C).ι)) :=
+        DerivedCategory.Bounded.ι.map (h.δ hS) ≫ (DerivedCategory.Bounded.ι.commShiftIso (1 : ℤ)).hom.app (Bounded.Q.obj S.X₁) =
+          DerivedCategory.triangleOfSESδ (hS.map_of_exact (CochainComplex.plus C ⊓ CochainComplex.minus C).ι)) :=
   ⟨DerivedCategory.exists_deltaFunctorStructure_δ_eq C, Plus.exists_deltaFunctorStructure_δ_eq,
     Minus.exists_deltaFunctorStructure_δ_eq, Bounded.exists_deltaFunctorStructure_δ_eq⟩
 
 end DerivedCategory
+end Stacks

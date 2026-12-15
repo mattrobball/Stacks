@@ -77,11 +77,13 @@ stated under the source's hypothesis of quasi-coherence.
 * [Stacks, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v m
 
@@ -97,7 +99,7 @@ raised universe gives a finite `SheafOfModules.Presentation`, which is one in th
 universe. -/
 theorem hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
     (M : SheafOfModules.{m} R) :
-    M.HasFiniteGlobalPresentation ↔ M.IsFinitelyPresentedByGlobalSections := by
+    (HasFiniteGlobalPresentation M) ↔ (IsFinitelyPresentedByGlobalSections M) := by
   let : HasSheafify J AddCommGrpCat.{m} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -105,7 +107,7 @@ theorem hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
     exact Stacks.SheafOfModules.isFinitelyPresentedByGlobalSections_of_presentation (P := p)
   · obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := h
     let : HasSheafify J AddCommGrpCat.{max u v m} :=
-      GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, u} J
     let : J.WEqualsLocallyBijective AddCommGrpCat.{max u v m} :=
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m, u, v} J
     let U := uliftForPresentationFunctor.{u, v, m, m, max u v m} (R := R)
@@ -124,25 +126,26 @@ end SheafOfModules
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite global presentation of `𝓕` on `S` transfers to `M` as soon as the single-universe
 renderings correspond. -/
 private theorem hasFiniteGlobalPresentation_iff_of_isFinitelyPresentedByGlobalSections
-    {S : Scheme.{u}} (𝓕 : S.Modules) {C : Type*} [Category C] {J : GrothendieckTopology C}
+    {S : AlgebraicGeometry.Scheme.{u}} (𝓕 : S.Modules) {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} [HasWeakSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {M : SheafOfModules.{u} R}
     (h : SheafOfModules.IsFinitelyPresentedByGlobalSections (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.IsFinitelyPresentedByGlobalSections M) :
     SheafOfModules.HasFiniteGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.HasFiniteGlobalPresentation M :=
-  (_root_.SheafOfModules.hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
+  (Stacks.SheafOfModules.hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
     _).trans (h.trans
-      (_root_.SheafOfModules.hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
+      (Stacks.SheafOfModules.hasFiniteGlobalPresentation_iff_isFinitelyPresentedByGlobalSections
         _).symm)
 
 section Big
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, having a global finite presentation, big Zariski site.**  A
 quasi-coherent `𝒪_S`-module `𝓕` has a global finite presentation if and only if `𝓕^a` has one on
@@ -216,7 +219,7 @@ quasi-coherent `𝒪_S`-module `𝓕` has a global finite presentation if and on
 `S_Zar`. -/
 @[stacks 05VG "having a global finite presentation, small site S_Zar"]
 theorem hasFiniteGlobalPresentation_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.HasFiniteGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.HasFiniteGlobalPresentation
         ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -228,7 +231,7 @@ quasi-coherent `𝒪_S`-module `𝓕` has a global finite presentation if and on
 `S_étale`. -/
 @[stacks 05VG "having a global finite presentation, small site S_étale"]
 theorem hasFiniteGlobalPresentation_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
     SheafOfModules.HasFiniteGlobalPresentation (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.HasFiniteGlobalPresentation
         ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -237,7 +240,7 @@ theorem hasFiniteGlobalPresentation_iff_smallEtaleAssociatedModule (B : BigEtale
 
 section SmallFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, having a global finite presentation, small smooth site.**  A
 quasi-coherent `𝒪_S`-module `𝓕` has a global finite presentation if and only if `𝓕^a` has one on
@@ -283,3 +286,4 @@ end SmallFlat
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

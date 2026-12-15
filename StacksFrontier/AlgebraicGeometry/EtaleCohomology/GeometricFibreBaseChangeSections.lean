@@ -489,16 +489,16 @@ open Stacks.EtaleCohomology
 
 section Fibre
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 /-- The canonical morphism from the geometric fibre to the base change to the strict
 henselization lies over the strict henselization: its second projection is the structure morphism
 of the fibre followed by the canonical lift of the geometric point. -/
-theorem geometricFibreToStrictHenselizationBaseChange_comp_toStrictHenselization :
-    geometricFibreToStrictHenselizationBaseChange B hS f s ≫
-        strictHenselizationBaseChangeToStrictHenselization B hS f s =
-      geometricFibreToPoint f s ≫ geometricPointToStrictHenselization B S hS s :=
+theorem _root_.Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toStrictHenselization :
+    Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s =
+      Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS s :=
   pullback.lift_snd _ _ _
 
 /-- For `f : X ⟶ S` a morphism of schemes, `s` a geometric point of `S` and `F` an abelian sheaf
@@ -514,79 +514,79 @@ on `s` of the inverse image, the base change map
 `Stacks.EtaleCohomology.smallEtaleBaseChangeAb` of the square, and the identification
 `Stacks.EtaleCohomology.smallEtalePushforwardGammaIsoAb` of global sections of a direct image
 with the global sections upstairs. -/
-theorem pushforwardStalkToStrictHenselizationSectionsAb_comp_fibreRestrictionAb :
-    pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
-        smallEtaleSectionsRestrictionAb (strictHenselizationBaseChangeToSource B hS f s)
-          (geometricFibreToStrictHenselizationBaseChange B hS f s)
-          (geometricFibreToSource f s)
-          (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s) =
+theorem _root_.Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_comp_fibreRestrictionAb :
+    Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
+        smallEtaleSectionsRestrictionAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)
+          (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)
+          (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
+          (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s) =
       Functor.whiskerLeft (smallEtalePushforwardAb f)
-          (geometricStalkToPullbackSectionsAb s.hom) ≫
+          (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb s.hom) ≫
         Functor.whiskerRight
-          (smallEtaleBaseChangeAb s.hom f (geometricFibreToPoint f s)
-            (geometricFibreToSource f s) pullback.condition.symm)
+          (smallEtaleBaseChangeAb s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+            (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm)
           (Sheaf.Γ (smallEtaleTopology s.source) Ab.{u + 1}) ≫
-        Functor.whiskerLeft (smallEtalePullbackAb (geometricFibreToSource f s))
-          (smallEtalePushforwardGammaIsoAb (geometricFibreToPoint f s)).hom := by
+        Functor.whiskerLeft (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+          (smallEtalePushforwardGammaIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).hom := by
   refine NatTrans.ext (funext fun F => ?_)
-  refine smallEtaleStalkAb_hom_ext s.hom ((smallEtalePushforwardAb f).obj F) fun W v => ?_
-  have hρcond : (geometricFibreToPoint f s ≫ v.left) ≫ W.hom =
-      geometricFibreToSource f s ≫ f :=
+  refine Stacks.AlgebraicGeometry.smallEtaleStalkAb_hom_ext s.hom ((smallEtalePushforwardAb f).obj F) fun W v => ?_
+  have hρcond : (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left) ≫ W.hom =
+      Stacks.AlgebraicGeometry.geometricFibreToSource f s ≫ f :=
     (Category.assoc _ _ _).trans
-      ((congrArg (fun y : s.source ⟶ S => geometricFibreToPoint f s ≫ y) (Over.w v)).trans
+      ((congrArg (fun y : s.source ⟶ S => Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ y) (Over.w v)).trans
         pullback.condition.symm)
-  have hρfst : pullback.lift (geometricFibreToPoint f s ≫ v.left)
-        (geometricFibreToSource f s) hρcond ≫ pullback.fst W.hom f =
-      geometricFibreToPoint f s ≫ v.left := pullback.lift_fst _ _ _
-  have hρsnd : pullback.lift (geometricFibreToPoint f s ≫ v.left)
-        (geometricFibreToSource f s) hρcond ≫ ((smallEtaleBaseChange f).obj W).hom =
-      geometricFibreToSource f s := pullback.lift_snd _ _ _
-  have hliftfst : strictHenselizationBaseChangeEtaleLift B hS f s W v ≫ pullback.fst W.hom f =
-      strictHenselizationBaseChangeToStrictHenselization B hS f s ≫
-        strictHenselizationNeighborhoodLift B S hS s W v := pullback.lift_fst _ _ _
-  have hliftsnd : strictHenselizationBaseChangeEtaleLift B hS f s W v ≫
+  have hρfst : pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond ≫ pullback.fst W.hom f =
+      Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left := pullback.lift_fst _ _ _
+  have hρsnd : pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond ≫ ((smallEtaleBaseChange f).obj W).hom =
+      Stacks.AlgebraicGeometry.geometricFibreToSource f s := pullback.lift_snd _ _ _
+  have hliftfst : Stacks.AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS f s W v ≫ pullback.fst W.hom f =
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s W v := pullback.lift_fst _ _ _
+  have hliftsnd : Stacks.AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS f s W v ≫
         ((smallEtaleBaseChange f).obj W).hom =
-      strictHenselizationBaseChangeToSource B hS f s := pullback.lift_snd _ _ _
-  have hcr : geometricFibreToStrictHenselizationBaseChange B hS f s ≫
-        strictHenselizationBaseChangeEtaleLift B hS f s W v =
-      pullback.lift (geometricFibreToPoint f s ≫ v.left)
-        (geometricFibreToSource f s) hρcond := by
+      Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s := pullback.lift_snd _ _ _
+  have hcr : Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS f s W v =
+      pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond := by
     refine pullback.hom_ext ?_ ?_
     · exact comp_fst_chain hliftfst
-        (geometricFibreToStrictHenselizationBaseChange_comp_toStrictHenselization B hS f s)
-        (geometricPointToStrictHenselization_comp_neighborhoodLift B S hS s W v) hρfst
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toStrictHenselization B hS f s)
+        (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift B S hS s W v) hρfst
     · exact comp_snd_chain hliftsnd
-        (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s) hρsnd
-  have hlhs := pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hS f s W v F
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s) hρsnd
+  have hlhs := Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_toPresheafFiber B hS f s W v F
   have hfinal := congrArg (fun φ => NatTrans.app φ F)
     (Stacks.EtaleCohomology.smallEtaleSectionsPullbackAb_comp_sectionsRestrictionAb
-      (strictHenselizationBaseChangeToSource B hS f s) ((smallEtaleBaseChange f).obj W)
-      (geometricFibreToStrictHenselizationBaseChange B hS f s) (geometricFibreToSource f s)
-      (strictHenselizationBaseChangeEtaleLift B hS f s W v) hliftsnd
-      (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s)
-      (pullback.lift (geometricFibreToPoint f s ≫ v.left)
-        (geometricFibreToSource f s) hρcond) hρsnd hcr)
-  have hgerm := geometricStalkToPullbackSectionsAb_toPresheafFiber s.hom
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s) ((smallEtaleBaseChange f).obj W)
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s) (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift B hS f s W v) hliftsnd
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s)
+      (pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond) hρsnd hcr)
+  have hgerm := Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb_toPresheafFiber s.hom
     ((smallEtalePushforwardAb f).obj F) W v
   have hbc := congrArg (fun φ => NatTrans.app φ F)
     (Stacks.EtaleCohomology.smallEtaleSectionsPullbackAb_comp_smallEtaleBaseChangeAb s.hom f
-      (geometricFibreToPoint f s) (geometricFibreToSource f s) pullback.condition.symm W
+      (Stacks.AlgebraicGeometry.geometricFibreToPoint f s) (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm W
       v.left (Over.w v)
-      (pullback.lift (geometricFibreToPoint f s ≫ v.left)
-        (geometricFibreToSource f s) hρcond) hρsnd hρfst)
-  refine Eq.trans (b := (smallEtaleSectionsPullbackAb (geometricFibreToSource f s)
+      (pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond) hρsnd hρfst)
+  refine Eq.trans (b := (smallEtaleSectionsPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
     ((smallEtaleBaseChange f).obj W)
-    (pullback.lift (geometricFibreToPoint f s ≫ v.left)
-      (geometricFibreToSource f s) hρcond) hρsnd).app F) ?_ ?_
+    (pullback.lift (Stacks.AlgebraicGeometry.geometricFibreToPoint f s ≫ v.left)
+      (Stacks.AlgebraicGeometry.geometricFibreToSource f s) hρcond) hρsnd).app F) ?_ ?_
   · exact germ_comp₂ _
-      ((pushforwardStalkToStrictHenselizationSectionsAb B hS f s).app F)
-      ((smallEtaleSectionsRestrictionAb (strictHenselizationBaseChangeToSource B hS f s)
-        (geometricFibreToStrictHenselizationBaseChange B hS f s)
-        (geometricFibreToSource f s)
-        (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s)).app F)
+      ((Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s).app F)
+      ((smallEtaleSectionsRestrictionAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f s)).app F)
       hlhs hfinal
   · exact (germ_comp₂ _
-      ((geometricStalkToPullbackSectionsAb s.hom).app ((smallEtalePushforwardAb f).obj F)) _
+      ((Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb s.hom).app ((smallEtalePushforwardAb f).obj F)) _
       hgerm hbc).symm
 
 end Fibre

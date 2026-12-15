@@ -42,8 +42,8 @@ forms (`Stacks.LogPoles.leibniz_algebra`), and `t` is a nonzerodivisor on the fo
 
 open CategoryTheory Opposite TopologicalSpace
 
-attribute [local instance] AlgebraicGeometry.SheafOfModules.gradedFormsGOne
-  AlgebraicGeometry.SheafOfModules.gradedFormsGMul AlgebraicGeometry.SheafOfModules.gradedFormsGRing
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGOne
+  Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGMul Stacks.AlgebraicGeometry.SheafOfModules.gradedFormsGRing
 
 universe u
 
@@ -89,69 +89,69 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
 
 /-- A form with logarithmic poles, read in another, equal, degree. -/
-abbrev logFormsCast {m n : ℕ} (h : m = n) {W : X.Opens}
-    (φ : (logPolesForms f I m).val.obj (op W)) : (logPolesForms f I n).val.obj (op W) :=
-  _root_.SheafOfModules.gradedCast (fun k => (logPolesForms f I k).val.obj (op W)) h φ
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast {m n : ℕ} (h : m = n) {W : X.Opens}
+    (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I n).val.obj (op W) :=
+  Stacks.SheafOfModules.gradedCast (fun k => (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I k).val.obj (op W)) h φ
 
 /-- Reading a form with logarithmic poles in an equal degree does not change its value at a local
 section, as an element of the ring of all forms. -/
-theorem totForm_logEval_logFormsCast {m n : ℕ} (h : m = n) {W : X.Opens}
-    (φ : (logPolesForms f I m).val.obj (op W)) {W' : X.Opens} (hW' : W' ≤ W)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.totForm_logEval_logFormsCast {m n : ℕ} (h : m = n) {W : X.Opens}
+    (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) {W' : X.Opens} (hW' : W' ≤ W)
     (a : (Stacks.Divisors.negativeTwist I).val.obj (op W')) :
-    totForm f n W' (logEval f I (logFormsCast h φ) hW' a)
-        = totForm f m W' (logEval f I φ hW' a) := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.totForm f n W' (Stacks.AlgebraicGeometry.Scheme.Hom.logEval f I (Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h φ) hW' a)
+        = Stacks.AlgebraicGeometry.Scheme.Hom.totForm f m W' (Stacks.AlgebraicGeometry.Scheme.Hom.logEval f I φ hW' a) := by
   subst h
   rfl
 
 /-- Reading a form with logarithmic poles in an equal degree commutes with scalar
 multiplication. -/
-theorem logFormsCast_smul {m n : ℕ} (h : m = n) {W : X.Opens} (r : X.ringCatSheaf.obj.obj (op W))
-    (φ : (logPolesForms f I m).val.obj (op W)) :
-    logFormsCast h (r • φ) = r • logFormsCast h φ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast_smul {m n : ℕ} (h : m = n) {W : X.Opens} (r : X.ringCatSheaf.obj.obj (op W))
+    (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h (r • φ) = r • Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h φ := by
   subst h
   rfl
 
 /-- Reading a form with logarithmic poles in an equal degree commutes with subtraction. -/
-theorem logFormsCast_sub {m n : ℕ} (h : m = n) {W : X.Opens}
-    (φ ψ : (logPolesForms f I m).val.obj (op W)) :
-    logFormsCast h (φ - ψ) = logFormsCast h φ - logFormsCast h ψ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast_sub {m n : ℕ} (h : m = n) {W : X.Opens}
+    (φ ψ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h (φ - ψ) = Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h φ - Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h ψ := by
   subst h
   rfl
 
 /-- Reading a form with logarithmic poles in an equal degree commutes with restriction. -/
-theorem logFormsCast_map {m n : ℕ} (h : m = n) {W V : X.Opens} (hV : V ≤ W)
-    (φ : (logPolesForms f I m).val.obj (op W)) :
-    (logPolesForms f I n).val.map (homOfLE hV).op (logFormsCast h φ) =
-      logFormsCast h ((logPolesForms f I m).val.map (homOfLE hV).op φ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast_map {m n : ℕ} (h : m = n) {W V : X.Opens} (hV : V ≤ W)
+    (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I n).val.map (homOfLE hV).op (Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h φ) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h ((Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.map (homOfLE hV).op φ) := by
   subst h
   rfl
 
 /-- Reading in an equal degree commutes with the inclusion of forms with no pole into forms with
 logarithmic poles. -/
-theorem logFormsCast_logPolesFormsInclusion {m n : ℕ} (h : m = n) {W : X.Opens}
-    (x : Γ(relativeDifferentialForms f (m : ℤ), W)) :
-    logFormsCast h ((logPolesFormsInclusion f I m).val.app (op W) x) =
-      (logPolesFormsInclusion f I n).val.app (op W) (formCast h x) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast_logPolesFormsInclusion {m n : ℕ} (h : m = n) {W : X.Opens}
+    (x : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (m : ℤ), W)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h ((Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I m).val.app (op W) x) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I n).val.app (op W) (Stacks.AlgebraicGeometry.Scheme.Hom.formCast h x) := by
   subst h
   rfl
 
 /-- A form with logarithmic poles read in an equal degree is heterogeneously equal to itself. -/
-theorem logFormsCast_heq {m n : ℕ} (h : m = n) {W : X.Opens}
-    (φ : (logPolesForms f I m).val.obj (op W)) : logFormsCast h φ ≍ φ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast_heq {m n : ℕ} (h : m = n) {W : X.Opens}
+    (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W)) : Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast h φ ≍ φ := by
   subst h
   rfl
 
 /-- Evaluation at a local section of the ideal sheaf, as an additive map. -/
-def logEvalHom {p : ℕ} {W : X.Opens} {W' : X.Opens} (hW' : W' ≤ W)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logEvalHom {p : ℕ} {W : X.Opens} {W' : X.Opens} (hW' : W' ≤ W)
     (a : (Stacks.Divisors.negativeTwist I).val.obj (op W')) :
-    (logPolesForms f I p).val.obj (op W) →+ Γ(relativeDifferentialForms f (p : ℤ), W') :=
-  AddMonoidHom.mk' (fun φ => logEval f I φ hW' a) fun φ ψ => logEval_add φ ψ hW' a
+    (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W) →+ Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), W') :=
+  AddMonoidHom.mk' (fun φ => Stacks.AlgebraicGeometry.Scheme.Hom.logEval f I φ hW' a) fun φ ψ => Stacks.AlgebraicGeometry.Scheme.Hom.logEval_add φ ψ hW' a
 
 /-- Evaluation at a local section of the ideal sheaf commutes with integer multiples. -/
-theorem logEval_zsmul {p : ℕ} {W : X.Opens} (k : ℤ) (φ : (logPolesForms f I p).val.obj (op W))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logEval_zsmul {p : ℕ} {W : X.Opens} (k : ℤ) (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W))
     {W' : X.Opens} (hW' : W' ≤ W) (a : (Stacks.Divisors.negativeTwist I).val.obj (op W')) :
-    logEval f I (k • φ) hW' a = k • logEval f I φ hW' a :=
-  map_zsmul (logEvalHom hW' a) k φ
+    Stacks.AlgebraicGeometry.Scheme.Hom.logEval f I (k • φ) hW' a = k • Stacks.AlgebraicGeometry.Scheme.Hom.logEval f I φ hW' a :=
+  map_zsmul (Stacks.AlgebraicGeometry.Scheme.Hom.logEvalHom hW' a) k φ
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -163,8 +163,8 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData} {U : X.Opens}
   (e : IdealTrivialization I U)
 
 /-- Cancelling the local equation on forms. -/
-theorem eq_of_equationAt_smul_eq (hlog : f.HasLogPolesDeRhamComplex I) {W : X.Opens} (hW : W ≤ U)
-    {n : ℕ} {x y : Γ(relativeDifferentialForms f (n : ℤ), W)}
+theorem eq_of_equationAt_smul_eq (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) {W : X.Opens} (hW : W ≤ U)
+    {n : ℕ} {x y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (n : ℤ), W)}
     (h : e.equationAt hW • x = e.equationAt hW • y) : x = y := by
   have h3 : e.equationAt hW • (x - y) = 0 := by
     rw [smul_sub]
@@ -173,106 +173,106 @@ theorem eq_of_equationAt_smul_eq (hlog : f.HasLogPolesDeRhamComplex I) {W : X.Op
 
 /-- On a chart, a form with logarithmic poles is determined by its value at the basis element. -/
 theorem map_eq_of_logEval_basisLE {p : ℕ} {W : X.Opens}
-    {χ χ' : (logPolesForms f I p).val.obj (op W)} {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U)
-    (h : logEval f I χ hVW (e.basisLE hVU) = logEval f I χ' hVW (e.basisLE hVU)) :
-    (logPolesForms f I p).val.map (homOfLE hVW).op χ =
-      (logPolesForms f I p).val.map (homOfLE hVW).op χ' := by
-  refine logEval_ext fun W' h' a => ?_
-  rw [logEval_res, logEval_res, e.logEval_eq_coord_smul χ _ (h'.trans hVU),
+    {χ χ' : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W)} {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U)
+    (h : AlgebraicGeometry.Scheme.Hom.logEval f I χ hVW (e.basisLE hVU) = AlgebraicGeometry.Scheme.Hom.logEval f I χ' hVW (e.basisLE hVU)) :
+    (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.map (homOfLE hVW).op χ =
+      (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.map (homOfLE hVW).op χ' := by
+  refine AlgebraicGeometry.Scheme.Hom.logEval_ext fun W' h' a => ?_
+  rw [AlgebraicGeometry.Scheme.Hom.logEval_res, AlgebraicGeometry.Scheme.Hom.logEval_res, e.logEval_eq_coord_smul χ _ (h'.trans hVU),
     e.logEval_eq_coord_smul χ' _ (h'.trans hVU), e.logEval_basisLE_res χ hVW hVU h',
     e.logEval_basisLE_res χ' hVW hVU h', h]
 
-variable (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+variable (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I))
 
 /-- **The value of `dφ` at the basis element of a chart**: `t (dφ)(b₀) = t dκ - dt ∧ κ` for
 `κ = φ(b₀)`; this is `t d(t⁻¹ κ)`. -/
 theorem equationAt_smul_logEval_logD {p : ℕ} {W : X.Opens}
-    (φ : (logPolesForms f I p).val.obj (op W)) {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U) :
-    e.equationAt hVU • logEval f I (logD hI hlog φ) hVW (e.basisLE hVU) =
-      e.equationAt hVU • deRhamD f p V (logEval f I φ hVW (e.basisLE hVU)) -
-        exactWedge f p V (e.equationAt hVU) (logEval f I φ hVW (e.basisLE hVU)) := by
-  have h := leibnizRel_logDValue hI hlog φ hVW (e.basisLE hVU) V le_rfl (e.basisLE hVU)
-  rw [forms_map_refl, leibnizRHS, idealRes_refl] at h
+    (φ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W)) {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U) :
+    e.equationAt hVU • AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) hVW (e.basisLE hVU) =
+      e.equationAt hVU • AlgebraicGeometry.Scheme.Hom.deRhamD f p V (AlgebraicGeometry.Scheme.Hom.logEval f I φ hVW (e.basisLE hVU)) -
+        AlgebraicGeometry.Scheme.Hom.exactWedge f p V (e.equationAt hVU) (AlgebraicGeometry.Scheme.Hom.logEval f I φ hVW (e.basisLE hVU)) := by
+  have h := AlgebraicGeometry.Scheme.Hom.leibnizRel_logDValue hI hlog φ hVW (e.basisLE hVU) V le_rfl (e.basisLE hVU)
+  rw [forms_map_refl, AlgebraicGeometry.Scheme.Hom.leibnizRHS, AlgebraicGeometry.Scheme.Hom.idealRes_refl] at h
   exact h
 
 /-- **The value of `φ ∧ ψ` at the basis element of a chart**: `t (φ ∧ ψ)(b₀) = φ(b₀) ∧ ψ(b₀)`. -/
 theorem equationAt_smul_logEval_logFormsWedge {p q : ℕ} {W : X.Opens}
-    (φ : (logPolesForms f I p).val.obj (op W)) (ψ : (logPolesForms f I q).val.obj (op W))
+    (φ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W)) (ψ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I q).val.obj (op W))
     {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U) :
-    e.equationAt hVU • logEval f I (logFormsWedge hI hlog φ ψ) hVW (e.basisLE hVU) =
-      formWedge f p q V (logEval f I φ hVW (e.basisLE hVU))
-          (logEval f I ψ hVW (e.basisLE hVU)) := by
-  have h := wedgeRel_logWedgeValue hI hlog φ ψ hVW (e.basisLE hVU) V le_rfl (e.basisLE hVU)
-  rw [forms_map_refl, wedgeRHS, idealRes_refl] at h
+    e.equationAt hVU • AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ) hVW (e.basisLE hVU) =
+      AlgebraicGeometry.Scheme.Hom.formWedge f p q V (AlgebraicGeometry.Scheme.Hom.logEval f I φ hVW (e.basisLE hVU))
+          (AlgebraicGeometry.Scheme.Hom.logEval f I ψ hVW (e.basisLE hVU)) := by
+  have h := AlgebraicGeometry.Scheme.Hom.wedgeRel_logWedgeValue hI hlog φ ψ hVW (e.basisLE hVU) V le_rfl (e.basisLE hVU)
+  rw [forms_map_refl, AlgebraicGeometry.Scheme.Hom.wedgeRHS, AlgebraicGeometry.Scheme.Hom.idealRes_refl] at h
   exact h
 
 /-- **The Leibniz rule on a chart**, read at the basis element. -/
 theorem logEval_logD_logFormsWedge {p q : ℕ} {W : X.Opens}
-    (φ : (logPolesForms f I p).val.obj (op W)) (ψ : (logPolesForms f I q).val.obj (op W))
+    (φ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W)) (ψ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I q).val.obj (op W))
     {V : X.Opens} (hVW : V ≤ W) (hVU : V ≤ U) :
-    logEval f I (logD hI hlog (logFormsWedge hI hlog φ ψ)) hVW (e.basisLE hVU) =
-      logEval f I (logFormsCast (Nat.add_right_comm p 1 q)
-          (logFormsWedge hI hlog (logD hI hlog φ) ψ)) hVW (e.basisLE hVU) +
-        ((-1 : ℤ) ^ p) • logEval f I (logFormsWedge hI hlog φ (logD hI hlog ψ)) hVW
+    AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ)) hVW (e.basisLE hVU) =
+      AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsCast (Nat.add_right_comm p 1 q)
+          (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) ψ)) hVW (e.basisLE hVU) +
+        ((-1 : ℤ) ^ p) • AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ (AlgebraicGeometry.Scheme.Hom.logD hI hlog ψ)) hVW
           (e.basisLE hVU) := by
   let b₀ := e.basisLE hVU
   let t := e.equationAt hVU
-  let K := logEval f I φ hVW b₀
-  let L := logEval f I ψ hVW b₀
-  let K' := logEval f I (logD hI hlog φ) hVW b₀
-  let L' := logEval f I (logD hI hlog ψ) hVW b₀
-  let M := logEval f I (logFormsWedge hI hlog φ ψ) hVW b₀
-  let M' := logEval f I (logD hI hlog (logFormsWedge hI hlog φ ψ)) hVW b₀
-  let N₁ := logEval f I (logFormsWedge hI hlog (logD hI hlog φ) ψ) hVW b₀
-  let N₂ := logEval f I (logFormsWedge hI hlog φ (logD hI hlog ψ)) hVW b₀
-  let B := logEval f I (logFormsCast (Nat.add_right_comm p 1 q)
-      (logFormsWedge hI hlog (logD hI hlog φ) ψ)) hVW b₀ + ((-1 : ℤ) ^ p) • N₂
-  have hD : ∀ {n : ℕ} (χ : (logPolesForms f I n).val.obj (op W)),
-      totScalar f V t * totForm f (n + 1) V (logEval f I (logD hI hlog χ) hVW b₀) =
-        totScalar f V t * totForm f (n + 1) V (deRhamD f n V (logEval f I χ hVW b₀)) -
-          totExact f V t * totForm f n V (logEval f I χ hVW b₀) := fun {n} χ =>
-    (totForm_smul (n + 1) V t _).symm.trans
-      ((congrArg (totForm f (n + 1) V) (e.equationAt_smul_logEval_logD hI hlog χ hVW hVU)).trans
-        ((map_sub (totForm f (n + 1) V) _ _).trans
-          (congrArg₂ (· - ·) (totForm_smul (n + 1) V t _) (totForm_exactWedge n V t _))))
-  have hW : ∀ {m n : ℕ} (χ : (logPolesForms f I m).val.obj (op W))
-      (ω : (logPolesForms f I n).val.obj (op W)),
-      totScalar f V t * totForm f (m + n) V (logEval f I (logFormsWedge hI hlog χ ω) hVW b₀) =
-        totForm f m V (logEval f I χ hVW b₀) * totForm f n V (logEval f I ω hVW b₀) :=
-    fun {m n} χ ω => (totForm_smul (m + n) V t _).symm.trans
-      ((congrArg (totForm f (m + n) V)
+  let K := AlgebraicGeometry.Scheme.Hom.logEval f I φ hVW b₀
+  let L := AlgebraicGeometry.Scheme.Hom.logEval f I ψ hVW b₀
+  let K' := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) hVW b₀
+  let L' := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog ψ) hVW b₀
+  let M := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ) hVW b₀
+  let M' := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ)) hVW b₀
+  let N₁ := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) ψ) hVW b₀
+  let N₂ := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ (AlgebraicGeometry.Scheme.Hom.logD hI hlog ψ)) hVW b₀
+  let B := AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsCast (Nat.add_right_comm p 1 q)
+      (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) ψ)) hVW b₀ + ((-1 : ℤ) ^ p) • N₂
+  have hD : ∀ {n : ℕ} (χ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I n).val.obj (op W)),
+      AlgebraicGeometry.Scheme.Hom.totScalar f V t * AlgebraicGeometry.Scheme.Hom.totForm f (n + 1) V (AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logD hI hlog χ) hVW b₀) =
+        AlgebraicGeometry.Scheme.Hom.totScalar f V t * AlgebraicGeometry.Scheme.Hom.totForm f (n + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f n V (AlgebraicGeometry.Scheme.Hom.logEval f I χ hVW b₀)) -
+          AlgebraicGeometry.Scheme.Hom.totExact f V t * AlgebraicGeometry.Scheme.Hom.totForm f n V (AlgebraicGeometry.Scheme.Hom.logEval f I χ hVW b₀) := fun {n} χ =>
+    (AlgebraicGeometry.Scheme.Hom.totForm_smul (n + 1) V t _).symm.trans
+      ((congrArg (AlgebraicGeometry.Scheme.Hom.totForm f (n + 1) V) (e.equationAt_smul_logEval_logD hI hlog χ hVW hVU)).trans
+        ((map_sub (AlgebraicGeometry.Scheme.Hom.totForm f (n + 1) V) _ _).trans
+          (congrArg₂ (· - ·) (AlgebraicGeometry.Scheme.Hom.totForm_smul (n + 1) V t _) (AlgebraicGeometry.Scheme.Hom.totForm_exactWedge n V t _))))
+  have hW : ∀ {m n : ℕ} (χ : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I m).val.obj (op W))
+      (ω : (AlgebraicGeometry.Scheme.Hom.logPolesForms f I n).val.obj (op W)),
+      AlgebraicGeometry.Scheme.Hom.totScalar f V t * AlgebraicGeometry.Scheme.Hom.totForm f (m + n) V (AlgebraicGeometry.Scheme.Hom.logEval f I (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog χ ω) hVW b₀) =
+        AlgebraicGeometry.Scheme.Hom.totForm f m V (AlgebraicGeometry.Scheme.Hom.logEval f I χ hVW b₀) * AlgebraicGeometry.Scheme.Hom.totForm f n V (AlgebraicGeometry.Scheme.Hom.logEval f I ω hVW b₀) :=
+    fun {m n} χ ω => (AlgebraicGeometry.Scheme.Hom.totForm_smul (m + n) V t _).symm.trans
+      ((congrArg (AlgebraicGeometry.Scheme.Hom.totForm f (m + n) V)
         (e.equationAt_smul_logEval_logFormsWedge hI hlog χ ω hVW hVU)).trans
-        (totForm_formWedge m n V _ _))
-  have hMf : t • M = formWedge f p q V K L :=
+        (AlgebraicGeometry.Scheme.Hom.totForm_formWedge m n V _ _))
+  have hMf : t • M = AlgebraicGeometry.Scheme.Hom.formWedge f p q V K L :=
     e.equationAt_smul_logEval_logFormsWedge hI hlog φ ψ hVW hVU
-  have hDKL : totForm f (p + q + 1) V (deRhamD f (p + q) V (t • M)) =
-      totExact f V t * totForm f (p + q) V M +
-        totScalar f V t * totForm f (p + q + 1) V (deRhamD f (p + q) V M) :=
-    totForm_deRhamD_smul (p + q) V t M
-  have hlf : totForm f (p + q + 1) V (deRhamD f (p + q) V (t • M)) =
-      totForm f (p + 1) V (deRhamD f p V K) * totForm f q V L +
-        ((-1 : ℤ) ^ p) • (totForm f p V K * totForm f (q + 1) V (deRhamD f q V L)) :=
-    (congrArg (fun z => totForm f (p + q + 1) V (deRhamD f (p + q) V z)) hMf).trans
-      (totForm_deRhamD_formWedge p q V K L)
+  have hDKL : AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f (p + q) V (t • M)) =
+      AlgebraicGeometry.Scheme.Hom.totExact f V t * AlgebraicGeometry.Scheme.Hom.totForm f (p + q) V M +
+        AlgebraicGeometry.Scheme.Hom.totScalar f V t * AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f (p + q) V M) :=
+    AlgebraicGeometry.Scheme.Hom.totForm_deRhamD_smul (p + q) V t M
+  have hlf : AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f (p + q) V (t • M)) =
+      AlgebraicGeometry.Scheme.Hom.totForm f (p + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f p V K) * AlgebraicGeometry.Scheme.Hom.totForm f q V L +
+        ((-1 : ℤ) ^ p) • (AlgebraicGeometry.Scheme.Hom.totForm f p V K * AlgebraicGeometry.Scheme.Hom.totForm f (q + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f q V L)) :=
+    (congrArg (fun z => AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V (AlgebraicGeometry.Scheme.Hom.deRhamD f (p + q) V z)) hMf).trans
+      (AlgebraicGeometry.Scheme.Hom.totForm_deRhamD_formWedge p q V K L)
   have hε : ((-1 : ℤ) ^ p) * ((-1 : ℤ) ^ p) = 1 := by rw [← mul_pow]; simp
   have key := Stacks.LogPoles.leibniz_algebra
     (R := AlgebraicGeometry.SheafOfModules.totalForms
-      (AlgebraicGeometry.SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V))
-    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hε (totScalar_mul_totExact_comm V t t)
-        (totScalar_mul_comm V t p K)
-    (totForm_mul_totExact p V K t) (hD φ) (hD ψ) (hW φ ψ) hDKL hlf (hD (logFormsWedge hI hlog φ ψ))
-      (hW (logD hI hlog φ) ψ) (hW φ (logD hI hlog ψ))
-  have hB : totForm f (p + q + 1) V B =
-      totForm f (p + 1 + q) V N₁ + ((-1 : ℤ) ^ p) • totForm f (p + (q + 1)) V N₂ :=
-    (map_add (totForm f (p + q + 1) V) _ _).trans (congrArg₂ (· + ·)
-      (totForm_logEval_logFormsCast (Nat.add_right_comm p 1 q) _ hVW b₀)
-      (map_zsmul (totForm f (p + q + 1) V) _ _))
+      (AlgebraicGeometry.SheafOfModules.differentialAlgebras (AlgebraicGeometry.inverseImageStructureMap f)) (op V))
+    _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hε (AlgebraicGeometry.Scheme.Hom.totScalar_mul_totExact_comm V t t)
+        (AlgebraicGeometry.Scheme.Hom.totScalar_mul_comm V t p K)
+    (AlgebraicGeometry.Scheme.Hom.totForm_mul_totExact p V K t) (hD φ) (hD ψ) (hW φ ψ) hDKL hlf (hD (AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ))
+      (hW (AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) ψ) (hW φ (AlgebraicGeometry.Scheme.Hom.logD hI hlog ψ))
+  have hB : AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V B =
+      AlgebraicGeometry.Scheme.Hom.totForm f (p + 1 + q) V N₁ + ((-1 : ℤ) ^ p) • AlgebraicGeometry.Scheme.Hom.totForm f (p + (q + 1)) V N₂ :=
+    (map_add (AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V) _ _).trans (congrArg₂ (· + ·)
+      (AlgebraicGeometry.Scheme.Hom.totForm_logEval_logFormsCast (Nat.add_right_comm p 1 q) _ hVW b₀)
+      (map_zsmul (AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V) _ _))
   have h3 : t • t • t • (M' - B) = 0 := by
-    refine totForm_injective (p + q + 1) V
-      (((totForm_smul (p + q + 1) V t _).trans (congrArg (totScalar f V t * ·)
-        ((totForm_smul (p + q + 1) V t _).trans (congrArg (totScalar f V t * ·)
-          ((totForm_smul (p + q + 1) V t _).trans (congrArg (totScalar f V t * ·)
-            (map_sub (totForm f (p + q + 1) V) _ _))))))).trans
+    refine AlgebraicGeometry.Scheme.Hom.totForm_injective (p + q + 1) V
+      (((AlgebraicGeometry.Scheme.Hom.totForm_smul (p + q + 1) V t _).trans (congrArg (AlgebraicGeometry.Scheme.Hom.totScalar f V t * ·)
+        ((AlgebraicGeometry.Scheme.Hom.totForm_smul (p + q + 1) V t _).trans (congrArg (AlgebraicGeometry.Scheme.Hom.totScalar f V t * ·)
+          ((AlgebraicGeometry.Scheme.Hom.totForm_smul (p + q + 1) V t _).trans (congrArg (AlgebraicGeometry.Scheme.Hom.totScalar f V t * ·)
+            (map_sub (AlgebraicGeometry.Scheme.Hom.totForm f (p + q + 1) V) _ _))))))).trans
         ((Stacks.LogPoles.mul_mul_mul_sub_eq_zero _ _ _ (key.trans (by rw [hB]))).trans
           (map_zero _).symm))
   exact sub_eq_zero.mp (e.eq_zero_of_equationAt_smul_eq_zero hlog hVU (p + q + 1) _
@@ -284,20 +284,20 @@ end Stacks.Divisors.IdealTrivialization
 namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
-  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (Stacks.AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I))
 
 /-- **The Leibniz rule for the wedge product of forms with logarithmic poles**:
 `d(φ ∧ ψ) = dφ ∧ ψ + (-1)^p φ ∧ dψ`, the first summand read in degree `p + q + 1`. -/
-theorem logD_logFormsWedge {p q : ℕ} {W : X.Opens} (φ : (logPolesForms f I p).val.obj (op W))
-    (ψ : (logPolesForms f I q).val.obj (op W)) :
-    logD hI hlog (logFormsWedge hI hlog φ ψ) =
-      logFormsCast (Nat.add_right_comm p 1 q) (logFormsWedge hI hlog (logD hI hlog φ) ψ) +
-        ((-1 : ℤ) ^ p) • logFormsWedge hI hlog φ (logD hI hlog ψ) := by
-  refine logPolesForms_ext_of_local fun x hx => ?_
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logD_logFormsWedge {p q : ℕ} {W : X.Opens} (φ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I p).val.obj (op W))
+    (ψ : (Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms f I q).val.obj (op W)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logD hI hlog (Stacks.AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ ψ) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logFormsCast (Nat.add_right_comm p 1 q) (Stacks.AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog (Stacks.AlgebraicGeometry.Scheme.Hom.logD hI hlog φ) ψ) +
+        ((-1 : ℤ) ^ p) • Stacks.AlgebraicGeometry.Scheme.Hom.logFormsWedge hI hlog φ (Stacks.AlgebraicGeometry.Scheme.Hom.logD hI hlog ψ) := by
+  refine Stacks.AlgebraicGeometry.Scheme.Hom.logPolesForms_ext_of_local fun x hx => ?_
   obtain ⟨Ux, hxU, ⟨e⟩⟩ := Stacks.Divisors.IdealTrivialization.exists_mem_nonempty hI x
   refine ⟨W ⊓ Ux, inf_le_left, ⟨hx, hxU⟩,
     e.map_eq_of_logEval_basisLE inf_le_left inf_le_right ?_⟩
-  rw [logEval_add, logEval_zsmul]
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.logEval_add, Stacks.AlgebraicGeometry.Scheme.Hom.logEval_zsmul]
   exact e.logEval_logD_logFormsWedge hI hlog φ ψ inf_le_left inf_le_right
 
 end AlgebraicGeometry.Scheme.Hom

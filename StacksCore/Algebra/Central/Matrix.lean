@@ -18,7 +18,9 @@ Brauer class inherits centrality from the class.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra.IsCentral
+open scoped _root_.Algebra _root_.Algebra.IsCentral
 
 /-- If a matrix algebra `Matrix n n D` is central over `K`, then so is `D`: a central `d : D`
 gives a central scalar matrix, which is therefore in the image of `K`, and comparing a
@@ -37,3 +39,4 @@ theorem of_matrix {K D : Type*} [CommSemiring K] [Semiring D] [Algebra K D]
       simpa [Matrix.algebraMap_matrix_apply] using congrFun (congrFun hc i) i⟩
 
 end Algebra.IsCentral
+end Stacks

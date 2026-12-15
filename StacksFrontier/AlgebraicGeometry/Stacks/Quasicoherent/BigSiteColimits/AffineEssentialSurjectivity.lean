@@ -99,22 +99,22 @@ variable {C : Type uC} [Category.{vC} C] {J : GrothendieckTopology C} {R : Sheaf
 /-- The submodule of the sections of `N` over `W` spanned by the restrictions along `h : W ⟶ V`
 of the sections over `V`.  For `h` the structural morphism to a terminal object this is
 `SheafOfModules.globalSectionSpan`. -/
-noncomputable def sectionSpan (N : SheafOfModules.{m} R) {V W : C} (h : W ⟶ V) :
+noncomputable def _root_.Stacks.Root.SheafOfModules.sectionSpan (N : SheafOfModules.{m} R) {V W : C} (h : W ⟶ V) :
     _root_.Submodule (R.obj.obj (op W)) (N.val.obj (op W)) :=
   _root_.Submodule.span _ (Set.range (N.val.restrictₛₗ h.op))
 
 /-- The span of the global sections is the span of the sections over the terminal object along
 the structural morphism. -/
-lemma globalSectionSpan_eq_sectionSpan {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
-    (W : C) : N.globalSectionSpan hT W = N.sectionSpan (hT.from W) := rfl
+lemma _root_.Stacks.SheafOfModules.globalSectionSpan_eq_sectionSpan {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
+    (W : C) : (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W) = (Stacks.Root.SheafOfModules.sectionSpan N (hT.from W)) := rfl
 
 /-- A restricted section lies in the span of the sections it is restricted from. -/
-lemma restrictₛₗ_mem_sectionSpan (N : SheafOfModules.{m} R) {V W : C} (h : W ⟶ V)
-    (n : N.val.obj (op V)) : N.val.restrictₛₗ h.op n ∈ N.sectionSpan h :=
+lemma _root_.Stacks.SheafOfModules.restrictₛₗ_mem_sectionSpan (N : SheafOfModules.{m} R) {V W : C} (h : W ⟶ V)
+    (n : N.val.obj (op V)) : N.val.restrictₛₗ h.op n ∈ (Stacks.Root.SheafOfModules.sectionSpan N h) :=
   _root_.Submodule.subset_span ⟨n, rfl⟩
 
 /-- Restriction along a composite is the composite of the restrictions. -/
-lemma restrictₛₗ_comp_apply (N : SheafOfModules.{m} R) {U V W : C} (h : V ⟶ U) (g : W ⟶ V)
+lemma _root_.Stacks.Root.SheafOfModules.restrictₛₗ_comp_apply (N : SheafOfModules.{m} R) {U V W : C} (h : V ⟶ U) (g : W ⟶ V)
     (n : N.val.obj (op U)) :
     N.val.restrictₛₗ (g ≫ h).op n = N.val.restrictₛₗ g.op (N.val.restrictₛₗ h.op n) := by
   simp only [PresheafOfModules.restrictₛₗ_apply, op_comp]
@@ -122,25 +122,25 @@ lemma restrictₛₗ_comp_apply (N : SheafOfModules.{m} R) {U V W : C} (h : V �
 
 /-- Restriction carries the span of the sections restricted along `h : V ⟶ U` into the span of
 the sections restricted along the composite. -/
-lemma restrict_mem_sectionSpan (N : SheafOfModules.{m} R) {U V W : C} (h : V ⟶ U) (g : W ⟶ V)
-    {n : N.val.obj (op V)} (hn : n ∈ N.sectionSpan h) :
-    N.val.restrictₛₗ g.op n ∈ N.sectionSpan (g ≫ h) := by
-  refine (_root_.Submodule.span_le (p := (N.sectionSpan (g ≫ h)).comap (N.val.restrictₛₗ g.op))
+lemma _root_.Stacks.SheafOfModules.restrict_mem_sectionSpan (N : SheafOfModules.{m} R) {U V W : C} (h : V ⟶ U) (g : W ⟶ V)
+    {n : N.val.obj (op V)} (hn : n ∈ (Stacks.Root.SheafOfModules.sectionSpan N h)) :
+    N.val.restrictₛₗ g.op n ∈ (Stacks.Root.SheafOfModules.sectionSpan N (g ≫ h)) := by
+  refine (_root_.Submodule.span_le (p := ((Stacks.Root.SheafOfModules.sectionSpan N (g ≫ h))).comap (N.val.restrictₛₗ g.op))
     |>.2 ?_) hn
   rintro _ ⟨z, rfl⟩
-  rw [SetLike.mem_coe, _root_.Submodule.mem_comap, ← N.restrictₛₗ_comp_apply h g z]
-  exact N.restrictₛₗ_mem_sectionSpan (g ≫ h) z
+  rw [SetLike.mem_coe, _root_.Submodule.mem_comap, ← (Stacks.Root.SheafOfModules.restrictₛₗ_comp_apply N h g z)]
+  exact (Stacks.SheafOfModules.restrictₛₗ_mem_sectionSpan N (g ≫ h) z)
 
 /-- **Spanning by restricted sections is transitive.**  If the sections over `V` are spanned by
 the restrictions of the sections over `U`, and the sections over `W` by the restrictions of the
 sections over `V`, then the sections over `W` are spanned by the restrictions of the sections
 over `U`. -/
-theorem sectionSpan_eq_top_comp (N : SheafOfModules.{m} R) {U V W : C} (k : V ⟶ U) (h : W ⟶ V)
-    (hk : N.sectionSpan k = ⊤) (hh : N.sectionSpan h = ⊤) : N.sectionSpan (h ≫ k) = ⊤ := by
-  rw [eq_top_iff, ← hh, sectionSpan]
+theorem _root_.Stacks.SheafOfModules.sectionSpan_eq_top_comp (N : SheafOfModules.{m} R) {U V W : C} (k : V ⟶ U) (h : W ⟶ V)
+    (hk : (Stacks.Root.SheafOfModules.sectionSpan N k) = ⊤) (hh : (Stacks.Root.SheafOfModules.sectionSpan N h) = ⊤) : (Stacks.Root.SheafOfModules.sectionSpan N (h ≫ k)) = ⊤ := by
+  rw [eq_top_iff, ← hh, Stacks.Root.SheafOfModules.sectionSpan]
   refine _root_.Submodule.span_le.2 ?_
   rintro _ ⟨n, rfl⟩
-  exact N.restrict_mem_sectionSpan k h (_root_.Submodule.eq_top_iff'.1 hk n)
+  exact (Stacks.SheafOfModules.restrict_mem_sectionSpan N k h (_root_.Submodule.eq_top_iff'.1 hk n))
 
 /-- **The sections over an object are spanned by the restrictions of the sections over another
 when they are a quotient of their base change.**  Suppose the sections of `N` over `W` are, as a
@@ -155,21 +155,21 @@ replaced by an arbitrary target: terminality is used there only to name the morp
 the sections restrict, so the criterion applies verbatim to the members of a covering family,
 where the module is presented but no terminal object is in sight.  Only surjectivity of the
 comparison is used. -/
-theorem sectionSpan_eq_top_of_baseChangeEquiv {V W : C} (f : W ⟶ V) (N : SheafOfModules.{m} R)
+theorem _root_.Stacks.SheafOfModules.sectionSpan_eq_top_of_baseChangeEquiv {V W : C} (f : W ⟶ V) (N : SheafOfModules.{m} R)
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [Module A (N.val.obj (op V))] [Module B (N.val.obj (op W))]
     (ψ : B →+* R.obj.obj (op W))
     (hψ : ∀ (b : B) (n : N.val.obj (op W)), b • n = ψ b • n)
     (e : B ⊗[A] N.val.obj (op V) →ₗ[B] N.val.obj (op W)) (he : Function.Surjective e)
     (hone : ∀ n, e ((1 : B) ⊗ₜ[A] n) = N.val.restrictₛₗ f.op n) :
-    N.sectionSpan f = ⊤ := by
+    (Stacks.Root.SheafOfModules.sectionSpan N f) = ⊤ := by
   refine _root_.Submodule.eq_top_iff'.2 fun n => ?_
   obtain ⟨y, rfl⟩ := he n
   induction y with
   | tmul b x =>
     rw [show b ⊗ₜ[A] x = b • ((1 : B) ⊗ₜ[A] x) by rw [smul_tmul', smul_eq_mul, mul_one],
       map_smul, hψ, hone]
-    exact _root_.Submodule.smul_mem _ _ (N.restrictₛₗ_mem_sectionSpan f x)
+    exact _root_.Submodule.smul_mem _ _ ((Stacks.SheafOfModules.restrictₛₗ_mem_sectionSpan N f x))
   | add y y' hy hy' => rw [map_add]; exact add_mem hy hy'
 
 /-- **The sections over an object are spanned by the restrictions of the sections over another at
@@ -182,9 +182,9 @@ This is `SheafOfModules.globalSectionSpan_eq_top_of_surjective_val_app` with the
 replaced by an arbitrary target.  The relations of the presentation play no part, and neither does
 exactness of its sections over `V`: the sections of `N` over `W` are only shown to be a quotient
 of a base change of its sections over `V`, which is all a span condition needs. -/
-theorem sectionSpan_eq_top_of_surjective_val_app {V W : C} (f : W ⟶ V) {I : Type w'}
+theorem _root_.Stacks.SheafOfModules.sectionSpan_eq_top_of_surjective_val_app {V W : C} (f : W ⟶ V) {I : Type w'}
     {P N : SheafOfModules.{max t r} R}
-    (ι : ∀ _ : I, uliftForPresentation.{uC, vC, r, r, t} (unit R) ⟶ P) (b : P ⟶ N)
+    (ι : ∀ _ : I, Stacks.SheafOfModules.uliftForPresentation.{uC, vC, r, r, t} (unit R) ⟶ P) (b : P ⟶ N)
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [Module A (P.val.obj (op V))] [Module A (N.val.obj (op V))]
     [Module A (P.val.obj (op W))] [Module B (P.val.obj (op W))]
@@ -192,8 +192,8 @@ theorem sectionSpan_eq_top_of_surjective_val_app {V W : C} (f : W ⟶ V) {I : Ty
     [Module A (N.val.obj (op W))] [Module B (N.val.obj (op W))]
     [IsScalarTower A B (N.val.obj (op W))]
     (basPV : Module.Basis I A (P.val.obj (op V))) (basPW : Module.Basis I B (P.val.obj (op W)))
-    (hbasPV : ∀ i, basPV i = tautGen ι i (op V))
-    (hbasPW : ∀ i, basPW i = tautGen ι i (op W))
+    (hbasPV : ∀ i, basPV i = Stacks.SheafOfModules.tautGen ι i (op V))
+    (hbasPW : ∀ i, basPW i = Stacks.SheafOfModules.tautGen ι i (op W))
     (rP : P.val.obj (op V) →ₗ[A] P.val.obj (op W))
     (hrP : ∀ x, rP x = P.val.restrictₛₗ f.op x)
     (rN : N.val.obj (op V) →ₗ[A] N.val.obj (op W))
@@ -205,11 +205,11 @@ theorem sectionSpan_eq_top_of_surjective_val_app {V W : C} (f : W ⟶ V) {I : Ty
     (hsurj : Function.Surjective (b.val.app (op W)))
     (ψ : B →+* R.obj.obj (op W))
     (hψ : ∀ (c : B) (n : N.val.obj (op W)), c • n = ψ c • n) :
-    N.sectionSpan f = ⊤ := by
-  refine sectionSpan_eq_top_of_baseChangeEquiv f N A B ψ hψ (rN.liftBaseChange B) ?_
+    (Stacks.Root.SheafOfModules.sectionSpan N f) = ⊤ := by
+  refine Stacks.SheafOfModules.sectionSpan_eq_top_of_baseChangeEquiv f N A B ψ hψ (rN.liftBaseChange B) ?_
     fun n => by rw [LinearMap.liftBaseChange_tmul, one_smul, hrN]
-  refine Module.BaseChange.surjective_liftBaseChange_of_generators bV bW rP rN (fun x => ?_)
-    (bijective_liftBaseChange_of_tautBasis ι f A B basPV basPW hbasPV hbasPW rP hrP).2
+  refine Stacks.Module.BaseChange.surjective_liftBaseChange_of_generators bV bW rP rN (fun x => ?_)
+    (Stacks.SheafOfModules.bijective_liftBaseChange_of_tautBasis ι f A B basPV basPW hbasPV hbasPW rP hrP).2
     fun n => ?_
   · rw [hbV, hrN, hbW, hrP]
     exact (PresheafOfModules.naturality_apply b.val f.op x).symm
@@ -219,75 +219,75 @@ theorem sectionSpan_eq_top_of_surjective_val_app {V W : C} (f : W ⟶ V) {I : Ty
 /-- The span condition of `SheafOfModules.IsLocallySpannedBySections` at a single object: every
 section over that object is, after restriction along the arrows of some covering sieve, a
 combination of the restrictions of the sections over the terminal object. -/
-def IsLocallySpannedBySectionsAt {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
+def _root_.Stacks.SheafOfModules.IsLocallySpannedBySectionsAt {T : C} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
     (V : C) : Prop :=
   ∀ n : N.val.obj (op V), ∃ S : Sieve V, S ∈ J V ∧
-    ∀ ⦃W : C⦄ (g : W ⟶ V), S g → N.val.restrictₛₗ g.op n ∈ N.globalSectionSpan hT W
+    ∀ ⦃W : C⦄ (g : W ⟶ V), S g → N.val.restrictₛₗ g.op n ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
 
 /-- Being locally spanned by global sections is the span condition at every object. -/
-lemma isLocallySpannedBySections_iff_forall_isLocallySpannedBySectionsAt {T : C}
+lemma _root_.Stacks.SheafOfModules.isLocallySpannedBySections_iff_forall_isLocallySpannedBySectionsAt {T : C}
     (hT : IsTerminal T) (N : SheafOfModules.{m} R) :
-    N.IsLocallySpannedBySections hT ↔ ∀ V : C, N.IsLocallySpannedBySectionsAt hT V := Iff.rfl
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) ↔ ∀ V : C, (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT V) := Iff.rfl
 
 /-- The span condition holds at an object whose sections are all combinations of the restrictions
 of the global sections, the testing sieve being the maximal one. -/
-lemma isLocallySpannedBySectionsAt_of_globalSectionSpan_eq_top {T : C} (hT : IsTerminal T)
-    (N : SheafOfModules.{m} R) {V : C} (h : N.globalSectionSpan hT V = ⊤) :
-    N.IsLocallySpannedBySectionsAt hT V := fun n =>
+lemma _root_.Stacks.SheafOfModules.isLocallySpannedBySectionsAt_of_globalSectionSpan_eq_top {T : C} (hT : IsTerminal T)
+    (N : SheafOfModules.{m} R) {V : C} (h : (Stacks.SheafOfModules.globalSectionSpan (N := N) hT V) = ⊤) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT V) := fun n =>
   ⟨⊤, J.top_mem V, fun {_W} g _ =>
-    N.restrict_mem_globalSectionSpan hT g (_root_.Submodule.eq_top_iff'.1 h n)⟩
+    (Stacks.SheafOfModules.restrict_mem_globalSectionSpan (N := N) hT g (_root_.Submodule.eq_top_iff'.1 h n))⟩
 
 /-- The span condition at an object follows from the span being everything at the members of one
 covering family of that object. -/
-theorem isLocallySpannedBySectionsAt_of_exists_cover {T : C} (hT : IsTerminal T)
+theorem _root_.Stacks.SheafOfModules.isLocallySpannedBySectionsAt_of_exists_cover {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R) {V : C} {I : Type w'} (Y : I → C) (g : ∀ i, Y i ⟶ V)
-    (hcov : Sieve.ofArrows Y g ∈ J V) (htop : ∀ i, N.globalSectionSpan hT (Y i) = ⊤) :
-    N.IsLocallySpannedBySectionsAt hT V := by
+    (hcov : Sieve.ofArrows Y g ∈ J V) (htop : ∀ i, (Stacks.SheafOfModules.globalSectionSpan (N := N) hT (Y i)) = ⊤) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT V) := by
   intro n
   refine ⟨Sieve.ofArrows Y g, hcov, fun {W} a ha => ?_⟩
   rw [Sieve.mem_ofArrows_iff] at ha
   obtain ⟨i, c, rfl⟩ := ha
-  rw [N.restrictₛₗ_comp_apply (g i) c n]
-  exact N.restrict_mem_globalSectionSpan hT c
-    (_root_.Submodule.eq_top_iff'.1 (htop i) (N.val.restrictₛₗ (g i).op n))
+  rw [(Stacks.Root.SheafOfModules.restrictₛₗ_comp_apply N (g i) c n)]
+  exact (Stacks.SheafOfModules.restrict_mem_globalSectionSpan (N := N) hT c
+    (_root_.Submodule.eq_top_iff'.1 (htop i) (N.val.restrictₛₗ (g i).op n)))
 
 /-- **The span condition is local.**  If every source of a covering sieve of an object satisfies
 the span condition, so does the object: the arrows along which a given section becomes a
 combination of the global sections form a sieve, because restriction carries that span into that
 span, and a sieve which is covering after pullback along every arrow of a covering sieve is
 itself covering. -/
-theorem isLocallySpannedBySectionsAt_of_sieve {T : C} (hT : IsTerminal T)
+theorem _root_.Stacks.SheafOfModules.isLocallySpannedBySectionsAt_of_sieve {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R) {V : C} (Sv : Sieve V) (hSv : Sv ∈ J V)
-    (h : ∀ ⦃Z : C⦄ (f : Z ⟶ V), Sv f → N.IsLocallySpannedBySectionsAt hT Z) :
-    N.IsLocallySpannedBySectionsAt hT V := by
+    (h : ∀ ⦃Z : C⦄ (f : Z ⟶ V), Sv f → (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT Z)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT V) := by
   intro n
-  refine ⟨{ arrows := fun W g => N.val.restrictₛₗ g.op n ∈ N.globalSectionSpan hT W
+  refine ⟨{ arrows := fun W g => N.val.restrictₛₗ g.op n ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
             downward_closed := fun {W W'} {g} hg c => ?_ }, ?_, fun {W} g hg => hg⟩
-  · rw [N.restrictₛₗ_comp_apply g c n]
-    exact N.restrict_mem_globalSectionSpan hT c hg
+  · rw [(Stacks.Root.SheafOfModules.restrictₛₗ_comp_apply N g c n)]
+    exact (Stacks.SheafOfModules.restrict_mem_globalSectionSpan (N := N) hT c hg)
   · refine J.transitive hSv _ fun {Z} {f} hf => ?_
     obtain ⟨Sz, hSz, hmem⟩ := h f hf (N.val.restrictₛₗ f.op n)
     refine J.superset_covering (fun {W} c hc => ?_) hSz
-    change N.val.restrictₛₗ (c ≫ f).op n ∈ N.globalSectionSpan hT W
-    rw [N.restrictₛₗ_comp_apply f c n]
+    change N.val.restrictₛₗ (c ≫ f).op n ∈ (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W)
+    rw [(Stacks.Root.SheafOfModules.restrictₛₗ_comp_apply N f c n)]
     exact hmem c hc
 
 /-- **Being locally spanned by global sections is testable on one covering sieve of each
 object.**  This is `SheafOfModules.isLocallySpannedBySectionsAt_of_sieve` at every object. -/
-theorem isLocallySpannedBySections_of_forall_sieve {T : C} (hT : IsTerminal T)
+theorem _root_.Stacks.SheafOfModules.isLocallySpannedBySections_of_forall_sieve {T : C} (hT : IsTerminal T)
     (N : SheafOfModules.{m} R)
     (h : ∀ V : C, ∃ Sv : Sieve V, Sv ∈ J V ∧
-      ∀ ⦃Z : C⦄ (f : Z ⟶ V), Sv f → N.IsLocallySpannedBySectionsAt hT Z) :
-    N.IsLocallySpannedBySections hT := fun V =>
+      ∀ ⦃Z : C⦄ (f : Z ⟶ V), Sv f → (Stacks.SheafOfModules.IsLocallySpannedBySectionsAt (N := N) hT Z)) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) := fun V =>
   let ⟨Sv, hSv, hZ⟩ := h V
-  isLocallySpannedBySectionsAt_of_sieve hT N Sv hSv hZ
+  Stacks.SheafOfModules.isLocallySpannedBySectionsAt_of_sieve hT N Sv hSv hZ
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **Being locally spanned by global sections is a condition at the affine objects lying over
 the members of one covering family of the terminal object.**
@@ -304,23 +304,23 @@ the source.  It then holds at `V` by the locality of the condition
 Compared with `AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_forall_affine` the
 affine objects at which the span is demanded are restricted to those lying over a member of the
 given family. -/
-theorem isLocallySpannedBySections_over_of_forall_affine_of_cover (hp : p.IsFiberedInGroupoids)
-    (x : 𝒳) {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_forall_affine_of_cover (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (x : 𝒳) {R : Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
     {T : Over x} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
     {ι : Type w'} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
-    (hcov : Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
-    (h : ∀ (i : ι) (W : Over x), IsAffineOver B S hS (p.obj W.left) → (W ⟶ Y i) →
-      N.globalSectionSpan hT W = ⊤) :
-    N.IsLocallySpannedBySections hT := by
-  refine SheafOfModules.isLocallySpannedBySections_of_forall_sieve hT N fun V => ?_
+    (hcov : Sieve.ofArrows Y g ∈ ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
+    (h : ∀ (i : ι) (W : Over x), Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left) → (W ⟶ Y i) →
+      (Stacks.SheafOfModules.globalSectionSpan (N := N) hT W) = ⊤) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) := by
+  refine Stacks.SheafOfModules.isLocallySpannedBySections_of_forall_sieve hT N fun V => ?_
   refine ⟨(Sieve.ofArrows Y g).pullback (hT.from V),
-    ((BigFppfOver.associatedTopology B S hS p .fppf).over x).pullback_stable _ hcov,
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x).pullback_stable _ hcov,
     fun {Z} f hf => ?_⟩
   have hf' : Sieve.ofArrows Y g (f ≫ hT.from V) := hf
   rw [Sieve.mem_ofArrows_iff] at hf'
   obtain ⟨i, c, -⟩ := hf'
-  obtain ⟨I, W, a, hWaff, hWcov⟩ := exists_affine_ofArrows_over B S hS p hp x Z
-  exact SheafOfModules.isLocallySpannedBySectionsAt_of_exists_cover hT N W a hWcov
+  obtain ⟨I, W, a, hWaff, hWcov⟩ := Stacks.AlgebraicGeometry.FibredSite.exists_affine_ofArrows_over B S hS p hp x Z
+  exact Stacks.SheafOfModules.isLocallySpannedBySectionsAt_of_exists_cover hT N W a hWcov
     fun j => h i (W j) (hWaff j) (a j ≫ c)
 
 /-- **The span condition from the span of the global sections at the members of a covering family
@@ -336,35 +336,35 @@ The second input is what a global presentation of the module over `Y i` supplies
 at the slice over `Y i`), so for a quasi-coherent module the whole criterion reduces to the first
 input: that the sections over the members of a covering family of the terminal object are spanned
 by the restrictions of the sections over the terminal object. -/
-theorem isLocallySpannedBySections_over_of_sectionSpan_eq_top (hp : p.IsFiberedInGroupoids)
-    (x : 𝒳) {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_sectionSpan_eq_top (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (x : 𝒳) {R : Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
     {T : Over x} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
     {ι : Type w'} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
-    (hcov : Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
-    (hY : ∀ i, N.sectionSpan (g i) = ⊤)
-    (haff : ∀ (i : ι) (W : Over x), IsAffineOver B S hS (p.obj W.left) → ∀ a : W ⟶ Y i,
-      N.sectionSpan a = ⊤) :
-    N.IsLocallySpannedBySections hT :=
-  isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS p hp x hT N Y g hcov
+    (hcov : Sieve.ofArrows Y g ∈ ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
+    (hY : ∀ i, (Stacks.Root.SheafOfModules.sectionSpan N (g i)) = ⊤)
+    (haff : ∀ (i : ι) (W : Over x), Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left) → ∀ a : W ⟶ Y i,
+      (Stacks.Root.SheafOfModules.sectionSpan N a) = ⊤) :
+    (Stacks.SheafOfModules.IsLocallySpannedBySections (N := N) hT) :=
+  Stacks.AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS p hp x hT N Y g hcov
     fun i W hW a => by
-      rw [SheafOfModules.globalSectionSpan_eq_sectionSpan, hT.hom_ext (hT.from W) (a ≫ g i)]
-      exact N.sectionSpan_eq_top_comp (g i) a (hY i) (haff i W hW a)
+      rw [Stacks.SheafOfModules.globalSectionSpan_eq_sectionSpan, hT.hom_ext (hT.from W) (a ≫ g i)]
+      exact (Stacks.SheafOfModules.sectionSpan_eq_top_comp N (g i) a (hY i) (haff i W hW a))
 
 /-- **The generators half of a global presentation from the span of the global sections at the
 members of a covering family and the span of a member's sections at the affine objects over
 it.**  This is `AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_sectionSpan_eq_top`
 followed by `SheafOfModules.isGeneratedByUnit_of_isLocallySpannedBySections`. -/
-theorem isGeneratedByUnit_over_of_sectionSpan_eq_top (hp : p.IsFiberedInGroupoids) (x : 𝒳)
-    {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isGeneratedByUnit_over_of_sectionSpan_eq_top (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
+    {R : Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
     {T : Over x} (hT : IsTerminal T) (N : SheafOfModules.{m} R)
     {ι : Type w'} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
-    (hcov : Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
-    (hY : ∀ i, N.sectionSpan (g i) = ⊤)
-    (haff : ∀ (i : ι) (W : Over x), IsAffineOver B S hS (p.obj W.left) → ∀ a : W ⟶ Y i,
-      N.sectionSpan a = ⊤) :
-    N.IsGeneratedByUnit :=
-  SheafOfModules.isGeneratedByUnit_of_isLocallySpannedBySections hT
-    (isLocallySpannedBySections_over_of_sectionSpan_eq_top B S hS p hp x hT N Y g hcov hY haff)
+    (hcov : Sieve.ofArrows Y g ∈ ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
+    (hY : ∀ i, (Stacks.Root.SheafOfModules.sectionSpan N (g i)) = ⊤)
+    (haff : ∀ (i : ι) (W : Over x), Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left) → ∀ a : W ⟶ Y i,
+      (Stacks.Root.SheafOfModules.sectionSpan N a) = ⊤) :
+    (Stacks.SheafOfModules.IsGeneratedByUnit N) :=
+  Stacks.SheafOfModules.isGeneratedByUnit_of_isLocallySpannedBySections hT
+    (Stacks.AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_sectionSpan_eq_top B S hS p hp x hT N Y g hcov hY haff)
 
 /-- **The relations half of a global presentation with the affine objects restricted to those
 lying over the members of one covering family.**  This is
@@ -373,16 +373,16 @@ discharged by
 `AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_forall_affine_of_cover`; the
 class of testing objects is the affine objects of the slice admitting a morphism to a member of
 the family, which includes the members themselves. -/
-theorem hasLocallySpannedRelations_over_of_cover (hp : p.IsFiberedInGroupoids) (x : 𝒳)
-    {R : Sheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.hasLocallySpannedRelations_over_of_cover (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
+    {R : Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) RingCat.{r}}
     {T : Over x} (hT : IsTerminal T) (M : SheafOfModules.{m} R)
     {ι : Type w'} (Y : ι → Over x) (g : ∀ i, Y i ⟶ T)
-    (hcov : Sieve.ofArrows Y g ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
-    (h : M.HasSpannedRelationsOn hT fun W =>
-      IsAffineOver B S hS (p.obj W.left) ∧ ∃ i, Nonempty (W ⟶ Y i)) :
-    M.HasLocallySpannedRelations hT :=
-  SheafOfModules.hasLocallySpannedRelations_of_hasSpannedRelationsOn hT M _
-    (fun Z hZ => isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS p hp x hT Z Y g
+    (hcov : Sieve.ofArrows Y g ∈ ((Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf).over x) T)
+    (h : (Stacks.SheafOfModules.HasSpannedRelationsOn (M := M) hT) fun W =>
+      Stacks.AlgebraicGeometry.IsAffineOver B S hS (p.obj W.left) ∧ ∃ i, Nonempty (W ⟶ Y i)) :
+    (Stacks.SheafOfModules.HasLocallySpannedRelations (M := M) hT) :=
+  Stacks.SheafOfModules.hasLocallySpannedRelations_of_hasSpannedRelationsOn hT M _
+    (fun Z hZ => Stacks.AlgebraicGeometry.FibredSite.isLocallySpannedBySections_over_of_forall_affine_of_cover B S hS p hp x hT Z Y g
       hcov fun i W hW a => hZ W ⟨hW, i, ⟨a⟩⟩) h
 
 end AlgebraicGeometry.FibredSite

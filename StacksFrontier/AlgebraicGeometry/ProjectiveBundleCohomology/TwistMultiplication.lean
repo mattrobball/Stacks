@@ -29,7 +29,7 @@ isomorphism by [Stacks, Tag 01MT].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjTwists

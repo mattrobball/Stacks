@@ -46,6 +46,7 @@ isomorphism between the two inverse images of `𝒪_S` on `W` intervenes in the 
 * [Stacks Project, Tag 0097](https://stacks.math.columbia.edu/tag/0097)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory RingedSpaceModuleAdjunction
@@ -53,8 +54,9 @@ open CategoryTheory RingedSpaceModuleAdjunction
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable (S : RingedSpace.{u, u}) {X W : TopCat.{u}} (i : X ⟶ S.carrier) (j : W ⟶ X)
+variable (S : AlgebraicGeometry.RingedSpace.{u, u}) {X W : TopCat.{u}} (i : X ⟶ S.carrier) (j : W ⟶ X)
 
 /-- The structure map `i⁻¹𝒪_S ⟶ j_*((j ∘ i)⁻¹𝒪_S)`: the transpose along `i⁻¹ ⊣ i_*` of the unit
 of `(j ∘ i)⁻¹ ⊣ (j ∘ i)_*` at `𝒪_S`. -/
@@ -99,7 +101,7 @@ being the statement that its transpose is the unit at `𝒪_S`. -/
 theorem inverseImageCompProjection_comp :
     inverseImageCompProjection S i j ≫ inverseImageProjection S i =
       inverseImageProjection S (j ≫ i) := by
-  refine InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
+  refine InducedCategory.hom_ext (AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
   exact congrArg (fun t => t.hom) (homEquiv_inverseImageCompHom S i j)
 
 /-- The inverse image `j⁻¹ : Mod(i⁻¹𝒪_S) ⥤ Mod((j ∘ i)⁻¹𝒪_S)`: pullback of sheaves of modules
@@ -124,3 +126,4 @@ noncomputable def inverseImageCompModuleAdjunction :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -237,17 +237,17 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 sites**, definitionally: it is defined section by section. This is the sectionwise half of
 Tag 01CI for a restriction. -/
 theorem pushforward₀_symmetricAlgebraPiece (n : ℤ) :
-    symPowInt (O := H.op ⋙ O) n
+    Stacks.PresheafOfModules.symPowInt (O := H.op ⋙ O) n
         ((PresheafOfModules.pushforward₀ H (O ⋙ forget₂ _ RingCat.{w})).obj P) =
       (PresheafOfModules.pushforward₀ H (O ⋙ forget₂ _ RingCat.{w})).obj
-        (symPowInt (O := O) n P) := rfl
+        (Stacks.PresheafOfModules.symPowInt (O := O) n P) := rfl
 
 /-- The tensor analogue of `pushforward₀_symmetricAlgebraPiece`. -/
 theorem pushforward₀_tensorAlgebraPiece (n : ℤ) :
-    tensorAlgebraPiece (O := H.op ⋙ O) n
+    Stacks.PresheafOfModules.tensorAlgebraPiece (O := H.op ⋙ O) n
         ((PresheafOfModules.pushforward₀ H (O ⋙ forget₂ _ RingCat.{w})).obj P) =
       (PresheafOfModules.pushforward₀ H (O ⋙ forget₂ _ RingCat.{w})).obj
-        (tensorAlgebraPiece (O := O) n P) := rfl
+        (Stacks.PresheafOfModules.tensorAlgebraPiece (O := O) n P) := rfl
 
 end Sectionwise
 
@@ -261,7 +261,7 @@ variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp)) (Y : C)
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (Y : C)
   [(J.over Y).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over Y).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over Y) AddCommGrpCat.{w}]
@@ -270,23 +270,23 @@ variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 of the restriction of `F` to the slice site over `Y` is the restriction of the degree-`n`
 symmetric power of `F`. -/
 noncomputable def symmetricPieceOverIso (n : ℤ) :
-    (sheafifiedSymmetricAlgebra (J.over Y) (Osharp := Osharp.over Y) (F.over Y)).piece n ≅
-      ((sheafifiedSymmetricAlgebra J F).piece n).over Y :=
+    (Stacks.SheafOfModules.sheafifiedSymmetricAlgebra (J.over Y) (Osharp := Osharp.over Y) (F.over Y)).piece n ≅
+      ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece n).over Y :=
   eqToIso (congrArg (PresheafOfModules.sheafification
-      (restrictedRingMap (J.over Y) J (Over.forget Y) (𝟙 (toRingCat J Osharp).obj))).obj
+      (restrictedRingMap (J.over Y) J (Over.forget Y) (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))).obj
       (pushforward₀_symmetricAlgebraPiece (Over.forget Y) Osharp.obj F.val n)) ≪≫
     sheafificationRestrictionIso (J.over Y) J (Over.forget Y)
-      (𝟙 (toRingCat J Osharp).obj) (symPowInt n F.val)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (Stacks.PresheafOfModules.symPowInt n F.val)
 
 /-- The tensor analogue of `symmetricPieceOverIso`. -/
 noncomputable def tensorPieceOverIso (n : ℤ) :
-    (sheafifiedTensorAlgebra (J.over Y) (Osharp := Osharp.over Y) (F.over Y)).piece n ≅
-      ((sheafifiedTensorAlgebra J F).piece n).over Y :=
+    (Stacks.SheafOfModules.sheafifiedTensorAlgebra (J.over Y) (Osharp := Osharp.over Y) (F.over Y)).piece n ≅
+      ((Stacks.SheafOfModules.sheafifiedTensorAlgebra J F).piece n).over Y :=
   eqToIso (congrArg (PresheafOfModules.sheafification
-      (restrictedRingMap (J.over Y) J (Over.forget Y) (𝟙 (toRingCat J Osharp).obj))).obj
+      (restrictedRingMap (J.over Y) J (Over.forget Y) (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))).obj
       (pushforward₀_tensorAlgebraPiece (Over.forget Y) Osharp.obj F.val n)) ≪≫
     sheafificationRestrictionIso (J.over Y) J (Over.forget Y)
-      (𝟙 (toRingCat J Osharp).obj) (tensorAlgebraPiece n F.val)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (Stacks.PresheafOfModules.tensorAlgebraPiece n F.val)
 
 /-- **Quasi-coherence of `Symⁿ F` from presentations of the symmetric powers of its restrictions
 to a cover.** With `symmetricPieceOverIso` the slice-restriction obligation of the sheaf-theoretic
@@ -297,9 +297,9 @@ theorem isQuasicoherent_piece_of_presentations
     [∀ Z : C, HasSheafify (J.over Z) AddCommGrpCat.{w}]
     [∀ Z : C, (J.over Z).WEqualsLocallyBijective AddCommGrpCat.{w}]
     {I : Type w} {X : I → C} (hX : J.CoversTop X) (n : ℤ)
-    (pres : ∀ i, ((sheafifiedSymmetricAlgebra (J.over (X i))
+    (pres : ∀ i, ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra (J.over (X i))
       (Osharp := Osharp.over (X i)) (F.over (X i))).piece n).Presentation) :
-    ((sheafifiedSymmetricAlgebra J F).piece n).IsQuasicoherent := by
+    ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece n).IsQuasicoherent := by
   refine SheafOfModules.QuasicoherentData.isQuasicoherent
     { I := I, X := X, coversTop := hX, presentation := fun i => ?_ }
   have e := symmetricPieceOverIso J F (X i) n

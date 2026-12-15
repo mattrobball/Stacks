@@ -37,21 +37,23 @@ commutes, the horizontal maps being
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Unit
 
@@ -142,9 +144,9 @@ of `X` of an affine commuting square. -/
 theorem pullbackMeromorphicSection_eval_sectionsMap_chartDiagram (φ : M ⟶ N)
     (s : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj d.U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V))) :
     (pullbackMeromorphicSection B S hS f N hf
           (SheafOfModules.sectionsMap
@@ -239,3 +241,4 @@ end Global
 end AlgebraicGeometry.Space
 
 end
+end Stacks

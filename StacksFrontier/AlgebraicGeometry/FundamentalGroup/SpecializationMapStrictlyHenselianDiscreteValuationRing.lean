@@ -39,13 +39,15 @@ produced has algebraically closed residue field, so it is strictly henselian.
 * [Stacks Project, Tag 0A48](https://stacks.math.columbia.edu/tag/0A48)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0C0N.** Let `f : X ⟶ S` be a proper morphism with geometrically
 connected fibres over a Noetherian scheme `S`, let `s'` and `s` be geometric points of `S` and let
@@ -67,7 +69,7 @@ supplied by `properHenselianFiniteEtaleEquivalence`. The source leaves \"isomorp
 it is stated as a commutative square of isomorphisms of topological groups `eη`, `eo` with \
 `eo ∘ sp = sp_R ∘ eη`. The ring `R` produced also has algebraically closed residue field."]
 theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [GeometricallyConnected f] [IsNoetherian S]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsNoetherian S]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -76,12 +78,12 @@ theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR
     (hsp : IsSpecializationMap f s' s x' x sp) :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : IsDiscreteValuationRing R)
       (_ : StrictlyHenselianLocalRing R) (_ : IsAlgClosed (ResidueField R))
-      (r : Spec (.of R) ⟶ S) (η o : GeometricPoint (Spec (.of R)))
+      (r : AlgebraicGeometry.Spec (.of R) ⟶ S) (η o : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
       (yη : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) η))
       (yo : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) o))
       (spR : EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) η) yη →ₜ*
         EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) o) yo),
-      η.hom default = genericPoint (Spec (.of R)) ∧
+      η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) ∧
       o.hom default = closedPoint R ∧
       r (η.hom default) = s'.hom default ∧
       r (o.hom default) = s.hom default ∧
@@ -100,3 +102,4 @@ theorem exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR
 end AlgebraicGeometry
 
 end
+end Stacks

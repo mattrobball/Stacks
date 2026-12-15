@@ -130,7 +130,7 @@ theorem derivedCategoryB_truncGE_mem
       ((DerivedCategory.TStructure.t.truncGE n).obj K) := by
   intro i
   by_cases hi : n ≤ i
-  · have hmap := DerivedCategory.isIso_homologyMap_truncGEπ_app n i hi K
+  · have hmap := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app n i hi K
     let _ : IsIso ((DerivedCategory.homologyFunctor C i).map
         ((DerivedCategory.TStructure.t.truncGEπ n).app K)) := hmap
     let e : (DerivedCategory.homologyFunctor C i).obj K ≅
@@ -149,7 +149,7 @@ theorem derivedCategoryB_truncGE_mem
 and has all its cohomology in `A`. -/
 theorem truncGETower_obj_mem_plus
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
-    (P : ObjectProperty C) [P.IsWeakSerreClass]
+    (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (K : DerivedCategory C) (hK : DerivedCategoryB.derivedCategoryB P K)
     (n : ℕ) :
     DerivedCategoryB.derivedCategoryBPlus P
@@ -396,7 +396,7 @@ theorem exists_presented_derivedLimit_map
 
 section Topoi
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -405,10 +405,10 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
+  [hA : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [hA' : (CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{w} U,
     𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)
@@ -582,7 +582,7 @@ theorem isLE_map_obj_of_bounded
         let : T.obj₃.IsGE b := hrightGE
         let : T.obj₃.IsLE b := hrightLE
         obtain ⟨M, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE T.obj₃ b
-        have hπ := DerivedCategory.isIso_homologyMap_truncGEπ_app b b le_rfl E
+        have hπ := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app b b le_rfl E
         let : IsIso ((DerivedCategory.homologyFunctor C b).map
             ((DerivedCategory.TStructure.t.truncGEπ b).app E)) := hπ
         have hEb : P ((DerivedCategory.homologyFunctor C b).obj T.obj₃) :=
@@ -814,15 +814,15 @@ theorem isIso_homology_derivedPushforward_truncGETower_succ
 /-- On each homology group, the pushed-forward truncation tower is eventually constant from stage
 `max 0 (N - i)` on. -/
 private theorem isEventuallyConstantTo_homology_derivedPushforward_truncGETower
-    {X Y : RingedSite.{w, w, w}}
+    {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (f : RingedToposSiteHom X Y)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [A.IsWeakSerreClass] (N : ℤ)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] (N : ℤ)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hvanishImage : ∀ (p : ℕ), N < (p : ℤ) →
       ∀ F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), A F →
         IsZero ((DerivedCategory.homologyFunctor
@@ -847,16 +847,16 @@ private theorem isEventuallyConstantTo_homology_derivedPushforward_truncGETower
 
 /-- Every stage of the pushed-forward truncation tower of an object of `D_A` lies in `D⁺_{A'}`. -/
 private theorem derivedCategoryBPlus_derivedPushforward_truncGETower
-    {X Y : RingedSite.{w, w, w}}
+    {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (f : RingedToposSiteHom X Y)
+    (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (A' : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (himage : ∀ (p : ℕ) (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
       A F → A' ((DerivedCategory.homologyFunctor
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (p : ℤ)).obj

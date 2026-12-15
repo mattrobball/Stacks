@@ -32,20 +32,22 @@ This is the amplitude bound under which the top-degree Künneth isomorphism
 * [Stacks Project, Tag 0G8J](https://stacks.math.columbia.edu/tag/0G8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase singleD)
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeDifferential
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **The fibres of a morphism smooth of relative dimension `n` have dimension at most `n`.** -/
-theorem topologicalKrullDim_fiber_le (n : ℕ) [SmoothOfRelativeDimension n f]
-    (s : Spec (.of A)) : topologicalKrullDim (f.fiber s) ≤ (n : WithBot ℕ∞) := by
+theorem topologicalKrullDim_fiber_le (n : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension n f]
+    (s : AlgebraicGeometry.Spec (.of A)) : topologicalKrullDim (f.fiber s) ≤ (n : WithBot ℕ∞) := by
   have hsmt := smoothOfRelativeDimension_fiberToSpecResidueField f n s
   rcases isEmpty_or_nonempty (f.fiber s) with hE | hN
   · rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).2 hE]
@@ -57,11 +59,11 @@ theorem topologicalKrullDim_fiber_le (n : ℕ) [SmoothOfRelativeDimension n f]
 relative dimension `n` over a Noetherian ring: the sheaves `Ωᵖ_{X/A}` are coherent, and the
 cohomology of a coherent module vanishes above the dimension of the fibres
 ([Stacks, Tag 02V7]). -/
-theorem isLE_sectionsOverBase_forms [IsNoetherianRing A] [IsProper f] (n : ℕ)
-    [SmoothOfRelativeDimension n f] (p : ℕ) :
+theorem isLE_sectionsOverBase_forms [IsNoetherianRing A] [AlgebraicGeometry.IsProper f] (n : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension n f] (p : ℕ) :
     ((sectionsOverBase f.toLRSHom.toShHom).obj
-      (singleD (f.relativeDifferentialForms (p : ℤ)))).IsLE n := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth n f
+      (singleD ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))))).IsLE n := by
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n f
   have := Scheme.Hom.isCoherent_relativeDifferentialForms f p
   refine FlatKunneth.isLE_sectionsOverBase_singleD f _ n fun m hm => ?_
   open Stacks.AlgebraicGeometry.FibreDimension in
@@ -75,20 +77,20 @@ the Künneth formula … since we are looking in top degree there are no higher 
 intervene". It is `AlgebraicGeometry.FlatKunneth.kunnethTopDegreeIso`, whose hypotheses are the
 amplitude bound `AlgebraicGeometry.TopDegreeDifferential.isLE_sectionsOverBase_forms` and the
 flatness of the finite locally free `Ω^q_{X/A}` over `A`. -/
-def formsKunnethTopDegreeIso [IsNoetherianRing A] [IsProper f] (n : ℕ)
-    [SmoothOfRelativeDimension n f] (p q : ℕ) :
-    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of A)).toRingedSpace))
+def formsKunnethTopDegreeIso [IsNoetherianRing A] [AlgebraicGeometry.IsProper f] (n : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension n f] (p q : ℕ) :
+    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of A)).toRingedSpace))
         n).obj ((sectionsOverBase f.toLRSHom.toShHom).obj
-          (singleD (f.relativeDifferentialForms (p : ℤ)))) ⊗
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of A)).toRingedSpace))
+          (singleD ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))))) ⊗
+      (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of A)).toRingedSpace))
         n).obj ((sectionsOverBase f.toLRSHom.toShHom).obj
-          (singleD (f.relativeDifferentialForms (q : ℤ)))) ≅
-    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of A)).toRingedSpace))
+          (singleD ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (q : ℤ))))) ≅
+    (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of A)).toRingedSpace))
         ((n : ℤ) + n)).obj
       ((sectionsOverBase (pullback.fst f f ≫ f).toLRSHom.toShHom).obj
-        (singleD (externalTensorProduct f f (f.relativeDifferentialForms (p : ℤ))
-          (f.relativeDifferentialForms (q : ℤ))))) :=
-  haveI : Smooth f := SmoothOfRelativeDimension.smooth n f
+        (singleD (externalTensorProduct f f ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (q : ℤ)))))) :=
+  haveI : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n f
   haveI := isLE_sectionsOverBase_forms f n p
   haveI := isLE_sectionsOverBase_forms f n q
   haveI := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f p
@@ -100,3 +102,4 @@ def formsKunnethTopDegreeIso [IsNoetherianRing A] [IsProper f] (n : ℕ)
 end AlgebraicGeometry.TopDegreeDifferential
 
 end
+end Stacks

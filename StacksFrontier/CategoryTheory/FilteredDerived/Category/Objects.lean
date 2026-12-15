@@ -38,6 +38,7 @@ filtration is an injective object of `𝒜`.
 * [Stacks Project, Tag 05RY](https://stacks.math.columbia.edu/tag/05RY)
 -/
 
+namespace Stacks
 add_to_stacks 03TA "filtered_objects" CategoryTheory.FilteredObject
 add_to_stacks 03TA "filtered_objects" CategoryTheory.FilteredObject.instCategory
 add_to_stacks 03TA "finite_filtered" CategoryTheory.FiniteFilteredObject
@@ -48,38 +49,39 @@ add_to_stacks 03TA "finite_filtered_additive" CategoryTheory.Preadditive.fullSub
 
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v u
 
 namespace CategoryTheory.FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 /-- The zero filtered object has a finite filtration. -/
 lemma isFinite_zero (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C] :
-    (FilteredObject.zero : FilteredObject C ℤᵒᵖ).filtration.IsFinite := by
+    (Filtration.IsFinite (FilteredObject.zero : FilteredObject C ℤᵒᵖ).filtration) := by
   have h := (FilteredObject.isZero_iff _).1 (FilteredObject.isZero_zero (C := C) (I := ℤᵒᵖ))
   have h₀ := h.of_mono (FilteredObject.zero.filtration.ι.app (Opposite.op 0))
   exact .of_exists ⟨0, IsZero.isIso h₀ h _⟩ ⟨0, h₀⟩
 
 /-- The direct sum of two filtered objects with finite filtrations has a finite filtration. -/
 lemma isFinite_biprodObj (C : Type u) [Category.{v} C] [Preadditive C]
-    [HasBinaryBiproducts C] {A B : FilteredObject C ℤᵒᵖ} (hA : A.filtration.IsFinite)
-    (hB : B.filtration.IsFinite) : (FilteredObject.biprodObj A B).filtration.IsFinite := by
+    [HasBinaryBiproducts C] {A B : FilteredObject C ℤᵒᵖ} (hA : (Filtration.IsFinite A.filtration))
+    (hB : (Filtration.IsFinite B.filtration)) : (Filtration.IsFinite (FilteredObject.biprodObj A B).filtration) := by
   obtain ⟨nA, hnA⟩ := hA.exists_isIso_ι
   obtain ⟨nB, hnB⟩ := hB.exists_isIso_ι
   obtain ⟨mA, hmA⟩ := hA.exists_isZero_obj
   obtain ⟨mB, hmB⟩ := hB.exists_isZero_obj
   let f := A.filtration.ι.app (Opposite.op (min nA nB))
   let g := B.filtration.ι.app (Opposite.op (min nA nB))
-  let : IsIso f := A.filtration.isIso_ι_app_of_le (min_le_left nA nB) hnA
-  let : IsIso g := B.filtration.isIso_ι_app_of_le (min_le_right nA nB) hnB
+  let : IsIso f := (Filtration.isIso_ι_app_of_le A.filtration (min_le_left nA nB) hnA)
+  let : IsIso g := (Filtration.isIso_ι_app_of_le B.filtration (min_le_right nA nB) hnB)
   refine .of_exists ⟨min nA nB, ?_⟩ ⟨max mA mB, ?_⟩
   · rw [FilteredObject.biprodObj_ι_app]
     change IsIso ((biprod.mapIso (asIso f) (asIso g)).hom)
     infer_instance
   · exact (biprod_isZero_iff _ _).2
-      ⟨A.filtration.isZero_obj_of_le (le_max_left mA mB) hmA,
-        B.filtration.isZero_obj_of_le (le_max_right mA mB) hmB⟩
+      ⟨(Filtration.isZero_obj_of_le A.filtration (le_max_left mA mB) hmA),
+        (Filtration.isZero_obj_of_le B.filtration (le_max_right mA mB) hmB)⟩
 
 end CategoryTheory.FilteredObject
 
@@ -90,9 +92,9 @@ namespace CategoryTheory.FiniteFilteredObject
 noncomputable instance hasFiniteBiproducts (C : Type u) [Category.{v} C]
     [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C] :
     HasFiniteBiproducts (FiniteFilteredObject C) := by
-  let P : ObjectProperty (FilteredObject C ℤᵒᵖ) := fun F ↦ F.filtration.IsFinite
+  let P : ObjectProperty (FilteredObject C ℤᵒᵖ) := fun F ↦ (Filtration.IsFinite F.filtration)
   let : P.IsClosedUnderIsomorphisms :=
-    ⟨fun {X _} e (_ : X.filtration.IsFinite) ↦ FilteredObject.isFinite_of_iso e⟩
+    ⟨fun {X _} e (_ : (Filtration.IsFinite X.filtration)) ↦ FilteredObject.isFinite_of_iso e⟩
   let : P.ContainsZero :=
     ⟨FilteredObject.zero, FilteredObject.isZero_zero, FilteredObject.isFinite_zero C⟩
   let : P.IsClosedUnderBinaryProducts :=
@@ -106,3 +108,4 @@ noncomputable instance hasFiniteBiproducts (C : Type u) [Category.{v} C]
 end CategoryTheory.FiniteFilteredObject
 
 end
+end Stacks

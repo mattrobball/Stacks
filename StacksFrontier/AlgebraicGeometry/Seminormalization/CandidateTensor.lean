@@ -65,6 +65,7 @@ for a scheme `X` rather than of algebras.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -73,6 +74,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra.FinitePresentation
+open scoped _root_.Algebra _root_.Algebra.FinitePresentation
 
 /-- A tensor product of two finitely presented algebras over a commutative ring is finitely
 presented. -/
@@ -87,24 +89,25 @@ theorem tensorProduct (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
 end Algebra.FinitePresentation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
 
 /-- The projection `Spec (B ⊗[A] C) ⟶ Spec C` is the base change of `Spec B ⟶ Spec A`. -/
 private lemma pullbackSpecIso_hom_comp_includeRight :
-    (pullbackSpecIso A B C).hom ≫ Spec.map (CommRingCat.ofHom
+    (AlgebraicGeometry.pullbackSpecIso A B C).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom) =
-      pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        (Spec.map (CommRingCat.ofHom (algebraMap A C))) := by
+      pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))) := by
   simp
 
 /-- The structure morphism of `B ⊗[A] C` over `A` factors through the projection to `Spec C`. -/
 private lemma specMap_algebraMap_tensorProduct :
-    Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C))) =
-      Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A C)) := by
-  rw [← Spec.map_comp]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   ext a
@@ -113,10 +116,10 @@ private lemma specMap_algebraMap_tensorProduct :
 /-- If `Spec B ⟶ Spec A` is a universal homeomorphism, so is its base change
 `Spec (B ⊗[A] C) ⟶ Spec C`. -/
 theorem universalHomeomorphism_specMap_tensorProduct_includeRight
-    (hB : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+    (hB : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom)) := by
-  refine ⟨(MorphismProperty.cancel_left_of_respectsIso _ (pullbackSpecIso A B C).hom _).mp ?_⟩
+  refine ⟨(MorphismProperty.cancel_left_of_respectsIso _ (AlgebraicGeometry.pullbackSpecIso A B C).hom _).mp ?_⟩
   rw [pullbackSpecIso_hom_comp_includeRight A B C]
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback _ _) hB.universally_isHomeomorph
@@ -124,38 +127,38 @@ theorem universalHomeomorphism_specMap_tensorProduct_includeRight
 /-- If `Spec B ⟶ Spec A` induces isomorphisms on residue fields, so does its base change
 `Spec (B ⊗[A] C) ⟶ Spec C`. -/
 theorem isIso_residueFieldMap_specMap_tensorProduct_includeRight
-    (hB : ∀ x : Spec (CommRingCat.of B),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
-    (x : Spec (CommRingCat.of (B ⊗[A] C))) :
-    IsIso (Scheme.Hom.residueFieldMap (Spec.map (CommRingCat.ofHom
+    (hB : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of B),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] C))) :
+    IsIso (AlgebraicGeometry.Scheme.Hom.residueFieldMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom)) x) := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap A B))
-  let g := Spec.map (CommRingCat.ofHom (algebraMap A C))
-  let p := Spec.map (CommRingCat.ofHom
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom)
-  let e := pullbackSpecIso A B C
+  let e := AlgebraicGeometry.pullbackSpecIso A B C
   let z : ↑(pullback f g) := e.inv x
   have hz : e.hom z = x := by simp [z]
   have hcomp : IsIso ((e.hom ≫ p).residueFieldMap z) := by
     rw [pullbackSpecIso_hom_comp_includeRight A B C]
     exact pullback_snd_residueFieldMap_isIso f g z (hB _)
   have : IsIso (p.residueFieldMap (e.hom z) ≫ e.hom.residueFieldMap z) := by
-    rwa [← Scheme.residueFieldMap_comp]
+    rwa [← AlgebraicGeometry.Scheme.residueFieldMap_comp]
   rw [← hz]
   exact IsIso.of_isIso_comp_right _ (e.hom.residueFieldMap z)
 
 /-- If `Spec B ⟶ Spec A` is a universal homeomorphism, so is the other projection
 `Spec (C ⊗[A] B) ⟶ Spec C`. -/
 theorem universalHomeomorphism_specMap_tensorProduct_includeLeft
-    (hB : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+    (hB : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))) := by
   let ρ : CommRingCat.of (C ⊗[A] B) ≅ CommRingCat.of (B ⊗[A] C) :=
     RingEquiv.toCommRingCatIso (Algebra.TensorProduct.comm A C B).toRingEquiv
-  let i : Spec (CommRingCat.of (B ⊗[A] C)) ⟶ Spec (CommRingCat.of (C ⊗[A] B)) := Spec.map ρ.hom
-  let p := Spec.map (CommRingCat.ofHom
+  let i : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] C)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] B)) := AlgebraicGeometry.Spec.map ρ.hom
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C)).toRingHom)
-  let q := Spec.map (CommRingCat.ofHom
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))
   have hcomp : i ≫ q = p := by
     have hr : CommRingCat.ofHom
@@ -168,7 +171,7 @@ theorem universalHomeomorphism_specMap_tensorProduct_includeLeft
           Algebra.TensorProduct.includeRight (R := A) (A := B) (B := C) :=
         Algebra.TensorProduct.comm_comp_includeLeft A C B
       exact congrArg (fun φ : C →ₐ[A] B ⊗[A] C => φ.toRingHom) he
-    simpa [i, p, q, Spec.map_comp] using congrArg Spec.map hr
+    simpa [i, p, q, AlgebraicGeometry.Spec.map_comp] using congrArg AlgebraicGeometry.Spec.map hr
   have hq : q = (asIso i).inv ≫ p := by
     calc
       q = (asIso i).inv ≫ (i ≫ q) := by simp
@@ -182,9 +185,9 @@ theorem universalHomeomorphism_specMap_tensorProduct_includeLeft
 /-- A tensor product of two `A`-algebras whose spectrum morphisms to `Spec A` are universal
 homeomorphisms again has universal homeomorphic spectrum morphism to `Spec A`. -/
 theorem universalHomeomorphism_specMap_tensorProduct
-    (hB : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-    (hC : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))) := by
+    (hB : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hC : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))) := by
   rw [specMap_algebraMap_tensorProduct A B C]
   exact hasTwoOutOfThreeProperty_universalHomeomorphism.comp_mem _ _
     (universalHomeomorphism_specMap_tensorProduct_includeRight A B C hB) hC
@@ -192,16 +195,17 @@ theorem universalHomeomorphism_specMap_tensorProduct
 /-- A tensor product of two `A`-algebras whose spectrum morphisms to `Spec A` induce
 isomorphisms on all residue fields again induces isomorphisms on all residue fields. -/
 theorem isIso_residueFieldMap_specMap_tensorProduct
-    (hB : ∀ x : Spec (CommRingCat.of B),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
-    (hC : ∀ x : Spec (CommRingCat.of C),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A C))).residueFieldMap x))
-    (x : Spec (CommRingCat.of (B ⊗[A] C))) :
-    IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))).residueFieldMap x) := by
-  rw [specMap_algebraMap_tensorProduct A B C, Scheme.residueFieldMap_comp]
+    (hB : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of B),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).residueFieldMap x))
+    (hC : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of C),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))).residueFieldMap x))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] C))) :
+    IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))).residueFieldMap x) := by
+  rw [specMap_algebraMap_tensorProduct A B C, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (hC _)
     (isIso_residueFieldMap_specMap_tensorProduct_includeRight A B C hB x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

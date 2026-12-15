@@ -44,8 +44,8 @@ whenever `K₀` is.  So a morphism of the derived category presented by `w` dete
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars CochainComplex.DerivedExtensionScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.BaseChangeIso
 
@@ -60,7 +60,7 @@ For K-flat `K` and K-injective `I`, the localization of the uncurrying of `t : P
 the inverse of the K-flat description of the derived tensor product followed by the derived
 transpose of the localization of `t`. -/
 public theorem Q_map_uncurry_eq_homEquiv
-    (P K I : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) [I.IsKInjective]
+    (P K I : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
     (t : P ⟶ CochainComplex.HomComplexR A K I) :
     DerivedCategory.Q.map (DerivedInternalHom.Model.uncurry t) =
       ((DerivedInternalHom.Model.adjunction A).tensorIso P K hK).inv ≫
@@ -119,8 +119,8 @@ public theorem comparison_app_comp_Q_map_eq_homEquiv_symm
       (ComplexShape.up ℤ)).obj X ⟶ W)
     (w : X ⟶ ((ModuleCat.restrictScalars.{u, u, u} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj W)
-    (hw : w = ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app X ≫
+    (hw : w = ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app X ≫
         ((ModuleCat.restrictScalars.{u, u, u} f).mapHomologicalComplex
           (ComplexShape.up ℤ)).map t) :
     alpha.app X ≫ DerivedCategory.Q.map t =
@@ -128,8 +128,8 @@ public theorem comparison_app_comp_Q_map_eq_homEquiv_symm
           (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj W)).symm
         (DerivedCategory.Q.map w ≫
           (ModuleCat.restrictScalars.{u, u, u} f).mapDerivedCategoryFactors.inv.app W) := by
-  have hdeg : ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv X W t = w :=
+  have hdeg : ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))).homEquiv X W t = w :=
     (CategoryTheory.Adjunction.homEquiv_unit _ X W t).trans hw.symm
   refine (Equiv.eq_symm_apply _).mpr ?_
   refine (derivedExtensionScalarsAdjunction_homEquiv_Q_map.{u, u, u} f B alpha X W t).trans ?_
@@ -145,7 +145,7 @@ scalars is invertible at `X`. If `w` is the degreewise unit at `X` followed by t
 the inverse comparison at `X` composed with the inverse derived transpose of [stacks 0GMT] of the
 localization of `w`. -/
 public theorem Q_map_uncurry_eq_of_unit_comp
-    (X K₀ : CochainComplex (ModuleCat.{u} R) ℤ) (hK₀ : K₀.KFlat)
+    (X K₀ : CochainComplex (ModuleCat.{u} R) ℤ) (hK₀ : (Stacks.CochainComplex.KFlat K₀))
     (J : CochainComplex (ModuleCat.{u} A) ℤ) [J.IsKInjective]
     [hiso : IsIso (alpha.app X)]
     (t : ((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj X ⟶
@@ -156,8 +156,8 @@ public theorem Q_map_uncurry_eq_of_unit_comp
       (ComplexShape.up ℤ)).obj (CochainComplex.HomComplexR A
         (((ModuleCat.extendScalars.{u, u, u} f).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K₀) J))
-    (hw : w = ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app X ≫
+    (hw : w = ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+          (ComplexShape.up ℤ))).unit.app X ≫
         ((ModuleCat.restrictScalars.{u, u, u} f).mapHomologicalComplex
           (ComplexShape.up ℤ)).map t) :
     DerivedCategory.Q.map (DerivedInternalHom.Model.uncurry t) =

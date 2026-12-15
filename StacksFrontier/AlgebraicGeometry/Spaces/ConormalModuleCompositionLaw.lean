@@ -73,13 +73,15 @@ the folded spelling of the conormal module of `Z''` in `X''`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A pasting of two whiskered square comparisons, read at one object.**  Let `out`, `cpc'` and
 `cpc` be natural transformations of composites of functors, in the shape of the comparisons
@@ -109,7 +111,7 @@ theorem comp_app_of_paste {A A' A'' AZ AZ' AZ'' : Type*}
   rw [hc₁, hc₂]
   simpa using NatTrans.congr_app h M
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' X'' : AlgebraicSpaces B S hS} (g : X ⟶ X') (g' : X' ⟶ X'')
 
 /-- The comparison factor of the conormal map, read as the component of
@@ -201,3 +203,4 @@ theorem conormalPullbackComparison_paste :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

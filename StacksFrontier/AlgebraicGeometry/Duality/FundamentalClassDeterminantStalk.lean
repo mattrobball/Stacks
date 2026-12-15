@@ -63,20 +63,20 @@ open scoped TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.Duality
 
 section Space
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E₁ E₀ F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E₁ E₀ F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-! ### Stalkwise epimorphy and exactness, in linear-map form -/
 
 section Stalkwise
 
-variable {M₂ M₁ M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M₂ M₁ M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **A locally surjective morphism of sheaves of modules is surjective on stalks**, as a
 statement about `PresheafOfModules.stalkMapL`. -/
@@ -103,11 +103,11 @@ theorem range_stalkMapL_eq_ker_stalkMapL (q : M₂ ⟶ M₁) (p : M₁ ⟶ M) (h
 
 end Stalkwise
 
-variable (A₁ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A₁ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₁)
-  (A₀ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A₀ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₀)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) F)
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
@@ -181,8 +181,8 @@ theorem detStalkPairing_germ [Epi π]
           (wedgeSec AF (op U) r fun i => π.val.app (op U) (l i)) := by
     refine (TensorProduct.congr_tmul _ _ _ _).trans ?_
     exact congrArg₂ (fun y z => y ⊗ₜ z)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ A₁ r₁ x U hx t)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ AF r x U hx
+      (SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ A₁ r₁ x U hx t)
+      (SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ AF r x U hx
         fun i => π.val.app (op U) (l i))
   have h2 : (PresheafOfModules.tensorSheafStalkEquiv Osharp (A₁.exteriorPower r₁)
         (AF.exteriorPower r) x).symm
@@ -204,7 +204,7 @@ theorem detStalkPairing_germ [Epi π]
         wedgeSec AF (op U) r fun i => π.val.app (op U) (l i)))
   have h4 := detSheafPairing_wedge A₁ A₀ AF α π hαπ hS r₁ r (op U) t
     (fun i => π.val.app (op U) (l i)) l (fun _ => rfl)
-  have h5 := _root_.SheafOfModules.exteriorPowerStalkEquiv_germ_wedge A₀ (r₁ + r) x U hx
+  have h5 := SheafOfModules.exteriorPowerStalkEquiv_germ_wedge A₀ (r₁ + r) x U hx
     (Fin.append (fun j => α.val.app (op U) (t j)) l)
   refine Eq.trans (detStalkPairing_apply A₁ A₀ AF α π hαπ hS r₁ r x _) ?_
   refine Eq.trans (congrArg (fun y => A₀.exteriorPowerStalkEquiv (r₁ + r) x
@@ -226,8 +226,8 @@ theorem forall_common_germ₂ {p : Prop} (P Q : TopCat.Presheaf AddCommGrpCat.{u
     (H : ∀ (U : Opens ↥X) (hx : x ∈ U) (s : Fin m → P.obj (op U)) (t : Fin n → Q.obj (op U)),
       (∀ i, TopCat.Presheaf.germ P U x hx (s i) = a i) →
         (∀ i, TopCat.Presheaf.germ Q U x hx (t i) = b i) → p) : p := by
-  obtain ⟨U₁, h₁, s₁, hs₁⟩ := _root_.SheafOfModules.SymPresentation.exists_common_germ P x m a
-  obtain ⟨U₂, h₂, t₂, ht₂⟩ := _root_.SheafOfModules.SymPresentation.exists_common_germ Q x n b
+  obtain ⟨U₁, h₁, s₁, hs₁⟩ := SheafOfModules.SymPresentation.exists_common_germ P x m a
+  obtain ⟨U₂, h₂, t₂, ht₂⟩ := SheafOfModules.SymPresentation.exists_common_germ Q x n b
   refine H (U₁ ⊓ U₂) ⟨h₁, h₂⟩ (fun i => P.map (homOfLE inf_le_left).op (s₁ i))
     (fun i => Q.map (homOfLE inf_le_right).op (t₂ i)) (fun i => ?_) (fun i => ?_)
   · exact (TopCat.Presheaf.germ_res_apply P (homOfLE inf_le_left) x ⟨h₁, h₂⟩ (s₁ i)).trans (hs₁ i)
@@ -369,7 +369,7 @@ open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.RingedSpace.{u, u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
 
@@ -383,9 +383,9 @@ theorem isIso_ringedSpaceDetSheafPairing [Epi π]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
     (hloc : ∀ x : ↥Y.carrier, IsLocalRing ↑(TopCat.Presheaf.stalk Y.sheaf.obj x)) :
     IsIso (ringedSpaceDetSheafPairing Y α π hαπ hS r₁ r) :=
-  isIso_detSheafPairing (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r hloc
+  isIso_detSheafPairing (SheafOfModules.ringedSpaceAlgebras Y E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r hloc
 
 end RingedSpace
 
@@ -395,7 +395,7 @@ open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.LocallyRingedSpace.{u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
 

@@ -22,9 +22,10 @@ So `φ_* ψ` is invertible, and derived restriction of scalars reflects isomorph
 * `Dualizing.nonempty_iso_of_restrictScalars_iso_of_epi_unit` -- the descent.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -71,3 +72,4 @@ end
 end Dualizing
 
 end
+end Stacks

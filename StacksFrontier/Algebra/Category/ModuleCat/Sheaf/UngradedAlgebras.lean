@@ -91,7 +91,7 @@ namespace Stacks
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{t}} {ι : Type} [DecidableEq ι]
 
 /-- Restriction along the identity is the identity on sections. -/
-lemma _root_.PresheafOfModules.map_id_apply_ungraded (M : PresheafOfModules.{w} R) (X : Cᵒᵖ)
+lemma _root_.Stacks.PresheafOfModules.map_id_apply_ungraded (M : PresheafOfModules.{w} R) (X : Cᵒᵖ)
     (m : M.obj X) : M.map (𝟙 X) m = m := by
   rw [M.map_id]; rfl
 
@@ -111,7 +111,7 @@ lemma sectionRestrict_apply (M : PresheafOfModules.{w} R) {X Y : Cᵒᵖ} (f : X
 @[simp]
 lemma sectionRestrict_id (M : PresheafOfModules.{w} R) (X : Cᵒᵖ) (m : M.obj X) :
     sectionRestrict M (𝟙 X) m = m :=
-  M.map_id_apply_ungraded X m
+  (Stacks.PresheafOfModules.map_id_apply_ungraded M X m)
 
 /-- Restriction along a composite is the composite of the restrictions. -/
 lemma sectionRestrict_comp (M : PresheafOfModules.{w} R) {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -520,7 +520,7 @@ variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf
 /-- A sheaf of graded algebras read as a graded algebra of presheaves of modules, so that the
 ungraded realization applies to it. The multiplication, unit and laws are the same data: only
 the sheaf conditions on the pieces are forgotten, and they play no part in the realization. -/
-def GradedAlgebra.toPresheafGradedAlgebra (A : GradedAlgebra.{t', a'} R) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.toPresheafGradedAlgebra (A : Stacks.SheafOfModules.GradedAlgebra.{t', a'} R) :
     Stacks.GradedAlgebra fun i : ℤ => (A.piece i).val where
   mul := A.mul
   one := A.one

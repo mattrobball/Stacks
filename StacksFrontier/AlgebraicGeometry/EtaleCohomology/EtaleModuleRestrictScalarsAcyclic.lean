@@ -128,13 +128,13 @@ theorem isSectionwiseTorsionFree_sheafify (P : X.Etaleᵒᵖ ⥤ ModuleCat.{u + 
 
 /-- The counit `Λ^{(M)} ⟶ M` of the free module on the underlying set of a module. -/
 def freeSplitCounit (M : ModuleCat.{u + 1} Λ) :
-    (ModuleCat.freeSplit.{u + 1, 0} Λ).obj ((forget (ModuleCat.{u + 1} Λ)).obj M) ⟶ M :=
+    (ModuleCat.freeSplit.{u + 1, 0} Λ).obj ((CategoryTheory.forget (ModuleCat.{u + 1} Λ)).obj M) ⟶ M :=
   ModuleCat.freeSplitDesc (fun x => x)
 
 omit [IsDomain Λ] in
 /-- The counit `Λ^{(M)} ⟶ M` sends the basis vector of `x` to `x`. -/
 theorem freeSplitCounit_freeSplitMk (M : ModuleCat.{u + 1} Λ)
-    (x : (forget (ModuleCat.{u + 1} Λ)).obj M) :
+    (x : (CategoryTheory.forget (ModuleCat.{u + 1} Λ)).obj M) :
     freeSplitCounit M (ModuleCat.freeSplitMk x) = x :=
   ModuleCat.freeSplitDesc_apply _ x
 
@@ -142,7 +142,7 @@ omit [IsDomain Λ] in
 /-- The counit `Λ^{(M)} ⟶ M` is natural in the module `M`. -/
 @[reassoc]
 theorem freeSplitCounit_naturality {M N : ModuleCat.{u + 1} Λ} (f : M ⟶ N) :
-    (ModuleCat.freeSplit.{u + 1, 0} Λ).map ((forget (ModuleCat.{u + 1} Λ)).map f) ≫
+    (ModuleCat.freeSplit.{u + 1, 0} Λ).map ((CategoryTheory.forget (ModuleCat.{u + 1} Λ)).map f) ≫
         freeSplitCounit N = freeSplitCounit M ≫ f := by
   refine ModuleCat.freeSplit_hom_ext (fun x => ?_)
   rw [ModuleCat.comp_apply, ModuleCat.comp_apply, ModuleCat.freeSplit_map_apply,
@@ -155,7 +155,7 @@ sheafified free module on its underlying sheaf of sets maps onto it. -/
 theorem exists_isSectionwiseTorsionFree_epi (F : EtaleModules.{u, 0} Λ X) :
     ∃ (G : EtaleModules.{u, 0} Λ X) (p : G ⟶ F), IsSectionwiseTorsionFree G ∧ Epi p := by
   let P : X.Etaleᵒᵖ ⥤ ModuleCat.{u + 1} Λ :=
-    F.obj ⋙ forget (ModuleCat.{u + 1} Λ) ⋙ ModuleCat.freeSplit.{u + 1, 0} Λ
+    F.obj ⋙ CategoryTheory.forget (ModuleCat.{u + 1} Λ) ⋙ ModuleCat.freeSplit.{u + 1, 0} Λ
   let ε : P ⟶ F.obj :=
     { app U := freeSplitCounit (F.obj.obj U)
       naturality U V g := freeSplitCounit_naturality (F.obj.map g) }
@@ -171,7 +171,7 @@ theorem exists_isSectionwiseTorsionFree_epi (F : EtaleModules.{u, 0} Λ X) :
       (sheafificationAdjunction X.smallEtaleTopology _).counit.app F, ?_, epi_comp _ _⟩
   apply isSectionwiseTorsionFree_sheafify
   intro U
-  change Module.IsTorsionFree Λ (((forget (ModuleCat.{u + 1} Λ)).obj (F.obj.obj U)) →₀ Λ)
+  change Module.IsTorsionFree Λ (((CategoryTheory.forget (ModuleCat.{u + 1} Λ)).obj (F.obj.obj U)) →₀ Λ)
   infer_instance
 
 end TorsionFree
@@ -195,7 +195,7 @@ private theorem mono_composeAndSheafify_map_of_shortExact {R R' : Type} [Ring R]
   have hpre : Mono (Functor.whiskerRight S.f.hom G) := by
     have (U : X.Etaleᵒᵖ) : Mono (G.map (S.f.hom.app U)) := by
       let E := sheafToPresheaf X.smallEtaleTopology (ModuleCat.{u + 1} R) ⋙
-        (evaluation X.Etaleᵒᵖ (ModuleCat.{u + 1} R)).obj U
+        (CategoryTheory.evaluation X.Etaleᵒᵖ (ModuleCat.{u + 1} R)).obj U
       obtain ⟨hE, hEm⟩ :=
         (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono E).mp inferInstance S hS
       rw [ModuleCat.mono_iff_injective]
@@ -360,7 +360,7 @@ private theorem rightAcyclic_sections_of_isZero_rightDerived {R : Type} [CommRin
     (A : EtaleModules.{u, 0} R X) (U : X.Etale)
     (h : ∀ n : ℕ, IsZero ((((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} R)).obj
       (op U) ⋙ forget₂ (ModuleCat.{u + 1} R) AddCommGrpCat.{u + 1}).rightDerived (n + 1)).obj A)) :
-    ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} R)).obj (op U)).rightAcyclic A := by
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} R)).obj (op U)) A) := by
   rw [Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   obtain ⟨n, rfl⟩ : ∃ n, p = n + 1 := ⟨p - 1, by omega⟩
@@ -389,8 +389,8 @@ theorem isZero_rightDerived_sections_restrictScalars (I : EtaleModules.{u, 0} Λ
 which is exact and reflects zero objects. -/
 theorem rightAcyclic_sections_restrictScalars (I : EtaleModules.{u, 0} Λ' X) [Injective I]
     (U : X.Etale) :
-    ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (op U)).rightAcyclic
-      ((etaleModuleRestrictScalars ρ X).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj (op U))
+      ((etaleModuleRestrictScalars ρ X).obj I)) :=
   rightAcyclic_sections_of_isZero_rightDerived _ U
     (isZero_rightDerived_sections_restrictScalars ρ I U)
 
@@ -442,8 +442,8 @@ theorem isZero_rightDerived_sections_restrictScalars_int (I : EtaleModules.{u, 0
 sections over every object**; `Λ'` is any ring. -/
 theorem rightAcyclic_sections_restrictScalars_int (I : EtaleModules.{u, 0} Λ' X) [Injective I]
     (U : X.Etale) :
-    ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} ℤ)).obj (op U)).rightAcyclic
-      ((etaleModuleRestrictScalars (Int.castRingHom Λ') X).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} ℤ)).obj (op U))
+      ((etaleModuleRestrictScalars (Int.castRingHom Λ') X).obj I)) :=
   rightAcyclic_sections_of_isZero_rightDerived _ U
     (isZero_rightDerived_sections_restrictScalars_int I U)
 
@@ -459,13 +459,13 @@ variable {Λ : Type} [Ring Λ] {X}
 every object of the small étale site. -/
 @[sga "4 V 4.1" "special case", sga "4 V 4.2" "special case"]
 def IsAcyclicEverywhere (A : EtaleModules.{u, 0} Λ X) : Prop :=
-  ∀ U : X.Etale, ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj
-    (op U)).rightAcyclic A
+  ∀ U : X.Etale, (CategoryTheory.Functor.rightAcyclic ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj
+    (op U)) A)
 
 /-- An injective sheaf of `Λ`-modules is acyclic everywhere. -/
 theorem isAcyclicEverywhere_of_injective (A : EtaleModules.{u, 0} Λ X) [Injective A] :
     IsAcyclicEverywhere A :=
-  fun _ => Functor.rightAcyclic_of_injective _ _
+  fun _ => CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- For a morphism of commutative rings `ρ : Λ₀ →+* Λ` with `Λ₀` a Dedekind domain, the
 restriction of scalars along `ρ` of an injective sheaf of `Λ`-modules is acyclic everywhere. -/
@@ -481,7 +481,7 @@ theorem isAcyclicEverywhere_and_shortExact_map {Y : Scheme.{u}} (f : X ⟶ Y)
     (S : ShortComplex (EtaleModules.{u, 0} Λ X)) (hS : S.ShortExact)
     (h₁ : IsAcyclicEverywhere S.X₁) (h₂ : IsAcyclicEverywhere S.X₂) :
     IsAcyclicEverywhere S.X₃ ∧ (S.map (etaleModuleDirectImage.{u, 0} Λ f)).ShortExact := by
-  refine ⟨fun U => ((Functor.rightAcyclic_and_shortExact_map_of_shortExact _ S hS).2.1
+  refine ⟨fun U => ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact _ S hS).2.1
     (h₁ U) (h₂ U)).1, ?_⟩
   have : (etaleModuleDirectImage.{u, 0} Λ f).IsRightAdjoint :=
     (etaleModuleInverseImageAdj.{u, 0} Λ f).isRightAdjoint
@@ -491,7 +491,7 @@ theorem isAcyclicEverywhere_and_shortExact_map {Y : Scheme.{u}} (f : X ⟶ Y)
   apply (sheafToPresheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).epi_of_epi_map
   have (V : Y.Etaleᵒᵖ) : Epi (((sheafToPresheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map
       ((etaleModuleDirectImage.{u, 0} Λ f).map S.g)).app V) :=
-    ((Functor.rightAcyclic_and_shortExact_map_of_shortExact
+    ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact
       ((sheafSections X.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj
         (op ((smallEtaleBaseChange f).obj V.unop))) S hS).2.1
       (h₁ _) (h₂ _)).2.epi_g
@@ -500,8 +500,8 @@ theorem isAcyclicEverywhere_and_shortExact_map {Y : Scheme.{u}} (f : X ⟶ Y)
 /-- **A sheaf acyclic everywhere is acyclic for direct image.** -/
 theorem rightAcyclic_directImage_of_isAcyclicEverywhere {Y : Scheme.{u}} (f : X ⟶ Y)
     (A : EtaleModules.{u, 0} Λ X) (hA : IsAcyclicEverywhere A) :
-    (etaleModuleDirectImage.{u, 0} Λ f).rightAcyclic A :=
-  Functor.le_rightAcyclic _ (fun A => IsAcyclicEverywhere A)
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} Λ f) A) :=
+  CategoryTheory.Functor.le_rightAcyclic _ (fun A => IsAcyclicEverywhere A)
     (fun A => ⟨Injective.under A, isAcyclicEverywhere_of_injective (Injective.under A),
       Injective.ι A, inferInstance⟩)
     (fun S hS h₁ h₂ => isAcyclicEverywhere_and_shortExact_map f S hS h₁ h₂) A hA
@@ -542,7 +542,7 @@ theorem isAcyclicEverywhere_restrictScalars' {Λ' : Type} [Ring Λ'] (ρ : Λ �
   intro U
   let e := ModuleCat.restrictScalarsComp'.{u + 1}
       (Int.castRingHom Λ) ρ (Int.castRingHom Λ') (RingHom.ext_int _ _)
-  exact (Functor.rightAcyclic _).prop_of_iso
+  exact (CategoryTheory.Functor.rightAcyclic _).prop_of_iso
     { hom := (sheafCompose_map X.smallEtaleTopology e.hom).app I
       inv := (sheafCompose_map X.smallEtaleTopology e.inv).app I
       hom_inv_id := by ext; rfl

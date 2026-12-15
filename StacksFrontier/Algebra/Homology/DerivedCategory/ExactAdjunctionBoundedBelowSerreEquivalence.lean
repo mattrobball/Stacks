@@ -62,13 +62,14 @@ the adjunction from that of `RL`; it only enters the proof of the counit stateme
 * [Stacks Project, Tag 0D7S](https://stacks.math.columbia.edu/tag/0D7S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategoryB
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 
@@ -89,6 +90,7 @@ theorem derivedCategoryB_singleFunctor_obj_zero (B : ObjectProperty A)
 end DerivedCategoryB
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C] [EnoughInjectives D]
@@ -112,13 +114,13 @@ on `D⁺_𝒬(𝒞)` and that every object of `𝒫` is isomorphic to `L(N)` for
 theorem isIso_rightDerivedFunctorPlus_counit_app_of_prop [Q.IsClosedUnderIsomorphisms]
     [Q.ContainsZero]
     (hunit : ∀ K, (DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι K →
-      IsIso (adj.rightDerivedFunctorPlus.unit.app K))
+      IsIso ((rightDerivedFunctorPlus adj).unit.app K))
     (hsurj : ∀ M, P M → ∃ N, Q N ∧ Nonempty (L.obj N ≅ M)) (M : DerivedCategory.Plus D)
     (hM : (DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι M) :
-    IsIso (adj.rightDerivedFunctorPlus.counit.app M) := by
-  set adj' := adj.rightDerivedFunctorPlus
-  let := L.commShiftRightDerivedFunctorPlus
-  have := L.isTriangulated_rightDerivedFunctorPlus
+    IsIso ((rightDerivedFunctorPlus adj).counit.app M) := by
+  set adj' := (rightDerivedFunctorPlus adj)
+  let := (Functor.commShiftRightDerivedFunctorPlus L)
+  have := (Functor.isTriangulated_rightDerivedFunctorPlus L)
   let := adj'.rightAdjointCommShift ℤ
   let := adj'.commShift_of_leftAdjoint ℤ
   have := Adjunction.IsTriangulated.mk' adj'
@@ -140,7 +142,7 @@ theorem isIso_rightDerivedFunctorPlus_counit_app_of_prop [Q.IsClosedUnderIsomorp
     ((Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso L 0).app N).symm ≪≫
       (DerivedCategory.Plus.singleFunctor D 0).mapIso e
   exact (NatTrans.isIso_app_iff_of_iso adj'.counit e').mp
-    (adj'.isIso_counit_app_obj_of_isIso_unit_app _ hu)
+    ((isIso_counit_app_obj_of_isIso_unit_app adj' _ hu))
 
 /-- **`RR` carries `D⁺_𝒫(𝒟)` into `D⁺_𝒬(𝒞)`**, under the hypotheses of
 `isIso_rightDerivedFunctorPlus_counit_app_of_prop` and granted that an object `N` with
@@ -150,7 +152,7 @@ theorem derivedCategoryB_rightDerivedFunctorPlus_rightAdjoint_obj_of_prop
     [Q.IsClosedUnderIsomorphisms] [Q.ContainsZero] [P.IsClosedUnderIsomorphisms]
     (hrefl : ∀ N, P (L.obj N) → Q N)
     (hunit : ∀ K, (DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι K →
-      IsIso (adj.rightDerivedFunctorPlus.unit.app K))
+      IsIso ((rightDerivedFunctorPlus adj).unit.app K))
     (hsurj : ∀ M, P M → ∃ N, Q N ∧ Nonempty (L.obj N ≅ M)) (M : DerivedCategory.Plus D)
     (hM : (DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι M) :
     (DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι
@@ -158,13 +160,13 @@ theorem derivedCategoryB_rightDerivedFunctorPlus_rightAdjoint_obj_of_prop
   have := isIso_rightDerivedFunctorPlus_counit_app_of_prop adj Q P hunit hsurj M hM
   exact hrefl _ (P.prop_of_iso
     (((DerivedCategory.Plus.homologyFunctor D q).mapIso
-        (asIso (adj.rightDerivedFunctorPlus.counit.app M))).symm ≪≫
+        (asIso ((rightDerivedFunctorPlus adj).counit.app M))).symm ≪≫
       (Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso L q).app _) (hM q))
 
 variable [Q.IsClosedUnderIsomorphisms] [Q.ContainsZero] [P.IsClosedUnderIsomorphisms]
   (hmap : ∀ N, Q N → P (L.obj N)) (hrefl : ∀ N, P (L.obj N) → Q N)
   (hunit : ∀ K, (DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι K →
-    IsIso (adj.rightDerivedFunctorPlus.unit.app K))
+    IsIso ((rightDerivedFunctorPlus adj).unit.app K))
   (hsurj : ∀ M, P M → ∃ N, Q N ∧ Nonempty (L.obj N ≅ M))
 
 /-- `RL` restricted to `D⁺_𝒬(𝒞) ⥤ D⁺_𝒫(𝒟)`. -/
@@ -190,7 +192,7 @@ abbrev rightDerivedFunctorPlusRightAdjointOfProp :
 def rightDerivedFunctorPlusAdjunctionOfProp :
     rightDerivedFunctorPlusOfProp Q P hmap ⊣
       rightDerivedFunctorPlusRightAdjointOfProp adj Q P hrefl hunit hsurj :=
-  adj.rightDerivedFunctorPlus.restrictFullyFaithful
+  (rightDerivedFunctorPlus adj).restrictFullyFaithful
     ((DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι).fullyFaithfulι
     ((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).fullyFaithfulι
     (Iso.refl _) (Iso.refl _)
@@ -208,9 +210,9 @@ restricted right adjoint because the counit is invertible on its source
 def rightDerivedFunctorPlusEquivalenceOfProp :
     ((DerivedCategoryB.derivedCategoryB Q).inverseImage DerivedCategory.Plus.ι).FullSubcategory ≌
       ((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).FullSubcategory :=
-  letI hL := adj.rightDerivedFunctorPlus.fullyFaithfulιCompLeftAdjointOfLE hunit
-  letI hR := adj.rightDerivedFunctorPlus.fullyFaithfulιCompRightAdjointOfLE
-    (fun M hM ↦ isIso_rightDerivedFunctorPlus_counit_app_of_prop adj Q P hunit hsurj M hM)
+  letI hL := (fullyFaithfulιCompLeftAdjointOfLE (rightDerivedFunctorPlus adj) hunit)
+  letI hR := (fullyFaithfulιCompRightAdjointOfLE (rightDerivedFunctorPlus adj)
+    (fun M hM ↦ isIso_rightDerivedFunctorPlus_counit_app_of_prop adj Q P hunit hsurj M hM))
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
@@ -232,3 +234,4 @@ theorem rightDerivedFunctorPlusEquivalenceOfProp_inverse :
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -58,12 +58,12 @@ section ZeroRank
 theorem isFiniteLocallyFreeOfRankLT_of_isZero {W : Scheme.{u}} {M : W.Modules} (hM : IsZero M)
     {p : ℕ} (hp : 0 < p) : IsFiniteLocallyFreeOfRankLT (X := W.toRingedSpace) M p := by
   refine ⟨@AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ _
-    _ _ M 0 (isFiniteLocallyFreeOfRank_zero_of_isZero hM), fun x => ⟨⊤, trivial, 0, hp, ?_⟩⟩
+    _ _ M 0 (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hM), fun x => ⟨⊤, trivial, 0, hp, ?_⟩⟩
   have hz : IsZero ((Scheme.Modules.restrictFunctor (⊤ : W.Opens).ι).obj M) :=
     Functor.map_isZero _ hM
   exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict W ⊤).app M).symm
-    (isFiniteLocallyFreeOfRank_zero_of_isZero hz)
+    (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hz)
 
 /-- **An object restricting to zero restricts to a module of rank `< p`**, for every `p ≥ 1`: the
 zero module placed in degree `0`. -/
@@ -371,9 +371,9 @@ theorem isZero_derivedPullback_derivedTwist {W Y : Scheme.{u}} (z : W ⟶ Y)
 
 /-- The formula of Stacks 0FAN for an object `E₂` restricting to zero on `X₁ ∩ X₂`. -/
 theorem closedCoverChernClass_derivedTwist_of_isZero {E₂ : DerivedCategory X₂.Modules}
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} E₂) (hE₂ : HasDefinedChernClasses E₂)
-    (constantRank : ∀ x : X₂, DerivedFibreBetti.chiDerivedFibre X₂ E₂
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E₂ perfect) x = 0)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E₂) (hE₂ : HasDefinedChernClasses E₂)
+    (constantRank : ∀ x : X₂, AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X₂ E₂
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E₂ perfect) x = 0)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂)) (i : ℕ) (hi : 0 < i) :
     haveI := isInvertible_pullback i₂ L
@@ -414,15 +414,15 @@ multiplication of Stacks 0FA0 (`Stacks.Chow.supportedRightComp`), the summand be
 degree `i`. -/
 @[stacks 0FAN]
 theorem closedCoverChernClass_derivedTwist {E₂ : DerivedCategory X₂.Modules}
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} E₂) (hE₂ : HasDefinedChernClasses E₂)
-    (constantRank : ∀ x : X₂, DerivedFibreBetti.chiDerivedFibre X₂ E₂
-      (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E₂ perfect) x = 0) {p : ℕ}
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} E₂) (hE₂ : HasDefinedChernClasses E₂)
+    (constantRank : ∀ x : X₂, AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre X₂ E₂
+      (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E₂ perfect) x = 0) {p : ℕ}
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
           (DerivedCategory.singleFunctor _ 0).obj M)) (i : ℕ) (hi : 0 < i) :
     haveI := isInvertible_pullback i₂ L
-    let hzero := DerivedFibreBetti.isZero_derivedPullback_of_chiDerivedFibre_eq_zero
+    let hzero := AlgebraicGeometry.DerivedFibreBetti.isZero_derivedPullback_of_chiDerivedFibre_eq_zero
       (pullback.snd i₁ i₂) E₂ perfect constantRank hrank
     closedCoverChernClassOfIsZero C sX i₁ i₂ (i₂ ≫ sX) rfl
         (hasDefinedChernClasses_derivedTwist hE₂ ((Scheme.Modules.pullback i₂).obj L)) hcover

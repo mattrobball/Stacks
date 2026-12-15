@@ -124,7 +124,7 @@ Nothing is narrowed relative to the imported files.
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Localization AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 universe u
 
@@ -305,7 +305,7 @@ theorem isInvertible_pullbackFunctor_obj (L : SheafOfModules.{u} (structureRingS
   let := pullbackMonoidal f
   Stacks.SheafOfModules.isInvertible_of_monoidalIsInvertible X.presheaf
     (structureSheafRing X).property
-    (MonoidalCategory.IsInvertible.map (pullbackFunctor f)
+    (CategoryTheory.MonoidalCategory.IsInvertible.map (pullbackFunctor f)
       ((Stacks.SheafOfModules.isInvertible_iff_monoidalIsInvertible Y.presheaf
         (structureSheafRing Y).property L).mp inferInstance))
 

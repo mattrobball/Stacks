@@ -128,7 +128,7 @@ end Stacks.GeometricallyReduced.MinimalPrimes
 @[stacks 07K2 "Stated with Mathlib's `Algebra.IsGeometricallyReduced` in place of the source's
   Definition 030S, the two being equivalent by Lemma 030V, and with the concrete localization
   `Localization.AtPrime p` for the source's `S_𝔭`."]
-public theorem Algebra.IsGeometricallyReduced.of_forall_minimalPrimes {k : Type u} {S : Type v}
+public theorem _root_.Stacks.Algebra.IsGeometricallyReduced.of_forall_minimalPrimes {k : Type u} {S : Type v}
     [Field k] [CommRing S] [Algebra k S] [IsReduced S]
     (H : ∀ (p : Ideal S) [p.IsPrime], p ∈ minimalPrimes S →
       Algebra.IsGeometricallyReduced k (Localization.AtPrime p)) :

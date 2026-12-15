@@ -29,7 +29,7 @@ open TopologicalSpace
 /-- **Stacks 02HZ.** Every nonempty Kolmogorov Noetherian topological space has a closed
 point: it is quasi-compact, so Stacks 005E applies to the closed set `Set.univ`. -/
 @[stacks 02HZ, ega "0 2.1.3" "special case"]
-theorem TopologicalSpace.NoetherianSpace.exists_isClosed_singleton
+theorem _root_.Stacks.TopologicalSpace.NoetherianSpace.exists_isClosed_singleton
     (X : Type*) [TopologicalSpace X] [Nonempty X] [NoetherianSpace X] [T0Space X] :
     ∃ x : X, IsClosed ({x} : Set X) :=
   (isClosed_univ.exists_closed_singleton Set.univ_nonempty).imp fun _ ⟨_, hx⟩ => hx
@@ -60,7 +60,7 @@ neighbourhood `Set.Iic x = {0, …, x}` is finite, hence Noetherian. -/
 @[stacks 02HZ]
 theorem isLocallyNoetherianSpace :
     letI : TopologicalSpace ℕ := iicTopology
-    IsLocallyNoetherianSpace ℕ := by
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace ℕ := by
   let : TopologicalSpace ℕ := iicTopology
   intro x
   refine ⟨Set.Iic x, TopologicalSpace.GenerateOpen.basic _ ⟨x, rfl⟩, le_refl x, ?_⟩

@@ -34,10 +34,11 @@ liftability of the module into the power-torsion hypothesis on the obstruction c
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -79,18 +80,18 @@ public theorem exists_pow_smul_eq_zero_of_map_hom_eq_zero
     [F.CommShift ℤ]
     {M N : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module R N] {i : ℕ}
-    (x : Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
+    (x : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)
     (hx : F.map x.hom = 0) :
     ∃ n : ℕ, g ^ n • x = 0 := by
   have hflat : Module.Flat R S := IsLocalization.flat S (Submonoid.powers g)
   have h1 : (1 : S) ⊗ₜ[R] x =
       (0 : TensorProduct R S
-        (Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)) :=
+        (Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i)) :=
     one_tmul_eq_zero_of_comp_mk₀_unit_eq_zero hflat x
       (StacksDraft.DerivedHom.SingleBaseChange.ext_comp_mk₀_unit_eq_zero hflat F comparison x hx)
   have hloc : IsLocalizedModule (Submonoid.powers g)
       (TensorProduct.mk R S
-        (Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i) 1) :=
+        (Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i) 1) :=
     (isLocalizedModule_iff_isBaseChange (Submonoid.powers g) S _).mpr
       (TensorProduct.isBaseChange R _ S)
   exact Deformation.exists_pow_smul_eq_zero_of_localization_eq_zero g
@@ -118,11 +119,11 @@ public theorem exists_pow_smul_eq_zero_of_map_eq_zero_of_singleIso
       (ModuleCat.of R (ULift.{u} N)))
     (ω : K ⟶ T⟦(i : ℤ)⟧) (hω : F.map ω = 0) :
     ∃ n : ℕ, g ^ n • ω = 0 := by
-  let e : Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i ≃ₗ[R]
+  let e : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M)) (ModuleCat.of R (ULift.{u} N)) i ≃ₗ[R]
       (K ⟶ T⟦(i : ℤ)⟧) :=
     (Ext.homLinearEquiv (R := R)).trans (Linear.homCongr R eK.symm
       ((shiftFunctor (DerivedCategory (ModuleCat.{u} R)) (i : ℤ)).mapIso eT).symm)
-  have hcoe : ∀ y : Ext.{u} (ModuleCat.of R (ULift.{u} M))
+  have hcoe : ∀ y : Abelian.Ext.{u} (ModuleCat.of R (ULift.{u} M))
       (ModuleCat.of R (ULift.{u} N)) i, e y =
       eK.hom ≫ y.hom ≫ (shiftFunctor (DerivedCategory (ModuleCat.{u} R)) (i : ℤ)).map eT.inv :=
     fun y => by simp [e, Linear.homCongr_apply]
@@ -143,3 +144,4 @@ end ExtBaseChange
 end Deformation
 
 end
+end Stacks

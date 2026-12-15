@@ -48,7 +48,7 @@ public theorem surjective_stalkHom_of_epi {F G : X.Modules} (f : F ⟶ G) [Epi f
     Function.Surjective (stalkHom f x) := by
   intro n
   have hepi : @Epi (_root_.SheafOfModules.{u} (structureSheaf X.sheaf)) _ F G f := ‹Epi f›
-  obtain ⟨m, hm⟩ := (_root_.AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap
+  obtain ⟨m, hm⟩ := (AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap
     (O := structureSheaf X.sheaf) f).1 hepi x n
   exact ⟨m, (stalkFunctor_map_apply f x m).symm.trans hm⟩
 
@@ -56,7 +56,7 @@ public theorem surjective_stalkHom_of_epi {F G : X.Modules} (f : F ⟶ G) [Epi f
 `S.f` is the kernel of the stalk map of `S.g`. -/
 public theorem range_stalkHom_eq_ker {S : ShortComplex X.Modules} (hS : S.Exact) (x : X) :
     LinearMap.range (stalkHom S.f x) = LinearMap.ker (stalkHom S.g x) := by
-  have hab := ((_root_.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
+  have hab := ((AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
     (structureSheaf X.sheaf) S).mp hS x).ab_range_eq_ker
   have hf := stalkFunctor_map_apply S.f x
   have hg := stalkFunctor_map_apply S.g x

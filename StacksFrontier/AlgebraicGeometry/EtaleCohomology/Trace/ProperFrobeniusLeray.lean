@@ -55,7 +55,7 @@ All in the namespace `Stacks.EtaleCohomology`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -112,7 +112,7 @@ theorem isPerfect_frobeniusRestriction_directImage_iff_of_isProper
       ((etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd W'.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, 0} Λ W' kbar M)))) :=
-  Functor.isPerfect_iff_of_baseChange_quasiIso_app
+  CategoryTheory.Functor.isPerfect_iff_of_baseChange_quasiIso_app
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd W.hom (specAlgebraMap k kbar)))
     (F₁' := etaleModuleDirectImage.{u, 0} Λ (pullback.snd W'.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -148,7 +148,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage_of_is
           ⟨_, (isPerfect_frobeniusRestriction_directImage_iff_of_isProper Λ kbar π M).1 hW⟩
         (DerivedCategory.Plus.ι.map
           (frobeniusRestrictionCohomologyEndo.{u, 0} Λ W' kbar p q hcard M)) :=
-  Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_baseChange_quasiIso_app (R := Λ)
+  CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_baseChange_quasiIso_app (R := Λ)
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange W kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd W.hom (specAlgebraMap k kbar)))
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange W' kbar p q hcard))

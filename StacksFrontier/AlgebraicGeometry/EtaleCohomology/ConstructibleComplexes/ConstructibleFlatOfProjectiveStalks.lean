@@ -17,13 +17,15 @@ stalks replaced by projectivity, and with neither commutativity nor a Noetherian
   constructible sheaf of modules over any ring with projective étale stalks is constructible flat.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
@@ -55,9 +57,9 @@ public theorem isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk
   let y : q.fiber.obj (V j.val) := ⟨t₀.hom, rfl⟩
   let s := t.map (B.inclusion.map (σ.inclusion i))
   let eE : E ≅ (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s).obj F :=
-    (GrothendieckTopology.Point.constantFiberIso _ _ (q.over y) E).symm ≪≫
+    (CategoryTheory.GrothendieckTopology.Point.constantFiberIso _ _ (q.over y) E).symm ≪≫
       (q.over y).sheafFiber.mapIso e ≪≫
-      (GrothendieckTopology.Point.sheafFiberOverIso q y (ModuleCat.{max (u + 1) r} Λ)).app _ ≪≫
+      (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso q y (ModuleCat.{max (u + 1) r} Λ)).app _ ≪≫
       (smallEtalePullbackSheafFiberIso B (σ.inclusion i) t (ModuleCat.{max (u + 1) r} Λ)).app F
   have : Module.Finite Λ E := by rw [ModuleCat.isFG_iff] at hE; exact hE
   have := hproj s
@@ -66,3 +68,4 @@ public theorem isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk
 end AlgebraicGeometry
 
 end
+end Stacks

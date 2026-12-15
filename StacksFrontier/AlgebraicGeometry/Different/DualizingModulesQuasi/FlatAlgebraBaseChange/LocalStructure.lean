@@ -42,7 +42,7 @@ namespace dualizingModule
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-open Topology CategoryTheory Opposite AlgebraicGeometry
+open Topology _root_.CategoryTheory Opposite AlgebraicGeometry
 
 /-- The map `baseChangeLinearMap F A₁` sends `1 ⊗ m` to the image of `m` under
 `dualizingModule.baseChange F A₁`. -/

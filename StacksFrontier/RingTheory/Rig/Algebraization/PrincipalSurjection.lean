@@ -55,9 +55,10 @@ here, and no `stacks` attribute for 0ALS or 0GAW is placed in this file.
 * [Stacks Project, Tag 0GAV](https://stacks.math.columbia.edu/tag/0GAV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial RestrictedPowerSeries
+open _root_.CategoryTheory _root_.MvPolynomial RestrictedPowerSeries
 
 namespace Rig
 
@@ -363,3 +364,4 @@ end Main
 end Rig
 
 end
+end Stacks

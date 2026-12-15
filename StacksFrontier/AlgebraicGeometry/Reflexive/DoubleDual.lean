@@ -209,12 +209,12 @@ public theorem injective_toDoubleDual_app {F : X.Modules} (hF : IsReflexive F) (
 
 /-- A reflexive module on an integral scheme is torsion free. -/
 @[stacks 0AY2 "part (1)"]
-public theorem isTorsionFree_of_isReflexive [IsIntegral X] (F : X.Modules)
+public theorem isTorsionFree_of_isReflexive [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (hF : IsReflexive F) : IsTorsionFree F :=
   isTorsionFree_of_injective_toDual (toDoubleDual F) (injective_toDoubleDual_app hF)
 
 /-- A reflexive module on an integral locally Noetherian scheme is torsion free. -/
-public theorem isTorsionFree_of_isReflexive_of_isLocallyNoetherian [IsIntegral X]
+public theorem isTorsionFree_of_isReflexive_of_isLocallyNoetherian [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (F : X.Modules) (hF : IsReflexive F) : IsTorsionFree F :=
   isTorsionFree_of_isReflexive F hF
 

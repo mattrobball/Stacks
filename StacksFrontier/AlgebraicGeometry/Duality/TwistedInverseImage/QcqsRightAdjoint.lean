@@ -94,7 +94,7 @@ automatic whatever the scheme, while both hypotheses are theorems about `X` and 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -121,14 +121,14 @@ abbrev qcqsRestrictedDerivedPushforward :
 /-- A compactly generated `D_QCoh(𝒪_X)` has a generating family whose corepresentable functors
 preserve coproducts. -/
 private theorem exists_generatorFamily_of_isCompactlyGenerated
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     ∃ (ι : Type u) (E : ι → Stacks.Duality.quasiCoherentDerivedCategory X),
       (∀ (i : ι) (α : Type u),
         PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (E i)))) ∧
       ∀ K, ((ofObj E).shiftClosure ℤ).rightOrthogonal K → IsZero K := by
   obtain ⟨ι, E, hcompact, hgen⟩ := hX
-  let : ∀ i : ι, IsCompactObject.{u} (E i) := hcompact
-  exact ⟨ι, E, fun i α => preservesCoproducts_preadditiveCoyoneda_of_isCompactObject (E i) α,
+  let : ∀ i : ι, CategoryTheory.IsCompactObject.{u} (E i) := hcompact
+  exact ⟨ι, E, fun i α => CategoryTheory.Pretriangulated.preservesCoproducts_preadditiveCoyoneda_of_isCompactObject (E i) α,
     hgen⟩
 
 omit [QuasiCompact f] [QuasiSeparated f] [CompactSpace ↥Y] in
@@ -144,7 +144,7 @@ theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_isCompactlyGenerated
         ((Stacks.Duality.derivedPushforward f).obj K.obj)).IsQuasicoherent)
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α)
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush)]
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint := by
   obtain ⟨ι, E, h, hgen⟩ := exists_generatorFamily_of_isCompactlyGenerated hX
   have := h
@@ -160,13 +160,13 @@ theorem exists_isTriangulated_rightAdjoint_quasiCoherentDerivedPushforward_of_is
         ((Stacks.Duality.derivedPushforward f).obj K.obj)).IsQuasicoherent)
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α)
       (Stacks.Duality.quasiCoherentDerivedPushforward f hpush)]
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     ∃ (a : _) (adj : Stacks.Duality.quasiCoherentDerivedPushforward f hpush ⊣ a)
       (_ : a.CommShift ℤ), adj.IsTriangulated := by
   obtain ⟨ι, E, h, hgen⟩ := exists_generatorFamily_of_isCompactlyGenerated hX
   have := h
   have hsum := hasCoproducts_quasiCoherentDerivedCategory X
-  exact exists_isTriangulated_rightAdjoint_of_compactlyGenerated
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated
     (Stacks.Duality.quasiCoherentDerivedPushforward f hpush) E hgen
 
 /-- **The Stacks proof of Tag 0A9E, with Tags 08DZ and 09IS as hypotheses.** Let `f : X ⟶ Y` be a
@@ -189,7 +189,7 @@ files that import this one. [Stacks, Tag 0A9E] itself, with no hypothesis, is
 `StacksFrontier/AlgebraicGeometry/Duality/CompactGeneration/QcqsCompactGeneration.lean`. -/
 theorem isLeftAdjoint_qcqsRestrictedDerivedPushforward
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α) (qcqsRestrictedDerivedPushforward f)]
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     (qcqsRestrictedDerivedPushforward f).IsLeftAdjoint :=
   isLeftAdjoint_quasiCoherentDerivedPushforward_of_isCompactlyGenerated f _ hX
 
@@ -205,7 +205,7 @@ alongside existence;
 own conclusion. -/
 theorem exists_isTriangulated_rightAdjoint_qcqsRestrictedDerivedPushforward
     [∀ α : Type u, PreservesColimitsOfShape (Discrete α) (qcqsRestrictedDerivedPushforward f)]
-    (hX : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X)) :
     ∃ (a : _) (adj : qcqsRestrictedDerivedPushforward f ⊣ a) (_ : a.CommShift ℤ),
       adj.IsTriangulated :=
   exists_isTriangulated_rightAdjoint_quasiCoherentDerivedPushforward_of_isCompactlyGenerated

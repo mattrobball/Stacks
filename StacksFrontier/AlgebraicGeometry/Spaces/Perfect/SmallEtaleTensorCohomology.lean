@@ -21,6 +21,7 @@ short exact sequences `0 → ℱ₁ → ℱ₂ → ℱ₃ → 0`, for an arbitra
 * `AlgebraicGeometry.Space.extPerfectExtGroupDelta`: the boundary maps of `Ext^i(E, 𝒢^• ⊗ f^*ℱ)`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 -- This file uses the locally small derived-category models below, which are not
@@ -30,17 +31,18 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The group `H^i(Y, K ⊗^L ℱ)`**: the `i`-th cohomology of the derived global sections of
 `K ⊗^L ℱ[0]`, read in abelian groups. -/
@@ -111,3 +113,4 @@ theorem extPerfectBaseDelta_eq_smallEtaleTensorCohomologyDelta (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

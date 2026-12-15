@@ -84,7 +84,7 @@ one component of Tags 0BXD and 0BXF, not a covering set for either.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistSheafOfModules twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (GradedModuleCat)
 open Stacks.AlgebraicGeometry.ProjTwistedSections
 open scoped Stacks.GradedLocalization

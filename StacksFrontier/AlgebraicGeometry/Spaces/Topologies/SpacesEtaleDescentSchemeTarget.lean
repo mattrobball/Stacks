@@ -61,15 +61,17 @@ presented morphism of schemes (Stacks 0GEZ, 0GF0 and 0GF2).
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Effective descent along a represented morphism of schemes -/
 
@@ -85,40 +87,40 @@ theorem isEquivalence_toDescentData_schemeSpaceFunctor_map {V W : BigFppfOver B 
       (fun _ : Unit ↦ (schemeSpaceFunctor B S hS).map m)).IsEquivalence := by
   let g : Unit → (W ⟶ V) := fun _ ↦ m
   have hG' : ((representedSchemesPseudofunctor B S hS).toDescentData g).IsEquivalence :=
-    (Pseudofunctor.isEquivalence_toDescentData_restrict_iff
+    (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff
       (smallEtaleSheafInverseImagePseudofunctor (associatedBigEtaleSite B))
       (Over.forget (B.obj hS))
-      (fun i j ↦ ChosenPullback.ofHasPullback (g i) (g j))
-      (fun i j ↦ (ChosenPullback.ofHasPullback (g i) (g j)).isPullback.map _)
-      (fun _ _ _ ↦ ChosenPullback₃.ofHasPullbacks _ _ _)
-      (fun i j k ↦ (ChosenPullback₃.ofHasPullbacks
-        (ChosenPullback.ofHasPullback (g i) (g j))
-        (ChosenPullback.ofHasPullback (g j) (g k))
-        (ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂.map _)).2 h
+      (fun i j ↦ CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+      (fun i j ↦ (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j)).isPullback.map _)
+      (fun _ _ _ ↦ CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks _ _ _)
+      (fun i j k ↦ (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g j) (g k))
+        (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂.map _)).2 h
   have hF' : ((representedSpacesPseudofunctor B S hS).toDescentData g).IsEquivalence :=
-    ((representedComparison (B := B) (S := S) (hS := hS)).isEquivalence_toDescentData_iff g
+    ((CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_toDescentData_iff (representedComparison (B := B) (S := S) (hS := hS)) g
       (fun a ↦ (inferInstance : (representedRestriction (B := B) (S := S) (hS := hS)
-        a.as.unop (Type (u + 1))).IsEquivalence))).2 hG'
+        a.as.unop (Type (u + 1))).IsEquivalence)))).2 hG'
   have hpb : ∀ {P V₁ V₂ Z : BigFppfOver B S hS} {a : P ⟶ V₁} {b : P ⟶ V₂} {c : V₁ ⟶ Z}
       {d : V₂ ⟶ Z}, IsPullback a b c d →
       IsPullback ((schemeSpaceFunctor B S hS).map a) ((schemeSpaceFunctor B S hS).map b)
         ((schemeSpaceFunctor B S hS).map c) ((schemeSpaceFunctor B S hS).map d) :=
     fun hsq ↦ IsPullback.of_map_of_faithful (ObjectProperty.ι _) (hsq.map yoneda)
-  exact (Pseudofunctor.isEquivalence_toDescentData_restrict_iff
+  exact (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff
     (spacesEtalePseudofunctor B S hS) (schemeSpaceFunctor B S hS)
-    (fun i j ↦ ChosenPullback.ofHasPullback (g i) (g j))
-    (fun i j ↦ hpb (ChosenPullback.ofHasPullback (g i) (g j)).isPullback)
-    (fun _ _ _ ↦ ChosenPullback₃.ofHasPullbacks _ _ _)
-    (fun i j k ↦ hpb (ChosenPullback₃.ofHasPullbacks
-      (ChosenPullback.ofHasPullback (g i) (g j))
-      (ChosenPullback.ofHasPullback (g j) (g k))
-      (ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂)).1 hF'
+    (fun i j ↦ CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+    (fun i j ↦ hpb (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j)).isPullback)
+    (fun _ _ _ ↦ CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks _ _ _)
+    (fun i j k ↦ hpb (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g j))
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g j) (g k))
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback (g i) (g k))).isPullback₂)).1 hF'
 
 /-- **Effective descent along a singleton family transfers along an isomorphism of arrows.** For
 a pseudofunctor `F` and morphisms `m : X₁ ⟶ Y₁`, `f : X₂ ⟶ Y₂` with isomorphisms
 `eX : X₁ ≅ X₂`, `eY : Y₂ ≅ Y₁` such that `eX.hom ≫ f ≫ eY.hom = m`, effective descent along `m`
 gives effective descent along `f`. -/
-theorem _root_.CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso
+theorem _root_.Stacks.CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso
     {C : Type*} [Category C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat)
     {X₁ Y₁ X₂ Y₂ : C} (m : X₁ ⟶ Y₁) (f : X₂ ⟶ Y₂) (eX : X₁ ≅ X₂) (eY : Y₂ ≅ Y₁)
     (w : eX.hom ≫ f ≫ eY.hom = m)
@@ -147,7 +149,7 @@ theorem _root_.CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_singleto
 property of morphisms of schemes along which small étale sheaves descend effectively. Then
 spaces-étale sheaves descend effectively along every morphism of algebraic spaces with
 representable target all of whose represented base changes have `Q`. -/
-theorem spacesEtaleDescentOverRepresentable_of_smallEtale (Q : MorphismProperty Scheme.{u})
+theorem spacesEtaleDescentOverRepresentable_of_smallEtale (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hdesc : ∀ ⦃X Y : (associatedBigEtaleSite B).Scheme⦄ (h : X ⟶ Y),
       Q ((associatedBigEtaleSite B).inclusion.map h) →
       (smallEtaleSheafInverseImageDescentFunctor (associatedBigEtaleSite B) h).IsEquivalence) :
@@ -162,7 +164,7 @@ theorem spacesEtaleDescentOverRepresentable_of_smallEtale (Q : MorphismProperty 
   let eX : (schemeSpaceFunctor B S hS).obj (hrep.pullback a.hom) ≅ X' :=
     ObjectProperty.isoMk _ (@asIso _ _ _ _ (hrep.fst a.hom) hsq.isIso_fst_of_isIso)
   let eY : Y' ≅ (schemeSpaceFunctor B S hS).obj Y'.obj.reprX := ObjectProperty.isoMk _ a.symm
-  refine Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso _
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso _
     ((schemeSpaceFunctor B S hS).map m) f' eX eY ?_
     (isEquivalence_toDescentData_schemeSpaceFunctor_map B S hS m (hdesc _ hm))
   apply ObjectProperty.hom_ext
@@ -173,9 +175,9 @@ theorem spacesEtaleDescentOverRepresentable_of_smallEtale (Q : MorphismProperty 
 presentation (Stacks 0GF2), for the pseudofunctor of small étale sheaves and their inverse
 images. -/
 @[sga "4 VIII 9.4"]
-theorem _root_.AlgebraicGeometry.smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_fppf
-    (E : BigEtaleSite.{u}) {X Y : E.Scheme} (f : X ⟶ Y) [Surjective (E.inclusion.map f)]
-    [Flat (E.inclusion.map f)] [LocallyOfFinitePresentation (E.inclusion.map f)] :
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_fppf
+    (E : BigEtaleSite.{u}) {X Y : E.Scheme} (f : X ⟶ Y) [AlgebraicGeometry.Surjective (E.inclusion.map f)]
+    [AlgebraicGeometry.Flat (E.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (E.inclusion.map f)] :
     (smallEtaleSheafInverseImageDescentFunctor E f).IsEquivalence := by
   have h : ((eqToHom ((smallEtaleSheafPullbackSystemGeneral E).fiber Y).symm).toFunctor ⋙
       smallEtaleSheafInverseImageDescentFunctor E f).IsEquivalence :=
@@ -249,3 +251,4 @@ theorem isEquivalence_toDescentData_singleton_of_relativelyRepresentable_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

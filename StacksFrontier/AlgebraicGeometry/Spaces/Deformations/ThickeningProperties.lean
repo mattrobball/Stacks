@@ -89,17 +89,19 @@ and that of `f'`:
 * [Stacks Project, Tag 09ZZ](https://stacks.math.columbia.edu/tag/09ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace CartesianFiniteOrderDeformation
 
-variable {T : BigFppfSite.{u}} {S : Scheme.{u}} {hS : T.Contains S}
+variable {T : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : T.Contains S}
     (D : CartesianFiniteOrderDeformation T S hS)
 
 /-! ### The underlying morphism of thickenings -/
@@ -292,3 +294,4 @@ end CartesianFiniteOrderDeformation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

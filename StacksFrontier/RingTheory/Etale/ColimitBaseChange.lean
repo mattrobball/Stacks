@@ -376,7 +376,7 @@ which is cofinal, is the diagram; `A = colim A_i` is `Limits.ColimitPresentation
 `CommAlgCat R` over an arbitrary filtered `J`, together with the `PreservesColimit` instance
 saying the colimit is computed on underlying sets, and the base change of `φ` is Mathlib's
 `Algebra.TensorProduct.map (AlgHom.id R _) φ`. See the module docstring."]
-public theorem exists_baseChange_etale_of_colimitPresentation
+public theorem _root_.Stacks.RingHom.Etale.exists_baseChange_etale_of_colimitPresentation
     {R : Type u} [CommRing R] {J : Type w} [Category.{t} J] [IsFiltered J]
     {A : CommAlgCat.{v} R} (pres : ColimitPresentation J A)
     [PreservesColimit (pres.diag ⋙ forget₂ (CommAlgCat R) CommRingCat) (forget CommRingCat)]

@@ -18,7 +18,8 @@ and `Y` whose quotient is the tensor product over `C` of the two quotients.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -644,3 +645,4 @@ public theorem binaryCoproductWithTensorProductQuotient
 end BinaryCoproduct
 
 end Crystalline
+end Stacks

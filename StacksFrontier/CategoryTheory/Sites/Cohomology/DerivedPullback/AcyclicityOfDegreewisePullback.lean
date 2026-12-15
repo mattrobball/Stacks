@@ -137,7 +137,7 @@ cycles, which is a hypothesis here and is discharged by Tag 0G7C in
 `acyclic_pullbackComplex_of_kFlat_of_acyclic` below. -/
 theorem acyclic_pullbackComplex_of_isFlat_cycles
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hex : Stacks.Sheaves.DerivedPullback.KFlatPullback.PullbackPreservesShortExact f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hKac : K.Acyclic)
@@ -161,7 +161,7 @@ terms has flat cycles, and flat cycles are all that `acyclic_pullbackComplex_of_
 needs. -/
 theorem acyclic_pullbackComplex_of_kFlat_of_acyclic
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hex : Stacks.Sheaves.DerivedPullback.KFlatPullback.PullbackPreservesShortExact f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
@@ -191,7 +191,7 @@ formal, by way of the mapping-cone triangle. -/
 theorem pullbackInvertsQuasiIso_isKFlat_of_pullbackPreservesShortExact
     (f : AlgebraicGeometry.RingedToposSiteHom X Y)
     (hex : Stacks.Sheaves.DerivedPullback.KFlatPullback.PullbackPreservesShortExact f) :
-    f.u.IsMorphismOfSites Y.J X.J →
+    (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) →
       Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.PullbackInvertsQuasiIso f
         (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat (Y := Y)) :=
   fun hmos ↦

@@ -58,18 +58,20 @@ inputs, both of which are theorems:
 * [Stacks Project, Tag 0ESP](https://stacks.math.columbia.edu/tag/0ESP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 noncomputable section
 
 universe u w
 
-variable {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
+variable {X : AlgebraicGeometry.Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
 /-- The chosen derived category of `𝒪_X`-modules, read in the `StrictlyPerfect.OXMod` spelling of
 that category in which pseudo-coherence is phrased. The two spellings are the same category, but
@@ -120,7 +122,7 @@ fixed size of a matrix with finitely many rows and columns is finitely generated
 theorem isFiniteType_fittingIdealSheafOfDerivedModels_of_isPseudoCoherent
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (p k : ℤ) :
-    (fittingIdealSheafOfDerivedModels E p k).IsFiniteType :=
+    (Scheme.IdealSheafData.IsFiniteType (fittingIdealSheafOfDerivedModels E p k)) :=
   isFiniteType_fittingIdealSheafOfDerivedModels_of_indep E p k
     (exists_freeModel_affineOpens_of_isPseudoCoherent E hE) (fittingIdeal_indep E p k)
 
@@ -158,7 +160,7 @@ establishes. -/
 theorem fittingIdealSheafOfDerivedModels_isFiniteType_and_ideal_eq_minorIdeal
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (p k : ℤ) :
-    (fittingIdealSheafOfDerivedModels E p k).IsFiniteType ∧
+    (Scheme.IdealSheafData.IsFiniteType (fittingIdealSheafOfDerivedModels E p k)) ∧
       (∀ (U : X.affineOpens) (K : CochainComplex X.Modules ℤ)
         (_ : Nonempty (DerivedCategory.Q.obj K ≅ E)) (M : DerivedFreeModel K U.val),
         (fittingIdealSheafOfDerivedModels E p k).ideal U =
@@ -181,3 +183,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

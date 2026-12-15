@@ -62,6 +62,7 @@ No `@[stacks]` attribute is attached: Tag 0E8Q's `equivalence` label has the sin
 * [Stacks Project, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -69,47 +70,48 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The transport attached to an equality of opens is compatible with their inclusions.** -/
-theorem eqToHom_toScheme_ι {X : Scheme.{u}} {U U' : X.Opens} (h : U = U') :
-    eqToHom (congrArg (fun O : X.Opens ↦ (O : Scheme.{u})) h) ≫ U'.ι = U.ι := by
+theorem eqToHom_toScheme_ι {X : AlgebraicGeometry.Scheme.{u}} {U U' : X.Opens} (h : U = U') :
+    eqToHom (congrArg (fun O : X.Opens ↦ (O : AlgebraicGeometry.Scheme.{u})) h) ≫ U'.ι = U.ι := by
   subst h; simp
 
 /-- Inside an open subscheme, cutting down an open of the ambient scheme to the subscheme is the
 same as first intersecting it with the subscheme. -/
-theorem preimage_inf_self {X : Scheme.{u}} (T : X.Opens) (V : X.Opens) :
+theorem preimage_inf_self {X : AlgebraicGeometry.Scheme.{u}} (T : X.Opens) (V : X.Opens) :
     T.ι ⁻¹ᵁ (V ⊓ T) = T.ι ⁻¹ᵁ V :=
   TopologicalSpace.Opens.ext (Set.ext fun w ↦ ⟨fun h ↦ h.1, fun h ↦ ⟨h, w.property⟩⟩)
 
 section
 
-variable {J : Type u} [Category.{u} J] (D : J ⥤ Scheme.{u})
-  [∀ {a b : J} (f : a ⟶ b), IsAffineHom (D.map f)] (i : J) (U : (D.obj i).Opens)
+variable {J : Type u} [Category.{u} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {a b : J} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map f)] (i : J) (U : (D.obj i).Opens)
 
-omit [∀ {a b : J} (f : a ⟶ b), IsAffineHom (D.map f)] in
+omit [∀ {a b : J} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- **The transitions of a punctured system commute with the inclusions of its stages.** -/
 theorem opensDiagram_map_comp_ι {j k : Over i} (e : j ⟶ k) :
-    (opensDiagram D i U).map e ≫ Scheme.Opens.ι (D.map k.hom ⁻¹ᵁ U) =
-      Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U) ≫ D.map e.left :=
-  Scheme.Hom.resLE_comp_ι _ _
+    (AlgebraicGeometry.opensDiagram D i U).map e ≫ AlgebraicGeometry.Scheme.Opens.ι (D.map k.hom ⁻¹ᵁ U) =
+      AlgebraicGeometry.Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U) ≫ D.map e.left :=
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
-omit [∀ {a b : J} (f : a ⟶ b), IsAffineHom (D.map f)] in
+omit [∀ {a b : J} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map f)] in
 /-- **The legs of the limit cone of a punctured system commute with the inclusions of its
 stages.** -/
 theorem opensCone_π_comp_ι (c : Cone D) (j : Over i) :
-    (opensCone D c i U).π.app j ≫ Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U) =
-      Scheme.Opens.ι (c.π.app i ⁻¹ᵁ U) ≫ c.π.app j.left :=
-  Scheme.Hom.resLE_comp_ι _ _
+    (AlgebraicGeometry.opensCone D c i U).π.app j ≫ AlgebraicGeometry.Scheme.Opens.ι (D.map j.hom ⁻¹ᵁ U) =
+      AlgebraicGeometry.Scheme.Opens.ι (c.π.app i ⁻¹ᵁ U) ≫ c.π.app j.left :=
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 end
 
-variable {S : Scheme.{u}} (V : S.Opens) (x : S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (V : S.Opens) (x : S)
 
 /-- **A transition of the system of affine open neighbourhoods is the inclusion of the smaller
 one.** -/
 theorem affineOpenNhdsDiagram_map_comp_ι (W' : AffineOpenNhds S x) (j : Over W') :
-    (affineOpenNhdsDiagram S x).map j.hom ≫ Scheme.Opens.ι (X := S) W'.obj.val =
-      Scheme.Opens.ι (X := S) j.left.obj.val := by
+    (affineOpenNhdsDiagram S x).map j.hom ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) W'.obj.val =
+      AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val := by
   rw [affineOpenNhdsDiagram_map]
   exact S.homOfLE_ι _
 
@@ -118,10 +120,11 @@ category is the punctured smaller neighbourhood.**  At the identity stage this i
 definitional identity: the transition at `𝟙 W'` is `S.homOfLE (le_refl _)`, not the identity
 morphism. -/
 theorem map_preimage_affineOpenNhds (W' : AffineOpenNhds S x) (j : Over W') :
-    (affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ (Scheme.Opens.ι (X := S) W'.obj.val ⁻¹ᵁ V) =
-      Scheme.Opens.ι (X := S) j.left.obj.val ⁻¹ᵁ V :=
+    (affineOpenNhdsDiagram S x).map j.hom ⁻¹ᵁ (AlgebraicGeometry.Scheme.Opens.ι (X := S) W'.obj.val ⁻¹ᵁ V) =
+      AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val ⁻¹ᵁ V :=
   congrArg (· ⁻¹ᵁ V) (affineOpenNhdsDiagram_map_comp_ι x W' j)
 
 end AlgebraicGeometry
 
 end
+end Stacks

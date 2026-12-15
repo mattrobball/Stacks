@@ -43,9 +43,10 @@ bookkeeping internal to the development, not an assertion of the source.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -112,3 +113,4 @@ def derivedTensorObjIso (A B : DerivedModules.{u, u, u, d} X) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

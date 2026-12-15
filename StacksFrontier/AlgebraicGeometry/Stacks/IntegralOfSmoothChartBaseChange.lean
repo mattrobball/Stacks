@@ -33,15 +33,17 @@ Stacks 0GMJ, for an arbitrary 1-morphism.
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS} (ν : 𝒳' ⟶ 𝒳)
   {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
   (hV : IsAlgebraicSpace B S hS V)
@@ -53,7 +55,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The 2-commutative square with apex the stack of `V`, its projection to the stack of `W`
 induced by `h : V ⟶ W`, and its projection to `𝒳'` the given `a`. -/
-def smoothChartSquare : Bicategory.TwoCommSq g ν where
+def smoothChartSquare : CategoryTheory.Bicategory.TwoCommSq g ν where
   pt := algebraicSpaceStack.{u, w} B S hS V hV
   fst := Bicategory.InducedBicategory.mkHom (associatedMap B S hS h).val
   snd := a
@@ -64,7 +66,7 @@ is an algebraic space is representable by algebraic spaces.** This is Stacks 04Z
 implication (2) ⟹ (1), a smooth morphism being flat and locally of finite presentation. -/
 theorem isRepresentableByAlgebraicSpaces_of_isTwoFibreProduct_smoothChart
     (hSurj : IsSurjective B S hS g) (hSmooth : AlgebraicStacks.IsSmooth B S hS g)
-    (hQ : Bicategory.IsTwoFibreProduct (smoothChartSquare B S hS ν hW hV g h a θ)) :
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct (smoothChartSquare B S hS ν hW hV g h a θ)) :
     IsRepresentableByAlgebraicSpaces B S hS ν.hom.hom :=
   isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace_pt B S hS ν g
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS W hW) hSurj
@@ -82,7 +84,7 @@ Stacks 04XB by Stacks 045A, because every base change of `h` along a scheme-valu
 integral (Stacks 03ZS). -/
 theorem isIntegralHom_of_isTwoFibreProduct_smoothChart
     (hSurj : IsSurjective B S hS g) (hSmooth : AlgebraicStacks.IsSmooth B S hS g)
-    (hQ : Bicategory.IsTwoFibreProduct (smoothChartSquare B S hS ν hW hV g h a θ))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct (smoothChartSquare B S hS ν hW hV g h a θ))
     (hh : Space.IsIntegralHom B S hS h) :
     AlgebraicStacks.IsIntegralHom B S hS ν := by
   have hν := isRepresentableByAlgebraicSpaces_of_isTwoFibreProduct_smoothChart B S hS ν hW hV g h
@@ -102,3 +104,4 @@ theorem isIntegralHom_of_isTwoFibreProduct_smoothChart
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

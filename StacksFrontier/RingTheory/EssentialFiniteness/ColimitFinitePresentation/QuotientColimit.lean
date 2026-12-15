@@ -12,6 +12,7 @@ pointed index with `colim_i T_i ≅ T` (`Descent.colimQuotient`). Split from
 `StacksFrontier.RingTheory.EssentialFiniteness.ColimitFinitePresentation`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- `show` unfolds definitions in several proofs below; replacing it by `change` needs `rfl`
@@ -799,3 +800,4 @@ end
 end Descent
 
 end
+end Stacks

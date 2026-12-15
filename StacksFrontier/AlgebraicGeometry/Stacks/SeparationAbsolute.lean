@@ -63,76 +63,79 @@ different objects and only share a leaf name.
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- An algebraic stack over `S`, viewed as an algebraic stack over the terminal scheme `Spec ℤ`:
 the first component of its image under the object bijection of the canonical 2-categorical
 correspondence of **Stacks 04X5** for the unique morphism `S ⟶ Spec ℤ`. -/
 noncomputable abbrev viewOverIntegers (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
-    Stack.AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ :=
-  (Stack.algebraicStackConstructionObjEquiv.{u, w} B S (⊤_ Scheme.{u}) hS hZ
+    Stack.AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
+  (Stack.algebraicStackConstructionObjEquiv.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳).1
 
 /-- **Stacks 050D, part (5).** An algebraic stack is *DM* when it is DM over the terminal
 scheme `Spec ℤ`. -/
 @[stacks 050D "part (5): absolute DM"]
 noncomputable abbrev IsAbsolutelyDM (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
-  Stack.IsDMOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
+  Stack.IsDMOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
 
 /-- **Stacks 050D, part (6).** An algebraic stack is *quasi-DM* when it is quasi-DM over the
 terminal scheme `Spec ℤ`. -/
 @[stacks 050D "part (6): absolute quasi-DM"]
 noncomputable abbrev IsAbsolutelyQuasiDM (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
-  Stack.IsQuasiDMOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
+  Stack.IsQuasiDMOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
 
 /-- **Stacks 050D, part (7).** An algebraic stack is *separated* when it is separated over the
 terminal scheme `Spec ℤ`. -/
 @[stacks 050D "part (7): absolute separatedness"]
 noncomputable abbrev IsAbsolutelySeparated (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) : Prop :=
-  Stack.IsSeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
+  Stack.IsSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
 
 /-- **Stacks 050D, part (8).** An algebraic stack is *quasi-separated* when it is quasi-separated
 over the terminal scheme `Spec ℤ`. -/
 @[stacks 050D "part (8): absolute quasi-separatedness"]
 noncomputable abbrev IsAbsolutelyQuasiSeparated (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
     Prop :=
-  Stack.IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
+  Stack.IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ 𝒳)
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
 /-- **The terminal scheme lies in every big fppf site.** `Spec (ULift ℤ)` is affine, so
 `Scheme.size_Spec` computes its size as `ℵ₀`, and the cutoff of a big fppf site is above `ℵ₀`. -/
 theorem contains_specULiftZ (B : BigFppfSite.{u}) :
-    B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))) := by
-  change (Spec (CommRingCat.of (ULift.{u} ℤ))).size < B.cutoff
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) < B.cutoff
   rw [Scheme.size_Spec]
   simpa using B.aleph0_lt_cutoff
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The unique morphism of a big fppf site from an object to the terminal scheme, obtained from
 `AlgebraicGeometry.specULiftZIsTerminal` through full faithfulness of the site's inclusion. -/
 noncomputable def toIntObject : B.obj hS ⟶ B.obj (contains_specULiftZ B) :=
-  B.inclusion.preimage (specULiftZIsTerminal.from (B.inclusion.obj (B.obj hS)))
+  B.inclusion.preimage (AlgebraicGeometry.specULiftZIsTerminal.from (B.inclusion.obj (B.obj hS)))
 
 /-- **Stacks 04X6 at the terminal base.** An algebraic stack over `S`, viewed as an algebraic
 stack over `Spec(ℤ)` along the unique morphism `S ⟶ Spec(ℤ)`. This is the viewing that
 **Stacks 050D**, parts (5)-(8), is stated in terms of. -/
 noncomputable abbrev viewOverInt (𝒳 : AlgebraicStacks.{u, w} B S hS) :
-    AlgebraicStacks.{u, w'} B (Spec (CommRingCat.of (ULift.{u} ℤ))) (contains_specULiftZ B) :=
+    AlgebraicStacks.{u, w'} B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) (contains_specULiftZ B) :=
   changeBaseAlgebraicStacks.{u, w, w'} B S _ hS (contains_specULiftZ B) (toIntObject B S hS) 𝒳
 
 /-- **Stacks 050D, part (5).** An algebraic stack is *DM* when it is DM over `Spec(ℤ)`, viewed as
@@ -162,3 +165,4 @@ noncomputable abbrev IsQuasiSeparatedAbs (𝒳 : AlgebraicStacks.{u, w} B S hS) 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -35,7 +35,7 @@ images ([Stacks, Tag 0AA6]) are compatible with the counits (trace maps) and the
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [Co
 /-- `ξ` of a Tor independent cartesian square, in the shape of
 `Stacks.CategoryTheory.BaseChange.rightAdjointSquare`, is invertible ([Stacks, Tag 0A9K]). -/
 theorem isIso_rightAdjointSquare_of_torIndependent (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) :
     IsIso (Stacks.CategoryTheory.BaseChange.rightAdjointSquare
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
@@ -77,7 +77,7 @@ base change maps `β : Lg^* ∘ Rf_* ⟶ Rf'_* ∘ L(g')^*` and `α : L(g')^* �
 (Equation 48.5.0.1): `Lg^*(Tr_{f,K}) = Tr_{f',Lg^*K} ∘ Rf'_*(α_K) ∘ β_{a(K)}` for every `K`. -/
 @[stacks 0B6J]
 theorem map_trace_eq_baseChange_comp_trace_of_torIndependent (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     (quasiCoherentDerivedPullback g (isQuasicoherent_homology_derivedPullback' g)).map
         ((twistedInverseImageAdjunction f
@@ -115,7 +115,7 @@ via the base change maps `α` (Equation 48.5.0.1) and `β`:
 `a'(β_M) ∘ α_{Rf_*M} ∘ L(g')^*(η_{f,M}) = η_{f',L(g')^*M}` for every `M`. -/
 @[stacks 0B6K]
 theorem map_unit_comp_baseChange_comp_baseChange_of_torIndependent (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) (M : quasiCoherentDerivedCategory X) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) (M : quasiCoherentDerivedCategory X) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     (quasiCoherentDerivedPullback g' (isQuasicoherent_homology_derivedPullback' g')).map
         ((twistedInverseImageAdjunction f
@@ -173,8 +173,8 @@ theorem twistedInverseImageCompareWithPullback_eq_comparisonMap {X Y : Scheme.{u
           ((quasiCoherentDerivedPullback' f).obj K)).app
           ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
             (DerivedPushforward.derivedStructureSheaf Y)) ≫
-        (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+        (CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f)))
           (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
           K (DerivedPushforward.derivedStructureSheaf Y) ≫
         (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map
@@ -204,7 +204,7 @@ of `L(g')^*`, the identification `L(g')^*Lf^* ≅ L(f')^*Lg^*` of the composites
 square, and `α` at `𝒪_Y` followed by `a'` of `Lg^*𝒪_Y ≅ 𝒪_{Y'}`. -/
 @[stacks 0B6P]
 theorem map_twistedInverseImageCompareWithPullback_comp_baseChange_of_torIndependent
-    (sq : IsPullback g' f' f g) (hTor : TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
+    (sq : IsPullback g' f' f g) (hTor : AlgebraicGeometry.TorIndependent f g) (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
     (quasiCoherentDerivedPullback' g').map
         (twistedInverseImageCompareWithPullback f
@@ -263,7 +263,7 @@ theorem map_twistedInverseImageCompareWithPullback_comp_baseChange_of_torIndepen
     have h := isIso_quasiCoherentDerivedBaseChange_natTrans hpg' hpf hpf' hpg sq hTor
     rwa [quasiCoherentDerivedBaseChange_eq_twoSquare] at h
   have hsq := Stacks.CategoryTheory.BaseChange.squareComposite_δ_compat eg ef
-    (NatTrans.IsMonoidal.δ_comp_tensorHom eg.hom) (NatTrans.IsMonoidal.δ_comp_tensorHom ef.hom)
+    (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom eg.hom) (CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom ef.hom)
   have key := Stacks.CategoryTheory.BaseChange.comparisonMap_unit_baseChange adjf adjf' adjg adjg'
     eg ef hsq adja adja' (tensorUnit_quasiCoherentDerivedCategory Y)
     (tensorUnit_quasiCoherentDerivedCategory Y') K

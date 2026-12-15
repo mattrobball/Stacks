@@ -56,7 +56,8 @@ with the explicit sum is only used to compute its residue field.
 
 @[expose] public section
 
-open IntermediateField MvPolynomial
+namespace Stacks
+open _root_.IntermediateField _root_.MvPolynomial
 
 attribute [local instance] Ideal.residueFieldAlgebra
 
@@ -78,7 +79,7 @@ theorem purelyTranscendental_of_ringEquiv {k k' K K' : Type*} [Field k] [Field k
   let μ : MvRatFunc s k' ≃+* MvRatFunc s k :=
     IsFractionRing.ringEquivOfRingEquiv (MvPolynomial.mapEquiv ↥s e.symm)
   let τ : MvRatFunc s k' ≃+* K' := μ.trans (ψ.toRingEquiv.trans E)
-  refine (AlgEquiv.ofCommutes τ fun a => ?_).purelyTranscendental
+  refine (AlgEquiv.purelyTranscendental (AlgEquiv.ofCommutes τ fun a => ?_))
   have h1 : μ (algebraMap k' (MvRatFunc s k') a) =
       algebraMap k (MvRatFunc s k) (e.symm a) := by
     rw [IsScalarTower.algebraMap_apply k' (MvPolynomial ↥s k') (MvRatFunc ↥s k'),
@@ -103,6 +104,7 @@ private theorem isPrime_map_away_and_comap_eq {R : Type*} [CommRing R] (p : Idea
     IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers a) _ ‹_› h⟩
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R T : Type*} [CommRing R] [CommRing T] [Algebra R T]
 
@@ -192,6 +194,7 @@ theorem exists_quasiFinite_mvPolynomial_away_purelyTranscendental
 end Algebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -199,106 +202,106 @@ universe u
 
 /-- The residue field map of a morphism, read at two equal points and composed with the
 canonical isomorphisms transporting the point of the target, is the same map. -/
-theorem residueFieldCongr_hom_residueFieldMap {X Y : Scheme.{u}} (g : X ⟶ Y) {x₁ x₂ : X}
+theorem residueFieldCongr_hom_residueFieldMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {x₁ x₂ : X}
     (e : x₁ = x₂) {y : Y} (h₁ : g x₁ = y) (h₂ : g x₂ = y) (w : Y.residueField y) :
     (X.residueFieldCongr e).hom (g.residueFieldMap x₁ ((Y.residueFieldCongr h₁).inv w)) =
       g.residueFieldMap x₂ ((Y.residueFieldCongr h₂).inv w) := by
   subst e
-  rw [Scheme.residueFieldCongr_refl]
+  rw [AlgebraicGeometry.Scheme.residueFieldCongr_refl]
   rfl
 
 /-- Affine `n`-space over a basic open `D(a)` of an affine open `U ⊆ S` is smooth of relative
 dimension `n` over `S`. -/
-theorem smoothOfRelativeDimension_specMap_away_C_comp_fromSpec {S : Scheme.{u}} {U : S.Opens}
-    (hU : IsAffineOpen U) (a : Γ(S, U)) (n : ℕ) :
-    SmoothOfRelativeDimension n
-      (Spec.map ((CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
+theorem smoothOfRelativeDimension_specMap_away_C_comp_fromSpec {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (a : Γ(S, U)) (n : ℕ) :
+    AlgebraicGeometry.SmoothOfRelativeDimension n
+      (AlgebraicGeometry.Spec.map ((CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
           Γ(S, U) ⟶ CommRingCat.of (Localization.Away a)) ≫
         CommRingCat.ofHom (C : Localization.Away a →+* MvPolynomial (Fin n) _)) ≫
           hU.fromSpec) := by
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  have : SmoothOfRelativeDimension 0
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 0
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
         Γ(S, U) ⟶ CommRingCat.of (Localization.Away a)) ≫ hU.fromSpec) := inferInstance
   have := smoothOfRelativeDimension_specMap_C (Localization.Away a) n
   have := SmoothOfRelativeDimension.comp_relativeDimension_zero n
-    (Spec.map (CommRingCat.ofHom (C : Localization.Away a →+* MvPolynomial (Fin n) _)))
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : Localization.Away a →+* MvPolynomial (Fin n) _)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) (Localization.Away a)) :
       Γ(S, U) ⟶ CommRingCat.of (Localization.Away a)) ≫ hU.fromSpec)
-  rwa [← Category.assoc, ← Spec.map_comp] at this
+  rwa [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp] at this
 
 /-- A factorisation `φ ≫ Φ = f.appLE U V hVU ≫ β` of ring maps over affine opens `U` and `V`
 gives the corresponding commuting square of schemes. -/
-theorem specMap_fromSpec_comp_eq_of_comp_eq {X S : Scheme.{u}} (f : X ⟶ S) {U : S.Opens}
-    (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+theorem specMap_fromSpec_comp_eq_of_comp_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {U : S.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     {A B : CommRingCat.{u}} (φ : Γ(S, U) ⟶ A) (Φ : A ⟶ B) (β : Γ(X, V) ⟶ B)
     (h : φ ≫ Φ = f.appLE U V hVU ≫ β) :
-    (Spec.map β ≫ hV.fromSpec) ≫ f = Spec.map Φ ≫ Spec.map φ ≫ hU.fromSpec :=
-  calc (Spec.map β ≫ hV.fromSpec) ≫ f = Spec.map β ≫ hV.fromSpec ≫ f := Category.assoc _ _ _
-    _ = Spec.map β ≫ Spec.map (f.appLE U V hVU) ≫ hU.fromSpec := by
+    (AlgebraicGeometry.Spec.map β ≫ hV.fromSpec) ≫ f = AlgebraicGeometry.Spec.map Φ ≫ AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec :=
+  calc (AlgebraicGeometry.Spec.map β ≫ hV.fromSpec) ≫ f = AlgebraicGeometry.Spec.map β ≫ hV.fromSpec ≫ f := Category.assoc _ _ _
+    _ = AlgebraicGeometry.Spec.map β ≫ AlgebraicGeometry.Spec.map (f.appLE U V hVU) ≫ hU.fromSpec := by
           rw [← hU.SpecMap_appLE_fromSpec f hV hVU]
-    _ = Spec.map (f.appLE U V hVU ≫ β) ≫ hU.fromSpec := by
-          rw [← Category.assoc, ← Spec.map_comp]
-    _ = Spec.map Φ ≫ Spec.map φ ≫ hU.fromSpec := by rw [← h, Spec.map_comp, Category.assoc]
+    _ = AlgebraicGeometry.Spec.map (f.appLE U V hVU ≫ β) ≫ hU.fromSpec := by
+          rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+    _ = AlgebraicGeometry.Spec.map Φ ≫ AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec := by rw [← h, AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 /-- Pure transcendence of the residue field extension of a ring map `φ : Γ(S, U) ⟶ A` at primes
 `𝔭 = φ⁻¹ Q` passes to the residue field extension of `Spec A → S` at `Q`. -/
-theorem purelyTranscendental_residueField_specMap_comp_fromSpec {S : Scheme.{u}} {U : S.Opens}
-    (hU : IsAffineOpen U) {A : CommRingCat.{u}} (φ : Γ(S, U) ⟶ A) (pp : PrimeSpectrum Γ(S, U))
-    (Q : PrimeSpectrum A) (hQp : pp.asIdeal = Q.asIdeal.comap φ.hom) {y₀ : Spec A}
-    (hQy : (Q : Spec A) = y₀) {s : S} (hy : (Spec.map φ ≫ hU.fromSpec) y₀ = s)
+theorem purelyTranscendental_residueField_specMap_comp_fromSpec {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {A : CommRingCat.{u}} (φ : Γ(S, U) ⟶ A) (pp : PrimeSpectrum Γ(S, U))
+    (Q : PrimeSpectrum A) (hQp : pp.asIdeal = Q.asIdeal.comap φ.hom) {y₀ : AlgebraicGeometry.Spec A}
+    (hQy : (Q : AlgebraicGeometry.Spec A) = y₀) {s : S} (hy : (AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec) y₀ = s)
     (hpt : letI := (Ideal.ResidueField.map pp.asIdeal Q.asIdeal φ.hom hQp).toAlgebra
       PurelyTranscendental pp.asIdeal.ResidueField Q.asIdeal.ResidueField) :
     letI := (((S.residueFieldCongr hy).inv ≫
-      (Spec.map φ ≫ hU.fromSpec).residueFieldMap y₀).hom).toAlgebra
-    PurelyTranscendental (S.residueField s) ((Spec A).residueField y₀) := by
-  have hpt' : (Spec.map φ).base Q = pp := PrimeSpectrum.ext hQp.symm
-  have hppy : pp = (Spec.map φ).base y₀ :=
-    hpt'.symm.trans (congrArg (fun z => (Spec.map φ).base z) hQy)
-  have hU2 : hU.fromSpec ((Spec.map φ).base y₀) = s := hy
+      (AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec).residueFieldMap y₀).hom).toAlgebra
+    PurelyTranscendental (S.residueField s) ((AlgebraicGeometry.Spec A).residueField y₀) := by
+  have hpt' : (AlgebraicGeometry.Spec.map φ).base Q = pp := PrimeSpectrum.ext hQp.symm
+  have hppy : pp = (AlgebraicGeometry.Spec.map φ).base y₀ :=
+    hpt'.symm.trans (congrArg (fun z => (AlgebraicGeometry.Spec.map φ).base z) hQy)
+  have hU2 : hU.fromSpec ((AlgebraicGeometry.Spec.map φ).base y₀) = s := hy
   have hUpp : hU.fromSpec pp = s := by rwa [hppy]
-  have hUopen : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
-  set Λ : S.residueField s ⟶ (Spec Γ(S, U)).residueField pp :=
+  have hUopen : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  set Λ : S.residueField s ⟶ (AlgebraicGeometry.Spec Γ(S, U)).residueField pp :=
     (S.residueFieldCongr hUpp).inv ≫ hU.fromSpec.residueFieldMap pp with hΛ
   have : IsIso (hU.fromSpec.residueFieldMap pp) :=
-    (fun _ => inferInstance : ∀ p' : ↥(Spec Γ(S, U)), IsIso (hU.fromSpec.residueFieldMap p')) pp
+    (fun _ => inferInstance : ∀ p' : ↥(AlgebraicGeometry.Spec Γ(S, U)), IsIso (hU.fromSpec.residueFieldMap p')) pp
   have hΛiso : IsIso Λ := by
     rw [hΛ]
     infer_instance
   set eR : pp.asIdeal.ResidueField ≃+* ↥(S.residueField s) :=
-    ((Scheme.Spec.residueFieldIso Γ(S, U) pp).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso Γ(S, U) pp).symm ≪≫
       (asIso Λ).symm).commRingCatIsoToRingEquiv
-  set eM : Q.asIdeal.ResidueField ≃+* ↥((Spec A).residueField y₀) :=
-    ((Scheme.Spec.residueFieldIso A Q).symm ≪≫
-      (Spec A).residueFieldCongr hQy).commRingCatIsoToRingEquiv
+  set eM : Q.asIdeal.ResidueField ≃+* ↥((AlgebraicGeometry.Spec A).residueField y₀) :=
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso A Q).symm ≪≫
+      (AlgebraicGeometry.Spec A).residueFieldCongr hQy).commRingCatIsoToRingEquiv
   let instAlg1 : Algebra pp.asIdeal.ResidueField Q.asIdeal.ResidueField :=
     (Ideal.ResidueField.map pp.asIdeal Q.asIdeal _ hQp).toAlgebra
-  let instAlg2 : Algebra ↥(S.residueField s) ↥((Spec A).residueField y₀) :=
-    (((S.residueFieldCongr hy).inv ≫ (Spec.map φ ≫ hU.fromSpec).residueFieldMap y₀).hom).toAlgebra
+  let instAlg2 : Algebra ↥(S.residueField s) ↥((AlgebraicGeometry.Spec A).residueField y₀) :=
+    (((S.residueFieldCongr hy).inv ≫ (AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec).residueFieldMap y₀).hom).toAlgebra
   have hcompat : ∀ z : pp.asIdeal.ResidueField,
       eM (@algebraMap _ _ _ _ instAlg1 z) = @algebraMap _ _ _ _ instAlg2 (eR z) := by
     intro z
     obtain ⟨w, rfl⟩ := eR.symm.surjective z
     rw [RingEquiv.apply_symm_apply]
     have hbridge := residueFieldMap_specMap_apply_of_eq φ pp Q hQp hpt' (Λ w)
-    have hcompmap := Scheme.residueFieldMap_comp (f := Spec.map φ) hU.fromSpec y₀
+    have hcompmap := AlgebraicGeometry.Scheme.residueFieldMap_comp (f := AlgebraicGeometry.Spec.map φ) hU.fromSpec y₀
     have hfinal : @algebraMap _ _ _ _ instAlg2 w =
-        (Spec.map φ).residueFieldMap y₀
-          (hU.fromSpec.residueFieldMap ((Spec.map φ) y₀) ((S.residueFieldCongr hy).inv w)) :=
-      congrArg (fun m : S.residueField ((Spec.map φ ≫ hU.fromSpec) y₀) ⟶
-          (Spec A).residueField y₀ => m ((S.residueFieldCongr hy).inv w)) hcompmap
+        (AlgebraicGeometry.Spec.map φ).residueFieldMap y₀
+          (hU.fromSpec.residueFieldMap ((AlgebraicGeometry.Spec.map φ) y₀) ((S.residueFieldCongr hy).inv w)) :=
+      congrArg (fun m : S.residueField ((AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec) y₀) ⟶
+          (AlgebraicGeometry.Spec A).residueField y₀ => m ((S.residueFieldCongr hy).inv w)) hcompmap
     rw [hfinal]
     calc eM (@algebraMap _ _ _ _ instAlg1 (eR.symm w))
-        = ((Spec A).residueFieldCongr hQy).hom
-            ((Spec.map φ).residueFieldMap Q
-              (((Spec Γ(S, U)).residueFieldCongr hpt').inv (Λ w))) :=
-          congrArg _ ((congrArg (fun u => (Scheme.Spec.residueFieldIso A Q).inv u)
-            hbridge).symm.trans ((Scheme.Spec.residueFieldIso A Q).hom_inv_id_apply _))
-      _ = (Spec.map φ).residueFieldMap y₀
-            (((Spec Γ(S, U)).residueFieldCongr hppy.symm).inv (Λ w)) :=
-          residueFieldCongr_hom_residueFieldMap (Spec.map φ) hQy hpt' hppy.symm (Λ w)
-      _ = (Spec.map φ).residueFieldMap y₀
-            (hU.fromSpec.residueFieldMap ((Spec.map φ) y₀) ((S.residueFieldCongr hy).inv w)) := by
+        = ((AlgebraicGeometry.Spec A).residueFieldCongr hQy).hom
+            ((AlgebraicGeometry.Spec.map φ).residueFieldMap Q
+              (((AlgebraicGeometry.Spec Γ(S, U)).residueFieldCongr hpt').inv (Λ w))) :=
+          congrArg _ ((congrArg (fun u => (AlgebraicGeometry.Scheme.Spec.residueFieldIso A Q).inv u)
+            hbridge).symm.trans ((AlgebraicGeometry.Scheme.Spec.residueFieldIso A Q).hom_inv_id_apply _))
+      _ = (AlgebraicGeometry.Spec.map φ).residueFieldMap y₀
+            (((AlgebraicGeometry.Spec Γ(S, U)).residueFieldCongr hppy.symm).inv (Λ w)) :=
+          residueFieldCongr_hom_residueFieldMap (AlgebraicGeometry.Spec.map φ) hQy hpt' hppy.symm (Λ w)
+      _ = (AlgebraicGeometry.Spec.map φ).residueFieldMap y₀
+            (hU.fromSpec.residueFieldMap ((AlgebraicGeometry.Spec.map φ) y₀) ((S.residueFieldCongr hy).inv w)) := by
           refine congrArg _ ?_
           exact residueFieldCongr_hom_residueFieldMap hU.fromSpec hppy hUpp hU2 w
   exact @purelyTranscendental_of_ringEquiv _ _ _ _ _ _ _ _ instAlg1 instAlg2 eR eM hcompat hpt
@@ -306,13 +309,13 @@ theorem purelyTranscendental_residueField_specMap_comp_fromSpec {S : Scheme.{u}}
 /-- **The factorisation of Stacks 052E over affine opens.** The conclusion of
 `exists_quasiFinite_over_affineSpace`, for affine opens `U ⊆ S` and `V ⊆ f⁻¹ U` with `x ∈ V`. -/
 theorem exists_quasiFinite_over_affineSpace_of_isAffineOpen
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) (n : ℕ)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (n : ℕ)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) {U : S.Opens}
-    (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
     (hxU : f x ∈ U) (hxV : x ∈ V) :
-    ∃ (X₀ Y₀ : Scheme.{u}) (ι : X₀ ⟶ X) (π₀ : X₀ ⟶ Y₀) (hY : Y₀ ⟶ S) (x₀ : X₀),
-      IsOpenImmersion ι ∧ ι x₀ = x ∧ SmoothOfRelativeDimension n hY ∧
-      LocallyOfFiniteType π₀ ∧ IsIsolatedPoint (π₀.asFiber x₀) ∧
+    ∃ (X₀ Y₀ : AlgebraicGeometry.Scheme.{u}) (ι : X₀ ⟶ X) (π₀ : X₀ ⟶ Y₀) (hY : Y₀ ⟶ S) (x₀ : X₀),
+      AlgebraicGeometry.IsOpenImmersion ι ∧ ι x₀ = x ∧ AlgebraicGeometry.SmoothOfRelativeDimension n hY ∧
+      AlgebraicGeometry.LocallyOfFiniteType π₀ ∧ IsIsolatedPoint (π₀.asFiber x₀) ∧
       ι ≫ f = π₀ ≫ hY ∧
       ∃ hy : hY (π₀ x₀) = f x,
         letI : Algebra (S.residueField (f x)) (Y₀.residueField (π₀ x₀)) :=
@@ -323,7 +326,7 @@ theorem exists_quasiFinite_over_affineSpace_of_isAffineOpen
   algebraize [(f.appLE U V hVU).hom]
   have hlies : (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.LiesOver
       (hU.primeIdealOf ⟨f x, hxU⟩).asIdeal :=
-    ⟨congr(($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f))).asIdeal).symm⟩
+    ⟨congr(($(AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f))).asIdeal).symm⟩
   have hdim' := relativeDimensionAt_appLE_eq_of_fiber_dim f hU hV hVU hxV hdim
   obtain ⟨a, ha, b, hb, Φ, Q, hcomm, hft, hqf, hQdef, hQp, hpt⟩ :=
     Algebra.exists_quasiFinite_mvPolynomial_away_purelyTranscendental
@@ -337,37 +340,37 @@ theorem exists_quasiFinite_over_affineSpace_of_isAffineOpen
       CommRingCat.of (MvPolynomial (Fin n) (Localization.Away a)) := CommRingCat.ofHom C
   set Φ' : CommRingCat.of (MvPolynomial (Fin n) (Localization.Away a)) ⟶
       CommRingCat.of (Localization.Away b) := CommRingCat.ofHom Φ
-  set ι : Spec (CommRingCat.of (Localization.Away b)) ⟶ X := Spec.map β ≫ hV.fromSpec with hι
-  set hYm : Spec (CommRingCat.of (MvPolynomial (Fin n) (Localization.Away a))) ⟶ S :=
-    Spec.map (α ≫ γ) ≫ hU.fromSpec
+  set ι : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away b)) ⟶ X := AlgebraicGeometry.Spec.map β ≫ hV.fromSpec with hι
+  set hYm : AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin n) (Localization.Away a))) ⟶ S :=
+    AlgebraicGeometry.Spec.map (α ≫ γ) ≫ hU.fromSpec
   set x₀ : PrimeSpectrum (Localization.Away b) :=
     ⟨(hV.primeIdealOf ⟨x, hxV⟩).asIdeal.map (algebraMap ↥Γ(X, V) (Localization.Away b)), hQBprime⟩
   have hιx : ι x₀ = x := by
-    have h1 : (Spec.map β).base x₀ = hV.primeIdealOf ⟨x, hxV⟩ := PrimeSpectrum.ext hQBq
-    change hV.fromSpec ((Spec.map β).base x₀) = x
+    have h1 : (AlgebraicGeometry.Spec.map β).base x₀ = hV.primeIdealOf ⟨x, hxV⟩ := PrimeSpectrum.ext hQBq
+    change hV.fromSpec ((AlgebraicGeometry.Spec.map β).base x₀) = x
     rw [h1]
     exact hV.fromSpec_primeIdealOf _
-  have hιopen : IsOpenImmersion ι := by
-    have : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  have hιopen : AlgebraicGeometry.IsOpenImmersion ι := by
+    have : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
     rw [hι]
     infer_instance
-  have hsq : ι ≫ f = Spec.map Φ' ≫ hYm := by
+  have hsq : ι ≫ f = AlgebraicGeometry.Spec.map Φ' ≫ hYm := by
     refine specMap_fromSpec_comp_eq_of_comp_eq f hU hV hVU (α ≫ γ) Φ' β (CommRingCat.hom_ext ?_)
     change Φ.comp ((MvPolynomial.C).comp (algebraMap ↥Γ(S, U) (Localization.Away a))) =
       (algebraMap ↥Γ(X, V) (Localization.Away b)).comp (f.appLE U V hVU).hom
     rw [hcomm, ← (f.appLE U V hVU).hom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_eq]
-  have hπft : LocallyOfFiniteType (Spec.map Φ') :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr hft
-  have : LocallyQuasiFinite (Spec.map Φ') :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)).mpr hqf
-  have hy : hYm ((Spec.map Φ') x₀) = f x :=
-    (congrArg (fun g : Spec (CommRingCat.of (Localization.Away b)) ⟶ S => g x₀) hsq).symm.trans
+  have hπft : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map Φ') :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr hft
+  have : AlgebraicGeometry.LocallyQuasiFinite (AlgebraicGeometry.Spec.map Φ') :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyQuasiFinite)).mpr hqf
+  have hy : hYm ((AlgebraicGeometry.Spec.map Φ') x₀) = f x :=
+    (congrArg (fun g : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away b)) ⟶ S => g x₀) hsq).symm.trans
       (congrArg (fun z : ↥X => f z) hιx)
-  exact ⟨_, _, ι, Spec.map Φ', hYm, x₀, hιopen, hιx,
+  exact ⟨_, _, ι, AlgebraicGeometry.Spec.map Φ', hYm, x₀, hιopen, hιx,
     smoothOfRelativeDimension_specMap_away_C_comp_fromSpec hU a n, hπft,
-    (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber).mp ((Spec.map Φ').quasiFiniteAt x₀),
+    (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber).mp ((AlgebraicGeometry.Spec.map Φ').quasiFiniteAt x₀),
     hsq, hy, purelyTranscendental_residueField_specMap_comp_fromSpec hU (α ≫ γ) _ Q hQp
-      (y₀ := (Spec.map Φ') x₀) (PrimeSpectrum.ext hQdef) hy hpt⟩
+      (y₀ := (AlgebraicGeometry.Spec.map Φ') x₀) (PrimeSpectrum.ext hQdef) hy hpt⟩
 
 /-- **The factorisation of Stacks 052E through affine space.** A morphism `f : X ⟶ S` locally of
 finite type whose fibre through `x` has local dimension `n` factors, on an open neighbourhood
@@ -375,11 +378,11 @@ finite type whose fibre through `x` has local dimension `n` factors, on an open 
 fibre, followed by a morphism `Y₀ ⟶ S` smooth of relative dimension `n`; and the residue field
 of `Y₀` at `π₀ x` is a purely transcendental extension of the residue field of `S` at `f x`. -/
 theorem exists_quasiFinite_over_affineSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) (n : ℕ)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (n : ℕ)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) :
-    ∃ (X₀ Y₀ : Scheme.{u}) (ι : X₀ ⟶ X) (π₀ : X₀ ⟶ Y₀) (hY : Y₀ ⟶ S) (x₀ : X₀),
-      IsOpenImmersion ι ∧ ι x₀ = x ∧ SmoothOfRelativeDimension n hY ∧
-      LocallyOfFiniteType π₀ ∧ IsIsolatedPoint (π₀.asFiber x₀) ∧
+    ∃ (X₀ Y₀ : AlgebraicGeometry.Scheme.{u}) (ι : X₀ ⟶ X) (π₀ : X₀ ⟶ Y₀) (hY : Y₀ ⟶ S) (x₀ : X₀),
+      AlgebraicGeometry.IsOpenImmersion ι ∧ ι x₀ = x ∧ AlgebraicGeometry.SmoothOfRelativeDimension n hY ∧
+      AlgebraicGeometry.LocallyOfFiniteType π₀ ∧ IsIsolatedPoint (π₀.asFiber x₀) ∧
       ι ≫ f = π₀ ≫ hY ∧
       ∃ hy : hY (π₀ x₀) = f x,
         letI : Algebra (S.residueField (f x)) (Y₀.residueField (π₀ x₀)) :=
@@ -392,3 +395,4 @@ theorem exists_quasiFinite_over_affineSpace
   exact exists_quasiFinite_over_affineSpace_of_isAffineOpen f x n hdim hU hV hVU hxU hxV
 
 end AlgebraicGeometry
+end Stacks

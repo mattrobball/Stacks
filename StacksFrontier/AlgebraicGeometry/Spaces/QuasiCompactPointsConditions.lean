@@ -82,15 +82,17 @@ condition on it is finiteness of the corresponding morphism of schemes.
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The two fibres above a point -/
@@ -114,7 +116,7 @@ abbrev relationFibre {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ F) (x : poi
 above `x` are both finite. -/
 @[stacks 03JV "part (1)"]
 def HasFiniteFibresOnEveryAffineEtaleChart (x : points B S hS F) : Prop :=
-  ∀ U : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+  ∀ U : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ φ : yoneda.obj U ⟶ F, IsEtale B S hS φ →
       (chartFibre B S hS F φ x).Finite ∧ (relationFibre B S hS F φ x).Finite
 
@@ -138,7 +140,7 @@ def HasMonomorphicFieldRepresentativeWithFiniteCharts (x : points B S hS F) : Pr
   ∃ p : FieldValuedPoint B S hS F,
     p.class B S hS F = x ∧
     Mono (fieldMorphism B S hS F p) ∧
-    ∀ U : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    ∀ U : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ φ : yoneda.obj U ⟶ F, IsEtale B S hS φ →
         IsFinite B S hS (pullback.fst (fieldMorphism B S hS F p) φ)
 
@@ -186,7 +188,7 @@ theorem EveryFieldRepresentativeIsQuasiCompact.hasQuasiCompactFieldRepresentativ
 the fibre of `|R| → |F|` above `x`, which condition (1) declares finite. -/
 theorem HasFiniteFibresOnEveryAffineEtaleChart.hasFiniteRelationFiber {x : points B S hS F}
     (h : HasFiniteFibresOnEveryAffineEtaleChart B S hS F x) (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : yoneda.obj U ⟶ F)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : yoneda.obj U ⟶ F)
     (hφ : IsEtale B S hS φ) (a b : points B S hS (yoneda.obj U))
     (ha : pointsMap B S hS (yoneda.obj U) φ a = x) :
     HasFiniteRelationFiber B S hS F U φ a b := by
@@ -198,3 +200,4 @@ theorem HasFiniteFibresOnEveryAffineEtaleChart.hasFiniteRelationFiber {x : point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

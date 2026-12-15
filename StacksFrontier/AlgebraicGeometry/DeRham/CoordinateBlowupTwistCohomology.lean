@@ -75,7 +75,7 @@ theorem appLE_tupleOpen {p : ℕ} (x : Fin (p + 1) → Fin n) (r : Γ(coordinate
 theorem ideal_tupleOpen {p : ℕ} (x : Fin (p + 1) → Fin n) :
     (coordinateExceptional R m n).ideal (tupleOpen R m n x) =
       Ideal.span {tupleGen R m n x} := by
-  rw [coordinateExceptional, exceptionalIdeal,
+  rw [coordinateExceptional, AlgebraicGeometry.exceptionalIdeal,
     Stacks.IdealSheaf.ideal_comap_appLE _ _ (Stacks.MoreMorphisms.topAffineOpen R m n)
       (tupleOpen R m n x) le_top, ideal_top_eq_span, Ideal.map_span]
   refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_)
@@ -108,12 +108,12 @@ theorem punctured_eq_basicOpen (hn : 0 < n) (j : Fin n) :
   refine ⟨fun hx => ?_, fun hx => ?_⟩
   · have hxj := punctured_le_chart R m n hn j hx
     rw [(coordinateBlowup R m n).mem_basicOpen _ x hxj,
-      germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
+      AlgebraicGeometry.germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
         (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) x hxj]
     exact (((coordinateAmbient R m n).mem_basicOpen (U := ⊤) _ _ trivial).1 hx).map _
   · have hxj : x ∈ chart R m n j := (coordinateBlowup R m n).basicOpen_le _ hx
     rw [(coordinateBlowup R m n).mem_basicOpen _ x hxj,
-      germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
+      AlgebraicGeometry.germ_blowUpChartMap (Stacks.MoreMorphisms.coordinateIdeal R m n)
         (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) x hxj] at hx
     exact ((coordinateAmbient R m n).mem_basicOpen (U := ⊤) _ _ trivial).2
       (isUnit_of_map_unit _ _ hx)
@@ -134,7 +134,7 @@ theorem puncturedEquiv_appLE (hn : 0 < n) (r : Γ(coordinateAmbient R m n, ⊤))
 /-- **The exceptional ideal is the unit ideal on `W₀`.** -/
 theorem ideal_puncturedAffine (hn : 0 < n) :
     (coordinateExceptional R m n).ideal (puncturedAffine R m n hn) = ⊤ := by
-  rw [coordinateExceptional, exceptionalIdeal,
+  rw [coordinateExceptional, AlgebraicGeometry.exceptionalIdeal,
     Stacks.IdealSheaf.ideal_comap_appLE _ _ (Stacks.MoreMorphisms.topAffineOpen R m n)
       (puncturedAffine R m n hn) le_top]
   refine Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _
@@ -377,7 +377,7 @@ section Cech
 
 open Stacks.CategoryTheory.CechComplex Stacks.Cohomology.CechSheaf
 open Stacks.Cohomology.Basis (res res_res res_id)
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- The `n` standard charts, indexed in the universe of the blowup. -/
 abbrev chartCover : ULift.{u} (Fin n) → (coordinateBlowup R m n).Opens :=
@@ -561,7 +561,7 @@ theorem isZero_rightDerived_twistSheaf (hn : 0 < n) (i : ℕ) (hi : i < n) (q : 
   have : IsEffectiveCartierDivisor (coordinateExceptional R m n ^ i) :=
     isEffectiveCartierDivisor_pow inferInstance i
   have : (divisorSheaf (coordinateExceptional R m n ^ i)).IsQuasicoherent :=
-    isQuasicoherent_of_isInvertible _
+    AlgebraicGeometry.isQuasicoherent_of_isInvertible _
   refine (Stacks.Cohomology.CechIso.cechHomologyIsoRightDerived (coordinateBlowup R m n) ⊤
     (chartCover R m n) (iSup_chartCover R m n hn)
     (fun r s => isAffineOpen_iInf_chart R m n (fun k => (s k).down)) _ q).isZero_iff.2 ?_

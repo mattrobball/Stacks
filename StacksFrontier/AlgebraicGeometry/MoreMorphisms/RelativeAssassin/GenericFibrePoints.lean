@@ -68,7 +68,7 @@ affine base the restricted morphism is affine and hence quasi-compact, as that t
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -87,11 +87,11 @@ private theorem range_subschemeι_reducedPointClosure {S : Scheme.{u}} (s : S) :
 
 /-- The reduced closed subscheme supported on the closure of a point is integral. -/
 private theorem isIntegral_reducedPointClosure {S : Scheme.{u}} (s : S) :
-    IsIntegral (reducedPointClosure s).subscheme := by
-  have : IsReduced (reducedPointClosure s).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    AlgebraicGeometry.IsIntegral (reducedPointClosure s).subscheme := by
+  have : AlgebraicGeometry.IsReduced (reducedPointClosure s).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have : IrreducibleSpace (reducedPointClosure s).subscheme := by
-    refine Scheme.IdealSheafData.irreducibleSpace_subscheme S _ ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme S _ ?_
     rw [range_subschemeι_reducedPointClosure]
     exact isIrreducible_singleton.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -112,7 +112,7 @@ private theorem exists_isGenericPoint_reducedPointClosure {S : Scheme.{u}} (s : 
 
 /-- An integral scheme has only finitely many weakly associated points, namely its generic
 point. -/
-private theorem schemeWeaklyAssociatedPoints_finite_of_isIntegral {Y : Scheme.{u}} [IsIntegral Y]
+private theorem schemeWeaklyAssociatedPoints_finite_of_isIntegral {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     (y : Y) : ∃ U : Y.Opens, y ∈ U ∧
       (Stacks.Divisors.schemeWeaklyAssociatedPoints Y ∩ (U : Set Y)).Finite := by
   refine ⟨⊤, Set.mem_univ y, ?_⟩
@@ -139,7 +139,7 @@ of every point lying above a generic point. -/
 private theorem exists_open_subset_flatLocus_of_isIntegral_base
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-    [IsIntegral S] (x : X) (hx : f x ∈ genericPoints S) :
+    [AlgebraicGeometry.IsIntegral S] (x : X) (hx : f x ∈ genericPoints S) :
     ∃ U : X.Opens, x ∈ U ∧ (U : Set X) ⊆ AlgebraicGeometry.flatLocus f F := by
   have hopen : IsOpen (AlgebraicGeometry.flatLocus f F) :=
     AlgebraicGeometry.isOpen_flatLocus_of_locallyOfFiniteType f F
@@ -205,9 +205,9 @@ private theorem mem_genericPoints_of_injective {A B : Type*} [TopologicalSpace A
 
 /-- The two projections of a fibre product of schemes agree after composing to the base. -/
 private theorem pullback_condition_apply {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (z : pullback (C := Scheme.{u}) f g) : f (pullback.fst f g z) = g (pullback.snd f g z) := by
+    (z : Limits.pullback (C := Scheme.{u}) f g) : f (pullback.fst f g z) = g (pullback.snd f g z) := by
   simpa [Scheme.Hom.comp_apply] using
-    congrArg (fun k : pullback (C := Scheme.{u}) f g ⟶ S => k z)
+    congrArg (fun k : Limits.pullback (C := Scheme.{u}) f g ⟶ S => k z)
       (Limits.pullback.condition (f := f) (g := g))
 
 /-- Let `m : W ⟶ X` be injective, lying over an injective `i : T ⟶ S` through `g : W ⟶ T`. A point
@@ -221,7 +221,7 @@ private theorem mem_genericPoints_fiber_of_injective {W X T S : Scheme.{u}} (f :
     (hz₀ : m (g.fiberι t z₀) = f.fiberι s e.val.val) (hE : ∀ z, z ⤳ z₀ → m (g.fiberι t z) ∈ E) :
     z₀ ∈ genericPoints (g.fiber t) := by
   have hbase (z : g.fiber t) : f (m (g.fiberι t z)) = s := by
-    rw [hcomm, g.apply_fiberι, hs]
+    rw [hcomm, (AlgebraicGeometry.Scheme.Hom.apply_fiberι g), hs]
   let ψ : g.fiber t → f.fiber s := fun z =>
     (f.fiberHomeo s).symm ⟨m (g.fiberι t z), hbase z⟩
   have hψι (z : g.fiber t) : f.fiberι s (ψ z) = m (g.fiberι t z) := by simp [ψ]
@@ -245,16 +245,16 @@ points of the fibres of `f` restricted to the image of `U ∩ closure {x'}` in t
 lie in the relative assassin of `F`. -/
 private theorem fiberι_mem_relativeAssassin_of_subset_flatLocus {X S T : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f] (i : T ⟶ S) [IsClosedImmersion i]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x' : pullback (C := Scheme.{u}) f i)
+    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x' : Limits.pullback (C := Scheme.{u}) f i)
     (hx' : x' ∈ Stacks.Divisors.relativeAssassin (pullback.snd f i)
       ((Scheme.Modules.pullback (pullback.fst f i)).obj F))
-    (U : (pullback (C := Scheme.{u}) f i).Opens)
-    (hU : (U : Set (pullback (C := Scheme.{u}) f i)) ⊆ AlgebraicGeometry.flatLocus
+    (U : (Limits.pullback (C := Scheme.{u}) f i).Opens)
+    (hU : (U : Set (Limits.pullback (C := Scheme.{u}) f i)) ⊆ AlgebraicGeometry.flatLocus
       (pullback.snd f i) ((Scheme.Modules.pullback (pullback.fst f i)).obj F))
     (ξ : X) (hξ : pullback.fst f i x' = ξ) (x : X)
     (η : genericPoints ((f.fiberι (f x)) ⁻¹' (Subtype.val ''
       (closureHomeomorph (pullback.fst f i) x' ξ hξ ''
-        (Subtype.val ⁻¹' (U : Set (pullback (C := Scheme.{u}) f i))))) : Set (f.fiber (f x)))) :
+        (Subtype.val ⁻¹' (U : Set (Limits.pullback (C := Scheme.{u}) f i))))) : Set (f.fiber (f x)))) :
     f.fiberι (f x) η.val.val ∈ Stacks.Divisors.relativeAssassin f F := by
   let f' := pullback.snd f i
   let j := pullback.fst f i
@@ -264,7 +264,7 @@ private theorem fiberι_mem_relativeAssassin_of_subset_flatLocus {X S T : Scheme
     dsimp [F']
     exact AlgebraicGeometry.SheafOfModules.pullback_isFiniteType j.toLRSHom.toShHom F
   let e := closureHomeomorph j x' ξ hξ
-  have hcond (z : pullback (C := Scheme.{u}) f i) : f (j z) = i (f' z) :=
+  have hcond (z : Limits.pullback (C := Scheme.{u}) f i) : f (j z) = i (f' z) :=
     pullback_condition_apply f i z
   let k := (reducedPointClosure x').subschemeι
   let g := k ≫ f'
@@ -275,7 +275,7 @@ private theorem fiberι_mem_relativeAssassin_of_subset_flatLocus {X S T : Scheme
   have hpη' : j a.val = f.fiberι (f x) η.val.val := hpη
   let t := f' a.val
   have hbase : i t = f x :=
-    (hcond a.val).symm.trans ((congrArg f hpη').trans (f.apply_fiberι _ _))
+    (hcond a.val).symm.trans ((congrArg f hpη').trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f _ _)))
   obtain ⟨y, hy⟩ : a.val ∈ Set.range k := by
     rw [range_subschemeι_reducedPointClosure]
     exact a.property
@@ -332,7 +332,7 @@ public theorem exists_open_closure_genericPoints_fibre_mem_relativeAssassin
   have : F'.IsFiniteType := by
     dsimp [F']
     exact AlgebraicGeometry.SheafOfModules.pullback_isFiniteType j.toLRSHom.toShHom F
-  have : IsIntegral T := isIntegral_reducedPointClosure (f ξ)
+  have : AlgebraicGeometry.IsIntegral T := isIntegral_reducedPointClosure (f ξ)
   obtain ⟨t₀, ht₀i, ht₀gen⟩ := exists_isGenericPoint_reducedPointClosure (f ξ)
   have ht₀ : t₀ ∈ genericPoints T := by
     simpa [genericPoints_eq_singleton] using ((genericPoint_spec T).eq ht₀gen).symm
@@ -345,7 +345,7 @@ public theorem exists_open_closure_genericPoints_fibre_mem_relativeAssassin
   obtain ⟨U, hx'U, hUflat⟩ :=
     exists_open_subset_flatLocus_of_isIntegral_base f' F' x' (by rwa [hxpoint])
   let e := closureHomeomorph j x' ξ hxj
-  refine ⟨e '' (Subtype.val ⁻¹' (U : Set (pullback (C := Scheme.{u}) f i))),
+  refine ⟨e '' (Subtype.val ⁻¹' (U : Set (Limits.pullback (C := Scheme.{u}) f i))),
     e.isOpenMap _ (U.is_open'.preimage continuous_subtypeVal),
     ⟨e ⟨x', subset_closure rfl⟩, ⟨x', subset_closure rfl⟩, hx'U, rfl⟩, ?_⟩
   rintro _ ⟨x, -, rfl⟩ η
@@ -384,7 +384,7 @@ private theorem exists_open_subset_image_of_isGenericPoint {Z Y : Scheme.{u}} (h
   obtain ⟨w₀, -⟩ : (⟨z₀, hz₀W⟩ : W.toScheme) ∈ Set.range (g.fiberι η') :=
     (g.range_fiberι η').ge hgz₀
   obtain ⟨V₁, hV₁ne, hV₁surj⟩ :=
-    exists_nonempty_open_surjective_baseChange g η' hη'gen ⟨w₀⟩
+    AlgebraicGeometry.exists_nonempty_open_surjective_baseChange g η' hη'gen ⟨w₀⟩
   refine ⟨V'.ι ''ᵁ V₁, ?_, ?_⟩
   · obtain ⟨y₁, hy₁⟩ := hV₁ne
     exact ⟨y₁.val, (V'.mem_ι_image_iff).mpr hy₁⟩
@@ -452,7 +452,7 @@ public theorem exists_open_forall_not_associatedPoints_fibre_subset {X Y : Schem
     rw [← hOeq] at hv
     exact (specializes_iff_mem_closure.mpr v.property).mem_open hOopen hv
   obtain ⟨V, hVne, hVimg⟩ :=
-    exists_open_subset_image_inter_closure f η hη x₀ (f.apply_fiberι η ξ) ⟨O, hOopen⟩ hx₀O
+    exists_open_subset_image_inter_closure f η hη x₀ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f η ξ)) ⟨O, hOopen⟩ hx₀O
   refine ⟨V, hVne, fun y hy => ?_⟩
   have hyimg : y ∈ f '' (Subtype.val '' V₀) := by
     rw [hV₀eq]

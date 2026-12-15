@@ -38,6 +38,7 @@ square of simplicial sets (`SSet.Subcomplex.BicartSq.isPushout`), and the inters
 initial subcomplex, so the pushout is a coproduct.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -45,6 +46,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits Simplicial
 
 namespace SSet.stdSimplex
+open scoped _root_.SSet _root_.SSet.stdSimplex
 
 variable (m n : ℕ)
 
@@ -114,71 +116,71 @@ def joinSnd : (⦋n⦌ : SimplexCategory) ⟶ ⦋m + n + 1⦌ :=
 
 /-- The union of the two complementary faces of `Δ[m + n + 1]`. -/
 def joinEnds : (Δ[m + n + 1] : SSet.{u}).Subcomplex :=
-  face (joinFstFinset m n) ⊔ face (joinSndFinset m n)
+  _root_.SSet.stdSimplex.face (joinFstFinset m n) ⊔ _root_.SSet.stdSimplex.face (joinSndFinset m n)
 
 /-- The first face is a copy of `Δ[m]`. -/
-def joinFstIso : (Δ[m] : SSet.{u}) ≅ (face (joinFstFinset m n) : SSet.{u}) :=
-  isoOfRepresentableBy (faceRepresentableBy _ _ (joinFstOrderIso m n))
+def joinFstIso : (Δ[m] : SSet.{u}) ≅ (_root_.SSet.stdSimplex.face (joinFstFinset m n) : SSet.{u}) :=
+  _root_.SSet.stdSimplex.isoOfRepresentableBy (_root_.SSet.stdSimplex.faceRepresentableBy _ _ (joinFstOrderIso m n))
 
 /-- The second face is a copy of `Δ[n]`. -/
-def joinSndIso : (Δ[n] : SSet.{u}) ≅ (face (joinSndFinset m n) : SSet.{u}) :=
-  isoOfRepresentableBy (faceRepresentableBy _ _ (joinSndOrderIso m n))
+def joinSndIso : (Δ[n] : SSet.{u}) ≅ (_root_.SSet.stdSimplex.face (joinSndFinset m n) : SSet.{u}) :=
+  _root_.SSet.stdSimplex.isoOfRepresentableBy (_root_.SSet.stdSimplex.faceRepresentableBy _ _ (joinSndOrderIso m n))
 
 /-- The isomorphism `joinFstIso` followed by the inclusion of the first face is the map of
 standard simplices induced by `joinFst`. -/
 @[reassoc]
 theorem joinFstIso_hom_ι :
-    (joinFstIso.{u} m n).hom ≫ (face (joinFstFinset m n)).ι = stdSimplex.map (joinFst m n) :=
+    (joinFstIso.{u} m n).hom ≫ (_root_.SSet.stdSimplex.face (joinFstFinset m n)).ι = _root_.SSet.stdSimplex.map (joinFst m n) :=
   rfl
 
 /-- The isomorphism `joinSndIso` followed by the inclusion of the second face is the map of
 standard simplices induced by `joinSnd`. -/
 @[reassoc]
 theorem joinSndIso_hom_ι :
-    (joinSndIso.{u} m n).hom ≫ (face (joinSndFinset m n)).ι = stdSimplex.map (joinSnd m n) :=
+    (joinSndIso.{u} m n).hom ≫ (_root_.SSet.stdSimplex.face (joinSndFinset m n)).ι = _root_.SSet.stdSimplex.map (joinSnd m n) :=
   rfl
 
 /-- The square of the two complementary faces, their intersection and their union is
 bicartesian in the lattice of subcomplexes of `Δ[m + n + 1]`. -/
 theorem joinBicartSq :
-    Subcomplex.BicartSq (⊥ : (Δ[m + n + 1] : SSet.{u}).Subcomplex)
-      (face (joinFstFinset m n)) (face (joinSndFinset m n)) (joinEnds m n) where
+    _root_.SSet.Subcomplex.BicartSq (⊥ : (Δ[m + n + 1] : SSet.{u}).Subcomplex)
+      (_root_.SSet.stdSimplex.face (joinFstFinset m n)) (_root_.SSet.stdSimplex.face (joinSndFinset m n)) (joinEnds m n) where
   sup_eq := rfl
   inf_eq := by
-    rw [face_inter_face, joinFstFinset_inf_joinSndFinset, face_empty]
+    rw [_root_.SSet.stdSimplex.face_inter_face, joinFstFinset_inf_joinSndFinset, _root_.SSet.stdSimplex.face_empty]
 
 /-- The two complementary faces of `Δ[m + n + 1]` exhibit their union as a pushout, the
 intersection being the initial subcomplex. -/
 theorem joinEnds_isPushout :
-    IsPushout (Subcomplex.homOfLE (joinBicartSq.{u} m n).le₁₂)
-      (Subcomplex.homOfLE (joinBicartSq.{u} m n).le₁₃)
-      (Subcomplex.homOfLE (joinBicartSq.{u} m n).le₂₄)
-      (Subcomplex.homOfLE (joinBicartSq.{u} m n).le₃₄) :=
+    IsPushout (_root_.SSet.Subcomplex.homOfLE (joinBicartSq.{u} m n).le₁₂)
+      (_root_.SSet.Subcomplex.homOfLE (joinBicartSq.{u} m n).le₁₃)
+      (_root_.SSet.Subcomplex.homOfLE (joinBicartSq.{u} m n).le₂₄)
+      (_root_.SSet.Subcomplex.homOfLE (joinBicartSq.{u} m n).le₃₄) :=
   (joinBicartSq m n).isPushout
 
 /-- The inclusion of the first face into the union of the two complementary faces, read on
 `Δ[m]`. -/
 def joinFstInclusion : (Δ[m] : SSet.{u}) ⟶ (joinEnds.{u} m n : SSet.{u}) :=
-  (joinFstIso m n).hom ≫ Subcomplex.homOfLE (joinBicartSq m n).le₂₄
+  (joinFstIso m n).hom ≫ _root_.SSet.Subcomplex.homOfLE (joinBicartSq m n).le₂₄
 
 /-- The inclusion of the second face into the union of the two complementary faces, read on
 `Δ[n]`. -/
 def joinSndInclusion : (Δ[n] : SSet.{u}) ⟶ (joinEnds.{u} m n : SSet.{u}) :=
-  (joinSndIso m n).hom ≫ Subcomplex.homOfLE (joinBicartSq m n).le₃₄
+  (joinSndIso m n).hom ≫ _root_.SSet.Subcomplex.homOfLE (joinBicartSq m n).le₃₄
 
 /-- The inclusion `joinFstInclusion` followed by the inclusion of `joinEnds` into
 `Δ[m + n + 1]` is the map of standard simplices induced by `joinFst`. -/
 @[reassoc]
 theorem joinFstInclusion_comp_ι :
-    joinFstInclusion.{u} m n ≫ (joinEnds m n).ι = stdSimplex.map (joinFst m n) := by
-  rw [joinFstInclusion, Category.assoc, Subcomplex.homOfLE_ι, joinFstIso_hom_ι]
+    joinFstInclusion.{u} m n ≫ (joinEnds m n).ι = _root_.SSet.stdSimplex.map (joinFst m n) := by
+  rw [joinFstInclusion, Category.assoc, _root_.SSet.Subcomplex.homOfLE_ι, joinFstIso_hom_ι]
 
 /-- The inclusion `joinSndInclusion` followed by the inclusion of `joinEnds` into
 `Δ[m + n + 1]` is the map of standard simplices induced by `joinSnd`. -/
 @[reassoc]
 theorem joinSndInclusion_comp_ι :
-    joinSndInclusion.{u} m n ≫ (joinEnds m n).ι = stdSimplex.map (joinSnd m n) := by
-  rw [joinSndInclusion, Category.assoc, Subcomplex.homOfLE_ι, joinSndIso_hom_ι]
+    joinSndInclusion.{u} m n ≫ (joinEnds m n).ι = _root_.SSet.stdSimplex.map (joinSnd m n) := by
+  rw [joinSndInclusion, Category.assoc, _root_.SSet.Subcomplex.homOfLE_ι, joinSndIso_hom_ι]
 
 /-- The union of the two complementary faces of `Δ[m + n + 1]` is nonempty. -/
 instance : SSet.Nonempty (joinEnds.{u} m n : SSet.{u}) :=
@@ -189,7 +191,7 @@ noncomputable def joinEndsDesc {Z : SSet.{u}} (a : (Δ[m] : SSet.{u}) ⟶ Z)
     (b : (Δ[n] : SSet.{u}) ⟶ Z) :
     (joinEnds.{u} m n : SSet.{u}) ⟶ Z :=
   (joinEnds_isPushout m n).desc ((joinFstIso m n).inv ≫ a) ((joinSndIso m n).inv ≫ b)
-    (Subcomplex.isInitialBot.hom_ext _ _)
+    (_root_.SSet.Subcomplex.isInitialBot.hom_ext _ _)
 
 /-- The morphism `joinEndsDesc m n a b` restricts to `a` on the first face. -/
 @[reassoc (attr := simp)]
@@ -247,3 +249,4 @@ theorem joinEndsHomEquiv_apply (Z : SSet.{u}) (φ : (joinEnds.{u} m n : SSet.{u}
 end SSet.stdSimplex
 
 end
+end Stacks

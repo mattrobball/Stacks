@@ -66,22 +66,24 @@ present in the last. The Tor-dimension conjunct of the module-side condition is
 * [The Stacks Project, Definition 20.48.1 (08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks 0DHY on an affine open of a general morphism of schemes.** Let `V ⊆ S` and
 `U ⊆ f⁻¹(V)` be affine opens, let `EU` be an object of `D(𝒪_U)` and let `𝕃` be an object of
@@ -99,10 +101,10 @@ This is the biconditional of which
 `AlgebraicGeometry.hasFiniteTorDimensionCanonical_of_hasTorAmplitudeOver_resLE` is the forward
 implication; neither flatness nor local finite presentation of `f` is used. -/
 public theorem exists_hasTorAmplitudeOver_resLE_iff_hasFiniteTorDimension
-    {V : S.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (EU : DerivedCategory U.toScheme.Modules) (𝕃 : DerivedCategory (ModuleCat.{u} Γ(X, U)))
     (eL : (derivedPullback hU.isoSpec.inv.toLRSHom.toShHom).obj EU ≅
-      (tilde.functor Γ(X, U)).mapDerivedCategory.obj 𝕃) :
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj 𝕃) :
     (∃ a b : ℤ, HasTorAmplitudeOver (f.resLE V U e) EU a b) ↔
       (letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
        HasFiniteTorDimension (PseudoCoherence.canonicalDerivedTensoringDatum Γ(S, V)).tensor
@@ -115,8 +117,8 @@ public theorem exists_hasTorAmplitudeOver_resLE_iff_hasFiniteTorDimension
     ⟨DerivedCategory.Q.objPreimage 𝕃, DerivedCategory.Q.objObjPreimageIso 𝕃⟩
   have eT : (derivedPullback hU.isoSpec.inv.toLRSHom.toShHom).obj EU ≅
       DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex M) :=
-    eL ≪≫ (tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eQ.symm ≪≫
-      (tilde.functor Γ(X, U)).mapDerivedCategoryFactors.app M
+    eL ≪≫ (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eQ.symm ≪≫
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategoryFactors.app M
   have eR : ((ModuleCat.restrictScalars
         (algebraMap Γ(S, V) Γ(X, U))).mapDerivedCategory.obj 𝕃) ≅
       DerivedCategory.Q.obj (((ModuleCat.restrictScalars
@@ -153,18 +155,18 @@ global sections on the spectrum, by
 public theorem nonempty_derivedPullback_isoSpec_iso_tilde_derivedSections
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Nonempty ((derivedPullback hU.isoSpec.inv.toLRSHom.toShHom).obj
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) ≅
-      (tilde.functor Γ(X, U)).mapDerivedCategory.obj ((derivedSectionsUnbounded X U).obj E)) := by
-  obtain ⟨e₁⟩ := hU.nonempty_iso_derivedTilde_derivedSectionsSpec E hE
-  obtain ⟨eΓ⟩ := hU.nonempty_iso_derivedSectionsSpec E
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) ≅
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj ((derivedSectionsUnbounded X U).obj E)) := by
+  obtain ⟨e₁⟩ := (AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hU E hE)
+  obtain ⟨eΓ⟩ := (AlgebraicGeometry.IsAffineOpen.nonempty_iso_derivedSectionsSpec hU E)
   refine ⟨Scheme.Modules.derivedPullbackObjIsoRestrictFunctor hU.isoSpec.inv _ ≪≫
-    (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e₁ ≪≫ ?_⟩
-  refine ?_ ≪≫ (tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eΓ
-  exact (Functor.mapDerivedCategoryCompIsoOfCompIso
-      (Scheme.Modules.restrictFunctorAdjCounitIso hU.isoSpec.inv)).app _ ≪≫
-    (Functor.mapDerivedCategoryId (Spec Γ(X, U)).Modules).app _
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e₁ ≪≫ ?_⟩
+  refine ?_ ≪≫ (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.mapIso eΓ
+  exact (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso hU.isoSpec.inv)).app _ ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryId (AlgebraicGeometry.Spec Γ(X, U)).Modules).app _
 
 /-- **Stacks 0DHY on an affine open of a general morphism of schemes, at the derived sections.**
 Let `f : X ⟶ S` be a morphism of schemes, let `E` be an object of `D(𝒪_X)` with quasi-coherent
@@ -183,9 +185,9 @@ not the ringed-space one of clause (1). -/
 public theorem exists_hasTorAmplitudeOver_resLE_iff_hasFiniteTorDimension_derivedSections
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {V : S.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V) :
+    {V : S.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V) :
     (∃ a b : ℤ, HasTorAmplitudeOver (f.resLE V U e)
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b) ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b) ↔
       (letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
        HasFiniteTorDimension (PseudoCoherence.canonicalDerivedTensoringDatum Γ(S, V)).tensor
          (PseudoCoherence.canonicalDerivedTensoringDatum Γ(S, V)).comparison
@@ -208,7 +210,7 @@ public def ChartTorSpellingsAgree (E : DerivedCategory X.Modules) (V : S.Opens) 
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f.base)) E U ↔
     ∃ a b : ℤ, HasTorAmplitudeOver (f.resLE V U e)
-      ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) a b
 
 /-- **The Tor-dimension crossing of clauses (2) and (3) of Stacks 0DI2.** On an
 affine open `U ⊆ f⁻¹(V)` with `V ⊆ S` affine, the sheaf-side Tor-dimension condition of
@@ -222,7 +224,7 @@ supplied by `AlgebraicGeometry.Scheme.Hom.chartTorSpellingsAgree`. -/
 public theorem chartHasFiniteTorDimension_iff_hasFiniteTorDimension_sections
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {V : S.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (hagree : ChartTorSpellingsAgree f E V U e) :
     ChartHasFiniteTorDimension f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
@@ -248,10 +250,10 @@ unconditional; the Tor-dimension conjunct is
 With `hagree` supplied by `AlgebraicGeometry.Scheme.Hom.chartTorSpellingsAgree`, this turns the
 sheaf-side implications into the three-way equivalence
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_tfae`. -/
-public theorem sectionsRelativelyPerfect_iff [Flat f] [LocallyOfFinitePresentation f]
+public theorem sectionsRelativelyPerfect_iff [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {V : S.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+    {V : S.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
     (hagree : ChartTorSpellingsAgree f E V U e) :
     SectionsRelativelyPerfect f E hV hU e ↔
       (RingedSpace.IsPseudoCoherent
@@ -265,3 +267,4 @@ public theorem sectionsRelativelyPerfect_iff [Flat f] [LocallyOfFinitePresentati
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

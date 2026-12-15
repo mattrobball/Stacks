@@ -82,6 +82,7 @@ condition (o), and these opens are pairwise disjoint, cover `S`, and are therefo
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -90,11 +91,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -141,12 +143,12 @@ theorem IsOpenCurvesLocus.of_points_of_isOpenCurvesLocus {P Q : ObjectProperty (
   obtain ⟨W, hW, hchar⟩ := hP G
   -- The open subspace `W` of the base is represented by an open subscheme `V` of the site.
   obtain ⟨V, j, hj, e, he⟩ : ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ G.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
     have key : ∀ (U' : BigFppfOver B integerBase hZ) (W' : Subfunctor (yoneda.obj U')),
         Space.IsOpenSubspace B integerBase hZ W' →
         ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ U'),
-          IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+          AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
           ∃ e : yoneda.obj V ≅ W'.toFunctor, e.hom ≫ W'.ι = yoneda.map j := by
       intro U' W' hW'
       let h := hW'.2.rep.isPullback (𝟙 (yoneda.obj U'))
@@ -156,7 +158,7 @@ theorem IsOpenCurvesLocus.of_points_of_isOpenCurvesLocus {P Q : ObjectProperty (
         asIso eMap, by simpa [eMap] using h.w⟩
     exact key G.base W hW
   -- The restriction of `G` to `V`, as a cartesian lift of `V ⟶ S`.
-  have hfib : (curvesProjectionOver B hZ).IsFiberedInGroupoids := (curvesFiberedCategory B
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)) := (curvesFiberedCategory B
       hZ).property
   obtain ⟨GV, φ, hφ⟩ := hfib.exists_lift j G rfl
   obtain ⟨i, hfac⟩ : ∃ i : GV.base ≅ V, φ.baseMap = i.hom ≫ j := by
@@ -176,7 +178,7 @@ theorem IsOpenCurvesLocus.of_points_of_isOpenCurvesLocus {P Q : ObjectProperty (
       Set.range (Space.pointsMap B integerBase hZ W.toFunctor W.ι) := by
     rw [hfactor]
     exact Space.range_pointsMap_comp_isIso B integerBase hZ (yoneda.mapIso i ≪≫ e).hom W.ι
-  have : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) := by
+  have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) := by
     rw [hfac, Functor.map_comp]
     infer_instance
   have hopenMap := Space.isOpenMap_pointsMap_yonedaMap_of_etale B integerBase hZ φ.baseMap
@@ -333,7 +335,7 @@ into `Ω_g`: the base change of `Curves_g ⊂ Curves^{h0,1}` along `S → Curves
 and closed subscheme `Ω_g`, and these partition `S`. -/
 theorem curvesGenus_decomposition_of (G : CurveFamily B hZ) (hG : IsH01CurveFamily B hZ G) :
     ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         (⋃ g, Ω g) = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsGenusCurveFamily B hZ g F ↔
@@ -342,7 +344,7 @@ theorem curvesGenus_decomposition_of (G : CurveFamily B hZ) (hG : IsH01CurveFami
   have hR := isFiniteLocallyFreeOnSite_firstHigherDirectImage_of h2 hG
   let Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj) :=
     fun g => Space.rankLocus (G.firstDirectImage B hZ) g
-  have hdisj : Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) := fun g g' hne =>
+  have hdisj : _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) := fun g g' hne =>
     Set.disjoint_left.mpr fun s hs hs' => hne (Space.eq_of_mem_rankLocus_of_mem_rankLocus hs hs')
   have hcov : (⋃ g, Ω g) = Set.univ :=
     Set.eq_univ_of_forall fun s => Set.mem_iUnion.mpr (Space.exists_mem_rankLocus hR s)
@@ -391,7 +393,7 @@ theorem curvesGenus_isOpenSubstack_and_factors_iff_and_decomposition_of :
           IsGenusCurveFamily B hZ g (y.obj (Over.mk (𝟙 U.left))))) ∧
     ∀ G : CurveFamily B hZ, IsH01CurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsGenusCurveFamily B hZ g F ↔
@@ -411,8 +413,8 @@ section Comparison071N
 
 variable
   (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-    (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (_hsep : IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (_hsep : AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
     (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
     (k : ℕ),
     have := Space.hasInjectiveResolutions_modules B integerBase hZ (yoneda.obj T')
@@ -425,12 +427,12 @@ variable
           (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
       (Space.representedAssociatedModule B integerBase hZ T
           (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-        (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
+        (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
           k).obj F)))
   {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-  (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
   (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
   (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
   (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -449,7 +451,7 @@ theorem nonempty_firstHigherDirectImage_curveFamilyOfSchemeMorphism_iso_of :
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim)) ≅
       (Space.representedAssociatedModule B integerBase hZ W
           (isAlgebraicSpace_yoneda B integerBase hZ W)).obj
-        (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
+        (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived
           1).obj
           (SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj T).ringCatSheaf))) := by
   have := hproper
@@ -480,7 +482,7 @@ with the rank kept, `AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOfRank_asso
 read on the small étale site of the represented algebraic space through
 `AlgebraicGeometry.Space.isFiniteLocallyFreeOfRank_representedSmallEtaleModule_iff`. -/
 theorem isFiniteLocallyFreeOfRank_firstHigherDirectImage_curveFamilyOfSchemeMorphism_genus_of
-    (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k)) :
+    (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k)) :
     RingedSite.IsFiniteLocallyFreeOfRank
       (Space.smallEtaleRingedSite B integerBase hZ
         (schemeSpace (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep
@@ -512,10 +514,10 @@ variable
     (hpush : ∀ X : CurveFamily B hZ, CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X)
   {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-  (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-  (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (k : Type u) [Field k] (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+  (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
   (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
   (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
   (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -575,8 +577,8 @@ This is `isGenusCurveFamily_curveFamilyOfSchemeMorphism_iff_of` with its rank in
 Stacks 071N, the input `h071N`). -/
 theorem isGenusCurveFamily_curveFamilyOfSchemeMorphism_iff_of_rightDerivedComparison
     (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (_hsep : IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hsep : AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
       (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
       (k : ℕ),
       have := Space.hasInjectiveResolutions_modules B integerBase hZ (yoneda.obj T')
@@ -589,7 +591,7 @@ theorem isGenusCurveFamily_curveFamilyOfSchemeMorphism_iff_of_rightDerivedCompar
             (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
         (Space.representedAssociatedModule B integerBase hZ T
             (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-          (((Scheme.Modules.pushforward
+          (((AlgebraicGeometry.Scheme.Modules.pushforward
             ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived k).obj F)))
     (n : ℕ) :
     IsGenusCurveFamily B hZ n
@@ -611,3 +613,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

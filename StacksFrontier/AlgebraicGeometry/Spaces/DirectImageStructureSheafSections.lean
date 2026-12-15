@@ -48,16 +48,18 @@ commutes with the transported operations.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The étale scheme chart of `X` lying over `X ×_Y V` attached to an étale scheme chart of
@@ -179,7 +181,7 @@ theorem chartProjection_chartOverBaseChange_baseChangeChartOfOver (f : X ⟶ Y)
   have hid : ∀ x, ((StructuredArrow.proj (op (chartBaseChange B S hS f V))
       (comparisonFunctor B S hS X).op ⋙ (structureSetSheaf B S hS X).obj).map
         (toChartOverBaseChange B S hS f V j)) x = x := fun x => by
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 j.right.unop.obj.left)).op).hom x = x
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 j.right.unop.obj.left)).op).hom x = x
     simp only [CategoryTheory.Functor.map_id, op_id]
     rfl
   refine (chartProjection_app_apply B S hS f V _ a).trans ?_
@@ -200,22 +202,22 @@ theorem globalFunctionsToDirectImage_directImageToGlobalFunctions (f : X ⟶ Y)
 `X ×_Y V`**, as rings, the sections of the direct image carrying the ring structure transported
 from the structure sheaf of `X`. -/
 noncomputable def directImageGlobalFunctionsEquiv (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
-    letI := ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
+    letI := CategoryTheory.Sheaf.ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
     (directImageSections B S hS f V).obj (structureSetSheaf B S hS X) ≃+*
       globalFunctions B S hS (chartBaseChange B S hS f V).obj.left.obj :=
-  letI := ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
+  letI := CategoryTheory.Sheaf.ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
   { toFun := directImageToGlobalFunctions B S hS f V
     invFun := globalFunctionsToDirectImage B S hS f V
     left_inv := globalFunctionsToDirectImage_directImageToGlobalFunctions B S hS f V
     right_inv := directImageToGlobalFunctions_globalFunctionsToDirectImage B S hS f V
     map_mul' := fun a b => Subtype.ext (funext fun φ =>
-      (ringMulObj_naturality (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.ringMulObj_naturality (structureRingSheaf B S hS X)
         (chartProjection B S hS f V (chartOverBaseChange B S hS f V φ.unop)) a b).trans
-        (sectionsFunctor_map_ringMulHom (structureRingSheaf B S hS X) _ _ _))
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (structureRingSheaf B S hS X) _ _ _))
     map_add' := fun a b => Subtype.ext (funext fun φ =>
-      (ringAddObj_naturality (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.ringAddObj_naturality (structureRingSheaf B S hS X)
         (chartProjection B S hS f V (chartOverBaseChange B S hS f V φ.unop)) a b).trans
-        (sectionsFunctor_map_ringAddHom (structureRingSheaf B S hS X) _ _ _)) }
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (structureRingSheaf B S hS X) _ _ _)) }
 
 /-- The isomorphism of `AlgebraicGeometry.Space.directImageGlobalFunctionsEquiv` reads a section
 on an étale chart of `X ×_Y V` as its projection to the attached chart of `X`. -/
@@ -266,7 +268,7 @@ theorem bijective_structureSharp_app_iff (f : X ⟶ Y) (V : SmallEtale B S hS Y.
       Function.Bijective (pullbackToGlobalFunctions B S hS (chartBaseChange B S hS f V).obj.left
         ((SmallEtale.toOver B S hS Y.obj).obj V)
         ((spacesBaseChange B S hS f).projection.app ((comparisonFunctor B S hS Y).obj V))) := by
-  let := ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
+  let := CategoryTheory.Sheaf.ringObjRing (structureRingSheaf B S hS X) (directImageSections B S hS f V)
   have hfun : ⇑(pullbackToGlobalFunctions B S hS (chartBaseChange B S hS f V).obj.left
         ((SmallEtale.toOver B S hS Y.obj).obj V)
         ((spacesBaseChange B S hS f).projection.app ((comparisonFunctor B S hS Y).obj V))) =
@@ -284,7 +286,7 @@ affine source, the regular functions on `V` are the global functions of `X ×_Y 
 sheaves is an isomorphism once it is bijective on affine charts. -/
 theorem isIso_structureSharp_of_isAffine (f : X ⟶ Y)
     (h : ∀ V : SmallEtale B S hS Y.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) →
       Function.Bijective (pullbackToGlobalFunctions B S hS (chartBaseChange B S hS f V).obj.left
         ((SmallEtale.toOver B S hS Y.obj).obj V)
         ((spacesBaseChange B S hS f).projection.app ((comparisonFunctor B S hS Y).obj V)))) :
@@ -299,7 +301,7 @@ theorem isIso_structureSharp_of_isAffine (f : X ⟶ Y)
   refine Functor.IsCoverDense.iso_of_restrict_iso (G := AffineEtale.inclusion B S hS Y.obj)
     (structureSharp B S hS f) ?_
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun U => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj U.unop.obj)) := U.unop.property
   exact (ConcreteCategory.isIso_iff_bijective _).2
     ((bijective_structureSharp_app_iff B S hS f U.unop.obj).2 (h U.unop.obj this))
@@ -317,3 +319,4 @@ theorem isIso_structureSharp (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

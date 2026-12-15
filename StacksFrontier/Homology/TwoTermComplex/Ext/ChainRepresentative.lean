@@ -45,6 +45,7 @@ through `p`. The cycle-lifting lemma `exists_preimage_of_d_apply_eq_zero` provid
 input for that descent.
 -/
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace TwoTermComplexExt
@@ -465,3 +466,4 @@ theorem exists_hom_Q_map_eq_of_comp_canonical
   exact (cancel_epi (DerivedCategory.Q.map P.p)).mp key
 
 end TwoTermComplexExt
+end Stacks

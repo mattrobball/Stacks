@@ -31,60 +31,62 @@ composite `T' ⟶ Spec(A/J) ⟶ Spec A` factors through the closed immersion `Sp
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- A point of `Spf A` over an affine object, as a morphism out of the sheafified representable,
 comes from a morphism of the site to a stage. -/
 theorem exists_stage_hom (hA : TopologicalRing.IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (y : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (y : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D) :
     ∃ (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
       (g : T ⟶ D.stageObj J),
-      y = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+      y = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
         formalSpectrumInclusion D (OrderDual.toDual J) := by
   let Jt := BigFppfOver.topology B S hS
   have : Jt.Subcanonical := bigFppfOver_subcanonical B S hS
   obtain ⟨J, x', hx'⟩ := exists_factor_formalSpectrumInclusion hA D T
-    (uliftYonedaEquiv.symm (Sheaf.sectionEquiv Jt y))
+    (uliftYonedaEquiv.symm (CategoryTheory.Sheaf.sectionEquiv Jt y))
   let e' := uliftYonedaEquiv x'
   obtain ⟨g, hg⟩ : ∃ g : T ⟶ D.stageObj (OrderDual.ofDual J),
-      (Sheaf.sheafifiedYoneda Jt).map g = (Sheaf.sectionEquiv Jt).symm e' :=
-    ⟨(Sheaf.sheafifiedYoneda Jt).preimage _, (Sheaf.sheafifiedYoneda Jt).map_preimage _⟩
+      (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map g = (CategoryTheory.Sheaf.sectionEquiv Jt).symm e' :=
+    ⟨(CategoryTheory.Sheaf.sheafifiedYoneda Jt).preimage _, (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map_preimage _⟩
   refine ⟨OrderDual.ofDual J, g, ?_⟩
-  apply (Sheaf.sectionEquiv Jt).injective
+  apply (CategoryTheory.Sheaf.sectionEquiv Jt).injective
   have h1 := congrArg uliftYonedaEquiv hx'
   rw [Equiv.apply_symm_apply] at h1
-  change Sheaf.sectionEquiv Jt y = (formalSpectrumInclusion D J).hom.app _ e' at h1
-  have h2 : Sheaf.sectionEquiv Jt ((Sheaf.sheafifiedYoneda Jt).map g) = e' := by
+  change CategoryTheory.Sheaf.sectionEquiv Jt y = (formalSpectrumInclusion D J).hom.app _ e' at h1
+  have h2 : CategoryTheory.Sheaf.sectionEquiv Jt ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).map g) = e' := by
     rw [hg]
     exact Equiv.apply_symm_apply _ _
-  exact (h1.trans (congrArg _ h2.symm)).trans (Sheaf.sectionEquiv_comp Jt _ _).symm
+  exact (h1.trans (congrArg _ h2.symm)).trans (CategoryTheory.Sheaf.sectionEquiv_comp Jt _ _).symm
 
 /-- The stage `Spec(A/J) ⟶ Spf A` of a formal spectrum, out of the sheafified representable of
 the stage object. -/
 abbrev stageIncl (D : QuotientSystem B S hS A)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (D.stageObj J) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (D.stageObj J) ⟶
       formalSpectrum D :=
   formalSpectrumInclusion D (OrderDual.toDual J)
 
 /-- The closed immersion `Spec(A/J) ⟶ Spec A` out of the scheme of a stage. -/
 abbrev stageQuotientSpecMap (D : QuotientSystem B S hS A)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    (BigFppfOver.toScheme B S hS).obj (D.stageObj J) ⟶ Spec (.of A) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val))
+    (BigFppfOver.toScheme B S hS).obj (D.stageObj J) ⟶ AlgebraicGeometry.Spec (.of A) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val))
 
 /-- A point of `Spf A` over `T` given by a morphism
 `g` to the stage `Spec(A/J)` restricts along `h : T' ⟶ T` to a point factoring through the stage
@@ -95,8 +97,8 @@ theorem stage_factor_iff (hA : TopologicalRing.IsWeaklyAdmissible A)
     (J L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (g : T ⟶ D.stageObj J) (h : T' ⟶ T) :
     (∃ z : T' ⟶ D.stageObj L,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫ stageIncl D L =
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (h ≫ g) ≫ stageIncl D J) ↔
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫ stageIncl D L =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (h ≫ g) ≫ stageIncl D J) ↔
       ∃ l : (BigFppfOver.toScheme B S hS).obj T' ⟶
           (BigFppfOver.toScheme B S hS).obj (D.stageObj L),
         l ≫ stageQuotientSpecMap D L =
@@ -104,7 +106,7 @@ theorem stage_factor_iff (hA : TopologicalRing.IsWeaklyAdmissible A)
   let Jt := BigFppfOver.topology B S hS
   have : Jt.Subcanonical := bigFppfOver_subcanonical B S hS
   let q := BigFppfOver.toScheme B S hS
-  let F := Sheaf.sheafifiedYoneda Jt
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda Jt
   let M : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
     ⟨J.val ⊓ L.val,
         TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right J.property L.property.1⟩
@@ -115,18 +117,18 @@ theorem stage_factor_iff (hA : TopologicalRing.IsWeaklyAdmissible A)
   have : Mono (stageQuotientSpecMap D M) := by
     have := _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom
       (Ideal.Quotient.mk M.val)) Ideal.Quotient.mk_surjective
-    change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk M.val)))
+    change Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk M.val)))
     infer_instance
   let tJ : D.stageObj J ⟶ D.stageObj M := (BigAffineFppf.inclusion B S hS).map
     (D.transition hMJ)
   let tL : D.stageObj L ⟶ D.stageObj M := (BigAffineFppf.inclusion B S hS).map
     (D.transition hML)
   have hsJ : q.map tJ ≫ stageQuotientSpecMap D M = stageQuotientSpecMap D J := by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
   have hsL : q.map tL ≫ stageQuotientSpecMap D M = stageQuotientSpecMap D L := by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
   have hiJ : F.map tJ ≫ stageIncl D M = stageIncl D J := sheafifiedYoneda_map_transition D hMJ
   have hiL : F.map tL ≫ stageIncl D M = stageIncl D L := sheafifiedYoneda_map_transition D hML
   have key : ∀ (a : T' ⟶ D.stageObj J) (b : T' ⟶ D.stageObj L),
@@ -148,3 +150,4 @@ theorem stage_factor_iff (hA : TopologicalRing.IsWeaklyAdmissible A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

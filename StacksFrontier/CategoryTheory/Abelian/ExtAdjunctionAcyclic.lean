@@ -72,7 +72,7 @@ universe t t' w w' v v' u u'
 
 namespace Stacks.ExtAdjunction
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   {D : Type u'} [Category.{v'} D] [Abelian D]
@@ -177,11 +177,11 @@ omit [HasExt C] [HasExt D] in
 `R` keeps such a sequence short exact.** This is part (2) of [Stacks, Tag 015D], the middle term
 of the sequence being injective and hence acyclic. -/
 public lemma rightAcyclic_shortExact_map_of_injective (S : ShortComplex D) (hS : S.ShortExact)
-    (h₁ : R.rightAcyclic S.X₁) (h₂ : Injective S.X₂) :
-    R.rightAcyclic S.X₃ ∧ (S.map R).ShortExact :=
+    (h₁ : (CategoryTheory.Functor.rightAcyclic R S.X₁)) (h₂ : Injective S.X₂) :
+    (CategoryTheory.Functor.rightAcyclic R S.X₃) ∧ (S.map R).ShortExact :=
   have := h₂
-  (R.rightAcyclic_and_shortExact_map_of_shortExact S hS).2.1 h₁
-    (Functor.rightAcyclic_of_injective R S.X₂)
+  ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact R S hS)).2.1 h₁
+    (CategoryTheory.Functor.rightAcyclic_of_injective R S.X₂)
 
 end Acyclic
 
@@ -196,11 +196,11 @@ variable [PreservesFiniteLimits R]
 `Stacks.ExtAdjunction.mapExtAddHom_bijective_of_acyclicClass` by [Stacks, Tag 015D]. -/
 public lemma mapExtAddHom_bijective_of_rightAcyclic
     [HasDerivedCategory.{t} D] [HasDerivedCategory.{t'} C] (A B : C)
-    (hB : IsIso (adj.unit.app B)) (hLB : R.rightAcyclic (L.obj B)) (n : ℕ) :
+    (hB : IsIso (adj.unit.app B)) (hLB : (CategoryTheory.Functor.rightAcyclic R (L.obj B))) (n : ℕ) :
     Function.Bijective
       (L.mapExtAddHom A B n : Ext.{w} A B n → Ext.{w'} (L.obj A) (L.obj B) n) :=
-  mapExtAddHom_bijective_of_acyclicClass adj R.rightAcyclic
-    (fun _ hI ↦ have := hI; Functor.rightAcyclic_of_injective R _)
+  mapExtAddHom_bijective_of_acyclicClass adj (CategoryTheory.Functor.rightAcyclic R)
+    (fun _ hI ↦ have := hI; CategoryTheory.Functor.rightAcyclic_of_injective R _)
     rightAcyclic_shortExact_map_of_injective A B hB hLB n
 
 /-- **`Stacks.ExtAdjunction.mapExtAddHom_bijective_of_rightAcyclic` with acyclicity spelled as a

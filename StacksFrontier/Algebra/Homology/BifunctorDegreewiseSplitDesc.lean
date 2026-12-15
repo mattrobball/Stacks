@@ -37,9 +37,11 @@ degree reasons.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section DescOfSection
 
@@ -54,9 +56,9 @@ def descOfSection : B ⟶ M where
   f k := s k ≫ φ.f k
   comm' i j _ := by
     calc (s i ≫ φ.f i) ≫ M.d i j = s i ≫ A.d i j ≫ P.f j ≫ s j ≫ φ.f j := by
-          rw [hφ j, Category.assoc, Hom.comm]
+          rw [hφ j, Category.assoc, _root_.HomologicalComplex.Hom.comm]
       _ = B.d i j ≫ s j ≫ φ.f j := by
-          rw [← Hom.comm_assoc, reassoc_of% (hs i)]
+          rw [← _root_.HomologicalComplex.Hom.comm_assoc, reassoc_of% (hs i)]
 
 /-- The components of `descOfSection P s hs φ hφ` are `s^k ≫ φ^k`. -/
 theorem descOfSection_f (k : ι) : (descOfSection P s hs φ hφ).f k = s k ≫ φ.f k :=
@@ -71,7 +73,7 @@ theorem comp_descOfSection : P ≫ descOfSection P s hs φ hφ = φ := by
 include hs in
 /-- A morphism of complexes with degreewise sections is an epimorphism. -/
 theorem epi_of_section : Epi P :=
-  epi_of_epi_f P fun k => (IsSplitEpi.mk' ⟨s k, hs k⟩).epi
+  _root_.HomologicalComplex.epi_of_epi_f P fun k => (IsSplitEpi.mk' ⟨s k, hs k⟩).epi
 
 end DescOfSection
 
@@ -84,34 +86,34 @@ variable {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
   (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂)
   (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms] [∀ X₁, (F.obj X₁).PreservesZeroMorphisms]
   (c : ComplexShape J) [TotalComplexShape c₁ c₂ c] [DecidableEq J]
-  [HasMapBifunctor K₁ K₂ F c] [HasMapBifunctor L₁ L₂ F c]
+  [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ F c] [_root_.HomologicalComplex.HasMapBifunctor L₁ L₂ F c]
   (s₁ : ∀ i, L₁.X i ⟶ K₁.X i) (s₂ : ∀ i, L₂.X i ⟶ K₂.X i)
 
 /-- **The sections of a map of total complexes** assembled from degreewise sections `s₁`, `s₂`
 of `f₁` and `f₂`: on the summand `F(L₁^{i₁}, L₂^{i₂})` it is `F(s₁, s₂)` followed by the inclusion
 of `F(K₁^{i₁}, K₂^{i₂})`. -/
 def mapBifunctorMapSection (j : J) :
-    (mapBifunctor L₁ L₂ F c).X j ⟶ (mapBifunctor K₁ K₂ F c).X j :=
-  mapBifunctorDesc fun i₁ i₂ h => (F.map (s₁ i₁)).app (L₂.X i₂) ≫
-    (F.obj (K₁.X i₁)).map (s₂ i₂) ≫ ιMapBifunctor K₁ K₂ F c i₁ i₂ j h
+    (_root_.HomologicalComplex.mapBifunctor L₁ L₂ F c).X j ⟶ (_root_.HomologicalComplex.mapBifunctor K₁ K₂ F c).X j :=
+  _root_.HomologicalComplex.mapBifunctorDesc fun i₁ i₂ h => (F.map (s₁ i₁)).app (L₂.X i₂) ≫
+    (F.obj (K₁.X i₁)).map (s₂ i₂) ≫ _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ F c i₁ i₂ j h
 
 /-- On the summand `F(L₁^{i₁}, L₂^{i₂})`, `mapBifunctorMapSection F c s₁ s₂` is `F(s₁, s₂)`
 followed by the inclusion of `F(K₁^{i₁}, K₂^{i₂})`. -/
 @[reassoc (attr := simp)]
 theorem ι_mapBifunctorMapSection (i₁ : I₁) (i₂ : I₂) (j : J)
     (h : ComplexShape.π c₁ c₂ c (i₁, i₂) = j) :
-    ιMapBifunctor L₁ L₂ F c i₁ i₂ j h ≫ mapBifunctorMapSection F c s₁ s₂ j =
+    _root_.HomologicalComplex.ιMapBifunctor L₁ L₂ F c i₁ i₂ j h ≫ mapBifunctorMapSection F c s₁ s₂ j =
       (F.map (s₁ i₁)).app (L₂.X i₂) ≫ (F.obj (K₁.X i₁)).map (s₂ i₂) ≫
-        ιMapBifunctor K₁ K₂ F c i₁ i₂ j h :=
-  ι_mapBifunctorDesc _ _ _ _
+        _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ F c i₁ i₂ j h :=
+  _root_.HomologicalComplex.ι_mapBifunctorDesc _ _ _ _
 
 /-- Degreewise sections of `f₁` and `f₂` give degreewise sections of the map of total
 complexes. -/
 theorem mapBifunctorMapSection_comp (hs₁ : ∀ i, s₁ i ≫ f₁.f i = 𝟙 _)
     (hs₂ : ∀ i, s₂ i ≫ f₂.f i = 𝟙 _) (j : J) :
-    mapBifunctorMapSection F c s₁ s₂ j ≫ (mapBifunctorMap f₁ f₂ F c).f j = 𝟙 _ := by
+    mapBifunctorMapSection F c s₁ s₂ j ≫ (_root_.HomologicalComplex.mapBifunctorMap f₁ f₂ F c).f j = 𝟙 _ := by
   ext i₁ i₂ h
-  rw [ι_mapBifunctorMapSection_assoc, ι_mapBifunctorMap, Category.comp_id,
+  rw [ι_mapBifunctorMapSection_assoc, _root_.HomologicalComplex.ι_mapBifunctorMap, Category.comp_id,
     NatTrans.naturality_assoc, ← NatTrans.comp_app_assoc, ← Functor.map_comp, hs₁,
     ← Functor.map_comp_assoc, hs₂]
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
@@ -121,11 +123,11 @@ sections, acts on the summand `F(K₁^{i₁}, K₂^{i₂})` by `F(f₁ ∘ s₁,
 @[reassoc]
 theorem ι_mapBifunctorMap_f_comp_mapBifunctorMapSection (i₁ : I₁) (i₂ : I₂) (j : J)
     (h : ComplexShape.π c₁ c₂ c (i₁, i₂) = j) :
-    ιMapBifunctor K₁ K₂ F c i₁ i₂ j h ≫ (mapBifunctorMap f₁ f₂ F c).f j ≫
+    _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ F c i₁ i₂ j h ≫ (_root_.HomologicalComplex.mapBifunctorMap f₁ f₂ F c).f j ≫
         mapBifunctorMapSection F c s₁ s₂ j =
       (F.map (f₁.f i₁ ≫ s₁ i₁)).app (K₂.X i₂) ≫ (F.obj (K₁.X i₁)).map (f₂.f i₂ ≫ s₂ i₂) ≫
-        ιMapBifunctor K₁ K₂ F c i₁ i₂ j h := by
-  rw [ι_mapBifunctorMap_assoc, ι_mapBifunctorMapSection, NatTrans.naturality_assoc,
+        _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ F c i₁ i₂ j h := by
+  rw [_root_.HomologicalComplex.ι_mapBifunctorMap_assoc, ι_mapBifunctorMapSection, NatTrans.naturality_assoc,
     ← NatTrans.comp_app_assoc, ← Functor.map_comp, ← Functor.map_comp_assoc]
 
 end MapBifunctor
@@ -134,7 +136,7 @@ end HomologicalComplex
 
 namespace StacksDraft.StupidTruncation
 
-open HomologicalComplex ComplexShape
+open HomologicalComplex _root_.HomologicalComplex ComplexShape
 
 section TruncLE
 
@@ -240,3 +242,4 @@ theorem epi_mapBifunctorMap_πStupidTrunc :
 end TruncLE
 
 end StacksDraft.StupidTruncation
+end Stacks

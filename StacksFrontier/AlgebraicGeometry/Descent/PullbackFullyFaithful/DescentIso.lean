@@ -37,13 +37,15 @@ change of a morphism.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
-variable {S X : Scheme.{u}} {a : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
 
 section ActOnMap
 
@@ -131,7 +133,7 @@ end ActOnMap
 
 namespace PullbackFunctor
 
-variable {S' X' : Scheme.{u}} {a' : X' ⟶ S'} {h : S' ⟶ S} {f : X' ⟶ X}
+variable {S' X' : AlgebraicGeometry.Scheme.{u}} {a' : X' ⟶ S'} {h : S' ⟶ S} {f : X' ⟶ X}
   {comm : f ≫ a = a' ≫ h} (P : PullbackFunctor a a' h f comm)
   (D : DescentData (fun _ : Unit ↦ a))
 
@@ -163,3 +165,4 @@ lemma map_objIso_fst {D E : DescentData (fun _ : Unit ↦ a)} (g : D ⟶ E) :
 end PullbackFunctor
 
 end AlgebraicGeometry.DescentData
+end Stacks

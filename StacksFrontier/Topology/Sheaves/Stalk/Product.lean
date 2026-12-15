@@ -60,6 +60,7 @@ many places, and `T` is infinite by `infinite_tails`.
 
 @[expose] public section
 
+namespace Stacks
 open TopCat TopologicalSpace CategoryTheory Opposite Filter
 
 noncomputable section
@@ -149,7 +150,7 @@ def tailSetoid : Setoid (ℕ → Fin 2) where
         exact hn (h.1.trans h.2) }
 
 /-- The set of tails `T = {0,1}^ℕ / ~tail`. -/
-abbrev Tails : Type := Quotient tailSetoid
+abbrev Tails : Type := _root_.Quotient tailSetoid
 
 /-! ## Part (2): the stalk can be empty -/
 
@@ -313,7 +314,7 @@ theorem statement3_surjects_onto_tails
   -- build a section over ⊤ whose tauSeq equals b exactly
   let s : ∀ _y : (⊤ : Opens X), Fin 2 :=
     fun y => if h : ∃ k, xseq k = (y : X) then b h.choose else 0
-  have hxtop : x ∈ (⊤ : Opens X) := trivial
+  have hxtop : x ∈ (⊤ : Opens X) := _root_.trivial
   refine ⟨P.germ (⊤ : Opens X) x hxtop s, ?_⟩
   rw [hτ]
   apply Quotient.sound
@@ -321,11 +322,12 @@ theorem statement3_surjects_onto_tails
   have heqseq : tauSeq xseq (⊤ : Opens X) s = b := by
     funext n
     simp only [tauSeq]
-    rw [dite_eq_left (show xseq n ∈ (⊤ : Opens X) from trivial)]
-    have hex : ∃ k, xseq k = ((⟨xseq n, trivial⟩ : (⊤ : Opens X)) : X) := ⟨n, rfl⟩
+    rw [dite_eq_left (show xseq n ∈ (⊤ : Opens X) from _root_.trivial)]
+    have hex : ∃ k, xseq k = ((⟨xseq n, _root_.trivial⟩ : (⊤ : Opens X)) : X) := ⟨n, rfl⟩
     simp only [s, dite_eq_left hex]
     have : xseq hex.choose = xseq n := hex.choose_spec
     rw [hdist this]
   rw [heqseq]
 
 end
+end Stacks

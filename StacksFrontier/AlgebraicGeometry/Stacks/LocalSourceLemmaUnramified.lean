@@ -89,19 +89,21 @@ element of an ordered type is unique, so both quantified forms reduce to the can
 * [Stacks Project, Tag 06N2](https://stacks.math.columbia.edu/tag/06N2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Locus
 
@@ -205,7 +207,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Hypothesis (3) of Stacks 06M3 at the second entry of Stacks 06M5**, in the shape
 `AlgebraicGeometry.Stack.exists_isRelativePropertyLocus_of_hasRelativePropertyLocusOnSpaces`
@@ -251,3 +253,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

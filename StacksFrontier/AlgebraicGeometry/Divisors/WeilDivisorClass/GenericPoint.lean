@@ -60,15 +60,17 @@ bijection applicable. Only the codimension condition is new, and it transports t
 * [Stacks Project, Tag 02RO](https://stacks.math.columbia.edu/tag/02RO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Order TopologicalSpace
+open Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 namespace PrimeDivisor
 
@@ -159,3 +161,4 @@ theorem mem_weilDivisor_of_forall_exists_open {D : PrimeDivisor X → ℤ}
 end AlgebraicGeometry
 
 end
+end Stacks

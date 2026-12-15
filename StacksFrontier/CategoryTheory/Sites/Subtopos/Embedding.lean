@@ -22,7 +22,8 @@ Tags covered: 08LU.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v u v' u'
 
@@ -73,3 +74,4 @@ theorem isEmbedding_iff_isIso_counit_app (f : MorphismOfTopoi E F) :
     exact ⟨hff.full, hff.faithful⟩
 
 end MorphismOfTopoi
+end Stacks

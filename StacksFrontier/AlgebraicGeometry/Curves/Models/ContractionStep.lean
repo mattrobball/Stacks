@@ -178,7 +178,7 @@ theorem mem_genericPoints_of_mem_codimOneSpecialFibrePoints {X : Scheme.{u}}
 /-- Over a flat Noetherian `R`-scheme only finitely many points of the special fibre have a
 one-dimensional local ring: each is the generic point of an irreducible component of the special
 fibre. -/
-theorem codimOneSpecialFibrePoints_finite {X : Scheme.{u}} [IsNoetherian X]
+theorem codimOneSpecialFibrePoints_finite {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (p : X ⟶ Spec (.of R)) [Flat p] : (codimOneSpecialFibrePoints p).Finite := by
   have hfin : (genericPoints (p ⁻¹' {IsLocalRing.closedPoint R} : Set X)).Finite :=
     genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
@@ -224,13 +224,13 @@ private theorem injOn_of_isIso_morphismRestrict {X Y : Scheme.{u}} (b : X ⟶ Y)
 Noetherian with regular local rings at the points outside `W`, then `Y` is regular. -/
 private theorem isRegular_of_isIso_morphismRestrict {X Y : Scheme.{u}} [IsLocallyNoetherian Y]
     (b : X ⟶ Y) (hb : Function.Surjective b.base) (W : Y.Opens) [IsIso (b ∣_ W)]
-    (hX : IsRegular X) (hW : ∀ y, y ∉ W → IsRegularLocalRing (Y.presheaf.stalk y)) :
-    IsRegular Y := by
-  refine ((isRegular_tfae Y).out 1 2 rfl rfl).mpr ⟨inferInstance, fun y => ?_⟩
+    (hX : AlgebraicGeometry.IsRegular X) (hW : ∀ y, y ∉ W → IsRegularLocalRing (Y.presheaf.stalk y)) :
+    AlgebraicGeometry.IsRegular Y := by
+  refine ((AlgebraicGeometry.isRegular_tfae Y).out 1 2 rfl rfl).mpr ⟨inferInstance, fun y => ?_⟩
   by_cases hy : y ∈ W
   · obtain ⟨x, rfl⟩ := hb y
     have := isIso_stalkMap_of_isIso_morphismRestrict b W hy
-    have := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).2 x
+    have := (((AlgebraicGeometry.isRegular_tfae X).out 1 2 rfl rfl).mp hX).2 x
     exact IsRegularLocalRing.of_ringEquiv (asIso (b.stalkMap x)).commRingCatIsoToRingEquiv.symm
   · exact hW y hy
 
@@ -249,10 +249,10 @@ private theorem isIso_pullbackMap_genericFiber {X Y : Scheme.{u}} (b : X ⟶ Y) 
     rw [hW y hyW] at ht
     exact genericFiberSpec_ne_closedPoint t ht
   have : IsIso (b ∣_ V) := Stacks.RestrictIso.isIso_morphismRestrict_of_le b hVW inferInstance
-  let eg : pullback g ι ≅ V.toScheme :=
+  let eg : Limits.pullback g ι ≅ V.toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst g ι) V.ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι])
-  let ep : pullback (b ≫ g) ι ≅ (b ⁻¹ᵁ V).toScheme :=
+  let ep : Limits.pullback (b ≫ g) ι ≅ (b ⁻¹ᵁ V).toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst (b ≫ g) ι) (b ⁻¹ᵁ V).ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι]
       rfl)
@@ -267,7 +267,7 @@ private theorem isIso_pullbackMap_genericFiber {X Y : Scheme.{u}} (b : X ⟶ Y) 
 coheight one. Let `η ∈ codimOneSpecialFibrePoints (b ≫ g)` map outside `W` and generize every point
 mapping outside `W`. Then `b` loses exactly `η` from the termination measure. -/
 private theorem codimOneSpecialFibreCard_lt_of_isIso_morphismRestrict {X Y : Scheme.{u}}
-    [IsNoetherian X] (b : X ⟶ Y) (g : Y ⟶ Spec (.of R)) [Flat (b ≫ g)]
+    [AlgebraicGeometry.IsNoetherian X] (b : X ⟶ Y) (g : Y ⟶ Spec (.of R)) [Flat (b ≫ g)]
     (hb : Function.Surjective b.base) (W : Y.Opens) [IsIso (b ∣_ W)]
     (hW : ∀ y, y ∉ W → Order.coheight y ≠ 1) {η : X}
     (hηS : η ∈ codimOneSpecialFibrePoints (b ≫ g)) (hηW : b η ∉ W)
@@ -305,9 +305,9 @@ private theorem codimOneSpecialFibreCard_lt_of_isIso_morphismRestrict {X Y : Sch
 
 /-- A curve isomorphic to `𝐏¹_k` has more than one point. -/
 private theorem nontrivial_support_of_iso_projectiveLineProj {X : Scheme.{u}} (D : X.IdealSheafData)
-    (k : Type u) [Field k] (eE : projectiveLineProj k ≅ D.subscheme) :
+    (k : Type u) [Field k] (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) :
     (D.support : Set X).Nontrivial := by
-  have := isIntegral_subscheme_of_iso_projectiveLineProj D k eE
+  have := AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D k eE
   have hmem : ∀ d, D.subschemeι d ∈ (D.support : Set X) := fun d => by
     rw [← D.range_subschemeι]
     exact ⟨d, rfl⟩
@@ -316,26 +316,26 @@ private theorem nontrivial_support_of_iso_projectiveLineProj {X : Scheme.{u}} (D
   have : Subsingleton D.subscheme :=
     ⟨fun d d' => D.subschemeι.isClosedEmbedding.injective (hsub (hmem d) (hmem d'))⟩
   have h2 :=
-    (_root_.topologicalKrullDimAt_le_topologicalKrullDim (genericPoint D.subscheme)).trans
+    (topologicalKrullDimAt_le_topologicalKrullDim (genericPoint D.subscheme)).trans
       (topologicalKrullDim_zero_of_discreteTopology D.subscheme)
-  rw [topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj D k eE] at h2
+  rw [AlgebraicGeometry.topologicalKrullDimAt_subscheme_eq_one_of_iso_projectiveLineProj D k eE] at h2
   exact absurd h2 (by decide)
 
 /-- For a contraction `b` of an exceptional curve `D`, the local ring at a closed point of `D` is
 two-dimensional. -/
 private theorem coheight_eq_two_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) {x : X}
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : AlgebraicGeometry.IsContractionOfExceptionalCurve D b) {x : X}
     (hxD : x ∈ (D.support : Set X)) (hx : IsClosed ({x} : Set X)) : Order.coheight x = 2 := by
   obtain ⟨z, hz, hregz, hdimz, hDz, ε, hε⟩ := hb.exists_blowUp_iso
   have hbx : b x = z := by
     rw [hDz, Scheme.IdealSheafData.support_comap] at hxD
     simpa [Scheme.IdealSheafData.coe_support_vanishingIdeal] using hxD
-  have hy : blowUpToBase _ (ε.hom x) = z := by
+  have hy : AlgebraicGeometry.blowUpToBase _ (ε.hom x) = z := by
     rwa [← Scheme.Hom.comp_apply, hε]
   have hycl : IsClosed ({ε.hom x} : Set _) := by
     have := ε.hom.homeomorph.isClosedMap _ hx
     rwa [Set.image_singleton] at this
-  have h2 := ringKrullDim_stalk_blowUp_eq_two_of_mapsTo _ z hz rfl hregz hdimz (ε.hom x) hy hycl
+  have h2 := AlgebraicGeometry.ringKrullDim_stalk_blowUp_eq_two_of_mapsTo _ z hz rfl hregz hdimz (ε.hom x) hy hycl
   rw [ringKrullDim_stalk_eq_coheight, coheight_eq_of_isOpenImmersion] at h2
   exact coheight_eq_ofNat_of_coe h2
 
@@ -343,11 +343,11 @@ private theorem coheight_eq_two_of_isContractionOfExceptionalCurve {X X' : Schem
 `p : X ⟶ Spec R`. Then the generic point of `D` has coheight one. -/
 private theorem exists_coheight_eq_one_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
     [CompactSpace X] (p : X ⟶ Spec (.of R)) [Flat p] (D : X.IdealSheafData) (k : Type u) [Field k]
-    (eE : projectiveLineProj k ≅ D.subscheme) {b : X ⟶ X'}
-    (hb : IsContractionOfExceptionalCurve D b)
+    (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) {b : X ⟶ X'}
+    (hb : AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
     (hp : ∀ x ∈ (D.support : Set X), p x = IsLocalRing.closedPoint R) :
     ∃ η ∈ (D.support : Set X), (∀ x ∈ (D.support : Set X), η ⤳ x) ∧ Order.coheight η = 1 := by
-  have := isIntegral_subscheme_of_iso_projectiveLineProj D k eE
+  have := AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D k eE
   set η : X := D.subschemeι (genericPoint D.subscheme)
   have hηD : η ∈ (D.support : Set X) := by
     rw [← D.range_subschemeι]
@@ -377,37 +377,37 @@ over `R` such that `X'` is again a model of `C`, proper and projective over `R`,
 space, and whose special fibre has fewer points with one-dimensional local ring. -/
 theorem exists_isContractionOfExceptionalCurve_isModel {C X : Scheme.{u}}
     (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) (hpr : IsProjective p) (hreg : IsRegular X)
-    {D : X.IdealSheafData} {k : Type u} [Field k] {eE : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k eE) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) (hpr : AlgebraicGeometry.IsProjective p) (hreg : AlgebraicGeometry.IsRegular X)
+    {D : X.IdealSheafData} {k : Type u} [Field k] {eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k eE)) :
     ∃ (X' : Scheme.{u}) (b : X ⟶ X') (p' : X' ⟶ Spec (.of R))
-      (e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsContractionOfExceptionalCurve D b ∧ b ≫ p' = p ∧ IsModel c p' e' ∧ IsProper p' ∧
-        IsProjective p' ∧ IsRegular X' ∧
+      (e' : C ≅ Limits.pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      AlgebraicGeometry.IsContractionOfExceptionalCurve D b ∧ b ≫ p' = p ∧ IsModel c p' e' ∧ IsProper p' ∧
+        AlgebraicGeometry.IsProjective p' ∧ AlgebraicGeometry.IsRegular X' ∧
           codimOneSpecialFibreCard p' < codimOneSpecialFibreCard p := by
   obtain ⟨hflat, hlft, hqc, hc⟩ := hmod
-  obtain ⟨s, hs⟩ := exists_const_on_exceptionalCurve D k eE p
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_const_on_exceptionalCurve D k eE p
   have hs' : ∀ x ∈ (D.support : Set X), p x = s := by
     rw [← D.range_subschemeι]
     rintro _ ⟨d, rfl⟩
     exact hs d
   -- Tag 0C2N (1): the contraction exists and is projective over `R`
   obtain ⟨X', b, g, hb, hbg, hg⟩ :=
-    exists_isContractionOfExceptionalCurve_isProjective p hE s hs' hpr
+    AlgebraicGeometry.exists_isContractionOfExceptionalCurve_isProjective p hE s hs' hpr
   subst hbg
   have : IsProper g := hg.isProper
-  have : IsNoetherian X' := hb.isNoetherian
+  have : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (b ≫ g)
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (b ≫ g)
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : Flat (b ≫ g) := hflat
-  have : Flat g := flat_of_isContractionOfExceptionalCurve_of_flat_comp D k eE b hb g
-  have hsurj := surjective_of_isContractionOfExceptionalCurve D k eE b hb
+  have : Flat g := AlgebraicGeometry.flat_of_isContractionOfExceptionalCurve_of_flat_comp D k eE b hb g
+  have hsurj := AlgebraicGeometry.surjective_of_isContractionOfExceptionalCurve D k eE b hb
   obtain ⟨z, hz, hregz, hdimz, hDz, ε, hε⟩ := hb.exists_blowUp_iso
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
   have : IsIso (b ∣_ W) :=
-    isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
+    AlgebraicGeometry.isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
       (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
   have hW : ∀ y, y ∉ W → y = z := fun y hy => not_not.mp hy
   have hmemD : ∀ x : X, x ∈ (D.support : Set X) ↔ b x = z := fun x => by

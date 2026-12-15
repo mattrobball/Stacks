@@ -42,27 +42,29 @@ restriction functor of Tag 0E8Q is of that form.
 * [Stacks Project, Lemma 32.14.1 (0BPA)](https://stacks.math.columbia.edu/tag/0BPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Gluing data for a family of commutative squares -/
 
 /-- Gluing data for a family of pairs of maps `a i : O i ⟶ U` and `b i : O i ⟶ L i`: a scheme of
 finite presentation over `U`, a family of schemes of finite presentation over the `L i`, and an
 isomorphism of the two restrictions to each `O i`. -/
-abbrev glueingDataOf {I : Type u} {U : Scheme.{u}} {L O : I → Scheme.{u}}
+abbrev glueingDataOf {I : Type u} {U : AlgebraicGeometry.Scheme.{u}} {L O : I → AlgebraicGeometry.Scheme.{u}}
     (a : ∀ i, O i ⟶ U) (b : ∀ i, O i ⟶ L i) :=
   IsoComma (Functor.pi' fun i ↦ finitePresentationBaseChange (a i))
     (Functor.pi fun i ↦ finitePresentationBaseChange (b i))
 
 /-- The canonical functor to gluing data of `AlgebraicGeometry.restrictionFunctorOf`, before
 cutting the comma category down to the objects whose comparison is invertible. -/
-noncomputable def restrictionFunctorOfComma {T U : Scheme.{u}} {I : Type u} {L O : I → Scheme.{u}}
+noncomputable def restrictionFunctorOfComma {T U : AlgebraicGeometry.Scheme.{u}} {I : Type u} {L O : I → AlgebraicGeometry.Scheme.{u}}
     (c : U ⟶ T) (d : ∀ i, L i ⟶ T) (a : ∀ i, O i ⟶ U) (b : ∀ i, O i ⟶ L i)
     (h : ∀ i, a i ≫ c = b i ≫ d i) :
     FinitePresentationOver T ⥤
@@ -81,7 +83,7 @@ noncomputable def restrictionFunctorOfComma {T U : Scheme.{u}} {I : Type u} {L O
 family of commutative squares `a i ≫ c = b i ≫ d i`: a scheme over `T` is restricted along `c`
 and along each `d i`, and its two restrictions to `O i` are identified by the base-change
 associativity isomorphism of the square. -/
-noncomputable def restrictionFunctorOf {T U : Scheme.{u}} {I : Type u} {L O : I → Scheme.{u}}
+noncomputable def restrictionFunctorOf {T U : AlgebraicGeometry.Scheme.{u}} {I : Type u} {L O : I → AlgebraicGeometry.Scheme.{u}}
     (c : U ⟶ T) (d : ∀ i, L i ⟶ T) (a : ∀ i, O i ⟶ U) (b : ∀ i, O i ⟶ L i)
     (h : ∀ i, a i ≫ c = b i ≫ d i) :
     FinitePresentationOver T ⥤ glueingDataOf a b :=
@@ -92,7 +94,7 @@ noncomputable def restrictionFunctorOf {T U : Scheme.{u}} {I : Type u} {L O : I 
       change IsIso ((finitePresentationPullbackSquareIso (h i)).hom.app X)
       infer_instance)
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- The canonical restriction functor of **Stacks Project, Tag 0E8Q** is the canonical functor
@@ -105,7 +107,7 @@ theorem canonicalRestrictionFunctor_eq :
         (fun i ↦ S.fromSpecStalk (s i))
         (fun i ↦ (S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs))
         (fun i ↦ ((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι)
-        (fun i ↦ morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) :=
+        (fun i ↦ AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) :=
   rfl
 
 /-! ### Quasi-compactness of the complement of a subfamily -/
@@ -113,8 +115,8 @@ theorem canonicalRestrictionFunctor_eq :
 /-- An open subscheme whose underlying set is retrocompact has quasi-compact inclusion.  This is
 the converse of `AlgebraicGeometry.GlueingNearPoint.isRetrocompact_of_quasiCompact_ι`. -/
 theorem quasiCompact_ι_of_isRetrocompact (V : S.Opens) (h : IsRetrocompact (V : Set S)) :
-    QuasiCompact V.ι :=
-  quasiCompact_iff_isSpectralMap.mpr (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp h)
+    AlgebraicGeometry.QuasiCompact V.ι :=
+  AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp h)
 
 /-- A finite set is retrocompact. -/
 theorem isRetrocompact_of_finite {F : Set S} (hF : F.Finite) : IsRetrocompact F :=
@@ -136,8 +138,8 @@ include hs in
 /-- If the open complement of a finite family of closed points has quasi-compact inclusion, so
 does the open complement of any subfamily. -/
 theorem quasiCompact_ι_complementOfClosedPoints_comp {J : Type u} [Finite J] (g : J → I)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
-    QuasiCompact (complementOfClosedPoints (s ∘ g) (fun j ↦ hs (g j))).ι := by
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
+    AlgebraicGeometry.QuasiCompact (complementOfClosedPoints (s ∘ g) (fun j ↦ hs (g j))).ι := by
   refine quasiCompact_ι_of_isRetrocompact _ (isRetrocompact_of_diff_finite
     (GlueingNearPoint.isRetrocompact_of_quasiCompact_ι _ hqc)
     (complementOfClosedPoints_le_comp s hs g) ?_)
@@ -163,7 +165,7 @@ theorem preimage_fromSpecStalk_compl_singleton_eq_top {x t : S}
   simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
   intro heq
   have hmem : (S.fromSpecStalk x).base z ∈ Set.range (S.fromSpecStalk x).base := ⟨z, rfl⟩
-  rw [Scheme.range_fromSpecStalk, heq] at hmem
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk, heq] at hmem
   exact hxt (hmem.mem_closed ht rfl)
 
 include hs in
@@ -192,3 +194,4 @@ theorem preimage_fromSpecStalk_complementOfClosedPoints {J : Type u} [Finite J] 
 end AlgebraicGeometry
 
 end
+end Stacks

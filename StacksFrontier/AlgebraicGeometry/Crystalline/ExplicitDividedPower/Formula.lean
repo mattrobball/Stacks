@@ -56,6 +56,7 @@ Mathlib's `DividedPowers` structure expects.
 * [Stacks Project, Tag 07HI](https://stacks.math.columbia.edu/tag/07HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -544,3 +545,4 @@ end
 end Crystalline
 
 end
+end Stacks

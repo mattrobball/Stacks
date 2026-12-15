@@ -23,9 +23,10 @@ by algebraic spaces (Stacks 08W6), `𝒳` satisfies (RS*) (Stacks 08LQ) and is l
   reduction to the representability of the diagonal and the chart data.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
@@ -47,10 +48,10 @@ theorem isOpenVersality_coherentCFG_of_isTerminal
     ∀ U : Over S, _root_.AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (coherentCFG D).val.obj)
         (hy : ((coherentCFG D).val.p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
-        _root_.AlgebraicGeometry.IsFiniteTypePoint u →
+        AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U ((coherentCFG D).val.p ⋙ Over.post B.inclusion) u y hy →
         ∃ V : U.left.Opens, u ∈ V.carrier ∧
-          ∀ u' : U.left, u' ∈ V.carrier → _root_.AlgebraicGeometry.IsFiniteTypePoint u' →
+          ∀ u' : U.left, u' ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u' →
             IsVersalAt U ((coherentCFG D).val.p ⋙ Over.post B.inclusion) u' y hy :=
   D.isOpenVersality_coherentCFG_of_chartObstructionData hΔ D.satisfiesRSStar_coherentCFG
     (D.isLimitPreserving_coherent
@@ -59,3 +60,4 @@ theorem isOpenVersality_coherentCFG_of_isTerminal
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

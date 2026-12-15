@@ -65,7 +65,7 @@ namespace Stacks.Adeles.GlobalFunctionField
 
 section Defs
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- The point `x` of an integral scheme `X` is the *centre* of the place `v` of its function
 field `K`: the image of the local ring `𝒪_{X,x}` in `K` is the valuation ring of `v`. -/
@@ -80,29 +80,29 @@ arithmetic Frobenius `a ↦ a ^ #κ(x)` of `Gal(κ(x)^alg / κ(x)) = π₁(Spec 
 `π₁(X)` at the geometric point over `x` and transported to the base point along some path `t`
 (`Stacks.EtaleCohomology.frobeniusDataOfPath`). As `t` varies these elements form one
 conjugacy class (`Stacks.Adeles.GlobalFunctionField.IsGeometricFrobeniusAt.isConj`). -/
-public def IsGeometricFrobeniusAt (base : GeometricPoint X) (v : Place X.functionField)
-    (F : EtaleFundamentalGroup X base) : Prop :=
+public def IsGeometricFrobeniusAt (base : AlgebraicGeometry.GeometricPoint X) (v : Place X.functionField)
+    (F : AlgebraicGeometry.EtaleFundamentalGroup X base) : Prop :=
   ∃ x : closedPoints X, IsCentreOf v x.val ∧ ∃ (_ : Finite (X.residueField x.val))
-    (t : finiteEtaleFiberFunctor (Stacks.Frobenius.geometricPointAt X x.val) ≅
-      finiteEtaleFiberFunctor base),
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (Stacks.Frobenius.geometricPointAt X x.val) ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor base),
       (Stacks.EtaleCohomology.frobeniusDataOfPath base x t).element⁻¹ = F
 
 /-- A geometric Frobenius element at `v` is the inverse of a Frobenius element at the centre of
 `v`, in the sense of `AlgebraicGeometry.frobeniusElements`. -/
-public theorem IsGeometricFrobeniusAt.inv_mem_frobeniusElements {base : GeometricPoint X}
-    {v : Place X.functionField} {F : EtaleFundamentalGroup X base}
+public theorem IsGeometricFrobeniusAt.inv_mem_frobeniusElements {base : AlgebraicGeometry.GeometricPoint X}
+    {v : Place X.functionField} {F : AlgebraicGeometry.EtaleFundamentalGroup X base}
     (hF : IsGeometricFrobeniusAt base v F) :
-    ∃ x : closedPoints X, IsCentreOf v x.val ∧ F⁻¹ ∈ frobeniusElements base {x} := by
+    ∃ x : closedPoints X, IsCentreOf v x.val ∧ F⁻¹ ∈ AlgebraicGeometry.frobeniusElements base {x} := by
   obtain ⟨x, hx, _, t, rfl⟩ := hF
   exact ⟨x, hx, x, Set.mem_singleton x, _, (inv_inv _).symm⟩
 
 /-- The representation `ρ : π₁(X, x̄) → GL₂(E)`, read in `Ω` along `j : E → Ω`, is *compatible*
 with the eigenvalues `t_v`, `u_v`: for every place `v` and every geometric Frobenius element
 `F_v` at `v`, `t_v = Tr ρ(F_v)` and `u_v = q_v⁻¹ det ρ(F_v)`, where `q_v = #κ_v`. -/
-public def IsFrobeniusCompatible (base : GeometricPoint X) {E : Type*} {Ω : Type*} [Field E]
-    [Field Ω] (ρ : EtaleFundamentalGroup X base →* GL (Fin 2) E) (j : E →+* Ω)
+public def IsFrobeniusCompatible (base : AlgebraicGeometry.GeometricPoint X) {E : Type*} {Ω : Type*} [Field E]
+    [Field Ω] (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin 2) E) (j : E →+* Ω)
     (t u : Place X.functionField → Ω) : Prop :=
-  ∀ (v : Place X.functionField) (F : EtaleFundamentalGroup X base),
+  ∀ (v : Place X.functionField) (F : AlgebraicGeometry.EtaleFundamentalGroup X base),
     IsGeometricFrobeniusAt base v F →
       t v = j (Matrix.trace (ρ F : Matrix (Fin 2) (Fin 2) E)) ∧
         u v = (Place.residueCard v : Ω)⁻¹ * j (Matrix.det (ρ F : Matrix (Fin 2) (Fin 2) E))
@@ -131,13 +131,13 @@ variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} (f : X ⟶ Spec (.of
 
 include f
 
-variable [IsIntegral X] in
+variable [AlgebraicGeometry.IsIntegral X] in
 /-- Every valuation subring of the function field of a scheme over a finite field contains the
 image of the finite field: an element `c` with `c ^ q = c` has valuation `1` or `0`. -/
 public theorem fieldToStalk_mem_valuationSubring (V : ValuationSubring X.functionField) (c : k) :
-    (fieldToStalk f (genericPoint X)).hom c ∈ V := by
+    (AlgebraicGeometry.fieldToStalk f (genericPoint X)).hom c ∈ V := by
   let := Fintype.ofFinite k
-  set y := (fieldToStalk f (genericPoint X)).hom c
+  set y := (AlgebraicGeometry.fieldToStalk f (genericPoint X)).hom c
   have hy : y ^ Fintype.card k = y := by
     simp only [y, ← map_pow, FiniteField.pow_card]
   have hq : 1 < Fintype.card k := Fintype.one_lt_card
@@ -154,7 +154,7 @@ public theorem fieldToStalk_mem_valuationSubring (V : ValuationSubring X.functio
   rw [← map_pow, hy] at h1
   exact lt_irrefl _ h1
 
-variable [IsCurve k f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 /-- **Every place of `K` is centred at a closed point of `X`.** -/
 public theorem exists_isCentreOf (v : Place X.functionField) :
@@ -168,34 +168,34 @@ omit [Finite k] [IsProper f] in
 /-- **A place of `K` is centred at only one closed point of `X`.** -/
 public theorem eq_of_isCentreOf {v : Place X.functionField} {x y : closedPoints X}
     (hx : IsCentreOf v x.val) (hy : IsCentreOf v y.val) : x = y := by
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f x.property
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f y.property
+  have := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f x.property
+  have := AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f y.property
   exact Subtype.ext (Stacks.BombieriStepanov.eq_of_forall_algebraMap_iff f fun g =>
     (hx g).symm.trans (hy g))
 
 /-- **Every place carries a geometric Frobenius element.** -/
-public theorem exists_isGeometricFrobeniusAt [ConnectedSpace X] (base : GeometricPoint X)
-    (v : Place X.functionField) : ∃ F : EtaleFundamentalGroup X base,
+public theorem exists_isGeometricFrobeniusAt [ConnectedSpace X] (base : AlgebraicGeometry.GeometricPoint X)
+    (v : Place X.functionField) : ∃ F : AlgebraicGeometry.EtaleFundamentalGroup X base,
       IsGeometricFrobeniusAt base v F := by
   obtain ⟨x, hx⟩ := exists_isCentreOf f v
   have := Stacks.EtaleCohomology.finite_residueField f x.val x.property
   exact ⟨_, x, hx, inferInstance,
-    (nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace X _ base).some, rfl⟩
+    (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace X _ base).some, rfl⟩
 
 omit [Finite k] [IsProper f] in
 /-- **The geometric Frobenius elements at a place form one conjugacy class**: any two of them
 are conjugate in `π₁(X, x̄)`. -/
-public theorem IsGeometricFrobeniusAt.isConj [ConnectedSpace X] {base : GeometricPoint X}
-    {v : Place X.functionField} {F F' : EtaleFundamentalGroup X base}
+public theorem IsGeometricFrobeniusAt.isConj [ConnectedSpace X] {base : AlgebraicGeometry.GeometricPoint X}
+    {v : Place X.functionField} {F F' : AlgebraicGeometry.EtaleFundamentalGroup X base}
     (hF : IsGeometricFrobeniusAt base v F) (hF' : IsGeometricFrobeniusAt base v F') :
     IsConj F F' := by
   obtain ⟨x, hx, _, t, rfl⟩ := hF
   obtain ⟨x', hx', _, t', rfl⟩ := hF'
   obtain rfl := eq_of_isCentreOf f hx hx'
-  let g : EtaleFundamentalGroup X base := Aut.of (t.symm ≪≫ t')
+  let g : AlgebraicGeometry.EtaleFundamentalGroup X base := Aut.of (t.symm ≪≫ t')
   have hg : (Stacks.EtaleCohomology.frobeniusDataOfPath base x t').element =
       g * (Stacks.EtaleCohomology.frobeniusDataOfPath base x t).element * g⁻¹ := by
-    rw [← FrobeniusData.element_path_trans]
+    rw [← AlgebraicGeometry.FrobeniusData.element_path_trans]
     congr 2
     simp only [g, Stacks.EtaleCohomology.frobeniusDataOfPath]
     exact (Iso.self_symm_id_assoc t t').symm
@@ -207,10 +207,10 @@ omit [Finite k] [IsProper f] in
 Frobenius elements at a place are conjugate, it suffices that each place carry one geometric
 Frobenius element `F_v` with `t_v = Tr ρ(F_v)` and `u_v = q_v⁻¹ det ρ(F_v)`. -/
 public theorem isFrobeniusCompatible_of_forall_exists [ConnectedSpace X]
-    {base : GeometricPoint X} {E : Type*} {Ω : Type*} [Field E] [Field Ω]
-    {ρ : EtaleFundamentalGroup X base →* GL (Fin 2) E} {j : E →+* Ω}
+    {base : AlgebraicGeometry.GeometricPoint X} {E : Type*} {Ω : Type*} [Field E] [Field Ω]
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin 2) E} {j : E →+* Ω}
     {t u : Place X.functionField → Ω}
-    (h : ∀ v : Place X.functionField, ∃ F : EtaleFundamentalGroup X base,
+    (h : ∀ v : Place X.functionField, ∃ F : AlgebraicGeometry.EtaleFundamentalGroup X base,
       IsGeometricFrobeniusAt base v F ∧
         t v = j (Matrix.trace (ρ F : Matrix (Fin 2) (Fin 2) E)) ∧
           u v = (Place.residueCard v : Ω)⁻¹ * j (Matrix.det (ρ F : Matrix (Fin 2) (Fin 2) E))) :

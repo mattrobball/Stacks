@@ -58,9 +58,10 @@ repeated here for the same reason they are needed there.
 * [Stacks Project, Tag 0B0Y](https://stacks.math.columbia.edu/tag/0B0Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -153,7 +154,7 @@ def pullbackTorSheafIsoOfKFlat (F G : Y.Modules) (p : ℕ)
   (Scheme.Modules.pullback f).mapIso
       ((DerivedCategory.homologyFunctor Y.Modules (-(p : ℤ))).mapIso
         (derivedTensorIsoQTotal Y F G A B hA hB eA eB)) ≪≫
-    (((Scheme.Modules.pullback f).mapDerivedCategoryHomologyIso (-(p : ℤ))).app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.pullback f) (-(p : ℤ)))).app
       (DerivedCategory.Q.obj (Stacks.Duality.totalTensorComplex A B))).symm ≪≫
     (DerivedCategory.homologyFunctor X.Modules (-(p : ℤ))).mapIso
       ((((Scheme.Modules.pullback f).mapDerivedCategoryFactors).app
@@ -209,3 +210,4 @@ def pullbackTorSheafIso [Flat f] (F G : Y.Modules) (p : ℕ) :
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

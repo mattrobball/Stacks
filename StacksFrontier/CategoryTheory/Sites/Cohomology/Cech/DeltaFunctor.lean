@@ -50,7 +50,7 @@ namespace Stacks.CechSite
 
 universe w v a u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] comp_preservesFiniteLimits comp_preservesFiniteColimits
 
@@ -63,7 +63,7 @@ form a cohomological delta functor on abelian presheaves, whose `n`-th functor i
 public noncomputable def cechCohomologyDeltaFunctor
     [∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun b ↦ Over.mk (E.f (i b)))] :
-    { F : DeltaFunctor
+    { F : CategoryTheory.DeltaFunctor
         (CategoryTheory.Functor Cᵒᵖ AddCommGrpCat.{max w a}) AddCommGrpCat.{max w a} //
       ∀ n : ℕ, F.functor n = cechComplexFunctor E ⋙
         HomologicalComplex.homologyFunctor AddCommGrpCat.{max w a} (ComplexShape.up ℕ) n } := by

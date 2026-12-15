@@ -170,10 +170,10 @@ theorem directSumOfFiniteSupport_apply {ι : Type*} {β : ι → Type*} [∀ i, 
 
 section Ord
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Etale) [IsIntegral U.left]
+variable {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Etale) [AlgebraicGeometry.IsIntegral U.left]
   [IsLocallyNoetherian U.left]
 
-private instance {Y : Scheme.{u}} [IsIntegral Y] : IsIntegral ((𝟭 Scheme).obj Y) := ‹_›
+private instance {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj Y) := ‹_›
 
 private instance {Y : Scheme.{u}} [IsLocallyNoetherian Y] :
     IsLocallyNoetherian ((𝟭 Scheme).obj Y) := ‹_›
@@ -185,7 +185,7 @@ fibre `η ×_X U`**, for `U` an irreducible étale `X`-scheme. This is
 `Stacks.EtaleCohomology.genericFibreOrd` at the structure morphism of `U`. -/
 def etaleGenericFibreOrd (y : U.left) :
     Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
-  have : IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (IsIntegral U.left)
+  have : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (AlgebraicGeometry.IsIntegral U.left)
   have : IsLocallyNoetherian ((𝟭 Scheme).obj U.left) :=
     inferInstanceAs (IsLocallyNoetherian U.left)
   genericFibreOrd (X := X) U.hom y
@@ -210,7 +210,7 @@ end Ord
 
 section Divisor
 
-variable {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Etale) [IsIntegral U.left]
+variable {X : Scheme.{u}} [IrreducibleSpace X] (U : X.Etale) [AlgebraicGeometry.IsIntegral U.left]
   [IsLocallyNoetherian U.left]
 
 /-- **The `x`-component of the second map of the fundamental exact sequence of Stacks 03RI, on
@@ -309,7 +309,7 @@ end Divisor
 
 section LeftEnd
 
-variable {X : Scheme.{u}} [IsIntegral X] (U : X.Etale)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Etale)
 
 /-- **Exactness of the fundamental exact sequence of Stacks 03RI at `Γ(U, 𝒪_U^*)`, read on
 sections over an étale `X`-scheme `U`.** On an integral scheme the generic fibre `η ×_X U` is
@@ -330,7 +330,7 @@ end LeftEnd
 
 section Sequence
 
-variable {X : Scheme.{u}} [IsIntegral X] (U : X.Etale) [IsIntegral U.left]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Etale) [AlgebraicGeometry.IsIntegral U.left]
   [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
 
 /-- **The second map of the fundamental exact sequence of Stacks 03RI, on sections over an
@@ -395,7 +395,7 @@ locally of finite type over a field is locally Noetherian.
 This discharges the local Noetherianity hypothesis of
 `Stacks.EtaleCohomology.genericFibreDivisorSections` in the setting of Stacks 03RI, where `X` is a
 smooth curve over an algebraically closed field. -/
-theorem isLocallyNoetherian_of_etale_over_isCurve (f : X ⟶ Spec (.of k)) [IsCurve k f]
+theorem isLocallyNoetherian_of_etale_over_isCurve (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
     (U : X.Etale) : IsLocallyNoetherian U.left :=
   LocallyOfFiniteType.isLocallyNoetherian (U.hom ≫ f)
 
@@ -405,7 +405,7 @@ scheme with a compact space is Noetherian.
 
 This discharges the Noetherianity hypothesis of
 `Stacks.EtaleCohomology.genericFibreDivisorSections` in the setting of Stacks 03RI. -/
-theorem noetherianSpace_of_etale_over_isCurve (f : X ⟶ Spec (.of k)) [IsCurve k f]
+theorem noetherianSpace_of_etale_over_isCurve (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
     (U : X.Etale) [CompactSpace U.left] : NoetherianSpace U.left :=
   have : IsLocallyNoetherian U.left := isLocallyNoetherian_of_etale_over_isCurve f U
   have : AlgebraicGeometry.IsNoetherian U.left := AlgebraicGeometry.IsNoetherian.mk

@@ -149,8 +149,8 @@ attribute [local instance] Situation.AffineChart.algebraRA algebraRB algebraAB i
 
 /-- **The weight-zero form with a prescribed decomposition** over a base chart:
 `π^*α + d log s ∧ π^*η`, in the right-wedge normalization `π^*α + π^*((-1)^p η) ∧ d log s`. -/
-def decompose (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+def decompose (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     Γ(D.weightZero (p + 1), c.U.val) :=
   D.weightZeroMk (p + 1) (D.pullbackG (p + 1) c.U.val α +
       D.gradedWedge p c.U.val (D.pullbackG p c.U.val (((-1 : ℤ) ^ p) • η)) c.dlogCoord)
@@ -158,16 +158,16 @@ def decompose (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 
 
 /-- The underlying form of `decompose p α η` is `π^*α + π^*((-1)^p η) ∧ d log s`. -/
 theorem weightZeroVal_decompose (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     D.weightZeroVal (p + 1) (c.decompose p α η) = D.pullbackG (p + 1) c.U.val α +
       D.gradedWedge p c.U.val (D.pullbackG p c.U.val (((-1 : ℤ) ^ p) • η)) c.dlogCoord :=
   rfl
 
 /-- The pulled-back part of `decompose p α η` is `α` and its residue is `η`. -/
 theorem pullPart_decompose (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.pullPart p (c.decompose p α η) = α ∧ (D.residueHom p).app c.U.val (c.decompose p α η) = η :=
   c.pullPart_eq_of_eq p _ α η (c.weightZeroVal_decompose p α η)
 
@@ -184,8 +184,8 @@ theorem ext_decompose (p : ℕ) {x y : Γ(D.weightZero (p + 1), c.U.val)}
 
 /-- `decompose` is additive in the pair `(α, η)`. -/
 theorem decompose_add (p : ℕ)
-    (α α' : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η η' : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α α' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η η' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.decompose p (α + α') (η + η') = c.decompose p α η + c.decompose p α' η' := by
   refine D.weightZeroVal_injective (p + 1) ?_
   rw [D.weightZeroVal_add, c.weightZeroVal_decompose, c.weightZeroVal_decompose,
@@ -196,8 +196,8 @@ theorem decompose_add (p : ℕ)
 /-- `decompose` is linear over functions on `U`:
 `decompose p (r • α) (r • η) = r • decompose p α η`. -/
 theorem decompose_smul (p : ℕ) (r : Γ(D.X, c.U.val))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.decompose p (r • α) (r • η) = r • c.decompose p α η := by
   refine D.weightZeroVal_injective (p + 1) ?_
   rw [D.weightZeroVal_smul, c.weightZeroVal_decompose, c.weightZeroVal_decompose, smul_add,
@@ -205,7 +205,7 @@ theorem decompose_smul (p : ℕ) (r : Γ(D.X, c.U.val))
 
 /-- **A form pulled back from `X` has no residue part.** -/
 theorem pullbackHom_eq_decompose (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
     (D.pullbackHom (p + 1)).app c.U.val α = c.decompose p α 0 := by
   obtain ⟨h1, h2⟩ := c.pullPart_pullbackHom p α
   rw [c.eq_decompose p ((D.pullbackHom (p + 1)).app c.U.val α), h1, h2]
@@ -213,8 +213,8 @@ theorem pullbackHom_eq_decompose (p : ℕ)
 /-- **The decomposition of a differential**:
 `d(π^*α + d log s ∧ π^*η) = π^*dα + d log s ∧ π^*(-dη)`. -/
 theorem weightZeroD_decompose (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     D.weightZeroD (p + 1) c.U.val (c.decompose p α η) =
       c.decompose (p + 1) (D.dX (p + 1) c.U.val α) (-D.dX p c.U.val η) := by
   obtain ⟨h1, h2⟩ := c.pullPart_weightZeroD p (c.decompose p α η)
@@ -234,12 +234,12 @@ variable {D : Situation.{u}} {X' : Scheme.{u}} (g : X' ⟶ D.X) [IsAffineHom g] 
 omit [IsAffineHom g] in
 /-- Restriction of forms along `g` commutes with restriction to smaller opens. -/
 theorem formRes_map (n : ℤ) {U W : D.X.Opens} (h : W ≤ U)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f n, U)) :
-    Scheme.Hom.formRes (f := D.f) g n W
-        ((Scheme.Hom.relativeDifferentialForms D.f n).presheaf.map (homOfLE h).op α) =
-      (Scheme.Hom.relativeDifferentialForms (g ≫ D.f) n).presheaf.map
-        (homOfLE (g.preimage_mono h)).op (Scheme.Hom.formRes (f := D.f) g n U α) :=
-  PresheafOfModules.naturality_apply (Scheme.Hom.formRestriction g D.f n).val (homOfLE h).op α
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f n, U)) :
+    AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g n W
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f n).presheaf.map (homOfLE h).op α) =
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ D.f) n).presheaf.map
+        (homOfLE (g.preimage_mono h)).op (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g n U α) :=
+  PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.Hom.formRestriction g D.f n).val (homOfLE h).op α
 
 /-- **The restriction of weight-zero forms along `g` over a base chart**:
 `π^*α + d log s ∧ π^*η ↦ π̄^*(α|) + d log s̄ ∧ π̄^*(η|)`, `s̄` the pulled-back generator. -/
@@ -247,27 +247,27 @@ def weightZeroRestrict (p : ℕ) :
     Γ(D.weightZero (p + 1), c.U.val) →+
       Γ((D.baseChange g).weightZero (p + 1), (c.baseChange g).U.val) :=
   AddMonoidHom.mk' (fun x => (c.baseChange g).decompose p
-      (Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x))
-      (Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val
+      (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x))
+      (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val
           ((D.residueHom p).app c.U.val x))) fun x y => by
-    rw [c.pullPart_add, map_add, Scheme.Hom.formRes_add, Scheme.Hom.formRes_add]
+    rw [c.pullPart_add, map_add, AlgebraicGeometry.Scheme.Hom.formRes_add, AlgebraicGeometry.Scheme.Hom.formRes_add]
     exact (c.baseChange g).decompose_add p _ _ _ _
 
 /-- The restriction of a weight-zero form is the form on `g⁻¹U` whose decomposition is the
 restriction of the decomposition of the given form. -/
 theorem weightZeroRestrict_apply (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val)) :
     c.weightZeroRestrict g p x = (c.baseChange g).decompose p
-      (Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x))
-      (Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x)) :=
+      (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x))
+      (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x)) :=
   rfl
 
 /-- The pulled-back part and the residue of the restriction of `x` are the restrictions of the
 pulled-back part and the residue of `x`. -/
 theorem pullPart_weightZeroRestrict (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val)) :
     (c.baseChange g).pullPart p (c.weightZeroRestrict g p x) =
-        Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x) ∧
+        AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val (c.pullPart p x) ∧
       ((D.baseChange g).residueHom p).app (c.baseChange g).U.val (c.weightZeroRestrict g p x) =
-        Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x) :=
+        AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x) :=
   (c.baseChange g).pullPart_decompose p _ _
 
 /-- The restriction of weight-zero forms is semilinear along `g^♯ : Γ(X, U) → Γ(X', g⁻¹U)`. -/
@@ -277,17 +277,17 @@ theorem weightZeroRestrict_smul (p : ℕ) (r : Γ(D.X, c.U.val)) (x : Γ(D.weigh
       (show Γ((D.baseChange g).X, (c.baseChange g).U.val) from (g.app c.U.val).hom r) •
         c.weightZeroRestrict g p x := by
   rw [weightZeroRestrict_apply, weightZeroRestrict_apply, c.pullPart_smul,
-    Scheme.Modules.Hom.app_smul, Scheme.Hom.formRes_smul, Scheme.Hom.formRes_smul]
+    Scheme.Modules.Hom.app_smul, AlgebraicGeometry.Scheme.Hom.formRes_smul, AlgebraicGeometry.Scheme.Hom.formRes_smul]
   exact (c.baseChange g).decompose_smul p _ _ _
 
 /-- Over a base chart, the restriction of the weight-zero form `π^*α` is `π̄^*(α|)`. -/
 theorem weightZeroRestrict_pullbackHom (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
     c.weightZeroRestrict g p ((D.pullbackHom (p + 1)).app c.U.val α) =
       ((D.baseChange g).pullbackHom (p + 1)).app (c.baseChange g).U.val
-        (Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val α) := by
+        (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c.U.val α) := by
   obtain ⟨h1, h2⟩ := c.pullPart_pullbackHom p α
-  rw [weightZeroRestrict_apply, h1, h2, Scheme.Hom.formRes_zero]
+  rw [weightZeroRestrict_apply, h1, h2, AlgebraicGeometry.Scheme.Hom.formRes_zero]
   exact ((c.baseChange g).pullbackHom_eq_decompose p _).symm
 
 /-- Over a base chart, the restriction of weight-zero forms commutes with the differentials. -/
@@ -295,11 +295,11 @@ theorem weightZeroRestrict_weightZeroD (p : ℕ) (x : Γ(D.weightZero (p + 1), c
     c.weightZeroRestrict g (p + 1) (D.weightZeroD (p + 1) c.U.val x) =
       (D.baseChange g).weightZeroD (p + 1) (c.baseChange g).U.val (c.weightZeroRestrict g p x) := by
   obtain ⟨h1, h2⟩ := c.pullPart_weightZeroD p x
-  rw [weightZeroRestrict_apply, weightZeroRestrict_apply, h1, h2, Scheme.Hom.formRes_neg]
+  rw [weightZeroRestrict_apply, weightZeroRestrict_apply, h1, h2, AlgebraicGeometry.Scheme.Hom.formRes_neg]
   refine Eq.trans ?_ ((c.baseChange g).weightZeroD_decompose p _ _).symm
   exact congrArg₂ ((c.baseChange g).decompose (p + 1))
-    (Scheme.Hom.formRestriction_deRhamD (f := D.f) g (p + 1) c.U.val _)
-    (congrArg Neg.neg (Scheme.Hom.formRestriction_deRhamD (f := D.f) g p c.U.val _))
+    (AlgebraicGeometry.Scheme.Hom.formRestriction_deRhamD (f := D.f) g (p + 1) c.U.val _)
+    (congrArg Neg.neg (AlgebraicGeometry.Scheme.Hom.formRestriction_deRhamD (f := D.f) g p c.U.val _))
 
 /-- **The restriction of weight-zero forms over nested base charts is compatible with
 restriction**: changing the generator by `u` changes `α` by `u⁻¹ du ∧ η` on `X`, and the
@@ -312,14 +312,14 @@ theorem weightZeroRestrict_res (c' : D.BaseChart) (h : c'.U.val ≤ c.U.val) (p 
   obtain ⟨u, hu⟩ := c.exists_units_lineGen_res c' h
   have hresX : (D.residueHom p).app c'.U.val ((D.weightZero (p + 1)).presheaf.map
       (homOfLE h).op x) =
-      (Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
         ((D.residueHom p).app c.U.val x) :=
     PresheafOfModules.naturality_apply (D.residueHom p).val (homOfLE h).op x
   obtain ⟨hy1, hy2⟩ := c.pullPart_weightZeroRestrict g p x
   have hresY : ((D.baseChange g).residueHom p).app (c'.baseChange g).U.val
       (((D.baseChange g).weightZero (p + 1)).presheaf.map (homOfLE (g.preimage_mono h)).op
         (c.weightZeroRestrict g p x)) =
-      (Scheme.Hom.relativeDifferentialForms (D.baseChange g).f (p : ℤ)).presheaf.map
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.baseChange g).f (p : ℤ)).presheaf.map
         (homOfLE (g.preimage_mono h)).op
         (((D.baseChange g).residueHom p).app (c.baseChange g).U.val (c.weightZeroRestrict g p x)) :=
     PresheafOfModules.naturality_apply ((D.baseChange g).residueHom p).val
@@ -329,19 +329,19 @@ theorem weightZeroRestrict_res (c' : D.BaseChart) (h : c'.U.val ≤ c.U.val) (p 
     (c.weightZeroRestrict g p x)
   refine (c'.baseChange g).ext_decompose p ?_ ?_
   · refine ((c'.pullPart_weightZeroRestrict g p _).1.trans ?_).trans hpY.symm
-    rw [c.pullPart_res c' h u hu, hy1, hy2, Scheme.Hom.formRes_add, Scheme.Hom.formRes_smul,
-      show Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c'.U.val
-          (Scheme.Hom.exactWedge D.f p c'.U.val (u : Γ(D.X, c'.U.val))
-            ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+    rw [c.pullPart_res c' h u hu, hy1, hy2, AlgebraicGeometry.Scheme.Hom.formRes_add, AlgebraicGeometry.Scheme.Hom.formRes_smul,
+      show AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g ((p + 1 : ℕ) : ℤ) c'.U.val
+          (AlgebraicGeometry.Scheme.Hom.exactWedge D.f p c'.U.val (u : Γ(D.X, c'.U.val))
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
               ((D.residueHom p).app c.U.val x))) = _ from
-        Scheme.Hom.formRestriction_exactWedge (f := D.f) g p c'.U.val _ _,
+        AlgebraicGeometry.Scheme.Hom.formRestriction_exactWedge (f := D.f) g p c'.U.val _ _,
       formRes_map]
-    have e2 : (Scheme.Hom.formRestriction g D.f (p : ℤ)).val.app (op c'.U.val)
-        ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+    have e2 : (AlgebraicGeometry.Scheme.Hom.formRestriction g D.f (p : ℤ)).val.app (op c'.U.val)
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
           ((D.residueHom p).app c.U.val x)) =
-        (Scheme.Hom.relativeDifferentialForms (g ≫ D.f) (p : ℤ)).presheaf.map
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ D.f) (p : ℤ)).presheaf.map
           (homOfLE (g.preimage_mono h)).op
-          (Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x)) :=
+          (AlgebraicGeometry.Scheme.Hom.formRes (f := D.f) g (p : ℤ) c.U.val ((D.residueHom p).app c.U.val x)) :=
       formRes_map g (p : ℤ) h _
     rw [e2]
     rfl
@@ -394,7 +394,7 @@ theorem Situation.weightZeroRestrictHom_app (p : ℕ) (c : D.BaseChart)
 `π^*α ↦ π̄^*(α|)`. -/
 theorem Situation.pullbackHom_comp_weightZeroRestrictHom (p : ℕ) :
     D.pullbackHom (p + 1) ≫ D.weightZeroRestrictHom g p =
-      Scheme.Hom.formRestriction g D.f ((p + 1 : ℕ) : ℤ) ≫
+      AlgebraicGeometry.Scheme.Hom.formRestriction g D.f ((p + 1 : ℕ) : ℤ) ≫
         (Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom (p + 1)) :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.hom_ext_of_isBasis
     (B := fun c : D.BaseChart => c.U.val) D.isBasis_baseChart fun c α =>
@@ -405,7 +405,7 @@ restriction is the restriction of the residue. -/
 theorem Situation.weightZeroRestrictHom_comp_residueHom (p : ℕ) :
     D.weightZeroRestrictHom g p ≫
         (Scheme.Modules.pushforward g).map ((D.baseChange g).residueHom p) =
-      D.residueHom p ≫ Scheme.Hom.formRestriction g D.f (p : ℤ) :=
+      D.residueHom p ≫ AlgebraicGeometry.Scheme.Hom.formRestriction g D.f (p : ℤ) :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.hom_ext_of_isBasis
     (B := fun c : D.BaseChart => c.U.val) D.isBasis_baseChart fun c x =>
       (congrArg (((D.baseChange g).residueHom p).app (c.baseChange g).U.val)
@@ -439,7 +439,7 @@ restriction of functions, `Ω^0_{L^⋆/S,0} = 𝒪_X ⟶ g_*𝒪_{X'} = g_*Ω^0_
 def Situation.weightZeroRestrictF :
     ∀ n : ℕ, D.weightZero n ⟶ (Scheme.Modules.pushforward g).obj ((D.baseChange g).weightZero n)
   | 0 => haveI := isIso_pullbackHom_zero D
-    inv (D.pullbackHom 0) ≫ Scheme.Hom.formRestriction g D.f ((0 : ℕ) : ℤ) ≫
+    inv (D.pullbackHom 0) ≫ AlgebraicGeometry.Scheme.Hom.formRestriction g D.f ((0 : ℕ) : ℤ) ≫
       (Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom 0)
   | p + 1 => D.weightZeroRestrictHom g p
 
@@ -447,7 +447,7 @@ def Situation.weightZeroRestrictF :
 `π^*α ↦ π̄^*(α|)`. -/
 theorem Situation.pullbackHom_comp_weightZeroRestrictF (n : ℕ) :
     D.pullbackHom n ≫ D.weightZeroRestrictF g n =
-      Scheme.Hom.formRestriction g D.f (n : ℤ) ≫
+      AlgebraicGeometry.Scheme.Hom.formRestriction g D.f (n : ℤ) ≫
         (Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom n) := by
   cases n with
   | zero =>
@@ -459,13 +459,13 @@ omit [IsAffineHom g] in
 /-- The pushforward along `g` of the inclusion `Ω^•_{X'/S} ⟶ Ω^•_{(g^*L)^⋆/S,0}` commutes with the
 differentials. -/
 theorem Situation.pushforward_inclusionMap_comm (n : ℕ) :
-    Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f n ≫
+    AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f n ≫
         (abelianSheaf D.X).map
           ((Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom (n + 1))) =
       (abelianSheaf D.X).map ((Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom n)) ≫
         D.pushforwardWeightZeroDAbHom g n := by
   have h := (D.baseChange g).inclusionMap.comm n (n + 1)
-  rw [Scheme.Hom.deRhamAbComplex_d, (D.baseChange g).weightZeroComplex_d] at h
+  rw [AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d, (D.baseChange g).weightZeroComplex_d] at h
   refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun W =>
     AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => ?_)))
   exact congrArg (fun φ => φ.hom.app (op (g ⁻¹ᵁ W.unop)) x) h.symm
@@ -482,19 +482,19 @@ theorem Situation.weightZeroDAbHom_comp_weightZeroRestrictF (n : ℕ) :
     have : IsIso ((abelianSheaf D.X).map (D.pullbackHom 0)) := Functor.map_isIso _ _
     rw [← cancel_epi ((abelianSheaf D.X).map (D.pullbackHom 0))]
     have h1 := D.inclusionMap.comm 0 1
-    rw [D.weightZeroComplex_d, Scheme.Hom.deRhamAbComplex_d] at h1
+    rw [D.weightZeroComplex_d, AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d] at h1
     have e : ∀ m : ℕ, D.inclusionMap.f m ≫ (abelianSheaf D.X).map (D.weightZeroRestrictF g m) =
-        (abelianSheaf D.X).map (Scheme.Hom.formRestriction g D.f (m : ℤ)) ≫
+        (abelianSheaf D.X).map (AlgebraicGeometry.Scheme.Hom.formRestriction g D.f (m : ℤ)) ≫
           (abelianSheaf D.X).map
             ((Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom m)) := fun m =>
       (Functor.map_comp _ _ _).symm.trans ((congrArg (abelianSheaf D.X).map
         (D.pullbackHom_comp_weightZeroRestrictF g m)).trans (Functor.map_comp _ _ _))
-    have h2 : (abelianSheaf D.X).map (Scheme.Hom.formRestriction g D.f ((0 : ℕ) : ℤ)) ≫
-          Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f 0 =
-        Scheme.Hom.deRhamDifferentialAbHom D.f 0 ≫
-          (abelianSheaf D.X).map (Scheme.Hom.formRestriction g D.f ((1 : ℕ) : ℤ)) :=
-      Scheme.Hom.formRestriction_comm_deRhamDifferentialAbHom g D.f 0
-    have h3 : Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f 0 ≫
+    have h2 : (abelianSheaf D.X).map (AlgebraicGeometry.Scheme.Hom.formRestriction g D.f ((0 : ℕ) : ℤ)) ≫
+          AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f 0 =
+        AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom D.f 0 ≫
+          (abelianSheaf D.X).map (AlgebraicGeometry.Scheme.Hom.formRestriction g D.f ((1 : ℕ) : ℤ)) :=
+      AlgebraicGeometry.Scheme.Hom.formRestriction_comm_deRhamDifferentialAbHom g D.f 0
+    have h3 : AlgebraicGeometry.Scheme.Hom.pushforwardDeRhamDifferentialAbHom g D.f 0 ≫
           (abelianSheaf D.X).map
             ((Scheme.Modules.pushforward g).map ((D.baseChange g).pullbackHom 1)) =
         (abelianSheaf D.X).map

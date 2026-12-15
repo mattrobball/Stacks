@@ -74,7 +74,7 @@ other, and `Stacks.Chow.epi_modules` transports it by hand, as
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.Scheme.Modules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (stalkFunctor)
 
 universe u
 
@@ -106,7 +106,7 @@ theorem epi_modules {M N : X.Modules} (f : M ⟶ N)
 /-- **The stalk map of an epimorphism is surjective.** Taking stalks preserves colimits, so the
 cokernel of the stalk map is the stalk of the cokernel, which is a zero module. -/
 theorem surjective_stalkLinearMap_of_epi {A B : X.Modules} (f : A ⟶ B) (hf : Epi f) (x : X) :
-    Function.Surjective (AlgebraicGeometry.stalkLinearMap A B f x) :=
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A B f x) :=
   have := hf
   (AlgebraicGeometry.Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel f x).2
     ((AlgebraicGeometry.Scheme.Modules.notMem_supp_iff_isZero_stalk (cokernel f) x).2
@@ -115,13 +115,13 @@ theorem surjective_stalkLinearMap_of_epi {A B : X.Modules} (f : A ⟶ B) (hf : E
 /-- **Precomposing with a morphism whose stalk map is surjective does not change the range of a
 stalk map.** -/
 theorem range_stalkLinearMap_comp {A A' B : X.Modules} (u : A ⟶ A') (v : A' ⟶ B) (x : X)
-    (hu : Function.Surjective (AlgebraicGeometry.stalkLinearMap A A' u x)) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap A B (u ≫ v) x) =
-      LinearMap.range (AlgebraicGeometry.stalkLinearMap A' B v x) := by
+    (hu : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap A A' u x)) :
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A B (u ≫ v) x) =
+      LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A' B v x) := by
   refine le_antisymm ?_ ?_
   · intro z hz
     obtain ⟨w, rfl⟩ := hz
-    exact ⟨AlgebraicGeometry.stalkLinearMap A A' u x w,
+    exact ⟨Root.AlgebraicGeometry.stalkLinearMap A A' u x w,
       (AlgebraicGeometry.Scheme.Modules.stalkLinearMap_comp u v x w).symm⟩
   · intro z hz
     obtain ⟨w, rfl⟩ := hz
@@ -132,8 +132,8 @@ theorem range_stalkLinearMap_comp {A A' B : X.Modules} (u : A ⟶ A') (v : A' �
 Exactness of a short complex of sheaves of modules is a stalkwise condition, and
 `A ⟶ B ⟶ cokernel f` is exact. -/
 theorem ker_stalkLinearMap_cokernel_π {A B : X.Modules} (f : A ⟶ B) (x : X) :
-    LinearMap.ker (AlgebraicGeometry.stalkLinearMap B (cokernel f) (cokernel.π f) x) =
-      LinearMap.range (AlgebraicGeometry.stalkLinearMap A B f x) := by
+    LinearMap.ker (Root.AlgebraicGeometry.stalkLinearMap B (cokernel f) (cokernel.π f) x) =
+      LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A B f x) := by
   have hx := (AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact
       (O := X.ringCatSheaf) (ShortComplex.cokernelSequence f)).1
     (ShortComplex.cokernelSequence_exact f) x
@@ -145,10 +145,10 @@ Taking stalks is exact, so the stalk of `cokernel f` is the quotient of the stal
 range of the stalk map of `f`: the stalk of `cokernel.π f` is surjective, being the stalk map of
 an epimorphism, and its kernel is that range. -/
 def cokernelStalkLinearEquiv {A B : X.Modules} (f : A ⟶ B) (x : X) :
-    (B.presheaf.stalk x ⧸ LinearMap.range (AlgebraicGeometry.stalkLinearMap A B f x) : Type u)
+    (B.presheaf.stalk x ⧸ LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A B f x) : Type u)
       ≃ₗ[X.presheaf.stalk x] (cokernel f).presheaf.stalk x :=
   (Submodule.quotEquivOfEq _ _ (ker_stalkLinearMap_cokernel_π f x).symm).trans
-    ((AlgebraicGeometry.stalkLinearMap B (cokernel f) (cokernel.π f) x).quotKerEquivOfSurjective
+    ((Root.AlgebraicGeometry.stalkLinearMap B (cokernel f) (cokernel.π f) x).quotKerEquivOfSurjective
       (surjective_stalkLinearMap_of_epi (cokernel.π f) inferInstance x))
 
 /-! ### The stalk of the first denominator quotient
@@ -181,9 +181,9 @@ product is by definition the image of the action, so the action is the epimorphi
 image followed by the inclusion, and the stalk map of an epimorphism is surjective. -/
 theorem range_stalkLinearMap_denominatorIdealTimesModuleι (L F : X.Modules)
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) (x : X) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap (denominatorIdealTimesModuleDecl L F s) F
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap (denominatorIdealTimesModuleDecl L F s) F
         (AlgebraicGeometry.denominatorIdealTimesModuleι X L F s) x) =
-      LinearMap.range (AlgebraicGeometry.stalkLinearMap (denominatorIdealTensorModule L F s) F
+      LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap (denominatorIdealTensorModule L F s) F
         (AlgebraicGeometry.denominatorIdealAction X L F s) x) := by
   have hepi := epi_modules
     (Abelian.factorThruImage (AlgebraicGeometry.denominatorIdealAction X L F s))
@@ -199,7 +199,7 @@ submodule divided out is presented by the action of the ideal on `F` rather than
 `I F` the quotient is formed from. -/
 def denominatorQuotientStalkLinearEquiv (L F : X.Modules)
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) (x : X) :
-    (F.presheaf.stalk x ⧸ LinearMap.range (AlgebraicGeometry.stalkLinearMap
+    (F.presheaf.stalk x ⧸ LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap
         (denominatorIdealTensorModule L F s) F
         (AlgebraicGeometry.denominatorIdealAction X L F s) x) : Type u)
       ≃ₗ[X.presheaf.stalk x] (denominatorQuotientDecl L F s).presheaf.stalk x :=

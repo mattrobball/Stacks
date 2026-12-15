@@ -108,18 +108,20 @@ a tag.
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -132,14 +134,14 @@ Stacks 04T4 (4). -/
 def algebraicSpaceStackTautologicalPresentation :
     StacksRepresentableCFG.EquivalenceOver
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p
-      (presheafOfCategories ((⟨Z, hZ⟩ : AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories ((⟨Z, hZ⟩ : AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p :=
   StacksRepresentableCFG.EquivalenceOver.refl _
 
 variable (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) {R : AlgebraicSpaces B S hS}
 variable (eR : StacksRepresentableCFG.EquivalenceOver
   (SelfIntersection.relation B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     𝒳.val x.hom.hom).val.p
-  (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+  (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- **The comparison on sections**: an automorphism `φ` of `x(z)` over `W` names the arrow
 `(z, z, φ)` of the self-intersection `ℛ = 𝒰 ×_{x, 𝒳, x} 𝒰`, hence a section over `W` of the
@@ -165,7 +167,7 @@ about `AlgebraicGeometry.Stack.isomSpaceToRelationSpace` that the results below 
 theorem isomSpaceToRelationSpace_app (W : BigFppfOver B S hS)
     (s : isomSection B S hS Z hZ x x (op W)) :
     (isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s =
-      PresheafOfCategories.sectionOfObj eR
+      CategoryTheory.PresheafOfCategories.sectionOfObj eR
         ((isomToRelation B S hS Z hZ x).toFunctor.obj ⟨W, Discrete.mk s⟩) rfl :=
   morphismSpaceEquiv_app_sectionOfObj B S hS
     (fibredCategory B S hS (isomSpaceOverSpace B S hS Z hZ x x))
@@ -190,7 +192,7 @@ theorem isomSection_eq_of_isomSpaceToRelationSpace_app_eq (W : BigFppfOver B S h
     (h : (isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s =
       (isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s') : s = s' := by
   rw [isomSpaceToRelationSpace_app, isomSpaceToRelationSpace_app] at h
-  have i := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eR
+  have i := CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq eR
     (z := (isomToRelation B S hS Z hZ x).toFunctor.obj ⟨W, Discrete.mk s⟩)
     (z' := (isomToRelation B S hS Z hZ x).toFunctor.obj ⟨W, Discrete.mk s'⟩)
     (W := W) rfl rfl h
@@ -223,7 +225,7 @@ theorem exists_isomSection_isomSpaceToRelationSpace_app_eq
     (hx : x ≫ π ≅ 𝟙 (algebraicSpaceStack.{u, w} B S hS Z hZ))
     (W : BigFppfOver B S hS) (t : R.obj.obj (op W)) :
     ∃ s, (isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s = t := by
-  obtain ⟨r, hr, hrs⟩ := PresheafOfCategories.exists_sectionOfObj eR (W := W) t
+  obtain ⟨r, hr, hrs⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR (W := W) t
   obtain ⟨Q, hQ⟩ := exists_eq_isomToRelation_obj B S hS Z hZ x π hx r
   subst hQ
   have hb : Q.base = W := hr
@@ -266,7 +268,7 @@ theorem isomSpaceToRelationSpace_comp_relationSourceMap :
         SelfIntersection.relationSourceMap
           (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR =
       isomSpaceOverSpaceProj B S hS Z hZ x x := by
-  refine Functor.presheafHom_ext fun V s => ?_
+  refine CategoryTheory.Functor.presheafHom_ext fun V s => ?_
   obtain ⟨V⟩ := V
   change (SelfIntersection.relationSourceMap
         (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR).app (op V)
@@ -276,8 +278,9 @@ theorem isomSpaceToRelationSpace_comp_relationSourceMap :
   exact (SelfIntersection.relationSourceMap_sectionOfObj
     (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR
     ((isomToRelation B S hS Z hZ x).toFunctor.obj ⟨V, Discrete.mk s⟩) rfl).trans
-      (PresheafOfCategories.sectionOfObj_refl _)
+      (CategoryTheory.PresheafOfCategories.sectionOfObj_refl _)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

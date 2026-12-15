@@ -31,7 +31,9 @@ Finiteness of length is expressed by Mathlib's `IsFiniteLength` predicate.
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 variable {A M : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
   [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -122,3 +124,4 @@ theorem isFiniteLength_quotient_range_of_injective
     exact congrArg (fun x : Module.support A M ↦ x.val.asIdeal) (hmax.eq_of_le hle)
 
 end Module
+end Stacks

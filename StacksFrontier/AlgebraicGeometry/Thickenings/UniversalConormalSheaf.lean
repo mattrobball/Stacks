@@ -104,7 +104,7 @@ through `Ω_{Z'/X} = 0`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

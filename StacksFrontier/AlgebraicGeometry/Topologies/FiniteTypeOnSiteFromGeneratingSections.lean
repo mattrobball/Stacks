@@ -83,9 +83,9 @@ theorem hasFiniteGlobalGenerators_of_sections (N : SheafOfModules.{w} R) {n : �
     (hgen : ∀ (V : C) (x : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ c : Fin n → R.obj.obj (op B),
         ∑ i, c i • (σ i).eval (op B) = N.val.map g.op x) :
-    N.HasFiniteGlobalGenerators := by
+    (HasFiniteGlobalGenerators N) := by
   have hsh : HasSheafify J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
   have hlb : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
   exact ⟨n, liftPow R n, biproduct.ι (fun _ : Fin n => liftUnit R),
@@ -99,7 +99,7 @@ This is the converse of `Stacks.SheafOfModules.exists_sections_of_hasFiniteGloba
 theorem hasFiniteGlobalGenerators_of_generatingSections [HasWeakSheafify J AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] (N : SheafOfModules.{w} R)
     (σ : N.GeneratingSections) (hσ : σ.IsFiniteType) :
-    N.HasFiniteGlobalGenerators := by
+    (HasFiniteGlobalGenerators N) := by
   have hfin : Finite σ.I := hσ.finite
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ.I
   refine hasFiniteGlobalGenerators_of_sections N (fun i => σ.s (e.symm i)) ?_
@@ -127,7 +127,7 @@ theorem isFiniteTypeOnSite_of_locally_finite_generators
     (M : SheafOfModules.{w} R)
     (hM : ∀ U : C, ∃ T : J.Cover U, ∀ (V : C) (g : V ⟶ U), T g →
       ∃ σ : (M.over V).GeneratingSections, σ.IsFiniteType) :
-    M.IsFiniteTypeOnSite := by
+    (IsFiniteTypeOnSite M) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨T, hT⟩ := hM U
   refine ⟨Σ V : C, {g : V ⟶ U // T.val g}, fun i => i.1, fun i => i.2.val, ?_, fun i => ?_⟩
@@ -159,10 +159,10 @@ theorem pullbackModules_isFiniteTypeOnSite
     {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-    [X.J.HasSheafCompose (forget RingCat.{w})]
-    [Y.J.HasSheafCompose (forget RingCat.{w})]
-    [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
-    [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
+    [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
+    [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
+    [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
+    [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -171,8 +171,8 @@ theorem pullbackModules_isFiniteTypeOnSite
     [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsFiniteTypeOnSite) :
-    ((f.pullbackModules).obj F).IsFiniteTypeOnSite := by
+    (hF : (Stacks.SheafOfModules.IsFiniteTypeOnSite F)) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite ((f.pullbackModules).obj F)) := by
   have : F.IsFiniteType := Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite F hF
   have hP := exists_cover_finite_generators_inverseImage f.toToposHom
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)

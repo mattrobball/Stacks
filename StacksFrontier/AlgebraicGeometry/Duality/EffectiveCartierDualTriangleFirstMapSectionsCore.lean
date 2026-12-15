@@ -84,17 +84,17 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.InternalHom
 
-variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+variable (S : Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- The trivialisation of `ℰom(𝒪_Y, -)` on sections is evaluation at the unit section, for any
 ringed space `Y`. -/
-private theorem trivialisation_val_app_aux (Y : RingedSpace.{u})
-    (A : SheafOfModules.{u} (structureSheafRing Y)) (U : Opens Y)
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_aux (Y : RingedSpace.{u})
+    (A : SheafOfModules.{u} (Stacks.structureSheafRing Y)) (U : Opens Y)
     (s : ((internalHomSecondFunctor.{u, u, u, u} (Opens.grothendieckTopology Y.carrier) Y.sheaf
       (SheafOfModules.unit (Tensor.ringSheaf (J := Opens.grothendieckTopology Y.carrier)
         Y.sheaf))).obj A).val.obj (op U)) :
     ((internalHomSecondFunctorUnitIso Y.sheaf).hom.app A).val.app (op U) s =
-      (s.app (op (Over.mk (𝟙 U)))) (RingedSite.structureSheafOne (ringedSite Y.sheaf) U) :=
+      (s.app (op (Over.mk (𝟙 U)))) (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite Y.sheaf) U) :=
   (congrArg (fun t : _ ⟶ A => (t.val.app (op U)) s)
     (internalHomSecondFunctorUnitIso_hom_app_eq_internalHomSheafUnitIso Y.sheaf A)).trans
     (internalHomSheafUnitIso_hom_val_app Y.sheaf A U s)
@@ -105,21 +105,21 @@ section**, at the ringed site of the ambient space `X` of a closed quotient morp
 This is the ringed-space identification
 `Stacks.SheafOfModules.internalHomSecondFunctorUnitIso_hom_app_eq_internalHomSheafUnitIso`
 followed by `Stacks.SheafOfModules.internalHomSheafUnitIso_hom_val_app`. -/
-theorem trivialisation_val_app_X (A : SheafOfModules.{u} (structureSheafRing S.X)) (U : Opens S.X)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_X (A : SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (U : Opens S.X)
     (s : ((internalHomSecondFunctor.{u, u, u, u} S.siteX S.X.sheaf
       S.structureSheafModuleX).obj A).val.obj (op U)) :
     ((internalHomSecondFunctorUnitIso S.X.sheaf).hom.app A).val.app (op U) s =
-      (s.app (op (Over.mk (𝟙 U)))) (RingedSite.structureSheafOne (ringedSite S.X.sheaf) U) :=
-  trivialisation_val_app_aux S.X A U s
+      (s.app (op (Over.mk (𝟙 U)))) (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.X.sheaf) U) :=
+  Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_aux S.X A U s
 
 /-- **The trivialisation of `ℰom_{𝒪_Z}(𝒪_Z, -)` on sections is evaluation at the unit
 section** — `trivialisation_val_app_X` at the ringed site of the source `Z`. -/
-theorem trivialisation_val_app_Z (A : SheafOfModules.{u} (structureSheafRing S.Z)) (U : Opens S.Z)
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_Z (A : SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) (U : Opens S.Z)
     (s : ((internalHomSecondFunctor.{u, u, u, u} S.siteZ S.Z.sheaf
       S.structureSheafModuleZ).obj A).val.obj (op U)) :
     ((internalHomSecondFunctorUnitIso S.Z.sheaf).hom.app A).val.app (op U) s =
-      (s.app (op (Over.mk (𝟙 U)))) (RingedSite.structureSheafOne (ringedSite S.Z.sheaf) U) :=
-  trivialisation_val_app_aux S.Z A U s
+      (s.app (op (Over.mk (𝟙 U)))) (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne (ringedSite S.Z.sheaf) U) :=
+  Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_aux S.Z A U s
 
 /-- **The underived core of [Stacks, Tag 0E2I] at the source `𝒪_Z`, read on sections, holds.**
 For a sheaf of `𝒪_X`-modules `F`, an open `U ⊆ X` and a morphism
@@ -133,18 +133,18 @@ This is the underived core
 at `F` on sections over `U`, with both trivialisations of `ℰom(𝒪, -)` computed by
 `trivialisation_val_app_X` and `trivialisation_val_app_Z`; every other factor is read on
 sections by definition. -/
-theorem sheafHomPushforwardSectionsCore : S.SheafHomPushforwardSectionsCore := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore : S.SheafHomPushforwardSectionsCore := by
   intro F U z
   let e := S.pushforwardInternalHom.sliceEquiv
-    ((RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0) F U
+    ((Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite S.Z.sheaf)).X 0) F U
   have hcore := NatTrans.congr_app S.sheafHomPushforwardNatIso_comp_unitIso_comp_counit F
   have hcw := congrArg (fun (t : _ ⟶ F) => (ConcreteCategory.hom (t.val.app (op U)))
     (e.symm z).val) hcore
   have hz : ((((S.sheafHomPushforwardNatIso S.structureSheafModuleZ).hom.app F).val.app (op U)))
       (e.symm z).val = z.val := congrArg SheafOfModules.Hom.val (e.apply_symm_apply z)
   refine Eq.trans ?_ (Eq.trans hcw.symm ?_)
-  · exact (trivialisation_val_app_X S F U
-      (((internalHomPrecompNatTrans S.siteX S.X.sheaf (structureSheafModuleHom S.i)).app F).val.app
+  · exact (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_X S F U
+      (((internalHomPrecompNatTrans S.siteX S.X.sheaf (Stacks.RingedSpaceModuleAdjunction.structureSheafModuleHom S.i)).app F).val.app
         (op U) (e.symm z).val)).symm
   · refine Eq.trans (congrArg (fun y =>
       ((S.modulePushforwardSheafHomExactSupportAdjunction.counit.app F).val.app (op U))
@@ -152,13 +152,13 @@ theorem sheafHomPushforwardSectionsCore : S.SheafHomPushforwardSectionsCore := b
           (S.sheafHomExactSupport.obj F)).val.app (op (S.openPreimage U)) y)) hz) ?_
     exact congrArg
       (fun y => ((S.modulePushforwardSheafHomExactSupportAdjunction.counit.app F).val.app (op U)) y)
-      (trivialisation_val_app_Z S (S.sheafHomExactSupport.obj F) (S.openPreimage U) z.val)
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.trivialisation_val_app_Z S (S.sheafHomExactSupport.obj F) (S.openPreimage U) z.val)
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 namespace Stacks.Divisors
 
-open RingedSpaceModuleAdjunction
+open _root_.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -170,7 +170,7 @@ omit [IsEffectiveCartierDivisor D] in
 by `…ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore`. -/
 theorem dualTriangleFirstMapCochainCore : DualTriangleFirstMapCochainCore D :=
   dualTriangleFirstMapCochainCore_of_sectionsCore D
-    (ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore (closedQuotient D))
+    (RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore (closedQuotient D))
 
 /-- **[Stacks, Tag 0B4B].** For an effective Cartier divisor `D ⊆ X` the canonical comparison
 morphism
@@ -186,7 +186,7 @@ with its hypothesis supplied by
 theorem isIso_normalSheafShiftToDerivedSheafHomExactSupport :
     IsIso (normalSheafShiftToDerivedSheafHomExactSupport D) :=
   isIso_normalSheafShiftToDerivedSheafHomExactSupport_of_sectionsCore D
-    (ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore (closedQuotient D))
+    (RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.sheafHomPushforwardSectionsCore (closedQuotient D))
 
 end Stacks.Divisors
 

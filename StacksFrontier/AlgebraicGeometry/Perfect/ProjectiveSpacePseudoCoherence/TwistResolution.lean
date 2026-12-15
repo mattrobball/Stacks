@@ -35,18 +35,20 @@ pseudo-coherent. This is the implication (5) ⟹ (1) of [Stacks, Tag 0CSG].
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver twistOverMulIso twistZeroIsoUnit)
-open AlgebraicGeometry.ProjectiveSpaceDirectImage (proj)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceDirectImage (proj)
 
 variable {A : Type u} [CommRing A] (n : ℕ)
 
@@ -61,7 +63,7 @@ private theorem map_comp_map_inv_apply {C D : Type*} [Category C] [Category D]
 
 section Unit
 
-variable (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
+variable (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- `H^j(RΓ_A(M))`, with the scalars forgotten, is `H^0` of the abelian derived global sections of
 `M[j]`, naturally in `M`. -/
@@ -135,10 +137,10 @@ end Unit
 
 /-- Twisting by `𝒪(e)`: the functor `- ⊗^𝐋 𝒪(e)[0]` on `D(𝒪_{ℙⁿ_A})`. -/
 abbrev tensorTwist (e : ℤ) :
-    DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules ⥤
-      DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules :=
+    DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules ⥤
+      DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules :=
   (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-    (projectiveSpaceOver n (Spec (.of A))).sheaf).flip.obj (twistObj n (Spec (.of A)) e)
+    (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).sheaf).flip.obj (twistObj n (AlgebraicGeometry.Spec (.of A)) e)
 
 /-- Twisting by `𝒪(e)` commutes with shifts. -/
 instance tensorTwist_commShift (e : ℤ) : (tensorTwist (A := A) n e).CommShift ℤ :=
@@ -150,34 +152,34 @@ instance tensorTwist_isTriangulated (e : ℤ) : (tensorTwist (A := A) n e).IsTri
 
 /-- The twisted global sections `RΓ_A(ℙⁿ_A, - ⊗^𝐋 𝒪(e))`. -/
 abbrev twistedSections (e : ℤ) :
-    DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules ⥤
+    DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules ⥤
       DerivedCategory (ModuleCat.{u} A) :=
   tensorTwist n e ⋙ derivedGlobalSectionsOver (proj (A := A) n)
 
 /-- `𝒪(-e)[j] ⊗^𝐋 𝒪(e)[0] ≅ 𝒪[j]`. -/
 def singleTwistTensorUnitIso (j e : ℤ) :
     (tensorTwist (A := A) n e).obj
-        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (-e))) ≅
-      (DerivedCategory.singleFunctor (projectiveSpaceOver n (Spec (.of A))).Modules j).obj
-        (SheafOfModules.unit (projectiveSpaceOver n (Spec (.of A))).ringCatSheaf) :=
-  singleTwistTensorIso n (Spec (.of A)) j (-e) e ≪≫
+        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (-e))) ≅
+      (DerivedCategory.singleFunctor (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules j).obj
+        (SheafOfModules.unit (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).ringCatSheaf) :=
+  singleTwistTensorIso n (AlgebraicGeometry.Spec (.of A)) j (-e) e ≪≫
     (DerivedCategory.singleFunctor _ j).mapIso
-      (eqToIso (congrArg (twistOver n (Spec (.of A))) (by ring)) ≪≫ twistZeroIsoUnit n _)
+      (eqToIso (congrArg (twistOver n (AlgebraicGeometry.Spec (.of A))) (by ring)) ≪≫ twistZeroIsoUnit n _)
 
 /-- **Every class in `H^j RΓ_A(C ⊗^𝐋 𝒪(e))` comes from a morphism `𝒪(-e)[-j] ⟶ C`.** -/
 theorem exists_twist_hom_mem_range
-    (C : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules) (e j : ℤ)
+    (C : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (e j : ℤ)
     (x : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
       ((twistedSections n e).obj C)) :
-    ∃ (α : (DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (-e)) ⟶ C)
+    ∃ (α : (DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (-e)) ⟶ C)
       (z : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
         ((twistedSections n e).obj
-          ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (-e))))),
+          ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (-e))))),
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).map
         ((twistedSections n e).map α)).hom z = x := by
   obtain ⟨β, z, hz⟩ := exists_unit_hom_mem_range _ (proj (A := A) n) _ j x
   let γ := singleTwistTensorUnitIso (A := A) n j e
-  let F := (twistEquivalence n (Spec (.of A)) e).fullyFaithfulFunctor
+  let F := (twistEquivalence n (AlgebraicGeometry.Spec (.of A)) e).fullyFaithfulFunctor
   let α := F.preimage (γ.hom ≫ β)
   have hα : (tensorTwist (A := A) n e).map α = γ.hom ≫ β := F.map_preimage _
   let H := derivedGlobalSectionsOver (proj (A := A) n) ⋙
@@ -192,9 +194,9 @@ theorem exists_twist_hom_mem_range
 /-- `RΓ_A(𝒪(a)[j] ⊗^𝐋 𝒪(e)) ≅ RΓ_A(𝒪(a + e)[j])`. -/
 def twistedSectionsSingleTwistIso (e j a : ℤ) :
     (twistedSections (A := A) n e).obj
-        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) a)) ≅
+        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) a)) ≅
       (derivedGlobalSectionsOver (proj (A := A) n)).obj
-        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (a + e))) :=
+        ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (a + e))) :=
   (derivedGlobalSectionsOver (proj (A := A) n)).mapIso (singleTwistTensorIso n _ j a e)
 
 /-- An object of `D(A)` is good at `j` if it is pseudo-coherent with no cohomology above
@@ -227,25 +229,25 @@ theorem isGoodAt_biproduct (j : ℤ) :
   induction r with
   | zero =>
     intro f _
-    have hz := isZero_biproduct_of_isEmpty f
+    have hz := CategoryTheory.Limits.isZero_biproduct_of_isEmpty f
     exact ⟨(StacksDraft.PseudoCoherence.pseudoCoherent_of_isZero _ hz).1,
       fun i _ => Functor.map_isZero _ hz⟩
   | succ r ih =>
     intro f hf
-    exact ((hf 0).biprod (ih _ fun k => hf k.succ)).ofIso (biproductFinSuccIso r f).symm
+    exact ((hf 0).biprod (ih _ fun k => hf k.succ)).ofIso (CategoryTheory.Limits.biproductFinSuccIso r f).symm
 
 /-- For `-n ≤ a + e`, `RΓ_A(𝒪(a)[j] ⊗^𝐋 𝒪(e))` is pseudo-coherent with no cohomology above
 degree `j`. -/
 theorem isGoodAt_twistedSections_singleFunctor (e j a : ℤ) (h : -(n : ℤ) ≤ a + e) :
     IsGoodAt j ((twistedSections (A := A) n e).obj
-      ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) a))) := by
+      ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) a))) := by
   refine IsGoodAt.ofIso ?_ (twistedSectionsSingleTwistIso n e j a).symm
   refine ⟨(ProjectiveSpaceDirectImage.IsTwistLike.singleFunctor n
     (ProjectiveSpaceDirectImage.isTwistLike_twistOver (a + e)) j).2, fun i hi => ?_⟩
   have e₁ : (derivedGlobalSectionsOver (proj (A := A) n)).obj
-      ((DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (a + e))) ≅
+      ((DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (a + e))) ≅
       ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) (a + e))))⟦-j⟧ :=
+        ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (a + e))))⟦-j⟧ :=
     (derivedGlobalSectionsOver (proj (A := A) n)).mapIso
         (((DerivedCategory.singleFunctors _).shiftIso (-j) j 0 (by omega)).app _).symm ≪≫
       ((derivedGlobalSectionsOver (proj (A := A) n)).commShiftIso (-j)).app _
@@ -261,32 +263,32 @@ theorem isGoodAt_twistedSections_singleFunctor (e j a : ℤ) (h : -(n : ℤ) ≤
 `RΓ_A(C ⊗^𝐋 𝒪(e))`, `0 ≤ e ≤ n`, are pseudo-coherent with no cohomology above degree `j`. Then
 there is a finite sum `S` of twists `𝒪(-e)[-j]`, `0 ≤ e ≤ n`, with a morphism `S ⟶ C` surjective
 on `H^j RΓ_A(- ⊗^𝐋 𝒪(e))` for every `0 ≤ e ≤ n`. -/
-theorem exists_kill (C : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules) (j : ℤ)
+theorem exists_kill (C : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (j : ℤ)
     (hC : ∀ e : ℕ, e ≤ n → IsGoodAt j ((twistedSections n e).obj C)) :
-    ∃ (S : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules) (α : S ⟶ C),
+    ∃ (S : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (α : S ⟶ C),
       (∀ m : ℤ, RingedSpace.IsPseudoCoherentFrom
-        (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) S m) ∧
+        (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) S m) ∧
       (∀ e : ℕ, e ≤ n → IsGoodAt j ((twistedSections n e).obj S)) ∧
       ∀ e : ℕ, e ≤ n → Epi ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).map
         ((twistedSections n e).map α)) := by
   have hfin : ∀ e : Fin (n + 1), Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
         ((twistedSections n (e : ℕ)).obj C)) := fun e =>
-    _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ j
+    PseudoCoherence.finite_homology_of_isPseudoCoherentFrom _ j
       ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_all _).1 (hC e (by omega)).1 j)
       (hC e (by omega)).2
   choose r g hg using fun e => (hfin e).exists_fin
   choose α z hz using fun (e : Fin (n + 1)) (k : Fin (r e)) =>
     exists_twist_hom_mem_range n C (e : ℕ) j (g e k)
-  let f : Fin (n + 1) → DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules :=
+  let f : Fin (n + 1) → DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules :=
     fun e => ⨁ fun _ : Fin (r e) =>
-      (DerivedCategory.singleFunctor _ j).obj (twistOver n (Spec (.of A)) (-((e : ℕ) : ℤ)))
+      (DerivedCategory.singleFunctor _ j).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) (-((e : ℕ) : ℤ)))
   let α' : ⨁ f ⟶ C := biproduct.desc fun e => biproduct.desc (α e)
   refine ⟨⨁ f, α', fun m => ?_, fun e he => ?_, fun e he => ?_⟩
   · refine AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_biproduct
-      (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) m (n + 1) f fun e => ?_
+      (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) m (n + 1) f fun e => ?_
     exact AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_biproduct
-      (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) m (r e) _ fun _ =>
+      (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) m (r e) _ fun _ =>
         ProjectiveSpaceDirectImage.isPseudoCoherentFrom_singleFunctor_twistOver' n _ j m
   · refine IsGoodAt.ofIso (isGoodAt_biproduct j (n + 1) _ fun e' => ?_)
       ((twistedSections n e).mapBiproduct f).symm
@@ -311,11 +313,11 @@ variable {n} in
 pseudo-coherent with no cohomology above degree `j` is `(j + 1 - N)`-pseudo-coherent for every
 `N`. -/
 theorem isPseudoCoherentFrom_of_isGoodAt (N : ℕ) :
-    ∀ (C : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules) (j : ℤ),
+    ∀ (C : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (j : ℤ),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj C).IsQuasicoherent) →
       (∀ e : ℕ, e ≤ n → IsGoodAt j ((twistedSections n e).obj C)) →
       RingedSpace.IsPseudoCoherentFrom
-        (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) C (j + 1 - N) := by
+        (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) C (j + 1 - N) := by
   induction N with
   | zero =>
     intro C j hqc hC
@@ -324,7 +326,7 @@ theorem isPseudoCoherentFrom_of_isGoodAt (N : ℕ) :
       rw [DerivedCategory.isLE_iff]
       exact fun i hi => hz i (by omega)
     exact Stacks.Cohomology.PseudoCoherentTensor.isPseudoCoherentFrom_of_isLE
-      (projectiveSpaceOver n (Spec (.of A))).toRingedSpace C _ hle
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace C _ hle
   | succ N ih =>
     intro C j hqc hC
     obtain ⟨S, α, hS, hSgood, hepi⟩ := exists_kill n C j hC
@@ -333,17 +335,17 @@ theorem isPseudoCoherentFrom_of_isGoodAt (N : ℕ) :
       fun i => isQuasicoherent_homology_of_isPseudoCoherentFrom _ S (i - 1) i (hS (i - 1))
         (by omega)
     have hws := Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre
-      (projectiveSpaceOver n (Spec (.of A)))
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)))
     have hC'qc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj C').IsQuasicoherent :=
-      @_root_.DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished
-        (projectiveSpaceOver n (Spec (.of A))).Modules _ _
-        (HasDerivedCategory.standard (projectiveSpaceOver n (Spec (.of A))).Modules)
-        (SheafOfModules.isQuasicoherent (projectiveSpaceOver n (Spec (.of A))).ringCatSheaf) hws
+      @DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished
+        (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules _ _
+        (HasDerivedCategory.standard (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
+        (SheafOfModules.isQuasicoherent (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).ringCatSheaf) hws
         ((Triangle.mk α g h).rotate) (rot_of_distTriang _ hT) hqc
-        (@_root_.DerivedCategoryB.derivedCategoryB_shift_mem
-          (projectiveSpaceOver n (Spec (.of A))).Modules _ _
-          (HasDerivedCategory.standard (projectiveSpaceOver n (Spec (.of A))).Modules)
-          (SheafOfModules.isQuasicoherent (projectiveSpaceOver n (Spec (.of A))).ringCatSheaf)
+        (@DerivedCategoryB.derivedCategoryB_shift_mem
+          (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules _ _
+          (HasDerivedCategory.standard (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
+          (SheafOfModules.isQuasicoherent (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).ringCatSheaf)
           hws 1 S hSqc)
     have hC'good : ∀ e : ℕ, e ≤ n → IsGoodAt (j - 1) ((twistedSections n e).obj C') := by
       intro e he
@@ -357,20 +359,20 @@ theorem isPseudoCoherentFrom_of_isGoodAt (N : ℕ) :
     have hm : j + 1 - ((N + 1 : ℕ) : ℤ) = j - 1 + 1 - N := by push_cast; ring
     rw [hm]
     exact @RingedSpace.isPseudoCoherentFrom_obj₂_of_distinguished
-      (projectiveSpaceOver n (Spec (.of A))).toRingedSpace _ _ _ hT (hS _) hC'
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace _ _ _ hT (hS _) hC'
 
 /-- Let `A` be a ring, `n ≥ 0` and `K` an object of `D_QCoh(𝒪_{ℙⁿ_A})`. If
 `RΓ_A(ℙⁿ_A, K ⊗^𝐋 𝒪(d))` is a pseudo-coherent object of `D(A)` for `d = 0, 1, …, n`, then `K` is
 pseudo-coherent ([Stacks, Tag 0CSG], (5) ⟹ (1)). -/
 theorem isPseudoCoherent_of_twists
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent)
     (h : ∀ d : ℕ, d ≤ n → StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((derivedGlobalSectionsOver (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-          (projectiveSpaceOver n (Spec (.of A))).sheaf).obj K).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) d))))) :
-    RingedSpace.IsPseudoCoherent (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) K := by
+          (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).sheaf).obj K).obj
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) d))))) :
+    RingedSpace.IsPseudoCoherent (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) K := by
   have hb : ∀ d : Fin (n + 1), ∃ b : ℤ, ∀ i : ℤ, b < i →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         ((twistedSections n (d : ℕ)).obj K)) := fun d =>
@@ -383,7 +385,7 @@ theorem isPseudoCoherent_of_twists
   have hgood : ∀ e : ℕ, e ≤ n → IsGoodAt j₀ ((twistedSections n e).obj K) := fun e he =>
     ⟨h e he, fun i hi => hb ⟨e, by omega⟩ i (by have := hj₀ ⟨e, by omega⟩; omega)⟩
   have hall : ∀ m : ℤ, RingedSpace.IsPseudoCoherentFrom
-      (X := (projectiveSpaceOver n (Spec (.of A))).toRingedSpace) K m := fun m => by
+      (X := (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).toRingedSpace) K m := fun m => by
     obtain ⟨P, hP, e⟩ := isPseudoCoherentFrom_of_isGoodAt (j₀ + 1 - m).toNat K j₀ hK hgood
     exact ⟨P, hP.mono (by omega), e⟩
   obtain ⟨P, -, ⟨e⟩⟩ := hall 0
@@ -392,3 +394,4 @@ theorem isPseudoCoherent_of_twists
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherence
 
 end
+end Stacks

@@ -62,7 +62,7 @@ is `GeometricallyReduced f` and `GeometricallyConnected f`. -/
 @[stacks 0E0L "both conclusions: f_*O_X = O_S, as invertibility of the comparison f.c of sheaves \
 of rings, and the same for every base change, stated for every cartesian square over S."]
 theorem isIso_c_and_isIso_c_of_isPullback [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] [GeometricallyReduced f] [GeometricallyConnected f] :
+    [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f] [GeometricallyConnected f] :
     IsIso f.c ∧ ∀ {X' S' : Scheme.{u}} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'},
       IsPullback g' f' f g → IsIso f'.c :=
   have h := (ProperFlatStructureSheafSplitting.properFlat_structureSheaf_splitting f

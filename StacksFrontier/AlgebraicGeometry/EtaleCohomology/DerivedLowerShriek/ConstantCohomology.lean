@@ -52,7 +52,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 cohomology objects of the second and third vertices of a distinguished triangle of `D⁺(C)`
 contains those of the first, by the five term exact sequence
 `H^{n-1}(T₂) → H^{n-1}(T₃) → H^n(T₁) → H^n(T₂) → H^n(T₃)`. -/
-theorem prop_homology_obj₁_of_distTriang_plus (P : ObjectProperty C) [P.IsWeakSerreClass]
+theorem prop_homology_obj₁_of_distTriang_plus (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (T : Pretriangulated.Triangle (DerivedCategory.Plus C)) (hT : T ∈ distTriang _)
     (h₂ : ∀ i : ℤ, P ((DerivedCategory.Plus.homologyFunctor C i).obj T.obj₂))
     (h₃ : ∀ i : ℤ, P ((DerivedCategory.Plus.homologyFunctor C i).obj T.obj₃)) (n : ℤ) :
@@ -62,8 +62,8 @@ theorem prop_homology_obj₁_of_distTriang_plus (P : ObjectProperty C) [P.IsWeak
   have h₂' : ∀ i : ℤ, P ((DerivedCategory.homologyFunctor C i).obj T'.obj₂) := h₂
   have h₃' : ∀ i : ℤ, P ((DerivedCategory.homologyFunctor C i).obj T'.obj₃) := h₃
   change P ((DerivedCategory.homologyFunctor C n).obj T'.obj₁)
-  exact ObjectProperty.prop_mid_of_exact₄
-    (fun S hS a b c d => P.prop_obj₂_of_exact S hS a b c d)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (fun S hS a b c d => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P S hS a b c d))
     (f₀ := (DerivedCategory.homologyFunctor C (n - 1)).map T'.mor₂)
     (f₁ := DerivedCategory.HomologySequence.δ T' (n - 1) n (by omega))
     (f₂ := (DerivedCategory.homologyFunctor C n).map T'.mor₁)
@@ -127,7 +127,7 @@ sheaf on `M` to the constant sheaf on `M`. -/
 theorem HasConstantCohomologyPlus.inverseImage {Y : Scheme.{u}} (g : Y ⟶ X)
     {K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)} (hK : HasConstantCohomologyPlus Λ M K) :
     HasConstantCohomologyPlus Λ M
-      ((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryPlus.obj K) := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ g)).obj K) := by
   intro q
   obtain ⟨e⟩ := nonempty_homology_etaleModuleDerivedInverseImagePlus_iso Λ g K q
   exact isZero_or_nonempty_iso_of_functor _ (hK q) e
@@ -138,10 +138,10 @@ agrees with inverse image. -/
 theorem HasConstantCohomologyPlus.restriction {U : Scheme.{u}} (j : U ⟶ X) [Etale j]
     {K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)} (hK : HasConstantCohomologyPlus Λ M K) :
     HasConstantCohomologyPlus Λ M
-      ((etaleModuleRestriction.{u, r} Λ j).mapDerivedCategoryPlus.obj K) := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ j)).obj K) := by
   intro q
   let e : (DerivedCategory.Plus.homologyFunctor _ q).obj
-      ((etaleModuleRestriction.{u, r} Λ j).mapDerivedCategoryPlus.obj K) ≅
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ j)).obj K) ≅
       (etaleModuleRestriction.{u, r} Λ j).obj ((DerivedCategory.Plus.homologyFunctor _ q).obj K) :=
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (etaleModuleRestriction.{u, r} Λ j) q).app (DerivedCategory.Plus.ι.obj K)
@@ -156,12 +156,12 @@ private theorem nonempty_mapDerivedCategoryPlus_singleFunctor_iso {Y : Scheme.{u
     [PreservesFiniteColimits F] {K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     {A : EtaleModules.{u, r} Λ X} {B : EtaleModules.{u, r} Λ Y}
     (e : K ≅ (DerivedCategory.Plus.singleFunctor _ 0).obj A) (c : F.obj A ≅ B) :
-    Nonempty (F.mapDerivedCategoryPlus.obj K ≅ (DerivedCategory.Plus.singleFunctor _ 0).obj B) :=
-  let e₁ : DerivedCategory.Plus.ι.obj (F.mapDerivedCategoryPlus.obj
+    Nonempty ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj K ≅ (DerivedCategory.Plus.singleFunctor _ 0).obj B) :=
+  let e₁ : DerivedCategory.Plus.ι.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj A)) ≅
       DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj (F.obj A)) :=
     (F.mapDerivedCategorySingleFunctor 0).app A
-  ⟨F.mapDerivedCategoryPlus.mapIso e ≪≫ DerivedCategory.Plus.ι.preimageIso e₁ ≪≫
+  ⟨(CategoryTheory.Functor.mapDerivedCategoryPlus F).mapIso e ≪≫ DerivedCategory.Plus.ι.preimageIso e₁ ≪≫
     (DerivedCategory.Plus.singleFunctor _ 0).mapIso c⟩
 
 /-- **Inverse image of the constant sheaf in degree `0`.** For `g : Y ⟶ X`, the derived inverse
@@ -171,7 +171,7 @@ theorem nonempty_inverseImage_singleFunctor_constantSheaf_iso {Y : Scheme.{u}} (
     {K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (hK : Nonempty (K ≅ (DerivedCategory.Plus.singleFunctor _ 0).obj
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M))) :
-    Nonempty ((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryPlus.obj K ≅
+    Nonempty ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ g)).obj K ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((constantSheaf Y.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M)) := by
   obtain ⟨e⟩ := hK
@@ -185,7 +185,7 @@ theorem nonempty_restriction_singleFunctor_constantSheaf_iso {U : Scheme.{u}} (j
     {K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (hK : Nonempty (K ≅ (DerivedCategory.Plus.singleFunctor _ 0).obj
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M))) :
-    Nonempty ((etaleModuleRestriction.{u, r} Λ j).mapDerivedCategoryPlus.obj K ≅
+    Nonempty ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ j)).obj K ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((constantSheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M)) := by
   obtain ⟨e⟩ := hK
@@ -202,12 +202,12 @@ theorem hasConstantCohomologyPlus_of_iso_singleFunctor
   (hasConstantCohomologyPlus_singleFunctor Λ M).of_iso hK.some.symm
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **Constant cohomology on a finite module over a torsion Noetherian ring is constructible and
 torsion**, on a quasi-compact quasi-separated scheme of a big étale site. -/
-theorem HasConstantCohomologyPlus.isConstructible_and_isTorsion (B : BigEtaleSite.{u})
+theorem HasConstantCohomologyPlus.isConstructible_and_isTorsion (B : AlgebraicGeometry.BigEtaleSite.{u})
     {Λ : Type} [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     {X : B.Scheme} [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] {M : ModuleCat.{u + 1} Λ}
     (hM : Module.Finite Λ M) {K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj)}

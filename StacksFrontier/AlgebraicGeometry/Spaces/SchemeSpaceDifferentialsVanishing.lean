@@ -53,36 +53,38 @@ for the sheaf of differentials of a morphism of algebraic spaces, which gives St
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {T R : Scheme.{u}} (φ : T ⟶ R)
+variable {T R : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ R)
 
 /-- Composing `relativeDifferentialsMap` with the isomorphism `pullbackCongr` of an equality
 `f₁ = f₂` gives the `relativeDifferentialsMap` of `f₁`. -/
-theorem pullbackCongr_hom_app_comp_relativeDifferentialsMap {X X' S S' : Scheme.{u}}
+theorem pullbackCongr_hom_app_comp_relativeDifferentialsMap {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     {f₁ f₂ : X' ⟶ X} (h : f₁ = f₂) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
     (h₁ : f₁ ≫ p = p' ≫ g) (h₂ : f₂ ≫ p = p' ≫ g) :
-    (Scheme.Modules.pullbackCongr h).hom.app (relativeDifferentials p) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app (relativeDifferentials p) ≫
         relativeDifferentialsMap f₂ p p' g h₂ = relativeDifferentialsMap f₁ p p' g h₁ := by
   subst h
-  simp [Scheme.Modules.pullbackCongr]
+  simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 /-- The comparison `Z.hom^*Ω_{T/R} ⟶ Ω_{Z/R}` for a scheme `Z` over `T`. -/
 noncomputable abbrev overDifferentialsComparison (Z : Over T) :
-    (Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ) ⟶
+    (AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ) ⟶
       relativeDifferentials (Z.hom ≫ φ) :=
   relativeDifferentialsMap Z.hom φ (Z.hom ≫ φ) (𝟙 R) (Category.comp_id _).symm
 
 /-- The comparison `Z.hom^*Ω_{T/R} ⟶ Ω_{Z/R}` is natural in the scheme `Z` over `T`. -/
 theorem overDifferentialsComparison_naturality {Z Z' : Over T} (g : Z' ⟶ Z) :
-    (Scheme.Modules.pullbackComp g.left Z.hom).hom.app (relativeDifferentials φ) ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (relativeDifferentials φ) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp g.left Z.hom).hom.app (relativeDifferentials φ) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (relativeDifferentials φ) ≫
           overDifferentialsComparison φ Z' =
-      (Scheme.Modules.pullback g.left).map (overDifferentialsComparison φ Z) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback g.left).map (overDifferentialsComparison φ Z) ≫
         relativeDifferentialsMap g.left (Z.hom ≫ φ) (Z'.hom ≫ φ) (𝟙 R)
           (by rw [← Over.w g]; simp) := by
   rw [pullbackCongr_hom_app_comp_relativeDifferentialsMap (Over.w g) φ (Z'.hom ≫ φ) (𝟙 R)
@@ -94,14 +96,14 @@ theorem overDifferentialsComparison_naturality {Z Z' : Over T} (g : Z' ⟶ Z) :
 /-- The naturality of `overDifferentialsComparison`, transposed along the adjunction between
 pullback and pushforward along `g.left`. -/
 theorem unit_comp_pushforward_map_overDifferentialsComparison {Z Z' : Over T} (g : Z' ⟶ Z) :
-    (Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
-        ((Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ)) ≫
-      (Scheme.Modules.pushforward g.left).map
-        (((Scheme.Modules.pullbackComp g.left Z.hom).hom.app (relativeDifferentials φ) ≫
-          (Scheme.Modules.pullbackCongr (Over.w g)).hom.app (relativeDifferentials φ)) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward g.left).map
+        (((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left Z.hom).hom.app (relativeDifferentials φ) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app (relativeDifferentials φ)) ≫
             overDifferentialsComparison φ Z') =
       overDifferentialsComparison φ Z ≫
-        (Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _
           (relativeDifferentialsMap g.left (Z.hom ≫ φ) (Z'.hom ≫ φ) (𝟙 R)
             (by rw [← Over.w g]; simp)) := by
   refine (Adjunction.homEquiv_unit _ _ _ _).symm.trans ?_
@@ -112,12 +114,12 @@ theorem unit_comp_pushforward_map_overDifferentialsComparison {Z Z' : Over T} (g
 /-- On global sections, `overDifferentialsComparison` sends the pullback of a section along `g`
 to the image under `relativeDifferentialsMap` of its comparison. -/
 theorem overDifferentialsComparison_app_pullbackSectionsMap {Z Z' : Over T} (g : Z' ⟶ Z)
-    (s : Γ((Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ), ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ), ⊤)) :
     (overDifferentialsComparison φ Z').app ⊤
         (pullbackSectionsMap (relativeDifferentials φ) g s) =
       (relativeDifferentials (Z'.hom ≫ φ)).presheaf.map
         (eqToHom (show (⊤ : Z'.left.Opens) = g.left ⁻¹ᵁ ⊤ by simp)).op
-        ((((Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _
+        ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left).homEquiv _ _
           (relativeDifferentialsMap g.left (Z.hom ≫ φ) (Z'.hom ≫ φ) (𝟙 R)
             (by rw [← Over.w g]; simp))).app ⊤) ((overDifferentialsComparison φ Z).app ⊤ s)) := by
   exact (PresheafOfModules.naturality_apply (overDifferentialsComparison φ Z').val _ _).trans
@@ -125,13 +127,13 @@ theorem overDifferentialsComparison_app_pullbackSectionsMap {Z Z' : Over T} (g :
       (unit_comp_pushforward_map_overDifferentialsComparison φ g)))
 
 /-- Restriction of a global section along an `eqToHom` between `⊤` and `⊤` is the identity. -/
-theorem presheaf_map_eqToHom_top_apply {X : Scheme.{u}} (h : (⊤ : X.Opens) = ⊤)
+theorem presheaf_map_eqToHom_top_apply {X : AlgebraicGeometry.Scheme.{u}} (h : (⊤ : X.Opens) = ⊤)
     (y : Γ(X, ⊤)) : X.presheaf.map (eqToHom h).op y = y := by
   simp
 
 section Etale
 
-variable (Z : Over T) [Etale Z.hom]
+variable (Z : Over T) [AlgebraicGeometry.Etale Z.hom]
 
 /-- For `Z` étale over `T`, the comparison `Z.hom^*Ω_{T/R} ⟶ Ω_{Z/R}` is an isomorphism. -/
 instance isIso_overDifferentialsComparison : IsIso (overDifferentialsComparison φ Z) :=
@@ -140,7 +142,7 @@ instance isIso_overDifferentialsComparison : IsIso (overDifferentialsComparison 
 /-- The universal derivation of `Z ⟶ R`, read in `Γ(Z, Z.hom^*Ω_{T/R})` through the comparison
 isomorphism of Stacks 04BX. -/
 noncomputable def overEtaleDifferential (a : Γ(Z.left, ⊤)) :
-    Γ((Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ), ⊤) :=
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj (relativeDifferentials φ), ⊤) :=
   (inv (overDifferentialsComparison φ Z)).app ⊤
     ((universalRelativeDerivation (Z.hom ≫ φ)).d (X := op ⊤) a)
 
@@ -171,7 +173,7 @@ theorem overDifferentialsComparison_app_injective :
 
 /-- `overEtaleDifferential` commutes with pullback of sections along a morphism of étale schemes
 over `T`. -/
-theorem pullbackSectionsMap_overEtaleDifferential {Z' : Over T} [Etale Z'.hom] (g : Z' ⟶ Z)
+theorem pullbackSectionsMap_overEtaleDifferential {Z' : Over T} [AlgebraicGeometry.Etale Z'.hom] (g : Z' ⟶ Z)
     (a : Γ(Z.left, ⊤)) :
     pullbackSectionsMap (relativeDifferentials φ) g (overEtaleDifferential φ Z a) =
       overEtaleDifferential φ Z' (g.left.appTop a) := by
@@ -188,8 +190,8 @@ theorem pullbackSectionsMap_overEtaleDifferential {Z' : Over T} [Etale Z'.hom] (
 
 /-- `overEtaleDifferential φ Z` vanishes on functions pulled back along `k : Z ⟶ Y'` from a scheme
 `Y'` étale over `R` with `k ≫ v = Z.hom ≫ φ`. -/
-theorem overEtaleDifferential_appTop_eq_zero {Y' : Scheme.{u}} (k : Z.left ⟶ Y') (v : Y' ⟶ R)
-    [Etale v] (hk : k ≫ v = Z.hom ≫ φ) (b : Γ(Y', ⊤)) :
+theorem overEtaleDifferential_appTop_eq_zero {Y' : AlgebraicGeometry.Scheme.{u}} (k : Z.left ⟶ Y') (v : Y' ⟶ R)
+    [AlgebraicGeometry.Etale v] (hk : k ≫ v = Z.hom ≫ φ) (b : Γ(Y', ⊤)) :
     overEtaleDifferential φ Z (k.appTop b) = 0 := by
   apply overDifferentialsComparison_app_injective φ Z
   rw [overDifferentialsComparison_app_overEtaleDifferential, map_zero]
@@ -210,7 +212,7 @@ derivation of `φ` vanishes on `Γ(T, A)`. -/
 theorem universalRelativeDerivation_d_eq_zero_of_overEtaleDifferential (A : T.Opens)
     (h1 : Z.hom ⁻¹ᵁ A = ⊤)
     (h2 : Function.Injective
-      (((Scheme.Modules.pullbackPushforwardAdjunction Z.hom).unit.app
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction Z.hom).unit.app
         (relativeDifferentials φ)).app A))
     (hD : ∀ a : Γ(Z.left, ⊤), overEtaleDifferential φ Z a = 0) (a : Γ(T, A)) :
     (universalRelativeDerivation φ).d (X := op A) a = 0 := by
@@ -266,6 +268,7 @@ theorem isZero_relativeDifferentials_of_d_eq_zero
 end AlgebraicGeometry.Scheme.Hom
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 universe v₁ v₂ u₁ u₂
 
@@ -326,20 +329,21 @@ theorem CategoryTheory.Sheaf.moduleSheaf_obj_map_apply.{v₁, u₁} {C : Type u�
     (CategoryTheory.Sheaf.moduleSheaf.{u, v₁, u₁} R G).obj.map g x = G.val.map g x := rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {U V : BigFppfOver B S hS} (ψ : U ⟶ V)
 
 /-- The sheaf of modules `W ↦ Γ(W, W.hom^*Ω_{U/V})` on the small étale site of the scheme. -/
 noncomputable def schemeSmallEtaleDifferentials :
-    SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) where
-  val := _root_.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules _ _ _
+  val := AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules _ _ _
     (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ))
-  isSheaf := _root_.AlgebraicGeometry.SmallEtale.isSheaf_sectionsPresheafOfModules _ _ _ _
+  isSheaf := AlgebraicGeometry.SmallEtale.isSheaf_sectionsPresheafOfModules _ _ _ _
 
 /-- `overEtaleDifferential φ Z` is additive. -/
-theorem overEtaleDifferential_add {T R : Scheme.{u}} (φ : T ⟶ R) (Z : Over T) [Etale Z.hom]
+theorem overEtaleDifferential_add {T R : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ R) (Z : Over T) [AlgebraicGeometry.Etale Z.hom]
     (a b : Γ(Z.left, ⊤)) :
     Scheme.Hom.overEtaleDifferential φ Z (a + b) =
       Scheme.Hom.overEtaleDifferential φ Z a + Scheme.Hom.overEtaleDifferential φ Z b := by
@@ -348,32 +352,32 @@ theorem overEtaleDifferential_add {T R : Scheme.{u}} (φ : T ⟶ R) (Z : Over T)
     (map_add _ _ _)
 
 /-- `overEtaleDifferential φ Z` satisfies the Leibniz rule. -/
-theorem overEtaleDifferential_mul {T R : Scheme.{u}} (φ : T ⟶ R) (Z : Over T) [Etale Z.hom]
+theorem overEtaleDifferential_mul {T R : AlgebraicGeometry.Scheme.{u}} (φ : T ⟶ R) (Z : Over T) [AlgebraicGeometry.Etale Z.hom]
     (a b : Γ(Z.left, ⊤)) :
     Scheme.Hom.overEtaleDifferential φ Z (a * b) =
       a • Scheme.Hom.overEtaleDifferential φ Z b + b • Scheme.Hom.overEtaleDifferential φ Z a := by
   unfold Scheme.Hom.overEtaleDifferential
   refine (congrArg _ ((Scheme.Hom.universalRelativeDerivation (Z.hom ≫ φ)).d_mul a b)).trans ?_
   refine (map_add _ _ _).trans ?_
-  exact congrArg₂ (· + ·) (Scheme.Modules.Hom.app_smul _ _ _)
-    (Scheme.Modules.Hom.app_smul _ _ _)
+  exact congrArg₂ (· + ·) (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _)
+    (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _)
 
 /-- The small étale site of `U` read as the small étale site of the algebraic space it
 represents, sent to schemes over the scheme underlying `U`. -/
 noncomputable abbrev representedToOver :
     SmallEtale B S hS (yoneda.obj U) ⥤ Over ((BigFppfOver.toScheme B S hS).obj U) :=
   (representedSmallEtaleEquivalence B S hS U).functor ⋙
-    _root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) _ U.left.property
+    AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) _ U.left.property
 
 /-- The image of an object of the small étale site of `yoneda.obj U` under `representedToOver`
 is étale over the scheme underlying `U`. -/
 instance etale_representedToOver_hom (W : SmallEtale B S hS (yoneda.obj U)) :
-    Etale ((representedToOver B S hS (U := U)).obj W).hom :=
+    AlgebraicGeometry.Etale ((representedToOver B S hS (U := U)).obj W).hom :=
   ((representedSmallEtaleEquivalence B S hS U).functor.obj W).property
 
 section RelativeVanishing
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -415,22 +419,22 @@ end RelativeVanishing
 
 /-- The scheme small étale site of the scheme underlying `U`, sent to schemes over it. -/
 noncomputable abbrev schemeToOver :
-    _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⥤
       Over ((BigFppfOver.toScheme B S hS).obj U) :=
-  _root_.AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) _ U.left.property
+  AlgebraicGeometry.SmallEtale.toOver (associatedBigEtaleSite B) _ U.left.property
 
 /-- The image of an object of the scheme small étale site under `schemeToOver` is étale. -/
-instance etale_schemeToOver_hom (Z : _root_.AlgebraicGeometry.SmallEtale
+instance etale_schemeToOver_hom (Z : AlgebraicGeometry.SmallEtale
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :
-    Etale ((schemeToOver B S hS (U := U)).obj Z).hom :=
+    AlgebraicGeometry.Etale ((schemeToOver B S hS (U := U)).obj Z).hom :=
   Z.property
 
 /-- The étale-differential on the scheme small étale site, as additive maps. -/
 noncomputable def schemeEtaleDifferential
-    (Z : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (Z : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ) :
-    ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ).obj Z →+
+    ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ).obj Z →+
       (schemeSmallEtaleDifferentials B S hS ψ).val.obj Z :=
   AddMonoidHom.mk' (fun a => @Scheme.Hom.overEtaleDifferential _ _
       ((BigFppfOver.toScheme B S hS).map ψ) ((schemeToOver B S hS).obj Z.unop)
@@ -442,17 +446,17 @@ equivalence. -/
 noncomputable abbrev representedStructureHom :
     structurePresheaf B S hS (yoneda.obj U) ⋙ forget₂ CommRingCat RingCat ⟶
       (representedSmallEtaleEquivalence B S hS U).functor.op ⋙
-        ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ) ⋙ forget₂ CommRingCat RingCat :=
+        ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ) ⋙ forget₂ CommRingCat RingCat :=
   (representedStructureMap B S hS U).hom
 
 /-- `schemeEtaleDifferential` commutes with the restriction maps of the scheme small étale
 site. -/
 theorem schemeEtaleDifferential_map
-    {Z Z' : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    {Z Z' : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)ᵒᵖ} (f : Z ⟶ Z')
-    (a : ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ).obj Z) :
+    (a : ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ).obj Z) :
     schemeEtaleDifferential B S hS ψ Z'
-        (((schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ).map f a) =
+        (((schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ).map f a) =
       (schemeSmallEtaleDifferentials B S hS ψ).val.map f (schemeEtaleDifferential B S hS ψ Z a) :=
   (@Scheme.Hom.pullbackSectionsMap_overEtaleDifferential _ _ _ _
       (etale_schemeToOver_hom B S hS Z.unop) _ (etale_schemeToOver_hom B S hS Z'.unop)
@@ -490,7 +494,7 @@ theorem schemeEtaleDifferential_chartPullback (V' : SmallEtale B S hS (yoneda.ob
 /-- The presheaf of `Ω_{U/V}`-sections on the small étale site of the algebraic space `U`. -/
 noncomputable abbrev schemeSpaceDifferentialsPresheaf :=
   (PresheafOfModules.pushforward (F := (representedSmallEtaleEquivalence B S hS U).functor)
-    (R := ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ) ⋙ forget₂ CommRingCat RingCat)
+    (R := ((schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ) ⋙ forget₂ CommRingCat RingCat)
     (S := structurePresheaf B S hS (yoneda.obj U) ⋙ forget₂ CommRingCat RingCat)
     (representedStructureHom B S hS (U := U))).obj (schemeSmallEtaleDifferentials B S hS ψ).val
 
@@ -500,7 +504,7 @@ noncomputable def schemeSpaceDifferentialsModule :
   val := schemeSpaceDifferentialsPresheaf B S hS ψ
   isSheaf := PresheafOfModules.isSheaf_pushforward_presheaf _ _ _
     (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (schemeSmallEtaleDifferentials B S hS ψ).isSheaf
 
@@ -532,7 +536,7 @@ theorem schemeSpaceDifferentialFun_naturality {W W' : (SmallEtale B S hS (yoneda
     (schemeSpaceDifferentialFun B S hS ψ W a) = _
   have key := PresheafOfModules.derivationOfPushforward_map
       (representedSmallEtaleEquivalence B S hS U).functor
-      (R := (schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ)
+      (R := (schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ)
       (S₀ := structurePresheaf B S hS (yoneda.obj U))
       (schemeSmallEtaleDifferentials B S hS ψ).val (representedStructureHom B S hS)
       (schemeEtaleDifferential B S hS ψ)
@@ -557,16 +561,16 @@ noncomputable def schemeSpaceDifferentialHom :
 private theorem sectionsFunctor_map_zeroDerivationHom_apply
     (W : (SmallEtale B S hS (yoneda.obj U))ᵒᵖ)
     (x : (structureSetSheaf B S hS (schemeSpace U)).obj.obj W) :
-    (Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
+    (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
         (zeroDerivationHom (ringStructureSheaf B S hS (yoneda.obj U))
           (schemeSpaceDifferentialsModule B S hS ψ)) x = 0 :=
   (map_zeroDerivationHom (ringStructureSheaf B S hS (yoneda.obj U))
     (schemeSpaceDifferentialsModule B S hS ψ)
-    (Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W) x).trans
-    (Sheaf.sectionsFunctor_map_moduleZeroHom (J := SmallEtale.topology B S hS (yoneda.obj U))
+    (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W) x).trans
+    (CategoryTheory.Sheaf.sectionsFunctor_map_moduleZeroHom (J := SmallEtale.topology B S hS (yoneda.obj U))
       (ringStructureSheaf B S hS (yoneda.obj U)) (schemeSpaceDifferentialsModule B S hS ψ) W _)
 
-open CategoryTheory.Sheaf in
+open _root_.CategoryTheory.Sheaf in
 /-- On a section where the étale differential vanishes, the étale differential and the zero
 morphism agree. -/
 theorem schemeSpaceDifferentialHom_eq_zeroDerivationHom_of
@@ -575,15 +579,15 @@ theorem schemeSpaceDifferentialHom_eq_zeroDerivationHom_of
     (hx : schemeEtaleDifferential B S hS ψ
       ((representedSmallEtaleEquivalence B S hS U).functor.op.obj W)
       ((representedStructureHom B S hS (U := U)).app W x) = 0) :
-    (sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
+    (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
         (schemeSpaceDifferentialHom B S hS ψ) x =
-      (sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
+      (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W).map
         (zeroDerivationHom (ringStructureSheaf B S hS (yoneda.obj U))
           (schemeSpaceDifferentialsModule B S hS ψ)) x := by
   refine Eq.trans ?_ (sectionsFunctor_map_zeroDerivationHom_apply B S hS ψ W x).symm
   exact hx
 
-open CategoryTheory.Sheaf in
+open _root_.CategoryTheory.Sheaf in
 /-- **The étale differential kills the functions coming from `V`.**  On every étale chart `W`
 of `U` the étale differential vanishes on the image of `ψ♯ : ψ⁻¹𝒪_V ⟶ 𝒪_U`. -/
 theorem schemeEtaleDifferential_structureSharp
@@ -597,7 +601,7 @@ theorem schemeEtaleDifferential_structureSharp
     (schemeSpaceDifferentialHom B S hS ψ)
     (zeroDerivationHom (ringStructureSheaf B S hS (yoneda.obj U))
       (schemeSpaceDifferentialsModule B S hS ψ)) (fun V' j b => ?_)
-  · set P := sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W
+  · set P := CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS (yoneda.obj U)) W
     have h := congrArg (fun m => P.map m s) key
     have hc := P.map_comp_apply (structureSharpInverseImageSet B S hS (schemeSpaceMap ψ))
       (zeroDerivationHom (ringStructureSheaf B S hS (yoneda.obj U))
@@ -621,7 +625,7 @@ noncomputable def schemeSpaceDifferentialsDerivation :
     PresheafOfModulesOfCommRing.Derivation' (schemeSpaceDifferentialsPresheaf B S hS ψ)
       (structureSharpInverseImage B S hS (schemeSpaceMap ψ)).hom :=
   PresheafOfModules.derivationOfPushforward (representedSmallEtaleEquivalence B S hS U).functor
-    (R := (schemeToOver B S hS ⋙ Over.forget _).op ⋙ Scheme.Γ)
+    (R := (schemeToOver B S hS ⋙ Over.forget _).op ⋙ AlgebraicGeometry.Scheme.Γ)
     (S₀ := structurePresheaf B S hS (yoneda.obj U))
     (S' := (inverseImageStructureSheaf B S hS (schemeSpaceMap ψ)).obj)
     (schemeSmallEtaleDifferentials B S hS ψ).val (representedStructureHom B S hS)
@@ -656,18 +660,18 @@ theorem isZero_relativeDifferentials_of_isZero_sheafOfDifferentials_schemeSpaceM
     change (BigFppfOver.toScheme B S hS).map (yonedaEquiv (yoneda.map (openSubHom U A))) = A.ι
     rw [yonedaEquiv_yoneda_map, toScheme_map_openSubHom]
   have h2 : Function.Injective
-      (((Scheme.Modules.pullbackPushforwardAdjunction
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         ((representedToOver B S hS).obj (openBaseChart B S hS U A)).hom).unit.app
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ))).app A) := by
     rw [hZ]
     have hi := Scheme.Modules.isIso_unit_app_app_ι
       (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ)) A
-    exact (ConcreteCategory.bijective_of_isIso (((Scheme.Modules.pullbackPushforwardAdjunction
+    exact (ConcreteCategory.bijective_of_isIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       A.ι).unit.app
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ))).app A)).1
   exact @Scheme.Hom.universalRelativeDerivation_d_eq_zero_of_overEtaleDifferential _ _ _ _
     (etale_representedToOver_hom B S hS (openBaseChart B S hS U A)) A
-    (by rw [hZ]; exact Scheme.Opens.ι_preimage_self A) h2
+    (by rw [hZ]; exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self A) h2
     (schemeSpaceDifferentialsDerivation_d_eq_zero B S hS ψ hz _) a
 
 section ChartComparison
@@ -697,3 +701,4 @@ end ChartComparison
 
 end AlgebraicGeometry.Space
 
+end Stacks

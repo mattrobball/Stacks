@@ -91,17 +91,17 @@ universe u m v₃ u₃ v₄ u₄
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-! ### The adequator of the affine-section functor -/
 
 section
 
 variable (Q : AdequateFunctor.ModuleValuedFunctorOn.{m}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ⥤
-    (adequateOn.{u, m} A (schemeSizeBelow B.cutoff)).FullSubcategory)
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⥤
+    (adequateOn.{u, m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory)
   (E : (adequate.{u, m} B).FullSubcategory ≌
-    (adequateOn.{u, m} A (schemeSizeBelow B.cutoff)).FullSubcategory)
+    (adequateOn.{u, m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory)
 
 /-- The adequator of [Stacks, Tag 06ZS] built from given data: the affine-section functor `j`
 into the module-valued functors on the `A`-algebras of the site, followed by a functor `Q` from
@@ -111,9 +111,9 @@ public noncomputable def adequator :
     SheafOfModules.{m} B.structureSheaf ⥤ (adequate.{u, m} B).FullSubcategory :=
   affineSectionsFunctor.{u, m} B A (𝟙 (Spec A)) ⋙ Q ⋙ E.inverse
 
-variable (adj : (adequateOn.{u, m} A (schemeSizeBelow B.cutoff)).ι ⊣ Q)
+variable (adj : (adequateOn.{u, m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ⊣ Q)
   (hj : (affineSectionsFunctor.{u, m} B A (𝟙 (Spec A))).FullyFaithful)
-  (comm : E.functor ⋙ (adequateOn.{u, m} A (schemeSizeBelow B.cutoff)).ι ≅
+  (comm : E.functor ⋙ (adequateOn.{u, m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
     (adequate.{u, m} B).ι ⋙ affineSectionsFunctor.{u, m} B A (𝟙 (Spec A)))
 
 /-- The argument of [Stacks, Tag 06ZS] for given data: if `Q` is right adjoint to the inclusion
@@ -122,7 +122,7 @@ square through `E` commutes, then `Stacks.Adequate.adequator` is a right adjoint
 `Adeq(𝒪) → Mod((Sch/U)_τ, 𝒪)`: the adjunction `i ⊣ Q` transfers across the square. -/
 public noncomputable def adequatorAdjunction :
     (adequate.{u, m} B).ι ⊣ adequator B Q E :=
-  Adjunction.transferAlongEquivalence _ (affineSectionsFunctor.{u, m} B A (𝟙 (Spec A))) E
+  CategoryTheory.Adjunction.transferAlongEquivalence _ (affineSectionsFunctor.{u, m} B A (𝟙 (Spec A))) E
     adj hj comm
 
 /-- The "moreover" clause of [Stacks, Tag 06ZS] for given data: the counit of
@@ -148,7 +148,7 @@ is `Stacks.Adequate.adequateComparison_ι`. -/
 as its left vertical arrow; that it is an identification is
 `Stacks.Adequate.isEquivalence_adequateComparison`"]
 public noncomputable def adequateComparisonSquare :
-    adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι ≅
+    adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, max u m} B).ι ⋙ affineSectionsFunctor.{u, max u m} B A (𝟙 (Spec A)) :=
   eqToIso (adequateComparison_ι.{u, m} B)
 
@@ -162,20 +162,20 @@ section Unconditional
 /-- The cutoff of a chosen big site over an affine scheme is uncountable: it exceeds the size
 of the base, which is infinite. -/
 public theorem BigSite.aleph0_lt_cutoff_of_affine : Cardinal.aleph0 < B.cutoff :=
-  lt_of_le_of_lt (Scheme.aleph0_le_size (Spec A)) B.base_mem
+  lt_of_le_of_lt (AlgebraicGeometry.Scheme.aleph0_le_size (Spec A)) B.base_mem
 
 /-- The right adjoint `Q` of the inclusion of the adequate module-valued functors on the
 `A`-algebras of the site, [Stacks, Tag 06Z6] over those algebras. -/
 public noncomputable def siteAdequateCoreflection :
     AdequateFunctor.ModuleValuedFunctorOn.{u}
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ⥤
-      (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⥤
+      (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
   AdequateFunctor.adequateCoreflectionSite (BigSite.aleph0_lt_cutoff_of_affine B)
     B.cutoff_isStrongPrelimit B.base_mem
 
 /-- The adjunction `i ⊣ Q` of [Stacks, Tag 06Z6] over the `A`-algebras of the site. -/
 public noncomputable def siteAdequateCoreflectionAdjunction :
-    (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι ⊣ siteAdequateCoreflection B :=
+    (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ⊣ siteAdequateCoreflection B :=
   AdequateFunctor.adequateCoreflectionSiteAdjunction (BigSite.aleph0_lt_cutoff_of_affine B)
     B.cutoff_isStrongPrelimit B.base_mem
 
@@ -184,7 +184,7 @@ public noncomputable def siteAdequateCoreflectionAdjunction :
 equivalence by `Stacks.Adequate.isEquivalence_adequateComparison`. -/
 public noncomputable def adequateComparisonEquivalence :
     (adequate.{u, u} B).FullSubcategory ≌
-      (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+      (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
   @Functor.asEquivalence _ _ _ _ (adequateComparison.{u, u} B)
     (isEquivalence_adequateComparison B)
 

@@ -63,9 +63,10 @@ there as having infinite degree.
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
@@ -282,3 +283,4 @@ theorem exists_max_degree_stratum_of_hasUniversallyBounded
 end AlgebraicGeometry.Space
 
 end
+end Stacks

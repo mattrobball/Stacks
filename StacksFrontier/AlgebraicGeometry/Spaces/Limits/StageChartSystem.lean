@@ -42,18 +42,20 @@ system of the `T_s`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pulling back regular functions along a morphism of the big fppf site. -/
 abbrev gpb {V V' : BigFppfOver B S hS} (g : V ⟶ V') :
     Γ((BigFppfOver.toScheme B S hS).obj V', ⊤) →+* Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
+  (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
 
 /-- Pulling back regular functions along a composite is the composite of the pullbacks. -/
 theorem gpb_comp {V V' V'' : BigFppfOver B S hS} (g : V ⟶ V') (g' : V' ⟶ V'')
@@ -439,7 +441,7 @@ private theorem isoPullback_hom_comp_eq {C : Type*} [Category C] {A A' X X' Y Z 
     {f : X ⟶ Z} {f' : X' ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] [HasPullback f' g]
     {a₁ : A ⟶ X} {a₂ : A ⟶ Y} {a₁' : A' ⟶ X'} {a₂' : A' ⟶ Y}
     (h : IsPullback a₁ a₂ f g) (h' : IsPullback a₁' a₂' f' g)
-    {k : pullback f g ⟶ pullback f' g} {x : X ⟶ X'} {u : A ⟶ A'}
+    {k : Limits.pullback f g ⟶ Limits.pullback f' g} {x : X ⟶ X'} {u : A ⟶ A'}
     (hk₁ : k ≫ pullback.fst _ _ = pullback.fst _ _ ≫ x)
     (hk₂ : k ≫ pullback.snd _ _ = pullback.snd _ _)
     (hu₁ : a₁ ≫ x = u ≫ a₁') (hu₂ : a₂ = u ≫ a₂') :
@@ -495,7 +497,7 @@ theorem fnEquiv_gpb {V V' : BigFppfOver B S hS} (g : V ⟶ V')
 
 section Descent
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
   (hTqc : IsQuasiCompactSpace B S hS (yoneda.obj T.obj.left))
@@ -650,3 +652,4 @@ theorem exists_gpb_stageToStage_eq {s : Over j}
 end Descent
 
 end AlgebraicGeometry.Space
+end Stacks

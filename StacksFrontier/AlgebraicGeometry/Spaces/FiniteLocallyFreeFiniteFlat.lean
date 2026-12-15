@@ -75,15 +75,17 @@ finite morphism of schemes is.
 * [Stacks Project, Tag 06G4](https://stacks.math.columbia.edu/tag/06G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Representable readings of the chart conditions -/
@@ -91,22 +93,22 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- A relative morphism property of presheaves on the big fppf site of `S` is monotone in the
 underlying property of morphisms of schemes: it is a condition on each represented base change
 separately. -/
-theorem presheaf_inverseImage_mono {Q R : MorphismProperty Scheme.{u}}
-    (hQR : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → R p) {f : X ⟶ Y}
+theorem presheaf_inverseImage_mono {Q R : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hQR : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → R p) {f : X ⟶ Y}
     (hf : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf f) :
     (MorphismProperty.inverseImage R (BigFppfOver.toScheme B S hS)).presheaf f :=
   ⟨hf.1, fun _ _ g fst snd hpb => hQR _ (hf.2 g fst snd hpb)⟩
 
 /-- Chart conditions for a property that is étale local on the source and target, stable under
 base change and fpqc local on the target are conditions on the represented base changes. -/
-private theorem holdsOnEveryEtaleChart_iff_presheaf {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fpqcPrecoverage]
+private theorem holdsOnEveryEtaleChart_iff_presheaf {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage]
     (hP : IsEtaleLocalOnSourceAndTarget P) (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f) :
     HoldsOnEveryEtaleChart B S hS P f ↔
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f :=
-  have : P.IsLocalAtTarget Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  have : P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   holdsOnEveryEtaleChart_iff_relative B S hS _ hP hX hY f hf
 
 /-- **Stacks 03ML**, part (1), for a representable morphism: a representable morphism of
@@ -122,7 +124,7 @@ algebraic spaces with the notion for representable morphisms of Section 03HA. -/
 theorem isFlat_iff_presheaf (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f) :
     IsFlat B S hS f ↔
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   holdsOnEveryEtaleChart_iff_presheaf B S hS
     AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hX hY hf
@@ -134,7 +136,7 @@ theorem isLocallyOfFinitePresentation_iff_presheaf (hX : IsAlgebraicSpace B S hS
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f) :
     IsLocallyOfFinitePresentation B S hS f ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   holdsOnEveryEtaleChart_iff_presheaf B S hS
     AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hX hY hf
@@ -146,7 +148,7 @@ theorem isLocallyOfFiniteType_iff_presheaf (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f) :
     IsLocallyOfFiniteType B S hS f ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   holdsOnEveryEtaleChart_iff_presheaf B S hS
     AlgebraicGeometry.LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget hX hY hf
@@ -177,10 +179,10 @@ scheme-level equivalence Stacks 02KB applied to one represented base change at a
 theorem isFiniteLocallyFree_presheaf_iff (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       IsFinite B S hS f ∧ IsFlat B S hS f ∧ IsLocallyOfFinitePresentation B S hS f := by
-  have key : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Stacks.Morphisms.IsFiniteLocallyFree p ↔
+  have key : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Stacks.Morphisms.IsFiniteLocallyFree p ↔
       _root_.AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Flat p ∧
         AlgebraicGeometry.LocallyOfFinitePresentation p := fun p =>
     Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation p
@@ -208,9 +210,9 @@ Noetherian target by Stacks 06G4, part (1), so the finite presentation condition
 @[stacks 0416 "condition (3) over a locally Noetherian target"]
 theorem isFiniteLocallyFree_presheaf_iff_of_isLocallyNoetherian
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ↔
       IsFinite B S hS f ∧ IsFlat B S hS f := by
   rw [isFiniteLocallyFree_presheaf_iff B S hS hX hY f]
@@ -221,3 +223,4 @@ theorem isFiniteLocallyFree_presheaf_iff_of_isLocallyNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

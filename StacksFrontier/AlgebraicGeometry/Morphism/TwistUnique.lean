@@ -49,7 +49,7 @@ universe u w
 
 namespace Stacks.AlgebraicGeometry.TwistRigidity
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
@@ -60,7 +60,7 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 /-- **Multiplication by the section of `c` is injective over `D₊(c)`**, on the absolute twists. -/
 theorem eq_of_degreeSectionOn_mul_eq (k : ℕ) {c : S} (hc : c ∈ 𝒜 k) (n : ℤ)
     {V : Opens (ProjectiveSpectrum.top 𝒜)} (hV : V ≤ Proj.basicOpen 𝒜 c)
-    {a b : (twistingSheaf 𝒜 n).val.obj (op V)}
+    {a b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)}
     (h : absoluteTwistProduct 𝒜 (k : ℤ) n V (degreeSectionOn 𝒜 k hc V) a =
       absoluteTwistProduct 𝒜 (k : ℤ) n V (degreeSectionOn 𝒜 k hc V) b) : a = b := by
   refine Subtype.ext (funext fun y => ?_)
@@ -161,7 +161,7 @@ theorem eq_of_mul_pullbackSection_eq {Y Z : Scheme.{u}} (ι : Y ⟶ Z) [IsOpenIm
     (Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection ι (G.piece m) (ι ''ᵁ O) O
       (ι.preimage_image_eq O).ge le_rfl x).trans (by
         rw [show (homOfLE (le_rfl : ι ''ᵁ O ≤ ι ''ᵁ O)).op = 𝟙 _ from rfl]
-        exact (G.piece m).val.map_id_apply _ x)
+        exact (PresheafOfModules.map_id_apply (G.piece m).val _ x))
   have hhi : ∀ (m : ℤ) (z : (N.piece m).val.obj (op O)),
       ((e m).hom).val.app (op O) (((e m).inv).val.app (op O) z) = z := fun m z =>
     congrArg (fun φ => PresheafOfModules.Hom.app (SheafOfModules.Hom.val φ) (op O) z)

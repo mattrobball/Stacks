@@ -62,13 +62,14 @@ the source's definition can be formed; the results here are about modules with s
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -76,6 +77,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CohomologyVanishingSituation
 
@@ -86,7 +88,7 @@ universe of the structure sheaf.**  For a quasi-coherent `𝒪_X`-module `𝓕` 
 the universe of the schemes, `H¹(X, 𝓕) = 0`. -/
 theorem isZero_rightDerived_one_globalSectionsFunctor
     (F : Modules.{u, u} T.site T.base T.containsBase T.space.obj T.space.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     have := enoughInjectives_modules T.site T.base T.containsBase T.space.obj T.space.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite T.site T.base T.containsBase T.space.obj
@@ -103,7 +105,7 @@ theorem isZero_rightDerived_one_globalSectionsFunctor
     { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
       mono_f := inferInstanceAs (Mono (Injective.ι F))
       epi_g := inferInstanceAs (Epi (cokernel.π (Injective.ι F))) }
-  have hker : (SheafOfModules.Submodule.ker Q.g).toSheafOfModules.IsQuasicoherentOnSite :=
+  have hker : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker Q.g).toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((SheafOfModules.Submodule.kerIsoKernel Q.g).trans
         (hQ.exact.fIsKernel.conePointUniqueUpToIso (kernelIsKernel Q.g)).symm).symm hF
@@ -124,7 +126,7 @@ theorem isZero_rightDerived_one_globalSectionsFunctor_of_isAffineHom
     {X' : AlgebraicSpaces T.site T.base T.containsBase} (f : X' ⟶ T.space)
     (hf : IsAffineHom T.site T.base T.containsBase f.hom)
     (F : Modules.{u, u} T.site T.base T.containsBase X'.obj X'.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     have := enoughInjectives_modules T.site T.base T.containsBase X'.obj X'.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite T.site T.base T.containsBase X'.obj X'.property).O)).rightDerived
@@ -132,9 +134,9 @@ theorem isZero_rightDerived_one_globalSectionsFunctor_of_isAffineHom
   have := enoughInjectives_modules T.site T.base T.containsBase X'.obj X'.property
   have := hasInjectiveResolutions_modules T.site T.base T.containsBase X'.obj X'.property
   have := hasInjectiveResolutions_modules T.site T.base T.containsBase T.space.obj T.space.property
-  have hpush : ((modulePushforward T.site T.base T.containsBase f).obj F).IsQuasicoherentOnSite :=
+  have hpush : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward T.site T.base T.containsBase f).obj F)) :=
     isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional _ _ _ f hf _ hF
-  exact _root_.isZero_of_faithful (forget₂ _ AddCommGrpCat.{u + 1})
+  exact isZero_of_faithful (forget₂ _ AddCommGrpCat.{u + 1})
     ((Functor.map_isZero (forget₂ _ AddCommGrpCat.{u + 1})
       (T.isZero_rightDerived_one_globalSectionsFunctor _ hpush)).of_iso
         (cohomologyIsoOfIsAffineHom T.site T.base T.containsBase f hf F hF 1))
@@ -146,3 +148,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

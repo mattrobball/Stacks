@@ -57,9 +57,10 @@ degreewise and no derived inverse image appears in the spectral sequence itself.
 * [Stacks Project, Tag 0DHA](https://stacks.math.columbia.edu/tag/0DHA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -118,3 +119,4 @@ theorem descentSpectralSequence_abutsTo
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

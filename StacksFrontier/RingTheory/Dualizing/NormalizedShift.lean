@@ -71,9 +71,10 @@ condition rather than reproving anything below.
 * [Stacks Project, Tag 0A7B](https://stacks.math.columbia.edu/tag/0A7B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -377,3 +378,4 @@ end Normalization
 end Dualizing
 
 end
+end Stacks

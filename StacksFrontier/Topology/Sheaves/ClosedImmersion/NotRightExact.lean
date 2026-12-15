@@ -35,6 +35,7 @@ below use the final sheaf, as the tag does.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Topology
 open TopCat
 open scoped AlgebraicGeometry
@@ -116,3 +117,4 @@ theorem not_isLeftAdjoint_sheafPushforward
   exact not_preservesColimitsOfShape_sheafPushforward i hi x hx inferInstance
 
 end ClosedImmersionSheaves
+end Stacks

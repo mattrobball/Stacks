@@ -70,22 +70,22 @@ clause 1 of [Stacks, Tag 0B8M], and an invertible module on an affine scheme who
 a ring with trivial Picard group is trivial, which is the case for a local ring. -/
 theorem nonempty_relativeDifferentialForms_iso_unit_of_isLocalRing_sections
     {S₀ S : Scheme.{u}} [IsAffine S] [IsLocalRing Γ(S, ⊤)] (q : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials q) r] :
-    Nonempty (Scheme.Hom.relativeDifferentialForms q (r : ℤ) ≅
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) r] :
+    Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q (r : ℤ) ≅
       SheafOfModules.unit S.ringCatSheaf) := by
   have hrank : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := S.Opens)
       (J := Opens.grothendieckTopology S)
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials q) (r : ℤ)) 1 := by
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) (r : ℤ)) 1 := by
     simpa only [Nat.choose_self] using
-      Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
-        (Scheme.Hom.relativeDifferentials q) r r
+      AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) r r
   have hinv : Stacks.SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials q) (r : ℤ)) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) (r : ℤ)) :=
     (Stacks.InvertibleRankOneScheme.stacksIsInvertible_iff_isFiniteLocallyFreeOfRank_one S
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials q) (r : ℤ))).mpr hrank
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) (r : ℤ))).mpr hrank
   exact Stacks.PicardUFD.isTrivial_of_isInvertible_of_isAffine S
-    (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials q) (r : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) (r : ℤ))
 
 end Stacks.BlowupTwistUnit
 

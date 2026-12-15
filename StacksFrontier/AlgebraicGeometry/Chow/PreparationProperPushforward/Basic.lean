@@ -34,6 +34,7 @@ statement mentions no scheme, it is placed in the root namespace alongside Mathl
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- Under a spectral map to a prespectral space, the closures of the images of a locally finite
@@ -50,3 +51,4 @@ theorem locallyFinite_closure_image_of_quasiCompact
     (hZ_locallyFinite : LocallyFinite Z) :
     LocallyFinite (fun i ↦ closure (f '' Z i)) :=
   Stacks.Chow.locallyFinite_closure_image_of_isSpectralMap f hf Z hZ_locallyFinite
+end Stacks

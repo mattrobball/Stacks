@@ -19,15 +19,17 @@ The injectivity half of the proof of Stacks 0GI5, for an arbitrary `X'`, separat
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -117,8 +119,8 @@ section Injective
 variable (c : ContractionSituation B S hS)
   {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
   {κ : Cone D} (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-  (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
 
 include hκ hD hpt in
 /-- The second half of `exists_stage_xhat_heq`, once the reductions agree at a stage `jB`. -/
@@ -243,3 +245,4 @@ end Injective
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

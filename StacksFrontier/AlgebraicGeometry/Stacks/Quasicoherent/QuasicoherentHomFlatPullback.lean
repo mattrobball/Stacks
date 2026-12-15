@@ -42,9 +42,10 @@ the same inclusion of `QCoh(𝒪_𝒳)` and so agree
 * [Stacks Project, Tag 06TX](https://stacks.math.columbia.edu/tag/06TX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w
 
@@ -74,8 +75,8 @@ The isomorphism is the composite of `f^* Q_𝒴 = Q_𝒳 f^*` (Stacks 0GQJ, at
 `f^* SheafHom_{𝒪_𝒴}(F, G) = SheafHom_{𝒪_𝒳}(f^* F, f^* G)`. -/
 @[stacks 0GQP]
 def quasicoherentHomFlatPullbackIso (hf : AlgebraicStacks.IsFlat B S hS f)
-    (F G : Stack.fppfModules B S hS 𝒴) [F.IsFinitePresentationOnSite]
-    (hG : G.IsQuasicoherentOnSite) :
+    (F G : Stack.fppfModules B S hS 𝒴) [(SheafOfModules.IsFinitePresentationOnSite F)]
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     (quasicoherentPullback B S hS f).obj (quasicoherentHom B S hS 𝒴 F G) ≅
       quasicoherentHom B S hS 𝒳 ((fppfModulesPullback B S hS f).obj F)
         ((fppfModulesPullback B S hS f).obj G) :=
@@ -92,3 +93,4 @@ def quasicoherentHomFlatPullbackIso (hf : AlgebraicStacks.IsFlat B S hS f)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

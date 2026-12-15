@@ -85,13 +85,15 @@ geometrically reduced fibre locus needs no shrinking.
 * [Stacks Project, Tag 0BN6](https://stacks.math.columbia.edu/tag/0BN6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The geometric fibre over a strictly henselian local base -/
 
@@ -105,9 +107,9 @@ The section over `P` lands in `U`, hence extends to a section of `U ⟶ Spec R`,
 is a section of `V ⟶ W`. -/
 private theorem nonempty_hom_finiteEtaleOverTerminal_of_essImage_of_section
     {R : Type u} [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    {W : Scheme.{u}} (h : W ⟶ Spec (.of R)) (V : FiniteEtaleOver W)
-    (U : FiniteEtaleOver (Spec (.of R))) (e : (finiteEtaleBaseChange h).obj U ≅ V)
-    (P : Scheme.{u}) [ConnectedSpace ↥P] (k : P ⟶ W) (q : P ⟶ V.left) (hq : q ≫ V.hom = k) :
+    {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of R)) (V : FiniteEtaleOver W)
+    (U : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R))) (e : (finiteEtaleBaseChange h).obj U ≅ V)
+    (P : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace ↥P] (k : P ⟶ W) (q : P ⟶ V.left) (hq : q ≫ V.hom = k) :
     Nonempty (finiteEtaleOverTerminal W ⟶ V) := by
   have heinv : e.inv.left ≫ ((finiteEtaleBaseChange h).obj U).hom = V.hom :=
     MorphismProperty.Over.w e.inv
@@ -138,17 +140,17 @@ argument of the homotopy sequence; the section over the connected `W_b̄` then e
 strictly henselian base. -/
 private theorem nonempty_hom_finiteEtaleOverTerminal_of_section_geometricFibre
     {R : Type u} [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    {W : Scheme.{u}} (h : W ⟶ Spec (.of R)) [IsProper h] [Flat h]
-    [GeometricallyReduced h] [GeometricallyConnected h] (hfp : FinitePresentation h)
-    (b : GeometricPoint (Spec (.of R))) (w : GeometricPoint (pullback h b.hom))
+    {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Flat h]
+    [AlgebraicGeometry.GeometricallyReduced h] [AlgebraicGeometry.GeometricallyConnected h] (hfp : FinitePresentation h)
+    (b : GeometricPoint (AlgebraicGeometry.Spec (.of R))) (w : GeometricPoint (Limits.pullback h b.hom))
     (V : FiniteEtaleOver W) (hV : PreGaloisCategory.IsConnected V)
-    (hsec : Nonempty (finiteEtaleOverTerminal (pullback h b.hom) ⟶
+    (hsec : Nonempty (finiteEtaleOverTerminal (Limits.pullback h b.hom) ⟶
       (finiteEtaleBaseChange (pullback.fst h b.hom)).obj V)) :
     Nonempty (finiteEtaleOverTerminal W ⟶ V) := by
   obtain ⟨c⟩ := hsec
   obtain ⟨U, ⟨e⟩⟩ :=
     essImage_finiteEtaleBaseChange_of_isConnected_of_section h hfp b w V hV
-      ⟨finiteEtaleOverTerminal (pullback h b.hom),
+      ⟨finiteEtaleOverTerminal (Limits.pullback h b.hom),
         ⟨MorphismProperty.Over.mkIdTerminal _ _⟩, ⟨c⟩⟩
   have hc : c.left ≫ ((finiteEtaleBaseChange (pullback.fst h b.hom)).obj V).hom = 𝟙 _ :=
     MorphismProperty.Over.w c
@@ -156,9 +158,9 @@ private theorem nonempty_hom_finiteEtaleOverTerminal_of_section_geometricFibre
       = pullback.fst h b.hom := by
     rw [Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc, hc]
     exact Category.id_comp (pullback.fst h b.hom)
-  have : ConnectedSpace ↥(pullback h b.hom) := connectedSpace_fiberOverGeometricPoint h b
+  have : ConnectedSpace ↥(Limits.pullback h b.hom) := connectedSpace_fiberOverGeometricPoint h b
   exact nonempty_hom_finiteEtaleOverTerminal_of_essImage_of_section h V U e
-    (pullback h b.hom) (pullback.fst h b.hom) _ hq
+    (Limits.pullback h b.hom) (pullback.fst h b.hom) _ hq
 
 /-- **The geometric fibre of a proper flat family over a strictly henselian local base is
 π₁-surjective.** Let `R` be a henselian local ring with separably closed residue field and let
@@ -180,12 +182,12 @@ This is the exactness of the homotopy sequence of `h` together with the triviali
   sga "1 XIII 4.4" "special case"]
 theorem surjective_etaleFundamentalGroupMap_geometricFibre_of_strictlyHenselian
     {R : Type u} [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    {W : Scheme.{u}} (h : W ⟶ Spec (.of R)) [IsProper h] [Flat h]
-    [GeometricallyReduced h] [GeometricallyConnected h] (hfp : FinitePresentation h)
-    [ConnectedSpace ↥W] (b : GeometricPoint (Spec (.of R)))
-    (w : GeometricPoint (pullback h b.hom)) :
+    {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Flat h]
+    [AlgebraicGeometry.GeometricallyReduced h] [AlgebraicGeometry.GeometricallyConnected h] (hfp : FinitePresentation h)
+    [ConnectedSpace ↥W] (b : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
+    (w : GeometricPoint (Limits.pullback h b.hom)) :
     Function.Surjective (etaleFundamentalGroupMap (pullback.fst h b.hom) w) := by
-  have : ConnectedSpace ↥(pullback h b.hom) := connectedSpace_fiberOverGeometricPoint h b
+  have : ConnectedSpace ↥(Limits.pullback h b.hom) := connectedSpace_fiberOverGeometricPoint h b
   exact surjective_etaleFundamentalGroupMap_of_section_lifting (pullback.fst h b.hom) w
     (fun V hV hsec ↦
       nonempty_hom_finiteEtaleOverTerminal_of_section_geometricFibre h hfp b w V hV hsec)
@@ -194,10 +196,10 @@ theorem surjective_etaleFundamentalGroupMap_geometricFibre_of_strictlyHenselian
 
 /-- The fibre of `X ×_S T ⟶ T` at `u` is geometrically reduced iff the fibre of `X ⟶ S` at
 `g u` is. -/
-private theorem geometricallyReduced_pullback_snd_fiber_iff {X S T : Scheme.{u}} (f : X ⟶ S)
+private theorem geometricallyReduced_pullback_snd_fiber_iff {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : T ⟶ S) (u : T) :
-    GeometricallyReduced ((pullback.snd f g).fiberToSpecResidueField u) ↔
-      GeometricallyReduced (f.fiberToSpecResidueField (g u)) :=
+    AlgebraicGeometry.GeometricallyReduced ((pullback.snd f g).fiberToSpecResidueField u) ↔
+      AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (g u)) :=
   Set.ext_iff.mp (geometricallyReduced_fiber_set_eq_preimage_of_isPullback f (pullback.snd f g)
     (pullback.fst f g) g (IsPullback.of_hasPullback f g)) u
 
@@ -209,10 +211,10 @@ geometrically reduced.
 
 The locus of points of `S` with geometrically reduced fibre is open and compatible with base
 change; an open set containing `z` contains every generization of `z`. -/
-theorem geometricallyReduced_pullback_snd_of_specializes {X S T : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [IsProper f] (hfp : FinitePresentation f) (g : T ⟶ S) (z : S)
-    (hz : GeometricallyReduced (f.fiberToSpecResidueField z)) (hg : ∀ u : T, g u ⤳ z) :
-    GeometricallyReduced (pullback.snd f g) := by
+theorem geometricallyReduced_pullback_snd_of_specializes {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] (hfp : FinitePresentation f) (g : T ⟶ S) (z : S)
+    (hz : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField z)) (hg : ∀ u : T, g u ⤳ z) :
+    AlgebraicGeometry.GeometricallyReduced (pullback.snd f g) := by
   rw [GeometricallyReduced.iff_geometricallyReduced_fiber]
   intro u
   exact (geometricallyReduced_pullback_snd_fiber_iff f g u).2
@@ -224,7 +226,7 @@ theorem geometricallyReduced_pullback_snd_of_specializes {X S T : Scheme.{u}} (f
 the composite of the maps induced by `a` and by `b`, read through the comparison
 `AlgebraicGeometry.fiberFunctorMapCompIso` of the two descriptions of the image base point. -/
 private theorem surjective_etaleFundamentalGroupMap_comp_of_surjective
-    {A B C : Scheme.{u}} [ConnectedSpace ↥A] [ConnectedSpace ↥B] [ConnectedSpace ↥C]
+    {A B C : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace ↥A] [ConnectedSpace ↥B] [ConnectedSpace ↥C]
     (a : A ⟶ B) (b : B ⟶ C) (q : GeometricPoint A)
     (ha : Function.Surjective (etaleFundamentalGroupMap a q))
     (hb : Function.Surjective (etaleFundamentalGroupMap b (q.map a))) :
@@ -253,10 +255,10 @@ generizations of `s`, which are geometrically reduced because the geometrically 
 locus is open, and they are geometrically connected; the homotopy sequence of `X_A ⟶ Spec A`
 together with the triviality of `π₁(Spec A)` gives the surjectivity. -/
 @[sga "1 X 3.8" "more general"]
-theorem surjective_isSpecializationMap_of_properFlat {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyConnected f] (hfp : FinitePresentation f)
+theorem surjective_isSpecializationMap_of_properFlat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyConnected f] (hfp : FinitePresentation f)
     (s' s : GeometricPoint S)
-    (hred : GeometricallyReduced
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (closedPoint s.residueField))))
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -274,31 +276,31 @@ theorem surjective_isSpecializationMap_of_properFlat {X S : Scheme.{u}} (f : X �
   let := hstrict.sepClosed
   have : IsSepClosed (ResidueField A) := isSepClosed_residueField_of_maximalIdeal A
   let z : S := s.hom (closedPoint s.residueField)
-  let gA : Spec (.of A) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
+  let gA : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
   let fA := pullback.snd f gA
-  let : ConnectedSpace (pullback f gA : Scheme.{u}) := hXA
+  let : ConnectedSpace (Limits.pullback f gA : AlgebraicGeometry.Scheme.{u}) := hXA
   have := hi
   -- the base change to the strict henselization is again proper, flat and finitely presented
-  have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  have : QuasiCompact f := hfp.quasiCompact
-  have : QuasiSeparated f := hfp.quasiSeparated
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
   have hfpA : FinitePresentation fA := ⟨inferInstance, inferInstance, inferInstance⟩
-  have : IsProper fA := inferInstanceAs (IsProper (pullback.snd f gA))
-  have : Flat fA := inferInstanceAs (Flat (pullback.snd f gA))
-  have : GeometricallyConnected fA :=
-    inferInstanceAs (GeometricallyConnected (pullback.snd f gA))
+  have : AlgebraicGeometry.IsProper fA := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f gA))
+  have : AlgebraicGeometry.Flat fA := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd f gA))
+  have : AlgebraicGeometry.GeometricallyConnected fA :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyConnected (pullback.snd f gA))
   -- and has geometrically reduced fibres, the base mapping into the generizations of `z`
-  have hgen : ∀ a : Spec (.of A), gA a ⤳ z := by
+  have hgen : ∀ a : AlgebraicGeometry.Spec (.of A), gA a ⤳ z := by
     intro a
     have : gA a ∈ Set.range (S.fromSpecStalk z).base :=
-      ⟨(Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A))) a, rfl⟩
+      ⟨(AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A))) a, rfl⟩
     rwa [S.range_fromSpecStalk] at this
-  have : GeometricallyReduced fA :=
+  have : AlgebraicGeometry.GeometricallyReduced fA :=
     geometricallyReduced_pullback_snd_of_specializes f hfp gA z hred hgen
   -- the generic geometric point, read on `Spec A`
-  let sA' : GeometricPoint (Spec (.of A)) := { residueField := s'.residueField, hom := p' }
-  have : ConnectedSpace ↥(pullback fA sA'.hom) := connectedSpace_fiberOverGeometricPoint fA sA'
+  let sA' : GeometricPoint (AlgebraicGeometry.Spec (.of A)) := { residueField := s'.residueField, hom := p' }
+  have : ConnectedSpace ↥(Limits.pullback fA sA'.hom) := connectedSpace_fiberOverGeometricPoint fA sA'
   -- the geometric fibre `X_{s̄'} ⟶ X_A` is an isomorphism followed by a fibre projection
   have he : fiberOverGeometricPointMap f s' gA p' hp'
       = ((pullback.congrHom rfl hp'.symm).hom ≫ (pullbackLeftPullbackSndIso f gA p').inv) ≫
@@ -331,9 +333,9 @@ theorem surjective_isSpecializationMap_of_properFlat {X S : Scheme.{u}} (f : X �
 `z`: the spectrum of `A` over the spectrum of the stalk, followed by the canonical morphism of
 the stalk's spectrum to `S`. For `A` a strict henselization of `𝒪_{S,z}` this is the morphism
 through which the geometric points are factored in the construction of a specialization map. -/
-abbrev specStalkAlgebraHom (S : Scheme.{u}) (z : S) (A : Type u) [CommRing A]
-    [Algebra (S.presheaf.stalk z) A] : Spec (.of A) ⟶ S :=
-  Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
+abbrev specStalkAlgebraHom (S : AlgebraicGeometry.Scheme.{u}) (z : S) (A : Type u) [CommRing A]
+    [Algebra (S.presheaf.stalk z) A] : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
 
 /-- **The data of the construction already exhibits a specialization map.** Let `f : X ⟶ S` be
 proper with geometrically connected fibres, let `s'` and `s` be geometric points of `S`, let `A`
@@ -347,17 +349,17 @@ The two clauses of that predicate which are statements rather than data are cons
 hypotheses here: `X_A` is connected because `f` is proper with geometrically connected fibres and
 `Spec A` is connected, and base change along `X_{s̄} ⟶ X_A` is an equivalence on finite étale
 covers because `A` is strictly henselian and `p` lands on its closed point. -/
-theorem isSpecializationMap_of_isStrictHenselization {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem isSpecializationMap_of_isStrictHenselization {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
     (hA : Stacks.StrictHenselization.IsStrictHenselization
       (S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       (SeparableClosure
         (maximalIdeal (S.presheaf.stalk (s.hom (closedPoint s.residueField)))).ResidueField) A)
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (hclosed : p (closedPoint s.residueField) = closedPoint A)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -365,7 +367,7 @@ theorem isSpecializationMap_of_isStrictHenselization {X S : Scheme.{u}} (f : X �
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint f s) x) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -409,10 +411,10 @@ properness alone, by reducing to a valuation-ring base where finite presentation
 Over a general base it is a genuine extra hypothesis, flat and proper not implying locally of
 finite presentation there. -/
 @[sga "1 X 2.4" "more general"]
-theorem surjective_specializationMap_of_properFlat {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyConnected f] (hfp : FinitePresentation f)
+theorem surjective_specializationMap_of_properFlat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyConnected f] (hfp : FinitePresentation f)
     (s' s : GeometricPoint S)
-    (hred : GeometricallyReduced
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (closedPoint s.residueField))))
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
@@ -420,9 +422,9 @@ theorem surjective_specializationMap_of_properFlat {X S : Scheme.{u}} (f : X ⟶
       (S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       (SeparableClosure
         (maximalIdeal (S.presheaf.stalk (s.hom (closedPoint s.residueField)))).ResidueField) A)
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (hclosed : p (closedPoint s.residueField) = closedPoint A)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -430,7 +432,7 @@ theorem surjective_specializationMap_of_properFlat {X S : Scheme.{u}} (f : X ⟶
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint f s) x) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -449,7 +451,7 @@ the morphism locally of finite type, quasi-compact and quasi-separated; over a v
 flat algebra of finite type is finitely presented, so the morphism is locally of finite
 presentation as well. -/
 private theorem finitePresentation_of_flat_isProper_spec_valuationRing {R : Type u} [CommRing R]
-    [IsDomain R] [ValuationRing R] {W : Scheme.{u}} (h : W ⟶ Spec (.of R)) [Flat h] [IsProper h] :
+    [IsDomain R] [ValuationRing R] {W : AlgebraicGeometry.Scheme.{u}} (h : W ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat h] [AlgebraicGeometry.IsProper h] :
     FinitePresentation h :=
   ⟨locallyOfFinitePresentation_of_flat_over_valuationRing h, inferInstance, inferInstance⟩
 
@@ -471,9 +473,9 @@ and proper with geometrically connected fibres, its fibre over the closed point 
 of `X_s` and so geometrically reduced, and over a valuation ring a flat morphism of finite type
 is automatically of finite presentation. So the finitely presented case applies to it, and
 surjectivity transports back along the two isomorphisms. -/
-theorem surjective_isSpecializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyConnected f] (s' s : GeometricPoint S)
-    (hred : GeometricallyReduced
+theorem surjective_isSpecializationMap_of_isProper_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (closedPoint s.residueField))))
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -494,7 +496,7 @@ theorem surjective_isSpecializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f
     finitePresentation_of_flat_isProper_spec_valuationRing (pullback.snd f r)
   -- its fibre over the closed point of `Spec R` is a base change of the geometrically reduced
   -- fibre `X_s`
-  have hredR : GeometricallyReduced
+  have hredR : AlgebraicGeometry.GeometricallyReduced
       ((pullback.snd f r).fiberToSpecResidueField (o.hom (closedPoint o.residueField))) := by
     have hodef : o.hom (closedPoint o.residueField) = o.hom default :=
       congrArg o.hom (Subsingleton.elim _ _)
@@ -539,9 +541,9 @@ morphism which is moreover assumed to be of finite presentation. -/
 @[stacks 0C0P "the whole statement, under the source's hypotheses only.",
   sga "1 X 2.4" "more general",
   sga "1 X 3.8" "more general"]
-theorem surjective_specializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyConnected f] (s' s : GeometricPoint S)
-    (hred : GeometricallyReduced
+theorem surjective_specializationMap_of_isProper_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (closedPoint s.residueField))))
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
@@ -549,9 +551,9 @@ theorem surjective_specializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f :
       (S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       (SeparableClosure
         (maximalIdeal (S.presheaf.stalk (s.hom (closedPoint s.residueField)))).ResidueField) A)
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (hclosed : p (closedPoint s.residueField) = closedPoint A)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -559,7 +561,7 @@ theorem surjective_specializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f :
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint f s) x) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -574,3 +576,4 @@ theorem surjective_specializationMap_of_isProper_of_flat {X S : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

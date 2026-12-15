@@ -57,13 +57,15 @@ the nose.
 * [Stacks Project, Tag 0FQZ](https://stacks.math.columbia.edu/tag/0FQZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : GradedAlgebra.{t, a} R}
@@ -177,3 +179,4 @@ theorem restrictScalarsFunctor_additive (φ : GradedAlgebra.UnitalHom A B) :
 end SheafOfModules.GradedModule
 
 end
+end Stacks

@@ -41,13 +41,15 @@ over some `Uᵢ`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits Cardinal Stacks.SheafOfModules.ChartFrames
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits _root_.Cardinal Stacks.SheafOfModules.ChartFrames
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hSize : #I < B.cutoff.ord.cof) (hHomSize : ∀ i j : I, #(i ⟶ j) < B.cutoff.ord.cof)
@@ -98,7 +100,7 @@ section ChartSystem
 variable {B S hS D} {i₀ : I} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
   {C : AffineChartSystem B S hS i₀ D U₀ f₀} (L : C.LimitBridge)
-  (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀)
 
 /-- Étaleness (as a presheaf morphism) of one leg of a pullback square is inherited from the
@@ -106,11 +108,11 @@ opposite leg. -/
 private theorem presheaf_etale_of_isPullback
     {F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {fst : K ⟶ F} {snd : K ⟶ G} {f : F ⟶ H}
     {g : G ⟶ H} (h : IsPullback fst snd f g)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf snd := by
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.of_isPullback h hf
@@ -120,7 +122,7 @@ include hf₀ in
 /-- The limit of the chart system is étale over the limit algebraic space when the chart `f₀` is
 étale. -/
 theorem presheaf_etale_toLimit :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf L.toLimit := by
   exact presheaf_etale_of_isPullback L.isPullback.flip hf₀
 
@@ -128,7 +130,7 @@ omit [IsCofiltered I] in
 include hf₀ in
 /-- Each member of the chart system is étale over its stage when the chart `f₀` is étale. -/
 theorem presheaf_etale_stageMap (t : Over i₀) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (C.stageMap t) := by
   exact presheaf_etale_of_isPullback (C.isPullback t).flip hf₀
 
@@ -159,7 +161,7 @@ theorem exists_affine_frame_chart {X : AlgebraicSpaces B S hS} {P : ℕ → Prop
         hS X.obj)
     (v : (BigFppfOver.toScheme B S hS).obj V.obj.left) :
     ∃ (A : SmallEtale B S hS X.obj) (a : A ⟶ V) (w : (BigFppfOver.toScheme B S hS).obj A.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) ∧
       (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map a) w = v ∧
       ∃ n, P n ∧ ∃ e : Fin n → (sval E).obj (op A), IsFrame (sval E) e := by
   obtain ⟨ι, W, g, hcov, hfr⟩ := hE V
@@ -169,7 +171,7 @@ theorem exists_affine_frame_chart {X : AlgebraicSpaces B S hS} {P : ℕ → Prop
   obtain ⟨T₀, ι₀, haff, w₀, hw₀⟩ := exists_affine_chart_at B S hS X.obj V' z'
   obtain ⟨n, hn, e, he⟩ := hfr i
   refine ⟨T₀, ι₀ ≫ h' ≫ g i, w₀, haff, ?_, n, hn, _, he.restrict (ι₀ ≫ h')⟩
-  rwa [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₀]
+  rwa [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₀]
 
 end LocalFrames
 
@@ -180,7 +182,7 @@ section StageCharts
 variable {B S hS D} {i₀ : I} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
   {C : AffineChartSystem B S hS i₀ D U₀ f₀} (L : C.LimitBridge)
-  (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀)
 
 omit [IsCofiltered I] in
@@ -188,10 +190,10 @@ include hf₀ in
 /-- An object of the site étale over a member of the chart system is étale over its stage when
 the chart `f₀` is étale. -/
 theorem presheaf_etale_yoneda_map_comp_stageMap {t : Over i₀} {Z : BigFppfOver B S hS}
-    (ν : Z ⟶ C.siteDiagram.obj t) (hν : Etale ((BigFppfOver.toScheme B S hS).map ν)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ν : Z ⟶ C.siteDiagram.obj t) (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map ν ≫ C.stageMap t) := by
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   exact MorphismProperty.comp_mem _ _ _
@@ -200,7 +202,7 @@ theorem presheaf_etale_yoneda_map_comp_stageMap {t : Over i₀} {Z : BigFppfOver
 /-- The étale chart of a stage given by an object of the site étale over a member of the chart
 system. -/
 def stageChartOf {t : Over i₀} {Z : BigFppfOver B S hS} (ν : Z ⟶ C.siteDiagram.obj t)
-    (hν : Etale ((BigFppfOver.toScheme B S hS).map ν)) :
+    (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)) :
     SmallEtale B S hS (stageAlgebraicSpace B S hS D hD t.left).obj :=
   ⟨CostructuredArrow.mk (yoneda.map ν ≫ C.stageMap t),
     presheaf_etale_yoneda_map_comp_stageMap hf₀ ν hν⟩
@@ -214,7 +216,7 @@ theorem nonempty_limChart_stageChartOf_hom
     {A : SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj}
     (a : A ⟶ limitChart hSize hHomSize hD hAffine L hf₀) {t : Over i₀}
     {Z : BigFppfOver B S hS} (ν : Z ⟶ C.siteDiagram.obj t)
-    (hν : Etale ((BigFppfOver.toScheme B S hS).map ν)) {X : Scheme.{u}}
+    (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)) {X : AlgebraicGeometry.Scheme.{u}}
     (q : X ⟶ (BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj t))
     (ψ : (BigFppfOver.toScheme B S hS).obj A.obj.left ⟶ X)
     (hpb : IsPullback ψ ((BigFppfOver.toScheme B S hS).map
@@ -281,31 +283,31 @@ stage contains the image of a given point. -/
 theorem exists_stage_chart
     {A : SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj}
     (a : A ⟶ limitChart hSize hHomSize hD hAffine L hf₀)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left))
     (w : (BigFppfOver.toScheme B S hS).obj A.obj.left) :
     ∃ (t : Over i₀) (Z : BigFppfOver B S hS) (ν : Z ⟶ C.siteDiagram.obj t)
-      (hν : Etale ((BigFppfOver.toScheme B S hS).map ν)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+      (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
       Nonempty (limChart B S hS D hSize hHomSize hD hAffine (stageChartOf hD hf₀ ν hν) ⟶ A) ∧
       (BigFppfOver.toScheme B S hS).map (L.cone.π.app t)
           ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map a) w) ∈
         Set.range ((BigFppfOver.toScheme B S hS).map ν) := by
   have : ∀ {j k : Over i₀} (g : j ⟶ k), _root_.AlgebraicGeometry.IsAffineHom
       (C.schemeDiagram.map g) := fun g => C.isAffineHom_map g
-  have : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  have : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   let α : (BigFppfOver.toScheme B S hS).obj A.obj.left ⟶
       ((BigFppfOver.toScheme B S hS).mapCone L.cone).pt :=
     (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map a)
-  have : Etale α := SmallEtale.etale_map B S hS _ a
+  have : AlgebraicGeometry.Etale α := SmallEtale.etale_map B S hS _ a
   obtain ⟨t, X, q, ψ, hq, -, -, hpb⟩ := exists_isPullback_etale_of_etale C.schemeDiagram
     ((BigFppfOver.toScheme B S hS).mapCone L.cone) L.schemeIsLimit α
   let s₀ := (BigFppfOver.toScheme B S hS).map (L.cone.π.app t)
     ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map a) w)
   have hpt : q (ψ w) = s₀ := by
     have h := congrArg (fun g => g w) hpb.w
-    simp only [Scheme.Hom.comp_apply] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     exact h
-  let N : _root_.AlgebraicGeometry.EtaleNeighborhood ((BigFppfOver.toScheme B S hS).obj
+  let N : AlgebraicGeometry.EtaleNeighborhood ((BigFppfOver.toScheme B S hS).obj
       (C.siteDiagram.obj t)) s₀ :=
     { scheme := X, point := ψ w, toBase := q, etale_toBase := hq, map_point := hpt }
   obtain ⟨Zu, ν, κ, u', hZaff, -, hκ, hνet, -, hνu'⟩ :=
@@ -324,7 +326,7 @@ variable {B S hS D} {i₀ : I} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
   (C : AffineChartSystem B S hS i₀ D U₀ f₀)
 
-variable (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+variable (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀)
 
 omit [IsCofiltered I] in
@@ -334,7 +336,7 @@ theorem pointsCover_of_chartSystem_cover
     (hcover : ∀ y₀ : points B S hS (D.obj i₀), y₀ ∈ Set.range (pointsMap B S hS _ f₀))
     {s' : Over i₀} {K : Type} {t : K → Over i₀} (g : ∀ k, s' ⟶ t k)
     {Z : K → BigFppfOver B S hS} (ν : ∀ k, Z k ⟶ C.siteDiagram.obj (t k))
-    (hν : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (ν k)))
+    (hν : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ν k)))
     (hcov : ∀ c' : (BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj s'), ∃ k,
       (BigFppfOver.toScheme B S hS).map (C.siteDiagram.map (g k)) c' ∈
         Set.range ((BigFppfOver.toScheme B S hS).map (ν k))) :
@@ -371,12 +373,12 @@ section Finite
 variable {B S hS D} {i₀ : I} {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀}
   {C : AffineChartSystem B S hS i₀ D U₀ f₀} (L : C.LimitBridge)
-  (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f₀)
 
 /-- The preimage of the range of an étale morphism under any morphism to its target is open. -/
-private theorem isOpen_preimage_range_of_etale {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
-    [Etale f] : IsOpen (g ⁻¹' Set.range f) :=
+private theorem isOpen_preimage_range_of_etale {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+    [AlgebraicGeometry.Etale f] : IsOpen (g ⁻¹' Set.range f) :=
   f.isOpenMap.isOpen_range.preimage g.continuous
 
 /-- **Finitely many affine étale charts of stages, factoring through the chart system, whose base
@@ -387,8 +389,8 @@ theorem exists_finite_frame_stage_charts {P : ℕ → Prop}
     (hE : HasLocalFrames P E) :
     ∃ (K : Type) (_ : Fintype K) (t : K → Over i₀) (Z : K → BigFppfOver B S hS)
       (ν : ∀ k, Z k ⟶ C.siteDiagram.obj (t k))
-      (hν : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (ν k))),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (Z k))) ∧
+      (hν : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ν k))),
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z k))) ∧
       (∀ k, ∃ n, P n ∧ ∃ e : Fin n → (sval E).obj (op (limChart B S hS D hSize hHomSize hD
         hAffine (stageChartOf hD hf₀ (ν k) (hν k)))), IsFrame (sval E) e) ∧
       ∀ u : (BigFppfOver.toScheme B S hS).obj L.cone.pt, ∃ k,
@@ -397,8 +399,8 @@ theorem exists_finite_frame_stage_charts {P : ℕ → Prop}
   classical
   have hdata : ∀ u : (BigFppfOver.toScheme B S hS).obj L.cone.pt,
       ∃ (t : Over i₀) (Z : BigFppfOver B S hS) (ν : Z ⟶ C.siteDiagram.obj t)
-        (hν : Etale ((BigFppfOver.toScheme B S hS).map ν)),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+        (hν : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)),
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
         (∃ n, P n ∧ ∃ e : Fin n → (sval E).obj (op (limChart B S hS D hSize hHomSize hD
           hAffine (stageChartOf hD hf₀ ν hν))), IsFrame (sval E) e) ∧
         (BigFppfOver.toScheme B S hS).map (L.cone.π.app t) u ∈
@@ -410,7 +412,7 @@ theorem exists_finite_frame_stage_charts {P : ℕ → Prop}
     rw [hw] at hr
     exact ⟨t, Z, ν, hν, hZ, ⟨n, hn, _, he.restrict φ⟩, hr⟩
   choose t Z ν hν hZ hfr hr using hdata
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := L.isAffine_pt
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := L.isAffine_pt
   let O : (BigFppfOver.toScheme B S hS).obj L.cone.pt →
       Set ((BigFppfOver.toScheme B S hS).obj L.cone.pt) := fun u =>
     (BigFppfOver.toScheme B S hS).map (L.cone.π.app (t u)) ⁻¹'
@@ -437,7 +439,7 @@ theorem exists_finite_frame_stage_charts {P : ℕ → Prop}
 (Mathlib's `AlgebraicGeometry.exists_map_eq_top`). -/
 theorem exists_stage_cover_of_finite {K : Type} [Finite K] {t : K → Over i₀}
     {Z : K → BigFppfOver B S hS} (ν : ∀ k, Z k ⟶ C.siteDiagram.obj (t k))
-    (hν : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (ν k)))
+    (hν : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ν k)))
     (hcover : ∀ u : (BigFppfOver.toScheme B S hS).obj L.cone.pt, ∃ k,
       (BigFppfOver.toScheme B S hS).map (L.cone.π.app (t k)) u ∈
         Set.range ((BigFppfOver.toScheme B S hS).map (ν k))) :
@@ -458,7 +460,7 @@ theorem exists_stage_cover_of_finite {K : Type} [Finite K] {t : K → Over i₀}
       Set.range ((BigFppfOver.toScheme B S hS).map (ν k)), isOpen_iUnion hopen⟩
   have : ∀ {j k : Over i₀} (g : j ⟶ k), _root_.AlgebraicGeometry.IsAffineHom
       (C.schemeDiagram.map g) := fun g => C.isAffineHom_map g
-  have : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  have : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   have hU : ((BigFppfOver.toScheme B S hS).mapCone L.cone).π.app c.pt ⁻¹ᵁ Oo = ⊤ := by
     refine eq_top_iff.2 (fun u _ => ?_)
     obtain ⟨k, hk⟩ := hcover u
@@ -468,8 +470,8 @@ theorem exists_stage_cover_of_finite {K : Type} [Finite K] {t : K → Over i₀}
     change (BigFppfOver.toScheme B S hS).map (C.siteDiagram.map (e k))
       ((BigFppfOver.toScheme B S hS).map (L.cone.π.app c.pt) u) ∈
         Set.range ((BigFppfOver.toScheme B S hS).map (ν k))
-    rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hw]
-  obtain ⟨s', e', he'⟩ := exists_map_eq_top C.schemeDiagram _ L.schemeIsLimit Oo hU
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hw]
+  obtain ⟨s', e', he'⟩ := AlgebraicGeometry.exists_map_eq_top C.schemeDiagram _ L.schemeIsLimit Oo hU
   refine ⟨s', fun k => e' ≫ e k, fun c' => ?_⟩
   have hc' : (C.schemeDiagram.map e') c' ∈ Oo := by
     change c' ∈ C.schemeDiagram.map e' ⁻¹ᵁ Oo
@@ -477,7 +479,7 @@ theorem exists_stage_cover_of_finite {K : Type} [Finite K] {t : K → Over i₀}
     trivial
   obtain ⟨k, hk⟩ := Set.mem_iUnion.1 hc'
   refine ⟨k, ?_⟩
-  rwa [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply]
+  rwa [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 end Finite
 
@@ -487,7 +489,7 @@ section Descent
 
 attribute [local instance] pointTopology
 
-variable {B S hS D} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B S hS D} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
   (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
 
@@ -523,7 +525,7 @@ theorem exists_stage_model_of_hasLocalFrames {P : ℕ → Prop}
       (rep_stageTransition B S hS D hD hAffine (g k).left)).obj (stageChartOf hD hc (ν k) (hν k))
   have hW : PointsCover W :=
     pointsCover_of_chartSystem_cover hD hAffine C hc (fun y => hcov (Set.mem_univ y)) g ν hν hcov'
-  have hWaff : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (W k).obj.left) := fun k =>
+  have hWaff : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W k).obj.left) := fun k =>
     isAffine_smallBaseChange_obj B S hS (stageTransition B S hS D hD (g k).left)
       (rep_stageTransition B S hS D hD hAffine (g k).left) (hAffine (g k).left)
       (stageChartOf hD hc (ν k) (hν k)) (hZaff k)
@@ -544,3 +546,4 @@ theorem exists_stage_model_of_hasLocalFrames {P : ℕ → Prop}
 end Descent
 
 end AlgebraicGeometry.Space
+end Stacks

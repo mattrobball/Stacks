@@ -38,20 +38,22 @@ the base, which is the hypothesis `hZ`.
 * [Stacks Project, Tag 09RH](https://stacks.math.columbia.edu/tag/09RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 09RH.** A directed inverse system of quasi-compact and quasi-separated algebraic
 spaces over `S` whose transition morphisms are affine, equipped with a chosen limit cone and a
 chosen index. -/
 @[stacks 09RH]
-structure DescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type v) [Preorder I] [IsDirected I (· ≤ ·)] where
+structure DescentSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type v) [Preorder I] [IsDirected I (· ≤ ·)] where
   /-- The inverse system of functors of points. -/
   system : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   /-- Each stage is an algebraic space over the base. -/
@@ -75,3 +77,4 @@ structure DescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

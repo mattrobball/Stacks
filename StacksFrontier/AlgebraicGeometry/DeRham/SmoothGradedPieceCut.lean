@@ -131,14 +131,14 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 with its target transported along `k + 0 = k`. -/
 abbrev cutProdWedgeHom (k : ℕ) :=
-  _root_.SheafOfModules.prodWedgeHomOfEq
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-    (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k 0 k (by omega)
+  SheafOfModules.prodWedgeHomOfEq
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+    (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k 0 k (by omega)
 
 /-- **Restriction of scalars along `𝒪_X ⟶ (f ∘ g)^{-1}𝒪_S`**. -/
 abbrev deRhamSmoothRestrictScalars :=
@@ -150,9 +150,9 @@ abbrev deRhamSmoothRestrictScalars :=
 the `ℕ`-indexed one in the degrees the latter has. -/
 abbrev deRhamSmoothExtendXIso (k : ℕ) :=
   (AlgebraicGeometry.SheafOfModules.deRhamComplex
-      (Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
     ComplexShape.embeddingUpNat (i := k) (i' := (k : ℤ)) rfl
 
 /-- **In the degree of the cut the step of the filtration is the source of the wedge-product
@@ -163,17 +163,17 @@ def filtrationXIsoCutWedgeSource [Smooth f] (k : ℕ) :
     ((deRhamSmoothFiltration f g).filtration.obj (op (k : ℤ))).X (k : ℤ) ≅
       (deRhamSmoothRestrictScalars f g).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k,
-            (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower 0)) :=
+          ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k,
+            (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower 0)) :=
   (Subobject.underlyingIso
       (((deRhamSmoothFiltration f g).filtration.ι.app (op (k : ℤ))).f (k : ℤ))).symm ≪≫
     Subobject.isoOfEq _ _ (mk_ι_app_f_eq f g k k le_rfl) ≪≫
-    Subobject.mapObjIso (deRhamSmoothExtendXIso f g k).inv _ ≪≫
+    CategoryTheory.Subobject.mapObjIso (deRhamSmoothExtendXIso f g k).inv _ ≪≫
     Stacks.GradedPieceImage.mapSubobjectsObjIso (deRhamSmoothRestrictScalars f g) _ ≪≫
     (deRhamSmoothRestrictScalars f g).mapIso (Subobject.isoOfEq _ _
-      (_root_.SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ k 0 k (by omega)) ≪≫
+      (SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ k 0 k (by omega)) ≪≫
       Stacks.GradedPieceImage.imageSubobjectIsoSource (cutProdWedgeHom f g k)
         (AlgebraicGeometry.Scheme.Hom.mono_relativeDifferentialsProdWedgeHomOfEq_of_eq_zero
           f g k 0 k rfl (by omega)))
@@ -184,10 +184,10 @@ restriction of scalars of a subobject `P` of `Ω^k_{X/S}`, read on the restricti
 `P`, is the restriction of scalars of `P.arrow`. -/
 @[reassoc]
 theorem mapSubobjectsObjIso_inv_exteriorPowerRestriction_arrow (k : ℕ)
-    (P : Subobject ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower k)) :
+    (P : Subobject ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower k)) :
     (Stacks.GradedPieceImage.mapSubobjectsObjIso (deRhamSmoothRestrictScalars f g) P).inv ≫
         ((AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction
-          (Scheme.Hom.deRhamAlgebras (f ≫ g)) k).obj P).arrow =
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) k).obj P).arrow =
       (deRhamSmoothRestrictScalars f g).map P.arrow :=
   Stacks.GradedPieceImage.mapSubobjectsObjIso_inv_arrow _ _
 
@@ -209,7 +209,7 @@ theorem filtrationXIsoCutWedgeSource_inv_arrow [Smooth f] (k : ℕ) :
   refine Eq.trans (congrArg (fun u ↦ _ ≫ u) (Subobject.ofLE_arrow _)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun u ↦ _ ≫ u)
-    (Subobject.mapObjIso_inv_arrow (deRhamSmoothExtendXIso f g k).inv _)) ?_
+    (CategoryTheory.Subobject.mapObjIso_inv_arrow (deRhamSmoothExtendXIso f g k).inv _)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun u ↦ _ ≫ u)
     (mapSubobjectsObjIso_inv_exteriorPowerRestriction_arrow_assoc f g k _
@@ -228,20 +228,20 @@ factor and the identification of both `⋀^0Ω_{X/S}` and `Ω^0_{X/Y}` with the 
 second. -/
 def cutWedgeSourceIsoPullbackTensor (k : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k,
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower 0) ≅
+        ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁).exteriorPower k,
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPower 0) ≅
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
         ((Scheme.Modules.pullback f).obj
             (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)),
           AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((0 : ℕ) : ℤ)) :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).mapIso
     (Iso.prod
-      (Scheme.Modules.exteriorPowerPullbackIso f
+      (AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso f
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) (k : ℤ)).symm
-      ((_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPieceZeroIsoUnit ≪≫
+      ((SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exteriorPieceZeroIsoUnit ≪≫
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso f).symm))
 
 /-- **Stacks Project, Section 0FMK, in the degree of the cut.** For `f : X ⟶ Y` smooth over a

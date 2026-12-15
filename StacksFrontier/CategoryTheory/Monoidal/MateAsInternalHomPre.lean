@@ -52,11 +52,13 @@ braiding mediates, and that is the only place braidedness is used — the same p
 `CategoryTheory.tensorRightIhomAdjunction` uses it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category MonoidalCategory MonoidalClosed
+open _root_.CategoryTheory CategoryTheory.Category MonoidalCategory MonoidalClosed
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 universe v u
 
@@ -159,3 +161,4 @@ end Closed
 end CategoryTheory.ExactPairing
 
 end
+end Stacks

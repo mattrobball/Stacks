@@ -99,6 +99,7 @@ What is **not** proved, and what the remark still needs:
 * [Stacks Project, Tag 0157](https://stacks.math.columbia.edu/tag/0157)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -111,7 +112,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w w' w'' u
 
@@ -249,9 +250,9 @@ theorem rightAcyclic_globalSections_pAdicLevelSheafRestriction_of_injective {e :
       AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w''} AddCommGrpCat.{u + 1}] :
     ∀ F : Sheaf (smallTopology (specSituation I γ p X toCF hX)) AddCommGrpCat.{u + 1},
-      Injective F → (globalSections (pAdicLevelSituation I γ p he X toCF hX)).rightAcyclic
-        ((pAdicLevelSheafRestriction I γ p he X toCF hX).obj F) := fun _ _ =>
-  Functor.rightAcyclic_of_injective _ _
+      Injective F → (CategoryTheory.Functor.rightAcyclic (globalSections (pAdicLevelSituation I γ p he X toCF hX))
+        ((pAdicLevelSheafRestriction I γ p he X toCF hX).obj F)) := fun _ _ =>
+  CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **Stacks Project, Tag 07MV.**  The transition-functor form of
 `Crystalline.rightAcyclic_globalSections_pAdicLevelSheafRestriction_of_injective`: restriction
@@ -268,9 +269,9 @@ theorem rightAcyclic_globalSections_pAdicLevelStepSheafRestriction_of_injective 
       AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w''} AddCommGrpCat.{u + 1}] :
     ∀ F : Sheaf (smallTopology (pAdicLevelSituation I γ p he X toCF hX)) AddCommGrpCat.{u + 1},
-      Injective F → (globalSections (pAdicLevelSituation I γ p hm X toCF hX)).rightAcyclic
-        ((pAdicLevelStepSheafRestriction I γ p hm he hme X toCF hX).obj F) := fun _ _ =>
-  Functor.rightAcyclic_of_injective _ _
+      Injective F → (CategoryTheory.Functor.rightAcyclic (globalSections (pAdicLevelSituation I γ p hm X toCF hX))
+        ((pAdicLevelStepSheafRestriction I γ p hm he hme X toCF hX).obj F)) := fun _ _ =>
+  CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **Stacks Project, Tag 015M for restriction to a finite crystalline level.**
 `R(Γ(Cris(X/S_e), -) ∘ ρ) ≅ Rρ ⋙ RΓ(Cris(X/S_e), -)`, where `ρ` is the restriction
@@ -321,3 +322,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

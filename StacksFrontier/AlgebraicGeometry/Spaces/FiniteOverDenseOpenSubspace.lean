@@ -21,15 +21,17 @@ scheme, and with this the proof of **Stacks 0BBC** is completed.
 * `AlgebraicGeometry.Space.exists_isDenseOpenSubspace_isFinite_pullback_snd`: **Stacks 0BBC**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
@@ -58,7 +60,7 @@ private theorem residueFieldValuedPoint_schemePoint
   change (B.inclusion.map (B.inclusion.preimage (X := kobj) (Y := U.left)
     (T.fromSpecResidueField z))) _ = z
   rw [B.inclusion.map_preimage]
-  exact Scheme.fromSpecResidueField_apply z _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply z _
 
 /-- The scheme point of a field valued point is carried along a morphism of the site. -/
 private theorem schemePoint_fieldValuedPoint_map
@@ -76,17 +78,17 @@ private theorem residueFieldValuedPoint_class_schemePoint
     (residueFieldValuedPoint B S hS U (schemePoint B S hS U p)).class
       B S hS (yoneda.obj U) = p.class B S hS (yoneda.obj U) := by
   let F := BigFppfOver.toScheme B S hS
-  let m : Spec (.of p.carrier) ⟶ F.obj U := F.map p.value
-  have : IsLocalHom (Scheme.stalkClosedPointTo m).hom :=
-    Scheme.isLocalHom_stalkClosedPointTo' m
+  let m : AlgebraicGeometry.Spec (.of p.carrier) ⟶ F.obj U := F.map p.value
+  have : IsLocalHom (AlgebraicGeometry.Scheme.stalkClosedPointTo m).hom :=
+    AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo' m
   let z := schemePoint B S hS U p
   let q := residueFieldValuedPoint B S hS U z
-  let a : Spec (.of p.carrier) ⟶ Spec ((F.obj U).residueField z) :=
-    Spec.map (@Scheme.descResidueField p.carrier p.field (F.obj U)
-      (m (IsLocalRing.closedPoint p.carrier)) (Scheme.stalkClosedPointTo m)
-      (Scheme.isLocalHom_stalkClosedPointTo' m))
+  let a : AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec ((F.obj U).residueField z) :=
+    AlgebraicGeometry.Spec.map (@AlgebraicGeometry.Scheme.descResidueField p.carrier p.field (F.obj U)
+      (m (IsLocalRing.closedPoint p.carrier)) (AlgebraicGeometry.Scheme.stalkClosedPointTo m)
+      (AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo' m))
   have ha : a ≫ (F.obj U).fromSpecResidueField z = F.map p.value :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField p.carrier (F.obj U) m
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField p.carrier (F.obj U) m
   have hq : F.map q.value = (F.obj U).fromSpecResidueField z := by
     let K := B.obj (B.residueField_spec_contains U.left.property z)
     change B.inclusion.map (B.inclusion.preimage (X := K) (Y := U.left)
@@ -269,7 +271,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
     obtain ⟨W, hW, hWqc, hWqs, hWrep, w, hw⟩ :=
       exists_quasiSeparated_open_neighborhood_of_zero
         B S hS hY hYdecent hYzero y hy
-    let P := pullback f W.ι
+    let P := Limits.pullback f W.ι
     let p : P ⟶ X := pullback.fst f W.ι
     let q : P ⟶ W.toFunctor := pullback.snd f W.ι
     have hP := isAlgebraicSpace_pullback B S hS f W.ι hX hW.1 hY
@@ -314,13 +316,13 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
     let t : R ⟶ U := (hP.diagonal_representable.of_diag a).snd a
     have hRpb : IsPullback (yoneda.map s) (yoneda.map t) a a :=
       (hP.diagonal_representable.of_diag a).isPullback' a
-    have hUsep : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := by
+    have hUsep : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := by
       let := hUaff
       infer_instance
-    have hRsep : Scheme.IsSeparated
+    have hRsep : AlgebraicGeometry.Scheme.IsSeparated
         ((BigFppfOver.toScheme B S hS).obj R) :=
       isSeparated_scheme_pullback B S hS P hP U hUsep a haet
-    have ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a := by
       simpa using haet U (𝟙 _) (presheaf_etale_id B S hS U)
     obtain ⟨T, hTaff, ⟨e⟩⟩ := hWrep
@@ -335,25 +337,25 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       simpa only [Category.assoc] using
         congrArg (fun z => z ≫ q ≫ e.inv) hRpb.w
     let Tfun := BigFppfOver.toScheme B S hS
-    have heEtale : (MorphismProperty.inverseImage (@Etale.{u}) Tfun).presheaf
+    have heEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) Tfun).presheaf
         e.hom := by
       simpa using MorphismProperty.RespectsIso.postcomp _ e.hom (𝟙 _)
         (presheaf_etale_id B S hS T)
     have hTW := localRingDimension_zero_iff_of_isEtale B S hS
       (isAlgebraicSpace_yoneda B S hS T) hW.1 e.hom
       (isEtale_of_presheaf B S hS e.hom heEtale)
-    have hkLft : LocallyOfFiniteType (Tfun.map k) := by
+    have hkLft : AlgebraicGeometry.LocallyOfFiniteType (Tfun.map k) := by
       apply (locallyOfFiniteType_pullback_snd
         B S hS hX hY hW.1 f W.ι hlft) U T a e.hom k ha heEtale
       simp [hk, Category.assoc]
       rfl
-    have htEtale : Etale (Tfun.map t) := ha.2 a (yoneda.map s) t hRpb
-    have hlLft : LocallyOfFiniteType (Tfun.map l) := by
+    have htEtale : AlgebraicGeometry.Etale (Tfun.map t) := ha.2 a (yoneda.map s) t hRpb
+    have hlLft : AlgebraicGeometry.LocallyOfFiniteType (Tfun.map l) := by
       dsimp only [l]
       rw [Functor.map_comp]
       let := htEtale
       let := hkLft
-      exact locallyOfFiniteType_comp
+      exact AlgebraicGeometry.locallyOfFiniteType_comp
         (hf := locallyOfFiniteType_of_etale (Tfun.map t))
         (Tfun.map t) (Tfun.map k)
     have hlSep : AlgebraicGeometry.IsSeparated (Tfun.map l) := by
@@ -362,7 +364,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
     have hrelation : yoneda.map s ≫ yoneda.map k =
         yoneda.map t ≫ yoneda.map k := by
       rw [← Functor.map_comp, ← Functor.map_comp, hsk]
-    let d : yoneda.obj R ⟶ pullback (yoneda.map k) (yoneda.map k) :=
+    let d : yoneda.obj R ⟶ Limits.pullback (yoneda.map k) (yoneda.map k) :=
       pullback.lift (yoneda.map s) (yoneda.map t) hrelation
     have hdmono : Mono d := by
       constructor
@@ -372,9 +374,9 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
         simpa only [Category.assoc, d, pullback.lift_fst] using h
       · have h := congrArg (fun z => z ≫ pullback.snd (yoneda.map k) (yoneda.map k)) hmn
         simpa only [Category.assoc, d, pullback.lift_snd] using h
-    let : (MorphismProperty.inverseImage (@Etale.{u}) Tfun).IsStableUnderBaseChange :=
+    let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) Tfun).IsStableUnderBaseChange :=
       inverseImage_stableUnderBaseChange B S hS _
-    have htPresheaf : (MorphismProperty.inverseImage (@Etale.{u}) Tfun).presheaf
+    have htPresheaf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) Tfun).presheaf
         (yoneda.map t) :=
       (MorphismProperty.relative_map_iff (F := yoneda)).mpr htEtale
     have htEtaleSpace : IsEtale B S hS (yoneda.map t) :=
@@ -504,9 +506,9 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       exact schemeGeneric_of_localRingDimension_zero B S hS U z
         ((localRingDimension_zero_iff_of_isEtale B S hS
           (isAlgebraicSpace_yoneda B S hS U) hP a haet zu).2 hzP)
-    let : IsAffine (Tfun.obj U) := hUaff
-    let : IsAffine (Tfun.obj T) := hTaff
-    let : LocallyOfFiniteType (Tfun.map k) := hkLft
+    let : AlgebraicGeometry.IsAffine (Tfun.obj U) := hUaff
+    let : AlgebraicGeometry.IsAffine (Tfun.obj T) := hTaff
+    let : AlgebraicGeometry.LocallyOfFiniteType (Tfun.map k) := hkLft
     have hkfiber (η : Tfun.obj T) (hη : η ∈ genericPoints (Tfun.obj T)) :
         ((Tfun.map k) ⁻¹' {η}).Finite := by
       have hqf := ((AlgebraicGeometry.quasiFiniteAt_over_genericPoint_tfae
@@ -518,7 +520,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
         (Tfun.map l) ⁻¹' genericPoints (Tfun.obj T) := by
       ext r
       exact ⟨hRgeneric_maps_Tgeneric r, hRpreimage_generic r⟩
-    let C := pullback k k
+    let C := Limits.pullback k k
     let ds : R ⟶ C := pullback.lift s t hsk
     let sqCY := (IsPullback.of_hasPullback k k).map yoneda
     let sqCF := (IsPullback.of_hasPullback k k).map Tfun
@@ -533,7 +535,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       have hm : Mono (yoneda.map ds ≫ sqCY.isoPullback.hom) := hd.symm ▸ hdmono
       exact mono_of_mono (yoneda.map ds) sqCY.isoPullback.hom
     let := hdsmono
-    let δ : Tfun.obj R ⟶ pullback (Tfun.map k) (Tfun.map k) :=
+    let δ : Tfun.obj R ⟶ Limits.pullback (Tfun.map k) (Tfun.map k) :=
       Tfun.map ds ≫ sqCF.isoPullback.hom
     have hδmono : Mono δ := by dsimp [δ]; infer_instance
     have hδl : δ ≫ pullback.snd (Tfun.map k) (Tfun.map k) ≫ Tfun.map k =
@@ -554,12 +556,12 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       apply hh.subset
       intro r hr
       change (pullback.snd (Tfun.map k) (Tfun.map k) ≫ Tfun.map k) (δ r) = η
-      rw [← Scheme.Hom.comp_apply, hδl]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hδl]
       exact hr
     have hRgenericFinite : (genericPoints (Tfun.obj R)).Finite := by
       rw [hRgeneric_eq]
       exact hTgenericFinite.preimage' hRfiber
-    let : LocallyOfFiniteType (Tfun.map l) := hlLft
+    let : AlgebraicGeometry.LocallyOfFiniteType (Tfun.map l) := hlLft
     obtain ⟨D, hDdense, hDfinite⟩ := AlgebraicGeometry.exists_dense_open_isFinite
       (Tfun.map l) hRgenericFinite hTgenericFinite hRgeneric_eq.symm (Or.inr hlSep)
     have hwzero : localRingDimension B S hS w = 0 :=
@@ -587,7 +589,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
         ((hTW _).2 (hzW.symm ▸ hwzero))
     have hzD : Tfun.map jv z ∈ D :=
       genericPoint_mem_dense_open_of_finite hTgenericFinite hDdense D.isOpen hzgen
-    obtain ⟨A, hAaff, hzA, hAD⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨A, hAaff, hzA, hAD⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := Tfun.obj VT) (U := (Tfun.map jv) ⁻¹ᵁ D) (x := z) hzD
     let AT := openSubschemeSiteObject B S hS VT A
     let ja : AT ⟶ VT := openSubschemeSiteι B S hS VT A
@@ -600,7 +602,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       rw [sqV.w]
     let : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u})
         Tfun).IsStableUnderBaseChange := inverseImage_stableUnderBaseChange B S hS _
-    let : (MorphismProperty.inverseImage (@Surjective.{u})
+    let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
         Tfun).IsStableUnderBaseChange := inverseImage_stableUnderBaseChange B S hS _
     have hjopen : IsOpenImmersion B S hS j := by
       have hj : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u})
@@ -638,7 +640,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
     let i : yoneda.obj U₀ ⟶ yoneda.obj U := i₀ ≫ pullback.fst (a ≫ q) V.ι
     have sq : IsPullback i (yoneda.map k₀) (a ≫ q) jw :=
       sq₀.paste_horiz (IsPullback.of_hasPullback (a ≫ q) V.ι)
-    let P₀ := pullback q jw
+    let P₀ := Limits.pullback q jw
     let a₀ : yoneda.obj U₀ ⟶ P₀ :=
       pullback.lift (i ≫ a) (yoneda.map k₀) (by simpa only [Category.assoc] using sq.w)
     have ha₀fst : a₀ ≫ pullback.fst q jw = i ≫ a := pullback.lift_fst _ _ _
@@ -650,9 +652,9 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
       exact (hs.of_right ha₀fst (IsPullback.of_hasPullback q jw).flip).flip
     have hP₀ := isAlgebraicSpace_pullback B S hS q jw hP
       (isAlgebraicSpace_yoneda B S hS AT) hW.1
-    have ha₀surj : (MorphismProperty.inverseImage (@Surjective.{u}) Tfun).presheaf a₀ :=
+    have ha₀surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) Tfun).presheaf a₀ :=
       MorphismProperty.of_isPullback sqA hasurj
-    have ha₀et : (MorphismProperty.inverseImage (@Etale.{u}) Tfun).presheaf a₀ :=
+    have ha₀et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) Tfun).presheaf a₀ :=
       MorphismProperty.of_isPullback sqA ha
     have hrelSq := (kernelPair_baseChange sqA).paste_vert sq
     let er := hRpb.isoPullback
@@ -714,3 +716,4 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

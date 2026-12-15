@@ -53,9 +53,10 @@ The proof is Stacks 07WH. Its three hypotheses are discharged as follows.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 namespace CategoryTheory.TwoFibreProductOver.DiagonalPoint
 
@@ -81,13 +82,14 @@ lemma isHomLift_fiberTwist {x : 𝒯}
 end CategoryTheory.TwoFibreProductOver.DiagonalPoint
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {V : BigFppfOver B S hS}
-  {y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj}
+  {y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj}
 
 /-- **The isomorphism classes of a fibre of `𝒴` over `(Sch/V)_{fppf}`** are at most as many as the
 arrows of the fibre of `𝒳` over the same object viewed over `S`: a class is determined by its
@@ -96,20 +98,20 @@ theorem mk_isoClasses_diagonalPointFibre_le (U : BigFppfOver B V.left.obj V.left
     #(_root_.Quotient (isIsomorphicSetoid ((diagonalPointFibre B S hS 𝒳 V y).Fiber U))) ≤
       #(Σ a b : 𝒳.val.p.Fiber ((Over.map V.hom).obj U), a ⟶ b) := by
   refine mk_le_of_injective (f := fun q =>
-    have := TwoFibreProductOver.DiagonalPoint.isHomLift_fiberTwist q.out
+    have := CategoryTheory.TwoFibreProductOver.DiagonalPoint.isHomLift_fiberTwist q.out
     ⟨_, _, Functor.Fiber.homMk 𝒳.val.p ((Over.map V.hom).obj U)
-      (TwoFibreProductOver.DiagonalPoint.fiberTwist q.out)⟩) ?_
+      (CategoryTheory.TwoFibreProductOver.DiagonalPoint.fiberTwist q.out)⟩) ?_
   intro q q' h
   have h₁ := (Sigma.mk.inj_iff.1 h).2
   have h₂ := (Sigma.mk.inj_iff.1 (eq_of_heq h₁)).2
   have h₃ := congrArg (fun k => Functor.Fiber.fiberInclusion.map k) (eq_of_heq h₂)
   simp only [Functor.Fiber.fiberInclusion_homMk] at h₃
   rw [← _root_.Quotient.out_eq q, ← _root_.Quotient.out_eq q']
-  exact Functor.isoClassMk_eq_of_iso
-    (TwoFibreProductOver.DiagonalPoint.nonempty_iso_of_fiberTwist_eq _ _ h₃).some
+  exact CategoryTheory.Functor.isoClassMk_eq_of_iso
+    (CategoryTheory.TwoFibreProductOver.DiagonalPoint.nonempty_iso_of_fiberTwist_eq _ _ h₃).some
 
 /-- A morphism of schemes out of a finite scheme is quasi-compact. -/
-theorem quasiCompact_of_finite {X Y : Scheme.{u}} [Finite X] (f : X ⟶ Y) : QuasiCompact f :=
+theorem quasiCompact_of_finite {X Y : AlgebraicGeometry.Scheme.{u}} [Finite X] (f : X ⟶ Y) : AlgebraicGeometry.QuasiCompact f :=
   ⟨fun _ _ _ => (Set.toFinite _).isCompact⟩
 
 variable (B S hS) in
@@ -123,77 +125,77 @@ algebraic spaces locally of finite type** (the first paragraph of the proof of S
 Stacks 07WH, with the set-theoretic condition of its footnote). -/
 theorem hasRepresentableDiagonal_of_isAlgebraicSpace_diagonalPointFunctorOverBase
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
-    (hstack : 𝒳.val.p.IsStackInGroupoids.{u + 1}
-      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+      ((AlgebraicGeometry.etaleTopology B).over (B.obj hS))))
     (κ : Cardinal.{u}) (hκ : κ < B.cutoff)
     (hsize : ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-      U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
+      U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B S hS U →
         Cardinal.lift.{u, u + 1} (#(Σ a b : 𝒳.val.p.Fiber U, a ⟶ b)) ≤
           Cardinal.lift.{u + 1, u} κ)
-    (hY : ∀ (V : BigFppfOver B S hS), IsAffine V.left.obj →
-      LocallyOfFinitePresentation (B.inclusion.map V.hom) →
-      ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-        (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom),
+    (hY : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine V.left.obj →
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) →
+      ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+        (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom),
         IsAlgebraicSpace B S hS (diagonalPointFunctorOverBase hy) ∧
           ∃ t : diagonalPointFunctorOverBase hy ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))),
             Space.IsLocallyOfFiniteType B S hS t) :
     HasRepresentableDiagonal B S hS 𝒳 := by
   classical
-  let μ := max (2 ^ S.size) κ
+  let μ := max (2 ^ (AlgebraicGeometry.Scheme.size S)) κ
   have hμ : μ < B.cutoff := max_lt (B.cutoff_isStrongPrelimit hS) hκ
   -- an object of the site bounding the atlases
   have hTex : ∃ T : BigFppfOver B S hS, ∀ A : BigFppfOver B S hS,
-      A.left.obj.size ≤ μ → A.left.obj.size ≤ T.left.obj.size := by
+      (AlgebraicGeometry.Scheme.size A.left.obj) ≤ μ → (AlgebraicGeometry.Scheme.size A.left.obj) ≤ (AlgebraicGeometry.Scheme.size T.left.obj) := by
     rcases isEmpty_or_nonempty S with hSe | hSne
     · refine ⟨Over.mk (𝟙 (B.obj hS)), fun A _ => ?_⟩
       refine (size_le_aleph0_of_isEmpty _ ⟨fun a => ?_⟩).trans (Scheme.aleph0_le_size _)
       exact hSe.false ((B.inclusion.map A.hom) a)
     · obtain ⟨T, hT⟩ := BigFppfOver.exists_size_ge B S hS hSne μ
-        ((cantor S.size).le.trans (le_max_left _ _)) hμ
+        ((cantor (AlgebraicGeometry.Scheme.size S)).le.trans (le_max_left _ _)) hμ
       exact ⟨T, fun A hA => hA.trans hT⟩
   obtain ⟨T, hT⟩ := hTex
   -- the Zariski stack conditions
   have hsub : (B.zariskiTopology).Subcanonical :=
     GrothendieckTopology.Subcanonical.of_le
       ((zariskiTopology_le_etaleTopology_of_bigFppfSite B).trans (etaleTopology_le_topology B))
-  have hzar : 𝒳.val.p.IsStackInGroupoids.{u + 1} ((B.zariskiTopology).over (B.obj hS)) :=
-    hstack.of_le (GrothendieckTopology.over_le_over_of_le
+  have hzar : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p ((B.zariskiTopology).over (B.obj hS))) :=
+    hstack.of_le (CategoryTheory.GrothendieckTopology.over_le_over_of_le
       (zariskiTopology_le_etaleTopology_of_bigFppfSite B) (B.obj hS))
   have hS' : Presheaf.IsSheaf B.zariskiTopology (yoneda.obj (B.obj hS)) :=
     (isSheaf_iff_isSheaf_of_type _ _).mpr
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)
-  have hid : (𝟭 (BigFppfOver B S hS)).IsStack ((B.zariskiTopology).over (B.obj hS)) :=
-    Over.isStack_of_comp_forget (𝟭 (BigFppfOver B S hS)) hS'
-      ((Over.isStack_forget_iff_isSheaf (U := B.obj hS) B.zariskiTopology).mpr hS')
+  have hid : (CategoryTheory.Functor.IsStack (𝟭 (BigFppfOver B S hS)) ((B.zariskiTopology).over (B.obj hS))) :=
+    CategoryTheory.Over.isStack_of_comp_forget (𝟭 (BigFppfOver B S hS)) hS'
+      ((CategoryTheory.Over.isStack_forget_iff_isSheaf (U := B.obj hS) B.zariskiTopology).mpr hS')
   let := 𝒳.isFiberedInGroupoids.isFibered
-  have h𝒳 : 𝒳.val.p.IsStack ((B.zariskiTopology).over (B.obj hS)) :=
-    Functor.isStack_of_isStackInGroupoids hzar
-  have hprod : (CatFiberedInGroupoids.product 𝒳 𝒳).val.p.IsStackInGroupoids.{u + 1}
-      ((B.zariskiTopology).over (B.obj hS)) :=
-    Functor.IsStack.isStackInGroupoids
-      (TwoFibreProductOver.isStack_isFiberedInGroupoids_structureFunctor h𝒳 h𝒳 hid
-        𝒳.isFiberedInGroupoids 𝒳.isFiberedInGroupoids Functor.isFiberedInGroupoids_id
+  have h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p ((B.zariskiTopology).over (B.obj hS))) :=
+    CategoryTheory.Functor.isStack_of_isStackInGroupoids hzar
+  have hprod : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+      ((B.zariskiTopology).over (B.obj hS))) :=
+    CategoryTheory.Functor.IsStack.isStackInGroupoids
+      (CategoryTheory.TwoFibreProductOver.isStack_isFiberedInGroupoids_structureFunctor h𝒳 h𝒳 hid
+        𝒳.isFiberedInGroupoids 𝒳.isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id
         (Functor.comp_id _) (Functor.comp_id _)).1
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids
   -- limit preservation of `𝒳 × 𝒳` on objects
-  have hlim := (isLimitPreservingOverTerminal_iff B S hS (CatFiberedInGroupoids.product 𝒳 𝒳)).1
+  have hlim := (isLimitPreservingOverTerminal_iff B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)).1
     (isLimitPreservingOverTerminal_product B S hS 𝒳 hlimit)
   rw [hasRepresentableDiagonal_iff]
   refine isRepresentableByAlgebraicSpaces_of_limitPreservingOnObjects B S hS T 𝒳
-    (CatFiberedInGroupoids.product 𝒳 𝒳) (diagonal.{u, u, u} B S hS 𝒳) hlim ?_ hzar hprod
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) (diagonal.{u, u, u} B S hS 𝒳) hlim ?_ hzar hprod
   intro V hVaff hVlfp
   dsimp only
   intro y hy
-  have : LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom) := hVlfp
   obtain ⟨hYalg, t, ht⟩ := hY V hVaff hVlfp y hy
-  have hqf : (diagonalPointFibre B S hS 𝒳 V y).IsFiberedInGroupoids :=
+  have hqf : (CategoryTheory.Functor.IsFiberedInGroupoids (diagonalPointFibre B S hS 𝒳 V y)) :=
     (diagonalPointFibre_isFiberedInSetoids hy).isFiberedInGroupoids
   let := hqf.isFibered
   have e := StacksRepresentableCFG.EquivalenceOver.ofEq
     (diagonalPointFibre_comp_overMap B S hS 𝒳 V y).symm
     (diagonalPointFibreOverBaseEquivalenceOver hy)
   obtain ⟨F, τ, ι, π, ρ, hpb, ⟨eF⟩⟩ :=
-    PresheafOfCategories.exists_isPullback_nonempty_equivalenceOver_of_comp_overMap V.hom _ hqf e
+    CategoryTheory.PresheafOfCategories.exists_isPullback_nonempty_equivalenceOver_of_comp_overMap V.hom _ hqf e
   have hR := isAlgebraicSpace_relocalizeRestrict B V.left.obj S V.left.property hS V.hom _ hYalg
   have hH := isAlgebraicSpace_relocalizeRestrict_yoneda B S hS V
   have hFalg : IsAlgebraicSpace B V.left.obj V.left.property F :=
@@ -212,18 +214,18 @@ theorem hasRepresentableDiagonal_of_isAlgebraicSpace_diagonalPointFunctorOverBas
     Space.IsLocallyOfFiniteType.of_isPullback B V.left.obj V.left.property hpb.flip hR hH hτ
   -- axiom [-1] for `F` over `V`
   have hFsize : ∀ (U : BigFppfOver B V.left.obj V.left.property) (k : Type u) [Field k],
-      U.left.obj = Spec (.of
+      U.left.obj = AlgebraicGeometry.Spec (.of
           k) → Deformation.Artin.IsFiniteTypeOver B V.left.obj V.left.property U →
         #(F.obj (op U)) ≤ κ := by
     intro U k _ hU hft
     have hftS : Deformation.Artin.IsFiniteTypeOver B S hS ((Over.map V.hom).obj U) := by
-      have : LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
+      have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
       have hfin : Finite (B.inclusion.obj ((Over.map V.hom).obj U).left) := by
         change Finite U.left.obj
         rw [hU]
         infer_instance
       refine ⟨?_, @quasiCompact_of_finite _ _ hfin _⟩
-      change LocallyOfFiniteType (B.inclusion.map (U.hom ≫ V.hom))
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (U.hom ≫ V.hom))
       rw [Functor.map_comp]
       infer_instance
     have h₁ := mk_isoClasses_diagonalPointFibre_le (y := y) U
@@ -231,20 +233,21 @@ theorem hasRepresentableDiagonal_of_isAlgebraicSpace_diagonalPointFunctorOverBas
     have h₃ : Cardinal.lift.{u + 1} #(F.obj (op U)) =
         Cardinal.lift.{u} #(_root_.Quotient (isIsomorphicSetoid
           ((diagonalPointFibre B S hS 𝒳 V y).Fiber U))) :=
-      (Cardinal.lift_mk_eq'.2 ⟨PresheafOfCategories.elementsIsoClassEquiv F eF U⟩).symm
+      (Cardinal.lift_mk_eq'.2 ⟨CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F eF U⟩).symm
     refine Cardinal.lift_le.{u + 1}.1 ?_
     rw [h₃]
     exact (Cardinal.lift_le.2 h₁).trans h₂
   -- the atlas
   obtain ⟨A, a, hsa, hea, hA⟩ := Space.exists_atlas_size_le_of_isLocallyOfFiniteType hFalg π hπ
     κ hκ hFsize
-  have hVS : V.left.obj.size ≤ S.size := by
-    have : IsAffine (B.inclusion.obj V.left) := hVaff
+  have hVS : (AlgebraicGeometry.Scheme.size V.left.obj) ≤ (AlgebraicGeometry.Scheme.size S) := by
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj V.left) := hVaff
     exact Scheme.size_le_of_locallyOfFiniteType (B.inclusion.map V.hom)
-  have hAμ : ((Over.map V.hom).obj A).left.obj.size ≤ μ :=
+  have hAμ : (AlgebraicGeometry.Scheme.size ((Over.map V.hom).obj A).left.obj) ≤ μ :=
     hA.trans (max_le_max (power_le_power_left two_ne_zero hVS) le_rfl)
   exact ⟨F, hFalg, ⟨eF⟩, A, a, hT ((Over.map V.hom).obj A) hAμ, hsa, hea⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

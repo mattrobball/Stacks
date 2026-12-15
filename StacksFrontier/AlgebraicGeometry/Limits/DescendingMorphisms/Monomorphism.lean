@@ -34,11 +34,13 @@ finite-presentation statement for diagonals directly applicable.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A square in an over category is a pullback as soon as the underlying square is. -/
 private theorem isPullback_over_of_isPullback_left {C : Type*} [Category C] {S : C}
@@ -77,17 +79,17 @@ inverse limit is a monomorphism at some later stage. -/
 @[stacks 07RQ]
 lemma exists_mono_baseChange_of_mono_limitBaseChange
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (S : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (S.map g)]
+    (S : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (S.map g)]
     (c : Cone S) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (S.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (S.obj i₀)] [QuasiSeparatedSpace (S.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
     [Mono ((Over.pullback (c.π.app i₀)).map f₀).left] :
     ∃ (i : I) (g : i ⟶ i₀), Mono ((Over.pullback (S.map g)).map f₀).left := by
-  have : QuasiSeparated f₀.left := QuasiSeparated.of_comp f₀.left Y₀.hom
+  have : AlgebraicGeometry.QuasiSeparated f₀.left := AlgebraicGeometry.QuasiSeparated.of_comp f₀.left Y₀.hom
   let D : Over (S.obj i₀) := Over.mk (pullback.fst f₀.left f₀.left ≫ X₀.hom)
   let p₁ : D ⟶ X₀ := Over.homMk (pullback.fst f₀.left f₀.left) rfl
   let p₂ : D ⟶ X₀ := Over.homMk (pullback.snd f₀.left f₀.left) (by
@@ -98,15 +100,15 @@ lemma exists_mono_baseChange_of_mono_limitBaseChange
     simp)
   have hD : IsPullback p₁ p₂ f₀ f₀ :=
     isPullback_over_of_isPullback_left (IsPullback.of_hasPullback f₀.left f₀.left)
-  have : LocallyOfFinitePresentation d.left := locallyOfFinitePresentation_diagonal f₀.left
+  have : AlgebraicGeometry.LocallyOfFinitePresentation d.left := locallyOfFinitePresentation_diagonal f₀.left
   have : CompactSpace D.left := by
     dsimp [D]
     infer_instance
   have : QuasiSeparatedSpace D.left := by
     dsimp [D]
-    apply (quasiSeparatedSpace_iff_quasiSeparated _).mpr
-    have : QuasiSeparated (pullback.fst f₀.left f₀.left) := inferInstance
-    convert (inferInstance : QuasiSeparated
+    apply (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated _).mpr
+    have : AlgebraicGeometry.QuasiSeparated (pullback.fst f₀.left f₀.left) := inferInstance
+    convert (inferInstance : AlgebraicGeometry.QuasiSeparated
       (pullback.fst f₀.left f₀.left ≫ terminal.from X₀.left)) using 1
     ext
   let F := Over.pullback (c.π.app i₀)
@@ -136,3 +138,4 @@ lemma exists_mono_baseChange_of_mono_limitBaseChange
   exact Over.mono_left_of_mono (G.map f₀)
 
 end AlgebraicGeometry
+end Stacks

@@ -137,7 +137,7 @@ For the diagonal `δ : X ⟶ X ×_k X` this identifies the class `[Δ]` of the b
 theorem closedSubschemeClass_eq_chowCodimPushforward {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] (sY : Y ⟶ (fieldChowSituation k).S)
     [Smooth sY] (f : X ⟶ Y) [IsClosedImmersion f] (hf : f ≫ sY = sX) {a : ℕ}
-    (hX : RelativeDimension sX a) (c : ℕ) :
+    (hX : AlgebraicGeometry.RelativeDimension sX a) (c : ℕ) :
     Stacks.WeilCohomology.closedSubschemeClass sY f c =
       chowCodimPushforward k sX sY f hf 0 c (chowCodimFundamental k sX) := by
   subst hf
@@ -157,7 +157,7 @@ test scheme `Δ : X ⟶ P` it carries `[X]_d` to `[Z]_0` for `Z = X ×_{j, P, Δ
 `Spec k` mapping to `X` by `x`. -/
 theorem dimPartPieceGysin_diagonal_eq_point {X P : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] [IsSeparated sX] {d : ℕ}
-    (hd : RelativeDimension sX d) (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
+    (hd : AlgebraicGeometry.RelativeDimension sX d) (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
     {p q : P ⟶ X} (hP : IsPullback p q sX sX) {δ j : X ⟶ P} (hδp : δ ≫ p = 𝟙 X)
     (hδq : δ ≫ q = 𝟙 X) (hjp : j ≫ p = sX ≫ x) (hjq : j ≫ q = 𝟙 X) :
     haveI : Smooth p := MorphismProperty.of_isPullback hP.flip ‹Smooth sX›
@@ -187,8 +187,8 @@ theorem dimPartPieceGysin_diagonal_eq_point {X P : Scheme.{u}}
   have hj : j ≫ p ≫ sX = sX := by rw [← Category.assoc, hjp, Category.assoc, hx, Category.comp_id]
   have hδ : δ ≫ p ≫ sX = sX := by rw [← Category.assoc, hδp, Category.id_comp]
   -- `P` has dimension `2d`, so its part `P_{2d}` is everything
-  have hPd : RelativeDimension (p ≫ sX) (d + d) :=
-    RelativeDimension.comp_of_flat p sX (RelativeDimension.of_isPullback hP.flip hd) hd
+  have hPd : AlgebraicGeometry.RelativeDimension (p ≫ sX) (d + d) :=
+    AlgebraicGeometry.RelativeDimension.comp_of_flat p sX (AlgebraicGeometry.RelativeDimension.of_isPullback hP.flip hd) hd
   have : IsIso (dimPart (p ≫ sX) (d + d)).ι := isIso_dimPart_ι_of_relativeDimension _ hPd
   obtain ⟨δU, hδU⟩ : ∃ δU : X ⟶ (dimPart (p ≫ sX) (d + d)).toScheme,
       δU ≫ (dimPart (p ≫ sX) (d + d)).ι = δ :=
@@ -261,13 +261,13 @@ theorem dimPartPieceGysin_diagonal_eq_point {X P : Scheme.{u}}
     rw [pullback.lift_fst_assoc, hx]
   have : IsIso (pullback.fst j (δU ≫ (dimPart (p ≫ sX) (d + d)).ι) ≫ sX) := ⟨_, hψφ, hφψ⟩
   -- Stacks 0FF7 at the test scheme `δ : X ⟶ P`: `j^![X]_d = [Z]_0`
-  have hrelT : RelativeDimension ((δU ≫ (dimPart (p ≫ sX) (d + d)).ι) ≫ p ≫ sX) d := by
+  have hrelT : AlgebraicGeometry.RelativeDimension ((δU ≫ (dimPart (p ≫ sX) (d + d)).ι) ≫ p ≫ sX) d := by
     have key : ∀ (s : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType s], s = sX →
-        RelativeDimension s d := by
+        AlgebraicGeometry.RelativeDimension s d := by
       rintro s _ rfl
       exact hd
     exact key _ (by rw [hδU, hδ])
-  have hdim : ∀ ξ : (pullback j (δU ≫ (dimPart (p ≫ sX) (d + d)).ι) : Scheme.{u}),
+  have hdim : ∀ ξ : (Limits.pullback j (δU ≫ (dimPart (p ≫ sX) (d + d)).ι) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction
           (pullback.fst j (δU ≫ (dimPart (p ≫ sX) (d + d)).ι) ≫ sX) ξ ≤
         ((d + d : ℕ) : ℤ) - (d : ℤ) - (((d + d : ℕ) : ℤ) - (d : ℤ)) := by
@@ -281,7 +281,7 @@ theorem dimPartPieceGysin_diagonal_eq_point {X P : Scheme.{u}}
         (relativeDimension_of_isOpenImmersion (𝟙 _))) _).trans (by simp)
   rw [cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowClass
     (fieldChowSituation k) sX (p ≫ sX) hj
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j (p ≫ sX) sX hj)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j (p ≫ sX) sX hj)
     (GysinMapExists.of_smooth_source j (p ≫ sX) sX hj) (δU ≫ (dimPart (p ≫ sX) (d + d)).ι)
     (n := d) (m := ((d + d : ℕ) : ℤ)) (m' := ((d + d : ℕ) : ℤ) - (d : ℤ))
     (fun W ↦ Stacks.WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k sX
@@ -294,7 +294,7 @@ theorem dimPartPieceGysin_diagonal_eq_point {X P : Scheme.{u}}
   -- the piece `X_{d,2d}` is all of `X`, and all of `X ×_P P_{2d}`
   have : IsIso (dimPartPieceToPreimage sX (p ≫ sX) j d (d + d)) := by
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
-    rw [Scheme.Opens.opensRange_ι_morphismRestrict, dimPart_eq_top_of_relativeDimension sX hd]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι_morphismRestrict, dimPart_eq_top_of_relativeDimension sX hd]
     simp
   have : IsIso (dimPartPieceToPullback sX (p ≫ sX) j d (d + d)) := by
     dsimp only [dimPartPieceToPullback]
@@ -386,7 +386,7 @@ Every piece of `X` but `X_{d,2d}` is empty, and on `X_{d,2d}` this is
 `Stacks.WeilDeRham.dimPartPieceGysin_diagonal_eq_point`. -/
 theorem codimensionGysin_diagonal_eq_point {X P : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] [IsSeparated sX] {d : ℕ}
-    (hd : RelativeDimension sX d) (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
+    (hd : AlgebraicGeometry.RelativeDimension sX d) (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
     {p q : P ⟶ X} (hP : IsPullback p q sX sX) {δ j : X ⟶ P} (hδp : δ ≫ p = 𝟙 X)
     (hδq : δ ≫ q = 𝟙 X) (hjp : j ≫ p = sX ≫ x) (hjq : j ≫ q = 𝟙 X) :
     haveI : Smooth p := MorphismProperty.of_isPullback hP.flip ‹Smooth sX›
@@ -409,8 +409,8 @@ theorem codimensionGysin_diagonal_eq_point {X P : Scheme.{u}}
   have : LocallyOfFiniteType j := by
     have : LocallyOfFiniteType (j ≫ q) := by rw [hjq]; infer_instance
     exact locallyOfFiniteType_of_comp j q
-  have hPd : RelativeDimension (p ≫ sX) (d + d) :=
-    RelativeDimension.comp_of_flat p sX (RelativeDimension.of_isPullback hP.flip hd) hd
+  have hPd : AlgebraicGeometry.RelativeDimension (p ≫ sX) (d + d) :=
+    AlgebraicGeometry.RelativeDimension.comp_of_flat p sX (AlgebraicGeometry.RelativeDimension.of_isPullback hP.flip hd) hd
   funext e
   -- the parts `X_e`, `e ≠ d`, are empty
   by_cases he : e = d

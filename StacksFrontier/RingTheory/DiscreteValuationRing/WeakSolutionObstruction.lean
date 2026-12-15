@@ -119,7 +119,7 @@ namespace Subfield
 
 /-- If the `p ^ n₁`-th powers of a set `U` lie in `Q₁` and its `p ^ n₂`-th powers lie in `Q₂`,
 then its `p ^ max n₁ n₂`-th powers lie in `Q₁ ⊓ Q₂`. -/
-theorem pow_max_mem_of_inf_eq {Ω : Type*} [Field Ω] {S Q₁ Q₂ : Subfield Ω} (hQ : Q₁ ⊓ Q₂ = S)
+theorem _root_.Stacks.Subfield.pow_max_mem_of_inf_eq {Ω : Type*} [Field Ω] {S Q₁ Q₂ : Subfield Ω} (hQ : Q₁ ⊓ Q₂ = S)
     {U : Set Ω} {p n₁ n₂ : ℕ} (h₁ : ∀ x ∈ U, x ^ p ^ n₁ ∈ Q₁)
     (h₂ : ∀ x ∈ U, x ^ p ^ n₂ ∈ Q₂) : ∀ x ∈ U, x ^ p ^ max n₁ n₂ ∈ S := by
   have key : ∀ (m : ℕ) (Q : Subfield Ω) (x : Ω), m ≤ max n₁ n₂ → x ^ p ^ m ∈ Q →
@@ -138,7 +138,7 @@ namespace IntermediateField
 
 /-- An algebraic extension all of whose finitely generated subextensions have degree at most `N`
 is itself finite, of degree at most `N`. -/
-theorem finiteDimensional_and_finrank_le_of_forall_adjoin_finrank_le {F E : Type*} [Field F]
+theorem _root_.Stacks.IntermediateField.finiteDimensional_and_finrank_le_of_forall_adjoin_finrank_le {F E : Type*} [Field F]
     [Field E] [Algebra F E] [Algebra.IsAlgebraic F E] {N : ℕ}
     (h : ∀ s : Finset E, Module.finrank F (adjoin F (s : Set E)) ≤ N) :
     FiniteDimensional F E ∧ Module.finrank F E ≤ N := by
@@ -179,12 +179,12 @@ variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] (p : ℕ) [CharP 
 
 /-- In characteristic `p`, a derivation kills `p`-th powers: `D (y ^ p) = 0`. -/
 @[ega "0 21.1.5" "(i)"]
-theorem map_pow_charP_eq_zero (D : Derivation R K K) (y : K) : D (y ^ p) = 0 := by
+theorem _root_.Stacks.Derivation.map_pow_charP_eq_zero (D : Derivation R K K) (y : K) : D (y ^ p) = 0 := by
   rw [Derivation.leibniz_pow, nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
 
 /-- If some derivation does not vanish at `x`, then `x` is not a `p`-th power. -/
-theorem not_isPow_of_apply_ne_zero (D : Derivation R K K) {x : K} (hx : D x ≠ 0) (y : K) :
-    y ^ p ≠ x := fun hy => hx (hy ▸ map_pow_charP_eq_zero p D y)
+theorem _root_.Stacks.Derivation.not_isPow_of_apply_ne_zero (D : Derivation R K K) {x : K} (hx : D x ≠ 0) (y : K) :
+    y ^ p ≠ x := fun hy => hx (hy ▸ Stacks.Derivation.map_pow_charP_eq_zero p D y)
 
 end Derivation
 

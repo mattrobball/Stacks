@@ -41,15 +41,17 @@ the vanishing `H^i(X_s, 𝒪_{X_s}) = 0` for `i ≥ 2` used in the proof of Stac
 * [Stacks Project, Tag 04NS](https://stacks.math.columbia.edu/tag/04NS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,7 +106,7 @@ theorem isZero_rightDerived_globalSectionsFunctor_fiberProduct_fieldValuedPoint
     (M : Space.Modules.{u, u} B integerBase hZ
       (AlgebraicSpaces.fiberProduct B integerBase hZ X.toBase (schemeSpaceMap p.value)).obj
       (AlgebraicSpaces.fiberProduct B integerBase hZ X.toBase (schemeSpaceMap p.value)).property)
-    (hM : M.IsQuasicoherentOnSite) {q : ℕ} (hq : 2 ≤ q) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {q : ℕ} (hq : 2 ≤ q) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.smallEtaleRingedSite B integerBase hZ
@@ -113,12 +115,12 @@ theorem isZero_rightDerived_globalSectionsFunctor_fiberProduct_fieldValuedPoint
             (schemeSpaceMap p.value)).property).O)).rightDerived q).obj M) :=
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj
       (X.baseChange p.value).base) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange p.value).base) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange p.value).base) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
       (X.baseChange p.value).base) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   (X.baseChange p.value).isZero_rightDerived_globalSectionsFunctor_of_subsingleton M hM hq
 
 end CurveFamily
@@ -126,3 +128,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -87,3 +88,4 @@ def HasTorDimensionLE {R : Type u} [CommRing R]
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N)))
 
 end
+end Stacks

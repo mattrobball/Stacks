@@ -85,9 +85,10 @@ images, which is why the cocycle law is also recorded in the whiskered shape tho
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -529,7 +530,7 @@ public theorem transitionPushforwardIso_whiskerLeft {m n p : SimplexCategory} (�
     Functor.comp_map, Category.id_comp] at hP ⊢
   have hPA := congrArg (fun t => (Augmentation.morphismOfTopoi S D K a).pushforward.map t) hP
   have hzA := congrArg (fun t => (Augmentation.morphismOfTopoi S D K a).pushforward.map t) hz
-  simp only [Functor.map_comp, Functor.map_id] at hPA hzA
+  simp only [Functor.map_comp, CategoryTheory.Functor.map_id] at hPA hzA
   rw [← reassoc_of% hPA, reassoc_of% hzA]
   simp
 
@@ -593,3 +594,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

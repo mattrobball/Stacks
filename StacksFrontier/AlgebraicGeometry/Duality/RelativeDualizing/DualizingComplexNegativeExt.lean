@@ -34,13 +34,13 @@ Negative degrees then pass from the affine opens to every open by [Stacks, Tag 0
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,20 +54,20 @@ namespace Dualizing
 over a Noetherian ring `A` and `n ≠ 0`, `Hom_{D(A)}(ω, ω[n]) = 0`: on a bounded injective
 representative `I` it is the degree-`n` cohomology of `Hom^•(I, I)`, which the homothety
 `A[0] ⟶ Hom^•(I, I)` identifies with that of `A[0]`. -/
-theorem IsDualizingComplex.subsingleton_shiftedHom_self {A : Type u} [CommRing A]
+theorem _root_.Stacks.Dualizing.IsDualizingComplex.subsingleton_shiftedHom_self {A : Type u} [CommRing A]
     [IsNoetherianRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
-    {ω : DerivedCategory (ModuleCat.{u} A)} (hω : IsDualizingComplex ω) {n : ℤ} (hn : n ≠ 0) :
+    {ω : DerivedCategory (ModuleCat.{u} A)} (hω : Stacks.Dualizing.IsDualizingComplex ω) {n : ℤ} (hn : n ≠ 0) :
     Subsingleton (ShiftedHom ω ω n) := by
   obtain ⟨a, b, I, hIGE, hILE, hIinj, ⟨eI⟩⟩ := hω.finiteInjectiveDimension
   have : I.IsKInjective := CochainComplex.isKInjective_of_injective I a
-  have hz := isZero_homology_homComplexR_of_quasiIso_homothety.{u, u} I
+  have hz := Stacks.Dualizing.isZero_homology_homComplexR_of_quasiIso_homothety.{u, u} I
     (hω.homothetyQuasiIso I ⟨eI.symm⟩ hIinj ⟨a, b, hIGE, hILE⟩) n hn
-  let H := CochainComplex.HomComplexR A I I
+  let H := Stacks.CochainComplex.HomComplexR A I I
   let V := forget₂ (ModuleCat.{u} A) AddCommGrpCat
   let eV : (H.homology n) ≃+ (I.HomComplex I).homology n :=
     ((H.sc n).mapHomologyIso V).symm.addCommGroupIsoToAddEquiv
   let eClass := (CochainComplex.HomComplex.homologyAddEquiv I I n).trans
-    (cohomologyClassRHomAddEquivOfIsKInjective I I n)
+    (Stacks.cohomologyClassRHomAddEquivOfIsKInjective I I n)
   have : Subsingleton (H.homology n) := ModuleCat.isZero_iff_subsingleton.mp hz
   have := Equiv.subsingleton (eV.trans eClass).symm.toEquiv
   let q := HomotopyCategory.quotient (ModuleCat.{u} A) (ComplexShape.up ℤ)
@@ -133,7 +133,7 @@ theorem subsingleton_shiftedHom_overFunctor_of_isAffineOpen (V : X.Opens) (hV : 
   -- through the fully faithful derived functor of `~`
   have h₁ : Subsingleton (ShiftedHom ((tilde.functor Γ(X, V)).mapDerivedCategory.obj ω)
       ((tilde.functor Γ(X, V)).mapDerivedCategory.obj ω) n) :=
-    let := (StandardModel.mapDerivedCategoryFullyFaithful Γ(X, V)).full
+    let := (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful Γ(X, V)).full
     subsingleton_shiftedHom_map_of_full _ (hω.subsingleton_shiftedHom_self hn)
   -- through restriction along the isomorphism `V ≅ Spec Γ(X, V)`
   have h₂ : Subsingleton (ShiftedHom
@@ -143,13 +143,13 @@ theorem subsingleton_shiftedHom_overFunctor_of_isAffineOpen (V : X.Opens) (hV : 
         ((tilde.functor Γ(X, V)).mapDerivedCategory.obj ω)) n) := by
     have := Stacks.DerivedGlueing.faithful_mapDerivedCategory_of_comp
       (Scheme.Modules.restrictFunctor (inv k)) (Scheme.Modules.restrictFunctor (inv (inv k)))
-      (Scheme.Modules.restrictFunctorCompInvIso (inv k))
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCompInvIso (inv k))
     refine Stacks.DerivedGlueing.subsingleton_shiftedHom_of_faithful
       (Scheme.Modules.restrictFunctor (inv k)).mapDerivedCategory _ _ n ?_
     let e := (Stacks.DerivedGlueing.mapDerivedCategoryCompIso (Scheme.Modules.restrictFunctor k)
       (Scheme.Modules.restrictFunctor (inv k)) ≪≫
         Stacks.DerivedGlueing.mapDerivedCategoryCongr
-          (Scheme.Modules.restrictFunctorCompInvIso k) ≪≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctorCompInvIso k) ≪≫
         Stacks.Homology.mapDerivedCategoryIdIso).app
       ((tilde.functor Γ(X, V)).mapDerivedCategory.obj ω)
     exact Stacks.DerivedGlueing.subsingleton_shiftedHom_of_iso e e n h₁

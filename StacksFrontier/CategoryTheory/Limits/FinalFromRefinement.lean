@@ -41,11 +41,13 @@ sight, the comma categories being connected by longer zigzags.
 * [Stacks Project, Tag 09WN](https://stacks.math.columbia.edu/tag/09WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -97,3 +99,4 @@ theorem final_of_exists_hom_of_preservesBinaryProducts [HasBinaryProducts C]
 end CategoryTheory.Functor
 
 end
+end Stacks

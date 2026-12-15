@@ -92,9 +92,10 @@ the restrictions of that cone is proved exactly as it is there.
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -212,3 +213,4 @@ theorem inverseImageComputesDerivedPushforward_of_vanishing
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

@@ -23,32 +23,34 @@ surjective, flat, quasi-compact `g : C ⟶ T`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Effective fpqc descent of a quasi-affine morphism, from an isomorphism of fibre products
 and the associativity of its action.** Let `g : C ⟶ T` be surjective, flat and quasi-compact,
 let `p : V ⟶ C` be quasi-affine, and let `φ : V ×_T C ≅ C ×_T V` be an isomorphism over
 `C ×_T C` whose action is associative. Then there are a scheme `W` over `T` and a Cartesian square
 exhibiting `V` as `C ×_T W` whose projection `V ⟶ W` is invariant under the action. -/
-theorem exists_descended_of_actionAssoc_of_isQuasiAffineHom {T C V W₁ W₂ : Scheme.{u}}
+theorem exists_descended_of_actionAssoc_of_isQuasiAffineHom {T C V W₁ W₂ : AlgebraicGeometry.Scheme.{u}}
     {g : C ⟶ T} {p : V ⟶ C} {pi1 : W₁ ⟶ V} {pi2 : W₁ ⟶ C} {ρ1 : W₂ ⟶ C} {ρ2 : W₂ ⟶ V}
-    [Surjective g] [Flat g] [QuasiCompact g]
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.QuasiCompact g]
     (φ : W₁ ≅ W₂) (sq1 : IsPullback pi1 pi2 (p ≫ g) g) (sq2 : IsPullback ρ1 ρ2 g (p ≫ g))
     (hφ1 : φ.hom ≫ ρ1 = pi1 ≫ p) (hφ2 : (φ.hom ≫ ρ2) ≫ p = pi2)
-    (hassoc : ∀ ⦃Z : Scheme.{u}⦄ (ξ : Z ⟶ W₁) (y : Z ⟶ C)
+    (hassoc : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (ξ : Z ⟶ W₁) (y : Z ⟶ C)
       (h₁ : (ξ ≫ φ.hom ≫ ρ2) ≫ p ≫ g = y ≫ g) (h₂ : (ξ ≫ pi1) ≫ p ≫ g = y ≫ g),
       sq1.lift (ξ ≫ φ.hom ≫ ρ2) y h₁ ≫ φ.hom ≫ ρ2 =
         sq1.lift (ξ ≫ pi1) y h₂ ≫ φ.hom ≫ ρ2)
     (hp : IsQuasiAffineHom p) :
-    ∃ (W : Scheme.{u}) (i : W ⟶ T) (k : V ⟶ W),
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (i : W ⟶ T) (k : V ⟶ W),
       IsPullback p k g i ∧
-      ∀ ⦃Z : Scheme.{u}⦄ (z₁ z₂ : Z ⟶ V) (hz : z₁ ≫ p ≫ g = (z₂ ≫ p) ≫ g),
+      ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (z₁ z₂ : Z ⟶ V) (hz : z₁ ≫ p ≫ g = (z₂ ≫ p) ≫ g),
         sq1.lift z₁ (z₂ ≫ p) hz ≫ φ.hom ≫ ρ2 = z₂ → z₁ ≫ k = z₂ ≫ k := by
   have hi1 : sq1.isoPullback.inv ≫ pi1 = pullback.fst (p ≫ g) g := by
     rw [Iso.inv_comp_eq, sq1.isoPullback_hom_fst]
@@ -82,8 +84,8 @@ theorem exists_descended_of_actionAssoc_of_isQuasiAffineHom {T C V W₁ W₂ : S
     rw [hactl v' x _ (pullback.lift_fst _ _ (hlift v' x))
       (pullback.lift_snd _ _ (hlift v' x)), hΘψ,
       ← Category.assoc, hL]
-  have hcocycle : prod.map Φ.hom.left (𝟙 (Over.mk g)) ≫ prodMapLastTwo Φ.hom.left =
-      prodMapFirstThird Φ.hom.left := by
+  have hcocycle : prod.map Φ.hom.left (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo Φ.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird Φ.hom.left := by
     refine (cocycle_iff_gluingAction_act_act (Over.mk p) Φ.hom.left h1 h2).mpr ?_
     intro Z v' x y
     refine Over.OverMorphism.ext ?_
@@ -95,14 +97,14 @@ theorem exists_descended_of_actionAssoc_of_isQuasiAffineHom {T C V W₁ W₂ : S
       rw [sq1.lift_fst]
       exact hlift v' y
     rw [hact (gluingAction (Over.mk p) Φ.hom.left v' x) y, hact v' y]
-    have hc : ∀ {Z : Scheme} {a a' : Z ⟶ V} {b : Z ⟶ C} (h : a ≫ p ≫ g = b ≫ g)
+    have hc : ∀ {Z : AlgebraicGeometry.Scheme} {a a' : Z ⟶ V} {b : Z ⟶ C} (h : a ≫ p ≫ g = b ≫ g)
         (h' : a' ≫ p ≫ g = b ≫ g), a = a' → sq1.lift a b h = sq1.lift a' b h' := by
       rintro _ _ _ _ _ _ rfl
       rfl
     exact (congrArg (· ≫ φ.hom ≫ ρ2) (hc _ _ (hact v' x))).trans
       ((hassoc _ y.left hcond₁ hcond₂).trans
         (congrArg (· ≫ φ.hom ≫ ρ2) (hc _ _ (sq1.lift_fst _ _ _))))
-  have hcov : Presieve.ofArrows (fun _ : Unit ↦ C) (fun _ ↦ g) ∈ Scheme.fpqcPrecoverage T := by
+  have hcov : Presieve.ofArrows (fun _ : Unit ↦ C) (fun _ ↦ g) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
     rw [Presieve.ofArrows_pUnit]
     exact g.singleton_mem_fpqcPrecoverage
   obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective
@@ -128,3 +130,4 @@ theorem exists_descended_of_actionAssoc_of_isQuasiAffineHom {T C V W₁ W₂ : S
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,18 +41,20 @@ Everything is computed in `WithBot ℕ∞`, so an algebraic space with no points
 * [Stacks Project, Tag 0BAN](https://stacks.math.columbia.edu/tag/0BAN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0BAN, quantities (1) and (2).** The dimension of an algebraic space is the
 supremum of the Krull dimensions of its local rings. -/
 @[stacks 0BAN "the dimension of the space is the supremum over its local rings"]
-theorem dimension_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem dimension_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     dimension B S hS F hF =
@@ -76,8 +78,8 @@ theorem dimension_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (S : Scheme.{
       (topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U))
       fun y ↦ Quot.inductionOn y fun q ↦
         (dimensionAtPoint_eq_of_etale_chart B S hS F hF _ U a ha q rfl).symm]
-    simpa only [topologicalKrullDimAt_eq_localKrullDim] using
-      (topologicalKrullDim_eq_iSup_localKrullDim
+    simpa only [TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] using
+      (TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim
         ((BigFppfOver.toScheme B S hS).obj U)).symm
   have hlocal : (⨆ x : points B S hS F, (localRingDimension B S hS x : WithBot ℕ∞)) =
       topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) := by
@@ -94,7 +96,7 @@ rings. By Definition 04N6 the left-hand side is the dimension of the algebraic s
 together with `AlgebraicGeometry.Space.dimension_eq_iSup_localRingDimension` this is the
 equality of all three quantities of the source. -/
 @[stacks 0BAN "the supremum over the points of the dimension at the point"]
-theorem iSup_dimensionAtPoint_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem iSup_dimensionAtPoint_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     (⨆ x : points B S hS F, dimensionAtPoint B S hS F hF x) =
@@ -104,3 +106,4 @@ theorem iSup_dimensionAtPoint_eq_iSup_localRingDimension (B : BigFppfSite.{u}) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

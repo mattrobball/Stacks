@@ -34,9 +34,10 @@ in the universe of the coefficient complex.
 * [Stacks Project, Tag 091Z](https://stacks.math.columbia.edu/tag/091Z)
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -568,7 +569,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -784,3 +785,4 @@ public instance coefficientKoszulFiltration_map_quasiIso {r : â„•} (f : Fin r â†
 end KoszulCoefficientTower
 
 end
+end Stacks

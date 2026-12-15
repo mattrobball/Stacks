@@ -49,36 +49,38 @@ sheafification.
 * [Stacks Project, Tag 0626](https://stacks.math.columbia.edu/tag/0626)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CliffordAlgebra ExteriorAlgebra Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CliffordAlgebra ExteriorAlgebra Opposite
 
 universe w v u
 
 /-! ### The Koszul complex of a linear form of trace one is exact -/
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- Left multiplication by a vector carries the `n`-th exterior power into the `(n+1)`-st. -/
 theorem ι_mul_mem (e : M) (n : ℕ) {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^n M) :
-    ι R e * x ∈ ⋀[R]^(n + 1) M := by
-  change _ ∈ (LinearMap.range (ι R : M →ₗ[R] ExteriorAlgebra R M)) ^ (n + 1)
-  rw [pow_succ' (LinearMap.range (ι R : M →ₗ[R] ExteriorAlgebra R M)) n]
+    _root_.ExteriorAlgebra.ι R e * x ∈ ⋀[R]^(n + 1) M := by
+  change _ ∈ (LinearMap.range (_root_.ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M)) ^ (n + 1)
+  rw [pow_succ' (LinearMap.range (_root_.ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M)) n]
   exact Submodule.mul_mem_mul ⟨e, rfl⟩ hx
 
 /-- A member of the first exterior power is the image of the vector it corresponds to. -/
 theorem coe_eq_ι_oneEquiv (y : ⋀[R]^1 M) :
-    (y : ExteriorAlgebra R M) = ι R (oneEquiv R M y) := by
-  conv_lhs => rw [← (oneEquiv R M).symm_apply_apply y]
-  rw [oneEquiv_symm_apply]
+    (y : ExteriorAlgebra R M) = _root_.ExteriorAlgebra.ι R (exteriorPower.oneEquiv R M y) := by
+  conv_lhs => rw [← (exteriorPower.oneEquiv R M).symm_apply_apply y]
+  rw [exteriorPower.oneEquiv_symm_apply]
   simp [ExteriorAlgebra.ιMulti_succ_apply]
 
 /-- Contraction by a linear form vanishes on the zeroth exterior power, the scalars. -/
 theorem contractLeft_coe_eq_zero_of_mem_zero {x : ExteriorAlgebra R M} (hx : x ∈ ⋀[R]^0 M)
-    (d : Module.Dual R M) : contractLeft d x = 0 := by
-  change x ∈ (LinearMap.range (ι R : M →ₗ[R] ExteriorAlgebra R M)) ^ 0 at hx
+    (d : Module.Dual R M) : CliffordAlgebra.contractLeft d x = 0 := by
+  change x ∈ (LinearMap.range (_root_.ExteriorAlgebra.ι R : M →ₗ[R] ExteriorAlgebra R M)) ^ 0 at hx
   rw [pow_zero] at hx
   obtain ⟨r, rfl⟩ := Submodule.mem_one.1 hx
   rw [contractLeft_algebraMap]
@@ -97,7 +99,7 @@ theorem contract_wedgeLeft_add_wedgeLeft_contract (d : Module.Dual R M) (e : M) 
 /-- Contraction into degree zero vanishes exactly when the linear form vanishes on the vector
 corresponding to the given member of the first exterior power. -/
 theorem contract_zero_eq_zero_iff (d : Module.Dual R M) (y : ⋀[R]^1 M) :
-    contract d 0 y = 0 ↔ d (oneEquiv R M y) = 0 := by
+    contract d 0 y = 0 ↔ d (exteriorPower.oneEquiv R M y) = 0 := by
   constructor
   · intro hy
     have h : (contract d 0 y : ExteriorAlgebra R M) = 0 := congrArg Subtype.val hy
@@ -123,7 +125,7 @@ theorem contract_exact_of_apply_eq_one (d : Module.Dual R M) {e : M} (he : d e =
 exterior power, the augmentation being the form itself read through the identification of the
 first exterior power with the module. -/
 theorem augmentation_exact_of_apply_eq_one (d : Module.Dual R M) {e : M} (he : d e = 1) :
-    Function.Exact (contract d 1) (d ∘ₗ (oneEquiv R M).toLinearMap) := by
+    Function.Exact (contract d 1) (d ∘ₗ (exteriorPower.oneEquiv R M).toLinearMap) := by
   intro y
   refine ⟨fun hy => ⟨wedgeLeft e 1 y, ?_⟩, ?_⟩
   · have h := contract_wedgeLeft_add_wedgeLeft_contract d e 0 y
@@ -134,7 +136,7 @@ theorem augmentation_exact_of_apply_eq_one (d : Module.Dual R M) {e : M} (he : d
 /-- The exterior powers of positive degree of a trivial module are trivial. -/
 theorem subsingleton_of_subsingleton [Subsingleton M] (n : ℕ) :
     Subsingleton (⋀[R]^(n + 1) M) :=
-  subsingleton_of_span_eq_top_of_card_lt (R := R) (fun i : Fin 0 => Fin.elim0 i)
+  exteriorPower.subsingleton_of_span_eq_top_of_card_lt (R := R) (fun i : Fin 0 => Fin.elim0 i)
     (Subsingleton.elim _ _) (n + 1) (by simp)
 
 end exteriorPower
@@ -142,6 +144,7 @@ end exteriorPower
 /-! ### Objectwise exactness of the Koszul complex of a presheaf -/
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {C : Type u} [Category.{v} C]
 
@@ -226,8 +229,9 @@ end AddCommGrpCat
 /-! ### Exactness of the Koszul complex of a surjective étale cover -/
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Over an object of the spaces-étale site of `X` admitting a morphism to `U`, the trace of
@@ -425,3 +429,4 @@ theorem koszulAugmentation_quasiIso (U : SpacesEtale B S hS X)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

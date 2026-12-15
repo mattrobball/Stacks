@@ -94,7 +94,7 @@ theorem exists_affineBasicOpen_chartIdeal_eq_span (i : Z₁ ⟶ X₁)
   have hle : X₁.affineBasicOpen r ≤ U := X₁.affineBasicOpen_le r
   have hU' : _root_.AlgebraicGeometry.IsClosedImmersion
       (i.resLE (X₁.affineBasicOpen r).val (i ⁻¹ᵁ (X₁.affineBasicOpen r).val) le_rfl) :=
-    _root_.AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i _
+    AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i _
       (le_trans hle (le_coborderRange_of_isClosedImmersion_resLE i U.val hU))
   have hres1 : (i.app U.val).hom r = 1 := by
     have h0 : (i.app U.val).hom (r - 1) = 0 := hr1
@@ -123,8 +123,8 @@ end Stacks.Conormal
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Z : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### Base changes of open charts cover the source -/
 
@@ -136,30 +136,30 @@ variable (k : Z ⟶ X) (hk : yoneda.relativelyRepresentable k.hom)
 the base change of every chart `V` of `X` lies over one of the opens of `V` in the family.  Here
 the family is the set of pairs `(V, O)` of a chart `V` and a Zariski open `O` of its scheme
 satisfying `P`. -/
-theorem coversTop_smallBaseChange_openChart
-    (P : ∀ V : SmallEtale B S hS X.obj, (chartScheme V).Opens → Prop)
-    (hP : ∀ (V : SmallEtale B S hS X.obj)
-      (z : chartScheme ((smallBaseChange B S hS k hk).obj V)),
-      ∃ O : (chartScheme V).Opens, P V O ∧ smallBaseChangeSchemeProjection B S hS k hk V z ∈ O) :
-    (SmallEtale.topology B S hS Z.obj).CoversTop
-      (fun i : {p : Σ V : SmallEtale B S hS X.obj, (chartScheme V).Opens // P p.1 p.2} =>
-        (smallBaseChange B S hS k hk).obj (openChart B S hS X.obj i.val.1 i.val.2)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.coversTop_smallBaseChange_openChart
+    (P : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens → Prop)
+    (hP : ∀ (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+      (z : Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj V)),
+      ∃ O : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens, P V O ∧ Stacks.AlgebraicGeometry.Space.smallBaseChangeSchemeProjection B S hS k hk V z ∈ O) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Z.obj).CoversTop
+      (fun i : {p : Σ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens // P p.1 p.2} =>
+        (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj i.val.1 i.val.2)) := by
   intro U
   refine GrothendieckTopology.transitive _
-    (coversTop_smallBaseChange_obj B S hS k hk U) _ ?_
+    (Stacks.AlgebraicGeometry.Space.coversTop_smallBaseChange_obj B S hS k hk U) _ ?_
   rintro T g ⟨V, ⟨b⟩⟩
   have hcov : Sieve.ofObjects
-      (fun i : {p : Σ V : SmallEtale B S hS X.obj, (chartScheme V).Opens // P p.1 p.2} =>
-        (smallBaseChange B S hS k hk).obj (openChart B S hS X.obj i.val.1 i.val.2))
-      ((smallBaseChange B S hS k hk).obj V) ∈
-        SmallEtale.topology B S hS Z.obj ((smallBaseChange B S hS k hk).obj V) := by
-    refine smallEtale_sieve_of_pointwise_covering B S hS Z.obj _ _ fun z => ?_
+      (fun i : {p : Σ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens // P p.1 p.2} =>
+        (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj i.val.1 i.val.2))
+      ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj V) ∈
+        Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Z.obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj V) := by
+    refine Stacks.AlgebraicGeometry.Space.smallEtale_sieve_of_pointwise_covering B S hS Z.obj _ _ fun z => ?_
     obtain ⟨O, hO, hz⟩ := hP V z
-    refine ⟨openChart B S hS Z.obj ((smallBaseChange B S hS k hk).obj V)
-        (smallBaseChangeSchemeProjection B S hS k hk V ⁻¹ᵁ O),
-      openChartInclusion B S hS Z.obj _ _,
-      ⟨⟨⟨V, O⟩, hO⟩, ⟨(smallBaseChangeOpenChartIso B S hS k hk V O).inv⟩⟩, ⟨z, hz⟩, ?_⟩
-    rw [toScheme_map_toOver_map_openChartInclusion]
+    refine ⟨Stacks.AlgebraicGeometry.Space.openChart B S hS Z.obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk).obj V)
+        (Stacks.AlgebraicGeometry.Space.smallBaseChangeSchemeProjection B S hS k hk V ⁻¹ᵁ O),
+      Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS Z.obj _ _,
+      ⟨⟨⟨V, O⟩, hO⟩, ⟨(Stacks.AlgebraicGeometry.Space.smallBaseChangeOpenChartIso B S hS k hk V O).inv⟩⟩, ⟨z, hz⟩, ?_⟩
+    rw [Stacks.AlgebraicGeometry.Space.toScheme_map_toOver_map_openChartInclusion]
     rfl
   refine GrothendieckTopology.superset_covering _ ?_
     (GrothendieckTopology.pullback_stable _ b hcov)
@@ -174,32 +174,32 @@ section Forward
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
-variable (k : Z ⟶ X) (hk : IsClosedImmersion B S hS k.hom)
+variable (k : Z ⟶ X) (hk : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS k.hom)
 
 /-- **The conormal chart ideal of an open chart is the transport of the scheme chart ideal.** -/
-private theorem conormalChartIdeal_openChart_eq_map (V : SmallEtale B S hS X.obj)
-    [_root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
-    (W : (chartScheme V).affineOpens) :
-    conormalChartIdeal B S hS k (openChart B S hS X.obj V W.val) =
-      Ideal.map (RingEquiv.ofBijective (openChartTopRingHom B S hS X V W.val)
-        (bijective_openChartTopRingHom B S hS X V W.val)).symm.toRingHom
+private theorem _root_.Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_map (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [_root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens) :
+    Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V W.val) =
+      Ideal.map (RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V W.val)
+        (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V W.val)).symm.toRingHom
         (Stacks.Conormal.chartIdeal
-            ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) W) := by
-  rw [conormalChartIdeal, chartSectionIdeal_kernelIdealSheaf_openChart_eq_comap_chartIdeal
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) W) := by
+  rw [Stacks.AlgebraicGeometry.Space.conormalChartIdeal, Stacks.AlgebraicGeometry.Space.chartSectionIdeal_kernelIdealSheaf_openChart_eq_comap_chartIdeal
     B S hS k hk.1 V W]
-  exact (Ideal.map_symm (RingEquiv.ofBijective (openChartTopRingHom B S hS X V W.val)
-    (bijective_openChartTopRingHom B S hS X V W.val))).symm
+  exact (Ideal.map_symm (RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V W.val)
+    (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V W.val))).symm
 
 /-- **Generators of a chart ideal transport to the conormal chart ideal of the open chart.** -/
-private theorem conormalChartIdeal_openChart_eq_span (V : SmallEtale B S hS X.obj)
-    [_root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
-    (W : (chartScheme V).affineOpens) {c : ℕ} (g : Fin c → Γ(chartScheme V, W.val))
-    (hg : Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) W =
+private theorem _root_.Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_span (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [_root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
+    (W : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens) {c : ℕ} (g : Fin c → Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, W.val))
+    (hg : Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) W =
       Ideal.span (Set.range g)) :
-    conormalChartIdeal B S hS k (openChart B S hS X.obj V W.val) =
-      Ideal.span (Set.range fun l => (RingEquiv.ofBijective (openChartTopRingHom B S hS X V W.val)
-        (bijective_openChartTopRingHom B S hS X V W.val)).symm (g l)) := by
-  rw [conormalChartIdeal_openChart_eq_map B S hS k hk V W, hg, Ideal.map_span, ← Set.range_comp]
+    Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V W.val) =
+      Ideal.span (Set.range fun l => (RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V W.val)
+        (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V W.val)).symm (g l)) := by
+  rw [Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_map B S hS k hk V W, hg, Ideal.map_span, ← Set.range_comp]
   rfl
 
 /-- **Quasi-regular base changes give quasi-regular generators over small affine open charts.**
@@ -208,23 +208,23 @@ is a quasi-regular immersion of schemes, then every point of `Z_V` lies over an 
 of `V` such that the ideal of `Z` over the chart `openChart V O` is generated by a quasi-regular
 sequence.  This is Stacks 063M's local description of `j` around the point, read through
 `AlgebraicGeometry.Space.chartSectionIdeal_kernelIdealSheaf_openChart_eq_comap_chartIdeal`. -/
-theorem exists_quasiRegular_openChart_mem
-    (h : ∀ V : SmallEtale B S hS X.obj, quasiRegularImmersionProperty
-      ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
-    (V : SmallEtale B S hS X.obj) (z : chartScheme ((smallBaseChange B S hS k hk.1).obj V)) :
-    ∃ O : (chartScheme V).Opens, (IsAffineOpen O ∧
-      ∃ (c : ℕ) (f : Fin c → chartRing B S hS X.obj X.property (openChart B S hS X.obj V O)),
-        conormalChartIdeal B S hS k (openChart B S hS X.obj V O) = Ideal.span (Set.range f) ∧
-          RingTheory.Sequence.IsQuasiRegular
-            (chartRing B S hS X.obj X.property (openChart B S hS X.obj V O)) (List.ofFn f)) ∧
-      smallBaseChangeSchemeProjection B S hS k hk.1 V z ∈ O := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_quasiRegular_openChart_mem
+    (h : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.quasiRegularImmersionProperty
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (z : Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V)) :
+    ∃ O : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens, (IsAffineOpen O ∧
+      ∃ (c : ℕ) (f : Fin c → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O)),
+        Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O) = Ideal.span (Set.range f) ∧
+          Stacks.RingTheory.Sequence.IsQuasiRegular
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O)) (List.ofFn f)) ∧
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeSchemeProjection B S hS k hk.1 V z ∈ O := by
   obtain ⟨hImm, hqri⟩ := h V
   obtain ⟨O, -, hzO, -, c, f, hspan, hqr⟩ :=
     Stacks.Conormal.exists_quasiRegular_affineChart_mem _ hqri ⊤ z trivial
-  let ε := RingEquiv.ofBijective (openChartTopRingHom B S hS X V O.val)
-    (bijective_openChartTopRingHom B S hS X V O.val)
+  let ε := RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V O.val)
+    (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V O.val)
   exact ⟨O.val, ⟨O.property, c, fun l => ε.symm (f l),
-    conormalChartIdeal_openChart_eq_span B S hS k hk V O f hspan,
+    Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_span B S hS k hk V O f hspan,
     Stacks.Conormal.isQuasiRegular_ringEquiv ε.symm f hqr⟩, hzO⟩
 
 include hk in
@@ -233,25 +233,25 @@ condition (2) of the forward direction).  The base changes of the affine open ch
 the ideal of `Z` is generated by a quasi-regular sequence cover `Z`, by
 `AlgebraicGeometry.Space.exists_quasiRegular_openChart_mem`, and over each of them the conormal
 sheaf is free of finite rank. -/
-theorem isFiniteLocallyFreeOnSite_conormalAlgebra_piece_one_of_forall_quasiRegular
-    (h : ∀ V : SmallEtale B S hS X.obj, quasiRegularImmersionProperty
-      ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite ((conormalAlgebra B S hS k).piece 1) := by
-  have hT := coversTop_smallBaseChange_openChart B S hS k hk.1 _
-    (exists_quasiRegular_openChart_mem B S hS k hk h)
-  choose c f hf hqr using fun i : {p : Σ V : SmallEtale B S hS X.obj, (chartScheme V).Opens //
-      IsAffineOpen p.2 ∧ ∃ (c : ℕ) (f : Fin c → chartRing B S hS X.obj X.property
-        (openChart B S hS X.obj p.1 p.2)),
-        conormalChartIdeal B S hS k (openChart B S hS X.obj p.1 p.2) = Ideal.span (Set.range f) ∧
-          RingTheory.Sequence.IsQuasiRegular
-            (chartRing B S hS X.obj X.property (openChart B S hS X.obj p.1 p.2)) (List.ofFn
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalAlgebra_piece_one_of_forall_quasiRegular
+    (h : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.quasiRegularImmersionProperty
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1) := by
+  have hT := Stacks.AlgebraicGeometry.Space.coversTop_smallBaseChange_openChart B S hS k hk.1 _
+    (Stacks.AlgebraicGeometry.Space.exists_quasiRegular_openChart_mem B S hS k hk h)
+  choose c f hf hqr using fun i : {p : Σ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens //
+      IsAffineOpen p.2 ∧ ∃ (c : ℕ) (f : Fin c → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
+        (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2)),
+        Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2) = Ideal.span (Set.range f) ∧
+          Stacks.RingTheory.Sequence.IsQuasiRegular
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2)) (List.ofFn
                 f)} => i.property.2
-  exact isFiniteLocallyFreeOnSite_of_coversTop_iso_free B S hS Z.obj Z.property
-    ((modulePullback B S hS k).obj (kernelPowModule B S hS k ((1 : ℕ) : ℤ))) _ hT
+  exact Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_of_coversTop_iso_free B S hS Z.obj Z.property
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj (Stacks.AlgebraicGeometry.Space.kernelPowModule B S hS k ((1 : ℕ) : ℤ))) _ hT
     (fun i => ULift.{u} (Fin (c i))) fun i =>
-      (nonempty_iso_free_over_conormal_of_isQuasiRegular B S hS k hk
-        (openChart B S hS X.obj i.val.1 i.val.2)
-        (isAffine_chartScheme_openChart B S hS X.obj i.val.1 ⟨i.val.2, i.property.1⟩)
+      (Stacks.AlgebraicGeometry.Space.nonempty_iso_free_over_conormal_of_isQuasiRegular B S hS k hk
+        (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj i.val.1 i.val.2)
+        (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS X.obj i.val.1 ⟨i.val.2, i.property.1⟩)
         (f i) (hf i) (hqr i)).some
 
 include hk in
@@ -259,26 +259,26 @@ include hk in
 (Stacks 09RY, condition (3) of the forward direction).  Being an isomorphism of sheaves is local
 on a covering, and over the base changes of the affine open charts over which the ideal of `Z`
 is generated by a quasi-regular sequence the map is an isomorphism in every degree. -/
-theorem isIso_symmetricAlgebraToConormalAlgebra_of_forall_quasiRegular
-    (h : ∀ V : SmallEtale B S hS X.obj, quasiRegularImmersionProperty
-      ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
-    (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Z))
-    (ι : (conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
-    (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι) (n : ℤ) :
-    IsIso ((symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n) := by
-  have hT := coversTop_smallBaseChange_openChart B S hS k hk.1 _
-    (exists_quasiRegular_openChart_mem B S hS k hk h)
-  choose c f hf hqr using fun i : {p : Σ V : SmallEtale B S hS X.obj, (chartScheme V).Opens //
-      IsAffineOpen p.2 ∧ ∃ (c : ℕ) (f : Fin c → chartRing B S hS X.obj X.property
-        (openChart B S hS X.obj p.1 p.2)),
-        conormalChartIdeal B S hS k (openChart B S hS X.obj p.1 p.2) = Ideal.span (Set.range f) ∧
-          RingTheory.Sequence.IsQuasiRegular
-            (chartRing B S hS X.obj X.property (openChart B S hS X.obj p.1 p.2)) (List.ofFn
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_symmetricAlgebraToConormalAlgebra_of_forall_quasiRegular
+    (h : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.quasiRegularImmersionProperty
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
+    (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z))
+    (ι : (Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι) (n : ℤ) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n) := by
+  have hT := Stacks.AlgebraicGeometry.Space.coversTop_smallBaseChange_openChart B S hS k hk.1 _
+    (Stacks.AlgebraicGeometry.Space.exists_quasiRegular_openChart_mem B S hS k hk h)
+  choose c f hf hqr using fun i : {p : Σ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens //
+      IsAffineOpen p.2 ∧ ∃ (c : ℕ) (f : Fin c → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property
+        (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2)),
+        Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2) = Ideal.span (Set.range f) ∧
+          Stacks.RingTheory.Sequence.IsQuasiRegular
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj p.1 p.2)) (List.ofFn
                 f)} => i.property.2
   exact Stacks.SheafOfModules.isIso_of_isIso_overFunctor_map hT _ fun i =>
-    isIso_over_symmetricAlgebraToConormalAlgebra_of_isQuasiRegular B S hS k hk
-      (openChart B S hS X.obj i.val.1 i.val.2)
-      (isAffine_chartScheme_openChart B S hS X.obj i.val.1 ⟨i.val.2, i.property.1⟩)
+    Stacks.AlgebraicGeometry.Space.isIso_over_symmetricAlgebraToConormalAlgebra_of_isQuasiRegular B S hS k hk
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj i.val.1 i.val.2)
+      (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS X.obj i.val.1 ⟨i.val.2, i.property.1⟩)
       (f i) (hf i) (hqr i) A ι hA n
 
 end Forward
@@ -289,62 +289,62 @@ section Converse
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
-variable (k : Z ⟶ X) (hk : IsClosedImmersion B S hS k.hom)
+variable (k : Z ⟶ X) (hk : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS k.hom)
 
 include hk in
 /-- **The pulled-back conormal sheaf of a closed immersion is quasi-coherent.** -/
-private theorem isQuasicoherentOnSite_modulePullback_kernelPowModule_one :
-    ((modulePullback B S hS k).obj
-      (kernelPowModule B S hS k ((1 : ℕ) : ℤ))).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS k _
-    (isQuasicoherentOnSite_kernelIdealSheafZPow_natCast B S hS k
-      (isQuasicoherentOnSite_kernelIdealSheaf B S hS k
-        (isQuasiCompact_of_isClosedImmersion' B S hS hk)) 1)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_kernelPowModule_one :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj
+      (Stacks.AlgebraicGeometry.Space.kernelPowModule B S hS k ((1 : ℕ) : ℤ)))) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS k _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_kernelIdealSheafZPow_natCast B S hS k
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_kernelIdealSheaf B S hS k
+        (Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isClosedImmersion' B S hS hk)) 1)
 
 /-- **The conormal chart ideal of an affine open chart is finitely generated** when the base
 change of the closed immersion is locally of finite presentation. -/
-private theorem fg_conormalChartIdeal_openChart (V : SmallEtale B S hS X.obj)
-    [_root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
-    (hfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
-    (U : (chartScheme V).affineOpens)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.fg_conormalChartIdeal_openChart (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [_root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
+    (hfp : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
+    (U : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens)
     (hU : _root_.AlgebraicGeometry.IsClosedImmersion
-      (((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)).resLE U.val
-        (((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) le_rfl)) :
-    (conormalChartIdeal B S hS k (openChart B S hS X.obj V U.val)).FG := by
-  rw [conormalChartIdeal_openChart_eq_map B S hS k hk V U]
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)).resLE U.val
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) le_rfl)) :
+    (Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val)).FG := by
+  rw [Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_map B S hS k hk V U]
   exact (Stacks.Conormal.fg_chartIdeal_of_locallyOfFinitePresentation _ hfp U hU).map _
 
 /-- **Generators modulo the square of the conormal chart ideal transport to the chart ideal.** -/
-private theorem mem_chartIdeal_and_le_span_sup_sq_of_conormalChartIdeal (V : SmallEtale B S
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mem_chartIdeal_and_le_span_sup_sq_of_conormalChartIdeal (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S
     hS X.obj)
-    [_root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
-    (U : (chartScheme V).affineOpens) {n : ℕ}
-    (f : Fin n → chartRing B S hS X.obj X.property (openChart B S hS X.obj V U.val))
-    (hfmem : ∀ l, f l ∈ conormalChartIdeal B S hS k (openChart B S hS X.obj V U.val))
-    (hfle : conormalChartIdeal B S hS k (openChart B S hS X.obj V U.val) ≤
+    [_root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
+    (U : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens) {n : ℕ}
+    (f : Fin n → Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val))
+    (hfmem : ∀ l, f l ∈ Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val))
+    (hfle : Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val) ≤
         Ideal.span (Set.range f) ⊔
-      conormalChartIdeal B S hS k (openChart B S hS X.obj V U.val) ^ 2) :
-    (∀ l, RingEquiv.ofBijective (openChartTopRingHom B S hS X V U.val)
-        (bijective_openChartTopRingHom B S hS X V U.val) (f l) ∈
-      Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U) ∧
-    Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U ≤
-      Ideal.span (Set.range fun l => RingEquiv.ofBijective (openChartTopRingHom B S hS X V U.val)
-        (bijective_openChartTopRingHom B S hS X V U.val) (f l)) ⊔
-      Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map
+      Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val) ^ 2) :
+    (∀ l, RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V U.val)
+        (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V U.val) (f l) ∈
+      Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U) ∧
+    Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U ≤
+      Ideal.span (Set.range fun l => RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V U.val)
+        (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V U.val) (f l)) ⊔
+      Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
           (hk.1.snd V.obj.hom)) U ^ 2 := by
-  let ε := RingEquiv.ofBijective (openChartTopRingHom B S hS X V U.val)
-    (bijective_openChartTopRingHom B S hS X V U.val)
-  have hJ : Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U =
-      Ideal.map (ε : chartRing B S hS X.obj X.property (openChart B S hS X.obj V U.val) →+*
-        Γ(chartScheme V, U.val)) (conormalChartIdeal B S hS k
-            (openChart B S hS X.obj V U.val)) := by
-    rw [conormalChartIdeal_openChart_eq_map B S hS k hk V U, Ideal.map_map]
+  let ε := RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V U.val)
+    (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V U.val)
+  have hJ : Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U =
+      Ideal.map (ε : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val) →+*
+        Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, U.val)) (Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k
+            (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val)) := by
+    rw [Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_map B S hS k hk V U, Ideal.map_map]
     simp [ε]
   rw [hJ]
   refine ⟨fun l => Ideal.mem_map_of_mem _ (hfmem l), ?_⟩
   have h := Ideal.map_mono (f :=
-      (ε : chartRing B S hS X.obj X.property (openChart B S hS X.obj V U.val) →+*
-    Γ(chartScheme V, U.val))) hfle
+      (ε : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val) →+*
+    Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, U.val))) hfle
   rwa [Ideal.map_sup, Ideal.map_pow, Ideal.map_span, ← Set.range_comp] at h
 
 /-- **The conormal conditions give quasi-regular generators around every point of a base
@@ -362,77 +362,77 @@ square, Nakayama's lemma shrinks the affine open to a basic open on which they g
 (`Stacks.Conormal.exists_affineBasicOpen_chartIdeal_eq_span`), and the rank count
 `AlgebraicGeometry.Space.isQuasiRegular_of_isIso_symmetricAlgebraToConormalAlgebra` makes them
 quasi-regular there. -/
-theorem exists_quasiRegular_affineChart_of_isIso_symmetricAlgebraToConormalAlgebra
-    (V : SmallEtale B S hS X.obj)
-    [_root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
-    (hfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
-    (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite ((conormalAlgebra B S hS k).piece 1))
-    (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Z))
-    (ι : (conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
-    (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
-    (hiso : ∀ n : ℤ, IsIso ((symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n))
-    (z : chartScheme ((smallBaseChange B S hS k hk.1).obj V)) :
-    ∃ (U : (chartScheme V).affineOpens)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_quasiRegular_affineChart_of_isIso_symmetricAlgebraToConormalAlgebra
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    [_root_.AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom))]
+    (hfp : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
+    (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1))
+    (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z))
+    (ι : (Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hiso : ∀ n : ℤ, IsIso ((Stacks.AlgebraicGeometry.Space.symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n))
+    (z : Stacks.AlgebraicGeometry.Space.chartScheme ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V)) :
+    ∃ (U : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens)
       (_ : _root_.AlgebraicGeometry.IsClosedImmersion
-        (((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)).resLE U.val
-          (((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) le_rfl))
-      (_ : z ∈ ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) (c : ℕ)
-      (f : Fin c → Γ(chartScheme V, U.val)),
-      Stacks.Conormal.chartIdeal ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U =
+        (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)).resLE U.val
+          (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) le_rfl))
+      (_ : z ∈ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) ⁻¹ᵁ U.val) (c : ℕ)
+      (f : Fin c → Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, U.val)),
+      Stacks.Conormal.chartIdeal ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U =
           Ideal.span (Set.range f) ∧
-        RingTheory.Sequence.IsQuasiRegular Γ(chartScheme V, U.val) (List.ofFn f) := by
+        Stacks.RingTheory.Sequence.IsQuasiRegular Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, U.val) (List.ofFn f) := by
   classical
-  obtain ⟨O', hzO', hff⟩ := exists_mem_isFiniteFree_over_openChart B S hS Z _
-    (isQuasicoherentOnSite_modulePullback_kernelPowModule_one B S hS k hk)
-    ((smallBaseChange B S hS k hk.1).obj V) hflf z
-  obtain ⟨n, ι', ⟨hcof⟩⟩ := (SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 hff
-  have hbasis : ∀ (T : SmallEtale B S hS Z.obj)
-      (_ : T ⟶ openChart B S hS Z.obj ((smallBaseChange B S hS k hk.1).obj V) O'),
-      Nonempty (Module.Basis (Fin n) (chartRing B S hS Z.obj Z.property T)
-        (((modulePullback B S hS k).obj
-          (kernelPowModule B S hS k ((1 : ℕ) : ℤ))).val.obj (op T))) :=
-    fun T m => RingedSite.nonempty_basis_sections_of_isColimitCofanUnit
-      (smallEtaleRingedSite B S hS Z.obj Z.property) _ n _ ι' hcof m
+  obtain ⟨O', hzO', hff⟩ := Stacks.AlgebraicGeometry.Space.exists_mem_isFiniteFree_over_openChart B S hS Z _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_kernelPowModule_one B S hS k hk)
+    ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V) hflf z
+  obtain ⟨n, ι', ⟨hcof⟩⟩ := (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit _ _).1 hff
+  have hbasis : ∀ (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Z.obj)
+      (_ : T ⟶ Stacks.AlgebraicGeometry.Space.openChart B S hS Z.obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V) O'),
+      Nonempty (Module.Basis (Fin n) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Z.obj Z.property T)
+        (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS k).obj
+          (Stacks.AlgebraicGeometry.Space.kernelPowModule B S hS k ((1 : ℕ) : ℤ))).val.obj (op T))) :=
+    fun T m => Stacks.AlgebraicGeometry.RingedSite.nonempty_basis_sections_of_isColimitCofanUnit
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Z.obj Z.property) _ n _ ι' hcof m
   obtain ⟨U, hzU, hUle, hUcob⟩ := Stacks.Conormal.exists_affineChart_mem
-    ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) O' z hzO'
-  have hU := _root_.AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange
-    ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U.val hUcob
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) O' z hzO'
+  have hU := Stacks.AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) U.val hUcob
   -- the affine open chart `openChart V U` and its presentation
   obtain ⟨c, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.1
-    (fg_conormalChartIdeal_openChart B S hS k hk V hfp U hU)
-  obtain ⟨b⟩ := hbasis ((smallBaseChange B S hS k hk.1).obj (openChart B S hS X.obj V U.val))
-    ((smallBaseChangeOpenChartIso B S hS k hk.1 V U.val).hom ≫
-      openChartHomOfLE B S hS Z.obj ((smallBaseChange B S hS k hk.1).obj V) hUle)
-  obtain ⟨f, hfmem, hfle⟩ := (conormalChartPresentation B S hS k hk _
-    (isAffine_chartScheme_openChart B S hS X.obj V U) g hg.symm 1).exists_mem_le_span_sup_sq b
+    (Stacks.AlgebraicGeometry.Space.fg_conormalChartIdeal_openChart B S hS k hk V hfp U hU)
+  obtain ⟨b⟩ := hbasis ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V U.val))
+    ((Stacks.AlgebraicGeometry.Space.smallBaseChangeOpenChartIso B S hS k hk.1 V U.val).hom ≫
+      Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS Z.obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V) hUle)
+  obtain ⟨f, hfmem, hfle⟩ := (Stacks.AlgebraicGeometry.Space.conormalChartPresentation B S hS k hk _
+    (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS X.obj V U) g hg.symm 1).exists_mem_le_span_sup_sq b
   -- transport to the scheme chart and shrink
   obtain ⟨hfmem', hfle'⟩ :=
-    mem_chartIdeal_and_le_span_sup_sq_of_conormalChartIdeal B S hS k hk V U f hfmem hfle
-  let ε := RingEquiv.ofBijective (openChartTopRingHom B S hS X V U.val)
-    (bijective_openChartTopRingHom B S hS X V U.val)
+    Stacks.AlgebraicGeometry.Space.mem_chartIdeal_and_le_span_sup_sq_of_conormalChartIdeal B S hS k hk V U f hfmem hfle
+  let ε := RingEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V U.val)
+    (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V U.val)
   obtain ⟨r, hle, hU', hpre, hspan⟩ :=
     Stacks.Conormal.exists_affineBasicOpen_chartIdeal_eq_span _ hfp U hU
     (fun l => ε (f l)) hfmem' hfle'
   -- the rank count over the basic open chart
   let ε'' := RingEquiv.ofBijective
-    (openChartTopRingHom B S hS X V ((chartScheme V).affineBasicOpen r).val)
-    (bijective_openChartTopRingHom B S hS X V ((chartScheme V).affineBasicOpen r).val)
-  have hI'' : conormalChartIdeal B S hS k
-      (openChart B S hS X.obj V ((chartScheme V).affineBasicOpen r).val) =
+    (Stacks.AlgebraicGeometry.Space.openChartTopRingHom B S hS X V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r).val)
+    (Stacks.AlgebraicGeometry.Space.bijective_openChartTopRingHom B S hS X V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r).val)
+  have hI'' : Stacks.AlgebraicGeometry.Space.conormalChartIdeal B S hS k
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r).val) =
       Ideal.span (Set.range fun l =>
-        ε''.symm (((chartScheme V).presheaf.map (homOfLE hle).op).hom (ε (f l)))) :=
-    conormalChartIdeal_openChart_eq_span B S hS k hk V ((chartScheme V).affineBasicOpen r) _ hspan
-  obtain ⟨b''⟩ := hbasis ((smallBaseChange B S hS k hk.1).obj
-      (openChart B S hS X.obj V ((chartScheme V).affineBasicOpen r).val))
-    ((smallBaseChangeOpenChartIso B S hS k hk.1 V ((chartScheme V).affineBasicOpen r).val).hom ≫
-      openChartHomOfLE B S hS Z.obj ((smallBaseChange B S hS k hk.1).obj V)
+        ε''.symm (((Stacks.AlgebraicGeometry.Space.chartScheme V).presheaf.map (homOfLE hle).op).hom (ε (f l)))) :=
+    Stacks.AlgebraicGeometry.Space.conormalChartIdeal_openChart_eq_span B S hS k hk V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r) _ hspan
+  obtain ⟨b''⟩ := hbasis ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r).val))
+    ((Stacks.AlgebraicGeometry.Space.smallBaseChangeOpenChartIso B S hS k hk.1 V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r).val).hom ≫
+      Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS Z.obj ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS k hk.1).obj V)
         (hpre.le.trans hUle))
   have hqr := Stacks.Conormal.isQuasiRegular_ringEquiv ε'' _
-    (isQuasiRegular_of_isIso_symmetricAlgebraToConormalAlgebra B S hS k hk _
-      (isAffine_chartScheme_openChart B S hS X.obj V ((chartScheme V).affineBasicOpen r))
+    (Stacks.AlgebraicGeometry.Space.isQuasiRegular_of_isIso_symmetricAlgebraToConormalAlgebra B S hS k hk _
+      (Stacks.AlgebraicGeometry.Space.isAffine_chartScheme_openChart B S hS X.obj V ((Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r))
       A ι hA hiso _ hI'' b'')
   simp only [RingEquiv.apply_symm_apply] at hqr
-  exact ⟨(chartScheme V).affineBasicOpen r, hU', hpre ▸ hzU, n, _, hspan, hqr⟩
+  exact ⟨(Stacks.AlgebraicGeometry.Space.chartScheme V).affineBasicOpen r, hU', hpre ▸ hzU, n, _, hspan, hqr⟩
 
 /-- **The conormal conditions make the base changes of a closed immersion quasi-regular**
 (Stacks 09RY, the direction into quasi-regularity, for a closed immersion).  If the base change
@@ -445,23 +445,23 @@ generating sequence, by
 affine-chart criterion
 `Stacks.Conormal.isQuasiRegularImmersion_of_exists_quasiRegular_affineChart`. -/
 @[sga "1 II 4.14" "(a)"]
-theorem quasiRegularImmersionProperty_of_isIso_symmetricAlgebraToConormalAlgebra
-    (hfp : ∀ V : SmallEtale B S hS X.obj,
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
-    (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite ((conormalAlgebra B S hS k).piece 1))
-    (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Z))
-    (ι : (conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
-    (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
-    (hiso : ∀ n : ℤ, IsIso ((symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n))
-    (V : SmallEtale B S hS X.obj) :
-    quasiRegularImmersionProperty ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasiRegularImmersionProperty_of_isIso_symmetricAlgebraToConormalAlgebra
+    (hfp : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)))
+    (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite ((Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1))
+    (A : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z))
+    (ι : (Stacks.AlgebraicGeometry.Space.conormalAlgebra B S hS k).piece 1 ⟶ A.piece 1)
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hiso : ∀ n : ℤ, IsIso ((Stacks.AlgebraicGeometry.Space.symmetricAlgebraToConormalAlgebra B S hS k A ι hA).app n))
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.quasiRegularImmersionProperty ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) :=
-    isClosedImmersion_baseChangeChartDiagram_g B S hS k hk V
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hk.1.snd V.obj.hom)) :=
+    Stacks.AlgebraicGeometry.Space.isClosedImmersion_baseChangeChartDiagram_g B S hS k hk V
   exact ⟨inferInstance, Stacks.Conormal.isQuasiRegularImmersion_of_exists_quasiRegular_affineChart
     _ fun z => by
       obtain ⟨U, hU, hzU, c, f, hspan, hqr⟩ :=
-        exists_quasiRegular_affineChart_of_isIso_symmetricAlgebraToConormalAlgebra
+        Stacks.AlgebraicGeometry.Space.exists_quasiRegular_affineChart_of_isIso_symmetricAlgebraToConormalAlgebra
           B S hS k hk V (hfp V) hflf A ι hA hiso z
       exact ⟨U, hU, hzU, c, f, hspan, hqr⟩⟩
 

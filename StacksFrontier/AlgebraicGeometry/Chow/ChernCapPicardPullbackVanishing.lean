@@ -52,7 +52,7 @@ private theorem iteratedChernCapOnChow_replicate_eq_pullback_of_pullbackPicardCl
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (N : H.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsInvertible H.sheaf.obj H.ringCatSheaf.property N]
-    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = H.picardClass N hN) (n : ℕ)
+    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = (AlgebraicGeometry.Scheme.picardClass H N hN)) (n : ℕ)
     (k : ℤ) (α : chowGroup C sH (k + ((List.ofFn fun _ : Fin n => invCap C sH N).length : ℤ)))
     (hc : k + ((List.ofFn fun _ : Fin n => invCap C sH N).length : ℤ) =
       k + ((List.ofFn fun _ : Fin n =>
@@ -60,7 +60,7 @@ private theorem iteratedChernCapOnChow_replicate_eq_pullback_of_pullbackPicardCl
     iteratedChernCapOnChow C sH (List.ofFn fun _ : Fin n => invCap C sH N) k α =
       iteratedChernCapOnChow C sH (List.ofFn fun _ : Fin n =>
         invCap C sH ((Scheme.Modules.pullback u).obj M)) k (chowGroupCast C sH hc α) := by
-  obtain ⟨e⟩ := (H.picardClass_eq_iff _ _ _ _).1 hNM
+  obtain ⟨e⟩ := ((AlgebraicGeometry.Scheme.picardClass_eq_iff H _ _ _ _)).1 hNM
   have e' : N ≅ (Scheme.Modules.pullback u).obj M := e.symm
   exact iteratedChernCapOnChow_congr_forall₂ C sH
     (forall₂_ofFn fun _ m z => invCap_capOnChow_congr C sH N _ e' m z) k _ _
@@ -75,13 +75,13 @@ every `n > g` and every `α ∈ A_{k+n}(H)`,
   `c₁(𝒩)ⁿ ∩ α = 0`   in `A_k(H)`. -/
 theorem iteratedChernCapOnChow_replicate_eq_zero_of_pullbackPicardClass {H P : Scheme.{u}}
     (sH : H ⟶ C.S) [LocallyOfFiniteType sH] (sP : P ⟶ C.S) [LocallyOfFiniteType sP]
-    [IsNoetherian P] (A : P.Modules) [Stacks.Ample.IsInvertibleModule P A]
+    [AlgebraicGeometry.IsNoetherian P] (A : P.Modules) [Stacks.Ample.IsInvertibleModule P A]
     (hA : Stacks.Ample.IsAmple P A) (g : ℕ) (hdim : topologicalKrullDim P ≤ (g : WithBot ℕ∞))
     (u : H ⟶ P) [LocallyOfFiniteType u] (hu : u ≫ sP = sH) (M : P.Modules)
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (N : H.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsInvertible H.sheaf.obj H.ringCatSheaf.property N]
-    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = H.picardClass N hN) {n : ℕ}
+    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = (AlgebraicGeometry.Scheme.picardClass H N hN)) {n : ℕ}
     (hn : g < n) (k : ℤ)
     (α : chowGroup C sH (k + ((List.ofFn fun _ : Fin n => invCap C sH N).length : ℤ))) :
     iteratedChernCapOnChow C sH (List.ofFn fun _ : Fin n => invCap C sH N) k α = 0 := by
@@ -133,7 +133,7 @@ theorem iteratedChernCapOnChow_replicate_fundamental_eq_zero_of_flat_of_schemeDe
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (N : H.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsInvertible H.sheaf.obj H.ringCatSheaf.property N]
-    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = H.picardClass N hN) :
+    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = (AlgebraicGeometry.Scheme.picardClass H N hN)) :
     iteratedChernCapOnChow C sH (List.ofFn fun _ : Fin n => invCap C sH N) 0
       (fundamentalChowClass C sH (0 + ((List.ofFn fun _ : Fin n =>
         invCap C sH N).length : ℤ))) = 0 := by
@@ -190,7 +190,7 @@ theorem iteratedChernCapOnChow_replicate_fundamental_eq_zero_of_flat [JacobsonSp
     [hM : AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property M]
     (N : H.Modules)
     [hN : AlgebraicGeometry.SheafOfModules.IsInvertible H.sheaf.obj H.ringCatSheaf.property N]
-    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = H.picardClass N hN) :
+    (hNM : Stacks.SheafOfModules.pullbackPicardClass u M hM = (AlgebraicGeometry.Scheme.picardClass H N hN)) :
     iteratedChernCapOnChow C sH (List.ofFn fun _ : Fin n => invCap C sH N) 0
       (fundamentalChowClass C sH (0 + ((List.ofFn fun _ : Fin n =>
         invCap C sH N).length : ℤ))) = 0 := by

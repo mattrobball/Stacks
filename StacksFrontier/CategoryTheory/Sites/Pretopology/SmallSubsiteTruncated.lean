@@ -42,7 +42,8 @@ morphisms of `C` need no truncation, `C` being a small category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Cardinal
 
 universe u v w
 
@@ -207,3 +208,4 @@ theorem exists_covTrunc_isSite
     obtain ⟨hcov, heq⟩ := c.property.choose_spec
     exact ⟨rep c, h𝒮 _ (Or.inr ⟨c, rfl⟩) hcov,
       (combEquiv_of_arrowSet_eq (rep c) 𝒰 heq).symm⟩
+end Stacks

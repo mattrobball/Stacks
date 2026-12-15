@@ -38,17 +38,19 @@ relation is the kernel pair of the canonical map from the lifted functor of poin
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- For a fully faithful functor `F` presenting a site of `S`-schemes, the restricted functor
 of points of `F.obj U` is the presheaf represented by `U`. -/
-def pointsYonedaIso {C : Type v} [Category.{u} C] {S : Scheme.{u}} (F : C ⥤ Over S)
+def pointsYonedaIso {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}} (F : C ⥤ Over S)
     [F.Full] [F.Faithful] (U : C) : points F (F.obj U) ≅ yoneda.obj U := by
   let hF : F.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful F
   refine NatIso.ofComponents (fun X ↦ Equiv.toIso hF.homEquiv.symm) ?_
@@ -108,7 +110,7 @@ theorem relative_ulift_sheafify {C : Type w} [Category.{u} C] [EssentiallySmall.
 
 /-! ### The lifted quotient sheaf and its presentation -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presentation of a sheaf on the big fppf site of `S` by an étale equivalence relation,
 with the sheaf allowed to take values in a universe independent of the universe of morphisms
@@ -132,11 +134,11 @@ structure EtalePresentation (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max u v)) 
   toSpace : uliftYoneda.{v}.obj U ⟶ F
   /-- The atlas is surjective after every representable base change. -/
   surjective : (MorphismProperty.relative uliftYoneda.{v} (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) toSpace
   /-- The atlas is étale after every representable base change. -/
   etale : (MorphismProperty.relative uliftYoneda.{v} (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) toSpace
   /-- The original relation is the kernel pair of the atlas. -/
   isPullback : IsPullback (uliftYoneda.{v}.map target) (uliftYoneda.{v}.map source)
@@ -237,3 +239,4 @@ theorem isPullback_uliftQuotientMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

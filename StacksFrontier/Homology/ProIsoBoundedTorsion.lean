@@ -14,6 +14,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -1082,3 +1083,4 @@ theorem proIso_of_torsionBounded (c : ℕ)
     identity_alphaTransition A f, identity_betaTransition A f c hstab⟩
 
 end ProTorsion
+end Stacks

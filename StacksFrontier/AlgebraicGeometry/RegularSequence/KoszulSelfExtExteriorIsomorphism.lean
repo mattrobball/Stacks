@@ -86,7 +86,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
 
 /-- **The self-Ext sheaf vanishes in negative degree.** Its undescended form is the internal Hom
@@ -94,9 +94,9 @@ sheaf out of the degree-`i` term of the Koszul complex, which is zero for `i < 0
 the sections untouched, so the descended piece has only the zero section as well. -/
 theorem isZero_extSelfAlgebra_piece_of_neg {i : ℤ} (hi : i < 0) :
     IsZero ((extSelfAlgebra Rc K).piece i) := by
-  have hhom : IsZero (RingedSite.internalHomSheaf (ringedSite Rc) (K.chain.X i)
+  have hhom : IsZero (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (K.chain.X i)
       (quotient Rc (φ := φ))) :=
-    RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) (K.isZero_chain_X_of_neg hi)
+    AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) (K.isZero_chain_X_of_neg hi)
   have horig : IsZero ((homologyGradedAlgebra Rc (cochain Rc K)).piece i) :=
     IsZero.of_iso hhom (homIso Rc K i)
   rw [IsZero.iff_id_eq_zero]
@@ -168,14 +168,14 @@ theorem homIso_app_apply_homologyOne (U V : Opens ↥X) (i : V ⟶ U)
       (1 : (Stacks.SheafOfModules.Tensor.ringSheaf Rc).obj.obj (op U))) y) ?_
   refine congrArg _ (congrArg _ ?_)
   refine Eq.trans (congrArg
-    (fun w => RingedSite.applyHomSectionOver (ringedSite Rc)
-      (RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K))
+    (fun w => AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K))
       U V i 0 (-(0 : ℤ)) ((0 : ℤ) - 0) (by ring) w
       (eqToHom (congrArg
         (fun Z : StructureSheafModules Rc => (Z.over U).val.obj (op (Over.mk i)))
         (congrArg K.chain.X (neg_neg (0 : ℤ))).symm) y))
     (Stacks.SheafOfModules.iCycles_oneCycle Rc (cochain Rc K) (op U))) ?_
-  exact RingedSite.applyHomSectionOver_idSection (ringedSite Rc) (cochain Rc K) U V i
+  exact AlgebraicGeometry.RingedSite.applyHomSectionOver_idSection (ringedSite Rc) (cochain Rc K) U V i
     (-(0 : ℤ)) _
 
 omit [HasWeakSheafify (Opens.grothendieckTopology ↥X) CommRingCat.{u}] in
@@ -221,7 +221,7 @@ def extSelfAlgebraPieceZeroIsoUnitRestricted :
     (SheafOfModules.restrictScalars (quotientRingHom (quotientIdeal Rc φ))).obj
         ((extSelfAlgebra Rc K).piece 0) ≅
       (SheafOfModules.restrictScalars (quotientRingHom (quotientIdeal Rc φ))).obj
-        (SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X)
+        (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X)
           (quotientStructureSheaf Rc φ))) :=
   haveI : Presheaf.IsLocallySurjective (Opens.grothendieckTopology ↥X)
       (quotientRingHom (quotientIdeal Rc φ)).hom :=
@@ -242,7 +242,7 @@ This is the hypothesis that `SheafOfModules.GradedAlgebra.isIso_unitalHom_app_ze
 the target; `Stacks.SheafOfModules.exteriorPieceZeroIsoUnit` supplies it for the source. -/
 def extSelfAlgebraPieceZeroIsoUnit :
     (extSelfAlgebra Rc K).piece 0 ≅
-      SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X)
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X)
         (quotientStructureSheaf Rc φ)) :=
   haveI : Presheaf.IsLocallySurjective (Opens.grothendieckTopology ↥X)
       (quotientRingHom (quotientIdeal Rc φ)).hom :=
@@ -361,7 +361,7 @@ map of sheaves of rings and so sends `1` to `1`. -/
 theorem extSelfAlgebraPieceZeroIsoUnit_hom_val_app_one (U : Opens ↥X) :
     (extSelfAlgebraPieceZeroIsoUnit Rc K).hom.val.app (op U)
         ((extSelfAlgebra Rc K).one.eval (op U)) =
-      (1 : (toRingCat (Opens.grothendieckTopology ↥X)
+      (1 : (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X)
         (quotientStructureSheaf Rc φ)).obj.obj (op U)) := by
   have hT : ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).obj
       (quotient Rc (φ := φ))).X ((0 : ℤ) - 0) = quotient Rc (φ := φ) := by

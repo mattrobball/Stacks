@@ -39,6 +39,7 @@ a Noetherian scheme because it also uses well-foundedness of strict generalizati
 * [Stacks Project, Tag 0CXG](https://stacks.math.columbia.edu/tag/0CXG)
 -/
 
+namespace Stacks
 public section
 
 open TopologicalSpace
@@ -46,9 +47,10 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a Noetherian scheme, strict generalization is a well-founded relation. -/
-private lemma flip_strictSpecializes_wf (S : Scheme) [IsNoetherian S] :
+private lemma flip_strictSpecializes_wf (S : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsNoetherian S] :
     WellFounded (fun x y : S => y ⤳ x ∧ x ≠ y) := by
   let f : S → Closeds S := fun x => ⟨closure ({x} : Set S), isClosed_closure⟩
   apply WellFounded.mono (InvImage.wf f wellFounded_lt)
@@ -62,24 +64,24 @@ private lemma flip_strictSpecializes_wf (S : Scheme) [IsNoetherian S] :
 
 /-- Every point of a locally Noetherian scheme has finite coheight, the coheight of a point
 being the Krull dimension of the local ring there. -/
-lemma coheight_lt_top_of_isLocallyNoetherian (S : Scheme) [IsLocallyNoetherian S] (x : S) :
+lemma coheight_lt_top_of_isLocallyNoetherian (S : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsLocallyNoetherian S] (x : S) :
     Order.coheight x < ⊤ := by
   apply WithBot.coe_lt_coe.mp
-  rw [← ringKrullDim_stalk_eq_coheight]
+  rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   exact ringKrullDim_lt_top
 
 /-- On a locally Noetherian scheme a nontrivial specialization strictly decreases coheight. -/
-lemma coheight_lt_coheight_of_specializes (S : Scheme) [IsLocallyNoetherian S]
+lemma coheight_lt_coheight_of_specializes (S : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsLocallyNoetherian S]
     {x y : S} (hxy : x ⤳ y) (hne : x ≠ y) : Order.coheight x < Order.coheight y := by
   have hyx : y < x := by
     change y ≤ x ∧ ¬ x ≤ y
-    exact ⟨Scheme.le_iff_specializes.mpr hxy, fun hrev => hne
-      (hxy.antisymm (Scheme.le_iff_specializes.mp hrev)).eq⟩
+    exact ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mpr hxy, fun hrev => hne
+      (hxy.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp hrev)).eq⟩
   exact Order.coheight_strictAnti hyx (coheight_lt_top_of_isLocallyNoetherian S x)
 
 /-- Every point of a subset specializes to one admitting no further nontrivial
 specialization inside the subset. -/
-private lemma exists_terminal_specialization (S : Scheme) [IsNoetherian S]
+private lemma exists_terminal_specialization (S : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsNoetherian S]
     (T : Set S) (x : S) (hx : x ∈ T) :
     ∃ y ∈ T, x ⤳ y ∧ ∀ z ∈ T, y ⤳ z → z = y := by
   induction x using (flip_strictSpecializes_wf S).induction with
@@ -94,7 +96,7 @@ private lemma exists_terminal_specialization (S : Scheme) [IsNoetherian S]
 /-- An infinite set of points on a Noetherian scheme contains an infinite subset with no
 nontrivial specializations among its points. -/
 @[stacks 0CXG]
-theorem exists_infinite_subset_pairwise_not_specializes (S : Scheme.{u}) [IsNoetherian S]
+theorem exists_infinite_subset_pairwise_not_specializes (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian S]
     {T : Set S} (hT : T.Infinite) :
     ∃ T' : Set S, T' ⊆ T ∧ T'.Infinite ∧
       ∀ ⦃x y : S⦄, x ∈ T' → y ∈ T' → x ≠ y → ¬ x ⤳ y := by
@@ -147,3 +149,4 @@ theorem exists_infinite_subset_pairwise_not_specializes (S : Scheme.{u}) [IsNoet
 end AlgebraicGeometry
 
 end
+end Stacks

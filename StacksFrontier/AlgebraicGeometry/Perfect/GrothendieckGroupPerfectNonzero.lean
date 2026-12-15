@@ -40,9 +40,10 @@ the derived category no longer agree.
 * [Stacks Project, Tag 0FDH](https://stacks.math.columbia.edu/tag/0FDH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -71,3 +72,4 @@ theorem exists_ne_zero_perfectKZero_specRat :
 end AlgebraicGeometry
 
 end
+end Stacks

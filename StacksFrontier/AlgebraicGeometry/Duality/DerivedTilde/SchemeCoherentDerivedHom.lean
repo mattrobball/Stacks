@@ -105,9 +105,10 @@ importers.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -130,8 +131,8 @@ theorem isBoundedAbove_tilde_mapDerivedCategory_obj_iff (M : DerivedCategory (Mo
 coherent. -/
 theorem finite_homology_of_isCoherent_homology_tilde (M : DerivedCategory (ModuleCat.{u} R))
     (n : ℤ)
-    (h : ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M)).IsCoherent) :
+    (h : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+        ((tilde.functor R).mapDerivedCategory.obj M)))) :
     Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) := by
   have hft : ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
       ((tilde.functor R).mapDerivedCategory.obj M)).IsFiniteType :=
@@ -141,12 +142,12 @@ theorem finite_homology_of_isCoherent_homology_tilde (M : DerivedCategory (Modul
   have hft' : ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n ⋙
       tilde.functor R).obj M).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso.{u}
-      (((tilde.functor R).mapDerivedCategoryHomologyIso n).app M)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor R) n)).app M)
   exact (tilde_isFiniteType_iff _).mp hft'
 
 /-- Coherence is invariant under isomorphism, for the root predicate. -/
 theorem isCoherent_of_modulesIso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G)
-    (h : F.IsCoherent) : G.IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent F)) : (Root.SheafOfModules.IsCoherent G) :=
   CoherentAbelian.isCoherent_of_stacksIsCoherent
     ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).prop_of_iso e
       (CoherentAbelian.isCoherent_iff_stacksIsCoherent.mp h))
@@ -154,7 +155,7 @@ theorem isCoherent_of_modulesIso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G
 /-- The cohomology sheaves of a complex with coherent cohomology sheaves are quasi-coherent. -/
 private theorem isQuasicoherent_homology_of_isCoherent {X : Scheme.{u}}
     (E : DerivedCategory X.Modules)
-    (hE : ∀ n, ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsCoherent) (n : ℤ) :
+    (hE : ∀ n, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj E))) (n : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent :=
   have := hE n
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
@@ -163,7 +164,7 @@ private theorem isQuasicoherent_homology_of_isCoherent {X : Scheme.{u}}
 has finite cohomology modules. -/
 private theorem finite_homology_of_iso_tilde (M : DerivedCategory (ModuleCat.{u} R))
     (E : DerivedCategory (Spec R).Modules) (e : (tilde.functor R).mapDerivedCategory.obj M ≅ E)
-    (hE : ∀ n, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E).IsCoherent) (n : ℤ) :
+    (hE : ∀ n, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj E))) (n : ℤ) :
     Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
   finite_homology_of_isCoherent_homology_tilde R M n
     (isCoherent_of_modulesIso ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso e).symm
@@ -172,7 +173,7 @@ private theorem finite_homology_of_iso_tilde (M : DerivedCategory (ModuleCat.{u}
 /-- An object of `D⁻_Coh(𝒪_{Spec R})` is the derived sheafification of an object of `D⁻_Coh(R)`. -/
 theorem exists_derivedCategoryBMinus_finite_iso_tilde (E : DerivedCategory (Spec R).Modules)
     (hE : DerivedCategoryB.derivedCategoryBMinus
-      (fun M : (Spec R).Modules => M.IsCoherent) E) :
+      (fun M : (Spec R).Modules => (Root.SheafOfModules.IsCoherent M)) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} R),
       DerivedCategoryB.derivedCategoryBMinus (fun N : ModuleCat.{u} R => Module.Finite R N) M ∧
         Nonempty ((tilde.functor R).mapDerivedCategory.obj M ≅ E) := by
@@ -185,7 +186,7 @@ theorem exists_derivedCategoryBMinus_finite_iso_tilde (E : DerivedCategory (Spec
 /-- An object of `D⁺_Coh(𝒪_{Spec R})` is the derived sheafification of an object of `D⁺_Coh(R)`. -/
 theorem exists_derivedCategoryBPlus_finite_iso_tilde (E : DerivedCategory (Spec R).Modules)
     (hE : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : (Spec R).Modules => M.IsCoherent) E) :
+      (fun M : (Spec R).Modules => (Root.SheafOfModules.IsCoherent M)) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} R),
       DerivedCategoryB.derivedCategoryBPlus (fun N : ModuleCat.{u} R => Module.Finite R N) M ∧
         Nonempty ((tilde.functor R).mapDerivedCategory.obj M ≅ E) := by
@@ -199,8 +200,8 @@ theorem exists_derivedCategoryBPlus_finite_iso_tilde (E : DerivedCategory (Spec 
 quasi-coherent of finite type, both of which restrict, and on the locally Noetherian source the
 two give coherence back ([Stacks, Tag 01XZ]). -/
 theorem isCoherent_restrict_of_isOpenImmersion {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsOpenImmersion g] [IsLocallyNoetherian X] (F : Y.Modules) (hF : F.IsCoherent) :
-    ((Scheme.Modules.restrictFunctor g).obj F).IsCoherent := by
+    [IsOpenImmersion g] [IsLocallyNoetherian X] (F : Y.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor g).obj F)) := by
   have hqf := Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   have := hqf.1
   have := hqf.2
@@ -220,9 +221,9 @@ private theorem isZero_homology_restrictFunctor_mapDerivedCategory {X Y : Scheme
 /-- Restriction along an open immersion preserves coherence of a cohomology sheaf. -/
 private theorem isCoherent_homology_restrictFunctor_mapDerivedCategory {X Y : Scheme.{u}}
     (g : X ⟶ Y) [IsOpenImmersion g] [IsLocallyNoetherian X] (K : DerivedCategory Y.Modules)
-    (n : ℤ) (h : ((DerivedCategory.homologyFunctor Y.Modules n).obj K).IsCoherent) :
-    ((DerivedCategory.homologyFunctor X.Modules n).obj
-      ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K)).IsCoherent :=
+    (n : ℤ) (h : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj K))) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj
+      ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K))) :=
   isCoherent_of_modulesIso ((DerivedCategoryB.mapDerivedCategoryHomologyIso
     (Scheme.Modules.restrictFunctor g) n).app K).symm
     (isCoherent_restrict_of_isOpenImmersion g _ h)
@@ -232,9 +233,9 @@ theorem derivedCategoryBMinus_isCoherent_restrictFunctor_mapDerivedCategory
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g] [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (K : DerivedCategory Y.Modules)
     (hK : DerivedCategoryB.derivedCategoryBMinus
-      (fun M : Y.Modules => M.IsCoherent) K) :
+      (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
     DerivedCategoryB.derivedCategoryBMinus
-      (fun M : X.Modules => M.IsCoherent)
+      (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K) := by
   obtain ⟨n₀, hn₀⟩ := hK.1
   exact ⟨⟨n₀, fun m hm => isZero_homology_restrictFunctor_mapDerivedCategory g K m (hn₀ m hm)⟩,
@@ -245,9 +246,9 @@ theorem derivedCategoryBPlus_isCoherent_restrictFunctor_mapDerivedCategory
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g] [IsLocallyNoetherian X]
     [IsLocallyNoetherian Y] (K : DerivedCategory Y.Modules)
     (hK : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : Y.Modules => M.IsCoherent) K) :
+      (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
     DerivedCategoryB.derivedCategoryBPlus
-      (fun M : X.Modules => M.IsCoherent)
+      (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       ((Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj K) := by
   obtain ⟨n₀, hn₀⟩ := hK.1
   exact ⟨⟨n₀, fun m hm => isZero_homology_restrictFunctor_mapDerivedCategory g K m (hn₀ m hm)⟩,
@@ -255,7 +256,7 @@ theorem derivedCategoryBPlus_isCoherent_restrictFunctor_mapDerivedCategory
 
 /-- Restriction along an isomorphism of schemes reflects coherence. -/
 theorem isCoherent_of_restrict_iso {Y A : Scheme.{u}} [IsLocallyNoetherian Y] (e : A ≅ Y)
-    (G : Y.Modules) (h : (G.restrict e.hom).IsCoherent) : G.IsCoherent :=
+    (G : Y.Modules) (h : (Root.SheafOfModules.IsCoherent (G.restrict e.hom))) : (Root.SheafOfModules.IsCoherent G) :=
   have hqf := Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     (G.restrict e.hom)
   have := isQuasicoherent_of_restrict_iso e G hqf.1
@@ -267,11 +268,11 @@ theorem isCoherent_of_restrict_iso {Y A : Scheme.{u}} [IsLocallyNoetherian Y] (e
 /-- **The coherence clause of [Stacks, Tag 0D0C] on an affine scheme, at sheaf level.** -/
 theorem isCoherent_homology_derivedSheafHom_of_isAffine (W : Scheme.{u}) [IsAffine W]
     [IsLocallyNoetherian W] (E F : DerivedCategory W.Modules)
-    (hE : DerivedCategoryB.derivedCategoryBMinus (fun M : W.Modules => M.IsCoherent) E)
-    (hF : DerivedCategoryB.derivedCategoryBPlus (fun M : W.Modules => M.IsCoherent) F)
+    (hE : DerivedCategoryB.derivedCategoryBMinus (fun M : W.Modules => (Root.SheafOfModules.IsCoherent M)) E)
+    (hF : DerivedCategoryB.derivedCategoryBPlus (fun M : W.Modules => (Root.SheafOfModules.IsCoherent M)) F)
     (n : ℤ) :
-    ((DerivedCategory.homologyFunctor W.Modules n).obj
-      (((Stacks.SheafOfModules.derivedSheafHom W.sheaf).obj (op E)).obj F)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules n).obj
+      (((Stacks.SheafOfModules.derivedSheafHom W.sheaf).obj (op E)).obj F))) := by
   have hR : IsNoetherianRing Γ(W, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top W⟩
   have : IsLocallyNoetherian (Spec Γ(W, ⊤)) := isLocallyNoetherian_Spec.mpr hR
@@ -301,11 +302,11 @@ theorem isCoherent_homology_derivedSheafHom_of_isAffine (W : Scheme.{u}) [IsAffi
 /-- **The coherence clause of [Stacks, Tag 0D0C].** -/
 theorem isCoherent_homology_derivedSheafHom (Y : Scheme.{u}) [IsLocallyNoetherian Y]
     (E F : DerivedCategory Y.Modules)
-    (hE : DerivedCategoryB.derivedCategoryBMinus (fun M : Y.Modules => M.IsCoherent) E)
-    (hF : DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => M.IsCoherent) F)
+    (hE : DerivedCategoryB.derivedCategoryBMinus (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) E)
+    (hF : DerivedCategoryB.derivedCategoryBPlus (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M)) F)
     (n : ℤ) :
-    ((DerivedCategory.homologyFunctor Y.Modules n).obj
-      (((Stacks.SheafOfModules.derivedSheafHom Y.sheaf).obj (op E)).obj F)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj
+      (((Stacks.SheafOfModules.derivedSheafHom Y.sheaf).obj (op E)).obj F))) := by
   refine AlgebraicGeometry.Modules.isCoherent_of_restrict _
     (fun U : Y.affineOpens => (U : Y.Opens)) (iSup_affineOpens_eq_top Y) fun U => ?_
   let _ := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
@@ -353,15 +354,15 @@ theorem derivedCategoryBPlus_isCoherent_derivedSheafHom (Y : Scheme.{u})
 /-- `D⁻_Coh` is closed under isomorphisms. -/
 theorem derivedCategoryBMinus_isCoherent_of_iso {X : Scheme.{u}}
     {A B : DerivedCategory X.Modules} (e : A ≅ B)
-    (h : DerivedCategoryB.derivedCategoryBMinus (fun M : X.Modules => M.IsCoherent) A) :
-    DerivedCategoryB.derivedCategoryBMinus (fun M : X.Modules => M.IsCoherent) B :=
+    (h : DerivedCategoryB.derivedCategoryBMinus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) A) :
+    DerivedCategoryB.derivedCategoryBMinus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) B :=
   ⟨DerivedCategoryB.isBoundedAbove_of_iso e h.1, fun n =>
     isCoherent_of_modulesIso ((DerivedCategory.homologyFunctor X.Modules n).mapIso e) (h.2 n)⟩
 
 /-- A coherent module, read as a complex in degree zero, is an object of `D⁻_Coh`. -/
 theorem derivedCategoryBMinus_isCoherent_singleFunctor_obj {X : Scheme.{u}} (M : X.Modules)
-    (hM : M.IsCoherent) :
-    DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
+    (hM : (Root.SheafOfModules.IsCoherent M)) :
+    DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
       ((DerivedCategory.singleFunctor X.Modules 0).obj M) := by
   refine ⟨⟨0, fun i hi => DerivedCategory.isZero_of_isLE
     ((DerivedCategory.singleFunctor X.Modules 0).obj M) 0 i hi⟩, fun n => ?_⟩
@@ -395,8 +396,8 @@ theorem derivedSheafHomExactSupport_mem_derivedCategoryBPlus_coherent
   have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
   set S := Stacks.ClosedImmersion.closedQuotientOfClosedImmersion i
   have hKroot : ∀ n : ℤ,
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) n).obj
-        K).IsCoherent := fun n => CoherentAbelian.isCoherent_iff_stacksIsCoherent.mpr (hK.2 n)
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) n).obj
+        K)) := fun n => CoherentAbelian.isCoherent_iff_stacksIsCoherent.mpr (hK.2 n)
   have hqc := Scheme.derivedSheafHomExactSupport_mem_derivedCategoryBPlus_of_noetherian i K
     ⟨hK.1, isQuasicoherent_homology_of_isCoherent K hKroot⟩
   have hE := derivedCategoryBMinus_isCoherent_of_iso
@@ -419,3 +420,4 @@ theorem derivedSheafHomExactSupport_mem_derivedCategoryBPlus_coherent
 end AlgebraicGeometry
 
 end
+end Stacks

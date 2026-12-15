@@ -97,7 +97,7 @@ tensor product commutes with arbitrary direct sums
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open Stacks.LocalCohomology Stacks.SpectralSequence CochainComplex.DerivedTensor
+open Stacks.LocalCohomology Stacks.SpectralSequence _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 

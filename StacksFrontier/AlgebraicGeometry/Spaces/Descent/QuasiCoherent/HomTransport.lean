@@ -31,15 +31,17 @@ only needs the condition at the kernel pair.
   morphisms along a surjective étale morphism, compatible at its kernel pair.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (M N : Modules.{u, u} B S hS A.obj A.property)
 
 /-- A morphism `g^*p^*M ⟶ g^*p^*N`, read as a morphism `v^*M ⟶ v^*N` for `v = g ≫ p`. -/
@@ -190,7 +192,7 @@ theorem pullbackComparisonNatIso_hom_app {P T : AlgebraicSpaces B S hS} (g : T �
 theorem descendsAlong_pullbackComparisonNatIso_iff {P T : AlgebraicSpaces B S hS} (g : T ⟶ P)
     (p : P ⟶ A) (v : T ⟶ A) (hv : g ≫ p = v)
     (φ : (modulePullback B S hS v).obj M ⟶ (modulePullback B S hS v).obj N) :
-    Functor.DescendsAlong (pullbackComparisonNatIso g p v hv) φ ↔
+    CategoryTheory.Functor.DescendsAlong (pullbackComparisonNatIso g p v hv) φ ↔
       ∃ ψ : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N,
         homTransport M N g hv ψ = φ := by
   refine exists_congr fun ψ => ?_
@@ -210,7 +212,7 @@ theorem canonicalComparison_hom_eq_pullbackComparison {P Y : AlgebraicSpaces B S
   rewrite [canonicalComparison_eq, pullbackComparison_hom_eq b u hab.symm M,
     pullbackComparison_rfl, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
     eqToIso.hom, Iso.symm_inv, Iso.app_hom]
-  exact comp₃_congr rfl rfl rfl
+  exact CategoryTheory.comp₃_congr rfl rfl rfl
 
 private theorem conj_eq_iff {C : Type*} [Category* C] {X₁ X₂ Y₁ Y₂ Z₁ Z₂ : C} (α : Z₁ ≅ X₁)
     (β : Z₁ ≅ Y₁) (α' : Z₂ ≅ X₂) (β' : Z₂ ≅ Y₂) (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂) :
@@ -287,3 +289,4 @@ theorem homTransport_injective {U Y : AlgebraicSpaces B S hS} (u : U ⟶ Y)
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

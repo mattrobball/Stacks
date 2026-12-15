@@ -60,11 +60,13 @@ cospan, with no comparison to build.
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁
 
@@ -75,17 +77,18 @@ functor to `T/X`, is the identity: the comparison is
 `CategoryTheory.Over.iteratedSliceBackward_forget`, whose value `Over.map (𝟙 X)` is the identity
 functor by `CategoryTheory.Over.mapId_eq`. -/
 lemma iteratedSliceBackward_forget_id (X : T) :
-    iteratedSliceBackward (Over.mk (𝟙 X)) ⋙ Over.forget (Over.mk (𝟙 X)) = 𝟭 (Over X) := by
+    Over.iteratedSliceBackward (Over.mk (𝟙 X)) ⋙ Over.forget (Over.mk (𝟙 X)) = 𝟭 (Over X) := by
   rw [Over.iteratedSliceBackward_forget]
   exact Over.mapId_eq _
 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The final object of the 2-category is represented by an algebraic space.** The site itself,
 with the identity as structure functor, is represented by the algebraic space of points of the
@@ -101,9 +104,9 @@ theorem isRepresentableByAlgebraicSpace_terminalCFG :
     isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS)))
   obtain ⟨e₀⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
     (p₁ := 𝟭 (BigFppfOver B S hS)) (p₂ := Over.forget (Over.mk (𝟙 (B.obj hS))))
-    Functor.isFiberedInGroupoids_id (Functor.IsFiberedInGroupoids.over_forget _)
+    CategoryTheory.Functor.isFiberedInGroupoids_id (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _)
     (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
-    (Over.iteratedSliceBackward_forget_id (B.obj hS))
+    (CategoryTheory.Over.iteratedSliceBackward_forget_id (B.obj hS))
     (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).isEquivalence_inverse
   exact ⟨F, hF, ⟨e₀.trans e⟩⟩
 
@@ -111,7 +114,7 @@ theorem isRepresentableByAlgebraicSpace_terminalCFG :
 category fibred in groupoids represented by an algebraic space over `S` is representable by
 algebraic spaces: both its source and its target are represented by algebraic spaces. -/
 theorem isRepresentableByAlgebraicSpaces_toTerminalCFG
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRepresentableByAlgebraicSpaces B S hS (toTerminalCFG B S hS 𝒳) :=
   isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
@@ -126,10 +129,10 @@ The product is the 2-fibre product over the final object, so this is Stacks 0300
 cospan of the two structure 1-morphisms, the second of which is representable by algebraic
 spaces by `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_toTerminalCFG`. -/
 theorem isRepresentableByAlgebraicSpace_product
-    (𝒳₁ 𝒳₂ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳₁ 𝒳₂ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳₁ : IsRepresentableByAlgebraicSpace B S hS 𝒳₁)
     (h𝒳₂ : IsRepresentableByAlgebraicSpace B S hS 𝒳₂) :
-    IsRepresentableByAlgebraicSpace B S hS (CatFiberedInGroupoids.product 𝒳₁ 𝒳₂) :=
+    IsRepresentableByAlgebraicSpace B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳₁ 𝒳₂) :=
   isRepresentableByAlgebraicSpace_twoFibreProduct B S hS (terminalCFG B S hS) 𝒳₁ 𝒳₂
     (toTerminalCFG B S hS 𝒳₁) (toTerminalCFG B S hS 𝒳₂)
     (isRepresentableByAlgebraicSpaces_toTerminalCFG B S hS 𝒳₂ h𝒳₂) h𝒳₁
@@ -137,3 +140,4 @@ theorem isRepresentableByAlgebraicSpace_product
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

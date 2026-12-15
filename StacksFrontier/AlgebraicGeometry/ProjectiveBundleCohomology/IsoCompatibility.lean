@@ -118,10 +118,10 @@ public theorem bundleTwistIso_psi (k : ℕ) :
 /-- **The map `R⁰π_* 𝒪_{𝐏(E)}(d) ⟶ R⁰π'_* 𝒪_{𝐏(E')}(d)` induced by `e`**: through `R⁰ = π_*`, the
 restriction of sections along `𝐏(E') ≅ 𝐏(E)` followed by the identification of the twists. -/
 public def higherDirectImageZeroMap (d : ℕ) :
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-        0).obj (D.algebra.piece (d : ℤ)) ⟶
-      ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase).rightDerivedPlus
-        0).obj (D'.algebra.piece (d : ℤ)) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase)
+        0)).obj (D.algebra.piece (d : ℤ)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase)
+        0)).obj (D'.algebra.piece (d : ℤ)) :=
   (Stacks.RightDerivedPlus.rightDerivedPlusZeroIso _).hom.app _ ≫
     bundleRestrictPushforward hfree hfree' e (D.algebra.piece (d : ℤ)) ≫
     (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E' hfree')).toBase).map

@@ -39,15 +39,17 @@ in degree zero (Stacks 0A3U). The source proves the statement through the ph she
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Descent of spaces-étale sheaves along a surjective proper morphism of algebraic spaces is
 fully faithful. -/
@@ -71,23 +73,23 @@ theorem nonempty_isLimit_unitFork_of_isProper_isSurjective {X Y : AlgebraicSpace
     (f : Y ⟶ X) (hs : IsSurjective B S hS f.hom) (hp : IsProper B S hS f.hom)
     (F : Sheaf (SpacesEtale.topology B S hS X) (Type (u + 1))) :
     Nonempty (IsLimit (Fork.ofι ((spacesEtalePseudofunctorAdjunction B S hS f).unit.app F)
-      ((Pseudofunctor.unit_comp_unitForkRestriction _ f (spacesChosenPullback B S hS f f)
+      ((CategoryTheory.Pseudofunctor.unit_comp_unitForkRestriction _ f (spacesChosenPullback B S hS f f)
           (spacesEtalePseudofunctorAdjunction B S hS f)
           (spacesEtalePseudofunctorAdjunction B S hS (spacesChosenPullback B S hS f f).p)
           (spacesChosenPullback B S hS f f).p₁ (spacesChosenPullback B S hS f f).hp₁ F).trans
-        (Pseudofunctor.unit_comp_unitForkRestriction _ f (spacesChosenPullback B S hS f f)
+        (CategoryTheory.Pseudofunctor.unit_comp_unitForkRestriction _ f (spacesChosenPullback B S hS f f)
           (spacesEtalePseudofunctorAdjunction B S hS f)
           (spacesEtalePseudofunctorAdjunction B S hS (spacesChosenPullback B S hS f f).p)
           (spacesChosenPullback B S hS f f).p₂ (spacesChosenPullback B S hS f f).hp₂ F).symm) :
-      Fork (Pseudofunctor.unitForkRestriction _ f (spacesChosenPullback B S hS f f)
+      Fork (CategoryTheory.Pseudofunctor.unitForkRestriction _ f (spacesChosenPullback B S hS f f)
           (spacesEtalePseudofunctorAdjunction B S hS f)
           (spacesEtalePseudofunctorAdjunction B S hS (spacesChosenPullback B S hS f f).p)
           (spacesChosenPullback B S hS f f).p₁ (spacesChosenPullback B S hS f f).hp₁ F)
-        (Pseudofunctor.unitForkRestriction _ f (spacesChosenPullback B S hS f f)
+        (CategoryTheory.Pseudofunctor.unitForkRestriction _ f (spacesChosenPullback B S hS f f)
           (spacesEtalePseudofunctorAdjunction B S hS f)
           (spacesEtalePseudofunctorAdjunction B S hS (spacesChosenPullback B S hS f f).p)
           (spacesChosenPullback B S hS f f).p₂ (spacesChosenPullback B S hS f f).hp₂ F))) :=
-  ⟨Pseudofunctor.isLimitUnitFork _ f (spacesChosenPullback B S hS f f)
+  ⟨CategoryTheory.Pseudofunctor.isLimitUnitFork _ f (spacesChosenPullback B S hS f f)
     (spacesEtalePseudofunctorAdjunction B S hS f)
     (spacesEtalePseudofunctorAdjunction B S hS (spacesChosenPullback B S hS f f).p)
     (fullyFaithful_toDescentData_of_isProper_isSurjective B S hS f hp hs) F⟩
@@ -95,3 +97,4 @@ theorem nonempty_isLimit_unitFork_of_isProper_isSurjective {X Y : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

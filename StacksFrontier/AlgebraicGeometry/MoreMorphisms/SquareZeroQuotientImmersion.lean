@@ -27,6 +27,7 @@ inclusion `I ≤ J` of ideals is defined by a square-zero ideal exactly when `J 
 * [Stacks Project, Tag 01QO](https://stacks.math.columbia.edu/tag/01QO)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -34,6 +35,7 @@ open CategoryTheory
 universe u
 
 namespace Ideal.Quotient
+open scoped _root_.Ideal _root_.Ideal.Quotient
 
 /-- The kernel of the comparison map `R ⧸ I → R ⧸ J` of quotients by nested ideals is the
 image of the larger ideal. -/
@@ -48,32 +50,33 @@ public theorem ker_factor {R : Type u} [CommRing R] {I J : Ideal R} (h : I ≤ J
 end Ideal.Quotient
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A power of the kernel ideal sheaf of a morphism into an affine scheme vanishes exactly
 when the corresponding power of the kernel of the induced map of global sections does. -/
-public theorem ker_pow_eq_bot_iff_of_isAffine {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y)
+public theorem ker_pow_eq_bot_iff_of_isAffine {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (n : ℕ) : f.ker ^ n = ⊥ ↔ (RingHom.ker f.appTop.hom) ^ n = ⊥ := by
-  rw [Scheme.ker_of_isAffine]
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
   constructor
   · intro h
-    simpa using congrArg (Scheme.IdealSheafData.equivOfIsAffine (X := Y)) h
+    simpa using congrArg (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := Y)) h
   · intro h
-    exact (Scheme.IdealSheafData.equivOfIsAffine (X := Y)).injective (by simpa using h)
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := Y)).injective (by simpa using h)
 
 /-- The global sections of a morphism of spectra are the ring map read through the canonical
 identifications. -/
 public theorem appTop_spec_map {A B : CommRingCat.{u}} (φ : A ⟶ B) :
-    (Spec.map φ).appTop = (Scheme.ΓSpecIso A).hom ≫ φ ≫ (Scheme.ΓSpecIso B).inv := by
-  rw [← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
+    (AlgebraicGeometry.Spec.map φ).appTop = (AlgebraicGeometry.Scheme.ΓSpecIso A).hom ≫ φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv := by
+  rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
     Category.comp_id]
 
 /-- The kernel of the map of global sections of a morphism of spectra is the kernel of the
 ring map, pulled back along the canonical identification of the source. -/
 public theorem ker_appTop_spec_map {A B : CommRingCat.{u}} (φ : A ⟶ B) :
-    RingHom.ker (Spec.map φ).appTop.hom =
-      Ideal.comap (Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom) := by
-  have hinj : Function.Injective (Scheme.ΓSpecIso B).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso B).inv).1
+    RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom =
+      Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom) := by
+  have hinj : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso B).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso B).inv).1
   ext x
   rw [appTop_spec_map]
   simp only [RingHom.mem_ker, Ideal.mem_comap, CommRingCat.hom_comp, RingHom.coe_comp,
@@ -83,23 +86,23 @@ public theorem ker_appTop_spec_map {A B : CommRingCat.{u}} (φ : A ⟶ B) :
 /-- A power of the kernel ideal sheaf of a morphism of spectra vanishes exactly when the
 corresponding power of the kernel of the ring map does. -/
 public theorem ker_pow_spec_map_eq_bot_iff {A B : CommRingCat.{u}} (φ : A ⟶ B) (n : ℕ) :
-    (Spec.map φ).ker ^ n = ⊥ ↔ (RingHom.ker φ.hom) ^ n = ⊥ := by
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso A).hom.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso A).hom).2
-  have hker : RingHom.ker (Scheme.ΓSpecIso A).hom.hom = ⊥ :=
+    (AlgebraicGeometry.Spec.map φ).ker ^ n = ⊥ ↔ (RingHom.ker φ.hom) ^ n = ⊥ := by
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso A).hom).2
+  have hker : RingHom.ker (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom = ⊥ :=
     (RingHom.injective_iff_ker_eq_bot _).mp
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso A).hom).1
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso A).hom).1
   rw [ker_pow_eq_bot_iff_of_isAffine, ker_appTop_spec_map]
-  have key : Ideal.map (Scheme.ΓSpecIso A).hom.hom
-      ((Ideal.comap (Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom)) ^ n) =
+  have key : Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom
+      ((Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom)) ^ n) =
       (RingHom.ker φ.hom) ^ n := by
     rw [Ideal.map_pow, Ideal.map_comap_of_surjective _ hsurj]
   constructor
   · intro hb
     rw [← key, hb, Ideal.map_bot]
   · intro hb
-    have hz : Ideal.map (Scheme.ΓSpecIso A).hom.hom
-        ((Ideal.comap (Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom)) ^ n) = ⊥ := by
+    have hz : Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom
+        ((Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso A).hom.hom (RingHom.ker φ.hom)) ^ n) = ⊥ := by
       rw [key, hb]
     rw [Ideal.map_eq_bot_iff_le_ker, hker, le_bot_iff] at hz
     exact hz
@@ -108,15 +111,15 @@ public theorem ker_pow_spec_map_eq_bot_iff {A B : CommRingCat.{u}} (φ : A ⟶ B
 closed immersion. -/
 public theorem isClosedImmersion_spec_map_quotientFactor {R : Type u} [CommRing R]
     {I J : Ideal R} (h : I ≤ J) :
-    IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) :=
-  IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective h)
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective h)
 
 /-- **The comparison morphism of quotients by nested ideals is defined by a square-zero ideal
 when the larger ideal has square inside the smaller one.** Its kernel ideal sheaf is the image
 of `J` in `R ⧸ I`, whose square is the image of `J ^ 2`. -/
 public theorem ker_sq_spec_map_quotientFactor_eq_bot {R : Type u} [CommRing R]
     {I J : Ideal R} (h : I ≤ J) (hsq : J ^ 2 ≤ I) :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).ker ^ 2 = ⊥ := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).ker ^ 2 = ⊥ := by
   rw [ker_pow_spec_map_eq_bot_iff]
   have hker : RingHom.ker (CommRingCat.ofHom (Ideal.Quotient.factor h)).hom =
       J.map (Ideal.Quotient.mk I) := Ideal.Quotient.ker_factor h
@@ -126,3 +129,4 @@ public theorem ker_sq_spec_map_quotientFactor_eq_bot {R : Type u} [CommRing R]
 end AlgebraicGeometry
 
 end
+end Stacks

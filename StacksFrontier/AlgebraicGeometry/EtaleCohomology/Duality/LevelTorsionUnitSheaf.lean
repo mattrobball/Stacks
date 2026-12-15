@@ -35,7 +35,7 @@ section Torsion
 variable (X : Scheme.{u}) {N d e : ℕ} (hde : d * e = N)
 
 /-- **`ℤ/e_X ↪ ℤ/N_X`, `x ↦ d x`, is the `e`-torsion of `ℤ/N_X`**, for `N = d e`. -/
-theorem isTorsionKernel_inclusion [NeZero N] : IsTorsionKernel e (inclusion X hde) := by
+theorem isTorsionKernel_inclusion [NeZero N] : CategoryTheory.Abelian.IsTorsionKernel e (inclusion X hde) := by
   have hed : e * d = N := (mul_comm e d).trans hde
   have hS := inclusionShortComplex_shortExact X hde
   have hS' := inclusionShortComplex_shortExact X hed

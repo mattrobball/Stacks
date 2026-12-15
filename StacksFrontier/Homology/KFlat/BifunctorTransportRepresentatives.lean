@@ -53,12 +53,14 @@ cross between them; the bare lemmas are applied by `exact`, whose unification ru
 transparency.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped CategoryTheory.Prod
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 section Uncurry
 
@@ -488,3 +490,4 @@ end Prod
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

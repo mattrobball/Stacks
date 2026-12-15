@@ -48,9 +48,11 @@ is the given one.
 * [Stacks Project, Tag 01TX](https://stacks.math.columbia.edu/tag/01TX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -59,8 +61,8 @@ universe u
 /-- **The spectrum of a ring with a point has a closed point.** A point of the spectrum makes the
 ring nontrivial, a nontrivial ring has a maximal ideal, and the maximal ideals are exactly the
 closed points of the spectrum. -/
-theorem exists_isClosed_singleton_of_nonempty_spec (R : CommRingCat.{u}) (x : Spec R) :
-    ∃ y : Spec R, IsClosed ({y} : Set (Spec R)) := by
+theorem exists_isClosed_singleton_of_nonempty_spec (R : CommRingCat.{u}) (x : AlgebraicGeometry.Spec R) :
+    ∃ y : AlgebraicGeometry.Spec R, IsClosed ({y} : Set (AlgebraicGeometry.Spec R)) := by
   have : Nontrivial R := PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨x⟩
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (α := R)
   exact ⟨⟨m, hm.isPrime⟩, (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr hm⟩
@@ -74,23 +76,24 @@ of finite type; over a locally Noetherian target this is local finite presentati
 **Stacks 01TX**. Composing with the open immersion of the affine open preserves both being a
 monomorphism and being locally of finite presentation. -/
 theorem exists_mono_locallyOfFinitePresentation_from_spec_isField
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
-    ∃ (R : CommRingCat.{u}) (g : Spec R ⟶ X),
-      IsField R ∧ Mono g ∧ LocallyOfFinitePresentation g := by
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
+    ∃ (R : CommRingCat.{u}) (g : AlgebraicGeometry.Spec R ⟶ X),
+      IsField R ∧ Mono g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g := by
   obtain ⟨y, -⟩ := X.affineOpenCover.covers x
-  have hnoeth : IsLocallyNoetherian
-      (Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))) :=
-    isLocallyNoetherian_of_isOpenImmersion (X.affineOpenCover.f (X.affineOpenCover.idx x))
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian
+      (AlgebraicGeometry.Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (X.affineOpenCover.f (X.affineOpenCover.idx x))
   obtain ⟨p, hp⟩ := exists_isClosed_singleton_of_nonempty_spec
     (X.affineOpenCover.X (X.affineOpenCover.idx x)) y
-  have hci : IsClosedImmersion
-      ((Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).fromSpecResidueField p) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hp
-  exact ⟨(Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).residueField p,
-    (Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).fromSpecResidueField p ≫
+  have hci : AlgebraicGeometry.IsClosedImmersion
+      ((AlgebraicGeometry.Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).fromSpecResidueField p) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hp
+  exact ⟨(AlgebraicGeometry.Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).residueField p,
+    (AlgebraicGeometry.Spec (X.affineOpenCover.X (X.affineOpenCover.idx x))).fromSpecResidueField p ≫
       X.affineOpenCover.f (X.affineOpenCover.idx x),
     Field.toIsField _, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,18 +47,20 @@ successive quotients are such direct images.
 * [Stacks Project, Tag 07UR](https://stacks.math.columbia.edu/tag/07UR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Coherence of a module on an algebraic space is invariant under isomorphism: both of its
 two clauses are, by `SheafOfModules.IsQuasicoherentOnSite.of_iso` and
@@ -93,7 +95,7 @@ abbrev closedSubfunctorι {Z : Subfunctor X.obj} (hZ : IsClosedSubspace B S hS Z
 `AlgebraicGeometry.Space.IsClosedSubspace` this is the shape in which Stacks 07UQ, 07UR, 07US
 and 08AN speak of a "reduced closed subspace `Z ⊆ X` with `|Z|` irreducible". -/
 abbrev IsReducedIrreducible (Z : Subfunctor X.obj) : Prop :=
-  HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : Scheme.{u} => IsReduced Y) ∧
+  HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
     @IrreducibleSpace (points B S hS Z.toFunctor) (pointTopology B S hS Z.toFunctor)
 
 /-- **The conclusion of Stacks 07UR for one module.**  The module `M` on the algebraic space
@@ -201,3 +203,4 @@ theorem property_of_forall_hasIdealDevissage (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

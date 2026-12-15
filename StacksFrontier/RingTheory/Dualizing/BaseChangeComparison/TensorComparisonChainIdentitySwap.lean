@@ -37,7 +37,8 @@ that identification does not finish either.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -182,3 +183,4 @@ theorem chainIdentity_piece₃ (K : CochainComplex (ModuleCat.{max v uR uA uRp} 
     algebraMap_tensorProduct_comp_right K a u k
 
 end Dualizing
+end Stacks

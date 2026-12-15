@@ -82,13 +82,15 @@ formal smoothness, which is [Stacks Project, Tag 06CM] on affine opens.
 * [Stacks Project, Tag 0D0F](https://stacks.math.columbia.edu/tag/0D0F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Faithfully flat descent of affine-local formal smoothness -/
 
@@ -107,7 +109,7 @@ smoothness of ring maps being so. -/
 private instance formallySmoothAffineLocally_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
       (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) :=
-  HasRingHomProperty.isStableUnderBaseChange
+  AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange
     (P := @Stacks.Smooth.FormallySmoothAffineLocally.{u})
     RingHom.FormallySmooth.isStableUnderBaseChange
 
@@ -115,8 +117,8 @@ private instance formallySmoothAffineLocally_isStableUnderBaseChange :
 quasi-compact morphisms, by **Stacks 06CM** on sections over affine opens. -/
 instance formallySmoothAffineLocally_descendsAlong_surjective_inf_flat_inf_quasiCompact :
     MorphismProperty.DescendsAlong (@Stacks.Smooth.FormallySmoothAffineLocally.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
-  HasRingHomProperty.descendsAlong_flat formallySmooth_codescendsAlong_faithfullyFlat
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) :=
+  AlgebraicGeometry.HasRingHomProperty.descendsAlong_flat formallySmooth_codescendsAlong_faithfullyFlat
 
 /-- Affine-local formal smoothness of morphisms of schemes — condition (3) of
 [Stacks Project, Tag 0D0F] — is local on the base for the fpqc topology.
@@ -127,9 +129,9 @@ affine-local description by a ring-map property, and descent along surjective fl
 morphisms, which is **Stacks 06CM**. -/
 theorem formallySmoothAffineLocally_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget (@Stacks.Smooth.FormallySmoothAffineLocally.{u})
-      Scheme.fpqcPrecoverage :=
-  have : IsZariskiLocalAtTarget (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@Stacks.Smooth.FormallySmoothAffineLocally.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
       (P := @Stacks.Smooth.FormallySmoothAffineLocally.{u})
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
     (@Stacks.Smooth.FormallySmoothAffineLocally.{u})
@@ -147,7 +149,7 @@ problem for the base change of `f` along the point of the target classified by t
 over `T'`: the section over `T` and the morphism `i` make up a point of the fibre product over
 `T`, and the identity of `T'` is the point of `T'` it has to lift over. -/
 @[ega "IV 17.1.3" "(iii), special case"]
-theorem formallySmooth_iff_affine_pullback (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallySmooth_iff_affine_pullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     formallySmoothProperty B S hS f ↔
       ∀ (T : BigAffineFppf B S hS)
@@ -166,7 +168,7 @@ theorem formallySmooth_iff_affine_pullback (B : BigFppfSite.{u}) (S : Scheme.{u}
       apply yonedaEquiv.injective
       simpa [b, yonedaEquiv_apply] using hxy.symm
     let sqh := (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback f g)).flip
-    let xmap : yoneda.obj T ⟶ (pullback f g).obj :=
+    let xmap : yoneda.obj T ⟶ (Limits.pullback f g).obj :=
       sqh.lift (yoneda.map iAff) (yonedaEquiv.symm x) hcompat
     have xmap_snd : xmap ≫ (pullback.snd f g).hom = yoneda.map iAff := sqh.lift_fst _ _ _
     have xmap_fst : xmap ≫ (pullback.fst f g).hom = yonedaEquiv.symm x := sqh.lift_snd _ _ _
@@ -182,14 +184,14 @@ theorem formallySmooth_iff_affine_pullback (B : BigFppfSite.{u}) (S : Scheme.{u}
     refine ⟨z', ?_, ?_⟩
     · calc
         X.obj.map i.op z' = (pullback.fst f g).hom.app (Opposite.op T)
-            ((pullback f g).obj.map i.op z) :=
+            ((Limits.pullback f g).obj.map i.op z) :=
           (NatTrans.naturality_apply (pullback.fst f g).hom i.op z).symm
         _ = (pullback.fst f g).hom.app (Opposite.op T) xP := congrArg _ hz.1
         _ = x := by
           change yonedaEquiv (xmap ≫ (pullback.fst f g).hom) = x
           rw [xmap_fst, Equiv.apply_symm_apply]
     · have hc := congrArg
-        (fun k : (pullback f g).obj ⟶ Y.obj => k.app (Opposite.op T') z) sqh.w
+        (fun k : (Limits.pullback f g).obj ⟶ Y.obj => k.app (Opposite.op T') z) sqh.w
       have hc' : f.hom.app (Opposite.op T') z' =
           g.hom.app (Opposite.op T') ((pullback.snd f g).hom.app (Opposite.op T') z) := by
         simpa only [z', NatTrans.comp_app, ConcreteCategory.comp_apply] using hc.symm
@@ -203,10 +205,10 @@ theorem formallySmooth_iff_affine_pullback (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- The identity of a representable presheaf is étale in the sense of the relative property
 `MorphismProperty.presheaf`. -/
-private theorem presheaf_id_etale (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem presheaf_id_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) := by
   refine presheaf_id_of_iso B S hS _ ?_ V
   intro A C e he
@@ -220,11 +222,11 @@ The chart of the source of the base change is the fibre product of the given cha
 is again étale, and the square it makes up with the identity chart of `V'` is a square of étale
 charts of the base change; the forward implication of Tag 061K in its affine-open reading applies
 to it. -/
-private theorem formallySmoothAffineLocally_chartBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem formallySmoothAffineLocally_chartBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : AlgebraicSpaces B S hS} {U V V' : BigFppfOver B S hS}
     (f : X ⟶ schemeSpace V) (p : yoneda.obj U ⟶ X.obj)
     (hpEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (h : U ⟶ V) (hh : yoneda.map h = p ≫ f.hom) (k : V' ⟶ V)
     (hf : FormallySmooth (pullback.snd f (schemeSpaceMap k)).hom) :
@@ -232,11 +234,11 @@ private theorem formallySmoothAffineLocally_chartBaseChange (B : BigFppfSite.{u}
       (pullback.snd ((BigFppfOver.toScheme B S hS).map h)
         ((BigFppfOver.toScheme B S hS).map k)) := by
   let q := BigFppfOver.toScheme B S hS
-  let W := pullback h k
+  let W := Limits.pullback h k
   let r : W ⟶ U := pullback.fst h k
   let s : W ⟶ V' := pullback.snd h k
   let g' := schemeSpaceMap (B := B) (S := S) (hS := hS) k
-  let X' := pullback f g'
+  let X' := Limits.pullback f g'
   have sq : IsPullback (pullback.fst f g') (pullback.snd f g') f g' :=
     IsPullback.of_hasPullback f g'
   have sqh := AlgebraicSpaces.isPullback_hom B S hS sq
@@ -258,20 +260,20 @@ private theorem formallySmoothAffineLocally_chartBaseChange (B : BigFppfSite.{u}
   have sqAtlas : IsPullback pp (yoneda.map r) (pullback.fst f g').hom p :=
     outer.of_right pp_fst sqh.flip
   have hEbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) q).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).IsStableUnderBaseChange :=
     ⟨by
       intro A C C' D a c a' c' sqq hc
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})) (sqq.map q) hc⟩
+        (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (sqq.map q) hc⟩
   have hEbc' : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       q).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hppEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) q).presheaf pp :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).presheaf pp :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) q).presheaf)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).presheaf)
       sqAtlas.flip hpEtale
   have hW : Stacks.Smooth.FormallySmoothAffineLocally (q.map s) :=
     holdsOnEveryEtaleChart_formallySmoothAffineLocally (B := B) (S := S) (hS := hS) hf
@@ -303,7 +305,7 @@ It holds for every big fppf site and every base scheme, by
 `AlgebraicGeometry.Space.formallySmoothEtaleChartDescent`, a consequence of
 `AlgebraicGeometry.Space.formallySmooth_tfae_etaleCharts`. The converse implication, in the same
 reading, is `AlgebraicGeometry.Space.holdsOnSurjectiveEtaleChart_formallySmoothAffineLocally`. -/
-class FormallySmoothEtaleChartDescent (B : BigFppfSite.{u}) (S : Scheme.{u})
+class FormallySmoothEtaleChartDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop where
   /-- Formal smoothness from one surjective étale chart square carrying affine-local formal
   smoothness. -/
@@ -321,11 +323,11 @@ of the site descends along an fpqc presieve of affine objects.
 A surjective étale chart of the source turns the assertion into affine-local formal smoothness of
 a morphism of schemes, which is fpqc local on the base; the base changes it needs are supplied by
 `AlgebraicGeometry.Space.formallySmoothAffineLocally_chartBaseChange`. -/
-private theorem formallySmooth_of_affineFpqcPresieve (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem formallySmooth_of_affineFpqcPresieve (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hchart : FormallySmoothEtaleChartDescent B S hS)
     (T : BigAffineFppf B S hS) (R : Presieve T)
     (hR : R.map (BigAffineFppf.toScheme B S hS) ∈
-      Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T))
     (X : AlgebraicSpaces B S hS)
     (f : X ⟶ schemeSpace ((BigAffineFppf.inclusion B S hS).obj T))
     (hf : ∀ {T' : BigAffineFppf B S hS} (g : T' ⟶ T), R g →
@@ -365,7 +367,7 @@ condition of Stacks 03MQ supplies a finite family of affine objects covering it 
 given covering, and `AlgebraicGeometry.Space.formallySmooth_of_affineFpqcPresieve` descends along
 that family. -/
 theorem formallySmooth_isLocalAtTarget_fpqc_of_chartDescent (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (hchart : FormallySmoothEtaleChartDescent B S hS) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hchart : FormallySmoothEtaleChartDescent B S hS) :
     (formallySmoothProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) := by
   refine MorphismProperty.IsLocalAtTarget.mk_of_iff
@@ -382,7 +384,7 @@ theorem formallySmooth_isLocalAtTarget_fpqc_of_chartDescent (B : BigFppfSite.{u}
     intro T gT
     obtain ⟨W, hfinite, hWcover, href⟩ := hfpqc.2 T gT.hom
     apply formallySmooth_of_affineFpqcPresieve B S hS hchart T W.presieve₀ hWcover
-      (pullback f gT) (pullback.snd f gT)
+      (Limits.pullback f gT) (pullback.snd f gT)
     intro T' k hk
     rcases hk with ⟨j⟩
     obtain ⟨i, a, ha⟩ := href j
@@ -392,7 +394,7 @@ theorem formallySmooth_isLocalAtTarget_fpqc_of_chartDescent (B : BigFppfSite.{u}
     have hcomm : a' ≫ gi i = k' ≫ gT := by
       apply ObjectProperty.hom_ext
       exact ha
-    exact MorphismProperty.pullbackSnd_of_comm (formallySmoothProperty B S hS) f (gi i) gT a' k'
+    exact CategoryTheory.MorphismProperty.pullbackSnd_of_comm (formallySmoothProperty B S hS) f (gi i) gT a' k'
       hcomm (hlocal (g := gi i) (Presieve.ofArrows.mk i))
 
 /-- Formal smoothness of morphisms of algebraic spaces over `S` is local on the base for the fpqc
@@ -400,7 +402,7 @@ topology of Stacks 03YH, as an instance found through
 `AlgebraicGeometry.Space.FormallySmoothEtaleChartDescent`; that class always holds
 (`AlgebraicGeometry.Space.formallySmoothEtaleChartDescent`). Stacks 06CS is
 `AlgebraicGeometry.Space.formallySmooth_isLocalAtTarget_fpqc'`. -/
-instance formallySmooth_isLocalAtTarget_fpqc (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance formallySmooth_isLocalAtTarget_fpqc (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) [hchart : FormallySmoothEtaleChartDescent B S hS] :
     (formallySmoothProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
@@ -409,3 +411,4 @@ instance formallySmooth_isLocalAtTarget_fpqc (B : BigFppfSite.{u}) (S : Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

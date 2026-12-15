@@ -85,22 +85,24 @@ it.
 * [Stacks Project, Tag 041E](https://stacks.math.columbia.edu/tag/041E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ X.obj)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
 
@@ -112,7 +114,7 @@ variable (V : SmallEtale B S hS X.obj)
     (𝓙 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (chartSpace B S hS X V).obj (chartSpace B S hS X V).property).O))).Submodule)
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hJcart : IsCartesianOnAffineCharts 𝓙.toSheafOfModules)
     (hwV : IdealPowerMultipleCompatible B S hS
       (modulePullback B S hS (chartToSpace B S hS X V)) 𝓘 𝓙)
@@ -230,7 +232,7 @@ variable {I : Type v} (U : I → SmallEtale B S hS X.obj)
     (𝓘' : ∀ i, (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (chartSpace B S hS X (U i)).obj (chartSpace B S hS X (U i)).property).O))).Submodule)
-    (hU : ∀ i, IsAffine (chartScheme (U i)))
+    (hU : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (U i)))
     (hIcart' : ∀ i, IsCartesianOnAffineCharts (𝓘' i).toSheafOfModules)
     (hw : ∀ i, IdealPowerMultipleCompatible B S hS
       (modulePullback B S hS (chartToSpace B S hS X (U i))) 𝓘 (𝓘' i))
@@ -313,3 +315,4 @@ theorem exact_iff_forall_exact_coherentAdicRestrictToChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

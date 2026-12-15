@@ -91,7 +91,7 @@ namespace Stacks.CategoryHomology
 
 universe w v u u' w'
 
-open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp
+open _root_.HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp
 
 section CochainResolutions
 
@@ -113,7 +113,7 @@ def resolutionHomologyIso {D : Type v} [SmallCategory D]
     ((((colim : (Dᵒᵖ ⥤ AddCommGrpCat.{w'}) ⥤ _).mapHomologicalComplex
         (ComplexShape.down ℕ)).obj (ProjectiveResolution.of F).complex).extendHomologyIso
       ComplexShape.embeddingDownNat (by simp)).symm ≪≫
-    homologyMapIso (mapHomologicalComplexExtendIso colim (ProjectiveResolution.of F).complex
+    homologyMapIso (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim (ProjectiveResolution.of F).complex
       ComplexShape.embeddingDownNat) (-(n : ℤ))
 
 omit [EnoughProjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' w})]
@@ -125,19 +125,19 @@ theorem extendMap_colimitRestrictionPreComplex (f : C' ⥤ C)
     (ψ : X' ⟶ ((presheafRestriction.{u, u', w} f).mapHomologicalComplex _).obj X) :
     extendMap (((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' w}) ⥤ _).mapHomologicalComplex _).map ψ ≫
         colimitRestrictionPreComplex.{u, u', w} f X) ComplexShape.embeddingDownNat =
-      (mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom ≫
+      (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom ≫
         ((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' w}) ⥤ _).mapHomologicalComplex _).map
           (extendMap ψ ComplexShape.embeddingDownNat ≫
-            (mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
+            (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
               ComplexShape.embeddingDownNat).hom) ≫
         (NatTrans.mapHomologicalComplex (colimitRestrictionPre.{u, u', w} f)
           (ComplexShape.up ℤ)).app (X.extend ComplexShape.embeddingDownNat) ≫
-        (mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv := by
+        (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv := by
   rw [← Category.assoc, ← Category.assoc, Iso.eq_comp_inv]
   refine HomologicalComplex.hom_ext _ _ fun i' => ?_
   by_cases h : ∃ a, ComplexShape.embeddingDownNat.f a = i'
   · obtain ⟨a, rfl⟩ := h
-    simp only [comp_f, extendMap_f _ _ rfl, mapHomologicalComplexExtendIso_hom_f _ _ _ rfl,
+    simp only [comp_f, extendMap_f _ _ rfl, Stacks.HomologicalComplex.mapHomologicalComplexExtendIso_hom_f _ _ _ rfl,
       Functor.mapHomologicalComplex_map_f, NatTrans.mapHomologicalComplex_app_f,
       colimitRestrictionPre_app, Category.assoc, Iso.inv_hom_id_assoc]
     congr 1
@@ -161,26 +161,26 @@ theorem homologyMap_colimitRestrictionPreComplex_eq_extend (f : C' ⥤ C)
         colimitRestrictionPreComplex.{u, u', w} f X) n =
       (((colim.mapHomologicalComplex (ComplexShape.down ℕ)).obj X').extendHomologyIso
           ComplexShape.embeddingDownNat (by simp)).inv ≫
-        homologyMap (mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom
+        homologyMap (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom
           (-(n : ℤ)) ≫
         homologyMap (((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' w}) ⥤ _).mapHomologicalComplex
             (ComplexShape.up ℤ)).map (extendMap ψ ComplexShape.embeddingDownNat ≫
-              (mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
+              (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
                 ComplexShape.embeddingDownNat).hom) ≫
           (NatTrans.mapHomologicalComplex (colimitRestrictionPre.{u, u', w} f)
             (ComplexShape.up ℤ)).app (X.extend ComplexShape.embeddingDownNat)) (-(n : ℤ)) ≫
-        homologyMap (mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv
+        homologyMap (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv
           (-(n : ℤ)) ≫
         (((colim.mapHomologicalComplex (ComplexShape.down ℕ)).obj X).extendHomologyIso
           ComplexShape.embeddingDownNat (by simp)).hom := by
-  have hext : ((mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom ≫
+  have hext : ((Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X' ComplexShape.embeddingDownNat).hom ≫
       (((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' w}) ⥤ _).mapHomologicalComplex
             (ComplexShape.up ℤ)).map (extendMap ψ ComplexShape.embeddingDownNat ≫
-              (mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
+              (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso (presheafRestriction.{u, u', w} f) X
                 ComplexShape.embeddingDownNat).hom) ≫
           (NatTrans.mapHomologicalComplex (colimitRestrictionPre.{u, u', w} f)
             (ComplexShape.up ℤ)).app (X.extend ComplexShape.embeddingDownNat))) ≫
-        (mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv =
+        (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso colim X ComplexShape.embeddingDownNat).inv =
       extendMap (((colim : (C'ᵒᵖ ⥤ AddCommGrpCat.{max u u' w}) ⥤ _).mapHomologicalComplex _).map ψ ≫
         colimitRestrictionPreComplex.{u, u', w} f X) ComplexShape.embeddingDownNat := by
     rw [extendMap_colimitRestrictionPreComplex.{w} f ψ]
@@ -195,7 +195,7 @@ theorem homologyMapAux_eq_resolutionHomologyIso (f : C' ⥤ C)
     (ψ : (ProjectiveResolution.of F').complex ⟶
       ((presheafRestriction.{u, u', w} f).mapHomologicalComplex (ComplexShape.down ℕ)).obj
         (ProjectiveResolution.of F).complex)
-    (hψ : ψ ≫ (presheafRestriction.{u, u', w} f).mapAugmentation (ProjectiveResolution.of F).π =
+    (hψ : ψ ≫ (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', w} f) (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F').π ≫ (ChainComplex.single₀ _).map t) :
     homologyMapAux.{u, u', w} f t n =
       (resolutionHomologyIso F' n).hom ≫
@@ -436,7 +436,7 @@ theorem colimitLowerShriekIso_hom_app_comp
     (colimit.ι_pre_assoc _ _ _ _)).trans (congrArg (_ ≫ ·)
       (ι_colimitLowerShriekIso_hom hJ A hK q adj X _)))).symm
   have key := congrArg (fun g => g.hom.app c)
-    (Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp adjG adj adj' e
+    (CategoryTheory.Adjunction.homEquiv_leftAdjointCompIso_inv_app_comp adjG adj adj' e
       ((adjG.homEquiv _ _).symm φ))
   rw [Equiv.apply_symm_apply, Adjunction.homEquiv_unit, Adjunction.homEquiv_counit] at key
   simp [he] at key
@@ -531,7 +531,7 @@ attribute [local instance] Stacks.ChaoticSite.comp_p_isContinuous
 
 section PresheafLift
 
-open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
+open _root_.HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
 
 variable {C : Type u} {C' : Type u'} [SmallCategory C] [SmallCategory C'] (f : C' ⥤ C)
   (B : CommRingCat.{max w u u'})
@@ -561,19 +561,19 @@ abbrev presheafLift
   have : (presheafRestriction.{u, u', w} (functorSituation.{w} C C' f B).u).PreservesHomology :=
     inferInstance
   have := (ProjectiveResolution.of F.obj).quasiIso
-  have := Functor.quasiIso_mapAugmentation
+  have := CategoryTheory.Functor.quasiIso_mapAugmentation
     (presheafRestriction.{u, u', w} (functorSituation.{w} C C' f B).u)
     (ProjectiveResolution.of F.obj).π
-  ProjectiveResolution.lift' (Z := (presheafRestriction.{u, u', w}
+  CategoryTheory.ProjectiveResolution.lift' (Z := (presheafRestriction.{u, u', w}
       (functorSituation.{w} C C' f B).u).obj F.obj) t.hom (ProjectiveResolution.of F'.obj)
-    ((presheafRestriction.{u, u', w} (functorSituation.{w} C C' f B).u).mapAugmentation
-      (ProjectiveResolution.of F.obj).π)
+    ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', w} (functorSituation.{w} C C' f B).u)
+      (ProjectiveResolution.of F.obj).π))
 
 end PresheafLift
 
 section Resolutions
 
-open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
+open _root_.HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
 
 variable {C : Type u} {C' : Type u'} [SmallCategory C] [SmallCategory C'] (f : C' ⥤ C)
   (B : CommRingCat.{max w u u'})
@@ -713,7 +713,7 @@ theorem liftCondition_sheafLift
     (presheafRestriction.{u, u', w} (functorSituation.{w} C C' f B).u)
     (F := F.obj) (F' := F'.obj) t.hom
     (ProjectiveResolution.of F'.obj) (ProjectiveResolution.of F.obj) (presheafLift f B t)
-    (ProjectiveResolution.lift'_commutes _ _ _)
+    (CategoryTheory.ProjectiveResolution.lift'_commutes _ _ _)
   unfold LiftCondition at h ⊢
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   by_cases hi0 : i = 0
@@ -920,7 +920,7 @@ attribute [local instance] Stacks.ChaoticSite.totalSheafEquiv_inverse_additive
 
 section Bridge
 
-open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
+open _root_.HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
 
 variable {C : Type u} {C' : Type u'} [SmallCategory C] [SmallCategory C'] (f : C' ⥤ C)
   (B : CommRingCat.{max w u u'})
@@ -1063,7 +1063,7 @@ theorem map_homologyFunctor_map_resolutionLowerShriekMap
       (colimitLowerShriekComplexIso_hom_resolutionLowerShriekMap f B t) _) _ _ _
     (homologyMapAux_eq_resolutionHomologyIso.{w} (functorSituation.{w} C C' f B).u t.hom n
         (presheafLift f B t)
-      (ProjectiveResolution.lift'_commutes _ _ _))
+      (CategoryTheory.ProjectiveResolution.lift'_commutes _ _ _))
 
 end Generic
 

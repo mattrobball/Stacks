@@ -47,9 +47,10 @@ is the projection just discussed.
 * [Stacks Project, Tag 02WZ](https://stacks.math.columbia.edu/tag/02WZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -134,3 +135,4 @@ theorem isAbsolutelyQuasiSeparated_of_presentation (hZ : B.Contains (⊤_ Scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

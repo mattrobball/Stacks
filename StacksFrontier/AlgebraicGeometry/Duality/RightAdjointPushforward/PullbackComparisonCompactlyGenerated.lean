@@ -46,7 +46,7 @@ Noetherian schemes this gives the isomorphism `Lf^*K ⊗ᴸ f^×𝒪_Y ⟶ f^×K
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -151,7 +151,7 @@ the shift.** If the two sides of the comparison map are exact and commute with d
 functors of `K`, and the comparison map is invertible at every shift of every member of a
 compact generating family, then it is invertible at every `K`. -/
 theorem isIso_compareWithPullbackTensor_of_forall_shift {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hτ : ∀ (i : ι) (n : ℤ), IsIso (compareWithPullbackTensor f hpush α adj ((E i)⟦n⟧) L))
@@ -175,7 +175,7 @@ theorem isIso_compareWithPullbackTensor_of_isCompactlyGenerated
         ((quasiCoherentDerivedTensorIsoCurriedTensor X).inv.app
           ((quasiCoherentDerivedPullback' f).obj Q)).app
           ((quasiCoherentDerivedPullback' f).obj P)) {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hdual : ∀ (i : ι) (n : ℤ), Nonempty (HasRightDual ((E i)⟦n⟧)))
@@ -193,17 +193,17 @@ theorem isIso_compareWithPullbackTensor_of_isCompactlyGenerated
 of whose shifts are dualizable. -/
 private theorem exists_compactGenerating_family_hasRightDual (Y : Scheme.{u}) [CompactSpace Y]
     [QuasiSeparatedSpace Y] :
-    ∃ (ι : Type u) (E : ι → quasiCoherentDerivedCategory Y), (∀ i, IsCompactObject.{u} (E i)) ∧
+    ∃ (ι : Type u) (E : ι → quasiCoherentDerivedCategory Y), (∀ i, CategoryTheory.IsCompactObject.{u} (E i)) ∧
       (∀ Z : quasiCoherentDerivedCategory Y,
         ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z) ∧
       ∀ (i : ι) (n : ℤ), Nonempty (HasRightDual ((E i)⟦n⟧)) := by
   obtain ⟨ι, E, hEc, hE⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
-  have : ObjectProperty.IsTriangulated (IsCompactObject.{u, _, _}
+  have : ObjectProperty.IsTriangulated (CategoryTheory.IsCompactObject.{u, _, _}
       (C := quasiCoherentDerivedCategory Y)) :=
-    (isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
+    (CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
       (D := quasiCoherentDerivedCategory Y)).2.1
   exact ⟨ι, E, hEc, hE, fun i n => nonempty_hasRightDual_subcategory_of_isCompactObject _
-    (ObjectProperty.le_shift (IsCompactObject.{u, _, _}
+    (ObjectProperty.le_shift (CategoryTheory.IsCompactObject.{u, _, _}
       (C := quasiCoherentDerivedCategory Y)) n _ (hEc i))⟩
 
 /-- **The dévissage over a quasi-compact quasi-separated base.** As
@@ -253,7 +253,7 @@ end Comparison
 
 section PerfectProper
 
-variable [IsNoetherian X] [IsNoetherian Y] [Perfect f] [IsProper f]
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.Perfect f] [IsProper f]
   [∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
     IsIso (projectionFormulaMap f hpush α E K)]
   (ρ : (quasiCoherentDerivedTensor Y).flip.obj (derivedStructureSheaf Y) ≅ 𝟭 _)
@@ -280,7 +280,7 @@ theorem isIso_twistedInverseImageCompareWithPullback_of_isCompactlyGenerated
         ((quasiCoherentDerivedTensorIsoCurriedTensor X).inv.app
           ((quasiCoherentDerivedPullback' f).obj Q)).app
           ((quasiCoherentDerivedPullback' f).obj P))
-    {ι : Type u} (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    {ι : Type u} (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hdual : ∀ (i : ι) (n : ℤ), Nonempty (HasRightDual ((E i)⟦n⟧)))

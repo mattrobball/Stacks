@@ -155,15 +155,17 @@ represented stacks, read at a relative diagonal, which the source performs insid
 * [Stacks Project, Tag 06CQ](https://stacks.math.columbia.edu/tag/06CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A condition of Stacks 04XB on the relative diagonal of a 1-morphism of represented stacks
 is the property of the scheme diagonal.** Let `a : 𝒜 ⟶ 𝒞` be a 1-morphism of categories fibred
@@ -183,25 +185,25 @@ of Stacks 04XB as `P` for that morphism of algebraic spaces. -/
 theorem hasRelativeProperty_relativeDiagonal_of_prop_yoneda_diagonal
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (V W : BigFppfOver B S hS)
     (eV : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
     (k : V ⟶ W)
     (hk : representingMap B S hS 𝒜 𝒞 (yoneda.obj V) (yoneda.obj W) eV eW a = yoneda.map k)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒜 𝒞 a).hom)
     (hP : P (ObjectProperty.homMk (yoneda.map (pullback.diagonal k)) :
       (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶
-        ⟨yoneda.obj (pullback k k), isAlgebraicSpace_yoneda B S hS (pullback k k)⟩)) :
+        ⟨yoneda.obj (Limits.pullback k k), isAlgebraicSpace_yoneda B S hS (Limits.pullback k k)⟩)) :
     HasRelativeProperty.{u, u, u + 1} B S hS P
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒜 𝒞 a) hΔ := by
   classical
   have _ : (twoFibreProductStructureFunctor B S hS 𝒜 𝒜 𝒞 a a).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).pt.property.isFibered
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).pt.property.isFibered
   obtain ⟨T, hT, ⟨eT⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒞 𝒜 𝒜
     a.hom a.hom ha ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V, ⟨eV⟩⟩
   refine (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS P
@@ -212,9 +214,9 @@ theorem hasRelativeProperty_relativeDiagonal_of_prop_yoneda_diagonal
   rw [hk] at hsq0
   have hsq : IsPullback
       (representingMap B S hS (twoFibreProduct B S hS 𝒞 𝒜 𝒜 a.hom a.hom) 𝒜 T (yoneda.obj V)
-        eT eV (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).fst)
+        eT eV (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).fst)
       (representingMap B S hS (twoFibreProduct B S hS 𝒞 𝒜 𝒜 a.hom a.hom) 𝒜 T (yoneda.obj V)
-        eT eV (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).snd)
+        eT eV (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).snd)
       (yoneda.map k) (yoneda.map k) := hsq0
   have hsq1 : IsPullback (yoneda.map (pullback.fst k k)) (yoneda.map (pullback.snd k k))
       (yoneda.map k) (yoneda.map k) :=
@@ -234,14 +236,14 @@ theorem hasRelativeProperty_relativeDiagonal_of_prop_yoneda_diagonal
       (hsq.isoIsPullback _ _ hsq1).hom = yoneda.map (pullback.diagonal k) := by
     refine hsq1.hom_ext ?_ ?_
     · rw [Category.assoc, IsPullback.isoIsPullback_hom_fst,
-        hd (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).fst rfl,
+        hd (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).fst rfl,
         ← yoneda.map_comp, pullback.diagonal_fst, yoneda.map_id]
     · rw [Category.assoc, IsPullback.isoIsPullback_hom_snd,
-        hd (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).snd rfl,
+        hd (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a a).snd rfl,
         ← yoneda.map_comp, pullback.diagonal_snd, yoneda.map_id]
   have _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   let hiso : (⟨T, hT⟩ : AlgebraicSpaces B S hS) ≅
-      ⟨yoneda.obj (pullback k k), isAlgebraicSpace_yoneda B S hS (pullback k k)⟩ :=
+      ⟨yoneda.obj (Limits.pullback k k), isAlgebraicSpace_yoneda B S hS (Limits.pullback k k)⟩ :=
     ObjectProperty.isoMk _ (hsq.isoIsPullback _ _ hsq1)
   have hfinal : (ObjectProperty.homMk (representingMap B S hS 𝒜
           (twoFibreProduct B S hS 𝒞 𝒜 𝒜 a.hom a.hom) (yoneda.obj V) T eV eT
@@ -320,9 +322,9 @@ algebraic space and its target is an algebraic stack
 theorem isDM_of_representingMap_eq_yoneda_map {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (V W : BigFppfOver B S hS)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
     (k : V ⟶ W)
     (hk : representingMap B S hS 𝒳.val 𝒴.val (yoneda.obj V) (yoneda.obj W) eV eW f.hom =
       yoneda.map k) :
@@ -347,9 +349,9 @@ quasi-finiteness of the relative diagonal in place of unramifiedness. -/
 theorem isQuasiDM_of_representingMap_eq_yoneda_map {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (V W : BigFppfOver B S hS)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj W ⋙ typeToCat)).p)
     (k : V ⟶ W)
     (hk : representingMap B S hS 𝒳.val 𝒴.val (yoneda.obj V) (yoneda.obj W) eV eW f.hom =
       yoneda.map k) :
@@ -378,10 +380,10 @@ noncomputable def viewOverIntSchemeStackEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
       (viewOverInt.{u, w, w'} B S hS
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))).val.val.p
-      (presheafOfCategories (yoneda.obj (Over.mk (toIntObject B S hS)) ⋙ typeToCat)).p :=
-  ((PresheafOfCategories.overMapForgetEquivalenceOver (𝟙 (B.obj hS))).compRight
+      (CategoryTheory.presheafOfCategories (yoneda.obj (Over.mk (toIntObject B S hS)) ⋙ typeToCat)).p :=
+  ((CategoryTheory.PresheafOfCategories.overMapForgetEquivalenceOver (𝟙 (B.obj hS))).compRight
       (Over.map (toIntObject B S hS))).symm.trans
-    ((PresheafOfCategories.overMapElementsEquivalenceOver (toIntObject B S hS)).ofEq
+    ((CategoryTheory.PresheafOfCategories.overMapElementsEquivalenceOver (toIntObject B S hS)).ofEq
       (by rw [Over.mapId_eq, Functor.id_comp]))
 
 /-- **The stack represented by `S` is DM over `Spec(ℤ)`**, that is, `Δ_{S/ℤ}` is unramified in
@@ -405,7 +407,7 @@ theorem isDMOver_viewOverInt_schemeStack :
       (viewOverInt.{u, w, w'} B S hS (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))))
     (Over.mk (toIntObject B S hS)) (Over.mk (𝟙 (B.obj (contains_specULiftZ B))))
     (viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (Over.mkIdTerminal.from (Over.mk (toIntObject B S hS)))
     ((Over.mkIdTerminal.isTerminalObj yoneda _).hom_ext _ _)
 
@@ -419,7 +421,7 @@ theorem isQuasiDMOver_viewOverInt_schemeStack :
       (viewOverInt.{u, w, w'} B S hS (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))))
     (Over.mk (toIntObject B S hS)) (Over.mk (𝟙 (B.obj (contains_specULiftZ B))))
     (viewOverIntSchemeStackEquivalenceOver.{u, w, w'} B S hS)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (Over.mkIdTerminal.from (Over.mk (toIntObject B S hS)))
     ((Over.mkIdTerminal.isTerminalObj yoneda _).hom_ext _ _)
 
@@ -457,3 +459,4 @@ theorem isQuasiDMAbs_of_isQuasiDMOver (𝒵 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -36,19 +36,21 @@ is the left-hand side of the right-derived assertion of Stacks Tag 03VM.
   `ρ ↦ Rⁿ Γ(X_K, ℱ_ρ)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type r) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+  {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
 
 /-- The restriction `ρ ↦ ℱ_ρ|_{X_K}` is additive, being exact. -/
 instance additive_geometricRepresentationSheaf :
@@ -62,7 +64,7 @@ cohomological δ-functor on such modules: the right derived functors of global s
 `(X_K)_étale`, precomposed with the exact functor `ρ ↦ ℱ_ρ|_{X_K}`. -/
 @[sga "7 I 0.2" "partial"]
 def geometricRepresentationCohomology :
-    DeltaFunctor (FiniteTypeContinuousModule.{r, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{r, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
       (ModuleCat.{max (u + 1) r} Λ) :=
   have := preservesFiniteLimits_geometricRepresentationSheaf B X x Λ f K
   have := preservesFiniteColimits_geometricRepresentationSheaf B X x Λ f K
@@ -83,3 +85,4 @@ theorem geometricRepresentationCohomology_functor (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

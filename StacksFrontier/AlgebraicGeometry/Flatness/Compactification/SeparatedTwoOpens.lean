@@ -35,29 +35,31 @@ the symmetry of the fibre product.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0F3U.** Two separated open subschemes covering the source, whose
 overlap is closed in their fibre product over the base, give a separated morphism. -/
 @[stacks 0F3U]
 theorem isSeparated_of_sup_eq_top_of_isClosedImmersion_mapDesc
-    {X S : Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U V : X.Opens)
     (hcover : U ⊔ V = ⊤)
-    [IsSeparated (U.ι ≫ f)] [IsSeparated (V.ι ≫ f)]
-    (hUV : IsClosedImmersion (pullback.mapDesc U.ι V.ι f)) :
-    IsSeparated f := by
+    [AlgebraicGeometry.IsSeparated (U.ι ≫ f)] [AlgebraicGeometry.IsSeparated (V.ι ≫ f)]
+    (hUV : AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc U.ι V.ι f)) :
+    AlgebraicGeometry.IsSeparated f := by
   let W : Bool → X.Opens := fun b => if b then U else V
   have hW : TopologicalSpace.IsOpenCover W := by
     apply TopologicalSpace.IsOpenCover.mk
     simpa [W, iSup_bool_eq] using hcover
-  let 𝒰 := Scheme.openCoverOfIsOpenCover X W hW
-  let 𝒱 := Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 f f
-  have hself (A : X.Opens) [IsSeparated (A.ι ≫ f)] :
-      IsClosedImmersion (pullback.mapDesc A.ι A.ι f) := by
+  let 𝒰 := AlgebraicGeometry.Scheme.openCoverOfIsOpenCover X W hW
+  let 𝒱 := AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 f f
+  have hself (A : X.Opens) [AlgebraicGeometry.IsSeparated (A.ι ≫ f)] :
+      AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc A.ι A.ι f) := by
     have hp : pullback.mapDesc A.ι A.ι f =
         pullback.fst A.ι A.ι ≫ pullback.diagonal (A.ι ≫ f) := by
       apply pullback.hom_ext
@@ -69,13 +71,13 @@ theorem isSeparated_of_sup_eq_top_of_isClosedImmersion_mapDesc
         simpa only [Category.comp_id, Category.assoc, pullback.diagonal_snd] using
           (fst_eq_snd_of_mono_eq A.ι).symm
     rw [hp]
-    exact (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion) _
+    exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion) _
       (pullback.diagonal (A.ι ≫ f))).2 inferInstance
   have h𝒱f (i j : Bool) : 𝒱.f (i, j) =
       pullback.map (𝒰.f i ≫ f) (𝒰.f j ≫ f) f f (𝒰.f i) (𝒰.f j) (𝟙 S)
-        (by simp) (by simp) := Scheme.Pullback.openCoverOfLeftRight_f 𝒰 𝒰 f f (i, j)
-  have hVU : IsClosedImmersion (pullback.mapDesc V.ι U.ι f) := by
-    refine (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion)
+        (by simp) (by simp) := AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight_f 𝒰 𝒰 f f (i, j)
+  have hVU : AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc V.ι U.ι f) := by
+    refine (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion)
       (Arrow.isoMk (pullbackSymmetry V.ι U.ι) (pullbackSymmetry (V.ι ≫ f) (U.ι ≫ f)) ?_)).mpr hUV
     change (pullbackSymmetry V.ι U.ι).hom ≫ pullback.mapDesc U.ι V.ι f =
       pullback.mapDesc V.ι U.ι f ≫ (pullbackSymmetry (V.ι ≫ f) (U.ι ≫ f)).hom
@@ -83,27 +85,28 @@ theorem isSeparated_of_sup_eq_top_of_isClosedImmersion_mapDesc
       simp [pullback.mapDesc, pullback.map,
         pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd]
   have hpiece (i : 𝒱.I₀) :
-      IsClosedImmersion (pullback.snd (pullback.diagonal f) (𝒱.f i)) := by
+      AlgebraicGeometry.IsClosedImmersion (pullback.snd (pullback.diagonal f) (𝒱.f i)) := by
     obtain ⟨i, j⟩ := i
-    have hmap : IsClosedImmersion (pullback.mapDesc (𝒰.f i) (𝒰.f j) f) := by
+    have hmap : AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc (𝒰.f i) (𝒰.f j) f) := by
       cases i <;> cases j
       exacts [hself V, hVU, hUV, hself U]
     have hp : IsPullback (pullback.fst _ _ ≫ 𝒰.f i)
         (pullback.mapDesc (𝒰.f i) (𝒰.f j) f) (pullback.diagonal f)
         (pullback.map _ _ _ _ (𝒰.f i) (𝒰.f j) (𝟙 S) (by simp) (by simp)) :=
       pullback_map_diagonal_isPullback (𝒰.f i) (𝒰.f j) f
-    have hq : IsClosedImmersion (pullback.snd (pullback.diagonal f)
+    have hq : AlgebraicGeometry.IsClosedImmersion (pullback.snd (pullback.diagonal f)
         (pullback.map (𝒰.f i ≫ f) (𝒰.f j ≫ f) f f (𝒰.f i) (𝒰.f j) (𝟙 S)
           (by simp) (by simp))) := by
-      rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
+      rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion)
           hp.isoPullback.hom, IsPullback.isoPullback_hom_snd]
       exact hmap
     rw [h𝒱f i j]
     exact hq
   constructor
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsClosedImmersion)
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @AlgebraicGeometry.IsClosedImmersion)
     (fun i : 𝒱.I₀ => (𝒱.f i).opensRange) 𝒱.iSup_opensRange]
-  exact fun i => (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion)
-      (morphismRestrictOpensRange (pullback.diagonal f) (𝒱.f i))).mpr (hpiece i)
+  exact fun i => (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion)
+      (AlgebraicGeometry.morphismRestrictOpensRange (pullback.diagonal f) (𝒱.f i))).mpr (hpiece i)
 
 end AlgebraicGeometry
+end Stacks

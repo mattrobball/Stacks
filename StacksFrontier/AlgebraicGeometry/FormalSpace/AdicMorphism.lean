@@ -112,15 +112,17 @@ distinct from `AlgebraicGeometry.FormalSpace.IsAdicMorphism`, the equivalence of
 * [Stacks Project, Tag 0ANK](https://stacks.math.columbia.edu/tag/0ANK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AQ3.** Let `f : X ⟶ Y` be a morphism of formal algebraic spaces over `S` with
 `X` and `Y` locally adic\*. Then `f` is an *adic morphism* when `f` is representable by
@@ -221,7 +223,7 @@ with no hypothesis at all:
 theorem isAdicOnEveryAffineEtaleDiagram_of_isRepresentable {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyCountablyIndexed B S hS X) (hY : IsLocallyCountablyIndexed B S hS Y)
     (h0AJ3 : ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f))
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f))
     (h0AKX : ∀ (Z : FppfSheaf B S hS), IsLocallyCountablyIndexed B S hS Z →
       ∀ (U : FppfSheaf B S hS) (a : U ⟶ Z), IsAffineFormalAlgebraicSpace B S hS U →
       IsRepresentableEtale B S hS a → IsCountablyIndexed B S hS U)
@@ -265,7 +267,7 @@ hypotheses of Stacks 0ANK are passed straight through. -/
 theorem isAdicOnEveryAffineEtaleDiagram_of_isAdicMorphism {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyAdicStar B S hS X) (hY : IsLocallyAdicStar B S hS Y)
     (h0AJ3 : ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f))
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f))
     (h0AKX : ∀ (Z : FppfSheaf B S hS), IsLocallyCountablyIndexed B S hS Z →
       ∀ (U : FppfSheaf B S hS) (a : U ⟶ Z), IsAffineFormalAlgebraicSpace B S hS U →
       IsRepresentableEtale B S hS a → IsCountablyIndexed B S hS U)
@@ -296,3 +298,4 @@ theorem isAdicOnEveryAffineEtaleDiagram_of_isAdicMorphism {X Y : FppfSheaf B S h
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -21,15 +21,18 @@ terms of these chosen pullbacks, so that no comparison isomorphism has to be qua
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- A cartesian lift of `f : V ⟶ U` at an object `x` of `𝒳` over `U`: an object `pt` together with
 a `p`-cartesian morphism `pt ⟶ x` over `f`. -/
@@ -46,8 +49,9 @@ fibre over `V`. -/
 @[implicit_reducible]
 noncomputable def pullbackFiber (p : 𝒳 ⥤ 𝒮) [p.IsPreFibered] {V U : 𝒮}
     (x : p.Fiber U) (f : V ⟶ U) : p.Fiber V :=
-  ⟨IsPreFibered.pullbackObj x.property f, IsPreFibered.pullbackObj_proj x.property f⟩
+  ⟨CategoryTheory.Functor.IsPreFibered.pullbackObj x.property f, CategoryTheory.Functor.IsPreFibered.pullbackObj_proj x.property f⟩
 
 end Functor
 
 end CategoryTheory
+end Stacks

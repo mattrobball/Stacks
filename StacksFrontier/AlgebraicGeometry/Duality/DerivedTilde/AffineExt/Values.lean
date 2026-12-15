@@ -24,11 +24,13 @@ cohomology is `Ext^n_{R_f}(K ⊗ R_f, L ⊗ R_f)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
     AlgebraicGeometry.tilde.preservesFiniteLimits
@@ -48,18 +50,18 @@ def srcModelIso (R : CommRingCat.{u}) (K : DerivedCategory (ModuleCat.{u} R)) :
 
 /-- The complex of sheaves associated to `srcModel R L` admits a quasi-isomorphism into a
 K-injective complex of sheaves. -/
-lemma exists_resolution : ∃ (I : CochainComplex (Spec R).Modules ℤ)
-    (s : ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L) ⟶ I),
+lemma exists_resolution : ∃ (I : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
+    (s : ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L) ⟶ I),
     I.IsKInjective ∧ QuasiIso s :=
-  Scheme.Modules.exists_quasiIso_isKInjective (Spec R) _
+  Scheme.Modules.exists_quasiIso_isKInjective (AlgebraicGeometry.Spec R) _
 
 /-- A K-injective resolution of the complex of sheaves associated to `srcModel R L`. -/
-def resolution : CochainComplex (Spec R).Modules ℤ := (exists_resolution R L).choose
+def resolution : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ := (exists_resolution R L).choose
 
 /-- The quasi-isomorphism from the complex of sheaves associated to `srcModel R L` into
 `resolution R L`. -/
 def resolutionMap :
-    ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L) ⟶
+    ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R L) ⟶
       resolution R L :=
   (exists_resolution R L).choose_spec.choose
 
@@ -79,14 +81,14 @@ lemma quasiIsoSections (f : R) : QuasiIso (((sectionsS R (basicOpen R f)).mapHom
     (quasiIso_resolutionMap R L)
 
 /-- The internal Hom complex from the sheafified model of `K` into the resolution of `L̃`. -/
-def homModel := RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf)
-  (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R K))
+def homModel := RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf)
+  (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (srcModel R K))
   (resolution R L)
 
 /-- The section complexes of the internal Hom complex over an open `U` are Hom complexes of
 `R`-modules into the sections of the resolution. -/
-def sectionComplexIso (U : (Spec R).Opens) :
-    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf) (homModel R K
+def sectionComplexIso (U : (AlgebraicGeometry.Spec R).Opens) :
+    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf) (homModel R K
         L).obj U ≅
       CochainComplex.HomComplex (srcModel R K)
         (((TildeSlice.sectionsR U).mapHomologicalComplex (ComplexShape.up ℤ)).obj (resolution R
@@ -97,7 +99,7 @@ def sectionComplexIso (U : (Spec R).Opens) :
 /-- Over a principal open `D(f)` the section complexes of the internal Hom complex are Hom
 complexes of `R_f`-modules. -/
 def sectionComplexIsoS (f : R) :
-    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf) (homModel R K L).obj
+    RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf) (homModel R K L).obj
         (basicOpen R f) ≅
       CochainComplex.HomComplex ((extC (locMap R f)).obj (srcModel R K))
         (((sectionsS R (basicOpen R f)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -126,7 +128,7 @@ def tgtExtIso (f : R) :
 /-- **The value of the `Ext` presheaf over `D(f)`.** The degree-`n` cohomology of the sections
 over `D(f)` of the internal Hom complex is `Ext^n_{R_f}(K ⊗ R_f, L ⊗ R_f)`. -/
 def sectionHomologyEquiv (f : R) (n : ℤ) :
-    ((RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (Spec R).sheaf)
+    ((RingedSite.sectionComplex (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf)
       (homModel R K L).obj (basicOpen R f)).homology n : Type u) ≃+ localizedExt R K L f n :=
   haveI := isKInjective_sectionsS R f (resolution R L) (isKInjective_resolution R L)
   ((HomologicalComplex.homologyFunctor _ _ n).mapIso
@@ -135,3 +137,4 @@ def sectionHomologyEquiv (f : R) (n : ℤ) :
       (Linear.homCongr ℤ (srcExtIso R K f) ((shiftFunctor _ n).mapIso (tgtExtIso R L f))).toAddEquiv
 
 end AlgebraicGeometry.AffineExt
+end Stacks

@@ -48,9 +48,10 @@ both components are the identity.
 * [Stacks Project, Tag 0D8E](https://stacks.math.columbia.edu/tag/0D8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -124,3 +125,4 @@ theorem restrictSheaf_map_relocalizationForgetPushforwardIso_inv (X : Sheaf J (T
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

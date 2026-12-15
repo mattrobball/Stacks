@@ -43,6 +43,7 @@ Segre sequences satisfy `t_n = t'_n + x t_{n-1}` for `n ≥ 1` (with `t_0 = 1`),
 * W. Fulton, *Intersection theory*, Section 3.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space.PrivateChern
@@ -172,3 +173,4 @@ theorem chernSeq_succ_eq_of_segre_mul (t t' : ℕ → R) (x : R) (ht0 : t 0 = 1)
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

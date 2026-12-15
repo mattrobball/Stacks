@@ -57,17 +57,19 @@ hypothesis is applied directly.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -81,7 +83,7 @@ The hypothesis supplies the vanishing for Mathlib's `CategoryTheory.Sheaf.H` of 
 underlying `𝒪_X`; the statement here is the first right derived functor of module-valued global
 sections, and the two are identified by [Stacks, Tag 03FD]. -/
 theorem isZero_firstCohomologyStructureSheaf :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj
       (SheafOfModules.unit S.X.ringCatSheaf)) := by
   let _ : EnoughInjectives (Sheaf (Opens.grothendieckTopology S.X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
@@ -125,3 +127,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

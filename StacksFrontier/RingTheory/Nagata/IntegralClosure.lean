@@ -261,12 +261,12 @@ Let `R` be a Nagata ring, that is, a Noetherian ring such that `R ⧸ p` is N-2 
 every prime `p`, and let `S` be a reduced `R`-algebra essentially of finite type. Then the
 integral closure `A` of `R` in `S` is a finite `R`-module. -/
 @[stacks 03GH, ega "II 6.3.10" "special case"]
-public theorem IsIntegralClosure.finite_of_essFiniteType_of_isReduced
+public theorem _root_.Stacks.IsIntegralClosure.finite_of_essFiniteType_of_isReduced
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {S : Type u} [CommRing S] [Algebra R S] [Algebra.EssFiniteType R S] [IsReduced S]
     {A : Type v} [CommRing A] [Algebra R A] [Algebra A S] [IsScalarTower R A S]
     [IsIntegralClosure A R S]
-    (hR : ∀ (p : Ideal R) [p.IsPrime], IsJapaneseRing (R ⧸ p)) :
+    (hR : ∀ (p : Ideal R) [p.IsPrime], Stacks.IsJapaneseRing (R ⧸ p)) :
     Module.Finite R A :=
   Stacks.Nagata.IntegralClosureFinite.solution (S := S) hR
 

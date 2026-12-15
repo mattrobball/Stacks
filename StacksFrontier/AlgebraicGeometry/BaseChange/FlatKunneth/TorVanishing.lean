@@ -51,10 +51,11 @@ apply as it stands.
 * [Stacks Project, Tag 0GMU](https://stacks.math.columbia.edu/tag/0GMU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.GlobalKunneth (pullbackSingleComparison singleC singleD)
@@ -164,7 +165,7 @@ theorem quasiIso_rowComplexMap_pullbackComplex_map_comp
   have := Stacks.SheafOfModules.Tensor.sheafTensor_additive.{u, u, u, u, u} W.sheaf
   have : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).flip.obj
       B).Additive :=
-    Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf) B
+    CategoryTheory.Functor.flip_obj_additive (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf) B
   have : (modulePullback p ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).flip.obj B).Additive := by
     have : PreservesBinaryBiproducts (modulePullback p ⋙
@@ -307,15 +308,15 @@ theorem isIso_derivedTensor_pullbackSingleComparison_toTensor_fibre {S X Y : Sch
     (a : X ⟶ S) (b : Y ⟶ S) (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
     [G.IsQuasicoherent] (hG : IsFlatOver b.toLRSHom.toShHom G)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :
-    IsIso (((derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf).map
+    IsIso (((derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf).map
           (pullbackSingleComparison (pullback.fst a b).toLRSHom.toShHom F)).app
         (singleD ((modulePullback (pullback.snd a b).toLRSHom.toShHom).obj G)) ≫
-      (canonicalDerivedTensorProduct (pullback a b).toRingedSpace.sheaf).toTensor
+      (canonicalDerivedTensorProduct (Limits.pullback a b).toRingedSpace.sheaf).toTensor
         (singleC ((modulePullback (pullback.fst a b).toLRSHom.toShHom).obj F))
         (singleC ((modulePullback (pullback.snd a b).toLRSHom.toShHom).obj G))) := by
   have hex : exactFunctor _ _ (modulePullback (pullback.fst a b).toLRSHom.toShHom ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (pullback a b).toRingedSpace.sheaf).flip.obj
+        (Limits.pullback a b).toRingedSpace.sheaf).flip.obj
         ((modulePullback (pullback.snd a b).toLRSHom.toShHom).obj G)) :=
     Stacks.AlgebraicGeometry.ModuleBaseChange.exact_totalCoefficients
       (IsPullback.of_hasPullback a b) G hG
@@ -327,3 +328,4 @@ theorem isIso_derivedTensor_pullbackSingleComparison_toTensor_fibre {S X Y : Sch
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

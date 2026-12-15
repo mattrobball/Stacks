@@ -93,9 +93,10 @@ site form `Deformation.Artin.SatisfiesRS` of Tag 07WP; its geometric input, that
 * [Stacks Project, Tag 07WX](https://stacks.math.columbia.edu/tag/07WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -280,7 +281,7 @@ theorem restrictionResidueMap_left (C : ArtinianLocalAlgCat.{u, u, u} T.Λ T.l) 
 variable {η : xₗ ⟶ x₀}
 variable (hη : eqToHom (congrArg Over.left hxₗ).symm ≫ (q.map η).left ≫
   eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)))
-variable (c : q.ChoiceOfPullbacks)
+variable (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 
 /-- The chosen residue map of an object of `𝒞_{Λ,l}` is the residue map used by the
 predeformation category over `l`. -/
@@ -539,7 +540,7 @@ variable (hxₗ : q.obj xₗ = Over.mk
 variable {η : xₗ ⟶ x₀}
 variable (hη : eqToHom (congrArg Over.left hxₗ).symm ≫ (q.map η).left ≫
   eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)))
-variable (c : q.ChoiceOfPullbacks)
+variable (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable (D : PredeformationConstruction iΛ q x₀ hx₀)
 
 /-- The category structure on the carrier of the predeformation category of `x₀`. -/
@@ -685,7 +686,7 @@ variable (hxₗ : q.obj xₗ = Over.mk
 variable {η : xₗ ⟶ x₀}
 variable (hη : eqToHom (congrArg Over.left hxₗ).symm ≫ (q.map η).left ≫
   eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)))
-variable (c : q.ChoiceOfPullbacks)
+variable (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable (D : PredeformationConstruction iΛ q x₀ hx₀)
 variable (E : PredeformationConstruction iΛ q xₗ hxₗ)
 
@@ -857,3 +858,4 @@ end Construction
 end Deformation.Artin
 
 end
+end Stacks

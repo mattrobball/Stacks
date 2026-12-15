@@ -16,6 +16,7 @@ identities the same holds for the module `Mod`
 (`AlgebraicGeometry.Stack.GroupoidLift.modBC_bijective`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -385,3 +386,4 @@ end ModBC
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

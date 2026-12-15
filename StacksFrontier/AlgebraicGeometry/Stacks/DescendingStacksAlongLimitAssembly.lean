@@ -38,15 +38,17 @@ proof of Stacks 0CN4 is assembled from, beside those of
 * [Stacks Project, Tag 0CN4](https://stacks.math.columbia.edu/tag/0CN4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conclusion of Stacks 04TK for every groupoid in algebraic spaces over `S`**: the
 quotient stack of a smooth groupoid in algebraic spaces is an algebraic stack. Quantified over
@@ -86,12 +88,12 @@ structure QuotientStackModel (Y : AlgebraicSpaces B S hS)
   /-- Its structure 1-morphism to `Y`. -/
   structureMorphism : stack ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property
   /-- The identification with the quotient stack, over `Y`. -/
-  equivOver : BasedCategory.EquivalenceOver (quotientStackToBase G)
+  equivOver : CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G)
     structureMorphism.hom.hom
 
 namespace StackDescentSystem
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
     (C : StackDescentSystem B S hS hZ I)
 
@@ -149,3 +151,4 @@ end StackDescentSystem
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -124,11 +124,11 @@ def cohomologyObjIsoExtUniv {C D : Type u} [SmallCategory C] [SmallCategory D]
     [HasExt.{w} (Sheaf J Ab.{u})] [HasExt.{w} (Sheaf K Ab.{u})]
     (F : Sheaf K Ab.{u}) (p : ℕ) (U : C) :
     Sheaf.H'.{w, u, u} F p (v.obj U) ≅
-      Sheaf.H'.{w, u, u} ((v.sheafPullbackCocontinuous Ab.{u} J K).obj F) p U :=
+      Sheaf.H'.{w, u, u} (((CategoryTheory.Functor.sheafPullbackCocontinuous v Ab.{u}) J K).obj F) p U :=
   AddEquiv.toAddCommGrpIso
     ((sheafHAddEquivChgUniv K F p (v.obj U)).trans
       (((BiggerSite.cohomologyObjIso J K v F p U).addCommGroupIsoToAddEquiv).trans
-        (sheafHAddEquivChgUniv J ((v.sheafPullbackCocontinuous Ab.{u} J K).obj F) p U).symm))
+        (sheafHAddEquivChgUniv J (((CategoryTheory.Functor.sheafPullbackCocontinuous v Ab.{u}) J K).obj F) p U).symm))
 
 /-- **Stacks 0DBZ.** Cohomology over an object of one simplicial component agrees with cohomology
 over the corresponding object of the total site, with coefficients restricted to that component.
@@ -140,18 +140,18 @@ hypothesis is Stacks 09WG (7),
 `Stacks.Sites.ComponentSumFormula.preservesMonomorphisms_sheafPullback_componentFunctor`. -/
 @[stacks 0DBZ]
 def cohomologyObj_iso_component
-    (S : SimplicialSiteSituation.{u}) (n : SimplexCategory) (U : S.component n)
+    (S : CategoryTheory.SimplicialSiteSituation.{u}) (n : SimplexCategory) (U : S.component n)
     [HasSheafify S.totalTopology Ab.{u}]
     [HasSheafify (S.componentTopology n) Ab.{u}]
     [HasExt.{w} (Sheaf S.totalTopology Ab.{u})]
     [HasExt.{w} (Sheaf (S.componentTopology n) Ab.{u})]
     (F : Sheaf S.totalTopology Ab.{u}) (p : ℕ) :
-    Sheaf.H'.{w, u, u} F p ((SimplicialSiteSituation.componentFunctor S n).obj U) ≅
+    Sheaf.H'.{w, u, u} F p ((CategoryTheory.SimplicialSiteSituation.componentFunctor S n).obj U) ≅
       Sheaf.H'.{w, u, u}
-        (((SimplicialSiteSituation.componentFunctor S n).sheafPullbackCocontinuous
-          Ab.{u} (S.componentTopology n) S.totalTopology).obj F) p U :=
+        (((CategoryTheory.Functor.sheafPullbackCocontinuous (CategoryTheory.SimplicialSiteSituation.componentFunctor S n)
+          Ab.{u}) (S.componentTopology n) S.totalTopology).obj F) p U :=
   cohomologyObjIsoExtUniv (S.componentTopology n) S.totalTopology
-    (SimplicialSiteSituation.componentFunctor S n) F p U
+    (CategoryTheory.SimplicialSiteSituation.componentFunctor S n) F p U
 
 end Stacks.Cohomology.SimplicialComponent
 

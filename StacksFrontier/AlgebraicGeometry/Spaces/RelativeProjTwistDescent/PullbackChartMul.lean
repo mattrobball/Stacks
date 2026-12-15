@@ -38,13 +38,15 @@ of Stacks 01NR, and not only its pieces.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -203,7 +205,7 @@ end Abstract
 
 section Square
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U'' U X'' X : AlgebraicSpaces B S hS} (c'' : U'' ⟶ X'') (c : U ⟶ X) (h : X'' ⟶ X)
   (Y : U'' ⟶ U) (hY : c'' ≫ h = Y ≫ c)
 
@@ -241,7 +243,7 @@ end Square
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V U : BigFppfOver B S hS} (g : V ⟶ U)
 
 /-- **The inverse image of an attached multiplication is the attached multiplication of the
@@ -360,7 +362,7 @@ end Represented
 
 section Assembly
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U'' U X'' X : AlgebraicSpaces B S hS} (c'' : U'' ⟶ X'') (c : U ⟶ X) (h : X'' ⟶ X)
   (Y : U'' ⟶ U) (hY : c'' ≫ h = Y ≫ c)
 
@@ -462,3 +464,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

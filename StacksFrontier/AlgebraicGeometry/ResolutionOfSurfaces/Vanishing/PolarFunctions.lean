@@ -42,17 +42,19 @@ codimension-one point `Q` not over the closed point at which `φ` vanishes, `H x
 * [Stacks Project, Tag 0AXB](https://stacks.math.columbia.edu/tag/0AXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FunctionField
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- The local ring `𝒪_{X, x}` of an integral scheme, as a subring of the function field. -/
 abbrev stalkSubring (x : X) : Subring X.functionField :=
@@ -76,7 +78,7 @@ private lemma mem_stalkSubring_of_sub_mem {y : X} {a b : X.functionField}
     (hab : a - b ∈ stalkSubring y) (hb : b ∈ stalkSubring y) : a ∈ stalkSubring y := by
   simpa using (stalkSubring y).add_mem hab hb
 
-variable [IsLocallyNoetherian X] [IsNormal X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
 
 /-- **Algebraic Hartogs at a point.** On a normal integral locally Noetherian scheme, a rational
 function lying in the local ring at every codimension-one point of a neighbourhood of `x` lies in
@@ -91,7 +93,7 @@ lemma mem_stalkSubring_of_forall_coheight_eq_one (x : X) (U : X.Opens) (hxU : x 
   have : Nonempty W := ⟨⟨x, hxW⟩⟩
   have hnorm : IsIntegrallyClosed Γ(X, W) :=
     (isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨W, hW⟩ inferInstance
-  obtain ⟨s, hs⟩ := hW.exists_germ_eq_of_forall_coheight_eq_one hgen hnorm z
+  obtain ⟨s, hs⟩ := (IsAffineOpen.exists_germ_eq_of_forall_coheight_eq_one hW hgen hnorm z)
     fun y hyW hy1 => h y (hWU hyW) hy1
   refine ⟨X.presheaf.germ W x hxW s, ?_⟩
   rw [← hs]
@@ -104,14 +106,14 @@ there (Mathlib's `AlgebraicGeometry.Scheme.ord_algebraMap_nonneg`). -/
 lemma ord_nonneg_of_mem {y : X} {z : X.functionField} (hz0 : z ≠ 0) (hz : z ∈ stalkSubring y) :
     0 ≤ X.ord z y := by
   obtain ⟨t, rfl⟩ := hz
-  exact Scheme.ord_algebraMap_nonneg fun ht ↦ hz0 (by rw [ht, map_zero])
+  exact AlgebraicGeometry.Scheme.ord_algebraMap_nonneg fun ht ↦ hz0 (by rw [ht, map_zero])
 
 /-- At a codimension-one point of a normal scheme, a rational function with nonnegative order of
 vanishing lies in the local ring. -/
 lemma mem_of_ord_nonneg {y : X} (hy : coheight y = 1) {z : X.functionField}
     (h : 0 ≤ X.ord z y) : z ∈ stalkSubring y := by
   have := isDiscreteValuationRing_stalk_of_coheight_eq_one hy
-  exact (Scheme.exists_algebraMap_eq_iff_ord_nonneg z).mpr h
+  exact (AlgebraicGeometry.Scheme.exists_algebraMap_eq_iff_ord_nonneg z).mpr h
 
 /-- At a codimension-one point, the order of vanishing of a nonzero element of the local ring is
 positive exactly when that element lies in the maximal ideal. -/
@@ -119,13 +121,13 @@ lemma ord_pos_iff {y : X} (hy : coheight y = 1) {t : X.presheaf.stalk y} (ht0 : 
     0 < X.ord (algebraMap (X.presheaf.stalk y) X.functionField t) y ↔
       t ∈ maximalIdeal (X.presheaf.stalk y) := by
   have := isDiscreteValuationRing_stalk_of_coheight_eq_one hy
-  rw [Scheme.mem_maximalIdeal_iff_one_le_ord ht0, Order.one_le_iff_pos]
+  rw [AlgebraicGeometry.Scheme.mem_maximalIdeal_iff_one_le_ord ht0, Order.one_le_iff_pos]
 
 omit [IsNormal X] in
 /-- The order of vanishing of `a ^ e * b ^ p`. -/
 private lemma ord_pow_mul_pow (y : X) {a b : X.functionField} (ha : a ≠ 0) (hb : b ≠ 0)
     (e p : ℕ) : X.ord (a ^ e * b ^ p) y = e * X.ord a y + p * X.ord b y := by
-  rw [Scheme.ord_mul (pow_ne_zero _ ha) (pow_ne_zero _ hb), Scheme.ord_pow, Scheme.ord_pow]
+  rw [AlgebraicGeometry.Scheme.ord_mul (pow_ne_zero _ ha) (pow_ne_zero _ hb), AlgebraicGeometry.Scheme.ord_pow, AlgebraicGeometry.Scheme.ord_pow]
 
 /-- If `a` and `b` differ by an element of the local ring at a codimension-one point at which
 `b` is not regular, then `a` and `b` have the same, negative, order of vanishing there. -/
@@ -145,10 +147,10 @@ lemma ord_eq_of_sub_mem {y : X} (hy : coheight y = 1) {a b : X.functionField}
   · rw [sub_eq_zero.mp hr]
   have hr0 : 0 ≤ X.ord (a - b) y := ord_nonneg_of_mem hr hab
   have h1 : min (X.ord b y) (X.ord (a - b) y) ≤ X.ord a y := by
-    simpa using Scheme.ord_add (x := y) (f := b) (g := a - b) (by simpa using ha0)
+    simpa using AlgebraicGeometry.Scheme.ord_add (x := y) (f := b) (g := a - b) (by simpa using ha0)
   have h2 : min (X.ord a y) (X.ord (-(a - b)) y) ≤ X.ord b y := by
-    simpa using Scheme.ord_add (x := y) (f := a) (g := -(a - b)) (by simpa using hb0)
-  rw [Scheme.ord_neg] at h2
+    simpa using AlgebraicGeometry.Scheme.ord_add (x := y) (f := a) (g := -(a - b)) (by simpa using hb0)
+  rw [AlgebraicGeometry.Scheme.ord_neg] at h2
   rw [min_eq_left (by omega)] at h1
   have : X.ord a y ≤ X.ord b y := by
     rcases min_choice (X.ord a y) (X.ord (a - b) y) with h | h <;> rw [h] at h2 <;> omega
@@ -158,20 +160,20 @@ end FunctionField
 
 section Base
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The map from the base ring to a local ring of `X`. -/
 def baseRingToStalk (x : X) : A →+* X.presheaf.stalk x :=
-  (StructureSheaf.toStalk A (f x) ≫ f.stalkMap x).hom
+  (AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫ f.stalkMap x).hom
 
 /-- The maps from the base ring to the local rings are compatible with specialization. -/
 lemma stalkSpecializes_baseRingToStalk {y x : X} (h : y ⤳ x) (a : A) :
     X.presheaf.stalkSpecializes h (baseRingToStalk f x a) = baseRingToStalk f y a := by
-  have h1 := Scheme.Hom.stalkSpecializes_stalkMap_apply f y x h
-    (StructureSheaf.toStalk A (f x) a)
-  have h2 : (Spec (.of A)).presheaf.stalkSpecializes (f.base.hom.map_specializes h)
-      (StructureSheaf.toStalk A (f x) a) = StructureSheaf.toStalk A (f y) a :=
-    StructureSheaf.toStalk_stalkSpecializes_apply (f.base.hom.map_specializes h) a
+  have h1 := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply f y x h
+    (AlgebraicGeometry.StructureSheaf.toStalk A (f x) a)
+  have h2 : (AlgebraicGeometry.Spec (.of A)).presheaf.stalkSpecializes (f.base.hom.map_specializes h)
+      (AlgebraicGeometry.StructureSheaf.toStalk A (f x) a) = AlgebraicGeometry.StructureSheaf.toStalk A (f y) a :=
+    AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes_apply (f.base.hom.map_specializes h) a
   rw [h2] at h1
   exact h1.symm
 
@@ -185,7 +187,7 @@ lemma baseRingToStalk_mem_maximalIdeal [IsLocalRing A] {y : X} (a : A) (ha : a �
     baseRingToStalk f y a ∈ maximalIdeal (X.presheaf.stalk y) :=
   map_nonunit (f.stalkMap y).hom _ (not_isUnit_toStalk (f y) a ha)
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- The image of an element of the base ring in the function field of `X`. -/
 def baseFun (a : A) : X.functionField :=
@@ -203,7 +205,7 @@ lemma baseFun_mem (x : X) (a : A) : baseFun f a ∈ stalkSubring x :=
 
 /-- An element of the base ring with nonzero image in `K(X)` which lies in the maximal ideal of
 the local ring at a codimension-one point `y` has positive order of vanishing at `y`. -/
-private lemma ord_baseFun_pos [IsLocallyNoetherian X] [IsNormal X] {y : X}
+private lemma ord_baseFun_pos [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] {y : X}
     (hy : coheight y = 1) {a : A} (ha0 : baseFun f a ≠ 0)
     (ha : baseRingToStalk f y a ∈ maximalIdeal (X.presheaf.stalk y)) :
     0 < X.ord (baseFun f a) y := by
@@ -218,8 +220,8 @@ end Base
 
 section Polar
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {X : Scheme.{u}} [IsIntegral X]
-  [IsLocallyNoetherian X] [IsNormal X] (f : X ⟶ Spec (.of A)) [UniversallyClosed f]
+variable {A : Type u} [CommRing A] [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+  [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.UniversallyClosed f]
 
 /-- **Rational functions with poles along the closed fibre.** Let `h` attach to every point of
 `X` a rational function, such that `h y` is regular at the codimension-one points `y` not over the
@@ -334,7 +336,7 @@ theorem forall_mem_stalkSubring_of_polar
       · exact ⟨0, zero_mem _, by rw [hr0, zero_div, map_zero]⟩
       have hδ0 : (h x - h y0) / h y0 ≠ 0 := div_ne_zero hr0 hy0h0
       have hδpos : 0 < X.ord ((h x - h y0) / h y0) y0 := by
-        rw [Scheme.ord_div y0 hr0 hy0h0]
+        rw [AlgebraicGeometry.Scheme.ord_div y0 hr0 hy0h0]
         have := ord_nonneg_of_mem hr0 hr
         omega
       obtain ⟨d, hd⟩ := mem_of_ord_nonneg hy01 hδpos.le
@@ -393,3 +395,4 @@ end Polar
 end AlgebraicGeometry
 
 end
+end Stacks

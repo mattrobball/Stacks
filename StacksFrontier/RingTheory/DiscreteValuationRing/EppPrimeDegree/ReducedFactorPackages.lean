@@ -50,8 +50,8 @@ theorem isWeaklyUnramified_integralClosure_factor_of_perfectResidue
     [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Algebra A R] [Algebra.IsIntegral A R] [IsDiscreteValuationRing.IsExtension A R]
     [Algebra R K₁] [IsFractionRing R K₁] [IsScalarTower A R K₁]
-    [IsAdicComplete (maximalIdeal A) A]
-    [IsAdicComplete (maximalIdeal B) B]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal B) B]
     [PerfectField (ResidueField A)]
     (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
     {n : ℕ} (E : Fin n → Type u)
@@ -147,10 +147,10 @@ theorem isWeaklyUnramified_integralClosure_factor_of_perfectResidue
   intro i
   let S := integralClosure B (E i)
   let : IsDiscreteValuationRing S := isDiscreteValuationRing_integralClosure_factor B L (E i)
-  let : Algebra R₀ S := (mapIntegralClosureOfTower A B K₁ (E i)).toRingHom.toAlgebra
+  let : Algebra R₀ S := (IsDiscreteValuationRing.mapIntegralClosureOfTower A B K₁ (E i)).toRingHom.toAlgebra
   let : Algebra R S := algebraIntegralClosureBase A B R (E i)
   let : IsDiscreteValuationRing.IsExtension R₀ S :=
-    (integralClosure_factor_isExtension A B K L K₁ (E i)).choose_spec.choose_spec.1
+    (IsDiscreteValuationRing.integralClosure_factor_isExtension A B K L K₁ (E i)).choose_spec.choose_spec.1
   let : IsDiscreteValuationRing.IsExtension R S :=
     isExtension_base_integralClosure_factor A B R L (E i)
   have hweak₀ : IsDiscreteValuationRing.IsWeaklyUnramified R₀ S :=
@@ -210,8 +210,8 @@ theorem exists_finite_extension_isWeakSolution_of_reentered_constant_laurent
     [IsDiscreteValuationRing.IsExtension S T]
     [IsDiscreteValuationRing.IsExtension R T]
     [IsFractionRing R K] [IsFractionRing S E] [IsFractionRing T F]
-    [IsAdicComplete (maximalIdeal R) R]
-    [IsAdicComplete (maximalIdeal S) S]
+    [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
+    [IsAdicComplete (IsLocalRing.maximalIdeal S) S]
     [PerfectField (ResidueField R)]
     [Module.Finite E F]
     [CharP K p]
@@ -240,7 +240,7 @@ theorem exists_finite_extension_isWeakSolution_of_reentered_constant_laurent
     (hgenF : Algebra.adjoin E {zF} = ⊤) :
     ∃ (K₂ : Type u) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra R K₂)
       (_ : IsScalarTower R K K₂) (_ : Module.Finite K K₂),
-      ∃ D : IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R T K F K₂,
+      ∃ D : IsDiscreteValuationRing.IntegralClosureBaseChange.{u, u, u, u, u, u, u, u} R T K F K₂,
         D.IsWeakSolution := by
   classical
   let : IsLocalHom (algebraMap R S) := inferInstance
@@ -253,7 +253,7 @@ theorem exists_finite_extension_isWeakSolution_of_reentered_constant_laurent
   let : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
   let : CharP S p := (algebraMap S E).charP (IsFractionRing.injective S E) p
   have hpiR : Irreducible (algebraMap A R pi) :=
-    irreducible_algebraMap_of_isWeaklyUnramified hweakAR hpi
+    IsDiscreteValuationRing.irreducible_algebraMap_of_isWeaklyUnramified hweakAR hpi
   obtain ⟨K₂, hK₂, hKK₂, hRK₂, hRK₂tower, hK₂fin, hsol⟩ :=
     exists_finite_extension_forall_isWeakSolution_of_constant_laurent p (ULift.{u} Unit) R K
       (fun _ => ResidueField B) (fun _ => S) (fun _ => T) (fun _ => E) (fun _ => F)
@@ -356,7 +356,7 @@ theorem artinSchreierFactorPackage_of_matching_reducedFactors
       (IsScalarTower.toAlgHom L M F) (fun _ _ => .all _ _)
   have hqsurj : Function.Surjective q :=
     surjective_tensorProduct_lift_of_surjective L E M F K phi hphi hphisurj
-  exact artinSchreierFactorPackage_of_surjective_tensorProduct L M E F p hp xi z hz hgen q hqsurj
+  exact IsDiscreteValuationRing.artinSchreierFactorPackage_of_surjective_tensorProduct L M E F p hp xi z hz hgen q hqsurj
 
 /-- **A matching upper factor inherits a mixed-characteristic finite-level presentation.**
 
@@ -407,7 +407,7 @@ theorem cyclotomicFiniteLevelFactorPackage_of_matching_reducedFactors
   let zF : F := q (1 ⊗ₜ[L] z)
   have hzFdef : zF = algebraMap M F z := by simp [zF, q]
   have hgenF : Algebra.adjoin E {zF} = ⊤ :=
-    adjoin_eq_top_of_surjective_tensorProduct_factor L E M F z hgen q hqsurj
+    IsDiscreteValuationRing.adjoin_eq_top_of_surjective_tensorProduct_factor L E M F z hgen q hqsurj
   let fS := (algebraMap B S).comp f
   let PS := P.map (algebraMap B S)
   have hPS : intProp fS PS ∧ quotChar fS PS ∧ shapeProp fS PS ∧ funcEq fS PS :=
@@ -476,7 +476,7 @@ theorem cyclotomicPresentation_of_matching_reducedFactors
   let zF : F := q (1 ⊗ₜ[L] z)
   have hzFdef : zF = algebraMap M F z := by simp [zF, q]
   have hgenF : Algebra.adjoin E {zF} = ⊤ :=
-    adjoin_eq_top_of_surjective_tensorProduct_factor L E M F z hgen q hqsurj
+    IsDiscreteValuationRing.adjoin_eq_top_of_surjective_tensorProduct_factor L E M F z hgen q hqsurj
   refine ⟨hgenF, ?_⟩
   change Polynomial.aeval zF PS = _
   rw [hzFdef]

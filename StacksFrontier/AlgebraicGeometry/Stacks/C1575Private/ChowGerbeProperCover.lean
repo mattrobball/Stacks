@@ -52,17 +52,19 @@ The proof is the source's:
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 namespace ChowGerbeProperCover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A gerbe stays a gerbe after restricting to a substack through which the base change
 factors.** Let `ι : 𝒱 ⟶ 𝒴`, `f₂ : 𝒵 ⟶ 𝒴`, and `i : 𝒳' ⟶ 𝒵` a monomorphism such that the projection
@@ -79,12 +81,12 @@ theorem isGerbeOver_fst_comp_of_factorsThrough {𝒱 𝒴 𝒵 𝒳' : Algebraic
   have hR₂ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ι f₂
   -- the square of the factorization of `R₂.snd` through the monomorphism `i`
   let T := ((selfCospanSquare B S hS i).pasteSnd
-    (Bicategory.TwoCommSq.idCospan g)).swap.reindexFst θ
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    Bicategory.isTwoFibreProduct_reindexFst θ (Bicategory.isTwoFibreProduct_swap
-      (Bicategory.isTwoFibreProduct_pasteSnd _ (isTwoFibreProduct_selfCospanSquare B S hS i hi) _
-        (Bicategory.isTwoFibreProduct_idCospan g)))
-  have hP := Bicategory.isTwoFibreProduct_paste hR₂ hT
+    (CategoryTheory.Bicategory.TwoCommSq.idCospan g)).swap.reindexFst θ
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θ (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd _ (isTwoFibreProduct_selfCospanSquare B S hS i hi) _
+        (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan g)))
+  have hP := CategoryTheory.Bicategory.isTwoFibreProduct_paste hR₂ hT
   have hR' := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ι (i ≫ f₂)
   let ρ := Quotient.out (hR'.from (R₂.paste T))
   have hρ := isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hP hR' ρ
@@ -129,7 +131,7 @@ theorem hasProperCompactifiableCover_of_yoneda (T : BigFppfOver B S hS)
   have hb : Space.IsProper B S hS b.hom := Space.IsAdmissibleBlowup.isProper B S hS hadm
   let Q₂ :=
     twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f
-  have hQ₂ : Bicategory.IsTwoFibreProduct Q₂ := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₂ := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   obtain ⟨hPiso, hPalg, hci⟩ := hPc
   let i := fullSubcategoryInclusion Q₂.pt Pp hPalg
   obtain ⟨hf'fl, hf'fp⟩ := hPfl hPalg
@@ -139,7 +141,7 @@ theorem hasProperCompactifiableCover_of_yoneda (T : BigFppfOver B S hS)
   have hf'sep : IsSeparated B S hS (i ≫ Q₂.fst) :=
     isSeparated_comp B S hS i Q₂.fst (isSeparated_of_isClosedImmersion B S hS i hci)
       (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ Q₂.swap
-        (Bicategory.isTwoFibreProduct_swap hQ₂) hfs)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ₂) hfs)
   -- the open `V' = b⁻¹V`
   have hV' := Space.isOpenSubspace_preimage B S hS b.hom V hY Y'.property hV
   have hV'qc : Space.IsQuasiCompactSpace B S hS (V.preimage b.hom).toFunctor :=
@@ -182,7 +184,7 @@ theorem hasProperCompactifiableCover_of_yoneda (T : BigFppfOver B S hS)
     isProper_comp B S hS _ _ (isProper_of_isClosedImmersion B S hS i hci)
       (isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom)
           f Q₂.swap
-        (Bicategory.isTwoFibreProduct_swap hQ₂)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ₂)
         ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS Y'.property hY b.hom).2 hb))
   refine HasProperCompactifiableCover.of_proper B S hS hY Y'.property f (i ≫ Q₂.fst) b.hom hb
     (i ≫ Q₂.snd) ha (Bicategory.associator _ _ _ ≪≫ Bicategory.whiskerLeftIso i Q₂.iso.symm ≪≫
@@ -196,7 +198,7 @@ theorem hasProperCompactifiableCover_of_yoneda (T : BigFppfOver B S hS)
 
 end ChowGerbeProperCover
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **[Stacks, Tag 0CQ7].** Let `f : 𝒳 ⟶ Y` be a 1-morphism from an algebraic stack to an
 algebraic space and `V ⊆ Y` an open subspace. Assume that `f` is separated and of finite type,
@@ -224,14 +226,14 @@ theorem hasProperCompactifiableCover_of_isGerbeOver {Y : (BigFppfOver B S hS)ᵒ
     (Space.isProper_and_isLocallyQuasiFinite_of_isFinite B S hS hW hY g hgf).1
   refine HasProperCompactifiableCover.of_baseChange B S hS hY hW f g hg hgs V ?_
   let Q := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hW hY g) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   obtain ⟨hWqc, hWqs⟩ :=
     ChowGerbeProperCover.isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_of_isProper hW hY hg
       hYqc hYqs
   have hV₁ := Space.isOpenSubspace_preimage B S hS g V hY hW hV
   exact ChowGerbeProperCover.hasProperCompactifiableCover_of_yoneda W hW hWqc hWqs Q.fst
     (isSeparated_baseChange_of_isTwoFibreProduct B S hS f _ Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hfs)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hfs)
     ⟨isLocallyOfFiniteType_baseChange B S hS f _ Q hQ hft.1,
       Stack.isQuasiCompactMorphism_baseChange B S hS f _ _ hQ hft.2⟩
     (V.preimage g) hV₁
@@ -242,3 +244,4 @@ theorem hasProperCompactifiableCover_of_isGerbeOver {Y : (BigFppfOver B S hS)ᵒ
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

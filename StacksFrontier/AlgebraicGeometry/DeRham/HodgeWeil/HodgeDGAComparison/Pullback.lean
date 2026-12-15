@@ -17,11 +17,11 @@ a commutative square of schemes.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace
+attribute [local instance_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry ComplexShape
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open AlgebraicGeometry.SheafOfModules
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.SheafOfModules.Tensor (sheafTensor)
@@ -32,11 +32,11 @@ universe u
 namespace Stacks.HodgeWeil
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules AlgebraicGeometry.SheafOfModules.hasSheafifyOpens AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
 attribute [local instance] AlgebraicGeometry.SheafOfModules.preservesZeroMorphisms_sheafTensor
   AlgebraicGeometry.SheafOfModules.preservesZeroMorphisms_sheafTensor_obj
@@ -383,9 +383,9 @@ def hodgeSummandFormsShiftIso {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ) :
       (_root_.SheafOfModules.{u} (structureSheafRing (inverseImageBase f))) ℤ) (-(p : ℤ))).obj
         (formsSingle f p) :=
   hodgeSummandShiftIso (formsAlgebras f) p ≪≫
-    shiftBridge (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))
+    shiftBridge (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))
       (singleInt (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-        (deRhamTerm (formsAlgebras f) p)) (-(p : ℤ))
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (formsAlgebras f) p)) (-(p : ℤ))
 
 /-- In degree `p` the identification `Ω^p[-p] ≅ Ω^p[0][-p]` is an identification of
 objects. -/
@@ -397,19 +397,19 @@ theorem exists_eqToHom_hodgeSummandFormsShiftIso_hom_f {X S : Scheme.{u}} (f : X
 /-- In degree `p` the projection `ℋ ⟶ Ω^p[-p]` is an identification of objects. -/
 theorem exists_eqToHom_hodgeSummandπ_f {X : RingedSpace.{u, u}}
     {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
-    {φ : A ⟶ X.sheaf} (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-      (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ)) (p : ℕ) :
+    {φ : A ⟶ X.sheaf} (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+      (Opens.grothendieckTopology X.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ)) (p : ℕ) :
     ∃ h, (hodgeSummandπ B p).f (p : ℤ) = eqToHom h := by
   rw [hodgeSummandπ, HomologicalComplex.mkHomToSingle_f, Category.id_comp]
-  exact exists_eqToHom_singleObjXSelf_inv _ _
+  exact AlgebraicGeometry.SheafOfModules.exists_eqToHom_singleObjXSelf_inv _ _
 
 /-- The degree-`k` component of the canonical map `Ω^p[0] ⟶ g₀_*Ω^p[0]`, for `k = 0`, on local
 sections. -/
 theorem formsSinglePushforward_f_val_app_heq_of_eq (p : ℕ) (k : ℤ) (hk : k = 0)
     (U : (Opens X.carrier)ᵒᵖ) (z : ((formsSingle f p).X k).val.obj U) :
-    ∃ z' : Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), U.unop), HEq z z' ∧
+    ∃ z' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), U.unop), HEq z z' ∧
       HEq (((formsSinglePushforward g' f' f g w p).f k).val.app U z)
-        (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop z') := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop z') := by
   subst hk
   exact ⟨z, HEq.rfl, formsSinglePushforward_f_zero_val_app_heq g' f' f g w p U z⟩
 
@@ -453,20 +453,20 @@ theorem hodgeSummandCohomologyIso_hom_apply_formsShift {X S : Scheme.{u}} (f : X
     (n q : ℤ) (h : -(p : ℤ) + n = q)
     (a : cohomologyModule (DerivedCategory.Q.obj (hodgeSummandOf f p)) n) :
     (hodgeSummandCohomologyIso (formsAlgebras f) p n q h).hom.hom a =
-      (shiftCohomologyIso (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+      (shiftCohomologyIso (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
         S.sheaf)) (singleInt (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-          (deRhamTerm (formsAlgebras f) p)) (-(p : ℤ)) n q h).hom.hom
-        (cohomologyFun (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+          (AlgebraicGeometry.SheafOfModules.deRhamTerm (formsAlgebras f) p)) (-(p : ℤ)) n q h).hom.hom
+        (cohomologyFun (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
           S.sheaf)) (hodgeSummandFormsShiftIso f p).hom n a) :=
-  congrArg (fun z => (shiftCohomologyIso (S := baseRingedSpace
+  congrArg (fun z => (shiftCohomologyIso (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace
     ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf))
       (singleInt (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-        (deRhamTerm (formsAlgebras f) p)) (-(p : ℤ)) n q h).hom.hom z)
-    (cohomologyFun_comp (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+        (AlgebraicGeometry.SheafOfModules.deRhamTerm (formsAlgebras f) p)) (-(p : ℤ)) n q h).hom.hom z)
+    (cohomologyFun_comp (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
       S.sheaf)) (hodgeSummandShiftIso (formsAlgebras f) p).hom
-      (shiftBridge (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
+      (shiftBridge (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj
         S.sheaf)) (singleInt (A := (TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf)
-          (deRhamTerm (formsAlgebras f) p)) (-(p : ℤ))).hom n a).symm
+          (AlgebraicGeometry.SheafOfModules.deRhamTerm (formsAlgebras f) p)) (-(p : ℤ))).hom n a).symm
 
 /-- **The identification `H^n(X, Ω^p[-p]) ≅ H^q(X, Ω^p)` is compatible with pullback.** -/
 theorem hodgeSummandCohomologyIso_cohomologyPullback (p : ℕ) (n q : ℤ) (h : -(p : ℤ) + n = q)
@@ -507,7 +507,7 @@ theorem hodgeSummandCohomologyIso_cohomologyPullback (p : ℕ) (n q : ℤ) (h : 
 
 /-- The inclusion of a class of pure bidegree, written with the ringed space `(X, f⁻¹𝒪_S)`. -/
 theorem hodgeIncl_eq_cohomologyFun {X S : Scheme.{u}} (f : X ⟶ S) {n : ℤ} (i : HodgeBidegreeInt n)
-    (ξ : hodgeCohomologyComponent (formsAlgebras f) i.val.1 (i.val.2 : ℤ)) :
+    (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) i.val.1 (i.val.2 : ℤ)) :
     hodgeIncl (formsAlgebras f) i ξ = cohomologyFun (S := inverseImageBase f)
       (hodgeSummandι (formsAlgebras f) i.val.1) n
         ((hodgeSummandCohomologyIso (formsAlgebras f) i.val.1 n i.val.2 i.neg_add_eq).inv.hom ξ) :=
@@ -529,12 +529,12 @@ theorem hodgeDgaEquiv_cohomologyFun_hodgeSummandι {X S : Scheme.{u}} (f : X ⟶
 commutative square of schemes, the pullback on the cohomology of the Hodge complexes along the
 canonical map `ℋ_{X/S} ⟶ (g₀)_*ℋ_{X'/S'}` is carried by `hodgeDgaEquiv` to the pullback
 `hodgePiecePullback` on Hodge cohomology. -/
-theorem hodgeDgaEquiv_pullback (n : ℤ) (x : dgaCohomology (hodgeDGA (formsAlgebras f)) n) :
+theorem hodgeDgaEquiv_pullback (n : ℤ) (x : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (formsAlgebras f)) n) :
     hodgeDgaEquiv (formsAlgebras f') n ((cohomologyPullback (inverseImageBaseMap g' f' f g w)
       (hodgeDgaPushforward g' f' f g w) n).hom x) =
       hodgePiecePullback g' f' f g w n (hodgeDgaEquiv (formsAlgebras f) n x) := by
   have key : ∀ (i : HodgeBidegreeInt n)
-      (ξ : hodgeCohomologyComponent (formsAlgebras f) i.val.1 (i.val.2 : ℤ)),
+      (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras f) i.val.1 (i.val.2 : ℤ)),
       hodgeDgaEquiv (formsAlgebras f') n ((cohomologyPullback (inverseImageBaseMap g' f' f g w)
         (hodgeDgaPushforward g' f' f g w) n).hom (hodgeIncl (formsAlgebras f) i ξ)) =
         hodgePiecePullback g' f' f g w n (hodgeDgaEquiv (formsAlgebras f) n
@@ -562,11 +562,11 @@ theorem hodgeDgaEquiv_pullback (n : ℤ) (x : dgaCohomology (hodgeDGA (formsAlge
       (hodgeDgaPushforward g' f' f g w) n).hom y)) hx.symm).trans (Eq.trans ?_
         (congrArg (fun y => hodgePiecePullback g' f' f g w n
           (hodgeDgaEquiv (formsAlgebras f) n y)) hx))
-  let Φ₁ : dgaCohomology (hodgeDGA (formsAlgebras f)) n →+ hodgePiece (formsAlgebras f') n :=
+  let Φ₁ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (formsAlgebras f)) n →+ hodgePiece (formsAlgebras f') n :=
     (hodgeDgaEquiv (formsAlgebras f') n).toLinearMap.toAddMonoidHom.comp
       (cohomologyPullback (inverseImageBaseMap g' f' f g w)
         (hodgeDgaPushforward g' f' f g w) n).hom.toAddMonoidHom
-  let Φ₂ : dgaCohomology (hodgeDGA (formsAlgebras f)) n →+ hodgePiece (formsAlgebras f') n :=
+  let Φ₂ : AlgebraicGeometry.SheafOfModules.dgaCohomology (hodgeDGA (formsAlgebras f)) n →+ hodgePiece (formsAlgebras f') n :=
     (hodgePiecePullback g' f' f g w n).comp
       (hodgeDgaEquiv (formsAlgebras f) n).toLinearMap.toAddMonoidHom
   exact (map_sum Φ₁ _ _).trans ((Finset.sum_congr rfl fun i _ => key i _).trans

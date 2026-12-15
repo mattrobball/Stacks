@@ -121,7 +121,7 @@ instance isFiniteLocallyFree_tensorObj {X : Scheme.{u}} (E₁ E₂ : X.Modules)
     [h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E₁]
     [h₂ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E₂] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Modules.tensorObj E₁ E₂) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
     (@AlgebraicGeometry.isFiniteLocallyFree_tensorObj X E₁ E₂ h₁ h₂).exists_isFiniteLocallyFreeData
 

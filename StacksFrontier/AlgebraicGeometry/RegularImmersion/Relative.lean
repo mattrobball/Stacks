@@ -152,7 +152,7 @@ theorem exists_affineOpen_isWeaklyRegular_generators [IsClosedImmersion j] [Flat
     [LocallyOfFinitePresentation g] [Flat (j ≫ g)]
     {U₀ : Y.Opens} (hU₀ : IsAffineOpen U₀) {r : ℕ} (a : Fin r → Γ(Y, U₀))
     (hgen₀ : IsGeneratedByOn Y.toRingedSpace (definingIdealOfHom j) U₀ a)
-    (hqr₀ : IsQuasiRegular Γ(Y, U₀) (List.ofFn a)) {x : Y} (hx : x ∈ U₀) :
+    (hqr₀ : RingTheory.Sequence.IsQuasiRegular Γ(Y, U₀) (List.ofFn a)) {x : Y} (hx : x ∈ U₀) :
     ∃ (V : Y.Opens) (_hV : IsAffineOpen V) (_hxV : x ∈ V) (s : ℕ) (c : Fin s → Γ(Y, V)),
       IsGeneratedByOn Y.toRingedSpace (definingIdealOfHom j) V c ∧
         IsWeaklyRegular Γ(Y, V) (List.ofFn c) := by
@@ -166,7 +166,7 @@ theorem exists_affineOpen_isWeaklyRegular_generators [IsClosedImmersion j] [Flat
   set b : Fin r → Γ(Y, U) := fun k => Y.presheaf.map (homOfLE hUU₀).op (a k) with hbdef
   have hgen : IsGeneratedByOn Y.toRingedSpace (definingIdealOfHom j) U b :=
     isGeneratedByOn_of_le U₀ a hgen₀ U hUU₀
-  have hqr : IsQuasiRegular Γ(Y, U) (List.ofFn b) := by
+  have hqr : RingTheory.Sequence.IsQuasiRegular Γ(Y, U) (List.ofFn b) := by
     refine (forall_isQuasiRegularRel_germ_iff Y U hU b).mp fun y hy => ?_
     rw [hbdef, germFamily_res U₀ U hUU₀ a y hy]
     exact (forall_isQuasiRegularRel_germ_iff Y U₀ hU₀ a).mpr hqr₀ y (hUU₀ hy)

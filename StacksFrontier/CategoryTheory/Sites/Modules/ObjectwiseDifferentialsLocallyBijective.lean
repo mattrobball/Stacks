@@ -56,9 +56,10 @@ only in the proofs.
 * [Stacks Project, Tag 04BN](https://stacks.math.columbia.edu/tag/04BN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v v₁ u u₁
 
@@ -218,3 +219,4 @@ end Sheafification
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -61,22 +61,24 @@ after subtracting the lift is a morphism through `M₁`, which the hypothesis on
   a generator of `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Preadditive Pretriangulated ZeroObject
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive _root_.CategoryTheory.Pretriangulated ZeroObject
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 /-! ### Morphisms factoring through a property of objects -/
 
 section FactorsThrough
 
-variable (D : ObjectProperty C)
+variable (D : CategoryTheory.ObjectProperty C)
 
 /-- A morphism `f : X ⟶ Y` *factors through* `D : ObjectProperty C` if it is a composite
 `X ⟶ Z ⟶ Y` with `D Z`. -/
@@ -85,34 +87,34 @@ def FactorsThrough {X Y : C} (f : X ⟶ Y) : Prop :=
 
 variable {D}
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Any morphism into an object of `D` factors through `D`. -/
-lemma FactorsThrough.of_prop {X Y : C} (hY : D Y) (f : X ⟶ Y) : D.FactorsThrough f :=
+lemma FactorsThrough.of_prop {X Y : C} (hY : D Y) (f : X ⟶ Y) : (CategoryTheory.ObjectProperty.FactorsThrough D f) :=
   ⟨Y, f, 𝟙 Y, hY, comp_id f⟩
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- The zero morphism factors through any `D` containing a zero object. -/
-lemma FactorsThrough.zero [D.ContainsZero] {X Y : C} : D.FactorsThrough (0 : X ⟶ Y) := by
+lemma FactorsThrough.zero [D.ContainsZero] {X Y : C} : (CategoryTheory.ObjectProperty.FactorsThrough D (0 : X ⟶ Y)) := by
   obtain ⟨O, _, hOD⟩ := D.exists_prop_of_containsZero
   exact ⟨O, 0, 0, hOD, by simp⟩
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Postcomposing a morphism that factors through `D` with any morphism again factors
 through `D`. -/
-lemma FactorsThrough.comp_right {X Y Y' : C} {f : X ⟶ Y} (hf : D.FactorsThrough f)
-    (g : Y ⟶ Y') : D.FactorsThrough (f ≫ g) := by
+lemma FactorsThrough.comp_right {X Y Y' : C} {f : X ⟶ Y} (hf : (CategoryTheory.ObjectProperty.FactorsThrough D f))
+    (g : Y ⟶ Y') : (CategoryTheory.ObjectProperty.FactorsThrough D (f ≫ g)) := by
   obtain ⟨Z, a, b, hZ, hab⟩ := hf
   exact ⟨Z, a, b ≫ g, hZ, by rw [← assoc, hab]⟩
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Precomposing a morphism that factors through `D` with any morphism again factors
 through `D`. -/
 lemma FactorsThrough.comp_left {X' X Y : C} (g : X' ⟶ X) {f : X ⟶ Y}
-    (hf : D.FactorsThrough f) : D.FactorsThrough (g ≫ f) := by
+    (hf : (CategoryTheory.ObjectProperty.FactorsThrough D f)) : (CategoryTheory.ObjectProperty.FactorsThrough D (g ≫ f)) := by
   obtain ⟨Z, a, b, hZ, hab⟩ := hf
   exact ⟨Z, g ≫ a, b, hZ, by rw [assoc, hab]⟩
 
@@ -120,8 +122,8 @@ lemma FactorsThrough.comp_left {X' X Y : C} (g : X' ⟶ X) {f : X ⟶ Y}
 the two intermediate objects are replaced by their direct sum, which lies in `D` because a
 strictly full triangulated subcategory is closed under binary direct sums. -/
 lemma FactorsThrough.add [D.IsClosedUnderIsomorphisms] [D.IsTriangulated] {X Y : C}
-    {f g : X ⟶ Y} (hf : D.FactorsThrough f) (hg : D.FactorsThrough g) :
-    D.FactorsThrough (f + g) := by
+    {f g : X ⟶ Y} (hf : (CategoryTheory.ObjectProperty.FactorsThrough D f)) (hg : (CategoryTheory.ObjectProperty.FactorsThrough D g)) :
+    (CategoryTheory.ObjectProperty.FactorsThrough D (f + g)) := by
   obtain ⟨Z₁, a₁, b₁, hZ₁, h₁⟩ := hf
   obtain ⟨Z₂, a₂, b₂, hZ₂, h₂⟩ := hg
   exact ⟨Z₁ ⊞ Z₂, biprod.lift a₁ a₂, biprod.desc b₁ b₂,
@@ -132,39 +134,39 @@ end FactorsThrough
 
 /-! ### The objects all of whose morphisms from `A` factor through `D` -/
 
-variable (A D : ObjectProperty C)
+variable (A D : CategoryTheory.ObjectProperty C)
 
 /-- The property of an object `Y` that every morphism to `Y` from an object satisfying `A`
 factors through `D`. Verdier's left localizing condition for `A` and `B` says exactly that
 every object of `B` has this property for `D = A ⊓ B`. -/
-def leftFactoring : ObjectProperty C :=
-  fun Y ↦ ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), D.FactorsThrough f
+def leftFactoring : CategoryTheory.ObjectProperty C :=
+  fun Y ↦ ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), (CategoryTheory.ObjectProperty.FactorsThrough D f)
 
 variable {A D}
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Unfolding `ObjectProperty.leftFactoring`. -/
 lemma prop_leftFactoring_iff (Y : C) :
-    A.leftFactoring D Y ↔ ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), D.FactorsThrough f :=
+    (CategoryTheory.ObjectProperty.leftFactoring A D Y) ↔ ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), (CategoryTheory.ObjectProperty.FactorsThrough D f) :=
   Iff.rfl
 
 variable (A D)
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Every object of `D` has the property: a morphism into it factors through itself. -/
-lemma le_leftFactoring : D ≤ A.leftFactoring D :=
+lemma le_leftFactoring : D ≤ (CategoryTheory.ObjectProperty.leftFactoring A D) :=
   fun _ hY _ _ f ↦ FactorsThrough.of_prop hY f
 
 variable {A D}
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- An object receiving only zero morphisms from `A` has the property, as soon as `D`
 contains a zero object. -/
 lemma prop_leftFactoring_of_forall_eq_zero [D.ContainsZero] {Y : C}
-    (hY : ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), f = 0) : A.leftFactoring D Y := by
+    (hY : ∀ ⦃X : C⦄, A X → ∀ (f : X ⟶ Y), f = 0) : (CategoryTheory.ObjectProperty.leftFactoring A D Y) := by
   intro X hX f
   rw [hY hX f]
   exact FactorsThrough.zero
@@ -173,7 +175,7 @@ variable (A D)
 
 /-- `A.leftFactoring D` is closed under isomorphisms. -/
 instance leftFactoring.instIsClosedUnderIsomorphisms :
-    (A.leftFactoring D).IsClosedUnderIsomorphisms where
+    ((CategoryTheory.ObjectProperty.leftFactoring A D)).IsClosedUnderIsomorphisms where
   of_iso {Y Y'} e hY := by
     intro X hX f
     have h := (hY hX (f ≫ e.inv)).comp_right e.hom
@@ -181,7 +183,7 @@ instance leftFactoring.instIsClosedUnderIsomorphisms :
 
 /-- `A.leftFactoring D` is stable under retracts. -/
 instance leftFactoring.instIsStableUnderRetracts :
-    (A.leftFactoring D).IsStableUnderRetracts where
+    ((CategoryTheory.ObjectProperty.leftFactoring A D)).IsStableUnderRetracts where
   of_retract {Y Y'} r hY' := by
     intro X hX f
     have h := (hY' hX (f ≫ r.i)).comp_right r.r
@@ -189,15 +191,15 @@ instance leftFactoring.instIsStableUnderRetracts :
 
 /-- If `A` and `D` are stable under shifts, then so is `A.leftFactoring D`. -/
 instance leftFactoring.instIsStableUnderShift [A.IsStableUnderShift ℤ]
-    [D.IsStableUnderShift ℤ] : (A.leftFactoring D).IsStableUnderShift ℤ where
+    [D.IsStableUnderShift ℤ] : ((CategoryTheory.ObjectProperty.leftFactoring A D)).IsStableUnderShift ℤ where
   isStableUnderShiftBy n := ⟨by
     intro Y hY X hX f
-    obtain ⟨g, hg⟩ := (shiftFunctor C n).map_surjective
-      ((shiftFunctorCompIsoId C (-n) n (neg_add_cancel n)).hom.app X ≫ f)
+    obtain ⟨g, hg⟩ := (CategoryTheory.shiftFunctor C n).map_surjective
+      ((CategoryTheory.shiftFunctorCompIsoId C (-n) n (neg_add_cancel n)).hom.app X ≫ f)
     obtain ⟨Z, a, b, hZ, hab⟩ := hY (A.le_shift (-n) _ hX) g
-    refine ⟨Z⟦n⟧, (shiftFunctorCompIsoId C (-n) n (neg_add_cancel n)).inv.app X ≫ a⟦n⟧',
+    refine ⟨Z⟦n⟧, (CategoryTheory.shiftFunctorCompIsoId C (-n) n (neg_add_cancel n)).inv.app X ≫ a⟦n⟧',
       b⟦n⟧', D.le_shift n _ hZ, ?_⟩
-    rw [assoc, ← Functor.map_comp, hab, hg, Iso.inv_hom_id_app_assoc]⟩
+    rw [assoc, ← CategoryTheory.Functor.map_comp, hab, hg, CategoryTheory.Iso.inv_hom_id_app_assoc]⟩
 
 /-! ### Closure under extensions -/
 
@@ -209,9 +211,9 @@ factorisation of `f ≫ T.mor₂` along `T.mor₂` is killed by passing to the f
 constructed through the cone of `c ⟶ Z₃`, which lies in `A` because `D ≤ A`. -/
 lemma isTriangulatedClosed₂_leftFactoring [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
     [D.IsClosedUnderIsomorphisms] [D.IsTriangulated] (hDA : D ≤ A) :
-    (A.leftFactoring D).IsTriangulatedClosed₂ where
+    ((CategoryTheory.ObjectProperty.leftFactoring A D)).IsTriangulatedClosed₂ where
   ext₂' T hT h₁ h₃ := by
-    refine le_isoClosure _ _ ?_
+    refine CategoryTheory.ObjectProperty.le_isoClosure _ _ ?_
     intro c hc f
     obtain ⟨Z₃, α, β, hZ₃, hαβ⟩ := h₃ hc (f ≫ T.mor₂)
     obtain ⟨Cn, hCn, p, w₃, hTα⟩ := A.distinguished_cocone_triangle α hc (hDA _ hZ₃)
@@ -220,7 +222,7 @@ lemma isTriangulatedClosed₂_leftFactoring [A.IsClosedUnderIsomorphisms] [A.IsT
     obtain ⟨ψ, hψ⟩ := Triangle.yoneda_exact₂ _ hTα (β ≫ T.mor₃) hα0
     replace hψ : β ≫ T.mor₃ = p ≫ ψ := hψ
     obtain ⟨W, ψ₁, ψ₂, hW, hψ₁₂⟩ :=
-      (A.leftFactoring D).le_shift (1 : ℤ) _ h₁ hCn ψ
+      ((CategoryTheory.ObjectProperty.leftFactoring A D)).le_shift (1 : ℤ) _ h₁ hCn ψ
     obtain ⟨Zf, hZf, s, δ, hTZ⟩ := D.distinguished_cocone_triangle₁ (p ≫ ψ₁) hZ₃ hW
     have hsc : s ≫ p ≫ ψ₁ = 0 := comp_distTriang_mor_zero₁₂ _ hTZ
     have hαp : α ≫ p = 0 := comp_distTriang_mor_zero₁₂ _ hTα
@@ -246,13 +248,13 @@ lemma isTriangulatedClosed₂_leftFactoring [A.IsClosedUnderIsomorphisms] [A.IsT
 
 /-- A colimit presentation of `X` indexed by a discrete category, read as a colimit cofan. -/
 private noncomputable def isColimitCofanOfColimitPresentation {J : Type w} {X : C}
-    (pres : ColimitPresentation (Discrete J) X) :
+    (pres : ColimitPresentation (CategoryTheory.Discrete J) X) :
     IsColimit (Cofan.mk X fun j ↦ pres.ι.app ⟨j⟩) :=
   Cofan.IsColimit.mk _
-    (fun t ↦ pres.isColimit.desc (Cocone.mk t.pt (Discrete.natTrans fun j ↦ t.inj j.as)))
+    (fun t ↦ pres.isColimit.desc (Cocone.mk t.pt (CategoryTheory.Discrete.natTrans fun j ↦ t.inj j.as)))
     (fun _ j ↦ pres.isColimit.fac _ ⟨j⟩)
     (fun t m hm ↦ pres.isColimit.uniq
-      (Cocone.mk t.pt (Discrete.natTrans fun j ↦ t.inj j.as)) m fun j ↦ hm j.as)
+      (Cocone.mk t.pt (CategoryTheory.Discrete.natTrans fun j ↦ t.inj j.as)) m fun j ↦ hm j.as)
 
 /-- **The coproduct step.** If every object of `A` is compact for `Type w`-indexed coproducts
 and `D` is a strictly full triangulated subcategory, the objects into which every morphism
@@ -265,7 +267,7 @@ summands, by `CategoryTheory.bijective_cofanMap`; the induction over that direct
 `CategoryTheory.ObjectProperty.FactorsThrough.add`. -/
 lemma isClosedUnderColimitsOfShape_leftFactoring [D.IsClosedUnderIsomorphisms]
     [D.IsTriangulated] (hA : ∀ X : C, A X → IsCompactObject.{w} X) (J : Type w) :
-    (A.leftFactoring D).IsClosedUnderColimitsOfShape (Discrete J) where
+    ((CategoryTheory.ObjectProperty.leftFactoring A D)).IsClosedUnderColimitsOfShape (CategoryTheory.Discrete J) where
   colimitsOfShape_le := by
     classical
     rintro Y ⟨pres⟩
@@ -288,11 +290,11 @@ lemma isClosedUnderColimitsOfShape_leftFactoring [D.IsClosedUnderIsomorphisms]
 every object of `A` compact for `Type w`-indexed coproducts. If every object of `G` receives
 only morphisms from `A` that factor through `D`, then so does every object of the localizing
 subcategory generated by `G`. -/
-theorem localizingClosure_le_leftFactoring {G : ObjectProperty C}
+theorem localizingClosure_le_leftFactoring {G : CategoryTheory.ObjectProperty C}
     [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
     [D.IsClosedUnderIsomorphisms] [D.IsTriangulated] (hDA : D ≤ A)
-    (hA : ∀ X : C, A X → IsCompactObject.{w} X) (hG : G ≤ A.leftFactoring D) :
-    G.localizingClosure.{w} ≤ A.leftFactoring D :=
+    (hA : ∀ X : C, A X → IsCompactObject.{w} X) (hG : G ≤ (CategoryTheory.ObjectProperty.leftFactoring A D)) :
+    (localizingClosure.{w} G) ≤ (CategoryTheory.ObjectProperty.leftFactoring A D) :=
   have := isTriangulatedClosed₂_leftFactoring A D hDA
   have := fun J : Type w ↦ isClosedUnderColimitsOfShape_leftFactoring A D hA J
   localizingClosure_le hG
@@ -305,11 +307,11 @@ subcategory it generates. If every morphism from an object of `A` to an object o
 through `A ⊓ N`, then `A` is left `N`-localizing in the sense of Verdier, so that
 `ObjectProperty.IsVerdierLeftLocalizing.fullyFaithful` makes `A/(A ⊓ N) ⟶ C/N` fully
 faithful. -/
-theorem isVerdierLeftLocalizing_localizingClosure {G : ObjectProperty C}
+theorem isVerdierLeftLocalizing_localizingClosure {G : CategoryTheory.ObjectProperty C}
     [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
     (hA : ∀ X : C, A X → IsCompactObject.{w} X)
-    (hG : G ≤ A.leftFactoring (A ⊓ G.localizingClosure.{w})) :
-    A.IsVerdierLeftLocalizing G.localizingClosure.{w} where
+    (hG : G ≤ (CategoryTheory.ObjectProperty.leftFactoring A (A ⊓ (localizingClosure.{w} G)))) :
+    A.IsVerdierLeftLocalizing (localizingClosure.{w} G) where
   fac {X Y} f hX hY := by
     obtain ⟨Z, a, b, ⟨hZA, hZN⟩, hab⟩ :=
       localizingClosure_le_leftFactoring A _ inf_le_left hA hG Y hY hX f
@@ -319,12 +321,12 @@ theorem isVerdierLeftLocalizing_localizingClosure {G : ObjectProperty C}
 objects of `A`.** If `A` is a strictly full triangulated subcategory all of whose objects are
 compact for `Type w`-indexed coproducts and the generators `G` lie in `A`, then `A` is left
 `G.localizingClosure`-localizing. -/
-theorem isVerdierLeftLocalizing_localizingClosure_of_le {G : ObjectProperty C}
+theorem isVerdierLeftLocalizing_localizingClosure_of_le {G : CategoryTheory.ObjectProperty C}
     [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
     (hA : ∀ X : C, A X → IsCompactObject.{w} X) (hG : G ≤ A) :
-    A.IsVerdierLeftLocalizing G.localizingClosure.{w} :=
+    A.IsVerdierLeftLocalizing (localizingClosure.{w} G) :=
   isVerdierLeftLocalizing_localizingClosure A hA
-    (le_trans (le_inf hG (G.le_localizingClosure)) (le_leftFactoring A _))
+    (le_trans (le_inf hG ((le_localizingClosure G))) (le_leftFactoring A _))
 
 /-! ### Generators outside `A`, controlled by orthogonality -/
 
@@ -338,19 +340,19 @@ Together with `ObjectProperty.isVerdierLeftLocalizing_localizingClosure`, this i
 Verdier's condition be verified for a localizing subcategory with generators *outside* `A`:
 such a generator need not lie in `A ⊓ N`, it is enough that no nonzero morphism reach it from
 a shift of a generator of `A`. -/
-lemma prop_leftFactoring_triangEnvelope_of_rightOrthogonal (P : ObjectProperty C)
-    (D : ObjectProperty C) [D.ContainsZero] {Y : C}
+lemma prop_leftFactoring_triangEnvelope_of_rightOrthogonal (P : CategoryTheory.ObjectProperty C)
+    (D : CategoryTheory.ObjectProperty C) [D.ContainsZero] {Y : C}
     (hY : (P.shiftClosure ℤ).rightOrthogonal Y) :
-    P.triangEnvelope.leftFactoring D Y := by
-  have key : P.triangEnvelope ≤ ((singleton Y).shiftClosure ℤ).leftOrthogonal := by
-    refine (triangEnvelope_le_iff _).2 fun Z hZ W g hW ↦ ?_
+    (CategoryTheory.ObjectProperty.leftFactoring P.triangEnvelope D Y) := by
+  have key : P.triangEnvelope ≤ ((CategoryTheory.ObjectProperty.singleton Y).shiftClosure ℤ).leftOrthogonal := by
+    refine (CategoryTheory.ObjectProperty.triangEnvelope_le_iff _).2 fun Z hZ W g hW ↦ ?_
     obtain ⟨V, a, e, hV⟩ := hW
-    obtain rfl := (singleton_iff _ _).1 hV
-    rw [← cancel_mono e.hom, zero_comp]
+    obtain rfl := (CategoryTheory.ObjectProperty.singleton_iff _ _).1 hV
+    rw [← CategoryTheory.cancel_mono e.hom, zero_comp]
     exact (P.shiftClosure ℤ).rightOrthogonal.le_shift a Y hY _
-      (le_shiftClosure (A := ℤ) P Z hZ)
+      (CategoryTheory.ObjectProperty.le_shiftClosure (A := ℤ) P Z hZ)
   refine prop_leftFactoring_of_forall_eq_zero fun X hX f ↦ ?_
-  exact key X hX f ⟨Y, 0, ((shiftFunctorZero C ℤ).app Y).symm, (singleton_iff Y Y).2 rfl⟩
+  exact key X hX f ⟨Y, 0, ((CategoryTheory.shiftFunctorZero C ℤ).app Y).symm, (CategoryTheory.ObjectProperty.singleton_iff Y Y).2 rfl⟩
 
 /-- **Verdier's left localizing condition for generators of two kinds.** Let `P` be a nonempty
 property of objects of a triangulated category `C`, let `A = P.triangEnvelope` be the thick
@@ -364,17 +366,18 @@ differential graded modules, whose thick envelope is the image of the homotopy c
 complexes, and `Ac` is the acyclic modules, which receive no nonzero morphism from a shift of
 a representable. The resulting Verdier quotient `C/N` is the quotient of the derived category
 by the part of `N` generated by the representables. -/
-theorem isVerdierLeftLocalizing_localizingClosure_triangEnvelope {P Ac : ObjectProperty C}
-    [P.Nonempty] [IsTriangulated C]
+theorem isVerdierLeftLocalizing_localizingClosure_triangEnvelope {P Ac : CategoryTheory.ObjectProperty C}
+    [P.Nonempty] [CategoryTheory.IsTriangulated C]
     (hA : ∀ X : C, P.triangEnvelope X → IsCompactObject.{w} X)
     (hAc : ∀ Y : C, Ac Y → (P.shiftClosure ℤ).rightOrthogonal Y) :
-    P.triangEnvelope.IsVerdierLeftLocalizing (P ⊔ Ac).localizingClosure.{w} := by
+    P.triangEnvelope.IsVerdierLeftLocalizing (localizingClosure.{w} (P ⊔ Ac)) := by
   refine isVerdierLeftLocalizing_localizingClosure _ hA fun Y hY ↦ ?_
   obtain hY | hY := hY
-  · exact le_leftFactoring _ _ Y ⟨le_triangEnvelope P Y hY,
-      (P ⊔ Ac).le_localizingClosure Y (Or.inl hY)⟩
+  · exact le_leftFactoring _ _ Y ⟨CategoryTheory.ObjectProperty.le_triangEnvelope P Y hY,
+      (le_localizingClosure (P ⊔ Ac) Y (Or.inl hY))⟩
   · exact prop_leftFactoring_triangEnvelope_of_rightOrthogonal P _ (hAc Y hY)
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

@@ -31,7 +31,8 @@ vanishes, and an object with no nonzero morphism to `D^{≥ n+1}` lies in `D^{�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d₀ v' u u'
 
@@ -108,3 +109,4 @@ theorem baseChangeMinus_obj_obj
 end DerivedExtensionOfScalars
 
 end Deformation.ComplexLift
+end Stacks

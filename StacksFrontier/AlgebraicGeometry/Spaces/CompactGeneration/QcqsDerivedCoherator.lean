@@ -16,6 +16,7 @@ compactly generated (Stacks 09IY).
 * `AlgebraicGeometry.Space.isLeftAdjoint_ι_qcohDerived`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -23,16 +24,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- For a quasi-compact and quasi-separated algebraic space `X`, the inclusion
 `D_QCoh(𝒪_X) ⟶ D(𝒪_X)` has a right adjoint `DQ_X`, with a shift structure making the
@@ -49,7 +51,7 @@ theorem exists_isTriangulated_rightAdjoint_ι_qcohDerived (X : AlgebraicSpaces B
   have := hasCoproducts_quasicoherentDerivedCategory_ringUniverse B S hS X.obj X.property
   have := fun I : Type u => isClosedUnderColimitsOfShape_qcohDerived B S hS X I
   have := hGc
-  exact exists_isTriangulated_rightAdjoint_of_compact_generator _ G hG
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compact_generator _ G hG
 
 /-- For a quasi-compact and quasi-separated algebraic space `X`, the inclusion
 `D_QCoh(𝒪_X) ⟶ D(𝒪_X)` has a right adjoint. -/
@@ -62,3 +64,4 @@ theorem isLeftAdjoint_ι_qcohDerived (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

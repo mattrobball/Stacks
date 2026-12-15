@@ -60,7 +60,7 @@ theorem isInvertible_ringCatSheaf_of_isInvertible (L : X.Modules)
 
 /-- The degree of the chosen representative of a Picard class. -/
 def ofSchemeDegreeFun (x : ofScheme X) : ℤ :=
-  @invertibleCurveDegree k _ X f _ hdim (picardRepresentative X.toRingedSpace x).obj
+  @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim (picardRepresentative X.toRingedSpace x).obj
     (isInvertible_ringCatSheaf_of_isInvertible _ (picardRepresentative X.toRingedSpace x).property)
 
 /-- The degree of the representative of the class of `ℒ` is the degree of `ℒ`: the two modules
@@ -69,7 +69,7 @@ theorem ofSchemeDegreeFun_picardClass (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (structureIsSheaf X.toRingedSpace) L) :
     ofSchemeDegreeFun k f hdim
         (Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) L hL) =
-      @invertibleCurveDegree k _ X f _ hdim L (isInvertible_ringCatSheaf_of_isInvertible L hL) := by
+      @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L (isInvertible_ringCatSheaf_of_isInvertible L hL) := by
   have e := ((Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).1
     (classOf_picardRepresentative X.toRingedSpace
       (Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) L hL))).some
@@ -78,7 +78,7 @@ theorem ofSchemeDegreeFun_picardClass (L : X.Modules)
     (picardRepresentative X.toRingedSpace
       (Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) L
         hL)).property
-  exact invertibleCurveDegree_eq_of_iso k f hdim e
+  exact AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k f hdim e
 
 /-- **The degree homomorphism `deg : Pic(X) ⟶ ℤ`** of a scheme proper of dimension at most one
 over a field: `[ℒ] ↦ deg ℒ`.  It is well defined because the degree is an isomorphism invariant,
@@ -105,14 +105,14 @@ def ofSchemeDegree : ofScheme X →+ ℤ :=
     let := isInvertible_ringCatSheaf_of_isInvertible _ Lx.property
     let := isInvertible_ringCatSheaf_of_isInvertible _ Ly.property
     let := isInvertible_ringCatSheaf_of_isInvertible _ hLxy
-    exact invertibleCurveDegree_tensorSheaf_eq_add k f hdim Lx.obj Ly.obj
+    exact AlgebraicGeometry.invertibleCurveDegree_tensorSheaf_eq_add k f hdim Lx.obj Ly.obj
 
 /-- **The degree of the class of an invertible module is the degree of that module.** -/
 @[simp] theorem ofSchemeDegree_picardClass (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (structureIsSheaf X.toRingedSpace) L) :
     ofSchemeDegree k f hdim
         (Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) L hL) =
-      @invertibleCurveDegree k _ X f _ hdim L (isInvertible_ringCatSheaf_of_isInvertible L hL) :=
+      @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L (isInvertible_ringCatSheaf_of_isInvertible L hL) :=
   ofSchemeDegreeFun_picardClass k f hdim L hL
 
 /-- **`Pic⁰(X)`, the degree-zero Picard group**: the kernel of the degree homomorphism. -/

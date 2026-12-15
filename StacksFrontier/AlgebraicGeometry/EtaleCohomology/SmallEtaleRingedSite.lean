@@ -39,22 +39,24 @@ sections `0` and `1` of the structure sheaf are nowhere equal, and every section
 * [Stacks Project, Tag 04HZ](https://stacks.math.columbia.edu/tag/04HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure sheaf of commutative rings -/
 
 /-- The presheaf of commutative rings of global functions on the small étale site of `S`. -/
 public abbrev SmallEtale.commRingStructurePresheaf :
     (SmallEtale B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmallEtale.toScheme B S hS).op ⋙ Scheme.Γ
+  (SmallEtale.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The canonical functor from the small étale site to schemes is the inclusion into the big
 étale slice followed by the forgetful functor of that slice. -/
@@ -68,9 +70,9 @@ presheaf underlying `AlgebraicGeometry.SmallEtale.structureSheaf`. -/
 public theorem commRingStructurePresheaf_comp_forget₂ :
     SmallEtale.commRingStructurePresheaf B S hS ⋙ forget₂ CommRingCat RingCat =
       (SmallEtale.structureSheaf B S hS).obj := by
-  change (SmallEtale.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget₂ CommRingCat RingCat =
+  change (SmallEtale.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat =
     ((SmallEtale.inclusion B S hS ⋙ Over.post B.inclusion) ⋙ Over.forget S).op ⋙
-      Scheme.Γ ⋙ forget₂ CommRingCat RingCat
+      AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat
   rw [toScheme_eq_post_comp_forget]
 
 /-- Global functions form a sheaf of commutative rings on the small étale site of `S`. -/
@@ -159,7 +161,7 @@ locally ringed site. -/
 public theorem smallEtaleRingedSite_isLocallyRinged :
     RingedSite.IsLocallyRinged (smallEtaleRingedSite B S hS) := by
   obtain ⟨P, hP⟩ :=
-    (GrothendieckTopology.hasConservativeFamily_iff_exists
+    (CategoryTheory.GrothendieckTopology.hasConservativeFamily_iff_exists
       (SmallEtale.topology B S hS)).1 (SmallEtale.hasConservativeFamily B S hS)
   exact RingedSite.isLocallyRinged_of_local_stalks (smallEtaleRingedSite B S hS) P hP
     fun p _ => isLocalRing_presheafFiber_commRingStructurePresheaf B S hS p
@@ -167,3 +169,4 @@ public theorem smallEtaleRingedSite_isLocallyRinged :
 end AlgebraicGeometry
 
 end
+end Stacks

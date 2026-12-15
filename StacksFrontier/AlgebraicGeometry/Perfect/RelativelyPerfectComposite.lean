@@ -33,15 +33,17 @@ Tor amplitude of `K_x` over `𝒪_{S,s}` (Stacks 0B66).
 * [Stacks Project, Lemma 15.66.13 (Tag 0B66)](https://stacks.math.columbia.edu/tag/0B66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -65,7 +67,7 @@ local instance (priority := 10000) preservesFiniteColimits_restrictScalars_0E30
 
 attribute [local instance] commRing_stalk_structure_at
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The pointwise bound for a composite.** At every point `y` of `Y`, if the derived stalk of
 `M` read over `𝒪_{X, f y}` has Tor amplitude in `[c, d]` and the derived stalk of `K` at `f y`
@@ -98,19 +100,19 @@ def RelativeStalkTensorBound (g : X ⟶ S) (f : Y ⟶ X)
 /-- **Relative perfectness along a composite, from the pointwise bound.** If `K` is `S`-perfect
 for `g` and `M` is `X`-perfect for `f`, and the pointwise bound `RelativeStalkTensorBound` holds,
 then `M ⊗ᴸ Lf^*K` is `S`-perfect for `f ≫ g`. -/
-theorem isPerfectRelativeTo_comp_derivedTensor_of_stalkBound (g : X ⟶ S) (f : Y ⟶ X) [Flat g]
-    [LocallyOfFinitePresentation g] [Flat f] [LocallyOfFinitePresentation f]
+theorem isPerfectRelativeTo_comp_derivedTensor_of_stalkBound (g : X ⟶ S) (f : Y ⟶ X) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (T : Stacks.DerivedTensor.RingedSite.DerivedTensorProduct Y.toRingedSpace.sheaf)
     (hT : RelativeStalkTensorBound g f T)
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (M : DerivedCategory (OXMod.{u, u} Y.toRingedSpace))
-    (hK : g.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage S.toRingedSpace g.base)) K)
-    (hM : f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage X.toRingedSpace f.base)) M) :
-    (f ≫ g).IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+    (hK : (IsPerfectRelativeTo g (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage S.toRingedSpace g.base)) K))
+    (hM : (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage X.toRingedSpace f.base)) M)) :
+    (IsPerfectRelativeTo (f ≫ g) (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace (f ≫ g).base))
-      ((T.tensor.obj M).obj ((derivedPullback f.toLRSHom.toShHom).obj K)) := by
+      ((T.tensor.obj M).obj ((derivedPullback f.toLRSHom.toShHom).obj K))) := by
   refine ⟨RingedSpace.isPseudoCoherent_derivedTensorProduct Y.toRingedSpace T M _ hM.1
     (Scheme.Hom.isPseudoCoherent_derivedPullback f K hK.1), ?_⟩
   obtain ⟨I, U, hU, hKU⟩ := (locallyHasFiniteTorDimension_derivedScalarRestriction_iff_exists_cover
@@ -121,7 +123,7 @@ theorem isPerfectRelativeTo_comp_derivedTensor_of_stalkBound (g : X ⟶ S) (f : 
     (isGenuineRelativeTensorFamily_canonical (f ≫ g)) _).2
     ⟨I × J, fun ij =>
         (⟨f.base ⁻¹' (U ij.1).carrier, (U ij.1).is_open'.preimage f.base.hom.continuous⟩ :
-      Opens Y) ⊓ V ij.2, ?_, fun ij => ?_⟩
+      AlgebraicGeometry.Scheme.Opens Y) ⊓ V ij.2, ?_, fun ij => ?_⟩
   · refine top_unique fun y _ => ?_
     have hxU : f.base y ∈ iSup U := by rw [hU]; trivial
     have hyV : y ∈ iSup V := by rw [hV]; trivial
@@ -139,3 +141,4 @@ theorem isPerfectRelativeTo_comp_derivedTensor_of_stalkBound (g : X ⟶ S) (f : 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

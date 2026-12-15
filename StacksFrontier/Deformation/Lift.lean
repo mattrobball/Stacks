@@ -57,12 +57,13 @@ fixed projection, and the projection to the proposed image must form a limiting 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Lifts over a fibre product -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v uF vF
 
 /-- The category of lifts of `x` along `f`. Its objects are arrows to `x` lying over `f`; its
@@ -717,7 +718,7 @@ end
 /-! ### Lifts with one factor fixed -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v uF vF
 
 /-- The object at the source of a lift, regarded as an object of the appropriate fibre. -/
@@ -1037,7 +1038,7 @@ end
 /-! ### Lifts over a composite of fibre squares -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uF vF
 
@@ -1092,3 +1093,4 @@ public theorem liftClassesEquivOuterProdOfCompositePullback
 end
 
 end Deformation
+end Stacks

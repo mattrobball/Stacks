@@ -32,17 +32,19 @@ Stacks 0A4Y.
 * [Stacks Project, Tag 0A4Y](https://stacks.math.columbia.edu/tag/0A4Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -65,7 +67,7 @@ at most one. If one of the four generic quasi-finiteness conditions of Stacks 0A
 theorem exists_isOpenSubspace_isFinite_pullback_snd_of_localRingDimension_le_one
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hp : IsProper B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (y : points B S hS Y) (hy : localRingDimension B S hS y ≤ 1)
     (hgeneric :
       (∀ x : points B S hS X, localRingDimension B S hS x = 0 →
@@ -84,3 +86,4 @@ theorem exists_isOpenSubspace_isFinite_pullback_snd_of_localRingDimension_le_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

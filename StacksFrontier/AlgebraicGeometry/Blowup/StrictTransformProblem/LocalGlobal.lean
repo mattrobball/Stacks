@@ -72,13 +72,15 @@ blowup of `S` in `K`, so locality of `P` gives `P` for the strict transform in `
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace StrictTransformProblem
 
@@ -89,7 +91,7 @@ is used.** `Stacks.Blowup.strictTransformMap` and `Stacks.Blowup.strictTransform
 over `Stacks.Blowup.blowUp`, while `AlgebraicGeometry.strictTransformToBlowUp` and
 `AlgebraicGeometry.strictTransformBlowUpModule` are built over `AlgebraicGeometry.blowUp`; the
 two triples are isomorphic, so a property invariant under isomorphism cannot tell them apart. -/
-public theorem p_strictTransform_iff (D : StrictTransformProblem.{u}) {Y T : Scheme.{u}}
+public theorem p_strictTransform_iff (D : StrictTransformProblem.{u}) {Y T : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ T) (G : Y.Modules) (ℐ : T.IdealSheafData) :
     D.P (Stacks.Blowup.strictTransformMap g ℐ) (Stacks.Blowup.strictTransformModule g ℐ G) ↔
       D.P (strictTransformToBlowUp g ℐ) (strictTransformBlowUpModule g ℐ G) :=
@@ -113,14 +115,14 @@ public def restrict (D : StrictTransformProblem.{u}) (W : D.S.Opens)
   quasiSeparatedSpace := W.ι.isOpenEmbedding.quasiSeparatedSpace
   X := Limits.pullback D.f W.ι
   f := pullback.snd D.f W.ι
-  F := (Scheme.Modules.pullback (pullback.fst D.f W.ι)).obj D.F
+  F := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f W.ι)).obj D.F
   quasicoherent := inferInstance
   U := W.ι ⁻¹ᵁ D.U
   compact_U := by
     let : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
     rw [W.ι.isEmbedding.isCompact_iff]
     change IsCompact (W.ι.base '' (W.ι.base ⁻¹' (D.U : Set D.S)))
-    rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
+    rw [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι]
     simpa [Set.inter_comm] using IsCompact.inter_of_isOpen hW D.compact_U W.is_open' D.U.is_open'
   P := D.P
   invariant_under_iso := D.invariant_under_iso
@@ -144,22 +146,22 @@ public def transform (D : StrictTransformProblem.{u}) (C : D.S.IdealSheafData)
     (hC : FinitePresentation C.subschemeι) : StrictTransformProblem.{u} where
   S := blowUp C
   compactSpace :=
-    haveI : IsProper (blowUpToBase C) :=
+    haveI : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    QuasiCompact.compactSpace_of_compactSpace (blowUpToBase C)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase C)
   quasiSeparatedSpace :=
-    haveI : IsProper (blowUpToBase C) :=
+    haveI : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    quasiSeparatedSpace_of_quasiSeparated (blowUpToBase C)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (blowUpToBase C)
   X := Stacks.StrictTransform.scheme D.f (blowUpToBase C) (exceptionalIdeal C)
   f := strictTransformToBlowUp D.f C
   F := strictTransformBlowUpModule D.f C D.F
   quasicoherent := inferInstance
   U := blowUpToBase C ⁻¹ᵁ D.U
   compact_U :=
-    haveI : IsProper (blowUpToBase C) :=
+    haveI : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.is_open' D.compact_U
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.is_open' D.compact_U
   P := D.P
   invariant_under_iso := D.invariant_under_iso
   stable := by
@@ -176,13 +178,13 @@ public lemma transform_P (D : StrictTransformProblem.{u}) (C : D.S.IdealSheafDat
 /-! ### The local step -/
 
 /-- The blowup of a finitely presented centre is proper over the base. -/
-private theorem isProper_blowUpToBase_of_finitePresentation {X : Scheme.{u}}
+private theorem isProper_blowUpToBase_of_finitePresentation {X : AlgebraicGeometry.Scheme.{u}}
     (C : X.IdealSheafData) (hC : FinitePresentation C.subschemeι) :
-    IsProper (blowUpToBase C) :=
+    AlgebraicGeometry.IsProper (blowUpToBase C) :=
   isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
 
 /-- A finite product of finitely presented centres is finitely presented. -/
-private theorem finitePresentation_prod_subschemeι {X : Scheme.{u}} {ι : Type*}
+private theorem finitePresentation_prod_subschemeι {X : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
     (s : Finset ι) (A : ι → X.IdealSheafData)
     (hA : ∀ i, FinitePresentation (A i).subschemeι) : FinitePresentation (s.prod A).subschemeι :=
   (finitePresentation_subschemeι_iff_isFiniteType _).mpr
@@ -191,11 +193,11 @@ private theorem finitePresentation_prod_subschemeι {X : Scheme.{u}} {ι : Type*
 
 /-- A set disjoint from the support of a centre has preimage disjoint from the support of the
 inverse image of the centre. -/
-private theorem disjoint_preimage_support_comap {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem disjoint_preimage_support_comap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (J : X.IdealSheafData)
     {s : Set X} (h : Disjoint s (J.support : Set X)) :
     Disjoint (f.base ⁻¹' s) ((J.comap f).support : Set Y) := by
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   exact h.preimage f.base
 
 /-- **The transformed problem has the property over the inverse image of an open on which the
@@ -211,46 +213,46 @@ private theorem p_restrict_transform (D : StrictTransformProblem.{u}) (V : D.S.O
     (K : D.S.IdealSheafData) (hKl : K.comap V.ι = Il * Jl)
     (hIlP : D.P (strictTransformToBlowUp (pullback.snd D.f V.ι) Il)
       (strictTransformBlowUpModule (pullback.snd D.f V.ι) Il
-        ((Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))) :
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))) :
     D.P (pullback.snd (strictTransformToBlowUp D.f K)
         (blowUpToBase K ⁻¹ᵁ V : (blowUp K).Opens).ι)
-      ((Scheme.Modules.pullback (pullback.fst (strictTransformToBlowUp D.f K)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (strictTransformToBlowUp D.f K)
         (blowUpToBase K ⁻¹ᵁ V : (blowUp K).Opens).ι)).obj
         (strictTransformBlowUpModule D.f K D.F)) := by
   have := isProper_blowUpToBase_of_finitePresentation Il hIlfp
   let : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
   let : QuasiSeparatedSpace V.toScheme := V.ι.isOpenEmbedding.quasiSeparatedSpace
-  let : CompactSpace (blowUp Il) := QuasiCompact.compactSpace_of_compactSpace (blowUpToBase Il)
+  let : CompactSpace (blowUp Il) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase Il)
   let : QuasiSeparatedSpace (blowUp Il) :=
-    quasiSeparatedSpace_of_quasiSeparated (blowUpToBase Il)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (blowUpToBase Il)
   have hMfp : FinitePresentation (Jl.comap (blowUpToBase Il)).subschemeι :=
     finitePresentation_comap_subschemeι Jl (blowUpToBase Il) hJlfp
   have hUV : IsCompact ((V.ι ⁻¹ᵁ D.U : V.toScheme.Opens) : Set V.toScheme) :=
     (D.restrict V hV).compact_U
   have hUVbl : IsCompact ((((blowUpToBase Il) ≫ V.ι) ⁻¹ᵁ D.U : (blowUp Il).Opens) :
       Set (blowUp Il)) :=
-    QuasiCompact.isCompact_preimage (f := blowUpToBase Il) _ (V.ι ⁻¹ᵁ D.U).is_open' hUV
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := blowUpToBase Il) _ (V.ι ⁻¹ᵁ D.U).is_open' hUV
   have hMdisj : Disjoint ((((blowUpToBase Il) ≫ V.ι) ⁻¹ᵁ D.U : (blowUp Il).Opens) :
         Set (blowUp Il))
       (((Jl.comap (blowUpToBase Il)).support) : Set (blowUp Il)) :=
     disjoint_preimage_support_comap _ Jl hJldisj
   have hP2 := D.stable (strictTransformToBlowUp (pullback.snd D.f V.ι) Il)
     (strictTransformBlowUpModule (pullback.snd D.f V.ι) Il
-      ((Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))
     (blowUpToBase Il ≫ V.ι) hUVbl (Jl.comap (blowUpToBase Il)) hMfp hMdisj hIlP
   have hP3 := (D.p_strictTransform_iff (strictTransformToBlowUp (pullback.snd D.f V.ι) Il)
     (strictTransformBlowUpModule (pullback.snd D.f V.ι) Il
-      ((Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F))
     (Jl.comap (blowUpToBase Il))).mp hP2
   obtain ⟨k, hk, ⟨hkF⟩⟩ := exists_strictTransformBlowUpModule_iso_comp
     (pullback.snd D.f V.ι) Il (Il * Jl) (Jl.comap (blowUpToBase Il))
     (supportSet_mul_eq_union_image_comap Il Jl) (blowUpMulIso Il Jl)
-    ((Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F)
   have hP4 := (D.invariant_under_iso _ _ _ _ k
     ((Over.forget V.toScheme).mapIso (blowUpMulIso Il Jl)) hk.symm hkF).mp hP3
   have hP5 : D.P (strictTransformToBlowUp (pullback.snd D.f V.ι) (K.comap V.ι))
       (strictTransformBlowUpModule (pullback.snd D.f V.ι) (K.comap V.ι)
-        ((Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f V.ι)).obj D.F)) := by
     rw [hKl]
     exact hP4
   obtain ⟨eT, eY, hmap, ⟨hmod⟩⟩ := exists_strictTransformBlowUp_iso_restrict D.f K V D.F
@@ -301,7 +303,7 @@ public theorem isSolvable_of_local (D : StrictTransformProblem.{u})
       IsCompact ((blowUpToBase (Finset.univ.prod A) ⁻¹ᵁ
         (W ((t.equivFin.symm i) : D.S)) : (blowUp (Finset.univ.prod A)).Opens) :
           Set (blowUp (Finset.univ.prod A))) :=
-    fun i ↦ QuasiCompact.isCompact_preimage (f := blowUpToBase (Finset.univ.prod A)) _
+    fun i ↦ AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := blowUpToBase (Finset.univ.prod A)) _
       (W ((t.equivFin.symm i) : D.S)).is_open' (hVc i)
   have hZcover : (⋃ i : Fin t.card, ((blowUpToBase (Finset.univ.prod A) ⁻¹ᵁ
       (W ((t.equivFin.symm i) : D.S)) : (blowUp (Finset.univ.prod A)).Opens) :
@@ -331,3 +333,4 @@ end StrictTransformProblem
 end AlgebraicGeometry
 
 end
+end Stacks

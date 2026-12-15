@@ -57,28 +57,30 @@ members of a covering sieve, and these cover the points of `S`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace.EtaleCoverCounterexample
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (σ : Type (u + 1)) [TopologicalSpace σ] [DiscreteTopology σ]
 
 /-- The presheaf `T ↦ C(|T|, σ)` of continuous, that is locally constant, `σ`-valued functions
 on the big fppf site of `S`. -/
 def contPresheaf : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
-  (BigFppfOver.toScheme B S hS).op ⋙ continuousMapPresheaf.{u + 1, u} σ
+  (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.continuousMapPresheaf.{u + 1, u} σ
 
 omit [DiscreteTopology σ] in
 /-- Locally constant `σ`-valued functions form an fppf sheaf: they form an fpqc sheaf on all
 schemes, and restrict to a sheaf on the big fppf site of `S`. -/
 theorem isSheaf_contPresheaf :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (contPresheaf B S hS σ) :=
-  isSheaf_bigFppf_of_isSheaf_fpqc B S hS ((Over.forget S).op ⋙ continuousMapPresheaf σ)
+  isSheaf_bigFppf_of_isSheaf_fpqc B S hS ((Over.forget S).op ⋙ AlgebraicGeometry.continuousMapPresheaf σ)
     ((Over.forget S).op_comp_isSheaf_of_isSheaf _ _ _
-      (isSheaf_fpqcTopology_continuousMapPresheaf σ))
+      (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf σ))
 
 /-- The fppf sheaf of locally constant `σ`-valued functions. -/
 def contSheaf : FppfSheaf B S hS := ⟨contPresheaf B S hS σ, isSheaf_contPresheaf B S hS σ⟩
@@ -123,13 +125,13 @@ theorem exists_isPullback_constMap (s : σ) (U : BigFppfOver B S hS)
         (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (base B S hS)),
       IsPullback r ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p)
         (constMap B S hS σ s _) ξ ∧
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) := by
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map p) := by
   let J := BigFppfOver.topology B S hS
   let φ : C((BigFppfOver.toScheme B S hS).obj U, σ) := uliftYonedaEquiv ξ.hom
   let O : ((BigFppfOver.toScheme B S hS).obj U).Opens :=
     ⟨φ ⁻¹' {s}, (isOpen_discrete _).preimage φ.continuous⟩
   obtain ⟨W, p, hp, hrange, huniv⟩ := exists_restrict_bigFppfOver U O
-  have hmono : Mono p := (BigFppfOver.toScheme B S hS).mono_of_mono_map (IsOpenImmersion.mono _)
+  have hmono : Mono p := (BigFppfOver.toScheme B S hS).mono_of_mono_map (AlgebraicGeometry.IsOpenImmersion.mono _)
   refine ⟨W, p, J.uliftYoneda.{u + 1}.map (toBase B S hS W), ?_, hp⟩
   have hpre : IsPullback (J.uliftYoneda.{u + 1}.map (toBase B S hS W)).hom
       (J.uliftYoneda.{u + 1}.map p).hom (constMap B S hS σ s _).hom ξ.hom := by
@@ -174,7 +176,7 @@ theorem isRepresentableEtale_constMap (s : σ) :
 surjective, a locally constant function being constant on the members of an open cover. -/
 theorem isLocallySurjective_sigmaDesc_constMap :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc fun s : σ ↦ constMap B S hS σ s
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun s : σ ↦ constMap B S hS σ s
       ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj (base B S hS))) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
@@ -241,10 +243,11 @@ theorem not_isFormalAlgebraicSpace_contSheaf [Nonempty S]
 end AlgebraicGeometry.FormalSpace.EtaleCoverCounterexample
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 open EtaleCoverCounterexample in
 /-- **Stacks 0AJ1 is false without a bound on the index.** Over a nonempty scheme `S` of a big
@@ -266,7 +269,7 @@ theorem not_forall_isFormalAlgebraicSpace_of_etaleCover [Nonempty S] :
       (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
         Space.HasPropertyULift.{u + 1} B S hS
           (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) →
-      Sheaf.IsLocallySurjective (Sigma.desc f) →
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f) →
       IsFormalAlgebraicSpace B S hS X := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
@@ -276,10 +279,11 @@ theorem not_forall_isFormalAlgebraicSpace_of_etaleCover [Nonempty S] :
   have : DiscreteTopology σ := ⟨rfl⟩
   have hσ : Cardinal.lift.{u + 1} B.cutoff ≤ #σ := by
     rw [Cardinal.mk_uLift, Cardinal.mk_out]
-  exact not_isFormalAlgebraicSpace_contSheaf B S hS σ hσ
-    (h σ (contSheaf B S hS σ) _ _
-      (fun _ ↦ isFormalAlgebraicSpace_uliftYoneda B S hS (base B S hS))
-      (fun s ↦ isRepresentableEtale_constMap B S hS σ s)
-      (isLocallySurjective_sigmaDesc_constMap B S hS σ))
+  exact EtaleCoverCounterexample.not_isFormalAlgebraicSpace_contSheaf B S hS σ hσ
+    (h σ (EtaleCoverCounterexample.contSheaf B S hS σ) _ _
+      (fun _ ↦ isFormalAlgebraicSpace_uliftYoneda B S hS (EtaleCoverCounterexample.base B S hS))
+      (fun s ↦ EtaleCoverCounterexample.isRepresentableEtale_constMap B S hS σ s)
+      (EtaleCoverCounterexample.isLocallySurjective_sigmaDesc_constMap B S hS σ))
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

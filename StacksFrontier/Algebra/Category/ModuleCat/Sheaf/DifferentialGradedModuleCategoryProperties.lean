@@ -78,13 +78,15 @@ the free module universe `m` is what keeps it more general than that case.
 * [Stacks Project, Tag 0FSK](https://stacks.math.columbia.edu/tag/0FSK)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe s₁ s₂ t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -124,3 +126,4 @@ theorem differentialGradedModule_abelian_ab5_hasLimits_hasColimits_forget
 end SheafOfModules
 
 end
+end Stacks

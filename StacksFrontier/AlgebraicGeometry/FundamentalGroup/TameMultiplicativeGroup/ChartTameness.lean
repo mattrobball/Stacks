@@ -32,13 +32,15 @@ to tameness at `0` through the inversion `x ↦ x⁻¹` of `k[x]_x`.
   tameness at `∞` is tameness at `0` of the cover twisted by the inversion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -113,24 +115,24 @@ def inversion : Ring k ≃+* Ring k :=
 
 /-- The chart at `∞` is the chart at `0` precomposed with the inversion. -/
 theorem chartInfty_eq :
-    chartInfty k = Spec.map (CommRingCat.ofHom (inversionHom k)) ≫ chartZero k := by
-  rw [chartInfty, chartZero, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    chartInfty k = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inversionHom k)) ≫ chartZero k := by
+  rw [chartInfty, chartZero, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     inversionHom_comp_algebraMap]
 
 /-- The local ring of `Spec k[x]` at a point, with its `k[x]`-algebra structure. -/
-abbrev stalkAt (q : Spec (CommRingCat.of k[X])) : CommRingCat :=
-  (Spec (CommRingCat.of k[X])).presheaf.stalk q
+abbrev stalkAt (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) : CommRingCat :=
+  (AlgebraicGeometry.Spec (CommRingCat.of k[X])).presheaf.stalk q
 
 /-- The `k[x]`-algebra structure on the local ring of `Spec k[x]` at `q`. -/
-instance (q : Spec (CommRingCat.of k[X])) : Algebra k[X] (stalkAt k q) :=
-  StructureSheaf.stalkAlgebra (CommRingCat.of k[X]) q
+instance (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) : Algebra k[X] (stalkAt k q) :=
+  AlgebraicGeometry.StructureSheaf.stalkAlgebra (CommRingCat.of k[X]) q
 
 /-- The ideal of a point of `Spec k[x]` is prime. -/
-instance (q : Spec (CommRingCat.of k[X])) : q.asIdeal.IsPrime := q.isPrime
+instance (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) : q.asIdeal.IsPrime := q.isPrime
 
 /-- The local ring of `Spec k[x]` at `q` is the localization of `k[x]` at the prime `q`. -/
-instance (q : Spec (CommRingCat.of k[X])) : IsLocalization.AtPrime (stalkAt k q) q.asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk (CommRingCat.of k[X]) q
+instance (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) : IsLocalization.AtPrime (stalkAt k q) q.asIdeal :=
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (CommRingCat.of k[X]) q
 
 variable {k}
 
@@ -138,33 +140,33 @@ variable (k) in
 /-- The chart at `0` is the inclusion of the basic open `D(x)` of `Spec k[x]`, through the
 isomorphism `D(x) ≅ Spec k[x]_x`. -/
 theorem basicOpenIsoSpecAway_hom_chartZero :
-    (basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).hom ≫ chartZero k =
-      Scheme.Opens.ι (X := Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])) :=
-  basicOpenIsoSpecAway_hom_SpecMap _
+    (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).hom ≫ chartZero k =
+      AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])) :=
+  AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap _
 
 /-- The morphism `Spec C ⟶ Spec k[x]_x` induced by `φ` is the cover map
 `AffineFieldFactors.coverMap` to `D(x)` followed by the isomorphism `D(x) ≅ Spec k[x]_x`. -/
 theorem coverMap_comp_basicOpenIsoSpecAway_hom {C : Type u} [CommRing C] (φ : Ring k →+* C) :
     letI : Algebra (Localization.Away (X : k[X])) C := φ.toAlgebra
-    (Iso.refl (Spec (CommRingCat.of C))).hom ≫ Spec.map (CommRingCat.ofHom φ) =
+    (Iso.refl (AlgebraicGeometry.Spec (CommRingCat.of C))).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
       AffineFieldFactors.coverMap (R := CommRingCat.of k[X]) (X : k[X]) C ≫
-        (basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).hom := by
+        (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).hom := by
   let : Algebra (Localization.Away (X : k[X])) C := φ.toAlgebra
   rw [Iso.refl_hom, Category.id_comp, AffineFieldFactors.coverMap, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
 /-- The spectrum of the map to the stalk at `q` is `fromSpecStalk q`. -/
-private theorem spec_map_algebraMap_stalk (q : Spec (CommRingCat.of k[X])) :
-    Spec.map (CommRingCat.ofHom (algebraMap (CommRingCat.of k[X])
-      ((Spec (CommRingCat.of k[X])).presheaf.stalk q))) =
-      (Spec (CommRingCat.of k[X])).fromSpecStalk q := by
-  rw [Spec.fromSpecStalk_eq']
+private theorem spec_map_algebraMap_stalk (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (CommRingCat.of k[X])
+      ((AlgebraicGeometry.Spec (CommRingCat.of k[X])).presheaf.stalk q))) =
+      (AlgebraicGeometry.Spec (CommRingCat.of k[X])).fromSpecStalk q := by
+  rw [AlgebraicGeometry.Spec.fromSpecStalk_eq']
   rfl
 
 /-- **Tameness at `0` from the field factors.** -/
 theorem isTamelyRamifiedInCodimensionOne_chartZero_of (C : Type u) [CommRing C]
     (φ : Ring k →+* C)
-    (H : ∀ (q : Spec (CommRingCat.of k[X])), (X : k[X]) ∈ q.asIdeal →
+    (H : ∀ (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])), (X : k[X]) ∈ q.asIdeal →
       ∀ [IsDomain (stalkAt k q)] [IsDiscreteValuationRing (stalkAt k q)]
         (K L : Type u) [Field K] [Field L] [Algebra (stalkAt k q) K]
         [IsFractionRing (stalkAt k q) K] [Algebra K L] [FiniteDimensional K L]
@@ -175,10 +177,10 @@ theorem isTamelyRamifiedInCodimensionOne_chartZero_of (C : Type u) [CommRing C]
         Algebra.adjoin K (Set.range ψ) = ⊤ →
         IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo (stalkAt k q) K L) :
     Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
   let : Algebra (Localization.Away (X : k[X])) C := φ.toAlgebra
   have key : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])))
       (AffineFieldFactors.coverMap (R := CommRingCat.of k[X]) (X : k[X]) C) := by
     intro Z hZ hD hV K L _ _ _ _ _ _ _ _ _ hFF
     obtain ⟨ψ, hψ, hgen⟩ := AffineFieldFactors.exists_ringHom_of_isFieldFactorAt Z.genericPoint
@@ -197,8 +199,8 @@ the boundary (`x ∈ q`) with discrete valuation local ring, every field factor 
 tamely ramified over that local ring. -/
 theorem isTamelyRamifiedWithRespectTo_of_chartZero {C : Type u} [CommRing C] (φ : Ring k →+* C)
     (h : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ)))
-    (q : Spec (CommRingCat.of k[X])) (hq : (X : k[X]) ∈ q.asIdeal)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+    (q : AlgebraicGeometry.Spec (CommRingCat.of k[X])) (hq : (X : k[X]) ∈ q.asIdeal)
     [IsDomain (stalkAt k q)] [IsDiscreteValuationRing (stalkAt k q)]
     (K L : Type u) [Field K] [Field L] [Algebra (stalkAt k q) K]
     [IsFractionRing (stalkAt k q) K] [Algebra K L] [FiniteDimensional K L]
@@ -209,24 +211,24 @@ theorem isTamelyRamifiedWithRespectTo_of_chartZero {C : Type u} [CommRing C] (φ
     (hgen : Algebra.adjoin K (Set.range ψ) = ⊤) :
     IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo (stalkAt k q) K L := by
   let : Algebra (Localization.Away (X : k[X])) C := φ.toAlgebra
-  have hj : (basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).symm.hom ≫
-      Scheme.Opens.ι (X := Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])) =
+  have hj : (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).symm.hom ≫
+      AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (CommRingCat.of k[X])) (PrimeSpectrum.basicOpen (X : k[X])) =
         chartZero k := by
     rw [Iso.symm_hom, ← basicOpenIsoSpecAway_hom_chartZero k, Iso.inv_hom_id_assoc]
-  have hf : (Iso.refl (Spec (CommRingCat.of C))).hom ≫
+  have hf : (Iso.refl (AlgebraicGeometry.Spec (CommRingCat.of C))).hom ≫
       AffineFieldFactors.coverMap (R := CommRingCat.of k[X]) (X : k[X]) C =
-        Spec.map (CommRingCat.ofHom φ) ≫
-          (basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).symm.hom := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
+          (AlgebraicGeometry.basicOpenIsoSpecAway (R := CommRingCat.of k[X]) (X : k[X])).symm.hom := by
     rw [Iso.refl_hom, Category.id_comp, Iso.symm_hom]
     rfl
   have h' := Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne.of_iso _ _ hj hf h
   have hco : Order.coheight q = 1 := by
-    have h1 := ringKrullDim_stalk_eq_coheight q
+    have h1 := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight q
     rw [IsDiscreteValuationRing.ringKrullDim_eq_one] at h1
     exact_mod_cast h1.symm
-  obtain ⟨Z, rfl⟩ : ∃ Z : PrimeDivisor (Spec (CommRingCat.of k[X])), Z.genericPoint = q :=
+  obtain ⟨Z, rfl⟩ : ∃ Z : PrimeDivisor (AlgebraicGeometry.Spec (CommRingCat.of k[X])), Z.genericPoint = q :=
     ⟨PrimeDivisor.ofCoheightOne q hco, PrimeDivisor.genericPoint_ofCoheightOne q hco⟩
-  have hZ : Z.genericPoint ∉ Set.range (Scheme.Opens.ι (X := Spec (CommRingCat.of k[X]))
+  have hZ : Z.genericPoint ∉ Set.range (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (CommRingCat.of k[X]))
       (PrimeSpectrum.basicOpen (X : k[X]))).base := by
     rintro ⟨u, hu⟩
     rw [← hu] at hq
@@ -252,20 +254,20 @@ theorem isIso_ofHom_inversionHom : IsIso (CommRingCat.ofHom (inversionHom k)) :=
 theorem isTamelyRamifiedInCodimensionOne_chartInfty_iff {C : Type u} [CommRing C]
     (φ : Ring k →+* C) :
     Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartInfty k)
-        (Spec.map (CommRingCat.ofHom φ)) ↔
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ↔
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-        (Spec.map (CommRingCat.ofHom (φ.comp (inversionHom k)))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ.comp (inversionHom k)))) := by
   have := isIso_ofHom_inversionHom (k := k)
-  let eU : Gm k ≅ Gm k := asIso (Spec.map (CommRingCat.ofHom (inversionHom k)))
-  have hcomp : Spec.map (CommRingCat.ofHom (φ.comp (inversionHom k))) =
-      Spec.map (CommRingCat.ofHom φ) ≫ eU.hom := by
-    rw [asIso_hom, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  let eU : Gm k ≅ Gm k := asIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inversionHom k)))
+  have hcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ.comp (inversionHom k))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ eU.hom := by
+    rw [asIso_hom, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · exact Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne.of_iso eU
-      (Iso.refl (Spec (CommRingCat.of C))) (by rw [asIso_hom, chartInfty_eq])
+      (Iso.refl (AlgebraicGeometry.Spec (CommRingCat.of C))) (by rw [asIso_hom, chartInfty_eq])
       (by rw [Iso.refl_hom, Category.id_comp, hcomp]) h
   · refine Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne.of_iso eU.symm
-      (Iso.refl (Spec (CommRingCat.of C))) ?_ ?_ h
+      (Iso.refl (AlgebraicGeometry.Spec (CommRingCat.of C))) ?_ ?_ h
     · rw [Iso.symm_hom, chartInfty_eq]
       change eU.inv ≫ eU.hom ≫ chartZero k = chartZero k
       rw [Iso.inv_hom_id_assoc]
@@ -275,3 +277,4 @@ theorem isTamelyRamifiedInCodimensionOne_chartInfty_iff {C : Type u} [CommRing C
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

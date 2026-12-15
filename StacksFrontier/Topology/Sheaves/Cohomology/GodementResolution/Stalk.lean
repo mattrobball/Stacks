@@ -41,8 +41,9 @@ comparisons:
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
-open SSet Simplicial AlgebraicTopology
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
+open _root_.SSet Simplicial _root_.AlgebraicTopology
 open scoped ZeroObject
 
 universe u v w
@@ -118,7 +119,7 @@ noncomputable def constantToSingle (A : C) :
 `A →1→ A →0→ A →1→ ⋯`, and `𝟙 A` in every slot `i = j + 1` is a homotopy from the identity to
 the composite through `A[0]`. -/
 noncomputable def constantHomotopy (A : C) :
-    Homotopy (𝟙 (constantComplex A)) (constantToSingle A ≫ singleToConstant A) where
+    _root_.Homotopy (𝟙 (constantComplex A)) (constantToSingle A ≫ singleToConstant A) where
   hom i j := if i = j + 1 then 𝟙 A else 0
   zero i j h := by
     split_ifs with h'
@@ -381,3 +382,4 @@ theorem germ_comp_modulePullbackUnitStalkMap (M : SheafOfModules.{u} (structureS
 end PullbackStalk
 
 end AlgebraicGeometry.GodementResolution
+end Stacks

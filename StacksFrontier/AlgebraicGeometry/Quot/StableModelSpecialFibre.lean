@@ -47,7 +47,7 @@ namespace Stacks.Models
 fibre of `q` over `s`, a nonempty `V` has dimension one and at-worst-nodal singularities over
 `κ(s)`. -/
 theorem hasAtWorstNodalSingularities_of_isPullback_fiber {X S V : Scheme.{u}} {q : X ⟶ S}
-    (hq : IsAtWorstNodalOfRelativeDimensionOne q) (s : S) {j : V ⟶ X}
+    (hq : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) (s : S) {j : V ⟶ X}
     {g : V ⟶ Spec (.of (S.residueField s))} (sq : IsPullback j g q (S.fromSpecResidueField s))
     [Nonempty V] :
     topologicalKrullDim V = 1 ∧
@@ -60,7 +60,7 @@ theorem hasAtWorstNodalSingularities_of_isPullback_fiber {X S V : Scheme.{u}} {q
   obtain ⟨-, hdim, hnod⟩ := hfib s inferInstance
   refine ⟨(Scheme.homeoOfIso ι).isHomeomorph.topologicalKrullDim_eq.trans hdim, ?_⟩
   let f₁ : q.fiber s ⟶ Spec (.of (S.residueField s)) := q.fiberToSpecResidueField s
-  have : LocallyOfFiniteType f₁ := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField q s
+  have : LocallyOfFiniteType f₁ := AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField q s
   exact Stacks.Curves.hasAtWorstNodalSingularities_of_isIso f₁ g hdim ι.hom (𝟙 _) (by
       rw [Spec.map_id, Category.comp_id]
       exact sq.isoPullback_hom_snd) hnod
@@ -91,14 +91,14 @@ models `a : Y ⟶ X` with `𝒪_X = a_*𝒪_Y`; for a presentation `V` of the sp
 induced `aₛ : Yₛ ⟶ V` is a stable contraction of the special fibre `Yₛ` of `Y`
 ([Stacks, Tag 0E7Q]); `Yₛ` is a proper curve of dimension one over `κ` with `H⁰ = κ` and genus
 at least two; and `Y` is at-worst-nodal of relative dimension one ([Stacks, Tag 0CDG]). -/
-theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 0 < genus c)
-    {Y : Scheme.{u}} {q : Y ⟶ Spec (.of R)} {eY : C ≅ pullback q (genericPointInclusion R K)}
+theorem exists_isModelHom_isStableContraction_specialFibre (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 0 < AlgebraicGeometry.genus c)
+    {Y : Scheme.{u}} {q : Y ⟶ Spec (.of R)} {eY : C ≅ Limits.pullback q (genericPointInclusion R K)}
     (hY : IsMinimalModel c q eY)
-    {X : Scheme.{u}} {p : X ⟶ Spec (.of R)} {e : C ≅ pullback p (genericPointInclusion R K)}
-    (hX : IsModel c p e) (hst : IsStableFamilyOfSchemes B hZ p hR) :
+    {X : Scheme.{u}} {p : X ⟶ Spec (.of R)} {e : C ≅ Limits.pullback p (genericPointInclusion R K)}
+    (hX : IsModel c p e) (hst : AlgebraicGeometry.IsStableFamilyOfSchemes B hZ p hR) :
     ∃ a : Y ⟶ X, IsModelHom q p eY e a ∧
       IsIso (SheafOfModules.unitToPushforwardObjUnit a.toRingCatSheafHom) ∧
       ∃ (V : Scheme.{u}) (jX : V ⟶ X)
@@ -112,11 +112,11 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
           IsIso ((Scheme.ΓSpecIso (.of ((Spec (.of R)).residueField (closedPoint R)))).inv ≫
             (q.fiberToSpecResidueField (closedPoint R) : q.fiber (closedPoint R) ⟶
               Spec (.of ((Spec (.of R)).residueField (closedPoint R)))).appTop) ∧
-          2 ≤ genus (q.fiberToSpecResidueField (closedPoint R) : q.fiber (closedPoint R) ⟶
+          2 ≤ AlgebraicGeometry.genus (q.fiberToSpecResidueField (closedPoint R) : q.fiber (closedPoint R) ⟶
               Spec (.of ((Spec (.of R)).residueField (closedPoint R)))) ∧
-          IsAtWorstNodalOfRelativeDimensionOne q := by
+          AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q := by
   set s₀ : Spec (.of R) := closedPoint R
-  have hnod : IsAtWorstNodalOfRelativeDimensionOne p :=
+  have hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p :=
     hst.isAtWorstNodalOfRelativeDimensionOne fun _ hF => hF.1
   have : IsProper p := hst.isProper
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
@@ -134,7 +134,7 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
     hVsq hchain
   have hnodW := hchain.isAtWorstNodalOfRelativeDimensionOne hnod
   have : IsProper h := hchain.isProper
-  have : Flat (h ≫ p) := flat hnodW.1.1
+  have : Flat (h ≫ p) := AlgebraicGeometry.flat hnodW.1.1
   have hres : IsIso (h ∣_ (p ⁻¹ᵁ (genericPointInclusion R K).opensRange)) :=
     hchain.isIso_morphismRestrict _ fun y hy => isRegularLocalRing_stalk_of_isModel c p e y hy
   have := isIso_genericFiberMapOfHomOver_of_isIso_morphismRestrict (K := K) (h ≫ p) p h rfl hres
@@ -160,13 +160,13 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
     exact hφc
   have hd' : IsModelHom (h ≫ p) q eW eY (d ≫ φ.hom) := hd.comp hφ
   have hnodY₁ := hseq.isAtWorstNodalOfRelativeDimensionOne hnodW
-  have hnodY : IsAtWorstNodalOfRelativeDimensionOne q := by
+  have hnodY : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q := by
     rw [show q = φ.inv ≫ q₁ by rw [← hφq, Iso.inv_hom_id_assoc]]
     have : MorphismProperty.RespectsIso
-        (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u}) φ.inv q₁).mpr hnodY₁
+      (@AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne.{u}) φ.inv q₁).mpr hnodY₁
   obtain ⟨hg2V, htailV, hpropV, hbridgeV⟩ := hstabV
   have : IsProper gX := hpropV
   have : Nontrivial ↑(CommRingCat.of ↑((Spec (.of R)).residueField s₀)) :=
@@ -174,7 +174,7 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
   have : Nonempty V := nonempty_of_isIso_globalSections gX
   obtain ⟨hdimV, hnodV⟩ := hasAtWorstNodalSingularities_of_isPullback_fiber hnod _ hVsq
   have hidV : IsStableContraction gX gX (𝟙 V) :=
-    (IsIteratedContractionOfRationalBridges.identity
+    (AlgebraicGeometry.IsIteratedContractionOfRationalBridges.identity
       (k := (Spec (.of R)).residueField s₀) V gX).isStableContraction hdimV hnodV
       htailV hg2V (fun C _ => hbridgeV C)
   have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace gX
@@ -187,13 +187,13 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
   have hcs : IsStableContraction (k := (Spec (.of R)).residueField s₀) (cs ≫ gX) gX
       (cs ≫ 𝟙 V) :=
     IsStableContraction.comp cs (𝟙 V) rfl hOc hRc hidV
-  let ft : pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶
+  let ft : Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶
       Spec (.of ((Spec (.of R)).residueField s₀)) := pullback.snd _ _
   have sqY : IsPullback (q.fiberι s₀) ft q ((Spec (.of R)).fromSpecResidueField s₀) :=
     IsPullback.of_hasPullback _ _
   let d' := d ≫ φ.hom
   obtain ⟨ds, hds₁, hds₂⟩ :
-      ∃ ds : pullback h jX ⟶ pullback q ((Spec (.of R)).fromSpecResidueField s₀),
+      ∃ ds : Limits.pullback h jX ⟶ Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀),
       ds ≫ q.fiberι s₀ = pullback.fst h jX ≫ d' ∧ ds ≫ ft = cs ≫ gX :=
     ⟨sqY.lift (pullback.fst h jX ≫ d') (cs ≫ gX) (by
       rw [Category.assoc, hd'.1]
@@ -219,26 +219,26 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
       ft.appTop) :=
     Stacks.Curves.isIso_globalSections_of_isIso_unitToPushforwardObjUnit
       (k := (Spec (.of R)).residueField s₀) ds hds₂ hOd
-  have : Nonempty (pullback h jX : Scheme.{u}) := nonempty_of_isIso_globalSections (cs ≫ gX)
-  have : Nonempty (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
+  have : Nonempty (Limits.pullback h jX : Scheme.{u}) := nonempty_of_isIso_globalSections (cs ≫ gX)
+  have : Nonempty (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
     nonempty_of_isIso_globalSections ft
   have : Nonempty (q.fiber s₀) :=
-    (inferInstance : Nonempty (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}))
+    (inferInstance : Nonempty (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}))
   obtain ⟨hdimWs, hnodWs⟩ := hasAtWorstNodalSingularities_of_isPullback_fiber hnodW s₀ sqWfib
   obtain ⟨hdimYs, hnodYs⟩ := hasAtWorstNodalSingularities_of_isPullback_fiber hnodY s₀ sqY
-  have hgW : genus gX = genus (cs ≫ gX) :=
+  have hgW : AlgebraicGeometry.genus gX = AlgebraicGeometry.genus (cs ≫ gX) :=
     Stacks.Curves.genus_eq_of_isIso_unitToPushforwardObjUnit
       (k := (Spec (.of R)).residueField s₀) cs rfl hOc hRc
-  have hgY : genus ft = genus (cs ≫ gX) :=
+  have hgY : AlgebraicGeometry.genus ft = AlgebraicGeometry.genus (cs ≫ gX) :=
     Stacks.Curves.genus_eq_of_isIso_unitToPushforwardObjUnit
       (k := (Spec (.of R)).residueField s₀) ds hds₂ hOd hRd
-  have hg2Y : 2 ≤ genus ft := by rwa [hgY, ← hgW]
-  have hg2W : 2 ≤ genus (cs ≫ gX) := by rwa [← hgW]
+  have hg2Y : 2 ≤ AlgebraicGeometry.genus ft := by rwa [hgY, ← hgW]
+  have hg2W : 2 ≤ AlgebraicGeometry.genus (cs ≫ gX) := by rwa [← hgW]
   obtain ⟨Z, gZ, z, hz⟩ := exists_isStableContraction (k := (Spec (.of R)).residueField s₀) ft
     hdimYs hg2Y hnodYs
   have : IsProper (ds ≫ ft) := by rw [hds₂]; infer_instance
   have : IsProper ds := IsProper.of_comp ds ft
-  have : CompactSpace (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
+  have : CompactSpace (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace ft
   have hdz : IsStableContraction (k := (Spec (.of R)).residueField s₀) (cs ≫ gX) gZ (ds ≫ z) :=
     IsStableContraction.comp ds z hds₂ hOd hRd hz
@@ -254,9 +254,9 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
       (Stacks.AlgebraicGeometry.TopDegreeBaseChange.isIso_unitToPushforwardObjUnit_of_isIso _)
   have : IsProper (d' ≫ q) := by rw [hd'.1]; infer_instance
   have : IsProper d' := IsProper.of_comp d' q
-  have : Surjective d' := d'.surjective_of_isIso_app fun U =>
+  have : Surjective d' := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app d') fun U =>
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit d' hOd' U
-  have : IsReduced Y := isReduced_of_isRegular hY.regular
+  have : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_isRegular hY.regular
   have : X.IsSeparated := ⟨by rw [← terminal.comp_from p]; infer_instance⟩
   have : IsIso (genericFiberMapOfHomOver (K := K) (h ≫ p) q d' hd'.1) := by
     rw [show genericFiberMapOfHomOver (K := K) (h ≫ p) q d' hd'.1 = eW.inv ≫ eY.hom by
@@ -315,13 +315,13 @@ theorem exists_isModelHom_isStableContraction_specialFibre (B : BigFppfSite.{u})
     Stacks.Curves.StableModel.isIso_unitToPushforwardObjUnit_of_comp d' a hOd'
       (by rw [ha]; exact hOh)
   refine ⟨a, haM, hOa, V, jX, gX, hVsq, z ≫ ε.hom, ?_, hasst, hdimYs, hH0Ys, hg2Y, hnodY⟩
-  have : IsReduced (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsReduced (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
     Stacks.SemistableReduction.isReduced_fiber_of_isAtWorstNodal q hnodY s₀
-  have : Surjective ds := ds.surjective_of_isIso_app fun U =>
+  have : Surjective ds := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app ds) fun U =>
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit ds hOd U
   have : IsDominant ds := ⟨ds.surjective.denseRange⟩
   change (z ≫ ε.hom) ≫ jX = (pullback.fst q ((Spec (.of R)).fromSpecResidueField s₀) :
-    pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶ Y) ≫ a
+    Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶ Y) ≫ a
   refine ext_of_isDominant ds ?_
   rw [← Category.assoc, has, ← pullback.condition]
   exact (show (ds ≫ q.fiberι s₀) ≫ a = pullback.fst h jX ≫ h by

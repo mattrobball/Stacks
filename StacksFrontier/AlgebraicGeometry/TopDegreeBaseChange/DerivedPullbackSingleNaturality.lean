@@ -70,7 +70,7 @@ and in particular the composite stays under a single `H^d` throughout.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange

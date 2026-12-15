@@ -30,6 +30,7 @@ homotopy category by the chosen representative `CategoryTheory.HomotopyCategory.
 of its homotopy class, along which the action on homotopy categories is the action on complexes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -37,6 +38,7 @@ open CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {V : Type u₁} {W : Type u₂} [Category.{v₁} V] [Category.{v₂} W]
   [Preadditive V] [Preadditive W] [CategoryWithHomology V] [CategoryWithHomology W]
@@ -98,3 +100,4 @@ lemma inverseImage_quasiIso_mapHomotopyCategory [F.ReflectsIsomorphisms] :
 end CategoryTheory.Functor
 
 end
+end Stacks

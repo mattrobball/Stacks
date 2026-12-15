@@ -108,15 +108,17 @@ square this needs, which is the only place the hypothesis on the composite is us
 * [Stacks Project, Tag 0E0W](https://stacks.math.columbia.edu/tag/0E0W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The fibrewise flatness hypothesis of Stacks 0APS, read on étale charts.** For
@@ -132,13 +134,13 @@ abbrev HasFlatFibreCharts (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∀ (U V W : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y)
       (c : yoneda.obj W ⟶ Z) (h : U ⟶ V) (k : V ⟶ W),
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b →
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c →
     yoneda.map h ≫ b = a ≫ f →
     yoneda.map k ≫ c = b ≫ g →
@@ -158,16 +160,16 @@ private theorem holdsOnSurjectiveEtaleChart_flat_pair
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
     (hXn : HasEtaleLocalProperty B S hS X
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hYn : HasEtaleLocalProperty B S hS Y
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hZn : HasEtaleLocalProperty B S hS Z
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hflat : IsFlat B S hS (f ≫ g)) (hfib : HasFlatFibreCharts B S hS f g) :
     HoldsOnSurjectiveEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) f ∧
+        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f ∧
       (IsSurjective B S hS f → HoldsOnSurjectiveEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) g) := by
+        (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g) := by
   let T := BigFppfOver.toScheme B S hS
   obtain ⟨W, c, hcS, hcE⟩ := hZ.exists_atlas
   obtain ⟨V, b, k, hbE, hkcomm, hbSof, -⟩ :=
@@ -192,11 +194,11 @@ private theorem holdsOnSurjectiveEtaleChart_flat_pair
       (Stacks.Flatness.fiberHom (T.map h) (T.map k) w) :=
     hfib U V W a b c h k haE hbE hcE hhcomm hkcomm
   refine ⟨⟨U, V, a, b, h, haE, hbE, haSof hbS, hhcomm,
-    _root_.AlgebraicGeometry.flat_of_flat_fiberHom (T.map h) (T.map k) hfibchart⟩,
+    flat_of_flat_fiberHom (T.map h) (T.map k) hfibchart⟩,
     fun hfs => ?_⟩
   have := hhSof hfs
   exact ⟨V, W, b, c, k, hbE, hcE, hbS, hkcomm,
-    _root_.AlgebraicGeometry.flat_of_flat_fiberHom_of_surjective (T.map h) (T.map k) hfibchart⟩
+    flat_of_flat_fiberHom_of_surjective (T.map h) (T.map k) hfibchart⟩
 
 /-- **Stacks Project, Tag 0APS, conclusion (A).** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be morphisms
 of algebraic spaces over a scheme `S`. If `X`, `Y`, `Z` are locally Noetherian, `X` is flat
@@ -209,16 +211,16 @@ theorem isFlat_of_flatFibreCharts
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
     (hXn : HasEtaleLocalProperty B S hS X
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hYn : HasEtaleLocalProperty B S hS Y
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hZn : HasEtaleLocalProperty B S hS Z
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hflat : IsFlat B S hS (f ≫ g)) (hfib : HasFlatFibreCharts B S hS f g) :
     IsFlat B S hS f :=
   (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hX hY f).mpr
+    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    Flat.isEtaleLocalOnSourceAndTarget hX hY f).mpr
     (holdsOnSurjectiveEtaleChart_flat_pair B S hS hX hY hZ f g hXn hYn hZn hflat hfib).1
 
 /-- **Stacks Project, Tag 0APS, conclusion (B).** In the situation of
@@ -231,19 +233,20 @@ theorem isFlat_of_flatFibreCharts_of_isSurjective
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
     (hXn : HasEtaleLocalProperty B S hS X
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hYn : HasEtaleLocalProperty B S hS Y
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hZn : HasEtaleLocalProperty B S hS Z
-      (fun A : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
+      (fun A : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian A))
     (hflat : IsFlat B S hS (f ≫ g)) (hfib : HasFlatFibreCharts B S hS f g)
     (hfs : IsSurjective B S hS f) :
     IsFlat B S hS g :=
   (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hY hZ g).mpr
+    (@_root_.AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    Flat.isEtaleLocalOnSourceAndTarget hY hZ g).mpr
     ((holdsOnSurjectiveEtaleChart_flat_pair B S hS hX hY hZ f g hXn hYn hZn hflat hfib).2 hfs)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

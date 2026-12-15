@@ -44,15 +44,17 @@ the classes differing by a class pulled back from `T`.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {s : PicardSituation B S hS} (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base)
 
 /-! ### Naturality of the three maps in the test scheme -/
@@ -289,3 +291,4 @@ theorem picardSequence_splitExact (hstr : s.StructureSheafMapIso) (T : s.Schemes
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

@@ -760,15 +760,17 @@ applying those two lemmas with `exact` — which needs no motive — avoids that
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V X : AlgebraicSpaces B S hS}
 
 /-! ### The square of the inverse image of a closed subspace -/
@@ -1149,3 +1151,4 @@ theorem modulePullbackIdealSheafRestriction_comp (ψ : V ⟶ U) (φ : U ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

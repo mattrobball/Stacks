@@ -65,7 +65,7 @@ transporting.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 universe u
 
@@ -100,19 +100,19 @@ theorem subsingleton_hom_X₃_of_shortExact {S : ShortComplex C} (hS : S.ShortEx
 
 /-- `Ext` is invariant under isomorphisms of both arguments. -/
 theorem subsingleton_zExt_of_iso {A A' B B' : C} (eA : A ≅ A') (eB : B ≅ B') (k : ℤ)
-    (h : Subsingleton (Abelian.zExt A' B' k)) : Subsingleton (Abelian.zExt A B k) :=
+    (h : Subsingleton (CategoryTheory.Abelian.zExt A' B' k)) : Subsingleton (CategoryTheory.Abelian.zExt A B k) :=
   (Equiv.subsingleton_congr (Iso.homCongr ((DerivedCategory.singleFunctor C 0).mapIso eA)
     ((shiftFunctor _ k).mapIso ((DerivedCategory.singleFunctor C 0).mapIso eB)))).mpr h
 
 /-- `Ext` out of a zero object vanishes. -/
 theorem subsingleton_zExt_of_isZero {A : C} (hA : IsZero A) (B : C) (k : ℤ) :
-    Subsingleton (Abelian.zExt A B k) :=
+    Subsingleton (CategoryTheory.Abelian.zExt A B k) :=
   ⟨fun f g => ((DerivedCategory.singleFunctor C 0).map_isZero hA).eq_of_src f g⟩
 
 /-- `Ext` out of a finite coproduct vanishes when it vanishes out of every summand. -/
 theorem subsingleton_zExt_sigma {I : Type*} [Finite I] (A : I → C) (B : C) (k : ℤ)
-    (h : ∀ i, Subsingleton (Abelian.zExt (A i) B k)) :
-    Subsingleton (Abelian.zExt (∐ A) B k) := by
+    (h : ∀ i, Subsingleton (CategoryTheory.Abelian.zExt (A i) B k)) :
+    Subsingleton (CategoryTheory.Abelian.zExt (∐ A) B k) := by
   have hc := isColimitOfPreserves (DerivedCategory.singleFunctor C 0) (coproductIsCoproduct A)
   exact ⟨fun f g => hc.hom_ext fun ⟨i⟩ => (h i).elim _ _⟩
 
@@ -126,7 +126,7 @@ section Free
 quasi-coherent module: it is the cohomology of that module ([Stacks, Tag 01XB]). -/
 theorem subsingleton_zExt_unit {Y : Scheme.{u}} [IsAffine Y] (G : Y.Modules) [G.IsQuasicoherent]
     (k : ℤ) (hk : 1 ≤ k) :
-    Subsingleton (Abelian.zExt (_root_.SheafOfModules.unit Y.ringCatSheaf) G k) := by
+    Subsingleton (CategoryTheory.Abelian.zExt (_root_.SheafOfModules.unit Y.ringCatSheaf) G k) := by
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ k by omega)
   have hz := Stacks.Cohomology.CechAffineCover.isZero_rightDerived_evaluation_of_isAffineOpen Y G ⊤
     (isAffineOpen_top Y) n (by omega)
@@ -137,7 +137,7 @@ theorem subsingleton_zExt_unit {Y : Scheme.{u}} [IsAffine Y] (G : Y.Modules) [G.
 a quasi-coherent module. -/
 theorem subsingleton_zExt_free {Y : Scheme.{u}} [IsAffine Y] (I : Type u) [Finite I]
     (G : Y.Modules) [G.IsQuasicoherent] (k : ℤ) (hk : 1 ≤ k) :
-    Subsingleton (Abelian.zExt (_root_.SheafOfModules.free (R := Y.ringCatSheaf) I) G k) :=
+    Subsingleton (CategoryTheory.Abelian.zExt (_root_.SheafOfModules.free (R := Y.ringCatSheaf) I) G k) :=
   subsingleton_zExt_sigma (fun _ : I => _root_.SheafOfModules.unit Y.ringCatSheaf) G k
     fun _ => subsingleton_zExt_unit G k hk
 
@@ -189,7 +189,7 @@ mapping by an open immersion into some fixed open neighbourhood of `x`. -/
 def ExtVanishesNear {X : Scheme.{u}} (F : X.Modules) (x : X) (m : ℕ) : Prop :=
   ∃ V : X.Opens, x ∈ V ∧ ∀ (Y : Scheme.{u}) (ι : Y ⟶ X) [IsOpenImmersion ι] [IsAffine Y],
     Set.range ι.base ⊆ V → ∀ (G : X.Modules), G.IsQuasicoherent → ∀ k : ℤ, (m : ℤ) ≤ k →
-      Subsingleton (Abelian.zExt (F.restrict ι) (G.restrict ι) k)
+      Subsingleton (CategoryTheory.Abelian.zExt (F.restrict ι) (G.restrict ι) k)
 
 /-- The stalk of a free module of finite rank is projective over the local ring. -/
 theorem projective_stalk_free {X : Scheme.{u}} (x : X) (I : Type u) [Finite I] :
@@ -210,7 +210,7 @@ Noetherian scheme, if the stalk at `x` of a coherent module `F` has projective d
 over `𝒪_{X,x}`, then `Ext^k(F|_Y, G|_Y) = 0` for `k ≥ m` near `x`. -/
 theorem extVanishesNear_of_hasProjectiveDimensionLT {X : Scheme.{u}} [IsAffine X]
     [IsLocallyNoetherian X] :
-    ∀ (m : ℕ) (F : X.Modules), _root_.SheafOfModules.IsCoherent F → ∀ x : X,
+    ∀ (m : ℕ) (F : X.Modules), Root.SheafOfModules.IsCoherent F → ∀ x : X,
       HasProjectiveDimensionLT ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj F) m →
         ExtVanishesNear F x m
   | 0, F, hF, x, h => by
@@ -235,7 +235,7 @@ theorem extVanishesNear_of_hasProjectiveDimensionLT {X : Scheme.{u}} [IsAffine X
       ModuleCat.projective_of_module_projective _
     have : Module.Finite (X.presheaf.stalk x)
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj F) :=
-      _root_.SheafOfModules.finite_stalk X.sheaf F x
+      SheafOfModules.finite_stalk X.sheaf F x
     have hfree : Module.Free (X.presheaf.stalk x)
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj F) :=
       Module.free_of_flat_of_isLocalRing
@@ -259,10 +259,10 @@ theorem extVanishesNear_of_hasProjectiveDimensionLT {X : Scheme.{u}} [IsAffine X
       ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel φ))
         inferInstance inferInstance
     have hE :
-        _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.free (R := X.ringCatSheaf) σ.I) :=
+        Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.free (R := X.ringCatSheaf) σ.I) :=
       Stacks.AlgebraicGeometry.ProperMapping.isCoherent_sigma_modules _
         fun _ => Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
-    have hK : _root_.SheafOfModules.IsCoherent (kernel φ) :=
+    have hK : Root.SheafOfModules.IsCoherent (kernel φ) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_kernel φ
     have hS' := hS.map_of_exact (Stacks.ModuleSkyscraper.modulesStalkFunctor X x)
     have hKx : HasProjectiveDimensionLT
@@ -280,11 +280,11 @@ theorem extVanishesNear_of_hasProjectiveDimensionLT {X : Scheme.{u}} [IsAffine X
 ring.** If `X` is regular, `F` is coherent and `dim 𝒪_{X,x} ≤ c`, then there is an open
 neighbourhood `V` of `x` with `Ext^k_W(F|_W, G|_W) = 0` for every affine open `W ⊆ V`, every
 quasi-coherent `G` and every `k > c`. -/
-theorem exists_nbhd_subsingleton_zExt {X : Scheme.{u}} (hX : IsRegular X) (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (x : X) (c : ℕ) (hc : Order.coheight x ≤ c) :
+theorem exists_nbhd_subsingleton_zExt {X : Scheme.{u}} (hX : AlgebraicGeometry.IsRegular X) (F : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent F) (x : X) (c : ℕ) (hc : Order.coheight x ≤ c) :
     ∃ V : X.Opens, x ∈ V ∧ ∀ W : X.Opens, IsAffineOpen W → W ≤ V → ∀ G : X.Modules,
       G.IsQuasicoherent → ∀ k : ℤ, (c : ℤ) < k →
-        Subsingleton (Abelian.zExt (F.restrict W.ι) (G.restrict W.ι) k) := by
+        Subsingleton (CategoryTheory.Abelian.zExt (F.restrict W.ι) (G.restrict W.ι) k) := by
   have hLN : IsLocallyNoetherian X := (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).1
   obtain ⟨U, hU, hxU, -⟩ : ∃ U : X.Opens, U ∈ X.affineOpens ∧ x ∈ U ∧ U ≤ ⊤ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)

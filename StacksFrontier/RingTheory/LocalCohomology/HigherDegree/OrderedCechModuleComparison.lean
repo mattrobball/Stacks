@@ -135,7 +135,7 @@ def ordCochainModuleEquivCechTerm (p : ℕ) :
     ToType ((ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)).obj
         ((orderedModuleComplex (complementZeroLocus A I) (cechStandardOpen f)
           (complementZeroLocus_eq_iSup_cechStandardOpen f I hIf)
-          (associatedSheaf A M)).X p)) ≃ₗ[A] Cech.cechTerm f (M : Type _) (p + 1) :=
+          (associatedSheaf A M)).X p)) ≃ₗ[A] Root.Cech.cechTerm f (M : Type _) (p + 1) :=
   { (ordCochainEquivCechTerm f M p) with
     map_smul' := ordCochainToCechTerm_smul f I hIf M p
     invFun := (ordCochainEquivCechTerm f M p).symm
@@ -147,7 +147,7 @@ def ordCechModuleXIso (p : ℕ) :
     (ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)).obj
         ((orderedModuleComplex (complementZeroLocus A I) (cechStandardOpen f)
           (complementZeroLocus_eq_iSup_cechStandardOpen f I hIf) (associatedSheaf A M)).X p) ≅
-      (_root_.Cech.cechComplex f (M : Type _)).X (p + 1) :=
+      (Root.Cech.cechComplex f (M : Type _)).X (p + 1) :=
   (ordCochainModuleEquivCechTerm f I hIf M p).toModuleIso
 
 /-- The degreewise comparison of `A`-modules is the map
@@ -162,13 +162,13 @@ theorem ordCechModuleXIso_hom_apply (p : ℕ)
 /-- The degreewise comparison of `A`-modules commutes with the differentials. -/
 theorem ordCechModuleXIso_comm (p : ℕ) :
     (ordCechModuleXIso f I hIf M p).hom ≫
-        (_root_.Cech.cechComplex f (M : Type _)).d (p + 1) (p + 2) =
+        (Root.Cech.cechComplex f (M : Type _)).d (p + 1) (p + 2) =
       (ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)).map
           ((orderedModuleComplex (complementZeroLocus A I) (cechStandardOpen f)
             (complementZeroLocus_eq_iSup_cechStandardOpen f I hIf)
             (associatedSheaf A M)).d p (p + 1)) ≫
         (ordCechModuleXIso f I hIf M (p + 1)).hom := by
-  rw [_root_.Cech.cechComplex_d f (M : Type _) (p + 1), orderedModuleComplex_d]
+  rw [Root.Cech.cechComplex_d f (M : Type _) (p + 1), orderedModuleComplex_d]
   ext s
   exact (ordCochainToCechTerm_ordD f M p s).symm
 
@@ -180,7 +180,7 @@ def ordCechModuleShortComplexIso (q : ℕ) :
           (complementZeroLocus_eq_iSup_cechStandardOpen f I hIf)
           (associatedSheaf A M)).sc' q (q + 1) (q + 2)).map
         (ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)) ≅
-      (_root_.Cech.cechComplex f (M : Type _)).sc' (q + 1) (q + 2) (q + 3) :=
+      (Root.Cech.cechComplex f (M : Type _)).sc' (q + 1) (q + 2) (q + 3) :=
   ShortComplex.isoMk (ordCechModuleXIso f I hIf M q) (ordCechModuleXIso f I hIf M (q + 1))
     (ordCechModuleXIso f I hIf M (q + 2))
     (ordCechModuleXIso_comm f I hIf M q) (ordCechModuleXIso_comm f I hIf M (q + 1))
@@ -196,7 +196,7 @@ def ordCechModuleHomologyIso (q : ℕ) :
         ((orderedModuleComplex (complementZeroLocus A I) (cechStandardOpen f)
           (complementZeroLocus_eq_iSup_cechStandardOpen f I hIf)
           (associatedSheaf A M)).homology (q + 1)) ≅
-      (_root_.Cech.cechComplex f (M : Type _)).homology (q + 2) :=
+      (Root.Cech.cechComplex f (M : Type _)).homology (q + 2) :=
   letI : (ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)).PreservesHomology :=
     restrictScalars_preservesHomology (complementOpenScalars I)
   (ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I)).mapIso
@@ -209,7 +209,7 @@ def ordCechModuleHomologyIso (q : ℕ) :
         (associatedSheaf A M)).sc' q (q + 1) (q + 2))
       (F := ModuleCat.restrictScalars.{u, u, u} (complementOpenScalars I))).symm ≪≫
     ShortComplex.homologyMapIso (ordCechModuleShortComplexIso f I hIf M q) ≪≫
-    ((_root_.Cech.cechComplex f (M : Type _)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
+    ((Root.Cech.cechComplex f (M : Type _)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
       (by simp) (by simp)).symm
 
 /-! ### The module-valued Čech comparison of the standard covering -/

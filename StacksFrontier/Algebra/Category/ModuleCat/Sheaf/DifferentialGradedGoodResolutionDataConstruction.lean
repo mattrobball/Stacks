@@ -41,13 +41,15 @@ two-out-of-three along an admissible short exact sequence. The resolution clause
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -58,7 +60,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   [HasWeakSheafify J (Type m)]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [HasWeakSheafify J (Type m)] in
 /-- **Tag 0FSC for conditions (1) and (2) of Tag 0FSA, at a cone.** The cone of a homomorphism
@@ -123,3 +125,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

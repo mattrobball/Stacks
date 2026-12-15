@@ -41,29 +41,31 @@ Each covering is a one-member family, represented by `CategoryTheory.Presieve.of
 * [Stacks Project, Tag 03JC](https://stacks.math.columbia.edu/tag/03JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The largest open of the target on which a morphism has a property is unchanged by
 precomposition with an isomorphism. -/
-theorem largestTargetOpen_precomp_iso (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {X X' Y : Scheme.{u}} (e : X ≅ X') (f : X' ⟶ Y) :
+theorem largestTargetOpen_precomp_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ X') (f : X' ⟶ Y) :
     largestTargetOpen P (e.hom ≫ f) = largestTargetOpen P f := by
   unfold largestTargetOpen
   congr 1
   ext U
-  simp only [Set.mem_ofPred_eq, morphismRestrict_comp]
+  simp only [Set.mem_ofPred_eq, AlgebraicGeometry.morphismRestrict_comp]
   exact P.cancel_left_of_respectsIso (e.hom ∣_ (f ⁻¹ᵁ U)) (f ∣_ U)
 
 /-- The largest open of the target depends only on the cartesian square, not on the chosen
 model of the fibre product. -/
-theorem largestTargetOpen_eq_of_isPullback_snd (P : MorphismProperty Scheme.{u})
-    [P.RespectsIso] {X Y Z W : Scheme.{u}} {fst : X ⟶ Y} {snd : X ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
+theorem largestTargetOpen_eq_of_isPullback_snd (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsIso] {X Y Z W : AlgebraicGeometry.Scheme.{u}} {fst : X ⟶ Y} {snd : X ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g) :
     largestTargetOpen P snd = largestTargetOpen P (pullback.snd f g) := by
   have : HasPullback f g := h.hasPullback
@@ -74,25 +76,25 @@ theorem largestTargetOpen_eq_of_isPullback_snd (P : MorphismProperty Scheme.{u})
 coverings for one of the five topologies, the largest open of the object scheme over which the
 source map has a target-local property is invariant. -/
 @[stacks 03JC]
-theorem isInvariantOpen_largestTargetOpen_source {S : Scheme.{u}} (G : GroupoidScheme S)
-    (P Q : MorphismProperty Scheme.{u})
-    (hQ : (Q = (@IsOpenImmersion : MorphismProperty Scheme.{u})) ∨ IsDescentMorphismClass Q)
-    [P.IsLocalAtTarget (Scheme.precoverage Q)]
+theorem isInvariantOpen_largestTargetOpen_source {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hQ : (Q = (@AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})) ∨ IsDescentMorphismClass Q)
+    [P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage Q)]
     (hs : Presieve.ofArrows (fun _ : Unit => G.arrows.left)
-      (fun _ => G.source.left) ∈ Scheme.precoverage Q G.objects.left)
+      (fun _ => G.source.left) ∈ AlgebraicGeometry.Scheme.precoverage Q G.objects.left)
     (ht : Presieve.ofArrows (fun _ : Unit => G.arrows.left)
-      (fun _ => G.target.left) ∈ Scheme.precoverage Q G.objects.left) :
+      (fun _ => G.target.left) ∈ AlgebraicGeometry.Scheme.precoverage Q G.objects.left) :
     IsInvariantOpen G (largestTargetOpen P G.source.left) := by
-  rw [Scheme.ofArrows_mem_precoverage_iff] at hs ht
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hs ht
   rcases hQ with hQ | hQ
   · subst Q
-    have : IsOpenImmersion G.source.left := hs.2 ()
+    have : AlgebraicGeometry.IsOpenImmersion G.source.left := hs.2 ()
     have hrange : G.source.left.opensRange = ⊤ := by
       refine TopologicalSpace.Opens.ext ?_
       ext x
       exact ⟨fun _ ↦ trivial, fun _ ↦ let ⟨_, r, hr⟩ := hs.1 x; ⟨r, hr⟩⟩
     have : IsIso G.source.left :=
-      isIso_of_isOpenImmersion_of_opensRange_eq_top G.source.left hrange
+      AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top G.source.left hrange
     have hsi : G.source.left ≫ G.identity.left = 𝟙 G.arrows.left :=
       (cancel_mono G.source.left).1 (by simp [Category.assoc, identity_left_comp_source_left G])
     have hst : G.source.left = G.target.left := calc
@@ -122,3 +124,4 @@ theorem isInvariantOpen_largestTargetOpen_source {S : Scheme.{u}} (G : GroupoidS
 end AlgebraicGeometry
 
 end
+end Stacks

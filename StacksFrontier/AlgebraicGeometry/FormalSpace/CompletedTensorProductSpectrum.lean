@@ -59,10 +59,11 @@ its second projection is `Spf ι_C` by construction.
 * [Stacks Project, Tag 0GBD](https://stacks.math.columbia.edu/tag/0GBD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -237,7 +238,7 @@ theorem exists_formalSpectrum_completedTensorProduct_iso_snd
     letI : Algebra R C := φC.toRingHom.toAlgebra
     ∃ (DT : QuotientSystem 𝔅 S hS
         (TopologicalRing.CompletedTensorProduct (R := R) (M := A) (N := C)))
-      (ιC : ContinuousHom DC DT) (E : pullback f g ≅ formalSpectrum DT),
+      (ιC : ContinuousHom DC DT) (E : Limits.pullback f g ≅ formalSpectrum DT),
       TopologicalRing.IsWeaklyAdmissible
           (TopologicalRing.CompletedTensorProduct (R := R) (M := A) (N := C)) ∧
         ιC.toRingHom = TopologicalRing.completedTensorProductInr ∧
@@ -264,7 +265,7 @@ theorem exists_formalSpectrum_completedTensorProduct_iso_snd
     rw [hg]; simp
   have hiAC : ContinuousHom.comp hA hR iA φA = ContinuousHom.comp hC hR iC φC :=
     ContinuousHom.ext_toRingHom hcomp
-  let κ : formalSpectrum DT ⟶ pullback f g :=
+  let κ : formalSpectrum DT ⟶ Limits.pullback f g :=
     pullback.lift (formalSpectrumMap hA iA ≫ eX.inv) (formalSpectrumMap hC iC ≫ eY.inv) (by
       rw [Category.assoc, Category.assoc, hfX, hgY, ← Category.assoc, ← Category.assoc,
         formalSpectrumMap_comp_eq, formalSpectrumMap_comp_eq, hiAC])
@@ -333,7 +334,7 @@ theorem exists_formalSpectrum_completedTensorProduct_iso_snd
   have hτs : formalSpectrumMap hT τ ≫ formalSpectrumMap hT sS = 𝟙 _ := by
     rw [formalSpectrumMap_comp_eq]
     exact formalSpectrumMap_id hT _ hτσ
-  let E : pullback f g ≅ formalSpectrum DT :=
+  let E : Limits.pullback f g ≅ formalSpectrum DT :=
     { hom := e₀.hom ≫ formalSpectrumMap hT sS
       inv := κ
       hom_inv_id := by rw [Category.assoc, hsκ, Iso.hom_inv_id]
@@ -436,3 +437,4 @@ end ChartMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

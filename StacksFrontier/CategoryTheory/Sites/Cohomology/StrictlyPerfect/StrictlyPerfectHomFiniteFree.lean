@@ -77,20 +77,22 @@ it.
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ZeroObject
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 section Bicone
 
 variable {C : Type*} [Category C] [Preadditive C] [HasFiniteBiproducts C]
   [HasBinaryBiproducts C] (A : C) (r : ℕ)
 
 /-- The bicone exhibiting `(⨁_{Fin r} A) ⊞ A` as the biproduct of `r + 1` copies of `A`. -/
-def finSuccBicone : Bicone (fun _ : Fin (r + 1) => A) :=
+def finSuccBicone : Limits.Bicone (fun _ : Fin (r + 1) => A) :=
   { pt := (⨁ fun _ : Fin r => A) ⊞ A
     π := Fin.lastCases biprod.snd (fun a => biprod.fst ≫ biproduct.π (fun _ : Fin r => A) a)
     ι := Fin.lastCases biprod.inr (fun a => biproduct.ι (fun _ : Fin r => A) a ≫ biprod.inl)
@@ -260,3 +262,4 @@ end StrictPerfectness
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

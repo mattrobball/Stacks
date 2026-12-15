@@ -65,11 +65,13 @@ equivalence `CochainComplex.HomComplex.Cochain.rightShiftAddEquiv` read through
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex
 
@@ -197,7 +199,7 @@ theorem rightUnshift_zero_eq {K X : CochainComplex B ℤ} {k m : ℤ}
   obtain rfl : q = p + k := by lia
   rw [Cochain.rightUnshift_v f m hm p _ hpq (p + k) rfl,
     Cochain.comp_v f _ hm p (p + k) (p + k) rfl (by lia), Cochain.ofHom_v,
-    shiftFunctorZero_hom_app_f]
+    _root_.CochainComplex.shiftFunctorZero_hom_app_f]
   simp
 
 /-- **Unshifting by `a + b` is unshifting by `b` and then by `a`**, after composing with the
@@ -215,7 +217,7 @@ theorem rightUnshift_add_eq {K X : CochainComplex B ℤ} (a b : ℤ) {k d db dba
   rw [Cochain.rightUnshift_v _ dba hdba p _ hpq (p + k + b) (by lia),
     Cochain.rightUnshift_v _ db hdb p _ (by lia) (p + k) (by lia),
     Cochain.comp_v f _ hd p (p + k) (p + k) rfl (by lia), Cochain.ofHom_v,
-    shiftFunctorAdd_hom_app_f, Cochain.rightUnshift_v f dba h p _ hpq (p + k) rfl]
+    _root_.CochainComplex.shiftFunctorAdd_hom_app_f, Cochain.rightUnshift_v f dba h p _ hpq (p + k) rfl]
   simp
 
 /-! ### The same three identities for `CochainComplex.homShiftIso` -/
@@ -283,3 +285,4 @@ theorem homShiftIso_hom_toFun_add (K X : CochainComplex B ℤ) (a b : ℤ)
   exact congrArg _ (rightUnshift_add_eq a b f (by lia) rfl rfl (by lia))
 
 end CochainComplex
+end Stacks

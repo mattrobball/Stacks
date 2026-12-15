@@ -29,6 +29,7 @@ extension by zero preserves relative compactness.
   for an elementary distinguished square.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedEtalePullback
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -54,11 +56,11 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
   Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A compact object of `D_QCoh(𝒪_Z)` is compact relative to `D_QCoh(𝒪_Z)` in `D(𝒪_Z)`. -/
 theorem isQcohCompact_of_isCompactObject (Z : AlgebraicSpaces B S hS)
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Z.obj Z.property) (hK : IsCompactObject.{u} K) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Z.obj Z.property) (hK : CategoryTheory.IsCompactObject.{u} K) :
     IsQcohCompact B S hS Z K.obj := by
   intro I _ E hE T ι hι
   have := isClosedUnderColimitsOfShape_qcohDerived B S hS Z I
@@ -71,13 +73,13 @@ theorem isQcohCompact_of_isCompactObject (Z : AlgebraicSpaces B S hS)
     isColimitOfReflects (ObjectProperty.ι _)
       ((isColimitMapCoconeCofanMkEquiv (ObjectProperty.ι _) E' ι').symm hι)
   exact (bijective_cofanMap_map_iff_of_fullyFaithful (ObjectProperty.ι _) _ ι').2
-    (bijective_cofanMap _ hK ι' hι')
+    (CategoryTheory.bijective_cofanMap _ hK ι' hι')
 
 /-- An object of `D_QCoh(𝒪_Z)` compact relative to `D_QCoh(𝒪_Z)` in `D(𝒪_Z)` is compact. -/
 theorem isCompactObject_of_isQcohCompact (Z : AlgebraicSpaces B S hS)
     (K : QuasicoherentDerivedCategory.{u, u} B S hS Z.obj Z.property) (h : IsQcohCompact B S hS
         Z K.obj) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   constructor
   intro I _ E _
   have := isClosedUnderColimitsOfShape_qcohDerived B S hS Z I
@@ -93,11 +95,11 @@ objects of `D_QCoh`**: its right adjoint `Rf_*` commutes with direct sums ([Stac
 theorem isCompactObject_quasicoherentDerivedEtalePullback_obj {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsEtale B S hS f.hom) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom)
-    {K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property} (hK : IsCompactObject.{u} K) :
-    IsCompactObject.{u} ((quasicoherentDerivedEtalePullback B S hS f hf).obj K) :=
+    {K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property} (hK : CategoryTheory.IsCompactObject.{u} K) :
+    CategoryTheory.IsCompactObject.{u} ((quasicoherentDerivedEtalePullback B S hS f hf).obj K) :=
   have := fun J : Type u =>
     preservesCoproducts_quasicoherentDerivedPushforward B S hS f hfqc hfqs J
-  isCompactObject_map_of_adjunction (quasicoherentDerivedEtaleAdjunction B S hS f hf hfqc hfqs) hK
+  CategoryTheory.isCompactObject_map_of_adjunction (quasicoherentDerivedEtaleAdjunction B S hS f hf hfqc hfqs) hK
 
 section Square
 
@@ -129,7 +131,7 @@ theorem isCompactObject_of_isQcohCompact_restrict_eds
       (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.obj E.obj))
     (hP : IsQcohCompact B S hS (edsInter B S hS hsq) ((etaleModulePullback.{u, u} B S hS
       (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E.obj)) :
-    IsCompactObject.{u} E := by
+    CategoryTheory.IsCompactObject.{u} E := by
   refine isCompactObject_of_isQcohCompact B S hS W E ?_
   obtain ⟨_, hT⟩ := (mayerVietoris_shortExact_and_mem_distTriang B S hS hsq).2 E.obj
   exact IsQcohCompact.obj₃ _ hT
@@ -142,3 +144,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

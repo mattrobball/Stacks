@@ -69,13 +69,15 @@ small model of the site, and `ringedSite_hasSheafify_addCommGrpCat` and
 * [Stacks Project, Tag 0FT9](https://stacks.math.columbia.edu/tag/0FT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Conditions
 
@@ -253,7 +255,7 @@ section RingedSite
 small model of the site. -/
 theorem ringedSite_hasSheafify_addCommGrpCat (X : AlgebraicGeometry.RingedSite.{u, u, u})
     [UnivLE.{u, m}] : HasSheafify X.J AddCommGrpCat.{m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m, u, u} X.J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m, u, u} X.J
 
 /-- In a universe containing the site, abelian-group sheafification inverts exactly the locally
 bijective maps, by transport from a small model of the site. -/
@@ -324,3 +326,4 @@ end RingedSite
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

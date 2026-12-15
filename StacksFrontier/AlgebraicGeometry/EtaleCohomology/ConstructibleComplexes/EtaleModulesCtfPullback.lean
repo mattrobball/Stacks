@@ -57,40 +57,40 @@ universe u w r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 /-- **The inverse image of a constructible flat sheaf of `Λ`-modules is constructible flat**, for
 an arbitrary ring `Λ` and an arbitrary morphism `f : Y ⟶ X` of the big étale site. The
 stratification of Tag 095G is pulled back, and local constancy with finite projective values on
 each stratum survives inverse image. -/
-public theorem isConstructibleFlatModuleSheaf_pullback {X Y : B.Scheme} (f : Y ⟶ X)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    IsConstructibleFlatModuleSheaf B Y Λ
-      (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} Λ)
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B Y.obj Y.property)).obj F) := by
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_pullback {X Y : B.Scheme} (f : Y ⟶ X)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B Y Λ
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{w} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)).obj F) := by
   have hPIso : ∀ (T : B.Scheme)
-      {F G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)}, (F ≅ G) →
+      {F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)}, (F ≅ G) →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) F →
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) F →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) G := fun T _ _ e h =>
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) G := fun T _ _ e h =>
     Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _ e h
   have hPPull : ∀ (T' T : B.Scheme) (q : T' ⟶ T)
-      (G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)),
+      (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)),
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) G →
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) G →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T'.obj T'.property) (smallEtalePullObj B q G) := by
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T'.obj T'.property) (Stacks.AlgebraicGeometry.smallEtalePullObj B q G) := by
     intro T' T q G h U
-    obtain ⟨I, V, g, hg, hc⟩ := exists_trivializing_cover_smallEtaleSheafPullback B
+    obtain ⟨I, V, g, hg, hc⟩ := Stacks.AlgebraicGeometry.exists_trivializing_cover_smallEtaleSheafPullback B
       (ModuleCat.{w} Λ) q G (fun E => Module.Finite Λ E ∧ Module.Projective Λ E)
       (fun U => by
         obtain ⟨I, V, g, hg, hc⟩ := h U
@@ -100,19 +100,19 @@ public theorem isConstructibleFlatModuleSheaf_pullback {X Y : B.Scheme} (f : Y �
     exact ⟨I, V, g, hg, fun i => by
       obtain ⟨E, ⟨h₁, h₂⟩, h₃⟩ := hc i
       exact ⟨E, h₁, h₂, h₃⟩⟩
-  exact isStratifiedSheaf_pullback B f _ hPIso hPPull F hF
+  exact Stacks.AlgebraicGeometry.isStratifiedSheaf_pullback B f _ hPIso hPPull F hF
 
 end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- The transport to the bounded site of the inverse image on Mathlib's site is the inverse image
 on the bounded site of the transport. -/
@@ -121,16 +121,16 @@ public def etaleModulesToSmallEtalePullbackIso {X Y : B.Scheme} (f : Y ⟶ X)
     (etaleModulesToSmallEtale B Y Λ).obj
         ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map f)).obj F) ≅
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B Y.obj Y.property)).obj
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)).obj
           ((etaleModulesToSmallEtale B X Λ).obj F) :=
-  let eX := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
-  let eY := SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{max (u + 1) r} Λ)
-  let sq := SmallEtale.sheafEquivPullbackBaseChangeIso B f (ModuleCat.{max (u + 1) r} Λ)
+  let eX := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
+  let eY := AlgebraicGeometry.SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{max (u + 1) r} Λ)
+  let sq := AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B f (ModuleCat.{max (u + 1) r} Λ)
     (etaleModuleInverseImageAdj.{u, r} Λ (B.inclusion.map f))
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafAdjunctionContinuous
-      (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B Y.obj Y.property))
+      (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property))
   eY.inverse.mapIso ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map f)).mapIso
       (eX.counitIso.app F).symm) ≪≫
     eY.inverse.mapIso (sq.app (eX.inverse.obj F)) ≪≫ (eY.unitIso.app _).symm
@@ -141,9 +141,9 @@ public theorem IsConstructibleFlatEtaleModule.pullback {X Y : B.Scheme} (f : Y �
     {F : EtaleModules.{u, r} Λ X.obj} (hF : IsConstructibleFlatEtaleModule B X Λ F) :
     IsConstructibleFlatEtaleModule B Y Λ
       ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map f)).obj F) :=
-  isConstructibleFlatModuleSheaf_congr B Y Λ
+  AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B Y Λ
     (etaleModulesToSmallEtalePullbackIso B Λ f F).symm
-    (isConstructibleFlatModuleSheaf_pullback B Λ f _ hF)
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_pullback B Λ f _ hF)
 
 /-- **Condition (2) of Tag 03TT is stable under derived inverse image**: the inverse image of a
 bounded complex of constructible flat sheaves is one, inverse image being exact. -/

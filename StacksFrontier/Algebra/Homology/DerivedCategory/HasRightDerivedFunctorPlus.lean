@@ -19,6 +19,7 @@ enough for the search to succeed, so that downstream it is one step.
 * `CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_comp_Qh`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t t' v v' u u'
@@ -26,6 +27,7 @@ universe t t' v v' u u'
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **An additive functor out of an abelian category with enough injectives has a right derived
 functor on the bounded below homotopy category.** This is the side condition of
@@ -42,3 +44,4 @@ public instance (priority := 2000) hasRightDerivedFunctor_mapHomotopyCategoryPlu
 end CategoryTheory.Functor
 
 end
+end Stacks

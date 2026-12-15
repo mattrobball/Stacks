@@ -38,9 +38,9 @@ small `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -138,9 +138,9 @@ include hsq hcov in
 `D(f₁) ∪ … ∪ D(f_r) ⊆ Spec A`. An object of `D_QCoh(𝒪_Y)` whose restrictions to `U` and to
 `Spec A` are compact is compact. -/
 theorem isCompactObject_of_step (K : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hKU : IsCompactObject.{u} ((restrictedDerivedRestrict jU).obj K))
-    (hKV : IsCompactObject.{u} ((restrictedDerivedRestrict jV).obj K)) :
-    IsCompactObject.{u} K := by
+    (hKU : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict jU).obj K))
+    (hKV : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict jV).obj K)) :
+    CategoryTheory.IsCompactObject.{u} K := by
   let adjU := restrictedDerivedRestrictAdjunction jU
   let adjV := restrictedDerivedRestrictAdjunction jV
   let : (Stacks.Duality.quasiCoherentDerivedPushforward jU
@@ -164,7 +164,7 @@ theorem isCompactObject_of_step (K : Stacks.Duality.quasiCoherentDerivedCategory
       (Stacks.Duality.quasiCoherentDerivedPushforward jV
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs jV)) :=
     preservesColimitsOfShape_discrete_restrictedDerivedPushforward jV
-  exact isCompactObject_of_isCompactObject_restrict adjU adjV
+  exact CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV
     (isIso_unit_of_isZero_restrict jU jV f iU hsq hcov) K hKU hKV
 
 end Step
@@ -182,9 +182,9 @@ theorem isCompactObject_of_step' {Y : Scheme.{u}} [QuasiSeparatedSpace Y] [Compa
     (iU : W.toScheme ⟶ U) [IsOpenImmersion iU] (hsq : IsPullback iU W.ι jU jV)
     (hcov : ∀ y : Y, (∃ x, jU x = y) ∨ (∃ x, jV x = y))
     (K : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hKU : IsCompactObject.{u} ((restrictedDerivedRestrict jU).obj K))
-    (hKV : IsCompactObject.{u} ((restrictedDerivedRestrict jV).obj K)) :
-    IsCompactObject.{u} K := by
+    (hKU : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict jU).obj K))
+    (hKV : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict jV).obj K)) :
+    CategoryTheory.IsCompactObject.{u} K := by
   subst hW
   exact isCompactObject_of_step jU jV f iU hsq hcov K hKU hKV
 
@@ -197,10 +197,10 @@ theorem isCompactObject_of_cover {Y : Scheme.{u}} [QuasiSeparatedSpace Y] [Compa
     (hcov : ∀ y : Y, y ∈ U ∨ (∃ x, jV x = y))
     (hU : ∀ L : Stacks.Duality.quasiCoherentDerivedCategory U.toScheme,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := U.toScheme.toRingedSpace) L.obj →
-        IsCompactObject.{u} L)
+        CategoryTheory.IsCompactObject.{u} L)
     (K : Stacks.Duality.quasiCoherentDerivedCategory Y)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) K.obj) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hUc
   have : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
   obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.InductionPrinciple.exists_finset_basicOpen_of_isCompact
@@ -230,7 +230,7 @@ theorem isCompactObject_of_affineCover : ∀ (n : ℕ) (Y : Scheme.{u})
     [QuasiSeparatedSpace Y] (V : Fin n → Y.Opens), (∀ i, IsAffineOpen (V i)) →
     (⨆ i, V i) = ⊤ → ∀ K : Stacks.Duality.quasiCoherentDerivedCategory Y,
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) K.obj →
-        IsCompactObject.{u} K
+        CategoryTheory.IsCompactObject.{u} K
   | 0, Y, _, V, _, hcov, K, _ => by
       have : IsEmpty Y := ⟨fun y ↦ by
         have hy : y ∈ (⊤ : Y.Opens) := trivial
@@ -240,9 +240,9 @@ theorem isCompactObject_of_affineCover : ∀ (n : ℕ) (Y : Scheme.{u})
         @Stacks.Duality.QcqsGeneration.isZero_of_isZero_derivedRestrict Y K.obj Empty
           (fun i ↦ i.elim) (fun i ↦ i.elim) (fun i ↦ i.elim)
           (fun y ↦ (IsEmpty.false y).elim) (fun i ↦ i.elim)
-      exact isCompactObject_of_iso
+      exact CategoryTheory.isCompactObject_of_iso
         (CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj h0).isoZero
-        isCompactObject_zero'
+        CategoryTheory.Pretriangulated.isCompactObject_zero'
   | n + 1, Y, _, V, hV, hcov, K, hK => by
       have hcomp : ∀ (m : ℕ) (W : Fin m → Y.Opens), (∀ i, IsAffineOpen (W i)) →
           IsCompact (((⨆ i, W i : Y.Opens)) : Set Y) := fun m W hW ↦ by
@@ -255,7 +255,7 @@ theorem isCompactObject_of_affineCover : ∀ (n : ℕ) (Y : Scheme.{u})
       have : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
       have hIH : ∀ L : Stacks.Duality.quasiCoherentDerivedCategory U.toScheme,
           Stacks.Cohomology.PerfectComplexes.IsPerfect (X := U.toScheme.toRingedSpace) L.obj →
-            IsCompactObject.{u} L :=
+            CategoryTheory.IsCompactObject.{u} L :=
         isCompactObject_of_affineCover n U.toScheme (fun i ↦ U.ι ⁻¹ᵁ V i.castSucc)
           (fun i ↦ (hV i.castSucc).preimage_of_isOpenImmersion U.ι (by
             rw [Scheme.Opens.opensRange_ι]
@@ -290,7 +290,7 @@ on an affine scheme see AlgebraicGeometry.isCompactObject_iff_isPerfect_spec_of_
 theorem isCompactObject_of_isPerfect (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (K : Stacks.Duality.quasiCoherentDerivedCategory X)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj) :
-    IsCompactObject.{u} K := by
+    CategoryTheory.IsCompactObject.{u} K := by
   obtain ⟨s, hs, hX⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens
     (U := (⊤ : X.Opens))).mp (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
   let t := hs.toFinset

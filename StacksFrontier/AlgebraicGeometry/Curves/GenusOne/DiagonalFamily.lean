@@ -49,21 +49,23 @@ residue field of that point, where `H⁰` and `H¹` are unchanged
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 open ModuliEllipticCurves
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_assoc
   pullback.lift_snd_assoc
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The curve `X` pointed by a section `q` of `f`, as a pointed family over `Spec k`. -/
-abbrev pointedFamily (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) : PointedFamily (Spec (.of k)) where
+abbrev pointedFamily (q : AlgebraicGeometry.Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) : PointedFamily (AlgebraicGeometry.Spec (.of k)) where
   total := X
   map := f
   zero := q
@@ -72,15 +74,15 @@ abbrev pointedFamily (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) : PointedF
 /-- The **diagonal family**: the second projection `X ×_k X ⟶ X`, pointed by the diagonal. Its
 fibre over a rational point `q` of `X` is `X` pointed by `q`. -/
 abbrev diagonalFamily : PointedFamily X where
-  total := pullback f f
+  total := Limits.pullback f f
   map := pullback.snd f f
   zero := pullback.lift (𝟙 X) (𝟙 X) rfl
   zero_map := pullback.lift_snd _ _ _
 
 /-- The restriction of the diagonal family along `a : T ⟶ X` is the base change `X ×_k T` along
 `t = a ≫ f`, with the section `(a, 𝟙)`: the underlying isomorphism of total spaces. -/
-def diagonalFamilyPullbackIso {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.of k))
-    (ha : a ≫ f = t) : pullback (pullback.snd f f) a ≅ pullback f t where
+def diagonalFamilyPullbackIso {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (t : T ⟶ AlgebraicGeometry.Spec (.of k))
+    (ha : a ≫ f = t) : Limits.pullback (pullback.snd f f) a ≅ Limits.pullback f t where
   hom := pullback.lift (pullback.fst _ _ ≫ pullback.fst f f) (pullback.snd _ a) (by
     rw [Category.assoc, pullback.condition (f := f) (g := f), ← Category.assoc,
       pullback.condition (f := pullback.snd f f) (g := a), Category.assoc, ha])
@@ -98,7 +100,7 @@ def diagonalFamilyPullbackIso {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.o
 
 /-- The isomorphism `diagonalFamilyPullbackIso` commutes with the projections to `T`. -/
 @[reassoc (attr := simp)]
-theorem diagonalFamilyPullbackIso_hom_snd {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.of k))
+theorem diagonalFamilyPullbackIso_hom_snd {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (t : T ⟶ AlgebraicGeometry.Spec (.of k))
     (ha : a ≫ f = t) :
     (diagonalFamilyPullbackIso f a t ha).hom ≫ pullback.snd f t = pullback.snd _ a := by
   simp [diagonalFamilyPullbackIso]
@@ -106,7 +108,7 @@ theorem diagonalFamilyPullbackIso_hom_snd {T : Scheme.{u}} (a : T ⟶ X) (t : T 
 /-- Followed by the projection to `X`, the isomorphism `diagonalFamilyPullbackIso` is the first
 projection of `X ×_k X`. -/
 @[reassoc (attr := simp)]
-theorem diagonalFamilyPullbackIso_hom_fst {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.of k))
+theorem diagonalFamilyPullbackIso_hom_fst {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (t : T ⟶ AlgebraicGeometry.Spec (.of k))
     (ha : a ≫ f = t) :
     (diagonalFamilyPullbackIso f a t ha).hom ≫ pullback.fst f t =
       pullback.fst _ _ ≫ pullback.fst f f := by
@@ -114,7 +116,7 @@ theorem diagonalFamilyPullbackIso_hom_fst {T : Scheme.{u}} (a : T ⟶ X) (t : T 
 
 /-- The inverse of `diagonalFamilyPullbackIso` commutes with the projections to `T`. -/
 @[reassoc (attr := simp)]
-theorem diagonalFamilyPullbackIso_inv_snd {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.of k))
+theorem diagonalFamilyPullbackIso_inv_snd {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (t : T ⟶ AlgebraicGeometry.Spec (.of k))
     (ha : a ≫ f = t) :
     (diagonalFamilyPullbackIso f a t ha).inv ≫ pullback.snd _ a = pullback.snd f t := by
   simp [diagonalFamilyPullbackIso]
@@ -122,22 +124,22 @@ theorem diagonalFamilyPullbackIso_inv_snd {T : Scheme.{u}} (a : T ⟶ X) (t : T 
 /-- The inverse of `diagonalFamilyPullbackIso`, followed by the first projection of `X ×_k X`, is
 the projection of `X ×_k T` to `X`. -/
 @[reassoc (attr := simp)]
-theorem diagonalFamilyPullbackIso_inv_fst_fst {T : Scheme.{u}} (a : T ⟶ X)
-    (t : T ⟶ Spec (.of k)) (ha : a ≫ f = t) :
+theorem diagonalFamilyPullbackIso_inv_fst_fst {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X)
+    (t : T ⟶ AlgebraicGeometry.Spec (.of k)) (ha : a ≫ f = t) :
     (diagonalFamilyPullbackIso f a t ha).inv ≫ pullback.fst _ a ≫ pullback.fst f f =
       pullback.fst f t := by
   simp [diagonalFamilyPullbackIso]
 
 /-- The section of the restricted diagonal family is `(a, 𝟙)`. -/
 @[reassoc (attr := simp)]
-theorem zero_diagonalFamilyPullbackIso_hom {T : Scheme.{u}} (a : T ⟶ X) (t : T ⟶ Spec (.of k))
+theorem zero_diagonalFamilyPullbackIso_hom {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ X) (t : T ⟶ AlgebraicGeometry.Spec (.of k))
     (ha : a ≫ f = t) :
     ((diagonalFamily f).pullback a).zero ≫ (diagonalFamilyPullbackIso f a t ha).hom =
       pullback.lift a (𝟙 T) (by rw [ha, Category.id_comp]) := by
   refine pullback.hom_ext (f := f) (g := t) ?_ ?_ <;> simp [diagonalFamilyPullbackIso]
 
 /-- **The fibre of the diagonal family at a rational point `q` is `(X, q)`.** -/
-def diagonalFamilyPointIso (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) :
+def diagonalFamilyPointIso (q : AlgebraicGeometry.Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) :
     FamilyIso ((diagonalFamily f).pullback q) (pointedFamily f q hq) where
   iso :=
     { hom := pullback.fst _ q ≫ pullback.fst f f
@@ -167,19 +169,19 @@ def diagonalFamilyPointIso (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _) :
 
 /-! ### The genus-one conditions -/
 
-variable [IsProper f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
+variable [AlgebraicGeometry.IsProper f] (h0 : Module.finrank k (structureSheafCohomology f 0) = 1)
   (hg : genus f = 1)
 include h0 hg
 
 /-- The fibre of `X ⟶ Spec k` at the point of `Spec k` is a curve of genus one with
 one-dimensional `H⁰`. -/
-theorem isGenusOneAt_pointedFamily (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _)
-    (s : Spec (.of k)) : (pointedFamily f q hq).IsGenusOneAt s := by
-  have hs : s = (show Spec (.of k) from ⟨⊥, Ideal.isPrime_bot⟩) := Subsingleton.elim _ _
+theorem isGenusOneAt_pointedFamily (q : AlgebraicGeometry.Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙 _)
+    (s : AlgebraicGeometry.Spec (.of k)) : (pointedFamily f q hq).IsGenusOneAt s := by
+  have hs : s = (show AlgebraicGeometry.Spec (.of k) from ⟨⊥, Ideal.isPrime_bot⟩) := Subsingleton.elim _ _
   subst hs
   rw [PointedFamily.isGenusOneAt_iff_residueField]
   have hpb := IsPullback.of_hasPullback f
-    (Spec.map (CommRingCat.ofHom (algebraMap k (⊥ : Ideal k).ResidueField)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (⊥ : Ideal k).ResidueField)))
   refine ⟨?_, ?_⟩
   · rw [← h0]
     exact finrank_structureSheafCohomology_baseChange k _ _ _ f hpb 0
@@ -187,21 +189,22 @@ theorem isGenusOneAt_pointedFamily (q : Spec (.of k) ⟶ X) (hq : q ≫ f = 𝟙
     exact genus_baseChange k _ _ _ f hpb
 
 /-- **`(X, q)` is an elliptic curve over `Spec k`.** -/
-theorem isElliptic_pointedFamily [SmoothOfRelativeDimension 1 f] (q : Spec (.of k) ⟶ X)
+theorem isElliptic_pointedFamily [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (q : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hq : q ≫ f = 𝟙 _) : (pointedFamily f q hq).IsElliptic :=
-  ⟨inferInstanceAs (IsProper f), inferInstanceAs (SmoothOfRelativeDimension 1 f),
+  ⟨inferInstanceAs (AlgebraicGeometry.IsProper f), inferInstanceAs (AlgebraicGeometry.SmoothOfRelativeDimension 1 f),
     isGenusOneAt_pointedFamily f h0 hg q hq⟩
 
 /-- **The diagonal family is an elliptic curve over `X`.** It is the base change of
 `X ⟶ Spec k` along `X ⟶ Spec k`. -/
-theorem isElliptic_diagonalFamily [SmoothOfRelativeDimension 1 f] (q : Spec (.of k) ⟶ X)
+theorem isElliptic_diagonalFamily [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (q : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hq : q ≫ f = 𝟙 _) : (diagonalFamily f).IsElliptic := by
-  refine ⟨inferInstanceAs (IsProper (pullback.snd f f)),
-    (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
+  refine ⟨inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f f)),
+    (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
       (IsPullback.of_hasPullback f f) ‹_›, fun s ↦ ?_⟩
-  have : IsProper (pointedFamily f q hq).map := inferInstanceAs (IsProper f)
+  have : AlgebraicGeometry.IsProper (pointedFamily f q hq).map := inferInstanceAs (AlgebraicGeometry.IsProper f)
   exact (PointedFamily.isGenusOneAt_iff_of_isPullback (E := diagonalFamily f)
     (E₀ := pointedFamily f q hq) f (pullback.fst f f) (IsPullback.of_hasPullback f f) s).2
     (isGenusOneAt_pointedFamily f h0 hg q hq _)
 
 end AlgebraicGeometry.GenusOne
+end Stacks

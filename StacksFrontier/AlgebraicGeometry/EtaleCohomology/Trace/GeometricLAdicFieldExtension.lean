@@ -41,7 +41,7 @@ compatible with the transition maps.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -54,7 +54,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section Scheme
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   (k' : Type u) [Field k'] [Algebra k k'] [Module.Finite k k']
 
 /-- For a finite extension `k'` of `k`, the morphism `Spec k' ⟶ Spec k` is locally of finite
@@ -64,8 +64,8 @@ instance : LocallyOfFiniteType (specAlgebraMap k k') :=
 
 /-- **`X ×_k k'` as an object of the big étale site**, for a finite extension `k'` of `k`. -/
 abbrev fieldExtensionScheme : B.Scheme :=
-  ⟨pullback f (specAlgebraMap k k'),
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.fst f (specAlgebraMap k k'))
+  ⟨Limits.pullback f (specAlgebraMap k k'),
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.fst f (specAlgebraMap k k'))
       X.property⟩
 
 /-- The projection `X ×_k k' ⟶ X` in the big étale site. -/
@@ -78,19 +78,19 @@ end Scheme
 
 section Levels
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
-  [Module.Finite k k'] [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
+  [Module.Finite k k'] [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj]
 
 /-- Two commutative squares paste to a commutative rectangle. -/
 private lemma square_paste {D : Type*} [Category* D] {P Q P' Q' R S : D} {a : P ⟶ Q}
@@ -146,22 +146,22 @@ end Levels
 
 section Cohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+  [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
-  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj]
   (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
 
 /-- **`Hⁱ_c(X_{k̄}, Fₙ) ≅ Hⁱ_c(X'_{k̄}, (g⁻¹F)ₙ)`** at a finite level. -/

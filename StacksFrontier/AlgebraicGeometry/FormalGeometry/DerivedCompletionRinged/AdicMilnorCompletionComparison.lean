@@ -108,17 +108,19 @@ than produced by `distinguished_cocone_triangle₁`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -242,9 +244,9 @@ countable products assumed.
 `AlgebraicGeometry.RingedSite.adicReductionTower` at `Q K̃` for `K̃` K-flat. -/
 theorem isDerivedLimit_kInjectiveAdicMilnorObj
     (hKt : Stacks.SheafOfModules.IsKFlat X.O Kt) :
-    IsDerivedLimit (adicReductionTower X I (DerivedCategory.Q.obj Kt))
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X I (DerivedCategory.Q.obj Kt))
       (kInjectiveAdicMilnorObj X I Kt) :=
-  IsDerivedLimit.of_natIso (strictAdicReductionTowerIso X I Kt hKt).symm
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (strictAdicReductionTowerIso X I Kt hKt).symm
     (Stacks.MilnorTower.isDerivedLimit_Q_kInjectiveMilnorObj (Modules X)
       (strictAdicReductionTower X I Kt))
 
@@ -294,7 +296,7 @@ formula. No hypothesis on the amplitude of `K̃` is used — see the module docu
 theorem isDerivedLimit_derivedCompletion_adicReductionTower_of_isIso
     (hKt : Stacks.SheafOfModules.IsKFlat X.O Kt)
     (hc : IsIso (adicMilnorCompletionComparison X I Kt hKt)) :
-    IsDerivedLimit (adicReductionTower X I (DerivedCategory.Q.obj Kt))
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X I (DerivedCategory.Q.obj Kt))
       ((derivedCompletion X I).obj (DerivedCategory.Q.obj Kt)) :=
   isDerivedLimit_derivedCompletion_of_isIso_pinnedAdicComparison X I
     (isDerivedComplete_kInjectiveAdicMilnorObj X I Kt hKt) (kInjectiveAdicComparison X I Kt) _
@@ -314,9 +316,9 @@ theorem isDerivedLimit_derivedCompletion_adicReductionTower_of_isIso_of_iso
     {K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
     (e : DerivedCategory.Q.obj Kt ≅ K)
     (hc : IsIso (adicMilnorCompletionComparison X I Kt hKt)) :
-    IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
-  IsDerivedLimit.of_isoObj ((derivedCompletion X I).mapIso e)
-    (IsDerivedLimit.of_natIso (adicReductionTowerIsoOfIso X I e)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_isoObj ((derivedCompletion X I).mapIso e)
+    (CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso (adicReductionTowerIsoOfIso X I e)
       (isDerivedLimit_derivedCompletion_adicReductionTower_of_isIso X I Kt hKt hc))
 
 /-! ### Part (1) reduced to a chart-by-chart statement -/
@@ -373,7 +375,7 @@ theorem isDerivedLimit_derivedCompletion_adicReductionTower_of_coversTop
     (hloc : ∀ i, IsIso ((SheafOfModules.overFunctor.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (V i)).mapDerivedCategory.map
         (adicMilnorCompletionComparison X I Kt hKt))) :
-    IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
+    CategoryTheory.Pretriangulated.IsDerivedLimit (adicReductionTower X I K) ((derivedCompletion X I).obj K) :=
   isDerivedLimit_derivedCompletion_adicReductionTower_of_isIso_of_iso X I Kt hKt e
     (Stacks.SheafOfModules.isIso_of_coversTop_mapDerivedCategory hV _ hloc)
 
@@ -382,3 +384,4 @@ end Locality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

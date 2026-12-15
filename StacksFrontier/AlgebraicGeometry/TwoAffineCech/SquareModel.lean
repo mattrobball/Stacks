@@ -69,7 +69,7 @@ theorem isProper_of_isPullback' : IsProper fT :=
 omit [IsProper fX] in
 include hT in
 /-- An invertible module on a base change of `X` to an affine scheme is flat over the base. -/
-theorem isFlatOver_of_isPullback : IsFlatOver fT.toLRSHom.toShHom L := by
+theorem isFlatOver_of_isPullback : AlgebraicGeometry.IsFlatOver fT.toLRSHom.toShHom L := by
   have hL' : SheafOfModules.IsInvertible _ _ L := isInvertible_of_isInvertibleModule L
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L).mp
@@ -91,7 +91,7 @@ include hU hUaff hT in
 affine scheme has a finite projective model.** -/
 theorem hasFiniteProjectiveModel_of_isPullback :
     Stacks.TwoTermComplex.HasFiniteProjectiveModel (cechD fT (sqCover U gT) L) := by
-  let e : XT ≅ pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX := hT.flip.isoPullback
+  let e : XT ≅ Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) fX := hT.flip.isoPullback
   have he₁ : e.hom ≫ pullback.fst _ _ = fT := hT.flip.isoPullback_hom_fst
   have he₂ : e.hom ≫ pullback.snd _ _ = gT := hT.flip.isoPullback_hom_snd
   let LA := (Scheme.Modules.pullback e.inv).obj L

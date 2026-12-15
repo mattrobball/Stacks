@@ -47,9 +47,10 @@ labelled by the identity simplex map. When `M` is cartesian it is an isomorphism
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -239,3 +240,4 @@ theorem isIso_moduleBarLowerShriekMap (hM : S.IsCartesianModule P M) (n : Simple
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

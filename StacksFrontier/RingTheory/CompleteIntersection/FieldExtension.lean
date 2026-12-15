@@ -42,6 +42,7 @@ faithfully flat `k → K`.
 * [Stacks 00SI](https://stacks.math.columbia.edu/tag/00SI), Lemma 10.135.10
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CompleteIntersection.FieldExtension
@@ -159,3 +160,4 @@ public theorem Algebra.IsPushout.isLocalCompleteIntersection_iff (k K S S' : Typ
   CompleteIntersection.FieldExtension.isLocalCompleteIntersection_iff k K S S'
 
 end
+end Stacks

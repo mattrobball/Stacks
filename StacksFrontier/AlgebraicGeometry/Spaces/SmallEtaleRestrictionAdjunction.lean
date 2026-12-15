@@ -133,15 +133,17 @@ own declared type.  No `set_option` appears in this file.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-! ### The unit of the spaces-étale adjunction -/
@@ -269,3 +271,4 @@ noncomputable def smallEtaleDirectImageIsoPushforwardCocontinuous (h : U ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

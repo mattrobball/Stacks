@@ -61,17 +61,19 @@ carries no hypothesis, is
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -90,7 +92,7 @@ The hypothesis `h02V7` is the residue of [Stacks, Tag 02V7] at fibre dimension o
 over all proper morphisms onto an affine base with one-dimensional fibres. -/
 theorem isZero_cohomology_of_notMem_zero_one (h02V7 : CohomologyVanishesAboveOne.{u})
     (F : S.X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : p ∉ ({0, 1} : Set ℤ)) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) p)).obj F) := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hp
   obtain ⟨hp0, hp1⟩ := hp
   rcases lt_or_gt_of_ne hp0 with h | h
@@ -112,7 +114,7 @@ the source.
 The hypothesis `h02V7` is as in clause (1). -/
 theorem isZero_cohomology_one_of_globallyGenerated (h02V7 : CohomologyVanishesAboveOne.{u})
     (F : S.X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj F) :=
   S.isZero_cohomology_one_of_generatingSections h02V7
     S.topologicalKrullDim_fiber_le_natCast_one S.isZero_firstCohomologyStructureSheaf F σ
 
@@ -121,3 +123,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

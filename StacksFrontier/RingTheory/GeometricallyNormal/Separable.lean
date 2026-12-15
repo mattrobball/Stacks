@@ -213,8 +213,8 @@ a normal ring for every field extension `k'/k`. -/
   `Algebra.IsTranscendentalSeparable`, which does not require `K/k` algebraic, and not Mathlib's
   `Algebra.IsSeparable`; the converse implication is Proposition 0322 and is not part of this tag.",
   ega "IV 6.7.6" "separable ⇒ geom normal"]
-public theorem IsGeometricallyNormal.of_isTranscendentalSeparable {k K : Type*} [Field k] [Field K]
-    [Algebra k K] [IsTranscendentalSeparable k K] : IsGeometricallyNormal k K :=
+public theorem _root_.Stacks.Algebra.IsGeometricallyNormal.of_isTranscendentalSeparable {k K : Type*} [Field k] [Field K]
+    [Algebra k K] [IsTranscendentalSeparable k K] : Stacks.Algebra.IsGeometricallyNormal k K :=
   Stacks.GeometricallyNormal.SeparableExtension.solution
 
 open Stacks.GeometricallyNormal.SeparableExtension in
@@ -225,23 +225,23 @@ are tested on finite purely inseparable extensions `L` (Lemma 037Z). Over `k'`, 
 and `L ⊗[k] A = (k' ⊗[k] L) ⊗[k'] A`. -/
 @[stacks 0C31 "Separable algebraic is Mathlib's `Algebra.IsSeparable k k'`, which includes
   algebraicity; the `k`-algebra structure of `A` is the restriction of its `k'`-algebra structure."]
-public theorem isGeometricallyNormal_iff_of_isSeparable (k k' A : Type*) [Field k] [Field k']
+public theorem _root_.Stacks.Algebra.isGeometricallyNormal_iff_of_isSeparable (k k' A : Type*) [Field k] [Field k']
     [CommRing A] [Algebra k k'] [Algebra k A] [Algebra k' A] [IsScalarTower k k' A]
-    [Algebra.IsSeparable k k'] : IsGeometricallyNormal k A ↔ IsGeometricallyNormal k' A := by
+    [Algebra.IsSeparable k k'] : Stacks.Algebra.IsGeometricallyNormal k A ↔ Stacks.Algebra.IsGeometricallyNormal k' A := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
   · refine isGeometricallyNormal_of_forall_finiteDimensional_isPurelyInseparable k' A
       fun L _ _ _ _ ↦ ?_
     let _ : Algebra k L := ((algebraMap k' L).comp (algebraMap k k')).toAlgebra
     have : IsScalarTower k k' L := .of_algebraMap_eq' rfl
     obtain ⟨M, hM⟩ :=
-      Algebra.TensorProduct.exists_isLocalization_mapOfCompatibleSMul_of_isSeparable k k' L A
+      Stacks.Algebra.TensorProduct.exists_isLocalization_mapOfCompatibleSMul_of_isSeparable k k' L A
     let _ := (Algebra.TensorProduct.mapOfCompatibleSMul k' k k' L A).toRingHom.toAlgebra
-    exact (IsGeometricallyNormal.isNormalRing_tensorProduct_of_field (A := A) L).isLocalization M _
+    exact (Stacks.Algebra.IsGeometricallyNormal.isNormalRing_tensorProduct_of_field (A := A) L).isLocalization M _
   · refine isGeometricallyNormal_of_forall_finiteDimensional_isPurelyInseparable k A
       fun L _ _ _ _ ↦ ?_
     obtain ⟨p, _⟩ := ExpChar.exists k
-    have : IsTranscendentalSeparable k k' := ((isTranscendentalSeparable_tfae k k' p).out 1 4).mpr
-      (IsGeometricallyReduced.of_isSeparable k k')
+    have : IsTranscendentalSeparable k k' := ((Stacks.Algebra.isTranscendentalSeparable_tfae k k' p).out 1 4).mpr
+      (Stacks.Algebra.IsGeometricallyReduced.of_isSeparable k k')
     let _ : Field (k' ⊗[k] L) := IsField.toField <| MulEquiv.isField
       (isField_tensorProduct_of_isTranscendentalSeparable_of_isPurelyInseparable k k' L)
       (TensorProduct.comm k k' L).toRingEquiv.toMulEquiv
@@ -249,8 +249,8 @@ public theorem isGeometricallyNormal_iff_of_isSeparable (k k' A : Type*) [Field 
       ((TensorProduct.comm k' (k' ⊗[k] L) A).trans
         (TensorProduct.cancelBaseChange k k' k' A L)).toRingEquiv.trans
         (TensorProduct.comm k A L).toRingEquiv
-    exact IsNormalRing.congr e
-      (IsGeometricallyNormal.isNormalRing_tensorProduct_of_field (k := k') (A := A) (k' ⊗[k] L))
+    exact Stacks.IsNormalRing.congr e
+      (Stacks.Algebra.IsGeometricallyNormal.isNormalRing_tensorProduct_of_field (k := k') (A := A) (k' ⊗[k] L))
 
 end Algebra
 

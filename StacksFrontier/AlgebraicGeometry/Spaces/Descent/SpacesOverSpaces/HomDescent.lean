@@ -41,15 +41,17 @@ of the map from the new base to the old pairwise fibre product.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Descent data for one morphism of algebraic spaces, as descent data for the one-member
 family indexed by `PUnit`. -/
@@ -68,21 +70,21 @@ variable {X X' Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- The move operation of a descent datum for one morphism, reindexed to the one-member family
 of the pulled-back datum. -/
 private abbrev sourceTransport (D : HomDescentData.{u, v} a hX hY) :
-    FamilyTransport (fun _ : PUnit.{w + 1} ↦ (Over.map a).obj (D.obj PUnit.unit))
+    CategoryTheory.FamilyTransport (fun _ : PUnit.{w + 1} ↦ (Over.map a).obj (D.obj PUnit.unit))
       (fun _ : PUnit.{w + 1} ↦ Over.mk a)
       (fun _ : PUnit.{w + 1} ↦ structureMap a (D.obj PUnit.unit)) :=
   D.transport.comap (fun _ ↦ PUnit.unit)
 
 /-- The pullback square identifying the base-changed object, as a base-change square. -/
 private abbrev pulledSquare (D : HomDescentData.{u, v} a hX hY) (_ : PUnit.{w + 1}) :=
-  overBaseChangeSquare a a' h f ha (D.obj PUnit.unit)
+  CategoryTheory.overBaseChangeSquare a a' h f ha (D.obj PUnit.unit)
     ((Over.pullback f).obj (D.obj PUnit.unit))
     (pullback.fst (D.obj PUnit.unit).hom f)
     (IsPullback.of_hasPullback (D.obj PUnit.unit).hom f).flip
 
 /-- The move operation of the pulled-back datum. -/
 private abbrev pulledTransport (D : HomDescentData.{u, v} a hX hY) :=
-  FamilyTransport.baseChange (pulledSquare.{u, v, w} a a' h f ha hX hY D)
+  CategoryTheory.FamilyTransport.baseChange (pulledSquare.{u, v, w} a a' h f ha hX hY D)
     (sourceTransport.{u, v, w} a hX hY D)
 
 /-- The pulled-back descent datum. -/
@@ -93,18 +95,18 @@ private def pulledDatum (D : HomDescentData.{u, v} a hX hY) :
     (D.obj_isAlgebraicSpace PUnit.unit) hY' hY
   gluing i j := (pulledTransport.{u, v, w} a a' h f ha hX hY D).gluing i j
   cocycle i j k :=
-    FamilyTransport.gluing_cocycle (pulledTransport.{u, v, w} a a' h f ha hX hY D) i j k
+    CategoryTheory.FamilyTransport.gluing_cocycle (pulledTransport.{u, v, w} a a' h f ha hX hY D) i j k
 
 /-- The projection of the pulled-back object commutes with a morphism of descent data. -/
 private lemma projection_naturality {V W : Over Y} (m : V ⟶ W) :
     (Over.map h).map ((Over.map a').map ((Over.pullback f).map m)) ≫
-        overStructureProjection a a' h f ha W ((Over.pullback f).obj W)
+        CategoryTheory.overStructureProjection a a' h f ha W ((Over.pullback f).obj W)
           (pullback.fst W.hom f) (IsPullback.of_hasPullback W.hom f).flip =
-      overStructureProjection a a' h f ha V ((Over.pullback f).obj V)
+      CategoryTheory.overStructureProjection a a' h f ha V ((Over.pullback f).obj V)
           (pullback.fst V.hom f) (IsPullback.of_hasPullback V.hom f).flip ≫
         (Over.map a).map m := by
   apply Over.OverMorphism.ext
-  simp only [Over.comp_left, Over.map_map_left, overStructureProjection_left,
+  simp only [Over.comp_left, Over.map_map_left, CategoryTheory.overStructureProjection_left,
     Over.pullback_map_left]
   exact pullback.lift_fst _ _ _
 
@@ -114,25 +116,25 @@ private def pulledMap {D E : HomDescentData.{u, v} a hX hY} (φ : D ⟶ E) :
       pulledDatum.{u, v, w} a a' h f ha hX hX' hY hY' E where
   hom _ := (Over.pullback f).map (φ.hom PUnit.unit)
   comm i j := by
-    refine FamilyTransport.gluing_comm _ _
+    refine CategoryTheory.FamilyTransport.gluing_comm _ _
       (fun _ ↦ (Over.map a').map ((Over.pullback f).map (φ.hom PUnit.unit)))
       (fun _ ↦ structureMap_naturality a' ((Over.pullback f).map (φ.hom PUnit.unit)))
       (fun v y ↦ ?_) i j
-    exact BaseChangeSquare.map_move (pulledSquare.{u, v, w} a a' h f ha hX hY E PUnit.unit)
-      (r := fun _ ↦ overStructureBase a a' h f ha)
-      (q := fun _ ↦ overStructureProjection a a' h f ha (D.obj PUnit.unit)
+    exact CategoryTheory.BaseChangeSquare.map_move (pulledSquare.{u, v, w} a a' h f ha hX hY E PUnit.unit)
+      (r := fun _ ↦ CategoryTheory.overStructureBase a a' h f ha)
+      (q := fun _ ↦ CategoryTheory.overStructureProjection a a' h f ha (D.obj PUnit.unit)
         ((Over.pullback f).obj (D.obj PUnit.unit)) (pullback.fst (D.obj PUnit.unit).hom f)
         (IsPullback.of_hasPullback (D.obj PUnit.unit).hom f).flip)
-      (qE := fun _ ↦ overStructureProjection a a' h f ha (E.obj PUnit.unit)
+      (qE := fun _ ↦ CategoryTheory.overStructureProjection a a' h f ha (E.obj PUnit.unit)
         ((Over.pullback f).obj (E.obj PUnit.unit)) (pullback.fst (E.obj PUnit.unit).hom f)
         (IsPullback.of_hasPullback (E.obj PUnit.unit).hom f).flip)
       (sourceTransport.{u, v, w} a hX hY D) (sourceTransport.{u, v, w} a hX hY E)
       (pulledTransport.{u, v, w} a a' h f ha hX hY D)
       (pulledTransport.{u, v, w} a a' h f ha hX hY E)
-      (fun v y ↦ FamilyTransport.baseChange_move_q
+      (fun v y ↦ CategoryTheory.FamilyTransport.baseChange_move_q
         (pulledSquare.{u, v, w} a a' h f ha hX hY D)
         (sourceTransport.{u, v, w} a hX hY D) v y)
-      (fun v y ↦ FamilyTransport.baseChange_move_q
+      (fun v y ↦ CategoryTheory.FamilyTransport.baseChange_move_q
         (pulledSquare.{u, v, w} a a' h f ha hX hY E)
         (sourceTransport.{u, v, w} a hX hY E) v y)
       (fun _ ↦ (Over.map a).map (φ.hom PUnit.unit))
@@ -192,14 +194,14 @@ public def pullbackDescentDataFunctor
     · intro D E φ
       rfl
     · intro D
-      refine ⟨overStructureProjection a a' h f ha (D.obj PUnit.unit)
+      refine ⟨CategoryTheory.overStructureProjection a a' h f ha (D.obj PUnit.unit)
           ((Over.pullback f).obj (D.obj PUnit.unit)) (pullback.fst (D.obj PUnit.unit).hom f)
           (IsPullback.of_hasPullback (D.obj PUnit.unit).hom f).flip,
-        overStructureBase a a' h f ha, rfl, rfl, ?_⟩
-      have he := FamilyTransport.baseChange_gluing
+        CategoryTheory.overStructureBase a a' h f ha, rfl, rfl, ?_⟩
+      have he := CategoryTheory.FamilyTransport.baseChange_gluing
         (pulledSquare.{u, v, w} a a' h f ha hX hY D)
         (sourceTransport.{u, v, w} a hX hY D) PUnit.unit PUnit.unit
-      rwa [FamilyTransport.comap_gluing, DescentData.transport_gluing] at he)
+      rwa [CategoryTheory.FamilyTransport.comap_gluing, DescentData.transport_gluing] at he)
 
 section ChosenComparison
 
@@ -216,22 +218,22 @@ private abbrev chosenIso (D : HomDescentData.{u, v} a hX hY) :=
 
 /-- The projection onto the old object determined by the chosen comparison. -/
 private abbrev chosenProjection (D : HomDescentData.{u, v} a hX hY) :=
-  overStructureProjection a a' h f ha (D.obj PUnit.unit)
+  CategoryTheory.overStructureProjection a a' h f ha (D.obj PUnit.unit)
     (((pullbackDescentDataFunctor.{u, v, w} a a' h f ha hX hX' hY hY').val.obj D).obj
       PUnit.unit)
     ((chosenIso.{u, v, w} a a' h f ha hX hX' hY hY' D).hom.left ≫
       pullback.fst (D.obj PUnit.unit).hom f)
-    (isPullback_of_overPullbackIso f (D.obj PUnit.unit) _
+    (CategoryTheory.isPullback_of_overPullbackIso f (D.obj PUnit.unit) _
       (chosenIso.{u, v, w} a a' h f ha hX hX' hY hY' D))
 
 /-- The chosen pullback square, as a base-change square. -/
 private abbrev chosenSquare (D : HomDescentData.{u, v} a hX hY) (_ : PUnit.{w + 1}) :=
-  overBaseChangeSquare a a' h f ha (D.obj PUnit.unit)
+  CategoryTheory.overBaseChangeSquare a a' h f ha (D.obj PUnit.unit)
     (((pullbackDescentDataFunctor.{u, v, w} a a' h f ha hX hX' hY hY').val.obj D).obj
       PUnit.unit)
     ((chosenIso.{u, v, w} a a' h f ha hX hX' hY hY' D).hom.left ≫
       pullback.fst (D.obj PUnit.unit).hom f)
-    (isPullback_of_overPullbackIso f (D.obj PUnit.unit) _
+    (CategoryTheory.isPullback_of_overPullbackIso f (D.obj PUnit.unit) _
       (chosenIso.{u, v, w} a a' h f ha hX hX' hY hY' D))
 
 private lemma chosen_move (D : HomDescentData.{u, v} a hX hY) {Z : Over X'}
@@ -246,20 +248,20 @@ private lemma chosen_move (D : HomDescentData.{u, v} a hX hY) {Z : Over X'}
       (sourceTransport.{u, v, w} a hX hY D).move (i := PUnit.unit) (j := PUnit.unit)
         ((Over.map h).map v ≫
           chosenProjection.{u, v, w} a a' h f ha hX hX' hY hY' D)
-        ((Over.map h).map y ≫ overStructureBase a a' h f ha) := by
+        ((Over.map h).map y ≫ CategoryTheory.overStructureBase a a' h f ha) := by
   obtain ⟨q, r, hq, hr, hg⟩ :=
     (Classical.choose_spec
       (pullbackDescentDataFunctor.{u, v, w} a a' h f ha hX hX' hY hY').property).2 D
   obtain rfl : q = chosenProjection.{u, v, w} a a' h f ha hX hX' hY hY' D :=
     Over.OverMorphism.ext hq
-  obtain rfl : r = overStructureBase a a' h f ha := Over.OverMorphism.ext hr
-  refine FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
+  obtain rfl : r = CategoryTheory.overStructureBase a a' h f ha := Over.OverMorphism.ext hr
+  refine CategoryTheory.FamilyTransport.move_baseChange (i := PUnit.unit) (j := PUnit.unit)
     (q := fun _ ↦ chosenProjection.{u, v, w} a a' h f ha hX hX' hY hY' D)
-    (r := fun _ ↦ overStructureBase a a' h f ha)
+    (r := fun _ ↦ CategoryTheory.overStructureBase a a' h f ha)
     (sourceTransport.{u, v, w} a hX hY D)
     (((pullbackDescentDataFunctor.{u, v, w} a a' h f ha hX hX' hY hY').val.obj D).transport)
     (fun i j ↦ ?_) v y
-  simp only [FamilyTransport.comap_gluing, DescentData.transport_gluing]
+  simp only [CategoryTheory.FamilyTransport.comap_gluing, DescentData.transport_gluing]
   exact hg
 
 private lemma chosenProjection_naturality {D E : HomDescentData.{u, v} a hX hY} (φ : D ⟶ E) :
@@ -322,10 +324,10 @@ private def comparisonHom (D : HomDescentData.{u, v} a hX hY) :
         (((pullbackDescentDataFunctor.{u, v, w} a a' h f₀ ha₀ hX hX' hY hY').val.obj D).obj
           PUnit.unit))
       (chosenProjection.{u, v, w} a a' h f₀ ha₀ hX hX' hY hY' D))
-    (BaseChangeSquare.compare_p _ _ _ _)
-    (fun v y ↦ BaseChangeSquare.compare_move
-      (R := fun _ ↦ overStructureBase a a' h f₁ ha₁)
-      (R₀ := fun _ ↦ overStructureBase a a' h f₀ ha₀)
+    (CategoryTheory.BaseChangeSquare.compare_p _ _ _ _)
+    (fun v y ↦ CategoryTheory.BaseChangeSquare.compare_move
+      (R := fun _ ↦ CategoryTheory.overStructureBase a a' h f₁ ha₁)
+      (R₀ := fun _ ↦ CategoryTheory.overStructureBase a a' h f₀ ha₀)
       (Q := fun _ ↦ chosenProjection.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D)
       (Q₀ := fun _ ↦ chosenProjection.{u, v, w} a a' h f₀ ha₀ hX hX' hY hY' D)
       (chosenSquare.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D PUnit.unit)
@@ -340,7 +342,7 @@ private lemma comparisonHom_comp (D : HomDescentData.{u, v} a hX hY) :
       comparisonHom.{u, v, w} a a' h f₁ f₀ ha₁ ha₀ hX hX' hY hY' D = 𝟙 _ := by
   apply hom_ext_left
   have he := congrArg (fun k ↦ k.left)
-    (BaseChangeSquare.compare_comp (i := PUnit.unit)
+    (CategoryTheory.BaseChangeSquare.compare_comp (i := PUnit.unit)
       (t := sourceTransport.{u, v, w} a hX hY D)
       (L := chosenSquare.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D PUnit.unit)
       (L₀ := chosenSquare.{u, v, w} a a' h f₀ ha₀ hX hX' hY hY' D PUnit.unit))
@@ -355,7 +357,7 @@ private lemma comparisonHom_naturality {D E : HomDescentData.{u, v} a hX hY} (φ
         (pullbackDescentDataFunctor.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY').val.map φ := by
   apply hom_ext_left
   have he := congrArg (fun k ↦ k.left)
-    (BaseChangeSquare.compare_naturality (i := PUnit.unit)
+    (CategoryTheory.BaseChangeSquare.compare_naturality (i := PUnit.unit)
       (t := sourceTransport.{u, v, w} a hX hY D)
       (u := sourceTransport.{u, v, w} a hX hY E)
       (L := chosenSquare.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D PUnit.unit)
@@ -422,20 +424,20 @@ private lemma comparisonIso_spec :
     (Over.mapComp a' h).hom.app _ ≫
       chosenProjection.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D,
     (Over.mapComp a' h).hom.app _ ≫ (Over.map h).map (structureMap a' _) ≫
-      overStructureBase a a' h f₁ ha₁,
+      CategoryTheory.overStructureBase a a' h f₁ ha₁,
     (Over.mapComp a' h).hom.app _ ≫ (Over.map h).map (structureMap a' _) ≫
-      overStructureBase a a' h f₀ ha₀, ?_, ?_, ?_, ?_, ?_⟩
+      CategoryTheory.overStructureBase a a' h f₀ ha₀, ?_, ?_, ?_, ?_, ?_⟩
   · simp [chosenProjection]
   · simp [chosenProjection]
   · simp
   · simp
   · have hj := (Over.mapComp a' h).hom.naturality
       (((comparisonIso.{u, v, w} a a' h f₀ f₁ ha₀ ha₁ hX hX' hY hY').hom.app D).hom PUnit.unit)
-    have hg := BaseChangeSquare.compare_gluing (i := PUnit.unit)
+    have hg := CategoryTheory.BaseChangeSquare.compare_gluing (i := PUnit.unit)
       (t := sourceTransport.{u, v, w} a hX hY D)
       (L₀ := chosenSquare.{u, v, w} a a' h f₀ ha₀ hX hX' hY hY' D PUnit.unit)
       (L₁ := chosenSquare.{u, v, w} a a' h f₁ ha₁ hX hX' hY hY' D PUnit.unit)
-    simp only [FamilyTransport.comap_gluing, DescentData.transport_gluing] at hg
+    simp only [CategoryTheory.FamilyTransport.comap_gluing, DescentData.transport_gluing] at hg
     have he := congrArg (fun k ↦ (Over.mapComp a' h).hom.app _ ≫ k) hg
     erw [reassoc_of% hj.symm] at he
     simpa only [prod.comp_lift_assoc, prod.comp_lift, Category.assoc] using he
@@ -472,3 +474,4 @@ end Comparison
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

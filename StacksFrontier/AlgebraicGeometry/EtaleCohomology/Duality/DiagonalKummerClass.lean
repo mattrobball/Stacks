@@ -51,16 +51,16 @@ attribute [local instance]
 section Class
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤)))
+  {n : ℕ} (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤)))
 
 /-- **The Kummer class of the diagonal** of a smooth relative curve `f : X ⟶ S`: the Kummer
 coboundary `δ[𝒪(Δ)] ∈ H²(X ×_S X, μ_n)` of the class in `Pic(X ×_S X) = H¹(X ×_S X, 𝐆_m)` of
 the effective Cartier divisor `Δ`. -/
 def diagonalKummerClass :
-    Sheaf.H.{u + 1, u + 1} (rootsOfUnitySheaf.{u, u + 1} (pullback f f) n) 2 :=
+    Sheaf.H.{u + 1, u + 1} (rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n) 2 :=
   haveI := Stacks.Hilbert.isEffectiveCartierDivisor_diagonalIdeal f
-  kummerδ.{u + 1, u, u + 1} (pullback f f) hn0 hY 1
-    ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (pullback f f)).symm
+  kummerδ.{u + 1, u, u + 1} (Limits.pullback f f) hn0 hY 1
+    ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (Limits.pullback f f)).symm
       (Stacks.Divisors.picardClass (Stacks.Hilbert.diagonalIdeal f)))
 
 /-- `c_Δ` is the Yoneda product of the class of `𝒪(Δ)` in `H¹(X ×_S X, 𝐆_m)` with the extension
@@ -68,9 +68,9 @@ class of the Kummer sequence. -/
 theorem diagonalKummerClass_eq :
     haveI := Stacks.Hilbert.isEffectiveCartierDivisor_diagonalIdeal f
     diagonalKummerClass f hn0 hY =
-      ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (pullback f f)).symm
+      ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (Limits.pullback f f)).symm
         (Stacks.Divisors.picardClass (Stacks.Hilbert.diagonalIdeal f))).comp
-        (kummerSequence_shortExact.{u, u + 1} (pullback f f) hn0 hY).extClass rfl :=
+        (kummerSequence_shortExact.{u, u + 1} (Limits.pullback f f) hn0 hY).extClass rfl :=
   rfl
 
 end Class
@@ -82,7 +82,7 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) {Ω : Type u} [Field Ω] (x : Spec (.o
 /-- **The point `x̄` of the geometric fibre over `x̄`**: the fibre of the second projection
 `X ×_S X ⟶ X` over `x̄ : Spec Ω ⟶ X` is `Spec Ω ×_X (X ×_S X)`, and `(x̄, x̄)` is an `Ω`-point
 of it, a section of the structure morphism. -/
-def fibreDiagonalPoint : Spec (.of Ω) ⟶ pullback x (pullback.snd f f) :=
+def fibreDiagonalPoint : Spec (.of Ω) ⟶ Limits.pullback x (pullback.snd f f) :=
   pullback.lift (𝟙 _) (x ≫ Stacks.Hilbert.diag f) (by
     rw [Category.id_comp, Category.assoc, Stacks.Hilbert.diag_snd, Category.comp_id])
 
@@ -157,7 +157,7 @@ private theorem range_fibreDiagonalPoint (p : Spec (.of Ω)) :
 
 /-- The point `x̄` of the geometric fibre, as a closed point. -/
 def fibreDiagonalClosedPoint (p : Spec (.of Ω)) :
-    Stacks.Zeta.ClosedPoint (pullback x (pullback.snd f f)) :=
+    Stacks.Zeta.ClosedPoint (Limits.pullback x (pullback.snd f f)) :=
   ⟨fibreDiagonalPoint f x p, by
     have h : Set.range (fibreDiagonalPoint f x) = {fibreDiagonalPoint f x p} := by
       ext y
@@ -170,7 +170,7 @@ def fibreDiagonalClosedPoint (p : Spec (.of Ω)) :
 /-- The ideal of the point `x̄` of the geometric fibre is the ideal of the reduced closed point. -/
 theorem ker_fibreDiagonalPoint (p : Spec (.of Ω)) :
     (fibreDiagonalPoint f x).ker = Stacks.Zeta.pointIdeal (fibreDiagonalClosedPoint f x p) := by
-  rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range, Stacks.Zeta.pointIdeal]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range, Stacks.Zeta.pointIdeal]
   congr 1
   refine TopologicalSpace.Closeds.ext ?_
   change closure _ = {_}
@@ -183,9 +183,9 @@ section Trace
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) [IsSeparated f] [SmoothOfRelativeDimension 1 f]
   {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (x : Spec (.of Ω) ⟶ X)
-  [IsCurve Ω (pullback.fst x (pullback.snd f f))] [Smooth (pullback.fst x (pullback.snd f f))]
+  [AlgebraicGeometry.IsCurve Ω (pullback.fst x (pullback.snd f f))] [Smooth (pullback.fst x (pullback.snd f f))]
   [IsProper (pullback.fst x (pullback.snd f f))]
-  {n : ℕ} (hn : IsUnit (n : Ω)) (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤)))
+  {n : ℕ} (hn : IsUnit (n : Ω)) (hn0 : n ≠ 0) (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤)))
 
 /-- Equal effective Cartier divisors have equal classes in the Picard group. -/
 theorem picardClass_congr {Z : Scheme.{u}} {D D' : Z.IdealSheafData} (h : D = D')
@@ -205,7 +205,7 @@ theorem smoothProperCurveTrace_diagonalKummerClass :
   have hC := isUnit_globalSections (pullback.fst x (pullback.snd f f)) hn
   have hsq := Stacks.Kummer.etaleCohomologyRestrictionMap_kummerExtClass.{u, u + 1, u + 1}
     (pullback.snd x (pullback.snd f f)) hn0 hY 1 2 rfl
-    ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (pullback f f)).symm
+    ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (Limits.pullback f f)).symm
       (Stacks.Divisors.picardClass (Stacks.Hilbert.diagonalIdeal f)))
   have h1 : Stacks.EtaleCohomology.rootsOfUnityPullbackMap.{u, u + 1, u + 1}
       (pullback.snd x (pullback.snd f f)) n 2 (diagonalKummerClass f hn0 hY) =
@@ -214,7 +214,7 @@ theorem smoothProperCurveTrace_diagonalKummerClass :
           (pullback.snd x (pullback.snd f f))) 1
           (Stacks.EtaleCohomology.etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
             (pullback.snd x (pullback.snd f f)) _ 1
-            ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (pullback f f)).symm
+            ((etaleH1MultiplicativeAddEquivPicard.{u + 1, u + 1, u} (Limits.pullback f f)).symm
               (Stacks.Divisors.picardClass (Stacks.Hilbert.diagonalIdeal f))))) := by
     rw [Stacks.EtaleCohomology.rootsOfUnityPullbackMap_apply, diagonalKummerClass_eq, hsq]
     rfl

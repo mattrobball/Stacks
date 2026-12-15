@@ -111,7 +111,7 @@ private lemma extensionByZeroUnitHomEquiv_additive
 sheaf of the slice site over a quasi-compact object commute with arbitrary direct sums. -/
 @[stacks 0936]
 theorem homFromExtensionByZeroUnit_preservesCoproducts
-    (hU : X.J.IsQuasiCompactObject U) (ι : Type w) :
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) (ι : Type w) :
     PreservesColimitsOfShape (Discrete ι)
       (preadditiveCoyoneda.obj (op
         ((SheafOfModules.pullback.{u}

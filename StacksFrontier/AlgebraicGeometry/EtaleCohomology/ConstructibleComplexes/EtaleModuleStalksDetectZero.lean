@@ -39,9 +39,9 @@ variable (Λ : Type r) [Ring Λ]
 /-- The stalk functor of the point `pointSmallEtale` of a geometric point and that of its universe
 lift agree on sheaves of `Λ`-modules: both are global sections of the inverse image
 ([Stacks, Tag 04JN]). -/
-def etaleModuleStalkIsoUliftSheafFiber {X : Scheme.{u}} (s : GeometricPoint X) :
+def etaleModuleStalkIsoUliftSheafFiber {X : Scheme.{u}} (s : AlgebraicGeometry.GeometricPoint X) :
     (Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ) ≅
-      ((Scheme.pointSmallEtale s.hom).ulift.{max (u + 1) r}).sheafFiber
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale s.hom))).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ) :=
   etaleModuleStalkIsoInverseImageGlobalSections.{u, r} Λ s ≪≫
     etaleModuleInverseImageGlobalSectionsIsoSheafFiber.{u, r} Λ s.residueField s.hom
@@ -49,13 +49,13 @@ def etaleModuleStalkIsoUliftSheafFiber {X : Scheme.{u}} (s : GeometricPoint X) :
 /-- **The stalks at the geometric points over the points of a scheme detect the zero sheaf.** -/
 theorem isZero_of_forall_isZero_etaleModuleStalk_ofPoint {X : Scheme.{u}}
     (G : EtaleModules.{u, r} Λ X)
-    (h : ∀ x : X, IsZero (((Scheme.pointSmallEtale (GeometricPoint.ofPoint X x).hom).sheafFiber
+    (h : ∀ x : X, IsZero (((Scheme.pointSmallEtale (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) r} Λ)).obj G)) :
     IsZero G := by
-  have hP : (ObjectProperty.ofObj (fun x : X ↦ (Scheme.pointSmallEtale
-      (GeometricPoint.ofPoint X x).hom).ulift.{max (u + 1) r})).IsConservativeFamilyOfPoints :=
-    Scheme.isConservative_pointSmallEtale_ulift _ (Set.eq_univ_of_forall fun x ↦
-      Set.mem_iUnion.2 ⟨x, default, GeometricPoint.ofPoint_liesOver X x⟩)
+  have hP : (ObjectProperty.ofObj (fun x : X ↦ (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale
+      (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom)))).IsConservativeFamilyOfPoints :=
+    AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift _ (Set.eq_univ_of_forall fun x ↦
+      Set.mem_iUnion.2 ⟨x, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X x⟩)
   let : PreservesColimitsOfSize.{max (u + 1) r, max (u + 1) r}
       (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r,

@@ -126,16 +126,17 @@ which forgets both the module and the morphism to `Y`.
 * [Stacks Project, Tag 07WU](https://stacks.math.columbia.edu/tag/07WU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
 namespace Deformation.Artin.FormalObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **An isomorphism of formal objects from a compatible family of isomorphisms of the
 levels.**  Morphisms of formal objects are families of morphisms of the levels commuting with
@@ -410,3 +411,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

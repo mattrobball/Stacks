@@ -23,7 +23,7 @@ degree it is `ℱ ↦ 𝒢^p ⊗ f^*ℱ`, which is the exact functor `ℱ ↦ f^
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 

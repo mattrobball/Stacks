@@ -48,11 +48,13 @@ under isomorphism.
 * [Stacks Project, Tag 0E6Z](https://stacks.math.columbia.edu/tag/0E6Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,7 +63,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 /-- The fibre of a family of curves at a field-valued point `p` of its base is presented by a
 scheme over the field of `p` which satisfies `P`. -/
 def CurveFamily.HasFibreSatisfying
-    (P : ∀ (k : Type u) [Field k] {V : Scheme.{u}}, (V ⟶ Spec (.of k)) → Prop)
+    (P : ∀ (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}, (V ⟶ AlgebraicGeometry.Spec (.of k)) → Prop)
     (X : CurveFamily B hZ)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) : Prop :=
   ∃ (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject)
@@ -74,7 +76,7 @@ def CurveFamily.HasFibreSatisfying
 abbrev CurveFamily.HasNoRationalTailFibre (X : CurveFamily B hZ)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) : Prop :=
   X.HasFibreSatisfying B hZ
-    (fun k _ V f => letI : V.Over (Spec (.of k)) := ⟨f⟩; ∀ C : V.IdealSheafData,
+    (fun k _ V f => letI : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩; ∀ C : V.IdealSheafData,
       ¬ IsRationalTail k V C) p
 
 /-- **Fibre conditions pass along morphisms of families of curves.** For a morphism `φ : X ⟶ Y`
@@ -82,7 +84,7 @@ of families and a field-valued point `p` of the base of `X`, if the fibre of `Y`
 `p` satisfies `P` then so does the fibre of `X` at `p`: pasting the cartesian square of `φ`
 with the presentation of the fibre of `Y` presents the fibre of `X`. -/
 theorem CurveFamily.hasFibreSatisfying_of_hom
-    {P : ∀ (k : Type u) [Field k] {V : Scheme.{u}}, (V ⟶ Spec (.of k)) → Prop}
+    {P : ∀ (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}, (V ⟶ AlgebraicGeometry.Spec (.of k)) → Prop}
     {X Y : CurveFamily B hZ} (φ : X ⟶ Y)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     (hY : Y.HasFibreSatisfying B hZ P
@@ -124,3 +126,4 @@ theorem IsSemistableCurveFamily.hasNoRationalTailFibre {X : CurveFamily B hZ}
 end AlgebraicGeometry
 
 end
+end Stacks

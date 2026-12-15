@@ -69,6 +69,7 @@ coproduct supplies.
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -76,23 +77,24 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The reach map of a jointly covering family.**  Let `G` be a groupoid scheme, let
 `g : U' ⟶ U` be a morphism to its object scheme, and let `k i : V i ⟶ U'` be a family of open
 immersions which is surjective on points, with `k i ≫ g = q i`.  Then any property of
 morphisms of schemes which is Zariski-local at the source holds for the reach map of `g` as
 soon as it holds for the reach map of every `q i`. -/
-theorem reachMap_mem_of_jointly_covering {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtSource P] (G : GroupoidScheme S) {U' : Scheme.{u}}
-    (g : U' ⟶ G.objects.left) {I : Type u} {V : I → Scheme.{u}}
+theorem reachMap_mem_of_jointly_covering {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] (G : GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}}
+    (g : U' ⟶ G.objects.left) {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     (k : ∀ i, V i ⟶ U') (q : ∀ i, V i ⟶ G.objects.left)
-    (hk : ∀ i, IsOpenImmersion (k i)) (hcomp : ∀ i, k i ≫ g = q i)
+    (hk : ∀ i, AlgebraicGeometry.IsOpenImmersion (k i)) (hcomp : ∀ i, k i ≫ g = q i)
     (hcov : ∀ x : U', ∃ (i : I) (y : V i), (k i) y = x)
     (hP : ∀ i, P (pullback.snd (q i) G.target.left ≫ G.source.left)) :
     P (pullback.snd g G.target.left ≫ G.source.left) := by
-  have hoi : ∀ i, IsOpenImmersion
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion
       (pullback.fst (pullback.fst g G.target.left) (k i)) := fun i =>
     have := hk i
     inferInstance
@@ -103,12 +105,12 @@ theorem reachMap_mem_of_jointly_covering {P : MorphismProperty Scheme.{u}}
     obtain ⟨i, y, hy⟩ := hcov ((pullback.fst g G.target.left) x)
     have _ := hk i
     have hmem : x ∈ Set.range (pullback.fst (pullback.fst g G.target.left) (k i)) := by
-      rw [IsOpenImmersion.range_pullbackFst (k i) (pullback.fst g G.target.left)]
+      rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst (k i) (pullback.fst g G.target.left)]
       exact ⟨y, hy⟩
     obtain ⟨z, hz⟩ := hmem
     exact ⟨i, z, hz⟩
-  refine IsZariskiLocalAtSource.of_openCover
-    (Scheme.Cover.mkOfCovers I
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover
+    (AlgebraicGeometry.Scheme.Cover.mkOfCovers I
       (fun i => pullback (pullback.fst g G.target.left) (k i))
       (fun i => pullback.fst (pullback.fst g G.target.left) (k i)) hcovers hoi) ?_
   have hP' : ∀ i, P (pullback.snd (k i ≫ g) G.target.left ≫ G.source.left) := by
@@ -141,7 +143,7 @@ the reach map of `g`: an arrow of `R` whose target lifts along `q` has its targe
 This is the inclusion of the piece `V ×_{q, U, t} R` into `U' ×_{g, U, t} R` on which
 `AlgebraicGeometry.reachMap_mem_of_jointly_covering` reads the reach map of `g`, written without
 any comparison isomorphism. -/
-theorem exists_comp_reachMap_eq (G : GroupoidScheme S) {U' V : Scheme.{u}}
+theorem exists_comp_reachMap_eq (G : GroupoidScheme S) {U' V : AlgebraicGeometry.Scheme.{u}}
     (g : U' ⟶ G.objects.left) (k : V ⟶ U') (q : V ⟶ G.objects.left) (hcomp : k ≫ g = q) :
     ∃ c : pullback q G.target.left ⟶ pullback g G.target.left,
       c ≫ pullback.snd g G.target.left ≫ G.source.left =
@@ -158,7 +160,7 @@ the identity arrow at its image, whose target lifts along `g` tautologically.
 
 So the image of the reach map of `g` contains the image of `g`, which is how Step 3 of the proof
 of [Stacks Project, Tag 0489] knows that the image of `h_u` contains the point `u`. -/
-theorem exists_section_comp_reachMap_eq (G : GroupoidScheme S) {U' : Scheme.{u}}
+theorem exists_section_comp_reachMap_eq (G : GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}}
     (g : U' ⟶ G.objects.left) :
     ∃ e : U' ⟶ pullback g G.target.left,
       e ≫ pullback.snd g G.target.left ≫ G.source.left = g := by
@@ -174,8 +176,8 @@ finite type point by [Stacks Project, Tag 02J4]
 (`AlgebraicGeometry.inter_finiteTypePoints_nonempty`).  This is the second half of the
 surjectivity argument of Step 3 of the proof of [Stacks Project, Tag 0489]: the open union of
 the images of the reach maps `h_u` contains every finite type point `u` of `U`, hence is `U`. -/
-theorem Scheme.Opens.eq_top_of_finiteTypePoints_subset {X : Scheme.{u}} {W : X.Opens}
-    (h : X.finiteTypePoints ⊆ (W : Set X)) : W = ⊤ := by
+theorem Scheme.Opens.eq_top_of_finiteTypePoints_subset {X : AlgebraicGeometry.Scheme.{u}} {W : X.Opens}
+    (h : (finiteTypePoints X) ⊆ (W : Set X)) : W = ⊤ := by
   by_contra hW
   have hne : ((W : Set X)ᶜ).Nonempty := by
     rw [Set.nonempty_compl]
@@ -193,12 +195,12 @@ In Step 3 of the proof of [Stacks Project, Tag 0489] this is how the reach map o
 `∐_u g_u` is seen to be an fppf covering: it is flat and locally of finite presentation by
 `AlgebraicGeometry.reachMap_sigmaDesc_mem`, and surjective because the image of each `h_u` is
 open and contains `u`, and the finite type points of `U` are dense. -/
-theorem surjective_reachMap_of_jointly_covering (G : GroupoidScheme S) {U' : Scheme.{u}}
-    (g : U' ⟶ G.objects.left) {I : Type u} {V : I → Scheme.{u}}
+theorem surjective_reachMap_of_jointly_covering (G : GroupoidScheme S) {U' : AlgebraicGeometry.Scheme.{u}}
+    (g : U' ⟶ G.objects.left) {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     (k : ∀ i, V i ⟶ U') (q : ∀ i, V i ⟶ G.objects.left) (hcomp : ∀ i, k i ≫ g = q i)
     (hcov : ∀ x : ↥G.objects.left, ∃ (i : I) (y : ↥(pullback (q i) G.target.left)),
       (pullback.snd (q i) G.target.left ≫ G.source.left) y = x) :
-    Surjective (pullback.snd g G.target.left ≫ G.source.left) := by
+    AlgebraicGeometry.Surjective (pullback.snd g G.target.left ≫ G.source.left) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨i, y, hy⟩ := hcov x
   obtain ⟨c, hc⟩ := exists_comp_reachMap_eq G g (k i) (q i) (hcomp i)
@@ -214,16 +216,17 @@ of schemes which is Zariski-local at the source holds for the reach map of
 This is Step 3 of the proof of [Stacks Project, Tag 0489] for the three properties it needs,
 flatness, local finite presentation and local quasi-finiteness, each of which is Zariski-local
 at the source. -/
-theorem reachMap_sigmaDesc_mem {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtSource P] (G : GroupoidScheme S) {I : Type u} {V : I → Scheme.{u}}
+theorem reachMap_sigmaDesc_mem {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] (G : GroupoidScheme S) {I : Type u} {V : I → AlgebraicGeometry.Scheme.{u}}
     [Small.{u} I] (q : ∀ i, V i ⟶ G.objects.left)
     (hP : ∀ i, P (pullback.snd (q i) G.target.left ≫ G.source.left)) :
     P (pullback.snd (Sigma.desc q) G.target.left ≫ G.source.left) :=
   reachMap_mem_of_jointly_covering G (Sigma.desc q) (fun i => Sigma.ι V i) q
     (fun _ => inferInstance) (fun i => Sigma.ι_comp_desc _ _) (fun x => by
-      obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk V).surjective x
-      exact ⟨i, y, (sigmaMk_mk V i y).symm.trans hy⟩) hP
+      obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk V).surjective x
+      exact ⟨i, y, (AlgebraicGeometry.sigmaMk_mk V i y).symm.trans hy⟩) hP
 
 end AlgebraicGeometry
 
 end
+end Stacks

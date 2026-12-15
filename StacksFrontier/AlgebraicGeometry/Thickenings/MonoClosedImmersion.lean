@@ -37,9 +37,10 @@ a morphism of affine schemes is exactly the closed immersion condition.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -65,6 +66,7 @@ theorem RingHom.surjective_of_epi_of_finiteType_of_forall_isNilpotent_sub
     ⟨‹_›, RingHom.finite_iff_isIntegral_and_finiteType.mpr ⟨hint, hft⟩⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A monomorphism locally of finite type into an affine scheme which is a closed immersion on
 a thickening of its source is a closed immersion.** Let `r : Q ⟶ W` be a monomorphism of schemes
@@ -77,22 +79,22 @@ sections; hence `Q` is affine, being a thickening of an affine scheme. The map
 of finite type, `r` being locally of finite type between affine schemes. Every section of `Q`
 differs from one pulled back along `r` by a section killed by restriction along `j`, hence by a
 nilpotent. So the map on global sections is surjective and `r` is a closed immersion. -/
-theorem isClosedImmersion_of_isThickening_of_mono {P Q W : Scheme.{u}} [IsAffine W]
-    (r : Q ⟶ W) [Mono r] [LocallyOfFiniteType r] {j : P ⟶ Q}
-    (hj : Stacks.Thickenings.IsThickening j) (hjr : IsClosedImmersion (j ≫ r)) :
-    IsClosedImmersion r := by
-  obtain ⟨_, hPsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine (j ≫ r)
-  have _ : IsAffine Q := Stacks.Thickenings.isAffine_of_isThickening hj
+theorem isClosedImmersion_of_isThickening_of_mono {P Q W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
+    (r : Q ⟶ W) [Mono r] [AlgebraicGeometry.LocallyOfFiniteType r] {j : P ⟶ Q}
+    (hj : Stacks.Thickenings.IsThickening j) (hjr : AlgebraicGeometry.IsClosedImmersion (j ≫ r)) :
+    AlgebraicGeometry.IsClosedImmersion r := by
+  obtain ⟨_, hPsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (j ≫ r)
+  have _ : AlgebraicGeometry.IsAffine Q := Stacks.Thickenings.isAffine_of_isThickening hj
   have _ : Epi r.appTop := by simpa using epi_appTop_of_mono r
   have hft : RingHom.FiniteType r.appTop.hom :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mp ‹_›
-  refine IsClosedImmersion.of_surjective_of_isAffine r
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp ‹_›
+  refine AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine r
     (RingHom.surjective_of_epi_of_finiteType_of_forall_isNilpotent_sub r.appTop hft ?_)
   intro c
   obtain ⟨x, hx⟩ := hPsurj (j.appTop c)
   have hx' : (j ≫ r).appTop.hom x = j.appTop.hom c := hx
   have hcomp : (j ≫ r).appTop.hom x = j.appTop.hom (r.appTop.hom x) := by
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   refine ⟨x, hj.isNilpotent_of_mem_ker_appTop_of_compactSpace ?_⟩
   rw [RingHom.mem_ker, map_sub, ← hcomp, hx', sub_self]
@@ -100,3 +102,4 @@ theorem isClosedImmersion_of_isThickening_of_mono {P Q W : Scheme.{u}} [IsAffine
 end AlgebraicGeometry
 
 end
+end Stacks

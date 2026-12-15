@@ -61,20 +61,22 @@ change applied to the trivial cover.
 * [Stacks Project, Tag 0BX6](https://stacks.math.columbia.edu/tag/0BX6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.IsLocalRing
 open Stacks.Divisors
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections of a finite étale cover -/
 
 /-- The trivial finite étale cover of a scheme by itself. -/
-private def idFiniteEtaleOver (S : Scheme.{u}) : FiniteEtaleOver S :=
+private def idFiniteEtaleOver (S : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver S :=
   MorphismProperty.Over.mk ⊤ (𝟙 S) (MorphismProperty.id_mem _ S)
 
 /-- **Sections extend when base change to an open is full.** If base change of finite étale
@@ -85,8 +87,8 @@ A section over `U` is exactly a morphism from the base change of the trivial cov
 change of `p`; fullness lifts it to a morphism of covers over `S`, whose underlying map is a
 section of `p`. -/
 private theorem exists_section_of_full_finiteEtaleBaseChange
-    {S : Scheme.{u}} (U : S.Opens) (hfull : (finiteEtaleBaseChange U.ι).Full)
-    {Y : Scheme.{u}} (p : Y ⟶ S) [IsFinite p] [Etale p]
+    {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) (hfull : (finiteEtaleBaseChange U.ι).Full)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (s : U.toScheme ⟶ Y) (hs : s ≫ p = U.ι) :
     ∃ t : S ⟶ Y, t ≫ p = 𝟙 S ∧ U.ι ≫ t = s := by
   let F := finiteEtaleBaseChange U.ι
@@ -123,12 +125,12 @@ section over `Spec 𝒪_{X, x}`, compatibly over the preimage of `U`.
 The extension is produced by full faithfulness of base change to a punctured spectrum, Stacks
 0BLQ, applied to the base change of `p` to `Spec 𝒪_{X, x}`. -/
 private theorem extend_section_to_stalk
-    {X : Scheme.{u}} (U : X.Opens) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : X)
     (hpunct : (X.fromSpecStalk x) ⁻¹ᵁ U = puncturedSpectrum (X.presheaf.stalk x))
     (hconn : IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
-    {Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p]
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (s : U.toScheme ⟶ Y) (hs : s ≫ p = U.ι) :
-    ∃ t : Spec (X.presheaf.stalk x) ⟶ Y,
+    ∃ t : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ Y,
       t ≫ p = X.fromSpecStalk x ∧
       ((X.fromSpecStalk x) ⁻¹ᵁ U).ι ≫ t = ((X.fromSpecStalk x) ∣_ U) ≫ s := by
   obtain ⟨ff⟩ : Nonempty
@@ -137,12 +139,12 @@ private theorem extend_section_to_stalk
     exact nonempty_fullyFaithful_puncturedSpectrum_of_connected (X.presheaf.stalk x) hconn
   have hpb : finiteEtale (pullback.snd p (X.fromSpecStalk x)) :=
     MorphismProperty.pullback_snd p (X.fromSpecStalk x) ⟨inferInstance, inferInstance⟩
-  have : IsFinite (pullback.snd p (X.fromSpecStalk x)) := hpb.1
-  have : Etale (pullback.snd p (X.fromSpecStalk x)) := hpb.2
+  have : AlgebraicGeometry.IsFinite (pullback.snd p (X.fromSpecStalk x)) := hpb.1
+  have : AlgebraicGeometry.Etale (pullback.snd p (X.fromSpecStalk x)) := hpb.2
   have hcond : (((X.fromSpecStalk x) ∣_ U) ≫ s) ≫ p =
       ((X.fromSpecStalk x) ⁻¹ᵁ U).ι ≫ X.fromSpecStalk x := by
     rw [Category.assoc, hs]
-    exact morphismRestrict_ι (X.fromSpecStalk x) U
+    exact AlgebraicGeometry.morphismRestrict_ι (X.fromSpecStalk x) U
   let sV : ((X.fromSpecStalk x) ⁻¹ᵁ U).toScheme ⟶ pullback p (X.fromSpecStalk x) :=
     pullback.lift (((X.fromSpecStalk x) ∣_ U) ≫ s) ((X.fromSpecStalk x) ⁻¹ᵁ U).ι hcond
   have hsV : sV ≫ pullback.snd p (X.fromSpecStalk x) =
@@ -183,11 +185,11 @@ private theorem exists_specializes_of_mem_closure_isOpen
 the closure of an open set is a specialization of a point of that set.  The question is local, so
 it reduces to an affine open neighbourhood of the point, which is quasi-compact and sober. -/
 private theorem exists_specializes_of_mem_closure_isOpen_scheme
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     {D : Set X} (hD : IsOpen D) {x : X} (hx : x ∈ closure D) :
     ∃ y ∈ D, y ⤳ x := by
-  obtain ⟨V, hV, hxV, _⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := (⊤ : X.Opens)) (x := x) trivial
   have : QuasiSober V := V.isOpenEmbedding'.quasiSober
   have hx' : (⟨x, hxV⟩ : V) ∈ closure (Subtype.val ⁻¹' D) := by
@@ -204,13 +206,13 @@ private theorem exists_specializes_of_mem_closure_isOpen_scheme
 is closed: a morphism into the overlap lands in it exactly when the sections agree after it. It
 is the image of the equalizer of the two induced maps of `X`-schemes. -/
 private theorem exists_isClosed_agreementLocus
-    {X Y : Scheme.{u}} (p : Y ⟶ X) [IsSeparated p] [Etale p]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.Etale p]
     (U V : X.Opens) (s : U.toScheme ⟶ Y) (t : V.toScheme ⟶ Y)
     (hs : s ≫ p = U.ι) (ht : t ≫ p = V.ι) :
-    ∃ S : Set ((pullback U.ι V.ι : Scheme.{u}) : Type u), IsClosed S ∧
-      (∀ {T : Scheme.{u}} (j : T ⟶ pullback U.ι V.ι), Set.range j ⊆ S →
+    ∃ S : Set ((pullback U.ι V.ι : AlgebraicGeometry.Scheme.{u}) : Type u), IsClosed S ∧
+      (∀ {T : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ pullback U.ι V.ι), Set.range j ⊆ S →
         j ≫ pullback.fst U.ι V.ι ≫ s = j ≫ pullback.snd U.ι V.ι ≫ t) ∧
-      (∀ {T : Scheme.{u}} (a : T ⟶ pullback U.ι V.ι),
+      (∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ pullback U.ι V.ι),
         a ≫ pullback.fst U.ι V.ι ≫ s = a ≫ pullback.snd U.ι V.ι ≫ t →
           Set.range a ⊆ S) := by
   let P := pullback U.ι V.ι
@@ -225,14 +227,14 @@ private theorem exists_isClosed_agreementLocus
     rw [Category.assoc, ht]
     exact pullback.condition.symm)
   let e := (equalizer.ι fo go).left
-  have : IsSeparated Yo.hom := inferInstanceAs (IsSeparated p)
-  have : Etale Yo.hom := inferInstanceAs (Etale p)
-  have : IsOpenImmersion e := isOpenImmersion_equalizer_ι_left fo go
+  have : AlgebraicGeometry.IsSeparated Yo.hom := inferInstanceAs (AlgebraicGeometry.IsSeparated p)
+  have : AlgebraicGeometry.Etale Yo.hom := inferInstanceAs (AlgebraicGeometry.Etale p)
+  have : AlgebraicGeometry.IsOpenImmersion e := isOpenImmersion_equalizer_ι_left fo go
   have hef : e ≫ pullback.fst U.ι V.ι ≫ s = e ≫ pullback.snd U.ι V.ι ≫ t :=
     congrArg (fun m ↦ m.left) (equalizer.condition fo go)
-  refine ⟨Set.range e, (Scheme.Hom.isClosedEmbedding e).isClosed_range,
+  refine ⟨Set.range e, (AlgebraicGeometry.Scheme.Hom.isClosedEmbedding e).isClosed_range,
     fun j hj ↦ ?_, fun a ha ↦ ?_⟩
-  · rw [← IsOpenImmersion.lift_fac e j hj]
+  · rw [← AlgebraicGeometry.IsOpenImmersion.lift_fac e j hj]
     simp only [Category.assoc, hef]
   · let ao : Over.mk (a ≫ r) ⟶ Po := Over.homMk a rfl
     have hae : ao ≫ fo = ao ≫ go := by
@@ -246,9 +248,9 @@ private theorem exists_isClosed_agreementLocus
 /-- On a scheme whose quasi-compact opens have finitely many irreducible components, a point `x`
 is not in the closure of the image under an open immersion `r` of the complement of a closed set
 `S`, provided every point of the source specializing to `x` under `r` lies in `S`. -/
-private theorem notMem_closure_image_compl_of_specializes {X P : Scheme.{u}}
+private theorem notMem_closure_image_compl_of_specializes {X P : AlgebraicGeometry.Scheme.{u}}
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (r : P ⟶ X) [IsOpenImmersion r] {S : Set P} (hS : IsClosed S) {x : X}
+    (r : P ⟶ X) [AlgebraicGeometry.IsOpenImmersion r] {S : Set P} (hS : IsClosed S) {x : X}
     (hloc : ∀ z, r z ⤳ x → z ∈ S) : x ∉ closure (r '' Sᶜ) := by
   intro hx
   obtain ⟨_, ⟨z, hz, rfl⟩, hzx⟩ := exists_specializes_of_mem_closure_isOpen_scheme X hfinite
@@ -265,7 +267,7 @@ finiteness of the irreducible components of quasi-compact opens, its closure con
 specializations of its points.  The local scheme at `x` lands in the agreement locus, so `x` is
 not in that closure, and the neighbourhood may be cut down by the closure's complement. -/
 private theorem shrink_section_agreement
-    {X Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (U V : X.Opens) (x : X) (hxV : x ∈ V)
     (s : U.toScheme ⟶ Y) (t : V.toScheme ⟶ Y)
@@ -279,16 +281,16 @@ private theorem shrink_section_agreement
   let r : pullback U.ι V.ι ⟶ X := pullback.fst U.ι V.ι ≫ U.ι
   have hacond : ((X.fromSpecStalk x) ∣_ U) ≫ U.ι =
       (L.ι ≫ V.fromSpecStalkOfMem x hxV) ≫ V.ι := by
-    rw [Category.assoc, V.fromSpecStalkOfMem_ι, morphismRestrict_ι]
+    rw [Category.assoc, V.fromSpecStalkOfMem_ι, AlgebraicGeometry.morphismRestrict_ι]
   obtain ⟨a, hafst, hasnd⟩ := pullback.lift' _ _ hacond
   have har : a ≫ r = L.ι ≫ X.fromSpecStalk x := (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ U.ι) hafst).trans (morphismRestrict_ι (X.fromSpecStalk x) U))
+    ((congrArg (· ≫ U.ι) hafst).trans (AlgebraicGeometry.morphismRestrict_ι (X.fromSpecStalk x) U))
   have hae : a ≫ pullback.fst U.ι V.ι ≫ s = a ≫ pullback.snd U.ι V.ι ≫ t := by
     rw [← Category.assoc, hafst, ← Category.assoc, hasnd, Category.assoc]
     exact he.symm
   have hxD : x ∉ closure (r '' Sᶜ) := notMem_closure_image_compl_of_specializes hfinite r hS
     fun z hzx ↦ by
-      obtain ⟨q, hq⟩ : r z ∈ Set.range (X.fromSpecStalk x) := by rwa [Scheme.range_fromSpecStalk]
+      obtain ⟨q, hq⟩ : r z ∈ Set.range (X.fromSpecStalk x) := by rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
       have hqU : q ∈ L := by
         change X.fromSpecStalk x q ∈ U
         rw [hq]
@@ -303,7 +305,7 @@ private theorem shrink_section_agreement
   have hWV : W ≤ V := inf_le_left
   have hjcond : pullback.fst U.ι W.ι ≫ U.ι =
       (pullback.snd U.ι W.ι ≫ X.homOfLE hWV) ≫ V.ι := by
-    rw [Category.assoc, Scheme.homOfLE_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact pullback.condition
   obtain ⟨j, hjfst, hjsnd⟩ := pullback.lift' _ _ hjcond
   have hjr : j ≫ r = pullback.snd U.ι W.ι ≫ W.ι :=
@@ -326,12 +328,12 @@ The section first extends over `Spec 𝒪_{X, x}`, then spreads out to a section
 neighbourhood of `x` because `p` is locally of finite presentation (Stacks 0BX6), and finally
 the neighbourhood is shrunk until the two sections agree on the overlap. -/
 private theorem extend_section_near_point
-    {X : Scheme.{u}} (U : X.Opens)
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (x : X)
     (hpunct : (X.fromSpecStalk x) ⁻¹ᵁ U = puncturedSpectrum (X.presheaf.stalk x))
     (hconn : IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
-    {Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p]
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (s : U.toScheme ⟶ Y) (hs : s ≫ p = U.ι) :
     ∃ (W : X.Opens) (_ : x ∈ W) (w : W.toScheme ⟶ Y),
       w ≫ p = W.ι ∧
@@ -344,7 +346,7 @@ private theorem extend_section_near_point
   obtain ⟨W, hxW, hWV, hw⟩ :=
     shrink_section_agreement p hfinite U V x hxV s v hs hv (by rwa [← hv1])
   refine ⟨W, hxW, X.homOfLE hWV ≫ v, ?_, ?_⟩
-  · rw [Category.assoc, hv, Scheme.homOfLE_ι]
+  · rw [Category.assoc, hv, AlgebraicGeometry.Scheme.homOfLE_ι]
   · simpa only [Category.assoc] using hw
 
 /-! ### Glueing the extensions over a dense open -/
@@ -352,23 +354,23 @@ private theorem extend_section_near_point
 /-- Two extensions of a section from a dense open agree on the overlap of their domains: the two
 induced maps on the overlap agree on the dense open, which is dominant there. -/
 private theorem section_extensions_agree
-    {X Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (U V W : X.Opens) (hU : Dense (U : Set X)) (hUV : U ≤ V) (hUW : U ≤ W)
     (s : U.toScheme ⟶ Y) (v : V.toScheme ⟶ Y) (w : W.toScheme ⟶ Y)
     (hv : v ≫ p = V.ι) (hw : w ≫ p = W.ι)
     (hsv : X.homOfLE hUV ≫ v = s) (hsw : X.homOfLE hUW ≫ w = s) :
     pullback.fst V.ι W.ι ≫ v = pullback.snd V.ι W.ι ≫ w := by
   have hjcond : X.homOfLE hUV ≫ V.ι = X.homOfLE hUW ≫ W.ι := by
-    rw [Scheme.homOfLE_ι, Scheme.homOfLE_ι]
+    rw [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
   obtain ⟨j, hjfst, hjsnd⟩ := pullback.lift' (X.homOfLE hUV) (X.homOfLE hUW) hjcond
   have hjr : j ≫ (pullback.fst V.ι W.ι ≫ V.ι) = U.ι := by
-    rw [← Category.assoc, hjfst, Scheme.homOfLE_ι]
-  have : IsDominant U.ι := Opens.isDominant_ι hU
-  have : IsDominant (j ≫ (pullback.fst V.ι W.ι ≫ V.ι)) := by
+    rw [← Category.assoc, hjfst, AlgebraicGeometry.Scheme.homOfLE_ι]
+  have : AlgebraicGeometry.IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι hU
+  have : AlgebraicGeometry.IsDominant (j ≫ (pullback.fst V.ι W.ι ≫ V.ι)) := by
     rw [hjr]
     infer_instance
-  have : IsDominant j :=
-    IsDominant.of_comp_of_isOpenImmersion j (pullback.fst V.ι W.ι ≫ V.ι)
+  have : AlgebraicGeometry.IsDominant j :=
+    AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion j (pullback.fst V.ι W.ι ≫ V.ι)
   refine eq_of_isDominant_of_finiteEtale p ?_ j ?_
   · rw [Category.assoc, Category.assoc, hv, hw]
     exact pullback.condition
@@ -377,15 +379,15 @@ private theorem section_extensions_agree
 /-- Sections of a morphism over a family of opens which agree on all pairwise overlaps glue to a
 section over the union of the family. -/
 private theorem glue_sections_iSup
-    {X Y : Scheme.{u}} (p : Y ⟶ X) {I : Type*} (V : I → X.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) {I : Type*} (V : I → X.Opens)
     (v : ∀ i, (V i).toScheme ⟶ Y) (hv : ∀ i, v i ≫ p = (V i).ι)
     (hc : ∀ i j, pullback.fst (V i).ι (V j).ι ≫ v i =
       pullback.snd (V i).ι (V j).ι ≫ v j) :
     ∃ t : (⨆ i, V i).toScheme ⟶ Y, t ≫ p = (⨆ i, V i).ι ∧
       ∀ i, X.homOfLE (le_iSup V i) ≫ t = v i := by
-  let C := Scheme.Opens.iSupOpenCover V
+  let C := AlgebraicGeometry.Scheme.Opens.iSupOpenCover V
   have hCι : ∀ i, C.f i ≫ (⨆ i, V i).ι = (V i).ι := fun i ↦
-    Scheme.homOfLE_ι X (le_iSup V i)
+    AlgebraicGeometry.Scheme.homOfLE_ι X (le_iSup V i)
   have hc' : ∀ i j, pullback.fst (C.f i) (C.f j) ≫ v i =
       pullback.snd (C.f i) (C.f j) ≫ v j := by
     intro i j
@@ -409,7 +411,7 @@ private theorem glue_sections_iSup
 /-- Two sections of a morphism which agree on the intersection of their domains glue to a section
 over the union. -/
 private theorem glue_sections_sup
-    {X Y : Scheme.{u}} (p : Y ⟶ X) (V W : X.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) (V W : X.Opens)
     (v : V.toScheme ⟶ Y) (w : W.toScheme ⟶ Y)
     (hv : v ≫ p = V.ι) (hw : w ≫ p = W.ι)
     (hc : pullback.fst V.ι W.ι ≫ v = pullback.snd V.ι W.ι ≫ w) :
@@ -439,9 +441,9 @@ private theorem glue_sections_sup
   have h1 := hdt true
   dsimp only [D, d] at h0 h1
   refine ⟨X.homOfLE hD.symm.le ≫ t, ?_, ?_, ?_⟩
-  · rw [Category.assoc, ht, Scheme.homOfLE_ι]
-  · rwa [Scheme.homOfLE_homOfLE_assoc]
-  · rwa [Scheme.homOfLE_homOfLE_assoc]
+  · rw [Category.assoc, ht, AlgebraicGeometry.Scheme.homOfLE_ι]
+  · rwa [AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc]
+  · rwa [AlgebraicGeometry.Scheme.homOfLE_homOfLE_assoc]
 
 /-- **Sections of a finite étale morphism extend across a dense open.** Under the hypotheses that
 quasi-compact opens of `X` have finitely many irreducible components and that the punctured
@@ -453,17 +455,17 @@ extension are closed under arbitrary unions and there is a largest one, `M`.  We
 `X`, extending across the generic point of an irreducible component of `X ∖ M` and glueing would
 produce a strictly larger one. -/
 private theorem extend_section_from_dense_open
-    (X : Scheme.{u}) (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (hU : Dense (U : Set X))
     (hconn : ∀ x : X, x ∉ U → IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x))
-    {Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p]
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
     (s : U.toScheme ⟶ Y) (hs : s ≫ p = U.ι) :
     ∃ t : X ⟶ Y, t ≫ p = 𝟙 X ∧ U.ι ≫ t = s := by
   classical
   let E : Set X.Opens := {V | ∃ (h : U ≤ V) (v : V.toScheme ⟶ Y),
     v ≫ p = V.ι ∧ X.homOfLE h ≫ v = s}
-  have hUE : U ∈ E := ⟨le_rfl, s, hs, by rw [Scheme.homOfLE_rfl, Category.id_comp]⟩
+  have hUE : U ∈ E := ⟨le_rfl, s, hs, by rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp]⟩
   choose hUV v hv hvs using fun i : E ↦ i.property
   let V : E → X.Opens := fun i ↦ i.val
   let M : X.Opens := ⨆ i, V i
@@ -475,7 +477,7 @@ private theorem extend_section_from_dense_open
   obtain ⟨t, ht, hvt⟩ := glue_sections_iSup p V v hv hc
   have hst : X.homOfLE hUM ≫ t = s := by
     have h2 : X.homOfLE (hUV ⟨U, hUE⟩) ≫ v ⟨U, hUE⟩ = s := hvs ⟨U, hUE⟩
-    rw [Scheme.homOfLE_rfl, Category.id_comp] at h2
+    rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp] at h2
     exact (hvt ⟨U, hUE⟩).trans h2
   have hMtop : M = ⊤ := by
     by_contra hne
@@ -485,14 +487,14 @@ private theorem extend_section_from_dense_open
     obtain ⟨t', ht', htt', _⟩ := glue_sections_sup p M W t w ht hw htw
     have hmem : M ⊔ W ∈ E := by
       refine ⟨hUM.trans le_sup_left, t', ht', ?_⟩
-      rw [← Scheme.homOfLE_homOfLE X hUM le_sup_left, Category.assoc, htt', hst]
+      rw [← AlgebraicGeometry.Scheme.homOfLE_homOfLE X hUM le_sup_left, Category.assoc, htt', hst]
     exact hx ((le_iSup V ⟨M ⊔ W, hmem⟩) (Or.inr hxW))
   have hiso : IsIso M.ι := by
     rw [hMtop]
     exact X.topIso.isIso_hom
   refine ⟨inv M.ι ≫ t, ?_, ?_⟩
   · rw [Category.assoc, ht, IsIso.inv_hom_id]
-  · rw [← Scheme.homOfLE_ι X hUM, Category.assoc, IsIso.hom_inv_id_assoc, hst]
+  · rw [← AlgebraicGeometry.Scheme.homOfLE_ι X hUM, Category.assoc, IsIso.hom_inv_id_assoc, hst]
 
 /-! ### The theorem -/
 
@@ -500,16 +502,16 @@ private theorem extend_section_from_dense_open
 `X`, then every morphism `Yo ⨯ U ⟶ Zo` of finite étale `X`-schemes factors through the projection
 to `Yo`.  The morphism is a section over `U` of the finite étale internal Hom scheme. -/
 private theorem exists_lift_prod_of_forall_extend_section
-    (X : Scheme.{u}) (U : X.Opens)
-    (hext : ∀ {Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p] (s : U.toScheme ⟶ Y),
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
+    (hext : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (s : U.toScheme ⟶ Y),
       s ≫ p = U.ι → ∃ t : X ⟶ Y, t ≫ p = 𝟙 X ∧ U.ι ≫ t = s)
-    (Yo Zo : Over X) [IsFinite Yo.hom] [Etale Yo.hom] [IsFinite Zo.hom] [Etale Zo.hom]
+    (Yo Zo : Over X) [AlgebraicGeometry.IsFinite Yo.hom] [AlgebraicGeometry.Etale Yo.hom] [AlgebraicGeometry.IsFinite Zo.hom] [AlgebraicGeometry.Etale Zo.hom]
     (mU : Yo ⨯ Over.mk U.ι ⟶ Zo) :
     ∃ g : Yo ⟶ Zo, (prod.fst : Yo ⨯ Over.mk U.ι ⟶ Yo) ≫ g = mU := by
   obtain ⟨W, hWfin, hWet, ⟨e⟩⟩ :=
     Stacks.FundamentalGroup.exists_finiteEtale_internalHom X Yo Zo
-  have : IsFinite W.hom := hWfin
-  have : Etale W.hom := hWet
+  have : AlgebraicGeometry.IsFinite W.hom := hWfin
+  have : AlgebraicGeometry.Etale W.hom := hWet
   let B : Over X := Over.mk U.ι
   let T : Over X := Over.mk (𝟙 X)
   let i : B ⟶ T := Over.homMk U.ι
@@ -545,8 +547,8 @@ private theorem exists_lift_prod_of_forall_extend_section
 /-- If every section over an open `U` of a finite étale morphism to `X` extends to a section over
 `X`, then base change of finite étale covers along `U ⟶ X` is full. -/
 private theorem full_finiteEtaleBaseChange_of_forall_extend_section
-    (X : Scheme.{u}) (U : X.Opens)
-    (hext : ∀ {Y : Scheme.{u}} (p : Y ⟶ X) [IsFinite p] [Etale p] (s : U.toScheme ⟶ Y),
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
+    (hext : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (s : U.toScheme ⟶ Y),
       s ≫ p = U.ι → ∃ t : X ⟶ Y, t ≫ p = 𝟙 X ∧ U.ι ≫ t = s) :
     (finiteEtaleBaseChange U.ι).Full := by
   let F := finiteEtaleBaseChange U.ι
@@ -554,10 +556,10 @@ private theorem full_finiteEtaleBaseChange_of_forall_extend_section
   intro Y Z h
   let Yo : Over X := Over.mk Y.hom
   let Zo : Over X := Over.mk Z.hom
-  have : IsFinite Yo.hom := Y.prop.1
-  have : Etale Yo.hom := Y.prop.2
-  have : IsFinite Zo.hom := Z.prop.1
-  have : Etale Zo.hom := Z.prop.2
+  have : AlgebraicGeometry.IsFinite Yo.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Yo.hom := Y.prop.2
+  have : AlgebraicGeometry.IsFinite Zo.hom := Z.prop.1
+  have : AlgebraicGeometry.Etale Zo.hom := Z.prop.2
   let B : Over X := Over.mk U.ι
   let P := Yo ⨯ B
   let θ : P.left ⟶ pullback Y.hom U.ι := (Over.prodLeftIsoPullback Yo B).hom
@@ -604,13 +606,13 @@ finite étale internal Hom scheme `Hom_X(Y, Z)`; that section extends to a secti
 is read back as a morphism of covers over `X`. -/
 @[stacks 0BQG, sga "7 II 2.3.1" "partial"]
 theorem fullyFaithful_finiteEtaleBaseChange_of_finite_irreducibleComponents
-    (X : Scheme.{u}) (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
     (hU : Dense (U : Set X))
     (hconn : ∀ x : X, x ∉ U →
       IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x)) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
-  have : IsDominant U.ι := Opens.isDominant_ι hU
+  have : AlgebraicGeometry.IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι hU
   have : (finiteEtaleBaseChange U.ι).Faithful :=
     faithful_finiteEtaleBaseChange_of_isDominant U.ι
   have : (finiteEtaleBaseChange U.ι).Full :=
@@ -621,3 +623,4 @@ theorem fullyFaithful_finiteEtaleBaseChange_of_finite_irreducibleComponents
 end AlgebraicGeometry
 
 end
+end Stacks

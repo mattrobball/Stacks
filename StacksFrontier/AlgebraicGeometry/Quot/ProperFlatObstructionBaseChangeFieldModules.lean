@@ -43,13 +43,14 @@ modules are exact. No perfectness of `K` is needed.
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe t u
 
@@ -77,7 +78,7 @@ theorem tensorComplexLeft_preservesColimitsOfShape (J : Type u)
     (P : CochainComplex (ModuleCat.{u} A) ℤ) :
     PreservesColimitsOfShape (Discrete J) (tensorComplexLeft A P) :=
   HomologicalComplex.preservesColimitsOfShape_of_eval _ (fun n => by
-    change PreservesColimitsOfShape (Discrete J) (tensorRight (P.X n))
+    change PreservesColimitsOfShape (Discrete J) (MonoidalCategory.tensorRight (P.X n))
     exact preservesColimitsOfShape_of_natIso (BraidedCategory.tensorLeftIsoTensorRight (P.X n)))
 
 end TensorComplexLeft
@@ -131,13 +132,14 @@ theorem subsingleton_derivedCohomology_obj_of_subsingleton_self {k : Type u} [Fi
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {k : Type u} [Field k] {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {k : Type u} [Field k] {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver k B S hS toS hk)
   [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
@@ -175,3 +177,4 @@ theorem subsingleton_cotangentExtOne_obj_of_subsingleton_self
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

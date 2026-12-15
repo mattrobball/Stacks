@@ -46,6 +46,7 @@ For `φ` flat, i.e. `S` flat as an `R`-module:
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -312,3 +313,4 @@ theorem ann_extension_eq_ann_baseChange_module [Module.Flat R S] [Module.Finite 
   -- the S-side annihilator is the matching finite intersection
   rw [annihilator_eq_iInf_torsionOf (R := S) (M := S ⊗[R] M)
       (fun i => (1 : S) ⊗ₜ[R] s i) (span_baseChange_gens_eq_top s hs)]
+end Stacks

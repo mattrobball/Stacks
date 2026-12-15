@@ -63,14 +63,16 @@ topoi, and this instantiates it at one morphism.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -128,3 +130,4 @@ def baseChangeTensorIso
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

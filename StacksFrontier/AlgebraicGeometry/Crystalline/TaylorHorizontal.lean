@@ -94,6 +94,7 @@ the subject is one comparison map for one module.
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -103,7 +104,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI v uA
 
@@ -417,3 +418,4 @@ end Horizontal
 end Crystalline
 
 end
+end Stacks

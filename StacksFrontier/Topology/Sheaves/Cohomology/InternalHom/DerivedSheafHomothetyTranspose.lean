@@ -49,7 +49,7 @@ theorem isIso_derivedSheafHomTensorEquiv_derivedSheafHomothety
 `RingedSite.derivedCurryHomEquiv` of the ringed site is invertible. -/
 theorem isIso_derivedCurryHomEquiv_derivedSheafHomothety
     (K : DerivedCategory (StructureSheafModules Rc)) :
-    IsIso (RingedSite.derivedCurryHomEquiv (ringedSite Rc) _ K K (derivedSheafHomothety Rc K)) :=
+    IsIso (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) _ K K (derivedSheafHomothety Rc K)) :=
   isIso_derivedSheafHomTensorEquiv_derivedSheafHomothety Rc K
 
 end Stacks.SheafOfModules

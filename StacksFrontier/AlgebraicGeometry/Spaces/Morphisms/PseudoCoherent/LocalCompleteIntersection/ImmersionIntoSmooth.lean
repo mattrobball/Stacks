@@ -147,24 +147,24 @@ open Stacks.AlgebraicGeometry.RegularIdealSheaf
 /-- **The Koszul case of Stacks 0693.** A Koszul-regular immersion of schemes followed by a
 smooth morphism of its target is Koszul-regular as soon as the composite is an immersion. -/
 @[sga "6 VIII 1.3" "converse direction"]
-public theorem koszulRegularCompSmooth : KoszulRegularCompSmooth.{u} := by
+public theorem _root_.Stacks.AlgebraicGeometry.koszulRegularCompSmooth : Stacks.AlgebraicGeometry.KoszulRegularCompSmooth.{u} := by
   intro Y X T a p _ _ _ ha
   exact isKoszulRegularImmersion_comp_of_smooth a p ha
 
 /-- **Stacks 069G on a chart, followed by the descent of Stacks 0694.** Let `t` be an immersion of
 schemes whose base change `k` along a surjective étale `u` composes with a smooth `v` to a local
 complete intersection morphism `w`. Then `t` is a Koszul-regular immersion. -/
-private theorem isKoszulRegularImmersion_of_isPullback_of_isLocalCompleteIntersectionMorphism
+private theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isPullback_of_isLocalCompleteIntersectionMorphism
     {R C V Z Y₀ : Scheme.{u}} {r : R ⟶ Z} {k : R ⟶ C} {t : Z ⟶ V} {u : C ⟶ V} {v : C ⟶ Y₀}
     {w : R ⟶ Y₀} [_root_.AlgebraicGeometry.IsImmersion t] [Etale u] [Surjective u] [Smooth v]
     (hpb : IsPullback r k t u) (hw : w = k ≫ v)
-    (hLCI : IsLocalCompleteIntersectionMorphism w) : IsKoszulRegularImmersion t := by
+    (hLCI : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism w) : IsKoszulRegularImmersion t := by
   have : _root_.AlgebraicGeometry.IsImmersion k :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb inferInstance
   have htriangle : (⊤ : R.Opens).ι ≫ w = ((⊤ : R.Opens).ι ≫ k) ≫ v := by
     simp [hw, Category.assoc]
-  have hkTop := isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
-    koszulRegularCompSmooth w v ⊤ ((⊤ : R.Opens).ι ≫ k) hLCI htriangle
+  have hkTop := Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
+    Stacks.AlgebraicGeometry.koszulRegularCompSmooth w v ⊤ ((⊤ : R.Opens).ι ≫ k) hLCI htriangle
   have htop : (Scheme.topIso R).symm.hom ≫ (⊤ : R.Opens).ι ≫ k = k := by simp
   have hkScheme := isKoszulRegularImmersion_of_iso_hom_comp_eq _ htop hkTop
   have hkCanonical := isKoszulRegularImmersion_of_iso_hom_comp_eq _ hpb.isoPullback_inv_snd hkScheme
@@ -174,44 +174,44 @@ namespace Space
 
 /-- The étale morphism property pulled back along the functor taking an object of the big fppf
 site to its scheme is stable under composition, étaleness of scheme morphisms being so. -/
-private theorem etale_inverseImage_isStableUnderComposition (B : BigFppfSite.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.Space.etale_inverseImage_isStableUnderComposition (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) :
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   ⟨fun x y hx hy => by
-    change Etale ((BigFppfOver.toScheme B S hS).map (x ≫ y))
+    change Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (x ≫ y))
     rw [Functor.map_comp]
-    have : Etale ((BigFppfOver.toScheme B S hS).map x) := hx
-    have : Etale ((BigFppfOver.toScheme B S hS).map y) := hy
+    have : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map x) := hx
+    have : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map y) := hy
     infer_instance⟩
 
 /-- The étale morphism property pulled back along the functor taking an object of the big fppf
 site to its scheme is stable under base change, étaleness of scheme morphisms being so. -/
-private theorem etale_inverseImage_isStableUnderBaseChange (B : BigFppfSite.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.Space.etale_inverseImage_isStableUnderBaseChange (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) :
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun sq => MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale.{u})
-    (sq.map (BigFppfOver.toScheme B S hS))⟩
+    (sq.map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))⟩
 
 /-- A morphism of the big fppf site whose underlying scheme morphism is étale is étale as a
 morphism of representable presheaves, étaleness of scheme morphisms being stable under base
 change. -/
-private theorem etalePresheaf_yoneda_map (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {A C : BigFppfOver B S hS} (g : A ⟶ C)
-    (hg : Etale ((BigFppfOver.toScheme B S hS).map g)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.etalePresheaf_yoneda_map (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {A C : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : A ⟶ C)
+    (hg : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)) :
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map g) := by
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (yoneda.map g) := by
   have : HasLimitsOfShape WalkingCospan B.Schemes := inferInstance
-  have : HasPullbacks (BigFppfOver B S hS) := inferInstance
-  have := etale_inverseImage_isStableUnderBaseChange B S hS
+  have : HasPullbacks (Stacks.AlgebraicGeometry.BigFppfOver B S hS) := inferInstance
+  have := Stacks.AlgebraicGeometry.Space.etale_inverseImage_isStableUnderBaseChange B S hS
   exact MorphismProperty.relative_map hg
 
 /-- The commuting square of étale charts of a morphism `f : X ⟶ Y`: if `b` is an atlas of `Y`
 pulled back to `v : C ⟶ Y₀` along `q ≫ p`, if `R` is the fibre product of `t` and `u`, and if `s`
 is the base change of `i` along `q`, then the chart `R ⟶ C ⟶ Y₀` of the atlas agrees with the
 chart `R ⟶ Z ⟶ U ⟶ X` of `X` followed by `f`. -/
-private theorem chart_comp_atlas_comm {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chart_comp_atlas_comm {𝒞 : Type*} [Category 𝒞] {𝒟 : Type*} [Category 𝒟]
     (G : 𝒞 ⥤ 𝒟) {Y₀ C V Z R : 𝒞} {X Y U P : 𝒟} {b : G.obj Y₀ ⟶ Y} {v : C ⟶ Y₀} {u : C ⟶ V}
     {q : G.obj V ⟶ P} {p : P ⟶ Y} {s : G.obj Z ⟶ U} {i : U ⟶ P} {t : Z ⟶ V} {r : R ⟶ Z}
     {k : R ⟶ C} {a : U ⟶ X} {f : X ⟶ Y} (hAtlasSquare : G.map v ≫ b = G.map u ≫ q ≫ p)
@@ -233,23 +233,23 @@ private theorem chart_comp_atlas_comm {𝒞 : Type*} [Category 𝒞] {𝒟 : Typ
 spaces over `S`, let `p : P ⟶ Y` be smooth, let `a : U ⟶ X` be étale and let `i : U ⟶ P` be an
 immersion over `Y`. Then `i` is a Koszul-regular immersion of algebraic spaces. -/
 @[stacks 06C5]
-theorem isKoszulRegularImmersion_of_isLocalCompleteIntersection (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y U P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (_hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (_hU : IsAlgebraicSpace B S hS U) (_hP : IsAlgebraicSpace B S hS P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isKoszulRegularImmersion_of_isLocalCompleteIntersection (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
+    (S : Scheme.{u}) (hS : B.Contains S) {X Y U P : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (_hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
+    (_hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U) (_hP : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS P)
     (f : X ⟶ Y) (a : U ⟶ X) (i : U ⟶ P) (p : P ⟶ Y)
-    (hf : IsLocalCompleteIntersection B S hS f) (ha : IsEtale B S hS a)
-    (hi : IsImmersion B S hS i) (hp : IsSmooth B S hS p) (hcomm : a ≫ f = i ≫ p) :
-    IsKoszulRegularImmersion B S hS i := by
+    (hf : Stacks.AlgebraicGeometry.Space.IsLocalCompleteIntersection B S hS f) (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a)
+    (hi : Stacks.AlgebraicGeometry.Space.IsImmersion B S hS i) (hp : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS p) (hcomm : a ≫ f = i ≫ p) :
+    Stacks.AlgebraicGeometry.Space.IsKoszulRegularImmersion B S hS i := by
   have : HasLimitsOfShape WalkingCospan B.Schemes := inferInstance
-  have : HasPullbacks (BigFppfOver B S hS) := inferInstance
+  have : HasPullbacks (Stacks.AlgebraicGeometry.BigFppfOver B S hS) := inferInstance
   obtain ⟨hrep, himm⟩ := hi
   refine ⟨hrep, ?_⟩
   intro V q hq
-  let T := BigFppfOver.toScheme B S hS
+  let T := Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
-  have hEcomp : E.IsStableUnderComposition := etale_inverseImage_isStableUnderComposition B S hS
-  have hEbc : E.IsStableUnderBaseChange := etale_inverseImage_isStableUnderBaseChange B S hS
+  have hEcomp : E.IsStableUnderComposition := Stacks.AlgebraicGeometry.Space.etale_inverseImage_isStableUnderComposition B S hS
+  have hEbc : E.IsStableUnderBaseChange := Stacks.AlgebraicGeometry.Space.etale_inverseImage_isStableUnderBaseChange B S hS
   have : E.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition E
   have : E.presheaf.IsStableUnderBaseChange :=
@@ -282,19 +282,19 @@ theorem isKoszulRegularImmersion_of_isLocalCompleteIntersection (B : BigFppfSite
   have hsE : E.presheaf s :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hPull.flip hq
   have hRchart : E.presheaf (yoneda.map r ≫ s) :=
-    E.presheaf.comp_mem _ _ (etalePresheaf_yoneda_map B S hS r hr) hsE
+    E.presheaf.comp_mem _ _ (Stacks.AlgebraicGeometry.Space.etalePresheaf_yoneda_map B S hS r hr) hsE
   have hRchartX : E.presheaf ((yoneda.map r ≫ s) ≫ a) := ha R (yoneda.map r ≫ s) hRchart
   have hCchart : E.presheaf (yoneda.map u ≫ q) :=
-    E.presheaf.comp_mem _ _ (etalePresheaf_yoneda_map B S hS u hu) hq
+    E.presheaf.comp_mem _ _ (Stacks.AlgebraicGeometry.Space.etalePresheaf_yoneda_map B S hS u hu) hq
   have hAtlasSquare : yoneda.map v ≫ b = yoneda.map u ≫ q ≫ p :=
     (hYrep.isPullback' (q ≫ p)).w
   have hvSmooth : Smooth (T.map v) := hp C Y₀ (yoneda.map u ≫ q) b v hCchart hb hAtlasSquare
   -- The square of étale charts of `f` through `R` and the atlas of `Y`.
-  have hLCIcomm := chart_comp_atlas_comm yoneda hAtlasSquare hRpb.w hPull.w hcomm
-  have hLCI : IsLocalCompleteIntersectionMorphism (T.map (k ≫ v)) :=
+  have hLCIcomm := Stacks.AlgebraicGeometry.Space.chart_comp_atlas_comm yoneda hAtlasSquare hRpb.w hPull.w hcomm
+  have hLCI : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (T.map (k ≫ v)) :=
     hf R Y₀ ((yoneda.map r ≫ s) ≫ a) b (k ≫ v) hRchartX hb hLCIcomm
   -- Stacks 069G over the chart `Y₀` of `Y`, then descent along the surjective étale `C ⟶ V`.
-  exact isKoszulRegularImmersion_of_isPullback_of_isLocalCompleteIntersectionMorphism hRpbT
+  exact Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isPullback_of_isLocalCompleteIntersectionMorphism hRpbT
     (T.map_comp k v) hLCI
 
 end Space

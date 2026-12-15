@@ -73,7 +73,7 @@ theorem exists_smallEtaleBaseChange_hom_mem_range (U : c.pt.Etale) (x : U.left) 
       (_ : QuasiSeparatedSpace V₀.left) (f : (smallEtaleBaseChange (c.π.app i₀)).obj V₀ ⟶ U),
       x ∈ Set.range f.left := by
   obtain ⟨U'', -, hxU'', j, Y, p, θ, hp, hYc, hYs, hθ⟩ :=
-    exists_isAffineOpen_isPullback_etale_of_isLimit D c hc U.hom x
+    AlgebraicGeometry.exists_isAffineOpen_isPullback_etale_of_isLimit D c hc U.hom x
   let V₀ : (D.obj j).Etale := Scheme.Etale.mk p
   let U' : c.pt.Etale := Scheme.Etale.mk (U''.ι ≫ U.hom)
   let e : U' ≅ (smallEtaleBaseChange (c.π.app j)).obj V₀ :=

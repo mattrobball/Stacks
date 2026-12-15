@@ -239,15 +239,15 @@ namespace AlgebraicGeometry
 ringed topoi. This mirrors `AlgebraicGeometry.ClosedRingedImmersion.targetRingSheaf`, which the
 library already has; both take the site implicitly, which is what makes them usable in a
 statement. -/
-noncomputable abbrev ClosedRingedImmersion.sourceRingSheaf
-    (S : ClosedRingedImmersion.{v, u, v', u', w}) : Sheaf S.source.J RingCat.{w} :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.ClosedRingedImmersion.sourceRingSheaf
+    (S : Stacks.AlgebraicGeometry.ClosedRingedImmersion.{v, u, v', u', w}) : Sheaf S.source.J RingCat.{w} :=
   letI := S.hasSheafComposeForget₂Source
   Stacks.SheafOfModules.Tensor.ringSheaf S.source.O
 
 /-- The sections of the structure sheaf of the target of a closed immersion of ringed topoi
 commute. -/
-theorem ClosedRingedImmersion.targetRingSheaf_mul_comm
-    (S : ClosedRingedImmersion.{v, u, v', u', w}) (U : S.target.Cᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.ClosedRingedImmersion.targetRingSheaf_mul_comm
+    (S : Stacks.AlgebraicGeometry.ClosedRingedImmersion.{v, u, v', u', w}) (U : S.target.Cᵒᵖ)
     (a b : S.targetRingSheaf.obj.obj U) : a * b = b * a :=
   mul_comm (G := ToType (S.target.O.obj.obj U)) a b
 
@@ -260,15 +260,15 @@ the underlying-sheaf functor on sheaves of modules preserves and reflects them. 
 the direct image is fully faithful with essential image the modules annihilated by the kernel
 ideal, hence a left adjoint, hence preserves all colimits. -/
 @[stacks 08M3 "exactness", sga "4 IV 13.6" "special case"]
-theorem ClosedRingedImmersion.pushforwardModules_exact
-    (S : ClosedRingedImmersion.{v, u, v', u', w}) :
+theorem _root_.Stacks.AlgebraicGeometry.ClosedRingedImmersion.pushforwardModules_exact
+    (S : Stacks.AlgebraicGeometry.ClosedRingedImmersion.{v, u, v', u', w}) :
     exactFunctor (_root_.SheafOfModules.{w} S.sourceRingSheaf)
       (_root_.SheafOfModules.{w} S.targetRingSheaf) S.hom.pushforwardModules := by
   classical
   let Usrc : _root_.SheafOfModules.{w} S.sourceRingSheaf ⥤ Sheaf S.source.J (Type w) :=
-    Sheaf.moduleSheafFunctor S.sourceRingSheaf
+    Stacks.CategoryTheory.Sheaf.moduleSheafFunctor S.sourceRingSheaf
   let Utgt : _root_.SheafOfModules.{w} S.targetRingSheaf ⥤ Sheaf S.target.J (Type w) :=
-    Sheaf.moduleSheafFunctor S.targetRingSheaf
+    Stacks.CategoryTheory.Sheaf.moduleSheafFunctor S.targetRingSheaf
   have hUsrc : PreservesFiniteLimits Usrc :=
     Stacks.Sheaves.RingedPoint.preservesFiniteLimits_moduleSheafFunctor.{v, u, w}
       S.source.J S.sourceRingSheaf

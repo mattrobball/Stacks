@@ -75,13 +75,13 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 section Limit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
-  (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+  (D : I ⥤ (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **Stacks 086V, for a system with bounded charts.** The point topology of the limit of a
 cofiltered inverse system of algebraic spaces over `S` with affine transition morphisms is the
@@ -90,43 +90,43 @@ inverse-limit topology as soon as the charts of the system are bounded in the se
 `AlgebraicGeometry.Space.pointTopology_limit`, which uses its bound on the index only to keep
 the limits of the affine charts inside the site; here that is
 `AlgebraicGeometry.Space.AffineChartSystem.limitBridgeOfSizeBound`. -/
-theorem pointTopology_limit_of_chartsBounded (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f)) :
-    pointTopology B S hS (limit D) =
-      ⨅ i : I, TopologicalSpace.induced (pointsMap B S hS (limit D) (limit.π D i))
-        (pointTopology B S hS (D.obj i)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointTopology_limit_of_chartsBounded (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f)) :
+    Stacks.AlgebraicGeometry.Space.pointTopology B S hS (limit D) =
+      ⨅ i : I, TopologicalSpace.induced (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i))
+        (Stacks.AlgebraicGeometry.Space.pointTopology B S hS (D.obj i)) := by
   classical
   refine le_antisymm
-    (le_iInf fun i ↦ continuous_iff_le_induced.mp (continuous_pointsMap B S hS (limit.π D i))) ?_
+    (le_iInf fun i ↦ continuous_iff_le_induced.mp (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS (limit.π D i))) ?_
   intro W hW
-  refine isOpen_iInf_of_forall_exists_nbhd (fun i ↦ pointTopology B S hS (D.obj i)) _ W ?_
+  refine Stacks.AlgebraicGeometry.Space.isOpen_iInf_of_forall_exists_nbhd (fun i ↦ Stacks.AlgebraicGeometry.Space.pointTopology B S hS (D.obj i)) _ W ?_
   intro x hx
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  obtain ⟨U₀, f₀, hf₀, a₀, ha₀⟩ := exists_affine_etale_chart_point B S hS (D.obj i₀) (hD i₀)
-    (pointsMap B S hS (limit D) (limit.π D i₀) x)
-  set C := affineChartSystem B S hS i₀ D U₀ f₀ hAffine
+  obtain ⟨U₀, f₀, hf₀, a₀, ha₀⟩ := Stacks.AlgebraicGeometry.Space.exists_affine_etale_chart_point B S hS (D.obj i₀) (hD i₀)
+    (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i₀) x)
+  set C := Stacks.AlgebraicGeometry.Space.affineChartSystem B S hS i₀ D U₀ f₀ hAffine
   set L := C.limitBridgeOfSizeBound (hb.sizeBound C)
-  obtain ⟨a, ha, -⟩ := exists_points_of_isPullback B S hS L.isPullback x a₀ ha₀.symm
+  obtain ⟨a, ha, -⟩ := Stacks.AlgebraicGeometry.Space.exists_points_of_isPullback B S hS L.isPullback x a₀ ha₀.symm
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
   have hf : ∀ j : Over i₀, (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (C.stageMap j) := fun j ↦
-    presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀
-  obtain ⟨j, V, hV, hxV, hsub⟩ := exists_nbhd_of_chart
-    (pointsMap B S hS (yoneda.obj L.cone.pt) L.toLimit)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (C.stageMap j) := fun j ↦
+    Stacks.AlgebraicGeometry.Space.presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀
+  obtain ⟨j, V, hV, hxV, hsub⟩ := Stacks.AlgebraicGeometry.Space.exists_nbhd_of_chart
+    (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj L.cone.pt) L.toLimit)
     (fun j : Over i₀ ↦
-      pointsMap B S hS (yoneda.obj L.cone.pt) (yoneda.map (L.cone.π.app j)))
-    (fun j : Over i₀ ↦ pointsMap B S hS (limit D) (limit.π D j.left))
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj L.cone.pt) (yoneda.map (L.cone.π.app j)))
+    (fun j : Over i₀ ↦ Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D j.left))
     (fun j : Over i₀ ↦
-      pointsMap B S hS (yoneda.obj (C.siteDiagram.obj j)) (C.stageMap j))
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (C.siteDiagram.obj j)) (C.stageMap j))
     (fun j y ↦ by
-      rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, L.toLimit_comp_limitπ j])
-    (continuous_pointsMap B S hS L.toLimit)
-    (fun j ↦ isOpenMap_pointsMap_of_presheafEtale B S hS (C.stageMap j) (hf j))
-    (fun j z w hzw ↦ exists_points_of_isPullback B S hS (L.isPullback_stage j) z w hzw)
-    (exists_stage_nbhd_points_of_isLimit B S hS C.siteDiagram L.cone L.schemeIsLimit)
+      rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, L.toLimit_comp_limitπ j])
+    (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS L.toLimit)
+    (fun j ↦ Stacks.AlgebraicGeometry.Space.isOpenMap_pointsMap_of_presheafEtale B S hS (C.stageMap j) (hf j))
+    (fun j z w hzw ↦ Stacks.AlgebraicGeometry.Space.exists_points_of_isPullback B S hS (L.isPullback_stage j) z w hzw)
+    (Stacks.AlgebraicGeometry.Space.exists_stage_nbhd_points_of_isLimit B S hS C.siteDiagram L.cone L.schemeIsLimit)
     W hW a (by rwa [ha])
   refine ⟨j.left, V, hV, ?_, hsub⟩
   rwa [← ha]
@@ -136,31 +136,31 @@ inverse system of nonempty quasi-compact algebraic spaces over `S` with affine t
 morphisms has a point as soon as the charts of the system are bounded in the sense of
 `AlgebraicGeometry.Space.ChartsBounded`. The proof is that of
 `AlgebraicGeometry.Space.nonempty_points_limit`. -/
-theorem nonempty_points_limit_of_chartsBounded (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hCompact : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
-    (hNonempty : ∀ i, Nonempty (points B S hS (D.obj i))) :
-    Nonempty (points B S hS (limit D)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_points_limit_of_chartsBounded (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
+    (hCompact : ∀ i, Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (D.obj i))
+    (hNonempty : ∀ i, Nonempty (Stacks.AlgebraicGeometry.Space.points B S hS (D.obj i))) :
+    Nonempty (Stacks.AlgebraicGeometry.Space.points B S hS (limit D)) := by
   classical
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
   obtain ⟨V₀, f₀, hV₀, hf₀surj, -⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (D.obj i₀)
+    (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (D.obj i₀)
       (hD i₀)).mp (hCompact i₀)
-  have hsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V₀) f₀) :=
-    (surjective_iff_surjective_pointsMap B S hS (D.obj i₀) (hD i₀) V₀ f₀).mp hf₀surj
-  set C := affineChartSystem B S hS i₀ D ⟨V₀, hV₀⟩ f₀ hAffine with hC
+  have hsurj : Function.Surjective (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj V₀) f₀) :=
+    (Stacks.AlgebraicGeometry.Space.surjective_iff_surjective_pointsMap B S hS (D.obj i₀) (hD i₀) V₀ f₀).mp hf₀surj
+  set C := Stacks.AlgebraicGeometry.Space.affineChartSystem B S hS i₀ D ⟨V₀, hV₀⟩ f₀ hAffine with hC
   set L := C.limitBridgeOfSizeBound (hb.sizeBound C) with hL
   have _ : ∀ j, Nonempty (C.schemeDiagram.obj j) :=
-    nonempty_affineChartSystem_obj B S hS D C hsurj hNonempty
+    Stacks.AlgebraicGeometry.Space.nonempty_affineChartSystem_obj B S hS D C hsurj hNonempty
   have _ : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   have _ : ∀ j, CompactSpace (C.schemeDiagram.obj j) := fun j ↦ inferInstance
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
-  obtain ⟨z⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj L.cone.pt) :=
+  obtain ⟨z⟩ : Nonempty ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj L.cone.pt) :=
     Scheme.nonempty_of_isLimit C.schemeDiagram _ L.schemeIsLimit
-  exact ⟨pointsMap B S hS (yoneda.obj L.cone.pt) L.toLimit
-    ((schemePointRepresentative B S hS L.cone.pt z).class B S hS (yoneda.obj L.cone.pt))⟩
+  exact ⟨Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj L.cone.pt) L.toLimit
+    ((Stacks.AlgebraicGeometry.Space.schemePointRepresentative B S hS L.cone.pt z).class B S hS (yoneda.obj L.cone.pt))⟩
 
 /-! ### Neighbourhoods coming from a single stage -/
 
@@ -170,27 +170,27 @@ preimage of an open neighbourhood at a single stage.
 The point topology of the limit is the inverse-limit topology by Stacks 086V, so a
 neighbourhood of a point is a finite intersection of preimages of neighbourhoods at stages,
 and cofilteredness of the index category lets a single stage be used. -/
-private theorem exists_stage_nbhd_of_limit_of_chartsBounded (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    {W : Set (points B S hS (limit D))} (hW : IsOpen W) (x : points B S hS (limit D))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_stage_nbhd_of_limit_of_chartsBounded (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
+    {W : Set (Stacks.AlgebraicGeometry.Space.points B S hS (limit D))} (hW : IsOpen W) (x : Stacks.AlgebraicGeometry.Space.points B S hS (limit D))
     (hx : x ∈ W) :
-    ∃ (i : I) (V : Set (points B S hS (D.obj i))), IsOpen V ∧
-      pointsMap B S hS (limit D) (limit.π D i) x ∈ V ∧
-      pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V ⊆ W := by
+    ∃ (i : I) (V : Set (Stacks.AlgebraicGeometry.Space.points B S hS (D.obj i))), IsOpen V ∧
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i) x ∈ V ∧
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V ⊆ W := by
   have _ : Nonempty I := IsCofiltered.nonempty
   have hmem : W ∈ nhds x := hW.mem_nhds hx
-  rw [pointTopology_limit_of_chartsBounded B S hS D hb hD hAffine] at hmem
+  rw [Stacks.AlgebraicGeometry.Space.pointTopology_limit_of_chartsBounded B S hS D hb hD hAffine] at hmem
   simp only [nhds_iInf, nhds_induced] at hmem
   obtain ⟨i, hi⟩ :=
-    (Filter.mem_iInf_of_directed (directedGE_comap_nhds_limitπ B S hS D x) W).1 hmem
+    (Filter.mem_iInf_of_directed (Stacks.AlgebraicGeometry.Space.directedGE_comap_nhds_limitπ B S hS D x) W).1 hmem
   obtain ⟨V, hV, hVW⟩ := Filter.mem_comap.1 hi
   obtain ⟨V', hV'V, hV'open, hxV'⟩ := mem_nhds_iff.1 hV
   exact ⟨i, V', hV'open, hxV', fun y hy ↦ hVW (hV'V hy)⟩
 
 /-- A compact set covered by neighbourhoods of its points, each contained in the set, is the
 union of finitely many of them. -/
-private theorem exists_finset_iUnion_eq_of_isCompact {X : Type*} [TopologicalSpace X] {W : Set X}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_finset_iUnion_eq_of_isCompact {X : Type*} [TopologicalSpace X] {W : Set X}
     (hW : IsCompact W) (A : X → Set X) (hA : ∀ x ∈ W, A x ∈ nhds x) (hsub : ∀ x ∈ W, A x ⊆ W) :
     ∃ t : Finset X, (∀ x ∈ t, x ∈ W) ∧ ⋃ x : t, A x = W := by
   obtain ⟨t, htW, htcover⟩ := hW.elim_nhds_subcover A hA
@@ -205,34 +205,34 @@ This is the first of the two passes of the proof of
 preimages supplied by `AlgebraicGeometry.Space.exists_stage_nbhd_of_limit` is transported to a
 common stage, which exists because the index category is cofiltered. Nothing is claimed about
 the open set produced; in particular it need not be quasi-compact. -/
-private theorem exists_stage_isOpen_preimage_eq_of_chartsBounded (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    {W : Set (points B S hS (limit D))} (hWopen : IsOpen W) (hWcompact : IsCompact W) :
-    ∃ (i : I) (V : Set (points B S hS (D.obj i))), IsOpen V ∧
-      pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V = W := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_stage_isOpen_preimage_eq_of_chartsBounded (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
+    {W : Set (Stacks.AlgebraicGeometry.Space.points B S hS (limit D))} (hWopen : IsOpen W) (hWcompact : IsCompact W) :
+    ∃ (i : I) (V : Set (Stacks.AlgebraicGeometry.Space.points B S hS (D.obj i))), IsOpen V ∧
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V = W := by
   classical
   have _ : Nonempty I := IsCofiltered.nonempty
   choose! stage nbhd hOpen hMem hSub using
-    exists_stage_nbhd_of_limit_of_chartsBounded B S hS D hb hD hAffine hWopen
-  obtain ⟨t, htW, htcover⟩ := exists_finset_iUnion_eq_of_isCompact hWcompact
-    (fun x ↦ pointsMap B S hS (limit D) (limit.π D (stage x)) ⁻¹' nbhd x)
+    Stacks.AlgebraicGeometry.Space.exists_stage_nbhd_of_limit_of_chartsBounded B S hS D hb hD hAffine hWopen
+  obtain ⟨t, htW, htcover⟩ := Stacks.AlgebraicGeometry.Space.exists_finset_iUnion_eq_of_isCompact hWcompact
+    (fun x ↦ Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D (stage x)) ⁻¹' nbhd x)
     (fun x hx ↦ ((hOpen x hx).preimage
-      (continuous_pointsMap B S hS (limit.π D (stage x)))).mem_nhds (hMem x hx)) hSub
+      (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS (limit.π D (stage x)))).mem_nhds (hMem x hx)) hSub
   obtain ⟨j, hj⟩ := IsCofiltered.inf_objs_exists (t.image stage)
   -- The transition morphism from the common stage to the stage chosen at a point of `t`.
   let trans : ∀ x : {y // y ∈ t}, j ⟶ stage x.val := fun x ↦
     (hj (Finset.mem_image_of_mem stage x.property)).some
   refine ⟨j, ⋃ x : {y // y ∈ t},
-    pointsMap B S hS (D.obj j) (D.map (trans x)) ⁻¹' nbhd x.val,
+    Stacks.AlgebraicGeometry.Space.pointsMap B S hS (D.obj j) (D.map (trans x)) ⁻¹' nbhd x.val,
     isOpen_iUnion fun x ↦ (hOpen x.val (htW x.val x.property)).preimage
-      (continuous_pointsMap B S hS (D.map (trans x))), ?_⟩
+      (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS (D.map (trans x))), ?_⟩
   -- Each transported preimage is the original preimage, so the union is `W`.
   have hfactor : ∀ x : {y // y ∈ t},
-      pointsMap B S hS (limit D) (limit.π D j) ⁻¹'
-          (pointsMap B S hS (D.obj j) (D.map (trans x)) ⁻¹' nbhd x.val) =
-        pointsMap B S hS (limit D) (limit.π D (stage x.val)) ⁻¹' nbhd x.val := fun x ↦ by
-    rw [← Set.preimage_comp, ← pointsMap_comp, limit.w]
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D j) ⁻¹'
+          (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (D.obj j) (D.map (trans x)) ⁻¹' nbhd x.val) =
+        Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D (stage x.val)) ⁻¹' nbhd x.val := fun x ↦ by
+    rw [← Set.preimage_comp, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp, limit.w]
   rw [Set.preimage_iUnion]
   simp only [hfactor]
   exact htcover
@@ -244,26 +244,26 @@ of algebraic spaces over `S` with affine transition morphisms is the preimage of
 quasi-compact open subset of the point space of one of the stages.
 
 This is the point-set content of Stacks 0827, for a system with bounded charts. -/
-theorem exists_stage_isCompact_isOpen_preimage_eq_of_chartsBounded (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    {W : Set (points B S hS (limit D))} (hWopen : IsOpen W) (hWcompact : IsCompact W) :
-    ∃ (i : I) (V : Set (points B S hS (D.obj i))), IsOpen V ∧ IsCompact V ∧
-      pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V = W := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_stage_isCompact_isOpen_preimage_eq_of_chartsBounded (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
+    {W : Set (Stacks.AlgebraicGeometry.Space.points B S hS (limit D))} (hWopen : IsOpen W) (hWcompact : IsCompact W) :
+    ∃ (i : I) (V : Set (Stacks.AlgebraicGeometry.Space.points B S hS (D.obj i))), IsOpen V ∧ IsCompact V ∧
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D i) ⁻¹' V = W := by
   classical
-  obtain ⟨j, V', hV'open, hV'pre⟩ := exists_stage_isOpen_preimage_eq_of_chartsBounded B S hS D hb
+  obtain ⟨j, V', hV'open, hV'pre⟩ := Stacks.AlgebraicGeometry.Space.exists_stage_isOpen_preimage_eq_of_chartsBounded B S hS D hb
     hD hAffine hWopen hWcompact
   -- Shrink `V'` to a quasi-compact open neighbourhood at each point of `W`, by Tag 04NN.
-  have hshrink : ∀ y ∈ W, ∃ K : Set (points B S hS (D.obj j)),
-      (IsOpen K ∧ IsCompact K ∧ pointsMap B S hS (limit D) (limit.π D j) y ∈ K) ∧ K ⊆ V' :=
-    fun y hy ↦ (hasBasis_nhds_isOpen_isCompact B S hS (D.obj j) (hD j)
-      (pointsMap B S hS (limit D) (limit.π D j) y)).mem_iff.mp
+  have hshrink : ∀ y ∈ W, ∃ K : Set (Stacks.AlgebraicGeometry.Space.points B S hS (D.obj j)),
+      (IsOpen K ∧ IsCompact K ∧ Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D j) y ∈ K) ∧ K ⊆ V' :=
+    fun y hy ↦ (Stacks.AlgebraicGeometry.Space.hasBasis_nhds_isOpen_isCompact B S hS (D.obj j) (hD j)
+      (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D j) y)).mem_iff.mp
       (hV'open.mem_nhds (by rwa [← hV'pre] at hy))
   choose! K hK hKsub using hshrink
-  obtain ⟨t, htW, htcover⟩ := exists_finset_iUnion_eq_of_isCompact hWcompact
-    (fun y ↦ pointsMap B S hS (limit D) (limit.π D j) ⁻¹' K y)
+  obtain ⟨t, htW, htcover⟩ := Stacks.AlgebraicGeometry.Space.exists_finset_iUnion_eq_of_isCompact hWcompact
+    (fun y ↦ Stacks.AlgebraicGeometry.Space.pointsMap B S hS (limit D) (limit.π D j) ⁻¹' K y)
     (fun y hy ↦ ((hK y hy).1.preimage
-      (continuous_pointsMap B S hS (limit.π D j))).mem_nhds (hK y hy).2.2)
+      (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS (limit.π D j))).mem_nhds (hK y hy).2.2)
     fun y hy ↦ hV'pre ▸ Set.preimage_mono (hKsub y hy)
   refine ⟨j, ⋃ y : {z // z ∈ t}, K y.val,
     isOpen_iUnion fun y ↦ (hK y.val (htW y.val y.property)).1,
@@ -278,31 +278,31 @@ bounded charts, and assume `X` is an algebraic space. Then every quasi-compact o
 `U ⊆ X` is the inverse image of a quasi-compact open subspace of some stage. The proof is that
 of `AlgebraicGeometry.Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq`, run on
 `AlgebraicGeometry.Space.pointTopology_limit_of_chartsBounded`. -/
-theorem exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded
-    (hb : ChartsBounded B S hS D)
-    (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
-    (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
-    (hlim : IsAlgebraicSpace B S hS (limit D))
-    (U : Subfunctor (limit D)) (hU : IsOpenSubspace B S hS U)
-    (hUqc : IsQuasiCompactSpace B S hS U.toFunctor) :
-    ∃ (i : I) (V : Subfunctor (D.obj i)), IsOpenSubspace B S hS V ∧
-      IsQuasiCompactSpace B S hS V.toFunctor ∧ V.preimage (limit.π D i) = U := by
-  have hWopen : IsOpen (Set.range (pointsMap B S hS U.toFunctor U.ι)) :=
-    isOpen_range_pointsMap_of_isOpenImmersion B S hS U.ι hU.2
-  have hUcompact : CompactSpace (points B S hS U.toFunctor) :=
-    (isQuasiCompactSpace_iff_compactSpace_points B S hS U.toFunctor hU.1).mp hUqc
-  have hWcompact : IsCompact (Set.range (pointsMap B S hS U.toFunctor U.ι)) :=
-    isCompact_range (continuous_pointsMap B S hS U.ι)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded
+    (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D)
+    (hD : ∀ i, Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
+    (hAffine : ∀ {i j : I} (f : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
+    (hlim : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (limit D))
+    (U : Subfunctor (limit D)) (hU : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U)
+    (hUqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS U.toFunctor) :
+    ∃ (i : I) (V : Subfunctor (D.obj i)), Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS V ∧
+      Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS V.toFunctor ∧ V.preimage (limit.π D i) = U := by
+  have hWopen : IsOpen (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι)) :=
+    Stacks.AlgebraicGeometry.Space.isOpen_range_pointsMap_of_isOpenImmersion B S hS U.ι hU.2
+  have hUcompact : CompactSpace (Stacks.AlgebraicGeometry.Space.points B S hS U.toFunctor) :=
+    (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_iff_compactSpace_points B S hS U.toFunctor hU.1).mp hUqc
+  have hWcompact : IsCompact (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι)) :=
+    isCompact_range (Stacks.AlgebraicGeometry.Space.continuous_pointsMap B S hS U.ι)
   obtain ⟨i, V, hVopen, hVcompact, hVpre⟩ :=
-    exists_stage_isCompact_isOpen_preimage_eq_of_chartsBounded
+    Stacks.AlgebraicGeometry.Space.exists_stage_isCompact_isOpen_preimage_eq_of_chartsBounded
     B S hS D hb hD hAffine hWopen hWcompact
-  have hVsub : IsOpenSubspace B S hS (openSubspaceOfPoints B S hS (D.obj i) V) :=
-    isOpenSubspace_openSubspaceOfPoints B S hS (hD i) V hVopen
-  refine ⟨i, openSubspaceOfPoints B S hS (D.obj i) V, hVsub, ?_, ?_⟩
-  · exact isQuasiCompactSpace_of_isCompact_range B S hS (hD i) hVsub
-      (by rwa [range_pointsMap_ι_openSubspaceOfPoints])
-  · rw [preimage_openSubspaceOfPoints, hVpre,
-      ← eq_openSubspaceOfPoints_range_pointsMap B S hS hlim U hU]
+  have hVsub : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints B S hS (D.obj i) V) :=
+    Stacks.AlgebraicGeometry.Space.isOpenSubspace_openSubspaceOfPoints B S hS (hD i) V hVopen
+  refine ⟨i, Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints B S hS (D.obj i) V, hVsub, ?_, ?_⟩
+  · exact Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_isCompact_range B S hS (hD i) hVsub
+      (by rwa [Stacks.AlgebraicGeometry.Space.range_pointsMap_ι_openSubspaceOfPoints])
+  · rw [Stacks.AlgebraicGeometry.Space.preimage_openSubspaceOfPoints, hVpre,
+      ← Stacks.AlgebraicGeometry.Space.eq_openSubspaceOfPoints_range_pointsMap B S hS hlim U hU]
 
 end Limit
 
@@ -310,7 +310,7 @@ end Limit
 
 section Subsystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A subsystem included by monomorphisms has bounded charts.** Let `η : E ⟶ D` be a morphism
 of inverse systems of presheaves whose components are, after every representable base change,
@@ -322,12 +322,12 @@ change `W` of `f₀` along `E.map a` is the base change, along the component `η
 change `W'` of `f₀ ≫ η i₀` along `D.map a` (`η i₀` being a monomorphism); so `W ⟶ W'` is a
 monomorphism of schemes, and `size W ≤ max (2 ^ #W') (size W') ≤ 2 ^ 2 ^ μ` when `size W' ≤ μ`
 (`AlgebraicGeometry.Scheme.size_le_of_mono`, `AlgebraicGeometry.Scheme.mk_le_two_pow_size`). -/
-theorem ChartsBounded.of_mono {I : Type u} [Category.{u} I]
-    {D E : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : ChartsBounded B S hS D) (η : E ⟶ D)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartsBounded.of_mono {I : Type u} [Category.{u} I]
+    {D E : I ⥤ (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D) (η : E ⟶ D)
     (hη : ∀ j, (MorphismProperty.inverseImage (MorphismProperty.monomorphisms Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (η.app j))
-    (hD : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a)) :
-    ChartsBounded B S hS E where
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (η.app j))
+    (hD : ∀ {i j : I} (a : i ⟶ j), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.map a)) :
+    Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS E where
   mk_lt := h.mk_lt
   mk_over_lt := h.mk_over_lt
   bound i₀ U₀ f₀ := by
@@ -336,13 +336,13 @@ theorem ChartsBounded.of_mono {I : Type u} [Category.{u} I]
     refine ⟨max (2 ^ 2 ^ mu) mu, max_lt (hstrong (hstrong hmu)) hmu, fun j a W e => ?_⟩
     have hmono : Mono (η.app i₀) := MorphismProperty.presheaf_monomorphisms_le_monomorphisms _
       (MorphismProperty.relative_monotone
-        (fun _ _ f hf => (BigFppfOver.toScheme B S hS).mono_of_mono_map hf) _ (hη i₀))
+        (fun _ _ f hf => (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map hf) _ (hη i₀))
     obtain ⟨W', p', q', hpb'⟩ := hD a U₀ (f₀ ≫ η.app i₀)
-    have hW' : ((BigFppfOver.toScheme B S hS).obj
-        ((BigAffineFppf.inclusion B S hS).obj W')).size ≤ mu :=
+    have hW' : (Stacks.AlgebraicGeometry.Scheme.size ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W'))) ≤ mu :=
       hb j a _ hpb'.isoPullback
     let x : yoneda.obj W ⟶ E.obj j := e.hom ≫ pullback.fst _ _
-    let y : yoneda.obj W ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) :=
+    let y : yoneda.obj W ⟶ yoneda.obj ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U₀) :=
       e.hom ≫ pullback.snd _ _
     have hW : IsPullback x y (E.map a) f₀ :=
       IsPullback.of_iso_pullback ⟨by simp [x, y, pullback.condition]⟩ e (by simp [x])
@@ -353,7 +353,7 @@ theorem ChartsBounded.of_mono {I : Type u} [Category.{u} I]
           IsPullback f₀ (𝟙 _) (𝟙 _) f₀).paste_horiz (IsKernelPair.id_of_mono (η.app i₀))
       rw [← η.naturality]
       simpa using hW.paste_vert hsq
-    let l : yoneda.obj W ⟶ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W') :=
+    let l : yoneda.obj W ⟶ yoneda.obj ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W') :=
       hpb'.lift (x ≫ η.app j) y (by simpa [Category.assoc] using hW₂.w)
     let m := yoneda.preimage l
     have hm : yoneda.map m = l := Functor.map_preimage _ _
@@ -362,14 +362,14 @@ theorem ChartsBounded.of_mono {I : Type u} [Category.{u} I]
       rw [hm]
       convert hW₂ using 1
       simp [l]
-    have hmm : Mono ((BigFppfOver.toScheme B S hS).map m) := (hη j).2 _ _ _ hsq
-    calc ((BigFppfOver.toScheme B S hS).obj W).size
-        ≤ max (2 ^ #((BigFppfOver.toScheme B S hS).obj
-            ((BigAffineFppf.inclusion B S hS).obj W'))) ((BigFppfOver.toScheme B S hS).obj
-            ((BigAffineFppf.inclusion B S hS).obj W')).size :=
-          Scheme.size_le_of_mono ((BigFppfOver.toScheme B S hS).map m)
+    have hmm : Mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m) := (hη j).2 _ _ _ hsq
+    calc (Stacks.AlgebraicGeometry.Scheme.size ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W))
+        ≤ max (2 ^ #((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W'))) (Stacks.AlgebraicGeometry.Scheme.size ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W'))) :=
+          Stacks.AlgebraicGeometry.Scheme.size_le_of_mono ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m)
       _ ≤ max (2 ^ 2 ^ mu) mu := max_le_max
-          (power_le_power_left two_ne_zero ((Scheme.mk_le_two_pow_size _).trans
+          (power_le_power_left two_ne_zero ((Stacks.AlgebraicGeometry.Scheme.mk_le_two_pow_size _).trans
             (power_le_power_left two_ne_zero hW'))) hW'
 
 /-- **A system cartesian over a system with bounded charts has bounded charts.** Let
@@ -377,10 +377,10 @@ theorem ChartsBounded.of_mono {I : Type u} [Category.{u} I]
 cartesian, as for the system `E j = Y ×_{D i} D j` of base changes of a presheaf over one stage.
 If `D` has bounded charts then so does `E`: the base change of an affine scheme-valued point `f₀`
 of `E i₀` along `E.map a` is the base change of `f₀ ≫ η i₀` along `D.map a`. -/
-theorem ChartsBounded.of_isPullback {I : Type u} [Category.{u} I]
-    {D E : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : ChartsBounded B S hS D) (η : E ⟶ D)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ChartsBounded.of_isPullback {I : Type u} [Category.{u} I]
+    {D E : I ⥤ (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (h : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D) (η : E ⟶ D)
     (hη : ∀ {i j : I} (a : i ⟶ j), IsPullback (η.app i) (E.map a) (D.map a) (η.app j)) :
-    ChartsBounded B S hS E where
+    Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS E where
   mk_lt := h.mk_lt
   mk_over_lt := h.mk_over_lt
   bound i₀ U₀ f₀ := by
@@ -393,47 +393,47 @@ end Subsystem
 /-- A morphism of presheaves which is, after every representable base change, a morphism of
 schemes in a class of monomorphisms is, after every representable base change, a monomorphism of
 schemes. -/
-theorem presheaf_monomorphisms_of_le {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem _root_.Stacks.AlgebraicGeometry.Space.presheaf_monomorphisms_of_le {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {P : MorphismProperty Scheme.{u}} (hP : P ≤ MorphismProperty.monomorphisms Scheme.{u})
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
-    (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f) :
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
+    (hf : (MorphismProperty.inverseImage P (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f) :
     (MorphismProperty.inverseImage (MorphismProperty.monomorphisms Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf f :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f :=
   MorphismProperty.relative_monotone (fun _ _ _ hg => hP _ hg) _ hf
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- **Stacks 0827 on a descent situation with bounded charts.** Every quasi-compact open
 subspace of the limit of a descent situation with bounded charts is the inverse image of a
 quasi-compact open subspace of some stage under the projection of the chosen limit cone. -/
-theorem exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded {I : Type u}
-    [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
-    (hb : ChartsBounded B S hS D.system)
-    (U : Subfunctor D.limitCone.pt) (hU : IsOpenSubspace B S hS U)
-    (hUqc : IsQuasiCompactSpace B S hS U.toFunctor) :
-    ∃ (i : I) (V : Subfunctor (D.system.obj (Opposite.op i))), IsOpenSubspace B S hS V ∧
-      IsQuasiCompactSpace B S hS V.toFunctor ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded {I : Type u}
+    [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.Space.DescentSituation B S hS hZ I)
+    (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D.system)
+    (U : Subfunctor D.limitCone.pt) (hU : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U)
+    (hUqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS U.toFunctor) :
+    ∃ (i : I) (V : Subfunctor (D.system.obj (Opposite.op i))), Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS V ∧
+      Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS V.toFunctor ∧
         V.preimage (D.limitCone.π.app (Opposite.op i)) = U := by
   have : Nonempty I := ⟨D.base⟩
   let e := D.isLimit.conePointUniqueUpToIso (limit.isLimit D.system)
   have he (a) : e.hom ≫ limit.π D.system a = D.limitCone.π.app a :=
     D.isLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit D.system) a
-  have hlim : IsAlgebraicSpace B S hS (limit D.system) :=
-    isAlgebraicSpace_of_iso B S hS e D.limitAlgebraicSpace
+  have hlim : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (limit D.system) :=
+    Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_of_iso B S hS e D.limitAlgebraicSpace
   let U' := U.preimage e.inv
-  have hU' : IsOpenSubspace B S hS U' :=
-    isOpenSubspace_preimage B S hS e.inv U D.limitAlgebraicSpace hlim hU
+  have hU' : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U' :=
+    Stacks.AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS e.inv U D.limitAlgebraicSpace hlim hU
   have : IsIso (U.fromPreimage e.inv) :=
-    (Subfunctor.isPullback_fromPreimage U e.inv).isIso_fst_of_isIso
-  have hU'qc : IsQuasiCompactSpace B S hS U'.toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (asIso (U.fromPreimage e.inv)).symm hUqc
+    (Stacks.CategoryTheory.Subfunctor.isPullback_fromPreimage U e.inv).isIso_fst_of_isIso
+  have hU'qc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS U'.toFunctor :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_iso B S hS (asIso (U.fromPreimage e.inv)).symm hUqc
   obtain ⟨a, V, hV, hVqc, hVpre⟩ :=
-    Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded B S hS D.system hb
+    Stacks.AlgebraicGeometry.Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq_of_chartsBounded B S hS D.system hb
       (fun a => D.algebraicSpace a.unop) D.transition_affine hlim U' hU' hU'qc
   refine ⟨a.unop, V, hV, hVqc, ?_⟩
   rw [← he, Subfunctor.preimage_comp, hVpre, ← Subfunctor.preimage_comp, e.hom_inv_id,
@@ -443,7 +443,7 @@ end AlgebraicGeometry.Space.DescentSituation
 
 namespace Stacks.SchemeStage
 
-open AlgebraicGeometry.Space (presheaf_monomorphisms_of_le)
+open _root_.Stacks.AlgebraicGeometry.Space (presheaf_monomorphisms_of_le)
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
@@ -460,13 +460,13 @@ private theorem exists_isRepresentable_preimage_of_chartsBounded
       (U.preimage (D.limitCone.π.app (Opposite.op i))).toFunctor) :
     ∃ (j : I) (hij : i ≤ j),
       (U.preimage (D.system.map (homOfLE hij).op)).toFunctor.IsRepresentable := by
-  have : Nonempty (LimitTail I i) := ⟨⟨i, le_rfl⟩⟩
-  have : IsDirected (LimitTail I i) (· ≤ ·) := by
+  have : Nonempty (AlgebraicGeometry.LimitTail I i) := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirected (AlgebraicGeometry.LimitTail I i) (· ≤ ·) := by
     refine ⟨fun x y => ?_⟩
     obtain ⟨k, hxk, hyk⟩ := IsDirected.directed (r := (· ≤ ·)) x.val y.val
     exact ⟨⟨k, x.property.trans hxk⟩, hxk, hyk⟩
-  let G : (LimitTail I i)ᵒᵖ ⥤ Iᵒᵖ :=
-    (limitTailOverEquiv i).functor ⋙ Over.forget (Opposite.op i)
+  let G : (AlgebraicGeometry.LimitTail I i)ᵒᵖ ⥤ Iᵒᵖ :=
+    (AlgebraicGeometry.limitTailOverEquiv i).functor ⋙ Over.forget (Opposite.op i)
   have : G.Initial := by
     dsimp only [G]
     infer_instance
@@ -474,7 +474,7 @@ private theorem exists_isRepresentable_preimage_of_chartsBounded
   have hct : IsLimit ct :=
     (Functor.Initial.isLimitWhiskerEquiv G D.limitCone).symm D.isLimit
   let τ : (G ⋙ D.system) ⟶
-      (Functor.const ((LimitTail I i)ᵒᵖ)).obj (D.system.obj (Opposite.op i)) :=
+      (Functor.const ((AlgebraicGeometry.LimitTail I i)ᵒᵖ)).obj (D.system.obj (Opposite.op i)) :=
     { app := fun j => D.system.map (homOfLE j.unop.property).op
       naturality := fun j k φ =>
         ((D.system.map_comp (G.map φ) ((homOfLE k.unop.property).op)).symm.trans
@@ -483,46 +483,46 @@ private theorem exists_isRepresentable_preimage_of_chartsBounded
           (Category.comp_id _).symm }
   have hσ : ∀ j, ct.π.app j ≫ τ.app j = D.limitCone.π.app (Opposite.op i) := fun j =>
     D.limitCone.w (homOfLE j.unop.property).op
-  have hVp : ∀ j : (LimitTail I i)ᵒᵖ,
+  have hVp : ∀ j : (AlgebraicGeometry.LimitTail I i)ᵒᵖ,
       AlgebraicGeometry.Space.IsOpenSubspace B S hS (U.preimage (τ.app j)) :=
     fun j => AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS (τ.app j) U (D.algebraicSpace i)
       (D.algebraicSpace j.unop.val) hU
-  have hqc : ∀ j : LimitTail I i, AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS
-      ((Subfunctor.preimageDiagram τ U).obj (Opposite.op j)) := fun j =>
+  have hqc : ∀ j : AlgebraicGeometry.LimitTail I i, AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS
+      ((CategoryTheory.Subfunctor.preimageDiagram τ U).obj (Opposite.op j)) := fun j =>
     AlgebraicGeometry.PurelyTranscendentalDescent.isQuasiCompact_of_isAffineHom B S hS
       (U.fromPreimage (τ.app (Opposite.op j)))
       (hVp (Opposite.op j)).1 hU.1
       (AlgebraicGeometry.Space.isAffineHom_of_isPullback
-        (Subfunctor.isPullback_fromPreimage U (τ.app (Opposite.op j))).flip
+        (CategoryTheory.Subfunctor.isPullback_fromPreimage U (τ.app (Opposite.op j))).flip
         (D.transition_affine _)) hUqc
-  let d : AlgebraicGeometry.Space.DescentSituation B S hS hZ (LimitTail I i) :=
-    { system := Subfunctor.preimageDiagram τ U
+  let d : AlgebraicGeometry.Space.DescentSituation B S hS hZ (AlgebraicGeometry.LimitTail I i) :=
+    { system := CategoryTheory.Subfunctor.preimageDiagram τ U
       algebraicSpace := fun j => (hVp (Opposite.op j)).1
       transition_affine := fun φ => AlgebraicGeometry.Space.isAffineHom_of_isPullback
-        (Subfunctor.isPullback_preimageDiagram_map τ U φ).flip (D.transition_affine _)
+        (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ U φ).flip (D.transition_affine _)
       quasiCompact := hqc
       quasiSeparated := fun j =>
         AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ
         (hVp (Opposite.op j)).1 (D.quasiSeparated j.val)
         (AlgebraicGeometry.Space.isQuasiSeparated_of_mono B S hS
           (U.preimage (τ.app (Opposite.op j))).ι inferInstance)
-      limitCone := Subfunctor.preimageCone τ U hσ
-      isLimit := Subfunctor.isLimitPreimageCone τ U hσ hct
+      limitCone := CategoryTheory.Subfunctor.preimageCone τ U hσ
+      isLimit := CategoryTheory.Subfunctor.isLimitPreimageCone τ U hσ hct
       limitAlgebraicSpace := (AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS _ U
         (D.algebraicSpace i)
         D.limitAlgebraicSpace hU).1
       base := ⟨i, le_rfl⟩ }
-  have hJ : #((LimitTail I i)ᵒᵖ) < B.cutoff := by
-    rw [Cardinal.mk_congr (Opposite.equivToOpposite (α := LimitTail I i)).symm]
+  have hJ : #((AlgebraicGeometry.LimitTail I i)ᵒᵖ) < B.cutoff := by
+    rw [Cardinal.mk_congr (Opposite.equivToOpposite (α := AlgebraicGeometry.LimitTail I i)).symm]
     refine (Cardinal.mk_subtype_le _).trans_lt ?_
     rw [Cardinal.mk_congr (Opposite.equivToOpposite (α := I))]
     exact hb.mk_lt
-  have hJover : ∀ j : (LimitTail I i)ᵒᵖ, #(Over j) < B.cutoff :=
+  have hJover : ∀ j : (AlgebraicGeometry.LimitTail I i)ᵒᵖ, #(Over j) < B.cutoff :=
     AlgebraicGeometry.mk_over_lt_of_mk_lt B.aleph0_lt_cutoff hJ
       (fun _ _ => (Cardinal.le_one_iff_subsingleton.2 inferInstance).trans Cardinal.one_le_aleph0)
-  let ι : Subfunctor.preimageDiagram τ U ⟶ G ⋙ D.system :=
+  let ι : CategoryTheory.Subfunctor.preimageDiagram τ U ⟶ G ⋙ D.system :=
     { app := fun j => (U.preimage (τ.app j)).ι
-      naturality := fun _ _ φ => (Subfunctor.isPullback_preimageDiagram_map τ U φ).w }
+      naturality := fun _ _ φ => (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ U φ).w }
   have hb : AlgebraicGeometry.Space.ChartsBounded B S hS d.system :=
     (hb.comp G hJ hJover).of_mono ι (fun j => presheaf_monomorphisms_of_le
       (fun _ _ f (_ : IsOpenImmersion f) => MorphismProperty.monomorphisms.infer_property f)
@@ -574,7 +574,7 @@ private theorem exists_lift_closedSubspace_compl_of_mono
     (Z : ∀ i : I, Subfunctor (D.system.obj (Opposite.op i)))
     (hZclosed : ∀ i, AlgebraicGeometry.Space.IsClosedSubspace B S hS (Z i))
     (hZred : ∀ i, AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (Z i).toFunctor
-      (fun T : Scheme.{u} => IsReduced T))
+      (fun T : Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (hZrange : ∀ i, Set.range
       (AlgebraicGeometry.Space.pointsMap B S hS (Z i).toFunctor (Z i).ι) =
         (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (K i).toFunctor (K i).ι))ᶜ)
@@ -752,7 +752,7 @@ end Stacks.SchemeStage
 
 namespace AlgebraicGeometry.Space.DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- **Stacks 07SR.** In the situation of Stacks 084R — a directed inverse system of
@@ -764,9 +764,9 @@ holds in this development (`AlgebraicGeometry.Space.hasAffineStageDescent_of_cha
 `Stacks.Refute07SQ.not_statement07SQ` for why some bound is needed once the index lives in the
 site's universe. The source states the tag with no bound at all, so this theorem is not
 registered under it. -/
-theorem exists_isRepresentable_system_obj_of_chartsBounded {I : Type u} [Preorder I]
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.exists_isRepresentable_system_obj_of_chartsBounded {I : Type u} [Preorder I]
     [IsDirected I (· ≤ ·)]
-    (D : DescentSituation B S hS hZ I) (hb : ChartsBounded B S hS D.system)
+    (D : Stacks.AlgebraicGeometry.Space.DescentSituation B S hS hZ I) (hb : Stacks.AlgebraicGeometry.Space.ChartsBounded B S hS D.system)
     (hX : D.limitCone.pt.IsRepresentable) :
     ∃ i, D.base ≤ i ∧ (D.system.obj (Opposite.op i)).IsRepresentable := by
   obtain ⟨i, hi⟩ :=

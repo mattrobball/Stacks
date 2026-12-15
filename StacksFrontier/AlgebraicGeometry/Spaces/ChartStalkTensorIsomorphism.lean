@@ -54,18 +54,20 @@ the definition of `ModuleCat.restrictScalars`, so it must be read rather than ch
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringEquivInvPair ringEquivInvPairSymm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The comparison map of Stacks 05VP, restated as the lift of the semilinear map assembled
@@ -160,9 +162,9 @@ theorem chartStalkTensorComparisonAux_eq {x : GeometricPoint B S hS X}
 comparisons of rings and the two of modules. -/
 theorem bijective_chartStalkTensorComparisonAux {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W))) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W))) :
     Function.Bijective (chartStalkTensorComparisonAux B S hS hX V F) := by
   refine baseChangeLift_bijective_of_equiv
     (chartLocalRingToEtaleLocalRing B S hS X hX V)
@@ -196,9 +198,9 @@ is not even surjective.  The statement is at module universe `m = u`, that is fo
 @[stacks 05VP "the comparison map is an isomorphism"]
 theorem isIso_chartStalkTensorComparison {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso (chartStalkTensorComparison B S hS hX V F) := by
-  obtain ⟨W, hWaff, hw, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hWaff, hw, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show chartPoint B S hS X V ∈ (⊤ : (chartScheme V.chart).Opens) from trivial)
   refine (ConcreteCategory.isIso_iff_bijective _).2 ?_
   rw [← chartStalkTensorComparisonAux_eq B S hS hX V F]
@@ -208,3 +210,4 @@ theorem isIso_chartStalkTensorComparison {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

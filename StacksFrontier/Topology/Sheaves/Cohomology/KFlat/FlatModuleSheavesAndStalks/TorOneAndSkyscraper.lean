@@ -73,7 +73,8 @@ point `x` and an `O_{X,x}`-module `N`, the skyscraper presheaf of `O_X`-modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
 
 universe u
 
@@ -222,14 +223,14 @@ theorem exists_horseshoe_complex_split_covering
   have hS : S.ShortExact := ⟨S.exact_of_g_is_cokernel (cokernelIsCokernel f)⟩
   let PA : ProjectiveResolution S.X₁ := ProjectiveResolution.of A
   let PC : ProjectiveResolution S.X₃ := ProjectiveResolution.of (cokernel f)
-  exact ⟨PA, PC, ShortComplex.HorseshoeAux.Tcx PA PC hS,
-    ShortComplex.HorseshoeAux.Tcx_proj PA PC hS, fun _ => inferInstance,
-    ShortComplex.HorseshoeAux.iota PA PC hS, ShortComplex.HorseshoeAux.proj PA PC hS,
-    ShortComplex.HorseshoeAux.iota_comp_proj PA PC hS,
-    ShortComplex.HorseshoeAux.aug PA PC hS,
-    fun n => ⟨ShortComplex.HorseshoeAux.splitting PA PC hS n⟩,
-    ShortComplex.HorseshoeAux.iota_comp_aug PA PC hS,
-    ShortComplex.HorseshoeAux.proj_comp_π PA PC hS⟩
+  exact ⟨PA, PC, CategoryTheory.ShortComplex.HorseshoeAux.Tcx PA PC hS,
+    CategoryTheory.ShortComplex.HorseshoeAux.Tcx_proj PA PC hS, fun _ => inferInstance,
+    CategoryTheory.ShortComplex.HorseshoeAux.iota PA PC hS, CategoryTheory.ShortComplex.HorseshoeAux.proj PA PC hS,
+    CategoryTheory.ShortComplex.HorseshoeAux.iota_comp_proj PA PC hS,
+    CategoryTheory.ShortComplex.HorseshoeAux.aug PA PC hS,
+    fun n => ⟨CategoryTheory.ShortComplex.HorseshoeAux.splitting PA PC hS n⟩,
+    CategoryTheory.ShortComplex.HorseshoeAux.iota_comp_aug PA PC hS,
+    CategoryTheory.ShortComplex.HorseshoeAux.proj_comp_π PA PC hS⟩
 
 /-- **Horseshoe — acyclicity leaf (decomposition point 1c).**
 Given the construction output of `exists_horseshoe_complex_split_covering` — a
@@ -299,14 +300,14 @@ theorem horseshoe_augmentation_quasiIso
       have hex := hSE₂.homology_exact₁ 1 0 (by simp [ComplexShape.down])
       exact hex.mono_g (hzC.eq_zero_of_src _)
     have hEpiG : Epi (hf0.mapShortComplex.obj (ShortComplex.mk ι p w)).g :=
-      ShortComplex.HorseshoeAux.epi_homologyMap_g_zero hSE₁
+      CategoryTheory.ShortComplex.HorseshoeAux.epi_homologyMap_g_zero hSE₁
     have := PA.quasiIso
     have := PC.quasiIso
     have hτ₁ : IsIso (hf0.mapShortComplex.map φ).τ₁ := by
       change IsIso (HomologicalComplex.homologyMap PA.π 0); infer_instance
     have hτ₃ : IsIso (hf0.mapShortComplex.map φ).τ₃ := by
       change IsIso (HomologicalComplex.homologyMap PC.π 0); infer_instance
-    exact ShortComplex.HorseshoeAux.shortFive hExact₁ hExact₂ hMonoF hEpiG
+    exact CategoryTheory.ShortComplex.HorseshoeAux.shortFive hExact₁ hExact₂ hMonoF hEpiG
       (hf0.mapShortComplex.map φ) hτ₁ hτ₃
   | (n+1) =>
     -- In positive degree both `T` and `single₀ B` are acyclic, so the map is an
@@ -317,7 +318,7 @@ theorem horseshoe_augmentation_quasiIso
     have hPC : IsZero (PC.complex.homology (n+1)) := by
       rw [← HomologicalComplex.exactAt_iff_isZero_homology]; exact PC.complex_exactAt_succ n
     have hT : IsZero (T.homology (n+1)) :=
-      ShortComplex.HorseshoeAux.isZero_X₂ (hSE₁.homology_exact₂ (n+1)) hPA hPC
+      CategoryTheory.ShortComplex.HorseshoeAux.isZero_X₂ (hSE₁.homology_exact₂ (n+1)) hPA hPC
     have hSB : IsZero (((ChainComplex.single₀ (ModuleCat.{u} R)).obj B).homology (n+1)) :=
       HomologicalComplex.isZero_single_obj_homology (ComplexShape.down ℕ) 0 B (n+1) (by norm_num)
     exact IsZero.isIso hT hSB _
@@ -1031,3 +1032,4 @@ noncomputable def sheafify_skyscraperPOM_stalk_iso
     sheafify_skyscraperPOM_stalkIso_skyscraper x N
 
 end OXModule
+end Stacks

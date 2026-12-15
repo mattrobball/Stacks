@@ -58,15 +58,17 @@ As for the affine chart diagrams, the conclusion is about sieves rather than abo
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y A' : AlgebraicSpaces B S hS}
 
 /-- **An étale chart of `Y` carrying a principal chart diagram over `p` for `E`.**  An étale
@@ -82,10 +84,10 @@ Such a `W` is the chart of `Y` of an affine chart diagram over `p`
 the atlas and carries a principal defining equation for `E`. -/
 def HasPrincipalChartDiagram (p : Y ⟶ A') (E : ClosedSubspaces B S hS A'.obj)
     (W : SmallEtale B S hS Y.obj) : Prop :=
-  IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
     ∃ (V : SmallEtale B S hS A'.obj) (q : W.obj.left ⟶ V.obj.left),
       yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ p.hom ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧
       Nonempty (V ⟶ (⟨CostructuredArrow.mk (atlasHom B S hS A'),
         atlasHom_etale B S hS A'⟩ : SmallEtale B S hS A'.obj)) ∧
       ∃ a : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤),
@@ -123,7 +125,7 @@ theorem mem_topology_of_hasPrincipalChartDiagram (p : Y ⟶ A')
   have hwy : ((BigFppfOver.toScheme B S hS).map q₀) z₀ =
       ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS A'.obj).map (mV ≫ πV))) y₃ := by
-    simp only [Functor.map_comp, Scheme.Hom.comp_apply]
+    simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rw [hy₃, hy₁]
   obtain ⟨W₁, πW, q₁, hq₁, -, w₁, hw₁, -⟩ :=
     exists_chart_pullback B S hS p W₀ q₀ hq₀ (mV ≫ πV) z₀ y₃ hwy
@@ -134,9 +136,10 @@ theorem mem_topology_of_hasPrincipalChartDiagram (p : Y ⟶ A')
       exact congrArg (fun φ => φ ≫ p.hom) (CostructuredArrow.w (πW₂.hom)),
       hV₃aff, ⟨mV ≫ ObjectProperty.homMk (CostructuredArrow.homMk qa hatlas)⟩, a, hspan⟩
   refine ⟨W₂, πW₂ ≫ πW ≫ a₀, hR _ hprin, w₂, ?_⟩
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
-    Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₂, hw₁, hz₀]
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₂, hw₁, hz₀]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

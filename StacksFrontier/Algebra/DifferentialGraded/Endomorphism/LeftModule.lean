@@ -49,7 +49,8 @@ through the isomorphism with `Chain`-level helper lemmas
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -299,3 +300,4 @@ noncomputable def oppositeCochainIso (L : LeftModule A) :
   simpa [E, oppositeGradingEquiv, gradedDifferential] using congrArg (E.underlying L).symm h
 
 end DifferentialGraded.LeftModule
+end Stacks

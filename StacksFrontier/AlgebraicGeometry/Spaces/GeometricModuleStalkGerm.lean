@@ -252,100 +252,100 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Germs
 
-variable (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
-  (F : Modules.{u, m} B S hS X.obj X.property)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+  (F : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property)
 
 /-! ### Germs in the stalk at a geometric point of an algebraic space -/
 
 /-- The extension of scalars along `AlgebraicGeometry.Space.pointStalkRingEquiv` defining the
 geometric module stalk, as an isomorphism of the underlying additive groups. -/
-noncomputable def geometricModuleStalkAddEquiv :
-    Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O F ≃+ geometricModuleStalk B S hS X x F :=
-  ModuleCat.extendScalarsRingEquivAddEquiv (pointStalkRingEquiv B S hS X x) _
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv :
+    Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F ≃+ Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F :=
+  Stacks.ModuleCat.extendScalarsRingEquivAddEquiv (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x) _
 
 /-- The additive comparison with the stalk before the extension of scalars is semilinear along
 `AlgebraicGeometry.Space.pointStalkRingEquiv`. -/
-theorem geometricModuleStalkAddEquiv_smul
-    (r : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-      (smallEtaleRingedTopos B S hS X).O.obj)
-    (z : Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F) :
-    geometricModuleStalkAddEquiv B S hS X x F (r • z) =
-      pointStalkRingEquiv B S hS X x r • geometricModuleStalkAddEquiv B S hS X x F z :=
-  ModuleCat.extendScalarsRingEquivAddEquiv_smul _ _ r z
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv_smul
+    (r : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+    (z : Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F (r • z) =
+      Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x r • Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F z :=
+  Stacks.ModuleCat.extendScalarsRingEquivAddEquiv_smul _ _ r z
 
 /-- The germ map `F(N) →+ F_x̄` attached to a small étale neighbourhood `N` of a geometric
 point `x̄`: a section of `F` over the chart of `N` is sent to its germ in the geometric stalk. -/
-noncomputable def geometricModuleStalkGerm (N : SmallEtaleNeighborhood x) :
-    F.val.obj (Opposite.op N.chart) →+ geometricModuleStalk B S hS X x F :=
-  (geometricModuleStalkAddEquiv B S hS X x F).toAddMonoidHom.comp
-    (Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) :
+    F.val.obj (Opposite.op N.chart) →+ Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F :=
+  (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).toAddMonoidHom.comp
+    (Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩)
 
 /-- The geometric germ of a section is its germ in the stalk before the extension of scalars,
 read through `AlgebraicGeometry.Space.geometricModuleStalkAddEquiv`. -/
-theorem geometricModuleStalkGerm_apply (N : SmallEtaleNeighborhood x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_apply (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
     (s : F.val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X x F N s =
-      geometricModuleStalkAddEquiv B S hS X x F
-        (Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj x X.property)
-          (smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ s) :=
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s =
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F
+        (Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ s) :=
   rfl
 
 /-- The germ of `r • s` is the germ of the regular function `r` acting on the germ of `s`: the
 germ map is semilinear along `AlgebraicGeometry.Space.etaleLocalRingGerm`. -/
-theorem geometricModuleStalkGerm_smul (N : SmallEtaleNeighborhood x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_smul (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
     (r : ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj
       (Opposite.op N.chart))
     (s : F.val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X x F N (r • s) =
-      etaleLocalRingGerm B S hS X.obj x (Opposite.op N) r •
-        geometricModuleStalkGerm B S hS X x F N s := by
-  refine ((congrArg (geometricModuleStalkAddEquiv B S hS X x F)
-      (Stacks.moduleStalkLargeGerm_smul (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ r s)).trans
-    (geometricModuleStalkAddEquiv_smul B S hS X x F _ _)).trans ?_
-  exact congrArg (fun c => c • geometricModuleStalkGerm B S hS X x F N s)
-    (pointStalkRingEquiv_germ_neighborhood B S hS X x N r)
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N (r • s) =
+      Stacks.AlgebraicGeometry.Space.etaleLocalRingGerm B S hS X.obj x (Opposite.op N) r •
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s := by
+  refine ((congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F)
+      (Stacks.moduleStalkLargeGerm_smul (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ r s)).trans
+    (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv_smul B S hS X x F _ _)).trans ?_
+  exact congrArg (fun c => c • Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s)
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_germ_neighborhood B S hS X x N r)
 
 /-- The germ maps are compatible with restriction to a smaller neighbourhood. -/
-theorem geometricModuleStalkGerm_map {N M : SmallEtaleNeighborhood x} (f : M ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_map {N M : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x} (f : M ⟶ N)
     (s : F.val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X x F M (F.val.map f.hom.op s) =
-      geometricModuleStalkGerm B S hS X x F N s :=
-  congrArg (geometricModuleStalkAddEquiv B S hS X x F)
-    ((Stacks.moduleStalkLargeGerm_w (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F f.hom ⟨M.point, M.point_comp⟩ s).trans
-      (congrArg (fun z => Stacks.moduleStalkLargeGerm (etaleSitePoint B S hS X.obj x X.property)
-        (smallEtaleRingedTopos B S hS X).O F N.chart z s) (Subtype.ext f.point_comp)))
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F M (F.val.map f.hom.op s) =
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s :=
+  congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F)
+    ((Stacks.moduleStalkLargeGerm_w (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F f.hom ⟨M.point, M.point_comp⟩ s).trans
+      (congrArg (fun z => Stacks.moduleStalkLargeGerm (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F N.chart z s) (Subtype.ext f.point_comp)))
 
 /-- Every element of the geometric stalk is the germ of a section over some small étale
 neighbourhood. -/
-theorem geometricModuleStalkGerm_jointly_surjective (z : geometricModuleStalk B S hS X x F) :
-    ∃ (N : SmallEtaleNeighborhood x) (s : F.val.obj (Opposite.op N.chart)),
-      geometricModuleStalkGerm B S hS X x F N s = z := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective (z : Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F) :
+    ∃ (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) (s : F.val.obj (Opposite.op N.chart)),
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s = z := by
   obtain ⟨V, y, s, hs⟩ := Stacks.moduleStalkLargeGerm_jointly_surjective
-    (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O F
-    ((geometricModuleStalkAddEquiv B S hS X x F).symm z)
-  exact ⟨⟨V, y.val, y.property⟩, s, (congrArg (geometricModuleStalkAddEquiv B S hS X x F) hs).trans
-    ((geometricModuleStalkAddEquiv B S hS X x F).apply_symm_apply z)⟩
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F
+    ((Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).symm z)
+  exact ⟨⟨V, y.val, y.property⟩, s, (congrArg (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F) hs).trans
+    ((Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).apply_symm_apply z)⟩
 
 /-- Two sections over the same neighbourhood have the same germ exactly when they agree after
 restriction to some smaller neighbourhood. -/
-theorem geometricModuleStalkGerm_eq_iff (N : SmallEtaleNeighborhood x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_iff (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
     (s t : F.val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X x F N s = geometricModuleStalkGerm B S hS X x F N t ↔
-      ∃ (M : SmallEtaleNeighborhood x) (f : M ⟶ N),
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s = Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N t ↔
+      ∃ (M : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) (f : M ⟶ N),
         F.val.map f.hom.op s = F.val.map f.hom.op t := by
-  refine Iff.trans (geometricModuleStalkAddEquiv B S hS X x F).injective.eq_iff
-    ((Stacks.moduleStalkLargeGerm_eq_iff (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ s t).trans ?_)
+  refine Iff.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkAddEquiv B S hS X x F).injective.eq_iff
+    ((Stacks.moduleStalkLargeGerm_eq_iff (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F N.chart ⟨N.point, N.point_comp⟩ s t).trans ?_)
   constructor
   · rintro ⟨V, f, y, hy, heq⟩
     exact ⟨⟨V, y.val, y.property⟩, ⟨f, congrArg Subtype.val hy⟩, heq⟩
@@ -353,24 +353,24 @@ theorem geometricModuleStalkGerm_eq_iff (N : SmallEtaleNeighborhood x)
     exact ⟨M.chart, f.hom, ⟨M.point, M.point_comp⟩, Subtype.ext f.point_comp, heq⟩
 
 /-- A section has zero germ exactly when it restricts to zero on some smaller neighbourhood. -/
-theorem geometricModuleStalkGerm_eq_zero_iff (N : SmallEtaleNeighborhood x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_zero_iff (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
     (s : F.val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X x F N s = 0 ↔
-      ∃ (M : SmallEtaleNeighborhood x) (f : M ⟶ N), F.val.map f.hom.op s = 0 := by
-  have hzero : ∀ (M : SmallEtaleNeighborhood x) (f : M ⟶ N),
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s = 0 ↔
+      ∃ (M : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) (f : M ⟶ N), F.val.map f.hom.op s = 0 := by
+  have hzero : ∀ (M : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) (f : M ⟶ N),
       F.val.map f.hom.op (0 : F.val.obj (Opposite.op N.chart)) = 0 :=
     fun M f => map_zero (ConcreteCategory.hom (F.val.map f.hom.op))
-  simpa [hzero] using geometricModuleStalkGerm_eq_iff B S hS X x F N s 0
+  simpa [hzero] using Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_iff B S hS X x F N s 0
 
 /-- The geometric stalk is nonzero exactly when some section over some small étale
 neighbourhood has nonzero germ. -/
-theorem nontrivial_geometricModuleStalk_iff :
-    Nontrivial (geometricModuleStalk B S hS X x F) ↔
-      ∃ (N : SmallEtaleNeighborhood x) (s : F.val.obj (Opposite.op N.chart)),
-        geometricModuleStalkGerm B S hS X x F N s ≠ 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nontrivial_geometricModuleStalk_iff :
+    Nontrivial (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F) ↔
+      ∃ (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) (s : F.val.obj (Opposite.op N.chart)),
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X x F N s ≠ 0 := by
   refine ⟨fun _ => ?_, fun ⟨N, s, hs⟩ => ⟨_, 0, hs⟩⟩
-  obtain ⟨z, hz⟩ := exists_ne (0 : geometricModuleStalk B S hS X x F)
-  obtain ⟨N, s, rfl⟩ := geometricModuleStalkGerm_jointly_surjective B S hS X x F z
+  obtain ⟨z, hz⟩ := exists_ne (0 : Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F)
+  obtain ⟨N, s, rfl⟩ := Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_jointly_surjective B S hS X x F z
   exact ⟨N, s, hz⟩
 
 end Germs
@@ -379,45 +379,45 @@ end Germs
 
 section EtalePullback
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-  (y : GeometricPoint B S hS X.obj) (G : Modules.{u, m} B S hS Y.obj Y.property)
-  (N : SmallEtaleNeighborhood y)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsEtale B S hS f.hom)
+  (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Y.obj Y.property)
+  (N : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood y)
 
 /-- Two sections of an étale pullback have the same germ at a geometric point of the source
 exactly when they have the same germ at its image: the sections are the same, and
 postcomposition with an étale morphism is initial on small étale neighbourhoods. -/
-theorem geometricModuleStalkGerm_etaleModulePullback_eq_iff
-    (s t : ((etaleModulePullback B S hS f hf).obj G).val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X y ((etaleModulePullback B S hS f hf).obj G) N s =
-        geometricModuleStalkGerm B S hS X y ((etaleModulePullback B S hS f hf).obj G) N t ↔
-      geometricModuleStalkGerm B S hS Y (geometricPointMap f.hom y) G
-          ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s =
-        geometricModuleStalkGerm B S hS Y (geometricPointMap f.hom y) G
-          ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) t := by
-  let : IsCofiltered (SmallEtaleNeighborhood y) :=
-    isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property y
-  let : IsCofiltered (SmallEtaleNeighborhood (geometricPointMap f.hom y)) :=
-    isCofiltered_smallEtaleNeighborhood B S hS Y.obj Y.property (geometricPointMap f.hom y)
-  let T := (SmallEtaleNeighborhood.postcomp B S hS f hf y).op
-  let D := SmallEtaleNeighborhood.sections (x := geometricPointMap f.hom y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_etaleModulePullback_eq_iff
+    (s t : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G).val.obj (Opposite.op N.chart)) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X y ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) N s =
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X y ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) N t ↔
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G
+          ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s =
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G
+          ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) t := by
+  let : IsCofiltered (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood y) :=
+    Stacks.AlgebraicGeometry.Space.isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property y
+  let : IsCofiltered (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y)) :=
+    Stacks.AlgebraicGeometry.Space.isCofiltered_smallEtaleNeighborhood B S hS Y.obj Y.property (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y)
+  let T := (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).op
+  let D := Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.sections (x := Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y)
     (G.val.presheaf ⋙ forget AddCommGrpCat.{m})
-  have hbij := bijective_colimitTypePrecomp_smallEtaleNeighborhoodPostcomp B S hS f hf y
+  have hbij := Stacks.AlgebraicGeometry.Space.bijective_colimitTypePrecomp_smallEtaleNeighborhoodPostcomp B S hS f hf y
     (G.val.presheaf ⋙ forget AddCommGrpCat.{m})
-  refine Iff.trans (geometricModuleStalkGerm_eq_iff B S hS X y _ N s t)
-    (Iff.trans ?_ (geometricModuleStalkGerm_eq_iff B S hS Y (geometricPointMap f.hom y) G
-      ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s t).symm)
+  refine Iff.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_iff B S hS X y _ N s t)
+    (Iff.trans ?_ (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_eq_iff B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G
+      ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s t).symm)
   have h : (T ⋙ D).ιColimitType (Opposite.op N) s = (T ⋙ D).ιColimitType (Opposite.op N) t ↔
-      D.ιColimitType (Opposite.op ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) s =
-        D.ιColimitType (Opposite.op ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) t :=
+      D.ιColimitType (Opposite.op ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) s =
+        D.ιColimitType (Opposite.op ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) t :=
     hbij.1.eq_iff.symm
-  have key : (∃ (k : (SmallEtaleNeighborhood y)ᵒᵖ) (g : Opposite.op N ⟶ k),
+  have key : (∃ (k : (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood y)ᵒᵖ) (g : Opposite.op N ⟶ k),
         (T ⋙ D).map g s = (T ⋙ D).map g t) ↔
-      ∃ (k : (SmallEtaleNeighborhood (geometricPointMap f.hom y))ᵒᵖ)
-        (g : Opposite.op ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) ⟶ k),
+      ∃ (k : (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y))ᵒᵖ)
+        (g : Opposite.op ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) ⟶ k),
         D.map g s = D.map g t :=
     (Functor.ιColimitType_eq_iff_of_isFiltered' (F := T ⋙ D) (j := Opposite.op N) s t).symm.trans
       (h.trans (Functor.ιColimitType_eq_iff_of_isFiltered' (F := D)
-        (j := Opposite.op ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) s t))
+        (j := Opposite.op ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N)) s t))
   constructor
   · rintro ⟨M, g, hg⟩
     obtain ⟨W, k, hk⟩ := key.mp ⟨Opposite.op M, g.op, hg⟩
@@ -428,32 +428,32 @@ theorem geometricModuleStalkGerm_etaleModulePullback_eq_iff
 
 /-- A section of an étale pullback has zero germ at a geometric point of the source exactly
 when it has zero germ at the image point. -/
-theorem geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff
-    (s : ((etaleModulePullback B S hS f hf).obj G).val.obj (Opposite.op N.chart)) :
-    geometricModuleStalkGerm B S hS X y ((etaleModulePullback B S hS f hf).obj G) N s = 0 ↔
-      geometricModuleStalkGerm B S hS Y (geometricPointMap f.hom y) G
-        ((SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff
+    (s : ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G).val.obj (Opposite.op N.chart)) :
+    Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS X y ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G) N s = 0 ↔
+      Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G
+        ((Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj N) s = 0 :=
   Iff.trans ⟨fun h => h.trans (map_zero _).symm, fun h => h.trans (map_zero _)⟩
-    (Iff.trans (geometricModuleStalkGerm_etaleModulePullback_eq_iff B S hS f hf y G N s 0)
+    (Iff.trans (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_etaleModulePullback_eq_iff B S hS f hf y G N s 0)
       ⟨fun h => h.trans (map_zero _), fun h => h.trans (map_zero _).symm⟩)
 
 /-- The stalk of an étale pullback at a geometric point of the source is nonzero exactly when
 the stalk of the original module at the image point is. -/
-theorem nontrivial_geometricModuleStalk_etaleModulePullback_iff :
-    Nontrivial (geometricModuleStalk B S hS X y ((etaleModulePullback B S hS f hf).obj G)) ↔
-      Nontrivial (geometricModuleStalk B S hS Y (geometricPointMap f.hom y) G) := by
-  have := SmallEtaleNeighborhood.initial_postcomp B S hS f hf y
-  rw [nontrivial_geometricModuleStalk_iff, nontrivial_geometricModuleStalk_iff]
+theorem _root_.Stacks.AlgebraicGeometry.Space.nontrivial_geometricModuleStalk_etaleModulePullback_iff :
+    Nontrivial (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS f hf).obj G)) ↔
+      Nontrivial (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G) := by
+  have := Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.initial_postcomp B S hS f hf y
+  rw [Stacks.AlgebraicGeometry.Space.nontrivial_geometricModuleStalk_iff, Stacks.AlgebraicGeometry.Space.nontrivial_geometricModuleStalk_iff]
   constructor
   · rintro ⟨M, s, hs⟩
-    exact ⟨(SmallEtaleNeighborhood.postcomp B S hS f hf y).obj M, s, fun h => hs
-      ((geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff B S hS f hf y G M s).mpr h)⟩
+    exact ⟨(Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y).obj M, s, fun h => hs
+      ((Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff B S hS f hf y G M s).mpr h)⟩
   · rintro ⟨W, s, hs⟩
     obtain ⟨A⟩ := (inferInstance :
-      Nonempty (CostructuredArrow (SmallEtaleNeighborhood.postcomp B S hS f hf y) W))
+      Nonempty (CostructuredArrow (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.postcomp B S hS f hf y) W))
     refine ⟨A.left, G.val.map A.hom.hom.op s, fun h => hs ?_⟩
-    rw [← geometricModuleStalkGerm_map B S hS Y (geometricPointMap f.hom y) G A.hom s]
-    exact (geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff B S hS f hf y G A.left
+    rw [← Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_map B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom y) G A.hom s]
+    exact (Stacks.AlgebraicGeometry.Space.geometricModuleStalkGerm_etaleModulePullback_eq_zero_iff B S hS f hf y G A.left
       (G.val.map A.hom.hom.op s)).mp h
 
 end EtalePullback

@@ -90,8 +90,8 @@ namespace Stacks.EtaleCohomology
 this is `CategoryTheory.Functor.iterate_add` at `m = 1`, after `n + 1 + 1` is rewritten as
 `1 + (n + 1)`. -/
 public theorem functorIterate_succ_comp {C : Type*} [Category* C] (Z : C ⥤ C) (n : ℕ) :
-    Z.iterate (n + 1 + 1) = Z ⋙ Z.iterate (n + 1) := by
-  rw [show n + 1 + 1 = 1 + (n + 1) from by omega, Z.iterate_add]
+    (CategoryTheory.Functor.iterate Z (n + 1 + 1)) = Z ⋙ (CategoryTheory.Functor.iterate Z (n + 1)) := by
+  rw [show n + 1 + 1 = 1 + (n + 1) from by omega, (CategoryTheory.Functor.iterate_add Z)]
   rfl
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
@@ -221,7 +221,7 @@ hypothesis and by the identification `T ⋙ T^{n+1} = T^{n+2}` of
 `Stacks.EtaleCohomology.functorIterate_succ_comp`. -/
 public def cechSheafIterateIso [IsFinite f] : (n : ℕ) →
     (smallEtalePullbackAb (cechProjection f n) ⋙ smallEtalePushforwardAb (cechProjection f n) ≅
-      (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)).iterate (n + 1))
+      (CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f) (smallEtalePushforwardAb f)) (n + 1)))
   | 0 => cechSheafAugIso f
   | n + 1 =>
     cechSheafIterateStepIso f n ≪≫
@@ -238,8 +238,8 @@ public def cechSheafIterateObjIso [IsFinite f] (n : ℕ)
     (F : Sheaf (smallEtaleTopology Y) Ab.{u + 1}) :
     (smallEtalePushforwardAb (cechProjection f n)).obj
         ((smallEtalePullbackAb (cechProjection f n)).obj F) ≅
-      ((Stacks.Cobar.mnd (smallEtalePullbackAb f)
-        (smallEtalePushforwardAb f)).iterate (n + 1)).obj F :=
+      ((CategoryTheory.Functor.iterate (Stacks.Cobar.mnd (smallEtalePullbackAb f)
+        (smallEtalePushforwardAb f)) (n + 1))).obj F :=
   (cechSheafIterateIso f n).app F
 
 /-- **The augmentations agree.** At `n = 0` the isomorphism

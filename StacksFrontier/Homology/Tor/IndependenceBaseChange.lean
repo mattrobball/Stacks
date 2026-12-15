@@ -13,6 +13,7 @@ public import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.Algebra.Homology.Embedding.ExtendMap
 public import StacksFrontier.Homology.TensorComplex.TensorUnitIso
 
+namespace Stacks
 @[expose] public noncomputable section
 
 set_option maxRecDepth 4096
@@ -65,10 +66,11 @@ between two localizations of the same category is proved once, abstractly.
 * [The Stacks Project, Tag 065Z](https://stacks.math.columbia.edu/tag/065Z)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uB uRp uAp v w
 
@@ -857,3 +859,4 @@ end Main
 end RingTheory.TorIndependence
 
 end
+end Stacks

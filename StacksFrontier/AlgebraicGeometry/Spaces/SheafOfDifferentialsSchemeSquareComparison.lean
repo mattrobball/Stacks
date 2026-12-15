@@ -78,24 +78,27 @@ are `local irreducible` for the rest of the file. Everything on the chart side i
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Applying a threefold composite of morphisms of `𝒪_X`-modules on sections. -/
-theorem comp3_app_apply {X : Scheme.{u}} {M N P Q : X.Modules} (f : M ⟶ N) (g : N ⟶ P)
+theorem comp3_app_apply {X : AlgebraicGeometry.Scheme.{u}} {M N P Q : X.Modules} (f : M ⟶ N) (g : N ⟶ P)
     (h : P ⟶ Q) (W : X.Opens) (x : Γ(M, W)) :
-    Hom.app (f ≫ g ≫ h) W x = Hom.app h W (Hom.app g W (Hom.app f W x)) := rfl
+    AlgebraicGeometry.Scheme.Modules.Hom.app (f ≫ g ≫ h) W x = AlgebraicGeometry.Scheme.Modules.Hom.app h W (AlgebraicGeometry.Scheme.Modules.Hom.app g W (AlgebraicGeometry.Scheme.Modules.Hom.app f W x)) := rfl
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- The sections action of `restrictModuleBaseChangeIso` on an element.  This is
 `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso_hom_app_app` read on a section. -/
@@ -103,28 +106,29 @@ theorem restrictModuleBaseChangeIso_hom_app_app_apply {X Y : B.Scheme} (a : X �
     (M : SheafOfModules.{u} (structureSheaf B X.obj X.property)) (V : Y.obj.Opens)
     (x : Γ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
       restrictModule B Y.obj Y.property).obj M, V)) :
-    Scheme.Modules.Hom.app ((restrictModuleBaseChangeIso B a).hom.app M) V x =
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((restrictModuleBaseChangeIso B a).hom.app M) V x =
       M.val.presheaf.map ((baseChangeOpensIso B a).hom.app V).op x := rfl
 
 /-- The sections action of restriction to the small Zariski site on a morphism. -/
 theorem restrictModule_map_app_apply
     {M N : SheafOfModules.{u} (structureSheaf B X hX)} (h : M ⟶ N) (W : X.Opens)
     (x : Γ((restrictModule B X hX).obj M, W)) :
-    Scheme.Modules.Hom.app ((restrictModule B X hX).map h) W x =
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((restrictModule B X hX).map h) W x =
       h.val.app (op ((opensToSmallEtale B X hX).obj W)) x := rfl
 
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sections action of `representedModuleRestriction` on a morphism. -/
 theorem representedModuleRestriction_map_val_app_apply (T : BigFppfOver B S hS)
     {M N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T)} (h : M ⟶ N)
-    (A : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (A : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ)
     (x : ((representedModuleRestriction B S hS T).obj M).val.obj A) :
     ((representedModuleRestriction B S hS T).map h).val.app A x =
@@ -133,7 +137,7 @@ theorem representedModuleRestriction_map_val_app_apply (T : BigFppfOver B S hS)
 /-- The sections action of `representedModuleRestriction` on a restriction map. -/
 theorem representedModuleRestriction_obj_val_map_apply (T : BigFppfOver B S hS)
     (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-    {A₁ A₂ : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    {A₁ A₂ : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ} (i : A₁ ⟶ A₂)
     (x : ((representedModuleRestriction B S hS T).obj M).val.obj A₁) :
     ((representedModuleRestriction B S hS T).obj M).val.map i x =
@@ -143,7 +147,7 @@ theorem representedModuleRestriction_obj_val_map_apply (T : BigFppfOver B S hS)
 underlying presheaf of abelian groups. -/
 theorem representedModuleRestriction_obj_val_presheaf_map_apply (T : BigFppfOver B S hS)
     (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
-    {A₁ A₂ : (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    {A₁ A₂ : (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)ᵒᵖ} (i : A₁ ⟶ A₂)
     (x : ((representedModuleRestriction B S hS T).obj M).val.obj A₁) :
     ((representedModuleRestriction B S hS T).obj M).val.presheaf.map i x =
@@ -157,16 +161,16 @@ a `SheafOfModules.pushforward`. -/
 theorem restrictModule_pushforward_map_app_apply (T : BigFppfOver B S hS)
     {M N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T)} (h : M ⟶ N)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
       ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS T)).obj M), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
             ((SheafOfModules.pushforward.{u}
               (representedStructureMapInverse B S hS T)).map h)) W x =
       h.val.app (op ((representedSmallEtaleEquivalence B S hS T).inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj W))) x := rfl
 
 /-- The identification of the base change of an open of the scheme `T` with the preimage open,
@@ -174,17 +178,17 @@ read on the small étale site of `yoneda.obj T'`. -/
 def representedOpensComparison {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
     (representedSmallEtaleEquivalence B S hS T').inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj
           ((TopologicalSpace.Opens.map
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+            (SmallEtale.schemeHom
               (associatedBigEtaleSite B) g.left).base).obj V)) ⟶
       (representedSmallEtaleEquivalence B S hS T').inverse.obj
         ((representedSchemeBaseChange B S hS g).obj
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj V)) :=
   (representedSmallEtaleEquivalence B S hS T').inverse.map
-    ((_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso
+    ((SmallEtale.baseChangeOpensIso
       (associatedBigEtaleSite B) g.left).hom.app V)
 
 /-- **The comparison of the two composite restrictions, read on a module of the small étale site
@@ -195,13 +199,13 @@ theorem restrictModuleBaseChange_representedModuleRestriction_app_apply
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (M : SheafOfModules.{u} (representedStructureRingSheaf B S hS T'))
     (V : ((BigFppfOver.toScheme B S hS).obj T).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS T') ⋙
           SheafOfModules.pushforward.{u}
             (representedSchemeStructureMapRing B S hS g)).obj M), V)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModuleBaseChangeIso
           (associatedBigEtaleSite B) g.left).hom.app
           ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS T')).obj M)) V x =
       M.val.map (representedOpensComparison B S hS g V).op x := rfl
@@ -220,7 +224,7 @@ def representedSquareMiddleScheme :
 /-- **The middle factor on sections, before the inverse route is expanded.** -/
 theorem representedSquareMiddleScheme_app_val_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (y : ((SheafOfModules.pushforward.{u}
       (representedSquareSharpInverse B S hS k hk)).obj C).val.obj (op T)) :
@@ -245,7 +249,7 @@ def representedSquareMiddleNat :
 the two routes round the square. -/
 theorem representedSquareMiddleNat_app_val_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (y : ((SheafOfModules.pushforward.{u}
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ⋙
@@ -262,18 +266,18 @@ the small étale site of `yoneda.obj U'`, followed by the comparison of the two 
 square. -/
 def representedSquareOpensNat (W : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     (representedSmallEtaleEquivalence B S hS U').inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
           ((TopologicalSpace.Opens.map
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+            (SmallEtale.schemeHom
               (associatedBigEtaleSite B) k.left).base).obj W)) ⟶
       (smallBaseChange B S hS (representedSpaceMap B S hS k) hk).obj
         ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)) :=
   representedOpensComparison B S hS k W ≫
     (representedSquareInverseNat B S hS k hk).app
-      ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+      ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)
 
 /-- Restriction along `AlgebraicGeometry.Space.representedSquareOpensNat` is restriction along
@@ -284,17 +288,17 @@ theorem representedSquareOpensNat_map_apply
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (v : C.val.obj (op ((smallBaseChange B S hS (representedSpaceMap B S hS k) hk).obj
       ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))))) :
     C.val.map (representedSquareOpensNat B S hS k hk W).op v =
       C.val.map (representedOpensComparison B S hS k W).op
         (C.val.map ((representedSquareInverseNat B S hS k hk).app
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op v) :=
   PresheafOfModules.map_comp_apply C.val _ _ v
 
 attribute [local irreducible] representedSmallEtaleEquivalence smallBaseChange
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale
+  SmallEtale.opensToSmallEtale
 
 /-- **The chart comparison of Stacks 03G2 (4) at a single module**, with the direct image of
 Stacks 03LU on the left and the concrete base-change direct image on the right. -/
@@ -321,23 +325,23 @@ site of `U` of the direct image along `k` of a module on the small étale site o
 the small Zariski site of `U'`. -/
 def representedSquareComparison
     (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
           ((modulePushforward B S hS (representedSpaceMap B S hS k)).obj C)) ⟶
-      (Scheme.Modules.pushforward
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pushforward
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U') U'.left.property).obj
           ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)) :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
       ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
         (representedSquareChartComparison B S hS k hk C)) ≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
         ((representedSquareMiddleNat B S hS k hk).app C) ≫
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
+      (SmallEtale.restrictModuleBaseChangeIso
         (associatedBigEtaleSite B) k.left).hom.app
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)
 
@@ -346,15 +350,15 @@ of the scheme `T`, on a morphism and on sections over an open. -/
 theorem restrictModule_representedModuleRestriction_map_app_apply (T : BigFppfOver B S hS)
     {M N : SheafOfModules.{u} (representedStructureRingSheaf B S hS T)} (h : M ⟶ N)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
       ((representedModuleRestriction B S hS T).obj M), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
           ((representedModuleRestriction B S hS T).map h)) W x =
       h.val.app (op ((representedSmallEtaleEquivalence B S hS T).inverse.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj W))) x := rfl
 
 /-- **The second factor of the comparison on sections**: restriction along the comparison of the
@@ -363,22 +367,22 @@ open `W` names. -/
 theorem representedSquareComparison_middle_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (z : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (z : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u}
             (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ⋙
           SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj C), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
           ((representedSquareMiddleNat B S hS k hk).app C)) W z =
       C.val.map ((representedSquareInverseNat B S hS k hk).app
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op z :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule_map_app_apply (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule_map_app_apply (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property _ W z).trans
     (representedSquareMiddleNat_app_val_app_apply B S hS k hk C
-      ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+      ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W) z)
 
 /-- The first factor of the comparison, under the restriction along the comparison of the two
@@ -389,22 +393,22 @@ theorem representedSquareComparison_chart_restrict_apply
     (h : M ⟶ (SheafOfModules.pushforward.{u}
       (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk)).obj C)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
       ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj M), W)) :
     C.val.map ((representedSquareInverseNat B S hS k hk).app
-        ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op
-        (Scheme.Modules.Hom.app
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
               ((SheafOfModules.pushforward.{u}
                 (representedStructureMapInverse B S hS U)).map h)) W x) =
       C.val.map ((representedSquareInverseNat B S hS k hk).app
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op
         (h.val.app (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))) x) :=
   congrArg (fun y ↦ C.val.map _ y)
     (restrictModule_pushforward_map_app_apply B S hS U h W x)
@@ -414,18 +418,18 @@ the object of the small étale site of `yoneda.obj U` which the open `W` names. 
 theorem representedSquareChartComparison_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
           ((modulePushforward B S hS (representedSpaceMap B S hS k)).obj C)), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
           ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
             (representedSquareChartComparison B S hS k hk C))) W x =
       (representedSquareChartComparison B S hS k hk C).val.app
         (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))) x :=
   restrictModule_pushforward_map_app_apply B S hS U
     (representedSquareChartComparison B S hS k hk C) W x
@@ -435,24 +439,24 @@ contributes.** -/
 theorem representedSquareChartComparison_restrict_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
           ((modulePushforward B S hS (representedSpaceMap B S hS k)).obj C)), W)) :
     C.val.map ((representedSquareInverseNat B S hS k hk).app
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op
-        (Scheme.Modules.Hom.app
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
             ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
               (representedSquareChartComparison B S hS k hk C))) W x) =
       C.val.map ((representedSquareInverseNat B S hS k hk).app
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op
         ((representedSquareChartComparison B S hS k hk C).val.app
           (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+            ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))) x) :=
   representedSquareComparison_chart_restrict_apply B S hS k hk C _ W x
 
@@ -462,25 +466,25 @@ names, followed by restriction along the comparison of the two routes round the 
 theorem representedSquareComparison_chart_middle_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
           ((modulePushforward B S hS (representedSpaceMap B S hS k)).obj C)), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
           ((representedSquareMiddleNat B S hS k hk).app C)) W
-        (Scheme.Modules.Hom.app
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
             ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
               (representedSquareChartComparison B S hS k hk C))) W x) =
       C.val.map ((representedSquareInverseNat B S hS k hk).app
-          ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+          ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W)).op
         ((representedSquareChartComparison B S hS k hk C).val.app
           (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+            ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))) x) :=
   (representedSquareComparison_middle_app_apply B S hS k hk C W _).trans
     (representedSquareChartComparison_restrict_apply B S hS k hk C W x)
@@ -490,17 +494,17 @@ they are restriction along `AlgebraicGeometry.Space.representedSquareOpensNat`. 
 theorem representedSquareComparison_middle_baseChange_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (y : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (y : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u}
             (smallBaseChangeSharp B S hS (representedSpaceMap B S hS k) hk) ⋙
           SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj C), W)) :
-    Scheme.Modules.Hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
+    AlgebraicGeometry.Scheme.Modules.Hom.app
+        ((SmallEtale.restrictModuleBaseChangeIso
             (associatedBigEtaleSite B) k.left).hom.app
           ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)) W
-        (Scheme.Modules.Hom.app
-          ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          ((SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
             ((representedSquareMiddleNat B S hS k hk).app C)) W y) =
       C.val.map (representedSquareOpensNat B S hS k hk W).op y :=
@@ -515,15 +519,15 @@ site of `yoneda.obj U` which `W` names, followed by restriction along
 theorem representedSquareComparison_app_apply
     (C : SheafOfModules.{u} (representedStructureRingSheaf B S hS U'))
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
-    (x : Γ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (x : Γ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).obj
           ((modulePushforward B S hS (representedSpaceMap B S hS k)).obj C)), W)) :
-    Scheme.Modules.Hom.app (representedSquareComparison B S hS k hk C) W x =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (representedSquareComparison B S hS k hk C) W x =
       C.val.map (representedSquareOpensNat B S hS k hk W).op
         ((representedSquareChartComparison B S hS k hk C).val.app
           (op ((representedSmallEtaleEquivalence B S hS U).inverse.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+            ((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj W))) x) :=
   ((Scheme.Modules.comp3_app_apply _ _ _ W x).trans
       (representedSquareComparison_middle_baseChange_app_apply B S hS k hk C W _)).trans
@@ -533,3 +537,4 @@ theorem representedSquareComparison_app_apply
 end AlgebraicGeometry.Space
 
 end
+end Stacks

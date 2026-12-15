@@ -93,9 +93,10 @@ homogeneous elements and extended by the direct-sum decomposition.
   [Tag 09LS](https://stacks.math.columbia.edu/tag/09LS) and
   [Tag 09LI](https://stacks.math.columbia.edu/tag/09LI).
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex DifferentialGradedModule
+open _root_.CategoryTheory CochainComplex.HomComplex DifferentialGradedModule
 
 namespace DifferentialGraded.Bimodule
 
@@ -654,10 +655,11 @@ def evalToDerivedCategoryNatTrans (T : Bimodule A B) :
 
 /-- The component of the localized comparison is the image under the localization of the
 component on the homotopy categories. -/
-theorem evalToDerivedCategoryNatTrans_app (T : Bimodule A B) (X : HomotopyCategory B) :
+theorem evalToDerivedCategoryNatTrans_app (T : Bimodule A B) (X : Stacks.DifferentialGradedModule.HomotopyCategory B) :
     (evalToDerivedCategoryNatTrans T).app X =
       (quasiIsomorphisms' A).Q.map ((evalHomotopyNatTrans T).app X) := rfl
 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

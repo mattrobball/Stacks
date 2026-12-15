@@ -32,7 +32,7 @@ universe u v w
 
 namespace Stacks.Discriminant
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- The adjugate identity puts each product of a generator with the determinant
 in the ideal of the original relations. -/

@@ -30,19 +30,21 @@ proof that it is the right one is in the modules that import this one.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The sheaf represented by an open subscheme -/
 
 section OpenSheaf
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf `h_V` on the small étale site of `S` represented by an open `V` of `S`. -/
 abbrev openSheaf (V : S.Opens) : Sheaf (SmallEtale.topology B S hS) (Type u) :=
@@ -120,20 +122,20 @@ end OpenSheaf
 
 /-- Two morphisms out of an open subscheme `A` of `X` agree as soon as they agree on `A ⊓ F i`
 for a family of opens `F i` covering `A`. -/
-theorem Scheme.homOfLE_ext {X Y : Scheme.{u}} {A : X.Opens} {ι : Type*} (F : ι → X.Opens)
+theorem Scheme.homOfLE_ext {X Y : AlgebraicGeometry.Scheme.{u}} {A : X.Opens} {ι : Type*} (F : ι → X.Opens)
     (hA : A ≤ ⨆ i, F i) (a b : A.toScheme ⟶ Y)
     (h : ∀ i, X.homOfLE (inf_le_left : A ⊓ F i ≤ A) ≫ a =
       X.homOfLE (inf_le_left : A ⊓ F i ≤ A) ≫ b) : a = b := by
-  refine hom_ext_of_forall a b fun p => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_forall a b fun p => ?_
   have hpA : A.ι p ∈ A := p.property
   have hp : A.ι p ∈ ⨆ i, F i := hA hpA
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 hp
   refine ⟨(X.homOfLE (inf_le_left : A ⊓ F i ≤ A)).opensRange, ?_, ?_⟩
-  · rw [Scheme.opensRange_homOfLE]
+  · rw [AlgebraicGeometry.Scheme.opensRange_homOfLE]
     change A.ι p ∈ A ⊓ F i
     exact ⟨hpA, hi⟩
   · rw [← cancel_epi (X.homOfLE (inf_le_left : A ⊓ F i ≤ A)).isoOpensRange.hom,
-      ← Category.assoc, ← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
+      ← Category.assoc, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     exact h i
 
 /-! ### The ring maps `φ_V` -/
@@ -148,7 +150,7 @@ variable {B : BigEtaleSite.{u}} {X Y : B.Scheme}
 theorem isSubterminal_inverseImage_openSheaf (V : Y.obj.Opens) :
     IsSubterminal (g.toToposHom.inverseImage.obj (openSheaf B Y.obj Y.property V)) :=
   let := g.toToposHom.preservesFiniteLimits
-  (isSubterminal_openSheaf B Y.obj Y.property V).map Limits.terminalIsTerminal _
+  (CategoryTheory.IsSubterminal.map (isSubterminal_openSheaf B Y.obj Y.property V)) Limits.terminalIsTerminal _
 
 /-- An open `W` of the source with `g⁻¹h_V ≅ h_W` (in the spelling `openSheaf`) is
 `AlgebraicGeometry.inverseImageOpen`. -/
@@ -276,8 +278,8 @@ naturality of `φ`. -/
 theorem homOfLE_openSchemeHom {V V' : Y.obj.affineOpens} (h : (V' : Y.obj.Opens) ≤ V) :
     X.obj.homOfLE (inverseImageOpen_mono g h) ≫ openSchemeHom g V =
       openSchemeHom g V' ≫ Y.obj.homOfLE h := by
-  refine ext_of_isAffine ?_
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, openSchemeHom_appTop, openSchemeHom_appTop]
+  refine AlgebraicGeometry.ext_of_isAffine ?_
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, openSchemeHom_appTop, openSchemeHom_appTop]
   ext b
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom]
   exact openRingHom_naturality g h b
@@ -287,7 +289,7 @@ theorem homOfLE_openSchemeHom {V V' : Y.obj.affineOpens} (h : (V' : Y.obj.Opens)
 theorem homOfLE_openSchemeHom_ι {V V' : Y.obj.affineOpens} (h : (V' : Y.obj.Opens) ≤ V) :
     X.obj.homOfLE (inverseImageOpen_mono g h) ≫ openSchemeHom g V ≫ (V : Y.obj.Opens).ι =
       openSchemeHom g V' ≫ (V' : Y.obj.Opens).ι := by
-  rw [← Category.assoc, homOfLE_openSchemeHom g h, Category.assoc, Scheme.homOfLE_ι]
+  rw [← Category.assoc, homOfLE_openSchemeHom g h, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- The `f_V`, followed by the inclusions of the `V`, agree on the overlaps of the `W_V`. -/
 theorem openSchemeHom_compat (V₁ V₂ : Y.obj.affineOpens) :
@@ -317,7 +319,7 @@ theorem openSchemeHom_compat (V₁ V₂ : Y.obj.affineOpens) :
       X.obj.homOfLE inf_le_right ≫ openSchemeHom g V'' ≫ (V'' : Y.obj.Opens).ι := by
     intro V hW h
     rw [← homOfLE_openSchemeHom_ι g h]
-    simp only [← Category.assoc, Scheme.homOfLE_homOfLE]
+    simp only [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   exact (side _ h₁).trans (side _ h₂).symm
 
 /-- **The `f_V` glue to exactly one morphism of schemes `X ⟶ Y`.** -/
@@ -326,7 +328,7 @@ theorem existsUnique_glueHom :
       (inverseImageOpen B X Y g V).ι ≫ B.inclusion.map a =
         openSchemeHom g V ≫ (V : Y.obj.Opens).ι :=
   existsUnique_schemeHom_of_forall_iso_inverseImage_openRepresentableSheaf B X Y g
-    (fun V : Y.obj.affineOpens => (V : Y.obj.Opens)) (iSup_affineOpens_eq_top Y.obj)
+    (fun V : Y.obj.affineOpens => (V : Y.obj.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top Y.obj)
     (fun V => inverseImageOpen B X Y g V) (fun V => nonempty_iso_inverseImageOpen B X Y g V)
     (fun V => openSchemeHom g V ≫ (V : Y.obj.Opens).ι) (openSchemeHom_compat g)
 
@@ -346,10 +348,10 @@ theorem inverseImageOpen_le_preimage (V : Y.obj.affineOpens) :
     inverseImageOpen B X Y g V ≤ (B.inclusion.map (glueHom g)) ⁻¹ᵁ (V : Y.obj.Opens) := by
   intro x hx
   obtain ⟨y, rfl⟩ : x ∈ Set.range (inverseImageOpen B X Y g V).ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hx
   have h := congrArg (fun m => m y) (glueHom_spec g V)
-  simp only [Scheme.Hom.comp_apply] at h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
   change B.inclusion.map (glueHom g) ((inverseImageOpen B X Y g V).ι y) ∈ (V : Y.obj.Opens)
   rw [h]
   exact (openSchemeHom g V y).property
@@ -359,3 +361,4 @@ end RingMap
 end AlgebraicGeometry
 
 end
+end Stacks

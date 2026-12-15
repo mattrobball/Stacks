@@ -236,7 +236,7 @@ namespace Module.Flat
 
 /-- If `B` and `S'` are both `T`-compatible `R`-algebras over a tower `R → B → T` and
 `R → T → S'`, then `R → B → S'` is a tower. -/
-private theorem isScalarTower_of_tower_through {R B S' : Type*} (T : Type*) [CommRing R]
+private theorem _root_.Stacks.Module.Flat.isScalarTower_of_tower_through {R B S' : Type*} (T : Type*) [CommRing R]
     [CommRing B] [CommRing T] [CommRing S'] [Algebra R B] [Algebra R T] [Algebra B T]
     [Algebra R S'] [Algebra B S'] [Algebra T S'] [IsScalarTower R B T] [IsScalarTower R T S']
     [IsScalarTower B T S'] : IsScalarTower R B S' :=
@@ -264,7 +264,7 @@ arbitrary commutative square; the rest are dropped. \"`S'` is a localization of 
 `IsLocalization W S'` over an abstract pushout `Algebra.IsPushout R S R' T`, as in the siblings
 00P4 and 00RJ, and `M' = S' ⊗_S M` is `IsBaseChange S' f`, as in 00MO. Parts (3) and (4) are the
 instance `M := S`, `M' := S'` and are not separate declarations. See the module docstring."]
-public theorem baseChange_and_of_flat_baseChange_of_isPushout_of_isLocalization
+public theorem _root_.Stacks.Module.Flat.baseChange_and_of_flat_baseChange_of_isPushout_of_isLocalization
     (R : Type*) {S R' T S' M M' : Type*}
     [CommRing R] [CommRing S] [CommRing R'] [CommRing T] [CommRing S']
     [Algebra R S] [Algebra R R'] [Algebra R T] [Algebra S T] [Algebra R' T]
@@ -287,7 +287,7 @@ public theorem baseChange_and_of_flat_baseChange_of_isPushout_of_isLocalization
     have : Module.Flat R' (T ⊗[S] M) :=
       Module.Flat.of_linearEquiv (Algebra.IsPushout.cancelBaseChange R R' S T M)
     have : Module.Flat R' (S' ⊗[T] (T ⊗[S] M)) :=
-      Module.Flat.tensorProduct_of_flat_left (A := R') (C := T) (D := S') (P := T ⊗[S] M)
+      Stacks.Module.Flat.tensorProduct_of_flat_left (A := R') (C := T) (D := S') (P := T ⊗[S] M)
     exact Module.Flat.of_linearEquiv
       ((AlgebraTensorModule.cancelBaseChange S T S' S' M ≪≫ₗ hf.equiv).restrictScalars R').symm
   · -- Part (2). `S'` is flat over `S`, hence faithfully flat: this is part (3) for the reflected
@@ -299,12 +299,12 @@ public theorem baseChange_and_of_flat_baseChange_of_isPushout_of_isLocalization
     -- through either leg.
     let _ : Algebra R S' := ((algebraMap T S').comp (algebraMap R T)).toAlgebra
     have : IsScalarTower R T S' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    have : IsScalarTower R S S' := isScalarTower_of_tower_through T
-    have : IsScalarTower R R' S' := isScalarTower_of_tower_through T
+    have : IsScalarTower R S S' := Stacks.Module.Flat.isScalarTower_of_tower_through T
+    have : IsScalarTower R R' S' := Stacks.Module.Flat.isScalarTower_of_tower_through T
     -- `S' ⊗_S M ≅ M'` is flat over `R`, and flatness descends along the faithfully flat `S → S'`.
     have : Module.Flat R' (S' ⊗[S] M) := Module.Flat.of_linearEquiv (hf.equiv.restrictScalars R')
     have : Module.Flat R (S' ⊗[S] M) := Module.Flat.trans R R' _
-    exact Module.Flat.of_tensorProduct_of_faithfullyFlat (A := R) (C := S) (D := S') (P := M)
+    exact Stacks.Module.Flat.of_tensorProduct_of_faithfullyFlat (A := R) (C := S) (D := S') (P := M)
 
 end Module.Flat
 
@@ -484,7 +484,7 @@ an `R`-module and let `f : M →ₗ[R] N` exhibit `N` as the base change of `M` 
 @[stacks 051L "The source's `M ⊗_R S` is an arbitrary base change `f : M →ₗ[R] N` with
 `IsBaseChange S f`, which specialises to it by `TensorProduct.isBaseChange`; injectivity of the
 ring map is injectivity of `algebraMap R S`. See the module docstring."]
-public theorem of_flat_baseChange_of_injective {R : Type*} [CommRing R] [IsArtinianRing R]
+public theorem _root_.Stacks.Module.Flat.of_flat_baseChange_of_injective {R : Type*} [CommRing R] [IsArtinianRing R]
     (S : Type*) [CommRing S] [Algebra R S] {M : Type*} [AddCommGroup M] [Module R M]
     (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     [Module.Flat S N] {f : M →ₗ[R] N} (hf : IsBaseChange S f)

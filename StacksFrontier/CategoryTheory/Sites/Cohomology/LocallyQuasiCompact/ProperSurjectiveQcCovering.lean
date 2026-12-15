@@ -46,6 +46,7 @@ qc covering.
   framework but are not strictly needed for this implication.
 -/
 
+namespace Stacks
 open Set Topology
 
 -- Main Definition(s)
@@ -93,3 +94,4 @@ theorem isQcCovering_iff_single {X Y : Type*}
   · obtain ⟨E, hEc, hnhds⟩ := h y
     refine ⟨1, fun _ => E, fun _ => hEc, ?_⟩
     rwa [iUnion_const]
+end Stacks

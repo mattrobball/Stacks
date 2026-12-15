@@ -22,9 +22,10 @@ Cohen--Macaulay, that is, all of those localizations have depth equal to their K
 * [Stacks Project, Tag 0DW8](https://stacks.math.columbia.edu/tag/0DW8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -89,3 +90,4 @@ public theorem IsGorensteinRing.isCohenMacaulayRing (A : Type u) [CommRing A]
 end Dualizing
 
 end
+end Stacks

@@ -24,7 +24,7 @@ dominating compactification, carries the isomorphism `f^!M ≅ R𝓗om(Lf^* D_Y(
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,8 +62,8 @@ theorem upperShriekDualityIso_upperShriekPlusIso_chase {𝒞 𝒟 : Type*} [Cate
       reassoc_of% hi]
   rw [Category.assoc, B₂, reassoc_of% h, G.map_comp]
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j₁ j₂ : CompactificationOf (Over.mk f.left)) {K : Std Y.left} (hK : IsDualizing K)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) {K : Std Y.left} (hK : IsDualizing K)
 
 /-- **The isomorphism of [Stacks, Tag 0AU2] is compatible with the isomorphism of
 [Stacks, Tag 0AA0] between two compactifications.** -/
@@ -75,7 +75,7 @@ theorem upperShriekDualityIso_upperShriekPlusIso (M : (plusCoh Y.left).FullSubca
           ⟨toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩, hM⟩).hom.hom ≫
       (upperShriekDualityIso f j₂ hK).hom.app M =
     (upperShriekDualityIso f j₁ hK).hom.app M ≫
-      ((sheafHom X.left).obj (op ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj
+      ((TwistedInverseImageDuality.sheafHom X.left).obj (op ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj
         K)))).map ((comparison X.left).inverse.map
           ((DominatingCompactification.upperShriekPlusIso f j₁ j₂).hom.app
             ⟨dualizingQCoh hK, hKb⟩).hom.hom) := by
@@ -120,7 +120,7 @@ theorem upperShriekDualityIso_upperShriekPlusIso (M : (plusCoh Y.left).FullSubca
         (DominatingCompactification.isPullback_fst f j₁ j₂)).inv.app
           ⟨dualizingQCoh hK, hKb⟩).hom.hom = 𝟙 _ := hd
   have h := upperShriekDualityIso_upperShriekPlusIso_chase
-    ((sheafHom X.left).obj (op ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))))
+    ((TwistedInverseImageDuality.sheafHom X.left).obj (op ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))))
     _ _ _ _ _ _ _ _ _ hi' hd' B₁ B₂
   have e₂ : (comparison X.left).inverse.map
       ((upperShriekCompactificationIso f (DominatingCompactification.compactification f j₁ j₂) j₂
@@ -175,7 +175,7 @@ theorem upperShriekDualityIso_upperShriekPlusIso (M : (plusCoh Y.left).FullSubca
     (((comparison X.left).inverse.map_comp _ _).trans (congrArg (_ ≫ ·) e₃))
   rw [L]
   exact h.trans (congrArg (fun φ => (upperShriekDualityIso f j₁ hK).hom.app M ≫
-    ((sheafHom X.left).obj (op ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj
+    ((TwistedInverseImageDuality.sheafHom X.left).obj (op ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj
       K)))).map φ) R.symm)
 
 end Stacks.Duality.UpperShriekDuality

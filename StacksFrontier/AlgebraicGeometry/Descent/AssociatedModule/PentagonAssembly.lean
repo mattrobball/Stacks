@@ -99,15 +99,17 @@ Zariski site of `S` only.
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- **The mate of the comparison of Stacks 03DV between the two spellings of the site.**
 `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictIso` identifies the pullback along the
@@ -267,7 +269,7 @@ This is the computation named as missing in the implementation notes of
 both sides of any identity between comparisons of this shape can now be computed. -/
 public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
     conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp (objRestrictAdjunction B S hS T))
-        ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
           (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
         (associatedModuleObjRestrictNatIso B S hS T) =
       Functor.associator (Stacks.SheafOfModules.reindexEquivalence
@@ -288,7 +290,7 @@ public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
           (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
           (objEquiv B S hS T) ((structureSheaf B S hS).over T)).inverse
                 (SheafOfModules.pushforward.{u} (objSliceStructureMap B S hS T))
-                (Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
+                (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
             (Functor.isoWhiskerRight
               ((Functor.leftUnitor
                       (restrictModule B (objScheme B S hS T)
@@ -310,7 +312,7 @@ public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
                         (objReindexSharp B S hS T) ≪≫
                       SheafOfModules.pushforwardCongr.{u}
                         (objSliceStructureMap_eq B S hS T).symm))
-              (Scheme.Modules.pushforward (objHom B S hS T))).symm := by
+              (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm := by
   have hD : conjugateIsoEquiv
         ((associatedModuleAdjunction B S hS).comp (objRestrictAdjunction B S hS T))
         (((associatedModuleAdjunction B S hS).comp
@@ -328,22 +330,22 @@ public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
           (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
           (objEquiv B S hS T) ((structureSheaf B S hS).over T)).toAdjunction)
   have hB : conjugateIsoEquiv
-        ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
           ((SheafOfModules.pullbackPushforwardAdjunction.{u}
               (objSliceStructureMap B S hS T)).comp (Stacks.SheafOfModules.reindexEquivalence
           (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
           (objEquiv B S hS T) ((structureSheaf B S hS).over T)).toAdjunction))
-        (((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
             (SheafOfModules.pullbackPushforwardAdjunction.{u}
               (objSliceStructureMap B S hS T))).comp (Stacks.SheafOfModules.reindexEquivalence
           (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
           (objEquiv B S hS T) ((structureSheaf B S hS).over T)).toAdjunction)
-        (Functor.associator (Scheme.Modules.pullback (objHom B S hS T))
+        (Functor.associator (AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS T))
           (SheafOfModules.pullback.{u} (objSliceStructureMap B S hS T))
           (objRestrictFunctor B S hS T)) =
       Functor.associator _ _ _ :=
     Iso.ext (conjugateEquiv_associator_hom
-      (Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T))
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T))
       (SheafOfModules.pullbackPushforwardAdjunction.{u} (objSliceStructureMap B S hS T))
       (Stacks.SheafOfModules.reindexEquivalence
           (J' := topology B (objScheme B S hS T) (contains_objScheme B S hS T))
@@ -368,10 +370,11 @@ public theorem conjugateIsoEquiv_associatedModuleObjRestrictNatIso :
           (Eq.trans (Stacks.Mates.conjugateIsoEquiv_isoWhiskerLeft _ _ _ _)
             (congrArg
               (fun x => Functor.isoWhiskerRight x
-                (Scheme.Modules.pushforward (objHom B S hS T)))
+                (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T)))
               (conjugateIsoEquiv_associatedModuleObjRestrictIso B S hS T))))))) ?_
   exact Eq.trans (Iso.trans_assoc _ _ _) (Iso.trans_assoc _ _ _)
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

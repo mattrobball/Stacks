@@ -42,15 +42,17 @@ is algebraic as soon as `B ×_S G ⟶ B` is smooth.
 * [Stacks Project, Tag 04TK](https://stacks.math.columbia.edu/tag/04TK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **Stacks 04TK** for a group action: if the structure morphism `G ⟶ B` of a group object in
 the slice of presheaves over `B` is smooth, then the quotient stack `[X/G]` of Stacks 044Q,
@@ -129,3 +131,4 @@ theorem isAlgebraicStack_quotientStackOfGroupSchemeInSiteOnOver_of_isSmooth
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

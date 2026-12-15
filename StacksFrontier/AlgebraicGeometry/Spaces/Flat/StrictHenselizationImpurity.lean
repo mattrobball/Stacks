@@ -54,15 +54,17 @@ small for the site, as it is for the geometric point a geometric point of `Y` in
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For a strong prelimit cardinal `κ > ℵ₀`, a power of two cardinals below `κ` is below `κ`. -/
 theorem power_lt_of_isStrongPrelimit {κ a b : Cardinal.{u}} (hκ : ℵ₀ < κ)
@@ -80,12 +82,12 @@ section System
 
 variable (V : BigFppfOver B S hS) (E : BigEtaleSite.{u})
   (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-  (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-  {R : CommRingCat.{u}} (ι₀ : Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
+  (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+  {R : CommRingCat.{u}} (ι₀ : AlgebraicGeometry.Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
   [_root_.AlgebraicGeometry.IsOpenImmersion ι₀]
 
 /-- The diagram of schemes of the bounded family of affine étale neighbourhoods of `v`. -/
-abbrev shSchemeDiagram : EtaleNeighborhoodBounded E hV v ι₀ ⥤ Scheme.{u} :=
+abbrev shSchemeDiagram : EtaleNeighborhoodBounded E hV v ι₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
   etaleNeighborhoodBoundedFunctor E hV v ι₀ ⋙ etaleNeighborhoodDiagram E _ hV v
 
 /-- The structure morphism of a member of the bounded family to the chart. -/
@@ -99,7 +101,7 @@ theorem shSchemeDiagram_map_comp_proj {j j' : EtaleNeighborhoodBounded E hV v ι
     (shSchemeDiagram V E hV v ι₀).map f ≫ shSchemeProj V E hV v ι₀ j' =
       shSchemeProj V E hV v ι₀ j :=
   (E.inclusion.map_comp _ _).symm.trans (congrArg E.inclusion.map (Over.w
-    ((_root_.AlgebraicGeometry.SmallEtale.inclusion E _ hV).map
+    ((AlgebraicGeometry.SmallEtale.inclusion E _ hV).map
       ((etaleNeighborhoodBoundedFunctor E hV v ι₀).map f).hom)))
 
 /-- A member of the bounded family lies in the big fppf site. -/
@@ -169,12 +171,12 @@ theorem shStageFunctor_map_comp_shStageHom {j j' : EtaleNeighborhoodBounded E hV
 
 /-- The morphism of a stage to the chart is étale. -/
 theorem etale_toScheme_map_shStageHom (j : EtaleNeighborhoodBounded E hV v ι₀) :
-    Etale ((BigFppfOver.toScheme B S hS).map (shStageHom V E hV v ι₀ j)) :=
-  show Etale (shSchemeProj V E hV v ι₀ j) from
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (shStageHom V E hV v ι₀ j)) :=
+  show AlgebraicGeometry.Etale (shSchemeProj V E hV v ι₀ j) from
     ((etaleNeighborhoodBoundedFunctor E hV v ι₀).obj j).obj.property
 
 example : (strictHenselizationBoundedCone E hV v ι₀).pt =
-    _root_.AlgebraicGeometry.strictHenselization E _ hV v := rfl
+    AlgebraicGeometry.strictHenselization E _ hV v := rfl
 
 /-- For a realization `e` of the strict henselization over `ψ`, the legs of the cone followed by
 the structure morphisms are `ψ`. -/
@@ -182,7 +184,7 @@ private theorem strictHenselizationBoundedCone_π_app_comp_shSchemeProj {T : Big
     (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (j : EtaleNeighborhoodBounded E hV v ι₀) :
     e.hom ≫ (strictHenselizationBoundedCone E hV v ι₀).π.app j ≫ shSchemeProj V E hV v ι₀ j =
       (BigFppfOver.toScheme B S hS).map ψ := by
@@ -197,7 +199,7 @@ of the cone and the structure morphism of the stage. -/
 private theorem inclusion_map_hom_eq_cone_leg_comp {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (j : EtaleNeighborhoodBounded E hV v ι₀) :
     B.inclusion.map T.hom = (e.hom ≫ (strictHenselizationBoundedCone E hV v ι₀).π.app j) ≫
       (shSchemeProj V E hV v ι₀ j ≫ B.inclusion.map V.hom) := by
@@ -209,7 +211,7 @@ private theorem inclusion_map_hom_eq_cone_leg_comp {T : BigFppfOver B S hS} (ψ 
 private def shStageConeProj {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (j : EtaleNeighborhoodBounded E hV v ι₀) : T ⟶ (shStageFunctor V E hV v ι₀).obj j :=
   siteHomMk B S hS (show (BigFppfOver.toScheme B S hS).obj T ⟶
     (shSchemeDiagram V E hV v ι₀).obj j from
@@ -220,7 +222,7 @@ private def shStageConeProj {T : BigFppfOver B S hS} (ψ : T ⟶ V)
 private theorem shStageConeProj_comp_shStageHom {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (j : EtaleNeighborhoodBounded E hV v ι₀) :
     shStageConeProj V E hV v ι₀ ψ e he j ≫ shStageHom V E hV v ι₀ j = ψ :=
   hom_ext_toScheme B S hS (((BigFppfOver.toScheme B S hS).map_comp _ _).trans
@@ -232,7 +234,7 @@ transition morphisms. -/
 private theorem shStageConeProj_comp_map {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     {i j : EtaleNeighborhoodBounded E hV v ι₀} (f : i ⟶ j) :
     shStageConeProj V E hV v ι₀ ψ e he i ≫ (shStageFunctor V E hV v ι₀).map f =
       shStageConeProj V E hV v ι₀ ψ e he j :=
@@ -244,7 +246,7 @@ private theorem shStageConeProj_comp_map {T : BigFppfOver B S hS} (ψ : T ⟶ V)
 private def shStageCone {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v) :
+      e.hom ≫ strictHenselizationToBase E _ hV v) :
     Cone (shStageFunctor V E hV v ι₀) where
   pt := T
   π :=
@@ -256,8 +258,8 @@ private def shStageCone {T : BigFppfOver B S hS} (ψ : T ⟶ V)
 private def shStageConeIsLimit {T : BigFppfOver B S hS} (ψ : T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
-    (s₀ : v.source ⟶ Spec R) (hs₀ : s₀ ≫ ι₀ = v.hom) :
+      e.hom ≫ strictHenselizationToBase E _ hV v)
+    (s₀ : v.source ⟶ AlgebraicGeometry.Spec R) (hs₀ : s₀ ≫ ι₀ = v.hom) :
     IsLimit (shStageCone V E hV v ι₀ ψ e he) := by
   have := isCofiltered_etaleNeighborhoodBounded E hV s₀ hs₀
   refine IsLimit.ofExistsUnique fun s ↦ ?_
@@ -294,22 +296,22 @@ private def shStageConeIsLimit {T : BigFppfOver B S hS} (ψ : T ⟶ V)
 end System
 
 /-- Every geometric point of a scheme factors through an affine open. -/
-theorem exists_affine_open_geometricPoint {X : Scheme.{u}}
-    (v : _root_.AlgebraicGeometry.GeometricPoint X) :
-    ∃ (R : CommRingCat.{u}) (ι₀ : Spec R ⟶ X) (_ : _root_.AlgebraicGeometry.IsOpenImmersion ι₀)
-      (s₀ : v.source ⟶ Spec R), s₀ ≫ ι₀ = v.hom := by
-  obtain ⟨R, ι₀, hι₀, hmem, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
+theorem exists_affine_open_geometricPoint {X : AlgebraicGeometry.Scheme.{u}}
+    (v : AlgebraicGeometry.GeometricPoint X) :
+    ∃ (R : CommRingCat.{u}) (ι₀ : AlgebraicGeometry.Spec R ⟶ X) (_ : _root_.AlgebraicGeometry.IsOpenImmersion ι₀)
+      (s₀ : v.source ⟶ AlgebraicGeometry.Spec R), s₀ ≫ ι₀ = v.hom := by
+  obtain ⟨R, ι₀, hι₀, hmem, -⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (x := v.hom (default : v.source)) (U := ⊤) trivial
   have hrange : Set.range v.hom ⊆ Set.range ι₀ := by
     rintro _ ⟨b, rfl⟩
     rwa [Subsingleton.elim b default]
-  exact ⟨R, ι₀, hι₀, IsOpenImmersion.lift ι₀ v.hom hrange, IsOpenImmersion.lift_fac _ _ _⟩
+  exact ⟨R, ι₀, hι₀, AlgebraicGeometry.IsOpenImmersion.lift ι₀ v.hom hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- The ring of an affine open of an object of the site is below the cutoff. -/
 private theorem max_aleph0_mk_lt_cutoff (V : BigFppfOver B S hS) {R : CommRingCat.{u}}
-    (ι₀ : Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (ι₀ : AlgebraicGeometry.Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
     [_root_.AlgebraicGeometry.IsOpenImmersion ι₀] : max ℵ₀ #R < B.cutoff := by
-  have hRle : max ℵ₀ #R ≤ ((BigFppfOver.toScheme B S hS).obj V).size := by
+  have hRle : max ℵ₀ #R ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) := by
     rw [← Scheme.size_Spec]
     exact Scheme.size_le_of_isOpenImmersion ι₀
   exact hRle.trans_lt V.left.property
@@ -319,9 +321,9 @@ site has fewer members than the cutoff**, provided the field of the point is sma
 site. -/
 theorem mk_etaleNeighborhoodBounded_lt (V : BigFppfOver B S hS) (E : BigEtaleSite.{u})
     (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField))) {R : CommRingCat.{u}}
-    (ι₀ : Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField))) {R : CommRingCat.{u}}
+    (ι₀ : AlgebraicGeometry.Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
     [_root_.AlgebraicGeometry.IsOpenImmersion ι₀] :
     #(EtaleNeighborhoodBounded E hV v ι₀) < B.cutoff := by
   have hm := max_aleph0_mk_lt_cutoff V ι₀
@@ -335,9 +337,9 @@ theorem mk_etaleNeighborhoodBounded_lt (V : BigFppfOver B S hS) (E : BigEtaleSit
 site, satisfies the third package of the cardinality clause. -/
 private theorem siteLimitBound_shStageFunctor (V : BigFppfOver B S hS) (E : BigEtaleSite.{u})
     (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField))) {R : CommRingCat.{u}}
-    (ι₀ : Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField))) {R : CommRingCat.{u}}
+    (ι₀ : AlgebraicGeometry.Spec R ⟶ (BigFppfOver.toScheme B S hS).obj V)
     [_root_.AlgebraicGeometry.IsOpenImmersion ι₀] :
     SiteLimitBound (shStageFunctor V E hV v ι₀) :=
   Or.inr (Or.inr ⟨mk_etaleNeighborhoodBounded_lt V E hV v hv ι₀, _,
@@ -352,17 +354,17 @@ neighbourhoods, which has fewer members than the cutoff, all of size at most tha
 object. -/
 theorem contains_strictHenselization (V : BigFppfOver B S hS) (E : BigEtaleSite.{u})
     (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField))) :
-    B.Contains (_root_.AlgebraicGeometry.strictHenselization E _ hV v) := by
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField))) :
+    B.Contains (AlgebraicGeometry.strictHenselization E _ hV v) := by
   obtain ⟨R, ι₀, hι₀, s₀, hs₀⟩ := exists_affine_open_geometricPoint v
   have := isCofiltered_etaleNeighborhoodBounded E hV s₀ hs₀
   have hpt : (strictHenselizationBoundedCone E hV v ι₀).pt =
-      _root_.AlgebraicGeometry.strictHenselization E _ hV v := rfl
+      AlgebraicGeometry.strictHenselization E _ hV v := rfl
   rw [BigFppfSite.Contains, ← hpt]
   exact Scheme.size_lt_of_isLimit_of_isAffine_of_size_le B.aleph0_lt_cutoff
     (shSchemeDiagram V E hV v ι₀)
-    (fun j ↦ inferInstanceAs (IsAffine (Spec (boundedPresRing j.val.1))))
+    (fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (boundedPresRing j.val.1))))
     (mk_etaleNeighborhoodBounded_lt V E hV v hv ι₀) V.left.property
     (fun j ↦ size_spec_boundedPresRing_le ι₀ j.val.1)
     (strictHenselizationBoundedConeIsLimit E hV s₀ hs₀)
@@ -379,16 +381,16 @@ theorem exists_affineLimitPresentation_strictHenselization
     {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDiagram P)
     (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ P.Y) (E : BigEtaleSite.{u})
     (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField)))
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField)))
     (ψ : D.T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj D.T ≅
-      _root_.AlgebraicGeometry.strictHenselization E _ hV v)
+      AlgebraicGeometry.strictHenselization E _ hV v)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (hg : D.g = yoneda.map ψ ≫ a) :
     ∃ A : AffineLimitPresentation D, ∀ i, ∃ h : A.stage.obj i ⟶ V,
-      A.base i = yoneda.map h ≫ a ∧ Etale ((BigFppfOver.toScheme B S hS).map h) := by
+      A.base i = yoneda.map h ≫ a ∧ AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) := by
   classical
   -- an affine open of the chart through which the geometric point factors
   obtain ⟨R, ι₀, hι₀, s₀, hs₀⟩ := exists_affine_open_geometricPoint v
@@ -398,12 +400,12 @@ theorem exists_affineLimitPresentation_strictHenselization
   let e' : (BigFppfOver.toScheme B S hS).obj D.T ≅ (strictHenselizationBoundedCone E hV v ι₀).pt :=
     e
   have he' : (BigFppfOver.toScheme B S hS).map ψ =
-      e'.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v := he
+      e'.hom ≫ strictHenselizationToBase E _ hV v := he
   have ht := shStageConeIsLimit V E hV v ι₀ ψ e' he' s₀ hs₀
   refine ⟨{ J := EtaleNeighborhoodBounded E hV v ι₀
             stage := shStageFunctor V E hV v ι₀
             bound := siteLimitBound_shStageFunctor V E hV v hv ι₀
-            isAffine := fun j ↦ inferInstanceAs (IsAffine (Spec (boundedPresRing j.val.1)))
+            isAffine := fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (boundedPresRing j.val.1)))
             proj := shStageConeProj V E hV v ι₀ ψ e' he'
             proj_comp := shStageConeProj_comp_map V E hV v ι₀ ψ e' he'
             base := fun j ↦ yoneda.map (shStageHom V E hV v ι₀ j) ≫ a
@@ -433,13 +435,13 @@ theorem exists_isImpurity_isEtale_of_isImpurity_strictHenselization
     {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDiagram P)
     (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ P.Y) (ha : IsEtale B S hS a)
     (E : BigEtaleSite.{u}) (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField)))
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField)))
     (ψ : D.T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj D.T ≅
-      _root_.AlgebraicGeometry.strictHenselization E _ hV v)
+      AlgebraicGeometry.strictHenselization E _ hV v)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (hg : D.g = yoneda.map ψ ≫ a) (hD : D.IsImpurity) :
     ∃ D' : ImpurityDiagram P, IsEtale B S hS D'.g ∧ D'.IsImpurity := by
   obtain ⟨A, hA⟩ := exists_affineLimitPresentation_strictHenselization D V a E hV v hv ψ e he hg
@@ -461,13 +463,13 @@ theorem exists_isImpurity_isQuasiFiniteAt_of_isImpurity_strictHenselization
     {P : PrePureSituation.{u, u} B S hS} (D : ImpurityDiagram P)
     (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ P.Y) (ha : IsEtale B S hS a)
     (E : BigEtaleSite.{u}) (hV : E.Contains ((BigFppfOver.toScheme B S hS).obj V))
-    (v : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
-    (hv : B.Contains (Spec (.of v.residueField)))
+    (v : AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj V))
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of v.residueField)))
     (ψ : D.T ⟶ V)
     (e : (BigFppfOver.toScheme B S hS).obj D.T ≅
-      _root_.AlgebraicGeometry.strictHenselization E _ hV v)
+      AlgebraicGeometry.strictHenselization E _ hV v)
     (he : (BigFppfOver.toScheme B S hS).map ψ =
-      e.hom ≫ _root_.AlgebraicGeometry.strictHenselizationToBase E _ hV v)
+      e.hom ≫ strictHenselizationToBase E _ hV v)
     (hg : D.g = yoneda.map ψ ≫ a) (hD : D.IsImpurity) :
     ∃ D' : ImpurityDiagram P, IsQuasiFiniteAt B S hS D'.g D'.t ∧ D'.IsImpurity :=
   exists_isImpurity_isQuasiFiniteAt_of_exists_isImpurity_isEtale P
@@ -477,3 +479,4 @@ theorem exists_isImpurity_isQuasiFiniteAt_of_isImpurity_strictHenselization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

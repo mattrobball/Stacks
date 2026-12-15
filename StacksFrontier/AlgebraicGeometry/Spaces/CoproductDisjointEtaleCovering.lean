@@ -40,9 +40,10 @@ The index type is arbitrary: nothing here needs the family to be finite or small
 * [Stacks Project, Tag 04P2](https://stacks.math.columbia.edu/tag/04P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -56,7 +57,7 @@ def isColimit_cofan_of_disjoint_etaleCovering
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (hm : ∀ i, Mono (f i).hom)
     (hc : IsEtaleCovering B S hS (fun i => (X i).obj) (fun i => (f i).hom))
-    (hd : Pairwise fun i j => Disjoint
+    (hd : _root_.Pairwise fun i j => Disjoint
       (Set.range (pointsMap B S hS (X i).obj (f i).hom))
       (Set.range (pointsMap B S hS (X j).obj (f j).hom))) :
     IsColimit (Cofan.mk Y f) := by
@@ -88,7 +89,7 @@ def isColimit_cofan_of_disjoint_etaleCovering
       rw [hp]
     · apply hom_ext_of_isEmpty_points
       refine ⟨fun x => ?_⟩
-      have hp := congrArg (fun k => pointsMap B S hS (pullback (f i).hom (f j).hom) k x)
+      have hp := congrArg (fun k => pointsMap B S hS (Limits.pullback (f i).hom (f j).hom) k x)
           (pullback.condition (f := (f i).hom) (g := (f j).hom))
       have e₁ := pointsMap_comp_apply B S hS (pullback.fst (f i).hom (f j).hom) (f i).hom x
       have e₂ := pointsMap_comp_apply B S hS (pullback.snd (f i).hom (f j).hom) (f j).hom x
@@ -99,3 +100,4 @@ def isColimit_cofan_of_disjoint_etaleCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

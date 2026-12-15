@@ -39,11 +39,13 @@ together with `𝒜` being a weak Serre subcategory (**Stacks 0771** (2)).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t t'
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   Stacks.hasSheafCompose_forget₂_commRingCat preservesCoveringPullbacks_inclusion_topology
@@ -53,14 +55,14 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
   hasPointwiseRightKanExtension_inclusion_ringCat_largeSections
   hasPointwiseRightKanExtension_inclusion_addCommGrpCat_largeSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The quasi-coherent modules on the flat-fppf site of an algebraic stack at module universe
 `u + 1`. -/
 abbrev flatQuasicoherentModulesSucc :
     ObjectProperty (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) :=
-  fun M => M.IsQuasicoherentOnSite
+  fun M => (SheafOfModules.IsQuasicoherentOnSite M)
 
 /-- Quasi-coherence on the flat-fppf site is invariant under isomorphism. -/
 theorem isClosedUnderIsomorphisms_flatQuasicoherentModulesSucc :
@@ -99,18 +101,18 @@ theorem derivedCategoryB_moduleInverseImage_mapDerivedCategory
     DerivedCategoryB.derivedCategoryB (flatQuasicoherentModulesSucc B S hS 𝒳)
       ((moduleInverseImage B S hS 𝒳).mapDerivedCategory.obj K) := fun n =>
   SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((moduleInverseImage B S hS 𝒳).mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleInverseImage B S hS 𝒳) n)).app K).symm
     (ha _ (hK n))
 
 /-- **Stacks 07B9** (2)(c) at module universe `u + 1`, over Stacks 07B3 (2): if `Lg_!` carries
 every quasi-coherent module of the flat-fppf site, put in degree `0`, into `D_𝒜`, then it carries
 all of `D_QCoh` of the flat-fppf site into `D_𝒜`, for a weak Serre class `𝒜` closed under
 colimits of sequences. -/
-theorem derivedCategoryB_derivedModuleLowerShriekSucc_of_single [𝒜.IsWeakSerreClass]
+theorem derivedCategoryB_derivedModuleLowerShriekSucc_of_single [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)]
     (hcolim : ∀ F : ℕ ⥤ SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
       (∀ n, 𝒜 (F.obj n)) → 𝒜 (colimit F))
     (h0 : ∀ M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳),
-      M.IsQuasicoherentOnSite → DerivedCategoryB.derivedCategoryB 𝒜
+      (SheafOfModules.IsQuasicoherentOnSite M) → DerivedCategoryB.derivedCategoryB 𝒜
         ((derivedModuleLowerShriekSucc B S hS 𝒳).obj
           ((DerivedCategory.singleFunctor _ 0).obj M)))
     (H : DerivedCategory (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)))
@@ -145,12 +147,12 @@ theorem derivedCategoryB_derivedModuleLowerShriekSucc_of_single [𝒜.IsWeakSerr
 /-- **Stacks 07B9** (2)(a) followed by (2)(c) at module universe `u + 1`: for `K` in `D_𝒜`, the
 parasitic-free part `Lg_! g^* K` of Stacks 07BA lies in `D_𝒜` again, over the module-level inputs
 Stacks 07B1 (2)(b), 0771 (5), 07B3 (2) and the weak Serre property 0771 (2). -/
-theorem derivedCategoryB_derivedModuleLowerShriekSucc_moduleInverseImage [𝒜.IsWeakSerreClass]
+theorem derivedCategoryB_derivedModuleLowerShriekSucc_moduleInverseImage [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)]
     (ha : ∀ F, 𝒜 F → (flatQuasicoherentModulesSucc B S hS 𝒳) ((moduleInverseImage B S hS 𝒳).obj F))
     (hcolim : ∀ F : ℕ ⥤ SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
       (∀ n, 𝒜 (F.obj n)) → 𝒜 (colimit F))
     (h0 : ∀ M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳),
-      M.IsQuasicoherentOnSite → DerivedCategoryB.derivedCategoryB 𝒜
+      (SheafOfModules.IsQuasicoherentOnSite M) → DerivedCategoryB.derivedCategoryB 𝒜
         ((derivedModuleLowerShriekSucc B S hS 𝒳).obj
           ((DerivedCategory.singleFunctor _ 0).obj M)))
     (K : DerivedCategory (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)))
@@ -161,3 +163,4 @@ theorem derivedCategoryB_derivedModuleLowerShriekSucc_moduleInverseImage [𝒜.I
     (derivedCategoryB_moduleInverseImage_mapDerivedCategory B S hS 𝒳 𝒜 ha K hK)
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

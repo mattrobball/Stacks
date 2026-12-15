@@ -126,8 +126,8 @@ the two factors. -/
 theorem braiding_val_app_tensorSheafUnit (a b : ℤ) (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
     (s : (twist 𝒮 a).val.obj U) (t : (twist 𝒮 b).val.obj U) :
     (β_ (twist 𝒮 a) (twist 𝒮 b)).hom.val.app U
-        ((tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (s ⊗ₜ t)) =
-      (tensorSheafUnit (twist 𝒮 b) (twist 𝒮 a)).app U (t ⊗ₜ s) :=
+        ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (twist 𝒮 b)).app U (s ⊗ₜ t)) =
+      (PresheafOfModules.tensorSheafUnit (twist 𝒮 b) (twist 𝒮 a)).app U (t ⊗ₜ s) :=
   Stacks.SheafOfModules.braiding_tensorSectionsAt (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
     (isSheaf_structureRingPresheaf 𝒮) U (twist 𝒮 a) (twist 𝒮 b) s t
 
@@ -205,7 +205,7 @@ theorem twistMul_one (a : ℤ) :
     (F := twist 𝒮 a) (G := 𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮)))
     (Q := twist 𝒮 (a + 0)) fun U s r ↦ ?_
   have hL : (twist 𝒮 a ◁ twistUnit 𝒮 ≫ twistMul 𝒮 a 0).val.app U
-        ((tensorSheafUnit (twist 𝒮 a) (𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮)))).app U
+        ((PresheafOfModules.tensorSheafUnit (twist 𝒮 a) (𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮)))).app U
           (s ⊗ₜ r)) =
       mulSection 𝒮 a 0 U s ((twistUnit 𝒮).val.app U r) :=
     (comp_val_app_apply 𝒮 _ _ U _).trans
@@ -232,7 +232,7 @@ theorem one_twistMul (a : ℤ) :
     (F := 𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮))) (G := twist 𝒮 a)
     (Q := twist 𝒮 (0 + a)) fun U r s ↦ ?_
   have hL : (twistUnit 𝒮 ▷ twist 𝒮 a ≫ twistMul 𝒮 0 a).val.app U
-        ((tensorSheafUnit (𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮))) (twist 𝒮 a)).app U
+        ((PresheafOfModules.tensorSheafUnit (𝟙_ (SheafOfModules.{u} (projStructureRing 𝒮))) (twist 𝒮 a)).app U
           (r ⊗ₜ s)) =
       mulSection 𝒮 0 a U ((twistUnit 𝒮).val.app U r) s :=
     (comp_val_app_apply 𝒮 _ _ U _).trans

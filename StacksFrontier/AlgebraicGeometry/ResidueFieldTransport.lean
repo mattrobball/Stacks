@@ -25,6 +25,7 @@ This module exists to be low in import order. The statement had been written out
 another; the first two now take it from here, and the third still carries its own copy.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -32,9 +33,10 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transporting a residue field along an equality of points commutes with the residue maps. -/
-theorem residueField_eqToHom_comp_residue (Z : Scheme.{u}) {a b : Z} (h : a = b) :
+theorem residueField_eqToHom_comp_residue (Z : AlgebraicGeometry.Scheme.{u}) {a b : Z} (h : a = b) :
     (eqToHom (congrArg Z.residueField h)).hom.comp (Z.residue a).hom =
       (Z.residue b).hom.comp (eqToHom (congrArg Z.presheaf.stalk h)).hom := by
   cases h
@@ -43,3 +45,4 @@ theorem residueField_eqToHom_comp_residue (Z : Scheme.{u}) {a b : Z} (h : a = b)
 end AlgebraicGeometry
 
 end
+end Stacks

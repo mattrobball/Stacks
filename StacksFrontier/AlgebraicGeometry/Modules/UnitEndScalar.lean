@@ -26,6 +26,7 @@ through the canonical isomorphism `g^*𝒪_S ≅ 𝒪_T`, is multiplication by `
 * `AlgebraicGeometry.Scheme.Modules.unitScalar_pullback`: compatibility with pullback.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -33,12 +34,13 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The global function `θ(1)` attached to an endomorphism `θ` of the structure sheaf. -/
-def unitScalar {T : Scheme.{u}} (θ : Scheme.unitModule T ⟶ Scheme.unitModule T) : Γ(T, ⊤) :=
+def unitScalar {T : AlgebraicGeometry.Scheme.{u}} (θ : Scheme.unitModule T ⟶ Scheme.unitModule T) : Γ(T, ⊤) :=
   θ.val.app (op ⊤) (1 : Γ(T, ⊤))
 
-variable {T : Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- On global sections `θ` is multiplication by `unitScalar θ`, by linearity over `Γ(T, ⊤)`. -/
 lemma unitScalar_val_app_top (θ : Scheme.unitModule T ⟶ Scheme.unitModule T) (a : Γ(T, ⊤)) :
@@ -96,22 +98,22 @@ lemma unitScalar_surjective : Function.Surjective (unitScalar (T := T)) := by
 
 /-- **The pullback of an endomorphism of the structure sheaf is multiplication by the pulled
 back function.** -/
-lemma unitScalar_pullback {S : Scheme.{u}} (g : T ⟶ S)
+lemma unitScalar_pullback {S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
     (θ : Scheme.unitModule S ⟶ Scheme.unitModule S) :
-    unitScalar ((pullbackUnitIso g).inv ≫ (pullback g).map θ ≫ (pullbackUnitIso g).hom) =
+    unitScalar ((pullbackUnitIso g).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map θ ≫ (pullbackUnitIso g).hom) =
       g.appTop (unitScalar θ) := by
-  set m := (pullbackUnitIso g).inv ≫ (pullback g).map θ ≫ (pullbackUnitIso g).hom
-  have hρ : (pullback g).map θ ≫ (pullbackUnitIso g).hom = (pullbackUnitIso g).hom ≫ m := by
+  set m := (pullbackUnitIso g).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map θ ≫ (pullbackUnitIso g).hom
+  have hρ : (AlgebraicGeometry.Scheme.Modules.pullback g).map θ ≫ (pullbackUnitIso g).hom = (pullbackUnitIso g).hom ≫ m := by
     simp [m]
-  have hε : (pullbackPushforwardAdjunction g).homEquiv _ _ (pullbackUnitIso g).hom =
+  have hε : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _ (pullbackUnitIso g).hom =
       SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom :=
     pullbackUnitIso_homEquiv g
-  have h := congrArg ((pullbackPushforwardAdjunction g).homEquiv _ _) hρ
+  have h := congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _) hρ
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right, hε] at h
   have h' := congrArg (fun φ ↦ φ.val.app (op ⊤) (1 : Γ(S, ⊤))) h
   simp only at h'
   change (SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom).val.app (op ⊤)
-      (θ.val.app (op ⊤) (1 : Γ(S, ⊤))) = ((pushforward g).map m).val.app (op ⊤)
+      (θ.val.app (op ⊤) (1 : Γ(S, ⊤))) = ((AlgebraicGeometry.Scheme.Modules.pushforward g).map m).val.app (op ⊤)
         ((SheafOfModules.unitToPushforwardObjUnit g.toRingCatSheafHom).val.app (op ⊤)
           (1 : Γ(S, ⊤))) at h'
   exact (congrArg (fun x : Γ(T, ⊤) ↦ m.val.app (op ⊤) x) (map_one g.appTop.hom).symm).trans
@@ -120,3 +122,4 @@ lemma unitScalar_pullback {S : Scheme.{u}} (g : T ⟶ S)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

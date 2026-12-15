@@ -38,9 +38,10 @@ Nothing here is registered: Stacks 07SK is registered on the forms bounded by th
 * [Stacks Project, Tag 0A0X](https://stacks.math.columbia.edu/tag/0A0X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -196,3 +197,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

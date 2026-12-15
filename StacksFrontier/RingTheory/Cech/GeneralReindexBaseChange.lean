@@ -26,7 +26,7 @@ extended alternating Čech complexes along `φ` and `α`, and its functoriality.
 @[expose] public noncomputable section
 
 open CategoryTheory
-open ExtendedAlternatingCech (Idx)
+open _root_.Stacks.ExtendedAlternatingCech (Idx)
 
 universe u
 
@@ -87,7 +87,7 @@ theorem modMap_locLift (φ : A →+* B) (f : Fin r → A) (g : Fin s → A) (α 
   exact LinearMap.congr_fun key y
 
 /-- The components of the change-of-rings map on the terms of the complex. -/
-theorem termMap_component (φ : A →+* B) (f : Fin r → A) (p : ℕ) (x : Cech.cechTerm f A p)
+theorem termMap_component (φ : A →+* B) (f : Fin r → A) (p : ℕ) (x : Root.Cech.cechTerm f A p)
     (U : Idx r p) :
     DirectSum.component B (Idx r p) (fun U => Cech.cechMod (mapFamily φ f) B U.val) U
       (termMap φ f p x) = modMap φ f U.val (x U) := by
@@ -200,125 +200,125 @@ variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] {r s t : ℕ}
 `φ : A → B`, a family `f` in `A`, a family `g` in `B` and `α : Fin s → Fin r` such that
 `φ (f (α j))` divides a power of `g j`, the change of rings followed by the comparison map of the
 image family with `g`. -/
-def genRingTerm (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
+def _root_.Stacks.Cech.genRingTerm (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) (p : ℕ) :
-    cechTerm f A p →ₗ[A]
-      ↑((ModuleCat.restrictScalars φ).obj (ModuleCat.of B (cechTerm g B p))) :=
-  (restrictHom φ (ModuleCat.ofHom (genTerm (mapFamily φ f) g α hα B p))).comp (termMap φ f p)
+    Stacks.Root.Cech.cechTerm f A p →ₗ[A]
+      ↑((ModuleCat.restrictScalars φ).obj (ModuleCat.of B (Stacks.Root.Cech.cechTerm g B p))) :=
+  (restrictHom φ (ModuleCat.ofHom (Stacks.Cech.genTerm (mapFamily φ f) g α hα B p))).comp (termMap φ f p)
 
 /-- The comparison map commutes with the Čech differentials. -/
-theorem genRingTerm_comp_cechD (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
+theorem _root_.Stacks.Cech.genRingTerm_comp_cechD (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
     (α : Fin s → Fin r) (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) (p : ℕ) :
-    (genRingTerm φ f g α hα (p + 1)).comp (cechD f A p) =
-      (restrictHom φ (ModuleCat.ofHom (cechD g B p))).comp (genRingTerm φ f g α hα p) := by
+    (Stacks.Cech.genRingTerm φ f g α hα (p + 1)).comp (Stacks.Cech.cechD f A p) =
+      (restrictHom φ (ModuleCat.ofHom (Stacks.Cech.cechD g B p))).comp (Stacks.Cech.genRingTerm φ f g α hα p) := by
   refine LinearMap.ext fun x => ?_
   have h1 := LinearMap.congr_fun (termMap_comp_cechD φ f p) x
-  have h2 := genTerm_comm (mapFamily φ f) g α hα B p (termMap φ f p x)
-  exact (congrArg (fun z => genTerm (mapFamily φ f) g α hα B (p + 1) z) h1).trans h2
+  have h2 := Stacks.Cech.genTerm_comm (mapFamily φ f) g α hα B p (termMap φ f p x)
+  exact (congrArg (fun z => Stacks.Cech.genTerm (mapFamily φ f) g α hα B (p + 1) z) h1).trans h2
 
 /-- **The comparison map of complexes along a ring map together with a reindexing.** -/
-def cechGenRingMap (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
+def _root_.Stacks.Cech.cechGenRingMap (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) :
-    cechComplex f A ⟶ ((ModuleCat.restrictScalars φ).mapHomologicalComplex
-      (ComplexShape.up ℕ)).obj (cechComplex g B) where
-  f p := ConcreteCategory.ofHom (C := ModuleCat.{u} A) (genRingTerm φ f g α hα p)
+    Stacks.Root.Cech.cechComplex f A ⟶ ((ModuleCat.restrictScalars φ).mapHomologicalComplex
+      (ComplexShape.up ℕ)).obj (Stacks.Root.Cech.cechComplex g B) where
+  f p := ConcreteCategory.ofHom (C := ModuleCat.{u} A) (Stacks.Cech.genRingTerm φ f g α hα p)
   comm' p q hpq := by
     obtain rfl : p + 1 = q := hpq
-    rw [cechComplex_d, Functor.mapHomologicalComplex_obj_d, cechComplex_d]
-    exact ConcreteCategory.ext (genRingTerm_comp_cechD φ f g α hα p).symm
+    rw [Stacks.Root.Cech.cechComplex_d, Functor.mapHomologicalComplex_obj_d, Stacks.Root.Cech.cechComplex_d]
+    exact ConcreteCategory.ext (Stacks.Cech.genRingTerm_comp_cechD φ f g α hα p).symm
 
 /-- The degreewise components of the comparison map of complexes. -/
-@[simp] theorem cechGenRingMap_f (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
+@[simp] theorem _root_.Stacks.Cech.cechGenRingMap_f (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
     (α : Fin s → Fin r) (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) (p : ℕ) :
-    ((cechGenRingMap φ f g α hα).f p).hom = genRingTerm φ f g α hα p := rfl
+    ((Stacks.Cech.cechGenRingMap φ f g α hα).f p).hom = Stacks.Cech.genRingTerm φ f g α hα p := rfl
 
 /-- Changing the index map changes the comparison map of terms accordingly. -/
-theorem genRingTerm_congr (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) {α α' : Fin s → Fin r}
+theorem _root_.Stacks.Cech.genRingTerm_congr (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) {α α' : Fin s → Fin r}
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n)
     (hα' : ∀ j : Fin s, ∃ n : ℕ, φ (f (α' j)) ∣ g j ^ n) (hαα : α = α') (p : ℕ) :
-    genRingTerm φ f g α hα p = genRingTerm φ f g α' hα' p := by
+    Stacks.Cech.genRingTerm φ f g α hα p = Stacks.Cech.genRingTerm φ f g α' hα' p := by
   subst hαα
   rfl
 
 /-- Changing the index map changes the comparison map of complexes accordingly. -/
-theorem cechGenRingMap_congr (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
+theorem _root_.Stacks.Cech.cechGenRingMap_congr (φ : A →+* B) (f : Fin r → A) (g : Fin s → B)
     {α α' : Fin s → Fin r} (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n)
     (hα' : ∀ j : Fin s, ∃ n : ℕ, φ (f (α' j)) ∣ g j ^ n) (hαα : α = α') :
-    cechGenRingMap φ f g α hα = cechGenRingMap φ f g α' hα' := by
+    Stacks.Cech.cechGenRingMap φ f g α hα = Stacks.Cech.cechGenRingMap φ f g α' hα' := by
   subst hαα
   rfl
 
 /-- **In degree zero the comparison is `φ` on the ring**: it sends the class of `a` in the
 summand indexed by the empty set to the class of `φ a`. -/
-theorem genRingTerm_lof_zero (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
+theorem _root_.Stacks.Cech.genRingTerm_lof_zero (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (α : Fin s → Fin r)
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) (a : A) :
-    genRingTerm φ f g α hα 0 (DirectSum.lof A (Idx r 0) (fun U => cechMod f A U.val) default
-        (LocalizedModule.mkLinearMap (cechSub f (∅ : Finset (Fin r))) A a)) =
-      DirectSum.lof B (Idx s 0) (fun V => cechMod g B V.val) default
-        (LocalizedModule.mkLinearMap (cechSub g (∅ : Finset (Fin s))) B (φ a)) := by
+    Stacks.Cech.genRingTerm φ f g α hα 0 (DirectSum.lof A (Idx r 0) (fun U => Stacks.Cech.cechMod f A U.val) default
+        (LocalizedModule.mkLinearMap (Stacks.Cech.cechSub f (∅ : Finset (Fin r))) A a)) =
+      DirectSum.lof B (Idx s 0) (fun V => Stacks.Cech.cechMod g B V.val) default
+        (LocalizedModule.mkLinearMap (Stacks.Cech.cechSub g (∅ : Finset (Fin s))) B (φ a)) := by
   have h1 := termMap_lof φ f 0 (default : Idx r 0)
-    (LocalizedModule.mkLinearMap (cechSub f (∅ : Finset (Fin r))) A a)
+    (LocalizedModule.mkLinearMap (Stacks.Cech.cechSub f (∅ : Finset (Fin r))) A a)
   have h2 := congrArg
-    (fun z => DirectSum.lof B (Idx r 0) (fun U => cechMod (mapFamily φ f) B U.val) default z)
+    (fun z => DirectSum.lof B (Idx r 0) (fun U => Stacks.Cech.cechMod (mapFamily φ f) B U.val) default z)
     (modMap_mkLinearMap φ f (∅ : Finset (Fin r)) a)
-  have h3 := genTerm_lof_zero (mapFamily φ f) g α hα B (φ a)
-  exact (congrArg (fun z => genTerm (mapFamily φ f) g α hα B 0 z) (h1.trans h2)).trans h3
+  have h3 := Stacks.Cech.genTerm_lof_zero (mapFamily φ f) g α hα B (φ a)
+  exact (congrArg (fun z => Stacks.Cech.genTerm (mapFamily φ f) g α hα B 0 z) (h1.trans h2)).trans h3
 
 /-! ### Functoriality -/
 
 /-- **Along the identity ring map the comparison is the same-ring comparison.** -/
-theorem genRingTerm_id_ring (f : Fin r → A) (g : Fin s → A) (α : Fin s → Fin r)
+theorem _root_.Stacks.Cech.genRingTerm_id_ring (f : Fin r → A) (g : Fin s → A) (α : Fin s → Fin r)
     (hα : ∀ j : Fin s, ∃ n : ℕ, (RingHom.id A) (f (α j)) ∣ g j ^ n) (p : ℕ) :
-    genRingTerm (RingHom.id A) f g α hα p = genTerm f g α hα A p := by
+    Stacks.Cech.genRingTerm (RingHom.id A) f g α hα p = Stacks.Cech.genTerm f g α hα A p := by
   refine LinearMap.ext fun x => ?_
-  exact congrArg (fun z => genTerm (mapFamily (RingHom.id A) f) g α hα A p z)
+  exact congrArg (fun z => Stacks.Cech.genTerm (mapFamily (RingHom.id A) f) g α hα A p z)
     (LinearMap.congr_fun (termMap_id f p) x)
 
 /-- **The comparisons compose**, degreewise: for `A → B → C` the composite of the comparison for
 `φ` and `α` with the comparison for `ψ` and `β` is the comparison for `ψ ∘ φ` and `α ∘ β`. -/
-theorem genRingTerm_comp (φ : A →+* B) (ψ : B →+* C) (f : Fin r → A) (g : Fin s → B)
+theorem _root_.Stacks.Cech.genRingTerm_comp (φ : A →+* B) (ψ : B →+* C) (f : Fin r → A) (g : Fin s → B)
     (h : Fin t → C) (α : Fin s → Fin r) (β : Fin t → Fin s)
     (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n)
     (hβ : ∀ k : Fin t, ∃ n : ℕ, ψ (g (β k)) ∣ h k ^ n)
     (hαβ : ∀ k : Fin t, ∃ n : ℕ, (ψ.comp φ) (f (α (β k))) ∣ h k ^ n) (p : ℕ) :
-    (restrictHom φ (ModuleCat.ofHom (genRingTerm ψ g h β hβ p))).comp
-        (genRingTerm φ f g α hα p) = genRingTerm (ψ.comp φ) f h (α ∘ β) hαβ p := by
+    (restrictHom φ (ModuleCat.ofHom (Stacks.Cech.genRingTerm ψ g h β hβ p))).comp
+        (Stacks.Cech.genRingTerm φ f g α hα p) = Stacks.Cech.genRingTerm (ψ.comp φ) f h (α ∘ β) hαβ p := by
   refine LinearMap.ext fun x => ?_
   have e1 := LinearMap.congr_fun (termMap_comp_genTerm ψ (mapFamily φ f) g α hα p)
     (termMap φ f p x)
   have e2 := LinearMap.congr_fun
-    (genTerm_comp (mapFamily ψ (mapFamily φ f)) (mapFamily ψ g) α
+    (Stacks.Cech.genTerm_comp (mapFamily ψ (mapFamily φ f)) (mapFamily ψ g) α
       (mapFamily_dvd ψ (mapFamily φ f) g α hα) C h β hβ hαβ p)
     (termMap ψ (mapFamily φ f) p (termMap φ f p x))
   have e3 := LinearMap.congr_fun (termMap_comp_termMap φ ψ f p) x
-  refine ((congrArg (fun z => genTerm (mapFamily ψ g) h β hβ C p z) e1.symm).trans e2).trans ?_
+  refine ((congrArg (fun z => Stacks.Cech.genTerm (mapFamily ψ g) h β hβ C p z) e1.symm).trans e2).trans ?_
   exact congrArg
-    (fun z => genTerm (mapFamily ψ (mapFamily φ f)) h (α ∘ β) hαβ C p z) e3
+    (fun z => Stacks.Cech.genTerm (mapFamily ψ (mapFamily φ f)) h (α ∘ β) hαβ C p z) e3
 
 /-- **A same-ring comparison on the source is absorbed** into the comparison along a ring map. -/
-theorem genRingTerm_comp_genTerm (φ : A →+* B) (f : Fin r → A) (f' : Fin s → A) (g : Fin t → B)
+theorem _root_.Stacks.Cech.genRingTerm_comp_genTerm (φ : A →+* B) (f : Fin r → A) (f' : Fin s → A) (g : Fin t → B)
     (α : Fin s → Fin r) (hα : ∀ j : Fin s, ∃ n : ℕ, f (α j) ∣ f' j ^ n) (β : Fin t → Fin s)
     (hβ : ∀ k : Fin t, ∃ n : ℕ, φ (f' (β k)) ∣ g k ^ n) (γ : Fin t → Fin r)
     (hγ : ∀ k : Fin t, ∃ n : ℕ, φ (f (γ k)) ∣ g k ^ n) (hγαβ : γ = α ∘ β) (p : ℕ) :
-    (genRingTerm φ f' g β hβ p).comp (genTerm f f' α hα A p) = genRingTerm φ f g γ hγ p := by
+    (Stacks.Cech.genRingTerm φ f' g β hβ p).comp (Stacks.Cech.genTerm f f' α hα A p) = Stacks.Cech.genRingTerm φ f g γ hγ p := by
   subst hγαβ
   refine LinearMap.ext fun x => ?_
   have e1 := LinearMap.congr_fun (termMap_comp_genTerm φ f f' α hα p) x
   have e2 := LinearMap.congr_fun
-    (genTerm_comp (mapFamily φ f) (mapFamily φ f') α (mapFamily_dvd φ f f' α hα) B g β hβ
+    (Stacks.Cech.genTerm_comp (mapFamily φ f) (mapFamily φ f') α (mapFamily_dvd φ f f' α hα) B g β hβ
       (fun k => hγ k) p) (termMap φ f p x)
-  exact (congrArg (fun z => genTerm (mapFamily φ f') g β hβ B p z) e1.symm).trans e2
+  exact (congrArg (fun z => Stacks.Cech.genTerm (mapFamily φ f') g β hβ B p z) e1.symm).trans e2
 
 /-- **A same-ring comparison on the target is absorbed** into the comparison along a ring map. -/
-theorem genTerm_comp_genRingTerm (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (g' : Fin t → B)
+theorem _root_.Stacks.Cech.genTerm_comp_genRingTerm (φ : A →+* B) (f : Fin r → A) (g : Fin s → B) (g' : Fin t → B)
     (α : Fin s → Fin r) (hα : ∀ j : Fin s, ∃ n : ℕ, φ (f (α j)) ∣ g j ^ n) (δ : Fin t → Fin s)
     (hδ : ∀ k : Fin t, ∃ n : ℕ, g (δ k) ∣ g' k ^ n) (γ : Fin t → Fin r)
     (hγ : ∀ k : Fin t, ∃ n : ℕ, φ (f (γ k)) ∣ g' k ^ n) (hγαδ : γ = α ∘ δ) (p : ℕ) :
-    (restrictHom φ (ModuleCat.ofHom (genTerm g g' δ hδ B p))).comp (genRingTerm φ f g α hα p)
-      = genRingTerm φ f g' γ hγ p := by
+    (restrictHom φ (ModuleCat.ofHom (Stacks.Cech.genTerm g g' δ hδ B p))).comp (Stacks.Cech.genRingTerm φ f g α hα p)
+      = Stacks.Cech.genRingTerm φ f g' γ hγ p := by
   subst hγαδ
   exact LinearMap.ext fun x => LinearMap.congr_fun
-    (genTerm_comp (mapFamily φ f) g α hα B g' δ hδ (fun k => hγ k) p) (termMap φ f p x)
+    (Stacks.Cech.genTerm_comp (mapFamily φ f) g α hα B g' δ hδ (fun k => hγ k) p) (termMap φ f p x)
 
 end Cech
 

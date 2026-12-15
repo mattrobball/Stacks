@@ -43,10 +43,11 @@ the degreewise extension of scalars along `f` of the cotangent simplicial module
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe t u v
@@ -96,13 +97,14 @@ theorem shortExact_map_alternatingFaceMapCochainComplex {C : Type*} [Category* C
 end AlgebraicTopology
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The cotangent complex is the reindexed alternating face map complex of the cotangent
 simplicial module. -/
 theorem cotangentComplex_eq_alternatingFaceMapCochainComplex_obj (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) :
     cotangentComplex A B =
-      (alternatingFaceMapCochainComplex (ModuleCat.{max u v} B)).obj
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} B)).obj
         (cotangentSimplicialModule A B).object :=
   rfl
 
@@ -112,7 +114,7 @@ noncomputable def cotangentDifferentialComplexes (A : Type u) [CommRing A]
     {B C : CommAlgCat.{max u v} A} (f : B ⟶ C) :
     ShortComplex (CochainComplex (ModuleCat.{max u v} C) ℤ) :=
   (standardResolutionDifferentialSequence A f).complex.map
-    (alternatingFaceMapCochainComplex (ModuleCat.{max u v} C))
+    (AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} C))
 
 /-- The middle term of the differential short complex is the cotangent complex `L_{C/A}`. -/
 theorem cotangentDifferentialComplexes_X₂ (A : Type u) [CommRing A]
@@ -142,7 +144,7 @@ complexes of `C`-modules is short exact. -/
 theorem cotangentDifferentialComplexes_shortExact (A : Type u) [CommRing A]
     {B C : CommAlgCat.{max u v} A} (f : B ⟶ C) (hf : Function.Injective f.hom) :
     (cotangentDifferentialComplexes A f).ShortExact :=
-  shortExact_map_alternatingFaceMapCochainComplex
+  AlgebraicTopology.shortExact_map_alternatingFaceMapCochainComplex
     (standardResolution_differentials_shortExact A f hf)
 
 /-- The triangle in `D(ModuleCat C)` attached to the differential short exact sequence of the
@@ -168,7 +170,7 @@ theorem cotangentTriangle_obj₁ (A : Type u) [CommRing A]
     {B C : CommAlgCat.{max u v} A} [HasDerivedCategory.{t} (ModuleCat.{max u v} C)]
     (f : B ⟶ C) (hf : Function.Injective f.hom) :
     (cotangentTriangle A f hf).obj₁ =
-      DerivedCategory.Q.obj ((alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).obj
+      DerivedCategory.Q.obj ((AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).obj
         ((cotangentSimplicialModule A B).object ⋙
           ModuleCat.extendScalars f.hom.toRingHom)) :=
   rfl
@@ -186,7 +188,7 @@ theorem cotangentTriangle_obj₃ (A : Type u) [CommRing A]
     {B C : CommAlgCat.{max u v} A} [HasDerivedCategory.{t} (ModuleCat.{max u v} C)]
     (f : B ⟶ C) (hf : Function.Injective f.hom) :
     (cotangentTriangle A f hf).obj₃ =
-      DerivedCategory.Q.obj ((alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).obj
+      DerivedCategory.Q.obj ((AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).obj
         (relativeCotangentSimplicialObject A f)) :=
   rfl
 
@@ -197,7 +199,7 @@ theorem cotangentTriangle_mor₁ (A : Type u) [CommRing A]
     (f : B ⟶ C) (hf : Function.Injective f.hom) :
     (cotangentTriangle A f hf).mor₁ =
       DerivedCategory.Q.map
-        ((alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).map
+        ((AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).map
           (differentialSequenceFirstMap A f)) :=
   rfl
 
@@ -208,10 +210,11 @@ theorem cotangentTriangle_mor₂ (A : Type u) [CommRing A]
     (f : B ⟶ C) (hf : Function.Injective f.hom) :
     (cotangentTriangle A f hf).mor₂ =
       DerivedCategory.Q.map
-        ((alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).map
+        ((AlgebraicTopology.alternatingFaceMapCochainComplex (ModuleCat.{max u v} C)).map
           (differentialSequenceSecondMap A f)) :=
   rfl
 
 end CommAlgCat
 
 end
+end Stacks

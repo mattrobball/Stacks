@@ -57,9 +57,11 @@ degree-`n` part of `Sym_k k` is the line spanned by the `n`-th power of the cano
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 /-- The canonical map of a commutative ring into the symmetric algebra of itself, as a module
 over itself, kills only zero. -/
@@ -126,6 +128,7 @@ public theorem eq_zero_of_mem_symmetricPower_of_lift_id_eq_zero (R : Type*) [Com
 end SymPow
 
 namespace Projectivization
+open scoped _root_.Projectivization
 
 /-- A linear equivalence induces an equivalence of projectivizations. -/
 public def mapEquiv {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
@@ -156,6 +159,7 @@ public theorem apply_mapEquiv_rep_eq_zero_iff {K V W : Type*} [Field K] [AddComm
 end Projectivization
 
 namespace Module.Dual
+open scoped _root_.Module _root_.Module.Dual
 
 /-- Two linear functionals with the same kernel differ by a unit scalar. -/
 public theorem exists_units_smul_eq_of_forall_eq_zero_iff {k V : Type*} [Field k]
@@ -176,6 +180,7 @@ public theorem exists_units_smul_eq_of_forall_eq_zero_iff {k V : Type*} [Field k
 end Module.Dual
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -565,3 +570,4 @@ public noncomputable def closedPointsEquivDual [IsAlgClosed k] [Module.Finite k 
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

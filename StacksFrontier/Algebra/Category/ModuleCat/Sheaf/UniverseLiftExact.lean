@@ -36,13 +36,15 @@ between abelian categories which is left exact and preserves epimorphisms carrie
 sequences to short exact sequences, hence is right exact as well.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ u₁ w z t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section ULift
 
@@ -62,13 +64,13 @@ abelian presheaves it is postcomposition with `AddCommGrpCat.uliftFunctor`, and 
 functor reflects the finite limits it preserves. -/
 instance uliftFunctor_preservesFiniteLimits :
     PreservesFiniteLimits (uliftFunctor.{v₁, u₁, w, z, t} (R := R)) := by
-  let G := toSheaf.{max z t} R ⋙ sheafToPresheaf J AddCommGrpCat.{max z t}
+  let G := SheafOfModules.toSheaf.{max z t} R ⋙ sheafToPresheaf J AddCommGrpCat.{max z t}
   have : G.ReflectsIsomorphisms := by
-    have : (toSheaf.{max z t} R).ReflectsIsomorphisms := inferInstance
+    have : (SheafOfModules.toSheaf.{max z t} R).ReflectsIsomorphisms := inferInstance
     exact reflectsIsomorphisms_comp _ _
   have : ReflectsFiniteLimits G := ⟨fun K _ _ ↦ reflectsLimitsOfShape_of_reflectsIsomorphisms⟩
   have : PreservesFiniteLimits (uliftFunctor.{v₁, u₁, w, z, t} (R := R) ⋙ G) := by
-    change PreservesFiniteLimits ((toSheaf.{z} R ⋙ sheafToPresheaf J AddCommGrpCat.{z}) ⋙
+    change PreservesFiniteLimits ((SheafOfModules.toSheaf.{z} R ⋙ sheafToPresheaf J AddCommGrpCat.{z}) ⋙
       (Functor.whiskeringRight Cᵒᵖ _ _).obj AddCommGrpCat.uliftFunctor.{t, z})
     exact comp_preservesFiniteLimits _ _
   exact preservesFiniteLimits_of_reflects_of_preserves _ G
@@ -113,3 +115,4 @@ end ULift
 end SheafOfModules
 
 end
+end Stacks

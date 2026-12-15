@@ -100,6 +100,7 @@ exact sequence around its target — not a `Nonempty` placeholder; what choice s
   [Tag 09KT](https://stacks.math.columbia.edu/tag/09KT), which supplies its steps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -667,3 +668,4 @@ theorem resolutionAug_injective : Function.Injective (resolutionAug M).toFun := 
 end DifferentialGradedModule
 
 end
+end Stacks

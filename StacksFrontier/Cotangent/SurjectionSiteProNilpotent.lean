@@ -59,7 +59,7 @@ transports the vanishing across the change of coefficients, and
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
-open StacksDraft.PolynomialLocalComplex (eq_zero_of_iso_comp_comp_iso
+open _root_.Stacks.StacksDraft.PolynomialLocalComplex (eq_zero_of_iso_comp_comp_iso
   homologyMap_eq_zero_of_map_eq_zero)
 
 universe u
@@ -143,24 +143,24 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-! ### The inclusions of the filtration, as a filtration of presheaves of `𝒪`-modules -/
 
 /-- The inclusion `𝒦ⁿ ⊆ 𝒦ⁿ` of presheaves of `𝒪`-modules is the identity. -/
-lemma smallPolynomialAugmentationIdealPowStructureOfLE_self (n : ℕ) (h : n ≤ n) :
-    smallPolynomialAugmentationIdealPowStructureOfLE A B κ h =
-      𝟙 (smallPolynomialAugmentationIdealPowStructureModule A B κ n) :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE_self (n : ℕ) (h : n ≤ n) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ h =
+      𝟙 (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n) :=
   PresheafOfModules.hom_ext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext rfl)
 
 /-- The inclusions `𝒦ᵐ ⊆ 𝒦ⁿ` of presheaves of `𝒪`-modules compose. -/
-lemma smallPolynomialAugmentationIdealPowStructureOfLE_comp {n m p : ℕ} (h : n ≤ m)
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE_comp {n m p : ℕ} (h : n ≤ m)
     (h' : m ≤ p) :
-    smallPolynomialAugmentationIdealPowStructureOfLE A B κ h' ≫
-        smallPolynomialAugmentationIdealPowStructureOfLE A B κ h =
-      smallPolynomialAugmentationIdealPowStructureOfLE A B κ (h.trans h') :=
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ h' ≫
+        Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ h =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ (h.trans h') :=
   PresheafOfModules.hom_ext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext rfl)
 
 /-! ### The augmentation on sections, in coordinates -/
 
 /-- The ideal of the variables of `A[E]` is contained in the kernel of a ring map killing every
 variable. -/
-private lemma span_range_X_le_ker {E : Type u} {S : Type u} [Ring S]
+private lemma _root_.Stacks.CommAlgCat.span_range_X_le_ker {E : Type u} {S : Type u} [Ring S]
     (f : MvPolynomial E A →+* S) (hf : ∀ e, f (MvPolynomial.X e) = 0) :
     (Ideal.span (Set.range (MvPolynomial.X : E → MvPolynomial E A)) :
         Ideal (MvPolynomial E A)) ≤ RingHom.ker f := by
@@ -169,45 +169,45 @@ private lemma span_range_X_le_ker {E : Type u} {S : Type u} [Ring S]
   rw [RingHom.mem_ker, hf]
 
 /-- **The augmentation `𝒪(X) ⟶ B̲(X)` on a variable** is the point naming `X`. -/
-lemma smallPolynomialAugmentation_app_hom_X (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ)
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentation_app_hom_X (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)
     (e : ↥(X.unop.unop.1)) :
-    ((smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) =
-      smallSitePoint A B κ X e := by
-  have hplumb : ((smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) =
+    ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) =
+      Stacks.CommAlgCat.smallSitePoint A B κ X e := by
+  have hplumb : ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) =
       MvPolynomial.aeval (fun s : ↥(X.unop.unop.1) => (X.unop.unop.2 s : (B : Type u)))
         (MvPolynomial.X e) := rfl
   rw [hplumb, MvPolynomial.aeval_X]
 
 /-- **The augmentation kills every variable at an object whose point is `0`.** -/
-lemma smallPolynomialAugmentation_app_hom_X_eq_zero
-    (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ) (h0 : smallSitePoint A B κ X = 0)
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentation_app_hom_X_eq_zero
+    (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) (h0 : Stacks.CommAlgCat.smallSitePoint A B κ X = 0)
     (e : ↥(X.unop.unop.1)) :
-    ((smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) = 0 :=
-  (smallPolynomialAugmentation_app_hom_X A B κ X e).trans (congrFun h0 e)
+    ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom (MvPolynomial.X e) = 0 :=
+  (Stacks.CommAlgCat.smallPolynomialAugmentation_app_hom_X A B κ X e).trans (congrFun h0 e)
 
 /-! ### The local claim in the shape the global half consumes -/
 
 /-- **The local claim of [Stacks, Tag 08RF] in the shape the global half consumes.** Over an
 object `X` of the small model whose point is `0`, the inclusion `𝒦ᵐ ⊆ 𝒦ⁿ` induces the zero map
 on `L_j(B̲(X) ⊗_{𝒪(X)} -)` for every `j` strictly below the step size `m - n`. -/
-theorem leftDerived_extendScalars_map_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero
-    (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ) (h0 : smallSitePoint A B κ X = 0)
+theorem _root_.Stacks.CommAlgCat.leftDerived_extendScalars_map_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero
+    (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) (h0 : Stacks.CommAlgCat.smallSitePoint A B κ X = 0)
     {m n : ℕ} (h : n ≤ m) (j : ℕ) (hj : j < m - n) :
     ((Stacks.NoncommChangeOfRings.extendScalars.{u}
-        ((smallPolynomialAugmentation A B κ).app X).hom).leftDerived j).map
-      ((smallPolynomialAugmentationIdealPowStructureOfLE A B κ h).app X) = 0 := by
+        ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom).leftDerived j).map
+      ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ h).app X) = 0 := by
   obtain ⟨k, rfl⟩ : ∃ k, m = n + k := ⟨m - n, by omega⟩
   exact Stacks.NoncommChangeOfRings.leftDerived_extendScalars_map_eq_zero_of_tor'
     (R := MvPolynomial ↥(X.unop.unop.1) A) (S := (B : Type u))
-    ((smallPolynomialAugmentation A B κ).app X).hom j _
-    (tor'_map_app_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero A B κ n k j
+    ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom j _
+    (Stacks.CommAlgCat.tor'_map_app_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero A B κ n k j
       (by omega) X h0 _ fun r hr x => by
-        have hr0 : ((smallPolynomialAugmentation A B κ).app X).hom r = 0 :=
-          span_range_X_le_ker A
-            (((smallPolynomialAugmentation A B κ).app X).hom :
+        have hr0 : ((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom r = 0 :=
+          Stacks.CommAlgCat.span_range_X_le_ker A
+            (((Stacks.CommAlgCat.smallPolynomialAugmentation A B κ).app X).hom :
               MvPolynomial ↥(X.unop.unop.1) A →+* (B : Type u))
-            (smallPolynomialAugmentation_app_hom_X_eq_zero A B κ X h0) hr
-        exact ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero _ r hr0 x)
+            (Stacks.CommAlgCat.smallPolynomialAugmentation_app_hom_X_eq_zero A B κ X h0) hr
+        exact Stacks.ModuleCat.restrictScalars.smul_eq_zero_of_map_eq_zero _ r hr0 x)
 
 /-! ### `hpro` -/
 
@@ -220,9 +220,9 @@ surjective `A → B` and every `k`, the inclusion `𝒦^{n+k²} ⊆ 𝒦ⁿ` ind
 `H_i(C_{B/A}, -)` for every `n` and every `i < k`.
 
 This is the second claim in the proof of [Stacks, Tag 08RF]. -/
-theorem smallPolynomialAugmentationProNilpotent
+theorem _root_.Stacks.CommAlgCat.smallPolynomialAugmentationProNilpotent
     (hsurj : Function.Surjective (algebraMap A (B : Type u))) :
-    SmallPolynomialAugmentationProNilpotent A B (standardResolutionVarCardinal A B) := by
+    Stacks.CommAlgCat.SmallPolynomialAugmentationProNilpotent A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) := by
   intro k
   refine ⟨k * k, fun n i hi => ?_⟩
   -- the arithmetic of the chain of `k` steps of size `k`
@@ -237,95 +237,95 @@ theorem smallPolynomialAugmentationProNilpotent
   have hN : (fun j => n + (k - j) * k) k = n := by simp
   -- the global chain argument
   have hchain := Stacks.ChaoticSite.homology_derivedColimit_tensor_map_eq_zero_of_objectwise
-    (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))
-    (fun m => smallPolynomialAugmentationIdealPowStructureModule A B
-      (standardResolutionVarCardinal A B) m)
-    (fun {m n} h => smallPolynomialAugmentationIdealPowStructureOfLE A B
-      (standardResolutionVarCardinal A B) h)
-    (fun m h => smallPolynomialAugmentationIdealPowStructureOfLE_self A B _ m h)
-    (fun {_ _ _} h h' => smallPolynomialAugmentationIdealPowStructureOfLE_comp A B _ h h')
-    (fun U => smallSitePoint A B (standardResolutionVarCardinal A B) U = 0)
-    (fun {_ _} α hα U => app_eq_zero_of_forall_smallSitePoint_eq_zero A B
-      (standardResolutionVarCardinal A B) hsurj α hα U)
+    (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
+    (fun m => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) m)
+    (fun {m n} h => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) h)
+    (fun m h => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE_self A B _ m h)
+    (fun {_ _ _} h h' => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE_comp A B _ h h')
+    (fun U => Stacks.CommAlgCat.smallSitePoint A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) U = 0)
+    (fun {_ _} α hα U => Stacks.CommAlgCat.app_eq_zero_of_forall_smallSitePoint_eq_zero A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) hsurj α hα U)
     (fun U hU m' n' h j hj =>
-      leftDerived_extendScalars_map_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero
-        A B (standardResolutionVarCardinal A B) U hU h j hj)
+      Stacks.CommAlgCat.leftDerived_extendScalars_map_smallPolynomialAugmentationIdealPowStructureOfLE_eq_zero
+        A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) U hU h j hj)
     k (fun j => n + (k - j) * k) hmono hstepsize (Nat.le_add_right n (k * k)) hM hN i hi
   -- transport the vanishing back across the change of coefficients
   have h08QJ : IsIso ((Stacks.ChaoticSite.derivedColimitTensorComparison
-      (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).app
+      (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).app
         (DerivedCategory.Q.obj
           ((HomologicalComplex.single (PresheafOfModules.{u}
-            (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+            (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
               (ComplexShape.up ℤ) 0).obj
-            (smallPolynomialAugmentationIdealPowStructureModule A B
-              (standardResolutionVarCardinal A B) n)))) :=
-    isIso_derivedColimitTensorComparison_smallPolynomialAugmentationIdealPow A B n
+            (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B
+              (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n)))) :=
+    Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialAugmentationIdealPow A B n
   have hnat := congrArg
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} (-(i : ℤ))).map
     ((Stacks.ChaoticSite.derivedColimitTensorComparison
-      (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).naturality
+      (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).naturality
       (DerivedCategory.Q.map ((HomologicalComplex.single (PresheafOfModules.{u}
-        (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
-          (ComplexShape.up ℤ) 0).map (smallPolynomialAugmentationIdealPowStructureOfLE A B
-        (standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k))))))
+        (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
+          (ComplexShape.up ℤ) 0).map (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B
+        (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k))))))
   rw [Functor.map_comp, Functor.map_comp] at hnat
   have hLHS : (DerivedCategory.homologyFunctor AddCommGrpCat.{u} (-(i : ℤ))).map
       ((Stacks.ChaoticSite.abelianDerivedColimitOfModules
-        (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B))).map
+        (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).map
         (DerivedCategory.Q.map ((HomologicalComplex.single (PresheafOfModules.{u}
-          (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
-            (ComplexShape.up ℤ) 0).map (smallPolynomialAugmentationIdealPowStructureOfLE A B
-          (standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k)))))) = 0 := by
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
+            (ComplexShape.up ℤ) 0).map (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B
+          (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k)))))) = 0 := by
     refine zero_of_comp_mono _ (hnat.trans ?_)
     rw [hchain]
     exact comp_zero
   -- drop the module coefficients, and read `L_i colim` through `Lπ_!`
   refine Stacks.ChaoticSite.leftDerivedColim_map_eq_zero_of_forget
-    (standardResolutionSmallCosimplicialObject A B)
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) i _ ?_
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) i _ ?_
   refine Stacks.ChaoticSite.AbelianValued.leftDerivedColim_map_eq_zero
-    (standardResolutionSmallCosimplicialObject A B)
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) i _ ?_
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) i _ ?_
   -- the abelian presheaf underlying `𝒦ⁿ` as an `𝒪`-module is the one of `𝒦ⁿ` as a `B`-module
   have E := Functor.isoWhiskerLeft
       (HomologicalComplex.single (PresheafOfModules.{u}
-        (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+        (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
           (ComplexShape.up ℤ) 0)
       (Functor.isoWhiskerRight
         (PresheafOfModules.toPresheaf.{u}
-          (smallPolynomialStructurePresheaf A B
-            (standardResolutionVarCardinal A B))).mapDerivedCategoryFactors
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).mapDerivedCategoryFactors
         (Stacks.CategoryHomology.totalDerivedColimit
-            (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))
+            (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
             AddCommGrpCat.{u} ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} (-(i : ℤ)))) ≪≫
     Functor.isoWhiskerRight
       (HomologicalComplex.singleMapHomologicalComplex
         (PresheafOfModules.toPresheaf.{u}
-          (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
         (ComplexShape.up ℤ) 0)
       (DerivedCategory.Q ⋙
         Stacks.CategoryHomology.totalDerivedColimit
-            (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))
+            (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
             AddCommGrpCat.{u} ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} (-(i : ℤ)))
-  have hnat2 := E.hom.naturality (smallPolynomialAugmentationIdealPowStructureOfLE A B
-    (standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k)))
+  have hnat2 := E.hom.naturality (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k)))
   rw [show (HomologicalComplex.single (PresheafOfModules.{u}
-        (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+        (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
           (ComplexShape.up ℤ) 0 ⋙
-      (DerivedCategory.Q ⋙ (PresheafOfModules.toPresheaf.{u} (smallPolynomialStructurePresheaf A B
-        (standardResolutionVarCardinal A B))).mapDerivedCategory) ⋙
+      (DerivedCategory.Q ⋙ (PresheafOfModules.toPresheaf.{u} (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B
+        (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).mapDerivedCategory) ⋙
       (Stacks.CategoryHomology.totalDerivedColimit
-          (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
           AddCommGrpCat.{u} ⋙
         DerivedCategory.homologyFunctor AddCommGrpCat.{u} (-(i : ℤ)))).map
-      (smallPolynomialAugmentationIdealPowStructureOfLE A B
-        (standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k))) = 0 from hLHS,
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B
+        (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Nat.le_add_right n (k * k))) = 0 from hLHS,
     zero_comp] at hnat2
-  exact zero_of_epi_comp (E.hom.app (smallPolynomialAugmentationIdealPowStructureModule A B
-    (standardResolutionVarCardinal A B) (n + k * k))) hnat2.symm
+  exact zero_of_epi_comp (E.hom.app (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (n + k * k))) hnat2.symm
 
 end Standard
 

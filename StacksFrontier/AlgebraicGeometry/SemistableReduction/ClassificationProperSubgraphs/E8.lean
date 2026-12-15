@@ -44,9 +44,11 @@ numbers at once. The chain is `i 0, …, i 6` and the leaf `i 7` is attached to
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 /-- The seven vertices of `E₈` forming its `D₇` subdiagram, in fork order. -/
 private def e8ForkOrder (j : Fin 7) : Fin 8 :=
@@ -474,3 +476,4 @@ public theorem multiplicity_le_of_e8_at_seven :
 end
 
 end AlgebraicGeometry.NumericalType
+end Stacks

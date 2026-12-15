@@ -44,15 +44,17 @@ Let `𝒯 --g--> 𝒵 --i--> 𝒳` be 1-morphisms of locally Noetherian algebrai
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The square of a 1-morphism against itself.** For `i : 𝒵 ⟶ 𝒳` the 2-commutative square
 
@@ -70,7 +72,7 @@ exactly when `i` is a monomorphism, which is the implication (1) ⟹ (3) of Stac
 definition itself assumes nothing. -/
 @[reducible]
 def selfCospanSquare {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (i : 𝒵 ⟶ 𝒳) :
-    Bicategory.TwoCommSq i i where
+    CategoryTheory.Bicategory.TwoCommSq i i where
   pt := 𝒵
   fst := 𝟙 𝒵
   snd := 𝟙 𝒵
@@ -82,14 +84,14 @@ monomorphism `i : 𝒵 ⟶ 𝒳`.** The square `AlgebraicGeometry.Stack.selfCosp
 noncomputable def isTwoFibreProduct_selfCospanSquare
     {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (i : 𝒵 ⟶ 𝒳)
     (hi : AlgebraicStacks.IsMonomorphism B S hS i) :
-    Bicategory.IsTwoFibreProduct (selfCospanSquare B S hS i) := by
-  refine Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (selfCospanSquare B S hS i) := by
+  refine CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         i.hom i.hom)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} i.hom i.hom
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} i.hom i.hom
         (selfCospanSquare B S hS i).underlying) ?_)
-  exact (TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
+  exact (CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
     𝒵.val.property 𝒳.val.property i.hom.hom.w).1
     (AlgebraicStacks.full_and_faithful_homFunctor_of_isMonomorphism B S hS i hi)
 
@@ -99,17 +101,17 @@ product of the cospan `(𝟙 𝒵, g)`. Its apex is `𝒯`, its second leg is `�
 `g ≫ 𝟙 𝒵`, pasting being what composes the legs. -/
 @[reducible]
 private noncomputable def pastedGraphSquare {𝒯 𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (g : 𝒯 ⟶ 𝒵) (i : 𝒵 ⟶ 𝒳) : Bicategory.TwoCommSq i (g ≫ i) :=
-  (selfCospanSquare B S hS i).pasteSnd (Bicategory.TwoCommSq.idCospan g)
+    (g : 𝒯 ⟶ 𝒵) (i : 𝒵 ⟶ 𝒳) : CategoryTheory.Bicategory.TwoCommSq i (g ≫ i) :=
+  (selfCospanSquare B S hS i).pasteSnd (CategoryTheory.Bicategory.TwoCommSq.idCospan g)
 
 /-- The graph square `AlgebraicGeometry.Stack.pastedGraphSquare` of `g` along a monomorphism `i`
 is 2-cartesian. -/
 private noncomputable def isTwoFibreProduct_pastedGraphSquare
     {𝒯 𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒯 ⟶ 𝒵) (i : 𝒵 ⟶ 𝒳)
     (hi : AlgebraicStacks.IsMonomorphism B S hS i) :
-    Bicategory.IsTwoFibreProduct (pastedGraphSquare B S hS g i) :=
-  Bicategory.isTwoFibreProduct_pasteSnd _ (isTwoFibreProduct_selfCospanSquare B S hS i hi) _
-    (Bicategory.isTwoFibreProduct_idCospan g)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (pastedGraphSquare B S hS g i) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd _ (isTwoFibreProduct_selfCospanSquare B S hS i hi) _
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan g)
 
 /-- The map on points of the identity 1-morphism of an algebraic stack fixes every point, the
 fibred-in-groupoids witness of the source being `𝒯.val.property` rather than a choice extracted
@@ -162,3 +164,4 @@ theorem relativeStackDimensionAt_comp_of_isMonomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -109,7 +109,7 @@ universe w v u
 /-- A property of objects is essentially small relative to `w` as soon as it has a *complete
 invariant* valued in a `w`-small type: a function `κ` on the objects satisfying the property such
 that two objects with the same value of `κ` are isomorphic. -/
-theorem essentiallySmall_of_invariant {C : Type u} [Category.{v} C] (P : ObjectProperty C)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.essentiallySmall_of_invariant {C : Type u} [Category.{v} C] (P : ObjectProperty C)
     {α : Type*} [Small.{w} α] (κ : Subtype P → α)
     (h : ∀ L L' : Subtype P, κ L = κ L' → Nonempty (L.val ≅ L'.val)) :
     ObjectProperty.EssentiallySmall.{w} P := by
@@ -368,7 +368,7 @@ theorem injective_encode_of_isInvertible
 noncomputable def isoOfCodeEq
     (hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf O))
     (L₁ L₂ : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [IsInvertible O hO L₁] [IsInvertible O hO L₂] (h : code L₁.val = code L₂.val) :
+    [IsInvertible O hO L₁] [IsInvertible O hO L₂] (h : Stacks.PresheafOfModules.code L₁.val = Stacks.PresheafOfModules.code L₂.val) :
     L₁ ≅ L₂ :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
     (Stacks.PresheafOfModules.isoOfCodeEq h

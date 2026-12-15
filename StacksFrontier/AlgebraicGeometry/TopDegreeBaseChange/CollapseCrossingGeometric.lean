@@ -132,7 +132,7 @@ a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.AffineBase
@@ -266,7 +266,7 @@ theorem hamb_openSubschemeTopSections
       ((((modulePushforward f.toLRSHom.toShHom).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (injectiveResolution (E.obj Z)).cocomplex).sc p) := fun Z =>
   have := hamb Z
-  ShortComplex.preservesLeftHomologyOf_comp _
+  CategoryTheory.ShortComplex.preservesLeftHomologyOf_comp _
     (sectionsOverOpen Y.toSheafedSpace (V.ι ''ᵁ ⊤)) (imageTopRestrictScalarsOf Y V)
 
 /-- **The square's restricted pointwise hypothesis.** The `ψ` side's degeneration at the pair
@@ -284,7 +284,7 @@ theorem hres_openSubschemeTopSections
           (preimageOpen f.toLRSHom.toShHom V)).obj Z)).cocomplex).sc p) := fun Z => by
   simp only [← toShHom_morphismRestrict f V]
   have := hres Z
-  exact ShortComplex.preservesLeftHomologyOf_comp
+  exact CategoryTheory.ShortComplex.preservesLeftHomologyOf_comp
     ((((modulePushforward (f ∣_ V).toLRSHom.toShHom).mapHomologicalComplex
       (ComplexShape.up ℕ)).obj
         (injectiveResolution ((openSubschemeRestriction f V).obj (E.obj Z))).cocomplex).sc p)
@@ -463,7 +463,7 @@ theorem collapse_crossing_restrictOuterFunctor
             (moduleRestriction Y.toSheafedSpace V ⋙
               openSubschemeTopSections V) p hamb).hom.app Z ≫
           (restrictCollapseTransport f V p).app (E.obj Z) :=
-  comp_glue_two_squares
+  CategoryTheory.comp_glue_two_squares
     (rightDerivedCompNatIso_postcomp_square
       (E ⋙ moduleRestriction X.toSheafedSpace (preimageOpen f.toLRSHom.toShHom V))
       (modulePushforward (restrictedMorphism f.toLRSHom.toShHom V))
@@ -587,7 +587,7 @@ theorem collapse_crossing_restrictedMorphism
               (sectionsOverOpen Y.toSheafedSpace V) p hpl).hom.app Z ≫
             (ambientCollapseTransport f V p).app (E.obj Z) ≫
               (restrictCollapseTransport f V p).app (E.obj Z) :=
-  comp_glue_mid_square
+  CategoryTheory.comp_glue_mid_square
     (collapse_crossing_restrictOuterFunctor f V p E hamb hG hres Z)
     (ambient_outer_collapse_square f V p E hpl hamb Z)
     ((restrictCompSectionsIso V).hom_inv_id_app _)

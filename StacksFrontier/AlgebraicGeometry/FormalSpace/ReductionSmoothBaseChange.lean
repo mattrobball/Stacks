@@ -93,15 +93,17 @@ statement, and are marked as unused.
 * [Stacks Project, Tag 0GB7](https://stacks.math.columbia.edu/tag/0GB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Smoothness in a larger value universe -/
 
@@ -110,7 +112,7 @@ the universe `u` of the schemes: a morphism is *smooth* when the scheme morphism
 every commuting square of étale scheme charts of it is smooth. -/
 abbrev IsSmoothULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G) : Prop :=
   HoldsOnEveryEtaleChartULift.{w} B S hS
-    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- Being smooth (**Stacks 03ZC**, part (1)), as a property of morphisms in the category of
 algebraic spaces over `S` with values in `Type (max w u)`. -/
@@ -144,10 +146,10 @@ theorem hasEtaleLocalPropertyULift_isReduced_of_isSmoothULift
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : IsAlgebraicSpaceULift.{w} B S hS F) (hG : IsAlgebraicSpaceULift.{w} B S hS G)
     (f : F ⟶ G) (hf : IsSmoothULift.{w} B S hS f)
-    (hred : HasEtaleLocalPropertyULift.{w} B S hS G (fun T : Scheme.{u} ↦ IsReduced T)) :
-    HasEtaleLocalPropertyULift.{w} B S hS F (fun T : Scheme.{u} ↦ IsReduced T) := by
+    (hred : HasEtaleLocalPropertyULift.{w} B S hS G (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalPropertyULift.{w} B S hS F (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) := by
   obtain ⟨V, b, hbSurj, hbEtale, hVred⟩ := hred
-  have hT : IsAlgebraicSpaceULift.{w} B S hS (pullback b f) :=
+  have hT : IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback b f) :=
     isAlgebraicSpaceULift_pullback B S hS b f
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS V) hF hG
   obtain ⟨W, β, hβSurj, hβEtale⟩ := hT.exists_atlas
@@ -162,15 +164,16 @@ theorem hasEtaleLocalPropertyULift_isReduced_of_isSmoothULift
   have _ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) :=
     hf W V (β ≫ pullback.snd b f) b h haEtale hbEtale
       (by rw [hh, Category.assoc, Category.assoc, hsq.w])
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj V) := hVred
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V) := hVred
   exact ⟨W, β ≫ pullback.snd b f, haSurj, haEtale,
     isReduced_of_smooth ((BigFppfOver.toScheme B S hS).map h)⟩
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A cartesian square of fppf sheaves on the big fppf site of `S` is cartesian on the
 underlying presheaves, the forgetful functor to presheaves preserving limits. -/
@@ -227,7 +230,7 @@ theorem isReduction_pullback_reduction_of_smooth {X Y Yred P : FppfSheaf B S hS}
   have hsndProp := Space.hasPropertyULift_of_isPullback B S hS sqh hf hsmooth
   have hsndSmooth : Space.IsSmoothULift.{u + 1} B S hS snd.hom :=
     Space.holdsOnEveryEtaleChartULift_of_forall_pullback_fst B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hPalg hiY.algebraic snd.hom
       (fun U ξ => hsndProp U ξ)
   refine { algebraic := hPalg
@@ -270,3 +273,4 @@ theorem isIso_of_isReduction_of_isPullback_of_smooth {X Y Xred Yred P : FppfShea
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

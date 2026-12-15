@@ -204,7 +204,7 @@ normalization.** This is
 0C3B(2), which identifies `(ν_* 𝒪_{X^ν})_x` with the integral closure of `𝒪_{X, x}` in its total
 ring of fractions as an `𝒪_{X, x}`-algebra. -/
 theorem isCoatom_range_algebraMap_normalizationPushforwardStalk (k : Type u) [Field k]
-    (X : Scheme.{u}) [IsReduced X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) [IsNoetherianRing (X.presheaf.stalk x)] [Algebra k (X.presheaf.stalk x)]
     (hA : IsNodalAlgebra k (X.presheaf.stalk x)) :
@@ -255,7 +255,7 @@ points where `ν` is an isomorphism. -/
 theorem preserves_of_isCoatom_of_fixes (ν : Y ⟶ X) (D' : SheafDerivationOf (ν ≫ hX))
     (hinj : ∀ U : X.Opens, Function.Injective (ν.app U).hom)
     (h : ∀ x : X,
-      letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+      letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
       letI := directImageStalkAlgebra ν x
       letI := directImageStalkFieldAlgebra ν hX x
       Function.Surjective
@@ -271,7 +271,7 @@ theorem preserves_of_isCoatom_of_fixes (ν : Y ⟶ X) (D' : SheafDerivationOf (�
                 NodalVectorFields.Fixes ε₂ (stalkDerivation ν D' x)) :
     Preserves ν D' := by
   refine preserves_of_stalkDerivation_mem_range ν D' hinj fun x a => ?_
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
   let := directImageStalkAlgebra ν x
   let := directImageStalkFieldAlgebra ν hX x
   rcases h x with hsurj | ⟨hco, ε₁, ε₂, hres, hne, h₁, h₂⟩
@@ -294,38 +294,38 @@ invariant computation of Tag 0C4A, and the identification of the image of `𝒪_
 elements of equal branch residues is
 `Stacks.Curves.range_algebraMap_integralClosure_eq_equalizer`, the sequence of Tag 0C1X. -/
 theorem existsUnique_descend_normalization_of_fixes (k : Type u) [Field k] (X : Scheme.{u})
-    [IsReduced X] (hX : X ⟶ Spec (.of k))
+    [AlgebraicGeometry.IsReduced X] (hX : X ⟶ Spec (.of k))
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hnoeth : ∀ x : X, IsNoetherianRing (X.presheaf.stalk x))
-    (D' : SheafDerivationOf (Scheme.normalization X hfin ≫ hX))
+    (D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ hX))
     (h : ∀ x : X,
-      letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
-      letI := directImageStalkAlgebra (Scheme.normalization X hfin) x
-      letI := directImageStalkFieldAlgebra (Scheme.normalization X hfin) hX x
+      letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
+      letI := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+      letI := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) hX x
       Function.Surjective
           (algebraMap (X.presheaf.stalk x)
-            (((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).stalk x)) ∨
+            (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x)) ∨
         IsNodalAlgebra k (X.presheaf.stalk x) ∧
-          ∃ ε₁ ε₂ : (((Scheme.normalization X hfin).base _*
-              (Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
+          ∃ ε₁ ε₂ : (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+              (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).stalk x) →ₐ[k] k,
             (∀ a : X.presheaf.stalk x,
                 ε₁ (algebraMap (X.presheaf.stalk x) _ a) =
                   ε₂ (algebraMap (X.presheaf.stalk x) _ a)) ∧
               ε₁ ≠ ε₂ ∧
                 NodalVectorFields.Fixes ε₁
-                    (stalkDerivation (Scheme.normalization X hfin) D' x) ∧
+                    (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x) ∧
                   NodalVectorFields.Fixes ε₂
-                    (stalkDerivation (Scheme.normalization X hfin) D' x)) :
+                    (stalkDerivation (AlgebraicGeometry.Scheme.normalization X hfin) D' x)) :
     ∃! D : SheafDerivationOf hX, ∀ (U : X.Opens) (s : Γ(X, U)),
-      ((Scheme.normalization X hfin).app U).hom (D.onSections s) =
-        D'.onSections (((Scheme.normalization X hfin).app U).hom s) := by
+      ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections s) =
+        D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s) := by
   refine (existsUnique_descend_iff_preserves D' (app_normalization_injective X hfin)).mpr
     (preserves_of_isCoatom_of_fixes _ D' (app_normalization_injective X hfin) fun x => ?_)
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
   let := hnoeth x
-  let := directImageStalkAlgebra (Scheme.normalization X hfin) x
-  let := directImageStalkFieldAlgebra (Scheme.normalization X hfin) hX x
+  let := directImageStalkAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) x
+  let := directImageStalkFieldAlgebra (AlgebraicGeometry.Scheme.normalization X hfin) hX x
   rcases h x with hsurj | ⟨hA, ε₁, ε₂, hres, hne, h₁, h₂⟩
   · exact Or.inl hsurj
   · refine Or.inr ⟨?_, ε₁, ε₂, hres, hne, h₁, h₂⟩

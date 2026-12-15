@@ -41,13 +41,15 @@ source: this file supplies all of them.
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -56,7 +58,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
     (hX : D.IsGood sX)
 
 /-- `δ_{X/B}` as a dimension function on `|X|`, by Stacks 0EDN. -/
-def deltaDimensionFunction : DimensionFunction (points D.site D.base D.base_mem X) :=
+def deltaDimensionFunction : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X) :=
   (exists_dimensionFunction_inducedDimensionValue D.site D.base D.base_mem D.isAlgebraicSpace
     (isDecentSpace_of_isAbsolutelyQuasiSeparated D.site D.base D.base_mem D.space
       D.isAlgebraicSpace D.quasiSeparated)
@@ -67,7 +69,7 @@ def deltaDimensionFunction : DimensionFunction (points D.site D.base D.base_mem 
 theorem deltaDimensionFunction_apply (x : points D.site D.base D.base_mem X) :
     deltaDimensionFunction D sX hX x = D.deltaValue sX x :=
   Exists.choose_spec
-    (p := fun f : DimensionFunction (points D.site D.base D.base_mem X) =>
+    (p := fun f : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X) =>
       ∀ x, f x = D.deltaValue sX x) _ x
 
 variable (hint : IsIntegralSpace D.site D.base D.base_mem X)
@@ -151,3 +153,4 @@ def canonicalPrincipalDivisorCycleAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

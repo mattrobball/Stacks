@@ -34,22 +34,24 @@ spaces-étale site of `X` to that of `Λ X`, compatible with the comparison func
   spaces-étale sites is fully faithful.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- **The lower-shriek extension of algebraic spaces**, `Λ : Sp/T ⥤ Sp/S`. On objects and
 morphisms it is `AlgebraicGeometry.Space.relocalizeSpace` and
 `AlgebraicGeometry.Space.relocalizeHom`. -/
 abbrev relocalizeSpacesFunctor : AlgebraicSpaces B T hT ⥤ AlgebraicSpaces B S hS :=
-  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ OverShriek.relocalizePresheafFunctor g)
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor g)
     (fun Y => isAlgebraicSpace_relocalize' B hT hS g Y.obj Y.property)
 
 /-- The lower-shriek extension of algebraic spaces preserves fibre products: they are computed
@@ -60,7 +62,7 @@ instance relocalizeSpacesFunctor_preservesPullbacks :
   have : PreservesLimitsOfShape WalkingCospan
       (relocalizeSpacesFunctor B hT hS g ⋙ ObjectProperty.ι _) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι _ ⋙ OverShriek.relocalizePresheafFunctor g))
+      (ObjectProperty.ι _ ⋙ CategoryTheory.OverShriek.relocalizePresheafFunctor g))
   exact preservesLimitsOfShape_of_reflects_of_preserves _ (ObjectProperty.ι _)
 
 /-- **The lower-shriek extension of a morphism of algebraic spaces is étale if and only if the
@@ -94,15 +96,15 @@ def relocalizeSpacesEtaleCompInclusionIso :
 /-- On scheme charts, `Λ` of the chart of `X` attached to `A` is the chart of `Λ X` attached to
 the relocalized chart: `Λ h_A ≅ h_{Λ A}` over `Λ X`. -/
 def relocalizeChartFunctorIso :
-    OverShriek.relocalizeChart g X.obj ⋙ chartFunctor B S hS (relocalizeSpace B hT hS g X) ≅
+    CategoryTheory.OverShriek.relocalizeChart g X.obj ⋙ chartFunctor B S hS (relocalizeSpace B hT hS g X) ≅
       chartFunctor B T hT X ⋙ Over.post (relocalizeSpacesFunctor B hT hS g) :=
   NatIso.ofComponents
     (fun A => Over.isoMk
       ((ObjectProperty.fullyFaithfulι _).preimageIso
-        ((OverShriek.relocalizeYonedaIso g).app A.left).symm)
+        ((CategoryTheory.OverShriek.relocalizeYonedaIso g).app A.left).symm)
       (ObjectProperty.hom_ext _ (relocalizeChart_hom_eq B hT hS g X.obj A).symm))
     (fun {_ _} k => Over.OverMorphism.ext (ObjectProperty.hom_ext _
-      ((OverShriek.relocalizeYonedaIso g).inv.naturality k.left)))
+      ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.naturality k.left)))
 
 /-- **The comparison functors commute with relocalization**: a scheme chart of `X`, viewed as
 an algebraic space étale over `X` and then relocalized, is the relocalized chart viewed as an
@@ -129,29 +131,29 @@ def relocalizeSpacesEtaleBaseChangeIso {Y : AlgebraicSpaces B T hT} (f : X ⟶ Y
       (IsEtaleOver B S hS (relocalizeSpace B hT hS g X))).whiskeringRight
     (SpacesEtale B T hT Y)).preimageIso
     (Functor.isoWhiskerLeft (SpacesEtale.inclusion B T hT Y)
-      (Over.postPullbackIso (relocalizeSpacesFunctor B hT hS g) f))
+      (CategoryTheory.Over.postPullbackIso (relocalizeSpacesFunctor B hT hS g) f))
 
 /-! ### Full faithfulness -/
 
 /-- `Λ` is fully faithful on presheaves over a fixed presheaf: under the equivalences of
 Stacks 00Y1 it is `Over.map` on the slice over an object, an iterated slice. -/
 def relocalizePresheafPostFullyFaithful (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
-    (Over.post (X := F) (OverShriek.relocalizePresheafFunctor g)).FullyFaithful :=
+    (Over.post (X := F) (CategoryTheory.OverShriek.relocalizePresheafFunctor g)).FullyFaithful :=
   have : (Over.post (X := F)
-      (OverShriek.presheafEquivalence (U := B.obj hT)).functor).IsEquivalence := inferInstance
+      (CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hT)).functor).IsEquivalence := inferInstance
   have := (inferInstance : (Over.post
     (X := (Over.map (yoneda.map g)).obj
-      ((OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F))
-    (OverShriek.presheafEquivalence (U := B.obj hS)).inverse).IsEquivalence)
+      ((CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F))
+    (CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hS)).inverse).IsEquivalence)
   have hE := Stacks.SheafOfModules.isEquivalence_overPost_overMap (yoneda.map g)
-    ((OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F)
+    ((CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F)
   have h₁ := Functor.FullyFaithful.ofFullyFaithful (Over.post (X := F)
-      (OverShriek.presheafEquivalence (U := B.obj hT)).functor)
+      (CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hT)).functor)
   have h₂ := (@Functor.asEquivalence _ _ _ _ _ hE).fullyFaithfulFunctor
   have h₃ := Functor.FullyFaithful.ofFullyFaithful (Over.post
     (X := (Over.map (yoneda.map g)).obj
-      ((OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F))
-    (OverShriek.presheafEquivalence (U := B.obj hS)).inverse)
+      ((CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hT)).functor.obj F))
+    (CategoryTheory.OverShriek.presheafEquivalence (U := B.obj hS)).inverse)
   h₁.comp (h₂.comp h₃)
 
 /-- `Λ` is fully faithful on algebraic spaces over a fixed algebraic space. -/
@@ -183,3 +185,4 @@ instance : (relocalizeSpacesEtale B hT hS g X).Faithful :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

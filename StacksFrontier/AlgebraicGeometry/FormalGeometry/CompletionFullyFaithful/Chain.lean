@@ -76,14 +76,14 @@ namespace Stacks.Algebraization
 inverse limit of their sections over the infinitesimal neighbourhoods of `i`, then so are those of
 every finite locally free module: condition (2) of [Stacks, Tag 0EKP] implies condition (3). -/
 public theorem sectionsCompleteFiniteLocallyFree_of_sectionsCompleteAmplePowers
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [IsNoetherian X]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X]
     (h : SectionsCompleteAmplePowers i) : SectionsCompleteFiniteLocallyFree i := by
   have : IsLocallyNoetherian X := AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
   obtain ⟨L, hL, hample, N, hN⟩ := h
   have hLinv : IsInvertibleModule X L :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   have hampleA : IsAmple X L := (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mp hample
-  have hSC : ∀ {r : ℤ} {ι : Type u} [Finite ι] {b : Bicone fun _ : ι => tensorPowModule X L (-r)},
+  have hSC : ∀ {r : ℤ} {ι : Type u} [Finite ι] {b : Limits.Bicone fun _ : ι => tensorPowModule X L (-r)},
       b.IsBilimit → (N : ℤ) ≤ r → IsInfinitesimalSectionsComplete i (dualSheaf b.pt) := by
     intro r _ _ b hb hr
     obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le ((Int.natCast_nonneg N).trans hr)
@@ -146,7 +146,7 @@ public theorem sectionsCompleteFiniteLocallyFree_of_completionFullyFaithful
 Then `(1) ⇒ (2) ⇒ (3) ⇒ (4)` and `(4) ⇒ (3)`. -/
 @[stacks 0EKP]
 public theorem sectionsComplete_chain {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
-    [IsNoetherian X] :
+    [AlgebraicGeometry.IsNoetherian X] :
     (SectionsCompleteQuasiAffine i → SectionsCompleteAmplePowers i) ∧
       (SectionsCompleteAmplePowers i → SectionsCompleteFiniteLocallyFree i) ∧
       (SectionsCompleteFiniteLocallyFree i →
@@ -163,7 +163,7 @@ public theorem sectionsComplete_chain {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosed
 functions are the inverse limit of the functions on the infinitesimal neighbourhoods, the
 completion functor is fully faithful on finite locally free coherent modules. -/
 public theorem completionFullyFaithful_of_sectionsCompleteQuasiAffine {X Y : Scheme.{u}}
-    (i : Y ⟶ X) [IsClosedImmersion i] [IsNoetherian X] (h : SectionsCompleteQuasiAffine i) :
+    (i : Y ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X] (h : SectionsCompleteQuasiAffine i) :
     CompletionFullyFaithfulOnFiniteLocallyFree X i.ker :=
   have hc := sectionsComplete_chain i
   hc.2.2.1 (hc.2.1 (hc.1 h))

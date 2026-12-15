@@ -39,9 +39,10 @@ the site, its morphisms and the sections of the structure sheaf at independent u
 * [Stacks Project, Tag 08FQ](https://stacks.math.columbia.edu/tag/08FQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -219,3 +220,4 @@ end DiagonalUniverses
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

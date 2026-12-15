@@ -93,8 +93,8 @@ theorem nonempty_of_dimension_zero : Nonempty X.obj.left := by
 
 /-- The structure morphism of a scheme of dimension zero over `k` has relative dimension `0`:
 each fibre is homeomorphic to a subspace of `X`. -/
-theorem relativeDimension_zero_of_dimension_zero : RelativeDimension X.obj.hom 0 := by
-  rw [relativeDimension_iff_forall_topologicalKrullDimAt]
+theorem relativeDimension_zero_of_dimension_zero : AlgebraicGeometry.RelativeDimension X.obj.hom 0 := by
+  rw [AlgebraicGeometry.relativeDimension_iff_forall_topologicalKrullDimAt]
   intro x
   refine le_antisymm ?_ (topologicalKrullDimAt_nonneg _)
   refine (AlgebraicGeometry.topologicalKrullDimAt_le_topologicalKrullDim _).trans ?_
@@ -239,24 +239,24 @@ def isColimitSplitCofan
   let Φ := Stacks.FiniteEtaleSplitting.splitEquiv hsplit
   let R : (globalSections X →ₐ[k] L) → CommRingCat.{u} := fun _ ↦ .of L
   haveI := isIso_prodMapSpec hX L
-  have hdesc : Sigma.desc (splitLift hX L) ≫ prodMapSpec hX L ≫
+  have hdesc : Limits.Sigma.desc (splitLift hX L) ≫ prodMapSpec hX L ≫
       (pullbackSpecIso k (globalSections X) L).hom =
         sigmaSpec R ≫ Spec.map (CommRingCat.ofHom Φ.toRingEquiv.toRingHom) := by
     refine Sigma.hom_ext _ _ fun σ ↦ ?_
     rw [Sigma.ι_comp_desc_assoc, splitLift_prodMapSpec_pullbackSpecIso, ι_sigmaSpec_assoc,
       ← Spec.map_comp]
     congr 1
-  haveI : IsIso (Sigma.desc (splitLift hX L) ≫ prodMapSpec hX L ≫
+  haveI : IsIso (Limits.Sigma.desc (splitLift hX L) ≫ prodMapSpec hX L ≫
       (pullbackSpecIso k (globalSections X) L).hom) := by
     rw [hdesc]
     have : IsIso (CommRingCat.ofHom Φ.toRingEquiv.toRingHom) :=
       (RingEquiv.toCommRingCatIso Φ.toRingEquiv).isIso_hom
     infer_instance
-  haveI : IsIso (Sigma.desc (splitLift hX L)) :=
+  haveI : IsIso (Limits.Sigma.desc (splitLift hX L)) :=
     IsIso.of_isIso_comp_right _ (prodMapSpec hX L ≫ (pullbackSpecIso k (globalSections X) L).hom)
   let c := Cofan.mk (prod X (spec k L)).obj.left fun σ ↦ (splitInj hX L σ).hom.left
-  haveI : IsIso (Sigma.desc c.inj) := by
-    have : Sigma.desc c.inj = Sigma.desc (splitLift hX L) ≫ (prodLeftIso X (spec k L)).inv :=
+  haveI : IsIso (Limits.Sigma.desc c.inj) := by
+    have : Limits.Sigma.desc c.inj = Limits.Sigma.desc (splitLift hX L) ≫ (prodLeftIso X (spec k L)).inv :=
       Sigma.hom_ext _ _ fun σ ↦ by
         rw [Sigma.ι_comp_desc, Sigma.ι_comp_desc_assoc]
         rfl

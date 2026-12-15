@@ -33,16 +33,18 @@ the public form, and new consumers should use it.
 * [Stacks, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u} [CategoryTheory.Category.{v} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- **Being a derived limit transports along an isomorphism of the limit object.** If `K ≅ L`
 and `L = R lim Fₙ`, then `K = R lim Fₙ`.
@@ -54,8 +56,8 @@ witnesses the conclusion. -/
 theorem IsDerivedLimit.of_objIso {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj ⟨n⟩] {K L : D}
     (e : K ≅ L) (hL : IsDerivedLimit F L) : IsDerivedLimit F K := by
   obtain ⟨p, δ, hT⟩ := hL
-  refine ⟨e.hom ≫ p, δ ≫ (shiftFunctor D (1 : ℤ)).map e.inv,
-    isomorphic_distinguished _ hT _ (Triangle.isoMk _ _ e (Iso.refl _) (Iso.refl _) ?_ ?_ ?_)⟩
+  refine ⟨e.hom ≫ p, δ ≫ (CategoryTheory.shiftFunctor D (1 : ℤ)).map e.inv,
+    CategoryTheory.Pretriangulated.isomorphic_distinguished _ hT _ (CategoryTheory.Pretriangulated.Triangle.isoMk _ _ e (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) ?_ ?_ ?_)⟩
   · simp
   · simp
   · simp
@@ -63,3 +65,4 @@ theorem IsDerivedLimit.of_objIso {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ =
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

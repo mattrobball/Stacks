@@ -47,6 +47,7 @@ The only nontrivial cited input is Stacks Tag 00H5, available in Mathlib as
 `Polynomial.exists_monic_aeval_eq_zero_forall_mem_of_mem_map`.
 -/
 
+namespace Stacks
 open Polynomial
 
 /-- Stacks Tag 09XG, Lemma 15.9.9.
@@ -174,4 +175,5 @@ theorem idemMap_injective {A : Type*} [CommRing A] (I : Ideal A)
   rintro ⟨e, he⟩ ⟨f, hf⟩ hef
   simp only [idemMap, Subtype.mk.injEq] at hef ⊢
   have hmem : e - f ∈ I := Ideal.Quotient.eq.mp hef
-  exact he.eq_of_sub_mem_jacobson hf (hI hmem)
+  exact (Stacks.IsIdempotentElem.eq_of_sub_mem_jacobson he hf (hI hmem))
+end Stacks

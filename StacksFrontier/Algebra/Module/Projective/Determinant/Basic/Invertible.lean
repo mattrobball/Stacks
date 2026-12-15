@@ -16,6 +16,7 @@ prime.
 * `ProjectiveDeterminant.rankAtStalk_eq_one`: at every prime the determinant line has rank one.
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 section
@@ -408,3 +409,4 @@ end
 end
 
 end ProjectiveDeterminant
+end Stacks

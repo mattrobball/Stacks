@@ -79,20 +79,22 @@ locally small model arriving with the imports does not compete; the quasi-cohere
 * [Stacks Project, Tag 0FYQ](https://stacks.math.columbia.edu/tag/0FYQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, which the quasi-coherence
 -- of the derived direct image is stated at, over the locally small model arriving with the
 -- imports.
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The diagonal kernel of [Stacks, Tag 0FYV]**: the object
 
@@ -127,7 +129,7 @@ here in the single-degree case). The diagonal of a separated morphism is a close
 hence affine, hence quasi-compact; and it is a split mono, hence separated, hence
 quasi-separated. -/
 @[stacks 0FYV "quasi-coherence of the diagonal kernel `𝒪_Δ`, for `f` separated"]
-theorem isQuasicoherent_homology_diagonalKernel [IsSeparated f] (i : ℤ) :
+theorem isQuasicoherent_homology_diagonalKernel [AlgebraicGeometry.IsSeparated f] (i : ℤ) :
     ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj
       (diagonalKernel f)).IsQuasicoherent :=
   isQuasicoherent_homology_derivedPushforward_singleFunctor (Limits.pullback.diagonal f)
@@ -136,3 +138,4 @@ theorem isQuasicoherent_homology_diagonalKernel [IsSeparated f] (i : ℤ) :
 end AlgebraicGeometry
 
 end
+end Stacks

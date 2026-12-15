@@ -44,15 +44,17 @@ written out.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A restriction of scalars -/
 
@@ -75,12 +77,12 @@ def piRingEquivLinearEquiv {R A κ : Type*} [CommRing R] [CommRing A] [CommRing 
 
 /-! ### The local ring of an integral subscheme at its generic point -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The stalk of an ideal sheaf with integral subscheme, at the image of the generic point of
 that subscheme, is the maximal ideal**: the quotient by it is the function field. -/
 theorem IdealSheafData.stalk_subschemeι_genericPoint_eq_maximalIdeal (D : X.IdealSheafData)
-    [IsIntegral D.subscheme] :
+    [AlgebraicGeometry.IsIntegral D.subscheme] :
     IdealSheafData.stalk D (D.subschemeι (_root_.genericPoint (D.subscheme : Type u)))
       = IsLocalRing.maximalIdeal
           (X.presheaf.stalk (D.subschemeι (_root_.genericPoint (D.subscheme : Type u)))) :=
@@ -90,7 +92,7 @@ theorem IdealSheafData.stalk_subschemeι_genericPoint_eq_maximalIdeal (D : X.Ide
 /-- **The local ring of an integral closed subscheme at its generic point is the residue field
 of the ambient local ring there.** -/
 def IdealSheafData.subschemeStalkGenericPointResidueFieldEquiv (D : X.IdealSheafData)
-    [IsIntegral D.subscheme] :
+    [AlgebraicGeometry.IsIntegral D.subscheme] :
     D.subscheme.presheaf.stalk (_root_.genericPoint (D.subscheme : Type u)) ≃+*
       IsLocalRing.ResidueField
         (X.presheaf.stalk (D.subschemeι (_root_.genericPoint (D.subscheme : Type u)))) :=
@@ -101,7 +103,7 @@ def IdealSheafData.subschemeStalkGenericPointResidueFieldEquiv (D : X.IdealSheaf
 /-- The identification of the previous declaration takes the stalk map of the closed immersion
 to the residue map. -/
 theorem IdealSheafData.subschemeStalkGenericPointResidueFieldEquiv_stalkMap
-    (D : X.IdealSheafData) [IsIntegral D.subscheme]
+    (D : X.IdealSheafData) [AlgebraicGeometry.IsIntegral D.subscheme]
     (r : X.presheaf.stalk (D.subschemeι (_root_.genericPoint (D.subscheme : Type u)))) :
     IdealSheafData.subschemeStalkGenericPointResidueFieldEquiv D
         (D.subschemeι.stalkMap (_root_.genericPoint (D.subscheme : Type u)) r)
@@ -123,9 +125,9 @@ integral subscheme cut out by `D` is `κ(ξ) ^ s`**, when `S` is exact with `S.g
 epimorphism and `S.X₃` is the direct image of a module `G` on that subscheme which is finite
 locally free of rank `s`. -/
 theorem linearEquiv_quotient_range_stalkHom_fin {S : ShortComplex X.Modules} (hS : S.Exact)
-    [Epi S.g] {D : X.IdealSheafData} [IsIntegral D.subscheme] {G : D.subscheme.Modules} (s : ℕ)
+    [Epi S.g] {D : X.IdealSheafData} [AlgebraicGeometry.IsIntegral D.subscheme] {G : D.subscheme.Modules} (s : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G s]
-    (hquot : S.X₃ ≅ (Scheme.Modules.pushforward D.subschemeι).obj G) :
+    (hquot : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj G) :
     Nonempty ((modStalk S.X₂ (D.subschemeι (_root_.genericPoint (D.subscheme : Type u))) ⧸
         LinearMap.range
           (stalkHom S.f (D.subschemeι (_root_.genericPoint (D.subscheme : Type u)))))
@@ -151,10 +153,10 @@ theorem linearEquiv_quotient_range_stalkHom_fin {S : ShortComplex X.Modules} (hS
     exact Algebra.smul_def r q
   let E₁ := Stacks.SheafOfModules.quotientRangeStalkHomEquiv hS (D.subschemeι z)
   let E₂ := Stacks.SheafOfModules.modStalkEquivOfIso X.sheaf hquot (D.subschemeι z)
-  let E₃ : modStalk ((Scheme.Modules.pushforward D.subschemeι).obj G) (D.subschemeι z)
+  let E₃ : modStalk ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj G) (D.subschemeι z)
       ≃ₗ[ringStalk X.sheaf (D.subschemeι z)] G.presheaf.stalk z :=
     Stacks.Algebraization.stalkPushforwardModuleLinearEquiv D.subschemeι G z
-      (IsClosedImmersion.isClosedEmbedding D.subschemeι).isInducing
+      (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding D.subschemeι).isInducing
   let E₄ := Stacks.Discriminant.linearEquivCompHom φ e
   let E₅ := Stacks.Discriminant.linearEquivCompHom φ (Finsupp.linearEquivFunOnFinite
     (D.subscheme.presheaf.stalk z) (D.subscheme.presheaf.stalk z) (Fin s))
@@ -164,3 +166,4 @@ theorem linearEquiv_quotient_range_stalkHom_fin {S : ShortComplex X.Modules} (hS
 end AlgebraicGeometry
 
 end
+end Stacks

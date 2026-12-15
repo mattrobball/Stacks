@@ -77,15 +77,17 @@ because `AlgebraicGeometry.Space.IsQuasiSeparated` is the algebraic-space namesa
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06Q2, part (1).** A 1-morphism of algebraic stacks over `S` is *locally of finite
 presentation* when it passes the universal smooth-diagram test of Stacks 06FM at local finite
@@ -108,3 +110,4 @@ abbrev IsFinitePresentation {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

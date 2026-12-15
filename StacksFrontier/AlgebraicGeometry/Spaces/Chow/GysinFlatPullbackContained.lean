@@ -38,13 +38,15 @@ minus a difference of cap products by rules differing by principal divisors insi
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -211,3 +213,4 @@ end Contained
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -71,29 +71,31 @@ already built — the two symmetric halves of the step being the two lemmas
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact open of a scheme is covered by finitely many affine opens contained in it.
 The affine opens form a basis of the topology, so the quasi-compact open is covered by the
 affine opens it contains, and quasi-compactness extracts a finite subcover. -/
 @[ega "IV 1.8.1" "partial"]
-theorem exists_finite_affineOpens_subset_of_isCompact {X : Scheme.{u}} (O : X.Opens)
+theorem exists_finite_affineOpens_subset_of_isCompact {X : AlgebraicGeometry.Scheme.{u}} (O : X.Opens)
     (hO : IsCompact (O : Set X)) :
-    ∃ (n : ℕ) (W : Fin n → X.Opens), (∀ l, IsAffineOpen (W l)) ∧ (∀ l, W l ≤ O) ∧
+    ∃ (n : ℕ) (W : Fin n → X.Opens), (∀ l, AlgebraicGeometry.IsAffineOpen (W l)) ∧ (∀ l, W l ≤ O) ∧
       (O : Set X) ⊆ ⋃ l, (W l : Set X) := by
   classical
-  have hcov : (O : Set X) ⊆ ⋃ W ∈ {W : X.Opens | IsAffineOpen W ∧ W ≤ O}, (W : Set X) := by
+  have hcov : (O : Set X) ⊆ ⋃ W ∈ {W : X.Opens | AlgebraicGeometry.IsAffineOpen W ∧ W ≤ O}, (W : Set X) := by
     intro x hx
-    obtain ⟨W, hW, hxW, hWO⟩ := exists_isAffineOpen_mem_and_subset (U := O) (x := x) hx
-    exact Set.mem_biUnion (⟨hW, hWO⟩ : W ∈ {W : X.Opens | IsAffineOpen W ∧ W ≤ O}) hxW
+    obtain ⟨W, hW, hxW, hWO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := O) (x := x) hx
+    exact Set.mem_biUnion (⟨hW, hWO⟩ : W ∈ {W : X.Opens | AlgebraicGeometry.IsAffineOpen W ∧ W ≤ O}) hxW
   obtain ⟨b, hb, hbfin, hbcov⟩ := hO.elim_finite_subcover_image
-    (fun W (_ : W ∈ {W : X.Opens | IsAffineOpen W ∧ W ≤ O}) => W.isOpen) hcov
+    (fun W (_ : W ∈ {W : X.Opens | AlgebraicGeometry.IsAffineOpen W ∧ W ≤ O}) => W.isOpen) hcov
   have : Finite b := hbfin.to_subtype
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin b
   refine ⟨n, fun l => ((e.symm l : b) : X.Opens), fun l => (hb (e.symm l).property).1,
@@ -104,18 +106,18 @@ theorem exists_finite_affineOpens_subset_of_isCompact {X : Scheme.{u}} (O : X.Op
 /-- A fibre product of two affine schemes over a scheme `U` is affine as soon as both structure
 morphisms factor through one affine subobject `Uj ⟶ U`: the fibre product over `U` is then the
 fibre product over `Uj`, because `Uj ⟶ U` is a monomorphism. -/
-theorem isAffine_pullback_of_factorsThrough {U Uj A B : Scheme.{u}} {uj : Uj ⟶ U} [Mono uj]
-    [IsAffine Uj] [IsAffine A] [IsAffine B] {f : A ⟶ U} {g : B ⟶ U} (a : A ⟶ Uj) (b : B ⟶ Uj)
-    (ha : f = a ≫ uj) (hb : g = b ≫ uj) : IsAffine (pullback f g) := by
+theorem isAffine_pullback_of_factorsThrough {U Uj A B : AlgebraicGeometry.Scheme.{u}} {uj : Uj ⟶ U} [Mono uj]
+    [AlgebraicGeometry.IsAffine Uj] [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine B] {f : A ⟶ U} {g : B ⟶ U} (a : A ⟶ Uj) (b : B ⟶ Uj)
+    (ha : f = a ≫ uj) (hb : g = b ≫ uj) : AlgebraicGeometry.IsAffine (pullback f g) := by
   subst ha hb
   have e := (IsPullback.of_isLimit (pullbackIsPullbackOfCompMono a b uj)).isoPullback
-  have h : IsAffine (pullback a b) := inferInstance
-  exact @IsAffine.of_isIso _ _ e.inv inferInstance h
+  have h : AlgebraicGeometry.IsAffine (pullback a b) := inferInstance
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.inv inferInstance h
 
 /-- The two projections of a fibre product have the same image in the base. -/
-private theorem apply_fst_eq_apply_snd {U V V' : Scheme.{u}} (ϖ : V ⟶ U) (π : V' ⟶ U)
-    (x : (pullback ϖ π : Scheme.{u})) : ϖ (pullback.fst ϖ π x) = π (pullback.snd ϖ π x) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
+private theorem apply_fst_eq_apply_snd {U V V' : AlgebraicGeometry.Scheme.{u}} (ϖ : V ⟶ U) (π : V' ⟶ U)
+    (x : (pullback ϖ π : AlgebraicGeometry.Scheme.{u})) : ϖ (pullback.fst ϖ π x) = π (pullback.snd ϖ π x) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition]
 
 /-- Let `ϖ : V ⟶ U` and `π : V' ⟶ U` with `π` proper, and let `α : A ⟶ V` be an affine open of
 `V` lying over an affine open `uj : Uj ⟶ U`. Then the preimage of `A` under the first projection
@@ -126,52 +128,52 @@ The covering opens are the fibre products of `A` with the finitely many affine o
 contained in `π ⁻¹ Uj`; they are affine by
 `AlgebraicGeometry.isAffine_pullback_of_factorsThrough`, and they suffice because the second
 projection carries the preimage of `A` into `π ⁻¹ Uj`. -/
-theorem exists_finite_affine_cover_preimage_pullback_fst {U V V' A Uj : Scheme.{u}} (ϖ : V ⟶ U)
-    (π : V' ⟶ U) [IsProper π] {uj : Uj ⟶ U} [IsOpenImmersion uj] [IsAffine Uj] {α : A ⟶ V}
-    [IsOpenImmersion α] [IsAffine A] {c : A ⟶ Uj} (hc : α ≫ ϖ = c ≫ uj) :
-    ∃ (n : ℕ) (B : Fin n → Scheme.{u}) (β : ∀ k, B k ⟶ pullback ϖ π) (ρ : ∀ k, B k ⟶ A),
-      (∀ k, IsAffine (B k)) ∧ (∀ k, IsOpenImmersion (β k)) ∧
+theorem exists_finite_affine_cover_preimage_pullback_fst {U V V' A Uj : AlgebraicGeometry.Scheme.{u}} (ϖ : V ⟶ U)
+    (π : V' ⟶ U) [AlgebraicGeometry.IsProper π] {uj : Uj ⟶ U} [AlgebraicGeometry.IsOpenImmersion uj] [AlgebraicGeometry.IsAffine Uj] {α : A ⟶ V}
+    [AlgebraicGeometry.IsOpenImmersion α] [AlgebraicGeometry.IsAffine A] {c : A ⟶ Uj} (hc : α ≫ ϖ = c ≫ uj) :
+    ∃ (n : ℕ) (B : Fin n → AlgebraicGeometry.Scheme.{u}) (β : ∀ k, B k ⟶ pullback ϖ π) (ρ : ∀ k, B k ⟶ A),
+      (∀ k, AlgebraicGeometry.IsAffine (B k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (β k)) ∧
       (∀ k, β k ≫ pullback.fst ϖ π = ρ k ≫ α) ∧
       (pullback.fst ϖ π) ⁻¹' Set.range α ⊆ ⋃ k, Set.range (β k) := by
   classical
   have hUjc : IsCompact ((uj.opensRange : U.Opens) : Set U) := isCompact_range uj.continuous
   have hOc : IsCompact ((π ⁻¹ᵁ uj.opensRange : V'.Opens) : Set V') := by
-    rw [Scheme.Hom.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_preimage]
     exact π.isCompact_preimage hUjc
   obtain ⟨n, W, hWaff, hWle, hWcov⟩ := exists_finite_affineOpens_subset_of_isCompact _ hOc
   have hrange : ∀ l, Set.range ((W l).ι ≫ π) ⊆ Set.range uj := by
     intro l x hx
     obtain ⟨y, rfl⟩ := hx
     have hy : (W l).ι y ∈ (π ⁻¹ᵁ uj.opensRange : V'.Opens) := hWle l y.property
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hy
   refine ⟨n, fun l => pullback (α ≫ ϖ) ((W l).ι ≫ π),
     fun l => pullback.map (α ≫ ϖ) ((W l).ι ≫ π) ϖ π α (W l).ι (𝟙 U) (by simp) (by simp),
     fun l => pullback.fst (α ≫ ϖ) ((W l).ι ≫ π), fun l => ?_, fun l => ?_, fun l => ?_, ?_⟩
-  · have : IsAffine (W l).toScheme := hWaff l
+  · have : AlgebraicGeometry.IsAffine (W l).toScheme := hWaff l
     exact isAffine_pullback_of_factorsThrough c
-      (IsOpenImmersion.lift uj ((W l).ι ≫ π) (hrange l)) hc
-      (IsOpenImmersion.lift_fac uj ((W l).ι ≫ π) (hrange l)).symm
+      (AlgebraicGeometry.IsOpenImmersion.lift uj ((W l).ι ≫ π) (hrange l)) hc
+      (AlgebraicGeometry.IsOpenImmersion.lift_fac uj ((W l).ι ≫ π) (hrange l)).symm
   · infer_instance
   · exact pullback.lift_fst _ _ _
   · intro x hx
     obtain ⟨y, hy⟩ := hx
     have hmem : (pullback.snd ϖ π) x ∈ (π ⁻¹ᵁ uj.opensRange : V'.Opens) := by
       change π ((pullback.snd ϖ π) x) ∈ Set.range uj
-      rw [← apply_fst_eq_apply_snd, ← hy, ← Scheme.Hom.comp_apply, hc, Scheme.Hom.comp_apply]
+      rw [← apply_fst_eq_apply_snd, ← hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hc, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact Set.mem_range_self _
     obtain ⟨l, hxl⟩ := Set.mem_iUnion.mp (hWcov hmem)
     refine Set.mem_iUnion.mpr ⟨l, ?_⟩
-    rw [Scheme.Pullback.range_map]
-    exact ⟨⟨y, hy⟩, by rw [Scheme.Opens.range_ι]; exact hxl⟩
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
+    exact ⟨⟨y, hy⟩, by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hxl⟩
 
 /-- The mirror image of `AlgebraicGeometry.exists_finite_affine_cover_preimage_pullback_fst`
 along the second projection, obtained from it by the symmetry of the fibre product. -/
-theorem exists_finite_affine_cover_preimage_pullback_snd {U V V' A Uj : Scheme.{u}} (ϖ : V ⟶ U)
-    (π : V' ⟶ U) [IsProper ϖ] {uj : Uj ⟶ U} [IsOpenImmersion uj] [IsAffine Uj] {α : A ⟶ V'}
-    [IsOpenImmersion α] [IsAffine A] {c : A ⟶ Uj} (hc : α ≫ π = c ≫ uj) :
-    ∃ (n : ℕ) (B : Fin n → Scheme.{u}) (β : ∀ k, B k ⟶ pullback ϖ π) (ρ : ∀ k, B k ⟶ A),
-      (∀ k, IsAffine (B k)) ∧ (∀ k, IsOpenImmersion (β k)) ∧
+theorem exists_finite_affine_cover_preimage_pullback_snd {U V V' A Uj : AlgebraicGeometry.Scheme.{u}} (ϖ : V ⟶ U)
+    (π : V' ⟶ U) [AlgebraicGeometry.IsProper ϖ] {uj : Uj ⟶ U} [AlgebraicGeometry.IsOpenImmersion uj] [AlgebraicGeometry.IsAffine Uj] {α : A ⟶ V'}
+    [AlgebraicGeometry.IsOpenImmersion α] [AlgebraicGeometry.IsAffine A] {c : A ⟶ Uj} (hc : α ≫ π = c ≫ uj) :
+    ∃ (n : ℕ) (B : Fin n → AlgebraicGeometry.Scheme.{u}) (β : ∀ k, B k ⟶ pullback ϖ π) (ρ : ∀ k, B k ⟶ A),
+      (∀ k, AlgebraicGeometry.IsAffine (B k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (β k)) ∧
       (∀ k, β k ≫ pullback.snd ϖ π = ρ k ≫ α) ∧
       (pullback.snd ϖ π) ⁻¹' Set.range α ⊆ ⋃ k, Set.range (β k) := by
   obtain ⟨n, B, β, ρ, hBaff, hβopen, hβfac, hβcov⟩ :=
@@ -184,11 +186,11 @@ theorem exists_finite_affine_cover_preimage_pullback_snd {U V V' A Uj : Scheme.{
   · rw [Category.assoc, he]; exact hβfac k
   · intro x hx
     have hx' : (pullback.fst π ϖ) ((pullbackSymmetry ϖ π).hom x) ∈ Set.range α := by
-      rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
       exact hx
     obtain ⟨k, z, hz⟩ := Set.mem_iUnion.mp (hβcov hx')
     refine Set.mem_iUnion.mpr ⟨k, z, ?_⟩
-    rw [Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
 
 /-- **Stage 2 of the proof of Stacks 0DBF part (2).** Let `{u j : Uj j ⟶ U}` be a finite
@@ -205,25 +207,25 @@ affine opens of `V j₀` along the product already built with
 `AlgebraicGeometry.exists_finite_affine_cover_preimage_pullback_snd`. A point of the product
 lying over `Uj j₀` is caught by the second family, and one lying over an `Uj j` already treated
 is caught by the first; since the `Uj j` cover `U`, the opens so obtained cover the product. -/
-theorem exists_isProper_surjective_affine_cover_of_properOver {U : Scheme.{u}} {J : Type v}
-    [Finite J] {Uj : J → Scheme.{u}} (u : ∀ j, Uj j ⟶ U) [∀ j, IsAffine (Uj j)]
-    [∀ j, IsOpenImmersion (u j)] (hu : (⋃ j, Set.range (u j)) = Set.univ) {S : Type w}
-    {Z : S → Scheme.{u}} {t : S → J} (z : ∀ s, Z s ⟶ Uj (t s)) {V : J → Scheme.{u}}
-    (π : ∀ j, V j ⟶ U) (hπ : ∀ j, IsProper (π j)) (hπ' : ∀ j, Surjective (π j))
-    (hcov : ∀ j, ∃ (n : ℕ) (A : Fin n → Scheme.{u}) (α : ∀ k, A k ⟶ V j) (σ : Fin n → S)
-      (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, IsAffine (A k)) ∧ (∀ k, IsOpenImmersion (α k)) ∧
+theorem exists_isProper_surjective_affine_cover_of_properOver {U : AlgebraicGeometry.Scheme.{u}} {J : Type v}
+    [Finite J] {Uj : J → AlgebraicGeometry.Scheme.{u}} (u : ∀ j, Uj j ⟶ U) [∀ j, AlgebraicGeometry.IsAffine (Uj j)]
+    [∀ j, AlgebraicGeometry.IsOpenImmersion (u j)] (hu : (⋃ j, Set.range (u j)) = Set.univ) {S : Type w}
+    {Z : S → AlgebraicGeometry.Scheme.{u}} {t : S → J} (z : ∀ s, Z s ⟶ Uj (t s)) {V : J → AlgebraicGeometry.Scheme.{u}}
+    (π : ∀ j, V j ⟶ U) (hπ : ∀ j, AlgebraicGeometry.IsProper (π j)) (hπ' : ∀ j, AlgebraicGeometry.Surjective (π j))
+    (hcov : ∀ j, ∃ (n : ℕ) (A : Fin n → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ V j) (σ : Fin n → S)
+      (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
       (∀ k, α k ≫ π j = b k ≫ z (σ k) ≫ u (t (σ k))) ∧
       (π j) ⁻¹' Set.range (u j) ⊆ ⋃ k, Set.range (α k)) :
-    ∃ (W : Scheme.{u}) (ϖ : W ⟶ U), IsProper ϖ ∧ Surjective ϖ ∧
-      ∃ (K : Type u) (_ : Finite K) (A : K → Scheme.{u}) (α : ∀ k, A k ⟶ W) (σ : K → S)
-        (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, IsAffine (A k)) ∧ (∀ k, IsOpenImmersion (α k)) ∧
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (ϖ : W ⟶ U), AlgebraicGeometry.IsProper ϖ ∧ AlgebraicGeometry.Surjective ϖ ∧
+      ∃ (K : Type u) (_ : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ W) (σ : K → S)
+        (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
         (∀ k, α k ≫ ϖ = b k ≫ z (σ k) ≫ u (t (σ k))) ∧
         (⋃ k, Set.range (α k)) = Set.univ := by
   classical
   have : Fintype J := Fintype.ofFinite J
-  have key : ∀ s : Finset J, ∃ (W : Scheme.{u}) (ϖ : W ⟶ U), IsProper ϖ ∧ Surjective ϖ ∧
-      ∃ (K : Type u) (_ : Finite K) (A : K → Scheme.{u}) (α : ∀ k, A k ⟶ W) (σ : K → S)
-        (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, IsAffine (A k)) ∧ (∀ k, IsOpenImmersion (α k)) ∧
+  have key : ∀ s : Finset J, ∃ (W : AlgebraicGeometry.Scheme.{u}) (ϖ : W ⟶ U), AlgebraicGeometry.IsProper ϖ ∧ AlgebraicGeometry.Surjective ϖ ∧
+      ∃ (K : Type u) (_ : Finite K) (A : K → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ W) (σ : K → S)
+        (b : ∀ k, A k ⟶ Z (σ k)), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
         (∀ k, α k ≫ ϖ = b k ≫ z (σ k) ≫ u (t (σ k))) ∧
         (⋃ j ∈ s, (ϖ ⁻¹' Set.range (u j))) ⊆ ⋃ k, Set.range (α k) := by
     intro s
@@ -234,11 +236,11 @@ theorem exists_isProper_surjective_affine_cover_of_properOver {U : Scheme.{u}} {
         fun k => k.elim, fun k => k.elim, fun k => k.elim, by simp⟩
     | insert j₀ s' hj₀ ih =>
       obtain ⟨W, ϖ, hϖp, hϖs, K, hK, A, α, σ, b, haff, hopen, hfac, hcovs⟩ := ih
-      have hπp : IsProper (π j₀) := hπ j₀
-      have hπs : Surjective (π j₀) := hπ' j₀
-      have stepA : ∀ k : K, ∃ (n : ℕ) (B : Fin n → Scheme.{u})
+      have hπp : AlgebraicGeometry.IsProper (π j₀) := hπ j₀
+      have hπs : AlgebraicGeometry.Surjective (π j₀) := hπ' j₀
+      have stepA : ∀ k : K, ∃ (n : ℕ) (B : Fin n → AlgebraicGeometry.Scheme.{u})
           (β : ∀ l, B l ⟶ pullback ϖ (π j₀)) (ρ : ∀ l, B l ⟶ A k),
-          (∀ l, IsAffine (B l)) ∧ (∀ l, IsOpenImmersion (β l)) ∧
+          (∀ l, AlgebraicGeometry.IsAffine (B l)) ∧ (∀ l, AlgebraicGeometry.IsOpenImmersion (β l)) ∧
           (∀ l, β l ≫ pullback.fst ϖ (π j₀) = ρ l ≫ α k) ∧
           (pullback.fst ϖ (π j₀)) ⁻¹' Set.range (α k) ⊆ ⋃ l, Set.range (β l) := by
         intro k
@@ -248,9 +250,9 @@ theorem exists_isProper_surjective_affine_cover_of_properOver {U : Scheme.{u}} {
           (α := α k) (c := b k ≫ z (σ k)) (by rw [Category.assoc]; exact hfac k)
       choose nA B β ρ hBaff hβopen hβfac hβcov using stepA
       obtain ⟨m, A₀, α₀, σ₀, b₀, haff₀, hopen₀, hfac₀, hcov₀⟩ := hcov j₀
-      have stepB : ∀ l : Fin m, ∃ (n : ℕ) (C : Fin n → Scheme.{u})
+      have stepB : ∀ l : Fin m, ∃ (n : ℕ) (C : Fin n → AlgebraicGeometry.Scheme.{u})
           (γ : ∀ r, C r ⟶ pullback ϖ (π j₀)) (δ : ∀ r, C r ⟶ A₀ l),
-          (∀ r, IsAffine (C r)) ∧ (∀ r, IsOpenImmersion (γ r)) ∧
+          (∀ r, AlgebraicGeometry.IsAffine (C r)) ∧ (∀ r, AlgebraicGeometry.IsOpenImmersion (γ r)) ∧
           (∀ r, γ r ≫ pullback.snd ϖ (π j₀) = δ r ≫ α₀ l) ∧
           (pullback.snd ϖ (π j₀)) ⁻¹' Set.range (α₀ l) ⊆ ⋃ r, Set.range (γ r) := by
         intro l
@@ -293,7 +295,7 @@ theorem exists_isProper_surjective_affine_cover_of_properOver {U : Scheme.{u}} {
           exact Set.mem_iUnion.mpr ⟨Sum.inr ⟨l, r⟩, hr⟩
         · have hxfst : (pullback.fst ϖ (π j₀)) x ∈ ⋃ k, Set.range (α k) := by
             refine hcovs (Set.mem_biUnion hjs ?_)
-            rw [Set.mem_preimage, ← Scheme.Hom.comp_apply]
+            rw [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply]
             exact hjx
           obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hxfst
           obtain ⟨l, hl⟩ := Set.mem_iUnion.mp (hβcov k hk)
@@ -319,15 +321,15 @@ projective over `E.X i` after a proper surjective modification, the scheme-theor
 `W_i` in `ℙⁿ_U` is then proper over `U` with `W_i` as its part over `E.X i`, and glueing on a
 closed subscheme structure on `U ∖ E.X i` makes it surjective. Chow's lemma is not available in
 this development, so the hypothesis is left as such; everything after it is proved here. -/
-theorem exists_standardPHCovering_refinement_bind_of_extension {T U : Scheme.{u}} [IsAffine T]
-    (g : U ⟶ T) [IsProper g] [Surjective g] {E : PreZeroHypercover.{v} T} [Finite E.I₀]
-    [∀ i, IsAffine (E.X i)] (jj : ∀ i, E.X i ⟶ U) [∀ i, IsOpenImmersion (jj i)]
+theorem exists_standardPHCovering_refinement_bind_of_extension {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (g : U ⟶ T) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.Surjective g] {E : PreZeroHypercover.{v} T} [Finite E.I₀]
+    [∀ i, AlgebraicGeometry.IsAffine (E.X i)] (jj : ∀ i, E.X i ⟶ U) [∀ i, AlgebraicGeometry.IsOpenImmersion (jj i)]
     (hjjcov : (⋃ i, Set.range (jj i)) = Set.univ) (hjj : ∀ i, jj i ≫ g = E.f i)
     (F : ∀ i, PreZeroHypercover.{w} (E.X i))
-    (hext : ∀ i, ∃ (V : Scheme.{u}) (π : V ⟶ U), IsProper π ∧ Surjective π ∧
-      ∃ (n : ℕ) (A : Fin n → Scheme.{u}) (α : ∀ k, A k ⟶ V) (σ : Fin n → Σ i, (F i).I₀)
-        (b : ∀ k, A k ⟶ (F (σ k).1).X (σ k).2), (∀ k, IsAffine (A k)) ∧
-        (∀ k, IsOpenImmersion (α k)) ∧
+    (hext : ∀ i, ∃ (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ U), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
+      ∃ (n : ℕ) (A : Fin n → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ V) (σ : Fin n → Σ i, (F i).I₀)
+        (b : ∀ k, A k ⟶ (F (σ k).1).X (σ k).2), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧
+        (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
         (∀ k, α k ≫ π = b k ≫ (F (σ k).1).f (σ k).2 ≫ jj (σ k).1) ∧
         π ⁻¹' Set.range (jj i) ⊆ ⋃ k, Set.range (α k)) :
     ∃ G : PreZeroHypercover.{max v w} T,
@@ -341,8 +343,8 @@ theorem exists_standardPHCovering_refinement_bind_of_extension {T U : Scheme.{u}
   -- reindex the finite index type `K` into the universe `max v w` demanded by the statement
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin K
   let e' : ULift.{max v w} (Fin n) ≃ K := Equiv.ulift.trans e.symm
-  have hϖg : IsProper (ϖ ≫ g) := by have := hϖp; infer_instance
-  have hϖgs : Surjective (ϖ ≫ g) := by have := hϖs; infer_instance
+  have hϖg : AlgebraicGeometry.IsProper (ϖ ≫ g) := by have := hϖp; infer_instance
+  have hϖgs : AlgebraicGeometry.Surjective (ϖ ≫ g) := by have := hϖs; infer_instance
   have hfacg : ∀ k, α k ≫ ϖ ≫ g = b k ≫ (F (σ k).1).f (σ k).2 ≫ E.f (σ k).1 := by
     intro k
     rw [← hjj (σ k).1, ← Category.assoc, hfac k, Category.assoc, Category.assoc]
@@ -364,12 +366,12 @@ affine scheme `E.X i` is refined by a *finite* covering by affine opens
 (`AlgebraicGeometry.exists_finite_affine_refinement`), and such a refinement of every member of
 a standard ph covering is again a standard ph covering
 (`AlgebraicGeometry.StandardPHCovering.bind`). -/
-theorem exists_standardPHCovering_refinement_bind_openCover {T : Scheme.{u}} [IsAffine T]
+theorem exists_standardPHCovering_refinement_bind_openCover {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     {E : PreZeroHypercover.{v} T} (hE : StandardPHCovering E.f) (𝒰 : ∀ i, (E.X i).OpenCover.{w}) :
     ∃ G : PreZeroHypercover.{max v w} T, StandardPHCovering G.f ∧
       Nonempty (G.Hom (E.bind fun i => (𝒰 i).toPreZeroHypercover)) := by
   choose F hFfin hFaff hFopen hFcov hFhom using fun i =>
-    have : IsAffine (E.X i) := hE.isAffine i
+    have : AlgebraicGeometry.IsAffine (E.X i) := hE.isAffine i
     exists_finite_affine_refinement (𝒰 i)
   refine ⟨E.bind F, StandardPHCovering.bind hE F hFfin (fun i a => hFaff i a)
     (fun i a => hFopen i a) hFcov, ⟨PreZeroHypercover.Hom.mk
@@ -380,3 +382,4 @@ theorem exists_standardPHCovering_refinement_bind_openCover {T : Scheme.{u}} [Is
 end AlgebraicGeometry
 
 end
+end Stacks

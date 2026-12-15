@@ -82,22 +82,24 @@ and local surjectivity of that unit are read off
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A zero module is quasi-coherent -/
 
 section Zero
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- A zero `𝒪_X`-module on the small étale site of an algebraic space is quasi-coherent.
@@ -108,7 +110,7 @@ quasi-coherent there by
 Stacks 03DX(2) and holds with nothing assumed.  The index type of that statement is free, so the
 empty family in the universe of the site is allowed. -/
 theorem isQuasicoherentOnSite_of_isZero {M : Modules.{u, u} B S hS X hX} (h : IsZero M) :
-    M.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_isColimit_cofan_of_h03DX B S hS X hX
     (SmallEtale.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX)
     (Cofan.mk (f := fun _ : PEmpty.{u + 1} => M) M fun i => i.elim)
@@ -122,7 +124,7 @@ end Zero
 
 section Sym
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS) (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
 
 /-- Coproducts of presheaves of modules on the small étale site, supplied directly: instance
@@ -153,15 +155,15 @@ theorem isZero_symmetricAlgebra_piece_of_neg (n : ℤ) (hn : n < 0) :
 
 /-- The pieces of `Sym(ℱ)` in negative degrees are quasi-coherent, being zero. -/
 theorem isQuasicoherentOnSite_symmetricAlgebra_piece_of_neg (n : ℤ) (hn : n < 0) :
-    ((symmetricAlgebra B S hS W F).piece n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece n)) :=
   isQuasicoherentOnSite_of_isZero B S hS W.obj W.property
     (isZero_symmetricAlgebra_piece_of_neg B S hS W F n hn)
 
 /-- Quasi-coherence of every piece of `Sym(ℱ)` in a non-negative degree gives it in every
 integer degree: the remaining degrees are negative, where the piece is zero. -/
 theorem isQuasicoherentOnSite_symmetricAlgebra_piece
-    (h : ∀ k : ℕ, ((symmetricAlgebra B S hS W F).piece (k : ℤ)).IsQuasicoherentOnSite)
-    (n : ℤ) : ((symmetricAlgebra B S hS W F).piece n).IsQuasicoherentOnSite := by
+    (h : ∀ k : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece (k : ℤ))))
+    (n : ℤ) : (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece n)) := by
   rcases lt_or_ge n 0 with hn | hn
   · exact isQuasicoherentOnSite_symmetricAlgebra_piece_of_neg B S hS W F n hn
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn
@@ -242,8 +244,8 @@ on the small étale site of an algebraic space quasi-coherence is equivalent to 
 criterion, by Stacks 03DX(2), and that criterion passes to a coproduct over an index type of any
 universe.  See the implementation notes. -/
 theorem isQuasicoherentOnSite_coprod_symmetricAlgebra_piece
-    (h : ∀ k : ℕ, ((symmetricAlgebra B S hS W F).piece (k : ℤ)).IsQuasicoherentOnSite) :
-    (∐ fun n : ℤ => (symmetricAlgebra B S hS W F).piece n).IsQuasicoherentOnSite :=
+    (h : ∀ k : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece (k : ℤ)))) :
+    (SheafOfModules.IsQuasicoherentOnSite (∐ fun n : ℤ => (symmetricAlgebra B S hS W F).piece n)) :=
   isQuasicoherentOnSite_sigma_of_h03DX B S hS W.obj W.property
     (SmallEtale.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS W.obj W.property) _
     (isQuasicoherentOnSite_symmetricAlgebra_piece B S hS W F h)
@@ -256,7 +258,7 @@ its per-degree statement: the module underlying `Sym(ℱ)` is the coproduct of t
 pieces in negative degrees are zero, and the coproduct of quasi-coherent modules is
 quasi-coherent there with nothing assumed. -/
 theorem isQuasicoherent_symmetricAlgebraSheaf_of_pieces
-    (h : ∀ k : ℕ, ((symmetricAlgebra B S hS W F).piece (k : ℤ)).IsQuasicoherentOnSite) :
+    (h : ∀ k : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((symmetricAlgebra B S hS W F).piece (k : ℤ)))) :
     AlgebraSheaf.IsQuasicoherent (symmetricAlgebraSheaf B S hS W F) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (symCoprodIsoUnderlyingModule B S hS W F)
     (isQuasicoherentOnSite_coprod_symmetricAlgebra_piece B S hS W F h)
@@ -266,3 +268,4 @@ end Sym
 end AlgebraicGeometry.Space
 
 end
+end Stacks

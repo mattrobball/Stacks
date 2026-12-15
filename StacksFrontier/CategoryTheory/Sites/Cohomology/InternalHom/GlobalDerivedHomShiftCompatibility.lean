@@ -82,9 +82,10 @@ original.
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -172,7 +173,7 @@ theorem uliftComplexSelfIso_shift (D : CochainComplex AddCommGrpCat.{u} ℤ) (n 
 
 section GlobalDescription
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 /-- **The global description of the internal Hom complex is compatible with the translation in
 its covariant variable.** For complexes `F` and `G` of `O`-modules and `a : ℤ`, the two routes
@@ -197,7 +198,7 @@ theorem globalSectionsIso_sheafHomTargetShiftIso
         ((AddCommGrpCat.uliftFunctor.{u, u}.mapHomologicalComplex
             (ComplexShape.up ℤ)).commShiftIso a).inv.app (F.HomComplex G) ≫
           (AddCommGrpCat.uliftFunctor.{u, u}.mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (homComplexTargetShiftIso F G a).hom := by
+            (Stacks.CochainComplex.HomComplex.homComplexTargetShiftIso F G a).hom := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   apply AddCommGrpCat.hom_ext
   apply AddMonoidHom.ext
@@ -214,7 +215,7 @@ theorem globalSectionsIso_sheafHomTargetShiftIso
   -- The module side: `Tag 0A8Z` in degree `n + a`, then `rightShift`.
   have hR : (AddCommGrpCat.Hom.hom
         (((AddCommGrpCat.uliftFunctor.{u, u}.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (homComplexTargetShiftIso F G a).hom).f n)
+          (Stacks.CochainComplex.HomComplex.homComplexTargetShiftIso F G a).hom).f n)
         (AddCommGrpCat.Hom.hom
           (((CategoryTheory.shiftFunctor (CochainComplex AddCommGrpCat.{u} ℤ) a).map
             (sheafHomComplex X F G).globalSectionsIso.hom).f n) s)).down =
@@ -428,3 +429,4 @@ theorem derivedSheafHomTargetShiftIso_eq_ofKInjective
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

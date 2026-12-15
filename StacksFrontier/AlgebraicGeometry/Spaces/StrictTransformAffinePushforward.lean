@@ -55,18 +55,20 @@ import out of that file and putting this tag here is the whole of the remedy.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A X Y A' : AlgebraicSpaces B S hS} (g : X ⟶ Y) (f : Y ⟶ A) (b : A' ⟶ A)
 
 /-- **Stacks 0866.** Let `Z ⊆ A` be a closed subspace of an algebraic space over `S`, let
@@ -110,7 +112,7 @@ the base-change isomorphism of the base-change clause of Stacks 07U8, Stacks 02K
 affine morphism of algebraic spaces, is proved on the way"]
 theorem exists_modulePushforward_strictTransformSheaf_iso_unconditional
     (Z : ClosedSubspaces B S hS A.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hb : IsBlowupAlong B S hS Z b) (hg : IsAffineHom B S hS g.hom) :
     ∃ (α : (modulePushforward B S hS (strictTransformPullbackMap B S hS g f b)).obj
               ((modulePullback B S hS
@@ -169,3 +171,4 @@ theorem exists_modulePushforward_strictTransformSheaf_iso_unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

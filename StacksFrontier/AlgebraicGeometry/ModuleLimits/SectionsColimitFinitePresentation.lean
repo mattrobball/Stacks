@@ -70,20 +70,22 @@ generalised over `e` while it sits in the context.
 * [Stacks Project, Tag 086P](https://stacks.math.columbia.edu/tag/086P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stacks 01Z0 for a module of finite presentation on the base stage -/
 
 open Stacks.AlgebraicGeometry.ModuleLimits
 open Stacks.SheafOfModules (modulePullbackSection)
 
-variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α] (E : αᵒᵖ ⥤ Scheme.{u})
+variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α] (E : αᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
 
 omit [IsDirected α fun x1 x2 ↦ x1 ≤ x2] [Nonempty α] in
 /-- **The transition morphisms of a directed inverse system of schemes compose.** The transition
@@ -102,8 +104,8 @@ pullback along the composite, through
 `Stacks.AlgebraicGeometry.ModuleLimits.canHom`. -/
 def stagePullbackSectionTransition {a₀ a b : α} (ha : a₀ ≤ a) (hb : a₀ ≤ b) (hab : a ≤ b)
     (F₀ : (E.obj (op a₀)).Modules) :
-    ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections →
-      ((Scheme.Modules.pullback (E.map (homOfLE hb).op)).obj F₀).sections :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections →
+      ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE hb).op)).obj F₀).sections :=
   fun x => SheafOfModules.sectionsMap
     (canHom (E.map (homOfLE hab).op) (E.map (homOfLE ha).op) (E.map (homOfLE hb).op)
       (map_homOfLE_op_comp E ha hb hab) F₀)
@@ -114,8 +116,8 @@ this pulls a global section of `ℱᵢ = f_{i0}⁺ℱ₀` back along the project
 resulting iterated pullback as the pullback along the projection `S ⟶ S₀`. -/
 def stagePullbackSectionProjection {a₀ a : α} (ha : a₀ ≤ a) (F₀ : (E.obj (op a₀)).Modules)
     (c : Cone E) :
-    ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections →
-      ((Scheme.Modules.pullback (c.π.app (op a₀))).obj F₀).sections :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections →
+      ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app (op a₀))).obj F₀).sections :=
   fun x => SheafOfModules.sectionsMap
     (canHom (c.π.app (op a)) (E.map (homOfLE ha).op) (c.π.app (op a₀)) (c.w (homOfLE ha).op) F₀)
     (modulePullbackSection (c.π.app (op a)).toLRSHom _ x)
@@ -126,8 +128,8 @@ one attached to the inequality it realises.  The replacement is an equality of m
 `αᵒᵖ`, so it is performed by `subst` on a variable rather than by transporting a section. -/
 private theorem exists_stagePullbackSectionProjection_eq_aux {a₀ k : α} (hk : a₀ ≤ k)
     (c : Cone E) (F₀ : (E.obj (op a₀)).Modules) (e : op k ⟶ op a₀)
-    (t : ((Scheme.Modules.pullback (c.π.app (op a₀))).obj F₀).sections)
-    (h : ∃ x : ((Scheme.Modules.pullback (E.map e)).obj F₀).sections,
+    (t : ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app (op a₀))).obj F₀).sections)
+    (h : ∃ x : ((AlgebraicGeometry.Scheme.Modules.pullback (E.map e)).obj F₀).sections,
       SheafOfModules.sectionsMap
           (canHom (c.π.app (op k)) (E.map e) (c.π.app (op a₀)) (c.w e) F₀)
           (modulePullbackSection (c.π.app (op k)).toLRSHom _ x) = t) :
@@ -141,7 +143,7 @@ one attached to the inequality it realises, and with the composite chosen to be 
 morphism to the base stage. -/
 private theorem stagePullbackSectionTransition_eq_aux {a₀ a b : α} (ha : a₀ ≤ a) (hb : a₀ ≤ b)
     (hab : a ≤ b) (F₀ : (E.obj (op a₀)).Modules) (g : op b ⟶ op a)
-    (x y : ((Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections)
+    (x y : ((AlgebraicGeometry.Scheme.Modules.pullback (E.map (homOfLE ha).op)).obj F₀).sections)
     (h : ∀ (f : op b ⟶ op a₀) (w : E.map g ≫ E.map (homOfLE ha).op = E.map f),
       SheafOfModules.sectionsMap (canHom (E.map g) (E.map (homOfLE ha).op) (E.map f) w F₀)
             (modulePullbackSection (E.map g).toLRSHom _ x)
@@ -182,7 +184,7 @@ universe up. -/
 @[stacks 01Z0 "for a module of finite presentation on the base stage, with the index set in the \
 universe of the schemes", ega "IV 8.5.2" "(i), special case", ega "IV 8.5.4" "special case"]
 theorem isStagesColimit_stagePullbackSection_of_isFinitePresentation
-    [∀ {i j : αᵒᵖ} (f : i ⟶ j), IsAffineHom (E.map f)]
+    [∀ {i j : αᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (E.map f)]
     [∀ i : αᵒᵖ, CompactSpace (E.obj i)] [∀ i : αᵒᵖ, QuasiSeparatedSpace (E.obj i)]
     (c : Cone E) (hc : IsLimit c) (a₀ : α) (F₀ : (E.obj (op a₀)).Modules)
     (hF₀ : F₀.IsFinitePresentation) :
@@ -213,3 +215,4 @@ theorem isStagesColimit_stagePullbackSection_of_isFinitePresentation
 end AlgebraicGeometry
 
 end
+end Stacks

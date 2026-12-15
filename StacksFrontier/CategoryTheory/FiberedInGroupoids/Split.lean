@@ -71,18 +71,20 @@ are the same here.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- **Stacks 0049**, as a category over `𝒞`: the category `p_F : 𝒮_F ⥤ 𝒞` attached to a presheaf
 of groupoids `F : 𝒞ᵒᵖ ⥤ Grpd`, viewed as an object of the 2-category of categories over `𝒞`. It is
 the category attached by Stacks 02XV to `F` regarded as a presheaf of categories. This is the
 category `𝒮_F` of Stacks 04SU (a). -/
-abbrev presheafOfGroupoids (F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, u₂}) : BasedCategory 𝒞 :=
-  presheafOfCategories (F ⋙ Grpd.forgetToCat)
+abbrev presheafOfGroupoids (F : 𝒞ᵒᵖ ⥤ CategoryTheory.Grpd.{v₂, u₂}) : CategoryTheory.BasedCategory 𝒞 :=
+  presheafOfCategories (F ⋙ CategoryTheory.Grpd.forgetToCat)
 
 /-- **Stacks 04TL.**
 A *split category fibred in groupoids* over `𝒞` is a category fibred in groupoids `p : 𝒮 ⥤ 𝒞`
@@ -91,20 +93,21 @@ that is isomorphic over `𝒞` to the category `𝒮_F` attached to some preshea
 equivalence over `𝒞`, is meant. -/
 @[stacks 04TL]
 def Functor.IsSplitFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) : Prop :=
-  p.IsFiberedInGroupoids ∧ ∃ F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, u₂},
-    (BasedCategory.ofFunctor p).IsoOver (presheafOfGroupoids F)
+  (IsFiberedInGroupoids p) ∧ ∃ F : 𝒞ᵒᵖ ⥤ CategoryTheory.Grpd.{v₂, u₂},
+    (BasedCategory.IsoOver (CategoryTheory.BasedCategory.ofFunctor p) (presheafOfGroupoids F))
 
 /-- A split category fibred in groupoids is a category fibred in groupoids. -/
 lemma Functor.IsSplitFiberedInGroupoids.isFiberedInGroupoids {p : 𝒮 ⥤ 𝒞}
-    (h : p.IsSplitFiberedInGroupoids) : p.IsFiberedInGroupoids :=
+    (h : (IsSplitFiberedInGroupoids p)) : (IsFiberedInGroupoids p) :=
   h.1
 
 /-- A split category fibred in groupoids is in particular a split fibred category (Stacks 02XW):
 a presheaf of groupoids is a presheaf of categories, and a category fibred in groupoids is a
 fibred category. -/
 lemma Functor.IsSplitFiberedInGroupoids.isSplitFibered {p : 𝒮 ⥤ 𝒞}
-    (h : p.IsSplitFiberedInGroupoids) : p.IsSplitFibered := by
+    (h : (IsSplitFiberedInGroupoids p)) : (IsSplitFibered p) := by
   obtain ⟨hp, F, hF⟩ := h
-  exact ⟨hp.isFibered, F ⋙ Grpd.forgetToCat, hF⟩
+  exact ⟨hp.isFibered, F ⋙ CategoryTheory.Grpd.forgetToCat, hF⟩
 
 end CategoryTheory
+end Stacks

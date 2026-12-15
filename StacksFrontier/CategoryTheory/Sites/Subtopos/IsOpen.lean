@@ -48,7 +48,8 @@ Tags covered: 08LX.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v u
 
@@ -101,9 +102,10 @@ theorem isOpenSubtopos_iff_isEmbedding (P : ObjectProperty (Sheaf J (Type w))) :
   refine and_congr_right fun _ => ⟨?_, ?_⟩
   · rintro ⟨F, hF, p, adj, hP⟩
     exact ⟨F, p, adj,
-      (Sites.Subtopos.MorphismOfTopoi.isEmbedding_overLocalization_iff_isSubterminal F adj).2 hF,
+      (CategoryTheory.Sites.Subtopos.MorphismOfTopoi.isEmbedding_overLocalization_iff_isSubterminal F adj).2 hF,
       hP⟩
   · rintro ⟨F, p, adj, hE, hP⟩
     exact ⟨F,
-      (Sites.Subtopos.MorphismOfTopoi.isEmbedding_overLocalization_iff_isSubterminal F adj).1 hE,
+      (CategoryTheory.Sites.Subtopos.MorphismOfTopoi.isEmbedding_overLocalization_iff_isSubterminal F adj).1 hE,
       p, adj, hP⟩
+end Stacks

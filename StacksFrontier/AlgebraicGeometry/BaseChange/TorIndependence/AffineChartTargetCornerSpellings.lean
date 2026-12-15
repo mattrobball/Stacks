@@ -102,18 +102,20 @@ either, rather than clauses of it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
   (totalDerivedExtensionScalars totalDerivedExtensionScalarsComp)
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Extension of scalars along a composite ending in an invertible map -/
 
@@ -159,10 +161,10 @@ end Algebra
 
 /-! ### The three spellings of the target corner -/
 
-variable {A : CommRingCat.{u}} {X : Scheme.{u}} (i : Spec A ⟶ X) (y : Spec A)
+variable {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (i : AlgebraicGeometry.Spec A ⟶ X) (y : AlgebraicGeometry.Spec A)
   (K : DerivedCategory X.Modules)
   (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-  (ε' : (Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
+  (ε' : (AlgebraicGeometry.Spec A).presheaf.stalk y →+* X.presheaf.stalk (i y))
   (h₁ : ∀ x, ε' ((i.stalkMap y).hom x) = x) (h₂ : ∀ z, (i.stalkMap y).hom (ε' z) = z)
 
 /-- **Spelling (3) is spelling (1), restricted.**
@@ -233,6 +235,7 @@ public theorem derivedStalkAffineSectionsIso_hom_comp_merge {C : Type u} [CommRi
 end AlgebraicGeometry
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Comp
 
@@ -278,8 +281,8 @@ degreewise to a complex applies its components, so nothing happens here. -/
 public theorem restrictExtendScalarsComplexIso_hom_app
     (P : CochainComplex (ModuleCat.{u} A₂) ℤ) :
     (restrictExtendScalarsComplexIso S (A₂ := A₂)).hom.app P =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A A₂)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).counit.app P :=
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A A₂))
+        (ComplexShape.up ℤ))).counit.app P :=
   rfl
 
 variable [HasDerivedCategory.{u} (ModuleCat.{u} A)] [HasDerivedCategory.{u} (ModuleCat.{u} A₂)]
@@ -359,3 +362,4 @@ end Idempotence
 end RingTheory.TorIndependence
 
 end
+end Stacks

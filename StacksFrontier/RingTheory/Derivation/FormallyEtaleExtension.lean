@@ -26,9 +26,11 @@ image of `S` differ by an `S`-derivation, and `Ω[T⁄S] = 0`.
 
 @[expose] public section
 
+namespace Stacks
 open KaehlerDifferential TensorProduct
 
 namespace Derivation
+open scoped _root_.Derivation
 
 variable {R S T M : Type*} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
   [Algebra S T] [IsScalarTower R S T]
@@ -92,3 +94,4 @@ theorem extendOfFormallyEtale_algebraMap [Algebra.FormallyEtale S T] (d : Deriva
     ((linearMapEquivDerivation R S).apply_symm_apply d)
 
 end Derivation
+end Stacks

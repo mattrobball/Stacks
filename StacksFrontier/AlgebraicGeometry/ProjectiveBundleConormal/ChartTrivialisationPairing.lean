@@ -264,7 +264,7 @@ theorem leftUnitor_inv_tensorSectionsAt (M : X.Modules) (V : X.Opens) (t : M.val
     (λ_ M).inv.val.app (op V) t =
       tensorSectionsAt X.presheaf X.ringCatSheaf.property (op V) (𝟙_ X.Modules) M (1 : Γ(X, V)) t :=
   (congrArg (fun i : 𝟙_ X.Modules ⊗ M ≅ M => i.inv.val.app (op V) t)
-      (_root_.SheafOfModules.leftUnitor_sheafTensor_eq_iso X.toRingedSpace.sheaf M)).trans
+      (SheafOfModules.leftUnitor_sheafTensor_eq_iso X.toRingedSpace.sheaf M)).trans
     (Stacks.SheafOfModules.tensorSheafUnitLeftIso_inv_app _ _ M (op V) t)
 
 section Inverse
@@ -411,7 +411,7 @@ theorem negOneMulPairingIso'_hom_tensorSectionsAt (V : X.Opens) (a : Γ(L, V))
     (fun φ : (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(X.toRingedSpace).presheaf, (X.toRingedSpace).IsSheaf⟩).obj (L)).obj
           (tensorPower X.presheaf X.ringCatSheaf.property L (-1))) ⟶
-        _root_.SheafOfModules.unit (_root_.structureSheafRing X.toRingedSpace) =>
+        _root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace) =>
       φ.val.app (op V)
         (tensorSectionsAt X.presheaf X.ringCatSheaf.property (op V) L
           (tensorPower X.presheaf X.ringCatSheaf.property L (-1)) a b))
@@ -566,11 +566,11 @@ theorem tensorPairing_chartTrivialisation_eq_unitSection {W : X.Opens} (hW : IsA
   refine Eq.trans hres.symm ?_
   refine Eq.trans (congrArg
     (fun z : (_root_.SheafOfModules.unit
-          (_root_.structureSheafRing X.toRingedSpace)).val.obj
+          (structureSheafRing X.toRingedSpace)).val.obj
         (op (W.ι ''ᵁ (⊤ : (↑W : Scheme.{u}).Opens))) =>
       (_root_.SheafOfModules.unit
-        (_root_.structureSheafRing X.toRingedSpace)).val.map (homOfLE hUW).op z) htop) ?_
-  exact map_one ((_root_.structureSheafRing X.toRingedSpace).obj.map (homOfLE hUW).op).hom
+        (structureSheafRing X.toRingedSpace)).val.map (homOfLE hUW).op z) htop) ?_
+  exact map_one ((structureSheafRing X.toRingedSpace).obj.map (homOfLE hUW).op).hom
 
 end Pair
 

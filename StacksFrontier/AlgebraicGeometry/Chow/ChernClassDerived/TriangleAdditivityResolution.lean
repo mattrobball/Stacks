@@ -152,8 +152,8 @@ theorem triangleChernAdditive_of_resolutionProperty_envelope
     (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (T : Triangle (DerivedCategory X.Modules))
     (hT : T ∈ distTriang (DerivedCategory X.Modules))
-    {Y : Scheme.{u}} (f : Y ⟶ X) (hf : IsEnvelope f)
-    [CompactSpace Y] [QuasiSeparatedSpace Y] [HasResolutionProperty Y]
+    {Y : Scheme.{u}} (f : Y ⟶ X) (hf : AlgebraicGeometry.IsEnvelope f)
+    [CompactSpace Y] [QuasiSeparatedSpace Y] [AlgebraicGeometry.HasResolutionProperty Y]
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
     (h₁ : IsPerfect (X := X.toRingedSpace) T.obj₁)
     (h₂ : IsPerfect (X := X.toRingedSpace) T.obj₂) :

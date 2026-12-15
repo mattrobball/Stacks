@@ -31,14 +31,14 @@ instance wEqualsLocallyBijective_moduleCat_of_univLE :
     J.WEqualsLocallyBijective (ModuleCat.{t} R) := by
   have : ∀ P : Cᵒᵖ ⥤ ModuleCat.{t} R,
       Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J P) := fun P => by
-    have := GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE J
+    have := CategoryTheory.GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE J
       (P ⋙ forget (ModuleCat.{t} R))
     rw [← Presheaf.isLocallyInjective_forget_iff, ← sheafComposeIso_hom_fac,
       ← toSheafify_plusPlusIsoSheafify_hom]
     infer_instance
   have : ∀ P : Cᵒᵖ ⥤ ModuleCat.{t} R,
       Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J P) := fun P => by
-    have := GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE J
+    have := CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE J
       (P ⋙ forget (ModuleCat.{t} R))
     rw [Presheaf.isLocallySurjective_iff_whisker_forget, ← sheafComposeIso_hom_fac,
       ← toSheafify_plusPlusIsoSheafify_hom]

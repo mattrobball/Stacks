@@ -136,9 +136,10 @@ No `@[stacks]` attribute is placed here: the obligation of
 * [Stacks Project, Tag 065Z](https://stacks.math.columbia.edu/tag/065Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor
 open StacksDraft.DerivedHom
 open scoped TensorProduct
 
@@ -406,3 +407,4 @@ end TensorProductSquare
 end Dualizing
 
 end
+end Stacks

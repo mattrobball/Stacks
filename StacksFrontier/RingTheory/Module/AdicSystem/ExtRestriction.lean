@@ -724,7 +724,7 @@ private noncomputable def cyclesToExt
     (E : CochainComplex (ModuleCat A) ℤ) (M : ModuleCat A) (p : ℤ)
     {K : DerivedCategory (ModuleCat A)} (e : DerivedCategory.Q.obj E ≅ K) :
     (cycleDifferential E M p).ker →ₗ[A]
-      DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat A) 0).obj M) p where
+      CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat A) 0).obj M) p where
   toFun f := e.inv ≫ cocycleToDerived E ((CochainComplex.singleFunctor (ModuleCat A) 0).obj M) p
       (cyclesToCocycle E M p f)
   map_add' f g := by simp
@@ -769,13 +769,13 @@ private theorem range_of_resolution
     (M : ModuleCat A) [Module.Finite A M]
     {K : DerivedCategory (ModuleCat A)} (e : DerivedCategory.Q.obj E ≅ K) :
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n →
-      Set.range (fun x : DerivedCategory.Ext K
+      Set.range (fun x : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat A) 0).obj
             (ModuleCat.of A ↥(I ^ n • (⊤ : Submodule A M)))) p ↦
         x ≫ ((DerivedCategory.singleFunctor (ModuleCat A) 0).map
           (ModuleCat.ofHom (I ^ n • (⊤ : Submodule A M)).subtype))⟦p⟧') ⊆
         ((I ^ (n - c) • (⊤ : Submodule A
-          (DerivedCategory.Ext K
+          (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat A) 0).obj M) p)) :
             Submodule A _) : Set _) := by
   let : Module.Finite A (E.X (-p) ⟶ M) :=
@@ -838,13 +838,13 @@ public theorem range_ext_map_ideal_pow_le
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) (M : ModuleCat.{v} A)
     [Module.Finite A M] (p : ℤ) :
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n →
-      Set.range (fun x : DerivedCategory.Ext K
+      Set.range (fun x : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
             (ModuleCat.of A ↥(I ^ n • (⊤ : Submodule A M)))) p ↦
         x ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
           (ModuleCat.ofHom (I ^ n • (⊤ : Submodule A M)).subtype))⟦p⟧') ⊆
         ((I ^ (n - c) • (⊤ : Submodule A
-          (DerivedCategory.Ext K
+          (CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p)) :
             Submodule A _) : Set _) := by
   obtain ⟨E, hE, ⟨e⟩⟩ := hK
@@ -898,7 +898,7 @@ private theorem finite_ext_of_pseudoCoherent
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) (M : ModuleCat.{v} A)
     [Module.Finite A M] (p : ℤ) :
     Module.Finite A
-      (DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p) := by
+      (CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p) := by
   obtain ⟨E, hE, ⟨e⟩⟩ := hK
   obtain ⟨b, hb⟩ := hE.upperBound
   let : E.IsStrictlyLE b := hb
@@ -959,12 +959,12 @@ private theorem exists_zero_ext_inclusion
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) (p : ℤ)
     (M : ModuleCat.{v} A) [Module.Finite A M]
     [Module.Finite A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p)]
     (h : IsIPowerTorsion A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p) I) :
-    ∃ n : ℕ, ∀ x : DerivedCategory.Ext K
+    ∃ n : ℕ, ∀ x : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
         (ModuleCat.of A ↥(I ^ n • (⊤ : Submodule A M)))) p,
       x ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
@@ -973,7 +973,7 @@ private theorem exists_zero_ext_inclusion
   obtain ⟨c, hc⟩ := Stacks.ExtIdealPowerImage.range_ext_map_ideal_pow_le I K hK M p
   refine ⟨c + t, fun x => ?_⟩
   have hpow : (I ^ t • (⊤ : Submodule A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p))) = ⊥ := by
     apply eq_bot_iff.mpr
     rw [Submodule.smul_le]
@@ -990,7 +990,7 @@ private theorem essentiallyConstantWith_of_eventually_factors
       ∃ r : E.obj (op k) ⟶ X,
         E.map (homOfLE h).op = r ≫ π.app (op j)) :
     ∃ (m : ℕᵒᵖ) (s : E.obj m ⟶ X),
-      EssentiallyConstantPro.IsEssentiallyConstantWith E (Cone.mk X π) m s := by
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith E (Cone.mk X π) m s := by
   obtain ⟨m, hnm, s, hs⟩ := hfac n le_rfl
   have hret : π.app (op m) ≫ s = 𝟙 X := by
     apply (cancel_mono (π.app (op n))).mp
@@ -1108,11 +1108,11 @@ private theorem exists_zero_ext_pow_transition
     [Module.Finite A M] (p : ℤ)
     (h : ∀ (N : ModuleCat.{v} A) [Module.Finite A N],
       IsIPowerTorsion A
-        (DerivedCategory.Ext K
+        (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj N) p) I)
     (n : ℕ) :
     ∃ m : ℕ, ∃ hnm : n ≤ m,
-      ∀ x : DerivedCategory.Ext K
+      ∀ x : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
           (ModuleCat.of A ↥(I ^ m • (⊤ : Submodule A M)))) p,
         x ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
@@ -1121,7 +1121,7 @@ private theorem exists_zero_ext_pow_transition
   let P : Submodule A M := I ^ n • ⊤
   have : Module.Finite A P := inferInstance
   have : Module.Finite A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
           (ModuleCat.of A P)) p) := finite_ext_of_pseudoCoherent K hK _ p
   obtain ⟨t, ht⟩ := exists_zero_ext_inclusion I K hK p
@@ -1146,7 +1146,7 @@ private theorem mono_ext_quotient_of_zero_inclusion
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     (I : Ideal A) (K : DerivedCategory (ModuleCat.{v} A))
     (M : ModuleCat.{v} A) (p : ℤ) (n : ℕ)
-    (hzero : ∀ x : DerivedCategory.Ext K
+    (hzero : ∀ x : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
         (ModuleCat.of A ↥(I ^ n • (⊤ : Submodule A M)))) p,
       x ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
@@ -1170,18 +1170,18 @@ private theorem ext_quotient_transition_factors
     [Mono (ModuleCat.ofHom (Linear.rightComp A K
       (((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
         (ModuleCat.ofHom (I ^ n • (⊤ : Submodule A M)).mkQ))⟦p⟧')))]
-    (hzero : ∀ x : DerivedCategory.Ext K
+    (hzero : ∀ x : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
         (ModuleCat.of A ↥(I ^ m • (⊤ : Submodule A M)))) (p + 1),
       x ≫ ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
         (ModuleCat.ofHom (Submodule.inclusion
           (Submodule.pow_smul_top_le I M hnm))))⟦p + 1⟧' = 0) :
     ∃ r : ModuleCat.of A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
           (ModuleCat.of A (M ⧸ (I ^ m • ⊤ : Submodule A M)))) p) ⟶
       ModuleCat.of A
-        (DerivedCategory.Ext K
+        (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p),
       ModuleCat.ofHom (Linear.rightComp A K
         (((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).map
@@ -1282,7 +1282,7 @@ private noncomputable def quotientPowExtCone
       D ⋙ shiftFunctor (DerivedCategory (ModuleCat.{v} A)) p ⋙
         (linearCoyoneda A (DerivedCategory (ModuleCat.{v} A))).obj (op K)
     let X := ModuleCat.of A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p)
     (Functor.const ℕᵒᵖ).obj X ⟶ E := by
   intro D E X
@@ -1311,7 +1311,7 @@ public theorem ext_quotient_ideal_pow_essentially_constant
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K) (a : ℤ)
     (h : ∀ (N : ModuleCat.{v} A) [Module.Finite A N] (j : ℤ), a ≤ j →
       IsIPowerTorsion A
-        (DerivedCategory.Ext K
+        (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj N) j) I)
     (p : ℤ) (hp : a ≤ p) (M : ModuleCat.{v} A) [Module.Finite A M] :
     let D : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{v} A) :=
@@ -1324,7 +1324,7 @@ public theorem ext_quotient_ideal_pow_essentially_constant
       D ⋙ shiftFunctor (DerivedCategory (ModuleCat.{v} A)) p ⋙
         (linearCoyoneda A (DerivedCategory (ModuleCat.{v} A))).obj (op K)
     let X := ModuleCat.of A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p)
     ∃ π : (Functor.const ℕᵒᵖ).obj X ⟶ E,
       (∀ n : ℕ, π.app (op n) = ModuleCat.ofHom (Linear.rightComp A K
@@ -1332,12 +1332,12 @@ public theorem ext_quotient_ideal_pow_essentially_constant
           (ModuleCat.ofHom
             ((I ^ n • ⊤ : Submodule A M).mkQ)))⟦p⟧'))) ∧
       (∃ (n : ℕᵒᵖ) (s : E.obj n ⟶ X),
-        EssentiallyConstantPro.IsEssentiallyConstantWith E (Cone.mk X π) n s) ∧
+        CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith E (Cone.mk X π) n s) ∧
       Nonempty (IsLimit (Cone.mk X π)) := by
   intro D E X
   let π : (Functor.const ℕᵒᵖ).obj X ⟶ E := quotientPowExtCone I K M p
   have : Module.Finite A
-      (DerivedCategory.Ext K
+      (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) p) :=
     finite_ext_of_pseudoCoherent K hK M p
   obtain ⟨n₀, hz₀⟩ := exists_zero_ext_inclusion I K hK p M (h M p hp)
@@ -1377,7 +1377,7 @@ public theorem ext_quotient_ideal_pow_essentially_constant
   · intro n
     rfl
   · obtain ⟨n, s, hs⟩ := hw
-    exact ⟨isLimitOfOp (EssentiallyConstantPro.isEssentiallyConstantWith_op hs).isColimit⟩
+    exact ⟨isLimitOfOp (CategoryTheory.EssentiallyConstantPro.isEssentiallyConstantWith_op hs).isColimit⟩
 
 end Stacks.AdicSystem.ExtEssentiallyConstant
 

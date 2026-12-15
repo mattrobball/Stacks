@@ -51,7 +51,7 @@ universe, which is the shape the inputs of the monoidality formula are stated at
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
 
 namespace Stacks.DerivedHom.ExtensionOfScalars
 
@@ -136,11 +136,11 @@ theorem derivedHomBaseChange_eq_of_models_monoidalIso
       (I : CochainComplex (ModuleCat.{max uR uA uM} (ULift.{max uR uA uM} R)) ℤ)
       [J.IsKInjective] [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
-        f').obj J ⟶ I) [QuasiIso q] (hK₀ : K₀.KFlat)
+        f').obj J ⟶ I) [QuasiIso q] (hK₀ : (CochainComplex.KFlat K₀))
       (eX : E.functor.obj K ≅ DerivedCategory.Q.obj K₀)
       (eY : S.functor.obj (F.obj M) ≅ DerivedCategory.Q.obj J),
-    let adj₀ := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj₀ := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z₀ := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P₀ := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
@@ -168,8 +168,8 @@ theorem derivedHomBaseChange_eq_of_models_monoidalIso
             (CategoryTheory.Prod.mkHom (𝟙 (Opposite.op K))
               (φ.hom ≫
                 (DerivedCategory.Q.map
-                    (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                      uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app X) ≫
+                    (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                      uA} f) (ComplexShape.up ℤ))).unit.app X) ≫
                   (ModuleCat.restrictScalars.{max uR uA uM, uR,
                       uA} f).mapDerivedCategoryFactors.inv.app
                       (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
@@ -229,8 +229,8 @@ theorem derivedHomBaseChange_eq_of_models_monoidalIso
             comparison.app (((ModuleCat.restrictScalars.{max uR uA uM, uR,
                 uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).obj Y) ≫
               DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
-                  uA} f).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app Y)) ≫
+                (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR,
+                  uA} f) (ComplexShape.up ℤ))).counit.app Y)) ≫
           ψ.inv := by
   let : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint

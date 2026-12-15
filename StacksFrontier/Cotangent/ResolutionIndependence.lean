@@ -65,13 +65,15 @@ is wanted for an arbitrary `ψ`, which is the form in which a comparison of reso
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### A cardinal bound for the terms of a resolution -/
 
@@ -232,3 +234,4 @@ end Unbounded
 end CommAlgCat
 
 end
+end Stacks

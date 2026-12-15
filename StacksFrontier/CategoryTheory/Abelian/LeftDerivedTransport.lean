@@ -55,13 +55,15 @@ resolution of `X` by `CategoryTheory.ProjectiveResolution.iso`, and the naturali
 `f` to the chosen resolutions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] [Abelian C] [HasProjectiveResolutions C]
   {D : Type*} [Category* D] [Abelian D] {D' : Type*} [Category* D'] [Abelian D']
@@ -190,6 +192,7 @@ end Source
 end Functor
 
 namespace Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C : Type*} [Category* C] [Abelian C] [HasProjectiveResolutions C]
   {D : Type*} [Category* D] [Abelian D] {D' : Type*} [Category* D'] [Abelian D']
@@ -208,7 +211,7 @@ the target.** An equivalence of abelian categories is exact, so it may be pulled
 derived functor. -/
 def leftDerivedCompIso (F : C ⥤ D) [F.Additive] (e : D ≌ D') [e.functor.Additive] (n : ℕ) :
     (F ⋙ e.functor).leftDerived n ≅ F.leftDerived n ⋙ e.functor :=
-  F.leftDerivedCompIso e.functor n
+  (Functor.leftDerivedCompIso F e.functor n)
 
 /-- **The left derived functors of an additive functor are transported along an equivalence of
 the source.** An equivalence of abelian categories is exact and preserves projective objects, so
@@ -216,10 +219,11 @@ it may be pulled out of a left derived functor on the left. -/
 def compLeftDerivedIso {C' : Type*} [Category* C'] [Abelian C'] [HasProjectiveResolutions C']
     (e : C ≌ C') [e.functor.Additive] (F : C' ⥤ D) [F.Additive] (n : ℕ) :
     (e.functor ⋙ F).leftDerived n ≅ e.functor ⋙ F.leftDerived n :=
-  e.functor.compLeftDerivedIso F n
+  (Functor.compLeftDerivedIso e.functor F n)
 
 end Equivalence
 
 end CategoryTheory
 
 end
+end Stacks

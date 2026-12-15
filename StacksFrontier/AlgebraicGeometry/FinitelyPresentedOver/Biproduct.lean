@@ -53,7 +53,7 @@ universe u v₁ u₁
 
 namespace Stacks.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 namespace FinitelyPresentedOver
 

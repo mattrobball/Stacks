@@ -31,7 +31,9 @@ associated extension, and a presentation `S = R[y₁, …, y_m]/(f₁, …, f_c)
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 
@@ -39,12 +41,12 @@ variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 `I/I²` free over `S` admits a presentation `S = R[y₁, …, y_m]/(f₁, …, f_c)` whose conormal
 module is free with basis the classes of `f₁, …, f_c`. -/
 @[stacks 07CF]
-theorem exists_presentation_basis_cotangent_of_free_cotangent [FinitePresentation R S]
-    (h : ∃ (ι : Type) (_ : Finite ι) (P : Generators R S ι),
+theorem exists_presentation_basis_cotangent_of_free_cotangent [Algebra.FinitePresentation R S]
+    (h : ∃ (ι : Type) (_ : Finite ι) (P : Algebra.Generators R S ι),
       Module.Free S P.toExtension.Cotangent) :
-    ∃ (ι σ : Type) (_ : Finite ι) (_ : Finite σ) (P : Presentation R S ι σ)
+    ∃ (ι σ : Type) (_ : Finite ι) (_ : Finite σ) (P : Algebra.Presentation R S ι σ)
       (b : Module.Basis σ S P.toExtension.Cotangent),
-      ∀ r, b r = Extension.Cotangent.mk ⟨P.relation r, P.relation_mem_ker r⟩ := by
+      ∀ r, b r = Algebra.Extension.Cotangent.mk ⟨P.relation r, P.relation_mem_ker r⟩ := by
   obtain ⟨ι, hι, P, hfree⟩ := h
   have : Finite ι := hι
   have : Module.Free S P.toExtension.Cotangent := hfree
@@ -52,3 +54,4 @@ theorem exists_presentation_basis_cotangent_of_free_cotangent [FinitePresentatio
   exact ⟨_, _, inferInstance, inferInstance, P', b, hb⟩
 
 end Algebra
+end Stacks

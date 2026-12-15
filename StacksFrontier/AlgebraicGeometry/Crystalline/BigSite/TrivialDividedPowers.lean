@@ -64,7 +64,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 
 /-- The free sheaf of modules on an empty index type is a zero object: morphisms out of it are
 families of sections indexed by the empty type, so its identity is its zero endomorphism. -/
-theorem isZero_free_of_isEmpty (I : Type u) [IsEmpty I] : IsZero (free (R := R) I) := by
+theorem _root_.Stacks.Root.SheafOfModules.isZero_free_of_isEmpty (I : Type u) [IsEmpty I] : IsZero (free (R := R) I) := by
   rw [IsZero.iff_id_eq_zero]
   exact (free (R := R) I).freeHomEquiv.injective (funext fun i ↦ (IsEmpty.false i).elim)
 
@@ -82,7 +82,7 @@ variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C] {J : Grothend
 index type, which is locally free. This is
 `Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero` under the name the
 crystalline development uses. -/
-theorem IsQuasicoherent.of_isZero {M : SheafOfModules.{u} R} (hM : IsZero M) :
+theorem _root_.Stacks.SheafOfModules.IsQuasicoherent.of_isZero {M : SheafOfModules.{u} R} (hM : IsZero M) :
     M.IsQuasicoherent :=
   Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero hM
 
@@ -100,7 +100,7 @@ kernel ideal sheaf contains over every affine open.**  The affine opens containe
 open cover it, the subsheaf is stable under restriction, and over an affine open the kernel ideal
 sheaf is contained in the kernel of the map on sections; the conclusion then follows from the
 sheaf axiom on the source. -/
-theorem Scheme.Hom.app_eq_zero_of_mem_of_le_ker {X Y : Scheme.{u}} (i : Y ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.app_eq_zero_of_mem_of_le_ker {X Y : Scheme.{u}} (i : Y ⟶ X)
     (N : (SheafOfModules.unit X.ringCatSheaf).Submodule)
     (hN : ∀ U : X.affineOpens, N.obj (op U.val) ≤ i.ker.ideal U)
     (V : X.Opens) (s : Γ(X, V)) (hs : s ∈ N.obj (op V)) : i.app V s = 0 := by
@@ -120,7 +120,7 @@ end AlgebraicGeometry
 namespace DividedPowers
 
 /-- The divided power structure on an ideal that is known to be zero. -/
-noncomputable def ofEqBot {A : Type*} [CommSemiring A] {I : Ideal A} (h : I = ⊥) :
+noncomputable def _root_.Stacks.DividedPowers.ofEqBot {A : Type*} [CommSemiring A] {I : Ideal A} (h : I = ⊥) :
     DividedPowers I := by
   subst h
   exact dividedPowersBot A
@@ -129,7 +129,7 @@ noncomputable def ofEqBot {A : Type*} [CommSemiring A] {I : Ideal A} (h : I = �
 any ring whose divided power ideal is zero.**  Only the axioms `dpow_zero` and `dpow_mem` are
 used: in degree `0` both sides are `1`, and in positive degree both sides lie in an ideal that is
 zero. -/
-theorem IsDPMorphism.of_eq_bot {A B : Type*} [CommSemiring A] [CommSemiring B] {I : Ideal A}
+theorem _root_.Stacks.DividedPowers.IsDPMorphism.of_eq_bot {A B : Type*} [CommSemiring A] [CommSemiring B] {I : Ideal A}
     {K : Ideal B} (hI : DividedPowers I) (hK : DividedPowers K) (f : A →+* B) (hK0 : K = ⊥)
     (hf : I.map f ≤ K) : IsDPMorphism hI hK f where
   ideal_comp := hf
@@ -150,40 +150,40 @@ open AlgebraicGeometry
 open scoped AlgebraicGeometry
 
 /-- The zero ideal sheaf of a scheme is quasi-coherent, being a zero object. -/
-theorem isQuasicoherent_bot_toSheafOfModules (X : Scheme.{u}) :
+theorem _root_.Stacks.Crystalline.isQuasicoherent_bot_toSheafOfModules (X : Scheme.{u}) :
     ((⊥ : (SheafOfModules.unit X.ringCatSheaf).Submodule).toSheafOfModules).IsQuasicoherent := by
   refine Stacks.AlgebraicGeometry.HigherDirectImage.isQuasicoherent_of_isZero
     (M := (⊥ : (SheafOfModules.unit X.ringCatSheaf).Submodule).toSheafOfModules) ?_
   rw [IsZero.iff_id_eq_zero]
   ext U x
   have h : ((⊥ : (SheafOfModules.unit X.ringCatSheaf).Submodule).obj U) = ⊥ :=
-    SheafOfModules.Submodule.bot_obj _ _
+    Stacks.SheafOfModules.Submodule.bot_obj _ _
   exact (h ▸ inferInstance : Subsingleton
     ↥((⊥ : (SheafOfModules.unit X.ringCatSheaf).Submodule).obj U)).elim _ _
 
 /-- **A scheme as a divided power scheme with zero divided power ideal.**  The zero ideal sheaf is
 quasi-coherent and carries a unique divided power structure; this is the divided power scheme
 underlying the trivial divided power thickening `(U, U, ∅)` of [Stacks, Tag 07I8]. -/
-noncomputable def trivialDividedPowerScheme (X : Scheme.{u}) : DividedPowerScheme.{u} where
+noncomputable def _root_.Stacks.Crystalline.trivialDividedPowerScheme (X : Scheme.{u}) : Stacks.Crystalline.DividedPowerScheme.{u} where
   scheme := X
   ideal := ⊥
-  isQuasicoherent := isQuasicoherent_bot_toSheafOfModules X
+  isQuasicoherent := Stacks.Crystalline.isQuasicoherent_bot_toSheafOfModules X
   dividedPowers :=
-    { dividedPowers U := DividedPowers.ofEqBot (SheafOfModules.Submodule.bot_obj _ U)
-      naturality f := DividedPowers.IsDPMorphism.of_eq_bot _ _ _
-        (SheafOfModules.Submodule.bot_obj _ _) (by
-          simp only [sectionIdeal, SheafOfModules.Submodule.bot_obj]
+    { dividedPowers U := Stacks.DividedPowers.ofEqBot (Stacks.SheafOfModules.Submodule.bot_obj _ U)
+      naturality f := Stacks.DividedPowers.IsDPMorphism.of_eq_bot _ _ _
+        (Stacks.SheafOfModules.Submodule.bot_obj _ _) (by
+          simp only [Stacks.Crystalline.sectionIdeal, Stacks.SheafOfModules.Submodule.bot_obj]
           exact Ideal.map_le_iff_le_comap.mpr bot_le) }
 
 /-- The underlying scheme of `trivialDividedPowerScheme X` is `X`. -/
 @[simp]
-lemma trivialDividedPowerScheme_scheme (X : Scheme.{u}) :
-    (trivialDividedPowerScheme X).scheme = X := rfl
+lemma _root_.Stacks.Crystalline.trivialDividedPowerScheme_scheme (X : Scheme.{u}) :
+    (Stacks.Crystalline.trivialDividedPowerScheme X).scheme = X := rfl
 
 /-- The divided power ideal of `trivialDividedPowerScheme X` is the zero ideal sheaf. -/
 @[simp]
-lemma trivialDividedPowerScheme_ideal (X : Scheme.{u}) :
-    (trivialDividedPowerScheme X).ideal = ⊥ := rfl
+lemma _root_.Stacks.Crystalline.trivialDividedPowerScheme_ideal (X : Scheme.{u}) :
+    (Stacks.Crystalline.trivialDividedPowerScheme X).ideal = ⊥ := rfl
 
 end Crystalline
 

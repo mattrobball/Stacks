@@ -16,7 +16,7 @@ multiplicity `e(X, closure {x} · closure {y}, closure {z})` of the local ideals
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -24,14 +24,14 @@ namespace Stacks.Intersection.RationalEquivalenceProduct
 
 /-- **Tag 0B0V at the local ideals of two points.** -/
 theorem localIntersectionMultiplicity_localIdealAt_pos {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X) {x y z : X}
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X) {x y z : X}
     (hzx : z ∈ closure ({x} : Set X)) (hzy : z ∈ closure ({y} : Set X))
     (h0 : ringKrullDim (X.presheaf.stalk z ⧸ (localIdealAt x z ⊔ localIdealAt y z)) = 0)
     (hproper : ringKrullDim (X.presheaf.stalk z) ≤
       ringKrullDim (X.presheaf.stalk z ⧸ localIdealAt x z) +
         ringKrullDim (X.presheaf.stalk z ⧸ localIdealAt y z)) :
-    0 < (localIdealAt x z).localIntersectionMultiplicity
-      (X.presheaf.stalk z ⧸ localIdealAt y z) := by
+    0 < (Ideal.localIntersectionMultiplicity (localIdealAt x z)
+      (X.presheaf.stalk z ⧸ localIdealAt y z)) := by
   have hmem : ∀ a : X, z ∈ closure ({a} : Set X) →
       z ∈ Set.range (Stacks.Chow.integralComponentAt a).subschemeι.base := fun a h => by
     rw [Scheme.IdealSheafData.range_subschemeι]; exact mem_support_integralComponentAt h

@@ -65,11 +65,13 @@ prime as an independent parameter, and only
 * [Stacks Project, Tag 05HZ](https://stacks.math.columbia.edu/tag/05HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} {S : Type v} {N : Type w} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.FiniteType R S] [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R}
@@ -133,3 +135,4 @@ end PointedCompleteDevissage
 end Module
 
 end
+end Stacks

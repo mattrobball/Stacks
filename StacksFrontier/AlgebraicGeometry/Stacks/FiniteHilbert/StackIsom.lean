@@ -109,13 +109,15 @@ component of the argument below and reuses them unchanged.
   needs and which is available
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₁ u₁ v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 namespace FiniteHilbert
 
@@ -130,7 +132,7 @@ backwards: a morphism of the fibre category over `V` lies over the identity of `
 converse of `CategoryTheory.Functor.fibreHom_of_isHomLift_id`. -/
 private theorem isHomLift_id_of_fibreHom {X : Type u₂} [Category.{v₂} X] (q : X ⥤ C)
     {V : C} {a b : X} {ha : q.obj a = V} {hb : q.obj b = V} {φ : a ⟶ b}
-    (h : Functor.FibreHom q a b ha hb φ) : q.IsHomLift (𝟙 V) φ := by
+    (h : CategoryTheory.Functor.FibreHom q a b ha hb φ) : q.IsHomLift (𝟙 V) φ := by
   have := h
   refine IsHomLift.of_fac' q (𝟙 V) φ ha hb ?_
   simpa using IsHomLift.fac' q (eqToHom ha ≫ eqToHom hb.symm) φ
@@ -174,7 +176,7 @@ In a category fibred in groupoids every morphism over a base morphism exhibits i
 restriction of its target along that morphism, so the two cocones *are* families of chosen
 restrictions, and the gluing family relating them is the family of identities. -/
 private theorem existsUnique_hom_of_local_cocones {J : GrothendieckTopology C}
-    (hs : E.p.IsStackInGroupoids.{w} J) (hf : Sieve.ofArrows V f ∈ J U)
+    (hs : (CategoryTheory.Functor.IsStackInGroupoids.{w} E.p J)) (hf : Sieve.ofArrows V f ∈ J U)
     (x y : E.obj) (hx : E.p.obj x = U) (hy : E.p.obj y = U)
     (t : I → E.obj) (ht : ∀ i, E.p.obj (t i) = V i)
     (a : ∀ i, t i ⟶ x) (b : ∀ i, t i ⟶ y)
@@ -185,40 +187,40 @@ private theorem existsUnique_hom_of_local_cocones {J : GrothendieckTopology C}
     (he : ∀ i j, E.p.IsHomLift (pr₂ i j) (e i j))
     (hca : ∀ i j, c i j ≫ a i = e i j ≫ a j)
     (hcb : ∀ i j, c i j ≫ b i = e i j ≫ b j) :
-    ∃! φ : x ⟶ y, Functor.FibreHom E.p x y hx hy φ ∧ IsIso φ ∧ ∀ i, a i ≫ φ = b i := by
+    ∃! φ : x ⟶ y, CategoryTheory.Functor.FibreHom E.p x y hx hy φ ∧ IsIso φ ∧ ∀ i, a i ≫ φ = b i := by
   have cart {R S : C} {A B : E.obj} {g : R ⟶ S} {u : A ⟶ B} (hu : E.p.IsHomLift g u) :
       E.p.IsStronglyCartesian g u := by
     have := hu
     exact hs.isFiberedInGroupoids.isStronglyCartesian_homLift _ _
-  have hcomp {z : E.obj} {hz : E.p.obj z = U} (r : ∀ i, Functor.Restriction E.p (f i) z hz)
-      (rij : ∀ i j, Functor.Restriction E.p (pr₁ i j ≫ f i) z hz) (i j : I)
+  have hcomp {z : E.obj} {hz : E.p.obj z = U} (r : ∀ i, CategoryTheory.Functor.Restriction E.p (f i) z hz)
+      (rij : ∀ i j, CategoryTheory.Functor.Restriction E.p (pr₁ i j ≫ f i) z hz) (i j : I)
       (c' : (rij i j).pt ⟶ (r i).pt) (e' : (rij i j).pt ⟶ (r j).pt)
       (hc' : E.p.IsHomLift (pr₁ i j) c') (he' : E.p.IsHomLift (pr₂ i j) e')
       (h₁ : c' ≫ (r i).hom = (rij i j).hom) (h₂ : e' ≫ (r j).hom = (rij i j).hom) :
-      c' = Functor.Restriction.compTo E.p (pr₁ i j) (f i) rfl (r i) (rij i j) ∧
-      e' = Functor.Restriction.compTo E.p (pr₂ i j) (f j) (hVij i j).w (r j) (rij i j) :=
-    ⟨Functor.Restriction.eq_compTo (p := E.p) _ _ rfl (r i) (rij i j) _ hc' h₁,
-      Functor.Restriction.eq_compTo (p := E.p) _ _ (hVij i j).w (r j) (rij i j) _ he' h₂⟩
-  let xr i := Functor.Restriction.ofCartesian (ht i) hx (a i) (cart (ha i))
-  let yr i := Functor.Restriction.ofCartesian (ht i) hy (b i) (cart (hb i))
-  let xrij i j := Functor.Restriction.ofCartesian (htij i j) hx (c i j ≫ a i)
+      c' = CategoryTheory.Functor.Restriction.compTo E.p (pr₁ i j) (f i) rfl (r i) (rij i j) ∧
+      e' = CategoryTheory.Functor.Restriction.compTo E.p (pr₂ i j) (f j) (hVij i j).w (r j) (rij i j) :=
+    ⟨CategoryTheory.Functor.Restriction.eq_compTo (p := E.p) _ _ rfl (r i) (rij i j) _ hc' h₁,
+      CategoryTheory.Functor.Restriction.eq_compTo (p := E.p) _ _ (hVij i j).w (r j) (rij i j) _ he' h₂⟩
+  let xr i := CategoryTheory.Functor.Restriction.ofCartesian (ht i) hx (a i) (cart (ha i))
+  let yr i := CategoryTheory.Functor.Restriction.ofCartesian (ht i) hy (b i) (cart (hb i))
+  let xrij i j := CategoryTheory.Functor.Restriction.ofCartesian (htij i j) hx (c i j ≫ a i)
     (cart (g := pr₁ i j ≫ f i) (by have := hc i j; have := ha i; infer_instance))
-  let yrij i j := Functor.Restriction.ofCartesian (htij i j) hy (c i j ≫ b i)
+  let yrij i j := CategoryTheory.Functor.Restriction.ofCartesian (htij i j) hy (c i j ≫ b i)
     (cart (g := pr₁ i j ≫ f i) (by have := hc i j; have := hb i; infer_instance))
   obtain ⟨φ, hφ, huniq⟩ :=
     hs.isom_isSheaf x y hx hy V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij
       (fun i => 𝟙 (t i))
-      (fun i => Functor.fibreHom_of_isHomLift_id (ht i) (ht i) (IsHomLift.id (ht i)))
+      (fun i => CategoryTheory.Functor.fibreHom_of_isHomLift_id (ht i) (ht i) (IsHomLift.id (ht i)))
       (fun i => IsIso.id _) (by
         intro i j
         have hx := hcomp xr xrij i j (c i j) (e i j) (hc i j) (he i j) rfl (hca i j).symm
         have hy := hcomp yr yrij i j (c i j) (e i j) (hc i j) (he i j) rfl (hcb i j).symm
         refine ⟨𝟙 (tij i j),
-          Functor.fibreHom_of_isHomLift_id _ _ (IsHomLift.id (htij i j)), ?_, ?_⟩
-        · unfold Functor.IsRestrictionOf
+          CategoryTheory.Functor.fibreHom_of_isHomLift_id _ _ (IsHomLift.id (htij i j)), ?_, ?_⟩
+        · unfold CategoryTheory.Functor.IsRestrictionOf
           rw [← hx.1, ← hy.1]
           exact (Category.id_comp _).trans (Category.comp_id _).symm
-        · unfold Functor.IsRestrictionOf
+        · unfold CategoryTheory.Functor.IsRestrictionOf
           rw [← hx.2, ← hy.2]
           exact (Category.id_comp _).trans (Category.comp_id _).symm)
   refine ⟨φ, ⟨hφ.1, hφ.2.1, ?_⟩, ?_⟩
@@ -237,7 +239,7 @@ include hVij in
 lies over another object `T` and the sought morphism is to lie over a given `q : U ⟶ T`: factor
 the second cocone through a chosen restriction of `y` along `q`, glue there, and compose back. -/
 private theorem exists_hom_over_of_local_cocones {J : GrothendieckTopology C}
-    (hs : E.p.IsStackInGroupoids.{w} J) (hf : Sieve.ofArrows V f ∈ J U)
+    (hs : (CategoryTheory.Functor.IsStackInGroupoids.{w} E.p J)) (hf : Sieve.ofArrows V f ∈ J U)
     {T : C} (q : U ⟶ T) (x y : E.obj) (hx : E.p.obj x = U) (hy : E.p.obj y = T)
     (t : I → E.obj) (ht : ∀ i, E.p.obj (t i) = V i)
     (a : ∀ i, t i ⟶ x) (b : ∀ i, t i ⟶ y)
@@ -250,7 +252,7 @@ private theorem exists_hom_over_of_local_cocones {J : GrothendieckTopology C}
     (hcb : ∀ i j, c i j ≫ b i = e i j ≫ b j) :
     ∃ φ : x ⟶ y, E.p.IsHomLift q φ ∧ ∀ i, a i ≫ φ = b i := by
   classical
-  let yr := Functor.Restriction.ofIsFiberedInGroupoids E.p hs.isFiberedInGroupoids q y hy
+  let yr := CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids E.p hs.isFiberedInGroupoids q y hy
   have hcart := yr.isStronglyCartesian_hom
   have hylift := yr.isHomLift_hom
   let β (i : I) : t i ⟶ yr.pt := by
@@ -279,7 +281,7 @@ private theorem exists_hom_over_of_local_cocones {J : GrothendieckTopology C}
       t ht a β ha hβ tij htij c e hc he hca hβcompat
   refine ⟨φ ≫ yr.hom, ?_, fun i => ?_⟩
   · have := isHomLift_id_of_fibreHom E.p hφlift
-    exact Functor.isHomLift_of_eq (n := 𝟙 U ≫ q) inferInstance (by simp)
+    exact CategoryTheory.Functor.isHomLift_of_eq (n := 𝟙 U ≫ q) inferInstance (by simp)
   · rw [← Category.assoc, hφfac, hβfac]
 
 include hVij in
@@ -289,7 +291,7 @@ equal.** The uniqueness half of
 through a chosen restriction of the target along the common base morphism, and the two
 factorizations glue the same cocone. -/
 private theorem hom_ext_of_local_cocones {J : GrothendieckTopology C}
-    (hs : E.p.IsStackInGroupoids.{w} J) (hf : Sieve.ofArrows V f ∈ J U)
+    (hs : (CategoryTheory.Functor.IsStackInGroupoids.{w} E.p J)) (hf : Sieve.ofArrows V f ∈ J U)
     {T : C} (q : U ⟶ T) (x y : E.obj) (hx : E.p.obj x = U) (hy : E.p.obj y = T)
     (t : I → E.obj) (ht : ∀ i, E.p.obj (t i) = V i)
     (a : ∀ i, t i ⟶ x) (ha : ∀ i, E.p.IsHomLift (f i) (a i))
@@ -301,7 +303,7 @@ private theorem hom_ext_of_local_cocones {J : GrothendieckTopology C}
     (φ ψ : x ⟶ y) (hφ : E.p.IsHomLift q φ) (hψ : E.p.IsHomLift q ψ)
     (h : ∀ i, a i ≫ φ = a i ≫ ψ) : φ = ψ := by
   classical
-  let r := Functor.Restriction.ofIsFiberedInGroupoids E.p hs.isFiberedInGroupoids q y hy
+  let r := CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids E.p hs.isFiberedInGroupoids q y hy
   have hcart := r.isStronglyCartesian_hom
   have hr := r.isHomLift_hom
   have key (χ : x ⟶ y) (hχ : E.p.IsHomLift q χ) : ∃ α : x ⟶ r.pt,
@@ -314,15 +316,15 @@ private theorem hom_ext_of_local_cocones {J : GrothendieckTopology C}
     · have := hs.isFiberedInGroupoids.isStronglyCartesian_homLift (𝟙 U) α
       exact Functor.IsStronglyCartesian.isIso_of_base_isIso E.p (𝟙 U) α
     · have := ha i
-      exact Functor.isHomLift_of_eq (n := f i ≫ 𝟙 U) inferInstance (by simp)
+      exact CategoryTheory.Functor.isHomLift_of_eq (n := f i ≫ 𝟙 U) inferInstance (by simp)
   obtain ⟨α, hα, hαiso, hαfac, halift⟩ := key φ hφ
   obtain ⟨β, hβ, hβiso, hβfac, hblift⟩ := key ψ hψ
   obtain ⟨δ, -, huniq⟩ := existsUnique_hom_of_local_cocones (hVij := hVij) hs hf
     x r.pt hx r.hpt t ht a (fun i => a i ≫ α) ha halift tij htij c e hc he hca
     (fun i j => by rw [← Category.assoc, ← Category.assoc, hca])
   have heq : α = β := by
-    refine (huniq α ⟨Functor.fibreHom_of_isHomLift_id hx r.hpt hα, hαiso,
-      fun _ => rfl⟩).trans (huniq β ⟨Functor.fibreHom_of_isHomLift_id hx r.hpt hβ, hβiso,
+    refine (huniq α ⟨CategoryTheory.Functor.fibreHom_of_isHomLift_id hx r.hpt hα, hαiso,
+      fun _ => rfl⟩).trans (huniq β ⟨CategoryTheory.Functor.fibreHom_of_isHomLift_id hx r.hpt hβ, hβiso,
         fun i => ?_⟩).symm
     have := halift i
     have := hblift i
@@ -336,7 +338,7 @@ end LocalCocones
 
 section Subcanonical
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The big fppf site of `S` is subcanonical**, in the form the gluing argument uses it: a
 family of morphisms to `X` which agree on every overlap of a covering family descends to a single
@@ -408,15 +410,15 @@ end Subcanonical
 
 /-! ### Morphisms of the relative finite Hilbert category and their components -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- The base component of a morphism of the relative finite Hilbert category which lies in the
 fibre over `U` is the identification of its two base objects with `U`. -/
 private theorem Hom.f_eq_of_fibreHom {P Q : Object B S hS 𝒳 𝒴 F d} {U : BigFppfOver B S hS}
     (hP : P.U = U) (hQ : Q.U = U) (φ : P ⟶ Q)
-    (hφ : Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (hφ : CategoryTheory.Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) P Q hP hQ φ) :
     φ.f = eqToHom hP ≫ eqToHom hQ.symm := by
   have := hφ
@@ -626,8 +628,8 @@ end FiniteHilbert
 
 /-! ### The `Isom` sheaf condition -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- **Condition (2) of Stacks 05WB: the `Isom` presheaves of the relative finite Hilbert category
@@ -663,15 +665,15 @@ theorem isom_isSheaf_finiteHilbertProjection {U : BigFppfOver B S hS}
     (Vij : I → I → BigFppfOver B S hS)
     (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-    (xr : ∀ i, Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (xr : ∀ i, CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (f i) P hP)
-    (yr : ∀ i, Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (f i) Q hQ)
-    (xrij : ∀ i j, Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (xrij : ∀ i j, CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (pr₁ i j ≫ f i) P hP)
-    (yrij : ∀ i j, Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (yrij : ∀ i j, CategoryTheory.Functor.Restriction (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (pr₁ i j ≫ f i) Q hQ) :
-    Functor.IsomIsSheafFor (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    CategoryTheory.Functor.IsomIsSheafFor (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) P Q hP hQ V f Vij pr₁ pr₂ hVij
       xr yr xrij yrij := by
   intro φ hφ hiso hcompat
@@ -685,20 +687,20 @@ theorem isom_isSheaf_finiteHilbertProjection {U : BigFppfOver B S hS}
   let ν i := (xr i).hom
   let μ i := φ i ≫ (yr i).hom
   let tij i j := (xrij i j).pt
-  let c i j := Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  let c i j := CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (pr₁ i j) (f i) rfl (xr i) (xrij i j)
-  let e i j := Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  let e i j := CategoryTheory.Functor.Restriction.compTo (finiteHilbertProjection (B := B) (S := S) (hS := hS)
     (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
   have hν (i j : I) : c i j ≫ ν i = e i j ≫ ν j := by
     dsimp only [c, e, ν]
-    rw [Functor.Restriction.compTo_hom, Functor.Restriction.compTo_hom]
+    rw [CategoryTheory.Functor.Restriction.compTo_hom, CategoryTheory.Functor.Restriction.compTo_hom]
   have hμ (i j : I) : c i j ≫ μ i = e i j ≫ μ j := by
     obtain ⟨γ, -, hγi, hγj⟩ := hcompat i j
     change γ ≫ _ = c i j ≫ φ i at hγi
     change γ ≫ _ = e i j ≫ φ j at hγj
     dsimp only [μ]
-    rw [← Category.assoc, ← hγi, Category.assoc, Functor.Restriction.compTo_hom,
-      ← Category.assoc, ← hγj, Category.assoc, Functor.Restriction.compTo_hom]
+    rw [← Category.assoc, ← hγi, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom,
+      ← Category.assoc, ← hγj, Category.assoc, CategoryTheory.Functor.Restriction.compTo_hom]
   have hνf (i : I) : (ν i).f = eqToHom (hxpt i) ≫ f i ≫ eqToHom hP'.symm := by
     have := (xr i).isHomLift_hom
     exact CategoryTheory.IsHomLift.fac'
@@ -713,10 +715,10 @@ theorem isom_isSheaf_finiteHilbertProjection {U : BigFppfOver B S hS}
     simp
   have hcf (i j : I) : (c i j).f =
       eqToHom (hxptij i j) ≫ pr₁ i j ≫ eqToHom (hxpt i).symm :=
-    Functor.Restriction.compTo_map _ (pr₁ i j) (f i) rfl (xr i) (xrij i j)
+    CategoryTheory.Functor.Restriction.compTo_map _ (pr₁ i j) (f i) rfl (xr i) (xrij i j)
   have hef (i j : I) : (e i j).f =
       eqToHom (hxptij i j) ≫ pr₂ i j ≫ eqToHom (hxpt j).symm :=
-    Functor.Restriction.compTo_map _ (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
+    CategoryTheory.Functor.Restriction.compTo_map _ (pr₂ i j) (f j) (hVij i j).w (xr j) (xrij i j)
   have sq (i j : I) : IsPullback (c i j).f (e i j).f (ν i).f (ν j).f := by
     rw [hcf i j, hef i j, hνf, hνf]
     exact (hVij i j).of_iso (eqToIso (hxptij i j).symm) (eqToIso (hxpt i).symm)
@@ -735,9 +737,9 @@ theorem isom_isSheaf_finiteHilbertProjection {U : BigFppfOver B S hS}
     simp
   obtain ⟨g, hgf, hgiso, hg⟩ := FiniteHilbert.Hom.exists_iso_of_local_cocones
     t ν μ hνcover tij c e hν hμ sq fU hμf
-  have hglift : Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+  have hglift : CategoryTheory.Functor.FibreHom (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) P Q hP hQ g := by
-    refine Functor.fibreHom_of_isHomLift_id hP hQ ?_
+    refine CategoryTheory.Functor.fibreHom_of_isHomLift_id hP hQ ?_
     refine CategoryTheory.IsHomLift.of_fac'
       (finiteHilbertProjection (B := B) (S := S) (hS := hS)
         (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) (𝟙 U) g hP' hQ' ?_
@@ -753,3 +755,4 @@ theorem isom_isSheaf_finiteHilbertProjection {U : BigFppfOver B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

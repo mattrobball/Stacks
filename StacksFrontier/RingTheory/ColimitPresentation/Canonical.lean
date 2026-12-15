@@ -404,7 +404,7 @@ and `A` is the colimit of the `A'` over `𝓘`, via the tautological cocone whos
 of finite presentation over `R`, and \"the colimit of the `A'` is `A`\" is
 `P.ι.isDenseAt A`, which pins the colimit cocone to the tautological one. No smallness
 device is needed. See the module docstring.", ega "IV 1.9.3.1" "more general"]
-public theorem isFiltered_costructuredArrow_and_isDenseAt_finitePresentation
+public theorem _root_.Stacks.CommRingCat.isFiltered_costructuredArrow_and_isDenseAt_finitePresentation
     {R : CommRingCat.{u}} (A : Under R) :
     IsFiltered (CostructuredArrow
         (ObjectProperty.ι fun B : Under R ↦ B.hom.hom.FinitePresentation) A) ∧

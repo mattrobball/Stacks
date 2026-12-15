@@ -66,10 +66,11 @@ is checked pointwise through `localGeneratorsDataOfTrivializations` and then con
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u v
@@ -379,7 +380,7 @@ public theorem nonvanishing_of_mem_overlap {ι : Type v} (X : Scheme.{u})
 /-- Away from the overlap locus, a closed cover is locally just one of its members: after
 shrinking around such a point, the unique member maps isomorphically to the neighborhood. -/
 public theorem exists_open_neighborhood_isIso_component_of_not_overlap
-    {ι : Type v} [Finite ι] (X : Scheme.{u}) [IsReduced X] (Z : ι → Scheme.{u})
+    {ι : Type v} [Finite ι] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X] (Z : ι → Scheme.{u})
     (f : ∀ i, Z i ⟶ X) [∀ i, IsClosedImmersion (f i)]
     (hcover : ∀ x : X, ∃ i z, f i z = x) {x : X}
     (hx : x ∉ overlapLocus X Z f) :
@@ -416,7 +417,7 @@ public theorem exists_open_neighborhood_isIso_component_of_not_overlap
         have hbot : z ∈ (⊥ : (Z j).Opens) := hzero hzU
         simp at hbot
     let : IsClosedImmersion ((f i) ∣_ U) := inferInstance
-    let : IsReduced U.toScheme := inferInstance
+    let : AlgebraicGeometry.IsReduced U.toScheme := inferInstance
     exact isIso_of_isClosedImmersion_of_surjective ((f i) ∣_ U)
   · intro j hji
     exact le_antisymm (by simpa [V, hji] using hpre j) bot_le
@@ -433,7 +434,7 @@ coproduct. -/
 public theorem isIso_sigmaDesc_of_disjointOpenCover {ι : Type v} [Small.{u} ι]
     {X : Scheme.{u}} (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsOpenImmersion (f i)]
-    (hdisjoint : Pairwise (Function.onFun Disjoint (fun i => Set.range ⇑(f i))))
+    (hdisjoint : _root_.Pairwise (Function.onFun Disjoint (fun i => Set.range ⇑(f i))))
     (hcover : ∀ x : X, ∃ i z, f i z = x) : IsIso (Limits.Sigma.desc f) := by
   have hopen : IsOpenImmersion (Limits.Sigma.desc f) := isOpenImmersion_sigmaDesc Z f hdisjoint
   have hsurjective : Surjective (Limits.Sigma.desc f) := by
@@ -445,7 +446,7 @@ public theorem isIso_sigmaDesc_of_disjointOpenCover {ι : Type v} [Small.{u} ι]
 
 /-- A closed immersion into a reduced scheme is an open immersion when its image is open. -/
 public theorem isOpenImmersion_of_closedImmersion_of_open_range {Y Z : Scheme.{u}}
-    (g : Y ⟶ Z) [IsClosedImmersion g] [IsReduced Z]
+    (g : Y ⟶ Z) [IsClosedImmersion g] [AlgebraicGeometry.IsReduced Z]
     (hopen : IsOpen (Set.range ⇑g)) : IsOpenImmersion g := by
   let U : Z.Opens := ⟨Set.range ⇑g, hopen⟩
   have hsub : Set.range ⇑g ⊆ Set.range ⇑U.ι := by simp [U]
@@ -464,7 +465,7 @@ public theorem isOpenImmersion_of_closedImmersion_of_open_range {Y Z : Scheme.{u
     rfl⟩
   let : IsClosedImmersion q := hqclosed
   let : Surjective q := hqsurjective
-  let : IsReduced U.toScheme := inferInstance
+  let : AlgebraicGeometry.IsReduced U.toScheme := inferInstance
   have : IsIso q := isIso_of_isClosedImmersion_of_surjective q
   rw [← hfac]
   infer_instance
@@ -473,7 +474,7 @@ public theorem isOpenImmersion_of_closedImmersion_of_open_range {Y Z : Scheme.{u
 public theorem isOpen_of_finite_disjoint_closed_cover_piece {ι : Type v} [Finite ι]
     {α : Type u} [TopologicalSpace α] (S : ι → Set α)
     (hclosed : ∀ i, IsClosed (S i))
-    (hdisjoint : Pairwise (Function.onFun Disjoint S))
+    (hdisjoint : _root_.Pairwise (Function.onFun Disjoint S))
     (hcover : (⋃ i, S i) = Set.univ) (i : ι) : IsOpen (S i) := by
   have hcompl : (S i)ᶜ = ⋃ j : {j : ι // j ≠ i}, S j.val := by
     ext x
@@ -496,9 +497,9 @@ public theorem isOpen_of_finite_disjoint_closed_cover_piece {ι : Type v} [Finit
 /-- A finite family of closed immersions with disjoint images that cover a scheme is a
 coproduct presentation. -/
 public theorem isIso_sigmaDesc_of_disjointClosedCover {ι : Type v} [Finite ι]
-    {X : Scheme.{u}} [IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)]
-    (hdisjoint : Pairwise (Function.onFun Disjoint (fun i => Set.range ⇑(f i))))
+    (hdisjoint : _root_.Pairwise (Function.onFun Disjoint (fun i => Set.range ⇑(f i))))
     (hcover : ∀ x : X, ∃ i z, f i z = x) : IsIso (Limits.Sigma.desc f) := by
   have hclosed : ∀ i, IsClosed (Set.range ⇑(f i)) := fun i =>
     (f i).isClosedEmbedding.isClosed_range
@@ -513,12 +514,12 @@ public theorem isIso_sigmaDesc_of_disjointClosedCover {ι : Type v} [Finite ι]
 /-- Away from the overlap locus, the restrictions of the closed cover pieces are a disjoint
 closed cover, hence form a scheme coproduct. -/
 public theorem isIso_sigmaDesc_restrict_complement_overlap {ι : Type v} [Finite ι]
-    {X : Scheme.{u}} [IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)] (hcover : ∀ x : X, ∃ i z, f i z = x) :
     let U : X.Opens := ⟨(overlapLocus X Z f)ᶜ, (overlapLocus_closed X Z f).isOpen_compl⟩
     IsIso (Limits.Sigma.desc (fun i => f i ∣_ U)) := by
   let U : X.Opens := ⟨(overlapLocus X Z f)ᶜ, (overlapLocus_closed X Z f).isOpen_compl⟩
-  have hdisjoint : Pairwise
+  have hdisjoint : _root_.Pairwise
       (Function.onFun Disjoint (fun i => Set.range ⇑(f i ∣_ U))) := by
     intro i j hij
     change Disjoint (Set.range ⇑(f i ∣_ U)) (Set.range ⇑(f j ∣_ U))
@@ -545,7 +546,7 @@ public theorem isIso_sigmaDesc_restrict_complement_overlap {ι : Type v} [Finite
       rw [hz]
       exact x.property
     exact ⟨i, ⟨z, hzU⟩, Subtype.ext ((morphismRestrict_base_coe (f i) U ⟨z, hzU⟩).trans hz)⟩
-  let : IsReduced U.toScheme := inferInstance
+  let : AlgebraicGeometry.IsReduced U.toScheme := inferInstance
   exact isIso_sigmaDesc_of_disjointClosedCover
     (fun i => (f i ⁻¹ᵁ U).toScheme) (fun i => f i ∣_ U) hdisjoint hcoverU
 
@@ -569,7 +570,7 @@ public theorem exists_component_point_of_sigma {ι : Type v} [Finite ι] [Small.
 /-- Restriction commutes with the finite coproduct presentation over the complement of the
 overlap locus. -/
 public theorem isIso_sigmaDesc_morphismRestrict_complement_overlap {ι : Type v} [Finite ι]
-    {X : Scheme.{u}} [IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)] (hcover : ∀ x : X, ∃ i z, f i z = x) :
     let g := Limits.Sigma.desc f
     let U : X.Opens := ⟨(overlapLocus X Z f)ᶜ, (overlapLocus_closed X Z f).isOpen_compl⟩
@@ -591,7 +592,7 @@ public theorem isIso_sigmaDesc_morphismRestrict_complement_overlap {ι : Type v}
     IsOpenImmersion.lift W.ι ((f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i) (hsub i)
   have hfac (i : ι) : kf i ≫ W.ι = (f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i :=
     IsOpenImmersion.lift_fac W.ι _ (hsub i)
-  have hdisjoint : Pairwise
+  have hdisjoint : _root_.Pairwise
       (Function.onFun Disjoint (fun i => Set.range ⇑(kf i))) := by
     intro i j hij
     apply Set.disjoint_left.mpr
@@ -836,7 +837,7 @@ public theorem moduleOnSchemeSigma_exists_local_free
 pairwise intersections are discrete. -/
 @[stacks 09NE "existence of an invertible sheaf"]
 public theorem exists_invertible_of_closed_cover_discrete_intersections
-    {ι : Type v} [Finite ι] (X : Scheme.{u}) [IsReduced X]
+    {ι : Type v} [Finite ι] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)]
     (hcover : ∀ x : X, ∃ i z, f i z = x)
@@ -896,3 +897,4 @@ public theorem exists_invertible_of_closed_cover_discrete_intersections
 end StacksTag09NE
 
 end
+end Stacks

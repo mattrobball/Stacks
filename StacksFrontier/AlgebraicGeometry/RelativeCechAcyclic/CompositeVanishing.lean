@@ -53,7 +53,7 @@ records is not a labelled clause of that tag.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -66,7 +66,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 private theorem isZero_rightDerivedPlus_obj_of_isZero_rightDerived {C D : Type*} [Category C]
     [Category D] [Abelian C] [Abelian D] [EnoughInjectives C] (G : C ⥤ D) [G.Additive] (X : C)
     (d : ℕ) (h : ∀ n : ℕ, d ≤ n → IsZero ((G.rightDerived n).obj X)) (i : ℤ) (hi : (d : ℤ) ≤ i) :
-    IsZero ((G.rightDerivedPlus i).obj X) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus G i)).obj X) := by
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (by omega : 0 ≤ i)
   exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff G rfl X).2 (h n (by omega))
 
@@ -95,7 +95,7 @@ include hF hg in
 `ℤ`-indexed spelling `Functor.rightDerivedPlus`. -/
 public theorem isZero_rightDerivedPlus_modulePushforward_comp_of_isZero (i : ℤ)
     (hi : (d : ℤ) ≤ i) :
-    IsZero (((modulePushforward (f ≫ g)).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward (f ≫ g)) i)).obj F) :=
   isZero_rightDerivedPlus_obj_of_isZero_rightDerived _ F d
     (isZero_rightDerived_modulePushforward_comp_of_isZero f g F d hF hg) i hi
 
@@ -133,7 +133,7 @@ include hF hg in
 /-- **`R ⁱ (g ∘ f)_* F = 0` for `i ≥ d`**, for morphisms of schemes `f` and `g`, in the
 `ℤ`-indexed spelling `Functor.rightDerivedPlus`. -/
 public theorem isZero_rightDerivedPlus_pushforward_comp_of_isZero (i : ℤ) (hi : (d : ℤ) ≤ i) :
-    IsZero (((Scheme.Modules.pushforward (f ≫ g)).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ≫ g)) i)).obj F) :=
   isZero_rightDerivedPlus_obj_of_isZero_rightDerived _ F d
     (isZero_rightDerived_pushforward_comp_of_isZero f g F d hF hg) i hi
 

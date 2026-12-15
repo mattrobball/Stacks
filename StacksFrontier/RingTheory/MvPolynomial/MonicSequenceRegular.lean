@@ -43,6 +43,7 @@ over one.
 
 @[expose] public section
 
+namespace Stacks
 open MvPolynomial Polynomial Pointwise RingTheory.Sequence
 
 /-- Constants stay weakly regular modulo a monic polynomial: the quotient `S[T]/(g)` is a free
@@ -123,3 +124,4 @@ theorem MvPolynomial.isWeaklyRegular_ofFn_aeval_X_of_monic {R : Type*} [CommRing
     exact IsWeaklyRegular.cons (((hf 0).map _).isRegular.left)
       (isWeaklyRegular_map_C_quotSMulTop ((hf 0).map _)
         (ih (fun i => f i.succ) fun i => hf i.succ))
+end Stacks

@@ -17,6 +17,7 @@ representable kernel pair of `f`, it exhibits one of `f'`.
   representable presheaf are determined by the pairs of points they identify.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -54,3 +55,4 @@ theorem isPullback_yoneda_of_isPullback_of_forall_iff (s t : E ⟶ V) (f : yoned
 end CategoryTheory
 
 end
+end Stacks

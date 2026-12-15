@@ -59,16 +59,18 @@ of Properties of Stacks, Section 04XB — live.
 * [Stacks Project, Tag 04XD](https://stacks.math.columbia.edu/tag/04XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒴 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **A 1-morphism into a category fibred in groupoids with representable diagonal, out of one
 representable by an algebraic space, is representable by algebraic spaces.** This is the basic
@@ -100,3 +102,4 @@ theorem isRepresentableByAlgebraicSpaces_of_isAlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

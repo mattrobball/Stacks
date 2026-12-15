@@ -24,19 +24,21 @@ which holds for `X` separated and locally of finite type over `S`.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The closed immersions `Spec(A/Iⁿ⁺¹) ⟶ Spec(A/Iⁿ⁺²)` lie over `V`. -/
 theorem adicCompletionQuotientObjTransition_comp_hom (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {m n : ℕ} (hmn : m ≤ n) :
     adicCompletionQuotientObjTransition B S hS V I hmn ≫ adicCompletionQuotientObjHom B S hS V I n =
       adicCompletionQuotientObjHom B S hS V I m :=
@@ -46,7 +48,7 @@ theorem adicCompletionQuotientObjTransition_comp_hom (V : BigFppfOver B S hS)
 /-- The transition `Y ×_V Spec(A/Iⁿ⁺¹) ⟶ Y ×_V Spec(A/Iⁿ⁺²)` between the thickenings of
 `p : Y ⟶ V` along `I`. -/
 def properThickeningTransition {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : Y ⟶ yoneda.obj V) (n : ℕ) :
     pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS V I (n + 1))) ⟶
@@ -64,7 +66,7 @@ ring of global sections `A`, every proper `p : Y ⟶ V` of algebraic spaces and 
 morphisms `g_n : Y ×_V Spec(A/Iⁿ⁺¹) ⟶ X` compatible with the transitions, there is `y : Y ⟶ X`
 restricting to every `g_n`. -/
 def HasProperTowerAlgebraization (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
     IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →
     IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →
@@ -77,3 +79,4 @@ def HasProperTowerAlgebraization (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : P
 end AlgebraicGeometry.Space
 
 end
+end Stacks

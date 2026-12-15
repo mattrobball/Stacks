@@ -92,11 +92,13 @@ as soon as they are equal after an isomorphism.
 * [Stacks Project, Tag 0DU8](https://stacks.math.columbia.edu/tag/0DU8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.HigherDiagonal
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A full subcategory as a 2-fibre product -/
 
@@ -119,7 +121,7 @@ to the 2-fibre product `Q.FullSubcategory ×_{Q.ι, 𝒟, F} 𝒜` over `𝒞`: 
 is sent to `F a` on the first factor, to `a` itself on the second, and to the identity as
 comparison isomorphism. -/
 def restrictComparison :
-    P.FullSubcategory ⥤ TwoFibreProductOver (Q.ι ⋙ q) p q Q.ι F where
+    P.FullSubcategory ⥤ CategoryTheory.TwoFibreProductOver (Q.ι ⋙ q) p q Q.ι F where
   obj a :=
     { base := p.obj a.obj
       x := (restrictFullSubcategory F P Q hPQ).obj a
@@ -136,8 +138,8 @@ def restrictComparison :
         (Functor.congr_obj hF _) (Functor.congr_obj hF _) (Functor.congr_hom hF k.hom)
       hb := IsHomLift.map p k.hom
       w := by simp [restrictFullSubcategory] }
-  map_id a := by apply TwoFibreProductOver.Hom.ext' <;> simp
-  map_comp k l := by apply TwoFibreProductOver.Hom.ext' <;> simp
+  map_id a := by apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> simp
+  map_comp k l := by apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> simp
 
 attribute [local implicit_reducible] restrictComparison restrictFullSubcategory
 
@@ -154,7 +156,7 @@ theorem isEquivalence_restrictComparison
     exact ObjectProperty.hom_ext _ (congrArg (fun t => t.b) h)
   · intro a b k
     refine ⟨ObjectProperty.homMk k.b, ?_⟩
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · exact ObjectProperty.hom_ext _ (by
         simpa [restrictComparison, restrictFullSubcategory] using k.w.symm)
     · rfl
@@ -181,7 +183,7 @@ theorem isEquivalence_restrictComparison
           simp [restrictComparison]
         w := by simp [restrictComparison, restrictFullSubcategory] }
     have : IsIso k := by
-      refine TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ k ?_ ?_
+      refine CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ k ?_ ?_
       · exact (ObjectProperty.isIso_hom_iff _).mp (inferInstanceAs (IsIso t.iso.inv))
       · exact inferInstanceAs (IsIso (𝟙 t.y))
     exact ⟨asIso k⟩
@@ -201,14 +203,14 @@ endpoints**: both objects lie over the same object of `C` and name the same elem
 element named by the source is the restriction of the one named by the target along an
 identity. -/
 theorem obj_eq_of_isHomLift_id (P : Cᵒᵖ ⥤ Type vC)
-    {X Y : (presheafOfCategories (P ⋙ typeToCat)).obj} {c : C} (u : X ⟶ Y)
-    (h : (PresheafOfCategories.discreteProjection P).IsHomLift (𝟙 c) u) : X = Y := by
+    {X Y : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).obj} {c : C} (u : X ⟶ Y)
+    (h : (CategoryTheory.PresheafOfCategories.discreteProjection P).IsHomLift (𝟙 c) u) : X = Y := by
   have hX : X.base = c :=
-    IsHomLift.domain_eq (PresheafOfCategories.discreteProjection P) (𝟙 c) u
+    IsHomLift.domain_eq (CategoryTheory.PresheafOfCategories.discreteProjection P) (𝟙 c) u
   have hY : Y.base = c :=
-    IsHomLift.codomain_eq (PresheafOfCategories.discreteProjection P) (𝟙 c) u
-  refine PresheafOfCategories.obj_eq_of_elementOf_eq hX hY ?_
-  simpa using PresheafOfCategories.elementOf_eq_map hX hY (𝟙 c) u h
+    IsHomLift.codomain_eq (CategoryTheory.PresheafOfCategories.discreteProjection P) (𝟙 c) u
+  refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq hX hY ?_
+  simpa using CategoryTheory.PresheafOfCategories.elementOf_eq_map hX hY (𝟙 c) u h
 
 end Elements
 
@@ -216,7 +218,7 @@ end Elements
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 section Points
@@ -277,11 +279,11 @@ theorem isUnramified_mapBase_of_isDM (hf : Stack.IsDM B S hS f) :
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (AlgebraicStacks.twoFibreProduct B S hS x₁ x₂).val.val.p
             (AlgebraicStacks.twoFibreProduct B S hS (x₁ ≫ f) (x₂ ≫ f)).val.val.p z
-            (CatFiberedInGroupoids.homFunctor (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsUnramified B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -300,8 +302,8 @@ space `T`, i.e. the objects of `T ×_{z₁, 𝒵, z₂} T` whose two points of `
 category fibred in groupoids by Stacks 06PP. -/
 def isomStack {𝒵 : AlgebraicStacks.{u, w} B S hS}
     (z₁ z₂ : algebraicSpaceStack.{u, w} B S hS T hT ⟶ 𝒵) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor (absoluteIsomorphismDiagonalProjection B S hS T hT z₁ z₂))
     (isFiberedInGroupoids_absoluteIsomorphismDiagonal B S hS T hT z₁ z₂)
 
@@ -329,7 +331,7 @@ part (1), with the two inclusions of the isomorphisms between the two points as 
 arrows. It commutes strictly, both composites applying `f` to the comparison isomorphism and then
 forgetting the diagonal condition. -/
 def isomSquare :
-    Bicategory.TwoCommSq (isomInclusion B S hS T hT (x₁ ≫ f) (x₂ ≫ f))
+    CategoryTheory.Bicategory.TwoCommSq (isomInclusion B S hS T hT (x₁ ≫ f) (x₂ ≫ f))
       (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom where
   pt := isomStack B S hS T hT x₁ x₂
   fst := isomMap B S hS f T hT x₁ x₂
@@ -373,7 +375,7 @@ an equivalence**: it is `AlgebraicGeometry.Stack.HigherDiagonal.restrictComparis
 diagonal condition, which `AlgebraicGeometry.Stack.HigherDiagonal.diag_of_isHomLift_id_of_diag`
 shows to be stable under vertical isomorphism. -/
 theorem isEquivalence_liftIsomSquare :
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
         (isomInclusion B S hS T hT (x₁ ≫ f) (x₂ ≫ f))
         (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom
         (isomSquare B S hS f T hT x₁ x₂)).hom.toFunctor.IsEquivalence := by
@@ -388,12 +390,12 @@ theorem isEquivalence_liftIsomSquare :
 /-- **The square of Stacks 0CPL part (2) is 2-cartesian**, so the map on isomorphism spaces is a
 base change of the comparison of part (1). -/
 noncomputable def isTwoFibreProduct_isomSquare :
-    Bicategory.IsTwoFibreProduct (isomSquare B S hS f T hT x₁ x₂) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (isomSquare B S hS f T hT x₁ x₂) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (isomInclusion B S hS T hT (x₁ ≫ f) (x₂ ≫ f))
       (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
       (isomInclusion B S hS T hT (x₁ ≫ f) (x₂ ≫ f))
       (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom
       (isomSquare B S hS f T hT x₁ x₂))
@@ -411,11 +413,11 @@ theorem prop_isomMap_of_prop_mapBase (P : MorphismProperty (AlgebraicSpaces B S 
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (AlgebraicStacks.twoFibreProduct B S hS x₁ x₂).val.val.p
             (AlgebraicStacks.twoFibreProduct B S hS (x₁ ≫ f) (x₂ ≫ f)).val.val.p y
-            (CatFiberedInGroupoids.homFunctor (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom))
-          (presheafOfCategories (G ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicStacks.mapBase B S hS x₁ x₂ f).hom))
+          (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -425,11 +427,11 @@ theorem prop_isomMap_of_prop_mapBase (P : MorphismProperty (AlgebraicSpaces B S 
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (isomStack B S hS T hT x₁ x₂).val.p
             (isomStack B S hS T hT (x₁ ≫ f) (x₂ ≫ f)).val.p z
-            (CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x₁ x₂)))
-          (presheafOfCategories (G ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x₁ x₂)))
+          (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩)) :=
   prop_baseChange_of_isTwoFibreProduct.{u, u, u} B S hS P
@@ -486,11 +488,11 @@ theorem isUnramified_isomMap_of_isDM (hf : Stack.IsDM B S hS f) :
       (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (isomStack B S hS T hT x₁ x₂).val.p
             (isomStack B S hS T hT (x₁ ≫ f) (x₂ ≫ f)).val.p z
-            (CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x₁ x₂)))
-          (presheafOfCategories (G ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x₁ x₂)))
+          (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) →
         Space.IsUnramified B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -520,11 +522,11 @@ theorem prop_isomMap_of_prop_relativeDiagonal
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
             (AlgebraicStacks.twoFibreProduct B S hS f f).val.val.p y
-            (CatFiberedInGroupoids.homFunctor
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -534,11 +536,11 @@ theorem prop_isomMap_of_prop_relativeDiagonal
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (isomStack B S hS T hT x x).val.p
             (isomStack B S hS T hT (x ≫ f) (x ≫ f)).val.p z
-            (CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x x)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (isomMap B S hS f T hT x x)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   prop_isomMap_of_prop_mapBase B S hS f T hT x x P
@@ -549,3 +551,4 @@ end Isom
 end AlgebraicGeometry.Stack.HigherDiagonal
 
 end
+end Stacks

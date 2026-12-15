@@ -125,17 +125,19 @@ registered here.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Implicit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### The one binder site that only the uniform form of 03DW could reach -/
@@ -153,7 +155,7 @@ the epimorphism is `T.g`, whose source `T.X₂` is not known to be cartesian on 
 theorem surjective_g_val_app_of_shortExact_of_isCartesian
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
     (h₁ : IsCartesianOnAffineCharts T.X₁) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective (T.g.val.app (op U)) :=
   surjective_g_val_app_of_shortExact_of_h03DW T hT
     surjective_val_app_of_epi_of_kernel_isCartesianOnAffineCharts h₁ U hU
@@ -171,8 +173,8 @@ this is `AlgebraicGeometry.Space.isQuasicoherent_left_of_shortExact` with its `h
 universe u"]
 theorem isQuasicoherent_left_of_shortExact'
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    [T.X₂.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₁.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₂)] [(SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   isQuasicoherent_left_of_shortExact T hT
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
 
@@ -187,13 +189,13 @@ by `AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite` 
 module universe u"]
 theorem isQuasicoherent_middle_of_shortExact'
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    [T.X₁.IsQuasicoherentOnSite] [T.X₃.IsQuasicoherentOnSite] :
-    T.X₂.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(SheafOfModules.IsQuasicoherentOnSite T.X₃)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₂) :=
   isQuasicoherent_middle_of_shortExact T hT
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
     (fun U hU => surjective_g_val_app_of_shortExact_of_isCartesian T hT
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF T.X₁
-        ‹T.X₁.IsQuasicoherentOnSite›) U hU)
+        ‹(SheafOfModules.IsQuasicoherentOnSite T.X₁)›) U hU)
 
 /-- **Stacks 03M1 for short exact sequences, right term, at `m := u`, with nothing assumed.**  The
 quotient term of a short exact sequence of `𝒪_F`-modules on an algebraic space is quasi-coherent
@@ -205,13 +207,13 @@ Its two hypotheses are supplied as in
 universe u"]
 theorem isQuasicoherent_right_of_shortExact'
     (T : ShortComplex (Modules.{u, u} B S hS F hF)) (hT : T.ShortExact)
-    [T.X₁.IsQuasicoherentOnSite] [T.X₂.IsQuasicoherentOnSite] :
-    T.X₃.IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite T.X₁)] [(SheafOfModules.IsQuasicoherentOnSite T.X₂)] :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   isQuasicoherent_right_of_shortExact T hT
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
     (fun U hU => surjective_g_val_app_of_shortExact_of_isCartesian T hT
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF T.X₁
-        ‹T.X₁.IsQuasicoherentOnSite›) U hU)
+        ‹(SheafOfModules.IsQuasicoherentOnSite T.X₁)›) U hU)
 
 end Implicit
 
@@ -219,7 +221,7 @@ end Implicit
 
 section Explicit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Clause (2) of Stacks 03M1, with nothing assumed beyond the coproduct hypothesis.**  A
@@ -230,8 +232,8 @@ carry, so no attribute is claimed; see the module documentation. -/
 theorem isQuasicoherent_colimit' {K : Type w} [Category.{w'} K]
     [HasCoproducts.{max w w'} (Modules.{u, u} B S hS F hF)]
     (D : K ⥤ Modules.{u, u} B S hS F hF) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (Limits.colimit D).IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite (Limits.colimit D)) :=
   isQuasicoherent_colimit_of_h03DX B S hS F hF
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
     (isClosedUnderCokernels_quasicoherentSheaves B S hS F hF) D hD
@@ -241,3 +243,4 @@ end Explicit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

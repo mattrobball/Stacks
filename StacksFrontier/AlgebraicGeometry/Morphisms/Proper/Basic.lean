@@ -46,32 +46,34 @@ statement that the image of a proper scheme is proper.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed immersion of schemes is proper: it is a finite morphism, and a finite morphism is
 separated, universally closed and locally of finite type. -/
 @[stacks 01W5 "proper", ega "II 5.4.2", ega "II 5.4.9" "5.4.2(i)"]
-lemma isProper_of_isClosedImmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] :
-    IsProper f :=
+lemma isProper_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] :
+    AlgebraicGeometry.IsProper f :=
   inferInstance
 
 /-- **[Stacks, Tag 01W2].** A morphism of schemes `f : X ⟶ S` is proper if and only if there is
 an open covering `S = ⋃ V j` such that every restriction `f⁻¹(V j) ⟶ V j` is proper. The index
 type of the covering may live in any universe. -/
 @[stacks 01W2]
-theorem isProper_iff_exists_iSup_eq_top {X S : Scheme.{u}} (f : X ⟶ S) :
-    IsProper f ↔ ∃ (ι : Type*) (V : ι → S.Opens), iSup V = ⊤ ∧ ∀ j, IsProper (f ∣_ V j) := by
+theorem isProper_iff_exists_iSup_eq_top {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    AlgebraicGeometry.IsProper f ↔ ∃ (ι : Type*) (V : ι → S.Opens), iSup V = ⊤ ∧ ∀ j, AlgebraicGeometry.IsProper (f ∣_ V j) := by
   refine ⟨fun _ ↦ ⟨PUnit, fun _ ↦ ⊤, iSup_const, fun _ ↦ inferInstance⟩, ?_⟩
   rintro ⟨ι, V, hV, H⟩
-  exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsProper) V hV H
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.IsProper) V hV H
 
 section SeparatedTarget
 
 open CategoryTheory
 
-variable {X Y S : Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ S) (p : X ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ S) (p : X ⟶ S)
 
 /-- **The final clause of [Stacks, Tag 01W6].** In a commutative triangle `X ⟶ Y ⟶ S` with `Y`
 separated over `S` and `X` universally closed over `S`, the image of `X` in `Y` is closed: the
@@ -79,10 +81,10 @@ morphism `X ⟶ Y` is universally closed (part (1), Mathlib's
 `AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated`), hence a closed map, and its image
 is the image of the whole space. -/
 @[stacks 01W6 "the final clause: the image of X in Y is closed"]
-lemma isClosed_range_of_universallyClosed_of_isSeparated (h : g ≫ q = p) [IsSeparated q]
-    [UniversallyClosed p] : IsClosed (Set.range g.base) := by
+lemma isClosed_range_of_universallyClosed_of_isSeparated (h : g ≫ q = p) [AlgebraicGeometry.IsSeparated q]
+    [AlgebraicGeometry.UniversallyClosed p] : IsClosed (Set.range g.base) := by
   subst h
-  have : UniversallyClosed g := .of_comp_of_isSeparated g q
+  have : AlgebraicGeometry.UniversallyClosed g := .of_comp_of_isSeparated g q
   exact Set.image_univ ▸ g.isClosedMap _ isClosed_univ
 
 end SeparatedTarget
@@ -91,17 +93,17 @@ section SurjectiveSource
 
 open CategoryTheory
 
-variable {X Y S : Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ S) (p : X ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (q : Y ⟶ S) (p : X ⟶ S)
 
 /-- **[Stacks, Tag 03GN], the universally closed half.** Let `X ⟶ Y ⟶ S` be a commutative
 triangle with `X ⟶ Y` surjective. If `X ⟶ S` is universally closed, then so is `Y ⟶ S`: a map is
 closed as soon as its precomposition with a continuous surjection is, and surjectivity is stable
 under base change. -/
 @[stacks 03GN "the universally closed half, in the triangle form of the source"]
-lemma universallyClosed_of_universallyClosed_of_surjective (h : g ≫ q = p) [Surjective g]
-    [UniversallyClosed p] : UniversallyClosed q := by
+lemma universallyClosed_of_universallyClosed_of_surjective (h : g ≫ q = p) [AlgebraicGeometry.Surjective g]
+    [AlgebraicGeometry.UniversallyClosed p] : AlgebraicGeometry.UniversallyClosed q := by
   subst h
-  exact UniversallyClosed.of_comp_surjective g q
+  exact AlgebraicGeometry.UniversallyClosed.of_comp_surjective g q
 
 /-- The image of a proper scheme is proper: in a commutative triangle `X ⟶ Y ⟶ S` with
 `X ⟶ Y` surjective and `X` proper over `S`, the morphism `Y ⟶ S` is proper as soon as it is
@@ -111,11 +113,11 @@ This is a special case of the properness clause of [Stacks, Tag 03GN], which ass
 universally closed over `S` rather than proper; that clause, under exactly the source's
 hypotheses, is `AlgebraicGeometry.isProper_of_comp_surjective`. -/
 @[ega "II 5.4.3" "more general"]
-lemma isProper_of_isProper_of_surjective (h : g ≫ q = p) [Surjective g] [IsProper p]
-    [IsSeparated q] [LocallyOfFiniteType q] : IsProper q :=
-  (isProper_iff q).2
-    ⟨‹IsSeparated q›, universallyClosed_of_universallyClosed_of_surjective g q p h,
-      ‹LocallyOfFiniteType q›⟩
+lemma isProper_of_isProper_of_surjective (h : g ≫ q = p) [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsProper p]
+    [AlgebraicGeometry.IsSeparated q] [AlgebraicGeometry.LocallyOfFiniteType q] : AlgebraicGeometry.IsProper q :=
+  (AlgebraicGeometry.isProper_iff q).2
+    ⟨‹AlgebraicGeometry.IsSeparated q›, universallyClosed_of_universallyClosed_of_surjective g q p h,
+      ‹AlgebraicGeometry.LocallyOfFiniteType q›⟩
 
 end SurjectiveSource
 
@@ -134,3 +136,4 @@ add_to_ega "II 5.4.9" "5.4.2(i)" AlgebraicGeometry.instUniversallyClosedOfIsClos
 add_to_ega "II 6.1.10" "closed immersions"
   AlgebraicGeometry.instUniversallyClosedOfIsClosedImmersion
 add_to_ega "IV 2.4.3" AlgebraicGeometry.instUniversallyClosedOfIsClosedImmersion
+end Stacks

@@ -97,7 +97,7 @@ derivation of Stacks 0B8S is the connecting morphism itself.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CechCochains
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace _root_.Stacks.CechCochains
 open Stacks.Cohomology.CechOne Stacks.Cohomology.CechBoundary
 open Stacks.Cohomology.LerayLowDegree (abelianSheafEnoughInjectives)
 

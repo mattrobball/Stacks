@@ -60,12 +60,12 @@ thickness of the perfect objects, as in the proof of [Stacks, Remark 0GEF].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty StacksDraft.DerivedModel
+open CategoryTheory.ObjectProperty _root_.Stacks.StacksDraft.DerivedModel
 open scoped ZeroObject
 
 universe w z u
@@ -84,10 +84,10 @@ shift.** If `K` is a nonzero object of `D`, then `F⁻¹ K` is nonzero, so it re
 morphism `G ⟶ (F⁻¹ K)⟦n⟧`, whose image under `F` followed by the identifications
 `F((F⁻¹ K)⟦n⟧) ≅ (F F⁻¹ K)⟦n⟧ ≅ K⟦n⟧` is a nonzero morphism `F G ⟶ K⟦n⟧`. -/
 theorem isWeakTriangulatedGenerator_singleton_obj_of_isEquivalence {G : C}
-    (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton (F.obj G)).IsWeakTriangulatedGenerator := by
+    (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (F.obj G))) := by
   have := Functor.preservesZeroMorphisms_of_isLeftAdjoint F
-  rw [isWeakTriangulatedGenerator_iff] at hG ⊢
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff] at hG ⊢
   intro K hK
   obtain ⟨E, hE, n, f, hf⟩ :=
     hG _ fun h => hK (IsZero.of_full_of_faithful_of_isZero F.inv K h)
@@ -274,7 +274,7 @@ of the shift closure of `G` is a morphism out of some `G⟦n⟧` up to an isomor
 theorem isWeakTriangulatedGenerator_singleton_of_forall_shift_hom_eq_zero {C : Type*}
     [Category C] [Preadditive C] [HasShift C ℤ] {G : C}
     (h : ∀ K : C, (∀ (n : ℤ) (f : G⟦n⟧ ⟶ K), f = 0) → IsZero K) :
-    (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := fun K hK =>
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := fun K hK =>
   h K fun n f => hK f ⟨G, n, Iso.refl _, (ObjectProperty.singleton_iff _ _).2 rfl⟩
 
 /-! ### The classical generator at the locally small model -/
@@ -291,7 +291,7 @@ quasi-separated and any subset `T`. It is compact in `D_QCoh(𝒪_X)` ([Stacks, 
 theorem isCompactObject_of_isPerfect_quasiCoherentSupported
     (K : QuasiCoherentSupportedDerivedCategory.{u} X T)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj) :
-    IsCompactObject.{u} K :=
+    CategoryTheory.IsCompactObject.{u} K :=
   Stacks.Duality.SupportedGeneration.isCompactObject_quasiCoherentSupported_of_isCompactObject
     X T K (Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect X _ hK)
 
@@ -305,11 +305,11 @@ perfect ones, through
 `ObjectProperty.triangEnvelope_eq_of_le_isCompactObject_of_isWeakTriangulatedGenerator`. -/
 theorem triangEnvelope_eq_perfectSupported_of_isWeakTriangulatedGenerator_locallySmall
     (G : QuasiCoherentSupportedDerivedCategory.{u} X T) (hG : perfectSupported.{u} X T G)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (ObjectProperty.singleton G).triangEnvelope = perfectSupported.{u} X T :=
   have := Stacks.Duality.Supported.hasCoproducts_quasiCoherentSupportedDerivedCategory X T
-  have : IsCompactObject.{u} G := isCompactObject_of_isPerfect_quasiCoherentSupported X T G hG
-  ObjectProperty.triangEnvelope_eq_of_le_isCompactObject_of_isWeakTriangulatedGenerator G
+  have : CategoryTheory.IsCompactObject.{u} G := isCompactObject_of_isPerfect_quasiCoherentSupported X T G hG
+  CategoryTheory.ObjectProperty.triangEnvelope_eq_of_le_isCompactObject_of_isWeakTriangulatedGenerator G
     (perfectSupported.{u} X T) perfectSupported_biprod
     (fun S hS => perfectSupported_obj₁_of_distinguished S hS)
     (fun S hS => perfectSupported_obj₂_of_distinguished S hS)
@@ -334,7 +334,7 @@ deduced from the locally small model through the comparison `supportedModelEquiv
 triangulated equivalence preserving perfectness and weak generators. -/
 theorem triangEnvelope_eq_perfectSupported_of_isWeakTriangulatedGenerator
     (G : QuasiCoherentSupportedDerivedCategory X T) (hG : perfectSupported X T G)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (ObjectProperty.singleton G).triangEnvelope = perfectSupported X T := by
   let s := SheafOfModules.hasDerivedCategory X.ringCatSheaf
   let e := supportedModelEquiv X T h s
@@ -356,7 +356,7 @@ carried to an arbitrary model by the inverse of `supportedModelEquiv`. -/
 theorem exists_perfectSupported_isWeakTriangulatedGenerator (hT : IsClosed T)
     (hTc : IsCompact (Tᶜ : Set X)) :
     ∃ G : QuasiCoherentSupportedDerivedCategory X T,
-      perfectSupported X T G ∧ (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+      perfectSupported X T G ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   obtain ⟨G₀, hG₀, -, hgen₀⟩ :=
     Stacks.Duality.SupportedGeneration.exists_isPerfect_isWeakGenerator_quasiCoherentSupported
       X T hT hTc
@@ -389,9 +389,9 @@ theorem hasCoproducts_and_exists_perfect_generator_and_triangEnvelope_eq_perfect
     (hT : IsClosed T) (hTc : IsCompact (Tᶜ : Set X)) :
     HasCoproducts.{u} (QuasiCoherentSupportedDerivedCategory X T) ∧
       (∃ G : QuasiCoherentSupportedDerivedCategory X T,
-        perfectSupported X T G ∧ (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) ∧
+        perfectSupported X T G ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) ∧
       ∀ G : QuasiCoherentSupportedDerivedCategory X T, perfectSupported X T G →
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator →
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) →
           (ObjectProperty.singleton G).triangEnvelope = perfectSupported X T :=
   ⟨Stacks.Duality.Supported.hasCoproducts_quasiCoherentSupportedDerivedCategory X T,
     exists_perfectSupported_isWeakTriangulatedGenerator X T hT hTc,

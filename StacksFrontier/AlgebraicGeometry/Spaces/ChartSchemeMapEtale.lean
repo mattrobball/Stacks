@@ -18,13 +18,15 @@ category of `F`).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The morphism of schemes underlying *any* morphism of étale charts is étale.**
@@ -39,3 +41,4 @@ theorem etale_chartSchemeMap {U V : SmallEtale B S hS F} (g : V ⟶ U) :
     ((SmallEtale.toOver B S hS F).map g) (yoneda_map_toOver_map_comp_hom g)
 
 end AlgebraicGeometry.Space
+end Stacks

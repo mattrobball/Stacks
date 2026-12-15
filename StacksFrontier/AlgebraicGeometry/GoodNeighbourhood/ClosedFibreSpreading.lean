@@ -34,26 +34,28 @@ a neighbourhood of a *given* closed point.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An integral proper scheme over a field with a rational point has only constant global
 functions**: for `C` integral and proper over a field `K` with a `K`-rational point, the structure
 map `K → Γ(C, 𝒪)` is an isomorphism. -/
-theorem isIso_globalSections_of_isIntegral_of_section (K : Type u) [Field K] {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of K)) [IsProper f] [IsIntegral C] (s : Spec (.of K) ⟶ C)
+theorem isIso_globalSections_of_isIntegral_of_section (K : Type u) [Field K] {C : AlgebraicGeometry.Scheme.{u}}
+    (f : C ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral C] (s : AlgebraicGeometry.Spec (.of K) ⟶ C)
     (hs : s ≫ f = 𝟙 _) :
-    IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop) := by
-  let φ := (Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop
-  let ψ := s.appTop ≫ (Scheme.ΓSpecIso (.of K)).hom
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop) := by
+  let φ := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop
+  let ψ := s.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom
   have hφψ : φ ≫ ψ = 𝟙 _ := by
     have h : f.appTop ≫ s.appTop = 𝟙 _ := by
-      rw [← Scheme.Hom.comp_appTop, hs, Scheme.Hom.id_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hs, AlgebraicGeometry.Scheme.Hom.id_appTop]
     simp only [φ, ψ, Category.assoc]
     rw [reassoc_of% h, Iso.inv_hom_id]
   let : Algebra K Γ(C, ⊤) := φ.hom.toAlgebra
@@ -81,16 +83,16 @@ irreducible open is quasi-finite.** Let `π : X̄ ⟶ T` be smooth of relative d
 irreducible `T`, `j : U ⟶ X̄` an open immersion of an irreducible scheme, and `i : Z ⟶ X̄` a closed
 immersion onto the complement of `j(U)`, quasi-finite over `T`. Then the generic fibre of `π` is
 irreducible. -/
-theorem irreducibleSpace_fiber_genericPoint_of_isOpenImmersion {T Xt U Z : Scheme.{u}}
-    [IrreducibleSpace T] (π : Xt ⟶ T) [SmoothOfRelativeDimension 1 π]
-    (j : U ⟶ Xt) [IsOpenImmersion j] [IrreducibleSpace U]
-    (i : Z ⟶ Xt) [IsClosedImmersion i] [LocallyQuasiFinite (i ≫ π)]
+theorem irreducibleSpace_fiber_genericPoint_of_isOpenImmersion {T Xt U Z : AlgebraicGeometry.Scheme.{u}}
+    [IrreducibleSpace T] (π : Xt ⟶ T) [AlgebraicGeometry.SmoothOfRelativeDimension 1 π]
+    (j : U ⟶ Xt) [AlgebraicGeometry.IsOpenImmersion j] [IrreducibleSpace U]
+    (i : Z ⟶ Xt) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.LocallyQuasiFinite (i ≫ π)]
     (hZ : Set.range i.base = (Set.range j.base)ᶜ) :
     IrreducibleSpace (π.fiber (genericPoint T)) := by
   have hηT := genericPoint_spec T
   have hηs : ∀ t : T, genericPoint T ⤳ t := genericPoint_specializes
   generalize genericPoint T = η at hηT hηs ⊢
-  have : Smooth π := SmoothOfRelativeDimension.smooth 1 π
+  have : AlgebraicGeometry.Smooth π := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 π
   obtain ⟨u, hu⟩ : ∃ u : U, π (j u) = η := by
     have ho : IsOpen (π.base '' Set.range j.base) :=
       π.isOpenMap _ j.isOpenEmbedding.isOpen_range
@@ -143,7 +145,7 @@ theorem irreducibleSpace_fiber_genericPoint_of_isOpenImmersion {T Xt U Z : Schem
         have h := fiberDimensionAt_eq_of_smoothOfRelativeDimension π 1 y
         rw [topologicalKrullDimAt_eq_of_homeomorph (π.fiberHomeo (π y)) (π.asFiber y)] at h
         have hpt : (π.fiberHomeo (π y) (π.asFiber y) : Xt) = y := by
-          rw [Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberι_asFiber]
+          rw [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
         have key : ∀ (S : Set Xt) (hS : S = P) (hyS : y ∈ S),
             topologicalKrullDimAt S ⟨y, hyS⟩ = topologicalKrullDimAt P ⟨y, hy⟩ := by
           rintro S rfl hyS
@@ -180,26 +182,26 @@ and smooth of relative dimension `1`, with `H⁰(X̄_η, 𝒪) = κ(η)` on the 
 complement of the image of `j`, nonempty and étale over `T`. Then `j ≫ π` is an elementary
 fibration. -/
 theorem isElementaryFibration_of_smoothOfRelativeDimension_of_etale_of_isIso (k : Type u)
-    [Field k] {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) [IsIntegral T] [IsNormal T] [Smooth τ]
-    {Xt : Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [SmoothOfRelativeDimension 1 π]
-    (hΓ : IsIso ((Scheme.ΓSpecIso (T.residueField (genericPoint T))).inv ≫
+    [Field k] {T : AlgebraicGeometry.Scheme.{u}} (τ : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral T] [IsNormal T] [AlgebraicGeometry.Smooth τ]
+    {Xt : AlgebraicGeometry.Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [AlgebraicGeometry.SmoothOfRelativeDimension 1 π]
+    (hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (T.residueField (genericPoint T))).inv ≫
       (π.fiberToSpecResidueField (genericPoint T)).appTop))
-    {U : Scheme.{u}} (j : U ⟶ Xt) [IsOpenImmersion j]
-    {Z : Scheme.{u}} (i : Z ⟶ Xt) [IsClosedImmersion i] [IsReduced Z]
-    (hZ : Set.range i.base = (Set.range j.base)ᶜ) [Etale (i ≫ π)] [Nonempty Z] :
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ Xt) [AlgebraicGeometry.IsOpenImmersion j]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Xt) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z]
+    (hZ : Set.range i.base = (Set.range j.base)ᶜ) [AlgebraicGeometry.Etale (i ≫ π)] [Nonempty Z] :
     IsElementaryFibration (j ≫ π) := by
-  have : IsProper π := isProper_of_isProjectiveMorphism π hπ
-  have : Smooth π := SmoothOfRelativeDimension.smooth 1 π
-  have : IsReduced Xt :=
+  have : AlgebraicGeometry.IsProper π := isProper_of_isProjectiveMorphism π hπ
+  have : AlgebraicGeometry.Smooth π := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 π
+  have : AlgebraicGeometry.IsReduced Xt :=
     Stacks.SectionsVanishingOnSubscheme.isReduced_of_smooth_over_field k (π ≫ τ)
   have hgen : ∀ x : Xt, x ∈ genericPoints Xt → π x = genericPoint T := fun x hx => by
     have h := mem_genericPoints_of_flat π hx
     rwa [genericPoints_eq_singleton] at h
   have hgc := Stacks.SteinFactorization.geometricallyConnected_of_isNormal π hgen hΓ
-  have hgi' : GeometricallyIrreducible π :=
+  have hgi' : AlgebraicGeometry.GeometricallyIrreducible π :=
     geometricallyIrreducible_of_geometricallyConnected_of_smooth π hgc
-  have : IsFinite (i ≫ π) := IsFinite.of_isProper_of_locallyQuasiFinite _
-  have hsurj : Surjective (i ≫ π) := ⟨Set.range_eq_univ.mp <| IsClopen.eq_univ
+  have : AlgebraicGeometry.IsFinite (i ≫ π) := AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite _
+  have hsurj : AlgebraicGeometry.Surjective (i ≫ π) := ⟨Set.range_eq_univ.mp <| IsClopen.eq_univ
     ⟨(i ≫ π).isClosedMap.isClosed_range, (i ≫ π).isOpenMap.isOpen_range⟩ (Set.range_nonempty _)⟩
   exact ⟨⟨Xt, Z, j, π, i, inferInstance, rfl, inferInstance, hπ, hgi', inferInstance,
     inferInstance, hZ, inferInstance, inferInstance, hsurj⟩⟩
@@ -212,21 +214,21 @@ is smooth with fibres of dimension `1` at every point over `s`, and `Z ⟶ T` is
 points over `s`, some of which exist, then there are an affine open `S₀ ∋ s` of `T`, the open
 `U₀ = (j ≫ π)⁻¹(S₀)` of `U` and an elementary fibration `U₀ ⟶ S₀` lying over `j ≫ π`. -/
 theorem exists_isElementaryFibration_of_closedFibre (k : Type u) [Field k]
-    {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) [IsIntegral T] [IsNormal T] [Smooth τ]
-    {Xt : Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [LocallyOfFinitePresentation π]
+    {T : AlgebraicGeometry.Scheme.{u}} (τ : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral T] [IsNormal T] [AlgebraicGeometry.Smooth τ]
+    {Xt : AlgebraicGeometry.Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [AlgebraicGeometry.LocallyOfFinitePresentation π]
     (σ : T ⟶ Xt) (hσ : σ ≫ π = 𝟙 T)
-    {U : Scheme.{u}} (j : U ⟶ Xt) [IsOpenImmersion j] [IrreducibleSpace U]
-    {Z : Scheme.{u}} (i : Z ⟶ Xt) [IsClosedImmersion i] [IsReduced Z]
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ Xt) [AlgebraicGeometry.IsOpenImmersion j] [IrreducibleSpace U]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Xt) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z]
     (hZ : Set.range i.base = (Set.range j.base)ᶜ) (s : T)
     (hsm : ∀ y : Xt, π y = s → y ∈ π.smoothLocus ∧
       topologicalKrullDimAt (π.fiber (π y)) (π.asFiber y) = ((1 : ℕ) : WithBot ℕ∞))
     (het : ∀ z : Z, π (i z) = s → EtaleAt (i ≫ π) z)
     (hne : ∃ z : Z, π (i z) = s) (hU : ∃ u : U, π (j u) = s) :
-    ∃ (S₀ : T.Opens) (U₀ : Scheme.{u}) (e : U₀ ⟶ U) (f₀ : U₀ ⟶ S₀.toScheme),
-      IsAffineOpen S₀ ∧ s ∈ S₀ ∧ IsOpenImmersion e ∧ IsElementaryFibration f₀ ∧
+    ∃ (S₀ : T.Opens) (U₀ : AlgebraicGeometry.Scheme.{u}) (e : U₀ ⟶ U) (f₀ : U₀ ⟶ S₀.toScheme),
+      AlgebraicGeometry.IsAffineOpen S₀ ∧ s ∈ S₀ ∧ AlgebraicGeometry.IsOpenImmersion e ∧ IsElementaryFibration f₀ ∧
         f₀ ≫ S₀.ι = e ≫ j ≫ π ∧ Set.range e.base = (j ≫ π).base ⁻¹' (S₀ : Set T) := by
-  have : IsProper π := isProper_of_isProjectiveMorphism π hπ
-  have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian τ
+  have : AlgebraicGeometry.IsProper π := isProper_of_isProjectiveMorphism π hπ
+  have : AlgebraicGeometry.IsLocallyNoetherian T := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian τ
   let G := {x : Xt | x ∈ π.smoothLocus ∧
     topologicalKrullDimAt (π.fiber (π x)) (π.asFiber x) = ((1 : ℕ) : WithBot ℕ∞)}
   have hGo : IsOpen G := isOpen_setOf_mem_smoothLocus_fiberDimensionAt_eq π 1
@@ -240,7 +242,7 @@ theorem exists_isElementaryFibration_of_closedFibre (k : Type u) [Field k]
   have hs₂ : s ∉ (i ≫ π).base '' Eᶜ := by
     rintro ⟨z, hz, hzs⟩
     exact hz (het z hzs)
-  obtain ⟨S₀, hS₀, hsS₀, hS₀O⟩ : ∃ S₀ : T.Opens, IsAffineOpen S₀ ∧ s ∈ S₀ ∧
+  obtain ⟨S₀, hS₀, hsS₀, hS₀O⟩ : ∃ S₀ : T.Opens, AlgebraicGeometry.IsAffineOpen S₀ ∧ s ∈ S₀ ∧
       (S₀ : Set T) ⊆ (π.base '' Gᶜ)ᶜ ∩ ((i ≫ π).base '' Eᶜ)ᶜ := by
     obtain ⟨_, ⟨S₀, hS₀, rfl⟩, hsS₀, hS₀O⟩ := T.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_inter hs₁ hs₂) (h₁.isOpen_compl.inter h₂.isOpen_compl)
@@ -250,67 +252,67 @@ theorem exists_isElementaryFibration_of_closedFibre (k : Type u) [Field k]
   let ε := pullback.fst π S₀.ι
   let π₀ := pullback.snd π S₀.ι
   have hP : IsPullback ε π₀ π S₀.ι := IsPullback.of_hasPullback _ _
-  have hnonempty : ∀ {W : Scheme.{u}} (g : W ⟶ Xt) (w : W), π (g w) = s →
-      Nonempty ↥(pullback g ε) := fun g w hw => by
+  have hnonempty : ∀ {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Xt) (w : W), π (g w) = s →
+      Nonempty ↥(Limits.pullback g ε) := fun g w hw => by
     obtain ⟨x₀, hx₀⟩ : g.base w ∈ Set.range ε.base := by
-      rw [Scheme.Pullback.range_fst, Scheme.Opens.range_ι, Set.mem_preimage, hw]; exact hsS₀
-    obtain ⟨w, -, -⟩ := Scheme.Pullback.exists_preimage_pullback w x₀ hx₀.symm
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι, Set.mem_preimage, hw]; exact hsS₀
+    obtain ⟨w, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w x₀ hx₀.symm
     exact ⟨w⟩
   have hεmem : ∀ x₀, π (ε x₀) ∈ (S₀ : Set T) := fun x₀ => by
-    rw [← Scheme.Hom.comp_apply, hP.w, Scheme.Hom.comp_apply]
-    exact (Scheme.Opens.range_ι S₀).le ⟨_, rfl⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hP.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι S₀).le ⟨_, rfl⟩
   have hεG : ∀ x₀, ε x₀ ∈ G := fun x₀ => by
     by_contra h
     exact (hgood _ (hεmem x₀)).1 ⟨ε x₀, h, rfl⟩
-  have : Smooth π₀ := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff,
+  have : AlgebraicGeometry.Smooth π₀ := by
+    rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff,
       Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hP (Or.inr inferInstance)]
     exact eq_top_iff.2 fun x₀ _ => (hεG x₀).1
-  have : SmoothOfRelativeDimension 1 π₀ := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension 1 π₀ := by
     refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq π₀ 1 fun x₀ => ?_
     rw [fiberDimensionAt_eq_of_open_square ε π π₀ S₀.ι hP.w x₀]
     exact (hεG x₀).2
   have hπ₀ : IsProjectiveMorphism π₀ := hπ.baseChange S₀.ι
   have : Nonempty S₀ := ⟨⟨s, hsS₀⟩⟩
-  have : IsAffine S₀.toScheme := hS₀
-  have : IsIntegral S₀.toScheme := isIntegral_of_isOpenImmersion S₀.ι
+  have : AlgebraicGeometry.IsAffine S₀.toScheme := hS₀
+  have : AlgebraicGeometry.IsIntegral S₀.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion S₀.ι
   have : IsNormal S₀.toScheme := isNormal_of_isOpenImmersion S₀.ι
   let ζ := pullback.fst i ε
   let i₀ := pullback.snd i ε
   have hQ : IsPullback ζ i₀ i ε := IsPullback.of_hasPullback _ _
   have hQP : IsPullback ζ (i₀ ≫ π₀) (i ≫ π) S₀.ι := hQ.paste_vert hP
-  have : Etale (i₀ ≫ π₀) := by
+  have : AlgebraicGeometry.Etale (i₀ ≫ π₀) := by
     rw [etale_iff_forall_etaleAt]
     intro z₀
     rw [← etaleAt_iff_of_isPullback hQP (Or.inr inferInstance)]
     by_contra h
     refine (hgood _ ?_).2 ⟨ζ z₀, h, rfl⟩
-    rw [← Scheme.Hom.comp_apply, hQP.w, Scheme.Hom.comp_apply]
-    exact (Scheme.Opens.range_ι S₀).le ⟨_, rfl⟩
-  have : Nonempty ↥(pullback i ε) := hne.elim (hnonempty i)
-  have : IsReduced (pullback i ε) := isReduced_of_isOpenImmersion ζ
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hQP.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι S₀).le ⟨_, rfl⟩
+  have : Nonempty ↥(Limits.pullback i ε) := hne.elim (hnonempty i)
+  have : AlgebraicGeometry.IsReduced (Limits.pullback i ε) := AlgebraicGeometry.isReduced_of_isOpenImmersion ζ
   let e := pullback.fst j ε
   let j₀ := pullback.snd j ε
   have hR : IsPullback e j₀ j ε := IsPullback.of_hasPullback _ _
   have hrange : Set.range i₀.base = (Set.range j₀.base)ᶜ := by
-    rw [Scheme.Pullback.range_snd, Scheme.Pullback.range_snd, hZ, Set.preimage_compl]
-  have : Nonempty ↥(pullback j ε) := hU.elim (hnonempty j)
-  have : IrreducibleSpace ↥(pullback j ε) := e.isOpenEmbedding.irreducibleSpace
-  let σ₀ : S₀.toScheme ⟶ pullback π S₀.ι :=
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.Pullback.range_snd, hZ, Set.preimage_compl]
+  have : Nonempty ↥(Limits.pullback j ε) := hU.elim (hnonempty j)
+  have : IrreducibleSpace ↥(Limits.pullback j ε) := e.isOpenEmbedding.irreducibleSpace
+  let σ₀ : S₀.toScheme ⟶ Limits.pullback π S₀.ι :=
     pullback.lift (S₀.ι ≫ σ) (𝟙 _) (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
   have hσ₀ : σ₀ ≫ π₀ = 𝟙 _ := pullback.lift_snd _ _ _
   set η₀ := genericPoint S₀.toScheme
   have : IrreducibleSpace (π₀.fiber η₀) :=
     irreducibleSpace_fiber_genericPoint_of_isOpenImmersion π₀ j₀ i₀ hrange
-  have hfsm : Smooth (π₀.fiberToSpecResidueField η₀) :=
-    inferInstanceAs (Smooth (pullback.snd π₀ (S₀.toScheme.fromSpecResidueField η₀)))
-  have : IsReduced (π₀.fiber η₀) :=
+  have hfsm : AlgebraicGeometry.Smooth (π₀.fiberToSpecResidueField η₀) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd π₀ (S₀.toScheme.fromSpecResidueField η₀)))
+  have : AlgebraicGeometry.IsReduced (π₀.fiber η₀) :=
     Stacks.SectionsVanishingOnSubscheme.isReduced_of_smooth_over_field
       (S₀.toScheme.residueField η₀) (π₀.fiberToSpecResidueField η₀)
-  have : IsIntegral (π₀.fiber η₀) := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : IsProper (π₀.fiberToSpecResidueField η₀) :=
-    inferInstanceAs (IsProper (pullback.snd π₀ (S₀.toScheme.fromSpecResidueField η₀)))
-  let s₀ : Spec (S₀.toScheme.residueField η₀) ⟶ π₀.fiber η₀ :=
+  have : AlgebraicGeometry.IsIntegral (π₀.fiber η₀) := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsProper (π₀.fiberToSpecResidueField η₀) :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd π₀ (S₀.toScheme.fromSpecResidueField η₀)))
+  let s₀ : AlgebraicGeometry.Spec (S₀.toScheme.residueField η₀) ⟶ π₀.fiber η₀ :=
     pullback.lift (S₀.toScheme.fromSpecResidueField η₀ ≫ σ₀) (𝟙 _)
       (by rw [Category.assoc, hσ₀, Category.comp_id, Category.id_comp])
   have hs₀ : s₀ ≫ π₀.fiberToSpecResidueField η₀ = 𝟙 _ := pullback.lift_snd _ _ _
@@ -318,9 +320,9 @@ theorem exists_isElementaryFibration_of_closedFibre (k : Type u) [Field k]
     (π₀.fiberToSpecResidueField η₀) s₀ hs₀
   have hfib := isElementaryFibration_of_smoothOfRelativeDimension_of_etale_of_isIso k
     (S₀.ι ≫ τ) π₀ hπ₀ hΓ₀ j₀ i₀ hrange
-  refine ⟨S₀, pullback j ε, e, j₀ ≫ π₀, hS₀, hsS₀, inferInstance, hfib, ?_, ?_⟩
+  refine ⟨S₀, Limits.pullback j ε, e, j₀ ≫ π₀, hS₀, hsS₀, inferInstance, hfib, ?_, ?_⟩
   · rw [Category.assoc, ← hP.w, ← Category.assoc, ← hR.w, Category.assoc]
-  · rw [Scheme.Pullback.range_fst, Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+  · rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
 
 /-- **An elementary fibration neighbourhood of a point from one fibre.** Let `X` be an irreducible
@@ -333,34 +335,34 @@ it, then some open `U ∋ x` of `X` is an elementary fibration over an irreducib
 smooth of relative dimension `d - 1` over `k`, compatibly with the structure morphisms: the
 conclusion of `Stacks.EtaleCohomology.ExistsElementaryFibrationNeighbourhood` at `x`. -/
 theorem exists_elementaryFibrationNeighbourhood_of_closedFibre (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) (d : ℕ) [IrreducibleSpace X]
-    {T : Scheme.{u}} (τ : T ⟶ Spec (.of k)) [IsIntegral T] [IsNormal T]
-    [SmoothOfRelativeDimension (d - 1) τ]
-    {Xt : Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [LocallyOfFinitePresentation π]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (d : ℕ) [IrreducibleSpace X]
+    {T : AlgebraicGeometry.Scheme.{u}} (τ : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsIntegral T] [IsNormal T]
+    [AlgebraicGeometry.SmoothOfRelativeDimension (d - 1) τ]
+    {Xt : AlgebraicGeometry.Scheme.{u}} (π : Xt ⟶ T) (hπ : IsProjectiveMorphism π) [AlgebraicGeometry.LocallyOfFinitePresentation π]
     (σ : T ⟶ Xt) (hσ : σ ≫ π = 𝟙 T)
-    (V : X.Opens) (j : V.toScheme ⟶ Xt) [IsOpenImmersion j] (hj : j ≫ π ≫ τ = V.ι ≫ p)
-    {Z : Scheme.{u}} (i : Z ⟶ Xt) [IsClosedImmersion i] [IsReduced Z]
+    (V : X.Opens) (j : V.toScheme ⟶ Xt) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ π ≫ τ = V.ι ≫ p)
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Xt) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z]
     (hZ : Set.range i.base = (Set.range j.base)ᶜ) (x : X) (hx : x ∈ V)
     (hsm : ∀ y : Xt, π y = π (j ⟨x, hx⟩) → y ∈ π.smoothLocus ∧
       topologicalKrullDimAt (π.fiber (π y)) (π.asFiber y) = ((1 : ℕ) : WithBot ℕ∞))
     (het : ∀ z : Z, π (i z) = π (j ⟨x, hx⟩) → EtaleAt (i ≫ π) z)
     (hne : ∃ z : Z, π (i z) = π (j ⟨x, hx⟩)) :
-    ∃ (U : X.Opens) (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U.toScheme ⟶ S),
-      x ∈ U ∧ IsElementaryFibration f ∧ SmoothOfRelativeDimension (d - 1) q ∧
-        IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p := by
-  have : Smooth τ := SmoothOfRelativeDimension.smooth (d - 1) τ
+    ∃ (U : X.Opens) (S : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (f : U.toScheme ⟶ S),
+      x ∈ U ∧ IsElementaryFibration f ∧ AlgebraicGeometry.SmoothOfRelativeDimension (d - 1) q ∧
+        AlgebraicGeometry.IsAffine S ∧ IrreducibleSpace S ∧ f ≫ q = U.ι ≫ p := by
+  have : AlgebraicGeometry.Smooth τ := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (d - 1) τ
   have : Nonempty V.toScheme := ⟨⟨x, hx⟩⟩
   have : IrreducibleSpace V.toScheme := V.ι.isOpenEmbedding.irreducibleSpace
   obtain ⟨S₀, U₀, e, f₀, hS₀, hsS₀, he, hf₀, hcomm, hrange⟩ :=
     exists_isElementaryFibration_of_closedFibre k τ π hπ σ hσ j i hZ (π (j ⟨x, hx⟩)) hsm het hne
       ⟨⟨x, hx⟩, rfl⟩
-  have : IsOpenImmersion e := he
+  have : AlgebraicGeometry.IsOpenImmersion e := he
   let φ := (e ≫ V.ι).isoOpensRange
-  have : IsAffine S₀.toScheme := hS₀
+  have : AlgebraicGeometry.IsAffine S₀.toScheme := hS₀
   have : Nonempty S₀ := ⟨⟨_, hsS₀⟩⟩
-  have : IsIntegral S₀.toScheme := isIntegral_of_isOpenImmersion S₀.ι
-  have hq : SmoothOfRelativeDimension (d - 1) (S₀.ι ≫ τ) := by
-    have h : SmoothOfRelativeDimension (0 + (d - 1)) (S₀.ι ≫ τ) := inferInstance
+  have : AlgebraicGeometry.IsIntegral S₀.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion S₀.ι
+  have hq : AlgebraicGeometry.SmoothOfRelativeDimension (d - 1) (S₀.ι ≫ τ) := by
+    have h : AlgebraicGeometry.SmoothOfRelativeDimension (0 + (d - 1)) (S₀.ι ≫ τ) := inferInstance
     rwa [zero_add] at h
   refine ⟨(e ≫ V.ι).opensRange, S₀.toScheme, S₀.ι ≫ τ, φ.inv ≫ f₀, ?_, hf₀.precomp_iso φ.symm, hq,
     inferInstance, inferInstance, ?_⟩
@@ -369,13 +371,14 @@ theorem exists_elementaryFibrationNeighbourhood_of_closedFibre (k : Type u) [Fie
       change π (j ⟨x, hx⟩) ∈ (S₀ : Set T)
       exact hsS₀
     obtain ⟨u₀, hu₀⟩ := hv
-    exact ⟨u₀, by rw [Scheme.Hom.comp_apply, hu₀]; rfl⟩
+    exact ⟨u₀, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hu₀]; rfl⟩
   · calc (φ.inv ≫ f₀) ≫ S₀.ι ≫ τ = φ.inv ≫ (f₀ ≫ S₀.ι) ≫ τ := by
           simp only [Category.assoc]
       _ = φ.inv ≫ e ≫ j ≫ π ≫ τ := by rw [hcomm]; simp only [Category.assoc]
       _ = φ.inv ≫ (e ≫ V.ι) ≫ p := by rw [hj, Category.assoc]
-      _ = (e ≫ V.ι).opensRange.ι ≫ p := Scheme.Hom.isoOpensRange_inv_comp_assoc _ _
+      _ = (e ≫ V.ι).opensRange.ι ≫ p := AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp_assoc _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

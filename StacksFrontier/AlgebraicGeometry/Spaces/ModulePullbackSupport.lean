@@ -79,19 +79,21 @@ the open subspace on the inverse image of the point set: the cartesian square
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The support is an invariant of the isomorphism class -/
 
@@ -205,7 +207,7 @@ theorem supportOfSheaf_modulePullback_subset (g : X' ⟶ X)
             ((SheafOfModules.toSheaf _).obj F))ᶜ).preimage g.hom).ι
         (openSubspaceOfPoints B S hS X.obj
           (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F))ᶜ).ι g.hom :=
-      Subfunctor.isPullback_preimage g.hom _
+      CategoryTheory.Subfunctor.isPullback_preimage g.hom _
     have hWalg : IsAlgebraicSpace B S hS ((openSubspaceOfPoints B S hS X.obj
         (supportOfSheaf B S hS X.obj
           ((SheafOfModules.toSheaf _).obj F))ᶜ).preimage g.hom).toFunctor :=
@@ -265,3 +267,4 @@ theorem supportOfSheaf_modulePullback_subset (g : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

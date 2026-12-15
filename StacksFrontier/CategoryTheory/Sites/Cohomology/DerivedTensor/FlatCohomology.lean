@@ -73,58 +73,58 @@ namespace CochainComplex
 variable {A : Type*} [Category A] [Abelian A] (L : CochainComplex A ℤ)
 
 /-- The inclusion `τ^{≤ n}L ⟶ τ^{≤ m}L` of canonical truncations, for `n ≤ m`. -/
-def truncLEMapOfLE {n m : ℤ} (h : n ≤ m) : L.truncLE n ⟶ L.truncLE m :=
+def _root_.Stacks.CochainComplex.truncLEMapOfLE {n m : ℤ} (h : n ≤ m) : L.truncLE n ⟶ L.truncLE m :=
   haveI := (L.truncLE n).isStrictlyLE_of_le n m h
   inv ((L.truncLE n).ιTruncLE m) ≫ truncLEMap (L.ιTruncLE n) m
 
 /-- The inclusion `τ^{≤ n}L ⟶ τ^{≤ m}L` composed with `τ^{≤ m}L ⟶ L` is the inclusion
 `τ^{≤ n}L ⟶ L`. -/
 @[reassoc (attr := simp)]
-lemma truncLEMapOfLE_ι {n m : ℤ} (h : n ≤ m) :
-    L.truncLEMapOfLE h ≫ L.ιTruncLE m = L.ιTruncLE n := by
+lemma _root_.Stacks.CochainComplex.truncLEMapOfLE_ι {n m : ℤ} (h : n ≤ m) :
+    (Stacks.CochainComplex.truncLEMapOfLE L h) ≫ L.ιTruncLE m = L.ιTruncLE n := by
   have := (L.truncLE n).isStrictlyLE_of_le n m h
-  simp only [truncLEMapOfLE, Category.assoc, ιTruncLE_naturality, IsIso.inv_hom_id_assoc]
+  simp only [Stacks.CochainComplex.truncLEMapOfLE, Category.assoc, ιTruncLE_naturality, IsIso.inv_hom_id_assoc]
 
 /-- The tower `n ↦ τ^{≤ n}L` of canonical truncations of `L`, indexed by `n : ℕ`, with the
 inclusions as transition maps. -/
-def truncLETower : ℕ ⥤ CochainComplex A ℤ where
+def _root_.Stacks.CochainComplex.truncLETower : ℕ ⥤ CochainComplex A ℤ where
   obj n := L.truncLE (n : ℤ)
-  map {m n} f := L.truncLEMapOfLE (Int.ofNat_le.2 (leOfHom f))
+  map {m n} f := (Stacks.CochainComplex.truncLEMapOfLE L (Int.ofNat_le.2 (leOfHom f)))
   map_id n := by
-    rw [← cancel_mono (L.ιTruncLE (n : ℤ)), truncLEMapOfLE_ι, Category.id_comp]
+    rw [← cancel_mono (L.ιTruncLE (n : ℤ)), Stacks.CochainComplex.truncLEMapOfLE_ι, Category.id_comp]
   map_comp {_ _ k} f g := by
-    rw [← cancel_mono (L.ιTruncLE (k : ℤ)), Category.assoc, truncLEMapOfLE_ι,
-      truncLEMapOfLE_ι, truncLEMapOfLE_ι]
+    rw [← cancel_mono (L.ιTruncLE (k : ℤ)), Category.assoc, Stacks.CochainComplex.truncLEMapOfLE_ι,
+      Stacks.CochainComplex.truncLEMapOfLE_ι, Stacks.CochainComplex.truncLEMapOfLE_ι]
 
 /-- The cocone on the tower of canonical truncations with vertex `L`. -/
-def truncLETowerCocone : Cocone L.truncLETower where
+def _root_.Stacks.CochainComplex.truncLETowerCocone : Cocone (Stacks.CochainComplex.truncLETower L) where
   pt := L
   ι :=
     { app := fun n => L.ιTruncLE (n : ℤ)
       naturality := fun _ _ f => by
-        dsimp only [truncLETower, Functor.const_obj_obj, Functor.const_obj_map]
-        rw [Category.comp_id, truncLEMapOfLE_ι] }
+        dsimp only [Stacks.CochainComplex.truncLETower, Functor.const_obj_obj, Functor.const_obj_map]
+        rw [Category.comp_id, Stacks.CochainComplex.truncLEMapOfLE_ι] }
 
 /-- A complex is the colimit of its canonical truncations. -/
-def isColimitTruncLETowerCocone : IsColimit L.truncLETowerCocone := by
+def _root_.Stacks.CochainComplex.isColimitTruncLETowerCocone : IsColimit (Stacks.CochainComplex.truncLETowerCocone L) := by
   refine HomologicalComplex.isColimitOfEval _ _ fun i => ?_
   have hleg (n : ℕ) (hn : i < n) : IsIso ((L.ιTruncLE (n : ℤ)).f i) :=
-    L.isIso_ιTruncLE_f_of_lt n i hn
+    (Stacks.CochainComplex.isIso_ιTruncLE_f_of_lt L n i hn)
   have hc : Functor.IsEventuallyConstantFrom
-      (L.truncLETower ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) i) (i + 1).toNat := by
+      ((Stacks.CochainComplex.truncLETower L) ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) i) (i + 1).toNat := by
     intro j f
     have hj : ((i + 1).toNat : ℤ) ≤ (j : ℤ) := Int.ofNat_le.2 (leOfHom f)
     have h₁ := hleg ((i + 1).toNat) (by omega)
     have h₂ := hleg j (by omega)
-    have hcomp : (L.truncLEMapOfLE (Int.ofNat_le.2 (leOfHom f))).f i ≫
+    have hcomp : ((Stacks.CochainComplex.truncLEMapOfLE L (Int.ofNat_le.2 (leOfHom f)))).f i ≫
         (L.ιTruncLE (j : ℤ)).f i = (L.ιTruncLE ((i + 1).toNat : ℤ)).f i := by
-      rw [← HomologicalComplex.comp_f, truncLEMapOfLE_ι]
-    change IsIso ((L.truncLEMapOfLE (Int.ofNat_le.2 (leOfHom f))).f i)
-    have : IsIso ((L.truncLEMapOfLE (Int.ofNat_le.2 (leOfHom f))).f i ≫
+      rw [← HomologicalComplex.comp_f, Stacks.CochainComplex.truncLEMapOfLE_ι]
+    change IsIso (((Stacks.CochainComplex.truncLEMapOfLE L (Int.ofNat_le.2 (leOfHom f)))).f i)
+    have : IsIso (((Stacks.CochainComplex.truncLEMapOfLE L (Int.ofNat_le.2 (leOfHom f)))).f i ≫
         (L.ιTruncLE (j : ℤ)).f i) := by rw [hcomp]; exact h₁
     exact IsIso.of_isIso_comp_right _ ((L.ιTruncLE (j : ℤ)).f i)
   haveI : IsIso (((HomologicalComplex.eval A (ComplexShape.up ℤ) i).mapCocone
-      L.truncLETowerCocone).ι.app (i + 1).toNat) :=
+      (Stacks.CochainComplex.truncLETowerCocone L)).ι.app (i + 1).toNat) :=
     hleg ((i + 1).toNat) (by omega)
   exact hc.isColimitOfIsIso _
 
@@ -136,7 +136,7 @@ namespace Stacks.DerivedTensor.RingedSite
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{u})
@@ -234,7 +234,7 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} R).Additive]
 lemma hasFlatHomology_truncGE {E : DerivedModules R} (h : HasFlatHomology R E) (c : ℤ) :
     HasFlatHomology R ((TStructure.t.truncGE c).obj E) := fun i => by
   by_cases hi : c ≤ i
-  · have := DerivedCategory.isIso_homologyMap_truncGEπ_app c i hi E
+  · have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app c i hi E
     exact AlgebraicGeometry.SheafOfModules.IsFlat.of_iso R
       (asIso ((homologyFunctor (Modules R) i).map ((TStructure.t.truncGEπ c).app E))) (h i)
   · exact AlgebraicGeometry.SheafOfModules.IsFlat.of_isZero R
@@ -349,7 +349,7 @@ theorem isGE_tensor_of_hasFlatHomology (A : DerivedModules R) [A.IsGE 0] (a : �
       (HomologicalComplex.homologyFunctor (Modules R) (ComplexShape.up ℤ) i) :=
     Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor (ComplexShape.up ℤ) i
   have hc := isColimitOfPreserves (F ⋙ HomologicalComplex.homologyFunctor _ _ i)
-    L.isColimitTruncLETowerCocone
+    (Stacks.CochainComplex.isColimitTruncLETowerCocone L)
   refine isZero_of_isColimit_of_isZero hc fun n => ?_
   have := hn n
   exact ((Q.obj (F.obj (L.truncLE (n : ℤ)))).isZero_of_isGE a i hi).of_iso
@@ -419,7 +419,7 @@ def tensorHomologyIsoOfHasFlatHomology (A : Modules R) (E : DerivedModules R)
       ((singleTensor R A).map ((TStructure.t.truncGEπ t).app
         ((TStructure.t.truncLT (t + 1)).obj E)))) ≪≫
     (homologyFunctor (Modules R) t).mapIso ((singleTensor R A).mapIso
-      ((truncGELTIsoHomologyFunctorCompSingleFunctor t).app E)) ≪≫
+      ((DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor t).app E)) ≪≫
     degreeSingleTensorIso R ((homologyFunctor (Modules R) t).obj E) A t
 
 end Stacks.DerivedTensor.RingedSite

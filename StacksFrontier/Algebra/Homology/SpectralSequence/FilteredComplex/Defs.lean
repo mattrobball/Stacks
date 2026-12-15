@@ -36,11 +36,13 @@ family of image subobjects by `Filtration.ofAntitone`.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A filtered complex of `C`: a cochain complex `K^•` together with a decreasing filtration
 `F^pK^•` of it by subcomplexes, i.e. a filtered object of `CochainComplex C ℤ` indexed by `ℤᵒᵖ`. -/
@@ -62,7 +64,7 @@ lemma inducedFiltrationStep_antitone : Antitone (K.inducedFiltrationStep n) := f
   have e : HomologicalComplex.homologyMap (K.filtration.ι.app (op q)) n =
       HomologicalComplex.homologyMap (K.filtration.diagram.map (opHomOfLE h)) n ≫
         HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n := by
-    rw [← HomologicalComplex.homologyMap_comp, K.filtration.diagram_map_comp_ι_app]
+    rw [← HomologicalComplex.homologyMap_comp, (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration)]
   simp only [inducedFiltrationStep, e]
   exact imageSubobject_comp_le _ _
 
@@ -70,15 +72,16 @@ lemma inducedFiltrationStep_antitone : Antitone (K.inducedFiltrationStep n) := f
 `F^pH^n(K^•) = Im(H^n(F^pK^•) ⟶ H^n(K^•))`. -/
 @[stacks 012P]
 noncomputable def inducedFiltration : Filtration (K.X.homology n) ℤᵒᵖ :=
-  Filtration.ofAntitone (K.inducedFiltrationStep n) (K.inducedFiltrationStep_antitone n)
+  CategoryTheory.Filtration.ofAntitone (K.inducedFiltrationStep n) (K.inducedFiltrationStep_antitone n)
 
 /-- The step of `inducedFiltration` at `op p` is the image of `H^n(F^pK^•) ⟶ H^n(K^•)`. -/
 @[simp]
 lemma inducedFiltration_subobject (p : ℤ) :
-    (K.inducedFiltration n).subobject (op p) =
+    (CategoryTheory.Filtration.subobject (K.inducedFiltration n) (op p)) =
       imageSubobject (HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n) :=
-  Filtration.subobject_ofAntitone _ _ p
+  CategoryTheory.Filtration.subobject_ofAntitone _ _ p
 
 end Filtered
 
 end CochainComplex
+end Stacks

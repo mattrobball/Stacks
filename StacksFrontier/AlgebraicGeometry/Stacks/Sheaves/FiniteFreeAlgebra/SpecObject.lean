@@ -49,17 +49,19 @@ square over `x` are both cartesian by construction.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- The degree-`d` finite locally free cover attached to a point `x` of the scheme of structure
 constants over an object `T` of the big fppf site: the base change of the universal degree-`d`
@@ -137,3 +139,4 @@ theorem specFiniteCoverMap_hom_ext {T : BigFppfOver 𝒞 S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

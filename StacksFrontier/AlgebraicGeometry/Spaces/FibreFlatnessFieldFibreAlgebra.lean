@@ -65,9 +65,10 @@ instead, as `AlgebraicGeometry.Space.map_maximalIdeal_etaleLocalRingMap_comp_eq_
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- If an ideal `I` of `R` dies in `R'`, then `IA` dies in every `A`-algebra `T` that is an
 `R'`-algebra compatibly with `R`. -/
@@ -288,3 +289,4 @@ theorem IsLocalRing.quotient_map_maximalIdeal {R A : Type*} [CommRing R] [CommRi
   exact IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
 
 end
+end Stacks

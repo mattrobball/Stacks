@@ -61,7 +61,7 @@ private lemma galoisBaseChange_mk_comp_snd {Y : Scheme.{u}} (g : Y ⟶ Spec (.of
 `j' ∘ (id_X × Spec σ) = (id_{X̄} × Spec σ) ∘ j'`. -/
 @[reassoc]
 public lemma compactificationFieldBaseChangeImmersion_comp_galoisBaseChange {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (σ : K ≃ₐ[k] K) :
+    (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (σ : K ≃ₐ[k] K) :
     compactificationFieldBaseChangeImmersion f j K ≫ galoisBaseChange (Over.mk j.toBase) K σ =
       galoisBaseChange (Over.mk f) K σ ≫ compactificationFieldBaseChangeImmersion f j K := by
   refine pullback.hom_ext (f := j.toBase) (g := specAlgebraMap k K) ?_ ?_
@@ -148,9 +148,9 @@ private theorem isIso_inverseImage_map_counit {Z Z' A A' : Scheme.{u}} (i : Z �
 /-- **The counit `f̄^{-1} f̄_* (j_{C!} G) ⟶ j_{C!} G` is an isomorphism**: on `X_k̄` it is the
 integral base change isomorphism, and on the closed complement both sides vanish. -/
 public theorem isIso_geometricSmoothModel_counit {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [GeometricallyConnected f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
-    [IsAlgClosed kbar] (G : EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar))) :
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    [IsAlgClosed kbar] (G : EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))) :
     IsIso ((etaleModuleInverseImageAdj.{u, 0} Λ (geometricSmoothModel f j kbar).fb).counit.app
       ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj G)) := by
   let C := geometricSmoothModel f j kbar
@@ -163,9 +163,9 @@ public theorem isIso_geometricSmoothModel_counit {k : Type u} [Field k] {X : Sch
         Scheme.IdealSheafData.coe_support_vanishingIdeal, TopologicalSpace.Closeds.coe_mk,
         Set.preimage_compl, compl_compl]
     exact range_geometricSmoothModel_j f j kbar
-  have : (etaleModuleDirectImage.{u, 0} Λ (𝟙 (pullback f (specAlgebraMap k kbar)))).Full :=
+  have : (etaleModuleDirectImage.{u, 0} Λ (𝟙 (Limits.pullback f (specAlgebraMap k kbar)))).Full :=
     Functor.Full.of_iso (etaleModuleDirectImageIdIso Λ _).symm
-  have : (etaleModuleDirectImage.{u, 0} Λ (𝟙 (pullback f (specAlgebraMap k kbar)))).Faithful :=
+  have : (etaleModuleDirectImage.{u, 0} Λ (𝟙 (Limits.pullback f (specAlgebraMap k kbar)))).Faithful :=
     Functor.Faithful.of_iso (etaleModuleDirectImageIdIso Λ _).symm
   have := isIso_inverseImage_map_counit Λ C.fb (𝟙 _)
     (compactificationFieldBaseChangeImmersion f j kbar) C.j C.isPullback.flip
@@ -190,8 +190,8 @@ end Counit
 
 section GaloisAut
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
 
 /-- **The automorphism `s̃_σ = id_{C'} × Spec σ` of the smooth projective model `C` of `X_k̄`**,
@@ -209,9 +209,9 @@ public def geometricSmoothModelGaloisAut (σ : kbar ≃ₐ[k] kbar) :
     (by
       rw [Category.assoc, galoisBaseChange_comp_fieldTowerBaseChangeMap]
       exact pullback.condition) :
-    pullback (perfectClosureSmoothModel f j kbar).fb
+    Limits.pullback (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase) ⟶
-      pullback (perfectClosureSmoothModel f j kbar).fb
+      Limits.pullback (perfectClosureSmoothModel f j kbar).fb
         (fieldTowerBaseChangeMap (perfectClosure k kbar) kbar j.toBase))
 
 /-- `s̃_σ` is the identity on the factor `C'`. -/
@@ -331,8 +331,8 @@ section GaloisAction
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance high] etaleModules_hasSheafify
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ]
 
 /-- The Galois base change `id × Spec σ` of the compactification is integral, being an
@@ -427,23 +427,23 @@ so it carries the canonical `s̃_σ`-linearization, the twist
 transported along `q^{-1}(j_! F) ≅ j_{C!}(F|_{X_k̄})`. -/
 public def geometricSmoothModelGaloisAction (σ : kbar ≃ₐ[k] kbar) (F : EtaleModules.{u, 0} Λ X)
     (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-        i).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+        i)).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F)) ⟶
-    ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-        i).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+        i)).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj F)) :=
-  ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-      i).map (geometricSmoothModelInverseImageIso f j kbar Λ F).inv ≫
+  ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+      i)).map (geometricSmoothModelInverseImageIso f j kbar Λ F).inv ≫
     integralSelfMapCohomologyEndo Λ (geometricSmoothModelGaloisAut f j kbar σ) _
       ((selfMapTwist.{u, 0} Λ (geometricSmoothModelProj f j kbar)
         (geometricSmoothModelGaloisAut f j kbar σ)
         (geometricSmoothModelGaloisAut_comp_proj f j kbar σ)).app
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) i ≫
-    ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-      i).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+      i)).map (geometricSmoothModelInverseImageIso f j kbar Λ F).hom
 
 end GaloisAction
 

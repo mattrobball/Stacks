@@ -76,23 +76,25 @@ The projections to the fibres of the original covers are
 * [Stacks Project, Tag 0BSV](https://stacks.math.columbia.edu/tag/0BSV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme finite étale over an affine scheme is affine. -/
 theorem isAffine_left_of_finiteEtaleOver_spec
-    (R : Type u) [CommRing R] (Y : FiniteEtaleOver (Spec (.of R))) : IsAffine Y.left := by
-  let : IsFinite Y.hom := Y.prop.1
-  let : IsAffineHom Y.hom := inferInstance
-  let : IsAffine ((Functor.fromPUnit (Spec (CommRingCat.of R))).obj Y.right) := by
-    change IsAffine (Spec (CommRingCat.of R))
+    (R : Type u) [CommRing R] (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R))) : AlgebraicGeometry.IsAffine Y.left := by
+  let : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  let : AlgebraicGeometry.IsAffineHom Y.hom := inferInstance
+  let : AlgebraicGeometry.IsAffine ((Functor.fromPUnit (AlgebraicGeometry.Spec (CommRingCat.of R))).obj Y.right) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of R))
     infer_instance
-  exact isAffine_of_isAffineHom Y.hom
+  exact AlgebraicGeometry.isAffine_of_isAffineHom Y.hom
 
 /-- A finite étale algebra over a henselian local ring with separably closed residue field is a
 finite product of copies of the ring: the splitting over the residue field lifts, because base
@@ -140,56 +142,56 @@ residue field is isomorphic, over the base, to a finite disjoint union of copies
 @[ega "IV 18.3.3" "more general", ega "IV 18.8.1" "(a)⇒(b)"]
 theorem finiteEtaleOver_spec_iso_pi_of_henselian_isSepClosed
     (R : Type u) [CommRing R] [HenselianLocalRing R]
-    [IsSepClosed (IsLocalRing.ResidueField R)] (Y : FiniteEtaleOver (Spec (.of R))) :
-    ∃ n : ℕ, ∃ e : Y.left ≅ Spec (.of (ULift.{u} (Fin n) → R)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom
+    [IsSepClosed (IsLocalRing.ResidueField R)] (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of R))) :
+    ∃ n : ℕ, ∃ e : Y.left ≅ AlgebraicGeometry.Spec (.of (ULift.{u} (Fin n) → R)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (ULift.{u} (Fin n) → R))) = Y.hom := by
-  let : IsAffine Y.left := isAffine_left_of_finiteEtaleOver_spec R Y
-  let : IsFinite Y.hom := Y.prop.1
-  let : Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.IsAffine Y.left := isAffine_left_of_finiteEtaleOver_spec R Y
+  let : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   let φ : CommRingCat.of R ⟶ CommRingCat.of Γ(Y.left, ⊤) :=
-    Spec.preimage (Y.left.isoSpec.inv ≫ Y.hom)
+    AlgebraicGeometry.Spec.preimage (Y.left.isoSpec.inv ≫ Y.hom)
   let : Algebra R Γ(Y.left, ⊤) := φ.hom.toAlgebra
   have hfin : Module.Finite R Γ(Y.left, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    apply (IsFinite.SpecMap_iff φ).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   have heta : Algebra.Etale R Γ(Y.left, ⊤) := by
     rw [← RingHom.etale_algebraMap]
-    apply (HasRingHomProperty.Spec_iff (P := @Etale)).mp
-    rw [Spec.map_preimage]
+    apply (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp
+    rw [AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   let := hfin
   let := heta
   obtain ⟨n, ⟨e⟩⟩ := finiteEtale_algEquiv_pi_ulift_of_henselian_isSepClosed R Γ(Y.left, ⊤)
   let i : CommRingCat.of Γ(Y.left, ⊤) ≅ CommRingCat.of (ULift.{u} (Fin n) → R) :=
     e.toRingEquiv.toCommRingCatIso
-  let f := Spec.map i.hom
+  let f := AlgebraicGeometry.Spec.map i.hom
   let : IsIso f := inferInstance
   let ξ := Y.left.isoSpec ≪≫ (asIso f).symm
   refine ⟨n, ξ, ?_⟩
   apply (cancel_epi Y.left.isoSpec.inv).mp
   dsimp [ξ]
   simp only [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
-  have hf : inv f = Spec.map i.inv := by
+  have hf : inv f = AlgebraicGeometry.Spec.map i.inv := by
     apply IsIso.inv_eq_of_hom_inv_id
-    change Spec.map i.hom ≫ Spec.map i.inv = 𝟙 _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map i.hom ≫ AlgebraicGeometry.Spec.map i.inv = 𝟙 _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     simp
-  rw [hf, ← Spec.map_comp, ← Spec.map_preimage (Y.left.isoSpec.inv ≫ Y.hom)]
-  refine Spec.map_inj.mpr (CommRingCat.hom_ext ?_)
+  rw [hf, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_preimage (Y.left.isoSpec.inv ≫ Y.hom)]
+  refine AlgebraicGeometry.Spec.map_inj.mpr (CommRingCat.hom_ext ?_)
   ext r
   exact e.symm.commutes r
 
 /-- Base change of finite étale covers along a composite is the composite of the base changes. -/
-private noncomputable def finiteEtaleBaseChangeCompIso {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private noncomputable def finiteEtaleBaseChangeCompIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
     finiteEtaleBaseChange (f ≫ g) ≅ finiteEtaleBaseChange g ⋙ finiteEtaleBaseChange f :=
   MorphismProperty.Over.pullbackComp (P := finiteEtale) (Q := ⊤) f g
 
 /-- An automorphism of the fibre functor commutes with the maps induced by morphisms of covers. -/
-private theorem fiberFunctor_map_apply_app {X : Scheme.{u}} [ConnectedSpace X]
+private theorem fiberFunctor_map_apply_app {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x : GeometricPoint X} (σ : EtaleFundamentalGroup X x) {U V : FiniteEtaleOver X} (m : U ⟶ V)
     (q : finiteEtaleFiber x U) :
     (finiteEtaleFiberFunctor x).map m ((σ.asIso.app U).hom q) =
@@ -198,7 +200,7 @@ private theorem fiberFunctor_map_apply_app {X : Scheme.{u}} [ConnectedSpace X]
 
 /-- The fibre projections of Stacks 0BQA are compatible with composition, once a point of the
 fibre over the composite is transported through `finiteEtaleBaseChangeCompIso`. -/
-private theorem finiteEtaleFiberProjection_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private theorem finiteEtaleFiberProjection_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : GeometricPoint X) (V : FiniteEtaleOver Z)
     (p : finiteEtaleFiber x ((finiteEtaleBaseChange (f ≫ g)).obj V)) :
     finiteEtaleFiberProjection g (x.map f) V
@@ -218,7 +220,7 @@ private theorem finiteEtaleFiberProjection_comp {X Y Z : Scheme.{u}} (f : X ⟶ 
     _ = p.val ≫ pullback.fst V.hom (f ≫ g) := congrArg (p.val ≫ ·) hp'
 
 /-- Composing a geometric point with a composite of morphisms is composing it twice. -/
-theorem GeometricPoint.map_map {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem GeometricPoint.map_map {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : GeometricPoint X) : (x.map f).map g = x.map (f ≫ g) := by
   cases x
   simp [GeometricPoint.map, Category.assoc]
@@ -227,7 +229,7 @@ theorem GeometricPoint.map_map {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 the composite of the induced maps. The heterogeneous equality accounts for the two
 propositionally equal induced geometric points of the target, compared by
 `AlgebraicGeometry.GeometricPoint.map_map`. -/
-theorem etaleFundamentalGroupMap_comp {X Y Z : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y]
+theorem etaleFundamentalGroupMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y]
     [ConnectedSpace Z] (f : X ⟶ Y) (g : Y ⟶ Z) (x : GeometricPoint X)
     (σ : EtaleFundamentalGroup X x) :
     HEq (etaleFundamentalGroupMap g (x.map f) (etaleFundamentalGroupMap f x σ))
@@ -278,31 +280,31 @@ theorem etaleFundamentalGroupMap_comp {X Y Z : Scheme.{u}} [ConnectedSpace X] [C
 /-- A morphism from a connected scheme into a coproduct of schemes factors through one
 summand. -/
 private theorem factor_through_sigma_of_connected {ι : Type u} [TopologicalSpace ι]
-    [DiscreteTopology ι] [Small.{u} ι] (g : ι → Scheme.{u}) (X : Scheme.{u}) [ConnectedSpace X]
+    [DiscreteTopology ι] [Small.{u} ι] (g : ι → AlgebraicGeometry.Scheme.{u}) (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (f : X ⟶ ∐ g) :
     ∃ i, ∃ t : X ⟶ g i, t ≫ Sigma.ι g i = f := by
-  let q : X → ι := fun x => ((sigmaMk g).symm (f x)).1
+  let q : X → ι := fun x => ((AlgebraicGeometry.sigmaMk g).symm (f x)).1
   have hfst : Continuous (fun p : (Σ i, g i) => p.1) := continuous_sigma fun _ => continuous_const
-  have hq : Continuous q := hfst.comp ((sigmaMk g).symm.continuous.comp f.continuous)
+  have hq : Continuous q := hfst.comp ((AlgebraicGeometry.sigmaMk g).symm.continuous.comp f.continuous)
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
   let i := q x
   have hrange : Set.range f ⊆ Set.range (Sigma.ι g i) := by
     rintro y ⟨z, rfl⟩
-    cases h : (sigmaMk g).symm (f z) with
+    cases h : (AlgebraicGeometry.sigmaMk g).symm (f z) with
     | mk j w =>
       have hj : j = i := by
         rw [← show q z = j by simp [q, h]]
         exact hq.isConst_of_preconnectedSpace z x
-      have hzw : (sigmaMk g) ⟨j, w⟩ = f z := by
-        simpa [h] using (sigmaMk g).apply_symm_apply (f z)
+      have hzw : (AlgebraicGeometry.sigmaMk g) ⟨j, w⟩ = f z := by
+        simpa [h] using (AlgebraicGeometry.sigmaMk g).apply_symm_apply (f z)
       subst j
-      exact ⟨w, by simpa [sigmaMk_mk] using hzw⟩
-  exact ⟨i, IsOpenImmersion.lift (Sigma.ι g i) f hrange,
-    IsOpenImmersion.lift_fac (Sigma.ι g i) f hrange⟩
+      exact ⟨w, by simpa [AlgebraicGeometry.sigmaMk_mk] using hzw⟩
+  exact ⟨i, AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι g i) f hrange,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac (Sigma.ι g i) f hrange⟩
 
 /-- The spectrum of a local ring is connected: its only idempotents are `0` and `1`. -/
 theorem connectedSpace_spec_of_isLocalRing (R : Type u) [CommRing R] [IsLocalRing R] :
-    ConnectedSpace (Spec (.of R)) := by
+    ConnectedSpace (AlgebraicGeometry.Spec (.of R)) := by
   change ConnectedSpace (PrimeSpectrum R)
   refine connectedSpace_iff_clopen.mpr ⟨inferInstance, fun s hs => ?_⟩
   obtain ⟨e, he, h⟩ := PrimeSpectrum.isClopen_iff.mp hs
@@ -320,17 +322,17 @@ theorem connectedSpace_spec_of_isLocalRing (R : Type u) [CommRing R] [IsLocalRin
 /-- The spectrum maps of a tower of algebras compose accordingly. -/
 private theorem spec_map_algebraMap_comp (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C] :
-    Spec.map (CommRingCat.ofHom (algebraMap B C)) ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) =
-      Spec.map (CommRingCat.ofHom (algebraMap A C)) := by
-  rw [← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (IsScalarTower.algebraMap_eq A B C).symm)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B C)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (IsScalarTower.algebraMap_eq A B C).symm)
 
 /-- A section of a split finite étale cover over a connected open subscheme extends to a section
 over the whole base: the section lands in a single summand, and that summand is the base. -/
 private alias extend_section_to_split_finiteEtale := exists_section_of_split
 
 /-- The base itself, as the terminal finite étale cover. -/
-def finiteEtaleOverTerminal (X : Scheme.{u}) : FiniteEtaleOver X :=
+def finiteEtaleOverTerminal (X : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤ (𝟙 X) ⟨by infer_instance, by infer_instance⟩
 
 /-- **Stacks Project, Tag 0BSV.** A strictly henselian local spectrum has trivial étale
@@ -339,8 +341,8 @@ image of the canonical point of the terminal cover under a morphism of covers, a
 automorphism of the fibre functor is determined by its value there. -/
 theorem subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField (R : Type u) [CommRing R]
     [HenselianLocalRing R] [IsSepClosed (IsLocalRing.ResidueField R)]
-    [ConnectedSpace (Spec (.of R))] (x : GeometricPoint (Spec (.of R))) :
-    Subsingleton (EtaleFundamentalGroup (Spec (.of R)) x) := by
+    [ConnectedSpace (AlgebraicGeometry.Spec (.of R))] (x : GeometricPoint (AlgebraicGeometry.Spec (.of R))) :
+    Subsingleton (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of R)) x) := by
   classical
   let : ConnectedSpace x.source := by
     change ConnectedSpace (PrimeSpectrum x.residueField)
@@ -348,7 +350,7 @@ theorem subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField (R : Type
   refine ⟨fun σ τ => CategoryTheory.Aut.ext ?_⟩
   ext Y p
   obtain ⟨n, e, he⟩ := finiteEtaleOver_spec_iso_pi_of_henselian_isSepClosed R Y
-  let pbase := Spec.map (CommRingCat.ofHom (algebraMap R (ULift.{u} (Fin n) → R)))
+  let pbase := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (ULift.{u} (Fin n) → R)))
   have hpbase : (p.val ≫ e.hom) ≫ pbase = x.hom := by
     calc (p.val ≫ e.hom) ≫ pbase = p.val ≫ (e.hom ≫ pbase) := Category.assoc _ _ _
       _ = p.val ≫ Y.hom := by rw [he]
@@ -356,7 +358,7 @@ theorem subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField (R : Type
   obtain ⟨t, ht, hpt⟩ :=
     extend_section_to_split_finiteEtale R n x.source x.hom (p.val ≫ e.hom) hpbase
   let sec := t ≫ e.inv
-  have hsec : sec ≫ Y.hom = 𝟙 (Spec (.of R)) := by
+  have hsec : sec ≫ Y.hom = 𝟙 (AlgebraicGeometry.Spec (.of R)) := by
     calc sec ≫ Y.hom = t ≫ (e.inv ≫ Y.hom) := by simp [sec, Category.assoc]
       _ = t ≫ pbase := by rw [← he, Iso.inv_hom_id_assoc]
       _ = 𝟙 _ := ht
@@ -364,7 +366,7 @@ theorem subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField (R : Type
     calc x.hom ≫ sec = (x.hom ≫ t) ≫ e.inv := by simp [sec, Category.assoc]
       _ = (p.val ≫ e.hom) ≫ e.inv := by rw [hpt]
       _ = p.val := by simp [Category.assoc]
-  let T := finiteEtaleOverTerminal (Spec (.of R))
+  let T := finiteEtaleOverTerminal (AlgebraicGeometry.Spec (.of R))
   let q : finiteEtaleFiber x T := ⟨x.hom, by
     change x.hom ≫ 𝟙 _ = x.hom
     exact Category.comp_id _⟩
@@ -391,25 +393,25 @@ theorem etaleFundamentalGroupMap_inertiaSquare
     [Field K] [Algebra A K]
     [Field Kh] [Algebra Ah Kh] [Algebra K Kh] [Algebra A Kh]
     [IsScalarTower A Ah Kh] [IsScalarTower A K Kh]
-    [ConnectedSpace (Spec (.of Ah))] [ConnectedSpace (Spec (.of A))]
-    [ConnectedSpace (Spec (.of Kh))] [ConnectedSpace (Spec (.of K))]
-    (x : GeometricPoint (Spec (.of Kh)))
-    (σ : EtaleFundamentalGroup (Spec (.of Kh)) x) :
+    [ConnectedSpace (AlgebraicGeometry.Spec (.of Ah))] [ConnectedSpace (AlgebraicGeometry.Spec (.of A))]
+    [ConnectedSpace (AlgebraicGeometry.Spec (.of Kh))] [ConnectedSpace (AlgebraicGeometry.Spec (.of K))]
+    (x : GeometricPoint (AlgebraicGeometry.Spec (.of Kh)))
+    (σ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Kh)) x) :
     HEq
       (etaleFundamentalGroupMap
-        (Spec.map (CommRingCat.ofHom (algebraMap A K)))
-        (x.map (Spec.map (CommRingCat.ofHom (algebraMap K Kh))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))
+        (x.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kh))))
         (etaleFundamentalGroupMap
-          (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) x σ))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kh))) x σ))
       (etaleFundamentalGroupMap
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ah)))
-        (x.map (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah)))
+        (x.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))))
         (etaleFundamentalGroupMap
-          (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))) x σ)) := by
-  let f₁ := Spec.map (CommRingCat.ofHom (algebraMap K Kh))
-  let g₁ := Spec.map (CommRingCat.ofHom (algebraMap A K))
-  let f₂ := Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))
-  let g₂ := Spec.map (CommRingCat.ofHom (algebraMap A Ah))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))) x σ)) := by
+  let f₁ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kh))
+  let g₁ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let f₂ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Kh))
+  let g₂ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah))
   have hcomp : f₁ ≫ g₁ = f₂ ≫ g₂ :=
     (spec_map_algebraMap_comp A K Kh).trans (spec_map_algebraMap_comp A Ah Kh).symm
   have hmid : HEq (etaleFundamentalGroupMap (f₁ ≫ g₁) x σ)
@@ -434,47 +436,48 @@ theorem etaleFundamentalGroupMap_fractionField_strictHenselization_to_henselizat
     [Field Ksh] [Algebra Ash Ksh] [Algebra A Ksh] [IsFractionRing Ash Ksh]
     [Algebra Ah Ksh]
     [IsScalarTower Ah Ash Ksh] [IsScalarTower A Ash Ksh]
-    [ConnectedSpace (Spec (.of Ksh))] [ConnectedSpace (Spec (.of Ah))]
-    (x : GeometricPoint (Spec (.of Ksh))) :
-    etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) x = 1 := by
+    [ConnectedSpace (AlgebraicGeometry.Spec (.of Ksh))] [ConnectedSpace (AlgebraicGeometry.Spec (.of Ah))]
+    (x : GeometricPoint (AlgebraicGeometry.Spec (.of Ksh))) :
+    etaleFundamentalGroupMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) x = 1 := by
   let : HenselianLocalRing Ash :=
     (inferInstance : IsLocalRing.IsHenselization A κsep Ash).henselian
   let : IsSepClosed κsep := IsSepClosure.sep_closed (IsLocalRing.ResidueField A)
   obtain ⟨eκ⟩ :=
     IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := A) (L := κsep) (Rh := Ash)
   let : IsSepClosed (IsLocalRing.ResidueField Ash) := IsSepClosed.of_ringEquiv eκ.symm
-  let : ConnectedSpace (Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
-  let f : Spec (.of Ksh) ⟶ Spec (.of Ash) :=
-    Spec.map (CommRingCat.ofHom (algebraMap Ash Ksh))
-  let g : Spec (.of Ash) ⟶ Spec (.of Ah) := Spec.map (CommRingCat.ofHom (algebraMap Ah Ash))
-  have hfg : f ≫ g = Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh)) :=
+  let : ConnectedSpace (AlgebraicGeometry.Spec (.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
+  let f : AlgebraicGeometry.Spec (.of Ksh) ⟶ AlgebraicGeometry.Spec (.of Ash) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ash Ksh))
+  let g : AlgebraicGeometry.Spec (.of Ash) ⟶ AlgebraicGeometry.Spec (.of Ah) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ash))
+  have hfg : f ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh)) :=
     spec_map_algebraMap_comp Ah Ash Ksh
   let y := x.map f
-  let : Subsingleton (EtaleFundamentalGroup (Spec (.of Ash)) y) :=
+  let : Subsingleton (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ash)) y) :=
     subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField Ash y
   ext σ
   have hcomp := etaleFundamentalGroupMap_comp f g x σ
   have h₁ : etaleFundamentalGroupMap f x σ = 1 := Subsingleton.elim _ _
   have hleft : etaleFundamentalGroupMap g y (etaleFundamentalGroupMap f x σ) =
-      (1 : EtaleFundamentalGroup (Spec (.of Ksh)) x →ₜ*
-        EtaleFundamentalGroup (Spec (.of Ah)) ((x.map f).map g)) σ := by
+      (1 : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ksh)) x →ₜ*
+        EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ah)) ((x.map f).map g)) σ := by
     rw [h₁]
     simp
   have hmid : HEq (etaleFundamentalGroupMap (f ≫ g) x σ)
-      (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) x σ) := by
+      (etaleFundamentalGroupMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) x σ) := by
     rw [hfg]
-  have hpoint : (x.map f).map g = x.map (Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) := by
+  have hpoint : (x.map f).map g = x.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) := by
     calc (x.map f).map g = x.map (f ≫ g) := GeometricPoint.map_map f g x
-      _ = x.map (Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) :=
+      _ = x.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))) :=
         congrArg (fun k => x.map k) hfg
   have hunit : HEq
-      ((1 : EtaleFundamentalGroup (Spec (.of Ksh)) x →ₜ*
-        EtaleFundamentalGroup (Spec (.of Ah)) ((x.map f).map g)) σ)
-      ((1 : EtaleFundamentalGroup (Spec (.of Ksh)) x →ₜ*
-        EtaleFundamentalGroup (Spec (.of Ah))
-          (x.map (Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))))) σ) := hpoint ▸ HEq.rfl
+      ((1 : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ksh)) x →ₜ*
+        EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ah)) ((x.map f).map g)) σ)
+      ((1 : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ksh)) x →ₜ*
+        EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of Ah))
+          (x.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah Ksh))))) σ) := hpoint ▸ HEq.rfl
   exact eq_of_heq ((hcomp.trans hmid).symm.trans ((heq_of_eq hleft).trans hunit))
 
 end AlgebraicGeometry
 
 end
+end Stacks

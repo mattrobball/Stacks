@@ -134,7 +134,7 @@ theorem isFiniteLocallyFreeOfRank_dualSheaf {X : Scheme.{u}} (E : X.Modules) (r 
            ?_, fun i => ⟨(hr i).some⟩⟩⟩
   constructor
   intro i
-  exact _root_.AlgebraicGeometry.SheafOfModules.isIso_free_generatingSections_ofEpi_π
+  exact SheafOfModules.isIso_free_generatingSections_ofEpi_π
     (q.generators i).I (e i)
 
 end Stacks.AlgebraicGeometry.ReflexiveModules

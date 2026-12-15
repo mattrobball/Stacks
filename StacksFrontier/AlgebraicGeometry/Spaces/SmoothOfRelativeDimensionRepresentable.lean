@@ -34,25 +34,27 @@ algebraic space `F` to `U`, which is a base change of `h_U ⟶ h_S`.
 * [Stacks Project, Tag 0B9D](https://stacks.math.columbia.edu/tag/0B9D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the site whose morphism of schemes is smooth of relative dimension `d`
 represents a morphism of algebraic spaces smooth of relative dimension `d`.** The identities are
 étale charts, and on them the relative dimension at a point is the dimension of the fibre of the
 morphism of schemes there, which is `d` by Stacks 0B9D. -/
 theorem isSmoothOfRelativeDimension_yoneda_map {U V : BigFppfOver B S hS} (h : U ⟶ V) (d : ℕ)
-    [SmoothOfRelativeDimension d ((BigFppfOver.toScheme B S hS).map h)] :
+    [AlgebraicGeometry.SmoothOfRelativeDimension d ((BigFppfOver.toScheme B S hS).map h)] :
     IsSmoothOfRelativeDimension B S hS d (yoneda.map h) := by
   refine ⟨(isSmooth_yoneda_map_iff B S hS h).2
-    (SmoothOfRelativeDimension.smooth d ((BigFppfOver.toScheme B S hS).map h)), fun x => ?_⟩
+    (AlgebraicGeometry.SmoothOfRelativeDimension.smooth d ((BigFppfOver.toScheme B S hS).map h)), fun x => ?_⟩
   obtain ⟨u, rfl⟩ := (pointsEquivScheme B S hS U).symm.surjective x
   have key := hasRelativeDimensionAt_pointsMap_iff B S hS (d : ℕ∞) (yoneda.map h) U V
     (𝟙 _) (𝟙 _) h (presheaf_etale_id B S hS U) (presheaf_etale_id B S hS V) (by simp) u
@@ -63,7 +65,7 @@ theorem isSmoothOfRelativeDimension_yoneda_map {U V : BigFppfOver B S hS} (h : U
 morphism of `a` is: it is the base change of `h_a ⟶ h_S` along the structure morphism of `F`. -/
 theorem isSmoothOfRelativeDimension_prod_snd_yoneda_obj (a : BigFppfOver B S hS) (d : ℕ)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    [SmoothOfRelativeDimension d
+    [AlgebraicGeometry.SmoothOfRelativeDimension d
       ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))] :
     IsSmoothOfRelativeDimension B S hS d (prod.snd : yoneda.obj a ⨯ F ⟶ F) := by
   have hya : IsAlgebraicSpace B S hS (yoneda.obj a) := isAlgebraicSpace_yoneda B S hS a
@@ -92,7 +94,7 @@ morphism of schemes smooth of relative dimension `d`: it is the base change of `
 along the structure morphism of `F`. -/
 theorem isSmoothOfRelativeDimension_prod_fst_yoneda_obj (a : BigFppfOver B S hS) (d : ℕ)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    [SmoothOfRelativeDimension d
+    [AlgebraicGeometry.SmoothOfRelativeDimension d
       ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from a))] :
     IsSmoothOfRelativeDimension B S hS d (prod.fst : F ⨯ yoneda.obj a ⟶ F) := by
   have hpa : IsAlgebraicSpace B S hS (yoneda.obj a ⨯ F) :=
@@ -114,3 +116,4 @@ theorem isSmoothOfRelativeDimension_prod_fst_yoneda_obj (a : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

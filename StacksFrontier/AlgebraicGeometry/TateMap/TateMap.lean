@@ -51,11 +51,13 @@ morphism `AlgebraicGeometry.TateMap.OpenBaseChangeSquare.ofIsPullback`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
 /-- **The two properties of Stacks 0FKD** for a rule `c` assigning to every locally quasi-finite
 syntomic morphism `f : Y ⟶ X` with `X` locally Noetherian an isomorphism
@@ -66,12 +68,12 @@ syntomic morphism `f : Y ⟶ X` with `X` locally Noetherian an isomorphism
    `b^* c_{Y/X}` is `c_{Y'/X'}` under the canonical identifications `b^* det(NL_{Y/X}) ≅
    det(NL_{Y'/X'})` and `b^* ω_{Y/X} ≅ ω_{Y'/X'}`. -/
 def IsTateRule (c : TateRule.{u}) : Prop :=
-  (∀ (X Y : Scheme.{u}) [IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
+  (∀ (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f),
     (c X Y f hf).hom.app ⊤ (deltaNL f hf) = tau f hf) ∧
-  (∀ (X Y X' Y' : Scheme.{u}) [IsLocallyNoetherian X] [IsLocallyNoetherian X']
+  (∀ (X Y X' Y' : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian X']
       (f : Y ⟶ X) (f' : Y' ⟶ X') (hf : IsQuasiFiniteSyntomic f)
       (hf' : IsQuasiFiniteSyntomic f') (sq : OpenBaseChangeSquare f f'),
-    (Scheme.Modules.pullback sq.cover).map (c X Y f hf).hom ≫ (omegaPullbackIso hf hf' sq).hom =
+    (AlgebraicGeometry.Scheme.Modules.pullback sq.cover).map (c X Y f hf).hom ≫ (omegaPullbackIso hf hf' sq).hom =
       (detNLPullbackIso hf hf' sq).hom ≫ (c X' Y' f' hf').hom)
 
 /-- The two properties are equivalent to their form on compatible affine charts. -/
@@ -111,3 +113,4 @@ theorem existsUnique_tateRule : ∃! c : TateRule.{u}, IsTateRule c :=
       ((isTateRule_iff _).1 isTateRule_tateRule)⟩
 
 end AlgebraicGeometry.TateMap
+end Stacks

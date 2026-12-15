@@ -12,6 +12,7 @@ glueing datum (`Rig.SquareZeroLift.GlueDatum`): the lift over a nonempty `s` is 
 the chart changes to the new smallest index, and the maps to the `H_s` are the `φ_{m,s}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -260,3 +261,4 @@ end ChartData
 end Rig.SquareZeroLift
 
 end
+end Stacks

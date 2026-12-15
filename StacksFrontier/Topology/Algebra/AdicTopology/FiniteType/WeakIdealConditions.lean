@@ -46,6 +46,7 @@ image.
 * [Stacks Project, Tag 07RD](https://stacks.math.columbia.edu/tag/07RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -65,7 +66,7 @@ is locally nilpotent. -/
 private theorem isLocallyNilpotent_map_mk_of_isTopologicallyNilpotent
     {R : Type*} [CommRing R] [TopologicalSpace R] (I I' : Ideal R) (hI' : IsOpen (I' : Set R))
     (h : ∀ a ∈ I, IsTopologicallyNilpotent a) :
-    (I.map (Ideal.Quotient.mk I')).IsLocallyNilpotent := by
+    (Stacks.Ideal.IsLocallyNilpotent (I.map (Ideal.Quotient.mk I'))) := by
   intro x hx
   obtain ⟨a, ha, rfl⟩ := Ideal.mem_image_of_mem_map_of_surjective _
     Ideal.Quotient.mk_surjective hx
@@ -245,7 +246,7 @@ theorem isTopologicallyOfFiniteType_of_finiteTypeModuloEveryWeakIdeal'
     have hftR : Algebra.FiniteType (R ⧸ I') (S ⧸ Ideal.closure (I'.map φ)) :=
       RingHom.finiteType_algebraMap.mp (hft I' hI')
     let N : Ideal (R ⧸ I') := I.map (Ideal.Quotient.mk I')
-    have hN : N.IsLocallyNilpotent :=
+    have hN : (Stacks.Ideal.IsLocallyNilpotent N) :=
       isLocallyNilpotent_map_mk_of_isTopologicallyNilpotent I I' hI'.1 hI.2
     let fAlg : MvPolynomial (Fin r) (R ⧸ I') →ₐ[R ⧸ I'] S ⧸ Ideal.closure (I'.map φ) :=
       MvPolynomial.aeval (fun i ↦ Ideal.Quotient.mk (Ideal.closure (I'.map φ)) (b i))
@@ -269,14 +270,14 @@ theorem isTopologicallyOfFiniteType_of_finiteTypeModuloEveryWeakIdeal'
       exact closure_minimal (SetLike.coe_subset_coe.mpr le_sup_right)
         ((Ideal.closure (I'.map φ) ⊔ I.map φ : Ideal S).toAddSubgroup.isClosed_of_isOpen hopen)
     -- surjectivity of `(R ⧸ I')[x] → S ⧸ J(I')` modulo the extended ideal
-    have hext : _root_.extendedIdeal N (S ⧸ Ideal.closure (I'.map φ)) =
+    have hext : extendedIdeal N (S ⧸ Ideal.closure (I'.map φ)) =
         (I.map φ).map (Ideal.Quotient.mk (Ideal.closure (I'.map φ))) := by
       change Ideal.map (algebraMap (R ⧸ I') (S ⧸ Ideal.closure (I'.map φ)))
         (I.map (Ideal.Quotient.mk I')) = _
       rw [Ideal.map_map, Ideal.map_map]
       congr 1
     have hmod : Function.Surjective
-        ((Ideal.Quotient.mk (_root_.extendedIdeal N (S ⧸ Ideal.closure (I'.map φ)))).comp
+        ((Ideal.Quotient.mk (extendedIdeal N (S ⧸ Ideal.closure (I'.map φ)))).comp
           fAlg.toRingHom) := by
       intro z
       obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -596,7 +597,7 @@ theorem finiteTypeModuloEveryWeakIdeal_to_topologicallyOfFiniteType
           rw [Ideal.map_map]
           congr 1]
         exact hdiag.2.2.1 m
-      have hNnil : N.IsLocallyNilpotent :=
+      have hNnil : (Stacks.Ideal.IsLocallyNilpotent N) :=
         isLocallyNilpotent_map_mk_of_isTopologicallyNilpotent (J m) (J (m + 1))
           (hJ.1 (m + 1)).1 (hJ.1 m).2
       have hqSsurj : Function.Surjective qS := by
@@ -713,3 +714,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -35,10 +35,11 @@ checked on a pure tensor through `DifferentialGraded.Bimodule.tensorObj_hom_ext`
   product with a differential graded bimodule.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -113,3 +114,4 @@ def baseBimoduleAbsBalanceNatIso (M : DifferentialGradedModule.{u, u, u} B) :
 end Dualizing
 
 end
+end Stacks

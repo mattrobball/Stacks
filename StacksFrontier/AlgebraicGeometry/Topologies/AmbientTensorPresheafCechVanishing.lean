@@ -93,15 +93,17 @@ is not undone but absent.
 * [Stacks Project, Tag 03OZ](https://stacks.math.columbia.edu/tag/03OZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology Stacks.CechSite Stacks.Descent
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology Stacks.CechSite Stacks.Descent
+open scoped _root_.AlgebraicGeometry
 
 universe m u v' u'
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- **The two functors `Over (Over.mk g) ⥤ Over X` agree, for an endomorphism `g` of `X` equal
 to the identity.**  `CategoryTheory.Over.post` of the slice projection sends an object `V` of the
@@ -137,12 +139,12 @@ namespace AlgebraicGeometry
 /-- An object of `Over X` presented as `CategoryTheory.Over.mk` has affine total space when its
 source does.  Instance search does not unfold `CategoryTheory.Over.mk`, so the bridge is
 named. -/
-public instance isAffine_left_mk {Y X : Scheme.{u}} (f : Y ⟶ X) [IsAffine Y] :
-    IsAffine (Over.mk f).left :=
-  ‹IsAffine Y›
+public instance isAffine_left_mk {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsAffine Y] :
+    AlgebraicGeometry.IsAffine (Over.mk f).left :=
+  ‹AlgebraicGeometry.IsAffine Y›
 
-variable (X : Scheme.{u}) [IsAffine X] (M : Type m) [AddCommGroup M]
-  [Module (Scheme.Γ.obj (op X) : Type u) M] {g : X ⟶ X}
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] (M : Type m) [AddCommGroup M]
+  [Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M] {g : X ⟶ X}
 
 /-- **[Stacks, Tag 03FJ] for the coefficient presheaf `Γ(-, 𝒪) ⊗_R M` of a bare module, at a
 one-member covering of the terminal object of `Over X` by an affine object.**
@@ -156,7 +158,7 @@ is the identity, `harrow` is
 `AlgebraicGeometry.gammaAlgIsoOverAffineAlgΓ` across
 `CategoryTheory.Over.postForgetIsoForgetMk`. -/
 public theorem isZero_cechCohomology_singleton_succ_overTensorPresheaf (hg : g = 𝟙 X)
-    {W : Over X} (f : W ⟶ Over.mk g) [IsAffine W.left]
+    {W : Over X} (f : W ⟶ Over.mk g) [AlgebraicGeometry.IsAffine W.left]
     (hff : letI : Algebra (Γ(X, ⊤) : Type u) (Γ(W.left, ⊤) : Type u) :=
         f.left.appTop.hom.toAlgebra
       Module.FaithfullyFlat (Γ(X, ⊤) : Type u) (Γ(W.left, ⊤) : Type u))
@@ -164,9 +166,9 @@ public theorem isZero_cechCohomology_singleton_succ_overTensorPresheaf (hg : g =
     IsZero (cechCohomology (PreZeroHypercover.singleton.{max u m} f)
       (overTensorPresheaf X M) (p + 1)) := by
   let : Module (Γ(X, ⊤) : Type u) M :=
-    inferInstanceAs (Module (Scheme.Γ.obj (op X) : Type u) M)
+    inferInstanceAs (Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M)
   let : Module (Γ((Over.mk g).left, ⊤) : Type u) M :=
-    inferInstanceAs (Module (Scheme.Γ.obj (op X) : Type u) M)
+    inferInstanceAs (Module (AlgebraicGeometry.Scheme.Γ.obj (op X) : Type u) M)
   let := overAffineSliceAlgebra (Over.mk g) f
   let : Module.FaithfullyFlat (Γ((Over.mk g).left, ⊤) : Type u)
       (Γ(W.left, ⊤) : Type u) := hff
@@ -179,7 +181,7 @@ public theorem isZero_cechCohomology_singleton_succ_overTensorPresheaf (hg : g =
     ((overAffineAlgΓ (Over.mk g)).leftOp ⋙
       amitsurCoefficients.{u, u, m} (Γ(X, ⊤) : Type u) M)
     (Functor.isoWhiskerRight
-      (Functor.isoWhiskerRight (NatIso.op (Over.postForgetIsoForgetMk g hg))
+      (Functor.isoWhiskerRight (NatIso.op (CategoryTheory.Over.postForgetIsoForgetMk g hg))
           (overGammaAlg X) ≪≫
         gammaAlgIsoOverAffineAlgΓ (Over.mk g))
       (amitsurCoefficients.{u, u, m} (Γ(X, ⊤) : Type u) M ⋙
@@ -206,17 +208,18 @@ public theorem isZero_cechCohomology_succ_overTensorPresheaf (hg : g = 𝟙 X)
     IsZero (cechCohomology E (overTensorPresheaf X M) p) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp).symm⟩
   have hfin : Finite E.I₀ := h.finite_index
-  have haff : IsAffine (∐ E.X).left := h.isAffine_left_sigmaObj τ X E
-  have hone : IsZero (cechCohomology (PreZeroHypercover.singleton.{max u m} (Sigma.desc E.f))
+  have haff : AlgebraicGeometry.IsAffine (∐ E.X).left := h.isAffine_left_sigmaObj τ X E
+  have hone : IsZero (cechCohomology (PreZeroHypercover.singleton.{max u m} (Limits.Sigma.desc E.f))
       (overTensorPresheaf X M) (q + 1)) :=
-    isZero_cechCohomology_singleton_succ_overTensorPresheaf X M hg (Sigma.desc E.f)
+    isZero_cechCohomology_singleton_succ_overTensorPresheaf X M hg (Limits.Sigma.desc E.f)
       (h.faithfullyFlat_left_sigmaDesc τ X E) q
   have := isIso_cechComplexMap_coproductRefinement_overTensorPresheaf X M E
   exact hone.of_iso ((HomologicalComplex.homologyFunctor AddCommGrpCat.{max u m}
     (ComplexShape.up ℕ) (q + 1)).mapIso (asIso (cechComplexMap E
-      (PreZeroHypercover.singleton.{max u m} (Sigma.desc E.f)) (coproductRefinement E)
+      (PreZeroHypercover.singleton.{max u m} (Limits.Sigma.desc E.f)) (coproductRefinement E)
       (overTensorPresheaf X M)))).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

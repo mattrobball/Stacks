@@ -170,7 +170,7 @@ private def pbCover : pullback (f ≫ U.ι) g ⟶ pullback g U.ι :=
     simp only [Category.assoc, pullback.condition])
 
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 /-- At a boundary point of `X'` lying over a boundary point of `X`, every field factor of the
 generic fibre of the pulled-back cover is unramified, resp. tamely ramified, over the local ring
 of `X'` as soon as every field factor downstairs is. -/
@@ -276,7 +276,7 @@ private lemma key [IsFinite f] [Etale f]
   let : Algebra (X.residueField ((f ≫ U.ι) yy)) (Y.residueField yy) :=
     ((f ≫ U.ι).residueFieldMap yy).hom.toAlgebra
   have : Module.Finite (X.residueField ((f ≫ U.ι) yy)) (Y.residueField yy) :=
-    residueField_finite_of_locallyQuasiFinite (f ≫ U.ι) yy
+    AlgebraicGeometry.residueField_finite_of_locallyQuasiFinite (f ≫ U.ι) yy
   have : Algebra.IsSeparable (X.residueField ((f ≫ U.ι) yy)) (Y.residueField yy) := inferInstance
   let : Algebra (X.presheaf.stalk (g xi')) (Y.residueField yy) :=
     (stalkToResidueField (g xi') hspec ≫ (f ≫ U.ι).residueFieldMap yy).hom.toAlgebra
@@ -489,10 +489,10 @@ private lemma key [IsFinite f] [Etale f]
         IsScalarTower.algebraMap_apply (X'.presheaf.stalk xi') K' L']
       exact (eps.symm.commutes _).symm
   refine ⟨fun hun => ?_, fun htm => ?_⟩
-  · exact (isUnramifiedWithRespectTo_of_tower_and_exists_isGalois_and_common_extension
+  · exact (Stacks.IsDiscreteValuationRing.isUnramifiedWithRespectTo_of_tower_and_exists_isGalois_and_common_extension
       (X'.presheaf.stalk xi') K').1 L' (E i)
       (hEunr (hun (X.residueField ((f ≫ U.ι) yy)) (Y.residueField yy) hFF0) i)
-  · exact isTamelyRamified_of_isTamelyRamified_tower (X'.presheaf.stalk xi') K' L' (E i)
+  · exact Stacks.IsDiscreteValuationRing.isTamelyRamified_of_isTamelyRamified_tower (X'.presheaf.stalk xi') K' L' (E i)
       (hEtame (htm (X.residueField ((f ≫ U.ι) yy)) (Y.residueField yy) hFF0) i)
 
 end Key

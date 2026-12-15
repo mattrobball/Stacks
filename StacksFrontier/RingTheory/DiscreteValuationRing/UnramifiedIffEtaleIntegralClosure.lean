@@ -22,9 +22,11 @@ unramified algebra of finite presentation is étale.
 * [Stacks Project, Tag 09E9](https://stacks.math.columbia.edu/tag/09E9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 universe u v w
 
@@ -72,3 +74,4 @@ theorem isUnramifiedWithRespectTo_iff_etale_integralClosure
 end IsDiscreteValuationRing
 
 end
+end Stacks

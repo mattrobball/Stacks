@@ -59,6 +59,7 @@ differential graded category, and `DGCategory.compToK` is the identity on object
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -119,8 +120,9 @@ noncomputable def compToKCommShift (Sh : ℤ → DGFunctor A A) [HasShift A.Comp
 end DGCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -239,3 +241,4 @@ instance quotientCompComparisonIso_natTrans_commShift :
     (cochainToComplexFunctor B ⋙ DGCategory.compToK (dgCategory B)) _).hom ℤ)
 
 end CochainComplex
+end Stacks

@@ -68,28 +68,28 @@ variable (X : RingedSpace.{u, u}) {W Z : TopCat.{u}} (j : W ⟶ Z) (i : Z ⟶ X.
 `(W, (j ≫ i)^{-1}𝒪_X) ⟶ (Z, i^{-1}𝒪_X)`** over `j`. Its structure datum is the unit of the
 inverse-image/direct-image adjunction for `j` at `i^{-1}𝒪_X`, followed by the direct image of the
 identification `(j ≫ i)^{-1}𝒪_X ≅ j^{-1}(i^{-1}𝒪_X)` of [Stacks, Tag 008I]. -/
-def inverseImageCompMap : inverseImage X (j ≫ i) ⟶ inverseImage X i :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompMap : Stacks.AlgebraicGeometry.RingedSpace.inverseImage X (j ≫ i) ⟶ Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i :=
   InducedCategory.homMk
     { base := j
       c := ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).unit.app
               ((TopCat.Sheaf.pullback CommRingCat.{u} i).obj X.sheaf) ≫
             (TopCat.Sheaf.pushforward CommRingCat.{u} j).map
-              ((sheafPullbackCompIso j i CommRingCat.{u}).inv.app X.sheaf)).hom }
+              ((Stacks.sheafPullbackCompIso j i CommRingCat.{u}).inv.app X.sheaf)).hom }
 
 /-- The underlying continuous map of `inverseImageCompMap X j i` is `j`. -/
 @[simp]
-theorem inverseImageCompMap_base : (inverseImageCompMap X j i).hom.base = j := rfl
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompMap_base : (Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompMap X j i).hom.base = j := rfl
 
 /-- The structure datum of `inverseImageCompMap X j i` is the unit of the
 inverse-image/direct-image adjunction for `j` at `i^{-1}𝒪_X`, followed by the direct image of the
 inverse of `sheafPullbackCompIso j i` at `𝒪_X`. -/
 @[simp]
-theorem inverseImageCompMap_c :
-    (inverseImageCompMap X j i).hom.c =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompMap_c :
+    (Stacks.AlgebraicGeometry.RingedSpace.inverseImageCompMap X j i).hom.c =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).unit.app
             ((TopCat.Sheaf.pullback CommRingCat.{u} i).obj X.sheaf) ≫
           (TopCat.Sheaf.pushforward CommRingCat.{u} j).map
-            ((sheafPullbackCompIso j i CommRingCat.{u}).inv.app X.sheaf)).hom :=
+            ((Stacks.sheafPullbackCompIso j i CommRingCat.{u}).inv.app X.sheaf)).hom :=
   rfl
 
 end AlgebraicGeometry.RingedSpace

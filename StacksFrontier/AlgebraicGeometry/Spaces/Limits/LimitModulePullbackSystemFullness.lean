@@ -35,15 +35,17 @@ comparisons `AlgebraicGeometry.Space.modulePullbackTriangle` of the pullback sys
 * [Stacks Project, Tag 0GV2](https://stacks.math.columbia.edu/tag/0GV2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local irreducible] modulePullback modulePullbackTriangle
 
@@ -58,7 +60,7 @@ variable (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj i))
 stages: a morphism between the inverse images to the limit of two finitely presented modules on a
 stage `k` is, through the comparison of iterated inverse images, the inverse image of a morphism
 between their inverse images to a later stage `j`. -/
-theorem limitModulePullbackSystem_fullness (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem limitModulePullbackSystem_fullness (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hqs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) :
     (limitModulePullbackSystem B S hS D hSize hHomSize hD hAffine).Fullness := by
@@ -70,3 +72,4 @@ theorem limitModulePullbackSystem_fullness (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

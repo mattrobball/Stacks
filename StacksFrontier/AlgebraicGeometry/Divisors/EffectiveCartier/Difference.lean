@@ -61,15 +61,17 @@ cover, and finite generation on an affine open descends from a cover by
 * [Stacks Project, Tag 02ON](https://stacks.math.columbia.edu/tag/02ON)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Opens `V x ∋ x` indexed by the points of `X` cover `X`. -/
 private theorem iSup_eq_top_of_mem {V : X → X.Opens} (h : ∀ x, x ∈ V x) : ⨆ x, V x = ⊤ :=
@@ -99,14 +101,14 @@ there is an affine open on which both of two effective Cartier divisors are cut 
 nonzerodivisor. -/
 theorem exists_affineOpen_ideal_eq_span_pair (D D' : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hD' : IsEffectiveCartierDivisor D') (x : X) :
-    ∃ (U : X.Opens) (hU : IsAffineOpen U), x ∈ U ∧ ∃ a b : Γ(X, U),
+    ∃ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U), x ∈ U ∧ ∃ a b : Γ(X, U),
       IsRegular a ∧ IsRegular b ∧ D.ideal ⟨U, hU⟩ = Ideal.span {a} ∧
         D'.ideal ⟨U, hU⟩ = Ideal.span {b} := by
   obtain ⟨U, hU, hxU, a, ha, hDa⟩ :=
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D hD x
   obtain ⟨V, hV, hxV, b, hb, hDb⟩ :=
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D' hD' x
-  obtain ⟨a₀, b₀, hab, hxW⟩ := exists_basicOpen_le_affine_inter hU hV x ⟨hxU, hxV⟩
+  obtain ⟨a₀, b₀, hab, hxW⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hU hV x ⟨hxU, hxV⟩
   set W : X.affineOpens := X.affineBasicOpen (U := ⟨U, hU⟩) a₀ with hW
   have hWU : W ≤ (⟨U, hU⟩ : X.affineOpens) := X.affineBasicOpen_le (V := ⟨U, hU⟩) a₀
   have hWV : W ≤ (⟨V, hV⟩ : X.affineOpens) :=
@@ -143,8 +145,8 @@ theorem exists_isEffectiveCartierDivisor_mul_eq_of_le (D D' : X.IdealSheafData)
     ∃ E : X.IdealSheafData, IsEffectiveCartierDivisor E ∧ D' = D * E := by
   classical
   have hfg := fg_ideal_of_isEffectiveCartierDivisor D hD
-  set E : X.IdealSheafData := D'.colon D hfg with hE
-  have chart : ∀ x : X, ∃ (U : X.Opens) (hU : IsAffineOpen U), x ∈ U ∧ ∃ c : Γ(X, U),
+  set E : X.IdealSheafData := (Scheme.IdealSheafData.colon D' D hfg) with hE
+  have chart : ∀ x : X, ∃ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U), x ∈ U ∧ ∃ c : Γ(X, U),
       IsRegular c ∧ E.ideal ⟨U, hU⟩ = Ideal.span {c} ∧
         D'.ideal ⟨U, hU⟩ ≤ D.ideal ⟨U, hU⟩ * E.ideal ⟨U, hU⟩ := by
     intro x
@@ -161,7 +163,7 @@ theorem exists_isEffectiveCartierDivisor_mul_eq_of_le (D D' : X.IdealSheafData)
   refine ⟨E, ?_, le_antisymm ?_ ?_⟩
   · exact isEffectiveCartierDivisor_of_forall_exists_affineOpen E
       fun x => ⟨U x, hU x, hxU x, c x, hc x, hEU x⟩
-  · refine Scheme.IdealSheafData.le_of_iSup_eq_top (fun x : X => ⟨U x, hU x⟩) ?_ hmul
+  · refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top (fun x : X => ⟨U x, hU x⟩) ?_ hmul
     exact iSup_eq_top_of_mem hxU
   · exact Scheme.IdealSheafData.mul_colon_le D' D hfg
 
@@ -170,7 +172,7 @@ theorem exists_isEffectiveCartierDivisor_mul_eq_of_le (D D' : X.IdealSheafData)
 /-- The product of a principal ideal with the quotient of an ideal contained in it recovers that
 ideal: `(b) · (I : (b)) = I` whenever `I ≤ (b)`. No regularity of `b` is needed, since every
 element of `I` is `b` times an element of the colon ideal. -/
-theorem _root_.Ideal.span_singleton_mul_colon_eq {A : Type u} [CommRing A] (I : Ideal A) (b : A)
+theorem _root_.Stacks.Ideal.span_singleton_mul_colon_eq {A : Type u} [CommRing A] (I : Ideal A) (b : A)
     (h : I ≤ Ideal.span {b}) :
     Ideal.span {b} * I.colon ((Ideal.span {b} : Ideal A) : Set A) = I := by
   rw [Ideal.colon_span]
@@ -187,10 +189,10 @@ For `Z ≤ D` with `D` an effective Cartier divisor, `Z = D · (Z : D)`. Unlike 
 smaller ideal sheaf `Z` is arbitrary, so `Z : D` need not be an effective Cartier divisor. -/
 theorem mul_colon_eq_of_isEffectiveCartierDivisor (D Z : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hZD : Z ≤ D) :
-    D * Z.colon D (fg_ideal_of_isEffectiveCartierDivisor D hD) = Z := by
+    D * (Scheme.IdealSheafData.colon Z) D (fg_ideal_of_isEffectiveCartierDivisor D hD) = Z := by
   choose U hU hxU b _ hgen using
     fun x : X => exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D hD x
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun x : X => (⟨U x, hU x⟩ : X.affineOpens)) ?_ fun x => ?_
   · exact iSup_eq_top_of_mem hxU
   · change D.ideal ⟨U x, hU x⟩ *
@@ -207,3 +209,4 @@ theorem exists_mul_eq_of_le_of_isEffectiveCartierDivisor (D Z : X.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

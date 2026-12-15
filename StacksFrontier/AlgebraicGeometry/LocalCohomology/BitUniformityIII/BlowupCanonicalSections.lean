@@ -137,7 +137,7 @@ theorem linear_rightDerived_blowupΓmod (i : ℕ) :
   let : Linear A (_root_.SheafOfModules.{u} (blowupScheme I).ringCatSheaf) :=
     Stacks.Blowup.blowUpModulesLinear I
   let : (blowupΓmod I).Linear A := linear_blowupΓmod I
-  exact Functor.linear_rightDerived _ i
+  exact CategoryTheory.Functor.linear_rightDerived _ i
 
 /-- **`N ↦ Hⁱ(X, 𝒪_X(q) ⊗ p^*Ñ)` is an `A`-linear functor `Mod(A) ⥤ Mod(A)`.** -/
 theorem linear_twistedPullbackCohomologyFunctor (i : ℕ) (q : ℤ) :

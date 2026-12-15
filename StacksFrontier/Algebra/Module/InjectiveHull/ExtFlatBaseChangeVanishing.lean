@@ -51,6 +51,7 @@ The private lemmas `subsingleton_ext_succ` and `exists_comp_mk₀` isolate the p
 content and are stated for an arbitrary abelian category.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -59,6 +60,7 @@ open scoped TensorProduct
 universe u
 
 namespace Module.subsingleton_ext_baseChange_of_injective
+open scoped _root_.Module
 
 section Homological
 
@@ -214,3 +216,4 @@ public theorem Module.subsingleton_ext_baseChange_of_injective
   Module.subsingleton_ext_baseChange_of_injective.aux E q N
 
 end
+end Stacks

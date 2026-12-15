@@ -29,24 +29,26 @@ thickening `g⁻¹(Y₀) ⊆ Xₙ` (`AlgebraicGeometry.Space.firstOrderAlgebraEx
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
 
 /-- The conormal module of `g⁻¹(Y₀) ⊆ Xₙ`, restricted to `X₀` along `X₀ ≅ g⁻¹(Y₀)`. -/
 abbrev towerExtensionIdeal (n : ℕ) :
@@ -176,3 +178,4 @@ end RingSystem
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

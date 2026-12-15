@@ -64,9 +64,10 @@ implicit arguments at a transparency that does not unfold a plain `def`.
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -280,3 +281,4 @@ lemma cancelSndUnitIso_hom_app_isHomLift
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

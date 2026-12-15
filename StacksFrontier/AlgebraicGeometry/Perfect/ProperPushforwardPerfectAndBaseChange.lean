@@ -54,9 +54,10 @@ concludes by [Stacks, Tag 0DJ9].
 * [Stacks Project, Tag 0DJ9](https://stacks.math.columbia.edu/tag/0DJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex)
@@ -64,6 +65,7 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackCo
 universe u
 
 namespace AlgebraicGeometry.ProperFlatBaseChange
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,12 +89,12 @@ perfect, Rf_*E is perfect and the canonical map Lg^*Rf_*E --> Rf'_*L(g')^*E of T
 isomorphism for every cartesian square; (2) for G of finite presentation and flat over S, Rf_*G \
 is perfect and the canonical map Lg^*Rf_*G --> Rf'_*(g')^*G is an isomorphism for every \
 cartesian square"]
-theorem isPerfect_derivedPushforward_and_isIso_baseChange_of_isProper {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f) :
-    (Flat f → ∀ E : DerivedCategory X.Modules, RingedSpace.IsPerfect (X := X.toRingedSpace) E →
+theorem isPerfect_derivedPushforward_and_isIso_baseChange_of_isProper {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f) :
+    (AlgebraicGeometry.Flat f → ∀ E : DerivedCategory X.Modules, RingedSpace.IsPerfect (X := X.toRingedSpace) E →
       RingedSpace.IsPerfect (X := S.toRingedSpace)
           ((derivedPushforward f.toLRSHom.toShHom).obj E) ∧
-        ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+        ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
           (hsq : IsPullback g' f' f g),
           IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
             g.toLRSHom.toShHom (comp_toShHom_of_comm hsq.w) E)) ∧
@@ -100,15 +102,15 @@ theorem isPerfect_derivedPushforward_and_isIso_baseChange_of_isProper {X S : Sch
       RingedSpace.IsPerfect (X := S.toRingedSpace)
           ((derivedPushforward f.toLRSHom.toShHom).obj
             (DerivedCategory.Q.obj (singleDegreeComplex G))) ∧
-        ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+        ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
           (hsq : IsPullback g' f' f g),
           IsIso (derivedBaseChangeComp f g f' g' hsq.w
             (DerivedCategory.Q.obj (singleDegreeComplex G))
             (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj
               (singleDegreeComplex G)))
             ((derivedPullbackNatTrans g'.toLRSHom.toShHom).app (singleDegreeComplex G)))) := by
-  have : QuasiCompact f := hf.quasiCompact
-  have : QuasiSeparated f := hf.quasiSeparated
+  have : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hf.quasiSeparated
   refine ⟨fun hflat E hE =>
     isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat f hf hproper hflat E hE,
     fun G hfp hflat => ⟨?_, fun g f' g' hsq => ?_⟩⟩
@@ -122,3 +124,4 @@ theorem isPerfect_derivedPushforward_and_isIso_baseChange_of_isProper {X S : Sch
 end AlgebraicGeometry.ProperFlatBaseChange
 
 end
+end Stacks

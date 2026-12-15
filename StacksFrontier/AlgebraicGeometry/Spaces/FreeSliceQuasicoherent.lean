@@ -100,19 +100,21 @@ conditional on the sheaf condition of Stacks 03DT.
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -144,7 +146,7 @@ Descent, Proposition 03DX(2) that is proved in this tree); quasi-coherence passe
 `Stacks.SheafOfModules.isQuasicoherent_over`; and the restriction to the slice is the free module
 of the slice by `AlgebraicGeometry.Space.SmallEtale.freeSliceIso`. -/
 theorem isQuasicoherentOnSite_free_slice (I : Type u) :
-    (SheafOfModules.free (R := sliceRingSheaf B S hS F hF Y) I).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.free (R := sliceRingSheaf B S hS F hF Y) I)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (freeSliceIso B S hS F hF Y I).symm
     (Stacks.SheafOfModules.isQuasicoherent_over _
       (isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
@@ -169,7 +171,7 @@ theorem exists_quasicoherent_sliceAssociatedModule_iso
       Presheaf.IsSheaf ((topology B S hS F).over Y)
         (Stacks.Sites.associatedPresheaf (chartScheme Y) M
           (sliceToOver B S hS F Y))) :
-    ∃ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), N.IsQuasicoherentOnSite ∧
+    ∃ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite N) ∧
       ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
         (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
           (Stacks.Sites.associatedPresheaf (chartScheme Y) M
@@ -181,3 +183,4 @@ theorem exists_quasicoherent_sliceAssociatedModule_iso
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

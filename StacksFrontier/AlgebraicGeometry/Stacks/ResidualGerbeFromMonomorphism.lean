@@ -88,15 +88,17 @@ factorization 2-isomorphism `AlgebraicGeometry.Stack.AlgebraicStacks.toEssImageB
 * [Stacks Project, Tag 06MX](https://stacks.math.columbia.edu/tag/06MX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The factorization of a fully faithful 1-morphism through its essential image.** A
 1-morphism `f` of algebraic stacks over `S` whose underlying functor is full and faithful factors
@@ -111,15 +113,15 @@ produce; the factorizing 1-morphism is
 `AlgebraicGeometry.Stack.AlgebraicStacks.toEssImageBasedSquareIso`. -/
 theorem exists_isEquivalence_to_essImage_of_full_of_faithful
     {𝒵 𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒵 ⟶ 𝒳)
-    (hfull : (CatFiberedInGroupoids.homFunctor f.hom).Full)
-    (hfaithful : (CatFiberedInGroupoids.homFunctor f.hom).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full)
+    (hfaithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful)
     (hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor f.hom).essImage)) :
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage)) :
     ∃ g : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳
-        (CatFiberedInGroupoids.homFunctor f.hom).essImage hP,
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor g.hom) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage hP,
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ∧
         Nonempty (g ≫ fullSubcategoryInclusion 𝒳
-          (CatFiberedInGroupoids.homFunctor f.hom).essImage hP ≅ f) :=
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage hP ≅ f) :=
   ⟨Bicategory.InducedBicategory.mkHom
       (Bicategory.InducedBicategory.mkHom (AlgebraicStacks.toEssImageBased f)),
     isEquivalence_toEssImageBased_of_full_of_faithful B S hS f hfull hfaithful,
@@ -144,8 +146,8 @@ because the factorization 2-commutes and the image of `|f|` is `{x}`. This is th
 **Stacks 06MX**, which only uses of its monomorphism that it is fully faithful. -/
 theorem exists_isResidualGerbeAt_of_full_of_faithful
     (𝒳 𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒳)
-    (hfull : (CatFiberedInGroupoids.homFunctor f.hom).Full)
-    (hfaith : (CatFiberedInGroupoids.homFunctor f.hom).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full)
+    (hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful)
     (h𝒵 : HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒵)
     (x : AlgebraicStacks.points B S hS 𝒳)
     (himg : Set.range (AlgebraicStacks.pointsMap B S hS f) = {x}) :
@@ -153,7 +155,7 @@ theorem exists_isResidualGerbeAt_of_full_of_faithful
       (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)),
       IsResidualGerbeAt B S hS 𝒳 x P ∧
         ∃ g : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳 P hP,
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor g.hom) ∧
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ∧
             Nonempty (g ≫ fullSubcategoryInclusion 𝒳 P hP ≅ f) := by
   classical
   have hequiv : Functor.IsEquivalence (AlgebraicStacks.toEssImageBased f).toFunctor :=
@@ -161,25 +163,25 @@ theorem exists_isResidualGerbeAt_of_full_of_faithful
   obtain ⟨e, -⟩ := exists_basedEquivalence_functor_eq B S hS 𝒵.val
     (AlgebraicStacks.essImageFibered f) (AlgebraicStacks.toEssImageBased f) hequiv
   have hP : IsAlgebraicStack.{u, w} B S hS
-      (fullSubcategoryBased 𝒳 (CatFiberedInGroupoids.homFunctor f.hom).essImage) :=
+      (fullSubcategoryBased 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage) :=
     (isAlgebraicStack_iff_of_equivalence B S hS e).mp 𝒵.property
   obtain ⟨g, hge, ⟨α⟩⟩ :=
     exists_isEquivalence_to_essImage_of_full_of_faithful B S hS f hfull hfaith hP
   have hcov : HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS
       (fullSubcategoryAlgebraicStack 𝒳
-        (CatFiberedInGroupoids.homFunctor f.hom).essImage hP) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage hP) :=
     hasLocallyOfFinitePresentationFlatFieldSpectrumCover_of_isEquivalenceFunctor B S hS g hge h𝒵
   obtain ⟨⟨hred, -, hsub⟩, hnoeth⟩ :=
     isReducedLocallyNoetherianWithUniquePoint_of_locallyOfFinitePresentation B S hS
       (fullSubcategoryAlgebraicStack 𝒳
-        (CatFiberedInGroupoids.homFunctor f.hom).essImage hP) hcov
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage hP) hcov
   obtain ⟨z₀, hz₀⟩ := himg.ge (Set.mem_singleton x)
-  refine ⟨(CatFiberedInGroupoids.homFunctor f.hom).essImage, hP,
+  refine ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage, hP,
     ⟨inferInstance, hP, hred, hnoeth, AlgebraicStacks.pointsMap B S hS g z₀,
       fun z' => hsub.allEq z' _, ?_⟩, g, hge, ⟨α⟩⟩
   have hpm : AlgebraicStacks.pointsMap B S hS
       (g ≫ fullSubcategoryInclusion 𝒳
-        (CatFiberedInGroupoids.homFunctor f.hom).essImage hP) =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).essImage hP) =
       AlgebraicStacks.pointsMap B S hS f :=
     AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS α.hom
   rw [AlgebraicStacks.pointsMap_comp] at hpm
@@ -217,7 +219,7 @@ theorem exists_isResidualGerbeAt_of_isMonomorphism
       (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)),
       IsResidualGerbeAt B S hS 𝒳 x P ∧
         ∃ g : 𝒵 ⟶ fullSubcategoryAlgebraicStack 𝒳 P hP,
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor g.hom) ∧
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) ∧
             Nonempty (g ≫ fullSubcategoryInclusion 𝒳 P hP ≅ f) := by
   obtain ⟨hfull, hfaith⟩ := full_and_faithful_homFunctor_of_mono_representingMaps B S hS f.hom
     hf.1 fun U z hz H hH he => (Space.mono_hom_iff_mono B S hS _).2 (hf.2 U z hz H hH he)
@@ -244,3 +246,4 @@ theorem hasSingletonPointMonomorphism_of_isMonomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

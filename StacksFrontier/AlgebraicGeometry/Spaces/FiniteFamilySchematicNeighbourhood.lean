@@ -49,29 +49,31 @@ of the proof of Stacks 0ADD in Stacks 0ADE, for an abstract finite family.
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `c : C ⟶ W` be a closed immersion with `W` affine, `φ : C ⟶ D` any morphism and
 `f ∈ Γ(D)`. Then some `f' ∈ Γ(W)` cuts out on `C` the basic open cut out by `φ^♯ f`. -/
-theorem exists_preimage_basicOpen_eq_of_isClosedImmersion {C W D : Scheme.{u}} [IsAffine W]
-    (c : C ⟶ W) [IsClosedImmersion c] (φ : C ⟶ D) (f : Γ(D, ⊤)) :
+theorem exists_preimage_basicOpen_eq_of_isClosedImmersion {C W D : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
+    (c : C ⟶ W) [AlgebraicGeometry.IsClosedImmersion c] (φ : C ⟶ D) (f : Γ(D, ⊤)) :
     ∃ f' : Γ(W, ⊤), c ⁻¹ᵁ W.basicOpen f' = φ ⁻¹ᵁ D.basicOpen f := by
-  obtain ⟨f', hf'⟩ := c.app_surjective ⊤ (isAffineOpen_top W) (φ.appTop f)
+  obtain ⟨f', hf'⟩ := c.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top W) (φ.appTop f)
   refine ⟨f', ?_⟩
-  rw [Scheme.preimage_basicOpen_top, Scheme.preimage_basicOpen_top]
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   exact congrArg C.basicOpen hf'
 
 /-- In a scheme, a proper generalization `t` of a point `u` whose local ring has dimension at most
 one is a generic point. -/
-theorem mem_genericPoints_of_lt_of_ringKrullDim_stalk_le_one {X : Scheme.{u}} {u t : X}
+theorem mem_genericPoints_of_lt_of_ringKrullDim_stalk_le_one {X : AlgebraicGeometry.Scheme.{u}} {u t : X}
     (h : u < t) (hu : ringKrullDim (X.presheaf.stalk u) ≤ 1) : t ∈ genericPoints X := by
-  rw [ringKrullDim_stalk_eq_coheight] at hu
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hu
   have hu' : Order.coheight u ≤ 1 := by exact_mod_cast hu
   have hle := (Order.coheight_add_one_le h).trans hu'
   have h0 : Order.coheight t = 0 := by
@@ -87,17 +89,18 @@ theorem mem_genericPoints_of_lt_of_ringKrullDim_stalk_le_one {X : Scheme.{u}} {u
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `α : h_T ⟶ X'` be an open immersion of presheaves out of a scheme `T` of the site and let
 `V ⊆ T` be an affine open. The image of `V` is an open subspace of `X'` which is an affine
 algebraic space, whose points are the images of the points of `T` lying in `V`. -/
 theorem exists_isOpenSubspace_isAffineSpace_of_isAffineOpen {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : BigFppfOver B S hS} (α : yoneda.obj T ⟶ X') (hα : IsOpenImmersion B S hS α)
-    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : IsAffineOpen V) :
+    (V : ((BigFppfOver.toScheme B S hS).obj T).Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∃ G : Subfunctor X', IsOpenSubspace B S hS G ∧ IsAffineSpace B S hS G.toFunctor ∧
       Set.range (pointsMap B S hS G.toFunctor G.ι) =
         pointsMap B S hS _ α '' (pointsToScheme B S hS T ⁻¹' (V : Set _)) := by
@@ -119,11 +122,11 @@ theorem exists_isOpenSubspace_isAffineSpace_of_isAffineOpen {X' : (BigFppfOver B
     constructor
     · rintro ⟨w, rfl⟩
       have hmem : V.ι (pointsToScheme B S hS Vo w) ∈ Set.range V.ι := ⟨_, rfl⟩
-      rw [Scheme.Opens.range_ι] at hmem
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι] at hmem
       rwa [Set.mem_preimage, pointsToScheme_pointsMap_yoneda, hTjV]
     · intro hz
       obtain ⟨q, hq⟩ : pointsToScheme B S hS T z ∈ Set.range V.ι := by
-        rwa [Scheme.Opens.range_ι]
+        rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
       refine ⟨(pointsEquivScheme B S hS Vo).symm q, injective_pointsToScheme B S hS T ?_⟩
       rwa [pointsToScheme_pointsMap_yoneda, hTjV,
         show pointsToScheme B S hS Vo ((pointsEquivScheme B S hS Vo).symm q) = q from
@@ -180,7 +183,7 @@ theorem exists_isOpenSubspace_isAffineSpace_subset {X' : (BigFppfOver B S hS)ᵒ
     exact ⟨q, hPU hq, rfl⟩
   obtain ⟨r, hKr, hrU⟩ := exists_basicOpen_of_finite_subset hKfin ⟨Uo, hUoopen⟩ hKU
   obtain ⟨G, hG, hGaff, hGrange⟩ := exists_isOpenSubspace_isAffineSpace_of_isAffineOpen B S hS
-    α hα _ ((isAffineOpen_top _).basicOpen r)
+    α hα _ ((AlgebraicGeometry.isAffineOpen_top _).basicOpen r)
   refine ⟨G, hG, hGaff, ?_, ?_⟩
   · intro p hp
     obtain ⟨q, rfl⟩ : p ∈ Set.range (pointsMap B S hS _ α) := hαrange ▸ hPA hp
@@ -227,7 +230,7 @@ theorem exists_isOpenSubspace_isAffineSpace_of_isRepresentable_of_fibre
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hX' : IsAlgebraicSpace B S hS X')
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1)
     (g : X' ⟶ X) (hg : IsFinite B S hS g)
     (O : Subfunctor X') (hO : IsOpenSubspace B S hS O) (hOrep : O.toFunctor.IsRepresentable)
@@ -257,9 +260,9 @@ theorem exists_isOpenSubspace_isAffineSpace_of_isRepresentable_of_fibre
       (isLocallyOfFiniteType_of_isFinite B S hS hX' hX hg)
   have hTsep : ((BigFppfOver.toScheme B S hS).obj T).IsSeparated :=
     isSeparated_toScheme_obj_of_isSeparated B S hS B.contains_terminal T hsep (α ≫ g) hγsep
-  have hTnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
+  have hTnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj T)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) T (Iso.refl _)).1
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) T (Iso.refl _)).1
       (isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hTalg hX (α ≫ g) hγlft hnoeth)
   set F := pointsMap B S hS _ (α ≫ g) ⁻¹' {x} with hFdef
   have hF : F.Finite := by
@@ -303,7 +306,7 @@ theorem localRingDimension_eq_zero_of_isClosedSubspace {X : (BigFppfOver B S hS)
   have sq : IsPullback a' (yoneda.map c) Zs.ι a := hZs.2.rep.isPullback a
   have hcci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map c) :=
     MorphismProperty.relative.property_snd hZs.2 a
-  have ha'et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha'et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a' :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq.flip ha
   obtain ⟨w, hw1, hw2⟩ := exists_point_of_isPullback_presheaf B S hS sq z
@@ -352,7 +355,7 @@ theorem exists_isOpenSubspace_isAffineSpace_preimage_basicOpen
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_hX' : IsAlgebraicSpace B S hS X')
     (g : X' ⟶ X) (Zs : Subfunctor X) (hZs : IsClosedSubspace B S hS Zs)
     (D₀ : Subfunctor Zs.toFunctor) (hD₀ : IsOpenSubspace B S hS D₀)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (eD : yoneda.obj T ≅ D₀.toFunctor)
     (V : Subfunctor X') (hV : IsOpenSubspace B S hS V) (hVaff : IsAffineSpace B S hS V.toFunctor)
     (hVZ : ∀ p ∈ Set.range (pointsMap B S hS V.toFunctor V.ι),
@@ -398,7 +401,7 @@ theorem exists_isOpenSubspace_isAffineSpace_preimage_basicOpen
   obtain ⟨f', hf'⟩ := exists_preimage_basicOpen_eq_of_isClosedImmersion
     ((BigFppfOver.toScheme B S hS).map c) ((BigFppfOver.toScheme B S hS).map φ) f
   obtain ⟨V', hV', hV'aff, hV'range⟩ := exists_isOpenSubspace_isAffineSpace_of_isAffineOpen B S hS
-    β hβ _ ((isAffineOpen_top _).basicOpen f')
+    β hβ _ ((AlgebraicGeometry.isAffineOpen_top _).basicOpen f')
   set δ := fun t => pointsMap B S hS _ (eD.hom ≫ D₀.ι ≫ Zs.ι)
     ((pointsEquivScheme B S hS T).symm t) with hδdef
   have hδinj : Function.Injective δ := by
@@ -448,14 +451,14 @@ theorem exists_isOpenSubspace_isAffineSpace_preimage_basicOpen
         rw [hβinj hwŵ] at hw
         have : pointsToScheme B S hS C q ∈ (BigFppfOver.toScheme B S hS).map c ⁻¹ᵁ
             ((BigFppfOver.toScheme B S hS).obj W).basicOpen f' := by
-          rwa [Scheme.Hom.mem_preimage, hcq]
+          rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, hcq]
         rwa [hf'] at this
       · intro h
         refine ⟨ŵ, ?_, rfl⟩
         have h' : pointsToScheme B S hS C q ∈ (BigFppfOver.toScheme B S hS).map c ⁻¹ᵁ
             ((BigFppfOver.toScheme B S hS).obj W).basicOpen f' := by
           rwa [hf']
-        rwa [Scheme.Hom.mem_preimage, hcq] at h'
+        rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, hcq] at h'
     rw [key, hgp]
     refine ⟨fun h => ⟨_, h, hδφ q⟩, ?_⟩
     rintro ⟨t, ht, htq⟩
@@ -476,7 +479,7 @@ morphisms whose images cover `|X|`, and let `W ⊆ X` be an open subspace whose 
 theorem isAffineSpace_of_forall_isAffineSpace_preimage {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {m : ℕ} (X' : Fin m → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX' : ∀ k, IsAlgebraicSpace B S hS (X' k)) (g : ∀ k, X' k ⟶ X)
     (hg : ∀ k, IsFinite B S hS (g k))
@@ -491,7 +494,7 @@ theorem isAffineSpace_of_forall_isAffineSpace_preimage {X : (BigFppfOver B S hS)
   let Y : Fin m → AlgebraicSpaces B S hS := fun k => ⟨(W.preimage (g k)).toFunctor, (hpre k).1⟩
   let f : ∀ k, Y k ⟶ Xw := fun k => ObjectProperty.homMk (W.fromPreimage (g k))
   have hsq : ∀ k, IsPullback (W.fromPreimage (g k)) (W.preimage (g k)).ι W.ι (g k) := fun k =>
-    Subfunctor.isPullback_preimage (g k) W
+    CategoryTheory.Subfunctor.isPullback_preimage (g k) W
   have hf : ∀ k, IsFinite B S hS (f k).hom := fun k =>
     isFinite_of_isPullback B S hS (hsq k).flip (hg k)
   have hsurj : ∀ w : points B S hS Xw.obj, ∃ k, ∃ y : points B S hS (Y k).obj,
@@ -513,7 +516,7 @@ theorem isAffineSpace_of_forall_isAffineSpace_preimage {X : (BigFppfOver B S hS)
     isAbsolutelySeparated_of_isSeparated B S hS B.contains_terminal hsep
       (isSeparated_of_mono W.ι inferInstance)
   have hWnoeth : HasEtaleLocalProperty B S hS W.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hW.1 hX W.ι
       (isLocallyOfFiniteType_of_isEtale B S hS hX (isEtale_of_isOpenImmersion B S hS hW.2)) hnoeth
   exact isAffineSpace_of_isFinite_of_forall_exists_pointsMap_eq B S hS B.contains_terminal Xw Y f
@@ -550,16 +553,16 @@ in `⨆ₖ |X'ₖ|`. Then `x` lies in an open subspace of `X` which is an affine
 theorem exists_isOpenSubspace_isRepresentable_of_finite_family
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1)
     {m : ℕ} (X' : Fin m → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX' : ∀ k, IsAlgebraicSpace B S hS (X' k)) (g : ∀ k, X' k ⟶ X)
     (hg : ∀ k, IsFinite B S hS (g k))
     (Y' : Fin m → BigFppfOver B S hS) (h : ∀ k, yoneda.obj (Y' k) ⟶ X' k)
-    (hhsurj : ∀ k, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hhsurj : ∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (h k))
     (hhflf : ∀ k, (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (h k))
     (Z : Set (points B S hS X)) (hZ : IsClosed Z)
     (hZ0 : ∀ z ∈ Z, localRingDimension B S hS z ≠ 0)
@@ -649,7 +652,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_finite_family
       obtain ⟨z, rfl⟩ := hxG₀
       refine ⟨pointsMap B S hS _ e₀.inv z, ?_⟩
       rw [hα₀def, ← pointsMap_comp_apply, Iso.inv_hom_id_assoc]
-    obtain ⟨A₀, hA₀, hyA₀, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨A₀, hA₀, hyA₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (x := pointsToScheme B S hS G₀.toFunctor.reprX y₀) (U := ⊤) trivial
     obtain ⟨D₀, hD₀, hD₀aff, hD₀range⟩ :=
       exists_isOpenSubspace_isAffineSpace_of_isAffineOpen B S hS α₀ hα₀ A₀ hA₀
@@ -718,7 +721,7 @@ theorem exists_isOpenSubspace_isRepresentable_of_finite_family
       rintro ⟨k, hk⟩
       exact hxR k hk
     obtain ⟨f, hfQ, htxf⟩ :=
-      (isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T)).exists_basicOpen_le
+      (AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj T)).exists_basicOpen_le
         (V := ⟨Qᶜ, hQ.isOpen_compl⟩) ⟨tx, htxQ⟩ trivial
     choose V' hV' hV'aff hV'sub hV'iff using fun k =>
       exists_isOpenSubspace_isAffineSpace_preimage_basicOpen B S hS (hX' k) (g k) Zs hZs D₀ hD₀
@@ -807,3 +810,4 @@ theorem exists_isOpenSubspace_isRepresentable_of_finite_family
 end AlgebraicGeometry.Space
 
 end
+end Stacks

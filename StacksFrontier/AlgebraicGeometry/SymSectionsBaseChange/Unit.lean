@@ -127,11 +127,11 @@ theorem injective_sheafifyUnit_app_iff {P : _root_.PresheafOfModules.{a} R₀}
     (hinj : _root_.PresheafOfModules.IsLocallyInjective J u)
     (hsurj : _root_.PresheafOfModules.IsLocallySurjective J u) (Z : Cᵒᵖ) :
     (Function.Injective fun x =>
-        _root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.sheafifyUnit α P) Z x) ↔
+        _root_.PresheafOfModules.Hom.app (sheafifyUnit α P) Z x) ↔
       (Function.Injective fun x => _root_.PresheafOfModules.Hom.app u Z x) := by
   have hpsi := bijective_sheafification_map_app α u hinj hsurj Z
   have hN := bijective_sheafifyUnit_forget α N Z
-  have hnat := fun x => _root_.PresheafOfModules.unit_naturality_apply (α := α) u Z x
+  have hnat := fun x => unit_naturality_apply (α := α) u Z x
   exact ⟨fun h x y hxy ↦ h (hpsi.1 ((hnat x).trans ((congrArg _ hxy).trans (hnat y).symm))),
     fun h x y hxy ↦ h (hN.1 ((hnat x).symm.trans ((congrArg _ hxy).trans (hnat y))))⟩
 
@@ -145,11 +145,11 @@ theorem injective_sheafifyUnit_app_of_surjective
     (hsurj : _root_.PresheafOfModules.IsLocallySurjective J v) (Z : Cᵒᵖ)
     (hv : Function.Surjective fun x => _root_.PresheafOfModules.Hom.app v Z x)
     (hP : Function.Injective fun x =>
-      _root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.sheafifyUnit α P) Z x) :
+      _root_.PresheafOfModules.Hom.app (sheafifyUnit α P) Z x) :
     Function.Injective fun x =>
-      _root_.PresheafOfModules.Hom.app (_root_.PresheafOfModules.sheafifyUnit α Q) Z x := by
+      _root_.PresheafOfModules.Hom.app (sheafifyUnit α Q) Z x := by
   have hpsi := bijective_sheafification_map_app α v hinj hsurj Z
-  have hnat := fun x => _root_.PresheafOfModules.unit_naturality_apply (α := α) v Z x
+  have hnat := fun x => unit_naturality_apply (α := α) v Z x
   intro s t hst
   obtain ⟨x, hx⟩ := hv s
   obtain ⟨y, hy⟩ := hv t
@@ -251,7 +251,7 @@ theorem bijective_sheafifyUnit_image_top [E.IsQuasicoherent] (W : X.Opens)
 `Sym^n_{Γ(X, V)}(Γ(E, V)) →+ Γ(Sym^n(E), V)`. No affineness is needed to state it. -/
 def pieceSectionsAddHom :
     gradedPiece (R := Γ(X, V)) Γ(E, V) n →+
-      Γ((Scheme.Modules.symmetricAlgebra X E).piece n, V) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n, V) :=
   (PresheafOfModules.Hom.app
     (PresheafOfModules.sheafifyUnit (𝟙 X.ringCatSheaf.obj) (siteGradedPiece E.val n))
       (op V)).hom.toAddMonoidHom
@@ -260,9 +260,9 @@ def pieceSectionsAddHom :
 the sheafification unit. -/
 def pieceSectionsEquiv [E.IsQuasicoherent] :
     gradedPiece (R := Γ(X, V)) Γ(E, V) n ≃+
-      Γ((Scheme.Modules.symmetricAlgebra X E).piece n, V) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n, V) :=
   AddEquiv.ofBijective (pieceSectionsAddHom E n)
-    (bijective_sheafifyUnit_image_top E hV n V (hV.fromSpec_image_top))
+    (bijective_sheafifyUnit_image_top E hV n V ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hV)))
 
 /-- **The identification is the sheafification unit.** This is the property that characterizes
 `Stacks.SymGraded.AffinePieces.pieceSectionsEquiv`: it is not some isomorphism of the two sides

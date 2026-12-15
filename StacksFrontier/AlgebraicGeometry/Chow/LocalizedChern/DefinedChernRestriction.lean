@@ -85,7 +85,7 @@ def BivariantClass.IsRestrictionAlong (c : BivariantClass C G sZ sX i hi p) {W Z
     [LocallyOfFiniteType m] (hm : m ≫ sX = sW) (ζ : ZW ⟶ Z)
     (y : BivariantClass C G sZW sW z hz p) : Prop :=
   ∀ (T : Scheme.{u}) (t : T ⟶ W) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sW) k),
-    ∃ (ψ : pullback i (t ≫ m) ⟶ pullback z t) (_ : IsIso ψ)
+    ∃ (ψ : Limits.pullback i (t ≫ m) ⟶ Limits.pullback z t) (_ : IsIso ψ)
       (hψ : ψ ≫ (pullback.fst z t ≫ sZW) = pullback.fst i (t ≫ m) ≫ sZ),
       ψ ≫ pullback.snd z t = pullback.snd i (t ≫ m) ∧
         ψ ≫ pullback.fst z t ≫ ζ = pullback.fst i (t ≫ m) ∧

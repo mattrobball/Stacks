@@ -58,15 +58,17 @@ site; the strict commutation is `(quotientStackMap e.hom).w`, and the two togeth
 * [Stacks Project, Tag 046T](https://stacks.math.columbia.edu/tag/046T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The source–target square of an isomorphism of groupoids in algebraic spaces is cartesian:
@@ -101,7 +103,7 @@ theorem isLocallySurjective_saturation_of_iso {G H : GroupoidInAlgebraicSpaces C
 stacks over the big fppf site. -/
 theorem nonempty_isEquivalenceOver_quotientStackMap_of_iso
     {G H : GroupoidInAlgebraicSpaces C S hS B} (e : GroupoidInAlgebraicSpaces.Iso G H) :
-    Nonempty (Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
       (quotientStackMap e.hom).toFunctor) :=
   (quotientStackMap_isEquivalenceOver_iff e.hom).mpr
     ⟨isPullback_mapArrows_of_iso e, isLocallySurjective_saturation_of_iso e⟩
@@ -119,3 +121,4 @@ theorem nonempty_equivalenceOver_quotientStack_of_iso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -279,7 +279,7 @@ private lemma locally_finiteSupport (X : Cᵒᵖ) (x : c.pt.obj.obj X) :
 
 /-- Quasi-compactness bounds the finitely many local subsums by one finite subsum. The
 resulting equality of sections follows from separatedness. -/
-private lemma finiteSupport_of_quasiCompact (W : C) (hW : J.IsQuasiCompactObject W)
+private lemma finiteSupport_of_quasiCompact (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (x : c.pt.obj.obj (op W)) :
     ∃ t : Finset ι, (projector F c hc t).hom.app (op W) x = x := by
   classical
@@ -327,7 +327,7 @@ private lemma projection_eq_zero_of_fixed {t : Finset ι} (X : Cᵒᵖ)
   exact app_eq_of_comp_eq_of_fixed he X x hx
 
 /-- The canonical projections of a section form a finitely supported family. -/
-private noncomputable def sectionComponents (W : C) (hW : J.IsQuasiCompactObject W) :
+private noncomputable def sectionComponents (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     c.pt.obj.obj (op W) →+ Π₀ i, (F i).obj.obj (op W) where
   toFun x :=
     { toFun i := (projection F c hc i).hom.app (op W) x
@@ -344,7 +344,7 @@ private noncomputable def sectionComponents (W : C) (hW : J.IsQuasiCompactObject
     ext i
     exact ((projection F c hc i).hom.app (op W)).hom.map_add x y
 
-private lemma sectionComponents_injection (W : C) (hW : J.IsQuasiCompactObject W)
+private lemma sectionComponents_injection (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (i : ι) (x : (F i).obj.obj (op W)) :
     sectionComponents F c hc W hW ((c.inj i).hom.app (op W) x) = DFinsupp.single i x := by
   classical
@@ -376,7 +376,7 @@ private lemma projector_apply (t : Finset ι) (X : Cᵒᵖ) (x : c.pt.obj.obj X)
 
 /-- Over a quasi-compact object the sections of a direct sum of sheaves of abelian groups are
 the direct sum of the sections. -/
-private noncomputable def sectionsCofanIsColimit (W : C) (hW : J.IsQuasiCompactObject W) :
+private noncomputable def sectionsCofanIsColimit (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     IsColimit (Cofan.mk (c.pt.obj.obj (op W)) (fun i => (c.inj i).hom.app (op W))) := by
   classical
   let components := sectionComponents F c hc W hW
@@ -413,7 +413,7 @@ states for sheaves of modules; see
 `Stacks.Sites.sheafOfModules_sections_preserves_coproducts`. -/
 theorem preservesColimitsOfShape_discrete_sheafSections_of_isQuasiCompactObject
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    (W : C) (hW : J.IsQuasiCompactObject W) (ι : Type w) :
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) (ι : Type w) :
     PreservesColimitsOfShape (Discrete ι)
       ((sheafSections J AddCommGrpCat.{s}).obj (op W)) := by
   let S := (sheafSections J AddCommGrpCat.{s}).obj (op W)

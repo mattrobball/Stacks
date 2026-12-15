@@ -28,6 +28,7 @@ does on every affine `Y` étale over `X`. This is the reduction step of [Stacks,
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -36,17 +37,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The localization functor of `𝒪_Y`-modules preserves direct sums indexed in the universe of
 the schemes (Stacks 07D9). -/
@@ -90,7 +92,7 @@ theorem isIso_sigmaComparison_etaleModulePullback_mapDerivedCategory
       (etaleModulePullback.{u, u} B S hS e he).mapDerivedCategoryFactors).2 inferInstance
   have := preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q
     (etaleModulePullback.{u, u} B S hS e he).mapDerivedCategory J
-  exact isIso_sigmaComparison_of_preservesColimit _ K inferInstance
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ K inferInstance
 
 /-- **Direct sums of complexes with quasi-coherent cohomology and derived direct images, by
 induction on quasi-compact quasi-separated étale objects.** Let `x : X ⟶ Z` with `X`
@@ -101,7 +103,7 @@ derived functor `R` of `x_*`, on families in `D_QCoh(𝒪_X)`. -/
 theorem isIso_sigmaComparison_derivedPushforward_of_affine_quasicoherent
     {T : Type*} [Category T] [Preadditive T] [HasZeroObject T] [HasShift T ℤ]
     [∀ n : ℤ, (shiftFunctor T n).Additive] [Pretriangulated T] (J : Type u)
-    [HasCoproductsOfShape J T] (hZ : B.Contains (⊤_ Scheme.{u}))
+    [HasCoproductsOfShape J T] (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Z : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (x : X ⟶ Z)
     (G : DerivedCategory (Modules.{u, u} B S hS Z.obj Z.property) ⥤ T) [G.Additive]
@@ -149,3 +151,4 @@ end Quasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

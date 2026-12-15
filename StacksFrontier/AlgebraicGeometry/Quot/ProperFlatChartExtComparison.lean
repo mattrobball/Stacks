@@ -34,15 +34,17 @@ It is then read at `F = 𝒪_X ⊗ f^*(−)`, `U = 𝒪_X`, `T = (−)~` and
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 /-! ### Two complexes concentrated in degree `0` -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι : Type*} {V W : Type*} [Category V] [Category W] [HasZeroMorphisms V]
   [HasZeroMorphisms W] [HasZeroObject V] [HasZeroObject W] (c : ComplexShape ι) [DecidableEq ι]
@@ -51,19 +53,20 @@ variable {ι : Type*} {V W : Type*} [Category V] [Category W] [HasZeroMorphisms 
 /-- The comparison `F(X[j]) ≅ F(X)[j]` is natural in the functor `F`. -/
 theorem singleMapHomologicalComplex_hom_app_naturality_functor {F G : V ⥤ W}
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms] (τ : F ⟶ G) (U : V) :
-    (NatTrans.mapHomologicalComplex τ c).app ((single V c j).obj U) ≫
-        (singleMapHomologicalComplex G c j).hom.app U =
-      (singleMapHomologicalComplex F c j).hom.app U ≫ (single W c j).map (τ.app U) := by
-  apply to_single_hom_ext
-  rw [comp_f, comp_f, NatTrans.mapHomologicalComplex_app_f,
-    singleMapHomologicalComplex_hom_app_self, singleMapHomologicalComplex_hom_app_self,
-    single_map_f_self]
+    (NatTrans.mapHomologicalComplex τ c).app ((HomologicalComplex.single V c j).obj U) ≫
+        (HomologicalComplex.singleMapHomologicalComplex G c j).hom.app U =
+      (HomologicalComplex.singleMapHomologicalComplex F c j).hom.app U ≫ (HomologicalComplex.single W c j).map (τ.app U) := by
+  apply HomologicalComplex.to_single_hom_ext
+  rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, NatTrans.mapHomologicalComplex_app_f,
+    HomologicalComplex.singleMapHomologicalComplex_hom_app_self, HomologicalComplex.singleMapHomologicalComplex_hom_app_self,
+    HomologicalComplex.single_map_f_self]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   exact (τ.naturality_assoc _ _).symm
 
 end HomologicalComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {𝒜 ℬ 𝒟 𝒞 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒟] [Category 𝒞]
   [Abelian 𝒜] [Abelian ℬ] [Abelian 𝒟] (F : 𝒜 ⥤ ℬ ⥤ 𝒟) [F.Additive] [∀ X, (F.obj X).Additive]
@@ -123,6 +126,7 @@ theorem singleSingleIso_hom_naturality {M N : 𝒞} (g : M ⟶ N) :
 end CochainComplex.KFlatBifunctor
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -133,8 +137,8 @@ open Deformation.Artin
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -182,3 +186,4 @@ theorem chartCoefficientIso_hom_naturality {M N : ModuleCat.{u} A} (g : M ⟶ N)
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

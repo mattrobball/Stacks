@@ -136,7 +136,7 @@ global sections as a finite product of finite field extensions of the base field
 makes the ring Artinian; an Artinian reduced ring is the product of its residue fields. \
 Reducedness only, where the library's normal-case decomposition needs each connected component \
 irreducible. Separability of the factors is clause (4) and is not asserted here."]
-def globalSectionsFieldDecomposition_of_isReduced [IsProper f] [IsReduced X] :
+def globalSectionsFieldDecomposition_of_isReduced [IsProper f] [AlgebraicGeometry.IsReduced X] :
     GlobalSectionsFieldDecomposition k X f :=
   letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   haveI : Module.Finite k Γ(X, ⊤) := moduleFinite_globalSections_of_isProper k f
@@ -161,8 +161,8 @@ theorem etale_globalSections_of_geometricallyReduced [IsProper f] [Geometrically
     letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Algebra.Etale k Γ(X, ⊤) ∧ Module.Finite k Γ(X, ⊤) := by
   let alg : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  have hXred : IsReduced X := AlgebraicGeometry.self_of_isIntegral_of_geometrically
-    (P := IsReduced) (inferInstance : GeometricallyReduced f).geometrically_isReduced
+  have hXred : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.self_of_isIntegral_of_geometrically
+    (P := AlgebraicGeometry.IsReduced) (inferInstance : GeometricallyReduced f).geometrically_isReduced
   have hfin : Module.Finite k Γ(X, ⊤) := moduleFinite_globalSections_of_isProper k f
   have : IsArtinianRing Γ(X, ⊤) := isArtinian_of_tower k inferInstance
   let D := globalSectionsFieldDecomposition_of_isReduced k f

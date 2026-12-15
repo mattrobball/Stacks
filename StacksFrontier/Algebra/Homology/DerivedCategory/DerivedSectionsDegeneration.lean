@@ -52,9 +52,10 @@ to be the one the construction uses rather than for an arbitrary one.
 * [Stacks, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex DerivedCategory
 open StacksDraft.TotalComplexQuasiIso
 
 universe v₁ u₁ v₂ u₂
@@ -162,3 +163,4 @@ theorem exists_comparison_of_hypotheses (hν : ∀ X : A, QuasiIso (nucx Rs ν X
 end StacksDraft.DerivedSectionsComparison
 
 end
+end Stacks

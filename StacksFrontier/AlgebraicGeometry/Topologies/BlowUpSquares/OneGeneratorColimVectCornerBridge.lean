@@ -63,14 +63,16 @@ spelling the statement in the square's own names is what makes it usable downstr
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 open MilnorPatching.OneGeneratorFrobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of extension of scalars along an equality of ring maps -/
 
@@ -167,20 +169,20 @@ theorem tildeVectPullbackIso_cornerFlat {R S₁ S₂ T : CommRingCat.{u}} (r₁ 
       (FinProj.extendScalars r₁ ⋙ FinProj.extendScalars ε₁).obj L)
     (hκ : (FinProj.extendScalarsCompOf r₂ ε₂ q hq₂).hom.app L ≫ κ =
       (FinProj.extendScalarsCompOf r₁ ε₁ q hq₁).hom.app L)
-    (hv : Spec.map ε₁ ≫ Spec.map r₁ = Spec.map ε₂ ≫ Spec.map r₂)
-    (w : (Scheme.Vect.pullback (Spec.map ε₂)).obj
+    (hv : AlgebraicGeometry.Spec.map ε₁ ≫ AlgebraicGeometry.Spec.map r₁ = AlgebraicGeometry.Spec.map ε₂ ≫ AlgebraicGeometry.Spec.map r₂)
+    (w : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₂)).obj
           ((tildeVect S₂).obj ((FinProj.extendScalars r₂).obj L)) ⟶
-      (Scheme.Vect.pullback (Spec.map ε₁)).obj
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₁)).obj
         ((tildeVect S₁).obj ((FinProj.extendScalars r₁).obj L)))
     (hw : w = (tildeVectPullbackIso ε₂).hom.app ((FinProj.extendScalars r₂).obj L) ≫
       (tildeVect T).map κ ≫
         (tildeVectPullbackIso ε₁).inv.app ((FinProj.extendScalars r₁).obj L)) :
-    (Scheme.Vect.pullback (Spec.map ε₁)).map ((tildeVectPullbackIso r₁).hom.app L) =
-      ((Scheme.Vect.pullbackComp (Spec.map ε₁) (Spec.map r₁)).hom.app ((tildeVect R).obj L) ≫
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₁)).map ((tildeVectPullbackIso r₁).hom.app L) =
+      ((Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ε₁) (AlgebraicGeometry.Spec.map r₁)).hom.app ((tildeVect R).obj L) ≫
           (Scheme.Vect.pullbackCongr hv).hom.app ((tildeVect R).obj L) ≫
-            (Scheme.Vect.pullbackComp (Spec.map ε₂) (Spec.map r₂)).inv.app
+            (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ε₂) (AlgebraicGeometry.Spec.map r₂)).inv.app
               ((tildeVect R).obj L)) ≫
-        (Scheme.Vect.pullback (Spec.map ε₂)).map ((tildeVectPullbackIso r₂).hom.app L) ≫ w := by
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₂)).map ((tildeVectPullbackIso r₂).hom.app L) ≫ w := by
   subst hw
   rw [← cancel_mono ((tildeVectPullbackIso ε₁).hom.app ((FinProj.extendScalars r₁).obj L)),
     tildeVectPullbackIso_corner r₁ r₂ ε₁ ε₂ q hq₁ hq₂ L κ hκ hv]
@@ -197,14 +199,14 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A)
 `Spec`.** This is `Spec` of
 `MilnorPatching.OneGeneratorFrobenius.ofHom_toBase_comp_factor_eq`. -/
 theorem specMap_factor_square :
-    Spec.map (ctrToExc A f J) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+    AlgebraicGeometry.Spec.map (ctrToExc A f J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
           (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f}))) =
-      Spec.map (modToExc A f J) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+      AlgebraicGeometry.Spec.map (modToExc A f J) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
           (inf_le_left : J ⊓ Ideal.span {f} ≤ J))) := by
-  rw [← Spec.map_comp, ← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (ofHom_toBase_comp_factor_eq f J)).symm
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (ofHom_toBase_comp_factor_eq f J)).symm
 
 /-- **The flat coherence hypothesis over the exceptional corner for the compatible pair attached
 to a finite projective `A ⧸ (J ∩ fA)`-module.** The comparison of
@@ -212,20 +214,20 @@ to a finite projective `A ⧸ (J ∩ fA)`-module.** The comparison of
 corner, is the comparison for the reduction to the modification followed by the structural
 isomorphism `AlgebraicGeometry.OneGeneratorSquare.finProjCornerIso` of the compatible pair. -/
 theorem tildeVect_cornerFlat_hyp :
-    (Scheme.Vect.pullback (Spec.map (ctrToExc A f J))).map
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (ctrToExc A f J))).map
         ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
           (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f})))).hom.app L) =
-      ((Scheme.Vect.pullbackComp (Spec.map (ctrToExc A f J))
-              (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+      ((Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map (ctrToExc A f J))
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
                 (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f}))))).hom.app
             ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≫
           (Scheme.Vect.pullbackCongr (specMap_factor_square A f J)).hom.app
               ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≫
-            (Scheme.Vect.pullbackComp (Spec.map (modToExc A f J))
-                (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+            (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map (modToExc A f J))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
                   (inf_le_left : J ⊓ Ideal.span {f} ≤ J))))).inv.app
               ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L)) ≫
-        (Scheme.Vect.pullback (Spec.map (modToExc A f J))).map
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (modToExc A f J))).map
             ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
               (inf_le_left : J ⊓ Ideal.span {f} ≤ J)))).hom.app L) ≫
           (finProjCornerIso A f J L).hom :=
@@ -247,3 +249,4 @@ end OneGeneratorSquare
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -183,7 +183,7 @@ theorem sectionsPullbackIso_pullbackSectionsMap_specSectionsMap (ψ : R ⟶ T) (
     (χ : R ⟶ W) (h : ψ ≫ α = χ) (F : (Spec R).Modules) [F.IsQuasicoherent]
     (m : ToType (moduleSpecΓFunctor.obj F)) :
     (sectionsPullbackIso χ F).hom
-        (pullbackSectionsMap F (specOverMap ψ α χ h) (specSectionsMap ψ F m)) =
+        (AlgebraicGeometry.pullbackSectionsMap F (specOverMap ψ α χ h) (specSectionsMap ψ F m)) =
       (1 : W) ⊗ₜ[(R : Type u), χ.hom] m := by
   have hps := pullbackSectionsMap_sectionsPullbackMap F
     (A := specOver χ) (B := specOver ψ) (specOverMap ψ α χ h) m

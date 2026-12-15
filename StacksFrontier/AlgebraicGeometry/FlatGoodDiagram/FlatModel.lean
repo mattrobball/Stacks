@@ -67,36 +67,38 @@ projection as an isomorphism rather than unfolding the wrapper.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flat model over a stage, small index.** A flat morphism of finite presentation into the
 limit of a `u`-small cofiltered system of Noetherian schemes with affine transitions is the base
 change of a flat morphism of finite presentation over some stage. -/
 public lemma exists_flat_model_of_small_limit {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (D : J ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, IsNoetherian (D.obj i)]
-    [∀ {i j : J} (a : i ⟶ j), IsAffineHom (D.map a)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [Flat f] (hfp : FinitePresentation f) :
-    ∃ (i : J) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧ Flat Z.hom ∧
+    (D : J ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)]
+    [∀ {i j : J} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) :
+    ∃ (i : J) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧ AlgebraicGeometry.Flat Z.hom ∧
       Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
   obtain ⟨i, Z, hZ, ⟨e⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk f) hfp
   have ⟨_, _, _⟩ := hZ
-  have : IsLocallyNoetherian Z.left := LocallyOfFiniteType.isLocallyNoetherian Z.hom
-  have : CompactSpace Z.left := QuasiCompact.compactSpace_of_compactSpace Z.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.left := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian Z.hom
+  have : CompactSpace Z.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Z.hom
   let t : Z ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk Z.hom
-  have hri : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have ht : Flat ((Over.pullback (c.π.app i)).map t).left := by
+  have ht : AlgebraicGeometry.Flat ((Over.pullback (c.π.app i)).map t).left := by
     apply (flat_overPullback_terminal_iff _ Z).mpr
     have : IsIso e.hom.left := (Over.forget c.pt).map_isIso e.hom
     rw [← MorphismProperty.cancel_left_of_respectsIso
-      (P := (@Flat : MorphismProperty Scheme.{u})) e.hom.left, e.hom.w]
-    exact inferInstanceAs (Flat f)
-  have : LocallyOfFinitePresentation t.left := hZ.1
+      (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) e.hom.left, e.hom.w]
+    exact inferInstanceAs (AlgebraicGeometry.Flat f)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation t.left := hZ.1
   have : CompactSpace (Over.mk (𝟙 (D.obj i))).left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
@@ -119,11 +121,11 @@ are quasi-compact and scheme-theoretically dominant: those hypotheses let
 `AlgebraicGeometry.exists_small_limit_of_affine_of_dominant` replace the index by a `u`-small
 directed preorder with the same limit. -/
 public lemma exists_flat_model_of_affine_dominant_limit {I : Type v} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsNoetherian (D.obj i).left] [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left] [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left]
-    {X : Scheme.{u}} (f : X ⟶ c.pt.left) [Flat f] (hfp : FinitePresentation f) :
-    ∃ (i : Iᵒᵖ) (Z : Over (D.obj i).left), FinitePresentation Z.hom ∧ Flat Z.hom ∧
+    [IsDirected I (· ≤ ·)] {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i).left] [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left] [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt.left) [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) :
+    ∃ (i : Iᵒᵖ) (Z : Over (D.obj i).left), FinitePresentation Z.hom ∧ AlgebraicGeometry.Flat Z.hom ∧
       Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i).left).obj Z) := by
   classical
   obtain ⟨J, _, _, _, e, _, _, ⟨he⟩⟩ :=
@@ -132,16 +134,16 @@ public lemma exists_flat_model_of_affine_dominant_limit {I : Type v} [Preorder I
   let E := e.monotone.functor.op
   let A := (E ⋙ D) ⋙ Over.forget S
   let c' := (Over.forget S).mapCone (c.whisker E)
-  have (j : Jᵒᵖ) : IsNoetherian (A.obj j) :=
-    inferInstanceAs (IsNoetherian (D.obj (E.obj j)).left)
-  have {j k : Jᵒᵖ} (a : j ⟶ k) : IsAffineHom (A.map a) := by
-    change IsAffineHom (D.map (E.map a)).left
-    have : IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj k)).hom) := by
+  have (j : Jᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j) :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (D.obj (E.obj j)).left)
+  have {j k : Jᵒᵖ} (a : j ⟶ k) : AlgebraicGeometry.IsAffineHom (A.map a) := by
+    change AlgebraicGeometry.IsAffineHom (D.map (E.map a)).left
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map a)).left ≫ (D.obj (E.obj k)).hom) := by
       rw [(D.map (E.map a)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj k)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj k)).hom
   let f' : X ⟶ c'.pt := f
-  have : Flat f' := inferInstanceAs (Flat f)
+  have : AlgebraicGeometry.Flat f' := inferInstanceAs (AlgebraicGeometry.Flat f)
   have hfp' : FinitePresentation f' := hfp
   obtain ⟨j, Z, hZ, hflat, hIso⟩ :=
     exists_flat_model_of_small_limit A c' (isLimitOfPreserves (Over.forget S) he) f' hfp'
@@ -157,11 +159,11 @@ The dominance hypothesis is what replaces smallness; it holds for the system of 
 images attached to a good diagram by
 `AlgebraicGeometry.LimitNoetherianSituation.GoodDiagram.isSchemeTheoreticallyDominant_π`. -/
 public lemma exists_flat_model_of_noetherian_limit {I : Type v} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsNoetherian (D.obj i)] [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [Flat f] (hfp : FinitePresentation f) :
-    ∃ (i : Iᵒᵖ) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧ Flat Z.hom ∧
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) :
+    ∃ (i : Iᵒᵖ) (Z : Over (D.obj i)), FinitePresentation Z.hom ∧ AlgebraicGeometry.Flat Z.hom ∧
       Nonempty (Over.mk f ≅ (Over.pullback (c.π.app i)).obj Z) := by
   classical
   let i : I := Classical.arbitrary I
@@ -173,22 +175,23 @@ public lemma exists_flat_model_of_noetherian_limit {I : Type v} [Preorder I] [No
   let c' := ((Over.conePost D (op i)).obj c).whisker E
   have hc' : IsLimit c' :=
     (Functor.Initial.isLimitWhiskerEquiv E _).symm (Over.isLimitConePost (op i) hc)
-  have (j : (Set.Ici i)ᵒᵖ) : IsNoetherian (A.obj j).left :=
-    inferInstanceAs (IsNoetherian (D.obj (E.obj j).left))
-  have (j : (Set.Ici i)ᵒᵖ) : IsAffineHom (A.obj j).hom :=
-    inferInstanceAs (IsAffineHom (D.map (E.obj j).hom))
-  have : IsAffineHom c'.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i)
-  have (j : (Set.Ici i)ᵒᵖ) : QuasiCompact (c'.π.app j).left := by
-    change QuasiCompact (c.π.app (E.obj j).left)
+  have (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsNoetherian (A.obj j).left :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (D.obj (E.obj j).left))
+  have (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsAffineHom (A.obj j).hom :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map (E.obj j).hom))
+  have : AlgebraicGeometry.IsAffineHom c'.pt.hom := EventualLimit.isAffineHom_π_app D c hc (op i)
+  have (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.QuasiCompact (c'.π.app j).left := by
+    change AlgebraicGeometry.QuasiCompact (c.π.app (E.obj j).left)
     have := EventualLimit.isAffineHom_π_app D c hc (E.obj j).left
     infer_instance
-  have (j : (Set.Ici i)ᵒᵖ) : IsSchemeTheoreticallyDominant (c'.π.app j).left :=
-    inferInstanceAs (IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
+  have (j : (Set.Ici i)ᵒᵖ) : AlgebraicGeometry.IsSchemeTheoreticallyDominant (c'.π.app j).left :=
+    inferInstanceAs (AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app (E.obj j).left))
   let f' : X ⟶ c'.pt.left := f
-  have : Flat f' := inferInstanceAs (Flat f)
+  have : AlgebraicGeometry.Flat f' := inferInstanceAs (AlgebraicGeometry.Flat f)
   have hfp' : FinitePresentation f' := hfp
   obtain ⟨j, Z, hZ, hflat, hIso⟩ :=
     exists_flat_model_of_affine_dominant_limit A c' hc' f' hfp'
   exact ⟨(E.obj j).left, Z, hZ, hflat, hIso⟩
 
 end AlgebraicGeometry
+end Stacks

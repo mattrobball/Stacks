@@ -157,7 +157,7 @@ def kernelDerivedHomologyHomologyIso (n : ℕ) :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Functor.associator _ _ _) ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
-      (Functor.mapDerivedCategoryHomologyFunctorIso
+      (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
         (ModuleCat.restrictScalars.{w} (completedGroupAlgebraOpOp Λ (Q := Q)))
         (-(n : ℤ)))) ≪≫
     Functor.isoWhiskerLeft _ (Functor.associator _ _ _).symm ≪≫

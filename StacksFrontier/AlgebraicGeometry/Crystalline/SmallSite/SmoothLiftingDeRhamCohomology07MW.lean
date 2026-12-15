@@ -40,6 +40,7 @@ to `D⁺(Mod_A)`.
 * [Stacks Project, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,18 +55,19 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme.Hom
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Hom
 
 universe u
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
   [HasDerivedCategory.{u + 1} (ModuleSheaf S)]
   [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
-  [HasDerivedCategory (TwistedModules T.toBase)]
+  [HasDerivedCategory (AlgebraicGeometry.Scheme.Hom.TwistedModules T.toBase)]
   [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
   [haveI := instHasSheafifyOpensAddCommGrpCat S;
     HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
@@ -87,9 +89,9 @@ Rham complex. -/
 @[stacks 07MW "(3): RΓ(Cris(X/S), F) = RΓ(Y, F_Y ⊗ Ω^•_{Y/S}) in D(A), for every crystal F in \
 quasi-coherent O_{X/S}-modules, F_Y with the canonical integrable connection of (2)"]
 theorem deRhamComparison {F : SheafOfModules.{u} (structureSheaf S)}
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Nonempty (moduleULiftDerivedGlobalSections S F ≅
-      derivedBaseGlobalSections T.toBase (T.moduleWithConnection hF).complex) :=
+      AlgebraicGeometry.Scheme.Hom.derivedBaseGlobalSections T.toBase (T.moduleWithConnection hF).complex) :=
   T.nonempty_iso_derivedBaseGlobalSections_of_isIso hF (T.isIso_crystallineToAmbientDeRham hF)
 
 /-- **`Situation07MW.DeRhamComparison07MW` holds**: for every crystal in quasi-coherent
@@ -104,3 +106,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 end
 
 end
+end Stacks

@@ -134,11 +134,11 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Ideal
 
-variable {X : AlgebraicSpaces B S hS}
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Moving the target of an ideal-restricted derivation.**  The restriction of a derivation `D`
 to a sheaf of ideals, followed by a morphism `ψ` of `𝒪_X`-modules, is the restriction of `D`
@@ -147,27 +147,27 @@ postcomposed with `ψ`.
 This is what turns an identification of the targets of the two first arrows into an
 identification of the two arrows: on either side the arrow is built by restricting a derivation,
 and the identification is absorbed into the derivation. -/
-theorem submoduleDerivationHom_comp
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
-    {φ : A ⟶ (smallEtaleRingedTopos B S hS X).O}
-    (N N' : Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
+theorem _root_.Stacks.AlgebraicGeometry.Space.submoduleDerivationHom_comp
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
+    {φ : A ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O}
+    (N N' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
         N.val φ.hom)
-    (hann : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-      (a : ToType ((structureRingSheaf B S hS X).obj.obj U)),
+    (hann : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+      (a : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U)),
       a ∈ I.obj U →
-        letI : Module ((structureRingSheaf B S hS X).obj.obj U) (N.val.obj U) :=
+        letI : Module ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U) (N.val.obj U) :=
           (N.val.obj U).isModule
         ∀ m : N.val.obj U, a • m = 0)
     (ψ : N ⟶ N')
-    (hann' : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-      (a : ToType ((structureRingSheaf B S hS X).obj.obj U)),
+    (hann' : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+      (a : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U)),
       a ∈ I.obj U →
-        letI : Module ((structureRingSheaf B S hS X).obj.obj U) (N'.val.obj U) :=
+        letI : Module ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U) (N'.val.obj U) :=
           (N'.val.obj U).isModule
         ∀ m : N'.val.obj U, a • m = 0) :
-    submoduleDerivationHom B S hS I N D hann ≫ ψ =
-      submoduleDerivationHom B S hS I N' (D.postcomp ψ.val) hann' := by
+    Stacks.AlgebraicGeometry.Space.submoduleDerivationHom B S hS I N D hann ≫ ψ =
+      Stacks.AlgebraicGeometry.Space.submoduleDerivationHom B S hS I N' (D.postcomp ψ.val) hann' := by
   ext U x
   rfl
 
@@ -180,22 +180,22 @@ The content is that a morphism of sheaves of modules is determined by its values
 the value formula of `AlgebraicGeometry.Space.submoduleDerivationHom` itself is
 `AlgebraicGeometry.Space.conormalSequenceIdealHom_val_app_apply` at a general ideal, and holds
 by `rfl`. -/
-theorem eq_submoduleDerivationHom_of_val_app_apply
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
-    {φ : A ⟶ (smallEtaleRingedTopos B S hS X).O}
-    (N : Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_submoduleDerivationHom_of_val_app_apply
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
+    {φ : A ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O}
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
         N.val φ.hom)
-    (hann : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-      (a : ToType ((structureRingSheaf B S hS X).obj.obj U)),
+    (hann : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+      (a : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U)),
       a ∈ I.obj U →
-        letI : Module ((structureRingSheaf B S hS X).obj.obj U) (N.val.obj U) :=
+        letI : Module ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj U) (N.val.obj U) :=
           (N.val.obj U).isModule
         ∀ m : N.val.obj U, a • m = 0)
     (u : I.toSheafOfModules ⟶ N)
-    (hu : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
+    (hu : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
       (ModuleCat.Hom.hom (u.val.app U)) x = D.d x.val) :
-    u = submoduleDerivationHom B S hS I N D hann := by
+    u = Stacks.AlgebraicGeometry.Space.submoduleDerivationHom B S hS I N D hann := by
   ext U x
   exact hu U x
 
@@ -203,7 +203,7 @@ end Ideal
 
 section KernelIdeal
 
-variable {X Y Bb : AlgebraicSpaces B S hS}
+variable {X Y Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The adjoint form of the first arrow of Stacks 05ZA is the only morphism with its value
 formula.**  A morphism of `𝒪_Y`-modules `𝓘_f ⟶ f_*f^*Ω_{Y/B}` carrying a local section `a` of
@@ -213,17 +213,17 @@ the kernel ideal sheaf to `d_{Y/B}(a)` followed by the unit of `f^* ⊣ f_*` is
 With `AlgebraicGeometry.Space.kernelIdealUnitDifferential_val_app_apply` this is the spaces-side
 half of the pinning the comparison of the two first arrows consumes: the scheme-side half is
 `Stacks.ConormalSequenceRight.eq_conormalDifferentialTranspose_of_val_app`. -/
-theorem eq_kernelIdealUnitDifferential_of_val_app_apply (f : X ⟶ Y) (g : Y ⟶ Bb)
-    (u : (kernelIdealSheaf B S hS f).toSheafOfModules ⟶
-      (modulePushforward B S hS f).obj
-        ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS g)))
-    (hu : ∀ (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-      (x : (kernelIdealSheaf B S hS f).toSheafOfModules.val.obj U),
-      (ModuleCat.Hom.hom (u.val.app U)) x = (pullbackUnitDerivation B S hS f g).d x.val) :
-    u = kernelIdealUnitDifferential B S hS f g :=
-  eq_submoduleDerivationHom_of_val_app_apply B S hS (kernelIdealSheaf B S hS f) _
-    (pullbackUnitDerivation B S hS f g)
-    (fun U a ha m ↦ kernelIdealAt_smul_modulePushforward_eq_zero B S hS f _ U a ha m) u hu
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_kernelIdealUnitDifferential_of_val_app_apply (f : X ⟶ Y) (g : Y ⟶ Bb)
+    (u : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f).toSheafOfModules ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)))
+    (hu : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+      (x : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f).toSheafOfModules.val.obj U),
+      (ModuleCat.Hom.hom (u.val.app U)) x = (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f g).d x.val) :
+    u = Stacks.AlgebraicGeometry.Space.kernelIdealUnitDifferential B S hS f g :=
+  Stacks.AlgebraicGeometry.Space.eq_submoduleDerivationHom_of_val_app_apply B S hS (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f) _
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f g)
+    (fun U a ha m ↦ Stacks.AlgebraicGeometry.Space.kernelIdealAt_smul_modulePushforward_eq_zero B S hS f _ U a ha m) u hu
 
 /-- **The first arrow of Stacks 05ZA at the kernel ideal sheaf is pinned on sections of that
 ideal sheaf.**  The transpose along the adjunction of Stacks 03LU of *any* morphism
@@ -242,25 +242,25 @@ fit in the default heartbeat budget, and the same holds here — both a `rfl` id
 `kernelConormalFirstMap` with the written-out transpose and the same statement phrased with
 `CategoryTheory.Adjunction.homEquiv` in the hypothesis exhaust the budget in this module, while
 this phrasing is a `congrArg` and costs nothing. -/
-theorem submoduleTranspose_eq_kernelConormalFirstMap_of_val_app_apply (f : X ⟶ Y) (g : Y ⟶ Bb)
-    (u : (kernelIdealSheaf B S hS f).toSheafOfModules ⟶
-      (modulePushforward B S hS f).obj
-        ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS g)))
-    (hu : ∀ (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
-      (x : (kernelIdealSheaf B S hS f).toSheafOfModules.val.obj U),
-      (ModuleCat.Hom.hom (u.val.app U)) x = (pullbackUnitDerivation B S hS f g).d x.val) :
-    submoduleTranspose B S hS f (kernelIdealSheaf B S hS f)
-        ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS g)) u =
-      kernelConormalFirstMap B S hS f g :=
-  congrArg (submoduleTranspose B S hS f (kernelIdealSheaf B S hS f)
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS g)))
-    (eq_kernelIdealUnitDifferential_of_val_app_apply B S hS f g u hu)
+theorem _root_.Stacks.AlgebraicGeometry.Space.submoduleTranspose_eq_kernelConormalFirstMap_of_val_app_apply (f : X ⟶ Y) (g : Y ⟶ Bb)
+    (u : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f).toSheafOfModules ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)))
+    (hu : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+      (x : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f).toSheafOfModules.val.obj U),
+      (ModuleCat.Hom.hom (u.val.app U)) x = (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f g).d x.val) :
+    Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)) u =
+      Stacks.AlgebraicGeometry.Space.kernelConormalFirstMap B S hS f g :=
+  congrArg (Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f)
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)))
+    (Stacks.AlgebraicGeometry.Space.eq_kernelIdealUnitDifferential_of_val_app_apply B S hS f g u hu)
 
 end KernelIdeal
 
 section Comparison
 
-variable {X Y Bb : AlgebraicSpaces B S hS}
+variable {X Y Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The derivation of the first arrow read through any comparison of the differentials.**  Let
 `f : X ⟶ Y` be a morphism of algebraic spaces, `g : Y ⟶ Bb` a structure morphism, and let
@@ -283,33 +283,33 @@ the associated module of the Zariski `Ω_{U/V}`, the sheaf
 that composite, whose compatibility with the universal derivations is
 `AlgebraicGeometry.Space.postcomp_schemeDifferentialsHom` followed by
 `AlgebraicGeometry.SmallEtale.postcomp_differentialsIso_hom`. -/
-theorem pullbackUnitDerivation_postcomp_map_map (f : X ⟶ Y) (g : Y ⟶ Bb)
-    (N : Modules.{u, u} B S hS Y.obj Y.property) (Φ : sheafOfDifferentials B S hS g ⟶ N)
-    (E : PresheafOfModulesOfCommRing.Derivation' N.val (structureSharpInverseImage B S hS g).hom)
-    (hΦ : (universalDerivation B S hS g).postcomp Φ.val = E) :
-    (pullbackUnitDerivation B S hS f g).postcomp
-        ((modulePushforward B S hS f).map ((modulePullback B S hS f).map Φ)).val =
-      E.postcomp ((modulePullbackAdjunction B S hS f).unit.app N).val := by
-  have hnat : (modulePullbackAdjunction B S hS f).unit.app (sheafOfDifferentials B S hS g) ≫
-        (modulePushforward B S hS f).map ((modulePullback B S hS f).map Φ) =
-      Φ ≫ (modulePullbackAdjunction B S hS f).unit.app N :=
-    ((modulePullbackAdjunction B S hS f).unit.naturality Φ).symm
-  have hnat' : ((modulePullbackAdjunction B S hS f).unit.app
-          (sheafOfDifferentials B S hS g)).val ≫
-        ((modulePushforward B S hS f).map ((modulePullback B S hS f).map Φ)).val =
-      Φ.val ≫ ((modulePullbackAdjunction B S hS f).unit.app N).val :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_map_map (f : X ⟶ Y) (g : Y ⟶ Bb)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (Φ : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g ⟶ N)
+    (E : PresheafOfModulesOfCommRing.Derivation' N.val (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS g).hom)
+    (hΦ : (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS g).postcomp Φ.val = E) :
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f g).postcomp
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val =
+      E.postcomp ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N).val := by
+  have hnat : (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ) =
+      Φ ≫ (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N :=
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.naturality Φ).symm
+  have hnat' : ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app
+          (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)).val ≫
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val =
+      Φ.val ≫ ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N).val :=
     congrArg SheafOfModules.Hom.val hnat
-  refine Eq.trans (PresheafOfModules.Derivation.postcomp_postcomp
-    (universalDerivation B S hS g)
-    ((modulePullbackAdjunction B S hS f).unit.app (sheafOfDifferentials B S hS g)).val
-    ((modulePushforward B S hS f).map ((modulePullback B S hS f).map Φ)).val) ?_
+  refine Eq.trans (Stacks.PresheafOfModules.Derivation.postcomp_postcomp
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS g)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)).val
+    ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val) ?_
   refine Eq.trans (congrArg
-    (fun w ↦ (universalDerivation B S hS g).postcomp w) hnat') ?_
-  refine Eq.trans (PresheafOfModules.Derivation.postcomp_postcomp
-    (universalDerivation B S hS g) Φ.val
-    ((modulePullbackAdjunction B S hS f).unit.app N).val).symm ?_
+    (fun w ↦ (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS g).postcomp w) hnat') ?_
+  refine Eq.trans (Stacks.PresheafOfModules.Derivation.postcomp_postcomp
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS g) Φ.val
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N).val).symm ?_
   exact congrArg (fun D ↦ PresheafOfModulesOfCommRing.Derivation.postcomp D
-    ((modulePullbackAdjunction B S hS f).unit.app N).val) hΦ
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N).val) hΦ
 
 /-- **The two value formulas of the first arrow agree through any such comparison.**  Read
 through `f_*f^*Φ`, the value of `AlgebraicGeometry.Space.kernelIdealUnitDifferential` on a local
@@ -319,27 +319,27 @@ That is the shape `Stacks.ConormalSequenceRight.conormalDifferentialTranspose_va
 written in — the unit of a pullback–pushforward adjunction applied to the universal differential
 of the section — so this is the agreement of the two value formulas, parametrized by the
 comparison of the differentials. -/
-theorem kernelIdealUnitDifferential_val_app_apply_map_map (f : X ⟶ Y) (g : Y ⟶ Bb)
-    (N : Modules.{u, u} B S hS Y.obj Y.property) (Φ : sheafOfDifferentials B S hS g ⟶ N)
-    (E : PresheafOfModulesOfCommRing.Derivation' N.val (structureSharpInverseImage B S hS g).hom)
-    (hΦ : (universalDerivation B S hS g).postcomp Φ.val = E)
-    (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (x : (kernelIdealSheaf B S hS f).toSheafOfModules.val.obj W) :
-    (ModuleCat.Hom.hom (((modulePushforward B S hS f).map
-          ((modulePullback B S hS f).map Φ)).val.app W))
-        ((ModuleCat.Hom.hom ((kernelIdealUnitDifferential B S hS f g).val.app W)) x) =
-      (ModuleCat.Hom.hom (((modulePullbackAdjunction B S hS f).unit.app N).val.app W))
+theorem _root_.Stacks.AlgebraicGeometry.Space.kernelIdealUnitDifferential_val_app_apply_map_map (f : X ⟶ Y) (g : Y ⟶ Bb)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (Φ : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g ⟶ N)
+    (E : PresheafOfModulesOfCommRing.Derivation' N.val (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS g).hom)
+    (hΦ : (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS g).postcomp Φ.val = E)
+    (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS f).toSheafOfModules.val.obj W) :
+    (ModuleCat.Hom.hom (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val.app W))
+        ((ModuleCat.Hom.hom ((Stacks.AlgebraicGeometry.Space.kernelIdealUnitDifferential B S hS f g).val.app W)) x) =
+      (ModuleCat.Hom.hom (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app N).val.app W))
         (E.d x.val) :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (pullbackUnitDerivation_postcomp_map_map B S hS f g N Φ E hΦ) x.val
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_map_map B S hS f g N Φ E hΦ) x.val
 
 end Comparison
 
 section SchemeComparison
 
-attribute [local instance] BigFppfSite.hasPullbacks_schemes
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable {U V : BigFppfOver B S hS} {X' : AlgebraicSpaces B S hS}
+variable {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The derivation read at both ends, through the comparison isomorphism of Stacks 04CS.**
 For a morphism `α : U ⟶ V` of schemes of the big fppf site over `S` and a morphism
@@ -351,17 +351,17 @@ universal derivation followed by that same unit.
 Two inputs: `AlgebraicGeometry.Space.postcomp_schemeDifferentialsHom`, which is the
 compatibility of the comparison isomorphism with the universal derivations, and the naturality
 of the unit, which is what carries the comparison past it. -/
-theorem pullbackUnitDerivation_postcomp_schemeDifferentialsIso (α : U ⟶ V)
-    (φ : X' ⟶ schemeSpace U) :
-    (pullbackUnitDerivation B S hS φ (schemeSpaceMap α)).postcomp
-        ((modulePushforward B S hS φ).map
-          ((modulePullback B S hS φ).map (schemeDifferentialsIso B S hS α).hom)).val =
-      (transportedUniversalDerivation B S hS α).postcomp
-        ((modulePullbackAdjunction B S hS φ).unit.app
-          (transportedDifferentials B S hS α)).val :=
-  pullbackUnitDerivation_postcomp_map_map B S hS φ (schemeSpaceMap α)
-    (transportedDifferentials B S hS α) (schemeDifferentialsIso B S hS α).hom
-    (transportedUniversalDerivation B S hS α) (postcomp_schemeDifferentialsHom B S hS α)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_schemeDifferentialsIso (α : U ⟶ V)
+    (φ : X' ⟶ Stacks.AlgebraicGeometry.schemeSpace U) :
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS φ (Stacks.AlgebraicGeometry.schemeSpaceMap α)).postcomp
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS φ).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS φ).map (Stacks.AlgebraicGeometry.Space.schemeDifferentialsIso B S hS α).hom)).val =
+      (Stacks.AlgebraicGeometry.Space.transportedUniversalDerivation B S hS α).postcomp
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS φ).unit.app
+          (Stacks.AlgebraicGeometry.Space.transportedDifferentials B S hS α)).val :=
+  Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_map_map B S hS φ (Stacks.AlgebraicGeometry.schemeSpaceMap α)
+    (Stacks.AlgebraicGeometry.Space.transportedDifferentials B S hS α) (Stacks.AlgebraicGeometry.Space.schemeDifferentialsIso B S hS α).hom
+    (Stacks.AlgebraicGeometry.Space.transportedUniversalDerivation B S hS α) (Stacks.AlgebraicGeometry.Space.postcomp_schemeDifferentialsHom B S hS α)
 
 /-- **The two value formulas of the first arrow agree, through the comparison isomorphism of
 Stacks 04CS.**  Read through `φ_*φ^*` of `AlgebraicGeometry.Space.schemeDifferentialsIso`, the
@@ -373,21 +373,21 @@ That is the shape `Stacks.ConormalSequenceRight.conormalDifferentialTranspose_va
 written in — the unit of a pullback–pushforward adjunction applied to the universal differential
 of the section — so this is the agreement of the two value formulas, with the remaining
 identifications named in the module docstring. -/
-theorem kernelIdealUnitDifferential_val_app_apply_schemeDifferentialsIso (α : U ⟶ V)
-    (φ : X' ⟶ schemeSpace U) (W : (SmallEtale B S hS (schemeSpace U).obj)ᵒᵖ)
-    (x : (kernelIdealSheaf B S hS φ).toSheafOfModules.val.obj W) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.kernelIdealUnitDifferential_val_app_apply_schemeDifferentialsIso (α : U ⟶ V)
+    (φ : X' ⟶ Stacks.AlgebraicGeometry.schemeSpace U) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.schemeSpace U).obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.kernelIdealSheaf B S hS φ).toSheafOfModules.val.obj W) :
     (ModuleCat.Hom.hom
-        (((modulePushforward B S hS φ).map
-          ((modulePullback B S hS φ).map
-            (schemeDifferentialsIso B S hS α).hom)).val.app W))
+        (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS φ).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS φ).map
+            (Stacks.AlgebraicGeometry.Space.schemeDifferentialsIso B S hS α).hom)).val.app W))
         ((ModuleCat.Hom.hom
-          ((kernelIdealUnitDifferential B S hS φ (schemeSpaceMap α)).val.app W)) x) =
+          ((Stacks.AlgebraicGeometry.Space.kernelIdealUnitDifferential B S hS φ (Stacks.AlgebraicGeometry.schemeSpaceMap α)).val.app W)) x) =
       (ModuleCat.Hom.hom
-          (((modulePullbackAdjunction B S hS φ).unit.app
-            (transportedDifferentials B S hS α)).val.app W))
-        ((transportedUniversalDerivation B S hS α).d x.val) :=
+          (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS φ).unit.app
+            (Stacks.AlgebraicGeometry.Space.transportedDifferentials B S hS α)).val.app W))
+        ((Stacks.AlgebraicGeometry.Space.transportedUniversalDerivation B S hS α).d x.val) :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (pullbackUnitDerivation_postcomp_schemeDifferentialsIso B S hS α φ) x.val
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_schemeDifferentialsIso B S hS α φ) x.val
 
 end SchemeComparison
 
@@ -406,7 +406,7 @@ derivation `D` to the defining ideal sheaf of `j`, followed by a morphism `ψ` o
 
 This is the scheme-side `AlgebraicGeometry.Space.submoduleDerivationHom_comp`. -/
 theorem idealDerivationHom_comp (j : Z ⟶ W) (q : W ⟶ S) (F F' : Z.Modules)
-    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       ((Scheme.Modules.pushforward j).obj F))
     (ψ : (Scheme.Modules.pushforward j).obj F ⟶ (Scheme.Modules.pushforward j).obj F') :
     idealDerivationHom j q F D ≫ ψ =
@@ -422,7 +422,7 @@ on a local section is the value of `D` on that section is
 The value formula of `idealDerivationHom` itself is
 `Stacks.ConormalSequenceRight.idealDerivationHom_val_app`. -/
 theorem eq_idealDerivationHom_of_val_app (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
-    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap q)
+    (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q)
       ((Scheme.Modules.pushforward j).obj F))
     (u : ((definingIdealOfHom j).toSheafOfModules : W.Modules) ⟶
       (Scheme.Modules.pushforward j).obj F)
@@ -445,15 +445,15 @@ half is `AlgebraicGeometry.Space.eq_kernelIdealUnitDifferential_of_val_app_apply
 theorem eq_conormalDifferentialTranspose_of_val_app
     (u : ((definingIdeal i).toSheafOfModules : (i.coborderRange.toScheme).Modules) ⟶
       (Scheme.Modules.pushforward i.liftCoborder).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)))
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)))
     (hu : ∀ (V : (Opens i.coborderRange.toScheme)ᵒᵖ)
       (f : (definingIdeal i).toSheafOfModules.val.obj V),
       (u.val.app V).hom f =
         (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
             (Scheme.Modules.pushforward i.liftCoborder).map
               (coborderPullbackDifferentialsIso i p).hom).val.app V).hom
-          ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val)) :
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val)) :
     u = conormalDifferentialTranspose i p :=
   eq_idealDerivationHom_of_val_app i.liftCoborder (i.coborderRange.ι ≫ p) _
     (conormalDerivation i p) u hu

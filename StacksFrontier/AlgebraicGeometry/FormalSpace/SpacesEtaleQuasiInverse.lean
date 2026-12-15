@@ -157,17 +157,19 @@ so no description of the fibre product of sheaves is needed.
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X I W : FppfSheaf B S hS}
 
@@ -317,3 +319,4 @@ def spacesEtaleQuasiInverseFunctor {X : FppfSheaf B S hS} (R : Reduction B S hS 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

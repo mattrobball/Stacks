@@ -55,14 +55,14 @@ local instance hasExt_smallEtale (Y : Scheme.{u}) :
 developments. -/
 theorem higherDirectImagesVanishOnInjectives_projectiveLine
     (h03Q9 : ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-      (s : GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso ((derivedPushforwardStalkToStrictHenselizationSections (BigEtaleSite.containing Y)
-        (BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
+      (s : AlgebraicGeometry.GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
+      IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections (AlgebraicGeometry.BigEtaleSite.containing Y)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
     (h0A5H : ∀ (ℓ : ℕ) (_ : ℓ.Prime) (A : Type u) [CommRing A] [HenselianLocalRing A]
       (J : SheafOfModules.{u + 1} (zmodRingSheaf.{u + 1}
-        (ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)), Injective J →
+        (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A))).smallEtaleTopology ℓ)), Injective J →
       ∀ q : ℕ, 0 < q → Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-        (closedFibreInclusion A (ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
+        (closedFibreInclusion A (AlgebraicGeometry.ProjectiveSpace 1 (Spec (.of A)) ↘ Spec (.of A)))).obj
           ((SheafOfModules.toSheaf _).obj J)) q))
     (h0A5E : ∀ (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [IsSepClosed k]
       [IsSepClosed k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
@@ -71,9 +71,9 @@ theorem higherDirectImagesVanishOnInjectives_projectiveLine
       Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' f) F q))
     (S : Scheme.{u}) :
-    HigherDirectImagesVanishOnInjectives.{u, 0} (ProjectiveSpace 1 S ↘ S) := by
+    HigherDirectImagesVanishOnInjectives.{u, 0} (AlgebraicGeometry.ProjectiveSpace 1 S ↘ S) := by
   intro ℓ hℓ I hI X' Y' g g' f' sq q hq
-  set f := ProjectiveSpace 1 S ↘ S
+  set f := AlgebraicGeometry.ProjectiveSpace 1 S ↘ S
   set G := (SheafOfModules.toSheaf _).obj I
   have hG : (ℓ : ℤ) • 𝟙 G = 0 := by
     rw [zsmul_id_eq_zero_iff]
@@ -84,11 +84,11 @@ theorem higherDirectImagesVanishOnInjectives_projectiveLine
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = (n : ℤ) := ⟨q.toNat, (Int.toNat_of_nonneg hq.le).symm⟩
   have hn : 0 < n := by exact_mod_cast hq
   -- the stalk at `g ∘ t` of `R^n f_* G` vanishes
-  have hS : ∀ s : GeometricPoint S, Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-      (strictHenselizationBaseChangeToSource (BigEtaleSite.containing S)
-        (BigEtaleSite.contains_containing S) f s)).obj G) n) := by
+  have hS : ∀ s : AlgebraicGeometry.GeometricPoint S, Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
+      (AlgebraicGeometry.strictHenselizationBaseChangeToSource (AlgebraicGeometry.BigEtaleSite.containing S)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing S) f s)).obj G) n) := by
     intro s
-    refine (isZero_stalk_homology_iff_subsingleton_H_strictHenselization _ _ f s G
+    refine (AlgebraicGeometry.isZero_stalk_homology_iff_subsingleton_H_strictHenselization _ _ f s G
       (h03Q9 f s G) n).1 ?_
     refine (smallEtaleStalkAb s.hom).map_isZero (IsZero.of_iso ?_
       ((DerivedCategory.homologyFunctor _ (n : ℤ)).mapIso
@@ -101,23 +101,23 @@ theorem higherDirectImagesVanishOnInjectives_projectiveLine
     ((etaleAbelianDerivedDirectImage.{u, 0} f').mapIso
       (((etaleAbelianInverseImage.{u, 0} g').mapDerivedCategorySingleFunctor 0).app G)))
   refine isZero_of_geometricStalkAb_family
-    (Ω := fun y : Y' ↦ (GeometricPoint.ofPoint Y' y).residueField)
-    (fun y ↦ (GeometricPoint.ofPoint Y' y).hom) ?_ (fun y ↦ ?_)
+    (Ω := fun y : Y' ↦ (AlgebraicGeometry.GeometricPoint.ofPoint Y' y).residueField)
+    (fun y ↦ (AlgebraicGeometry.GeometricPoint.ofPoint Y' y).hom) ?_ (fun y ↦ ?_)
   · refine Set.eq_univ_iff_forall.2 fun y ↦ Set.mem_iUnion.2 ⟨y, default, ?_⟩
-    exact GeometricPoint.ofPoint_liesOver Y' y
-  set t := GeometricPoint.ofPoint Y' y
-  refine (isZero_stalk_homology_iff_subsingleton_H_strictHenselization
-    (BigEtaleSite.containing Y') (BigEtaleSite.contains_containing Y') f' t
+    exact AlgebraicGeometry.GeometricPoint.ofPoint_liesOver Y' y
+  set t := AlgebraicGeometry.GeometricPoint.ofPoint Y' y
+  refine (AlgebraicGeometry.isZero_stalk_homology_iff_subsingleton_H_strictHenselization
+    (AlgebraicGeometry.BigEtaleSite.containing Y') (AlgebraicGeometry.BigEtaleSite.contains_containing Y') f' t
     ((etaleAbelianInverseImage.{u, 0} g').obj G) (h03Q9 f' t _) n).2 ?_
   refine (subsingleton_H_iff_of_iso ((etaleAbelianInverseImageCompIso'.{u, 0} _ g' _ rfl).app G)
     n).1 ?_
   refine (subsingleton_H_strictHenselization_iff_geometricFibre g g' f' sq
-    (BigEtaleSite.containing Y') (BigEtaleSite.contains_containing Y') t (h0A5H ℓ hℓ) h0A5E hℓ G hG
+    (AlgebraicGeometry.BigEtaleSite.containing Y') (AlgebraicGeometry.BigEtaleSite.contains_containing Y') t (h0A5H ℓ hℓ) h0A5E hℓ G hG
     n).2 ?_
   -- the same over `S`, at the geometric point `g ∘ t`
   have hk := subsingleton_H_strictHenselization_iff_geometricFibre (𝟙 S) (𝟙 _) f
-    (IsPullback.id_horiz f) (BigEtaleSite.containing S) (BigEtaleSite.contains_containing S)
-    (GeometricPoint.mk t.residueField (t.hom ≫ g)) (h0A5H ℓ hℓ) h0A5E hℓ G hG n
+    (IsPullback.id_horiz f) (AlgebraicGeometry.BigEtaleSite.containing S) (AlgebraicGeometry.BigEtaleSite.contains_containing S)
+    (AlgebraicGeometry.GeometricPoint.mk t.residueField (t.hom ≫ g)) (h0A5H ℓ hℓ) h0A5E hℓ G hG n
   simp only [Category.comp_id] at hk
   exact hk.1 (hS _)
 
@@ -131,9 +131,9 @@ being [Stacks, Tag 0A3U] (`isIso_etaleAbelianBaseChange_of_isProper`) and its va
 (`subsingleton_H_closedFibre_projectiveLine_of_injective`). -/
 theorem isIso_etaleAbelianSheafDerivedBaseChange_of_isProper_of_inputs
     (h03Q9 : ∀ ⦃X Y : Scheme.{u}⦄ (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-      (s : GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso ((derivedPushforwardStalkToStrictHenselizationSections (BigEtaleSite.containing Y)
-        (BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
+      (s : AlgebraicGeometry.GeometricPoint Y) (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
+      IsIso ((AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections (AlgebraicGeometry.BigEtaleSite.containing Y)
+        (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s).app ((DerivedCategory.singleFunctor _ 0).obj G)))
     (h0A5E : ∀ (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [IsSepClosed k]
       [IsSepClosed k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
       (_ : topologicalKrullDim X ≤ 1) (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})

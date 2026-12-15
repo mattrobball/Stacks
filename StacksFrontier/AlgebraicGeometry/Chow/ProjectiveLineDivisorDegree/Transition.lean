@@ -71,14 +71,14 @@ namespace Stacks.Chow
 /-- The relative punctured line `S ×_{Spec ℤ} Spec ℤ[T, T⁻¹]`, the open subscheme of `𝔸¹_S`
 on which the affine coordinate is invertible. -/
 abbrev puncturedLineOver (S : Scheme.{u}) : Scheme.{u} :=
-  pullback (terminal.from S)
+  Limits.pullback (terminal.from S)
     (terminal.from (AlgebraicGeometry.Spec (.of (LaurentPolynomial (ULift.{u} ℤ)))))
 
 /-- The inclusion of the relative punctured line into `𝔸¹_S` along which the affine coordinate
 pulls back to `T`: the base change of `AlgebraicGeometry.projectiveLinePuncturedChart`. -/
 def puncturedChartOver (S : Scheme.{u}) : puncturedLineOver S ⟶ affineLineOver S :=
   pullback.lift (pullback.fst _ _)
-    (pullback.snd _ _ ≫ projectiveLinePuncturedChart (ULift.{u} ℤ)) (terminal.hom_ext _ _)
+    (pullback.snd _ _ ≫ AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ)) (terminal.hom_ext _ _)
 
 /-- The inclusion of the relative punctured line into `𝔸¹_S` along which the affine coordinate
 pulls back to `T⁻¹`: the base change of
@@ -86,7 +86,7 @@ pulls back to `T⁻¹`: the base change of
 def puncturedYChartOver (S : Scheme.{u}) : puncturedLineOver S ⟶ affineLineOver S :=
   pullback.lift (pullback.fst _ _)
     (pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom
-      (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) (terminal.hom_ext _ _)
+      (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) (terminal.hom_ext _ _)
 
 /-- The first inclusion of the punctured line lies over `S`. -/
 @[simp]
@@ -106,7 +106,7 @@ theorem puncturedChartOver_snd (S : Scheme.{u}) :
       pullback.snd (terminal.from S)
           (terminal.from (AlgebraicGeometry.Spec
             (.of (LaurentPolynomial (ULift.{u} ℤ))))) ≫
-        projectiveLinePuncturedChart (ULift.{u} ℤ) :=
+        AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) :=
   pullback.lift_snd _ _ _
 
 /-- The second inclusion of the punctured line lies over `S`. -/
@@ -128,7 +128,7 @@ theorem puncturedYChartOver_snd (S : Scheme.{u}) :
           (terminal.from (AlgebraicGeometry.Spec
             (.of (LaurentPolynomial (ULift.{u} ℤ))))) ≫
         Spec.map (CommRingCat.ofHom
-          (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) :=
+          (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom) :=
   pullback.lift_snd _ _ _
 
 /-! ### The commuting square -/
@@ -139,12 +139,12 @@ theorem puncturedChartOver_comp_affineChart (S : Scheme.{u}) :
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, Category.assoc,
       show affineChart S ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+          (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
         pullback.fst (terminal.from S)
           (terminal.from (AlgebraicGeometry.Spec (.of (Polynomial (ULift.{u} ℤ))))) from
         affineChart_comp S,
       show affineYChart S ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+          (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
         pullback.fst (terminal.from S)
           (terminal.from (AlgebraicGeometry.Spec (.of (Polynomial (ULift.{u} ℤ))))) from
         affineYChart_comp S,
@@ -152,7 +152,7 @@ theorem puncturedChartOver_comp_affineChart (S : Scheme.{u}) :
   · rw [Category.assoc, Category.assoc, (isPullback_affineChart S).w,
       (isPullback_affineYChart S).w, ← Category.assoc, ← Category.assoc,
       puncturedChartOver_snd, puncturedYChartOver_snd, Category.assoc, Category.assoc,
-      (isPullback_projectiveLineCharts (ULift.{u} ℤ)).w]
+      (AlgebraicGeometry.isPullback_projectiveLineCharts (ULift.{u} ℤ)).w]
 
 /-! ### Both inclusions are open immersions -/
 
@@ -161,8 +161,8 @@ inclusion of the punctured line precomposed with the inversion isomorphism. -/
 theorem isOpenImmersion_specMap_projectiveLineOverlapInverseCoordinate
     (k : Type u) [CommRing k] :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom
-      (projectiveLineOverlapInverseCoordinate k).toRingHom)) := by
-  rw [← projectiveLineInversionIso_hom_comp_puncturedChart k]
+      (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate k).toRingHom)) := by
+  rw [← AlgebraicGeometry.projectiveLineInversionIso_hom_comp_puncturedChart k]
   infer_instance
 
 /-- A lift of the projection of the punctured line along a morphism `f` of the models over `ℤ`
@@ -201,7 +201,7 @@ theorem isPullback_puncturedChartOver (S : Scheme.{u}) :
         (terminal.from (AlgebraicGeometry.Spec (.of (LaurentPolynomial (ULift.{u} ℤ))))))
       (pullback.snd (terminal.from S)
         (terminal.from (AlgebraicGeometry.Spec (.of (Polynomial (ULift.{u} ℤ))))))
-      (projectiveLinePuncturedChart (ULift.{u} ℤ)) :=
+      (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ)) :=
   isPullback_of_fst_snd S _ _ (puncturedChartOver_fst S) (puncturedChartOver_snd S)
 
 /-- The second inclusion of the punctured line is the base change of the inverse overlap
@@ -213,7 +213,7 @@ theorem isPullback_puncturedYChartOver (S : Scheme.{u}) :
       (pullback.snd (terminal.from S)
         (terminal.from (AlgebraicGeometry.Spec (.of (Polynomial (ULift.{u} ℤ))))))
       (Spec.map (CommRingCat.ofHom
-        (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) :=
+        (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)) :=
   isPullback_of_fst_snd S _ _ (puncturedYChartOver_fst S) (puncturedYChartOver_snd S)
 
 /-- The first inclusion of the punctured line is an open immersion. -/
@@ -246,22 +246,22 @@ instance nonempty_puncturedLineOver (S : Scheme.{u}) [Nonempty S] :
 
 /-- The relative punctured line over an integral scheme is integral: it is a nonempty open
 subscheme of the integral affine line `𝔸¹_S`. -/
-instance isIntegral_puncturedLineOver (S : Scheme.{u}) [IsIntegral S] [Nonempty S] :
-    IsIntegral (puncturedLineOver S) :=
+instance isIntegral_puncturedLineOver (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] [Nonempty S] :
+    AlgebraicGeometry.IsIntegral (puncturedLineOver S) :=
   isIntegral_of_isOpenImmersion (puncturedChartOver S)
 
 /-! ### The two pullbacks of the affine coordinate are inverse to each other -/
 
 /-- The inverse overlap coordinate sends the coordinate of `ℤ[T]` to `T⁻¹`. -/
 private theorem projectiveLineOverlapInverseCoordinate_X (k : Type u) [CommRing k] :
-    (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom)
+    (CommRingCat.ofHom (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate k).toRingHom)
         (Polynomial.X : Polynomial k) =
       LaurentPolynomial.T (-1) :=
   Polynomial.aeval_X _
 
 /-- The coordinate of `ℤ[T]` pulls back to `T` along the inclusion of the punctured line. -/
 private theorem appTop_puncturedChart_inv_X :
-    (projectiveLinePuncturedChart (ULift.{u} ℤ)).appTop
+    (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ)).appTop
         ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ULift.{u} ℤ)))).inv Polynomial.X) =
       (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial (ULift.{u} ℤ)))).inv
         (LaurentPolynomial.T 1) := by
@@ -271,7 +271,7 @@ private theorem appTop_puncturedChart_inv_X :
 /-- The coordinate of `ℤ[T]` pulls back to `T⁻¹` along the inverse overlap coordinate. -/
 private theorem appTop_specMap_overlapInverse_inv_X :
     (Spec.map (CommRingCat.ofHom
-          (projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).appTop
+          (AlgebraicGeometry.projectiveLineOverlapInverseCoordinate (ULift.{u} ℤ)).toRingHom)).appTop
         ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ULift.{u} ℤ)))).inv Polynomial.X) =
       (Scheme.ΓSpecIso (CommRingCat.of (LaurentPolynomial (ULift.{u} ℤ)))).inv
         (LaurentPolynomial.T (-1)) := by
@@ -319,7 +319,7 @@ theorem puncturedChartOver_appTop_affineCoordinate_mul (S : Scheme.{u}) :
 line — with two open immersions into `𝔸¹_S` which agree after composing with the two affine
 charts of `ℙ¹_S`, and along which the two pullbacks of the affine coordinate are inverse to each
 other. -/
-theorem exists_puncturedComparison (S : Scheme.{u}) [IsIntegral S] [Nonempty S] :
+theorem exists_puncturedComparison (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] [Nonempty S] :
     ∃ (W : Scheme.{u}) (α β : W ⟶ affineLineOver S),
       Nonempty W ∧ AlgebraicGeometry.IsIntegral W ∧ IsOpenImmersion α ∧ IsOpenImmersion β ∧
       α ≫ affineChart S = β ≫ affineYChart S ∧

@@ -45,19 +45,21 @@ restriction as their inverse image — be fused with the structure morphisms.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
   AlgebraicGeometry.hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : AlgebraicSpaces B S hS)
     (ψ : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
     (T : SmallEtale B S hS X.obj) (V : SmallEtale B S hS Y.obj)
@@ -126,3 +128,4 @@ noncomputable def chartRelocalizedBaseTwoIso {A : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

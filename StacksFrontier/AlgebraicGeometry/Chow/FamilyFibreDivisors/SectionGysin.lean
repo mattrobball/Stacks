@@ -87,7 +87,7 @@ the fundamental cycle of the inverse image `i⁻¹ W` otherwise.
 Ideal sheaves are ordered oppositely to their closed subschemes, so `Z(s) ≤ W` says that `W` lies
 inside `Z(s)`. For `i = (Z(s)).subschemeι` this is
 `Stacks.Chow.gysinCycleMapComponent`. -/
-def gysinCycleMapComponentAlong (W : X.IdealSheafData) (_hW : IsIntegral W.subscheme)
+def gysinCycleMapComponentAlong (W : X.IdealSheafData) (_hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (_hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     CycleGroup C q k :=
   open Classical in
@@ -97,7 +97,7 @@ def gysinCycleMapComponentAlong (W : X.IdealSheafData) (_hW : IsIntegral W.subsc
 omit [IsClosedImmersion i] in
 /-- The component cycle of Stacks 0B6Z vanishes on an integral closed subscheme inside the zero
 scheme. -/
-theorem gysinCycleMapComponentAlong_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMapComponentAlong_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapComponentAlong C p q k L s i W hW hDim = 0 := by
@@ -109,7 +109,7 @@ omit [IsClosedImmersion i] in
 /-- On an integral closed subscheme not inside the zero scheme the component cycle of
 Stacks 0B6Z is the fundamental cycle of the inverse image along the presentation. -/
 theorem gysinCycleMapComponentAlong_of_not_le (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapComponentAlong C p q k L s i W hW hDim =
@@ -122,7 +122,7 @@ omit [IsClosedImmersion i] in
 /-- The component cycle attached to `W` is supported over `W`: it is either zero, or the
 fundamental cycle of the inverse image of `W`. -/
 theorem support_gysinCycleMapComponentAlong_subset (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     Function.support (gysinCycleMapComponentAlong C p q k L s i W hW hDim).val ⊆
       i.base ⁻¹' (W.support : Set X) := by
@@ -169,7 +169,7 @@ variable (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial
 
 omit [IsClosedImmersion i] in
 /-- **Stacks 0B6Z.** An integral closed subscheme inside the zero scheme has zero image. -/
-theorem gysinCycleMapAlong_of_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMapAlong_of_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapAlong C p q k L s i htriv hq hker
@@ -181,7 +181,7 @@ omit [IsClosedImmersion i] in
 /-- **Stacks 0B6Z.** Away from the zero scheme the Gysin map on cycles sends the fundamental
 cycle of an integral closed subscheme `W` to the fundamental cycle of the inverse image
 `i⁻¹ W`. -/
-theorem gysinCycleMapAlong_of_not_le (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem gysinCycleMapAlong_of_not_le (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinCycleMapAlong C p q k L s i htriv hq hker
@@ -195,7 +195,7 @@ omit [IsClosedImmersion i] in
 a `(k+1)`-cycle by integral closed subschemes of delta-dimension `k + 1`, the coefficient of the
 image at a point of `D` is the corresponding sum of the coefficients of the component cycles. -/
 theorem gysinCycleMapAlong_apply_of_presentation {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))
@@ -396,7 +396,7 @@ The two agree on the nose and not merely up to an identification: `Stacks.Chow.z
 inverse image of `W` along the zero section, which is exactly the rule
 `i_0^*[W] = [D₀ ∩ W]_k` of Stacks 02T8 read on `X`. -/
 theorem gysinCycleMapAlong_zeroSection_of_not_le
-    (W : (projectiveLineProduct sB).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct sB).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ familyStructureMorphism sB) =
       ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme (projectiveLineProduct sB)
@@ -416,7 +416,7 @@ theorem gysinCycleMapAlong_zeroSection_of_not_le
 /-- **Stacks 0B6Z at the infinity section: the Gysin map on cycles is the infinity-fibre cycle
 map.** -/
 theorem gysinCycleMapAlong_infinitySection_of_not_le
-    (W : (projectiveLineProduct sB).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct sB).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ familyStructureMorphism sB) =
       ((k + 1 : ℤ) : EInt))
     (h : ¬ Stacks.Divisors.zeroScheme (projectiveLineProduct sB)
@@ -438,7 +438,7 @@ theorem gysinCycleMapAlong_infinitySection_of_not_le
 /-- **Stacks 0B6Z at the zero section: the vanishing rule.** An integral closed subscheme lying
 inside the zero section has zero image. -/
 theorem gysinCycleMapAlong_zeroSection_of_le
-    (W : (projectiveLineProduct sB).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct sB).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ familyStructureMorphism sB) =
       ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme (projectiveLineProduct sB)
@@ -457,7 +457,7 @@ theorem gysinCycleMapAlong_zeroSection_of_le
 
 /-- **Stacks 0B6Z at the infinity section: the vanishing rule.** -/
 theorem gysinCycleMapAlong_infinitySection_of_le
-    (W : (projectiveLineProduct sB).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct sB).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ familyStructureMorphism sB) =
       ((k + 1 : ℤ) : EInt))
     (h : Stacks.Divisors.zeroScheme (projectiveLineProduct sB)

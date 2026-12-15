@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.DGA.Abelian.Basic
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Products and direct sums of differential graded modules
@@ -665,3 +666,4 @@ theorem coprodSub_repr (x : ↥(coprodSub f)) (s : Finset I)
 end Coproduct
 
 end DifferentialGradedModule
+end Stacks

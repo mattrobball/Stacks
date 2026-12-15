@@ -74,13 +74,15 @@ out in `StacksFrontier.AlgebraicGeometry.Chow.Bivariant.ChowCohomology` as Stack
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0ERK.** The degree `p` part `A^p(X)` of the Chow cohomology of a good algebraic
 space `X/B`: the group `A^p(X ⟶ X)` of bivariant classes of degree `p` for the identity morphism
@@ -102,7 +104,7 @@ abbrev chowCohomology (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSystem
 
 section Restriction
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSystem D) {X Y : D.Ambient}
   (sX : X ⟶ D.space) (sY : Y ⟶ D.space) (hY : D.IsGood sY) (f : X ⟶ Y) (hf : f ≫ sY = sX)
@@ -111,7 +113,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) (G : ChowGroupSystem D) {X Y : D.
 /-- The canonical isomorphism `Y ×_Y X' ≅ X ×_X X'` identifying a test space `g : X' ⟶ X`
 viewed over `Y` through `f : X ⟶ Y` with the same test space viewed over `X`: both projections
 to `X'` are base changes of an identity, hence isomorphisms. -/
-abbrev restrictionComparisonIso : pullback (𝟙 Y) (g ≫ f) ≅ pullback (𝟙 X) g :=
+abbrev restrictionComparisonIso : Limits.pullback (𝟙 Y) (g ≫ f) ≅ Limits.pullback (𝟙 X) g :=
   (asIso (pullback.snd (𝟙 Y) (g ≫ f))).trans (asIso (pullback.snd (𝟙 X) g)).symm
 
 include hf in
@@ -183,3 +185,4 @@ end Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

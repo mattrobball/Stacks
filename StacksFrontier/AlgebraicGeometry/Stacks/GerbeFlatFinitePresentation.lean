@@ -60,15 +60,17 @@ The base change in `AlgebraicGeometry.Stack.AlgebraicStacks.HasFlatLfpLocalSecti
 * [Stacks Project, Tag 06QI](https://stacks.math.columbia.edu/tag/06QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity 1-morphism of an algebraic stack over `S` is flat.** -/
 private theorem isFlat_id (𝒵 : Stack.AlgebraicStacks.{u, w} B S hS) :
@@ -128,7 +130,7 @@ theorem isFlat_of_section {𝒲 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     IsFlat B S hS π :=
   isFlat_of_isSurjective_of_isFlat_comp B S hS s π
     (isFlat_of_twoIso B S hS (𝟙 𝒵) (s ≫ π)
-      (Bicategory.InducedBicategory.isoHom e.symm) (isFlat_id B S hS 𝒵))
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom e.symm) (isFlat_id B S hS 𝒵))
     hssurj hsflat
 
 /-- **A 1-morphism of algebraic stacks over `S` admitting a surjective flat section which is
@@ -140,7 +142,7 @@ theorem isLocallyOfFinitePresentation_of_section {𝒲 𝒵 : Stack.AlgebraicSta
     IsLocallyOfFinitePresentation B S hS π :=
   isLocallyOfFinitePresentation_of_comp_of_fppf B S hS s π
     (isLocallyOfFinitePresentation_of_twoIso B S hS (𝟙 𝒵) (s ≫ π)
-      (Bicategory.InducedBicategory.isoHom e.symm)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom e.symm)
       (isLocallyOfFinitePresentation_id B S hS 𝒵))
     hssurj hsflat hslfp
 
@@ -187,7 +189,7 @@ theorem isFlat_of_isGerbeOver {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} 
   obtain ⟨𝒵, g, hgsurj, hgflat, -, s, ⟨e⟩, hsflat, hslfp⟩ := hloc
   exact isFlat_twoFibreProduct_fst_descent B S hS f g
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g))
     hgsurj hgflat
     (isFlat_and_isLocallyOfFinitePresentation_snd_of_isGerbeOver B S hS f g hf s e
@@ -207,3 +209,4 @@ theorem isLocallyOfFinitePresentation_of_isGerbeOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

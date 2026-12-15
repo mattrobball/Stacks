@@ -151,7 +151,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The exterior algebra of a bundle of algebras, read as a graded algebra of presheaves of
 modules. This is the form in which the ungraded realization `Stacks.GradedAlgebra.Total` — the
@@ -220,7 +220,7 @@ theorem extIncl_mul_succAbove_succ (U : Cᵒᵖ) (m : ℕ)
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- Transport along an equality of degrees, read on sections, is `Stacks.degCast`. -/
-theorem eqToHom_val_app_eq_degCast (Y : ℤ → SheafOfModules.{w} (toRingCat J Osharp))
+theorem eqToHom_val_app_eq_degCast (Y : ℤ → SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
     {i j : ℤ} (h : i = j) (U : Cᵒᵖ) (y : (Y i).val.obj U) :
     (eqToHom (congrArg Y h)).val.app U y =
       Stacks.degCast (F := fun k => ((Y k).val.obj U : Type w)) h y := by
@@ -229,7 +229,7 @@ theorem eqToHom_val_app_eq_degCast (Y : ℤ → SheafOfModules.{w} (toRingCat J 
 /-- The inclusion of a homogeneous component into the ungraded realization, bundled as a linear
 map so that `map_sum` and `map_smul` apply to it. -/
 noncomputable def extInclLin (U : Cᵒᵖ) (i : ℤ) :
-    (A.exterior.piece i).val.obj U →ₗ[(toRingCat J Osharp).obj.obj U] (extTotal A).Total U where
+    (A.exterior.piece i).val.obj U →ₗ[(CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U] (extTotal A).Total U where
   toFun := (extTotal A).incl i
   map_add' := Stacks.GradedAlgebra.incl_add (extTotal A) i
   map_smul' r x := Stacks.GradedAlgebra.incl_smul (extTotal A) i r x
@@ -243,13 +243,13 @@ theorem extInclLin_apply (U : Cᵒᵖ) (i : ℤ) (x : (A.exterior.piece i).val.o
 This is a `def` with an ascribed result type, not a type ascription: `(SheafOfModules.unit R)`
 `.val.obj U` and `R.obj.obj U` are the same type, but instance search does not unfold the former,
 so a type ascription would leave the scalar unusable for the `Module` instance. -/
-noncomputable def unitScalar (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)) (U : Cᵒᵖ)
-    (e : F.val.obj U) : (toRingCat J Osharp).obj.obj U :=
+noncomputable def unitScalar (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : Cᵒᵖ)
+    (e : F.val.obj U) : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U :=
   φ.val.app U e
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- An isomorphism of sheaves of modules is inverse to its inverse, read on sections. -/
-theorem iso_hom_val_app_inv_val_app {M N : SheafOfModules.{w} (toRingCat J Osharp)} (i : M ≅ N)
+theorem iso_hom_val_app_inv_val_app {M N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (i : M ≅ N)
     (U : Cᵒᵖ) (y : N.val.obj U) : i.hom.val.app U (i.inv.val.app U y) = y := by
   have h : (SheafOfModules.Hom.val (i.inv ≫ i.hom)).app U y
       = (SheafOfModules.Hom.val (𝟙 N)).app U y := by rw [i.inv_hom_id]
@@ -264,7 +264,7 @@ hypothesis is forced — the existence theorem of Tag 062K is not available here
 than working with a chosen package: nothing below uses square-zeroness, graded commutativity,
 uniqueness, or the differential-graded-algebra presentation. -/
 structure KoszulChainData (A : SheafOfModules.TensorExteriorSymmetricAlgebras J F)
-    (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)) where
+    (φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) where
   /-- The differential lowers the exterior degree by one. -/
   d : ∀ n : ℤ, A.exterior.piece n ⟶ A.exterior.piece (n - 1)
   /-- The graded Leibniz rule on local homogeneous sections. -/
@@ -285,7 +285,7 @@ structure KoszulChainData (A : SheafOfModules.TensorExteriorSymmetricAlgebras J 
       (A.tensorToExterior.app 0).val.app U
         ((A.tensorPieceIso 0).inv.val.app U (φ.val.app U e))
   /-- The associated homological chain complex. -/
-  chain : ChainComplex (SheafOfModules.{w} (toRingCat J Osharp)) ℤ
+  chain : ChainComplex (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ
   /-- Its degree-`n` term is the degree-`n` exterior power. -/
   chain_X : ∀ n : ℤ, chain.X n = A.exterior.piece n
   /-- Its differential is the Koszul differential on the exterior power. -/
@@ -294,12 +294,12 @@ structure KoszulChainData (A : SheafOfModules.TensorExteriorSymmetricAlgebras J 
 
 namespace KoszulChainData
 
-variable {φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A φ)
+variable {φ : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A φ)
 
 /-- The degree-`i` component of the Koszul differential, followed by the inclusion into the
 ungraded realization, as a linear map. -/
 noncomputable def dTotalLin (U : Cᵒᵖ) (i : ℤ) :
-    (A.exterior.piece i).val.obj U →ₗ[(toRingCat J Osharp).obj.obj U] (extTotal A).Total U where
+    (A.exterior.piece i).val.obj U →ₗ[(CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U] (extTotal A).Total U where
   toFun x := (extTotal A).incl (i - 1) ((K.d i).val.app U x)
   map_add' x y := by rw [map_add, Stacks.GradedAlgebra.incl_add]
   map_smul' r x := by rw [RingHom.id_apply, map_smul, Stacks.GradedAlgebra.incl_smul]
@@ -307,7 +307,7 @@ noncomputable def dTotalLin (U : Cᵒᵖ) (i : ℤ) :
 /-- **The Koszul differential in the ungraded realization**: the linear endomorphism of the ring
 of sections of the exterior algebra over `U` assembled from the homogeneous components of `d`. -/
 noncomputable def dTotal (U : Cᵒᵖ) :
-    (extTotal A).Total U →ₗ[(toRingCat J Osharp).obj.obj U] (extTotal A).Total U :=
+    (extTotal A).Total U →ₗ[(CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U] (extTotal A).Total U :=
   DirectSum.toModule _ ℤ _ (K.dTotalLin U)
 
 /-- On the image of a homogeneous component of degree `i`, the ungraded differential is the
@@ -354,7 +354,7 @@ theorem dTotal_one (U : Cᵒᵖ) : K.dTotal U (1 : (extTotal A).Total U) = 0 := 
 /-- The ungraded differential of a degree-one section whose differential is a multiple of the
 unit. -/
 theorem dTotal_incl_one_of_eq (U : Cᵒᵖ) (a : (A.exterior.piece 1).val.obj U)
-    (c : (toRingCat J Osharp).obj.obj U)
+    (c : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
     (ha : (K.d 1).val.app U a = c • A.exterior.one.eval U) :
     K.dTotal U ((extTotal A).incl 1 a) = c • (1 : (extTotal A).Total U) := by
   rw [K.dTotal_incl, ha, Stacks.GradedAlgebra.incl_smul]
@@ -369,11 +369,11 @@ index bookkeeping is then `Fin.succ_succAbove_zero` and `Fin.succ_succAbove_succ
 the ring-level `Koszul.contraction_ιMulti`. -/
 theorem dTotal_incl_homogeneousProdLeft (U : Cᵒᵖ) (n : ℕ) :
     ∀ (z : Fin (n + 1) → (A.exterior.piece 1).val.obj U)
-      (g : Fin (n + 1) → (toRingCat J Osharp).obj.obj U),
+      (g : Fin (n + 1) → (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U),
       (∀ j, (K.d 1).val.app U (z j) = g j • A.exterior.one.eval U) →
       K.dTotal U ((extTotal A).incl ((n + 1 : ℕ) : ℤ)
           ((extTotal A).homogeneousProdLeft U (n + 1) z)) =
-        ∑ k : Fin (n + 1), ((-1 : (toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k) •
+        ∑ k : Fin (n + 1), ((-1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k) •
           (extTotal A).incl ((n : ℕ) : ℤ)
             ((extTotal A).homogeneousProdLeft U n fun j => z (k.succAbove j)) := by
   induction n with
@@ -386,22 +386,22 @@ theorem dTotal_incl_homogeneousProdLeft (U : Cᵒᵖ) (n : ℕ) :
   | succ m ih =>
     intro z g hz
     have hsum : (extTotal A).incl 1 (z 0) *
-        (∑ k : Fin (m + 1), ((-1 : (toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
+        (∑ k : Fin (m + 1), ((-1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
           (extTotal A).incl ((m : ℕ) : ℤ)
             ((extTotal A).homogeneousProdLeft U m fun j => z (k.succAbove j).succ)) =
-        ∑ k : Fin (m + 1), ((-1 : (toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
+        ∑ k : Fin (m + 1), ((-1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
           (extTotal A).incl ((m + 1 : ℕ) : ℤ)
             ((extTotal A).homogeneousProdLeft U (m + 1) fun j => z (k.succ.succAbove j)) := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun k _ => by
         rw [Stacks.GradedAlgebra.mul_smul_eq, extIncl_mul_succAbove_succ U m z k]
     have hrhs : ∑ k : Fin (m + 1 + 1),
-          ((-1 : (toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k) •
+          ((-1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k) •
             (extTotal A).incl ((m + 1 : ℕ) : ℤ)
               ((extTotal A).homogeneousProdLeft U (m + 1) fun j => z (k.succAbove j)) =
         g 0 • (extTotal A).incl ((m + 1 : ℕ) : ℤ)
             ((extTotal A).homogeneousProdLeft U (m + 1) fun j => z j.succ) -
-          ∑ k : Fin (m + 1), ((-1 : (toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
+          ∑ k : Fin (m + 1), ((-1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) ^ (k : ℕ) * g k.succ) •
             (extTotal A).incl ((m + 1 : ℕ) : ℤ)
               ((extTotal A).homogeneousProdLeft U (m + 1) fun j => z (k.succ.succAbove j)) := by
       rw [Fin.sum_univ_succ, Fin.succAbove_zero, sub_eq_add_neg, ← Finset.sum_neg_distrib]
@@ -533,7 +533,7 @@ variable {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieck
     (koszulFreeSheaf Osharp r)}
 
 variable {φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 variable (K : KoszulChainData.{u, u, u} A φ)
 
@@ -543,7 +543,7 @@ the scalars of those generators times the products with one factor dropped. -/
 theorem dNat_exteriorBasisSection (n : ℕ) (U : Opens ↥X) (i : Fin (n + 1) → Fin r) :
     (K.dNat n).val.app (op U) (exteriorBasisSection A U (n + 1) i) =
       ∑ k : Fin (n + 1),
-        ((-1 : (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U)) ^ (k : ℕ) *
+        ((-1 : (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op U)) ^ (k : ℕ) *
             unitScalar φ (op U) ((SheafOfModules.freeSection (ULift.up (i k))).eval (op U))) •
           exteriorBasisSection A U n fun j => i (k.succAbove j) := by
   have hz : ∀ j : Fin (n + 1), (K.d 1).val.app (op U) (exteriorGen A U (i j)) =
@@ -559,7 +559,7 @@ theorem dNat_exteriorBasisSection (n : ℕ) (U : Opens ↥X) (i : Fin (n + 1) �
 
 variable (f : Fin r → Osharp.obj.obj (op (⊤ : Opens ↥X)))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in
@@ -573,7 +573,7 @@ theorem germ_unitScalar_freeSection {x : ↥X} (U : Opens ↥X) (hx : x ∈ U) (
       Osharp.obj.map (homOfLE (le_top : U ≤ ⊤)).op (f k) := by
     rw [← hφ k]
     exact (PresheafOfModules.sections_property
-      ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
+      ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv φ
         (ULift.up k)) (homOfLE (le_top : U ≤ ⊤)).op).symm
   rw [hres]
   exact TopCat.Presheaf.germ_res_apply Osharp.obj (homOfLE le_top) x hx (f k)

@@ -25,15 +25,17 @@ inverse image of the structure map of `h`, and the identification of the structu
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of global functions along the chart morphism named by a chart diagram is pullback
 along its vertical morphism. -/
@@ -149,7 +151,7 @@ theorem restrictChartOpens_top_comm (d : ChartDiagram B S hS X.obj Y.obj f.hom) 
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
   change (d.schemeMap ⁻¹ᵁ ⊤).ι ≫ d.schemeMap = (d.schemeMap ∣_ ⊤) ≫ (⊤ : (chartScheme d.V).Opens).ι
-  rw [morphismRestrict_ι]
+  rw [AlgebraicGeometry.morphismRestrict_ι]
 
 /-- **The global sections of `W' ⟶ V` are the chart component of the algebra structure**, read on
 `W` through `𝒜(W) ⟶ 𝒜(W|_⊤) = Γ(W', ⊤)`. -/
@@ -228,3 +230,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

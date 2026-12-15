@@ -82,7 +82,7 @@ open scoped AlgebraicGeometry
 
 universe v' u' u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.BaseAdicFiltration
 
@@ -106,7 +106,7 @@ def adicQuotientIso :
       (adicProj p I n F)) :=
     isIso_idealPowerQuotientMap_cokernel_π (baseIdeal p I) (baseIdeal p I) n n le_rfl F
   exact doubleIdealPowerQuotientIso (baseIdeal p I) (baseIdeal p I) n (n + 1)
-    (Scheme.IdealSheafData.pow_le_pow_of_le (baseIdeal p I) (Nat.le_succ n))
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le (baseIdeal p I) (Nat.le_succ n))
     (adicProj p I n F) (idealPowerMultiple_idealPowerQuotient_eq_bot (baseIdeal p I) n F)
 
 /-- `Stacks.BaseAdicFiltration.adicQuotientIso`, retyped as a morphism out of the third term of
@@ -208,7 +208,7 @@ theorem isZero_rightDerived_one_gradedPiece_of_additive [IsNoetherianRing A] [I.
     IsZero ((G.rightDerived 1).obj ((gradedPiece p I n F).toSheafOfModules)) := by
   obtain ⟨k, ⟨iso⟩⟩ := exists_isoDirectSum_gradedPiece p I n F hflat
   exact IsZero.of_iso
-    (Functor.isZero_obj_biproduct (G.rightDerived 1)
+    (CategoryTheory.Functor.isZero_obj_biproduct (G.rightDerived 1)
       (fun _ : Fin k => specialFibre p I F) fun _ => h)
     (((G.rightDerived 1).mapIso iso).symm)
 

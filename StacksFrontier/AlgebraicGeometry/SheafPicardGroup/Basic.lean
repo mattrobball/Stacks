@@ -93,7 +93,7 @@ with no further work. Mathlib's `CommRing.Pic` is multiplicative for the same re
 universe v u w
 
 open CategoryTheory MonoidalCategory Stacks.SheafOfModules.TensorSheafification Stacks.TensorPowers
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.SheafPicardGroup
 
@@ -148,7 +148,7 @@ theorem mk_tensorSheaf (L N : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h�
     mk 𝒪 h𝒪 ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪) (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (L)).obj
       (N))) = mk 𝒪 h𝒪 L * mk 𝒪 h𝒪 N :=
-  (mk_eq_mk_of_iso 𝒪 h𝒪 (tensorIso 𝒪 h𝒪 L N).symm).trans (mk_mul 𝒪 h𝒪 L N)
+  (mk_eq_mk_of_iso 𝒪 h𝒪 (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L N).symm).trans (mk_mul 𝒪 h𝒪 L N)
 
 /-- The neutral class is the class of the monoidal unit. -/
 theorem mk_tensorUnit :

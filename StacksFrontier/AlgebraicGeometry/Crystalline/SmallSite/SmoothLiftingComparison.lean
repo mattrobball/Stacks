@@ -146,6 +146,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07VK](https://stacks.math.columbia.edu/tag/07VK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -161,9 +162,9 @@ attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry AlgebraicGeometry.Scheme.Hom
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -244,11 +245,11 @@ connection of part (2), is `Situation07MW.deRhamComparison`.
 This is a proposition; it is proved as `Situation07MW.deRhamComparison07MW` of
 `SmallSite/SmoothLiftingDeRhamCohomology07MW.lean`, and carries no tag attribute. -/
 def DeRhamComparison07MW [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
-    [HasDerivedCategory (TwistedModules T.toBase)] : Prop :=
-  ∀ F : _root_.SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
-    ∃ M : ModuleWithConnection T.toBase,
+    [HasDerivedCategory (AlgebraicGeometry.Scheme.Hom.TwistedModules T.toBase)] : Prop :=
+  ∀ F : _root_.SheafOfModules.{u} (structureSheaf S), (SheafOfModules.IsQuasicoherentOnSite F) →
+    ∃ M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase,
       Nonempty (moduleULiftDerivedGlobalSections S F ≅
-        derivedBaseGlobalSections T.toBase M.complex)
+        AlgebraicGeometry.Scheme.Hom.derivedBaseGlobalSections T.toBase M.complex)
 
 /-! ### The de Rham side in the unbounded derived category -/
 
@@ -257,10 +258,10 @@ which is where perfectness is a condition.  The category of the inclusion is nam
 the reason given in `SmallSite/PerfectnessReduction.lean`: left to instance search, the derived
 category model of `ModuleCat.{u + 1} A` is found by `ModuleCat.hasDerivedCategory`, which holds
 only when the module universe equals the ring universe and so is the wrong model here. -/
-abbrev deRhamGlobalSectionsUnbounded (M : ModuleWithConnection T.toBase) :
+abbrev deRhamGlobalSectionsUnbounded (M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase) :
     DerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) :=
   (DerivedCategory.Plus.ι (C := ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))).obj
-    (derivedBaseGlobalSections T.toBase M.complex)
+    (AlgebraicGeometry.Scheme.Hom.derivedBaseGlobalSections T.toBase M.complex)
 
 /-- **The stupid filtration of the de Rham side, with perfect graded pieces.**  For every
 `𝒪_Y`-module with integrable connection there are a finite decreasing filtration
@@ -286,7 +287,7 @@ Those conditions are not discharged.
 
 This is a proposition, not a theorem, and carries no tag attribute. -/
 def StupidFiltration07MW : Prop :=
-  ∀ M : ModuleWithConnection T.toBase,
+  ∀ M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase,
     ∃ (L G : ℕ → DerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))) (n : ℕ),
       L 0 = T.deRhamGlobalSectionsUnbounded M ∧ IsZero (L n) ∧
         (∀ i < n, StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (G i)) ∧
@@ -299,7 +300,7 @@ perfect graded pieces.**  This is [Stacks, Tag 066R] iterated,
 `StacksDraft.Perfect.isPerfect_of_filtration_desc`, at the filtration
 `StupidFiltration07MW` supplies. -/
 theorem isPerfect_deRhamGlobalSectionsUnbounded (h : T.StupidFiltration07MW)
-    (M : ModuleWithConnection T.toBase) :
+    (M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase) :
     StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (T.deRhamGlobalSectionsUnbounded M) := by
   obtain ⟨L, G, n, hL0, hzero, hG, hT⟩ := h M
   rw [← hL0]
@@ -323,9 +324,9 @@ This is `RΓ(Y, -)` of the single complex on the degree-`q` term of
 `AlgebraicGeometry.Scheme.Hom.ModuleWithConnection.complex`, which is the twisted form
 `ℱ_Y ⊗_{𝒪_Y} Ω^q_{Y/S}` by `ModuleWithConnection.complex_X`.  It is the object
 [Stacks, Tag 07VK] (1) is about, once `Y ⟶ S` is proper and the form is coherent and flat. -/
-abbrev deRhamGradedPiece (M : ModuleWithConnection T.toBase) (q : ℕ) :
+abbrev deRhamGradedPiece (M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase) (q : ℕ) :
     DerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) :=
-  StacksDraft.StupidFiltration.derivedSingle (baseGlobalSectionsFunctor T.toBase) (q : ℤ)
+  StacksDraft.StupidFiltration.derivedSingle (AlgebraicGeometry.Scheme.Hom.baseGlobalSectionsFunctor T.toBase) (q : ℤ)
     (M.complex.X q)
 
 omit [HasDerivedCategory (ModuleSheaf S)] in
@@ -353,13 +354,13 @@ What is bought is that the hypotheses now speak about the *individual terms* of 
 which is where [Stacks, Tag 07VK] applies, instead of about a filtration of the whole object;
 `StupidFiltration07MW` bundled the two together with the filtration itself. -/
 theorem isPerfect_deRhamGlobalSectionsUnbounded_of_isPerfect_deRhamGradedPiece
-    (M : ModuleWithConnection T.toBase) (n : ℕ)
+    (M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase) (n : ℕ)
     (hvanish : ∀ q : ℕ, n ≤ q → IsZero (M.complex.X q))
     (hgraded : ∀ q : ℕ, q < n →
       StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (T.deRhamGradedPiece M q)) :
     StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (T.deRhamGlobalSectionsUnbounded M) :=
   StacksDraft.StupidFiltration.isPerfect_derivedObjNat
-    (baseGlobalSectionsFunctor T.toBase) M.complex n hvanish hgraded
+    (AlgebraicGeometry.Scheme.Hom.baseGlobalSectionsFunctor T.toBase) M.complex n hvanish hgraded
 
 omit [HasDerivedCategory (ModuleSheaf S)] in
 /-- **`StupidFiltration07MW` follows from the vanishing of the twisted forms in large degrees
@@ -376,7 +377,7 @@ there, and a one-step filtration carries no information (see the module document
 `perfect07MX_of_deRhamComparison07MW`, which is stated against `StupidFiltration07MW`, can be
 used unchanged. -/
 theorem stupidFiltration07MW_of_isPerfect_deRhamGradedPiece
-    (h : ∀ M : ModuleWithConnection T.toBase, ∃ n : ℕ,
+    (h : ∀ M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase, ∃ n : ℕ,
       (∀ q : ℕ, n ≤ q → IsZero (M.complex.X q)) ∧
       ∀ q : ℕ, q < n →
         StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (T.deRhamGradedPiece M q)) :
@@ -456,7 +457,7 @@ part (3) of the remark (proved as `Situation07MW.deRhamComparison07MW` in a late
 `perfect07MX_of_deRhamComparison07MW`. -/
 theorem perfect07MX_of_deRhamComparison07MW_of_isPerfect_deRhamGradedPiece (T : Situation07MW S)
     (hcomp : T.DeRhamComparison07MW)
-    (hgraded : ∀ M : ModuleWithConnection T.toBase, ∃ n : ℕ,
+    (hgraded : ∀ M : AlgebraicGeometry.Scheme.Hom.ModuleWithConnection T.toBase, ∃ n : ℕ,
       (∀ q : ℕ, n ≤ q → IsZero (M.complex.X q)) ∧
       ∀ q : ℕ, q < n →
         StacksDraft.Perfect.IsPerfect.{u, u + 1, u + 2} (T.deRhamGradedPiece M q)) :
@@ -471,3 +472,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

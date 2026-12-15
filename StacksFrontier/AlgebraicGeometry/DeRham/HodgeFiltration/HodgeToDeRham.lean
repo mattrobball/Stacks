@@ -61,18 +61,20 @@ induced by the de Rham differential, and it squares to zero because `d ∘ d = 0
 * [Stacks Project, Tag 0FLK](https://stacks.math.columbia.edu/tag/0FLK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
 open Stacks.Cohomology.Leray (sectionsFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- Cohomology of abelian sheaves over an open subset is an additive functor. This is the
 `additive` field of the cohomological `δ`-functor of [Stacks, Tag 010Q]; Mathlib does not record
@@ -83,7 +85,7 @@ instance additive_rightDerived_sectionsFunctor (Y : TopCat.{u}) (U : Opens Y) (q
     (sectionsFunctor Y U)).additive q
 
 variable {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -118,3 +120,4 @@ theorem hodgeToDeRhamFirstPage_d (q p : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

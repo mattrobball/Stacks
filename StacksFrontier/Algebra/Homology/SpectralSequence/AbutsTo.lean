@@ -70,14 +70,16 @@ objects of a parameter category; `AbutsTo` never asks.
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CochainComplex FilteredComplexSpectralSequence
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CochainComplex FilteredComplexSpectralSequence
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -91,11 +93,11 @@ existentially quantified.  For the functorial form, carrying the filtration as a
 `Fil(𝒜)` and demanding naturality of the identifications, see
 `Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo`. -/
 def AbutsTo {r₀ : ℤ} (E : CohomologicalSpectralSequence C r₀) (H : ℤ → C) : Prop :=
-  (∀ p q : ℤ, E.HasPageInfinityAt (p, q)) ∧
+  (∀ p q : ℤ, (HasPageInfinityAt E (p, q))) ∧
     ∃ (F : ∀ n : ℤ, ℤ → Subobject (H n)) (hF : ∀ n : ℤ, Antitone (F n)),
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ F n a = ⊤ ∧ F n b = ⊥) ∧
       ∀ p q : ℤ, Nonempty
-        (E.pageInfinity (p, q) ≅
+        ((pageInfinity E (p, q)) ≅
           cokernel (Subobject.ofLE (F (p + q) (p + 1)) (F (p + q) p)
             (hF (p + q) (by omega))))
 
@@ -107,10 +109,10 @@ This is what lets `CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite`, which
 `CohomologicalSpectralSequence C 0`, serve a consumer such as [Stacks, Tag 01F2] whose spectral
 sequence is an `E₂CohomologicalSpectralSequence`. -/
 theorem AbutsTo.shiftStart {r₀ r₁ : ℤ} {E : CohomologicalSpectralSequence C r₀} {H : ℤ → C}
-    (hE : AbutsTo E H) (h : r₀ ≤ r₁) : AbutsTo (E.shiftStart h) H := by
+    (hE : AbutsTo E H) (h : r₀ ≤ r₁) : AbutsTo ((SpectralSequence.shiftStart E h)) H := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
   refine ⟨fun p q => have := hinf p q; inferInstance, F, hF, hbounds, fun p q => ?_⟩
-  have : E.HasPageInfinityAt (p, q) := hinf p q
+  have : (HasPageInfinityAt E (p, q)) := hinf p q
   exact ⟨SpectralSequence.shiftStart_pageInfinityIso E h (p, q) ≪≫ (hgr p q).some⟩
 
 end CategoryTheory.SpectralSequence
@@ -140,8 +142,8 @@ theorem abutsTo_of_isDegreewiseFinite (K : Filtered C) (F : ∀ (_p n : ℤ), Su
     (E : CohomologicalSpectralSequence C 0)
     (hE : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
       cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
-    (hK : K.filtration.IsDegreewiseFinite) :
-    SpectralSequence.AbutsTo E (fun n => K.X.homology n) := by
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) :
+    CategoryTheory.SpectralSequence.AbutsTo E (fun n => K.X.homology n) := by
   obtain ⟨-, hbounds, -, -, -⟩ := isBounded_and_converges_of_isDegreewiseFinite K hK F hF Z hZ
     D hD (fun n p => K.inducedFiltrationStep n p) (fun _ _ => rfl) E hE
   refine ⟨hasPageInfinityAt_of_isDegreewiseFinite' K F hF Z hZ D hD E hE hK,
@@ -159,8 +161,8 @@ discharged and degreewise finiteness is the only one left. -/
 @[stacks 012W "(2) and (3), for the canonical spectral sequence of a filtered complex",
   sga "4 Vbis 2.5.2" "partial"]
 theorem abutsTo_of_isDegreewiseFinite' (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) :
-    SpectralSequence.AbutsTo (spectralSequenceFunctor.obj K) (fun n => K.X.homology n) :=
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) :
+    CategoryTheory.SpectralSequence.AbutsTo (spectralSequenceFunctor.obj K) (fun n => K.X.homology n) :=
   abutsTo_of_isDegreewiseFinite K (filtrationSubobject K) (fun _ _ => rfl)
     (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
     (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl) _
@@ -172,11 +174,12 @@ along `CategoryTheory.SpectralSequence.AbutsTo.shiftStart`, in the shape a consu
 spectral sequence is an `E₂CohomologicalSpectralSequence` -- such as [Stacks, Tag 01F2] -- asks
 for. -/
 theorem abutsTo_shiftStart_of_isDegreewiseFinite (K : Filtered C) {r₁ : ℤ} (h : (0 : ℤ) ≤ r₁)
-    (hK : K.filtration.IsDegreewiseFinite) :
-    SpectralSequence.AbutsTo ((spectralSequenceFunctor.obj K).shiftStart h)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) :
+    CategoryTheory.SpectralSequence.AbutsTo ((CategoryTheory.SpectralSequence.shiftStart (spectralSequenceFunctor.obj K) h))
       (fun n => K.X.homology n) :=
   (abutsTo_of_isDegreewiseFinite' K hK).shiftStart h
 
 end CochainComplex.Filtered
 
 end
+end Stacks

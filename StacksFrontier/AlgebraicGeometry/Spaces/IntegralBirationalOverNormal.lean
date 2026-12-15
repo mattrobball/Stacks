@@ -60,13 +60,15 @@ comparison isomorphism and down to the underlying morphism of schemes.
 * [Stacks Project, Tag 0B4E](https://stacks.math.columbia.edu/tag/0B4E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Recognising an isomorphism of sheaves on a locally surjective family -/
 
@@ -174,7 +176,7 @@ integral by `AlgebraicGeometry.integral_of_reduced_birational_to_integral`, so
   ega "IV 8.12.10" "special case",
   ega "IV 8.12.10.1" "more general"]
 private theorem isIso_of_isReduced_of_isBirational_of_isNormal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced X] [IsNormal Y] [IsIntegralHom f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced X] [IsNormal Y] [AlgebraicGeometry.IsIntegralHom f]
     (hf : IsBirational f) (hfinite : (irreducibleComponents Y).Finite) : IsIso f := by
   obtain ⟨ι, Z, hnormalZ, hintegralZ, ⟨e⟩⟩ :=
     (isNormal_iff_exists_iso_coproduct
@@ -195,25 +197,25 @@ private theorem isIso_of_isReduced_of_isBirational_of_isNormal
       exact e.hom.homeomorph.apply_symm_apply y
     · intro x hx
       have := hf.isIso_stalkMap x hx
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       exact (asIso ((e.hom).stalkMap (f x)) ≪≫ asIso (f.stalkMap x)).isIso_hom
-  let sigma : (∐ Z).OpenCover := sigmaOpenCover Z
+  let sigma : (∐ Z).OpenCover := AlgebraicGeometry.sigmaOpenCover Z
   have : IsIso (f ≫ e.hom) :=
-    (IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-      (P := .isomorphisms Scheme) (fun i => (sigma.f i).opensRange)
+    (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+      (P := .isomorphisms AlgebraicGeometry.Scheme) (fun i => (sigma.f i).opensRange)
       (by simpa using sigma.iSup_opensRange)).2 fun i => by
       let Ui := (sigma.f i).opensRange
       let ei : sigma.X i ≅ Ui.toScheme :=
-        IsOpenImmersion.isoOfRangeEq (sigma.f i) Ui.ι (by simp [Ui])
-      have : IsIntegral (sigma.X i) := hintegralZ i
-      have : IsIntegral Ui.toScheme := IsIntegral.of_isIso ei.hom
+        AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (sigma.f i) Ui.ι (by simp [Ui])
+      have : AlgebraicGeometry.IsIntegral (sigma.X i) := hintegralZ i
+      have : AlgebraicGeometry.IsIntegral Ui.toScheme := AlgebraicGeometry.IsIntegral.of_isIso ei.hom
       have : IsNormal Ui.toScheme := ObjectProperty.prop_of_iso IsNormal ei (hnormalZ i)
-      have : IsIntegralHom ((f ≫ e.hom) ∣_ Ui) :=
+      have : AlgebraicGeometry.IsIntegralHom ((f ≫ e.hom) ∣_ Ui) :=
         MorphismProperty.IsStableUnderBaseChange.of_isPullback
-          (isPullback_morphismRestrict (f ≫ e.hom) Ui).flip inferInstance
+          (AlgebraicGeometry.isPullback_morphismRestrict (f ≫ e.hom) Ui).flip inferInstance
       have hbirRes : IsBirational ((f ≫ e.hom) ∣_ Ui) :=
         birational_morphismRestrict (f ≫ e.hom) hf' Ui
-      have : IsIntegral ((f ≫ e.hom) ⁻¹ᵁ Ui).toScheme :=
+      have : AlgebraicGeometry.IsIntegral ((f ≫ e.hom) ⁻¹ᵁ Ui).toScheme :=
         integral_of_reduced_birational_to_integral _ hbirRes
       exact isIso_of_isIntegralHom_of_isBirational_of_isNormal _ hbirRes
   exact IsIso.of_isIso_comp_right f e.hom
@@ -223,12 +225,12 @@ private theorem isIso_of_isReduced_of_isBirational_of_isNormal
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_IntegralBirationalOverNormal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Shortcut for pullbacks of presheaves on the big fppf site. -/
 instance (priority := high) hasPullback_presheaf_IntegralBirationalOverNormal
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -241,7 +243,7 @@ bijection on generic points into the corresponding bijection of scheme points, a
 `c` and `d` built from the identification compute the induced map of local rings through
 `AlgebraicGeometry.Space.exists_genericLocalRingMap` as the stalk map of the morphism. -/
 private theorem isBirational_toScheme_map_of_yonedaIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U V : BigFppfOver B S hS)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
@@ -305,7 +307,7 @@ private theorem isBirational_toScheme_map_of_yonedaIso
     exact hcomp.congr (fun x _ => hqeq x)
   · intro x hx
     have hxF : eSource x ∈ genericPoints (Space.points B S hS F) :=
-      (eSource.mem_genericPoints_iff x).2 hx
+      ((Homeomorph.mem_genericPoints_iff eSource x)).2 hx
     have hyF := hbijAlg.mapsTo hxF
     obtain ⟨pX, hpX⟩ := Space.exists_fieldValuedPoint_schemePoint_eq B S hS U x
     obtain ⟨pY, hpY⟩ := Space.exists_fieldValuedPoint_schemePoint_eq B S hS V (q x)
@@ -327,7 +329,7 @@ private theorem isBirational_toScheme_map_of_yonedaIso
         immersion := e.hom
         isOpen := by
           change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) e.hom
           exact MorphismProperty.of_isIso _ e.hom
         point := pX
@@ -339,7 +341,7 @@ private theorem isBirational_toScheme_map_of_yonedaIso
         immersion := 𝟙 _
         isOpen := by
           change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) (𝟙 (yoneda.obj V))
           exact MorphismProperty.of_isIso _ (𝟙 (yoneda.obj V))
         point := pY
@@ -387,10 +389,10 @@ A surjective étale atlas is refined by affine objects of the site, and the two 
 compose: the atlas base-changes to a surjective étale morphism of the site over any test
 object, and the affine refinement of the atlas pulls back to that base change. -/
 private theorem exists_affine_etale_family_isLocallySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (g : ∀ i, yoneda.obj (V i) ⟶ Y),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       (∀ i, Space.IsEtale B S hS (g i)) ∧
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
         (familyPresheafDesc (fun i => yoneda.obj (V i)) g) := by
@@ -409,9 +411,9 @@ private theorem exists_affine_etale_family_isLocallySurjective
     have hrep := haetale.rep
     let u₀ : hrep.pullback w ⟶ U := Yoneda.fullyFaithful.preimage (hrep.fst w)
     have hu₀ : yoneda.map u₀ = hrep.fst w := Yoneda.fullyFaithful.map_preimage _
-    have hEt : Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+    have hEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
       haetale.property w (hrep.fst w) (hrep.snd w) (hrep.isPullback w)
-    have hSu : Surjective ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+    have hSu : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
       hasurj.property w (hrep.fst w) (hrep.snd w) (hrep.isPullback w)
     have hsq : yoneda.map u₀ ≫ a = yoneda.map (hrep.snd w) ≫ w := by
       rw [hu₀]
@@ -463,7 +465,7 @@ target normal with finitely many irreducible components, whence it is an isomorp
 `AlgebraicGeometry.isIso_of_isReduced_of_isBirational_of_isNormal`. -/
 @[stacks 0B4E, ega "IV 8.12.10.1"]
 theorem isIso_of_isIntegralHom_of_isBirational_of_isNormal_of_isReduced
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecentX : IsDecentSpace B S hS X) (hdecentY : IsDecentSpace B S hS Y)
@@ -476,24 +478,24 @@ theorem isIso_of_isIntegralHom_of_isBirational_of_isNormal_of_isReduced
     (hbirational : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
     (hnormalY : IsNormal B S hS Y)
     (hreducedX : HasEtaleLocalProperty B S hS X
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) :
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) :
     IsIso f := by
   obtain ⟨I, V, g, haff, hgetale, hls⟩ :=
     exists_affine_etale_family_isLocallySurjective B S hS hY
   refine isIso_of_isIso_familyPullback_snd_of_isLocallySurjective
     (BigFppfOver.topology B S hS) f g hls hX.isSheaf hY.isSheaf ?_
   intro i
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)) := haff i
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i)) := haff i
   obtain ⟨W, p, q, hpb, haffW, hintp⟩ := hintegral (V i) (haff i) (g i)
   -- the chart base change is reduced, because it is étale over the reduced source
   have hWred : _root_.AlgebraicGeometry.IsReduced
       ((BigFppfOver.toScheme B S hS).obj W) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hX).mp hreducedX W q
+      (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hX).mp hreducedX W q
       ((isEtale_iff_presheaf_of_yoneda B S hS q).1
         (isEtale_of_isPullback_yoneda B S hS hpb.flip (hgetale i)))
   -- the chart is normal, being étale over the normal target
-  have hVnormal : _root_.AlgebraicGeometry.IsNormal
+  have hVnormal : AlgebraicGeometry.IsNormal
       ((BigFppfOver.toScheme B S hS).obj (V i)) :=
     (isNormal_iff_forall_etale B S hS Y hY).mp hnormalY (V i) (g i)
       ((isEtale_iff_presheaf_of_yoneda B S hS (g i)).1 (hgetale i))
@@ -508,7 +510,7 @@ theorem isIso_of_isIntegralHom_of_isBirational_of_isNormal_of_isReduced
       (finite_irreducibleComponents_of_isEtale_of_isAffine B S hS hY hdecentY hfiniteY
         (V i) (g i) (hgetale i))
   -- birationality descends to the underlying morphism of schemes
-  have hbirp : _root_.AlgebraicGeometry.IsBirational
+  have hbirp : AlgebraicGeometry.IsBirational
       ((BigFppfOver.toScheme B S hS).map p) :=
     isBirational_toScheme_map_of_yonedaIso B S hS W (V i) _ _ _ _ _ _
       hpb.isoPullback (pullback.snd f (g i)) p hpb.isoPullback_hom_snd
@@ -530,3 +532,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

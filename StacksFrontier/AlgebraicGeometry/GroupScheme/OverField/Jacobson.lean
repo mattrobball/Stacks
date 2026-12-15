@@ -48,10 +48,11 @@ phrase "cardinality is large enough" is expressed by the existence of a cardinal
 * [Stacks Project, Tag 0479](https://stacks.math.columbia.edu/tag/0479)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry CommRingCat
+open _root_.AlgebraicGeometry CommRingCat
 
 namespace AlgebraicGeometry
 
@@ -82,7 +83,7 @@ theorem exists_affineOpenCover_jacobson_and_isAlgebraic_residueField_withBound
     ∃ (ι : Type u) (U : ι → X.Opens),
       IsOpenCover U ∧
         ((∀ i, IsAffineOpen (U i)) ∧
-          (∀ (K : Type u) [Field K] [Algebra k K], Cardinal.mk K > X.size →
+          (∀ (K : Type u) [Field K] [Algebra k K], Cardinal.mk K > (AlgebraicGeometry.Scheme.size X) →
             ∀ i,
               let Y := pullback (C := Scheme.{u}) ((U i).ι ≫ f)
                 (Spec.map (ofHom (algebraMap k K)))
@@ -212,7 +213,7 @@ theorem exists_affineOpenCover_jacobson_and_isAlgebraic_residueField_withBound
       pullbackSymmetry_hom_comp_fst]
     exact IsPullback.isoIsPullback_hom_snd _ _ hY (IsPullback.of_hasPullback fR fK)
   have hcard : Cardinal.lift.{u} (Cardinal.mk R) < Cardinal.lift.{u} (Cardinal.mk K) := by
-    simpa using (X.mk_sections_le_size ⟨V, hV⟩).trans_lt hK
+    simpa using ((AlgebraicGeometry.Scheme.mk_sections_le_size X ⟨V, hV⟩)).trans_lt hK
   have := isJacobsonRing_tensorProduct_of_card_lt k R K hcard
   exact key e₂ _ hg fun m _ =>
     Algebra.isAlgebraic_tensorProduct_quotient_of_card_lt k R K hcard m
@@ -241,7 +242,7 @@ theorem exists_affineOpenCover_jacobson_and_isAlgebraic_residueField
                     Algebra.IsAlgebraic K (Y.residueField x)))) := by
   obtain ⟨ι, U, hU, hAffine, hJ⟩ :=
     exists_affineOpenCover_jacobson_and_isAlgebraic_residueField_withBound k X f
-  exact ⟨ι, U, X.size, hU, hAffine, hJ⟩
+  exact ⟨ι, U, (AlgebraicGeometry.Scheme.size X), hU, hAffine, hJ⟩
 
 /-- **The base change of a scheme to a field larger than the scheme is Jacobson.** Let `X` be a
 scheme over a field `k` and `K/k` an extension with `#K` above the size of `X`. Then `X_K` is a
@@ -249,7 +250,7 @@ Jacobson scheme: it is covered by the base changes of the affine opens of `X`, e
 Jacobson. -/
 theorem jacobsonSpace_pullback_of_size_lt
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (K : Type u) [Field K] [Algebra k K] (hK : X.size < Cardinal.mk K) :
+    (K : Type u) [Field K] [Algebra k K] (hK : (AlgebraicGeometry.Scheme.size X) < Cardinal.mk K) :
     JacobsonSpace ↑(pullback f (Spec.map (ofHom (algebraMap k K)))) := by
   obtain ⟨ι, U, hU, _, hJ⟩ :=
     exists_affineOpenCover_jacobson_and_isAlgebraic_residueField_withBound k X f
@@ -272,9 +273,10 @@ theorem jacobsonSpace_pullback_of_large_cardinality
     ∃ κ : Cardinal.{u}, ∀ (K : Type u) [Field K] [Algebra k K],
       κ ≤ Cardinal.mk K →
         JacobsonSpace ↑(pullback f (Spec.map (ofHom (algebraMap k K)))) :=
-  ⟨Order.succ X.size, fun K _ _ hK =>
-    jacobsonSpace_pullback_of_size_lt k X f K ((Order.lt_succ X.size).trans_le hK)⟩
+  ⟨Order.succ (AlgebraicGeometry.Scheme.size X), fun K _ _ hK =>
+    jacobsonSpace_pullback_of_size_lt k X f K ((Order.lt_succ (AlgebraicGeometry.Scheme.size X)).trans_le hK)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

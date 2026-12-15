@@ -31,13 +31,15 @@ many relations in `N_x`, and those relations hold on a neighbourhood of `x`.
 * [Stacks Project, Tag 00HK](https://stacks.math.columbia.edu/tag/00HK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace TensorProduct
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An expression that vanishes trivially is killed by every balanced biadditive map.**  If
 `e_j = ∑_κ a_{jκ} f_κ`, `∑_κ a'_{lκ} f_κ = 0` and `∑_j a_{jκ} y_j + ∑_l a'_{lκ} z_l = 0`, then
@@ -264,3 +266,4 @@ end Stalk
 end AlgebraicGeometry
 
 end
+end Stacks

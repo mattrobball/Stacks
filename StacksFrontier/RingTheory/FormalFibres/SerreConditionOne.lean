@@ -40,10 +40,11 @@ ring are geometrically regular, hence regular, hence satisfy every `(Sₙ)`.
 * [Stacks Project, Tag 07GH](https://stacks.math.columbia.edu/tag/07GH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -258,3 +259,4 @@ public theorem le_ringKrullDim_quotient_adicCompletion_iff_of_surjective
     (hasSerreCondition_one_formalFibres_of_surjective f hsurj hFibres)
 
 end
+end Stacks

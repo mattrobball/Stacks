@@ -67,33 +67,35 @@ transport of quasi-coherence and finite presentation is then
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The étale charts of an algebraic space over `S` are étale charts of its view over `Spec ℤ`:
 the chart `a : h_U ⟶ X` becomes its lower-shriek extension. -/
 noncomputable def smallEtaleToIntegers :
-    SmallEtale B S hS X ⥤ SmallEtale B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) where
+    SmallEtale B S hS X ⥤ SmallEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) where
   obj U := ⟨CostructuredArrow.mk
-      (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) U.obj.hom),
-    (presheaf_relocalizeChart_iff B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ)
+      (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) U.obj.hom),
+    (presheaf_relocalizeChart_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ)
       (@AlgebraicGeometry.Etale.{u}) U.obj.hom).2 U.property⟩
   map {U V} g := ObjectProperty.homMk (CostructuredArrow.homMk
       ((Over.map (integersMap B S hS hZ)).map g.hom.left) (by
         change yoneda.map ((Over.map (integersMap B S hS hZ)).map g.hom.left) ≫
-            relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) V.obj.hom =
-          relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) U.obj.hom
+            relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) V.obj.hom =
+          relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) U.obj.hom
         rw [relocalizeChart_naturality]
         exact congrArg _ (CostructuredArrow.w g.hom)))
   map_id _ := rfl
@@ -102,7 +104,7 @@ noncomputable def smallEtaleToIntegers :
 /-- The comparison functor leaves the underlying object of `Sch_κ` of a chart unchanged. -/
 theorem smallEtaleToIntegers_comp_toSchemes :
     smallEtaleToIntegers B S hS hZ X ⋙
-        SmallEtale.toSchemes B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) =
+        SmallEtale.toSchemes B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) =
       SmallEtale.toSchemes B S hS X := rfl
 
 
@@ -111,20 +113,20 @@ variable {B S hS hZ X}
 /-- The section of the view over `Spec ℤ` named by the extension of a chart, read through the
 comparison `relocalizeBaseHom`: it is the factorization together with the section of the chart. -/
 theorem yonedaEquiv_relocalizeBaseHom_comp_relocalizeChart
-    {V : BigFppfOver B (⊤_ Scheme.{u}) hZ} {ψ : V.left ⟶ B.obj hS}
+    {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} {ψ : V.left ⟶ B.obj hS}
     (hψ : ψ ≫ integersMap B S hS hZ = V.hom) (a : yoneda.obj (Over.mk ψ) ⟶ X) :
     yonedaEquiv (yoneda.map
-        (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ) ≫
-        relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) a) =
+        (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ) ≫
+        relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) a) =
       ⟨⟨ψ, yonedaEquiv a⟩, hψ⟩ := by
   let U : BigFppfOver B S hS := Over.mk ψ
   let ρ := relocalizedYonedaIso B (B.obj hS) (B.obj hZ) (integersMap B S hS hZ) U
   have hρ : ρ.inv.app (op V)
-      (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ)
+      (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ)
       = ⟨⟨ψ, (𝟙 U : U ⟶ U)⟩, hψ⟩ := by
     change (relocalizedYonedaRepresentableBy B (B.obj hS) (B.obj hZ)
       (integersMap B S hS hZ) U).homEquiv
-      (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ) =
+      (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) hψ) =
         ⟨⟨ψ, (𝟙 U : U ⟶ U)⟩, hψ⟩
     apply Subtype.ext
     apply Sigma.ext
@@ -134,23 +136,23 @@ theorem yonedaEquiv_relocalizeBaseHom_comp_relocalizeChart
     · dsimp [relocalizedYonedaRepresentableBy]
       exact heq_of_eq (Over.OverMorphism.ext rfl)
   rw [yonedaEquiv_apply]
-  have hEval : ((yoneda.map (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+  have hEval : ((yoneda.map (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ) hψ) ≫
-        relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) a).app (op V))
+        relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) a).app (op V))
         (𝟙 V) =
-      ((OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map a).app (op V)
-        (ρ.inv.app (op V) (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map a).app (op V)
+        (ρ.inv.app (op V) (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ) hψ)) := rfl
   rw [hEval, hρ]
   rfl
 
 /-- Every chart of the view over `Spec ℤ` is the extension of the chart named by its section,
 read through the comparison `relocalizeBaseHom`. -/
-theorem eq_relocalizeBaseHom_comp_relocalizeChart {V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+theorem eq_relocalizeBaseHom_comp_relocalizeChart {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     (ψ : yoneda.obj V ⟶ viewOverIntegers B S hS hZ X) :
-    ψ = yoneda.map (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ)
+    ψ = yoneda.map (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ)
         (yonedaEquiv ψ).property) ≫
-      relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ)
+      relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ)
         (yonedaEquiv.symm (yonedaEquiv ψ).val.2) := by
   apply yonedaEquiv.injective
   rw [yonedaEquiv_relocalizeBaseHom_comp_relocalizeChart]
@@ -159,7 +161,7 @@ theorem eq_relocalizeBaseHom_comp_relocalizeChart {V : BigFppfOver B (⊤_ Schem
 
 /-- The factorization of a section of the view over `Spec ℤ` transported along a morphism of the
 site is the composite of the underlying morphism of schemes with the factorization. -/
-theorem viewOverIntegers_fst_eq_of_eq_map {V V' : BigFppfOver B (⊤_ Scheme.{u}) hZ} (m : V ⟶ V')
+theorem viewOverIntegers_fst_eq_of_eq_map {V V' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (m : V ⟶ V')
     {p : (viewOverIntegers B S hS hZ X).obj (op V)}
     {p' : (viewOverIntegers B S hS hZ X).obj (op V')}
     (hp : p = (viewOverIntegers B S hS hZ X).map m.op p') :
@@ -169,7 +171,7 @@ theorem viewOverIntegers_fst_eq_of_eq_map {V V' : BigFppfOver B (⊤_ Scheme.{u}
 
 /-- The section of `X` of a section of the view over `Spec ℤ` transported along a morphism of the
 site is the restriction of the section along the underlying morphism of schemes. -/
-theorem viewOverIntegers_snd_eq_of_eq_map {V V' : BigFppfOver B (⊤_ Scheme.{u}) hZ} (m : V ⟶ V')
+theorem viewOverIntegers_snd_eq_of_eq_map {V V' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (m : V ⟶ V')
     {p : (viewOverIntegers B S hS hZ X).obj (op V)}
     {p' : (viewOverIntegers B S hS hZ X).obj (op V')}
     (hp : p = (viewOverIntegers B S hS hZ X).map m.op p') (e : m.left ≫ p'.val.1 = p.val.1) :
@@ -179,14 +181,14 @@ theorem viewOverIntegers_snd_eq_of_eq_map {V V' : BigFppfOver B (⊤_ Scheme.{u}
 
 /-- The chart of `X` named by a chart of its view over `Spec ℤ` is an étale chart. -/
 theorem isEtaleChart_of_viewOverIntegers
-    (A : SmallEtale B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :
+    (A : SmallEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :
     IsEtaleChart B S hS X
       (CostructuredArrow.mk (yonedaEquiv.symm (yonedaEquiv A.obj.hom).val.2)) := by
   have h1 : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty _)
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf A.obj.hom := A.property
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf A.obj.hom := A.property
   rw [eq_relocalizeBaseHom_comp_relocalizeChart A.obj.hom] at h1
   have h2 := (MorphismProperty.cancel_left_of_respectsIso _ _ _).1 h1
-  exact (presheaf_relocalizeChart_iff B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ)
+  exact (presheaf_relocalizeChart_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ)
     (@AlgebraicGeometry.Etale.{u}) _).1 h2
 
 variable (B S hS hZ X) in
@@ -194,7 +196,7 @@ variable (B S hS hZ X) in
 the space: a chart is a section of the view, that is a factorization through `S` together with a
 section of `X`. -/
 noncomputable def smallEtaleFromIntegers :
-    SmallEtale B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) ⥤ SmallEtale B S hS X where
+    SmallEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) ⥤ SmallEtale B S hS X where
   obj A := ⟨CostructuredArrow.mk (yonedaEquiv.symm (yonedaEquiv A.obj.hom).val.2),
     isEtaleChart_of_viewOverIntegers A⟩
   map {A A'} f :=
@@ -219,13 +221,13 @@ noncomputable def smallEtaleFromIntegers :
 unchanged. -/
 theorem smallEtaleFromIntegers_comp_toSchemes :
     smallEtaleFromIntegers B S hS hZ X ⋙ SmallEtale.toSchemes B S hS X =
-      SmallEtale.toSchemes B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) := rfl
+      SmallEtale.toSchemes B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) := rfl
 
 
 /-- The factorization named by the extension of a chart `a : h_U ⟶ X` is the structure morphism
 of `U`. -/
 theorem fst_yonedaEquiv_relocalizeChart {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) :
-    (yonedaEquiv (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) a)).val.1 =
+    (yonedaEquiv (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) a)).val.1 =
       U.hom :=
   Category.id_comp U.hom
 
@@ -235,9 +237,9 @@ theorem homMk_comp_yonedaEquiv_symm_relocalizeChart {U : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) :
     yoneda.map (Over.homMk (𝟙 U.left)
         ((Category.id_comp _).trans (fst_yonedaEquiv_relocalizeChart (hZ := hZ) a)) :
-        U ⟶ Over.mk (yonedaEquiv (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ
+        U ⟶ Over.mk (yonedaEquiv (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ) a)).val.1) ≫
-      yonedaEquiv.symm (yonedaEquiv (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ
+      yonedaEquiv.symm (yonedaEquiv (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ) a)).val.2 = a := by
   apply yonedaEquiv.injective
   rw [← yonedaEquiv_naturality, Equiv.apply_symm_apply]
@@ -264,13 +266,13 @@ variable (B S hS hZ X) in
 /-- The counit of the comparison of the two small étale sites. -/
 noncomputable def smallEtaleIntegersCounitIso :
     smallEtaleFromIntegers B S hS hZ X ⋙ smallEtaleToIntegers B S hS hZ X ≅
-      𝟭 (SmallEtale B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
+      𝟭 (SmallEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
   NatIso.ofComponents
     (fun A => ObjectProperty.isoMk
-      (P := IsEtaleChart B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
-      (CostructuredArrow.isoMk (asIso (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+      (P := IsEtaleChart B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (CostructuredArrow.isoMk (asIso (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ) (yonedaEquiv A.obj.hom).property)).symm (by
-        refine ((congrArg (yoneda.map (inv (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+        refine ((congrArg (yoneda.map (inv (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ) (yonedaEquiv A.obj.hom).property)) ≫ ·)
             (eq_relocalizeBaseHom_comp_relocalizeChart A.obj.hom)).trans ?_)
         change yoneda.map _ ≫ yoneda.map _ ≫ _ = _
@@ -279,9 +281,9 @@ noncomputable def smallEtaleIntegersCounitIso :
         rfl)))
     (fun {A A'} f => ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _
       (Over.OverMorphism.ext (by
-        change f.hom.left.left ≫ (inv (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+        change f.hom.left.left ≫ (inv (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
             (integersMap B S hS hZ) (yonedaEquiv A'.obj.hom).property)).left =
-          (inv (relocalizeBaseHom B S (⊤_ Scheme.{u}) hS hZ
+          (inv (relocalizeBaseHom B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
             (integersMap B S hS hZ) (yonedaEquiv A.obj.hom).property)).left ≫ f.hom.left.left
         rw [inv_relocalizeBaseHom_left, inv_relocalizeBaseHom_left, Category.comp_id]
         exact (Category.id_comp _).symm))))
@@ -290,7 +292,7 @@ variable (B S hS hZ X) in
 /-- **The small étale site of an algebraic space does not depend on the base**: viewing `X`
 over `Spec ℤ` gives an equivalent small étale site, with the same underlying schemes. -/
 noncomputable def smallEtaleIntegersEquivalence :
-    SmallEtale B S hS X ≌ SmallEtale B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
+    SmallEtale B S hS X ≌ SmallEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
   CategoryTheory.Equivalence.mk (smallEtaleToIntegers B S hS hZ X)
     (smallEtaleFromIntegers B S hS hZ X)
     (smallEtaleIntegersUnitIso B S hS hZ X) (smallEtaleIntegersCounitIso B S hS hZ X)
@@ -310,38 +312,38 @@ instance isEquivalence_smallEtaleFromIntegers :
 
 /-- A functor between small étale sites leaving the underlying schemes unchanged is cover
 preserving: covering families of charts are detected on their underlying schemes. -/
-private theorem coverPreserving_of_comp_toSchemes {S₁ S₂ : Scheme.{u}} {hS₁ : B.Contains S₁}
+private theorem coverPreserving_of_comp_toSchemes {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} {hS₁ : B.Contains S₁}
     {hS₂ : B.Contains S₂} {X₁ : (BigFppfOver B S₁ hS₁)ᵒᵖ ⥤ Type u}
     {X₂ : (BigFppfOver B S₂ hS₂)ᵒᵖ ⥤ Type u}
     (F : SmallEtale B S₁ hS₁ X₁ ⥤ SmallEtale B S₂ hS₂ X₂) [F.IsEquivalence]
     (hF : F ⋙ SmallEtale.toSchemes B S₂ hS₂ X₂ = SmallEtale.toSchemes B S₁ hS₁ X₁) :
     CoverPreserving (SmallEtale.topology B S₁ hS₁ X₁) (SmallEtale.topology B S₂ hS₂ X₂) F := by
-  refine coverPreserving_of_generators _ (SmallEtale.precoverage B S₁ hS₁ X₁) _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ (SmallEtale.precoverage B S₁ hS₁ X₁) _ ?_
   intro A R hR
   rw [← Sieve.generate_map_eq_functorPushforward]
   refine Precoverage.generate_mem_toGrothendieck ?_
   rw [SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff] at hR ⊢
   have := hF ▸ hR
-  rwa [← Presieve.map_functor_comp]
+  rwa [← CategoryTheory.Presieve.map_functor_comp]
 
 /-- The comparison functor is cover preserving: covering families of charts are detected on
 their underlying schemes, which it leaves unchanged. -/
 theorem coverPreserving_smallEtaleToIntegers :
     CoverPreserving (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (smallEtaleToIntegers B S hS hZ X) :=
   coverPreserving_of_comp_toSchemes B _ (smallEtaleToIntegers_comp_toSchemes B S hS hZ X)
 
 /-- The inverse comparison functor is cover preserving. -/
 theorem coverPreserving_smallEtaleFromIntegers :
-    CoverPreserving (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+    CoverPreserving (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) (smallEtaleFromIntegers B S hS hZ X) :=
   coverPreserving_of_comp_toSchemes B _ smallEtaleFromIntegers_comp_toSchemes
 
 /-- The comparison functor is continuous. -/
 instance isContinuous_smallEtaleToIntegers :
     (smallEtaleToIntegers B S hS hZ X).IsContinuous (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) := by
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) := by
   have : (smallEtaleToIntegers B S hS hZ X).IsRightAdjoint :=
     (smallEtaleIntegersEquivalence B S hS hZ X).symm.isRightAdjoint_inverse
   exact Functor.isContinuous_iff_coverPreserving.2
@@ -350,7 +352,7 @@ instance isContinuous_smallEtaleToIntegers :
 /-- The inverse comparison functor is continuous. -/
 instance isContinuous_smallEtaleFromIntegers :
     (smallEtaleFromIntegers B S hS hZ X).IsContinuous
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) := by
   have : (smallEtaleFromIntegers B S hS hZ X).IsRightAdjoint :=
     (smallEtaleIntegersEquivalence B S hS hZ X).isRightAdjoint_inverse
@@ -360,7 +362,7 @@ instance isContinuous_smallEtaleFromIntegers :
 /-- The comparison functor is cocontinuous: its inverse is cover preserving. -/
 instance isCocontinuous_smallEtaleToIntegers :
     (smallEtaleToIntegers B S hS hZ X).IsCocontinuous (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
   ((smallEtaleIntegersEquivalence B S hS hZ X).toAdjunction.isCocontinuous_iff_coverPreserving
     _ _).2 (coverPreserving_smallEtaleFromIntegers B S hS hZ X)
 
@@ -368,7 +370,7 @@ instance isCocontinuous_smallEtaleToIntegers :
 preserving. -/
 instance isCocontinuous_smallEtaleFromIntegers :
     (smallEtaleFromIntegers B S hS hZ X).IsCocontinuous
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) :=
   ((smallEtaleIntegersEquivalence B S hS hZ X).symm.toAdjunction.isCocontinuous_iff_coverPreserving
     _ _).2 (coverPreserving_smallEtaleToIntegers B S hS hZ X)
@@ -378,14 +380,14 @@ equivalence. -/
 instance isCocontinuous_smallEtaleIntegersEquivalence_functor :
     (smallEtaleIntegersEquivalence B S hS hZ X).functor.IsCocontinuous
       (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
   isCocontinuous_smallEtaleToIntegers B S hS hZ X
 
 /-- `AlgebraicGeometry.Space.isCocontinuous_smallEtaleFromIntegers`, for the inverse of the
 equivalence. -/
 instance isCocontinuous_smallEtaleIntegersEquivalence_inverse :
     (smallEtaleIntegersEquivalence B S hS hZ X).inverse.IsCocontinuous
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) :=
   isCocontinuous_smallEtaleFromIntegers B S hS hZ X
 
@@ -394,14 +396,14 @@ equivalence. -/
 instance isContinuous_smallEtaleIntegersEquivalence_functor :
     (smallEtaleIntegersEquivalence B S hS hZ X).functor.IsContinuous
       (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
   isContinuous_smallEtaleToIntegers B S hS hZ X
 
 /-- `AlgebraicGeometry.Space.isContinuous_smallEtaleFromIntegers`, for the inverse of the
 equivalence. -/
 instance isContinuous_smallEtaleIntegersEquivalence_inverse :
     (smallEtaleIntegersEquivalence B S hS hZ X).inverse.IsContinuous
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) :=
   isContinuous_smallEtaleFromIntegers B S hS hZ X
 
@@ -410,14 +412,14 @@ correspond along it. -/
 instance isDenseSubsite_smallEtaleIntegersEquivalence_functor :
     (smallEtaleIntegersEquivalence B S hS hZ X).functor.IsDenseSubsite
       (SmallEtale.topology B S hS X)
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) :=
   Equivalence.isDenseSubsite_functor_of_isCocontinuous _ _
     (smallEtaleIntegersEquivalence B S hS hZ X)
 
 /-- The inverse comparison functor is a dense subsite inclusion. -/
 instance isDenseSubsite_smallEtaleIntegersEquivalence_inverse :
     (smallEtaleIntegersEquivalence B S hS hZ X).inverse.IsDenseSubsite
-      (SmallEtale.topology B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+      (SmallEtale.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
       (SmallEtale.topology B S hS X) :=
   Equivalence.isDenseSubsite_inverse_of_isCocontinuous _ _
     (smallEtaleIntegersEquivalence B S hS hZ X)
@@ -431,40 +433,40 @@ underlying schemes unchanged. -/
 theorem reindexRing_smallEtaleIntegersEquivalence :
     Stacks.SheafOfModules.reindexRing (SmallEtale.topology B S hS X)
         (smallEtaleIntegersEquivalence B S hS hZ X)
-        (ringStructureSheaf B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) =
+        (ringStructureSheaf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) =
       ringStructureSheaf B S hS X := rfl
 
 /-- **The `𝒪`-modules of an algebraic space and of its view over `Spec ℤ` agree**: reindexing
 along the comparison of the two small étale sites is an equivalence of module categories. -/
 noncomputable def modulesIntegersEquivalence (hX : IsAlgebraicSpace B S hS X) :
-    Modules.{u, u} B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
-        (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX) ≌
+    Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
+        (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX) ≌
       Modules.{u, u} B S hS X hX :=
   Stacks.SheafOfModules.reindexEquivalence (J' := SmallEtale.topology B S hS X)
     (smallEtaleIntegersEquivalence B S hS hZ X)
-    (ringStructureSheaf B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
+    (ringStructureSheaf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X))
 
 /-- Quasi-coherence is unchanged by the comparison of the module categories. -/
 theorem isQuasicoherentOnSite_modulesIntegersEquivalence_functor_obj_iff
     (hX : IsAlgebraicSpace B S hS X)
-    (M : Modules.{u, u} B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
-      (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX)) :
-    ((modulesIntegersEquivalence B S hS hZ X hX).functor.obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (M : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
+      (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulesIntegersEquivalence B S hS hZ X hX).functor.obj M)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff (J' := SmallEtale.topology B S hS X)
     (smallEtaleIntegersEquivalence B S hS hZ X)
-    (ringStructureSheaf B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) M
+    (ringStructureSheaf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) M
 
 /-- Finite presentation is unchanged by the comparison of the module categories. -/
 theorem isFinitePresentation_modulesIntegersEquivalence_functor_obj_iff
     (hX : IsAlgebraicSpace B S hS X)
-    (M : Modules.{u, u} B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
-      (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX)) :
+    (M : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
+      (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX)) :
     ((modulesIntegersEquivalence B S hS hZ X hX).functor.obj M).IsFinitePresentation ↔
       M.IsFinitePresentation :=
   (Stacks.SheafOfModules.isFinitePresentation_reindex_iff (J' := SmallEtale.topology B S hS X)
     (smallEtaleIntegersEquivalence B S hS hZ X)
-    (ringStructureSheaf B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) M).symm
+    (ringStructureSheaf B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)) M).symm
 
 
 /-- **A filtered presentation by modules of finite presentation transfers from the view over
@@ -474,24 +476,24 @@ categories are identified by `AlgebraicGeometry.Space.modulesIntegersEquivalence
 quasi-coherence and finite presentation. -/
 theorem exists_isFilteredColimit_isFinitePresentation_of_viewOverIntegers
     (hX : IsAlgebraicSpace B S hS X)
-    (h : ∀ F' : Modules.{u, u} B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
-        (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX),
-      F'.IsQuasicoherentOnSite →
+    (h : ∀ F' : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X)
+        (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX),
+      (SheafOfModules.IsQuasicoherentOnSite F') →
         ∃ (K : Type w) (inst : Category.{w'} K),
           let _ := inst
-          ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B (⊤_ Scheme.{u}) hZ
+          ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
               (viewOverIntegers B S hS hZ X)
-              (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX))
+              (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX))
             (φ : D ⟶ (Functor.const K).obj F'),
             (∀ k, (D.obj k).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk F' φ)))
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type w) (inst : Category.{w'} K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X hX)
         (φ : D ⟶ (Functor.const K).obj F),
         (∀ k, (D.obj k).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk F φ)) := by
   let E := modulesIntegersEquivalence B S hS hZ X hX
-  have hF' : (E.inverse.obj F).IsQuasicoherentOnSite := by
+  have hF' : (SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj F)) := by
     rw [← isQuasicoherentOnSite_modulesIntegersEquivalence_functor_obj_iff B S hS hZ X hX]
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app F).symm hF
   obtain ⟨K, inst, hK, D, φ, hD, ⟨hc⟩⟩ := h (E.inverse.obj F) hF'
@@ -506,3 +508,5 @@ theorem exists_isFilteredColimit_isFinitePresentation_of_viewOverIntegers
     simp
 
 end AlgebraicGeometry.Space
+end
+end Stacks

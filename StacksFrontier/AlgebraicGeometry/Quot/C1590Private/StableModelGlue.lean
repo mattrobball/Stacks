@@ -30,13 +30,15 @@ stability are checked on the fibres.
 * [Stacks Project, Tag 0D52](https://stacks.math.columbia.edu/tag/0D52)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -75,7 +77,7 @@ theorem exists_isStableModel_of_locally {g : ℕ} (hg : 2 ≤ g) {X : CurveFamil
         ∃ e : Y₁ ⟶ Y₂, b₁ ≫ e.baseMap = b₂ ∧ c₁ ≫ e.totalMap = c₂)
     (hloc : ∀ s : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
       ∃ (X' : CurveFamily B hZ) (φ : X' ⟶ X),
-        Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
         s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧
         ∃ (Y' : CurveFamily B hZ) (b' : X'.base ⟶ Y'.base) (c' : X'.total ⟶ Y'.total),
           IsStableModel B hZ g b' c') :
@@ -114,3 +116,4 @@ theorem exists_isStableModel_of_locally {g : ℕ} (hg : 2 ≤ g) {X : CurveFamil
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

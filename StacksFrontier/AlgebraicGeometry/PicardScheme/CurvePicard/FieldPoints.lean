@@ -30,13 +30,13 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
-  (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
     IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-  (T : BigFppfOver B (Spec (.of k)) hk)
-  [Subsingleton (Stacks.Picard.ofScheme ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T))]
+  (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+  [Subsingleton (Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T))]
 
 include σ hσ hOiso in
 /-- **At a test scheme with trivial Picard group the sheafification unit of the relative Picard
@@ -63,14 +63,14 @@ def picardAddEquivOfSubsingleton :
 
 section Field
 
-omit [Subsingleton (Stacks.Picard.ofScheme ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T))]
+omit [Subsingleton (Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T))]
 
-variable [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+variable [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
   (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K)))
 
 /-- **The test scheme `Spec K`** of the site, for a field extension `K/k`. -/
-abbrev fieldObj : BigFppfOver B (Spec (.of k)) hk :=
+abbrev fieldObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
   Over.mk (ObjectProperty.homMk (X := B.obj hK) (Y := B.obj hk)
     (Spec.map (CommRingCat.ofHom (algebraMap k K))))
 
@@ -78,7 +78,7 @@ abbrev fieldObj : BigFppfOver B (Spec (.of k)) hk :=
 abbrev fieldCurve : baseChange B hX hk f (fieldObj B hk K hK) ⟶ Spec (.of K) :=
   baseChangeProj B hX hk f (fieldObj B hk K hK)
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
 /-- `X_K` is the pullback of `X ⟶ Spec k` along `Spec K ⟶ Spec k`. -/
 theorem isPullback_fieldCurve : IsPullback
@@ -89,7 +89,7 @@ theorem isPullback_fieldCurve : IsPullback
 
 /-- **`X_K` is a proper curve over `K`.** -/
 theorem isCurve_fieldCurve : IsProper (fieldCurve B hX hk f K hK) ∧
-    IsCurve K (fieldCurve B hX hk f K hK) := by
+    AlgebraicGeometry.IsCurve K (fieldCurve B hX hk f K hK) := by
   have hZ := isPullback_fieldCurve B hX hk f K hK
   have hP : IsProper (fieldCurve B hX hk f K hK) := Stacks.AbelMap.isProper_of_isPullback _ _ _ hZ
   have hI := Stacks.AbelMap.isIntegral_of_isPullback _ _ _ hZ
@@ -101,7 +101,7 @@ instance isProper_fieldCurve : IsProper (fieldCurve B hX hk f K hK) :=
   (isCurve_fieldCurve B hX hk f K hK).1
 
 /-- `X_K` is a curve over `K`. -/
-instance isCurve_fieldCurve' : IsCurve K (fieldCurve B hX hk f K hK) :=
+instance isCurve_fieldCurve' : AlgebraicGeometry.IsCurve K (fieldCurve B hX hk f K hK) :=
   (isCurve_fieldCurve B hX hk f K hK).2
 
 /-- The topological Krull dimension of `X_K` is at most `1`. -/
@@ -112,10 +112,10 @@ theorem topologicalKrullDim_fieldCurve_le :
 /-- **The fibre degree of a class on `X_K` at the point of `Spec K` is its degree on the curve
 `X_K` over `K`.** -/
 theorem fibreDegree_fieldObj (x : picardAt B hX hk f (fieldObj B hk K hK))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (fieldObj B hk K hK)) :
     fibreDegree B hX hk f σ hσ hOiso (fieldObj B hk K hK)
         (toPicardFunctorHom B hX hk f (fieldObj B hk K hK) x) t =
-      picardDegree K (fieldCurve B hX hk f K hK) (topologicalKrullDim_fieldCurve_le B hX hk f K hK)
+      AlgebraicGeometry.picardDegree K (fieldCurve B hX hk f K hK) (topologicalKrullDim_fieldCurve_le B hX hk f K hK)
         (Stacks.GluePicard.picardModelAddEquiv
           (baseChange B hX hk f (fieldObj B hk K hK)).toRingedSpace x) := by
   obtain ⟨hP, hC⟩ := isCurve_fieldCurve B hX hk f K hK

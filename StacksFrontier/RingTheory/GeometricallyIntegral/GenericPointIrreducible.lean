@@ -41,6 +41,7 @@ over `k`; the residue field `κ(I)` is geometrically irreducible over `k`; the s
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -48,6 +49,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ## Transfer along dense embeddings of spectra -/
 
@@ -239,3 +241,4 @@ theorem not_isGeometricallyIrreducible_complex : ¬ IsGeometricallyIrreducible �
 end Algebra
 
 end
+end Stacks

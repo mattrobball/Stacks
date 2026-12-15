@@ -51,16 +51,18 @@ only cospan limits are needed, which is what keeps the argument uniform in `τ`.
 * [Stacks Project, Tag 03F9](https://stacks.math.columbia.edu/tag/03F9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (Scheme.size S) < cutoff τ B)
 
 /-- The functor from a localized big site into the slice of all schemes over `S` preserves fibre
 products.  Composing it with `CategoryTheory.Over.forget` gives
@@ -100,3 +102,4 @@ public theorem overStandardCoverings_comparison :
 end AlgebraicGeometry
 
 end
+end Stacks

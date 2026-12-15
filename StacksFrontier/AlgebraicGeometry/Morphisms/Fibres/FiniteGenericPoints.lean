@@ -26,33 +26,35 @@ generic points.
 * `AlgebraicGeometry.finite_setOf_mem_genericPoints_fiber`: the finiteness statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A fibre of a quasi-compact morphism locally of finite type is a Noetherian space.** The
 fibre is locally of finite type over the residue field of its image, hence locally Noetherian,
 and it is quasi-compact. -/
-theorem noetherianSpace_fiber (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) :
+theorem noetherianSpace_fiber (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (y : Y) :
     NoetherianSpace (f.fiber y) := by
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y)))
-  have : IsLocallyNoetherian (f.fiber y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
-  have : IsNoetherian (f.fiber y) := ⟨⟩
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have : AlgebraicGeometry.IsNoetherian (f.fiber y) := ⟨⟩
   infer_instance
 
 /-- **A closed set containing a generic point of an irreducible component of a fibre is not
 nowhere dense in that fibre.** The closure of such a point is an irreducible component of the
 fibre, and a nowhere dense closed subset of a Noetherian space contains no irreducible
 component. -/
-theorem notMem_of_mem_genericPoints_fiber (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
+theorem notMem_of_mem_genericPoints_fiber (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     {Z : Set X} (hZ : IsClosed Z) {x : X} (hxZ : x ∈ Z)
     (hxg : f.asFiber x ∈ genericPoints (f.fiber (f x))) :
     ¬ IsNowhereDense ((f.fiberι (f x)) ⁻¹' Z) := by
@@ -60,7 +62,7 @@ theorem notMem_of_mem_genericPoints_fiber (f : X ⟶ Y) [LocallyOfFiniteType f] 
     hZ.preimage (f.fiberι (f x)).continuous
   have : NoetherianSpace (f.fiber (f x)) := noetherianSpace_fiber f (f x)
   intro hnd
-  refine (hclosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset.mp hnd)
+  refine ((Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hclosed).mp hnd)
     (closure {f.asFiber x}) hxg (hclosed.closure_subset_iff.mpr ?_)
   simpa using hxZ
 
@@ -69,13 +71,13 @@ points of components of their own fibre.** Here `A` is a Dedekind domain and `f`
 and locally of finite type, so that Tag 054X applies and the proper closed subsets of `Spec A`
 are finite. -/
 theorem finite_setOf_mem_genericPoints_fiber {A : Type u} [CommRing A] [IsDedekindDomain A]
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] [QuasiCompact f]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     {Z : Set X} (hZ : IsClosed Z)
-    (hη : IsNowhereDense ((f.fiberι (genericPoint (Spec (.of A)))) ⁻¹' Z)) :
+    (hη : IsNowhereDense ((f.fiberι (genericPoint (AlgebraicGeometry.Spec (.of A)))) ⁻¹' Z)) :
     {x : X | x ∈ Z ∧ f.asFiber x ∈ genericPoints (f.fiber (f x))}.Finite := by
   obtain ⟨V, hVopen, hVne, hVfib⟩ :=
     exists_open_isNowhereDense_fiber f Z hZ (genericPoint _) (genericPoint_spec _) hη
-  have hVc : (Vᶜ : Set (Spec (.of A))).Finite :=
+  have hVc : (Vᶜ : Set (AlgebraicGeometry.Spec (.of A))).Finite :=
     IsDedekindDomain.finite_of_isClosed_of_ne_univ (A := A) hVopen.isClosed_compl
       (Set.compl_ne_univ.mpr hVne)
   refine Set.Finite.subset (hVc.biUnion
@@ -90,3 +92,4 @@ theorem finite_setOf_mem_genericPoints_fiber {A : Type u} [CommRing A] [IsDedeki
 end AlgebraicGeometry
 
 end
+end Stacks

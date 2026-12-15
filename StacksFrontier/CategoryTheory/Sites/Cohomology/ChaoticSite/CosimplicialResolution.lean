@@ -155,7 +155,7 @@ singleton. -/
 def IsPointResolution (U : CosimplicialObject C) : Prop :=
   ∀ W : C, ∃ f : U.op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1},
-    SimplicialObject.homotopyEquivalences (Type v) f
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f
 
 end PointResolution
 
@@ -207,12 +207,12 @@ def constFreeMooreComplexIso :
 equivalent to a singleton has the homology of `ℤ` placed in degree zero.** -/
 def freeMooreComplexHomologyIsoOfHomotopyEquiv {X : SimplicialObject (Type u)}
     {f : X ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1}}
-    (hf : SimplicialObject.homotopyEquivalences (Type u) f) (n : ℕ) :
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f) (n : ℕ) :
     ((alternatingFaceMapComplex AddCommGrpCat.{u}).obj
         (X ⋙ AddCommGrpCat.free)).homology n ≅
       (ChainComplex.alternatingConst.obj
         (AddCommGrpCat.free.obj PUnit.{u + 1})).homology n := by
-  have hg := SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free hf
+  have hg := CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free hf
   have hq : QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map
       (((SimplicialObject.whiskering (Type u) AddCommGrpCat.{u}).obj
         AddCommGrpCat.free).map f)) :=
@@ -460,7 +460,7 @@ lemma quasiIso_freeCollapse (hU : IsPointResolution U) (W : C) :
     QuasiIso (freeCollapse U hU W) :=
   homotopyEquivalences_le_quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ) _
     (AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map
-      (SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free
         (hU W).choose_spec))
 
 /-- The comparison `H_0 ≅ opcycles 0` of chain complexes is natural. -/

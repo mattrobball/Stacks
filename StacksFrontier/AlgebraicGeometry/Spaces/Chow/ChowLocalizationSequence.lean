@@ -37,13 +37,15 @@ both assertions, for every closed subspace `Y` with that point set.
 * [Stacks Project, Tag 0EQ7](https://stacks.math.columbia.edu/tag/0EQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -271,7 +273,7 @@ theorem isIso_of_comp_ι_eq_of_subspacePointSet
   have hemb := isClosedEmbedding_pointsMap_of_isClosedImmersion D.site D.base D.base_mem hX.1
     hY.2
   have hred : HasEtaleLocalProperty D.site D.base D.base_mem W'.subspace.toFunctor
-      (fun T : Scheme.{u} => IsReduced T) := W'.isIntegralSpace.1
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := W'.isIntegralSpace.1
   obtain ⟨g, hg⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset D.site D.base
     D.base_mem hX.1 W'.isClosedSubspace.1 Y hY hred W'.subspace.ι).2 (by
       change subspacePointSet D.site D.base D.base_mem X W'.subspace ⊆ _
@@ -602,3 +604,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

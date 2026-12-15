@@ -60,9 +60,10 @@ along a ring equivalence rather than used directly on that object.
 * [Stacks Project, Tag 0DY3](https://stacks.math.columbia.edu/tag/0DY3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TrivSqZeroExt DualNumber
+open CategoryTheory CategoryTheory.Limits TrivSqZeroExt _root_.DualNumber
 
 namespace DualNumber
 
@@ -194,3 +195,4 @@ end Pushout
 end DualNumber
 
 end
+end Stacks

@@ -48,21 +48,23 @@ All declarations below are in the namespace `AlgebraicGeometry.Space.Codimension
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (P : CodimensionZeroPresentation B S hS X.obj) {x : points B S hS X.obj}
     (hx : localRingDimension B S hS x = 0)
 
@@ -106,19 +108,19 @@ noncomputable abbrev genericPointProjection (U : SmallEtale B S hS X.obj) :
 theorem genericPointSharp_app (U : SmallEtale B S hS X.obj)
     (s : (structurePresheaf B S hS X.obj).obj (op U)) :
     ((P.genericPointSharp hx).hom.app (op U)).hom s =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (P.genericPointProjection hx U)).op).hom s :=
   rfl
 
 /-- **The projection `U ×_X Spec(𝒪_{X, η}) ⟶ U` is flat.** -/
 theorem flat_genericPointProjection (U : SmallEtale B S hS X.obj) :
-    Flat ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U)) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U)) :=
   (P.flat_relative_fromSpecStalk hx).property U.obj.hom _ _
     ((P.representable_genericMorphism hx).isPullback U.obj.hom)
 
 /-- **The projection `U ×_X Spec(𝒪_{X, η}) ⟶ U` is a preimmersion.** -/
 theorem isPreimmersion_genericPointProjection (U : SmallEtale B S hS X.obj) :
-    IsPreimmersion ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U)) :=
+    AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U)) :=
   (P.isPreimmersion_relative_fromSpecStalk hx).property U.obj.hom _ _
     ((P.representable_genericMorphism hx).isPullback U.obj.hom)
 
@@ -132,8 +134,8 @@ theorem isUnit_genericPointSharp_app (U : SmallEtale B S hS X.obj)
   have := P.flat_genericPointProjection hx U
   set φ := (BigFppfOver.toScheme B S hS).map (P.genericPointProjection hx U) with hφ
   have hpull := pullbacksMeromorphicSections_of_flat φ ⊤ ⊤ (by simp) s hs
-  have hmap : pullbackSection φ.toLRSHom ⊤ ⊤ (by simp) s = (Scheme.Γ.map φ.op).hom s := by
-    simp [pullbackSection, Scheme.Hom.toLRSHom, Scheme.Hom.appTop]
+  have hmap : pullbackSection φ.toLRSHom ⊤ ⊤ (by simp) s = (AlgebraicGeometry.Scheme.Γ.map φ.op).hom s := by
+    simp [pullbackSection, AlgebraicGeometry.Scheme.Hom.toLRSHom, AlgebraicGeometry.Scheme.Hom.appTop]
     rfl
   rw [hmap] at hpull
   rw [P.genericPointSharp_app hx U s]
@@ -184,3 +186,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

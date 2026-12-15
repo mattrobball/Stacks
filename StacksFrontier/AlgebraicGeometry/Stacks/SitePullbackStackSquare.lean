@@ -57,15 +57,17 @@ found by unification, so the hypothesis of that lemma is the scheme-level statem
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U V W : BigFppfOver B S hS} (a : U ⟶ W) (b : V ⟶ W)
 
 /-- The fibre product of the underlying schemes of `a : U ⟶ W` and `b : V ⟶ W`, as an object of
@@ -80,7 +82,7 @@ noncomputable def sitePullbackObj : BigFppfOver B S hS :=
 the underlying schemes. -/
 theorem toScheme_obj_sitePullbackObj :
     (BigFppfOver.toScheme B S hS).obj (sitePullbackObj B S hS a b) =
-      pullback ((BigFppfOver.toScheme B S hS).map a)
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map a)
         ((BigFppfOver.toScheme B S hS).map b) := rfl
 
 /-- The first projection of `AlgebraicGeometry.Stack.sitePullbackObj`. -/
@@ -133,10 +135,11 @@ theorem isPullback_sitePullback :
 /-- **The square of represented algebraic stacks over the scheme-level fibre product is a
 2-fibre product.** -/
 noncomputable def isTwoFibreProduct_sitePullbackStackSquare :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (schemeStackSquare.{u, w} B S hS (isPullback_sitePullback B S hS a b).w) :=
   isTwoFibreProduct_schemeStackSquare.{u, w} B S hS (isPullback_sitePullback B S hS a b)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

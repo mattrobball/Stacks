@@ -103,13 +103,13 @@ public theorem exists_pointBlowupChain_resolving_partialMap
       (J.support : Set A) ⊆ (W : Set A) →
       ∀ y ∈ (J.support : Set A), ∀ hy : IsClosed ({y} : Set A),
       ∀ M : A.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (W' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ W', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ W', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ W', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (W' : Set (blowUp M)) ∧
-          (∀ z ∈ W', (blowUpToBase M).base z ∈ W) ∧
+        ∃ (d : ℕ) (W' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ W', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ W', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ W', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (W' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ W', (AlgebraicGeometry.blowUpToBase M).base z ∈ W) ∧
           totalColength J' W' < totalColength J W)
     (domination : ∀ (_descent : ∀ (A : Scheme.{u}) (W : Finset A) (J : A.IdealSheafData),
         (∀ y ∈ W, IsClosed ({y} : Set A)) →
@@ -118,13 +118,13 @@ public theorem exists_pointBlowupChain_resolving_partialMap
         (J.support : Set A) ⊆ (W : Set A) →
         ∀ y ∈ (J.support : Set A), ∀ hy : IsClosed ({y} : Set A),
         ∀ M : A.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-          ∃ (d : ℕ) (W' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-            exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-            (∀ z ∈ W', IsClosed ({z} : Set (blowUp M))) ∧
-            (∀ z ∈ W', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-            (∀ z ∈ W', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-            (J'.support : Set (blowUp M)) ⊆ (W' : Set (blowUp M)) ∧
-            (∀ z ∈ W', (blowUpToBase M).base z ∈ W) ∧
+          ∃ (d : ℕ) (W' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+            AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+            (∀ z ∈ W', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+            (∀ z ∈ W', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+            (∀ z ∈ W', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+            (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (W' : Set (AlgebraicGeometry.blowUp M)) ∧
+            (∀ z ∈ W', (AlgebraicGeometry.blowUpToBase M).base z ∈ W) ∧
             totalColength J' W' < totalColength J W),
       ∀ {A B : Scheme.{u}} [AlgebraicGeometry.IsNoetherian A] (T : Finset A)
       (V : A.Opens), (V : Set A) = (T : Set A)ᶜ →
@@ -178,7 +178,7 @@ public theorem exists_pointBlowupChain_resolving_partialMap
     have hcond : (pullback.fst r f.domain.ι ≫ s) ≫ p =
         (pullback.snd r f.domain.ι ≫ X.homOfLE hle) ≫ V.ι := by
       rw [Category.assoc, hs, pullback.condition, Category.assoc, Scheme.homOfLE_ι]
-    let m : pullback r f.domain.ι ⟶ pullback p V.ι :=
+    let m : Limits.pullback r f.domain.ι ⟶ Limits.pullback p V.ι :=
       pullback.lift (pullback.fst r f.domain.ι ≫ s)
         (pullback.snd r f.domain.ι ≫ X.homOfLE hle) hcond
     have hmfst : m ≫ pullback.fst p V.ι = pullback.fst r f.domain.ι ≫ s :=

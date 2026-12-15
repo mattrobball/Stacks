@@ -66,17 +66,19 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/CohomologyVanishingUniversallyInject
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At every point of a scheme one of a global regular function `a` and of `a - 1` is
 invertible: the local ring there is a local ring, and the two differ by `1`. -/
-private theorem Scheme.mem_basicOpen_or_mem_basicOpen_sub_one (Y : Scheme.{u}) (a : Γ(Y, ⊤))
+private theorem Scheme.mem_basicOpen_or_mem_basicOpen_sub_one (Y : AlgebraicGeometry.Scheme.{u}) (a : Γ(Y, ⊤))
     (z : Y) : z ∈ Y.basicOpen a ∨ z ∈ Y.basicOpen (a - 1) := by
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self
       ((Y.presheaf.germ ⊤ z trivial).hom a) with h | h
@@ -91,16 +93,16 @@ private theorem Scheme.mem_basicOpen_or_mem_basicOpen_sub_one (Y : Scheme.{u}) (
 /-- A point of the source of a morphism of schemes lies in the nonvanishing locus of the
 pullback of a global regular function exactly when its image lies in the nonvanishing locus of
 that function. -/
-private theorem Scheme.mem_basicOpen_appTop_iff {A Y : Scheme.{u}} (g : A ⟶ Y) (r : Γ(Y, ⊤))
+private theorem Scheme.mem_basicOpen_appTop_iff {A Y : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ Y) (r : Γ(Y, ⊤))
     (z : A) : z ∈ A.basicOpen (g.appTop r) ↔ g z ∈ Y.basicOpen r := by
-  rw [← Scheme.preimage_basicOpen_top]
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   exact Iff.rfl
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (f : X ⟶ _root_.AlgebraicGeometry.schemeSpace T)
+    (f : X ⟶ schemeSpace T)
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
 
 /-- **The nonvanishing locus of a pulled-back regular function, read on an étale chart.** A
@@ -156,9 +158,9 @@ attribute [local instance] pointTopology
 
 variable (T' : CohomologyVanishingSituation.{u, u}) (hterminal : IsTerminal T'.base)
     (V : BigFppfOver T'.site T'.base T'.containsBase)
-    [IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T'.site T'.base T'.containsBase
+      Space.globalFunctions T'.site T'.base T'.containsBase
         T'.space.obj)
 
 /-- **The canonical morphism to `Spec A` separates the closed points of `|X|`.** In the
@@ -203,7 +205,7 @@ theorem pointsToScheme_pointsMap_toSpecGlobalFunctions_ne_of_isClosed_of_ne
     exists_subset_compl_sectionSupport_of_disjoint T' hx hy (Set.disjoint_singleton.2 hxy)
   have hdict : ∀ (z : points T'.site T'.base T'.containsBase T'.space.obj)
       (σ : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V, ⊤)),
-      (z ∈ _root_.AlgebraicGeometry.Space.sectionSupport T'.site T'.base T'.containsBase
+      (z ∈ sectionSupport T'.site T'.base T'.containsBase
           T'.space.obj (e σ) ↔
         pointsToScheme T'.site T'.base T'.containsBase V
             (pointsMap T'.site T'.base T'.containsBase T'.space.obj
@@ -214,16 +216,16 @@ theorem pointsToScheme_pointsMap_toSpecGlobalFunctions_ne_of_isClosed_of_ne
           (toSpecGlobalFunctions T' hterminal V e) σ = e σ :=
       congrArg
         (fun φ : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V, ⊤) →+*
-            _root_.AlgebraicGeometry.Space.globalFunctions T'.site T'.base T'.containsBase
+            Space.globalFunctions T'.site T'.base T'.containsBase
               T'.space.obj => φ σ)
         (pullbackToGlobalFunctions_toSpecGlobalFunctions T' hterminal V e)
-    exact (Iff.of_eq (congrArg (fun c => z ∈ _root_.AlgebraicGeometry.Space.sectionSupport
+    exact (Iff.of_eq (congrArg (fun c => z ∈ sectionSupport
           T'.site T'.base T'.containsBase T'.space.obj c) hfun)).symm.trans
       (mem_sectionSupport_pullbackToGlobalFunctions_iff T'.site T'.base T'.containsBase
         T'.space V (toSpecGlobalFunctions T' hterminal V e) σ z)
   have hnot : ∀ (z : points T'.site T'.base T'.containsBase T'.space.obj)
       (σ : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj V, ⊤)) (b),
-      e σ = b → z ∉ _root_.AlgebraicGeometry.Space.sectionSupport T'.site T'.base
+      e σ = b → z ∉ sectionSupport T'.site T'.base
           T'.containsBase T'.space.obj b →
         pointsToScheme T'.site T'.base T'.containsBase V
             (pointsMap T'.site T'.base T'.containsBase T'.space.obj
@@ -245,3 +247,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

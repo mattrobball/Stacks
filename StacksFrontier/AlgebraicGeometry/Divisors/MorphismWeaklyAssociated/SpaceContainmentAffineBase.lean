@@ -45,17 +45,19 @@ is locally constructible in this case.
 * [Stacks Project, Tag 06G5](https://stacks.math.columbia.edu/tag/06G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine surjective étale scheme chart of a quasi-compact algebraic space over a scheme
 of the site.** A quasi-compact algebraic space `X` with a morphism `f` to the algebraic space of a
@@ -65,7 +67,7 @@ theorem exists_affine_etale_surjective_schemeSpace_chart {X : AlgebraicSpaces B 
     (V₀ : BigFppfOver B S hS) (f : X ⟶ schemeSpace V₀)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) :
     ∃ (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (α₀ : W₀ ⟶ V₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
         IsEtale B S hS φ.hom ∧
           Function.Surjective (pointsMap B S hS (schemeSpace W₀).obj φ.hom) ∧
             φ ≫ f = schemeSpaceMap α₀ := by
@@ -83,12 +85,12 @@ schemes of the site, let `f : X ⟶ schemeSpace V` be quasi-separated and let
 `AlgebraicGeometry.Space.chartOpenOfOpenPoints` of `W` cut out by the inverse image of `U` is
 quasi-compact over `V` along `α`. -/
 theorem quasiCompact_chartOpenOfOpenPoints_comp {X : AlgebraicSpaces B S hS}
-    (V W : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (V W : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (f : X ⟶ schemeSpace V) (hfqs : IsQuasiSeparated B S hS f.hom)
     (φ : schemeSpace W ⟶ X) (α : W ⟶ V)
     (U : Set (points B S hS X.obj)) (hUopen : IsOpen U) (hUcpt : IsCompact U) :
-    QuasiCompact ((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
+    AlgebraicGeometry.QuasiCompact ((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
       (BigFppfOver.toScheme B S hS).map α) := by
   have := hV
   have := hW
@@ -106,17 +108,17 @@ theorem quasiCompact_chartOpenOfOpenPoints_comp {X : AlgebraicSpaces B S hS}
       (schemePointsHomeomorph B S hS W).continuous
   have : CompactSpace ↥(chartOpenOfOpenPoints B S hS W φ U hUopen).toScheme :=
     isCompact_iff_compactSpace.mp himg
-  have : QuasiCompact
+  have : AlgebraicGeometry.QuasiCompact
       (Limits.terminal.from (chartOpenOfOpenPoints B S hS W φ U hUopen).toScheme) :=
-    (compactSpace_iff_quasiCompact _).mp inferInstance
-  have : QuasiCompact (((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
+    (AlgebraicGeometry.compactSpace_iff_quasiCompact _).mp inferInstance
+  have : AlgebraicGeometry.QuasiCompact (((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
       (BigFppfOver.toScheme B S hS).map α) ≫
       Limits.terminal.from ((BigFppfOver.toScheme B S hS).obj V)) := by
     rwa [Limits.terminal.hom_ext (((chartOpenOfOpenPoints B S hS W φ U hUopen).ι ≫
       (BigFppfOver.toScheme B S hS).map α) ≫
       Limits.terminal.from ((BigFppfOver.toScheme B S hS).obj V))
       (Limits.terminal.from (chartOpenOfOpenPoints B S hS W φ U hUopen).toScheme)]
-  exact QuasiCompact.of_comp _ (Limits.terminal.from ((BigFppfOver.toScheme B S hS).obj V))
+  exact AlgebraicGeometry.QuasiCompact.of_comp _ (Limits.terminal.from ((BigFppfOver.toScheme B S hS).obj V))
 
 /-- **The Zariski restriction of a module of finite presentation to an affine scheme étale over
 the space is of finite presentation.** For a quasi-coherent `𝒪_X`-module `F` of finite
@@ -125,11 +127,11 @@ presentation on the small étale site of `X` and an affine scheme `W` of the sit
 finite presentation. -/
 theorem isFinitePresentation_baseChangeModule_of_isFinitePresentationOnSite
     {X : AlgebraicSpaces B S hS} (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (φ : schemeSpace W ⟶ X) :
     (baseChangeModule B S hS F W φ.hom).IsFinitePresentation := by
-  have hGqc : ((modulePullback B S hS φ).obj F).IsQuasicoherentOnSite :=
+  have hGqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS φ).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ F hF
   have hGfp : SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS φ).obj F) :=
     isFinitePresentationOnSite_modulePullback B S hS φ F hFfp
@@ -139,13 +141,13 @@ theorem isFinitePresentation_baseChangeModule_of_isFinitePresentationOnSite
       (idEtaleChart B S hS W)).IsQuasicoherent :=
     isQuasicoherent_chartSchemeModule B S hS (schemeSpace W) ((modulePullback B S hS φ).obj F)
       hGqc (idEtaleChart B S hS W)
-  have : IsAffine (chartScheme (idEtaleChart B S hS W)) := hW
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS W)) := hW
   have hmod : (chartSchemeModule B S hS (schemeSpace W) ((modulePullback B S hS φ).obj F) hGqc
       (idEtaleChart B S hS W)).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover _
       (fun _ : PUnit.{u + 1} => (⊤ : (chartScheme (idEtaleChart B S hS W)).Opens))
       (TopologicalSpace.IsOpenCover.mk iSup_const)
-      (fun _ => isAffineOpen_top (chartScheme (idEtaleChart B S hS W))) fun _ => hsec
+      (fun _ => AlgebraicGeometry.isAffineOpen_top (chartScheme (idEtaleChart B S hS W))) fun _ => hsec
   exact (SheafOfModules.isFinitePresentation _).prop_of_iso
     (restrictToChartSchemeIsoChartSchemeModule B S hS (schemeSpace W)
       ((modulePullback B S hS φ).obj F) hGqc (idEtaleChart B S hS W)).symm hmod
@@ -157,9 +159,9 @@ quasi-compact open subset of `|X|`. Then the set of points of `V` over which eve
 relative assassin of `F` above that point lies in `U` is locally constructible. -/
 theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isAffine
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Set (points B S hS X.obj)) (hUopen : IsOpen U) (hUcpt : IsCompact U) :
     IsLocallyConstructible (relativeAssassinContainmentLocus B S hS V f F U) := by
@@ -179,3 +181,4 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

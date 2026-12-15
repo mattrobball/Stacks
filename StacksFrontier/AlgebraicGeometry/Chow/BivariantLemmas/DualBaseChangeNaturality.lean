@@ -30,7 +30,7 @@ identity is checked on the canonical images of local sections
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.PullbackUnitGenerators
 open scoped TensorProduct

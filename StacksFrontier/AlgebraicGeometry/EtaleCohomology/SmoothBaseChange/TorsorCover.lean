@@ -139,22 +139,22 @@ theorem isFiniteLocallyConstant_torsorSheaf [Finite M] :
 
 /-- The restriction to the size-bounded small étale site of a representable sheaf is the
 representable sheaf of the corresponding object, the embedding being fully faithful. -/
-def etaleSiteRestrictionUliftYonedaIso (B : BigEtaleSite.{u}) (hY : B.Contains Y)
-    (W : SmallEtale B Y hY) :
-    haveI := smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
-    (SmallEtale.etaleSiteRestriction B Y hY (Type (u + 1))).obj
-        ((smallEtaleTopology Y).uliftYoneda.{u + 1}.obj ((SmallEtale.toEtaleSite B Y hY).obj W)) ≅
-      (SmallEtale.topology B Y hY).uliftYoneda.{u + 1}.obj W :=
-  haveI := smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
+def etaleSiteRestrictionUliftYonedaIso (B : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B.Contains Y)
+    (W : AlgebraicGeometry.SmallEtale B Y hY) :
+    haveI := AlgebraicGeometry.smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
+    (AlgebraicGeometry.SmallEtale.etaleSiteRestriction B Y hY (Type (u + 1))).obj
+        ((smallEtaleTopology Y).uliftYoneda.{u + 1}.obj ((AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).obj W)) ≅
+      (AlgebraicGeometry.SmallEtale.topology B Y hY).uliftYoneda.{u + 1}.obj W :=
+  haveI := AlgebraicGeometry.smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (Functor.isoWhiskerRight (NatIso.ofComponents
       (fun U => (Functor.FullyFaithful.ofFullyFaithful
-        (SmallEtale.toEtaleSite B Y hY)).homEquiv.symm.toIso)
+        (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)).homEquiv.symm.toIso)
       (fun f => by
         ext g
-        apply (SmallEtale.toEtaleSite B Y hY).map_injective
-        simp) : (SmallEtale.toEtaleSite B Y hY).op ⋙
-          yoneda.obj ((SmallEtale.toEtaleSite B Y hY).obj W) ≅ yoneda.obj W)
+        apply (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).map_injective
+        simp) : (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).op ⋙
+          yoneda.obj ((AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).obj W) ≅ yoneda.obj W)
       uliftFunctor.{u + 1})
 
 variable [Finite M] in
@@ -163,15 +163,15 @@ theorem exists_isFinite_iso_uliftYoneda :
     ∃ V : Y.Etale, IsFinite V.hom ∧
       Nonempty (torsorSheaf M σ ≅ (smallEtaleTopology Y).uliftYoneda.{u + 1}.obj V) := by
   have : Small.{u} ({Y} : Set Scheme.{u}) := small_single.{u} Y
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({Y} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({Y} : Set Scheme.{u})
   have hY : B.Contains Y := hB Y rfl
   obtain ⟨W, hW, ⟨e⟩⟩ := (isFiniteLocallyConstant_iff_finiteEtaleRepresentable B ⟨Y, hY⟩ _).1
-    ((SmallEtale.isFiniteLocallyConstant_iff_toEtaleSite B Y hY (torsorSheaf M σ)).1
+    ((AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_iff_toEtaleSite B Y hY (torsorSheaf M σ)).1
       (isFiniteLocallyConstant_torsorSheaf M σ))
-  have := smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
-  exact ⟨(SmallEtale.toEtaleSite B Y hY).obj W, hW, ⟨(Functor.FullyFaithful.ofFullyFaithful
-    (SmallEtale.etaleSiteRestriction B Y hY (Type (u + 1)))).preimageIso
-      (e ≪≫ (Sheaf.sheafifiedYonedaIsoUliftYoneda' _).app W ≪≫
+  have := AlgebraicGeometry.smallEtaleTopology_subcanonical' B ⟨Y, hY⟩
+  exact ⟨(AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).obj W, hW, ⟨(Functor.FullyFaithful.ofFullyFaithful
+    (AlgebraicGeometry.SmallEtale.etaleSiteRestriction B Y hY (Type (u + 1)))).preimageIso
+      (e ≪≫ (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' _).app W ≪≫
         (etaleSiteRestrictionUliftYonedaIso B hY W).symm)⟩⟩
 
 end Torsor
@@ -181,7 +181,7 @@ end Torsor
 section Point
 
 /-- The forgetful functor from abelian groups preserves filtered colimits of size `u`. -/
-instance : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) := by
+instance : PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget AddCommGrpCat.{u + 1}) := by
   have := AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits.{u + 1}
   exact preservesFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
 

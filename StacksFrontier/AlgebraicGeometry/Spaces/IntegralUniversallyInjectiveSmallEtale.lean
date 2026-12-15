@@ -77,15 +77,17 @@ invertibility of the unit into membership of the essential image.
 * [Stacks Project, Tag 0AEH](https://stacks.math.columbia.edu/tag/0AEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **An integral morphism of algebraic spaces is relatively representable.** This is the
@@ -293,3 +295,4 @@ def smallEtaleAbelianPullbackPushforwardCounitIsoOfIntegralUniversallyInjective 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

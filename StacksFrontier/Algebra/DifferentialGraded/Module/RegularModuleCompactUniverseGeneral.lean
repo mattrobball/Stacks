@@ -30,9 +30,10 @@ families indexed by a type in any universe, not only in `Type v` as in
 * [Stacks Project, Tag 09LZ](https://stacks.math.columbia.edu/tag/09LZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
@@ -51,7 +52,7 @@ theorem exists_hom_q_regularModule_ne_zero_of_not_isZero {X : derivedCategory.{u
     ∃ (n : ℤ) (f : (toHomotopyCategory A ⋙ (quasiIsomorphisms A).Q).obj (regularModule A) ⟶
       X⟦n⟧), f ≠ 0 := by
   by_contra! hcon
-  exact hX ((ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
+  exact hX ((CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero
     ((toHomotopyCategory A ⋙ (quasiIsomorphisms A).Q).obj (regularModule A))).1
     (Stacks.AlgebraicGeometry.ProjectiveGenerator.isWeakTriangulatedGenerator_q_regularModule A)
     X hcon)
@@ -75,7 +76,7 @@ theorem small_nonzero_index_of_isColimitCofan {ι : Type w} (E : ι → derivedC
     by_contra hne
     have hof : DirectSum.of (fun i => (K ⟶ (E i)⟦n⟧)) a.val a.property.choose
         = DirectSum.of (fun i => (K ⟶ (E i)⟦n⟧)) b.val b.property.choose :=
-      injective_cofanMap K (fun i => (j i)⟦n⟧') hcs (by rwa [cofanMap_of, cofanMap_of])
+      CategoryTheory.injective_cofanMap K (fun i => (j i)⟦n⟧') hcs (by rwa [CategoryTheory.cofanMap_of, CategoryTheory.cofanMap_of])
     have h := DFunLike.congr_fun hof a.val
     rw [DirectSum.of_eq_same, DirectSum.of_eq_of_ne _ _ _ hne] at h
     exact a.property.choose_spec h
@@ -95,9 +96,9 @@ two universes independent. For every universe `w` and every family `Fᵢ`, `i �
 `⨁ᵢ Hom(A, Fᵢ) → Hom(A, ∐ᵢ Fᵢ)` is bijective. The derived category is read in the
 pretriangulated structure whose distinguished triangles are the cone triangles. -/
 theorem isCompactObject_q_regularModule_arbitraryUniverse :
-    IsCompactObject.{w}
+    CategoryTheory.IsCompactObject.{w}
       ((quasiIsomorphisms A).Q.obj ((toHomotopyCategory A).obj (regularModule A))) :=
-  isCompactObject_of_small_nonzero_index (isCompactObject_q_regularModule A)
+  CategoryTheory.isCompactObject_of_small_nonzero_index (isCompactObject_q_regularModule A)
     fun E => small_nonzero_index_of_isColimitCofan A E (∐ E) (Limits.Sigma.ι E)
       (coproductIsCoproduct E)
 
@@ -106,3 +107,4 @@ end General
 end DifferentialGradedModule
 
 end
+end Stacks

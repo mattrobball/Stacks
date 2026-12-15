@@ -40,13 +40,15 @@ instantiated.
 * [Stacks Project, Tag 08RM](https://stacks.math.columbia.edu/tag/08RM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of relative differentials of a morphism of sheaves of commutative rings on a
 topological space, formed on a general site, is the one formed on the open-cover site. Both
@@ -60,3 +62,4 @@ theorem moduleOfDifferentialsOfSite_eq_moduleOfDifferentials {T : TopCat.{u}}
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

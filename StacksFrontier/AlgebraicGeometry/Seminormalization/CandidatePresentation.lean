@@ -65,6 +65,7 @@ about `AlgebraicGeometry.IsSeminormalizationCandidate`, which is a property of o
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,16 +73,17 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A R S : Type u} [CommRing A] [CommRing R] [CommRing S] [Algebra A R] [Algebra A S]
 
 /-- An `A`-algebra map `φ : R →ₐ[A] S` factors the structure morphism of `Spec S` over
 `Spec A` through the structure morphism of `Spec R`. -/
 theorem specMap_algebraMap_eq_comp (φ : R →ₐ[A] S) :
-    Spec.map (CommRingCat.ofHom (algebraMap A S)) =
-      Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A R)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   exact (φ.commutes a).symm
@@ -89,34 +91,34 @@ theorem specMap_algebraMap_eq_comp (φ : R →ₐ[A] S) :
 /-- If `Spec R ⟶ Spec A` and `Spec S ⟶ Spec R` are universal homeomorphisms, so is
 `Spec S ⟶ Spec A`. -/
 theorem universalHomeomorphism_specMap_comp_algHom (φ : R →ₐ[A] S)
-    (hR : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A R))))
-    (hφ : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom φ.toRingHom))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A S))) := by
+    (hR : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))))
+    (hφ : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom))) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))) := by
   rw [specMap_algebraMap_eq_comp φ]
   exact hasTwoOutOfThreeProperty_universalHomeomorphism.comp_mem _ _ hφ hR
 
 /-- If `Spec R ⟶ Spec A` and `Spec S ⟶ Spec R` induce isomorphisms on all residue fields, so
 does `Spec S ⟶ Spec A`. -/
 theorem isIso_residueFieldMap_specMap_comp_algHom (φ : R →ₐ[A] S)
-    (hR : ∀ y : Spec (CommRingCat.of R),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A R))).residueFieldMap y))
-    (hφ : ∀ x : Spec (CommRingCat.of S),
-      IsIso ((Spec.map (CommRingCat.ofHom φ.toRingHom)).residueFieldMap x))
-    (x : Spec (CommRingCat.of S)) :
-    IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A S))).residueFieldMap x) := by
-  rw [specMap_algebraMap_eq_comp φ, Scheme.residueFieldMap_comp]
+    (hR : ∀ y : AlgebraicGeometry.Spec (CommRingCat.of R),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))).residueFieldMap y))
+    (hφ : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of S),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom)).residueFieldMap x))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of S)) :
+    IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))).residueFieldMap x) := by
+  rw [specMap_algebraMap_eq_comp φ, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   exact IsIso.comp_isIso' (hR _) (hφ x)
 
 /-- The map on spectra induced by an isomorphism of `A`-algebras is an isomorphism. -/
 private lemma isIso_specMap_toAlgHom (e : R ≃ₐ[A] S) :
-    IsIso (Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom)) :=
-  inferInstanceAs (IsIso (Spec.map (RingEquiv.toCommRingCatIso e.toRingEquiv).hom))
+    IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom)) :=
+  inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (RingEquiv.toCommRingCatIso e.toRingEquiv).hom))
 
 /-- Being a universal homeomorphism over `Spec A` transports along an isomorphism of
 `A`-algebras. -/
 theorem universalHomeomorphism_specMap_of_algEquiv (e : R ≃ₐ[A] S)
-    (hR : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A R)))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A S))) := by
+    (hR : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)))) :
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))) := by
   have := isIso_specMap_toAlgHom e
   exact universalHomeomorphism_specMap_comp_algHom e.toAlgHom hR
     (universalHomeomorphism_of_isIso _)
@@ -124,10 +126,10 @@ theorem universalHomeomorphism_specMap_of_algEquiv (e : R ≃ₐ[A] S)
 /-- Inducing isomorphisms on all residue fields transports along an isomorphism of
 `A`-algebras. -/
 theorem isIso_residueFieldMap_specMap_of_algEquiv (e : R ≃ₐ[A] S)
-    (hR : ∀ y : Spec (CommRingCat.of R),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A R))).residueFieldMap y))
-    (x : Spec (CommRingCat.of S)) :
-    IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A S))).residueFieldMap x) := by
+    (hR : ∀ y : AlgebraicGeometry.Spec (CommRingCat.of R),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))).residueFieldMap y))
+    (x : AlgebraicGeometry.Spec (CommRingCat.of S)) :
+    IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))).residueFieldMap x) := by
   have := isIso_specMap_toAlgHom e
   exact isIso_residueFieldMap_specMap_comp_algHom e.toAlgHom hR (fun _ => inferInstance) x
 
@@ -135,34 +137,34 @@ theorem isIso_residueFieldMap_specMap_of_algEquiv (e : R ≃ₐ[A] S)
 universal homeomorphism on spectra. -/
 theorem universalHomeomorphism_specMap_quotient_of_nilpotent (R : Type u) [CommRing R]
     (I : Ideal R) (hI : ∀ x ∈ I, IsNilpotent x) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
-  let F := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  have hs : Surjective F := ⟨by
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) := by
+  let F := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have hs : AlgebraicGeometry.Surjective F := ⟨by
     change Function.Surjective (PrimeSpectrum.comap (Ideal.Quotient.mk I))
     exact (PrimeSpectrum.comap_quotientMk_bijective_of_le_nilradical
       fun x hx => mem_nilradical.mpr (hI x hx)).2⟩
-  have hc : IsClosedImmersion F :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have hc : AlgebraicGeometry.IsClosedImmersion F :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective F).mpr
     ⟨inferInstance, inferInstance, hs⟩
 
 /-- The quotient of a commutative ring by any ideal induces isomorphisms on all residue
 fields, because it is a closed immersion on spectra. -/
 theorem isIso_residueFieldMap_specMap_quotient (R : Type u) [CommRing R] (I : Ideal R)
-    (x : Spec (CommRingCat.of (R ⧸ I))) :
-    IsIso ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).residueFieldMap x) := by
-  let f := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  have hf : IsClosedImmersion f :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    (x : AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))) :
+    IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).residueFieldMap x) := by
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have hf : AlgebraicGeometry.IsClosedImmersion f :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hsurj : Function.Surjective (f.residueFieldMap x).hom := by
     intro y
-    obtain ⟨z, hz⟩ := (Spec (CommRingCat.of (R ⧸ I))).residue_surjective x y
+    obtain ⟨z, hz⟩ := (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).residue_surjective x y
     obtain ⟨w, hw⟩ := hf.stalkMap_surjective x z
-    refine ⟨(Spec (CommRingCat.of R)).residue (f x) w, ?_⟩
+    refine ⟨(AlgebraicGeometry.Spec (CommRingCat.of R)).residue (f x) w, ?_⟩
     have heq := congrArg (fun φ => φ w)
-      (congrArg CommRingCat.Hom.hom (Scheme.residue_residueFieldMap f x))
-    change (f.residueFieldMap x).hom ((Spec (CommRingCat.of R)).residue (f x) w) =
-      (Spec (CommRingCat.of (R ⧸ I))).residue x (f.stalkMap x w) at heq
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residue_residueFieldMap f x))
+    change (f.residueFieldMap x).hom ((AlgebraicGeometry.Spec (CommRingCat.of R)).residue (f x) w) =
+      (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).residue x (f.stalkMap x w) at heq
     rwa [hw, hz] at heq
   exact (ConcreteCategory.isIso_iff_bijective _).2 ⟨RingHom.injective _, hsurj⟩
 
@@ -171,9 +173,9 @@ homeomorphism inducing isomorphisms on all residue fields is isomorphic, as an `
 the algebra of an object of `Algebra.SeminormalizationIndex A`. -/
 theorem exists_seminormalizationIndex_algEquiv (A C : Type u) [CommRing A] [CommRing C]
     [Algebra A C] (hfp : Algebra.FinitePresentation A C)
-    (huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A C))))
-    (hres : ∀ x : Spec (CommRingCat.of C),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A C))).residueFieldMap x)) :
+    (huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    (hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of C),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))).residueFieldMap x)) :
     Nonempty (Σ P : Algebra.SeminormalizationIndex A, P.obj.algebra ≃ₐ[A] C) := by
   obtain ⟨n, I, e, hI⟩ := (Algebra.FinitePresentation.iff (R := A) (A := C)).mp hfp
   let P : Algebra.FinitelyPresentedAlgebraPresentation A := ⟨n, I, hI⟩
@@ -187,3 +189,4 @@ theorem exists_seminormalizationIndex_algEquiv (A C : Type u) [CommRing A] [Comm
 end AlgebraicGeometry
 
 end
+end Stacks

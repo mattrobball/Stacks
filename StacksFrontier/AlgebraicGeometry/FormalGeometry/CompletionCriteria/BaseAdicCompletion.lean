@@ -70,7 +70,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
-public instance Scheme.Opens.isNoetherian {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens) :
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.Opens.isNoetherian {X : Scheme.{u}} [IsNoetherian X] (U : X.Opens) :
     IsNoetherian U.toScheme := by
   have : TopologicalSpace.NoetherianSpace U.toScheme :=
     TopologicalSpace.NoetherianSpace.set (U : Set X)
@@ -168,7 +168,7 @@ private lemma completionTensorResidueEquiv_tmul_one (S : AlgebraizationSituation
 
 /-- The fibre product of `X' ⟶ X` with `Y ⟶ X` is the closed subscheme `Y' = V(I')` of `X'`. -/
 private def completionSpecPullbackIso (S : AlgebraizationSituation.{u}) :
-    pullback
+    Limits.pullback
         (Spec.map (CommRingCat.ofHom (algebraMap S.A (AdicCompletion S.I S.A))))
         (Spec.map (CommRingCat.ofHom (algebraMap S.A (S.A ⧸ S.I)))) ≅
       Spec (.of (AdicCompletion S.I S.A ⧸
@@ -227,7 +227,7 @@ private lemma completionSpecPullbackIso_inv_snd (S : AlgebraizationSituation.{u}
 
 /-- The fibre product of `X' ⟶ X` with `Y ⟶ X`, read as the closed subscheme `Y'` of `X'`. -/
 private def completionFibreIso (S : AlgebraizationSituation.{u}) :
-    pullback (completionMap S) S.Yι ≅ (completedSituation S).Y :=
+    Limits.pullback (completionMap S) S.Yι ≅ (completedSituation S).Y :=
   completionSpecPullbackIso S
 
 private lemma completionFibreIso_fst (S : AlgebraizationSituation.{u}) :
@@ -237,7 +237,7 @@ private lemma completionFibreIso_fst (S : AlgebraizationSituation.{u}) :
 
 /-- The fibre product of `X' ⟶ X` with `Y ⟶ X` is carried isomorphically onto `Y`. -/
 private def completionFibreIsoY (S : AlgebraizationSituation.{u}) :
-    pullback (completionMap S) S.Yι ≅ S.Y :=
+    Limits.pullback (completionMap S) S.Yι ≅ S.Y :=
   completionFibreIso S ≪≫ completionYIso S
 
 private lemma completionFibreIsoY_hom (S : AlgebraizationSituation.{u}) :
@@ -282,7 +282,7 @@ private lemma isIso_pullback_snd_baseChange
     IsIso (pullback.snd g (pullback.fst i j)) := by
   let p := pullback.fst g (pullback.fst i j)
   let q := pullback.snd g (pullback.fst i j)
-  let t : pullback g (pullback.fst i j) ⟶ pullback f j :=
+  let t : Limits.pullback g (pullback.fst i j) ⟶ Limits.pullback f j :=
     pullback.lift (p ≫ i') (q ≫ pullback.snd i j) (by
       simp only [Category.assoc, ← h.w, p, q]
       rw [pullback.condition_assoc, pullback.condition])
@@ -306,7 +306,7 @@ private lemma isIso_pullback_snd_baseChange
 /-- Restricting a flat morphism that is an isomorphism over a closed subscheme to an open of the
 target leaves the pullback functor on coherent adic systems an equivalence. -/
 private lemma coherentAdicPullback_restrict_isEquivalence
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
     [IsIso (pullback.snd f J.subschemeι)] (U : Y.Opens) :
     (Stacks.Coherent.coherentAdicPullback (f ∣_ U) (J.comap U.ι)).IsEquivalence := by
@@ -373,7 +373,7 @@ private lemma completedSituation_extension_iff_completion (S : AlgebraizationSit
 coherent adic systems are equivalences. -/
 private lemma adicExtension_iff_pullback
     {X X' U U' : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian X'] [IsNoetherian U] [IsNoetherian U']
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian U] [AlgebraicGeometry.IsNoetherian U']
     (f : X' ⟶ X) (i : U ⟶ X) (i' : U' ⟶ X') (g : U' ⟶ U)
     (h : i' ≫ f = g ≫ i) (J : X.IdealSheafData)
     [(Stacks.Coherent.coherentAdicPullback f J).IsEquivalence]

@@ -32,7 +32,7 @@ group of global sections of `ℱ` with support proper over `k` is zero.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.ConstantSheaf
 
 universe u
@@ -43,17 +43,17 @@ namespace Stacks.EtaleCohomology
 
 section Emptiness
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The empty family is not covering over an object of the small étale site with a point. -/
-public theorem not_bot_mem_smallEtaleTopology {V : SmallEtale B S hS}
-    (x : (SmallEtale.toScheme B S hS).obj V) :
-    (⊥ : Sieve V) ∉ SmallEtale.topology B S hS V := by
+public theorem not_bot_mem_smallEtaleTopology {V : AlgebraicGeometry.SmallEtale B S hS}
+    (x : (toScheme B S hS).obj V) :
+    (⊥ : Sieve V) ∉ topology B S hS V := by
   intro hbot
   have hsheaf := (isSheaf_iff_isSheaf_of_type _ _).1
-    (locallyConstantMaps_isSheaf_smallEtale.{u, 0} B S hS
+    (AlgebraicGeometry.locallyConstantMaps_isSheaf_smallEtale.{u, 0} B S hS
       (ULift.{u + 1, 0} (Multiplicative (ZMod 2))))
-  have key : ∀ a b : LocallyConstant ((SmallEtale.toScheme B S hS).obj V)
+  have key : ∀ a b : LocallyConstant ((toScheme B S hS).obj V)
       (ULift.{u + 1, 0} (Multiplicative (ZMod 2))), a = b :=
     fun _ _ => (hsheaf ⊥ hbot).isSeparatedFor.ext fun _ _ hg => hg.elim
   have h2 := congrArg (fun g => g x)
@@ -64,16 +64,16 @@ public theorem not_bot_mem_smallEtaleTopology {V : SmallEtale B S hS}
 
 /-- An object of the small étale site over which the empty family is not covering has a
 point. -/
-public theorem nonempty_of_not_bot_mem_smallEtaleTopology {V : SmallEtale B S hS}
-    (h : (⊥ : Sieve V) ∉ SmallEtale.topology B S hS V) :
-    Nonempty ((SmallEtale.toScheme B S hS).obj V) :=
+public theorem nonempty_of_not_bot_mem_smallEtaleTopology {V : AlgebraicGeometry.SmallEtale B S hS}
+    (h : (⊥ : Sieve V) ∉ topology B S hS V) :
+    Nonempty ((toScheme B S hS).obj V) :=
   not_isEmpty_iff.mp fun hV => h (bot_mem_topology B hS hV)
 
 /-- The empty family is covering over an object of a slice of the small étale site exactly when
 it is covering over the underlying object. -/
-public theorem bot_mem_over_iff (Y : SmallEtale B S hS) (T : Over Y) :
-    (⊥ : Sieve T) ∈ (SmallEtale.topology B S hS).over Y T ↔
-      (⊥ : Sieve T.left) ∈ SmallEtale.topology B S hS T.left := by
+public theorem bot_mem_over_iff (Y : AlgebraicGeometry.SmallEtale B S hS) (T : Over Y) :
+    (⊥ : Sieve T) ∈ (topology B S hS).over Y T ↔
+      (⊥ : Sieve T.left) ∈ topology B S hS T.left := by
   rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
 
 end Emptiness
@@ -153,60 +153,60 @@ public theorem constantSheaf_map_injective {C : Type (u + 1)} [Category.{u} C]
 
 section Dense
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of a Zariski open of an object of the small étale site, as a morphism of the
 slice site over that object into its terminal object. -/
-public def overOpenObjectHom (Y : SmallEtale B S hS)
-    (O : ((SmallEtale.toScheme B S hS).obj Y).Opens) :
+public def overOpenObjectHom (Y : AlgebraicGeometry.SmallEtale B S hS)
+    (O : ((toScheme B S hS).obj Y).Opens) :
     Over.mk (openObjectι B S hS Y O) ⟶ Over.mk (𝟙 Y) :=
   Over.homMk (openObjectι B S hS Y O) (Category.comp_id _)
 
 /-- The inclusion of the preimage of a Zariski open, followed by the morphism along which the
 preimage is taken, has image inside that open. -/
-private theorem range_openObjectι_comp_subset {Z U : SmallEtale B S hS} (g : Z ⟶ U)
-    (O : ((SmallEtale.toScheme B S hS).obj U).Opens) :
-    Set.range ((SmallEtale.toScheme B S hS).map
-        (openObjectι B S hS Z ((SmallEtale.toScheme B S hS).map g ⁻¹ᵁ O) ≫ g)).base
-      ⊆ (O : Set ((SmallEtale.toScheme B S hS).obj U)) := by
+private theorem range_openObjectι_comp_subset {Z U : AlgebraicGeometry.SmallEtale B S hS} (g : Z ⟶ U)
+    (O : ((toScheme B S hS).obj U).Opens) :
+    Set.range ((toScheme B S hS).map
+        (openObjectι B S hS Z ((toScheme B S hS).map g ⁻¹ᵁ O) ≫ g)).base
+      ⊆ (O : Set ((toScheme B S hS).obj U)) := by
   rintro z ⟨w, rfl⟩
-  have hmem : ((SmallEtale.toScheme B S hS).map
-        (openObjectι B S hS Z ((SmallEtale.toScheme B S hS).map g ⁻¹ᵁ O))).base w
-      ∈ Set.range ((SmallEtale.toScheme B S hS).map
-        (openObjectι B S hS Z ((SmallEtale.toScheme B S hS).map g ⁻¹ᵁ O))).base :=
+  have hmem : ((toScheme B S hS).map
+        (openObjectι B S hS Z ((toScheme B S hS).map g ⁻¹ᵁ O))).base w
+      ∈ Set.range ((toScheme B S hS).map
+        (openObjectι B S hS Z ((toScheme B S hS).map g ⁻¹ᵁ O))).base :=
     Set.mem_range_self w
   rw [openObjectι_range] at hmem
   simp only [Functor.map_comp, Scheme.Hom.comp_apply]
   exact hmem
 
 /-- The preimage of a dense open under a morphism of the small étale site is dense. -/
-private theorem dense_preimage_opens {Z U : SmallEtale B S hS} (g : Z ⟶ U)
-    {O : ((SmallEtale.toScheme B S hS).obj U).Opens}
-    (hO : Dense (O : Set ((SmallEtale.toScheme B S hS).obj U))) :
-    Dense (((SmallEtale.toScheme B S hS).map g ⁻¹ᵁ O :
-      ((SmallEtale.toScheme B S hS).obj Z).Opens) : Set ((SmallEtale.toScheme B S hS).obj Z)) :=
-  hO.preimage ((SmallEtale.toScheme B S hS).map g).isOpenMap
+private theorem dense_preimage_opens {Z U : AlgebraicGeometry.SmallEtale B S hS} (g : Z ⟶ U)
+    {O : ((toScheme B S hS).obj U).Opens}
+    (hO : Dense (O : Set ((toScheme B S hS).obj U))) :
+    Dense (((toScheme B S hS).map g ⁻¹ᵁ O :
+      ((toScheme B S hS).obj Z).Opens) : Set ((toScheme B S hS).obj Z)) :=
+  hO.preimage ((toScheme B S hS).map g).isOpenMap
 
 /-- **Restriction of a constant abelian sheaf on a slice of the small étale site along a dense
 open immersion is injective.** -/
-public theorem isConstant_map_overOpenObjectHom_injective (Y : SmallEtale B S hS)
-    (G : Sheaf ((SmallEtale.topology B S hS).over Y) AddCommGrpCat.{u + 1})
-    [Sheaf.IsConstant ((SmallEtale.topology B S hS).over Y) G]
-    (O : ((SmallEtale.toScheme B S hS).obj Y).Opens)
-    (hO : Dense (O : Set ((SmallEtale.toScheme B S hS).obj Y))) :
+public theorem isConstant_map_overOpenObjectHom_injective (Y : AlgebraicGeometry.SmallEtale B S hS)
+    (G : Sheaf ((topology B S hS).over Y) AddCommGrpCat.{u + 1})
+    [Sheaf.IsConstant ((topology B S hS).over Y) G]
+    (O : ((toScheme B S hS).obj Y).Opens)
+    (hO : Dense (O : Set ((toScheme B S hS).obj Y))) :
     Function.Injective (ConcreteCategory.hom
       (G.obj.map (overOpenObjectHom B S hS Y O).op)) := by
   obtain ⟨E, ⟨e⟩⟩ := Sheaf.mem_essImage_of_isConstant
-    ((SmallEtale.topology B S hS).over Y) G
+    ((topology B S hS).over Y) G
   have hconst := constantSheaf_map_injective
-    ((SmallEtale.topology B S hS).over Y) E (overOpenObjectHom B S hS Y O) ?_
+    ((topology B S hS).over Y) E (overOpenObjectHom B S hS Y O) ?_
   · intro x y hxy
     have hstep : ConcreteCategory.hom
-          (((constantSheaf ((SmallEtale.topology B S hS).over Y)
+          (((constantSheaf ((topology B S hS).over Y)
             AddCommGrpCat.{u + 1}).obj E).obj.map (overOpenObjectHom B S hS Y O).op)
           (ConcreteCategory.hom (e.inv.hom.app (op (Over.mk (𝟙 Y)))) x) =
         ConcreteCategory.hom
-          (((constantSheaf ((SmallEtale.topology B S hS).over Y)
+          (((constantSheaf ((topology B S hS).over Y)
             AddCommGrpCat.{u + 1}).obj E).obj.map (overOpenObjectHom B S hS Y O).op)
           (ConcreteCategory.hom (e.inv.hom.app (op (Over.mk (𝟙 Y)))) y) := by
       rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply,
@@ -214,14 +214,14 @@ public theorem isConstant_map_overOpenObjectHom_injective (Y : SmallEtale B S hS
     exact (ConcreteCategory.bijective_of_isIso
       (e.inv.hom.app (op (Over.mk (𝟙 Y))))).1 (hconst hstep)
   · intro Z l hZ
-    have hZne : Nonempty ((SmallEtale.toScheme B S hS).obj Z.left) :=
+    have hZne : Nonempty ((toScheme B S hS).obj Z.left) :=
       nonempty_of_not_bot_mem_smallEtaleTopology B S hS
         (fun hb => hZ ((bot_mem_over_iff B S hS Y Z).2 hb))
     have hO'dense := dense_preimage_opens B S hS Z.hom hO
     refine ⟨Over.mk (openObjectι B S hS Z.left
-        ((SmallEtale.toScheme B S hS).map Z.hom ⁻¹ᵁ O) ≫ Z.hom),
+        ((toScheme B S hS).map Z.hom ⁻¹ᵁ O) ≫ Z.hom),
       Over.homMk (openObjectι B S hS Z.left
-        ((SmallEtale.toScheme B S hS).map Z.hom ⁻¹ᵁ O)) rfl,
+        ((toScheme B S hS).map Z.hom ⁻¹ᵁ O)) rfl,
       Over.homMk (factorThroughOpenObject B S hS _ Y _ O
         (range_openObjectι_comp_subset B S hS Z.hom O))
         (factorThroughOpenObject_fac B S hS _ Y _ O
@@ -229,7 +229,7 @@ public theorem isConstant_map_overOpenObjectHom_injective (Y : SmallEtale B S hS
       Over.mkIdTerminal.hom_ext _ _, ?_⟩
     obtain ⟨z, hz⟩ := hO'dense.nonempty
     rw [← openObjectι_range B S hS Z.left
-      ((SmallEtale.toScheme B S hS).map Z.hom ⁻¹ᵁ O)] at hz
+      ((toScheme B S hS).map Z.hom ⁻¹ᵁ O)] at hz
     obtain ⟨w, -⟩ := hz
     exact fun hb => not_bot_mem_smallEtaleTopology B S hS w
       ((bot_mem_over_iff B S hS Y _).1 hb)
@@ -237,15 +237,15 @@ public theorem isConstant_map_overOpenObjectHom_injective (Y : SmallEtale B S hS
 /-- **Restriction of a locally constant abelian sheaf on the small étale site along a dense
 open immersion is injective.** -/
 public theorem map_openObjectι_injective_of_dense
-    (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1})
-    [hF : IsLocallyConstant (SmallEtale.topology B S hS) F]
-    (U : SmallEtale B S hS) (O : ((SmallEtale.toScheme B S hS).obj U).Opens)
-    (hO : Dense (O : Set ((SmallEtale.toScheme B S hS).obj U))) :
+    (F : Sheaf (topology B S hS) AddCommGrpCat.{u + 1})
+    [hF : ConstantSheaf.IsLocallyConstant (topology B S hS) F]
+    (U : AlgebraicGeometry.SmallEtale B S hS) (O : ((toScheme B S hS).obj U).Opens)
+    (hO : Dense (O : Set ((toScheme B S hS).obj U))) :
     Function.Injective (ConcreteCategory.hom
       (F.obj.map (openObjectι B S hS U O).op)) := by
   intro s t hst
   obtain ⟨I, Yc, p, hcover, hpconst⟩ := hF.exists_cover U
-  have hsheaf : Presieve.IsSheaf (SmallEtale.topology B S hS)
+  have hsheaf : Presieve.IsSheaf (topology B S hS)
       (F.obj ⋙ forget AddCommGrpCat.{u + 1}) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
       (GrothendieckTopology.HasSheafCompose.isSheaf F.obj F.property)
@@ -255,7 +255,7 @@ public theorem map_openObjectι_injective_of_dense
       ConcreteCategory.hom (F.obj.map (p i).op) t := by
     have hO'dense := dense_preimage_opens B S hS (p i) hO
     have hinj := isConstant_map_overOpenObjectHom_injective B S hS (Yc i)
-      (((SmallEtale.topology B S hS).overPullback AddCommGrpCat.{u + 1} (Yc i)).obj F) _ hO'dense
+      (((topology B S hS).overPullback AddCommGrpCat.{u + 1} (Yc i)).obj F) _ hO'dense
     refine hinj ?_
     have hfac := factorThroughOpenObject_fac B S hS _ U _ O
       (range_openObjectι_comp_subset B S hS (p i) O)
@@ -272,8 +272,8 @@ end Dense
 
 /-- A closed subset proper over the base which is the whole scheme makes a reduced scheme
 proper over the base. -/
-public theorem isProper_of_isProperOver_top {X T : Scheme.{u}} [IsReduced X] (f : X ⟶ T)
-    [LocallyOfFiniteType f] (h : IsProperOver f ⊤) : IsProper f := by
+public theorem isProper_of_isProperOver_top {X T : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (f : X ⟶ T)
+    [LocallyOfFiniteType f] (h : AlgebraicGeometry.IsProperOver f ⊤) : IsProper f := by
   change IsProper ((Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫ f) at h
   rw [Scheme.IdealSheafData.vanishingIdeal_top, Scheme.nilradical_eq_bot] at h
   set j := (⊥ : X.IdealSheafData).subschemeι
@@ -283,29 +283,29 @@ public theorem isProper_of_isProperOver_top {X T : Scheme.{u}} [IsReduced X] (f 
 section Vanishing
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] (B : BigEtaleSite.{u}) (hX : B.Contains X)
-  (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
+  [LocallyOfFiniteType f] (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
+  (F : Sheaf (topology B X hX) AddCommGrpCat.{u + 1})
 
 /-- On an irreducible scheme a global section of a locally constant abelian sheaf with a
 nonempty zero locus vanishes. -/
 public theorem eq_zero_of_zeroOpen_ne_bot [IrreducibleSpace X]
-    [IsLocallyConstant (SmallEtale.topology B X hX) F]
-    (s : ToType (F.obj.obj (op (SmallEtale.final B X hX))))
-    (h : zeroOpen B X hX F (SmallEtale.final B X hX) s ≠ ⊥) : s = 0 := by
-  have hpre : PreirreducibleSpace ((SmallEtale.toScheme B X hX).obj
-      (SmallEtale.final B X hX)) := inferInstanceAs (PreirreducibleSpace X)
-  have hne : ((zeroOpen B X hX F (SmallEtale.final B X hX) s :
-      ((SmallEtale.toScheme B X hX).obj (SmallEtale.final B X hX)).Opens) :
-        Set ((SmallEtale.toScheme B X hX).obj (SmallEtale.final B X hX))).Nonempty :=
+    [ConstantSheaf.IsLocallyConstant (topology B X hX) F]
+    (s : ToType (F.obj.obj (op (final B X hX))))
+    (h : zeroOpen B X hX F (final B X hX) s ≠ ⊥) : s = 0 := by
+  have hpre : PreirreducibleSpace ((toScheme B X hX).obj
+      (final B X hX)) := inferInstanceAs (PreirreducibleSpace X)
+  have hne : ((zeroOpen B X hX F (final B X hX) s :
+      ((toScheme B X hX).obj (final B X hX)).Opens) :
+        Set ((toScheme B X hX).obj (final B X hX))).Nonempty :=
     Set.ne_empty_iff_nonempty.1 fun he => h (TopologicalSpace.Opens.ext he)
-  have hzero : ConcreteCategory.hom (F.obj.map (openObjectι B X hX (SmallEtale.final B X hX)
-      (zeroOpen B X hX F (SmallEtale.final B X hX) s)).op) s = 0 := by
+  have hzero : ConcreteCategory.hom (F.obj.map (openObjectι B X hX (final B X hX)
+      (zeroOpen B X hX F (final B X hX) s)).op) s = 0 := by
     refine (map_eq_zero_iff_le_zeroOpen B X hX F _ s _
-      (openObjectι B X hX (SmallEtale.final B X hX)
-        (zeroOpen B X hX F (SmallEtale.final B X hX) s))).2 ?_
+      (openObjectι B X hX (final B X hX)
+        (zeroOpen B X hX F (final B X hX) s))).2 ?_
     rw [openObjectι_opensRange]
   refine map_openObjectι_injective_of_dense B X hX F _ _
-    ((zeroOpen B X hX F (SmallEtale.final B X hX) s).isOpen.dense hne) ?_
+    ((zeroOpen B X hX F (final B X hX) s).isOpen.dense hne) ?_
   rw [hzero, map_zero]
 
 /-- On an integral scheme which is not proper over the base field, a global section of a locally
@@ -318,18 +318,18 @@ on an integral scheme not proper over the base field in place of a non-projectiv
 geometrically connected smooth curve. The identification of these sections with H^0_c is Tag \
 0GK1, not available here; the two projective assertions of the tag are not proved, nor is the \
 Tate twist they carry", sga "4½ Sommes_trig 1.18" "Clause b)"]
-public theorem compactlySupportedSections_eq_bot_of_not_isProper [IsIntegral X]
-    (hf : ¬ IsProper f) [IsLocallyConstant (SmallEtale.topology B X hX) F] :
+public theorem compactlySupportedSections_eq_bot_of_not_isProper [AlgebraicGeometry.IsIntegral X]
+    (hf : ¬ IsProper f) [ConstantSheaf.IsLocallyConstant (topology B X hX) F] :
     compactlySupportedSections k X f B hX F = ⊥ := by
   refine le_antisymm (fun s hs => ?_) bot_le
   rw [AddSubgroup.mem_bot]
   by_contra hne
-  have hbot : zeroOpen B X hX F (SmallEtale.final B X hX) s = ⊥ := by
+  have hbot : zeroOpen B X hX F (final B X hX) s = ⊥ := by
     by_contra hcon
     exact hne (eq_zero_of_zeroOpen_ne_bot B hX F s hcon)
-  have hp : IsProperOver f (zeroOpen B X hX F (SmallEtale.final B X hX) s).compl :=
+  have hp : AlgebraicGeometry.IsProperOver f (zeroOpen B X hX F (final B X hX) s).compl :=
     (mem_compactlySupportedSections k X f B hX F s).1 hs
-  refine hf (isProper_of_isProperOver_top f (isProperOver_of_le f ?_ hp))
+  refine hf (isProper_of_isProperOver_top f (AlgebraicGeometry.isProperOver_of_le f ?_ hp))
   intro x _
   simp only [hbot]
   exact Set.notMem_empty x

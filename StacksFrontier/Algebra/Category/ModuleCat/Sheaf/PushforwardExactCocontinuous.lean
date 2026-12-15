@@ -20,14 +20,16 @@ which is the hypothesis under which the direct image preserves finite colimits.
 
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.SheafOfModules.PushforwardRightExact
 
 universe uC vC uD vD r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- The direct image of sheaves of modules along a functor of sites which is both continuous
 and cocontinuous is exact.
@@ -47,10 +49,11 @@ public theorem exactFunctor_pushforward_of_isCocontinuous
     [K.WEqualsLocallyBijective AddCommGrpCat.{m}] :
     exactFunctor (SheafOfModules.{m} R) (SheafOfModules.{m} S)
       (SheafOfModules.pushforward φ) :=
-  ⟨SheafOfModules.preservesFiniteLimits_pushforward φ,
+  ⟨Root.SheafOfModules.preservesFiniteLimits_pushforward φ,
     preservesFiniteColimits_pushforward_of_isAlmostCocontinuous v φ
       (isAlmostCocontinuous_of_isCocontinuous v J K)⟩
 
 end SheafOfModules
 
 end
+end Stacks

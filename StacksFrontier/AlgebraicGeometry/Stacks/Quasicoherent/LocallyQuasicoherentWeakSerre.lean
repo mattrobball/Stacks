@@ -121,9 +121,10 @@ for the internal-hom clause of **Stacks 0GNB** on the small étale site.
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -131,7 +132,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The restriction functor of **Stacks 06W1** is continuous. -/
 theorem isContinuous_smallEtaleRestrictionSiteFunctor (x : 𝒳) :
@@ -189,7 +190,7 @@ instance additive_restrictModuleToSmallEtaleSheafFunctor (x : 𝒳) :
 theorem preservesFiniteLimits_restrictModuleToSmallEtaleSheafFunctor (x : 𝒳) :
     PreservesFiniteLimits (restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x) :=
   let := isContinuous_smallEtaleRestrictionSiteFunctor B E h S hS p hp x
-  SheafOfModules.preservesFiniteLimits_pushforward.{u}
+  Root.SheafOfModules.preservesFiniteLimits_pushforward.{u}
     (smallEtaleStructureRestrictionHom B E h S hS p hp x)
 
 open Stacks.SheafOfModules.PushforwardRightExact in
@@ -220,7 +221,7 @@ theorem isLocallyQuasicoherent_iff_restrictModule
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
     IsLocallyQuasicoherent B E h S hS p hp M.val ↔
       ∀ x : 𝒳,
-        ((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).obj M).IsQuasicoherentOnSite :=
+        (SheafOfModules.IsQuasicoherentOnSite ((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).obj M)) :=
   ⟨fun hM x => (hM.2 x).choose_spec,
     fun hM => ⟨M.isSheaf, fun x =>
       ⟨((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).obj M).isSheaf, hM x⟩⟩⟩
@@ -333,7 +334,7 @@ instance isClosedUnderExtensions_locallyQuasicoherent :
 /-- **Stacks 06WM part (2), as a weak Serre class.**  Local quasi-coherence is a weak Serre
 class in the sense of **Stacks 0754** inside `Mod(𝒳_ét, 𝒪_𝒳)`. -/
 instance isWeakSerreClass_locallyQuasicoherent :
-    (locallyQuasicoherent B E h S hS p hp).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherent B E h S hS p hp)) where
 
 /-! ### Stacks 06WM, parts (2) and (3) -/
 
@@ -348,9 +349,9 @@ theorem abelian_and_exact_ι_locallyQuasicoherentModules :
     Nonempty (Abelian (locallyQuasicoherentModules.{u, v, w, u} B E h S hS p hp)) ∧
       PreservesFiniteLimits (locallyQuasicoherent B E h S hS p hp).ι ∧
       PreservesFiniteColimits (locallyQuasicoherent B E h S hS p hp).ι :=
-  ⟨(locallyQuasicoherent B E h S hS p hp).abelian_of_isWeakSerreClass,
-    (locallyQuasicoherent B E h S hS p hp).preservesFiniteLimits_ι_of_isWeakSerreClass,
-    (locallyQuasicoherent B E h S hS p hp).preservesFiniteColimits_ι_of_isWeakSerreClass⟩
+  ⟨(CategoryTheory.ObjectProperty.abelian_of_isWeakSerreClass (locallyQuasicoherent B E h S hS p hp)),
+    (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass (locallyQuasicoherent B E h S hS p hp)),
+    (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (locallyQuasicoherent B E h S hS p hp))⟩
 
 /-- Two out of three for local quasi-coherence. Given a short exact sequence `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0`
 of `Mod(𝒳_ét, 𝒪_𝒳)`, if two of the three terms are locally quasi-coherent then so is the third.
@@ -378,3 +379,4 @@ end WeakSerre
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

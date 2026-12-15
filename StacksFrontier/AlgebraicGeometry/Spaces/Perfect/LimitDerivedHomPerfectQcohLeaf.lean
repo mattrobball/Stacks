@@ -57,6 +57,7 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/Perfect/LimitDerivedHomSmallEtaleTen
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -70,18 +71,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **The affine leaf of Stacks 09RI.**  In Situation 09RH with `#I` below the cofinality of the
@@ -94,9 +96,9 @@ is bijective.  No étaleness of `g` is needed. -/
 theorem shiftedIsColim_baseChangeSystem_unit_of_isQuasicoherentOnSite
     (hI : Cardinal.mk I < B.cutoff.ord.cof) {V : AlgebraicSpaces B S hS}
     (g : V ⟶ D.stage D.base) (hV : IsAffineSpace B S hS V.obj) (L : derivedModules B S hS V)
-    (hL : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
-      L).IsQuasicoherentOnSite) :
-    PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
+    (hL : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
+      L))) :
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
       (smallEtaleDerivedPullbackData B S hS)
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) L :=
@@ -135,14 +137,14 @@ theorem
     (hcase :
       ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPerfect E₀ ∧
-          ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∨
+              n).obj K₀))) ∨
         ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-          (∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∧
+              n).obj K₀))) ∧
           Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀)) :
     IsHomColimit D.canonicalDerivedPullbackSystem E₀ K₀ :=
   D.isHomColimit_canonicalDerivedPullbackSystem_of_isPerfect_or_isPseudoCoherent_of_qcohUnit E₀ K₀
@@ -154,3 +156,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

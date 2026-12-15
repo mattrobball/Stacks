@@ -43,9 +43,10 @@ classes is a well-defined alternating map on `H^1`, and the universal property o
   Invent. Math. 89 (1987), §1.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential
+open _root_.CategoryTheory _root_.KaehlerDifferential
 
 universe u
 
@@ -493,3 +494,4 @@ end Twisted
 end KaehlerDifferential.Cartier
 
 end
+end Stacks

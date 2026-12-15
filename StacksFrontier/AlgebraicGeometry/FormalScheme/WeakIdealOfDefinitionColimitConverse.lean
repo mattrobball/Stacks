@@ -56,21 +56,23 @@ base change along `k : T' → T` being the open subscheme `k⁻¹(V i)`.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Subfunctors of a representable cut out locally by thickenings -/
 
 namespace LocalThickening
 
-variable {T : Scheme.{u}} {G : Subfunctor (yoneda.obj T)} {ι : Type u} {V : ι → T.Opens}
-  {P : ι → Scheme.{u}} {p : ∀ i, P i ⟶ (V i).toScheme}
-  (hGp : ∀ i {T' : Scheme.{u}} (k : T' ⟶ (V i).toScheme),
+variable {T : AlgebraicGeometry.Scheme.{u}} {G : Subfunctor (yoneda.obj T)} {ι : Type u} {V : ι → T.Opens}
+  {P : ι → AlgebraicGeometry.Scheme.{u}} {p : ∀ i, P i ⟶ (V i).toScheme}
+  (hGp : ∀ i {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ (V i).toScheme),
     k ≫ (V i).ι ∈ G.obj (op T') ↔ ∃ m : T' ⟶ P i, m ≫ p i = k)
   (hp : ∀ i, Stacks.Thickenings.IsThickening (p i))
 
@@ -83,12 +85,12 @@ noncomputable def pieceMap (i : ι) : yoneda.obj (P i) ⟶ G.toFunctor :=
   yonedaEquiv.symm (pieceElement hGp i)
 
 /-- The morphism of a local piece acts by composition with `P i → V i ⊆ T`. -/
-theorem pieceMap_app_val (i : ι) {T' : Scheme.{u}} (x : T' ⟶ P i) :
+theorem pieceMap_app_val (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} (x : T' ⟶ P i) :
     ((pieceMap hGp i).app (op T') x).val = x ≫ p i ≫ (V i).ι :=
   rfl
 
 /-- A morphism `h_{T'} → G` acts by precomposition on its own point. -/
-theorem app_val_eq {T' T'' : Scheme.{u}} (g : yoneda.obj T' ⟶ G.toFunctor) (y : T'' ⟶ T') :
+theorem app_val_eq {T' T'' : AlgebraicGeometry.Scheme.{u}} (g : yoneda.obj T' ⟶ G.toFunctor) (y : T'' ⟶ T') :
     (g.app (op T'') y).val = y ≫ (yonedaEquiv g).val := by
   have : g.app (op T'') y = G.toFunctor.map y.op (yonedaEquiv g) := by
     rw [yonedaEquiv_naturality, yonedaEquiv_comp, yonedaEquiv_yoneda_map]
@@ -96,48 +98,48 @@ theorem app_val_eq {T' T'' : Scheme.{u}} (g : yoneda.obj T' ⟶ G.toFunctor) (y 
   rfl
 
 /-- A morphism of schemes whose points all lie in an open factors through its inclusion. -/
-private theorem range_subset_range_ι_of_forall_mem {X Y : Scheme.{u}} (U : Y.Opens) (f : X ⟶ Y)
+private theorem range_subset_range_ι_of_forall_mem {X Y : AlgebraicGeometry.Scheme.{u}} (U : Y.Opens) (f : X ⟶ Y)
     (h : ∀ x, f x ∈ U) : Set.range f ⊆ Set.range U.ι := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact Set.range_subset_iff.2 h
 
 omit hGp in
 /-- The preimage of `V i` under `k : T' → T` maps into `V i`. -/
-theorem range_preimage_ι_comp_subset (i : ι) {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem range_preimage_ι_comp_subset (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     Set.range ((k ⁻¹ᵁ V i).ι ≫ k) ⊆ Set.range (V i).ι := by
   exact range_subset_range_ι_of_forall_mem _ _ fun y => y.property
 
 variable (V) in
 /-- The restriction `k⁻¹(V i) → V i` of a morphism `k : T' → T`. -/
-noncomputable def restrictV (i : ι) {T' : Scheme.{u}} (k : T' ⟶ T) :
+noncomputable def restrictV (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     (k ⁻¹ᵁ V i).toScheme ⟶ (V i).toScheme :=
-  IsOpenImmersion.lift (V i).ι ((k ⁻¹ᵁ V i).ι ≫ k) (range_preimage_ι_comp_subset i k)
+  AlgebraicGeometry.IsOpenImmersion.lift (V i).ι ((k ⁻¹ᵁ V i).ι ≫ k) (range_preimage_ι_comp_subset i k)
 
 /-- The restriction `k⁻¹(V i) → V i` followed by the inclusion `V i ⊆ T` is the composite
 `k⁻¹(V i) ⊆ T' → T`. -/
-theorem restrictV_ι (i : ι) {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem restrictV_ι (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     restrictV V i k ≫ (V i).ι = (k ⁻¹ᵁ V i).ι ≫ k :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The restriction to `k⁻¹(V i)` of a morphism `k` of the subfunctor is in the subfunctor. -/
-theorem restrictV_mem (i : ι) {T' : Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
+theorem restrictV_mem (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
     restrictV V i k ≫ (V i).ι ∈ G.obj (op (k ⁻¹ᵁ V i).toScheme) := by
   rw [restrictV_ι]
   exact G.map (k ⁻¹ᵁ V i).ι.op hk
 
 /-- The lift `k⁻¹(V i) → P i` of a morphism `k : T' → T` in the subfunctor. -/
-noncomputable def pieceLift (i : ι) {T' : Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
+noncomputable def pieceLift (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
     (k ⁻¹ᵁ V i).toScheme ⟶ P i :=
   ((hGp i _).1 (restrictV_mem i hk)).choose
 
 /-- The lift `k⁻¹(V i) → P i` followed by the piece `P i → V i` is the restriction
 `k⁻¹(V i) → V i`. -/
-theorem pieceLift_comp (i : ι) {T' : Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
+theorem pieceLift_comp (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
     pieceLift hGp i hk ≫ p i = restrictV V i k :=
   ((hGp i _).1 (restrictV_mem i hk)).choose_spec
 
 /-- The lift `k⁻¹(V i) → P i` followed by `P i → V i ⊆ T` is the composite `k⁻¹(V i) ⊆ T' → T`. -/
-theorem pieceLift_comp_ι (i : ι) {T' : Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
+theorem pieceLift_comp_ι (i : ι) {T' : AlgebraicGeometry.Scheme.{u}} {k : T' ⟶ T} (hk : k ∈ G.obj (op T')) :
     pieceLift hGp i hk ≫ p i ≫ (V i).ι = (k ⁻¹ᵁ V i).ι ≫ k := by
   rw [← Category.assoc, pieceLift_comp, restrictV_ι]
 
@@ -151,7 +153,7 @@ include hp in
 /-- **The local pieces are relatively representable open immersions**: the base change of a
 local piece along `k : T' → T` in the subfunctor is the open subscheme `k⁻¹(V i) ⊆ T'`. -/
 theorem isOpenImmersion_presheaf_pieceMap (i : ι) :
-    IsOpenImmersion.presheaf (pieceMap hGp i) := by
+    AlgebraicGeometry.IsOpenImmersion.presheaf (pieceMap hGp i) := by
   refine MorphismProperty.relative.of_exists fun T' g => ?_
   set k := (yonedaEquiv g).val
   have hk : k ∈ G.obj (op T') := (yonedaEquiv g).property
@@ -180,33 +182,33 @@ theorem isOpenImmersion_presheaf_pieceMap (i : ι) :
         change (y ≫ k) z ∈ V i
         rw [← hxy']
         exact ((x ≫ p i) z).property
-    refine ⟨IsOpenImmersion.lift _ y hy, ?_, IsOpenImmersion.lift_fac _ _ _⟩
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ y hy, ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
     refine (cancel_mono (p i ≫ (V i).ι)).mp ?_
-    change (IsOpenImmersion.lift _ y hy ≫ pieceLift hGp i hk) ≫ p i ≫ (V i).ι = _
-    rw [Category.assoc, pieceLift_comp_ι, ← Category.assoc, IsOpenImmersion.lift_fac, hxy']
+    change (AlgebraicGeometry.IsOpenImmersion.lift _ y hy ≫ pieceLift hGp i hk) ≫ p i ≫ (V i).ι = _
+    rw [Category.assoc, pieceLift_comp_ι, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hxy']
 
 variable (G) in
 /-- A subfunctor of `h_T` which is a Zariski sheaf, as a sheaf. -/
-noncomputable def subfunctorSheaf (hG : Presieve.IsSheaf Scheme.zariskiTopology G.toFunctor) :
-    Sheaf Scheme.zariskiTopology.{u} (Type u) :=
+noncomputable def subfunctorSheaf (hG : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology G.toFunctor) :
+    Sheaf AlgebraicGeometry.Scheme.zariskiTopology.{u} (Type u) :=
   ⟨G.toFunctor, (isSheaf_iff_isSheaf_of_type _ _).mpr hG⟩
 
 /-- The local pieces, as a family of morphisms into the sheaf. -/
-noncomputable abbrev pieceFamily (hG : Presieve.IsSheaf Scheme.zariskiTopology G.toFunctor)
+noncomputable abbrev pieceFamily (hG : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology G.toFunctor)
     (i : ι) : yoneda.obj (P i) ⟶ (subfunctorSheaf G hG).obj :=
   pieceMap hGp i
 
 /-- **The local pieces are jointly surjective, Zariski locally**, as soon as the opens `V i`
 cover `T`. -/
 theorem isLocallySurjective_sigmaDesc_pieceMap
-    (hG : Presieve.IsSheaf Scheme.zariskiTopology G.toFunctor) (hV : ∀ x : T, ∃ i, x ∈ V i) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc (pieceFamily hGp hG)) := by
+    (hG : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology G.toFunctor) (hV : ∀ x : T, ∃ i, x ∈ V i) :
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology (Sigma.desc (pieceFamily hGp hG)) := by
   refine ⟨fun {T'} k => ?_⟩
   choose c hc using hV
   let k' : T' ⟶ T := k.val
   have hk : k' ∈ G.obj (op T') := k.property
-  rw [Scheme.mem_grothendieckTopology_iff]
-  refine ⟨Scheme.Cover.mkOfCovers T' (fun q => (k' ⁻¹ᵁ V (c (k' q))).toScheme)
+  rw [AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
+  refine ⟨AlgebraicGeometry.Scheme.Cover.mkOfCovers T' (fun q => (k' ⁻¹ᵁ V (c (k' q))).toScheme)
     (fun q => (k' ⁻¹ᵁ V (c (k' q))).ι) (fun q => ⟨q, ⟨q, hc _⟩, rfl⟩), ?_⟩
   rintro _ _ ⟨q⟩
   refine ⟨(Sigma.ι (fun i => yoneda.obj (P i)) (c (k' q))).app _
@@ -217,17 +219,17 @@ theorem isLocallySurjective_sigmaDesc_pieceMap
   simp only [NatTrans.comp_app, types_comp_apply] at h
   exact h.trans (Subtype.ext (pieceLift_comp_ι hGp (c (k' q)) hk))
 
-variable (hG : Presieve.IsSheaf Scheme.zariskiTopology G.toFunctor) (hV : ∀ x : T, ∃ i, x ∈ V i)
+variable (hG : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology G.toFunctor) (hV : ∀ x : T, ∃ i, x ∈ V i)
 
 /-- The scheme glued from the local pieces. -/
-noncomputable def glued : Scheme.{u} :=
-  (Scheme.LocalRepresentability.glueData (F := subfunctorSheaf G hG) (f := pieceFamily hGp hG)
+noncomputable def glued : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.LocalRepresentability.glueData (F := subfunctorSheaf G hG) (f := pieceFamily hGp hG)
     (fun i => isOpenImmersion_presheaf_pieceMap hGp hp i)).glued
 
 /-- The glued scheme represents the subfunctor. -/
 noncomputable def gluedRepresentableBy : G.toFunctor.RepresentableBy (glued hGp hp hG) :=
   have := isLocallySurjective_sigmaDesc_pieceMap hGp hG hV
-  Scheme.LocalRepresentability.representableBy (F := subfunctorSheaf G hG)
+  AlgebraicGeometry.Scheme.LocalRepresentability.representableBy (F := subfunctorSheaf G hG)
     (f := pieceFamily hGp hG) (fun i => isOpenImmersion_presheaf_pieceMap hGp hp i)
 
 /-- The projection of the glued scheme to `T`. -/
@@ -236,13 +238,13 @@ noncomputable def gluedProj : glued hGp hp hG ⟶ T :=
 
 /-- The element of the subfunctor corresponding to a morphism `m` into the glued scheme is the
 composite of `m` with the projection to `T`. -/
-theorem gluedRepresentableBy_homEquiv_val {T' : Scheme.{u}} (m : T' ⟶ glued hGp hp hG) :
+theorem gluedRepresentableBy_homEquiv_val {T' : AlgebraicGeometry.Scheme.{u}} (m : T' ⟶ glued hGp hp hG) :
     ((gluedRepresentableBy hGp hp hG hV).homEquiv m).val = m ≫ gluedProj hGp hp hG hV := by
   rw [(gluedRepresentableBy hGp hp hG hV).homEquiv_eq]
   rfl
 
 /-- **The glued scheme represents the subfunctor** through its projection to `T`. -/
-theorem mem_iff_exists_comp_gluedProj {T' : Scheme.{u}} (k : T' ⟶ T) :
+theorem mem_iff_exists_comp_gluedProj {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T) :
     k ∈ G.obj (op T') ↔ ∃ m : T' ⟶ glued hGp hp hG, m ≫ gluedProj hGp hp hG hV = k := by
   refine ⟨fun hk => ?_, ?_⟩
   · set e := gluedRepresentableBy hGp hp hG hV
@@ -267,7 +269,7 @@ theorem exists_isIso_morphismRestrict_gluedProj (i : ι) :
   have hw : w ∈ G.obj (op (glued hGp hp hG)) :=
     (mem_iff_exists_comp_gluedProj hGp hp hG hV w).2 ⟨𝟙 _, Category.id_comp _⟩
   have h₁ : (w ∣_ V i) ≫ (V i).ι ∈ G.obj (op (w ⁻¹ᵁ V i).toScheme) := by
-    rw [morphismRestrict_ι]
+    rw [AlgebraicGeometry.morphismRestrict_ι]
     exact G.map (w ⁻¹ᵁ V i).ι.op hw
   obtain ⟨e, he⟩ := (hGp i _).1 h₁
   obtain ⟨n, hn⟩ : ∃ n : P i ⟶ glued hGp hp hG, n ≫ w = p i ≫ (V i).ι :=
@@ -277,15 +279,15 @@ theorem exists_isIso_morphismRestrict_gluedProj (i : ι) :
       change (n ≫ w) z ∈ V i
       rw [hn]
       exact ((p i) z).property
-  set n' := IsOpenImmersion.lift (w ⁻¹ᵁ V i).ι n hrange
-  have hn' : n' ≫ (w ⁻¹ᵁ V i).ι = n := IsOpenImmersion.lift_fac _ _ _
+  set n' := AlgebraicGeometry.IsOpenImmersion.lift (w ⁻¹ᵁ V i).ι n hrange
+  have hn' : n' ≫ (w ⁻¹ᵁ V i).ι = n := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have := mono_comp_ι hp i
   refine ⟨e, ⟨n', ?_, ?_⟩, he.symm⟩
   · refine (cancel_mono ((w ⁻¹ᵁ V i).ι ≫ w)).mp ?_
     rw [Category.id_comp, Category.assoc, ← Category.assoc n', hn', hn, ← Category.assoc, he,
-      morphismRestrict_ι]
+      AlgebraicGeometry.morphismRestrict_ι]
   · refine (cancel_mono (p i ≫ (V i).ι)).mp ?_
-    rw [Category.id_comp, Category.assoc, ← Category.assoc e, he, morphismRestrict_ι,
+    rw [Category.id_comp, Category.assoc, ← Category.assoc e, he, AlgebraicGeometry.morphismRestrict_ι,
       ← Category.assoc, hn', hn]
 
 /-- **The projection of the glued scheme is a thickening**: being a closed immersion and being
@@ -296,9 +298,9 @@ theorem isThickening_gluedProj : Stacks.Thickenings.IsThickening (gluedProj hGp 
     obtain ⟨e, he, heq⟩ := exists_isIso_morphismRestrict_gluedProj hGp hp hG hV i
     rw [heq]
     exact Stacks.Thickenings.isThickening_comp (Stacks.Thickenings.isThickening_of_isIso e) (hp i)
-  refine ⟨IsZariskiLocalAtTarget.of_iSup_eq_top _ hcov fun i => (hres i).1, ?_⟩
-  exact (IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Surjective) _ hcov fun i =>
-    (⟨(hres i).2⟩ : Surjective _)).surj
+  refine ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top _ hcov fun i => (hres i).1, ?_⟩
+  exact (AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := @AlgebraicGeometry.Surjective) _ hcov fun i =>
+    (⟨(hres i).2⟩ : AlgebraicGeometry.Surjective _)).surj
 
 end LocalThickening
 
@@ -307,14 +309,14 @@ a thickening.** Let `G ⊆ h_T` be a subfunctor which is a Zariski sheaf, and le
 covering `T` with thickenings `P i → V i` such that a morphism `k : T' → V i` lies in `G` exactly
 when it factors through `P i`. Then there is a thickening `W → T` through which exactly the
 morphisms of `G` factor. -/
-theorem exists_isThickening_forall_mem_iff {T : Scheme.{u}} (G : Subfunctor (yoneda.obj T))
-    (hG : Presieve.IsSheaf Scheme.zariskiTopology G.toFunctor) {ι : Type u} (V : ι → T.Opens)
-    (hV : ∀ x : T, ∃ i, x ∈ V i) {P : ι → Scheme.{u}} (p : ∀ i, P i ⟶ (V i).toScheme)
+theorem exists_isThickening_forall_mem_iff {T : AlgebraicGeometry.Scheme.{u}} (G : Subfunctor (yoneda.obj T))
+    (hG : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology G.toFunctor) {ι : Type u} (V : ι → T.Opens)
+    (hV : ∀ x : T, ∃ i, x ∈ V i) {P : ι → AlgebraicGeometry.Scheme.{u}} (p : ∀ i, P i ⟶ (V i).toScheme)
     (hp : ∀ i, Stacks.Thickenings.IsThickening (p i))
-    (hGp : ∀ i {T' : Scheme.{u}} (k : T' ⟶ (V i).toScheme),
+    (hGp : ∀ i {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ (V i).toScheme),
       k ≫ (V i).ι ∈ G.obj (op T') ↔ ∃ m : T' ⟶ P i, m ≫ p i = k) :
-    ∃ (W : Scheme.{u}) (w : W ⟶ T), Stacks.Thickenings.IsThickening w ∧
-      ∀ {T' : Scheme.{u}} (k : T' ⟶ T), k ∈ G.obj (op T') ↔ ∃ m : T' ⟶ W, m ≫ w = k :=
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (w : W ⟶ T), Stacks.Thickenings.IsThickening w ∧
+      ∀ {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ T), k ∈ G.obj (op T') ↔ ∃ m : T' ⟶ W, m ≫ w = k :=
   ⟨_, _, LocalThickening.isThickening_gluedProj hGp hp hG hV,
     fun k => LocalThickening.mem_iff_exists_comp_gluedProj hGp hp hG hV k⟩
 
@@ -322,7 +324,7 @@ namespace LocallyTopologicallyRingedSpace.IdealSheaf
 
 section Colimit
 
-variable {𝔛 : McQuillanFormalScheme.{u}} {Λ : Type u} [Preorder Λ] {D : Λ ⥤ Scheme.{u}}
+variable {𝔛 : McQuillanFormalScheme.{u}} {Λ : Type u} [Preorder Λ] {D : Λ ⥤ AlgebraicGeometry.Scheme.{u}}
   (ι : D ⋙ yoneda ⟶ (Functor.const Λ).obj (mcQuillanFormalSchemePoints 𝔛))
 
 /-- The morphism `h_{X_λ} → h_𝔛` of a stage of the colimit. -/
@@ -330,14 +332,14 @@ noncomputable abbrev coconeMap (l : Λ) : yoneda.obj (D.obj l) ⟶ mcQuillanForm
   ι.app l
 
 /-- The stages are compatible with the transitions. -/
-theorem coconeMap_app_comp_map {l m : Λ} (g : l ⟶ m) {T : Scheme.{u}} (b : T ⟶ D.obj l) :
+theorem coconeMap_app_comp_map {l m : Λ} (g : l ⟶ m) {T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ D.obj l) :
     (coconeMap ι m).app (op T) (b ≫ D.map g) = (coconeMap ι l).app (op T) b := by
   have h := ι.naturality g
   simp only [Functor.const_obj_map] at h
   exact congrArg (fun η => η.app (op T) b) h
 
 /-- The comparison map from the colimit restricts on each stage to the morphism of that stage. -/
-theorem colimitDesc_app_ι (l : Λ) {T : Scheme.{u}} (a : T ⟶ D.obj l) :
+theorem colimitDesc_app_ι (l : Λ) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ D.obj l) :
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)).app (op T)
         ((colimit.ι (D ⋙ yoneda) l).app (op T) a) = (coconeMap ι l).app (op T) a :=
   congrArg (fun η => η.app (op T) a) (colimit.ι_desc (Cocone.mk _ ι) l)
@@ -355,23 +357,23 @@ theorem ker_coconeMap_le {l m : Λ} (h : l ≤ m) (W : Opens 𝔛.obj) :
 
 variable [IsDirected Λ (· ≤ ·)] [Nonempty Λ]
   (hD : ∀ ⦃i j : Λ⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening (D.map g))
-  (hinj : Presheaf.IsLocallyInjective Scheme.zariskiTopology
+  (hinj : Presheaf.IsLocallyInjective AlgebraicGeometry.Scheme.zariskiTopology
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)))
-  (hsurj : Presheaf.IsLocallySurjective Scheme.zariskiTopology
+  (hsurj : Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)))
 
 include hD hinj in
 /-- **The stages of the colimit are monomorphisms**: two morphisms `T → X_λ` with the same image in
 `h_𝔛` agree Zariski locally in the colimit, hence, the colimit being filtered, after some
 transition `X_λ → X_μ`, which is a thickening and hence a monomorphism. -/
-theorem injective_coconeMap_app (l : Λ) (T : Scheme.{u}) :
+theorem injective_coconeMap_app (l : Λ) (T : AlgebraicGeometry.Scheme.{u}) :
     Function.Injective ((coconeMap ι l).app (op T)) := by
   intro a b hab
-  have hS := Presheaf.equalizerSieve_mem Scheme.zariskiTopology
+  have hS := Presheaf.equalizerSieve_mem AlgebraicGeometry.Scheme.zariskiTopology
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι))
     ((colimit.ι (D ⋙ yoneda) l).app (op T) a) ((colimit.ι (D ⋙ yoneda) l).app (op T) b)
     ((colimitDesc_app_ι ι l a).trans (hab.trans (colimitDesc_app_ι ι l b).symm))
-  have hsh : Presieve.IsSheaf Scheme.zariskiTopology (yoneda.obj (D.obj l)) :=
+  have hsh : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (yoneda.obj (D.obj l)) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
   refine (hsh _ hS).isSeparatedFor.ext fun U f hf => ?_
   have hf' : (colimit.ι (D ⋙ yoneda) l).app (op U) (f ≫ a) =
@@ -387,21 +389,21 @@ theorem injective_coconeMap_app (l : Λ) (T : Scheme.{u}) :
 omit [Nonempty Λ] in
 include hsurj in
 /-- **Every point of `𝔛` lifts Zariski locally to a stage above any given one.** -/
-theorem exists_coconeMap_app_eq {T : Scheme.{u}} (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T))
+theorem exists_coconeMap_app_eq {T : AlgebraicGeometry.Scheme.{u}} (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T))
     (q : T) (l : Λ) :
     ∃ (V : T.Opens) (m : Λ) (_ : l ≤ m) (b : V.toScheme ⟶ D.obj m), q ∈ V ∧
       (coconeMap ι m).app (op V.toScheme) b = (mcQuillanFormalSchemePoints 𝔛).map V.ι.op s := by
-  have hS := Presheaf.imageSieve_mem Scheme.zariskiTopology
+  have hS := Presheaf.imageSieve_mem AlgebraicGeometry.Scheme.zariskiTopology
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)) s
-  obtain ⟨𝒰, h𝒰⟩ := Scheme.exists_cover_of_mem_grothendieckTopology hS
+  obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.exists_cover_of_mem_grothendieckTopology hS
   obtain ⟨j, y, hy⟩ := 𝒰.exists_eq q
-  have : IsOpenImmersion (𝒰.f j) := 𝒰.map_prop j
+  have : AlgebraicGeometry.IsOpenImmersion (𝒰.f j) := 𝒰.map_prop j
   let V : T.Opens := (𝒰.f j).opensRange
   have hmem : Presheaf.imageSieve (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)) s V.ι := by
     have hj := h𝒰 _ _ (Presieve.ofArrows.mk j)
     have := Sieve.downward_closed _ hj
-      (IsOpenImmersion.isoOfRangeEq V.ι (𝒰.f j) V.range_ι).hom
-    rwa [IsOpenImmersion.isoOfRangeEq_hom_fac V.ι (𝒰.f j) V.range_ι] at this
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq V.ι (𝒰.f j) V.range_ι).hom
+    rwa [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac V.ι (𝒰.f j) V.range_ι] at this
   obtain ⟨x, hx⟩ := hmem
   obtain ⟨m', b', hb'⟩ := Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves ((evaluation _ (Type u)).obj (op V.toScheme))
@@ -424,7 +426,7 @@ private theorem app_map_eq_of_app_eq {C : Type*} [Category C] {F F' G : Cᵒᵖ 
 
 /-- The morphisms `k : T' → T` whose composite with a point `t : h_T → h_𝔛` factors through the
 stage `h_{X_λ} → h_𝔛`: the base change of the stage along `t`. -/
-def coconePoints (l : Λ) {T : Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛) :
+def coconePoints (l : Λ) {T : AlgebraicGeometry.Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛) :
     Subfunctor (yoneda.obj T) where
   obj T' := {k | ∃ a : T'.unop ⟶ D.obj l, (coconeMap ι l).app T' a = t.app T' k}
   map {T₁ T₂} g k := by
@@ -435,18 +437,18 @@ def coconePoints (l : Λ) {T : Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanFormal
 include hD hinj in
 /-- The base change of a stage along a point is a Zariski sheaf: local factorisations through the
 stage glue, the stage being a monomorphism and `h_𝔛` a sheaf. -/
-theorem isSheaf_coconePoints (l : Λ) {T : Scheme.{u}}
+theorem isSheaf_coconePoints (l : Λ) {T : AlgebraicGeometry.Scheme.{u}}
     (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛) :
-    Presieve.IsSheaf Scheme.zariskiTopology (coconePoints ι l t).toFunctor := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (coconePoints ι l t).toFunctor := by
   rw [Subfunctor.isSheaf_iff _
     (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (yoneda.obj T))]
   intro T' k hk
-  have hmem : ∀ ⦃U : Scheme.{u}⦄ (f : U ⟶ T'.unop),
+  have hmem : ∀ ⦃U : AlgebraicGeometry.Scheme.{u}⦄ (f : U ⟶ T'.unop),
       (coconePoints ι l t).sieveOfSection k f →
         ∃ a : U ⟶ D.obj l, (coconeMap ι l).app (op U) a = t.app (op U) (f ≫ k) :=
     fun _ _ hf => hf
   choose a ha using hmem
-  have hsh : Presieve.IsSheaf Scheme.zariskiTopology (yoneda.obj (D.obj l)) :=
+  have hsh : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (yoneda.obj (D.obj l)) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
   let x : Presieve.FamilyOfElements (yoneda.obj (D.obj l))
       ((coconePoints ι l t).sieveOfSection k).arrows := fun _ f hf => a f hf
@@ -466,7 +468,7 @@ theorem isSheaf_coconePoints (l : Λ) {T : Scheme.{u}}
   exact NatTrans.naturality_apply t f.op k
 
 /-- An open of `T` over which a point `t : h_T → h_𝔛` lifts to a stage `X_μ` above `X_λ`. -/
-structure CoconeChart (l : Λ) {T : Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛)
+structure CoconeChart (l : Λ) {T : AlgebraicGeometry.Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛)
     where
   /-- The open of `T`. -/
   V : T.Opens
@@ -481,7 +483,7 @@ structure CoconeChart (l : Λ) {T : Scheme.{u}} (t : yoneda.obj T ⟶ mcQuillanF
 
 namespace CoconeChart
 
-variable {ι} {l : Λ} {T : Scheme.{u}} {t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛}
+variable {ι} {l : Λ} {T : AlgebraicGeometry.Scheme.{u}} {t : yoneda.obj T ⟶ mcQuillanFormalSchemePoints 𝔛}
 
 /-- The base change of the stage over the open of a chart, `V ×_{X_μ} X_λ → V`. -/
 noncomputable abbrev proj (c : CoconeChart ι l t) :
@@ -497,7 +499,7 @@ theorem isThickening_proj (c : CoconeChart ι l t) : Stacks.Thickenings.IsThicke
 
 include hD hinj in
 /-- Over the open of a chart, the base change of the stage is `V ×_{X_μ} X_λ`. -/
-theorem mem_coconePoints_iff (c : CoconeChart ι l t) {T' : Scheme.{u}} (k : T' ⟶ c.V.toScheme) :
+theorem mem_coconePoints_iff (c : CoconeChart ι l t) {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ c.V.toScheme) :
     k ≫ c.V.ι ∈ (coconePoints ι l t).obj (op T') ↔ ∃ n, n ≫ c.proj = k := by
   refine ⟨fun ⟨a, ha⟩ => ?_, ?_⟩
   · have hab : a ≫ D.map (homOfLE c.le) = k ≫ c.b := by
@@ -529,12 +531,12 @@ along a point `T → 𝔛` is represented by a thickening of `T`, being so over 
 which the point lifts to some `X_μ`, where it is the base change of the thickening
 `X_λ → X_μ`. -/
 theorem isThickening_presheaf_coconeMap (l : Λ) :
-    MorphismProperty.presheaf (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    MorphismProperty.presheaf (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (coconeMap ι l) := by
   have : MorphismProperty.RespectsIso
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}))
+      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   refine MorphismProperty.relative.of_exists fun T t => ?_
   obtain ⟨W, w, hw, hWG⟩ := exists_isThickening_forall_mem_iff (coconePoints ι l t)
     (isSheaf_coconePoints ι hD hinj l t) (fun c : CoconeChart ι l t => c.V)
@@ -566,7 +568,7 @@ include hsurj in
 /-- **A point of `𝔛` over a quasi-compact scheme kills the kernel of some stage**: it lifts
 Zariski locally to stages, finitely many of which suffice, and all of them map to a common later
 stage. -/
-theorem exists_kills_ker_coconeMap {S : Scheme.{u}} [CompactSpace S]
+theorem exists_kills_ker_coconeMap {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S]
     (f : schemeToLTRSObj S ⟶ 𝔛.obj) :
     ∃ M : Λ, (ker (yonedaEquiv (coconeMap ι M)).hom).Kills f := by
   classical
@@ -653,3 +655,4 @@ end LocallyTopologicallyRingedSpace.IdealSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

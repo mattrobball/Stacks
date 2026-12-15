@@ -64,17 +64,19 @@ point spaces are irreducible, so a generic point exists, but choosing one is a c
 * [Stacks Project, Tag 0AD5](https://stacks.math.columbia.edu/tag/0AD5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0ADA.** An *alteration* of an integral algebraic space `X` over `S` is a proper
@@ -143,3 +145,4 @@ theorem isAlteration_iff_isQuasiFiniteAt (hY : IsAlgebraicSpace B S hS Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -128,13 +128,13 @@ and the ambient short exact sequence, `GeometricInput` and the four clauses in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGlobalSections degreeSection)
 
 universe u
 universe v w
@@ -277,7 +277,7 @@ theorem shortExact_of_isIso_kernelLift {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (
   refine ShortComplex.shortExact_of_iso
     (S₁ := ShortComplex.mk (kernel.ι g) g (kernel.condition g)) (S₂ := ShortComplex.mk f g h)
     (ShortComplex.isoMk (asIso (kernel.lift g f h)).symm (Iso.refl _) (Iso.refl _) ?_ ?_)
-    (ShortComplex.shortExact_mk_kernel_ι g)
+    (CategoryTheory.ShortComplex.shortExact_mk_kernel_ι g)
   · change (asIso (kernel.lift g f h)).symm.hom ≫ f = kernel.ι g ≫ (Iso.refl Y).hom
     rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv, IsIso.inv_comp_eq,
       kernel.lift_ι]

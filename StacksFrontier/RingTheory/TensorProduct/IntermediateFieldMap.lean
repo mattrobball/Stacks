@@ -17,9 +17,11 @@ properties of `L ⊗[k] R` are reduced to the finitely generated case.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace IntermediateField
+open scoped _root_.IntermediateField
 
 /-- The inclusion `F ⊗[k] R →ₐ[k] L ⊗[k] R` obtained by tensoring the inclusion of an
 intermediate field `F` of `L / k` with the identity of a `k`-algebra `R`. -/
@@ -32,6 +34,7 @@ def tensorInclusion {k L R : Type*} [Field k] [Field L] [Algebra k L]
 def tensorInclusionRange {k L R : Type*} [Field k] [Field L] [Algebra k L]
     [CommRing R] [Algebra k R] (F : IntermediateField k L) :
     Subring (L ⊗[k] R) :=
-  (F.tensorInclusion (R := R)).range.toSubring
+  ((Stacks.IntermediateField.tensorInclusion F (R := R))).range.toSubring
 
 end IntermediateField
+end Stacks

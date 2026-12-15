@@ -35,10 +35,11 @@ isomorphism.
 * [StacksProject 0BSI](https://stacks.math.columbia.edu/tag/0BSI), composition
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -164,3 +165,4 @@ end Map
 end StacksDraft
 
 end
+end Stacks

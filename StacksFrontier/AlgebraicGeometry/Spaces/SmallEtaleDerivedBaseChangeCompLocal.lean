@@ -35,18 +35,20 @@ assume `g : Y' → Y` is a morphism of affine schemes").
   `AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_chart_of_affineCharts`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Congr
 
@@ -203,8 +205,8 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_chart_of_affineCharts (sq : IsPull
     (h : ∀ (W : SmallEtale B S hS Y'.obj) (V : SmallEtale B S hS Y.obj)
         (q : W.obj.left ⟶ V.obj.left)
       (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ g.hom),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
       IsIso (smallEtaleDerivedBaseChangeComp B S hS (chartBaseChangeProjection B S hS f V)
         (chartSpaceMapOver B S hS q) (chartBaseChangeProjection B S hS f' W)
         (chartBaseChangeSquareMap B S hS f g f' g' sq.w W V q hq)
@@ -265,8 +267,8 @@ theorem isIso_smallEtaleDerivedBaseChangeComp_of_affineCharts (sq : IsPullback g
     (h : ∀ (W : SmallEtale B S hS Y'.obj) (V : SmallEtale B S hS Y.obj)
         (q : W.obj.left ⟶ V.obj.left)
       (hq : yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ g.hom),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
       IsIso (smallEtaleDerivedBaseChangeComp B S hS (chartBaseChangeProjection B S hS f V)
         (chartSpaceMapOver B S hS q) (chartBaseChangeProjection B S hS f' W)
         (chartBaseChangeSquareMap B S hS f g f' g' sq.w W V q hq)
@@ -293,3 +295,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

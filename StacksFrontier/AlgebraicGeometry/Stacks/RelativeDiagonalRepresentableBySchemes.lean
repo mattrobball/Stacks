@@ -43,9 +43,10 @@ is a *representable* 1-morphism in the sense of Stacks 02Y7 — that is, represe
 * [Stacks Project, Tag 04YQ](https://stacks.math.columbia.edu/tag/04YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-- Two subsingletons which are inhabited together are equivalent. -/
 noncomputable def Equiv.ofNonemptyIff {α β : Type*} (ha : Subsingleton α) (hb : Subsingleton β)
@@ -82,7 +83,7 @@ theorem exists_iso_yoneda_of_subsingleton {T : C} (hT : IsTerminal T)
   set σ₂ : yoneda.obj T ⟶ A := PresheafOfCategories.sectionHom s₂ hs₂ T with hσ₂
   obtain ⟨W, w, k, hpb⟩ := hA (prod.lift σ₁ (hTerm.from (yoneda.obj T) ≫ σ₂))
   have hbig : IsPullback (yoneda.map w) (hTerm.from (yoneda.obj W)) σ₁ σ₂ :=
-    IsPullback.of_diag_prodLift_isTerminal hTerm hpb
+    Limits.IsPullback.of_diag_prodLift_isTerminal hTerm hpb
   have hmonoy : Mono (yoneda.map w) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := MorphismProperty.monomorphisms _) hbig.flip ⟨fun _ _ _ => hTerm.hom_ext _ _⟩
@@ -300,13 +301,14 @@ end TwoFibreProductOver.RelativeDiagonalFibre
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.TwoFibreProductOver
 open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_{f, 𝒴, f} 𝒳` of a 1-morphism `f` of algebraic stacks
 over the big fppf site of `S` which is representable by algebraic spaces is a *representable*
@@ -323,7 +325,7 @@ theorem isRepresentableMorphism_relativeDiagonal_of_isRepresentableByAlgebraicSp
   have hq := 𝒴.val.isFiberedInGroupoids
   have hfib : 𝒴.val.val.p.IsFibered := hq.isFibered
   have hfaith := ((AlgebraicGeometry.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS f.hom
-    𝒴.val.val.p.chosenPullbacks).1 hf).1
+    (CategoryTheory.Functor.chosenPullbacks 𝒴.val.val.p)).1 hf).1
   refine
     Stacks.RepresentableMorphism.isRepresentableMorphism_relativeDiagonal_of_forall_representable
     hq hp f.hom.hom.w ?_
@@ -347,3 +349,4 @@ theorem isRepresentableMorphism_relativeDiagonal_of_isRepresentableByAlgebraicSp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

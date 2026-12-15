@@ -31,9 +31,10 @@ second.
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -115,3 +116,4 @@ theorem nonempty_modelHom_iso_iff (Δ : S →+* A) (Z W : DerivedCategory (Modul
 end Dualizing
 
 end
+end Stacks

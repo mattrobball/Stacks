@@ -96,7 +96,7 @@ namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Sites Stacks.SheafOfModules Stacks.RegularSequence
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -112,7 +112,7 @@ sequence hidden behind an existential.  The gluing needs it in the open: each me
 supplies the comparisons of the chain of presentations, and those comparisons are statements
 about the sequence. -/
 structure KoszulPresentation (Y : RingedSpace.{u, u})
-    (J : (structureSheafModule Y).Submodule) where
+    (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule) where
   /-- The open of `Y` over which the presentation lives. -/
   U : Opens Y.carrier
   /-- The length of the generating sequence. -/
@@ -126,7 +126,7 @@ structure KoszulPresentation (Y : RingedSpace.{u, u})
 
 section Cover
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
 
 /-- **The opens carrying a Koszul presentation of a Koszul-regular sheaf of ideals exhaust
 `Y`.** Every point lies in one of them, by
@@ -153,7 +153,7 @@ end Cover
 
 section Glue
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier,
@@ -176,7 +176,7 @@ variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
     DerivedCategory.Q.obj Q)
   {Osharp : Sheaf (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}}
   (α : structureSheafRing Y ⟶
-    toRingCat (Opens.grothendieckTopology Y.carrier) Osharp)
+    CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Osharp)
   [hαloc : Presheaf.IsLocallySurjective (Opens.grothendieckTopology Y.carrier) α.hom]
   (hAglob : ∀ (n : ℤ) (W : (Opens Y.carrier)ᵒᵖ)
       (b : (structureSheafRing Y).obj.obj W),
@@ -190,7 +190,7 @@ variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
   (θ : ∀ d : KoszulPresentation Y J,
     Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u}
         (quotientRingSheaf.{u, u, u} (sliceIdealOfSections d.U d.f)) ⟶
-      (toRingCat (Opens.grothendieckTopology Y.carrier) Osharp).over d.U)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Osharp).over d.U)
   (hθloc : ∀ d : KoszulPresentation Y J,
     Presheaf.IsLocallySurjective ((Opens.grothendieckTopology Y.carrier).over d.U) (θ d).hom)
   (hθ : ∀ d : KoszulPresentation Y J,
@@ -200,8 +200,8 @@ variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
 along the quotient map.**  The sheaf of graded algebras on `Y` whose degree-`n` piece is
 `Extⁿ(O_X, O_X)` and whose multiplication is composition, read as an algebra over `O_X` rather
 than over `O_Y`. -/
-abbrev descendedSelfExtAlgebra : _root_.SheafOfModules.GradedAlgebra.{u, u}
-    (toRingCat (Opens.grothendieckTopology Y.carrier) Osharp) :=
+abbrev descendedSelfExtAlgebra : SheafOfModules.GradedAlgebra.{u, u}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Osharp) :=
   descend α (globalHomologyGradedAlgebra Q) hAglob
 
 include hgen hQ e hθloc hθ in
@@ -218,7 +218,7 @@ member's acyclicity hypothesis, carried to the augmentation by
 instance search needs by
 `Stacks.RegularSequence.quasiIso_koszulChainData_augmentation`. -/
 theorem isExteriorAlgebra_genOver_descend_presentation (d : KoszulPresentation Y J) :
-    _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra
+    IsExteriorAlgebra
       ((descendedSelfExtAlgebra Q α hAglob).over d.U)
       (genOver (𝟙 ((descendedSelfExtAlgebra Q α hAglob).piece 1)) d.U) :=
   have := hθloc d
@@ -237,7 +237,7 @@ all of `Y`.**  The square-zero condition is local on the site
 (`SheafOfModules.GradedAlgebra.SquareZero.of_coversTop`), and over each member of the cover it
 is the first half of the universal property established there. -/
 theorem squareZero_id_descend_koszulRegular (hJ : IsKoszulRegularIdealSheaf Y J) :
-    _root_.SheafOfModules.GradedAlgebra.SquareZero
+    SquareZero
       (𝟙 ((descendedSelfExtAlgebra Q α hAglob).piece 1)) :=
   SquareZero.of_coversTop (coversTop_koszulPresentation J hJ) fun d =>
     (isExteriorAlgebra_genOver_descend_presentation J Φ Q hQ e α hAglob hgen θ hθloc hθ d).1
@@ -264,10 +264,10 @@ is the exterior algebra of its own degree-one piece
 local statements, restriction to the members of a covering family being jointly conservative on
 sheaves of modules. -/
 theorem isIso_desc_app_koszulRegular (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) Osharp))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Osharp))
     (ι : (descendedSelfExtAlgebra Q α hAglob).piece 1 ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
+    (hA : IsExteriorAlgebra A ι) (n : ℤ) :
     IsIso ((hA.desc (descendedSelfExtAlgebra Q α hAglob)
       (𝟙 ((descendedSelfExtAlgebra Q α hAglob).piece 1))
       (squareZero_id_descend_koszulRegular J Φ Q hQ e α hAglob hgen θ hθloc hθ hJ)).app n) :=

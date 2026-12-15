@@ -93,11 +93,13 @@ applied to the three clauses of Stacks 02ZN for this witness.
 * [Stacks Project, Tag 06KB](https://stacks.math.columbia.edu/tag/06KB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
@@ -116,17 +118,17 @@ noncomputable def evaluationGroupoidFunctor
 The base category and its morphisms are unchanged. -/
 theorem isFiberedInGroupoids_uliftHom
     {D : Type u} [Category.{v} D] {E : Type w} [Category.{v'} E]
-    (p : E ⥤ D) (hp : p.IsFiberedInGroupoids) :
-    ((ULiftHom.down : ULiftHom.{w'} E ⥤ E) ⋙ p).IsFiberedInGroupoids where
+    (p : E ⥤ D) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids ((ULiftHom.down : ULiftHom.{w'} E ⥤ E) ⋙ p)) where
   exists_lift f x hx := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift f x.objDown hx
-    exact ⟨ULiftHom.objUp y, ⟨φ⟩, (Functor.isHomLift_comp_iff ULiftHom.down p f ⟨φ⟩).2 hφ⟩
+    exact ⟨ULiftHom.objUp y, ⟨φ⟩, (CategoryTheory.Functor.isHomLift_comp_iff ULiftHom.down p f ⟨φ⟩).2 hφ⟩
   unique_lift φ ψ f hf := by
     obtain ⟨χ, ⟨hχ, hcomp⟩, huniq⟩ := hp.unique_lift φ.down ψ.down f hf
     exact ⟨⟨χ⟩, ⟨hχ, congrArg ULift.up hcomp⟩,
       fun γ hγ => ULift.ext (huniq γ.down ⟨hγ.1, congrArg ULift.down hγ.2⟩)⟩
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The pointwise groupoid fibration, with its morphisms lifted to the universe needed
@@ -138,13 +140,13 @@ noncomputable abbrev quotientPrestack
   let F : (BigFppfOver C S hS)ᵒᵖ ⥤ Grpd.{u, u} :=
     evaluationGroupoidFunctor G.toGroupoidInFunctors
   BasedCategory.ofFunctor
-    ((ULiftHom.down : ULiftHom.{u + 1} (presheafOfGroupoids F).obj ⥤
-      (presheafOfGroupoids F).obj) ⋙ (presheafOfGroupoids F).p)
+    ((ULiftHom.down : ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids F).obj ⥤
+      (CategoryTheory.presheafOfGroupoids F).obj) ⋙ (CategoryTheory.presheafOfGroupoids F).p)
 
 /-- The universe lift is an equivalence with the original pointwise groupoid fibration. -/
 noncomputable def quotientPrestackEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ≌
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ≌
       (quotientPrestack G).obj :=
   ULiftHom.equiv
 
@@ -152,13 +154,13 @@ noncomputable def quotientPrestackEquivalence
 theorem quotientPrestackEquivalence_comp
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (quotientPrestackEquivalence G).functor ⋙ (quotientPrestack G).p =
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p := rfl
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p := rfl
 
 /-- The presentation of the quotient is fibred in groupoids. -/
 theorem isFiberedInGroupoids_quotientPrestack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (quotientPrestack G).p.IsFiberedInGroupoids :=
-  isFiberedInGroupoids_uliftHom _ (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (quotientPrestack G).p) :=
+  isFiberedInGroupoids_uliftHom _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
 
 /-- The presentation of the quotient is a fibred category. -/
 instance isFibered_quotientPrestack
@@ -174,31 +176,31 @@ noncomputable def quotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     BasedCategory (BigFppfOver C S hS) :=
   BasedCategory.ofFunctor
-    ((quotientPrestack G).p.stageThreeProj (BigFppfOver.topology C S hS))
+    ((CategoryTheory.Functor.stageThreeProj (quotientPrestack G).p (BigFppfOver.topology C S hS)))
 
 /-- The quotient stack is a fibred category. -/
 instance isFibered_quotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (quotientStack G).p.IsFibered :=
-  Functor.isFibered_stageThreeProj _ _
+  CategoryTheory.Functor.isFibered_stageThreeProj _ _
 
 /-- The canonical morphism from the pointwise groupoid presentation to its quotient stack. -/
 noncomputable def toQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (quotientPrestack G).obj ⥤ (quotientStack G).obj :=
-  (quotientPrestack G).p.toStageThree (BigFppfOver.topology C S hS)
+  (CategoryTheory.Functor.toStageThree (quotientPrestack G).p (BigFppfOver.topology C S hS))
 
 /-- The canonical morphism is a 1-morphism over the original fppf site. -/
 theorem isFibredOneMorphism_toQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (quotientPrestack G).p.IsFibredOneMorphism (quotientStack G).p (toQuotientStack G) :=
-  Functor.isFibredOneMorphism_toStageThree _ _
+    (CategoryTheory.Functor.IsFibredOneMorphism (quotientPrestack G).p (quotientStack G).p (toQuotientStack G)) :=
+  CategoryTheory.Functor.isFibredOneMorphism_toStageThree _ _
 
 /-- The quotient satisfies descent over the original fppf site. -/
 theorem isStack_quotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (quotientStack G).p.IsStack (BigFppfOver.topology C S hS) :=
-  Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
+    (CategoryTheory.Functor.IsStack (quotientStack G).p (BigFppfOver.topology C S hS)) :=
+  CategoryTheory.Functor.isStack_stageThreeProj.{u, u, u + 1, u + 1} _ _
 
 /-- The quotient sheafifies the morphism presheaves of its presentation: clause (1) of
 Stacks 02ZN for this witness. -/
@@ -209,7 +211,7 @@ theorem isLocallyBijective_toQuotientStack
         ((isFibredOneMorphism_toQuotientStack G).morPresheafMap x y) ∧
       Presheaf.IsLocallySurjective ((BigFppfOver.topology C S hS).over U)
         ((isFibredOneMorphism_toQuotientStack G).morPresheafMap x y) :=
-  Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ U x y
+  CategoryTheory.Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ U x y
 
 /-- Every object of the quotient locally comes from the pointwise groupoid presentation: clause
 (2) of Stacks 02ZN for this witness, and part (1) of Stacks 044X. -/
@@ -219,15 +221,15 @@ theorem essImage_toQuotientStack
     (U : BigFppfOver C S hS) (x : (quotientStack G).p.Fiber U) :
     ∃ R ∈ BigFppfOver.topology C S hS U,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G).comp_eq V).essImage
-          (Functor.pullbackFiber (quotientStack G).p x f) :=
-  Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ U x
+        (CategoryTheory.Functor.fiberFunctorOfCompEq (isFibredOneMorphism_toQuotientStack G).comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) :=
+  CategoryTheory.Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ U x
 
 /-- The stackification of this groupoid presentation is fibred in groupoids. -/
 theorem isFiberedInGroupoids_quotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (quotientStack G).p.IsFiberedInGroupoids :=
-  Functor.Stackification.isFiberedInGroupoids_of_isStackification
+    (CategoryTheory.Functor.IsFiberedInGroupoids (quotientStack G).p) :=
+  CategoryTheory.Functor.Stackification.isFiberedInGroupoids_of_isStackification
     (isFiberedInGroupoids_quotientPrestack G) (isStack_quotientStack G)
     (isFibredOneMorphism_toQuotientStack G) (isLocallyBijective_toQuotientStack G)
     (essImage_toQuotientStack G)
@@ -236,14 +238,14 @@ theorem isFiberedInGroupoids_quotientStack
 original big fppf site. -/
 theorem isStackInGroupoids_quotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.IsStackInGroupoids (quotientStack G).p
+    CategoryTheory.Functor.IsStackInGroupoids (quotientStack G).p
       (BigFppfOver.topology C S hS) :=
   (isStack_quotientStack G).isStackInGroupoids (isFiberedInGroupoids_quotientStack G)
 
 /-- The canonical map from the original, unlifted pointwise groupoid fibration. -/
 noncomputable def pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤
       (quotientStack G).obj :=
   (quotientPrestackEquivalence G).functor ⋙ toQuotientStack G
 
@@ -251,21 +253,22 @@ noncomputable def pointwiseToQuotientStack
 private theorem pointwiseToQuotientStack_comp
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     pointwiseToQuotientStack G ⋙ (quotientStack G).p =
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p := by
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p := by
   rw [pointwiseToQuotientStack, Functor.assoc,
     (isFibredOneMorphism_toQuotientStack G).comp_eq, quotientPrestackEquivalence_comp]
 
 /-- The canonical map from the original pointwise groupoids is a 1-morphism over the site. -/
 theorem isFibredOneMorphism_pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsFibredOneMorphism
-      (quotientStack G).p (pointwiseToQuotientStack G) where
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (quotientStack G).p (pointwiseToQuotientStack G)) where
   comp_eq := pointwiseToQuotientStack_comp G
   map_isStronglyCartesian := by
     intro R T f a b φ _
-    have := Functor.isHomLift_map_of_comp_eq (pointwiseToQuotientStack_comp G) f φ
+    have := CategoryTheory.Functor.isHomLift_map_of_comp_eq (pointwiseToQuotientStack_comp G) f φ
     exact (isFiberedInGroupoids_quotientStack G).isStronglyCartesian_homLift f _
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

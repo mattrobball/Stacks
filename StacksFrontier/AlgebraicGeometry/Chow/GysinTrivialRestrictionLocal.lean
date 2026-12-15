@@ -94,25 +94,25 @@ to the restriction of `β`. -/
 theorem cycleGroupRestrict_gysinCycleMap {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (htrivU : AlgebraicGeometry.SheafOfModules.IsTrivial
       (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subscheme.sheaf.obj
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subscheme.sheaf.obj
       (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subscheme.ringCatSheaf.property
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subschemeι).obj ((Scheme.Modules.pullback j).obj L)))
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subschemeι).obj ((Scheme.Modules.pullback j).obj L)))
     (β : CycleGroup C p (k + 1)) :
     cycleGroupRestrict C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p)
         ((Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-          (pullbackGlobalSections j L s)).subschemeι ≫ j ≫ p)
+          (AlgebraicGeometry.pullbackGlobalSections j L s)).subschemeι ≫ j ≫ p)
         (Stacks.Divisors.zeroSchemePullbackMap j L s)
         (Stacks.Divisors.zeroSchemePullbackMap_comp_structureMorphism j L s p (j ≫ p) rfl) k
         (gysinCycleMap C p k L s htriv β) =
       gysinCycleMap C (j ≫ p) k ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s) htrivU
+        (AlgebraicGeometry.pullbackGlobalSections j L s) htrivU
         (cycleGroupRestrict C p (j ≫ p) j rfl (k + 1) β) := by
   classical
   set D := Stacks.Divisors.zeroScheme X L s with hD
   set DU := Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-    (pullbackGlobalSections j L s) with hDU
+    (AlgebraicGeometry.pullbackGlobalSections j L s) with hDU
   set q := Stacks.Divisors.zeroSchemePullbackMap j L s with hqdef
   set βU := cycleGroupRestrict C p (j ≫ p) j rfl (k + 1) β with hβU
   have hDUeq : DU = D.comap j := Stacks.Divisors.zeroScheme_pullback j L s
@@ -231,7 +231,7 @@ theorem gysinCycleMapPushforward_properPushforward {X' : Scheme.{u}} (p' : X' �
     gysinCycleMapPushforward C p k L s htriv (properPushforward C p' p f hf (k + 1) β) =
       properPushforward C p' p f hf k
         (gysinCycleMapPushforward C p' k ((Scheme.Modules.pullback f).obj L)
-          (pullbackGlobalSections f L s)
+          (AlgebraicGeometry.pullbackGlobalSections f L s)
           (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections f L s htriv)
           β) := by
   rw [gysinCycleMapPushforward_apply, gysinCycleMapPushforward_apply,
@@ -239,12 +239,12 @@ theorem gysinCycleMapPushforward_properPushforward {X' : Scheme.{u}} (p' : X' �
   have h1 := congrFun (properPushforward_comp C _ _ p (Stacks.Divisors.zeroSchemePullbackMap f L s)
     (Stacks.Divisors.zeroScheme X L s).subschemeι
     (Stacks.Divisors.zeroSchemePullbackMap_comp_structureMorphism f L s p p' hf) rfl k)
-    (gysinCycleMap C p' k ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s)
+    (gysinCycleMap C p' k ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s)
       (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections f L s htriv) β)
   have h2 := congrFun (properPushforward_comp C _ p' p
     (Stacks.Divisors.zeroScheme X' ((Scheme.Modules.pullback f).obj L)
-      (pullbackGlobalSections f L s)).subschemeι f rfl hf k)
-    (gysinCycleMap C p' k ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s)
+      (AlgebraicGeometry.pullbackGlobalSections f L s)).subschemeι f rfl hf k)
+    (gysinCycleMap C p' k ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s)
       (Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections f L s htriv) β)
   simp only [Function.comp_apply] at h1 h2
   rw [h1, h2]
@@ -256,15 +256,15 @@ theorem cycleGroupRestrict_gysinCycleMapPushforward {U : Scheme.{u}} (j : U ⟶ 
     [IsOpenImmersion j]
     (htrivU : AlgebraicGeometry.SheafOfModules.IsTrivial
       (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subscheme.sheaf.obj
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subscheme.sheaf.obj
       (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subscheme.ringCatSheaf.property
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme U ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s)).subschemeι).obj ((Scheme.Modules.pullback j).obj L)))
+        (AlgebraicGeometry.pullbackGlobalSections j L s)).subschemeι).obj ((Scheme.Modules.pullback j).obj L)))
     (β : CycleGroup C p (k + 1)) :
     cycleGroupRestrict C p (j ≫ p) j rfl k (gysinCycleMapPushforward C p k L s htriv β) =
       gysinCycleMapPushforward C (j ≫ p) k ((Scheme.Modules.pullback j).obj L)
-        (pullbackGlobalSections j L s) htrivU
+        (AlgebraicGeometry.pullbackGlobalSections j L s) htrivU
         (cycleGroupRestrict C p (j ≫ p) j rfl (k + 1) β) := by
   rw [gysinCycleMapPushforward_apply, gysinCycleMapPushforward_apply,
     ← cycleGroupRestrict_gysinCycleMap C p k L s htriv j htrivU β]

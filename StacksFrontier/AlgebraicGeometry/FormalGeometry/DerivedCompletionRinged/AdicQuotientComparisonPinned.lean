@@ -92,9 +92,10 @@ hypothesis beyond the reflector is needed.
 * [Stacks Project, Tag 0A0K](https://stacks.math.columbia.edu/tag/0A0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -209,11 +210,12 @@ testable on a cover. -/
 theorem isDerivedLimit_derivedCompletion_of_isIso_pinnedAdicComparison
     (hL : IsDerivedComplete.{u, u, u, u} X I L) (u : K ⟶ L)
     (F : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] (hF : IsDerivedLimit F L)
+    [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩] (hF : CategoryTheory.Pretriangulated.IsDerivedLimit F L)
     (hc : IsIso (pinnedAdicComparison X I hL u)) :
-    IsDerivedLimit F ((derivedCompletion X I).obj K) :=
-  IsDerivedLimit.of_isoObj (asIso (pinnedAdicComparison X I hL u)).symm hF
+    CategoryTheory.Pretriangulated.IsDerivedLimit F ((derivedCompletion X I).obj K) :=
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_isoObj (asIso (pinnedAdicComparison X I hL u)).symm hF
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -245,7 +245,7 @@ public theorem length_globalSections_lt_length_quotient
   have hcomp : ∀ {M N P : X.Modules} (a : M ⟶ N) (b : N ⟶ P), a ≫ b = 0 →
       ∀ (U : X.Opens) (y : Γ(M, U)), b.app U (a.app U y) = 0 := by
     intro M N P a b hab U y
-    rw [← Scheme.IdealSheafData.comp_app_apply a b U y, hab]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply a b U y, hab]
     simp
   have hmono : ∀ {M N : X.Modules} (a : M ⟶ N), Mono a →
       Function.Injective (fun y : Γ(M, (⊤ : X.Opens)) => a.app ⊤ y) := by
@@ -268,7 +268,7 @@ public theorem length_globalSections_lt_length_quotient
     intro s
     simp only [Submodule.restrictScalars_mem, RingHom.mem_ker]
     change ((Scheme.IdealSheafData.inclusion hsub).appTop) (g.app ⊤ (t s)) = 0
-    rw [← Scheme.IdealSheafData.closedSubschemeRestriction_appTop hsub (g.app ⊤ (t s))]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_appTop hsub (g.app ⊤ (t s))]
     exact hcomp g _ zero ⊤ (t s)
   exact (Module.length_le_of_injective (LinearMap.codRestrict _ ι hcod)
     fun s s' h => ht (hmono g hse.mono_f (congrArg Subtype.val h))).trans_lt

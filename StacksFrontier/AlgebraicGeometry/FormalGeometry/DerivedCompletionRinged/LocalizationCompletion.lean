@@ -163,13 +163,15 @@ the omitted verification that its adjoint inverts `a`, are
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -279,9 +281,9 @@ theorem derivedCompletionUnit_comp_derivedCompletionRestrictComparison
       (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         U).mapDerivedCategory.map
         ((derivedCompletionUnit X I).app K) :=
-  (derivedCompletionAdjunction (X.over U) IU).unit_comp_map_comp_counit
+  (CategoryTheory.Adjunction.unit_comp_map_comp_counit (derivedCompletionAdjunction (X.over U) IU)
     (B := (completedRestrictOfDerivedCompletion X I U IU hIU).obj K)
-    ((restrictDerivedCompletionUnit X I U).app K)
+    ((restrictDerivedCompletionUnit X I U).app K))
 
 /-- **A criterion for derived completion to commute with restriction at `K`.** If the restriction
 `(K ⟶ K^∧)|_U` of the unit is invertible, then so is the comparison map
@@ -399,7 +401,7 @@ end Restrict
 section GlobalSections
 
 variable {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The ideal sheaf generated on the slice by the restricted global sections has its local
 sections among those of `ℐ = (f_1, …, f_r)`.** Over an object `V` of `𝒞/U` the sections of
@@ -461,3 +463,4 @@ end GlobalSections
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

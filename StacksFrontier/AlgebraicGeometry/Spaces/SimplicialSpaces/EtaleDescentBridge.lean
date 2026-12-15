@@ -8,18 +8,20 @@ public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 variable (A) in
 /-- The simplicial-site situation of the small étale site of `U`. -/
-abbrev situation : SimplicialSiteSituation.{u + 1} := (etaleSimplicialSite A).situation
+abbrev situation : CategoryTheory.SimplicialSiteSituation.{u + 1} := (etaleSimplicialSite A).situation
 
 /-- The identification of the sheaves on the component of degree `n` of `U_étale`, read as a
 component of the simplicial-site situation, with the sheaves on `U_{n, spaces, étale}`. -/
@@ -84,17 +86,17 @@ theorem conjugateEquiv_transInvIso_hom {n k : SimplexCategory} (ψ : n ⟶ k) :
     conjugateEquiv ((equivAdj (A := A) n).comp (spacesAdj (A := A) ψ))
         ((transitionAdj (A := A) ψ).comp (equivAdj k)) (transInvIso ψ).hom =
       (transPushIso ψ).inv :=
-  conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ (transitionPushforwardIso ψ).symm
+  CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ (transitionPushforwardIso ψ).symm
 
 /-- The mate of the inverse of the inverse-image compositor of the transitions is the inverse
 of the direct-image compositor. -/
 theorem conjugateEquiv_canonicalCompositionComparison_inv {l m n : SimplexCategory}
     (ψ : l ⟶ m) (φ : m ⟶ n) :
     conjugateEquiv (transitionAdj (A := A) (ψ ≫ φ)) ((transitionAdj ψ).comp (transitionAdj φ))
-        (SimplicialSiteSituation.canonicalCompositionComparison (situation A) ψ φ).inv =
+        (CategoryTheory.SimplicialSiteSituation.canonicalCompositionComparison (situation A) ψ φ).inv =
       ((situation A).pushforwardCompSymm ψ φ).inv :=
   conjugateEquiv_inv_eq _ _ _ _
-    (conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ ((situation A).pushforwardCompSymm ψ φ))
+    (CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ ((situation A).pushforwardCompSymm ψ φ))
 
 section Abstract
 
@@ -311,7 +313,7 @@ theorem transition_pushforward_map_hom_app {n k : SimplexCategory} (ψ : n ⟶ k
 
 /-- For equal continuous functors `F = G`, the induced morphism of sheaf pushforwards acts on
 sections at `x` by the identification of `F.obj x` with `G.obj x`. -/
-theorem _root_.CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom_app_hom_app
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom_app_hom_app
     {C D : Type*} [Category C] [Category D] {𝒜 : Type*} [Category 𝒜]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F G : C ⥤ D} (h : F = G)
     [F.IsContinuous J K] [G.IsContinuous J K] (N : Sheaf K 𝒜) (x : Cᵒᵖ) :
@@ -335,7 +337,7 @@ theorem pushforwardCompSymm_inv_app_hom_app {l m n : SimplexCategory} (ψ : l �
       ((etaleSimplicialSite A).coverage n).toGrothendieck := by
     rw [h]
     infer_instance
-  exact Functor.sheafPushforwardContinuousNatTrans_eqToHom_app_hom_app
+  exact CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_eqToHom_app_hom_app
     (J := ((etaleSimplicialSite A).coverage l).toGrothendieck)
     (K := ((etaleSimplicialSite A).coverage n).toGrothendieck) h N x
 
@@ -360,7 +362,7 @@ theorem transInvIso_hom_eq {n k : SimplexCategory} (ψ : n ⟶ k) :
 /-- The inverse of the inverse-image compositor as a mate. -/
 theorem canonicalCompositionComparison_inv_eq {l m n : SimplexCategory}
     (ψ : l ⟶ m) (φ : m ⟶ n) :
-    (SimplicialSiteSituation.canonicalCompositionComparison (situation A) ψ φ).inv =
+    (CategoryTheory.SimplicialSiteSituation.canonicalCompositionComparison (situation A) ψ φ).inv =
       (conjugateEquiv (transitionAdj (A := A) (ψ ≫ φ))
         ((transitionAdj ψ).comp (transitionAdj φ))).symm
         ((situation A).pushforwardCompSymm ψ φ).inv := by
@@ -419,7 +421,7 @@ the comparison precomposed with the inverse of the compositor of the situation e
 pasting of the comparisons along `ψ` and `φ` with the composition isomorphism of the
 spaces-étale inverse images. -/
 theorem pasteIso_bridge_natTrans {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    (Functor.whiskerRight (SimplicialSiteSituation.canonicalCompositionComparison
+    (Functor.whiskerRight (CategoryTheory.SimplicialSiteSituation.canonicalCompositionComparison
         (situation A) ψ φ).inv (compEquiv (A := A) n).functor ≫
         (transInvIso (ψ ≫ φ)).hom :
       (((situation A).transitionMorphism ψ).inverseImage ⋙
@@ -443,7 +445,7 @@ theorem pasteIso_bridge_natTrans {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : 
   have e : A.left.map φ.op ≫ A.left.map ψ.op = A.left.map (ψ ≫ φ).op := by
     rw [op_comp, A.left.map_comp]
   rw [transInvIso_hom_eq φ, transInvIso_hom_eq ψ, transInvIso_hom_eq (ψ ≫ φ),
-    canonicalCompositionComparison_inv_eq, LocallyDiscrete.lComp_inv,
+    canonicalCompositionComparison_inv_eq, CategoryTheory.LocallyDiscrete.lComp_inv,
     spacesEtaleInverseImage_eqToHom_eq e]
   refine mate_paste (transitionAdj ψ) (transitionAdj φ) (transitionAdj (ψ ≫ φ)) (equivAdj l)
     (equivAdj m) (equivAdj n) (spacesAdj ψ) (spacesAdj φ) (spacesAdj (ψ ≫ φ))
@@ -489,8 +491,9 @@ theorem transitionPushforwardIso_inv_app_hom_app_eq_eqToHom {m n : SimplexCatego
 end CategoryTheory.SimplicialSite.ContinuousAugmentation
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-! ### The augmentation comparisons -/
@@ -499,7 +502,7 @@ variable (A) in
 /-- The morphism of topoi `a_n : Sh(U_{n, étale}) → Sh(X_étale)` of the component of degree `n`
 (Stacks 0D70, part (1)). -/
 abbrev compAug (n : SimplexCategory) :=
-  SimplicialSiteSituation.Augmentation.componentAugmentation (situation A) _ _
+  CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation (situation A) _ _
     (etaleAugmentation A) n
 
 /-- The augmentation comparison `a_n⁻¹ ⋙ E_n ≅ a_n^*`, read in the situation. -/
@@ -521,15 +524,15 @@ theorem augInvIso_hom_eq (n : SimplexCategory) :
       (conjugateEquiv (spacesEtaleAdjunction B S hS (A.hom.app (op n)))
         ((compAug A n).adj.comp (equivAdj n))).symm (augPushIso n).inv := by
   rw [Equiv.eq_symm_apply]
-  exact conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ (augPushIso (A := A) n).symm
+  exact CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight _ _ (augPushIso (A := A) n).symm
 
 /-- The transition comparison of inverse images of the component augmentations as the mate of
 the transition comparison of their direct images. -/
 theorem transitionInverseImageIso_aug_hom_eq {m n : SimplexCategory} (φ : m ⟶ n) :
-    (SimplicialSiteSituation.Augmentation.transitionInverseImageIso (situation A) _ _
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.transitionInverseImageIso (situation A) _ _
         (etaleAugmentation A) φ).hom =
       (conjugateEquiv (compAug A n).adj ((compAug A m).adj.comp (transitionAdj φ))).symm
-        (SimplicialSiteSituation.Augmentation.transitionPushforwardIso (situation A) _ _
+        (CategoryTheory.SimplicialSiteSituation.Augmentation.transitionPushforwardIso (situation A) _ _
           (etaleAugmentation A) φ).inv :=
   rfl
 
@@ -604,7 +607,7 @@ theorem augPushIso_comp {m n : SimplexCategory} (φ : m ⟶ n)
     (e : A.left.map φ.op ≫ A.hom.app (op m) = A.hom.app (op n)) :
     (augPushIso (A := A) n).inv ≫
         (compEquiv n).inverse.whiskerLeft
-          (SimplicialSiteSituation.Augmentation.transitionPushforwardIso (situation A) _ _
+          (CategoryTheory.SimplicialSiteSituation.Augmentation.transitionPushforwardIso (situation A) _ _
             (etaleAugmentation A) φ).inv =
       eqToHom (congrArg (fun k => spacesEtaleSheafPushforward B S hS k) e.symm) ≫
         (spacesEtaleSheafPushforwardComp B S hS (A.left.map φ.op) (A.hom.app (op m))).hom ≫
@@ -619,7 +622,7 @@ theorem augPushIso_comp {m n : SimplexCategory} (φ : m ⟶ n)
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
     ObjectProperty.FullSubcategory.comp_hom]
   rw [augPushIso_inv_app_hom_app,
-    SimplicialSite.ContinuousAugmentation.transitionPushforwardIso_inv_app_hom_app_eq_eqToHom
+    CategoryTheory.SimplicialSite.ContinuousAugmentation.transitionPushforwardIso_inv_app_hom_app_eq_eqToHom
       (etaleAugmentation A) φ ((compEquiv n).inverse.obj M) V rfl,
     spacesBaseChange_pushforward_comp_hom_app_hom_app,
     augPushIso_inv_app_hom_app, compAug_pushforward_map_hom_app, transPushIso_inv_app_hom_app]
@@ -633,7 +636,7 @@ identifications `E`, the comparison `f_φ⁻¹ a_m⁻¹ ≅ a_n⁻¹` of Stacks 
 compositor for `a_n = a_m ∘ U(φ)`. -/
 theorem augmentation_bridge_natTrans {m n : SimplexCategory} (φ : m ⟶ n)
     (e : A.left.map φ.op ≫ A.hom.app (op m) = A.hom.app (op n)) :
-    Functor.whiskerRight (SimplicialSiteSituation.Augmentation.transitionInverseImageIso
+    Functor.whiskerRight (CategoryTheory.SimplicialSiteSituation.Augmentation.transitionInverseImageIso
         (situation A) _ _ (etaleAugmentation A) φ).hom (compEquiv n).functor ≫
         (augInvIso n).hom =
       (Functor.associator (compAug A m).inverseImage
@@ -645,8 +648,9 @@ theorem augmentation_bridge_natTrans {m n : SimplexCategory} (φ : m ⟶ n)
       (spacesEtaleInverseImage_comp B S hS (A.left.map φ.op) (A.hom.app (op m))).inv ≫
       eqToHom (congrArg (fun k => spacesEtaleInverseImage B S hS k) e) := by
   simp only [transInvIso_hom_eq φ, transitionInverseImageIso_aug_hom_eq φ, augInvIso_hom_eq n,
-    augInvIso_hom_eq m, LocallyDiscrete.lComp_inv, spacesEtaleInverseImage_eqToHom_eq e]
+    augInvIso_hom_eq m, CategoryTheory.LocallyDiscrete.lComp_inv, spacesEtaleInverseImage_eqToHom_eq e]
   exact mate_paste' (transitionAdj φ) (equivAdj m) (equivAdj n) (spacesAdj φ)
     (compAug A m).adj (compAug A n).adj _ _ _ _ _ _ _ _ _ (augPushIso_comp φ e)
 
 end AlgebraicGeometry.Space.EtaleComponent
+end Stacks

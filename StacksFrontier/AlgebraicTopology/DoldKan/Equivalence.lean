@@ -32,6 +32,7 @@ moreover conservative: it reflects monomorphisms, epimorphisms and isomorphisms.
 * [Stacks, Tag 019E](https://stacks.math.columbia.edu/tag/019E)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory
@@ -39,6 +40,7 @@ open CategoryTheory
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable (A : Type u) [Category.{v} A] [Abelian A]
 
@@ -48,7 +50,7 @@ simplicial object `U` to the complex of normalized chains `N(U)_m = ⋂_i Ker(d^
 Consequently it reflects monomorphisms, epimorphisms and isomorphisms. -/
 @[stacks 019E]
 public instance normalizedMooreComplex_faithful :
-    (normalizedMooreComplex A).Faithful :=
+    (AlgebraicTopology.normalizedMooreComplex A).Faithful :=
   Functor.Faithful.of_iso (eqToIso (Abelian.DoldKan.equivalence_functor (A := A)))
 
 end AlgebraicTopology
@@ -138,7 +140,7 @@ theorem Equivalence.exists_of_faithful_of_essSurj
     (hN_faithful : N.Faithful)
     (hS_essSurj : S.EssSurj) :
     ∃ e : A ≌ B, e.functor = N ∧ e.inverse = S :=
-  ⟨Equivalence.mk N S
+  ⟨CategoryTheory.Equivalence.mk N S
     (Functor.compIsoIdOfFaithfulOfEssSurj N S g hN_faithful hS_essSurj).symm g, rfl, rfl⟩
 
 end CategoryTheory
@@ -146,3 +148,4 @@ end CategoryTheory
 end
 
 end
+end Stacks

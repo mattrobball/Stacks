@@ -15,4 +15,4 @@ import StacksCore.Tactic.StacksAttribute
 * [Stacks Project, Tag 0E55](https://stacks.math.columbia.edu/tag/0E55)
 -/
 
-add_to_stacks 0E55 AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward
+add_to_stacks 0E55 Stacks.AlgebraicGeometry.Space.isLeftAdjoint_quasicoherentDerivedPushforward

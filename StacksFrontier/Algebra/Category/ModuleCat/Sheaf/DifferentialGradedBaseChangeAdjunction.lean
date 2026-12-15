@@ -75,11 +75,13 @@ The identities of 0FRP involving the internal hom are in
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe w v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   {A B : DifferentialGradedAlgebra.{w, max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -91,8 +93,8 @@ abbrev baseChangeData :
     TensorFunctorData.{w, max u v, max u v, max u v, max u v} A B (φ.toBimodule hφ) :=
   letI := X.hasSheafCompose_forget₂_ringCat
   RelativeTensor.tensorFunctorDataDgTensorRight
-    (A := (A : DifferentialGradedAlgebra.{w, max u v} (toRingCat X.J X.O)))
-    (B := (B : DifferentialGradedAlgebra.{w, max u v} (toRingCat X.J X.O))) (φ.toBimodule hφ)
+    (A := (A : DifferentialGradedAlgebra.{w, max u v} (CategoryTheory.Sheaf.toRingCat X.J X.O)))
+    (B := (B : DifferentialGradedAlgebra.{w, max u v} (CategoryTheory.Sheaf.toRingCat X.J X.O))) (φ.toBimodule hφ)
 
 /-- **Base change** `- ⊗_{A, φ} B : Mod(A, d) ⥤ Mod(B, d)` along a homomorphism `φ : A ⟶ B` of
 sheaves of differential graded algebras on a ringed site: the tensor product with `B` viewed as
@@ -173,3 +175,4 @@ theorem baseChangeHomogeneousEquiv_delta (M : DifferentialGradedModule.{u, u, u}
 end HomComplex
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

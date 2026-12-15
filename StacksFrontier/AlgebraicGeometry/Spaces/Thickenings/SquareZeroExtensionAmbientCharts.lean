@@ -23,28 +23,30 @@ identified with `V`, independently of the factorization and naturally in `V`.
 * `ChartFactor.thickenHom_naturality`: `ChartFactor.thickenHom` is natural in the chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Morphisms of étale schemes over a thickening lift from the reduction** ([Stacks Project,
 Tag 039R], fullness): given étale `A ⟶ T` and `B ⟶ T` and a morphism from the base change of `A`
 to the reduction into `B` lying over the base change of `B`, there is a morphism `A ⟶ B` over `T`
 restricting to it. -/
-theorem exists_lift_of_isPullback_etale {T₀ T A B C : Scheme.{u}} (i : T₀ ⟶ T)
+theorem exists_lift_of_isPullback_etale {T₀ T A B C : AlgebraicGeometry.Scheme.{u}} (i : T₀ ⟶ T)
     [AlgebraicGeometry.IsClosedImmersion i] (hi : Function.Surjective i.base) (p : A ⟶ T)
-    (q : B ⟶ T) [Etale p] [Etale q] (c₁ : C ⟶ A) (c₂ : C ⟶ T₀) (hA : IsPullback c₁ c₂ p i)
+    (q : B ⟶ T) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.Etale q] (c₁ : C ⟶ A) (c₂ : C ⟶ T₀) (hA : IsPullback c₁ c₂ p i)
     (d : C ⟶ B) (hB : IsPullback d c₂ q i) : ∃ ψ : A ⟶ B, ψ ≫ q = p ∧ c₁ ≫ ψ = d := by
-  have : MorphismProperty.HasPullbacksAlong (@Etale : MorphismProperty Scheme.{u}) i :=
+  have : MorphismProperty.HasPullbacksAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) i :=
     ⟨fun _ _ ↦ inferInstance⟩
-  have : MorphismProperty.IsStableUnderBaseChangeAlong (@Etale : MorphismProperty Scheme.{u}) i :=
+  have : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) i :=
     ⟨fun pb hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
   let F : T.Etale ⥤ T₀.Etale :=
-    MorphismProperty.Over.pullback (@Etale : MorphismProperty Scheme.{u}) ⊤ i
+    MorphismProperty.Over.pullback (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ i
   have : F.IsEquivalence :=
     Stacks.Etale.etalePullback_isEquivalence_of_surjective_isClosedImmersion i hi
   let A' : T.Etale := MorphismProperty.Over.mk ⊤ p ‹_›
@@ -70,11 +72,11 @@ theorem exists_lift_of_isPullback_etale {T₀ T A B C : Scheme.{u}} (i : T₀ �
 
 /-- **Morphisms into a formally unramified scheme agree as soon as they agree on a first-order
 thickening of the source.** -/
-theorem eq_of_comp_eq_of_isFirstOrderThickening {Z₀ Z T M : Scheme.{u}} (z : Z₀ ⟶ Z)
-    (hz : Stacks.Thickenings.IsFirstOrderThickening z) (e : T ⟶ M) (he : FormallyUnramified e)
+theorem eq_of_comp_eq_of_isFirstOrderThickening {Z₀ Z T M : AlgebraicGeometry.Scheme.{u}} (z : Z₀ ⟶ Z)
+    (hz : Stacks.Thickenings.IsFirstOrderThickening z) (e : T ⟶ M) (he : AlgebraicGeometry.FormallyUnramified e)
     {a b : Z ⟶ T} (h₁ : z ≫ a = z ≫ b) (h₂ : a ≫ e = b ≫ e) : a = b := by
   have := hz.1
-  exact FormallyUnramified.hom_ext z ⟨2, hz.2⟩ e h₁ h₂
+  exact AlgebraicGeometry.FormallyUnramified.hom_ext z ⟨2, hz.2⟩ e h₁ h₂
 
 namespace Space
 
@@ -83,7 +85,7 @@ namespace SquareZeroExtension
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 attribute [local instance] hasSheafify_bigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} {E : SquareZeroExtension B S hS f}
   {C : ChartedPresentation B S hS f}
   {hcU : B.Contains (chartThickening B S hS E (presentationChart C.P))}
@@ -295,7 +297,7 @@ theorem chartXProj_relLift {V : SmallEtale B S hS (ambient E C hcU hcR).obj}
 /-- Morphisms from the thickened base-changed chart to a formally unramified scheme agree if they
 agree on the base-changed chart and after composition. -/
 private theorem thickening_chartX_hom_ext {V : SmallEtale B S hS (ambient E C hcU hcR).obj}
-    {T M : Scheme.{u}} (e : T ⟶ M) (he : _root_.AlgebraicGeometry.FormallyUnramified e)
+    {T M : AlgebraicGeometry.Scheme.{u}} (e : T ⟶ M) (he : _root_.AlgebraicGeometry.FormallyUnramified e)
     {a b : chartThickening B S hS E (chartX i hi V) ⟶ T}
     (h₁ : chartImmersion B S hS E (chartX i hi V) ≫ a =
       chartImmersion B S hS E (chartX i hi V) ≫ b)
@@ -411,3 +413,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

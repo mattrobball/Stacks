@@ -48,7 +48,7 @@ All names below are in the namespace `Stacks.AlgebraicGeometry.DerivedVarieties.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
@@ -86,8 +86,8 @@ theorem isZero_of_forall_isZero_stalkFunctor (M : X.Modules)
 /-- **A coherent module on a Noetherian scheme whose stalks at the closed points vanish is zero**:
 its support is closed, and a nonempty closed subset of a quasi-compact scheme contains a closed
 point. -/
-theorem isZero_of_isCoherent_of_forall_isClosed [IsNoetherian X] (M : X.Modules)
-    (hM : M.IsCoherent)
+theorem isZero_of_isCoherent_of_forall_isClosed [AlgebraicGeometry.IsNoetherian X] (M : X.Modules)
+    (hM : (Root.SheafOfModules.IsCoherent M))
     (h : ∀ z : X, IsClosed ({z} : Set X) →
       IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf z).obj M)) : IsZero M := by
   refine isZero_of_forall_isZero_stalkFunctor X M fun y => ?_
@@ -105,7 +105,7 @@ theorem isZero_of_isCoherent_of_forall_isClosed [IsNoetherian X] (M : X.Modules)
 /-- **The closed-point test for `D^{≤ b}`** ([Stacks, Tag 0GWZ], globally): a perfect complex `K`
 on a Noetherian scheme lies in degrees `≤ b` as soon as `Hom(K, 𝒪_x[-i]) = 0` for every closed
 point `x` and every `i > b`. -/
-theorem isLE_of_forall_hom_pointSheaf_shift [IsNoetherian X] (K : DerivedCategory X.Modules)
+theorem isLE_of_forall_hom_pointSheaf_shift [AlgebraicGeometry.IsNoetherian X] (K : DerivedCategory X.Modules)
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (b : ℤ)
     (h : ∀ x : X, IsClosed ({x} : Set X) → ∀ i : ℤ, b < i →
       Subsingleton (K ⟶ (pointSheaf X x)⟦-i⟧)) :
@@ -127,13 +127,13 @@ theorem isLE_of_forall_hom_pointSheaf_shift [IsNoetherian X] (K : DerivedCategor
       have := h z hz i hi
       exact (homPointSheafShiftEquiv X z K (-i)).symm.injective.subsingleton)
   exact (DerivedCategory.isZero_of_isLE (hX := hLE) _ b j hj).of_iso
-    (((SheafOfModules.stalkFunctor X.ringCatSheaf z).mapDerivedCategoryHomologyIso j).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf z) j)).app K).symm
 
 /-! ### Functors fixing the closed-point skyscrapers -/
 
 section Fixing
 
-variable (hX : IsRegular X) [IsNoetherian X]
+variable (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
 
 /-- **A fully faithful exact endofunctor of `D_perf(𝒪_X)` fixing every closed-point skyscraper
 preserves `D^{≤ b}`.** -/
@@ -169,7 +169,7 @@ theorem isPerfect_truncLT (hX : IsRegular X) (K : DerivedCategory X.Modules)
   Stacks.AlgebraicGeometry.PerfectCohomology.isPerfect_of_isBoundedCoherent_of_isRegular hX _
     (DerivedCategoryB.derivedCategoryBBounded_truncLT_obj _
       (WeakSerre.isWeakSerre_of_isWeakSerreClass
-        (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)) b K
+        (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))) b K
       (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X K hK))
 
 /-- **An exact autoequivalence of `D_perf(𝒪_X)` whose inverse preserves every `D^{≤ b}` preserves
@@ -223,7 +223,7 @@ theorem exists_isCoherent_iso_single_of_fixes_perfectPointSheaf
     (hfix' : ∀ (x : X) (hx : IsClosed ({x} : Set X)),
       Nonempty (e.inverse.obj (perfectPointSheaf X hX x hx) ≅ perfectPointSheaf X hX x hx))
     (E : PerfectDerivedCategory X) (hE0 : E.obj.IsLE 0) (hE0' : E.obj.IsGE 0) :
-    ∃ N : X.Modules, N.IsCoherent ∧
+    ∃ N : X.Modules, (Root.SheafOfModules.IsCoherent N) ∧
       Nonempty ((e.functor.obj E).obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj N) := by
   have hLE :=
     isLE_obj_of_fixes_perfectPointSheaf X hX e.functor e.fullyFaithfulFunctor hfix E 0 hE0
@@ -233,7 +233,7 @@ theorem exists_isCoherent_iso_single_of_fixes_perfectPointSheaf
   obtain ⟨N, ⟨eN⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE
     (e.functor.obj E).obj 0
   exact ⟨N, @ObjectProperty.prop_of_iso _ _
-    (fun M : SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent)
+    (fun M : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms _ _
     ((DerivedCategory.homologyFunctor X.Modules 0).mapIso eN ≪≫
       (DerivedCategory.singleFunctorCompHomologyFunctorIso X.Modules 0).app N)

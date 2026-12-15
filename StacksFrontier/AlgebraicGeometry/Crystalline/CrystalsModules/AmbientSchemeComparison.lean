@@ -86,24 +86,24 @@ namespace Crystalline.GlobalCrystallineSituation
 
 namespace Thickening
 
-variable {S : GlobalCrystallineSituation.{u}} {A B : Thickening S}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} {A B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S}
 
 /-! ### The commuting square of sheaves of rings -/
 
 /-- **The crystalline `f`-map of the restricted structure sheaves is the comorphism of the
 morphism of ambient schemes**, conjugated by the identification of the restriction of `𝒪_{X/S}`
 with the structure sheaf of the ambient scheme. -/
-theorem ringRestrictionSheafStructureIso_fmap (g : A ⟶ B) :
-    ringRestrictionSheafFMap g ≫
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso_fmap (g : A ⟶ B) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g ≫
         ((Opens.map g.targetHom.hom.base).sheafPushforwardContinuous RingCat.{u}
             (Opens.grothendieckTopology ↥B.thickening.target.scheme)
             (Opens.grothendieckTopology ↥A.thickening.target.scheme)).map
-          (ringRestrictionSheafStructureIso A).hom =
-      (ringRestrictionSheafStructureIso B).hom ≫ g.targetHom.hom.toRingCatSheafHom := by
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A).hom =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B).hom ≫ g.targetHom.hom.toRingCatSheafHom := by
   apply Sheaf.hom_ext
   ext W : 2
   change (forget₂ CommRingCat.{u} RingCat.{u}).map
-      ((restrictOpenMap g W.unop).targetHom.hom.appTop ≫
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap g W.unop).targetHom.hom.appTop ≫
         (Scheme.Opens.topIso (g.targetHom.hom ⁻¹ᵁ W.unop)).hom) =
     (forget₂ CommRingCat.{u} RingCat.{u}).map
       ((Scheme.Opens.topIso W.unop).hom ≫ g.targetHom.hom.app W.unop)
@@ -111,23 +111,23 @@ theorem ringRestrictionSheafStructureIso_fmap (g : A ⟶ B) :
     ((congrArg
         (fun k ↦ Scheme.Hom.appTop k ≫
           (Scheme.Opens.topIso (g.targetHom.hom ⁻¹ᵁ W.unop)).hom)
-        (restrictOpenMap_targetHom g W.unop)).trans
-      (morphismRestrict_appTop_topIso g.targetHom.hom W.unop))
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap_targetHom g W.unop)).trans
+      (Stacks.AlgebraicGeometry.morphismRestrict_appTop_topIso g.targetHom.hom W.unop))
 
 /-- **The commuting square of
 `Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso_fmap`, with
 the identifications run in the other direction.**  The crystalline `f`-map, read from the
 structure sheaf of `T'`, is the comorphism of the morphism of ambient schemes followed by the
 identification over `T`. -/
-theorem ringRestrictionSheafStructureIso_inv_fmap (g : A ⟶ B) :
-    (ringRestrictionSheafStructureIso B).inv ≫ ringRestrictionSheafFMap g =
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso_inv_fmap (g : A ⟶ B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B).inv ≫ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g =
       g.targetHom.hom.toRingCatSheafHom ≫
         ((Opens.map g.targetHom.hom.base).sheafPushforwardContinuous RingCat.{u}
             (Opens.grothendieckTopology ↥B.thickening.target.scheme)
             (Opens.grothendieckTopology ↥A.thickening.target.scheme)).map
-          (ringRestrictionSheafStructureIso A).inv := by
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A).inv := by
   refine (Iso.inv_comp_eq _).2 ?_
-  erw [← Category.assoc, ← ringRestrictionSheafStructureIso_fmap, Category.assoc,
+  erw [← Category.assoc, ← Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso_fmap, Category.assoc,
     ← Functor.map_comp, Iso.hom_inv_id]
   simp
 
@@ -138,27 +138,27 @@ ambient schemes.**  Pushing a sheaf of modules on the ambient scheme `T` forward
 `f`-map of [Stacks, Tag 07IQ] and then reading its scalars in the structure sheaf of `T'` is the
 same as reading the scalars in the structure sheaf of `T` first and pushing forward along the
 morphism of schemes `T ⟶ T'`. -/
-def ambientSchemePushforwardIso (g : A ⟶ B) :
-    SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap g) ⋙
-        SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso B).inv ≅
-      SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso A).inv ⋙
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePushforwardIso (g : A ⟶ B) :
+    SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g) ⋙
+        SheafOfModules.restrictScalars (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B).inv ≅
+      SheafOfModules.restrictScalars (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A).inv ⋙
         Scheme.Modules.pushforward g.targetHom.hom := by
   change SheafOfModules.pushforward.{u}
-      ((ringRestrictionSheafStructureIso B).inv ≫ ringRestrictionSheafFMap g) ≅
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B).inv ≫ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g) ≅
     SheafOfModules.pushforward.{u}
       (g.targetHom.hom.toRingCatSheafHom ≫
         ((Opens.map g.targetHom.hom.base).sheafPushforwardContinuous RingCat.{u}
           (Opens.grothendieckTopology ↥B.thickening.target.scheme)
           (Opens.grothendieckTopology ↥A.thickening.target.scheme)).map
-        (ringRestrictionSheafStructureIso A).inv)
-  exact SheafOfModules.pushforwardCongr (ringRestrictionSheafStructureIso_inv_fmap g)
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A).inv)
+  exact SheafOfModules.pushforwardCongr (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso_inv_fmap g)
 
 /-- **The comparison of the two pushforwards is the identity on sections.** -/
-theorem ambientSchemePushforwardIso_hom_app_val_app (g : A ⟶ B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePushforwardIso_hom_app_val_app (g : A ⟶ B)
     (N : SheafOfModules.{u} A.ringRestrictionSheaf)
     (W : (B.thickening.target.scheme.Opens)ᵒᵖ)
     (x : N.val.obj (op (g.targetHom.hom ⁻¹ᵁ W.unop))) :
-    ((ambientSchemePushforwardIso g).hom.app N).val.app W x = x := rfl
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePushforwardIso g).hom.app N).val.app W x = x := rfl
 
 /-! ### The two pullbacks -/
 
@@ -166,19 +166,19 @@ theorem ambientSchemePushforwardIso_hom_app_val_app (g : A ⟶ B)
 schemes.**  Reading the scalars of a sheaf of modules on `T'` in the restriction of `𝒪_{X/S}`
 and pulling back along the `f`-map of [Stacks, Tag 07IQ] is the same as pulling back along the
 morphism of schemes `T ⟶ T'` and reading the scalars in the restriction of `𝒪_{X/S}` afterwards. -/
-def ambientSchemePullbackIso (g : A ⟶ B) :
-    SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso B).hom ⋙
-        SheafOfModules.pullback.{u} (ringRestrictionSheafFMap g) ≅
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePullbackIso (g : A ⟶ B) :
+    SheafOfModules.restrictScalars (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B).hom ⋙
+        SheafOfModules.pullback.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g) ≅
       Scheme.Modules.pullback g.targetHom.hom ⋙
-        SheafOfModules.restrictScalars (ringRestrictionSheafStructureIso A).hom :=
+        SheafOfModules.restrictScalars (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A).hom :=
   Adjunction.leftAdjointUniq
     ((Stacks.SheafOfModules.restrictScalarsAdjunctionOfIso
-        (ringRestrictionSheafStructureIso B)).comp
-      (SheafOfModules.pullbackPushforwardAdjunction.{u} (ringRestrictionSheafFMap g)))
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso B)).comp
+      (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)))
     (((Scheme.Modules.pullbackPushforwardAdjunction g.targetHom.hom).comp
         (Stacks.SheafOfModules.restrictScalarsAdjunctionOfIso
-          (ringRestrictionSheafStructureIso A))).ofNatIsoRight
-      (ambientSchemePushforwardIso g).symm)
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafStructureIso A))).ofNatIsoRight
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ambientSchemePushforwardIso g).symm)
 
 end Thickening
 

@@ -36,7 +36,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Map
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The map `RΓ_c(X_k̄, K) ⟶ RΓ_c(X_k̄, K')` induced by a morphism of bounded below complexes of
@@ -101,7 +101,7 @@ end ExtensionByZero
 section Squares
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- `H^i_c(X_k̄, F) ≅ H^i(X̄_k̄, (j_! F)|_{X̄_k̄})` is natural in `F`. -/
@@ -112,8 +112,8 @@ theorem galoisCompactSupportSingleIso_hom_naturality {F F' : EtaleModules.{u, r}
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g)) ≫
         (galoisCompactSupportSingleIso f j kbar Λ F' i).hom =
       (galoisCompactSupportSingleIso f j kbar Λ F i).hom ≫
-        ((etaleModuleGlobalSections.{u, r} Λ (pullback j.toBase (specAlgebraMap k
-            kbar))).rightDerivedPlus
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ (Limits.pullback j.toBase (specAlgebraMap k
+            kbar))))
             i).map
           ((etaleModuleInverseImage.{u, r} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, r} Λ j.immersion).map g)) := by
@@ -129,8 +129,8 @@ theorem galoisCompactSupportSingleIso_hom_naturality {F F' : EtaleModules.{u, r}
     rw [← Functor.map_comp_assoc, mapCochainComplexPlusSinglePlusIso_hom_naturality,
       Functor.map_comp_assoc, mapCochainComplexPlusSinglePlusIso_hom_naturality, Category.assoc]
   let H := DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i
-  let R := etaleModuleDerivedGlobalSections.{u, r} Λ (pullback j.toBase (specAlgebraMap k kbar))
-  let Q := DerivedCategory.Plus.Q (C := EtaleModules.{u, r} Λ (pullback j.toBase (specAlgebraMap k
+  let R := etaleModuleDerivedGlobalSections.{u, r} Λ (Limits.pullback j.toBase (specAlgebraMap k kbar))
+  let Q := DerivedCategory.Plus.Q (C := EtaleModules.{u, r} Λ (Limits.pullback j.toBase (specAlgebraMap k
       kbar)))
   exact (H.map_commSq ⟨(R.map_commSq ⟨(Q.map_commSq ⟨hc⟩).w⟩).w⟩).w
 
@@ -138,11 +138,11 @@ omit [Field kbar] [Algebra k kbar] in
 /-- `H^i(B, g_* H) ≅ H^i(A, H)` is natural in `H`. -/
 theorem integralDirectImageCohomologyIso_hom_naturality {A B : Scheme.{u}} (g : A ⟶ B)
     [IsIntegralHom g] {H H' : EtaleModules.{u, r} Λ A} (h : H ⟶ H') (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, r} Λ B).rightDerivedPlus i).map
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ B) i)).map
         ((etaleModuleDirectImage.{u, r} Λ g).map h) ≫
         (integralDirectImageCohomologyIso Λ g H' i).hom =
       (integralDirectImageCohomologyIso Λ g H i).hom ≫
-        ((etaleModuleGlobalSections.{u, r} Λ A).rightDerivedPlus i).map h := by
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ A) i)).map h := by
   let Hm := DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i
   let RB := etaleModuleDerivedGlobalSections.{u, r} Λ B
   let e := Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso
@@ -161,13 +161,13 @@ end Squares
 
 section SmoothModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ]
 
 /-- `j'_! G ≅ f̄_* j_{C!} G` is natural in `G`. -/
 theorem extensionByZeroGeometricSmoothModelIso_hom_naturality
-    {G G' : EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar))} (h : G ⟶ G') :
+    {G G' : EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))} (h : G ⟶ G') :
     (etaleModuleExtensionByZero.{u, 0} Λ (compactificationFieldBaseChangeImmersion f j kbar)).map h
         ≫
         (extensionByZeroGeometricSmoothModelIso f j kbar Λ G').hom =
@@ -177,31 +177,31 @@ theorem extensionByZeroGeometricSmoothModelIso_hom_naturality
   let C := geometricSmoothModel f j kbar
   let J := etaleModuleExtensionByZero.{u, 0} Λ (compactificationFieldBaseChangeImmersion f j kbar)
   have s1 := J.map_commSq
-    ⟨(etaleModuleDirectImageIdIso Λ (pullback f (specAlgebraMap k kbar))).inv.naturality h⟩
+    ⟨(etaleModuleDirectImageIdIso Λ (Limits.pullback f (specAlgebraMap k kbar))).inv.naturality h⟩
   have s2 := extensionByZeroIntegralDirectImageMap_naturality Λ
     (compactificationFieldBaseChangeImmersion f j kbar) C.j (𝟙 _) C.fb C.isPullback.flip h
   exact (CommSq.vert_comp s1 ⟨s2⟩).w
 
 /-- The last two constituents of `galoisCompactSupportSmoothModelIso` are natural. -/
 theorem smoothModelTail_naturality
-    {G G' : EtaleModules.{u, 0} Λ (pullback f (specAlgebraMap k kbar))} (h : G ⟶ G') (i : ℤ) :
-    ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-        kbar))).rightDerivedPlus
+    {G G' : EtaleModules.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))} (h : G ⟶ G') (i : ℤ) :
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+        kbar))))
         i).map ((etaleModuleExtensionByZero.{u, 0} Λ
           (compactificationFieldBaseChangeImmersion f j kbar)).map h) ≫
-      ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-          kbar))).rightDerivedPlus
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+          kbar))))
           i).map (extensionByZeroGeometricSmoothModelIso f j kbar Λ G').hom ≫
         (integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i).hom =
-    ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-        kbar))).rightDerivedPlus
-          i).map (extensionByZeroGeometricSmoothModelIso f j kbar Λ G).hom ≫
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+        kbar)))
+          i)).map (extensionByZeroGeometricSmoothModelIso f j kbar Λ G).hom ≫
         (integralDirectImageCohomologyIso Λ (geometricSmoothModel f j kbar).fb _ i).hom ≫
-      ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-          i).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+          i)).map
         ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).map h) := by
-  let R := (etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-      kbar))).rightDerivedPlus i
+  let R := (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+      kbar))) i)
   have q3 := R.map_commSq
     ⟨extensionByZeroGeometricSmoothModelIso_hom_naturality f j kbar Λ h⟩
   have q4 := integralDirectImageCohomologyIso_hom_naturality.{u, 0} Λ
@@ -213,11 +213,11 @@ theorem smoothModelTail_naturality
 lemma galoisCompactSupportSmoothModelIso_hom (F : EtaleModules.{u, 0} Λ X) (i : ℤ) :
     (galoisCompactSupportSmoothModelIso f j kbar Λ F i).hom =
       (galoisCompactSupportSingleIso f j kbar Λ F i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-            kbar))).rightDerivedPlus
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+            kbar))))
             i).map ((compactificationFieldBaseChangeExtensionByZeroIso Λ f j kbar).inv.app F) ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-            kbar))).rightDerivedPlus
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+            kbar))))
             i).map (extensionByZeroGeometricSmoothModelIso f j kbar Λ
               ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
                   F)).hom ≫
@@ -232,14 +232,14 @@ theorem galoisCompactSupportSmoothModelIso_hom_naturality {F F' : EtaleModules.{
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g)) ≫
         (galoisCompactSupportSmoothModelIso f j kbar Λ F' i).hom =
       (galoisCompactSupportSmoothModelIso f j kbar Λ F i).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-            i).map
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+            i)).map
           ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).map
             ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map g)) :=
                 by
   have q1 := galoisCompactSupportSingleIso_hom_naturality Λ f j kbar g i
-  let R := (etaleModuleGlobalSections.{u, 0} Λ (pullback j.toBase (specAlgebraMap k
-      kbar))).rightDerivedPlus i
+  let R := (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback j.toBase (specAlgebraMap k
+      kbar))) i)
   have q2 : R.map ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase
       (specAlgebraMap k kbar))).map ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map g)) ≫
       R.map ((compactificationFieldBaseChangeExtensionByZeroIso Λ f j kbar).inv.app F') =

@@ -25,16 +25,18 @@ suffix `_of_isThickening` (or `OfIsThickening` for a definition), and the declar
 on those restatements follow them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart-level closed immersion of a thickening, and the étale lift across it -/
 
@@ -144,7 +146,7 @@ theorem exists_liftedEtalePresentation_charts_of_isThickening_range (f : X ⟶ Y
         (c : yoneda.obj U ⟶ C.obj.left.obj) (a : U ⟶ V) (b : R ⟶ W) (s t : R ⟶ U),
       IsEtale B S hS v ∧ IsEtale B S hS w ∧ IsEtale B S hS c ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) c ∧
         IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom ∧
         IsPullback (yoneda.map t) (yoneda.map s) c c ∧
@@ -394,9 +396,9 @@ theorem nonempty_liftedEtalePresentation_of_isThickening_range (f : X ⟶ Y) [Mo
     rw [Category.assoc, hB.w, ← Category.assoc, hζx]
     exact hQ.w.symm
   obtain ⟨τ₀, ⟨hτ₀Q, hτ₀w⟩, -⟩ := existsUnique_hom_presheaf_of_isThickening B S hS f hT
-    (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hWas hQ w hw (ζ ≫ yoneda.map b) hdt
+    (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hWas hQ w hw (ζ ≫ yoneda.map b) hdt
   obtain ⟨τ, rfl⟩ := yoneda.map_surjective τ₀
-  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
+  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : Limits.pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
       yoneda.map b ≫ yoneda.map k = yoneda.map p ≫ yoneda.map a →
       ζ ≫ yoneda.map p = ζ' ≫ yoneda.map p →
       ζ' ≫ yoneda.map b = πQ ≫ yoneda.map π →
@@ -405,7 +407,7 @@ theorem nonempty_liftedEtalePresentation_of_isThickening_range (f : X ⟶ Y) [Mo
     intro k p π ζ' hkp hζp hζ'b hkv hπw
     apply yoneda.map_injective
     refine hom_ext_presheaf_of_isThickening_range B S hS f hT
-      (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hVas hQ v hv
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hVas hQ v hv
       (yoneda.map (τ ≫ k)) (yoneda.map (π ≫ k)) ?_ ?_ ?_
     · rw [Functor.map_comp, Category.assoc, hkv]
       exact hτ₀w
@@ -514,3 +516,4 @@ theorem essSurj_spacesBaseChange_of_isNthOrderThickening {n : ℕ} (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

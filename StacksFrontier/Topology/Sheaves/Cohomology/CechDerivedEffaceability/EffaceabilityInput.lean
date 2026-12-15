@@ -108,14 +108,14 @@ theorem effaceable_of_isZero_injective [EnoughInjectives (Modules R)]
     (hinj : ∀ (n : ℕ) (I : Modules R), Injective I →
       IsZero ((cechCohomologyFunctor R 𝒰 (n + 1)).obj I)) :
     (cechDeltaFunctor R 𝒰).Effaceable :=
-  DeltaFunctor.Effaceable.of_isZero_injective _ fun n I _ ↦ hinj n I ‹_›
+  CategoryTheory.DeltaFunctor.Effaceable.of_isZero_injective _ fun n I _ ↦ hinj n I ‹_›
 
 /-- **Universality of the Čech δ-functor from effaceability, Stacks 010T.** This is
 `Stacks.Cohomology.CechDerived.cechDeltaFunctor_isUniversal` with its hypothesis weakened from
 vanishing on injectives to effaceability, and with `EnoughInjectives` no longer required. -/
 theorem cechDeltaFunctor_isUniversal [(cechDeltaFunctor R 𝒰).Effaceable] :
     (cechDeltaFunctor R 𝒰).IsUniversal :=
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- **The Čech-to-derived δ-functor comparison from effaceability.** Let `G` be a δ-functor
 whose degree-zero part is degree-zero Čech cohomology and whose components are the right
@@ -125,24 +125,24 @@ isomorphic to `G`, by the unique isomorphism that is the identity in degree zero
 by `Effaceable`. -/
 def cechDeltaIsoRightDerived [EnoughInjectives (Modules R)]
     [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (hG0 : G.functor 0 = cechCohomologyFunctor R 𝒰 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     cechDeltaFunctor R 𝒰 ≅ G :=
   letI := cechDeltaFunctor_isUniversal R 𝒰
   letI := isUniversal_of_functor_eq_rightDerived G hG
-  DeltaFunctor.IsUniversal.isoOfIso (eqToIso hG0.symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (eqToIso hG0.symm)
 
 /-- The comparison of `cechDeltaIsoRightDerived` is the identity in degree zero. -/
 theorem cechDeltaIsoRightDerived_app_zero [EnoughInjectives (Modules R)]
     [(cechDeltaFunctor R 𝒰).Effaceable]
-    (G : DeltaFunctor (Modules R) (SectionModules R 𝒰))
+    (G : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰))
     (hG0 : G.functor 0 = cechCohomologyFunctor R 𝒰 0)
     (hG : ∀ n, G.functor n = (G.functor 0).rightDerived n) :
     (cechDeltaIsoRightDerived R 𝒰 G hG0 hG).hom.app 0 = eqToHom hG0.symm :=
   let := cechDeltaFunctor_isUniversal R 𝒰
   let := isUniversal_of_functor_eq_rightDerived G hG
-  DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (eqToIso hG0.symm)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (eqToIso hG0.symm)
 
 end Stacks.Cohomology.CechEffaceable
 
@@ -155,7 +155,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Preadditive A] {B : Type u₂} [Ca
 
 /-- The degree-`n` component of an isomorphism of δ-functors is an isomorphism of functors:
 composition and the identity of the category of δ-functors of Stacks 010R are componentwise. -/
-def appIso {F G : DeltaFunctor A B} (α : F ≅ G) (n : ℕ) : F.functor n ≅ G.functor n where
+def _root_.Stacks.CategoryTheory.DeltaFunctor.appIso {F G : Stacks.CategoryTheory.DeltaFunctor A B} (α : F ≅ G) (n : ℕ) : F.functor n ≅ G.functor n where
   hom := α.hom.app n
   inv := α.inv.app n
   hom_inv_id := congrArg (fun h : F ⟶ F ↦ h.app n) α.hom_inv_id
@@ -163,14 +163,14 @@ def appIso {F G : DeltaFunctor A B} (α : F ≅ G) (n : ℕ) : F.functor n ≅ G
 
 /-- The forward map of `appIso` is the degree-`n` component of the isomorphism. -/
 @[simp]
-lemma appIso_hom {F G : DeltaFunctor A B} (α : F ≅ G) (n : ℕ) :
-    (appIso α n).hom = α.hom.app n :=
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.appIso_hom {F G : Stacks.CategoryTheory.DeltaFunctor A B} (α : F ≅ G) (n : ℕ) :
+    (Stacks.CategoryTheory.DeltaFunctor.appIso α n).hom = α.hom.app n :=
   rfl
 
 /-- The inverse map of `appIso` is the degree-`n` component of the inverse isomorphism. -/
 @[simp]
-lemma appIso_inv {F G : DeltaFunctor A B} (α : F ≅ G) (n : ℕ) :
-    (appIso α n).inv = α.inv.app n :=
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.appIso_inv {F G : Stacks.CategoryTheory.DeltaFunctor A B} (α : F ≅ G) (n : ℕ) :
+    (Stacks.CategoryTheory.DeltaFunctor.appIso α n).inv = α.inv.app n :=
   rfl
 
 end Componentwise

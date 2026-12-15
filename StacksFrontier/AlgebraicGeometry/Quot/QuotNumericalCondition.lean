@@ -58,6 +58,7 @@ least `2 ^ κ` points over `Spec K` while an algebraic space over `Spec K` has f
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -65,15 +66,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotSituation B S hS) (N : NumericalSituation.{u, v, u} B S hS D.toCoherentSituation)
 
 /-- **`Quot^P_{F/X/B}`** as a subfunctor of the Quot presheaf: the quotients `F_T ⟶ 𝒬` whose
@@ -127,7 +129,7 @@ invariants `χ_i` are locally constant. -/
 theorem relative_closedImmersion_flat_numericalQuotCondition_of_isLocallyConstant
     (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotCondition N hbc).ι :=
   D.relative_closedImmersion_flat_quotCondition_ι_of_isFlatClosedCondition
@@ -140,7 +142,7 @@ theorem relative_openImmersion_closedImmersion_numericalQuotCondition_of_finite 
     (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i)) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotCondition N hbc).ι :=
   D.relative_openImmersion_closedImmersion_quotCondition_ι_of_isOpenAndClosedCondition
@@ -155,10 +157,10 @@ theorem relative_openImmersion_closedImmersion_numericalQuotCondition_of_noether
     (hloc : ∀ (A : CoherentObject D.toCoherentSituation) (t : A.testScheme),
       ∃ (A' A₀ : CoherentObject D.toCoherentSituation) (p : CoherentHom A' A)
         (_ : CoherentHom A' A₀) (t' : A'.testScheme),
-        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ IsLocallyNoetherian A₀.testScheme) :
+        p.baseScheme t' = t ∧ IsOpenMap p.baseScheme ∧ AlgebraicGeometry.IsLocallyNoetherian A₀.testScheme) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (D.numericalQuotCondition N hbc).ι :=
   D.relative_openImmersion_closedImmersion_quotCondition_ι_of_isOpenAndClosedCondition
@@ -188,3 +190,4 @@ theorem numericalQuotCondition_eq_top_of_isEmpty [IsEmpty N.I] :
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

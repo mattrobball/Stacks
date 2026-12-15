@@ -56,11 +56,13 @@ This is the "full equivalence-invariance of the notion" that Mathlib's
 * [Stacks Project, Tag 02XB](https://stacks.math.columbia.edu/tag/02XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
@@ -96,10 +98,10 @@ noncomputable def squareComparisonTransferIso
     squareComparison a u₁ p₁ b₁ α₁ ⋙ squareTransfer p₁ b₁ p₂ b₂ K M ip ib ≅
       squareComparison a u₂ p₂ b₂ α₂ :=
   NatIso.ofComponents
-    (fun x => mkIso (Iso.refl _) (iu.app x) (by simp [squareTransfer, hα x]))
+    (fun x => CategoricalPullback.mkIso (Iso.refl _) (iu.app x) (by simp [squareTransfer, hα x]))
     (fun g => by
       refine CategoricalPullback.hom_ext ?_ ?_
-      · simp [squareTransfer, mkIso]
+      · simp [squareTransfer, CategoricalPullback.mkIso]
       · exact iu.hom.naturality g)
 
 /-- **Essential surjectivity of the comparison functor is invariant under equivalence of the
@@ -141,3 +143,4 @@ theorem isEquivalence_squareComparison_iff_of_transfer [K.IsEquivalence] [M.Full
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

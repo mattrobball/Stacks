@@ -90,7 +90,7 @@ public theorem finite_residueFieldMap_of_isClosed_inter {A B : Scheme.{u}} (h : 
   have hcl : IsClosed {h.asFiber a} := by
     have e : (h.fiberι (h a)) ⁻¹' C = {h.asFiber a} := by
       ext w
-      have hwfib : h.fiberι (h a) w ∈ h ⁻¹' {h a} := h.apply_fiberι (h a) w
+      have hwfib : h.fiberι (h a) w ∈ h ⁻¹' {h a} := (AlgebraicGeometry.Scheme.Hom.apply_fiberι h (h a) w)
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
       constructor
       · intro hw
@@ -144,7 +144,7 @@ private theorem fromNormalization_toNormalization (x : X) :
 private theorem mem_preimage_toNormalization_fiberι (s : S) (w : f.fiber s) :
     f.toNormalization (f.fiberι s w) ∈ f.fromNormalization ⁻¹' {s} := by
   simp only [Set.mem_preimage, Set.mem_singleton_iff, fromNormalization_toNormalization]
-  exact f.apply_fiberι s w
+  exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)
 
 /-- The map from the fibre of `f` over `s` to the fibre over `s` of the second map of the
 factorization, induced by the first map of the factorization. -/
@@ -169,7 +169,7 @@ private theorem surjective_fibreMap (s : S) : Function.Surjective (fibreMap f s)
   obtain ⟨x, hx⟩ := (surjective_toNormalization f).surj (f.fromNormalization.fiberι s v)
   have hfx : f x = s := by
     rw [← fromNormalization_toNormalization f x, hx]
-    exact f.fromNormalization.apply_fiberι s v
+    exact (AlgebraicGeometry.Scheme.Hom.apply_fiberι f.fromNormalization s v)
   obtain ⟨w, hw⟩ : x ∈ Set.range (f.fiberι s) := (f.range_fiberι s).ge hfx
   refine ⟨w, ?_⟩
   apply (f.fromNormalization.fiberHomeo s).injective
@@ -184,7 +184,7 @@ public theorem finite_preimage_singleton_fromNormalization (s : S) :
     (f.fromNormalization ⁻¹' {s}).Finite := by
   have : IsLocallyNoetherian (f.fiber s) :=
     inferInstanceAs (IsLocallyNoetherian (Limits.pullback f (S.fromSpecResidueField s)))
-  have : IsNoetherian (f.fiber s) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (f.fiber s) := ⟨⟩
   have : NoetherianSpace (f.fromNormalization.fiber s) :=
     noetherianSpace_of_surjective _ (continuous_fibreMap f s) (surjective_fibreMap f s)
   have : T1Space (f.fromNormalization.fiber s) :=
@@ -212,7 +212,7 @@ private theorem exists_closed_in_fibre (s' : f.normalization) :
   have hwv : fibreMap f s w = v := hwZ
   refine ⟨f.fiberι s w, ?_, ?_⟩
   · rw [← hv, ← hwv, fiberι_fibreMap]
-  · have hfx : f (f.fiberι s w) = s := f.apply_fiberι s w
+  · have hfx : f (f.fiberι s w) = s := (AlgebraicGeometry.Scheme.Hom.apply_fiberι f s w)
     set e := f.fiberHomeo s with he
     have himg : IsClosed ({e w} : Set ↥(f ⁻¹' {s})) := by
       have h := e.isClosedMap {w} hwcl

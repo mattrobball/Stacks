@@ -53,9 +53,10 @@ syntactically, and a rewrite or an instance search performed at the wrong one of
 * [Stacks Project, Tag 02ZW](https://stacks.math.columbia.edu/tag/02ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -64,6 +65,7 @@ universe v₁ v₂ u₁ u₂
 /-! ### The tautological object of an iterated slice -/
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u₁} [Category.{v₁} C] {X : C}
 
@@ -89,9 +91,10 @@ end Over
 /-! ### The chosen lift at the tautological object -/
 
 namespace Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {X : C} {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-  (p : 𝒮 ⥤ Over X) (hp : p.IsFiberedInGroupoids) (U : Over X) (x : p.Fiber U)
+  (p : 𝒮 ⥤ Over X) (hp : (IsFiberedInGroupoids p)) (U : Over X) (x : p.Fiber U)
 
 /-- The chosen lift at the tautological object is an isomorphism: it is strongly cartesian over
 the structure morphism of the image of the tautological object under the iterated slice
@@ -146,3 +149,4 @@ end Functor.TwoYoneda
 end CategoryTheory
 
 end
+end Stacks

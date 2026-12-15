@@ -124,66 +124,66 @@ variable {A : Type u} [CommRing A]
 localization of `M` at `Submonoid.powers f`, which is available in the module universe of `M`
 alone because the powers of a single element are a quotient of `ℕ`. -/
 @[ega "I 1.3.1"]
-def locModShrink (f : A) (M : ModuleCat.{w} A) : ModuleCat.{w} A :=
-  Dualizing.smallLocalization (Submonoid.powers f) M
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locModShrink (f : A) (M : ModuleCat.{w} A) : ModuleCat.{w} A :=
+  Stacks.Dualizing.smallLocalization (Submonoid.powers f) M
 
 /-- The localization map `M ⟶ M[1/f]` into the small model. -/
-def locMkShrink (f : A) (M : ModuleCat.{w} A) : M →ₗ[A] locModShrink.{w} f M :=
-  Dualizing.smallLocalizationMk (Submonoid.powers f) M
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink (f : A) (M : ModuleCat.{w} A) : M →ₗ[A] Stacks.Dualizing.PowerTorsionBaseChange.locModShrink.{w} f M :=
+  Stacks.Dualizing.smallLocalizationMk (Submonoid.powers f) M
 
 /-- The map `locMkShrink f M : M → M[1/f]` is a localization of `M` at the powers of `f`. -/
-instance isLocalizedModule_locMkShrink (f : A) (M : ModuleCat.{w} A) :
-    IsLocalizedModule (Submonoid.powers f) (locMkShrink.{w} f M) :=
-  Dualizing.isLocalizedModule_smallLocalizationMk (Submonoid.powers f) M
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.isLocalizedModule_locMkShrink (f : A) (M : ModuleCat.{w} A) :
+    IsLocalizedModule (Submonoid.powers f) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{w} f M) :=
+  Stacks.Dualizing.isLocalizedModule_smallLocalizationMk (Submonoid.powers f) M
 
 /-- **Localization away from `f`, as an endofunctor of `ModuleCat.{w} A` for a module universe
 `w` independent of the ring universe.** It is localization at the submonoid `Submonoid.powers f`,
 which is `Small.{w}` for every `w`. -/
-def locFunctorShrink (f : A) : ModuleCat.{w} A ⥤ ModuleCat.{w} A :=
-  Dualizing.smallLocalizationFunctor (Submonoid.powers f)
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink (f : A) : ModuleCat.{w} A ⥤ ModuleCat.{w} A :=
+  Stacks.Dualizing.smallLocalizationFunctor (Submonoid.powers f)
 
 /-- The localization maps `M ⟶ M[1/f]`, as a natural transformation out of the identity. -/
-def locUnitShrink (f : A) : 𝟭 (ModuleCat.{w} A) ⟶ locFunctorShrink.{w} f :=
-  Dualizing.smallLocalizationUnit (Submonoid.powers f)
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink (f : A) : 𝟭 (ModuleCat.{w} A) ⟶ Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f :=
+  Stacks.Dualizing.smallLocalizationUnit (Submonoid.powers f)
 
 /-- **The unit exhibits `M[1/f]` as the localization of `M` at the powers of `f`.** -/
-lemma isLocalizedModule_locUnitShrink (f : A) (M : ModuleCat.{w} A) :
-    IsLocalizedModule (Submonoid.powers f) ((locUnitShrink.{w} f).app M).hom :=
-  isLocalizedModule_locMkShrink.{w} f M
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.isLocalizedModule_locUnitShrink (f : A) (M : ModuleCat.{w} A) :
+    IsLocalizedModule (Submonoid.powers f) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} f).app M).hom :=
+  Stacks.Dualizing.PowerTorsionBaseChange.isLocalizedModule_locMkShrink.{w} f M
 
 /-- Localization away from `f` is additive. -/
-instance locFunctorShrink_additive (f : A) : (locFunctorShrink.{w} f).Additive :=
-  Dualizing.smallLocalizationFunctor_additive (Submonoid.powers f)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink_additive (f : A) : (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).Additive :=
+  Stacks.Dualizing.smallLocalizationFunctor_additive (Submonoid.powers f)
 
 /-- Localization away from `f` is left exact. -/
-instance locFunctorShrink_preservesFiniteLimits (f : A) :
-    PreservesFiniteLimits (locFunctorShrink.{w} f) :=
-  Dualizing.smallLocalizationFunctor_preservesFiniteLimits (Submonoid.powers f)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink_preservesFiniteLimits (f : A) :
+    PreservesFiniteLimits (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f) :=
+  Stacks.Dualizing.smallLocalizationFunctor_preservesFiniteLimits (Submonoid.powers f)
 
 /-- Localization away from `f` is right exact. -/
-instance locFunctorShrink_preservesFiniteColimits (f : A) :
-    PreservesFiniteColimits (locFunctorShrink.{w} f) :=
-  Dualizing.smallLocalizationFunctor_preservesFiniteColimits (Submonoid.powers f)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink_preservesFiniteColimits (f : A) :
+    PreservesFiniteColimits (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f) :=
+  Stacks.Dualizing.smallLocalizationFunctor_preservesFiniteColimits (Submonoid.powers f)
 
 /-- `f` acts invertibly on `M[1/f]`. -/
-lemma isUnit_algebraMap_locFunctorShrink (f : A) (M : ModuleCat.{w} A) :
-    IsUnit (algebraMap A (Module.End A ((locFunctorShrink.{w} f).obj M)) f) :=
-  IsLocalizedModule.map_units (locMkShrink.{w} f M) ⟨f, Submonoid.mem_powers f⟩
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.isUnit_algebraMap_locFunctorShrink (f : A) (M : ModuleCat.{w} A) :
+    IsUnit (algebraMap A (Module.End A ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).obj M)) f) :=
+  IsLocalizedModule.map_units (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{w} f M) ⟨f, Submonoid.mem_powers f⟩
 
 /-- If `f` acts invertibly on `N`, then `N ⟶ N[1/f]` is an isomorphism. -/
-lemma isIso_locUnitShrink_of_isUnit (f : A) (N : ModuleCat.{w} A)
-    (h : IsUnit (algebraMap A (Module.End A N) f)) : IsIso ((locUnitShrink.{w} f).app N) := by
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.isIso_locUnitShrink_of_isUnit (f : A) (N : ModuleCat.{w} A)
+    (h : IsUnit (algebraMap A (Module.End A N) f)) : IsIso ((Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} f).app N) := by
   have hu : ∀ s : Submonoid.powers f, IsUnit (algebraMap A (Module.End A N) (s : A)) := by
     rintro ⟨s, n, rfl⟩
     simpa only [map_pow] using h.pow n
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    (Dualizing.bijective_smallLocalizationMk (Submonoid.powers f) N hu)
+    (Stacks.Dualizing.bijective_smallLocalizationMk (Submonoid.powers f) N hu)
 
 /-- `M[1/f]` vanishes exactly when every element of `M` is killed by a power of `f`. This is
 `Dualizing.isZero_smallLocalization_iff` with the submonoid unpacked as the powers of `f`. -/
-lemma locFunctorShrink_isZero_iff (f : A) (M : ModuleCat.{w} A) :
-    IsZero ((locFunctorShrink.{w} f).obj M) ↔ ∀ m : M, ∃ n : ℕ, f ^ n • m = 0 :=
-  (Dualizing.isZero_smallLocalization_iff (Submonoid.powers f) M).trans
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink_isZero_iff (f : A) (M : ModuleCat.{w} A) :
+    IsZero ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).obj M) ↔ ∀ m : M, ∃ n : ℕ, f ^ n • m = 0 :=
+  (Stacks.Dualizing.isZero_smallLocalization_iff (Submonoid.powers f) M).trans
     ⟨fun h m => by obtain ⟨⟨_, n, rfl⟩, hr⟩ := h m; exact ⟨n, hr⟩,
       fun h m => by obtain ⟨n, hn⟩ := h m; exact ⟨⟨f ^ n, n, rfl⟩, hn⟩⟩
 
@@ -197,40 +197,40 @@ variable {A : Type u} [CommRing A]
 
 /-- **Derived localization away from `f`, as an endofunctor of `D(A)` for a module universe
 independent of the ring universe.** -/
-def locDerivedShrink (f : A) :
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink (f : A) :
     DerivedCategory (ModuleCat.{w} A) ⥤ DerivedCategory (ModuleCat.{w} A) :=
-  (locFunctorShrink.{w} f).mapDerivedCategory
+  (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).mapDerivedCategory
 
 /-- The derived localization maps, as a natural transformation out of the identity. -/
-def locDerivedUnitShrink (f : A) :
-    𝟭 (DerivedCategory (ModuleCat.{w} A)) ⟶ locDerivedShrink.{w} f :=
-  Coreflection.derivedUnit (locFunctorShrink.{w} f) (locUnitShrink.{w} f)
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedUnitShrink (f : A) :
+    𝟭 (DerivedCategory (ModuleCat.{w} A)) ⟶ Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f :=
+  Stacks.LocalCohomology.derivedUnit (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f) (Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} f)
 
 /-- Derived localization is additive. -/
-instance locDerivedShrink_additive (f : A) : (locDerivedShrink.{w} f).Additive :=
-  inferInstanceAs ((locFunctorShrink.{w} f).mapDerivedCategory.Additive)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink_additive (f : A) : (Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f).Additive :=
+  inferInstanceAs ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).mapDerivedCategory.Additive)
 
 /-- Derived localization commutes with the shift. -/
-instance locDerivedShrink_commShift (f : A) : (locDerivedShrink.{w} f).CommShift ℤ :=
-  inferInstanceAs ((locFunctorShrink.{w} f).mapDerivedCategory.CommShift ℤ)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink_commShift (f : A) : (Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f).CommShift ℤ :=
+  inferInstanceAs ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).mapDerivedCategory.CommShift ℤ)
 
 /-- Derived localization is triangulated. -/
-instance locDerivedShrink_isTriangulated (f : A) : (locDerivedShrink.{w} f).IsTriangulated :=
-  inferInstanceAs ((locFunctorShrink.{w} f).mapDerivedCategory.IsTriangulated)
+instance _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink_isTriangulated (f : A) : (Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f).IsTriangulated :=
+  inferInstanceAs ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f).mapDerivedCategory.IsTriangulated)
 
 /-- Derived localization is idempotent: the unit is invertible on its image. -/
-lemma isIso_locDerivedUnitShrink_locDerivedShrink (f : A)
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.isIso_locDerivedUnitShrink_locDerivedShrink (f : A)
     (X : DerivedCategory (ModuleCat.{w} A)) :
-    IsIso ((locDerivedUnitShrink.{w} f).app ((locDerivedShrink.{w} f).obj X)) :=
-  Coreflection.derivedUnit_obj_isIso (locFunctorShrink.{w} f) (locUnitShrink.{w} f)
-    (fun M => Dualizing.isIso_smallLocalizationUnit_app_obj (Submonoid.powers f) M) X
+    IsIso ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedUnitShrink.{w} f).app ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f).obj X)) :=
+  Stacks.LocalCohomology.derivedUnit_obj_isIso (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f) (Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} f)
+    (fun M => Stacks.Dualizing.isIso_smallLocalizationUnit_app_obj (Submonoid.powers f) M) X
 
 /-- Derived localization inverts its own unit. -/
-lemma isIso_locDerivedShrink_map_locDerivedUnitShrink (f : A)
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.isIso_locDerivedShrink_map_locDerivedUnitShrink (f : A)
     (X : DerivedCategory (ModuleCat.{w} A)) :
-    IsIso ((locDerivedShrink.{w} f).map ((locDerivedUnitShrink.{w} f).app X)) :=
-  Coreflection.derivedUnit_map_isIso (locFunctorShrink.{w} f) (locUnitShrink.{w} f)
-    (fun M => Dualizing.isIso_smallLocalizationFunctor_map_smallLocalizationUnit_app
+    IsIso ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} f).map ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedUnitShrink.{w} f).app X)) :=
+  Stacks.LocalCohomology.derivedUnit_map_isIso (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} f) (Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} f)
+    (fun M => Stacks.Dualizing.isIso_smallLocalizationFunctor_map_smallLocalizationUnit_app
       (Submonoid.powers f) M) X
 
 end DerivedLocalization
@@ -249,54 +249,54 @@ variable {A : Type u} [CommRing A]
 /-- **The small model agrees with the localization functor of
 `StacksFrontier.RingTheory.Dualizing.Ext` at the pinned universe**, naturally in the module: both
 exhibit the module's localization at the powers of `f`. -/
-def locFunctorShrinkIso (f : A) : locFunctorShrink.{max v u} f ≅ locFunctor.{v} f := by
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrinkIso (f : A) : Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrink.{max v u} f ≅ Stacks.Dualizing.PowerTorsionBaseChange.locFunctor.{v} f := by
   letI inst (M : ModuleCat.{max v u} A) :
-      IsLocalizedModule (Submonoid.powers f) ((locUnit.{v} f).app M).hom :=
-    isLocalizedModule_locUnit f M
+      IsLocalizedModule (Submonoid.powers f) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M).hom :=
+    Stacks.Dualizing.PowerTorsionBaseChange.isLocalizedModule_locUnit f M
   refine NatIso.ofComponents (fun M =>
     (IsLocalizedModule.linearEquiv (Submonoid.powers f)
-      (locMkShrink.{max v u} f M) ((locUnit.{v} f).app M).hom).toModuleIso) ?_
+      (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M).hom).toModuleIso) ?_
   intro M N φ
   apply ModuleCat.hom_ext
-  apply IsLocalizedModule.ext (Submonoid.powers f) (locMkShrink.{max v u} f M)
-    (IsLocalizedModule.map_units ((locUnit.{v} f).app N).hom)
+  apply IsLocalizedModule.ext (Submonoid.powers f) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M)
+    (IsLocalizedModule.map_units ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app N).hom)
   ext x
   change (IsLocalizedModule.linearEquiv (Submonoid.powers f)
-      (locMkShrink.{max v u} f N) ((locUnit.{v} f).app N).hom)
-        ((IsLocalizedModule.map (Submonoid.powers f) (locMkShrink.{max v u} f M)
-          (locMkShrink.{max v u} f N) φ.hom) (locMkShrink.{max v u} f M x)) =
-    ((locFunctor.{v} f).map φ).hom
-      ((IsLocalizedModule.linearEquiv (Submonoid.powers f) (locMkShrink.{max v u} f M)
-        ((locUnit.{v} f).app M).hom) (locMkShrink.{max v u} f M x))
+      (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f N) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app N).hom)
+        ((IsLocalizedModule.map (Submonoid.powers f) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M)
+          (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f N) φ.hom) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M x)) =
+    ((Stacks.Dualizing.PowerTorsionBaseChange.locFunctor.{v} f).map φ).hom
+      ((IsLocalizedModule.linearEquiv (Submonoid.powers f) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M)
+        ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M).hom) (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M x))
   rw [IsLocalizedModule.map_apply, IsLocalizedModule.linearEquiv_apply,
     IsLocalizedModule.linearEquiv_apply]
   exact congrFun (congrArg DFunLike.coe
-    (congrArg ModuleCat.Hom.hom ((locUnit.{v} f).naturality φ).symm)) x
+    (congrArg ModuleCat.Hom.hom ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).naturality φ).symm)) x
 
 /-- The comparison carries the unit of the small model to the unit of
 `Dualizing.PowerTorsionBaseChange.locFunctor`. -/
-lemma locUnitShrink_comp_locFunctorShrinkIso (f : A) (M : ModuleCat.{max v u} A) :
-    (locUnitShrink.{max v u} f).app M ≫ (locFunctorShrinkIso f).hom.app M
-      = (locUnit.{v} f).app M := by
-  have : IsLocalizedModule (Submonoid.powers f) ((locUnit.{v} f).app M).hom :=
-    isLocalizedModule_locUnit f M
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink_comp_locFunctorShrinkIso (f : A) (M : ModuleCat.{max v u} A) :
+    (Stacks.Dualizing.PowerTorsionBaseChange.locUnitShrink.{max v u} f).app M ≫ (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrinkIso f).hom.app M
+      = (Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M := by
+  have : IsLocalizedModule (Submonoid.powers f) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M).hom :=
+    Stacks.Dualizing.PowerTorsionBaseChange.isLocalizedModule_locUnit f M
   apply ModuleCat.hom_ext
   ext x
   exact IsLocalizedModule.linearEquiv_apply (Submonoid.powers f)
-    (locMkShrink.{max v u} f M) ((locUnit.{v} f).app M).hom x
+    (Stacks.Dualizing.PowerTorsionBaseChange.locMkShrink.{max v u} f M) ((Stacks.Dualizing.PowerTorsionBaseChange.locUnit.{v} f).app M).hom x
 
 /-- **The derived small model agrees with `Dualizing.PowerTorsionBaseChange.locDerived` at the
 pinned universe.** -/
-def locDerivedShrinkIso (f : A) : locDerivedShrink.{max v u} f ≅ locDerived.{v} f :=
-  Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ (locFunctorShrinkIso f)
+def _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrinkIso (f : A) : Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{max v u} f ≅ Stacks.Dualizing.PowerTorsionBaseChange.locDerived.{v} f :=
+  Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ (Stacks.Dualizing.PowerTorsionBaseChange.locFunctorShrinkIso f)
 
 /-- The hypothesis of `Stacks.LocalCohomology.subsingleton_hom_singleFunctor_directSum` may be
 checked with either functor: at the pinned universe the two derived localizations vanish
 together. -/
-lemma locDerivedShrink_isZero_iff_locDerived_isZero (f : A)
+lemma _root_.Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink_isZero_iff_locDerived_isZero (f : A)
     (X : DerivedCategory (ModuleCat.{max v u} A)) :
-    IsZero ((locDerivedShrink.{max v u} f).obj X) ↔ IsZero ((locDerived.{v} f).obj X) :=
-  ((locDerivedShrinkIso f).app X).isZero_iff
+    IsZero ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrink.{max v u} f).obj X) ↔ IsZero ((Stacks.Dualizing.PowerTorsionBaseChange.locDerived.{v} f).obj X) :=
+  ((Stacks.Dualizing.PowerTorsionBaseChange.locDerivedShrinkIso f).app X).isZero_iff
 
 end Comparison
 
@@ -306,7 +306,7 @@ end Dualizing.PowerTorsionBaseChange
 
 namespace Stacks.LocalCohomology
 
-open Dualizing.PowerTorsionBaseChange
+open _root_.Dualizing.PowerTorsionBaseChange
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -318,21 +318,21 @@ the ring universe.** If `g` acts invertibly on the `A`-module `N` and the derive
 `Stacks.LocalCohomology.subsingleton_hom_singleFunctor_of_isUnit_smul` with the constraint
 `ModuleCat.{max v u}` removed. -/
 theorem subsingleton_hom_singleFunctorShrink_of_isUnit_smul (g : A)
-    (W : DerivedCategory (ModuleCat.{w} A)) (hW : IsZero ((locDerivedShrink.{w} g).obj W))
+    (W : DerivedCategory (ModuleCat.{w} A)) (hW : IsZero ((Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} g).obj W))
     (N : ModuleCat.{w} A) (hN : IsUnit (algebraMap A (Module.End A N) g)) (q : ℤ) :
     Subsingleton (W ⟶ (DerivedCategory.singleFunctor (ModuleCat.{w} A) q).obj N) := by
-  have hloc : IsIso ((locDerivedUnitShrink.{w} g).app
+  have hloc : IsIso ((Dualizing.PowerTorsionBaseChange.locDerivedUnitShrink.{w} g).app
       ((DerivedCategory.singleFunctor (ModuleCat.{w} A) q).obj N)) :=
-    isIso_derivedUnit_app_singleFunctor (locFunctorShrink.{w} g) (locUnitShrink.{w} g) N q
-      (isIso_locUnitShrink_of_isUnit.{w} g N hN)
+    isIso_derivedUnit_app_singleFunctor (Dualizing.PowerTorsionBaseChange.locFunctorShrink.{w} g) (Dualizing.PowerTorsionBaseChange.locUnitShrink.{w} g) N q
+      (Dualizing.PowerTorsionBaseChange.isIso_locUnitShrink_of_isUnit.{w} g N hN)
   exact subsingleton_of_forall_eq 0 fun u =>
-    hom_eq_zero_of_isLocal (locDerivedShrink.{w} g) (locDerivedUnitShrink.{w} g) hW hloc u
+    Dualizing.PowerTorsionBaseChange.hom_eq_zero_of_isLocal (Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} g) (Dualizing.PowerTorsionBaseChange.locDerivedUnitShrink.{w} g) hW hloc u
 
 /-- The same conclusion for a finite direct sum of modules, each carrying its own element acting
 invertibly on it, in a module universe independent of the ring universe. -/
 theorem subsingleton_hom_singleFunctorShrink_directSum {ι : Type} [Finite ι] (g : ι → A)
     (N : ι → ModuleCat.{w} A) (W : DerivedCategory (ModuleCat.{w} A))
-    (hW : ∀ j, IsZero ((locDerivedShrink.{w} (g j)).obj W))
+    (hW : ∀ j, IsZero ((Dualizing.PowerTorsionBaseChange.locDerivedShrink.{w} (g j)).obj W))
     (hN : ∀ j, IsUnit (algebraMap A (Module.End A (N j)) (g j))) (q : ℤ) :
     Subsingleton (W ⟶ (DerivedCategory.singleFunctor (ModuleCat.{w} A) q).obj
       (ModuleCat.of A (DirectSum ι (fun j => (N j : Type w))))) := by

@@ -33,17 +33,19 @@ quasi-coherent over `f_* 𝒪_Y` exactly when it is quasi-coherent over `𝒪_X`
 * [Stacks Project, Tag 0AX2](https://stacks.math.columbia.edu/tag/0AX2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.AffineQcohPushforward
 open Stacks.AlgebraicGeometry.DerivedAffinePushforward
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y X : Scheme.{u}} (f : Y ⟶ X)
+variable {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
   [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
   [HasDerivedCategory.{w} (SheafOfModules.{u} (pushforwardRing f.base Y.ringCatSheaf))]
 
@@ -58,13 +60,13 @@ theorem isBoundedBelow_of_isBoundedBelow_scalarRestriction
   refine ⟨n₀, fun n hn ↦ ?_⟩
   refine Stacks.SheafOfModules.ChangeOfRings.isZero_of_isZero_restrictScalars
     f.toRingCatSheafHom ?_
-  exact (hn₀ n hn).of_iso (((scalarRestriction f).mapDerivedCategoryHomologyIso n).app G).symm
+  exact (hn₀ n hn).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (scalarRestriction f) n)).app G).symm
 
 /-- Quasi-coherence of the cohomology sheaves descends through restriction of scalars, for an
 affine morphism `f`: if the cohomology sheaves of the scalar restriction to `𝒪_X` of an object
 `G` of `D(f_* 𝒪_Y)` are quasi-coherent over `𝒪_X`, then the cohomology sheaves of `G` are
 quasi-coherent over `f_* 𝒪_Y`. -/
-theorem derivedCategoryB_of_derivedCategoryB_scalarRestriction [IsAffineHom f]
+theorem derivedCategoryB_of_derivedCategoryB_scalarRestriction [AlgebraicGeometry.IsAffineHom f]
     (G : DerivedCategory (SheafOfModules.{u} (pushforwardRing f.base Y.ringCatSheaf)))
     (hG : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       ((scalarRestriction f).mapDerivedCategory.obj G)) :
@@ -72,13 +74,13 @@ theorem derivedCategoryB_of_derivedCategoryB_scalarRestriction [IsAffineHom f]
       (SheafOfModules.isQuasicoherent (pushforwardRing f.base Y.ringCatSheaf)) G := fun n ↦
   (Stacks.AlgebraicGeometry.QcohLimits.affine_isQuasicoherent_restrictScalars_iff f _).1
     ((SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-      (((scalarRestriction f).mapDerivedCategoryHomologyIso n).app G) (hG n))
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (scalarRestriction f) n)).app G) (hG n))
 
 /-- `D⁺_QCoh(f_* 𝒪_Y)` is detected by restriction of scalars: for an affine morphism
 `f : Y ⟶ X`, an object of `D(f_* 𝒪_Y)` whose scalar restriction to `𝒪_X` is bounded below with
 quasi-coherent cohomology sheaves is itself bounded below with cohomology sheaves that are
 quasi-coherent over `f_* 𝒪_Y`. -/
-theorem derivedCategoryBPlus_of_derivedCategoryBPlus_scalarRestriction [IsAffineHom f]
+theorem derivedCategoryBPlus_of_derivedCategoryBPlus_scalarRestriction [AlgebraicGeometry.IsAffineHom f]
     (G : DerivedCategory (SheafOfModules.{u} (pushforwardRing f.base Y.ringCatSheaf)))
     (hG : DerivedCategoryB.derivedCategoryBPlus
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)
@@ -91,3 +93,4 @@ theorem derivedCategoryBPlus_of_derivedCategoryBPlus_scalarRestriction [IsAffine
 end AlgebraicGeometry
 
 end
+end Stacks

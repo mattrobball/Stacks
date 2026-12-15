@@ -47,15 +47,17 @@ As the source's proof says, (1) and (2) agree by Definition 0GCP, and the equiva
 * [Stacks Project, Tag 0GCQ](https://stacks.math.columbia.edu/tag/0GCQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The canonical map to the completion of an étale algebra is rig-smooth**: for an étale
 `c : A → A₁` out of a Noetherian adic ring whose completion `(A₁)^` over `A` is Noetherian adic,
@@ -122,3 +124,4 @@ theorem isRigSmooth_tfae_of_isLocallyNoetherian {X Y : FppfSheaf B S hS} (f : X 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

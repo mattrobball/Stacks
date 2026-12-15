@@ -121,13 +121,13 @@ private theorem idealPowerMultiple_stalk_smul_pow_eq_zero
     {X : Scheme.{u}} (I : X.IdealSheafData) (G : X.Modules) (c : ℕ)
     (hG : _root_.Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple I c G = ⊥) (x : X)
     {r : X.presheaf.stalk x}
-    (hr : r ∈ IdealSheafData.stalk I x)
+    (hr : r ∈ AlgebraicGeometry.IdealSheafData.stalk I x)
     (m : (stalkModuleFunctor x).obj G) : r ^ c • m = 0 := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let Ua : X.affineOpens := ⟨U, hU⟩
   have hxU' : x ∈ (Ua : X.Opens) := hxU
-  rw [IdealSheafData.stalk_eq_map_germ I x Ua hxU'] at hr
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x Ua hxU'] at hr
   let : Algebra Γ(X, (Ua : X.Opens)) (X.presheaf.stalk x) :=
     (X.presheaf.germ (Ua : X.Opens) x hxU').hom.toAlgebra
   let : IsLocalization.AtPrime (X.presheaf.stalk x)
@@ -193,8 +193,8 @@ private theorem idealPowerMultiple_stalk_smul_pow_eq_zero
         (G.presheaf.stalk x) := by
       change Module (TopCat.Presheaf.stalk (C := RingCat.{u})
         X.ringCatSheaf.obj x)
-        ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj G)
-      exact ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj G).isModule
+        ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj G)
+      exact ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj G).isModule
     change (SemilinearStalk.commStalkIso X.presheaf x).inv.hom
       ((X.presheaf.germ (V : X.Opens) x hxV').hom rV ^ c) •
       G.presheaf.germ (V : X.Opens) x hxV' sV = _
@@ -238,18 +238,18 @@ private theorem stalkIdeal_eq_map_base
       ((S.U.ι.stalkMap y).hom.comp
         (((S.X.presheaf.germ ⊤ x (Set.mem_univ x)).hom).comp
           (Scheme.ΓSpecIso (.of S.A)).inv.hom))
-    IdealSheafData.stalk (idealOnOpen S) y = S.I.map f := by
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y = S.I.map f := by
   classical
   dsimp only
   let x := S.U.ι.base y
   let T : S.X.IdealSheafData := Scheme.IdealSheafData.ofIdealTop
     (S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom)
-  have hstalk := IdealSheafData.stalk_comap T S.U.ι y
+  have hstalk := AlgebraicGeometry.IdealSheafData.stalk_comap T S.U.ι y
   have hT : T.ideal ⟨⊤, isAffineOpen_top S.X⟩ =
       S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom := by
     simp [T, Scheme.IdealSheafData.ofIdealTop]
-  change IdealSheafData.stalk (T.comap S.U.ι) y = _
-  rw [hstalk, IdealSheafData.stalk_eq_map_germ T x
+  change AlgebraicGeometry.IdealSheafData.stalk (T.comap S.U.ι) y = _
+  rw [hstalk, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ T x
     ⟨⊤, isAffineOpen_top S.X⟩ (Set.mem_univ x), hT, Ideal.map_map, Ideal.map_map]
   congr 1
 
@@ -269,7 +269,7 @@ private theorem completedLocal_cohomologicalDimension_le
   classical
   let x := S.U.ι.base y
   let R₀ := S.U.toScheme.presheaf.stalk y
-  let J₀ := IdealSheafData.stalk (idealOnOpen S) y
+  let J₀ := AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y
   let R := completedLocalRing (idealOnOpen S) y
   let J := completedLocalIdeal (idealOnOpen S) y
   let f : S.A →+* R₀ :=
@@ -293,7 +293,7 @@ private theorem stalkIdeal_le_maximal
     (S : AlgebraizationSituation.{u})
     (y : S.U.toScheme) (z : S.Y)
     (hyz : S.U.ι.base y = S.Yι.base z) :
-    IdealSheafData.stalk (idealOnOpen S) y ≤
+    AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤
       IsLocalRing.maximalIdeal (S.U.toScheme.presheaf.stalk y) := by
   classical
   let x := S.U.ι.base y
@@ -615,11 +615,11 @@ private theorem adicCompletion_smul_eq_zero
 
 /-- The open subscheme `U` of an algebraization situation is a Noetherian scheme. -/
 private theorem isNoetherian_toScheme (S : AlgebraizationSituation.{u}) :
-    IsNoetherian S.U.toScheme := by
+    AlgebraicGeometry.IsNoetherian S.U.toScheme := by
   let : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   let : CompactSpace S.U := isCompact_iff_compactSpace.mp
     (TopologicalSpace.NoetherianSpace.isCompact (S.U : Set S.X))
-  exact (isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
 
 /-- At a point of `U ∩ Y` the completed local ring is local, its maximal ideal is the completed
 one, and the completed ideal lies inside it. -/
@@ -632,7 +632,7 @@ private theorem completedLocalRing_isLocal_and_ideal_le
         completedLocalIdeal (idealOnOpen S) y ≤
           maximalIdeal (completedLocalRing (idealOnOpen S) y) := by
   let : IsNoetherianRing (completedLocalRing (idealOnOpen S) y) :=
-    AdicCompletion.isNoetherianRing (IdealSheafData.stalk (idealOnOpen S) y)
+    AdicCompletion.isNoetherianRing (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
   let : IsLocalRing (completedLocalRing (idealOnOpen S) y) :=
     isLocalRing_adicCompletion_of_le_maximalIdeal _ (stalkIdeal_le_maximal S y z hyz)
   have hm : completedMaximalIdeal (idealOnOpen S) y =
@@ -640,7 +640,7 @@ private theorem completedLocalRing_isLocal_and_ideal_le
     IsLocalRing.eq_maximalIdeal (AdicCompletion.isMaximal_map_of_le _ _
       (stalkIdeal_le_maximal S y z hyz) (Ideal.fg_of_isNoetherianRing _))
   refine ⟨inferInstance, hm, ?_⟩
-  change (IdealSheafData.stalk (idealOnOpen S) y).map _ ≤ _
+  change (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y).map _ ≤ _
   rw [← hm]
   exact Ideal.map_mono (stalkIdeal_le_maximal S y z hyz)
 
@@ -697,7 +697,7 @@ public theorem satisfiesDepthInequalities_of_annihilated
   obtain ⟨c, hc⟩ := hF
   intro y z hy p hp
   have := isNoetherian_toScheme S
-  have hnot : ¬ IdealSheafData.stalk (idealOnOpen S) y ≤
+  have hnot : ¬ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ≤
       p.asIdeal.comap (algebraMap (S.U.toScheme.presheaf.stalk y)
         (completedLocalRing (idealOnOpen S) y)) := by
     simpa only [completedLocalIdeal, Ideal.map_le_iff_le_comap] using hp
@@ -714,7 +714,7 @@ public theorem satisfiesDepthInequalities_of_annihilated
       (algebraMap (S.U.toScheme.presheaf.stalk y)
         (completedLocalRing (idealOnOpen S) y) r) ^ c • t = 0 := by
     rw [← map_pow, IsScalarTower.algebraMap_smul]
-    exact adicCompletion_smul_eq_zero (IdealSheafData.stalk (idealOnOpen S) y) hkill t
+    exact adicCompletion_smul_eq_zero (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y) hkill t
   have hzero (t : LocalizedModule p.asIdeal.primeCompl
       (completedStalk (idealOnOpen S) F y)) : t = 0 := by
     apply LocalizedModule.eq_zero_of_smul_eq_zero
@@ -795,7 +795,7 @@ private theorem depthInequalities_implies_bootstrap
   classical
   intro hF y z hyz hδ
   let R₀ := S.U.toScheme.presheaf.stalk y
-  let I₀ := IdealSheafData.stalk (idealOnOpen S) y
+  let I₀ := AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y
   let R := completedLocalRing (idealOnOpen S) y
   let J := completedLocalIdeal (idealOnOpen S) y
   let M := completedStalk (idealOnOpen S) F y
@@ -1054,7 +1054,7 @@ public theorem satisfiesDepthInequalities_iff_bootstrapSituation
   · exact depthInequalities_implies_bootstrap S F s d hcd hdual
   · intro hB y z hyz p hp
     let R₀ := S.U.toScheme.presheaf.stalk y
-    let I₀ := IdealSheafData.stalk (idealOnOpen S) y
+    let I₀ := AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y
     let R := completedLocalRing (idealOnOpen S) y
     let J := completedLocalIdeal (idealOnOpen S) y
     let M := completedStalk (idealOnOpen S) F y
@@ -1293,7 +1293,7 @@ public theorem satisfiesDepthInequalities_of_strict
   classical
   intro y z hy p hp
   let R₀ := S.U.toScheme.presheaf.stalk y
-  let I₀ := IdealSheafData.stalk (idealOnOpen S) y
+  let I₀ := AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y
   let R := completedLocalRing (idealOnOpen S) y
   let J := completedLocalIdeal (idealOnOpen S) y
   let m : Ideal R := completedMaximalIdeal (idealOnOpen S) y

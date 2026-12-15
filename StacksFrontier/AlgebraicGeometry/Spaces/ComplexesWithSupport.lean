@@ -131,17 +131,19 @@ identification of its essential image cannot be assembled here.
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étale charts with no points -/
 
@@ -159,13 +161,13 @@ theorem SmallEtale.bot_mem_topology (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     · have := hE'
       simp only [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff,
         PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_empty, Presieve.map_bot,
-        Scheme.fppfPrecoverage]
-      exact Scheme.bot_mem_precoverage (@Flat ⊓ @LocallyOfFinitePresentation) _
+        AlgebraicGeometry.Scheme.fppfPrecoverage]
+      exact AlgebraicGeometry.Scheme.bot_mem_precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) _
     · simp
     · have := hE'
       simp only [AlgebraicGeometry.IsEtaleCovering, PreZeroHypercover.presieve₀_map,
-        PreZeroHypercover.presieve₀_empty, Presieve.map_bot, Scheme.etalePrecoverage]
-      exact Scheme.bot_mem_precoverage (P := @Etale) _
+        PreZeroHypercover.presieve₀_empty, Presieve.map_bot, AlgebraicGeometry.Scheme.etalePrecoverage]
+      exact AlgebraicGeometry.Scheme.bot_mem_precoverage (P := @AlgebraicGeometry.Etale) _
   simpa using (SmallEtale.precoverage B S hS F).generate_mem_toGrothendieck hbotPre
 
 /-- A section of an abelian sheaf on the small étale site over an étale chart with no points
@@ -468,19 +470,19 @@ theorem exists_geometricPoint_map_eq_of_mem_range (i : Z ⟶ X)
           yoneda.obj (FieldValuedPoint.siteObject B S hS X.obj
             (FieldValuedPoint.map B S hS Z.obj i.hom p)) ⟶ Z.obj)) (yoneda.map h) hsq
     have hsrc : Nonempty ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
-      ⟨(default : Spec (CommRingCat.of r.carrier))⟩
+      ⟨(default : AlgebraicGeometry.Spec (CommRingCat.of r.carrier))⟩
     exact ⟨(BigFppfOver.toScheme B S hS).map (yoneda.preimage hlift) hsrc.some⟩
   have hci : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) := hi.property_snd g
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of x.val.carrier)))
-  have hred : IsReduced ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) :=
-    inferInstanceAs (IsReduced (Spec (CommRingCat.of x.val.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of x.val.carrier)))
+  have hred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of x.val.carrier)))
   have hsurj : AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) :=
     ⟨fun y ↦ ⟨hne.some, Subsingleton.elim _ _⟩⟩
   have hiso : IsIso ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have : (BigFppfOver.toScheme B S hS).ReflectsIsomorphisms := inferInstance
   have : IsIso (hi.rep.snd g) :=
     isIso_of_reflects_iso (hi.rep.snd g) (BigFppfOver.toScheme B S hS)
@@ -693,7 +695,7 @@ universe `u` the general instances of `AlgebraicGeometry.Space.SmallEtale` alrea
 an instance tying the coefficients to `max (u + 1) v` hides them. -/
 theorem smallEtale_hasSheafify_addCommGrpCat (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HasSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{max (u + 1) v} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) v, u, u + 1}
     (SmallEtale.topology B S hS F)
 
 variable (Y : AlgebraicSpaces B S hS)
@@ -761,3 +763,4 @@ theorem cohomologySupportedOn_of_essImage_homology (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

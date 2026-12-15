@@ -57,9 +57,10 @@ instance resolution, which works at reducible transparency. The witness is there
 * [Stacks Project, Tag 0BK0](https://stacks.math.columbia.edu/tag/0BK0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme Scheme.Modules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Scheme Scheme.Modules
 
 universe u
 
@@ -114,7 +115,7 @@ attached to a finite `A`-module `M`. -/
 @[stacks 0BK0 "(1)", ega "I 1.5.1" "(a) => (c)"]
 theorem exists_finiteModule_tilde_restrict_zeroLocusCompl {A : CommRingCat.{u}}
     [IsNoetherianRing A] (I : Ideal A) (F : (zeroLocusCompl I).toScheme.Modules)
-    [F.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent F)] :
     ∃ M : ModuleCat.{u} A, Module.Finite A M ∧
       Nonempty ((tilde M).restrict (zeroLocusCompl I).ι ≅ F) := by
   obtain ⟨hqc, hft⟩ :=
@@ -126,3 +127,4 @@ theorem exists_finiteModule_tilde_restrict_zeroLocusCompl {A : CommRingCat.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

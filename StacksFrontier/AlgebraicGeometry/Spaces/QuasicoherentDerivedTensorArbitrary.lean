@@ -64,6 +64,7 @@ complex `L'`, the K-flat comparison of the derived tensor product identifies `K 
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_chartSlice
 attribute [local instance] AlgebraicGeometry.Space.hasWeakSheafify_chartSlice
 attribute [local instance] AlgebraicGeometry.Space.isCocontinuous_chartSchemeIdentification_functor
@@ -81,13 +82,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The slice of `X_étale` at an étale chart -/
 
@@ -112,14 +114,14 @@ quasi-coherent cohomology sheaves, has quasi-coherent cohomology sheaves. -/
 theorem isQuasicoherentOnSite_homology_tensorComplex_chart
     (P L : CochainComplex (RingedSite.Modules.{u + 1, u, u} (chartSlice B S hS U W)) ℤ)
     (hP : Stacks.SheafOfModules.IsKFlat (chartSlice B S hS U W).O P)
-    (hPq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      P).IsQuasicoherentOnSite)
-    (hLq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      L).IsQuasicoherentOnSite)
+    (hPq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      P)))
+    (hLq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      L)))
     (n : ℤ) :
-    ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+    (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
       (((Stacks.SheafOfModules.Tensor.tensorComplex (chartSlice B S hS U W).O).obj P).obj
-        L)).IsQuasicoherentOnSite :=
+        L))) :=
   have : HasSheafify ((smallEtaleRingedSite B S hS U.obj U.property).over W).J AddCommGrpCat.{u} :=
     hasSheafify_chartSlice B S hS U W
   have : ((smallEtaleRingedSite B S hS U.obj U.property).over W).J.WEqualsLocallyBijective
@@ -175,14 +177,14 @@ slice the assertion is
 theorem isQuasicoherentOnSite_homology_tensorComplex
     (P L : CochainComplex (Modules.{u, u} B S hS U.obj U.property) ℤ)
     (hP : Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS U.obj U.property).O P)
-    (hPq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      P).IsQuasicoherentOnSite)
-    (hLq : ∀ n : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
-      L).IsQuasicoherentOnSite)
+    (hPq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      P)))
+    (hLq : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+      L)))
     (n : ℤ) :
-    ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
+    (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).obj
       (((Stacks.SheafOfModules.Tensor.tensorComplex
-        (smallEtaleRingedSite B S hS U.obj U.property).O).obj P).obj L)).IsQuasicoherentOnSite := by
+        (smallEtaleRingedSite B S hS U.obj U.property).O).obj P).obj L))) := by
   refine (isQuasicoherentOnSite_iff_forall_over B S hS U.obj U.property _).2 fun W => ?_
   let X := smallEtaleRingedSite B S hS U.obj U.property
   have hres : ∀ (M : CochainComplex (Modules.{u, u} B S hS U.obj U.property) ℤ) (m : ℤ),
@@ -193,10 +195,10 @@ theorem isQuasicoherentOnSite_homology_tensorComplex
     ((StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso
       (restriction X W) m).app M).symm
   have hq : ∀ (M : CochainComplex (Modules.{u, u} B S hS U.obj U.property) ℤ),
-      (∀ m : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
-        M).IsQuasicoherentOnSite) →
-      ∀ m : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
-        ((restrictionComplex X W).obj M)).IsQuasicoherentOnSite := fun M hM m =>
+      (∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
+        M))) →
+      ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
+        ((restrictionComplex X W).obj M))) := fun M hM m =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso (hres M m)
       (Stacks.SheafOfModules.isQuasicoherent_over _ (hM m) W)
   have key := isQuasicoherentOnSite_homology_tensorComplex_chart B S hS U W
@@ -251,8 +253,8 @@ theorem derivedQuasicoherent_derivedTensor
   have hq : ∀ (M : CochainComplex (RingedSite.Modules.{u + 1, u, u}
         (smallEtaleRingedSite B S hS F hF)) ℤ)
       (E : QuasicoherentDerivedCategory.{u, u} B S hS F hF), (DerivedCategory.Q.obj M ≅ E.obj) →
-      ∀ m : ℤ, ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
-        M).IsQuasicoherentOnSite := fun M E e m =>
+      ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) m).obj
+        M)) := fun M E e m =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctor _ m).mapIso e.symm ≪≫
         (DerivedCategory.homologyFunctorFactors _ m).app M) (E.property m)
@@ -281,3 +283,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -47,7 +47,7 @@ instance.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -77,11 +77,11 @@ theorem hasTorAmplitude_single_restrictModules (X : RingedSpace.{u, u}) (U : Ope
     (h : HasTorAmplitude X ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj M) a b) :
     HasTorAmplitude (X.restrict U.isOpenEmbedding)
       ((DerivedCategory.singleFunctor (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) 0).obj
-        ((restrictModules.{u, u} X U).obj M)) a b :=
+        ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).obj M)) a b :=
   hasTorAmplitude_of_retract (X := X.restrict U.isOpenEmbedding) a b
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv_hom_id
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv_hom_id
     (hasTorAmplitude_restrictModules U _ a b hab h)
 
 /-- If `(ℳ|_U)[0]` has Tor amplitude in `[a, b]`, then so does the derived restriction of `ℳ[0]`
@@ -90,14 +90,14 @@ theorem hasTorAmplitude_derivedRestrictModules_single (X : RingedSpace.{u, u})
     (U : Opens X.carrier) (M : OXMod.{u, u} X) (a b : ℤ)
     (h : HasTorAmplitude (X.restrict U.isOpenEmbedding)
       ((DerivedCategory.singleFunctor (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) 0).obj
-        ((restrictModules.{u, u} X U).obj M)) a b) :
+        ((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).obj M)) a b) :
     HasTorAmplitude (X.restrict U.isOpenEmbedding)
-      ((derivedRestrictModules X U).obj
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X U).obj
         ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj M)) a b :=
   hasTorAmplitude_of_retract (X := X.restrict U.isOpenEmbedding) a b
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv
-    (((restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom_inv_id h
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).inv
+    (((AlgebraicGeometry.RingedSpace.restrictModules.{u, u} X U).mapDerivedCategorySingleFunctor 0).app M).hom_inv_id h
 
 /-- **Tor amplitude in `[a, b]` is local on an open covering of a scheme.** If the restriction of
 an object of `D(𝒪_Z)` along the open immersion of each member of an open covering of `Z` has Tor
@@ -111,9 +111,9 @@ theorem hasTorAmplitude_of_iSup_eq_top_restrictFunctor (Z : Scheme.{u})
   hasTorAmplitude_of_iSup_eq_top Z.toRingedSpace E a b V hV fun i =>
     hasTorAmplitude_of_retract
       (X := Z.toRingedSpace.restrict (V i).isOpenEmbedding) a b
-      ((derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).hom
-      ((derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).inv
-      ((derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).hom_inv_id (h i)
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).hom
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).inv
+      ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor Z (V i)).app E).hom_inv_id (h i)
 
 end Stacks.Cohomology.TorAmplitude
 
@@ -125,30 +125,30 @@ open Stacks.Cohomology.TorAmplitude
 bound from the source.** Let `f : ℳ ⟶ 𝒩` be an epimorphism of modules on a scheme `Y` with `𝒩`
 finite locally free, and suppose `ℳ[0]` has Tor amplitude in `[a, b]` with `a ≤ b`. Then
 `(ker f)[0]` has Tor amplitude in `[a, b]`. -/
-theorem hasTorAmplitude_single_kernel_of_isFiniteLocallyFree {Y : Scheme.{u}} {M N : Y.Modules}
-    (f : M ⟶ N) [Epi f] [SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] (a b : ℤ) (hab : a ≤ b)
+theorem _root_.Stacks.AlgebraicGeometry.hasTorAmplitude_single_kernel_of_isFiniteLocallyFree {Y : Scheme.{u}} {M N : Y.Modules}
+    (f : M ⟶ N) [Epi f] [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N] (a b : ℤ) (hab : a ≤ b)
     (h : HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj M) a b) :
     HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y.toRingedSpace) 0).obj (kernel f)) a b := by
   classical
-  choose V hyV hsplit using fun y : Y => exists_isSplitEpi_restrictFunctor_map f y
+  choose V hyV hsplit using fun y : Y => Stacks.AlgebraicGeometry.exists_isSplitEpi_restrictFunctor_map f y
   refine hasTorAmplitude_of_iSup_eq_top Y.toRingedSpace _ a b V
     (eq_top_iff.mpr fun y _ => Opens.mem_iSup.mpr ⟨y, hyV y⟩) fun y => ?_
-  have hsp : IsSplitEpi ((restrictModules.{u, u} Y.toRingedSpace (V y)).map f) :=
-    @isSplitEpi_map_of_iso_functor _ _ _ _ _ _
-      (restrictModulesIsoRestrictFunctor Y (V y)).symm _ _ f (hsplit y)
+  have hsp : IsSplitEpi ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).map f) :=
+    @Stacks.AlgebraicGeometry.isSplitEpi_map_of_iso_functor _ _ _ _ _ _
+      (Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor Y (V y)).symm _ _ f (hsplit y)
   have := hsp
-  let : (restrictModules.{u, u} Y.toRingedSpace (V y)).PreservesZeroMorphisms :=
+  let : (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).PreservesZeroMorphisms :=
     ⟨fun _ _ ↦ by ext _ _; rfl⟩
-  have e : (restrictModules.{u, u} Y.toRingedSpace (V y)).obj (kernel f) ≅
-      kernel ((restrictModules.{u, u} Y.toRingedSpace (V y)).map f) :=
-    PreservesKernel.iso (restrictModules.{u, u} Y.toRingedSpace (V y)) f
+  have e : (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).obj (kernel f) ≅
+      kernel ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).map f) :=
+    PreservesKernel.iso (Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)) f
   refine hasTorAmplitude_derivedRestrictModules_single Y.toRingedSpace (V y) _ a b ?_
   refine hasTorAmplitude_single_of_retract _
-    (e.hom ≫ kernel.ι ((restrictModules.{u, u} Y.toRingedSpace (V y)).map f))
-    (kernelRetraction ((restrictModules.{u, u} Y.toRingedSpace (V y)).map f) ≫ e.inv)
-    (kernelι_comp_kernelRetraction_of_iso _ e) a b
+    (e.hom ≫ kernel.ι ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).map f))
+    (Stacks.AlgebraicGeometry.kernelRetraction ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules.{u, u} Y.toRingedSpace (V y)).map f) ≫ e.inv)
+    (Stacks.AlgebraicGeometry.kernelι_comp_kernelRetraction_of_iso _ e) a b
     (hasTorAmplitude_single_restrictModules Y.toRingedSpace (V y) M a b hab h)
 
 end AlgebraicGeometry

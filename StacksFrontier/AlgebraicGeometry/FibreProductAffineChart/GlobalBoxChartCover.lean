@@ -65,7 +65,7 @@ universe u
 namespace AlgebraicGeometry.Scheme.Modules
 
 /-- **An isomorphism of modules is injective on sections over any open.** -/
-theorem homApp_injective_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (U : X.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.homApp_injective_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (U : X.Opens) :
     Function.Injective (Scheme.Modules.Hom.app e.hom U) :=
   Function.LeftInverse.injective (g := Scheme.Modules.Hom.app e.inv U) fun x =>
     congrArg (fun φ : M ⟶ M ↦ Scheme.Modules.Hom.app φ U x) e.hom_inv_id
@@ -85,7 +85,7 @@ theorem injective_modulesPullbackUnitTop {Z W : Scheme.{u}} (j : Z ⟶ W) [IsOpe
         (M.presheaf.map (homOfLE hle).op t) :=
     fun t => modulesPullbackUnitTop_restrictFunctorIsoPullback j M U hU t hle
   have hres : M.presheaf.map (homOfLE hle).op s = M.presheaf.map (homOfLE hle).op s' :=
-    Scheme.Modules.homApp_injective_of_iso
+    AlgebraicGeometry.Scheme.Modules.homApp_injective_of_iso
       ((Scheme.Modules.restrictFunctorIsoPullback j).app M) ⊤
       (((key s).symm.trans hss).trans (key s'))
   exact (presheaf_map_map_self M (homOfLE hle) (homOfLE hge) s).symm.trans

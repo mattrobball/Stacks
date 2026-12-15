@@ -108,9 +108,10 @@ here would only weaken the statement.
 * [Stacks Project, Tag 0728](https://stacks.math.columbia.edu/tag/0728)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
@@ -120,8 +121,9 @@ attribute [local instance] HasDerivedCategory.standard
   ModuleSheafCohomology.Univ.toSheaf_preservesFiniteColimits
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The structure sheaf of the slice of the ringed spaces-étale site at `U`, with commutativity
@@ -165,7 +167,7 @@ theorem isZero_zExt_koszulComplex_X_zero_of_isZero_rightDerivedModuleΓ
     (h : IsZero (((SheafOfModules.toSheaf.{u + 1} (chartRingSheaf B S hS X U) ⋙
         Sheaf.Γ ((topology B S hS X).over U) AddCommGrpCat.{u + 1}).rightDerived q).obj M)) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X 0) F (q : ℤ))) := by
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (q : ℤ))) := by
   have h1 := h.of_iso ((chartGlobalSectionsComparisonIso B S hS X U q).app M).symm
   have h2 := h1.of_iso
     (((Sheaf.Γ ((topology B S hS X).over U) AddCommGrpCat.{u + 1}).rightDerived q).mapIso e)
@@ -179,7 +181,7 @@ theorem isZero_zExt_koszulComplex_X_zero_of_subsingleton_sheafH'
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (q : ℕ)
     (h : Subsingleton (Sheaf.H'.{u + 1} F q U)) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X 0) F (q : ℤ))) := by
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (q : ℤ))) := by
   have := Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{u + 1, u + 1,
     u + 1} (topology B S hS X) U
   have := Stacks.Cohomology.LocalizedSite.preservesInjectiveObjects_overPullback.{u + 1, u + 1,
@@ -191,3 +193,4 @@ theorem isZero_zExt_koszulComplex_X_zero_of_subsingleton_sheafH'
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

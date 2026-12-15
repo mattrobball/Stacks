@@ -79,22 +79,24 @@ of Stacks 09YB uses it for the reduced closed complement `T = Y ∖ V`, which is
 * [Stacks Project, Tag 04ZH](https://stacks.math.columbia.edu/tag/04ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-separatedness of a subspace -/
 
 /-- **A subspace of a quasi-separated algebraic space over `S` is quasi-separated.** The
 inclusion of a subfunctor is a monomorphism, hence a quasi-separated morphism, so Stacks 04ZH
 part (2) transports quasi-separatedness from the ambient space to the subspace. -/
-theorem isAbsolutelyQuasiSeparated_subfunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_subfunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X) (V : Subfunctor X)
     (hV : IsAlgebraicSpace B S hS V.toFunctor) :
@@ -198,3 +200,4 @@ theorem existsIntegralSurjectiveSchemeCover_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

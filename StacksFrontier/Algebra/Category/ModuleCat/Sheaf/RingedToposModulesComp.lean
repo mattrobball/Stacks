@@ -61,17 +61,17 @@ a finite-product-preserving functor `P` to types, is the action on the original 
 transported along `Φ ⋙ P`. -/
 lemma moduleSMulObj_pullbackModuleObj (P : Sheaf J (Type ww) ⥤ Type t)
     [PreservesFiniteProducts P]
-    (r : P.obj (Φ.obj (Sheaf.ringSheaf O))) (m : P.obj (Φ.obj (Sheaf.moduleSheaf O G))) :
-    Sheaf.moduleSMulObj (pullbackRingSheaf J Φ O) (pullbackModuleObj J Φ O G) P r m =
-      Sheaf.moduleSMulObj O G (Φ ⋙ P) r m := by
+    (r : P.obj (Φ.obj (CategoryTheory.Sheaf.ringSheaf O))) (m : P.obj (Φ.obj (CategoryTheory.Sheaf.moduleSheaf O G))) :
+    CategoryTheory.Sheaf.moduleSMulObj (pullbackRingSheaf J Φ O) (pullbackModuleObj J Φ O G) P r m =
+      CategoryTheory.Sheaf.moduleSMulObj O G (Φ ⋙ P) r m := by
   have : PreservesFiniteProducts (Φ ⋙ P) := inferInstance
-  change P.map _ (Functor.prodObjMk r m) =
-    (Φ ⋙ P).map (Sheaf.moduleSMulHom O G) (Functor.prodObjMk (P := Φ ⋙ P) r m)
+  change P.map _ (CategoryTheory.Functor.prodObjMk r m) =
+    (Φ ⋙ P).map (CategoryTheory.Sheaf.moduleSMulHom O G) (CategoryTheory.Functor.prodObjMk (P := Φ ⋙ P) r m)
   refine Eq.symm (Eq.trans (congrArg
-    (fun n ↦ P.map n (Functor.prodObjMk (P := Φ ⋙ P) r m)) (moduleSMul_map_aux' J Φ O G)) ?_)
+    (fun n ↦ P.map n (CategoryTheory.Functor.prodObjMk (P := Φ ⋙ P) r m)) (moduleSMul_map_aux' J Φ O G)) ?_)
   refine Eq.trans (P.map_comp_apply _ _ _) ?_
   congr 1
-  rw [Functor.map_prodComparison_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+  rw [CategoryTheory.Functor.map_prodComparison_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
 
 end Stacks.Sheaves.ToposPullback
 
@@ -98,12 +98,12 @@ form `f♯ : O_D ⟶ f_*O_C` of the structure map. -/
 lemma moduleSMulObj_pushforwardModules
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (P : Sheaf Y.J (Type w') ⥤ Type t) [PreservesFiniteProducts P]
-    (r : P.obj (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (m : P.obj (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (r : P.obj (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
+    (m : P.obj (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       ((pushforwardModules f).obj M))) :
-    Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
         ((pushforwardModules f).obj M) P r m =
-      Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
+      CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M
         (f.toToposHom.pushforward ⋙ P)
         (P.map ((sheafCompose Y.J (forget RingCat.{w'})).map f.fSharp) r) m := by
   have : PreservesFiniteProducts (f.toToposHom.pushforward ⋙ P) := inferInstance
@@ -125,11 +125,11 @@ lemma moduleSMulObj_pushforwardModules
 modules along a morphism of ringed topoi is the direct image of the underlying morphism. -/
 lemma moduleSheafFunctor_map_pushforwardModules_map
     {M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (α : M ⟶ N) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pushforwardModules f).map α) =
       f.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map α) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map α) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Pushforward
 
@@ -151,10 +151,10 @@ composite morphism of ringed topoi have the same underlying sheaf of sets. -/
 theorem moduleSheaf_pushforwardModules_comp (g : AlgebraicGeometry.RingedToposHom Y Z)
     (f : AlgebraicGeometry.RingedToposHom X Y)
     (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
         ((pushforwardModules g.toRingedToposModulesHom).obj
           ((pushforwardModules f.toRingedToposModulesHom).obj M)) =
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
         ((pushforwardModules (g.comp f).toRingedToposModulesHom).obj M) :=
   (moduleSheaf_pushforwardModules g.toRingedToposModulesHom
       ((pushforwardModules f.toRingedToposModulesHom).obj M)).trans

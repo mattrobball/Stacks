@@ -24,15 +24,17 @@ there the sheaf-theoretic product contains the product of the ideals of sections
 * [Stacks Project, Tag 0942](https://stacks.math.columbia.edu/tag/0942)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A section lies in a sheaf of submodules if its restrictions to affine étale charts do. -/
 private theorem mem_of_forall_isAffine_map_mem {W : AlgebraicSpaces B S hS}
@@ -40,7 +42,7 @@ private theorem mem_of_forall_isAffine_map_mem {W : AlgebraicSpaces B S hS}
     {V : SmallEtale B S hS W.obj}
     {x : (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).val.obj (op V)}
     (h : ∀ (Y : SmallEtale B S hS W.obj) (a : Y ⟶ V),
-      IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj Y) →
         (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).val.map a.op x ∈
           M.obj (op Y)) :
     x ∈ M.obj (op V) := by
@@ -59,7 +61,7 @@ their product.**  If `𝓟(V) = 𝓘(V) 𝓘'(V)` for every affine étale chart 
 theorem eq_idealSmul_of_forall_isAffine {W : AlgebraicSpaces B S hS}
     (P I I' : (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).Submodule)
     (h : ∀ V : SmallEtale B S hS W.obj,
-      IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
         chartSectionsIdeal B S hS W P V =
           chartSectionsIdeal B S hS W I V * chartSectionsIdeal B S hS W I' V) :
     P = Stacks.Sites.idealSmul (O := structureSheaf B S hS W.obj W.property) I I' := by
@@ -93,3 +95,4 @@ theorem eq_idealSmul_of_forall_isAffine {W : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

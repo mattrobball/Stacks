@@ -51,13 +51,15 @@ with the matrix of partial derivatives that `MvPolynomial.detJacobian` takes the
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Algebra.Etale
+open scoped _root_.Algebra _root_.Algebra.Etale
 
 /-- **An étale algebra has a standard presentation with invertible Jacobian determinant.**  An
 étale `R`-algebra `S` is isomorphic to `R[x_1, …, x_n]/(g_1, …, g_n)` for a family `g` of
@@ -70,7 +72,7 @@ it is the converse of `Algebra.etale_mvPolynomialQuotient_of_isUnit_det`. -/
 theorem exists_isUnit_detJacobian_algEquiv_quotient_span_range (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.Etale R S] :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) R),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g)) ∧
       Nonempty (S ≃ₐ[R] MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range g)) := by
   classical
   obtain ⟨ι, σ, _, _, Q, hQ⟩ :=
@@ -84,16 +86,16 @@ theorem exists_isUnit_detJacobian_algEquiv_quotient_span_range (R S : Type u) [C
   let fσ : Fin n ≃ σ := (Finite.equivFin σ).symm
   let β : σ ≃ ι :=
     Equiv.ofBijective Q.map ((Nat.bijective_iff_injective_and_card Q.map).2 ⟨Q.map_inj, hcard⟩)
-  let Q' : SubmersivePresentation R S (Fin n) (Fin n) := Q.reindex (fσ.trans β) fσ
+  let Q' : _root_.Algebra.SubmersivePresentation R S (Fin n) (Fin n) := Q.reindex (fσ.trans β) fσ
   have hmap : ∀ i : Fin n, Q'.map i = i := by
     intro i
     change fσ.symm (β.symm (β (fσ i))) = i
     simp
-  have hdet : Q'.jacobiMatrix.det = detJacobian Q'.relation := by
-    rw [detJacobian]
+  have hdet : Q'.jacobiMatrix.det = MvPolynomial.detJacobian Q'.relation := by
+    rw [MvPolynomial.detJacobian]
     congr 1
     ext a b
-    rw [PreSubmersivePresentation.jacobiMatrix_apply, hmap]
+    rw [_root_.Algebra.PreSubmersivePresentation.jacobiMatrix_apply, hmap]
     rfl
   let δ := (Ideal.quotientEquivAlgOfEq R Q'.toPresentation.span_range_relation_eq_ker).trans
       (Q'.toPresentation.quotientEquiv.restrictScalars R)
@@ -108,7 +110,7 @@ theorem exists_isUnit_detJacobian_algEquiv_quotient_span_range (R S : Type u) [C
     exact Q'.toPresentation.quotientEquiv_mk p
   refine ⟨n, Q'.relation, ?_, ⟨δ.symm⟩⟩
   have hu := Q'.jacobian_isUnit
-  rw [PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet, ← hδ] at hu
+  rw [_root_.Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet, ← hδ] at hu
   simpa only [AlgEquiv.symm_apply_apply] using hu.map δ.symm
 
 end Algebra.Etale
@@ -142,3 +144,4 @@ theorem isUnit_detJacobian_map {R : Type*} [CommRing R] {R' : Type*} [CommRing R
 end MvPolynomial
 
 end
+end Stacks

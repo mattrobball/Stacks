@@ -35,14 +35,16 @@ of [Stacks, Tag 0AEE].
 * [Stacks Project, Tag 0AEE](https://stacks.math.columbia.edu/tag/0AEE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 open scoped ZeroObject
 
 universe w v v' u u'
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-- The triangulated envelope of an object depends only on the object up to isomorphism. -/
 theorem triangEnvelope_singleton_le_of_iso {C : Type*} [Category C] [Preadditive C]
@@ -69,7 +71,7 @@ This is `CategoryTheory.Pretriangulated.exists_fac_triangEnvelope_of_localizingC
 transported along the equivalence with a model with small morphisms. -/
 theorem exists_fac_triangEnvelope_of_localizingClosure_of_locallySmall {ι : Type w} (K : ι → T)
     (hK : ∀ i, IsCompactObject.{w} (K i)) {c N : T} (hc : IsCompactObject.{w} c)
-    (hN : (ofObj K).localizingClosure.{w} N) (φ : c ⟶ N) :
+    (hN : (ObjectProperty.localizingClosure.{w} (ofObj K) N)) (φ : c ⟶ N) :
     ∃ (s : Finset ι) (Z : T), (ObjectProperty.singleton (∐ fun i : s ↦ K i)).triangEnvelope Z ∧
       ∃ (a : c ⟶ Z) (b : Z ⟶ N), a ≫ b = φ := by
   obtain ⟨D, _, _, _, _, _, _, e, _, _, _, _, _, _, hD⟩ :=
@@ -83,11 +85,11 @@ theorem exists_fac_triangEnvelope_of_localizingClosure_of_locallySmall {ι : Typ
     (isCompactObject_iff_isCompactObject_obj e.functor (K i)).1 (hK i)
   have : IsCompactObject.{w} (e.functor.obj c) :=
     (isCompactObject_iff_isCompactObject_obj e.functor c).1 hc
-  have hle : (ofObj K).map e.functor ≤ (ofObj Ks).localizingClosure.{w} := by
+  have hle : (ofObj K).map e.functor ≤ (ObjectProperty.localizingClosure.{w} (ofObj Ks)) := by
     rintro _ ⟨_, ⟨i⟩, ⟨eX⟩⟩
-    exact prop_of_iso _ eX (le_localizingClosure (ofObj Ks) (Ks i) ⟨i⟩)
-  have hN' : (ofObj Ks).localizingClosure.{w} (e.functor.obj N) :=
-    localizingClosure_le hle _
+    exact prop_of_iso _ eX (ObjectProperty.le_localizingClosure (ofObj Ks) (Ks i) ⟨i⟩)
+  have hN' : (ObjectProperty.localizingClosure.{w} (ofObj Ks) (e.functor.obj N)) :=
+    ObjectProperty.localizingClosure_le hle _
       (localizingClosure_obj_of_equivalence (T := D) (D := T) e.functor (ofObj K) hN)
   obtain ⟨s, Z, hZ, a, b, hab⟩ :=
     exists_fac_triangEnvelope_of_localizingClosure Ks hN' (e.functor.map φ)
@@ -115,7 +117,7 @@ variable {T : Type u} [Category.{v} T] [Preadditive T] [HasZeroObject T] [HasShi
 kernel is closed under isomorphisms, shifts, retracts, extensions and every direct sum, `L` being
 exact and a left adjoint. -/
 theorem isZero_obj_of_localizingClosure_of_isLeftAdjoint (P : ObjectProperty T)
-    (hP : ∀ X, P X → IsZero (L.obj X)) {N : T} (hN : P.localizingClosure.{w} N) :
+    (hP : ∀ X, P X → IsZero (L.obj X)) {N : T} (hN : (ObjectProperty.localizingClosure.{w} P N)) :
     IsZero (L.obj N) := by
   have : PreservesColimitsOfSize.{w, w} L :=
     (Adjunction.ofIsLeftAdjoint L).leftAdjoint_preservesColimits
@@ -127,7 +129,7 @@ theorem isZero_obj_of_localizingClosure_of_isLeftAdjoint (P : ObjectProperty T)
   | of_retract r _ ih =>
     rw [IsZero.iff_id_eq_zero, ← (r.map L).retract, ih.eq_of_src (r.map L).r 0, Limits.comp_zero]
   | of_ext T hT _ _ ih₁ ih₃ =>
-    exact Triangle.isZero₂_of_isZero₁₃ _ (L.map_distinguished _ hT) ih₁ ih₃
+    exact Pretriangulated.Triangle.isZero₂_of_isZero₁₃ _ (L.map_distinguished _ hT) ih₁ ih₃
   | of_colimitPresentation pres _ ih =>
     rw [IsZero.iff_id_eq_zero]
     refine (isColimitOfPreserves L pres.isColimit).hom_ext fun j => ?_
@@ -148,7 +150,7 @@ theorem exists_distTriang_comp_eq_zero_of_isZero_of_locallySmall (G : T)
     (hdet : ∀ E : T, IsZero (L.obj E) → (∀ (n : ℤ) (g : G⟦n⟧ ⟶ E), g = 0) → IsZero E)
     {c K : T} (hc : IsCompactObject.{w} c) (hK : IsZero (L.obj K)) (α : c ⟶ K) :
     ∃ (I Z : T) (u : I ⟶ c) (v : c ⟶ Z) (w' : Z ⟶ I⟦(1 : ℤ)⟧),
-      Triangle.mk u v w' ∈ distTriang T ∧ IsCompactObject.{w} Z ∧ IsZero (L.obj Z) ∧
+      Pretriangulated.Triangle.mk u v w' ∈ distTriang T ∧ IsCompactObject.{w} Z ∧ IsZero (L.obj Z) ∧
         u ≫ α = 0 := by
   let G' : PUnit.{w + 1} → T := fun _ => G
   have hG' : ∀ i, IsCompactObject.{w} (G' i) := fun _ => hG
@@ -157,14 +159,14 @@ theorem exists_distTriang_comp_eq_zero_of_isZero_of_locallySmall (G : T)
     exact hLG
   obtain ⟨K₁, K₂, f, g, h, hT, hK₁, hK₂⟩ :=
     exists_distTriang_localizingClosure_rightOrthogonal G' hG' K
-  have hLK₂ : IsZero (L.obj K₂) := Triangle.isZero₃_of_isZero₁₂ _ (L.map_distinguished _ hT)
+  have hLK₂ : IsZero (L.obj K₂) := Pretriangulated.Triangle.isZero₃_of_isZero₁₂ _ (L.map_distinguished _ hT)
     (isZero_obj_of_localizingClosure_of_isLeftAdjoint L _ hker hK₁) hK
   have hK₂0 : IsZero K₂ := by
     refine hdet K₂ hLK₂ fun n g' => ?_
     rw [rightOrthogonal_shiftClosure_ofObj_iff] at hK₂
     exact hK₂ PUnit.unit n g'
-  have hf : IsIso f := (Triangle.isZero₃_iff_isIso₁ _ hT).1 hK₂0
-  have hKloc : (ofObj G').localizingClosure.{w} K := prop_of_iso _ (asIso f) hK₁
+  have hf : IsIso f := (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ hT).1 hK₂0
+  have hKloc : (ObjectProperty.localizingClosure.{w} (ofObj G') K) := prop_of_iso _ (asIso f) hK₁
   obtain ⟨s, Z, hZ, a, b, hab⟩ :=
     exists_fac_triangEnvelope_of_localizingClosure_of_locallySmall G' hG' hc hKloc α
   obtain ⟨_, _, -⟩ : ObjectProperty.IsClosedUnderIsomorphisms
@@ -181,17 +183,17 @@ theorem exists_distTriang_comp_eq_zero_of_isZero_of_locallySmall (G : T)
       exact isCompactObject_sigma (fun i : s ↦ G' i) (fun _ => hG)
     exact hle _ hZ
   have hZL : IsZero (L.obj Z) := by
-    have hσ : (ofObj G').localizingClosure.{w} (∐ fun i : s ↦ G' i) :=
-      (ofObj G').localizingClosure.{w}.prop_of_isColimit
-        (coproductIsCoproduct (fun i : s ↦ G' i)) fun j => le_localizingClosure _ _ ⟨j.as.val⟩
-    have hle : (ObjectProperty.singleton (∐ fun i : s ↦ G' i)).localizingClosure.{w} ≤
-        (ofObj G').localizingClosure.{w} :=
-      localizingClosure_le (by rwa [singleton_le_iff])
+    have hσ : (ObjectProperty.localizingClosure.{w} (ofObj G') (∐ fun i : s ↦ G' i)) :=
+      (ObjectProperty.localizingClosure.{w} (ofObj G')).prop_of_isColimit
+        (coproductIsCoproduct (fun i : s ↦ G' i)) fun j => ObjectProperty.le_localizingClosure _ _ ⟨j.as.val⟩
+    have hle : (ObjectProperty.localizingClosure.{w} (ObjectProperty.singleton (∐ fun i : s ↦ G' i))) ≤
+        (ObjectProperty.localizingClosure.{w} (ofObj G')) :=
+      ObjectProperty.localizingClosure_le (by rwa [singleton_le_iff])
     exact isZero_obj_of_localizingClosure_of_isLeftAdjoint L (ofObj G') hker
-      (hle _ (triangEnvelope_le_localizingClosure _ _ hZ))
-  obtain ⟨I, u, w', hT'⟩ := distinguished_cocone_triangle₁ a
+      (hle _ (ObjectProperty.triangEnvelope_le_localizingClosure _ _ hZ))
+  obtain ⟨I, u, w', hT'⟩ := Pretriangulated.distinguished_cocone_triangle₁ a
   refine ⟨I, Z, u, a, w', hT', hZc, hZL, ?_⟩
-  have h0 : u ≫ a = 0 := comp_distTriang_mor_zero₁₂ _ hT'
+  have h0 : u ≫ a = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT'
   rw [← hab, ← Category.assoc, h0, Limits.zero_comp]
 
 end Kernel
@@ -199,3 +201,4 @@ end Kernel
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

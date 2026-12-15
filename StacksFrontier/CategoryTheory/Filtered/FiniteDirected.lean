@@ -47,6 +47,7 @@ the `MulAction M (F.obj (SingleObj.star M))` instance from
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open CategoryTheory Limits
@@ -80,9 +81,10 @@ theorem exists_isTop_and_isIso_colimit_ι {I : Type u} [Preorder I] [Finite I] [
     [IsDirectedOrder I] {C : Type*} [Category C] (F : I ⥤ C) [HasColimit F] :
     ∃ i : I, IsTop i ∧ IsIso (colimit.ι F i) := by
   obtain ⟨i, hi⟩ := exists_isTop (I := I)
-  exact ⟨i, hi, isIso_ι_of_isTerminal hi.isTerminal F⟩
+  exact ⟨i, hi, isIso_ι_of_isTerminal (Stacks.IsTop.isTerminal hi) F⟩
 
 namespace Limits.SingleObj
+open scoped _root_.CategoryTheory.Limits.SingleObj
 
 open CategoryTheory.SingleObj
 
@@ -95,11 +97,11 @@ become equal after multiplying on the left by a suitable element. The condition 
 vacuous, and the condition on morphisms is exactly this. -/
 lemma isFiltered_of_forall_exists_mul_eq (h : ∀ f g : M, ∃ a : M, a * f = a * g) :
     IsFiltered (SingleObj M) where
-  cocone_objs _ _ := ⟨star M, 1, 1, trivial⟩
+  cocone_objs _ _ := ⟨CategoryTheory.SingleObj.star M, 1, 1, trivial⟩
   cocone_maps := fun {_ _} f g =>
     have ⟨a, ha⟩ := h f g
-    ⟨star M, a, ha⟩
-  nonempty := ⟨star M⟩
+    ⟨CategoryTheory.SingleObj.star M, a, ha⟩
+  nonempty := ⟨CategoryTheory.SingleObj.star M⟩
 
 /-- If `M` has a zero then `SingleObj M` is filtered: multiplying on the left by `0` equalizes
 any two morphisms. -/
@@ -115,11 +117,11 @@ variable {M : Type u} [Monoid M] (F : SingleObj M ⥤ Type v) (e : M)
 
 /-- The `MulAction` of `M` on the value of a diagram `F : SingleObj M ⥤ Type v` is by the maps of
 the diagram: `e • x` is `M(e)(x)` in the notation of the source. -/
-lemma smul_eq_map (g : M) (x : F.obj (star M)) : g • x = F.map g x := rfl
+lemma smul_eq_map (g : M) (x : F.obj (CategoryTheory.SingleObj.star M)) : g • x = F.map g x := rfl
 
 /-- If `e` is left-absorbing then the self-map `x ↦ e • x` of the value of the diagram swallows
 every other map of the diagram. -/
-lemma smul_smul_eq_smul (he : ∀ x : M, e * x = e) (g : M) (x : F.obj (star M)) :
+lemma smul_smul_eq_smul (he : ∀ x : M, e * x = e) (g : M) (x : F.obj (CategoryTheory.SingleObj.star M)) :
     e • g • x = e • x := by
   rw [smul_smul, he]
 
@@ -127,9 +129,9 @@ lemma smul_smul_eq_smul (he : ∀ x : M, e * x = e) (g : M) (x : F.obj (star M))
 `x ↦ e • x` attached to a left-absorbing element `e`, with that idempotent as structure map.
 `isColimitRangeCocone` shows it is a colimit. -/
 def rangeCocone (he : ∀ x : M, e * x = e) : Cocone F where
-  pt := Set.range fun x : F.obj (star M) => e • x
+  pt := Set.range fun x : F.obj (CategoryTheory.SingleObj.star M) => e • x
   ι :=
-    { app := fun _ => ↾Set.rangeFactorization fun x : F.obj (star M) => e • x
+    { app := fun _ => ↾Set.rangeFactorization fun x : F.obj (CategoryTheory.SingleObj.star M) => e • x
       naturality := fun _ _ g => by
         ext x
         exact Subtype.ext (smul_smul_eq_smul F e he g x) }
@@ -141,21 +143,21 @@ For the source's index category — one object with one non-trivial morphism `e`
 `e = e ∘ e` — take `M = WithZero Unit` and `e = 0`. -/
 @[stacks 09P8 "second half: the colimit over the one-object category on an idempotent"]
 def isColimitRangeCocone (he : ∀ x : M, e * x = e) : IsColimit (rangeCocone F e he) where
-  desc s := ↾fun y => s.ι.app (star M) y.val
+  desc s := ↾fun y => s.ι.app (CategoryTheory.SingleObj.star M) y.val
   fac s _ := by
     ext x
-    exact ConcreteCategory.congr_hom (s.w (j := star M) (j' := star M) e) x
+    exact ConcreteCategory.congr_hom (s.w (j := CategoryTheory.SingleObj.star M) (j' := CategoryTheory.SingleObj.star M) e) x
   uniq s m w := by
     ext ⟨-, x, rfl⟩
-    exact (ConcreteCategory.congr_hom (w (star M)) x).trans
-      (ConcreteCategory.congr_hom (s.w (j := star M) (j' := star M) e) x).symm
+    exact (ConcreteCategory.congr_hom (w (CategoryTheory.SingleObj.star M)) x).trans
+      (ConcreteCategory.congr_hom (s.w (j := CategoryTheory.SingleObj.star M) (j' := CategoryTheory.SingleObj.star M) e) x).symm
 
 /-- The structure map into the colimit is injective exactly when the idempotent `x ↦ e • x` is.
 So the colimit is trivial — the value of the diagram itself — precisely when that idempotent is
 injective. -/
 lemma injective_rangeCocone_ι_iff (he : ∀ x : M, e * x = e) :
-    Function.Injective ((rangeCocone F e he).ι.app (star M)) ↔
-      Function.Injective fun x : F.obj (star M) => e • x := by
+    Function.Injective ((rangeCocone F e he).ι.app (CategoryTheory.SingleObj.star M)) ↔
+      Function.Injective fun x : F.obj (CategoryTheory.SingleObj.star M) => e • x := by
   refine ⟨fun h x y hxy => h (Subtype.ext hxy), fun h x y hxy => h ?_⟩
   exact congrArg Subtype.val hxy
 
@@ -198,7 +200,7 @@ structure map is not injective as soon as `X` has an element other than `a`. Tog
 theorem not_injective_ι_constDiagram {X : Type v} (a : X) (hX : ∃ x : X, x ≠ a) :
     ¬ Function.Injective
       ((rangeCocone (constDiagram X a) 0 fun x => zero_mul x).ι.app
-        (star (WithZero Unit))) := by
+        (CategoryTheory.SingleObj.star (WithZero Unit))) := by
   obtain ⟨x, hx⟩ := hX
   rw [injective_rangeCocone_ι_iff]
   exact fun h => hx (h (a₁ := x) (a₂ := a) rfl)
@@ -206,3 +208,4 @@ theorem not_injective_ι_constDiagram {X : Type v} (a : X) (hX : ∃ x : X, x �
 end Limits.SingleObj
 
 end CategoryTheory
+end Stacks

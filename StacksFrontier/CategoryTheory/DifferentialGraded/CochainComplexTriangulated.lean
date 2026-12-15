@@ -58,11 +58,13 @@ differential graded categories.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -124,3 +126,4 @@ theorem distinguishedTriangles_dgCategoryK :
     (dgConeSituationIso B) (dgShiftAxiomBIso_roundTripCoherent B)
 
 end CochainComplex
+end Stacks

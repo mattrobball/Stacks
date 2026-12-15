@@ -79,8 +79,8 @@ namespace Sectionwise
 /-- The restriction of a generating family is a generating family for the restricted
 section. -/
 theorem generates_restrict {P : PresheafOfModules.{m} R} {U V : C} (h : V ⟶ U) {n : ℕ}
-    (s : Fin n → P.obj (op U)) (hs : Generates J P s) :
-    Generates J P (fun i ↦ P.restrictₛₗ h.op (s i)) := by
+    (s : Fin n → P.obj (op U)) (hs : Stacks.PresheafOfModules.Generates J P s) :
+    Stacks.PresheafOfModules.Generates J P (fun i ↦ P.restrictₛₗ h.op (s i)) := by
   intro W g t
   obtain ⟨S, hS, hgen⟩ := hs W (g ≫ h) t
   refine ⟨S, hS, fun Z q hq ↦ ?_⟩
@@ -114,7 +114,7 @@ member of it admits the restricted family. -/
 theorem coversTop_generates {P : PresheafOfModules.{m} R}
     (hP : PresheafOfModules.IsFiniteType J P) :
     J.CoversTop
-      (fun i : { U : C // ∃ (n : ℕ) (s : Fin n → P.obj (op U)), Generates J P s } ↦ i.val) := by
+      (fun i : { U : C // ∃ (n : ℕ) (s : Fin n → P.obj (op U)), Stacks.PresheafOfModules.Generates J P s } ↦ i.val) := by
   obtain ⟨I, U, hU, hgen⟩ := hP.exists_generators
   intro X
   refine J.superset_covering (fun V f hf ↦ ?_) (hU X)
@@ -287,12 +287,12 @@ of the source of `φ`. -/
 theorem exists_app_eq_of_isLimit {M N P : SheafOfModules.{m} R} {φ : M ⟶ N} {p : N ⟶ P}
     (hz : φ ≫ p = 0) (hφ : IsLimit (KernelFork.ofι φ hz)) (X : Cᵒᵖ) (x : N.val.obj X)
     (hx : Hom.app p.val X x = 0) : ∃ y : M.val.obj X, Hom.app φ.val X y = x := by
-  obtain ⟨q, hq⟩ := KernelFork.IsLimit.lift' hφ (_root_.SheafOfModules.kerIota p)
-    (_root_.SheafOfModules.kerIota_comp p)
-  refine ⟨Hom.app q.val X ⟨x, (_root_.SheafOfModules.mem_kerSubmodule p X x).2 hx⟩, ?_⟩
+  obtain ⟨q, hq⟩ := KernelFork.IsLimit.lift' hφ (kerIota p)
+    (kerIota_comp p)
+  refine ⟨Hom.app q.val X ⟨x, (mem_kerSubmodule p X x).2 hx⟩, ?_⟩
   exact congrArg
-    (fun ψ : _root_.SheafOfModules.kerObj p ⟶ N ↦ Hom.app ψ.val X
-      ⟨x, (_root_.SheafOfModules.mem_kerSubmodule p X x).2 hx⟩) hq
+    (fun ψ : kerObj p ⟶ N ↦ Hom.app ψ.val X
+      ⟨x, (mem_kerSubmodule p X x).2 hx⟩) hq
 
 /-- A morphism of presheaves of modules commutes with linear combinations. -/
 private theorem app_sum_smul {M N : PresheafOfModules.{m} R.obj} (φ : M ⟶ N) (X : Cᵒᵖ) {n : ℕ}
@@ -357,12 +357,12 @@ term, then the images of `s₁` together with the lifts `b` generate the middle 
 theorem generates_middle_of_lifts {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι : X₁ ⟶ X₂} {p : X₂ ⟶ X₃}
     (hz : ι ≫ p = 0) (hι : IsLimit (KernelFork.ofι ι hz)) {U : C} {n₁ n₃ : ℕ}
     (s₁ : Fin n₁ → X₁.val.obj (op U)) (s₃ : Fin n₃ → X₃.val.obj (op U))
-    (b : Fin n₃ → X₂.val.obj (op U)) (hs₁ : Generates J X₁.val s₁)
-    (hs₃ : Generates J X₃.val s₃) (hb : ∀ i, Hom.app p.val (op U) (b i) = s₃ i) :
-    Generates J X₂.val (Fin.append (fun i ↦ Hom.app ι.val (op U) (s₁ i)) b) := by
+    (b : Fin n₃ → X₂.val.obj (op U)) (hs₁ : Stacks.PresheafOfModules.Generates J X₁.val s₁)
+    (hs₃ : Stacks.PresheafOfModules.Generates J X₃.val s₃) (hb : ∀ i, Hom.app p.val (op U) (b i) = s₃ i) :
+    Stacks.PresheafOfModules.Generates J X₂.val (Fin.append (fun i ↦ Hom.app ι.val (op U) (s₁ i)) b) := by
   let s₂ : Fin (n₁ + n₃) → X₂.val.obj (op U) :=
     Fin.append (fun i ↦ Hom.app ι.val (op U) (s₁ i)) b
-  change Generates J X₂.val s₂
+  change Stacks.PresheafOfModules.Generates J X₂.val s₂
   intro V f t
   let S : Sieve V :=
     { arrows := fun W g ↦ ∃ a : Fin (n₁ + n₃) → R.obj.obj (op W),
@@ -437,19 +437,19 @@ theorem presheaf_isFiniteType_X₂ {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι :
     PresheafOfModules.IsFiniteType J X₂.val := by
   have hc₁ := coversTop_generates h₁
   have hc₃ := coversTop_generates h₃
-  refine ⟨{ V : C // ∃ (n : ℕ) (s : Fin n → X₂.val.obj (op V)), Generates J X₂.val s },
+  refine ⟨{ V : C // ∃ (n : ℕ) (s : Fin n → X₂.val.obj (op V)), Stacks.PresheafOfModules.Generates J X₂.val s },
     Subtype.val, fun U ↦ ?_, fun i ↦ i.property⟩
   refine J.transitive (hc₁ U) _ (fun V f hf ↦ ?_)
   obtain ⟨i₁, ⟨g₁⟩⟩ := (Sieve.mem_ofObjects_iff _ f).1 hf
   obtain ⟨n₁, u₁, hu₁⟩ := i₁.property
-  have ht₁ : Generates J X₁.val (fun i ↦ X₁.val.restrictₛₗ g₁.op (u₁ i)) :=
+  have ht₁ : Stacks.PresheafOfModules.Generates J X₁.val (fun i ↦ X₁.val.restrictₛₗ g₁.op (u₁ i)) :=
     generates_restrict g₁ u₁ hu₁
   refine J.transitive (hc₃ V) _ (fun W g hg ↦ ?_)
   obtain ⟨i₃, ⟨g₃⟩⟩ := (Sieve.mem_ofObjects_iff _ g).1 hg
   obtain ⟨n₃, u₃, hu₃⟩ := i₃.property
-  have ht₃ : Generates J X₃.val (fun i ↦ X₃.val.restrictₛₗ g₃.op (u₃ i)) :=
+  have ht₃ : Stacks.PresheafOfModules.Generates J X₃.val (fun i ↦ X₃.val.restrictₛₗ g₃.op (u₃ i)) :=
     generates_restrict g₃ u₃ hu₃
-  have ht₁' : Generates J X₁.val
+  have ht₁' : Stacks.PresheafOfModules.Generates J X₁.val
       (fun i ↦ X₁.val.restrictₛₗ g.op (X₁.val.restrictₛₗ g₁.op (u₁ i))) :=
     generates_restrict g _ ht₁
   refine J.transitive (commonLiftSieve_mem p hp n₃
@@ -491,7 +491,7 @@ lemma ring_map_sum_mul {X Y : Cᵒᵖ} (f : X ⟶ Y) {q : ℕ} (a b : Fin q → 
 `X₃`: a relation among the family is a relation among the images. -/
 theorem mem_relations_imageSections {X₂ X₃ : SheafOfModules.{m} R} (p : X₂ ⟶ X₃) {U : C}
     {n : ℕ} (s : Fin n → X₂.val.obj (op U)) (V : Over U)
-    (τ : (relations X₂.val s).obj (op V)) :
+    (τ : (Stacks.PresheafOfModules.relations X₂.val s).obj (op V)) :
     τ.val ∈ LinearMap.ker (Fintype.linearCombination (R.obj.obj (op V.left))
       (fun i ↦ X₃.val.restrictₛₗ V.hom.op (imageSections p s i))) := by
   have hτ := τ.property
@@ -506,7 +506,7 @@ corresponding linear combination of the family is the image under the kernel `ι
 theorem exists_app_eq_sum_smul_of_relation {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι : X₁ ⟶ X₂}
     {p : X₂ ⟶ X₃} (hz : ι ≫ p = 0) (hι : IsLimit (KernelFork.ofι ι hz)) {U : C} {n : ℕ}
     (s : Fin n → X₂.val.obj (op U)) (W : Over U)
-    (ρ : (relations X₃.val (imageSections p s)).obj (op W)) :
+    (ρ : (Stacks.PresheafOfModules.relations X₃.val (imageSections p s)).obj (op W)) :
     ∃ y : X₁.val.obj (op W.left),
       Hom.app ι.val (op W.left) y = ∑ i, ρ.val i • X₂.val.restrictₛₗ W.hom.op (s i) := by
   refine exists_app_eq_of_isLimit hz hι (op W.left) _ ?_
@@ -519,7 +519,7 @@ among their images in `X₃`, restricted along an arrow of the site, is the imag
 restriction of the section of `X₁` lifting that relation. -/
 theorem app_restrict_lift {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι : X₁ ⟶ X₂} {p : X₂ ⟶ X₃}
     {U : C} {n : ℕ} (s : Fin n → X₂.val.obj (op U)) {W : Over U}
-    (ρ : (relations X₃.val (imageSections p s)).obj (op W)) (y : X₁.val.obj (op W.left))
+    (ρ : (Stacks.PresheafOfModules.relations X₃.val (imageSections p s)).obj (op W)) (y : X₁.val.obj (op W.left))
     (hy : Hom.app ι.val (op W.left) y = ∑ i, ρ.val i • X₂.val.restrictₛₗ W.hom.op (s i))
     {V : C} (g : V ⟶ W.left) (h : V ⟶ U) (hh : g ≫ W.hom = h) :
     Hom.app ι.val (op V) (X₁.val.restrictₛₗ g.op y)
@@ -541,15 +541,15 @@ over `Z` read above `U`, and they generate the relations among `s`. -/
 theorem generates_relations_middle {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι : X₁ ⟶ X₂} {p : X₂ ⟶ X₃}
     (hz : ι ≫ p = 0) (hι : IsLimit (KernelFork.ofι ι hz)) {U : C} {n : ℕ}
     (s : Fin n → X₂.val.obj (op U)) {W : Over U} {P : ℕ}
-    (r : Fin P → (relations X₃.val (imageSections p s)).obj (op W))
-    (hr : Generates (J.over U) (relations X₃.val (imageSections p s)) r)
+    (r : Fin P → (Stacks.PresheafOfModules.relations X₃.val (imageSections p s)).obj (op W))
+    (hr : Stacks.PresheafOfModules.Generates (J.over U) (Stacks.PresheafOfModules.relations X₃.val (imageSections p s)) r)
     (y : Fin P → X₁.val.obj (op W.left))
     (hy : ∀ l, Hom.app ι.val (op W.left) (y l)
       = ∑ i, (r l).val i • X₂.val.restrictₛₗ W.hom.op (s i))
-    {Z : Over W.left} {Q : ℕ} (c : Fin Q → (relations X₁.val y).obj (op Z))
-    (hc : Generates (J.over W.left) (relations X₁.val y) c) :
-    ∃ ρ : Fin Q → (relations X₂.val s).obj (op (Over.mk (Z.hom ≫ W.hom))),
-      Generates (J.over U) (relations X₂.val s) ρ := by
+    {Z : Over W.left} {Q : ℕ} (c : Fin Q → (Stacks.PresheafOfModules.relations X₁.val y).obj (op Z))
+    (hc : Stacks.PresheafOfModules.Generates (J.over W.left) (Stacks.PresheafOfModules.relations X₁.val y) c) :
+    ∃ ρ : Fin Q → (Stacks.PresheafOfModules.relations X₂.val s).obj (op (Over.mk (Z.hom ≫ W.hom))),
+      Stacks.PresheafOfModules.Generates (J.over U) (Stacks.PresheafOfModules.relations X₂.val s) ρ := by
   have : Mono ι := mono_of_isLimit_fork hι
   have hinj : ∀ X : Cᵒᵖ, Function.Injective (Hom.app ι.val X) := injective_val_of_mono ι
   have hmem : ∀ j : Fin Q, (fun i ↦ ∑ l, (c j).val l * R.obj.map Z.hom.op ((r l).val i))
@@ -652,9 +652,9 @@ theorem generates_relations_middle {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι :
       congrArg (fun z ↦ R.obj.map ν.op ((c j).val l) * z)
         ((ring_map_map Z.hom ν ((r l).val i)).trans
           (congrArg (fun h : V₂.left ⟶ W.left ↦ R.obj.map h.op ((r l).val i)) hcomp)))
-  calc ((∑ j, d' j • (relations X₂.val s).restrictₛₗ ((k ≫ g) ≫ f).op
+  calc ((∑ j, d' j • (Stacks.PresheafOfModules.relations X₂.val s).restrictₛₗ ((k ≫ g) ≫ f).op
             (⟨fun i ↦ ∑ l, (c j).val l * R.obj.map Z.hom.op ((r l).val i), hmem j⟩ :
-              (relations X₂.val s).obj (op (Over.mk (Z.hom ≫ W.hom))))).val i)
+              (Stacks.PresheafOfModules.relations X₂.val s).obj (op (Over.mk (Z.hom ≫ W.hom))))).val i)
       = ∑ j, d' j * R.obj.map ν.op
           (∑ l, (c j).val l * R.obj.map Z.hom.op ((r l).val i)) :=
         (coe_sum_smul_apply d' _ i).trans (Finset.sum_congr rfl fun j _ ↦
@@ -681,7 +681,7 @@ theorem generates_relations_middle {X₁ X₂ X₃ : SheafOfModules.{m} R} {ι :
             (ring_map_map (g ≫ f ≫ θ).left k.left ((r l).val i)))).symm
     _ = R.obj.map k.left.op (R.obj.map g.left.op (τ.val i)) :=
         congrArg (R.obj.map k.left.op) (hcoeff i)
-    _ = ((relations X₂.val s).restrictₛₗ (k ≫ g).op τ).val i :=
+    _ = ((Stacks.PresheafOfModules.relations X₂.val s).restrictₛₗ (k ≫ g).op τ).val i :=
         (ring_map_map g.left k.left (τ.val i)).trans
           ((congrArg (fun h : V₂.left ⟶ V.left ↦ R.obj.map h.op (τ.val i))
             (show k.left ≫ g.left = (k ≫ g).left by simp only [Over.comp_left])).trans
@@ -693,18 +693,18 @@ theorem presheaf_isFiniteType_relations_X₂ {X₁ X₂ X₃ : SheafOfModules.{m
     {p : X₂ ⟶ X₃} (hz : ι ≫ p = 0) (hι : IsLimit (KernelFork.ofι ι hz))
     (h₁ : IsCoherentOnSite X₁) (h₃ : IsCoherentOnSite X₃)
     (U : C) (n : ℕ) (s : Fin n → X₂.val.obj (op U)) :
-    PresheafOfModules.IsFiniteType (J.over U) (relations X₂.val s) := by
+    PresheafOfModules.IsFiniteType (J.over U) (Stacks.PresheafOfModules.relations X₂.val s) := by
   have hc₃ := coversTop_generates (h₃.kernel_isFiniteType U n (imageSections p s))
-  refine ⟨{ V : Over U // ∃ (Q : ℕ) (ρ : Fin Q → (relations X₂.val s).obj (op V)),
-      Generates (J.over U) (relations X₂.val s) ρ }, Subtype.val, fun W₀ ↦ ?_, fun i ↦ i.property⟩
+  refine ⟨{ V : Over U // ∃ (Q : ℕ) (ρ : Fin Q → (Stacks.PresheafOfModules.relations X₂.val s).obj (op V)),
+      Stacks.PresheafOfModules.Generates (J.over U) (Stacks.PresheafOfModules.relations X₂.val s) ρ }, Subtype.val, fun W₀ ↦ ?_, fun i ↦ i.property⟩
   refine (J.over U).transitive (hc₃ W₀) _ (fun W θ hθ ↦ ?_)
   obtain ⟨i₃, ⟨g₃⟩⟩ := (Sieve.mem_ofObjects_iff _ θ).1 hθ
   obtain ⟨P, r₀, hr₀⟩ := i₃.property
-  have hr : Generates (J.over U) (relations X₃.val (imageSections p s))
-      (fun l ↦ (relations X₃.val (imageSections p s)).restrictₛₗ g₃.op (r₀ l)) :=
+  have hr : Stacks.PresheafOfModules.Generates (J.over U) (Stacks.PresheafOfModules.relations X₃.val (imageSections p s))
+      (fun l ↦ (Stacks.PresheafOfModules.relations X₃.val (imageSections p s)).restrictₛₗ g₃.op (r₀ l)) :=
     generates_restrict g₃ r₀ hr₀
   choose y hy using fun l ↦ exists_app_eq_sum_smul_of_relation hz hι s W
-    ((relations X₃.val (imageSections p s)).restrictₛₗ g₃.op (r₀ l))
+    ((Stacks.PresheafOfModules.relations X₃.val (imageSections p s)).restrictₛₗ g₃.op (r₀ l))
   have hcZ := coversTop_generates (h₁.kernel_isFiniteType W.left P y)
   have hcZ₀ := hcZ (Over.mk (𝟙 W.left))
   rw [J.mem_over_iff] at hcZ₀
@@ -713,7 +713,7 @@ theorem presheaf_isFiniteType_relations_X₂ {X₁ X₂ X₃ : SheafOfModules.{m
   obtain ⟨iZ, ⟨η⟩⟩ := hθ₃
   obtain ⟨Q, c₀, hc₀⟩ := iZ.property
   obtain ⟨ρ, hρ⟩ := generates_relations_middle hz hι s _ hr y hy
-    (fun j ↦ (relations X₁.val y).restrictₛₗ η.op (c₀ j)) (generates_restrict η c₀ hc₀)
+    (fun j ↦ (Stacks.PresheafOfModules.relations X₁.val y).restrictₛₗ η.op (c₀ j)) (generates_restrict η c₀ hc₀)
   refine (J.over U).superset_covering (S := ⊤) (fun V₄ κ _ ↦ ?_) ((J.over U).top_mem V₃)
   refine (Sieve.mem_ofObjects_iff _ _).2
     ⟨⟨Over.mk ((Over.mk (θ₃.left ≫ 𝟙 W.left)).hom ≫ W.hom), Q, ρ, hρ⟩, ⟨κ ≫ ?_⟩⟩

@@ -53,7 +53,8 @@ file that opens `AlgebraicGeometry`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -570,3 +571,4 @@ public theorem exists_zariskiCover_baseChange_of_affine_lifting (τ : AffineLift
   rw [ht, hy]
 
 end AlgebraicGeometry
+end Stacks

@@ -35,7 +35,7 @@ disjoint union, by the relations between graphs and transposed graphs of the cop
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory AlgebraicGeometry
   MonoidalCategory
 
 universe u

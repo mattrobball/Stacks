@@ -53,7 +53,8 @@ and being a base change transfers along the two linear identifications.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -61,7 +62,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Flat base change along an arrow between affine objects makes the module cartesian there.**
 Let `F` be a locally quasi-coherent presheaf of modules on `𝒳` and `e : x₁ ⟶ x₂` an arrow lying
@@ -203,3 +204,4 @@ theorem bijective_restrictionBaseChange_of_isLocallyQuasicoherentWithSheafFlatBa
       (etaleTopology B) (etaleTopology_le_topology B) e F (hF.1.2 _).choose).2 (hF.2 e hflat))
 
 end AlgebraicGeometry.Stack
+end Stacks

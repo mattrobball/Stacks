@@ -76,7 +76,7 @@ localization. Over a polynomial ring the coefficients `R` sit inside the degree-
 @[expose] public noncomputable section
 
 open Finsupp MvPolynomial
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 
 universe u
 
@@ -84,7 +84,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The grading action of a non-negative ring degree on an integer module degree, as in every
 file that needs it. -/
-local instance instVAddNatIntLaurentGradedPiece : VAdd ℕ ℤ where
+local instance _root_.Stacks.instVAddNatIntLaurentGradedPiece : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.ProjectiveSpace.Cohomology

@@ -154,10 +154,10 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-attribute [local instance] isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 open Stacks.Sheaves.ToposPullback in
 /-- **The canonical morphism `𝒪_Y ⟶ f_*𝒪_X` of `𝒪_Y`-modules**, for an arbitrary morphism
@@ -166,19 +166,19 @@ the structure map `f♯` of Stacks 03G8, with its ring structure forgotten.
 
 `AlgebraicGeometry.Space.structureProjection` is its value at the inclusion of a closed
 subspace. -/
-noncomputable def structureProjectionOfHom (f : X ⟶ Y) :
-    SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶
-      (modulePushforward B S hS f).obj
-        (SheafOfModules.unit (structureRingSheaf B S hS X)) :=
-  unitToPullbackModuleObjUnit (SmallEtale.topology B S hS Y.obj)
-    (SmallEtale.topology B S hS X.obj) (structureRingSheaf B S hS X) (structureSharp B S hS f)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.structureProjectionOfHom (f : X ⟶ Y) :
+    SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) :=
+  unitToPullbackModuleObjUnit (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f)
 
 /-- The structure projection `𝒪_X ⟶ i_*𝒪_Z` of a closed subspace is the canonical morphism of
 modules of the inclusion. -/
-theorem structureProjection_eq_structureProjectionOfHom (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) :
-    structureProjection B S hS X Z =
-      structureProjectionOfHom B S hS (subspaceInclusion B S hS X Z) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureProjection_eq_structureProjectionOfHom (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.structureProjection B S hS X Z =
+      Stacks.AlgebraicGeometry.Space.structureProjectionOfHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) :=
   rfl
 
 open Stacks.Sheaves.ToposPullback in
@@ -191,19 +191,19 @@ as a module over itself: the canonical morphism `𝒪_Y ⟶ f_*𝒪_X` of Stacks
 are the structure map of Stacks 03G8, becomes the morphism of modules attached to the structure
 map of the morphism of small étale ringed *sites* of a representable morphism.  Its ring-level
 content is `AlgebraicGeometry.Space.structureSharp_comp_chartRanIso`. -/
-theorem structureProjectionOfHom_comp_modulePushforwardChartIso (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureProjectionOfHom_comp_modulePushforwardChartIso (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) :
-    structureProjectionOfHom B S hS f ≫
-        (modulePushforwardChartIso B S hS f hf).hom.app
-          (SheafOfModules.unit (structureRingSheaf B S hS X)) =
-      SheafOfModules.unitToPushforwardObjUnit (smallBaseChangeSharp B S hS f hf) :=
-  unitToPullbackModuleObjUnit_comp_chartIso (SmallEtale.topology B S hS Y.obj)
-    (SmallEtale.topology B S hS X.obj) (structureRingSheaf B S hS X)
-    (smallBaseChange B S hS f hf)
-    (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf)
-    (structureSharp B S hS f) (smallBaseChangeSharp B S hS f hf)
-    (structureSharp_comp_chartRanIso B S hS f hf)
-    (smallBaseChangeModulePushforward_eq B S hS f hf)
+    Stacks.AlgebraicGeometry.Space.structureProjectionOfHom B S hS f ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf).hom.app
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) =
+      SheafOfModules.unitToPushforwardObjUnit (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf) :=
+  unitToPullbackModuleObjUnit_comp_chartIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f ≪≫ Stacks.AlgebraicGeometry.Space.chartRanIso B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f) (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.structureSharp_comp_chartRanIso B S hS f hf)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_eq B S hS f hf)
 
 end AlgebraicGeometry.Space
 

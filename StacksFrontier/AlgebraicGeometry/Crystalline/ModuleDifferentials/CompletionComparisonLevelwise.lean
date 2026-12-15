@@ -58,9 +58,10 @@ with the one built from the differentials of `B`, in every degree, which is the 
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 open scoped TensorProduct
 
@@ -76,28 +77,28 @@ variable (J : Ideal B) (delta : DividedPowers J) (p : ℕ)
 
 /-- The `p`-adic completion of `B` is an `A`-algebra through `B`. -/
 instance instIsScalarTowerAdicCompletionCompletion :
-    IsScalarTower A B (AdicCompletion (pAdicIdeal (A := B) p) B) :=
+    IsScalarTower A B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) :=
   IsScalarTower.of_algebraMap_eq fun a ↦ by
     rw [AdicCompletion.algebraMap_apply (S := A), AdicCompletion.algebraMap_apply (S := B)]
     simp
 
 /-- The algebra map `B → B̂` is the canonical map of the completion. -/
 theorem algebraMap_pAdicCompletion_eq_of (b : B) :
-    algebraMap B (AdicCompletion (pAdicIdeal (A := B) p) B) b =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B b := by
+    algebraMap B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) b =
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b := by
   rw [AdicCompletion.algebraMap_apply (S := B)]
   simp
 
 /-- **The structure map `B → B̂` as a morphism of `A`-algebras.** -/
-noncomputable def completionDPAlgHom : B →ₐ[A] AdicCompletion (pAdicIdeal (A := B) p) B :=
-  IsScalarTower.toAlgHom A B (AdicCompletion (pAdicIdeal (A := B) p) B)
+noncomputable def completionDPAlgHom : B →ₐ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B :=
+  IsScalarTower.toAlgHom A B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
 
 /-- The map to the completion on an element. -/
 @[simp]
 theorem completionDPAlgHom_apply (b : B) :
     completionDPAlgHom (A := A) p b =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B b :=
-  (AdicCompletion.algebraMap_apply (S := B) (pAdicIdeal (A := B) p) b).trans (by simp)
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b :=
+  (AdicCompletion.algebraMap_apply (S := B) (Stacks.DividedPowers.pAdicIdeal (A := B) p) b).trans (by simp)
 
 /-- The structure map `B → B̂` is a divided power morphism onto the completed divided powers. -/
 theorem completionDPAlgHom_isDPMorphism :
@@ -120,7 +121,7 @@ theorem completionDifferentialsMap_d (b : B) :
         (dividedPowerDifferential (A := A) delta b) =
       dividedPowerDifferential (A := A)
         (DividedPowers.completedDividedPowers J delta p hp).val
-        (AdicCompletion.of (pAdicIdeal (A := B) p) B b) := by
+        (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b) := by
   rw [completionDifferentialsMap, mapDifferentialsOfDPMorphism_d,
     completionDPAlgHom_apply]
 
@@ -128,7 +129,7 @@ theorem completionDifferentialsMap_d (b : B) :
 theorem completionDifferentialsMap_smul (b : B)
     (omega : dividedPowerDifferentials (A := A) delta) :
     completionDifferentialsMap (A := A) J delta p hp (b • omega) =
-      AdicCompletion.of (pAdicIdeal (A := B) p) B b •
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b •
         completionDifferentialsMap (A := A) J delta p hp omega := by
   have h := mapDifferentialsOfDPMorphism_smul (A := A) (J := J) (delta := delta)
     (DividedPowers.completedDividedPowers J delta p hp).val (completionDPAlgHom (A := A) p)
@@ -150,7 +151,7 @@ identity; the two equivalences being bijective, so is `ν` modulo `pᵏ`. -/
 theorem bijective_levelMap_completionDifferentialsMap
     (cmp : DifferentialsCompletionComparison (A := A) J delta p hp) (e : ℕ) :
     Function.Bijective (PAdicCompletion.levelMap p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (completionDifferentialsMap (A := A) J delta p hp)
       (cmp.quotientSystem.cutoff + e)) := by
   set k := cmp.quotientSystem.cutoff + e with hk
@@ -164,17 +165,17 @@ theorem bijective_levelMap_completionDifferentialsMap
         (completedDifferentialsLevelEquiv (A := A) J delta p hp cmp e y) := fun _ ↦ rfl
   have hGd : ∀ b : B, G (Submodule.Quotient.mk (dividedPowerDifferential (A := A)
         (DividedPowers.completedDividedPowers J delta p hp).val
-        (AdicCompletion.of (pAdicIdeal (A := B) p) B b))) =
+        (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b))) =
       Submodule.Quotient.mk (dividedPowerDifferential (A := A) delta b) := fun b ↦ by
     rw [hGapp, completedDifferentialsLevelEquiv_d, completionDifferentialsModPowEquiv_mk_of]
   have hGsmul : ∀ (b : B) (y : completedDifferentialsModPow (A := A) J delta p hp k),
-      G (AdicCompletion.of (pAdicIdeal (A := B) p) B b • y) = b • G y := fun b y ↦ by
+      G (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := B) p) B b • y) = b • G y := fun b y ↦ by
     rw [hGapp, completedDifferentialsLevelEquiv_smul, ← algebraMap_pAdicCompletion_eq_of p b,
-      IsScalarTower.algebraMap_smul (AdicCompletion (pAdicIdeal (A := B) p) B), map_smul]
+      IsScalarTower.algebraMap_smul (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B), map_smul]
     rfl
   -- the composite with `ν` is the identity
   have hid : ∀ omega : dividedPowerDifferentials (A := A) delta,
-      G (PAdicCompletion.levelMap p B (AdicCompletion (pAdicIdeal (A := B) p) B)
+      G (PAdicCompletion.levelMap p B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
           (completionDifferentialsMap (A := A) J delta p hp) k
           (Submodule.Quotient.mk omega)) =
         Submodule.Quotient.mk omega := by
@@ -196,7 +197,7 @@ theorem bijective_levelMap_completionDifferentialsMap
       rw [PAdicCompletion.levelMap_mk, completionDifferentialsMap_smul,
         Submodule.Quotient.mk_smul, hGsmul, ex, Submodule.Quotient.mk_smul]
   have hid' : ∀ y, G (PAdicCompletion.levelMap p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (completionDifferentialsMap (A := A) J delta p hp) k y) = y := by
     intro y
     induction y using Submodule.Quotient.induction_on with
@@ -209,7 +210,7 @@ theorem exists_bijective_levelMap_completionDifferentialsMap [Fact p.Prime]
     [Algebra (DividedPowers.IntegersAtPrime p) A] :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       Function.Bijective (PAdicCompletion.levelMap p B
-        (AdicCompletion (pAdicIdeal (A := B) p) B)
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
         (completionDifferentialsMap (A := A) J delta p hp) n) := by
   let cmp := dividedPowerDifferentialsCompletionComparison (A := A) J delta p hp
   refine ⟨cmp.quotientSystem.cutoff, fun n hn ↦ ?_⟩
@@ -233,14 +234,14 @@ map `B → B̂`, in which reading `ν` is `B`-linear by
 `Crystalline.completionDifferentialsMap_smul`.  That module structure is local to the
 construction: it is not part of the resulting map's type, which is `B̂`-linear. -/
 noncomputable def completionDifferentialsBaseChange :
-    AdicCompletion (pAdicIdeal (A := B) p) B ⊗[B] (dividedPowerDifferentials (A := A) delta)
-      →ₗ[AdicCompletion (pAdicIdeal (A := B) p) B]
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B ⊗[B] (dividedPowerDifferentials (A := A) delta)
+      →ₗ[AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B]
         dividedPowerDifferentials (A := A)
           (DividedPowers.completedDividedPowers J delta p hp).val :=
   letI mb : Module B (dividedPowerDifferentials (A := A)
       (DividedPowers.completedDividedPowers J delta p hp).val) :=
-    Module.compHom _ (algebraMap B (AdicCompletion (pAdicIdeal (A := B) p) B))
-  letI mt : IsScalarTower B (AdicCompletion (pAdicIdeal (A := B) p) B)
+    Module.compHom _ (algebraMap B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B))
+  letI mt : IsScalarTower B (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       (dividedPowerDifferentials (A := A)
         (DividedPowers.completedDividedPowers J delta p hp).val) :=
     ⟨fun b c z ↦ by
@@ -249,7 +250,7 @@ noncomputable def completionDifferentialsBaseChange :
   @LinearMap.liftBaseChange B (dividedPowerDifferentials (A := A) delta)
     (dividedPowerDifferentials (A := A)
       (DividedPowers.completedDividedPowers J delta p hp).val)
-    (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ _ _ _ _ mb _ mt
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ _ _ _ _ _ mb _ mt
     { toFun := completionDifferentialsMap (A := A) J delta p hp
       map_add' := (completionDifferentialsMap (A := A) J delta p hp).map_add
       map_smul' := fun b omega ↦ by
@@ -261,7 +262,7 @@ noncomputable def completionDifferentialsBaseChange :
 /-- The comparison out of the base change on a pure tensor. -/
 @[simp]
 theorem completionDifferentialsBaseChange_tmul
-    (c : AdicCompletion (pAdicIdeal (A := B) p) B)
+    (c : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
     (omega : dividedPowerDifferentials (A := A) delta) :
     completionDifferentialsBaseChange (A := A) J delta p hp (c ⊗ₜ[B] omega) =
       c • completionDifferentialsMap (A := A) J delta p hp omega :=
@@ -270,12 +271,12 @@ theorem completionDifferentialsBaseChange_tmul
 /-- Composing the base-changed comparison with the unit of the base change gives `ν` back. -/
 theorem completionDifferentialsBaseChange_comp_tensorUnit :
     (completionDifferentialsBaseChange (A := A) J delta p hp).toAddMonoidHom.comp
-        (tensorUnit (pAdicIdeal (A := B) p)
+        (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
           (X := dividedPowerDifferentials (A := A) delta)).toAddMonoidHom =
       completionDifferentialsMap (A := A) J delta p hp := by
   refine AddMonoidHom.ext fun omega ↦ ?_
   change completionDifferentialsBaseChange (A := A) J delta p hp
-    (tensorUnit (pAdicIdeal (A := B) p) omega) = _
+    (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p) omega) = _
   rw [tensorUnit_apply, completionDifferentialsBaseChange_tmul, one_smul]
 
 /-- **The base-changed comparison is bijective modulo `pⁿ` at every deep level.**  The unit of the
@@ -285,31 +286,32 @@ theorem bijective_levelMap_completionDifferentialsBaseChange [Fact p.Prime]
     [Algebra (DividedPowers.IntegersAtPrime p) A] :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
       Function.Bijective (PAdicCompletion.levelMap p
-        (AdicCompletion (pAdicIdeal (A := B) p) B)
-        (AdicCompletion (pAdicIdeal (A := B) p) B)
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+        (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
         (completionDifferentialsBaseChange (A := A) J delta p hp).toAddMonoidHom n) := by
   obtain ⟨N, hN⟩ := exists_bijective_levelMap_completionDifferentialsMap (A := A) J delta p hp
   refine ⟨N, fun n hn ↦ ?_⟩
   have hunit : Function.Bijective (PAdicCompletion.levelMap p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
-      (tensorUnit (pAdicIdeal (A := B) p)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+      (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
         (X := dividedPowerDifferentials (A := A) delta)).toAddMonoidHom n) :=
     PAdicCompletion.bijective_levelMap_of_reduceModIdeal p B _ n
-      (bijective_reduceModIdeal_tensorUnit (pAdicIdeal (A := B) p)
+      (bijective_reduceModIdeal_tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
         (Submodule.fg_span_singleton _) n) _
   have hcomp : Function.Bijective (PAdicCompletion.levelMap p B
-      (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
       ((completionDifferentialsBaseChange (A := A) J delta p hp).toAddMonoidHom.comp
-        (tensorUnit (pAdicIdeal (A := B) p)
+        (tensorUnit (Stacks.DividedPowers.pAdicIdeal (A := B) p)
           (X := dividedPowerDifferentials (A := A) delta)).toAddMonoidHom) n) := by
     rw [completionDifferentialsBaseChange_comp_tensorUnit]
     exact hN n hn
   exact PAdicCompletion.bijective_levelMap_of_comp_left p B
-    (AdicCompletion (pAdicIdeal (A := B) p) B)
-    (AdicCompletion (pAdicIdeal (A := B) p) B) _ _ n hunit hcomp
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B)
+    (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _ _ n hunit hcomp
 
 end BaseChange
 
 end Crystalline
 
 end
+end Stacks

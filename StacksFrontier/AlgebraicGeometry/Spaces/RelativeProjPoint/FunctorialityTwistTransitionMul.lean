@@ -48,9 +48,10 @@ scheme-level helpers that the descent of the multiplication of the twists needs 
 * [Stacks Project, Tag 01NR](https://stacks.math.columbia.edu/tag/01NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 open Stacks.AlgebraicGeometry.GradedAlgebraPullbackComp
@@ -102,7 +103,7 @@ variable {X' X Y' Y : Scheme.{u}} (ιX : X' ⟶ X) (ιY : Y' ⟶ Y) (y : Y' ⟶ 
 /-- The inverse of the comparison `AlgebraicGeometry.Space.pullbackGradedAlgebraIsoOfSquare` along
 a square of sheaves of graded algebras is, in degree `n`, the inverse of the comparison along the
 square of the degree-`n` pieces. -/
-theorem _root_.AlgebraicGeometry.Space.pullbackGradedAlgebraIsoOfSquare_inv_app (n : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackGradedAlgebraIsoOfSquare_inv_app (n : ℤ) :
     (pullbackGradedAlgebraIsoOfSquare ιX ιY y pc e T).inv.app n =
       (pullbackSheafIsoOfSquare ιX ιY y pc e (gradedPieceIso pc T n)).inv :=
   rfl
@@ -354,3 +355,4 @@ end Transition
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

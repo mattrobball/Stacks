@@ -42,12 +42,13 @@ of simplicial systems.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -132,8 +133,8 @@ theorem derivedComponentModuleRestriction_map_homEquiv_symm
     (𝟙 ((S.derivedComponentModuleRestriction O m).obj K)) ψ
   have hc : ((S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).homEquiv _ K).symm
       (𝟙 _) = (S.componentModuleLowerShriekDerivedAdjunction O m (hflat m)).counit.app K := by
-    rw [Adjunction.homEquiv_counit, Functor.map_id, Category.id_comp]
-  rw [hc, Functor.map_id, Category.id_comp] at hcounit
+    rw [Adjunction.homEquiv_counit, CategoryTheory.Functor.map_id, Category.id_comp]
+  rw [hc, CategoryTheory.Functor.map_id, Category.id_comp] at hcounit
   exact comp_eq_comp_comp_of_leg _ _ _ _ _ _ _ _ _ _ (hsummand ψ _)
     (derivedTransitionPullback_map_unit_comp_map_homEquiv_symm (hflat m) (f.app m) ψ) hcounit
     (f.naturality ψ)
@@ -141,3 +142,4 @@ theorem derivedComponentModuleRestriction_map_homEquiv_symm
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

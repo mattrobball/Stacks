@@ -34,11 +34,13 @@ and the lift is adic by this library's Stacks 0AQ0.
 * [Stacks Project, Tag 0AQV](https://stacks.math.columbia.edu/tag/0AQV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -55,7 +57,7 @@ member `vⱼ`, so the fibre product `Spf R ×_V Vⱼ` has a point, and
 turns that point into the lift. The lift is adic by this library's Stacks 0AQ0, through
 `isRepresentableByAlgebraicSpacesULift_of_comp_eq_formalSpectrumMap_comp`. -/
 theorem isJointlyRigSurjective_of_isRepresentableEtale_of_isJointlySurjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {V : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {V : FppfSheaf B S hS}
     {J : Type v} (Vj : J → FppfSheaf B S hS) (v : ∀ j, Vj j ⟶ V)
     (hVj : ∀ j, IsFormalAlgebraicSpace B S hS (Vj j))
     (hv : ∀ j, IsRepresentableEtale B S hS (v j))
@@ -73,7 +75,7 @@ theorem isJointlyRigSurjective_of_isRepresentableEtale_of_isJointlySurjective
         field := Ideal.Quotient.field (IsLocalRing.maximalIdeal R)
         contained := D.inSite ⟨IsLocalRing.maximalIdeal R, hmR⟩
         toBase := D.overS ⟨IsLocalRing.maximalIdeal R, hmR⟩
-        value := Sheaf.sectionEquiv (C := BigFppfOver B S hS)
+        value := CategoryTheory.Sheaf.sectionEquiv (C := BigFppfOver B S hS)
           (X := (BigAffineFppf.inclusion B S hS).obj
             (D.stage ⟨IsLocalRing.maximalIdeal R, hmR⟩))
           (F := formalSpectrum D) (BigFppfOver.topology B S hS)
@@ -110,3 +112,4 @@ theorem isJointlyRigSurjective_of_isRepresentableEtale_of_isJointlySurjective
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

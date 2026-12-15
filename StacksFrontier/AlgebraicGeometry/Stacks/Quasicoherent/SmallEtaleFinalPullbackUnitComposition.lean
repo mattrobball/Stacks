@@ -49,13 +49,15 @@ composite.
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -130,7 +132,7 @@ public theorem smallEtalePullbackUnit_factoredComp
         (smallEtalePushforwardRightCompIso B a b ab hab))
       (SheafOfModules.pullbackPushforwardAdjunction.{u} (smallEtaleStructureMapRing B ab)) =
       smallEtalePullbackFactoredCompIso B a b ab hab from by
-    rw [Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
+    rw [CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_comp,
       ← smallEtalePullbackFactoredCompIso_eq_leftAdjointCompIso]] at h
   simp only [Adjunction.ofNatIsoRight_unit, Adjunction.comp_unit_app, NatTrans.comp_app,
     Functor.whiskerLeft_app, Category.assoc] at h
@@ -298,3 +300,4 @@ end Composition
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

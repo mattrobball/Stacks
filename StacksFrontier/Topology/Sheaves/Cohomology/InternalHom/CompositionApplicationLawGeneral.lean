@@ -36,7 +36,7 @@ section Abstract
 variable {C : Type*} [Category C] (F : C ⥤ C ⥤ C)
 
 /-- Transport of the composition law along an isomorphism of the target object. -/
-private lemma transport_target {HLM HLM' HKL HKM HKM' K L M M' : C}
+private lemma _root_.Stacks.transport_target {HLM HLM' HKL HKM HKM' K L M M' : C}
     (comp : (F.obj HLM).obj HKL ⟶ HKM) (comp' : (F.obj HLM').obj HKL ⟶ HKM')
     (εKM : (F.obj HKM).obj K ⟶ M) (εKM' : (F.obj HKM').obj K ⟶ M') (εKL : (F.obj HKL).obj K ⟶ L)
     (εLM : (F.obj HLM).obj L ⟶ M) (εLM' : (F.obj HLM').obj L ⟶ M')
@@ -54,7 +54,7 @@ private lemma transport_target {HLM HLM' HKL HKM HKM' K L M M' : C}
     ← NatTrans.naturality_assoc, hεL]
 
 /-- Transport of the composition law along an isomorphism of the intermediate object. -/
-private lemma transport_middle {HLM HL'M HKL HKL' HKM K L L' M : C}
+private lemma _root_.Stacks.transport_middle {HLM HL'M HKL HKL' HKM K L L' M : C}
     (comp : (F.obj HLM).obj HKL ⟶ HKM) (comp' : (F.obj HL'M).obj HKL' ⟶ HKM)
     (εKM : (F.obj HKM).obj K ⟶ M) (εKL : (F.obj HKL).obj K ⟶ L) (εKL' : (F.obj HKL').obj K ⟶ L')
     (εLM : (F.obj HLM).obj L ⟶ M) (εL'M : (F.obj HL'M).obj L' ⟶ M)
@@ -75,7 +75,7 @@ private lemma transport_middle {HLM HL'M HKL HKL' HKM K L L' M : C}
     ← Functor.map_comp_assoc, hεK, Functor.map_comp_assoc, hεM, NatTrans.naturality_assoc]
 
 /-- Transport of the composition law along an isomorphism of the source object. -/
-private lemma transport_source {HLM HKL HK'L HKM HK'M K K' L M : C}
+private lemma _root_.Stacks.transport_source {HLM HKL HK'L HKM HK'M K K' L M : C}
     (comp : (F.obj HLM).obj HKL ⟶ HKM) (comp' : (F.obj HLM).obj HK'L ⟶ HK'M)
     (εKM : (F.obj HKM).obj K ⟶ M) (εK'M : (F.obj HK'M).obj K' ⟶ M)
     (εKL : (F.obj HKL).obj K ⟶ L) (εK'L : (F.obj HK'L).obj K' ⟶ L)
@@ -130,7 +130,7 @@ theorem derivedSheafHomTensorEquiv_naturality_target
     derivedSheafHomTensorEquiv Rc A B Z' (h ≫ ((derivedSheafHom Rc).obj (op B)).map m) =
       derivedSheafHomTensorEquiv Rc A B Z h ≫ m := by
   rw [derivedSheafHomTensorEquiv_eq Rc A B Z, derivedSheafHomTensorEquiv_eq Rc A B Z',
-    RingedSite.derivedCurryHomEquiv_naturality_target (ringedSite Rc) m h]
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_target (ringedSite Rc) m h]
 
 /-- The application morphism is natural in its target. -/
 theorem derivedSheafHomCounit_naturality_target (K : DerivedCategory (StructureSheafModules Rc))
@@ -162,8 +162,8 @@ theorem derivedSheafHomComposition_naturality_target'
           (((derivedSheafHom Rc).obj (op K)).obj L) ≫
         derivedSheafHomComposition Rc K L M' := by
   have h := derivedSheafHomComposition_natural_target Rc K L m
-  simp only [derivedSheafHomMap, derivedTensorMap, RingedSite.derivedSheafHomMap,
-    RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, op_id, NatTrans.id_app,
+  simp only [derivedSheafHomMap, derivedTensorMap, AlgebraicGeometry.RingedSite.derivedSheafHomMap,
+    AlgebraicGeometry.RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, op_id, NatTrans.id_app,
     Category.id_comp, Category.comp_id] at h
   exact h
 
@@ -179,8 +179,8 @@ theorem derivedSheafHomComposition_dinaturality_middle'
           (((derivedSheafHom Rc).obj (op K)).obj L) ≫
         derivedSheafHomComposition Rc K L M := by
   have h := derivedSheafHomComposition_dinatural_middle Rc K l M
-  simp only [derivedSheafHomMap, derivedTensorMap, RingedSite.derivedSheafHomMap,
-    RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, op_id, NatTrans.id_app,
+  simp only [derivedSheafHomMap, derivedTensorMap, AlgebraicGeometry.RingedSite.derivedSheafHomMap,
+    AlgebraicGeometry.RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, op_id, NatTrans.id_app,
     Category.id_comp, Category.comp_id] at h
   exact h
 
@@ -193,8 +193,8 @@ theorem derivedSheafHomComposition_naturality_source'
           (((derivedSheafHom Rc).map k.op).app L) ≫
         derivedSheafHomComposition Rc K' L M := by
   have h := derivedSheafHomComposition_natural_source Rc k L M
-  simp only [derivedSheafHomMap, derivedTensorMap, RingedSite.derivedSheafHomMap,
-    RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, NatTrans.id_app,
+  simp only [derivedSheafHomMap, derivedTensorMap, AlgebraicGeometry.RingedSite.derivedSheafHomMap,
+    AlgebraicGeometry.RingedSite.derivedTensorMap, CategoryTheory.Functor.map_id, NatTrans.id_app,
     Category.id_comp, Category.comp_id] at h
   exact h
 
@@ -281,13 +281,13 @@ Stacks 08J8 satisfy
 theorem compositionApplicationLaw (K L M : DerivedCategory (StructureSheafModules Rc)) :
     CompositionApplicationLaw Rc K L M := by
   have _ : ∀ A, (show CochainComplex (StructureSheafModules Rc) ℤ
-      from RingedSite.kInjectiveModel (ringedSite Rc) A).IsKInjective := fun A =>
-    RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) A
+      from AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) A).IsKInjective := fun A =>
+    AlgebraicGeometry.RingedSite.isKInjective_kInjectiveModel (ringedSite Rc) A
   have e : ∀ A, DerivedCategory.Q.obj (show CochainComplex (StructureSheafModules Rc) ℤ
-      from RingedSite.kInjectiveModel (ringedSite Rc) A) ≅ A :=
-    RingedSite.kInjectiveModelIso (ringedSite Rc)
-  have h := compositionApplicationLaw_model Rc (RingedSite.kInjectiveModel (ringedSite Rc) K)
-    (RingedSite.kInjectiveModel (ringedSite Rc) L) (RingedSite.kInjectiveModel (ringedSite Rc) M)
+      from AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) A) ≅ A :=
+    AlgebraicGeometry.RingedSite.kInjectiveModelIso (ringedSite Rc)
+  have h := compositionApplicationLaw_model Rc (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) K)
+    (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) L) (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) M)
   have h₁ := compositionApplicationLaw_of_iso_target Rc _ _ (e M).hom h
   have h₂ := compositionApplicationLaw_of_iso_middle Rc _ (e L).hom M h₁
   exact compositionApplicationLaw_of_iso_source Rc (e K).inv L M h₂

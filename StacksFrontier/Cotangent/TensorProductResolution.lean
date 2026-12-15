@@ -41,14 +41,16 @@ No Eilenberg–Zilber comparison is needed.
 * [Stacks Project, Tag 09DA](https://stacks.math.columbia.edu/tag/09DA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.AlgebraicTopology
 open scoped TensorProduct Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (R : Type u) [CommRing R] (A B : Type u) [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B]
@@ -292,3 +294,4 @@ theorem isResolution_tensorStandardResolution
 end CommAlgCat
 
 end
+end Stacks

@@ -335,7 +335,7 @@ as `Algebra.QuasiFinite A C`, from which they follow by name; `dim A = 1` is wea
   ega "0 23.2.7" "partial",
   ega "IV 18.9.7.8" "more general",
   ega "IV 9.5.7" "B is a Dedekind ring"]
-public theorem isDedekindDomain_and_comap_surjective_and_quasiFinite
+public theorem _root_.Stacks.IsIntegralClosure.isDedekindDomain_and_comap_surjective_and_quasiFinite
     (A K L C : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.DimensionLEOne A]
     [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra A L] [IsScalarTower A K L]

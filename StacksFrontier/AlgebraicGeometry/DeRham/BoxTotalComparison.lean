@@ -61,11 +61,11 @@ product of the two inverse images, and the passage to the box product.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 universe u
 
@@ -156,8 +156,8 @@ end Projections
 section Complexes
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-- The complex `𝓕^•` read as a complex of `a^{-1}𝒪_S`-modules: a finite-order differential
 operator on `X/S` is `a^{-1}𝒪_S`-linear. -/
@@ -170,14 +170,14 @@ abbrev rightComplex : CochainComplex (Modules (inverseImageBase b)) ℤ :=
 
 /-- The complex `p^{-1}𝓕^•` of `f^{-1}𝒪_S`-modules on `X ×_S Y`. -/
 abbrev leftInverseImageComplex
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) :
     CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℤ :=
   ((modulePullback (fstProjection a b)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj (leftComplex a K)
 
 /-- The complex `q^{-1}𝓖^•` of `f^{-1}𝒪_S`-modules on `X ×_S Y`. -/
 abbrev rightInverseImageComplex
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     CochainComplex (Modules (inverseImageBase (pullback.fst a b ≫ a))) ℤ :=
   ((modulePullback (sndProjection a b)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj (rightComplex b L)
@@ -203,7 +203,7 @@ variable (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
 a complex of quasi-coherent modules on `X ×_S Y` whose differentials are differential operators
 of finite order on `X ×_S Y / S`, for `𝓕^•` and `𝓖^•` strictly bounded below. -/
 def boxTotal : CochainComplex
-    (FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℤ :=
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a)) ℤ :=
   have := hasMapBifunctor_up_ℤ K L n₁ n₂
   HomologicalComplex.mapBifunctor K L (boxProductCurried a b) (ComplexShape.up ℤ)
 

@@ -71,7 +71,8 @@ morphism of `U` factors through the affine open at `uâ‚€`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -352,3 +353,4 @@ public theorem isVersalAt_iff_liftsAtResiduePoint_affineOpen [IsOpenImmersion iÎ
 end VersalAffineOpen
 
 end Deformation.Artin
+end Stacks

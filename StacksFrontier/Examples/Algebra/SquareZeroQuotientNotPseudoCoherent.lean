@@ -127,7 +127,7 @@ private theorem isNilpotent_of_mem_ker_towerTransition (n : ℕ) (x : towerRing 
 /-- The kernels of the transition maps of the tower are locally nilpotent; they are even of
 square zero. -/
 theorem locallyNilpotent_ker_tower_map_succ :
-    ∀ n, (RingHom.ker (tower.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent := by
+    ∀ n, (Ideal.LocallyNilpotent (RingHom.ker (tower.map (homOfLE (Nat.le_succ n)).op).hom)) := by
   intro n
   rw [tower_map_succ]
   exact isNilpotent_of_mem_ker_towerTransition n

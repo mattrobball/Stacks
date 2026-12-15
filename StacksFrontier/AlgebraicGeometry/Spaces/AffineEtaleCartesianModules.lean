@@ -47,9 +47,10 @@ modules on the affine étale site is cartesian.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
@@ -65,8 +66,9 @@ private theorem RingHom.Flat.ulift {R₀ S₀ : Type u} [CommRing R₀] [CommRin
     (RingHom.Flat.of_bijective ULift.ringEquiv.symm.bijective)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The sheaf of rings underlying the structure sheaf of the affine étale site of `F`. -/
@@ -92,7 +94,7 @@ theorem flat_affineEtaleStructurePresheaf_map {U V : AffineEtale B S hS F} (f : 
   rw [affineEtaleStructurePresheaf_eq B S hS F hF]
   have := AffineEtale.flat_toScheme_map B S hS F f
   exact RingHom.Flat.ulift
-    (Scheme.Hom.flat_appTop ((AffineEtale.toScheme B S hS F).map f))
+    (AlgebraicGeometry.Scheme.Hom.flat_appTop ((AffineEtale.toScheme B S hS F).map f))
 
 /-- A fibre product square of affine étale charts gives a pushout square of the structure
 rings. -/
@@ -105,7 +107,7 @@ theorem isPushout_affineEtaleStructurePresheaf
       ((affineEtaleStructureSheaf B S hS F hF).obj.map fst.op)
       ((affineEtaleStructureSheaf B S hS F hF).obj.map snd.op) := by
   rw [affineEtaleStructurePresheaf_eq B S hS F hF]
-  exact CommRingCat.isPushout_ulift (isPushout_appTop_of_isPullback
+  exact CommRingCat.isPushout_ulift (AlgebraicGeometry.isPushout_appTop_of_isPullback
     (Functor.map_isPullback (AffineEtale.toScheme B S hS F) h))
 
 /-- The image on underlying schemes of a covering family of affine étale charts is a flat
@@ -113,10 +115,10 @@ covering. -/
 private theorem presieve₀_map_toScheme_mem_flat {U : AffineEtale B S hS F}
     {E : PreZeroHypercover.{u + 1} U} (hE : AffineEtale.IsCovering B S hS F ⟨U, E⟩) :
     (E.map (AffineEtale.toScheme B S hS F)).presieve₀ ∈
-      Scheme.precoverage @Flat ((AffineEtale.toScheme B S hS F).obj U) := by
-  obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((AffineEtale.toScheme B S hS F).obj U) := by
+  obtain ⟨hs, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (AffineEtale.toScheme B S hS F))).mp hE.1.2
-  exact (Scheme.presieve₀_mem_precoverage_iff _).mpr
+  exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
     ⟨hs, fun i => by have := het i; infer_instance⟩
 
 /-- The covering families of the affine étale site of `F` are finite, and on the underlying
@@ -124,7 +126,7 @@ schemes they are flat coverings of affine schemes. -/
 theorem affineEtale_covering_finite_flat {U : AffineEtale B S hS F} (P : Presieve U)
     (hP : P ∈ AffineEtale.precoverage B S hS F U) :
     P.uncurry.Finite ∧ P.map (AffineEtale.toScheme B S hS F) ∈
-      Scheme.precoverage @Flat ((AffineEtale.toScheme B S hS F).obj U) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((AffineEtale.toScheme B S hS F).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
   have := hE.2
   refine ⟨Precoverage.ofArrows_mem_finite _ _, ?_⟩
@@ -158,7 +160,7 @@ theorem isSheaf_of_cartesian_affineEtale_over
         (R := (Over.forget U).op ⋙ (affineEtaleStructureSheaf B S hS F hF).obj) M f)) :
     Presheaf.IsSheaf ((AffineEtale.topology B S hS F).over U) M.presheaf := by
   let L := AffineEtale.toScheme B S hS F
-  have (X : Over U) : IsAffine ((Over.forget U ⋙ L).obj X) :=
+  have (X : Over U) : AlgebraicGeometry.IsAffine ((Over.forget U ⋙ L).obj X) :=
     AffineEtale.isAffine_toScheme B S hS F X.left
   refine Stacks.PresheafOfModules.isSheaf_of_affine_flat_refinements.{u, u + 1, m, u + 1, u}
     (Over.forget U ⋙ L)
@@ -174,7 +176,7 @@ theorem isSheaf_of_cartesian_affineEtale_over
 slice over `U` is cartesian over every morphism of that slice. -/
 theorem isIso_restrictionBaseChange_over_of_hasGlobalPresentation
     (M : SheafOfModules.{max m (u + 1)} (affineEtaleRingSheaf B S hS F hF))
-    (U : AffineEtale B S hS F) (hM : (M.over U).HasGlobalPresentation)
+    (U : AffineEtale B S hS F) (hM : (SheafOfModules.HasGlobalPresentation (M.over U)))
     {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, m}
       (R := (Over.forget U).op ⋙ (affineEtaleStructureSheaf B S hS F hF).obj)
@@ -240,7 +242,7 @@ cartesian: each restriction map exhibits its target as a base change of its sour
 @[stacks 0H04 "quasi-coherent implies cartesian"]
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{max m (u + 1)} (affineEtaleRingSheaf B S hS F hF))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {U V : AffineEtale B S hS F} (f : U ⟶ V) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u + 1, m} M.val f.op) := by
   classical
@@ -262,3 +264,4 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

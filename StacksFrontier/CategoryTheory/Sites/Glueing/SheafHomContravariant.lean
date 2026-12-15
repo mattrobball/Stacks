@@ -63,9 +63,10 @@ mathematical content sits.
 * [Stacks Project, Tag 0D86](https://stacks.math.columbia.edu/tag/0D86)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe t w u
 
@@ -100,7 +101,7 @@ def sheafHomBifunctor :
   obj G := sheafHomFunctor G.unop
   map g := sheafHomContraMap g.unop
   map_id G := by
-    simp only [sheafHomContraMap, unop_id, Functor.map_id]
+    simp only [sheafHomContraMap, unop_id, CategoryTheory.Functor.map_id]
     exact conjugateEquiv_id _
   map_comp g h := by
     simp only [sheafHomContraMap, unop_comp, Functor.map_comp]
@@ -229,3 +230,4 @@ def isLimitForkSheafHomContraMap {A B Q : Sheaf J (Type u)} {f g : A ⟶ B} {h :
 end CategoryTheory.SheafHomAdj
 
 end
+end Stacks

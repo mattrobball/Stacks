@@ -91,7 +91,7 @@ universal property is all the proof uses.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Localization
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 universe u
 

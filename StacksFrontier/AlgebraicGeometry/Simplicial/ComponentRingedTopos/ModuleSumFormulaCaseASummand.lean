@@ -85,9 +85,10 @@ single ring-level identification.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.RestrictRan
@@ -355,3 +356,4 @@ theorem homEquiv_transitionPullbackModulesIsoA_hom_app_comp (φ : n ⟶ m)
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

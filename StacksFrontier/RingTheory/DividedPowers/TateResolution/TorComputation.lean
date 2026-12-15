@@ -39,11 +39,13 @@ quotient `𝒜 i / I·𝒜 i`, which is the form in which the derivation of Tag 
 * [Stacks Project, Tag 09PQ](https://stacks.math.columbia.edu/tag/09PQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open CategoryTheory Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory Limits CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -252,3 +254,4 @@ end Resolution
 end DividedPowers.TateResolution
 
 end
+end Stacks

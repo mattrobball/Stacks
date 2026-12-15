@@ -68,19 +68,19 @@ variable {κ : Cardinal.{u}}
 /-- **Stacks 000Q, uniform form.** If a scheme `Y` is covered by the images of a family of
 open immersions `g i : X i ⟶ Y` indexed by a type `ι`, and a single cardinal `c` bounds both
 `#ι` and the size of every `X i`, then `size Y ≤ c`. -/
-theorem Scheme.size_le_of_isOpenImmersion_cover {Y : Scheme.{u}} {ι : Type u} [Nonempty ι]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion_cover {Y : Scheme.{u}} {ι : Type u} [Nonempty ι]
     {X : ι → Scheme.{u}} (g : ∀ i, X i ⟶ Y) (hg : ∀ i, IsOpenImmersion (g i))
     (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i)) {c : Cardinal.{u}} (hι : #ι ≤ c)
-    (hX : ∀ i, (X i).size ≤ c) : Y.size ≤ c := by
+    (hX : ∀ i, (Stacks.AlgebraicGeometry.Scheme.size (X i)) ≤ c) : (Stacks.AlgebraicGeometry.Scheme.size Y) ≤ c := by
   have := hg
   have hsup : ⨆ i, (g i).opensRange = ⊤ := by
     refine Opens.ext (Set.eq_univ_of_forall fun y => ?_)
     obtain ⟨i, hi⟩ := hcov y
     rw [Opens.coe_iSup]
     exact Set.mem_iUnion.mpr ⟨i, hi⟩
-  refine (Scheme.size_le_of_iSup_eq_top (fun i => (g i).opensRange) hsup).trans
+  refine (Stacks.AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top (fun i => (g i).opensRange) hsup).trans
     (max_le hι (ciSup_le' fun i => ?_))
-  rw [← Scheme.size_congr (g i).isoOpensRange]
+  rw [← Stacks.AlgebraicGeometry.Scheme.size_congr (g i).isoOpensRange]
   exact hX i
 
 /-! ### The absolute projective spectrum -/
@@ -88,12 +88,12 @@ theorem Scheme.size_le_of_isOpenImmersion_cover {Y : Scheme.{u}} {ι : Type u} [
 /-- **Stacks 000R (6) and (9) for an absolute `Proj`, in the cutoff form.** If `A` has
 cardinality at most `Bound(size T) = size(T) ^ ℵ₀` for an object `T` of `Sch_κ`, then
 `Proj 𝒜` is an object of `Sch_κ`. -/
-theorem Scheme.size_Proj_lt_of_mk_le (hκ : ℵ₀ < κ) (hsl : Cardinal.IsStrongPrelimit κ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.size_Proj_lt_of_mk_le (hκ : ℵ₀ < κ) (hsl : Cardinal.IsStrongPrelimit κ)
     {σ : Type*} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ)
-    [GradedRing 𝒜] {T : Scheme.{u}} (hT : T.size < κ) (h : #A ≤ T.size ^ ℵ₀) :
-    (Proj 𝒜).size < κ :=
-  (Scheme.size_Proj_le 𝒜).trans_lt
-    (max_lt hκ (h.trans_lt (Cardinal.power_aleph0_lt_of_isStrongPrelimit hκ hsl hT)))
+    [GradedRing 𝒜] {T : Scheme.{u}} (hT : (Stacks.AlgebraicGeometry.Scheme.size T) < κ) (h : #A ≤ (Stacks.AlgebraicGeometry.Scheme.size T) ^ ℵ₀) :
+    (Stacks.AlgebraicGeometry.Scheme.size (Proj 𝒜)) < κ :=
+  (Stacks.AlgebraicGeometry.Scheme.size_Proj_le 𝒜).trans_lt
+    (max_lt hκ (h.trans_lt (Stacks.Cardinal.power_aleph0_lt_of_isStrongPrelimit hκ hsl hT)))
 
 end AlgebraicGeometry
 
@@ -108,7 +108,7 @@ them. Then `size (Proj_S(𝒜)) ≤ c`. -/
 theorem size_relativeProj_le (s : Situation.{u}) {c : Cardinal.{u}} (hc : ℵ₀ ≤ c)
     (hbase : #s.base.affineOpens ≤ c)
     (hsec : ∀ W : s.base.affineOpens, #(s.sectionRing W.val) ≤ c) :
-    (relativeProj s).size ≤ c := by
+    (AlgebraicGeometry.Scheme.size (relativeProj s)) ≤ c := by
   have : Nonempty s.base.affineOpens := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot s.base⟩⟩
   refine AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion_cover (relativeProjChart s)
     (fun W => inferInstance) (fun x => ?_) hbase
@@ -128,12 +128,12 @@ scheme of that site**, provided the graded rings of sections over the affine ope
 base are uniformly bounded by a cardinal below the cutoff. This is the size condition on the
 blowing up of Stacks 085Q, and on the blowing up of an algebraic space at a closed point,
 Stacks 0BHE. -/
-theorem contains_relativeProj (B : BigFppfSite.{u}) (s : Situation.{u}) {c : Cardinal.{u}}
-    (hc : c < B.cutoff) (hbase : s.base.size ≤ c)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_relativeProj (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (s : Situation.{u}) {c : Cardinal.{u}}
+    (hc : c < B.cutoff) (hbase : (Stacks.AlgebraicGeometry.Scheme.size s.base) ≤ c)
     (hsec : ∀ W : s.base.affineOpens, #(s.sectionRing W.val) ≤ c) :
     B.Contains (Situation.relativeProj s) :=
-  (Situation.size_relativeProj_le s ((Scheme.aleph0_le_size s.base).trans hbase)
-    ((Scheme.mk_affineOpens_le_size s.base).trans hbase) hsec).trans_lt hc
+  (Situation.size_relativeProj_le s ((Stacks.AlgebraicGeometry.Scheme.aleph0_le_size s.base).trans hbase)
+    ((Stacks.AlgebraicGeometry.Scheme.mk_affineOpens_le_size s.base).trans hbase) hsec).trans_lt hc
 
 end AlgebraicGeometry.BigFppfSite
 

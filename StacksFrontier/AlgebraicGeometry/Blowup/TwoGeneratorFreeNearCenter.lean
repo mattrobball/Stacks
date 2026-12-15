@@ -61,7 +61,7 @@ namespace AlgebraicGeometry
 /-- Let `b : X' ⟶ X` be universally closed. If every point of `X'` lying over `T` belongs to the
 open `W`, then there is an open `U` of `X` containing `T` with `b ⁻¹ᵁ U ≤ W`. -/
 @[ega "IV 15.5.10" "more general"]
-theorem exists_opens_preimage_le_of_universallyClosed {X X' : Scheme.{u}} (b : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.exists_opens_preimage_le_of_universallyClosed {X X' : Scheme.{u}} (b : X' ⟶ X)
     [UniversallyClosed b] (W : X'.Opens) (T : Set X)
     (hT : ∀ x' : X', b.base x' ∈ T → x' ∈ W) :
     ∃ U : X.Opens, T ⊆ (U : Set X) ∧ b ⁻¹ᵁ U ≤ W := by
@@ -73,7 +73,7 @@ theorem exists_opens_preimage_le_of_universallyClosed {X X' : Scheme.{u}} (b : X
 
 /-- A morphism of modules whose restriction to an open `U` is an isomorphism restricts to an
 isomorphism on every open `W ≤ U`. -/
-theorem isIso_restrictFunctor_map_of_le {X : Scheme.{u}} {U W : X.Opens} (h : W ≤ U)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_restrictFunctor_map_of_le {X : Scheme.{u}} {U W : X.Opens} (h : W ≤ U)
     {M N : X.Modules} (φ : M ⟶ N)
     (hφ : IsIso ((Scheme.Modules.restrictFunctor U.ι).map φ)) :
     IsIso ((Scheme.Modules.restrictFunctor W.ι).map φ) := by
@@ -108,9 +108,9 @@ theorem exists_opens_center_preimage_le
         modificationToBase A f₁ f₂ ⁻¹ᵁ U ≤ W := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   have := isProper_modificationToBase A f₁ f₂
-  exact exists_opens_preimage_le_of_universallyClosed (modificationToBase A f₁ f₂) W _
+  exact AlgebraicGeometry.exists_opens_preimage_le_of_universallyClosed (modificationToBase A f₁ f₂) W _
     fun x' hx' => hW <| by
-      rwa [range_eq_preimage_range_of_isPullback (twoGenerator_isPullback A f₁ f₂)]
+      rwa [AlgebraicGeometry.range_eq_preimage_range_of_isPullback (twoGenerator_isPullback A f₁ f₂)]
 
 /-- Let `G` be a finite locally free module on the modification whose pullback to the exceptional
 line is free of rank `r`. Then there are an open neighbourhood `U` of the centre in the base and a
@@ -135,7 +135,7 @@ theorem exists_opens_center_isIso_restrict_hom_free [IsNoetherianRing A] (r : �
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   obtain ⟨α, hαi, -, W, hWE, hαW⟩ := exists_hom_free_isIso_near_exceptional A f₁ f₂ r hG e
   obtain ⟨U, hUZ, hUW⟩ := exists_opens_center_preimage_le A f₁ f₂ W hWE
-  exact ⟨U, α, hUZ, hαi, isIso_restrictFunctor_map_of_le hUW α hαW⟩
+  exact ⟨U, α, hUZ, hαi, AlgebraicGeometry.isIso_restrictFunctor_map_of_le hUW α hαW⟩
 
 /-! ### The exceptional line and the complement of the centre -/
 
@@ -198,10 +198,10 @@ theorem exists_opens_cover_isIso_restrict_hom_free [IsNoetherianRing A] (r : ℕ
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   have := isProper_modificationToBase A f₁ f₂
   obtain ⟨α, hαi, -, W, hWE, hαW⟩ := exists_hom_free_isIso_near_exceptional A f₁ f₂ r hG e
-  obtain ⟨U, hUZ, hUW⟩ := exists_opens_preimage_le_of_universallyClosed
+  obtain ⟨U, hUZ, hUW⟩ := AlgebraicGeometry.exists_opens_preimage_le_of_universallyClosed
     (modificationToBase A f₁ f₂) W ((centerIdealSheaf A f₁ f₂).support : Set (Spec (.of A)))
     fun x' hx' => hWE (by rwa [range_exceptionalToModification_eq_preimage_support A f₁ f₂])
-  refine ⟨U, α, ?_, hαi, isIso_restrictFunctor_map_of_le hUW α hαW⟩
+  refine ⟨U, α, ?_, hαi, AlgebraicGeometry.isIso_restrictFunctor_map_of_le hUW α hαW⟩
   exact top_le_iff.mp fun x _ =>
     (em (x ∈ ((centerIdealSheaf A f₁ f₂).support : Set (Spec (.of A))))).imp (fun hx => hUZ hx) id
 

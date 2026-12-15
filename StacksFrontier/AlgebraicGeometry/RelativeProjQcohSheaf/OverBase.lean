@@ -167,7 +167,7 @@ theorem sigma_mk_eq_of_fst_eq {α : Type*} {β : α → Type*} {g : α} (ξ : Σ
 equivalence classes of quadruples over `f`: the fibre of a dependent sum over a fixed value of
 the index is the summand at that index. -/
 def Fd.overFunctorObjEquiv (X : Over S) :
-    Fd.over A d X ≃ Quotient (Quadruple.setoid X.hom A d) where
+    Fd.over A d X ≃ _root_.Quotient (Quadruple.setoid X.hom A d) where
   toFun ξ := ξ.property ▸ ξ.val.2
   invFun q := ⟨⟨X.hom, q⟩, rfl⟩
   left_inv ξ := Subtype.ext (sigma_mk_eq_of_fst_eq ξ.val ξ.property)
@@ -176,7 +176,7 @@ def Fd.overFunctorObjEquiv (X : Over S) :
 /-- The inverse of `Fd.overFunctorObjEquiv` sends a class `q` of quadruples over `f : T ⟶ S` to
 the point of `F_d(T)` given by the pair `(f, q)`. -/
 @[simp] theorem Fd.overFunctorObjEquiv_symm_apply (X : Over S)
-    (q : Quotient (Quadruple.setoid X.hom A d)) :
+    (q : _root_.Quotient (Quadruple.setoid X.hom A d)) :
     ((Fd.overFunctorObjEquiv A d X).symm q).val = ⟨X.hom, q⟩ := rfl
 
 /-- The class of a quadruple over the structure morphism, as a point of the fibre. -/

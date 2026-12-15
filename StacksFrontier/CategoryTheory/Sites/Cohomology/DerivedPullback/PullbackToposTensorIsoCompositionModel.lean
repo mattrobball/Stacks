@@ -120,7 +120,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section TensorNaturality
 
-variable (W : RingedSite.{u, u, u})
+variable (W : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]
@@ -158,7 +158,7 @@ end TensorNaturality
 
 section Monos
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -173,11 +173,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
@@ -250,7 +250,7 @@ end Monos
 
 section Composite
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -272,7 +272,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -282,7 +282,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy (g.comp f)).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
 
 /-- **The comparison of Stacks 07A4 is compatible with composition of morphisms of ringed topoi,
 at a pair of K-flat complexes with flat terms.**  For such complexes `K`, `L` of `O''`-modules,
@@ -333,7 +333,7 @@ theorem derivedPullbackTensorIso_comp_app_of_kFlat
       DerivedCategory.Q.map
             (e.hom.app (((Stacks.SheafOfModules.Tensor.tensorComplex Z.O).obj P).obj N)) ≫
           DerivedCategory.Q.map (pullbackTensorComplexIso (g.comp f)
-            (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
+            (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
         DerivedCategory.Q.map
             ((pullbackComplex f).map (pullbackTensorComplexIso g hmosg P N).hom) ≫
           DerivedCategory.Q.map (pullbackTensorComplexIso f hmosf
@@ -354,7 +354,7 @@ theorem derivedPullbackTensorIso_comp_app_of_kFlat
               (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.O)).obj
             (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L)) ≫
         (derivedPullbackTensorIso (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom.app
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom.app
             (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) =
       (derivedPullback f).map
           ((derivedPullbackTensorIso g hmosg).hom.app
@@ -376,12 +376,12 @@ theorem derivedPullbackTensorIso_comp_app_of_kFlat
     (derivedPullbackTensorIso g hmosg).hom
     (derivedPullbackTensorIso f hmosf).hom
     (derivedPullbackTensorIso (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).hom
     (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
     (mono_derivedTensorMap_pullbackComparisonQ (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL hflatK hflatL)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL hflatK hflatL)
     (mono_toTensor_pullbackComplex (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL hflatK hflatL)
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL hflatK hflatL)
     (hcompQ K) (hcompQ L)
     (hcompQ (((Stacks.SheafOfModules.Tensor.tensorComplex Z.O).obj K).obj L))
     (pullbackComparisonQ_naturality f (pullbackTensorComplexIso g hmosg K L).hom)
@@ -391,11 +391,11 @@ theorem derivedPullbackTensorIso_comp_app_of_kFlat
       (kFlat_pullbackComplex' g hmosg K hK hflatK)
       (kFlat_pullbackComplex' g hmosg L hL hflatL)
       (fun i => isFlat_pullbackComplex_X g hmosg
-        (RingedToposSiteHom.pullbackPreservesIsFlat g) K hflatK i)
+        (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat g) K hflatK i)
       (fun i => isFlat_pullbackComplex_X g hmosg
-        (RingedToposSiteHom.pullbackPreservesIsFlat g) L hflatL i)).symm : _)
+        (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat g) L hflatL i)).symm : _)
     ((toTensor_square_of_kFlat (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) K L hK hL
       hflatK hflatL).symm : _)
     (htotal K L)
   exact h

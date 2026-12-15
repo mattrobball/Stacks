@@ -52,9 +52,10 @@ derived tensor product appears in the statements.
 * [Stacks Project, Tag 0E9Q](https://stacks.math.columbia.edu/tag/0E9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -301,3 +302,4 @@ theorem isZero_homology_upperShriekFunctor_unit_of_notMem_Icc
 end Dualizing
 
 end
+end Stacks

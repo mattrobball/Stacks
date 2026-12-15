@@ -74,25 +74,27 @@ closed subscheme `Z'`.
 * [Stacks Project, Tag 095H](https://stacks.math.columbia.edu/tag/095H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 /-- Stacks 095R for sheaves of sets over an affine base. -/
 @[sga "4 IX 2.14" "(i), special case", sga "4 XIV 1.11" "finite-morphism case"]
 private theorem isConstructibleSetSheaf_pushforward_of_isFinite_of_isAffine {T S : B.Scheme}
-    (p : T ⟶ S) [IsFinite (B.inclusion.map p)] [IsAffine (B.inclusion.obj S)]
+    (p : T ⟶ S) [AlgebraicGeometry.IsFinite (B.inclusion.map p)] [AlgebraicGeometry.IsAffine (B.inclusion.obj S)]
     (hfp : FinitePresentation (B.inclusion.map p))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
-  have : IsAffine (B.inclusion.obj T) := isAffine_of_isAffineHom (B.inclusion.map p)
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map p)
   obtain ⟨S', hS'aff, g, hg, hgft, Z', i, hi, hfin, het⟩ :=
     exists_surjective_affine_baseChange_thickening_finiteEtale_general (B.inclusion.map p) hfp
   have := hi.1
@@ -110,15 +112,15 @@ private theorem isConstructibleSetSheaf_pushforward_of_isFinite_of_isAffine {T S
   have sq : IsPullback (B.inclusion.map fstB) (B.inclusion.map sndB) (B.inclusion.map p)
       (B.inclusion.map gB) := IsPullback.of_hasPullback _ _
   have hcomm : fstB ≫ p = sndB ≫ gB := B.inclusion.map_injective sq.w
-  have : IsAffine (B.inclusion.obj oS') := hS'aff
-  have : IsFinite (B.inclusion.map iB) := inferInstanceAs (IsFinite i)
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj oS') := hS'aff
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map iB) := inferInstanceAs (AlgebraicGeometry.IsFinite i)
   have : UniversalHomeomorphism (B.inclusion.map iB) :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i hi.2
-  have : IsFinite (B.inclusion.map (iB ≫ sndB)) := hfin
-  have : Etale (B.inclusion.map (iB ≫ sndB)) := het
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map (iB ≫ sndB)) := hfin
+  have : AlgebraicGeometry.Etale (B.inclusion.map (iB ≫ sndB)) := het
   refine setConstructibilityDescendsAlongSurjective B oS' S gB hg.surj
-    (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _)
-    (Scheme.compactSpace_of_isAffine _) (quasiSeparatedSpace_of_isAffine _) _ ?_
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _) _ ?_
   have := isIso_smallEtaleBaseChangeNatTrans_univ.{u, 0} B fstB sndB p gB sq hcomm F
   refine isConstructibleSetSheaf_congr B _
     (asIso ((smallEtaleBaseChangeNatTransUniv.{u, 0} B fstB sndB p gB hcomm).app F)).symm ?_
@@ -151,12 +153,12 @@ registration. -/
   sga "4 XIV 1.11" "partial",
   sga "4 XIV 1.5" "special case"]
 public theorem isConstructibleSetSheaf_pushforward_of_isFinite {T S : B.Scheme} (p : T ⟶ S)
-    [IsFinite (B.inclusion.map p)] (hfp : FinitePresentation (B.inclusion.map p))
+    [AlgebraicGeometry.IsFinite (B.inclusion.map p)] (hfp : FinitePresentation (B.inclusion.map p))
     (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
   classical
-  have hUopen : ∀ i, IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
+  have hUopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i) :=
     fun i => (B.inclusion.obj S).affineOpenCover.openCover.map_prop i
   have hUc : ∀ i, B.Contains ((B.inclusion.obj S).affineOpenCover.openCover.X i) := fun i =>
     have := hUopen i
@@ -168,16 +170,16 @@ public theorem isConstructibleSetSheaf_pushforward_of_isFinite {T S : B.Scheme} 
       ((B.inclusion.obj S).affineOpenCover.openCover.f i) :
         B.obj _ (hUc i) ⟶ B.obj S.obj S.property), by
       have := hUopen i
-      change Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
+      change AlgebraicGeometry.Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       infer_instance⟩
   refine isConstructibleFiniteSheaf_of_openCover B S _
     (fun i => (W i).obj.left) (fun i => (W i).obj.hom) hUopen
     (B.inclusion.obj S).affineOpenCover.openCover.iUnion_range.symm fun i => ?_
-  have hEtW : Etale (B.inclusion.map (W i).obj.hom) := (W i).property
-  have : IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
+  have hEtW : AlgebraicGeometry.Etale (B.inclusion.map (W i).obj.hom) := (W i).property
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map (baseChangedEtaleProjection B p (W i))) :=
     MorphismProperty.of_isPullback (isPullback_splitBaseChange B p (W i)) inferInstance
-  have : IsAffine (B.inclusion.obj (W i).obj.left) :=
-    Scheme.isAffine_affineCover (B.inclusion.obj S) i
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (W i).obj.left) :=
+    AlgebraicGeometry.Scheme.isAffine_affineCover (B.inclusion.obj S) i
   refine isConstructibleSetSheaf_congr B _
     ((smallInverseImageIsoPostcomposePushforward B (W i).obj.hom
       (Type (u + 1))).app _).symm ?_
@@ -192,3 +194,4 @@ public theorem isConstructibleSetSheaf_pushforward_of_isFinite {T S : B.Scheme} 
 end AlgebraicGeometry
 
 end
+end Stacks

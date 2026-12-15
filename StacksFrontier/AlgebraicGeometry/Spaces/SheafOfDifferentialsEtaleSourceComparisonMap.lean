@@ -73,15 +73,17 @@ least these places, each of which can now drop it:
   image of modules and their adjunction.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### Stacks 04CU for the comparison map of Stacks 04CX -/
@@ -118,3 +120,4 @@ theorem isIso_pullbackDifferentialsMap_of_isEtale (a : U ⟶ X) (ha : IsEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

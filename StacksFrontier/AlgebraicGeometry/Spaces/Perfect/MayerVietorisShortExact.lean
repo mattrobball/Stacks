@@ -57,15 +57,17 @@ are read off.  The statement of `key` goes through `CategoryTheory.Functor.mapSh
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -117,22 +119,22 @@ theorem shortExact_edsShriekMayerVietoris_of_stalks
     (hdV : ∀ x : GeometricPoint B S hS W.obj,
       x.image ∉ Set.range (pointsMap B S hS Uo.toFunctor Uo.ι) →
       IsIso ((edsModuleStalk B S hS x).map (adjV.counit.app F))) :
-    (ShortComplex.mayerVietoris
+    (CategoryTheory.ShortComplex.mayerVietoris
       ((edsShriekOpenComparison B S hS hsq adjU adjP).app F)
       ((edsShriekEtaleComparison B S hS hsq adjV adjP).app F)
       (adjU.counit.app F) (adjV.counit.app F)
       (zero_edsShriekMayerVietoris B S hS hsq adjU adjV adjP F)).ShortExact := by
   classical
   have key : ∀ x : GeometricPoint B S hS W.obj, ((edsModuleStalk B S hS x).mapShortComplex.obj
-      (ShortComplex.mayerVietoris
+      (CategoryTheory.ShortComplex.mayerVietoris
       ((edsShriekOpenComparison B S hS hsq adjU adjP).app F)
       ((edsShriekEtaleComparison B S hS hsq adjV adjP).app F)
       (adjU.counit.app F) (adjV.counit.app F)
       (zero_edsShriekMayerVietoris B S hS hsq adjU adjV adjP F))).ShortExact := by
     intro x
     by_cases hx : x.image ∈ Set.range (pointsMap B S hS Uo.toFunctor Uo.ι)
-    · exact ShortComplex.shortExact_map_of_isIso _ _ _ _ _ _ (hbU x hx) (hgU x hx)
-    · exact ShortComplex.shortExact_map_of_isZero _ _ _ _ _ _ (hPzero x hx) (hUzero x hx)
+    · exact CategoryTheory.ShortComplex.shortExact_map_of_isIso _ _ _ _ _ _ (hbU x hx) (hgU x hx)
+    · exact CategoryTheory.ShortComplex.shortExact_map_of_isZero _ _ _ _ _ _ (hPzero x hx) (hUzero x hx)
         (hdV x hx)
   refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
   · refine Stacks.shortComplex_exact_of_forall_exact_map_sheafModuleFiber
@@ -149,3 +151,4 @@ theorem shortExact_edsShriekMayerVietoris_of_stalks
 end AlgebraicGeometry.Space
 
 end
+end Stacks

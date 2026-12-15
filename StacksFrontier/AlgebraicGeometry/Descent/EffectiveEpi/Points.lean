@@ -29,6 +29,7 @@ then its pointwise reading, so both spellings are recorded here.
 * [Stacks Project, Tag 02KI](https://stacks.math.columbia.edu/tag/02KI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -36,21 +37,23 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks 02KI.** For a morphism of schemes `f : X ⟶ S` the natural map
 `|X ×_S X| → |X| ×_{|S|} |X|` of underlying sets is surjective. -/
 @[stacks 02KI]
-public theorem pullbackComparison_forget_self_surjective {X S : Scheme.{u}} (f : X ⟶ S) :
-    Function.Surjective (pullbackComparison forget f f) :=
-  pullbackComparison_forget_surjective f f
+public theorem pullbackComparison_forget_self_surjective {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    Function.Surjective (pullbackComparison AlgebraicGeometry.Scheme.forget f f) :=
+  AlgebraicGeometry.Scheme.pullbackComparison_forget_surjective f f
 
 /-- Stacks 02KI read pointwise: two points of `X` with the same image in `S` are the two
 projections of a point of `X ×_S X`. -/
-public theorem exists_preimage_pullback_self {X S : Scheme.{u}} (f : X ⟶ S) (x y : X)
+public theorem exists_preimage_pullback_self {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x y : X)
     (h : f x = f y) :
     ∃ z : ↑(pullback f f), pullback.fst f f z = x ∧ pullback.snd f f z = y :=
-  Pullback.exists_preimage_pullback x y h
+  AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

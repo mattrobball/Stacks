@@ -96,10 +96,10 @@ namespace Stacks.ResolutionOfSurfaces
 public theorem support_colon_subset_sdiff_of_comap_eq {X : Scheme.{u}} (Z E : X.IdealSheafData)
     (hE : ∀ U : X.affineOpens, (E.ideal U : Submodule Γ(X, U) Γ(X, U)).FG) (U : X.Opens)
     (h : Z.comap U.ι = E.comap U.ι) :
-    ((Z.colon E hE).support : Set X) ⊆ (Z.support : Set X) \ (U : Set X) := by
+    (((AlgebraicGeometry.Scheme.IdealSheafData.colon Z E hE)).support : Set X) ⊆ (Z.support : Set X) \ (U : Set X) := by
   intro x hx
   refine ⟨Scheme.IdealSheafData.support_antitone
-    (show Z ≤ Z.colon E hE from fun _ => Ideal.le_colon) hx, fun hxU => ?_⟩
+    (show Z ≤ (AlgebraicGeometry.Scheme.IdealSheafData.colon Z E hE) from fun _ => Ideal.le_colon) hx, fun hxU => ?_⟩
   obtain ⟨V₀, hV, hxV, hVU₀⟩ := exists_isAffineOpen_mem_and_subset hxU
   set V : X.affineOpens := ⟨V₀, hV⟩ with hVdef
   have hVU : V.val ≤ U := hVU₀
@@ -113,9 +113,9 @@ public theorem support_colon_subset_sdiff_of_comap_eq {X : Scheme.{u}} (Z E : X.
       (fun K : V.val.toScheme.IdealSheafData => K.ideal ⟨⊤, isAffineOpen_top _⟩) hV'
     exact eq_of_heq ((Stacks.Divisors.ideal_comap_top_heq Z V).symm.trans
       ((heq_of_eq hv).trans (Stacks.Divisors.ideal_comap_top_heq E V)))
-  have htop : (Z.colon E hE).ideal V = ⊤ := by
+  have htop : ((AlgebraicGeometry.Scheme.IdealSheafData.colon Z E hE)).ideal V = ⊤ := by
     refine (Ideal.eq_top_iff_one _).mpr ?_
-    rw [Scheme.IdealSheafData.ideal_colon, heq, Submodule.mem_colon]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_colon, heq, Submodule.mem_colon]
     intro a ha
     simpa using ha
   have hzero := (Scheme.IdealSheafData.mem_support_iff_of_mem (U := V) hxV').mp hx
@@ -133,8 +133,8 @@ private theorem eq_empty_of_isOpen_subset_supportSet {Y : Scheme.{u}} {D : Y.Ide
 /-- Every point outside the support of `M` is the image of a point of the blowup of `M`. -/
 private theorem exists_blowUpToBase_eq_of_mem_compl_support {X : Scheme.{u}}
     (M : X.IdealSheafData) {y : X} (hy : y ∈ (M.support.compl : X.Opens)) :
-    ∃ z, blowUpToBase M z = y := by
-  obtain ⟨z, hz⟩ := (blowUpToBase M ∣_ M.support.compl).surjective ⟨y, hy⟩
+    ∃ z, AlgebraicGeometry.blowUpToBase M z = y := by
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.blowUpToBase M ∣_ M.support.compl).surjective ⟨y, hy⟩
   refine ⟨z.val, ?_⟩
   have := congrArg Subtype.val hz
   rwa [morphismRestrict_base_coe] at this
@@ -160,13 +160,13 @@ public theorem PointBlowupChain.exists_finite_forall_exists_isIso_stalkMap {X Y 
       have hww : w' = w := by simpa using hmem
       exact hx (by rw [← hw'x, hww]; exact Set.mem_insert _ _)
     obtain ⟨z, hz'⟩ := exists_blowUpToBase_eq_of_mem_compl_support M hw'
-    have : IsIso ((blowUpToBase M).stalkMap z) :=
-      isIso_stalkMap_of_isIso_morphismRestrict (blowUpToBase M) inferInstance
-        (U := M.support.compl) (show z ∈ (blowUpToBase M) ⁻¹ᵁ M.support.compl from
-          show (blowUpToBase M) z ∈ M.support.compl from hz' ▸ hw')
+    have : IsIso ((AlgebraicGeometry.blowUpToBase M).stalkMap z) :=
+      AlgebraicGeometry.isIso_stalkMap_of_isIso_morphismRestrict (AlgebraicGeometry.blowUpToBase M) inferInstance
+        (U := M.support.compl) (show z ∈ (AlgebraicGeometry.blowUpToBase M) ⁻¹ᵁ M.support.compl from
+          show (AlgebraicGeometry.blowUpToBase M) z ∈ M.support.compl from hz' ▸ hw')
     refine ⟨z, by simp [hz', hw'x], ?_⟩
     rw [Scheme.Hom.stalkMap_comp]
-    have hh : IsIso (h.stalkMap ((blowUpToBase M) z)) := hz' ▸ hw'iso
+    have hh : IsIso (h.stalkMap ((AlgebraicGeometry.blowUpToBase M) z)) := hz' ▸ hw'iso
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ hh inferInstance
 
 /-- If the inverse image of a closed subscheme `Z` along a sequence of blowups at closed points
@@ -240,8 +240,8 @@ public theorem isNowhereDense_support_of_ne_bot {X : Scheme.{u}} [IrreducibleSpa
     (hX : AlgebraicGeometry.IsRegular X) (Z : X.IdealSheafData) (hZ : Z ≠ ⊥) :
     IsNowhereDense (Z.support : Set X) := by
   refine isNowhereDense_support_of_irreducibleSpace Z fun h => hZ ?_
-  have : IsNormal X := isNormal_of_isRegular X hX
-  have : IsReduced X := isReduced_of_isReduced_stalk X
+  have : AlgebraicGeometry.IsNormal X := AlgebraicGeometry.isNormal_of_isRegular X hX
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_isReduced_stalk X
   exact Scheme.IdealSheafData.support_eq_top_iff.mp
     (SetLike.coe_injective (h.trans TopologicalSpace.Closeds.coe_top.symm))
 
@@ -266,7 +266,7 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isNowh
   obtain ⟨hlocNoeth, hstalk⟩ :
       IsLocallyNoetherian X ∧ ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
     ((AlgebraicGeometry.isRegular_tfae X).out 1 2 (by simp) (by simp)).mp hX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨D, Z', hD, hZ', hcover⟩ :=
     AlgebraicGeometry.exists_integral_effectiveCartierDivisors_cover X Z hZ (Or.inr hX)
   have hcover' : (Z.support : Set X) ⊆
@@ -277,7 +277,7 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isNowh
       (fun I : D => (I.val : X.IdealSheafData)) Z' (fun I => hD I.val I.property) hZ' hcover'
   set E : X.IdealSheafData := a.prod fun I n => (I.val : X.IdealSheafData) ^ n with hEdef
   set Q : X.IdealSheafData :=
-    Z.colon E (AlgebraicGeometry.fg_ideal_of_isEffectiveCartierDivisor E hE) with hQ
+    (AlgebraicGeometry.Scheme.IdealSheafData.colon Z E (AlgebraicGeometry.fg_ideal_of_isEffectiveCartierDivisor E hE)) with hQ
   have hfactor : E * Q = Z :=
     AlgebraicGeometry.mul_colon_eq_of_isEffectiveCartierDivisor E Z hE hZE
   have hcoheight : ∀ x ∈ (Z.support : Set X) \ (U : Set X), Order.coheight x = 2 := by
@@ -325,23 +325,23 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isNowh
 divisor whose support is the open preimage of `x`, is empty. -/
 public theorem isOpenImmersion_blowUpToBase_of_isClopen {X : Scheme.{u}} {x : X}
     (hx : IsClopen ({x} : Set X)) :
-    IsOpenImmersion (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩)) ∧
-      Set.range (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩)).base =
+    IsOpenImmersion (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩)) ∧
+      Set.range (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩)).base =
         {x}ᶜ := by
   set M : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩
   have hsupp : (M.support : Set X) = {x} := by
     rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
-  have hempty : (blowUpToBase M).base ⁻¹' {x} = ∅ := by
+  have hempty : (AlgebraicGeometry.blowUpToBase M).base ⁻¹' {x} = ∅ := by
     refine eq_empty_of_isOpen_subset_supportSet
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal M)
-      (hx.isOpen.preimage (blowUpToBase M).continuous) fun z hz => ?_
+      (hx.isOpen.preimage (AlgebraicGeometry.blowUpToBase M).continuous) fun z hz => ?_
     rw [Scheme.IdealSheafData.mem_supportSet_iff_mem_support,
       Scheme.IdealSheafData.support_comap]
-    change (blowUpToBase M) z ∈ (M.support : Set X)
+    change (AlgebraicGeometry.blowUpToBase M) z ∈ (M.support : Set X)
     rwa [hsupp]
-  have hne : ∀ z, (blowUpToBase M) z ≠ x := fun z hz => by
-    have : z ∈ (blowUpToBase M).base ⁻¹' {x} := hz
+  have hne : ∀ z, (AlgebraicGeometry.blowUpToBase M) z ≠ x := fun z hz => by
+    have : z ∈ (AlgebraicGeometry.blowUpToBase M).base ⁻¹' {x} := hz
     rwa [hempty] at this
   refine ⟨?_, ?_⟩
   · let V : Bool → X.Opens := fun i => cond i M.support.compl ⟨{x}, hx.isOpen⟩
@@ -354,10 +354,10 @@ public theorem isOpenImmersion_blowUpToBase_of_isClopen {X : Scheme.{u}} {x : X}
         rwa [hsupp]
     refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsOpenImmersion) V hV fun i => ?_
     cases i
-    · have : IsEmpty ((blowUpToBase M) ⁻¹ᵁ V false).toScheme :=
+    · have : IsEmpty ((AlgebraicGeometry.blowUpToBase M) ⁻¹ᵁ V false).toScheme :=
         ⟨fun z => hne z.val z.property⟩
       exact isOpenImmersion_of_isEmpty _
-    · change IsOpenImmersion (blowUpToBase M ∣_ M.support.compl)
+    · change IsOpenImmersion (AlgebraicGeometry.blowUpToBase M ∣_ M.support.compl)
       infer_instance
   · refine Set.Subset.antisymm (fun y ⟨z, hz⟩ => hz ▸ hne z) fun y hy => ?_
     have hy' : y ∈ (M.support.compl : X.Opens) := by
@@ -413,8 +413,8 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isRegu
       (interior (Z.support : Set X)).Finite → (interior (Z.support : Set X)).ncard = n →
       ∃ (Y : Scheme.{u}) (f : Y ⟶ X), PointBlowupChain X (Z.support : Set X) Y f ∧
         Stacks.Divisors.IsEffectiveCartierDivisor (Z.comap f) by
-    have : IsLocallyNoetherian X := ((isRegular_iff_regular_stalks X).mp hX).1
-    have : IsNoetherian X := ⟨⟩
+    have : IsLocallyNoetherian X := ((AlgebraicGeometry.isRegular_iff_regular_stalks X).mp hX).1
+    have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
     exact H _ X hX hdim Z hZ (finite_of_isOpen_of_forall_isOpen_singleton isOpen_interior
       fun x hx => (hZ x hx).isOpen) rfl
   intro n
@@ -430,26 +430,26 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isRegu
       Set.nonempty_of_ncard_ne_zero (by omega)
     have hx := hZ x hxint
     set M : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx.isClosed⟩ with hM
-    set b := blowUpToBase M
+    set b := AlgebraicGeometry.blowUpToBase M
     obtain ⟨hopen, hrange⟩ := isOpenImmersion_blowUpToBase_of_isClopen hx
     have : IsOpenImmersion b := hopen
-    have hregX := (isRegular_iff_regular_stalks X).mp hX
+    have hregX := (AlgebraicGeometry.isRegular_iff_regular_stalks X).mp hX
     have : IsLocallyNoetherian X := hregX.1
-    have : IsNoetherian X := ⟨⟩
-    have : IsNoetherian (blowUp M) := isNoetherian_blowUp M
-    have hX' : AlgebraicGeometry.IsRegular (blowUp M) :=
-      (isRegular_iff_regular_stalks _).mpr ⟨inferInstance, fun z =>
-        (isRegularLocalRing_stalk_iff_of_isOpenImmersion b z).mpr (hregX.2 (b z))⟩
-    have hdim' : topologicalKrullDim (blowUp M) ≤ 2 := by
-      rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
+    have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp M) := isNoetherian_blowUp M
+    have hX' : AlgebraicGeometry.IsRegular (AlgebraicGeometry.blowUp M) :=
+      (AlgebraicGeometry.isRegular_iff_regular_stalks _).mpr ⟨inferInstance, fun z =>
+        (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion b z).mpr (hregX.2 (b z))⟩
+    have hdim' : topologicalKrullDim (AlgebraicGeometry.blowUp M) ≤ 2 := by
+      rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
       refine iSup_le fun z => ?_
       rw [← ringKrullDim_eq_of_ringEquiv (asIso (b.stalkMap z)).commRingCatIsoToRingEquiv]
-      refine le_trans ?_ (topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X ▸ hdim)
+      refine le_trans ?_ (AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X ▸ hdim)
       exact le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) (b z)
-    set Z' : (blowUp M).IdealSheafData := Z.comap b
-    have hsupp' : (Z'.support : Set (blowUp M)) = b.base ⁻¹' (Z.support : Set X) := by
+    set Z' : (AlgebraicGeometry.blowUp M).IdealSheafData := Z.comap b
+    have hsupp' : (Z'.support : Set (AlgebraicGeometry.blowUp M)) = b.base ⁻¹' (Z.support : Set X) := by
       simp [Z', Scheme.IdealSheafData.support_comap]
-    have hint' : interior (Z'.support : Set (blowUp M)) =
+    have hint' : interior (Z'.support : Set (AlgebraicGeometry.blowUp M)) =
         b.base ⁻¹' interior (Z.support : Set X) := by
       rw [hsupp', b.isOpenEmbedding.isOpenMap.preimage_interior_eq_interior_preimage b.continuous]
     have hpre : b.base ⁻¹' interior (Z.support : Set X) =
@@ -461,29 +461,29 @@ public theorem exists_pointBlowupChain_comap_isEffectiveCartierDivisor_of_isRegu
     have hsub : interior (Z.support : Set X) \ {x} ⊆ Set.range b.base := by
       rw [hrange]
       exact fun y hy => hy.2
-    have hZ' : ∀ z ∈ interior (Z'.support : Set (blowUp M)), IsClopen ({z} : Set (blowUp M)) := by
+    have hZ' : ∀ z ∈ interior (Z'.support : Set (AlgebraicGeometry.blowUp M)), IsClopen ({z} : Set (AlgebraicGeometry.blowUp M)) := by
       intro z hz
       rw [hint'] at hz
-      have heq : ({z} : Set (blowUp M)) = b.base ⁻¹' {b z} := by
+      have heq : ({z} : Set (AlgebraicGeometry.blowUp M)) = b.base ⁻¹' {b z} := by
         ext w
         simp only [Set.mem_singleton_iff, Set.mem_preimage]
         exact ⟨fun h => h ▸ rfl, fun h => b.isOpenEmbedding.injective h⟩
       rw [heq]
       exact (hZ _ hz).preimage b.continuous
-    have hfin' : (interior (Z'.support : Set (blowUp M))).Finite := by
+    have hfin' : (interior (Z'.support : Set (AlgebraicGeometry.blowUp M))).Finite := by
       rw [hint']
       exact hfin.preimage b.isOpenEmbedding.injective.injOn
-    have hcard' : (interior (Z'.support : Set (blowUp M))).ncard = n := by
+    have hcard' : (interior (Z'.support : Set (AlgebraicGeometry.blowUp M))).ncard = n := by
       rw [hint', hpre,
         Set.ncard_preimage_of_injective_subset_range b.isOpenEmbedding.injective hsub,
         Set.ncard_sdiff_singleton_of_mem hxint, hcard]
       rfl
-    obtain ⟨Y, g, hg, hcart⟩ := ih (blowUp M) hX' hdim' Z' hZ' hfin' hcard'
-    have hbase : PointBlowupChain X (Z.support : Set X) (blowUp M) b := by
+    obtain ⟨Y, g, hg, hcart⟩ := ih (AlgebraicGeometry.blowUp M) hX' hdim' Z' hZ' hfin' hcard'
+    have hbase : PointBlowupChain X (Z.support : Set X) (AlgebraicGeometry.blowUp M) b := by
       simpa using (PointBlowupChain.refl (X := X) (T := (Z.support : Set X))).step x hx.isClosed
         (interior_subset hxint)
     refine ⟨Y, g ≫ b, hbase.comp hg fun z hz => ?_, ?_⟩
-    · have : z ∈ (Z'.support : Set (blowUp M)) := hz
+    · have : z ∈ (Z'.support : Set (AlgebraicGeometry.blowUp M)) := hz
       rwa [hsupp'] at this
     · rwa [Scheme.IdealSheafData.comap_comp]
 

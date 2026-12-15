@@ -43,9 +43,9 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Finite
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar]
 
 /-- **`Hⁱ_c(X_k̄, G)` is finite** for a constructible sheaf `G` of `ℤ/m`-modules on a scheme of
@@ -58,14 +58,14 @@ theorem finite_compactSupportSheafCohomology_of_isConstructible
     Finite ((compactSupportSheafCohomology (ZMod m) f j kbar i).obj G) := by
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f (specAlgebraMap k kbar))
-  have : QuasiSeparatedSpace ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
+  have : QuasiSeparatedSpace ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f (specAlgebraMap k kbar))
   let Λ := ZMod m
   let gX := pullback.fst f (specAlgebraMap k kbar)
   obtain ⟨B', hY, hc⟩ := exists_isConstructibleEtaleModule_inverseImage Λ B X gX G hG
-  have hdimk : topologicalKrullDim ↥(pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
+  have hdimk : topologicalKrullDim ↥(Limits.pullback f (specAlgebraMap k kbar) : Scheme.{u}) ≤ 1 := by
     have h := topologicalKrullDim_pullback_le_of_fiber f 1
       (fun y ↦ (topologicalKrullDim_fiber_of_spec_field k f y).le.trans (by exact_mod_cast hdim))
       (specAlgebraMap k kbar)
@@ -105,7 +105,7 @@ variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Schem
 /-- **`Hⁱ_c(X_k̄, G)` through `j₁` is `Hⁱ_c(X_k̄, G)` through `j₂`**, for a sheaf `G` killed by a
 positive integer: both are `Hⁱ_c(X_k̄, G)` through a compactification mapping to `j₁` and to `j₂`
 ([Stacks, Tag 0ATU]). -/
-def compactSupportSheafCohomologyCompactificationIso (j₁ j₂ : CompactificationOf (Over.mk f))
+def compactSupportSheafCohomologyCompactificationIso (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (G : EtaleModules.{u, 0} Λ X) (m : ℕ) (hm : 0 < m) (h : m • 𝟙 G = 0) (i : ℤ) :
     (compactSupportSheafCohomology Λ f j₁ kbar i).obj G ≅
       (compactSupportSheafCohomology Λ f j₂ kbar i).obj G :=

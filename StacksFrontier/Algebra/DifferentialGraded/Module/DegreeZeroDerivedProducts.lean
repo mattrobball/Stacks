@@ -27,15 +27,16 @@ encoding — be spoken of at all.
 * [Stacks Project, Tag 09SC](https://stacks.math.columbia.edu/tag/09SC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace DifferentialGradedModule
 
-open DifferentialGradedAlgebra (degreeZero IsOppositeAlgebra)
+open _root_.Stacks.DifferentialGradedAlgebra (degreeZero IsOppositeAlgebra)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -60,3 +61,4 @@ instance hasProductsOfShape_degreeZero_derivedCategory (I : Type) [Countable I] 
 end DifferentialGradedModule
 
 end
+end Stacks

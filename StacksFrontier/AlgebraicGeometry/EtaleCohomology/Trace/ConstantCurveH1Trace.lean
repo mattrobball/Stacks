@@ -34,8 +34,8 @@ from Weil's formula rather than from the trace formula of Tag 03V2.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -48,23 +48,23 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  [IsAlgClosed kbar] [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
 
@@ -78,14 +78,14 @@ kernel `ℓⁿ⁺¹`, and its `ℓᵏ⁺¹`-torsion is divisible by `ℓⁿ⁺¹
 theorem LAdicSheaf.towerFacts_constant_one [Finite k] (hℓ : IsUnit (ℓ : kbar)) :
     (∀ n, Function.Surjective (TowerLimit.tr
       (LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ))
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ))
       (Nat.le_succ n))) ∧
     (∀ n (x : (LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).obj
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).obj
           (op (n + 1))),
       TowerLimit.tr _ (Nat.le_succ n) x = 0 → ∃ y, x = ((ℓ : ℤ_[ℓ]) ^ (n + 1) : ℤ_[ℓ]) • y) ∧
     (∀ n k' (x : (LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).obj
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).obj
           (op (n + k' + 1))),
       ((ℓ : ℤ_[ℓ]) ^ (k' + 1) : ℤ_[ℓ]) • x = 0 → ∃ y, x = ((ℓ : ℤ_[ℓ]) ^ (n + 1) : ℤ_[ℓ]) • y) := by
   have h : ∀ n, ℓ ^ (n + 1) ∣ ℓ ^ (n + 1 + 1) := fun n => pow_dvd_pow ℓ (by omega)
@@ -97,7 +97,7 @@ theorem LAdicSheaf.towerFacts_constant_one [Finite k] (hℓ : IsUnit (ℓ : kbar
       (ExtensionTorsor.unitSheaf (ℓ ^ (n + 1))) := fun n =>
     (LevelChange.restrict _ (h n)).mapIso (ψ n)
   let T := LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-    (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)
   have hsq : ∀ n x, LevelChange.extMap _ (h n) (ExtensionTorsor.unitSheaf (ℓ ^ (n + 1))) 1
       (Φ n (TowerLimit.tr T (Nat.le_succ n) x)) =
       (Φ (n + 1) x).comp (Ext.mk₀ (LevelChange.reduction _ (h n) ≫ (ψ' n).hom)) (add_zero 1) :=
@@ -120,9 +120,9 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- `H¹(X_k̄, ℤ_ℓ)` of a curve is a free `ℤ_ℓ`-module of finite rank. -/
 theorem LAdicSheaf.free_finite_constant_one (hℓ : IsUnit (ℓ : kbar)) :
     Module.Free ℤ_[ℓ] (LAdicSheaf.geometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) ∧
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) ∧
       Module.Finite ℤ_[ℓ] (LAdicSheaf.geometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) := by
   obtain ⟨hsurj, hker, htors⟩ := LAdicSheaf.towerFacts_constant_one B X ℓ f kbar hℓ
   have hkill := fun n => LAdicSheaf.pow_smul_constantLevel_eq_zero B X ℓ f kbar p q hcard 1 n
   have hfin := fun n => LAdicSheaf.finite_constantLevel_one B X ℓ f kbar p q hcard hℓ n
@@ -166,14 +166,14 @@ theorem LAdicSheaf.natCast_natCard_fixedSections_eq_one_sub_trace_pow_add
     ((Nat.card (fixedSections (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))
         (geometricFrobeniusBaseChangePow (Over.mk f) kbar p q hcard m)) : ℕ) : ℤ_[ℓ]) =
       1 - LinearMap.trace ℤ_[ℓ] _
-          ((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+          ((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
             kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).hom ^ m) +
         (Fintype.card k : ℤ_[ℓ]) ^ m := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   obtain ⟨hsurj, hker, htors⟩ := LAdicSheaf.towerFacts_constant_one B X ℓ f kbar hℓ
   have hkill := fun n => LAdicSheaf.pow_smul_constantLevel_eq_zero B X ℓ f kbar p q hcard 1 n
   have hfin := fun n => LAdicSheaf.finite_constantLevel_one B X ℓ f kbar p q hcard hℓ n
-  set φ := LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+  set φ := LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
     kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ) with hφ
   set N := Nat.card (fixedSections (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))
     (geometricFrobeniusBaseChangePow (Over.mk f) kbar p q hcard m))
@@ -186,25 +186,25 @@ theorem LAdicSheaf.natCast_natCard_fixedSections_eq_one_sub_trace_pow_add
     LAdicSheaf.exists_addEquiv_constantLevel_one_torsionBy B X ℓ f kbar p q hcard hℓ n
   -- `(π_X^*)^m` on the level `n` is pullback along `π̄^m`
   have hπ : ∀ x : ↑(LAdicSheaf.geometricCompactlySupportedCohomology B X ℓ f
-      (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)),
-      (LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (CompactificationOf.ofProper f)
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)),
+      (LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ) n).hom (φ.hom x) =
-      (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f)
+      (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar p q hcard ((padicCoefficientComplex B X ℓ).obj
             (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ((1 : ℕ) : ℤ)).hom
-        ((LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (CompactificationOf.ofProper f)
+        ((LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ) n).hom x) := fun x =>
     congrArg (fun g => g.hom x) (LAdicSheaf.geometricCompactlySupportedFrobenius_π B X ℓ f
-      (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
       ((1 : ℕ) : ℤ) n)
   have hσ : ∀ x, e.symm (Stacks.Picard.torsionByRestrict
         (A := Stacks.Picard.ofScheme (fieldBaseChange (Over.mk f) kbar))
         (Stacks.Picard.schemePullbackClassHom
         (geometricFrobeniusBaseChangePow (Over.mk f) kbar p q hcard m)) ((ℓ : ℤ) ^ (n + 1))
         (e ((LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f
-          (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ) n).hom x))) =
-      (LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (CompactificationOf.ofProper f)
+      (LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ) n).hom ((φ.hom ^ m) x) := by
     intro x
     rw [pow_apply_eq_iterate, (Function.Semiconj.iterate_right hπ m) x, e.symm_apply_eq]
@@ -232,14 +232,14 @@ free of finite rank. -/
 theorem LAdicSheaf.trace_rationalFrobenius_pow_constant_one (hℓ : IsUnit (ℓ : kbar)) (m : ℕ) :
     LinearMap.trace ℚ_[ℓ] _
         ((LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom ^ m) =
       algebraMap ℤ_[ℓ] ℚ_[ℓ] (LinearMap.trace ℤ_[ℓ] _
-        ((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+        ((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).hom ^ m)) := by
   obtain ⟨h1, h2⟩ := LAdicSheaf.free_finite_constant_one B X ℓ f kbar p q hcard hℓ
   change LinearMap.trace ℚ_[ℓ] _
-      (((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+      (((LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)).hom.baseChange ℚ_[ℓ]) ^ m) =
       _
   rw [← LinearMap.baseChange_pow, LinearMap.trace_baseChange]
@@ -251,11 +251,11 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [Algebra.IsAlgebra
 theorem LAdicSheaf.finrank_rationalGeometricCompactlySupportedCohomology_constant_one
     (hℓ : IsUnit (ℓ : kbar)) :
     Module.finrank ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-        (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
-      2 * genus (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) := by
+        (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)) =
+      2 * AlgebraicGeometry.genus (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
-  have : IsProjectiveVariety kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
-    { isProjective := isProjectiveMorphism_of_isProper_of_isCurve kbar _ }
+  have : AlgebraicGeometry.IsProjectiveVariety kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
+    { isProjective := AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve kbar _ }
   obtain ⟨hsurj, hker, htors⟩ := LAdicSheaf.towerFacts_constant_one B X ℓ f kbar hℓ
   have hkill := fun n => LAdicSheaf.pow_smul_constantLevel_eq_zero B X ℓ f kbar p q hcard 1 n
   have hfin := fun n => LAdicSheaf.finite_constantLevel_one B X ℓ f kbar p q hcard hℓ n
@@ -266,7 +266,7 @@ theorem LAdicSheaf.finrank_rationalGeometricCompactlySupportedCohomology_constan
     (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) ℓ (Fact.out : ℓ.Prime).one_lt.le hℓ
   have hP : Nat.card (Submodule.torsionBy ℤ
       (Stacks.Picard.ofScheme (fieldBaseChange (Over.mk f) kbar)) ((ℓ : ℤ) ^ (0 + 1))) =
-      ℓ ^ (2 * genus (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))) := by
+      ℓ ^ (2 * AlgebraicGeometry.genus (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))) := by
     rw [zero_add, pow_one, Nat.card_congr E.toEquiv, Nat.card_fun, Nat.card_zmod,
       Nat.card_eq_fintype_card, Fintype.card_fin]
   rw [← Nat.card_congr e.toEquiv] at hP

@@ -276,7 +276,7 @@ of relations `(a xᵢ - bᵢ)` for some `n`; that is, `φ` induces a surjection
 `R[xᵢ]/(a xᵢ - bᵢ) → R[I/a]` whose kernel is the `a`-power torsion of the
 source. -/
 @[stacks 0G8S]
-public theorem Ideal.range_eq_affineBlowup_and_ker_eq_saturation
+public theorem _root_.Stacks.Ideal.range_eq_affineBlowup_and_ker_eq_saturation
     {R : Type*} [CommRing R] {ι : Type*} {Rₐ : Type*} [CommRing Rₐ] [Algebra R Rₐ]
     {a : R} {b : ι → R} {I : Ideal R} [IsLocalization.Away a Rₐ]
     (hI : I = Ideal.span (insert a (Set.range b)))
@@ -456,12 +456,12 @@ of `A`.
 `f * a` maps the affine blowup algebra `R[I/a] ⊆ A` onto the affine blowup algebra
 `R[fI/(fa)] ⊆ B`. -/
 @[stacks 0BBI]
-public theorem IsLocalization.Away.map_affineBlowupAlgebra {R : Type*} [CommRing R]
+public theorem _root_.Stacks.IsLocalization.Away.map_affineBlowupAlgebra {R : Type*} [CommRing R]
     (I : Ideal R) (a f : R) (A : Type*) [CommRing A] [Algebra R A] [IsLocalization.Away a A]
     (B : Type*) [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
     [IsLocalization.Away (f * a) B] :
-    (affineBlowupAlgebra I a A).map (IsScalarTower.toAlgHom R A B) =
-      affineBlowupAlgebra (Ideal.span {f} * I) (f * a) B :=
+    (Stacks.affineBlowupAlgebra I a A).map (IsScalarTower.toAlgHom R A B) =
+      Stacks.affineBlowupAlgebra (Ideal.span {f} * I) (f * a) B :=
     by apply Stacks.Blowup.PrincipalComponent.solution
 
 /-- **Stacks 0BBI**, the kernel. Let `A` be an algebra over a commutative semiring `R`, let `f : R`
@@ -470,7 +470,7 @@ and only if `y` is `f`-power torsion. Restricted to the affine blowup algebra `R
 describes the kernel of the map `R[I/a] → R[fI/(fa)]` of
 `IsLocalization.Away.map_affineBlowupAlgebra`. -/
 @[stacks 0BBI]
-public theorem IsLocalization.Away.map_eq_zero_iff {R : Type*} [CommSemiring R] {A : Type*}
+public theorem _root_.Stacks.IsLocalization.Away.map_eq_zero_iff {R : Type*} [CommSemiring R] {A : Type*}
     [CommSemiring A] [Algebra R A] {B : Type*} [CommSemiring B] [Algebra A B]
     (f : R) [IsLocalization.Away (algebraMap R A f) B] (y : A) :
     algebraMap A B y = 0 ↔ ∃ n : ℕ, f ^ n • y = 0 := by

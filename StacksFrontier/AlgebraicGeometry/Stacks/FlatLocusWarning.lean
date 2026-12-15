@@ -151,19 +151,21 @@ part (2)). The first is implied by the second and does not imply it.
 * [Stacks Project, Tag 0DZI](https://stacks.math.columbia.edu/tag/0DZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Relative
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Flatness at a point of an open subspace of the source -/
@@ -208,7 +210,7 @@ theorem isFlat_iff_forall_isFlatNear (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsFlat B S hS f ↔ ∀ x : points B S hS X, IsFlatNear B S hS f x :=
   (holdsOnEveryEtaleChart_tfae B S hS (@_root_.AlgebraicGeometry.Flat.{u})
-    _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget inferInstance inferInstance
+    Flat.isEtaleLocalOnSourceAndTarget inferInstance inferInstance
     (fun _ hg => have := hg; inferInstance) hX hY f).out 1 2
 
 /-- A morphism of algebraic spaces over `S` which is flat near a point is flat at that point:
@@ -427,17 +429,17 @@ which the morphism is flat, hence contained in the largest of them, contradictin
 Flatness on the locus read as an open subscheme is flatness of all its stalk maps, each of
 which is the stalk map of the morphism composed with the invertible stalk map of the open
 immersion. -/
-private theorem not_isOpen_setOf_isFlatAt_of_isGreatest {X₀ Y₀ : Scheme.{u}} (f₀ : X₀ ⟶ Y₀)
+private theorem not_isOpen_setOf_isFlatAt_of_isGreatest {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ Y₀)
     (W : X₀.Opens)
     (hW : IsGreatest {V : X₀.Opens | _root_.AlgebraicGeometry.Flat (V.ι ≫ f₀)} W)
     (hlt : (W : Set X₀) ⊂
-      {x : X₀ | _root_.AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x}) :
-    ¬ IsOpen {x : X₀ | _root_.AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x} := by
+      {x : X₀ | AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x}) :
+    ¬ IsOpen {x : X₀ | AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x} := by
   intro hopen
   have hV : _root_.AlgebraicGeometry.Flat
       (_root_.AlgebraicGeometry.Scheme.Opens.ι (X := X₀) ⟨_, hopen⟩ ≫ f₀) := by
     refine _root_.AlgebraicGeometry.Flat.of_stalkMap _ fun x ↦ ?_
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact RingHom.Flat.comp x.property (_root_.AlgebraicGeometry.Flat.stalkMap _ x)
   exact hlt.2 (hW.2 hV)
 
@@ -456,21 +458,21 @@ the morphism of schemes, through
 `AlgebraicGeometry.Space.isFlatAt_yoneda_iff` and the correspondence
 `AlgebraicGeometry.Space.isOpen_yoneda_iff_isSchemeOpen` of Stacks 03BX. -/
 theorem exists_range_pointsMap_maximalFlatOpen_ne_setOf_isFlatAt :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X)
       (_ : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y),
       Set.range (pointsMap B S hS (maximalFlatOpen B S hS f).toFunctor
           (maximalFlatOpen B S hS f).ι) ≠
         {x : points B S hS X | IsFlatAt B S hS f x} := by
-  obtain ⟨X₀, Y₀, f₀, W₀, hW₀, hlt⟩ := _root_.AlgebraicGeometry.exists_flat_locus_not_open.{u}
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({X₀, Y₀} : Set Scheme.{u})
+  obtain ⟨X₀, Y₀, f₀, W₀, hW₀, hlt⟩ := exists_flat_locus_not_open.{u}
+  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({X₀, Y₀} : Set AlgebraicGeometry.Scheme.{u})
   have hX₀ : B.Contains X₀ := hB X₀ (by simp)
   have hY₀ : B.Contains Y₀ := hB Y₀ (by simp)
   let U : BigFppfOver B Y₀ hY₀ := Over.mk (ObjectProperty.homMk f₀ : B.obj hX₀ ⟶ B.obj hY₀)
   let V : BigFppfOver B Y₀ hY₀ := Over.mk (𝟙 (B.obj hY₀))
   let a : U ⟶ V := Over.homMk (ObjectProperty.homMk f₀) (by simp [U, V])
-  have hU := _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B Y₀ hY₀ U
-  have hV := _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B Y₀ hY₀ V
+  have hU := isAlgebraicSpace_yoneda B Y₀ hY₀ U
+  have hV := isAlgebraicSpace_yoneda B Y₀ hY₀ V
   refine ⟨B, Y₀, hY₀, yoneda.obj U, yoneda.obj V, hU, hV, yoneda.map a, ?_⟩
   intro heq
   have hopen : IsOpen {x : points B Y₀ hY₀ (yoneda.obj U) |
@@ -478,7 +480,7 @@ theorem exists_range_pointsMap_maximalFlatOpen_ne_setOf_isFlatAt :
     (range_pointsMap_maximalFlatOpen_eq_setOf_isFlatAt_iff_isOpen B Y₀ hY₀ hU hV
       (yoneda.map a)).1 heq
   obtain ⟨O, hO, hOmem⟩ := (isOpen_yoneda_iff_isSchemeOpen B Y₀ hY₀ U _).1 hopen
-  have hset : O = {x : X₀ | _root_.AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x} := by
+  have hset : O = {x : X₀ | AlgebraicGeometry.IsFlatAt f₀.toLRSHom.toShHom x} := by
     ext x
     have hpt := schemePointRepresentative_point B Y₀ hY₀ U x
     have hmem := hOmem (schemePointRepresentative B Y₀ hY₀ U x)
@@ -490,3 +492,4 @@ theorem exists_range_pointsMap_maximalFlatOpen_ne_setOf_isFlatAt :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

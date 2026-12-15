@@ -85,10 +85,10 @@ theorem comap_eq_closedPoint_iff_of_maximalIdeal_eq_map {R S : Type*} [CommRing 
 `Spec 𝒪_{X, x}`.** -/
 theorem preimage_puncturedSpectrum_completedLocalRing {X : Scheme.{u}} [IsLocallyNoetherian X]
     (x : X) :
-    Spec.map (X.toCompletedLocalRing x) ⁻¹ᵁ puncturedSpectrum (X.presheaf.stalk x)
-      = puncturedSpectrum (X.completedLocalRingCat x) :=
+    Spec.map ((Scheme.toCompletedLocalRing X x)) ⁻¹ᵁ puncturedSpectrum (X.presheaf.stalk x)
+      = puncturedSpectrum ((Scheme.completedLocalRingCat X x)) :=
   TopologicalSpace.Opens.ext (Set.ext fun q =>
-    not_congr (comap_eq_closedPoint_iff_of_maximalIdeal_eq_map (X.toCompletedLocalRing x).hom
+    not_congr (comap_eq_closedPoint_iff_of_maximalIdeal_eq_map ((Scheme.toCompletedLocalRing X x)).hom
       AdicCompletion.maximalIdeal_eq_map q))
 
 end Stacks.AlgebraicGeometry.CodimensionOneObstruction

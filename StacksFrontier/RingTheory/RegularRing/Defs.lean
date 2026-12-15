@@ -35,6 +35,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 
@@ -131,3 +132,4 @@ public theorem isRegularRing_of_isLocalization {R S : Type*}
     (Localization.AtPrime q)
 
 end
+end Stacks

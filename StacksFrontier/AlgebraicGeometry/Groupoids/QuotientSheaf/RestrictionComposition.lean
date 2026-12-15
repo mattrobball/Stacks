@@ -47,6 +47,7 @@ composite, which therefore is locally surjective and so an epimorphism.
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -55,8 +56,9 @@ open Stacks.Groupoids
 universe u v w
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {C : Type v} [Category.{w} C]
+variable {S : AlgebraicGeometry.Scheme.{u}} {C : Type v} [Category.{w} C]
 
 /-- The map of quotient sheaves induced by a restriction commutes with the projections onto the
 quotient sheaves, over the map on schemes of objects. -/
@@ -208,3 +210,4 @@ theorem isIso_restrictionQuotientMap_of_comp_reach
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

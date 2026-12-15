@@ -61,9 +61,10 @@ translation of a group object on itself is simply transitive on morphisms into i
 * [Stacks Project, Tag 043I](https://stacks.math.columbia.edu/tag/043I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe v₁ u₁ u
@@ -203,7 +204,7 @@ variable (X : Over B) [ModObj G.obj.X X]
 `G_U = U ×_{b, B} G` for `b = x ≫ X.hom`: the projection to `G` paired with the point `x`,
 followed by the action of `G` on `X`. -/
 def trivialTorsorMap (U : BigFppfOver 𝒞 S hS) (x : yoneda.obj U ⟶ X.left) :
-    pullback G.obj.X.hom (x ≫ X.hom) ⟶ X.left :=
+    Limits.pullback G.obj.X.hom (x ≫ X.hom) ⟶ X.left :=
   pullback.lift (pullback.fst G.obj.X.hom (x ≫ X.hom))
       (pullback.snd G.obj.X.hom (x ≫ X.hom) ≫ x)
       (by
@@ -311,3 +312,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

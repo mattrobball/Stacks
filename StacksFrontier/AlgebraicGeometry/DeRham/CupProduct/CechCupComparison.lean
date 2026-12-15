@@ -38,20 +38,22 @@ algebra, which is the wedge product (`AlgebraicGeometry.SheafOfModules.dgAction_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cech.Hypercohomology
-open scoped Stacks.StandardDerivedModel TensorProduct
+open scoped Stacks.StandardDerivedModel _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance high] Stacks.Cech.Refinement.sectionCommRing
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -66,7 +68,7 @@ complexes `Tot(Ω^• ⊗ Ω^•) ⟶ Ω^•`. -/
 abbrev deRhamPlusMul :
     Stacks.Cech.CupProductSquare.tensorPlus (baseRingedSpace A) (deRhamPlusBase B D)
       (deRhamPlusBase B D) ⟶ deRhamPlusBase B D :=
-  ObjectProperty.homMk (dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+  ObjectProperty.homMk (dgAction (SheafOfModules.DifferentialGradedModule.regularModule
     (deRhamDifferentialGradedAlgebra B D)))
 
 /-- **The de Rham pairing is the sheaf-tensor pairing followed by the multiplication.** -/
@@ -82,7 +84,7 @@ theorem deRhamCechPairing_eq_comp :
   refine NatTrans.ext (funext fun Z => ModuleCat.hom_ext (TensorProduct.ext' fun x y => ?_))
   refine (differentialGradedPairing_app_tmul (deRhamDifferentialGradedAlgebra B D) 0 a b n hn Z
     x y).trans ?_
-  have key := ι_dgActionDesc (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+  have key := ι_dgActionDesc (SheafOfModules.DifferentialGradedModule.regularModule
     (deRhamDifferentialGradedAlgebra B D)) a b n hn
   let x' : ((deRhamDifferentialGradedAlgebra B D).complex.X a).val.obj (op (unop Z).left) := x
   let y' : ((deRhamDifferentialGradedAlgebra B D).complex.X b).val.obj (op (unop Z).left) := y
@@ -91,19 +93,19 @@ theorem deRhamCechPairing_eq_comp :
       (PresheafOfModules.tensorObj ((deRhamDifferentialGradedAlgebra B D).complex.X a).val
         ((deRhamDifferentialGradedAlgebra B D).complex.X b).val)).app (op (unop Z).left))
         (x' ⊗ₜ[A.obj.obj (op (unop Z).left)] y'))) key
-  have e₃ : (dgActionComponent (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+  have e₃ : (dgActionComponent (SheafOfModules.DifferentialGradedModule.regularModule
         (deRhamDifferentialGradedAlgebra B D)) a b ≫
       ((deRhamDifferentialGradedAlgebra B D).complex.XIsoOfEq hn).hom).val.app (op (unop Z).left)
       ((((Stacks.SheafOfModules.Tensor.sheafificationAdjunction A).unit.app
       (PresheafOfModules.tensorObj ((deRhamDifferentialGradedAlgebra B D).complex.X a).val
         ((deRhamDifferentialGradedAlgebra B D).complex.X b).val)).app (op (unop Z).left))
         (x' ⊗ₜ[A.obj.obj (op (unop Z).left)] y')) =
-      _root_.SheafOfModules.gradedCast
+      SheafOfModules.gradedCast
         (fun k ↦ ((deRhamDifferentialGradedAlgebra B D).complex.X k).val.obj (op (unop Z).left)) hn
         (((deRhamDifferentialGradedAlgebra B D).mul a b).app (op (unop Z).left) x' y') := by
     refine (XIsoOfEq_hom_val_app _ hn _ _).trans ?_
     exact congrArg _ (dgActionComponent_unit_apply
-      (_root_.SheafOfModules.DifferentialGradedModule.regularModule
+      (SheafOfModules.DifferentialGradedModule.regularModule
         (deRhamDifferentialGradedAlgebra B D)) a b (op (unop Z).left) x' y')
   exact (e₃.symm.trans hk.symm).trans rfl
 
@@ -161,8 +163,9 @@ theorem deRhamCechCup_eq_deRhamCohomologyCup (hK : CechComputes A (deRhamComplex
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) [IsAffineHom (pullback.diagonal (terminal.from X))]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **The Čech cup product on `H^*_{dR}(X/S)` is the cup product of Section 0FM3**, for `X` of
 affine diagonal. -/
@@ -174,3 +177,4 @@ theorem deRhamCup_eq_deRhamCohomologyCup (i j : ℤ) (x : deRhamCohomologyBaseMo
   SheafOfModules.deRhamCechCup_eq_deRhamCohomologyCup _ _ _ i j x y
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

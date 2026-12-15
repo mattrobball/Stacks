@@ -54,13 +54,15 @@ does not follow from this result.
 * [Stacks Project, Tag 04AK](https://stacks.math.columbia.edu/tag/04AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A cone in a slice category is limiting as soon as its image under the forgetful functor
 is, provided the shape of the diagram is nonempty. -/
@@ -79,7 +81,7 @@ private def isLimitOfIsLimitForget {C : Type*} [Category* C] {J : Type*} [Catego
     ext
     exact hc.uniq ((Over.forget W).mapCone t) m.left fun j ↦ congrArg (·.left) (hm j)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison functor from the slice of the big fppf site over `Z` to the slice of all
 schemes over the underlying scheme of `Z`. -/
@@ -126,22 +128,22 @@ whose underlying scheme morphism to `Z` is locally of finite presentation is lim
 preserving, for index categories in the universe of the schemes. -/
 theorem limitPreserving_yoneda_of_locallyOfFinitePresentation (Z : BigFppfOver B S hS)
     (A : Over Z)
-    (hA : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map A.hom)) :
+    (hA : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map A.hom)) :
     LimitPreserving.{u, u, u, u, u + 1, u}
       (Over.forget Z ⋙ BigFppfOver.toScheme B S hS) (yoneda.obj A) := by
   intro I _ _ D c hc hDaff hcaff
   have : Nonempty I := IsCofiltered.nonempty
-  have : ∀ i, IsAffine ((D ⋙ sliceToSchemeOver B S hS Z).obj i).left := hDaff
-  have : IsAffine ((sliceToSchemeOver B S hS Z).mapCone c).pt.left := hcaff
+  have : ∀ i, AlgebraicGeometry.IsAffine ((D ⋙ sliceToSchemeOver B S hS Z).obj i).left := hDaff
+  have : AlgebraicGeometry.IsAffine ((sliceToSchemeOver B S hS Z).mapCone c).pt.left := hcaff
   have : ∀ i, CompactSpace ((D ⋙ sliceToSchemeOver B S hS Z).obj i).left := fun _ ↦ inferInstance
   have : ∀ i, QuasiSeparatedSpace ((D ⋙ sliceToSchemeOver B S hS Z).obj i).left :=
     fun _ ↦ inferInstance
   have : ∀ {i j : I} (g : i ⟶ j),
-      IsAffineHom ((D ⋙ sliceToSchemeOver B S hS Z).map g).left := fun _ ↦ inferInstance
-  have : LocallyOfFinitePresentation ((sliceToSchemeOver B S hS Z).obj A).hom := hA
+      AlgebraicGeometry.IsAffineHom ((D ⋙ sliceToSchemeOver B S hS Z).map g).left := fun _ ↦ inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((sliceToSchemeOver B S hS Z).obj A).hom := hA
   have hc' : IsLimit ((Over.forget ((BigFppfOver.toScheme B S hS).obj Z)).mapCone
       ((sliceToSchemeOver B S hS Z).mapCone c)) := hc
-  obtain ⟨key⟩ := (Scheme.preservesColimit_yoneda (D ⋙ sliceToSchemeOver B S hS Z)
+  obtain ⟨key⟩ := (AlgebraicGeometry.Scheme.preservesColimit_yoneda (D ⋙ sliceToSchemeOver B S hS Z)
     ((sliceToSchemeOver B S hS Z).obj A)).preserves (isLimitOfIsLimitForget _ hc').op
   refine ⟨(IsColimit.precomposeHomEquiv
       (Functor.isoWhiskerLeft D.op (yonedaCompIso B S hS Z A)) _)
@@ -162,3 +164,4 @@ theorem limitPreserving_yoneda_of_locallyOfFinitePresentation (Z : BigFppfOver B
 end AlgebraicGeometry
 
 end
+end Stacks

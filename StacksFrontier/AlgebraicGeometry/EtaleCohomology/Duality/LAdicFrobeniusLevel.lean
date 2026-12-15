@@ -31,18 +31,18 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
@@ -54,18 +54,18 @@ proper over the finite field `k`, compactified by itself, and `N = ℓⁿ⁺¹`,
 of the level `n` of `Hⁱ(X_k̄, ℤ_ℓ)` with `Ext^i_{ℤ/N}(ℤ/N, ℤ/N)` on `X_k̄` carrying the canonical
 geometric Frobenius `π_X^*` to the restriction along `π̄ = π_X × id`. -/
 theorem LAdicSheaf.exists_addEquiv_constantLevel_frobenius (i n : ℕ) :
-    ∃ Φ : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    ∃ Φ : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
           i).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n) ≃+
-      Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
+      Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology) i,
-      ∀ x, Φ ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f)
+      ∀ x, Φ ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar p q hcard ((padicCoefficientComplex B X ℓ).obj
             (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) i).hom x) =
         constantExtRestriction (ZMod (ℓ ^ (n + 1)))
           (geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard) i (Φ x) := by
-  let j := CompactificationOf.ofProper f
+  let j := AlgebraicGeometry.CompactificationOf.ofProper f
   let F := LAdicSheaf.constantSystem B X ℓ
   let ρ := PadicInt.toZModPow (p := ℓ) (n + 1)
   let H := DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} ℤ_[ℓ]) (i : ℤ)
@@ -88,7 +88,7 @@ theorem LAdicSheaf.exists_addEquiv_constantLevel_frobenius (i n : ℕ) :
       (fieldBaseChangeProj (Over.mk j.toBase) kbar)
   let e₃ := Iso.addCommGroupIsoToAddEquiv
     (compactSupportFrobeniusSingleIsoExt (ZMod (ℓ ^ (n + 1))) f j kbar K i)
-  let e₄ := SmallEtale.extPostcompIsoAddEquiv.{u + 1}
+  let e₄ := AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv.{u + 1}
     (X := Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
       (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) δ i
   refine ⟨((e₁.toLinearEquiv.toAddEquiv.trans e₂.toLinearEquiv.toAddEquiv).trans e₃).trans e₄,

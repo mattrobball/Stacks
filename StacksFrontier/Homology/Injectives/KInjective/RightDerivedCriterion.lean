@@ -77,7 +77,7 @@ theorem rightDerivedUnit_isIso_at_kInjective
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))]
     (I : CochainComplex C ℤ) [I.IsKInjective] :
     IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F (exists_kInjective_resolution_of_grothendieck (C := C))).2 _ RF α I inferInstance
 
 /-- A natural transformation of functors on the derived category is an isomorphism as soon as

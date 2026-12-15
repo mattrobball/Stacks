@@ -81,7 +81,7 @@ unfolding.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Opposite
 
 universe u
@@ -126,7 +126,7 @@ theorem nonempty_linearEquiv_finsupp_of_isField {K V : Type u} [Ring K] [AddComm
 /-- **The local ring of an integral scheme at its generic point is a field**: it is the function
 field of the scheme. -/
 @[ega "I 8.2.1" "partial", ega "IV 8.1.2" "partial"]
-theorem isField_stalk_of_isGenericPoint [IsIntegral Z] (ξ : Z)
+theorem isField_stalk_of_isGenericPoint [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) : IsField (Z.presheaf.stalk ξ) := by
   have : IrreducibleSpace Z := irreducibleSpace_of_isIntegral Z
   obtain rfl := hξ.eq (genericPoint_spec Z)
@@ -140,7 +140,7 @@ The stalk is a finite module over the `CommRingCat`-valued stalk by
 `SheafOfModules.finite_stalk`, and that stalk is a field by
 `isField_stalk_of_isGenericPoint`; both are carried across to the `RingCat`-valued stalk along
 `SemilinearStalk.commStalkRingEquiv`. -/
-theorem exists_nonempty_stalk_linearEquiv_finsupp_of_isGenericPoint [IsIntegral Z]
+theorem exists_nonempty_stalk_linearEquiv_finsupp_of_isGenericPoint [AlgebraicGeometry.IsIntegral Z]
     (G : Z.Modules) [G.IsFiniteType] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ r : ℕ, Nonempty (ToType (TopCat.Presheaf.stalk G.val.presheaf ξ)
       ≃ₗ[ToType (TopCat.Presheaf.stalk Z.ringCatSheaf.obj ξ)]
@@ -153,7 +153,7 @@ theorem exists_nonempty_stalk_linearEquiv_finsupp_of_isGenericPoint [IsIntegral 
       (ToType (TopCat.Presheaf.stalk G.val.presheaf ξ)) :=
     module_finite_of_ringEquiv (SemilinearStalk.commStalkRingEquiv Z.presheaf ξ)
       (fun a m => SemilinearStalk.comm_smul_eq Z.presheaf ξ G.val a m)
-      (_root_.SheafOfModules.finite_stalk Z.sheaf G ξ)
+      (SheafOfModules.finite_stalk Z.sheaf G ξ)
   exact nonempty_linearEquiv_finsupp_of_isField
     ((SemilinearStalk.commStalkRingEquiv Z.presheaf ξ).toMulEquiv.isField
       (isField_stalk_of_isGenericPoint ξ hξ)) hfin
@@ -162,7 +162,7 @@ theorem exists_nonempty_stalk_linearEquiv_finsupp_of_isGenericPoint [IsIntegral 
 presentation on an integral scheme is isomorphic, after restriction to some open neighbourhood
 of the generic point, to a finite free module. Its stalk there is a finite-dimensional vector
 space over the function field, and [Stacks, Tag 0B8J] spreads a basis of it out. -/
-theorem exists_nonempty_over_iso_free_near_genericPoint_of_isFinitePresentation [IsIntegral Z]
+theorem exists_nonempty_over_iso_free_near_genericPoint_of_isFinitePresentation [AlgebraicGeometry.IsIntegral Z]
     (G : Z.Modules) [G.IsFinitePresentation] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ (r : ℕ) (U : Z.Opens), ξ ∈ U ∧
       Nonempty (G.over U ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) := by
@@ -178,8 +178,8 @@ integral, locally Noetherian scheme is isomorphic, after restriction to some ope
 of the generic point, to a finite free module. Coherence gives finite presentation by the
 equivalence [Stacks, Tag 01XZ], and
 `exists_nonempty_over_iso_free_near_genericPoint_of_isFinitePresentation` applies. -/
-theorem exists_nonempty_over_iso_free_near_genericPoint [IsIntegral Z] [IsLocallyNoetherian Z]
-    (G : Z.Modules) [G.IsCoherent] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
+theorem exists_nonempty_over_iso_free_near_genericPoint [AlgebraicGeometry.IsIntegral Z] [IsLocallyNoetherian Z]
+    (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ (r : ℕ) (U : Z.Opens), ξ ∈ U ∧
       Nonempty (G.over U ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) := by
   have htfae := (CoherentKernel.coherent_tfae Z G).out 1 3
@@ -211,7 +211,7 @@ def restrictFunctorIsoOfOverIso (U : Z.Opens) (I : Type u) (G : Z.Modules)
     (eG : G.over U ≅ SheafOfModules.free.{u} (R := Z.ringCatSheaf.over U) I) :
     (Scheme.Modules.restrictFunctor U.ι).obj (SheafOfModules.free.{u} (R := Z.ringCatSheaf) I) ≅
       (Scheme.Modules.restrictFunctor U.ι).obj G :=
-  _root_.restrictFunctor_obj_free_iso U.ι I ≪≫ freeOverEquivIso Z U I ≪≫
+  restrictFunctor_obj_free_iso U.ι I ≪≫ freeOverEquivIso Z U I ≪≫
     (Scheme.Modules.overEquiv U).functor.mapIso eG.symm ≪≫
       (Scheme.Modules.overFunctorEquiv U).app G
 
@@ -237,7 +237,7 @@ neighbourhood. This is [Stacks, Tag 0B8J] applied at the generic point, where th
 the function field, composed with the comparison `restrictFunctorIsoOfOverIso` between the two
 ways of restricting a module to an open. -/
 theorem exists_isIso_restrictFunctor_free_near_genericPoint_of_isFinitePresentation
-    [IsIntegral Z] (G : Z.Modules) [G.IsFinitePresentation]
+    [AlgebraicGeometry.IsIntegral Z] (G : Z.Modules) [G.IsFinitePresentation]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ (r : ℕ) (U : Z.Opens), ξ ∈ U ∧
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj
@@ -253,7 +253,7 @@ neighbourhood. This is [Stacks, Tag 0B8J] applied at the generic point, where th
 the function field, composed with the comparison `restrictFunctorIsoOfOverIso` between the two
 ways of restricting a module to an open. -/
 theorem exists_isIso_restrictFunctor_free_near_genericPoint
-    [IsIntegral Z] [IsLocallyNoetherian Z] (G : Z.Modules) [G.IsCoherent]
+    [AlgebraicGeometry.IsIntegral Z] [IsLocallyNoetherian Z] (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ (r : ℕ) (U : Z.Opens), ξ ∈ U ∧
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj
@@ -345,7 +345,7 @@ coherent by [Stacks, Tag 01XZ], a finite biproduct of copies of a coherent modul
 on `ULift (Fin r)` is such a biproduct through `freeCoproductIso` and
 `CategoryTheory.Limits.biproduct.isoCoproduct`. -/
 theorem isCoherent_free_ulift [IsLocallyNoetherian Z] (r : ℕ) :
-    (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r))).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r)))) :=
   isCoherent_of_iso' ((freeCoproductIso Z r).symm ≪≫ (biproduct.isoCoproduct _).symm)
     (isCoherent_biproduct_const (SheafOfModules.unit Z.ringCatSheaf)
       (CoherentKernel.structureSheaf_isCoherent Z) r (Fin r) inferInstance inferInstance

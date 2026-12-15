@@ -77,14 +77,14 @@ The cohomology sheaves of the underlying complex of abelian sheaves of an object
 are all killed by `n`. -/
 theorem torsionCohomologyProperty_etaleModuleForgetDerived_of_natCast_eq_zero
     (K : DerivedCategory (EtaleModules.{u, r} Λ X)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
     Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, r} Λ X).obj K) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
   fun q ↦
   Stacks.Torsion.torsionSheafProperty_of_iso X.smallEtaleTopology
-    (((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X).mapDerivedCategoryHomologyIso
-      q).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X)
+      q)).app K).symm
     (fun U _ ↦ ⟨⊤, (X.smallEtaleTopology).top_mem U, fun V _ _ ↦
       ⟨n, hn0, nsmul_etaleModuleForget_eq_zero Λ hn X _ (Opposite.op V) _⟩⟩)
 
@@ -129,7 +129,7 @@ def etaleModuleInverseImageHomologyDerivedDirectImageIso
         ((etaleModuleDerivedDirectImageUnbounded.{u, r} Λ f').obj
           ((DerivedCategory.singleFunctor (EtaleModules.{u, r} Λ X') 0).obj
             ((etaleModuleInverseImage.{u, r} Λ g').obj F))) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} X
   have := isIso_etaleModuleDerivedBaseChange_of_cohomologyCommutesWithBaseChange.{u, r} Λ hf sq
     ((DerivedCategory.singleFunctor (EtaleModules.{u, r} Λ X) 0).obj F) 0
     (fun q ↦ Stacks.Torsion.torsionSheafProperty_of_iso _
@@ -137,7 +137,7 @@ def etaleModuleInverseImageHomologyDerivedDirectImageIso
         (((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ
           X).mapDerivedCategorySingleFunctor 0).app F).symm)
       (Stacks.Torsion.torsionCohomologyProperty_singleFunctor _ _ hF q))
-  (((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryHomologyIso q).app _).symm ≪≫
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, r} Λ g) q)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ S') q).mapIso
       (asIso ((etaleModuleDerivedBaseChangeGeneral.{u, r} Λ f g g' f' sq.w).app _) ≪≫
         (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ f').mapIso
@@ -166,7 +166,7 @@ def etaleModuleInverseImageHomologyDerivedDirectImageConstantIso
     ((DerivedCategory.singleFunctor (EtaleModules.{u, r} Λ X) 0).obj
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M)) 0
     (torsionCohomologyProperty_etaleModuleForgetDerived_of_natCast_eq_zero Λ hn0 hn X _)
-  (((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryHomologyIso q).app _).symm ≪≫
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, r} Λ g) q)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ S') q).mapIso
       (asIso ((etaleModuleDerivedBaseChangeGeneral.{u, r} Λ f g g' f' sq.w).app _) ≪≫
         (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ f').mapIso

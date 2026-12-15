@@ -23,17 +23,19 @@ which covers `𝒳`.
   functor of a fully faithful 1-morphism `F : [U/_pR] ⥤ 𝒳` covering `𝒳` is an equivalence.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.isIso_spaceEtaleInverseImageComparison
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- A diagram chase: under the given commuting squares and one-sided inverses,
 `A ≫ sΨ' ≫ sσ ≫ se = (tΨ' ≫ tσ ≫ te) ≫ Qα`. -/
@@ -91,7 +93,7 @@ variable {A : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS A)
 /-- The descent functor of the pointwise groupoid fibration. -/
 abbrev pointwiseIdDescentFunctor :=
   pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-    (isFiberedInGroupoids_presheafOfGroupoids _)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
 
 /-- The restriction to the object space of the glued module of `Q` is `chartPreimage G Q`. -/
 abbrev gluedSheafRestrictionIso : @Iso (SheafOfModules.{u} (spaceRing G.objects)) _
@@ -111,20 +113,20 @@ is, through the identifications with `chartPreimage G Q`, the descent morphism o
 `chartTransition G Q`. -/
 theorem twoMorphism_gluedSheaf :
     Space.etaleRestrictedModuleInverseImageTwoMorphism C S hS (spaceProj G.arrows) _
-        (isFiberedInGroupoids_arrows G) (isFiberedInGroupoids_presheafOfGroupoids _)
+        (isFiberedInGroupoids_arrows G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (spacePresentation G.arrows)
         (spaceFunctor G.target ⋙ pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (pointwisePresentationSource (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_target_comp_pointwisePresentationObject G)
         (isFibredOneMorphism_pointwisePresentationSource (𝟭 _) (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (pointwisePresentationTwoArrow (𝟭 (PointwiseFibration G)))
         (isHomLift_pointwisePresentationTwoArrow_app (𝟭 _) (pointwiseFibration_id_comp G))
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           (pointwiseDatumOfQuasicoherent G Q).sheaf) ≫
       (objectRestrictionPullbackIso G G.source
         (isFibredOneMorphism_pointwisePresentationSource (𝟭 _) (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (pointwiseDatumOfQuasicoherent G Q).sheaf).inv ≫
         spaceEtaleInverseImageMap G.source
           ((pointwiseDatumOfQuasicoherent G Q).sheafRestrictionIso.hom :
@@ -156,13 +158,13 @@ theorem gluedRestrictionIso_comm :
       (Space.modulePullback C S hS G.target).map (gluedRestrictionIso G Q).hom ≫ Q.alpha := by
   have : IsIso (pointwisePresentationSourceComparison (𝟭 (PointwiseFibration G))
       (pointwiseFibration_id_comp G)
-      (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+      (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
         (pointwiseDatumOfQuasicoherent G Q).sheaf)) :=
     (isPointwiseDescentAdmissible_of_quasicoherent (𝟭 (PointwiseFibration G))
       (pointwiseFibration_id_comp G) (pointwiseSheafOfQuasicoherent G Q)).2.1
   have hA := pointwisePresentationTransition_comp (𝟭 (PointwiseFibration G))
     (pointwiseFibration_id_comp G)
-    (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+    (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
       (pointwiseDatumOfQuasicoherent G Q).sheaf)
   have hs : (Space.modulePullback C S hS G.source).map (gluedRestrictionIso G Q).hom =
       (Space.modulePullback C S hS G.source).map
@@ -219,7 +221,7 @@ theorem pointwiseFibration_id_covers (y : PointwiseFibration G) :
     ∃ (I : Type u) (x : I → PointwiseFibration G)
       (g : ∀ i, (𝟭 (PointwiseFibration G)).obj (x i) ⟶ y),
       Sieve.ofArrows _ g ∈ BigFppfOver.associatedTopology C S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf y := by
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf y := by
   refine ⟨PUnit, fun _ => y, fun _ => 𝟙 y, ?_⟩
   have h : Sieve.ofArrows (fun _ : PUnit => y) (fun _ => 𝟙 y) = ⊤ :=
     (Sieve.id_mem_iff_eq_top).1 (Sieve.ofArrows_mk _ _ PUnit.unit)
@@ -229,19 +231,19 @@ theorem pointwiseFibration_id_covers (y : PointwiseFibration G) :
 `QCoh(𝒪_P) ≌ QCoh(U, R, s, t, c)`, `N ↦ (ι^*N|_{U_étale}, c_t ≫ c_s⁻¹)`. -/
 theorem isEquivalence_pointwiseQuasicoherentDescentFunctor_id :
     (pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-      (isFiberedInGroupoids_presheafOfGroupoids _)).IsEquivalence :=
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)).IsEquivalence :=
   have := faithful_pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-    (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)
+    (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (pointwiseFibration_id_covers G)
   have := full_pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-    (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)
+    (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (pointwiseFibration_id_covers G)
   { }
 
 variable {G} {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  (hp : p.IsFiberedInGroupoids)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hF in
 /-- **The descent functor of a fully faithful pointwise presentation covering its target is
@@ -252,16 +254,16 @@ theorem essSurj_pointwiseQuasicoherentDescentFunctor [F.Full] [F.Faithful]
     (pointwiseQuasicoherentDescentFunctor F hF hp).EssSurj where
   mem_essImage Q := by
     have hE := isEquivalence_quasicoherentPullback'_of_full_of_faithful.{u, u + 1, u, u, v, w}
-      C S hS _ p (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF hloc
+      C S hS _ p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF hloc
     obtain ⟨N, ⟨eN⟩⟩ := Functor.EssSurj.mem_essImage
       (F := pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-        (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)) Q
+        (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)) Q
     obtain ⟨ℱ, ⟨eℱ⟩⟩ := Functor.EssSurj.mem_essImage
       (F := quasicoherentPullback'.{u, u + 1, u, u, v, w} C S hS _ p
-        (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF) N
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF) N
     exact ⟨ℱ, ⟨(pointwiseQuasicoherentDescentFunctorPullbackIso F hF hp ℱ).symm ≪≫
       (pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-        (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)).mapIso
+        (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)).mapIso
           eℱ ≪≫ eN⟩⟩
 
 include hF in
@@ -282,3 +284,4 @@ end Equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

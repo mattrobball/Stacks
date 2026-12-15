@@ -47,13 +47,15 @@ Nothing here carries a `stacks` attribute: the declaration takes a result the so
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -68,7 +70,7 @@ theorem hasRepresentableDiagonal_curvesSmall
     ((Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B integerBase hZ _).2
       (Stack.isRepresentableFromSchemes_of_equivalenceOver B integerBase hZ
         (𝒳 := curvesFiberedCategory B hZ) (𝒴 := curvesSmall B hZ)
-        (curvesSmallEquivalenceOver B hZ).toBasedEquivalence
+        (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (curvesSmallEquivalenceOver B hZ))
         ((Stack.isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B integerBase hZ _).1
           ((Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B integerBase hZ
             _).1 hdiag))))
@@ -76,3 +78,4 @@ theorem hasRepresentableDiagonal_curvesSmall
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

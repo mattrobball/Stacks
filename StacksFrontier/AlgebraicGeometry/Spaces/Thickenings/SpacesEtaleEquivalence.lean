@@ -108,16 +108,18 @@ of Stacks 07VT that this library does not prove, so no essential surjectivity on
 * [Stacks Project, Tag 05ZS](https://stacks.math.columbia.edu/tag/05ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- The inclusion of a thickening `G ⊂ X`, read as a morphism of algebraic spaces over `S`, is
@@ -267,3 +269,4 @@ noncomputable def fullyFaithfulThickeningChartBaseChangeOfIsFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

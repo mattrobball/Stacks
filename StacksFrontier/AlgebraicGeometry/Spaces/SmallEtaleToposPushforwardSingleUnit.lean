@@ -43,6 +43,7 @@ from it by `NatTrans.congr_app`, at an object shared by both sides. Comparing co
 differently spelled terms directly is much more expensive for the kernel.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -51,16 +52,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pushforwardOnHomotopy)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The canonical map `(f_*M)[0] ⟶ RF(M[0])` of a right derived functor `RF` of the direct image
 of modules, with unit `α`, is `Stacks.DerivedFunctor.singleUnit` of the direct image. -/
@@ -126,7 +128,7 @@ theorem isIso_smallEtaleToposPushforwardSingleUnit_app_of_isAffineHom (f : X ⟶
     (hf : IsAffineHom B S hS f.hom)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso ((smallEtaleToposPushforwardSingleUnit B S hS f).app M) := by
   have := isIso_modulePushforwardSingleToDerived_app_of_isAffineHom B S hS f hf M hM
   have e := (NatTrans.congr_app
@@ -143,7 +145,7 @@ the inverse of the canonical map
 def smallEtaleToposPushforwardSingleIsoOfIsAffineHom (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
         (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj
         ((DerivedCategory.singleFunctor _ 0).obj M) ≅
@@ -158,9 +160,11 @@ theorem smallEtaleToposPushforwardSingleIsoOfIsAffineHom_inv (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X).O))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (smallEtaleToposPushforwardSingleIsoOfIsAffineHom B S hS f hf M hM).inv =
       (smallEtaleToposPushforwardSingleUnit B S hS f).app M :=
   rfl
 
 end AlgebraicGeometry.Space
+end
+end Stacks

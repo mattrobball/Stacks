@@ -23,9 +23,11 @@ the finiteness consequence is stated in `Mathlib.LinearAlgebra.Contraction` in t
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open CategoryTheory Category MonoidalCategory
+open CategoryTheory Category MonoidalCategory _root_.ModuleCat.MonoidalCategory
 open scoped TensorProduct
 
 universe uF
@@ -38,14 +40,14 @@ variable {R : Type uF} [CommRing R] (X Y : ModuleCat.{uF} R) [pair : ExactPairin
 lemma expand_X (s : Finset (X × Y)) (hs : ((η_ X Y).hom (1 : R)) = ∑ x ∈ s, x.1 ⊗ₜ[R] x.2)
     (v : X) : ∑ x ∈ s, ((ε_ X Y).hom (x.2 ⊗ₜ[R] v)) • x.1 = v := by
   simpa [-ExactPairing.evaluation_coevaluation, hs, TensorProduct.sum_tmul,
-    MonoidalCategory.whiskerLeft_apply X (ε_ X Y)] using congrArg (TensorProduct.rid R X)
+    whiskerLeft_apply X (ε_ X Y)] using congrArg (TensorProduct.rid R X)
     congr($(ExactPairing.evaluation_coevaluation X Y).hom ((1 : R) ⊗ₜ[R] v))
 
 /-- Expansion of the identity of `Y` coming from the `Y`-triangle. -/
 lemma expand_Y (s : Finset (X × Y)) (hs : ((η_ X Y).hom (1 : R)) = ∑ x ∈ s, x.1 ⊗ₜ[R] x.2)
     (y : Y) : ∑ x ∈ s, ((ε_ X Y).hom (y ⊗ₜ[R] x.1)) • x.2 = y := by
   simpa [-ExactPairing.coevaluation_evaluation, hs, TensorProduct.tmul_sum,
-    MonoidalCategory.whiskerRight_apply (ε_ X Y) Y] using congrArg (TensorProduct.lid R Y)
+    whiskerRight_apply (ε_ X Y) Y] using congrArg (TensorProduct.lid R Y)
     congr($(ExactPairing.coevaluation_evaluation X Y).hom (y ⊗ₜ[R] (1 : R)))
 
 include pair in
@@ -84,3 +86,4 @@ theorem pairingU_isPerfPair : (pairingU X Y).IsPerfPair := by
 end Field
 
 end ModuleCat
+end Stacks

@@ -39,9 +39,10 @@ two: the module `f̃^*t̃^*𝒥̃` of the relative square is `p^*t^*𝒥 = f_T^*
 * [Stacks Project, Tag 03L6](https://stacks.math.columbia.edu/tag/03L6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -50,8 +51,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space.QuotientSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -142,7 +144,7 @@ include hh in
 quasi-coherent (Stacks 03MB), and pullbacks of quasi-coherent modules are quasi-coherent
 (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_basePullbackIdeal :
-    (D.testSchemeBasePullbackIdeal h hh).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (D.testSchemeBasePullbackIdeal h hh)) := by
   have : Mono ((schemeSpaceFunctor B S hS).map h.left).hom :=
     mono_yoneda_map_of_isClosedImmersion h.left hh.1
   exact isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (D.projection T) _
@@ -155,7 +157,7 @@ theorem isQuasicoherentOnSite_basePullbackIdeal :
 include hh in
 /-- **`f̃^*t̃^*𝒥̃` is quasi-coherent**, being isomorphic to `f_T^*𝒥`. -/
 theorem isQuasicoherentOnSite_relativeSquareBasePullbackIdeal :
-    (D.relativeSquareBasePullbackIdeal h hh).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.relativeSquareBasePullbackIdeal h hh)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (D.relativeSquareBasePullbackIdealIso h hh).symm
     (D.isQuasicoherentOnSite_basePullbackIdeal h hh)
 
@@ -164,18 +166,19 @@ include hh in
 in the presentation of the relative square: the tensor product of two quasi-coherent modules
 is quasi-coherent (Stacks 03L6). -/
 theorem isQuasicoherentOnSite_baseIdealTensor_relativeSquare
-    (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) [Q.IsQuasicoherentOnSite] :
+    (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) [(SheafOfModules.IsQuasicoherentOnSite Q)] :
     haveI := D.relBaseBottom_hasSheafCompose_forget h
     haveI := D.relBaseBottom_hasWeakSheafify h
     haveI := D.relBaseBottom_wEqualsLocallyBijective h
-    ((baseIdealTensor.{u, u + 1, u, u, u + 1, u, u, u + 1, u} (D.relativeSquareThickening h)
+    (SheafOfModules.IsQuasicoherentOnSite ((baseIdealTensor.{u, u + 1, u, u, u + 1, u, u, u + 1, u} (D.relativeSquareThickening h)
       (D.relativeSquareLeft h)
-        (D.relativeSquareThickeningFirstOrderThickening h hh)).obj Q).IsQuasicoherentOnSite :=
+        (D.relativeSquareThickeningFirstOrderThickening h hh)).obj Q)) :=
   @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite _ _
     (smallEtaleRingedTopos B S hS (D.space T)).J _ _ _ (smallEtaleRingedTopos B S hS (D.space T)).O
-    Q (D.relativeSquareBasePullbackIdeal h hh) ‹Q.IsQuasicoherentOnSite›
+    Q (D.relativeSquareBasePullbackIdeal h hh) ‹(SheafOfModules.IsQuasicoherentOnSite Q)›
     (D.isQuasicoherentOnSite_relativeSquareBasePullbackIdeal h hh)
 
 end AlgebraicGeometry.Space.QuotientSituation
 
 end
+end Stacks

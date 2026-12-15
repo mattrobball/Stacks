@@ -53,21 +53,21 @@ universe u r r'
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
-attribute [local instance] SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- A zero sheaf of `Λ`-modules is locally constant with finite projective values. -/
-public theorem isFiniteProjectiveLocallyConstant_of_isZero (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+public theorem _root_.Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_of_isZero (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (hF : IsZero F) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B X.obj X.property) F := by
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F := by
   intro U
   refine ⟨PUnit, fun _ => U, fun _ => 𝟙 U, ?_, fun _ => ?_⟩
-  · refine (SmallEtale.topology B X.obj X.property).superset_covering ?_
-      ((SmallEtale.topology B X.obj X.property).top_mem U)
+  · refine (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).superset_covering ?_
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).top_mem U)
     intro W g _
     exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨PUnit.unit, g, (Category.comp_id g).symm⟩
   · let E : ModuleCat.{max (u + 1) r} Λ := ModuleCat.of Λ PUnit
@@ -77,46 +77,46 @@ public theorem isFiniteProjectiveLocallyConstant_of_isZero (X : B.Scheme)
     · exact Functor.map_isZero _ hF
 
 /-- A zero sheaf of `Λ`-modules is constructible flat. -/
-public theorem isConstructibleFlatModuleSheaf_of_isZero (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_isZero (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (hF : IsZero F) :
-    IsConstructibleFlatModuleSheaf B X Λ F := fun U =>
-  ⟨ConstructibleStratification.singleReduced B X U.val, fun _ =>
-    isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ F
-      (isFiniteProjectiveLocallyConstant_of_isZero B Λ X F hF)⟩
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F := fun U =>
+  ⟨Stacks.AlgebraicGeometry.ConstructibleStratification.singleReduced B X U.val, fun _ =>
+    Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ F
+      (Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_of_isZero B Λ X F hF)⟩
 
 /-- **Constructible flatness from an open subscheme and its closed complement.** On a quasi-compact
 and quasi-separated scheme `X`, let `j : U ⟶ X` be an open immersion with constructible image and
 `i : Z ⟶ X` an immersion whose image is the complement. A sheaf of `Λ`-modules whose inverse images
 to `U` and to `Z` are constructible flat is constructible flat. -/
-public theorem isConstructibleFlatModuleSheaf_of_openClosed {X U Z : B.Scheme}
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_openClosed {X U Z : B.Scheme}
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (j : U ⟶ X) (i : Z ⟶ X)
     (hj : IsImmersion (B.inclusion.map j)) (hi : IsImmersion (B.inclusion.map i))
     (hjc : Topology.IsConstructible (Set.range (B.inclusion.map j).base))
     (hij : Set.range (B.inclusion.map j).base = (Set.range (B.inclusion.map i).base)ᶜ)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-    (hU : IsConstructibleFlatModuleSheaf B U Λ (smallEtalePullObj B j F))
-    (hZ : IsConstructibleFlatModuleSheaf B Z Λ (smallEtalePullObj B i F)) :
-    IsConstructibleFlatModuleSheaf B X Λ F := by
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
+    (hU : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B U Λ (Stacks.AlgebraicGeometry.smallEtalePullObj B j F))
+    (hZ : Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B Z Λ (Stacks.AlgebraicGeometry.smallEtalePullObj B i F)) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F := by
   have hPIso : ∀ (T : B.Scheme)
-      {F G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ)},
+      {F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ)},
       (F ≅ G) →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) F →
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) F →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) G := fun T _ _ e h =>
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) G := fun T _ _ e h =>
     Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _ e h
   have hPPull : ∀ (T' T : B.Scheme) (q : T' ⟶ T)
-      (G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ)),
+      (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ)),
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T.obj T.property) G →
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) G →
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-        (SmallEtale.topology B T'.obj T'.property) (smallEtalePullObj B q G) :=
-    fun _ _ q G h => isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ q G h
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T'.obj T'.property) (Stacks.AlgebraicGeometry.smallEtalePullObj B q G) :=
+    fun _ _ q G h => Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ q G h
   let T : Bool → B.Scheme := fun b => match b with | true => U | false => Z
   let k : ∀ b, T b ⟶ X := fun b => match b with | true => j | false => i
-  refine isStratifiedSheaf_of_exists_stratification_top B X _ hPIso hPPull F
-    (exists_stratification_top_of_constructible_immersion_cover B X _ hPIso hPPull F T k
+  refine Stacks.AlgebraicGeometry.isStratifiedSheaf_of_exists_stratification_top B X _ hPIso hPPull F
+    (Stacks.AlgebraicGeometry.exists_stratification_top_of_constructible_immersion_cover B X _ hPIso hPPull F T k
       (fun b => by cases b <;> assumption) (fun b => ?_) ?_ (fun b => ?_))
   · cases b
     · change Topology.IsConstructible (Set.range (B.inclusion.map i).base)
@@ -137,16 +137,16 @@ end AlgebraicGeometry
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- A zero sheaf of `Λ`-modules on Mathlib's small étale site is constructible flat. -/
 public theorem isConstructibleFlatEtaleModule_of_isZero (X : B.Scheme)
     {F : EtaleModules.{u, r} Λ X.obj} (hF : IsZero F) :
     IsConstructibleFlatEtaleModule B X Λ F :=
-  isConstructibleFlatModuleSheaf_of_isZero B Λ X _
+  AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_isZero B Λ X _
     (Functor.map_isZero (etaleModulesToSmallEtale B X Λ) hF)
 
 /-- **Constructible flatness from an open subscheme and its closed complement**, on Mathlib's small
@@ -162,9 +162,9 @@ public theorem IsConstructibleFlatEtaleModule.of_openClosed {X U Z : B.Scheme}
     (hZ : IsConstructibleFlatEtaleModule B Z Λ
       ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map i)).obj F)) :
     IsConstructibleFlatEtaleModule B X Λ F :=
-  isConstructibleFlatModuleSheaf_of_openClosed B Λ j i hj hi hjc hij _
-    (isConstructibleFlatModuleSheaf_congr B U Λ (etaleModulesToSmallEtalePullbackIso B Λ j F) hU)
-    (isConstructibleFlatModuleSheaf_congr B Z Λ (etaleModulesToSmallEtalePullbackIso B Λ i F) hZ)
+  AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_openClosed B Λ j i hj hi hjc hij _
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B U Λ (etaleModulesToSmallEtalePullbackIso B Λ j F) hU)
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B Z Λ (etaleModulesToSmallEtalePullbackIso B Λ i F) hZ)
 
 /-- **An exact functor preserving constructible flatness preserves condition (2) of Tag 03TT**, in
 the form of cochain complexes: if the class of `C` is represented by a bounded complex of

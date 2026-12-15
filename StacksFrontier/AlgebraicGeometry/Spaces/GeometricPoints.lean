@@ -59,19 +59,21 @@ category has objects in `Type (u + 1)`, the étale local ring is a colimit in
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale neighbourhoods in the small étale site -/
 
 section Stalks
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A *small étale neighbourhood* of a geometric point `x` is an étale chart of `F` together
@@ -258,7 +260,7 @@ end Stalks
 
 section GeometricFiber
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The set of lifts of a geometric point into an étale chart of `F`. -/
@@ -361,7 +363,7 @@ end GeometricFiber
 
 section EtaleLocalRing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The small étale neighbourhoods of a geometric point index colimits of commutative rings
@@ -399,15 +401,15 @@ noncomputable def etaleLocalRingGerm (x : GeometricPoint B S hS F)
 /-- The *strict henselization* of an algebraic space at a geometric point is
 the spectrum of its étale local ring. -/
 @[stacks 04KG "strict henselization", sga "4½ Arcata 5.1.1"]
-noncomputable abbrev strictHenselization (x : GeometricPoint B S hS F) : Scheme.{u + 1} :=
-  Spec (etaleLocalRing B S hS F x)
+noncomputable abbrev strictHenselization (x : GeometricPoint B S hS F) : AlgebraicGeometry.Scheme.{u + 1} :=
+  AlgebraicGeometry.Spec (etaleLocalRing B S hS F x)
 
 end EtaleLocalRing
 
 /-! ### Functoriality of geometric points -/
 
 /-- The image of a geometric point under a morphism of presheaves. -/
-noncomputable def geometricPointMap {B : BigFppfSite.{u}} {S : Scheme.{u}}
+noncomputable def geometricPointMap {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (z : GeometricPoint B S hS F) : GeometricPoint B S hS G :=
   ⟨FieldValuedPoint.map B S hS F f z.val, z.property⟩
@@ -415,7 +417,7 @@ noncomputable def geometricPointMap {B : BigFppfSite.{u}} {S : Scheme.{u}}
 /-- The point of `G` underlying `geometricPointMap f z` is the image under `pointsMap` of the
 point of `F` underlying `z`. -/
 @[simp]
-theorem geometricPointMap_image {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem geometricPointMap_image {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (z : GeometricPoint B S hS F) :
     (geometricPointMap f z).image = pointsMap B S hS F f z.image := rfl
@@ -423,3 +425,4 @@ theorem geometricPointMap_image {B : BigFppfSite.{u}} {S : Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

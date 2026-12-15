@@ -105,13 +105,13 @@ theorem cohomology_vanishing_of_forall_finitePresentation {d : ℕ}
     (hfp : ∀ {X₀ Y₀ : Scheme.{u}} (g₀ : X₀ ⟶ Y₀), IsProper g₀ → FinitePresentation g₀ →
       IsAffine Y₀ → (∀ s : Y₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsProper g] [IsAffine Y]
     (hdim : ∀ s : Y, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
     (i : ℤ) (hi : (d : ℤ) < i) (F : X.Modules) [F.IsQuasicoherent] :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) := by
   obtain ⟨W, h, ι, hιcl, hfac, hprop, hfpres⟩ :=
-    _root_.AlgebraicGeometry.exists_isClosedImmersion_isProper_finitePresentation g
+    exists_isClosedImmersion_isProper_finitePresentation g
   have _ : IsClosedImmersion ι := hιcl
   have _ : IsProper h := hprop
   have hdim' : ∀ s : Y, topologicalKrullDim ((ι ≫ h).fiber s) ≤ (d : WithBot ℕ∞) := by

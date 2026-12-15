@@ -49,9 +49,10 @@ Restriction to the open subscheme is written as pullback along the canonical ope
 * [Stacks Project, Tag 0C4U](https://stacks.math.columbia.edu/tag/0C4U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -61,7 +62,7 @@ namespace AlgebraicGeometry
 a quasi-affine open subscheme whose complement consists of points with unique factorization local
 rings. Then every invertible `𝒪_V`-module is the restriction of an invertible `𝒪_W`-module. -/
 theorem exists_isInvertible_pullback_iso_of_isQuasiAffine_of_uniqueFactorization
-    {W : Scheme.{u}} [IsNoetherian W] (V : W.Opens) [V.toScheme.IsQuasiAffine]
+    {W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] (V : W.Opens) [V.toScheme.IsQuasiAffine]
     (L : V.toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property L]
@@ -69,7 +70,7 @@ theorem exists_isInvertible_pullback_iso_of_isQuasiAffine_of_uniqueFactorization
     ∃ M : W.Modules,
       AlgebraicGeometry.SheafOfModules.IsInvertible W.sheaf.obj W.ringCatSheaf.property M ∧
         Nonempty (L ≅ (Scheme.Modules.pullback V.ι).obj M) := by
-  have : IsNoetherian V.toScheme := (isNoetherian_iff V.toScheme).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := (AlgebraicGeometry.isNoetherian_iff V.toScheme).2 ⟨inferInstance, inferInstance⟩
   obtain ⟨D, hD, ⟨e⟩⟩ :=
     Stacks.Divisors.exists_isEffectiveCartierDivisor_iso_invertibleSheaf_of_isQuasiAffine
       V.toScheme L
@@ -84,7 +85,7 @@ theorem exists_isInvertible_pullback_iso_of_isQuasiAffine_of_uniqueFactorization
 on an open subscheme of a Noetherian affine scheme whose complementary points have unique
 factorization local rings is the restriction of an invertible module. -/
 theorem exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization
-    {W : Scheme.{u}} [IsNoetherian W] [IsAffine W] (V : W.Opens) (L : V.toScheme.Modules)
+    {W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W] [IsAffine W] (V : W.Opens) (L : V.toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property L]
     (hUFD : ∀ x : W, x ∉ V → UniqueFactorizationMonoid (W.presheaf.stalk x)) :
@@ -99,3 +100,4 @@ theorem exists_isInvertible_pullback_iso_of_isAffine_of_uniqueFactorization
 end AlgebraicGeometry
 
 end
+end Stacks

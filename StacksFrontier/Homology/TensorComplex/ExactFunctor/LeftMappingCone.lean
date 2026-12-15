@@ -13,6 +13,7 @@ that `Tleft G` sends distinguished triangles to distinguished triangles.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
   CategoryTheory.Pretriangulated
@@ -753,3 +754,4 @@ theorem Tleft_mapTriangle_distinguished (G : CochainComplex C ℤ)
   obtain ⟨ι⟩ := Tleft_mapTriangle_triangleh_iso G φ
   -- The latter is distinguished; transport along `(Tleft G).mapTriangle.mapIso e ≪≫ ι`.
   exact ⟨_, _, _, ⟨(Tleft G).mapTriangle.mapIso e ≪≫ ι⟩⟩
+end Stacks

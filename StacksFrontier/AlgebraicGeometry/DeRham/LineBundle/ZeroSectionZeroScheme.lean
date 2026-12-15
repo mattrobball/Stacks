@@ -126,7 +126,7 @@ private theorem comparison_eq {Y : Scheme.{u}} (f : Y ⟶ D.totalSpace) :
 when the module component of that morphism under the functor of points vanishes.** -/
 theorem Situation.pullbackGlobalSections_tautologicalSection_eq_zero_iff {Y : Scheme.{u}}
     (f : Y ⟶ D.totalSpace) :
-    pullbackGlobalSections f D.pullbackInverse D.tautologicalSection = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections f D.pullbackInverse D.tautologicalSection = 0 ↔
       (D.totalSpaceHomEquiv Y f).2 = 0 := by
   have hei : (Scheme.Modules.pullback f).map D.pullbackDuality.hom ≫
       (Scheme.Modules.pullback f).map D.pullbackDuality.inv = 𝟙 _ :=
@@ -140,7 +140,7 @@ theorem Situation.pullbackGlobalSections_tautologicalSection_eq_zero_iff {Y : Sc
     Iso.hom_inv_id_map _ _
   have hdual : (Scheme.Modules.pullback f).map D.tautologicalSectionHom = 0 ↔
       (Scheme.Modules.pullback f).map D.tautologicalFunctional = 0 := by
-    refine Iff.trans ?_ (pullback_map_tensorRight_map_eq_zero_iff f D.pullbackInverse
+    refine Iff.trans ?_ (AlgebraicGeometry.pullback_map_tensorRight_map_eq_zero_iff f D.pullbackInverse
       D.tautologicalFunctional)
     refine Iff.trans (iff_of_eq (congrArg (fun z => z = 0) ?_))
       (comp_comp_eq_zero_iff hei
@@ -155,11 +155,11 @@ theorem Situation.pullbackGlobalSections_tautologicalSection_eq_zero_iff {Y : Sc
         (Functor.map_comp _ _ _))
   have hfun : (Scheme.Modules.pullback f).map D.tautologicalFunctional = 0 ↔
       (D.totalSpaceHomEquiv Y f).2 = 0 := by
-    refine Iff.trans (pullback_map_homEquiv_symm_eq_zero_iff D.totalSpaceToBase f D.L
+    refine Iff.trans (AlgebraicGeometry.pullback_map_homEquiv_symm_eq_zero_iff D.totalSpaceToBase f D.L
       D.genToPushforward) (iff_of_eq (congrArg (fun z => z = 0) ?_))
     exact (congrArg (fun m => D.genToPushforward ≫ m) (comparison_eq D f)).trans
       (D.totalSpaceHomEquiv_snd f).symm
-  exact (pullbackGlobalSections_app_top_one_eq_zero_iff f D.pullbackInverse
+  exact (AlgebraicGeometry.pullbackGlobalSections_app_top_one_eq_zero_iff f D.pullbackInverse
     D.tautologicalSectionHom).trans (hdual.trans hfun)
 
 /-- **A morphism into the total space factors through the zero scheme of the tautological

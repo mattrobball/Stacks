@@ -134,22 +134,24 @@ connected, or geometrically integral, `X` — are not stated here; they are prov
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The structure sheaf in the module universe of cohomology -/
 
 section StructureModule
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- The structure sheaf `𝒪_X` of an algebraic space over `Spec A`, as an `𝒪_X`-module in the
 module universe `u + 1` of `AlgebraicGeometry.Space.cohomologyOverBase.{u, u}`.
@@ -158,9 +160,9 @@ module universe `u + 1` of `AlgebraicGeometry.Space.cohomologyOverBase.{u, u}`.
 structure rings, which is not the module universe of cohomology on the small étale site of an
 algebraic space over a `Scheme.{u}`;  this is `Stacks.Cohomology.SiteModules.unitULift`, the
 same module with its sections lifted. -/
-abbrev structureModuleLarge : Modules.{u, u + 1} B (Spec (.of A)) hA X hX :=
+abbrev structureModuleLarge : Modules.{u, u + 1} B (AlgebraicGeometry.Spec (.of A)) hA X hX :=
   Stacks.Cohomology.SiteModules.unitULift.{u + 1, u, u, u + 1}
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
 
 /-- **The structure sheaf is finite locally free.**  Every étale chart is covered by itself, and
 over a chart the structure sheaf is free of rank one on itself — the lift of its sections being
@@ -172,14 +174,14 @@ theorem isFiniteLocallyFreeOnSite_structureModuleLarge :
     SheafOfModules.IsFiniteLocallyFreeOnSite (structureModuleLarge A B hA X hX) := by
   intro U
   refine ⟨PUnit, (fun _ => U), (fun _ => 𝟙 U), ?_, ?_⟩
-  · apply (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J.superset_covering (S := ⊤)
+  · apply (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J.superset_covering (S := ⊤)
     · intro V g _
       exact (Sieve.ofArrows (fun _ : PUnit => U) (fun _ => 𝟙 U)).downward_closed
         (Sieve.ofArrows_mk (fun _ : PUnit => U) (fun _ => 𝟙 U) PUnit.unit) g
-    · exact (smallEtaleRingedSite B (Spec (.of A)) hA X hX).J.top_mem U
+    · exact (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).J.top_mem U
   · intro _
     let N := SheafOfModules.unit
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X
           hX).O)).over U)
     have hN : IsColimit (Cofan.mk N (fun _ : Fin 1 => 𝟙 N)) := by
       refine Cofan.IsColimit.mk _ (fun s => s.inj 0) ?_ ?_
@@ -196,11 +198,11 @@ universe of cohomology.  This is Tag 07UB for a finite locally free module, appl
 `AlgebraicGeometry.Space.isCoherent_structureSheaf` is the same assertion for
 `CategoryTheory.SheafOfModules.unit`, at module universe `u`, and does not apply here. -/
 theorem isCoherent_structureModuleLarge
-    (hN : HasEtaleLocalProperty B (Spec (.of A)) hA X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
-    IsCoherent B (Spec (.of A)) hA X hX (structureModuleLarge A B hA X hX) :=
-  have : Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hN⟩
+    (hN : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
+    IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX (structureModuleLarge A B hA X hX) :=
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hN⟩
   isCoherent_of_isFiniteLocallyFreeOnSite _
     (isFiniteLocallyFreeOnSite_structureModuleLarge A B hA X hX)
 
@@ -219,9 +221,9 @@ subring of `∀ U, Γ(U, 𝒪_U)`, and the `A`-action is in both cases the one o
 `AlgebraicGeometry.Space.baseToGlobalFunctions`. -/
 def cohomologyZeroStructureModuleLinearEquiv :
     cohomologyOverBase.{u, u} A B hA X hX (structureModuleLarge A B hA X hX) 0 ≃ₗ[A]
-      globalFunctions B (Spec (.of A)) hA X :=
+      globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X :=
   let E := Stacks.Cohomology.SiteModules.cohomologyZeroUnitLinearEquiv.{u + 1, u, u, u + 1}
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O))
   { toFun := E
     invFun := E.symm
     left_inv := E.left_inv
@@ -236,18 +238,18 @@ end StructureModule
 section ProperOverAffine
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
     (f : X ⟶ yoneda.obj (baseObject A B hA))
 
 /-- The base `Spec A` of a Noetherian ring, read as an algebraic space over itself, is locally
 Noetherian:  it is representable, so Tag 03E6 reduces the question to the scheme `Spec A`. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_baseObject [IsNoetherianRing A] :
-    HasEtaleLocalProperty B (Spec (.of A)) hA (yoneda.obj (baseObject A B hA))
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-  (exists_atlas_iff_of_representable B (Spec (.of A)) hA
-    (yoneda.obj (baseObject A B hA)) (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj (baseObject A B hA))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
+  (exists_atlas_iff_of_representable B (AlgebraicGeometry.Spec (.of A)) hA
+    (yoneda.obj (baseObject A B hA)) (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
     (baseObject A B hA) (Iso.refl _)).2
     ((AlgebraicGeometry.isLocallyNoetherian_Spec (R := .of A)).2 inferInstance)
 
@@ -257,11 +259,11 @@ include hX
 universal closedness, and the base `Spec A`, read as the terminal object of the big fppf
 category over itself, is affine, so this is
 `AlgebraicGeometry.Space.isQuasiCompactSpace_of_universallyClosed_of_isAffine`. -/
-theorem isQuasiCompactSpace_of_isProper_baseObject (hf : IsProper B (Spec (.of A)) hA f) :
-    IsQuasiCompactSpace B (Spec (.of A)) hA X :=
-  isQuasiCompactSpace_of_universallyClosed_of_isAffine B (Spec (.of A)) hA
-    (baseObject A B hA) (inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))) hX
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (baseObject A B hA)) f
+theorem isQuasiCompactSpace_of_isProper_baseObject (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X :=
+  isQuasiCompactSpace_of_universallyClosed_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA
+    (baseObject A B hA) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))) hX
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)) f
     hf.universallyClosed
 
 /-- **A proper algebraic space over the spectrum of a Noetherian ring is locally Noetherian.**
@@ -269,11 +271,11 @@ This is Tag 04ZK, the base being locally Noetherian by
 `AlgebraicGeometry.Space.hasEtaleLocalProperty_isLocallyNoetherian_baseObject` and the
 morphism being locally of finite type because it is proper. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isProper [IsNoetherianRing A]
-    (hf : IsProper B (Spec (.of A)) hA f) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-  isLocallyNoetherian_of_isLocallyOfFiniteType B (Spec (.of A)) hA hX
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (baseObject A B hA)) f
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
+  isLocallyNoetherian_of_isLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA hX
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)) f
     hf.isFiniteType.1
     (hasEtaleLocalProperty_isLocallyNoetherian_baseObject A B hA)
 
@@ -285,9 +287,9 @@ section Field
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 include hX
@@ -301,11 +303,11 @@ Properness makes `X` locally Noetherian over `k`, so the structure sheaf is a co
 `𝒪_X`-module by `AlgebraicGeometry.Space.isCoherent_structureModuleLarge`, and its degree-zero
 cohomology over `k` is the ring of global functions by
 `AlgebraicGeometry.Space.cohomologyZeroStructureModuleLinearEquiv`. -/
-theorem finiteDimensional_globalFunctions_of_isProper (hf : IsProper B (Spec (.of k)) hS f)
-    (hcoh : ∀ M : Modules.{u, u + 1} B (Spec (.of k)) hS X hX,
-      IsCoherent B (Spec (.of k)) hS X hX M → ∀ i : ℕ,
+theorem finiteDimensional_globalFunctions_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hcoh : ∀ M : Modules.{u, u + 1} B (AlgebraicGeometry.Spec (.of k)) hS X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of k)) hS X hX M → ∀ i : ℕ,
         Module.Finite k (cohomologyOverBase.{u, u} k B hS X hX M i)) :
-    Module.Finite k (globalFunctions B (Spec (.of k)) hS X) :=
+    Module.Finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
   have := hcoh (structureModuleLarge k B hS X hX)
     (isCoherent_structureModuleLarge k B hS X hX
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hS X hX f hf)) 0
@@ -316,13 +318,13 @@ it is a finite dimensional `k`-algebra by
 `AlgebraicGeometry.Space.finiteDimensional_globalFunctions_of_isProper`, hence Artinian as a
 module over `k`, hence over itself.  The same holds without `hcoh`:
 `AlgebraicGeometry.Space.isArtinianRing_globalFunctions_of_isProper_of_field`. -/
-theorem isArtinianRing_globalFunctions_of_isProper (hf : IsProper B (Spec (.of k)) hS f)
-    (hcoh : ∀ M : Modules.{u, u + 1} B (Spec (.of k)) hS X hX,
-      IsCoherent B (Spec (.of k)) hS X hX M → ∀ i : ℕ,
+theorem isArtinianRing_globalFunctions_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hcoh : ∀ M : Modules.{u, u + 1} B (AlgebraicGeometry.Spec (.of k)) hS X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of k)) hS X hX M → ∀ i : ℕ,
         Module.Finite k (cohomologyOverBase.{u, u} k B hS X hX M i)) :
-    IsArtinianRing (globalFunctions B (Spec (.of k)) hS X) :=
+    IsArtinianRing (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
   have := finiteDimensional_globalFunctions_of_isProper k B hS X hX f hf hcoh
-  IsArtinianRing.of_finite k (globalFunctions B (Spec (.of k)) hS X)
+  IsArtinianRing.of_finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)
 
 /-- **Stacks 0DMY, part (2), the number of factors.**  The point space of a proper algebraic
 space over a field has finitely many connected components, so that the product decomposition of
@@ -333,9 +335,9 @@ Tag 04ZF then makes `|X|` a Noetherian topological space;  a Noetherian space ha
 connected components. -/
 @[stacks 0DMY "part (2): the product is finite, there being one factor for each of the finitely \
 many connected components of the point space"]
-theorem finite_connectedComponents_points_of_isProper (hf : IsProper B (Spec (.of k)) hS f) :
-    Finite (ConnectedComponents (points B (Spec (.of k)) hS X)) :=
-  finite_connectedComponents_points B (Spec (.of k)) hS hX
+theorem finite_connectedComponents_points_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) :
+    Finite (ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :=
+  finite_connectedComponents_points B (AlgebraicGeometry.Spec (.of k)) hS hX
     (isQuasiCompactSpace_of_isProper_baseObject k B hS X hX f hf)
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hS X hX f hf)
 
@@ -355,9 +357,9 @@ part (2) of Tag 0DMY.  Quasi-compactness and local Noetherianity of `X` come fro
 through Tags 04ZL and 04ZK, and Tag 04ZF then makes the point space Noetherian, so that the set of
 connected components is finite. -/
 theorem nonempty_componentwiseArtinianFactorization_of_isProper
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hcoh : ∀ M : Modules.{u, u + 1} B (Spec (.of k)) hS X hX,
-      IsCoherent B (Spec (.of k)) hS X hX M → ∀ i : ℕ,
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hcoh : ∀ M : Modules.{u, u + 1} B (AlgebraicGeometry.Spec (.of k)) hS X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of k)) hS X hX M → ∀ i : ℕ,
         Module.Finite k (cohomologyOverBase.{u, u} k B hS X hX M i)) :
     Nonempty (ComponentwiseArtinianFactorization k B hS X) :=
   nonempty_componentwiseArtinianFactorization_of_isQuasiCompactSpace k B hS X hX
@@ -371,19 +373,19 @@ space is a reduced ring.
 The global functions are reduced by Tag 0BGS, hence so is the product of the factors, and a
 nilpotent element of one factor is a nilpotent element of the product through `Pi.single`. -/
 theorem isReduced_componentFunctions
-    (hred : HasEtaleLocalProperty B (Spec (.of k)) hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS X
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (fac : ComponentwiseArtinianFactorization k B hS X)
-    (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-    _root_.IsReduced (componentFunctions B (Spec (.of k)) hS X c) := by
+    (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+    _root_.IsReduced (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := by
   classical
-  let (d : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X d) := fac.factorAlgebra d
-  have : _root_.IsReduced (globalFunctions B (Spec (.of k)) hS X) :=
-    isReduced_globalFunctions B (Spec (.of k)) hS X hX hred
+  let (d : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) := fac.factorAlgebra d
+  have : _root_.IsReduced (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
+    isReduced_globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X hX hred
   have hprod : _root_.IsReduced
-      (∀ d : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X d) :=
+      (∀ d : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) :=
     isReduced_of_injective fac.equivalence.symm.toRingHom fac.equivalence.symm.injective
   refine ⟨fun x ⟨n, hn⟩ => ?_⟩
   have hy : IsNilpotent (Pi.single c x) := by
@@ -405,11 +407,11 @@ by the factorization and reduced by
 field. -/
 @[stacks 0DMY "part (3): the factors of a reduced space are fields"]
 theorem isField_componentFunctions
-    (hred : HasEtaleLocalProperty B (Spec (.of k)) hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS X
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     (fac : ComponentwiseArtinianFactorization k B hS X)
-    (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-    IsField (componentFunctions B (Spec (.of k)) hS X c) :=
+    (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+    IsField (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) :=
   have := fac.isArtinian c
   have := fac.isLocal c
   have := isReduced_componentFunctions k B hS X hX hred fac c
@@ -425,21 +427,21 @@ The global functions are finite dimensional by
 the product of the factors `k`-linearly isomorphic to them, and projection onto a factor is a
 surjective `k`-linear map.  Reducedness is not used.  Without `hcoh` this is
 `AlgebraicGeometry.Space.moduleFinite_componentFunctions_of_isProper`, part (3) of Tag 0DMY. -/
-theorem finiteDimensional_componentFunctions_of_isProper (hf : IsProper B (Spec (.of k)) hS f)
-    (hcoh : ∀ M : Modules.{u, u + 1} B (Spec (.of k)) hS X hX,
-      IsCoherent B (Spec (.of k)) hS X hX M → ∀ i : ℕ,
+theorem finiteDimensional_componentFunctions_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hcoh : ∀ M : Modules.{u, u + 1} B (AlgebraicGeometry.Spec (.of k)) hS X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of k)) hS X hX M → ∀ i : ℕ,
         Module.Finite k (cohomologyOverBase.{u, u} k B hS X hX M i))
     (fac : ComponentwiseArtinianFactorization k B hS X)
-    (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-    @Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) _ _
-      (@Algebra.toModule k (componentFunctions B (Spec (.of k)) hS X c) _ _
+    (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+    @Module.Finite k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
+      (@Algebra.toModule k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
         (fac.factorAlgebra c)) := by
-  let (d : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X d) := fac.factorAlgebra d
+  let (d : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) := fac.factorAlgebra d
   have := finiteDimensional_globalFunctions_of_isProper k B hS X hX f hf hcoh
   have : Module.Finite k
-      (∀ d : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X d) :=
+      (∀ d : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d) :=
     Module.Finite.of_surjective fac.equivalence.toAlgHom.toLinearMap fac.equivalence.surjective
   exact Module.Finite.of_surjective (LinearMap.proj c) (LinearMap.proj_surjective c)
 
@@ -448,3 +450,4 @@ end Field
 end AlgebraicGeometry.Space
 
 end
+end Stacks

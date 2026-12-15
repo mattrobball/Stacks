@@ -79,12 +79,12 @@ universe t a m v u z v' u' w'
 namespace SheafOfModules.GradedAlgebra.UnitalHom
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A B : GradedAlgebra.{t, a} R}
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- **`B` as a graded `(A, B)`-bimodule through a unital homomorphism `φ : A ⟶ B`**: a
 homogeneous section `a` of `A` acts on the left as `φ a`, and `B` acts on the right by its
 multiplication. -/
-def toBimodule (φ : UnitalHom A B) : GradedBimodule.{t, a, a} A B where
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toBimodule (φ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) : Stacks.SheafOfModules.GradedBimodule.{t, a, a} A B where
   piece := B.piece
   rightMul := B.mul
   leftMul n m := (B.mul n m).compLeft (φ.app n).val
@@ -103,15 +103,15 @@ def toBimodule (φ : UnitalHom A B) : GradedBimodule.{t, a, a} A B where
   one_right n U y := B.mul_one n U y
 
 /-- The pieces of `φ.toBimodule` are those of `B`. -/
-theorem toBimodule_piece (φ : UnitalHom A B) (n : ℤ) : φ.toBimodule.piece n = B.piece n := rfl
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toBimodule_piece (φ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n : ℤ) : φ.toBimodule.piece n = B.piece n := rfl
 
 /-- The left action on `φ.toBimodule` is multiplication by the image under `φ`. -/
-theorem toBimodule_leftMul_app (φ : UnitalHom A B) (n k : ℤ) (U : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toBimodule_leftMul_app (φ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n k : ℤ) (U : Cᵒᵖ)
     (x : (A.piece n).val.obj U) (y : (B.piece k).val.obj U) :
     (φ.toBimodule.leftMul n k).app U x y = (B.mul n k).app U ((φ.app n).val.app U x) y := rfl
 
 /-- The right action on `φ.toBimodule` is the multiplication of `B`. -/
-theorem toBimodule_rightMul (φ : UnitalHom A B) (n k : ℤ) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toBimodule_rightMul (φ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B) (n k : ℤ) :
     φ.toBimodule.rightMul n k = B.mul n k := rfl
 
 end SheafOfModules.GradedAlgebra.UnitalHom
@@ -120,131 +120,131 @@ end SheafOfModules.GradedAlgebra.UnitalHom
 
 namespace SheafOfModules.RelativeTensor
 
-open Stacks CategoryTheory.Sheaf
+open Stacks _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A B : GradedAlgebra.{t, max u v z} (toRingCat J Osharp)}
+  {A B : SheafOfModules.GradedAlgebra.{t, max u v z} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v z}]
   [HasWeakSheafify J AddCommGrpCat.{max u v z}]
 
 /-- Local sections `x ⊗ y` in equal summands of equal elements are equal. -/
-theorem tmul_congr (P : GradedModule.{t, max u v z, max u v z} A)
-    (L : LeftGradedModule.{t, max u v z, max u v z} A) {n : ℤ} {p p' : TensorIndex n}
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.tmul_congr (P : SheafOfModules.GradedModule.{t, max u v z, max u v z} A)
+    (L : SheafOfModules.LeftGradedModule.{t, max u v z, max u v z} A) {n : ℤ} {p p' : SheafOfModules.TensorIndex n}
     (hp : p = p') (X : Cᵒᵖ) {x : (P.piece p.val.1).val.obj X} {x' : (P.piece p'.val.1).val.obj X}
     {y : (L.piece p.val.2).val.obj X} {y' : (L.piece p'.val.2).val.obj X} (hx : HEq x x')
-    (hy : HEq y y') : tmul P L n p X x y = tmul P L n p' X x' y' := by
+    (hy : HEq y y') : SheafOfModules.RelativeTensor.tmul P L n p X x y = SheafOfModules.RelativeTensor.tmul P L n p' X x' y' := by
   subst hp
   cases hx
   cases hy
   rfl
 
 /-- Transport of the total degree of a local section `x ⊗ y`. -/
-theorem castHom_tmul (P : GradedModule.{t, max u v z, max u v z} A)
-    (L : LeftGradedModule.{t, max u v z, max u v z} A) {n n' : ℤ} (h : n = n')
-    (p : TensorIndex n) (X : Cᵒᵖ) (x : (P.piece p.val.1).val.obj X)
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.castHom_tmul (P : SheafOfModules.GradedModule.{t, max u v z, max u v z} A)
+    (L : SheafOfModules.LeftGradedModule.{t, max u v z, max u v z} A) {n n' : ℤ} (h : n = n')
+    (p : SheafOfModules.TensorIndex n) (X : Cᵒᵖ) (x : (P.piece p.val.1).val.obj X)
     (y : (L.piece p.val.2).val.obj X) :
-    castHom (fun k => gradedTensor P L k) h X (tmul P L n p X x y) =
-      tmul P L n' ⟨p.val, h ▸ p.property⟩ X x y := by
+    SheafOfModules.castHom (fun k => SheafOfModules.RelativeTensor.gradedTensor P L k) h X (SheafOfModules.RelativeTensor.tmul P L n p X x y) =
+      SheafOfModules.RelativeTensor.tmul P L n' ⟨p.val, h ▸ p.property⟩ X x y := by
   subst h
   rfl
 
-variable {M M' M'' : GradedModule.{t, max u v z, max u v z} A}
-  (N : GradedBimodule.{t, max u v z, max u v z} A B)
+variable {M M' M'' : SheafOfModules.GradedModule.{t, max u v z, max u v z} A}
+  (N : SheafOfModules.GradedBimodule.{t, max u v z, max u v z} A B)
 
 /-- The balanced family `(x, y) ↦ (h x) ⊗ y` attached to a homomorphism `h : M ⟶ M'`. -/
-def mapBalancedRight (h : M ⟶ M') : BalancedRight M N (gradedTensorRight M' N) where
+def _root_.Stacks.SheafOfModules.RelativeTensor.mapBalancedRight (h : M ⟶ M') : SheafOfModules.RelativeTensor.BalancedRight M N (SheafOfModules.RelativeTensor.gradedTensorRight M' N) where
   app n :=
-    { app := fun p => ((tmulBalanced M' N.toLeftGradedModule n).app p).compLeft (h.app p.val.1).val
+    { app := fun p => ((SheafOfModules.RelativeTensor.tmulBalanced M' N.toLeftGradedModule n).app p).compLeft (h.app p.val.1).val
       balanced := fun i X x a y => by
-        change tmul M' N.toLeftGradedModule n (leftIndex i) X
+        change SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule n (SheafOfModules.RelativeTensor.leftIndex i) X
             ((h.app (i.val.1 + i.val.2.1)).val.app X (M.smul i.val.1 i.val.2.1 X x a)) y =
-          tmul M' N.toLeftGradedModule n (rightIndex i) X ((h.app i.val.1).val.app X x)
+          SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule n (SheafOfModules.RelativeTensor.rightIndex i) X ((h.app i.val.1).val.app X x)
             (N.toLeftGradedModule.smul i.val.2.1 i.val.2.2 X a y)
         rw [h.map_smul]
-        exact (tmulBalanced M' N.toLeftGradedModule n).balanced i X _ a y }
+        exact (SheafOfModules.RelativeTensor.tmulBalanced M' N.toLeftGradedModule n).balanced i X _ a y }
   map_smul n i p U x y b :=
-    (gradedTensorRight_smul_tmul M' N n i p U ((h.app p.val.1).val.app U x) y b).symm
+    (SheafOfModules.RelativeTensor.gradedTensorRight_smul_tmul M' N n i p U ((h.app p.val.1).val.app U x) y b).symm
 
 /-- **The homomorphism `M ⊗_A N ⟶ M' ⊗_A N` of right graded `B`-modules** induced by a
 homomorphism `h : M ⟶ M'` of right graded `A`-modules. -/
-def gradedTensorRightHom (h : M ⟶ M') : gradedTensorRight M N ⟶ gradedTensorRight M' N :=
-  (mapBalancedRight N h).descRight
+def _root_.Stacks.SheafOfModules.RelativeTensor.gradedTensorRightHom (h : M ⟶ M') : SheafOfModules.RelativeTensor.gradedTensorRight M N ⟶ SheafOfModules.RelativeTensor.gradedTensorRight M' N :=
+  (SheafOfModules.RelativeTensor.mapBalancedRight N h).descRight
 
 /-- `gradedTensorRightHom N h` sends `x ⊗ y` to `(h x) ⊗ y`. -/
-theorem gradedTensorRightHom_tmul (h : M ⟶ M') (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.gradedTensorRightHom_tmul (h : M ⟶ M') (n : ℤ) (p : SheafOfModules.TensorIndex n) (X : Cᵒᵖ)
     (x : (M.piece p.val.1).val.obj X) (y : (N.toLeftGradedModule.piece p.val.2).val.obj X) :
-    PresheafOfModules.Hom.app ((gradedTensorRightHom N h).app n).val X
-        (tmul M N.toLeftGradedModule n p X x y) =
-      tmul M' N.toLeftGradedModule n p X ((h.app p.val.1).val.app X x) y :=
-  (mapBalancedRight N h).descRight_tmul n p X x y
+    PresheafOfModules.Hom.app ((SheafOfModules.RelativeTensor.gradedTensorRightHom N h).app n).val X
+        (SheafOfModules.RelativeTensor.tmul M N.toLeftGradedModule n p X x y) =
+      SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule n p X ((h.app p.val.1).val.app X x) y :=
+  (SheafOfModules.RelativeTensor.mapBalancedRight N h).descRight_tmul n p X x y
 
 /-- **The functor `- ⊗_A N : Mod(A) ⥤ Mod(B)`** of right graded modules, for a graded
 `(A, B)`-bimodule `N`. -/
 @[stacks 0FR4 "the functor - ⊗_A N : Mod(A) → Mod(B)"]
-def gradedTensorRightFunctor :
-    GradedModule.{t, max u v z, max u v z} A ⥤ GradedModule.{t, max u v z, max u v z} B where
-  obj M := gradedTensorRight M N
-  map h := gradedTensorRightHom N h
-  map_id M := GradedModule.Hom.ext fun n => gradedTensor_hom_ext M N.toLeftGradedModule
-    fun p X x y => gradedTensorRightHom_tmul N (𝟙 M) n p X x y
-  map_comp h h' := GradedModule.Hom.ext fun n => gradedTensor_hom_ext _ N.toLeftGradedModule
+def _root_.Stacks.SheafOfModules.RelativeTensor.gradedTensorRightFunctor :
+    SheafOfModules.GradedModule.{t, max u v z, max u v z} A ⥤ SheafOfModules.GradedModule.{t, max u v z, max u v z} B where
+  obj M := SheafOfModules.RelativeTensor.gradedTensorRight M N
+  map h := SheafOfModules.RelativeTensor.gradedTensorRightHom N h
+  map_id M := SheafOfModules.GradedModule.Hom.ext fun n => SheafOfModules.RelativeTensor.gradedTensor_hom_ext M N.toLeftGradedModule
+    fun p X x y => SheafOfModules.RelativeTensor.gradedTensorRightHom_tmul N (𝟙 M) n p X x y
+  map_comp h h' := SheafOfModules.GradedModule.Hom.ext fun n => SheafOfModules.RelativeTensor.gradedTensor_hom_ext _ N.toLeftGradedModule
     fun p X x y => by
-      refine (gradedTensorRightHom_tmul N (h ≫ h') n p X x y).trans ?_
+      refine (SheafOfModules.RelativeTensor.gradedTensorRightHom_tmul N (h ≫ h') n p X x y).trans ?_
       refine Eq.trans ?_ (congrArg
-        (PresheafOfModules.Hom.app ((gradedTensorRightHom N h').app n).val X)
-        (gradedTensorRightHom_tmul N h n p X x y)).symm
-      exact (gradedTensorRightHom_tmul N h' n p X _ y).symm
+        (PresheafOfModules.Hom.app ((SheafOfModules.RelativeTensor.gradedTensorRightHom N h').app n).val X)
+        (SheafOfModules.RelativeTensor.gradedTensorRightHom_tmul N h n p X x y)).symm
+      exact (SheafOfModules.RelativeTensor.gradedTensorRightHom_tmul N h' n p X _ y).symm
 
 /-- `gradedTensorRightFunctor N` acts on objects by `gradedTensorRight`. -/
-theorem gradedTensorRightFunctor_obj (M : GradedModule.{t, max u v z, max u v z} A) :
-    (gradedTensorRightFunctor N).obj M = gradedTensorRight M N := rfl
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.gradedTensorRightFunctor_obj (M : SheafOfModules.GradedModule.{t, max u v z, max u v z} A) :
+    (SheafOfModules.RelativeTensor.gradedTensorRightFunctor N).obj M = SheafOfModules.RelativeTensor.gradedTensorRight M N := rfl
 
 /-- The balanced family `(x, y) ↦ (g x) ⊗ y` attached to a homomorphism `g : M ⟶ M'`
 homogeneous of degree `d`, as a degree-zero family into the shift of `M' ⊗_A N` by `d`. -/
-def homOfDegreeBalancedRight {d : ℤ} (g : GradedHomOfDegree M M' d) :
-    BalancedRight M N ((gradedTensorRight M' N).shift d) where
+def _root_.Stacks.SheafOfModules.RelativeTensor.homOfDegreeBalancedRight {d : ℤ} (g : SheafOfModules.GradedHomOfDegree M M' d) :
+    SheafOfModules.RelativeTensor.BalancedRight M N ((SheafOfModules.RelativeTensor.gradedTensorRight M' N).shift d) where
   app n :=
-    { app := fun p => ((tmulBalanced M' N.toLeftGradedModule (n + d)).app
+    { app := fun p => ((SheafOfModules.RelativeTensor.tmulBalanced M' N.toLeftGradedModule (n + d)).app
           ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩).compLeft
         (g.app p.val.1 (p.val.1 + d) rfl).val
       balanced := fun i X x a y => by
-        change tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + i.val.2.1 + d, i.val.2.2), _⟩ X
+        change SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + i.val.2.1 + d, i.val.2.2), _⟩ X
             ((g.app (i.val.1 + i.val.2.1) (i.val.1 + i.val.2.1 + d) rfl).val.app X
               (M.smul i.val.1 i.val.2.1 X x a)) y =
-          tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + d, i.val.2.1 + i.val.2.2), _⟩ X
+          SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + d, i.val.2.1 + i.val.2.2), _⟩ X
             ((g.app i.val.1 (i.val.1 + d) rfl).val.app X x)
             (N.toLeftGradedModule.smul i.val.2.1 i.val.2.2 X a y)
-        have hb := (tmulBalanced M' N.toLeftGradedModule (n + d)).balanced
+        have hb := (SheafOfModules.RelativeTensor.tmulBalanced M' N.toLeftGradedModule (n + d)).balanced
           ⟨(i.val.1 + d, i.val.2.1, i.val.2.2),
               by have := i.property; dsimp only at this ⊢; omega⟩ X
           ((g.app i.val.1 (i.val.1 + d) rfl).val.app X x) a y
         refine Eq.trans ?_ hb
-        refine tmul_congr M' N.toLeftGradedModule (Subtype.ext (by
+        refine SheafOfModules.RelativeTensor.tmul_congr M' N.toLeftGradedModule (Subtype.ext (by
           change (i.val.1 + i.val.2.1 + d, i.val.2.2) = (i.val.1 + d + i.val.2.1, i.val.2.2)
           exact Prod.ext (by dsimp only; omega) rfl)) X ?_ HEq.rfl
         refine (g.app_heq rfl (show i.val.1 + i.val.2.1 + d = i.val.1 + d + i.val.2.1 by
           omega) rfl X HEq.rfl).trans ?_
         exact heq_of_eq (g.map_mul i.val.1 (i.val.1 + d) rfl i.val.2.1 X x a) }
   map_smul n i p U x y b := by
-    change tmul M' N.toLeftGradedModule (n + i + d) ⟨(p.val.1 + d, p.val.2 + i), _⟩ U
+    change SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule (n + i + d) ⟨(p.val.1 + d, p.val.2 + i), _⟩ U
         ((g.app p.val.1 (p.val.1 + d) rfl).val.app U x)
-        ((rightMulL N p.val.2 i).app U y b) =
-      castHom (gradedTensorRight M' N).piece (by omega : n + d + i = n + i + d) U
-        ((gradedTensorRight M' N).smul (n + d) i U
-          (tmul M' N.toLeftGradedModule (n + d) ⟨(p.val.1 + d, p.val.2), _⟩ U
+        ((SheafOfModules.RelativeTensor.rightMulL N p.val.2 i).app U y b) =
+      SheafOfModules.castHom (SheafOfModules.RelativeTensor.gradedTensorRight M' N).piece (by omega : n + d + i = n + i + d) U
+        ((SheafOfModules.RelativeTensor.gradedTensorRight M' N).smul (n + d) i U
+          (SheafOfModules.RelativeTensor.tmul M' N.toLeftGradedModule (n + d) ⟨(p.val.1 + d, p.val.2), _⟩ U
             ((g.app p.val.1 (p.val.1 + d) rfl).val.app U x) y) b)
-    rw [gradedTensorRight_smul_tmul]
-    refine Eq.trans ?_ (castHom_tmul M' N.toLeftGradedModule _ _ U _ _).symm
-    exact tmul_congr M' N.toLeftGradedModule (Subtype.ext rfl) U HEq.rfl HEq.rfl
+    rw [SheafOfModules.RelativeTensor.gradedTensorRight_smul_tmul]
+    refine Eq.trans ?_ (SheafOfModules.RelativeTensor.castHom_tmul M' N.toLeftGradedModule _ _ U _ _).symm
+    exact SheafOfModules.RelativeTensor.tmul_congr M' N.toLeftGradedModule (Subtype.ext rfl) U HEq.rfl HEq.rfl
 
 /-- **The homomorphism `M ⊗_A N ⟶ M' ⊗_A N` homogeneous of degree `d`** induced by a homomorphism
 `g : M ⟶ M'` homogeneous of degree `d`: the action of `- ⊗_A N` on homogeneous morphisms,
 determined by `x ⊗ y ↦ (g x) ⊗ y`. -/
 @[stacks 0FR4 "- ⊗_A N : Mod^gr(A) → Mod^gr(B) on homogeneous homomorphisms of degree n"]
-def gradedTensorRightHomOfDegree {d : ℤ} (g : GradedHomOfDegree M M' d) :
-    GradedHomOfDegree (gradedTensorRight M N) (gradedTensorRight M' N) d :=
-  (GradedHomOfDegree.shiftHomEquiv _ _ d).symm (homOfDegreeBalancedRight N g).descRight
+def _root_.Stacks.SheafOfModules.RelativeTensor.gradedTensorRightHomOfDegree {d : ℤ} (g : SheafOfModules.GradedHomOfDegree M M' d) :
+    SheafOfModules.GradedHomOfDegree (SheafOfModules.RelativeTensor.gradedTensorRight M N) (SheafOfModules.RelativeTensor.gradedTensorRight M' N) d :=
+  (SheafOfModules.GradedHomOfDegree.shiftHomEquiv _ _ d).symm (SheafOfModules.RelativeTensor.homOfDegreeBalancedRight N g).descRight
 
 end SheafOfModules.RelativeTensor
 
@@ -253,7 +253,7 @@ end SheafOfModules.RelativeTensor
 namespace Stacks.Sheaves.GradedModuleToposPullback
 
 open AlgebraicGeometry Stacks.Sheaves.RingedToposModules Stacks.Sheaves.GradedAlgebraInverseImage
-open Stacks.Sheaves.GradedModuleInverseImage SheafOfModules.RelativeTensor
+open Stacks.Sheaves.GradedModuleInverseImage _root_.SheafOfModules.RelativeTensor
 
 variable {X : RingedSite.{u, v, max u v z}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v z} RingCat.{max u v z})]
@@ -301,7 +301,7 @@ def tensorAlgebra
     (φ : SheafOfModules.GradedAlgebra.UnitalHom (inverseImageAlgebra f B) (restrictedAlgebra f A)) :
     SheafOfModules.GradedModule.{max u v z, max u v z, max u v z} (inverseImageAlgebra f B) ⥤
       SheafOfModules.GradedModule.{max u v z, max u v z, max u v z} A :=
-  gradedTensorRightFunctor φ.toBimodule ⋙
+  SheafOfModules.RelativeTensor.gradedTensorRightFunctor φ.toBimodule ⋙
     SheafOfModules.GradedModule.ofScalarRestrictFunctor (scalarMap f) A
 
 /-- **The pullback `f^*N = f⁻¹N ⊗_{f⁻¹B, φ} A` of a right graded `B`-module** along a morphism of
@@ -323,7 +323,7 @@ theorem pullbackObj_piece
     (N : SheafOfModules.GradedModule.{w', w', w'} B) (n : ℤ) :
     (pullbackObj f φ N).piece n =
       SheafOfModules.GradedModule.liftPiece (scalarMap f)
-        (gradedTensorRight
+        (SheafOfModules.RelativeTensor.gradedTensorRight
           (inverseImageGradedModule f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) N)
           φ.toBimodule) n :=
   rfl
@@ -355,7 +355,7 @@ def tensorAlgebraHomOfDegree
     (g : SheafOfModules.GradedHomOfDegree M M' d) :
     SheafOfModules.GradedHomOfDegree ((tensorAlgebra f φ).obj M) ((tensorAlgebra f φ).obj M') d :=
   SheafOfModules.GradedModule.ofScalarRestrictHomOfDegree (scalarMap f)
-    (gradedTensorRightHomOfDegree φ.toBimodule g)
+    (SheafOfModules.RelativeTensor.gradedTensorRightHomOfDegree φ.toBimodule g)
 
 /-- **`f^*` as a functor of graded categories `Mod^gr(B) ⥤ Mod^gr(A)`, on homogeneous morphisms
 of degree `d`**: the inverse image of a homomorphism homogeneous of degree `d`, followed by

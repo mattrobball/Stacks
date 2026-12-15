@@ -97,22 +97,24 @@ the declarations of `LisseEtaleInclusion.lean` take the closure property as an a
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section Closure
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 end Closure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- Grothendieck abelianness of the abelian sheaves on the étale site of an algebraic stack. The
@@ -422,3 +424,4 @@ end Derived
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

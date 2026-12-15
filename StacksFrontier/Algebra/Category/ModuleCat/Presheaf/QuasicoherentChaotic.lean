@@ -66,6 +66,7 @@ independent of it.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory Limits TensorProduct
 
@@ -915,3 +916,4 @@ theorem quasiCoherent_iff_canonicalMap_isIso :
     fun h => quasiCoherent_of_canonicalMap_isIso O F h⟩
 
 end ChaoticQCoh
+end Stacks

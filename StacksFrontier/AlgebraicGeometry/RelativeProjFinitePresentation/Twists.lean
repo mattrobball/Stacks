@@ -124,7 +124,7 @@ No tag is attached: the hypothesis `habs` is an intermediate assertion of the pr
 tag 0D4D, not a hypothesis of it. -/
 public theorem isFinitePresentation_twist_of_charts (D : TwistData A) (t : ℤ)
     (habs : ∀ (U : S.Opens), IsAffineOpen U →
-      SheafOfModules.IsFinitePresentation.{u, u, u} (twistingSheaf (A.grading U) t)) :
+      SheafOfModules.IsFinitePresentation.{u, u, u} (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) t)) :
     SheafOfModules.IsFinitePresentation.{u, u, u} (D.algebra.piece t) := by
   classical
   let p := (relativeProj A).toBase
@@ -164,7 +164,7 @@ public theorem isFinitePresentation_twist_of_charts (D : TwistData A) (t : ℤ)
   refine FinitePresentationLocal.isFinitePresentation_of_affineCover_restrict
     F O hcov hOaff fun i => ?_
   let T : (AlgebraicGeometry.Proj (A.grading (i.1 : S.Opens))).Modules :=
-    twistingSheaf (A.grading (i.1 : S.Opens)) t
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading (i.1 : S.Opens)) t
   have h1 : (T.restrict (std i.1 i.2).ι).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_restrict
       (std i.1 i.2).ι T (habs (i.1 : S.Opens) i.1.property)

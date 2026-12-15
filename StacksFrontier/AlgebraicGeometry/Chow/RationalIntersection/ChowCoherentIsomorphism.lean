@@ -62,14 +62,14 @@ variable [IsLocallyNoetherian Y] [IsLocallyNoetherian X] [CompactSpace Y]
 `𝐐 ⊗ K₀(Coh_Z(X)) ≅ 𝐐 ⊗ K₀(Coh_{i(Z)}(Y))`, by an endomorphism of `W ↦ 𝐐 ⊗ K₀(Coh_W(Y))`. -/
 def transportedOperator (ψ : supportedCoherentKZeroRat Y ⟶ supportedCoherentKZeroRat Y) :
     supportedCoherentKZeroRat X ⟶ supportedCoherentKZeroRat X :=
-  (supportedCoherentKZeroRatPushforwardIso i).hom ≫ Functor.whiskerLeft i.closedImageFunctor ψ ≫
+  (supportedCoherentKZeroRatPushforwardIso i).hom ≫ Functor.whiskerLeft (AlgebraicGeometry.Scheme.Hom.closedImageFunctor i) ψ ≫
     (supportedCoherentKZeroRatPushforwardIso i).inv
 
 omit [LocallyOfFiniteType a] [IsLocallyNoetherian Y] [IsLocallyNoetherian X] [CompactSpace Y] in
 /-- The relative dimension on the image `i(Z)` is that on `Z`. -/
 theorem forall_mem_closedImage_relativeDimension_le {Z : Closeds X} {k : ℤ}
     (hZ : ∀ z ∈ Z, relativeDimension C.dimensionFunction (i ≫ a) z ≤ k) :
-    ∀ y ∈ i.closedImage Z, relativeDimension C.dimensionFunction a y ≤ k := by
+    ∀ y ∈ (AlgebraicGeometry.Scheme.Hom.closedImage i Z), relativeDimension C.dimensionFunction a y ≤ k := by
   rintro _ ⟨z, hz, rfl⟩
   rw [← relativeDimension_comp_closedImmersion]
   exact hZ z hz
@@ -83,14 +83,14 @@ theorem rationalCycleCoeff_supportedCoherentKZeroRatCycle_pushforward {Z : Close
     (hξ : relativeDimension C.dimensionFunction (i ≫ a) ξ = k) :
     rationalCycleCoeff C (i ≫ a) k ξ (supportedCoherentKZeroRatCycle C (i ≫ a) Z k hZ x) =
       rationalCycleCoeff C a k (i.base ξ)
-        (supportedCoherentKZeroRatCycle C a (i.closedImage Z) k
+        (supportedCoherentKZeroRatCycle C a ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) k
           (forall_mem_closedImage_relativeDimension_le C a i hZ)
           (((supportedCoherentKZeroRatPushforwardIso i).hom.app Z).hom x)) := by
   have hξ' : relativeDimension C.dimensionFunction a (i.base ξ) = k := by
     rw [← relativeDimension_comp_closedImmersion]
     exact hξ
   have h : (cycleCoeffHom C (i ≫ a) k ξ).comp (supportedCoherentKZeroCycle C (i ≫ a) Z k hZ) =
-      ((cycleCoeffHom C a k (i.base ξ)).comp (supportedCoherentKZeroCycle C a (i.closedImage Z) k
+      ((cycleCoeffHom C a k (i.base ξ)).comp (supportedCoherentKZeroCycle C a ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) k
         (forall_mem_closedImage_relativeDimension_le C a i hZ))).comp
           (supportedCoherentKZeroPushforward i Z) :=
     KZero.hom_ext fun A => by
@@ -101,14 +101,14 @@ theorem rationalCycleCoeff_supportedCoherentKZeroRatCycle_pushforward {Z : Close
       exact (sheafMultiplicity_pushforward_of_isClosedImmersion i A.obj.obj ξ).symm
   set e := ((supportedCoherentKZeroRatPushforwardIso i).hom.app Z).hom
   set c₁ := supportedCoherentKZeroRatCycle C (i ≫ a) Z k hZ
-  set c₂ := supportedCoherentKZeroRatCycle C a (i.closedImage Z) k
+  set c₂ := supportedCoherentKZeroRatCycle C a ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) k
     (forall_mem_closedImage_relativeDimension_le C a i hZ)
   set r₁ := rationalCycleCoeff C (i ≫ a) k ξ
   set r₂ := rationalCycleCoeff C a k (i.base ξ)
   induction x using TensorProduct.inductionOn with
   | tmul q b =>
     change r₁ (q ⊗ₜ[ℤ] supportedCoherentKZeroCycle C (i ≫ a) Z k hZ b) =
-      r₂ (q ⊗ₜ[ℤ] supportedCoherentKZeroCycle C a (i.closedImage Z) k
+      r₂ (q ⊗ₜ[ℤ] supportedCoherentKZeroCycle C a ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) k
         (forall_mem_closedImage_relativeDimension_le C a i hZ)
         (supportedCoherentKZeroPushforward i Z b))
     rw [rationalCycleCoeff_tmul, rationalCycleCoeff_tmul]
@@ -152,7 +152,7 @@ theorem transportedOperator_codimensionWeight {ℓ : ℚ}
     rationalCycleCoeff_supportedCoherentKZeroRatCycle_pushforward C a i hZ _ hξ]
   have he : ((supportedCoherentKZeroRatPushforwardIso i).hom.app Z).hom
       (((transportedOperator i ψ).app Z).hom x) =
-        (ψ.app (i.closedImage Z)).hom
+        (ψ.app ((AlgebraicGeometry.Scheme.Hom.closedImage i Z))).hom
           (((supportedCoherentKZeroRatPushforwardIso i).hom.app Z).hom x) := by
     simp only [transportedOperator, NatTrans.comp_app, Functor.whiskerLeft_app,
       ModuleCat.comp_apply]
@@ -167,7 +167,7 @@ end Transport
 
 section Proposition
 
-variable (hY : IsRegular Y) [CompactSpace Y]
+variable (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y]
 
 /-- **Injectivity in Stacks 0FEW.** For a closed immersion `i : X ⟶ Y` of schemes locally of
 finite type over `S`, with `Y` regular and quasi-compact, the composition

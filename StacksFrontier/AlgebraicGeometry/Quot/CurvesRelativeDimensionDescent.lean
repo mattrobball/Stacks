@@ -89,11 +89,13 @@ in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -106,7 +108,7 @@ square over the cone leg. If `fT` has relative dimension at most `d`, then the b
 
 This is the affine-base, size-free form of **Stacks 0D4K**: the index category carries no
 cardinality hypothesis. -/
-def DescendsRelativeDimensionAlongAffineLimit (B : BigFppfSite.{u}) (S : Scheme.{u})
+def DescendsRelativeDimensionAlongAffineLimit (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) : Prop :=
   ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
@@ -130,7 +132,7 @@ def DescendsRelativeDimensionAlongAffineLimit (B : BigFppfSite.{u}) (S : Scheme.
 
 section Transfer
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative-dimension bound is invariant under an isomorphism of the morphism.** A square
 whose two vertical edges are invertible is cartesian, so this is Stacks 04NS. -/
@@ -172,7 +174,7 @@ namespace ProperFlatFibre
 
 section Fibre
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local implicit_reducible] Functor.Fiber
 
@@ -357,3 +359,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

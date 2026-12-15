@@ -64,17 +64,19 @@ equality of two structures to those two, and the `Prop`-valued fields follow.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory Functor.LaxMonoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor.LaxMonoidal
 
-variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
-  {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
-  {E : Type u₃} [Category.{v₃} E] [MonoidalCategory E]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [CategoryTheory.MonoidalCategory C]
+  {D : Type u₂} [CategoryTheory.Category.{v₂} D] [CategoryTheory.MonoidalCategory D]
+  {E : Type u₃} [CategoryTheory.Category.{v₃} E] [CategoryTheory.MonoidalCategory E]
 
-omit [MonoidalCategory C] in
+omit [CategoryTheory.MonoidalCategory C] in
 /-- **A lax monoidal structure is determined by its unit and by its tensorator on the essential
 image of an essentially surjective functor.** The tensorator is natural in both arguments, so for
 arbitrary objects `Y₁`, `Y₂` of `D` it is conjugate by `F.map` of the chosen isomorphisms
@@ -88,16 +90,17 @@ theorem Functor.laxMonoidal_ext (L : C ⥤ D) [L.EssSurj] {F : D ⥤ E} {h₁ h�
   case _ Y₁ Y₂ =>
     have e₁ := L.objObjPreimageIso Y₁
     have e₂ := L.objObjPreimageIso Y₂
-    refine (cancel_epi ((F.mapIso e₁) ⊗ᵢ (F.mapIso e₂)).hom).mp ?_
+    refine (CategoryTheory.cancel_epi ((F.mapIso e₁) ⊗ᵢ (F.mapIso e₂)).hom).mp ?_
     exact (@μ_natural _ _ _ _ _ _ F h₁ _ _ _ _ e₁.hom e₂.hom).trans
       ((congrArg (· ≫ F.map (e₁.hom ⊗ₘ e₂.hom)) (hμ _ _)).trans
         (@μ_natural _ _ _ _ _ _ F h₂ _ _ _ _ e₁.hom e₂.hom).symm)
 
 
 namespace Localization.Monoidal
+open scoped _root_.CategoryTheory.Localization _root_.CategoryTheory.Localization.Monoidal
 
-variable (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] [L.Monoidal]
-  (F : D ⥤ E) (G : C ⥤ E) [G.Monoidal] [W.ContainsIdentities] [Lifting L W G F]
+variable (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [L.Monoidal]
+  (F : D ⥤ E) (G : C ⥤ E) [G.Monoidal] [W.ContainsIdentities] [CategoryTheory.Localization.Lifting L W G F]
 
 omit [W.ContainsIdentities] in
 /-- **At most one lax monoidal structure on `F` makes the lifting isomorphism monoidal.** The
@@ -107,23 +110,23 @@ unit condition reads `ε F ≫ F.map (ε L) ≫ e.hom.app (𝟙_ C) = ε G` and 
 being determined is invertible, `L` being monoidal, so the structure is pinned — at the unit and
 at the essential image of `L`, which by `CategoryTheory.Functor.laxMonoidal_ext` is everywhere. -/
 theorem laxMonoidal_ext_of_isMonoidal {h₁ h₂ : F.LaxMonoidal}
-    (hm₁ : letI := h₁; (Lifting.iso L W G F).hom.IsMonoidal)
-    (hm₂ : letI := h₂; (Lifting.iso L W G F).hom.IsMonoidal) : h₁ = h₂ := by
-  have := Localization.essSurj L W
+    (hm₁ : letI := h₁; (CategoryTheory.Localization.Lifting.iso L W G F).hom.IsMonoidal)
+    (hm₂ : letI := h₂; (CategoryTheory.Localization.Lifting.iso L W G F).hom.IsMonoidal) : h₁ = h₂ := by
+  have := CategoryTheory.Localization.essSurj L W
   refine Functor.laxMonoidal_ext L ?_ (fun X Y => ?_)
-  · refine (cancel_mono (F.map (ε L) ≫ (Lifting.iso L W G F).hom.app (𝟙_ C))).mp ?_
-    rw [← Category.assoc, ← Category.assoc]
+  · refine (CategoryTheory.cancel_mono (F.map (ε L) ≫ (CategoryTheory.Localization.Lifting.iso L W G F).hom.app (𝟙_ C))).mp ?_
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc]
     exact hm₁.unit.trans hm₂.unit.symm
-  · refine (cancel_mono (F.map (μ L X Y) ≫ (Lifting.iso L W G F).hom.app (X ⊗ Y))).mp ?_
-    rw [← Category.assoc, ← Category.assoc]
+  · refine (CategoryTheory.cancel_mono (F.map (μ L X Y) ≫ (CategoryTheory.Localization.Lifting.iso L W G F).hom.app (X ⊗ Y))).mp ?_
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc]
     exact (hm₁.tensor X Y).trans (hm₂.tensor X Y).symm
 
 /-- **A lax monoidal structure on `F` for which the lifting isomorphism is monoidal is the one
 built by `CategoryTheory.Localization.Monoidal.functorMonoidalOfComp`.** -/
 theorem laxMonoidal_eq_functorMonoidalOfComp {h : F.LaxMonoidal}
-    (hm : letI := h; (Lifting.iso L W G F).hom.IsMonoidal) :
-    h = (functorMonoidalOfComp L W F G).toLaxMonoidal :=
-  laxMonoidal_ext_of_isMonoidal L W F G hm (lifting_isMonoidal L W F G)
+    (hm : letI := h; (CategoryTheory.Localization.Lifting.iso L W G F).hom.IsMonoidal) :
+    h = (CategoryTheory.Localization.Monoidal.functorMonoidalOfComp L W F G).toLaxMonoidal :=
+  laxMonoidal_ext_of_isMonoidal L W F G hm (CategoryTheory.Localization.Monoidal.lifting_isMonoidal L W F G)
 
 /-- **Uniqueness of a monoidal lift along a monoidal localization:** a monoidal structure on `F`
 for which the lifting isomorphism `L ⋙ F ≅ G` is monoidal is
@@ -132,11 +135,12 @@ used in: a monoidal structure on `F` reached by some other construction is compa
 lifted one by checking the two coherence equations of the lifting isomorphism, which mention no
 monoidal structure on `F` beyond its unit and tensorator. -/
 theorem monoidal_eq_functorMonoidalOfComp {h : F.Monoidal}
-    (hm : letI := h; (Lifting.iso L W G F).hom.IsMonoidal) :
-    h = functorMonoidalOfComp L W F G :=
-  Functor.Monoidal.toLaxMonoidal_injective F
+    (hm : letI := h; (CategoryTheory.Localization.Lifting.iso L W G F).hom.IsMonoidal) :
+    h = CategoryTheory.Localization.Monoidal.functorMonoidalOfComp L W F G :=
+  CategoryTheory.Functor.Monoidal.toLaxMonoidal_injective F
     (laxMonoidal_eq_functorMonoidalOfComp L W F G hm)
 
 end Localization.Monoidal
 
 end CategoryTheory
+end Stacks

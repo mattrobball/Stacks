@@ -62,7 +62,8 @@ and rewriting underneath `Deformation.Artin.underFiber_right_obj` is not availab
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -114,7 +115,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Limits.CategoricalPullback.π₂
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-variable (q : D ⥤ C) (c : q.ChoiceOfPullbacks)
+variable (q : D ⥤ C) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 variable {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
 variable (w : f ≫ i = g ≫ j)
 
@@ -147,8 +148,8 @@ open Functor
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type w} [Category X] {p : X ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type w} [Category X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **(RS\* ) at the fibre-product shape.** For a square of the big affine fppf site which is a
 fibre product on global sections and whose second leg is a surjection with square-zero kernel,
@@ -159,19 +160,19 @@ This is the essential-surjectivity half of (RS*). The existing consumers of
 `Deformation.Artin.SatisfiesRSStar` use the equivalence on the iso-fibre over a fixed object,
 which compares the lifts of one family; this produces a new family instead. -/
 public theorem exists_fiber_of_satisfiesRSStar
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
-    (U V W Z : BigAffineFppf B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
+    (U V W Z : AlgebraicGeometry.BigAffineFppf B S hS)
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
-    (hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map i).appTop
-      ((BigAffineFppf.toScheme B S hS).map j).appTop
-      ((BigAffineFppf.toScheme B S hS).map f).appTop
-      ((BigAffineFppf.toScheme B S hS).map g).appTop)
+    (hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop)
     (hsurj : Function.Surjective
-      (((BigAffineFppf.toScheme B S hS).map g).appTop.hom))
-    (hsq : RingHom.ker (((BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
+      (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom))
+    (hsq : RingHom.ker (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
-    let ι := BigAffineFppf.inclusion B S hS
+    let c := CategoryTheory.Functor.chosenPullbacks p
+    let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
     ∀ (x : p.Fiber (ι.obj V)) (y : p.Fiber (ι.obj W))
       (e : (c.pullbackFunctor (ι.map f)).obj x ≅ (c.pullbackFunctor (ι.map g)).obj y),
       ∃ (z : p.Fiber (ι.obj Z)) (ex : (c.pullbackFunctor (ι.map i)).obj z ≅ x)
@@ -194,19 +195,19 @@ public theorem exists_fiber_of_satisfiesRSStar
 across the leg to the fourth corner, in the shape the hypotheses of [Stacks, Tag 07YM] speak,
 namely non-emptiness of the fibre of `CategoryTheory.Under.post p` over that leg. -/
 public theorem nonempty_underFiber_of_satisfiesRSStar
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
-    (U V W Z : BigAffineFppf B S hS)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
+    (U V W Z : AlgebraicGeometry.BigAffineFppf B S hS)
     (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
-    (hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map i).appTop
-      ((BigAffineFppf.toScheme B S hS).map j).appTop
-      ((BigAffineFppf.toScheme B S hS).map f).appTop
-      ((BigAffineFppf.toScheme B S hS).map g).appTop)
+    (hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map i).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map j).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map f).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop)
     (hsurj : Function.Surjective
-      (((BigAffineFppf.toScheme B S hS).map g).appTop.hom))
-    (hsq : RingHom.ker (((BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
+      (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom))
+    (hsq : RingHom.ker (((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map g).appTop.hom) ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    let c := Functor.chosenPullbacks p
-    let ι := BigAffineFppf.inclusion B S hS
+    let c := CategoryTheory.Functor.chosenPullbacks p
+    let ι := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
     ∀ (x : p.Fiber (ι.obj V)) (y : p.Fiber (ι.obj W))
       (_ : (c.pullbackFunctor (ι.map f)).obj x ≅ (c.pullbackFunctor (ι.map g)).obj y)
       (ν : ι.obj V ⟶ ι.obj Z) (_ : ι.map i = ν),
@@ -220,3 +221,4 @@ public theorem nonempty_underFiber_of_satisfiesRSStar
 end Site
 
 end Deformation.Artin
+end Stacks

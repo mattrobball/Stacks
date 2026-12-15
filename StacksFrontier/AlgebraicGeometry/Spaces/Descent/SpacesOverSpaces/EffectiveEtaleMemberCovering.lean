@@ -37,15 +37,17 @@ proved here and is not used.
 * [Stacks Project, Tag 0ADV](https://stacks.math.columbia.edu/tag/0ADV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -95,3 +97,4 @@ theorem isAlgebraicSpace_descentQuotient_of_isEtale (hcov : IsFppfCovering B S h
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

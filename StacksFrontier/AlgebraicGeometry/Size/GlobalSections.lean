@@ -18,9 +18,10 @@ Two cardinality bounds used to control the size of the index sets in Noetherian 
   subalgebras.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
@@ -36,18 +37,19 @@ theorem Subalgebra.mk_fg_le (R : Type v) (A : Type w) [CommSemiring R] [Semiring
   exact (mk_le_of_injective hinj).trans (mk_list_le_max A)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The global sections of a quasi-compact scheme are no more numerous than the scheme is
 large**: they embed into the product of the sections over finitely many affine opens covering
 it, each bounded by the size. -/
-theorem Scheme.mk_globalSections_le_size (X : Scheme.{u}) [CompactSpace X] :
-    #Γ(X, ⊤) ≤ X.size := by
+theorem Scheme.mk_globalSections_le_size (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] :
+    #Γ(X, ⊤) ≤ (size X) := by
   classical
   obtain ⟨t, ht⟩ := (isCompact_univ (X := X)).elim_finite_subcover
     (fun U : X.affineOpens => ((U : X.Opens) : Set X)) (fun U => U.val.isOpen)
     (fun x _ => by
       obtain ⟨U, hU, hxU, -⟩ :=
-        exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := (⊤ : X.Opens)) trivial
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := (⊤ : X.Opens)) trivial
       exact Set.mem_iUnion.mpr ⟨⟨U, hU⟩, hxU⟩)
   let V : t → X.Opens := fun U => U.val.val
   have hcov : (⊤ : X.Opens) = ⨆ U, V U := by
@@ -61,26 +63,27 @@ theorem Scheme.mk_globalSections_le_size (X : Scheme.{u}) [CompactSpace X] :
   refine (mk_le_of_injective hinj).trans ?_
   rw [mk_pi]
   calc Cardinal.prod (fun U : t => #Γ(X, V U))
-      ≤ Cardinal.prod (fun _ : t => X.size) :=
-        prod_le_prod _ _ fun U => X.mk_sections_le_size U.val
-    _ = Cardinal.lift X.size ^ Cardinal.lift #t := prod_const _ _
-    _ = X.size ^ (t.card : Cardinal) := by simp
-    _ ≤ X.size := power_nat_le X.aleph0_le_size
+      ≤ Cardinal.prod (fun _ : t => (size X)) :=
+        prod_le_prod _ _ fun U => (mk_sections_le_size X U.val)
+    _ = Cardinal.lift (size X) ^ Cardinal.lift #t := prod_const _ _
+    _ = (size X) ^ (t.card : Cardinal) := by simp
+    _ ≤ (size X) := power_nat_le (aleph0_le_size X)
 
 /-- The terminal scheme has the size of a countable ring. -/
-theorem Scheme.size_terminal : (⊤_ Scheme.{u}).size = ℵ₀ := by
-  have e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    IsTerminal.uniqueUpToIso terminalIsTerminal specULiftZIsTerminal
+theorem Scheme.size_terminal : (size (⊤_ AlgebraicGeometry.Scheme.{u})) = ℵ₀ := by
+  have e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    IsTerminal.uniqueUpToIso terminalIsTerminal AlgebraicGeometry.specULiftZIsTerminal
   rw [Scheme.size_congr e, Scheme.size_Spec]
   simp
 
 /-- **A quasi-compact scheme of finite type over the integers has countably many global
 sections.** It has at most the size of the terminal scheme, by Stacks 04T7. -/
-theorem Scheme.mk_globalSections_le_aleph0 (X : Scheme.{u}) [CompactSpace X]
-    [LocallyOfFiniteType (terminal.from X)] : #Γ(X, ⊤) ≤ ℵ₀ :=
-  X.mk_globalSections_le_size.trans
+theorem Scheme.mk_globalSections_le_aleph0 (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from X)] : #Γ(X, ⊤) ≤ ℵ₀ :=
+  (mk_globalSections_le_size X).trans
     ((Scheme.size_le_of_locallyOfFiniteType (terminal.from X)).trans Scheme.size_terminal.le)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,11 +63,12 @@ local smallness of the two sites.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v w u w' u' r v'
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 /-- **Local smallness transports up a universe inequality**: a hom type that is `v`-small is
 `v'`-small as soon as `v ≤ v'`. -/
@@ -86,6 +87,7 @@ theorem CategoryTheory.essentiallySmall_trans_univLE {C : Type u} [Category.{w} 
     ⟨Small.trans_univLE.{v, v'} (Skeleton C), locallySmall_trans_univLE inferInstance⟩
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Presentation
 
@@ -152,7 +154,7 @@ theorem hom_ext_sections_of_family (hι : ∀ X : C, ∃ i, Nonempty (ι i ≅ X
   have key : ∀ w : M ⟶ N, w.app (op X) x =
       N.restrictₛₗ e.inv.op (w.app (op (ι i)) (M.restrictₛₗ e.hom.op x)) := fun w ↦
     (congrArg (fun z ↦ w.app (op X) z) (restrictₛₗ_inv_op_restrictₛₗ_hom_op R e x)).symm.trans
-      (naturality_apply w e.inv.op (M.restrictₛₗ e.hom.op x))
+      (_root_.PresheafOfModules.naturality_apply w e.inv.op (M.restrictₛₗ e.hom.op x))
   exact (key u).trans
     ((congrArg (fun z ↦ N.restrictₛₗ e.inv.op z) (h i (M.restrictₛₗ e.hom.op x))).trans
       (key u').symm)
@@ -225,7 +227,7 @@ rings and of the module sections independent. This is
 essential smallness in the form in which it is used. -/
 theorem pullbackObjIsDefined_eq_top_of_family {I : Type v} (ι : I → C)
     (hι : ∀ X : C, ∃ i, Nonempty (ι i ≅ X)) :
-    pullbackObjIsDefined.{v} φ = ⊤ := by
+    _root_.PresheafOfModules.pullbackObjIsDefined.{v} φ = ⊤ := by
   ext M
   simp only [Pi.top_apply, Prop.top_eq_true, iff_true]
   refine Functor.leftAdjointObjIsDefined_of_isColimit
@@ -242,3 +244,4 @@ end Pullback
 end PresheafOfModules
 
 end
+end Stacks

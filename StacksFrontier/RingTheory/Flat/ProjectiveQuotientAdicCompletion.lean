@@ -40,11 +40,13 @@ and the two conclusions of the source's "flat Mittag-Leffler" are stated separat
 * [Stacks Project, Tag 05DK](https://stacks.math.columbia.edu/tag/05DK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w uP uQ uN
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {R : Type u} [CommRing R]
 
@@ -135,3 +137,4 @@ theorem isMittagLeffler_of_projective_quotient_smul_top [IsNoetherianRing R] [Is
 end AdicCompletion
 
 end
+end Stacks

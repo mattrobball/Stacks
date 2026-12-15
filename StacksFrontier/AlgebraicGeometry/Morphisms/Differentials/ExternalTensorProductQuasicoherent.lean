@@ -39,16 +39,18 @@ spelling of the module category and the tensor product for the underlying ringed
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The external tensor product of two quasi-coherent modules is quasi-coherent.** -/
-instance isQuasicoherent_externalTensorProduct {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+instance isQuasicoherent_externalTensorProduct {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
     (externalTensorProduct f g F G).IsQuasicoherent :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent (pullback f g).toRingedSpace _ _
@@ -60,7 +62,7 @@ namespace FiniteOrderDifferentialOperatorCategory
 /-- The external tensor product `F ⊠ G = p^*F ⊗ q^*G` of two quasi-coherent modules, regarded as
 an object of the category of finite-order differential operators on the fibre product over the
 base. -/
-noncomputable abbrev boxProductObj {X Y S : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+noncomputable abbrev boxProductObj {X Y S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
     (F : FiniteOrderDifferentialOperatorCategory a)
     (G : FiniteOrderDifferentialOperatorCategory b) :
     FiniteOrderDifferentialOperatorCategory (pullback.fst a b ≫ a) :=
@@ -71,3 +73,4 @@ end FiniteOrderDifferentialOperatorCategory
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -128,11 +128,11 @@ theorem sheafTensor_obj_map_app_sheafifyUnit_tmul
     (W : C) (y : F.val.obj (op W)) (x : G.val.obj (op W)) :
     (((sheafTensor O).obj F).map ψ).val.app (op W)
         ((((Stacks.SheafOfModules.Tensor.sheafificationAdjunction O).unit).app
-            (((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val).obj
+            (((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val).obj
               G.val)).app
           (op W) (y ⊗ₜ[O.obj.obj (op W)] x)) =
       (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction O).unit).app
-          (((_root_.PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val).obj
+          (((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} O.obj).obj F.val).obj
             G'.val)).app
         (op W) (y ⊗ₜ[O.obj.obj (op W)] ψ.val.app (op W) x) :=
   Stacks.SheafOfModules.Tensor.unit_naturality_apply (F.val ◁ ψ.val) (op W)
@@ -166,7 +166,7 @@ end SecondVariable
 
 section Sections
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify (X.J.over U) AddCommGrpCat.{u}]

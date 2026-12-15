@@ -71,18 +71,20 @@ change through that isomorphism.
 * [Stacks Project, Tag 080F](https://stacks.math.columbia.edu/tag/080F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two lemmas about base changes -/
 
 /-- The two projections of a pullback have the same image in the base, on underlying points. -/
-private theorem base_fst_eq_base_snd {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
+private theorem base_fst_eq_base_snd {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
     (z : ↑(Limits.pullback f b)) :
     f.base ((pullback.fst f b).base z) = b.base ((pullback.snd f b).base z) := by
   change (pullback.fst f b ≫ f).base z = (pullback.snd f b ≫ b).base z
@@ -93,7 +95,7 @@ its fibre.** For `f : X ⟶ S` and `b : T ⟶ S`, if the fibre of `pr_T` through
 the closure of `z`, then the fibre of `f` through `pr_X z` is contained in the closure of
 `pr_X z`: a point of that fibre, paired with `pr_T z`, is realized by a point of the base change,
 which therefore lies in the closure of `z`. -/
-theorem fibre_subset_closure_of_pullback {X S T : Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
+theorem fibre_subset_closure_of_pullback {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : T ⟶ S)
     (z : ↥(Limits.pullback f b))
     (hz : (pullback.snd f b).base ⁻¹' {(pullback.snd f b).base z} ⊆ closure {z}) :
     f.base ⁻¹' {f.base ((pullback.fst f b).base z)} ⊆
@@ -102,7 +104,7 @@ theorem fibre_subset_closure_of_pullback {X S T : Scheme.{u}} (f : X ⟶ S) (b :
   have hx'eq : f.base x' = b.base ((pullback.snd f b).base z) := by
     rw [show f.base x' = f.base ((pullback.fst f b).base z) from hx', base_fst_eq_base_snd]
   obtain ⟨w, hw₁, hw₂⟩ :=
-    Scheme.Pullback.exists_preimage_pullback x' ((pullback.snd f b).base z) hx'eq
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x' ((pullback.snd f b).base z) hx'eq
   have hspec : z ⤳ w := specializes_iff_mem_closure.mpr (hz hw₂)
   have hspec2 := hspec.map (pullback.fst f b).continuous
   rw [hw₁] at hspec2
@@ -112,8 +114,8 @@ theorem fibre_subset_closure_of_pullback {X S T : Scheme.{u}} (f : X ⟶ S) (b :
 the converse of `AlgebraicGeometry.fibre_subset_closure_of_pullback` for `b` an open immersion:
 the first projection is then an open immersion too, hence inducing, so it reflects
 specializations. -/
-theorem fibre_subset_closure_pullback_of_isOpenImmersion {X S T : Scheme.{u}} (f : X ⟶ S)
-    (b : T ⟶ S) [IsOpenImmersion b] (z : ↑(Limits.pullback f b))
+theorem fibre_subset_closure_pullback_of_isOpenImmersion {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (b : T ⟶ S) [AlgebraicGeometry.IsOpenImmersion b] (z : ↑(Limits.pullback f b))
     (hz : f.base ⁻¹' {f.base ((pullback.fst f b).base z)} ⊆
       closure {(pullback.fst f b).base z}) :
     (pullback.snd f b).base ⁻¹' {(pullback.snd f b).base z} ⊆ closure {z} := by
@@ -129,27 +131,27 @@ theorem fibre_subset_closure_pullback_of_isOpenImmersion {X S T : Scheme.{u}} (f
 /-- **Finite presentation over an open is inherited by a pullback over any open mapping into
 it.** If `F` is of finite presentation over `A ⊆ X` and `B ⊆ Y` maps into `A` under `q : Y ⟶ X`,
 then the pullback of `F` along `q` is of finite presentation over `B`. -/
-theorem isFinitePresentation_restrict_of_le {X Y : Scheme.{u}} (q : Y ⟶ X) (F : X.Modules)
+theorem isFinitePresentation_restrict_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ X) (F : X.Modules)
     (A : X.Opens) (hA : (F.restrict A.ι).IsFinitePresentation) (B : Y.Opens)
     (hB : B ≤ q ⁻¹ᵁ A) :
-    (((Scheme.Modules.pullback q).obj F).restrict B.ι).IsFinitePresentation := by
+    (((AlgebraicGeometry.Scheme.Modules.pullback q).obj F).restrict B.ι).IsFinitePresentation := by
   have hrange : Set.range (B.ι ≫ q).base ⊆ Set.range A.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
     exact hB v.property
-  set m : B.toScheme ⟶ A.toScheme := IsOpenImmersion.lift A.ι (B.ι ≫ q) hrange with hm
-  have hmfac : m ≫ A.ι = B.ι ≫ q := IsOpenImmersion.lift_fac _ _ hrange
+  set m : B.toScheme ⟶ A.toScheme := AlgebraicGeometry.IsOpenImmersion.lift A.ι (B.ι ≫ q) hrange with hm
+  have hmfac : m ≫ A.ι = B.ι ≫ q := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
   have _ : (F.restrict A.ι).IsFinitePresentation := hA
-  have hpull : ((Scheme.Modules.pullback m).obj (F.restrict A.ι)).IsFinitePresentation :=
+  have hpull : ((AlgebraicGeometry.Scheme.Modules.pullback m).obj (F.restrict A.ι)).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_pullback m (F.restrict A.ι)
   refine (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso ?_ hpull
-  refine (Scheme.Modules.pullback m).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback A.ι).app F) ≪≫ ?_
-  refine ((Scheme.Modules.pullbackComp m A.ι).app F) ≪≫ ?_
-  refine (Scheme.Modules.pullbackCongr hmfac).app F ≪≫ ?_
-  exact ((Scheme.Modules.pullbackComp B.ι q).app F).symm ≪≫
-    ((Scheme.Modules.restrictFunctorIsoPullback B.ι).app
-      ((Scheme.Modules.pullback q).obj F)).symm
+  refine (AlgebraicGeometry.Scheme.Modules.pullback m).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback A.ι).app F) ≪≫ ?_
+  refine ((AlgebraicGeometry.Scheme.Modules.pullbackComp m A.ι).app F) ≪≫ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.pullbackCongr hmfac).app F ≪≫ ?_
+  exact ((AlgebraicGeometry.Scheme.Modules.pullbackComp B.ι q).app F).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback B.ι).app
+      ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F)).symm
 
 /-! ### The standing situation -/
 
@@ -165,16 +167,16 @@ flatness over the base at such a point, together with (1) and (3), *is* finite l
 there, by [Stacks, Tag 080Q]. -/
 structure FlatteningSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   [compactSpace : CompactSpace S]
   [quasiSeparatedSpace : QuasiSeparatedSpace S]
   /-- The total space. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism. -/
   f : X ⟶ S
-  [isAffineHom : IsAffineHom f]
-  [flat : Flat f]
-  [geometricallyIntegral : GeometricallyIntegral f]
+  [isAffineHom : AlgebraicGeometry.IsAffineHom f]
+  [flat : AlgebraicGeometry.Flat f]
+  [geometricallyIntegral : AlgebraicGeometry.GeometricallyIntegral f]
   /-- The structure morphism is of finite presentation. -/
   finitePresentation : AlgebraicGeometry.FinitePresentation f
   /-- The module to be flattened. -/
@@ -251,14 +253,14 @@ def restrict (W : D.S.Opens) (hW : IsCompact (W : Set D.S)) : FlatteningSituatio
   geometricallyIntegral := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback D.f W.ι) D.geometricallyIntegral
   finitePresentation :=
-    ⟨locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback
+    ⟨AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback D.f W.ι)
         D.finitePresentation.locallyOfFinitePresentation,
-      quasiCompact_isStableUnderBaseChange.of_isPullback
+      AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback D.f W.ι) D.finitePresentation.quasiCompact,
-      quasiSeparated_isStableUnderBaseChange.of_isPullback
+      AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback D.f W.ι) D.finitePresentation.quasiSeparated⟩
-  F := (Scheme.Modules.pullback (pullback.fst D.f W.ι)).obj D.F
+  F := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.f W.ι)).obj D.F
   finiteType := SheafOfModules.pullback_isFiniteType
     (pullback.fst D.f W.ι).toLRSHom.toShHom D.F
   U := W.ι ⁻¹ᵁ D.U
@@ -266,7 +268,7 @@ def restrict (W : D.S.Opens) (hW : IsCompact (W : Set D.S)) : FlatteningSituatio
     let : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp hW
     rw [W.ι.isEmbedding.isCompact_iff]
     change IsCompact (W.ι.base '' (W.ι.base ⁻¹' (D.U : Set D.S)))
-    rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
+    rw [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι]
     simpa [Set.inter_comm] using IsCompact.inter_of_isOpen hW D.compact_U W.is_open' D.U.is_open'
   finitePresentation_restrict := by
     refine isFinitePresentation_restrict_of_le (pullback.fst D.f W.ι) D.F (D.f ⁻¹ᵁ D.U)
@@ -310,18 +312,18 @@ invertible. This is [Stacks, Tag 080F] part (1). -/
 theorem isIso_strictTransform_subschemeι :
     IsIso (Stacks.StrictTransform.ideal D.f (blowUpToBase C)
       (exceptionalIdeal C)).subschemeι := by
-  rw [strictTransformIdeal_eq_bot_of_flat_at_exceptional D.f C fun x _ ↦ Flat.stalkMap D.f x]
+  rw [strictTransformIdeal_eq_bot_of_flat_at_exceptional D.f C fun x _ ↦ AlgebraicGeometry.Flat.stalkMap D.f x]
   infer_instance
 
 /-- The projection of the base change along the blowup is of finite presentation. -/
 theorem finitePresentation_pullback_snd :
     AlgebraicGeometry.FinitePresentation (pullback.snd D.f (blowUpToBase C)) :=
-  ⟨locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback
+  ⟨AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback D.f (blowUpToBase C))
       D.finitePresentation.locallyOfFinitePresentation,
-    quasiCompact_isStableUnderBaseChange.of_isPullback
+    AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback D.f (blowUpToBase C)) D.finitePresentation.quasiCompact,
-    quasiSeparated_isStableUnderBaseChange.of_isPullback
+    AlgebraicGeometry.quasiSeparated_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback D.f (blowUpToBase C)) D.finitePresentation.quasiSeparated⟩
 
 /-- Above the inverse image of the distinguished open the exceptional divisor is empty: its
@@ -334,7 +336,7 @@ theorem mem_exceptionalComplement_of_mem_preimage
   intro hmem
   have h1 : (blowUpToBase C).base y ∈ (C.support : Set D.S) := by
     change y ∈ ((C.comap (blowUpToBase C)).support : Set (blowUp C)) at hmem
-    rw [Scheme.IdealSheafData.support_comap] at hmem
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hmem
     exact hmem
   exact Set.disjoint_left.mp hCU hy h1
 
@@ -393,18 +395,18 @@ def transform (hC : FinitePresentation C.subschemeι)
     (hCU : Disjoint (D.U : Set D.S) (C.support : Set D.S)) : FlatteningSituation.{u} where
   S := blowUp C
   compactSpace :=
-    have : IsProper (blowUpToBase C) :=
+    have : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    QuasiCompact.compactSpace_of_compactSpace (blowUpToBase C)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase C)
   quasiSeparatedSpace :=
-    have : IsProper (blowUpToBase C) :=
+    have : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    quasiSeparatedSpace_of_quasiSeparated (blowUpToBase C)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (blowUpToBase C)
   X := Stacks.StrictTransform.scheme D.f (blowUpToBase C) (exceptionalIdeal C)
   f := strictTransformToBlowUp D.f C
   isAffineHom := by
     have := D.isIso_strictTransform_subschemeι C
-    have : IsAffineHom (pullback.snd D.f (blowUpToBase C)) :=
+    have : AlgebraicGeometry.IsAffineHom (pullback.snd D.f (blowUpToBase C)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback D.f (blowUpToBase C)) D.isAffineHom
     exact inferInstance
@@ -413,14 +415,14 @@ def transform (hC : FinitePresentation C.subschemeι)
     exact inferInstance
   geometricallyIntegral := by
     have := D.isIso_strictTransform_subschemeι C
-    have : GeometricallyIntegral (pullback.snd D.f (blowUpToBase C)) :=
+    have : AlgebraicGeometry.GeometricallyIntegral (pullback.snd D.f (blowUpToBase C)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback D.f (blowUpToBase C)) D.geometricallyIntegral
-    have : MorphismProperty.RespectsIso (@GeometricallyIntegral) :=
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    change GeometricallyIntegral ((Stacks.StrictTransform.ideal D.f (blowUpToBase C)
+    change AlgebraicGeometry.GeometricallyIntegral ((Stacks.StrictTransform.ideal D.f (blowUpToBase C)
       (exceptionalIdeal C)).subschemeι ≫ pullback.snd D.f (blowUpToBase C))
-    rw [MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIntegral)]
+    rw [MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIntegral)]
     infer_instance
   finitePresentation := by
     have := D.isIso_strictTransform_subschemeι C
@@ -437,9 +439,9 @@ def transform (hC : FinitePresentation C.subschemeι)
     exact SheafOfModules.pullback_isFiniteType _ _
   U := blowUpToBase C ⁻¹ᵁ D.U
   compact_U :=
-    have : IsProper (blowUpToBase C) :=
+    have : AlgebraicGeometry.IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.is_open' D.compact_U
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.is_open' D.compact_U
   finitePresentation_restrict := by
     have := D.isIso_strictTransform_subschemeι C
     set Ω₀ : (Stacks.StrictTransform.baseChange D.f (blowUpToBase C)).Opens :=
@@ -455,12 +457,12 @@ def transform (hC : FinitePresentation C.subschemeι)
       D.mem_exceptionalComplement_of_mem_preimage C hCU _ hz
     have hisoV := Stacks.StrictTransform.isIso_restrictFunctor_map_π D.f (blowUpToBase C)
       (exceptionalIdeal C) D.F
-    have hisoU : IsIso ((Scheme.Modules.restrictFunctor Ω₀.ι).map
+    have hisoU : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Ω₀.ι).map
         (Stacks.StrictTransform.π D.f (blowUpToBase C) (exceptionalIdeal C) D.F)) :=
       @Scheme.Modules.isIso_restrictFunctor_map_of_le _ Ω₀ _ hle _ _
         (Stacks.StrictTransform.π D.f (blowUpToBase C) (exceptionalIdeal C) D.F) hisoV
     have := hisoU
-    have hpre : (((Scheme.Modules.pullback
+    have hpre : (((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.fst D.f (blowUpToBase C))).obj D.F).restrict Ω₀.ι).IsFinitePresentation := by
       refine isFinitePresentation_restrict_of_le (pullback.fst D.f (blowUpToBase C)) D.F
         (D.f ⁻¹ᵁ D.U) D.finitePresentation_restrict Ω₀ fun z hz ↦ ?_
@@ -501,3 +503,4 @@ end FlatteningSituation
 end AlgebraicGeometry
 
 end
+end Stacks

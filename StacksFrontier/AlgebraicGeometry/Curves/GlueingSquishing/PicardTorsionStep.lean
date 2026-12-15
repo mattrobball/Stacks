@@ -125,7 +125,7 @@ squishings is exactly one along which `dim_{F_ℓ} Pic[ℓ]` and `h¹` fall in s
 theorem rank_torsionBy_picard_eq_of_isSquishingTangentVector (ℓ : ℕ) [Fact ℓ.Prime]
     (hℓ : (ℓ : k) ≠ 0) (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ)
-    [IsProper (X' ↘ Spec (.of k))] [IsReduced X'] :
+    [IsProper (X' ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X'] :
     letI : Module (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (ℓ : ℤ)) :=
       AddSubgroup.torsionBy.zmodModule
     letI : Module (ZMod ℓ) (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X') (ℓ : ℤ)) :=

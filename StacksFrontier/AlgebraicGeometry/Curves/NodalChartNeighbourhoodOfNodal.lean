@@ -58,7 +58,7 @@ namespace AlgebraicGeometry
 through `x` has dimension `n` at `x`, there are affine opens `U` of the target and `V ∋ x` of the
 source, with `V` mapping into `U`, on which `f` is standard smooth of relative dimension `n`: a
 standard smooth chart computes the local fibre dimension as the dimension of its presentation. -/
-public theorem exists_affine_chart_isStandardSmoothOfRelativeDimension {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_affine_chart_isStandardSmoothOfRelativeDimension {X Y : Scheme.{u}}
     (f : X ⟶ Y) [Smooth f] (x : X) (n : ℕ)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = n) :
     ∃ (U : Y.Opens) (_ : IsAffineOpen U) (V : X.Opens) (_ : IsAffineOpen V) (_ : x ∈ V)
@@ -71,8 +71,8 @@ public theorem exists_affine_chart_isStandardSmoothOfRelativeDimension {X Y : Sc
   let : Algebra A B := (f.appLE U V hVU).hom.toAlgebra
   have hs : Algebra.IsStandardSmooth A B := hstd.toAlgebra
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := hs.out
-  let : P.toPresentation.IsRelativeGlobalCompleteIntersection :=
-    P.isRelativeGlobalCompleteIntersection
+  let : (Algebra.Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) :=
+    (Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P)
   let j : Spec Γ(X, V) ⟶ X := hV.fromSpec
   let i : Spec Γ(Y, U) ⟶ Y := hU.fromSpec
   let g : Spec Γ(X, V) ⟶ Spec Γ(Y, U) := Spec.map (f.appLE U V hVU)
@@ -84,7 +84,7 @@ public theorem exists_affine_chart_isStandardSmoothOfRelativeDimension {X Y : Sc
         (P.dimension : WithBot ℕ∞) := by
       simpa [Algebra.Presentation.dimension, g, RingHom.algebraMap_toAlgebra] using
         AlgebraicGeometry.fiberDimensionAt_eq_card_sub_card P.toPresentation q
-    rw [fiberDimensionAt_eq_of_open_square j f g i hcomp q, hjq, hdim] at hdimP'
+    rw [AlgebraicGeometry.fiberDimensionAt_eq_of_open_square j f g i hcomp q, hjq, hdim] at hdimP'
     exact_mod_cast hdimP'.symm
   exact ⟨U, hU, V, hV, hxV, hVU, P.isStandardSmoothOfRelativeDimension hdimP⟩
 
@@ -139,7 +139,7 @@ public theorem StandardNodalDiagram.nonempty_nodalChartNeighbourhood {X S : Sche
   refine ⟨{
     base := Γ(d.V, V₀)
     param := φ Polynomial.X
-    U := pullback d.toModel (pullback.fst d.familyW j)
+    U := Limits.pullback d.toModel (pullback.fst d.familyW j)
     toSource := pullback.fst d.toModel (pullback.fst d.familyW j) ≫ d.toSource
     toBase := j ≫ d.toBase
     toChart := pullback.snd d.toModel (pullback.fst d.familyW j) ≫ eW.hom
@@ -229,10 +229,10 @@ public theorem nonempty_nodalChartNeighbourhood_one_of_smoothAt {X S : Scheme.{u
   let f' := U₀.ι ≫ f
   let x' : U₀.toScheme := ⟨x, hxU₀⟩
   have hd : topologicalKrullDimAt (f'.fiber (f' x')) (f'.asFiber x') = ((1 : ℕ) : WithBot ℕ∞) :=
-    (fiberDimensionAt_eq_of_open_square U₀.ι f f' (𝟙 S) (by simp [f']) x').trans
+    (AlgebraicGeometry.fiberDimensionAt_eq_of_open_square U₀.ι f f' (𝟙 S) (by simp [f']) x').trans
       (by exact_mod_cast hdim)
   obtain ⟨U, hU, V, hV, hxV, hVU, hsd⟩ :=
-    exists_affine_chart_isStandardSmoothOfRelativeDimension f' x' 1 hd
+    AlgebraicGeometry.exists_affine_chart_isStandardSmoothOfRelativeDimension f' x' 1 hd
   obtain ⟨g, hgC, hgE⟩ := hsd.exists_etale_mvPolynomial
   let A := Γ(S, U)
   let B := Γ(U₀.toScheme, V)
@@ -277,12 +277,12 @@ public theorem nonempty_nodalChartNeighbourhood_one_of_smoothAt {X S : Scheme.{u
 singular at `x` this is [Stacks, Tag 0CBY] read in chart form; if the fibre is smooth at `x`,
 then `f` is smooth at `x` and its fibre has dimension one, and the chart has parameter `1`. -/
 public theorem nonempty_nodalChartNeighbourhood_of_atWorstNodal {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
+    (f : X ⟶ S) (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
     Nonempty (NodalChartNeighbourhood f x) := by
   by_cases hsm : InfinitesimalLifting.SmoothAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)
-  · have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  · have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
     exact nonempty_nodalChartNeighbourhood_one_of_smoothAt f x
-      (smoothAt_of_flat_of_smoothAt_fiber f (flat hf.1.1) x hsm) (by exact_mod_cast hf.1.2 x)
+      (AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber f (AlgebraicGeometry.flat hf.1.1) x hsm) (by exact_mod_cast hf.1.2 x)
   · obtain ⟨d⟩ := nonempty_standardNodalDiagram_of_isAtWorstNodal f hf hsm
     exact StandardNodalDiagram.nonempty_nodalChartNeighbourhood d
 

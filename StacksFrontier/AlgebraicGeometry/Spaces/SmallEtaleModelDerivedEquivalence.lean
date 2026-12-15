@@ -42,6 +42,7 @@ derived tensor products.
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_inverse_isContinuous
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -52,15 +53,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (X : AlgebraicSpaces B S hS)
 
@@ -242,3 +244,4 @@ theorem isPerfect_smallEtaleModelDerivedEquivalence_inverse_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

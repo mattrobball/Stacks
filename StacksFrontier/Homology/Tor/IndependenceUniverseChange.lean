@@ -45,13 +45,15 @@ Stacks 08IQ needs.
 * [Stacks Project, Tag 0FXF](https://stacks.math.columbia.edu/tag/0FXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 open scoped TensorProduct
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA
 
@@ -205,3 +207,4 @@ theorem torIndependent_congr_universe {R A B : Type uR} {R' A' B' : Type (max uR
 end RingTheory.TorIndependence
 
 end
+end Stacks

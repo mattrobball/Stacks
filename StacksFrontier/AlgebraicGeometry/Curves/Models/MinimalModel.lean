@@ -60,10 +60,10 @@ namespace AlgebraicGeometry
 /-- A scheme *contains an exceptional curve of the first kind* when some closed subscheme of it
 is an effective Cartier divisor isomorphic to the projective line over some field, under an
 isomorphism pulling the normal sheaf back to `𝒪(-1)`. -/
-public def Scheme.HasExceptionalCurveOfFirstKind (X : Scheme.{u}) : Prop :=
+public def _root_.Stacks.AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind (X : Scheme.{u}) : Prop :=
   ∃ (k : Type u) (hk : Field k) (D : X.IdealSheafData)
-    (e : @projectiveLineProj k hk ≅ D.subscheme),
-      @Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind X D k hk e
+    (e : @Stacks.AlgebraicGeometry.projectiveLineProj k hk ≅ D.subscheme),
+      @Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind X D k hk e
 
 end AlgebraicGeometry
 
@@ -76,7 +76,7 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 with `H⁰(C, 𝒪_C) = K` is a regular, proper model `X ⟶ Spec(R)` of `C` such that `X` contains no
 exceptional curve of the first kind. -/
 @[stacks 0C2V "a minimal model of a smooth projective curve"]
-public structure IsMinimalModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c]
+public structure IsMinimalModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c]
     [Smooth c] (p : X ⟶ Spec (.of R))
     (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) : Prop where
   /-- The curve is projective over its ground field. -/
@@ -89,14 +89,14 @@ public structure IsMinimalModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsC
   /-- The model is proper over the discrete valuation ring. -/
   isProper : IsProper p
   /-- The total space of the model is regular. -/
-  regular : IsRegular X
+  regular : AlgebraicGeometry.IsRegular X
   /-- The total space of the model contains no exceptional curve of the first kind. -/
-  not_hasExceptionalCurveOfFirstKind : ¬ X.HasExceptionalCurveOfFirstKind
+  not_hasExceptionalCurveOfFirstKind : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind X)
 
 /-- The regular proper model of Tag 0C61 is a minimal model as soon as its total space contains
 no exceptional curve of the first kind. -/
 public theorem RegularProperModelSituation.isMinimalModel (S : RegularProperModelSituation.{u})
-    (hS : ¬ S.X.HasExceptionalCurveOfFirstKind) :
+    (hS : ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X)) :
     IsMinimalModel S.C_to_K S.X_to_R S.genericFiberIso where
   curveProjective := S.curveProjective
   isIso_globalSections := S.isIso_globalSections

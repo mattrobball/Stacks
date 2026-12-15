@@ -44,6 +44,7 @@ directly.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalenceSE_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,16 +54,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
   (hF : IsAlgebraicSpace B W hW F)
-  (hF' : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+  (hF' : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
 
 /-- The equivalence of the small étale sites of `F` and of `Λ_h F`, with its target read as the
 underlying category of the ringed site of `Λ_h F`. -/
@@ -199,7 +201,7 @@ def rebaseDerivedTensorPowerProductIso {r : ℕ}
         (fun j => (rebaseDerived B W S hW hS h hF hF').obj (E j)) n :=
   letI := HasDerivedCategory.standard (Modules.{u, u} B S hS _ hF')
   letI := HasDerivedCategory.standard (Modules.{u, u} B W hW F hF)
-  Functor.multiTensorPowMapIso (rebaseDerived B W S hW hS h hF hF')
+  CategoryTheory.Functor.multiTensorPowMapIso (rebaseDerived B W S hW hS h hF hF')
     (fun A A' => rebaseDerivedTensorIso B W S hW hS h hF hF' A A')
     (rebaseDerivedStructureSheafIso B W S hW hS h hF hF') E
     (fun j => derivedDual B S hS _ hF' (E j))
@@ -221,3 +223,4 @@ def rebaseDerivedSingleIso (M : Modules.{u, u} B S hS _ hF') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

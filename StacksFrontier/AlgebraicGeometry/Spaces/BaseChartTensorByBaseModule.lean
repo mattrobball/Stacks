@@ -89,16 +89,18 @@ rather than an assertion of any tag.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.TensorByBaseModule
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The coordinate ring of the base at a chart `V₀` of `Y`: the ring of regular functions on the
@@ -135,7 +137,7 @@ def baseChartCoefficientMap (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y.obj} (hV�
     change globalFunctionsChartRestriction B S hS X W.unop
         ((globalSectionsRingHomSite B S hS f)
           ((globalSectionsChartRingEquiv B S hS Y hV₀).symm a))
-      = (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
+      = (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X.obj).map g.unop)))).hom
             (globalFunctionsChartRestriction B S hS X U.unop
               ((globalSectionsRingHomSite B S hS f)
@@ -196,3 +198,4 @@ def tensorByBaseChartModuleUnitIso (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

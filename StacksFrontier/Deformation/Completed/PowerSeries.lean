@@ -38,17 +38,18 @@ retractions is a split extension. The criterion is phrased with power series.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### A power series criterion for a split extension -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open scoped BigOperators
 universe u v w
 
 open CompleteLocalAlgCat
-open PowerSeries
+open _root_.PowerSeries
 
 /-- If `R` is the additive direct sum of the image of `R'` and an ideal `I`, then `I` is
 contained in the maximal ideal of `R`. -/
@@ -295,3 +296,4 @@ public theorem mvPowerSeries_bijective_of_eventually_quotient_retract
 end
 
 end Deformation
+end Stacks

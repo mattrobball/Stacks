@@ -73,15 +73,17 @@ containing it. Joint surjectivity of the refinement is
 * [Stacks Project, Tag 03M5](https://stacks.math.columbia.edu/tag/03M5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -105,10 +107,10 @@ theorem hasUniversallyBoundedFibers_affineOpen_comp_of_isQuasiCompact
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (A : BigFppfOver B S hS) (c : yoneda.obj A ⟶ X)
     (hcEt : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (hcqc : IsQuasiCompact B S hS (pullback.fst c c))
-    (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) (hO : IsAffineOpen O) :
+    (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) (hO : AlgebraicGeometry.IsAffineOpen O) :
     HasUniversallyBoundedFibers B S hS (openObj B S hS A O)
       (yoneda.map (openIncl B S hS A O) ≫ c) := by
   have _ : HasBinaryProducts (BigFppfOver B S hS) :=
@@ -121,7 +123,7 @@ theorem hasUniversallyBoundedFibers_affineOpen_comp_of_isQuasiCompact
     (hrep.isPullback' _).flip
   -- the projection to the chart is étale, being a base change of the open chart
   have hχEt : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (openIncl B S hS A O) ≫ c) :=
     etale_comp_of_scheme B S hS (openIncl B S hS A O) c
@@ -143,17 +145,17 @@ theorem hasUniversallyBoundedFibers_affineOpen_comp_of_isQuasiCompact
   -- so the fibre product is a quasi-compact scheme and Stacks 03JA bounds its fibres
   have hWc : CompactSpace ((BigFppfOver.toScheme B S hS).obj (openObj B S hS A O)) := by
     rw [toScheme_obj_openObj]
-    have _ : IsAffine O.toScheme := hO
+    have _ : AlgebraicGeometry.IsAffine O.toScheme := hO
     infer_instance
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (yoneda.map (openIncl B S hS A O) ≫ c))) :=
     @_root_.AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ hqcScheme hWc
-  obtain ⟨hft, hqf⟩ := _root_.AlgebraicGeometry.locallyQuasiFinite_of_etale
+  obtain ⟨hft, hqf⟩ := locallyQuasiFinite_of_etale
     ((BigFppfOver.toScheme B S hS).map
       (hrep.fst' (yoneda.map (openIncl B S hS A O) ≫ c)))
   have _ := hft
   have _ := hqf
-  obtain ⟨N, hN⟩ := _root_.AlgebraicGeometry.hasUniversallyBoundedFibers_of_locallyQuasiFinite
+  obtain ⟨N, hN⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite
     ((BigFppfOver.toScheme B S hS).map
       (hrep.fst' (yoneda.map (openIncl B S hS A O) ≫ c)))
   -- Stacks 03JO transfers the bound along the chart
@@ -182,7 +184,7 @@ theorem isReasonableSpace_of_isVeryReasonableSpace
   obtain ⟨I, Ui, φ, hsurj, hprops⟩ := h
   -- an affine open of each chart source around each of its points
   have hcov : ∀ (i : I) (y : (BigFppfOver.toScheme B S hS).obj (Ui i)),
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj (Ui i)).Opens, IsAffineOpen O ∧ y ∈ O := by
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj (Ui i)).Opens, AlgebraicGeometry.IsAffineOpen O ∧ y ∈ O := by
     intro i y
     obtain ⟨O, hOaff, hyO, -⟩ :=
       _root_.AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
@@ -191,7 +193,7 @@ theorem isReasonableSpace_of_isVeryReasonableSpace
     exact ⟨O, hOaff, hyO⟩
   choose O hOaff hyO using hcov
   have hEt : ∀ i, (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (φ i) := fun i ↦
     presheaf_etale_of_isEtale B S hS (hprops i).1
   refine isReasonableSpace_of_boundedEtaleCover B S hS X hX
@@ -199,7 +201,7 @@ theorem isReasonableSpace_of_isVeryReasonableSpace
       openObj B S hS (Ui k.1) (O k.1 k.2))
     (fun k ↦ yoneda.map (openIncl B S hS (Ui k.1) (O k.1 k.2)) ≫ φ k.1) ?_ (fun k ↦ ?_)
     fun k ↦ ?_
-  · refine Presheaf.isLocallySurjective_sigmaDesc_refinement (BigFppfOver.topology B S hS)
+  · refine CategoryTheory.Presheaf.isLocallySurjective_sigmaDesc_refinement (BigFppfOver.topology B S hS)
       Ui φ (fun i y ↦ openObj B S hS (Ui i) (O i y))
       (fun i y ↦ openIncl B S hS (Ui i) (O i y)) (fun i ↦ ?_) hsurj
     refine generate_ofArrows_mem_topology_of_openCover B S hS _ _ (fun y ↦ ?_) fun y ↦ ?_
@@ -227,3 +229,4 @@ theorem isReasonable_of_isVeryReasonable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -154,12 +154,12 @@ exact sequence `0 → ℰ → (ℒ^{⊗ p})^{⊕ r}|_V → (ℒ^{⊗ q})^{⊕ s}
 please — `Stacks.Algebraization.exists_dual_embedding`, the dual of a presentation of `ℰ^∨` by
 negative twists. Condition (2) gives the comparison for the powers of `ℒ` on `X`; it restricts to
 `V`, passes to the finite biproducts, and the universally exact sequence carries it to `ℰ`. -/
-public theorem finiteLocallyFreeComplete_of_hasAmpleComplete [IsNoetherian X]
+public theorem finiteLocallyFreeComplete_of_hasAmpleComplete [AlgebraicGeometry.IsNoetherian X]
     (h : HasAmpleComplete i) : FiniteLocallyFreeComplete i := by
   obtain ⟨L, hL, hample, N, hN⟩ := h
   have := hL
   intro V hV E hE
-  have : IsNoetherian V.toScheme := Stacks.AmpleRestrict.isNoetherian_opens_toScheme V
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := Stacks.AmpleRestrict.isNoetherian_opens_toScheme V
   have : IsLocallyNoetherian V.toScheme := AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian
   have : Stacks.Ample.IsInvertibleModule V.toScheme ((Scheme.Modules.pullback V.ι).obj L) :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
@@ -169,7 +169,7 @@ public theorem finiteLocallyFreeComplete_of_hasAmpleComplete [IsNoetherian X]
   obtain ⟨p, q, ιp, ιq, hιp, hιq, hpN, hqN, bp, hbp, bq, hbq, q₀, hq₀, β, w, hrefl, hmono, hex,
     huniv⟩ := exists_dual_embedding ((Scheme.Modules.pullback V.ι).obj L) hampleA (N : ℤ) E hE
   have hSCb : ∀ (m : ℤ) {ι : Type u} [Finite ι]
-      (b : Bicone fun _ : ι => tensorPowModule V.toScheme
+      (b : Limits.Bicone fun _ : ι => tensorPowModule V.toScheme
         ((Scheme.Modules.pullback V.ι).obj L) (-m)),
       b.IsBilimit → N ≤ m → (nbhdTower i V hV).IsSectionsComplete (dualSheaf b.pt) := by
     intro m _ _ b hb hm
@@ -204,12 +204,12 @@ public theorem finiteLocallyFreeComplete_of_completionFullyFaithfulComplete
 restrictions to that open. -/
 public theorem sheafHom_sections_eq {Z : Scheme.{u}} (G F : Z.Modules) (W : Z.Opens) :
     ToType Γ((Stacks.Algebraization.sheafHomFunctor Z G).obj F, W) =
-      ((_root_.restrFun Z.sheaf.obj W).obj G.val ⟶
-        (_root_.restrFun Z.sheaf.obj W).obj F.val) := rfl
+      ((restrFun Z.sheaf.obj W).obj G.val ⟶
+        (restrFun Z.sheaf.obj W).obj F.val) := rfl
 
 /-- **[Stacks, Tag 0EK2], (1) implies (2).** On a quasi-affine scheme the structure sheaf is
 itself an ample invertible module, and every tensor power of it is again the structure sheaf. -/
-public theorem hasAmpleComplete_of_isQuasiAffineComplete [IsNoetherian X]
+public theorem hasAmpleComplete_of_isQuasiAffineComplete [AlgebraicGeometry.IsNoetherian X]
     (h : IsQuasiAffineComplete i) : HasAmpleComplete i := by
   obtain ⟨hX, hsec⟩ := h
   obtain ⟨L, hL, hample, N, hN⟩ :=
@@ -237,7 +237,7 @@ condition (3) applies to it; the sections of `ℋ` over an open `W` are the morp
 the comparison `f^* ℋom(𝒢, ℱ) ⟶ ℋom(f^* 𝒢, f^* ℱ)` of Tag 0GMX is an isomorphism for `𝒢` finite
 locally free. The comparison of condition (3) at `ℋ` is therefore the comparison of condition (4)
 at `(𝒢, ℱ)`. -/
-public theorem completionFullyFaithfulComplete_of_finiteLocallyFreeComplete [IsNoetherian X]
+public theorem completionFullyFaithfulComplete_of_finiteLocallyFreeComplete [AlgebraicGeometry.IsNoetherian X]
     (h : FiniteLocallyFreeComplete i) : CompletionFullyFaithfulComplete i :=
   fun V hV G F hG hF =>
     InfinitesimalTower.IsHomsComplete.of_isSectionsComplete_sheafHom_of_isIso _ G F
@@ -266,7 +266,7 @@ from a universally exact sequence `0 → ℰ → (ℒ^{⊗ p})^{⊕ r}|_V → (�
 `(4)` applied to the pair `(𝒪_V, ℰ)`, read through the identification of a section of `ℰ` with a
 morphism `𝒪 ⟶ ℰ`. -/
 @[stacks 0EK2]
-public theorem implications_among_conditions [IsNoetherian X] :
+public theorem implications_among_conditions [AlgebraicGeometry.IsNoetherian X] :
     (IsQuasiAffineComplete i → HasAmpleComplete i) ∧
       (HasAmpleComplete i → FiniteLocallyFreeComplete i) ∧
       (FiniteLocallyFreeComplete i → CompletionFullyFaithfulComplete i) ∧

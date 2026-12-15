@@ -76,13 +76,13 @@ and every chart.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedClauseTwo (chartSection_mk_one)
 open Stacks.AlgebraicGeometry.ProjChartGradedDivision (chartSection)
 open Stacks.AlgebraicGeometry.ProjTwistAwayPiece (sectionsTwistEquivGradedPiece
   coe_sectionsTwistEquivGradedPiece_degreeSection)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.TensorPowerTrivialize (resTop res_resTop)

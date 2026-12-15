@@ -52,15 +52,17 @@ of `𝒪_X`-modules it is therefore the composite of those two maps with the cou
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat hasResolutions_isKFlat)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS} {X' X : AlgebraicSpaces B S hS}
 
@@ -126,7 +128,7 @@ instance isLeftDerivedFunctor_derivedPullbackGeometricStalk :
     (smallEtaleDerivedModulePullback B S hS g ⋙
       geometricDerivedStalk B S hS x').IsLeftDerivedFunctor
       (derivedPullbackGeometricStalkCounit g x') (smallEtaleModuleQuasiIso B S hS X) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (smallEtaleModuleQuasiIso B S hS X) (smallEtaleModuleKFlat B S hS X)
     (hasResolutions_isKFlat (Y := smallEtaleRingedTopos B S hS X))
     (smallEtaleModulePullbackOnHomotopy B S hS g)
@@ -212,7 +214,7 @@ def derivedPullbackGeometricStalkComplexMap :
 K-flat. -/
 theorem isIso_derivedPullbackGeometricStalkComplexMap_app
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
-    (hst : (stalkComplex (geometricPointMap g.hom x') P).KFlat) :
+    (hst : (Stacks.CochainComplex.KFlat (stalkComplex (geometricPointMap g.hom x') P))) :
     IsIso ((derivedPullbackGeometricStalkComplexMap g x').app P) := by
   have := (geometricStalkDerivedExtension g x').comparison_isIso_of_kFlat _ hst
   rw [derivedPullbackGeometricStalkComplexMap, NatTrans.comp_app, NatTrans.comp_app]
@@ -262,7 +264,7 @@ stalk complex at `g(x̄')` is K-flat. -/
 theorem isIso_derivedPullbackGeometricStalkMap_app_of_kFlat
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (hP : smallEtaleModuleKFlat B S hS X ((HomotopyCategory.quotient _ _).obj P))
-    (hst : (stalkComplex (geometricPointMap g.hom x') P).KFlat) :
+    (hst : (Stacks.CochainComplex.KFlat (stalkComplex (geometricPointMap g.hom x') P))) :
     IsIso ((derivedPullbackGeometricStalkMap g x').app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj P))) := by
   have hc : IsIso ((derivedPullbackGeometricStalkCounit g x').app
@@ -288,7 +290,7 @@ theorem exists_kFlat_resolution_kFlat_geometricStalks
     ∃ (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
       (s : P ⟶ M), QuasiIso s ∧
       smallEtaleModuleKFlat B S hS X ((HomotopyCategory.quotient _ _).obj P) ∧
-      ∀ x : GeometricPoint B S hS X.obj, (stalkComplex x P).KFlat := by
+      ∀ x : GeometricPoint B S hS X.obj, (Stacks.CochainComplex.KFlat (stalkComplex x P)) := by
   obtain ⟨D, s, hLE, hflat, hqis, -⟩ :=
     Stacks.SheafOfModules.KFlatResolution.exists_resolution_colimit_ofSize
       (smallEtaleRingedTopos B S hS X).O M
@@ -357,3 +359,4 @@ def derivedPullbackGeometricStalkIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

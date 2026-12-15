@@ -38,7 +38,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
   {S : ShortComplex (CochainComplex (EtaleModules.{u, r} Λ X) ℤ)} (hS : S.ShortExact)
   (h₁ : CochainComplex.plus _ S.X₁) (h₂ : CochainComplex.plus _ S.X₂)

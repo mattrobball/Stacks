@@ -30,13 +30,15 @@ locally free; the two readings of "`f` over `U`" agree by
 * [Stacks Project, Tag 081R](https://stacks.math.columbia.edu/tag/081R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B49.** Let `S` be a quasi-compact and quasi-separated scheme, let
 `f : X ⟶ S` be proper and let `U ⊆ S` be a quasi-compact open over which `X` is finite locally
@@ -44,24 +46,24 @@ free. Then there is a `U`-admissible blowup of `S` along which the strict transf
 finite locally free. -/
 @[stacks 0B49 "the conclusion in full, under exactly the source's hypotheses (1) and (2)"]
 theorem exists_isAdmissibleBlowup_isFiniteLocallyFree_strictTransform_of_isProper
-    {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [IsProper f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     (U : S.Opens) (hU : IsCompact (U : Set S))
     [Stacks.Morphisms.IsFiniteLocallyFree (pullback.snd f U.ι)] :
     ∃ I : S.IdealSheafData,
       Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
         Stacks.Morphisms.IsFiniteLocallyFree (strictTransformToBlowUp f I) := by
-  have hrFlat : MorphismProperty.RespectsIso @Flat :=
+  have hrFlat : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hrLofp : MorphismProperty.RespectsIso @LocallyOfFinitePresentation :=
+  have hrLofp : MorphismProperty.RespectsIso @AlgebraicGeometry.LocallyOfFinitePresentation :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hflfU :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (pullback.snd f U.ι)).mp inferInstance
   -- the base change over `U` is the restriction of `f` to `U`, so `f ∣_ U` is flat and locally
   -- of finite presentation: hypothesis (2) of [Stacks, Tag 081R]
-  have hflatU := (prop_morphismRestrict_iff_pullback_snd @Flat f U).mpr hflfU.2.1
+  have hflatU := (prop_morphismRestrict_iff_pullback_snd @AlgebraicGeometry.Flat f U).mpr hflfU.2.1
   have hlofpU :=
-    (prop_morphismRestrict_iff_pullback_snd @LocallyOfFinitePresentation f U).mpr hflfU.2.2
+    (prop_morphismRestrict_iff_pullback_snd @AlgebraicGeometry.LocallyOfFinitePresentation f U).mpr hflfU.2.2
   obtain ⟨I, hIfp, hIdisj, -, hflat, hfp⟩ :=
     exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform_of_affineCase f U hU
       hflatU hlofpU
@@ -71,3 +73,4 @@ theorem exists_isAdmissibleBlowup_isFiniteLocallyFree_strictTransform_of_isPrope
 end AlgebraicGeometry
 
 end
+end Stacks

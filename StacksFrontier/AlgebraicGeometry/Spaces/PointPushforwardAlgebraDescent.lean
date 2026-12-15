@@ -62,15 +62,17 @@ sections of a composite are computed for arbitrary morphisms of algebra sheaves.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -117,7 +119,7 @@ def SectionsCompatible (V : SmallEtale B S hS X.obj)
 
 /-- The presheaf of global functions on the big fppf site over `S`. -/
 abbrev bigFppfGlobalFunctions : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ.{u} ⋙ forget CommRingCat
+  (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ.{u} ⋙ forget CommRingCat
 
 /-- A compatible family of sections over a chart gives a compatible family of functions on the
 base-changed charts. -/
@@ -174,8 +176,8 @@ theorem arrowsCompatible_of_sectionsCompatible (V : SmallEtale B S hS X.obj)
     pushforwardAlgebraSectionsIso_hom_pushforwardRingMap_app B S hS q hZ (hQ j)] at key
   change ((BigFppfOver.toScheme B S hS).map mi).appTop _ =
     ((BigFppfOver.toScheme B S hS).map mj).appTop _
-  rw [← hsi, ← hsj, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_appTop,
-    Scheme.Hom.comp_appTop]
+  rw [← hsi, ← hsj, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact congrArg (fun t => ((BigFppfOver.toScheme B S hS).map sec).appTop t) key
 
 variable (V : SmallEtale B S hS X.obj)
@@ -431,3 +433,4 @@ end Algebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

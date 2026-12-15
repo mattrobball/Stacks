@@ -68,10 +68,11 @@ equal but not reducibly so, so instances are transported with `inferInstanceAs`.
 * [Stacks Project, Tag 0EMA](https://stacks.math.columbia.edu/tag/0EMA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
-open scoped nonZeroDivisors TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
+open scoped nonZeroDivisors _root_.TensorProduct
 
 universe u
 
@@ -130,7 +131,7 @@ total ring of fractions of `Γ(T, ⊤)` specializes to a weakly associated point
 theorem AlgebraicGeometry.Scheme.exists_mem_schemeWeaklyAssociatedPoints_specializes
     (T : Scheme.{u}) [IsAffine T] [IsLocallyNoetherian T]
     (z : Spec (CommRingCat.of (FractionRing Γ(T, ⊤)))) :
-    ∃ t : T, T.fromSpecTotalFractionRing.base z ⤳ t ∧
+    ∃ t : T, (fromSpecTotalFractionRing T).base z ⤳ t ∧
       t ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints T := by
   have _ : IsNoetherianRing Γ(T, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top T⟩
@@ -151,7 +152,7 @@ theorem AlgebraicGeometry.Scheme.exists_mem_schemeWeaklyAssociatedPoints_special
   refine ⟨hU.fromSpec pq, ?_, ?_⟩
   · have hspec : p ⤳ pq := (PrimeSpectrum.le_iff_specializes p pq).mp hle
     have hmap := hspec.map hU.fromSpec.continuous
-    rwa [show hU.fromSpec p = T.fromSpecTotalFractionRing.base z from by
+    rwa [show hU.fromSpec p = (fromSpecTotalFractionRing T).base z from by
       rw [IsAffineOpen.fromSpec_top]; rfl] at hmap
   · have htU : hU.fromSpec pq ∈ (⊤ : T.Opens) := trivial
     have hqx : q = (hU.primeIdealOf ⟨hU.fromSpec pq, htU⟩).asIdeal :=
@@ -295,7 +296,7 @@ theorem pointsMap_eq_genericPoint_of_isFlat_of_mem_range_fromSpecTotalFractionRi
     [IsLocallyNoetherian V.left.obj] (c : yoneda.obj V ⟶ Y)
     (hc : IsFlat B S hS c) (η : points B S hS (yoneda.obj V))
     (z : Spec (CommRingCat.of (FractionRing Γ(V.left.obj, ⊤))))
-    (hη : pointsEquivScheme B S hS V η = V.left.obj.fromSpecTotalFractionRing.base z) :
+    (hη : pointsEquivScheme B S hS V η = (AlgebraicGeometry.Scheme.fromSpecTotalFractionRing V.left.obj).base z) :
     pointsMap B S hS (yoneda.obj V) c η = genericPoint B S hS hY hintY := by
   have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     inferInstanceAs (IsLocallyNoetherian V.left.obj)
@@ -303,7 +304,7 @@ theorem pointsMap_eq_genericPoint_of_isFlat_of_mem_range_fromSpecTotalFractionRi
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj V)
       (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).2 inferInstance
-  obtain ⟨t, hspec, ht⟩ := V.left.obj.exists_mem_schemeWeaklyAssociatedPoints_specializes z
+  obtain ⟨t, hspec, ht⟩ := (AlgebraicGeometry.Scheme.exists_mem_schemeWeaklyAssociatedPoints_specializes V.left.obj z)
   have htgen : pointsMap B S hS (yoneda.obj V) c ((pointsEquivScheme B S hS V).symm t) =
       genericPoint B S hS hY hintY :=
     pointsMap_eq_genericPoint_of_mem_weaklyAssociatedPointsOfSpace_of_isFlat B S hS
@@ -324,3 +325,4 @@ theorem pointsMap_eq_genericPoint_of_isFlat_of_mem_range_fromSpecTotalFractionRi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

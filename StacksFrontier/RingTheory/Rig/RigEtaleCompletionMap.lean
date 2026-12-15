@@ -44,9 +44,10 @@ ideal `(IR^∧)^c` it generates.
 * [Stacks Project, Tag 0AR2](https://stacks.math.columbia.edu/tag/0AR2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -209,3 +210,4 @@ public theorem isRigEtaleHom_completionMap_of_isEtaleOutside {A C : Type u} [Com
 end Rig
 
 end
+end Stacks

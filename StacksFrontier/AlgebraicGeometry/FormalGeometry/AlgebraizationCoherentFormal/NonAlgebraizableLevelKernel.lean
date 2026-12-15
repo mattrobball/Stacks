@@ -113,14 +113,14 @@ open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Scheme
 
 /-- **Restriction between two opens each contained in the other is bijective.** The two
 restriction maps compose to the identity in both orders, any two morphisms of opens with the same
 source and target being equal. -/
-public theorem bijective_presheaf_map_homOfLE {X : Scheme.{u}} {V W : X.Opens} (h : W ≤ V)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.bijective_presheaf_map_homOfLE {X : Scheme.{u}} {V W : X.Opens} (h : W ≤ V)
     (h' : V ≤ W) : Function.Bijective (X.presheaf.map (homOfLE h).op).hom := by
   have : IsIso (homOfLE h).op := ⟨(homOfLE h').op, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
   exact ConcreteCategory.bijective_of_isIso (X.presheaf.map (homOfLE h).op)
@@ -129,24 +129,24 @@ public theorem bijective_presheaf_map_homOfLE {X : Scheme.{u}} {V W : X.Opens} (
 open subscheme `U` whose image in `X` is the open `V`, the map from the sections over `V` to the
 sections over `W` induced by the inclusion `U ⟶ X` is bijective: it is the restriction from `V` to
 the image of `W`, and the two agree. -/
-public theorem Opens.bijective_appLE_ι {X : Scheme.{u}} (U V : X.Opens) (W : U.toScheme.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.bijective_appLE_ι {X : Scheme.{u}} (U V : X.Opens) (W : U.toScheme.Opens)
     (e : W ≤ U.ι ⁻¹ᵁ V) (h : V ≤ U.ι ''ᵁ W) :
     Function.Bijective (U.ι.appLE V W e).hom := by
   rw [Scheme.Opens.ι_appLE U V W e]
-  exact bijective_presheaf_map_homOfLE _ h
+  exact Stacks.AlgebraicGeometry.Scheme.bijective_presheaf_map_homOfLE _ h
 
 /-- **The direct image of an invertible module along an isomorphism of schemes is invertible.**
 The direct image along the inverse of an isomorphism is its inverse image
 (`AlgebraicGeometry.Scheme.Modules.pushforwardInvIsoPullback`), and the inverse image of an
 invertible module is invertible (`Stacks.Modules.isInvertible_pullback`). -/
 @[stacks 0B8L "the direct image of an invertible module along an isomorphism"]
-public theorem isInvertibleModule_pushforward_of_isIso {X Y : Scheme.{u}} (e : X ≅ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.isInvertibleModule_pushforward_of_isIso {X Y : Scheme.{u}} (e : X ≅ Y)
     (L : Y.Modules) (hL : Stacks.Ample.IsInvertibleModule Y L) :
     Stacks.Ample.IsInvertibleModule X ((Scheme.Modules.pushforward e.inv).obj L) := by
   have := hL
   have := Stacks.Modules.isInvertible_pullback e.hom L
   exact Stacks.SheafOfModules.isInvertible_of_iso X.presheaf _
-    (Scheme.Modules.pushforwardInvIsoPullback e L).symm
+    (Stacks.AlgebraicGeometry.Scheme.Modules.pushforwardInvIsoPullback e L).symm
 
 end AlgebraicGeometry.Scheme
 
@@ -200,7 +200,7 @@ public theorem appLE_levelStructureMap_comp (m : ℕ) {V : (situation k).U.toSch
     (situation k).U.ι.appLE ⊤ V le_top ≫ (levelStructureMap k m).appLE V P e =
       (levelToAmbient k m).appTop ≫ (levelOpen k m).ι.appLE ⊤ P le_top := by
   refine (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _).trans ?_
-  refine (Scheme.Hom.appLE_congr_hom (levelStructureMap_comp_ι k m) ⊤ P _ le_top).trans ?_
+  refine (AlgebraicGeometry.Scheme.Hom.appLE_congr_hom (levelStructureMap_comp_ι k m) ⊤ P _ le_top).trans ?_
   refine (Scheme.Hom.appLE_comp_appLE (levelOpen k m).ι (levelToAmbient k m) ⊤ ⊤ P
     le_top le_top).symm.trans ?_
   exact congrArg (fun φ => φ ≫ (levelOpen k m).ι.appLE ⊤ P le_top)
@@ -294,7 +294,7 @@ public theorem appLE_ι_comp_app_levelOpenMap (q : AmbientRing k) (m : ℕ)
         h1).trans
       (Scheme.Hom.appLE_comp_appLE (levelOpenMap k m) (levelOpen k (m + 1)).ι
         (chartOpen k q (m + 1)) P (levelOpenMap k m ⁻¹ᵁ P) e' le_rfl)
-  exact (hLHS.trans (Scheme.Hom.appLE_congr_hom (levelOpenMap_comp_ι k m)
+  exact (hLHS.trans (AlgebraicGeometry.Scheme.Hom.appLE_congr_hom (levelOpenMap_comp_ι k m)
     (chartOpen k q (m + 1)) (levelOpenMap k m ⁻¹ᵁ P) _ f')).trans hRHS.symm
 
 /-- **The closed immersion of punctured spectra on a chart's sections.** Over an open `P` of the
@@ -361,7 +361,7 @@ private theorem bijective_appLE_ι_levelChart (q : AmbientRing k) (n : ℕ)
     (hle : chartOpen k q n ≤ levelOpen k n) (P : (levelOpen k n).toScheme.Opens)
     (hP : P = levelChart k q n) :
     Function.Bijective ((levelOpen k n).ι.appLE (chartOpen k q n) P hP.le).hom :=
-  Scheme.Opens.bijective_appLE_ι _ _ _ _ (by rw [hP, image_levelChart k q n hle])
+  AlgebraicGeometry.Scheme.Opens.bijective_appLE_ι _ _ _ _ (by rw [hP, image_levelChart k q n hle])
 
 /-- **The hard half of the kernel computation.** A section of `𝓛ₘ₊₁`
 over an open `V` of `U` whose preimage is a chart `D(r̄)` of the punctured spectrum of
@@ -604,7 +604,7 @@ public theorem isInvertibleAdic_levelCoherentAdicSystem (a : ℕ → PlaneRing k
       levelStructureMap k (n + 1) := by
     rw [← he, ← Category.assoc, e.inv_hom_id, Category.id_comp]
   exact ⟨(Scheme.Modules.pushforward e.inv).obj (levelModule k a φ (n + 1)),
-    Scheme.isInvertibleModule_pushforward_of_isIso e (levelModule k a φ (n + 1))
+    AlgebraicGeometry.Scheme.isInvertibleModule_pushforward_of_isIso e (levelModule k a φ (n + 1))
       (isInvertibleModule_levelModule k a φ (n + 1)),
     ⟨(Scheme.Modules.pushforwardComp e.inv
         (idealOnOpen (situation k) ^ (n + 1)).subschemeι).app (levelModule k a φ (n + 1)) ≪≫

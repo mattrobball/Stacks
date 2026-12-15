@@ -26,15 +26,17 @@ that are `f · 1_E` away from `E`.
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.hasInjectiveResolutions_modules
 
@@ -95,3 +97,4 @@ def FibreDivisorSheafComparison : Prop :=
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -31,6 +31,7 @@ large `n`.
 * [Stacks Project, Tag 05UT](https://stacks.math.columbia.edu/tag/05UT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open DirectSum
@@ -45,6 +46,7 @@ local instance natVAddIntDegree : VAdd ℕ ℤ where
 private theorem nat_vadd_int (n : ℕ) (z : ℤ) : n +ᵥ z = (n : ℤ) + z := vadd_nat_int n z
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {A M σ τ : Type*} [CommRing A] [AddCommGroup M] [Module A M]
   [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -201,3 +203,4 @@ public theorem flat_degreeZeroLocalization {R : Type*} [CommRing R] (φ : R →+
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

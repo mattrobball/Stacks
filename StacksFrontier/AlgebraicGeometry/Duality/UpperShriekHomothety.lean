@@ -40,8 +40,8 @@ If `ω` is an object of `D(𝒪_X)` with the affine-chart description of `f^!�
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -53,7 +53,7 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **The derived homothety of the chart model of `f^!𝒪_Y` is invertible.** For `f` perfect, an
 affine open `U ⊆ X` over an affine open `V ⊆ Y` and a polynomial presentation `p` of `f.appLE V U`,
@@ -62,7 +62,7 @@ the derived homothety `Γ(X, U) ⟶ R𝐻om(φ^!Γ(Y, V), φ^!Γ(Y, V))` is an i
 This is [Stacks, Tag 0BZW] (1)(c), the chart ring map being perfect by the chart property of
 [Stacks, Tag 0687] (`AlgebraicGeometry.HasRingHomProperty.appLE`); it is read at the chain level,
 so at the tensor--Hom adjunction the comparison of [Stacks, Tag 0A6H] is stated with. -/
-theorem isIso_derivedHomothety_upperShriekFunctor_structureModel [Perfect f.left]
+theorem isIso_derivedHomothety_upperShriekFunctor_structureModel [AlgebraicGeometry.Perfect f.left]
     {U : X.left.Opens} (hU : IsAffineOpen U) {V : Y.left.Opens} (hV : IsAffineOpen V)
     (hUV : U ≤ f.left ⁻¹ᵁ V)
     (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom) :
@@ -78,7 +78,7 @@ theorem isIso_derivedHomothety_upperShriekFunctor_structureModel [Perfect f.left
   have hperf₀ : StacksDraft.Perfect.IsPerfectModule (R := p.Poly) Γ(X.left, U) := by
     let : Algebra Γ(Y.left, V) Γ(X.left, U) := (f.left.appLE V U hUV).hom.toAlgebra
     have : Algebra.Perfect Γ(Y.left, V) Γ(X.left, U) := RingHom.perfect_algebraMap.mp
-      (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+      (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
     exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution _).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
         { toRingHom := p.toRingHom, commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
@@ -149,7 +149,7 @@ ring map `φ = f.appLE V U`. Then `𝒪_X ⟶ R𝓗om_{𝒪_X}(ω, ω)` is an is
 Over a chart, [Stacks, Tag 0BZW] (1)(c) makes `R𝐻om(φ^!Γ(Y, V), φ^!Γ(Y, V))` the ring in degree
 zero, the comparison of [Stacks, Tag 0A6H] carries this to `R𝓗om(ω|_U, ω|_U) ≅ 𝒪_U`, and the
 homothety is an isomorphism as soon as this holds over the members of an open covering. -/
-theorem isIso_derivedSheafHomothety_of_isShriekOfStructureSheafOnCharts [Perfect f.left]
+theorem isIso_derivedSheafHomothety_of_isShriekOfStructureSheafOnCharts [AlgebraicGeometry.Perfect f.left]
     (ω : DerivedCategory X.left.Modules) (hw : IsShriekOfStructureSheafOnCharts f ω) :
     IsIso (Stacks.SheafOfModules.derivedSheafHomothety X.left.sheaf ω) := by
   choose U hU V hV hUV hx p e using

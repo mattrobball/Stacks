@@ -19,6 +19,7 @@ Let `F G : ModuleCat A ⥤ ModuleCat A` be two functors on which `r : A` acts on
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -59,3 +60,4 @@ theorem natIsoOfNaturalAddEquiv_hom_app_apply (ε : ∀ M : ModuleCat.{u} A, F.o
 end Deformation.Artin
 
 end
+end Stacks

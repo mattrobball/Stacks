@@ -52,11 +52,12 @@ multiplicative subset `M ⊆ A` and `R_𝔮` any localization of `R` at a multip
   complex and localization of the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
 
-open Algebra TensorProduct
+open _root_.Algebra TensorProduct
 
 /-!
 ## Bijectivity criteria for the homology of a chain map of two-term complexes
@@ -575,3 +576,4 @@ end BaseAndTarget
 end NaiveCotangent
 
 end
+end Stacks

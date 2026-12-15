@@ -46,15 +46,17 @@ transformations and expensive for their components.
 * [Stacks Project, Tag 0DG0](https://stacks.math.columbia.edu/tag/0DG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base-change `2`-cell of a cartesian square is the mate, across the adjunctions of the two
 vertical arrows written through the pseudofunctor of spaces-étale inverse images, of the
@@ -64,7 +66,7 @@ theorem spacesToposBaseChangeSquare_eq_mateEquiv {X Y X' Y' : AlgebraicSpaces B 
     spacesToposBaseChangeSquare B S hS i f' f g sq =
       (mateEquiv (spacesEtalePseudofunctorAdjunction B S hS f)
         (spacesEtalePseudofunctorAdjunction B S hS f')
-        (Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
+        (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) sq.w)) :=
   (mateEquiv_spacesEtalePseudofunctor_isoMapOfCommSq B S hS i f' f g sq).symm
 
 section Horiz
@@ -81,7 +83,7 @@ theorem isIso_spacesToposBaseChangeSquare_paste_horiz
     (h₂ : IsIso (spacesToposBaseChangeSquare B S hS j f'' f' e sq₂)) :
     IsIso (spacesToposBaseChangeSquare B S hS (j ≫ i) f'' f (e ≫ g) (sq₂.paste_horiz sq₁)) := by
   rw [spacesToposBaseChangeSquare_eq_mateEquiv] at h₁ h₂ ⊢
-  exact Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_paste_horiz _ i f' f g j f'' e sq₁.w
+  exact CategoryTheory.Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_paste_horiz _ i f' f g j f'' e sq₁.w
     sq₂.w (sq₂.paste_horiz sq₁).w _ _ _ h₁ h₂
 
 /-- **Cancelling the second square.** If the outer square of two horizontally pasted cartesian
@@ -94,7 +96,7 @@ theorem isIso_whiskerRight_of_paste_horiz
     IsIso (Functor.whiskerRight (spacesToposBaseChangeSquare B S hS i f' f g sq₁)
       (spacesEtaleInverseImage B S hS e)) := by
   rw [spacesToposBaseChangeSquare_eq_mateEquiv] at hout h₂ ⊢
-  exact Pseudofunctor.isIso_whiskerRight_mateEquiv_commSqTwoSquare_of_paste_horiz _ i f' f g j
+  exact CategoryTheory.Pseudofunctor.isIso_whiskerRight_mateEquiv_commSqTwoSquare_of_paste_horiz _ i f' f g j
     f'' e sq₁.w sq₂.w (sq₂.paste_horiz sq₁).w _ _ _ hout h₂
 
 /-- The same, at a sheaf. -/
@@ -119,7 +121,7 @@ theorem isIso_whiskerLeft_of_paste_horiz
     IsIso (Functor.whiskerLeft (spacesEtaleInverseImage B S hS i)
       (spacesToposBaseChangeSquare B S hS j f'' f' e sq₂)) := by
   rw [spacesToposBaseChangeSquare_eq_mateEquiv] at hout h₁ ⊢
-  exact Pseudofunctor.isIso_whiskerLeft_mateEquiv_commSqTwoSquare_of_paste_horiz _ i f' f g j
+  exact CategoryTheory.Pseudofunctor.isIso_whiskerLeft_mateEquiv_commSqTwoSquare_of_paste_horiz _ i f' f g j
     f'' e sq₁.w sq₂.w (sq₂.paste_horiz sq₁).w _ _ _ hout h₁
 
 /-- The same, at a sheaf. -/
@@ -139,3 +141,4 @@ end Horiz
 end AlgebraicGeometry.Space
 
 end
+end Stacks

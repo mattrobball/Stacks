@@ -22,6 +22,7 @@ for a finite graded `S`-module `M` the degree-zero localization `M_(f)` is a fin
 
 @[expose] public section
 
+namespace Stacks
 open DirectSum
 
 attribute [local instance] instVAddNatInt
@@ -726,3 +727,4 @@ theorem moduleLocalization_away_finite (hf : f ∈ 𝒜 d) (hd : 1 ≤ d) [Algeb
   exact Module.Finite.iff_fg.mpr (MLoc_fg 𝒜 ℳ f d hf hd)
 
 end MainStatements
+end Stacks

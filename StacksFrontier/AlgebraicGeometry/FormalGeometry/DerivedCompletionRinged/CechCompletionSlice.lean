@@ -64,19 +64,21 @@ that is `exists_iso_derivedCompletion_completionFunctor` below. Together with
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C)
   [HasWeakSheafify (X.over U).J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **`Č(f)|_U ≅ Č(f|_U)` in the derived category of the localized ringed site.** Restriction of
 sheaves of modules to a slice is exact, so the functor it induces on derived categories carries
@@ -179,3 +181,4 @@ theorem completionFunctorRestrictIso_hom_app
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

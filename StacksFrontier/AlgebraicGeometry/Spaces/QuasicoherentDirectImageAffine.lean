@@ -64,15 +64,17 @@ discharged by, the functor it produces is direct image on the nose.
 * [Stacks Project, Tag 01SB](https://stacks.math.columbia.edu/tag/01SB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- The algebra `A = f_*𝒪_Y` of an affine morphism `f : Y ⟶ X` of algebraic spaces, as a sheaf
@@ -92,8 +94,8 @@ theorem restrictScalars_moduleDirectImage (f : Y ⟶ X) :
 /-- The first half of the first sentence of Stacks 08AI, as a statement: the direct image over
 `A = f_*𝒪_Y` of a quasi-coherent `𝒪_Y`-module is quasi-coherent as an `A`-module. -/
 def DirectImagePreservesQuasicoherence (f : Y ⟶ X) : Prop :=
-  ∀ M : Modules.{u, u} B S hS Y.obj Y.property, M.IsQuasicoherentOnSite →
-    ((moduleDirectImage B S hS f).obj M).IsQuasicoherentOnSite
+  ∀ M : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+    (SheafOfModules.IsQuasicoherentOnSite ((moduleDirectImage B S hS f).obj M))
 
 /-- **Stacks 08AI, the functor.** Direct image as a functor `QCoh(𝒪_Y) ⥤ QCoh(A)`, granted
 that it preserves quasi-coherence. This is the functor `F ↦ f_*F` whose invertibility is the
@@ -136,3 +138,4 @@ def AffinePushforwardEquivalence : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

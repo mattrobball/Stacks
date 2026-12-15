@@ -71,15 +71,17 @@ by surjective étale scheme atlases.
 * [Stacks Project, Tag 03XL](https://stacks.math.columbia.edu/tag/03XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étale morphisms are locally quasi-finite -/
 
@@ -90,7 +92,7 @@ theorem isLocallyQuasiFinite_of_isEtale' {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     (hf : IsEtale B S hS f) :
     IsLocallyQuasiFinite B S hS f := by
   intro U V a b h ha hb hcomm
-  have : Etale ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) :=
     etale_of_comp_etale_chart B S hS (hf U a ha) hb hcomm
   exact locallyQuasiFinite_of_etale _
 
@@ -151,7 +153,7 @@ def restrictBase (D : PointsFibresDiagram B S hS)
   g := g'
   isPullback := by
     have := hm
-    exact IsPullback.of_comp_mono (m := m)
+    exact CategoryTheory.IsPullback.of_comp_mono (m := m)
       (by rw [← cancel_mono m, Category.assoc, Category.assoc, hf, hg]; exact D.isPullback.w)
       (by rw [hf, hg]; exact D.isPullback)
 
@@ -233,7 +235,7 @@ theorem finite_fibrePoints_of_finite_baseChange_left (D : PointsFibresDiagram B 
 which is étale after every representable base change is locally quasi-finite. -/
 theorem isLocallyQuasiFinite_comp_of_presheafEtale
     {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : E ⟶ F} {g : F ⟶ G}
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hg : IsLocallyQuasiFinite B S hS g) :
     IsLocallyQuasiFinite B S hS (a ≫ g) := by
@@ -367,7 +369,7 @@ theorem finite_fibrePoints_of_mono_of_isQuasiFiniteAt (D : PointsFibresDiagram B
   have hT : IsAlgebraicSpace B S hS (yoneda.obj p.siteObject) :=
     isAlgebraicSpace_yoneda B S hS p.siteObject
   have hVsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   obtain ⟨W₀, r₀, q₀, sq₀, hW₀⟩ := exists_isPullback_isAlgebraicSpace
     D.W_isAlgebraicSpace hZ₀.1 D.Z_isAlgebraicSpace D.q Z₀.ι
   obtain ⟨Zk, prZ, tZ, sqZ, hZk⟩ := exists_isPullback_isAlgebraicSpace hT hZ₀.1
@@ -420,3 +422,4 @@ theorem finite_fibrePoints_of_isDecentSpace_of_isEtale (D : PointsFibresDiagram 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

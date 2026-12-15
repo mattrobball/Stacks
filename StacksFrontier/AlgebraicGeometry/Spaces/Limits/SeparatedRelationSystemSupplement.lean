@@ -21,16 +21,18 @@ system of affine charts at the chosen stage
 (`AlgebraicGeometry.Space.LimitSituation.chartLimitBridgeOfChartsBounded`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 namespace LimitSituation
 
@@ -49,13 +51,14 @@ universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 namespace LimitSituation
 
@@ -98,3 +101,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

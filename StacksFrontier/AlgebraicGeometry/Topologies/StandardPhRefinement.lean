@@ -55,13 +55,15 @@ a bijection of index types, the index type here being finite.
 * [Stacks Project, Tag 0DBH](https://stacks.math.columbia.edu/tag/0DBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open covering of a quasi-compact scheme `T` is refined by a *finite* family of open
 immersions into `T` with *affine* source.
@@ -70,9 +72,9 @@ The refining family is obtained by covering each member of the given covering by
 extracting a finite subcover of the resulting covering of `T`, and reindexing it by a finite
 type in the universe of the given covering's index type. -/
 @[sga "3 IV 6.3" "(c)"]
-theorem exists_finite_affine_refinement {T : Scheme.{u}} [CompactSpace T] (U : T.OpenCover.{v}) :
-    ∃ E : PreZeroHypercover.{v} T, Finite E.I₀ ∧ (∀ i, IsAffine (E.X i)) ∧
-      (∀ i, IsOpenImmersion (E.f i)) ∧ (⋃ i, Set.range (E.f i)) = Set.univ ∧
+theorem exists_finite_affine_refinement {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T] (U : T.OpenCover.{v}) :
+    ∃ E : PreZeroHypercover.{v} T, Finite E.I₀ ∧ (∀ i, AlgebraicGeometry.IsAffine (E.X i)) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion (E.f i)) ∧ (⋃ i, Set.range (E.f i)) = Set.univ ∧
       Nonempty (E.Hom U.toPreZeroHypercover) := by
   classical
   -- For a point `x` of `T`, pick a member of `U` whose range contains `x`, a preimage `y x` of
@@ -81,21 +83,21 @@ theorem exists_finite_affine_refinement {T : Scheme.{u}} [CompactSpace T] (U : T
   set y : ∀ x : T, U.X (k x) := fun x => (U.covers x).choose
   set 𝒞 : ∀ x : T, (U.X (k x)).AffineOpenCover := fun x => (U.X (k x)).affineOpenCover
   set m : ∀ x : T, (𝒞 x).I₀ := fun x => (𝒞 x).idx (y x)
-  set h : ∀ x : T, Spec ((𝒞 x).X (m x)) ⟶ U.X (k x) := fun x => (𝒞 x).f (m x)
+  set h : ∀ x : T, AlgebraicGeometry.Spec ((𝒞 x).X (m x)) ⟶ U.X (k x) := fun x => (𝒞 x).f (m x)
   -- These affine opens cover `T`, so they form an open covering of `T` indexed by its points.
   let 𝒲 : T.OpenCover.{u} :=
-    Scheme.Cover.mkOfCovers T (fun x => Spec ((𝒞 x).X (m x))) (fun x => h x ≫ U.f (k x))
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers T (fun x => AlgebraicGeometry.Spec ((𝒞 x).X (m x))) (fun x => h x ≫ U.f (k x))
       (fun x => by
         obtain ⟨z, hz⟩ := (𝒞 x).covers (y x)
         exact ⟨x, z, by
-          rw [Scheme.Hom.comp_apply, show h x z = y x from hz, (U.covers x).choose_spec]⟩)
+          rw [AlgebraicGeometry.Scheme.Hom.comp_apply, show h x z = y x from hz, (U.covers x).choose_spec]⟩)
   -- Cut it down to a finite subcover and reindex it by a finite type in `Type v`.
   let 𝒱 := 𝒲.finiteSubcover
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin 𝒱.I₀
   let e' : ULift.{v} (Fin n) ≃ 𝒱.I₀ := Equiv.ulift.trans e.symm
   refine ⟨{ I₀ := ULift.{v} (Fin n), X := fun i => 𝒱.X (e' i), f := fun i => 𝒱.f (e' i) },
     inferInstance, fun i => ?_, fun i => inferInstance, ?_, ⟨?_⟩⟩
-  · change IsAffine (Spec _)
+  · change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)
     infer_instance
   · rw [e'.surjective.iUnion_comp fun j => Set.range (𝒱.f j)]
     exact 𝒱.iUnion_range
@@ -110,7 +112,7 @@ The standard ph covering is the finite affine refinement of
 `AlgebraicGeometry.exists_finite_affine_refinement`, presented by the identity of `T`, which is
 proper and surjective. -/
 @[stacks 0DBF "part (1)"]
-theorem exists_standardPHCovering_refinement_of_openCover {T : Scheme.{u}} [IsAffine T]
+theorem exists_standardPHCovering_refinement_of_openCover {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (U : T.OpenCover.{v}) :
     ∃ E : PreZeroHypercover.{v} T,
       StandardPHCovering E.f ∧ Nonempty (E.Hom U.toPreZeroHypercover) := by
@@ -125,10 +127,10 @@ covering, so `AlgebraicGeometry.exists_standardPHCovering_refinement_of_openCove
 a standard ph covering; that covering is then reindexed into the universe of the schemes by
 `AlgebraicGeometry.StandardPHCovering.reindex`. -/
 @[stacks 0DBH]
-theorem IsPHCovering.of_openCover {T : Scheme.{u}} (𝒰 : T.OpenCover.{v}) :
+theorem IsPHCovering.of_openCover {T : AlgebraicGeometry.Scheme.{u}} (𝒰 : T.OpenCover.{v}) :
     IsPHCovering 𝒰.X 𝒰.f := by
   refine ⟨fun i => inferInstance, fun V hV => ?_⟩
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   obtain ⟨E, hE, ⟨φ⟩⟩ := exists_standardPHCovering_refinement_of_openCover (𝒰.pullback₂ V.ι)
   -- `E` is indexed in `Type v`; reindex it by a finite type in `Type u`.
   have : Finite E.I₀ := hE.finite
@@ -139,3 +141,4 @@ theorem IsPHCovering.of_openCover {T : Scheme.{u}} (𝒰 : T.OpenCover.{v}) :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -134,8 +134,8 @@ clause (5) of [Stacks, Tag 0BS2], `Stacks.Duality.clauseFiveAddEquiv`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -157,9 +157,9 @@ theorem dualizingModuleRepresentabilitySquare (d : ℕ) {F G : X.Modules} (u : F
       (d : ℤ) ⟶ ModuleCat.of k k) :
     (cohomologyOverFieldIsoDerivedCohomologyOverField k f F d).hom ≫
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (d : ℤ)).map
-            ((derivedGlobalSectionsOver f).map
+            ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
               ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫ α) =
-      cohomologyOverFieldMap k f u d ≫
+      AlgebraicGeometry.cohomologyOverFieldMap k f u d ≫
         (cohomologyOverFieldIsoDerivedCohomologyOverField k f G d).hom ≫ α :=
   Eq.trans (Category.assoc _ _ _).symm <|
     Eq.trans
@@ -188,7 +188,7 @@ itself, over an arbitrary Noetherian local base, is
 def dualizingModuleRepresentability (d : ℕ)
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (F : X.Modules)
     (hF : F.IsQuasicoherent) :
-    (F ⟶ dualizingModuleOverField f (d : ℤ)) ≃+ (cohomologyOverField k f F d →ₗ[k] k) :=
+    (F ⟶ dualizingModuleOverField f (d : ℤ)) ≃+ (AlgebraicGeometry.cohomologyOverField k f F d →ₗ[k] k) :=
   (dualityAddEquiv f (d : ℤ) (isGE_dualizingComplexOverField_of_dim_le f hdim) F hF).trans
     (derivedCohomologyOverFieldDualAddEquiv k f F d (d : ℤ) rfl)
 
@@ -225,7 +225,7 @@ theorem dualizingModuleRepresentability_naturality (d : ℕ)
     (φ : G ⟶ dualizingModuleOverField f (d : ℤ)) :
     dualizingModuleRepresentability f d hdim F hF (u ≫ φ) =
       (dualizingModuleRepresentability f d hdim G hG φ).comp
-        (cohomologyOverFieldMap k f u d).hom := by
+        (AlgebraicGeometry.cohomologyOverFieldMap k f u d).hom := by
   refine Eq.trans (congrArg (fun z =>
       derivedCohomologyOverFieldDualAddEquiv k f F d (d : ℤ) rfl z)
     (dualityAddEquiv_naturality f (d : ℤ)

@@ -32,13 +32,15 @@ Situation 0AX8.
 * [Stacks Project, Tag 0AX9](https://stacks.math.columbia.edu/tag/0AX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -55,19 +57,19 @@ def componentClosed (V : VanishingSituation.{u})
 /-- An irreducible component of the special fibre, with its reduced induced closed subscheme
 structure inside the source of the modification. -/
 def componentScheme (V : VanishingSituation.{u})
-    (i : Fin V.numberOfComponents) : Scheme.{u} :=
-  (Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subscheme
+    (i : Fin V.numberOfComponents) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subscheme
 
 private theorem fiberι_isClosedImmersion (V : VanishingSituation.{u}) :
-    IsClosedImmersion (V.f.fiberι V.closedPoint) := by
-  apply IsClosedImmersion.of_isPreimmersion
-  rw [Scheme.Hom.range_fiberι]
+    AlgebraicGeometry.IsClosedImmersion (V.f.fiberι V.closedPoint) := by
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
+  rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
   exact (IsLocalRing.isClosed_singleton_closedPoint V.A).preimage V.f.continuous
 
 private theorem componentInSource_isClosed (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) : IsClosed (componentInSource V i) := by
   let s := V.f.fiberι V.closedPoint
-  have : IsClosedImmersion s := fiberι_isClosedImmersion V
+  have : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
   exact s.isClosedEmbedding.isClosedMap _
     (isClosed_of_mem_irreducibleComponents _ (V.component_mem_irreducibleComponents i))
 
@@ -79,30 +81,30 @@ private theorem componentClosed_coe (V : VanishingSituation.{u})
 
 private theorem componentScheme_support (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) :
-    ((Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).support : Set V.X) =
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).support : Set V.X) =
       componentInSource V i := by
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, componentClosed_coe]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, componentClosed_coe]
 
 private theorem fiberι_ker_le_componentIdeal (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) :
     (V.f.fiberι V.closedPoint).ker ≤
-      Scheme.IdealSheafData.vanishingIdeal (componentClosed V i) := by
-  have : IsClosedImmersion (V.f.fiberι V.closedPoint) := fiberι_isClosedImmersion V
-  apply (Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal).mp
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i) := by
+  have : AlgebraicGeometry.IsClosedImmersion (V.f.fiberι V.closedPoint) := fiberι_isClosedImmersion V
+  apply (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal).mp
   change (componentClosed V i : Set V.X) ⊆
     (((V.f.fiberι V.closedPoint).ker).support : Set V.X)
-  rw [componentClosed_coe, Scheme.Hom.support_ker]
+  rw [componentClosed_coe, AlgebraicGeometry.Scheme.Hom.support_ker]
   exact Set.image_subset_iff.mpr fun x _ => subset_closure ⟨x, rfl⟩
 
 private noncomputable def componentSchemeHomeo (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) : componentScheme V i ≃ₜ V.component i := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
   let e₁ : I.subscheme ≃ₜ I.support :=
-    (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso I.subschemeIso)).trans I.gluedHomeo
+    (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso I.subschemeIso)).trans I.gluedHomeo
   let e₂ : I.support ≃ₜ componentInSource V i :=
     Homeomorph.setCongr (componentScheme_support V i)
   let s := V.f.fiberι V.closedPoint
-  haveI : IsClosedImmersion s := fiberι_isClosedImmersion V
+  haveI : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
   let e₃ : V.component i ≃ₜ componentInSource V i :=
     s.isClosedEmbedding.isEmbedding.homeomorphImage (V.component i)
   change I.subscheme ≃ₜ V.component i
@@ -148,7 +150,7 @@ private theorem exists_closed_point_on_component_only (V : VanishingSituation.{u
     exact (isClosed_of_mem_irreducibleComponents C hC).isLocallyClosed.inter
       hT.isOpen_compl.isLocallyClosed
   have hUne : U.Nonempty := ⟨η, hηmem, hηT⟩
-  have : LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
   have : JacobsonSpace V.specialFiber := inferInstance
   obtain ⟨x, hx, hxclosed⟩ := nonempty_inter_closedPoints hUne hU
   exact ⟨x, hx.1, mem_closedPoints_iff.mp hxclosed, fun j hji hxj =>
@@ -157,24 +159,24 @@ private theorem exists_closed_point_on_component_only (V : VanishingSituation.{u
 private theorem exists_componentScheme_point (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) :
     ∃ y : componentScheme V i,
-      IsClosed ({(Scheme.IdealSheafData.vanishingIdeal
+      IsClosed ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι y} : Set V.X) ∧
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι y ∈ componentInSource V i ∧
       ∀ j : Fin V.numberOfComponents, j ≠ i →
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι y ∉ componentInSource V j := by
   obtain ⟨x, hx, hxclosed, hxnot⟩ := exists_closed_point_on_component_only V i
   let s := V.f.fiberι V.closedPoint
   let xX := s x
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
   have hxsource : xX ∈ componentInSource V i := ⟨x, hx, rfl⟩
   have hrange : xX ∈ Set.range I.subschemeι := by
     rw [I.range_subschemeι, componentScheme_support]
     exact hxsource
   obtain ⟨y, hy⟩ := hrange
   have hclosedX : IsClosed ({xX} : Set V.X) := by
-    have : IsClosedImmersion s := fiberι_isClosedImmersion V
+    have : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
     have h := s.isClosedEmbedding.isClosedMap ({x} : Set V.specialFiber) hxclosed
     simpa [xX] using h
   refine ⟨y, ?_, ?_, ?_⟩
@@ -189,50 +191,50 @@ private theorem exists_componentScheme_point (V : VanishingSituation.{u})
     rw [hy] at hbad
     change s x ∈ s '' V.component j at hbad
     rcases hbad with ⟨z, hz, hzx⟩
-    have : IsClosedImmersion s := fiberι_isClosedImmersion V
+    have : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
     have hzx' : z = x := s.isClosedEmbedding.injective (by simpa [xX] using hzx)
     subst z
     exact hxnot j hji hz
 
 private noncomputable def componentSchemeToResidueField (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) :
-    componentScheme V i ⟶ Spec (.of (V.base.residueField V.closedPoint)) := by
+    componentScheme V i ⟶ AlgebraicGeometry.Spec (.of (V.base.residueField V.closedPoint)) := by
   let s := V.f.fiberι V.closedPoint
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
   let J := s.ker
-  haveI : IsClosedImmersion s := fiberι_isClosedImmersion V
+  haveI : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
   have hJI : J ≤ I := fiberι_ker_le_componentIdeal V i
-  let q : I.subscheme ⟶ J.subscheme := Scheme.IdealSheafData.inclusion hJI
+  let q : I.subscheme ⟶ J.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.inclusion hJI
   let e : J.subscheme ≅ V.specialFiber := (asIso s.toImage).symm
-  change I.subscheme ⟶ Spec (.of (V.base.residueField V.closedPoint))
+  change I.subscheme ⟶ AlgebraicGeometry.Spec (.of (V.base.residueField V.closedPoint))
   exact q ≫ e.hom ≫ V.f.fiberToSpecResidueField V.closedPoint
 
 private theorem componentSchemeToResidueField_locallyOfFiniteType
     (V : VanishingSituation.{u}) (i : Fin V.numberOfComponents) :
-    LocallyOfFiniteType (componentSchemeToResidueField V i) := by
+    AlgebraicGeometry.LocallyOfFiniteType (componentSchemeToResidueField V i) := by
   let s := V.f.fiberι V.closedPoint
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
   let J := s.ker
-  have : IsClosedImmersion s := fiberι_isClosedImmersion V
+  have : AlgebraicGeometry.IsClosedImmersion s := fiberι_isClosedImmersion V
   have hJI : J ≤ I := fiberι_ker_le_componentIdeal V i
-  let q : I.subscheme ⟶ J.subscheme := Scheme.IdealSheafData.inclusion hJI
+  let q : I.subscheme ⟶ J.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.inclusion hJI
   let e : J.subscheme ≅ V.specialFiber := (asIso s.toImage).symm
-  have : LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
-  have : LocallyOfFiniteType q := inferInstance
-  have : LocallyOfFiniteType e.hom := inferInstance
-  have : LocallyOfFiniteType (V.f.fiberToSpecResidueField V.closedPoint) := by
-    change LocallyOfFiniteType (Limits.pullback.snd V.f
+  have : AlgebraicGeometry.LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType e.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (V.f.fiberToSpecResidueField V.closedPoint) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd V.f
       (V.base.fromSpecResidueField V.closedPoint))
     infer_instance
-  change LocallyOfFiniteType (q ≫ e.hom ≫ V.f.fiberToSpecResidueField V.closedPoint)
+  change AlgebraicGeometry.LocallyOfFiniteType (q ≫ e.hom ≫ V.f.fiberToSpecResidueField V.closedPoint)
   infer_instance
 
 private theorem componentScheme_point_isClosed (V : VanishingSituation.{u})
     (i : Fin V.numberOfComponents) (y : componentScheme V i)
-    (hy : IsClosed ({(Scheme.IdealSheafData.vanishingIdeal
+    (hy : IsClosed ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (componentClosed V i)).subschemeι y} : Set V.X)) :
     IsClosed ({y} : Set (componentScheme V i)) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
   have hpre : I.subschemeι ⁻¹' ({I.subschemeι y} : Set V.X) = {y} := by
     ext z
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
@@ -246,10 +248,10 @@ private theorem maximalIdeal_ne_bot_of_ringKrullDim_ne_zero {R : Type*} [CommRin
   h (ringKrullDim_eq_zero_of_isField (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hm))
 
 private theorem structureSheaf_toStalk_eqToHom {R : Type u} [CommRing R]
-    {x y : PrimeSpectrum.Top R} (h : x = y) :
-    StructureSheaf.toStalk R x ≫
-      eqToHom (congrArg (fun z : PrimeSpectrum.Top R =>
-        (structurePresheafInCommRingCat R).stalk z) h) = StructureSheaf.toStalk R y := by
+    {x y : AlgebraicGeometry.PrimeSpectrum.Top R} (h : x = y) :
+    AlgebraicGeometry.StructureSheaf.toStalk R x ≫
+      eqToHom (congrArg (fun z : AlgebraicGeometry.PrimeSpectrum.Top R =>
+        (AlgebraicGeometry.structurePresheafInCommRingCat R).stalk z) h) = AlgebraicGeometry.StructureSheaf.toStalk R y := by
   cases h
   simp
 
@@ -257,16 +259,16 @@ private theorem exists_nonzero_maximalIdeal_element_at_component_point
     (V : VanishingSituation.{u})
     (hdim : ∀ i : Fin V.numberOfComponents, topologicalKrullDim (V.component i) = 1)
     (i : Fin V.numberOfComponents) (y : componentScheme V i)
-    (hy : IsClosed ({(Scheme.IdealSheafData.vanishingIdeal
+    (hy : IsClosed ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (componentClosed V i)).subschemeι y} : Set V.X)) :
     ∃ g : V.X.presheaf.stalk
-        ((Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subschemeι y),
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subschemeι y),
       g ∈ IsLocalRing.maximalIdeal _ ∧
-      (Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 := by
   let C := componentScheme V i
   let fC := componentSchemeToResidueField V i
-  have : LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
-  have : LocallyOfFiniteType fC := componentSchemeToResidueField_locallyOfFiniteType V i
+  have : AlgebraicGeometry.LocallyOfFiniteType V.f := V.modification.isProper.toLocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType fC := componentSchemeToResidueField_locallyOfFiniteType V i
   have : IrreducibleSpace C :=
     (componentSchemeHomeo V i).irreducibleSpace_iff.mpr
       (Subtype.irreducibleSpace (V.component_mem_irreducibleComponents i).1)
@@ -289,8 +291,8 @@ private theorem exists_nonzero_maximalIdeal_element_at_component_point
   have hmne : IsLocalRing.maximalIdeal R ≠ ⊥ :=
     maximalIdeal_ne_bot_of_ringKrullDim_ne_zero (by rw [hringdim]; norm_num)
   obtain ⟨t, ht, htne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hmne
-  let I := Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
-  have : IsClosedImmersion I.subschemeι := inferInstance
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  have : AlgebraicGeometry.IsClosedImmersion I.subschemeι := inferInstance
   obtain ⟨g, hg⟩ := I.subschemeι.stalkMap_surjective y t
   have hgmax : g ∈ IsLocalRing.maximalIdeal (V.X.presheaf.stalk (I.subschemeι y)) := by
     by_contra hnot
@@ -306,12 +308,12 @@ private theorem exists_fraction_for_stalk_element
     (V : VanishingSituation.{u}) (x : V.X)
     (g : V.X.presheaf.stalk x) (hg : g ≠ 0) :
     ∃ a b : V.A, a ≠ 0 ∧ b ≠ 0 ∧
-      (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) a =
-        g * (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) b := by
+      (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) a =
+        g * (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) b := by
   let ηX := genericPoint V.X
   let ηS := genericPoint V.base
-  have : IsIntegral V.X := V.modification.source_isIntegral
-  have : IsIntegral V.base := by infer_instance
+  have : AlgebraicGeometry.IsIntegral V.X := V.modification.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral V.base := by infer_instance
   have hηX : ηX ∈ genericPoints V.X := by simp [ηX, genericPoints_eq_singleton]
   have hη : V.f ηX = ηS := by
     have hmem := V.modification.isBirational.bijOn.1 hηX
@@ -328,47 +330,47 @@ private theorem exists_fraction_for_stalk_element
       (by ext z; simp)
       (by ext z; simp)
   let φ : V.A →+* V.X.functionField :=
-    (StructureSheaf.toStalk V.A ηS ≫ q).hom
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A ηS ≫ q).hom
   let : Algebra V.A V.base.functionField :=
-    (StructureSheaf.toStalk V.A ηS).hom.toAlgebra
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A ηS).hom.toAlgebra
   let : Algebra V.A V.X.functionField := φ.toAlgebra
   let eA : V.base.functionField ≃ₐ[V.A] V.X.functionField :=
     AlgEquiv.ofCommutes e (by intro a; rfl)
   have : IsFractionRing V.A V.base.functionField :=
-    functionField_isFractionRing_of_affine (CommRingCat.of V.A)
+    AlgebraicGeometry.functionField_isFractionRing_of_affine (CommRingCat.of V.A)
   have : IsFractionRing V.A V.X.functionField := IsFractionRing.of_algEquiv eA
   let α : V.A →+* V.X.presheaf.stalk x :=
-    (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom
   let τ := V.X.presheaf.stalkSpecializes (genericPoint_specializes x)
   let hfx := V.f.base.hom.map_specializes (genericPoint_specializes x)
   have hnat : V.base.presheaf.stalkSpecializes hfx ≫ V.f.stalkMap ηX =
       V.f.stalkMap x ≫ τ :=
     V.f.stalkSpecializes_stalkMap ηX x (genericPoint_specializes x)
-  have hstalk : StructureSheaf.toStalk V.A (V.f x) ≫
-      V.base.presheaf.stalkSpecializes hfx = StructureSheaf.toStalk V.A (V.f ηX) := by
-    change StructureSheaf.toStalk V.A (V.f x) ≫
-      (Spec.structureSheaf V.A).presheaf.stalkSpecializes hfx =
-        StructureSheaf.toStalk V.A (V.f ηX)
-    exact StructureSheaf.toStalk_stalkSpecializes hfx
-  have hcast : StructureSheaf.toStalk V.A ηS ≫
+  have hstalk : AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
+      V.base.presheaf.stalkSpecializes hfx = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f ηX) := by
+    change AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
+      (AlgebraicGeometry.Spec.structureSheaf V.A).presheaf.stalkSpecializes hfx =
+        AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f ηX)
+    exact AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes hfx
+  have hcast : AlgebraicGeometry.StructureSheaf.toStalk V.A ηS ≫
       eqToHom (congrArg V.base.presheaf.stalk hη.symm) =
-        StructureSheaf.toStalk V.A (V.f ηX) :=
+        AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f ηX) :=
     structureSheaf_toStalk_eqToHom hη.symm
   have hcat :
-      StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x ≫ τ =
-        StructureSheaf.toStalk V.A ηS ≫ q := by
+      AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x ≫ τ =
+        AlgebraicGeometry.StructureSheaf.toStalk V.A ηS ≫ q := by
     calc
-      _ = StructureSheaf.toStalk V.A (V.f x) ≫
+      _ = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
           (V.base.presheaf.stalkSpecializes hfx ≫ V.f.stalkMap ηX) :=
-              congrArg (fun k => StructureSheaf.toStalk V.A (V.f x) ≫ k) hnat.symm
-      _ = (StructureSheaf.toStalk V.A (V.f x) ≫
+              congrArg (fun k => AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ k) hnat.symm
+      _ = (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
           V.base.presheaf.stalkSpecializes hfx) ≫ V.f.stalkMap ηX :=
               (Category.assoc _ _ _).symm
-      _ = StructureSheaf.toStalk V.A ηS ≫
+      _ = AlgebraicGeometry.StructureSheaf.toStalk V.A ηS ≫
           (eqToHom (congrArg V.base.presheaf.stalk hη.symm) ≫ V.f.stalkMap ηX) := by
               rw [hstalk, ← hcast]
               exact Category.assoc _ _ _
-      _ = StructureSheaf.toStalk V.A ηS ≫ q := by
+      _ = AlgebraicGeometry.StructureSheaf.toStalk V.A ηS ≫ q := by
               rfl
   have hmap : (algebraMap (V.X.presheaf.stalk x) V.X.functionField).comp α = φ :=
     congrArg CommRingCat.Hom.hom hcat
@@ -431,38 +433,38 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization
       ∀ i : Fin V.numberOfComponents,
         ∃ y : componentScheme V i,
           IsClosed
-              ({(Scheme.IdealSheafData.vanishingIdeal
+              ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y} : Set V.X) ∧
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι y ∈ componentInSource V i ∧
           (∀ j : Fin V.numberOfComponents, j ≠ i →
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y ∉ componentInSource V j) ∧
           ∃ g h : V.X.presheaf.stalk
-              ((Scheme.IdealSheafData.vanishingIdeal
+              ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι y),
             g ∈ IsLocalRing.maximalIdeal _ ∧
-            (Scheme.IdealSheafData.vanishingIdeal
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 ∧
-            ((StructureSheaf.toStalk V.A (V.f _) ≫ V.f.stalkMap _) a = g * h) := by
+            ((AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f _) ≫ V.f.stalkMap _) a = g * h) := by
   classical
   have hmne : V.maximalIdeal ≠ ⊥ :=
     maximalIdeal_ne_bot_of_ringKrullDim_ne_zero (by rw [V.dimension_two]; norm_num)
   obtain ⟨c, hc, hcne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hmne
   have hdata : ∀ i : Fin V.numberOfComponents,
       ∃ y : componentScheme V i,
-        IsClosed ({(Scheme.IdealSheafData.vanishingIdeal
+        IsClosed ({(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι y} : Set V.X) ∧
-        (Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι y ∈ componentInSource V i ∧
         (∀ j : Fin V.numberOfComponents, j ≠ i →
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι y ∉ componentInSource V j) ∧
         ∃ g : V.X.presheaf.stalk
-            ((Scheme.IdealSheafData.vanishingIdeal
+            ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι y),
           g ∈ IsLocalRing.maximalIdeal _ ∧
-          (Scheme.IdealSheafData.vanishingIdeal
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι.stalkMap y g ≠ 0 := by
     intro i
     obtain ⟨y, hyclosed, hysource, hynot⟩ := exists_componentScheme_point V i
@@ -472,15 +474,15 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization
   choose y hyclosed hysource hynot g hgmax hgne using hdata
   have hfractions : ∀ i : Fin V.numberOfComponents,
       ∃ a b : V.A, a ≠ 0 ∧ b ≠ 0 ∧
-        (StructureSheaf.toStalk V.A
-          (V.f ((Scheme.IdealSheafData.vanishingIdeal
+        (AlgebraicGeometry.StructureSheaf.toStalk V.A
+          (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι (y i))) ≫
-          V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+          V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (componentClosed V i)).subschemeι (y i))) a =
-          g i * (StructureSheaf.toStalk V.A
-            (V.f ((Scheme.IdealSheafData.vanishingIdeal
+          g i * (AlgebraicGeometry.StructureSheaf.toStalk V.A
+            (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι (y i))) ≫
-            V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+            V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (componentClosed V i)).subschemeι (y i))) b := by
     intro i
     have hgnz : g i ≠ 0 := by
@@ -489,18 +491,18 @@ theorem exists_ne_zero_mem_maximalIdeal_factorization
       rw [hg0]
       simp
     exact exists_fraction_for_stalk_element V
-      ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i)) (g i) hgnz
   choose a₀ b₀ ha₀ hb₀ hfactor using hfractions
   let a := c * ∏ i : Fin V.numberOfComponents, a₀ i
   let ρ (i : Fin V.numberOfComponents) : V.A →+*
       V.X.presheaf.stalk
-        ((Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (componentClosed V i)).subschemeι (y i)) :=
-    (StructureSheaf.toStalk V.A
-      (V.f ((Scheme.IdealSheafData.vanishingIdeal
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A
+      (V.f ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i))) ≫
-      V.f.stalkMap ((Scheme.IdealSheafData.vanishingIdeal
+      V.f.stalkMap ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (componentClosed V i)).subschemeι (y i))).hom
   let hi (i : Fin V.numberOfComponents) :=
     ρ i c * (ρ i (b₀ i) * ∏ j ∈ Finset.univ.erase i, ρ i (a₀ j))
@@ -535,3 +537,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -144,7 +144,7 @@ abbrev conormalPushforwardAlgebra : Stacks.RelativeSpec.AlgebraSheaf Y :=
 
 /-! ### The sectionwise datum as a unital homomorphism -/
 
-variable (H : ConormalAlgebraHom i i' f)
+variable (H : AlgebraicGeometry.ConormalAlgebraHom i i' f)
 
 /-- The degree-`n` component of the direct-image morphism attached to a morphism of conormal
 graded algebras, on the sections over an open `W` of `Y`, as an additive map: a homogeneous

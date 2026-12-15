@@ -27,17 +27,19 @@ Stacks 0E2V), and the glued isomorphism sends `ξ` to `η` because it does so lo
 * [Stacks Project, Lemma 48.28.4 (Tag 0E2W)](https://stacks.math.columbia.edu/tag/0E2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0E2W.** Let `f : X ⟶ S` be flat and locally of finite presentation, and let `W` be an
 open of `X ×_S X` through which the relative diagonal factors as a closed immersion
@@ -65,3 +67,4 @@ theorem existsUnique_iso {D : DiagonalOpen f}
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

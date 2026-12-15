@@ -30,6 +30,7 @@ surjectivity.
 
 @[expose] public section
 
+namespace Stacks
 /-- In a monoid, an element is determined on all powers `n ≥ 2` by its square and its cube. -/
 private theorem pow_eq_of_sq_cube_eq {A : Type*} [Monoid A] {a b : A}
     (h2 : a ^ 2 = b ^ 2) (h3 : a ^ 3 = b ^ 3) {n : ℕ} (hn : 2 ≤ n) :
@@ -95,3 +96,4 @@ lemma isAbsolutelyWeaklyNormalRing_iff_perfectRing
   · rw [mul_pow, ← hxy, ← mul_assoc, ← mul_pow, huq.val_inv_mul, one_pow, one_mul]
   · rw [← mul_assoc, huq.mul_val_inv, one_mul]
   · rw [hb.2, ← mul_assoc, huq.val_inv_mul, one_mul]
+end Stacks

@@ -46,45 +46,45 @@ variable (k' : Type u) [Field k'] {Ω : Type u} [Field Ω] (φ : Polynomial k' �
 /-- **The fundamental group of a separably closed field is trivial** (Tag 0BSV for the field
 `Ω`, a henselian local ring with separably closed residue field). -/
 theorem subsingleton_etaleFundamentalGroup_spec_of_isSepClosed [IsSepClosed Ω]
-    (x : GeometricPoint (Spec (.of Ω))) :
-    Subsingleton (EtaleFundamentalGroup (Spec (.of Ω)) x) := by
+    (x : AlgebraicGeometry.GeometricPoint (Spec (.of Ω))) :
+    Subsingleton (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of Ω)) x) := by
   have : IsSepClosed (IsLocalRing.ResidueField Ω) := IsSepClosed.of_ringEquiv
     (RingEquiv.ofBijective (IsLocalRing.residue Ω)
       ⟨(IsLocalRing.residue Ω).injective, Ideal.Quotient.mk_surjective⟩).symm
-  exact subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField Ω x
+  exact AlgebraicGeometry.subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField Ω x
 
 /-- **`pr₁_*` kills the fundamental group of a geometric fibre of `pr₁`**: for the fibre
 `u : Spec Ω[t] → 𝔸²` over `Spec φ`, `Ω` separably closed, and a change of base point
 `t : F_z̄ ≅ F_{u(ȳ)}`, the composite `π₁(Spec Ω[t], ȳ) → π₁(𝔸², z̄) → π₁(𝔸¹_x, pr₁(z̄))` is
 trivial. -/
 theorem etaleFundamentalGroupMap_laumonFamilyPr₁_fibre_eq_one [IsSepClosed Ω]
-    (y : GeometricPoint (Spec (.of (Polynomial Ω))))
-    {z : GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))}
-    (t : finiteEtaleFiberFunctor z ≅
-      finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom (mapRingHom φ)))))
-    (γ : EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y) :
-    etaleFundamentalGroupMap (laumonFamilyPr₁ k') z (etaleFundamentalGroupBasePointHom t
-      (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom φ))) y γ)) = 1 := by
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
+    {z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom (mapRingHom φ)))))
+    (γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y) :
+    AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+      (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom φ))) y γ)) = 1 := by
   let uφ := Spec.map (CommRingCat.ofHom (mapRingHom φ))
   let f' : Spec (.of (Polynomial Ω)) ⟶ Spec (.of Ω) :=
     Spec.map (CommRingCat.ofHom (C : Ω →+* Polynomial Ω))
   let s : Spec (.of Ω) ⟶ Spec (.of (Polynomial k')) := Spec.map (CommRingCat.ofHom φ)
   have hsq : uφ ≫ laumonFamilyPr₁ k' = f' ≫ s := (isPullback_laumonFamilyPr₁_fibre k' φ).w
-  obtain ⟨t₂⟩ := nonempty_finiteEtaleFiberFunctorIso (x := z.map (laumonFamilyPr₁ k'))
+  obtain ⟨t₂⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (x := z.map (laumonFamilyPr₁ k'))
     (x' := (y.map f').map s)
-  have h₁ := ((isEtaleFundamentalGroupHomInducedBy_map uφ y).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z)
-  have h₂ := ((isEtaleFundamentalGroupHomInducedBy_map f' y).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_map s (y.map f'))).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t₂)
+  have h₁ := ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map uφ y).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z)
+  have h₂ := ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map f' y).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map s (y.map f'))).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t₂)
   obtain ⟨g, hg⟩ := h₂.isInnerConjugate_of_eq h₁ (by
     rw [Category.comp_id, Category.comp_id, hsq])
   have := subsingleton_etaleFundamentalGroup_spec_of_isSepClosed (y.map f')
   refine (hg γ).trans ?_
-  change g * (etaleFundamentalGroupBasePointHom t₂) ((etaleFundamentalGroupMap s (y.map f'))
-    ((etaleFundamentalGroupMap f' y) γ)) * g⁻¹ = 1
-  rw [show etaleFundamentalGroupMap f' y γ = 1 from Subsingleton.elim _ _, map_one, map_one,
+  change g * (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₂) ((AlgebraicGeometry.etaleFundamentalGroupMap s (y.map f'))
+    ((AlgebraicGeometry.etaleFundamentalGroupMap f' y) γ)) * g⁻¹ = 1
+  rw [show AlgebraicGeometry.etaleFundamentalGroupMap f' y γ = 1 from Subsingleton.elim _ _, map_one, map_one,
     mul_one, mul_inv_cancel]
 
 variable {k'} [Fintype k'] [Algebra k' Ω] (hφ : ∀ a : k', φ (C a) = algebraMap k' Ω a)
@@ -103,26 +103,26 @@ include hφ in
 the Artin–Schreier cover of `φ[t](g)` on `Spec Ω[t]`, for any points of the fibres. -/
 theorem torsorCover_character_laumonFamily_fibre (g : Polynomial (Polynomial k'))
     (g' : Polynomial Ω)
-    (hg : mapRingHom φ g = g') (y : GeometricPoint (Spec (.of (Polynomial Ω))))
-    {z : GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))}
-    (t : finiteEtaleFiberFunctor z ≅
-      finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom (mapRingHom φ)))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k')) g))
-    (p : (finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) g'))
-    (γ : EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y) :
+    (hg : mapRingHom φ g = g') (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
+    {z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅
+      AlgebraicGeometry.finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom (mapRingHom φ)))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k')) g))
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k' (Polynomial Ω) g'))
+    (γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial Ω))) y) :
     (torsorCover k' (Polynomial (Polynomial k')) g).character z p₀
-      (etaleFundamentalGroupBasePointHom t
-        (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom φ))) y γ)) =
+      (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+        (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom φ))) y γ)) =
       (torsorCover k' (Polynomial Ω) g').character y p γ := by
   subst hg
   let φA := laumonFibreMapAlgHom φ hφ
   let uφ := Spec.map (CommRingCat.ofHom (mapRingHom φ))
-  have h₁ := (isEtaleFundamentalGroupHomInducedBy_map uφ y).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
-  exact ((isEtaleFundamentalGroupHomInducedBy_map uφ y).character_eq_of_eq
+  have h₁ := (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map uφ y).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
+  exact ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map uφ y).character_eq_of_eq
     (torsorCover k' (Polynomial (Polynomial k')) g) h₁ (Category.comp_id _).symm
-    (finiteEtaleFiberProjection uφ y (cover k' (Polynomial (Polynomial k')) g)
-      ((finiteEtaleFiberFunctor y).map (coverBaseChangeHom k' g φA) p)) p₀ γ).trans
+    (AlgebraicGeometry.finiteEtaleFiberProjection uφ y (cover k' (Polynomial (Polynomial k')) g)
+      ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map (coverBaseChangeHom k' g φA) p)) p₀ γ).trans
     (torsorCover_character_map k' g φA y p γ).symm
 
 end Stacks.EtaleCohomology

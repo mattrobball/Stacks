@@ -8,6 +8,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0560 Module.Finite.of_restrictScalars_finite
 add_to_stacks 00GL RingHom.Finite.comp
 
@@ -15,7 +16,7 @@ add_to_stacks 00GL RingHom.Finite.comp
 theorem Module.Finite.iff_scalarTower {R S M : Type*} [Semiring R] [Semiring S] [AddCommMonoid M]
     [Module R S] [Module R M] [Module S M] [Module.Finite R S] [IsScalarTower R S M] :
     Module.Finite R M ↔ Module.Finite S M :=
-  ⟨fun _ ↦ of_restrictScalars_finite R S M, fun _ ↦ trans S M⟩
+  ⟨fun _ ↦ _root_.Module.Finite.of_restrictScalars_finite R S M, fun _ ↦ _root_.Module.Finite.trans S M⟩
 
 /-- Replaced bogus `CommSemiring B₁` assumption with `Semiring B₁`. -/
 theorem Module.Finite.of_equiv_equiv' {A₁ B₁ A₂ B₂ : Type*}
@@ -41,7 +42,7 @@ theorem Module.finite_iff_of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*}
     (he : (algebraMap A₂ B₂).comp e₁ = .comp e₂ (algebraMap A₁ B₁)) :
     Module.Finite A₁ B₁ ↔ Module.Finite A₂ B₂ :=
   have he' (x) : algebraMap A₂ B₂ (e₁ x) = e₂ (algebraMap A₁ B₁ x) := congr($he x)
-  ⟨fun _ ↦ .of_equiv_equiv' e₁ e₂ he, fun _ ↦ .of_equiv_equiv' e₁.symm e₂.symm <| by
+  ⟨fun _ ↦ Finite.of_equiv_equiv' e₁ e₂ he, fun _ ↦ Finite.of_equiv_equiv' e₁.symm e₂.symm <| by
     simp [RingHom.ext_iff, e₁.surjective.forall, he']⟩
 
 theorem Module.finite_of_matrix {R M : Type*} (m n : Type*) [Semiring R] [AddCommMonoid M]
@@ -51,3 +52,4 @@ theorem Module.finite_of_matrix {R M : Type*} (m n : Type*) [Semiring R] [AddCom
   obtain ⟨j⟩ := ‹Nonempty n›
   exact .of_surjective (Matrix.entryLinearMap (R := R) (α := M) i j)
     fun x => ⟨.of fun _ _ => x, rfl⟩
+end Stacks

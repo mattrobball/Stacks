@@ -71,26 +71,28 @@ read off at the image point.
 * [Stacks Project, Tag 0C5C](https://stacks.math.columbia.edu/tag/0C5C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing a morphism which is syntomic of relative dimension one with an étale morphism
 again gives a morphism which is syntomic of relative dimension one: an étale morphism is
 syntomic, syntomicity is stable under composition, and the induced morphism of fibres is étale,
 so the local dimension of a fibre of the composite at a point is the local dimension of the
 corresponding fibre of the original morphism at the image point. -/
-public theorem syntomicOfRelativeDimension_one_comp_etale {X Y S : Scheme.{u}} (f : X ⟶ S)
-    (g : Y ⟶ X) [Etale g] (hf : SyntomicOfRelativeDimension 1 f) :
+public theorem syntomicOfRelativeDimension_one_comp_etale {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : Y ⟶ X) [AlgebraicGeometry.Etale g] (hf : SyntomicOfRelativeDimension 1 f) :
     SyntomicOfRelativeDimension 1 (g ≫ f) := by
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   refine ⟨MorphismProperty.comp_mem _ g f (syntomic_of_etale g) hf.1, fun y => ?_⟩
-  have : Etale (fiberMapOfComp g f ((g ≫ f) y)) :=
+  have : AlgebraicGeometry.Etale (fiberMapOfComp g f ((g ≫ f) y)) :=
     MorphismProperty.of_isPullback (isPullback_fiberMapOfComp g f ((g ≫ f) y)).flip inferInstance
   rw [topologicalKrullDimAt_eq_of_etale (fiberMapOfComp g f ((g ≫ f) y)) ((g ≫ f).asFiber y),
     fiberMapOfComp_asFiber g f y]
@@ -102,8 +104,8 @@ relative singular subscheme over the base passes from `f` to the composite: the 
 subscheme of the composite sits inside the pullback of that of `f` as a closed immersion, the
 pullback projects to the singular subscheme of `f` by a base change of `g`, and a closed
 immersion, an isomorphism and an étale morphism are all unramified. -/
-public theorem unramified_relativeSingular_comp_etale_of_comap_le {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ X) [Etale g]
+public theorem unramified_relativeSingular_comp_etale_of_comap_le {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ X) [AlgebraicGeometry.Etale g]
     (hf : Unramified ((relativeSingularIdeal f).subschemeι ≫ f))
     (hle : (relativeSingularIdeal f).comap g ≤ relativeSingularIdeal (g ≫ f)) :
     Unramified ((relativeSingularIdeal (g ≫ f)).subschemeι ≫ (g ≫ f)) := by
@@ -113,14 +115,14 @@ public theorem unramified_relativeSingular_comp_etale_of_comap_le {X Y S : Schem
       = pullback.snd g I.subschemeι ≫ I.subschemeι ≫ f := by
     rw [← Category.assoc, ← Category.assoc, pullback.condition]
   have key : J.subschemeι ≫ (g ≫ f) =
-      (Scheme.IdealSheafData.inclusion hle ≫ (I.comapIso g).hom ≫
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle ≫ (I.comapIso g).hom ≫
         pullback.snd g I.subschemeι) ≫ (I.subschemeι ≫ f) := by
-    rw [← Scheme.IdealSheafData.inclusion_subschemeι hle,
-      ← Scheme.IdealSheafData.comapIso_hom_fst I g]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι hle,
+      ← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I g]
     simp only [Category.assoc]
     rw [hcond]
   rw [key]
-  have h1 : Unramified (Scheme.IdealSheafData.inclusion hle) := by
+  have h1 : Unramified (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hle) := by
     rw [unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials]
     exact ⟨inferInstance, Scheme.Hom.isZero_relativeDifferentials_of_mono _⟩
   have h2 : Unramified ((I.comapIso g).hom) := unramified_of_etale _
@@ -133,10 +135,10 @@ of the relative singular subscheme of the second factor.** For `f : X ⟶ S` loc
 type and `g : Y ⟶ X` étale, the canonical map `g^* Ω_{X/S} ⟶ Ω_{Y/S}` is an isomorphism, the
 sheaves of relative differentials are quasi-coherent and of finite type, and Fitting ideal
 sheaves both commute with base change and are an isomorphism invariant. -/
-public theorem relativeSingularIdeal_comap_etale {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ X)
-    [LocallyOfFiniteType f] [Etale g] :
+public theorem relativeSingularIdeal_comap_etale {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Etale g] :
     (relativeSingularIdeal f).comap g = relativeSingularIdeal (g ≫ f) := by
-  have : LocallyOfFiniteType (g ≫ f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) :=
     MorphismProperty.comp_mem _ g f inferInstance inferInstance
   have hiso := Scheme.Hom.isIso_relativeDifferentialsMap_of_comp g f
   change (fittingIdeal (Scheme.Hom.relativeDifferentials f) 1).comap g =
@@ -149,11 +151,11 @@ public theorem relativeSingularIdeal_comap_etale {X Y S : Scheme.{u}} (f : X ⟶
 dimension one with an étale morphism again gives an at-worst-nodal morphism of relative
 dimension one. -/
 @[stacks 0C5C]
-public theorem isAtWorstNodalOfRelativeDimensionOne_comp_etale {X Y S : Scheme.{u}}
-    (f : X ⟶ S) (g : Y ⟶ X) [Etale g] (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
+public theorem isAtWorstNodalOfRelativeDimensionOne_comp_etale {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : Y ⟶ X) [AlgebraicGeometry.Etale g] (hf : IsAtWorstNodalOfRelativeDimensionOne f) :
     IsAtWorstNodalOfRelativeDimensionOne (g ≫ f) :=
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   ⟨syntomicOfRelativeDimension_one_comp_etale f g hf.1,
     unramified_relativeSingular_comp_etale_of_comap_le f g hf.2
       (le_of_eq (relativeSingularIdeal_comap_etale f g))⟩
@@ -161,3 +163,4 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_comp_etale {X Y S : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

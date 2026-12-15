@@ -38,6 +38,7 @@ The Čech case of Stacks 0DLA is
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -48,11 +49,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory complexesCategory
 
@@ -69,7 +71,7 @@ with the comparison over a smaller base
 `AlgebraicGeometry.Space.ComplexesSituation.smallerBaseDerivedComparison` and Stacks 0DIQ for
 Situation 0DIK given by
 `Space.DerivedExistenceSystem.exists_isPseudoCoherent_stageDerivedPullback_iso`. -/
-theorem SpecLimitTower.exists_restriction_proved {S : Scheme.{u}} {hS : B.Contains S}
+theorem SpecLimitTower.exists_restriction_proved {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {D : ComplexesSituation B S hS} {level : ℕ → SchemesOver D.Y}
     {transition : ∀ n, level n ⟶ level (n + 1)} (L : D.SpecLimitTower level transition)
     (K : ∀ n, derivedModules B S hS (D.space (level n)))
@@ -81,7 +83,7 @@ theorem SpecLimitTower.exists_restriction_proved {S : Scheme.{u}} {hS : B.Contai
       (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
       ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
         (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-        ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+        ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
             (ψ (n + 1)) =
           (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n :=
   L.exists_restriction_of_derivedExistence (smallerBaseDerivedComparison B S hS)
@@ -97,9 +99,9 @@ This is
 with Stacks 0DIQ given by
 `AlgebraicGeometry.Space.ComplexesSituation.SpecLimitTower.exists_restriction_proved`. -/
 theorem isAlgebraicStack_complexes_of_cechDescent
-    (h0DLA : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLA : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       D.CechDescent)
-    {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (complexesBasedCategory D) :=
   isAlgebraicStack_complexes_of_cechDescent_of_derivedExistence h0DLA
     (fun _ _ _ _ _ _ _ L K hK φ hφ => L.exists_restriction_proved K hK φ hφ) hS D
@@ -114,7 +116,7 @@ with Stacks 0DLA, Čech case, given by
 `AlgebraicGeometry.Space.ComplexesSituation.cechDescent_proved` and Stacks 0DIQ given by
 `AlgebraicGeometry.Space.ComplexesSituation.SpecLimitTower.exists_restriction_proved`. -/
 @[stacks 0DLN]
-theorem isAlgebraicStack_complexes_proved {S : Scheme.{u}} (hS : B.Contains S)
+theorem isAlgebraicStack_complexes_proved {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (D : ComplexesSituation B S hS) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (complexesBasedCategory D) :=
   isAlgebraicStack_complexes_of_cechDescent cechDescent_proved hS D
@@ -122,3 +124,4 @@ theorem isAlgebraicStack_complexes_proved {S : Scheme.{u}} (hS : B.Contains S)
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

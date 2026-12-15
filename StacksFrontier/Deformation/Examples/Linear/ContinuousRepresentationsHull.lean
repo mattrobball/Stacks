@@ -91,9 +91,10 @@ and `Deformation.finiteDimensional_artinianTangentSpace_of_essSurj` transports t
 * [Stacks Project, Tag 06JM](https://stacks.math.columbia.edu/tag/06JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Representation
+open _root_.CategoryTheory Representation
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -623,3 +624,4 @@ public theorem isProrepresentableULift_continuousIsomorphismClasses
 end Deformation.Examples.FiniteProjectiveRepresentation
 
 end
+end Stacks

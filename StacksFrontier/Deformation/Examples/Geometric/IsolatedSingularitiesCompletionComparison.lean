@@ -104,7 +104,8 @@ choice.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u w
 
@@ -958,3 +959,4 @@ public theorem nonempty_basedIso_adicCompletionFunctor_completionFunctors
       ((H i).functor.obj ((L i).functor.obj Y))).injective hval).trans hGY.symm)
 
 end Deformation.Examples
+end Stacks

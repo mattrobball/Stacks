@@ -23,15 +23,17 @@ four point properties of the ideal `J_U` and the Krull argument apply.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Local nonemptiness of subsingleton sheaves -/
 
@@ -173,9 +175,9 @@ noncomputable def chartLift (U : S.affineOpens) (V : BigFppfOver B S hS)
     (hV : Set.range V.hom.hom ⊆ ((U : S.Opens) : Set S)) : V ⟶ chartOf (hS := hS) U :=
   Over.homMk (U := V) (V := chartOf (hS := hS) U)
     (ObjectProperty.homMk (X := V.left) (Y := (chartOf (hS := hS) U).left)
-      (IsOpenImmersion.lift (ClosedImmersionData.chartToS U)
+      (AlgebraicGeometry.IsOpenImmersion.lift (ClosedImmersionData.chartToS U)
       V.hom.hom (range_subset_range_chartToS U V hV)))
-    (by apply ObjectProperty.hom_ext; exact IsOpenImmersion.lift_fac _ _ _)
+    (by apply ObjectProperty.hom_ext; exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 section Member
 
@@ -183,7 +185,7 @@ variable (V : BigFppfOver B S hS) (i : (BigFppfOver.affineSubordinateCover B S h
 
 /-- Each member of the affine subordinate cover of an object is affine. -/
 instance isAffine_affineSubordinateCover_X :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigFppfOver.affineSubordinateCover B S hS V).X i)) :=
   i.down.1.property
 
@@ -271,21 +273,21 @@ theorem subsingleton_completion (V : (BigFppfOver B S hS)ᵒᵖ) :
 
 /-- A good affine point over a chart lies in `X`. -/
 theorem nonempty_subspace_of_isGoodPoint (U : S.affineOpens) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
     (hg : c.IsGoodPoint h.Z V) : Nonempty (h.subspace.toFunctor.obj (Opposite.op V)) :=
   (h.nonempty_subspace_iff V).2 ((h.kills_iff U v).2 fun a ha =>
     RingHom.mem_ker.2 ((mem_intrinsicIdeal_iff c h.Z U a).1 ha V v hg))
 
 /-- An affine point of `X` over a chart kills `J_U`. -/
 theorem chartIdeal_le_ker_of_subspace (U : S.affineOpens) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U)
     (hx : Nonempty (h.subspace.toFunctor.obj (Opposite.op V))) :
     h.chartIdeal U ≤ RingHom.ker (FormalSpace.chartRing v) :=
   (h.chartIdeal_le_intrinsicIdeal U).trans ((h.kills_iff U v).1 ((h.nonempty_subspace_iff V).1 hx))
 
 /-- An affine point over a chart avoids `Z` exactly when it makes `I_U` the unit ideal. -/
 theorem range_subset_compl_iff (U : S.affineOpens) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (v : V ⟶ chartOf (hS := hS) U) :
     Set.range (Space.pointsMap B S hS (yoneda.obj V) (terminal.from (yoneda.obj V))) ⊆ h.Zᶜ ↔
       (h.zIdeal U).map (FormalSpace.chartRing v) = ⊤ := by
   rw [← FormalSpace.range_subset_compl_zeroLocusPoints_iff, h.zIdeal_spec U]
@@ -322,7 +324,7 @@ theorem nonempty_W_of_X' {V : BigFppfOver B S hS} (x : c.X'.obj (Opposite.op V))
 
 section SelfChart
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- An affine object `V` of the site as the chart `Spec Γ(V)`. -/
 noncomputable abbrev selfChart : BigFppfOver B S hS :=
@@ -340,12 +342,12 @@ noncomputable def selfChartHom : selfChart V ⟶ V :=
 `Γ(Spec Γ(V)) ≅ Γ(V)`. -/
 theorem selfChartHom_appTop (y : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :
     ((BigFppfOver.toScheme B S hS).map (selfChartHom V)).appTop y =
-      (Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).inv y := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)).inv y := by
   let X := (BigFppfOver.toScheme B S hS).obj V
   change X.isoSpec.inv.appTop y = _
-  have h1 : (Scheme.ΓSpecIso Γ(X, ⊤)).hom ≫ X.isoSpec.inv.appTop = 𝟙 _ := by
-    rw [← Scheme.toSpecΓ_appTop, ← Scheme.Hom.comp_appTop,
-      show X.isoSpec.inv ≫ X.toSpecΓ = 𝟙 _ from X.isoSpec.inv_hom_id, Scheme.Hom.id_appTop]
+  have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, ⊤)).hom ≫ X.isoSpec.inv.appTop = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      show X.isoSpec.inv ≫ X.toSpecΓ = 𝟙 _ from X.isoSpec.inv_hom_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
   rw [(Iso.hom_comp_eq_id _).1 h1]
 
 /-- The chart ring map of `t ≫ selfChartHom V ≫ v` is the composite of those of `v` and `t`. -/
@@ -353,7 +355,7 @@ theorem chartRing_comp_selfChartHom {U : S.affineOpens} (v : V ⟶ chartOf (hS :
     {V' : BigFppfOver B S hS} (t : V' ⟶ selfChart V) (a : Γ(S, U)) :
     FormalSpace.chartRing (t ≫ selfChartHom V ≫ v) a =
       FormalSpace.chartRing t (FormalSpace.chartRing v a) := by
-  rw [← Category.assoc, FormalSpace.chartRing_comp, Functor.map_comp, Scheme.Hom.comp_appTop,
+  rw [← Category.assoc, FormalSpace.chartRing_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply, selfChartHom_appTop]
   rfl
 
@@ -366,7 +368,7 @@ every good point over `Spec Γ(V)` — the localizations at elements of `I_U` ar
 the quotients by powers of `I_U` are points of `X'_{/T'}` hence of `W` through `g` — so it
 vanishes by the Krull argument. -/
 theorem nonempty_subspace_of_isAffine_of_X' (U : S.affineOpens) (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     (v : V ⟶ chartOf (hS := hS) U) (x : c.X'.obj (Opposite.op V)) :
     Nonempty (h.subspace.toFunctor.obj (Opposite.op V)) := by
@@ -415,16 +417,16 @@ theorem range_le_subspace : Subfunctor.range (terminal.from c.X') ≤ h.subspace
   have hUa : Nonempty (h.subspace.toFunctor.obj (Opposite.op Ua)) := by
     refine nonempty_of_affineSubordinateCover h.isSheaf_subspace h.subsingleton_subspace Ua
       fun i => ?_
-    have : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
         ((BigFppfOver.affineSubordinateCover B S hS Ua).f i)) :=
-      inferInstanceAs (IsOpenImmersion (i.down.1.val.ι))
+      inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.val.ι))
     have : _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
         ((BigFppfOver.affineSubordinateCover B S hS Ua).X i)) :=
-      isLocallyNoetherian_of_isOpenImmersion
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion
         ((BigFppfOver.toScheme B S hS).map ((BigFppfOver.affineSubordinateCover B S hS Ua).f i))
     have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj
         ((BigFppfOver.affineSubordinateCover B S hS Ua).X i), ⊤) :=
-      IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
     exact h.nonempty_subspace_of_isAffine_of_X' _ _ (memberChart Ua i)
       (c.X'.map ((BigFppfOver.affineSubordinateCover B S hS Ua).f i).op (yonedaEquiv fa))
   rintro ⟨V⟩ s ⟨x, rfl⟩
@@ -511,3 +513,4 @@ theorem nonempty_hom_completion_W :
 end ClosedImmersionData
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

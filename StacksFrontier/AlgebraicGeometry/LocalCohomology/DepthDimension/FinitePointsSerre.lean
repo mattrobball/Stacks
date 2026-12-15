@@ -56,16 +56,18 @@ for each affine open `U` is used, so the comparison isomorphism in the definitio
 * [Stacks Project, Tag 0EHS](https://stacks.math.columbia.edu/tag/0EHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Transport of depth and support dimension to an affine open -/
 
@@ -73,8 +75,8 @@ variable {X : Scheme.{u}}
 of an affine open `U`, the germ map identifies the stalk `F_x` with the localization of
 `Γ(F, U)` at the prime of `x`, semilinearly over the canonical isomorphism of the two local
 rings; so the depth and the dimension of the support of `F_x` are those of that localization. -/
-private lemma depth_and_supportDim_stalk_eq_localization [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsFiniteType] {U : X.Opens} (hU : IsAffineOpen U) {x : X}
+private lemma depth_and_supportDim_stalk_eq_localization [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [F.IsQuasicoherent] [F.IsFiniteType] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X}
     (hx : x ∈ U) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (F.presheaf.stalk x) =
@@ -146,10 +148,10 @@ private lemma depth_and_supportDim_stalk_eq_localization [IsLocallyNoetherian X]
 complex on `X` provides a dualizing complex over `Γ(X, U)`, Serre's condition for `F` gives
 Serre's condition for `Γ(F, U)`, and the affine statement
 `Module.finite_setOf_depth_eq_and_lt_supportDim_localization` applies. -/
-private lemma finite_setOf_depth_eq_and_lt_supportDim_inter_affine [IsLocallyNoetherian X]
+private lemma finite_setOf_depth_eq_and_lt_supportDim_inter_affine [AlgebraicGeometry.IsLocallyNoetherian X]
     [HasDerivedCategory.{w} X.Modules] {K : DerivedCategory X.Modules}
-    (hK : Stacks.Duality.IsDualizingComplex K) (F : X.Modules) [F.IsCoherent] (k : ℕ)
-    (hF : SheafHasPropertySk X F k) (U : X.Opens) (hU : IsAffineOpen U) :
+    (hK : Stacks.Duality.IsDualizingComplex K) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℕ)
+    (hF : SheafHasPropertySk X F k) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ({x : X |
         Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
             (F.presheaf.stalk x) = (k : ℕ∞) ∧
@@ -157,7 +159,7 @@ private lemma finite_setOf_depth_eq_and_lt_supportDim_inter_affine [IsLocallyNoe
       (U : Set X)).Finite := by
   obtain ⟨_, _⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
-  have hnoeth : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have hnoeth : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hfinM : Module.Finite Γ(X, U) Γ(F, U) := moduleFinite_sections_on_affine F U hU
   obtain ⟨ω, hω, -⟩ := hK U hU
   have hring := Module.finite_setOf_depth_eq_and_lt_supportDim_localization ω hω k Γ(F, U)
@@ -180,9 +182,9 @@ condition `(Sₖ)`, then there are only finitely many points `x ∈ X` with
 
 `depth(F_x) = k` and `dim Supp(F_x) > k`. -/
 @[stacks 0ECN]
-public theorem finite_setOf_depth_eq_and_lt_supportDim (X : Scheme.{u}) [IsNoetherian X]
+public theorem finite_setOf_depth_eq_and_lt_supportDim (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     [HasDerivedCategory.{w} X.Modules] {K : DerivedCategory X.Modules}
-    (hK : Stacks.Duality.IsDualizingComplex K) (F : X.Modules) [F.IsCoherent] (k : ℕ)
+    (hK : Stacks.Duality.IsDualizingComplex K) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (k : ℕ)
     (hF : SheafHasPropertySk X F k) :
     {x : X |
         Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -210,3 +212,4 @@ public theorem finite_setOf_depth_eq_and_lt_supportDim (X : Scheme.{u}) [IsNoeth
 end AlgebraicGeometry
 
 end
+end Stacks

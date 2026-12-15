@@ -89,13 +89,13 @@ the `@[stacks 0DKS]` registration of both assertions together.
 * [Stacks Project, Tag 09J9](https://stacks.math.columbia.edu/tag/09J9)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -166,14 +166,14 @@ theorem flat_restrictScalarsStalkRingHom_over (Φ : J.Point.{w}) {V : C} (ξ : �
   let i : ∀ O : Sheaf J CommRingCat.{w},
       ((Φ.over ξ).presheafFiber (A := CommRingCat.{w})).obj (O.over V).obj ≅
         (Φ.presheafFiber (A := CommRingCat.{w})).obj O.obj := fun O =>
-    (GrothendieckTopology.Point.presheafFiberOverIso Φ ξ CommRingCat.{w}).app O.obj
+    (CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Φ ξ CommRingCat.{w}).app O.obj
   have hgerm : ∀ (O : Sheaf J CommRingCat.{w}) (W : Over V) (y : (Φ.over ξ).fiber.obj W)
       (a : (Stacks.SheafOfModules.Tensor.ringSheaf (O.over V)).obj.obj (op W)),
       (i O).hom.hom
           (Stacks.ringStalkGerm (Φ.over ξ) (O.over V) W y a) =
         Stacks.ringStalkGerm Φ O W.left y.val a := fun O W y a =>
     ConcreteCategory.congr_hom
-      (_root_.AlgebraicGeometry.presheafFiberOverIso_hom_toPresheafFiber Φ ξ CommRingCat.{w}
+      (presheafFiberOverIso_hom_toPresheafFiber Φ ξ CommRingCat.{w}
         O.obj W y) a
   have key : (i O₂).hom.hom.comp (Stacks.restrictScalarsStalkRingHom (Φ.over ξ) ψ') =
       (Stacks.restrictScalarsStalkRingHom Φ ψ).comp (i O₁).hom.hom := by
@@ -216,22 +216,22 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **The map of stalks of `f⁻¹𝒪_Y ⟶ 𝒪_X` at a geometric point of a flat morphism is flat.**
 By Stacks 08EW and 04NG flatness of `f` is flatness of its maps on étale local rings, which are
 the fibres of the inverse-image structure map at the geometric points. -/
-theorem flat_inverseImageStalkRingHom (hflat : IsFlat B S hS f.hom)
-    (x : GeometricPoint B S hS X.obj) :
-    (inverseImageStalkRingHom B S hS f x).Flat := by
-  have he : inverseImageStalkRingHom B S hS f x =
-      ((etaleSitePoint B S hS X.obj x X.property).presheafFiber.map
-        (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom :=
-    RingHom.ext (inverseImageStalkRingHom_eq_sheafFiber_map B S hS f x)
+theorem _root_.Stacks.AlgebraicGeometry.Space.flat_inverseImageStalkRingHom (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x).Flat := by
+  have he : Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom B S hS f x =
+      ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber.map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom :=
+    RingHom.ext (Stacks.AlgebraicGeometry.Space.inverseImageStalkRingHom_eq_sheafFiber_map B S hS f x)
   rw [he]
-  exact etaleLocalRingMap_flat_iff_stalkRingMap_flat.1
-    ((isFlat_iff_forall_etaleLocalRingMap_flat B S hS f).1 hflat x)
+  exact Stacks.AlgebraicGeometry.Space.etaleLocalRingMap_flat_iff_stalkRingMap_flat.1
+    ((Stacks.AlgebraicGeometry.Space.isFlat_iff_forall_etaleLocalRingMap_flat B S hS f).1 hflat x)
 
 /-- **Over a flat morphism, restriction of scalars along `f⁻¹𝒪_Y ⟶ 𝒪_X` preserves flatness on
 every slice of the small étale site.** Flatness of a sheaf of modules is a condition on its
@@ -239,61 +239,61 @@ stalks at a conservative family of points, by Stacks 05VC; the localizations of 
 points are such a family on a slice, and there the map of stalks is the map of stalks of
 `f⁻¹𝒪_Y ⟶ 𝒪_X` at the geometric point, which is flat. The flat module over the étale local ring
 of `X` is then flat over that of `Y`, flatness being transitive. -/
-theorem isFlat_restrictScalars_over (hflat : IsFlat B S hS f.hom)
-    (V : (inverseImageRingedSite B S hS f).C)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFlat_restrictScalars_over (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom)
+    (V : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C)
     (ψ' : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (inverseImageRingedSite B S hS f).O).over V ⟶
+        (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O).over V ⟶
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).over V)
-    (hψ' : ψ' = ((smallEtaleRingedSite B S hS X.obj X.property).J.overPullback RingCat.{u} V).map
-      (inverseImageStructureMap B S hS f))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).over V)
+    (hψ' : ψ' = ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.overPullback RingCat.{u} V).map
+      (Stacks.AlgebraicGeometry.Space.inverseImageStructureMap B S hS f))
     (N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O).over V))
-    (hN : AlgebraicGeometry.SheafOfModules.IsFlat
-      (O := (smallEtaleRingedSite B S hS X.obj X.property).O.over V) N) :
-    AlgebraicGeometry.SheafOfModules.IsFlat
-      (O := (inverseImageRingedSite B S hS f).O.over V)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).over V))
+    (hN : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
+      (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.over V) N) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
+      (O := (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O.over V)
       ((SheafOfModules.restrictScalars ψ').obj N) :=
   Stacks.RestrictScalarsFlat.isFlat_restrictScalars
-    (O₁ := (inverseImageRingedSite B S hS f).O.over V)
-    (O₂ := (smallEtaleRingedSite B S hS X.obj X.property).O.over V) ψ'
-    (fun ζ : Σ x : GeometricPoint B S hS X.obj,
-        (etaleSitePoint B S hS X.obj x X.property).fiber.obj V =>
-      (etaleSitePoint B S hS X.obj ζ.1 X.property).over ζ.2)
-    (isConservativeFamilyOfPoints_etaleSitePointOver B S hS X.property V)
+    (O₁ := (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O.over V)
+    (O₂ := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O.over V) ψ'
+    (fun ζ : Σ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj,
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).fiber.obj V =>
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj ζ.1 X.property).over ζ.2)
+    (Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_etaleSitePointOver B S hS X.property V)
     (fun ζ => Stacks.RestrictScalarsFlat.flat_restrictScalarsStalkRingHom_over
-      (inverseImageStructureMap B S hS f) _ ζ.2 ψ' hψ'
-      (flat_inverseImageStalkRingHom B S hS f hflat ζ.1))
+      (Stacks.AlgebraicGeometry.Space.inverseImageStructureMap B S hS f) _ ζ.2 ψ' hψ'
+      (Stacks.AlgebraicGeometry.Space.flat_inverseImageStalkRingHom B S hS f hflat ζ.1))
     N hN
 
-variable [HasDerivedCategory.{d} (Modules.{u, u} B S hS X.obj X.property)]
-    [HasDerivedCategory.{e} (RingedSite.Modules.{u + 1, u, u} (inverseImageRingedSite B S hS f))]
+variable [HasDerivedCategory.{d} (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)]
+    [HasDerivedCategory.{e} (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f))]
 
-attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
-  RingedSite.sliceRestrictionPreservesFiniteLimits
-  RingedSite.sliceRestrictionPreservesFiniteColimits
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasSheafify Stacks.AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits
+  Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits
 
 variable
-    [∀ U : (inverseImageRingedSite B S hS f).C,
+    [∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       HasDerivedCategory.{e}
-        (RingedSite.Modules.{u + 1, u, u} ((inverseImageRingedSite B S hS f).over U))]
+        (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U))]
 
-attribute [local instance] RingedSite.sliceHasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.sliceHasDerivedCategory
   Stacks.SheafOfModules.DerivedTensorProduct.sliceDerived
 
 variable
-    [∀ U : (inverseImageRingedSite B S hS f).C,
+    [∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        ((inverseImageRingedSite B S hS f).over U).O).Additive]
-    [∀ (U : (inverseImageRingedSite B S hS f).C) M,
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U).O).Additive]
+    [∀ (U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C) M,
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        ((inverseImageRingedSite B S hS f).over U).O).obj M).Additive]
-    [∀ (U : (inverseImageRingedSite B S hS f).C)
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U).O).obj M).Additive]
+    [∀ (U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C)
         (K L : CochainComplex
-          (RingedSite.Modules.{u + 1, u, u} ((inverseImageRingedSite B S hS f).over U)) ℤ),
+          (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U)) ℤ),
       HomologicalComplex.HasMapBifunctor K L
         (Stacks.SheafOfModules.Tensor.sheafTensor
-          ((inverseImageRingedSite B S hS f).over U).O) (ComplexShape.up ℤ)]
+          ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U).O) (ComplexShape.up ℤ)]
 
 attribute [local instance] Stacks.SheafOfModules.DerivedTensorProduct.sliceTensorAdditive
   Stacks.SheafOfModules.DerivedTensorProduct.sliceTensorObjAdditive
@@ -311,16 +311,16 @@ perfect complex is bounded and its terms are direct summands of finite free modu
 and flatness survives the restriction of scalars to `f⁻¹𝒪_Y|_V` because `f` is flat. So `E|_V`,
 read over `f⁻¹𝒪_Y|_V`, is represented by a bounded complex of flat modules, which bounds its Tor
 amplitude by Stacks 08G1. -/
-theorem isPerfectRelativeTo_of_isPerfect
-    (hflat : IsFlat B S hS f.hom)
-    (hlfp : IsLocallyOfFinitePresentation B S hS f.hom)
-    (T : ∀ U : (inverseImageRingedSite B S hS f).C,
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPerfectRelativeTo_of_isPerfect
+    (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom)
+    (hlfp : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom)
+    (T : ∀ U : (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).C,
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, e}
-        ((inverseImageRingedSite B S hS f).over U))
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E) :
-    IsPerfectRelativeTo B S hS f hflat hlfp T E := by
-  refine ⟨RingedSite.isPseudoCoherent_of_isPerfect_general _ hE, ?_⟩
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U))
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E) :
+    Stacks.AlgebraicGeometry.Space.IsPerfectRelativeTo B S hS f hflat hlfp T E := by
+  refine ⟨Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherent_of_isPerfect_general _ hE, ?_⟩
   obtain ⟨K, hK, ⟨eK⟩⟩ := hE
   intro U
   obtain ⟨Sv, hSv, hmodels⟩ := hK U
@@ -328,11 +328,11 @@ theorem isPerfectRelativeTo_of_isPerfect
   obtain ⟨P, hP, q, hq⟩ := hmodels g hg
   have := hq
   let ψ' : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (inverseImageRingedSite B S hS f).O).over V ⟶
+        (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O).over V ⟶
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).over V :=
-    ((smallEtaleRingedSite B S hS X.obj X.property).J.overPullback RingCat.{u} V).map
-      (inverseImageStructureMap B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).over V :=
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J.overPullback RingCat.{u} V).map
+      (Stacks.AlgebraicGeometry.Space.inverseImageStructureMap B S hS f)
   let rs := SheafOfModules.restrictScalars.{u} ψ'
   have hrsA : rs.Additive := inferInstanceAs
     (SheafOfModules.restrictScalars.{u} ψ').Additive
@@ -342,22 +342,22 @@ theorem isPerfectRelativeTo_of_isPerfect
     (Limits.PreservesFiniteColimits (SheafOfModules.restrictScalars.{u} ψ'))
   let : Limits.PreservesFiniteLimits
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
-        (inverseImageRingedSite B S hS f).O) V) :=
-    RingedSite.sliceRestrictionPreservesFiniteLimits (inverseImageRingedSite B S hS f) V
+        (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O) V) :=
+    Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f) V
   let : Limits.PreservesFiniteColimits
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
-        (inverseImageRingedSite B S hS f).O) V) :=
-    RingedSite.sliceRestrictionPreservesFiniteColimits (inverseImageRingedSite B S hS f) V
+        (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O) V) :=
+    Stacks.AlgebraicGeometry.RingedSite.sliceRestrictionPreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f) V
   let : HasDerivedCategory.{e} (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
-        (inverseImageRingedSite B S hS f).O).over V)) :=
+        (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O).over V)) :=
     inferInstanceAs (HasDerivedCategory.{e}
-      (RingedSite.Modules.{u + 1, u, u} ((inverseImageRingedSite B S hS f).over V)))
+      (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over V)))
   let : HasDerivedCategory.{e} (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        ((inverseImageRingedSite B S hS f).O.over V))) :=
+        ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O.over V))) :=
     inferInstanceAs (HasDerivedCategory.{e}
-      (RingedSite.Modules.{u + 1, u, u} ((inverseImageRingedSite B S hS f).over V)))
+      (Stacks.AlgebraicGeometry.RingedSite.Modules.{u + 1, u, u} ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over V)))
   obtain ⟨b, hb⟩ := hP.bounded.bddAbove
   obtain ⟨a, ha⟩ := hP.bounded.bddBelow
   have hzeroP : ∀ i : ℤ, i ∉ Set.Icc a b → IsZero (P.X i) := by
@@ -373,33 +373,33 @@ theorem isPerfectRelativeTo_of_isPerfect
     exact hqi
   refine ⟨a, b, Stacks.SheafOfModules.DerivedTensorProduct.hasTorAmplitude_of_flatRepresentative
     (T V) _ a b ((rs.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
-    (fun i => isFlat_restrictScalars_over B S hS f hflat V ψ' rfl (P.X i)
+    (fun i => Stacks.AlgebraicGeometry.Space.isFlat_restrictScalars_over B S hS f hflat V ψ' rfl (P.X i)
       (Stacks.SheafOfModules.isFlat_X_of_isStrictlyPerfect_general
-        (Y := (smallEtaleRingedSite B S hS X.obj X.property).over V) hP i))
+        (Y := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).over V) hP i))
     (fun i hi => rs.map_isZero (hzeroP i hi)) ?_⟩
   refine (@asIso _ _ _ _ _ hqQ) ≪≫ ?_
   refine ((SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
-      (inverseImageRingedSite B S hS f).O) V).mapDerivedCategoryFactors.app
-    (((scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm ≪≫ ?_
+      (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O) V).mapDerivedCategoryFactors.app
+    (((Stacks.AlgebraicGeometry.Space.scalarRestriction B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)).symm ≪≫ ?_
   exact (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
-      (inverseImageRingedSite B S hS f).O) V).mapDerivedCategory.mapIso
-    (((derivedScalarRestrictionFactors B S hS f).app K).symm ≪≫
-      (derivedScalarRestriction B S hS f).mapIso eK)
+      (Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).O) V).mapDerivedCategory.mapIso
+    (((Stacks.AlgebraicGeometry.Space.derivedScalarRestrictionFactors B S hS f).app K).symm ≪≫
+      (Stacks.AlgebraicGeometry.Space.derivedScalarRestriction B S hS f).mapIso eK)
 
 /-- **Stacks 0DKS, the first assertion, in the vocabulary of Stacks 0DKN.** A perfect object of
 `D(𝒪_X)` is perfect relative to `Y`, relative perfectness being measured as
 `AlgebraicGeometry.Space.IsRelativelyPerfect` does it, against the derived tensor products of
 Stacks 06YU on the slices. -/
-theorem isRelativelyPerfect_of_isPerfect
-    (hflat : IsFlat B S hS f.hom)
-    (hlfp : IsLocallyOfFinitePresentation B S hS f.hom)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E) :
-    IsRelativelyPerfect B S hS f hflat hlfp E :=
-  (isRelativelyPerfect_iff_isPerfectRelativeTo B S hS f hflat hlfp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isRelativelyPerfect_of_isPerfect
+    (hflat : Stacks.AlgebraicGeometry.Space.IsFlat B S hS f.hom)
+    (hlfp : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E) :
+    Stacks.AlgebraicGeometry.Space.IsRelativelyPerfect B S hS f hflat hlfp E :=
+  (Stacks.AlgebraicGeometry.Space.isRelativelyPerfect_iff_isPerfectRelativeTo B S hS f hflat hlfp
     (fun U => Stacks.SheafOfModules.canonicalDerivedTensorProduct
-      ((inverseImageRingedSite B S hS f).over U)) E).2
-    (isPerfectRelativeTo_of_isPerfect B S hS f hflat hlfp _ E hE)
+      ((Stacks.AlgebraicGeometry.Space.inverseImageRingedSite B S hS f).over U)) E).2
+    (Stacks.AlgebraicGeometry.Space.isPerfectRelativeTo_of_isPerfect B S hS f hflat hlfp _ E hE)
 
 end AlgebraicGeometry.Space
 

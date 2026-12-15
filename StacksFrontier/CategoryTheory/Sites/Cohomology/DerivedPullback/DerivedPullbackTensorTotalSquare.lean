@@ -162,7 +162,7 @@ end Bookkeeping
 
 section TensorComplexMap
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u})
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
@@ -191,12 +191,12 @@ section Comparison
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -218,7 +218,7 @@ def pullbackComparisonQ
           ((pullbackComplex f).obj K))
 
 /-- On a K-flat complex with flat terms the comparison is the isomorphism of Stacks 06YY. -/
-lemma flatPullbackIso_hom_eq_pullbackComparisonQ (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma flatPullbackIso_hom_eq_pullbackComparisonQ (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) K)
@@ -266,7 +266,7 @@ section Square
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -281,11 +281,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **The comparison `f^*Tot(K ⊗_{O'} M) ≅ Tot(f^*K ⊗_O f^*M)` of Stacks 03EL**, with its
 source and target written as values of the total tensor complex functor. -/

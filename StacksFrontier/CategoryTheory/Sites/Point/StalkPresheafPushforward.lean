@@ -44,7 +44,8 @@ Tags covered: 0F4F.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -75,3 +76,4 @@ theorem presheafPushforward_stalk_iso (u : C ⥤ D) (v : D ⥤ Type u) :
   ⟨presheafPushforwardStalkIso u v⟩
 
 end CategoryTheory.Stalk
+end Stacks

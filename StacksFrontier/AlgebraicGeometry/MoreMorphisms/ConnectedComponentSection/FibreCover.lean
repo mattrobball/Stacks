@@ -38,13 +38,15 @@ fibre of a finite type morphism is a Noetherian, hence locally connected, space.
 * [Stacks Project, Tag 055N](https://stacks.math.columbia.edu/tag/055N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A generic point of the whole space lies in every nonempty open subset. -/
 @[ega "0 2.1.4" "partial"]
@@ -66,17 +68,17 @@ namespace ConnectedAlongSection
 /-- For a finite type morphism the selected connected component of a fibre is open and closed,
 because the fibre is a Noetherian and hence locally connected space. -/
 theorem isClopen_fiberComponent (D : ConnectedAlongSection.{u})
-    [LocallyOfFiniteType D.f] [QuasiCompact D.f] (η : D.Y) :
+    [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] (η : D.Y) :
     IsClopen (D.fiberComponent η) := by
-  have : LocallyOfFiniteType (D.f.fiberToSpecResidueField η) := by
-    change LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType (D.f.fiberToSpecResidueField η) := by
+    change AlgebraicGeometry.LocallyOfFiniteType
       (CategoryTheory.Limits.pullback.snd D.f (D.Y.fromSpecResidueField η))
     infer_instance
-  have : IsLocallyNoetherian (D.f.fiber η) :=
-    LocallyOfFiniteType.isLocallyNoetherian (D.f.fiberToSpecResidueField η)
-  have : IsNoetherian (D.f.fiber η) := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian (D.f.fiber η) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (D.f.fiberToSpecResidueField η)
+  have : AlgebraicGeometry.IsNoetherian (D.f.fiber η) := {}
   have : LocallyConnectedSpace (D.f.fiber η) :=
-    IsLocallyNoetherianSpace.locallyConnectedSpace _ (isLocallyNoetherianSpace_of_noetherianSpace _)
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace.locallyConnectedSpace _ (isLocallyNoetherianSpace_of_noetherianSpace _)
   exact ⟨isClosed_connectedComponent, isOpen_connectedComponent⟩
 
 end ConnectedAlongSection
@@ -84,15 +86,15 @@ end ConnectedAlongSection
 /-- Two closed subsets of the source whose traces on the generic fibre are disjoint have
 disjoint traces on every fibre over some open neighbourhood of the generic point. -/
 theorem exists_open_fibers_disjoint_of_generic_disjoint
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (A B : Set X) (hA : IsClosed A) (hB : IsClosed B)
     (hηdisj : Disjoint ((f.fiberι η) ⁻¹' A) ((f.fiberι η) ⁻¹' B)) :
     ∃ V : Y.Opens, η ∈ V ∧ ∀ y ∈ V,
       Disjoint ((f.fiberι y) ⁻¹' A) ((f.fiberι y) ⁻¹' B) := by
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨A ∩ B, hA.inter hB⟩
   let g : I.subscheme ⟶ Y := I.subschemeι ≫ f
-  have : QuasiCompact g := quasiCompact_comp I.subschemeι f
+  have : AlgebraicGeometry.QuasiCompact g := AlgebraicGeometry.quasiCompact_comp I.subschemeι f
   have : PreirreducibleSpace Y := ⟨by simpa using hη.isIrreducible.isPreirreducible⟩
   have : IrreducibleSpace Y := ⟨⟨η⟩⟩
   have hηgp : η ∈ genericPoints Y := by
@@ -105,13 +107,13 @@ theorem exists_open_fibers_disjoint_of_generic_disjoint
     let z : f.fiber η := (f.fiberHomeo η).symm ⟨I.subschemeι t, hxt⟩
     have hz : f.fiberι η z = I.subschemeι t := by simp [z]
     have hrange : I.subschemeι t ∈ Set.range I.subschemeι := ⟨t, rfl⟩
-    rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal] at hrange
+    rw [I.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hrange
     exact Set.disjoint_left.mp hηdisj (show f.fiberι η z ∈ A from hz ▸ hrange.1)
       (show f.fiberι η z ∈ B from hz ▸ hrange.2)
   obtain ⟨V, hηV, hpre⟩ := exists_open_nhds_disjoint_range_of_quasiCompact g η hηgp hηg
   refine ⟨V, hηV, fun y hy => Set.disjoint_left.mpr fun z hzA hzB => ?_⟩
   obtain ⟨t, ht⟩ : f.fiberι y z ∈ Set.range I.subschemeι := by
-    rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [I.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact ⟨hzA, hzB⟩
   have htg : g t = y := (congrArg f ht).trans (by simpa using (f.fiberHomeo y z).property)
   have htV : t ∈ g ⁻¹ᵁ V := show g t ∈ V from htg ▸ hy
@@ -121,8 +123,8 @@ theorem exists_open_fibers_disjoint_of_generic_disjoint
 neighbourhood of the generic point, the closures in `X` of the two pieces both cover and
 separate every fibre. -/
 theorem exists_open_fibers_covered_and_disjoint_by_closures
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (A B : Set (f.fiber η)) (hA : IsClosed A) (hB : IsClosed B)
     (hcover : ∀ x, x ∈ A ∨ x ∈ B) (hdisj : Disjoint A B) :
@@ -157,3 +159,4 @@ theorem exists_open_fibers_covered_and_disjoint_by_closures
 end AlgebraicGeometry
 
 end
+end Stacks

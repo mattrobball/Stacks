@@ -61,11 +61,11 @@ in `StacksFrontier.AlgebraicGeometry.Different.TheDifferent.GorensteinInvertible
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  PresheafOfModules.presheaf structureSheafRing Scheme.Modules
+  PresheafOfModules.presheaf Stacks.structureSheafRing Scheme.Modules
 
 universe u
 
@@ -82,7 +82,7 @@ private theorem isInvertible_of_forall_exists_module_invertible {Y : Scheme.{u}}
       (structureSheafRing Y.toRingedSpace).property L := by
   refine (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr ?_
   refine Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one Y L ?_
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mp ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mp ?_
   refine Stacks.Modules.isFiniteLocallyFreeOfRank_of_module_affineOpens L 1 fun y ↦ ?_
   obtain ⟨V, hyV, _⟩ := h y
   exact ⟨V, hyV, Module.isFiniteLocallyFreeOfRank_one_of_invertible⟩
@@ -105,15 +105,15 @@ theorem isInvertible_iff_forall_module_invertible {Y : Scheme.{u}} (L : Y.Module
     have hAG : AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj
         Y.ringCatSheaf.property L :=
       (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mp h
-    have hrank : Scheme.Modules.IsFiniteLocallyFreeOfRank L 1 :=
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mpr
+    have hrank : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank L 1 :=
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff L 1).mpr
         (Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible Y L hAG)
     have : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
     refine Module.invertible_of_isFiniteLocallyFreeOfRank_one ?_
-    refine (_root_.tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, V.val) Γ(L, V.val) 1).mp ?_
-    exact Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
+    refine (tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, V.val) Γ(L, V.val) 1).mp ?_
+    exact AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
       (Stacks.Modules.tildeIsoRestrictFromSpec L V.property).symm
-      (Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict V.property.fromSpec hrank)
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict V.property.fromSpec hrank)
   · intro h
     refine isInvertible_of_forall_exists_module_invertible L fun y ↦ ?_
     obtain ⟨V, hyV⟩ := Stacks.Divisors.exists_affineOpens_mem y
@@ -280,7 +280,7 @@ variable {X X' Y : Scheme.{u}} (f : Y ⟶ X) (g : X' ⟶ X)
 
 variable {R R' : Scheme.{u}} (ω : RelativeDualizingModuleData f) (τ : RelativeTraceSection ω)
   (ω' : RelativeDualizingModuleData (pullback.snd f g)) (τ' : RelativeTraceSection ω')
-  (i : R ⟶ Y) (i' : R' ⟶ pullback f g) [IsClosedImmersion i] [IsClosedImmersion i']
+  (i : R ⟶ Y) (i' : R' ⟶ Limits.pullback f g) [IsClosedImmersion i] [IsClosedImmersion i']
 
 /-- **The different commutes with base change.** Formation of the closed subscheme `R ⊆ Y` cut
 out by the different commutes with base change along an arbitrary morphism `g : X' ⟶ X`: the

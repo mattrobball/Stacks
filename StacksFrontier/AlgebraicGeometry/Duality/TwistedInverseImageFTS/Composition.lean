@@ -49,7 +49,7 @@ pullbacks along `U ⟶ X ⟶ X̄` composing.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,8 +64,8 @@ variable {T : Scheme.{u}} {X : Over T}
 /-- A compactification `X ⟶ X̄` of `X` over `T` restricts along an open immersion `i : U ⟶ X`
 to a compactification of `U` over `T`: `U ⟶ X ⟶ X̄` is an open immersion and `X̄` is still
 proper over `T`. -/
-def precompOpen (c : CompactificationOf X) {U : Scheme.{u}} (i : U ⟶ X.left)
-    [IsOpenImmersion i] : CompactificationOf (Over.mk (i ≫ X.hom)) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.precompOpen (c : Stacks.AlgebraicGeometry.CompactificationOf X) {U : Scheme.{u}} (i : U ⟶ X.left)
+    [IsOpenImmersion i] : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (i ≫ X.hom)) :=
   ⟨StructuredArrow.mk (Y := c.obj.right)
       (Over.homMk (i ≫ c.immersion) (by
         simp only [Over.mk_left, Over.mk_hom, Functor.id_obj, Category.assoc]
@@ -73,21 +73,21 @@ def precompOpen (c : CompactificationOf X) {U : Scheme.{u}} (i : U ⟶ X.left)
         exact Over.w c.obj.hom)),
     ⟨(inferInstance : IsOpenImmersion (i ≫ c.immersion)), (inferInstance : IsProper c.toBase)⟩⟩
 
-variable (c : CompactificationOf X) {U : Scheme.{u}} (i : U ⟶ X.left) [IsOpenImmersion i]
+variable (c : Stacks.AlgebraicGeometry.CompactificationOf X) {U : Scheme.{u}} (i : U ⟶ X.left) [IsOpenImmersion i]
 
 /-- The space of `c.precompOpen i` is the space `X̄` of `c`. -/
 @[simp]
-theorem precompOpen_space : (c.precompOpen i).space = c.space :=
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.precompOpen_space : (c.precompOpen i).space = c.space :=
   rfl
 
 /-- The open immersion of `c.precompOpen i` is the composite `U ⟶ X ⟶ X̄`. -/
 @[simp]
-theorem precompOpen_immersion : (c.precompOpen i).immersion = i ≫ c.immersion :=
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.precompOpen_immersion : (c.precompOpen i).immersion = i ≫ c.immersion :=
   rfl
 
 /-- The proper morphism `X̄ ⟶ T` of `c.precompOpen i` is that of `c`. -/
 @[simp]
-theorem precompOpen_toBase : (c.precompOpen i).toBase = c.toBase :=
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.precompOpen_toBase : (c.precompOpen i).toBase = c.toBase :=
   rfl
 
 end AlgebraicGeometry.CompactificationOf
@@ -115,9 +115,9 @@ def quasiCoherentDerivedPullbackCongr {X Y : Scheme.{u}} {h₁ h₂ : X ⟶ Y} (
       subst e
       exact ObjectProperty.hom_ext _ ((Category.comp_id _).trans (Category.id_comp _).symm))
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {U X Y : FTS S}
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {U X Y : AlgebraicGeometry.FTS S}
   (j : U ⟶ X) [IsOpenImmersion j.left] (f : X ⟶ Y)
-  (c : CompactificationOf (Over.mk f.left))
+  (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **The upper shriek of `j ≫ f` for an open immersion `j`, at the restricted
 compactification.** For `j : U ⟶ X` a morphism of `FTS S` whose underlying morphism is an open
@@ -152,9 +152,9 @@ end Stacks.Duality
 
 namespace Stacks.Duality.CompCompactification
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : FTS S}
-  (f : X ⟶ Y) (g : Y ⟶ Z) (cg : CompactificationOf (Over.mk g.left))
-  (cfg : CompactificationOf (Over.mk (f ≫ g).left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : AlgebraicGeometry.FTS S}
+  (f : X ⟶ Y) (g : Y ⟶ Z) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+  (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] in
 /-- The two factorisations of `X ⟶ Z` through the compactifications agree. -/
@@ -163,12 +163,12 @@ theorem comm : cfg.immersion ≫ cfg.toBase = f.left ≫ cg.immersion ≫ cg.toB
   rfl
 
 /-- The graph `X ⟶ X̄ ×_Z Ȳ` of `X ⟶ Y ⟶ Ȳ`, paired with the open immersion `X ⟶ X̄`. -/
-abbrev graph : X.left ⟶ pullback cfg.toBase cg.toBase :=
-  GraphClosure.graph cfg.toBase cg.toBase cfg.immersion cg.immersion f.left (comm f g cg cfg)
+abbrev graph : X.left ⟶ Limits.pullback cfg.toBase cg.toBase :=
+  AlgebraicGeometry.GraphClosure.graph cfg.toBase cg.toBase cfg.immersion cg.immersion f.left (comm f g cg cfg)
 
 /-- `X̄ ×_Z Ȳ` is quasi-separated, being separated over `X̄`. -/
 instance quasiSeparatedSpace_pullback :
-    QuasiSeparatedSpace (pullback cfg.toBase cg.toBase : Scheme.{u}) :=
+    QuasiSeparatedSpace (Limits.pullback cfg.toBase cg.toBase : Scheme.{u}) :=
   quasiSeparatedSpace_of_quasiSeparated (pullback.fst cfg.toBase cg.toBase)
 
 /-- The graph is quasi-compact: `X` is quasi-compact and `X̄ ×_Z Ȳ` quasi-separated. -/
@@ -183,12 +183,12 @@ abbrev ι : X.left ⟶ space f g cg cfg := (graph f g cg cfg).toImage
 
 /-- The projection `P ⟶ Ȳ`. -/
 abbrev proj : space f g cg cfg ⟶ cg.space :=
-  GraphClosure.closureSnd cfg.toBase cg.toBase cfg.immersion cg.immersion f.left (comm f g cg cfg)
+  AlgebraicGeometry.GraphClosure.closureSnd cfg.toBase cg.toBase cfg.immersion cg.immersion f.left (comm f g cg cfg)
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] in
 /-- `X ⟶ P ⟶ Ȳ` is `X ⟶ Y ⟶ Ȳ`. -/
 theorem ι_proj : ι f g cg cfg ≫ proj f g cg cfg = f.left ≫ cg.immersion :=
-  GraphClosure.toImage_closureSnd _ _ _ _ _ _
+  AlgebraicGeometry.GraphClosure.toImage_closureSnd _ _ _ _ _ _
 
 /-- `P` is quasi-compact, being proper over the quasi-compact `Ȳ`. -/
 instance compactSpace_space : CompactSpace (space f g cg cfg) :=
@@ -200,7 +200,7 @@ instance quasiSeparatedSpace_space : QuasiSeparatedSpace (space f g cg cfg) :=
 
 /-- `P` as a compactification of `X` over `Z`: `X ⟶ P` is an open immersion and `P ⟶ Ȳ ⟶ Z` is
 proper. -/
-def compactification : CompactificationOf (Over.mk (f ≫ g).left) :=
+def compactification : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left) :=
   ⟨StructuredArrow.mk (Y := Over.mk (proj f g cg cfg ≫ cg.toBase))
       (Over.homMk (ι f g cg cfg) (by
         simp only [Over.mk_left, Over.mk_hom, Functor.id_obj]
@@ -210,7 +210,7 @@ def compactification : CompactificationOf (Over.mk (f ≫ g).left) :=
       (inferInstance : IsProper (proj f g cg cfg ≫ cg.toBase))⟩⟩
 
 /-- The inverse image `Q = P ×_Ȳ Y` of `Y` in `P`. -/
-abbrev restrictSpace : Scheme.{u} := pullback (proj f g cg cfg) cg.immersion
+abbrev restrictSpace : Scheme.{u} := Limits.pullback (proj f g cg cfg) cg.immersion
 
 /-- The open immersion `X ⟶ Q`. -/
 abbrev restrictι : X.left ⟶ restrictSpace f g cg cfg :=
@@ -233,7 +233,7 @@ instance quasiSeparatedSpace_restrictSpace : QuasiSeparatedSpace (restrictSpace 
 
 /-- `Q` as a compactification of `X` over `Y`: `X ⟶ Q` is an open immersion and `Q ⟶ Y`, the
 base change of the proper `P ⟶ Ȳ`, is proper. -/
-def restrictCompactification : CompactificationOf (Over.mk f.left) :=
+def restrictCompactification : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
   ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd (proj f g cg cfg) cg.immersion))
       (Over.homMk (restrictι f g cg cfg) (pullback.lift_snd _ _ _)),
     ⟨(inferInstance : IsOpenImmersion (restrictι f g cg cfg)),
@@ -365,7 +365,7 @@ five maps of [Stacks, Tag 0A9L] involved are invertible: the comparison of `cfg`
 `Q` (`upperShriekObjIso`), and the comparison of `Q` with `cf` at `g^! K`. This is the content of
 [Stacks, Tag 0ATX], with independence of the compactifications ([Stacks, Tag 0AA0]) built in;
 [Stacks, Tag 0A9P] supplies the invertibility on `D⁺_QCoh`. -/
-def upperShriekCompObjIsoOfIsIso (cf : CompactificationOf (Over.mk f.left))
+def upperShriekCompObjIsoOfIsIso (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (K : quasiCoherentDerivedCategory Z.left)
     [IsIso ((restrictionMapFst (f ≫ g) cfg (compactification f g cg cfg)).app
       ((twistedInverseImage cfg.toBase

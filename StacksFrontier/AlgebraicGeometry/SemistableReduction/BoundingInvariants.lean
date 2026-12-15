@@ -33,7 +33,9 @@ indices.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Bounds from a neighbouring component -/
 
@@ -253,3 +255,4 @@ public lemma componentGenus_lt_genus
   nlinarith
 
 end AlgebraicGeometry.NumericalType
+end Stacks

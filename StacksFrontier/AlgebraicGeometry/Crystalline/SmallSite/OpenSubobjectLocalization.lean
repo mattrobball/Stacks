@@ -91,6 +91,7 @@ does not serve here: it is stated for a continuous functor under `[HasFiniteLimi
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -100,7 +101,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -117,8 +118,8 @@ def smallChangeBaseInverseImageIso :
     (smallChangeBaseMorphism S S' f g h).inverseImage ≅
       (smallChangeBase S S' f g h).sheafPushforwardContinuous (Type (u + 1))
         (smallTopology S) (smallTopology S') :=
-  (smallChangeBase S S' f g h).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) (smallTopology S) (smallTopology S')
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (smallChangeBase S S' f g h)
+    (Type (u + 1)) (smallTopology S) (smallTopology S'))
 
 /-- **The inverse image of the morphism of small Zariski topoi along `g` is restriction along the
 direct image of opens.**  Its pushforward is restriction along `Opens.map g`, which by
@@ -173,7 +174,7 @@ def opensShriekAdjunction :
   haveI hg : IsOpenMap g.base := hgemb.isOpenMap
   haveI := StacksOpenMapSite.full_functor hgemb
   haveI := hgemb.functor_isContinuous
-  (Stacks.Topos.Subterminal.shriekAdjunction (j := IsOpenMap.functor hg)
+  (CategoryTheory.Stacks.Topos.Subterminal.shriekAdjunction (j := IsOpenMap.functor hg)
       (fun V hV ↦ (StacksOpenMapSite.essImage_functor_iff hg V).mpr
         ((nonempty_opensRepr_obj_iff (S := S') g.opensRange V).mp hV))
       (fun _ ↦ (nonempty_opensRepr_obj_iff (S := S') g.opensRange _).mpr
@@ -200,7 +201,7 @@ def smallChangeBaseShriekAdjunction [IsOpenImmersion f.hom]
     (smallChangeBaseSliceEquivalence' (h := h) hf).functor ⋙
         Over.forget ((zariskiToposMorphism S').inverseImage.obj (opensReprSheaf g.opensRange)) ⊣
       (smallChangeBaseMorphism S S' f g h).inverseImage :=
-  (Stacks.Topos.Subterminal.shriekAdjunction (j := smallChangeBase S S' f g h)
+  (CategoryTheory.Stacks.Topos.Subterminal.shriekAdjunction (j := smallChangeBase S S' f g h)
       (fun B hB ↦ (nonempty_forgetToOpensOpCompOpensRepr_iff_essImage (h := h) hf B).mp hB)
       (nonempty_forgetToOpensOpCompOpensRepr_smallChangeBase (h := h))
       (isSheaf_forgetToOpensOpCompOpensRepr g.opensRange)
@@ -368,3 +369,4 @@ end OpenSubspace
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

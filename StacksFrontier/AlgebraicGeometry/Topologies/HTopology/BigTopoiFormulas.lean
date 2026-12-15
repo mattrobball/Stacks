@@ -63,7 +63,8 @@ forgetful functor of the slice, which reflects them.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe t u
 
@@ -111,18 +112,18 @@ public noncomputable def bigHMorphismOfTopoi_pushforwardIso :
     (Over.map f).sheafPushforwardCocontinuous (Type (u + 1))
         (B.topology.over T) (B.topology.over S) ≅
       (bigHMorphismOfTopoi B f).pushforward :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 /-- **Stacks 0EU6.** The inverse image `(u^p -)^#` attached to cocontinuity of `u` is the
 inverse image of `AlgebraicGeometry.bigHMorphismOfTopoi`, namely plain restriction along `u`:
 the sheafification is unnecessary. -/
 @[stacks 0EU6 "`u` and `v` induce the same morphism of topoi `f_big`, inverse images"]
 public noncomputable def bigHMorphismOfTopoi_inverseImageIso :
-    (Over.map f).sheafPullbackCocontinuous (Type (u + 1))
-        (B.topology.over T) (B.topology.over S) ≅
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map f) (Type (u + 1))
+        (B.topology.over T) (B.topology.over S)) ≅
       (bigHMorphismOfTopoi B f).inverseImage :=
-  (Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
-    (B.topology.over T) (B.topology.over S)
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f) (Type (u + 1))
+    (B.topology.over T) (B.topology.over S))
 
 /-- **Stacks 0EU6**, the formula `f_big^{-1}(G)(U/T) = G(U/S)`. -/
 @[stacks 0EU6 "`f_big⁻¹(G)(U/T) = G(U/S)`"]
@@ -164,18 +165,18 @@ public noncomputable def bigHLowerShriekAdj :
 and equalizers, and more generally with every finite connected limit. -/
 @[stacks 0EU6 "`f_big!` commutes with fibre products and equalizers"]
 public theorem preservesLimitsOfShape_bigHLowerShriek
-    (I : Type t) [SmallCategory I] [FinCategory I] [IsConnected I] :
+    (I : Type t) [SmallCategory I] [FinCategory I] [CategoryTheory.IsConnected I] :
     PreservesLimitsOfShape I
       ((Over.map f).sheafPullback (Type (u + 1))
         (B.topology.over T) (B.topology.over S)) := by
   have : HasFiniteLimits (Over T) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have key (J : Type) [SmallCategory J] [IsConnected J] : PreservesLimitsOfShape J (Over.map f) :=
+  have key (J : Type) [SmallCategory J] [CategoryTheory.IsConnected J] : PreservesLimitsOfShape J (Over.map f) :=
     have : PreservesLimitsOfShape J (Over.map f ⋙ Over.forget S) :=
       inferInstanceAs (PreservesLimitsOfShape J (Over.forget T))
     preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget S)
   have := key WalkingCospan
   have := key WalkingParallelPair
-  exact Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  exact CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (B.topology.over T) (B.topology.over S) I
 
 /-- **Stacks 0EU6.** `f_{big!}` commutes with fibre products. -/
@@ -195,3 +196,4 @@ public theorem preservesLimitsOfShape_walkingParallelPair_bigHLowerShriek :
   preservesLimitsOfShape_bigHLowerShriek B f WalkingParallelPair
 
 end AlgebraicGeometry
+end Stacks

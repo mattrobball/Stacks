@@ -70,13 +70,15 @@ instead.
   `Hom(K, -)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
 
@@ -198,3 +200,4 @@ underlying cochain is `CochainComplex.homYonedaCocyclesEquiv_coe`. -/
 end CochainComplex
 
 end
+end Stacks

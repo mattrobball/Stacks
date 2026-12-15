@@ -54,17 +54,19 @@ hypothesis on the support, so for `F = 0` nothing but the empty dévissage can s
 * [Stacks Project, Tag 05HR](https://stacks.math.columbia.edu/tag/05HR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A one-step dévissage with zero cokernel -/
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X} [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X} [AlgebraicGeometry.LocallyOfFiniteType f]
   [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- A one-step dévissage at `x`, together with a map from a finite free module to the direct
@@ -74,8 +76,8 @@ supplied by `AlgebraicGeometry.OneStepDevissage.fiberGenericPoint`, which exists
 smooth structure morphism of a one-step dévissage has geometrically irreducible fibres. -/
 def DevissageStage.ofOneStepDevissageAt (D : OneStepDevissageAt f F x) (r : ℕ)
     (α : SheafOfModules.free (R := D.toOneStepDevissage.Y.ringCatSheaf) (ULift.{u} (Fin r)) ⟶
-      (Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
-    (hα : IsIso ((Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
+      (AlgebraicGeometry.Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
       (D.toOneStepDevissage.g.fiberι (f x)
         D.toOneStepDevissage.fiberGenericPoint))).map α)) : DevissageStage f F (f x) where
   oneStep := D.toOneStepDevissage
@@ -89,8 +91,8 @@ def DevissageStage.ofOneStepDevissageAt (D : OneStepDevissageAt f F x) (r : ℕ)
 distinguished points of the one-step dévissage it comes from. -/
 def PointedDevissageStage.ofOneStepDevissageAt (D : OneStepDevissageAt f F x) (r : ℕ)
     (α : SheafOfModules.free (R := D.toOneStepDevissage.Y.ringCatSheaf) (ULift.{u} (Fin r)) ⟶
-      (Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
-    (hα : IsIso ((Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
+      (AlgebraicGeometry.Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
       (D.toOneStepDevissage.g.fiberι (f x)
         D.toOneStepDevissage.fiberGenericPoint))).map α)) :
     PointedDevissageStage f F (f x) x (DevissageStage.ofOneStepDevissageAt D r α hα) where
@@ -106,8 +108,8 @@ distinguished fibre and has zero cokernel is a complete dévissage at `x`: the c
 that single stage, which is final because its cokernel vanishes. -/
 def ofOneStepDevissageAt (D : OneStepDevissageAt f F x) (r : ℕ)
     (α : SheafOfModules.free (R := D.toOneStepDevissage.Y.ringCatSheaf) (ULift.{u} (Fin r)) ⟶
-      (Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
-    (hα : IsIso ((Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
+      (AlgebraicGeometry.Scheme.Modules.pushforward D.toOneStepDevissage.π).obj D.toOneStepDevissage.G)
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (D.toOneStepDevissage.Y.fromSpecResidueField
       (D.toOneStepDevissage.g.fiberι (f x)
         D.toOneStepDevissage.fiberGenericPoint))).map α))
     (hzero : IsZero (cokernel α)) : NonemptyCompleteDevissageAt f F x where
@@ -127,7 +129,7 @@ def suppCompl (F : X.Modules) [F.IsFiniteType] : X.Opens :=
 
 /-- A finite-type module pulls back to zero on the complement of its support. -/
 lemma isZero_pullback_suppCompl (F : X.Modules) [F.IsFiniteType] :
-    IsZero ((Scheme.Modules.pullback (suppCompl F).ι).obj F) :=
+    IsZero ((AlgebraicGeometry.Scheme.Modules.pullback (suppCompl F).ι).obj F) :=
   Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ <| by
     rw [Stacks.Modules.supp_pullback]
     exact Set.eq_empty_of_forall_notMem fun p hp => p.property hp
@@ -137,22 +139,22 @@ quasi-coherent module admits a complete dévissage at a point outside its suppor
 elementary étale neighbourhoods of the point and of its image — namely the empty one, on the
 open complement of the support. -/
 theorem exists_etaleNeighborhood_completeDevissageAt_of_notMem_supp (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (hx : x ∉ SheafOfModules.supp F) :
     ∃ (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x)) (h : U.scheme ⟶ V.scheme),
       U.IsElementary ∧ V.IsElementary ∧ (U.toBase ≫ f = h ≫ V.toBase) ∧ (h U.point = V.point) ∧
-        ∃ (hft : LocallyOfFiniteType h)
-          (hq : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
-          (hf : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
-          letI : LocallyOfFiniteType h := hft
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
-          letI : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
+        ∃ (hft : AlgebraicGeometry.LocallyOfFiniteType h)
+          (hq : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
+          (hf : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType),
+          letI : AlgebraicGeometry.LocallyOfFiniteType h := hft
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
           Nonempty (CompleteDevissageAt h
-            ((Scheme.Modules.pullback U.toBase).obj F) U.point) := by
-  have hft : LocallyOfFiniteType ((suppCompl F).ι ≫ f) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F) U.point) := by
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((suppCompl F).ι ≫ f) :=
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ inferInstance inferInstance
-  have hqc : ((Scheme.Modules.pullback (suppCompl F).ι).obj F).IsQuasicoherent := inferInstance
-  have hfin : ((Scheme.Modules.pullback (suppCompl F).ι).obj F).IsFiniteType :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback (suppCompl F).ι).obj F).IsQuasicoherent := inferInstance
+  have hfin : ((AlgebraicGeometry.Scheme.Modules.pullback (suppCompl F).ι).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (suppCompl F).ι.toLRSHom.toShHom F
   exact ⟨EtaleNeighborhood.ofEtale (suppCompl F).ι ⟨x, hx⟩, EtaleNeighborhood.self S (f x),
     (suppCompl F).ι ≫ f, EtaleNeighborhood.isElementary_ofEtale_of_isOpenImmersion _ _,
@@ -170,40 +172,40 @@ neighbourhoods, then so does `F` itself: the two pairs of neighbourhoods compose
 This is the step the source of Stacks 05HR performs twice with the words "the local nature of
 the problem implies that we may replace `(X, x) → (S, s)` by `(X', x') → (S', s')`". -/
 theorem exists_etaleNeighborhood_completeDevissageAt_of_etaleNeighborhood (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (x : X)
     (U : EtaleNeighborhood X x) (V : EtaleNeighborhood S (f x)) (k : U.scheme ⟶ V.scheme)
     (hU : U.IsElementary) (hV : V.IsElementary) (hsq : U.toBase ≫ f = k ≫ V.toBase)
-    (hpt : k U.point = V.point) (hk : LocallyOfFiniteType k)
-    (hq₁ : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
-    (hf₁ : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType)
+    (hpt : k U.point = V.point) (hk : AlgebraicGeometry.LocallyOfFiniteType k)
+    (hq₁ : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent)
+    (hf₁ : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType)
     (hrec :
-      letI : LocallyOfFiniteType k := hk
-      letI : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq₁
-      letI : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf₁
+      letI : AlgebraicGeometry.LocallyOfFiniteType k := hk
+      letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq₁
+      letI : ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf₁
       ∃ (U' : EtaleNeighborhood U.scheme U.point)
         (V' : EtaleNeighborhood V.scheme (k U.point)) (k' : U'.scheme ⟶ V'.scheme),
         U'.IsElementary ∧ V'.IsElementary ∧ (U'.toBase ≫ k = k' ≫ V'.toBase) ∧
           (k' U'.point = V'.point) ∧
-          ∃ (hft : LocallyOfFiniteType k')
-            (hq : ((Scheme.Modules.pullback U'.toBase).obj
-              ((Scheme.Modules.pullback U.toBase).obj F)).IsQuasicoherent)
-            (hf : ((Scheme.Modules.pullback U'.toBase).obj
-              ((Scheme.Modules.pullback U.toBase).obj F)).IsFiniteType),
-            letI : LocallyOfFiniteType k' := hft
+          ∃ (hft : AlgebraicGeometry.LocallyOfFiniteType k')
+            (hq : ((AlgebraicGeometry.Scheme.Modules.pullback U'.toBase).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F)).IsQuasicoherent)
+            (hf : ((AlgebraicGeometry.Scheme.Modules.pullback U'.toBase).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F)).IsFiniteType),
+            letI : AlgebraicGeometry.LocallyOfFiniteType k' := hft
             letI := hq
             letI := hf
-            Nonempty (CompleteDevissageAt k' ((Scheme.Modules.pullback U'.toBase).obj
-              ((Scheme.Modules.pullback U.toBase).obj F)) U'.point)) :
+            Nonempty (CompleteDevissageAt k' ((AlgebraicGeometry.Scheme.Modules.pullback U'.toBase).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F)) U'.point)) :
     ∃ (W : EtaleNeighborhood X x) (T : EtaleNeighborhood S (f x)) (m : W.scheme ⟶ T.scheme),
       W.IsElementary ∧ T.IsElementary ∧ (W.toBase ≫ f = m ≫ T.toBase) ∧ (m W.point = T.point) ∧
-        ∃ (hft : LocallyOfFiniteType m)
-          (hq : ((Scheme.Modules.pullback W.toBase).obj F).IsQuasicoherent)
-          (hf : ((Scheme.Modules.pullback W.toBase).obj F).IsFiniteType),
-          letI : LocallyOfFiniteType m := hft
-          letI : ((Scheme.Modules.pullback W.toBase).obj F).IsQuasicoherent := hq
-          letI : ((Scheme.Modules.pullback W.toBase).obj F).IsFiniteType := hf
+        ∃ (hft : AlgebraicGeometry.LocallyOfFiniteType m)
+          (hq : ((AlgebraicGeometry.Scheme.Modules.pullback W.toBase).obj F).IsQuasicoherent)
+          (hf : ((AlgebraicGeometry.Scheme.Modules.pullback W.toBase).obj F).IsFiniteType),
+          letI : AlgebraicGeometry.LocallyOfFiniteType m := hft
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback W.toBase).obj F).IsQuasicoherent := hq
+          letI : ((AlgebraicGeometry.Scheme.Modules.pullback W.toBase).obj F).IsFiniteType := hf
           Nonempty (CompleteDevissageAt m
-            ((Scheme.Modules.pullback W.toBase).obj F) W.point) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback W.toBase).obj F) W.point) := by
   obtain ⟨U', V', k', hU', hV', hsq', hpt', hk', hq₂, hf₂, hD⟩ := hrec
   let T' : EtaleNeighborhood V.scheme V.point :=
     { scheme := V'.scheme
@@ -212,13 +214,13 @@ theorem exists_etaleNeighborhood_completeDevissageAt_of_etaleNeighborhood (f : X
       map_point := V'.map_point.trans hpt }
   have hT' : T'.IsElementary :=
     (EtaleNeighborhood.isElementary_iff T').mpr ((EtaleNeighborhood.isElementary_iff V').mp hV')
-  have e : ((Scheme.Modules.pullback U'.toBase).obj ((Scheme.Modules.pullback U.toBase).obj F)) ≅
-      (Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F :=
-    (Scheme.Modules.pullbackComp U'.toBase U.toBase).app F
-  have hq₃ : ((Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F).IsQuasicoherent :=
+  have e : ((AlgebraicGeometry.Scheme.Modules.pullback U'.toBase).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.toBase).obj F)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp U'.toBase U.toBase).app F
+  have hq₃ : ((AlgebraicGeometry.Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F).IsQuasicoherent :=
     SheafOfModules.isQuasicoherent_of_iso e hq₂
-  have hf₃ : ((Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F).IsFiniteType :=
-    SheafOfModules.isFiniteType_of_iso e hf₂
+  have hf₃ : ((AlgebraicGeometry.Scheme.Modules.pullback (U'.toBase ≫ U.toBase)).obj F).IsFiniteType :=
+    Root.SheafOfModules.isFiniteType_of_iso e hf₂
   refine ⟨U.comp U', V.comp T', k', hU.comp hU', hV.comp hT', ?_, hpt', hk', hq₃, hf₃,
     ⟨@CompleteDevissageAt.ofModuleIso _ _ _ _ _ hk' hq₂ hf₂ hq₃ hf₃ _ hD.some e.symm⟩⟩
   change (U'.toBase ≫ U.toBase) ≫ f = k' ≫ V'.toBase ≫ V.toBase
@@ -232,3 +234,4 @@ theorem exists_etaleNeighborhood_completeDevissageAt_of_etaleNeighborhood (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -128,7 +128,7 @@ lemma algebraMap_basicOpen_eq {U : Y.Opens} (r : Γ(Y, U)) :
 /-- **Clearing denominators.** On a reduced scheme, a denominator over the
 basic open set of `r` becomes, after multiplication by a power of `r`, the restriction of a
 denominator over the affine open itself. -/
-theorem exists_pow_mul_eq_resHom_of_mem_denom [IsReduced Y]
+theorem exists_pow_mul_eq_resHom_of_mem_denom [AlgebraicGeometry.IsReduced Y]
     [Finite ι] (c : ι → Γ(Y, Ω)) {U : Y.Opens} (hU : IsAffineOpen U) (r : Γ(Y, U))
     (ρ : Γ(Y, Y.basicOpen r)) (hρ : ρ ∈ denom c (Y.basicOpen r)) :
     ∃ (m : ℕ) (ρ' : Γ(Y, U)), ρ' ∈ denom c U ∧

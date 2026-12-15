@@ -90,7 +90,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -128,7 +128,7 @@ variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spe
 /-- The `n`-th infinitesimal neighbourhood `X_n = X ×_{Spec A} Spec (A / I ⁿ)` of the closed
 subscheme of `X` cut out by `I`, as the diagram of [Stacks, Tag 02OD] draws it. -/
 public abbrev baseNeighbourhood : Scheme.{u} :=
-  pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))))
+  Limits.pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ n))))
 
 /-- The projection `i_n : X_n ⟶ X`. -/
 public abbrev baseNeighbourhoodι : baseNeighbourhood A I f n ⟶ X :=

@@ -229,7 +229,7 @@ public lemma exists_local_div_of_cokernel_app_eq_zero
     (hξ : (cokernel.π m).app W ξ = 0) {y : X} (hy : y ∈ W) :
     ∃ (U : X.Opens) (_ : IsAffineOpen U) (_ : y ∈ U) (hUW : U ≤ W) (ζ : Γ(F, U)),
       resF F hUW ξ = (f.appLE V U (hUW.trans hW) r) • ζ := by
-  have hex := (_root_.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
+  have hex := (SheafOfModules.exact_iff_stalkShortComplex_exact
       X.ringCatSheaf (ShortComplex.cokernelSequence m)).mp
       (ShortComplex.cokernelSequence_exact m) y
   rw [ShortComplex.ab_exact_iff] at hex

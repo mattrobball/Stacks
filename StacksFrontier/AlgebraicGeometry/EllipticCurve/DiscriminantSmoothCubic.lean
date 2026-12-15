@@ -31,11 +31,13 @@ whose smoothness forces `Δ ≠ 0` by `Stacks.WeierstrassDiscriminant.Δ_ne_zero
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] (C : WeierstrassCurve k)
 
@@ -63,23 +65,24 @@ def coordinateRingEquiv :
 Weierstrass curve is smooth, then its affine coordinate ring is smooth over `k`: the open
 immersion `Spec k[x, y]/(f) ⟶ E` of the chart `D₊(z)` composed with the projection is `Spec` of
 the structure map. -/
-theorem algebraSmooth_coordinateRing_of_smooth (h : Smooth (projectionOf C)) :
+theorem algebraSmooth_coordinateRing_of_smooth (h : AlgebraicGeometry.Smooth (projectionOf C)) :
     Algebra.Smooth k C.toAffine.CoordinateRing := by
-  have : Smooth (chartZ C ≫ projectionOf C) := inferInstance
-  rw [chartZ_projectionOf, HasRingHomProperty.Spec_iff (P := @Smooth)] at this
+  have : AlgebraicGeometry.Smooth (chartZ C ≫ projectionOf C) := inferInstance
+  rw [chartZ_projectionOf, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)] at this
   exact RingHom.smooth_algebraMap.mp this
 
 /-- **A Weierstrass cubic smooth over a field has invertible discriminant.**  The plane curve
 `k[x, y]/(f)` is the affine coordinate ring, smooth over `k` by
 `algebraSmooth_coordinateRing_of_smooth`, so `Δ ≠ 0` by
 `Stacks.WeierstrassDiscriminant.Δ_ne_zero_of_smooth`. -/
-theorem isUnit_Δ_of_smooth (h : Smooth (projectionOf C)) : IsUnit C.Δ := by
+theorem isUnit_Δ_of_smooth (h : AlgebraicGeometry.Smooth (projectionOf C)) : IsUnit C.Δ := by
   have := algebraSmooth_coordinateRing_of_smooth C h
   have := Algebra.Smooth.of_equiv (coordinateRingEquiv C)
   exact isUnit_iff_ne_zero.mpr Stacks.WeierstrassDiscriminant.Δ_ne_zero_of_smooth
 
 /-- A Weierstrass curve over a field whose plane cubic is smooth is an elliptic curve. -/
-theorem isElliptic_of_smooth [h : Smooth (projectionOf C)] : C.IsElliptic :=
+theorem isElliptic_of_smooth [h : AlgebraicGeometry.Smooth (projectionOf C)] : C.IsElliptic :=
   ⟨isUnit_Δ_of_smooth C h⟩
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

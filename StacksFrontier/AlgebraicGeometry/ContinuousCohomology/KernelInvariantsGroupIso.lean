@@ -183,17 +183,17 @@ include φ hφ hcomp in
 /-- **`RH⁰(ker π, -) ≅ res_ψ ∘ RH⁰(ker π', -) ∘ res_φ`** on bounded below derived categories. -/
 def derivedKernelInvariantsResIso :
     derivedKernelInvariants.{0, u + 1, u, 0} R π hπ ≅
-      (continuousModuleRes.{0, u + 1, u + 1} R φ₀).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (continuousModuleRes.{0, u + 1, u + 1} R φ₀)) ⋙
         derivedKernelInvariants.{0, u + 1, u, 0} R π' hπ' ⋙
-        (continuousModuleRes.{0, u, u + 1} R
-          (ContinuousMonoidHom.ofClass ψ)).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (continuousModuleRes.{0, u, u + 1} R
+          (ContinuousMonoidHom.ofClass ψ))) :=
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} R Γ
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u + 1, 0} R Γ'
   haveI := Stacks.ContinuousCohomology.enoughInjectives.{0, u, u + 1} R Q'
   haveI := isEquivalence_continuousModuleRes R φ₀ φ hφ
-  (Functor.rightDerivedFunctorPlusNatIso (kernelInvariantsFunctorResIso R φ₀ φ hφ ψ π π' hπ hπ'
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (kernelInvariantsFunctorResIso R φ₀ φ hφ ψ π π' hπ hπ'
       hcomp)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
       (continuousModuleRes.{0, u + 1, u + 1} R φ₀)
       (kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π' hπ' ⋙
         continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))
@@ -202,19 +202,19 @@ def derivedKernelInvariantsResIso :
           Functor.preservesInjectiveObjects_of_isEquivalence
         have : Injective ((continuousModuleRes.{0, u + 1, u + 1} R φ₀).obj I) :=
           Functor.PreservesInjectiveObjects.injective_obj hI
-        exact Functor.rightAcyclic_of_injective _
+        exact CategoryTheory.Functor.rightAcyclic_of_injective _
           ((continuousModuleRes.{0, u + 1, u + 1} R φ₀).obj I)) ≪≫
     Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
         (continuousModuleRes.{0, u + 1, u + 1} R φ₀)) _ ≪≫
     Functor.isoWhiskerLeft _
-      (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic
           (kernelInvariantsFunctor.{0, u + 1, u, u + 1} R π' hπ')
           (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))
-          (fun _ _ ↦ (continuousModuleRes.{0, u, u + 1} R
-            (ContinuousMonoidHom.ofClass ψ)).rightAcyclic_of_exact _) ≪≫
+          (fun _ _ ↦ (CategoryTheory.Functor.rightAcyclic_of_exact (continuousModuleRes.{0, u, u + 1} R
+            (ContinuousMonoidHom.ofClass ψ)) _)) ≪≫
         Functor.isoWhiskerLeft _
-          (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
             (continuousModuleRes.{0, u, u + 1} R (ContinuousMonoidHom.ofClass ψ))))
 
 end Kernel

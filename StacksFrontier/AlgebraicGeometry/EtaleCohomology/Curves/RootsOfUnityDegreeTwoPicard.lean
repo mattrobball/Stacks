@@ -149,33 +149,33 @@ universe t u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 section Curve
 
 variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [IsProjectiveVariety k f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
 
 /-- **The degree homomorphism `deg : Pic(X) ⟶ 𝐙`** of a projective curve, whose kernel is
 `AlgebraicGeometry.curvePicardDegreeZero`. -/
-abbrev curvePicardDegree : schemePicard X →+ ℤ :=
-  picardDegree k f (topologicalKrullDim_le_one_of_isCurve k X f)
+abbrev _root_.Stacks.AlgebraicGeometry.curvePicardDegree : Stacks.AlgebraicGeometry.schemePicard X →+ ℤ :=
+  Stacks.AlgebraicGeometry.picardDegree k f (Stacks.AlgebraicGeometry.topologicalKrullDim_le_one_of_isCurve k X f)
 
 omit [IsAlgClosed k] in
 /-- `Pic⁰(X)` is the kernel of the degree homomorphism `deg : Pic(X) ⟶ 𝐙`. -/
-theorem curvePicardDegreeZero_eq_ker :
-    curvePicardDegreeZero k X f = (curvePicardDegree k X f).ker :=
+theorem _root_.Stacks.AlgebraicGeometry.curvePicardDegreeZero_eq_ker :
+    Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f = (Stacks.AlgebraicGeometry.curvePicardDegree k X f).ker :=
   rfl
 
 /-- **The degree homomorphism of a smooth projective curve is onto `𝐙`.** This is the hypothesis
 `hdeg` below, discharged: a closed point of the curve is a Picard class of degree one, by
 `AlgebraicGeometry.picardDegree_divisorSchemePicardClass_pointOfClosedPoint_eq_one`, and every
 integer is the degree of one of its multiples. -/
-theorem surjective_curvePicardDegree [Smooth f] :
-    Function.Surjective (curvePicardDegree k X f) :=
-  surjective_picardDegree_of_isAlgClosed k f (topologicalKrullDim_le_one_of_isCurve k X f)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_curvePicardDegree [Smooth f] :
+    Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f) :=
+  Stacks.AlgebraicGeometry.surjective_picardDegree_of_isAlgClosed k f (Stacks.AlgebraicGeometry.topologicalKrullDim_le_one_of_isCurve k X f)
 
-variable [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
+variable [HasExt.{t} (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 /-! ### The connecting homomorphism `Pic(X) ⟶ H²_ét(X, μ_n)` -/
 
@@ -194,8 +194,8 @@ implementation notes of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.Curves.RootsOfUnitySmoothProjectiveCurve`
 prescribe. -/
 @[sga "6 XIII 3.11" "partial"]
-def etaleH1UnitsEquivPicardQuotient :
-    Sheaf.H (kummerSmallEtale B X hX n).X₃ 1 ≃+ schemePicard X :=
+def _root_.Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient :
+    Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₃ 1 ≃+ Stacks.AlgebraicGeometry.schemePicard X :=
   Stacks.Picard.SmallEtaleSite.etaleH1UnitsAddEquivZariskiPicardGroup B X hX
 
 /-- **The second map of the Kummer sequence is multiplication by `n` on `Pic(X)`**, read through
@@ -206,102 +206,102 @@ the only place where the second and third terms of the Kummer sequence have to b
 comparison is by `congrArg`, not by `rw`: the two spellings of the sheaf of units are equal at
 default transparency but not at `implicit` transparency, so a rewrite across them fails its
 type-correctness check while a term-level application does not. -/
-theorem etaleH1UnitsEquivPicardQuotient_map_g
-    (y : Sheaf.H (kummerSmallEtale B X hX n).X₂ 1) :
-    etaleH1UnitsEquivPicardQuotient X B hX n
-        (Sheaf.H.map (kummerSmallEtale B X hX n).g 1 y) =
-      n • etaleH1UnitsEquivPicard X B hX n y :=
-  (congrArg (etaleH1UnitsEquivPicardQuotient X B hX n)
-      (kummerSequence_firstCohomologyMap_g (SmallEtale.topology B X hX)
-        (SmallEtale.toScheme B X hX) (unitsPresheaf_isSheaf_smallEtale B X hX) n y)).trans
-    (map_nsmul (etaleH1UnitsEquivPicard X B hX n) n y)
+theorem _root_.Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient_map_g
+    (y : Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₂ 1) :
+    Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n
+        (Sheaf.H.map (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).g 1 y) =
+      n • Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicard X B hX n y :=
+  (congrArg (Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n)
+      (Stacks.AlgebraicGeometry.kummerSequence_firstCohomologyMap_g (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX)
+        (Stacks.AlgebraicGeometry.SmallEtale.toScheme B X hX) (Stacks.AlgebraicGeometry.unitsPresheaf_isSheaf_smallEtale B X hX) n y)).trans
+    (map_nsmul (Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicard X B hX n) n y)
 
 include f in
 /-- **The canonical map `Pic(X) ⟶ H²_ét(X, μ_n)`**: the identification
 `Pic(X) = H¹_ét(X, 𝐆_m)` of [Stacks, Tag 03P8] followed by the connecting homomorphism of the
 Kummer sequence from degree one to degree two. -/
-def etaleH2RootsOfUnityFromPicard (hn : IsUnit (n : k)) :
-    schemePicard X →+ Sheaf.H (kummerSmallEtale B X hX n).X₁ 2 :=
+def _root_.Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard (hn : IsUnit (n : k)) :
+    Stacks.AlgebraicGeometry.schemePicard X →+ Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₁ 2 :=
   (Stacks.Cohomology.sheafHBoundary
-      (kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl).comp
-    (etaleH1UnitsEquivPicardQuotient X B hX n).symm.toAddMonoidHom
+      (Stacks.AlgebraicGeometry.kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl).comp
+    (Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n).symm.toAddMonoidHom
 
 include f in
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] in
+omit [IsAlgClosed k] [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] in
 /-- `etaleH2RootsOfUnityFromPicard` is the Kummer connecting homomorphism applied to the class in
 `H¹_ét(X, 𝐆_m)` of a line bundle. -/
-@[simp] theorem etaleH2RootsOfUnityFromPicard_apply (hn : IsUnit (n : k))
-    (x : schemePicard X) :
-    etaleH2RootsOfUnityFromPicard k X f B hX n hn x =
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_apply (hn : IsUnit (n : k))
+    (x : Stacks.AlgebraicGeometry.schemePicard X) :
+    Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn x =
       Stacks.Cohomology.sheafHBoundary
-        (kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl
-        ((etaleH1UnitsEquivPicardQuotient X B hX n).symm x) :=
+        (Stacks.AlgebraicGeometry.kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl
+        ((Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n).symm x) :=
   rfl
 
 include f in
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] in
+omit [IsAlgClosed k] [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] in
 /-- **The canonical map `Pic(X) ⟶ H²_ét(X, μ_n)` kills exactly `n·Pic(X)`.** This is exactness
 of the Kummer long exact sequence at `H¹_ét(X, 𝐆_m)`, the second map of the Kummer sequence
 inducing multiplication by `n` there. So the map presents `Pic(X)/n·Pic(X)` as a subgroup of
 `H²_ét(X, μ_n)`. -/
 @[sga "4 IX 4.6" "special case", sga "4½ Arcata 2.2.4" "partial"]
-theorem etaleH2RootsOfUnityFromPicard_eq_zero_iff (hn : IsUnit (n : k))
-    (x : schemePicard X) :
-    etaleH2RootsOfUnityFromPicard k X f B hX n hn x = 0 ↔ ∃ y, x = n • y := by
-  rw [etaleH2RootsOfUnityFromPicard_apply,
+theorem _root_.Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_eq_zero_iff (hn : IsUnit (n : k))
+    (x : Stacks.AlgebraicGeometry.schemePicard X) :
+    Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn x = 0 ↔ ∃ y, x = n • y := by
+  rw [Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_apply,
     Stacks.Cohomology.sheafHBoundary_eq_zero_iff]
   constructor
   · rintro ⟨z, hz⟩
-    refine ⟨etaleH1UnitsEquivPicard X B hX n z, ?_⟩
-    rw [← etaleH1UnitsEquivPicardQuotient_map_g X B hX n z, hz, AddEquiv.apply_symm_apply]
+    refine ⟨Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicard X B hX n z, ?_⟩
+    rw [← Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient_map_g X B hX n z, hz, AddEquiv.apply_symm_apply]
   · rintro ⟨y, rfl⟩
-    exact ⟨(etaleH1UnitsEquivPicard X B hX n).symm y,
-      (etaleH1UnitsEquivPicardQuotient X B hX n).injective
-        ((etaleH1UnitsEquivPicardQuotient_map_g X B hX n
-          ((etaleH1UnitsEquivPicard X B hX n).symm y)).trans (by simp))⟩
+    exact ⟨(Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicard X B hX n).symm y,
+      (Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n).injective
+        ((Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient_map_g X B hX n
+          ((Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicard X B hX n).symm y)).trans (by simp))⟩
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] in
+omit [IsAlgClosed k] [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] in
 include f in
 /-- **The image of `Pic(X) ⟶ H²_ét(X, μ_n)` is the kernel of
 `H²_ét(X, μ_n) ⟶ H²_ét(X, 𝐆_m)`.** This is exactness of the Kummer long exact sequence at
 `H²_ét(X, μ_n)`. -/
-theorem exists_etaleH2RootsOfUnityFromPicard_iff (hn : IsUnit (n : k))
-    (w : Sheaf.H (kummerSmallEtale B X hX n).X₁ 2) :
-    (∃ x, etaleH2RootsOfUnityFromPicard k X f B hX n hn x = w) ↔
-      Sheaf.H.map (kummerSmallEtale B X hX n).f 2 w = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.exists_etaleH2RootsOfUnityFromPicard_iff (hn : IsUnit (n : k))
+    (w : Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₁ 2) :
+    (∃ x, Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn x = w) ↔
+      Sheaf.H.map (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).f 2 w = 0 := by
   rw [← Stacks.Cohomology.exists_sheafHBoundary_iff
-    (kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl w]
+    (Stacks.AlgebraicGeometry.kummerSmallEtale_shortExact k X f B hX n hn) 1 2 rfl w]
   constructor
   · rintro ⟨x, hx⟩
-    exact ⟨(etaleH1UnitsEquivPicardQuotient X B hX n).symm x,
-      (etaleH2RootsOfUnityFromPicard_apply k X f B hX n hn x).symm.trans hx⟩
+    exact ⟨(Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n).symm x,
+      (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_apply k X f B hX n hn x).symm.trans hx⟩
   · rintro ⟨z, hz⟩
-    refine ⟨etaleH1UnitsEquivPicardQuotient X B hX n z, ?_⟩
-    rwa [etaleH2RootsOfUnityFromPicard_apply, AddEquiv.symm_apply_apply]
+    refine ⟨Stacks.AlgebraicGeometry.etaleH1UnitsEquivPicardQuotient X B hX n z, ?_⟩
+    rwa [Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_apply, AddEquiv.symm_apply_apply]
 
 include f in
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] in
+omit [IsAlgClosed k] [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] in
 /-- **`H²_ét(X, μ_n) = Pic(X)/n·Pic(X)`, the canonical map being onto, once
 `H²_ét(X, 𝐆_m) = 0`.** The vanishing is [Stacks, Tag 03RM] in the spelling of this site; see the
 module documentation for why it is carried rather than discharged. -/
-theorem surjective_etaleH2RootsOfUnityFromPicard (hn : IsUnit (n : k))
-    (hGm : Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ 2)) :
-    Function.Surjective (etaleH2RootsOfUnityFromPicard k X f B hX n hn) := fun w =>
-  (exists_etaleH2RootsOfUnityFromPicard_iff k X f B hX n hn w).2 (hGm.elim _ _)
+theorem _root_.Stacks.AlgebraicGeometry.surjective_etaleH2RootsOfUnityFromPicard (hn : IsUnit (n : k))
+    (hGm : Subsingleton (Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₂ 2)) :
+    Function.Surjective (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn) := fun w =>
+  (Stacks.AlgebraicGeometry.exists_etaleH2RootsOfUnityFromPicard_iff k X f B hX n hn w).2 (hGm.elim _ _)
 
 /-! ### `Pic(X)/n·Pic(X) = 𝐙/n𝐙` -/
 
 /-- The degree homomorphism of the curve read modulo `n`. Its kernel is the set of classes whose
 degree is divisible by `n`. -/
-abbrev picardDegreeZMod : schemePicard X →+ ZMod n :=
-  (Int.castAddHom (ZMod n)).comp (curvePicardDegree k X f)
+abbrev _root_.Stacks.AlgebraicGeometry.picardDegreeZMod : Stacks.AlgebraicGeometry.schemePicard X →+ ZMod n :=
+  (Int.castAddHom (ZMod n)).comp (Stacks.AlgebraicGeometry.curvePicardDegree k X f)
 
 include f in
 omit [IsAlgClosed k] in
 /-- **`deg mod n` is onto `𝐙/n𝐙`** when the degree homomorphism is onto `𝐙`. -/
-theorem surjective_picardDegreeZMod
-    (hdeg : Function.Surjective (curvePicardDegree k X f)) :
-    Function.Surjective (picardDegreeZMod k X f n) := fun z => by
+theorem _root_.Stacks.AlgebraicGeometry.surjective_picardDegreeZMod
+    (hdeg : Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f)) :
+    Function.Surjective (Stacks.AlgebraicGeometry.picardDegreeZMod k X f n) := fun z => by
   obtain ⟨m, hm⟩ := ZMod.intCast_surjective z
   obtain ⟨x, hx⟩ := hdeg m
   exact ⟨x, by simpa [hx] using hm⟩
@@ -315,18 +315,18 @@ The two hypotheses are the exact sequence `0 ⟶ Pic⁰(X) ⟶ Pic(X) ⟶ 𝐙 �
 `AlgebraicGeometry.curvePicardDegreeZero_eq_ker`, so nothing else about the curve enters. Given
 a class `x` of degree `n·m` and a class `b` of degree one, `x - n·(m·b)` has degree zero, hence
 is `n·c` for some `c`, and `x = n·(c + m·b)`. -/
-theorem picardDegreeZMod_eq_zero_iff
-    (hdeg : Function.Surjective (curvePicardDegree k X f))
-    (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x)
-    (x : schemePicard X) :
-    picardDegreeZMod k X f n x = 0 ↔ ∃ y, x = n • y := by
+theorem _root_.Stacks.AlgebraicGeometry.picardDegreeZMod_eq_zero_iff
+    (hdeg : Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f))
+    (hdvd : ∀ x ∈ Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f, ∃ y, n • y = x)
+    (x : Stacks.AlgebraicGeometry.schemePicard X) :
+    Stacks.AlgebraicGeometry.picardDegreeZMod k X f n x = 0 ↔ ∃ y, x = n • y := by
   constructor
   · intro hx
-    obtain ⟨m, hm⟩ : (n : ℤ) ∣ curvePicardDegree k X f x := by
+    obtain ⟨m, hm⟩ : (n : ℤ) ∣ Stacks.AlgebraicGeometry.curvePicardDegree k X f x := by
       simpa [ZMod.intCast_zmod_eq_zero_iff_dvd] using hx
     obtain ⟨b, hb⟩ := hdeg 1
-    have hc : x - n • (m • b) ∈ curvePicardDegreeZero k X f := by
-      simp [curvePicardDegreeZero_eq_ker, hb, hm]
+    have hc : x - n • (m • b) ∈ Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f := by
+      simp [Stacks.AlgebraicGeometry.curvePicardDegreeZero_eq_ker, hb, hm]
     obtain ⟨c, hcc⟩ := hdvd _ hc
     refine ⟨c + m • b, ?_⟩
     rw [smul_add, hcc]
@@ -340,15 +340,15 @@ omit [IsAlgClosed k] in
 kernel**, namely `n·Pic(X)`: the first by
 `AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_eq_zero_iff`, unconditionally, and the second
 by `AlgebraicGeometry.picardDegreeZMod_eq_zero_iff` under the two hypotheses recorded there. -/
-theorem ker_etaleH2RootsOfUnityFromPicard_eq (hn : IsUnit (n : k))
-    (hdeg : Function.Surjective (curvePicardDegree k X f))
-    (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x) :
-    (etaleH2RootsOfUnityFromPicard k X f B hX n hn).ker =
-      (picardDegreeZMod k X f n).ker := by
+theorem _root_.Stacks.AlgebraicGeometry.ker_etaleH2RootsOfUnityFromPicard_eq (hn : IsUnit (n : k))
+    (hdeg : Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f))
+    (hdvd : ∀ x ∈ Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f, ∃ y, n • y = x) :
+    (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn).ker =
+      (Stacks.AlgebraicGeometry.picardDegreeZMod k X f n).ker := by
   ext x
   rw [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker,
-    etaleH2RootsOfUnityFromPicard_eq_zero_iff k X f B hX n hn x,
-    picardDegreeZMod_eq_zero_iff k X f n hdeg hdvd x]
+    Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard_eq_zero_iff k X f B hX n hn x,
+    Stacks.AlgebraicGeometry.picardDegreeZMod_eq_zero_iff k X f n hdeg hdvd x]
 
 include f in
 /-- **`H²_ét(X, μ_n) = 𝐙/n𝐙`** for a smooth projective curve over an algebraically closed field,
@@ -362,17 +362,17 @@ scheme of [Stacks, Tag 0BA0]. Given them, both `deg mod n` and the canonical map
 quotients agree. The identification is therefore not canonical in either direction on its own —
 it depends on the chosen splitting of neither, but it is read off from the degree, which is
 canonical, so the resulting isomorphism is canonical too. -/
-def etaleH2RootsOfUnityAddEquivZMod (hn : IsUnit (n : k))
-    (hGm : Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ 2))
-    (hdeg : Function.Surjective (curvePicardDegree k X f))
-    (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x) :
-    Sheaf.H (kummerSmallEtale B X hX n).X₁ 2 ≃+ ZMod n :=
+def _root_.Stacks.AlgebraicGeometry.etaleH2RootsOfUnityAddEquivZMod (hn : IsUnit (n : k))
+    (hGm : Subsingleton (Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₂ 2))
+    (hdeg : Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f))
+    (hdvd : ∀ x ∈ Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f, ∃ y, n • y = x) :
+    Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₁ 2 ≃+ ZMod n :=
   ((QuotientAddGroup.quotientKerEquivOfSurjective _
-      (surjective_etaleH2RootsOfUnityFromPicard k X f B hX n hn hGm)).symm.trans
+      (Stacks.AlgebraicGeometry.surjective_etaleH2RootsOfUnityFromPicard k X f B hX n hn hGm)).symm.trans
     (QuotientAddGroup.quotientAddEquivOfEq
-      (ker_etaleH2RootsOfUnityFromPicard_eq k X f B hX n hn hdeg hdvd))).trans
+      (Stacks.AlgebraicGeometry.ker_etaleH2RootsOfUnityFromPicard_eq k X f B hX n hn hdeg hdvd))).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _
-      (surjective_picardDegreeZMod k X f n hdeg))
+      (Stacks.AlgebraicGeometry.surjective_picardDegreeZMod k X f n hdeg))
 
 include f in
 omit [IsAlgClosed k] in
@@ -383,19 +383,19 @@ This is what makes the identification canonical rather than merely an isomorphis
 groups: the two surjections of `Pic(X)` it is built from are the canonical boundary and the
 canonical degree, and this says the triangle they form commutes. It is also the normalisation
 that `Stacks.EtaleCohomology.RootsOfUnityH2Degree` asks of a degree-two identification. -/
-theorem etaleH2RootsOfUnityAddEquivZMod_apply (hn : IsUnit (n : k))
-    (hGm : Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ 2))
-    (hdeg : Function.Surjective (curvePicardDegree k X f))
-    (hdvd : ∀ x ∈ curvePicardDegreeZero k X f, ∃ y, n • y = x)
-    (x : schemePicard X) :
-    etaleH2RootsOfUnityAddEquivZMod k X f B hX n hn hGm hdeg hdvd
-        (etaleH2RootsOfUnityFromPicard k X f B hX n hn x) =
-      picardDegreeZMod k X f n x := by
-  rw [etaleH2RootsOfUnityAddEquivZMod, AddEquiv.trans_apply, AddEquiv.trans_apply]
+theorem _root_.Stacks.AlgebraicGeometry.etaleH2RootsOfUnityAddEquivZMod_apply (hn : IsUnit (n : k))
+    (hGm : Subsingleton (Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₂ 2))
+    (hdeg : Function.Surjective (Stacks.AlgebraicGeometry.curvePicardDegree k X f))
+    (hdvd : ∀ x ∈ Stacks.AlgebraicGeometry.curvePicardDegreeZero k X f, ∃ y, n • y = x)
+    (x : Stacks.AlgebraicGeometry.schemePicard X) :
+    Stacks.AlgebraicGeometry.etaleH2RootsOfUnityAddEquivZMod k X f B hX n hn hGm hdeg hdvd
+        (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn x) =
+      Stacks.AlgebraicGeometry.picardDegreeZMod k X f n x := by
+  rw [Stacks.AlgebraicGeometry.etaleH2RootsOfUnityAddEquivZMod, AddEquiv.trans_apply, AddEquiv.trans_apply]
   have h₁ : (QuotientAddGroup.quotientKerEquivOfSurjective
-      (etaleH2RootsOfUnityFromPicard k X f B hX n hn)
-        (surjective_etaleH2RootsOfUnityFromPicard k X f B hX n hn hGm)).symm
-        (etaleH2RootsOfUnityFromPicard k X f B hX n hn x) =
+      (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn)
+        (Stacks.AlgebraicGeometry.surjective_etaleH2RootsOfUnityFromPicard k X f B hX n hn hGm)).symm
+        (Stacks.AlgebraicGeometry.etaleH2RootsOfUnityFromPicard k X f B hX n hn x) =
       QuotientAddGroup.mk x := by
     rw [AddEquiv.symm_apply_eq]
     simp [QuotientAddGroup.quotientKerEquivOfSurjective]
@@ -407,8 +407,8 @@ end Curve
 section KScheme
 
 variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
-  [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
+  (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+  [HasExt.{t} (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 /-! ### The degrees `q ≥ 3` -/
 
@@ -420,13 +420,13 @@ Both outer terms of the Kummer segment
 `H^{q-1}(X, 𝐆_m) ⟶ H^q(X, μ_n) ⟶ H^q(X, 𝐆_m)` vanish, since `q - 1 ≥ 2` and `q ≥ 2`; the
 divisibility of `Pic(X)` that degree two needs does not enter. The hypothesis `hGm` is
 [Stacks, Tag 03RM] on this site; see the module documentation for why it is carried. -/
-theorem subsingleton_etaleH_rootsOfUnity_of_three_le (hn : IsUnit (n : k))
-    (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₂ q))
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_etaleH_rootsOfUnity_of_three_le (hn : IsUnit (n : k))
+    (hGm : ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₂ q))
     (q : ℕ) (hq : 3 ≤ q) :
-    Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₁ q) := by
+    Subsingleton (Sheaf.H (Stacks.AlgebraicGeometry.kummerSmallEtale B X hX n).X₁ q) := by
   obtain ⟨p, rfl⟩ : ∃ p, q = p + 1 := ⟨q - 1, by lia⟩
   exact Stacks.Cohomology.subsingleton_sheafH_X₁_of_shortExact
-    (kummerSmallEtale_shortExact k X f B hX n hn) p (p + 1) rfl
+    (Stacks.AlgebraicGeometry.kummerSmallEtale_shortExact k X f B hX n hn) p (p + 1) rfl
     (hGm (p + 1) (by lia)) (hGm p (by lia))
 
 end KScheme

@@ -36,15 +36,17 @@ and the base change `𝒴' ×_𝒴 𝒳 ⟶ 𝒴'` of an unramified `f` is unram
 * [Stacks Project, Tag 0CIY](https://stacks.math.columbia.edu/tag/0CIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : 𝒳 ⟶ 𝒴` and `g : 𝒴' ⟶ 𝒴` be 1-morphisms of algebraic stacks over `S` and let `R` be
 a 2-fibre product of `(g, f)`. If every étale diagram of algebraic spaces over `f` has top
@@ -52,39 +54,39 @@ horizontal morphism with `P`, then so does every étale diagram over the project
 theorem hasPropertyOnEveryEtaleDiagram_baseChange
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : HasPropertyOnEveryEtaleDiagram B S hS P f) :
     HasPropertyOnEveryEtaleDiagram B S hS P R.fst := by
   intro U V hU hV a b h η hk
-  have hQc : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         b.hom R.underlying.fst) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       b.hom R.underlying.fst
   set c := diagramCone B S hS R.fst.hom a.hom b.hom h η
   set k := Quotient.out (hQc.from c)
   exact hf U V hU hV (a ≫ R.snd) (b ≫ g) h (R.underlying.pasteFst c).iso
     (isRelativelyEtale_preHom_of_one B S hS
-      (Bicategory.isTwoFibreProduct_pasteFst R.underlying
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst R.underlying
         (isTwoFibreProduct_underlying_algebraicStacks B S hS R hR) _ hQc)
-      (Bicategory.TwoCommSq.PreHom.pasteFst R.underlying k) (hk _ hQc k))
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.pasteFst R.underlying k) (hk _ hQc k))
 
 /-- If `f : 𝒳 ⟶ 𝒴` satisfies condition (2) of Stacks 0CIY and `R` is a 2-fibre product of
 `(g, f)`, then the projection `R.fst` satisfies condition (2) of Stacks 0CIY. -/
 theorem isUnramifiedOnEveryEtaleDiagram_baseChange
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsUnramifiedOnEveryEtaleDiagram.{u, w} B S hS f) :
     IsUnramifiedOnEveryEtaleDiagram.{u, w} B S hS R.fst :=
   ⟨isDM_baseChange_of_isTwoFibreProduct B S hS f g R.swap
-      (Bicategory.isTwoFibreProduct_swap hR) hf.1,
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hf.1,
     hasPropertyOnEveryEtaleDiagram_baseChange B S hS _ f g R hR hf.2⟩
 
 /-- If `f : 𝒳 ⟶ 𝒴` satisfies condition (2) of Stacks 0CIY and `R` is a 2-fibre product of
 `(g, f)`, then the projection `R.fst` is unramified in the sense of Stacks 0CIT. -/
 theorem isUnramified_fst_of_isUnramifiedOnEveryEtaleDiagram
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (g : 𝒴' ⟶ 𝒴) (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (g : 𝒴' ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsUnramifiedOnEveryEtaleDiagram.{u, w} B S hS f) :
     IsUnramified B S hS R.fst :=
   isUnramified_of_isUnramifiedOnEveryEtaleDiagram B S hS
@@ -98,7 +100,7 @@ theorem isUnramified_fst_of_isUnramifiedOnEveryEtaleDiagram
 R.fst : R.pt -> Y' is unramified in the sense of Stacks 0CIT"]
 theorem isUnramified_baseChange_of_isUnramifiedOnEveryEtaleDiagram
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (g : 𝒴' ⟶ 𝒴) (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (g : 𝒴' ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsUnramified B S hS f) :
     IsUnramified B S hS R.fst :=
   isUnramified_fst_of_isUnramifiedOnEveryEtaleDiagram.{u, w} B S hS f g R hR
@@ -110,12 +112,13 @@ of `(f, g)`, then the projection `R.snd : R.pt ⟶ 𝒴'` is unramified in the s
 unramified in the sense of Stacks 0CIT and any g, the second projection R.snd is unramified"]
 theorem isUnramified_snd_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (g : 𝒴' ⟶ 𝒴) (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (g : 𝒴' ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsUnramified B S hS f) :
     IsUnramified B S hS R.snd :=
   isUnramified_baseChange_of_isUnramifiedOnEveryEtaleDiagram.{u, w} B S hS f g R.swap
-    (Bicategory.isTwoFibreProduct_swap hR) hf
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hf
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

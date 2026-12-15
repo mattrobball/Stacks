@@ -393,7 +393,7 @@ omit hV hloc in
 /-- **The sheafification unit of the base-change presheaf is bijective on the global sections of
 `Spec Γ(X, V)`.** -/
 theorem bijective_sheafifyUnit_app_baseChange_top :
-    Function.Bijective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Bijective (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       (AffineBaseChange.presheaf (sectionsAt P V)))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff
@@ -407,7 +407,7 @@ include hV hloc in
 /-- **The sheafification unit of the restriction of `P` along `fromSpec` is bijective on the
 global sections of `Spec Γ(X, V)`.** -/
 theorem bijective_sheafifyUnit_app_restrict_top :
-    Function.Bijective (Hom.app (sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
+    Function.Bijective (Hom.app (Stacks.PresheafOfModules.sheafifyUnit (𝟙 (Spec Γ(X, V)).ringCatSheaf.obj)
       ((presheafRestrict hV.fromSpec).obj P))
       (op (⊤ : (Spec Γ(X, V)).Opens))) :=
   Stacks.PresheafOfModules.bijective_sheafifyUnit_app_of_isLocallyBijective
@@ -428,7 +428,7 @@ theorem bijective_sheafifyUnit_app_of_isAffineOpen :
       (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P)
       (op V)) := by
   have h : Function.Bijective (Hom.app
-      (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P)
+      (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P)
       (op (hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens)))) := by
     have _hi := Stacks.AlgebraicGeometry.SheafifyRestrict.isLocallyInjective_sheafifyUnit P
     have _hs := Stacks.AlgebraicGeometry.SheafifyRestrict.isLocallySurjective_sheafifyUnit P
@@ -437,11 +437,11 @@ theorem bijective_sheafifyUnit_app_of_isAffineOpen :
       ((Scheme.Modules.restrictFunctor hV.fromSpec).obj
         ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj P))
       ((presheafRestrict hV.fromSpec).map
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
+        (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
       (isLocallyInjective_presheafRestrict_map hV.fromSpec
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
+        (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
       (isLocallySurjective_presheafRestrict_map hV.fromSpec
-        (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
+        (Stacks.PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) P))
       (op (⊤ : (Spec Γ(X, V)).Opens))).1 (bijective_sheafifyUnit_app_restrict_top P hV hloc)
   rwa [show hV.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V)).Opens) = V from
     (Scheme.Hom.image_top_eq_opensRange hV.fromSpec).trans hV.opensRange_fromSpec] at h

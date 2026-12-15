@@ -47,7 +47,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 /-- Every stalk of a finite locally free sheaf of modules is a free module over the
 corresponding stalk of the sheaf of rings. -/
 theorem free_stalk
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] (x : ↥X) :
     Module.Free ↑(TopCat.Presheaf.stalk Osharp.obj x)
       ↑(TopCat.Presheaf.stalk F.val.presheaf x) := by
@@ -57,7 +57,7 @@ theorem free_stalk
 /-- Every stalk of a finite locally free sheaf of modules is a finite module over the
 corresponding stalk of the sheaf of rings. -/
 theorem finite_stalk
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] (x : ↥X) :
     Module.Finite ↑(TopCat.Presheaf.stalk Osharp.obj x)
       ↑(TopCat.Presheaf.stalk F.val.presheaf x) := by
@@ -68,7 +68,7 @@ theorem finite_stalk
 
 section Splitting
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The inclusion of a short exact sequence of sheaves of modules whose quotient is finite
 locally free admits a left inverse on every stalk. -/
@@ -91,22 +91,22 @@ end Stacks.SheafOfModules.TopWedge
 namespace SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E' E E'' : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 namespace GradedAlgebra.IsSymmetricAlgebra
 
 /-- `Symⁿ f` is a monomorphism along a short exact sequence `E' --f--> E --g--> E''` of sheaves
 of modules whose quotient `E''` is finite locally free. -/
-theorem mono_pieceMap_of_shortExact
-    {A B : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra.mono_pieceMap_of_shortExact
+    {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (gen : E' ⟶ A.piece 1) (gen' : E ⟶ B.piece 1)
-    (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
-    (hB : GradedAlgebra.IsSymmetricAlgebra B gen')
+    (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A gen)
+    (hB : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B gen')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Mono f] [Epi g]
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] (n : ℕ) :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] (n : ℕ) :
     Mono (hA.pieceMap hB f (n : ℤ)) :=
-  mono_pieceMap_of_stalkwise_leftInverse gen gen' hA hB f n fun x =>
+  Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra.mono_pieceMap_of_stalkwise_leftInverse gen gen' hA hB f n fun x =>
     Stacks.SheafOfModules.TopWedge.exists_stalkMapL_leftInverse_of_shortExact f g hfg hS x
 
 end GradedAlgebra.IsSymmetricAlgebra
@@ -115,14 +115,14 @@ namespace TensorExteriorSymmetricAlgebras
 
 /-- `Sym²E' ⟶ Sym²E` is a monomorphism along a short exact sequence `E' --f--> E --g--> E''` of
 sheaves of modules whose quotient `E''` is finite locally free. -/
-theorem mono_symmetricSquareMap_of_shortExact
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E')
-    (A' : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mono_symmetricSquareMap_of_shortExact
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E')
+    (A' : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Mono f] [Epi g]
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E''] :
     Mono (A.symmetricSquareMap A' f) :=
-  mono_symmetricSquareMap_of_stalkwise_leftInverse A A' f fun x =>
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.mono_symmetricSquareMap_of_stalkwise_leftInverse A A' f fun x =>
     Stacks.SheafOfModules.TopWedge.exists_stalkMapL_leftInverse_of_shortExact f g hfg hS x
 
 end TensorExteriorSymmetricAlgebras

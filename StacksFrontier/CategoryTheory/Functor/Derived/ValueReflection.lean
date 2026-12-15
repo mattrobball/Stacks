@@ -158,9 +158,10 @@ wanted.
   reflection.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -243,6 +244,7 @@ end Reflection
 end CategoryTheory.EssentiallyConstantInd
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section EventuallyConstant
 
@@ -302,13 +304,13 @@ cocone cannot be prescribed, since its vertex is manufactured by splitting an id
 theorem exists_isRightDerivedValueAt_of_comp [IsIdempotentComplete D'] {F : D ⥤ D'}
     {W : MorphismProperty D} {X : D} (G : D' ⥤ D'') [G.Full] [G.Faithful]
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ (F ⋙ G))}
-    (h : (F ⋙ G).IsRightDerivedValueAt W X c) :
-    ∃ c', F.IsRightDerivedValueAt W X c' := by
-  obtain ⟨s₀, r, hw⟩ := ((F ⋙ G).isRightDerivedValueAt_iff W X c).1 h
+    (h : (Functor.IsRightDerivedValueAt (F ⋙ G) W X c)) :
+    ∃ c', (Functor.IsRightDerivedValueAt F W X c') := by
+  obtain ⟨s₀, r, hw⟩ := ((isRightDerivedValueAt_iff (F ⋙ G) W X c)).1 h
   obtain ⟨c', r', hw'⟩ :=
     exists_isEssentiallyConstantWith_of_comp
       (M := MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) G hw
-  exact ⟨c', (F.isRightDerivedValueAt_iff W X c').2 ⟨s₀, r', hw'⟩⟩
+  exact ⟨c', ((isRightDerivedValueAt_iff F W X c')).2 ⟨s₀, r', hw'⟩⟩
 
 /-- **Right derivability descends along a full and faithful functor** whose source splits
 idempotents: if the right derived functor of `F ⋙ G` is everywhere defined, so is that of `F`.
@@ -317,7 +319,7 @@ statement Tag 09LK's proof needs with `G` the forgetful functor `D(E, d) ⥤ D(A
 however, is neither full nor faithful. -/
 theorem IsRightDerivable.of_comp [IsIdempotentComplete D'] {F : D ⥤ D'}
     {W : MorphismProperty D} (G : D' ⥤ D'') [G.Full] [G.Faithful]
-    (h : (F ⋙ G).IsRightDerivable W) : F.IsRightDerivable W := fun X => by
+    (h : (Functor.IsRightDerivable (F ⋙ G) W)) : (Functor.IsRightDerivable F W) := fun X => by
   obtain ⟨c, hc⟩ := h X
   exact exists_isRightDerivedValueAt_of_comp G hc
 
@@ -538,6 +540,7 @@ theorem exists_fullyFaithful_not_reflecting :
 end CategoryTheory.EssentiallyConstantInd
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-!
 ### Right derivability is not reflected by a conservative functor
@@ -630,17 +633,18 @@ theorem isRightDerivable_comp_and_not_isRightDerivable_of_map_eq_zero [HasZeroOb
     [U.PreservesZeroMorphisms] [U.ReflectsIsomorphisms]
     (hne : ∀ {n m : ℕ} (f : n ⟶ m), F.map f ≠ 0)
     (hstep : ∀ n : ℕ, U.map (F.map (homOfLE n.le_succ)) = 0) :
-    (F ⋙ U).IsRightDerivable ⊤ ∧ ¬ F.IsRightDerivable (⊤ : MorphismProperty ℕ) := by
+    (Functor.IsRightDerivable (F ⋙ U)) ⊤ ∧ ¬ (Functor.IsRightDerivable F (⊤ : MorphismProperty ℕ)) := by
   refine ⟨fun n => ?_, fun h => ?_⟩
   · obtain ⟨t, i, r, -, hw⟩ := exists_isEssentiallyConstantWith_isZero_natTopIndObject hstep n
-    exact ((F ⋙ U).exists_isRightDerivedValueAt_iff ⊤ n).2 ⟨t, i, r, hw⟩
+    exact ((exists_isRightDerivedValueAt_iff (F ⋙ U)) ⊤ n).2 ⟨t, i, r, hw⟩
   · obtain ⟨t, i, r, ht, hw⟩ := exists_isEssentiallyConstantWith_isZero_natTopIndObject hstep 0
     exact not_isEssentiallyConstantInd_of_isZero_comp (M := natTopIndObject F 0) U hw ht
       (j := natTopUnder (le_refl 0)) (fun _ τ => hne τ.right)
-      ((F.exists_isRightDerivedValueAt_iff ⊤ 0).1 (h 0))
+      (((exists_isRightDerivedValueAt_iff F) ⊤ 0).1 (h 0))
 
 end NatIndObject
 
 end CategoryTheory.Functor
 
 end
+end Stacks

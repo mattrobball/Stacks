@@ -83,17 +83,19 @@ top-level copy of it would be a duplicate declaration.
 * [Stacks Project, Tag 08U1](https://stacks.math.columbia.edu/tag/08U1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.DerivedLimit Stacks.SmallDerivedCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
@@ -101,7 +103,7 @@ attribute [local instance] enoughInjectives_modules_ringUniverse
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
 attribute [local instance] hasProduct_truncGETower_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- **The upper bound of [Stacks, Tag 08D4] part (3) for an algebraic space, at an arbitrary
@@ -133,11 +135,11 @@ theorem isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus
     [RF.IsRightDerivedFunctor alpha
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X hX) (ComplexShape.up ℤ))]
     (N : ℕ)
-    (hRF : ∀ M : Modules.{u, u} B S hS X hX, M.IsQuasicoherentOnSite →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero ((F.rightDerivedPlus p).obj M))
+    (hRF : ∀ M : Modules.{u, u} B S hS X hX, (SheafOfModules.IsQuasicoherentOnSite M) →
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X hX) i).obj E).IsQuasicoherentOnSite)
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS X hX) i).obj E)))
     (b : ℤ) (hE : E.IsLE b) : (RF.obj E).IsLE (b + (N : ℤ) - 1) := by
   let P : ObjectProperty (Modules.{u, u} B S hS X hX) :=
     SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -166,7 +168,7 @@ theorem isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus
     obtain ⟨hp', δ, hδ⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor
       F RF alpha (truncGETower (Modules.{u, u} B S hS X hX) K) K p hp
     let := hp'
-    have hlim' : IsDerivedLimit
+    have hlim' : CategoryTheory.Pretriangulated.IsDerivedLimit
         (truncGETower (Modules.{u, u} B S hS X hX) K ⋙ RF) (RF.obj K) := ⟨_, δ, hδ⟩
     have hbound : ∀ n : ℕ,
         ((truncGETower (Modules.{u, u} B S hS X hX) K ⋙ RF).obj ⟨n⟩).IsLE
@@ -209,3 +211,4 @@ theorem isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

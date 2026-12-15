@@ -43,11 +43,13 @@ epimorphic, so a morphism out of the union is determined by its two restrictions
 
 public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {R : Type*} [CommRing R]
 
@@ -223,20 +225,20 @@ private theorem quotientInfSquare_isPullback (I J : Ideal R) :
       (congrArg (fun f : s.pt ⟶ CommRingCat.of (R ⧸ J) => f.hom t) (fac₂ s)).symm
 
 
-private noncomputable def topSubschemeIso {S : Scheme.{u}} [IsAffine S]
+private noncomputable def topSubschemeIso {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
     (I : S.IdealSheafData) :
     Γ(I.subscheme, ⊤) ≅ CommRingCat.of
-      (Γ(S, ⊤) ⧸ I.ideal ⟨⊤, isAffineOpen_top S⟩) :=
-  I.subschemeObjIso ⟨⊤, isAffineOpen_top S⟩
+      (Γ(S, ⊤) ⧸ I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) :=
+  I.subschemeObjIso ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
 
-private theorem topSubschemeRestriction_compat {S : Scheme.{u}} [IsAffine S]
+private theorem topSubschemeRestriction_compat {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
     {I J : S.IdealSheafData} (h : I ≤ J) :
-    (topSubschemeIso I).inv ≫ (Scheme.IdealSheafData.inclusion h).appTop ≫
+    (topSubschemeIso I).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop ≫
         (topSubschemeIso J).hom =
       CommRingCat.ofHom (Ideal.quotientMap
-        (J.ideal ⟨⊤, isAffineOpen_top S⟩) (RingHom.id (Γ(S, ⊤))) (by
-          simpa using h ⟨⊤, isAffineOpen_top S⟩)) := by
-  let U : S.affineOpens := ⟨⊤, isAffineOpen_top S⟩
+        (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (RingHom.id (Γ(S, ⊤))) (by
+          simpa using h ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) := by
+  let U : S.affineOpens := ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
   let qI : Γ(S, ⊤) ⟶ CommRingCat.of (Γ(S, ⊤) ⧸ I.ideal U) :=
     CommRingCat.ofHom (Ideal.Quotient.mk (I.ideal U))
   let qJ : Γ(S, ⊤) ⟶ CommRingCat.of (Γ(S, ⊤) ⧸ J.ideal U) :=
@@ -254,12 +256,12 @@ private theorem topSubschemeRestriction_compat {S : Scheme.{u}} [IsAffine S]
     simpa [qJ, topSubschemeIso, U] using J.subschemeι_app U
   apply (cancel_epi qI).mp
   calc
-    qI ≫ (topSubschemeIso I).inv ≫ (Scheme.IdealSheafData.inclusion h).appTop ≫
+    qI ≫ (topSubschemeIso I).inv ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop ≫
         (topSubschemeIso J).hom =
-      I.subschemeι.appTop ≫ (Scheme.IdealSheafData.inclusion h).appTop ≫
+      I.subschemeι.appTop ≫ (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop ≫
         (topSubschemeIso J).hom := by simp only [hIapp, Category.assoc]
     _ = J.subschemeι.appTop ≫ (topSubschemeIso J).hom := by
-      rw [← Category.assoc, ← Scheme.Hom.comp_appTop, Scheme.IdealSheafData.inclusion_subschemeι]
+      rw [← Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
     _ = qJ := by
       rw [hJapp]
       simp
@@ -267,84 +269,84 @@ private theorem topSubschemeRestriction_compat {S : Scheme.{u}} [IsAffine S]
       apply CommRingCat.hom_ext
       simp [qI, qJ, q, U, Ideal.quotientMap_comp_mk]
 
-private theorem topGammaUnionSquare_isPullback {S : Scheme.{u}} [IsAffine S]
+private theorem topGammaUnionSquare_isPullback {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
     (I J : S.IdealSheafData) :
     IsPullback
       (CommRingCat.ofHom
-        (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left).appTop.hom)
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left).appTop.hom)
       (CommRingCat.ofHom
-        (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right).appTop.hom)
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right).appTop.hom)
       (CommRingCat.ofHom
-        (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left).appTop.hom)
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left).appTop.hom)
       (CommRingCat.ofHom
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right).appTop.hom) := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right).appTop.hom) := by
   let eU := topSubschemeIso (I ⊓ J)
   let eI := topSubschemeIso I
   let eJ := topSubschemeIso J
   let eP := topSubschemeIso (I ⊔ J)
-  let fI := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
-  let fJ := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
-  let gI := Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left
-  let gJ := Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right
+  let fI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
+  let fJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
+  let gI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left
+  let gJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right
   have hcompatI : eU.inv ≫ fI.appTop ≫ eI.hom = CommRingCat.ofHom (quotientInfToI
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) :=
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) :=
     topSubschemeRestriction_compat (S := S) (I := I ⊓ J) (J := I) inf_le_left
   have hcompatJ : eU.inv ≫ fJ.appTop ≫ eJ.hom = CommRingCat.ofHom (quotientInfToJ
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) :=
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) :=
     topSubschemeRestriction_compat (S := S) (I := I ⊓ J) (J := J) inf_le_right
   have hcompatPI : eI.inv ≫ gI.appTop ≫ eP.hom = CommRingCat.ofHom (quotientIToSup
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) :=
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) :=
     topSubschemeRestriction_compat (S := S) (I := I) (J := I ⊔ J) le_sup_left
   have hcompatPJ : eJ.inv ≫ gJ.appTop ≫ eP.hom = CommRingCat.ofHom (quotientJToSup
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) :=
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) :=
     topSubschemeRestriction_compat (S := S) (I := J) (J := I ⊔ J) le_sup_right
   have cI : eU.hom ≫ CommRingCat.ofHom (quotientInfToI
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) =
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) =
       CommRingCat.ofHom fI.appTop.hom ≫ eI.hom := by
     rw [← hcompatI]
     simp
   have cJ : eU.hom ≫ CommRingCat.ofHom (quotientInfToJ
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) =
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) =
       CommRingCat.ofHom fJ.appTop.hom ≫ eJ.hom := by
     rw [← hcompatJ]
     simp
   have cPI : eI.hom ≫ CommRingCat.ofHom (quotientIToSup
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) =
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) =
       CommRingCat.ofHom gI.appTop.hom ≫ eP.hom := by
     calc
       _ = eI.hom ≫ (eI.inv ≫ gI.appTop ≫ eP.hom) := by rw [← hcompatPI]; simp
       _ = gI.appTop ≫ eP.hom := by simp
   have cPJ : eJ.hom ≫ CommRingCat.ofHom (quotientJToSup
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩)) =
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩)) =
       CommRingCat.ofHom gJ.appTop.hom ≫ eP.hom := by
     calc
       _ = eJ.hom ≫ (eJ.inv ≫ gJ.appTop ≫ eP.hom) := by rw [← hcompatPJ]; simp
       _ = gJ.appTop ≫ eP.hom := by simp
   exact IsPullback.of_iso' (quotientInfSquare_isPullback
-      (I.ideal ⟨⊤, isAffineOpen_top S⟩) (J.ideal ⟨⊤, isAffineOpen_top S⟩))
+      (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩) (J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩))
     eU eI eJ eP cI cJ cPI cPJ
 
-private theorem affineTarget_lift {S T : Scheme.{u}} [IsAffine S] [IsAffine T]
+private theorem affineTarget_lift {S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
     (I J : S.IdealSheafData)
     (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
-    (hcompat : (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
-      (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g) :
+    (hcompat : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g) :
     ∃ k : (I ⊓ J).subscheme ⟶ T,
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
-  have _ : IsAffine I.subscheme := isAffine_of_isAffineHom I.subschemeι
-  have _ : IsAffine J.subscheme := isAffine_of_isAffineHom J.subschemeι
-  have _ : IsAffine (I ⊓ J).subscheme := isAffine_of_isAffineHom (I ⊓ J).subschemeι
-  have _ : IsAffine (I ⊔ J).subscheme := isAffine_of_isAffineHom (I ⊔ J).subschemeι
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
+  have _ : AlgebraicGeometry.IsAffine I.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom I.subschemeι
+  have _ : AlgebraicGeometry.IsAffine J.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom J.subschemeι
+  have _ : AlgebraicGeometry.IsAffine (I ⊓ J).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (I ⊓ J).subschemeι
+  have _ : AlgebraicGeometry.IsAffine (I ⊔ J).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (I ⊔ J).subschemeι
   have hring := topGammaUnionSquare_isPullback I J
-  let uI := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
-  let uJ := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
-  let iP := Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left
-  let jP := Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right
+  let uI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
+  let uJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
+  let iP := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left
+  let jP := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right
   have w : CommRingCat.ofHom f.appTop.hom ≫ CommRingCat.ofHom iP.appTop.hom =
       CommRingCat.ofHom g.appTop.hom ≫ CommRingCat.ofHom jP.appTop.hom := by
-    have hh := congrArg Scheme.Hom.appTop hcompat
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at hh
+    have hh := congrArg AlgebraicGeometry.Scheme.Hom.appTop hcompat
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at hh
     exact congrArg (fun q => CommRingCat.ofHom q.hom) hh
   let φ : CommRingCat.of Γ(T, ⊤) ⟶ CommRingCat.of Γ((I ⊓ J).subscheme, ⊤) :=
     hring.lift (CommRingCat.ofHom f.appTop.hom) (CommRingCat.ofHom g.appTop.hom) w
@@ -353,35 +355,35 @@ private theorem affineTarget_lift {S T : Scheme.{u}} [IsAffine S] [IsAffine T]
   have hφJ : φ ≫ CommRingCat.ofHom uJ.appTop.hom = CommRingCat.ofHom g.appTop.hom :=
     hring.lift_snd _ _ w
   let k : (I ⊓ J).subscheme ⟶ T :=
-    (I ⊓ J).subscheme.isoSpec.hom ≫ Spec.map φ ≫ T.isoSpec.inv
-  have key {A : Scheme.{u}} [IsAffine A] (u : A ⟶ (I ⊓ J).subscheme) (h : A ⟶ T)
+    (I ⊓ J).subscheme.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ ≫ T.isoSpec.inv
+  have key {A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] (u : A ⟶ (I ⊓ J).subscheme) (h : A ⟶ T)
       (hφ : φ ≫ CommRingCat.ofHom u.appTop.hom = CommRingCat.ofHom h.appTop.hom) :
       u ≫ k = h := by
-    have hSpec : Spec.map u.appTop ≫ Spec.map φ = Spec.map h.appTop := by
-      rw [← Spec.map_comp]
-      exact congrArg Spec.map hφ
+    have hSpec : AlgebraicGeometry.Spec.map u.appTop ≫ AlgebraicGeometry.Spec.map φ = AlgebraicGeometry.Spec.map h.appTop := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map hφ
     apply (cancel_mono T.isoSpec.hom).mp
     calc
-      u ≫ k ≫ T.isoSpec.hom = u ≫ ((I ⊓ J).subscheme.isoSpec.hom ≫ Spec.map φ) := by
+      u ≫ k ≫ T.isoSpec.hom = u ≫ ((I ⊓ J).subscheme.isoSpec.hom ≫ AlgebraicGeometry.Spec.map φ) := by
         dsimp [k]
         simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
-      _ = A.isoSpec.hom ≫ Spec.map u.appTop ≫ Spec.map φ := by
-        rw [← Category.assoc, ← Scheme.isoSpec_hom_naturality u, Category.assoc]
+      _ = A.isoSpec.hom ≫ AlgebraicGeometry.Spec.map u.appTop ≫ AlgebraicGeometry.Spec.map φ := by
+        rw [← Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality u, Category.assoc]
       _ = h ≫ T.isoSpec.hom := by
         rw [hSpec]
-        exact Scheme.isoSpec_hom_naturality h
+        exact AlgebraicGeometry.Scheme.isoSpec_hom_naturality h
   exact ⟨k, key uI f hφI, key uJ g hφJ⟩
 
-private theorem affineTarget_existsUnique {S T : Scheme.{u}} [IsAffine S] [IsAffine T]
+private theorem affineTarget_existsUnique {S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
     (I J : S.IdealSheafData) :
     ∀ (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
-      (_h : (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g),
+      (_h : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g),
       ∃! k : (I ⊓ J).subscheme ⟶ T,
-        (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
-        (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
   intro f g h
-  have _ : IsAffine (I ⊓ J).subscheme := isAffine_of_isAffineHom (I ⊓ J).subschemeι
+  have _ : AlgebraicGeometry.IsAffine (I ⊓ J).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom (I ⊓ J).subschemeι
   have hring := topGammaUnionSquare_isPullback I J
   obtain ⟨k, hk₁, hk₂⟩ := affineTarget_lift I J f g h
   refine ⟨k, ⟨hk₁, hk₂⟩, ?_⟩
@@ -389,37 +391,37 @@ private theorem affineTarget_existsUnique {S T : Scheme.{u}} [IsAffine S] [IsAff
   apply (cancel_mono T.isoSpec.hom).mp
   have hmaps : CommRingCat.ofHom k'.appTop.hom = CommRingCat.ofHom k.appTop.hom := by
     apply hring.hom_ext
-    · have h₁ := congrArg Scheme.Hom.appTop hk₁
-      have h₁' := congrArg Scheme.Hom.appTop hk'.1
-      rw [Scheme.Hom.comp_appTop] at h₁ h₁'
+    · have h₁ := congrArg AlgebraicGeometry.Scheme.Hom.appTop hk₁
+      have h₁' := congrArg AlgebraicGeometry.Scheme.Hom.appTop hk'.1
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h₁ h₁'
       simpa only [← CommRingCat.ofHom_comp] using
         congrArg (fun z => CommRingCat.ofHom z.hom) (h₁'.trans h₁.symm)
-    · have h₂ := congrArg Scheme.Hom.appTop hk₂
-      have h₂' := congrArg Scheme.Hom.appTop hk'.2
-      rw [Scheme.Hom.comp_appTop] at h₂ h₂'
+    · have h₂ := congrArg AlgebraicGeometry.Scheme.Hom.appTop hk₂
+      have h₂' := congrArg AlgebraicGeometry.Scheme.Hom.appTop hk'.2
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h₂ h₂'
       simpa only [← CommRingCat.ofHom_comp] using
         congrArg (fun z => CommRingCat.ofHom z.hom) (h₂'.trans h₂.symm)
-  have hSpec : Spec.map k'.appTop = Spec.map k.appTop := by
+  have hSpec : AlgebraicGeometry.Spec.map k'.appTop = AlgebraicGeometry.Spec.map k.appTop := by
     simpa only [CommRingCat.ofHom_hom] using
-      (congrArg (fun q => Spec.map q) hmaps)
+      (congrArg (fun q => AlgebraicGeometry.Spec.map q) hmaps)
   calc
-    k' ≫ T.isoSpec.hom = (I ⊓ J).subscheme.isoSpec.hom ≫ Spec.map k'.appTop :=
-      (Scheme.isoSpec_hom_naturality k').symm
+    k' ≫ T.isoSpec.hom = (I ⊓ J).subscheme.isoSpec.hom ≫ AlgebraicGeometry.Spec.map k'.appTop :=
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality k').symm
     _ = (I ⊓ J).subscheme.isoSpec.hom ≫
-        Spec.map k.appTop := by rw [hSpec]
-    _ = k ≫ T.isoSpec.hom := Scheme.isoSpec_hom_naturality k
+        AlgebraicGeometry.Spec.map k.appTop := by rw [hSpec]
+    _ = k ≫ T.isoSpec.hom := AlgebraicGeometry.Scheme.isoSpec_hom_naturality k
 
-private theorem factors_through_affineOpen {X T : Scheme.{u}} (U : T.affineOpens)
+private theorem factors_through_affineOpen {X T : AlgebraicGeometry.Scheme.{u}} (U : T.affineOpens)
     (f : X ⟶ T) (h : ∀ x, f x ∈ (U : T.Opens)) :
     ∃ g : X ⟶ U.val.toScheme, g ≫ U.val.ι = f :=
-  ⟨IsOpenImmersion.lift U.val.ι f (by simpa [Set.range_subset_iff] using h),
-    IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift U.val.ι f (by simpa [Set.range_subset_iff] using h),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
-private theorem support_inf_eq_sup {S : Scheme.{u}} (I J : S.IdealSheafData) :
+private theorem support_inf_eq_sup {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     (I ⊓ J).support = I.support ⊔ J.support := by
   apply le_antisymm
-  · rw [← Scheme.IdealSheafData.support_mul]
-    apply Scheme.IdealSheafData.support_antitone
+  · rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_mul]
+    apply AlgebraicGeometry.Scheme.IdealSheafData.support_antitone
     apply le_inf
     · intro U
       change I.ideal U * J.ideal U ≤ I.ideal U
@@ -427,44 +429,44 @@ private theorem support_inf_eq_sup {S : Scheme.{u}} (I J : S.IdealSheafData) :
     · intro U
       change I.ideal U * J.ideal U ≤ J.ideal U
       exact Ideal.mul_le_right
-  · exact sup_le (Scheme.IdealSheafData.support_antitone inf_le_left)
-      (Scheme.IdealSheafData.support_antitone inf_le_right)
+  · exact sup_le (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone inf_le_left)
+      (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone inf_le_right)
 
 /-- Every point of `I ⊓ J` comes from `I` or from `J`. -/
-private theorem exists_inclusion_eq_or {S : Scheme.{u}} (I J : S.IdealSheafData)
+private theorem exists_inclusion_eq_or {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     (x : (I ⊓ J).subscheme) :
-    (∃ y, Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left y = x) ∨
-      ∃ y, Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right y = x := by
+    (∃ y, AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left y = x) ∨
+      ∃ y, AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right y = x := by
     have key {K : S.IdealSheafData} (h : I ⊓ J ≤ K)
         (hx : (I ⊓ J).subschemeι x ∈ (K.support : Set S)) :
-        ∃ y, Scheme.IdealSheafData.inclusion h y = x := by
+        ∃ y, AlgebraicGeometry.Scheme.IdealSheafData.inclusion h y = x := by
       obtain ⟨y, hy⟩ : (I ⊓ J).subschemeι x ∈ Set.range K.subschemeι := by
-        rw [Scheme.IdealSheafData.range_subschemeι]
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
         exact hx
-      refine ⟨y, (IsClosedImmersion.isClosedEmbedding (I ⊓ J).subschemeι).injective ?_⟩
-      simpa only [← Scheme.Hom.comp_apply, Scheme.IdealSheafData.inclusion_subschemeι] using hy
+      refine ⟨y, (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding (I ⊓ J).subschemeι).injective ?_⟩
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι] using hy
     have hx : (I ⊓ J).subschemeι x ∈ ((I ⊓ J).support : Set S) := by
-      rw [← Scheme.IdealSheafData.range_subschemeι]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact ⟨x, rfl⟩
     rw [support_inf_eq_sup] at hx
     rcases hx with hx | hx
     · exact Or.inl (key _ hx)
     · exact Or.inr (key _ hx)
 
-private theorem affineOpenTarget_existsUnique {S T : Scheme.{u}} [IsAffine S]
+private theorem affineOpenTarget_existsUnique {S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
     (I J : S.IdealSheafData) (U : T.affineOpens)
     (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
-    (hcompat : (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
-      (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g)
+    (hcompat : (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g)
     (hf : ∀ x, f x ∈ (U : T.Opens)) (hg : ∀ x, g x ∈ (U : T.Opens)) :
     ∃! k : (I ⊓ J).subscheme ⟶ T,
-    (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
-    (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ k = f ∧
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ k = g := by
   obtain ⟨f', hf'⟩ := factors_through_affineOpen U f hf
   obtain ⟨g', hg'⟩ := factors_through_affineOpen U g hg
   have hcompat' :
-      (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f' =
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g' := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f' =
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g' := by
     apply (cancel_mono U.val.ι).mp
     rwa [Category.assoc, hf', Category.assoc, hg']
   obtain ⟨k', ⟨hkI, hkJ⟩, hk_unique⟩ := affineTarget_existsUnique I J f' g' hcompat'
@@ -472,121 +474,121 @@ private theorem affineOpenTarget_existsUnique {S T : Scheme.{u}} [IsAffine S]
     fun l hl => ?_⟩
   have hlrange (x) : l x ∈ (U : T.Opens) := by
     rcases exists_inclusion_eq_or I J x with ⟨y, rfl⟩ | ⟨y, rfl⟩
-    · rw [← Scheme.Hom.comp_apply, hl.1]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hl.1]
       exact hf y
-    · rw [← Scheme.Hom.comp_apply, hl.2]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hl.2]
       exact hg y
   obtain ⟨l', hl'⟩ := factors_through_affineOpen U l hlrange
   have hlI :
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ l' = f' := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) ≫ l' = f' := by
     apply (cancel_mono U.val.ι).mp
     rw [Category.assoc, hl', hl.1, hf']
   have hlJ :
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ l' = g' := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) ≫ l' = g' := by
     apply (cancel_mono U.val.ι).mp
     rw [Category.assoc, hl', hl.2, hg']
   rw [← hl', hk_unique l' ⟨hlI, hlJ⟩]
 
-private theorem comap_inf_of_isOpenImmersion {X Y : Scheme.{u}}
-    (I J : Y.IdealSheafData) (f : X ⟶ Y) [IsOpenImmersion f] :
+private theorem comap_inf_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (I J : Y.IdealSheafData) (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] :
     (I ⊓ J).comap f = I.comap f ⊓ J.comap f := by
-  apply Scheme.IdealSheafData.ext
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext
   funext U
   let V : Y.affineOpens := ⟨f ''ᵁ (U : X.Opens), U.property.image_of_isOpenImmersion f⟩
   change ((I ⊓ J).comap f).ideal U = (I.comap f ⊓ J.comap f).ideal U
-  rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := I ⊓ J) f U]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := I ⊓ J) f U]
   have h₁ : (I ⊓ J).ideal V = I.ideal V ⊓ J.ideal V :=
-    congrArg (fun F => F V) (Scheme.IdealSheafData.ideal_inf (I := I) (J := J))
+    congrArg (fun F => F V) (AlgebraicGeometry.Scheme.IdealSheafData.ideal_inf (I := I) (J := J))
   have h₂ : (I.comap f ⊓ J.comap f).ideal U = (I.comap f).ideal U ⊓ (J.comap f).ideal U :=
-    congrArg (fun F => F U) (Scheme.IdealSheafData.ideal_inf (I := I.comap f) (J := J.comap f))
-  rw [h₁, h₂, Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := I) f U,
-    Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := J) f U]
+    congrArg (fun F => F U) (AlgebraicGeometry.Scheme.IdealSheafData.ideal_inf (I := I.comap f) (J := J.comap f))
+  rw [h₁, h₂, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := I) f U,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I := J) f U]
   exact Ideal.comap_inf _ _ _
 
-private theorem branchMaps_agree_on_overlap {S T : Scheme.{u}}
+private theorem branchMaps_agree_on_overlap {S T : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
     (hcompat :
-      (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g)
     {x : I.subscheme} {y : J.subscheme}
     (hxy :
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) x =
-        (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) y) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) x =
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) y) :
     f x = g y := by
   let C := I ⊔ J
-  let cI := Scheme.IdealSheafData.inclusion (I := I) (J := C) le_sup_left
-  let cJ := Scheme.IdealSheafData.inclusion (I := J) (J := C) le_sup_right
+  let cI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := C) le_sup_left
+  let cJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := C) le_sup_right
   have hS : I.subschemeι x = J.subschemeι y := by
     have h := congrArg (I ⊓ J).subschemeι hxy
-    simpa only [← Scheme.Hom.comp_apply, Scheme.IdealSheafData.inclusion_subschemeι] using h
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι] using h
   have hx : I.subschemeι x ∈ (I.support : Set S) := by
-    rw [← Scheme.IdealSheafData.range_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨x, rfl⟩
   have hy : J.subschemeι y ∈ (J.support : Set S) := by
-    rw [← Scheme.IdealSheafData.range_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨y, rfl⟩
   have hC : I.subschemeι x ∈ (C.support : Set S) := by
-    rw [Scheme.IdealSheafData.support_sup]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup]
     exact ⟨hx, hS ▸ hy⟩
   have hCrange : I.subschemeι x ∈ Set.range C.subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact hC
   obtain ⟨z, hz⟩ := hCrange
   have hzI' : I.subschemeι (cI z) = I.subschemeι x := by
     change ((cI ≫ I.subschemeι) z) = I.subschemeι x
-    rw [Scheme.IdealSheafData.inclusion_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
     exact hz
   have hzI : cI z = x :=
-    (IsClosedImmersion.isClosedEmbedding I.subschemeι).injective hzI'
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding I.subschemeι).injective hzI'
   have hzJ' : J.subschemeι (cJ z) = J.subschemeι y := by
     change ((cJ ≫ J.subschemeι) z) = J.subschemeι y
-    rw [Scheme.IdealSheafData.inclusion_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
     exact hz.trans hS
   have hzJ : cJ z = y :=
-    (IsClosedImmersion.isClosedEmbedding J.subschemeι).injective hzJ'
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding J.subschemeι).injective hzJ'
   have heval := congrArg (fun q : C.subscheme ⟶ T => q z) hcompat
   have heval' : f (cI z) = g (cJ z) := by
-    simpa only [Scheme.Hom.comp_apply] using heval
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using heval
   rw [hzI, hzJ] at heval'
   exact heval'
 
-private theorem existsUnique_continuous_unionBase {S T : Scheme.{u}}
+private theorem existsUnique_continuous_unionBase {S T : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
     (hcompat :
-      (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
-        (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left) ≫ f =
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) ≫ g) :
     ∃! h : (I ⊓ J).subscheme → T,
       Continuous h ∧
-        (∀ x, h ((Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) x) = f x) ∧
-        (∀ y, h ((Scheme.IdealSheafData.inclusion
+        (∀ x, h ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left) x) = f x) ∧
+        (∀ y, h ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion
           (I := I ⊓ J) (J := J) inf_le_right) y) = g y) := by
-  let uI := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
-  let uJ := Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
+  let uI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left
+  let uJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right
   have hcover : Set.range uI ∪ Set.range uJ = Set.univ :=
     Set.eq_univ_iff_forall.mpr (exists_inclusion_eq_or I J)
   obtain ⟨h, ⟨hhI, hhJ⟩, huniq⟩ := existsUnique_function_of_cover uI uJ f g
-    (IsClosedImmersion.isClosedEmbedding uI).injective
-    (IsClosedImmersion.isClosedEmbedding uJ).injective hcover
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding uI).injective
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding uJ).injective hcover
     (fun x y hxy => branchMaps_agree_on_overlap I J f g hcompat hxy)
   refine ⟨h, ⟨continuous_of_closed_cover uI uJ f g h
-    (IsClosedImmersion.isClosedEmbedding uI) (IsClosedImmersion.isClosedEmbedding uJ)
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding uI) (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding uJ)
     hcover f.continuous g.continuous (funext hhI) (funext hhJ), hhI, hhJ⟩,
     fun k hk => huniq k ⟨hk.2.1, hk.2.2⟩⟩
 
-private theorem exists_affineOpen_neighborhood_in_open {X Y : Scheme.{u}}
-    (i : X ⟶ Y) [IsClosedImmersion i] (U : X.Opens) (x : X) (hx : x ∈ U) :
+private theorem exists_affineOpen_neighborhood_in_open {X Y : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (U : X.Opens) (x : X) (hx : x ∈ U) :
     ∃ V : Y.affineOpens, i x ∈ (V : Y.Opens) ∧
       ∀ y : X, i y ∈ (V : Y.Opens) → y ∈ U := by
   have hInd : Topology.IsInducing i.base :=
-    (IsClosedImmersion.isClosedEmbedding i).isInducing
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).isInducing
   let V' : Y.Opens := hInd.functorObj U
   have hxV' : i x ∈ V' := (hInd.mem_functorObj_iff U).2 hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open hxV' V'.is_open'
   exact ⟨⟨V, hV⟩, hxV, fun y hy => (hInd.mem_functorObj_iff U).1 (hVU hy)⟩
 
-private theorem exists_affineChart_neighborhood {X S T : Scheme.{u}}
-    (i : X ⟶ S) [IsClosedImmersion i] (h : X → T) (hh : Continuous h) (x : X) :
+private theorem exists_affineChart_neighborhood {X S T : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] (h : X → T) (hh : Continuous h) (x : X) :
     ∃ (U : T.affineOpens) (V : S.affineOpens), i x ∈ (V : S.Opens) ∧
       ∀ y : X, i y ∈ (V : S.Opens) → h y ∈ (U : T.Opens) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
@@ -596,39 +598,39 @@ private theorem exists_affineChart_neighborhood {X S T : Scheme.{u}}
   obtain ⟨V, hxV, hVW⟩ := exists_affineOpen_neighborhood_in_open i W x hxU
   exact ⟨⟨U, hU⟩, V, hxV, hVW⟩
 
-private noncomputable def restrictSubschemeToAffine {S : Scheme.{u}} (I : S.IdealSheafData)
+private noncomputable def restrictSubschemeToAffine {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
     (V : S.affineOpens) : (I.comap V.val.ι).subscheme ⟶ I.subscheme :=
   (I.comapIso V.val.ι).hom ≫ pullback.snd V.val.ι I.subschemeι
 
 @[reassoc]
-private theorem restrictSubschemeToAffine_subschemeι {S : Scheme.{u}}
+private theorem restrictSubschemeToAffine_subschemeι {S : AlgebraicGeometry.Scheme.{u}}
     (I : S.IdealSheafData) (V : S.affineOpens) :
     restrictSubschemeToAffine I V ≫ I.subschemeι =
       (I.comap V.val.ι).subschemeι ≫ V.val.ι := by
   dsimp [restrictSubschemeToAffine]
-  rw [Scheme.IdealSheafData.comapIso_hom_snd,
-    Scheme.IdealSheafData.subschemeMap_subschemeι]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_snd,
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι]
 
 attribute [local simp] restrictSubschemeToAffine_subschemeι
 attribute [local simp] restrictSubschemeToAffine_subschemeι_assoc
 
-private theorem restrictedBranchMaps_compatible {S T : Scheme.{u}}
+private theorem restrictedBranchMaps_compatible {S T : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (V : S.affineOpens)
     (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
     (hcompat :
-      Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
-        Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g) :
-    Scheme.IdealSheafData.inclusion
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g) :
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (I := I.comap V.val.ι) (J := I.comap V.val.ι ⊔ J.comap V.val.ι) le_sup_left ≫
         (restrictSubschemeToAffine I V ≫ f) =
-      Scheme.IdealSheafData.inclusion
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (I := J.comap V.val.ι) (J := I.comap V.val.ι ⊔ J.comap V.val.ι) le_sup_right ≫
         (restrictSubschemeToAffine J V ≫ g) := by
   let IV := I.comap V.val.ι
   let JV := J.comap V.val.ι
   let PV := IV ⊔ JV
-  let lI := Scheme.IdealSheafData.inclusion (I := IV) (J := PV) le_sup_left
-  let lJ := Scheme.IdealSheafData.inclusion (I := JV) (J := PV) le_sup_right
+  let lI := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := IV) (J := PV) le_sup_left
+  let lJ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := JV) (J := PV) le_sup_right
   let rI := restrictSubschemeToAffine I V
   let rJ := restrictSubschemeToAffine J V
   let pI : PV.subscheme ⟶ I.subscheme := lI ≫ rI
@@ -648,8 +650,8 @@ private theorem restrictedBranchMaps_compatible {S T : Scheme.{u}}
       _ = pJ ≫ J.subschemeι := by
         simp [pJ, Category.assoc]
   let P := I ⊔ J
-  let iP := Scheme.IdealSheafData.inclusion (I := I) (J := P) le_sup_left
-  let jP := Scheme.IdealSheafData.inclusion (I := J) (J := P) le_sup_right
+  let iP := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := P) le_sup_left
+  let jP := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := P) le_sup_right
   let hPB := isPullback_subscheme_sup S I J
   let q : PV.subscheme ⟶ P.subscheme := hPB.lift pI pJ hbase
   calc
@@ -660,28 +662,28 @@ private theorem restrictedBranchMaps_compatible {S T : Scheme.{u}}
     _ = pJ ≫ g := by rw [hPB.lift_snd pI pJ hbase]
     _ = lJ ≫ (rJ ≫ g) := rfl
 
-private noncomputable def subschemeOpenInclusion {S : Scheme.{u}}
+private noncomputable def subschemeOpenInclusion {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) (V : S.Opens) :
     (J.subschemeι ⁻¹ᵁ V).toScheme ⟶ (I.subschemeι ⁻¹ᵁ V).toScheme :=
-  (Scheme.IdealSheafData.inclusion h).resLE _ _ (by
-    rw [← Scheme.Hom.comp_preimage, Scheme.IdealSheafData.inclusion_subschemeι])
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).resLE _ _ (by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι])
 
 @[reassoc]
-private lemma subschemeOpenInclusion_ι {S : Scheme.{u}}
+private lemma subschemeOpenInclusion_ι {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) (V : S.Opens) :
     subschemeOpenInclusion h V ≫ (I.subschemeι ⁻¹ᵁ V).ι =
-      (J.subschemeι ⁻¹ᵁ V).ι ≫ Scheme.IdealSheafData.inclusion h := by
+      (J.subschemeι ⁻¹ᵁ V).ι ≫ AlgebraicGeometry.Scheme.IdealSheafData.inclusion h := by
   simp [subschemeOpenInclusion]
 
 attribute [local simp] subschemeOpenInclusion_ι subschemeOpenInclusion_ι_assoc
 
-private noncomputable def subschemeOpenIso {S : Scheme.{u}}
+private noncomputable def subschemeOpenIso {S : AlgebraicGeometry.Scheme.{u}}
     (I : S.IdealSheafData) (V : S.Opens) :
     (I.comap V.ι).subscheme ≅ (I.subschemeι ⁻¹ᵁ V).toScheme :=
-  I.comapIso V.ι ≪≫ pullbackSymmetry _ _ ≪≫ pullbackRestrictIsoRestrict I.subschemeι V
+  I.comapIso V.ι ≪≫ pullbackSymmetry _ _ ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict I.subschemeι V
 
 @[reassoc]
-private lemma subschemeOpenIso_hom_ι {S : Scheme.{u}}
+private lemma subschemeOpenIso_hom_ι {S : AlgebraicGeometry.Scheme.{u}}
     (I : S.IdealSheafData) (V : S.Opens) :
     (subschemeOpenIso I V).hom ≫ (I.subschemeι ⁻¹ᵁ V).ι =
       (I.comapIso V.ι).hom ≫ pullback.snd _ _ := by
@@ -690,7 +692,7 @@ private lemma subschemeOpenIso_hom_ι {S : Scheme.{u}}
 attribute [local simp] subschemeOpenIso_hom_ι subschemeOpenIso_hom_ι_assoc
 
 @[reassoc]
-private lemma subschemeOpenIso_hom_ι_subschemeι {S : Scheme.{u}}
+private lemma subschemeOpenIso_hom_ι_subschemeι {S : AlgebraicGeometry.Scheme.{u}}
     (I : S.IdealSheafData) (V : S.Opens) :
     (subschemeOpenIso I V).hom ≫ (I.subschemeι ⁻¹ᵁ V).ι ≫ I.subschemeι =
       (I.comap V.ι).subschemeι ≫ V.ι := by
@@ -698,19 +700,19 @@ private lemma subschemeOpenIso_hom_ι_subschemeι {S : Scheme.{u}}
 
 attribute [local simp] subschemeOpenIso_hom_ι_subschemeι subschemeOpenIso_hom_ι_subschemeι_assoc
 
-private lemma subscheme_eqToHom {S : Scheme.{u}} {I J : S.IdealSheafData} (h : I = J) :
-    eqToHom (congrArg Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
+private lemma subscheme_eqToHom {S : AlgebraicGeometry.Scheme.{u}} {I J : S.IdealSheafData} (h : I = J) :
+    eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
   subst J
   simp
 
-private noncomputable def unionOpenIso {S : Scheme.{u}}
+private noncomputable def unionOpenIso {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (V : S.Opens) :
     (I.comap V.ι ⊓ J.comap V.ι).subscheme ≅ ((I ⊓ J).subschemeι ⁻¹ᵁ V).toScheme :=
-  eqToIso (congrArg Scheme.IdealSheafData.subscheme
+  eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme
     (comap_inf_of_isOpenImmersion I J V.ι).symm) ≪≫ subschemeOpenIso (I ⊓ J) V
 
 @[reassoc]
-private lemma unionOpenIso_hom_ι_subschemeι {S : Scheme.{u}}
+private lemma unionOpenIso_hom_ι_subschemeι {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (V : S.Opens) :
     (unionOpenIso I J V).hom ≫ ((I ⊓ J).subschemeι ⁻¹ᵁ V).ι ≫ (I ⊓ J).subschemeι =
       (I.comap V.ι ⊓ J.comap V.ι).subschemeι ≫ V.ι := by
@@ -721,9 +723,9 @@ private lemma unionOpenIso_hom_ι_subschemeι {S : Scheme.{u}}
 attribute [local simp] unionOpenIso_hom_ι_subschemeι unionOpenIso_hom_ι_subschemeι_assoc
 
 @[reassoc]
-private lemma unionOpenIso_inclusion_left {S : Scheme.{u}}
+private lemma unionOpenIso_inclusion_left {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (V : S.Opens) :
-    Scheme.IdealSheafData.inclusion
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (I := I.comap V.ι ⊓ J.comap V.ι) (J := I.comap V.ι) inf_le_left ≫
         (unionOpenIso I J V).hom =
       (subschemeOpenIso I V).hom ≫ subschemeOpenInclusion inf_le_left V := by
@@ -733,9 +735,9 @@ private lemma unionOpenIso_inclusion_left {S : Scheme.{u}}
 attribute [local simp] unionOpenIso_inclusion_left unionOpenIso_inclusion_left_assoc
 
 @[reassoc]
-private lemma unionOpenIso_inclusion_right {S : Scheme.{u}}
+private lemma unionOpenIso_inclusion_right {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) (V : S.Opens) :
-    Scheme.IdealSheafData.inclusion
+    AlgebraicGeometry.Scheme.IdealSheafData.inclusion
         (I := I.comap V.ι ⊓ J.comap V.ι) (J := J.comap V.ι) inf_le_right ≫
         (unionOpenIso I J V).hom =
       (subschemeOpenIso J V).hom ≫ subschemeOpenInclusion inf_le_right V := by
@@ -744,13 +746,13 @@ private lemma unionOpenIso_inclusion_right {S : Scheme.{u}}
 
 attribute [local simp] unionOpenIso_inclusion_right unionOpenIso_inclusion_right_assoc
 
-private lemma union_hom_ext {S T : Scheme.{u}} (I J : S.IdealSheafData)
+private lemma union_hom_ext {S T : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     (k l : (I ⊓ J).subscheme ⟶ T)
-    (hI : Scheme.IdealSheafData.inclusion inf_le_left ≫ k =
-      Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left ≫ l)
-    (hJ : Scheme.IdealSheafData.inclusion inf_le_right ≫ k =
-      Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right ≫ l) : k = l := by
-  apply Scheme.hom_ext_of_forall
+    (hI : AlgebraicGeometry.Scheme.IdealSheafData.inclusion inf_le_left ≫ k =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left ≫ l)
+    (hJ : AlgebraicGeometry.Scheme.IdealSheafData.inclusion inf_le_right ≫ k =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right ≫ l) : k = l := by
+  apply AlgebraicGeometry.Scheme.hom_ext_of_forall
   intro x
   obtain ⟨U, V, hxV, hVU⟩ :=
     exists_affineChart_neighborhood (I ⊓ J).subschemeι k k.continuous x
@@ -758,9 +760,9 @@ private lemma union_hom_ext {S T : Scheme.{u}} (I J : S.IdealSheafData)
   let e := unionOpenIso I J V.val
   let k' := e.hom ≫ W.ι ≫ k
   let l' := e.hom ≫ W.ι ≫ l
-  let a := Scheme.IdealSheafData.inclusion
+  let a := AlgebraicGeometry.Scheme.IdealSheafData.inclusion
     (I := I.comap V.val.ι ⊓ J.comap V.val.ι) (J := I.comap V.val.ι) inf_le_left
-  let b := Scheme.IdealSheafData.inclusion
+  let b := AlgebraicGeometry.Scheme.IdealSheafData.inclusion
     (I := I.comap V.val.ι ⊓ J.comap V.val.ι) (J := J.comap V.val.ι) inf_le_right
   have hI' : a ≫ k' = a ≫ l' := by
     simpa [a, k', l', e, W] using
@@ -773,13 +775,13 @@ private lemma union_hom_ext {S T : Scheme.{u}} (I J : S.IdealSheafData)
   have hk' (z) : k' z ∈ (U : T.Opens) := hVU _ (e.hom z).property
   obtain ⟨t, ht, huniq⟩ := affineOpenTarget_existsUnique
     (I.comap V.val.ι) (J.comap V.val.ι) U (a ≫ k') (b ≫ k')
-    (by simp [a, b, Scheme.IdealSheafData.inclusion_comp_assoc])
+    (by simp [a, b, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp_assoc])
     (fun z => hk' (a z)) (fun z => hk' (b z))
   have heq : k' = l' := (huniq k' ⟨rfl, rfl⟩).trans
     (huniq l' ⟨hI'.symm, hJ'.symm⟩).symm
   exact ⟨W, hxV, (cancel_epi e.hom).mp heq⟩
 
-private lemma unionOpen_hom_ext {S T : Scheme.{u}} (I J : S.IdealSheafData)
+private lemma unionOpen_hom_ext {S T : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     (V : S.Opens) (k l : ((I ⊓ J).subschemeι ⁻¹ᵁ V).toScheme ⟶ T)
     (hI : subschemeOpenInclusion (I := I ⊓ J) (J := I) inf_le_left V ≫ k =
       subschemeOpenInclusion inf_le_left V ≫ l)
@@ -791,7 +793,7 @@ private lemma unionOpen_hom_ext {S T : Scheme.{u}} (I J : S.IdealSheafData)
   · simpa using congrArg (fun t => (subschemeOpenIso J V).hom ≫ t) hJ
 
 @[reassoc]
-private lemma subschemeOpenInclusion_map {S : Scheme.{u}}
+private lemma subschemeOpenInclusion_map {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) {V W : S.Opens} (hVW : V ≤ W) :
     subschemeOpenInclusion h V ≫ I.subscheme.homOfLE (I.subschemeι.preimage_mono hVW) =
       J.subscheme.homOfLE (J.subschemeι.preimage_mono hVW) ≫ subschemeOpenInclusion h W := by
@@ -800,10 +802,10 @@ private lemma subschemeOpenInclusion_map {S : Scheme.{u}}
 
 attribute [local simp] subschemeOpenInclusion_map subschemeOpenInclusion_map_assoc
 
-private lemma exists_unionOpen_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
+private lemma exists_unionOpen_lift {S T : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
-    (hcompat : Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
-      Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g)
+    (hcompat : AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g)
     (x : (I ⊓ J).subscheme) :
     ∃ V : S.affineOpens, (I ⊓ J).subschemeι x ∈ (V : S.Opens) ∧
       ∃ k : ((I ⊓ J).subschemeι ⁻¹ᵁ V.val).toScheme ⟶ T,
@@ -817,22 +819,22 @@ private lemma exists_unionOpen_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
   let f' := (subschemeOpenIso I V.val).hom ≫ (I.subschemeι ⁻¹ᵁ V.val).ι ≫ f
   let g' := (subschemeOpenIso J V.val).hom ≫ (J.subschemeι ⁻¹ᵁ V.val).ι ≫ g
   have hcompat' :
-      Scheme.IdealSheafData.inclusion
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion
           (I := I.comap V.val.ι) (J := I.comap V.val.ι ⊔ J.comap V.val.ι) le_sup_left ≫ f' =
-        Scheme.IdealSheafData.inclusion
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion
           (I := J.comap V.val.ι) (J := I.comap V.val.ι ⊔ J.comap V.val.ι) le_sup_right ≫ g' := by
     simpa [f', g', restrictSubschemeToAffine, Category.assoc] using
       restrictedBranchMaps_compatible I J V f g hcompat
   have hmem {K : S.IdealSheafData} (hK : I ⊓ J ≤ K) (φ : K.subscheme ⟶ T)
-      (hb : ∀ y, b (Scheme.IdealSheafData.inclusion hK y) = φ y) (z) :
+      (hb : ∀ y, b (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hK y) = φ y) (z) :
       ((subschemeOpenIso K V.val).hom ≫ (K.subschemeι ⁻¹ᵁ V.val).ι ≫ φ) z ∈ (U : T.Opens) := by
     let y := (K.subschemeι ⁻¹ᵁ V.val).ι ((subschemeOpenIso K V.val).hom z)
     change φ y ∈ (U : T.Opens)
     rw [← hb y]
     apply hVU
-    rw [← Scheme.Hom.comp_apply, Scheme.IdealSheafData.inclusion_subschemeι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
     change K.subschemeι ((K.subschemeι ⁻¹ᵁ V.val).ι ((subschemeOpenIso K V.val).hom z)) ∈ V.val
-    rw [Scheme.Opens.ι_apply _ ((subschemeOpenIso K V.val).hom z)]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_apply _ ((subschemeOpenIso K V.val).hom z)]
     exact ((subschemeOpenIso K V.val).hom z).property
   have hf' (z) : f' z ∈ (U : T.Opens) := hmem inf_le_left f hbI z
   have hg' (z) : g' z ∈ (U : T.Opens) := hmem inf_le_right g hbJ z
@@ -846,13 +848,13 @@ private lemma exists_unionOpen_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
     rw [← unionOpenIso_inclusion_right_assoc]
     simpa [g'] using hkJ
 
-private lemma union_exists_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
+private lemma union_exists_lift {S T : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     (f : I.subscheme ⟶ T) (g : J.subscheme ⟶ T)
-    (hcompat : Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
-      Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g) :
+    (hcompat : AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫ f =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫ g) :
     ∃ k : (I ⊓ J).subscheme ⟶ T,
-      Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left ≫ k = f ∧
-      Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right ≫ k = g := by
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left ≫ k = f ∧
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right ≫ k = g := by
   classical
   choose V hV k hkI hkJ using exists_unionOpen_lift I J f g hcompat
   have hcover (K : S.IdealSheafData) (hK : I ⊓ J ≤ K) :
@@ -861,10 +863,10 @@ private lemma union_exists_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
     apply top_unique
     intro z _
     apply TopologicalSpace.Opens.mem_iSup.mpr
-    refine ⟨Scheme.IdealSheafData.inclusion hK z, ?_⟩
-    have hz := hV (Scheme.IdealSheafData.inclusion hK z)
-    simpa only [← Scheme.Hom.comp_apply, Scheme.IdealSheafData.inclusion_subschemeι,
-      Scheme.Hom.mem_preimage] using hz
+    refine ⟨AlgebraicGeometry.Scheme.IdealSheafData.inclusion hK z, ?_⟩
+    have hz := hV (AlgebraicGeometry.Scheme.IdealSheafData.inclusion hK z)
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι,
+      AlgebraicGeometry.Scheme.Hom.mem_preimage] using hz
   let C (K : S.IdealSheafData) (hK : I ⊓ J ≤ K) : K.subscheme.OpenCover :=
     K.subscheme.openCoverOfIsOpenCover _ (hcover K hK)
   let D := C (I ⊓ J) le_rfl
@@ -876,7 +878,7 @@ private lemma union_exists_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
         ((I ⊓ J).subschemeι ⁻¹ᵁ (V y).val).ι ≫ k x =
       pullback.snd ((I ⊓ J).subschemeι ⁻¹ᵁ (V x).val).ι
         ((I ⊓ J).subschemeι ⁻¹ᵁ (V y).val).ι ≫ k y
-    let hx := isPullback_opens_inf
+    let hx := AlgebraicGeometry.isPullback_opens_inf
       ((I ⊓ J).subschemeι ⁻¹ᵁ (V x).val) ((I ⊓ J).subschemeι ⁻¹ᵁ (V y).val)
     apply (cancel_epi hx.isoPullback.hom).mp
     rw [hx.isoPullback_hom_fst_assoc, hx.isoPullback_hom_snd_assoc]
@@ -894,7 +896,7 @@ private lemma union_exists_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
     exact key
   have glue_incl {K : S.IdealSheafData} (hK : I ⊓ J ≤ K) (φ : K.subscheme ⟶ T)
       (hφ : ∀ x, subschemeOpenInclusion hK (V x).val ≫ k x = (K.subschemeι ⁻¹ᵁ (V x).val).ι ≫ φ) :
-      Scheme.IdealSheafData.inclusion hK ≫ D.glueMorphisms k hglue = φ := by
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion hK ≫ D.glueMorphisms k hglue = φ := by
     apply (C K hK).hom_ext
     intro x
     change (I ⊓ J).subscheme at x
@@ -908,25 +910,26 @@ private lemma union_exists_lift {S T : Scheme.{u}} (I J : S.IdealSheafData)
 /-- The canonical square from the scheme-theoretic intersection of two closed subschemes
 to the two subschemes and then to their scheme-theoretic union is a pushout square. -/
 @[stacks 0C4J "union_pushout"]
-theorem isPushout_subscheme_inf {S : Scheme.{u}} (I J : S.IdealSheafData) :
+theorem isPushout_subscheme_inf {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     IsPushout
-      (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
-      (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right)
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left)
-      (Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left)
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right) := by
   classical
   have w :
-      Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫
-        Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left =
-      Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫
-        Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right := by
-    simp [Scheme.IdealSheafData.inclusion_comp]
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left ≫
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := I) inf_le_left =
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right ≫
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I ⊓ J) (J := J) inf_le_right := by
+    simp [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp]
   choose lift hleft hright using fun s : PushoutCocone
-    (Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
-    (Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) =>
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := I) (J := I ⊔ J) le_sup_left)
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (I := J) (J := I ⊔ J) le_sup_right) =>
       union_exists_lift I J s.inl s.inr s.condition
   exact IsPushout.of_isColimit (PushoutCocone.IsColimit.mk w lift hleft hright
     (fun s m hmI hmJ => union_hom_ext I J m (lift s)
       (hmI.trans (hleft s).symm) (hmJ.trans (hright s).symm)))
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

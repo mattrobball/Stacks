@@ -35,13 +35,15 @@ Each bijection comes with a single naturality lemma stating its compatibility wi
 on the right.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe w w' v u v' u'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Terminal
 
@@ -160,3 +162,4 @@ lemma pushforwardTerminalHomEquiv_comp {E E' : Sheaf J (Type w)} (m : E ⟶ E')
 end MorphismOfTopoi
 
 end
+end Stacks

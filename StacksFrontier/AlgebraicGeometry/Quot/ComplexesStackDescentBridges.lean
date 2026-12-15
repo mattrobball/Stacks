@@ -41,17 +41,19 @@ This file proves both from the forms of Stacks 0DLC stated in
 * [Stacks Project, Tag 0DLD](https://stacks.math.columbia.edu/tag/0DLD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -95,14 +97,14 @@ theorem noNegativeFibreExtDescends_of_negativeExtLocusOpen (h : D.NegativeExtLoc
     have hy := (hW _ (D.isFieldObject_fieldPointTestScheme (Ti i) t)
       (D.fieldPointTestSchemeHom (Ti i) t ≫ a i)).mpr (by
         intro j hj
-        exact subsingleton_hom_shift_of_iso
+        exact CategoryTheory.subsingleton_hom_shift_of_iso
           ((D.compComparison (D.fieldPointTestSchemeHom (Ti i) t) (a i)).app E).symm j
           (hEi i _ (D.isFieldObject_fieldPointTestScheme (Ti i) t)
             (D.fieldPointTestSchemeHom (Ti i) t) j hj))
     obtain ⟨s, hs⟩ := D.mem_range_fieldPointTestSchemeHom (Ti i) t
     have hmem := hy ⟨s, rfl⟩
-    rw [CostructuredArrow.comp_left, Functor.map_comp, Scheme.Hom.comp_apply, hs] at hmem
-    rwa [← hw, Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [CostructuredArrow.comp_left, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hs] at hmem
+    rwa [← hw, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact fun T₀ hT₀ y => (hW T₀ hT₀ y).mp fun x _ => hall x
 
 /-- **Condition (2) of Stacks 0DLD descends along fppf coverings, given Stacks 0DLC (1)** in its
@@ -154,7 +156,7 @@ theorem hasNoNegativeSelfExt_of_negativeExtVanishesOfFibres
     A.E A.E A.relativelyPerfect.1 A.relativelyPerfect hfib (Over.mk (𝟙 F)) n hn
   have hid : IsPullback (𝟙 (D.space A.T)) f f (𝟙 F) := IsPullback.of_horiz_isIso ⟨by simp⟩
   have hfp := AlgebraicSpaces.isPullback_fiberProduct B S hS f (𝟙 F)
-  exact subsingleton_hom_shift_of_iso
+  exact CategoryTheory.subsingleton_hom_shift_of_iso
     (((smallEtaleDerivedPullbackData B S hS).idIso (D.space A.T)).app A.E) n
     ((subsingleton_pull_iff_of_iso (hid.isoIsPullback _ _ hfp)
       (hid.isoIsPullback_hom_fst _ _ hfp) A.E A.E n).mp hV)
@@ -162,3 +164,4 @@ theorem hasNoNegativeSelfExt_of_negativeExtVanishesOfFibres
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

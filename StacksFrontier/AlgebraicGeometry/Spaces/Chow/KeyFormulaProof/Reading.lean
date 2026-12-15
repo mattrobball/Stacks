@@ -27,23 +27,25 @@ along `O/𝔭` of a total fraction of `O` is the order along `A/𝔮` of its val
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {T : Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The point cut out by the prime of a generization `z ⤳ y` is `z`. -/
 theorem fromSpecStalk_primeOfSpecializes {y z : T} (h : z ⤳ y) :
     T.fromSpecStalk y ⟨primeOfSpecializes h, inferInstance⟩ = z := by
-  have h1 : (Spec.map (T.presheaf.stalkSpecializes h) ≫ T.fromSpecStalk y)
+  have h1 : (AlgebraicGeometry.Spec.map (T.presheaf.stalkSpecializes h) ≫ T.fromSpecStalk y)
       (closedPoint (T.presheaf.stalk z)) = z := by
-    rw [SpecMap_stalkSpecializes_fromSpecStalk, fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   exact h1
 
 /-- The prime of the generization `fromSpecStalk y 𝔭 ⤳ y` is `𝔭`. -/
@@ -53,19 +55,19 @@ theorem primeOfSpecializes_fromSpecStalk (y : T) (p : PrimeSpectrum (T.presheaf.
       (T.presheaf.stalkSpecializes (Stacks.Chow.specializes_fromSpecStalk y p)).hom
       (closedPoint (T.presheaf.stalk (T.fromSpecStalk y p))) = p := by
     apply (T.fromSpecStalk y).isEmbedding.injective
-    change (Spec.map (T.presheaf.stalkSpecializes (Stacks.Chow.specializes_fromSpecStalk y p)) ≫
+    change (AlgebraicGeometry.Spec.map (T.presheaf.stalkSpecializes (Stacks.Chow.specializes_fromSpecStalk y p)) ≫
       T.fromSpecStalk y) (closedPoint _) = _
-    rw [SpecMap_stalkSpecializes_fromSpecStalk, fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   exact congrArg PrimeSpectrum.asIdeal h
 
 /-- `fromSpecStalk` commutes with a morphism of schemes: the image of the point cut out by a
 prime `𝔭` of `𝒪_{T, y}` is the point cut out by the pullback of `𝔭` to `𝒪_{T', f y}`. -/
-theorem Hom.apply_fromSpecStalk {T' : Scheme.{u}} (f : T ⟶ T') (y : T)
+theorem Hom.apply_fromSpecStalk {T' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ T') (y : T)
     (p : PrimeSpectrum (T.presheaf.stalk y)) :
     f (T.fromSpecStalk y p) =
       T'.fromSpecStalk (f y) (PrimeSpectrum.comap (f.stalkMap y).hom p) := by
-  have h := congrArg (fun g : Spec (T.presheaf.stalk y) ⟶ T' => g p)
-    (SpecMap_stalkMap_fromSpecStalk f (x := y))
+  have h := congrArg (fun g : AlgebraicGeometry.Spec (T.presheaf.stalk y) ⟶ T' => g p)
+    (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk f (x := y))
   exact h.symm
 
 /-- The residue field congruence along an equality of points carries the residue of a
@@ -80,10 +82,11 @@ theorem residueFieldCongr_residue_stalkSpecializes {x z w : T} (hxz : x = z) (hx
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X) (V : SmallEtale B S hS X)
 
@@ -139,7 +142,7 @@ theorem PrimeDivisor.heightOneResidueFieldEquiv_residue
     (Stacks.Chow.specializes_intermediatePointOfHeightOnePrime _ 𝔮) hsp a
   have h3 := Z.baseChangeChartResidueFieldEquiv_residue B S hS hX V q'
     ((chartScheme V).presheaf.stalkSpecializes hsp a)
-  have h4 := Scheme.Hom.stalkSpecializes_stalkMap_apply (Z.baseChangeChartProj B S hS hX V) q' y h a
+  have h4 := AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply (Z.baseChangeChartProj B S hS hX V) q' y h a
   have h5 : Z.heightOneResidueFieldEquiv B S hS hX V (Z.baseChangeChartProj B S hS hX V y) 𝔮 q' hip
       (residue (Localization.AtPrime 𝔮.val) (algebraMap _ (Localization.AtPrime 𝔮.val) a)) =
       Z.baseChangeChartResidueFieldEquiv B S hS hX V q'
@@ -470,3 +473,4 @@ theorem PrimeDivisor.minimalPrimeOrd_eq_heightOneOrd_branchReading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

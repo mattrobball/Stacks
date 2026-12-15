@@ -46,6 +46,7 @@ the small étale site of `h_U` give the same property of the restriction of `E` 
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The first coherence identity of the two structure maps of Stacks 04M0 at a chart, in the
 spelling of the ringed sites. -/
@@ -400,3 +402,4 @@ theorem isPseudoCoherentFrom_of_forall_affineChart_etaleModulePullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

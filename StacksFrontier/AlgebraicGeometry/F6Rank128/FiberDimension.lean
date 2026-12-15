@@ -33,9 +33,10 @@ through `Cardinal.toENat`.
 * [Stacks Project, Tag 02FX](https://stacks.math.columbia.edu/tag/02FX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,9 +61,10 @@ theorem topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg
     change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
     infer_instance
   have h := topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k (f.fiber (f x)) g (f.asFiber x)
-  rw [f.trdeg_residueField_fiber x] at h
+  rw [(Scheme.Hom.trdeg_residueField_fiber f x)] at h
   rw [h, add_comm]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,7 +39,7 @@ arbitrary `AlgebraicStructureType`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -461,7 +461,7 @@ noncomputable def closedSupport_isTerminalSections (X : TopCat.{u})
     haveI : ReflectsLimit (Functor.empty S.C) S.F := reflectsLimit_of_reflectsIsomorphisms _ _
     exact IsTerminal.isTerminalOfObj S.F _ hFterm
   apply hF_reflects
-  have hH_sheaf : Presheaf.IsSheaf (Opens.grothendieckTopology X) (G.obj ⋙ S.F) :=
+  have hH_sheaf : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) (G.obj ⋙ S.F) :=
     Presheaf.isSheaf_comp_of_isSheaf _ _ _ G.property
   set H := G.obj ⋙ S.F
   have hStalkUniq : ∀ (x : ↑X), x ∈ W → Unique (Presheaf.stalk H x) := by
@@ -600,11 +600,11 @@ lemma closedSupport_essImage_of_terminal_stalks
       map_comp := fun _ _ => rfl }
   have hs_left : ∀ U : Opens X, s.obj (Gi.obj U) = U ⊔ Zc := fun U => hsObj_eq (Gi.obj U) U rfl
   let Fpre : (Opens (TopCat.of Z))ᵒᵖ ⥤ S.C := s.op ⋙ G.obj
-  have hFsheaf : Presheaf.IsSheaf (Opens.grothendieckTopology (TopCat.of Z)) Fpre := by
+  have hFsheaf : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology (TopCat.of Z)) Fpre := by
     have : ReflectsLimitsOfSize.{u, u} S.F := reflectsLimits_of_reflectsIsomorphisms
     apply Presheaf.isSheaf_of_isSheaf_comp (s := S.F)
     set H : (Opens X)ᵒᵖ ⥤ Type u := G.obj ⋙ S.F
-    have hH_sheaf : Presheaf.IsSheaf (Opens.grothendieckTopology X) H :=
+    have hH_sheaf : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) H :=
       Presheaf.isSheaf_comp_of_isSheaf _ _ _ G.property
     have hH_UG := (Presheaf.isSheaf_iff_isSheafUniqueGluing_types H).mp hH_sheaf
     apply (Presheaf.isSheaf_iff_isSheafUniqueGluing_types (X := TopCat.of Z) (s.op ⋙ H)).mpr

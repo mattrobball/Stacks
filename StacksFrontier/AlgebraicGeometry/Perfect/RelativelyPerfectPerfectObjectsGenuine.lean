@@ -50,22 +50,24 @@ All derived categories are the standard ones, as in the rest of the Stacks 06YU 
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0DI4, first assertion.** Let `f : X ⟶ S` be a morphism of schemes which is flat and
 locally of finite presentation. A perfect object of `D(𝒪_X)` is `S`-perfect. -/
 theorem isRelativelyPerfect_of_isPerfect (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) : f.IsRelativelyPerfect E :=
+    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) : (IsRelativelyPerfect f E) :=
   (isPerfectRelativeTo_canonicalFamily_iff f E).1
     (isPerfectRelativeTo_canonical_of_isPerfect f E hE)
 
@@ -74,10 +76,10 @@ and locally of finite presentation, and let `K, M ∈ D(𝒪_X)`. If `K` is perf
 `S`-perfect, then `K ⊗^{L}_{𝒪_X} M` is `S`-perfect, the derived tensor product being the one of
 Stacks 06YU. -/
 theorem isRelativelyPerfect_derivedTensor (K M : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (hM : f.IsRelativelyPerfect M) :
-    f.IsRelativelyPerfect
+    (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (hM : (IsRelativelyPerfect f M)) :
+    (IsRelativelyPerfect f
       (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
-        X.toRingedSpace).tensor.obj K).obj M) :=
+        X.toRingedSpace).tensor.obj K).obj M)) :=
   (isPerfectRelativeTo_canonicalFamily_iff f _).1
     (isPerfectRelativeTo_canonical_derivedTensor f K M hK
       ((isPerfectRelativeTo_canonicalFamily_iff f M).2 hM))
@@ -91,14 +93,15 @@ derived tensor product is the one of Stacks 06YU. -/
 @[stacks 0DI4]
 theorem isRelativelyPerfect_of_isPerfect_and_derivedTensor :
     (∀ E : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
-        RingedSpace.IsPerfect (X := X.toRingedSpace) E → f.IsRelativelyPerfect E) ∧
+        RingedSpace.IsPerfect (X := X.toRingedSpace) E → (IsRelativelyPerfect f E)) ∧
       ∀ K M : DerivedCategory (OXMod.{u, u} X.toRingedSpace),
-        RingedSpace.IsPerfect (X := X.toRingedSpace) K → f.IsRelativelyPerfect M →
-          f.IsRelativelyPerfect
+        RingedSpace.IsPerfect (X := X.toRingedSpace) K → (IsRelativelyPerfect f M) →
+          (IsRelativelyPerfect f
             (((Stacks.Cohomology.PseudoCoherentTensor.derivedTensorProduct
-              X.toRingedSpace).tensor.obj K).obj M) :=
+              X.toRingedSpace).tensor.obj K).obj M)) :=
   ⟨isRelativelyPerfect_of_isPerfect f, isRelativelyPerfect_derivedTensor f⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

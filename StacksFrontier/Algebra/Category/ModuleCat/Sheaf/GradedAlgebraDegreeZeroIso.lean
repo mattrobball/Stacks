@@ -41,13 +41,15 @@ algebra for which that lemma is available satisfies these too with no further wo
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -98,3 +100,4 @@ theorem isIso_unitalHom_app_zero {A B : GradedAlgebra.{w, w} R}
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

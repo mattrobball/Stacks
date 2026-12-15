@@ -130,7 +130,7 @@ theorem isLE_derivedPushforward_obj_of_isDerivedLimit
       ((derivedPushforward f).obj ((DerivedCategory.singleFunctor _ 0).obj M))))
     (hlim : ∀ E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
       (∀ q : ℤ, P ((DerivedCategory.homologyFunctor _ q).obj E)) →
-        IsDerivedLimit (Stacks.DerivedLimit.truncGETower _ E) E)
+        CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower _ E) E)
     (E : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hE : ∀ q : ℤ, P ((DerivedCategory.homologyFunctor _ q).obj E)) (c : ℤ) (hc : E.IsLE c) :
     ((derivedPushforward f).obj E).IsLE c := by
@@ -148,7 +148,7 @@ theorem isLE_derivedPushforward_obj_of_isDerivedLimit
   rw [DerivedCategory.isLE_iff]
   intro i hi
   exact hΨ _ ((DerivedCategory.isZero_of_isLE _ c i hi).of_iso
-    ((Ψ.mapDerivedCategoryHomologyIso i).app _).symm)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Ψ i)).app _).symm)
 
 end Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 

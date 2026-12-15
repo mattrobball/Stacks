@@ -57,16 +57,18 @@ namespace, unlike the other four.  None of them is to be confused with the notio
 space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (Scheme.size S) < cutoff τ B)
 
 /-! ### Sheafification on a localized big site -/
 
@@ -98,13 +100,13 @@ public instance wEqualsLocallyBijective_overTopology :
 
 /-- The scheme underlying an object of the localization at `S` of a big site: the total space
 of the structure morphism, with its size bound forgotten. -/
-public abbrev overScheme (X : Over (base B S hS)) : Scheme.{u} := X.left.obj
+public abbrev overScheme (X : Over (base B S hS)) : AlgebraicGeometry.Scheme.{u} := X.left.obj
 
 /-- The objects of the localization at `S` of a big site whose underlying scheme is affine,
 uniformly in the topology.  Each of the five big sites carries this predicate already; this is
 the one dispatched on `τ`. -/
-public def overIsAffine : (τ : CoveringTopology) → (B : BigSite.{u} τ) → (S : Scheme.{u}) →
-    (hS : S.size < cutoff τ B) → ObjectProperty (Over (base B S hS))
+public def overIsAffine : (τ : CoveringTopology) → (B : BigSite.{u} τ) → (S : AlgebraicGeometry.Scheme.{u}) →
+    (hS : (Scheme.size S) < cutoff τ B) → ObjectProperty (Over (base B S hS))
   | .zariski, B, S, hS => BigZariskiOver.IsAffineOver B S hS
   | .etale, B, S, hS => BigEtaleOver.IsAffineOver B S hS
   | .smooth, B, S, hS => BigSmoothOver.IsAffineOver B S hS
@@ -113,9 +115,10 @@ public def overIsAffine : (τ : CoveringTopology) → (B : BigSite.{u} τ) → (
 
 /-- Membership in `AlgebraicGeometry.overIsAffine` is affineness of the underlying scheme. -/
 public theorem overIsAffine_iff (X : Over (base B S hS)) :
-    overIsAffine τ B S hS X ↔ IsAffine (overScheme τ B S hS X) := by
+    overIsAffine τ B S hS X ↔ AlgebraicGeometry.IsAffine (overScheme τ B S hS X) := by
   cases τ <;> exact Iff.rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

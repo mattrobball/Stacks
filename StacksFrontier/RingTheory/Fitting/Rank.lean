@@ -56,7 +56,7 @@ universe u v w
 
 /-! ### The number of generators at a prime -/
 
-private theorem fin_generating_family_of_le
+private theorem _root_.Stacks.fin_generating_family_of_le
     {R Q : Type*} [Semiring R] [AddCommMonoid Q] [Module R Q]
     {n k : ℕ} (hk : n ≤ k) (x : Fin n → Q)
     (hx : Submodule.span R (Set.range x) = ⊤) :
@@ -70,13 +70,13 @@ private theorem fin_generating_family_of_le
   refine ⟨Fin.castLE hk i, ?_⟩
   simp [g]
 
-private lemma finrank_le_iff_exists_fin_span {K : Type u} {V : Type v} [Field K]
+private lemma _root_.Stacks.finrank_le_iff_exists_fin_span {K : Type u} {V : Type v} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] (k : ℕ) :
     Module.finrank K V ≤ k ↔
       ∃ g : Fin k → V, Submodule.span K (Set.range g) = ⊤ := by
   classical
   constructor
-  · exact fun h ↦ fin_generating_family_of_le h _ (Module.finBasis K V).span_eq
+  · exact fun h ↦ Stacks.fin_generating_family_of_le h _ (Module.finBasis K V).span_eq
   · rintro ⟨g, hg⟩
     let := (Set.finite_range g).fintype
     rw [← finrank_top, ← hg]
@@ -84,17 +84,17 @@ private lemma finrank_le_iff_exists_fin_span {K : Type u} {V : Type v} [Field K]
       (by simpa using
         (Finset.card_image_le : (Finset.univ.image g).card ≤ Finset.univ.card))
 
-private lemma fittingIdeal_eq_top_iff_finrank_le {K : Type u} {V : Type v} [Field K]
+private lemma _root_.Stacks.fittingIdeal_eq_top_iff_finrank_le {K : Type u} {V : Type v} [Field K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V] (k : ℕ) :
-    fittingIdeal (R := K) (M := V) (k : ℤ) = ⊤ ↔
+    Stacks.fittingIdeal (R := K) (M := V) (k : ℤ) = ⊤ ↔
       Module.finrank K V ≤ k := by
   let b := Module.finBasis K V
-  rw [fittingIdeal_eq_of_linearEquiv b.equivFun k, fittingIdeal_fin_eq_bot_or_top]
+  rw [Stacks.fittingIdeal_eq_of_linearEquiv b.equivFun k, Stacks.fittingIdeal_fin_eq_bot_or_top]
   split_ifs with h
   · simp [show ¬ Module.finrank K V ≤ k by omega]
   · simp [show Module.finrank K V ≤ k by omega]
 
-private lemma map_eq_top_iff_not_le_prime {R K : Type*} [CommRing R] [Field K]
+private lemma _root_.Stacks.map_eq_top_iff_not_le_prime {R K : Type*} [CommRing R] [Field K]
     (p : Ideal R) (f : R →+* K) (hf : RingHom.ker f = p) (I : Ideal R) :
     Ideal.map f I = ⊤ ↔ ¬ I ≤ p := by
   constructor
@@ -110,7 +110,7 @@ private lemma map_eq_top_iff_not_le_prime {R K : Type*} [CommRing R] [Field K]
     exact ((Ideal.map f I).eq_top_of_isUnit_mem (Ideal.mem_map_of_mem f hxI)
       (isUnit_iff_ne_zero.mpr hx)).ge
 
-private lemma finrank_fiber_le_iff_exists_span_atPrime
+private lemma _root_.Stacks.finrank_fiber_le_iff_exists_span_atPrime
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (p : Ideal R) [p.IsPrime] :
     Module.finrank p.ResidueField (p.ResidueField ⊗[R] M) ≤ k ↔
@@ -126,7 +126,7 @@ private lemma finrank_fiber_le_iff_exists_span_atPrime
   have hfin : Module.finrank K (K ⊗[A] L) = Module.finrank K (K ⊗[R] M) := e.finrank_eq
   constructor
   · intro h
-    obtain ⟨y, hy⟩ := (finrank_le_iff_exists_fin_span k).mp (hfin.trans_le h)
+    obtain ⟨y, hy⟩ := (Stacks.finrank_le_iff_exists_fin_span k).mp (hfin.trans_le h)
     choose g hg using fun i ↦
       TensorProduct.mk_surjective A L K Ideal.Quotient.mk_surjective (y i)
     refine ⟨g, (IsLocalRing.map_tensorProduct_mk_eq_top (R := A)
@@ -137,7 +137,7 @@ private lemma finrank_fiber_le_iff_exists_span_atPrime
     rwa [show TensorProduct.mk A K L 1 ∘ g = y from funext hg]
   · rintro ⟨g, hg⟩
     rw [← hfin]
-    apply (finrank_le_iff_exists_fin_span k).2
+    apply (Stacks.finrank_le_iff_exists_fin_span k).2
     refine ⟨fun i ↦ 1 ⊗ₜ[A] g i, ?_⟩
     change Submodule.span K (Set.range (TensorProduct.mk A K L 1 ∘ g)) = ⊤
     have hm := (IsLocalRing.map_tensorProduct_mk_eq_top (R := A)
@@ -146,7 +146,7 @@ private lemma finrank_fiber_le_iff_exists_span_atPrime
     apply (Submodule.restrictScalars_eq_top_iff A K _).mp
     rwa [Submodule.restrictScalars_span A K Ideal.Quotient.mk_surjective]
 
-private lemma exists_away_span_of_atPrime_span
+private lemma _root_.Stacks.exists_away_span_of_atPrime_span
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (p : Ideal R) [p.IsPrime]
     (g : Fin k → LocalizedModule.AtPrime p M)
@@ -176,11 +176,11 @@ private lemma exists_away_span_of_atPrime_span
     exact heq.symm ▸ Submodule.smul_mem _ _ hmem
   have hlocal : ∀ x : M, ∃ t : p.primeCompl,
       (t : R) • x ∈ Submodule.span R (Set.range m) := by
-    rw [← Submodule.span_image_eq_top_iff (Localization.AtPrime p) p.primeCompl
+    rw [← Stacks.Submodule.span_image_eq_top_iff (Localization.AtPrime p) p.primeCompl
       (LocalizedModule.mkLinearMap p.primeCompl M)]
     simpa [Set.image_image] using hm
   obtain ⟨f, hf, hspan⟩ :=
-    Submodule.exists_mem_and_span_image_eq_top p.primeCompl (Set.range m) hlocal
+    Stacks.Submodule.exists_mem_and_span_image_eq_top p.primeCompl (Set.range m) hlocal
   refine ⟨f, hf, fun i ↦ LocalizedModule.mkLinearMap (Submonoid.powers f) M (m i), ?_⟩
   have hrange : (LocalizedModule.mkLinearMap (Submonoid.powers f) M) '' Set.range m =
       Set.range (fun i ↦ LocalizedModule.mkLinearMap (Submonoid.powers f) M (m i)) :=
@@ -189,32 +189,32 @@ private lemma exists_away_span_of_atPrime_span
   exact hspan (Rf := Localization.Away f) (Mf := LocalizedModule.Away f M)
     (LocalizedModule.mkLinearMap (Submonoid.powers f) M)
 
-private lemma fittingIdeal_localizedModule_eq_map
+private lemma _root_.Stacks.fittingIdeal_localizedModule_eq_map
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (T : Submonoid R) (k : ℤ) :
-    fittingIdeal (R := Localization T) (M := LocalizedModule T M) k =
-      Ideal.map (algebraMap R (Localization T)) (fittingIdeal (R := R) (M := M) k) := by
+    Stacks.fittingIdeal (R := Localization T) (M := LocalizedModule T M) k =
+      Ideal.map (algebraMap R (Localization T)) (Stacks.fittingIdeal (R := R) (M := M) k) := by
   rcases lt_or_ge k 0 with hk | hk
-  · rw [fittingIdeal_eq_bot_of_lt_zero hk, fittingIdeal_eq_bot_of_lt_zero hk, Ideal.map_bot]
+  · rw [Stacks.fittingIdeal_eq_bot_of_lt_zero hk, Stacks.fittingIdeal_eq_bot_of_lt_zero hk, Ideal.map_bot]
   · obtain ⟨j, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [fittingIdeal_eq_of_linearEquiv (LocalizedModule.equivTensorProduct T M) j]
-    exact (fittingIdeal_basic_properties.{u, v, u, u} (R := R) (M := M)).2.2.1 _ j
+    rw [Stacks.fittingIdeal_eq_of_linearEquiv (LocalizedModule.equivTensorProduct T M) j]
+    exact (Stacks.fittingIdeal_basic_properties.{u, v, u, u} (R := R) (M := M)).2.2.1 _ j
 
-private lemma not_le_fittingIdeal_of_away_span
+private lemma _root_.Stacks.not_le_fittingIdeal_of_away_span
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (p : Ideal R) [p.IsPrime]
     (f : R) (hf : f ∉ p) (g : Fin k → LocalizedModule.Away f M)
     (hg : Submodule.span (Localization.Away f) (Set.range g) = ⊤) :
-    ¬ fittingIdeal (R := R) (M := M) (k : ℤ) ≤ p := by
+    ¬ Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) ≤ p := by
   let S := Localization.Away f
   have hmaptop : Ideal.map (algebraMap R S)
-      (fittingIdeal (R := R) (M := M) (k : ℤ)) = ⊤ := by
-    rw [← fittingIdeal_localizedModule_eq_map (Submonoid.powers f) (k : ℤ)]
-    exact (fittingIdeal_basic_properties.{u, max u v, u, u}
+      (Stacks.fittingIdeal (R := R) (M := M) (k : ℤ)) = ⊤ := by
+    rw [← Stacks.fittingIdeal_localizedModule_eq_map (Submonoid.powers f) (k : ℤ)]
+    exact (Stacks.fittingIdeal_basic_properties.{u, max u v, u, u}
       (R := S) (M := LocalizedModule.Away f M)).1 k ⟨g, hg⟩
   intro hp
   have hd : Disjoint ((Submonoid.powers f : Submonoid R) : Set R)
-      (fittingIdeal (R := R) (M := M) (k : ℤ) : Set R) := by
+      (Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) : Set R) := by
     rw [Set.disjoint_left]
     intro x hxS hxI
     obtain ⟨n, rfl⟩ := (Submonoid.mem_powers_iff x f).mp hxS
@@ -228,59 +228,59 @@ of `M` is not contained in `p`; the fibre of `M` at `p` has dimension at most `k
 localization of `M` at `p` is generated by `k` elements; and this generation property holds on
 some principal neighbourhood of `p`. -/
 @[stacks 07ZC]
-theorem fittingIdeal_local_generation_tfae
+theorem _root_.Stacks.fittingIdeal_local_generation_tfae
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (p : Ideal R) [p.IsPrime] :
     [
-      ¬ fittingIdeal (R := R) (M := M) (k : ℤ) ≤ p,
+      ¬ Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) ≤ p,
       Module.finrank p.ResidueField (p.ResidueField ⊗[R] M) ≤ k,
       ∃ g : Fin k → LocalizedModule.AtPrime p M,
         Submodule.span (Localization.AtPrime p) (Set.range g) = ⊤,
       ∃ f : R, f ∉ p ∧ ∃ g : Fin k → LocalizedModule.Away f M,
         Submodule.span (Localization.Away f) (Set.range g) = ⊤
     ].TFAE := by
-  have hbase : fittingIdeal (R := p.ResidueField)
+  have hbase : Stacks.fittingIdeal (R := p.ResidueField)
       (M := p.ResidueField ⊗[R] M) (k : ℤ) =
       Ideal.map (algebraMap R p.ResidueField)
-        (fittingIdeal (R := R) (M := M) (k : ℤ)) :=
-    (fittingIdeal_basic_properties.{u, v, u, u}
+        (Stacks.fittingIdeal (R := R) (M := M) (k : ℤ)) :=
+    (Stacks.fittingIdeal_basic_properties.{u, v, u, u}
       (R := R) (M := M)).2.2.1 p.ResidueField k
   tfae_have 1 ↔ 2 := by
-    rw [← fittingIdeal_eq_top_iff_finrank_le, hbase,
-      map_eq_top_iff_not_le_prime p (algebraMap R p.ResidueField)
+    rw [← Stacks.fittingIdeal_eq_top_iff_finrank_le, hbase,
+      Stacks.map_eq_top_iff_not_le_prime p (algebraMap R p.ResidueField)
         p.ker_algebraMap_residueField]
-  tfae_have 2 ↔ 3 := finrank_fiber_le_iff_exists_span_atPrime k p
-  tfae_have 3 → 4 := fun ⟨g, hg⟩ ↦ exists_away_span_of_atPrime_span k p g hg
-  tfae_have 4 → 1 := fun ⟨f, hf, g, hg⟩ ↦ not_le_fittingIdeal_of_away_span k p f hf g hg
+  tfae_have 2 ↔ 3 := Stacks.finrank_fiber_le_iff_exists_span_atPrime k p
+  tfae_have 3 → 4 := fun ⟨g, hg⟩ ↦ Stacks.exists_away_span_of_atPrime_span k p g hg
+  tfae_have 4 → 1 := fun ⟨f, hf, g, hg⟩ ↦ Stacks.not_le_fittingIdeal_of_away_span k p f hf g hg
   tfae_finish
 
 /-! ### Finite local freeness of a given rank -/
 
 section IsFiniteLocallyFreeOfRank
 
-private lemma minorIdeal_one_eq_bot_iff
+private lemma _root_.Stacks.minorIdeal_one_eq_bot_iff
     {R : Type*} [CommRing R] {ι κ : Type*} (A : Matrix ι κ R) :
-    minorIdeal A 1 = ⊥ ↔ ∀ i j, A i j = 0 := by
+    Stacks.minorIdeal A 1 = ⊥ ↔ ∀ i j, A i j = 0 := by
   classical
   constructor
   · intro h i j
     have hm : (A.submatrix (fun _ : Fin 1 => i) (fun _ : Fin 1 => j)).det ∈
-        minorIdeal A 1 := Ideal.subset_span ⟨_, _, rfl⟩
+        Stacks.minorIdeal A 1 := Ideal.subset_span ⟨_, _, rfl⟩
     rw [h] at hm
     simpa [Matrix.det_fin_one] using hm
   · intro h
-    unfold minorIdeal
+    unfold Stacks.minorIdeal
     rw [Ideal.span_eq_bot]
     rintro x ⟨f, g, rfl⟩
     simp [h]
 
 /-- A finite module generated by `r` elements whose `(r - 1)`st Fitting ideal is zero is free
 with a basis indexed by `Fin r`. -/
-lemma basis_of_span_eq_top_of_fittingIdeal_eq_bot
+lemma _root_.Stacks.basis_of_span_eq_top_of_fittingIdeal_eq_bot
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (r : ℕ) (g : Fin r → M)
     (hg : Submodule.span R (Set.range g) = ⊤)
-    (hfit : fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥) :
+    (hfit : Stacks.fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥) :
     Nonempty (Module.Basis (Fin r) R M) := by
   classical
   let q : (Fin r → R) →ₗ[R] M := Finsupp.linearCombination R g ∘ₗ
@@ -304,29 +304,29 @@ lemma basis_of_span_eq_top_of_fittingIdeal_eq_bot
         fun i => A i j)) ≃ₗ[R] M :=
       (Submodule.Quotient.equiv _ _ (LinearEquiv.refl R _) (by simpa using hspan)).trans
         (LinearMap.quotKerEquivOfSurjective q hq)
-    have hminor : minorIdeal A 1 = ⊥ := by
-      have h := fittingIdeal_eq_minorIdeal_of_presentation A (r - 1) e
+    have hminor : Stacks.minorIdeal A 1 = ⊥ := by
+      have h := Stacks.fittingIdeal_eq_minorIdeal_of_presentation A (r - 1) e
       have hindex : ((r - 1 : ℕ) : ℤ) = (r : ℤ) - 1 := by omega
       have hsize : r - (r - 1) = 1 := by omega
       calc
-        minorIdeal A 1 = minorIdeal A (r - (r - 1)) := by rw [hsize]
-        _ = fittingIdeal (R := R) (M := M) ((r - 1 : ℕ) : ℤ) := h.symm
+        Stacks.minorIdeal A 1 = Stacks.minorIdeal A (r - (r - 1)) := by rw [hsize]
+        _ = Stacks.fittingIdeal (R := R) (M := M) ((r - 1 : ℕ) : ℤ) := h.symm
         _ = ⊥ := by rw [hindex, hfit]
     have hker : LinearMap.ker q = ⊥ := by
       rw [← hspan, Submodule.span_eq_bot]
       rintro x ⟨j, rfl⟩
       funext i
-      exact (minorIdeal_one_eq_bot_iff A).mp hminor i j
+      exact (Stacks.minorIdeal_one_eq_bot_iff A).mp hminor i j
     have hi : Function.Injective q := LinearMap.ker_eq_bot.mp hker
     exact ⟨Module.Basis.ofEquivFun (LinearEquiv.ofBijective q ⟨hi, hq⟩).symm⟩
 
-private lemma fittingIdeals_all_iff_adjacent
+private lemma _root_.Stacks.fittingIdeals_all_iff_adjacent
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (r : ℕ) :
-    (fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥ ∧
-      fittingIdeal (R := R) (M := M) (r : ℤ) = ⊤) ↔
-    ((∀ k : ℤ, k < r → fittingIdeal (R := R) (M := M) k = ⊥) ∧
-      ∀ k : ℤ, (r : ℤ) ≤ k → fittingIdeal (R := R) (M := M) k = ⊤) := by
+    (Stacks.fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥ ∧
+      Stacks.fittingIdeal (R := R) (M := M) (r : ℤ) = ⊤) ↔
+    ((∀ k : ℤ, k < r → Stacks.fittingIdeal (R := R) (M := M) k = ⊥) ∧
+      ∀ k : ℤ, (r : ℤ) ≤ k → Stacks.fittingIdeal (R := R) (M := M) k = ⊤) := by
   constructor
   · rintro ⟨hlo, hhi⟩
     refine ⟨fun k hk ↦ ?_, fun k hk ↦ ?_⟩
@@ -337,36 +337,36 @@ private lemma fittingIdeals_all_iff_adjacent
   · rintro ⟨hlo, hhi⟩
     exact ⟨hlo _ (by omega), hhi _ le_rfl⟩
 
-private lemma localized'_ideal_eq_map
+private lemma _root_.Stacks.localized'_ideal_eq_map
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Submonoid R) [IsLocalization p S] (I : Ideal R) :
     I.localized' S p (Algebra.linearMap R S) = Ideal.map (algebraMap R S) I := by
   rw [Ideal.map, Ideal.span, Submodule.localized'_eq_span, Algebra.coe_linearMap]
 
-private lemma map_fittingIdeal_eq_bot_or_top_of_basis
+private lemma _root_.Stacks.map_fittingIdeal_eq_bot_or_top_of_basis
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Finite R M] (r : ℕ) (k : ℤ) (f : R)
     (b : Module.Basis (Fin r) (Localization.Away f) (LocalizedModule.Away f M)) :
-    Ideal.map (algebraMap R (Localization.Away f)) (fittingIdeal (R := R) (M := M) k) =
+    Ideal.map (algebraMap R (Localization.Away f)) (Stacks.fittingIdeal (R := R) (M := M) k) =
       if k < r then ⊥ else ⊤ := by
-  rw [← fittingIdeal_localizedModule_eq_map (Submonoid.powers f) k,
-    fittingIdeal_eq_of_linearEquiv_int b.equivFun k, fittingIdeal_fin_eq_bot_or_top]
+  rw [← Stacks.fittingIdeal_localizedModule_eq_map (Submonoid.powers f) k,
+    Stacks.fittingIdeal_eq_of_linearEquiv_int b.equivFun k, Stacks.fittingIdeal_fin_eq_bot_or_top]
 
 /-- A finite module is finite locally free of rank `r` if and only if its
 `(r - 1)`st Fitting ideal is zero and its `r`th Fitting ideal is the unit ideal; equivalently, all
 Fitting ideals below `r` are zero and all those from `r` onward are the unit ideal. -/
 @[stacks 07ZD, sga "7 VI 5.1" "5.1(b), special case"]
-theorem finiteLocallyFreeOfRank_fittingIdeal_tfae
+theorem _root_.Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae
     {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Finite R M] (r : ℕ) :
     [
-      Module.IsFiniteLocallyFreeOfRank R M r,
-      fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥ ∧
-        fittingIdeal (R := R) (M := M) (r : ℤ) = ⊤,
-      (∀ k : ℤ, k < r → fittingIdeal (R := R) (M := M) k = ⊥) ∧
-        (∀ k : ℤ, (r : ℤ) ≤ k → fittingIdeal (R := R) (M := M) k = ⊤)
+      Stacks.Module.IsFiniteLocallyFreeOfRank R M r,
+      Stacks.fittingIdeal (R := R) (M := M) ((r : ℤ) - 1) = ⊥ ∧
+        Stacks.fittingIdeal (R := R) (M := M) (r : ℤ) = ⊤,
+      (∀ k : ℤ, k < r → Stacks.fittingIdeal (R := R) (M := M) k = ⊥) ∧
+        (∀ k : ℤ, (r : ℤ) ≤ k → Stacks.fittingIdeal (R := R) (M := M) k = ⊤)
     ].TFAE := by
-  tfae_have 2 ↔ 3 := fittingIdeals_all_iff_adjacent r
+  tfae_have 2 ↔ 3 := Stacks.fittingIdeals_all_iff_adjacent r
   tfae_have 1 → 2 := by
     rintro ⟨ι, f, hf, hfree⟩
     constructor
@@ -375,25 +375,25 @@ theorem finiteLocallyFreeOfRank_fittingIdeal_tfae
         (Mₚ := fun x => Localization.Away x.val)
         (f := fun x => Algebra.linearMap R (Localization.Away x.val))
       rintro ⟨_, i, rfl⟩
-      rw [localized'_ideal_eq_map]
-      rw [map_fittingIdeal_eq_bot_or_top_of_basis r _ (f i) (hfree i).some, ite_eq_left (by omega)]
+      rw [Stacks.localized'_ideal_eq_map]
+      rw [Stacks.map_fittingIdeal_eq_bot_or_top_of_basis r _ (f i) (hfree i).some, ite_eq_left (by omega)]
     · apply Submodule.eq_top_of_isLocalized'_span (s := Set.range f) hf
         (Rₚ := fun x => Localization.Away x.val)
         (Mₚ := fun x => Localization.Away x.val)
         (f := fun x => Algebra.linearMap R (Localization.Away x.val))
       rintro ⟨_, i, rfl⟩
-      rw [localized'_ideal_eq_map]
-      rw [map_fittingIdeal_eq_bot_or_top_of_basis r _ (f i) (hfree i).some, ite_eq_right (by omega)]
+      rw [Stacks.localized'_ideal_eq_map]
+      rw [Stacks.map_fittingIdeal_eq_bot_or_top_of_basis r _ (f i) (hfree i).some, ite_eq_right (by omega)]
   tfae_have 2 → 1 := by
     rintro ⟨hprev, hr⟩
     classical
     have hlocal (p : PrimeSpectrum R) :
         ∃ f : R, f ∉ p.asIdeal ∧ ∃ g : Fin r → LocalizedModule.Away f M,
           Submodule.span (Localization.Away f) (Set.range g) = ⊤ := by
-      have hnot : ¬ fittingIdeal (R := R) (M := M) (r : ℤ) ≤ p.asIdeal := by
+      have hnot : ¬ Stacks.fittingIdeal (R := R) (M := M) (r : ℤ) ≤ p.asIdeal := by
         rw [hr]
         exact fun h ↦ p.isPrime.ne_top (top_unique h)
-      exact ((fittingIdeal_local_generation_tfae (M := M) r p.asIdeal).out 1 4).mp hnot
+      exact ((Stacks.fittingIdeal_local_generation_tfae (M := M) r p.asIdeal).out 1 4).mp hnot
     choose f hf g hg using hlocal
     refine ⟨PrimeSpectrum R, f, ?_, fun p => ?_⟩
     · apply top_unique
@@ -402,15 +402,15 @@ theorem finiteLocallyFreeOfRank_fittingIdeal_tfae
       obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hproper
       let p : PrimeSpectrum R := ⟨m, hm.isPrime⟩
       exact hf p (hle (Ideal.subset_span ⟨p, rfl⟩))
-    · apply basis_of_span_eq_top_of_fittingIdeal_eq_bot r (g p) (hg p)
-      rw [fittingIdeal_localizedModule_eq_map, hprev, Ideal.map_bot]
+    · apply Stacks.basis_of_span_eq_top_of_fittingIdeal_eq_bot r (g p) (hg p)
+      rw [Stacks.fittingIdeal_localizedModule_eq_map, hprev, Ideal.map_bot]
   tfae_finish
 
 end IsFiniteLocallyFreeOfRank
 
 /-! ### A principal Fitting ideal over a local ring -/
 
-private theorem exists_mem_eq_unit_mul {R : Type*} [CommRing R] [IsLocalRing R]
+private theorem _root_.Stacks.exists_mem_eq_unit_mul {R : Type*} [CommRing R] [IsLocalRing R]
     (S : Set R) (f : R) (hf : f ≠ 0)
     (hsub : S ⊆ Ideal.span {f}) (hspan : Ideal.span S = Ideal.span {f}) :
     ∃ e ∈ S, ∃ u : R, IsUnit u ∧ e = u * f := by
@@ -434,7 +434,7 @@ private theorem exists_mem_eq_unit_mul {R : Type*} [CommRing R] [IsLocalRing R]
   obtain ⟨e, he, heunit⟩ := IsLocalRing.exists_of_isUnit_sum hu
   exact ⟨e, e.property, a e, isUnit_of_mul_isUnit_right heunit, (ha e).symm⟩
 
-private theorem fin_generating_family_of_selected_span
+private theorem _root_.Stacks.fin_generating_family_of_selected_span
     {R Q : Type*} [Semiring R] [AddCommMonoid Q] [Module R Q]
     {n k : ℕ} (hk : k ≤ n) (x : Fin n → Q)
     (hx : Submodule.span R (Set.range x) = ⊤)
@@ -469,15 +469,15 @@ private theorem fin_generating_family_of_selected_span
     obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi'
     exact hsel j
 
-private theorem matrix_mul_adjugate_eq_det_updateRow
+private theorem _root_.Stacks.matrix_mul_adjugate_eq_det_updateRow
     {R : Type*} [CommRing R] {n m : ℕ}
     (A : Matrix (Fin n) (Fin m) R) (B : Matrix (Fin m) (Fin m) R)
     (i : Fin n) (j : Fin m) :
     (A * B.adjugate) i j = (B.updateRow j (fun l => A i l)).det := by
-  rw [det_updateRow_linear, Matrix.mul_apply]
+  rw [Stacks.det_updateRow_linear, Matrix.mul_apply]
   exact Finset.sum_congr rfl fun l _ ↦ by rw [Matrix.adjugate_apply]
 
-private theorem matrix_relation_adjugate
+private theorem _root_.Stacks.matrix_relation_adjugate
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {n m : ℕ} (A : Matrix (Fin n) (Fin m) R)
     (y : Fin n → M) (hrel : ∀ l : Fin m, ∑ i, A i l • y i = 0)
@@ -496,13 +496,13 @@ private theorem matrix_relation_adjugate
       rw [mul_smul, smul_comm]
     _ = 0 := by simp [hrel]
 
-private theorem matrix_mul_adjugate_eq_submatrix_det
+private theorem _root_.Stacks.matrix_mul_adjugate_eq_submatrix_det
     {R : Type*} [CommRing R] {n m : ℕ} {J : Type*}
     (A : Matrix (Fin n) J R) (r : Fin m → Fin n) (c : Fin m → J)
     (i : Fin n) (j : Fin m) :
     ((A.submatrix id c) * (A.submatrix r c).adjugate) i j =
       (A.submatrix (Function.update r j i) c).det := by
-  rw [matrix_mul_adjugate_eq_det_updateRow]
+  rw [Stacks.matrix_mul_adjugate_eq_det_updateRow]
   congr 1
   ext a b
   by_cases h : a = j
@@ -510,7 +510,7 @@ private theorem matrix_mul_adjugate_eq_submatrix_det
     simp [Matrix.submatrix_apply, Matrix.updateRow, Function.update]
   · simp [Matrix.submatrix_apply, Matrix.updateRow, Function.update, h]
 
-private theorem quotient_mk_eq_zero_of_smul_eq_zero
+private theorem _root_.Stacks.quotient_mk_eq_zero_of_smul_eq_zero
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f : R) (y : M) (hy : f • y = 0) :
     (Submodule.Quotient.mk y : M ⧸ LinearMap.ker (LinearMap.lsmul R M f)) = 0 := by
@@ -518,17 +518,17 @@ private theorem quotient_mk_eq_zero_of_smul_eq_zero
   change (LinearMap.lsmul R M f) y = 0
   simpa using hy
 
-private theorem quotient_smul_eq_of_mul_eq
+private theorem _root_.Stacks.quotient_smul_eq_of_mul_eq
     {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f a b : R) (hab : a * f = b * f) (y : M) :
     a • (Submodule.Quotient.mk y : M ⧸ LinearMap.ker (LinearMap.lsmul R M f)) =
       b • (Submodule.Quotient.mk y : M ⧸ LinearMap.ker (LinearMap.lsmul R M f)) := by
   apply sub_eq_zero.mp
   rw [← sub_smul, ← Submodule.Quotient.mk_smul]
-  apply quotient_mk_eq_zero_of_smul_eq_zero
+  apply Stacks.quotient_mk_eq_zero_of_smul_eq_zero
   rw [smul_comm f, ← mul_smul, sub_mul, hab, sub_self, zero_smul]
 
-private theorem selected_rows_mem_span
+private theorem _root_.Stacks.selected_rows_mem_span
     {R M J : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {n m : ℕ} (A : Matrix (Fin n) J R) (y : Fin n → M)
     (hrel : ∀ c : J, ∑ i, A i c • y i = 0)
@@ -546,7 +546,7 @@ private theorem selected_rows_mem_span
   let D : Matrix (Fin n) (Fin m) R := A.submatrix id c
   let C : Fin n → R := fun i => (D * B.adjugate) i j
   have hmem (i : Fin n) : C i ∈ Ideal.span {f} := by
-    rw [show C i = _ from matrix_mul_adjugate_eq_submatrix_det A r c i j]
+    rw [show C i = _ from Stacks.matrix_mul_adjugate_eq_submatrix_det A r c i j]
     exact hminor _
   let d : Fin n → R := fun i => Classical.choose (Ideal.mem_span_singleton'.mp (hmem i))
   have hd (i : Fin n) : d i * f = C i :=
@@ -554,7 +554,7 @@ private theorem selected_rows_mem_span
   let z : Fin n → M ⧸ LinearMap.ker (LinearMap.lsmul R M f) :=
     fun i => Submodule.Quotient.mk (y i)
   have hC : ∑ i, C i • y i = 0 := by
-    apply matrix_relation_adjugate D y _ B j
+    apply Stacks.matrix_relation_adjugate D y _ B j
     intro l
     simpa [D, Matrix.submatrix_apply] using hrel (c l)
   have hfy : f • (∑ i, d i • y i) = 0 := by
@@ -574,7 +574,7 @@ private theorem selected_rows_mem_span
           change (∑ i, d i • q (y i)) = q (∑ i, d i • y i)
           rw [map_sum]
           simp only [map_smul]
-      _ = 0 := quotient_mk_eq_zero_of_smul_eq_zero f _ hfy
+      _ = 0 := Stacks.quotient_mk_eq_zero_of_smul_eq_zero f _ hfy
   have htop (t : Fin m) : C (r t) = (if t = j then u else 0) * f := by
     have hrow : C (r t) = (B * B.adjugate) t j := by
       simp [C, D, B, Matrix.mul_apply, Matrix.submatrix_apply]
@@ -582,7 +582,7 @@ private theorem selected_rows_mem_span
     by_cases ht : t = j <;> simp [ht, Matrix.one_apply, mul_comm]
   have hscalar (t : Fin m) :
       d (r t) • z (r t) = (if t = j then u else 0) • z (r t) :=
-    quotient_smul_eq_of_mul_eq f _ _ ((hd (r t)).trans (htop t)) (y (r t))
+    Stacks.quotient_smul_eq_of_mul_eq f _ _ ((hd (r t)).trans (htop t)) (y (r t))
   have hselSum : ∑ i ∈ Finset.image r Finset.univ, d i • z i = u • z (r j) := by
     rw [Finset.sum_image (fun _ _ _ _ h => hr h)]
     simp_rw [hscalar]
@@ -599,7 +599,7 @@ private theorem selected_rows_mem_span
     exact Submodule.neg_mem _ hout
   exact (Submodule.smul_mem_iff_of_isUnit _ hu).mp hunit
 
-private theorem span_range_map_basis_eq_top
+private theorem _root_.Stacks.span_range_map_basis_eq_top
     {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {n : ℕ} (p : (Fin n → R) →ₗ[R] M) (hp : Function.Surjective p) :
     Submodule.span R (Set.range (fun i : Fin n => p (Pi.single i 1))) = ⊤ := by
@@ -617,7 +617,7 @@ private theorem span_range_map_basis_eq_top
   rw [hs, Submodule.span_image, hb, Submodule.map_top]
   exact LinearMap.range_eq_top.mpr hp
 
-private theorem relation_sum_of_mem_ker
+private theorem _root_.Stacks.relation_sum_of_mem_ker
     {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {n : ℕ} (p : (Fin n → R) →ₗ[R] M) (j : LinearMap.ker p) :
     ∑ i : Fin n, (j : Fin n → R) i • p (Pi.single i 1) = 0 := by
@@ -633,10 +633,10 @@ private theorem relation_sum_of_mem_ker
 by `f`, then the quotient by the submodule of elements annihilated by `f` is generated by `k`
 elements. -/
 @[stacks 080Z]
-theorem exists_fin_generating_family_quotient_ker_lsmul_of_fittingIdeal_eq_span_singleton
+theorem _root_.Stacks.exists_fin_generating_family_quotient_ker_lsmul_of_fittingIdeal_eq_span_singleton
     {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
     [Module.Finite R M] (k : ℕ) (f : R)
-    (h : fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {f}) :
+    (h : Stacks.fittingIdeal (R := R) (M := M) (k : ℤ) = Ideal.span {f}) :
     ∃ g : Fin k → M ⧸ LinearMap.ker (LinearMap.lsmul R M f),
       Submodule.span R (Set.range g) = ⊤ := by
   classical
@@ -645,8 +645,8 @@ theorem exists_fin_generating_family_quotient_ker_lsmul_of_fittingIdeal_eq_span_
   let p : (Fin n → R) →ₗ[R] M := hfin.choose_spec.choose
   have hp : Function.Surjective p := hfin.choose_spec.choose_spec
   let A : Matrix (Fin n) (LinearMap.ker p) R := fun i j => (j : Fin n → R) i
-  have hI : minorIdeal A (n - k) = Ideal.span {f} := by
-    simp only [fittingIdeal] at h
+  have hI : Stacks.minorIdeal A (n - k) = Ideal.span {f} := by
+    simp only [Stacks.fittingIdeal] at h
     exact h
   let K : Submodule R M := LinearMap.ker (LinearMap.lsmul R M f)
   let q : M →ₗ[R] M ⧸ K := Submodule.mkQ K
@@ -654,27 +654,27 @@ theorem exists_fin_generating_family_quotient_ker_lsmul_of_fittingIdeal_eq_span_
   let z : Fin n → M ⧸ K := fun i => q (y i)
   have hpq : Function.Surjective (q.comp p) := (Submodule.mkQ_surjective K).comp hp
   have hzgen : Submodule.span R (Set.range z) = ⊤ :=
-    span_range_map_basis_eq_top (q.comp p) hpq
+    Stacks.span_range_map_basis_eq_top (q.comp p) hpq
   by_cases hf : f = 0
   · have hzero (w : M ⧸ K) : w = 0 := by
       obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective K w
-      exact quotient_mk_eq_zero_of_smul_eq_zero f v (by simp [hf])
+      exact Stacks.quotient_mk_eq_zero_of_smul_eq_zero f v (by simp [hf])
     refine ⟨fun _ => 0, ?_⟩
     apply eq_top_iff.mpr
     intro w _
     rw [hzero w]
     exact Submodule.zero_mem _
   by_cases hnk : n ≤ k
-  · exact fin_generating_family_of_le hnk z hzgen
+  · exact Stacks.fin_generating_family_of_le hnk z hzgen
   have hkn : k ≤ n := by omega
   let S : Set R := {e | ∃ (r : Fin (n - k) → Fin n) (c : Fin (n - k) → LinearMap.ker p),
     e = (A.submatrix r c).det}
   have hspan : Ideal.span S = Ideal.span {f} := by
-    simpa only [minorIdeal, S] using hI
+    simpa only [Stacks.minorIdeal, S] using hI
   have hsub : S ⊆ Ideal.span {f} := by
     rw [← hspan]
     exact Ideal.subset_span
-  obtain ⟨e, heS, u, hu, heq⟩ := exists_mem_eq_unit_mul S f hf hsub hspan
+  obtain ⟨e, heS, u, hu, heq⟩ := Stacks.exists_mem_eq_unit_mul S f hf hsub hspan
   obtain ⟨r, c, he⟩ := heS
   have hdet : (A.submatrix r c).det = u * f := he.symm.trans heq
   have hne : (A.submatrix r c).det ≠ 0 := by
@@ -687,11 +687,11 @@ theorem exists_fin_generating_family_quotient_ker_lsmul_of_fittingIdeal_eq_span_
     rw [← hspan]
     exact Ideal.subset_span ⟨s, c, rfl⟩
   have hrel (j : LinearMap.ker p) : ∑ i, A i j • y i = 0 := by
-    simpa only [A, y] using relation_sum_of_mem_ker p j
+    simpa only [A, y] using Stacks.relation_sum_of_mem_ker p j
   have hsel (j : Fin (n - k)) : z (r j) ∈
       Submodule.span R (z '' ((Finset.image r Finset.univ)ᶜ : Finset (Fin n))) :=
-    selected_rows_mem_span A y hrel r hr c f u hu hdet hminor j
-  exact fin_generating_family_of_selected_span hkn z hzgen r hr hsel
+    Stacks.selected_rows_mem_span A y hrel r hr c f u hu hdet hminor j
+  exact Stacks.fin_generating_family_of_selected_span hkn z hzgen r hr hsel
 
 /-! ### Generators of a quotient by a primary component -/
 

@@ -35,6 +35,7 @@ restriction of scalars along `f`, encoded by `[Module A M]` together with
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-- The `κ(𝔪)`-algebra structure on the residue field `κ(𝔪 i)`, induced by the
@@ -296,3 +297,4 @@ theorem length_eq_sum_residue_degree_mul_localized_length
         refine Finset.sum_congr rfl ?_
         intro i _
         rw [hLoc i, mul_add]
+end Stacks

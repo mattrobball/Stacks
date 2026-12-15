@@ -32,15 +32,17 @@ and for full faithfulness at an affine chart.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -82,3 +84,4 @@ theorem bijective_associatedModuleMap_slice_unconditional [IsAffine (chartScheme
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

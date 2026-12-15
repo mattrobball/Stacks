@@ -62,11 +62,13 @@ schemes, with each geometric input entering at one point:
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ u₁ v₂ u₂
 
@@ -74,13 +76,13 @@ attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat enoughInjectives_fppfModules
 
 /-- `AlgebraicGeometry.Stack.fppfModulesHigherDirectImage` unfolded. -/
-lemma fppfModulesHigherDirectImage_eq_rightDerived {B : BigFppfSite.{u}} {S : Scheme.{u}}
+lemma fppfModulesHigherDirectImage_eq_rightDerived {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (n : ℕ) :
     Stack.fppfModulesHigherDirectImage B S hS f n =
       (Stack.fppfModulesPushforward B S hS f).rightDerived n :=
   rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴 ⟶ 𝒵}
   {Pf : fppfModules B S hS 𝒳 ⥤ fppfModules B S hS 𝒴}
   {Pg : fppfModules B S hS 𝒴 ⥤ fppfModules B S hS 𝒵}
@@ -92,9 +94,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   [QY.Additive]
   {iZ : 𝒬Z ⥤ fppfModules B S hS 𝒵} {QZ : fppfModules B S hS 𝒵 ⥤ 𝒬Z} [iZ.Full] [iZ.Faithful]
   [QZ.Additive]
-  {LY : ObjectProperty (fppfModules B S hS 𝒴)} [LY.IsWeakSerreClass]
+  {LY : ObjectProperty (fppfModules B S hS 𝒴)} [(CategoryTheory.ObjectProperty.IsWeakSerreClass LY)]
   [PreservesFiniteColimits (LY.ι ⋙ QY)]
-  {LZ : ObjectProperty (fppfModules B S hS 𝒵)} [LZ.IsWeakSerreClass]
+  {LZ : ObjectProperty (fppfModules B S hS 𝒵)} [(CategoryTheory.ObjectProperty.IsWeakSerreClass LZ)]
   [PreservesFiniteColimits (LZ.ι ⋙ QZ)]
 
 /-- **The relative Leray spectral sequence for the quasi-coherent direct image, through any
@@ -129,9 +131,9 @@ theorem exists_quasicoherentRelativeLeraySpectralSequence_of_coreflections
       (∀ p q : ℕ, Nonempty ((E.page 2 le_rfl).X ((p : ℤ), (q : ℤ)) ≅
         QZ.obj ((Pg.rightDerived p).obj (iY.obj (QY.obj ((Pf.rightDerived q).obj M)))))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q))) ∧
-      SpectralSequence.AbutsTo E
-        (extendNatByZero fun n => QZ.obj ((Pfg.rightDerived n).obj M)) :=
-  Functor.exists_spectralSequence_rightDerived_comp_coreflection adjY LY hiY adjZ LZ hiZ Pf Pg
+      CategoryTheory.SpectralSequence.AbutsTo E
+        (CategoryTheory.Limits.extendNatByZero fun n => QZ.obj ((Pfg.rightDerived n).obj M)) :=
+  CategoryTheory.Functor.exists_spectralSequence_rightDerived_comp_coreflection adjY LY hiY adjZ LZ hiZ Pf Pg
     Pfg (injective_obj_of_fppfModulesPullback_adjunction adjf)
     (fppfModulesPushforwardCompIsoOfAdjunction adjf adjg adjfg) M hM hG
     (fun N hN hQ p => hparZ _ (hG N hN p) (hpar N (hparY N hN hQ) p))
@@ -146,8 +148,8 @@ namespace AlgebraicStacks
 variable (B S hS) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff) (f g)
   (hsep𝒴 : HasSeparator (quasicoherentModules B S hS 𝒴))
   (hsep𝒵 : HasSeparator (quasicoherentModules B S hS 𝒵))
-  [(lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴).IsWeakSerreClass]
-  [(lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒵).IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴))]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒵))]
   [PreservesFiniteColimits
     ((lqcohSheafFbcFppfModules.{u, w, u} B E h S hS 𝒴).ι ⋙ coheratorOfSeparator B S hS 𝒴 hsep𝒴)]
   [PreservesFiniteColimits
@@ -196,7 +198,7 @@ theorem exists_quasicoherentRelativeLeraySpectralSequence_ofInputs
         (quasicoherentHigherDirectImageOfSeparator B S hS g hsep𝒵 p).obj
           ((quasicoherentHigherDirectImageOfSeparator B S hS f hsep𝒴 q).obj ℱ))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (extendNatByZero fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (CategoryTheory.Limits.extendNatByZero fun n =>
         (quasicoherentHigherDirectImageOfSeparator B S hS (f ≫ g) hsep𝒵 n).obj ℱ) := by
   let := abelianQuasicoherentModulesOfInputs B S hS E h hsep𝒵 hi𝒵
   let := (coheratorAdjunctionOfSeparator B S hS 𝒴 hsep𝒴).right_adjoint_additive
@@ -274,7 +276,7 @@ theorem exists_quasicoherentRelativeLeraySpectralSequence
         (quasicoherentHigherDirectImage B S hS g p).obj
           ((quasicoherentHigherDirectImage B S hS f q).obj ℱ))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (extendNatByZero fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (CategoryTheory.Limits.extendNatByZero fun n =>
         (quasicoherentHigherDirectImage B S hS (f ≫ g) n).obj ℱ) :=
   haveI := (preservesFiniteLimits_and_preservesFiniteColimits_lqcohSheafFbc_ι_comp_coherator
     B S hS 𝒴 (associatedBigEtaleSite B) rfl).2
@@ -301,3 +303,4 @@ end Tag
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

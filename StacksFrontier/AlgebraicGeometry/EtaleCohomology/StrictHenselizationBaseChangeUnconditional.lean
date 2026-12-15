@@ -86,46 +86,46 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 section SquareMap
 
 variable {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S)
-  (x : GeometricPoint X)
+  (x : AlgebraicGeometry.GeometricPoint X)
 
 /-- Global sections over `Spec(O^sh_{X,x̄})` of an inverse image along the morphism of strict
 henselizations `σ : Spec(O^sh_{X,x̄}) ⟶ Spec(O^sh_{S,f(x̄)})` are global sections over
 `Spec(O^sh_{S,f(x̄)})`. -/
 def strictHenselizationSquareMapGammaIso :
-    Sheaf.Γ (strictHenselization B S hS (x.map f)).smallEtaleTopology (Type (u + 1)) ≅
-      smallEtaleInverseImage.{u, 0} (strictHenselizationSquareMap B hX hS f x) ⋙
-        Sheaf.Γ (strictHenselization B X hX x).smallEtaleTopology (Type (u + 1)) :=
-  (sheafFiberClosedPointIsoGamma.{u, 0} (geometricPointToStrictHenselization B S hS (x.map f))
-      (geometricPointToStrictHenselization_base_default B S hS (x.map f))).symm ≪≫
+    Sheaf.Γ (AlgebraicGeometry.strictHenselization B S hS (x.map f)).smallEtaleTopology (Type (u + 1)) ≅
+      smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) ⋙
+        Sheaf.Γ (AlgebraicGeometry.strictHenselization B X hX x).smallEtaleTopology (Type (u + 1)) :=
+  (sheafFiberClosedPointIsoGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS (x.map f))
+      (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS (x.map f))).symm ≪≫
     eqToIso (congrArg (fun y ↦ (pointSmallEtale y).sheafFiber (A := Type (u + 1)))
-      (geometricPointToStrictHenselization_strictHenselizationSquareMap B hX hS f x).symm) ≪≫
-    (smallEtaleInverseImageStalkIso (strictHenselizationSquareMap B hX hS f x)
-      (geometricPointToStrictHenselization B X hX x)).symm ≪≫
+      (AlgebraicGeometry.geometricPointToStrictHenselization_strictHenselizationSquareMap B hX hS f x).symm) ≪≫
+    (smallEtaleInverseImageStalkIso (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
+      (AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)).symm ≪≫
     Functor.isoWhiskerLeft
-      (smallEtaleInverseImage.{u, 0} (strictHenselizationSquareMap B hX hS f x))
-      (sheafFiberClosedPointIsoGamma.{u, 0} (geometricPointToStrictHenselization B X hX x)
-        (geometricPointToStrictHenselization_base_default B X hX x))
+      (smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+      (sheafFiberClosedPointIsoGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B X hX x)
+        (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B X hX x))
 
 /-- For a cartesian square of `τ : P ⟶ Q` over the morphism of strict henselizations `σ`, flat
 with geometrically connected fibres, the base change map `σ⁻¹ l_* ⟶ k_* τ⁻¹` is bijective on
 global sections over `Spec(O^sh_{X,x̄})`. -/
 theorem isIso_whiskerRight_smallEtaleSetBaseChange_strictHenselizationSquareMap
-    {P Q : Scheme.{u}} {τ : P ⟶ Q} {k : P ⟶ strictHenselization B X hX x}
-    {l : Q ⟶ strictHenselization B S hS (x.map f)}
-    (hpb : IsPullback τ k l (strictHenselizationSquareMap B hX hS f x))
-    (hflat : Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : GeometricallyConnected (strictHenselizationSquareMap B hX hS f x)) :
+    {P Q : Scheme.{u}} {τ : P ⟶ Q} {k : P ⟶ AlgebraicGeometry.strictHenselization B X hX x}
+    {l : Q ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f)}
+    (hpb : IsPullback τ k l (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hflat : Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)) :
     IsIso (Functor.whiskerRight (smallEtaleSetBaseChange.{u, 0} τ k l
-        (strictHenselizationSquareMap B hX hS f x) hpb.w)
-      (Sheaf.Γ (strictHenselization B X hX x).smallEtaleTopology (Type (u + 1)))) := by
+        (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) hpb.w)
+      (Sheaf.Γ (AlgebraicGeometry.strictHenselization B X hX x).smallEtaleTopology (Type (u + 1)))) := by
   have : Flat τ := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hflat
   have : QuasiCompact τ := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip
-    (inferInstanceAs (QuasiCompact (strictHenselizationSquareMap B hX hS f x)))
+    (inferInstanceAs (QuasiCompact (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)))
   have : GeometricallyConnected τ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hconn
   have : IsIso (globalSectionsSmallEtaleInverseImage.{u, 0} τ) :=
@@ -144,14 +144,14 @@ the base change map of a cartesian square of `τ` over the morphism of strict he
 flat with geometrically connected fibres, is bijective on global sections over
 `Spec(O^sh_{X,x̄})` at every sheaf of sets. -/
 theorem isIso_Γ_map_smallEtaleSetBaseChange_strictHenselizationSquareMap
-    {P Q : Scheme.{u}} {τ : P ⟶ Q} {k : P ⟶ strictHenselization B X hX x}
-    {l : Q ⟶ strictHenselization B S hS (x.map f)}
-    (hpb : IsPullback τ k l (strictHenselizationSquareMap B hX hS f x))
-    (hflat : Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : GeometricallyConnected (strictHenselizationSquareMap B hX hS f x))
+    {P Q : Scheme.{u}} {τ : P ⟶ Q} {k : P ⟶ AlgebraicGeometry.strictHenselization B X hX x}
+    {l : Q ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f)}
+    (hpb : IsPullback τ k l (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hflat : Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
     (G : Sheaf Q.smallEtaleTopology (Type (u + 1))) :
-    IsIso ((Sheaf.Γ (strictHenselization B X hX x).smallEtaleTopology (Type (u + 1))).map
-      ((smallEtaleSetBaseChange.{u, 0} τ k l (strictHenselizationSquareMap B hX hS f x)
+    IsIso ((Sheaf.Γ (AlgebraicGeometry.strictHenselization B X hX x).smallEtaleTopology (Type (u + 1))).map
+      ((smallEtaleSetBaseChange.{u, 0} τ k l (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
         hpb.w).app G)) := by
   have := isIso_whiskerRight_smallEtaleSetBaseChange_strictHenselizationSquareMap B hX hS f x
     hpb hflat hconn
@@ -208,53 +208,53 @@ geometrically connected fibres. Then the inverse image along `Spec(O^sh_{X,x̄})
 change map `f⁻¹ g_* F ⟶ h_* e⁻¹ F` is bijective on global sections. -/
 theorem isIso_Γ_inverseImage_smallEtaleSetBaseChange_of_strictHenselizationSquareMap
     (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g]
-    (F : Sheaf (smallEtaleTopology T) (Type (u + 1))) (x : GeometricPoint X)
-    (hflat : Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : GeometricallyConnected (strictHenselizationSquareMap B hX hS f x)) :
-    IsIso ((Sheaf.Γ (smallEtaleTopology (strictHenselization B X hX x)) (Type (u + 1))).map
-      ((smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B X hX x)).map
+    (F : Sheaf (smallEtaleTopology T) (Type (u + 1))) (x : AlgebraicGeometry.GeometricPoint X)
+    (hflat : Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)) :
+    IsIso ((Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselization B X hX x)) (Type (u + 1))).map
+      ((smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B X hX x)).map
         ((smallEtaleSetBaseChange.{u, 0} e h g f sq.w.symm).app F))) := by
   have : QuasiCompact h := MorphismProperty.of_isPullback sq.flip inferInstance
   have : QuasiSeparated h := MorphismProperty.of_isPullback sq.flip inferInstance
-  have hσ : strictHenselizationToBase B X hX x ≫ f =
-      strictHenselizationSquareMap B hX hS f x ≫ strictHenselizationToBase B S hS (x.map f) :=
-    (strictHenselizationSquareMap_comp B hX hS f x).symm
-  have hτ : (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e) ≫ g =
-      (pullback.snd h (strictHenselizationToBase B X hX x) ≫
-        strictHenselizationSquareMap B hX hS f x) ≫
-        strictHenselizationToBase B S hS (x.map f) := by
+  have hσ : AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f =
+      AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x ≫ AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f) :=
+    (AlgebraicGeometry.strictHenselizationSquareMap_comp B hX hS f x).symm
+  have hτ : (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e) ≫ g =
+      (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫
+        AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) ≫
+        AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f) := by
     rw [Category.assoc, Category.assoc, ← hσ, ← sq.w, ← Category.assoc, pullback.condition,
       Category.assoc]
-  have hτp : pullback.lift _ _ hτ ≫ pullback.fst g (strictHenselizationToBase B S hS (x.map f)) =
-      pullback.fst h (strictHenselizationToBase B X hX x) ≫ e :=
+  have hτp : pullback.lift _ _ hτ ≫ pullback.fst g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) =
+      pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e :=
     pullback.lift_fst _ _ _
-  have hτg : pullback.lift _ _ hτ ≫ pullback.snd g (strictHenselizationToBase B S hS (x.map f)) =
-      pullback.snd h (strictHenselizationToBase B X hX x) ≫
-        strictHenselizationSquareMap B hX hS f x :=
+  have hτg : pullback.lift _ _ hτ ≫ pullback.snd g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) =
+      pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫
+        AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x :=
     pullback.lift_snd _ _ _
   have hpbτ : IsPullback (pullback.lift _ _ hτ)
-      (pullback.snd h (strictHenselizationToBase B X hX x))
-      (pullback.snd g (strictHenselizationToBase B S hS (x.map f)))
-      (strictHenselizationSquareMap B hX hS f x) := by
-    have hout : IsPullback (pullback.fst h (strictHenselizationToBase B X hX x) ≫ e)
-        (pullback.snd h (strictHenselizationToBase B X hX x)) g
-        (strictHenselizationToBase B X hX x ≫ f) :=
-      (IsPullback.of_hasPullback h (strictHenselizationToBase B X hX x)).paste_horiz sq.flip
+      (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+      (pullback.snd g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))
+      (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) := by
+    have hout : IsPullback (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x) ≫ e)
+        (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x)) g
+        (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) :=
+      (IsPullback.of_hasPullback h (AlgebraicGeometry.strictHenselizationToBase B X hX x)).paste_horiz sq.flip
     rw [← hτp, hσ] at hout
     exact IsPullback.of_right hout hτg
-      (IsPullback.of_hasPullback g (strictHenselizationToBase B S hS (x.map f)))
+      (IsPullback.of_hasPullback g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))
   have ht := isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization B X hX x h
     ((smallEtaleInverseImage.{u, 0} e).obj F)
   have ht' := isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization B S hS (x.map f) g F
   have hs' := isIso_Γ_map_smallEtaleSetBaseChange_strictHenselizationSquareMap B hX hS f x hpbτ
     hflat hconn ((smallEtaleInverseImage.{u, 0}
-      (pullback.fst g (strictHenselizationToBase B S hS (x.map f)))).obj F)
+      (pullback.fst g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))).obj F)
   exact isIso_Γ_inverseImage_smallEtaleSetBaseChange_of_cube e h g f sq.w.symm
-    (strictHenselizationToBase B X hX x) (pullback.snd h (strictHenselizationToBase B X hX x))
-    (pullback.fst h (strictHenselizationToBase B X hX x)) pullback.condition
-    (strictHenselizationSquareMap B hX hS f x) (strictHenselizationToBase B S hS (x.map f)) hσ
-    (pullback.lift _ _ hτ) (pullback.snd g (strictHenselizationToBase B S hS (x.map f)))
-    hpbτ.w (pullback.fst g (strictHenselizationToBase B S hS (x.map f))) pullback.condition
+    (AlgebraicGeometry.strictHenselizationToBase B X hX x) (pullback.snd h (AlgebraicGeometry.strictHenselizationToBase B X hX x))
+    (pullback.fst h (AlgebraicGeometry.strictHenselizationToBase B X hX x)) pullback.condition
+    (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) hσ
+    (pullback.lift _ _ hτ) (pullback.snd g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)))
+    hpbτ.w (pullback.fst g (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))) pullback.condition
     hτp.symm (strictHenselizationSquareMapGammaIso B hX hS f x) F ht ht' hs'
 
 /-- **Base change when the morphisms of strict henselizations are flat.** In a
@@ -264,19 +264,19 @@ geometrically connected fibres, then the base change map `f⁻¹ g_* F ⟶ h_* e
 isomorphism for every sheaf of sets `F` on the small étale site of `T`. -/
 theorem isIso_smallEtaleSetBaseChange_of_flat_strictHenselizationSquareMap
     (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g]
-    (hflat : ∀ x : GeometricPoint X, Flat (strictHenselizationSquareMap B hX hS f x))
-    (hconn : ∀ x : GeometricPoint X,
-      GeometricallyConnected (strictHenselizationSquareMap B hX hS f x)) :
+    (hflat : ∀ x : AlgebraicGeometry.GeometricPoint X, Flat (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
+    (hconn : ∀ x : AlgebraicGeometry.GeometricPoint X,
+      GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)) :
     IsIso (smallEtaleSetBaseChange.{u, 0} e h g f sq.w.symm) := by
   refine (NatTrans.isIso_iff_isIso_app _).2 fun F ↦ ?_
-  refine isIso_of_geometricStalk_family.{0, u} (fun z : X ↦ (GeometricPoint.ofPoint X z).hom) ?_ _
+  refine isIso_of_geometricStalk_family.{0, u} (fun z : X ↦ (AlgebraicGeometry.GeometricPoint.ofPoint X z).hom) ?_ _
     fun z ↦ ?_
   · refine Set.eq_univ_iff_forall.mpr fun z ↦ Set.mem_iUnion.mpr ⟨z, default, ?_⟩
-    exact GeometricPoint.ofPoint_liesOver X z
+    exact AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X z
   · exact (isIso_sheafFiber_map_iff_isIso_Γ_map_inverseImage_strictHenselization B hX
-      (GeometricPoint.ofPoint X z) _).2
+      (AlgebraicGeometry.GeometricPoint.ofPoint X z) _).2
       (isIso_Γ_inverseImage_smallEtaleSetBaseChange_of_strictHenselizationSquareMap B hX hS f sq F
-        (GeometricPoint.ofPoint X z) (hflat _) (hconn _))
+        (AlgebraicGeometry.GeometricPoint.ofPoint X z) (hflat _) (hconn _))
 
 /-- **Stacks Project, Tag 0F00.** Let `f : X ⟶ S` be flat, and suppose that for every geometric
 point `x̄` of `X` the morphism `Spec(O^sh_{X,x̄}) ⟶ Spec(O^sh_{S,f(x̄)})` of strict henselizations
@@ -299,12 +299,12 @@ of strict henselizations used by the proof is derived from `Flat f` by
 `AlgebraicGeometry.flat_strictHenselizationSquareMap`. -/
 @[stacks 0F00]
 theorem isIso_smallEtaleSetBaseChange_of_geometricallyConnected_strictHenselization [Flat f]
-    (hconn : ∀ x : GeometricPoint X,
-      GeometricallyConnected (strictHenselizationSquareMap B hX hS f x))
+    (hconn : ∀ x : AlgebraicGeometry.GeometricPoint X,
+      GeometricallyConnected (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x))
     (sq : IsPullback h e f g) [QuasiCompact g] [QuasiSeparated g] :
     IsIso (smallEtaleSetBaseChange.{u, 0} e h g f sq.w.symm) :=
   isIso_smallEtaleSetBaseChange_of_flat_strictHenselizationSquareMap B hX hS f sq
-    (fun x ↦ flat_strictHenselizationSquareMap B hX hS f x) hconn
+    (fun x ↦ AlgebraicGeometry.flat_strictHenselizationSquareMap B hX hS f x) hconn
 
 end Conclusion
 

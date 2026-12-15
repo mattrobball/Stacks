@@ -54,19 +54,22 @@ structure sheaf to the structure sheaf, so it carries free modules to free modul
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.CoherentFinite Stacks.AlgebraicGeometry.CoherentTFAE
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The free `𝒪_X`-module on a type `ι`, as an object of `X.Modules`. -/
-public abbrev free (X : Scheme.{u}) (ι : Type u) : X.Modules := SheafOfModules.free ι
+public abbrev free (X : AlgebraicGeometry.Scheme.{u}) (ι : Type u) : X.Modules := SheafOfModules.free ι
 
 end Scheme.Modules
 
@@ -74,32 +77,33 @@ end Scheme.Modules
 free sheaf of modules there. Restriction along an open immersion carries free modules to free
 modules, and `Stacks.AlgebraicGeometry.CoherentTFAE.specRestrict` is a composite of two such
 restrictions. -/
-public def freeSpecRestrictIso (T : Scheme.{u}) [IsAffine T] (ι : Type u) :
-    specRestrict (Scheme.Modules.free T ι) (isAffineOpen_top T) ≅
-      Scheme.Modules.free (Spec Γ(T, (⊤ : T.Opens))) ι :=
-  (Scheme.Modules.restrictFunctor (isAffineOpen_top T).isoSpec.inv).mapIso
+public def freeSpecRestrictIso (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (ι : Type u) :
+    specRestrict (Scheme.Modules.free T ι) (AlgebraicGeometry.isAffineOpen_top T) ≅
+      Scheme.Modules.free (AlgebraicGeometry.Spec Γ(T, (⊤ : T.Opens))) ι :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor (AlgebraicGeometry.isAffineOpen_top T).isoSpec.inv).mapIso
       (Scheme.Modules.restrictFunctorObjFree (⊤ : T.Opens).ι ι) ≪≫
-    Scheme.Modules.restrictFunctorObjFree (isAffineOpen_top T).isoSpec.inv ι
+    Scheme.Modules.restrictFunctorObjFree (AlgebraicGeometry.isAffineOpen_top T).isoSpec.inv ι
 
 /-- The `Γ(T, ⊤)`-module attached to the free module of an affine scheme `T` is the free
 `Γ(T, ⊤)`-module. This is Mathlib's `AlgebraicGeometry.tildeFinsupp`, composed with the unit of
 the tilde–global-sections adjunction and read through
 `AlgebraicGeometry.freeSpecRestrictIso`. -/
-public def freeSpecModuleIso (T : Scheme.{u}) [IsAffine T] (ι : Type u) :
-    specModule (Scheme.Modules.free T ι) (isAffineOpen_top T) ≅
+public def freeSpecModuleIso (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (ι : Type u) :
+    specModule (Scheme.Modules.free T ι) (AlgebraicGeometry.isAffineOpen_top T) ≅
       ModuleCat.of Γ(T, (⊤ : T.Opens)) (ι →₀ Γ(T, (⊤ : T.Opens))) :=
-  moduleSpecΓFunctor.mapIso (freeSpecRestrictIso T ι) ≪≫
-    moduleSpecΓFunctor.mapIso (tildeFinsupp (R := Γ(T, (⊤ : T.Opens))) ι).symm ≪≫
-    (tilde.isoTop (ModuleCat.of Γ(T, (⊤ : T.Opens)) (ι →₀ Γ(T, (⊤ : T.Opens))))).symm
+  AlgebraicGeometry.moduleSpecΓFunctor.mapIso (freeSpecRestrictIso T ι) ≪≫
+    AlgebraicGeometry.moduleSpecΓFunctor.mapIso (AlgebraicGeometry.tildeFinsupp (R := Γ(T, (⊤ : T.Opens))) ι).symm ≪≫
+    (AlgebraicGeometry.tilde.isoTop (ModuleCat.of Γ(T, (⊤ : T.Opens)) (ι →₀ Γ(T, (⊤ : T.Opens))))).symm
 
 /-- **The global sections of the free `𝒪_T`-module on `ι` are the free `Γ(T, ⊤)`-module on `ι`**,
 for `T` an affine scheme. -/
-public def freeSectionsEquiv (T : Scheme.{u}) [IsAffine T] (ι : Type u) :
+public def freeSectionsEquiv (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (ι : Type u) :
     Γ(Scheme.Modules.free T ι, (⊤ : T.Opens)) ≃ₗ[Γ(T, (⊤ : T.Opens))]
       (ι →₀ Γ(T, (⊤ : T.Opens))) :=
-  (specSectionsEquiv (Scheme.Modules.free T ι) (isAffineOpen_top T)).symm.trans
+  (specSectionsEquiv (Scheme.Modules.free T ι) (AlgebraicGeometry.isAffineOpen_top T)).symm.trans
     (freeSpecModuleIso T ι).toLinearEquiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

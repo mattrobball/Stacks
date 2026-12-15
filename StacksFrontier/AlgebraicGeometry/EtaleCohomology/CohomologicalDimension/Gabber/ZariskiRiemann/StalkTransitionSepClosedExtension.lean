@@ -45,10 +45,11 @@ along a refinement of proper models. That proves
 * [Stacks Project, Tag 04HU](https://stacks.math.columbia.edu/tag/04HU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
@@ -68,7 +69,7 @@ theorem etale_field_map_factors_of_isSepClosed
   obtain ⟨ι, K, hField, hAlgebra, hFinite, hSeparable, e, he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k f).mp hf
   let Y : ι → Scheme.{u} := fun i => Spec (.of (K i))
-  have hsplit : e.hom ≫ Sigma.desc (fun i =>
+  have hsplit : e.hom ≫ Limits.Sigma.desc (fun i =>
       Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
     simpa [Y] using he
   obtain ⟨i, t, ht⟩ := factor_through_coproduct_of_field Y L
@@ -86,25 +87,25 @@ theorem etale_field_map_factors_of_isSepClosed
   have hbIso : eSpec.hom = b := rfl
   have hsplitAt : q ≫ f = t ≫ b := by
     calc
-      q ≫ f = q ≫ e.hom ≫ Sigma.desc
+      q ≫ f = q ≫ e.hom ≫ Limits.Sigma.desc
           (fun j => Spec.map (CommRingCat.ofHom (algebraMap k (K j)))) := by
             rw [hsplit]
-      _ = t ≫ Sigma.ι Y i ≫ Sigma.desc
+      _ = t ≫ Sigma.ι Y i ≫ Limits.Sigma.desc
           (fun j => Spec.map (CommRingCat.ofHom (algebraMap k (K j)))) := by
             rw [← Category.assoc, ← ht, Category.assoc]
       _ = t ≫ b := by
         rw [Sigma.ι_comp_desc]
   let l : Spec (.of k) ⟶ V := eSpec.inv ≫ Sigma.ι Y i ≫ e.inv
-  have hinv : e.inv ≫ f = Sigma.desc (fun j =>
+  have hinv : e.inv ≫ f = Limits.Sigma.desc (fun j =>
       Spec.map (CommRingCat.ofHom (algebraMap k (K j)))) := by
     calc
-      e.inv ≫ f = e.inv ≫ (e.hom ≫ Sigma.desc (fun j =>
+      e.inv ≫ f = e.inv ≫ (e.hom ≫ Limits.Sigma.desc (fun j =>
           Spec.map (CommRingCat.ofHom (algebraMap k (K j))))) := by rw [hsplit]
       _ = _ := by simp
   have hl : l ≫ f = 𝟙 _ := by
     calc
       l ≫ f = eSpec.inv ≫ (Sigma.ι Y i ≫
-          Sigma.desc (fun j => Spec.map (CommRingCat.ofHom
+          Limits.Sigma.desc (fun j => Spec.map (CommRingCat.ofHom
             (algebraMap k (K j))))) := by
               dsimp [l]
               rw [Category.assoc, Category.assoc, hinv]
@@ -140,8 +141,8 @@ theorem geometric_lift_bijective_of_isSepClosed {k L : Type u} [Field k] [IsSepC
   constructor
   · exact fun p q h => Subtype.ext ((cancel_epi f).mp (congrArg Subtype.val h))
   · intro q
-    let g : pullback v s ⟶ Spec (.of k) := pullback.snd v s
-    let q' : Spec (.of L) ⟶ pullback v s := pullback.lift q.val f q.property
+    let g : Limits.pullback v s ⟶ Spec (.of k) := pullback.snd v s
+    let q' : Spec (.of L) ⟶ Limits.pullback v s := pullback.lift q.val f q.property
     obtain ⟨l, hl, hq⟩ := etale_field_map_factors_of_isSepClosed k g inferInstance L q'
     refine ⟨⟨l ≫ pullback.fst v s, ?_⟩, ?_⟩
     · rw [Category.assoc, pullback.condition, ← Category.assoc, hl, Category.id_comp]
@@ -351,3 +352,4 @@ end Scheme.ZariskiRiemann
 end AlgebraicGeometry
 
 end
+end Stacks

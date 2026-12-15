@@ -68,14 +68,16 @@ Stacks 09WM part (2).
 * [Stacks Project, Tag 0D8G](https://stacks.math.columbia.edu/tag/0D8G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 
 universe v u v₂ u₂
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u₂} [Category.{v₂} B] [Abelian B]
   {Z : A} {Q : ChainComplex A ℕ} (F : A ⥤ B) [F.Additive]
@@ -174,3 +176,4 @@ theorem quasiIso_map_resolutionChainAugmentation_freeYoneda :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

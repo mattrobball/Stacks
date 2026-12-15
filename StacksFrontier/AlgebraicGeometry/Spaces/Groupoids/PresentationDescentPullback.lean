@@ -21,13 +21,15 @@ relations, the pullback of a scheme transition `τ` along a morphism of relation
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A transport along an equality of the first morphism, absorbed into the canonical
 comparison. -/
@@ -91,18 +93,19 @@ theorem canonicalComparison_eq_of_square {X Y U U' R R' : AlgebraicSpaces B S hS
     (by rw [Category.assoc, Category.assoc, hsq]) ht D
   have h2 := eqToIso_trans_canonicalComparison (s' ≫ φ') φ f hs
     (by rw [Category.assoc, Category.assoc, hsq]) D
-  rw [Iso.subst_trans₂ h1, Iso.subst_trans₂ h2,
-    Iso.subst_trans₂ (canonicalComparison_trans B S hS (t' ≫ φ') (ρ ≫ t) (ρ ≫ s) f φ φ _ _ D),
-    Iso.subst_trans₂ (canonicalComparison_trans B S hS (t' ≫ φ') (ρ ≫ s) (s' ≫ φ') f φ f _ _ D),
+  rw [CategoryTheory.Iso.subst_trans₂ h1, CategoryTheory.Iso.subst_trans₂ h2,
+    CategoryTheory.Iso.subst_trans₂ (canonicalComparison_trans B S hS (t' ≫ φ') (ρ ≫ t) (ρ ≫ s) f φ φ _ _ D),
+    CategoryTheory.Iso.subst_trans₂ (canonicalComparison_trans B S hS (t' ≫ φ') (ρ ≫ s) (s' ≫ φ') f φ f _ _ D),
     canonicalComparison_self f hw', canonicalComparison_eq]
 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Carrying transitions is closed under composition of the morphisms. -/
 theorem TransitionCommutes.trans {U V : AlgebraicSpaces B S hS} {a b : V ⟶ U}
@@ -208,7 +211,7 @@ section Represented
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U R U' R' : BigFppfOver B S hS} (t s : R ⟶ U) (t' s' : R' ⟶ U') (fU : U' ⟶ U) (fR : R' ⟶ R)
   (ht : t' ≫ fU = fR ≫ t) (hs : fR ≫ s = s' ≫ fU)
   (M : (SheafOfModules.isQuasicoherent
@@ -576,3 +579,4 @@ theorem transitionCommutes_representedSchemeTransition_pullback :
 end Represented
 
 end AlgebraicGeometry.Space
+end Stacks

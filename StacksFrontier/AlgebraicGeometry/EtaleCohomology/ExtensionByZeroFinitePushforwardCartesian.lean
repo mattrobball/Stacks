@@ -40,13 +40,15 @@ hypothesis beyond the source's.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (U : SmallEtale B X.obj X.property) (V : SmallEtale B Y.obj Y.property)
@@ -82,7 +84,7 @@ public def smallEtaleCartesianPostcomposeBaseChangeIso
     _ ≅ SmallEtale.inclusion B V.obj.left.obj V.obj.left.property ⋙
           (Over.map V.obj.hom ⋙ Over.pullback f) :=
         Functor.isoWhiskerLeft _
-          (overPullbackBaseChangeIso U.obj.hom g f V.obj.hom sq).symm
+          (CategoryTheory.overPullbackBaseChangeIso U.obj.hom g f V.obj.hom sq).symm
     _ ≅ (SmallEtale.inclusion B V.obj.left.obj V.obj.left.property ⋙
           Over.map V.obj.hom) ⋙ Over.pullback f := (Functor.associator _ _ _).symm
     _ = (smallEtalePostcompose B Y.obj Y.property V ⋙
@@ -144,8 +146,8 @@ public theorem geometricPointLift_not_mem_range
   refine hy ⟨(B.inclusion.map g) a, ?_⟩
   have hsq := congrArg (fun φ : U.obj.left.obj ⟶ Y.obj => φ a) sq.w
   have hp := congrArg (fun φ : y.source ⟶ Y.obj => φ default) p.property
-  rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at hsq
-  rw [Scheme.Hom.comp_apply] at hp
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply] at hsq
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at hp
   rw [← hsq, ha]
   exact hp
 
@@ -153,7 +155,7 @@ public theorem geometricPointLift_not_mem_range
 at a geometric point `y` of `Y` is the direct sum of the stalks of `j'_!F` over the geometric
 lifts of `y` through `f`, by Stacks 03QP for abelian sheaves, and each of those vanishes by
 Stacks 0F70 because such a lift misses the image of `j'`. -/
-public theorem etaleStalk_pushforward_extensionByZero_isZero [IsFinite (B.inclusion.map f)]
+public theorem etaleStalk_pushforward_extensionByZero_isZero [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
     (sq : IsPullback (B.inclusion.map U.obj.hom) (B.inclusion.map g) (B.inclusion.map f)
       (B.inclusion.map V.obj.hom))
     (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
@@ -183,15 +185,15 @@ zero, whose stalk hypothesis is
 used. The cartesian square is used twice: once for the base change identification, and once to
 see that `j'` is an open immersion. -/
 @[stacks 0GJ1]
-public def extensionByZeroFinitePushforwardCartesianIso [IsFinite (B.inclusion.map f)]
-    [IsOpenImmersion (B.inclusion.map V.obj.hom)]
+public def extensionByZeroFinitePushforwardCartesianIso [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.obj.hom)]
     (sq : IsPullback (B.inclusion.map U.obj.hom) (B.inclusion.map g) (B.inclusion.map f)
       (B.inclusion.map V.obj.hom)) :
     B.smallPushforward g AddCommGrpCat.{u + 1} ⋙
         abelianExtensionByZero B Y.obj Y.property V ≅
       abelianExtensionByZero B X.obj X.property U ⋙
         B.smallPushforward f AddCommGrpCat.{u + 1} :=
-  have : IsOpenImmersion (B.inclusion.map U.obj.hom) :=
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
   have hbc := abelianRestrictionPushforwardCartesianIso B f U V g
     (IsPullback.of_map_of_faithful B.inclusion sq)
@@ -202,3 +204,4 @@ public def extensionByZeroFinitePushforwardCartesianIso [IsFinite (B.inclusion.m
 end AlgebraicGeometry
 
 end
+end Stacks

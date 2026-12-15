@@ -46,9 +46,10 @@ derived extension of scalars is any total left derived functor of termwise exten
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -209,8 +210,8 @@ public theorem unit_app_Q_comp_map_comparison
         (ModuleCat.restrictScalars.{u, u, u} (algebraMap R A)).mapDerivedCategory.map
           (comparison.app C) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app C) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A))
+            (ComplexShape.up ℤ))).unit.app C) ≫
         (ModuleCat.restrictScalars.{u, u, u} (algebraMap R A)).mapDerivedCategoryFactors.inv.app
           (((ModuleCat.extendScalars.{u, u, u} (algebraMap R A)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj C) := by
@@ -218,8 +219,8 @@ public theorem unit_app_Q_comp_map_comparison
     (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
       (algebraMap R A) F comparison).isRightAdjoint
   exact Adjunction.derivedη_fac_app
-    ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A)).mapHomologicalComplex
-      (ComplexShape.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A))
+      (ComplexShape.up ℤ)))
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)) comparison
     (ModuleCat.restrictScalars.{u, u, u} (algebraMap R A)).mapDerivedCategoryFactors.inv C
 
@@ -237,8 +238,8 @@ public theorem unit_app_Q_eq
     (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
         (algebraMap R A) F comparison).unit.app (DerivedCategory.Q.obj C) =
       DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app C) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R A))
+            (ComplexShape.up ℤ))).unit.app C) ≫
         (ModuleCat.restrictScalars.{u, u, u} (algebraMap R A)).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{u, u, u} (algebraMap R A)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj C) ≫
@@ -278,3 +279,4 @@ end BaseChange
 end StacksDraft.DerivedHom.HomModuleBaseChange
 
 end
+end Stacks

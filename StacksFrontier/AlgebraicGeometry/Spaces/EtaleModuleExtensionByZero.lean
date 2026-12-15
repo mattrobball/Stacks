@@ -32,15 +32,17 @@ the module sections in the universe `u` of the schemes.
 * [Stacks Project, Tag 0797](https://stacks.math.columbia.edu/tag/0797)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Restriction of modules along an étale morphism of algebraic spaces has a left adjoint, with
@@ -105,3 +107,4 @@ theorem preservesFiniteColimits_etaleModuleLowerShriek (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

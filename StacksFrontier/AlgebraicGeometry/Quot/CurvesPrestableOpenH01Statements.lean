@@ -27,13 +27,15 @@ unchanged; only the inputs are.
 * [Stacks Project, Tag 0DSY](https://stacks.math.columbia.edu/tag/0DSY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -55,14 +57,14 @@ theorem curvesPrestable_isOpenSubstack_and_factors_iff_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
           IsIso (Space.structureSharp B integerBase hZ (pullback.snd f g)))
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞))) :
     (ObjectProperty.IsClosedUnderIsomorphisms (IsPrestableCurveFamily B hZ) ∧
@@ -84,14 +86,14 @@ theorem curvesPrestable_isOpenSubstack_and_factors_iff_of_h01Statements
           z ⋙ ObjectProperty.ι (IsPrestableCurveFamily B hZ) = y) ↔
         IsPrestableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ g k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableCurveFamily B hZ),
@@ -116,3 +118,4 @@ theorem curvesPrestable_isOpenSubstack_and_factors_iff_of_h01Statements
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,12 +28,13 @@ hypothesis on `ℒ` beyond invertibility.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
@@ -64,6 +65,7 @@ theorem mk_directSum_le {ι : Type} [Countable ι] (M : ι → Type u)
 end Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -75,7 +77,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
 `#𝒪(W) ⊔ ℵ₀`. -/
 theorem mk_sections_laurentAlgebraSheaf_le_of_isAffine
     (W : SmallEtale D.site D.base D.base_mem X)
-    (hW : IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
       BigFppfOver.toScheme D.site D.base D.base_mem).obj W)) :
     #((laurentAlgebraSheaf D p hp L hL).right.obj.obj (op W)) ≤
       #(chartRing D.site D.base D.base_mem X hp.1 W) ⊔ ℵ₀ := by
@@ -107,7 +109,7 @@ theorem sectionsBelowCutoff_laurentAlgebraSheaf :
       (laurentAlgebraSheaf D p hp L hL) := by
   intro V
   have hV : D.site.Contains (chartScheme V) := V.obj.left.left.property
-  set κ : Cardinal.{u} := 2 ^ (chartScheme V).size ⊔ ℵ₀ with hκ
+  set κ : Cardinal.{u} := 2 ^ (Scheme.size (chartScheme V)) ⊔ ℵ₀ with hκ
   have hκlt : κ < D.site.cutoff :=
     max_lt (D.site.cutoff_isStrongPrelimit hV) D.site.aleph0_lt_cutoff
   have hκ0 : ℵ₀ ≤ κ := le_sup_right
@@ -115,12 +117,12 @@ theorem sectionsBelowCutoff_laurentAlgebraSheaf :
       #((laurentAlgebraSheaf D p hp L hL).right.obj.obj
         (op ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens)))) ≤ κ := by
     intro W'
-    have hW' : IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
+    have hW' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
         BigFppfOver.toScheme D.site D.base D.base_mem).obj
           ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens))) := W'.property
     have hR : #(chartRing D.site D.base D.base_mem X hp.1
         ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens))) ≤
-          2 ^ (chartScheme V).size :=
+          2 ^ (Scheme.size (chartScheme V)) :=
       (Scheme.mk_sections_le_two_pow_size _ ⊤).trans
         (Cardinal.power_le_power_left two_ne_zero
           (Scheme.size_coe_opens_le (chartScheme V) (W' : (chartScheme V).Opens)))
@@ -133,10 +135,11 @@ theorem sectionsBelowCutoff_laurentAlgebraSheaf :
   rw [Cardinal.prod_const']
   calc κ ^ #(chartScheme V).affineOpens ≤ κ ^ κ :=
         Cardinal.power_le_power_left (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos hκ0))
-          ((chartScheme V).mk_affineOpens_le_size.trans ((Cardinal.cantor _).le.trans le_sup_left))
+          ((Scheme.mk_affineOpens_le_size (chartScheme V)).trans ((Cardinal.cantor _).le.trans le_sup_left))
     _ = 2 ^ κ := Cardinal.power_self_eq hκ0
     _ < D.site.cutoff := D.site.cutoff_isStrongPrelimit hκlt
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

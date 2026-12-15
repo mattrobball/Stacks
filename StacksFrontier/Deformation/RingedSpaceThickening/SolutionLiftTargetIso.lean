@@ -51,8 +51,9 @@ every open of `X` is the preimage of an open of `X'`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open RingedSpaceModuleAdjunction _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -118,18 +119,18 @@ theorem unit_app_comp_inverseImageToThickenedSheaf_app (U : (Opens Q.X'.carrier)
 
 /-- The comparison `i⁻¹𝒪_{X'} ⟶ Q.thickenedSheaf` is an isomorphism. -/
 instance isIso_inverseImageToThickenedSheaf : IsIso Q.inverseImageToThickenedSheaf := by
-  have hπ : IsIso (inverseImageProjection Q.X' Q.i.hom.base) :=
-    isIso_inverseImageProjection Q.X' Q.i.hom.base
+  have hπ : IsIso (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base) :=
+    AlgebraicGeometry.RingedSpace.isIso_inverseImageProjection Q.X' Q.i.hom.base
       ((TopCat.isIso_iff_isHomeomorph Q.i.hom.base).mp Q.i_firstOrder.1.1)
-  have : IsIso (inverseImageProjection Q.X' Q.i.hom.base).hom :=
-    (inducedFunctor _).map_isIso (inverseImageProjection Q.X' Q.i.hom.base)
-  have hc : IsIso (inverseImageProjection Q.X' Q.i.hom.base).hom.c := inferInstance
+  have : IsIso (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base).hom :=
+    (inducedFunctor _).map_isIso (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base)
+  have hc : IsIso (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base).hom.c := inferInstance
   have key : ∀ U : (Opens Q.X'.carrier)ᵒᵖ,
       IsIso (Q.inverseImageToThickenedSheaf.hom.app (op ((Opens.map Q.i.hom.base).obj U.unop))) :=
     fun U => by
       have : IsIso (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
           Q.i.hom.base).unit.app Q.X'.sheaf).hom.app U) :=
-        NatIso.isIso_app_of_isIso (inverseImageProjection Q.X' Q.i.hom.base).hom.c U
+        NatIso.isIso_app_of_isIso (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base).hom.c U
       have : IsIso (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
           Q.i.hom.base).unit.app Q.X'.sheaf).hom.app U ≫
           Q.inverseImageToThickenedSheaf.hom.app (op ((Opens.map Q.i.hom.base).obj U.unop))) := by
@@ -236,7 +237,7 @@ abbrev comorphismOnOpensSheafMap :
 `thickenedSheafIsoInverseImage` is the adjoint of the comorphism of `p` read on the opens of
 `X`. -/
 theorem ringedSpaceStructureMap_inverseImageProjection_comp_inv :
-    Stacks.SheafOfModules.ringedSpaceStructureMap (inverseImageProjection Q.X' Q.i.hom.base ≫ p) ≫
+    Stacks.SheafOfModules.ringedSpaceStructureMap (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base ≫ p) ≫
         Q.thickenedSheafIsoInverseImage.inv =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
         (Q.i.hom.base ≫ p.hom.base)).homEquiv _ _).symm (Q.comorphismOnOpensSheafMap p) := by
@@ -253,7 +254,7 @@ theorem ringedSpaceStructureMap_inverseImageProjection_comp_inv :
 
 /-- The map underlying `(X, i⁻¹𝒪_{X'}) ⟶ X' ⟶ S'` is the composite `X ⟶ S ⟶ S'`. -/
 theorem inverseImageProjection_comp_f'_base :
-    (inverseImageProjection Q.X' Q.i.hom.base ≫ Q.f').hom.base = (f ≫ t).hom.base :=
+    (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base ≫ Q.f').hom.base = (f ≫ t).hom.base :=
   (congrArg (fun m : X ⟶ S' => m.hom.base) Q.comm :
     Q.i.hom.base ≫ Q.f'.hom.base = (f ≫ t).hom.base)
 
@@ -263,7 +264,7 @@ inverse of `thickenedSheafIsoInverseImage` is `Q.thickenedSheafBase`, up to the 
 inverse images along `i ∘ f' = t ∘ f`. -/
 theorem ringedSpaceStructureMap_inverseImageProjection_comp_f'_inv :
     Stacks.SheafOfModules.ringedSpaceStructureMap
-        (inverseImageProjection Q.X' Q.i.hom.base ≫ Q.f') ≫
+        (AlgebraicGeometry.RingedSpace.inverseImageProjection Q.X' Q.i.hom.base ≫ Q.f') ≫
         Q.thickenedSheafIsoInverseImage.inv =
       eqToHom (congrArg (fun b => (TopCat.Sheaf.pullback CommRingCat.{u} b).obj S'.sheaf)
         Q.inverseImageProjection_comp_f'_base) ≫ Q.thickenedSheafBase := by
@@ -291,7 +292,7 @@ the target of `thickenedSheafIsoInverseImage` is `Scheme.liftTarget` of the spec
 immersion. -/
 theorem fiberSolution_inverseImage_eq_liftTarget :
     (TopCat.Sheaf.pullback CommRingCat.{u} (fiberSolution hA x).i.hom.base).obj
-        (fiberSolution hA x).X'.sheaf = Scheme.liftTarget x.val.specialMap :=
+        (fiberSolution hA x).X'.sheaf = AlgebraicGeometry.Scheme.liftTarget x.val.specialMap :=
   rfl
 
 /-- **The scheme case**: for the solution attached to a point of the fibre and a morphism
@@ -300,7 +301,7 @@ theorem fiberSolution_inverseImage_eq_liftTarget :
 transported to the thickened structure sheaf, is the adjoint of the comorphism of that morphism
 read on the opens of `X`. -/
 theorem fiberSolution_liftTargetBaseMap_comp_inv {T : Scheme.{u}} (q : baseSpec A ⟶ T) :
-    Scheme.liftTargetBaseMap x.val.specialMap (x.val.toBase ≫
+    AlgebraicGeometry.Scheme.liftTargetBaseMap x.val.specialMap (x.val.toBase ≫
         eqToHom (congrArg baseSpec x.property) ≫ q) ≫
         (fiberSolution hA x).thickenedSheafIsoInverseImage.inv =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
@@ -314,3 +315,4 @@ theorem fiberSolution_liftTargetBaseMap_comp_inv {T : Scheme.{u}} (q : baseSpec 
     (x.val.toBase ≫ eqToHom (congrArg baseSpec x.property) ≫ q).toLRSHom.toShHom
 
 end Deformation.Examples
+end Stacks

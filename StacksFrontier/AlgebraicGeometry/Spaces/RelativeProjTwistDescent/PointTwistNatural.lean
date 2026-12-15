@@ -53,11 +53,12 @@ their comparisons of twists are related through the base change `T_U ×_X P` of 
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -95,8 +96,8 @@ theorem quasicoherentPullbackMap_map_comp_compIso_hom {W V U : BigFppfOver B S h
         (quasicoherentPullbackCompIso B S hS h g N).hom =
       (quasicoherentPullbackCompIso B S hS h g M).hom ≫ quasicoherentPullbackMap B S hS (h ≫ g) φ :=
   ObjectProperty.hom_ext _ ((Scheme.Modules.pullbackComp
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+    (SmallEtale.schemeHom (associatedBigEtaleSite B)
       g.left)).hom.naturality φ.hom)
 
 /-- The contraction `h^*(g^*M) ≅ (h ≫ g)^*M` is natural in `M`, inverted. -/
@@ -1853,3 +1854,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

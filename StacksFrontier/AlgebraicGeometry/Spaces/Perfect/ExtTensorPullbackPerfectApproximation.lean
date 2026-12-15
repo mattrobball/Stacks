@@ -29,6 +29,7 @@ with `K = R(f|_V)_* RSheafHom(P, 𝒢^•|_V)`.
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -38,7 +39,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -80,11 +81,12 @@ theorem AddCommGrpCat.isIso_ofHom_mk'_of_bijective.{v} {A B : Type v} [AddCommGr
   (ConcreteCategory.isIso_iff_bijective _).2 hb
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The groups `Ext^i_{𝒪_X}(E, 𝒢^• ⊗ f^*ℱ)` -/
 
@@ -539,7 +541,7 @@ Here `Ext^i(E, -) = Hom(E, -[i])` in `D(𝒪_X)` (`AlgebraicGeometry.Space.tenso
 groups. -/
 @[stacks 08JR "(A)"]
 theorem exists_isPerfect_tensorPullbackExtGroup_smallEtaleTensorCohomology
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj) (E : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
@@ -550,16 +552,16 @@ theorem exists_isPerfect_tensorPullbackExtGroup_smallEtaleTensorCohomology
     (hG : FlatProperSupportComplex B S hS f hf G) (m : ℤ) :
     ∃ (K : smallEtaleModulesDerived B S hS Y) (_ : SmallEtaleIsPerfect B S hS K)
       (α : ∀ (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-        (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+        (_ : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
         tensorPullbackExtGroup B S hS E f G F i ⟶ smallEtaleTensorCohomology B S hS K F i),
       (∀ (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-        (hF : F.IsQuasicoherentOnSite) (i : ℤ), i ≤ m → IsIso (α F hF i)) ∧
+        (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ), i ≤ m → IsIso (α F hF i)) ∧
       (∀ {F F' : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)}
-        (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ),
+        (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ),
         tensorPullbackExtGroupMap B S hS E f G q i ≫ α F' hF' i =
           α F hF i ≫ smallEtaleTensorCohomologyMap B S hS K q i) ∧
       (∀ (T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-        (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
+        (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
         (i j : ℤ) (h : i + 1 = j),
         tensorPullbackExtGroupDelta B S hS E f G T (shortExact_tensorPullbackComplex_map_single
             (FlatProperSupportComplex.isFlatOverAtGeometricPoint B S hS hG) hT) i j h ≫
@@ -622,3 +624,4 @@ theorem exists_isPerfect_tensorPullbackExtGroup_smallEtaleTensorCohomology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

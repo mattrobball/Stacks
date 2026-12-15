@@ -86,13 +86,13 @@ theorem hyperplane_bundleSection_properties [Flat (bundleProj F)] (r : ℕ) (hdr
     (hZ : schemeDeltaDimension C ((zeroSchemeOfSection X F s).subschemeι ≫ q) ≤
       ((n - (r + 2 : ℕ) : ℤ) : EInt)) (y : bundle F)
     (hyD : y ∈ (hyperplane (Stacks.ProjectiveBundleSplitting.tautologicalMap F (bundlePieces F))
-      (pullbackGlobalSections (bundleProj F) F s)).support) :
+      (AlgebraicGeometry.pullbackGlobalSections (bundleProj F) F s)).support) :
     relativeDimension C.dimensionFunction (bundleProj F ≫ q) y ≤ n + r ∧
       (relativeDimension C.dimensionFunction (bundleProj F ≫ q) y = n + r →
       ∃ a ∈ nonZeroDivisors ((bundle F).presheaf.stalk y),
         a ∈ Stacks.AlgebraicGeometry.stalkIdeal (hyperplane
           (Stacks.ProjectiveBundleSplitting.tautologicalMap F (bundlePieces F))
-          (pullbackGlobalSections (bundleProj F) F s)) y hyD) := by
+          (AlgebraicGeometry.pullbackGlobalSections (bundleProj F) F s)) y hyD) := by
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree F
   have hPdim := schemeDeltaDimension_bundle_le C q F d hd hX
@@ -108,9 +108,9 @@ theorem hyperplane_bundleSection_properties [Flat (bundleProj F)] (r : ℕ) (hdr
     exact ⟨by omega, fun _ => by omega⟩
   · obtain ⟨a, ha, hmem⟩ :=
       exists_nonZeroDivisor_mem_stalkIdeal_bundleSectionOf F (bundlePieces F) s y hyD hx
-    have hmem' : a ∈ IdealSheafData.stalk (hyperplane
+    have hmem' : a ∈ AlgebraicGeometry.IdealSheafData.stalk (hyperplane
         (Stacks.ProjectiveBundleSplitting.tautologicalMap F (bundlePieces F))
-        (pullbackGlobalSections (bundleProj F) F s)) y :=
+        (AlgebraicGeometry.pullbackGlobalSections (bundleProj F) F s)) y :=
       (stalkIdeal_eq_stalk _ y hyD) ▸ hmem
     have hm : a ∈ IsLocalRing.maximalIdeal ((bundle F).presheaf.stalk y) :=
       (Stacks.Divisors.stalk_le_maximalIdeal_iff_mem_support _ y).2 hyD hmem'

@@ -60,18 +60,20 @@ unfoldings of those composites.
 * [Stacks Project, Tag 0DF6](https://stacks.math.columbia.edu/tag/0DF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DF6 "part (2), direct-image section formula"
   CategoryTheory.Functor.sheafPushforwardContinuous_obj_obj_obj
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-- **Stacks 0DF6, part (2).** The morphism of spaces-étale topoi induced by cartesian base
 change along `f`. -/
@@ -262,3 +264,4 @@ theorem smallEtale_pushforwardIsoDirectFactorization_coherence
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

@@ -54,23 +54,23 @@ generic fibre `p⁻¹(Spec K)`, with `b ≫ p` flat, locally of finite type and 
 followed by `b` over the generic fibre. -/
 public theorem exists_isModel_comp_of_isIso_morphismRestrict {C X Y : Scheme.{u}}
     (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hmod : IsModel c p e) (b : Y ⟶ X)
     (hb : IsIso (b ∣_ (p ⁻¹ᵁ (Spec.map (CommRingCat.ofHom (algebraMap R K))).opensRange)))
     [Flat (b ≫ p)] [LocallyOfFiniteType (b ≫ p)] [QuasiCompact (b ≫ p)] :
-    ∃ e' : C ≅ pullback (b ≫ p) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
+    ∃ e' : C ≅ Limits.pullback (b ≫ p) (Spec.map (CommRingCat.ofHom (algebraMap R K))),
       IsModel c (b ≫ p) e' := by
   obtain ⟨-, -, -, hc⟩ := hmod
   let ι := Spec.map (CommRingCat.ofHom (algebraMap R K))
   let V : X.Opens := p ⁻¹ᵁ ι.opensRange
-  let eg : pullback p ι ≅ V.toScheme :=
+  let eg : Limits.pullback p ι ≅ V.toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst p ι) V.ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι])
-  let ep : pullback (b ≫ p) ι ≅ (b ⁻¹ᵁ V).toScheme :=
+  let ep : Limits.pullback (b ≫ p) ι ≅ (b ⁻¹ᵁ V).toScheme :=
     IsOpenImmersion.isoOfRangeEq (pullback.fst (b ≫ p) ι) (b ⁻¹ᵁ V).ι (by
       rw [IsOpenImmersion.range_pullbackFst, Scheme.Opens.range_ι]
       rfl)
-  let m : pullback (b ≫ p) ι ⟶ pullback p ι :=
+  let m : Limits.pullback (b ≫ p) ι ⟶ Limits.pullback p ι :=
     pullback.map (b ≫ p) ι p ι b (𝟙 _) (𝟙 _) (by simp) (by simp)
   have hm : m = ep.hom ≫ (b ∣_ V) ≫ eg.inv := by
     rw [← cancel_mono (pullback.fst p ι)]
@@ -103,21 +103,21 @@ generic fibre is an open subscheme isomorphic to the curve, which is smooth over
 regular. -/
 public theorem isRegularLocalRing_stalk_of_isModel {C X : Scheme.{u}}
     (c : C ⟶ Spec (.of K)) [Smooth c] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (y : X) (hy : y ∈ p ⁻¹ᵁ (Spec.map (CommRingCat.ofHom (algebraMap R K))).opensRange) :
     IsRegularLocalRing (X.presheaf.stalk y) := by
   let ι := Spec.map (CommRingCat.ofHom (algebraMap R K))
   obtain ⟨z, hz⟩ : y ∈ Set.range (pullback.fst p ι).base := by
     rwa [IsOpenImmersion.range_pullbackFst]
-  have hz' : IsRegularLocalRing ((pullback p ι).presheaf.stalk z) := by
+  have hz' : IsRegularLocalRing ((Limits.pullback p ι).presheaf.stalk z) := by
     have hz₀ : e.hom.base (e.inv.base z) = z := by
       rw [← Scheme.Hom.comp_apply, e.inv_hom_id]
       rfl
     rw [← hz₀]
-    exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion e.hom _).mp
-      ((isRegular_of_smooth_over_field c).isRegularLocalRing_stalk _)
+    exact (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion e.hom _).mp
+      ((AlgebraicGeometry.isRegular_of_smooth_over_field c).isRegularLocalRing_stalk _)
   rw [← hz]
-  exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion (pullback.fst p ι) z).mp hz'
+  exact (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (pullback.fst p ι) z).mp hz'
 
 /-- **A curve with semistable reduction has a regular proper model which is at-worst-nodal of
 relative dimension one.** Resolve a proper at-worst-nodal model by blowups at its singular points
@@ -125,12 +125,12 @@ relative dimension one.** Resolve a proper at-worst-nodal model by blowups at it
 isomorphisms over the generic fibre and the result is again a model. This is the first step of
 the proof of (1) ⇒ (2) in [Stacks, Tag 0CDG]. -/
 public theorem exists_isModel_isProper_isRegular_isAtWorstNodal {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
     (h : HasSemistableReduction R c hc) :
     ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel c p e ∧ IsProper p ∧ IsRegular X ∧ IsAtWorstNodalOfRelativeDimensionOne p := by
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel c p e ∧ IsProper p ∧ AlgebraicGeometry.IsRegular X ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p := by
   obtain ⟨X, p, e, hmod, hprop, hnod⟩ := h
   have : IsProper p := hprop
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
@@ -141,7 +141,7 @@ public theorem exists_isModel_isProper_isRegular_isAtWorstNodal {C : Scheme.{u}}
     Stacks.SemistableReduction.exists_nodalBlowupChain_isRegular_of_isRegularLocalRing p hnod hgen
   have hnod' := hchain.isAtWorstNodalOfRelativeDimensionOne hnod
   have : IsProper h := hchain.isProper
-  have : Flat (h ≫ p) := flat hnod'.1.1
+  have : Flat (h ≫ p) := AlgebraicGeometry.flat hnod'.1.1
   obtain ⟨e', he'⟩ := exists_isModel_comp_of_isIso_morphismRestrict c p e hmod h
     (hchain.isIso_morphismRestrict _ (isRegularLocalRing_stalk_of_isModel c p e))
   exact ⟨Y, h ≫ p, e', he', inferInstance, hreg, hnod'⟩

@@ -112,7 +112,7 @@ theorem rightDerived_etaleModuleDirectImage_map_etaleModuleSMul {X Y : Scheme.{u
     (a : A) (q : ℕ) (G : EtaleModules.{u, 0} A X) :
     ((etaleModuleDirectImage.{u, 0} A f).rightDerived q).map ((etaleModuleSMul X a).app G) =
       (etaleModuleSMul Y a).app (((etaleModuleDirectImage.{u, 0} A f).rightDerived q).obj G) :=
-  Functor.rightDerived_map_app_of_natTrans _ (etaleModuleSMul X a) (etaleModuleSMul Y a)
+  CategoryTheory.Functor.rightDerived_map_app_of_natTrans _ (etaleModuleSMul X a) (etaleModuleSMul Y a)
     (etaleModuleDirectImage_map_etaleModuleSMul f a) q G
 
 /-- On a constant sheaf, multiplication by a scalar is the constant sheaf of the multiplication
@@ -143,7 +143,7 @@ variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
 /-- Restriction of scalars commutes with the cohomology objects of bounded below complexes,
 naturally. -/
 def etaleModuleRestrictScalarsPlusHomologyNatIso (Z : Scheme.{u}) (q : ℤ) :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)) ⋙
         DerivedCategory.Plus.homologyFunctor (EtaleModules.{u, 0} Λ Z) q ≅
       DerivedCategory.Plus.homologyFunctor (EtaleModules.{u, 0} Λ' Z) q ⋙
         etaleModuleRestrictScalars ρ Z :=
@@ -551,10 +551,10 @@ end Comparison
 
 section Constructible
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (S : B.Scheme) {K A : Type} [CommRing K] [CommRing A]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : B.Scheme) {K A : Type} [CommRing K] [CommRing A]
   [IsNoetherianRing K] [IsNoetherianRing A] (φ : K →+* A)
 
 /-- **Stacks 0GKB on Mathlib's small étale site**: extension of scalars along a homomorphism of
@@ -563,17 +563,17 @@ Noetherian rings preserves constructibility. Reading sheaves on the small étale
 theorem isConstructibleEtaleModule_etaleModuleExtendScalars (G : EtaleModules.{u, 0} K S.obj)
     (hG : IsBigSiteConstructibleEtaleModule B S K G) :
     IsBigSiteConstructibleEtaleModule B S A ((etaleModuleExtendScalars φ S.obj).obj G) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B S K
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B S A
-  let J := SmallEtale.topology B S.obj S.property
-  let eK := SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} K)
-  let eA := SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} A)
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B S K
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B S A
+  let J := AlgebraicGeometry.SmallEtale.topology B S.obj S.property
+  let eK := AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} K)
+  let eA := AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property (ModuleCat.{u + 1} A)
   let adjB := Sheaf.adjunction J (ModuleCat.extendRestrictScalarsAdj.{u + 1, 0, 0} φ)
   let adj1 := (etaleModuleExtendScalarsAdj φ S.obj).comp eA.symm.toAdjunction
   let adj2 := eK.symm.toAdjunction.comp adjB
   let adj2' := adj2.ofNatIsoRight (sheafEquivRestrictScalarsIso B S.obj S.property φ).symm
   let iso := adj1.leftAdjointUniq adj2'
-  exact isConstructibleModuleSheaf_congr B A S (iso.app G).symm
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B A S (iso.app G).symm
     (isConstructibleModuleSheaf_extendScalars.{u, u + 1, 0, 0} B S K A φ
       ((etaleModulesToSmallEtale B S K).obj G) hG)
 
@@ -581,10 +581,10 @@ end Constructible
 
 section ZeroGKW
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [QuasiCompact f]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [QuasiCompact f]
   [QuasiSeparated f]
 
 /-- **From `𝐙/ℓ` coefficients to Noetherian `𝐙/ℓ`-algebras.** If `R^q f_* 𝐙/ℓ` is constructible

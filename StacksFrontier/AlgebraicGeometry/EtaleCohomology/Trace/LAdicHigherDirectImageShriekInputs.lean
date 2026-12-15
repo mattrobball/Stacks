@@ -37,9 +37,9 @@ attribute [local instance] HasDerivedCategory.standard
 Noetherian, a compactification `j` of `f`, a Noetherian ring `Λ` and a sheaf `F` of `Λ`-modules
 on `X_étale` which is constructible and torsion, every cohomology sheaf of `Rf_! F` is
 constructible. -/
-def LowerShriekConstructibilityInput (B : BigEtaleSite.{u}) : Prop :=
-  ∀ {X Y : B.Scheme} [IsNoetherian Y.obj] (f : X.obj ⟶ Y.obj) [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] (j : CompactificationOf (Over.mk f)) (Λ : Type)
+def LowerShriekConstructibilityInput (B : AlgebraicGeometry.BigEtaleSite.{u}) : Prop :=
+  ∀ {X Y : B.Scheme} [AlgebraicGeometry.IsNoetherian Y.obj] (f : X.obj ⟶ Y.obj) [IsSeparated f]
+    [LocallyOfFiniteType f] [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type)
     [CommRing Λ] [IsNoetherianRing Λ] (F : EtaleModules.{u, 0} Λ X.obj),
     IsBigSiteConstructibleEtaleModule B X Λ F → IsTorsionEtaleModule Λ X.obj F → ∀ n : ℤ,
       IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ n).obj

@@ -50,7 +50,7 @@ isomorphism and the tautological map `π^*ℰ ⟶ 𝒪(1)` is one, so `π^*𝓛(
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ variable {S : Scheme.{u}} (E : S.Modules) [E.IsQuasicoherent]
   (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) (n : ℕ)
 
 /-- The determinant `𝓛 = ⋀ⁿ⁺¹ ℰ`. -/
-abbrev det : S.Modules := Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)
+abbrev det : S.Modules := AlgebraicGeometry.Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)
 
 /-- The projection `π : 𝐏(ℰ) ⟶ S`. -/
 abbrev proj : bundle E hqc ⟶ S :=
@@ -81,7 +81,7 @@ abbrev dualizingModule : (bundle E hqc).Modules :=
 
 section ProjectionFormula
 
-variable {n} (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+variable {n} (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 include hfree
 
 /-- The projection formula for the determinant, in the indexing by injective resolutions. -/
@@ -101,14 +101,14 @@ end ProjectionFormula
 omit [E.IsQuasicoherent] in
 /-- The determinant of a finite locally free module of rank `n + 1` is invertible. -/
 theorem isInvertible_det_of_rank {n : ℕ}
-    (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
+    (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
     Stacks.SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (det E n) :=
-  have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
-  Scheme.Modules.isInvertible_exteriorPower_self E (n + 1)
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
+  AlgebraicGeometry.Scheme.Modules.isInvertible_exteriorPower_self E (n + 1)
 
 /-- `π^*𝓛(-n-1)` is invertible. -/
 theorem isInvertible_dualizingModule
-    (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
+    (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
     Stacks.SheafOfModules.IsInvertible (bundle E hqc).presheaf (bundle E hqc).ringCatSheaf.property
       (dualizingModule E hqc D n) := by
   have := isInvertible_det_of_rank E hfree
@@ -119,7 +119,7 @@ theorem isInvertible_dualizingModule
 
 /-- `π^*𝓛(-n-1)` is quasi-coherent. -/
 theorem isQuasicoherent_dualizingModule
-    (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
+    (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
     (dualizingModule E hqc D n).IsQuasicoherent :=
   Stacks.Picard.isQuasicoherent_of_isInvertible _
     (isInvertible_dualizingModule E hqc D n hfree)
@@ -128,7 +128,7 @@ section Standard
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {n} (hn : 1 ≤ n) (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+variable {n} (hn : 1 ≤ n) (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 include hn hfree
 
 /-- **`R^q π_*(π^*𝓛(-n-1)) = 0` for `q ≠ n`.** -/
@@ -158,7 +158,7 @@ end Standard
 
 section AnyModel
 
-variable {n} (hn : 1 ≤ n) (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+variable {n} (hn : 1 ≤ n) (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
   [HasDerivedCategory.{w} (bundle E hqc).Modules] [HasDerivedCategory.{w} S.Modules]
 include hn hfree
 
@@ -202,7 +202,7 @@ end AnyModel
 
 section RankOne
 
-variable (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (0 + 1))
+variable (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (0 + 1))
 
 omit [E.IsQuasicoherent] in
 include hfree in
@@ -210,7 +210,7 @@ include hfree in
 isomorphism. Being an isomorphism is local on the base, and over an open trivializing `ℰ` the
 bundle is `𝐏(𝒪) ≅ ℙ⁰ ≅` the open itself. -/
 theorem isIso_proj_of_rank_one : IsIso (proj E hqc) := by
-  have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (0 + 1)).mp hfree
+  have := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (0 + 1)).mp hfree
   change MorphismProperty.isomorphisms Scheme (proj E hqc)
   apply IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
   intro x
@@ -219,11 +219,11 @@ theorem isIso_proj_of_rank_one : IsIso (proj E hqc) := by
   rw [(Iso.eq_inv_comp Φ).mpr hΦ]
   change IsIso (Φ.inv ≫ (Stacks.SymGraded.freeProjectiveBundle (X := U.toScheme) 0).toBase)
   rw [← Stacks.SymGraded.projectiveBundleIsoProjectiveSpace_hom_comp_fst]
-  have : IsIso (projectiveSpaceOver 0 U.toScheme ↘ U.toScheme) :=
+  have : IsIso (AlgebraicGeometry.projectiveSpaceOver 0 U.toScheme ↘ U.toScheme) :=
     Stacks.Duality.ProjectiveSpace.isIso_projectiveSpaceOver_zero U.toScheme
   have : IsIso (pullback.fst (terminal.from U.toScheme)
       (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 0))) :=
-    inferInstanceAs (IsIso (projectiveSpaceOver 0 U.toScheme ↘ U.toScheme))
+    inferInstanceAs (IsIso (AlgebraicGeometry.projectiveSpaceOver 0 U.toScheme ↘ U.toScheme))
   infer_instance
 
 include hfree in
@@ -249,8 +249,8 @@ def dualizingModuleIsoUnitOfRankOne :
   eqToIso (Stacks.ProjectionFormula.tensorRightInvertible_obj _ _ _) ≪≫
     Stacks.Tag01VSPullbackTensor.tensorSheafMapIso (Iso.refl _)
       ((Scheme.Modules.pullback (proj E hqc)).mapIso
-        (eqToIso (congrArg (Scheme.Modules.exteriorPower E) (by norm_num)) ≪≫
-          Scheme.Modules.exteriorPowerOneIsoSelf E) ≪≫
+        (eqToIso (congrArg (AlgebraicGeometry.Scheme.Modules.exteriorPower E) (by norm_num)) ≪≫
+          AlgebraicGeometry.Scheme.Modules.exteriorPowerOneIsoSelf E) ≪≫
         asIso (Stacks.AlgebraicGeometry.ProjectiveBundleCohomology.tautologicalMap E hqc D)) ≪≫
     @asIso _ _ _ _ (Stacks.AlgebraicGeometry.ProjectiveBundleCohomology.twistMul D
       (-((0 + 1 : ℕ) : ℤ)) ((1 : ℕ) : ℤ))
@@ -286,7 +286,7 @@ end RankOne
 
 section AllRanks
 
-variable {n} (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
+variable {n} (hfree : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
   [HasDerivedCategory.{w} (bundle E hqc).Modules] [HasDerivedCategory.{w} S.Modules]
 
 include hfree in

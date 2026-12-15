@@ -35,9 +35,10 @@ presentation by the sheaf of sets underlying `𝒪_{X'}` itself.
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf)
 
 universe u
@@ -52,7 +53,7 @@ variable {X S : RingedSpace.{u, u}} {f : X ⟶ S}
 /-- The extension `𝒪_{X'}` presented by a sheaf of sets `ℰ` and a commutative diagram
 `α' : ℰ ⟶ 𝒪_{X'}`, `α : ℰ ⟶ 𝒪_X` over the reduction `𝒪_{X'} ⟶ 𝒪_X`. -/
 @[simps]
-def withGenerators (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+def withGenerators (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
     (α' : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) P.sheaf)
     (hα : α' ≫ P.generatorsMap = α) : PresentedSquareZeroExtension f G E α where
@@ -72,7 +73,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 commutative diagram `α' : ℰ ⟶ 𝒪_{X'}`, `α : ℰ ⟶ 𝒪_X` such that `f⁻¹𝒪_S[ℰ] ⟶ 𝒪_X` is
 surjective, the class in `Ext¹_{𝒪_X}(𝖭𝖫_{X/S}, 𝒢)` of the map `𝒥/𝒥² ⟶ 𝒢` determined by `α'`
 is the class of the canonical presentation by the sheaf of sets underlying `𝒪_{X'}`. -/
-theorem extClass_withGenerators (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+theorem extClass_withGenerators (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
     (α' : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) P.sheaf)
     (hα : α' ≫ P.generatorsMap = α)
@@ -104,7 +105,7 @@ the identification `𝖭𝖫(α) ≅ 𝖭𝖫_{X/S}` of **Stacks 08TL** (`naiveC
 the canonical bijection of **Stacks 0GPZ** attaches to the class of `𝒪_{X'}`. -/
 @[stacks 0GQ0]
 theorem isomorphismClassesEquivExt_mk_eq_presented (P : SquareZeroAlgebraExtension f G)
-    (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+    (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
     (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
     (α' : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) P.sheaf)
     (hα : α' ≫ P.generatorsMap = α)
@@ -119,3 +120,4 @@ theorem isomorphismClassesEquivExt_mk_eq_presented (P : SquareZeroAlgebraExtensi
 end AlgebraicGeometry.RingedSpaceThickening.SquareZeroAlgebraExtension
 
 end
+end Stacks

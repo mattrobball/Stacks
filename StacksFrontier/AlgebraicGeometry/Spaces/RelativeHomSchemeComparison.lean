@@ -134,15 +134,17 @@ the bijectivity of its components is checked here. That is what
 * [Stacks Project, Tag 02WR](https://stacks.math.columbia.edu/tag/02WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {V Zs Xs : BigFppfOver B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -183,7 +185,7 @@ fppf site of `S` has underlying scheme the product of `Z` and `T` in the categor
 over the scheme underlying `V`: both are fibre products of the same pair of scheme
 morphisms. -/
 noncomputable def prodLeftIso (z : Zs ⟶ V) {T : BigFppfOver B S hS} (a : T ⟶ V) :
-    (BigFppfOver.toScheme B S hS).obj (pullback a z) ≅
+    (BigFppfOver.toScheme B S hS).obj (Limits.pullback a z) ≅
       (Over.mk ((BigFppfOver.toScheme B S hS).map z) ⨯
         Over.mk ((BigFppfOver.toScheme B S hS).map a)).left :=
   (isPullback_toScheme_pullback z a).isoIsPullback _ _ (isPullback_prodLeft z a)
@@ -228,7 +230,7 @@ theorem prodLeftIso_hom_comp_hom (z : Zs ⟶ V) {T : BigFppfOver B S hS} (a : T 
 `b : T ×_{a, V} Z ⟶ X` of the site lying over `V`: the underlying morphism of schemes, read
 through `AlgebraicGeometry.Space.prodLeftIso`. -/
 noncomputable def fibreSectionOfHom (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOver B S hS}
-    (a : T ⟶ V) (b : pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z) :
+    (a : T ⟶ V) (b : Limits.pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z) :
     Over.mk ((BigFppfOver.toScheme B S hS).map z) ⨯
         Over.mk ((BigFppfOver.toScheme B S hS).map a) ⟶
       Over.mk ((BigFppfOver.toScheme B S hS).map x) :=
@@ -245,7 +247,7 @@ noncomputable def fibreSectionOfHom (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOv
 inverse of `AlgebraicGeometry.Space.prodLeftIso` followed by the morphism of schemes underlying
 `b`. -/
 @[simp] theorem fibreSectionOfHom_left (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOver B S hS}
-    (a : T ⟶ V) (b : pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z) :
+    (a : T ⟶ V) (b : Limits.pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z) :
     (fibreSectionOfHom z x a b hb).left =
       (prodLeftIso z a).inv ≫ (BigFppfOver.toScheme B S hS).map b := rfl
 
@@ -257,7 +259,7 @@ noncomputable def homOfFibreSection (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOv
     (m : Over.mk ((BigFppfOver.toScheme B S hS).map z) ⨯
         Over.mk ((BigFppfOver.toScheme B S hS).map a) ⟶
       Over.mk ((BigFppfOver.toScheme B S hS).map x)) :
-    pullback a z ⟶ Xs :=
+    Limits.pullback a z ⟶ Xs :=
   BigFppfOver.homOfCompEq B S hS ((prodLeftIso z a).hom ≫ m.left) (by
     have hm : (prodLeftIso z a).hom ≫ m.left ≫ (BigFppfOver.toScheme B S hS).map x =
         (BigFppfOver.toScheme B S hS).map (pullback.snd a z ≫ z) :=
@@ -300,7 +302,7 @@ components of the pairs of Stacks 05Y1 whose first component is `a` — are the 
 relative morphism functor of Stacks 0BL2 at `a`. -/
 noncomputable def relativeMorphismFibreEquiv (z : Zs ⟶ V) (x : Xs ⟶ V)
     {T : BigFppfOver B S hS} (a : T ⟶ V) :
-    { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z } ≃
+    { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z } ≃
       (Over.mk ((BigFppfOver.toScheme B S hS).map z) ⨯
           Over.mk ((BigFppfOver.toScheme B S hS).map a) ⟶
         Over.mk ((BigFppfOver.toScheme B S hS).map x)) where
@@ -326,7 +328,7 @@ identification of the fibre product of representable presheaves with the represe
 of the fibre product taken in the site. -/
 noncomputable def relativeMorphismOfSigma (z : Zs ⟶ V) (x : Xs ⟶ V)
     {T : BigFppfOver B S hS}
-    (q : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
+    (q : Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
     RelativeMorphism B S hS (yoneda.obj Zs) (yoneda.obj Xs) (yoneda.obj V)
       (yoneda.map z) (yoneda.map x) (yoneda.obj T) where
   base := yoneda.map q.1
@@ -339,14 +341,14 @@ noncomputable def relativeMorphismOfSigma (z : Zs ⟶ V) (x : Xs ⟶ V)
 /-- The first component of `AlgebraicGeometry.Space.relativeMorphismOfSigma` is `yoneda.map a`. -/
 @[simp] theorem relativeMorphismOfSigma_base (z : Zs ⟶ V) (x : Xs ⟶ V)
     {T : BigFppfOver B S hS}
-    (q : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
+    (q : Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
     (relativeMorphismOfSigma z x q).base = yoneda.map q.1 := rfl
 
 /-- The second component of `AlgebraicGeometry.Space.relativeMorphismOfSigma` is the inverse of
 the comparison of fibre products under the Yoneda embedding followed by `yoneda.map b`. -/
 @[simp] theorem relativeMorphismOfSigma_morphism (z : Zs ⟶ V) (x : Xs ⟶ V)
     {T : BigFppfOver B S hS}
-    (q : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
+    (q : Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
     (relativeMorphismOfSigma z x q).morphism =
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) q.1 z).inv ≫
         yoneda.map q.2.val := rfl
@@ -355,7 +357,7 @@ the comparison of fibre products under the Yoneda embedding followed by `yoneda.
 the site and the morphism `b` of the site it is built from.** The first component determines `a`
 and the second determines `b`, both because the Yoneda embedding is faithful. -/
 theorem relativeMorphismOfSigma_inj (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOver B S hS}
-    {q q' : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }}
+    {q q' : Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }}
     (h : relativeMorphismOfSigma z x q = relativeMorphismOfSigma z x q') : q = q' := by
   obtain ⟨a, b, hb⟩ := q
   obtain ⟨a', b', hb'⟩ := q'
@@ -376,11 +378,11 @@ morphism of the site. -/
 theorem relativeMorphismOfSigma_surj (z : Zs ⟶ V) (x : Xs ⟶ V) {T : BigFppfOver B S hS}
     (p : RelativeMorphism B S hS (yoneda.obj Zs) (yoneda.obj Xs) (yoneda.obj V)
       (yoneda.map z) (yoneda.map x) (yoneda.obj T)) :
-    ∃ q : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z },
+    ∃ q : Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z },
       relativeMorphismOfSigma z x q = p := by
   obtain ⟨a, ha⟩ : ∃ a : T ⟶ V, yoneda.map a = p.base :=
     ⟨yoneda.preimage p.base, yoneda.map_preimage _⟩
-  obtain ⟨b, hbm⟩ : ∃ b : pullback a z ⟶ Xs, yoneda.map b =
+  obtain ⟨b, hbm⟩ : ∃ b : Limits.pullback a z ⟶ Xs, yoneda.map b =
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) a z).hom ≫
         (pullback.congrHom ha (rfl : yoneda.map z = yoneda.map z)).hom ≫ p.morphism :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
@@ -402,7 +404,7 @@ data `yoneda.map z` and `yoneda.map x` at `yoneda.obj T` is a morphism `a : T �
 together with a morphism `b : T ×_{a, V} Z ⟶ X` of the site lying over `V`. -/
 noncomputable def relativeMorphismEquivSigma (z : Zs ⟶ V) (x : Xs ⟶ V)
     (T : BigFppfOver B S hS) :
-    (Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) ≃
+    (Σ a : T ⟶ V, { b : Limits.pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) ≃
       RelativeMorphism B S hS (yoneda.obj Zs) (yoneda.obj Xs) (yoneda.obj V)
         (yoneda.map z) (yoneda.map x) (yoneda.obj T) :=
   Equiv.ofBijective (relativeMorphismOfSigma z x)
@@ -440,21 +442,21 @@ products of the representable presheaves.** Both sides are morphisms into
 `pullback (yoneda.map a) (yoneda.map z)`, so they are compared componentwise. -/
 theorem yoneda_map_mapFst (z : Zs ⟶ V) {T T' : BigFppfOver B S hS} (t : T' ⟶ T) (a : T ⟶ V)
     (hbase : yoneda.map t ≫ yoneda.map a = yoneda.map (t ≫ a)) :
-    pullback.mapFst (yoneda.map t) (yoneda.map a) (yoneda.map z) =
+    CategoryTheory.Limits.pullback.mapFst (yoneda.map t) (yoneda.map a) (yoneda.map z) =
       (pullback.congrHom hbase (rfl : yoneda.map z = yoneda.map z)).hom ≫
         (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) (t ≫ a) z).inv ≫
-          yoneda.map (pullback.mapFst t a z) ≫
+          yoneda.map (CategoryTheory.Limits.pullback.mapFst t a z) ≫
             (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) a z).hom := by
   refine pullback.hom_ext ?_ ?_
-  · rw [pullback.mapFst_fst]
+  · rw [CategoryTheory.Limits.pullback.mapFst_fst]
     simp only [Category.assoc, PreservesPullback.iso_hom_fst]
-    rw [← yoneda.map_comp (pullback.mapFst t a z) (pullback.fst a z), pullback.mapFst_fst,
+    rw [← yoneda.map_comp (CategoryTheory.Limits.pullback.mapFst t a z) (pullback.fst a z), CategoryTheory.Limits.pullback.mapFst_fst,
       yoneda.map_comp (pullback.fst (t ≫ a) z) t,
       PreservesPullback.iso_inv_fst_assoc (yoneda (C := BigFppfOver B S hS)) (t ≫ a) z]
     simp
-  · rw [pullback.mapFst_snd]
+  · rw [CategoryTheory.Limits.pullback.mapFst_snd]
     simp only [Category.assoc, PreservesPullback.iso_hom_snd]
-    rw [← yoneda.map_comp (pullback.mapFst t a z) (pullback.snd a z), pullback.mapFst_snd,
+    rw [← yoneda.map_comp (CategoryTheory.Limits.pullback.mapFst t a z) (pullback.snd a z), CategoryTheory.Limits.pullback.mapFst_snd,
       PreservesPullback.iso_inv_snd (yoneda (C := BigFppfOver B S hS)) (t ≫ a) z]
     simp
 
@@ -462,21 +464,21 @@ theorem yoneda_map_mapFst (z : Zs ⟶ V) {T T' : BigFppfOver B S hS} (t : T' ⟶
 site.** This is the compatibility of the comparison with the restriction maps of the relative
 morphism functor. -/
 theorem restrict_relativeMorphismOfSigma (z : Zs ⟶ V) (x : Xs ⟶ V)
-    {T T' : BigFppfOver B S hS} (t : T' ⟶ T) (a : T ⟶ V) (b : pullback a z ⟶ Xs)
+    {T T' : BigFppfOver B S hS} (t : T' ⟶ T) (a : T ⟶ V) (b : Limits.pullback a z ⟶ Xs)
     (hb : b ≫ x = pullback.snd a z ≫ z) :
     RelativeMorphism.restrict (yoneda.map t)
         (relativeMorphismOfSigma z x ⟨a, b, hb⟩) =
-      relativeMorphismOfSigma z x ⟨t ≫ a, pullback.mapFst t a z ≫ b, by
-        rw [Category.assoc, hb, ← Category.assoc, pullback.mapFst_snd]⟩ := by
+      relativeMorphismOfSigma z x ⟨t ≫ a, CategoryTheory.Limits.pullback.mapFst t a z ≫ b, by
+        rw [Category.assoc, hb, ← Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd]⟩ := by
   have hbase : yoneda.map t ≫ yoneda.map a = yoneda.map (t ≫ a) := (yoneda.map_comp t a).symm
   refine RelativeMorphism.ext_of_base_eq hbase ?_
   rw [RelativeMorphism.restrict_morphism_mapFst]
-  change pullback.mapFst (yoneda.map t) (yoneda.map a) (yoneda.map z) ≫
+  change CategoryTheory.Limits.pullback.mapFst (yoneda.map t) (yoneda.map a) (yoneda.map z) ≫
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) a z).inv ≫ yoneda.map b =
     (pullback.congrHom hbase (rfl : yoneda.map z = yoneda.map z)).hom ≫
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) (t ≫ a) z).inv ≫
-        yoneda.map (pullback.mapFst t a z ≫ b)
-  rw [yoneda_map_mapFst z t a hbase, yoneda.map_comp (pullback.mapFst t a z) b]
+        yoneda.map (CategoryTheory.Limits.pullback.mapFst t a z ≫ b)
+  rw [yoneda_map_mapFst z t a hbase, yoneda.map_comp (CategoryTheory.Limits.pullback.mapFst t a z) b]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
 
 /-- **The comparison at a fixed first component is compatible with base change.** Base changing
@@ -484,33 +486,33 @@ the morphism `b` of the site along `t` is composing the corresponding section of
 Stacks 0BL2 with the comparison `prod.map (𝟙 Z) k` of products in the slice over the base
 scheme. -/
 theorem fibreSectionOfHom_mapFst (z : Zs ⟶ V) (x : Xs ⟶ V) {T T' : BigFppfOver B S hS}
-    (t : T' ⟶ T) (a : T ⟶ V) (b : pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z)
+    (t : T' ⟶ T) (a : T ⟶ V) (b : Limits.pullback a z ⟶ Xs) (hb : b ≫ x = pullback.snd a z ≫ z)
     (k : Over.mk ((BigFppfOver.toScheme B S hS).map (t ≫ a)) ⟶
       Over.mk ((BigFppfOver.toScheme B S hS).map a))
     (hk : k.left = (BigFppfOver.toScheme B S hS).map t)
-    (hb' : (pullback.mapFst t a z ≫ b) ≫ x = pullback.snd (t ≫ a) z ≫ z) :
-    fibreSectionOfHom z x (t ≫ a) (pullback.mapFst t a z ≫ b) hb' =
+    (hb' : (CategoryTheory.Limits.pullback.mapFst t a z ≫ b) ≫ x = pullback.snd (t ≫ a) z ≫ z) :
+    fibreSectionOfHom z x (t ≫ a) (CategoryTheory.Limits.pullback.mapFst t a z ≫ b) hb' =
       prod.map (𝟙 (Over.mk ((BigFppfOver.toScheme B S hS).map z))) k ≫
         fibreSectionOfHom z x a b hb := by
-  have key : (BigFppfOver.toScheme B S hS).map (pullback.mapFst t a z) ≫
+  have key : (BigFppfOver.toScheme B S hS).map (CategoryTheory.Limits.pullback.mapFst t a z) ≫
       (prodLeftIso z a).hom =
     (prodLeftIso z (t ≫ a)).hom ≫
       (prod.map (𝟙 (Over.mk ((BigFppfOver.toScheme B S hS).map z))) k).left := by
     refine (isPullback_prodLeft z a).hom_ext ?_ ?_
     · rw [Category.assoc, Category.assoc, ← Over.comp_left, prod.map_fst, Category.comp_id,
-        prodLeftIso_hom_fst, prodLeftIso_hom_fst, ← Functor.map_comp, pullback.mapFst_snd]
+        prodLeftIso_hom_fst, prodLeftIso_hom_fst, ← Functor.map_comp, CategoryTheory.Limits.pullback.mapFst_snd]
     · rw [Category.assoc, Category.assoc, ← Over.comp_left, prod.map_snd, Over.comp_left, hk,
         prodLeftIso_hom_snd, ← Category.assoc, prodLeftIso_hom_snd, ← Functor.map_comp,
-        ← Functor.map_comp, pullback.mapFst_fst, Functor.map_comp]
+        ← Functor.map_comp, CategoryTheory.Limits.pullback.mapFst_fst, Functor.map_comp]
   have key2 : (prodLeftIso z (t ≫ a)).inv ≫
-      (BigFppfOver.toScheme B S hS).map (pullback.mapFst t a z) =
+      (BigFppfOver.toScheme B S hS).map (CategoryTheory.Limits.pullback.mapFst t a z) =
     (prod.map (𝟙 (Over.mk ((BigFppfOver.toScheme B S hS).map z))) k).left ≫
       (prodLeftIso z a).inv := by
     rw [Iso.inv_comp_eq]
     exact ((Iso.eq_comp_inv _).mpr key).trans (Category.assoc _ _ _)
   refine Over.OverMorphism.ext ?_
   rw [fibreSectionOfHom_left, Over.comp_left, fibreSectionOfHom_left,
-    (BigFppfOver.toScheme B S hS).map_comp (pullback.mapFst t a z) b,
+    (BigFppfOver.toScheme B S hS).map_comp (CategoryTheory.Limits.pullback.mapFst t a z) b,
     ← Category.assoc, key2, Category.assoc]
 
 /-! ### Representability -/
@@ -623,7 +625,7 @@ variable
 /-- **The universal morphism of the site**: the morphism `W ×_V Z ⟶ X` of the site which the
 identity of the representing object corresponds to under the comparison at a fixed first
 component. -/
-noncomputable def universalFibreHom : pullback (siteHomOfOver W hW) z ⟶ Xs :=
+noncomputable def universalFibreHom : Limits.pullback (siteHomOfOver W hW) z ⟶ Xs :=
   ((relativeMorphismFibreEquiv z x (siteHomOfOver W hW)).symm (e.homEquiv (𝟙 W))).val
 
 /-- The universal morphism of the site lies over `V`. -/
@@ -688,7 +690,7 @@ theorem restrictUniversalEquiv_apply (T : BigFppfOver B S hS)
     (fibreSectionOfHom_universalFibreHom z x W hW e))
   exact fibreSectionOfHom_mapFst z x h (siteHomOfOver W hW) (universalFibreHom z x W hW e)
     (universalFibreHom_comp z x W hW e) (overHomOfSiteHom W hW h) rfl
-    (by rw [Category.assoc, universalFibreHom_comp, ← Category.assoc, pullback.mapFst_snd])
+    (by rw [Category.assoc, universalFibreHom_comp, ← Category.assoc, CategoryTheory.Limits.pullback.mapFst_snd])
 
 include hW e in
 /-- **Stacks 05Y6 for algebraic spaces, at representable data.** Let `V`, `Z` and `X` be objects
@@ -766,3 +768,4 @@ theorem isAlgebraicSpace_relativeHom_yoneda_of_isAffineHom (z : Zs ⟶ V) (x : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,7 +70,7 @@ variable {Z W T : Scheme.{u}} (c : W ⟶ Z) (h : T ⟶ W)
 followed by the direct image of the composition isomorphism of inverse images. -/
 theorem mapHomotopyCategory_unit_comp_compIso
     (J : HomotopyCategory (Sheaf (smallEtaleTopology Z) Ab.{u + 1}) (.up ℤ)) :
-    (Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app
+    (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (smallEtaleAdjunctionAb h) (.up ℤ)).unit.app
           (((smallEtalePullbackAb c).mapHomotopyCategory (.up ℤ)).obj J) ≫
         ((smallEtalePushforwardAb h).mapHomotopyCategory (.up ℤ)).map
           ((Functor.mapHomotopyCategoryCompIso (smallEtalePullbackAbCompIso h c) (.up ℤ)).hom.app
@@ -80,7 +80,7 @@ theorem mapHomotopyCategory_unit_comp_compIso
         (smallEtalePushforwardAbPullbackUnit c h)).app J := by
   rw [Stacks.DerivedFunctor.mapHomotopyCategoryOfComp_app]
   change (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-      (((smallEtaleAdjunctionAb h).mapHomologicalComplexAdjunction (ComplexShape.up ℤ)).unit.app
+      (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (smallEtaleAdjunctionAb h) (ComplexShape.up ℤ))).unit.app
         (((smallEtalePullbackAb c).mapHomologicalComplex (ComplexShape.up ℤ)).obj J.as)) ≫
     (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
       (((smallEtalePushforwardAb h).mapHomologicalComplex (ComplexShape.up ℤ)).map
@@ -170,21 +170,21 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Unit
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- **The comparison `β_{K,s,t}` is the unit of the derived adjunction.** It is the unit of
 `h⁻¹ ⊣ Rh_*` (`Stacks.EtaleCohomology.smallEtaleDerivedAdjunctionAb`) at `K|_Y`, followed by the
 direct image of the composition isomorphism `h⁻¹(K|_Y) ≅ K|_{X_t}` for inverse images along
 `X_t ⟶ Y ⟶ X`. -/
-theorem cospecializationUnit_eq (K : smallEtaleDerivedCategory X) :
-    cospecializationUnit B hS f s t K =
-      (smallEtaleDerivedAdjunctionAb (cospecializationFibreToBaseChange B hS f s t)).unit.app
-          ((smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj K) ≫
-        (smallEtaleDerivedPushforwardAb (cospecializationFibreToBaseChange B hS f s t)).map
+theorem _root_.Stacks.AlgebraicGeometry.cospecializationUnit_eq (K : smallEtaleDerivedCategory X) :
+    Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K =
+      (smallEtaleDerivedAdjunctionAb (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).unit.app
+          ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj K) ≫
+        (smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).map
           ((smallEtaleDerivedPullbackAbCompIsoQhLift
-            (smallEtalePullbackAbCompIso (cospecializationFibreToBaseChange B hS f s t)
-              (strictHenselizationBaseChangeToSource B hS f s))).hom.app K) :=
+            (smallEtalePullbackAbCompIso (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))).hom.app K) :=
   smallEtaleDerivedPushforwardAbPullbackUnit_app_eq _ _ K
 
 end Unit
@@ -204,15 +204,15 @@ The source's first two displays, for an abelian sheaf and for the cohomology she
 are the cohomology of this one. It is proved, as
 `AlgebraicGeometry.derivedPushforwardStalkFormula`, from
 `Stacks.EtaleCohomology.isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE`. -/
-def DerivedPushforwardStalkFormula (B : BigEtaleSite.{u}) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.DerivedPushforwardStalkFormula (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) : Prop :=
   ∀ ⦃X S : Scheme.{u}⦄ (hS : B.Contains S) (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (s : GeometricPoint S) (K : smallEtaleDerivedCategory X) (m : ℤ), K.IsGE m →
-    IsIso ((derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K)
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) (K : smallEtaleDerivedCategory X) (m : ℤ), K.IsGE m →
+    IsIso ((Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K)
 
 /-- **Stacks 03Q9 holds** in the form `AlgebraicGeometry.DerivedPushforwardStalkFormula`, at every
 big étale site: this is
 `Stacks.EtaleCohomology.isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE`. -/
-theorem derivedPushforwardStalkFormula (B : BigEtaleSite.{u}) : DerivedPushforwardStalkFormula B :=
+theorem _root_.Stacks.AlgebraicGeometry.derivedPushforwardStalkFormula (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) : Stacks.AlgebraicGeometry.DerivedPushforwardStalkFormula B :=
   fun _ _ hS f _ _ s K m hK =>
     have := hK
     isIso_derivedPushforwardStalkToStrictHenselizationSections_of_isGE B hS f s K m
@@ -221,13 +221,13 @@ theorem derivedPushforwardStalkFormula (B : BigEtaleSite.{u}) : DerivedPushforwa
 
 section Cospecialization
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 variable (K : smallEtaleDerivedCategory X)
   [IsIso ((smallEtaleDerivedPullbackAb
-    (geometricFibreToStrictHenselizationBaseChange B hS f s)).map
-      (cospecializationUnit B hS f s t K))]
+    (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).map
+      (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K))]
 
 /-- **The cospecialization map** (Section 0GJT)
 
@@ -247,33 +247,33 @@ direct image along `h` has the exact left adjoint `h⁻¹`, so it carries K-inje
 K-injective complexes, and global sections on `Y` of a direct image are global sections on
 `X_t`), pullback by `i`, the inverse of `i⁻¹β_{K,s,t}`, and the composition isomorphism for
 inverse images along `X_s ⟶ Y ⟶ X`. -/
-def cospecializationMap :
-    (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t)).obj
-        ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K) ⟶
-      (smallEtaleDerivedGlobalSections (geometricFibre f s)).obj
-        ((smallEtaleDerivedPullbackAb (geometricFibreToSource f s)).obj K) :=
+def _root_.Stacks.AlgebraicGeometry.cospecializationMap :
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K) ⟶
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).obj K) :=
   (smallEtaleDerivedPushforwardGlobalSectionsIso
-    (cospecializationFibreToBaseChange B hS f s t)).inv.app _ ≫
+    (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).inv.app _ ≫
     (smallEtaleDerivedGlobalSectionsRestriction
-      (geometricFibreToStrictHenselizationBaseChange B hS f s)).app _ ≫
-    (smallEtaleDerivedGlobalSections (geometricFibre f s)).map
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).app _ ≫
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).map
       (inv ((smallEtaleDerivedPullbackAb
-        (geometricFibreToStrictHenselizationBaseChange B hS f s)).map
-          (cospecializationUnit B hS f s t K))) ≫
-    (smallEtaleDerivedGlobalSections (geometricFibre f s)).map
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).map
+          (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K))) ≫
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).map
       ((smallEtaleDerivedPullbackAbCompIsoQhLift
-        (geometricFibrePullbackAbCompIso B hS f s)).hom.app K)
+        (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s)).hom.app K)
 
 /-- **The cospecialization map is an isomorphism exactly when pullback by `i` is**, on derived
 sections of `Rh_*(K|_{X_t})`: every other step of `AlgebraicGeometry.cospecializationMap` is an
 isomorphism. This is the reduction the proof of Tag 0GJW opens with. -/
-theorem isIso_cospecializationMap_iff :
-    IsIso (cospecializationMap B hS f s t K) ↔
+theorem _root_.Stacks.AlgebraicGeometry.isIso_cospecializationMap_iff :
+    IsIso (Stacks.AlgebraicGeometry.cospecializationMap B hS f s t K) ↔
       IsIso ((smallEtaleDerivedGlobalSectionsRestriction
-        (geometricFibreToStrictHenselizationBaseChange B hS f s)).app
-          ((smallEtaleDerivedPushforwardAb (cospecializationFibreToBaseChange B hS f s t)).obj
-            ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K))) := by
-  unfold cospecializationMap
+        (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).app
+          ((smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).obj
+            ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K))) := by
+  unfold Stacks.AlgebraicGeometry.cospecializationMap
   rw [isIso_comp_left_iff, ← Category.assoc, isIso_comp_right_iff, isIso_comp_right_iff]
 
 end Cospecialization

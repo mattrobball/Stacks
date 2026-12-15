@@ -50,7 +50,7 @@ which is `R ᵖ g_*(R^q f_* K)` once the truncation is identified with `H^q(R f_
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open CategoryTheory.ComposableArrows Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

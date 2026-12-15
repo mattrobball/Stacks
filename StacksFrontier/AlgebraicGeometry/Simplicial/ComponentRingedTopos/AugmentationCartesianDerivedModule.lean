@@ -60,6 +60,7 @@ introduced only after parts (1) and (2).
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -71,7 +72,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u
@@ -201,3 +202,4 @@ end Augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

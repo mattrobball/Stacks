@@ -87,15 +87,17 @@ universe arguments are not determined by the explicit arguments.
 * [Stacks Project, Tag 050D](https://stacks.math.columbia.edu/tag/050D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **The comparison 1-morphism `𝒳 × 𝒳 ⟶ 𝒳 ×_S 𝒳`.** Postcomposition of both legs of the product
@@ -103,14 +105,14 @@ of an algebraic stack with itself with the inverse of the iterated-slice equival
 turns the 2-fibre product over the final object of the 2-category into the 2-fibre product over
 the algebraic stack represented by `S` along the structure 1-morphism of Stacks 050D. -/
 noncomputable def productToTwoFibreProductStructureMorphism :
-    (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val ⥤ᵇ
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val ⥤ᵇ
       (twoFibreProduct B S hS (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
         𝒳.val 𝒳.val (structureMorphism.{u, w} B S hS 𝒳).hom.hom
         (structureMorphism.{u, w} B S hS 𝒳).hom.hom).val where
   toFunctor :=
-    TwoFibreProductOver.mapBase (pT := 𝒳.val.val.p) (p𝒜 := 𝒳.val.val.p)
+    CategoryTheory.TwoFibreProductOver.mapBase (pT := 𝒳.val.val.p) (p𝒜 := 𝒳.val.val.p)
       𝒳.val.val.p 𝒳.val.val.p (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
-      (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
+      (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
   w := rfl
 
 /-- **The comparison 1-morphism is an equivalence**, the iterated-slice equivalence of Stacks
@@ -121,11 +123,11 @@ theorem isEquivalence_productToTwoFibreProductStructureMorphism :
       (productToTwoFibreProductStructureMorphism.{u, w} B S hS 𝒳).toFunctor :=
   have _hb : (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS)))).IsEquivalence :=
     (Over.iteratedSliceEquiv (Over.mk (𝟙 (B.obj hS)))).isEquivalence_inverse
-  TwoFibreProductOver.isEquivalence_mapBase
+  CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
     (pT := 𝒳.val.val.p) (p𝒜 := 𝒳.val.val.p)
     (G := 𝒳.val.val.p) (F := 𝒳.val.val.p)
     (b := Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS))))
-    (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
+    (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
 
 /-- **The relative diagonal of the structure 1-morphism is the absolute diagonal followed by the
 comparison 1-morphism.** Both send an object `x` of `𝒳` to the triple `(x, x, φ)` with `φ` an
@@ -137,9 +139,9 @@ theorem relativeDiagonal_structureMorphism_eq_comp :
           (structureMorphism.{u, w} B S hS 𝒳).hom).hom =
       BasedFunctor.comp (diagonal.{u, u, u + 1} B S hS 𝒳.val).hom
         (productToTwoFibreProductStructureMorphism.{u, w} B S hS 𝒳) :=
-  BasedCategory.BasedFunctor.ext'
-    (TwoFibreProductOver.diagonal_comp_mapBase (Functor.comp_id 𝒳.val.val.p)
-      (Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
+  CategoryTheory.BasedCategory.BasedFunctor.ext'
+    (CategoryTheory.TwoFibreProductOver.diagonal_comp_mapBase (Functor.comp_id 𝒳.val.val.p)
+      (CategoryTheory.Over.iteratedSliceBackward_mk_id_comp_forget (B.obj hS))
       (structureMorphism.{u, w} B S hS 𝒳).hom.hom.w).symm
 
 private instance isEquivalence_id_toFunctor :
@@ -213,15 +215,15 @@ theorem relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism
     (P : MorphismProperty (AlgebraicSpaces B S hS)) :
     (∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤
-        (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.obj)
-      (_hy : y ⋙ (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p = Over.map U.hom)
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.obj)
+      (_hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p = Over.map U.hom)
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
-            (CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p y
-            (CatFiberedInGroupoids.homFunctor (diagonal.{u, u, u + 1} B S hS 𝒳.val)))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+            (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val).val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (diagonal.{u, u, u + 1} B S hS 𝒳.val)))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) ↔
       ∀ (U : BigFppfOver B S hS)
@@ -236,16 +238,16 @@ theorem relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p
               (twoFibreProduct B S hS
                 (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
                 𝒳.val 𝒳.val (structureMorphism.{u, w} B S hS 𝒳).hom.hom
                 (structureMorphism.{u, w} B S hS 𝒳).hom.hom).val.p y
-              (CatFiberedInGroupoids.homFunctor
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor
                 (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
                   (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
                   (structureMorphism.{u, w} B S hS 𝒳).hom)))
-            (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           P (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   ⟨relativeProperty_of_equivalences_symm B S hS P
@@ -268,3 +270,4 @@ theorem relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

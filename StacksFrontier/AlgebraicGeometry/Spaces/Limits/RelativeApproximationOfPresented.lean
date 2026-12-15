@@ -33,26 +33,28 @@ system with `f`.
 * [Stacks Project, Tag 002R](https://stacks.math.columbia.edu/tag/002R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Aligned
 
 attribute [local instance] NoetherianApproximation.preorder NoetherianApproximation.nonempty
   NoetherianApproximation.isDirected
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- Precomposing a factorisation through a stage with a transition morphism gives a factorisation
 through the earlier stage. -/
 private theorem π_app_comp_map_comp (S : PresentedNoetherianApproximation B hZ X)
-    {i k : (S.I)ᵒᵖ} {T : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    {i k : (S.I)ᵒᵖ} {T : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     {g : S.diagram.obj i ⟶ T} {h : X ⟶ T} (hg : S.π.app i ≫ g = h) (e : k ⟶ i) :
     S.π.app k ≫ (S.diagram.map e ≫ g) = h := by
   rw [← Category.assoc, (Cone.mk X S.π).w e, hg]
@@ -88,7 +90,7 @@ private theorem exists_eq_after_transition'
 /-- A stage of the relative system: a stage of the approximation of `X`, a stage of the
 approximation of `Y`, and a morphism between them compatible with `f` and the two
 projections. -/
-private structure AlignedStage {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+private structure AlignedStage {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (SX : PresentedNoetherianApproximation B hZ X)
     (SY : PresentedNoetherianApproximation B hZ Y) where
   /-- The stage of the approximation of the source. -/
@@ -205,7 +207,7 @@ private theorem alignedSquare {SX : PresentedNoetherianApproximation B hZ X}
 /-- The inverse system of arrows indexed by the stages of the relative system. -/
 private noncomputable def alignedDiagram (f : X ⟶ Y)
     (SX : PresentedNoetherianApproximation B hZ X) (SY : PresentedNoetherianApproximation B hZ Y) :
-    (AlignedStage f SX SY)ᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
+    (AlignedStage f SX SY)ᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) where
   obj i := Arrow.mk i.unop.hom
   map {i j} h := Arrow.homMk' (SX.diagram.map (alignedSourceMap (leOfHom h.unop)))
     (SY.diagram.map (alignedTargetMap (leOfHom h.unop))) (alignedSquare (leOfHom h.unop))
@@ -337,7 +339,7 @@ end Aligned
 approximation.** The conclusion of Stacks 0GS3, for any morphism whose source and target admit
 presented Noetherian approximations. -/
 theorem hasRelativeApproximation_of_presented {B : BigFppfSite.{u}}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (SX : PresentedNoetherianApproximation B hZ X)
     (SY : PresentedNoetherianApproximation B hZ Y) :
     HasRelativeApproximation B hZ f :=
@@ -346,3 +348,4 @@ theorem hasRelativeApproximation_of_presented {B : BigFppfSite.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

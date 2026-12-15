@@ -41,7 +41,7 @@ comparison with precomposition across the change of level `ℤ/ℓⁿ⁺² → �
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite AlgebraicGeometry
-open AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.InverseSystem
+open _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.InverseSystem
 
 universe u
 
@@ -170,7 +170,7 @@ theorem tower_square_chain {C D E : Type*} [Category* C] [Category* D] [Category
 attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow moduleCat_hasLimitsOfSize
 
 /-- `ℓⁿ⁺¹` is invertible on `X`. -/
-theorem LAdicSheaf.isUnit_pow_globalSections {B : BigEtaleSite.{u}} {ℓ : ℕ} {X : B.Scheme}
+theorem LAdicSheaf.isUnit_pow_globalSections {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} {X : B.Scheme}
     {k : Type u} [Field k] (fX : X.obj ⟶ Spec (.of k)) [NeZero (ℓ : k)] (n : ℕ) :
     IsUnit (((ℓ ^ (n + 1) : ℕ) : ℕ) : Γ(X.obj, ⊤)) :=
   Kummer.isUnit_natCast_globalSections_of_isUnit_field fX (ℓ ^ (n + 1))
@@ -178,18 +178,18 @@ theorem LAdicSheaf.isUnit_pow_globalSections {B : BigEtaleSite.{u}} {ℓ : ℕ} 
 
 section Tower
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X Y : B.Scheme} [IsNoetherian X.obj] [IsNoetherian Y.obj] (g : Y ⟶ X)
+  {X Y : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (g : Y ⟶ X)
   {k : Type u} [Field k] (fX : X.obj ⟶ Spec (.of k)) [NeZero (ℓ : k)]
   (F : LAdicSheaf.{u, u + 1} B X ℓ)
 
@@ -231,7 +231,7 @@ theorem LAdicSheaf.twistNegOneLevelInverseImageIso_hom (n : ℕ) :
 
 /-- The transition of the Tate twist, followed by the precomposition with the power map, is the
 map induced by the transition of the tower. -/
-private theorem twistNegOneTransition_comp_homPrecomp {Z : B.Scheme} [IsNoetherian Z.obj]
+private theorem twistNegOneTransition_comp_homPrecomp {Z : B.Scheme} [AlgebraicGeometry.IsNoetherian Z.obj]
     (fZ : Z.obj ⟶ Spec (.of k)) (G : LAdicSheaf.{u, u + 1} B Z ℓ) (n : ℕ) :
     LAdicSheaf.twistNegOneTransition fZ G n ≫
       etaleModuleRestrictScalarsHomPrecomp (levelCast ℓ n)
@@ -342,16 +342,16 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology.Purity
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Tate twist commutes with inverse image, on towers** (the proposition

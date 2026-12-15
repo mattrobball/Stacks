@@ -31,29 +31,32 @@ functor `u`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-- Joint surjectivity of `u` on covering sieves: every section of `u` over `U` is, locally on a
 covering sieve of `U`, in the image of `u`. -/
-def Functor.CoveringJointlySurjective (u : C ⥤ Type w) (J : GrothendieckTopology C) : Prop :=
-  ∀ ⦃U : C⦄ (R : Sieve U), R ∈ J U → ∀ x : u.obj U,
+def Functor.CoveringJointlySurjective (u : C ⥤ Type w) (J : CategoryTheory.GrothendieckTopology C) : Prop :=
+  ∀ ⦃U : C⦄ (R : CategoryTheory.Sieve U), R ∈ J U → ∀ x : u.obj U,
     ∃ (Y : C) (f : Y ⟶ U) (_ : R f) (y : u.obj Y), u.map f y = x
 
 namespace Functor.CoveringJointlySurjective
+open scoped _root_.CategoryTheory.Functor
 
-variable {u : C ⥤ Type w} {J : GrothendieckTopology C}
+variable {u : C ⥤ Type w} {J : CategoryTheory.GrothendieckTopology C}
 
 /-- If `u` is jointly surjective on covering sieves, then for a covering family `{U_i → U}` the
 map `∐ u(U_i) → u(U)` is surjective: every `x : u(U)` is `u(f i) y` for some `i` and some
 `y : u(U_i)`. -/
-theorem ofArrows (hu : u.CoveringJointlySurjective J) {I : Type*} {U : C} {Ui : I → C}
-    (f : ∀ i, Ui i ⟶ U) (hf : Sieve.ofArrows Ui f ∈ J U) (x : u.obj U) :
+theorem ofArrows (hu : (CoveringJointlySurjective u J)) {I : Type*} {U : C} {Ui : I → C}
+    (f : ∀ i, Ui i ⟶ U) (hf : CategoryTheory.Sieve.ofArrows Ui f ∈ J U) (x : u.obj U) :
     ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x := by
   obtain ⟨Y, g, hg, y, hy⟩ := hu _ hf x
   obtain ⟨Z, a, h, ⟨i⟩, rfl⟩ := hg
@@ -63,22 +66,23 @@ theorem ofArrows (hu : u.CoveringJointlySurjective J) {I : Type*} {U : C} {Ui : 
 `Type (max u v)`, then `u` is jointly surjective on covering sieves. -/
 theorem of_ofArrows
     (hu : ∀ {I : Type max u v} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-      Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+      CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
         ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x) :
-    u.CoveringJointlySurjective J := by
+    (CoveringJointlySurjective u J) := by
   intro U R hR x
   obtain ⟨I, Y, f, rfl⟩ := R.exists_eq_ofArrows
   obtain ⟨i, y, hy⟩ := hu f hR x
-  exact ⟨Y i, f i, Sieve.ofArrows_mk _ _ i, y, hy⟩
+  exact ⟨Y i, f i, CategoryTheory.Sieve.ofArrows_mk _ _ i, y, hy⟩
 
 end Functor.CoveringJointlySurjective
 
 namespace GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {J : GrothendieckTopology C}
+variable {J : CategoryTheory.GrothendieckTopology C}
 
 /-- Two points of a site with the same fiber functor are equal. -/
-theorem eq_of_fiber_eq {Φ Φ' : Point.{w} J} (h : Φ.fiber = Φ'.fiber) : Φ = Φ' := by
+theorem eq_of_fiber_eq {Φ Φ' : CategoryTheory.GrothendieckTopology.Point.{w} J} (h : Φ.fiber = Φ'.fiber) : Φ = Φ' := by
   obtain ⟨f, _, _, _⟩ := Φ
   obtain ⟨f', _, _, _⟩ := Φ'
   simp only [] at h
@@ -87,12 +91,12 @@ theorem eq_of_fiber_eq {Φ Φ' : Point.{w} J} (h : Φ.fiber = Φ'.fiber) : Φ = 
 
 /-- `Point.fiber` is injective: distinct points of a site have distinct fiber functors. -/
 theorem fiber_injective :
-    Function.Injective (fun Φ : Point.{w} J => Φ.fiber) :=
+    Function.Injective (fun Φ : CategoryTheory.GrothendieckTopology.Point.{w} J => Φ.fiber) :=
   fun _ _ => eq_of_fiber_eq
 
 /-- The fiber functor of a point is jointly surjective on covering sieves. -/
-theorem coveringJointlySurjective_fiber (Φ : Point.{w} J) :
-    Φ.fiber.CoveringJointlySurjective J :=
+theorem coveringJointlySurjective_fiber (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) :
+    (Functor.CoveringJointlySurjective Φ.fiber J) :=
   fun _ _ hR x => Φ.jointly_surjective _ hR x
 
 variable [HasFiniteLimits C]
@@ -108,13 +112,13 @@ the equivalence for the points of Stacks 00Y5 is
   the points of 00Y5 is `SitePoint.exists_fiber_eq_iff`", simps,
   sga "4 IV 6.3" "left exact ⇒ point"]
 def ofPreservesFiniteLimits (u : C ⥤ Type w) [PreservesFiniteLimits u]
-    [InitiallySmall.{w} u.Elements] (hu : u.CoveringJointlySurjective J) :
-    Point.{w} J where
+    [CategoryTheory.InitiallySmall.{w} u.Elements] (hu : (Functor.CoveringJointlySurjective u J)) :
+    CategoryTheory.GrothendieckTopology.Point.{w} J where
   fiber := u
   isCofiltered := u.isCofiltered_elements
   jointly_surjective R hR x := hu R hR x
 
-variable [LocallySmall.{w} C]
+variable [CategoryTheory.LocallySmall.{w} C]
 
 /-- Let `C` be a site in which finite limits exist. Then the points of `C`
 correspond bijectively to the functors `u : C ⥤ Type w` such that
@@ -131,11 +135,11 @@ other. This is Stacks 00YC for points in Mathlib's sense; for the points of Stac
 @[stacks 00YC "the bijection, for Mathlib's points (with initially small category of elements)",
   sga "4 IV 6.3" "characterization"]
 noncomputable def equivFiber :
-    Point.{w} J ≃ {u : C ⥤ Type w //
-      InitiallySmall.{w} u.Elements ∧ PreservesFiniteLimits u ∧
-        u.CoveringJointlySurjective J} where
+    CategoryTheory.GrothendieckTopology.Point.{w} J ≃ {u : C ⥤ Type w //
+      CategoryTheory.InitiallySmall.{w} u.Elements ∧ PreservesFiniteLimits u ∧
+        (Functor.CoveringJointlySurjective u J)} where
   toFun Φ := ⟨Φ.fiber, Φ.initiallySmall, inferInstance,
-    Φ.coveringJointlySurjective_fiber⟩
+    (CategoryTheory.GrothendieckTopology.Point.coveringJointlySurjective_fiber Φ)⟩
   invFun u :=
     haveI := u.property.left
     haveI := u.property.right.left
@@ -146,3 +150,4 @@ noncomputable def equivFiber :
 end GrothendieckTopology.Point
 
 end CategoryTheory
+end Stacks

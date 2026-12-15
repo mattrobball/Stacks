@@ -53,52 +53,54 @@ base.
 * [Stacks Project, Tag 07UW](https://stacks.math.columbia.edu/tag/07UW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The source's proof of Stacks 07V9, over absolute Noetherian approximation.**  Let `X` be a
 quasi-compact and quasi-separated algebraic space over `S`.  Granted Stacks 07SU over `Spec ℤ`
 (`h07SU`), every quasi-coherent `𝒪_X`-module is a filtered colimit, over a small filtered index
 category, of `𝒪_X`-modules of finite presentation. -/
 theorem exists_isColimit_isFinitePresentation_of_noetherianApproximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type u) (inst : SmallCategory K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X hX)
         (φ : D ⟶ (Functor.const K).obj F),
         (∀ k, (D.obj k).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk F φ)) := by
-  have hX' : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX
-  have hqc' : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
+  have hX' : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ) X hX
+  have hqc' : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X) :=
     isQuasiCompactSpace_relocalize B S hS hZ (integersMap B S hS hZ) hqc
   obtain ⟨A⟩ := h07SU _ hX' hqc' (isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X hqs)
   let := A.preorder
   obtain ⟨i⟩ : Nonempty A.I := A.nonempty
   let j : (A.I)ᵒᵖ := Opposite.op i
-  have hπ : IsAffineHom B (⊤_ Scheme.{u}) hZ (A.π.app j) :=
-    NoetherianApproximation.isAffineHom_π B (⊤_ Scheme.{u}) hZ A hX' j
-  have hN : IsNoetherian B (⊤_ Scheme.{u}) hZ hZ (A.diagram.obj j) :=
-    isNoetherian_of_isFiniteType_viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ _
+  have hπ : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.π.app j) :=
+    NoetherianApproximation.isAffineHom_π B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A hX' j
+  have hN : IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (A.diagram.obj j) :=
+    isNoetherian_of_isFiniteType_viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ _
       (A.isAlgebraicSpace j) (A.isAbsolutelyQuasiSeparated j) (A.isFiniteTypeOverIntegers j)
   exact exists_isFilteredColimit_isFinitePresentation_of_viewOverIntegers B S hS hZ X hX
-    (fun F' hF' => exists_isColimit_isFinitePresentation_of_isAffineHom B (⊤_ Scheme.{u}) hZ hZ
+    (fun F' hF' => exists_isColimit_isFinitePresentation_of_isAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
       (X := ⟨viewOverIntegers B S hS hZ X, hX'⟩) (Y := ⟨A.diagram.obj j, A.isAlgebraicSpace j⟩)
       (ObjectProperty.homMk (A.π.app j)) hπ hN F' hF') F hF
 
@@ -113,13 +115,13 @@ Directedness needs no hypothesis
 takes the images of a presentation of `G` by modules of finite presentation, which is the source's
 proof of Stacks 07V9 above. -/
 theorem isFiltered_and_nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_approximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (G : Modules.{u, u} B S hS X hX) [G.IsQuasicoherentOnSite] :
+    (G : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsFiltered (FiniteTypeQuasicoherentSubobject B S hS X hX G) ∧
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS X hX G)) := by
   refine ⟨isFiltered_finiteTypeQuasicoherentSubobject B S hS X hX G, ?_⟩
@@ -144,10 +146,10 @@ The ideal sheaf of `X` is the colimit of its finite type quasi-coherent submodul
 `hasClosedSubspaceApproximation_of_isColimit_finiteTypeQuasicoherentSubobjectCocone` is the rest
 of the source's argument. -/
 theorem hasClosedSubspaceApproximation_of_noetherianApproximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     (Y : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (X : ClosedSubspaces B S hS Y.obj) :
     HasClosedSubspaceApproximation B S hS Y X :=
@@ -159,3 +161,4 @@ theorem hasClosedSubspaceApproximation_of_noetherianApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

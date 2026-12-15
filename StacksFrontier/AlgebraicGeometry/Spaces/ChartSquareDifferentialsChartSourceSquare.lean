@@ -48,15 +48,17 @@ pasting of the squares of the three factors.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -303,18 +305,18 @@ theorem pullbackComp_comp_pullbackCongr (k : W ⟶ V) {T T' : BigFppfOver B S hS
     (ρ : T' ⟶ T)
     (hrr : (BigFppfOver.toScheme B S hS).map ρ ≫ (BigFppfOver.toScheme B S hS).map r =
       (BigFppfOver.toScheme B S hS).map (ρ ≫ r)) :
-    (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
             ((BigFppfOver.toScheme B S hS).map r)).hom.app
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-        (Scheme.Modules.pullbackCongr hrr).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
             ((BigFppfOver.toScheme B S hS).map r)).hom.app
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) :=
-  (congrArg (fun z => (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+  (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
           ((BigFppfOver.toScheme B S hS).map r)).hom.app
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫ z)
-      (rfl : (Scheme.Modules.pullbackCongr hrr).hom.app
+      (rfl : (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) = 𝟙 _)).trans
     (Category.comp_id _)
 
@@ -325,13 +327,13 @@ theorem representedAssociatedModule_map_pullbackComp_pullbackCongr (k : W ⟶ V)
       (BigFppfOver.toScheme B S hS).map (ρ ≫ r))
     (hT' : IsAlgebraicSpace B S hS (yoneda.obj T')) :
     (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                 ((BigFppfOver.toScheme B S hS).map r)).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-            (Scheme.Modules.pullbackCongr hrr).hom.app
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) =
       (representedAssociatedModule B S hS T' hT').map
-        ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
               ((BigFppfOver.toScheme B S hS).map r)).hom.app
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) :=
   congrArg (fun z => (representedAssociatedModule B S hS T' hT').map z)
@@ -343,11 +345,11 @@ theorem representedAssociatedModulePullbackIso_hom_inclusion (k : W ⟶ V)
     {T T' : BigFppfOver B S hS} (r : T ⟶ W) (ρ : T' ⟶ T) :
     (representedAssociatedModulePullbackIso B S hS ρ
           (relativelyRepresentable_yoneda_map B S hS ρ)
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))).hom =
       (representedAssociatedModulePullbackIso B S hS ρ
           (relativelyRepresentable_yoneda_map B S hS ρ)
-          ((Scheme.Modules.pullback (B.inclusion.map r.left)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
               ((BigFppfOver.toScheme B S hS).obj W).Modules))).hom :=
   rfl
@@ -360,13 +362,13 @@ spellings — the chain's `AlgebraicGeometry.Space.representedAssociatedModule` 
 theorem representedAssociatedModule_map_pullbackComp_inclusion (k : W ⟶ V)
     {T T' : BigFppfOver B S hS} (r : T ⟶ W) (ρ : T' ⟶ T) :
     (representedAssociatedModule B S hS T' (schemeSpace T').property).map
-          ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                 ((BigFppfOver.toScheme B S hS).map r)).hom.app
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) =
       (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-          ((Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
               (B.inclusion.map r.left)).hom.app
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
               ((BigFppfOver.toScheme B S hS).obj W).Modules))) :=
@@ -380,22 +382,22 @@ theorem representedAssociatedModulePullbackIso_comp_vertical (k : W ⟶ V)
     {T T' : BigFppfOver B S hS} (r : T ⟶ W) (ρ : T' ⟶ T) :
     (representedAssociatedModulePullbackIso B S hS ρ
             (relativelyRepresentable_yoneda_map B S hS ρ)
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
               (Scheme.Hom.relativeDifferentials
                 ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
         (representedAssociatedModule B S hS T' (schemeSpace T').property).map
-          ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                 ((BigFppfOver.toScheme B S hS).map r)).hom.app
             (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) =
       (representedAssociatedModulePullbackIso B S hS ρ
             (relativelyRepresentable_yoneda_map B S hS ρ)
-            ((Scheme.Modules.pullback (B.inclusion.map r.left)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
                 ((BigFppfOver.toScheme B S hS).obj W).Modules))).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-            ((Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
                 (B.inclusion.map r.left)).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
                 ((BigFppfOver.toScheme B S hS).obj W).Modules))) :=
@@ -420,14 +422,14 @@ theorem representedAssociatedModulePullbackIso_comp_chartPullback (q : Y ⟶ Bb)
           (chartPullbackDifferentialsAssociatedIso B S hS q w v k hw hv hsq r).hom ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Scheme.Hom.relativeDifferentials
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' (schemeSpace T').property).map
-            ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                   ((BigFppfOver.toScheme B S hS).map r)).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-              (Scheme.Modules.pullbackCongr hrr).hom.app
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))) =
       ((modulePullbackCompIso B S hS (schemeSpaceMap ρ) (schemeSpaceMap r)).hom.app
             ((modulePullback B S hS w).obj (sheafOfDifferentials B S hS q)) ≫
@@ -481,14 +483,14 @@ theorem chartCompositeDifferentialsAssociatedIso_hom_square_of_factorization (q 
           (chartCompositeDifferentialsAssociatedIso B S hS q w v k hw hv hsq r c hc).hom ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Scheme.Hom.relativeDifferentials
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' (schemeSpace T').property).map
-            ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                   ((BigFppfOver.toScheme B S hS).map r)).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-              (Scheme.Modules.pullbackCongr hrr).hom.app
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))) =
       ((modulePullbackCompIso B S hS (schemeSpaceMap ρ) c).hom.app
             (sheafOfDifferentials B S hS q) ≫
@@ -517,7 +519,7 @@ theorem representedAssociatedModule_map_square {T T' : BigFppfOver B S hS} (ρ :
       (representedAssociatedModulePullbackIso B S hS ρ
           (relativelyRepresentable_yoneda_map B S hS ρ) M).hom ≫
         (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ρ)).map β) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ρ)).map β) :=
   representedAssociatedModulePullbackIso_naturality B S hS ρ
     (relativelyRepresentable_yoneda_map B S hS ρ) β
 
@@ -531,21 +533,21 @@ theorem representedAssociatedModule_map_pullbackCotangentCompHom (k : W ⟶ V)
       (BigFppfOver.toScheme B S hS).map r')
     (hT' : IsAlgebraicSpace B S hS (yoneda.obj T')) :
     (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ρ)).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ρ)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom)) ≫
         (representedAssociatedModule B S hS T' hT').map
           (Stacks.Smooth.pullbackCotangentCompHom ((BigFppfOver.toScheme B S hS).map k)
             ((BigFppfOver.toScheme B S hS).map r) ((BigFppfOver.toScheme B S hS).map ρ)
             ((BigFppfOver.toScheme B S hS).map r') hrr) =
       (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                 ((BigFppfOver.toScheme B S hS).map r)).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-            (Scheme.Modules.pullbackCongr hrr).hom.app
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) ≫
         (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
             (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) :=
   (((representedAssociatedModule B S hS T' hT').map_comp _ _).symm.trans
       (congrArg (fun z => (representedAssociatedModule B S hS T' hT').map z)
@@ -570,11 +572,11 @@ theorem representedAssociatedModule_cotangentSheafIso_square (k : W ⟶ V)
     (hT' : IsAlgebraicSpace B S hS (yoneda.obj T')) :
     (modulePullback B S hS (representedSpaceMap B S hS ρ)).map
           ((representedAssociatedModule B S hS T hT).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom)) ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Stacks.Smooth.cotangentSheaf
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' hT').map
@@ -583,21 +585,21 @@ theorem representedAssociatedModule_cotangentSheafIso_square (k : W ⟶ V)
               ((BigFppfOver.toScheme B S hS).map r') hrr)) =
       ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Scheme.Hom.relativeDifferentials
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' hT').map
-            ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                   ((BigFppfOver.toScheme B S hS).map r)).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-              (Scheme.Modules.pullbackCongr hrr).hom.app
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))) ≫
         (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
             (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) :=
   CategoryTheory.square_comp
     (representedAssociatedModule_map_square B S hS ρ hT hT'
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
         (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom))
     (representedAssociatedModule_map_pullbackCotangentCompHom B S hS k r ρ r' hrr hT')
 
@@ -611,11 +613,11 @@ theorem representedAssociatedModule_cotangentSheafIso_square_schemeSpaceMap (k :
     (hT' : IsAlgebraicSpace B S hS (yoneda.obj T')) :
     (modulePullback B S hS (schemeSpaceMap ρ)).map
           ((representedAssociatedModule B S hS T hT).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom)) ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Stacks.Smooth.cotangentSheaf
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' hT').map
@@ -624,22 +626,22 @@ theorem representedAssociatedModule_cotangentSheafIso_square_schemeSpaceMap (k :
               ((BigFppfOver.toScheme B S hS).map r') hrr)) =
       ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Scheme.Hom.relativeDifferentials
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS T' hT').map
-            ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                   ((BigFppfOver.toScheme B S hS).map r)).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-              (Scheme.Modules.pullbackCongr hrr).hom.app
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))) ≫
         (representedAssociatedModule B S hS T' hT').map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
             (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) :=
   (CategoryTheory.eq_whisker
       (modulePullback_map_schemeSpaceMap B S hS ρ
         ((representedAssociatedModule B S hS T hT).map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
             (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom))
         rfl rfl) _).trans
     (representedAssociatedModule_cotangentSheafIso_square B S hS k r ρ r' hrr hT hT')
@@ -658,11 +660,11 @@ theorem representedAssociatedModule_cotangentSheafIso_square_chart (k : W ⟶ V)
           (schemeSpaceMap ρ : chartSpace B S hS Z A' ⟶ chartSpace B S hS Z A)).map
           ((representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
             (chartSpace B S hS Z A).property).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom)) ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Stacks.Smooth.cotangentSheaf
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A')
@@ -672,19 +674,19 @@ theorem representedAssociatedModule_cotangentSheafIso_square_chart (k : W ⟶ V)
               ((BigFppfOver.toScheme B S hS).map r') hrr)) =
       ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Scheme.Hom.relativeDifferentials
                     ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A')
             (chartSpace B S hS Z A').property).map
-            ((Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map ρ)
                   ((BigFppfOver.toScheme B S hS).map r)).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)) ≫
-              (Scheme.Modules.pullbackCongr hrr).hom.app
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr hrr).hom.app
                 (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k)))) ≫
         (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A')
             (chartSpace B S hS Z A').property).map
-          ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r')).map
             (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) :=
   representedAssociatedModule_cotangentSheafIso_square_schemeSpaceMap B S hS k r ρ r' hrr
     (chartSpace B S hS Z A).property (chartSpace B S hS Z A').property
@@ -708,7 +710,7 @@ theorem chartDifferentialsAssociatedCotangentIso_eq_represented (q : Y ⟶ Bb) (
           (chartToSpace B S hS Z A ≫ a) hc ≪≫
         (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
           (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).mapIso
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).mapIso
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k))) =
       chartDifferentialsAssociatedCotangentIso B S hS q a w v k hw hv hsq A r hc :=
   (chartDifferentialsAssociatedCotangentIso_eq B S hS q a w v k hw hv hsq A r hc).symm
@@ -728,7 +730,7 @@ theorem chartDifferentialsAssociatedCotangentIso_hom_represented (q : Y ⟶ Bb) 
             (chartToSpace B S hS Z A ≫ a) hc).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A)
               (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A)).property).map
-            ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).map
               (Scheme.Hom.cotangentSheafIso ((BigFppfOver.toScheme B S hS).map k)).hom) =
       (chartDifferentialsAssociatedCotangentIso B S hS q a w v k hw hv hsq A r hc).hom :=
   congrArg Iso.hom
@@ -770,7 +772,7 @@ theorem chartDifferentialsAssociatedCotangentIso_hom_square (q : Y ⟶ Bb) (a : 
           (chartDifferentialsAssociatedCotangentIso B S hS q a w v k hw hv hsq A r hc).hom ≫
         ((representedAssociatedModulePullbackIso B S hS ρ
                 (relativelyRepresentable_yoneda_map B S hS ρ)
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Stacks.Smooth.cotangentSheaf ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A')
               (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A')).property).map
@@ -830,7 +832,7 @@ theorem chartDifferentialsAssociatedCotangentIso_hom_square_of_chartMap (q : Y �
                 ((SmallEtale.toOver B S hS Z.obj).map f)
                 (relativelyRepresentable_yoneda_map B S hS
                   ((SmallEtale.toOver B S hS Z.obj).map f))
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
                   (Stacks.Smooth.cotangentSheaf ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
           (representedAssociatedModule B S hS ((SmallEtale.toOver B S hS Z.obj).obj A')
               (schemeSpace ((SmallEtale.toOver B S hS Z.obj).obj A')).property).map
@@ -868,3 +870,4 @@ theorem chartDifferentialsAssociatedCotangentIso_hom_square_of_chartMap (q : Y �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

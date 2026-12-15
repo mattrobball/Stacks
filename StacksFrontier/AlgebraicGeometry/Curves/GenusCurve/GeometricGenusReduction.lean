@@ -30,13 +30,15 @@ reduction `X_red` does.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of a reduced closed subscheme along a closed immersion -/
 
@@ -55,8 +57,8 @@ private alias genus_normalizationOverField_eq_isIso := genus_normalizationOverFi
 /-- The contribution of an irreducible component `C` of `X` to the geometric genus: the genus of
 the normalization of `C` with its reduced structure when `C` has dimension one, and zero
 otherwise. -/
-private abbrev contribution (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] (C : irreducibleComponents X) : ℕ :=
+private abbrev contribution (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (C : irreducibleComponents X) : ℕ :=
   if topologicalKrullDim (irreducibleComponentIdeal C).subscheme = 1 then
     genus (normalizationOverField k ((irreducibleComponentIdeal C).subschemeι ≫ p) ≫
       ((irreducibleComponentIdeal C).subschemeι ≫ p))
@@ -64,15 +66,15 @@ private abbrev contribution (k : Type u) [Field k] {X : Scheme.{u}}
 
 /-- A closed immersion matches the contribution of an irreducible component of its source with
 the contribution of the corresponding irreducible component of its target. -/
-private theorem contribution_image {k : Type u} [Field k] {A Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [IsProper p] (f : A ⟶ Y) [IsClosedImmersion f]
+private theorem contribution_image {k : Type u} [Field k] {A Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (f : A ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f]
     (D : irreducibleComponents A) (E : irreducibleComponents Y)
     (hE : f.base '' (D : Set A) = E) :
     contribution k (f ≫ p) D = contribution k p E := by
   obtain ⟨e, he⟩ := exists_subschemeIso_image_eq f
     ⟨D.val, isClosed_of_mem_irreducibleComponents _ D.property⟩
     ⟨E.val, isClosed_of_mem_irreducibleComponents _ E.property⟩ hE
-  have hd := IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph
+  have hd := IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph
   dsimp [contribution]
   rw [hd]
   split_ifs with h
@@ -102,8 +104,8 @@ private theorem componentsEquivOfHomeomorph_coe {A : Type u} {B : Type v} [Topol
 /-- The contributions of the irreducible components of the source and of the target of a
 surjective closed immersion have the same sum. -/
 private theorem sum_contribution_of_surjective_isClosedImmersion
-    {k : Type u} [Field k] {A Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [IsProper p] (f : A ⟶ Y) [IsClosedImmersion f] [Surjective f]
+    {k : Type u} [Field k] {A Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (f : A ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.Surjective f]
     [Fintype (irreducibleComponents A)] [Fintype (irreducibleComponents Y)] :
     ∑ D : irreducibleComponents A, contribution k (f ≫ p) D =
       ∑ E : irreducibleComponents Y, contribution k p E := by
@@ -117,11 +119,11 @@ private theorem sum_contribution_of_surjective_isClosedImmersion
 immersion whose underlying map is onto and `X` is proper over the field `k`, then `X'` and `X`
 have the same geometric genus over `k`. -/
 public theorem geometricGenus_eq_of_surjective_isClosedImmersion {k : Type u} [Field k]
-    {X' X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
-    (f : X' ⟶ X) [IsClosedImmersion f] [Surjective f] :
+    {X' X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
+    (f : X' ⟶ X) [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.Surjective f] :
     geometricGenus k (f ≫ g) = geometricGenus k g := by
   classical
-  let a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  let a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
   let p := pullback.snd g a
   let q := pullback.snd (f ≫ g) a
   let b := pullback.lift (pullback.fst (f ≫ g) a ≫ f) q
@@ -130,16 +132,16 @@ public theorem geometricGenus_eq_of_surjective_isClosedImmersion {k : Type u} [F
   have hpb : IsPullback (pullback.fst (f ≫ g) a) b f (pullback.fst g a) :=
     IsPullback.of_bot (v₂₁ := p) (v₂₂ := g) (by rw [hb]; exact IsPullback.of_hasPullback (f ≫ g) a)
       (pullback.lift_fst _ _ _).symm (IsPullback.of_hasPullback g a)
-  have : IsClosedImmersion b := MorphismProperty.of_isPullback hpb inferInstance
-  have : Surjective b := MorphismProperty.of_isPullback hpb inferInstance
-  have : IsNoetherian (pullback (C := Scheme.{u}) g a) := {}
-  have : IsNoetherian (pullback (C := Scheme.{u}) (f ≫ g) a) := {}
-  have : Finite (irreducibleComponents (pullback (C := Scheme.{u}) g a)) :=
-    finite_irreducibleComponents_of_isNoetherian.to_subtype
-  have : Finite (irreducibleComponents (pullback (C := Scheme.{u}) (f ≫ g) a)) :=
-    finite_irreducibleComponents_of_isNoetherian.to_subtype
-  let : Fintype (irreducibleComponents (pullback (C := Scheme.{u}) g a)) := Fintype.ofFinite _
-  let : Fintype (irreducibleComponents (pullback (C := Scheme.{u}) (f ≫ g) a)) :=
+  have : AlgebraicGeometry.IsClosedImmersion b := MorphismProperty.of_isPullback hpb inferInstance
+  have : AlgebraicGeometry.Surjective b := MorphismProperty.of_isPullback hpb inferInstance
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a) := {}
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g) a) := {}
+  have : Finite (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) :=
+    AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian.to_subtype
+  have : Finite (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g) a)) :=
+    AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian.to_subtype
+  let : Fintype (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g a)) := Fintype.ofFinite _
+  let : Fintype (irreducibleComponents (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) (f ≫ g) a)) :=
     Fintype.ofFinite _
   have H := sum_contribution_of_surjective_isClosedImmersion p b
   simp only [hb] at H
@@ -151,12 +153,13 @@ passing to the reduction.
 
 This is clause (1) of [Stacks, Tag 0CE2], which is stated there for `X` of dimension at most
 one. -/
-public theorem geometricGenus_reduction {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] :
-    geometricGenus k g = geometricGenus k (X.reductionι ≫ g) := by
-  have : Surjective X.reductionι := ⟨X.surjective_reductionι⟩
-  exact (geometricGenus_eq_of_surjective_isClosedImmersion g X.reductionι).symm
+public theorem geometricGenus_reduction {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] :
+    geometricGenus k g = geometricGenus k ((AlgebraicGeometry.Scheme.reductionι X) ≫ g) := by
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.reductionι X) := ⟨(AlgebraicGeometry.Scheme.surjective_reductionι X)⟩
+  exact (geometricGenus_eq_of_surjective_isClosedImmersion g (AlgebraicGeometry.Scheme.reductionι X)).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

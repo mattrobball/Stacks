@@ -139,9 +139,10 @@ the target to the module of the source while that isomorphism goes the other way
 * [Stacks Project, Tag 0DNF](https://stacks.math.columbia.edu/tag/0DNF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -156,6 +157,7 @@ theorem Limits.cokernel_π_arrow_eqToHom {C : Type*} [Category* C] [Abelian C] {
   subst e; simp
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₀ : Type*} {D₁ : Type*} {D₂ : Type*}
   [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
@@ -185,7 +187,7 @@ conjugated subobject, which is an epimorphism, and those composites agree by the
 `𝟭 ≅ L`. -/
 theorem conjSubobjectCokernelIso_id {P : C ⥤ D₁} {L : D₁ ⥤ D₁} [L.PreservesEpimorphisms]
     (γ : 𝟭 D₁ ≅ L) (e : P ≅ P ⋙ L)
-    (hfac : e = (rightUnitor P).symm ≪≫ isoWhiskerLeft P γ) {M : C}
+    (hfac : e = (Functor.rightUnitor P).symm ≪≫ Functor.isoWhiskerLeft P γ) {M : C}
     (K : Subobject (P.obj M)) :
     (conjSubobjectCokernelIso e K).hom =
       eqToHom (congrArg (fun J : Subobject (P.obj M) => Limits.cokernel J.arrow)
@@ -194,7 +196,7 @@ theorem conjSubobjectCokernelIso_id {P : C ⥤ D₁} {L : D₁ ⥤ D₁} [L.Pres
   refine conjSubobjectCokernelIso_hom_eq_eqToHom_comp e K (conjSubobject_id γ e hfac K) _ ?_
   subst hfac
   simp only [conjQuotientProjection, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, rightUnitor_inv_app, Category.id_comp]
+    Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.rightUnitor_inv_app, Category.id_comp]
   exact γ.hom.naturality (Limits.cokernel.π K.arrow)
 
 /-- **The composition law for the comparison of a conjugated quotient with the image of the
@@ -209,8 +211,8 @@ theorem conjSubobjectCokernelIso_comp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P
     {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂} [L₁.PreservesEpimorphisms]
     [L₂.PreservesEpimorphisms] [L.PreservesEpimorphisms]
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L) (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm)
+    (hfac : c = (c₂ ≪≫ Functor.isoWhiskerRight c₁ L₂ ≪≫ Functor.associator P₀ L₁ L₂) ≪≫
+      (Functor.isoWhiskerLeft P₀ τ).symm)
     {M : C} (K : Subobject (P₀.obj M)) :
     (conjSubobjectCokernelIso c K).hom =
       eqToHom (congrArg (fun J : Subobject (P₂.obj M) => Limits.cokernel J.arrow)
@@ -223,8 +225,8 @@ theorem conjSubobjectCokernelIso_comp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P
   rw [← Category.assoc, cokernel_π_comp_conjSubobjectCokernelIso_hom c₂ (conjSubobject c₁ K)]
   subst hfac
   simp only [conjQuotientProjection, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    isoWhiskerRight_hom, whiskerRight_app, isoWhiskerLeft_inv, whiskerLeft_app,
-    associator_hom_app, Category.id_comp, Category.assoc]
+    Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.isoWhiskerLeft_inv, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Category.id_comp, Category.assoc]
   rw [← Functor.map_comp_assoc, cokernel_π_comp_conjSubobjectCokernelIso_hom c₁ K]
   simp only [conjQuotientProjection, Functor.map_comp, Category.assoc]
   have hnat := τ.inv.naturality (Limits.cokernel.π K.arrow)
@@ -236,10 +238,11 @@ end Functor
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The standing data of Stacks 08KB underlying the standing data of Stacks 09TR.**  A
 quotient situation records a finitely presented morphism `f : X ⟶ B` of algebraic spaces
@@ -400,3 +403,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

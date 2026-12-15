@@ -5,7 +5,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Equi
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.BlowupEtaleLocal
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Thickenings.SchemeChartLift
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -37,13 +39,13 @@ local on the target (`AlgebraicGeometry.Space.C1573.isBlowupAlong_of_isBlowupAlo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
@@ -85,7 +87,7 @@ theorem C1573.exists_isBlowupAlong_comp_of_rationalMap (X : AlgebraicSpaces B S 
     (τ : yoneda.obj T₀ ⟶ X.obj) (pT : TV ⟶ T₀) (tV : TV ⟶ V)
     (hsq : IsPullback (yoneda.map pT) (yoneda.map tV) τ φ)
     (c : (BigFppfOver.toScheme B S hS).obj TV ⟶
-      pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
+      Limits.pullback (terminal.from ((BigFppfOver.toScheme B S hS).obj V))
         (terminal.from (projectiveSpaceAtUniverse.{u} m)))
     [_root_.AlgebraicGeometry.IsClosedImmersion c]
     (hct : c ≫ pullback.fst _ _ = (BigFppfOver.toScheme B S hS).map tV)
@@ -150,3 +152,4 @@ theorem C1573.exists_isBlowupAlong_comp_of_rationalMap (X : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

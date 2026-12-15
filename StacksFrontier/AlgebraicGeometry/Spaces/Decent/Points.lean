@@ -40,17 +40,19 @@ sense of Stacks 004X, `T0Space` together with `QuasiSober` by
 * [Stacks Project, Tag 03K3](https://stacks.math.columbia.edu/tag/03K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03K3.** The point space of an algebraic space over `S` all of whose points have
 finite fibres in every étale chart by an affine scheme — in particular, of a decent algebraic
@@ -83,3 +85,4 @@ theorem t0Space_points_of_hasFiniteChartFibers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

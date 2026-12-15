@@ -53,9 +53,10 @@ modules.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -123,7 +124,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_unit_app
         S.derivedSheafHomExactSupport.map
           ((modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app M) =
       DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).unit.app M) ≫
         S.derivedSheafHomExactSupportComparison.app
           (((modulePushforward S.i).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
@@ -142,7 +143,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app
       (modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app
           ((S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app K) :=
   Stacks.DerivedFunctor.derivedAdjunction_counit_app _ _ _ _ K
@@ -150,3 +151,4 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

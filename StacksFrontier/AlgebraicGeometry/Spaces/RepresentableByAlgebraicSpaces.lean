@@ -71,15 +71,17 @@ here rather than restated.
 * [Stacks Project, Tag 02YS](https://stacks.math.columbia.edu/tag/02YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A strengthening of **Stacks 05LA**: the relative diagonal of a transformation of presheaves
 on the big fppf site of `S` which is representable by algebraic spaces is representable **by
@@ -103,7 +105,7 @@ theorem relativelyRepresentable_pullback_diagonal_of_isRepresentableByAlgebraicS
   classical
   let _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  rw [yoneda_relativelyRepresentable_iff_pullback_representable]
+  rw [CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable]
   intro U ξ₀
   set ξ : yoneda.obj U ⟶ pullback a a := yonedaEquiv.symm ξ₀
   set α : yoneda.obj U ⟶ F := ξ ≫ pullback.fst a a with hα
@@ -160,7 +162,7 @@ theorem relativelyRepresentable_pullback_diagonal_of_isRepresentableByAlgebraicS
 
 /-- If `w` and `f` are in the presheaf property attached to a composition-stable scheme property,
 so is the composite of `w` with the base change of `f` along `a`. -/
-private theorem presheaf_comp_pullback_snd {Q : MorphismProperty Scheme.{u}}
+private theorem presheaf_comp_pullback_snd {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hQ : Q.IsStableUnderComposition) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     {U W : BigFppfOver B S hS} (f : yoneda.obj U ⟶ G) (w : yoneda.obj W ⟶ pullback f a)
     (hw : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf w)
@@ -221,3 +223,4 @@ theorem isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

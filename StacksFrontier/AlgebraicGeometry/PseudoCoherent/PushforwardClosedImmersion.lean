@@ -83,11 +83,13 @@ same declaration.
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ w₃ v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -138,6 +140,7 @@ public def mapDerivedCategoryCongr
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -147,11 +150,11 @@ attribute [local instance] HasDerivedCategory.standard
 `f` and then along `g` is pushing it forward along `f ≫ g`, as functors on derived categories.
 Closedness of the immersions is what makes the three pushforwards exact, hence available on
 derived categories at all. -/
-public def mapDerivedCategoryPushforwardComp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsClosedImmersion f] [IsClosedImmersion g] :
-    (pushforward f).mapDerivedCategory ⋙ (pushforward g).mapDerivedCategory ≅
-      (pushforward (f ≫ g)).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (pushforwardComp f g)
+public def mapDerivedCategoryPushforwardComp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.IsClosedImmersion g] :
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).mapDerivedCategory ⋙ (AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward (f ≫ g)).mapDerivedCategory :=
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g)
 
 /-- For closed immersions `i : X ⟶ Y` and `k : Y ⟶ Z` of schemes, the local condition of
 Stacks 09UI for the composite `i ≫ k` holds for `E` and `m` if and only if the iterated
@@ -161,13 +164,13 @@ sheaf-level sense of Stacks 08CB.
 This is the form in which the proof of Stacks 09VC consumes the local condition: it factors a
 single closed immersion into an affine space over the base through an intermediate affine
 space. -/
-public theorem isPseudoCoherentFromAfterPushforward_comp_iff {X Y Z : Scheme.{u}} (i : X ⟶ Y)
-    (k : Y ⟶ Z) [IsClosedImmersion i] [IsClosedImmersion k] (E : DerivedCategory X.Modules)
+public theorem isPseudoCoherentFromAfterPushforward_comp_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
+    (k : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion k] (E : DerivedCategory X.Modules)
     (m : ℤ) :
     IsPseudoCoherentFromAfterPushforward (i ≫ k) E m ↔
       RingedSpace.IsPseudoCoherentFrom (X := Z.toRingedSpace)
-        ((pushforward k).mapDerivedCategory.obj
-          ((pushforward i).mapDerivedCategory.obj E)) m := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.obj E)) m := by
   rw [isPseudoCoherentFromAfterPushforward_iff]
   exact ⟨fun h => h.of_iso ((mapDerivedCategoryPushforwardComp i k).app E).symm,
     fun h => h.of_iso ((mapDerivedCategoryPushforwardComp i k).app E)⟩
@@ -205,21 +208,21 @@ and `l` of their targets into a common affine space over `S`, over `S`, with `i 
 Transporting along `k` and back along `l`, and identifying `(i ≫ k)_*E` with `(j ≫ l)_*E`, carries
 the hypothesis on `i` to the conclusion on `j`. -/
 public theorem isPseudoCoherentFrom_some_iff_forall_of_transport
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ)
-    (transport : ∀ {ι κ : Type u} (p : AffineSpace ι S ⟶ AffineSpace κ S) [IsClosedImmersion p],
-      p ≫ (AffineSpace.over κ S).hom = (AffineSpace.over ι S).hom →
-      ∀ A : DerivedCategory (AffineSpace ι S).Modules,
-        RingedSpace.IsPseudoCoherentFrom (X := (AffineSpace ι S).toRingedSpace) A m ↔
-          RingedSpace.IsPseudoCoherentFrom (X := (AffineSpace κ S).toRingedSpace)
-            ((pushforward p).mapDerivedCategory.obj A) m) :
-    (∃ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
+    (transport : ∀ {ι κ : Type u} (p : AlgebraicGeometry.AffineSpace ι S ⟶ AlgebraicGeometry.AffineSpace κ S) [AlgebraicGeometry.IsClosedImmersion p],
+      p ≫ (AlgebraicGeometry.AffineSpace.over κ S).hom = (AlgebraicGeometry.AffineSpace.over ι S).hom →
+      ∀ A : DerivedCategory (AlgebraicGeometry.AffineSpace ι S).Modules,
+        RingedSpace.IsPseudoCoherentFrom (X := (AlgebraicGeometry.AffineSpace ι S).toRingedSpace) A m ↔
+          RingedSpace.IsPseudoCoherentFrom (X := (AlgebraicGeometry.AffineSpace κ S).toRingedSpace)
+            ((AlgebraicGeometry.Scheme.Modules.pushforward p).mapDerivedCategory.obj A) m) :
+    (∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f ∧
           IsPseudoCoherentFromAfterPushforward i E m) ↔
-      (∀ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-        IsClosedImmersion i →
-          i ≫ (AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
+      (∀ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+        AlgebraicGeometry.IsClosedImmersion i →
+          i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) S).hom = f →
             IsPseudoCoherentFromAfterPushforward i E m) := by
   refine ⟨?_, exists_isPseudoCoherentFromAfterPushforward_of_forall f E m⟩
   rintro ⟨n, i, hi, hiover, hPi⟩ n' j hj hjover
@@ -234,10 +237,11 @@ public theorem isPseudoCoherentFrom_some_iff_forall_of_transport
   rw [transport k hko] at hPi
   have h₁ := (isPseudoCoherentFromAfterPushforward_comp_iff i k E m).2 hPi
   rw [isPseudoCoherentFromAfterPushforward_iff] at h₁
-  have h₂ := h₁.of_iso ((Functor.mapDerivedCategoryCongr (pushforwardCongr hkl)).app E)
+  have h₂ := h₁.of_iso ((CategoryTheory.Functor.mapDerivedCategoryCongr (AlgebraicGeometry.Scheme.Modules.pushforwardCongr hkl)).app E)
   exact (transport l hlo _).2 ((isPseudoCoherentFromAfterPushforward_comp_iff j l E m).1
     ((isPseudoCoherentFromAfterPushforward_iff _ _ _).2 h₂))
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

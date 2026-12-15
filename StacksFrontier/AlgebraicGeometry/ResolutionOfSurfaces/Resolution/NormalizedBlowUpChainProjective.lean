@@ -27,34 +27,36 @@ ups)").
   normal local domain of dimension two has an H-projective resolution of singularities.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every stage of a chain of normalized blowups over an affine Nagata scheme is Nagata, and
 H-projective over the base.** -/
-theorem NormalizedBlowUpChain.isNagataScheme_and_isProjectiveMorphism {Y : Scheme.{u}}
-    [IsAffine Y] (hNagata : IsNagataScheme Y)
+theorem NormalizedBlowUpChain.isNagataScheme_and_isProjectiveMorphism {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] (hNagata : IsNagataScheme Y)
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
     IsNagataScheme X ∧ IsProjectiveMorphism f := by
   have hM := Stacks.Ample.isAmple_unitModule_of_isAffine Y
   induction hchain with
   | normalization hproper =>
-    have : IsFinite (Scheme.normalization Y hY) := Scheme.isFinite_normalization hNagata hY
+    have : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) := Scheme.isFinite_normalization hNagata hY
     exact ⟨isNagataScheme_of_locallyOfFiniteType (Scheme.normalization Y hY) hNagata,
       isProjectiveMorphism_of_isFinite _ _ hM⟩
   | blowUp prev hX x hx hproper ih =>
     obtain ⟨hNagataX, hP⟩ := ih
-    have : IsLocallyNoetherian _ :=
+    have : AlgebraicGeometry.IsLocallyNoetherian _ :=
       ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme _).mp hNagataX).1
     obtain ⟨L, hLinv, hLample⟩ := exists_isAmple_of_isProjectiveMorphism _ _ hM hP
     have := hLinv
-    set I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds _)
+    set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds _)
     have hblow : IsProjectiveMorphism (blowUpToBase I) :=
       isProjectiveMorphism_of_isQuasiProjective _ L hLample
         (Stacks.Blowup.isQuasiProjective_blowUpToBase I (isFiniteType_of_isLocallyNoetherian I))
@@ -63,17 +65,17 @@ theorem NormalizedBlowUpChain.isNagataScheme_and_isProjectiveMorphism {Y : Schem
     have hNagataBlow : IsNagataScheme (AlgebraicGeometry.blowUp I) :=
       isNagataScheme_of_locallyOfFiniteType (blowUpToBase I) hNagataX
     have hfin := Stacks.Blowup.finite_irreducibleComponents_blowUp I hX
-    have : IsFinite (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) :=
+    have : AlgebraicGeometry.IsFinite (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) :=
       Scheme.isFinite_normalization hNagataBlow hfin
     exact ⟨isNagataScheme_of_locallyOfFiniteType
         (Scheme.normalization (AlgebraicGeometry.blowUp I) hfin) hNagataBlow,
       ((isProjectiveMorphism_of_isFinite _ N hNample).comp hblow).comp hP⟩
 
 /-- **A chain of normalized blowups over an affine Nagata scheme is H-projective.** -/
-theorem NormalizedBlowUpChain.isProjectiveMorphism {Y : Scheme.{u}} [IsAffine Y]
+theorem NormalizedBlowUpChain.isProjectiveMorphism {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (hNagata : IsNagataScheme Y)
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
     IsProjectiveMorphism f :=
   (hchain.isNagataScheme_and_isProjectiveMorphism hNagata).2
 
@@ -85,10 +87,10 @@ H-projective by `AlgebraicGeometry.NormalizedBlowUpChain.isProjectiveMorphism`. 
 theorem exists_isResolution_isProjectiveMorphism_of_isExcellent
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hexc : IsExcellent A) (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f ∧ IsProjectiveMorphism f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f ∧ IsProjectiveMorphism f := by
   obtain ⟨hY, X, f, hchain, hreg⟩ :=
     hasResolutionByNormalizedBlowUps_of_isExcellent_of_ringKrullDim_eq_two A hexc hdim
-  have hd : topologicalKrullDim (Spec (.of A)) = 2 := by
+  have hd : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 := by
     rw [← hdim]
     exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A
   exact ⟨X, f, ⟨isModification_of_normalizedBlowUpChain hd hchain, hreg⟩,
@@ -98,3 +100,4 @@ theorem exists_isResolution_isProjectiveMorphism_of_isExcellent
 end AlgebraicGeometry
 
 end
+end Stacks

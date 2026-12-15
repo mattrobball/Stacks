@@ -36,6 +36,7 @@ spaces-étale sites is quasi-coherent.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,9 +46,10 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,7 +57,7 @@ open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.CategoryTheory.Hypercove
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Pullback of modules along a morphism of algebraic spaces preserves quasi-coherence on the
 spaces-étale sites** (Stacks 03DO): the morphism of ringed topoi `spacesEtaleRingedToposHom f`
@@ -64,10 +66,10 @@ theorem isQuasicoherentOnSite_spacesEtaleRingedToposHom_pullbackModules_obj
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS Y).O))
-    (hF : F.IsQuasicoherentOnSite) :
-    ((spacesEtaleRingedToposHom f).toModulesHom.pullbackModules.obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleRingedToposHom f).toModulesHom.pullbackModules.obj F)) := by
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) (spacesBaseChange B S hS f).functor :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal _
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal _
       (SpacesEtale.isTerminal_idObj B S hS Y)
       (isTerminal_spacesBaseChange_idObj B S hS f)
   have : HasFiniteLimits (SpacesEtale B S hS Y) := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -139,7 +141,7 @@ theorem isHypercovering_isFlatMorphismProperty_of_isHypercoveringAugmentation
     (U : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
     (hU : IsHypercoveringAugmentation
       (bigFppfSpaceSiteOfSchemeSite B S hS).pretopologyBigFppfPretopology U.left U.hom) :
-    (isFlatMorphismProperty (B := B) (S := S) (hS := hS)).IsHypercovering U :=
+    (CategoryTheory.MorphismProperty.IsHypercovering (isFlatMorphismProperty (B := B) (S := S) (hS := hS)) U) :=
   { map_zero := isFlat_of_singleton_mem_pretopology _ hU.1
     map_one := isFlat_of_singleton_mem_pretopology _ hU.2.1
     matching := fun n hn => isFlat_of_singleton_mem_pretopology _ (hU.2.2 n hn) }
@@ -151,7 +153,7 @@ theorem isFlat_δ_of_isHypercoveringAugmentation
       (bigFppfSpaceSiteOfSchemeSite B S hS).pretopologyBigFppfPretopology U.left U.hom)
     (k : ℕ) (i : Fin (k + 2)) :
     IsFlat B S hS (U.left.δ i).hom :=
-  MorphismProperty.IsHypercovering.face_mem _
+  CategoryTheory.MorphismProperty.IsHypercovering.face_mem _
     (isHypercovering_isFlatMorphismProperty_of_isHypercoveringAugmentation U hU) k i
 
 /-- **The last vertex of an fppf hypercovering is flat** (Stacks 0DER): `U_k ⟶ U_0` is a
@@ -181,3 +183,5 @@ theorem spacesEtaleVertexQuasicoherent : SpacesEtaleVertexQuasicoherent B S hS :
       (isFlat_left_map_const_last_of_isHypercoveringAugmentation U hU k) K₀ hK₀
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

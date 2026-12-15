@@ -95,13 +95,15 @@ The factorization of `α` is the abelian one, `Abelian.factorThruImage` followed
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 universe uA vA uA' vA'
 
@@ -143,9 +145,9 @@ theorem isIso_app_of_shortExact_of_mono (Φ Ψ : A ⥤ A') [Φ.Additive] [Ψ.Add
     { exact := (T.map Φ).exact_of_g_is_cokernel hcok
       mono_f := hmono
       epi_g := Limits.epi_of_isColimit_cofork hcok }
-  have : IsIso (mapNatTrans T η).τ₂ := h₂
-  have : IsIso (mapNatTrans T η).τ₃ := h₃
-  exact isIso₁_of_shortExact_of_isIso₂₃ (mapNatTrans T η) hΦ hΨ
+  have : IsIso (CategoryTheory.ShortComplex.mapNatTrans T η).τ₂ := h₂
+  have : IsIso (CategoryTheory.ShortComplex.mapNatTrans T η).τ₃ := h₃
+  exact isIso₁_of_shortExact_of_isIso₂₃ (CategoryTheory.ShortComplex.mapNatTrans T η) hΦ hΨ
 
 end CategoryTheory.ShortComplex
 
@@ -153,7 +155,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **The kernel clause of Stacks 0764 part (2), for presheaves of modules, over monomorphy of
@@ -185,7 +187,7 @@ theorem hasFlatBaseChangeProperty_kernel_of_mono
     hasFlatBaseChangeProperty_cokernel B E h S hS p hp τ hτ α hF hG
   have hI : HasFlatBaseChangeProperty B E h S hS p hp τ hτ (Abelian.image α) :=
     fun {_ _} φ hflat =>
-      ShortComplex.isIso_app_of_shortExact_of_mono
+      CategoryTheory.ShortComplex.isIso_app_of_shortExact_of_mono
         (flatBaseChangeComparisonSource B E h S hS p hp τ hτ φ)
         (restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp τ hτ _)
         (restrictModulePullbackComparisonNatTrans B E h S hS p hp τ hτ φ)
@@ -196,7 +198,7 @@ theorem hasFlatBaseChangeProperty_kernel_of_mono
   have hK : HasFlatBaseChangeProperty B E h S hS p hp τ hτ
       (kernel (Abelian.factorThruImage α)) :=
     fun {_ _} φ hflat =>
-      ShortComplex.isIso_app_of_shortExact_of_mono
+      CategoryTheory.ShortComplex.isIso_app_of_shortExact_of_mono
         (flatBaseChangeComparisonSource B E h S hS p hp τ hτ φ)
         (restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp τ hτ _)
         (restrictModulePullbackComparisonNatTrans B E h S hS p hp τ hτ φ)
@@ -211,3 +213,4 @@ theorem hasFlatBaseChangeProperty_kernel_of_mono
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

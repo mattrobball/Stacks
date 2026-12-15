@@ -79,20 +79,22 @@ above; the spectral sequence of Stacks 079Z is not.
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.BiggerSiteModules Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
   (τ : GrothendieckTopology B.Schemes) (P : ObjectProperty X)
 
@@ -276,7 +278,7 @@ def subsiteModuleCohomologyIso
       haveI := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{v, w, t}
         (J := subsiteTopology B S hS p τ P)
       ∀ I : SheafOfModules.{max v w t} O, Injective I → ∀ (n : ℕ)
-      (a : Ext (SheafOfModules.unit (subsiteRing.{u, v, w, t} B S hS p τ P O))
+      (a : Abelian.Ext (SheafOfModules.unit (subsiteRing.{u, v, w, t} B S hS p τ P O))
         ((subsiteModuleRestriction.{u, v, w, t} B S hS p τ P O).obj I) (n + 1)), a = 0)
     (q : ℕ) :
     subsiteModuleRestriction.{u, v, w, t} B S hS p τ P O ⋙
@@ -290,3 +292,4 @@ end Modules
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -56,13 +56,15 @@ as `AlgebraicGeometry.Space.properKernelPairCoequalizers_holds`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Canonical
 
@@ -146,7 +148,7 @@ def canonicalIsoFibreDatum :
   refine Descent.DescentData.isoMk (fun _ => canonicalComponentIso f V) (fun i j => ?_)
   cases i
   cases j
-  have hc := FamilyTransport.gluing_comm (canonicalDatum f V).transport (fibreDatum f V).transport
+  have hc := CategoryTheory.FamilyTransport.gluing_comm (canonicalDatum f V).transport (fibreDatum f V).transport
     (fun _ => (Over.map f.hom).map (canonicalComponentIso f V).hom)
     (fun _ => Descent.structureMap_naturality _ _)
     (fun {i j Z} v y => by cases i; cases j; exact canonicalComponentIso_move f V v y)
@@ -209,3 +211,4 @@ theorem properKernelPairCoequalizers_holds : ProperKernelPairCoequalizers B S hS
     (etaleSpaceDescentEffectiveOfSheafDescent B S hS)
 
 end AlgebraicGeometry.Space
+end Stacks

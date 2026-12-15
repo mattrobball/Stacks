@@ -30,7 +30,8 @@ its image under the quotient functor is a coequalizer of `C`-algebras.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -326,3 +327,4 @@ public lemma exists_coequalizer_with_quotient
 end Coequalizer
 
 end Crystalline
+end Stacks

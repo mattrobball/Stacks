@@ -65,14 +65,15 @@ route has to supply.
 * [Stacks Project, Tag 09LJ](https://stacks.math.columbia.edu/tag/09LJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DGCategory
 
 universe v' u' v r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R]
 
@@ -134,3 +135,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

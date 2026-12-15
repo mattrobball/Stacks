@@ -69,13 +69,15 @@ chosen geometric point over a point of the chart would not suffice.
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m r u₁ v₁
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finitely many generating sections from a finite presentation -/
 
@@ -225,7 +227,7 @@ end Generic
 
 /-! ### Vanishing of a sheaf near a geometric point with vanishing stalk -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 attribute [local instance] pointTopology
@@ -369,3 +371,4 @@ theorem isClosed_supportOfSheaf_of_isFiniteTypeOnSite (hX : IsAlgebraicSpace B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

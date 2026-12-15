@@ -88,13 +88,15 @@ Stacks 0F51, and finally lifted to sheaves of `Λ`-modules.
 * [Stacks Project, Tag 05T2](https://stacks.math.columbia.edu/tag/05T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The proper-support identification of a square -/
 
@@ -104,9 +106,9 @@ variable (B : BigEtaleSite.{u})
 
 /-- Stacks 0F50 for a composite presented by an arbitrary arrow `h` with `a ≫ b = h`. -/
 def properSupportFactoredCompIso {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z) (h : X ⟶ Z)
-    (hab : a ≫ b = h) [LocallyOfFiniteType (B.inclusion.map a)]
-    [LocallyOfFiniteType (B.inclusion.map b)] [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map a)] [IsSeparated (B.inclusion.map b)] :
+    (hab : a ≫ b = h) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map a)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map a)] [AlgebraicGeometry.IsSeparated (B.inclusion.map b)] :
     properSupportFunctor.{u, v} B a ⋙ properSupportFunctor.{u, v} B b ≅
       properSupportFunctor.{u, v} B h :=
   (properSupportFunctor_compIso.{u, v} B a b).val ≪≫ eqToIso (by subst hab; rfl)
@@ -116,12 +118,12 @@ arrows. -/
 lemma properSupportFactoredCompIso_assoc {X Y Z T : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z)
     (c : Z ⟶ T) (ab : X ⟶ Z) (bc : Y ⟶ T) (h : X ⟶ T) (hab : a ≫ b = ab) (hbc : b ≫ c = bc)
     (h₁ : ab ≫ c = h) (h₂ : a ≫ bc = h)
-    [LocallyOfFiniteType (B.inclusion.map a)] [LocallyOfFiniteType (B.inclusion.map b)]
-    [LocallyOfFiniteType (B.inclusion.map c)] [LocallyOfFiniteType (B.inclusion.map ab)]
-    [LocallyOfFiniteType (B.inclusion.map bc)] [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map a)] [IsSeparated (B.inclusion.map b)]
-    [IsSeparated (B.inclusion.map c)] [IsSeparated (B.inclusion.map ab)]
-    [IsSeparated (B.inclusion.map bc)] (A) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map a)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map c)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map ab)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map bc)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map a)] [AlgebraicGeometry.IsSeparated (B.inclusion.map b)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map c)] [AlgebraicGeometry.IsSeparated (B.inclusion.map ab)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map bc)] (A) :
     (properSupportFunctor.{u, v} B c).map
         ((properSupportFactoredCompIso.{u, v} B a b ab hab).hom.app A) ≫
       (properSupportFactoredCompIso.{u, v} B ab c h h₁).hom.app A =
@@ -146,11 +148,11 @@ variable {X' X Y' Y : B.Scheme}
 proper-support direct images, read through an arbitrary diagonal `h`. -/
 def properSupportSquareIso (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (l : Y' ⟶ Y) (h : X' ⟶ Y)
     (hk : k ≫ f = h) (hl : f' ≫ l = h)
-    [LocallyOfFiniteType (B.inclusion.map k)] [LocallyOfFiniteType (B.inclusion.map f')]
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map k)] [IsSeparated (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map l)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] :
     properSupportFunctor.{u, v} B f' ⋙ properSupportFunctor.{u, v} B l ≅
       properSupportFunctor.{u, v} B k ⋙ properSupportFunctor.{u, v} B f :=
   properSupportFactoredCompIso.{u, v} B f' l h hl ≪≫
@@ -167,18 +169,18 @@ lemma properSupportSquareIso_vertical_paste (k : X' ⟶ X) (f' : X' ⟶ Y') (f :
     (h₁ : X' ⟶ Y) (h₂ : Y' ⟶ Z) (h : X' ⟶ Z)
     (hp' : f' ≫ g' = p') (hp : f ≫ g = p) (hk₁ : k ≫ f = h₁) (hl₁ : f' ≫ l = h₁)
     (hl₂ : l ≫ g = h₂) (hm₂ : g' ≫ m = h₂) (hk : k ≫ p = h) (hm : p' ≫ m = h)
-    [LocallyOfFiniteType (B.inclusion.map k)] [LocallyOfFiniteType (B.inclusion.map f')]
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map g')] [LocallyOfFiniteType (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map m)] [LocallyOfFiniteType (B.inclusion.map p')]
-    [LocallyOfFiniteType (B.inclusion.map p)] [LocallyOfFiniteType (B.inclusion.map h₁)]
-    [LocallyOfFiniteType (B.inclusion.map h₂)] [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map k)] [IsSeparated (B.inclusion.map f')]
-    [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map g')] [IsSeparated (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map m)] [IsSeparated (B.inclusion.map p')]
-    [IsSeparated (B.inclusion.map p)] [IsSeparated (B.inclusion.map h₁)]
-    [IsSeparated (B.inclusion.map h₂)] (A) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map p')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map p)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h₁)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h₂)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g')] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.IsSeparated (B.inclusion.map p')]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map p)] [AlgebraicGeometry.IsSeparated (B.inclusion.map h₁)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map h₂)] (A) :
     (properSupportFunctor.{u, v} B m).map
         ((properSupportFactoredCompIso.{u, v} B f' g' p' hp').hom.app A) ≫
       (properSupportSquareIso.{u, v} B k p' p m h hk hm).hom.app A =
@@ -221,17 +223,17 @@ variable (B : BigEtaleSite.{u})
 
 /-- A composite of proper morphisms of a big étale site is proper. -/
 instance isProper_inclusion_map_comp {X Y Z : B.Scheme} {a : X ⟶ Y} {b : Y ⟶ Z}
-    [IsProper (B.inclusion.map a)] [IsProper (B.inclusion.map b)] :
-    IsProper (B.inclusion.map (a ≫ b)) := by
-  change IsProper (B.inclusion.map a ≫ B.inclusion.map b)
+    [AlgebraicGeometry.IsProper (B.inclusion.map a)] [AlgebraicGeometry.IsProper (B.inclusion.map b)] :
+    AlgebraicGeometry.IsProper (B.inclusion.map (a ≫ b)) := by
+  change AlgebraicGeometry.IsProper (B.inclusion.map a ≫ B.inclusion.map b)
   infer_instance
 
 /-- The characterizing square of Stacks 0F50: the comparison of proper-support direct images,
 followed by the inclusion into the direct image along the composite, is the iterated inclusion
 followed by the comparison of direct images. -/
 lemma properSupportFactoredCompIso_hom_app_arrow {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z)
-    [LocallyOfFiniteType (B.inclusion.map a)] [LocallyOfFiniteType (B.inclusion.map b)]
-    [IsSeparated (B.inclusion.map a)] [IsSeparated (B.inclusion.map b)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map a)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map a)] [AlgebraicGeometry.IsSeparated (B.inclusion.map b)]
     (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
     (properSupportFactoredCompIso.{u, v} B a b (a ≫ b) rfl).hom.app A ≫
         (fShriekSubsheaf B (a ≫ b) A).val.arrow =
@@ -252,11 +254,11 @@ abelian étale sheaves: `l_! f'_* = l_! f'_! = (f' ≫ l)_! = (k ≫ f)_! = f_! 
 Stacks 0F51 and Stacks 0F50 on the proper-support model of `f_!`, which Stacks 0F6N identifies
 with the direct image with compact support `fShriekFunctor` used for `k_!` and `l_!`. -/
 def pushforwardFShriekSquareIso (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (l : Y' ⟶ Y)
-    (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)] :
+    (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)] :
     etalePushforward.{u, u + 1} B f' ⋙ fShriekFunctor.{u, u} B l ≅
       fShriekFunctor.{u, u} B k ⋙ etalePushforward.{u, u + 1} B f :=
   Stacks.DerivedBaseChange.squareIsoTransport (properSupportIsoPushforward.{u, u + 1} B f')
@@ -280,14 +282,14 @@ the lower square followed by that of the upper square and the comparison `g_* f_
 lemma pushforwardFShriekSquareIso_vertical_paste (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
     (l : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (m : Z' ⟶ Z)
     (w₁ : k ≫ f = f' ≫ l) (w₂ : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g')] [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g')] [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)]
     (F : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{u + 1}) :
     (fShriekFunctor.{u, u} B m).map ((smallEtaleSheafPushforwardCompIso B X' Y' Z' f' g'
           AddCommGrpCat.{u + 1}).hom.app F) ≫
@@ -495,11 +497,11 @@ variable {X' X Y' Y : B.Scheme}
 /-- **The identification `f'_* ⋙ l_! ≅ k_! ⋙ f_*` of a square, for sheaves of `Λ`-modules**:
 the `Λ`-linear lift of `AlgebraicGeometry.SmallEtale.pushforwardFShriekSquareIso`. -/
 abbrev pushforwardFShriekModSquareIso (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (l : Y' ⟶ Y)
-    (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)] :
+    (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)] :
     etaleModuleLift B Λ (etalePushforward.{u, u + 1} B f') ⋙
         etaleModuleLift B Λ (fShriekFunctor.{u, u} B l) ≅
       etaleModuleLift B Λ (fShriekFunctor.{u, u} B k) ⋙
@@ -516,14 +518,14 @@ on the underlying abelian sheaves, forgetting the `Λ`-module structure being fa
 lemma pushforwardFShriekModSquareIso_vertical_paste (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
     (l : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (m : Z' ⟶ Z)
     (w₁ : k ≫ f = f' ≫ l) (w₂ : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g')] [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)] (F : ModuleSheaf.{u, u, u} B X' Λ) :
+    [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g')] [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)] (F : ModuleSheaf.{u, u, u} B X' Λ) :
     (etaleModuleLift B Λ (fShriekFunctor.{u, u} B m)).map
         ((etalePushforwardModCompIso B Λ f' g').hom.app F) ≫
       (pushforwardFShriekModSquareIso B Λ k (f' ≫ g') (f ≫ g) m
@@ -567,11 +569,11 @@ resolution.
 The lower shrieks are the `Λ`-linear direct images with compact support, exact by Stacks 0F5F,
 taken on derived categories by `Functor.mapDerivedCategory`. -/
 def properBaseChangeMap (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (l : Y' ⟶ Y)
-    (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -649,11 +651,11 @@ theorem isIso_compComparison_etalePushforwardMod {X Y Z : B.Scheme} (f : X ⟶ Y
 of `Rf'_*` at a complex `K`, it is the identification `l_! f'_* K ≅ f_* k_! K` followed by the
 unit of `Rf_*` at `k_! K`. -/
 lemma properBaseChangeMap_fac_app (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (l : Y' ⟶ Y)
-    (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -701,14 +703,14 @@ the tag, `AlgebraicGeometry.SmallEtale.properBaseChangeMap_rectangle_eq_comp`. -
 theorem properBaseChangeMap_vertical_paste (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
     (l : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (m : Z' ⟶ Z)
     (w₁ : k ≫ f = f' ≫ l) (w₂ : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g')] [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g')] [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -816,14 +818,14 @@ which holds without any hypothesis on `Λ` or on the complexes. The identity bef
 theorem properBaseChangeMap_rectangle_eq_comp (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
     (l : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (m : Z' ⟶ Z)
     (w₁ : k ≫ f = f' ≫ l) (w₂ : l ≫ g = g' ≫ m)
-    [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsProper (B.inclusion.map g')] [IsProper (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
-    [IsSeparated (B.inclusion.map m)] [LocallyQuasiFinite (B.inclusion.map m)]
-    [LocallyOfFiniteType (B.inclusion.map m)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map g')] [AlgebraicGeometry.IsProper (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map m)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map m)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map m)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -895,3 +897,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

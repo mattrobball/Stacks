@@ -28,11 +28,13 @@ a ring map `ρ : R → End_S(M)` which on `A` is the action of `A` through `S`. 
   `1 ⊗ actionLift z` by a sum of relations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace Algebra.IsPushout
+open scoped _root_.Algebra _root_.Algebra.IsPushout
 
 variable {A S R T : Type*} [CommRing A] [CommRing S] [CommRing R] [CommRing T]
   [Algebra A S] [Algebra A R] [Algebra A T] [Algebra S T] [Algebra R T]
@@ -197,3 +199,4 @@ theorem sub_tmul_actionLift_mem (z : T ⊗[S] M) :
 end Algebra.IsPushout
 
 end
+end Stacks

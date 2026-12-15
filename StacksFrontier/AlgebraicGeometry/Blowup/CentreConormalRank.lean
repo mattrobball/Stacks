@@ -185,7 +185,7 @@ of finite type is projective, hence proper ([Stacks, Tag 02NS]). -/
 theorem isClosed_range_blowUpToBase :
     IsClosed (Set.range (Stacks.Blowup.blowUpToBase i.ker).base) := by
   have : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i f
-  have hI : i.ker.IsFiniteType := (locallyOfFinitePresentation_iff_fg_ker i).mp inferInstance
+  have hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType i.ker) := (locallyOfFinitePresentation_iff_fg_ker i).mp inferInstance
   have := (Stacks.Blowup.isProjective_blowUpToBase i.ker hI).isProper
   have h : Set.range (Stacks.Blowup.blowUpToBase i.ker).base =
       Set.range (AlgebraicGeometry.blowUpToBase i.ker).base := by

@@ -47,18 +47,20 @@ stabilizer of `G` have the same dimension.
 * [Stacks Project, Tag 04MI](https://stacks.math.columbia.edu/tag/04MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_stabilizerDimensionOverField
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -82,22 +84,22 @@ private theorem isIntegral_of_toSubring_eq {k A : Type u} [CommRing k] [CommRing
 /-- Two morphisms locally of finite type from a reduced connected scheme to the spectrum of a
 field which agree on a field-valued point of the source are equal. -/
 private theorem eq_of_field_point
-    {k L : Type u} [Field k] [Field L] {X : Scheme.{u}}
-    (f g : X ⟶ Spec (.of k)) (q : Spec (.of L) ⟶ X)
+    {k L : Type u} [Field k] [Field L] {X : AlgebraicGeometry.Scheme.{u}}
+    (f g : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : AlgebraicGeometry.Spec (.of L) ⟶ X)
     (hq : q ≫ f = q ≫ g)
     [_root_.AlgebraicGeometry.LocallyOfFiniteType f]
     [_root_.AlgebraicGeometry.LocallyOfFiniteType g]
-    [ConnectedSpace X] [IsReduced X] : f = g := by
-  let ψf : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
-  let ψg : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom
-  let ev : Γ(X, ⊤) →+* L := (q.appTop ≫ (Scheme.ΓSpecIso (.of L)).hom).hom
+    [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] : f = g := by
+  let ψf : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  let ψg : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom
+  let ev : Γ(X, ⊤) →+* L := (q.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).hom
   have hIntf := isIntegral_of_toSubring_eq ψf.toAlgebra ψg.toAlgebra
-    (_root_.AlgebraicGeometry.integralClosure_baseField_toSubring_eq k k X f g)
+    (integralClosure_baseField_toSubring_eq k k X f g)
   have hIntg := isIntegral_of_toSubring_eq ψg.toAlgebra ψg.toAlgebra rfl
   let instB : Algebra k Γ(X, ⊤) := ψg.toAlgebra
   let Ig : Subalgebra k Γ(X, ⊤) := @integralClosure k Γ(X, ⊤) _ _ instB
   have hfield : IsField (↥Ig) :=
-    _root_.AlgebraicGeometry.integralClosure_globalSections_isField k X g
+    integralClosure_globalSections_isField k X g
   let : Field Ig := hfield.toField
   let evG : Ig →+* L := ev.comp Ig.val
   have hevG : Function.Injective evG := RingHom.injective evG
@@ -105,13 +107,13 @@ private theorem eq_of_field_point
   have hf_in (c : k) : ψf c ∈ Ig := hIntf c
   have hEval : ev.comp ψf = ev.comp ψg := by
     have happ : f.appTop ≫ q.appTop = g.appTop ≫ q.appTop := by
-      simpa only [← Scheme.Hom.comp_appTop] using congrArg Scheme.Hom.appTop hq
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_appTop] using congrArg AlgebraicGeometry.Scheme.Hom.appTop hq
     have happR : q.appTop.hom.comp f.appTop.hom = q.appTop.hom.comp g.appTop.hom :=
       congrArg CommRingCat.Hom.hom happ
     ext c
-    exact congrArg (fun h : Γ(Spec (.of k), ⊤) →+* Γ(Spec (.of L), ⊤) =>
-      (Scheme.ΓSpecIso (.of L)).hom.hom
-        (h ((Scheme.ΓSpecIso (.of k)).inv.hom c))) happR
+    exact congrArg (fun h : Γ(AlgebraicGeometry.Spec (.of k), ⊤) →+* Γ(AlgebraicGeometry.Spec (.of L), ⊤) =>
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom.hom
+        (h ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c))) happR
   have hψeq : ψf = ψg := by
     ext c
     have hev : evG ⟨ψf c, hf_in c⟩ = evG ⟨ψg c, hg_in c⟩ :=
@@ -124,11 +126,11 @@ private theorem eq_of_field_point
 /-- A morphism from the spectrum of a field hitting a point of a closed subset factors through
 the reduced induced closed subscheme on that subset. -/
 private theorem fieldMap_factors_reducedClosedSubscheme
-    {L : Type u} [Field L] {X : Scheme.{u}} (f : Spec (.of L) ⟶ X)
+    {L : Type u} [Field L] {X : AlgebraicGeometry.Scheme.{u}} (f : AlgebraicGeometry.Spec (.of L) ⟶ X)
     (x : X) (hx : f (IsLocalRing.closedPoint L) = x) (Z : Closeds X)
     (hxZ : x ∈ Z) :
-    ∃ s : Spec (.of L) ⟶ (Scheme.IdealSheafData.vanishingIdeal Z).subscheme,
-      s ≫ (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = f := by
+    ∃ s : AlgebraicGeometry.Spec (.of L) ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subscheme,
+      s ≫ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = f := by
   have hrange : Set.range f = {x} := by
     ext y
     constructor
@@ -138,28 +140,28 @@ private theorem fieldMap_factors_reducedClosedSubscheme
     · intro hy
       subst y
       exact ⟨IsLocalRing.closedPoint L, hx⟩
-  have hI : Scheme.IdealSheafData.vanishingIdeal Z ≤ f.ker := by
+  have hI : AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z ≤ f.ker := by
     rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range f]
-    apply Scheme.IdealSheafData.vanishingIdeal_antimono
+    apply AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono
     change closure (Set.range f) ⊆ (Z : Set X)
     rw [hrange]
     exact closure_minimal (Set.singleton_subset_iff.mpr hxZ) Z.isClosed'
-  have hIker : (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.ker ≤ f.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι]
+  have hIker : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.ker ≤ f.ker := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     exact hI
   exact ⟨_root_.AlgebraicGeometry.IsClosedImmersion.lift
-      (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι f hIker,
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι f hIker,
     _root_.AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
 
 /-! ### Preliminaries on étale charts -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being étale, pulled back along the functor to schemes, is multiplicative. -/
 private theorem isMultiplicative_inverseImage_etale
-    {D : Type*} [Category D] (T : D ⥤ Scheme.{u}) :
+    {D : Type*} [Category D] (T : D ⥤ AlgebraicGeometry.Scheme.{u}) :
     (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         T).IsMultiplicative := by
   refine { toContainsIdentities := ?_, toIsStableUnderComposition := ?_ }
   · exact ⟨fun X => by
@@ -177,7 +179,7 @@ private theorem isMultiplicative_inverseImage_etale
 private theorem inverseImageEtale_presheaf_of_isIso
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : F ⟶ G) [IsIso b] :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b := by
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda b, ?_⟩
   intro A D g fst snd hpb
@@ -189,35 +191,35 @@ private theorem inverseImageEtale_presheaf_of_isIso
 /-- The dimension of a scheme over `S`, read as an algebraic space, is the Krull dimension of
 the scheme. -/
 private theorem dimension_schemeSpace (U : BigFppfOver B S hS) :
-    dimension B S hS (_root_.AlgebraicGeometry.schemeSpace U).obj
-      (_root_.AlgebraicGeometry.schemeSpace U).property =
+    dimension B S hS (schemeSpace U).obj
+      (schemeSpace U).property =
       topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) := by
   let F := yoneda.obj (C := BigFppfOver B S hS) U
   have hid : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (𝟙 F) :=
     inverseImageEtale_presheaf_of_isIso B S hS (𝟙 F)
   have hd (p : FieldValuedPoint B S hS F) :
-      dimensionAtPoint B S hS F (_root_.AlgebraicGeometry.schemeSpace U).property
+      dimensionAtPoint B S hS F (schemeSpace U).property
           (p.class B S hS F) =
         topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U) (schemePoint B S hS U p) :=
     dimensionAtPoint_eq_of_etale_chart B S hS F
-      (_root_.AlgebraicGeometry.schemeSpace U).property _ U (𝟙 F) hid p (by rfl)
+      (schemeSpace U).property _ U (𝟙 F) hid p (by rfl)
   have hs : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) =
       ⨆ x : (BigFppfOver.toScheme B S hS).obj U,
         topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U) x := by
     simp only [TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
     exact TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim _
   change (⨆ q : points B S hS F,
-    dimensionAtPoint B S hS F (_root_.AlgebraicGeometry.schemeSpace U).property q) = _
+    dimensionAtPoint B S hS F (schemeSpace U).property q) = _
   rw [hs]
   refine le_antisymm (iSup_le fun q => ?_) (iSup_le fun x => ?_)
   · obtain ⟨p, rfl⟩ := Quot.exists_rep q
     rw [hd]
     exact le_iSup _ _
-  · have hqc : QuasiCompact
+  · have hqc : AlgebraicGeometry.QuasiCompact
         (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x) := by
-      rw [quasiCompact_iff_forall_isAffineOpen]
+      rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
       intro V hV
       exact (Set.toFinite
         (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x ⁻¹'
@@ -236,7 +238,7 @@ private theorem dimension_schemeSpace (U : BigFppfOver B S hS) :
         value := yonedaEquiv (yoneda.map fU) }
     refine le_trans ?_ (le_iSup
       (fun q : points B S hS F =>
-        dimensionAtPoint B S hS F (_root_.AlgebraicGeometry.schemeSpace U).property q)
+        dimensionAtPoint B S hS F (schemeSpace U).property q)
       (p.class B S hS F))
     rw [hd p]
     have hpoint : schemePoint B S hS U p = x := by
@@ -244,7 +246,7 @@ private theorem dimension_schemeSpace (U : BigFppfOver B S hS) :
         (X := B.obj hsize) (Y := U.left)
         (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField x))) _ = x
       rw [B.inclusion.map_preimage]
-      exact Scheme.fromSpecResidueField_apply x _
+      exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
     exact le_of_eq (congrArg
       (topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U)) hpoint).symm
 
@@ -253,7 +255,7 @@ private theorem dimension_schemeSpace (U : BigFppfOver B S hS) :
 /-- A morphism of presheaves out of the presheaf represented by the spectrum of a field over the
 base is separated. -/
 private theorem isSeparated_of_eq_yoneda_field {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : F = yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (f : F ⟶ H) :
@@ -277,7 +279,7 @@ private theorem isSeparated_of_eq_yoneda_field {k : Type u} [Field k]
 /-- In the situation of Stacks 06DY the projection of the stabilizer to the arrow space is a
 closed immersion. -/
 private theorem isClosedImmersion_stabilizerArrow {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -296,7 +298,7 @@ private theorem isClosedImmersion_stabilizerArrow {k : Type u} [Field k]
 
 /-- The stabilizer has dimension at most that of the arrow space. -/
 private theorem dimension_stabilizer_le_arrows {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -330,7 +332,7 @@ private theorem dimension_stabilizer_le_arrows {k : Type u} [Field k]
 
 /-- The single point of the object space, as a section over the field spectrum. -/
 private noncomputable def objectPoint {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -341,7 +343,7 @@ private noncomputable def objectPoint {k : Type u} [Field k]
 
 /-- The identity arrow at the single point of the object space. -/
 private noncomputable def identityArrowSection {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -353,7 +355,7 @@ private noncomputable def identityArrowSection {k : Type u} [Field k]
 /-- The identity arrow at the single point of the object space, as a field-valued point of the
 arrow space. -/
 private noncomputable def identityArrowFieldPoint {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -365,7 +367,7 @@ private noncomputable def identityArrowFieldPoint {k : Type u} [Field k]
   value := identityArrowSection B S hS hk structureMap G hU
 
 private theorem identityArrowFieldPoint_value {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -375,7 +377,7 @@ private theorem identityArrowFieldPoint_value {k : Type u} [Field k]
 /-- The point of the arrow space given by the identity arrow at the single point of the object
 space. -/
 private noncomputable def identityArrowPoint {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS))) :
@@ -389,7 +391,7 @@ private theorem chart_source_target_locallyOfFiniteType
     (V : BigFppfOver B S hS) (hU : G.objects.obj = yoneda.obj V)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ G.arrows.obj)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom) :
@@ -400,7 +402,7 @@ private theorem chart_source_target_locallyOfFiniteType
         yoneda.map ft = a ≫ G.target.hom ≫ eqToHom hU := by
   let b : yoneda.obj V ⟶ G.objects.obj := eqToHom hU.symm
   have hb : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b := by
     let : IsIso b := ⟨eqToHom hU, by simp [b], by simp [b]⟩
     exact inverseImageEtale_presheaf_of_isIso B S hS b
@@ -418,7 +420,7 @@ private theorem chart_source_target_locallyOfFiniteType
 /-- The dimension of the arrow space at the identity arrow is at most the dimension of the
 stabilizer. -/
 private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
     (hU : G.objects.obj =
       yoneda.obj (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
@@ -459,7 +461,7 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
   have hqPoint : (T.map qU) (IsLocalRing.closedPoint r.carrier) = r₀ :=
     schemePoint_eq_of_dominates B S hS U (p := pr) (q := p) ⟨ι, rfl⟩
   let Zc : Closeds (T.obj U) := ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩
-  let I : (T.obj U).IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Zc
+  let I : (T.obj U).IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Zc
   let Xc := I.subscheme
   have hrange : Set.range I.subschemeι.base = Z :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal Zc
@@ -468,7 +470,7 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
   have hirrXc : IrreducibleSpace Xc :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme (T.obj U) I (by rw [hrange]; exact hZ.1)
   have : ConnectedSpace Xc := inferInstance
-  have : IsReduced Xc := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Zc
+  have : AlgebraicGeometry.IsReduced Xc := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Zc
   obtain ⟨s, hsFactor⟩ :=
     fieldMap_factors_reducedClosedSubscheme (T.map qU) r₀ hqPoint Zc hrZ
   change s ≫ I.subschemeι = T.map qU at hsFactor
@@ -508,8 +510,8 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
       _ = yoneda.map qU ≫ (a ≫ G.target.hom ≫ eqToHom hU) := hsourceMapEq
       _ = yoneda.map qU ≫ yoneda.map ft := congrArg (fun φ => yoneda.map qU ≫ φ) hft_map.symm
       _ = yoneda.map (qU ≫ ft) := (yoneda.map_comp _ _).symm
-  let fX : Xc ⟶ Spec (.of k) := I.subschemeι ≫ T.map fs
-  let gX : Xc ⟶ Spec (.of k) := I.subschemeι ≫ T.map ft
+  let fX : Xc ⟶ AlgebraicGeometry.Spec (.of k) := I.subschemeι ≫ T.map fs
+  let gX : Xc ⟶ AlgebraicGeometry.Spec (.of k) := I.subschemeι ≫ T.map ft
   have hqeq : s ≫ fX = s ≫ gX := by
     change s ≫ I.subschemeι ≫ T.map fs = s ≫ I.subschemeι ≫ T.map ft
     simpa only [Functor.map_comp, ← Category.assoc, hsFactor] using T.congr_map hqUmaps
@@ -532,7 +534,7 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
   have hsiteeq : zU ≫ fs = zU ≫ ft := by
     apply Functor.map_injective T
     simpa only [Functor.map_comp, hzUmap] using hfg
-  let Zspace : AlgebraicSpaces B S hS := _root_.AlgebraicGeometry.schemeSpace Zobj
+  let Zspace : AlgebraicSpaces B S hS := schemeSpace Zobj
   let zArrow : Zspace ⟶ G.arrows := ObjectProperty.homMk (yoneda.map zU ≫ a)
   let b : yoneda.obj V ⟶ G.objects.obj := eqToHom hU.symm
   let zObject : Zspace ⟶ G.objects := ObjectProperty.homMk (yoneda.map (zU ≫ fs) ≫ b)
@@ -564,31 +566,31 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
     isClosedImmersion_stabilizerArrow B S hS hk structureMap G hU
   have hrep : yoneda.relativelyRepresentable iSpace.hom := hiClosed.1
   let W := hrep.pullback a
-  let wStab : _root_.AlgebraicGeometry.schemeSpace W ⟶
+  let wStab : schemeSpace W ⟶
       GroupoidInAlgebraicSpaces.stabilizerOverBase G := ObjectProperty.homMk (hrep.fst a)
   have hWClosed : _root_.AlgebraicGeometry.IsClosedImmersion (T.map (hrep.snd a)) :=
     hiClosed.2 a (hrep.fst a) (hrep.snd a) (hrep.isPullback a)
-  let aSpace : _root_.AlgebraicGeometry.schemeSpace U ⟶ G.arrows := ObjectProperty.homMk a
+  let aSpace : schemeSpace U ⟶ G.arrows := ObjectProperty.homMk a
   have haSpaceEtale : IsEtale B S hS aSpace.hom := by
     let E : MorphismProperty (BigFppfOver B S hS) :=
       MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
     change E.relative yoneda a at ha
     intro D φ hφ
     change E.relative yoneda φ at hφ
     have : MorphismProperty.RespectsIso
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have : E.IsMultiplicative := isMultiplicative_inverseImage_etale T
     have : E.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
     have : (E.relative yoneda).IsMultiplicative := MorphismProperty.relative_isMultiplicative E
     exact MorphismProperty.comp_mem (E.relative yoneda) φ a hφ ha
-  have hWPullback : IsPullback (_root_.AlgebraicGeometry.schemeSpaceMap (hrep.snd a))
+  have hWPullback : IsPullback (schemeSpaceMap (hrep.snd a))
       wStab aSpace iSpace := by
     apply IsPullback.of_map_of_faithful (ObjectProperty.ι (IsAlgebraicSpace B S hS))
     exact (hrep.isPullback a).flip
   have hWEtale : IsEtale B S hS wStab.hom :=
-    isEtale_of_isPullback B S hS (_root_.AlgebraicGeometry.schemeSpaceMap (hrep.snd a))
+    isEtale_of_isPullback B S hS (schemeSpaceMap (hrep.snd a))
       wStab aSpace iSpace hWPullback haSpaceEtale
   have hWQF : IsLocallyQuasiFinite B S hS wStab.hom :=
     isLocallyQuasiFinite_of_isEtale B S hS
@@ -603,12 +605,12 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
     let : _root_.AlgebraicGeometry.IsClosedImmersion (T.map (hrep.snd a)) := hWClosed
     exact _root_.AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion (T.map c)
       (T.map (hrep.snd a))
-  let cSpace : _root_.AlgebraicGeometry.schemeSpace Zobj ⟶
-    _root_.AlgebraicGeometry.schemeSpace W := _root_.AlgebraicGeometry.schemeSpaceMap c
+  let cSpace : schemeSpace Zobj ⟶
+    schemeSpace W := schemeSpaceMap c
   have hcQF : IsLocallyQuasiFinite B S hS cSpace.hom := by
     change HoldsOnEveryEtaleChart B S hS
-      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (yoneda.map c)
     refine (holdsOnEveryEtaleChart_iff_representable B S hS _
       locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
@@ -636,11 +638,11 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
       (T.map eZ.hom ≫ T.map c ≫ T.map eW.inv) := hfinite
     exact _root_.AlgebraicGeometry.instLocallyQuasiFiniteOfIsFinite _
   have htotalQF := isLocallyQuasiFinite_comp B S hS
-    (_root_.AlgebraicGeometry.schemeSpace Zobj).property
-    (_root_.AlgebraicGeometry.schemeSpace W).property
+    (schemeSpace Zobj).property
+    (schemeSpace W).property
     (GroupoidInAlgebraicSpaces.stabilizerOverBase G).property cSpace.hom wStab.hom hcQF hWQF
   have hdimle := dimension_le_of_isLocallyQuasiFinite B S hS
-    (_root_.AlgebraicGeometry.schemeSpace Zobj).property
+    (schemeSpace Zobj).property
     (GroupoidInAlgebraicSpaces.stabilizerOverBase G).property (cSpace ≫ wStab).hom htotalQF
   have hdimSub : topologicalKrullDim Xc = topologicalKrullDim ↥Z :=
     IsHomeomorph.topologicalKrullDim_eq _
@@ -652,8 +654,8 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
       = topologicalKrullDimAt (T.obj U) r₀ := hpDim
     _ = topologicalKrullDim ↥Z := hZdim.symm
     _ = topologicalKrullDim Xc := hdimSub.symm
-    _ = dimension B S hS (_root_.AlgebraicGeometry.schemeSpace Zobj).obj
-          (_root_.AlgebraicGeometry.schemeSpace Zobj).property :=
+    _ = dimension B S hS (schemeSpace Zobj).obj
+          (schemeSpace Zobj).property :=
         (dimension_schemeSpace B S hS Zobj).symm
     _ ≤ dimension B S hS (GroupoidInAlgebraicSpaces.stabilizerOverBase G).obj
           (GroupoidInAlgebraicSpaces.stabilizerOverBase G).property := hdimle
@@ -664,9 +666,9 @@ and target are locally of finite type. Then the space of arrows of `G` and the s
 have the same dimension. -/
 @[stacks 06FF]
 theorem dimension_arrows_eq_dimension_stabilizer {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
-    (objects_eq : G.objects = _root_.AlgebraicGeometry.schemeSpace
+    (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : B.obj hk ⟶ B.obj hS)))
     (hs : IsLocallyOfFiniteType B S hS G.source.hom)
     (ht : IsLocallyOfFiniteType B S hS G.target.hom) :
@@ -689,8 +691,9 @@ theorem dimension_arrows_eq_dimension_stabilizer {k : Type u} [Field k]
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidOverField
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS}
 
 /-- **Stacks 06FF** in the situation of Stacks 06DY: the space of arrows of a groupoid in
@@ -709,3 +712,4 @@ theorem dimension_arrows_eq_dimension_stabilizer (G : GroupoidOverField B S hS A
 end AlgebraicGeometry.GroupoidOverField
 
 end
+end Stacks

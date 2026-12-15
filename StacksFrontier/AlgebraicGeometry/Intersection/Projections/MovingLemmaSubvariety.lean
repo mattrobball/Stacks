@@ -62,9 +62,10 @@ structure), as ideal sheaves on `𝐏^N`.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
@@ -672,3 +673,4 @@ public theorem exists_movingFamily_of_subvariety
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

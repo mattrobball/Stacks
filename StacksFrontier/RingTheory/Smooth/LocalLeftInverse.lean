@@ -16,9 +16,11 @@ Let `A` be a local ring with maximal ideal `𝔪` and `N` a projective `A`-modul
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace Module
+open scoped _root_.Module
 
 variable {A N : Type*} [CommRing A] [IsLocalRing A] [AddCommGroup N] [Module A N]
 
@@ -38,7 +40,7 @@ theorem exists_leftInverse_of_isLocalRing [Module.Projective A N] {r : ℕ}
   let φb : (Fin r → κ) →ₗ[κ] Nb := (Pi.basisFun κ (Fin r)).constr κ fun i => πN (φ (Pi.single i 1))
   have hφb : ∀ a : Fin r → A, φb (fun i => Ideal.Quotient.mk m (a i)) = πN (φ a) := by
     intro a
-    rw [Basis.constr_apply_fintype]
+    rw [Module.Basis.constr_apply_fintype]
     have : a = ∑ i, a i • (Pi.single i 1 : Fin r → A) := by
       ext j
       simp [Finset.sum_apply, Pi.single_apply]
@@ -104,3 +106,4 @@ theorem exists_leftInverse_of_isLocalRing [Module.Projective A N] {r : ℕ}
   simp [eq_comm]
 
 end Module
+end Stacks

@@ -67,7 +67,7 @@ form a finite locally free module of rank `d` over that ring. -/
 theorem sheafOfModules_isFiniteLocallyFreeOfRank_iff_module {R : CommRingCat.{u}}
     {X : Scheme.{u}} (f : X ⟶ Spec R) [IsAffineHom f] (d : ℕ) :
     letI := ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom.toAlgebra
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf f) d ↔
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf f) d ↔
       Module.IsFiniteLocallyFreeOfRank ↑R ↑Γ(X, ⊤) d := by
   let : Algebra ↑R ↑Γ(X, ⊤) := ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom.toAlgebra
   let M : (Spec R).Modules := pushforwardStructureSheaf f
@@ -78,7 +78,7 @@ theorem sheafOfModules_isFiniteLocallyFreeOfRank_iff_module {R : CommRingCat.{u}
     (isQuasicoherent_iff_isIso_fromTildeΓ M).mp hqc
   let e : M ≅ AlgebraicGeometry.tilde (moduleSpecΓFunctor.obj M) :=
     (asIso (Scheme.Modules.fromTildeΓ (R := R) M)).symm
-  exact ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff M d).symm.trans
+  exact ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff M d).symm.trans
     ⟨.of_iso e, .of_iso e.symm⟩).trans
     (tilde_isFiniteLocallyFreeOfRank_iff ↑R ↑(moduleSpecΓFunctor.obj M) d)
 
@@ -111,14 +111,14 @@ namespace AlgebraicGeometry
 /-- The global sections of a scheme that is finite locally free of rank `r` over a field form a
 vector space of dimension exactly `r` over that field. The module structure is the one induced
 by the morphism, as in `Stacks.Morphisms.isFiniteLocallyFreeOfRank_of_basis`. -/
-theorem finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank {k : Type u} [Field k]
     {Z : Scheme.{u}} (p : Z ⟶ Spec (.of k)) (r : ℕ)
     [h : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r] :
     letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
     Module.Finite k Γ(Z, ⊤) ∧ Module.finrank k Γ(Z, ⊤) = r := by
   let : Algebra k Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom.toAlgebra
   have : IsAffineHom p := h.toIsAffineHom
-  exact Module.IsFiniteLocallyFreeOfRank.finite_and_finrank_eq
+  exact Stacks.Module.IsFiniteLocallyFreeOfRank.finite_and_finrank_eq
     ((Stacks.Morphisms.sheafOfModules_isFiniteLocallyFreeOfRank_iff_module p r).mp
       h.toIsFiniteLocallyFreeOfRank)
 

@@ -44,13 +44,15 @@ hypotheses and gives only one direction.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Regularity of the local ring is unchanged across a point of étaleness.** If `f : X ⟶ Y` is
 étale at `x`, then `𝒪_{X, x}` is a regular local ring if and only if `𝒪_{Y, f x}` is.
@@ -61,7 +63,7 @@ the local ring of `U` at `x` is that of `X`.
 Since `AlgebraicGeometry.regularLocus` is the set of points whose local ring is regular, this
 says that a point of étaleness lies in the regular locus of the source exactly when its image
 lies in the regular locus of the target. -/
-public theorem isRegularLocalRing_stalk_iff_of_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) {x : X}
+public theorem isRegularLocalRing_stalk_iff_of_etaleAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x : X}
     (hf : EtaleAt f x) :
     IsRegularLocalRing (X.presheaf.stalk x) ↔
       IsRegularLocalRing (Y.presheaf.stalk (f.base x)) := by
@@ -74,3 +76,4 @@ public theorem isRegularLocalRing_stalk_iff_of_etaleAt {X Y : Scheme.{u}} (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

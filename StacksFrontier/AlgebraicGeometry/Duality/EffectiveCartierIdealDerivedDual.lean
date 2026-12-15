@@ -78,7 +78,7 @@ the latter.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (StructureSheafModules derivedSheafHom ringedSite)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -109,7 +109,7 @@ def derivedDualIdealSheafIso :
     ((derivedSheafHom X.sheaf).obj (op (DerivedCategory.Q.obj
           ((HomologicalComplex.single (StructureSheafModules X.sheaf)
             (ComplexShape.up ℤ) 0).obj (negativeTwist' D))))).obj
-        (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf))) ≅
+        (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf))) ≅
       DerivedCategory.Q.obj
         ((HomologicalComplex.single (StructureSheafModules X.sheaf)
           (ComplexShape.up ℤ) 0).obj (invertibleSheaf' D)) :=
@@ -136,7 +136,7 @@ theorem canonicalSectionHom_eq_internalHomPre :
           (_root_.SheafOfModules.unit
             (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite X.sheaf).O))).hom ≫
         (invertibleSheaf' D).unitHomEquiv.symm (canonicalSection' D) =
-      RingedSite.internalHomPre (ringedSite X.sheaf)
+      AlgebraicGeometry.RingedSite.internalHomPre (ringedSite X.sheaf)
         (Stacks.IdealSheafSequence.divisorIdealMap D) := by
   refine ((Iso.inv_comp_eq (Stacks.SheafOfModules.internalHomSheafUnitIso X.sheaf
     (_root_.SheafOfModules.unit
@@ -186,17 +186,17 @@ computation of [Stacks, Tag 0B4B] the two named morphisms carry the content, the
 being `𝒪_X(D)[0]` by `Stacks.Divisors.derivedDualIdealSheafIso`. -/
 theorem exists_distinguished_derivedDual_divisorIdeal :
     ∃ δ : ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
         (op (divisorIdealShortComplex_shortExact D).singleTriangle.obj₁) ⟶
       (((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
         (op (divisorIdealShortComplex_shortExact D).singleTriangle.obj₃))⟦(1 : ℤ)⟧,
       Triangle.mk
         (((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op)
         (((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₁.op)
         δ ∈ distTriang (DerivedCategory (StructureSheafModules X.sheaf)) :=
   Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first X.sheaf _ _

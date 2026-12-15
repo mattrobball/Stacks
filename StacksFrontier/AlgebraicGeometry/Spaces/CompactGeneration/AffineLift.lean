@@ -27,6 +27,7 @@ the restriction of a compact object of `D_QCoh(𝒪_X)`. This is the form of
 * `AlgebraicGeometry.Space.exists_isCompactObject_restrict_iso_biprod_shift`: the lift.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedEtalePullback
 attribute [local instance]
   AlgebraicGeometry.Space.isIso_quasicoherentDerivedEtaleAdjunction_counit_of_mono
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -52,7 +54,7 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Vanishing where a function is a unit, from vanishing on an open.** Let `j : Y ⟶ X` be étale
@@ -71,10 +73,10 @@ theorem vanishesWhereUnit_of_isZero_restrict (j : Y ⟶ X) (hj : IsEtale B S hS 
   have hH : IsZero ((etaleModulePullback.{u, u} B S hS j hj).obj
       ((DerivedCategory.homologyFunctor _ q).obj N)) :=
     ((DerivedCategory.homologyFunctor _ q).map_isZero hNY).of_iso
-      (((etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategoryHomologyIso q).app N).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS j hj) q)).app N).symm
   have : Subsingleton (((etaleModulePullback.{u, u} B S hS j hj).obj
       ((DerivedCategory.homologyFunctor _ q).obj N)).val.obj (op U')) :=
-    ModuleCat.subsingleton_of_isZero ((SheafOfModules.evaluation _ (op U')).map_isZero hH)
+    ModuleCat.subsingleton_of_isZero ((_root_.SheafOfModules.evaluation _ (op U')).map_isZero hH)
   let φ := (((DerivedCategory.homologyFunctor _ q).obj N).val.presheaf.mapIso e.op
     ).addCommGroupIsoToAddEquiv
   exact ⟨fun a b => φ.injective (this.elim (φ a) (φ b))⟩
@@ -159,8 +161,8 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift (T : SmallEtale B S hS 
       ∃ U' : SmallEtale B S hS Y.obj, Nonempty ((smallEtalePostcomp B S hS j hj).obj U' ≅ U))
     (hlK : IsZero ((etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategory.obj
       (koszul X.property l)))
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) (hE : IsCompactObject.{u} E) :
-    ∃ c : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property, IsCompactObject.{u} c ∧
+    (E : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) (hE : CategoryTheory.IsCompactObject.{u} E) :
+    ∃ c : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property, CategoryTheory.IsCompactObject.{u} c ∧
       Nonempty ((quasicoherentDerivedEtalePullback B S hS j hj).obj c ≅ E ⊞ E⟦(1 : ℤ)⟧) := by
   have := isGrothendieckAbelian_modules_ringUniverse B S hS X.obj X.property
   have := isGrothendieckAbelian_modules_ringUniverse B S hS Y.obj Y.property
@@ -174,8 +176,8 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift (T : SmallEtale B S hS 
   let K := koszulQuasicoherent X.property l
   have hLK : IsZero ((quasicoherentDerivedEtalePullback B S hS j hj).obj K) :=
     IsZero.of_full_of_faithful_of_isZero (QcohDerived B S hS Y).ι _ hlK
-  have hG₀ : (ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => unitQuasicoherent X.property)
-      ).IsWeakTriangulatedGenerator := by
+  have hG₀ : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => unitQuasicoherent X.property)
+      )) := by
     have : ObjectProperty.ofObj (fun _ : PUnit.{u + 1} => unitQuasicoherent X.property) =
         ObjectProperty.singleton (unitQuasicoherent X.property) := by
       ext Z
@@ -183,9 +185,9 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift (T : SmallEtale B S hS 
       exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨PUnit.unit, h⟩⟩
     rw [this]
     exact isWeakTriangulatedGenerator_unitQuasicoherent T hT hTa
-  exact exists_isCompactObject_iso_biprod_shift_of_locallySmall adj (fun _ : PUnit.{u + 1} => K)
+  exact CategoryTheory.Pretriangulated.exists_isCompactObject_iso_biprod_shift_of_locallySmall adj (fun _ : PUnit.{u + 1} => K)
     (fun _ => isCompactObject_koszulQuasicoherent T hT hTa l) (fun _ => hLK)
-    (fun N hN => isIso_unit_of_rightOrthogonal adj K hLK
+    (fun N hN => CategoryTheory.Pretriangulated.isIso_unit_of_rightOrthogonal adj K hLK
       (isZero_of_hom_koszulQuasicoherent_shift_eq_zero_of_isZero_restrict T hT hTa j hj l hl) N
       (hN PUnit.unit))
     (fun _ : PUnit.{u + 1} => unitQuasicoherent X.property)
@@ -194,3 +196,4 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift (T : SmallEtale B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

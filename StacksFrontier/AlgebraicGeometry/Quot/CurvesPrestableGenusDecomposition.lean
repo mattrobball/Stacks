@@ -72,11 +72,13 @@ helpers of this file are not registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -117,35 +119,35 @@ equidimensional with every irreducible component of dimension one. By Stacks 0C5
 is the condition on the only fibre, which is `X` over the residue field `κ = k` of the only point
 of `Spec k`; over an empty `X` both sides hold vacuously. -/
 private theorem isAtWorstNodalOfRelativeDimensionOne_overField_iff (k : Type u) [Field k]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))] :
-    IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))] :
+    IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
       (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
         ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)) := by
-  set f := X ↘ Spec (.of k)
-  have : LocallyOfFinitePresentation f := inferInstance
+  set f := X ↘ AlgebraicGeometry.Spec (.of k)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
   rw [← Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff]
   rcases isEmpty_or_nonempty X with hXe | _
   · exact ⟨fun _ => ⟨fun x => hXe.elim x, fun Z hZ => hXe.elim hZ.1.nonempty.some,
       fun Z hZ => hXe.elim hZ.1.nonempty.some⟩,
       fun _ => ⟨inferInstance, inferInstance, fun s ⟨y⟩ => hXe.elim (f.fiberι s y)⟩⟩
-  obtain ⟨s⟩ : Nonempty (Spec (.of k)) := ⟨f (Classical.arbitrary X)⟩
-  have : IsIso ((Spec (.of k)).fromSpecResidueField s) := isIso_fromSpecResidueField_of_field k s
+  obtain ⟨s⟩ : Nonempty (AlgebraicGeometry.Spec (.of k)) := ⟨f (Classical.arbitrary X)⟩
+  have : IsIso ((AlgebraicGeometry.Spec (.of k)).fromSpecResidueField s) := isIso_fromSpecResidueField_of_field k s
   have : IsIso (f.fiberι s) := isIso_fiberι_of_isIso_fromSpecResidueField f s inferInstance
-  let e : f.fiber s ≃ₜ X := Scheme.homeoOfIso (asIso (f.fiberι s))
+  let e : f.fiber s ≃ₜ X := AlgebraicGeometry.Scheme.homeoOfIso (asIso (f.fiberι s))
   have hdimeq : topologicalKrullDim (f.fiber s) = topologicalKrullDim X :=
     IsHomeomorph.topologicalKrullDim_eq _ e.isHomeomorph
-  set ψ := (Spec (.of k)).fromSpecResidueField s with hψ
-  let φ : CommRingCat.of k ⟶ CommRingCat.of ((Spec (.of k)).residueField s) := Spec.preimage ψ
-  have hφ : Spec.map φ = ψ := Spec.map_preimage ψ
+  set ψ := (AlgebraicGeometry.Spec (.of k)).fromSpecResidueField s with hψ
+  let φ : CommRingCat.of k ⟶ CommRingCat.of ((AlgebraicGeometry.Spec (.of k)).residueField s) := AlgebraicGeometry.Spec.preimage ψ
+  have hφ : AlgebraicGeometry.Spec.map φ = ψ := AlgebraicGeometry.Spec.map_preimage ψ
   have : IsIso φ := by
-    have : IsIso (Spec.map φ) := by
+    have : IsIso (AlgebraicGeometry.Spec.map φ) := by
       rw [hφ]
       infer_instance
-    exact (ConcreteCategory.isIso_iff_bijective φ).2 (isIso_SpecMap_iff.1 this)
-  have he₁ : inv (f.fiberι s) ≫ f.fiberToSpecResidueField s ≫ Spec.map φ = f := by
-    rw [hφ, hψ, ← Scheme.Hom.fiber_fac, IsIso.inv_hom_id_assoc]
-  have he₂ : f.fiberι s ≫ f ≫ Spec.map (inv φ) = f.fiberToSpecResidueField s := by
-    rw [Scheme.Hom.fiber_fac_assoc, ← hψ, ← hφ, ← Spec.map_comp, IsIso.inv_hom_id, Spec.map_id]
+    exact (ConcreteCategory.isIso_iff_bijective φ).2 (AlgebraicGeometry.isIso_SpecMap_iff.1 this)
+  have he₁ : inv (f.fiberι s) ≫ f.fiberToSpecResidueField s ≫ AlgebraicGeometry.Spec.map φ = f := by
+    rw [hφ, hψ, ← AlgebraicGeometry.Scheme.Hom.fiber_fac, IsIso.inv_hom_id_assoc]
+  have he₂ : f.fiberι s ≫ f ≫ AlgebraicGeometry.Spec.map (inv φ) = f.fiberToSpecResidueField s := by
+    rw [AlgebraicGeometry.Scheme.Hom.fiber_fac_assoc, ← hψ, ← hφ, ← AlgebraicGeometry.Spec.map_comp, IsIso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
     exact Category.comp_id _
   constructor
   · rintro ⟨-, -, hfib⟩
@@ -193,7 +195,7 @@ closed, pairwise disjoint and cover `S`, and a family mapping to `G` is in
 private theorem curvesPrestableGenus_decomposition_of_isPrestable (G : CurveFamily B hZ)
     (hG : IsPrestableCurveFamily B hZ G) :
     ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         (⋃ g, Ω g) = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsPrestableGenusCurveFamily B hZ g F ↔
@@ -251,21 +253,21 @@ theorem curvesPrestableGenus_isOpenSubstack_and_factors_iff_and_decomposition_an
               ((y.obj (Over.mk (𝟙 U.left))).firstDirectImage B hZ) g)) ∧
     (∀ G : CurveFamily B hZ, IsPrestableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsPrestableGenusCurveFamily B hZ g F ↔
               Set.range (Space.pointsMap B integerBase hZ (schemeSpace F.base).obj
                 (schemeSpaceMap a.baseMap).hom) ⊆ Ω g) ∧
     (∀ (g : ℕ) (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map p ≫ eqToHom hW⟩
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableGenusCurveFamily B hZ g),
@@ -295,3 +297,4 @@ theorem curvesPrestableGenus_isOpenSubstack_and_factors_iff_and_decomposition_an
 end Assembly
 
 end AlgebraicGeometry
+end Stacks

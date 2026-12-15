@@ -26,6 +26,7 @@ points are isomorphic over the residue field of that common image. This is the i
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -33,10 +34,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue map of an integral scheme at its generic point, as an isomorphism from the local
 ring there to the residue field. -/
-public noncomputable def genericStalkResidueFieldIso (Z : Scheme.{u}) [IsIntegral Z] :
+public noncomputable def genericStalkResidueFieldIso (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] :
     Z.presheaf.stalk (genericPoint Z) ≅ Z.residueField (genericPoint Z) := by
   refine (RingEquiv.ofBijective (Z.residue (genericPoint Z)).hom ?_).toCommRingCatIso
   constructor
@@ -46,12 +48,12 @@ public noncomputable def genericStalkResidueFieldIso (Z : Scheme.{u}) [IsIntegra
   · exact Z.residue_surjective _
 
 /-- The isomorphism `genericStalkResidueFieldIso Z` is the residue map at the generic point. -/
-public theorem genericStalkResidueFieldIso_hom (Z : Scheme.{u}) [IsIntegral Z] :
+public theorem genericStalkResidueFieldIso_hom (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] :
     (genericStalkResidueFieldIso Z).hom = Z.residue (genericPoint Z) := rfl
 
 /-- Transporting a morphism out of the residue field at `a` along `h : a = b` is precomposition
 with the identification of the residue fields at `b` and at `a` induced by `h`. -/
-public theorem cast_residueField_hom {S : Scheme.{u}} {a b : S} (h : a = b)
+public theorem cast_residueField_hom {S : AlgebraicGeometry.Scheme.{u}} {a b : S} (h : a = b)
     {T : CommRingCat} (f : S.residueField a ⟶ T) :
     h ▸ f = eqToHom (congrArg (fun z => S.residueField z) h.symm) ≫ f := by
   cases h
@@ -59,7 +61,7 @@ public theorem cast_residueField_hom {S : Scheme.{u}} {a b : S} (h : a = b)
 
 /-- The specialization map between the stalks at equal points is the identification of the
 stalks induced by the equality. -/
-public theorem stalkSpecializes_of_eq {S : Scheme.{u}} {a b : S} (h : a = b) :
+public theorem stalkSpecializes_of_eq {S : AlgebraicGeometry.Scheme.{u}} {a b : S} (h : a = b) :
     S.presheaf.stalkSpecializes (Inseparable.of_eq h).ge =
       eqToHom (congrArg (fun z => S.presheaf.stalk z) h) := by
   cases h
@@ -67,7 +69,7 @@ public theorem stalkSpecializes_of_eq {S : Scheme.{u}} {a b : S} (h : a = b) :
 
 /-- Heterogeneously equal morphisms out of the stalks of `Y` at points `x = y` differ by the
 identification of the stalks induced by `x = y`. -/
-public theorem stalkMap_eq_of_heq {Y : Scheme.{u}} {x y : Y} {R : CommRingCat}
+public theorem stalkMap_eq_of_heq {Y : AlgebraicGeometry.Scheme.{u}} {x y : Y} {R : CommRingCat}
     {f : Y.presheaf.stalk x ⟶ R} {g : Y.presheaf.stalk y ⟶ R} (h : x = y)
     (H : HEq f g) : f = eqToHom (congrArg Y.presheaf.stalk h) ≫ g := by
   cases h
@@ -75,7 +77,7 @@ public theorem stalkMap_eq_of_heq {Y : Scheme.{u}} {x y : Y} {R : CommRingCat}
 
 /-- Along `h : b = a`, the residue map at `b` followed by the identification of residue fields
 is the identification of stalks followed by the residue map at `a`. -/
-private theorem residue_comp_eqToHom {S : Scheme.{u}} {a b : S} (h : b = a) {T : CommRingCat}
+private theorem residue_comp_eqToHom {S : AlgebraicGeometry.Scheme.{u}} {a b : S} (h : b = a) {T : CommRingCat}
     (f : S.residueField a ⟶ T) :
     S.residue b ≫ eqToHom (congrArg (fun z => S.residueField z) h) ≫ f =
       eqToHom (congrArg (fun z => S.presheaf.stalk z) h) ≫ S.residue a ≫ f := by
@@ -87,8 +89,8 @@ private theorem residue_comp_eqToHom {S : Scheme.{u}} {a b : S} (h : b = a) {T :
 of the induced isomorphism of the local rings at the generic points is compatible with the stalk
 maps from `S`. -/
 public theorem genericStalkMap_commutes_of_residueFieldIso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (he : h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -101,8 +103,8 @@ public theorem genericStalkMap_commutes_of_residueFieldIso
   simp only [Iso.trans_inv, Category.assoc]
   simp only [Iso.symm_inv, Iso.inv_hom_id]
   simp only [Category.comp_id, genericStalkResidueFieldIso_hom]
-  rw [← Scheme.residue_residueFieldMap_assoc sY (genericPoint Y) e.inv,
-    ← Scheme.residue_residueFieldMap sX (genericPoint X)]
+  rw [← AlgebraicGeometry.Scheme.residue_residueFieldMap_assoc sY (genericPoint Y) e.inv,
+    ← AlgebraicGeometry.Scheme.residue_residueFieldMap sX (genericPoint X)]
   have he' : eqToHom (congrArg (fun z => S.residueField z) h.symm) ≫
       (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
       sY.residueFieldMap (genericPoint Y) := by
@@ -118,8 +120,8 @@ public theorem genericStalkMap_commutes_of_residueFieldIso
       simp
 
 private theorem residueFieldIso_of_genericStalkMap
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (m : Y.presheaf.stalk (genericPoint Y) ⟶ X.presheaf.stalk (genericPoint X))
     (hm : IsIso m)
@@ -136,8 +138,8 @@ private theorem residueFieldIso_of_genericStalkMap
   refine ⟨e, ?_⟩
   rw [cast_residueField_hom]
   apply (cancel_epi (S.residue (sY (genericPoint Y)))).1
-  rw [residue_comp_eqToHom h.symm, Scheme.residue_residueFieldMap_assoc sX (genericPoint X),
-    Scheme.residue_residueFieldMap sY (genericPoint Y)]
+  rw [residue_comp_eqToHom h.symm, AlgebraicGeometry.Scheme.residue_residueFieldMap_assoc sX (genericPoint X),
+    AlgebraicGeometry.Scheme.residue_residueFieldMap sY (genericPoint Y)]
   dsimp [e]
   rw [← genericStalkResidueFieldIso_hom X, ← genericStalkResidueFieldIso_hom Y]
   simp only [Iso.hom_inv_id_assoc]
@@ -149,7 +151,7 @@ private theorem residueFieldIso_of_genericStalkMap
   simp [Category.assoc, mIso]
 
 /-- The generic point of an irreducible scheme lies in every dense open. -/
-public lemma genericPoint_mem_dense_open {Z : Scheme.{u}} [IrreducibleSpace Z]
+public lemma genericPoint_mem_dense_open {Z : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace Z]
     (U : Z.Opens) (hU : Dense (U : Set Z)) : genericPoint Z ∈ U := by
   apply (genericPoint_spec Z).mem_open_set_iff U.is_open' |>.2
   simpa using hU.nonempty
@@ -158,8 +160,8 @@ public lemma genericPoint_mem_dense_open {Z : Scheme.{u}} [IrreducibleSpace Z]
 point of `X` to that of `Y`, with the stalk map induced by an isomorphism `e` of the residue fields
 at the generic points compatible with the maps from the residue field of `S`. -/
 public noncomputable def genericPointLocalMapOfResidueFieldIso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (he : h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -182,9 +184,9 @@ public noncomputable def genericPointLocalMapOfResidueFieldIso
 same image in `S`, and their residue fields at the generic points are isomorphic compatibly with
 the maps from the residue field of `S` at that image. -/
 public theorem residueFieldIso_of_birationalOver
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
-    (hXY : Scheme.BirationalOver sX sY) :
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    (hXY : AlgebraicGeometry.Scheme.BirationalOver sX sY) :
     ∃ (h : sX (genericPoint X) = sY (genericPoint Y))
       (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y)),
       h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -199,7 +201,7 @@ public theorem residueFieldIso_of_birationalOver
     exact hXY.partialIso_isOver sX sY
   have : g.IsOver sX sY := ⟨hOver⟩
   have hRatOver : g.toRationalMap.compHom sY = sX.toRationalMap :=
-    Scheme.RationalMap.isOver_iff.mp inferInstance
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.mp inferInstance
   let f : C.RationalMapsOver := ⟨g.toRationalMap, hRatOver⟩
   let G := C.genericPointMapForRationalMaps f i
   let z : g.domain := ⟨genericPoint X, genericPoint_mem_dense_open g.domain g.dense_domain⟩
@@ -210,17 +212,17 @@ public theorem residueFieldIso_of_birationalOver
   have hz : g.hom z = genericPoint Y := by
     change p.target.ι (p.iso.hom z) = genericPoint Y
     have hz' : z = genericPoint p.source.toScheme :=
-      Subtype.ext (genericPoint_eq_of_isOpenImmersion p.source.ι).symm
-    rw [hz', genericPoint_eq_of_isOpenImmersion p.iso.hom,
-      genericPoint_eq_of_isOpenImmersion p.target.ι]
+      Subtype.ext (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion p.source.ι).symm
+    rw [hz', AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion p.iso.hom,
+      AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion p.target.ι]
   have hpoint := C.genericPointMapForRationalMaps.map_point f g rfl hOver
     (fun _ => genericPoint_mem_dense_open g.domain g.dense_domain) i
   have hstalk := C.genericPointMapForRationalMaps.map_stalk f g rfl hOver
     (fun _ => genericPoint_mem_dense_open g.domain g.dense_domain) i
   change G.point = g.hom z at hpoint
   change HEq G.stalkMap (g.hom.stalkMap z ≫ (g.domain.stalkIso z).hom) at hstalk
-  have : IsOpenImmersion g.hom := by
-    change IsOpenImmersion (p.iso.hom ≫ p.target.ι)
+  have : AlgebraicGeometry.IsOpenImmersion g.hom := by
+    change AlgebraicGeometry.IsOpenImmersion (p.iso.hom ≫ p.target.ι)
     infer_instance
   cases hG : G with
   | mk dpoint dmapsTo dm dlocal dcomm =>
@@ -232,7 +234,7 @@ public theorem residueFieldIso_of_birationalOver
     have hstalkEq := stalkMap_eq_of_heq hpoint hstalk
     have hcompIso : IsIso (g.hom.stalkMap z ≫ (g.domain.stalkIso z).hom) := by
       have : IsIso (g.hom.stalkMap z) :=
-        (IsOpenImmersion.iff_isIso_stalkMap.mp ‹IsOpenImmersion g.hom›).2 z
+        (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp ‹AlgebraicGeometry.IsOpenImmersion g.hom›).2 z
       have : IsIso ((g.domain.stalkIso z).hom) := inferInstance
       infer_instance
     have : IsIso (eqToHom (congrArg Y.presheaf.stalk hpoint)) := inferInstance
@@ -253,8 +255,8 @@ private alias transport_comp_hom_of_comp_inv := transport_comp_of_inv
 /-- For integral schemes over a base, an isomorphism of the residue fields at the generic points
 over the base is induced by an isomorphism of the local rings there over the base. -/
 public theorem exists_genericStalkIso_of_residueFieldIso
-    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
-    [IsIntegral X] [IsIntegral Y]
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (h : sX (genericPoint X) = sY (genericPoint Y))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (he : h ▸ (sX.residueFieldMap (genericPoint X) ≫ e.hom) =
@@ -269,3 +271,4 @@ public theorem exists_genericStalkIso_of_residueFieldIso
 end AlgebraicGeometry
 
 end
+end Stacks

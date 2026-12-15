@@ -47,7 +47,7 @@ asked of the derived stalk of a representative; it does not depend on the repres
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -58,7 +58,7 @@ universe u
 namespace Stacks.Duality
 
 open ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -81,7 +81,7 @@ theorem isNormalizedDualizingComplex_derivedStalkOfComplex
     (ωS : quasiCoherentDerivedCategory S) (hωS : IsDualizingComplex ωS.obj)
     (ωX : DerivedCategory X.Modules)
     (hωX : ∀ x : X, ∃ (U : X.Opens) (_ : IsAffine U.toScheme) (_ : x ∈ U)
-      (j : CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj ωX ≅
         ((upperShriek (ftsHomToBase (U.ι ≫ p)) j).obj ωS).obj))
     (x : X) (hx : IsClosed ({x} : Set X))

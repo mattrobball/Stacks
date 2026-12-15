@@ -43,16 +43,18 @@ where `c₁(⋀ʳ ℰ)` is the first Chern class of the determinant,
 * [Stacks Project, Tag 0DJ5](https://stacks.math.columbia.edu/tag/0DJ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-- **The zeroth exterior power has degree zero**: `deg(⋀⁰ ℰ) = 0`, the degree taken at rank
 one. -/
@@ -72,7 +74,7 @@ the same on proper curves.** If every finite locally free module of positive con
 every proper curve over `k` has the degree of its top exterior power, then so does every such
 module on `X`. -/
 theorem curveDegree_eq_curveDegree_exteriorPower_of_forall_isCurve
-    (hcurve : ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) [IsCurve k q] [IsProper q]
+    (hcurve : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k q] [AlgebraicGeometry.IsProper q]
       (hY : topologicalKrullDim Y ≤ 1) (n : ℕ) (F : Y.Modules)
       [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (n + 1)],
       curveDegree k q hY F (n + 1) =
@@ -92,7 +94,7 @@ theorem curveDegree_eq_curveDegree_exteriorPower_of_forall_isCurve
   have := isFiniteLocallyFreeOfRank_pullback_reducedComponentι ξ
     (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)) 1
   have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self
-    ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) (n + 1)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) (n + 1)
   unfold componentDegree
   rw [hcurve _ (reducedComponentι X ξ ≫ p) _ n]
   exact curveDegree_eq_of_iso k _ _ 1
@@ -155,3 +157,4 @@ theorem eulerCharacteristic_eq_curveChernDegreeDet_add (hdim : topologicalKrullD
 end AlgebraicGeometry
 
 end
+end Stacks

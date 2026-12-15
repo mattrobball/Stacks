@@ -25,9 +25,10 @@ isomorphic, models of the base changes `X_V`.
 * `CategoryTheory.PullbackData.relHomFunctorConeIso`: the isomorphism of relative Hom functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.PullbackData
 
@@ -88,7 +89,7 @@ def relHomFunctorConeIso (κ : ConeTo π a₀) (κ' : ConeTo π' a₀) (Ψ : I �
     exact key α
 
 /-- Conjugation by a comparison carries isomorphisms to isomorphisms. -/
-instance _root_.CategoryTheory.Functor.isIso_conjHom {C D₁ D₂ : Type*} [Category* C]
+instance _root_.Stacks.CategoryTheory.Functor.isIso_conjHom {C D₁ D₂ : Type*} [Category* C]
     [Category* D₁] [Category* D₂] {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂}
     (e : P₂ ≅ P₁ ⋙ L) {M N : C} (α : P₁.obj M ⟶ P₁.obj N) [IsIso α] :
     IsIso (Functor.conjHom e α) := by
@@ -96,7 +97,7 @@ instance _root_.CategoryTheory.Functor.isIso_conjHom {C D₁ D₂ : Type*} [Cate
   infer_instance
 
 /-- Conjugation by a comparison is compatible with composition. -/
-theorem _root_.CategoryTheory.Functor.conjHom_comp_conjHom {C D₁ D₂ : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.conjHom_comp_conjHom {C D₁ D₂ : Type*} [Category* C]
     [Category* D₁] [Category* D₂] {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂}
     (e : P₂ ≅ P₁ ⋙ L) {M N K : C} (α : P₁.obj M ⟶ P₁.obj N) (β : P₁.obj N ⟶ P₁.obj K) :
     Functor.conjHom e α ≫ Functor.conjHom e β = Functor.conjHom e (α ≫ β) := by
@@ -294,3 +295,4 @@ end IsomAsFibreProduct
 end CategoryTheory.PullbackData
 
 end
+end Stacks

@@ -111,14 +111,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- **The `i`-th standard chart of `ℙⁿ_S`**: the preimage of the standard open `D₊(Tᵢ)` of the
 integral model along the projection `ℙⁿ_S ⟶ ℙⁿ_ℤ`. These are the opens over which the source of
 [Stacks, Tag 01VS] compares coordinates in step 4. -/
-def standardChart (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) :
-    (projectiveSpaceOver n S).Opens :=
-  toIntegralAtUniverse n S ⁻¹ᵁ Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)
+def _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.standardChart (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) :
+    (Stacks.AlgebraicGeometry.projectiveSpaceOver n S).Opens :=
+  Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ⁻¹ᵁ Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)
 
 /-- **The variables span the irrelevant ideal of `ℤ[T₀, …, Tₙ]`.** A homogeneous polynomial of
 positive degree has every member of its support of positive total degree, hence divisible by some
 variable. -/
-theorem irrelevant_coordGrading_le_span_X (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X (n : ℕ) :
     (HomogeneousIdeal.irrelevant (coordGrading.{u} n)).toIdeal ≤
       Ideal.span (Set.range (MvPolynomial.X : Fin (n + 1) → coordRing.{u} n)) := by
   rw [HomogeneousIdeal.toIdeal_irrelevant_le]
@@ -139,14 +139,14 @@ theorem irrelevant_coordGrading_le_span_X (n : ℕ) :
 
 /-- **The standard charts cover `ℙⁿ_S`.** The standard opens `D₊(Tᵢ)` cover the integral model by
 `AlgebraicGeometry.Proj.iSup_basicOpen_eq_top`, and the charts are their preimages. -/
-theorem iSup_standardChart (n : ℕ) (S : Scheme.{u}) :
-    ⨆ i, standardChart n S i = ⊤ := by
+theorem _root_.Stacks.AlgebraicGeometry.projectiveSpaceOver.iSup_standardChart (n : ℕ) (S : Scheme.{u}) :
+    ⨆ i, Stacks.AlgebraicGeometry.projectiveSpaceOver.standardChart n S i = ⊤ := by
   have hint : ⨆ i : Fin (n + 1),
       Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) = ⊤ :=
-    Proj.iSup_basicOpen_eq_top _ _ (irrelevant_coordGrading_le_span_X n)
+    Proj.iSup_basicOpen_eq_top _ _ (Stacks.AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X n)
   refine top_le_iff.mp fun x _ => TopologicalSpace.Opens.mem_iSup.mpr ?_
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    (hint.ge (show (toIntegralAtUniverse n S).base x ∈ (⊤ : (projectiveSpaceAtUniverse.{u} n).Opens)
+    (hint.ge (show (Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S).base x ∈ (⊤ : (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens)
       from trivial))
   exact ⟨i, hi⟩
 
@@ -170,18 +170,18 @@ The hypothesis `hchart` is the pinning that
 every one of its instances is used: on `X_{s_k}` the morphism is the one of the ratio family, whose
 preimage of `D₊(Tᵢ)` is `X.basicOpen (sᵢ / s_k) = X_{sᵢ} ⊓ X_{s_k}`. -/
 theorem preimage_standardChart {S : Scheme.{u}} (s : Fin (n + 1) → Γ(L, ⊤))
-    (hs : GeneratesStalks s) (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (hs : GeneratesStalks s) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     (i : Fin (n + 1)) :
-    p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i = nvCover s i := by
-  have key : ∀ k, p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i ⊓ nvCover s k =
+    p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i = nvCover s i := by
+  have key : ∀ k, p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i ⊓ nvCover s k =
       nvCover s i ⊓ nvCover s k := by
     intro k
-    have h1 : (nvCover s k).ι ⁻¹ᵁ (p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i) =
+    have h1 : (nvCover s k).ι ⁻¹ᵁ (p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) =
         (nvCover s k).toScheme.basicOpen (chartRatio s k i) := by
-      have hc : (nvCover s k).ι ⁻¹ᵁ (p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i) =
-          ((nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
+      have hc : (nvCover s k).ι ⁻¹ᵁ (p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) =
+          ((nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
             Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := rfl
       rw [hc, hchart k]
       exact Stacks.SectionsToProjectiveSpace.preimage_basicOpen (chartRatio s k)
@@ -215,13 +215,13 @@ whole chart: the image of `X_{sᵢ}` is closed in `Vᵢ ×_ℤ D₊(Tᵢ)` and n
 `S ×_ℤ D₊(Tᵢ)` when `Vᵢ ≠ S`. A closed immersion into the chart is of course a special case, by
 Mathlib's instance `AlgebraicGeometry.IsImmersion` of `AlgebraicGeometry.IsClosedImmersion`. -/
 theorem isImmersion_of_isImmersion_standardChart {S : Scheme.{u}}
-    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     (hcl : ∀ i, ∃ g : (nvCover s i).toScheme ⟶
-        (projectiveSpaceOver.standardChart n S i).toScheme,
+        (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).toScheme,
       IsImmersion g ∧
-        g ≫ (projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p) :
+        g ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p) :
     IsImmersion p := by
   have hrr : MorphismProperty.RespectsRight (@IsImmersion) (@IsOpenImmersion) :=
     ⟨fun i hi g hg => by
@@ -234,10 +234,10 @@ theorem isImmersion_of_isImmersion_standardChart {S : Scheme.{u}}
   apply IsZariskiLocalAtTarget.of_forall_source_exists_preimage (P := @IsImmersion) p
   intro x
   obtain ⟨i, hi⟩ := exists_mem_nvCover_of_generatesStalks s hs x
-  have hpre : p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i = nvCover s i :=
+  have hpre : p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i = nvCover s i :=
     preimage_standardChart s hs p hchart i
-  refine ⟨projectiveSpaceOver.standardChart n S i, ?_, ?_⟩
-  · exact show x ∈ p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i from hpre ▸ hi
+  refine ⟨AlgebraicGeometry.projectiveSpaceOver.standardChart n S i, ?_, ?_⟩
+  · exact show x ∈ p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i from hpre ▸ hi
   · rw [hpre]
     obtain ⟨g, hg, hgfac⟩ := hcl i
     rw [← hgfac]
@@ -252,14 +252,14 @@ by `Stacks.AmpleImmersionReduction.preimage_standardChart`. Recorded so that no 
 the chartwise condition is weaker than the global one: what step 4 buys is that the condition
 becomes *local*, hence a question about a ring map, not that it becomes a smaller statement. -/
 theorem isImmersion_standardChart_of_isImmersion {S : Scheme.{u}}
-    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ projectiveSpaceOver n S)
-    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hchart : ∀ k, (nvCover s k).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s k) (span_range_chartRatio s k))
     [IsImmersion p] (i : Fin (n + 1)) :
-    ∃ g : (nvCover s i).toScheme ⟶ (projectiveSpaceOver.standardChart n S i).toScheme,
+    ∃ g : (nvCover s i).toScheme ⟶ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).toScheme,
       IsImmersion g ∧
-        g ≫ (projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p :=
-  ⟨p.resLE (projectiveSpaceOver.standardChart n S i) (nvCover s i)
+        g ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p :=
+  ⟨p.resLE (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) (nvCover s i)
       (preimage_standardChart s hs p hchart i).ge,
     inferInstance, Scheme.Hom.resLE_comp_ι _ _⟩
 
@@ -273,15 +273,15 @@ So the hypothesis of
 `Stacks.AmpleImmersionReduction.isImmersion_of_isImmersion_standardChart` need only be met by a
 closed immersion into *some* open subscheme of the chart, which is what this supplies. -/
 theorem exists_isImmersion_standardChart_of_isClosedImmersion_le {S : Scheme.{u}}
-    (s : Fin (n + 1) → Γ(L, ⊤)) (p : X ⟶ projectiveSpaceOver n S) (i : Fin (n + 1))
-    (V : (projectiveSpaceOver n S).Opens)
-    (hV : V ≤ projectiveSpaceOver.standardChart n S i)
+    (s : Fin (n + 1) → Γ(L, ⊤)) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (i : Fin (n + 1))
+    (V : (AlgebraicGeometry.projectiveSpaceOver n S).Opens)
+    (hV : V ≤ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i)
     (g : (nvCover s i).toScheme ⟶ V.toScheme) [IsClosedImmersion g]
     (hfac : g ≫ V.ι = (nvCover s i).ι ≫ p) :
-    ∃ g' : (nvCover s i).toScheme ⟶ (projectiveSpaceOver.standardChart n S i).toScheme,
+    ∃ g' : (nvCover s i).toScheme ⟶ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).toScheme,
       IsImmersion g' ∧
-        g' ≫ (projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p :=
-  ⟨g ≫ (projectiveSpaceOver n S).homOfLE hV, inferInstance, by
+        g' ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p :=
+  ⟨g ≫ (AlgebraicGeometry.projectiveSpaceOver n S).homOfLE hV, inferInstance, by
     rw [Category.assoc, Scheme.homOfLE_ι, hfac]⟩
 
 /-! ### The input that replaces `ChartImmersion` -/
@@ -308,15 +308,15 @@ def ChartwiseImmersion (f : X ⟶ S) (L : X.Modules)
   Stacks.Ample.IsAmple X L → LocallyOfFiniteType f →
     ∃ (N : ℤ) (m : ℕ) (s : Fin (m + 1) → Γ(tensorPowModule X L N, ⊤)),
       1 ≤ N ∧ GeneratesStalks s ∧
-        ∀ p : X ⟶ projectiveSpaceOver m S,
+        ∀ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver m S,
           p ≫ pullback.fst (terminal.from S)
-              (terminal.from (projectiveSpaceAtUniverse.{u} m)) = f →
-            (∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse m S =
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m)) = f →
+            (∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m S =
               toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) →
             ∀ i, ∃ g : (nvCover s i).toScheme ⟶
-                (projectiveSpaceOver.standardChart m S i).toScheme,
+                (AlgebraicGeometry.projectiveSpaceOver.standardChart m S i).toScheme,
               IsImmersion g ∧
-                g ≫ (projectiveSpaceOver.standardChart m S i).ι = (nvCover s i).ι ≫ p
+                g ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart m S i).ι = (nvCover s i).ι ≫ p
 
 /-- **`Stacks.AmpleImmersionReduction.ChartImmersion` from
 `Stacks.AmpleImmersionReduction.ChartwiseImmersion`**: step 4 of the proof of [Stacks, Tag 01VS]

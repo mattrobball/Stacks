@@ -34,9 +34,10 @@ embeds into a finite power of `N`, so its cardinality is bounded by that of `N`.
 * [Stacks Project, Tag 09TI](https://stacks.math.columbia.edu/tag/09TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -70,7 +71,7 @@ theorem mk_le_max_aleph0_of_indecomposable_injective (R : Type u) [CommRing R]
     indecomposable_injective_has_artinian_stages R E hE
   let A := Localization.AtPrime p
   let Q (n : ℕ) := Dualizing.maximalIdealPowTorsion A (ModuleCat.of A E) n
-  have hA : #A ≤ max ℵ₀ #R := mk_le_of_isLocalization p.primeCompl A
+  have hA : #A ≤ max ℵ₀ #R := Cardinal.mk_le_of_isLocalization p.primeCompl A
   have hQ (n : ℕ) : #(Q n) ≤ max ℵ₀ #R := by
     have := hfin n
     exact (mk_le_max_aleph0_of_finite (A ⧸ IsLocalRing.maximalIdeal A ^ (n + 1)) (Q n)).trans
@@ -178,7 +179,7 @@ theorem injective_module_colimit_card_le (R : Type u) [CommRing R] [IsNoetherian
       _ = #((a : ι) → X a) :=
           Cardinal.mk_congr (DirectSum.linearEquivFunOnFintype R ι X).toEquiv
       _ = ∏ a : ι, #(X a) := by rw [mk_pi, prod_eq_of_fintype, lift_id]
-      _ ≤ max ℵ₀ #R := prod_le_of_le_of_aleph0_le Finset.univ _ _ (le_max_left _ _)
+      _ ≤ max ℵ₀ #R := Cardinal.prod_le_of_le_of_aleph0_le Finset.univ _ _ (le_max_left _ _)
           fun a _ => (mk_le_mk_of_subset (Set.subset_univ _)).trans
             ((Cardinal.mk_set_le _).trans (by
               simpa using mk_le_max_aleph0_of_indecomposable_injective R (E a.val) (hind a.val)))
@@ -235,3 +236,4 @@ theorem exists_filtered_colimit_tilde_pushforwards_artinian_card_le
 end AlgebraicGeometry
 
 end
+end Stacks

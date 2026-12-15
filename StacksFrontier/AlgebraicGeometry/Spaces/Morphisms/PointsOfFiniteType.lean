@@ -130,13 +130,15 @@ required `k`-point.
 * [Stacks Project, Tag 06EL](https://stacks.math.columbia.edu/tag/06EL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite type points of a scheme
 
@@ -146,29 +148,29 @@ internally. -/
 
 /-- A closed point of a scheme is a finite type point: the morphism from the spectrum of its
 residue field is a closed immersion. -/
-private theorem isFiniteTypePoint_of_isClosed_singleton {Z : Scheme.{u}} {z : Z}
+private theorem isFiniteTypePoint_of_isClosed_singleton {Z : AlgebraicGeometry.Scheme.{u}} {z : Z}
     (hz : IsClosed ({z} : Set Z)) : AlgebraicGeometry.IsFiniteTypePoint z := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion (Z.fromSpecResidueField z) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hz
-  have hlft : LocallyOfFiniteType (Z.fromSpecResidueField z) := inferInstance
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hz
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (Z.fromSpecResidueField z) := inferInstance
   exact ((finiteType_specField_tfae (Z.fromSpecResidueField z)).out 2 1).mp hlft
 
 /-- A finite type point of a scheme is closed in some affine open neighbourhood of it. This is
 the implication from condition (2) to condition (4) of Stacks 01TA for the morphism from the
 spectrum of the residue field at that point. -/
-private theorem exists_affineOpen_isClosed_singleton {Z : Scheme.{u}} {z : Z}
+private theorem exists_affineOpen_isClosed_singleton {Z : AlgebraicGeometry.Scheme.{u}} {z : Z}
     (hz : AlgebraicGeometry.IsFiniteTypePoint z) :
     ∃ (V : Z.affineOpens) (hzV : z ∈ V.val), IsClosed ({(⟨z, hzV⟩ : V.val)} : Set V.val) := by
   obtain ⟨V, -, w, hw, hclosed, -⟩ :=
     ((finiteType_specField_tfae (Z.fromSpecResidueField z)).out 2 4).mp hz.1
   have hwz : (w : Z) = z :=
-    hw.trans ((Scheme.SpecToEquivOfField_apply_fst _ _ _).trans
-      (Scheme.fromSpecResidueField_apply _ _))
+    hw.trans ((AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst _ _ _).trans
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _))
   refine ⟨V, hwz ▸ w.property, ?_⟩
   rw [show (⟨z, hwz ▸ w.property⟩ : V.val) = w from Subtype.ext hwz.symm]
   exact hclosed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -204,7 +206,7 @@ algebraic spaces exactly when the morphism of schemes underlying it is. This is
 locally of finite type. -/
 public theorem isLocallyOfFiniteType_yoneda_map_iff {U V : BigFppfOver B S hS} (k : U ⟶ V) :
     IsLocallyOfFiniteType B S hS (yoneda.map k) ↔
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) :=
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) :=
   holdsOnEveryEtaleChart_yoneda_map_iff B S hS
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget k
 
@@ -304,7 +306,7 @@ private theorem exists_isAffine_isClosed_etaleChart_of_isFiniteTypePoint
     {x : points B S hS X} (hx : IsFiniteTypePoint B S hS X x) :
     ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
       (p : FieldValuedPoint B S hS (yoneda.obj U)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS φ ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS φ ∧
         IsClosed ({schemePoint B S hS U p} : Set ((BigFppfOver.toScheme B S hS).obj U)) ∧
         pointsMap B S hS (yoneda.obj U) φ (p.class B S hS (yoneda.obj U)) = x := by
   obtain ⟨p, hpx, hplft⟩ := hx
@@ -315,14 +317,14 @@ private theorem exists_isAffine_isClosed_etaleChart_of_isFiniteTypePoint
   set fst := hφsurj.rep.fst' η
   set snd := hφsurj.rep.snd η
   have hsq : IsPullback (yoneda.map fst) (yoneda.map snd) φ η := hφsurj.rep.isPullback' η
-  have hsndSurj : Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
+  have hsndSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
     hφsurj.property η (yoneda.map fst) snd hsq
-  have hsndEtale : Etale ((BigFppfOver.toScheme B S hS).map snd) :=
+  have hsndEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) :=
     hφetale.property η (yoneda.map fst) snd hsq
-  have hfstLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map fst) :=
+  have hfstLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map fst) :=
     hplft W U (yoneda.map snd) φ fst
       ((presheaf_yoneda_map_etale_iff B S hS snd).2 hsndEtale) hφetale hsq.w
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map fst) := hfstLft
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map fst) := hfstLft
   obtain ⟨w₀, -⟩ := hsndSurj.surj (IsLocalRing.closedPoint p.carrier)
   obtain ⟨w, -, hwft⟩ := AlgebraicGeometry.inter_finiteTypePoints_nonempty
     (S := (BigFppfOver.toScheme B S hS).obj W) (T := Set.univ)
@@ -342,7 +344,7 @@ private theorem exists_isAffine_isClosed_etaleChart_of_isFiniteTypePoint
   have hjmap : (BigFppfOver.toScheme B S hS).map j = V.val.ι := by
     change B.inclusion.map α = _
     rw [hα, Functor.map_preimage]
-  have hjEtale : Etale ((BigFppfOver.toScheme B S hS).map j) := by
+  have hjEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := by
     rw [hjmap]; infer_instance
   set z : (BigFppfOver.toScheme B S hS).obj Uv :=
     show V.val.toScheme from ⟨(BigFppfOver.toScheme B S hS).map fst w, hyV⟩
@@ -418,7 +420,7 @@ theorem isFiniteTypePoint_iff_exists_isAffine_isClosed_etaleChart
     IsFiniteTypePoint B S hS X x ↔
       ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
         (p : FieldValuedPoint B S hS (yoneda.obj U)),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS φ ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS φ ∧
           IsClosed ({schemePoint B S hS U p} : Set ((BigFppfOver.toScheme B S hS).obj U)) ∧
           pointsMap B S hS (yoneda.obj U) φ (p.class B S hS (yoneda.obj U)) = x := by
   refine ⟨exists_isAffine_isClosed_etaleChart_of_isFiniteTypePoint B S hS hX, ?_⟩
@@ -559,7 +561,7 @@ theorem isFiniteTypePoint_iff_exists_singleton_space
     obtain ⟨z₀, -⟩ := surjective_pointsToScheme B S hS (p.siteObject B S hS X)
       (IsLocalRing.closedPoint p.carrier)
     have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS X)) := by
-      change Subsingleton (Spec (CommRingCat.of p.carrier))
+      change Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))
       infer_instance
     refine ⟨yoneda.obj (p.siteObject B S hS X),
       isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS X), yonedaEquiv.symm p.value,
@@ -610,8 +612,8 @@ theorem isSurjective_iff_surjective_app_isAlgClosed
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f) :
     IsSurjective B S hS f ↔
-      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-        (b : Spec (.of k) ⟶ S),
+      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (b : AlgebraicGeometry.Spec (.of k) ⟶ S),
         Function.Surjective
           (f.app (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))) := by
   constructor
@@ -621,7 +623,7 @@ theorem isSurjective_iff_surjective_app_isAlgClosed
     set q : yoneda.obj T ⟶ Y := yonedaEquiv.symm y with hq
     obtain ⟨U, a, hasurj, haetale⟩ := hX.exists_atlas
     have hcompSurj : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (a ≫ f) :=
       (presheafSurjective_iff_isSurjective_yoneda B S hS Y hY U (a ≫ f)).2 (by
         rw [show IsSurjective B S hS (a ≫ f) =
@@ -638,10 +640,10 @@ theorem isSurjective_iff_surjective_app_isAlgClosed
     set sP := hcompSurj.rep.snd q
     have hsq : IsPullback (yoneda.map rP) (yoneda.map sP) (a ≫ f) q :=
       hcompSurj.rep.isPullback' q
-    have hsPSurj : Surjective ((BigFppfOver.toScheme B S hS).map sP) :=
+    have hsPSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map sP) :=
       hcompSurj.property q (yoneda.map rP) sP hsq
     -- The base change of `a ≫ f` to `Spec k` is locally of finite type.
-    have hsPLft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map sP) := by
+    have hsPLft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map sP) := by
       rw [← isLocallyOfFiniteType_yoneda_map_iff]
       refine (isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback
         (f := (ObjectProperty.homMk q :
@@ -662,22 +664,22 @@ theorem isSurjective_iff_surjective_app_isAlgClosed
         hcompLft
     -- `Spec k` is Jacobson, hence so is the base change, so it has a closed point.
     have : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj T) :=
-      inferInstanceAs (JacobsonSpace (Spec (CommRingCat.of k)))
+      inferInstanceAs (JacobsonSpace (AlgebraicGeometry.Spec (CommRingCat.of k)))
     have : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj P) :=
-      LocallyOfFiniteType.jacobsonSpace ((BigFppfOver.toScheme B S hS).map sP)
+      AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace ((BigFppfOver.toScheme B S hS).map sP)
     obtain ⟨p₀, -⟩ := hsPSurj.surj (IsLocalRing.closedPoint k)
     obtain ⟨zP, -, hzP⟩ := nonempty_inter_closedPoints
       (X := (BigFppfOver.toScheme B S hS).obj P) (Z := Set.univ)
       ⟨p₀, Set.mem_univ _⟩ isClosed_univ.isLocallyClosed
     -- A closed point of a scheme locally of finite type over an algebraically closed field
     -- is a `k`-point, hence a section of the base change.
-    set g : (BigFppfOver.toScheme B S hS).obj P ⟶ Spec (CommRingCat.of k) :=
+    set g : (BigFppfOver.toScheme B S hS).obj P ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
       (BigFppfOver.toScheme B S hS).map sP
-    have : LocallyOfFiniteType g := hsPLft
-    set sec : Spec (CommRingCat.of k) ⟶ (BigFppfOver.toScheme B S hS).obj P :=
-      pointOfClosedPoint g zP (mem_closedPoints_iff.mp hzP)
+    have : AlgebraicGeometry.LocallyOfFiniteType g := hsPLft
+    set sec : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ (BigFppfOver.toScheme B S hS).obj P :=
+      AlgebraicGeometry.pointOfClosedPoint g zP (mem_closedPoints_iff.mp hzP)
     have hsecComp : sec ≫ (BigFppfOver.toScheme B S hS).map sP =
-        𝟙 (Spec (CommRingCat.of k)) := pointOfClosedPoint_comp g zP _
+        𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k)) := AlgebraicGeometry.pointOfClosedPoint_comp g zP _
     -- Transport the section to the site.
     set secBase : B.obj hk ⟶ P.left :=
       B.inclusion.preimage (X := B.obj hk) (Y := P.left) sec with hsecBase
@@ -721,3 +723,4 @@ theorem isSurjective_iff_surjective_app_isAlgClosed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

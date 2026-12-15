@@ -200,9 +200,9 @@ theorem isQuasicoherent_sup {X : Scheme.{u}} {F : X.Modules} [F.IsQuasicoherent]
 /-- The join of two `κ`-generated subobjects is `κ`-generated, for `κ` infinite. -/
 theorem isCardinalGenerated_sup {X : Scheme.{u}} {F : X.Modules} {κ : Cardinal.{u}}
     (hκ : ℵ₀ ≤ κ) (G H : Subobject F)
-    (hG : IsCardinalGenerated (R := X.ringCatSheaf) (G : X.Modules) κ)
-    (hH : IsCardinalGenerated (R := X.ringCatSheaf) (H : X.Modules) κ) :
-    IsCardinalGenerated (R := X.ringCatSheaf) ((G ⊔ H : Subobject F) : X.Modules) κ := by
+    (hG : SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf) (G : X.Modules) κ)
+    (hH : SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf) (H : X.Modules) κ) :
+    SheafOfModules.IsCardinalGenerated (R := X.ringCatSheaf) ((G ⊔ H : Subobject F) : X.Modules) κ := by
   rw [← joinSubobject_eq_sup]
   exact CardinalGeneration.isCardinalGenerated_joinSubobject hκ G H hG hH
 
@@ -287,7 +287,7 @@ instance mono_pullbackArrow [D.IsFlat] (φ : D.Φ) (G : Subobject (M.F (D.j φ).
   have hlim : PreservesFiniteLimits (Scheme.Modules.pullback (D.f φ)) :=
     preservesFiniteLimits_modulesPullback_of_flat (D.f φ)
   have hmono : (Scheme.Modules.pullback (D.f φ)).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have h1 : Mono ((Scheme.Modules.pullback (D.f φ)).map G.arrow) := hmono.preserves _
   have hi : Mono (M.α φ).hom := IsIso.mono_of_iso _
   exact mono_comp _ _
@@ -425,7 +425,7 @@ theorem le_join_right (N N' : Subcrystal M) : N' ≤ N.join N' := fun _ => le_su
 /-- A submodule of a crystal is `κ`-generated when each of its components is `κ`-generated in
 the sense of Stacks 077L. -/
 def IsCardinalGenerated (N : Subcrystal M) (κ : Cardinal.{u}) : Prop :=
-  ∀ i : D.I, Stacks.AlgebraicGeometry.CardinalGeneration.IsCardinalGenerated
+  ∀ i : D.I, SheafOfModules.IsCardinalGenerated
     (R := (D.X i).ringCatSheaf) ((N.sub i : (D.X i).Modules)) κ
 
 /-- The zero submodule of a crystal is `κ`-generated for every cardinal `κ`. -/
@@ -453,7 +453,7 @@ larger than the cardinality of `I` and of `Φ`, and, through the size of each `X
 the number of affine opens of each `X i` and than the cardinality of the sections of its
 structure sheaf over each of them. -/
 def cardinalBound (D : SchemeSystem.{u}) : Cardinal.{u} :=
-  max (max ℵ₀ (max #D.I #D.Φ)) (⨆ i : D.I, (D.X i).size)
+  max (max ℵ₀ (max #D.I #D.Φ)) (⨆ i : D.I, (AlgebraicGeometry.Scheme.size (D.X i)))
 
 /-- The cardinal attached to a system of schemes is infinite. -/
 theorem aleph0_le_cardinalBound (D : SchemeSystem.{u}) : ℵ₀ ≤ cardinalBound D :=
@@ -469,20 +469,20 @@ theorem mk_Phi_le_cardinalBound (D : SchemeSystem.{u}) : #D.Φ ≤ cardinalBound
 
 /-- The cardinal attached to a system of schemes dominates the size of each of its schemes. -/
 theorem size_le_cardinalBound (D : SchemeSystem.{u}) (i : D.I) :
-    (D.X i).size ≤ cardinalBound D :=
+    (AlgebraicGeometry.Scheme.size (D.X i)) ≤ cardinalBound D :=
   (le_ciSup bddAbove_of_small i).trans (le_max_right _ _)
 
 /-- The cardinal attached to a system of schemes dominates the number of affine opens of each of
 its schemes. -/
 theorem mk_affineOpens_le_cardinalBound (D : SchemeSystem.{u}) (i : D.I) :
     #(D.X i).affineOpens ≤ cardinalBound D :=
-  ((D.X i).mk_affineOpens_le_size).trans (size_le_cardinalBound D i)
+  ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size (D.X i))).trans (size_le_cardinalBound D i)
 
 /-- The cardinal attached to a system of schemes dominates the cardinality of the sections of
 the structure sheaf of each of its schemes over each affine open. -/
 theorem mk_sections_le_cardinalBound (D : SchemeSystem.{u}) (i : D.I)
     (U : (D.X i).affineOpens) : #Γ(D.X i, U.val) ≤ cardinalBound D :=
-  ((D.X i).mk_sections_le_size U).trans (size_le_cardinalBound D i)
+  ((AlgebraicGeometry.Scheme.mk_sections_le_size (D.X i) U)).trans (size_le_cardinalBound D i)
 
 /-! ### Directedness -/
 

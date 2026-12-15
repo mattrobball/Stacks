@@ -31,15 +31,17 @@ property is fpqc local on the target ([Stacks, Tag 02L6]).
 * [Stacks Project, Tag 02L6](https://stacks.math.columbia.edu/tag/02L6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.ClosedSubschemeDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {P : Scheme.{u}}
+variable {P : AlgebraicGeometry.Scheme.{u}}
 
 /-- A property of schemes over `P` is *stable under pullback* if a scheme mapping to one with the
 property has it too. -/
@@ -50,7 +52,7 @@ variable {Φ : Over P → Prop}
 
 /-- A scheme over the base with the property, mapping to a member `V` of the family, lifts over
 the base to the local representative over `V`. -/
-theorem exists_lift (hΦ : IsStableUnderPullback Φ) {V : Scheme.{u}} (r : V ⟶ P) (Z : Over V)
+theorem exists_lift (hΦ : IsStableUnderPullback Φ) {V : AlgebraicGeometry.Scheme.{u}} (r : V ⟶ P) (Z : Over V)
     (hZ : ∀ T : Over V, Φ ((Over.map r).obj T) ↔ Nonempty (T ⟶ Z))
     {T : Over P} (a : T ⟶ Over.mk r) (hT : Φ T) :
     ∃ b : T ⟶ (Over.map r).obj Z, b ≫ structureMap r Z = a := by
@@ -63,7 +65,7 @@ theorem exists_lift (hΦ : IsStableUnderPullback Φ) {V : Scheme.{u}} (r : V ⟶
   rw [← Category.assoc, Over.w b]
   exact Over.w a
 
-variable {U V : Scheme.{u}} (q : U ⟶ P) (r : V ⟶ P) (W : Over U) (Z : Over V)
+variable {U V : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ P) (r : V ⟶ P) (W : Over U) (Z : Over V)
 
 /-- The comparison morphism between two local representatives over the pairwise fibre product:
 the first factor has the property, so it lifts to the second representative. -/
@@ -93,7 +95,7 @@ attribute [local simp] transition_fst transition_snd
 
 /-- The structure map of a local representative is a monomorphism when the representative's own
 structure morphism is. -/
-theorem mono_structureMap {S U' : Scheme.{u}} (q' : U' ⟶ S) (W' : Over U') [Mono W'.hom] :
+theorem mono_structureMap {S U' : AlgebraicGeometry.Scheme.{u}} (q' : U' ⟶ S) (W' : Over U') [Mono W'.hom] :
     Mono (structureMap q' W') :=
   (Over.forget S).mono_of_mono_map (inferInstanceAs (Mono W'.hom))
 
@@ -119,7 +121,7 @@ def transitionIso (hΦ : IsStableUnderPullback Φ) [Mono W.hom] [Mono Z.hom]
     · refine (cancel_mono (structureMap r Z)).mp ?_
       simp
 
-variable {I : Type v} {U : I → Scheme.{u}} (q : ∀ i, U i ⟶ P) (W : ∀ i, Over (U i))
+variable {I : Type v} {U : I → AlgebraicGeometry.Scheme.{u}} (q : ∀ i, U i ⟶ P) (W : ∀ i, Over (U i))
 
 /-- **The local representatives form a descent datum.** The gluing isomorphisms are the
 comparison morphisms, and the cocycle condition holds because any two morphisms into a local
@@ -133,13 +135,13 @@ def descentData (hΦ : IsStableUnderPullback Φ) [∀ i, Mono (W i).hom]
   cocycle i j k := by
     change prod.map (transition (q i) (q j) (W i) (W j) hΦ ((h i (W i)).mpr ⟨𝟙 _⟩) (h j))
         (𝟙 _) ≫
-      prodMapLastTwo (transition (q j) (q k) (W j) (W k) hΦ ((h j (W j)).mpr ⟨𝟙 _⟩) (h k)) =
-        prodMapFirstThird (transition (q i) (q k) (W i) (W k) hΦ ((h i (W i)).mpr ⟨𝟙 _⟩) (h k))
+      CategoryTheory.Limits.prodMapLastTwo (transition (q j) (q k) (W j) (W k) hΦ ((h j (W j)).mpr ⟨𝟙 _⟩) (h k)) =
+        CategoryTheory.Limits.prodMapFirstThird (transition (q i) (q k) (W i) (W k) hΦ ((h i (W i)).mpr ⟨𝟙 _⟩) (h k))
     refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_
-    · simp [prodMapLastTwo, prodMapFirstThird]
-    · simp [prodMapLastTwo, prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
     · refine (cancel_mono (structureMap (q k) (W k))).mp ?_
-      simp [prodMapLastTwo, prodMapFirstThird]
+      simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
 
 /-- **Closed subschemes characterized locally glue along an fpqc covering.** Let `{q i}` be an
 fpqc covering of `P`, let `Φ` be a property of schemes over `P` stable under pullback, and let
@@ -148,20 +150,20 @@ through `W i`. Then there is a closed subscheme of `P` whose pullback to each `U
 isomorphic to `W i` over `U i`. -/
 @[sga "3 IV 6.4.1" "partial"]
 theorem exists_isClosedImmersion_of_localRepresentatives
-    (hq : Presieve.ofArrows U q ∈ Scheme.fpqcPrecoverage P) (hΦ : IsStableUnderPullback Φ)
-    [∀ i, IsClosedImmersion (W i).hom]
+    (hq : Presieve.ofArrows U q ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage P) (hΦ : IsStableUnderPullback Φ)
+    [∀ i, AlgebraicGeometry.IsClosedImmersion (W i).hom]
     (h : ∀ i, ∀ T : Over (U i), Φ ((Over.map (q i)).obj T) ↔ Nonempty (T ⟶ W i)) :
-    ∃ Z : Over P, IsClosedImmersion Z.hom ∧
+    ∃ Z : Over P, AlgebraicGeometry.IsClosedImmersion Z.hom ∧
       ∀ i, Nonempty ((Over.pullback (q i)).obj Z ≅ W i) := by
   let d := descentData q W hΦ h
   obtain ⟨Z, ⟨e⟩⟩ := DescentData.isFamilyEffective_of_isClosedImmersion q hq d
-    fun i ↦ inferInstanceAs (IsClosedImmersion (W i).hom)
+    fun i ↦ inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (W i).hom)
   let ei (i : I) : (Over.pullback (q i)).obj Z ≅ W i :=
     (eqToIso ((canonicalFamilyDescentFunctor q).obj Z i)).symm ≪≫
       (DescentData.evaluation i).mapIso e
   refine ⟨Z, ?_, fun i ↦ ⟨ei i⟩⟩
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-    (P := @IsClosedImmersion) hq ?_
+    (P := @AlgebraicGeometry.IsClosedImmersion) hq ?_
   rintro V' g' _ ⟨i⟩
   have : IsIso (ei i).hom.left := Functor.map_isIso (Over.forget (U i)) (ei i).hom
   have hw : (ei i).hom.left ≫ (W i).hom = pullback.snd Z.hom (q i) := Over.w (ei i).hom
@@ -171,26 +173,27 @@ theorem exists_isClosedImmersion_of_localRepresentatives
 end AlgebraicGeometry.ClosedSubschemeDescent
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 open ClosedSubschemeDescent
 
 /-- Precomposing can only enlarge the kernel ideal sheaf: `ker g ≤ ker (f ≫ g)`. -/
-theorem ker_le_ker_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) : g.ker ≤ (f ≫ g).ker := by
-  rw [← map_ker, ← map_bot]
-  exact map_mono g bot_le
+theorem ker_le_ker_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) : g.ker ≤ (f ≫ g).ker := by
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ker, ← AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
+  exact AlgebraicGeometry.Scheme.IdealSheafData.map_mono g bot_le
 
 /-- A morphism factors through the closed subscheme cut out by `J` exactly when `J` is contained in
 its kernel. -/
-theorem nonempty_overHom_iff {Y : Scheme.{u}} (J : Y.IdealSheafData) (T : Over Y) :
+theorem nonempty_overHom_iff {Y : AlgebraicGeometry.Scheme.{u}} (J : Y.IdealSheafData) (T : Over Y) :
     Nonempty (T ⟶ Over.mk J.subschemeι) ↔ J ≤ T.hom.ker := by
   refine ⟨fun ⟨b⟩ ↦ ?_, fun h ↦ ?_⟩
-  · calc J = J.subschemeι.ker := (ker_subschemeι J).symm
+  · calc J = J.subschemeι.ker := (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι J).symm
       _ ≤ (b.left ≫ J.subschemeι).ker := ker_le_ker_comp _ _
-      _ = T.hom.ker := congrArg Scheme.Hom.ker (Over.w b)
-  · exact ⟨Over.homMk (IsClosedImmersion.lift J.subschemeι T.hom (by rwa [ker_subschemeι]))
-      (IsClosedImmersion.lift_fac _ _ _)⟩
+      _ = T.hom.ker := congrArg AlgebraicGeometry.Scheme.Hom.ker (Over.w b)
+  · exact ⟨Over.homMk (AlgebraicGeometry.IsClosedImmersion.lift J.subschemeι T.hom (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]))
+      (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _)⟩
 
-variable {I : Type v} {P : Scheme.{u}} {U : I → Scheme.{u}} (q : ∀ i, U i ⟶ P)
+variable {I : Type v} {P : AlgebraicGeometry.Scheme.{u}} {U : I → AlgebraicGeometry.Scheme.{u}} (q : ∀ i, U i ⟶ P)
   (J : ∀ i, (U i).IdealSheafData)
 
 /-- The property of a scheme over `P` that its pullback to each `U j` lies in the closed subscheme
@@ -234,7 +237,7 @@ theorem liesInFamily_map_iff
     have hm' : m ≫ pullback.fst (q i) (q j) = pullback.fst (T.hom ≫ q i) (q j) ≫ T.hom := by
       simp only [m, pullback.map, Category.comp_id]
       exact pullback.lift_fst _ _ _
-    rw [hm, ← map_ker, le_map_iff_comap_le, ← hJ, ← le_map_iff_comap_le, map_ker, hm']
+    rw [hm, ← AlgebraicGeometry.Scheme.IdealSheafData.map_ker, AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le, ← hJ, ← AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le, AlgebraicGeometry.Scheme.IdealSheafData.map_ker, hm']
     exact h.trans (ker_le_ker_comp _ _)
 
 /-- **Ideal sheaves glue along an fpqc covering.** Let `{q i : U i ⟶ P}` be an fpqc covering and
@@ -245,11 +248,11 @@ This is effective descent of closed immersions along fpqc coverings, [Stacks, Ta
 ideal sheaves. -/
 @[sga "1 VIII 1.9" "partial", sga "3 IV 6.4.1" "partial", sga "3 VIII 6.4" "partial"]
 theorem exists_comap_eq_of_fpqc_anyIndexUniverse
-    (hq : Presieve.ofArrows U q ∈ Scheme.fpqcPrecoverage P)
+    (hq : Presieve.ofArrows U q ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage P)
     (hJ : ∀ i j, (J i).comap (pullback.fst (q i) (q j)) = (J j).comap (pullback.snd (q i) (q j))) :
     ∃ K : P.IdealSheafData, ∀ i, K.comap (q i) = J i := by
-  have : ∀ i, IsClosedImmersion (Over.mk (J i).subschemeι).hom :=
-    fun i ↦ inferInstanceAs (IsClosedImmersion (J i).subschemeι)
+  have : ∀ i, AlgebraicGeometry.IsClosedImmersion (Over.mk (J i).subschemeι).hom :=
+    fun i ↦ inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (J i).subschemeι)
   obtain ⟨Z, hZ, e⟩ := exists_isClosedImmersion_of_localRepresentatives q
     (fun i ↦ Over.mk (J i).subschemeι) hq (liesInFamily_isStableUnderPullback q J)
     (liesInFamily_map_iff q J hJ)
@@ -257,10 +260,11 @@ theorem exists_comap_eq_of_fpqc_anyIndexUniverse
   obtain ⟨ei⟩ := e i
   have : IsIso ei.hom.left := Functor.map_isIso (Over.forget (U i)) ei.hom
   have hw : ei.hom.left ≫ (J i).subschemeι = pullback.snd Z.hom (q i) := Over.w ei.hom
-  rw [← ker_fst_of_isClosedImmersion, ← ker_subschemeι (J i),
-    ← Scheme.Hom.ker_comp_of_isIso ei.hom.left, hw, ← pullbackSymmetry_hom_comp_fst,
-    Scheme.Hom.ker_comp_of_isIso]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, ← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι (J i),
+    ← AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso ei.hom.left, hw, ← pullbackSymmetry_hom_comp_fst,
+    AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

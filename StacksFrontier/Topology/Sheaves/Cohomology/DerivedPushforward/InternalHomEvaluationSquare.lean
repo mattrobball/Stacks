@@ -187,16 +187,16 @@ theorem tensorEquivIsEvaluation : TensorEquivIsEvaluation Z := by
   -- below rewrites a subterm the goal has verbatim.
   have hb := NatTrans.congr_app ((tensorBridge Z).inv.naturality (X := A)
     (Y := sheafHomObj Z B C)
-    ((RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d)) B
+    ((AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d)) B
   rw [NatTrans.comp_app, NatTrans.comp_app] at hb
   -- The source clause of Stacks 08J8, read at the identity of `sheafHomObj Z B C`: the
   -- transpose of `d`, tensored with the identity of `B`, followed by the evaluation.
-  have hns := RingedSite.derivedCurryHomEquiv_naturality_source
+  have hns := AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source
     (Stacks.SheafOfModules.ringedSite Z.sheaf) (A := sheafHomObj Z B C) (B := B) (Z := C)
-    ((RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d)
+    ((AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d)
     (𝟙 (sheafHomObj Z B C))
   refine (tensorMap_id_right Z (A' := sheafHomObj Z B C)
-      ((RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d) B
+      ((AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).symm d) B
     =≫ sheafHomEval Z B C).trans ?_
   rw [sheafHomEval, ← Category.assoc, hb, Category.assoc, ← hns]
   -- What is left is that the transpose of `d`, postcomposed with the identity, transposes back
@@ -206,7 +206,7 @@ theorem tensorEquivIsEvaluation : TensorEquivIsEvaluation Z := by
   -- `instances` transparency.  Whiskering and the `iff` only unify their conclusions with the
   -- goal, which takes the composite as the goal already has it and needs no abstraction.
   refine ((tensorBridge Z).inv.app A).app B ≫= ?_
-  exact (RingedSite.derivedCurryHomEquiv
+  exact (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv
     (Stacks.SheafOfModules.ringedSite Z.sheaf) A B C).eq_symm_apply.mp (Category.comp_id _)
 
 /-- The comparison of the two derived tensor products of this development cancels against its

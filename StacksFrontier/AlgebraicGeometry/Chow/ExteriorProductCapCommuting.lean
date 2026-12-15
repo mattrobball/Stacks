@@ -156,7 +156,7 @@ namespace Stacks.Chow
 
 section Statement
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
@@ -203,8 +203,8 @@ is read.
 It is the base change along `u` of the collapse `(X ×_S Z) ×_Z Z ≅ X ×_S Z`, followed by
 `Stacks.Chow.exteriorCapIso`. -/
 def iteratedExteriorCapIso :
-    (pullback u (pullback.fst (pullback.snd sX sZ) (𝟙 Z) ≫ pullback.snd sX sZ) : Scheme.{u}) ⟶
-      (pullback sX (u ≫ sZ) : Scheme.{u}) :=
+    (Limits.pullback u (pullback.fst (pullback.snd sX sZ) (𝟙 Z) ≫ pullback.snd sX sZ) : Scheme.{u}) ⟶
+      (Limits.pullback sX (u ≫ sZ) : Scheme.{u}) :=
   (pullbackBaseChangeOfTestIso u (pullbackIdIso (pullback.snd sX sZ)).inv
       (pullbackIdIso_inv_comp (pullback.snd sX sZ) (pullback.snd sX sZ))).hom ≫
     (exteriorCapIso sX sZ u rfl).hom
@@ -412,10 +412,10 @@ end Transport
 
 section Main
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX]
-  [IsIntegral X] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (u : Y ⟶ Z) [LocallyOfFiniteType u]
+  [AlgebraicGeometry.IsIntegral X] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (u : Y ⟶ Z) [LocallyOfFiniteType u]
   (p : ℤ) (d : ℕ) (hfp : FlatPullbackDescends C) (m : ℤ)
 
 /-- **Clause (1) of Stacks 0B0R for the base change of `X` to `Z`.** Let the base be the spectrum
@@ -597,10 +597,10 @@ end Main
 
 section Statement
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   (G : GysinSystem C) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX]
-  [IsIntegral X] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
+  [AlgebraicGeometry.IsIntegral X] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
   (u : Y ⟶ Z) [LocallyOfFiniteType u] (hu : u ≫ sZ = sY) (p : ℤ) (d : ℕ)
   (hfp : FlatPullbackDescends C) (m : ℤ)
 

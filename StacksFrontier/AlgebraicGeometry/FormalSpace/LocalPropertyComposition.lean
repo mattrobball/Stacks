@@ -118,15 +118,17 @@ which is all that the discharge above needs.
 * [Stacks Project, Tag 0DEG](https://stacks.math.columbia.edu/tag/0DEG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of morphisms of fppf sheaves obtained by composing a jointly locally surjective
 family `(qⱼ : Gⱼ ⟶ X)` with a jointly locally surjective family over each of its sources is
@@ -136,17 +138,17 @@ lemma isLocallySurjective_sigmaDesc_comp
     [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
     {X : FppfSheaf B S hS} {J : Type (u + 1)} {G : J → FppfSheaf B S hS} (q : ∀ j, G j ⟶ X)
     {I : J → Type (u + 1)} {U : ∀ j, I j → FppfSheaf B S hS} (w : ∀ j i, U j i ⟶ G j)
-    (hq : Sheaf.IsLocallySurjective (Sigma.desc q))
-    (hw : ∀ j, Sheaf.IsLocallySurjective (Sigma.desc (w j))) :
-    Sheaf.IsLocallySurjective (Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ q p.1) := by
+    (hq : Sheaf.IsLocallySurjective (Limits.Sigma.desc q))
+    (hw : ∀ j, Sheaf.IsLocallySurjective (Limits.Sigma.desc (w j))) :
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ q p.1) := by
   have := hq
   rw [Sheaf.isLocallySurjective_iff_epi]
   constructor
   intro Z g h hgh
-  refine (cancel_epi (Sigma.desc q)).1 (Sigma.hom_ext _ _ fun j ↦ ?_)
+  refine (cancel_epi (Limits.Sigma.desc q)).1 (Sigma.hom_ext _ _ fun j ↦ ?_)
   have := hw j
   rw [← Category.assoc, ← Category.assoc, Sigma.ι_comp_desc]
-  refine (cancel_epi (Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
+  refine (cancel_epi (Limits.Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
   simpa only [← Category.assoc, Sigma.ι_comp_desc] using
     Sigma.ι (fun p : Σ j, I j ↦ U p.1 p.2) ⟨j, i⟩ ≫= hgh
 
@@ -155,7 +157,7 @@ lemma isLocallySurjective_sigmaDesc_comp
 is a formal algebraic space. -/
 abbrev HasFormalAlgebraicSpaceChartPullbacks {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (V : FppfSheaf B S hS) (v : V ⟶ Y), IsAffineFormalAlgebraicSpace B S hS V →
-    IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f)
+    IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f)
 
 variable (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsLinearTopology R R], Prop)
@@ -221,8 +223,8 @@ theorem exists_affineEtaleCover_chartFactorization_comp
         (isRepresentableEtale_pullback_snd B S hS (v p.1) f (hVcover.2.1 p.1)), ?_⟩,
     fun p ↦ hVcover.1 p.1, fun p ↦ hWaffine p.1, fun p ↦ hVcover.2.1 p.1,
     fun p ↦ hWetale p.1, fun p ↦ ?_, fun p ↦ hWsquare p.1, fun p ↦ hWproperty p.1⟩
-  · exact Sheaf.isLocallySurjective_sigmaDesc_comp (fun j ↦ pullback.snd (v j) f) m
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2) hUsurj
+  · exact CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_comp (fun j ↦ pullback.snd (v j) f) m
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVcover.2.2) hUsurj
   · rw [Category.assoc, Category.assoc, ← pullback.condition]
 
 /-- **Stacks 0GBI**, in the form the covering of its proof produces: if `P` is stable under
@@ -462,3 +464,4 @@ theorem transfersCancellationOnAffineEtaleDiagrams_of_isLocalNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

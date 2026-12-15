@@ -68,11 +68,12 @@ clauses of Stacks 0DI8; the tag's registration stays where it is, on
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry StrictlyPerfect
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -128,8 +129,8 @@ theorem exists_isPerfectRelativeTo_stage_polynomialTower :
     ∃ (i : ℕ) (Ei : DerivedCategory (OXMod.{0, 0}
         (Spec (CommRingCat.of
           (PseudoCoherence.stageAlgebra polynomialTower towerFibre i))).toRingedSpace)),
-      (specMap (polynomialTower.obj i)
-            (PseudoCoherence.stageAlgebra polynomialTower towerFibre i)).IsPerfectRelativeTo
+      (Scheme.Hom.IsPerfectRelativeTo (specMap (polynomialTower.obj i)
+            (PseudoCoherence.stageAlgebra polynomialTower towerFibre i)))
           (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _) Ei ∧
         Nonempty ((derivedPullback (Spec.map (CommRingCat.ofHom
           (PseudoCoherence.stageToLimitMap towerCocone towerFibre i))).toLRSHom.toShHom).obj Ei ≅
@@ -155,3 +156,4 @@ theorem not_surjective_polynomialTower_map :
 end AlgebraicGeometry.AffinePerfectDescent
 
 end
+end Stacks

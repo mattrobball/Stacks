@@ -34,6 +34,7 @@ Every identity is checked on the homogeneous summands `K^p ⊗ X^q` of the total
 `HomologicalComplex.mapBifunctor.hom_ext` and `CochainComplex.ιTensorObj_whiskerRight`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **`2` is invertible on complexes** as soon as it is invertible on every object. -/
 instance isIso_two_smul_id {C : Type u} [Category.{v} C] [Preadditive C]
@@ -162,3 +164,4 @@ end Abelian
 end CochainComplex
 
 end
+end Stacks

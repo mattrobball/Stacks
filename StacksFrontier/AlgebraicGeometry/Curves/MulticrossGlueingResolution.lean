@@ -165,7 +165,7 @@ private theorem isSeminormalRing_of_retract {R S : Type*} [CommRing R] [CommRing
 
 private theorem map_mem_range_of_sq_cube_mem_range
     {A B S T : Type*} [CommRing A] [CommRing B] [CommRing S] [CommRing T]
-    [IsReduced T]
+    [_root_.IsReduced T]
     (f : A →+* B) (g : A →+* S) (i : B →+* T) (j : S →+* T)
     (hcomm : i.comp f = j.comp g) (hinj : Function.Injective f)
     (hS : IsSeminormalRing S)
@@ -200,16 +200,16 @@ private theorem isSeminormalRing_factors_of_eqLocus
   exact ⟨isSeminormalRing_of_retract iR ((RingHom.fst R S).comp E.subtype) rfl h,
     isSeminormalRing_of_retract iS ((RingHom.snd R S).comp E.subtype) rfl h⟩
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 private theorem isReduced_tensor_adicCompletion_of_isNagataRing
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [IsNoetherianRing A] [Module.Finite A B] [IsReduced B]
+    [IsNoetherianRing A] [Module.Finite A B] [_root_.IsReduced B]
     (hB : IsNagataRing B) (p : Ideal A) [p.IsPrime]
     (Ap : Type*) [CommRing Ap] [Algebra A Ap] [IsLocalization.AtPrime Ap p] [IsLocalRing Ap] :
-    IsReduced (AdicCompletion (maximalIdeal Ap) Ap ⊗[A] B) := by
+    _root_.IsReduced (AdicCompletion (maximalIdeal Ap) Ap ⊗[A] B) := by
   have : IsNoetherianRing B := hB.isNoetherianRing
   have hred (q : p.primesOver B) :
-      IsReduced (AdicCompletion (maximalIdeal (Localization.AtPrime q.val))
+      _root_.IsReduced (AdicCompletion (maximalIdeal (Localization.AtPrime q.val))
         (Localization.AtPrime q.val)) := by
     have hq : IsNagataRing (Localization.AtPrime q.val) :=
       isNagata_of_isLocalization B q.val.primeCompl (Localization.AtPrime q.val) hB
@@ -223,7 +223,7 @@ private theorem isReduced_tensor_adicCompletion_of_isNagataRing
     ((Algebra.TensorProduct.comm A _ _).toRingEquiv.trans e.toRingEquiv).injective
 
 private theorem isField_of_reduced_dim_zero (S : Type*) [CommRing S]
-    [IsNoetherianRing S] [IsLocalRing S] [IsReduced S]
+    [IsNoetherianRing S] [IsLocalRing S] [_root_.IsReduced S]
     (hdim : ringKrullDim S = 0) : IsField S := by
   have hmh : (IsLocalRing.maximalIdeal S).height = 0 := by
     have h := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := S)
@@ -253,14 +253,14 @@ private theorem ringKrullDim_stalk_eq_one_of_singular
     (k : Type u) [Field k] {X : Scheme.{u}}
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [IsReduced X] (hX : topologicalKrullDim X = 1) (x : X)
+    [AlgebraicGeometry.IsReduced X] (hX : topologicalKrullDim X = 1) (x : X)
     (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x)) :
     ringKrullDim (X.presheaf.stalk x) = 1 := by
   let A := X.presheaf.stalk x
   let : IsLocallyNoetherian X :=
     LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
   let : IsNoetherianRing A := inferInstance
-  let : IsReduced A := inferInstance
+  let : _root_.IsReduced A := inferInstance
   have hle : ringKrullDim A ≤ 1 := by
     have h := AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x
     rwa [hX] at h
@@ -327,7 +327,7 @@ private theorem stalk_residueField_algEquiv {k : Type u} [Field k] [IsAlgClosed 
   exact ⟨e.symm⟩
 
 private theorem exists_open_meets_singularLocus_only_at
-    {k : Type u} [Field k] {X : Scheme.{u}} [IsReduced X]
+    {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (x : X) (hx : x ∈ AlgebraicGeometry.singularLocus X) :
     ∃ U : X.Opens, x ∈ U ∧
@@ -886,8 +886,8 @@ private theorem isReduced_of_isGlueingTwoPoints
     {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (AlgebraicGeometry.Spec (.of k))]
     [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsReduced X'] (f : X' ⟶ X) (a b : AlgebraicGeometry.Spec (.of k) ⟶ X')
-    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) : IsReduced X := by
+    [AlgebraicGeometry.IsReduced X'] (f : X' ⟶ X) (a b : AlgebraicGeometry.Spec (.of k) ⟶ X')
+    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) : AlgebraicGeometry.IsReduced X := by
   refine ⟨fun U => ?_⟩
   exact _root_.isReduced_of_injective (f.app U).hom
     (app_injective_of_isGlueingTwoPoints f a b h U)
@@ -1793,7 +1793,7 @@ private theorem hasMulticrossOrFieldCompletion_of_isGlueingTwoPoints
 
 private theorem exists_adicCompletion_ringEquiv_multicross_one
     (k : Type u) (A : Type v) [Field k] [IsSepClosed k] [CommRing A] [Algebra k A]
-    [IsReduced A] [IsRegularLocalRing A]
+    [_root_.IsReduced A] [IsRegularLocalRing A]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 1)
     (hres : Nonempty (ResidueField A ≃ₐ[k] k)) :
     ∃ e : AdicCompletion (maximalIdeal A) A ≃+* Stacks.Curves.multicross k 1,
@@ -1833,7 +1833,7 @@ private theorem hasMulticrossCompletion_one_of_regular
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [IsLocallyNoetherian X] [IsReduced X] (hNagata : IsNagataScheme X)
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsReduced X] (hNagata : IsNagataScheme X)
     (x : X) (hx : IsClosed ({x} : Set X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
@@ -1927,7 +1927,7 @@ private theorem hasMulticrossOrFieldCompletion_of_regular
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [IsLocallyNoetherian X] [IsReduced X]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsReduced X]
     (x : X) (hx : IsClosed ({x} : Set X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1) :
@@ -1982,7 +1982,7 @@ private theorem isMulticrossSingularity_of_hasMulticrossOrFieldCompletion
     exact ⟨hx, n, hn2, he⟩
 
 private theorem isReduced_of_isRegular {X : Scheme.{u}} (hX : AlgebraicGeometry.IsRegular X) :
-    IsReduced X := by
+    AlgebraicGeometry.IsReduced X := by
   let := AlgebraicGeometry.isNormal_of_isRegular X hX
   exact isReduced_of_isReduced_stalk X
 
@@ -1999,8 +1999,8 @@ private theorem isRegularLocalRing_stalk_of_isRegular
 
 section
 
-open CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 private theorem stalkClosedPointTo_scalar
     {k R : Type u} [CommRing k] [CommRing R] [IsLocalRing R]
@@ -2082,14 +2082,14 @@ private lemma sheaf_exact_sections {T : TopCat.{u}}
     (hS'.map_of_mono_of_preservesKernel E inferInstance inferInstance)
 
 private theorem isReduced_stalk_of_isReduced_sections {T : TopCat.{u}}
-    (F : T.Presheaf CommRingCat.{u}) (hF : ∀ U, IsReduced (F.obj (op U))) (x : T) :
-    IsReduced (F.stalk x) := by
+    (F : T.Presheaf CommRingCat.{u}) (hF : ∀ U, _root_.IsReduced (F.obj (op U))) (x : T) :
+    _root_.IsReduced (F.stalk x) := by
   constructor
   intro s hs
   obtain ⟨U, hx, t, rfl⟩ := F.exists_germ_eq s
   obtain ⟨n, hn⟩ := hs
   obtain ⟨V, hxV, i, j, hij⟩ := F.germ_eq x hx hx (t ^ n) 0 (by simpa using hn)
-  have : IsReduced (F.obj (op V)) := hF V
+  have : _root_.IsReduced (F.obj (op V)) := hF V
   have ht : F.map i.op t = 0 := eq_zero_of_pow_eq_zero (by simpa using hij)
   rw [← F.germ_res_apply i x hxV, ht, map_zero]
 
@@ -2143,7 +2143,7 @@ private theorem exists_completion_residueMap {A k : Type*} [CommRing A] [IsLocal
   exact Ideal.Quotient.lift_comp_mk _ _ _
 
 private theorem not_dualNumber_coefficient_sequence_of_seminormalCompletion
-    {A B k : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsReduced B] [Field k]
+    {A B k : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [_root_.IsReduced B] [Field k]
     (i : A →+* B) (q : B →+* DualNumber k) (r : A →+* k) [IsLocalHom r]
     (hA : IsNagataRing A)
     (hS : IsSeminormalRing (AdicCompletion (maximalIdeal A) A))
@@ -2162,7 +2162,7 @@ private theorem not_dualNumber_coefficient_sequence_of_seminormalCompletion
   let S := AdicCompletion (maximalIdeal A) A
   let : IsLocalization.AtPrime A (maximalIdeal A) :=
     IsLocalization.of_le_isUnit fun a ha => (notMem_maximalIdeal (R := A)).mp ha
-  let : IsReduced (S ⊗[A] B) :=
+  let : _root_.IsReduced (S ⊗[A] B) :=
     isReduced_tensor_adicCompletion_of_isNagataRing hB (maximalIdeal A) A
   have he₂ : e ^ 2 ∈ i.range := hker _ (by rw [map_pow, he]; simp)
   have he₃ : e ^ 3 ∈ i.range := hker _ (by rw [map_pow, he]; simp [pow_succ])
@@ -2215,12 +2215,12 @@ private theorem app_injective_of_isSquishingTangentVector
 private theorem exists_coefficient_sequence_of_isSquishingTangentVector
     {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (AlgebraicGeometry.Spec (.of k))]
-    [X.Over (AlgebraicGeometry.Spec (.of k))] [IsReduced X']
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X']
     (f : X' ⟶ X) (θ : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ) :
     let z := (θ ≫ f) (closedPoint (DualNumber k))
     let A := X.presheaf.stalk z
-    ∃ (B : Type u) (_ : CommRing B) (_ : IsReduced B)
+    ∃ (B : Type u) (_ : CommRing B) (_ : _root_.IsReduced B)
       (i : A →+* B) (q : B →+* DualNumber k) (r : A →+* k),
       IsLocalHom r ∧ Function.Injective i ∧
       q.comp i = (algebraMap k (DualNumber k)).comp r ∧
@@ -2304,9 +2304,9 @@ private theorem exists_coefficient_sequence_of_isSquishingTangentVector
       exact ha.map (algebraMap k (DualNumber k))
     rw [hqi] at hu
     exact isUnit_of_map_unit (Scheme.stalkClosedPointTo (θ ≫ f)).hom a hu
-  have hred : IsReduced B :=
+  have hred : _root_.IsReduced B :=
     isReduced_stalk_of_isReduced_sections Y.presheaf
-      (fun U => inferInstanceAs (IsReduced Γ(X', f ⁻¹ᵁ U))) z
+      (fun U => inferInstanceAs (_root_.IsReduced Γ(X', f ⁻¹ᵁ U))) z
   have hi0 (a : A) (ha : i a = 0) : a = 0 := by
     obtain ⟨U, hzU, s, rfl⟩ := X.presheaf.exists_germ_eq a
     rw [hig] at ha
@@ -2351,7 +2351,7 @@ private theorem exists_coefficient_sequence_of_isSquishingTangentVector
 private theorem not_isSquishingTangentVector_of_seminormal_completions
     {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (AlgebraicGeometry.Spec (.of k))]
-    [X.Over (AlgebraicGeometry.Spec (.of k))] [IsReduced X']
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X']
     (f : X' ⟶ X) (θ : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ X')
     (hX : ∀ x : X, IsClosed ({x} : Set X) →
       IsSeminormalRing (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
@@ -2500,7 +2500,7 @@ private theorem normalizationScheme_isRegular
 private theorem exists_affineOpen_with_single_singularPoint
     (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))] [IsReduced X]
+    [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X = 1) (x : X)
     (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x)) :
     ∃ (U : X.Opens) (_ : IsAffineOpen U) (hxU : x ∈ U),
@@ -2664,7 +2664,7 @@ private theorem hasMulticrossOrFieldCompletion_of_isGlueingTower
     let : LocallyOfFiniteType X.hom := hft
     let : LocallyOfFiniteType (X.left ↘ AlgebraicGeometry.Spec (.of k)) := hft
     let : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-    let : IsReduced X.left := isReduced_of_isRegular hreg
+    let : AlgebraicGeometry.IsReduced X.left := isReduced_of_isRegular hreg
     exact hasMulticrossOrFieldCompletion_of_regular k X.left x hx
       (isRegularLocalRing_stalk_of_isRegular hreg x)
       ((AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x).trans hdim)
@@ -2779,7 +2779,7 @@ elementary modification is injective on sections. -/
 private theorem isReduced_of_isElementaryChain {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Over (AlgebraicGeometry.Spec (.of k))} {f : X' ⟶ X}
     (h : Stacks.GlueSquishFactor.IsElementaryChain k f) :
-    IsReduced X'.left → IsReduced X.left := by
+    AlgebraicGeometry.IsReduced X'.left → AlgebraicGeometry.IsReduced X.left := by
   induction h with
   | of_isIso g hg =>
     intro hX'
@@ -2810,7 +2810,7 @@ a multicross point is seminormal while a squishing produces a non-seminormal com
 private theorem hasGlueingTowerTo_of_isElementaryChain {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Over (AlgebraicGeometry.Spec (.of k))} {f : X' ⟶ X}
     (hchain : Stacks.GlueSquishFactor.IsElementaryChain k f)
-    (hft : LocallyOfFiniteType X.hom) (hred : IsReduced X'.left)
+    (hft : LocallyOfFiniteType X.hom) (hred : AlgebraicGeometry.IsReduced X'.left)
     (hsemi : ∀ z : X.left, IsClosed ({z} : Set X.left) →
       IsSeminormalRing (AlgebraicGeometry.Scheme.completedLocalRing X.left z)) :
     HasGlueingTowerTo k X X' ∧
@@ -2853,7 +2853,7 @@ private theorem isAlmostIso_normalization
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [IsReduced X] [IsLocallyNoetherian X]
+    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X] [IsLocallyNoetherian X]
     (hNagata : IsNagataScheme X) (hX : topologicalKrullDim X = 1)
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hSing : (AlgebraicGeometry.singularLocus X).Finite) :
@@ -2903,7 +2903,7 @@ private theorem exists_isGlueingTower_of_forall_isSeminormalRing
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [IsReduced X]
+    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X = 1) (hSing : (AlgebraicGeometry.singularLocus X).Finite)
     (hsemi : ∀ z : X, IsClosed ({z} : Set X) →
       IsSeminormalRing (AlgebraicGeometry.Scheme.completedLocalRing X z)) :
@@ -2957,16 +2957,16 @@ theorem exists_counterexample_to_displayed_statement_of_tag_0C1X_at_nonsingular_
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [IsReduced X]
+    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X = 1) (x : X) (hx : IsClosed ({x} : Set X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
     (topologicalKrullDim X = 1 ∧ IsClosed ({x} : Set X)) ∧
-      (Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1 ∧
+      (Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1 ∧
         ¬ Stacks.Curves.IsMulticrossSingularity k X x) ∧
       ¬ List.TFAE
         [Stacks.Curves.IsMulticrossSingularity k X x,
-          Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1,
+          Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1,
           HasNonsingularGlueingResolution k X x] := by
   obtain ⟨⟨heq, -⟩, hnot⟩ :=
     deltaInvariant_eq_and_not_isMulticrossSingularity_of_isRegularLocalRing k X x hx hreg hdim
@@ -2997,7 +2997,7 @@ theorem exists_counterexample_to_displayed_statement_of_tag_0C1X_specPolynomial
           Set (AlgebraicGeometry.Spec (.of (Polynomial k))))) ∧
       (Ring.deltaInvariant ((AlgebraicGeometry.Spec (.of (Polynomial k))).presheaf.stalk
             (AlgebraicGeometry.originPolynomial k)) =
-          numberOfBranches (AlgebraicGeometry.Spec (.of (Polynomial k)))
+          AlgebraicGeometry.numberOfBranches (AlgebraicGeometry.Spec (.of (Polynomial k)))
             (AlgebraicGeometry.originPolynomial k) - 1 ∧
         ¬ Stacks.Curves.IsMulticrossSingularity k
           (AlgebraicGeometry.Spec (.of (Polynomial k)))
@@ -3008,7 +3008,7 @@ theorem exists_counterexample_to_displayed_statement_of_tag_0C1X_specPolynomial
             (AlgebraicGeometry.originPolynomial k),
           Ring.deltaInvariant ((AlgebraicGeometry.Spec (.of (Polynomial k))).presheaf.stalk
               (AlgebraicGeometry.originPolynomial k)) =
-            numberOfBranches (AlgebraicGeometry.Spec (.of (Polynomial k)))
+            AlgebraicGeometry.numberOfBranches (AlgebraicGeometry.Spec (.of (Polynomial k)))
               (AlgebraicGeometry.originPolynomial k) - 1,
           HasNonsingularGlueingResolution k (AlgebraicGeometry.Spec (.of (Polynomial k)))
             (AlgebraicGeometry.originPolynomial k)] := by
@@ -3077,12 +3077,12 @@ theorem isMulticrossSingularity_tfae
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [IsReduced X]
+    [QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X = 1) (x : X) (hx : IsClosed ({x} : Set X))
     (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x)) :
     List.TFAE
       [Stacks.Curves.IsMulticrossSingularity k X x,
-        Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1,
+        Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1,
         HasNonsingularGlueingResolution k X x] := by
   tfae_have 1 ↔ 2 :=
     isMulticrossSingularity_iff_deltaInvariant_eq_of_not_isRegularLocalRing k X hX x hx hsing

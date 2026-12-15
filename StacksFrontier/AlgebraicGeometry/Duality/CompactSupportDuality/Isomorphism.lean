@@ -40,15 +40,17 @@ The derived categories are at `CategoryTheory.HasDerivedCategory.standard`, the 
 each statement that needs it by `letI`, inlined at elaboration.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Duality
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {U : Scheme.{u}} {p : U ⟶ Spec (CommRingCat.of k)}
+variable {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} {p : U ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)}
   (c : CompactificationOf (Over.mk p))
 
 attribute [local instance] linearModulesCompactification linearModulesSpecField
@@ -63,7 +65,7 @@ theorem boundedCoherentDerived_standardRelativeDualizingComplex :
     boundedCoherentDerived c.space (standardRelativeDualizingComplex c.toBase) := by
   let _ := HasDerivedCategory.standard (SheafOfModules
     (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.ringedSite c.space.sheaf).O))
-  let _ := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  let _ := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   let _ := HasDerivedCategory.standard c.space.Modules
   let _ := HasDerivedCategory.standard (Over.mk p).left.Modules
   have hO : DerivedCategoryB.derivedCategoryBBounded (A := c.space.Modules)
@@ -79,7 +81,7 @@ theorem boundedCoherentDerived_standardRelativeDualizingComplex :
 
 /-- `ω_X^•` as an object of `D^b_{Coh}(𝒪_X)`. -/
 abbrev compactificationDualizingObj : BoundedCoherentDerived c.space :=
-  letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   letI := HasDerivedCategory.standard c.space.Modules
   letI := HasDerivedCategory.standard (Over.mk p).left.Modules
   ⟨standardRelativeDualizingComplex c.toBase,
@@ -87,11 +89,11 @@ abbrev compactificationDualizingObj : BoundedCoherentDerived c.space :=
 
 /-- **The trace** `Hom_X(𝒪_X, ω_X^•) ⟶ k` on `D^b_{Coh}(𝒪_X)`, `AlgebraicGeometry.properTrace`. -/
 def compactificationTrace :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     (unitBoundedCoherent c.space ⟶ compactificationDualizingObj c) →ₗ[k] k :=
-  letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   letI := HasDerivedCategory.standard c.space.Modules
   letI := HasDerivedCategory.standard (Over.mk p).left.Modules
   properTrace c.toBase ∘ₗ
@@ -101,25 +103,25 @@ def compactificationTrace :
 /-- **[Stacks, Tag 0FVV] part (5) in degree zero on `D^b_{Coh}(𝒪_X)`**: for `N ∈ D^b_{Coh}(𝒪_X)`,
 `g ↦ (a ↦ t(a ≫ g))` identifies `Hom_X(N, ω_X^•)` with the dual of `Hom_X(𝒪_X, N)`. -/
 theorem bijective_compPairing_compactificationTrace (N : BoundedCoherentDerived c.space) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
-    Function.Bijective (ProSeq.compPairing (compactificationTrace c) N) := by
-  let _ := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    Function.Bijective (CategoryTheory.ProSeq.compPairing (compactificationTrace c) N) := by
+  let _ := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   let _ := HasDerivedCategory.standard c.space.Modules
   let _ := HasDerivedCategory.standard (Over.mk p).left.Modules
   have hN : ∀ i : ℤ,
       ((DerivedCategory.homologyFunctor c.space.Modules i).obj N.obj).IsQuasicoherent :=
     fun i => have := N.property.2 i; isQuasicoherent_of_isCoherent _
   let eN := boundedCoherentHomLinearEquiv (k := k) (unitBoundedCoherent c.space) N
-  have hc : (ProSeq.compPairing (compactificationTrace c) N :
+  have hc : (CategoryTheory.ProSeq.compPairing (compactificationTrace c) N :
       (N ⟶ compactificationDualizingObj c) →
         Module.Dual k (unitBoundedCoherent c.space ⟶ N)) =
-      eN.dualMap ∘ ProSeq.compPairing (properTrace c.toBase) N.obj ∘
+      eN.dualMap ∘ CategoryTheory.ProSeq.compPairing (properTrace c.toBase) N.obj ∘
         (boundedCoherentHomLinearEquiv (k := k) N (compactificationDualizingObj c)) := by
     funext g
     ext a
-    simp only [Function.comp_apply, LinearEquiv.dualMap_apply, ProSeq.compPairing_apply_apply,
+    simp only [Function.comp_apply, LinearEquiv.dualMap_apply, CategoryTheory.ProSeq.compPairing_apply_apply,
       compactificationTrace, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, eN]
     rw [boundedCoherentHomLinearEquiv_apply, boundedCoherentHomLinearEquiv_apply,
       boundedCoherentHomLinearEquiv_apply, ObjectProperty.FullSubcategory.comp_hom]
@@ -130,50 +132,50 @@ theorem bijective_compPairing_compactificationTrace (N : BoundedCoherentDerived 
 /-- **`Hom_X(𝒪_X, N)` is finite dimensional** for `N ∈ D^b_{Coh}(𝒪_X)`, `X` proper over `k`
 ([Stacks, Tag 0D0D]). -/
 public instance finiteDimensional_unitBoundedCoherent_hom (N : BoundedCoherentDerived c.space) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     FiniteDimensional k (unitBoundedCoherent c.space ⟶ N) := by
-  let _ := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  let _ := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   let _ := HasDerivedCategory.standard c.space.Modules
   let _ := HasDerivedCategory.standard (Over.mk p).left.Modules
-  have : IsProper (Over.mk c.toBase).hom := inferInstanceAs (IsProper c.toBase)
+  have : AlgebraicGeometry.IsProper (Over.mk c.toBase).hom := inferInstanceAs (AlgebraicGeometry.IsProper c.toBase)
   have h1 : Module.Finite k (derivedUnitObject c.space ⟶ (shiftFunctor _ (0 : ℤ)).obj N.obj) :=
     Stacks.AlgebraicGeometry.ProperSupportCoherent.moduleFinite_ext_of_proper
       (Over.mk c.toBase) (derivedUnitObject c.space) N.obj
       ⟨(unitBoundedCoherent c.space).property.1.2, (unitBoundedCoherent c.space).property.2⟩
       ⟨N.property.1.1, N.property.2⟩ 0
   have h2 : Module.Finite k (derivedUnitObject c.space ⟶ N.obj) :=
-    Module.Finite.equiv (ProSeq.postcompLinearEquiv (k := k)
+    Module.Finite.equiv (CategoryTheory.ProSeq.postcompLinearEquiv (k := k)
       ((shiftFunctorZero (DerivedCategory c.space.Modules) ℤ).app N.obj))
   exact Module.Finite.equiv (boundedCoherentHomLinearEquiv (unitBoundedCoherent c.space) N).symm
 
 /-- Restriction `D^b_{Coh}(𝒪_X) ⥤ D^b_{Coh}(𝒪_U)` along the compactification is `k`-linear. -/
 public lemma restrictBoundedCoherentLift_map_smul {N N' : BoundedCoherentDerived c.space}
     (a : k) (g : N ⟶ N') :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     (restrictBoundedCoherentLift c.immersion).map (a • g) =
       a • (restrictBoundedCoherentLift c.immersion).map g := by
-  let _ := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  let _ := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   let _ := HasDerivedCategory.standard c.space.Modules
   let _ := HasDerivedCategory.standard (Over.mk p).left.Modules
   have := mapDerivedCategory_restrictFunctor_linear c.toBase (Over.mk p).hom c.immersion
     (Over.w c.obj.hom)
   exact ObjectProperty.hom_ext _
-    (Functor.map_smul (Scheme.Modules.restrictFunctor c.immersion).mapDerivedCategory a g.hom)
+    (Functor.map_smul (AlgebraicGeometry.Scheme.Modules.restrictFunctor c.immersion).mapDerivedCategory a g.hom)
 
 /-- The point `K ≅ K_n|_U ⟶ g|_U` of `Rj_! K` at `N` attached to `g : K_n ⟶ N`, as a `k`-linear map
 in `g`. -/
 def deligneClassLinearMap (L : BoundedCoherentDerived (Over.mk p).left) (n : ℕ)
     (N : BoundedCoherentDerived c.space) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     (((DeligneSystem.values c.immersion).system L).obj (op n) ⟶ N) →ₗ[k]
       (L ⟶ (restrictBoundedCoherentLift c.immersion).obj N) :=
-  letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   letI := HasDerivedCategory.standard c.space.Modules
   letI := HasDerivedCategory.standard (Over.mk p).left.Modules
   { toFun g := ((DeligneSystem.values c.immersion).restrictIso L).inv.app (op n) ≫
@@ -189,12 +191,12 @@ variable {V : Type*} [AddCommGroup V] [Module k V]
 def pointsColimitMap (L : BoundedCoherentDerived (Over.mk p).left) (i : ℤ)
     (ρ : V ≃ₗ[k] (L⟦i⟧ ⟶ (restrictBoundedCoherentLift c.immersion).obj
       (compactificationDualizingObj c))) (n : ℕ) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     (((DeligneSystem.values c.immersion).system (L⟦i⟧)).obj (op n) ⟶
       compactificationDualizingObj c) →ₗ[k] V :=
-  letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   letI := HasDerivedCategory.standard c.space.Modules
   letI := HasDerivedCategory.standard (Over.mk p).left.Modules
   ρ.symm.toLinearMap ∘ₗ deligneClassLinearMap c (L⟦i⟧) n (compactificationDualizingObj c)
@@ -206,15 +208,15 @@ lemma pointsColimitMap_spec (L : BoundedCoherentDerived (Over.mk p).left) (i : �
       (compactificationDualizingObj c))) (n : ℕ)
     (g : ((DeligneSystem.values c.immersion).system (L⟦i⟧)).obj (op n) ⟶
       compactificationDualizingObj c) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     ρ.toEquiv (pointsColimitMap c L i ρ n g) =
-      (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)).hom.unop.hom.app
+      (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)).hom.unop.hom.app
         (compactificationDualizingObj c)
-        ((Pro.seqHomColimIso _).inv.app _ (Pro.seqStage _ g)) :=
+        ((CategoryTheory.Pro.seqHomColimIso _).inv.app _ (CategoryTheory.Pro.seqStage _ g)) :=
   (ρ.apply_symm_apply _).trans
-    (ProSeq.extensionByZeroIso_hom_app_seqStage (DeligneSystem.values c.immersion) (L⟦i⟧) g).symm
+    (CategoryTheory.ProSeq.extensionByZeroIso_hom_app_seqStage (DeligneSystem.values c.immersion) (L⟦i⟧) g).symm
 
 /-- **Duality for compactly supported cohomology, on the compactification.** For
 `L ∈ D^b_{Coh}(𝒪_U)`, `i ∈ ℤ` and a vector space `V` identified, `k`-linearly, with
@@ -222,17 +224,17 @@ lemma pointsColimitMap_spec (L : BoundedCoherentDerived (Over.mk p).left) (i : �
 def compactSupportDualityOfPoints (L : BoundedCoherentDerived (Over.mk p).left) (i : ℤ)
     (ρ : V ≃ₗ[k] (L⟦i⟧ ⟶ (restrictBoundedCoherentLift c.immersion).obj
       (compactificationDualizingObj c))) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     Module.Dual k V ≃ₗ[k] compactSupportCohomology c L i :=
-  letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+  letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
   letI := HasDerivedCategory.standard c.space.Modules
   letI := HasDerivedCategory.standard (Over.mk p).left.Modules
-  ProSeq.proDualityLinearEquiv (properPushforwardBoundedCoherent c.toBase)
+  CategoryTheory.ProSeq.proDualityLinearEquiv (properPushforwardBoundedCoherent c.toBase)
     (structureSheafPushforwardHomLinearEquiv c)
     (fun g a => structureSheafPushforwardHomLinearEquiv_comp c g a) (compactificationTrace c)
-    (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
     (pointsColimitMap c L i ρ) (pointsColimitMap_spec c L i ρ)
     (fun _ => bijective_compPairing_compactificationTrace c _)
 
@@ -242,15 +244,15 @@ topology on the dual of `V` (`Module.Dual.limitTopology`) and the limit topology
 theorem isHomeomorph_compactSupportDualityOfPoints (L : BoundedCoherentDerived (Over.mk p).left)
     (i : ℤ) (ρ : V ≃ₗ[k] (L⟦i⟧ ⟶ (restrictBoundedCoherentLift c.immersion).obj
       (compactificationDualizingObj c))) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     letI := Module.Dual.limitTopology k V
     IsHomeomorph (compactSupportDualityOfPoints c L i ρ) :=
-  ProSeq.isHomeomorph_proDualityLinearEquiv (properPushforwardBoundedCoherent c.toBase)
+  CategoryTheory.ProSeq.isHomeomorph_proDualityLinearEquiv (properPushforwardBoundedCoherent c.toBase)
     (structureSheafPushforwardHomLinearEquiv c)
     (fun g a => structureSheafPushforwardHomLinearEquiv_comp c g a) (compactificationTrace c)
-    (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
     (pointsColimitMap c L i ρ) (pointsColimitMap_spec c L i ρ)
     (fun _ => bijective_compPairing_compactificationTrace c _)
 
@@ -265,18 +267,18 @@ theorem compactSupportDualityOfPoints_naturality {L L' : BoundedCoherentDerived 
     (ρ' : V' ≃ₗ[k] (L'⟦i⟧ ⟶ (restrictBoundedCoherentLift c.immersion).obj
       (compactificationDualizingObj c)))
     (φ : V' →ₗ[k] V) (hφ : ∀ v' : V', f⟦i⟧' ≫ ρ' v' = ρ (φ v')) (l : Module.Dual k V) :
-    letI := HasDerivedCategory.standard (Spec (CommRingCat.of k)).Modules
+    letI := HasDerivedCategory.standard (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules
     letI := HasDerivedCategory.standard c.space.Modules
     letI := HasDerivedCategory.standard (Over.mk p).left.Modules
     compactSupportDualityOfPoints c L' i ρ' (l ∘ₗ φ) =
       compactSupportCohomologyMap c f i (compactSupportDualityOfPoints c L i ρ l) :=
-  ProSeq.proDualityLinearEquiv_naturality (properPushforwardBoundedCoherent c.toBase)
+  CategoryTheory.ProSeq.proDualityLinearEquiv_naturality (properPushforwardBoundedCoherent c.toBase)
     (structureSheafPushforwardHomLinearEquiv c)
     (fun g a => structureSheafPushforwardHomLinearEquiv_comp c g a) (compactificationTrace c)
-    (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L⟦i⟧)) ρ.toEquiv
     (pointsColimitMap c L i ρ) (pointsColimitMap_spec c L i ρ)
     (fun _ => bijective_compPairing_compactificationTrace c _)
-    (extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L'⟦i⟧)) ρ'.toEquiv
+    (CategoryTheory.extensionByZeroIso _ (DeligneSystem.values c.immersion).toAssignment (L'⟦i⟧)) ρ'.toEquiv
     (pointsColimitMap c L' i ρ') (pointsColimitMap_spec c L' i ρ')
     (fun _ => bijective_compPairing_compactificationTrace c _)
     ((extensionByZeroOpenImmersion c.immersion).map (f⟦i⟧')) φ hφ l
@@ -284,3 +286,4 @@ theorem compactSupportDualityOfPoints_naturality {L L' : BoundedCoherentDerived 
 end AlgebraicGeometry
 
 end
+end Stacks

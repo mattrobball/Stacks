@@ -85,6 +85,7 @@ This is Lemma 15.66.3 (Stacks project tag 064S).
     surjectivity).
 -/
 
+namespace Stacks
 open CategoryTheory Limits
 open StacksDraft.PseudoCoherence
 
@@ -197,6 +198,7 @@ private theorem finite_projective_ker_of_exact {R : Type*} [Ring R] (M : ℤ →
   exact key (b + 1 - m).toNat m le_rfl le_rfl
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- Bridge: vanishing of `H^{i+1}(E)` (as a `ModuleCat` zero object) gives the honest
 exactness `range d^i = ker d^{i+1}` at the level of underlying `R`-linear maps. -/
@@ -377,7 +379,7 @@ theorem finite_homology_of_isPseudoCoherentFrom {R : Type u} [Ring R]
   -- STEP 2: by Lemma A, `H^m(E)` is finite type.
   have hEfin : Module.Finite R
       ((HomologicalComplex.homologyFunctor (ModuleCat R) (ComplexShape.up ℤ) m).obj E) :=
-    E.finite_homology_of_finiteFree m b (fun i => (hE.finiteFree i).symm) hEvanish
+    (Stacks.CochainComplex.finite_homology_of_finiteFree E m b (fun i => (hE.finiteFree i).symm) hEvanish)
   -- STEP 3: transport to `H^m(Q.obj E)` via `bridgeIso` (iso), then push along
   -- the epi `H^m(α)` to `H^m(K)`.
   have hQEfin : Module.Finite R
@@ -410,8 +412,8 @@ theorem finitePresentation_homology_succ_of_isPseudoCoherentFrom {R : Type u} [R
   -- STEP 2: by Lemma B, `H^{m+1}(E)` is finitely presented.
   have hEfp : Module.FinitePresentation R
       ((HomologicalComplex.homologyFunctor (ModuleCat R) (ComplexShape.up ℤ) (m + 1)).obj E) :=
-    E.finitePresentation_homology_succ_of_finiteFree m b
-      (fun i => (hE.finiteFree i).symm) hEvanish
+    (Stacks.CochainComplex.finitePresentation_homology_succ_of_finiteFree E m b
+      (fun i => (hE.finiteFree i).symm) hEvanish)
   -- STEP 3: transport to `H^{m+1}(Q.obj E)` via `bridgeIso`, then push along the
   -- iso `H^{m+1}(α)` to `H^{m+1}(K)`.
   -- Since `m + 1 > m`, `H^{m+1}(α)` is an isomorphism (not merely epi), so
@@ -427,3 +429,4 @@ theorem finitePresentation_homology_succ_of_isPseudoCoherentFrom {R : Type u} [R
     (asIso ((DerivedCategory.homologyFunctor (ModuleCat R) (m + 1)).map α)).toLinearEquiv
 
 end PseudoCoherence
+end Stacks

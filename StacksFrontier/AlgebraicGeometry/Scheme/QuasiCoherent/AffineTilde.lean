@@ -45,9 +45,11 @@ section represented by `1 ⊗ m`, and the pushforward comparison sends the secti
 -/
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry CategoryTheory
 open RingedSpaceModuleAdjunction
 open scoped ChangeOfRings
 
@@ -207,3 +209,4 @@ public theorem pushforwardTildeIso_hom_app_toOpen
   rfl
 
 end AlgebraicGeometry
+end Stacks

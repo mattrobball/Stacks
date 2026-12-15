@@ -113,13 +113,15 @@ is available.
 * [Stacks Project, Tag 0CUU](https://stacks.math.columbia.edu/tag/0CUU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quasi-finiteness at a point and composition -/
 
@@ -129,7 +131,7 @@ quasi-finite at the image of `x`, then `f ≫ g` is quasi-finite at `x`.
 The witness is the open subspace of `X` swept out by the part of the witness for `f` lying over
 the witness for `g`; it is locally quasi-finite over the latter by Stacks 03XN and hence over
 the target by Stacks 03XK. -/
-theorem isQuasiFiniteAt_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isQuasiFiniteAt_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z)
     (f : X ⟶ Y) (g : Y ⟶ Z) (x : points B S hS X)
@@ -143,7 +145,7 @@ theorem isQuasiFiniteAt_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
   have hL : IsOpenSubspace B S hS L :=
     isOpenSubspace_preimage B S hS (U.ι ≫ f) V hY hU.1 hV
   have hsq : IsPullback (V.fromPreimage (U.ι ≫ f)) L.ι V.ι (U.ι ≫ f) :=
-    Subfunctor.isPullback_preimage (U.ι ≫ f) V
+    CategoryTheory.Subfunctor.isPullback_preimage (U.ι ≫ f) V
   have hcompat : pointsMap B S hS V.toFunctor V.ι y' =
       pointsMap B S hS U.toFunctor (U.ι ≫ f) x' := by
     rw [hy', pointsMap_comp, Function.comp_apply, hx']
@@ -196,7 +198,7 @@ theorem isQuasiFiniteAt_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
   rw [hrw]
   exact hfinal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -294,7 +296,7 @@ variable {P : PrePureSituation.{u, u} B S hS} (c : PointedOver P)
 
 /-- The fibre product `X' = Y' ×_Y X`, as an object of the category of algebraic spaces. -/
 noncomputable abbrev source : AlgebraicSpaces B S hS :=
-  ⟨pullback c.g P.f, isAlgebraicSpace_pullback B S hS c.g P.f c.hY' P.hX P.hY⟩
+  ⟨Limits.pullback c.g P.f, isAlgebraicSpace_pullback B S hS c.g P.f c.hY' P.hX P.hY⟩
 
 /-- The projection `X' ⟶ X`, as a morphism of algebraic spaces. -/
 noncomputable abbrev proj : c.source ⟶ (⟨P.X, P.hX⟩ : AlgebraicSpaces B S hS) :=
@@ -312,7 +314,7 @@ All of the data Stacks 0CV6 asks for is available: the projection `X' ⟶ Y'` is
 and decent by base change, the pulled-back module is of finite type by the clause 03DL(5) of
 Stacks 03DO and quasi-coherent by Stacks 03GA. -/
 @[reducible] noncomputable def baseChange : PrePureSituation.{u, u} B S hS where
-  X := pullback c.g P.f
+  X := Limits.pullback c.g P.f
   hX := isAlgebraicSpace_pullback B S hS c.g P.f c.hY' P.hX P.hY
   Y := c.Y'
   hY := c.hY'
@@ -332,7 +334,7 @@ Stacks 03DO and quasi-coherent by Stacks 03GA. -/
 diagram of the base-changed situation and that of the corresponding diagram of the original
 situation. -/
 noncomputable abbrev compare (E : ImpurityDiagram c.baseChange) :
-    E.baseChange ≅ pullback (E.g ≫ c.g) P.f :=
+    E.baseChange ≅ Limits.pullback (E.g ≫ c.g) P.f :=
   pullbackRightPullbackFstIso c.g P.f E.g
 
 /-- An impurity diagram of the base-changed situation, read as an impurity diagram of the
@@ -350,7 +352,7 @@ distinguished point is carried across the comparison of total spaces. -/
     exact c.mapsPoint
   xi := pointsMap B S hS E.baseChange (c.compare E).hom E.xi
   xi_liesOver := by
-    rw [← Function.comp_apply (f := pointsMap B S hS (pullback (E.g ≫ c.g) P.f)
+    rw [← Function.comp_apply (f := pointsMap B S hS (Limits.pullback (E.g ≫ c.g) P.f)
       (pullback.fst (E.g ≫ c.g) P.f)), ← pointsMap_comp,
       pullbackRightPullbackFstIso_hom_fst]
     exact E.xi_liesOver
@@ -688,3 +690,4 @@ theorem isUniversallyPureRelative_iff_forall_baseChange_isPureRelative
 end AlgebraicGeometry.Space
 
 end
+end Stacks

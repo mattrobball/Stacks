@@ -42,9 +42,10 @@ schemes carry the class into the class). Everything else is proved:
 * [Stacks Project, Tag 072G](https://stacks.math.columbia.edu/tag/072G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -64,7 +65,7 @@ into the class (the affine case). Then for every quasi-compact quasi-separated `
 higher direct images `Rⁱf_*` carry `LQCoh^fbc(𝒪_𝒳)` into `LQCoh^fbc(𝒪_𝒴)`. -/
 theorem sheafFlatBaseChange_higherDirectImage_of_affine
     (hSerre : ∀ V : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (sheafFlatBaseChangeModuleRule B S hS E h (schemeStack.{u, w} B S hS V)).IsWeakSerreClass)
+      (CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModuleRule B S hS E h (schemeStack.{u, w} B S hS V))))
     (hAffine : AffineHigherDirectImagesMapInto.{u, w} B S hS
       (sheafFlatBaseChangeModuleRule.{u, w} B S hS E h))
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
@@ -79,7 +80,7 @@ theorem sheafFlatBaseChange_higherDirectImage_of_affine
   let P := twoFibreProductSquareAlgebraicStacks B S hS f g
   have hP := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g
   have hqc' : IsQuasiCompactMorphism B S hS P.snd :=
-    isQuasiCompactMorphism_baseChange B S hS f g P.swap (Bicategory.isTwoFibreProduct_swap hP) hqc
+    isQuasiCompactMorphism_baseChange B S hS f g P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hqc
   have hqs' : IsQuasiSeparated B S hS P.snd :=
     isQuasiSeparated_baseChange_of_isTwoFibreProduct B S hS f g P hP hqs
   have hmem := sheafFlatBaseChange_higherDirectImage_of_isAffineRepresentable_target B S hS E h
@@ -92,3 +93,4 @@ theorem sheafFlatBaseChange_higherDirectImage_of_affine
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

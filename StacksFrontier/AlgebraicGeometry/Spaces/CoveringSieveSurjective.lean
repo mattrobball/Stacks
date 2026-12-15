@@ -28,17 +28,19 @@ surjective represented base changes.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering sieve of the big fppf site over `S` is jointly surjective on points: given a
 point of the scheme underlying the base of a covering sieve, some arrow of the sieve has that
@@ -51,8 +53,8 @@ theorem exists_mem_range_of_mem_topology {U : BigFppfOver B S hS} {R : Sieve U}
     AlgebraicGeometry.Space.exists_covering_refining_sieve B
       ((B.topology.mem_over_iff R).1 hR)
   have hfppf := B.isFppfCovering_of_isCovering hE
-  rw [IsFppfCovering, Precoverage.mem_comap_iff, Presieve.map_ofArrows, Scheme.fppfPrecoverage,
-    Scheme.ofArrows_mem_precoverage_iff] at hfppf
+  rw [IsFppfCovering, Precoverage.mem_comap_iff, Presieve.map_ofArrows, AlgebraicGeometry.Scheme.fppfPrecoverage,
+    AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf
   obtain ⟨i, z, hz⟩ := hfppf.1 y
   exact ⟨Over.mk (E.f i ≫ U.hom), Over.homMk (E.f i),
     (Sieve.overEquiv_iff _ _).1 (hle _ _ (E.presieve₀_f i)), z, hz⟩
@@ -61,7 +63,7 @@ end BigFppfOver
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A relatively representable morphism of presheaves on the big fppf site over `S` which is
 locally surjective for the big fppf topology is surjective after every representable base
@@ -71,24 +73,24 @@ theorem presheaf_surjective_of_isLocallySurjective
     (hrep : yoneda.relativelyRepresentable f)
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f := by
   let _ := hsurj
   let _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hrep fun V ξ => ?_
   change _root_.AlgebraicGeometry.Surjective
     ((BigFppfOver.toScheme B S hS).map (hrep.snd ξ))
-  refine (surjective_iff _).2 fun y => ?_
+  refine (AlgebraicGeometry.surjective_iff _).2 fun y => ?_
   obtain ⟨W, h, ⟨t, ht⟩, z, hz⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS
     (Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) f (yonedaEquiv ξ)) y
   have hcomm : yonedaEquiv.symm t ≫ f = yoneda.map h ≫ ξ := yonedaEquiv.injective <| by
     rwa [yonedaEquiv_comp, Equiv.apply_symm_apply, ← yonedaEquiv_naturality]
   refine ⟨((BigFppfOver.toScheme B S hS).map
     (hrep.lift (yonedaEquiv.symm t) h hcomm)).base z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
     Functor.relativelyRepresentable.lift_snd]
   exact hz
 
@@ -97,3 +99,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

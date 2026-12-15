@@ -27,6 +27,7 @@ of the cohomology sheaves of objects of `D_QCoh(𝒪_{U'})` (`Rg_*Φ_{R'}M ≅ �
   for every bounded below `K ∈ D_QCoh(𝒪_U)` when `R'` has finite Tor dimension over `R`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -44,7 +45,7 @@ attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
@@ -52,13 +53,14 @@ universe u
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- The morphism of spaces represented by a morphism of affine objects is affine. -/
@@ -92,13 +94,13 @@ theorem isZero_homology_of_isZero_homology_derivedModulePushforward_representedS
     h.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
       (t ≪≫ (derivedModulePushforward B S hS (representedSpaceMap B S hS g)).mapIso c))
   have h₂ := (isZero_representedAffineAssociated_obj_iff B S hS U _).1
-    (h₁.of_iso (((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso i).app
+    (h₁.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) i)).app
       _).symm)
   have h₃ : IsZero ((ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS g).hom).obj
       ((DerivedCategory.homologyFunctor _ i).obj M)) :=
-    h₂.of_iso (((ModuleCat.restrictScalars
-      (representedAffineCommRingCatHom B S hS g).hom).mapDerivedCategoryCompHomologyFunctorIso
-        i).app M).symm
+    h₂.of_iso (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (ModuleCat.restrictScalars
+      (representedAffineCommRingCatHom B S hS g).hom)
+        i)).app M).symm
   have h₄ : IsZero ((DerivedCategory.homologyFunctor _ i).obj M) := by
     rw [IsZero.iff_id_eq_zero] at h₃ ⊢
     apply (ModuleCat.restrictScalars (representedAffineCommRingCatHom B S hS g).hom).map_injective
@@ -164,3 +166,4 @@ theorem isBoundedBelow_smallEtaleDerivedModulePullback_representedSpaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

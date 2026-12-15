@@ -94,7 +94,7 @@ ring and exhausts the budget on its own.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap stalkObj)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor stalkMap stalkObj)
 open Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.NaiveCotangentStalkBaseChange
 open Stacks.NaiveCotangentStalkJacobiZariski
@@ -109,7 +109,7 @@ noncomputable section
 
 namespace Stacks.SheafOfModules
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})

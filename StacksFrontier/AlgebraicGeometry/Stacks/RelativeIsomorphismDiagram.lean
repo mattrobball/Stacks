@@ -52,9 +52,10 @@ between a functor and itself.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -202,10 +203,11 @@ end TwistedDiagonal
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
@@ -218,7 +220,7 @@ def absoluteIsomorphismImageBasedFunctor
     (absoluteIsomorphismCategory B S hS Z hZ 𝒳 x₁ x₂).val ⥤ᵇ
       (absoluteIsomorphismCategory B S hS Z hZ 𝒴 (x₁ ≫ f) (x₂ ≫ f)).val where
   toFunctor :=
-    TwoFibreProductOver.postcomposeTarget f.hom.hom.toFunctor f.hom.hom.w
+    CategoryTheory.TwoFibreProductOver.postcomposeTarget f.hom.hom.toFunctor f.hom.hom.w
   w := rfl
 
 /-- **The twisted diagonal determined by a 2-morphism `α : x₁ ≫ f ⟶ x₂ ≫ f` of the target.** It
@@ -234,8 +236,8 @@ noncomputable def relativeIsomorphismTwistedDiagonalBasedFunctor
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val ⥤ᵇ
       (absoluteIsomorphismCategory B S hS Z hZ 𝒴 (x₁ ≫ f) (x₂ ≫ f)).val where
   toFunctor :=
-    TwoFibreProductOver.twistedDiagonal α.hom.hom.toNatTrans
-      (fun a => Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id
+    CategoryTheory.TwoFibreProductOver.twistedDiagonal α.hom.hom.toNatTrans
+      (fun a => CategoryTheory.Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id
         𝒴.val.isFiberedInGroupoids _ (α.hom.hom.isHomLift' a))
       (fun a => α.hom.hom.isHomLift' a)
   w := rfl
@@ -275,3 +277,4 @@ theorem exists_relativeIsomorphismDiagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

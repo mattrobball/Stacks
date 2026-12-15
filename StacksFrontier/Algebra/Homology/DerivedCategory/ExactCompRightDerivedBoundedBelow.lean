@@ -61,8 +61,8 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [
 
 section Plus
 
-attribute [local instance] HasDerivedCategory.standard commShiftRightDerivedFunctorPlus
-  natTransCommShiftRightDerivedFunctorPlusUnit
+attribute [local instance] HasDerivedCategory.standard DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 /-- A morphism whose image under a natural transformation's target is invertible is sent to an
@@ -78,7 +78,7 @@ complex on it in degree zero: both are units of right derived functors of the sa
 private lemma rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app {D E : Type*}
     [Category* D] [Category* E] [Abelian D] [Abelian E] [EnoughInjectives D] (G : D ⥤ E)
     [G.Additive] (X : D) :
-    G.rightAcyclic X ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
+    (CategoryTheory.Functor.rightAcyclic G X) ↔ IsIso (G.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor D 0).obj X)) := by
   have : IsIso (G.rightDerivedFunctorPlus.rightDerivedDesc G.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso D) _
@@ -102,7 +102,7 @@ lemma isIso_rightDerivedFunctorPlusUnit_comp :
   have : PreservesFiniteLimits (F ⋙ H) := preservesFiniteLimits_of_natIso Θ
   have : PreservesFiniteColimits (F ⋙ H) := preservesFiniteColimits_of_natIso Θ
   have : (F ⋙ H).PreservesHomology := Functor.preservesHomologyOfExact _
-  exact isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (F ⋙ H)
+  exact CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (F ⋙ H)
 
 omit [G.Additive] in
 include Θ in
@@ -110,11 +110,11 @@ include Θ in
 `H`-acyclic.** -/
 lemma isIso_rightDerivedFunctorPlusComp_app_single (M : A)
     (hM : ∀ p : ℕ, 0 < p → IsZero ((H.rightDerived p).obj (F.obj M))) :
-    IsIso ((rightDerivedFunctorPlusComp F H).app
+    IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app
       ((DerivedCategory.Plus.singleFunctor A 0).obj M)) := by
   let Xs := (HomotopyCategory.Plus.singleFunctor A 0).obj M
   have hF : IsIso (F.rightDerivedFunctorPlusUnith.app Xs) :=
-    (rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app F M).1 (rightAcyclic_of_exact F M)
+    (rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app F M).1 (CategoryTheory.Functor.rightAcyclic_of_exact F M)
   have hFH : IsIso ((F ⋙ H).rightDerivedFunctorPlusUnith.app Xs) :=
     have := isIso_rightDerivedFunctorPlusUnit_comp F G H Θ
     NatIso.isIso_app_of_isIso _ _
@@ -126,13 +126,13 @@ lemma isIso_rightDerivedFunctorPlusComp_app_single (M : A)
         ((Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived H (F.obj M)).2 hM)
     exact IsIso.of_isIso_fac_right (H.rightDerivedFunctorPlusUnith.naturality e.hom).symm
   have key : IsIso ((F ⋙ H).rightDerivedFunctorPlusUnith.app Xs ≫
-      (rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj Xs)) := by
-    rw [unit_comp_rightDerivedFunctorPlusComp_app F H Xs]
+      (CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj Xs)) := by
+    rw [CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app F H Xs]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ hH (Functor.map_isIso _ _)
-  have ht : IsIso ((rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj Xs)) :=
+  have ht : IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app (DerivedCategory.Plus.Qh.obj Xs)) :=
     @IsIso.of_isIso_comp_left _ _ _ _ _ ((F ⋙ H).rightDerivedFunctorPlusUnith.app Xs) _ hFH key
   let e := (DerivedCategory.Plus.singleFunctorIsoCompQh A 0).app M
-  have ht' : IsIso ((rightDerivedFunctorPlusComp F H).app
+  have ht' : IsIso ((CategoryTheory.Functor.rightDerivedFunctorPlusComp F H).app
       ((HomotopyCategory.Plus.singleFunctor _ 0 ⋙ DerivedCategory.Plus.Qh).obj M)) := ht
   exact (NatTrans.isIso_app_iff_of_iso _ e).2 ht'
 
@@ -150,17 +150,17 @@ theorem quasiIso_map_of_isStrictlyGE (K : CochainComplex A ℤ) (n : ℤ)
     {J : CochainComplex B ℤ} (s : (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K ⟶ J)
     [QuasiIso s] (m : ℤ) [CochainComplex.IsStrictlyGE J m] [∀ i, Injective (J.X i)] :
     QuasiIso ((H.mapHomologicalComplex (ComplexShape.up ℤ)).map s) := by
-  have := isTriangulated_rightDerivedFunctorPlus (F ⋙ H)
-  have := isTriangulated_rightDerivedFunctorPlus F
-  have := isTriangulated_rightDerivedFunctorPlus H
-  have := natTransCommShift_rightDerivedFunctorPlusComp F H
+  have := DerivedIndexing.isTriangulated_rightDerivedFunctorPlus (F ⋙ H)
+  have := DerivedIndexing.isTriangulated_rightDerivedFunctorPlus F
+  have := DerivedIndexing.isTriangulated_rightDerivedFunctorPlus H
+  have := CategoryTheory.Functor.natTransCommShift_rightDerivedFunctorPlusComp F H
   let Kp : HomotopyCategory.Plus A :=
     ⟨(HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K,
       (HomotopyCategory.plus_quotient_obj_iff K).2 ⟨n, inferInstance⟩⟩
   let Jp : HomotopyCategory.Plus B :=
     ⟨(HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj J,
       (HomotopyCategory.plus_quotient_obj_iff J).2 ⟨m, inferInstance⟩⟩
-  let η := rightDerivedFunctorPlusComp F H
+  let η := CategoryTheory.Functor.rightDerivedFunctorPlusComp F H
   have hGE : (DerivedCategory.Plus.Qh.obj Kp).IsGE n := by
     rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
     change (DerivedCategory.Qh.obj
@@ -171,9 +171,9 @@ theorem quasiIso_map_of_isStrictlyGE (K : CochainComplex A ℤ) (n : ℤ)
   have hη : IsIso (η.app (DerivedCategory.Plus.Qh.obj Kp)) := by
     refine DerivedCategory.Plus.isIso_app_of_bounded_below_of_isGE η
       (fun L m hL => ?_) (fun L m hL => ?_) _ n hGE (fun q => ?_)
-    · exact isGE_rightDerivedFunctorPlus_obj (F ⋙ H) L m
-    · have := isGE_rightDerivedFunctorPlus_obj F L m
-      exact isGE_rightDerivedFunctorPlus_obj H _ m
+    · exact CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (F ⋙ H) L m
+    · have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj F L m
+      exact CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj H _ m
     · let e : (DerivedCategory.Plus.homologyFunctor A q).obj (DerivedCategory.Plus.Qh.obj Kp) ≅
           K.homology q :=
         (DerivedCategory.homologyFunctor A q).mapIso
@@ -187,22 +187,22 @@ theorem quasiIso_map_of_isStrictlyGE (K : CochainComplex A ℤ) (n : ℤ)
     NatIso.isIso_app_of_isIso _ _
   have hF : IsIso (F.rightDerivedFunctorPlusUnith.app Kp) :=
     have : F.PreservesHomology := Functor.preservesHomologyOfExact F
-    have := isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
+    have := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology F
     NatIso.isIso_app_of_isIso _ _
   have hH : IsIso (H.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj Kp)) := by
     have : IsIso (H.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj Kp) ≫
         H.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app Kp)) := by
-      rw [← unit_comp_rightDerivedFunctorPlusComp_app F H Kp]
+      rw [← CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app F H Kp]
       exact @IsIso.comp_isIso _ _ _ _ _ _ _ hFH hη
     exact IsIso.of_isIso_comp_right _ (H.rightDerivedFunctorPlus.map
       (F.rightDerivedFunctorPlusUnith.app Kp))
   let sp : F.mapHomotopyCategoryPlus.obj Kp ⟶ Jp :=
     ObjectProperty.homMk ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map s)
   have hJ : IsIso (H.rightDerivedFunctorPlusUnith.app Jp) :=
-    isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic H Jp
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic H Jp
       (fun i => by
-        change H.rightAcyclic (J.X i)
-        exact Functor.rightAcyclic_of_injective _ _)
+        change (CategoryTheory.Functor.rightAcyclic H (J.X i))
+        exact CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   have hsp : HomotopyCategory.Plus.quasiIso B sp := by
     change HomotopyCategory.quasiIso B (ComplexShape.up ℤ)
       ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map s)
@@ -250,27 +250,27 @@ theorem quasiIso_map_of_rightAcyclic_of_bounded [IsGrothendieckAbelian.{w} B] (d
     (hL : ∀ (i : ℤ) (p : ℕ), 0 < p → IsZero ((H.rightDerived p).obj (L.X i)))
     (s : L ⟶ J) [QuasiIso s] (hJ : J.IsKInjective) :
     QuasiIso ((H.mapHomologicalComplex (ComplexShape.up ℤ)).map s) := by
-  have hcomp : ∀ Z : B, H.rightAcyclic Z →
-      (H.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-        (HomotopyCategory.Plus.quasiIso B) ((HomotopyCategory.Plus.singleFunctor B 0).obj Z) := by
+  have hcomp : ∀ Z : B, (CategoryTheory.Functor.rightAcyclic H Z) →
+      (CategoryTheory.Functor.ComputesRightDerived (H.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+        (HomotopyCategory.Plus.quasiIso B) ((HomotopyCategory.Plus.singleFunctor B 0).obj Z)) := by
     intro Z hZ
     have : (HomotopyCategory.Plus.quasiIso B).HasLeftCalculusOfFractions := by
       rw [HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW]
       infer_instance
-    rw [Functor.computesRightDerived_iff_isIso_app _ DerivedCategory.Plus.Qh
+    rw [CategoryTheory.Functor.computesRightDerived_iff_isIso_app _ DerivedCategory.Plus.Qh
       H.rightDerivedFunctorPlus (HomotopyCategory.Plus.quasiIso _) H.rightDerivedFunctorPlusUnith _
       (fun K => ?_)]
     · exact (rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app H Z).1 hZ
     · let r : (HomotopyCategory.Plus.localizerMorphism _).RightResolution K :=
         Classical.arbitrary _
       exact ⟨_, r.w, r.hw, inferInstance⟩
-  obtain ⟨hRF, -, h3⟩ := Functor.hasRightDerivedFunctor_of_isZero_rightDerived H
+  obtain ⟨hRF, -, h3⟩ := CategoryTheory.Functor.hasRightDerivedFunctor_of_isZero_rightDerived H
     H.rightDerivedFunctorPlus H.rightDerivedFunctorPlusUnith
-    (fun Z => (H.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso _) ((HomotopyCategory.Plus.singleFunctor _ 0).obj Z))
+    (fun Z => (CategoryTheory.Functor.ComputesRightDerived (H.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso _) ((HomotopyCategory.Plus.singleFunctor _ 0).obj Z)))
     (fun _ => Iff.rfl)
     (fun Z => ⟨Injective.under Z, Injective.ι Z, inferInstance,
-      hcomp _ (Functor.rightAcyclic_of_injective _ _)⟩)
+      hcomp _ (CategoryTheory.Functor.rightAcyclic_of_injective _ _)⟩)
     (d + 1) (fun Z => by
       have h := Stacks.BoundedCohomologicalDimension.isLE_rightDerivedFunctorPlus_single H Z
         d 0 (fun p hp => hd Z p (by exact_mod_cast hp))

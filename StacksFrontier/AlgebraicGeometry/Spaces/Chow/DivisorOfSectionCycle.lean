@@ -140,13 +140,15 @@ unchanged, parts (2)-(4) of Stacks 0EQ6 not being available for algebraic spaces
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -250,7 +252,7 @@ variable (L : Modules.{u, u} D.site D.base D.base_mem X hX.1) (s : L.sections)
       if divisorCoefficients.{u, u} D.site D.base D.base_mem hX.1 hdec L σ ratio W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (dimF : DimensionFunction (points D.site D.base D.base_mem X))
+    (dimF : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdimF : ∀ x, dimF x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
 
@@ -339,3 +341,4 @@ end Identities
 end AlgebraicGeometry.Space
 
 end
+end Stacks

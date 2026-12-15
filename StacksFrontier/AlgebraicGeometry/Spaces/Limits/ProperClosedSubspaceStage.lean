@@ -63,15 +63,17 @@ which the space case needs, does not enter.
 * [Stacks Project, Tag 0A0N](https://stacks.math.columbia.edu/tag/0A0N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport of properties along cartesian squares of presheaves -/
 
@@ -109,20 +111,20 @@ from an algebraic space. Then `W` is isomorphic to an object `T = (Spec A ⟶ S)
 there are an object `X'` of the site with a morphism `ψ : X' ⟶ T` which is H-quasi-projective on
 underlying schemes and a proper surjective morphism `p : h_{X'} ⟶ X` lying over `ψ`. -/
 theorem exists_chowSchemeCover_over_isAffine (W : BigFppfOver B S hS)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj W) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
     ∃ (T : BigFppfOver B S hS) (θ : T ≅ W) (X' : BigFppfOver B S hS) (ψ : X' ⟶ T)
       (p : yoneda.obj X' ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       IsProper B S hS p ∧ IsSurjective B S hS p ∧ p ≫ g ≫ yoneda.map θ.inv = yoneda.map ψ ∧
         IsHQuasiProjective ((BigFppfOver.toScheme B S hS).map ψ) := by
   classical
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
   let A : CommRingCat.{u} := Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)
-  let eT : Spec A ≅ (BigFppfOver.toScheme B S hS).obj W :=
+  let eT : AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj W :=
     ((BigFppfOver.toScheme B S hS).obj W).isoSpec.symm
-  have hA : B.Contains (Spec A) := (Scheme.size_congr eT).trans_lt W.left.property
+  have hA : B.Contains (AlgebraicGeometry.Spec A) := (Scheme.size_congr eT).trans_lt W.left.property
   let εiso : B.obj hA ≅ W.left :=
     { hom := B.inclusion.preimage eT.hom
       inv := B.inclusion.preimage eT.inv
@@ -143,7 +145,7 @@ theorem exists_chowSchemeCover_over_isAffine (W : BigFppfOver B S hS)
       (by simp) hft
   obtain ⟨X', ψ, p, hp, hps, hpψ, hqp⟩ :=
     exists_chowSchemeCover_over_base B S hS A hA g₀ hX (g ≫ yoneda.map θ.inv) hsep' hft'
-  exact ⟨Over.mk g₀, θ, X', ψ, p, IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map θ.hom),
+  exact ⟨Over.mk g₀, θ, X', ψ, p, AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map θ.hom),
     hp, hps, hpψ, hqp⟩
 
 /-! ### Chart ideals of closed subspaces along a scheme chart -/
@@ -171,7 +173,7 @@ theorem isProper_rep_fst_comp_iff {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd p)).toImage_imageι.symm).trans
       (Category.assoc _ _ _)
   have hstab : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @_root_.AlgebraicGeometry.IsProper)
@@ -188,7 +190,7 @@ theorem isProper_rep_fst_comp_iff {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     -- base changes (Stacks 03ZM), and the identity square is one of them.
     ⟨fun h => (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).mp
       ((presheaf_isProper_iff B S hS _ (isAlgebraicSpace_yoneda B S hS _)
         (isAlgebraicSpace_yoneda B S hS _) (Functor.relativelyRepresentable.map yoneda _)).mp h),
@@ -251,7 +253,7 @@ private theorem iSup_chartKer_eq_of_iInf_le {X : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 
 /-- A preimmersion of schemes whose composite with a separated morphism is proper is a closed
 immersion. -/
-private theorem isClosedImmersion_of_isProper_comp {X Y T : Scheme.{u}} (f : X ⟶ Y) (π : Y ⟶ T)
+private theorem isClosedImmersion_of_isProper_comp {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (π : Y ⟶ T)
     [_root_.AlgebraicGeometry.IsPreimmersion f] [_root_.AlgebraicGeometry.IsSeparated π]
     [_root_.AlgebraicGeometry.IsProper (f ≫ π)] :
     _root_.AlgebraicGeometry.IsClosedImmersion f := by
@@ -292,7 +294,7 @@ for `i` large (Tag 0A0N, through
 `AlgebraicGeometry.exists_forall_ge_isClosedImmersion_subschemeι_comp`), hence proper over `W`;
 it is the base change of `p` to `Z_i`, which is therefore proper over `W` by Stacks 08AJ. -/
 theorem exists_forall_ge_isProper_closedSubspace_comp_of_isAffine (W : BigFppfOver B S hS)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj W) (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g)
     {ι : Type u} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι]
@@ -316,17 +318,17 @@ theorem exists_forall_ge_isProper_closedSubspace_comp_of_isAffine (W : BigFppfOv
         (BigFppfOver.toScheme B S hS).obj T) :=
     isProper_projectiveSpaceOver n _
   have : CompactSpace (projectiveSpaceOver n ((BigFppfOver.toScheme B S hS).obj T)) :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (projectiveSpaceOver n ((BigFppfOver.toScheme B S hS).obj T) ↘
         (BigFppfOver.toScheme B S hS).obj T)
   have : QuasiSeparatedSpace (projectiveSpaceOver n ((BigFppfOver.toScheme B S hS).obj T)) :=
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       (projectiveSpaceOver n ((BigFppfOver.toScheme B S hS).obj T) ↘
         (BigFppfOver.toScheme B S hS).obj T)
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj X') :=
-    QuasiCompact.compactSpace_of_compactSpace j
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j
   have : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj X') :=
-    quasiSeparatedSpace_of_quasiSeparated j
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated j
   -- The chart ideal of `C` cuts out a closed subscheme of `P`.
   have : _root_.AlgebraicGeometry.IsProper ((K₀.subschemeι ≫ j) ≫
       (projectiveSpaceOver n ((BigFppfOver.toScheme B S hS).obj T) ↘
@@ -352,7 +354,7 @@ theorem isPullback_preimage_ι_comp_pullbackSnd {Y X V : (BigFppfOver B S hS)ᵒ
     (g : X ⟶ Y) (φ : V ⟶ Y) (D : Subfunctor X) :
     IsPullback (D.fromPreimage (pullback.fst g φ)) ((D.preimage (pullback.fst g φ)).ι ≫
       pullback.snd g φ) (D.ι ≫ g) φ :=
-  (Subfunctor.isPullback_preimage (pullback.fst g φ) D).paste_vert
+  (CategoryTheory.Subfunctor.isPullback_preimage (pullback.fst g φ) D).paste_vert
     (IsPullback.of_hasPullback g φ)
 
 /-- **The claim of the proof of Stacks 0A0W.** Let `g : X ⟶ Y` be a separated morphism of finite
@@ -378,13 +380,13 @@ theorem exists_forall_ge_isProper_closedSubspace_comp
   obtain ⟨V, φ, hVaff, hφs, hφe⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y hY).1 hYqc
   have hyV := isAlgebraicSpace_yoneda B S hS V
-  have hXV : IsAlgebraicSpace B S hS (pullback g φ) :=
+  have hXV : IsAlgebraicSpace B S hS (Limits.pullback g φ) :=
     isAlgebraicSpace_pullback B S hS g φ hX hyV hY
   have hsepV : IsSeparated B S hS (pullback.snd g φ) := isSeparated_pullbackSnd B S hS φ hsep
   have hftV : IsFiniteType B S hS (pullback.snd g φ) :=
     isFiniteType_of_isPullback_of_isAlgebraicSpace B S hS hXV hX hyV hY
       (IsPullback.of_hasPullback g φ) hft
-  let base : ClosedSubspaces B S hS X → ClosedSubspaces B S hS (pullback g φ) := fun D =>
+  let base : ClosedSubspaces B S hS X → ClosedSubspaces B S hS (Limits.pullback g φ) := fun D =>
     ⟨D.val.preimage (pullback.fst g φ),
       isClosedSubspace_preimage B S hS (pullback.fst g φ) D.val hX hXV D.property⟩
   have hbase : ∀ D : ClosedSubspaces B S hS X, IsPullback (D.val.fromPreimage (pullback.fst g φ))
@@ -411,3 +413,4 @@ theorem exists_forall_ge_isProper_closedSubspace_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

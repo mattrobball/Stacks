@@ -60,7 +60,8 @@ argument that instance resolution cannot determine from the goal alone.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -215,3 +216,4 @@ public theorem smooth_of_forall_smoothAt {X S : Scheme.{u}} (f : X ⟶ S)
   (smooth_iff_forall_smoothAt f).2 hf
 
 end InfinitesimalLifting
+end Stacks

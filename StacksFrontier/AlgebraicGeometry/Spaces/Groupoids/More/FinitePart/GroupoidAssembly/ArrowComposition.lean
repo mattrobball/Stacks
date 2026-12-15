@@ -62,9 +62,10 @@ second entry and `composeMor_comp_target` the target of the first.
 * [Stacks Project, Tag 04RU](https://stacks.math.columbia.edu/tag/04RU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -494,3 +495,4 @@ end FinitePartUniversalOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,7 +58,7 @@ theorem epi_map_δ_of_injective [∀ i, Injective (G.obj i)] (i : Iᵒᵖ) :
         (smallEtalePushforwardAb (γ.app i))).δ (hE i) p)) := by
   have : Epi ((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
       (smallEtalePushforwardAb (γ.app i))).δ (hE i) p) :=
-    DeltaFunctor.epi_δ_of_map_f_eq_zero _ (hE i) p
+    CategoryTheory.DeltaFunctor.epi_δ_of_map_f_eq_zero _ (hE i) p
       ((Functor.isZero_rightDerived_obj_injective_succ _ p (G.obj i)).eq_of_tgt _ _)
   infer_instance
 
@@ -93,7 +93,7 @@ theorem isHigherDirectImageColimit_succ [∀ i, Injective (G.obj i)]
     (hG : IsHigherDirectImageColimit γ p cX cS hcS 𝓖 G ιG)
     (hQ : IsHigherDirectImageColimit γ p cX cS hcS 𝓠 Q ιQ) :
     IsHigherDirectImageColimit γ (p + 1) cX cS hcS 𝓕 F ιF :=
-  isHigherDirectImageColimit_iff_isSystemColimit.mpr <| IsSystemColimit.of_cokernel
+  isHigherDirectImageColimit_iff_isSystemColimit.mpr <| CategoryTheory.Limits.IsSystemColimit.of_cokernel
     (A := fun i => (smallEtalePullbackAb (cS.π.app i)).obj
       (((smallEtalePushforwardAb (γ.app i)).rightDerived p).obj (G.obj i)))
     (B := fun i => (smallEtalePullbackAb (cS.π.app i)).obj

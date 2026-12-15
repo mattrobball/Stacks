@@ -27,9 +27,10 @@ naturally in `X` and in the finite free module with its basis.  Consequently the
   `Tot(T(K, realize Q)) ≅ Tot(K ⊗_A Q)` for cochain complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -48,7 +49,7 @@ def tensorRealizeIso (X : C) (M : Mat_ (SingleObj A)) :
   hom_inv_id := by
     rw [biproduct.lift_desc]
     simp only [Category.assoc, Iso.hom_inv_id_app_assoc, Functor.flip_obj_obj, ← Functor.map_comp,
-      ← Functor.map_sum, biproduct.total, Functor.map_id]
+      ← Functor.map_sum, biproduct.total, CategoryTheory.Functor.map_id]
   inv_hom_id := by
     refine biproduct.hom_ext _ _ fun j => biproduct.hom_ext' _ _ fun i => ?_
     simp only [Category.assoc, biproduct.lift_π, biproduct.ι_desc_assoc, ← Functor.map_comp_assoc]
@@ -152,3 +153,4 @@ def mapBifunctorTensorRealizeIso (K : CochainComplex C ℤ)
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

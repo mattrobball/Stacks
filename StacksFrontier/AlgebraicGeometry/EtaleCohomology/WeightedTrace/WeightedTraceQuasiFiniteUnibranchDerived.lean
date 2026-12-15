@@ -66,13 +66,15 @@ models `[HasDerivedCategory.{t} _]`.
 * [Stacks Project, Tag 0F3E](https://stacks.math.columbia.edu/tag/0F3E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u t
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **The trace for a locally quasi-finite morphism over a geometrically unibranch base.** Let
 `f : X ⟶ Y` be a locally quasi-finite morphism (locally of finite type with quasi-finite fibres) of
@@ -115,8 +117,8 @@ need no sign. Coefficients: ModuleSheaf.{u, u+1, u} with Λ : Type u, where 0F5J
   sga "4 XVII 6.2.5" "special case"]
 public theorem exists_weighting_derivedWeightedTraceMod_of_isGeometricallyUnibranch
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsLocallyNoetherian Y.obj] (hY : IsGeometricallyUnibranch Y.obj) :
     ∃ (w : X.obj → ℤ) (hw : IsWeighting (B.inclusion.map f) w),
       (∀ x : X.obj, 0 ≤ w x) ∧
       (∀ (x : X.obj)
@@ -249,7 +251,7 @@ public theorem exists_weighting_derivedWeightedTraceMod_of_isGeometricallyUnibra
                 (𝟭 (ModuleSheaf.{u, u + 1, u} B Y Λ))
                 (pullbackMod.{u, u + 1, u} B Λ g)).inv) ∧
           AlgebraicGeometry.IsWeighting (B.inclusion.map f') (w ∘ B.inclusion.map p)) := by
-  let : IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (IsLocallyNoetherian Y.obj)
+  let : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj Y) := inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian Y.obj)
   obtain ⟨w, hw, hnonneg, -, hdesc⟩ :=
     exists_weighting_genericSeparableDegree_of_isGeometricallyUnibranch (B.inclusion.map f) hY
   refine ⟨w, hw, hnonneg, hdesc, existsUnique_hasWeightedTraceStalks.{u, u + 1} B f hw,
@@ -264,3 +266,4 @@ public theorem exists_weighting_derivedWeightedTraceMod_of_isGeometricallyUnibra
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

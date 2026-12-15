@@ -58,8 +58,9 @@ characterized on every structure map rather than by an equality of objects.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open scoped AlgebraicGeometry
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -768,3 +769,4 @@ theorem spec_sectionsRingOnSubset_iso_limit (X : Scheme.{u})
   exact congrArg Spec.map (he i)
 
 end AlgebraicGeometry
+end Stacks

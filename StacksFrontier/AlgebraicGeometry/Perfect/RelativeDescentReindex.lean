@@ -76,12 +76,12 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
 /-- **The relative descent situation reindexed at a stage `i`.** The inverse system and its
 limit are those of `D`, the fixed index is `i`, and the scheme over the fixed stage is
 `Xᵢ ⟶ Sᵢ`, flat and of finite presentation as a base change of `X₀ ⟶ S₀`. -/
-abbrev reindex (i : D.LaterIndex) : RelativeDescentSituation.{u, u} I where
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindex (i : D.LaterIndex) : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I where
   descent := { D.descent with base := i.val }
   X₀ := Over.mk (D.structureMapAt i)
   flat := by
@@ -98,39 +98,39 @@ abbrev reindex (i : D.LaterIndex) : RelativeDescentSituation.{u, u} I where
 variable (i : D.LaterIndex)
 
 /-- The fixed stage of `D.reindex i` is `Xᵢ`. -/
-theorem reindex_X₀_left : (D.reindex i).X₀.left = D.schemeAt i :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindex_X₀_left : (D.reindex i).X₀.left = D.schemeAt i :=
   rfl
 
 /-- The structure morphism of the fixed stage of `D.reindex i` is `Xᵢ ⟶ Sᵢ`. -/
-theorem reindex_X₀_hom : (D.reindex i).X₀.hom = D.structureMapAt i :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindex_X₀_hom : (D.reindex i).X₀.hom = D.structureMapAt i :=
   rfl
 
 /-- The canonical derived-tensoring certificates of `Xᵢ ⟶ Sᵢ` are those on the inverse-image
 ringed space of the structure morphism of the fixed stage of `D.reindex i`. -/
-theorem canonicalStageCertificates_eq_reindex :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.canonicalStageCertificates_eq_reindex :
     D.canonicalStageCertificates i =
-      RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u}
-        (RingedSpace.inverseImage (D.descent.system.obj (op i.val)).toRingedSpace
+      Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u}
+        (Stacks.AlgebraicGeometry.RingedSpace.inverseImage (D.descent.system.obj (op i.val)).toRingedSpace
           (D.reindex i).X₀.hom.base) :=
   rfl
 
 /-- The stage of `D` attached to a stage `k ≥ i` of `D.reindex i`. -/
-abbrev reindexLater (k : (D.reindex i).LaterIndex) : D.LaterIndex :=
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLater (k : (D.reindex i).LaterIndex) : D.LaterIndex :=
   ⟨k.val, i.property.trans k.property⟩
 
 /-- The transition morphism `f_{ki} : Xₖ ⟶ Xᵢ` of `D` for a stage `k ≥ i`. -/
-abbrev reindexTransition (k : (D.reindex i).LaterIndex) :
+abbrev _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexTransition (k : (D.reindex i).LaterIndex) :
     D.schemeAt (D.reindexLater i k) ⟶ D.schemeAt i :=
   D.transition (i := i) (j := D.reindexLater i k) k.property
 
 /-! ### Descent of derived morphism sets between objects at a stage -/
 
 variable (K L : DerivedCategory (SheafOfModules.{u}
-  (structureSheafRing (D.schemeAt i).toRingedSpace)))
+  (Stacks.structureSheafRing (D.schemeAt i).toRingedSpace)))
 
 /-- The transition map `Hom(Lf_{ki}^*K, Lf_{ki}^*L) ⟶ Hom(Lf_{li}^*K, Lf_{li}^*L)` for
 `i ≤ k ≤ l`, given by applying `Lf_{lk}^*`. -/
-def homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L) :
     (derivedPullback (D.reindexTransition i l).toLRSHom.toShHom).obj K ⟶
@@ -141,7 +141,7 @@ def homTransitionAt {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
 
 /-- The comparison map `Hom(Lf_{ki}^*K, Lf_{ki}^*L) ⟶ Hom(Lfᵢ^*K, Lfᵢ^*L)`, given by applying
 `Lfₖ^*`. -/
-def homComparisonAt (k : (D.reindex i).LaterIndex)
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparisonAt (k : (D.reindex i).LaterIndex)
     (φ : (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback (D.reindexTransition i k).toLRSHom.toShHom).obj L) :
     (derivedPullback (D.projection i).toLRSHom.toShHom).obj K ⟶
@@ -154,7 +154,7 @@ def homComparisonAt (k : (D.reindex i).LaterIndex)
 morphisms at a stage `k ≥ i` with the same image over `X` agree at some later stage; that is,
 `colim_{k ≥ i} Hom_{D(𝒪_{Xₖ})}(Lf_{ki}^*K, Lf_{ki}^*L) ⟶ Hom_{D(𝒪_X)}(Lfᵢ^*K, Lfᵢ^*L)` is
 bijective. -/
-def HomDescentAt : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.HomDescentAt : Prop :=
   (∀ ψ : (derivedPullback (D.projection i).toLRSHom.toShHom).obj K ⟶
         (derivedPullback (D.projection i).toLRSHom.toShHom).obj L,
       ∃ (k : (D.reindex i).LaterIndex)
@@ -176,23 +176,23 @@ variable (k : (D.reindex i).LaterIndex)
 
 /-- The square formed by `f_{ki} : Xₖ ⟶ Xᵢ`, the structure morphisms `Xₖ ⟶ Sₖ` and `Xᵢ ⟶ Sᵢ`,
 and the transition morphism `Sₖ ⟶ Sᵢ` commutes. -/
-theorem reindexTransition_comp_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexTransition_comp_snd :
     D.reindexTransition i k ≫ pullback.snd D.X₀.hom (D.baseMap i) =
       pullback.snd D.X₀.hom (D.baseMap (D.reindexLater i k)) ≫ (D.reindex i).baseMap k :=
   pullback.lift_snd _ _ _
 
 /-- The composite of the transition morphisms `Sₖ ⟶ Sᵢ` and `Sᵢ ⟶ S₀` is `Sₖ ⟶ S₀`. -/
-theorem reindex_baseMap_comp_baseMap :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindex_baseMap_comp_baseMap :
     (D.reindex i).baseMap k ≫ D.baseMap i = D.baseMap (D.reindexLater i k) :=
   (D.descent.system.map_comp _ _).symm.trans (congrArg D.descent.system.map (Subsingleton.elim _ _))
 
 /-- The map `Xₖ ⟶ Xᵢ ×_{Sᵢ} Sₖ`. -/
-def reindexStageHom : D.schemeAt (D.reindexLater i k) ⟶ (D.reindex i).schemeAt k :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageHom : D.schemeAt (D.reindexLater i k) ⟶ (D.reindex i).schemeAt k :=
   pullback.lift (D.reindexTransition i k) (pullback.snd D.X₀.hom (D.baseMap (D.reindexLater i k)))
     (D.reindexTransition_comp_snd i k)
 
 /-- The map `Xᵢ ×_{Sᵢ} Sₖ ⟶ Xₖ`. -/
-def reindexStageInv : (D.reindex i).schemeAt k ⟶ D.schemeAt (D.reindexLater i k) :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageInv : (D.reindex i).schemeAt k ⟶ D.schemeAt (D.reindexLater i k) :=
   pullback.lift ((D.reindex i).toFixedStage k ≫ D.toFixedStage i)
     (pullback.snd (D.reindex i).X₀.hom ((D.reindex i).baseMap k)) (by
       have hc : (D.reindex i).toFixedStage k ≫ pullback.snd D.X₀.hom (D.baseMap i) =
@@ -203,32 +203,32 @@ def reindexStageInv : (D.reindex i).schemeAt k ⟶ D.schemeAt (D.reindexLater i 
         D.reindex_baseMap_comp_baseMap i k])
 
 /-- The first component of `Xₖ ⟶ Xᵢ ×_{Sᵢ} Sₖ` is `f_{ki} : Xₖ ⟶ Xᵢ`. -/
-theorem reindexStageHom_fst :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageHom_fst :
     D.reindexStageHom i k ≫ (D.reindex i).toFixedStage k = D.reindexTransition i k :=
   pullback.lift_fst _ _ _
 
 /-- The second component of `Xₖ ⟶ Xᵢ ×_{Sᵢ} Sₖ` is the structure morphism `Xₖ ⟶ Sₖ`. -/
-theorem reindexStageHom_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageHom_snd :
     D.reindexStageHom i k ≫ pullback.snd (D.reindex i).X₀.hom ((D.reindex i).baseMap k) =
       pullback.snd D.X₀.hom (D.baseMap (D.reindexLater i k)) :=
   pullback.lift_snd _ _ _
 
 /-- The composite of `Xᵢ ×_{Sᵢ} Sₖ ⟶ Xₖ` with `Xₖ ⟶ X₀` is the projection `Xᵢ ×_{Sᵢ} Sₖ ⟶ Xᵢ`
 followed by `Xᵢ ⟶ X₀`. -/
-theorem reindexStageInv_fst :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageInv_fst :
     D.reindexStageInv i k ≫ D.toFixedStage (D.reindexLater i k) =
       (D.reindex i).toFixedStage k ≫ D.toFixedStage i :=
   pullback.lift_fst _ _ _
 
 /-- The composite of `Xᵢ ×_{Sᵢ} Sₖ ⟶ Xₖ` with `Xₖ ⟶ Sₖ` is the projection `Xᵢ ×_{Sᵢ} Sₖ ⟶ Sₖ`.
 -/
-theorem reindexStageInv_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageInv_snd :
     D.reindexStageInv i k ≫ pullback.snd D.X₀.hom (D.baseMap (D.reindexLater i k)) =
       pullback.snd (D.reindex i).X₀.hom ((D.reindex i).baseMap k) :=
   pullback.lift_snd _ _ _
 
 /-- The stage `Xₖ` of `D` is the stage `Xᵢ ×_{Sᵢ} Sₖ` of `D.reindex i`. -/
-def reindexStageIso : D.schemeAt (D.reindexLater i k) ≅ (D.reindex i).schemeAt k where
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageIso : D.schemeAt (D.reindexLater i k) ≅ (D.reindex i).schemeAt k where
   hom := D.reindexStageHom i k
   inv := D.reindexStageInv i k
   hom_inv_id := by
@@ -248,11 +248,11 @@ def reindexStageIso : D.schemeAt (D.reindexLater i k) ≅ (D.reindex i).schemeAt
     · rw [Category.assoc, D.reindexStageHom_snd, D.reindexStageInv_snd, Category.id_comp]
 
 /-- The forward morphism of `reindexStageIso` is `reindexStageHom`. -/
-theorem reindexStageIso_hom : (D.reindexStageIso i k).hom = D.reindexStageHom i k :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageIso_hom : (D.reindexStageIso i k).hom = D.reindexStageHom i k :=
   rfl
 
 /-- The isomorphism `Xₖ ≅ Xᵢ ×_{Sᵢ} Sₖ` followed by the projection to `Xᵢ` is `f_{ki}`. -/
-theorem reindexStageIso_hom_comp_toFixedStage :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexStageIso_hom_comp_toFixedStage :
     (D.reindexStageIso i k).hom ≫ (D.reindex i).toFixedStage k = D.reindexTransition i k :=
   D.reindexStageHom_fst i k
 
@@ -261,13 +261,13 @@ end Stages
 section Limit
 
 /-- The map `X ⟶ Xᵢ ×_{Sᵢ} S`. -/
-def reindexLimitHom : D.limitScheme ⟶ (D.reindex i).limitScheme :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitHom : D.limitScheme ⟶ (D.reindex i).limitScheme :=
   pullback.lift (D.projection i)
     (pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)))
     (D.projection_comp_snd i)
 
 /-- The map `Xᵢ ×_{Sᵢ} S ⟶ X`. -/
-def reindexLimitInv : (D.reindex i).limitScheme ⟶ D.limitScheme :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitInv : (D.reindex i).limitScheme ⟶ D.limitScheme :=
   pullback.lift ((D.reindex i).limitToFixedStage ≫ D.toFixedStage i)
     (pullback.snd (D.reindex i).X₀.hom (D.descent.limitCone.π.app (op i.val))) (by
       have hc : (D.reindex i).limitToFixedStage ≫ pullback.snd D.X₀.hom (D.baseMap i) =
@@ -279,12 +279,12 @@ def reindexLimitInv : (D.reindex i).limitScheme ⟶ D.limitScheme :=
         (D.descent.limitCone.π.app (op i.val)) ≫ m) (D.descent.limitCone.w (homOfLE i.property).op))
 
 /-- The first component of `X ⟶ Xᵢ ×_{Sᵢ} S` is the projection `fᵢ : X ⟶ Xᵢ`. -/
-theorem reindexLimitHom_fst :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitHom_fst :
     D.reindexLimitHom i ≫ (D.reindex i).limitToFixedStage = D.projection i :=
   pullback.lift_fst _ _ _
 
 /-- The second component of `X ⟶ Xᵢ ×_{Sᵢ} S` is the structure morphism `X ⟶ S`. -/
-theorem reindexLimitHom_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitHom_snd :
     D.reindexLimitHom i ≫ pullback.snd (D.reindex i).X₀.hom
         (D.descent.limitCone.π.app (op i.val)) =
       pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)) :=
@@ -292,19 +292,19 @@ theorem reindexLimitHom_snd :
 
 /-- The composite of `Xᵢ ×_{Sᵢ} S ⟶ X` with `X ⟶ X₀` is the projection to `Xᵢ` followed by
 `Xᵢ ⟶ X₀`. -/
-theorem reindexLimitInv_fst :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitInv_fst :
     D.reindexLimitInv i ≫ D.limitToFixedStage =
       (D.reindex i).limitToFixedStage ≫ D.toFixedStage i :=
   pullback.lift_fst _ _ _
 
 /-- The composite of `Xᵢ ×_{Sᵢ} S ⟶ X` with `X ⟶ S` is the projection `Xᵢ ×_{Sᵢ} S ⟶ S`. -/
-theorem reindexLimitInv_snd :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitInv_snd :
     D.reindexLimitInv i ≫ pullback.snd D.X₀.hom (D.descent.limitCone.π.app (op D.descent.base)) =
       pullback.snd (D.reindex i).X₀.hom (D.descent.limitCone.π.app (op i.val)) :=
   pullback.lift_snd _ _ _
 
 /-- The limit `X` of `D` is the limit `Xᵢ ×_{Sᵢ} S` of `D.reindex i`. -/
-def reindexLimitIso : D.limitScheme ≅ (D.reindex i).limitScheme where
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitIso : D.limitScheme ≅ (D.reindex i).limitScheme where
   hom := D.reindexLimitHom i
   inv := D.reindexLimitInv i
   hom_inv_id := by
@@ -323,11 +323,11 @@ def reindexLimitIso : D.limitScheme ≅ (D.reindex i).limitScheme where
     · rw [Category.assoc, D.reindexLimitHom_snd, D.reindexLimitInv_snd, Category.id_comp]
 
 /-- The forward morphism of `reindexLimitIso` is `reindexLimitHom`. -/
-theorem reindexLimitIso_hom : (D.reindexLimitIso i).hom = D.reindexLimitHom i :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitIso_hom : (D.reindexLimitIso i).hom = D.reindexLimitHom i :=
   rfl
 
 /-- The isomorphism `X ≅ Xᵢ ×_{Sᵢ} S` followed by the projection to `Xᵢ` is `fᵢ : X ⟶ Xᵢ`. -/
-theorem reindexLimitIso_hom_comp_limitToFixedStage :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.reindexLimitIso_hom_comp_limitToFixedStage :
     (D.reindexLimitIso i).hom ≫ (D.reindex i).limitToFixedStage = D.projection i :=
   D.reindexLimitHom_fst i
 
@@ -335,7 +335,7 @@ end Limit
 
 /-- The isomorphisms `Xₖ ≅ Xᵢ ×_{Sᵢ} Sₖ` commute with the transition morphisms of `D` and of
 `D.reindex i`. -/
-theorem transition_comp_reindexStageIso {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.transition_comp_reindexStageIso {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val) :
     D.transition (i := D.reindexLater i k) (j := D.reindexLater i l) h ≫
         (D.reindexStageIso i k).hom =
       (D.reindexStageIso i l).hom ≫ (D.reindex i).transition h := by
@@ -349,7 +349,7 @@ theorem transition_comp_reindexStageIso {k l : (D.reindex i).LaterIndex} (h : k.
 
 /-- The isomorphisms `Xₖ ≅ Xᵢ ×_{Sᵢ} Sₖ` and `X ≅ Xᵢ ×_{Sᵢ} S` commute with the projections of
 `D` and of `D.reindex i`. -/
-theorem projection_comp_reindexStageIso (k : (D.reindex i).LaterIndex) :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.projection_comp_reindexStageIso (k : (D.reindex i).LaterIndex) :
     D.projection (D.reindexLater i k) ≫ (D.reindexStageIso i k).hom =
       (D.reindexLimitIso i).hom ≫ (D.reindex i).projection k := by
   apply pullback.hom_ext
@@ -364,11 +364,11 @@ theorem projection_comp_reindexStageIso (k : (D.reindex i).LaterIndex) :
 
 /-- Two ways of composing the maps on derived morphism sets attached to factorisations through
 `Y` agree when the composites of the first two factors agree. -/
-private theorem schemeFactorHom_comp_comp_eq {V W W' Y Z : Scheme.{u}} (p : V ⟶ W) (t : W ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.schemeFactorHom_comp_comp_eq {V W W' Y Z : Scheme.{u}} (p : V ⟶ W) (t : W ⟶ Y)
     (p' : V ⟶ W') (t' : W' ⟶ Y) (a : Y ⟶ Z) (b : W ⟶ Z) (b' : W' ⟶ Z) (c : V ⟶ Z)
     (hb : t ≫ a = b) (hb' : t' ≫ a = b') (hpb : p ≫ b = c) (hpb' : p' ≫ b' = c)
     (hq : p ≫ t = p' ≫ t')
-    (K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)))
+    (K L : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Z.toRingedSpace)))
     (φ : (derivedPullback a.toLRSHom.toShHom).obj K ⟶ (derivedPullback a.toLRSHom.toShHom).obj L) :
     Stacks.DerivedPullback.schemeFactorHom p b c hpb K L
         (Stacks.DerivedPullback.schemeFactorHom t a b hb K L φ) =
@@ -383,7 +383,7 @@ private theorem schemeFactorHom_comp_comp_eq {V W W' Y Z : Scheme.{u}} (p : V �
 /-- The bijections of derived morphism sets induced by `Xₖ ≅ Xᵢ ×_{Sᵢ} Sₖ` intertwine the
 transition maps `homTransitionAt` of `D` with the transition maps `homTransition` of `D.reindex i`.
 -/
-theorem homTransition_reindexStageHom {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_reindexStageHom {k l : (D.reindex i).LaterIndex} (h : k.val ≤ l.val)
     (φ : (derivedPullback ((D.reindex i).toFixedStage k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback ((D.reindex i).toFixedStage k).toLRSHom.toShHom).obj L) :
     D.homTransitionAt i K L h (Stacks.DerivedPullback.schemeFactorHom (D.reindexStageIso i k).hom
@@ -393,13 +393,13 @@ theorem homTransition_reindexStageHom {k l : (D.reindex i).LaterIndex} (h : k.va
         ((D.reindex i).toFixedStage l) (D.reindexTransition i l)
         (D.reindexStageIso_hom_comp_toFixedStage i l) K L
         ((D.reindex i).homTransition K L h φ) :=
-  schemeFactorHom_comp_comp_eq _ _ _ _ _ _ _ _ _ _ _ _
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.schemeFactorHom_comp_comp_eq _ _ _ _ _ _ _ _ _ _ _ _
     (D.transition_comp_reindexStageIso i h) K L φ
 
 /-- The bijections of derived morphism sets induced by `Xₖ ≅ Xᵢ ×_{Sᵢ} Sₖ` and `X ≅ Xᵢ ×_{Sᵢ} S`
 intertwine the comparison maps `homComparisonAt` of `D` with the comparison maps `homComparison`
 of `D.reindex i`. -/
-theorem homComparison_reindexStageHom (k : (D.reindex i).LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_reindexStageHom (k : (D.reindex i).LaterIndex)
     (φ : (derivedPullback ((D.reindex i).toFixedStage k).toLRSHom.toShHom).obj K ⟶
       (derivedPullback ((D.reindex i).toFixedStage k).toLRSHom.toShHom).obj L) :
     D.homComparisonAt i K L k (Stacks.DerivedPullback.schemeFactorHom (D.reindexStageIso i k).hom
@@ -409,16 +409,16 @@ theorem homComparison_reindexStageHom (k : (D.reindex i).LaterIndex)
         (D.reindex i).limitToFixedStage (D.projection i)
         (D.reindexLimitIso_hom_comp_limitToFixedStage i) K L
         ((D.reindex i).homComparison K L k φ) :=
-  schemeFactorHom_comp_comp_eq _ _ _ _ _ _ _ _ _ _ _ _
+  Stacks.AlgebraicGeometry.RelativeDescentSituation.schemeFactorHom_comp_comp_eq _ _ _ _ _ _ _ _ _ _ _ _
     (D.projection_comp_reindexStageIso i k) K L φ
 
 /-- **`HomDescentAt` at stage `i` is the conclusion of Stacks 0DI7 for `D.reindex i`.** The
 stages `Xₖ` of `D` are the stages of `D.reindex i` and the limit `X` its limit, compatibly with
 the transition and projection morphisms, so the two systems of derived morphism sets and their
 cocones are isomorphic. -/
-theorem homDescentAt_iff_reindex :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescentAt_iff_reindex :
     D.HomDescentAt i K L ↔ (D.reindex i).HomDescent K L :=
-  (descent_transfer (fun k l : (D.reindex i).LaterIndex => k.val ≤ l.val)
+  (Stacks.AlgebraicGeometry.RelativeDescentSituation.descent_transfer (fun k l : (D.reindex i).LaterIndex => k.val ≤ l.val)
     (fun h => (D.reindex i).homTransition K L h) ((D.reindex i).homComparison K L)
     (fun h => D.homTransitionAt i K L h) (D.homComparisonAt i K L)
     (fun k => Stacks.DerivedPullback.schemeFactorHom (D.reindexStageIso i k).hom
@@ -437,7 +437,7 @@ theorem homDescentAt_iff_reindex :
     (fun k φ => D.homComparison_reindexStageHom i K L k φ)).symm
 
 /-- The conclusion of Stacks 0DI7 for `D.reindex i` gives `HomDescentAt` at stage `i`. -/
-theorem homDescentAt_of_reindex (h : (D.reindex i).HomDescent K L) : D.HomDescentAt i K L :=
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescentAt_of_reindex (h : (D.reindex i).HomDescent K L) : D.HomDescentAt i K L :=
   (D.homDescentAt_iff_reindex i K L).2 h
 
 end AlgebraicGeometry.RelativeDescentSituation

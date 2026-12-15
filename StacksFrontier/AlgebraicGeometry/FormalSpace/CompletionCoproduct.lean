@@ -31,15 +31,17 @@ uniqueness of colimits. The completion is the base change of the sheafified univ
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The universe lift of a coproduct of algebraic spaces is a coproduct.** For a coproduct
 `V = ∐ᵢ Aᵢ` of algebraic spaces among fppf sheaves of `Type u`, indexed by a `u`-small type,
@@ -173,7 +175,7 @@ theorem nonempty_isColimit_cofan_completionSheaf {ι : Type u}
     Nonempty (IsColimit (Cofan.mk (completionSheaf B S hS V.obj (pointsMap B S hS _ q ⁻¹' T))
       (fun i ↦ completionSheafMap B S hS (ιV i).hom (pointsMap B S hS _ q ⁻¹' T)))) := by
   obtain ⟨hU⟩ := nonempty_isColimit_cofan_sheafifiedULift hA ιV hV
-  exact Sheaf.nonempty_isColimit_cofanMk_of_isPullback (BigFppfOver.topology B S hS)
+  exact CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback (BigFppfOver.topology B S hS)
     (fun i ↦ sheafifiedULiftMap B S hS (ιV i).hom) hU
     (completionSheafInclusion B S hS V.obj (pointsMap B S hS _ q ⁻¹' T))
     (fun i ↦ completionSheafMap B S hS (ιV i).hom (pointsMap B S hS _ q ⁻¹' T))
@@ -183,3 +185,4 @@ theorem nonempty_isColimit_cofan_completionSheaf {ι : Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

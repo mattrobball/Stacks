@@ -34,8 +34,9 @@ image of the maximal ideal of `S^sh` under the map `R^sh ⊗_R S → S^sh` induc
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -125,3 +126,4 @@ theorem exists_prime_isStrictHenselization_tensorProduct [Algebra R Sq] [Algebra
       hres, hcomp⟩
 
 end IsLocalRing.IsHenselization
+end Stacks

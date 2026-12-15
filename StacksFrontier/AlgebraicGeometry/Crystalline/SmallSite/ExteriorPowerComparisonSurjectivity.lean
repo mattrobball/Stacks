@@ -153,6 +153,7 @@ generality, which would make these four redundant.
 * [Stacks Project, Tag 07J4](https://stacks.math.columbia.edu/tag/07J4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -162,14 +163,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 noncomputable section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 /-- **A wedge of elements of a span lies in any submodule of the exterior power containing the
 wedges of the elements of the spanning set.**
@@ -185,30 +187,31 @@ This is the exterior counterpart of the pure module theory that the tensor argum
 the corresponding statement is `Submodule.map₂_span_span`. -/
 theorem ιMulti_mem_of_forall_mem_span {R : Type u} [CommRing R] {X : Type u}
     [AddCommGroup X] [Module R X] (n : ℕ) (s : Set X) (T : Submodule R (⋀[R]^n X))
-    (hT : ∀ b : Fin n → X, (∀ k, b k ∈ s) → ιMulti R n b ∈ T)
+    (hT : ∀ b : Fin n → X, (∀ k, b k ∈ s) → exteriorPower.ιMulti R n b ∈ T)
     (y : Fin n → X) (hy : ∀ k, y k ∈ Submodule.span R s) :
-    ιMulti R n y ∈ T := by
-  have hmem : ιMulti R n (fun k ↦ (⟨y k, hy k⟩ : Submodule.span R s)) ∈
-      Submodule.span R (ιMulti R n ''
+    exteriorPower.ιMulti R n y ∈ T := by
+  have hmem : exteriorPower.ιMulti R n (fun k ↦ (⟨y k, hy k⟩ : Submodule.span R s)) ∈
+      Submodule.span R (exteriorPower.ιMulti R n ''
         {b : Fin n → Submodule.span R s |
           Set.range b ⊆ {z : Submodule.span R s | (z : X) ∈ s}}) := by
-    rw [ιMulti_span_of_span R n (Submodule.span R s) Submodule.span_setOfPred_mem_eq_top]
+    rw [exteriorPower.ιMulti_span_of_span R n (Submodule.span R s) Submodule.span_setOfPred_mem_eq_top]
     exact Submodule.mem_top
-  have hle : Submodule.map (map n (Submodule.span R s).subtype)
-      (Submodule.span R (ιMulti R n ''
+  have hle : Submodule.map (exteriorPower.map n (Submodule.span R s).subtype)
+      (Submodule.span R (exteriorPower.ιMulti R n ''
         {b : Fin n → Submodule.span R s |
           Set.range b ⊆ {z : Submodule.span R s | (z : X) ∈ s}})) ≤ T := by
     rw [Submodule.map_span, Submodule.span_le]
     rintro _ ⟨_, ⟨b, hb, rfl⟩, rfl⟩
-    rw [map_apply_ιMulti]
+    rw [exteriorPower.map_apply_ιMulti]
     exact hT _ fun k ↦ hb (Set.mem_range_self k)
   have h := hle (Submodule.mem_map_of_mem hmem)
-  rw [map_apply_ιMulti] at h
+  rw [exteriorPower.map_apply_ιMulti] at h
   exact h
 
 end exteriorPower
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section ImageSieveOps
 
@@ -219,25 +222,25 @@ variable {C : Type*} [Category* C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 presheaf of modules provides for its own sections. -/
 private theorem mem_imageSieve_of_app_eq_ofRingPresheaf {U : C} (y : Q.obj (op U)) {V : C}
     (i : V ⟶ U) (z : P.obj (op V)) (h : α.app (op V) z = Q.map i.op y) :
-    Presheaf.imageSieve ((toPresheaf R).map α) y i := ⟨z, h⟩
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) y i := ⟨z, h⟩
 
 /-- The local lift supplied by membership in the image sieve of a morphism of presheaves of
 modules, at the spelling a presheaf of modules provides for its own sections. -/
 private theorem exists_app_eq_of_mem_imageSieve_ofRingPresheaf {U : C} (y : Q.obj (op U)) {V : C}
-    (i : V ⟶ U) (hi : Presheaf.imageSieve ((toPresheaf R).map α) y i) :
+    (i : V ⟶ U) (hi : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) y i) :
     ∃ z : P.obj (op V), α.app (op V) z = Q.map i.op y := hi
 
 /-- Zero lifts along a morphism of presheaves of modules, along every arrow. -/
 private theorem mem_imageSieve_zero_ofRingPresheaf {U V : C} (i : V ⟶ U) :
-    Presheaf.imageSieve ((toPresheaf R).map α) (0 : Q.obj (op U)) i :=
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) (0 : Q.obj (op U)) i :=
   mem_imageSieve_of_app_eq_ofRingPresheaf α 0 i 0
     ((map_zero (α.app (op V)).hom).trans (map_zero (Q.restrictₛₗ i.op)).symm)
 
 /-- A sum of two sections liftable along one arrow is liftable along it. -/
 private theorem mem_imageSieve_add_ofRingPresheaf {U : C} (y y' : Q.obj (op U)) {V : C}
-    (i : V ⟶ U) (h : Presheaf.imageSieve ((toPresheaf R).map α) y i)
-    (h' : Presheaf.imageSieve ((toPresheaf R).map α) y' i) :
-    Presheaf.imageSieve ((toPresheaf R).map α) (y + y') i := by
+    (i : V ⟶ U) (h : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) y i)
+    (h' : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) y' i) :
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) (y + y') i := by
   obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve_ofRingPresheaf α y i h
   obtain ⟨z', hz'⟩ := exists_app_eq_of_mem_imageSieve_ofRingPresheaf α y' i h'
   refine mem_imageSieve_of_app_eq_ofRingPresheaf α (y + y') i (z + z') ?_
@@ -247,8 +250,8 @@ private theorem mem_imageSieve_add_ofRingPresheaf {U : C} (y y' : Q.obj (op U)) 
 /-- A scalar multiple of a section liftable along one arrow is liftable along it. -/
 private theorem mem_imageSieve_smul_ofRingPresheaf {U : C} (y : Q.obj (op U)) {V : C}
     (i : V ⟶ U) (r : R.obj (op U))
-    (h : Presheaf.imageSieve ((toPresheaf R).map α) y i) :
-    Presheaf.imageSieve ((toPresheaf R).map α) (r • y) i := by
+    (h : Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) y i) :
+    Presheaf.imageSieve ((_root_.PresheafOfModules.toPresheaf R).map α) (r • y) i := by
   obtain ⟨z, hz⟩ := exists_app_eq_of_mem_imageSieve_ofRingPresheaf α y i h
   refine mem_imageSieve_of_app_eq_ofRingPresheaf α (r • y) i (R.map i.op r • z) ?_
   exact (map_smul (α.app (op V)).hom (R.map i.op r) z).trans
@@ -450,8 +453,8 @@ theorem imageSieve_moduleComparison_wedgeRestriction_mem (n : ℕ)
       Opens.grothendieckTopology A.obj.thickening.target.scheme V := by
   have := hM g hg
   obtain ⟨T, hT, hTle⟩ :=
-    (Opens.grothendieckTopology A.obj.thickening.target.scheme).exists_mem_forall_fin
-      (U := V) _ fun k ↦ Presheaf.imageSieve_mem
+    (CategoryTheory.GrothendieckTopology.exists_mem_forall_fin (Opens.grothendieckTopology A.obj.thickening.target.scheme)
+      (U := V) _) fun k ↦ Presheaf.imageSieve_mem
         (Opens.grothendieckTopology A.obj.thickening.target.scheme)
         ((PresheafOfModules.toPresheaf (ringRestriction A)).map (moduleComparison M g))
         (U := op V) (b k)
@@ -556,3 +559,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

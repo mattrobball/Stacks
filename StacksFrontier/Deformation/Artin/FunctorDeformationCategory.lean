@@ -50,15 +50,17 @@ extension are then compared by `Deformation.isDeformationCategory_comp_of_surjec
 * [Stacks Project, Tag 0GE6](https://stacks.math.columbia.edu/tag/0GE6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u₁ v₁ u
 
 /-! ### The category of elements of a presheaf is fibred in groupoids -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C]
 
@@ -71,7 +73,7 @@ private theorem elements_op_hom_ext {G : Cᵒᵖ ⥤ Type w} {x y : G.Elements�
 over the base: the restriction of `t ∈ G(U)` along `f : V ⟶ U` is a lift of `f`, and a morphism
 of elements is determined by its image in the base. -/
 theorem isFiberedInGroupoids_elements_leftOp (G : Cᵒᵖ ⥤ Type w) :
-    (Functor.Elements.π G).leftOp.IsFiberedInGroupoids where
+    (IsFiberedInGroupoids (Functor.Elements.π G).leftOp) where
   exists_lift {V U} f x hx := by
     obtain ⟨@⟨⟨U'⟩, t⟩⟩ := x
     change U' = U at hx
@@ -79,7 +81,7 @@ theorem isFiberedInGroupoids_elements_leftOp (G : Cᵒᵖ ⥤ Type w) :
     exact ⟨op (G.elementsMk (op V) (G.map f.op t)),
       (Functor.Elements.homMk (x := G.elementsMk (op U') t)
         (y := G.elementsMk (op V) (G.map f.op t)) f.op rfl).op,
-      IsHomLift.map (p := (Functor.Elements.π G).leftOp)
+      Functor.IsHomLift.map (p := (Functor.Elements.π G).leftOp)
         (Functor.Elements.homMk (x := G.elementsMk (op U') t)
           (y := G.elementsMk (op V) (G.map f.op t)) f.op rfl).op⟩
   unique_lift {x y z} φ ψ f hf := by
@@ -99,19 +101,19 @@ end CategoryTheory.Functor
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry Functor
+open _root_.AlgebraicGeometry _root_.Functor _root_.CategoryTheory.Functor _root_.Stacks.CategoryTheory.Functor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
 
 /-- The object of the fibre over `V` of the category of elements of `G` given by an element
 `t` of `G(V)`. -/
-abbrev elementsFiberMk {V : BigFppfOver B S hS} (t : G.obj (op V)) :
+abbrev elementsFiberMk {V : AlgebraicGeometry.BigFppfOver B S hS} (t : G.obj (op V)) :
     (Functor.Elements.π G).leftOp.Fiber V :=
   ⟨op (G.elementsMk (op V) t), rfl⟩
 
 /-- Every object of a fibre of the category of elements of `G` is given by an element. -/
-theorem exists_eq_elementsFiberMk {V : BigFppfOver B S hS}
+theorem exists_eq_elementsFiberMk {V : AlgebraicGeometry.BigFppfOver B S hS}
     (z : (Functor.Elements.π G).leftOp.Fiber V) : ∃ t : G.obj (op V), z = elementsFiberMk t := by
   obtain ⟨⟨@⟨⟨V'⟩, t⟩⟩, h⟩ := z
   change V' = V at h
@@ -120,7 +122,7 @@ theorem exists_eq_elementsFiberMk {V : BigFppfOver B S hS}
 
 /-- A morphism of the category of elements lying over `f` into the object given by `t` exhibits
 its source as the object given by `G(f)(t)`. -/
-theorem elementsFiberMk_eq_of_isHomLift {V U : BigFppfOver B S hS} (f : V ⟶ U)
+theorem elementsFiberMk_eq_of_isHomLift {V U : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U)
     (t : G.obj (op U)) {x : G.Elementsᵒᵖ} (hx : (Functor.Elements.π G).leftOp.obj x = V)
     (m : x ⟶ op (G.elementsMk (op U) t)) (hm : (Functor.Elements.π G).leftOp.IsHomLift f m) :
     (⟨x, hx⟩ : (Functor.Elements.π G).leftOp.Fiber V) = elementsFiberMk (G.map f.op t) := by
@@ -137,7 +139,7 @@ theorem elementsFiberMk_eq_of_isHomLift {V U : BigFppfOver B S hS} (f : V ⟶ U)
   rfl
 
 /-- A morphism of a fibre of the category of elements of `G` lies over the identity. -/
-theorem val_unop_fiberInclusion_map {V : BigFppfOver B S hS}
+theorem val_unop_fiberInclusion_map {V : AlgebraicGeometry.BigFppfOver B S hS}
     {z z' : (Functor.Elements.π G).leftOp.Fiber V} (φ : z ⟶ z') :
     (Fiber.fiberInclusion.map φ).unop.hom =
       (eqToHom z.property ≫ eqToHom z'.property.symm).op := by
@@ -147,7 +149,7 @@ theorem val_unop_fiberInclusion_map {V : BigFppfOver B S hS}
 
 /-- Two objects of a fibre of the category of elements given by elements are related by a
 morphism exactly when the elements are equal. -/
-theorem eq_of_elementsFiber_hom {V : BigFppfOver B S hS} {t t' : G.obj (op V)}
+theorem eq_of_elementsFiber_hom {V : AlgebraicGeometry.BigFppfOver B S hS} {t t' : G.obj (op V)}
     (φ : elementsFiberMk t ⟶ elementsFiberMk t') : t = t' := by
   have hm : G.map (Fiber.fiberInclusion.map φ).unop.hom t' = t :=
     (Fiber.fiberInclusion.map φ).unop.map_val
@@ -160,7 +162,7 @@ theorem eq_of_elementsFiber_hom {V : BigFppfOver B S hS} {t t' : G.obj (op V)}
   exact hm.symm.trans (key t')
 
 /-- Between two objects of a fibre of the category of elements there is at most one morphism. -/
-instance subsingleton_elementsFiber_hom {V : BigFppfOver B S hS}
+instance subsingleton_elementsFiber_hom {V : AlgebraicGeometry.BigFppfOver B S hS}
     (z z' : (Functor.Elements.π G).leftOp.Fiber V) : Subsingleton (z ⟶ z') :=
   ⟨fun φ ψ => Fiber.hom_ext (Quiver.Hom.unop_inj (Functor.Elements.hom_ext
     ((val_unop_fiberInclusion_map φ).trans (val_unop_fiberInclusion_map ψ).symm)))⟩
@@ -168,8 +170,8 @@ instance subsingleton_elementsFiber_hom {V : BigFppfOver B S hS}
 /-- A choice of pullbacks of the category of elements of `G` pulls the element `t` back to
 `G(f)(t)`. -/
 theorem elements_pullbackFunctor_obj_eq
-    (c : (Functor.Elements.π G).leftOp.ChoiceOfPullbacks)
-    {V U : BigFppfOver B S hS} (f : V ⟶ U) (t : G.obj (op U)) :
+    (c : (ChoiceOfPullbacks (Functor.Elements.π G).leftOp))
+    {V U : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (t : G.obj (op U)) :
     (c.pullbackFunctor f).obj (elementsFiberMk t) = elementsFiberMk (G.map f.op t) :=
   elementsFiberMk_eq_of_isHomLift f t ((c.pullbackFunctor f).obj (elementsFiberMk t)).property
     (c.map f (elementsFiberMk t)) (c.isStronglyCartesian f (elementsFiberMk t)).toIsHomLift
@@ -177,8 +179,8 @@ theorem elements_pullbackFunctor_obj_eq
 /-- A morphism between pullbacks of elements in a fibre of the category of elements of `G`
 identifies the restricted elements. -/
 theorem map_eq_of_pullbackFunctor_hom
-    (c : (Functor.Elements.π G).leftOp.ChoiceOfPullbacks)
-    {V U U' : BigFppfOver B S hS} (f : V ⟶ U) (f' : V ⟶ U') {t : G.obj (op U)}
+    (c : (ChoiceOfPullbacks (Functor.Elements.π G).leftOp))
+    {V U U' : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (f' : V ⟶ U') {t : G.obj (op U)}
     {t' : G.obj (op U')}
     (φ : (c.pullbackFunctor f).obj (elementsFiberMk t) ⟶
       (c.pullbackFunctor f').obj (elementsFiberMk t')) :
@@ -197,7 +199,7 @@ theorem satisfiesRS_elements_of_satisfiesRSFunctor (h : SatisfiesRSFunctor B S h
   let : (Functor.Elements.π G).leftOp.IsFibered :=
     (isFiberedInGroupoids_elements_leftOp G).isFibered
   let p := (Functor.Elements.π G).leftOp
-  let c := p.chosenPullbacks
+  let c := (chosenPullbacks p)
   let K := fiberSquareComparison p c j i j' i' w.symm
   have hRS := h i j i' j' w hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo
   have hcomp : ∀ t : G.obj (op Y'), G.map j.op (G.map j'.op t) = G.map i.op (G.map i'.op t) := by
@@ -238,8 +240,9 @@ end Deformation.Artin
 /-! ### The right Kan extension to the big fppf site -/
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w)
 
 /-- The compatible families of elements of `F` over the locally Noetherian objects mapping to
@@ -384,7 +387,7 @@ instance : (elementsToBigSiteRan F).Full :=
 
 /-- **The comparison reaches every object over a locally Noetherian scheme.** -/
 theorem elementsToBigSiteRan_surjective (y' : (bigSiteRan F).Elementsᵒᵖ)
-    (hy' : IsLocallyNoetherian ((bigElementsToOver (bigSiteRan F)).obj y').left) :
+    (hy' : AlgebraicGeometry.IsLocallyNoetherian ((bigElementsToOver (bigSiteRan F)).obj y').left) :
     ∃ y : F.Elementsᵒᵖ, (elementsToBigSiteRan F).obj y = y' := by
   obtain ⟨@⟨⟨T⟩, s⟩⟩ := y'
   refine ⟨op (F.elementsMk (op ⟨T, hy'⟩) (s.val ⟨T, hy'⟩ (𝟙 _))), ?_⟩
@@ -403,18 +406,18 @@ are deformation categories** (Stacks 07WU, for `F` in the form of axiom `[2]` of
 for a field `k` of finite type over `S`, a factorization of `Spec k ⟶ S` through `Spec Λ`, and
 `x₀ ∈ F(Spec k)`, the category `𝓕_{F,k,x₀}` is a deformation category over `𝒞_Λ`. -/
 theorem isDeformationCategory_predeformationCategory_of_satisfiesRS (hF : SatisfiesRS B S hS F)
-    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+    {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
     (x₀ : F.Elementsᵒᵖ)
     (hx₀ : (elementsToOver B S hS F).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hqc : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     letI := (predeformationCategory iΛ (elementsToOver B S hS F) x₀ hx₀).category
     IsDeformationCategory
       (predeformationCategory iΛ (elementsToOver B S hS F) x₀ hx₀).projection := by
   have hD' := Deformation.Artin.isDeformationCategory_predeformationCategory B S hS
     (Functor.Elements.π (bigSiteRan F)).leftOp
-    (Functor.isFiberedInGroupoids_elements_leftOp (bigSiteRan F))
+    (CategoryTheory.Functor.isFiberedInGroupoids_elements_leftOp (bigSiteRan F))
     (satisfiesRS_elements_of_satisfiesRSFunctor (satisfiesRSFunctor_bigSiteRan hF))
     iΛ ((elementsToBigSiteRan F).obj x₀) hx₀ hfinite hqc
   let := (predeformationCategory iΛ
@@ -434,14 +437,15 @@ theorem isDeformationCategory_predeformationCategory_of_satisfiesRS (hF : Satisf
 the convention of Artin's axiom `[3]`: `Spec Λ ⊆ S` an open subscheme and `Λ → k` finite. -/
 theorem locallyOfFiniteType_quasiCompact_of_isOpenImmersion
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) := by
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ) :
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) := by
   have : (algebraMap Λ k).Finite := RingHom.finite_algebraMap.mpr inferInstance
-  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap Λ k))) :=
-    (IsFinite.SpecMap_iff _).mpr this
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k))) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr this
   exact ⟨inferInstance, inferInstance⟩
 
 end AlgebraicGeometry.LocallyNoetherianOver
 
 end
+end Stacks

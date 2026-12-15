@@ -31,13 +31,15 @@ All in the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 0EQ7](https://stacks.math.columbia.edu/tag/0EQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -229,3 +231,4 @@ end Divisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

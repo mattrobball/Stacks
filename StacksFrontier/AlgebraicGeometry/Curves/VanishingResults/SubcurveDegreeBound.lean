@@ -48,15 +48,17 @@ is connected is not used.
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Bounds for a module on a closed subscheme embedded in the dualizing sheaf -/
 
@@ -68,7 +70,7 @@ zero-dimensional. -/
 theorem Scheme.IdealSheafData.topologicalKrullDim_sup_le_zero {Z : X.IdealSheafData}
     (hZ : topologicalKrullDim Z.subscheme ≤ 0) (Y : X.IdealSheafData) :
     topologicalKrullDim (Z ⊔ Y).subscheme ≤ 0 :=
-  (Scheme.IdealSheafData.inclusion (le_sup_left : Z ≤ Z ⊔ Y)).isClosedEmbedding.isInducing
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : Z ≤ Z ⊔ Y)).isClosedEmbedding.isInducing
     |>.topologicalKrullDim_le.trans hZ
 
 /-- **The sequence `0 ⟶ ℐ_Z 𝒪_Y ⟶ 𝒪_Y ⟶ 𝒪_{Z ∩ Y} ⟶ 0` is short exact**, where `ℐ_Z 𝒪_Y` is the
@@ -104,9 +106,9 @@ private theorem isEquivalence_tensorLeft_of_isInvertible (L : X.Modules)
   (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ L).mp hL
 
 /-- Tensoring a coherent module with an invertible module gives a coherent module. -/
-private theorem isCoherent_tensorLeft_obj_of_isInvertible [IsLocallyNoetherian X] (L : X.Modules)
+private theorem isCoherent_tensorLeft_obj_of_isInvertible [AlgebraicGeometry.IsLocallyNoetherian X] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {M : X.Modules}
-    (hM : M.IsCoherent) : ((Scheme.Modules.tensorLeft L).obj M).IsCoherent :=
+    (hM : (Root.SheafOfModules.IsCoherent M)) : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorLeft L).obj M)) :=
   @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace L M
     (Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L) hM
 
@@ -115,46 +117,46 @@ short exact sequence `0 ⟶ ℐ_Z 𝒪_Y ⟶ 𝒪_Y ⟶ 𝒪_{Z ∩ Y} ⟶ 0` wi
 characteristic of `ℒ|_Y` by the projection formula, and the last one that of `𝒪_{Z ∩ Y}`,
 whose global sections have dimension `deg(Z ∩ Y)` ([Stacks, Tag 0AYT]). -/
 theorem eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme {k : Type u} [Field k]
-    (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Z Y : X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0)
-    (hC : ((Scheme.Modules.tensorLeft L).obj
-      (Abelian.coimage (Scheme.IdealSheafData.idealToClosedSubscheme Z Y))).IsCoherent) :
+    (hC : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorLeft L).obj
+      (Abelian.coimage (Scheme.IdealSheafData.idealToClosedSubscheme Z Y))))) :
     letI : Algebra k Γ((Z ⊔ Y).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
     @eulerCharacteristic k _ X f _ _ hC =
       (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (Y.subschemeι ≫ f)
-          ((Scheme.Modules.pullback Y.subschemeι).obj L) n) : ℤ)) -
+          ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj L) n) : ℤ)) -
         (Module.finrank k Γ((Z ⊔ Y).subscheme, ⊤) : ℤ) := by
   let : Algebra k Γ((Z ⊔ Y).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
   have := isEquivalence_tensorLeft_of_isInvertible L
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hLc : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hLc : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
   obtain ⟨h0, hS⟩ := Scheme.IdealSheafData.shortExact_coimage_restriction Z Y
   have hOY := Scheme.IdealSheafData.isCoherent_closedSubschemeStructureSheaf Y
   have hOW := Scheme.IdealSheafData.isCoherent_closedSubschemeStructureSheaf (Z ⊔ Y)
-  have h1 : (ShortComplex.map (ShortComplex.mk _ _ h0)
-      (Scheme.Modules.tensorLeft L)).X₁.IsCoherent :=
+  have h1 : (Root.SheafOfModules.IsCoherent (ShortComplex.map (ShortComplex.mk _ _ h0)
+      (Scheme.Modules.tensorLeft L)).X₁) :=
     hC
-  have h2 : (ShortComplex.map (ShortComplex.mk _ _ h0)
-      (Scheme.Modules.tensorLeft L)).X₂.IsCoherent :=
+  have h2 : (Root.SheafOfModules.IsCoherent (ShortComplex.map (ShortComplex.mk _ _ h0)
+      (Scheme.Modules.tensorLeft L)).X₂) :=
     isCoherent_tensorLeft_obj_of_isInvertible L hOY
-  have h3 : (ShortComplex.map (ShortComplex.mk _ _ h0)
-      (Scheme.Modules.tensorLeft L)).X₃.IsCoherent :=
+  have h3 : (Root.SheafOfModules.IsCoherent (ShortComplex.map (ShortComplex.mk _ _ h0)
+      (Scheme.Modules.tensorLeft L)).X₃) :=
     isCoherent_tensorLeft_obj_of_isInvertible L hOW
   have hadd := eulerCharacteristic_add_of_shortExact k f
     (hS.map_of_exact (Scheme.Modules.tensorLeft L))
   -- The middle term.
-  have hYloc : IsLocallyNoetherian Y.subscheme :=
+  have hYloc : AlgebraicGeometry.IsLocallyNoetherian Y.subscheme :=
     isLocallyNoetherian_of_isClosedImmersion Y.subschemeι
-  have hunitY : (SheafOfModules.unit Y.subscheme.ringCatSheaf).IsCoherent :=
+  have hunitY : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Y.subscheme.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have hpull : ((Scheme.Modules.pullback Y.subschemeι).obj L).IsCoherent :=
+  have hpull : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj L)) :=
     isCoherent_pullback Y.subschemeι L
   have hmid : @eulerCharacteristic k _ X f _ _ h2 =
       ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (Y.subschemeι ≫ f)
-          ((Scheme.Modules.pullback Y.subschemeι).obj L) n) : ℤ) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj L) n) : ℤ) := by
     rw [@eulerCharacteristic_eq_of_iso k _ X f _ _ _ h2
       (@SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace _ L hOY hLc)
       (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace L
@@ -163,7 +165,7 @@ theorem eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme {k : Type 
         hLc hunitY hOY hpull, eulerCharacteristic_eq_finsum]
   -- The last term.
   have hWdim := Scheme.IdealSheafData.topologicalKrullDim_sup_le_zero hZ Y
-  have hsuppW : topologicalKrullDim (_root_.SheafOfModules.supp
+  have hsuppW : topologicalKrullDim (SheafOfModules.supp
       (Scheme.IdealSheafData.closedSubschemeStructureSheaf (Z ⊔ Y))) ≤ 0 := by
     rw [Scheme.IdealSheafData.supp_closedSubschemeStructureSheaf,
       Scheme.IdealSheafData.topologicalKrullDim_support]
@@ -172,10 +174,10 @@ theorem eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme {k : Type 
     Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
   obtain ⟨hT, hχ⟩ := @exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank
     X k _ f _ L _ 1 _ hOW hsuppW
-  have : IsFinite ((Z ⊔ Y).subschemeι ≫ f) :=
+  have : AlgebraicGeometry.IsFinite ((Z ⊔ Y).subschemeι ≫ f) :=
     isFinite_of_isProper_of_topologicalKrullDim_le_zero _ hWdim
-  have : IsAffine (Z ⊔ Y).subscheme := isAffine_of_isAffineHom ((Z ⊔ Y).subschemeι ≫ f)
-  have : IsLocallyNoetherian (Z ⊔ Y).subscheme :=
+  have : AlgebraicGeometry.IsAffine (Z ⊔ Y).subscheme := AlgebraicGeometry.isAffine_of_isAffineHom ((Z ⊔ Y).subschemeι ≫ f)
+  have : AlgebraicGeometry.IsLocallyNoetherian (Z ⊔ Y).subscheme :=
     isLocallyNoetherian_of_isClosedImmersion (Z ⊔ Y).subschemeι
   have hlast : @eulerCharacteristic k _ X f _ _ h3 =
       (Module.finrank k Γ((Z ⊔ Y).subscheme, ⊤) : ℤ) := by
@@ -192,7 +194,7 @@ theorem eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme {k : Type 
 
 section Bounds
 
-variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
+variable {k : Type u} [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **`h⁰(X, ℳ) ≤ h¹(Y, 𝒪_Y)` for a module `ℳ` annihilated by `ℐ_Y` embedded in `ω_X`.** Global
 sections of `ℳ` are maps `𝒪_X ⟶ ℳ`, which factor through `𝒪_Y`; composing with the embedding into
@@ -200,13 +202,13 @@ sections of `ℳ` are maps `𝒪_X ⟶ ℳ`, which factor through `𝒪_Y`; comp
 (5) of [Stacks, Tag 0BS2]. -/
 theorem finrank_cohomologyOverField_zero_le_of_mono_dualizingSheaf
     (hdim : topologicalKrullDim X ≤ 1) (Y : X.IdealSheafData) {M : X.Modules}
-    (hM : (Scheme.Modules.pushforward Y.subschemeι).essImage M)
+    (hM : (AlgebraicGeometry.Scheme.Modules.pushforward Y.subschemeι).essImage M)
     (ψ : M ⟶ Stacks.Duality.dualizingSheafOverField f) [Mono ψ] :
     Module.finrank k (cohomologyOverField k f M 0) ≤
       Module.finrank k (cohomologyOverField k (Y.subschemeι ≫ f)
         (SheafOfModules.unit Y.subscheme.ringCatSheaf) 1) := by
   let := modulesLinearOverField k f
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hOc := Scheme.IdealSheafData.isCoherent_closedSubschemeStructureSheaf Y
   have hOq : (Scheme.IdealSheafData.closedSubschemeStructureSheaf Y).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
@@ -246,15 +248,15 @@ theorem finrank_cohomologyOverField_zero_le_of_mono_dualizingSheaf
 `Y` with a nonzero map to `ω_X`.** By clause (5) of [Stacks, Tag 0BS2] the map is a nonzero linear
 form on `H¹(X, ℳ) = H¹(Y, 𝒩)`, which is a vector space over the field `Γ(Y, 𝒪_Y)`. -/
 theorem finrank_globalSections_le_finrank_cohomologyOverField_one
-    (hdim : topologicalKrullDim X ≤ 1) (Y : X.IdealSheafData) [IsReduced Y.subscheme]
-    [ConnectedSpace Y.subscheme] {M : X.Modules} (hMc : M.IsCoherent)
-    (hM : (Scheme.Modules.pushforward Y.subschemeι).essImage M)
+    (hdim : topologicalKrullDim X ≤ 1) (Y : X.IdealSheafData) [AlgebraicGeometry.IsReduced Y.subscheme]
+    [ConnectedSpace Y.subscheme] {M : X.Modules} (hMc : (Root.SheafOfModules.IsCoherent M))
+    (hM : (AlgebraicGeometry.Scheme.Modules.pushforward Y.subschemeι).essImage M)
     (ψ : M ⟶ Stacks.Duality.dualizingSheafOverField f) (hψ : ψ ≠ 0) :
     letI : Algebra k Γ(Y.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y.subschemeι ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (Y.subschemeι ≫ f).appTop).hom.toAlgebra
     Module.finrank k Γ(Y.subscheme, ⊤) ≤ Module.finrank k (cohomologyOverField k f M 1) := by
   let : Algebra k Γ(Y.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Y.subschemeι ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (Y.subschemeι ≫ f).appTop).hom.toAlgebra
   obtain ⟨N, ⟨e⟩⟩ := hM
   have hne : Nontrivial (cohomologyOverField k f M 1) := by
     by_contra h
@@ -275,7 +277,7 @@ theorem finrank_globalSections_le_finrank_cohomologyOverField_one
 end Bounds
 
 /-- A dimension at most one which is not at most zero is one. -/
-theorem _root_.WithBot.eq_one_of_le_one_of_not_le_zero {x : WithBot ℕ∞} (h1 : x ≤ 1)
+theorem _root_.Stacks.WithBot.eq_one_of_le_one_of_not_le_zero {x : WithBot ℕ∞} (h1 : x ≤ 1)
     (h0 : ¬ x ≤ 0) : x = 1 := by
   induction x using WithBot.recBotCoe with
   | bot => exact absurd bot_le h0
@@ -298,7 +300,7 @@ The twist `ℐ_Z ⟶ ℒ^{-1} ⊗ ω_X` of `φ` gives `T`
 `ℒ ⊗ ℐ𝒪_Y ⟶ ω_X`, whence `χ(ℒ ⊗ ℐ𝒪_Y) ≤ -χ(Y, 𝒪_Y)`; and
 `χ(ℒ ⊗ ℐ𝒪_Y) = χ(Y, ℒ|_Y) - deg(Z ∩ Y)`. -/
 theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (Z : X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (T₀ : TopologicalSpace.Closeds X)
@@ -307,24 +309,24 @@ theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
       Stacks.Duality.dualizingSheafOverField f) (hφ : φ ≠ 0)
     (hφ₀ : (Scheme.Modules.tensorLeft L).map (kernel.ι
       (Scheme.IdealSheafData.idealToClosedSubscheme Z
-        (Scheme.IdealSheafData.vanishingIdeal T₀))) ≫ φ = 0) :
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T₀))) ≫ φ = 0) :
     ∃ T : TopologicalSpace.Closeds X, T ≤ T₀ ∧ _root_.IsPreconnected (T : Set X) ∧
-      ∃ (hY : topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal T).subscheme = 1),
-      ConnectedSpace (Scheme.IdealSheafData.vanishingIdeal T).subscheme ∧
+      ∃ (hY : topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme = 1),
+      ConnectedSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme ∧
       letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
-        (Scheme.IdealSheafData.vanishingIdeal T).subschemeι L hL
-      letI : Algebra k Γ((Z ⊔ Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫
-          ((Z ⊔ Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f).appTop).hom.toAlgebra
-      invertibleCurveDegree k ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) hY.le
-          ((Scheme.Modules.pullback (Scheme.IdealSheafData.vanishingIdeal T).subschemeι).obj L) ≤
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι L hL
+      letI : Algebra k Γ((Z ⊔ AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+          ((Z ⊔ AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f).appTop).hom.toAlgebra
+      invertibleCurveDegree k ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) hY.le
+          ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι).obj L) ≤
         -2 * (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
-          ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
+          ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
           (SheafOfModules.unit
-            (Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf) n) : ℤ)) +
-          (Module.finrank k Γ((Z ⊔ Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) : ℤ) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+            (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf) n) : ℤ)) +
+          (Module.finrank k Γ((Z ⊔ AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) : ℤ) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have := isEquivalence_tensorLeft_of_isInvertible L
   let E := (Scheme.Modules.tensorLeft L).asEquivalence
   let ω := Stacks.Duality.dualizingSheafOverField f
@@ -333,9 +335,9 @@ theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
     rw [← (E.toAdjunction.homEquiv _ _).symm_apply_apply φ, h0, Adjunction.homEquiv_counit,
       Functor.map_zero, zero_comp])
   have hφ₀' : kernel.ι (Scheme.IdealSheafData.idealToClosedSubscheme Z
-      (Scheme.IdealSheafData.vanishingIdeal T₀)) ≫ (E.toAdjunction.homEquiv _ _) φ = 0 := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T₀)) ≫ (E.toAdjunction.homEquiv _ _) φ = 0 := by
     have h1 := E.toAdjunction.homEquiv_naturality_left (kernel.ι
-      (Scheme.IdealSheafData.idealToClosedSubscheme Z (Scheme.IdealSheafData.vanishingIdeal T₀))) φ
+      (Scheme.IdealSheafData.idealToClosedSubscheme Z (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T₀))) φ
     refine h1.symm.trans ((congrArg (E.toAdjunction.homEquiv _ _) hφ₀).trans ?_)
     exact (E.toAdjunction.homEquiv_unit _ _ _).trans
       (by convert comp_zero using 2; exact E.inverse.map_zero _ _)
@@ -343,7 +345,7 @@ theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
     (Stacks.Duality.noZeroDimensionalImages_dualizingSheafOverField f hdim)
   obtain ⟨T, hTT₀, hTconn, hTdim, ψ', hmono, hψ'⟩ :=
     Scheme.IdealSheafData.exists_isPreconnected_mono hdim Z hω' T₀ _ hφ' hφ₀'
-  let β := Scheme.IdealSheafData.idealToClosedSubscheme Z (Scheme.IdealSheafData.vanishingIdeal T)
+  let β := Scheme.IdealSheafData.idealToClosedSubscheme Z (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T)
   -- The injection `ℒ ⊗ ℐ𝒪_Y ⟶ ω_X`.
   have : Mono (E.functor.map ψ') := E.functor.map_mono ψ'
   have hcm : Mono (E.counit.app ω) := inferInstanceAs (Mono (E.counitIso.app ω).hom)
@@ -352,67 +354,67 @@ theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
     rw [Functor.map_zero]
     exact (cancel_mono (E.counit.app ω)).mp (by rwa [zero_comp])))
   -- `(Scheme.IdealSheafData.vanishingIdeal T)` is reduced, connected and of dimension one.
-  have hsT : ((Scheme.IdealSheafData.vanishingIdeal T).support : Set X) = T :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal T
-  have hY1 : topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal T).subscheme = 1 := by
+  have hsT : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).support : Set X) = T :=
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal T
+  have hY1 : topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme = 1 := by
     rw [← Scheme.IdealSheafData.topologicalKrullDim_support, hsT]
     exact WithBot.eq_one_of_le_one_of_not_le_zero
       ((topologicalKrullDim_subspace_le X T).trans hdim) hTdim
-  have hYne : Nonempty (Scheme.IdealSheafData.vanishingIdeal T).subscheme := by
+  have hYne : Nonempty (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme := by
     by_contra hne
     rw [not_nonempty_iff] at hne
     have : IsEmpty (TopologicalSpace.IrreducibleCloseds
-        (Scheme.IdealSheafData.vanishingIdeal T).subscheme) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme) :=
       ⟨fun c => hne.elim c.isIrreducible.nonempty.some⟩
-    have h1 : topologicalKrullDim (Scheme.IdealSheafData.vanishingIdeal T).subscheme = ⊥ :=
+    have h1 : topologicalKrullDim (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme = ⊥ :=
       Order.krullDim_eq_bot
     rw [h1] at hY1
     exact absurd hY1 (by decide)
-  have hYconn : ConnectedSpace (Scheme.IdealSheafData.vanishingIdeal T).subscheme := by
-    have hrange : Set.range (Scheme.IdealSheafData.vanishingIdeal T).subschemeι.base = T := by
-      rw [(Scheme.IdealSheafData.vanishingIdeal T).range_subschemeι, hsT]
+  have hYconn : ConnectedSpace (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme := by
+    have hrange : Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι.base = T := by
+      rw [(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).range_subschemeι, hsT]
     have hpre : _root_.IsPreconnected
-        (Set.range (Scheme.IdealSheafData.vanishingIdeal T).subschemeι.base) :=
+        (Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι.base) :=
       hrange ▸ hTconn
     rw [← Set.image_univ] at hpre
-    have hu := ((Scheme.IdealSheafData.vanishingIdeal
+    have hu := ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       T).subschemeι.isClosedEmbedding.isInducing.isPreconnected_image).mp hpre
     exact { toPreconnectedSpace := ⟨hu⟩, toNonempty := hYne }
   refine ⟨T, hTT₀, hTconn, hY1, hYconn, ?_⟩
   -- The numerical bound.
   have := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
-    (Scheme.IdealSheafData.vanishingIdeal T).subschemeι L hL
-  let : Algebra k Γ((Z ⊔ (Scheme.IdealSheafData.vanishingIdeal T)).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((Z ⊔ (Scheme.IdealSheafData.vanishingIdeal T)).subschemeι ≫ f).appTop).hom.toAlgebra
-  let : Algebra k Γ((Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f).appTop).hom.toAlgebra
-  have hC : ((Scheme.Modules.tensorLeft L).obj (Abelian.coimage β)).IsCoherent :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι L hL
+  let : Algebra k Γ((Z ⊔ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T)).subscheme, ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      ((Z ⊔ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T)).subschemeι ≫ f).appTop).hom.toAlgebra
+  let : Algebra k Γ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme, ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f).appTop).hom.toAlgebra
+  have hC : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorLeft L).obj (Abelian.coimage β))) :=
     isCoherent_tensorLeft_obj_of_isInvertible L
       (Scheme.IdealSheafData.isCoherent_coimage_idealToClosedSubscheme Z
-        (Scheme.IdealSheafData.vanishingIdeal T))
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T))
   have hχ := eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme f L Z
-    (Scheme.IdealSheafData.vanishingIdeal T) hZ hC
-  have hOYess : (Scheme.Modules.pushforward
-      (Scheme.IdealSheafData.vanishingIdeal T).subschemeι).essImage
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T) hZ hC
+  have hOYess : (AlgebraicGeometry.Scheme.Modules.pushforward
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι).essImage
       ((Scheme.Modules.tensorLeft L).obj
         (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-          (Scheme.IdealSheafData.vanishingIdeal T))) :=
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T))) :=
     ⟨_, ⟨(Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso
-      (Scheme.IdealSheafData.vanishingIdeal T).subschemeι
-      (SheafOfModules.unit (Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf)
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι
+      (SheafOfModules.unit (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf)
       L).symm ≪≫ Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace _ L⟩⟩
-  have hMess : (Scheme.Modules.pushforward
-      (Scheme.IdealSheafData.vanishingIdeal T).subschemeι).essImage
+  have hMess : (AlgebraicGeometry.Scheme.Modules.pushforward
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι).essImage
       ((Scheme.Modules.tensorLeft L).obj (Abelian.coimage β)) :=
-    essImage_pushforward_of_mono (Scheme.IdealSheafData.vanishingIdeal T)
+    essImage_pushforward_of_mono (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T)
       ((Scheme.Modules.tensorLeft L).map (Abelian.factorThruCoimage β)) hOYess
   have hb0 := @finrank_cohomologyOverField_zero_le_of_mono_dualizingSheaf X k _ f _ hdim
-    (Scheme.IdealSheafData.vanishingIdeal T) _
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T) _
     hMess (E.functor.map ψ' ≫ E.counit.app ω) hmψ
   have hb1 := finrank_globalSections_le_finrank_cohomologyOverField_one f hdim
-    (Scheme.IdealSheafData.vanishingIdeal T) hC hMess _ hψ
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T) hC hMess _ hψ
   have hχM : @eulerCharacteristic k _ X f _ _ hC =
       (Module.finrank k (cohomologyOverField k f
         ((Scheme.Modules.tensorLeft L).obj (Abelian.coimage β)) 0) : ℤ) -
@@ -422,12 +424,12 @@ theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
       (finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero _ _ _
         (isZero_cohomologyOverField_two_le k f hdim _))
   have hχY := finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k
-    ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
-    (SheafOfModules.unit (Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
+    (SheafOfModules.unit (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme.ringCatSheaf)
     (isZero_cohomologyOverField_two_le k
-      ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) hY1.le _)
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f) hY1.le _)
   have hΓY := finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k
-    ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ f)
   unfold invertibleCurveDegree
   rw [hχY]
   rw [hχM] at hχ
@@ -450,7 +452,7 @@ module, `X` being reduced, and
 `AlgebraicGeometry.exists_le_invertibleCurveDegree_le_of_ne_zero` applies with `T₀ = X`. -/
 @[stacks 0E3E]
 theorem exists_subcurve_invertibleCurveDegree_le_of_not_isZero_cohomology_idealTwist
-    {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X]
+    {k : Type u} [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (Z : X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
@@ -458,17 +460,17 @@ theorem exists_subcurve_invertibleCurveDegree_le_of_not_isZero_cohomology_idealT
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj L).obj
           (Stacks.ClosedImmersion.idealSheaf Z.subschemeι.toLRSHom.toShHom))) 1)) :
-    ∃ (Y : X.IdealSheafData) (_ : IsReduced Y.subscheme) (_ : ConnectedSpace Y.subscheme)
+    ∃ (Y : X.IdealSheafData) (_ : AlgebraicGeometry.IsReduced Y.subscheme) (_ : ConnectedSpace Y.subscheme)
       (hY : topologicalKrullDim Y.subscheme = 1),
       letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback Y.subschemeι L hL
       letI : Algebra k Γ((Z ⊔ Y).subscheme, ⊤) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ((Z ⊔ Y).subschemeι ≫ f).appTop).hom.toAlgebra
       invertibleCurveDegree k (Y.subschemeι ≫ f) hY.le
-          ((Scheme.Modules.pullback Y.subschemeι).obj L) ≤
+          ((AlgebraicGeometry.Scheme.Modules.pullback Y.subschemeι).obj L) ≤
         -2 * (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
           (Y.subschemeι ≫ f) (SheafOfModules.unit Y.subscheme.ringCatSheaf) n) : ℤ)) +
           (Module.finrank k Γ((Z ⊔ Y).subscheme, ⊤) : ℤ) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have hIc := Scheme.IdealSheafData.isCoherent_kernel_ambientToClosedSubscheme Z
   have h' : ¬ IsZero (cohomologyOverField k f ((Scheme.Modules.tensorLeft L).obj
       (kernel (Scheme.IdealSheafData.ambientToClosedSubscheme Z))) 1) := h
@@ -487,3 +489,4 @@ theorem exists_subcurve_invertibleCurveDegree_le_of_not_isZero_cohomology_idealT
 end AlgebraicGeometry
 
 end
+end Stacks

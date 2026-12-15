@@ -59,11 +59,12 @@ clause of `Stacks.Cotangent.outerTerms_constant`.
 * [Stacks Project, Tag 08Q1](https://stacks.math.columbia.edu/tag/08Q1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
 
-open Algebra
+open _root_.Algebra
 
 universe w u v
 
@@ -241,3 +242,4 @@ end Kaehler
 end NaiveCotangent
 
 end
+end Stacks

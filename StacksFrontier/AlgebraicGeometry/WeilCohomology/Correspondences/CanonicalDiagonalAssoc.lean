@@ -67,7 +67,7 @@ namespace Stacks.Chow
 
 section Naturality
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X Y Z Y' Z' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (a : Y ⟶ X) [LocallyOfFiniteType a] (b : Z ⟶ X) [LocallyOfFiniteType b]
@@ -132,7 +132,7 @@ end Naturality
 
 section SelfIntersection
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (D : ℤ)
   (Dc : BivariantClass C G sW (selfProductStructure C sW) (pullback.diagonal sW)

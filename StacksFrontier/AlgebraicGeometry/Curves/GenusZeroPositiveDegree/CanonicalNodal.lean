@@ -32,17 +32,19 @@ ample, `ω_X ≅ 𝒪_X`, or `ω_X^{⊗ m}` is globally generated for `m ≥ 2`:
 * [Stacks Project, Tag 0E37](https://stacks.math.columbia.edu/tag/0E37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 open Stacks.Curves
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **In genus zero the subcurve bound for a module of degree `-2` gives an irreducible plane
 conic.** Let `X` be a proper reduced scheme of dimension one over `k` with `H⁰(X, 𝒪_X) = k` and
@@ -50,8 +52,8 @@ genus `0`, and `𝒩` an invertible module of degree `-2` with `dim H¹(Y, 𝒪_
 subcurves. Then `X` is irreducible (`AlgebraicGeometry.irreducibleSpace_of_subcurve_bound`), so
 integral; `𝒩^{⊗ -1}` has degree `2`, so `X` is isomorphic to a plane curve of degree `2`, and
 `𝒩^{⊗ -1}` is very ample. -/
-theorem exists_planeCurveData_deg_two_of_subcurve_bound [IsProper f] [IsReduced X]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X = 1)
+theorem exists_planeCurveData_deg_two_of_subcurve_bound [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsReduced X]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X = 1)
     (hgenus : genus f = 0) (N : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (hsub : SubcurveBound f N)
     (hN : invertibleCurveDegree k f hdim.le N = -2) :
@@ -62,13 +64,13 @@ theorem exists_planeCurveData_deg_two_of_subcurve_bound [IsProper f] [IsReduced 
       (tensorPower X.presheaf X.ringCatSheaf.property N (-1)) := by
   have : IrreducibleSpace X :=
     irreducibleSpace_of_subcurve_bound f hdim.le N hsub (by rw [hN]; norm_num)
-  have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
   refine ⟨?_, isRelativelyVeryAmple_tensorPower_neg_one_of_genus_eq_zero f hdim.le hgenus N hN⟩
   let := tensorPower_isInvertible X.presheaf X.ringCatSheaf.property N (-1)
   obtain ⟨C, hC, e, he⟩ := exists_planeCurveData_deg_two_of_invertibleCurveDegree_eq_two f hdim
     hgenus (tensorPower X.presheaf X.ringCatSheaf.property N (-1))
     (by rw [invertibleCurveDegree_tensorPower k f hdim.le N (-1), hN]; norm_num)
-  have : IsIntegral C.Z := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsIntegral C.Z := AlgebraicGeometry.IsIntegral.of_isIso e.hom
   exact ⟨C, hC, inferInstance, e, he⟩
 
 /-- **A nonzero `H⁰` gives a nonzero global section.** If `H⁰(X, ℱ)` has positive dimension over
@@ -80,7 +82,7 @@ theorem nontrivial_globalSections_of_finrank_cohomologyOverField_zero_pos (F : X
 
 section NoRationalTail
 
-variable [X.Over (Spec (.of k))]
+variable [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 /-- **Stacks Project, Tag 0E3K, part (1).** Let `X` be a proper scheme of dimension one over a
 field `k` with `H⁰(X, 𝒪_X) = k`, with at-worst-nodal singularities and no rational tail. If `X`
@@ -92,27 +94,27 @@ satisfies the subcurve bound of [Stacks, Tag 0E3J], so
 `AlgebraicGeometry.exists_planeCurveData_deg_two_of_subcurve_bound` applies. -/
 @[stacks 0E3K "part (1)"]
 theorem exists_planeCurveData_deg_two_of_forall_not_isRationalTail
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hgenus : genus (X ↘ Spec (.of k)) = 0) :
+    (hgenus : genus (X ↘ AlgebraicGeometry.Spec (.of k)) = 0) :
     (∃ C : ProjectiveSpectrum.Proj.PlaneCurveData k, C.deg = 2 ∧ IrreducibleSpace C.Z ∧
-      ∃ e : X ≅ C.Z, e.hom ≫ C.toSpec = X ↘ Spec (.of k)) ∧
-    haveI := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+      ∃ e : X ≅ C.Z, e.hom ≫ C.toSpec = X ↘ AlgebraicGeometry.Spec (.of k)) ∧
+    haveI := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
     letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
     letI := tensorPower_isInvertible X.presheaf X.ringCatSheaf.property
-      (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) (-1)
-    Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple (X ↘ Spec (.of k))
+      (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) (-1)
+    Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple (X ↘ AlgebraicGeometry.Spec (.of k))
       (tensorPower X.presheaf X.ringCatSheaf.property
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) (-1)) := by
-  have := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) (-1)) := by
+  have := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   let := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
-  have hω := invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ Spec (.of k))
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have hω := invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ AlgebraicGeometry.Spec (.of k))
     hdim.le
   rw [hgenus] at hω
-  exact exists_planeCurveData_deg_two_of_subcurve_bound (X ↘ Spec (.of k)) hdim hgenus _
+  exact exists_planeCurveData_deg_two_of_subcurve_bound (X ↘ AlgebraicGeometry.Spec (.of k)) hdim hgenus _
     (fun Y _ _ hY hYX =>
       finrank_cohomologyOverField_one_le_invertibleCurveDegree_of_forall_not_isRationalTail
         hdim hnodal htail Y hY hYX)
@@ -128,29 +130,29 @@ bound of [Stacks, Tag 0E3J]; so every component degree is nonnegative, they sum 
 (`AlgebraicGeometry.isTrivial_of_subcurve_bound`). -/
 @[stacks 0E3K "part (2)"]
 theorem nonempty_dualizingSheafOverField_iso_unit_of_forall_not_isRationalTail
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hgenus : genus (X ↘ Spec (.of k)) = 1) :
-    Nonempty (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)) ≅
+    (hgenus : genus (X ↘ AlgebraicGeometry.Spec (.of k)) = 1) :
+    Nonempty (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)) ≅
       SheafOfModules.unit X.ringCatSheaf) := by
-  have := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   let := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
-  have hω := invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ Spec (.of k))
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have hω := invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ AlgebraicGeometry.Spec (.of k))
     hdim.le
   rw [hgenus] at hω
   have h0 := Stacks.Duality.finrank_cohomologyOverField_zero_dualizingSheafOverField
-    (X ↘ Spec (.of k)) hdim.le
+    (X ↘ AlgebraicGeometry.Spec (.of k)) hdim.le
   rw [hgenus] at h0
-  exact isTrivial_of_subcurve_bound (X ↘ Spec (.of k))
-    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim _
+  exact isTrivial_of_subcurve_bound (X ↘ AlgebraicGeometry.Spec (.of k))
+    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim) hdim _
     (fun Y _ _ hY hYX =>
       finrank_cohomologyOverField_one_le_invertibleCurveDegree_of_forall_not_isRationalTail
         hdim hnodal htail Y hY hYX)
     (by rw [hω]; norm_num)
-    (nontrivial_globalSections_of_finrank_cohomologyOverField_zero_pos (X ↘ Spec (.of k)) _
+    (nontrivial_globalSections_of_finrank_cohomologyOverField_zero_pos (X ↘ AlgebraicGeometry.Spec (.of k)) _
       (by rw [h0]; norm_num))
 
 /-- **Stacks Project, Tag 0E3K, part (3).** Let `X` be a proper scheme of dimension one over a
@@ -162,21 +164,21 @@ which with `g ≥ 2` and `m ≥ 2` gives the inequalities of [Stacks, Tag 0E3F]
 (`AlgebraicGeometry.isGeneratedByGlobalSections_tensorPower_of_subcurve_bound`). -/
 @[stacks 0E3K "part (3)"]
 theorem isGeneratedByGlobalSections_tensorPower_dualizingSheafOverField_of_forall_not_isRationalTail
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hgenus : 2 ≤ genus (X ↘ Spec (.of k))) (m : ℕ) (hm : 2 ≤ m) :
-    haveI := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+    (hgenus : 2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k))) (m : ℕ) (hm : 2 ≤ m) :
+    haveI := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
     letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
     SheafOfModules.IsGeneratedByGlobalSections
       (tensorPower X.presheaf X.ringCatSheaf.property
-        (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) m) := by
-  have := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+        (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))) m) := by
+  have := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   let := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
-  exact isGeneratedByGlobalSections_tensorPower_of_subcurve_bound (X ↘ Spec (.of k)) hdim hgenus _
-    (invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ Spec (.of k)) hdim.le)
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  exact isGeneratedByGlobalSections_tensorPower_of_subcurve_bound (X ↘ AlgebraicGeometry.Spec (.of k)) hdim hgenus _
+    (invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim.le)
     (fun Y _ _ hY hYX =>
       finrank_cohomologyOverField_one_le_invertibleCurveDegree_of_forall_not_isRationalTail
         hdim hnodal htail Y hY hYX)
@@ -187,3 +189,4 @@ end NoRationalTail
 end AlgebraicGeometry
 
 end
+end Stacks

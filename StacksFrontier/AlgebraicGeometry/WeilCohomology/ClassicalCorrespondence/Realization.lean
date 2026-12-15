@@ -40,7 +40,7 @@ used there), with axioms (A)(c), (A)(d) from conditions (1), (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow
 open Stacks.WeilCohomology.ChowMotiveCat (h tate)
 
@@ -112,12 +112,12 @@ attribute [local instance] WeilRealization.braidedTK WeilRealization.monoidalTK
 theorem _root_.Stacks.WeilCohomology.WeilRealization.gradedTrace_fundamentalClassMot_app
     {G G' : WeilRealization k F} (θ : G.functorTK ⟶ G'.functorTK) [θ.IsMonoidal]
     {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (e : TwistedKaroubi.tateLine G.functorTK (-2) d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (e : TwistedKaroubi.tateLine G.functorTK (-2) d)
     (x : (G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))) (2 * d)) :
-    G'.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX)
-        (θ.app (TwistedKaroubi.tateTriple ℚ _ d) _ e) (2 * d) (by ring) (θ.app _ _ x) =
-      G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX) e (2 * d) (by ring) x :=
-  NatTrans.gradedTrace_app θ _ e _ _ x
+    (CategoryTheory.Functor.gradedTrace G'.functorTK (ChowMotiveCat.fundamentalClassMot hX)
+        (θ.app (TwistedKaroubi.tateTriple ℚ _ d) _ e) (2 * d) (by ring) (θ.app _ _ x)) =
+      (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX) e (2 * d) (by ring) x) :=
+  CategoryTheory.NatTrans.gradedTrace_app θ _ e _ _ x
 
 /-- The generators `eₙ⁰` of the basis `e₁⁰` of `WeilRealization.toWeilData`, as elements of the
 lines `G(T(n))^{-2n}`. -/
@@ -163,8 +163,8 @@ def trace (X : (SmoothProjective k).FullSubcategory) (d : ℕ)
     (R.toWeilRealization.functor.obj
       (TwistedKaroubi.ofObj (R := ℚ) (𝐎 ((SmoothProjective.toSchemeCat k).obj X))))
       (2 * (d : ℤ)) →ₗ[F] F :=
-  R.toWeilRealization.functorTK.gradedTrace
-    (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) (R.tateGen d) (2 * d) (by ring)
+  (CategoryTheory.Functor.gradedTrace R.toWeilRealization.functorTK
+    (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) (R.tateGen d) (2 * d) (by ring))
 
 /-- The cycle class map of `R` is `c⁻ʳ` times that of `WeilRealization.toWeilData`. -/
 theorem cycleClass_eq (X : (SmoothProjective k).FullSubcategory) (r : ℤ)
@@ -183,11 +183,11 @@ theorem cycleClass_eq (X : (SmoothProjective k).FullSubcategory) (r : ℤ)
 theorem trace_eq (X : (SmoothProjective k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional ((SmoothProjective.toSchemeCat k).obj X) d) (x) :
     R.trace X d hX x = ((R.tateScalar ^ (d : ℤ) : Fˣ) : F) •
-      R.toWeilRealization.functorTK.gradedTrace
+      (CategoryTheory.Functor.gradedTrace R.toWeilRealization.functorTK)
         (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) (R.toWeilRealization.baseGen d)
         (2 * d) (by ring) x := by
   rw [trace, R.tateGen_eq]
-  exact Functor.gradedTrace_smul R.toWeilRealization.functorTK
+  exact CategoryTheory.Functor.gradedTrace_smul R.toWeilRealization.functorTK
     (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) ((R.tateScalar ^ (d : ℤ) : Fˣ) : F)
     (R.toWeilRealization.baseGen d) (2 * d) (by ring) x
 

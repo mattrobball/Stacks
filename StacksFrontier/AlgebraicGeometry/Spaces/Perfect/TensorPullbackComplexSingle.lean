@@ -24,19 +24,21 @@ These are the degree and support statements used in the proof of Stacks 08JR.
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_tensorPullbackBifunctor
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -104,3 +106,4 @@ theorem cohomologySupportedOn_Q_obj_tensorPullbackComplex_single (T : Set (point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

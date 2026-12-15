@@ -63,9 +63,10 @@ differential squares to zero, which is what representing `K` by a bounded above 
 * [Stacks Project, Tag 03EW](https://stacks.math.columbia.edu/tag/03EW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w d
 
@@ -196,3 +197,4 @@ end Vanishing
 end Deformation.ComplexLift
 
 end
+end Stacks

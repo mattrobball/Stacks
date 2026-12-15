@@ -7,6 +7,7 @@ public import StacksFrontier.RingTheory.GRing.FormallySmoothCompletion
 public import StacksFrontier.RingTheory.Regular.AscentAlongRegularRingHom
 public import StacksFrontier.RingTheory.RegularRing.FaithfullyFlatDescent
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -18,8 +19,8 @@ for a finite-type domain over the base, the singular locus upstairs is cut out b
 meeting the base in a nonzero element, and that element carves out a regular open locus.
 -/
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -152,3 +153,4 @@ public theorem isExcellent_of_isGRing_of_isRegularLocalRing [IsRegularLocalRing 
 end
 
 end
+end Stacks

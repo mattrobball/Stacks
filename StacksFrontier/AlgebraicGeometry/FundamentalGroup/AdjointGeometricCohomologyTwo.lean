@@ -38,9 +38,10 @@ half of [Stacks, Tag 03W1]:
 * `AlgebraicGeometry.vanishesTwo_adZero_of_one_le_genus`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
   Stacks.EtaleCohomology Stacks.Frobenius
 
 universe u
@@ -68,16 +69,17 @@ def finiteTypeContinuousModule (ρ : G →ₜ* Matrix.GeneralLinearGroup (Fin n)
 end Deformation.AdZero
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Etale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   [ConnectedSpace X.obj] [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) {n ℓ : ℕ} [Fact ℓ.Prime]
 
-omit [Smooth f] [IsAlgClosed kbar] in
+omit [AlgebraicGeometry.Smooth f] [IsAlgClosed kbar] in
 /-- **The coinvariants of `ad⁰ ρ₀` under `π₁(X_k̄)` vanish** when `ρ₀|_{π₁(X_k̄)}` is absolutely
 irreducible and `ℓ ∤ n`. -/
 theorem subsingleton_coinvariants_geometricRepresentation_adZero (hn : ¬ ℓ ∣ n)
@@ -115,7 +117,7 @@ theorem subsingleton_coinvariants_geometricRepresentation_adZero (hn : ¬ ℓ �
   rintro _ ⟨_, ⟨⟨g, X⟩, rfl⟩, rfl⟩
   exact ⟨(g.val, ULift.up X), rfl⟩
 
-variable [IsProper f]
+variable [AlgebraicGeometry.IsProper f]
 
 /-- **`H ²(X_k̄, ℱ_{ad⁰ ρ₀}) = 0`** for a geometrically connected smooth proper curve `X` over `k`,
 `ρ₀|_{π₁(X_k̄)}` absolutely irreducible, `ℓ ∤ n` and `ℓ` invertible in `k̄`: through
@@ -186,41 +188,41 @@ cochain statement follows by
 theorem vanishesTwo_adZero_of_one_le_genus
     (k kbar : Type u) [Field k] [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
     (p ℓ n : ℕ) [CharP k p] [Fact ℓ.Prime] (hℓp : ℓ ≠ p) (hn : ¬ ℓ ∣ n)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
     (ρ₀ : EtaleFundamentalGroup X (x.map (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
         Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ))
     (hirred : Deformation.IsAbsolutelyIrreducible fun g : EtaleFundamentalGroup _ x =>
       ρ₀ (etaleFundamentalGroupMap (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g))
-    (hg : 1 ≤ genus (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g))
+    (hg : 1 ≤ genus (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
     VanishesTwo (EtaleFundamentalGroup _ x)
       (Deformation.AdZero ((ρ₀.comp (etaleFundamentalGroupMap (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom)) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom)) := by
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k kbar := IsAlgClosure.isAlgebraic
-  have : GeometricallyConnected f := ⟨fun _ _ y Z fst snd h ↦ @IrreducibleSpace.connectedSpace Z _
-    ((inferInstance : GeometricallyIrreducible f).geometrically_irreducibleSpace y fst snd h)⟩
+  have : AlgebraicGeometry.GeometricallyConnected f := ⟨fun _ _ y Z fst snd h ↦ @IrreducibleSpace.connectedSpace Z _
+    ((inferInstance : AlgebraicGeometry.GeometricallyIrreducible f).geometrically_irreducibleSpace y fst snd h)⟩
   have : ConnectedSpace (fieldBaseChange (Over.mk f) kbar) :=
-    ‹ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))›
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+    ‹ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))›
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have := isCurve_pullback_snd k kbar f
   have : IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
-    ‹IsCurve kbar (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))›
-  have : Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
-    inferInstanceAs (Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
-  have : IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
-    inferInstanceAs (IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    ‹IsCurve kbar (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))›
+  have : AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+  have : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   have := compactSpace_etaleFundamentalGroup _ x
   have := totallyDisconnectedSpace_etaleFundamentalGroup _ x
   have := compactSpace_etaleFundamentalGroup _
-    (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   have := totallyDisconnectedSpace_etaleFundamentalGroup _
-    (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   let B := BigEtaleSite.containing X
   let X' : B.Scheme := ⟨X, BigEtaleSite.contains_containing X⟩
   have : ConnectedSpace X'.obj := ‹ConnectedSpace X›
@@ -238,18 +240,18 @@ theorem vanishesTwo_adZero_of_one_le_genus
   have hsrc : IsZero (((invariantsDelta.{0, u + 1, u + 1} (ZMod ℓ)
       (G := EtaleFundamentalGroup _ x)).functor 2).obj
         ((finiteTypeContinuousModuleToRes (ZMod ℓ) (etaleFundamentalGroupMap (pullback.fst f
-          (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).obj M)) :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).obj M)) :=
     htgt.of_iso
       (@asIso _ _ _ _ (((geometricComparison B X' (ZMod ℓ) f kbar hK x).app 2).app M) hiso)
   have h3 := isZero_continuousGroupCohomology_of_isZero_invariantsDelta (ZMod ℓ) 2 _ hsrc
   have h4 := vanishesTwo_of_isZero_continuousGroupCohomology_two _ h3
   let N := (continuousModuleForget.{0, u + 1, u + 1} (ZMod ℓ) _).obj
     ((finiteTypeContinuousModuleToRes (ZMod ℓ) (etaleFundamentalGroupMap (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).obj M)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).obj M)
   let := carrierAction N
   exact vanishesTwo_of_addEquiv (M := N.obj.obj.V)
     (AddEquiv.ulift : ULift.{u + 1} (Deformation.AdZero ((ρ₀.comp (etaleFundamentalGroupMap
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom)) ≃+ _)
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom)) ≃+ _)
     (fun _ _ => rfl) h4
 
 end Group
@@ -257,3 +259,4 @@ end Group
 end AlgebraicGeometry
 
 end
+end Stacks

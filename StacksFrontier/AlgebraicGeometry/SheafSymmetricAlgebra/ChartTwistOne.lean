@@ -74,7 +74,7 @@ the tag on `Stacks.SymGraded.projectiveBundleIsoProjectiveSpace` and
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

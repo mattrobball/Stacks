@@ -54,32 +54,34 @@ conclusion). This file proves the pieces of that argument which do not involve S
 * [Stacks Project, Tag 0GIC](https://stacks.math.columbia.edu/tag/0GIC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **G-rings at finite type points ascend along morphisms locally of finite type.** If the local
 rings of `S` at its finite type points are G-rings and `f : V ⟶ S` is locally of finite type, then
 the local rings of `V` at its finite type points are G-rings: a finite type point `v` of `V` maps
 to a finite type point of `S` (Stacks 02J3), and `𝒪_{V, v}` is essentially of finite type over
 `𝒪_{S, f v}` (Stacks 07PV). -/
-theorem isGRing_stalk_of_locallyOfFiniteType {V S : Scheme.{u}} (f : V ⟶ S)
-    [LocallyOfFiniteType f]
+theorem isGRing_stalk_of_locallyOfFiniteType {V S : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f]
     (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
     (v : V) (hv : IsFiniteTypePoint v) : IsGRing (V.presheaf.stalk v) := by
   have h : IsFiniteTypePoint (f v) := mapsTo_finiteTypePoints f hv
   let := (f.stalkMap v).hom.toAlgebra
   have : Algebra.EssFiniteType (S.presheaf.stalk (f v)) (V.presheaf.stalk v) :=
-    LocallyOfFiniteType.stalkMap f v
+    AlgebraicGeometry.LocallyOfFiniteType.stalkMap f v
   exact isGRing_of_essFiniteType (hG _ h)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- **Separatedness over a smaller base.** A morphism of algebraic spaces over the representable
@@ -106,13 +108,13 @@ open ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
 /-- **The algebraic space of the triple of Stacks 0GHD (4) is separated over `V`**, because
 `E' ⟶ V` is separated (Stacks 0GHD). No separatedness of `X'` or `W` is used. -/
-theorem isSeparated_terminal_from (hVN : IsLocallyNoetherian V.left.obj) :
+theorem isSeparated_terminal_from (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     Space.IsSeparated B V.left.obj V.left.property (terminal.from (d.situation hVN).X') := by
   rw [d.terminal_from_eq hVN]
   have := Space.isSeparated_respectsIso B V.left.obj V.left.property
@@ -124,7 +126,7 @@ theorem isSeparated_terminal_from (hVN : IsLocallyNoetherian V.left.obj) :
 /-- **The formal algebraic space of the triple of Stacks 0GHD (4) is separated over `V`**: its
 structure morphism is a monomorphism, because `E_W ⟶ V` is one, so its relative diagonal is an
 isomorphism. No separatedness of `X'` or `W` is used. -/
-theorem isSeparatedMorphism_terminal_from_W (hVN : IsLocallyNoetherian V.left.obj) :
+theorem isSeparatedMorphism_terminal_from_W (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj) :
     FormalSpace.IsSeparatedMorphism B V.left.obj V.left.property
       (terminal.from (d.situation hVN).W) := by
   let Φ := FormalSpace.smallerBaseSheafFunctor B V.left.obj S V.left.property hS V.hom
@@ -155,18 +157,18 @@ quasi-finite (Stacks 0463), hence representable (Stacks 0418). The result is a m
 `e : b ⟶ V`, locally of finite type, through which morphisms factor in at most one way, and
 through which a morphism `φ : A ⟶ V` from a locally Noetherian scheme factors exactly when the two
 triples restrict to the same element of `F(A)`. -/
-theorem exists_factors_iff_of_limitPreserving (hVN : IsLocallyNoetherian V.left.obj)
+theorem exists_factors_iff_of_limitPreserving (hVN : AlgebraicGeometry.IsLocallyNoetherian V.left.obj)
     {E : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u}
     (hE : IsAlgebraicSpace B V.left.obj V.left.property E)
     (hl : LimitPreserving.{u, u, u, u, u + 1, u}
       (BigFppfOver.toScheme B V.left.obj V.left.property) E)
     (α : morOnLocallyNoetherian B V.left.obj V.left.property E ≅ d.diagonalFibre) :
     ∃ (b : BigFppfOver B S hS) (e : b ⟶ V),
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) ∧
       (∀ (A : BigFppfOver B S hS) (ψ ψ' : A ⟶ b), ψ ≫ e = ψ' ≫ e → ψ = ψ') ∧
-      ∀ (A : BigFppfOver B S hS), IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
+      ∀ (A : BigFppfOver B S hS), AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) →
         ∀ φ : A ⟶ V, (∃ ψ : A ⟶ b, ψ ≫ e = φ) ↔ mapTriple c φ d.t₁ = mapTriple c φ d.t₂ := by
-  have : IsLocallyNoetherian V.left.obj := hVN
+  have : AlgebraicGeometry.IsLocallyNoetherian V.left.obj := hVN
   have hsubLN : ∀ W : LocallyNoetherianOver B V.left.obj V.left.property,
       Subsingleton (E.obj (op ((LocallyNoetherianOver.toBigFppfOver B V.left.obj
         V.left.property).obj W))) := by
@@ -199,7 +201,7 @@ theorem exists_factors_iff_of_limitPreserving (hVN : IsLocallyNoetherian V.left.
     isIso_of_isTerminal hT₀ terminalIsTerminal _
   obtain ⟨b', snd, fst, hpb⟩ := hrep (terminal.from (yoneda.obj T₀))
   have : IsIso fst := hpb.isIso_fst_of_isIso
-  have hsndlft : LocallyOfFiniteType
+  have hsndlft : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B V.left.obj V.left.property).map snd) := by
     rw [← Space.isLocallyOfFiniteType_yoneda_map_iff]
     refine Space.isLocallyOfFiniteType_of_arrowIso B V.left.obj V.left.property (terminal.from E)
@@ -208,7 +210,7 @@ theorem exists_factors_iff_of_limitPreserving (hVN : IsLocallyNoetherian V.left.
       Category.comp_id]
   refine ⟨(Over.map V.hom).obj b', toV b', ?_, ?_, ?_⟩
   · have h : snd.left = b'.hom := (Category.comp_id _).symm.trans (Over.w snd)
-    change LocallyOfFiniteType (B.inclusion.map b'.hom)
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b'.hom)
     rw [← h]
     exact hsndlft
   · intro A ψ ψ' hψ
@@ -247,7 +249,7 @@ namespace Artin.ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **The bootstrap for the diagonal, over affine test objects of finite presentation.** In the
@@ -265,7 +267,7 @@ represents `F ×_{Δ, F × F} V` (Stacks 0GHD, final conclusion) and is a scheme
 (`AlgebraicGeometry.Artin.ContractionEqualizer.exists_factors_iff_of_limitPreserving`). -/
 theorem diagRepresentableOnAffineLfp_contractionFunctor
     (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
-    (hsol : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+    (hsol : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       (∀ v : V, IsFiniteTypePoint v → IsGRing (V.presheaf.stalk v)) →
       Space.IsSeparated B V hV (terminal.from c'.X') →
       FormalSpace.IsSeparatedMorphism B V hV (terminal.from c'.W) →
@@ -275,9 +277,9 @@ theorem diagRepresentableOnAffineLfp_contractionFunctor
     ExtendingFunctors.DiagRepresentableOnAffineLfp.{0} B hS (contractionFunctor c) := by
   intro V hV hVl a b
   let d : ContractionEqualizer c V.obj := ⟨a, b, a.compatible.some, b.compatible.some⟩
-  have hVN : IsLocallyNoetherian V.obj.left.obj := V.property
-  have : LocallyOfFiniteType (B.inclusion.map V.obj.hom) := by
-    have : LocallyOfFinitePresentation (B.inclusion.map V.obj.hom) := hVl
+  have hVN : AlgebraicGeometry.IsLocallyNoetherian V.obj.left.obj := V.property
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.obj.hom) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.obj.hom) := hVl
     infer_instance
   obtain ⟨E, s, hU, hl⟩ := hsol (d.situation hVN)
     (fun v hv => isGRing_stalk_of_locallyOfFiniteType (B.inclusion.map V.obj.hom) hG v hv)
@@ -285,9 +287,9 @@ theorem diagRepresentableOnAffineLfp_contractionFunctor
   obtain ⟨b', e, hlft, huniq, hfac⟩ :=
     d.exists_factors_iff_of_limitPreserving hVN s.isAlgebraicSpace_X hl
       (d.morIsoDiagonalFibre hVN s hU)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
-  have hb' : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj b') :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map e)
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
+  have hb' : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj b') :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map e)
   refine ⟨⟨b', hb'⟩, ObjectProperty.homMk e, fun Z ψ ψ' h =>
     ObjectProperty.hom_ext _ (huniq _ _ _ (congrArg (fun k => k.hom) h)), fun Z φ => ?_⟩
   change mapTriple c φ.hom a = mapTriple c φ.hom b ↔ _
@@ -307,7 +309,7 @@ and `F` is an étale sheaf (Stacks 0GHG), so Stacks 0GE5 (3) ⇒ (2) applies
 (`AlgebraicGeometry.ExtendingFunctors.relativelyRepresentable_diag_of_affineLfp_of_isSheaf`). -/
 theorem relativelyRepresentable_diag_contractionFunctor_of_solutions
     (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
-    (hsol : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+    (hsol : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       (∀ v : V, IsFiniteTypePoint v → IsGRing (V.presheaf.stalk v)) →
       Space.IsSeparated B V hV (terminal.from c'.X') →
       FormalSpace.IsSeparatedMorphism B V hV (terminal.from c'.W) →
@@ -318,7 +320,7 @@ theorem relativelyRepresentable_diag_contractionFunctor_of_solutions
       (LocallyNoetherianOver.toScheme B S hS) (contractionFunctor c)) :
     (uliftYoneda.{u + 1} (C := LocallyNoetherianOver B S hS)).relativelyRepresentable
       (diag (contractionFunctor c)) := by
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   exact ExtendingFunctors.relativelyRepresentable_diag_of_affineLfp_of_isSheaf.{0} B hS
     (contractionFunctor_satisfiesEtaleSheafProperty (B := B) (S := S) (hS := hS) c) hlim
     (c.diagRepresentableOnAffineLfp_contractionFunctor hG hsol)
@@ -328,3 +330,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

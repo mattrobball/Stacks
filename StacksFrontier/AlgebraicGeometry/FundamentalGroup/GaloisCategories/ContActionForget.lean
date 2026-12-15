@@ -41,7 +41,8 @@ finite limits and finite colimits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
 open scoped FintypeCatDiscrete
 
 universe u v w
@@ -128,3 +129,4 @@ public def restrictionForgetFinIso {G' G : Type*} [Group G'] [Group G]
   rfl
 
 end CategoryTheory
+end Stacks

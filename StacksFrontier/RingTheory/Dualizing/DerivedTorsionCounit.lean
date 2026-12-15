@@ -36,9 +36,10 @@ underived inclusion.
 * [Stacks Project, Tag 0A6L](https://stacks.math.columbia.edu/tag/0A6L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -54,9 +55,9 @@ is normalized by the underived torsion-submodule inclusion. -/
     let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     P.ι.mapDerivedCategory ⊣ derivedPowerTorsion.{u, v} A I hI :=
   (derivedInclusion_adj_derivedPowerTorsion.{u, v} A I hI).choose
 
@@ -69,9 +70,9 @@ noncomputable def derivedPowerTorsionCounit (A : Type u) [CommRing A] (I : Ideal
     let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     derivedPowerTorsion.{u, v} A I hI ⋙ P.ι.mapDerivedCategory ⟶
       𝟭 (DerivedCategory (ModuleCat.{max u v} A)) :=
   (derivedPowerTorsionAdjunction.{u, v} A I hI).counit
@@ -86,3 +87,4 @@ theorem derivedPowerTorsionCounit_isCanonical (A : Type u) [CommRing A] (I : Ide
 end Dualizing
 
 end
+end Stacks

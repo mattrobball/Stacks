@@ -36,6 +36,7 @@ terms there with `F_Y ⊗ Ω^q_{Y/S}` (`twistedFormsRestrictionIso`, the identif
 * [Stacks Project, Tag 07IZ](https://stacks.math.columbia.edu/tag/07IZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,8 +49,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite AlgebraicGeometry.Scheme.Hom
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry Opposite _root_.AlgebraicGeometry.Scheme.Hom
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -60,7 +61,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 attribute [local instance] commRingRingCatSheafSections moduleCrysFormRingSections
 
 variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 variable (F) in
 /-- The restriction `F_Y` of `F` to the object `(X, Y, γ)`. -/
@@ -76,9 +77,9 @@ def twistedFormsRestrictionIso (q : ℕ) :=
 on `F_Y ⊗ Ω^q_{Y/S} ⟶ F_Y ⊗ Ω^{q+1}_{Y/S}` through `twistedFormsRestrictionIso`. -/
 def twistedDifferentialULift (q : ℕ) :
     ambientTensorSheafULift (A := T.crystallineThickening) F
-        (relativeDifferentialForms T.toBase (q : ℤ)) ⟶
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) ⟶
       ambientTensorSheafULift (A := T.crystallineThickening) F
-        (relativeDifferentialForms T.toBase ((q + 1 : ℕ) : ℤ)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase ((q + 1 : ℕ) : ℤ)) :=
   (T.twistedFormsRestrictionIso F q).inv ≫
     Functor.whiskerLeft (CrystallineThickening.restrictOpenFunctor T.crystallineThickening).op
       (crystalDeRhamDifferential hF q).hom ≫
@@ -86,24 +87,24 @@ def twistedDifferentialULift (q : ℕ) :
 
 /-- The twisted differential on the sections over an open. -/
 def twistedDifferentialApp (q : ℕ) (U : (T.Y.Opens)ᵒᵖ) :
-    (twistedForms T.toBase (T.liftingModule F) q).val.obj U →+
-      (twistedForms T.toBase (T.liftingModule F) (q + 1)).val.obj U :=
+    (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U →+
+      (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (q + 1)).val.obj U :=
   AddEquiv.ulift.toAddMonoidHom.comp
     (((T.twistedDifferentialULift hF q).app U).hom.comp AddEquiv.ulift.symm.toAddMonoidHom)
 
 /-- `twistedDifferentialApp` on a section, through the universe lift. -/
 theorem twistedDifferentialApp_apply (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
     T.twistedDifferentialApp hF q U x = ((T.twistedDifferentialULift hF q).app U (ULift.up x)).down
         :=
   rfl
 
 /-- The twisted differential commutes with restriction. -/
 theorem twistedDifferentialApp_restrict (q : ℕ) {U V : (T.Y.Opens)ᵒᵖ} (k : U ⟶ V)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
-    (twistedForms T.toBase (T.liftingModule F) (q + 1)).val.map k
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (q + 1)).val.map k
         (T.twistedDifferentialApp hF q U x) =
-      T.twistedDifferentialApp hF q V ((twistedForms T.toBase (T.liftingModule F) q).val.map k x) :=
+      T.twistedDifferentialApp hF q V ((AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.map k x) :=
   congrArg ULift.down
     (ConcreteCategory.congr_hom ((T.twistedDifferentialULift hF q).naturality k) (ULift.up x)).symm
 
@@ -129,7 +130,7 @@ theorem twistedDifferentialULift_comp (q : ℕ) :
 
 /-- Consecutive twisted differentials compose to zero on sections. -/
 theorem twistedDifferentialApp_comp (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
     T.twistedDifferentialApp hF (q + 1) U (T.twistedDifferentialApp hF q U x) = 0 :=
   congrArg ULift.down
     ((ConcreteCategory.comp_apply _ _ _).symm.trans
@@ -156,7 +157,7 @@ theorem twistedDifferentialApp_tmul_formsCompRel (q : ℕ) {W : T.Y.Opens} (hW :
     (ω : (crysDifferentialForms S q).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.twistedDifferentialApp hF q (op W)
         (Stacks.PullbackTensorCoherence.tmul T.Y.toRingedSpace (T.liftingModule F)
-          (relativeDifferentialForms T.toBase (q : ℤ)) (op W) x (T.formsCompRel q W ω)) =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) (op W) x (T.formsCompRel q W ω)) =
       (tensorFormsAmbientUnit F (T.formsComparison (q + 1))).app (op W)
         (affineDeRhamDifferential hF q
           (AffineOverAffineCrystallineThickening.restrictOpen T.crystallineThickening hW hV h)
@@ -183,7 +184,7 @@ def formsTensorComparison (p : ℕ) (W : T.Y.Opens) :
         (T.crystallineThickening.restrictOpen W)]
       ⋀[crysFormRing S (T.crystallineThickening.restrictOpen W)]^p
         ((crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) →+
-      (twistedForms T.toBase (T.liftingModule F) p).val.obj (op W) :=
+      (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) p).val.obj (op W) :=
   ((tensorFormsAmbientUnit F (T.formsComparison p)).app (op W)).hom.comp
     (tensorFormsSectionsEquiv F p (T.crystallineThickening.restrictOpen W)).symm.toAddMonoidHom
 
@@ -193,7 +194,7 @@ theorem formsTensorComparison_tmul (p : ℕ) (W : T.Y.Opens)
     (η : ⋀[crysFormRing S (T.crystallineThickening.restrictOpen W)]^p
         ((crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)))) :
     T.formsTensorComparison F p W (m ⊗ₜ η) =
-      twistedTmul T.toBase (T.liftingModule F) p (op W) m
+      AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) p (op W) m
         (T.formsCompRel p W ((crysFormSections S p (T.crystallineThickening.restrictOpen W)).symm
           η)) :=
   rfl
@@ -204,28 +205,28 @@ def connectionComparison (W : T.Y.Opens) :
     F.val.obj (op (T.crystallineThickening.restrictOpen W)) ⊗[crysFormRing S
         (T.crystallineThickening.restrictOpen W)]
       (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W)) →+
-      (moduleConnectionTarget T.toBase (T.liftingModule F)).val.obj (op W) :=
+      (AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F)).val.obj (op W) :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk' (fun m ↦ AddMonoidHom.mk'
-        (fun α ↦ connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W α))
-        (fun α α' ↦ (congrArg (connectionTmul T.toBase (T.liftingModule F) (op W) m)
-          (map_add (T.formsCompOneRel W) α α')).trans (connectionTmul_add_right _ _ _ _ _ _)))
-      (fun m m' ↦ AddMonoidHom.ext fun α ↦ connectionTmul_add_left _ _ _ _ _ _))
+        (fun α ↦ AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W α))
+        (fun α α' ↦ (congrArg (AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) m)
+          (map_add (T.formsCompOneRel W) α α')).trans (AlgebraicGeometry.Scheme.Hom.connectionTmul_add_right _ _ _ _ _ _)))
+      (fun m m' ↦ AddMonoidHom.ext fun α ↦ AlgebraicGeometry.Scheme.Hom.connectionTmul_add_left _ _ _ _ _ _))
     (fun r m α ↦ by
-      change connectionTmul T.toBase (T.liftingModule F) (op W) (r • m) (T.formsCompOneRel W α) =
-        connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W (r • α))
+      change AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) (r • m) (T.formsCompOneRel W α) =
+        AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W (r • α))
       rw [T.formsCompOneRel_smul]
-      exact (congrArg (fun z ↦ connectionTmul T.toBase (T.liftingModule F) (op W) z
+      exact (congrArg (fun z ↦ AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) z
         (T.formsCompOneRel W α)) (crysAmbient_smul F T.crystallineThickening W r m)).trans
-        ((connectionTmul_smul_left _ _ _ (T.sectionRingIso W r) _ _).trans
-          (connectionTmul_smul_right _ _ _ (T.sectionRingIso W r) _ _).symm))
+        ((AlgebraicGeometry.Scheme.Hom.connectionTmul_smul_left _ _ _ (T.sectionRingIso W r) _ _).trans
+          (AlgebraicGeometry.Scheme.Hom.connectionTmul_smul_right _ _ _ (T.sectionRingIso W r) _ _).symm))
 
 /-- `connectionComparison` on a pure tensor. -/
 theorem connectionComparison_tmul (W : T.Y.Opens)
     (m : F.val.obj (op (T.crystallineThickening.restrictOpen W)))
     (α : (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.connectionComparison F W (m ⊗ₜ α) =
-      connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W α) :=
+      AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) m (T.formsCompOneRel W α) :=
   rfl
 
 /-- **Reading `∇(m) ∧ ω` on `Y`**: the comparison carries the ring-level wedge of a section of
@@ -238,18 +239,18 @@ theorem formsTensorComparison_map_leftWedge (q : ℕ) (W : T.Y.Opens)
       (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.formsTensorComparison F (q + 1) W
         (TensorProduct.map LinearMap.id ((Crystalline.leftWedge q).flip η) z) =
-      twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W)
+      AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W)
         (T.connectionComparison F W z)
         (T.formsCompRel q W ((crysFormSections S q (T.crystallineThickening.restrictOpen W)).symm
           η)) := by
   induction z using TensorProduct.inductionOn with
   | tmul m α =>
     rw [TensorProduct.map_tmul, formsTensorComparison_tmul, connectionComparison_tmul]
-    exact (congrArg (twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) m)
+    exact (congrArg (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) m)
       (T.formsCompRel_leftWedge q W α η)).trans
-      (twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) q (op W) m _ _).symm
+      (AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) q (op W) m _ _).symm
   | add z z' hz hz' =>
-    rw [map_add, map_add, hz, hz', map_add, twistedFormsWedgeSection_add]
+    rw [map_add, map_add, hz, hz', map_add, AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_add]
 
 /-- **The twisted differential on a pure tensor over an affine-over-affine open, expanded**:
 `d(x ⊗ ω) = ∇(x) ∧ ω + x ⊗ d ω`, with `∇` the ring-level canonical connection of
@@ -261,8 +262,8 @@ theorem twistedDifferentialApp_tmul_affine (q : ℕ) {W : T.Y.Opens} (hW : IsAff
     (x : F.val.obj (op (T.crystallineThickening.restrictOpen W)))
     (ω : (crysDifferentialForms S q).obj (op (T.crystallineThickening.restrictOpen W))) :
     T.twistedDifferentialApp hF q (op W)
-        (twistedTmul T.toBase (T.liftingModule F) q (op W) x (T.formsCompRel q W ω)) =
-      twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W)
+        (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q (op W) x (T.formsCompRel q W ω)) =
+      AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W)
           (T.connectionComparison F W (AffineConnection.ringConnection
             (AffineOverAffineCrystallineThickening.restrictOpen T.crystallineThickening hW hV
               h).top_le_preimage_baseOpen
@@ -272,8 +273,8 @@ theorem twistedDifferentialApp_tmul_affine (q : ℕ) {W : T.Y.Opens} (hW : IsAff
               (AffineOverAffineCrystallineThickening.restrictOpen T.crystallineThickening hW hV h))
             x))
           (T.formsCompRel q W ω) +
-        twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) x
-          (relativeDeRhamDifferentialSection T.toBase q (op W) (T.formsCompRel q W ω)) := by
+        AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) x
+          (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W) (T.formsCompRel q W ω)) := by
   refine (T.twistedDifferentialApp_tmul_formsCompRel hF q hW hV h x ω).trans ?_
   change T.formsTensorComparison F (q + 1) W (AffineConnection.extDiff _ _ _ q
     (x ⊗ₜ crysFormSections S q (T.crystallineThickening.restrictOpen W) ω)) = _
@@ -282,12 +283,12 @@ theorem twistedDifferentialApp_tmul_affine (q : ℕ) {W : T.Y.Opens} (hW : IsAff
       (crysFormSections S q (T.crystallineThickening.restrictOpen W) ω))).trans ?_
   refine (map_add _ _ _).trans (congrArg₂ (· + ·) ?_ ?_)
   · refine (T.formsTensorComparison_map_leftWedge q W _ _).trans ?_
-    exact congrArg (twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W) _)
+    exact congrArg (AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W) _)
       (congrArg (T.formsCompRel q W) (LinearEquiv.symm_apply_apply _ ω))
   · refine (T.formsTensorComparison_tmul (q + 1) W x _).trans ?_
-    refine congrArg (twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) x) ?_
+    refine congrArg (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) x) ?_
     refine (T.formsCompRel_deRham q W _).trans ?_
-    exact congrArg (relativeDeRhamDifferentialSection T.toBase q (op W))
+    exact congrArg (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W))
       (congrArg (T.formsCompRel q W) (LinearEquiv.symm_apply_apply _ ω))
 
 /-! ### Locality -/
@@ -306,37 +307,37 @@ theorem eq_of_forall_isAffineOverAffineOpen (M : T.Y.Modules) {U : T.Y.Opens}
 /-! ### The connection -/
 
 /-- The unit section `1` of `Ω^0_{Y/S}`. -/
-abbrev formsOne (U : (T.Y.Opens)ᵒᵖ) : (relativeDifferentialForms T.toBase ((0 : ℕ) : ℤ)).val.obj U
+abbrev formsOne (U : (T.Y.Opens)ᵒᵖ) : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase ((0 : ℕ) : ℤ)).val.obj U
     :=
-  (relativeDifferentialFormsAlgebra T.toBase).one.eval U
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra T.toBase).one.eval U
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory in
 /-- `F_Y ⊗ Ω^1_{Y/S} ≅ F_Y ⊗ Ω_{Y/S}`, the inverse of the degree-one generator on the second
 factor. -/
 def twistedFormsOneIso :
-    twistedForms T.toBase (T.liftingModule F) (0 + 1) ≅
-      moduleConnectionTarget T.toBase (T.liftingModule F) :=
-  whiskerLeftIso (modulesOnRing (T.liftingModule F))
-    (asIso (exteriorGeneratorOnRing T.toBase)).symm
+    AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (0 + 1) ≅
+      AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F) :=
+  whiskerLeftIso (AlgebraicGeometry.Scheme.Hom.modulesOnRing (T.liftingModule F))
+    (asIso (AlgebraicGeometry.Scheme.Hom.exteriorGeneratorOnRing T.toBase)).symm
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory in
 theorem twistedFormsOneIso_hom_tmul (U : (T.Y.Opens)ᵒᵖ) (m : (T.liftingModule F).val.obj U)
-    (a : (relativeDifferentials T.toBase).val.obj U) :
-    (T.twistedFormsOneIso (F := F)).hom.val.app U (twistedTmul T.toBase (T.liftingModule F) (0 + 1)
+    (a : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase).val.obj U) :
+    (T.twistedFormsOneIso (F := F)).hom.val.app U (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (0 + 1)
         U m
-      ((Scheme.Modules.exteriorGenerator (relativeDifferentials T.toBase)).val.app U a)) =
-      connectionTmul T.toBase (T.liftingModule F) U m a := by
+      ((AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials T.toBase)).val.app U a)) =
+      AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) U m a := by
   refine (Stacks.PullbackTensorCoherence.whiskerLeft_tmul _ U m _).trans ?_
-  exact congrArg (connectionTmul T.toBase (T.liftingModule F) U m)
-    (Stacks.PullbackTensorCoherence.inv_val_app_apply (exteriorGeneratorOnRing T.toBase) U a)
+  exact congrArg (AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) U m)
+    (Stacks.PullbackTensorCoherence.inv_val_app_apply (AlgebraicGeometry.Scheme.Hom.exteriorGeneratorOnRing T.toBase) U a)
 
 /-- **The canonical connection on `F_Y`**, on local sections: the degree-zero differential of the
 de Rham complex of [Stacks, Tag 07LM], restricted to `Y`, on `s = s ⊗ 1`, read in
 `F_Y ⊗ Ω_{Y/S}`. -/
 def connectionApp (U : (T.Y.Opens)ᵒᵖ) (s : (T.liftingModule F).val.obj U) :
-    (moduleConnectionTarget T.toBase (T.liftingModule F)).val.obj U :=
+    (AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F)).val.obj U :=
   (T.twistedFormsOneIso (F := F)).hom.val.app U
-    (T.twistedDifferentialApp hF 0 U (twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne
+    (T.twistedDifferentialApp hF 0 U (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) 0 U s (T.formsOne
         U)))
 
 /-- The unit crystalline `0`-form over `A|_W` is carried to the unit `0`-form of `Y/S`. -/
@@ -362,19 +363,19 @@ theorem twistedFormsOneIso_wedge_formsOne (W : T.Y.Opens)
         (T.crystallineThickening.restrictOpen W)]
       (crysDifferentials S).obj (op (T.crystallineThickening.restrictOpen W))) :
     (T.twistedFormsOneIso (F := F)).hom.val.app (op W)
-        (twistedFormsWedgeSection T.toBase (T.liftingModule F) 0 (op W)
+        (AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) 0 (op W)
           (T.connectionComparison F W z) (T.formsOne (op W))) =
       T.connectionComparison F W z := by
   induction z using TensorProduct.inductionOn with
   | tmul m α =>
     rw [connectionComparison_tmul]
     exact (congrArg ((T.twistedFormsOneIso (F := F)).hom.val.app (op W))
-      ((twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) 0 (op W) m _ _).trans
-        (congrArg (twistedTmul T.toBase (T.liftingModule F) (0 + 1) (op W) m)
-          (relativeExteriorProduct_one T.toBase (op W) _)))).trans
+      ((AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_tmul T.toBase (T.liftingModule F) 0 (op W) m _ _).trans
+        (congrArg (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (0 + 1) (op W) m)
+          (AlgebraicGeometry.Scheme.Hom.relativeExteriorProduct_one T.toBase (op W) _)))).trans
       (T.twistedFormsOneIso_hom_tmul (op W) m _)
   | add z z' hz hz' =>
-    rw [map_add, twistedFormsWedgeSection_add, map_add, hz, hz']
+    rw [map_add, AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_add, map_add, hz, hz']
 
 /-- **Over an affine-over-affine open the connection is the ring-level canonical connection of
 [Stacks, Tag 07J6]** of the corresponding object of `Cris(X/S)`. -/
@@ -396,7 +397,7 @@ theorem connectionApp_affine {W : T.Y.Opens} (hW : IsAffineOpen W)
     ((crysFormsZeroIso S).hom.app (op (T.crystallineThickening.restrictOpen W))
       (1 : crysFormRing S (T.crystallineThickening.restrictOpen W)))
   rw [formsCompRel_formsZeroOne] at h0
-  have hd : relativeDeRhamDifferentialSection T.toBase 0 (op W) (T.formsOne (op W)) = 0 := by
+  have hd : AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase 0 (op W) (T.formsOne (op W)) = 0 := by
     rw [← formsCompRel_formsZeroOne, ← LinearEquiv.symm_apply_apply
       (crysFormSections S 0 (T.crystallineThickening.restrictOpen W))
       ((crysFormsZeroIso S).hom.app (op (T.crystallineThickening.restrictOpen W))
@@ -407,8 +408,8 @@ theorem connectionApp_affine {W : T.Y.Opens} (hW : IsAffineOpen W)
       (differential_formsZeroOne (T.crystallineThickening.restrictOpen W))) ?_
     exact (congrArg (T.formsCompRel (0 + 1) W) (map_zero _)).trans (map_zero _)
   rw [hd] at h0
-  have h1 := h0.trans ((congrArg (fun t ↦ twistedFormsWedgeSection T.toBase (T.liftingModule F) 0
-      (op W) _ (T.formsOne (op W)) + t) (twistedTmul_zero T.toBase (0 + 1) (op W) (T.liftingModule
+  have h1 := h0.trans ((congrArg (fun t ↦ AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) 0
+      (op W) _ (T.formsOne (op W)) + t) (AlgebraicGeometry.Scheme.Hom.twistedTmul_zero T.toBase (0 + 1) (op W) (T.liftingModule
           F) x)).trans (add_zero _))
   exact (congrArg ((T.twistedFormsOneIso (F := F)).hom.val.app (op W)) h1).trans
     (T.twistedFormsOneIso_wedge_formsOne W _)
@@ -417,20 +418,20 @@ theorem connectionApp_affine {W : T.Y.Opens} (hW : IsAffineOpen W)
 theorem connectionApp_add (U : (T.Y.Opens)ᵒᵖ) (s s' : (T.liftingModule F).val.obj U) :
     T.connectionApp hF U (s + s') = T.connectionApp hF U s + T.connectionApp hF U s' := by
   unfold connectionApp
-  rw [twistedTmul_add_left, map_add, map_add]
+  rw [AlgebraicGeometry.Scheme.Hom.twistedTmul_add_left, map_add, map_add]
 
 /-- The connection commutes with restriction. -/
 theorem connectionApp_restrict {U V : (T.Y.Opens)ᵒᵖ} (k : U ⟶ V)
     (s : (T.liftingModule F).val.obj U) :
-    (moduleConnectionTarget T.toBase (T.liftingModule F)).val.map k (T.connectionApp hF U s) =
+    (AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F)).val.map k (T.connectionApp hF U s) =
       T.connectionApp hF V ((T.liftingModule F).val.map k s) := by
   unfold connectionApp
   refine (PresheafOfModules.naturality_apply (T.twistedFormsOneIso (F := F)).hom.val k
       _).symm.trans ?_
   refine congrArg _ ((T.twistedDifferentialApp_restrict hF 0 k _).trans ?_)
-  refine congrArg _ ((twistedTmul_restrict T.toBase (T.liftingModule F) 0 k s _).trans ?_)
-  exact congrArg (twistedTmul T.toBase (T.liftingModule F) 0 V ((T.liftingModule F).val.map k s))
-    ((relativeDifferentialFormsAlgebra T.toBase).one.property k)
+  refine congrArg _ ((AlgebraicGeometry.Scheme.Hom.twistedTmul_restrict T.toBase (T.liftingModule F) 0 k s _).trans ?_)
+  exact congrArg (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) 0 V ((T.liftingModule F).val.map k s))
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra T.toBase).one.property k)
 
 /-- `connectionComparison` is semilinear. -/
 theorem connectionComparison_smul (W : T.Y.Opens)
@@ -442,9 +443,9 @@ theorem connectionComparison_smul (W : T.Y.Opens)
   induction z using TensorProduct.inductionOn with
   | tmul m α =>
     rw [TensorProduct.smul_tmul', connectionComparison_tmul, connectionComparison_tmul]
-    exact (congrArg (fun z ↦ connectionTmul T.toBase (T.liftingModule F) (op W) z
+    exact (congrArg (fun z ↦ AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) z
         (T.formsCompOneRel W α)) (crysAmbient_smul F T.crystallineThickening W r m)).trans
-      (connectionTmul_smul_left _ _ _ (T.sectionRingIso W r) _ _)
+      (AlgebraicGeometry.Scheme.Hom.connectionTmul_smul_left _ _ _ (T.sectionRingIso W r) _ _)
   | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
 
 /-- The Leibniz rule for the connection over an affine-over-affine open, from the Leibniz rule of
@@ -454,8 +455,8 @@ theorem connectionApp_smul_affine {W : T.Y.Opens}
     (b : T.Y.ringCatSheaf.obj.obj (op W)) (x : (T.liftingModule F).val.obj (op W)) :
     T.connectionApp hF (op W) (b • x) =
       b • T.connectionApp hF (op W) x +
-        connectionTmul T.toBase (T.liftingModule F) (op W) x
-          ((universalRelativeDerivation T.toBase).d (X := op W) b) := by
+        AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) x
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := op W) b) := by
   obtain ⟨hW1, V, hV, h⟩ := hW
   have : IsAffine (T.crystallineThickening.restrictOpen W).obj.thickening.target.scheme := hW1
   obtain ⟨b', rfl⟩ := (T.sectionRingIso W).surjective b
@@ -478,7 +479,7 @@ theorem connectionApp_smul_affine {W : T.Y.Opens}
   · refine (T.connectionComparison_smul W b' _).trans ?_
     exact congrArg (T.sectionRingIso W b' • ·) (T.connectionApp_affine hF hW1 hV h x').symm
   · exact (T.connectionComparison_tmul W x' _).trans
-      (congrArg (connectionTmul T.toBase (T.liftingModule F) (op W) x)
+      (congrArg (AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) x)
         (T.formsCompOneRel_crysD W b'))
 
 /-- **The Leibniz rule `∇(b · s) = b · ∇(s) + s ⊗ d b` for the connection on `F_Y`.** -/
@@ -486,10 +487,10 @@ theorem connectionApp_smul (U : (T.Y.Opens)ᵒᵖ) (b : T.Y.ringCatSheaf.obj.obj
     (s : (T.liftingModule F).val.obj U) :
     T.connectionApp hF U (b • s) =
       b • T.connectionApp hF U s +
-        connectionTmul T.toBase (T.liftingModule F) U s
-          ((universalRelativeDerivation T.toBase).d (X := U) b) := by
+        AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) U s
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := U) b) := by
   obtain ⟨U⟩ := U
-  refine T.eq_of_forall_isAffineOverAffineOpen (moduleConnectionTarget T.toBase (T.liftingModule F))
+  refine T.eq_of_forall_isAffineOverAffineOpen (AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F))
     _ _ fun W hW hWU ↦ ?_
   let k : op U ⟶ op W := (homOfLE hWU).op
   refine (T.connectionApp_restrict hF k (b • s)).trans ?_
@@ -499,111 +500,111 @@ theorem connectionApp_smul (U : (T.Y.Opens)ᵒᵖ) (b : T.Y.ringCatSheaf.obj.obj
   refine Eq.trans ?_ (map_add _ _ _).symm
   refine congrArg₂ (· + ·) ?_ ?_
   · refine Eq.trans ?_ (PresheafOfModules.map_smul
-      (moduleConnectionTarget T.toBase (T.liftingModule F)).val k b _).symm
+      (AlgebraicGeometry.Scheme.Hom.moduleConnectionTarget T.toBase (T.liftingModule F)).val k b _).symm
     exact congrArg (_ • ·) (T.connectionApp_restrict hF k s).symm
-  · refine Eq.trans ?_ (connectionTmul_restrict T.toBase (T.liftingModule F) k s _).symm
-    exact congrArg (connectionTmul T.toBase (T.liftingModule F) (op W) _)
-      ((universalRelativeDerivation T.toBase).d_map k b)
+  · refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.connectionTmul_restrict T.toBase (T.liftingModule F) k s _).symm
+    exact congrArg (AlgebraicGeometry.Scheme.Hom.connectionTmul T.toBase (T.liftingModule F) (op W) _)
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d_map k b)
 
 /-- **The Leibniz rule `d(s ⊗ ω) = ∇(s) ∧ ω + s ⊗ d ω` for the twisted differential.** -/
 theorem twistedDifferentialApp_twistedTmul (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
-    (s : (T.liftingModule F).val.obj U) (ω : (relativeDifferentialForms T.toBase (q : ℤ)).val.obj
+    (s : (T.liftingModule F).val.obj U) (ω : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.obj
         U) :
-    T.twistedDifferentialApp hF q U (twistedTmul T.toBase (T.liftingModule F) q U s ω) =
-      twistedFormsWedgeSection T.toBase (T.liftingModule F) q U (T.connectionApp hF U s) ω +
-        twistedTmul T.toBase (T.liftingModule F) (q + 1) U s
-          (relativeDeRhamDifferentialSection T.toBase q U ω) := by
+    T.twistedDifferentialApp hF q U (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q U s ω) =
+      AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q U (T.connectionApp hF U s) ω +
+        AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (q + 1) U s
+          (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q U ω) := by
   obtain ⟨U⟩ := U
-  refine T.eq_of_forall_isAffineOverAffineOpen (twistedForms T.toBase (T.liftingModule F) (q + 1))
+  refine T.eq_of_forall_isAffineOverAffineOpen (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (q + 1))
     _ _ fun W hW hWU ↦ ?_
   let k : op U ⟶ op W := (homOfLE hWU).op
   obtain ⟨ω', hω'⟩ := (T.bijective_formsCompRel q hW).2
-    ((relativeDifferentialForms T.toBase (q : ℤ)).val.map k ω)
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.map k ω)
   obtain ⟨hW1, V, hV, h⟩ := hW
   have : IsAffine (T.crystallineThickening.restrictOpen W).obj.thickening.target.scheme := hW1
   refine (T.twistedDifferentialApp_restrict hF q k _).trans ?_
   refine (congrArg (T.twistedDifferentialApp hF q (op W))
-    (twistedTmul_restrict T.toBase (T.liftingModule F) q k s ω)).trans ?_
+    (AlgebraicGeometry.Scheme.Hom.twistedTmul_restrict T.toBase (T.liftingModule F) q k s ω)).trans ?_
   rw [← hω']
   refine (T.twistedDifferentialApp_tmul_affine hF q hW1 hV h _ ω').trans ?_
   refine Eq.trans ?_ (map_add _ _ _).symm
   refine congrArg₂ (· + ·) ?_ ?_
-  · refine Eq.trans ?_ (twistedFormsWedgeSection_restrict T.toBase (T.liftingModule F) q k _ ω).symm
+  · refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_restrict T.toBase (T.liftingModule F) q k _ ω).symm
     rw [T.connectionApp_restrict hF k s]
-    exact congrArg₂ (twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W))
+    exact congrArg₂ (AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection T.toBase (T.liftingModule F) q (op W))
       (T.connectionApp_affine hF hW1 hV h _).symm hω'
-  · refine Eq.trans ?_ (twistedTmul_restrict T.toBase (T.liftingModule F) (q + 1) k s _).symm
-    exact congrArg (twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) _)
-      ((congrArg (relativeDeRhamDifferentialSection T.toBase q (op W)) hω').trans
-        (relativeDeRhamDifferentialSection_restrict T.toBase q k ω).symm)
+  · refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Hom.twistedTmul_restrict T.toBase (T.liftingModule F) (q + 1) k s _).symm
+    exact congrArg (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) (q + 1) (op W) _)
+      ((congrArg (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection T.toBase q (op W)) hω').trans
+        (AlgebraicGeometry.Scheme.Hom.relativeDeRhamDifferentialSection_restrict T.toBase q k ω).symm)
 
 /-- The image of a local section of `f^{-1}𝒪_S` in `𝒪_Y`. -/
 abbrev baseScalar (U : (T.Y.Opens)ᵒᵖ)
     (r : ((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj S.S.scheme.sheaf).obj.obj U) :
     T.Y.ringCatSheaf.obj.obj U :=
-  ((inverseImageStructureMap T.toBase).hom.app U).hom r
+  ((AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.app U).hom r
 
 /-- The twisted differential is linear over `f^{-1}𝒪_S` on a local pure tensor. -/
 theorem twistedDifferentialApp_baseScalar_smul_twistedTmul (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
     (r : ((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj S.S.scheme.sheaf).obj.obj U)
-    (s : (T.liftingModule F).val.obj U) (ω : (relativeDifferentialForms T.toBase (q : ℤ)).val.obj
+    (s : (T.liftingModule F).val.obj U) (ω : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)).val.obj
         U) :
-    T.twistedDifferentialApp hF q U (T.baseScalar U r • twistedTmul T.toBase (T.liftingModule F) q
+    T.twistedDifferentialApp hF q U (T.baseScalar U r • AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q
         U s ω) =
       T.baseScalar U r • T.twistedDifferentialApp hF q U
-        (twistedTmul T.toBase (T.liftingModule F) q U s ω) := by
-  have e : T.baseScalar U r • twistedTmul T.toBase (T.liftingModule F) q U s ω =
-      twistedTmul T.toBase (T.liftingModule F) q U (T.baseScalar U r • s) ω :=
-    (toTensorSheafSection_smul_tmul T.Y.toRingedSpace (T.liftingModule F)
-      (relativeDifferentialForms T.toBase (q : ℤ)) U _ s ω).symm
-  have hd : (universalRelativeDerivation T.toBase).d (X := U) (T.baseScalar U r) = 0 :=
-    (universalRelativeDerivation T.toBase).d_app r
+        (AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q U s ω) := by
+  have e : T.baseScalar U r • AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q U s ω =
+      AlgebraicGeometry.Scheme.Hom.twistedTmul T.toBase (T.liftingModule F) q U (T.baseScalar U r • s) ω :=
+    (AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_smul_tmul T.Y.toRingedSpace (T.liftingModule F)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)) U _ s ω).symm
+  have hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d (X := U) (T.baseScalar U r) = 0 :=
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation T.toBase).d_app r
   refine (congrArg (T.twistedDifferentialApp hF q U) e).trans ?_
   refine (T.twistedDifferentialApp_twistedTmul hF q U _ ω).trans ?_
   refine Eq.trans ?_ (congrArg (T.baseScalar U r • ·)
     (T.twistedDifferentialApp_twistedTmul hF q U s ω)).symm
   refine Eq.trans ?_ (smul_add _ _ _).symm
   refine congrArg₂ (· + ·) ?_ ?_
-  · rw [connectionApp_smul, hd, connectionTmul_zero, add_zero]
-    exact twistedFormsWedgeSection_smul_left T.toBase (T.liftingModule F) q U _ _ ω
-  · exact toTensorSheafSection_smul_tmul T.Y.toRingedSpace (T.liftingModule F)
-      (relativeDifferentialForms T.toBase ((q + 1 : ℕ) : ℤ)) U _ s _
+  · rw [connectionApp_smul, hd, AlgebraicGeometry.Scheme.Hom.connectionTmul_zero, add_zero]
+    exact AlgebraicGeometry.Scheme.Hom.twistedFormsWedgeSection_smul_left T.toBase (T.liftingModule F) q U _ _ ω
+  · exact AlgebraicGeometry.Scheme.Hom.toTensorSheafSection_smul_tmul T.Y.toRingedSpace (T.liftingModule F)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase ((q + 1 : ℕ) : ℤ)) U _ s _
 
 /-- `baseScalar` commutes with restriction. -/
 theorem baseScalar_restrict {U V : (T.Y.Opens)ᵒᵖ} (k : U ⟶ V)
     (r : ((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj S.S.scheme.sheaf).obj.obj U) :
     T.baseScalar V (((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj
         S.S.scheme.sheaf).obj.map k r) = (T.Y.ringCatSheaf.obj.map k).hom (T.baseScalar U r) :=
-  ConcreteCategory.congr_hom ((inverseImageStructureMap T.toBase).hom.naturality k) r
+  ConcreteCategory.congr_hom ((AlgebraicGeometry.inverseImageStructureMap T.toBase).hom.naturality k) r
 
 /-- **The twisted differential is `f^{-1}𝒪_S`-linear.** -/
 theorem twistedDifferentialApp_baseScalar_smul (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
     (r : ((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj S.S.scheme.sheaf).obj.obj U)
-    (x : (twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
+    (x : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj U) :
     T.twistedDifferentialApp hF q U (T.baseScalar U r • x) =
       T.baseScalar U r • T.twistedDifferentialApp hF q U x := by
   obtain ⟨U⟩ := U
   refine @Crystalline.zariski_eq_of_generators T.Y _ _ _ _
     (isLocallySurjective_tensorSheafUnit F (A := T.crystallineThickening)
-      (N := relativeDifferentialForms T.toBase (q : ℤ)))
-    ((SheafOfModules.toSheaf _).obj (twistedForms T.toBase (T.liftingModule F) (q + 1))).property
+      (N := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms T.toBase (q : ℤ)))
+    ((SheafOfModules.toSheaf _).obj (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (q + 1))).property
     (fun V ↦ ((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj
       S.S.scheme.sheaf).obj.obj (op V))
     (fun h r ↦ (((TopCat.Sheaf.pullback CommRingCat.{u} T.toBase.base).obj
       S.S.scheme.sheaf).obj.map (homOfLE h).op).hom r)
-    (fun V r (z : (twistedForms T.toBase (T.liftingModule F) q).val.obj (op V)) ↦
+    (fun V r (z : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj (op V)) ↦
       T.twistedDifferentialApp hF q (op V) (T.baseScalar (op V) r • z))
-    (fun V r (z : (twistedForms T.toBase (T.liftingModule F) q).val.obj (op V)) ↦
+    (fun V r (z : (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val.obj (op V)) ↦
       T.baseScalar (op V) r • T.twistedDifferentialApp hF q (op V) z)
     ?_ ?_ ?_ U r x
   · intro V V' h r z
     refine (T.twistedDifferentialApp_restrict hF q (homOfLE h).op _).trans ?_
     refine congrArg (T.twistedDifferentialApp hF q (op V')) ?_
-    refine (PresheafOfModules.map_smul (twistedForms T.toBase (T.liftingModule F) q).val
+    refine (PresheafOfModules.map_smul (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) q).val
       (homOfLE h).op _ z).trans ?_
     exact congrArg (· • _) (T.baseScalar_restrict (homOfLE h).op r).symm
   · intro V V' h r z
-    refine (PresheafOfModules.map_smul (twistedForms T.toBase (T.liftingModule F) (q + 1)).val
+    refine (PresheafOfModules.map_smul (AlgebraicGeometry.Scheme.Hom.twistedForms T.toBase (T.liftingModule F) (q + 1)).val
       (homOfLE h).op _ _).trans ?_
     exact congrArg₂ (· • ·) (T.baseScalar_restrict (homOfLE h).op r).symm
       (T.twistedDifferentialApp_restrict hF q (homOfLE h).op z)
@@ -620,3 +621,6 @@ theorem twistedDifferentialApp_baseScalar_smul (q : ℕ) (U : (T.Y.Opens)ᵒᵖ)
           (congrArg (T.baseScalar (op V) r • ·) (map_add _ _ _).symm)))
 
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+end
+end
+end Stacks

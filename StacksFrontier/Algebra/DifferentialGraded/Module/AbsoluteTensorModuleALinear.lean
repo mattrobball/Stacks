@@ -70,10 +70,11 @@ following the encoding of Tag 09JJ used throughout this chapter.
   derived change-of-rings tensor product whose degreewise shape the base change below matches.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -466,3 +467,4 @@ theorem absModSummandToGrading_differential_linear (p q n : ℤ) (h : p + q = n)
 end DifferentialGradedModule
 
 end
+end Stacks

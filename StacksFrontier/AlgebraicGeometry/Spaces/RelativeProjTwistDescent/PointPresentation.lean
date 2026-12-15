@@ -48,17 +48,19 @@ identified with a module on the scheme of `T ×_X P` by comparing the two on the
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace Presentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
   (Px : Presentation B S hS X hX) {T : BigFppfOver B S hS} (f : yoneda.obj T ⟶ X)
 
@@ -92,7 +94,7 @@ attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
 /-- The kernel pair `T_R = T_U ×_T T_U` of the chart. -/
 abbrev alongPointRelation : BigFppfOver B S hS :=
-  pullback (Px.alongPointToPoint f) (Px.alongPointToPoint f)
+  Limits.pullback (Px.alongPointToPoint f) (Px.alongPointToPoint f)
 
 /-- The first projection of the kernel pair of the chart. -/
 abbrev alongPointTarget : Px.alongPointRelation f ⟶ Px.alongPointChart f := pullback.fst _ _
@@ -116,13 +118,13 @@ end KernelPair
 
 /-- The chart `T_U ⟶ T` is étale after every representable base change. -/
 theorem etale_alongPointToPoint :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (Px.alongPointToPoint f)) :=
   presheaf_of_isPullback B S hS (Px.isPullback_alongPoint f) Px.etale
 
 /-- The chart `T_U ⟶ T` is surjective after every representable base change. -/
 theorem surjective_alongPointToPoint :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (Px.alongPointToPoint f)) :=
   presheaf_of_isPullback B S hS (Px.isPullback_alongPoint f) Px.surjective
 
@@ -130,14 +132,14 @@ theorem surjective_alongPointToPoint :
 representable base change is an étale equivalence relation. -/
 theorem isEtaleEquivalenceRelation_of_isPullback {U R W : BigFppfOver B S hS} {t s : R ⟶ U}
     {g : U ⟶ W}
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map g))
     (hkernel : IsPullback (yoneda.map t) (yoneda.map s) (yoneda.map g) (yoneda.map g)) :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
       (prod.lift ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)) :=
   have hrel : MorphismProperty.relative yoneda
       (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (yoneda.map g) := by
     simpa [MorphismProperty.presheaf] using het
   have hsrc : Stacks.Groupoids.PreRelation.source
@@ -214,7 +216,7 @@ end Presentation
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
   (d : RelativeProjPoints B S hS π) (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
 
@@ -295,7 +297,7 @@ end RelativeProjPoints
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U R W : BigFppfOver B S hS} (t s : R ⟶ U) (q : U ⟶ W) (hts : t ≫ q = s ≫ q)
   (N : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj W).ringCatSheaf).FullSubcategory)
@@ -393,7 +395,7 @@ end Represented
 
 section TransitionCommutesEq
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A compatibility may be rewritten along an equality of its first transition. -/
 theorem transitionCommutes_of_eq_left {U V : AlgebraicSpaces B S hS} {a b : V ⟶ U}
@@ -417,7 +419,7 @@ end TransitionCommutesEq
 
 section ChartIsos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X'' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X'' : AlgebraicSpaces B S hS}
   (P'' : Presentation B S hS X''.obj X''.property)
   {M'' : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P''.U).ringCatSheaf).FullSubcategory}
@@ -502,7 +504,7 @@ end ChartIsos
 
 namespace RelativeProjPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π)
 
@@ -653,3 +655,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

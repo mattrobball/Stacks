@@ -42,6 +42,7 @@ valuation ring is produced by `IsLocalRing.exists_factor_valuationRing` applied 
 * [Stacks Project, Tag 02JQ](https://stacks.math.columbia.edu/tag/02JQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
@@ -49,6 +50,7 @@ open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine case of the valuative diagram: given a ring map `φ : R →+* S` and primes `p` of
 `R` and `q` of `S` with `φ⁻¹ q ≤ p`, there is a valuation ring `A` with fraction field `K`
@@ -59,9 +61,9 @@ private theorem exists_valuationRing_diagram_of_comap_le
     (hpq : q.asIdeal.comap φ ≤ p.asIdeal) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : ValuationRing A)
       (K : Type u) (_ : Field K) (_ : Algebra A K) (_ : IsFractionRing A K)
-      (g : Spec (.of K) ⟶ Spec (.of S)) (h : Spec (.of A) ⟶ Spec (.of R)),
-      g ≫ Spec.map (CommRingCat.ofHom φ) =
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
+      (g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of S)) (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R)),
+      g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
       h (closedPoint A) = p := by
   let K := q.asIdeal.ResidueField
   let _ : Field K := inferInstance
@@ -82,9 +84,9 @@ private theorem exists_valuationRing_diagram_of_comap_le
   let ρ : Localization.AtPrime p.asIdeal →+* A := ψ.codRestrict V.toSubring hV
   let _ : IsLocalHom ρ := hVlocal
   let r : R →+* A := ρ.comp (algebraMap R (Localization.AtPrime p.asIdeal))
-  let g : Spec (.of K) ⟶ Spec (.of S) :=
-    Spec.map (CommRingCat.ofHom (algebraMap S K))
-  let h : Spec (.of A) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom r)
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of S) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S K))
+  let h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom r)
   have hcomm : (algebraMap A K).comp r = (algebraMap S K).comp φ := by
     ext x
     change (IsLocalRing.residue (Localization.AtPrime q.asIdeal))
@@ -109,73 +111,73 @@ private theorem exists_valuationRing_diagram_of_comap_le
       (IsLocalization.AtPrime.under_maximalIdeal (Localization.AtPrime p.asIdeal) p.asIdeal)
   refine ⟨A, inferInstance, inferInstance, inferInstance,
     K, inferInstance, inferInstance, inferInstance, g, h, ?_, hclosed⟩
-  change Spec.map (CommRingCat.ofHom (algebraMap S K)) ≫
-      Spec.map (CommRingCat.ofHom φ) =
-    Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ Spec.map (CommRingCat.ofHom r)
-  rw [← Spec.map_comp, ← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext hcomm.symm)
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S K)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom r)
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext hcomm.symm)
 
 /-- Every point of the support of the ideal sheaf `f.ker` of a quasi-compact morphism `f` is
 reached by a valuation ring, in the sense that it is the image of the closed point of a morphism
 `Spec A ⟶ Y` which, over the fraction field of `A`, factors through `X`. -/
 public theorem exists_valuationRing_diagram_of_mem_support_ker
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] (y : Y)
     (hy : y ∈ f.ker.support) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : ValuationRing A)
       (K : Type u) (_ : Field K) (_ : Algebra A K) (_ : IsFractionRing A K)
-      (g : Spec (.of K) ⟶ X) (h : Spec (.of A) ⟶ Y),
+      (g : AlgebraicGeometry.Spec (.of K) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ Y),
       g ≫ f =
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
       h (closedPoint A) = y := by
-  wlog hY : ∃ R, Y = Spec R generalizing X Y
+  wlog hY : ∃ R, Y = AlgebraicGeometry.Spec R generalizing X Y
   · let 𝒰 := Y.affineCover
     obtain ⟨i, x, rfl⟩ := 𝒰.exists_eq y
     let hstable : MorphismProperty.IsStableUnderBaseChangeAlong
-        (@QuasiCompact) (𝒰.f i) :=
-      ⟨fun pb hqc ↦ quasiCompact_isStableUnderBaseChange.of_isPullback pb hqc⟩
-    let hqc : QuasiCompact (pullback.snd f (𝒰.f i)) :=
+        (@AlgebraicGeometry.QuasiCompact) (𝒰.f i) :=
+      ⟨fun pb hqc ↦ AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback pb hqc⟩
+    let hqc : AlgebraicGeometry.QuasiCompact (pullback.snd f (𝒰.f i)) :=
       MorphismProperty.pullback_snd f (𝒰.f i) inferInstance
     have hx : x ∈ (pullback.snd f (𝒰.f i)).ker.support := by
       apply (𝒰.f i).isOpenEmbedding.injective.mem_set_image.mp
       have hs : ((pullback.snd f (𝒰.f i)).ker.support : Set (𝒰.X i)) =
           (𝒰.X i).zeroLocus
-            (↑((pullback.snd f (𝒰.f i)).ker.ideal ⟨⊤, isAffineOpen_top _⟩) :
+            (↑((pullback.snd f (𝒰.f i)).ker.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) :
               Set Γ(𝒰.X i, ⊤)) := by
         ext t
-        exact Scheme.IdealSheafData.mem_support_iff_of_mem (by simp)
-      rw [hs, Scheme.image_zeroLocus,
-        Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f (pullback.snd f (𝒰.f i))
+        exact AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (by simp)
+      rw [hs, AlgebraicGeometry.Scheme.image_zeroLocus,
+        AlgebraicGeometry.Scheme.ker_ideal_of_isPullback_of_isOpenImmersion f (pullback.snd f (𝒰.f i))
           (pullback.fst f (𝒰.f i)) (𝒰.f i) (IsPullback.of_hasPullback f (𝒰.f i)).flip,
         Ideal.coe_comap,
         Set.image_preimage_eq _ (ConcreteCategory.bijective_of_isIso ((𝒰.f i).appIso ⊤).inv).2]
-      exact ⟨((Scheme.IdealSheafData.coe_support_inter _ _).le ⟨hy, by simp⟩).1, ⟨_, rfl⟩⟩
+      exact ⟨((AlgebraicGeometry.Scheme.IdealSheafData.coe_support_inter _ _).le ⟨hy, by simp⟩).1, ⟨_, rfl⟩⟩
     obtain ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g', h', hcomm, hclosed⟩ :=
       this (pullback.snd f (𝒰.f i)) x hx ⟨_, rfl⟩
     let g := g' ≫ pullback.fst f (𝒰.f i)
     let h := h' ≫ 𝒰.f i
     refine ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g, h, ?_, ?_⟩
     · change g' ≫ pullback.fst f (𝒰.f i) ≫ f =
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h' ≫ 𝒰.f i
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h' ≫ 𝒰.f i
       rw [pullback.condition, reassoc_of% hcomm]
     · exact congrArg (𝒰.f i) hclosed
   obtain ⟨R, rfl⟩ := hY
-  wlog hX : ∃ S, X = Spec S generalizing X R
+  wlog hX : ∃ S, X = AlgebraicGeometry.Spec S generalizing X R
   · let compactX : CompactSpace X :=
-      (quasiCompact_iff_compactSpace (f := f)).mp ‹QuasiCompact f›
+      (AlgebraicGeometry.quasiCompact_iff_compactSpace (f := f)).mp ‹AlgebraicGeometry.QuasiCompact f›
     let 𝒱 := X.affineCover.finiteSubcover
     obtain ⟨_, ⟨i, rfl⟩, hy'⟩ := (f.iUnion_support_ker_openCover_map_comp 𝒱).ge hy
-    let hqc : QuasiCompact (𝒱.f i ≫ f) :=
-      (quasiCompact_iff_compactSpace (f := 𝒱.f i ≫ f)).mpr inferInstance
+    let hqc : AlgebraicGeometry.QuasiCompact (𝒱.f i ≫ f) :=
+      (AlgebraicGeometry.quasiCompact_iff_compactSpace (f := 𝒱.f i ≫ f)).mpr inferInstance
     obtain ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g', h', hcomm, hclosed⟩ :=
       this R (𝒱.f i ≫ f) y hy' ⟨_, rfl⟩
     let g := g' ≫ 𝒱.f i
     refine ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g, h', ?_, hclosed⟩
     simpa [g, Category.assoc] using hcomm
   obtain ⟨S, rfl⟩ := hX
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   let p : PrimeSpectrum R := y
-  have hclosure : y ∈ closure (Set.range (Spec.map φ)) :=
-    (Scheme.Hom.support_ker (Spec.map φ)).symm ▸ hy
+  have hclosure : y ∈ closure (Set.range (AlgebraicGeometry.Spec.map φ)) :=
+    (AlgebraicGeometry.Scheme.Hom.support_ker (AlgebraicGeometry.Spec.map φ)).symm ▸ hy
   have hclosure' : p ∈ closure (Set.range (PrimeSpectrum.comap φ.hom)) := hclosure
   rw [PrimeSpectrum.closure_range_comap] at hclosure'
   have hker : RingHom.ker φ.hom ≤ p.asIdeal := by
@@ -190,16 +192,16 @@ public theorem exists_valuationRing_diagram_of_mem_support_ker
 by a map from a valuation ring whose generic point factors through the source. -/
 @[stacks 02JQ "valuative diagram"]
 public theorem exists_valuationRing_of_image_point
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] (z : f.image) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] (z : f.image) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : ValuationRing A)
       (K : Type u) (_ : Field K) (_ : Algebra A K) (_ : IsFractionRing A K)
-      (g : Spec (.of K) ⟶ X) (h : Spec (.of A) ⟶ f.image),
+      (g : AlgebraicGeometry.Spec (.of K) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ f.image),
       g ≫ f.toImage =
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h ∧
       h (closedPoint A) = z := by
   have hz : z ∈ f.toImage.ker.support := by
     have hs : (f.toImage.ker.support : Set f.image) = Set.univ := by
-      rw [Scheme.Hom.support_ker]
+      rw [AlgebraicGeometry.Scheme.Hom.support_ker]
       exact f.toImage.denseRange.closure_range
     change (z : f.image) ∈ (f.toImage.ker.support : Set f.image)
     rw [hs]
@@ -210,26 +212,26 @@ public theorem exists_valuationRing_of_image_point
 from the source. -/
 @[stacks 02JQ "specialization consequence"]
 public theorem exists_specializes_of_image_point
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] (z : f.image) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] (z : f.image) :
     ∃ x : X, f x ⤳ f.imageι z := by
   obtain ⟨A, hA, hAd, hAv, K, hK, hAK, hAF, g, h, hcomm, hclosed⟩ :=
     exists_valuationRing_of_image_point f z
-  refine ⟨g (genericPoint (Spec (.of K))), ?_⟩
+  refine ⟨g (genericPoint (AlgebraicGeometry.Spec (.of K))), ?_⟩
   have hgen :
-      Spec.map (CommRingCat.ofHom (algebraMap A K)) (genericPoint (Spec (.of K))) =
-        genericPoint (Spec (.of A)) := by
-    rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) (genericPoint (AlgebraicGeometry.Spec (.of K))) =
+        genericPoint (AlgebraicGeometry.Spec (.of A)) := by
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     exact PrimeSpectrum.ext
       ((RingHom.injective_iff_ker_eq_bot (algebraMap A K)).mp (IsFractionRing.injective A K))
-  have heq : f (g (genericPoint (Spec (.of K)))) =
-      f.imageι (h (genericPoint (Spec (.of A)))) := by
-    have hf := congrArg (fun k : X ⟶ Y => k (g (genericPoint (Spec (.of K)))))
-      (Scheme.Hom.toImage_imageι (f := f))
-    simp only [Scheme.Hom.comp_apply] at hf
+  have heq : f (g (genericPoint (AlgebraicGeometry.Spec (.of K)))) =
+      f.imageι (h (genericPoint (AlgebraicGeometry.Spec (.of A)))) := by
+    have hf := congrArg (fun k : X ⟶ Y => k (g (genericPoint (AlgebraicGeometry.Spec (.of K)))))
+      (AlgebraicGeometry.Scheme.Hom.toImage_imageι (f := f))
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hf
     rw [← hf]
-    have hc := congrArg (fun k : Spec (.of K) ⟶ f.image =>
-      k (genericPoint (Spec (.of K)))) hcomm
-    simpa only [Scheme.Hom.comp_apply, hgen] using congrArg f.imageι hc
+    have hc := congrArg (fun k : AlgebraicGeometry.Spec (.of K) ⟶ f.image =>
+      k (genericPoint (AlgebraicGeometry.Spec (.of K)))) hcomm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hgen] using congrArg f.imageι hc
   rw [heq, ← hclosed]
   exact ((genericPoint_specializes (closedPoint A)).map h.base.hom.continuous).map
     f.imageι.base.hom.continuous
@@ -237,3 +239,4 @@ public theorem exists_specializes_of_image_point
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -127,11 +127,11 @@ spanning statement: a finite module over a ring has a finite spanning subset.
 It is the finite-type counterpart of
 `AlgebraicGeometry.SheafOfModules.exists_affineOpen_finset_span`, which proves the same spanning
 for a finite locally free module and only at *some* affine open around each point. -/
-theorem exists_finset_span_of_isFiniteType (E : X.Modules) [E.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_finset_span_of_isFiniteType (E : X.Modules) [E.IsQuasicoherent]
     [E.IsFiniteType] (V : X.Opens) (hV : IsAffineOpen V) :
     ∃ g : Finset (E.val.obj (op V)),
       Submodule.span (X.ringCatSheaf.obj.obj (op V)) (g : Set (E.val.obj (op V))) = ⊤ := by
-  have := AlgebraicGeometry.moduleFinite_sections_on_affine E V hV
+  have := Stacks.AlgebraicGeometry.moduleFinite_sections_on_affine E V hV
   obtain ⟨g, hg⟩ := Module.finite_def.mp this
   exact ⟨g, hg⟩
 
@@ -176,10 +176,10 @@ proper**, at the `Stacks.SymGraded.schemeProjectiveBundle` presentation that
 `AlgebraicGeometry.projectiveBundlePresentationsAgree` identifies that presentation with
 `Stacks.RelativeProj.projectiveBundle` over the base, and properness is stable under composition
 with an isomorphism. -/
-theorem isProper_schemeProjectiveBundleToBase (E : S.Modules) [E.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.isProper_schemeProjectiveBundleToBase (E : S.Modules) [E.IsQuasicoherent]
     [E.IsFiniteType] (hqc : Stacks.SymGraded.IsQuasicoherentPieces E) :
     IsProper (Stacks.SymGraded.schemeProjectiveBundle E hqc).toBase := by
-  obtain ⟨b, hb⟩ := projectiveBundlePresentationsAgree E hqc
+  obtain ⟨b, hb⟩ := Stacks.AlgebraicGeometry.projectiveBundlePresentationsAgree E hqc
   rw [← hb]
   have := Stacks.RelativeProj.isProper_projectiveBundleToBase_of_isFiniteType S E
   infer_instance
@@ -189,7 +189,7 @@ the source's "follows directly from the definitions": relative very ampleness, [
 01VM], asks for an *immersion* `i : X ⟶ 𝐏(ℰ)` over `S` with `L ≅ i^* 𝒪_{𝐏(ℰ)}(1)`, and the
 closed immersion witnessing projectivity is one. The module is the pullback of the twist itself,
 and the isomorphism is the identity. -/
-theorem IsProjective.exists_isRelativelyVeryAmple {f : X ⟶ S} (hf : IsProjective f) :
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.exists_isRelativelyVeryAmple {f : X ⟶ S} (hf : Stacks.AlgebraicGeometry.IsProjective f) :
     ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
       letI : Stacks.Ample.IsInvertibleModule X L := hL
       Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L := by
@@ -217,8 +217,8 @@ for it and is not assumed. -/
 @[stacks 07RL,
   stacks 0B43 "part (5), a projective morphism is in `QP_S`; the source's hypothesis that `S` \
 has an ample invertible sheaf is not needed, Tag 07RL needing no such hypothesis"]
-theorem IsProjective.isQuasiProjective {f : X ⟶ S} (hf : IsProjective f) :
-    IsQuasiProjective f := by
+theorem _root_.Stacks.AlgebraicGeometry.IsProjective.isQuasiProjective {f : X ⟶ S} (hf : Stacks.AlgebraicGeometry.IsProjective f) :
+    Stacks.AlgebraicGeometry.IsQuasiProjective f := by
   have hp := hf.isProper
   obtain ⟨L, hL, hvamp⟩ := hf.exists_isRelativelyVeryAmple
   have : Stacks.Ample.IsInvertibleModule X L := hL

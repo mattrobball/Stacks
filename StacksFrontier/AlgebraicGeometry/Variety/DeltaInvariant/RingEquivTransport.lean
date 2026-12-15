@@ -44,9 +44,11 @@ the surjection `algebraMap R S`, using `Module.length_eq_of_surjective`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u v
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- An isomorphism `e : R ≃+* S` of commutative rings induces an isomorphism of the integral
 closure of `R` in its total ring of fractions with that of `S`. -/
@@ -139,3 +141,4 @@ theorem deltaInvariant_eq_of_ringEquiv
   rwa [Module.length_eq_of_surjective (S := R) (R := S) (M := QS) e.surjective] at hlen
 
 end Ring
+end Stacks

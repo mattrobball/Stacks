@@ -93,7 +93,7 @@ morphism `r : X ⟶ Proj Γ_*(X, L)` of Stacks Tag 01PZ: if `r` followed by some
 Universal closedness passes from `r ≫ q` to `r` by Stacks Tag 01W6, so the range of `r` is
 closed; Stacks Tag 01Q1 makes it dense and makes `r` an open immersion. -/
 theorem isIso_projHom_of_universallyClosed_comp {S : Scheme.{u}} (hL : IsAmple X L)
-    (q : AlgebraicGeometry.Proj (grading L) ⟶ S) [AlgebraicGeometry.IsSeparated q]
+    (q : AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) ⟶ S) [AlgebraicGeometry.IsSeparated q]
     (hf : UniversallyClosed (projHomOfIsAmple L hL ≫ q)) :
     IsIso (projHomOfIsAmple L hL) := by
   have := hf
@@ -119,7 +119,7 @@ with `r` the morphism into the relative `Proj` of `⨁_{d ≥ 0} f_* L^{⊗ d}` 
 `Stacks.RelativeAmple.isIso_relativeAmpleProjHom`. -/
 theorem isIso_projHomOfIsAmple (hL : IsAmple X L)
     (hf : UniversallyClosed
-      (projHomOfIsAmple L hL ≫ AlgebraicGeometry.Proj.toSpecZero (grading L))) :
+      (projHomOfIsAmple L hL ≫ AlgebraicGeometry.Proj.toSpecZero (AmpleFiniteAvoidance.grading L))) :
     IsIso (projHomOfIsAmple L hL) :=
   isIso_projHom_of_universallyClosed_comp L hL _ hf
 

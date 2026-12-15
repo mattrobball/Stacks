@@ -47,9 +47,10 @@ slice up: it exhibits the *relocalization* of the fibre as a fibre product of pr
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -110,3 +111,4 @@ theorem isPullback_fibreOfSectionι :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

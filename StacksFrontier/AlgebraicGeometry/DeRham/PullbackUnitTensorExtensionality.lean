@@ -46,7 +46,7 @@ target closes the sieve.
 
 open CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u

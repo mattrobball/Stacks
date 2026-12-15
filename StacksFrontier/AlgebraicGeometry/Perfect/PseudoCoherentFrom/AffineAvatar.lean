@@ -57,15 +57,17 @@ clause of Stacks 0DJZ, whose conclusion is about relative perfectness.
 * [Stacks Project, Lemma 37.71.3 (0DJZ)](https://stacks.math.columbia.edu/tag/0DJZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **A pseudo-coherent object on an affine scheme is a complex of associated sheaves.** Stacks
 08E5 followed by Stacks 06Z0 at the standard model, with no pseudo-coherence claim about the
@@ -78,13 +80,13 @@ expensive. Heartbeats are counted per declaration, so isolating the crossing her
 pseudo-coherence step of the next declaration from sharing one budget. No elaboration option is
 raised anywhere in this module; splitting the declarations is what makes it compile. -/
 private theorem exists_iso_mapDerivedCategory_tilde_of_isPseudoCoherent (A : CommRingCat.{u})
-    (E : DerivedCategory (OXMod.{u, u} (Spec A).toRingedSpace))
-    (hE : IsPseudoCoherent (X := (Spec A).toRingedSpace) E) :
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec A).toRingedSpace))
+    (hE : IsPseudoCoherent (X := (AlgebraicGeometry.Spec A).toRingedSpace) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} A),
-      Nonempty ((tilde.functor A).mapDerivedCategory.obj M ≅ E) := by
+      Nonempty ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj M ≅ E) := by
   have hqc : ∀ n : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec A).Modules n).obj E).IsQuasicoherent :=
-    isQuasicoherentDerived_of_isPseudoCoherent (Spec A) E hE
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec A).Modules n).obj E).IsQuasicoherent :=
+    isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec A) E hE
   exact StandardModel.exists_iso_mapDerivedCategory A E hqc
 
 /-- Pseudo-coherence transported from `E` onto the complex of associated sheaves of its avatar,
@@ -95,12 +97,12 @@ A declaration of its own for the same reason: the transport is
 inferred by unifying the two spellings again, and it is kept off the budget of the
 Stacks 08E7 application that consumes it. -/
 private theorem isPseudoCoherent_mapDerivedCategory_tilde_of_iso (A : CommRingCat.{u})
-    (E : DerivedCategory (OXMod.{u, u} (Spec A).toRingedSpace))
-    (hE : IsPseudoCoherent (X := (Spec A).toRingedSpace) E)
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec A).toRingedSpace))
+    (hE : IsPseudoCoherent (X := (AlgebraicGeometry.Spec A).toRingedSpace) E)
     (M : DerivedCategory (ModuleCat.{u} A))
-    (e : (tilde.functor A).mapDerivedCategory.obj M ≅ E) :
-    IsPseudoCoherent (X := (Spec A).toRingedSpace)
-      ((tilde.functor A).mapDerivedCategory.obj M) :=
+    (e : (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj M ≅ E) :
+    IsPseudoCoherent (X := (AlgebraicGeometry.Spec A).toRingedSpace)
+      ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj M) :=
   hE.of_iso e.symm
 
 /-- **The module avatar of a pseudo-coherent object on an affine scheme.** A pseudo-coherent
@@ -111,11 +113,11 @@ This is the source's *`E|_{U_i}` corresponds to a pseudo-coherent object `K` of 
 08E5 makes the cohomology of `E` quasi-coherent, Stacks 06Z0 produces `M`, and Stacks 08E7
 returns its pseudo-coherence. -/
 public theorem exists_isPseudoCoherent_iso_mapDerivedCategory_tilde (A : CommRingCat.{u})
-    (E : DerivedCategory (OXMod.{u, u} (Spec A).toRingedSpace))
-    (hE : IsPseudoCoherent (X := (Spec A).toRingedSpace) E) :
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec A).toRingedSpace))
+    (hE : IsPseudoCoherent (X := (AlgebraicGeometry.Spec A).toRingedSpace) E) :
     ∃ M : DerivedCategory (ModuleCat.{u} A),
       StacksDraft.PseudoCoherence.IsPseudoCoherent M ∧
-        Nonempty ((tilde.functor A).mapDerivedCategory.obj M ≅ E) := by
+        Nonempty ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj M ≅ E) := by
   obtain ⟨M, ⟨e⟩⟩ := exists_iso_mapDerivedCategory_tilde_of_isPseudoCoherent A E hE
   exact ⟨M, (isPseudoCoherent_derivedTilde_iff A M).mp
     (isPseudoCoherent_mapDerivedCategory_tilde_of_iso A E hE M e), ⟨e⟩⟩
@@ -123,3 +125,4 @@ public theorem exists_isPseudoCoherent_iso_mapDerivedCategory_tilde (A : CommRin
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

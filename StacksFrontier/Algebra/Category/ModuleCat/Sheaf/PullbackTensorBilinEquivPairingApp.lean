@@ -65,7 +65,7 @@ about a bare binary product, rather than inside a rewrite.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPushforward
 open Stacks.PresheafOfModules.ChangeOfRings
 
@@ -89,17 +89,17 @@ The two legs and the third morphism are explicit arguments of a statement about 
 product, so that a caller whose legs and whose `m` spell the intermediate product two ways never
 has to rewrite inside a goal. -/
 theorem pairingApp_eq_map_prodObjMk_of_eq_prodMap_comp {A' B' : Sheaf J (Type w)}
-    [HasBinaryProduct A' B'] (u : moduleSheaf R A ⟶ A') (v : moduleSheaf R B ⟶ B')
-    (m : A' ⨯ B' ⟶ moduleSheaf R N)
-    {q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N} (hq : q = prod.map u v ≫ m)
-    (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)) :
+    [HasBinaryProduct A' B'] (u : CategoryTheory.Sheaf.moduleSheaf R A ⟶ A') (v : CategoryTheory.Sheaf.moduleSheaf R B ⟶ B')
+    (m : A' ⨯ B' ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
+    {q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N} (hq : q = prod.map u v ≫ m)
+    (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
     pairingApp R q U a b =
-      (sectionsFunctor J U).map m
-        (Functor.prodObjMk ((sectionsFunctor J U).map u a)
-          ((sectionsFunctor J U).map v b)) := by
-  rw [pairingApp, hq, Functor.map_comp_apply, Functor.map_prodMap_apply,
-    Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map m
+        (CategoryTheory.Functor.prodObjMk ((CategoryTheory.Sheaf.sectionsFunctor J U).map u a)
+          ((CategoryTheory.Sheaf.sectionsFunctor J U).map v b)) := by
+  rw [pairingApp, hq, Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply,
+    CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
 
 end Abstract
 
@@ -107,7 +107,7 @@ section Value
 
 universe w w' v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -132,36 +132,36 @@ This is `Stacks.SheafOfModules.pullbackTensorBilinEquiv_apply_coe` transported t
 stops: for a `CategoryTheory.Sheaf.MorphismOfTopoi` the inverse image has no description on
 sections, so neither has the base change of `b`. -/
 theorem pairingApp_pullbackTensorBilinEquiv [IsIso f.fSharpInverseImage]
-    (b : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    (b : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q })
     (W : X.Cᵒᵖ)
-    (a : (sectionsFunctor X.J W).obj
-      (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F)))
-    (b' : (sectionsFunctor X.J W).obj
-      (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G))) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J W).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F)))
+    (b' : (CategoryTheory.Sheaf.sectionsFunctor X.J W).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G))) :
     pairingApp (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (pullbackTensorBilinEquiv f F G N b).val W a b' =
-      (sectionsFunctor X.J W).map
+      (CategoryTheory.Sheaf.sectionsFunctor X.J W).map
           ((PreservesLimitPair.iso f.toToposHom.inverseImage
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).inv ≫
             f.toToposHom.inverseImage.map b.val ≫
               f.toToposHom.adj.counit.app
-                (moduleSheaf (inverseImageRingSheaf f.toToposHom
+                (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
                     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
                   ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N)))
-        (Functor.prodObjMk
-          ((sectionsFunctor X.J W).map
-            (inv ((moduleSheafFunctor
+        (CategoryTheory.Functor.prodObjMk
+          ((CategoryTheory.Sheaf.sectionsFunctor X.J W).map
+            (inv ((CategoryTheory.Sheaf.moduleSheafFunctor
                 (commRingSheaf X.J (inverseImageStructureCommRing f)
                   (isSheaf_inverseImageStructureCommRing f))).map
               ((pullbackExtendAdj f).unit.app
                 ((inverseImageModules f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))) a)
-          ((sectionsFunctor X.J W).map
-            (inv ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.sectionsFunctor X.J W).map
+            (inv ((CategoryTheory.Sheaf.moduleSheafFunctor
                 (commRingSheaf X.J (inverseImageStructureCommRing f)
                   (isSheaf_inverseImageStructureCommRing f))).map
               ((pullbackExtendAdj f).unit.app

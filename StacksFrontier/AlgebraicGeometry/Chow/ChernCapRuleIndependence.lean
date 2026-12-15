@@ -56,7 +56,7 @@ component cycles. -/
 theorem firstChernCapRule_extendCycleGroup_apply_support
     (chern : FirstChernComponentCycleRule C p k) (α : CycleGroup C p (k + 1))
     (hW : ∀ i : ↥(Function.support (α.val : X → ℤ)),
-      IsIntegral (integralComponentAt (i : X)).subscheme)
+      AlgebraicGeometry.IsIntegral (integralComponentAt (i : X)).subscheme)
     (hDim : ∀ i : ↥(Function.support (α.val : X → ℤ)),
       schemeDeltaDimension C ((integralComponentAt (i : X)).subschemeι ≫ p) =
         ((k + 1 : ℤ) : EInt))
@@ -95,7 +95,7 @@ integral closed subscheme of delta-dimension `k + 1`, then for every `(k+1)`-cyc
 extended cycles are rationally equivalent. -/
 theorem firstChernCapRule_extendCycleGroup_rationallyEquivalent
     (chern chern' : FirstChernComponentCycleRule C p k)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       RationallyEquivalent C (W.subschemeι ≫ p) k (chern W hW hDim) (chern' W hW hDim))
     (α : CycleGroup C p (k + 1)) :
@@ -107,7 +107,7 @@ theorem firstChernCapRule_extendCycleGroup_rationallyEquivalent
       relativeDimension C.dimensionFunction p (i : X) = k + 1 := fun i ↦
     (mem_cyclesOfDimension_iff_forall_point C p (k + 1) α.val).1 α.property i i.property
   have hW : ∀ i : ↥(Function.support (α.val : X → ℤ)),
-      IsIntegral (integralComponentAt (i : X)).subscheme := fun i ↦
+      AlgebraicGeometry.IsIntegral (integralComponentAt (i : X)).subscheme := fun i ↦
     isIntegral_integralComponentAt _
   have hDim : ∀ i : ↥(Function.support (α.val : X → ℤ)),
       schemeDeltaDimension C ((integralComponentAt (i : X)).subschemeι ≫ p) =
@@ -129,7 +129,7 @@ theorem firstChernCapRule_extendCycleGroup_rationallyEquivalent
 taking rationally equivalent values on every integral closed subscheme of delta-dimension
 `k + 1` define the same cap product `Z_{k+1}(X) ⟶ A_k(X)`. -/
 theorem firstChernClassCap_congr (chern chern' : FirstChernComponentCycleRule C p k)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       RationallyEquivalent C (W.subschemeι ≫ p) k (chern W hW hDim) (chern' W hW hDim))
     (α : CycleGroup C p (k + 1)) :

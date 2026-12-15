@@ -45,15 +45,17 @@ out in the proof of [Stacks, Tag 0A1H].
 * [Stacks Project, Tag 08DQ](https://stacks.math.columbia.edu/tag/08DQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.SheafOfModules (derivedSheafHom)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -66,17 +68,17 @@ arbitrary base change: for every cartesian square the canonical map
 `AlgebraicGeometry.sheafHomFlatBaseChangeMap` is an isomorphism. -/
 @[stacks 0A1J]
 theorem isPerfect_derivedPushforward_derivedSheafHom_and_isIso_sheafHomFlatBaseChangeMap
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (E : DerivedCategory X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (G : CochainComplex X.Modules ℤ)
-    (hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f G) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).obj
           (((derivedSheafHom X.sheaf).obj (op E)).obj (DerivedCategory.Q.obj G))) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),
         IsIso (sheafHomFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E G) :=
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   ⟨isPerfect_derivedPushforward_derivedSheafHom_of_finitePresentation f hf E hE G hG,
     fun g f' g' hsq =>
       isIso_sheafHomFlatBaseChangeMap_of_isPerfect f g f' g' hsq hf.quasiCompact
@@ -85,3 +87,4 @@ theorem isPerfect_derivedPushforward_derivedSheafHom_and_isIso_sheafHomFlatBaseC
 end AlgebraicGeometry
 
 end
+end Stacks

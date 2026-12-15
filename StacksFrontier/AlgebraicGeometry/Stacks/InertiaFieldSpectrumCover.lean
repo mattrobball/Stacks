@@ -69,15 +69,17 @@ on the nose.
 * [Stacks Project, Tag 0DQJ](https://stacks.math.columbia.edu/tag/0DQJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050Q, local finite type of the inertia projection, in the sense of Stacks 06FS
 part (1).** The forgetful 1-morphism `I_𝒳 ⟶ 𝒳` of the inertia of an algebraic stack `𝒳` over `S`
@@ -108,12 +110,12 @@ field is a Noetherian scheme, and the identity presentation is a smooth surjecti
 so this is **Stacks 04YF** in the scheme case. -/
 theorem isLocallyNoetherianStack_fieldSpectrumStack (F : Stack.FieldSpectrum B S hS) :
     Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (Stack.schemeStack.{u, w} B S hS F.base) :=
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (Stack.schemeStack.{u, w} B S hS F.base) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   (Stack.exists_scheme_atlas_iff_scheme.{u, w} B S hS
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) F.base).2
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) F.base).2
     (Stack.isLocallyNoetherian_fieldSpectrum B S hS F)
 
 /-- **An algebraic stack covered by the spectrum of a field has fppf-locally flat and locally
@@ -138,7 +140,7 @@ theorem hasFlatLfpLocalInertia_of_fieldSpectrumCover
       (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒵) c
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS
         (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒵) c).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
           (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒵) c))
       (isLocallyOfFiniteType_inertiaProjection.{u, w} B S hS 𝒵)
@@ -150,3 +152,4 @@ theorem hasFlatLfpLocalInertia_of_fieldSpectrumCover
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

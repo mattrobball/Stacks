@@ -80,7 +80,7 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 
 attribute [local instance] Classical.decEq
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX]
   [Smooth fX]
 
 /-- **A section of `j_* 𝐆_{m,η}` over an irreducible quasi-compact étale `X`-scheme whose family
@@ -95,9 +95,9 @@ theorem exists_comparison_app_eq_of_divisorPresheafMap_eq_zero (W : X.Etale)
     ∃ b : (Γ(W.left, ⊤))ˣ,
       (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X)).hom.app (op W)
         (Stacks.Kummer.ofUnit.{u, v} b) = s := by
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
-  have : IsNormal ((Functor.fromPUnit X).obj W.right) := inferInstanceAs (IsNormal X)
-  have : AlgebraicGeometry.IsNormal ((𝟭 Scheme).obj W.left) := isNormal_of_etale W.hom
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal ((Functor.fromPUnit X).obj W.right) := inferInstanceAs (AlgebraicGeometry.IsNormal X)
+  have : AlgebraicGeometry.IsNormal ((𝟭 Scheme).obj W.left) := AlgebraicGeometry.isNormal_of_etale W.hom
   have : AlgebraicGeometry.IsNormal W.left :=
     inferInstanceAs (AlgebraicGeometry.IsNormal ((𝟭 Scheme).obj W.left))
   have hzero : genericFibreDivisorSections.{u, v} W
@@ -142,12 +142,12 @@ theorem equalizerSieve_divisorPresheafMap_mem (W : X.Etale)
     Presheaf.equalizerSieve
       (genericFibreDivisorPresheafMap.{u, v} (U := W) (X := X) s) 0 ∈
         X.smallEtaleTopology W :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
   by
   have : Presheaf.IsLocallyInjective X.smallEtaleTopology
       (closedPointDivisorSheaf.fromPresheafCoproduct.{u, v} X) :=
-    Sheaf.isLocallyInjective_sigmaPresheafComparison (closedPointSkyscraper.{u, v} X)
+    CategoryTheory.Sheaf.isLocallyInjective_sigmaPresheafComparison (closedPointSkyscraper.{u, v} X)
   refine Presheaf.equalizerSieve_mem X.smallEtaleTopology
     (closedPointDivisorSheaf.fromPresheafCoproduct.{u, v} X) _ 0 ?_
   refine Eq.trans ?_ (map_zero _).symm
@@ -165,7 +165,7 @@ theorem imageSieve_comparison_mem_of_isIntegral (W : X.Etale)
     Presheaf.imageSieve
       (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X)).hom s ∈
         X.smallEtaleTopology W := by
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   have : IsLocallyNoetherian W.left := isLocallyNoetherian_of_etale_over_isCurve fX W
   have : NoetherianSpace W.left := noetherianSpace_of_etale_over_isCurve fX W
   refine X.smallEtaleTopology.transitive
@@ -201,7 +201,7 @@ theorem imageSieve_comparison_mem (U : X.Etale)
     Presheaf.imageSieve
       (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X)).hom s ∈
         X.smallEtaleTopology U := by
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   refine X.smallEtaleTopology.transitive
     ((isIntegralCompactEtale X).ι.is_cover_of_isCoverDense X.smallEtaleTopology U) _ ?_
   rintro V f ⟨⟨Z, lift, map, fac⟩⟩
@@ -272,7 +272,7 @@ theorem exact_fundamentalSequence :
     (ShortComplex.mk (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X))
       (closedPointDivisorMap.{u, v} fX)
       (comparison_comp_closedPointDivisorMap.{u, v} fX)).Exact :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   rw [ShortComplex.exact_iff_epi_kernel_lift]
   have := isLocallySurjective_kernelLift.{u, v} fX

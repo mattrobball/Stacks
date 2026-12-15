@@ -22,15 +22,17 @@ reads these facts off in the spelling of the category `AlgebraicSpaces B S hS`.
   from a summand.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type u} {X : ι → AlgebraicSpaces B S hS} {Z : AlgebraicSpaces B S hS}
   {j : ∀ i, X i ⟶ Z}
   (hc : IsColimit (Cofan.mk ((algebraicSpacesToSheaf B S hS).obj Z)
@@ -60,3 +62,4 @@ theorem exists_pointsMap_cofanInj_eq_of_isColimit (x : points B S hS Z.obj) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

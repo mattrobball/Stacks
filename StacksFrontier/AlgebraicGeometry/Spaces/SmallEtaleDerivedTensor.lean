@@ -47,20 +47,22 @@ forgotten. The bifunctor is stated in the second spelling, so that it composes w
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The total tensor complexes of sheaves of `𝒪_X`-modules on the small étale site exist, read
 at the universe of the site's modules; instance search otherwise reaches them through an
@@ -133,3 +135,4 @@ theorem smallEtaleDerivedPullbackTensorIso_hom_app_model (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -81,15 +81,17 @@ whose intended tensor product is a different one.
 * [Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The presheaf of rings underlying the structure sheaf of the small étale site of an algebraic
@@ -181,3 +183,4 @@ theorem modulesMonoidalPreadditive :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

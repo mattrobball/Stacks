@@ -67,7 +67,7 @@ functions**, not a pointwise statement, so it is supplied as a double `funext` r
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped Stacks.ModuleStalk
 
 universe u

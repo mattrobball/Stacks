@@ -78,9 +78,10 @@ tag.
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -203,18 +204,18 @@ theorem existsUnique_hom_of_representable {X Y : BigFppfOver B S hS} (φ : X ⟶
   have hwX : gX ≫ DX.hom = yoneda.map pX := by simpa using hpbX.w
   have hwY : gY ≫ DY.hom = yoneda.map pY := by simpa using hpbY.w
   -- Stacks 035Q, part (4), applied to the composite `X^ν ⟶ X ⟶ Y`.
-  have hnormal : _root_.AlgebraicGeometry.IsNormal
+  have hnormal : IsNormal
       (Scheme.normalizationScheme ((BigFppfOver.toScheme B S hS).obj X) hX) :=
     Scheme.isNormal_normalizationScheme _ hX
   have hgen : ∀ η : genericPoints
       (Scheme.normalizationScheme ((BigFppfOver.toScheme B S hS).obj X) hX),
-      (((BigFppfOver.toScheme B S hS).obj X).normalization hX ≫
+      ((AlgebraicGeometry.Scheme.normalization ((BigFppfOver.toScheme B S hS).obj X) hX) ≫
           (BigFppfOver.toScheme B S hS).map φ) η.val ∈
         genericPoints ((BigFppfOver.toScheme B S hS).obj Y) :=
     fun η => hφ ⟨_, Scheme.normalization_mem_genericPoints
       ((BigFppfOver.toScheme B S hS).obj X) hX η.property⟩
   obtain ⟨σ, hσ, hσu⟩ := Scheme.existsUnique_lift_normalization hY
-    (((BigFppfOver.toScheme B S hS).obj X).normalization hX ≫
+    ((AlgebraicGeometry.Scheme.normalization ((BigFppfOver.toScheme B S hS).obj X) hX) ≫
       (BigFppfOver.toScheme B S hS).map φ) hgen
   -- Transport `σ` to the two normalized charts and lift it into the site.
   have hμp : (eX.hom ≫ σ ≫ eY.inv) ≫ (BigFppfOver.toScheme B S hS).map pY =
@@ -242,8 +243,8 @@ theorem existsUnique_hom_of_representable {X Y : BigFppfOver B S hS} (φ : X ⟶
       simp only [Category.assoc, IsIso.inv_hom_id_assoc]
       rw [hh]
     have hσ' : (eX.inv ≫ (BigFppfOver.toScheme B S hS).map m' ≫ eY.hom) ≫
-        ((BigFppfOver.toScheme B S hS).obj Y).normalization hY =
-          ((BigFppfOver.toScheme B S hS).obj X).normalization hX ≫
+        (AlgebraicGeometry.Scheme.normalization ((BigFppfOver.toScheme B S hS).obj Y) hY) =
+          (AlgebraicGeometry.Scheme.normalization ((BigFppfOver.toScheme B S hS).obj X) hX) ≫
             (BigFppfOver.toScheme B S hS).map φ := by
       simp only [Category.assoc]
       rw [← hpY, ← Functor.map_comp, hm'p, Functor.map_comp, hpX]
@@ -259,3 +260,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -94,12 +94,13 @@ canonical localisations.
 * [The Stacks Project, Lemma 15.66.6 (0654)](https://stacks.math.columbia.edu/tag/0654)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -152,7 +153,7 @@ private theorem hasFlatRepresentative_single_of_0DJF
     intro N i hi
     have := quasiIso_tensorRight_map (projResComplex_kFlat R N).1 q
     exact (homologyIsoOfQuasiIso
-      ((tensorRight (FaithfullyFlat.projResComplex N)).map q) i).isZero_iff.mpr (h N i hi)
+      ((MonoidalCategory.tensorRight (FaithfullyFlat.projResComplex N)).map q) i).isZero_iff.mpr (h N i hi)
   have hcan := (hasTorAmplitude_of_iso (comparison := canonicalTensorComparison R)
       (isLeftDerived := canonicalTensorIsLeftDerived R) (asIso (DerivedCategory.Q.map q)) a b).mp
     ((hasTorAmplitude_iff_hasTorAmplitude0DJF (canonicalTensorComparison R)
@@ -422,7 +423,7 @@ theorem hasTorAmplitudeCanonical_atPrime_of_hasTorAmplitudeAt
 
 /-- The commuting square of structure maps at a point of a compatible pair of affine opens: the
 stalk map of `f` after the germ map of the base is the germ map of the source after `f.appLE`. -/
-private theorem stalk_tower_eq {X S : Scheme.{u}} (f : X ⟶ S) {x : X}
+private theorem stalk_tower_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X}
     (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (hxU : x ∈ U) :
     let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     let _ : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
@@ -447,8 +448,8 @@ private theorem stalk_tower_eq {X S : Scheme.{u}} (f : X ⟶ S) {x : X}
     RingHom.algebraMap_toAlgebra _
   have hsq : f.appLE V U hUV ≫ X.presheaf.germ U x hxU
       = S.presheaf.germ V (f.base x) (hUV hxU) ≫ f.stalkMap x := by
-    simp only [Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res,
-      ← Scheme.Hom.germ_stalkMap f V x (hUV hxU)]
+    simp only [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res,
+      ← AlgebraicGeometry.Scheme.Hom.germ_stalkMap f V x (hUV hxU)]
   ext s
   simp only [RingHom.coe_comp, Function.comp_apply, halgR, halgM, halgRM, halgAB]
   exact (ConcreteCategory.congr_hom hsq s).symm
@@ -471,8 +472,8 @@ Stacks 0654 across ring isomorphisms. It is the chart-level hypothesis of
 is what carries the implication (1) ⟹ (2) of Stacks 069C; the weaker
 `hasFiniteTorDimensionCanonical_stalk` below, which drops the interval, is enough only for
 (1) ⟹ (3). -/
-theorem exists_hasTorAmplitudeCanonical_stalk_of_affineOpen {X S : Scheme.{u}} (f : X ⟶ S)
-    [Perfect f] (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+theorem exists_hasTorAmplitudeCanonical_stalk_of_affineOpen {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [Perfect f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     ∃ a b : ℤ, ∀ y : X, y ∈ U →
       let _ : Algebra (S.presheaf.stalk (f.base y)) (X.presheaf.stalk y) :=
@@ -512,7 +513,7 @@ This is the implication (1) ⟹ (3) of Stacks 069C. Perfectness is used through
 `AlgebraicGeometry.Perfect.exists_hasTorAmplitudeCanonical_stalk_of_affineOpen`, which gives one
 interval bounding the Tor amplitude at every point of an affine chart around `x`; only the
 existence of some interval at `x` is kept here. -/
-theorem hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u}} (f : X ⟶ S) [Perfect f] (x : X) :
+theorem hasFiniteTorDimensionCanonical_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Perfect f] (x : X) :
     let _ : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     HasFiniteTorDimensionCanonical (S.presheaf.stalk (f.base x))
@@ -533,8 +534,8 @@ end Perfect
 /-- The stalk condition at the point of an affine chart `U ≤ f ⁻¹ᵁ V` corresponding to a prime
 `y` of `Γ(X, U)` gives finite Tor dimension of the localisation at `y` over the localisation at
 the prime of `Γ(S, V)` under it. -/
-private theorem hasFiniteTorDimensionCanonical_localization_of_stalk {X S : Scheme.{u}}
-    (f : X ⟶ S) (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+private theorem hasFiniteTorDimensionCanonical_localization_of_stalk {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) (y : PrimeSpectrum Γ(X, U))
     (hstalk :
       let _ : Algebra (S.presheaf.stalk (f.base (hU.fromSpec.base y)))
@@ -596,7 +597,7 @@ localisations `B_q` have finite Tor dimension over `A_{q ∩ A}` has finite Tor 
 `RingHom.hasFiniteTorDimensionRingHom_of_forall_localizationAtPrime`. What is proved here is the
 geometric half: the affine-local reduction of perfectness, and the identification of the stalks
 with the localisations that core is stated at. -/
-theorem perfect_of_forall_hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u}} (f : X ⟶ S)
+theorem perfect_of_forall_hasFiniteTorDimensionCanonical_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [PseudoCoherent f]
     (hstalk : ∀ x : X,
       let _ : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
@@ -608,7 +609,7 @@ theorem perfect_of_forall_hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u}
   refine { perfect_appLE := ?_ }
   intro U hU V hV hUV
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
-  have hpc : (f.appLE V U hUV).hom.PseudoCoherent :=
+  have hpc : (RingHom.PseudoCoherent (f.appLE V U hUV).hom) :=
     PseudoCoherent.pseudoCoherent_appLE f hV hU hUV
   have htor : HasFiniteTorDimensionRingHom (f.appLE V U hUV).hom :=
     RingHom.hasFiniteTorDimensionRingHom_of_forall_localizationAtPrime (f.appLE V U hUV).hom hpc
@@ -629,7 +630,7 @@ source's argument — a pseudo-coherent ring map `A → B` all of whose localisa
 finite Tor dimension over `A_{q ∩ A}` has finite Tor dimension — which is
 `RingHom.hasFiniteTorDimensionRingHom_of_forall_localizationAtPrime`, proved from a finite
 polynomial presentation together with Stacks 068X and 068W as the source does. -/
-theorem perfect_iff_forall_hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u}} (f : X ⟶ S)
+theorem perfect_iff_forall_hasFiniteTorDimensionCanonical_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [PseudoCoherent f] :
     Perfect f ↔
       ∀ x : X,
@@ -644,3 +645,4 @@ theorem perfect_iff_forall_hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

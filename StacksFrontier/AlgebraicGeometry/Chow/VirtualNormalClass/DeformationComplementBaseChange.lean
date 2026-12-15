@@ -66,13 +66,13 @@ section Chart
 variable {U U' : Scheme.{u}} (h : U' ⟶ U) (J : U.IdealSheafData)
 
 /-- The morphism `D(h⁻¹ℐ) ⟶ D(ℐ) ×_U U'`. -/
-abbrev baseChangeLift : deformationSpace (J.comap h) ⟶ pullback (deformationSpaceToBase J) h :=
+abbrev baseChangeLift : deformationSpace (J.comap h) ⟶ Limits.pullback (deformationSpaceToBase J) h :=
   pullback.lift (deformationBaseChangeMap h J) (deformationSpaceToBase (J.comap h))
     (deformationBaseChangeMap_toBase h J)
 
 /-- The affine open `(D(t⁻¹) ∩ π⁻¹W) ×_W W'` of `D(ℐ) ×_U U'`. -/
 abbrev complementChart (W : U.affineOpens) (W' : U'.affineOpens) :
-    (pullback (deformationSpaceToBase J) h).Opens :=
+    (Limits.pullback (deformationSpaceToBase J) h).Opens :=
   pullback.fst _ h ⁻¹ᵁ (deformationSpace J).basicOpen (paramChartOf J W.val) ⊓
     pullback.snd _ h ⁻¹ᵁ W'.val
 
@@ -241,7 +241,7 @@ theorem injective_appLE_complementChart
     rw [← hθC a, RingEquiv.symm_apply_apply]
   have hx : IsUnit (fst.hom (θ.symm (LaurentPolynomial.T 1))) :=
     ((LaurentPolynomial.isUnit_T 1).map θ.symm.toRingHom).map fst.hom
-  let ψ : Γ(deformationSpace (J.comap h), B') →+* Γ(pullback (deformationSpaceToBase J) h,
+  let ψ : Γ(deformationSpace (J.comap h), B') →+* Γ(Limits.pullback (deformationSpaceToBase J) h,
       complementChart h J W W') :=
     (LaurentPolynomial.eval₂ snd.hom hx.unit).comp θ'.toRingHom
   have hTT : θ' ((φ.appLE B B' hφB).hom (θ.symm (LaurentPolynomial.T 1))) =
@@ -339,7 +339,7 @@ theorem isIso_baseChangeLift_restrict_complementChart (W : U.affineOpens) (W' : 
     rfl
 
 /-- The open `(D(ℐ) ∖ Z(t⁻¹)) ×_U U'` of `D(ℐ) ×_U U'`. -/
-abbrev complementPullbackOpen : (pullback (deformationSpaceToBase J) h).Opens :=
+abbrev complementPullbackOpen : (Limits.pullback (deformationSpaceToBase J) h).Opens :=
   pullback.fst _ h ⁻¹ᵁ complementOpen J
 
 /-- Each chart `complementChart h J W W'` is contained in `complementPullbackOpen h J`. -/
@@ -361,7 +361,7 @@ theorem iSup_complementChart :
   obtain ⟨W, hW⟩ := Stacks.Divisors.exists_affineOpens_mem
     (deformationSpaceToBase J (pullback.fst _ h z'))
   have hz : h (pullback.snd _ h z') ∈ W.val := by
-    have := congrArg (fun q : pullback (deformationSpaceToBase J) h ⟶ U => q z')
+    have := congrArg (fun q : Limits.pullback (deformationSpaceToBase J) h ⟶ U => q z')
       (pullback.condition (f := deformationSpaceToBase J) (g := h))
     simp only [Scheme.Hom.comp_apply] at this
     rwa [← this]
@@ -417,7 +417,7 @@ theorem isIso_lift_resLE
   let f := pullback.lift φ π' hφ
   let ε := pullback.lift (φ.resLE U U' hUU.ge) (U'.ι ≫ π')
     (resLE_comp_comp π π' h φ hφ U U' hUU).symm
-  let κ : pullback (U.ι ≫ π) h ⟶ pullback π h :=
+  let κ : Limits.pullback (U.ι ≫ π) h ⟶ Limits.pullback π h :=
     (pullbackRightPullbackFstIso π h U.ι).inv ≫ pullback.snd U.ι (pullback.fst π h)
   have : IsOpenImmersion κ := by
     unfold κ

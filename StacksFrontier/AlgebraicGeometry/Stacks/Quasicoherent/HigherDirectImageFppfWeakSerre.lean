@@ -183,9 +183,10 @@ off a spectral sequence of modules. No vanishing or boundedness in `i` is used.
 * [Stacks Project, Tag 0770](https://stacks.math.columbia.edu/tag/0770)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -212,8 +213,8 @@ abbrev fppfModulePullback {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 
     fppfModules B S hS 𝒴 ⥤ fppfModules B S hS 𝒳 :=
   modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl
 
 /-- The associated fppf site of an algebraic stack over `S` admits sheafification of abelian
 sheaves at section universe `u + 1`: the underlying category of the stack lies in `Type (u + 1)`
@@ -254,8 +255,8 @@ abbrev fppfHigherDirectImage {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : �
   letI := wEqualsLocallyBijective_fppfAssociatedTopology B S hS 𝒴
   moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl i
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl i
 
 attribute [local instance]
   hasSheafify_fppfAssociatedTopology wEqualsLocallyBijective_fppfAssociatedTopology
@@ -373,7 +374,7 @@ abbrev HasFppfCechPresentation {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 
     ∀ (F : fppfModules B S hS 𝒳) (i : ℕ),
       ∃ (E : CohomologicalSpectralSequence (fppfModules B S hS 𝒴) 2)
         (H : ℤ → fppfModules B S hS 𝒴),
-        SpectralSequence.AbutsTo E H ∧
+        CategoryTheory.SpectralSequence.AbutsTo E H ∧
         (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q))) ∧
         (∀ p q : ℕ, Nonempty ((E.page 2 le_rfl).X ((p : ℤ), (q : ℤ)) ≅
           (fppfHigherDirectImage B S hS (fg p) q).obj
@@ -398,7 +399,7 @@ Clause (2) is what puts `(v j)^* F` in `M_{𝒳' j}`, which is the input the con
 isomorphisms, to transport along the base-change isomorphism; and clause (3) is the descent
 itself. -/
 theorem higherDirectImagesMapInto_of_smoothAffineCover (M : ModuleRule.{u, w} B S hS)
-    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (M 𝒳).IsWeakSerreClass)
+    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒳)))
     (hSmooth : IsSmoothPullbackStable B S hS M) (hLocal : IsSmoothLocal B S hS M)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     {J : Type (u + 1)} {𝒰 : J → AlgebraicStacks.{u, w} B S hS} (u : ∀ j, 𝒰 j ⟶ 𝒴)
@@ -433,7 +434,7 @@ Clause (2) puts each `(g p)^* F` in `M_{𝒱 p}` because `g p` is smooth; clause
 clause (1) and **Stacks 0132** part (4) carry that to the abutment. The spectral sequence is
 read on its second page, which is where **Stacks 072G** identifies its terms. -/
 theorem higherDirectImagesMapInto_of_abutsTo (M : ModuleRule.{u, w} B S hS)
-    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (M 𝒳).IsWeakSerreClass)
+    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒳)))
     (hSmooth : IsSmoothPullbackStable B S hS M)
     (hAffine : AffineHigherDirectImagesMapInto B S hS M)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
@@ -442,7 +443,7 @@ theorem higherDirectImagesMapInto_of_abutsTo (M : ModuleRule.{u, w} B S hS)
     (h𝒱 : ∀ n, IsAffineRepresentable B S hS (𝒱 n)) (hg : ∀ n, IsSmooth B S hS (g n))
     (i : ℕ) (F : fppfModules B S hS 𝒳) (hF : M 𝒳 F)
     {E : CohomologicalSpectralSequence (fppfModules B S hS 𝒴) 2}
-    {H : ℤ → fppfModules B S hS 𝒴} (hE : SpectralSequence.AbutsTo E H)
+    {H : ℤ → fppfModules B S hS 𝒴} (hE : CategoryTheory.SpectralSequence.AbutsTo E H)
     (hzero : ∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 le_rfl).X (p, q)))
     (hpage : ∀ p q : ℕ, (E.page 2 le_rfl).X ((p : ℤ), (q : ℤ)) ≅
       (fppfHigherDirectImage B S hS (fg p) q).obj
@@ -484,7 +485,7 @@ isomorphisms of **Stacks 075H** and the Čech spectral sequence of **Stacks 072G
   prerequisites, the base-change isomorphisms of Stacks 075H and the fppf relative Cech
   pushforward spectral sequence of Stacks 072G part (2)(b)"]
 theorem higherDirectImage_mem_of_quasiCompact_quasiSeparated (M : ModuleRule.{u, w} B S hS)
-    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (M 𝒳).IsWeakSerreClass)
+    (hSerre : ∀ 𝒳 : AlgebraicStacks.{u, w} B S hS, (CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒳)))
     (hSmooth : IsSmoothPullbackStable B S hS M) (hLocal : IsSmoothLocal B S hS M)
     (hAffine : AffineHigherDirectImagesMapInto B S hS M)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
@@ -510,3 +511,4 @@ theorem higherDirectImage_mem_of_quasiCompact_quasiSeparated (M : ModuleRule.{u,
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

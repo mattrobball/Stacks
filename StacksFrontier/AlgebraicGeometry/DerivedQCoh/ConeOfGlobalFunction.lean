@@ -77,7 +77,7 @@ the module universe pinned to the scheme's. -/
 @[instance_reducible]
 local instance globalSectionsLinear :
     CategoryTheory.Linear ↥Γ(X, ⊤) (SheafOfModules.{u} X.ringCatSheaf) :=
-  Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
+  AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} X Γ(X, ⊤) (RingHom.id _)
 
 variable {X}
 
@@ -91,7 +91,7 @@ theorem sq_smul_id_eq_zero_of_cone_globalSection (r : Γ(X, ⊤))
     {E Z : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)} (g : E ⟶ Z)
     (h : Z ⟶ E⟦(1 : ℤ)⟧) (hT : Triangle.mk (r • 𝟙 E) g h ∈ distTriang _) :
     r ^ 2 • 𝟙 Z = 0 :=
-  sq_smul_id_eq_zero_of_cone_smul_id r g h hT
+  CategoryTheory.Pretriangulated.sq_smul_id_eq_zero_of_cone_smul_id r g h hT
 
 /-- **The tower of cones of multiplications by global functions.** If `E (i + 1)` is a cone of
 `a i • 𝟙 (E i)` for every `i < s`, then for every `j < s` a power of `a j` annihilates `E s`.
@@ -106,7 +106,7 @@ theorem exists_pow_smul_id_eq_zero_of_coneTower_globalSections {s : ℕ} (a : �
     (tri : ∀ i, i < s → ∃ (u : E i ⟶ E (i + 1)) (v : E (i + 1) ⟶ (E i)⟦(1 : ℤ)⟧),
       Triangle.mk (a i • 𝟙 (E i)) u v ∈ distTriang _)
     {j : ℕ} (hj : j < s) : ∃ k : ℕ, a j ^ k • 𝟙 (E s) = 0 :=
-  exists_pow_smul_id_eq_zero_of_coneTower a E tri hj
+  CategoryTheory.Pretriangulated.exists_pow_smul_id_eq_zero_of_coneTower a E tri hj
 
 end Stacks.DerivedQCoh
 

@@ -45,15 +45,17 @@ through every covering family. The stalk at this point is the geometric stalk.
 * [Stacks Project, Tag 04K0](https://stacks.math.columbia.edu/tag/04K0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The small étale neighbourhoods of a geometric point of an algebraic space form a cofiltered
@@ -103,16 +105,16 @@ theorem geometricFiber_jointly_surjective
   obtain ⟨-, hEt⟩ := hCover
   let E' := (E.map (SmallEtale.toSchemes B S hS F)).map B.inclusion
   let T := B.inclusion.obj ((SmallEtale.toSchemes B S hS F).obj U)
-  have hEt' : E'.presieve₀ ∈ Scheme.etalePrecoverage T := hEt
-  have hTop : E'.sieve₀ ∈ Scheme.etaleTopology T :=
+  have hEt' : E'.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage T := hEt
+  have hTop : E'.sieve₀ ∈ AlgebraicGeometry.Scheme.etaleTopology T :=
     Precoverage.mem_toGrothendieck_iff.2 (.of _ _ hEt')
   have : IsAlgClosed x.val.carrier := x.property
   have : IsSepClosed x.val.carrier := inferInstance
-  let ψ : Spec (.of x.val.carrier) ⟶ T := (BigFppfOver.toScheme B S hS).map p.val
+  let ψ : AlgebraicGeometry.Spec (.of x.val.carrier) ⟶ T := (BigFppfOver.toScheme B S hS).map p.val
   obtain ⟨Y, g, hg, q, hq⟩ :=
-    (Scheme.geometricFiber x.val.carrier).jointly_surjective E'.sieve₀ hTop ψ
+    (AlgebraicGeometry.Scheme.geometricFiber x.val.carrier).jointly_surjective E'.sieve₀ hTop ψ
   obtain ⟨i, a, hfac⟩ := Sieve.ofArrows.exists hg
-  let qhom : Spec (.of x.val.carrier) ⟶ Y := q
+  let qhom : AlgebraicGeometry.Spec (.of x.val.carrier) ⟶ Y := q
   let q' := qhom ≫ a
   have hq' : q' ≫ E'.f i = ψ := by
     change qhom ≫ (a ≫ E'.f i) = ψ
@@ -137,20 +139,20 @@ an object of the chosen big fppf site. -/
 private abbrev boundedAffineCharts (U : SmallEtale B S hS F) :=
   ObjectProperty.FullSubcategory
     (fun A : (B.inclusion.obj U.obj.left.left).AffineEtale =>
-      B.Contains ((Scheme.AffineEtale.Spec _).obj A).left)
+      B.Contains ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A).left)
 
 /-- A bounded affine étale chart of `U`, read as an object of the big fppf site over `S`. -/
 private noncomputable def affineChartOver (U : SmallEtale B S hS F)
     (A : boundedAffineCharts B S hS F U) : BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
-    (((Scheme.AffineEtale.Spec _).obj A.obj).hom ≫ B.inclusion.map U.obj.left.hom) :
-      (⟨((Scheme.AffineEtale.Spec _).obj A.obj).left, A.property⟩ : B.Schemes) ⟶ B.obj hS)
+    (((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A.obj).hom ≫ B.inclusion.map U.obj.left.hom) :
+      (⟨((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A.obj).left, A.property⟩ : B.Schemes) ⟶ B.obj hS)
 
 /-- The structure morphism of a bounded affine étale chart of `U`, as a morphism of the big
 fppf site over `S`. -/
 private noncomputable def affineChartToBase (U : SmallEtale B S hS F)
     (A : boundedAffineCharts B S hS F U) : affineChartOver B S hS F U A ⟶ U.obj.left :=
-  Over.homMk (ObjectProperty.homMk ((Scheme.AffineEtale.Spec _).obj A.obj).hom) (by
+  Over.homMk (ObjectProperty.homMk ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A.obj).hom) (by
     apply ObjectProperty.hom_ext
     rfl)
 
@@ -161,19 +163,19 @@ private noncomputable def affineChartsToSmallEtale (U : SmallEtale B S hS F) :
   obj A := ⟨CostructuredArrow.mk
     (yoneda.map (affineChartToBase B S hS F U A) ≫ U.obj.hom),
     etale_comp_of_scheme B S hS _ _
-      ((Scheme.AffineEtale.Spec _).obj A.obj).prop U.property⟩
+      ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A.obj).prop U.property⟩
   map {A A'} f := by
     let m : affineChartOver B S hS F U A ⟶ affineChartOver B S hS F U A' :=
-      Over.homMk (ObjectProperty.homMk ((Scheme.AffineEtale.Spec _).map f.hom).left)
+      Over.homMk (ObjectProperty.homMk ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map f.hom).left)
         (by
           apply ObjectProperty.hom_ext
           exact (Category.assoc _ _ _).symm.trans
             (congrArg (· ≫ B.inclusion.map U.obj.left.hom)
-              ((Scheme.AffineEtale.Spec _).map f.hom).w))
+              ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map f.hom).w))
     have hm : m ≫ affineChartToBase B S hS F U A' = affineChartToBase B S hS F U A := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact ((Scheme.AffineEtale.Spec _).map f.hom).w
+      exact ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map f.hom).w
     refine ObjectProperty.homMk (CostructuredArrow.homMk m ?_)
     change yoneda.map m ≫ (yoneda.map (affineChartToBase B S hS F U A') ≫ U.obj.hom) =
       yoneda.map (affineChartToBase B S hS F U A) ≫ U.obj.hom
@@ -186,17 +188,17 @@ private noncomputable def affineChartsToSmallEtale (U : SmallEtale B S hS F) :
     apply CostructuredArrow.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change ((Scheme.AffineEtale.Spec _).map (𝟙 A.obj)).left = 𝟙 _
-    exact congrArg (fun k => k.left) ((Scheme.AffineEtale.Spec _).map_id A.obj)
+    change ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map (𝟙 A.obj)).left = 𝟙 _
+    exact congrArg (fun k => k.left) ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map_id A.obj)
   map_comp f g := by
     apply ObjectProperty.hom_ext
     apply CostructuredArrow.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change ((Scheme.AffineEtale.Spec _).map (f.hom ≫ g.hom)).left =
-      ((Scheme.AffineEtale.Spec _).map f.hom).left ≫
-        ((Scheme.AffineEtale.Spec _).map g.hom).left
-    exact congrArg (fun k => k.left) ((Scheme.AffineEtale.Spec _).map_comp f.hom g.hom)
+    change ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map (f.hom ≫ g.hom)).left =
+      ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map f.hom).left ≫
+        ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map g.hom).left
+    exact congrArg (fun k => k.left) ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).map_comp f.hom g.hom)
 
 /-- Every refinement `W ⟶ U` of small étale neighbourhoods of a geometric point is itself
 refined by a bounded affine étale chart of `U` carrying a lift of the point. -/
@@ -209,11 +211,11 @@ private theorem exists_affine_refinement (x : GeometricPoint B S hS F)
       (geometricFiber B S hS F x).map g a = ⟨W.point, W.point_comp⟩ := by
   let T := BigFppfOver.toScheme B S hS
   let fw := (SmallEtale.toOver B S hS F).map f.hom
-  let w : Spec (.of x.val.carrier) ⟶ T.obj W.chart.obj.left := T.map W.point
-  have : Etale (T.map fw) :=
+  let w : AlgebraicGeometry.Spec (.of x.val.carrier) ⟶ T.obj W.chart.obj.left := T.map W.point
+  have : AlgebraicGeometry.Etale (T.map fw) :=
     etale_of_comp_etale_chart B S hS W.chart.property U.chart.property
       (CostructuredArrow.w f.hom.hom)
-  obtain ⟨R, j, hj, hrange, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, hj, hrange, -⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (x := w default) (U := ⊤) (by simp)
   have : _root_.AlgebraicGeometry.IsOpenImmersion j := hj
   have hw : Set.range w ⊆ Set.range j := by
@@ -221,8 +223,8 @@ private theorem exists_affine_refinement (x : GeometricPoint B S hS F)
     simpa only [Subsingleton.elim a default] using hrange
   let q := _root_.AlgebraicGeometry.IsOpenImmersion.lift j w hw
   have hq : q ≫ j = w := _root_.AlgebraicGeometry.IsOpenImmersion.lift_fac j w hw
-  let A₀ := Scheme.AffineEtale.mk (j ≫ T.map fw)
-  have hsize : B.Contains (Spec R) :=
+  let A₀ := AlgebraicGeometry.Scheme.AffineEtale.mk (j ≫ T.map fw)
+  have hsize : B.Contains (AlgebraicGeometry.Spec R) :=
     Scheme.size_lt_of_isOpenImmersion j W.chart.obj.left.left.property
   let A : boundedAffineCharts B S hS F U.chart := ⟨A₀, hsize⟩
   let V := affineChartOver B S hS F U.chart A
@@ -263,7 +265,7 @@ theorem initiallySmall_geometricFiber_elements (hF : IsAlgebraicSpace B S hS F)
   have : EssentiallySmall.{u} (boundedAffineCharts B S hS F U.chart) :=
     essentiallySmall_of_fully_faithful
       (ObjectProperty.ι (fun A : (B.inclusion.obj U.chart.obj.left.left).AffineEtale =>
-        B.Contains ((Scheme.AffineEtale.Spec _).obj A).left))
+        B.Contains ((AlgebraicGeometry.Scheme.AffineEtale.Spec _).obj A).left))
   apply initiallySmall_of_essentiallySmall_weakly_initial_objectProperty
     (Functor.Elements.precomp (affineChartsToSmallEtale B S hS F U.chart)
       (geometricFiber B S hS F x)).essImage
@@ -287,7 +289,7 @@ noncomputable def etaleSitePoint (x : GeometricPoint B S hS F)
     (hF : IsAlgebraicSpace B S hS F) : (SmallEtale.topology B S hS F).Point.{u} :=
   have := isCofiltered_geometricFiber_elements B S hS F hF x
   have := initiallySmall_geometricFiber_elements B S hS F hF x
-  GrothendieckTopology.Point.ofPrecoverage (geometricFiber B S hS F x)
+  CategoryTheory.GrothendieckTopology.Point.ofPrecoverage (geometricFiber B S hS F x)
     (fun R hR p => geometricFiber_jointly_surjective B S hS F x R hR p)
 
 /-- The fibre functor of the point of the small étale site determined by a geometric point is
@@ -355,3 +357,4 @@ noncomputable def etaleSitePointStalkIso (x : GeometricPoint B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

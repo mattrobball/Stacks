@@ -42,7 +42,7 @@ lemma mono_map_of_adjunction {C D : Type*} [Category* C] [Category* D] {F : C �
   inferInstance
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Finite k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar]
 
 /-- **`H⁰_c(X_k̄, -)` preserves monomorphisms of sheaves.** -/
@@ -82,21 +82,21 @@ immersion `j : V ⟶ W` with `V` nonempty and a finite type locally constant she
 theorem affineCurveDirectImageCompactSupportZeroInput :
     AffineCurveDirectImageCompactSupportZeroInput.{u} := by
   intro k _ _ W V fW _ _ _ _ _ _ jWb kbar _ _ _ jW _ _ _ Λ _ G hG
-  have : IsIntegral W := IsCurve.toIsVariety.toIsIntegral (k := k) (f := fW)
-  have : IsIntegral V := isIntegral_of_isOpenImmersion jW
+  have : AlgebraicGeometry.IsIntegral W := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := fW)
+  have : AlgebraicGeometry.IsIntegral V := isIntegral_of_isOpenImmersion jW
   have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian fW
-  have : SmoothOfRelativeDimension 1 fW := smoothOfRelativeDimension_one_of_isCurve k fW
+  have : SmoothOfRelativeDimension 1 fW := AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k fW
   have : SmoothOfRelativeDimension 1 (jW ≫ fW) :=
     inferInstanceAs (SmoothOfRelativeDimension (0 + 1) (jW ≫ fW))
-  have : IsCurve k (jW ≫ fW) :=
+  have : AlgebraicGeometry.IsCurve k (jW ≫ fW) :=
     { topologicalKrullDim_eq_one :=
-        topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (jW ≫ fW) }
-  have : IsNormal (Spec (CommRingCat.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  have : IsNormal V := isNormal_of_smooth (jW ≫ fW)
-  have hX : IsGeometricallyUnibranch V := isGeometricallyUnibranch_of_isNormal
-  let x : GeometricPoint V := GeometricPoint.ofPoint V (Classical.arbitrary V)
-  obtain ⟨A, M, -, ⟨e⟩⟩ := trivializedByPointedGaloisCovers hX x Λ G hG
+        AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 (jW ≫ fW) }
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : AlgebraicGeometry.IsNormal V := AlgebraicGeometry.isNormal_of_smooth (jW ≫ fW)
+  have hX : AlgebraicGeometry.IsGeometricallyUnibranch V := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
+  let x : AlgebraicGeometry.GeometricPoint V := AlgebraicGeometry.GeometricPoint.ofPoint V (Classical.arbitrary V)
+  obtain ⟨A, M, -, ⟨e⟩⟩ := AlgebraicGeometry.trivializedByPointedGaloisCovers hX x Λ G hG
   let V' : Scheme.{u} := A.obj.left
   let f : V' ⟶ V := A.obj.hom
   have : IsFinite f := A.obj.prop.1
@@ -104,12 +104,12 @@ theorem affineCurveDirectImageCompactSupportZeroInput :
   have : ConnectedSpace V' := inferInstanceAs (ConnectedSpace A.obj.left)
   have : Nonempty V' := ConnectedSpace.toNonempty
   let e' := etaleModuleInverseImageIsoConstantOfOverPullback
-    ((PointedGaloisCover.toEtale x).obj A) Λ G M e
+    ((AlgebraicGeometry.PointedGaloisCover.toEtale x).obj A) Λ G M e
   have hjU : (jW ≫ jWb.immersion) ≫ jWb.toBase = jW ≫ fW := by
-    rw [Category.assoc, CompactificationOf.immersion_toBase]
-  obtain ⟨C⟩ := nonempty_coverCompactification k (jW ≫ fW) jWb.toBase (jW ≫ jWb.immersion) hjU f
+    rw [Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_toBase]
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k (jW ≫ fW) jWb.toBase (jW ≫ jWb.immersion) hjU f
   have : IsIntegralHom C.fb := inferInstance
-  let W' : Scheme.{u} := pullback C.fb jWb.immersion
+  let W' : Scheme.{u} := Limits.pullback C.fb jWb.immersion
   let ι' : W' ⟶ C.Vb := pullback.fst C.fb jWb.immersion
   let g : W' ⟶ W := pullback.snd C.fb jWb.immersion
   let jW' : V' ⟶ W' := pullback.lift C.j (f ≫ jW) (by rw [C.w, Category.assoc])
@@ -118,13 +118,13 @@ theorem affineCurveDirectImageCompactSupportZeroInput :
   have : IsOpenImmersion (jW' ≫ ι') := by rw [hjι]; infer_instance
   have : IsOpenImmersion jW' := IsOpenImmersion.of_comp jW' ι'
   have : Nonempty W' := ⟨jW'.base (Classical.arbitrary V')⟩
-  have : IsIntegral W' := isIntegral_of_isOpenImmersion ι'
-  have : IsNormal W' := isNormal_of_smooth (ι' ≫ C.q)
+  have : AlgebraicGeometry.IsIntegral W' := isIntegral_of_isOpenImmersion ι'
+  have : AlgebraicGeometry.IsNormal W' := AlgebraicGeometry.isNormal_of_smooth (ι' ≫ C.q)
   have : IsAffine W' := isAffine_of_isAffineHom g
   have hι'q : ι' ≫ C.q = g ≫ fW := by
     rw [← C.hq, ← Category.assoc, pullback.condition, Category.assoc,
-      CompactificationOf.immersion_toBase]
-  let cW' : CompactificationOf (Over.mk (g ≫ fW)) :=
+      AlgebraicGeometry.CompactificationOf.immersion_toBase]
+  let cW' : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ fW)) :=
     ⟨StructuredArrow.mk (Y := Over.mk C.q)
         (Over.homMk (U := Over.mk (g ≫ fW)) (V := Over.mk C.q) ι' hι'q),
       ⟨inferInstanceAs (IsOpenImmersion ι'), C.isProper⟩⟩

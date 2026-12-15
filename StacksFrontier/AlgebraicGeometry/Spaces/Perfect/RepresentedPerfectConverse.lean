@@ -45,6 +45,7 @@ converse for `E` with quasi-coherent cohomology.
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive'
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -64,23 +65,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tor amplitude descends along an étale morphism of schemes -/
 
 section TorDescent
 
-open RingedSpace Stacks.Cohomology.TorAmplitude StrictlyPerfect
+open _root_.AlgebraicGeometry.RingedSpace Stacks.Cohomology.TorAmplitude StrictlyPerfect
 
 attribute [local instance] Stacks.Cohomology.TorAmplitude.hasDerivedCategoryModules
 
 /-- Tor amplitude is invariant under isomorphism in the derived category. -/
-theorem hasTorAmplitude_of_iso' {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u} X)]
+theorem hasTorAmplitude_of_iso' {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u} X)]
     {E E' : DerivedCategory (OXMod.{u} X)} (e : E ≅ E') {a b : ℤ}
     (h : HasTorAmplitude X E a b) : HasTorAmplitude X E' a b := fun F i hi =>
   (h F i hi).of_iso ((DerivedCategory.homologyFunctor (OXMod.{u} X) i).mapIso
@@ -91,21 +93,21 @@ attribute [local instance 2000] HasDerivedCategory.standard
 
 /-- The image of an open of the source of an étale morphism of schemes, an open of the
 target. -/
-def etaleImageOpens {X Y : Scheme.{u}} (f : Y ⟶ X) [Flat f] [LocallyOfFinitePresentation f]
+def etaleImageOpens {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (V : Y.Opens) : X.Opens :=
   ⟨f.base '' (V : Set Y), f.isOpenMap _ V.isOpen⟩
 
 /-- A Tor-amplitude interval on an open of the source of an étale morphism of schemes descends
 to its image: if `f : Y ⟶ X` is étale and `(Lf^*E)|_V` has Tor amplitude in `[a, b]` for an
 open `V` of `Y`, then `E|_{f(V)}` has Tor amplitude in `[a, b]`. -/
-theorem hasTorAmplitude_image_of_etale {X Y : Scheme.{u}} (f : Y ⟶ X) [Flat f]
-    [LocallyOfFinitePresentation f]
+theorem hasTorAmplitude_image_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory (OXMod.{u} X.toRingedSpace)) (V : Y.Opens) (a b : ℤ)
     (h : HasTorAmplitude (Y.toRingedSpace.restrict V.isOpenEmbedding)
-      ((derivedRestrictModules Y.toRingedSpace V).obj
+      ((RingedSpace.derivedRestrictModules Y.toRingedSpace V).obj
         ((derivedPullback f.toLRSHom.toShHom).obj E)) a b) :
     HasTorAmplitude (X.toRingedSpace.restrict (etaleImageOpens f V).isOpenEmbedding)
-      ((derivedRestrictModules X.toRingedSpace (etaleImageOpens f V)).obj E) a b := by
+      ((RingedSpace.derivedRestrictModules X.toRingedSpace (etaleImageOpens f V)).obj E) a b := by
   set W := etaleImageOpens f V
   have hVU : V ≤ f ⁻¹ᵁ W := fun z hz => ⟨z, hz, rfl⟩
   have hsurj : Function.Surjective (f.resLE W V hVU).base := by
@@ -115,7 +117,7 @@ theorem hasTorAmplitude_image_of_etale {X Y : Scheme.{u}} (f : Y ⟶ X) [Flat f]
   refine (Stacks.Cohomology.TorAmplitude.FlatDescent.hasTorAmplitude_derivedPullback_iff
     (f.resLE W V hVU).toLRSHom hsurj
     (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _) _ a b).2 ?_
-  exact hasTorAmplitude_of_iso' (derivedPullbackRestrictIso f.toLRSHom.toShHom
+  exact hasTorAmplitude_of_iso' (RingedSpace.derivedPullbackRestrictIso f.toLRSHom.toShHom
       (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom f) W V
       (f.resLE W V hVU).toLRSHom.toShHom
       (Stacks.Cohomology.PseudoCoherence.FlatDescent.isFlat_toShHom _)
@@ -133,7 +135,7 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
   smallEtaleRingedSite_wEqualsLocallyBijective RingedSite.sliceHasSheafify
   RingedSite.sliceWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The comparison of Stacks 04M0 at a chart carries the structure sheaf of the slice to the
 structure sheaf of the chart. -/
@@ -197,7 +199,7 @@ theorem exists_chart_strictlyPerfect_model_of_slice
     SheafOfModules.isStrictlyPerfect_map F
       (chartModuleSliceReindexUnitRingStructureIso B S hS X V) hP, ⟨?_⟩⟩
   exact (F.mapDerivedCategoryFactors.app P).symm ≪≫ F.mapDerivedCategory.mapIso α ≪≫
-    ((Functor.mapDerivedCategoryComp oV F).app E).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp oV F).app E).symm ≪≫
       (asIso (NatTrans.mapDerivedCategory ι.hom)).app E
 
 /-- A perfect object has strictly perfect models on charts through every point: let `E` be a
@@ -237,7 +239,7 @@ end ChartModel
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -271,7 +273,7 @@ theorem exists_etale_isPerfect_derivedPullback
     (h : (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).IsPerfect
       ((representedDerivedAssociatedModule B S hS U).obj E₀))
     (x : (BigFppfOver.toScheme B S hS).obj U) :
-    ∃ (V : BigFppfOver B S hS) (g : V ⟶ U) (_ : Etale ((BigFppfOver.toScheme B S hS).map g))
+    ∃ (V : BigFppfOver B S hS) (g : V ⟶ U) (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g))
       (y : (BigFppfOver.toScheme B S hS).obj V), (BigFppfOver.toScheme B S hS).map g y = x ∧
         Stacks.Cohomology.PerfectComplexes.IsPerfect
           (X := ((BigFppfOver.toScheme B S hS).obj V).toRingedSpace)
@@ -288,9 +290,9 @@ theorem exists_etale_isPerfect_derivedPullback
     ObjectProperty.hom_ext _ hVg
   have hφ : IsEtale B S hS (representedSpaceMap B S hS g).hom :=
     hch ▸ isEtale_chartToSpace B S hS X V
-  have hg : Etale ((BigFppfOver.toScheme B S hS).map g) :=
+  have hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) :=
     (presheaf_yoneda_map_etale_iff B S hS g).1 (hVg ▸ V.property)
-  have : Flat ((BigFppfOver.toScheme B S hS).map g) := inferInstance
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) := inferInstance
   obtain ⟨eC⟩ := nonempty_etaleModulePullback_mapDerivedCategory_congr B S hS
     (isEtale_chartToSpace B S hS X V) hφ hch ((representedDerivedAssociatedModule B S hS U).obj E₀)
   obtain ⟨P₀, hP₀, ⟨e₁⟩⟩ := exists_isPerfect_representedDerivedAssociatedModule_iso B S hS V' K hK
@@ -345,3 +347,5 @@ theorem isPerfect_of_isPerfect_representedDerivedAssociatedModule
 end Represented
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -22,9 +22,10 @@ terms over `𝒪` acts on it through the map of kernels it induces.
   homomorphism of middle terms acts on these images through the induced map of kernels.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -41,14 +42,14 @@ underlying sheaves of sets: the unit section followed by `w` and `ℳ ⊆ 𝒪'`
 theorem eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq (P : AlgebraExtension a M)
     {w w' : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶
       M}
-    (h : ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+    (h : CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets =
-      ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+      CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w' ≫ P.inclSheafSets) :
     w = w' :=
-  hom_ext_ringOneHom (hom_ext_sections fun U p ↦ P.incl_injective (sectionsFunctor_map_congr h U p))
+  CategoryTheory.Sheaf.hom_ext_ringOneHom (CategoryTheory.Sheaf.hom_ext_sections fun U p ↦ P.incl_injective (CategoryTheory.Sheaf.sectionsFunctor_map_congr h U p))
 
 /-- **A homomorphism of middle terms acts on global sections of the kernel through the induced
 map of kernels**: for `h : 𝒪'_P ⟶ 𝒪'_Q` over `𝒪` and a global section `w` of `ℳ`, the image in
@@ -59,15 +60,16 @@ theorem ringOneHom_comp_map_inducedKernelMap_comp_inclSheafSets (P : AlgebraExte
     (hh : h ≫ Q.reduction = P.reduction)
     (w : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶
       M) :
-    ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+    CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           (w ≫ inducedKernelMap P Q h hh) ≫ Q.inclSheafSets =
-      ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
-        (moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
+      CategoryTheory.Sheaf.ringOneHom ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)).map
           w ≫ P.inclSheafSets ≫ (sheafCompose J (forget RingCat.{u})).map
             ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map h) :=
-  hom_ext_sections fun _ _ ↦ (hom_incl P Q h hh _).symm
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ (hom_incl P Q h hh _).symm
 
 end Deformation.AlgebraExtension
 
 end
+end Stacks

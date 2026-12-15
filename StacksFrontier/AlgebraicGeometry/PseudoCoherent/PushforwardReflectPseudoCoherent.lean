@@ -78,20 +78,22 @@ heartbeat budget, while routing through this lemma is free.
 * [Stacks Project, Lemma 20.46.10 (Tag 08CD)](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
   StrictlyPerfect
 
 universe w w' d u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### The induction, under a `HasDerivedCategory` instance for every ringed space -/
 
 /-- The cohomology of `K` is the cohomology of any object `E` of the derived category that `Q K`
 is isomorphic to. -/
-private def homologyIsoOfQObjIso {Z : RingedSpace.{u, u}} [HasDerivedCategory.{w} (OXMod.{u, u} Z)]
+private def homologyIsoOfQObjIso {Z : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{w} (OXMod.{u, u} Z)]
     {E : DerivedCategory (OXMod.{u, u} Z)} (K : CochainComplex (OXMod.{u, u} Z) ℤ)
     (e : DerivedCategory.Q.obj K ≅ E) (j : ℤ) :
     K.homology j ≅ (DerivedCategory.homologyFunctor (OXMod.{u, u} Z) j).obj E :=
@@ -99,7 +101,7 @@ private def homologyIsoOfQObjIso {Z : RingedSpace.{u, u}} [HasDerivedCategory.{w
 
 /-- If `Ri_*E` is `m`-pseudo-coherent, then so is `Ri|_{i⁻¹W *}F` for any `F ≅ E|_{i⁻¹W}`. -/
 private theorem isPseudoCoherentFrom_derivedPushforward_restrict_of_iso
-    {Z X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
+    {Z X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
     [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     [∀ V : Opens X.carrier, HasDerivedCategory.{w} (OXMod.{u, u} (X.restrict V.isOpenEmbedding))]
     [∀ V : Opens Z.carrier, HasDerivedCategory.{w} (OXMod.{u, u} (Z.restrict V.isOpenEmbedding))]
@@ -118,7 +120,7 @@ private theorem isPseudoCoherentFrom_derivedPushforward_restrict_of_iso
 
 section Universal
 
-variable [hd : ∀ Y : RingedSpace.{u, u}, HasDerivedCategory.{w} (OXMod.{u, u} Y)]
+variable [hd : ∀ Y : AlgebraicGeometry.RingedSpace.{u, u}, HasDerivedCategory.{w} (OXMod.{u, u} Y)]
 
 /-- **The hypothesis of Stacks 09VA localizes.** If `i_*𝒪_Z` placed in degree zero is
 `j`-pseudo-coherent on `X` for every `j`, then `(i|_{i⁻¹U})_*𝒪_{Z|i⁻¹U}` placed in degree zero is
@@ -132,7 +134,7 @@ is what the induction of the converse half of Stacks 09VA can carry: the `∀ j`
 it is stable under the localization, whereas pseudo-coherence of a single complex would have to be
 re-established at every step. -/
 public theorem isPseudoCoherentFrom_singleFunctor_pushforwardStructureModule_restrict
-    {Z X : RingedSpace.{u, u}} (i : Z ⟶ X)
+    {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
     (hO : ∀ j : ℤ, IsPseudoCoherentFrom ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj
       (pushforwardStructureModule i)) j)
     (U : Opens X.carrier) (j : ℤ) :
@@ -157,7 +159,7 @@ term of the pushed-forward distinguished triangle, whose first term `Ri_*𝒫` i
 (`AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_Q_pushforward_isStrictlyPerfect`) and whose
 second is `Ri_*B`, so Stacks 08CD(1) makes it `m`-pseudo-coherent; the assumed case of Stacks 09VA
 makes `C` itself `m`-pseudo-coherent, and Stacks 08CD(2) on the original triangle gives `B`. -/
-public theorem isPseudoCoherentFrom_of_cone_reflect {Z X : RingedSpace.{u, u}} (i : Z ⟶ X)
+public theorem isPseudoCoherentFrom_of_cone_reflect {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X)
     (hi : Topology.IsClosedEmbedding i.hom.base)
     (hO : ∀ j : ℤ, IsPseudoCoherentFrom ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj
       (pushforwardStructureModule i)) j)
@@ -174,7 +176,7 @@ public theorem isPseudoCoherentFrom_of_cone_reflect {Z X : RingedSpace.{u, u}} (
   obtain ⟨Cn, g, h₃, hT⟩ := distinguished_cocone_triangle φ
   set T := Triangle.mk φ g h₃ with hTdef
   have hCvanish : ∀ j : ℤ, p ≤ j → IsZero ((DerivedCategory.homologyFunctor _ j).obj Cn) :=
-    fun j hj => isZero_homology_obj₃_of_distinguished p T hT hiso hepi j hj
+    fun j hj => CategoryTheory.isZero_homology_obj₃_of_distinguished p T hT hiso hepi j hj
   have hRiP : IsPseudoCoherentFrom ((derivedPushforwardOXMod i hi).obj
       (DerivedCategory.Q.obj P)) (m + 1) :=
     (isPseudoCoherentFrom_Q_pushforward_isStrictlyPerfect i (m + 1) hO hP).ofIso
@@ -196,7 +198,7 @@ approximation that the same lemma provides at degree `m + k + 1`. The step repla
 `W` and `Z` by `i⁻¹W`, which is why the hypothesis on the derived categories has to hold for every
 ringed space. -/
 public theorem isPseudoCoherentFrom_of_derivedPushforwardOXMod_ind (k : ℕ) :
-    ∀ (Z X : RingedSpace.{u, u}) (i : Z ⟶ X) (hi : Topology.IsClosedEmbedding i.hom.base),
+    ∀ (Z X : AlgebraicGeometry.RingedSpace.{u, u}) (i : Z ⟶ X) (hi : Topology.IsClosedEmbedding i.hom.base),
       (∀ j : ℤ, IsPseudoCoherentFrom ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj
         (pushforwardStructureModule i)) j) →
       ∀ (m : ℤ) (E : DerivedCategory (OXMod.{u, u} Z)),
@@ -244,8 +246,8 @@ public theorem isPseudoCoherentFrom_of_derivedPushforwardOXMod_ind (k : ℕ) :
         (derivedRestrictModules Z ((Opens.map i.hom.base).obj W)).mapIso e
     exact (isPseudoCoherentFrom_of_cone_reflect (restrictHom i W) hi' hO' m (m + (k : ℤ) + 1) hP
       (DerivedCategory.Q.map α)
-      (fun j hj => isIso_homologyFunctor_map_Q_map α j (hα j hj))
-      (epi_homologyFunctor_map_Q_map α (m + (k : ℤ) + 1) hαepi)
+      (fun j hj => CategoryTheory.isIso_homologyFunctor_map_Q_map α j (hα j hj))
+      (CategoryTheory.epi_homologyFunctor_map_Q_map α (m + (k : ℤ) + 1) hαepi)
       (isPseudoCoherentFrom_derivedPushforward_restrict_of_iso i hi m hE W eE')
       (fun C hC hCv => ih _ _ (restrictHom i W) hi' hO' m C hC
         (fun j hj => hCv j (by omega)))).ofIso eE'
@@ -260,7 +262,7 @@ The bound is stated on the cohomology sheaves of `𝒦` rather than on those of 
 `Q 𝒦` of the derived category, so that it mentions no `HasDerivedCategory` instance and needs no
 transport when the instance changes. -/
 public theorem isPseudoCoherentFrom_Q_of_derivedPushforwardOXMod_of_bounded
-    {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) (hi : Topology.IsClosedEmbedding i.hom.base)
+    {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) (hi : Topology.IsClosedEmbedding i.hom.base)
     (hO : ∀ j : ℤ, IsPseudoCoherentFrom ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj
       (pushforwardStructureModule i)) j)
     (m b : ℤ) (K : CochainComplex (OXMod.{u, u} Z) ℤ)
@@ -281,7 +283,7 @@ end Universal
 `DerivedCategory.singleFunctorIsoCompQ` identifies the object `i_*𝒪_Z` placed in degree zero with
 the image under `Q` of the complex `i_*𝒪_Z` placed in degree zero, so
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_Q_transfer` applies to it. -/
-public theorem isPseudoCoherentFrom_singleFunctor_transfer {Y : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_singleFunctor_transfer {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     (inst₁ : HasDerivedCategory.{w} (StrictlyPerfect.OXMod.{u, u} Y))
     (inst₂ : HasDerivedCategory.{w'} (StrictlyPerfect.OXMod.{u, u} Y))
     (M : StrictlyPerfect.OXMod.{u, u} Y) (j : ℤ)
@@ -298,7 +300,7 @@ public theorem isPseudoCoherentFrom_singleFunctor_transfer {Y : RingedSpace.{u, 
 `AlgebraicGeometry.RingedSpace.derivedPushforwardOXModFactors` identifies `Ri_*(Q 𝒦)` with
 `Q(i_*𝒦)` for the degreewise pushforward `i_*𝒦`, so
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_Q_transfer` applies to it. -/
-public theorem isPseudoCoherentFrom_derivedPushforward_Q_transfer {Z X : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_derivedPushforward_Q_transfer {Z X : AlgebraicGeometry.RingedSpace.{u, u}}
     (instZ₁ : HasDerivedCategory.{w} (StrictlyPerfect.OXMod.{u, u} Z))
     (instX₁ : HasDerivedCategory.{w} (StrictlyPerfect.OXMod.{u, u} X))
     (instZ₂ : HasDerivedCategory.{w'} (StrictlyPerfect.OXMod.{u, u} Z))
@@ -332,7 +334,7 @@ the hypothesis on `Ri_*(Q 𝒦)`, and
 stated on the cohomology sheaves of `𝒦`, which mention no derived category and so need no
 transfer. -/
 public theorem isPseudoCoherentFrom_Q_of_derivedPushforwardOXMod_of_bounded'
-    {Z X : RingedSpace.{u, u}} [instZ : HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} Z)]
+    {Z X : AlgebraicGeometry.RingedSpace.{u, u}} [instZ : HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} Z)]
     [instX : HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
     (i : Z ⟶ X) (hi : Topology.IsClosedEmbedding i.hom.base)
     (hO : ∀ j : ℤ, IsPseudoCoherentFrom ((DerivedCategory.singleFunctor
@@ -369,7 +371,7 @@ of `E|_{i⁻¹W}` is bounded above as well, because `i_*` reflects zero objects
 applies to `i|_{i⁻¹W} : Z|_{i⁻¹W} ⟶ X|_W`. -/
 @[stacks 09VA "Ri_*E m-pseudo-coherent implies E m-pseudo-coherent",
   sga "6 III 1.1.1" "sufficiency: Ri_*E ⇒ E"]
-public theorem isPseudoCoherentFrom_of_derivedPushforwardOXMod {Z X : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_of_derivedPushforwardOXMod {Z X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} Z)]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X)]
     [∀ V : Opens X.carrier,
@@ -410,3 +412,4 @@ public theorem isPseudoCoherentFrom_of_derivedPushforwardOXMod {Z X : RingedSpac
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

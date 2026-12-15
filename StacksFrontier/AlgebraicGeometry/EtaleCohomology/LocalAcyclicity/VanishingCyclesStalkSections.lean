@@ -41,10 +41,11 @@ global sections along the identification of the two varieties of vanishing cycle
 * [Stacks Project, Tag 0GJS](https://stacks.math.columbia.edu/tag/0GJS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -156,3 +157,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

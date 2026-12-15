@@ -44,6 +44,7 @@ in the proof of Stacks 09C6.
 * [Stacks Project, Tag 09C6](https://stacks.math.columbia.edu/tag/09C6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
@@ -54,9 +55,10 @@ attribute [local instance] AlgebraicGeometry.ProEtale.constantSheafOverCoefficie
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -81,7 +83,7 @@ def mapHomologicalComplexDiagram (Φ : J ⥤ A ⥤ B) [∀ j, (Φ.obj j).Preserv
 @[simp]
 theorem mapHomologicalComplexDiagram_obj (Φ : J ⥤ A ⥤ B) [∀ j, (Φ.obj j).PreservesZeroMorphisms]
     (N : HomologicalComplex A c) (j : J) :
-    (Φ.mapHomologicalComplexDiagram c N).obj j = ((Φ.obj j).mapHomologicalComplex c).obj N :=
+    ((Functor.mapHomologicalComplexDiagram (Φ := Φ) c N)).obj j = ((Φ.obj j).mapHomologicalComplex c).obj N :=
   rfl
 
 /-- The component in degree `i` of the image of `f : j ⟶ j'` under
@@ -89,7 +91,7 @@ theorem mapHomologicalComplexDiagram_obj (Φ : J ⥤ A ⥤ B) [∀ j, (Φ.obj j)
 @[simp]
 theorem mapHomologicalComplexDiagram_map_f (Φ : J ⥤ A ⥤ B)
     [∀ j, (Φ.obj j).PreservesZeroMorphisms] (N : HomologicalComplex A c) {j j' : J} (f : j ⟶ j')
-    (i : ι) : ((Φ.mapHomologicalComplexDiagram c N).map f).f i = (Φ.map f).app (N.X i) :=
+    (i : ι) : (((Functor.mapHomologicalComplexDiagram (Φ := Φ) c N)).map f).f i = (Φ.map f).app (N.X i) :=
   rfl
 
 variable {c} in
@@ -104,8 +106,8 @@ def mapHomologicalComplexDiagramCompIso {B' : Type*} [Category* B'] [HasZeroMorp
     (e : Φ ⋙ (Functor.whiskeringRight A B B'').obj G ≅
       Ψ ⋙ (Functor.whiskeringRight A B' B'').obj G')
     (N : HomologicalComplex A c) :
-    Φ.mapHomologicalComplexDiagram c N ⋙ G.mapHomologicalComplex c ≅
-      Ψ.mapHomologicalComplexDiagram c N ⋙ G'.mapHomologicalComplex c :=
+    (Functor.mapHomologicalComplexDiagram (Φ := Φ) c N) ⋙ G.mapHomologicalComplex c ≅
+      (Functor.mapHomologicalComplexDiagram (Φ := Ψ) c N) ⋙ G'.mapHomologicalComplex c :=
   NatIso.ofComponents
     (fun j => HomologicalComplex.Hom.isoOfComponents (fun i => (e.app j).app (N.X i))
       (fun i i' _ => ((e.app j).hom.naturality (N.d i i')).symm))
@@ -118,7 +120,7 @@ variable {c} in
 `G(N) ⟶ Φⱼ(N)` over the diagram of complexes `j ↦ Φⱼ(N)`. -/
 def mapHomologicalComplexCone {Φ : J ⥤ A ⥤ B} [∀ j, (Φ.obj j).PreservesZeroMorphisms]
     (s : Cone Φ) [s.pt.PreservesZeroMorphisms] (N : HomologicalComplex A c) :
-    Cone (Φ.mapHomologicalComplexDiagram c N) where
+    Cone ((Functor.mapHomologicalComplexDiagram (Φ := Φ) c N)) where
   pt := (s.pt.mapHomologicalComplex c).obj N
   π :=
     { app j :=
@@ -149,10 +151,11 @@ end CategoryTheory.Functor
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
 
 /-- The tower of functors `M ↦ \underline{M/IⁿM}` from `Λ`-modules to sheaves of modules over the
 constant coefficient ring sheaf on `X_proét`, the transition maps being the reductions. -/
@@ -189,7 +192,7 @@ def completedConstantCoefficientSheafCone : Cone (adicQuotientConstantTower.{u, 
     { app n :=
         { app M := (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ).map
             (limit.π (((Functor.whiskeringRight ℕᵒᵖ _ _).obj (constantSheaf
-              (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+              (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
                 ((adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I).obj M)) n)
           naturality M M' g := by
             change (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ).map
@@ -225,7 +228,7 @@ def isLimitEvaluationMapConeCompletedConstantCoefficientSheafCone
       (completedConstantCoefficientSheafCone.{u, w} X Λ I)) :=
   isLimitOfPreserves (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ)
     (limit.isLimit (((Functor.whiskeringRight ℕᵒᵖ _ _).obj (constantSheaf
-      (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
         ((adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I).obj M)))
 
 /-- The tower of complexes `n ↦ \underline{N/IⁿN}` of sheaves of coefficient modules attached to
@@ -233,7 +236,7 @@ a complex `N` of `Λ`-modules, the transition maps being the reductions. -/
 abbrev adicQuotientConstantComplexTower (N : CochainComplex (ModuleCat.{max (u + 1) w} Λ) ℤ) :
     ℕᵒᵖ ⥤ CochainComplex (RingedSite.Modules.{u + 1, u, max (u + 1) w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)) ℤ :=
-  (adicQuotientConstantTower.{u, w} X Λ I).mapHomologicalComplexDiagram _ N
+  (CategoryTheory.Functor.mapHomologicalComplexDiagram (Φ := (adicQuotientConstantTower.{u, w} X Λ I)) _ N)
 
 /-- The transition maps `\underline{N/Iⁿ⁺¹N} ⟶ \underline{N/IⁿN}` of the tower of complexes are
 epimorphisms in every degree. -/
@@ -243,13 +246,13 @@ theorem epi_adicQuotientConstantComplexTower_map_f
       (homOfLE (Nat.le_succ n)).op).f i) := by
   have : Epi ((adicQuotientModuleSystem Λ I (N.X i)).map (homOfLE (Nat.le_succ n)).op) :=
     (ModuleCat.epi_iff_surjective _).mpr (surjective_adicQuotientModuleSystem_map Λ I (N.X i) n)
-  have : (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).IsLeftAdjoint :=
-    (constantSheafAdj (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
+  have : (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).IsLeftAdjoint :=
+    (constantSheafAdj (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)
       Scheme.ProEt.isTerminal_mk_id).isLeftAdjoint
   change Epi ((moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ).map
-    ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
+    ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map
       ((adicQuotientModuleSystem Λ I (N.X i)).map (homOfLE (Nat.le_succ n)).op)))
-  have h₁ := (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map_epi
+  have h₁ := (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)).map_epi
     ((adicQuotientModuleSystem Λ I (N.X i)).map (homOfLE (Nat.le_succ n)).op)
   have : Functor.PreservesEpimorphisms
       (moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ) :=
@@ -267,7 +270,7 @@ theorem isDerivedLimitWithProjections_completedConstantSheaf
       (DerivedCategory.Q.obj
         (((completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I)
           |>.mapHomologicalComplex _).obj N))
-      (fun n => DerivedCategory.Q.map ((Functor.mapHomologicalComplexCone
+      (fun n => DerivedCategory.Q.map ((CategoryTheory.Functor.mapHomologicalComplexCone
         (completedConstantCoefficientSheafCone.{u, w} X Λ I) N).π.app ⟨n⟩)) := by
   let S := (Scheme.ProEt.testingFamily.{max (u + 1) w} X).toSituation
     (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -277,14 +280,14 @@ theorem isDerivedLimitWithProjections_completedConstantSheaf
   -- makes the unifier compare the two presentations of the category of coefficient modules.
   have hT := epi_adicQuotientConstantComplexTower_map_f X Λ I N
   have h := Stacks.WeaklyContractible.isDerivedLimitWithProjections_Q_limit_of_epi_f.{max (u + 1) w,
-    u, u + 1, max (u + 1) w} (C := X.ProEt) (J := Scheme.ProEt.topology X) S T
+    u, u + 1, max (u + 1) w} (C := X.ProEt) (J := AlgebraicGeometry.Scheme.ProEt.topology X) S T
   replace h := h hT
-  have hs := Functor.isLimitMapHomologicalComplexCone
+  have hs := CategoryTheory.Functor.isLimitMapHomologicalComplexCone
     (completedConstantCoefficientSheafCone.{u, w} X Λ I)
     (isLimitEvaluationMapConeCompletedConstantCoefficientSheafCone X Λ I) N
   let e := DerivedCategory.Q.mapIso (hs.conePointUniqueUpToIso (limit.isLimit T))
   have heq : (fun n : ℕ => e.hom ≫ DerivedCategory.Q.map (limit.π T ⟨n⟩)) =
-      fun n => DerivedCategory.Q.map ((Functor.mapHomologicalComplexCone
+      fun n => DerivedCategory.Q.map ((CategoryTheory.Functor.mapHomologicalComplexCone
         (completedConstantCoefficientSheafCone.{u, w} X Λ I) N).π.app ⟨n⟩) := by
     funext n
     rw [Functor.mapIso_hom, ← Functor.map_comp]
@@ -303,7 +306,7 @@ theorem isDerivedLimitWithProjections_completedConstantCoefficientComplex
           M) ⋙ DerivedCategory.Q)
       (DerivedCategory.Q.obj
         ((completedConstantCoefficientComplex.{u, max (u + 1) w, w} X Λ I).obj M))
-      (fun n => DerivedCategory.Q.map ((Functor.mapHomologicalComplexCone
+      (fun n => DerivedCategory.Q.map ((CategoryTheory.Functor.mapHomologicalComplexCone
         (completedConstantCoefficientSheafCone.{u, w} X Λ I)
           (((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).mapHomologicalComplex
             _).obj M)).π.app ⟨n⟩)) :=
@@ -312,3 +315,4 @@ theorem isDerivedLimitWithProjections_completedConstantCoefficientComplex
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

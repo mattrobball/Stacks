@@ -36,22 +36,24 @@ represented base changes of the diagonal to be quasi-separated.
 * [Stacks Project, Tag 0GW2](https://stacks.math.columbia.edu/tag/0GW2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-compactness of the relative diagonal of a structure morphism descends along a change
 of base.** If the relative diagonal of the structure morphism of Construction A of `𝒳` along
 `g : S ⟶ S'` is quasi-compact in the sense of Properties of Stacks, Section 04XB, then so is the
 relative diagonal of the structure morphism of `𝒳`. -/
 theorem isQuasiCompact_relativeDiagonal_structureMorphism_of_changeBase
-    (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+    (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsQuasiCompact B S' hS'
       (relativeDiagonalAlgebraicStacks B S' hS'
@@ -60,11 +62,11 @@ theorem isQuasiCompact_relativeDiagonal_structureMorphism_of_changeBase
     IsQuasiCompact B S hS
       (relativeDiagonalAlgebraicStacks B S hS (structureMorphism B S hS 𝒳)).hom := by
   rintro U y hy F hF ⟨e⟩
-  obtain ⟨y', hy', he'⟩ := TwoFibreProductOver.representedFibre_structure_absolute
+  obtain ⟨y', hy', he'⟩ := CategoryTheory.TwoFibreProductOver.representedFibre_structure_absolute
     𝒳.val.val.p g U
     (structureMorphism B S hS 𝒳).hom.hom.w
     (structureMorphism B S' hS' (changeBaseAlgebraicStack B S S' hS hS' g 𝒳)).hom.hom.w
-    y hy (presheafOfCategories (F ⋙ typeToCat)).p e
+    y hy (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p e
   exact Space.isQuasiCompact_spacesOverSmallerBaseFunctor_of B U.left.obj S U.left.property hS
     U.hom S' hS' g _ rfl F hF (h𝒳 (Over.mk (U.hom ≫ g)) y' hy' F hF he')
 
@@ -73,30 +75,30 @@ viewed over the terminal scheme `Spec ℤ` — is quasi-compact in the sense of 
 Section 04XB, then so is the relative diagonal of the structure morphism of `𝒳` over its own
 base `S`. -/
 theorem isQuasiCompact_relativeDiagonal_structureMorphism_of_absolute
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (h𝒳 : IsQuasiCompact B (⊤_ Scheme.{u}) hZ
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) hZ
-        (structureMorphism B (⊤_ Scheme.{u}) hZ
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (h𝒳 : IsQuasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
           (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳))).hom) :
     IsQuasiCompact B S hS
       (relativeDiagonalAlgebraicStacks B S hS (structureMorphism B S hS 𝒳)).hom :=
-  isQuasiCompact_relativeDiagonal_structureMorphism_of_changeBase B S hS (⊤_ Scheme.{u}) hZ
+  isQuasiCompact_relativeDiagonal_structureMorphism_of_changeBase B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) 𝒳 h𝒳
 
 /-- **An algebraic stack whose absolute diagonal is quasi-compact is decent.** -/
 @[stacks 0GW2 "quasi-compact diagonal"]
 theorem isDecent_of_isQuasiCompact_diagonal
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) hZ
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) hZ
-        (structureMorphism B (⊤_ Scheme.{u}) hZ
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
           (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳)))) :
     IsDecent B S hS 𝒳.val := by
   have hΔS : IsQuasiCompact B S hS
       (relativeDiagonalAlgebraicStacks B S hS (structureMorphism B S hS 𝒳)).hom :=
     isQuasiCompact_relativeDiagonal_structureMorphism_of_absolute B S hS hZ 𝒳
-      ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ Scheme.{u}) hZ
-        (structureMorphism B (⊤_ Scheme.{u}) hZ
+      ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
           (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳))).1 hΔ)
   intro x
   obtain ⟨p, rfl⟩ := Quotient.exists_rep x
@@ -110,3 +112,4 @@ theorem isDecent_of_isQuasiCompact_diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

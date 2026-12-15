@@ -86,24 +86,26 @@ changing the codimension of a point set.
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Ord
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 /-- **The order of vanishing at the canonical embeddings of Stacks 0ENK is carried by an
 isomorphism of integral algebraic spaces.**  For `e : X ≅ Y` an isomorphism of decent, locally
@@ -233,3 +235,4 @@ end PrincipalDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

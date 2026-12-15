@@ -72,9 +72,10 @@ it.
 * [Stacks Project, Tag 0A6N](https://stacks.math.columbia.edu/tag/0A6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -406,3 +407,4 @@ theorem bijective_hom_and_ext_one_and_exists_not_surjective_ext_two_and_not_isEq
 end Dualizing
 
 end
+end Stacks

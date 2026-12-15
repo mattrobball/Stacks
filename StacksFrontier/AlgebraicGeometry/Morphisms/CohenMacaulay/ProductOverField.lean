@@ -38,33 +38,36 @@ Cohen–Macaulay at a point is a property of the local ring alone.
 * [Stacks Project, Tag 0FFD](https://stacks.math.columbia.edu/tag/0FFD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Over a field, a morphism locally of finite type is Cohen–Macaulay at a point exactly when the
 local ring of its source there is Cohen–Macaulay: the morphism is flat, and its fibre over the
 unique point of `Spec k` is its source. -/
 @[ega "IV 6.8.1" "(ii), special case"]
-theorem isCohenMacaulayAt_iff_of_field (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+theorem isCohenMacaulayAt_iff_of_field (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     IsCohenMacaulayAt f (isLocallyNoetherian_fiber_of_locallyOfFiniteType f) x ↔
       IsCohenMacaulayLocalRing (X.presheaf.stalk x) := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f _
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f _
   have : IsIso (f.fiberι (f x)) :=
     isIso_fiberι_of_isIso_fromSpecResidueField f _ (isIso_fromSpecResidueField_of_field k _)
   have hcm := localCM_iff_of_isIso_stalkMap (f.fiberι (f x)) (f.asFiber x) inferInstance
     inferInstance
   rw [f.fiberι_asFiber] at hcm
-  refine ⟨fun h ↦ hcm.mp h.2, fun h ↦ ⟨(Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩⟩
+  refine ⟨fun h ↦ hcm.mp h.2, fun h ↦ ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x, ?_⟩⟩
   exact hcm.mpr h
 
 end Scheme.Hom
@@ -73,15 +76,15 @@ end Scheme.Hom
 finite type over a field `k` and let `ζ` be a point of `Y ×_k Z`. If the local rings of `Y` and
 `Z` at the two images of `ζ` are Cohen–Macaulay, then so is the local ring of `Y ×_k Z` at `ζ`. -/
 theorem isCohenMacaulayLocalRing_stalk_pullback_of_field (k : Type u) [Field k]
-    {Y Z : Scheme.{u}} (sY : Y ⟶ Spec (.of k)) (sZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType sY]
-    [LocallyOfFiniteType sZ] (ζ : (pullback sY sZ : Scheme.{u})) :
-    letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-    letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
-    letI : IsLocallyNoetherian (pullback sY sZ : Scheme.{u}) :=
-      LocallyOfFiniteType.isLocallyNoetherian (pullback.snd sY sZ ≫ sZ)
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (sZ : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType sY]
+    [AlgebraicGeometry.LocallyOfFiniteType sZ] (ζ : (pullback sY sZ : AlgebraicGeometry.Scheme.{u})) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian sY
+    letI : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian sZ
+    letI : AlgebraicGeometry.IsLocallyNoetherian (pullback sY sZ : AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd sY sZ ≫ sZ)
     IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.fst sY sZ).base ζ)) →
       IsCohenMacaulayLocalRing (Z.presheaf.stalk ((pullback.snd sY sZ).base ζ)) →
-        IsCohenMacaulayLocalRing ((pullback sY sZ : Scheme.{u}).presheaf.stalk ζ) := by
+        IsCohenMacaulayLocalRing ((pullback sY sZ : AlgebraicGeometry.Scheme.{u}).presheaf.stalk ζ) := by
   intro hY hZ
   have hYat := (Scheme.Hom.isCohenMacaulayAt_iff_of_field k sY _).mpr hY
   have hZat := (Scheme.Hom.isCohenMacaulayAt_iff_of_field k sZ _).mpr hZ
@@ -95,3 +98,4 @@ theorem isCohenMacaulayLocalRing_stalk_pullback_of_field (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

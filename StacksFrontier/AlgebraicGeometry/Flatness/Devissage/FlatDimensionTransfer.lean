@@ -41,13 +41,15 @@ morphism does not change flatness in dimensions `≥ n`.
 * [Stacks Project, Tag 05B4](https://stacks.math.columbia.edu/tag/05B4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Base change of a direct image along a finite morphism.** Let `π : Z ⟶ X` be finite and let
 `G` be a module of finite presentation on `Z` with direct image of finite presentation, over a
@@ -59,35 +61,35 @@ is.
 The base change of `π_* G` is the direct image of the base change of `G` (Stacks 02KG), and direct
 image along the finite `Z' ⟶ X'` does not change the condition. -/
 theorem isFlatOverInDimensionsGEOn_pullback_pushforward_iff
-    {Z X S X' Z' S' : Scheme.{u}} (π : Z ⟶ X) [IsFinite π] (f : X ⟶ S) {a : X' ⟶ X}
+    {Z X S X' Z' S' : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ X) [AlgebraicGeometry.IsFinite π] (f : X ⟶ S) {a : X' ⟶ X}
     {f' : X' ⟶ S'} {h : S' ⟶ S} (hX : IsPullback a f' f h) {b : Z' ⟶ Z} {π' : Z' ⟶ X'}
-    (hZ : IsPullback b π' π a) [LocallyOfFinitePresentation f]
-    [LocallyOfFinitePresentation (π ≫ f)] (G : Z.Modules) [G.IsQuasicoherent]
-    [G.IsFinitePresentation] [((Scheme.Modules.pushforward π).obj G).IsFinitePresentation]
+    (hZ : IsPullback b π' π a) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (π ≫ f)] (G : Z.Modules) [G.IsQuasicoherent]
+    [G.IsFinitePresentation] [((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G).IsFinitePresentation]
     (n : ℕ) (W : Set S') :
     IsFlatOverInDimensionsGEOn f'
-        ((Scheme.Modules.pullback a).obj ((Scheme.Modules.pushforward π).obj G)) n W ↔
-      IsFlatOverInDimensionsGEOn (π' ≫ f') ((Scheme.Modules.pullback b).obj G) n W := by
-  have : IsFinite π' := MorphismProperty.of_isPullback hZ inferInstance
-  have : LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback hX inferInstance
-  have : LocallyOfFinitePresentation (π' ≫ f') :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback a).obj ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G)) n W ↔
+      IsFlatOverInDimensionsGEOn (π' ≫ f') ((AlgebraicGeometry.Scheme.Modules.pullback b).obj G) n W := by
+  have : AlgebraicGeometry.IsFinite π' := MorphismProperty.of_isPullback hZ inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback hX inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (π' ≫ f') :=
     MorphismProperty.of_isPullback (hZ.paste_vert hX) inferInstance
-  have : ((Scheme.Modules.pullback b).obj G).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback b).obj G).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_of_isFinitePresentation _
   have : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hZ.w).app G) :=
     Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom hZ G
-  let e : (Scheme.Modules.pullback a).obj ((Scheme.Modules.pushforward π).obj G) ≅
-      (Scheme.Modules.pushforward π').obj ((Scheme.Modules.pullback b).obj G) :=
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback a).obj ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward π').obj ((AlgebraicGeometry.Scheme.Modules.pullback b).obj G) :=
     asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hZ.w).app G)
-  have : ((Scheme.Modules.pushforward π').obj
-      ((Scheme.Modules.pullback b).obj G)).IsFinitePresentation :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward π').obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj G)).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation X'.ringCatSheaf).prop_of_iso e inferInstance
   rw [IsFlatOverInDimensionsGEOn.iff_of_moduleIso e]
   exact (isFlatOverInDimensionsGEOn_pushforward_iff π' f' _ n W).symm
 
 namespace OneStepDevissage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {F : X.Modules}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
   [F.IsQuasicoherent] [F.IsFiniteType] {s : S} (D : OneStepDevissage f F s)
 
 attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.finite_type_G
@@ -95,29 +97,29 @@ attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.fi
 
 /-- The composite `Z ⟶ Y ⟶ S` of a one-step dévissage is locally of finite presentation when `X`
 is, being `Z ⟶ X ⟶ S`. -/
-private theorem locallyOfFinitePresentation_π_comp_g [LocallyOfFinitePresentation f] :
-    LocallyOfFinitePresentation (D.π ≫ D.g) := by
+private theorem locallyOfFinitePresentation_π_comp_g [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (D.π ≫ D.g) := by
   rw [← D.over_base]
-  have : LocallyOfFinitePresentation D.i := D.finite_presentation.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.i := D.finite_presentation.1
   infer_instance
 
 /-- The direct image of the module on the closed subscheme along the closed immersion of a
 one-step dévissage is of finite presentation when `F` is, as it is isomorphic to `F`. -/
 private theorem isFinitePresentation_pushforward_i [F.IsFinitePresentation] :
-    ((Scheme.Modules.pushforward D.i).obj D.G).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward D.i).obj D.G).IsFinitePresentation :=
   (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso D.module_iso inferInstance
 
 /-- The finite morphism of a one-step dévissage is locally of finite presentation when `X` is
 locally of finite presentation over `S`: the composite `Z ⟶ Y ⟶ S` is, being `Z ⟶ X ⟶ S`, and
 `Y ⟶ S` is locally of finite type. -/
-theorem locallyOfFinitePresentation_π [LocallyOfFinitePresentation f] :
-    LocallyOfFinitePresentation D.π := by
+theorem locallyOfFinitePresentation_π [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation D.π := by
   have := D.locallyOfFinitePresentation_π_comp_g
   exact locallyOfFinitePresentation_of_comp D.π D.g
 
 /-- The finite morphism of a one-step dévissage is of finite presentation when `X` is locally of
 finite presentation over `S`. -/
-theorem finitePresentation_π [LocallyOfFinitePresentation f] : FinitePresentation D.π :=
+theorem finitePresentation_π [AlgebraicGeometry.LocallyOfFinitePresentation f] : FinitePresentation D.π :=
   have := D.locallyOfFinitePresentation_π
   FinitePresentation.mk inferInstance inferInstance inferInstance
 
@@ -130,22 +132,22 @@ theorem isFinitePresentation_G [F.IsFinitePresentation] : D.G.IsFinitePresentati
 /-- The direct image of the module on the closed subscheme along the finite morphism of a one-step
 dévissage is of finite presentation when `F` is and `X` is locally of finite presentation over `S`
 (Stacks 05B4). -/
-theorem isFinitePresentation_pushforward [LocallyOfFinitePresentation f]
+theorem isFinitePresentation_pushforward [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [F.IsFinitePresentation] :
-    ((Scheme.Modules.pushforward D.π).obj D.G).IsFinitePresentation :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G).IsFinitePresentation :=
   have := D.isFinitePresentation_G
   (isFinitePresentation_iff_pushforward_isFinitePresentation D.π D.finitePresentation_π D.G).mp
     inferInstance
 
 /-- **Stacks Project, Tag 05UF**, the comparison of the first paragraph of its proof, over the base
 itself: `F` is flat over `S` in dimensions `≥ n` over `W` exactly when `π_* G` is. -/
-theorem isFlatOverInDimensionsGEOn_iff [LocallyOfFinitePresentation f] [F.IsFinitePresentation]
+theorem isFlatOverInDimensionsGEOn_iff [AlgebraicGeometry.LocallyOfFinitePresentation f] [F.IsFinitePresentation]
     (n : ℕ) (W : Set S) :
     IsFlatOverInDimensionsGEOn f F n W ↔
-      IsFlatOverInDimensionsGEOn D.g ((Scheme.Modules.pushforward D.π).obj D.G) n W := by
+      IsFlatOverInDimensionsGEOn D.g ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G) n W := by
   have := D.isFinitePresentation_G
   have := D.isFinitePresentation_pushforward
-  have : LocallyOfFinitePresentation D.i := D.finite_presentation.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.i := D.finite_presentation.1
   have := D.isFinitePresentation_pushforward_i
   have := D.locallyOfFinitePresentation_π_comp_g
   rw [IsFlatOverInDimensionsGEOn.iff_of_moduleIso D.module_iso,
@@ -155,23 +157,23 @@ theorem isFlatOverInDimensionsGEOn_iff [LocallyOfFinitePresentation f] [F.IsFini
 /-- **Stacks Project, Tag 05UF**, the comparison of the first paragraph of its proof: for every
 scheme `T` over `S`, the base change `F_T` is flat over `T` in dimensions `≥ n` over `W` exactly
 when the base change of `π_* G` to `Y_T` is. -/
-theorem isFlatOverInDimensionsGEOn_baseChange_iff [LocallyOfFinitePresentation f]
+theorem isFlatOverInDimensionsGEOn_baseChange_iff [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [F.IsFinitePresentation] (T : Over S) (n : ℕ) (W : Set T.left) :
     IsFlatOverInDimensionsGEOn (pullback.snd f T.hom)
-        ((Scheme.Modules.pullback (pullback.fst f T.hom)).obj F) n W ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f T.hom)).obj F) n W ↔
       IsFlatOverInDimensionsGEOn (pullback.snd D.g T.hom)
-        ((Scheme.Modules.pullback (pullback.fst D.g T.hom)).obj
-          ((Scheme.Modules.pushforward D.π).obj D.G)) n W := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst D.g T.hom)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward D.π).obj D.G)) n W := by
   have := D.isFinitePresentation_G
   have := D.isFinitePresentation_pushforward
-  have : LocallyOfFinitePresentation D.i := D.finite_presentation.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.i := D.finite_presentation.1
   have := D.isFinitePresentation_pushforward_i
-  have : LocallyOfFinitePresentation (D.i ≫ f) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (D.i ≫ f) := inferInstance
   have := D.locallyOfFinitePresentation_π_comp_g
   have hX := IsPullback.of_hasPullback f T.hom
   have hZ := IsPullback.of_hasPullback D.i (pullback.fst f T.hom)
   have hY := IsPullback.of_hasPullback D.g T.hom
-  let π' : pullback D.i (pullback.fst f T.hom) ⟶ pullback D.g T.hom :=
+  let π' : Limits.pullback D.i (pullback.fst f T.hom) ⟶ Limits.pullback D.g T.hom :=
     pullback.lift (pullback.fst _ _ ≫ D.π) (pullback.snd _ _ ≫ pullback.snd f T.hom) (by
       rw [Category.assoc, ← D.over_base, ← Category.assoc, pullback.condition,
         Category.assoc, pullback.condition, Category.assoc])
@@ -184,7 +186,7 @@ theorem isFlatOverInDimensionsGEOn_baseChange_iff [LocallyOfFinitePresentation f
     rw [hπ'snd, ← D.over_base]
     exact hZ.paste_vert hX
   rw [IsFlatOverInDimensionsGEOn.iff_of_moduleIso
-      ((Scheme.Modules.pullback (pullback.fst f T.hom)).mapIso D.module_iso),
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f T.hom)).mapIso D.module_iso),
     isFlatOverInDimensionsGEOn_pullback_pushforward_iff D.i f hX hZ,
     isFlatOverInDimensionsGEOn_pullback_pushforward_iff D.π D.g hY hZY, hπ'snd]
 
@@ -192,7 +194,7 @@ end OneStepDevissage
 
 namespace DevissageStage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {F : X.Modules}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
   [F.IsQuasicoherent] [F.IsFiniteType] {s : S}
 
 attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.finite_type_G
@@ -206,17 +208,17 @@ closed, would be the whole irreducible fibre, of dimension `≥ n + 1`. -/
 theorem isFlatOverAt_genericPoint_of_lt (stage : DevissageStage f F s) (n : ℕ)
     (hf : FinitePresentation f) [F.IsFinitePresentation] {V : S.Opens} (hs : s ∈ V)
     (h : IsFlatOverInDimensionsGEOn stage.oneStep.g
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (n + 1) V)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (n + 1) V)
     (hlt : (n : WithBot ℕ∞) < topologicalKrullDim (stage.oneStep.g.fiber s)) :
     IsFlatOverAt stage.oneStep.g.toLRSHom.toShHom
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)
       (stage.oneStep.g.fiberι s stage.genericPoint) := by
-  have : LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   have := stage.oneStep.isFinitePresentation_pushforward
-  have : ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsFiniteType :=
     SheafOfModules.instIsFiniteTypeOfIsFinitePresentation _
   set g := stage.oneStep.g
-  set M := (Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G
+  set M := (AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G
   by_contra hnf
   set N : Set (g.fiber s) := {y | ¬ IsFlatOverAt g.toLRSHom.toShHom M (g.fiberι s y)} with hN
   have hdimN : topologicalKrullDim ↥N < ((n + 1 : ℕ) : WithBot ℕ∞) :=
@@ -248,3 +250,4 @@ end DevissageStage
 end AlgebraicGeometry
 
 end
+end Stacks

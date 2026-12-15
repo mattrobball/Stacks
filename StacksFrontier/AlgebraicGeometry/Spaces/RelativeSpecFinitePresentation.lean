@@ -42,13 +42,15 @@ change of algebras is involved.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 /-- Finite presentation transfers along a ring map that factors, up to a bijection, through a ring
 map of finite presentation. -/
@@ -73,7 +75,7 @@ theorem isFinitePresentation_of_pushforwardAlgebraIso (A : QuasicoherentAlgebra 
     presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS hZ Y.property haff
   refine ⟨?_, isQuasiCompact_of_isAffineHom' B S hS _ hZ Y.property haff,
     isQuasiSeparated_of_isAffineHom B S hS _ hZ Y.property haff⟩
-  refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS (P := @LocallyOfFinitePresentation)
+  refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hZ Y.property _).2 ?_
   obtain ⟨V, b, hVaff, hbsurj, hbet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj Y.property).1 hYqc
@@ -84,12 +86,12 @@ theorem isFinitePresentation_of_pushforwardAlgebraIso (A : QuasicoherentAlgebra 
     presheaf_of_isPullback B S hS hsq.flip hbsurj, (hrep.w b).symm, ?_⟩
   -- the étale chart `b` of `Y`
   let Vc : SmallEtale B S hS Y.obj := ⟨CostructuredArrow.mk b, hbet'⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   have : _root_.AlgebraicGeometry.IsAffineHom
       ((BigFppfOver.toScheme B S hS).map (hrep.snd b)) := hpre.property_snd b
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback b)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hrep.snd b))
-  rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)]
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hrep.pullback b)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hrep.snd b))
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
   -- `A ≅ f_* 𝒪_Z`
   have hφiso : IsIso (φ.inv.right.hom.app (op Vc)) :=
     NatIso.isIso_app_of_isIso ((sheafToPresheaf _ _).map (AlgebraSheaf.forget.map φ.inv)) (op Vc)
@@ -109,3 +111,4 @@ theorem isFinitePresentation_of_pushforwardAlgebraIso (A : QuasicoherentAlgebra 
     (ConcreteCategory.bijective_of_isIso ψ) h1
 
 end AlgebraicGeometry.Space
+end Stacks

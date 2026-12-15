@@ -35,7 +35,8 @@ ambient scheme, on which those connections live.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -120,3 +121,4 @@ abbrev AffineCris.ι : AffineCris S ⥤ Thickening S :=
   ObjectProperty.ι _ ⋙ CrystallineThickening.ι S
 
 end Crystalline.GlobalCrystallineSituation
+end Stacks

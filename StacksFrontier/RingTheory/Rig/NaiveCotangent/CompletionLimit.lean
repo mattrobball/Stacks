@@ -29,9 +29,10 @@ adic completion of a finite module over a Noetherian ring is base change to the 
 * [Stacks Project, Lemma 10.97.1 (Tag 00MA)](https://stacks.math.columbia.edu/tag/00MA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -224,3 +225,4 @@ end Limit
 end Rig
 
 end
+end Stacks

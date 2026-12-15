@@ -38,6 +38,7 @@ device as in `Chow/ZeroSchemePullback/Factorization.lean` and
 `PullbackTensorIso/Sections.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -47,6 +48,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism whose composition with an isomorphism vanishes is itself zero. Stated with the
 isomorphism as an explicit argument, so that no `Mono` instance has to be synthesized. -/
@@ -57,45 +59,45 @@ private theorem eq_zero_of_comp_iso {C : Type*} [Category C] [Preadditive C] {M 
 /-- Let `τ : p^* L ⟶ 𝒪_Z` be the morphism adjoint to `G : L ⟶ p_* 𝒪_Z`. For a morphism
 `h : Y ⟶ Z`, the pullback `h^* τ` vanishes exactly when `G` composed with the canonical
 comparison `p_* 𝒪_Z ⟶ (h ≫ p)_* 𝒪_Y` vanishes. -/
-theorem pullback_map_homEquiv_symm_eq_zero_iff {X Z Y : Scheme.{u}} (p : Z ⟶ X)
+theorem pullback_map_homEquiv_symm_eq_zero_iff {X Z Y : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ X)
     (h : Y ⟶ Z) (L : X.Modules)
-    (G : L ⟶ (Scheme.Modules.pushforward p).obj (SheafOfModules.unit Z.ringCatSheaf)) :
-    (Scheme.Modules.pullback h).map
-        (((Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv L
+    (G : L ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward p).obj (SheafOfModules.unit Z.ringCatSheaf)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback h).map
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv L
           (SheafOfModules.unit Z.ringCatSheaf)).symm G) = 0 ↔
-      G ≫ (Scheme.Modules.pushforward p).map
+      G ≫ (AlgebraicGeometry.Scheme.Modules.pushforward p).map
           (SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom) ≫
-        (Scheme.Modules.pushforwardComp h p).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp h p).hom.app
           (SheafOfModules.unit Y.ringCatSheaf) = 0 := by
-  let A := Scheme.Modules.pullbackPushforwardAdjunction p
-  let D := Scheme.Modules.pullbackPushforwardAdjunction h
+  let A := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction p
+  let D := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h
   let t := (A.homEquiv L (SheafOfModules.unit Z.ringCatSheaf)).symm G
   let : (TopologicalSpace.Opens.map h.base).Final := Stacks.Topology.final_opensMap h.base
   let φ : Z.ringCatSheaf ⟶
       ((TopologicalSpace.Opens.map h.base).sheafPushforwardContinuous RingCat.{u} _ _).obj
         Y.ringCatSheaf := h.toRingCatSheafHom
   let : (SheafOfModules.pushforward φ).IsRightAdjoint := D.isRightAdjoint
-  let u : (Scheme.Modules.pullback h).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶
+  let u : (AlgebraicGeometry.Scheme.Modules.pullback h).obj (SheafOfModules.unit Z.ringCatSheaf) ⟶
       SheafOfModules.unit Y.ringCatSheaf :=
     SheafOfModules.pullbackObjUnitToUnit φ
   let v : SheafOfModules.unit Z.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward h).obj (SheafOfModules.unit Y.ringCatSheaf) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward h).obj (SheafOfModules.unit Y.ringCatSheaf) :=
     SheafOfModules.unitToPushforwardObjUnit h.toRingCatSheafHom
-  change (Scheme.Modules.pullback h).map t = 0 ↔
-    G ≫ (Scheme.Modules.pushforward p).map v ≫
-      (Scheme.Modules.pushforwardComp h p).hom.app (SheafOfModules.unit Y.ringCatSheaf) = 0
+  change (AlgebraicGeometry.Scheme.Modules.pullback h).map t = 0 ↔
+    G ≫ (AlgebraicGeometry.Scheme.Modules.pushforward p).map v ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp h p).hom.app (SheafOfModules.unit Y.ringCatSheaf) = 0
   have hu : IsIso u :=
     SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal
       (F := TopologicalSpace.Opens.map h.base) φ
-  let e := (Scheme.Modules.pushforwardComp h p).app (SheafOfModules.unit Y.ringCatSheaf)
+  let e := (AlgebraicGeometry.Scheme.Modules.pushforwardComp h p).app (SheafOfModules.unit Y.ringCatSheaf)
   have ht : A.homEquiv _ _ t = G := (A.homEquiv _ _).apply_symm_apply _
-  have hD : D.homEquiv _ _ ((Scheme.Modules.pullback h).map t ≫ u) = t ≫ v :=
+  have hD : D.homEquiv _ _ ((AlgebraicGeometry.Scheme.Modules.pullback h).map t ≫ u) = t ≫ v :=
     (D.homEquiv_naturality_left t u).trans
       (congrArg (t ≫ ·) ((D.homEquiv _ _).apply_symm_apply v))
   have hA : A.homEquiv _ _ (t ≫ v) ≫ e.hom =
-      G ≫ (Scheme.Modules.pushforward p).map v ≫ e.hom :=
+      G ≫ (AlgebraicGeometry.Scheme.Modules.pushforward p).map v ≫ e.hom :=
     (congrArg (· ≫ e.hom) (A.homEquiv_naturality_right t v)).trans
-      ((congrArg (fun z => (z ≫ (Scheme.Modules.pushforward p).map v) ≫ e.hom) ht).trans
+      ((congrArg (fun z => (z ≫ (AlgebraicGeometry.Scheme.Modules.pushforward p).map v) ≫ e.hom) ht).trans
         (Category.assoc G _ e.hom))
   have hA0 : ∀ (M : X.Modules) (N : Z.Modules), A.homEquiv M N 0 = 0 := fun M N => by
     rw [A.homEquiv_unit, Functor.map_zero, Limits.comp_zero]
@@ -118,3 +120,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

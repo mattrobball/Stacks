@@ -67,7 +67,7 @@ concentrated in a single degree, and that route is unavailable.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

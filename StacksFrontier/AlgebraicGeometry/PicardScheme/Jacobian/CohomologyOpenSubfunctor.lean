@@ -45,7 +45,7 @@ of [Stacks, Tag 0B91]; so are the results here.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -101,7 +101,7 @@ instance flat_bcProj (T : Over S) : Flat (bcProj f T) :=
 
 omit [Flat f] in
 /-- The base change `X_T ⟶ T` of `f` is of finite presentation. -/
-theorem finitePresentation_bcProj (T : Over S) : FinitePresentation (bcProj f T) :=
+theorem finitePresentation_bcProj (T : Over S) : AlgebraicGeometry.FinitePresentation (bcProj f T) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- **Openness of the condition of [Stacks, Tag 0B9V]**, given [Stacks, Tag 0B91]: for every
@@ -135,7 +135,7 @@ private theorem isOpenSubfunctor_of_isCohomologyClass (h0B91 : PerfectDerivedPus
     (hF : ∀ (T : Over S) (x : P.obj (op T)), x ∈ F.obj (op T) ↔ IsCohomologyClass f θ T (cls T x))
     (hcls : ∀ (T T' : Over S) (g : T' ⟶ T) (x : P.obj (op T)),
       cls T' (P.map g.op x) = Stacks.Picard.schemePullbackClass (bcMap f g) (cls T x)) :
-    IsOpenSubfunctor F := by
+    AlgebraicGeometry.IsOpenSubfunctor F := by
   intro T x
   obtain ⟨U, hU⟩ := exists_opens_isCohomologyClass_iff f h0B91 hbc θ T (cls T x)
   exact ⟨U, fun T' g => by rw [hF, hcls, hU]⟩
@@ -181,7 +181,7 @@ def cohomologySubfunctor (h0B91 : PerfectDerivedPushforward.{u})
 /-- **[Stacks, Tag 0B9V], the openness half, translated by `θ`**: the subfunctor is open. -/
 theorem isOpenSubfunctor_cohomologySubfunctor (h0B91 : PerfectDerivedPushforward.{u})
     (hbc : BaseChangeDerivedPushforward.{u}) (θ : Stacks.Picard.ofScheme X) :
-    IsOpenSubfunctor (cohomologySubfunctor f σ hσ h0B91 hbc θ) := by
+    AlgebraicGeometry.IsOpenSubfunctor (cohomologySubfunctor f σ hσ h0B91 hbc θ) := by
   exact isOpenSubfunctor_of_isCohomologyClass f h0B91 hbc θ _ _ (fun _ _ => Iff.rfl)
     fun _ _ g x => functor_map_val f σ hσ g x
 
@@ -232,7 +232,7 @@ def cohomologySubfunctorZero (h0B91 : PerfectDerivedPushforward.{u})
 /-- **[Stacks, Tag 0B9V], translated into `Pic⁰`**: the subfunctor is open. -/
 theorem isOpenSubfunctor_cohomologySubfunctorZero (h0B91 : PerfectDerivedPushforward.{u})
     (hbc : BaseChangeDerivedPushforward.{u}) (θ : Stacks.Picard.ofScheme X) :
-    IsOpenSubfunctor (cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ) := by
+    AlgebraicGeometry.IsOpenSubfunctor (cohomologySubfunctorZero f hdim σ hσ h0B91 hbc θ) := by
   exact isOpenSubfunctor_of_isCohomologyClass f h0B91 hbc θ _ _ (fun _ _ => Iff.rfl)
     fun _ _ g x => functorZero_map_val f hdim σ hσ g x
 

@@ -43,24 +43,26 @@ stronger input which this library does not have.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes whose structure-sheaf map is a monomorphism is injective on global
 sections. -/
-private theorem injective_appTop_of_mono_c {A Y : Scheme.{u}} (f : A ⟶ Y) (h : Mono f.c) :
+private theorem injective_appTop_of_mono_c {A Y : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ Y) (h : Mono f.c) :
     Function.Injective f.appTop.hom :=
   (ConcreteCategory.mono_iff_injective_of_preservesPullback (f.app ⊤)).mp
     ((NatTrans.mono_iff_mono_app f.c).mp h (op ⊤))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure sheaf of an algebraic space has no section supported on an effective
 Cartier divisor.**  Let `D ⊆ X` be an effective Cartier divisor on an algebraic space `X` over
@@ -109,12 +111,12 @@ theorem hasNoSectionsSupportedIn_structureSheaf_of_isEffectiveCartierDivisor
       (subspacePointSet B S hS X.obj D.val) (SheafOfModules.unit (structureRingSheaf B S hS X))
       W s hs W' i himage
   have hinj : Function.Injective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hU.rep.snd W.obj.hom)).op).hom := by
-    rw [Scheme.Γ_map_op]
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hU.rep.snd W.obj.hom)).op).hom := by
+    rw [AlgebraicGeometry.Scheme.Γ_map_op]
     exact injective_appTop_of_mono_c _ (hmono W)
-  have hs0 : (Scheme.Γ.map
+  have hs0 : (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map (hU.rep.snd W.obj.hom)).op).hom s = 0 := hzero
-  have h00 : (Scheme.Γ.map
+  have h00 : (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme B S hS).map (hU.rep.snd W.obj.hom)).op).hom 0 = 0 := map_zero _
   exact hinj (hs0.trans h00.symm)
 
@@ -123,3 +125,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

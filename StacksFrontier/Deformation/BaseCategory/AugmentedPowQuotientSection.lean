@@ -51,7 +51,8 @@ representatives, the quotient map being surjective.
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -130,3 +131,4 @@ public theorem not_isEssentialSurjection_of_lift_powQuotient
     (exists_section_of_lift_powQuotient ε hε n C f σ hσ hn)
 
 end Deformation.ArtinianLocalAlgCat
+end Stacks

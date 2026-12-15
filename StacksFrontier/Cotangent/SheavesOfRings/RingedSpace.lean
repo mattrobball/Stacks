@@ -113,9 +113,9 @@ theorem cotangentComplex_isZero_pos (f : X ⟶ S) (m : ℤ) (hm : 0 < m) :
 /-- `Ω_{X/S}` corepresents the relative derivations of `𝒪_X` over `f⁻¹𝒪_S`, through its
 universal derivation `d`. -/
 noncomputable def moduleOfDifferentials_corepresentableBy (f : X ⟶ S) :
-    (SheafOfModules.derivationsFunctor.{u, u, u, u} (inverseImageSheaf f) X.sheaf
+    (AlgebraicGeometry.SheafOfModules.derivationsFunctor.{u, u, u, u} (inverseImageSheaf f) X.sheaf
       (inverseImageStructureMap f)).CorepresentableBy (moduleOfDifferentials f) :=
-  SheafOfModules.universalDerivationCorepresentableBy.{u, u, u, u} _ _ _ (universalDerivation f)
+  AlgebraicGeometry.SheafOfModules.universalDerivationCorepresentableBy.{u, u, u, u} _ _ _ (universalDerivation f)
     (Stacks.Sheaves.Differentials.universalDerivation_isUniversal
       (inverseImageSheaf f) X.sheaf (inverseImageStructureMap f))
 
@@ -126,7 +126,7 @@ spaces `f : (X, 𝒪_X) ⟶ (S, 𝒪_S)` is its sheaf of relative differentials:
 @[stacks 08UV]
 noncomputable def cotangentComplex_homologyZeroIso (f : X ⟶ S) :
     (cotangentComplex f).homology 0 ≅ moduleOfDifferentials f :=
-  SheafOfModules.corepresentableByIso
+  AlgebraicGeometry.SheafOfModules.corepresentableByIso
     (CategoryTheory.Sheaf.derivationsFunctor_corepresentableBy
       (Opens.grothendieckTopology X.carrier) (inverseImageStructureMap f))
     (moduleOfDifferentials_corepresentableBy f)

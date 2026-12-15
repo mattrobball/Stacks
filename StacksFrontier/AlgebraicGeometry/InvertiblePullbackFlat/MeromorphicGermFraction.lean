@@ -57,31 +57,33 @@ of this file divide by `d` rather than cancel it.
 * [Stacks Project, Tag 02OW](https://stacks.math.columbia.edu/tag/02OW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (Y : Scheme.{u}) (y : Y)
+variable (Y : AlgebraicGeometry.Scheme.{u}) (y : Y)
 
 /-- The ring map `𝒪_{Y, y} ⟶ (𝒦_Y)_y` on stalks induced by `𝒪_Y ⟶ 𝒦_Y`. -/
 noncomputable def toTotalQuotientStalk :
-    ↑(Y.presheaf.stalk y) →+* ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
-  ((TopCat.Presheaf.stalkFunctor CommRingCat y).map Y.toTotalQuotientSheaf.hom).hom
+    ↑(Y.presheaf.stalk y) →+* ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
+  ((TopCat.Presheaf.stalkFunctor CommRingCat y).map (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom).hom
 
-variable [IsIntegral Y]
+variable [AlgebraicGeometry.IsIntegral Y]
 
 /-- **The stalk of `𝒦_Y` at a point of an integral scheme is the fraction field of the local
 ring there.** Every weakly associated point of an integral scheme is a generic point and every
 open has finitely many irreducible components, which are the two hypotheses of
 `AlgebraicGeometry.stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated`. -/
 theorem isFractionRing_stalk_totalQuotientSheaf :
-    letI : Algebra ↑(Y.presheaf.stalk y) ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
+    letI : Algebra ↑(Y.presheaf.stalk y) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
       (toTotalQuotientStalk Y y).toAlgebra
-    IsFractionRing ↑(Y.presheaf.stalk y) ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
+    IsFractionRing ↑(Y.presheaf.stalk y) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
   stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated Y
     (le_of_eq (weaklyAssociatedPointsOfScheme_eq_genericPoints Y))
     (fun U _ => Stacks.Divisors.finite_irreducibleComponents_opens Y U) y
@@ -90,28 +92,28 @@ theorem isFractionRing_stalk_totalQuotientSheaf :
 `𝒪_{Y, y} ⟶ (𝒦_Y)_y` is the inclusion of a domain in its fraction field. -/
 @[ega "IV 20.1.4" "special case"]
 theorem toTotalQuotientStalk_injective : Function.Injective (toTotalQuotientStalk Y y) := by
-  let : Algebra ↑(Y.presheaf.stalk y) ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
+  let : Algebra ↑(Y.presheaf.stalk y) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
     (toTotalQuotientStalk Y y).toAlgebra
   have := isFractionRing_stalk_totalQuotientSheaf Y y
   exact IsFractionRing.injective ↑(Y.presheaf.stalk y)
-    ↑(Y.totalQuotientSheaf.presheaf.stalk y)
+    ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y)
 
 /-- **A nonzero germ of `𝒪_Y` is invertible as a meromorphic function**, which is what lets a
 denominator be divided out rather than only cancelled. -/
 theorem isUnit_toTotalQuotientStalk {d : ↑(Y.presheaf.stalk y)} (hd : d ≠ 0) :
     IsUnit (toTotalQuotientStalk Y y d) := by
-  let : Algebra ↑(Y.presheaf.stalk y) ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
+  let : Algebra ↑(Y.presheaf.stalk y) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
     (toTotalQuotientStalk Y y).toAlgebra
   have := isFractionRing_stalk_totalQuotientSheaf Y y
-  exact IsLocalization.map_units ↑(Y.totalQuotientSheaf.presheaf.stalk y)
+  exact IsLocalization.map_units ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y)
     (⟨d, mem_nonZeroDivisors_of_ne_zero hd⟩ : nonZeroDivisors ↑(Y.presheaf.stalk y))
 
 /-- **A germ of a meromorphic function is `p / d`.** For `Y` integral, every element of the
 stalk of `𝒦_Y` at `y` satisfies `a d = p` with `p, d ∈ 𝒪_{Y, y}` and `d ≠ 0`. -/
-theorem exists_mul_toTotalQuotientStalk_eq (a : ↑(Y.totalQuotientSheaf.presheaf.stalk y)) :
+theorem exists_mul_toTotalQuotientStalk_eq (a : ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y)) :
     ∃ p d : ↑(Y.presheaf.stalk y), d ≠ 0 ∧
       a * toTotalQuotientStalk Y y d = toTotalQuotientStalk Y y p := by
-  let : Algebra ↑(Y.presheaf.stalk y) ↑(Y.totalQuotientSheaf.presheaf.stalk y) :=
+  let : Algebra ↑(Y.presheaf.stalk y) ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y) :=
     (toTotalQuotientStalk Y y).toAlgebra
   have := isFractionRing_stalk_totalQuotientSheaf Y y
   obtain ⟨⟨p, d, hd⟩, hpd⟩ := IsLocalization.surj
@@ -121,7 +123,7 @@ theorem exists_mul_toTotalQuotientStalk_eq (a : ↑(Y.totalQuotientSheaf.preshea
 /-- **Two germs of meromorphic functions share a denominator.** The product of the two separate
 denominators serves for both, which is what makes a *relation* between two multipliers readable
 on their numerators. -/
-theorem exists_mul_toTotalQuotientStalk_eq₂ (a b : ↑(Y.totalQuotientSheaf.presheaf.stalk y)) :
+theorem exists_mul_toTotalQuotientStalk_eq₂ (a b : ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y)) :
     ∃ p q d : ↑(Y.presheaf.stalk y), d ≠ 0 ∧
       a * toTotalQuotientStalk Y y d = toTotalQuotientStalk Y y p ∧
         b * toTotalQuotientStalk Y y d = toTotalQuotientStalk Y y q := by
@@ -136,7 +138,7 @@ theorem exists_mul_toTotalQuotientStalk_eq₂ (a b : ↑(Y.totalQuotientSheaf.pr
 written over a common denominator `d ≠ 0` with numerators `p` and `q`, and `p = v q`, then
 `a = v b` in the stalk of `𝒦_Y`. The local ring of an integral scheme is a domain, so `d` stays
 nonzero in the fraction field and cancels. -/
-theorem eq_mul_of_numerator_eq_mul {a b : ↑(Y.totalQuotientSheaf.presheaf.stalk y)}
+theorem eq_mul_of_numerator_eq_mul {a b : ↑((AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.stalk y)}
     {p q d v : ↑(Y.presheaf.stalk y)} (hd : d ≠ 0)
     (ha : a * toTotalQuotientStalk Y y d = toTotalQuotientStalk Y y p)
     (hb : b * toTotalQuotientStalk Y y d = toTotalQuotientStalk Y y q)
@@ -148,3 +150,4 @@ theorem eq_mul_of_numerator_eq_mul {a b : ↑(Y.totalQuotientSheaf.presheaf.stal
 end AlgebraicGeometry
 
 end
+end Stacks

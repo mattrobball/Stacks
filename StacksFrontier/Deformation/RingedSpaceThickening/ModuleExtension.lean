@@ -105,9 +105,10 @@ product and the Tag 01CC results are stated over; it is definitionally
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction MonoidalCategory
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.SheafOfModules.TensorPresentations (tensorSheafSwap tensorSheafSwap_naturality
@@ -691,3 +692,4 @@ theorem firstOrderExtensionAction_comp
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

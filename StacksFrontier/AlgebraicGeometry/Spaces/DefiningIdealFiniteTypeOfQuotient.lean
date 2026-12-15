@@ -34,6 +34,7 @@ of Stacks 09RP, the structure sheaf is of finite type, and Stacks 082T applies.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -41,13 +42,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The structure sheaf of an algebraic space is of finite type on its small étale site.** -/
@@ -64,14 +66,14 @@ the structure sheaf it determines is of finite presentation.** For a closed subs
 inclusion `i`, if `i_*𝒪_Z` is of finite presentation on the small étale site of `X`, then the
 defining ideal sheaf `𝓘` of `Z` is of finite type. -/
 theorem isFiniteTypeOnSite_definingIdealSheaf_of_isFinitePresentationOnSite
-    (h : (pushforwardStructureSheaf B S hS X Z).IsFinitePresentationOnSite) :
+    (h : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureSheaf B S hS X Z))) :
     SheafOfModules.IsFiniteTypeOnSite (definingIdealSheaf B S hS X Z).toSheafOfModules := by
   have : ∀ (U : (smallEtaleRingedSite B S hS X.obj X.property).C)
       (N : _root_.SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O).over U)),
       Small.{u, u + 1} N.sections :=
-    fun _ N => _root_.SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
+    fun _ N => SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
   exact Stacks.SheafOfModules.isFiniteTypeOnSite_X₁_of_shortExact_of_small
     (S := definingIdealShortComplex B S hS X Z)
     (definingIdealShortComplex_shortExact B S hS X Z)
@@ -80,3 +82,4 @@ theorem isFiniteTypeOnSite_definingIdealSheaf_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -120,23 +120,23 @@ end Geometry
 
 section Chart
 
-open Polynomial
+open _root_.Polynomial
 
 variable {A : Type*} [CommRing A]
 
 /-- The centre `J = (I, s) ⊆ A[s]` of the blowup at infinity over an affine chart `Spec A` of
 `X` on which `Z` is cut out by `I`. -/
 def infinityChartIdeal (I : Ideal A) : Ideal A[X] :=
-  I.map (C : A →+* A[X]) ⊔ Ideal.span {(X : A[X])}
+  I.map (C : A →+* A[X]) ⊔ Ideal.span {(Polynomial.X : A[X])}
 
 /-- The variable `s` lies in `J = (I, s)`. -/
-theorem X_mem_infinityChartIdeal (I : Ideal A) : (X : A[X]) ∈ infinityChartIdeal I := by
+theorem X_mem_infinityChartIdeal (I : Ideal A) : (Polynomial.X : A[X]) ∈ infinityChartIdeal I := by
   rw [infinityChartIdeal]
   exact Submodule.mem_sup_right (Ideal.mem_span_singleton_self _)
 
 /-- The power `sᵈ` lies in `Jᵈ`. -/
 theorem X_pow_mem_pow_infinityChartIdeal (I : Ideal A) (d : ℕ) :
-    (X : A[X]) ^ d ∈ infinityChartIdeal I ^ d :=
+    (Polynomial.X : A[X]) ^ d ∈ infinityChartIdeal I ^ d :=
   Ideal.pow_mem_pow (X_mem_infinityChartIdeal I) d
 
 /-- If `p ∈ Kᵃ` and `q ∈ Kᵇ`, then `p * q ∈ Kᴺ` whenever `N ≤ a + b`. -/
@@ -209,7 +209,7 @@ theorem pow_infinityChartIdeal_le_coeffFiltration (I : Ideal A) (m : ℕ) :
 /-- If `x ∈ Iⁿ` and `N ≤ n + j`, then `x sʲ ∈ Jᴺ`. -/
 private theorem C_mul_X_pow_mem_pow_infinityChartIdeal {I : Ideal A} {n j N : ℕ} {x : A}
     (hx : x ∈ I ^ n) (h : N ≤ n + j := by omega) :
-    C x * (X : A[X]) ^ j ∈ infinityChartIdeal I ^ N := by
+    C x * (Polynomial.X : A[X]) ^ j ∈ infinityChartIdeal I ^ N := by
   have h1 : (C x : A[X]) ∈ infinityChartIdeal I ^ n := by
     have h' := Ideal.mem_map_of_mem (C : A →+* A[X]) hx
     rw [Ideal.map_pow] at h'
@@ -243,40 +243,40 @@ theorem C_mem_pow_infinityChartIdeal {I : Ideal A} {n : ℕ} {x : A} (hx : x ∈
 /-- The chart `D₊(S) ⊆ W` over an affine chart `Spec A` of `X`: the affine blowup algebra
 `A[s][J/s]`, where `J = (I, s)`. -/
 abbrev infinityChartAlgebra (I : Ideal A) :
-    Subalgebra A[X] (Localization.Away (X : A[X])) :=
-  affineBlowup (infinityChartIdeal I) (X : A[X])
+    Subalgebra A[X] (Localization.Away (Polynomial.X : A[X])) :=
+  affineBlowup (infinityChartIdeal I) (Polynomial.X : A[X])
 
 /-- The element `p/sⁿ` of the chart, for `p ∈ Jⁿ`. -/
 def infinityChartMk (I : Ideal A) (n : ℕ) (p : A[X]) (hp : p ∈ infinityChartIdeal I ^ n) :
     infinityChartAlgebra I :=
-  ⟨Localization.mk p (⟨(X : A[X]) ^ n, n, rfl⟩ : Submonoid.powers (X : A[X])),
+  ⟨Localization.mk p (⟨(Polynomial.X : A[X]) ^ n, n, rfl⟩ : Submonoid.powers (Polynomial.X : A[X])),
     mk_mem_affineBlowup_of_mem_pow _ _ hp⟩
 
 /-- The underlying element of `infinityChartMk I n p hp` in the localization at `s` is the
 fraction `p/sⁿ`. -/
 theorem infinityChartMk_val (I : Ideal A) (n : ℕ) (p : A[X])
     (hp : p ∈ infinityChartIdeal I ^ n) :
-    (infinityChartMk I n p hp : Localization.Away (X : A[X])) =
-      Localization.mk p (⟨(X : A[X]) ^ n, n, rfl⟩ : Submonoid.powers (X : A[X])) := rfl
+    (infinityChartMk I n p hp : Localization.Away (Polynomial.X : A[X])) =
+      Localization.mk p (⟨(Polynomial.X : A[X]) ^ n, n, rfl⟩ : Submonoid.powers (Polynomial.X : A[X])) := rfl
 
 /-- Every element of the chart is a fraction `p/sᵐ` with `p ∈ Jᵐ`. -/
 private theorem exists_infinityChartMk (I : Ideal A) (z : infinityChartAlgebra I) :
     ∃ (m : ℕ) (p : A[X]) (hp : p ∈ infinityChartIdeal I ^ m), z = infinityChartMk I m p hp := by
-  obtain ⟨m, p, hp, hzp⟩ := (affineBlowup_mem_iff (infinityChartIdeal I) (X : A[X])
+  obtain ⟨m, p, hp, hzp⟩ := (affineBlowup_mem_iff (infinityChartIdeal I) (Polynomial.X : A[X])
     (X_mem_infinityChartIdeal I) z.val).mp z.property
   exact ⟨m, p, hp, Subtype.ext hzp⟩
 
 /-- The ideal `(s)` of the chart: the ideal cutting out the exceptional divisor `E`, and equally
 the fibre at infinity `W_∞`, on `D₊(S)`. -/
 def infinityChartFibreIdeal (I : Ideal A) : Ideal (infinityChartAlgebra I) :=
-  Ideal.span {algebraMap A[X] (infinityChartAlgebra I) (X : A[X])}
+  Ideal.span {algebraMap A[X] (infinityChartAlgebra I) (Polynomial.X : A[X])}
 
 /-- The image of `s` in the chart is the fraction `s/s⁰`. -/
 theorem algebraMap_X_eq_infinityChartMk (I : Ideal A) :
-    algebraMap A[X] (infinityChartAlgebra I) (X : A[X]) = infinityChartMk I 0 X (by simp) := by
+    algebraMap A[X] (infinityChartAlgebra I) (Polynomial.X : A[X]) = infinityChartMk I 0 Polynomial.X (by simp) := by
   apply Subtype.ext
   rw [infinityChartMk_val]
-  change Localization.mk (X : A[X]) 1 = _
+  change Localization.mk (Polynomial.X : A[X]) 1 = _
   congr 1
 
 /-- Two fractions on the chart agree exactly when they agree after clearing denominators: `s` is
@@ -284,7 +284,7 @@ a nonzerodivisor in `A[s]`, so no torsion intervenes. -/
 theorem infinityChartMk_eq_iff {I : Ideal A} {n m : ℕ} {p q : A[X]}
     (hp : p ∈ infinityChartIdeal I ^ n) (hq : q ∈ infinityChartIdeal I ^ m) :
     infinityChartMk I n p hp = infinityChartMk I m q hq ↔
-      (X : A[X]) ^ m * p = (X : A[X]) ^ n * q := by
+      (Polynomial.X : A[X]) ^ m * p = (Polynomial.X : A[X]) ^ n * q := by
   rw [Subtype.ext_iff, infinityChartMk_val, infinityChartMk_val, affineBlowup_repr_eq_iff]
   refine ⟨fun ⟨k, hk⟩ => ?_, fun h => ⟨0, by rw [h]; ring⟩⟩
   exact sub_eq_zero.mp
@@ -326,13 +326,13 @@ theorem infinityChartMk_mul {I : Ideal A} {n m : ℕ} {p q : A[X]}
   change Localization.mk p _ * Localization.mk q _ = _
   rw [Localization.mk_mul, infinityChartMk_val]
   congr 1
-  exact Subtype.ext (pow_add (X : A[X]) n m).symm
+  exact Subtype.ext (pow_add (Polynomial.X : A[X]) n m).symm
 
 /-- The fraction `1/s⁰` is the unit of the chart. -/
 theorem infinityChartMk_one (I : Ideal A) : infinityChartMk I 0 1 (by simp) = 1 := by
   apply Subtype.ext
   change Localization.mk (1 : A[X]) _ = 1
-  rw [show (⟨(X : A[X]) ^ 0, 0, rfl⟩ : Submonoid.powers (X : A[X])) = 1 from
+  rw [show (⟨(Polynomial.X : A[X]) ^ 0, 0, rfl⟩ : Submonoid.powers (Polynomial.X : A[X])) = 1 from
     Subtype.ext (pow_zero _)]
   exact Localization.mk_one
 
@@ -347,7 +347,7 @@ theorem infinityChartMk_zero (I : Ideal A) (N : ℕ) :
 theorem infinityChartMk_shift {I : Ideal A} {n : ℕ} {p : A[X]}
     (hp : p ∈ infinityChartIdeal I ^ n) (d : ℕ) :
     infinityChartMk I n p hp =
-      infinityChartMk I (n + d) (p * (X : A[X]) ^ d)
+      infinityChartMk I (n + d) (p * (Polynomial.X : A[X]) ^ d)
         (by
           rw [pow_add]
           exact Ideal.mul_mem_mul hp (X_pow_mem_pow_infinityChartIdeal I d)) := by
@@ -357,19 +357,19 @@ theorem infinityChartMk_shift {I : Ideal A} {n : ℕ} {p : A[X]}
 /-- `s * (p/sᵐ) = ps/sᵐ` on the chart. -/
 theorem algebraMap_X_mul_infinityChartMk {I : Ideal A} {m : ℕ} {p : A[X]}
     (hp : p ∈ infinityChartIdeal I ^ m) :
-    algebraMap A[X] (infinityChartAlgebra I) (X : A[X]) * infinityChartMk I m p hp =
-      infinityChartMk I m (p * (X : A[X])) (Ideal.mul_mem_right _ _ hp) := by
+    algebraMap A[X] (infinityChartAlgebra I) (Polynomial.X : A[X]) * infinityChartMk I m p hp =
+      infinityChartMk I m (p * (Polynomial.X : A[X])) (Ideal.mul_mem_right _ _ hp) := by
   rw [algebraMap_X_eq_infinityChartMk, mul_comm, infinityChartMk_mul]
   rfl
 
 /-- If `p ∈ Jᵐ` and `sᵐ q = s^(N+1) p`, then `q ∈ J^(N+1)`. -/
 theorem mem_pow_succ_of_X_pow_mul_eq {I : Ideal A} {N m : ℕ} {q p : A[X]}
     (hp : p ∈ infinityChartIdeal I ^ m)
-    (h : (X : A[X]) ^ m * q = (X : A[X]) ^ (N + 1) * p) :
+    (h : (Polynomial.X : A[X]) ^ m * q = (Polynomial.X : A[X]) ^ (N + 1) * p) :
     q ∈ infinityChartIdeal I ^ (N + 1) := by
   rw [mem_pow_infinityChartIdeal_iff]
   intro d
-  have h1 : q.coeff d = (p * (X : A[X]) ^ (N + 1)).coeff (d + m) := by
+  have h1 : q.coeff d = (p * (Polynomial.X : A[X]) ^ (N + 1)).coeff (d + m) := by
     have h2 := congrArg (fun f : A[X] => f.coeff (d + m)) h
     simpa [Polynomial.coeff_X_pow_mul, mul_comm] using h2
   rw [Polynomial.coeff_mul_X_pow'] at h1
@@ -404,7 +404,7 @@ theorem infinityChartMk_mem_fibreIdeal_iff {I : Ideal A} {N : ℕ} {q : A[X]}
 /-- If `xₙ ∈ Iⁿ` for every `n`, then `∑ₙ xₙ s^(N - n)` lies in `Jᴺ`. -/
 theorem sum_C_mul_X_pow_mem_pow_infinityChartIdeal (I : Ideal A) (s : Finset ℕ) (x : ℕ → A)
     (hx : ∀ n, x n ∈ I ^ n) (N : ℕ) :
-    (∑ n ∈ s, C (x n) * (X : A[X]) ^ (N - n)) ∈ infinityChartIdeal I ^ N := by
+    (∑ n ∈ s, C (x n) * (Polynomial.X : A[X]) ^ (N - n)) ∈ infinityChartIdeal I ^ N := by
   exact Ideal.sum_mem _ fun n _ => C_mul_X_pow_mem_pow_infinityChartIdeal (hx n)
 
 /-- For `xₙ ∈ Iⁿ` and indices `n ≤ N`, the sum `∑ₙ xₙ/sⁿ` on the chart is the single fraction
@@ -412,21 +412,21 @@ theorem sum_C_mul_X_pow_mem_pow_infinityChartIdeal (I : Ideal A) (s : Finset ℕ
 theorem sum_infinityChartMk_C (I : Ideal A) (x : ℕ → A) (hx : ∀ n, x n ∈ I ^ n) (N : ℕ)
     (s : Finset ℕ) (hN : ∀ n ∈ s, n ≤ N) :
     ∑ n ∈ s, infinityChartMk I n (C (x n)) (C_mem_pow_infinityChartIdeal (hx n)) =
-      infinityChartMk I N (∑ n ∈ s, C (x n) * (X : A[X]) ^ (N - n))
+      infinityChartMk I N (∑ n ∈ s, C (x n) * (Polynomial.X : A[X]) ^ (N - n))
         (sum_C_mul_X_pow_mem_pow_infinityChartIdeal I s x hx N) := by
   induction s using Finset.induction_on with
   | empty => simpa using (infinityChartMk_zero I N).symm
   | insert a s ha ih =>
       have hle : a ≤ N := hN a (Finset.mem_insert_self a s)
       have h1 : infinityChartMk I a (C (x a)) (C_mem_pow_infinityChartIdeal (hx a)) =
-          infinityChartMk I N (C (x a) * (X : A[X]) ^ (N - a))
+          infinityChartMk I N (C (x a) * (Polynomial.X : A[X]) ^ (N - a))
             (C_mul_X_pow_mem_pow_infinityChartIdeal (hx a)) :=
         (infinityChartMk_shift (C_mem_pow_infinityChartIdeal (hx a)) (N - a)).trans
           (infinityChartMk_congr (by omega) rfl)
       rw [Finset.sum_insert ha, h1, ih (fun n hn => hN n (Finset.mem_insert_of_mem hn)),
         infinityChartMk_add]
       exact infinityChartMk_congr rfl
-        (Finset.sum_insert (f := fun n => C (x n) * (X : A[X]) ^ (N - n)) ha).symm
+        (Finset.sum_insert (f := fun n => C (x n) * (Polynomial.X : A[X]) ^ (N - n)) ha).symm
 
 /-- The class of `x/sⁿ`, for `x ∈ Iⁿ`, in the fibre `A[s][J/s] ⧸ (s)` of the chart over the
 exceptional divisor. -/
@@ -480,7 +480,7 @@ private theorem sum_infinityChartClass_eq_mk {I : Ideal A} (x : ℕ → A) (hx :
     (s : Finset ℕ) (N : ℕ) (hN : ∀ n ∈ s, n ≤ N) :
     ∑ n ∈ s, infinityChartClass I n (x n) (hx n) =
       Ideal.Quotient.mk (infinityChartFibreIdeal I)
-        (infinityChartMk I N (∑ n ∈ s, C (x n) * (X : A[X]) ^ (N - n))
+        (infinityChartMk I N (∑ n ∈ s, C (x n) * (Polynomial.X : A[X]) ^ (N - n))
           (sum_C_mul_X_pow_mem_pow_infinityChartIdeal I s x hx N)) := by
   rw [← sum_infinityChartMk_C I x hx N s hN]
   exact (map_sum (Ideal.Quotient.mk (infinityChartFibreIdeal I)).toAddMonoidHom _ _).symm
@@ -497,7 +497,7 @@ theorem mem_pow_succ_of_sum_infinityChartClass_eq_zero {I : Ideal A} (x : ℕ �
   rw [sum_infinityChartClass_eq_mk x hx s N hN, Ideal.Quotient.eq_zero_iff_mem,
     infinityChartMk_mem_fibreIdeal_iff, mem_pow_infinityChartIdeal_iff] at h
   intro n hn
-  have hcoeff : (∑ k ∈ s, C (x k) * (X : A[X]) ^ (N - k)).coeff (N - n) = x n := by
+  have hcoeff : (∑ k ∈ s, C (x k) * (Polynomial.X : A[X]) ^ (N - k)).coeff (N - n) = x n := by
     rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single_of_mem n hn]
     · simp
     · intro k hk hkn
@@ -513,7 +513,7 @@ theorem mem_pow_succ_of_sum_infinityChartClass_eq_zero {I : Ideal A} (x : ℕ �
 
 /-- The part of `p` of degree at most `m`, written as `∑_{n ≤ m} p_{m-n} s^(m - n)`. -/
 def truncateDegreeLE (p : A[X]) (m : ℕ) : A[X] :=
-  ∑ n ∈ Finset.range (m + 1), C (p.coeff (m - n)) * (X : A[X]) ^ (m - n)
+  ∑ n ∈ Finset.range (m + 1), C (p.coeff (m - n)) * (Polynomial.X : A[X]) ^ (m - n)
 
 /-- The coefficient of `sʲ` in `truncateDegreeLE p m` is that of `p` for `j ≤ m`, and `0`
 otherwise. -/
@@ -582,7 +582,7 @@ theorem exists_sum_infinityChartClass {I : Ideal A}
   rw [sum_infinityChartClass_eq_mk _ hx (Finset.range (m + 1)) m
     (fun n hn => by simpa [Nat.lt_succ_iff] using hn)]
   have heq : (∑ n ∈ Finset.range (m + 1),
-      C (if n ≤ m then p.coeff (m - n) else 0) * (X : A[X]) ^ (m - n)) =
+      C (if n ≤ m then p.coeff (m - n) else 0) * (Polynomial.X : A[X]) ^ (m - n)) =
       truncateDegreeLE p m := by
     refine Finset.sum_congr rfl fun n hn => ?_
     have hn' : n ≤ m := by simpa [Nat.lt_succ_iff] using hn
@@ -590,7 +590,7 @@ theorem exists_sum_infinityChartClass {I : Ideal A}
   rw [Ideal.Quotient.eq]
   have hdiff : infinityChartMk I m p hp -
       infinityChartMk I m (∑ n ∈ Finset.range (m + 1),
-        C (if n ≤ m then p.coeff (m - n) else 0) * (X : A[X]) ^ (m - n))
+        C (if n ≤ m then p.coeff (m - n) else 0) * (Polynomial.X : A[X]) ^ (m - n))
         (sum_C_mul_X_pow_mem_pow_infinityChartIdeal I _ _ hx m) =
       infinityChartMk I m (p - truncateDegreeLE p m)
         (sub_mem hp (truncateDegreeLE_mem hp)) := by

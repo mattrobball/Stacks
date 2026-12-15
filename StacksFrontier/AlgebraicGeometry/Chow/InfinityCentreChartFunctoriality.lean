@@ -96,7 +96,7 @@ end Stacks.Blowup
 
 namespace Stacks.Chow
 
-open Polynomial Stacks.Blowup
+open _root_.Polynomial Stacks.Blowup
 
 variable {A A' : Type*} [CommRing A] [CommRing A'] (f : A →+* A') {I : Ideal A} {I' : Ideal A'}
   (hI : I.map f ≤ I')

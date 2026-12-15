@@ -46,17 +46,19 @@ has the relative property of **Stacks 03YK** for surjectivity of morphisms of al
 * [Stacks Project, Tag 06D7](https://stacks.math.columbia.edu/tag/06D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
 
 /-- A morphism of the site into the scheme of structure constants over `S`, from a scheme
 morphism into the scheme of structure constants. -/
@@ -65,7 +67,7 @@ noncomputable def structureConstantsPoint (U : BigFppfOver B S hS)
     U ⟶ structureConstantsOver B S hS d :=
   Over.homMk
     (ObjectProperty.homMk (pullback.lift q (B.inclusion.map U.hom)
-      (specULiftZIsTerminal.hom_ext _ _)))
+      (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)))
     (ObjectProperty.hom_ext _ (pullback.lift_snd _ _ _))
 
 /-- The underlying scheme morphism of `structureConstantsPoint q` is the morphism into the fibre
@@ -74,7 +76,7 @@ product given by `q` and the structure morphism to `S`. -/
 theorem toScheme_map_structureConstantsPoint (U : BigFppfOver B S hS)
     (q : (BigFppfOver.toScheme B S hS).obj U ⟶ structureConstantsSpec.{u} d) :
     (BigFppfOver.toScheme B S hS).map (structureConstantsPoint B S hS d U q) =
-      pullback.lift q (B.inclusion.map U.hom) (specULiftZIsTerminal.hom_ext _ _) :=
+      pullback.lift q (B.inclusion.map U.hom) (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _) :=
   rfl
 
 /-- The underlying scheme morphism of `structureConstantsPoint q`, followed by the projection to
@@ -116,7 +118,7 @@ the base change of the universal cover along it with the given cover, over the b
 theorem exists_structureConstantsPoint_iso_of_isFieldObject (y : FiniteCover B S hS d)
     (hy : IsFieldObject B S hS y.U) :
     ∃ (h : y.U ⟶ structureConstantsOver B S hS d)
-      (e : pullback (universalFiniteCoverMapOver B S hS d) h ≅ y.Z),
+      (e : Limits.pullback (universalFiniteCoverMapOver B S hS d) h ≅ y.Z),
       e.hom ≫ y.q = pullback.snd (universalFiniteCoverMapOver B S hS d) h := by
   obtain ⟨k, hk, ⟨ek⟩⟩ := hy
   let : Field k := hk
@@ -152,7 +154,7 @@ theorem isSurjectiveOnObjects_finiteCoverUniversalAtlas :
     IsSurjectiveOnObjects B S hS
       (schemeFibredCategory B S hS (structureConstantsOver B S hS d)).val.p
       (finiteCoverFibered B S hS d).val.p
-      (CatFiberedInGroupoids.homFunctor (finiteCoverUniversalAtlas B S hS d)) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (finiteCoverUniversalAtlas B S hS d)) := by
   intro U hU y hy
   subst hy
   obtain ⟨h, e, he⟩ := exists_structureConstantsPoint_iso_of_isFieldObject B S hS d y hU
@@ -180,3 +182,4 @@ theorem hasRelativeProperty_surjective_finiteCoverUniversalAtlas :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

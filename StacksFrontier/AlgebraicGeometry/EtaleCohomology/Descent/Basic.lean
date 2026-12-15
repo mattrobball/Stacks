@@ -203,10 +203,10 @@ theorem exists_finite_affine_etale_refinement {X : Scheme.{u}} [IsAffine X]
 
 /-- **Every point of a scheme has an affine étale neighbourhood.** -/
 theorem exists_affine_etale_neighborhood {V : Scheme.{u}} (v : V) :
-    ∃ (N : EtaleNeighborhood V v), IsAffine N.scheme := by
+    ∃ (N : AlgebraicGeometry.EtaleNeighborhood V v), IsAffine N.scheme := by
   let 𝒜 := V.affineCover
   obtain ⟨x, hx⟩ := 𝒜.covers v
-  let N : EtaleNeighborhood V v :=
+  let N : AlgebraicGeometry.EtaleNeighborhood V v :=
     { scheme := 𝒜.X (𝒜.idx v)
       point := x
       toBase := 𝒜.f (𝒜.idx v)
@@ -334,7 +334,7 @@ theorem hasPropertyB_of_etaleNeighborhood_decomposition
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (h : ∀ {V : Scheme.{u}} (g : V ⟶ Y) [Etale g]
       (U : (pullback f g).Cover.{u} Scheme.etalePrecoverage) (v : V),
-      ∃ (N : EtaleNeighborhood V v)
+      ∃ (N : AlgebraicGeometry.EtaleNeighborhood V v)
         (q : pullback f (N.toBase ≫ g) ⟶ pullback f g),
         q ≫ pullback.fst f g = pullback.fst f (N.toBase ≫ g) ∧
         q ≫ pullback.snd f g = pullback.snd f (N.toBase ≫ g) ≫ N.toBase ∧
@@ -411,7 +411,7 @@ private theorem integral_has_local_decomposition
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
     {V : Scheme.{u}} (g : V ⟶ Y) [Etale g]
     (U : (pullback f g).Cover.{u} Scheme.etalePrecoverage) (v : V) :
-    ∃ (N : EtaleNeighborhood V v)
+    ∃ (N : AlgebraicGeometry.EtaleNeighborhood V v)
       (q : pullback f (N.toBase ≫ g) ⟶ pullback f g),
       q ≫ pullback.fst f g = pullback.fst f (N.toBase ≫ g) ∧
       q ≫ pullback.snd f g = pullback.snd f (N.toBase ≫ g) ≫ N.toBase ∧
@@ -448,7 +448,7 @@ private theorem integral_has_local_decomposition
   obtain ⟨qᵢ, hqᵢ₁, hqᵢ₂, A, eᵢ, aᵢ, haᵢ⟩ := h𝒱 j
   let : Etale (𝒱.f j) := 𝒱.map_prop j
   let : Etale (𝒱.f j ≫ N.toBase) := Etale.etale_comp (𝒱.f j) N.toBase
-  let N' : EtaleNeighborhood V v :=
+  let N' : AlgebraicGeometry.EtaleNeighborhood V v :=
     { scheme := 𝒱.X j
       point := y
       toBase := 𝒱.f j ≫ N.toBase

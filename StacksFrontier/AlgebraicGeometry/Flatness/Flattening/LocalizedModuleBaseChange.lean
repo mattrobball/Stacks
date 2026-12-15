@@ -68,13 +68,15 @@ the instance.
 * [Stacks Project, Tag 0AT8](https://stacks.math.columbia.edu/tag/0AT8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FinitelyPresentedLocalizedModuleSituation
 
@@ -195,3 +197,4 @@ end FinitelyPresentedLocalizedModuleSituation
 end AlgebraicGeometry
 
 end
+end Stacks

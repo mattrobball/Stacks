@@ -78,15 +78,17 @@ the terminal scheme, which is how this library spells absolute Deligne–Mumford
 * [Stacks Project, Tag 0CIY](https://stacks.math.columbia.edu/tag/0CIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (3) of Stacks 0CIY.** There are an algebraic space `W` with a surjective, flat,
 locally finitely presented 1-morphism `c : W ⟶ 𝒴` and an algebraic space `T` with a surjective
@@ -115,21 +117,21 @@ abbrev HasUnramifiedEtalePresentationOverFlatCover
 every 2-fibre product of `(𝟙 V, g)`: the trivial base change square of `g` is one of them, and
 the comparison into it is `cc`. -/
 theorem isRelativelyEtale_preHom_diagramCone_trivialBaseChange
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : 𝒜 ⟶ fibredCategory B S hS V)
     (cc : fibredCategory B S hS U ⟶ 𝒜) (hcc : IsRelativelyEtale B S hS cc)
     (h : U ⟶ V) (e : (associatedMap B S hS h).val ≅ cc ≫ g)
-    (Q : Bicategory.TwoCommSq (𝟙 (fibredCategory B S hS V)) g)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
-    (k : Bicategory.TwoCommSq.PreHom
-      (diagramCone B S hS g (cc ≫ (Bicategory.trivialBaseChangeSquare g).swap.snd) (𝟙 _) h
+    (Q : CategoryTheory.Bicategory.TwoCommSq (𝟙 (fibredCategory B S hS V)) g)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (diagramCone B S hS g (cc ≫ (CategoryTheory.Bicategory.trivialBaseChangeSquare g).swap.snd) (𝟙 _) h
         (Bicategory.whiskerRightIso e (𝟙 _) ≪≫
-          Bicategory.whiskerLeftIso cc (Bicategory.trivialBaseChangeSquare g).swap.iso)) Q) :
+          Bicategory.whiskerLeftIso cc (CategoryTheory.Bicategory.trivialBaseChangeSquare g).swap.iso)) Q) :
     IsRelativelyEtale B S hS k.hom :=
   isRelativelyEtale_preHom_diagramCone_of_chart B S hS g (𝟙 _)
-    (Bicategory.trivialBaseChangeSquare g).swap
-    (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare g
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g
+    (CategoryTheory.Bicategory.trivialBaseChangeSquare g).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare g
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g
         (𝟙 _))))
     cc hcc h e Q hQ k
 
@@ -178,11 +180,11 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_unramified_snd
     (t ≫ (twoFibreProductSquareAlgebraicStacks B S hS f c).snd).hom
   exact ⟨T, W, hT, hW,
     Bicategory.InducedBicategory.mkHom
-      (t.hom ≫ (Bicategory.trivialBaseChangeSquare
+      (t.hom ≫ (CategoryTheory.Bicategory.trivialBaseChangeSquare
         (twoFibreProductSquareAlgebraicStacks B S hS f c).snd.hom).swap.snd),
     Bicategory.InducedBicategory.mkHom (𝟙 _), hTW,
     Bicategory.whiskerRightIso e (𝟙 _) ≪≫
-      Bicategory.whiskerLeftIso t.hom (Bicategory.trivialBaseChangeSquare
+      Bicategory.whiskerLeftIso t.hom (CategoryTheory.Bicategory.trivialBaseChangeSquare
         (twoFibreProductSquareAlgebraicStacks B S hS f c).snd.hom).swap.iso,
     htSurj,
     isRelativelySmooth_id B S hS (isRepresentableByAlgebraicSpace_fibredCategory B S hS W hW),
@@ -236,24 +238,24 @@ theorem isUnramifiedOnEveryEtaleDiagram_of_isUnramified_baseChange
   classical
   refine ⟨hf, ?_⟩
   intro U V hU hV a b h η hk
-  have hJfFP : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hJfFP : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom b.hom)
-  have kk : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
+  have kk : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
     Quotient.out (hJfFP.from _)
   have hccet : IsRelativelyEtale B S hS kk.hom := hk _ hJfFP kk
   have e : (associatedMap B S hS h).val ≅
       kk.hom ≫ (twoFibreProductSquareAlgebraicStacks B S hS f b).snd.hom := kk.isoFst
   exact (hbc V hV b).2 U V hU hV
     (Bicategory.InducedBicategory.mkHom (kk.hom ≫
-      (Bicategory.trivialBaseChangeSquare
+      (CategoryTheory.Bicategory.trivialBaseChangeSquare
         (twoFibreProductSquareAlgebraicStacks B S hS f b).snd.hom).swap.snd))
     (Bicategory.InducedBicategory.mkHom (𝟙 _)) h
     (Bicategory.whiskerRightIso e (𝟙 _) ≪≫
-      Bicategory.whiskerLeftIso kk.hom (Bicategory.trivialBaseChangeSquare
+      Bicategory.whiskerLeftIso kk.hom (CategoryTheory.Bicategory.trivialBaseChangeSquare
         (twoFibreProductSquareAlgebraicStacks B S hS f b).snd.hom).swap.iso)
     (isRelativelySmooth_id B S hS (isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV))
     (isRelativelyEtale_preHom_diagramCone_trivialBaseChange B S hS
@@ -281,7 +283,7 @@ theorem hasUnramifiedEtalePresentationOverFlatCover_of_isUnramifiedOnEveryEtaleD
       (AlgebraicStacks.isDeligneMumfordStack_twoFibreProduct_algebraicSpace.{u, w}
         B S hS B.contains_terminal hForward f hf.1 V hV c)
   have hT : IsAlgebraicSpace B S hS (yoneda.obj W') := isAlgebraicSpace_yoneda B S hS W'
-  set eU := PresheafOfCategories.sliceElementsEquivalenceOver W' with heU
+  set eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W' with heU
   set cc : fibredCategory B S hS (yoneda.obj W') ⟶
       (twoFibreProductSquareAlgebraicStacks B S hS f c).pt.val :=
     equivalenceOverInvMap B S hS (yoneda.obj W') eU ≫ pres with hcc
@@ -292,13 +294,13 @@ theorem hasUnramifiedEtalePresentationOverFlatCover_of_isUnramifiedOnEveryEtaleD
   have hccsu : IsSurjectiveOnObjects B S hS
       (fibredCategory B S hS (yoneda.obj W')).val.p
       (twoFibreProductSquareAlgebraicStacks B S hS f c).pt.val.val.p
-      (CatFiberedInGroupoids.homFunctor cc) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor cc) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS (yoneda.obj W')).val.p
       (schemeFibredCategory B S hS W').val.p
       (twoFibreProductSquareAlgebraicStacks B S hS f c).pt.val.val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS (yoneda.obj W') eU))
-      (CatFiberedInGroupoids.homFunctor pres)
-      (CatFiberedInGroupoids.homFunctor_comp_p pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS (yoneda.obj W') eU))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pres)
       (isSurjectiveOnObjects_equivalenceOverInvMap
         (𝒳 := schemeFibredCategory B S hS W') B S hS (yoneda.obj W') eU)
       hpressu
@@ -313,20 +315,20 @@ theorem hasUnramifiedEtalePresentationOverFlatCover_of_isUnramifiedOnEveryEtaleD
     (t ≫ (twoFibreProductSquareAlgebraicStacks B S hS f c).snd).hom with hTWdef
   obtain ⟨e⟩ := nonempty_iso_associatedMap_representingMap B S hS
     (t ≫ (twoFibreProductSquareAlgebraicStacks B S hS f c).snd).hom
-  have hJfFP : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hJfFP : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom c.hom)
   have hunr : Space.IsUnramified B S hS hTW :=
     hf.2 (yoneda.obj W') V hT hV
       (Bicategory.InducedBicategory.mkHom (cc ≫
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom c.hom).swap.snd)) c hTW
       (Bicategory.whiskerRightIso e v ≪≫ Bicategory.whiskerLeftIso cc
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap.iso)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap.iso)
       (isRelativelyEtale_preHom_diagramCone_of_chart B S hS f.hom v
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom c.hom).swap
         hJfFP cc hccet hTW e)
   -- the smooth presentation is surjective, flat and locally of finite presentation
   have hcFlat : AlgebraicStacks.IsFlat B S hS c :=
@@ -369,3 +371,4 @@ theorem isUnramified_tfae_of_existsEtalePresentationOfIsAbsolutelyDM
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

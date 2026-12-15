@@ -129,24 +129,24 @@ include hp in
 characteristic `p`.** By Tag 0A27 `X` is affine or projective. If affine, this is Tag 0A3K (1);
 if projective, `X` is proper of dimension one and this is the proper case of Tag 0A3N. -/
 theorem subsingleton_etaleH_constantZMod_of_isCurve {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
+    [AlgebraicGeometry.IsCurve k g] [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{w, u + 1} (Stacks.ArtinSchreier.etaleConstantZMod X p) q) := by
   have : Fact p.Prime := ⟨hp⟩
-  rcases isAffine_or_isProjectiveMorphism k g with h | h
+  rcases AlgebraicGeometry.isAffine_or_isProjectiveMorphism k g with h | h
   · exact Stacks.ArtinSchreier.subsingleton_etaleH_constantZMod_of_isAffine_constantSequence p X
       (Stacks.ArtinSchreier.natCast_eq_zero_of_charP k p g) q hq
-  · have : IsProper g := isProper_of_isProjectiveMorphism g h
+  · have : IsProper g := AlgebraicGeometry.isProper_of_isProjectiveMorphism g h
     refine Stacks.ArtinSchreier.subsingleton_etaleH_constantZMod_of_isProper_of_isAlgClosed hp k
       g 1 ?_ q hq
-    rw [IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)]
+    rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)]
     rfl
 
 include hp in
 /-- **`H^q(X, F) = 0` for `q ≥ 2`** for a constant sheaf `F` with value cyclic of order `p` on a
 curve over an algebraically closed field of characteristic `p`. -/
 theorem subsingleton_sheafH_constantSheaf_of_isCurve {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
+    [AlgebraicGeometry.IsCurve k g] [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (E : AddCommGrpCat.{u + 1}) (hE : Nonempty (E ≃+ ZMod p)) (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{w}
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) q) := by
@@ -172,14 +172,14 @@ include hp in
 constant sheaf `F` with value cyclic of order `p`: a nonempty open of a curve is a curve, and the
 empty scheme has no cohomology. -/
 theorem subsingleton_sheafH_inverseImage_constantSheaf_opens {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] (E : AddCommGrpCat.{u + 1})
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod p)) (U : X.Opens)
     [HasExt.{w} (Sheaf (U : Scheme.{u}).smallEtaleTopology AddCommGrpCat.{u + 1})]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{w} ((etaleAbelianInverseImage.{u, 0} U.ι).obj
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E)) q) := by
   by_cases hU : Nonempty U
-  · have : IsCurve k (U.ι ≫ g) := isCurve_opensι_comp k g U
+  · have : AlgebraicGeometry.IsCurve k (U.ι ≫ g) := AlgebraicGeometry.isCurve_opensι_comp k g U
     exact subsingleton_sheafH_inverseImage_constantSheaf U.ι E q
       (subsingleton_sheafH_constantSheaf_of_isCurve hp (U.ι ≫ g) E hE q hq)
   · have : IsEmpty U := not_nonempty_iff.mp hU
@@ -199,7 +199,7 @@ with value cyclic of order `p` on a curve over an algebraically closed field of 
 `p`: in degree `0` this is Tag 0A3I in degree zero, and in degrees `≥ 2` both sides vanish,
 `X_{k'}` being a curve over the algebraically closed field `k'` of characteristic `p`. -/
 theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_of_ne_one {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] (E : AddCommGrpCat.{u + 1})
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod p)) (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf (scalarExtension k k' g).smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -210,7 +210,7 @@ theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_of_ne_one {X : Sch
   · exact bijective_etaleCohomologyRestrictionMap_scalarExtensionFst_zero k k' g _
   · have hq2 : 2 ≤ q := by omega
     have : CharP k' p := charP_of_injective_algebraMap' k p
-    have : IsCurve k' (scalarExtensionSnd k k' g) := isCurve_scalarExtension k k' g
+    have : AlgebraicGeometry.IsCurve k' (scalarExtensionSnd k k' g) := isCurve_scalarExtension k k' g
     have h₁ := subsingleton_sheafH_constantSheaf_of_isCurve hp g E hE q hq2
     have h₂ := subsingleton_sheafH_inverseImage_constantSheaf (scalarExtensionFst k k' g) E q
       (subsingleton_sheafH_constantSheaf_of_isCurve hp (scalarExtensionSnd k k' g) E hE q hq2)
@@ -224,7 +224,7 @@ order `p`. Statements (1), (2), (3), (8) follow from `H^q = 0` for `q ≥ 2` on 
 statements (4), (6) are vacuous (`F` is not torsion prime to `p` unless zero), statement (5) is
 Tag 0A3P (1), and statement (7) holds outside degree one. -/
 theorem curveStatements_constantSheaf_of_charP_of {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
+    [AlgebraicGeometry.IsCurve k g] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (E : AddCommGrpCat.{u + 1}) (hE : Nonempty (E ≃+ ZMod p))
     (h7 : IsProper g → ∀ (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
         [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
@@ -275,7 +275,7 @@ by two affine opens (`Stacks.TwoAffineCech.exists_isAffineOpen_sup_eq_top`), who
 is affine by separatedness, and Tag 0A3P (2) in degree one holds for such a scheme
 (`Stacks.ArtinSchreier.bijective_etaleCohomologyRestrictionMap_constantZMod_one_of_cover`). -/
 theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_one_of_isProper {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsCurve k g] [IsProper g] (E : AddCommGrpCat.{u + 1})
+    (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [IsProper g] (E : AddCommGrpCat.{u + 1})
     (hE : Nonempty (E ≃+ ZMod p)) (k' : Type u) [Field k'] [Algebra k k'] [IsAlgClosed k']
     [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{u + 1} (Sheaf (scalarExtension k k' g).smallEtaleTopology AddCommGrpCat.{u + 1})] :
@@ -284,13 +284,13 @@ theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_one_of_isProper {X
   obtain ⟨e⟩ := hE
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : X.IsSeparated := by
     refine ⟨?_⟩
     have : IsSeparated (g ≫ Limits.terminal.from (Spec (.of k))) := inferInstance
     simpa using this
   obtain ⟨U, V, hU, hV, hUV⟩ := Stacks.TwoAffineCech.exists_isAffineOpen_sup_eq_top X
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)).le
   have h := Stacks.ArtinSchreier.bijective_etaleCohomologyRestrictionMap_constantZMod_one_of_cover
     hp k k' g U V hUV hU hV (hU.inf hV)
   exact etaleCohomologyRestrictionMap_bijective_of_retract.{u, 0, u + 1} _
@@ -303,7 +303,7 @@ characteristic `p`.** Let `k` be an algebraically closed field of characteristic
 curve over `k` and `F` a constant sheaf on `X_étale` with value cyclic of order `p`. Then
 statements (1) -- (8) of Situation 0A52 hold for `F`. -/
 theorem curveStatements_constantSheaf_of_charP {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
+    [AlgebraicGeometry.IsCurve k g] [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (E : AddCommGrpCat.{u + 1}) (hE : Nonempty (E ≃+ ZMod p)) :
     CurveStatements.{u, 0, u + 1} g
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E) :=

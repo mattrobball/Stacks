@@ -30,10 +30,11 @@ of extension of scalars `A → A_𝔭 → κ(𝔭)`.
 * `StacksDraft.ConeLift.exists_cocycle_lift_of_isPerfect`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
-open StacksDraft.Perfect (IsPerfect)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
+open _root_.Stacks.StacksDraft.Perfect (IsPerfect)
 
 universe u
 
@@ -325,3 +326,4 @@ theorem exists_cocycle_lift_of_isPerfect (𝔭 : Ideal A) [𝔭.IsPrime]
 end StacksDraft.ConeLift
 
 end
+end Stacks

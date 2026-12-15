@@ -53,9 +53,10 @@ equation for one of them.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
@@ -74,7 +75,7 @@ the values of `Y₁` and `Y₂` at `K T` is the same thing as one between the va
 `K ⋙ Y₂` at `T` — and the restriction maps agree because each is the unique vertical fill-in
 against the image under `Y₂` of one and the same morphism. -/
 theorem presheaf_comp_op {D : Type u₄} [Category.{v₄} D] (K : D ⥤ 𝒯)
-    (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
+    (hp : (Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
     (h₁' : (K ⋙ Y₁) ⋙ p = K ⋙ p𝒯) (h₂' : (K ⋙ Y₂) ⋙ p = K ⋙ p𝒯) :
     K.op ⋙ presheaf hp h₁ h₂ = presheaf hp h₁' h₂' := by
   refine CategoryTheory.Functor.ext (fun _ => rfl) ?_
@@ -88,7 +89,7 @@ theorem presheaf_comp_op {D : Type u₄} [Category.{v₄} D] (K : D ⥤ 𝒯)
 
 section Congr
 
-variable {Y₁' Y₂' : 𝒯 ⥤ X} (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = p𝒯)
+variable {Y₁' Y₂' : 𝒯 ⥤ X} (hp : (Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = p𝒯)
   (h₂ : Y₂ ⋙ p = p𝒯) (h₁' : Y₁' ⋙ p = p𝒯) (h₂' : Y₂' ⋙ p = p𝒯) (θ₁ : Y₁ ≅ Y₁') (θ₂ : Y₂ ≅ Y₂')
   (hθ₁ : ∀ a, p.IsHomLift (𝟙 (p𝒯.obj a)) (θ₁.hom.app a))
   (hθ₂ : ∀ a, p.IsHomLift (𝟙 (p𝒯.obj a)) (θ₂.hom.app a))
@@ -160,7 +161,7 @@ end Congr
 
 section Symm
 
-variable (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
 
 include hp in
 /-- **A vertical morphism of a category fibred in groupoids is invertible.** It lies over an
@@ -224,3 +225,4 @@ end Symm
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom
 
 end
+end Stacks

@@ -46,7 +46,7 @@ theorem exists_isEssentiallyConstantWith_of_eq_closedPoint (S : BootstrapSituati
     [IsLocalRing S.A] (hT : S.T = {closedPoint S.A}) (i : ℤ) (hi : i ≤ S.s) :
     ∃ (j : ℕᵒᵖ) (σ : (Stacks.LocalCohomology.Bootstrap.tower.{u, u} S i).obj j ⟶
         (Stacks.LocalCohomology.Bootstrap.cone.{u, u} S i).pt),
-      EssentiallyConstantPro.IsEssentiallyConstantWith
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
         (Stacks.LocalCohomology.Bootstrap.tower.{u, u} S i)
         (Stacks.LocalCohomology.Bootstrap.cone.{u, u} S i) j σ := by
   obtain ⟨hlim⟩ := nonempty_isLimit_cone_of_eq_closedPoint S hT i hi

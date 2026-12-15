@@ -86,9 +86,10 @@ cocycles are hypotheses, rather than by unfolding the composite.
   [Tag 09LK](https://stacks.math.columbia.edu/tag/09LK).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DGCategory
 
@@ -167,8 +168,9 @@ theorem heq_yonedaShiftHom_add (S : ShiftAxiomBIso C) (a b : ℤ) (X : C.Obj)
 end DGCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -351,3 +353,4 @@ instance yonedaOnK_isTriangulated :
 end CochainComplex
 
 end
+end Stacks

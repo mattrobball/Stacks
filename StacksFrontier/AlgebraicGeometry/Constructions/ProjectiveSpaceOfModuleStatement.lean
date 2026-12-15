@@ -105,8 +105,8 @@ theorem coordinates_bundle_points_sections :
           (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤),
         morphismOfGeneratingSections k V L ψ hψ ≫ projectiveSpaceOfModuleToSpec k V =
             X ↘ Spec (.of k) ∧
-          (∃ θ : pullbackTwistOne (grading k V) (morphismOfGeneratingSections k V L ψ hψ) ≅ L,
-            ∀ v : V, θ.hom.app ⊤ (pullbackSectionOne (grading k V)
+          (∃ θ : pullbackTwistOne (ProjectiveSpaceGeneratingSections.grading k V) (morphismOfGeneratingSections k V L ψ hψ) ≅ L,
+            ∀ v : V, θ.hom.app ⊤ (pullbackSectionOne (ProjectiveSpaceGeneratingSections.grading k V)
               (morphismOfGeneratingSections k V L ψ hψ) (degreeOneElement k V v)) = ψ v) ∧
           ∀ {n : ℕ} (b : Module.Basis (Fin (n + 1)) k V),
             morphismOfGeneratingSections k V L ψ hψ ≫

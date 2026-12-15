@@ -208,7 +208,7 @@ component and the residue degree of the morphism there are one. -/
 @[sga "7 XVII 5.2" "special case"]
 theorem properPushforward_fundamentalCycle_of_isBirational (C : ChowSituation.{u})
     {T T' : Scheme.{u}} (sT' : T' ⟶ C.S) [LocallyOfFiniteType sT'] (sT : T ⟶ C.S)
-    [LocallyOfFiniteType sT] [IsIntegral T] (h : T' ⟶ T) [IsProper h] (hcomp : h ≫ sT = sT')
+    [LocallyOfFiniteType sT] [AlgebraicGeometry.IsIntegral T] (h : T' ⟶ T) [IsProper h] (hcomp : h ≫ sT = sT')
     (hbir : AlgebraicGeometry.IsBirational h) (k : ℤ) :
     properPushforward C sT' sT h hcomp k (fundamentalCycle C sT' k) =
       fundamentalCycle C sT k := by
@@ -298,7 +298,7 @@ theorem cycleAssociatedToIntegralComponentAt_apply_self (C : ChowSituation.{u}) 
     (sT : T ⟶ C.S) [LocallyOfFiniteType sT] {k : ℤ} {x : T}
     (hx : relativeDimension C.dimensionFunction sT x = k) :
     (cycleAssociatedToClosedSubscheme C sT (integralComponentAt x).subschemeι k).val x = 1 := by
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   let _ := hW
   have hgp : genericPointOf (integralComponentAt x) hW = x :=
     genericPointOf_integralComponentAt x
@@ -397,14 +397,14 @@ Quantifying over all degrees `k` expresses the vanishing of `c ∩ [T]` in the g
 `CH_*(T ×_Y X)`; only the delta-dimension of `T` contributes a nonzero fundamental class. -/
 def BivariantClass.CapsIntegralFundamentalClassesToZero
     (c : BivariantClass C G sX sY f hf p) : Prop :=
-  ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ),
+  ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ),
     c.cap g k (fundamentalChowClass C (g ≫ sY) k) = 0
 
 /-- **Clause (3) of Stacks 02UC.** Every integral scheme `T` locally of finite type over `Y`
 admits a proper birational `T' ⟶ T` whose fundamental class is killed by `c`. -/
 def BivariantClass.HasBirationalModificationCappingToZero
     (c : BivariantClass C G sX sY f hf p) : Prop :=
-  ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [IsIntegral T],
+  ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T],
     ∃ (T' : Scheme.{u}) (h : T' ⟶ T) (hproper : IsProper h),
       letI := hproper
       AlgebraicGeometry.IsBirational h ∧
@@ -470,7 +470,7 @@ theorem BivariantClass.cap_cycleAssociatedToClosedSubscheme_eq_zero
     {c : BivariantClass C G sX sY f hf p}
     (hc : c.CapsIntegralFundamentalClassesToZero C G sX sY f hf p)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (W : T.IdealSheafData)
-    (hW : IsIntegral W.subscheme) (k : ℤ) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) (k : ℤ) :
     c.cap g k (QuotientAddGroup.mk' (rationalEquivalences C (g ≫ sY) k)
         (cycleAssociatedToClosedSubscheme C (g ≫ sY) W.subschemeι k)) = 0 := by
   let _ := hW
@@ -534,7 +534,7 @@ theorem BivariantClass.cap_eq_zero_of_clopen_cover {c : BivariantClass C G sX sY
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] {I : Type u} {Z : I → Scheme.{u}}
     (m : ∀ i, Z i ⟶ T) [∀ i, IsOpenImmersion (m i)]
     (hcover : ∀ x : T, ∃ i, x ∈ Set.range (m i))
-    (hdisjoint : Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l))) (k : ℤ)
+    (hdisjoint : _root_.Pairwise fun i l ↦ Disjoint (Set.range (m i)) (Set.range (m l))) (k : ℤ)
     (α : chowGroup C (g ≫ sY) k)
     (hα : ∀ i, c.cap (m i ≫ g) k (chowGroupRestrict C (g ≫ sY) ((m i ≫ g) ≫ sY) (m i)
       (Category.assoc _ _ _).symm k α) = 0) :
@@ -548,11 +548,11 @@ theorem BivariantClass.cap_eq_zero_of_clopen_cover {c : BivariantClass C G sX sY
     rw [← Category.assoc, bivariantBaseChangeMap_fst]
   have hrange : ∀ i, Set.range (bivariantBaseChangeMap f g (m i)) =
       pullback.snd f g ⁻¹' Set.range (m i) := fun i ↦ range_bivariantBaseChangeMap f g (m i)
-  have hcover' : ∀ x : (pullback f g : Scheme.{u}),
+  have hcover' : ∀ x : (Limits.pullback f g : Scheme.{u}),
       ∃ i, x ∈ Set.range (bivariantBaseChangeMap f g (m i)) := fun x ↦ by
     obtain ⟨i, hi⟩ := hcover (pullback.snd f g x)
     exact ⟨i, (hrange i).symm ▸ hi⟩
-  have hdisjoint' : Pairwise fun i l ↦ Disjoint
+  have hdisjoint' : _root_.Pairwise fun i l ↦ Disjoint
       (Set.range (bivariantBaseChangeMap f g (m i)))
       (Set.range (bivariantBaseChangeMap f g (m l))) := fun i l hil ↦ by
     simp only [hrange]
@@ -591,7 +591,7 @@ class on an open piece vanishes on that piece**, for a class satisfying (2): the
 integral scheme locally of finite type over `Y`, so its fundamental class is killed by (2). -/
 theorem BivariantClass.cap_chowGroupRestrict_mk_eq_zero {c : BivariantClass C G sX sY f hf p}
     (hc : c.CapsIntegralFundamentalClassesToZero C G sX sY f hf p) {W Z : Scheme.{u}}
-    (g : W ⟶ Y) [LocallyOfFiniteType g] [IsIntegral Z] (m : Z ⟶ W) [IsOpenImmersion m] (k : ℤ)
+    (g : W ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Z] (m : Z ⟶ W) [IsOpenImmersion m] (k : ℤ)
     (γ : CycleGroup C (g ≫ sY) k) (n : ℤ)
     (hrestrict : cycleGroupRestrict C (g ≫ sY) ((m ≫ g) ≫ sY) m (Category.assoc _ _ _).symm k γ =
       n • fundamentalCycle C ((m ≫ g) ≫ sY) k) :
@@ -633,49 +633,49 @@ theorem BivariantClass.cap_mk_eq_zero_of_integralPresentation
     (hc : c.CapsIntegralFundamentalClassesToZero C G sX sY f hf p)
     {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ)
     (β : CycleGroup C (g ≫ sY) k)
-    (Z : ↥(Function.support (β.val : T → ℤ)) → Scheme.{u}) [∀ i, IsIntegral (Z i)]
+    (Z : ↥(Function.support (β.val : T → ℤ)) → Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (Z i)]
     (v : ∀ i, Z i ⟶ T) [∀ i, IsClosedImmersion (v i)]
     (hv : ∀ i, (v i).base (genericPoint (Z i)) = (i : T))
     (hlf : LocallyFinite fun i ↦ Set.range (v i)) :
     c.cap g k (QuotientAddGroup.mk' (rationalEquivalences C (g ≫ sY) k) β) = 0 := by
   classical
-  have hproper : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
+  have hproper : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
   -- the summand inclusions, and the base morphisms of the summands
-  have hti : ∀ i, (Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY = v i ≫ (g ≫ sY) := fun i ↦ by
+  have hti : ∀ i, (Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY = v i ≫ (g ≫ sY) := fun i ↦ by
     rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc]
-  have hassoc : ∀ i, Sigma.ι Z i ≫ ((Sigma.desc v ≫ g) ≫ sY) =
-      (Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY := fun i ↦ (Category.assoc _ _ _).symm
+  have hassoc : ∀ i, Sigma.ι Z i ≫ ((Limits.Sigma.desc v ≫ g) ≫ sY) =
+      (Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY := fun i ↦ (Category.assoc _ _ _).symm
   -- the fundamental cycle of a summand sits in degree `k`
   have hdim : ∀ i, relativeDimension C.dimensionFunction
-      ((Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY) (genericPoint (Z i)) = k := fun i ↦ by
+      ((Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY) (genericPoint (Z i)) = k := fun i ↦ by
     rw [hti i, relativeDimension_comp_closedImmersion, hv i]
     exact (mem_cyclesOfDimension_iff_forall_point C (g ≫ sY) k β.val).1 β.property _ i.property
   have hcoeff : ∀ i, ∀ z : Z i,
-      (β.val (i : T) • fundamentalCycle C ((Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY) k).val z =
+      (β.val (i : T) • fundamentalCycle C ((Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY) k).val z =
         if z = genericPoint (Z i) then β.val (i : T) else 0 := fun i z ↦ by
     change β.val (i : T) •
-      (fundamentalCycle C ((Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY) k).val z = _
-    rw [fundamentalCycle_eq_single C ((Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY)
+      (fundamentalCycle C ((Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY) k).val z = _
+    rw [fundamentalCycle_eq_single C ((Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY)
       genericPoints_eq_singleton (hdim i) (Field.toIsField _)]
     simp [Function.locallyFinsuppWithin.single_apply]
   -- the cycle on the coproduct
-  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C Z ((Sigma.desc v ≫ g) ≫ sY)
-    (fun i ↦ (Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY) hassoc k
-    (fun i ↦ β.val (i : T) • fundamentalCycle C ((Sigma.ι Z i ≫ (Sigma.desc v ≫ g)) ≫ sY) k)
+  obtain ⟨γ, hγ⟩ := exists_cycleGroup_of_sigma C Z ((Limits.Sigma.desc v ≫ g) ≫ sY)
+    (fun i ↦ (Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY) hassoc k
+    (fun i ↦ β.val (i : T) • fundamentalCycle C ((Sigma.ι Z i ≫ (Limits.Sigma.desc v ≫ g)) ≫ sY) k)
   -- it pushes forward to `β`
   have hres : ∀ x : (∐ Z : Scheme.{u}),
-      Function.Bijective (((Sigma.desc v).residueFieldMap x).hom) := by
-    have : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
-    exact fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap (Sigma.desc v) x
-      ((Sigma.desc v).stalkMap_surjective x)
-  have hepoint : ∀ i, (Sigma.desc v).base (Sigma.ι Z i (genericPoint (Z i))) = (i : T) :=
+      Function.Bijective (((Limits.Sigma.desc v).residueFieldMap x).hom) := by
+    have : SurjectiveOnStalks (Limits.Sigma.desc v) := surjectiveOnStalks_sigmaDesc Z v
+    exact fun x ↦ bijective_residueFieldMap_of_surjective_stalkMap (Limits.Sigma.desc v) x
+      ((Limits.Sigma.desc v).stalkMap_surjective x)
+  have hepoint : ∀ i, (Limits.Sigma.desc v).base (Sigma.ι Z i (genericPoint (Z i))) = (i : T) :=
     fun i ↦ by
       rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
       exact hv i
-  have hpush : properPushforward C ((Sigma.desc v ≫ g) ≫ sY) (g ≫ sY) (Sigma.desc v)
+  have hpush : properPushforward C ((Limits.Sigma.desc v ≫ g) ≫ sY) (g ≫ sY) (Limits.Sigma.desc v)
       (Category.assoc _ _ _).symm k γ = β := by
-    refine properPushforward_eq_of_support_section C (g ≫ sY) ((Sigma.desc v ≫ g) ≫ sY)
-      (Sigma.desc v) (Category.assoc _ _ _).symm k hres β γ
+    refine properPushforward_eq_of_support_section C (g ≫ sY) ((Limits.Sigma.desc v ≫ g) ≫ sY)
+      (Limits.Sigma.desc v) (Category.assoc _ _ _).symm k hres β γ
       (fun i ↦ Sigma.ι Z i (genericPoint (Z i))) hepoint (fun i ↦ ?_) (fun x hx ↦ ?_)
     · rw [hγ i, hcoeff i]
       simp
@@ -686,15 +686,15 @@ theorem BivariantClass.cap_mk_eq_zero_of_integralPresentation
       · rw [sigmaMk_mk, hz]
       · simp [hz] at hx
   -- the cap product with its class vanishes summandwise
-  have hzero : c.cap (Sigma.desc v ≫ g) k
-      (QuotientAddGroup.mk' (rationalEquivalences C ((Sigma.desc v ≫ g) ≫ sY) k) γ) = 0 := by
-    refine c.cap_eq_zero_of_clopen_cover C G sX sY f hf p (Sigma.desc v ≫ g) (Sigma.ι Z)
+  have hzero : c.cap (Limits.Sigma.desc v ≫ g) k
+      (QuotientAddGroup.mk' (rationalEquivalences C ((Limits.Sigma.desc v ≫ g) ≫ sY) k) γ) = 0 := by
+    refine c.cap_eq_zero_of_clopen_cover C G sX sY f hf p (Limits.Sigma.desc v ≫ g) (Sigma.ι Z)
       (exists_mem_range_sigmaι Z) (pairwise_disjoint_range_sigmaι Z) k _ fun i ↦ ?_
-    refine c.cap_chowGroupRestrict_mk_eq_zero C G sX sY f hf p hc (Sigma.desc v ≫ g)
+    refine c.cap_chowGroupRestrict_mk_eq_zero C G sX sY f hf p hc (Limits.Sigma.desc v ≫ g)
       (Sigma.ι Z i) k γ (β.val (i : T)) (Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_))
     rw [cycleGroupRestrict_apply]
     exact hγ i z
-  exact c.cap_mk_eq_zero_of_properPushforward C G sX sY f hf p g (Sigma.desc v) k β γ hpush hzero
+  exact c.cap_mk_eq_zero_of_properPushforward C G sX sY f hf p g (Limits.Sigma.desc v) k β γ hpush hzero
 
 /-- **Stacks 02UC, (2) `⇒` (1).** A bivariant class killing the fundamental class of every
 integral scheme locally of finite type over `Y` is zero.
@@ -712,7 +712,7 @@ theorem BivariantClass.eq_zero_of_capsIntegralFundamentalClassesToZero
   induction α using QuotientAddGroup.induction_on with
   | H β =>
     have : ∀ i : ↥(Function.support (β.val : T → ℤ)),
-        IsIntegral (integralComponentAt (i : T)).subscheme := fun i ↦
+        AlgebraicGeometry.IsIntegral (integralComponentAt (i : T)).subscheme := fun i ↦
       isIntegral_integralComponentAt (i : T)
     exact c.cap_mk_eq_zero_of_integralPresentation C G sX sY f hf p hc g k β
       (fun i ↦ (integralComponentAt (i : T)).subscheme)

@@ -53,7 +53,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -92,7 +92,7 @@ public lemma idealPowerQuotientShortComplex_g :
 /-- The sequence `0 → I ^ n M → M → M / I ^ n M → 0` is short exact. -/
 public lemma idealPowerQuotientShortComplex_shortExact :
     (idealPowerQuotientShortComplex I n M).ShortExact :=
-  ShortComplex.shortExact_mk_cokernel_π (C := X.Modules) (idealPowerMultiple I n M).ι
+  CategoryTheory.ShortComplex.shortExact_mk_cokernel_π (C := X.Modules) (idealPowerMultiple I n M).ι
 
 variable {n}
 

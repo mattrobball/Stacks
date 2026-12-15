@@ -110,8 +110,8 @@ theorem hasSectionsPresentation_of_sectionwiseEquiv {Z : C}
 
 include hR he hn in
 /-- **Finite presentation on a site transports along a sectionwise equivalence.** -/
-theorem isFinitePresentationOnSite_of_sectionwiseEquiv (h : M.IsFinitePresentationOnSite) :
-    N.IsFinitePresentationOnSite := by
+theorem isFinitePresentationOnSite_of_sectionwiseEquiv (h : (IsFinitePresentationOnSite M)) :
+    (IsFinitePresentationOnSite N) := by
   constructor
   intro U
   obtain ⟨I, V, f, hcov, hpres⟩ := h.locally_hasFiniteGlobalPresentation U
@@ -127,7 +127,7 @@ namespace CoherentLift
 its structure sheaf.** -/
 theorem isFinitePresentationOnSite_liftModule_iff (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (liftModule.{u, v, w} X M).IsFinitePresentationOnSite ↔ M.IsFinitePresentationOnSite :=
+    (IsFinitePresentationOnSite (liftModule.{u, v, w} X M)) ↔ (IsFinitePresentationOnSite M) :=
   ⟨isFinitePresentationOnSite_of_sectionwiseEquiv (fun _ ↦ ULift.ringEquiv) (fun _ _ ↦ rfl)
       (fun _ ↦ AddEquiv.ulift) (fun _ _ _ ↦ rfl) (fun _ _ ↦ rfl),
     isFinitePresentationOnSite_of_sectionwiseEquiv (fun _ ↦ ULift.ringEquiv.symm)
@@ -144,13 +144,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- **Mathlib's finite presentation implies finite presentation on the site.** The finitely
 presented members of a quasi-coherent datum cover the final object, and a finite global
 presentation over one of them restricts along any arrow into it. -/
-theorem isFinitePresentationOnSite_of_isFinitePresentation'
+theorem _root_.Stacks.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation'
     [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{w}]
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (M : SheafOfModules.{w} R) [M.IsFinitePresentation] : M.IsFinitePresentationOnSite := by
+    (M : SheafOfModules.{w} R) [M.IsFinitePresentation] : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   obtain ⟨q, hq⟩ := SheafOfModules.IsFinitePresentation.exists_quasicoherentData M
-  have hpres : ∀ i, (M.over (q.X i)).HasFiniteGlobalPresentation := fun i =>
-    HasFiniteGlobalPresentation.of_presentation' (q.presentation i) (hq.isFinite_presentation i)
+  have hpres : ∀ i, (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over (q.X i))) := fun i =>
+    Stacks.SheafOfModules.HasFiniteGlobalPresentation.of_presentation' (q.presentation i) (hq.isFinite_presentation i)
   refine ⟨fun W => ?_⟩
   refine ⟨{g : Over W // (Sieve.ofObjects q.X W) g.hom}, fun a => a.val.left, fun a => a.val.hom,
     ?_, ?_⟩
@@ -189,10 +189,10 @@ theorem tensorSheaf_isFinitePresentationOnSite (X : AlgebraicGeometry.RingedSite
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hF : F.IsFinitePresentationOnSite) (hG : G.IsFinitePresentationOnSite) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G).IsFinitePresentationOnSite := by
+    (hF : (IsFinitePresentationOnSite F)) (hG : (IsFinitePresentationOnSite G)) :
+    (IsFinitePresentationOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G)) := by
   let i1 : HasSheafify (liftRingedSite.{u, v, w} X).J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u}
       (liftRingedSite.{u, v, w} X).J
   let i2 : (liftRingedSite.{u, v, w} X).J.WEqualsLocallyBijective
       AddCommGrpCat.{max u v w} :=
@@ -200,7 +200,7 @@ theorem tensorSheaf_isFinitePresentationOnSite (X : AlgebraicGeometry.RingedSite
       (liftRingedSite.{u, v, w} X).J
   let i3 : ∀ U : (liftRingedSite.{u, v, w} X).C,
       HasSheafify ((liftRingedSite.{u, v, w} X).J.over U) AddCommGrpCat.{max u v w} := fun U ↦
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
       ((liftRingedSite.{u, v, w} X).J.over U)
   let i4 : ∀ U : (liftRingedSite.{u, v, w} X).C,
       ((liftRingedSite.{u, v, w} X).J.over U).WEqualsLocallyBijective
@@ -208,18 +208,18 @@ theorem tensorSheaf_isFinitePresentationOnSite (X : AlgebraicGeometry.RingedSite
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} ((liftRingedSite.{u, v, w} X).J.over U)
   have hFl : (liftModule.{u, v, w} X F).IsFinitePresentation :=
-    _root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _
+    isFinitePresentation_of_isFinitePresentationOnSite' _
       ((isFinitePresentationOnSite_liftModule_iff X F).2 hF)
   have hGl : (liftModule.{u, v, w} X G).IsFinitePresentation :=
-    _root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _
+    isFinitePresentation_of_isFinitePresentationOnSite' _
       ((isFinitePresentationOnSite_liftModule_iff X G).2 hG)
   have ht := tensorSheaf_isFinitePresentation (liftRingedSite.{u, v, w} X)
     (liftModule.{u, v, w} X F) (liftModule.{u, v, w} X G)
-  have ht' := _root_.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation'
+  have ht' := isFinitePresentationOnSite_of_isFinitePresentation'
     (((Stacks.SheafOfModules.Tensor.sheafTensor (liftRingedSite.{u, v, w} X).O).obj
       (liftModule.{u, v, w} X F)).obj (liftModule.{u, v, w} X G))
   exact (isFinitePresentationOnSite_liftModule_iff X _).1
-    (_root_.SheafOfModules.IsFinitePresentationOnSite.of_iso (tensorLiftIso X F G) ht')
+    (IsFinitePresentationOnSite.of_iso (tensorLiftIso X F G) ht')
 
 end Stacks.SheafOfModules.TensorLocalProperties
 

@@ -32,6 +32,7 @@ comes from Stacks 0D20.
   `exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_derivedModulePushforward`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -41,15 +42,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A flat morphism is Tor independent of every morphism into its target.** If
 `f : X ⟶ Y` is flat, then `X` and `Y'` are Tor independent over `Y` (Stacks 08IP) for every
@@ -99,7 +101,7 @@ change map is invertible by Stacks 08IR, and `L(g')^*𝓕 = (g')^*𝓕` by Stack
 theorem nonempty_derivedPullback_derivedModulePushforward_iso (f : X ⟶ Y)
     (hfl : IsFlat B S hS f.hom) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [hFq : F.IsQuasicoherentOnSite] (hF : IsFlatOver B S hS X.property f.hom F)
+    [hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (hF : IsFlatOver B S hS X.property f.hom F)
     {T : AlgebraicSpaces B S hS} (g : T ⟶ Y) :
     Nonempty ((smallEtaleDerivedModulePullback B S hS g).obj
         ((derivedModulePushforward B S hS f).obj
@@ -107,7 +109,7 @@ theorem nonempty_derivedPullback_derivedModulePushforward_iso (f : X ⟶ Y)
             (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) 0).obj F)) ≅
       (derivedModulePushforward B S hS (pullback.snd f g)).obj
         ((DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
           ((modulePullback B S hS (pullback.fst f g)).obj F))) := by
   have hbc : IsIso (smallEtaleDerivedModuleBaseChangeMap B S hS f g (pullback.snd f g)
       (pullback.fst f g) pullback.condition
@@ -146,7 +148,7 @@ placed in degree `i`. -/
 theorem exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_derivedModulePushforward
     (f : X ⟶ Y) (hfl : IsFlat B S hS f.hom) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (hF : IsFlatOver B S hS X.property f.hom F) (i r : ℤ)
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] (hF : IsFlatOver B S hS X.property f.hom F) (i r : ℤ)
     (hperf : RingedSite.IsPerfect (smallEtaleRingedSite B S hS Y.obj Y.property)
       ((derivedModulePushforward B S hS f).obj
         ((DerivedCategory.singleFunctor
@@ -156,7 +158,7 @@ theorem exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_derivedModu
         IsFiniteLocallyFreeOfIntRankInDegree B S hS T
           ((derivedModulePushforward B S hS (pullback.snd f g)).obj
             ((DerivedCategory.singleFunctor
-              (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+              (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
               ((modulePullback B S hS (pullback.fst f g)).obj F))) i r :=
   exists_openSubspace_iff_of_nonempty_iso_derivedPullback _ hperf i r _
     fun _ g => nonempty_derivedPullback_derivedModulePushforward_iso f hfl hfqc hfqs F hF g
@@ -164,3 +166,4 @@ theorem exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_derivedModu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

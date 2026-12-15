@@ -21,15 +21,17 @@ of scalars agreeing on the nose.
   as sheaves of modules on the scheme underlying `W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-- **The presheaf of modules underlying the two chart restrictions of an étale pullback is the
@@ -72,3 +74,4 @@ theorem restrictToChart_etaleModulePullback_postcomp (j : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

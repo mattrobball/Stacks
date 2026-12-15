@@ -93,26 +93,26 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
   AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 attribute [local instance] hasLimitsOfSize_moduleCat in
 /-- The étale stalk of a direct sum of two sheaves of `Λ`-modules with flat stalk at a
 geometric point is flat there. -/
-private theorem flat_etaleModuleStalk_biprod (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (Λ : Type (max (u + 1) w)) [CommRing Λ] {s : GeometricPoint X.obj}
-    (Y Z : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
-    (hY : Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
+private theorem flat_etaleModuleStalk_biprod (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (Λ : Type (max (u + 1) w)) [CommRing Λ] {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (Y Z : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (hY : Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
       B X Λ s).obj Y))
-    (hZ : Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
+    (hZ : Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
       B X Λ s).obj Z)) :
-    Module.Flat Λ ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
+    Module.Flat Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w}
       B X Λ s).obj (Y ⊞ Z)) := by
-  set F := etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s
+  set F := AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s
   have : PreservesColimitsOfShape (Discrete WalkingPair) F :=
-    preservesColimitsOfShape_etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w, 0, 0}
+    AlgebraicGeometry.preservesColimitsOfShape_etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w, 0, 0}
       B X Λ s _
   have : PreservesBinaryBiproduct Y Z F := preservesBinaryBiproduct_of_preservesBinaryCoproduct _
   have : Module.Flat Λ (F.obj Y × F.obj Z) := Module.Flat.prod
@@ -123,13 +123,13 @@ private theorem flat_etaleModuleStalk_biprod (B : BigEtaleSite.{u}) (X : B.Schem
 
 section Resolution
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (max (u + 1) w)) [CommRing Λ]
   [(curriedTensor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
-  [∀ F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
-    ((curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+  [∀ F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
-  [∀ K : HomologicalComplex₂ (Sheaf (SmallEtale.topology B X.obj X.property)
+  [∀ K : HomologicalComplex₂ (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) (ComplexShape.up ℤ) (ComplexShape.up ℤ),
     K.HasTotal (ComplexShape.up ℤ)]
 
@@ -146,33 +146,33 @@ The resolution is the colimit of the ladder of Stacks 06XX resolving the canonic
 on either side by Stacks 06YQ, and K-flatness passes to the sequential colimit, Stacks 06YR,
 because tensoring is a left adjoint and sequential colimits are exact. -/
 theorem exists_kFlat_kFlatLeft_quasiIso_etaleModuleSheaf
-    (G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ) :
-    ∃ (P : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    ∃ (P : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ)) ℤ) (f : P ⟶ G),
       CochainComplex.KFlatBifunctor.KFlat (curriedTensor (Sheaf
-        (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P ∧
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P ∧
       CochainComplex.KFlatBifunctor.KFlatLeft (curriedTensor (Sheaf
-        (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P ∧
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))) P ∧
       QuasiIso f := by
   classical
-  set P : ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property)
+  set P : ObjectProperty (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) :=
-    fun F => ∀ s : GeometricPoint X.obj, Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj F)
+    fun F => ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Flat Λ
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj F)
   have hzero : P.ContainsZero := by
-    obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := Sheaf (SmallEtale.topology B X.obj X.property)
+    obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ))
     refine ⟨⟨Z, hZ, fun s => ?_⟩⟩
     have := ModuleCat.isZero_iff_subsingleton.mp
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).map_isZero hZ)
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).map_isZero hZ)
     infer_instance
-  have hsum : ∀ Y Z : Sheaf (SmallEtale.topology B X.obj X.property)
+  have hsum : ∀ Y Z : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ), P Y → P Z → P (Y ⊞ Z) :=
     fun Y Z hY hZ s => flat_etaleModuleStalk_biprod B X Λ Y Z (hY s) (hZ s)
   obtain ⟨Q, q, g, hq, -, hle, hflat, -, hladder⟩ :=
     CochainComplex.exists_sequence_quasiIso_truncLE P hsum
-      (exists_epi_flat_etaleModuleStalk.{u, max (u + 1) w} B X Λ) G
+      (AlgebraicGeometry.exists_epi_flat_etaleModuleStalk.{u, max (u + 1) w} B X Λ) G
   let D := Functor.ofSequence g
   let c := colimit.cocone D
   have hc : IsColimit c := colimit.isColimit D
@@ -182,7 +182,7 @@ theorem exists_kFlat_kFlatLeft_quasiIso_etaleModuleSheaf
       exact (hladder n).trans (Category.comp_id _).symm))
   let α : c.pt ⟶ G := hc.desc s
   have hα : ∀ n : ℕ, c.ι.app n ≫ α = q n ≫ G.ιTruncLE (n : ℤ) := fun n ↦ hc.fac s n
-  have hL : ∀ Y : Sheaf (SmallEtale.topology B X.obj X.property)
+  have hL : ∀ Y : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ), PreservesColimitsOfShape ℕ (tensorLeft Y) := fun Y =>
     (ihom.adjunction Y).leftAdjoint_preservesColimits.preservesColimitsOfShape
   refine ⟨c.pt, α, ?_, ?_,
@@ -208,7 +208,7 @@ form the localization instance
 `D(X_étale, Λ)` is the localization of the K-flat complexes at the quasi-isomorphisms. -/
 instance etaleModuleSheaf_kFlatLocalizer_hasLeftResolutions :
     (CochainComplex.KFlatBifunctor.kFlatLocalizer (curriedTensor (Sheaf
-        (SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)))).HasLeftResolutions :=
   CochainComplex.KFlatBifunctor.kFlatLocalizer_hasLeftResolutions _ fun G => by
     obtain ⟨P, f, hP, -, hf⟩ := exists_kFlat_kFlatLeft_quasiIso_etaleModuleSheaf B X Λ G
@@ -221,7 +221,7 @@ in the form the localization instance
 `D(X_étale, Λ)` is the localization of the left K-flat complexes at the quasi-isomorphisms. -/
 instance etaleModuleSheaf_kFlatLocalizerLeft_hasLeftResolutions :
     (CochainComplex.KFlatBifunctor.kFlatLocalizerLeft (curriedTensor (Sheaf
-        (SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ)))).HasLeftResolutions :=
   CochainComplex.KFlatBifunctor.kFlatLocalizerLeft_hasLeftResolutions _ fun G => by
     obtain ⟨P, f, -, hP, hf⟩ := exists_kFlat_kFlatLeft_quasiIso_etaleModuleSheaf B X Λ G
@@ -235,14 +235,14 @@ instance etaleModuleSheaf_kFlatLocalizerLeft_hasLeftResolutions :
 K-flat complexes at the quasi-isomorphisms. On K-flat representatives it is the total tensor
 complex, `CochainComplex.KFlatBifunctor.comparisonRight`. -/
 abbrev etaleModuleSheafDerivedTensor :
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) :=
   CochainComplex.KFlatBifunctor.derivedBifunctor (curriedTensor (Sheaf
-    (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
 
 /-- **A bounded above complex of flat sheaves computes the derived tensor product.** The value
 of `K ⊗^L_Λ L` at the classes of two complexes is the class of their total tensor complex as
@@ -251,35 +251,35 @@ sheaf: those terms have flat étale stalks by Stacks 05VB, so the complex is K-f
 Stacks 06YQ, and a K-flat right factor computes the derived bifunctor. -/
 theorem isDerivedTensorOnFlatComplexes_etaleModuleSheafDerivedTensor
     [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint] :
+      ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint] :
     IsDerivedTensorOnFlatComplexes.{u, w} B X Λ (etaleModuleSheafDerivedTensor B X Λ) := by
   intro P G q _ hflat
   exact ⟨CochainComplex.KFlatBifunctor.comparisonRight _ P G
     (kFlat_of_flat_etaleModuleStalk B X Λ G q
-      (etaleModuleStalk_flat_of_isFlat_terms B X Λ G hflat))⟩
+      (AlgebraicGeometry.etaleModuleStalk_flat_of_isFlat_terms B X Λ G hflat))⟩
 
 end Resolution
 
 /-! ### Stacks 0961 -/
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
-  [∀ (S : B.Scheme) (V : SmallEtale B S.obj S.property),
-    HasWeakSheafify ((SmallEtale.topology B S.obj S.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
+  [∀ (S : B.Scheme) (V : AlgebraicGeometry.SmallEtale B S.obj S.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B S.obj S.property).over V)
       (ModuleCat.{max (u + 1) w} Λ)]
   [∀ S : B.Scheme, (curriedTensor
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
   [∀ (S : B.Scheme)
-      (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
-    ((curriedTensor (Sheaf (SmallEtale.topology B S.obj S.property)
+      (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
   [∀ (S : B.Scheme) (K : HomologicalComplex₂
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)), K.HasTotal (ComplexShape.up ℤ)]
 
 /-- **Stacks 0961.** Let `X` be a scheme, `Λ` a Noetherian ring and `K, L ∈ D_c^-(X_étale, Λ)`.
@@ -297,10 +297,10 @@ rest is the arbitrary-scheme argument of
   site of an arbitrary scheme, built on K-flat resolutions (Stacks 06YS, 06YU) and shown to be \
   computed by total tensor complexes on bounded above complexes of flat sheaves (Stacks 06YQ)"]
 theorem minus_and_isConstructible_etaleModuleSheafDerivedTensor (X : B.Scheme)
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B X Λ K.obj) (hL : IsConstructible B X Λ L.obj) :
-    (DerivedCategory.TStructure.t (C := Sheaf (SmallEtale.topology B X.obj X.property)
+    (DerivedCategory.TStructure.t (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))).minus
         (((etaleModuleSheafDerivedTensor B X Λ).obj K.obj).obj L.obj) ∧
       IsConstructible B X Λ (((etaleModuleSheafDerivedTensor B X Λ).obj K.obj).obj L.obj) :=

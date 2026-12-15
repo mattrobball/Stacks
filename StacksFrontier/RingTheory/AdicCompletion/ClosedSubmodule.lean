@@ -103,11 +103,11 @@ noncomputable def retraction [IsAdicComplete I M] (N : Submodule R M)
     (hN : N = ⨅ n : ℕ, (N ⊔ (I ^ n • ⊤ : Submodule R M))) :
     AdicCompletion I N →ₗ[R] N :=
   LinearMap.codRestrict N
-    ((ofLinearEquiv I M).symm.toLinearMap ∘ₗ (map I N.subtype).restrictScalars R) fun ξ => by
+    ((ofLinearEquiv I M).symm.toLinearMap ∘ₗ (AdicCompletion.map I N.subtype).restrictScalars R) fun ξ => by
       refine hN.ge (mem_iInf _ |>.mpr fun n => ?_)
-      set m := (ofLinearEquiv I M).symm (map I N.subtype ξ)
+      set m := (ofLinearEquiv I M).symm (AdicCompletion.map I N.subtype ξ)
       obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ (ξ.val n)
-      have hm : of I M m = map I N.subtype ξ := of_ofLinearEquiv_symm I _
+      have hm : of I M m = AdicCompletion.map I N.subtype ξ := of_ofLinearEquiv_symm I _
       have hlev := congrArg (fun η : AdicCompletion I M => η.val n) hm
       simp only [of_apply, map_val_apply, ← hx, LinearMap.reduceModIdeal_apply,
         Submodule.mkQ_apply, Submodule.subtype_apply] at hlev

@@ -63,20 +63,22 @@ undetermined, which stalls elaboration of the localization functors.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaves of modules on the small étale ringed topos of an algebraic space, in the spelling
 the derived pullback is built in. -/
@@ -90,7 +92,7 @@ abbrev toposDerived (X : AlgebraicSpaces B S hS) : Type (u + 1) :=
 
 /-- The inverse image of `𝒪`-modules along morphisms of algebraic spaces, with the comparisons of
 Stacks 03LU, as a pullback pseudofunctor datum. -/
-def toposModulePullbackData : PullbackData (AlgebraicSpaces B S hS) (toposModules B S hS) where
+def toposModulePullbackData : CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (toposModules B S hS) where
   pull f := modulePullback B S hS f
   idIso X := (modulePushforwardCoherence B S hS).modulePullbackIdIso X
   compIso f g := (modulePullbackCompIso B S hS f g).symm
@@ -129,7 +131,7 @@ instance toposModulePullbackData_additive {X Y : AlgebraicSpaces B S hS} (f : X 
 
 /-- The inverse image of `𝒪`-modules along the morphisms of small étale ringed topoi, with the
 comparisons of Stacks 03LU, as a coherent pullback pseudofunctor datum. -/
-abbrev toposPullbackData : PullbackData (AlgebraicSpaces B S hS) (toposModules B S hS) :=
+abbrev toposPullbackData : CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (toposModules B S hS) :=
   (toposModulePullbackData B S hS).transport
     (fun f => (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules)
     (fun f => toposPullbackModulesIso f)
@@ -137,19 +139,19 @@ abbrev toposPullbackData : PullbackData (AlgebraicSpaces B S hS) (toposModules B
 /-- The inverse image of `𝒪`-modules along the morphisms of small étale ringed topoi is a coherent
 pullback pseudofunctor datum. -/
 theorem toposPullbackData_isCoherent : (toposPullbackData B S hS).IsCoherent :=
-  PullbackData.transport_isCoherent _ _ _ (toposModulePullbackData_isCoherent B S hS)
+  CategoryTheory.PullbackData.transport_isCoherent _ _ _ (toposModulePullbackData_isCoherent B S hS)
 
 /-- The underived inverse image of complexes of `𝒪`-modules, on the homotopy categories, as a
 coherent pullback pseudofunctor datum. -/
 abbrev homotopyPullbackData :
-    PullbackData (AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS)
       (fun X => HomotopyCategory (toposModules B S hS X) (ComplexShape.up ℤ)) :=
   (toposPullbackData B S hS).toHomotopy
 
 /-- The underived inverse image of complexes of `𝒪`-modules on the homotopy categories is a
 coherent pullback pseudofunctor datum. -/
 theorem homotopyPullbackData_isCoherent : (homotopyPullbackData B S hS).IsCoherent :=
-  PullbackData.toHomotopy_isCoherent _ (toposPullbackData_isCoherent B S hS)
+  CategoryTheory.PullbackData.toHomotopy_isCoherent _ (toposPullbackData_isCoherent B S hS)
 
 variable {B S hS}
 
@@ -209,7 +211,7 @@ variable (B S hS)
 /-- The comparison `L g ⋙ L f ⟶ L (f ≫ g)` of the derived pullbacks induced by the universal
 property of `L (f ≫ g)`. -/
 abbrev smallEtaleDerivedComp {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) :=
-  PullbackData.derivedComp (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.derivedComp (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -219,7 +221,7 @@ abbrev smallEtaleDerivedComp {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g :
 
 /-- The comparison `𝟭 ⟶ L (𝟙 X)` induced by the universal property of `L (𝟙 X)`. -/
 abbrev smallEtaleDerivedIdLift (X : AlgebraicSpaces B S hS) :=
-  PullbackData.derivedIdLift (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.derivedIdLift (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -242,7 +244,7 @@ theorem smallEtaleDerivedComp_fac {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y)
         (smallEtaleDerivedModulePullbackComparison B S hS f).app
           (((homotopyPullbackData B S hS).pull g).obj K) ≫
         (toposQh X).map (((homotopyPullbackData B S hS).compIso f g).inv.app K) :=
-  PullbackData.derivedComp_fac (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.derivedComp_fac (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -259,7 +261,7 @@ theorem smallEtaleDerivedIdLift_fac (X : AlgebraicSpaces B S hS)
     (smallEtaleDerivedIdLift B S hS X).app ((toposQh X).obj K) ≫
         (smallEtaleDerivedModulePullbackComparison B S hS (𝟙 X)).app K =
       (toposQh X).map (((homotopyPullbackData B S hS).idIso X).inv.app K) :=
-  PullbackData.derivedIdLift_fac (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.derivedIdLift_fac (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -304,9 +306,9 @@ variable (B S hS)
 /-- The derived pullbacks on algebraic spaces, with the composition comparison of Stacks 0D6D and
 the unit law, as a pullback pseudofunctor datum. -/
 abbrev toposDerivedPullbackData :
-    PullbackData (AlgebraicSpaces B S hS)
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS)
       (fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :=
-  PullbackData.leftDerived (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.leftDerived (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -320,7 +322,7 @@ abbrev toposDerivedPullbackData :
 composition comparison of Stacks 0D6D is associative and unital. -/
 theorem toposDerivedPullbackData_isCoherent :
     (toposDerivedPullbackData B S hS).IsCoherent :=
-  PullbackData.leftDerived_isCoherent (H := fun X => HomotopyCategory
+  CategoryTheory.PullbackData.leftDerived_isCoherent (H := fun X => HomotopyCategory
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) (ComplexShape.up ℤ))
     (D := fun X => DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -369,3 +371,5 @@ def derivedPullbackCoherence :
   isCoherent := toposDerivedPullbackData_isCoherent B S hS
 
 end AlgebraicGeometry.Space
+end
+end Stacks

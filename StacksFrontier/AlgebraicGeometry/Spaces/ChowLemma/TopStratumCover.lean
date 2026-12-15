@@ -85,9 +85,10 @@ Surjectivity of the morphism produced is **not** claimed, and is false in genera
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -267,3 +268,4 @@ theorem exists_chowCover_minimalDegreeOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

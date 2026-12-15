@@ -67,47 +67,49 @@ composition with the comparison isomorphism are then stability under composition
 * [Stacks Project, Tag 01W6](https://stacks.math.columbia.edu/tag/01W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison morphism from an open subscheme whose inclusion is a closed immersion to the
 closed subscheme cut out by the kernel of that inclusion. It is an isomorphism, by
 `AlgebraicGeometry.isIso_clopenSubschemeComparison`. -/
-public def clopenSubschemeComparison {Y : Scheme.{u}} (W : Y.Opens) [IsClosedImmersion W.ι] :
+public def clopenSubschemeComparison {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens) [AlgebraicGeometry.IsClosedImmersion W.ι] :
     W.toScheme ⟶ W.ι.ker.subscheme :=
-  IsClosedImmersion.lift W.ι.ker.subschemeι W.ι (by simp)
+  AlgebraicGeometry.IsClosedImmersion.lift W.ι.ker.subschemeι W.ι (by simp)
 
 /-- The comparison morphism of `AlgebraicGeometry.clopenSubschemeComparison` is a morphism over
 the ambient scheme. -/
-public theorem clopenSubschemeComparison_fac {Y : Scheme.{u}} (W : Y.Opens)
-    [IsClosedImmersion W.ι] :
+public theorem clopenSubschemeComparison_fac {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens)
+    [AlgebraicGeometry.IsClosedImmersion W.ι] :
     clopenSubschemeComparison W ≫ W.ι.ker.subschemeι = W.ι :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- An open subscheme whose inclusion is a closed immersion is the closed subscheme cut out by
 the kernel of that inclusion: the two closed immersions have the same kernel. -/
-public theorem isIso_clopenSubschemeComparison {Y : Scheme.{u}} (W : Y.Opens)
-    [IsClosedImmersion W.ι] : IsIso (clopenSubschemeComparison W) :=
-  IsClosedImmersion.isIso_of_ker_eq W.ι W.ι.ker.subschemeι (clopenSubschemeComparison W)
+public theorem isIso_clopenSubschemeComparison {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens)
+    [AlgebraicGeometry.IsClosedImmersion W.ι] : IsIso (clopenSubschemeComparison W) :=
+  AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq W.ι W.ι.ker.subschemeι (clopenSubschemeComparison W)
     (clopenSubschemeComparison_fac W) (by simp)
 
 /-- The closed subscheme cut out by the kernel of the inclusion of an open subscheme which is
 also closed is of finite presentation: it is that open subscheme, whose inclusion is locally of
 finite presentation because it is an open immersion, and quasi-compact and quasi-separated
 because it is a closed immersion. -/
-public theorem finitePresentation_ker_subschemeι {Y : Scheme.{u}} (W : Y.Opens)
-    [IsClosedImmersion W.ι] : FinitePresentation W.ι.ker.subschemeι := by
+public theorem finitePresentation_ker_subschemeι {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens)
+    [AlgebraicGeometry.IsClosedImmersion W.ι] : FinitePresentation W.ι.ker.subschemeι := by
   have : IsIso (clopenSubschemeComparison W) := isIso_clopenSubschemeComparison W
   have hinv : inv (clopenSubschemeComparison W) ≫ W.ι = W.ι.ker.subschemeι :=
     (IsIso.inv_comp_eq _).2 (clopenSubschemeComparison_fac W).symm
   refine FinitePresentation.mk ?_ inferInstance inferInstance
-  have hcomp : LocallyOfFinitePresentation (inv (clopenSubschemeComparison W) ≫ W.ι) :=
-    MorphismProperty.comp_mem @LocallyOfFinitePresentation _ _ inferInstance inferInstance
+  have hcomp : AlgebraicGeometry.LocallyOfFinitePresentation (inv (clopenSubschemeComparison W) ≫ W.ι) :=
+    MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation _ _ inferInstance inferInstance
   rwa [hinv] at hcomp
 
 /-- **The complement of the exceptional subset lies in the image of the relative morphism.**
@@ -119,8 +121,8 @@ Over the complement of the centre both modifications are isomorphisms
 surjective, `f` being surjective. A point `y` of `Y'` outside the exceptional subset therefore
 has a preimage `x` under `c ≫ f`, and `b (g x) = (g ≫ b) x = (c ≫ f) x = b y`; as `b` is
 injective over the complement of the centre, `g x = y`. -/
-public theorem compl_support_comap_subset_range {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
-    (hsurj : Surjective f) (Z : Y.IdealSheafData) {b : Y' ⟶ Y} {c : X' ⟶ X} {g : X' ⟶ Y'}
+public theorem compl_support_comap_subset_range {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hsurj : AlgebraicGeometry.Surjective f) (Z : Y.IdealSheafData) {b : Y' ⟶ Y} {c : X' ⟶ X} {g : X' ⟶ Y'}
     (hleft : IsAlmostBlowUpSquare Z b) (hright : IsAlmostBlowUpSquare (Z.comap f) c)
     (hcomm : g ≫ b = c ≫ f) :
     ((Z.comap b).support : Set Y')ᶜ ⊆ Set.range g.base := by
@@ -130,22 +132,22 @@ public theorem compl_support_comap_subset_range {X Y X' Y' : Scheme.{u}} (f : X 
       (Z.comap f).support.isClosed.isOpen_compl⟩ : X.Opens) = f ⁻¹ᵁ UZ := by
     refine TopologicalSpace.Opens.ext ?_
     ext x
-    simp [UZ, Scheme.IdealSheafData.support_comap]
-  have hc : Surjective (c ∣_ (f ⁻¹ᵁ UZ)) := by
+    simp [UZ, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
+  have hc : AlgebraicGeometry.Surjective (c ∣_ (f ⁻¹ᵁ UZ)) := by
     rw [← hUT]
     exact (have := isIso_restrict_compl_support (Z.comap f) c hright; inferInstance)
-  have hfres : Surjective (f ∣_ UZ) := IsZariskiLocalAtTarget.restrict hsurj UZ
-  have hcf : Surjective ((c ≫ f) ∣_ UZ) := by
-    rw [morphismRestrict_comp]
+  have hfres : AlgebraicGeometry.Surjective (f ∣_ UZ) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hsurj UZ
+  have hcf : AlgebraicGeometry.Surjective ((c ≫ f) ∣_ UZ) := by
+    rw [AlgebraicGeometry.morphismRestrict_comp]
     exact ⟨hfres.surj.comp hc.surj⟩
   intro y hy
   have hmem : b.base y ∈ (UZ : Set Y) := by
-    simpa [UZ, Scheme.IdealSheafData.support_comap] using hy
-  obtain ⟨q, hq⟩ := Scheme.Hom.surjective ((c ≫ f) ∣_ UZ) ⟨b.base y, hmem⟩
+    simpa [UZ, AlgebraicGeometry.Scheme.IdealSheafData.support_comap] using hy
+  obtain ⟨q, hq⟩ := AlgebraicGeometry.Scheme.Hom.surjective ((c ≫ f) ∣_ UZ) ⟨b.base y, hmem⟩
   have hq' : (c ≫ f).base q.val = b.base y := by
-    rw [← morphismRestrict_base_coe (c ≫ f) UZ q, hq]
+    rw [← AlgebraicGeometry.morphismRestrict_base_coe (c ≫ f) UZ q, hq]
   have hkey : b.base (g.base q.val) = b.base y := by
-    rw [← Scheme.Hom.comp_apply, hcomm, hq']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm, hq']
   exact ⟨q.val, Stacks.StrictTransform.injOn_preimage_of_isIso_morphismRestrict b UZ
     (by simpa [hkey] using hmem) hmem hkey⟩
 
@@ -158,66 +160,66 @@ The given relative morphism is automatically proper, and its image is a clopen s
 containing the complement of the exceptional subset; replacing `Y'` by the corresponding closed
 subscheme keeps an almost blowup square, by Stacks tag 0EV8, and makes the relative morphism
 surjective. -/
-public theorem exists_surjective_of_hasFlatAlmostBlowUpSquarePair {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hproper : IsProper f) (hsurj : Surjective f) (V : Y.Opens)
+public theorem exists_surjective_of_hasFlatAlmostBlowUpSquarePair {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hproper : AlgebraicGeometry.IsProper f) (hsurj : AlgebraicGeometry.Surjective f) (V : Y.Opens)
     (h : HasFlatAlmostBlowUpSquarePair f V) :
-    ∃ (Z : Y.IdealSheafData) (Y' : Scheme.{u}) (b : Y' ⟶ Y) (X' : Scheme.{u}) (c : X' ⟶ X)
+    ∃ (Z : Y.IdealSheafData) (Y' : AlgebraicGeometry.Scheme.{u}) (b : Y' ⟶ Y) (X' : AlgebraicGeometry.Scheme.{u}) (c : X' ⟶ X)
         (g : X' ⟶ Y'),
       IsAlmostBlowUpSquare Z b ∧ IsAlmostBlowUpSquare (Z.comap f) c ∧
         Disjoint (V : Set Y) (Z.support : Set Y) ∧
-          g ≫ b = c ≫ f ∧ Flat g ∧ FinitePresentation g ∧ IsProper g ∧ Surjective g := by
+          g ≫ b = c ≫ f ∧ AlgebraicGeometry.Flat g ∧ FinitePresentation g ∧ AlgebraicGeometry.IsProper g ∧ AlgebraicGeometry.Surjective g := by
   obtain ⟨Z, Y', b, X', c, g, hleft, hright, hdisj, hcomm, hflat, hfp⟩ := h
   have := hproper
   have := hflat
-  have hbproper : IsProper b := hleft.proper
-  have hcproper : IsProper c := hright.proper
-  have hlfp : LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
-  have hqc : QuasiCompact g := hfp.quasiCompact
-  have hqs : QuasiSeparated g := hfp.quasiSeparated
+  have hbproper : AlgebraicGeometry.IsProper b := hleft.proper
+  have hcproper : AlgebraicGeometry.IsProper c := hright.proper
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
+  have hqc : AlgebraicGeometry.QuasiCompact g := hfp.quasiCompact
+  have hqs : AlgebraicGeometry.QuasiSeparated g := hfp.quasiSeparated
   -- `g` is proper, because `g ≫ b = c ≫ f` is proper and `b` is separated
-  have : IsProper (g ≫ b) := hcomm ▸ inferInstance
-  have hgproper : IsProper g := .of_comp g b
+  have : AlgebraicGeometry.IsProper (g ≫ b) := hcomm ▸ inferInstance
+  have hgproper : AlgebraicGeometry.IsProper g := .of_comp g b
   -- the image of `g` is clopen, and carries an open subscheme `W` whose inclusion is also closed
-  have huo : UniversallyOpen g := UniversallyOpen.of_flat g
+  have huo : AlgebraicGeometry.UniversallyOpen g := AlgebraicGeometry.UniversallyOpen.of_flat g
   have hWopen : IsOpen (Set.range g.base) := Set.image_univ ▸ g.isOpenMap _ isOpen_univ
   have hWclosed : IsClosed (Set.range g.base) := Set.image_univ ▸ g.isClosedMap _ isClosed_univ
   obtain ⟨W, hWcarrier⟩ : ∃ W : Y'.Opens, (W : Set Y') = Set.range g.base :=
     ⟨⟨Set.range g.base, hWopen⟩, rfl⟩
   have hWrange : Set.range W.ι.base = Set.range g.base := by
-    rw [Scheme.Opens.range_ι, hWcarrier]
-  have hWci : IsClosedImmersion W.ι :=
-    IsClosedImmersion.of_isPreimmersion W.ι (by rw [hWrange]; exact hWclosed)
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hWcarrier]
+  have hWci : AlgebraicGeometry.IsClosedImmersion W.ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion W.ι (by rw [hWrange]; exact hWclosed)
   have hm : IsIso (clopenSubschemeComparison W) := isIso_clopenSubschemeComparison W
   have hfpJ : FinitePresentation W.ι.ker.subschemeι := finitePresentation_ker_subschemeι W
   -- the new centre contains the complement of the exceptional subset, so the square survives
   have hsub : ((Z.comap b).support : Set Y')ᶜ ⊆ Set.range g.base :=
     compl_support_comap_subset_range f hsurj Z hleft hright hcomm
   have hJle : W.ι.ker ≤ supportedSectionsIdeal ((Z.comap b).support : Set Y') := by
-    have hle : Set.range (Scheme.Opens.ι (X := Y') ⟨((Z.comap b).support : Set Y')ᶜ,
+    have hle : Set.range (AlgebraicGeometry.Scheme.Opens.ι (X := Y') ⟨((Z.comap b).support : Set Y')ᶜ,
         (Z.comap b).support.isClosed.isOpen_compl⟩).base ⊆ Set.range W.ι.base := by
-      rwa [Scheme.Opens.range_ι, hWrange]
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι, hWrange]
     rw [supportedSectionsIdeal_eq_complementKernel ((Z.comap b).support : Set Y')
-      (Z.comap b).support.isClosed, ← IsOpenImmersion.lift_fac W.ι _ hle]
-    exact Scheme.Hom.le_ker_comp _ W.ι
+      (Z.comap b).support.isClosed, ← AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι _ hle]
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ W.ι
   have hnew : IsAlmostBlowUpSquare Z (W.ι.ker.subschemeι ≫ b) :=
     (le_supportedSectionsIdeal_iff_isAlmostBlowUpSquare Z b hleft W.ι.ker hfpJ).mp hJle
   -- the factorisation of `g` through `W`, a base change of `g` along `W.ι`
   have hrange : Set.range g.base ⊆ Set.range W.ι.base := hWrange.ge
-  have hsq : IsPullback (IsOpenImmersion.lift W.ι g hrange) (𝟙 X') W.ι g :=
-    IsOpenImmersion.isPullback_lift_id g W.ι hrange
-  have hgW : IsOpenImmersion.lift W.ι g hrange ≫ W.ι = g := IsOpenImmersion.lift_fac _ _ _
-  set gW : X' ⟶ W.toScheme := IsOpenImmersion.lift W.ι g hrange with hgWdef
-  have : Flat gW := MorphismProperty.of_isPullback hsq.flip hflat
-  have : LocallyOfFinitePresentation gW := MorphismProperty.of_isPullback hsq.flip hlfp
-  have : QuasiCompact gW := MorphismProperty.of_isPullback hsq.flip hqc
-  have : QuasiSeparated gW := MorphismProperty.of_isPullback hsq.flip hqs
-  have : IsProper gW := MorphismProperty.of_isPullback hsq.flip hgproper
-  have : Surjective gW := by
+  have hsq : IsPullback (AlgebraicGeometry.IsOpenImmersion.lift W.ι g hrange) (𝟙 X') W.ι g :=
+    AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id g W.ι hrange
+  have hgW : AlgebraicGeometry.IsOpenImmersion.lift W.ι g hrange ≫ W.ι = g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  set gW : X' ⟶ W.toScheme := AlgebraicGeometry.IsOpenImmersion.lift W.ι g hrange with hgWdef
+  have : AlgebraicGeometry.Flat gW := MorphismProperty.of_isPullback hsq.flip hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation gW := MorphismProperty.of_isPullback hsq.flip hlfp
+  have : AlgebraicGeometry.QuasiCompact gW := MorphismProperty.of_isPullback hsq.flip hqc
+  have : AlgebraicGeometry.QuasiSeparated gW := MorphismProperty.of_isPullback hsq.flip hqs
+  have : AlgebraicGeometry.IsProper gW := MorphismProperty.of_isPullback hsq.flip hgproper
+  have : AlgebraicGeometry.Surjective gW := by
     refine ⟨fun w ↦ ?_⟩
     obtain ⟨x, hx⟩ : W.ι.base w ∈ Set.range g.base := by
       rw [← hWrange]; exact Set.mem_range_self w
     refine ⟨x, W.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hgW, hx]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hgW, hx]
   refine ⟨Z, W.ι.ker.subscheme, W.ι.ker.subschemeι ≫ b, X', c,
     gW ≫ clopenSubschemeComparison W, hnew, hright, hdisj, ?_, inferInstance,
     ⟨inferInstance, inferInstance, inferInstance⟩, inferInstance, inferInstance⟩
@@ -230,3 +232,4 @@ public theorem exists_surjective_of_hasFlatAlmostBlowUpSquarePair {X Y : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

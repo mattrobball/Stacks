@@ -38,7 +38,9 @@ are finitely many for each genus other than one.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The numerical type with one component, of multiplicity `m`, weight `w` and genus `c`, and
 zero intersection number. -/
@@ -390,3 +392,4 @@ public lemma finite_irreducibleTypes_of_one_lt_genus (g : ℤ) (hg : 1 < g) :
   exact Set.finite_range _
 
 end AlgebraicGeometry.NumericalType
+end Stacks

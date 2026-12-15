@@ -40,9 +40,11 @@ a lower bound on the number of neighbours of a vertex of the diagram.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Entries of the weighted Cartan matrix -/
 
@@ -424,3 +426,4 @@ public lemma exists_two_edge_of_three_le_neighborCount {t : ℕ} (T : NumericalT
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

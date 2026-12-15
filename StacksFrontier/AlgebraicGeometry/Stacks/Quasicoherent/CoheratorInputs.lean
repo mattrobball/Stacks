@@ -55,17 +55,19 @@ and preserves colimits, hence epimorphisms, so a quotient of a quasi-coherent mo
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Quasi-coherence on the associated fppf site of `𝒳` is closed under colimits** indexed at
 the universe of the site, for an essentially small category fibred in groupoids `𝒳`.  This is
@@ -122,3 +124,4 @@ theorem wellPowered_op_quasicoherentModules :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

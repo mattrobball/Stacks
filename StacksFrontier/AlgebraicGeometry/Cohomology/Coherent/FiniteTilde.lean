@@ -56,7 +56,7 @@ of ringed spaces is of finite type. -/
 theorem isFiniteType_restrict (f : X ⟶ Y) [IsOpenImmersion f] (M : Y.Modules)
     [M.IsFiniteType] : (M.restrict f).IsFiniteType :=
   have : ((Scheme.Modules.pullback f).obj M).IsFiniteType :=
-    _root_.AlgebraicGeometry.SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom M
+    SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom M
   Stacks.SheafOfModules.isFiniteType_of_iso.{u}
     ((Scheme.Modules.restrictFunctorIsoPullback f).app M).symm
 
@@ -76,7 +76,7 @@ theorem isFiniteTildeOn_of_isQuasicoherent_of_isFiniteType (F : X.Modules)
 
 /-- **(1) ⇒ (4) of [Stacks, Tag 01XZ].** A coherent module is, on every affine open `U`, the
 sheaf associated with a finite `Γ(X, U)`-module. -/
-theorem isFiniteTildeOn_of_isCoherent (F : X.Modules) [F.IsCoherent] (U : X.Opens)
+theorem isFiniteTildeOn_of_isCoherent (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens)
     (hU : IsAffineOpen U) : IsFiniteTildeOn F U hU :=
   have ⟨h₁, h₂⟩ := isQuasicoherent_isFiniteType_of_isCoherent F
   have := h₁

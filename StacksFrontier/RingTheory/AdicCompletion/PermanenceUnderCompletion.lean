@@ -24,9 +24,11 @@ completion.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- The completion of a Noetherian local ring `(A, 𝔪)` is a Noetherian local ring with maximal
 ideal `𝔪 A^∧`, complete with respect to it, and faithfully flat over `A`. -/
@@ -40,7 +42,8 @@ theorem noetherian_completeLocal_faithfullyFlat (A : Type*) [CommRing A] [IsNoet
       IsAdicComplete (maximalIdeal (AdicCompletion (maximalIdeal A) A))
         (AdicCompletion (maximalIdeal A) A) ∧
       Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
-  ⟨AdicCompletion.isNoetherianRing _, inferInstance, maximalIdeal_eq_map, inferInstance,
+  ⟨AdicCompletion.isNoetherianRing _, inferInstance, AdicCompletion.maximalIdeal_eq_map, inferInstance,
     faithfullyFlat_of_le_ringJacobson _ (ringJacobson_eq_maximalIdeal (R := A)).ge⟩
 
 end AdicCompletion
+end Stacks

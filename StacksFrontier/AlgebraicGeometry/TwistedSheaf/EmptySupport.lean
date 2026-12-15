@@ -98,7 +98,7 @@ namespace CategoryTheory
 of and into `Z`, each of which is a singleton. No additivity is used, and none is available: an
 equivalence of preadditive categories carries no `CategoryTheory.Functor.Additive` instance, so
 `CategoryTheory.Functor.map_isZero` does not apply. -/
-theorem Equivalence.isZero_functor_obj {C : Type*} {D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.Equivalence.isZero_functor_obj {C : Type*} {D : Type*} [Category C] [Category D]
     (E : C ≌ D) {Z : C} (h : IsZero Z) : IsZero (E.functor.obj Z) where
   unique_to Y := by
     obtain ⟨u⟩ := h.unique_to (E.inverse.obj Y)
@@ -118,10 +118,10 @@ the zero object. A zero object is injective and its own resolution is zero in de
 the same argument reaches degree `0`. This is what `CategoryTheory.Functor.map_isZero` cannot
 supply: `CategoryTheory.Functor.rightDerived` has no `Additive` instance in Mathlib. -/
 @[ega "0 13.7.7.4" "partial"]
-theorem Functor.isZero_rightDerived_obj_of_isZero {C : Type*} {D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_rightDerived_obj_of_isZero {C : Type*} {D : Type*} [Category C]
     [Category D] [Abelian C] [Abelian D] [HasInjectiveResolutions C] (F : C ⥤ D) [F.Additive]
     (n : ℕ) {Z : C} (hZ : IsZero Z) : IsZero ((F.rightDerived n).obj Z) :=
-  F.isZero_rightDerived_obj n hZ
+  (Stacks.CategoryTheory.Functor.isZero_rightDerived_obj F n hZ)
 
 end CategoryTheory
 
@@ -149,7 +149,7 @@ theorem isZero_tensorSheaf_of_isZero {X : AlgebraicGeometry.Scheme.{u}} (M A : X
   have : T.IsEquivalence :=
     (isInvertible_iff_tensorLeftFunctor_isEquivalence X.presheaf X.ringCatSheaf.property A).mp
       ((isInvertible_iff_algebraicGeometry X.presheaf X.ringCatSheaf.property A).mpr hA)
-  IsZero.of_iso (T.asEquivalence.isZero_functor_obj hM)
+  IsZero.of_iso ((CategoryTheory.Equivalence.isZero_functor_obj T.asEquivalence hM))
     (tensorSheafBraiding X.presheaf X.ringCatSheaf.property M A)
 
 end Stacks.SheafOfModules
@@ -163,21 +163,21 @@ section EulerCharacteristic
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **The cohomology of a zero object vanishes in every degree.** -/
-theorem isZero_cohomologyOverField_of_isZero {G : X.Modules} (hG : IsZero G) (n : ℕ) :
-    IsZero (cohomologyOverField k f G n) := by
-  unfold cohomologyOverField
-  exact Functor.map_isZero _ (Functor.isZero_rightDerived_obj_of_isZero
+theorem _root_.Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero {G : X.Modules} (hG : IsZero G) (n : ℕ) :
+    IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f G n) := by
+  unfold Stacks.AlgebraicGeometry.cohomologyOverField
+  exact Functor.map_isZero _ (Stacks.CategoryTheory.Functor.isZero_rightDerived_obj_of_isZero
     (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))) n hG)
 
 /-- **The Euler characteristic of a zero object is zero**: `χ(X, 0) = 0`. Every cohomology group
 vanishes, so every term of the alternating sum does. -/
-theorem eulerCharacteristic_eq_zero_of_isZero [IsProper f] (G : X.Modules)
-    (hG : SheafOfModules.IsCoherent G) (h : IsZero G) :
-    @eulerCharacteristic k _ X f _ G hG = 0 := by
-  rw [eulerCharacteristic_eq_finsum]
-  have hz : ∀ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f G n) : ℤ) = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_eq_zero_of_isZero [IsProper f] (G : X.Modules)
+    (hG : Stacks.Root.SheafOfModules.IsCoherent G) (h : IsZero G) :
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ G hG = 0 := by
+  rw [Stacks.AlgebraicGeometry.eulerCharacteristic_eq_finsum]
+  have hz : ∀ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f G n) : ℤ) = 0 := by
     intro n
-    have := ModuleCat.subsingleton_of_isZero (isZero_cohomologyOverField_of_isZero k f h n)
+    have := ModuleCat.subsingleton_of_isZero (Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_isZero k f h n)
     rw [Module.finrank_zero_of_subsingleton]
     simp
   simp [hz]
@@ -191,9 +191,9 @@ empty-support case below and the hypothesis `hdim` of
 `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_dimension_descent` exhaustive: on
 nonempty support the Krull dimension is at least `0`, so `hdim` is satisfiable, and on empty
 support it is `⊥` and no natural number meets it. -/
-theorem topologicalKrullDim_supp_eq_bot_iff {X : Scheme.{u}} (F : X.Modules) :
-    topologicalKrullDim (SheafOfModules.supp F) = ⊥ ↔ SheafOfModules.supp F = ∅ := by
-  rw [topologicalKrullDim_eq_bot_iff_isEmpty, isEmpty_subtype,
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_supp_eq_bot_iff {X : Scheme.{u}} (F : X.Modules) :
+    topologicalKrullDim (Stacks.SheafOfModules.supp F) = ⊥ ↔ Stacks.SheafOfModules.supp F = ∅ := by
+  rw [Stacks.topologicalKrullDim_eq_bot_iff_isEmpty, isEmpty_subtype,
     Set.eq_empty_iff_forall_notMem]
 
 /-! ### The twists of a zero object -/
@@ -201,11 +201,11 @@ theorem topologicalKrullDim_supp_eq_bot_iff {X : Scheme.{u}} (F : X.Modules) :
 section Twists
 
 variable {X : Scheme.{u}} {r : ℕ} (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
+  [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- **Every fold of tensor products with invertible sheaves fixes a zero object.** -/
-theorem isZero_twistList_of_isZero (e : Fin r → ℤ) :
-    ∀ (l : List (Fin r)) (M : X.Modules), IsZero M → IsZero (twistList L e l M) := by
+theorem _root_.Stacks.AlgebraicGeometry.isZero_twistList_of_isZero (e : Fin r → ℤ) :
+    ∀ (l : List (Fin r)) (M : X.Modules), IsZero M → IsZero (Stacks.AlgebraicGeometry.twistList L e l M) := by
   intro l
   induction l with
   | nil => exact fun _ hM => hM
@@ -216,9 +216,9 @@ theorem isZero_twistList_of_isZero (e : Fin r → ℤ) :
     exact Stacks.SheafOfModules.isZero_tensorSheaf_of_isZero M _ hM
 
 /-- **Every twist of a zero object is a zero object.** -/
-theorem isZero_twistedSheaf_of_isZero {F : X.Modules} (hF : IsZero F) (n : Fin r → ℤ) :
-    IsZero (twistedSheaf F L n) :=
-  isZero_twistList_of_isZero L n (List.finRange r) F hF
+theorem _root_.Stacks.AlgebraicGeometry.isZero_twistedSheaf_of_isZero {F : X.Modules} (hF : IsZero F) (n : Fin r → ℤ) :
+    IsZero (Stacks.AlgebraicGeometry.twistedSheaf F L n) :=
+  Stacks.AlgebraicGeometry.isZero_twistList_of_isZero L n (List.finRange r) F hF
 
 end Twists
 
@@ -233,20 +233,20 @@ This case is **not** covered by
 `hdim` bounds a natural number by `topologicalKrullDim (Supp ℱ) = ⊥`; and it needs neither of
 that theorem's geometric inputs. A sheaf with empty support is a zero object, so is every twist
 of it, and the Euler characteristic of a zero object is `0`. -/
-theorem exists_eulerPolynomial_twistedSheaf_of_supp_eq_empty (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_supp_eq_empty (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] (F : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hsupp : SheafOfModules.supp F = ∅) :
+    [∀ i, Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)] (F : X.Modules)
+    (hF : Stacks.Root.SheafOfModules.IsCoherent F) (hsupp : Stacks.SheafOfModules.supp F = ∅) :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ (P.totalDegree : WithBot ℕ∞) ≤
-        topologicalKrullDim (SheafOfModules.supp F)) ∧
+        topologicalKrullDim (Stacks.SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P
-        = (@eulerCharacteristic k _ X f _ (twistedSheaf F L n)
-            (@twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
+        = (@Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ (Stacks.AlgebraicGeometry.twistedSheaf F L n)
+            (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r F L _ hF n) : ℚ) := by
   refine ⟨0, Or.inl rfl, fun n => ?_⟩
   rw [map_zero]
-  rw [eulerCharacteristic_eq_zero_of_isZero k f _ (@twistedSheaf_isCoherent X r F L _ hF n)
-    (isZero_twistedSheaf_of_isZero L (SheafOfModules.isZero_of_supp_eq_empty F hsupp) n)]
+  rw [Stacks.AlgebraicGeometry.eulerCharacteristic_eq_zero_of_isZero k f _ (@Stacks.AlgebraicGeometry.twistedSheaf_isCoherent X r F L _ hF n)
+    (Stacks.AlgebraicGeometry.isZero_twistedSheaf_of_isZero L (Stacks.SheafOfModules.isZero_of_supp_eq_empty F hsupp) n)]
   simp
 
 end AlgebraicGeometry

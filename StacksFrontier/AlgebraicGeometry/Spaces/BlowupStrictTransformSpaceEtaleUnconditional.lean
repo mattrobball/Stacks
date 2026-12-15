@@ -81,15 +81,17 @@ comparison uses it.
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Bl X Vv U B' V' : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0863, part (2).** Let `Z ⊆ 𝔅` be a closed subspace of an algebraic space over `S`,
@@ -205,3 +207,4 @@ theorem exists_strictTransform_eq_preimage_strictTransformSheaf_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,13 +35,15 @@ the site whose universe lift is the Hilbert presheaf, exactly as in Stacks 0CZY.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `S` be a scheme and `f : X ⟶ Y` a morphism of algebraic spaces over `S`. If `f` is of
 finite presentation and separated, then the Hilbert functor `Hilb_{X/Y}` of Stacks 0CZY is an
@@ -65,3 +67,4 @@ theorem exists_hilbertPresheafModel_isAlgebraicSpace_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

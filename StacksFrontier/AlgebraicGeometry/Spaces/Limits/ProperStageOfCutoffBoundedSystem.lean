@@ -40,15 +40,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An inverse system bounded by the cutoff satisfies the chapter's convention.** For a
 cofiltered inverse system `D` with fewer stages than the cutoff, its hom types bounded by one
@@ -70,7 +72,7 @@ theorem siteContainsBaseChangeLimits_of_isCutoffBoundedSystem {J : Type u} [Cate
     (mk_over_lt_of_mk_hom_le B.aleph0_lt_cutoff hJ hν hhom i) hμ
     (fun j => hsize j _ (C.stageMap j) (C.baseMap j) (C.isPullback j)) hc
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 08K1 for an inverse system bounded by the cutoff.** Let `(B_i)` be a directed
 inverse system of algebraic spaces over `S` with affine transition morphisms, bounded by the
@@ -130,3 +132,4 @@ theorem exists_isProper_pullbackMap_of_isCutoffBoundedSystem {I : Type u} [Preor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -93,8 +93,8 @@ private theorem exists_nat_eq {x : WithBot ℕ∞} (h0 : 0 ≤ x) (htop : x ≠ 
 /-- The dimension of a space at a point is nonnegative: every open neighbourhood of the point is
 nonempty, hence of dimension `≠ -∞`. -/
 private theorem zero_le_localKrullDim {X : Type*} [TopologicalSpace X] (x : X) :
-    0 ≤ localKrullDim X x := by
-  rw [localKrullDim]
+    0 ≤ Stacks.TopologicalSpace.localKrullDim X x := by
+  rw [Stacks.TopologicalSpace.localKrullDim]
   refine le_iInf fun U ↦ le_iInf fun hU ↦ le_iInf fun hxU ↦
     Stacks.RelativeDimension.Semicontinuity.zero_le_of_ne_bot ?_
   rw [Ne, topologicalKrullDim_eq_bot_iff_isEmpty]
@@ -103,8 +103,8 @@ private theorem zero_le_localKrullDim {X : Type*} [TopologicalSpace X] (x : X) :
 /-- The dimension of a point of `X` is at most the dimension of any open subset of `X`
 containing it. -/
 private theorem localKrullDim_le_of_isOpen {X : Type*} [TopologicalSpace X] {U : Set X}
-    (hU : IsOpen U) {x : X} (hx : x ∈ U) : localKrullDim X x ≤ topologicalKrullDim U := by
-  rw [localKrullDim]
+    (hU : IsOpen U) {x : X} (hx : x ∈ U) : Stacks.TopologicalSpace.localKrullDim X x ≤ topologicalKrullDim U := by
+  rw [Stacks.TopologicalSpace.localKrullDim]
   exact iInf_le_of_le U (iInf_le_of_le hU (iInf_le _ hx))
 
 /-- An element of `WithBot ℕ∞` whose successor is bounded by a natural number is below it. -/
@@ -129,9 +129,9 @@ private theorem lt_of_add_one_le {x : WithBot ℕ∞} {n : ℕ} (h : x + 1 ≤ (
 the supremum of the former (Stacks 0B7I). -/
 @[ega "0 14.1.6" "partial"]
 private theorem localKrullDim_le_topologicalKrullDim {X : Type*} [TopologicalSpace X] (x : X) :
-    localKrullDim X x ≤ topologicalKrullDim X := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  exact le_iSup (fun y ↦ localKrullDim X y) x
+    Stacks.TopologicalSpace.localKrullDim X x ≤ topologicalKrullDim X := by
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  exact le_iSup (fun y ↦ Stacks.TopologicalSpace.localKrullDim X y) x
 
 
 /-! ### Constant local dimension implies equidimensionality -/
@@ -145,7 +145,7 @@ and `U` is nonempty because its closure is `Z`; so `d = dim_x X ≤ dim U ≤ di
 while `dim Z ≤ dim X = ⨆_x dim_x X = d`. -/
 private theorem topologicalKrullDim_eq_of_localKrullDim_eq {X : Type*} [TopologicalSpace X]
     (hfin : (irreducibleComponents X).Finite) {d : WithBot ℕ∞}
-    (h : ∀ x : X, localKrullDim X x = d) {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
+    (h : ∀ x : X, Stacks.TopologicalSpace.localKrullDim X x = d) {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
     topologicalKrullDim Z = d := by
   set U : Set X := (⋃₀ (irreducibleComponents X \ {Z}))ᶜ with hUdef
   have hUopen : IsOpen U := by
@@ -169,12 +169,12 @@ private theorem topologicalKrullDim_eq_of_localKrullDim_eq {X : Type*} [Topologi
   obtain ⟨x, hxU⟩ := hUne
   have hX : Nonempty X := ⟨x⟩
   have hdimX : topologicalKrullDim X = d := by
-    rw [topologicalKrullDim_eq_iSup_localKrullDim]
+    rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
     simp only [h]
     exact iSup_const
   refine le_antisymm ?_ ?_
   · exact (topologicalKrullDim_subspace_le X Z).trans hdimX.le
-  · calc d = localKrullDim X x := (h x).symm
+  · calc d = Stacks.TopologicalSpace.localKrullDim X x := (h x).symm
       _ ≤ topologicalKrullDim U := localKrullDim_le_of_isOpen hUopen hxU
       _ ≤ topologicalKrullDim Z :=
           (Topology.IsEmbedding.inclusion hUZ).isInducing.topologicalKrullDim_le
@@ -191,20 +191,20 @@ private theorem relativeDimensionAt_eq_localKrullDim {R S : Type*} [CommRing R] 
     [Algebra R S] (𝔭 : PrimeSpectrum R)
     (z : ↥(PrimeSpectrum.comap (algebraMap R S) ⁻¹' {𝔭})) :
     Algebra.relativeDimensionAt R (z : PrimeSpectrum S).asIdeal
-      = localKrullDim (PrimeSpectrum (𝔭.asIdeal.Fiber S))
+      = Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum (𝔭.asIdeal.Fiber S))
           (PrimeSpectrum.preimageHomeomorphFiber R S 𝔭 z) := by
   obtain ⟨q, hq⟩ := z
   subst hq
   rw [Algebra.relativeDimensionAt, topologicalKrullDimAt_eq_of_homeomorph
     (PrimeSpectrum.preimageHomeomorphFiber R S (PrimeSpectrum.comap (algebraMap R S) q)),
-    topologicalKrullDimAt_eq_localKrullDim]
+    Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
 
 /-- Every point of the fibre ring `Spec (S ⊗_R κ(𝔭))` has the local dimension of a point `z` of
 `Spec S` lying over `𝔭`, namely the relative dimension of `S/R` at `z`. -/
 private theorem exists_mem_fibre_relativeDimensionAt_eq {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] (𝔭 : PrimeSpectrum R) (x : PrimeSpectrum (𝔭.asIdeal.Fiber S)) :
     ∃ z : PrimeSpectrum S, z ∈ PrimeSpectrum.comap (algebraMap R S) ⁻¹' {𝔭} ∧
-      Algebra.relativeDimensionAt R z.asIdeal = localKrullDim _ x := by
+      Algebra.relativeDimensionAt R z.asIdeal = Stacks.TopologicalSpace.localKrullDim _ x := by
   set e := PrimeSpectrum.preimageHomeomorphFiber R S 𝔭
   refine ⟨(e.symm x).val, (e.symm x).property, ?_⟩
   rw [relativeDimensionAt_eq_localKrullDim 𝔭 (e.symm x), e.apply_symm_apply]
@@ -221,8 +221,8 @@ private theorem dense_singleton_bot (A : Type*) [CommRing A] [IsDomain A] :
 at any other point: the generic point lies in every nonempty open set, so the infimum defining the
 dimension at `(0)` ranges over at least the open sets the one at `y` ranges over. -/
 private theorem localKrullDim_bot_le {A : Type*} [CommRing A] [IsDomain A] (y : PrimeSpectrum A) :
-    localKrullDim (PrimeSpectrum A) ⟨⊥, inferInstance⟩ ≤ localKrullDim (PrimeSpectrum A) y := by
-  rw [localKrullDim]
+    Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum A) ⟨⊥, inferInstance⟩ ≤ Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum A) y := by
+  rw [Stacks.TopologicalSpace.localKrullDim]
   refine le_iInf fun U ↦ le_iInf fun hU ↦ le_iInf fun hyU ↦ ?_
   obtain ⟨p, hp1, hp2⟩ := (dense_singleton_bot A).inter_open_nonempty U hU ⟨y, hyU⟩
   rw [Set.mem_singleton_iff] at hp2
@@ -237,7 +237,7 @@ At the generic point `(0)` Lemma 00P1 evaluates the local dimension as
 handled by `localKrullDim_bot_le`. -/
 private theorem ringKrullDim_le_localKrullDim {κ A : Type*} [Field κ] [CommRing A] [IsDomain A]
     [Algebra κ A] [Algebra.FiniteType κ A] (y : PrimeSpectrum A) :
-    ringKrullDim A ≤ localKrullDim (PrimeSpectrum A) y := by
+    ringKrullDim A ≤ Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum A) y := by
   refine le_trans ?_ (localKrullDim_bot_le y)
   rw [PrimeSpectrum.localKrullDim_eq_height_add_trdeg_residueField κ
       (⟨⊥, inferInstance⟩ : PrimeSpectrum A),
@@ -368,7 +368,7 @@ point `(0)`, and the relative dimension there is `dim (S ⊗_R K)`. -/
 private theorem ringKrullDim_fiber_bot_le_localKrullDim {R S : Type*} [CommRing R] [IsDomain R]
     [CommRing S] [IsDomain S] [Algebra R S] [FaithfulSMul R S] [Algebra.FiniteType R S]
     (𝔭 : Ideal R) [𝔭.IsPrime] (x : PrimeSpectrum (𝔭.Fiber S)) :
-    ringKrullDim ((⊥ : Ideal R).Fiber S) ≤ localKrullDim (PrimeSpectrum (𝔭.Fiber S)) x := by
+    ringKrullDim ((⊥ : Ideal R).Fiber S) ≤ Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum (𝔭.Fiber S)) x := by
   obtain ⟨z, -, hxz⟩ := exists_mem_fibre_relativeDimensionAt_eq (S := S) ⟨𝔭, ‹_›⟩ x
   rw [← hxz]
   set n := Algebra.relativeDimensionAt R z.asIdeal
@@ -542,7 +542,7 @@ algebraically independent images in a fraction field of `S`, whence `dim (S ⊗_
 private theorem localKrullDim_le_ringKrullDim_fiber_bot {R S : Type*} [CommRing R] [IsDomain R]
     [ValuationRing R] [CommRing S] [IsDomain S] [Algebra R S] [FaithfulSMul R S]
     [Algebra.FiniteType R S] (x : PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) :
-    localKrullDim (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) x
+    Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) x
       ≤ ringKrullDim ((⊥ : Ideal R).Fiber S) := by
   obtain ⟨z, hz, hxz⟩ := exists_mem_fibre_relativeDimensionAt_eq (S := S)
     ⟨IsLocalRing.maximalIdeal R, inferInstance⟩ x
@@ -652,13 +652,13 @@ public theorem solution {R S : Type*} [CommRing R] [IsDomain R] [ValuationRing R
     Algebra.FiniteType.isNoetherianRing (IsLocalRing.maximalIdeal R).ResidueField _
   have : NoetherianSpace (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) := inferInstance
   have key : ∀ x : PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S),
-      localKrullDim (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) x
+      Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) x
         = ringKrullDim ((⊥ : Ideal R).Fiber S) := fun x =>
     le_antisymm (localKrullDim_le_ringKrullDim_fiber_bot x)
       (ringKrullDim_fiber_bot_le_localKrullDim _ x)
   refine ⟨?_, fun Z hZ W hW => ?_⟩
   · rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-      topologicalKrullDim_eq_iSup_localKrullDim]
+      Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
     simp only [key]
     exact iSup_const
   · rw [topologicalKrullDim_eq_of_localKrullDim_eq
@@ -807,13 +807,13 @@ fibre `(⊥ : Ideal R).Fiber S`, the residue fields `κ(𝔪_R)` and `κ(⊥)` b
 `R` is a local domain; `dim` is `ringKrullDim` and equidimensionality is Definition 0058. `S` a
 domain containing `R` is `[IsDomain S]` with `[FaithfulSMul R S]`. See the module docstring.",
   ega "IV 14.3.10" "affine case"]
-public theorem ringKrullDim_fiber_maximalIdeal_eq_ringKrullDim_fiber_bot_and_equidimensional
+public theorem _root_.Stacks.ValuationRing.ringKrullDim_fiber_maximalIdeal_eq_ringKrullDim_fiber_bot_and_equidimensional
     {R S : Type*} [CommRing R] [IsDomain R] [ValuationRing R] [CommRing S] [IsDomain S]
     [Algebra R S] [FaithfulSMul R S] [Algebra.FiniteType R S]
     (hfib : Nontrivial ((IsLocalRing.maximalIdeal R).Fiber S)) :
     ringKrullDim ((IsLocalRing.maximalIdeal R).Fiber S) =
         ringKrullDim ((⊥ : Ideal R).Fiber S) ∧
-      TopologicalSpace.Equidimensional
+      Stacks.TopologicalSpace.Equidimensional
         (PrimeSpectrum ((IsLocalRing.maximalIdeal R).Fiber S)) :=
     by exact Stacks.RelativeDimension.ValuationFibres.solution hfib
 

@@ -47,6 +47,7 @@ is the quasi-inverse `...SmallSite.pairCrystalFunctor`.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,14 +57,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline Crystalline.StratifiedDescent
+open Crystalline _root_.Crystalline Crystalline.StratifiedDescent
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -478,7 +480,7 @@ private theorem wholeSpaceSectionsVal_stratLimitEquiv_symm_eq_zero {M : Type u} 
     [Module (envD S hp) M] (E : Stratification (wholeSpaceDescentSystem S hp) M)
     (hM : IsPAdicallyComplete S.p (envD S hp) M) (e : ℕ) {y : M}
     (hy : y ∈ pPowSmul S.p (envD S hp) M
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :
+      (uniformLevel (affineSituation S hp) + e)) :
     wholeSpaceSectionsVal hp (stratCrystal E) ((stratLimitEquiv E hM).symm y) e = 0 := by
   have h0 : (stratLevelSubmodule hp M e).mkQ y = 0 := (Submodule.Quotient.mk_eq_zero _).mpr hy
   exact (congrArg (stratLevelEquiv E e).symm h0).trans (map_zero _)
@@ -487,7 +489,7 @@ private theorem wholeSpaceSectionsVal_stratLimitEquiv_symm_eq_zero {M : Type u} 
 `p^{N+e} M` vanishes. -/
 theorem wholeSpaceSectionsVal_pairCrystalLimitEquiv_symm_eq_zero (e : ℕ) {y : P.carrier}
     (hy : y ∈ pPowSmul S.p (envD S hp) P.carrier
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :
+      (uniformLevel (affineSituation S hp) + e)) :
     wholeSpaceSectionsVal hp (pairCrystal hp P) ((pairCrystalLimitEquiv hp P).symm y) e = 0 :=
   wholeSpaceSectionsVal_stratLimitEquiv_symm_eq_zero hp _ _ e hy
 
@@ -509,12 +511,12 @@ theorem levelTheta_stratCrystal {M : Type u} [AddCommGroup M] [Module (envD S hp
       ((wholeSpaceDescentSystem S hp).ptRing ((wholeSpaceDescentSystem S hp).v e 0))
       ((wholeSpaceTaylorData S hp).xi e) θ m)
     (hfin : ∀ e m, {L | θ L m ∉ pPowSmul S.p (envD S hp) M
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)}.Finite)
+      (uniformLevel (affineSituation S hp) + e)}.Finite)
     (e : ℕ) (K : wholeSpaceIndex S hp →₀ ℕ) (m : M) :
     levelTheta hp (stratCrystal E) e K
         (wholeSpaceSectionsVal hp (stratCrystal E) ((stratLimitEquiv E hM).symm m) e) =
       wholeSpaceSectionsVal hp (stratCrystal E) ((stratLimitEquiv E hM).symm (θ K m)) e := by
-  set n := _root_.Crystalline.uniformLevel (affineSituation S hp) + e
+  set n := uniformLevel (affineSituation S hp) + e
   set ι := stratLimitEquiv E hM
   set s := (hfin e m).toFinset
   have hout : ∀ L ∉ s, θ L m ∈ pPowSmul S.p (envD S hp) M n := fun L hL ↦ by
@@ -644,3 +646,4 @@ theorem crystalPairFunctor_isEquivalence : (crystalPairFunctor hp).IsEquivalence
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

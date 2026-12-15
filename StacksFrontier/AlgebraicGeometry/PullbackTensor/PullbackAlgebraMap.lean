@@ -59,13 +59,13 @@ def pullbackGradedAlgebraMap (φ : A ⟶ B) :
       ((((pullbackGradedAlgebra f B).mul i j).compLeft
           ((pullbackFunctor f).map (φ.app i)).val).compRight
         ((pullbackFunctor f).map (φ.app j)).val) (fun V a b => ?_) U x y
-    change Hom.app ((pullbackFunctor f).map (φ.app (i + j))).val (op ((opensMap f).obj V))
+    change PresheafOfModules.Hom.app ((pullbackFunctor f).map (φ.app (i + j))).val (op ((opensMap f).obj V))
         (((pullbackGradedAlgebra f A).mul i j).app (op ((opensMap f).obj V))
           (pullbackUnit f (A.piece i) (op V) a) (pullbackUnit f (A.piece j) (op V) b)) =
       ((pullbackGradedAlgebra f B).mul i j).app (op ((opensMap f).obj V))
-        (Hom.app ((pullbackFunctor f).map (φ.app i)).val (op ((opensMap f).obj V))
+        (PresheafOfModules.Hom.app ((pullbackFunctor f).map (φ.app i)).val (op ((opensMap f).obj V))
           (pullbackUnit f (A.piece i) (op V) a))
-        (Hom.app ((pullbackFunctor f).map (φ.app j)).val (op ((opensMap f).obj V))
+        (PresheafOfModules.Hom.app ((pullbackFunctor f).map (φ.app j)).val (op ((opensMap f).obj V))
           (pullbackUnit f (A.piece j) (op V) b))
     rw [pullbackGradedAlgebra_mul_pullbackUnit]
     refine (pullbackUnit_naturality f (φ.app (i + j)) (op V) _).trans ?_
@@ -82,9 +82,9 @@ def pullbackGradedAlgebraMap (φ : A ⟶ B) :
 /-- `f^*φ` on the image of a local section: the image of `φ` of it. -/
 theorem pullbackGradedAlgebraMap_pullbackUnit (φ : A ⟶ B) (n : ℤ) (V : Opens Y.carrier)
     (a : (A.piece n).val.obj (op V)) :
-    Hom.app ((pullbackGradedAlgebraMap f φ).app n).val (op ((opensMap f).obj V))
+    PresheafOfModules.Hom.app ((pullbackGradedAlgebraMap f φ).app n).val (op ((opensMap f).obj V))
         (pullbackUnit f (A.piece n) (op V) a) =
-      pullbackUnit f (B.piece n) (op V) (Hom.app (φ.app n).val (op V) a) :=
+      pullbackUnit f (B.piece n) (op V) (PresheafOfModules.Hom.app (φ.app n).val (op V) a) :=
   pullbackUnit_naturality f (φ.app n) (op V) a
 
 /-- The inverse image of the identity of `A` is the identity of `f^*A`. -/

@@ -27,8 +27,8 @@ statements on `H⁰` and `H²` in the proof of [Tag 03V8](https://stacks.math.co
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -45,7 +45,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include f in
 /-- **`g^*` on `H²(X, ℤ/N)` of a curve is multiplication by `c`** when pullback along `g` multiplies
@@ -54,9 +54,9 @@ with multiplication by `c` (Lemma 0AMB). -/
 theorem constantExtRestriction_two_eq_smul {N : ℕ} (hN : IsUnit (N : k)) (g : X ⟶ X)
     (hg : g ≫ f = f) (c : ℤ)
     (hdeg : ∀ L : ofScheme X,
-      picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
-        c * picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L)
-    (y : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
+      picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
+        c * picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L)
+    (y : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) 2) :
     constantExtRestriction (ZMod N) g 2 y = c • y := by
   have hN0 : N ≠ 0 := Stacks.Kummer.neZero_of_isUnit hN
@@ -83,13 +83,13 @@ include f in
 `H⁰(X, ℤ/N) ≅ H⁰(X, μ_N) = μ_N(Γ(X, 𝒪_X))`, `g` fixes the roots of unity of `k`. -/
 theorem constantExtRestriction_zero_eq {N : ℕ} (hN : IsUnit (N : k)) (g : X ⟶ X)
     (hg : g ≫ f = f)
-    (y : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
+    (y : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) 0) :
     constantExtRestriction (ZMod N) g 0 y = y := by
   have hN0 : N ≠ 0 := Stacks.Kummer.neZero_of_isUnit hN
   have : NeZero (N : k) := ⟨hN.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : NeZero N := ⟨hN0⟩
   have hg' : g ≫ f = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id k)) := by
     rw [hg, show CommRingCat.ofHom (RingHom.id k) = 𝟙 _ from rfl, Spec.map_id, Category.comp_id]
@@ -103,7 +103,7 @@ include f in
 /-- **`H¹(X, ℤ/N) ≅ Pic(X)[N]` compatibly with pullback** along every `g : X ⟶ X` over `k`:
 through `H¹(X, ℤ/N) ≅ H¹(X, μ_N)` (a primitive root of unity) and the Kummer sequence. -/
 theorem exists_ext_one_addEquiv_torsionBy {N : ℕ} (hN : IsUnit (N : k)) :
-    ∃ e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
+    ∃ e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) 1 ≃+
         Submodule.torsionBy ℤ (ofScheme X) (N : ℤ),
       ∀ (g : X ⟶ X) (_ : g ≫ f = f) y, e (constantExtRestriction (ZMod N) g 1 y) =
@@ -111,7 +111,7 @@ theorem exists_ext_one_addEquiv_torsionBy {N : ℕ} (hN : IsUnit (N : k)) :
   have hN0 : N ≠ 0 := Stacks.Kummer.neZero_of_isUnit hN
   have : NeZero (N : k) := ⟨hN.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have hX : IsUnit ((N : ℕ) : Γ(X, ⊤)) := Stacks.Kummer.isUnit_globalSections f hN
   have hsurj := Stacks.Kummer.surjective_sheafH_map_powMap_zero.{u + 1, u, u + 1} X (n := N)
     (Stacks.Kummer.exists_pow_eq_globalUnit.{u} X N f (Nat.pos_of_ne_zero hN0))
@@ -139,23 +139,23 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  [IsAlgClosed kbar] [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
 
@@ -167,9 +167,9 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 include hcard in
 /-- **`π_X^*` on the levels of `H²(X_k̄, ℤ_ℓ)` of a curve is multiplication by `q`.** -/
 theorem LAdicSheaf.canonicalFrobenius_constantLevel_two (hℓ : IsUnit (ℓ : kbar)) (n : ℕ)
-    (x : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    (x : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       ((2 : ℕ) : ℤ)).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) :
-    (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f) kbar p q
+    (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q
       hcard ((padicCoefficientComplex B X ℓ).obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ((2 : ℕ) : ℤ)).hom x =
       (Fintype.card k : ℤ) • x := by
@@ -191,9 +191,9 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
 include hcard in
 /-- **`π_X^*` on the levels of `H⁰(X_k̄, ℤ_ℓ)` of a curve is the identity.** -/
 theorem LAdicSheaf.canonicalFrobenius_constantLevel_zero (hℓ : IsUnit (ℓ : kbar)) (n : ℕ)
-    (x : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    (x : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       ((0 : ℕ) : ℤ)).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) :
-    (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f) kbar p q
+    (canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q
       hcard ((padicCoefficientComplex B X ℓ).obj
         (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n)) ((0 : ℕ) : ℤ)).hom x =
       x := by
@@ -212,11 +212,11 @@ include hcard in
 /-- **The levels of `H¹(X_k̄, ℤ_ℓ)` of a curve are `Pic(X_k̄)[ℓⁿ⁺¹]`, with `π_X^*` acting as
 pullback along `π̄ = π_X × id`.** -/
 theorem LAdicSheaf.exists_addEquiv_constantLevel_one_torsionBy (hℓ : IsUnit (ℓ : kbar)) (n : ℕ) :
-    ∃ e : (geometricCompactSupportPadicCohomology B X ℓ f (CompactificationOf.ofProper f) kbar
+    ∃ e : (geometricCompactSupportPadicCohomology B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
           ((1 : ℕ) : ℤ)).obj (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n) ≃+
         Submodule.torsionBy ℤ (Stacks.Picard.ofScheme (fieldBaseChange (Over.mk f) kbar))
           ((ℓ : ℤ) ^ (n + 1)),
-      ∀ x, e ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f)
+      ∀ x, e ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar p q hcard ((padicCoefficientComplex B X ℓ).obj
             (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n))
             ((1 : ℕ) : ℤ)).hom x) =
@@ -230,10 +230,10 @@ theorem LAdicSheaf.exists_addEquiv_constantLevel_one_torsionBy (hℓ : IsUnit (�
   obtain ⟨κ, hκ⟩ := Stacks.Picard.exists_ext_one_addEquiv_torsionBy
     (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)) hN
   have key : ∀ c : ℤ, ((ℓ ^ (n + 1) : ℕ) : ℤ) = c → ∃ e : (geometricCompactSupportPadicCohomology
-        B X ℓ f (CompactificationOf.ofProper f) kbar ((1 : ℕ) : ℤ)).obj
+        B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar ((1 : ℕ) : ℤ)).obj
           (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n) ≃+
         Submodule.torsionBy ℤ (Stacks.Picard.ofScheme (fieldBaseChange (Over.mk f) kbar)) c,
-      ∀ x, e ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (CompactificationOf.ofProper f)
+      ∀ x, e ((canonicalCompactSupportFrobeniusGroup.{u, 0} ℤ_[ℓ] f (AlgebraicGeometry.CompactificationOf.ofProper f)
           kbar p q hcard ((padicCoefficientComplex B X ℓ).obj
             (LAdicSheaf.padicLevel B X ℓ (LAdicSheaf.constantSystem B X ℓ) n))
             ((1 : ℕ) : ℤ)).hom x) =
@@ -252,12 +252,12 @@ theorem LAdicSheaf.exists_addEquiv_constantLevel_one_torsionBy (hℓ : IsUnit (�
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **`π_X^*` on `H²(X_k̄, ℤ_ℓ)` of a curve is multiplication by `q`.** -/
 theorem LAdicSheaf.geometricCompactlySupportedFrobenius_constant_two (hℓ : IsUnit (ℓ : kbar)) :
-    LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f) kbar
+    LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         p q hcard (LAdicSheaf.constantSystem B X ℓ) ((2 : ℕ) : ℤ) =
       (Fintype.card k : ℤ) • 𝟙 _ := by
   refine limit.hom_ext fun n => ?_
   have h := LAdicSheaf.geometricCompactlySupportedFrobenius_π B X ℓ f
-    (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
     ((2 : ℕ) : ℤ) n.unop
   change _ ≫ LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f _ kbar _ _ n.unop =
     _ ≫ LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f _ kbar _ _ n.unop
@@ -272,11 +272,11 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))] in
 /-- **`π_X^*` on `H⁰(X_k̄, ℤ_ℓ)` of a curve is the identity.** -/
 theorem LAdicSheaf.geometricCompactlySupportedFrobenius_constant_zero (hℓ : IsUnit (ℓ : kbar)) :
-    LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f) kbar
+    LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
         p q hcard (LAdicSheaf.constantSystem B X ℓ) ((0 : ℕ) : ℤ) = 𝟙 _ := by
   refine limit.hom_ext fun n => ?_
   have h := LAdicSheaf.geometricCompactlySupportedFrobenius_π B X ℓ f
-    (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
     ((0 : ℕ) : ℤ) n.unop
   change _ ≫ LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f _ kbar _ _ n.unop =
     _ ≫ LAdicSheaf.geometricCompactlySupportedCohomologyπ B X ℓ f _ kbar _ _ n.unop
@@ -288,11 +288,11 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **`π_X^*` on `H²(X_k̄, ℚ_ℓ)` of a curve is multiplication by `q`.** -/
 theorem LAdicSheaf.rationalGeometricCompactlySupportedFrobenius_constant_two
     (hℓ : IsUnit (ℓ : kbar)) :
-    LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+    LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((2 : ℕ) : ℤ) =
       (Fintype.card k : ℤ) • 𝟙 _ := by
   change (ModuleCat.extendScalars.{0, 0, u + 1} (algebraMap ℤ_[ℓ] ℚ_[ℓ])).map
-    (LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f) kbar
+    (LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       p q hcard (LAdicSheaf.constantSystem B X ℓ) ((2 : ℕ) : ℤ)) = _
   rw [LAdicSheaf.geometricCompactlySupportedFrobenius_constant_two B X ℓ f kbar p q hcard hℓ,
     Functor.map_zsmul, CategoryTheory.Functor.map_id]
@@ -304,10 +304,10 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
 /-- **`π_X^*` on `H⁰(X_k̄, ℚ_ℓ)` of a curve is the identity.** -/
 theorem LAdicSheaf.rationalGeometricCompactlySupportedFrobenius_constant_zero
     (hℓ : IsUnit (ℓ : kbar)) :
-    LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f)
+    LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f)
         kbar p q hcard (LAdicSheaf.constantSystem B X ℓ) ((0 : ℕ) : ℤ) = 𝟙 _ := by
   change (ModuleCat.extendScalars.{0, 0, u + 1} (algebraMap ℤ_[ℓ] ℚ_[ℓ])).map
-    (LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (CompactificationOf.ofProper f) kbar
+    (LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       p q hcard (LAdicSheaf.constantSystem B X ℓ) ((0 : ℕ) : ℤ)) = _
   rw [LAdicSheaf.geometricCompactlySupportedFrobenius_constant_zero B X ℓ f kbar p q hcard hℓ,
     CategoryTheory.Functor.map_id]

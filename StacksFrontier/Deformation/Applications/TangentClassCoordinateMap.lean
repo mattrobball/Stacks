@@ -66,13 +66,14 @@ action of the two functors on morphisms, and it is what carries a computation pe
 * [Stacks Project, Tag 07W5](https://stacks.math.columbia.edu/tag/07W5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section CoordinateMap
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u v w u₁ v₁
 
@@ -264,3 +265,4 @@ end CoordinateMap
 end Deformation
 
 end
+end Stacks

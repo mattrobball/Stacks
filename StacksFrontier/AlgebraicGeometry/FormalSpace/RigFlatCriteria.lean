@@ -90,15 +90,17 @@ faithfully flat étale maps. Only the ring-level half of the input is available.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Rig-flatness on charts and the two covering conditions
 
@@ -167,20 +169,20 @@ theorem hasRigFlatSourceCovering_of_hasRigFlatTargetCovering
   · -- The assembled family is jointly surjective: the base change of `{Vⱼ ⟶ Y}` along `f` is,
     -- and so is each `{Uⱼᵢ ⟶ Vⱼ ×_Y X}`.
     set e : (∐ fun p : Σ j, I j ↦ U p.1 p.2) ⟶ (∐ fun j ↦ pullback (v j) f) :=
-      Sigma.desc fun p ↦ w p.1 p.2 ≫ Sigma.ι (fun j ↦ pullback (v j) f) p.1 with he
+      Limits.Sigma.desc fun p ↦ w p.1 p.2 ≫ Sigma.ι (fun j ↦ pullback (v j) f) p.1 with he
     have hEpi : Epi e := by
       refine ⟨fun α β hαβ ↦ Sigma.hom_ext _ _ fun j ↦ ?_⟩
-      have _ : Epi (Sigma.desc (w j)) :=
+      have _ : Epi (Limits.Sigma.desc (w j)) :=
         (Sheaf.isLocallySurjective_iff_epi _).mp (hUcov j).2.2
-      refine (cancel_epi (Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
+      refine (cancel_epi (Limits.Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
       simpa [he] using congrArg (Sigma.ι (fun p : Σ j, I j ↦ U p.1 p.2) ⟨j, i⟩ ≫ ·) hαβ
-    have hfac : (Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f) =
-        e ≫ Sigma.desc fun j ↦ pullback.snd (v j) f :=
+    have hfac : (Limits.Sigma.desc fun p : Σ j, I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f) =
+        e ≫ Limits.Sigma.desc fun j ↦ pullback.snd (v j) f :=
       Sigma.hom_ext _ _ fun p ↦ by simp [he]
     rw [hfac, Sheaf.isLocallySurjective_iff_epi]
-    have _ : Epi (Sigma.desc fun j ↦ pullback.snd (v j) f) :=
+    have _ : Epi (Limits.Sigma.desc fun j ↦ pullback.snd (v j) f) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
     infer_instance
   · intro p
     refine ⟨V p.1, v p.1, w p.1 p.2 ≫ pullback.fst (v p.1) f, hVaff p.1, hVet p.1, ?_,
@@ -190,3 +192,4 @@ theorem hasRigFlatSourceCovering_of_hasRigFlatTargetCovering
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -40,6 +40,7 @@ profinite set of `K`-points, and the clopen neighbourhoods of a point cut out th
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 universe u
@@ -144,7 +145,7 @@ public theorem IndEtale.exists_algebraMap_eq [IsSepClosed K] (hB : IndEtale K B)
     ∃ c : K, χ b = algebraMap K D c := by
   classical
   obtain ⟨ι, _, e, c, he, rfl⟩ := hB.exists_completeOrthogonalIdempotents_sum b
-  obtain ⟨j, hj, hi⟩ := (he.map (χ : B →+* D)).exists_eq_one_of_isDomain
+  obtain ⟨j, hj, hi⟩ := (Stacks.CompleteOrthogonalIdempotents.exists_eq_one_of_isDomain (he.map (χ : B →+* D)))
   refine ⟨c j, ?_⟩
   rw [map_sum, Finset.sum_eq_single j]
   · simp only [map_smul]
@@ -164,7 +165,7 @@ public theorem IndEtale.exists_idempotent_not_mem_mul_eq_zero [IsSepClosed K]
     ∃ e : B, IsIdempotentElem e ∧ e ∉ P ∧ b * e = 0 := by
   classical
   obtain ⟨ι, _, e, c, he, rfl⟩ := hB.exists_completeOrthogonalIdempotents_sum b
-  obtain ⟨j, hj, hi⟩ := (he.map (Ideal.Quotient.mk P)).exists_eq_one_of_isDomain
+  obtain ⟨j, hj, hi⟩ := (Stacks.CompleteOrthogonalIdempotents.exists_eq_one_of_isDomain (he.map (Ideal.Quotient.mk P)))
   have hjP : e j ∉ P := by
     intro h
     have : Ideal.Quotient.mk P (e j) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr h
@@ -259,3 +260,4 @@ public theorem IndEtale.exists_isIdempotentElem_separating [IsSepClosed K] (hB :
     exact (Q'.isPrime.mem_or_mem h0).resolve_right hQ'Q
 
 end StacksDraft
+end Stacks

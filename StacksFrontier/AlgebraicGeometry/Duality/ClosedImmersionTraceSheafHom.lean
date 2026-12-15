@@ -81,7 +81,7 @@ pseudo-coherence of `i` nor boundedness of `K`; those enter only through
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -96,23 +96,23 @@ evaluation of a local homomorphism at the section `1`: the counit of the adjunct
 [Stacks, Tag 0A75] read through its internal Hom identification. -/
 @[stacks 0B6M "the last arrow of the triangle: the map `R Eom_{O_X}(i_* O_Z, K) ⟶ K` induced
 by the unit `O_X ⟶ i_* O_Z`, here underived"]
-noncomputable def evaluationAtOne :
-    S.homSheafFromPushforwardStructureSheaf ⟶ 𝟭 (SheafOfModules.{u} (structureSheafRing S.X)) :=
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.evaluationAtOne :
+    S.homSheafFromPushforwardStructureSheaf ⟶ 𝟭 (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :=
   S.modulePushforwardSheafHomExactSupportIsoHomSheaf.inv ≫
     S.modulePushforwardSheafHomExactSupportAdjunction.counit
 
 /-- Evaluation at one, precomposed with the internal Hom identification of [Stacks, Tag 0A75],
 is the counit of the adjunction `i_* ⊣ ℰom(𝒪_Z, -)`. -/
 @[reassoc]
-theorem modulePushforwardSheafHomExactSupportIsoHomSheaf_hom_comp_evaluationAtOne :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.modulePushforwardSheafHomExactSupportIsoHomSheaf_hom_comp_evaluationAtOne :
     S.modulePushforwardSheafHomExactSupportIsoHomSheaf.hom ≫ S.evaluationAtOne =
       S.modulePushforwardSheafHomExactSupportAdjunction.counit := by
-  rw [evaluationAtOne, Iso.hom_inv_id_assoc]
+  rw [ClosedQuotientMorphismOfRingedSpaces.evaluationAtOne, Iso.hom_inv_id_assoc]
 
 /-- Evaluation at one takes a local homomorphism out of `i_* 𝒪_Z` to its value at the section
 `1`, so it is the map induced by the unit `𝒪_X ⟶ i_* 𝒪_Z` followed by the identification
 `ℰom_{𝒪_X}(𝒪_X, -) = 𝟭`. -/
-theorem evaluationAtOne_app_val_app (F : SheafOfModules.{u} (structureSheafRing S.X))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.evaluationAtOne_app_val_app (F : SheafOfModules.{u} (Stacks.structureSheafRing S.X))
     (U : TopologicalSpace.Opens S.X)
     (s : (S.homSheafFromPushforwardStructureSheaf.obj F).val.obj (Opposite.op U)) :
     (S.evaluationAtOne.app F).val.app (Opposite.op U) s =
@@ -128,36 +128,36 @@ theorem evaluationAtOne_app_val_app (F : SheafOfModules.{u} (structureSheafRing 
 
 /-- Evaluation at one on complexes up to homotopy: the counit of the adjunction induced by
 [Stacks, Tag 0A75] on homotopy categories, read through the internal Hom identification. -/
-noncomputable def mapHomotopyCategoryEvaluationAtOne :
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryEvaluationAtOne :
     S.homSheafFromPushforwardStructureSheaf.mapHomotopyCategory (ComplexShape.up ℤ) ⟶
-      𝟭 (HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :=
+      𝟭 (HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :=
   (Functor.mapHomotopyCategoryCompIso S.modulePushforwardSheafHomExactSupportIsoHomSheaf
       (ComplexShape.up ℤ)).inv ≫
-    (Adjunction.mapHomotopyCategoryAdjunction
+    (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
       S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit
 
 /-- Evaluation at one on complexes up to homotopy, precomposed with the internal Hom
 identification of [Stacks, Tag 0A75], is the counit of the induced adjunction. -/
 @[reassoc]
-theorem mapHomotopyCategoryCompIso_hom_comp_mapHomotopyCategoryEvaluationAtOne :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryCompIso_hom_comp_mapHomotopyCategoryEvaluationAtOne :
     (Functor.mapHomotopyCategoryCompIso S.modulePushforwardSheafHomExactSupportIsoHomSheaf
           (ComplexShape.up ℤ)).hom ≫ S.mapHomotopyCategoryEvaluationAtOne =
-      (Adjunction.mapHomotopyCategoryAdjunction
+      (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
         S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit := by
-  rw [mapHomotopyCategoryEvaluationAtOne, Iso.hom_inv_id_assoc]
+  rw [ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryEvaluationAtOne, Iso.hom_inv_id_assoc]
 
 /-- Evaluation at one, as a transformation out of the internal Hom on complexes up to homotopy
 into the localization: the datum from which its right derived form is constructed. -/
-noncomputable def derivedEvaluationAtOneComparison :
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOneComparison :
     S.homSheafFromPushforwardStructureSheaf.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
-      DerivedCategory.Qh ⋙ 𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :=
+      DerivedCategory.Qh ⋙ 𝟭 (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :=
   Functor.whiskerRight S.mapHomotopyCategoryEvaluationAtOne DerivedCategory.Qh
 
 /-- The components of `derivedEvaluationAtOneComparison` are the localizations of the components
 of evaluation at one on complexes up to homotopy. -/
-theorem derivedEvaluationAtOneComparison_app
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOneComparison_app
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.derivedEvaluationAtOneComparison.app M =
       DerivedCategory.Qh.map (S.mapHomotopyCategoryEvaluationAtOne.app M) :=
   rfl
@@ -166,17 +166,17 @@ theorem derivedEvaluationAtOneComparison_app
 transformation out of the right derived functor which restricts to evaluation at one. -/
 @[stacks 0B6M "the last arrow of the triangle, constructed from the underived evaluation at the
 section `1` by the universal property of the right derived functor"]
-noncomputable def derivedEvaluationAtOne :
+noncomputable def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOne :
     S.derivedHomSheafFromPushforwardStructureSheaf ⟶
-      𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :=
+      𝟭 (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :=
   S.derivedHomSheafFromPushforwardStructureSheaf.rightDerivedDesc
     S.derivedHomSheafFromPushforwardStructureSheafComparison
-    (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ))
+    (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ))
     (𝟭 _) S.derivedEvaluationAtOneComparison
 
 /-- The derived evaluation at one restricts to evaluation at one on complexes up to homotopy. -/
 @[reassoc]
-theorem derivedEvaluationAtOne_fac :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOne_fac :
     S.derivedHomSheafFromPushforwardStructureSheafComparison ≫
         Functor.whiskerLeft DerivedCategory.Qh S.derivedEvaluationAtOne =
       S.derivedEvaluationAtOneComparison :=
@@ -184,8 +184,8 @@ theorem derivedEvaluationAtOne_fac :
 
 /-- The componentwise form of `derivedEvaluationAtOne_fac`. -/
 @[reassoc]
-theorem derivedEvaluationAtOne_fac_app
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOne_fac_app
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.derivedHomSheafFromPushforwardStructureSheafComparison.app M ≫
         S.derivedEvaluationAtOne.app (DerivedCategory.Qh.obj M) =
       S.derivedEvaluationAtOneComparison.app M :=
@@ -193,20 +193,20 @@ theorem derivedEvaluationAtOne_fac_app
 
 /-- The derived evaluation at one is the unique transformation out of the right derived functor
 `R ℰom_{𝒪_X}(i_* 𝒪_Z, -)` which restricts to evaluation at one. -/
-theorem derivedEvaluationAtOne_uniq
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOne_uniq
     (t : S.derivedHomSheafFromPushforwardStructureSheaf ⟶
-      𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))))
+      𝟭 (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))))
     (ht : S.derivedHomSheafFromPushforwardStructureSheafComparison ≫
         Functor.whiskerLeft DerivedCategory.Qh t = S.derivedEvaluationAtOneComparison) :
     t = S.derivedEvaluationAtOne :=
   Functor.rightDerived_ext _ S.derivedHomSheafFromPushforwardStructureSheafComparison
-    (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ))
-    _ t S.derivedEvaluationAtOne (by rw [ht, derivedEvaluationAtOne_fac])
+    (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ))
+    _ t S.derivedEvaluationAtOne (by rw [ht, ClosedQuotientMorphismOfRingedSpaces.derivedEvaluationAtOne_fac])
 
 /-- The components of the comparison map exhibiting `Ri_* ∘ R ℰom(𝒪_Z, -)` as a right derived
 functor are the pushforwards of the components of the comparison map for `R ℰom(𝒪_Z, -)`. -/
-theorem derivedModulePushforwardComparison_app
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedModulePushforwardComparison_app
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.derivedModulePushforwardComparison.app M =
       (modulePushforward S.i).mapDerivedCategory.map
         (S.derivedSheafHomExactSupportComparison.app M) :=
@@ -214,7 +214,7 @@ theorem derivedModulePushforwardComparison_app
 
 /-- The identification of [Stacks, Tag 0A75] on the homotopy category, spelled out as the
 composite of isomorphisms it is defined to be. -/
-private theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_eq :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryPushforwardSheafHomExactSupportIso_eq :
     S.mapHomotopyCategoryPushforwardSheafHomExactSupportIso =
       Functor.associator (S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ))
           DerivedCategory.Qh (modulePushforward S.i).mapDerivedCategory ≪≫
@@ -231,8 +231,8 @@ private theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_eq :
 /-- The components of the identification of [Stacks, Tag 0A75] on the homotopy category: the
 factorization of `Ri_*` through the localization, followed by the localization of the
 degreewise internal Hom identification. -/
-theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.mapHomotopyCategoryPushforwardSheafHomExactSupportIso.hom.app M =
       (modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app
           ((S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
@@ -248,14 +248,14 @@ theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app
 
 /-- The identification of [Stacks, Tag 0A75] on the homotopy category, followed by evaluation at
 one, is the counit of the adjunction induced on homotopy categories, localized. -/
-theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app_comp
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app_comp
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.mapHomotopyCategoryPushforwardSheafHomExactSupportIso.hom.app M ≫
         S.derivedEvaluationAtOneComparison.app M =
       (modulePushforward S.i).mapDerivedCategoryFactorsh.hom.app
           ((S.sheafHomExactSupport.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app M) := by
   rw [S.mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app M, Category.assoc,
@@ -264,8 +264,8 @@ theorem mapHomotopyCategoryPushforwardSheafHomExactSupportIso_hom_app_comp
 
 /-- After the comparison maps out of the homotopy category, the counit of [Stacks, Tag 0A76]
 agrees with the identification of [Stacks, Tag 0A75] followed by evaluation at one. -/
-theorem derivedModulePushforwardComparison_app_comp_counit
-    (M : HomotopyCategory (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedModulePushforwardComparison_app_comp_counit
+    (M : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ)) :
     S.derivedModulePushforwardComparison.app M ≫
         S.derivedModulePushforwardSheafHomExactSupportAdjunction.counit.app
           (DerivedCategory.Qh.obj M) =
@@ -283,13 +283,13 @@ map `R ℰom_{𝒪_X}(i_* 𝒪_Z, K) ⟶ K` induced by the unit `𝒪_X ⟶ i_* 
 isomorphism of Tag 0A77 followed by the map induced by the unit `O_X ⟶ i_* O_Z`. Stated for
 every closed quotient morphism of ringed spaces and all of `D(O_X)`, so neither a Noetherian
 hypothesis nor boundedness of `K` appears"]
-theorem derivedModulePushforwardDerivedSheafHomExactSupportIso_hom_comp_derivedEvaluationAtOne :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedModulePushforwardDerivedSheafHomExactSupportIso_hom_comp_derivedEvaluationAtOne :
     S.derivedModulePushforwardDerivedSheafHomExactSupportIso.hom ≫ S.derivedEvaluationAtOne =
       S.derivedModulePushforwardSheafHomExactSupportAdjunction.counit := by
   refine Functor.rightDerived_ext
     (RF := S.derivedSheafHomExactSupport ⋙ (modulePushforward S.i).mapDerivedCategory)
     (α := S.derivedModulePushforwardComparison)
-    (W := HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing S.X))
+    (W := HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing S.X))
       (ComplexShape.up ℤ))
     _ _ _ (NatTrans.ext (funext fun M => ?_))
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -354,7 +354,7 @@ is invertible, so it identifies the first two terms of the composite of [Stacks,
 The statement of [Stacks, Tag 0A9X] itself is
 `Stacks.Duality.LocallySmall.isDerivedSheafHomRightAdjoint_of_isClosedImmersion`. -/
 theorem isIso_rightAdjointToDerivedSheafHom_app
-    (hpc : PseudoCoherent i) (K : (isBoundedBelowQuasiCoherent W).FullSubcategory) :
+    (hpc : AlgebraicGeometry.PseudoCoherent i) (K : (isBoundedBelowQuasiCoherent W).FullSubcategory) :
     IsIso ((rightAdjointToDerivedSheafHom i hpush a adj).app K.obj) := by
   have hQC := AlgebraicGeometry.Scheme.derivedSheafHomExactSupport_mem_derivedCategoryBPlus
     i hpc K.obj.obj ⟨K.property, K.obj.property⟩

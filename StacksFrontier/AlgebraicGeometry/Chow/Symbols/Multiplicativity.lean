@@ -28,7 +28,9 @@ Regularity of a product is obtained from regularity of its two factors.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -434,3 +436,4 @@ theorem moduleSymbol_mul_swap
   simpa [mul_comm, φab, ψab] using h
 
 end AlgebraicGeometry
+end Stacks

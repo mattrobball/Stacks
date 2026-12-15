@@ -69,25 +69,27 @@ along the functor of the small model, taken at the same morphism of sheaves of r
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.Cohomology.hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] hasSheafify_addCommGrpCat_topology wEqualsLocallyBijective_topology
 
@@ -268,7 +270,7 @@ theorem hasLeftDerivedFunctor_horizontalModuleInverseImage :
       (HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1}
         ((Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u + 1} (J := (topology Λ B hS X hX)))
           (liftedAffineSheaf Λ B hS X hX))) (ComplexShape.up ℤ)) := by
-  have h := (Functor.hasLeftDerivedFunctor_conjugate_iff
+  have h := (CategoryTheory.Functor.hasLeftDerivedFunctor_conjugate_iff
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.pullbackOnHomotopy.{u + 1}
       (smallHorizontalSiteHom Λ B hS X hX))
     (HomotopyCategory.quasiIso (_root_.SheafOfModules.{u + 1}
@@ -303,3 +305,4 @@ abbrev derivedHorizontalInverseImage :
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

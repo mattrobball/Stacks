@@ -61,9 +61,10 @@ connectedness forces to be an isomorphism.
 * [Stacks Project, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -93,11 +94,11 @@ map of residue fields is therefore an isomorphism; so the cover is birational ov
 being finite over a normal integral scheme it is an isomorphism. -/
 @[ega "II 6.1.15" "special case"]
 private theorem isIso_of_finite_etale_section_genericPoint {X Y : Scheme.{u}}
-    [IsIntegral X] [IsNormal X] (g : Y ⟶ X) [IsFinite g] [Etale g] [ConnectedSpace Y]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (g : Y ⟶ X) [IsFinite g] [Etale g] [ConnectedSpace Y]
     (σ : Spec (X.residueField (genericPoint X)) ⟶ Y)
     (hσ : σ ≫ g = X.fromSpecResidueField (genericPoint X)) :
     IsIso g := by
-  have : IsIntegral Y := isIntegral_of_finite_etale_connected g
+  have : AlgebraicGeometry.IsIntegral Y := isIntegral_of_finite_etale_connected g
   obtain ⟨pt⟩ : Nonempty ↥(Spec (X.residueField (genericPoint X))) := inferInstance
   have hpt : g (σ pt) = genericPoint X := by
     have h := congrArg (fun k : Spec (X.residueField (genericPoint X)) ⟶ X ↦ k.base pt) hσ
@@ -146,7 +147,7 @@ This is the criterion of Stacks 0BN6, whose fourth condition is
 `AlgebraicGeometry.isIso_of_finite_etale_section_genericPoint`. -/
 @[sga "1 V 8.2" "more general"]
 private theorem surjective_etaleFundamentalGroupMap_fromSpecResidueField
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (x : GeometricPoint (Spec (X.residueField (genericPoint X)))) :
     Function.Surjective
       (etaleFundamentalGroupMap (X.fromSpecResidueField (genericPoint X)) x) := by
@@ -207,7 +208,7 @@ is surjective. Equivalently, every connected finite étale cover of `X` stays co
 function field. -/
 @[stacks 0BQM "surjectivity of the generic-point map", sga "1 V 8.2" "surjectivity"]
 theorem surjective_galoisToFundamentalGroup
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (X.residueField (genericPoint X)) L]
     [IsSepClosure (X.residueField (genericPoint X)) L]
@@ -225,3 +226,4 @@ theorem surjective_galoisToFundamentalGroup
 end AlgebraicGeometry
 
 end
+end Stacks

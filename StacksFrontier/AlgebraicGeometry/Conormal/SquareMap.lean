@@ -106,7 +106,7 @@ the conormal sheaf and the canonical map are built in.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -121,8 +121,8 @@ namespace RingedSpaceModuleAdjunction
 functors are definitionally equal, the components of
 `RingedSpaceModuleAdjunction.modulePushforwardComp` being identities, so this holds by
 `rfl`; it is stated because the two spellings are not syntactically equal. -/
-theorem modulePushforward_comp_map {Zr Wr Vr : RingedSpace.{u, u}} (f : Zr ⟶ Wr) (g : Wr ⟶ Vr)
-    {M N : SheafOfModules.{u} (structureSheafRing Zr)} (ψ : M ⟶ N) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforward_comp_map {Zr Wr Vr : RingedSpace.{u, u}} (f : Zr ⟶ Wr) (g : Wr ⟶ Vr)
+    {M N : SheafOfModules.{u} (Stacks.structureSheafRing Zr)} (ψ : M ⟶ N) :
     (modulePushforward (f ≫ g)).map ψ =
       (modulePushforward g).map ((modulePushforward f).map ψ) := rfl
 
@@ -133,10 +133,10 @@ transpose of `φ₂` followed by `g_*` of the transpose of `φ₁`.
 
 This is `RingedSpaceModuleAdjunction.unit_modulePullbackComp` — the only description of the
 composition isomorphism a consumer needs — combined with naturality of the unit of `f^* ⊣ f_*`. -/
-theorem homEquiv_modulePullbackComp_comp {Zr Wr Vr : RingedSpace.{u, u}} (f : Zr ⟶ Wr)
-    (g : Wr ⟶ Vr) (M : SheafOfModules.{u} (structureSheafRing Vr))
-    (Nw : SheafOfModules.{u} (structureSheafRing Wr))
-    (Nz : SheafOfModules.{u} (structureSheafRing Zr))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.homEquiv_modulePullbackComp_comp {Zr Wr Vr : RingedSpace.{u, u}} (f : Zr ⟶ Wr)
+    (g : Wr ⟶ Vr) (M : SheafOfModules.{u} (Stacks.structureSheafRing Vr))
+    (Nw : SheafOfModules.{u} (Stacks.structureSheafRing Wr))
+    (Nz : SheafOfModules.{u} (Stacks.structureSheafRing Zr))
     (φ₂ : (modulePullback g).obj M ⟶ Nw) (φ₁ : (modulePullback f).obj Nw ⟶ Nz) :
     (modulePullbackPushforwardAdjunction (f ≫ g)).homEquiv M Nz
         ((modulePullbackComp f g).hom.app M ≫ (modulePullback f).map φ₂ ≫ φ₁) =
@@ -213,7 +213,7 @@ private theorem exists_affineModel_of_le_coborderRange (i : Z ⟶ X) [IsImmersio
     (U : X.Opens) (hU : IsAffineOpen U) (hUc : U ≤ i.coborderRange) :
     ∃ (I : Ideal Γ(X, U)) (e : pullback i U.ι ≅ Spec (quotRing I)),
       pullback.snd i U.ι ≫ hU.isoSpec.hom = e.hom ≫ quotImmersion Γ(X, U) I := by
-  have h := isClosedImmersion_resLE_of_le_coborderRange i U hUc
+  have h := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U hUc
   rw [Scheme.Hom.resLE_eq_morphismRestrict] at h
   exact Conormal.exists_affineModel_of_isClosedImmersion_restrict i U hU h
 
@@ -398,7 +398,7 @@ private theorem transpose_comp_eq_of_affineModel {Z₁ Z₂ Z₃ X₁ X₂ X₃ 
     rw [hb, ← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE, hc₀]
   have hβ := isInducedConormalSheafMap_immersionConormalSheafMap i₁ i₂ f₁ g₁ comm₁
     U₀ hU₀ V₀ hV₀ hU₀V₀ I₀ J₀ e₁ he₁ e₂ he₂ b c₀ hc₀'
-  have hnat := val_app_naturality
+  have hnat := AlgebraicGeometry.RingedSpace.val_app_naturality
     ((modulePullbackPushforwardAdjunction f₁.toLRSHom.toShHom).homEquiv _ _
       (immersionConormalSheafMap i₁ i₂ f₁ g₁ (toShHom_square comm₁)))
     (homOfLE (preimage_le_preimage_of_square comm₂ V₀ P hV₀P))
@@ -406,7 +406,7 @@ private theorem transpose_comp_eq_of_affineModel {Z₁ Z₂ Z₃ X₁ X₂ X₃ 
         (immersionConormalSheafMap i₂ i₃ f₂ g₂ (toShHom_square comm₂))).val.app
       (op (i₃ ⁻¹ᵁ P)) ((Stacks.Conormal.affineConormalIsoCotangent i₃ P hP K e₃ he₃).inv.hom
         (K.toCotangent a)))
-  have hpf := modulePushforward_obj_val_map f₁.toLRSHom.toShHom
+  have hpf := AlgebraicGeometry.RingedSpace.modulePushforward_obj_val_map f₁.toLRSHom.toShHom
     (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
     (homOfLE (preimage_le_preimage_of_square comm₂ V₀ P hV₀P))
     (((modulePullbackPushforwardAdjunction f₁.toLRSHom.toShHom).homEquiv _ _
@@ -416,7 +416,7 @@ private theorem transpose_comp_eq_of_affineModel {Z₁ Z₂ Z₃ X₁ X₂ X₃ 
           (immersionConormalSheafMap i₂ i₃ f₂ g₂ (toShHom_square comm₂))).val.app
         (op (i₃ ⁻¹ᵁ P)) ((Stacks.Conormal.affineConormalIsoCotangent i₃ P hP K e₃ he₃).inv.hom
           (K.toCotangent a))))
-  have hsplit := val_map_unique (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
+  have hsplit := AlgebraicGeometry.RingedSpace.val_map_unique (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
     ((Opens.map f₁.toLRSHom.toShHom.hom.base).map
       (homOfLE (preimage_le_preimage_of_square comm₂ V₀ P hV₀P)))
     (homOfLE (preimage_le_preimage_of_square comm₁ U₀ V₀ hU₀V₀))
@@ -428,14 +428,14 @@ private theorem transpose_comp_eq_of_affineModel {Z₁ Z₂ Z₃ X₁ X₂ X₃ 
           (immersionConormalSheafMap i₂ i₃ f₂ g₂ (toShHom_square comm₂))).val.app
         (op (i₃ ⁻¹ᵁ P)) ((Stacks.Conormal.affineConormalIsoCotangent i₃ P hP K e₃ he₃).inv.hom
           (K.toCotangent a))))
-  refine Eq.trans (val_map_congr _ (congrArg
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr _ (congrArg
     (fun ψ => ψ.val.app (op (i₃ ⁻¹ᵁ P))
       ((Stacks.Conormal.affineConormalIsoCotangent i₃ P hP K e₃ he₃).inv.hom
         (K.toCotangent a))) hT)) ?_
   refine Eq.trans hsplit.symm ?_
-  refine Eq.trans (val_map_congr _ hpf.symm) ?_
-  refine Eq.trans (val_map_congr _ hnat.symm) ?_
-  exact Eq.trans (val_map_congr _ (congrArg _ hα)) hβ
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr _ hpf.symm) ?_
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr _ hnat.symm) ?_
+  exact Eq.trans (AlgebraicGeometry.RingedSpace.val_map_congr _ (congrArg _ hα)) hβ
 
 /-- **[Stacks Project, Tag 01R4] is functorial for stacked squares.** For two commutative squares
 of immersions stacked vertically, the induced map of conormal sheaves of the composite square is
@@ -522,7 +522,7 @@ theorem immersionConormalSheafMap_comp {Z₁ Z₂ Z₃ X₁ X₂ X₃ : Scheme.{
     eq_inv_apply
         (Stacks.Conormal.affineConormalIsoCotangent i₁ p.val.1.val p.val.1.property I₀ e₁ he₁) _ _
       (hres.trans (congrArg I₀.toCotangent (Subtype.ext hc₀')))
-  refine Eq.trans (val_map_unique (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
+  refine Eq.trans (AlgebraicGeometry.RingedSpace.val_map_unique (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
     (homOfLE (preimage_le_preimage_of_square (square_comp comm₁ comm₂) U P hUP))
     (homOfLE (hBT p))
     (homOfLE (preimage_le_preimage_of_square (square_comp comm₁ comm₂) p.val.1.val P hU₀P)) _) ?_
@@ -531,7 +531,7 @@ theorem immersionConormalSheafMap_comp {Z₁ Z₂ Z₃ X₁ X₂ X₃ : Scheme.{
         he₂ eV heV
     a c₀ hc₀) ?_
   refine Eq.trans hresinv.symm ?_
-  exact val_map_eq_of_subsingleton (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
+  exact AlgebraicGeometry.RingedSpace.val_map_eq_of_subsingleton (conormalSheaf i₁.liftCoborder.toLRSHom.toShHom)
     ((Opens.map i₁.toLRSHom.toShHom.hom.base).map (homOfLE hU₀U)) (homOfLE (hBT p)) _
 
 /-- **Restriction naturality of the induced map of conormal sheaves.** Let `i : Z ⟶ X` be an
@@ -579,15 +579,15 @@ sheaf, which is a monomorphism; the two composites agree by naturality of
 `AlgebraicGeometry.RingedSpace.modulePullbackUnitToUnit_ofRestrict`, which identifies that
 isomorphism at the structure sheaf with the transpose of the structure-sheaf map. -/
 theorem idealSheafMap_restrictHom_comp_ofRestrict (i : Zr ⟶ Xr) (U : Opens Xr.carrier) :
-    (modulePullbackRestrictIso Xr U).hom.app (idealSheaf i) ≫ (restrictIdealSheafIso i U).hom =
-      idealSheafMap (restrictHom_comp_ofRestrict i U) := by
-  have := mono_idealSheafι (restrictHom i U)
-  refine (cancel_mono (idealSheafι (restrictHom i U))).1 ?_
+    (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Xr U).hom.app (idealSheaf i) ≫ (restrictIdealSheafIso i U).hom =
+      idealSheafMap (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i U) := by
+  have := mono_idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U)
+  refine (cancel_mono (idealSheafι (AlgebraicGeometry.RingedSpace.restrictHom i U))).1 ?_
   rw [Category.assoc, restrictIdealSheafIso_hom_comp_ι, idealSheafMap_comp_ι]
-  exact ((modulePullbackRestrictIso Xr U).hom.naturality (idealSheafι i)).symm.trans
+  exact ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Xr U).hom.naturality (idealSheafι i)).symm.trans
     (congrArg
       (fun z => (modulePullback (Xr.ofRestrict U.isOpenEmbedding)).map (idealSheafι i) ≫ z)
-      (modulePullbackUnitToUnit_ofRestrict Xr U).symm)
+      (AlgebraicGeometry.RingedSpace.modulePullbackUnitToUnit_ofRestrict Xr U).symm)
 
 /-- **The conormal-sheaf map of a restriction square is the restriction isomorphism of the
 conormal sheaf.** For a morphism of ringed spaces `i : Zr ⟶ Xr` and an open `U ⊆ Xr`, the map
@@ -609,8 +609,8 @@ comparisons are seen to be inverse, which is
 `Stacks.ClosedImmersion.pullbackCompIso_inv`. -/
 @[sga "3 I 6.8.5" "special case"]
 theorem conormalSheafMap_restrictHom_comp_ofRestrict (i : Zr ⟶ Xr) (U : Opens Xr.carrier) :
-    conormalSheafMap (restrictHom_comp_ofRestrict i U) =
-      (modulePullbackRestrictIso Zr ((Opens.map i.hom.base).obj U)).hom.app (conormalSheaf i) ≫
+    conormalSheafMap (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i U) =
+      (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Zr ((Opens.map i.hom.base).obj U)).hom.app (conormalSheaf i) ≫
         (restrictConormalSheafIso i U).hom := by
   rw [conormalSheafMap, ← idealSheafMap_restrictHom_comp_ofRestrict i U,
     ← squareIso_hom_comp_restrictConormal i U, ← pullbackCompIso_inv, Iso.hom_inv_id_assoc]

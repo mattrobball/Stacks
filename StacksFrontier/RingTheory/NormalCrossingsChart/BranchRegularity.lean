@@ -74,9 +74,10 @@ are packaged into a single auxiliary statement because they share that whole set
 * [StacksProject 04GN](https://stacks.math.columbia.edu/tag/04GN), existence of a henselization
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
@@ -89,15 +90,15 @@ private theorem transfer_quotient_of_isHenselization
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
+    [IsLocalRing.IsHenselization A L Ash] (I : Ideal A) (hI : I ≤ maximalIdeal A) :
     (IsDomain (A ⧸ I) → IsIntegrallyClosed (A ⧸ I) →
         IsDomain (Ash ⧸ I.map (algebraMap A Ash))) ∧
       (IsRegularLocalRing (Ash ⧸ I.map (algebraMap A Ash)) → IsRegularLocalRing (A ⧸ I)) := by
-  have : IsLocalHom (algebraMap A Ash) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing Ash := IsHenselization.henselian (R := A) (L := L)
+  have : IsLocalHom (algebraMap A Ash) := IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing Ash := IsLocalRing.IsHenselization.henselian (R := A) (L := L)
   -- Replace the prescribed residue extension `L` by the actual residue field of `Ash`.
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
+    IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := Ash)
   have halg : a = ResidueField.instAlgebra (R := A) (S := Ash) :=
     Algebra.algebra_ext _ _ <| residue_surjective.forall.2 fun r ↦
       (hres r).trans (ResidueField.algebraMap_residue (S := Ash) r).symm
@@ -106,14 +107,14 @@ private theorem transfer_quotient_of_isHenselization
   -- Stacks 05WS: the quotient of `Ash` is a strict henselization of the quotient of `A`.
   obtain ⟨hlocQ, hlocAQ, _, hhens, hind, _, hsepQ⟩ :=
     IsLocalRing.strictHenselization_quotient (R := A) (Rsh := Ash)
-      (IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
-      (IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
+      (IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v, u} L)
+      (IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := Ash)) I hI
   have := hlocQ
   have := hlocAQ
   have := hsepQ
-  have : IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
+  have : IsLocalRing.IsHenselization (A ⧸ I) (ResidueField (Ash ⧸ I.map (algebraMap A Ash)))
       (Ash ⧸ I.map (algebraMap A Ash)) :=
-    IsHenselization.of_ind_etale hhens hind
+    IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, fun z ↦ ResidueField.algebraMap_residue z⟩
   -- Both Stacks 06DI and Stacks 06LN want a plain henselization of `A / I` as well.
   obtain ⟨Ah, _, _, _, _⟩ := IsLocalRing.exists_isHenselization_residueField (A ⧸ I)
@@ -137,11 +138,11 @@ public theorem isRegularLocalRing_quotient_of_isIntegrallyClosed_of_dvd_prod
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsRegularLocalRing Ash] [Algebra A Ash]
     (L : Type u) [Field L] [Algebra (ResidueField A) L]
-    [IsSepClosure (ResidueField A) L] [IsHenselization A L Ash]
+    [IsSepClosure (ResidueField A) L] [IsLocalRing.IsHenselization A L Ash]
     {y : A} (hy : y ∈ maximalIdeal A)
     (hdom : IsDomain (A ⧸ Ideal.span {y}))
     (hic : IsIntegrallyClosed (A ⧸ Ideal.span {y}))
-    {hs : List Ash} {s : ℕ} (hsop : IsSystemOfParameters hs)
+    {hs : List Ash} {s : ℕ} (hsop : IsLocalRing.IsSystemOfParameters hs)
     (hsgen : Ideal.ofList hs = maximalIdeal Ash) (_hsle : s ≤ hs.length)
     (hdvd : algebraMap A Ash y ∣ (hs.take s).prod) :
     IsRegularLocalRing (A ⧸ Ideal.span {y}) := by
@@ -185,9 +186,9 @@ public theorem isRegularLocalRing_quotient_of_isNormalRing_of_dvd_prod
     {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     {Ash : Type u} [CommRing Ash] [IsRegularLocalRing Ash] [Algebra A Ash]
     (L : Type u) [Field L] [Algebra (ResidueField A) L]
-    [IsSepClosure (ResidueField A) L] [IsHenselization A L Ash]
+    [IsSepClosure (ResidueField A) L] [IsLocalRing.IsHenselization A L Ash]
     {y : A} (hy : y ∈ maximalIdeal A) (hnor : IsNormalRing (A ⧸ Ideal.span {y}))
-    {hs : List Ash} {s : ℕ} (hsop : IsSystemOfParameters hs)
+    {hs : List Ash} {s : ℕ} (hsop : IsLocalRing.IsSystemOfParameters hs)
     (hsgen : Ideal.ofList hs = maximalIdeal Ash) (hsle : s ≤ hs.length)
     (hdvd : algebraMap A Ash y ∣ (hs.take s).prod) :
     IsRegularLocalRing (A ⧸ Ideal.span {y}) := by
@@ -201,3 +202,4 @@ public theorem isRegularLocalRing_quotient_of_isNormalRing_of_dvd_prod
     hsle hdvd
 
 end
+end Stacks

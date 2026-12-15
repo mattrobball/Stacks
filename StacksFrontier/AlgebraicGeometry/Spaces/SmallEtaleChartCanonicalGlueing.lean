@@ -187,15 +187,17 @@ faithfulness already does here, and the equivalence of Stacks 03LS is
 * [Stacks Project, Tag 0GWK](https://stacks.math.columbia.edu/tag/0GWK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The pentagon in the orientation a cocycle condition uses -/
 
@@ -351,9 +353,10 @@ instance chartGlueingFunctor_faithful : (chartGlueingFunctor B S hS X).Faithful 
           (by rw [← r.hom.naturality ψ, h1, r.hom.naturality ψ'])
       simp only [Functor.comp_map] at h2
       exact (chartSliceSheafEquiv B S hS X U).functor.map_injective h2
-    exact (SiteGlueing.canonicalFunctor (SmallEtale.topology B S hS X.obj)).map_injective
-      (SiteGlueing.GlueingData.hom_ext hU)
+    exact (CategoryTheory.SiteGlueing.canonicalFunctor (SmallEtale.topology B S hS X.obj)).map_injective
+      (CategoryTheory.SiteGlueing.GlueingData.hom_ext hU)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

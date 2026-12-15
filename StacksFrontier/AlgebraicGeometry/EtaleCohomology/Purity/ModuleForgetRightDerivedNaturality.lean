@@ -37,7 +37,7 @@ variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- **Placing in degree `n` commutes with forgetting the module structure, naturally.** -/
 theorem etaleModuleForgetPlusSingleIso_hom_naturality (n : ℤ) {G G' : EtaleModules.{u, 0} Λ X}
     (w : G ⟶ G') :
-    (etaleModuleForgetAb.{u, 0} Λ X).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ X)).map
         ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X) n).map w) ≫
       (etaleModuleForgetPlusSingleIso Λ X n G').hom =
     (etaleModuleForgetPlusSingleIso Λ X n G).hom ≫
@@ -48,7 +48,7 @@ theorem etaleModuleForgetPlusSingleIso_hom_naturality (n : ℤ) {G G' : EtaleMod
   unfold etaleModuleForgetPlusSingleIso
   have e : ∀ H : EtaleModules.{u, 0} Λ X, DerivedCategory.Plus.ι.map
       (DerivedCategory.Plus.ι.preimage
-        (X := (etaleModuleForgetAb.{u, 0} Λ X).mapDerivedCategoryPlus.obj
+        (X := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ X)).obj
           ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X) n).obj H))
         (Y := (DerivedCategory.Plus.singleFunctor
           (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) n).obj

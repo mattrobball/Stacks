@@ -44,19 +44,21 @@ the same convention as `SheafOfModules.GradedHomOfDegree`; this avoids transport
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe v u t m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCommGrpCat.{m}]
 
 section OfDegree
@@ -188,3 +190,4 @@ theorem gradedTensorMapRightOfDegree_comp {P P' P'' : GradedModule.{t, m, m} A} 
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

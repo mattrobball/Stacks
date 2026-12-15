@@ -41,7 +41,7 @@ representations which stay absolutely irreducible over every finite extension
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -53,15 +53,15 @@ to `π₁(𝔸¹_{k'}, x̄')` has no nonzero proper stable subspace over any alg
 over `E` (the form of absolute irreducibility of
 `Stacks.EtaleCohomology.LaumonAffineLineLinearAbsIrrInput`). -/
 public def LaumonStablyAbsIrr {X : Scheme.{u}} [ConnectedSpace X] (k : Type u) [Field k]
-    (e : X ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : GeometricPoint X) {E : Type} [Field E]
-    {m : ℕ} (σ : EtaleFundamentalGroup X x →* GL (Fin m) E) : Prop :=
+    (e : X ⟶ Spec (.of (Polynomial k))) [IsIso e] (x : AlgebraicGeometry.GeometricPoint X) {E : Type} [Field E]
+    {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin m) E) : Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k']
-    (x' : GeometricPoint (Spec (.of (Polynomial k'))))
+    (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
     (hx' : x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫
-      inv e) = x)
+      CategoryTheory.inv e) = x)
     (K : Type) [Field K] [IsAlgClosed K] [Algebra E K] (W : Submodule K (Fin m → K)),
-    (∀ g, ∀ v ∈ W, ((σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom)) g).val.map
+    (∀ g, ∀ v ∈ W, ((σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom)) g).val.map
         (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤
 
 /-- **Equal absolute values of the Fourier family off a curve, for `σ` which stays absolutely
@@ -71,29 +71,29 @@ extra hypothesis `Stacks.EtaleCohomology.LaumonStablyAbsIrr`. For `a ≠ 0` the 
 `k'` is the Fourier transform of `ℱ_σ ⊗ L_ψ(a xⁿ)`, absolutely irreducible on its lisse locus since
 `σ` is so over `k'`, and Weil II 1.5.1 makes it pure of some weight there. -/
 public def LaumonFourierEquinormStableInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →
@@ -111,29 +111,29 @@ public def LaumonFourierEquinormStableInput : Prop :=
 every finite extension**: `Stacks.EtaleCohomology.LaumonFibrePurityInput` with the extra
 hypothesis `Stacks.EtaleCohomology.LaumonStablyAbsIrr`. -/
 public def LaumonFibrePurityStableInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →

@@ -258,7 +258,7 @@ finite-order thickening and is open in general; see the module documentation,
 attached here, because this is one implication of part (9) and not the part. -/
 theorem isQuasiAffineHom_left_of_right {X X' S S' : Scheme.{u}} {i : X ⟶ X'} {j : S ⟶ S'}
     (hi : IsThickening i) (hj : IsThickening j) (φ : Arrow.mk i ⟶ Arrow.mk j)
-    (h : IsQuasiAffineHom φ.right) : IsQuasiAffineHom φ.left := by
+    (h : AlgebraicGeometry.IsQuasiAffineHom φ.right) : AlgebraicGeometry.IsQuasiAffineHom φ.left := by
   have : IsClosedImmersion i := hi.1
   refine ⟨fun U hU ↦ ?_⟩
   have : Scheme.IsQuasiAffine (φ.right ⁻¹ᵁ hj.opensCongr U).toScheme :=
@@ -548,7 +548,7 @@ statement. -/
 theorem isQuasiAffineHom_right_of_left (hasc : QuasiAffineAscendsAlongThickening.{u})
     {X X' S S' : Scheme.{u}} {i : X ⟶ X'} {j : S ⟶ S'}
     (hi : IsThickening i) (hj : IsThickening j) (φ : Arrow.mk i ⟶ Arrow.mk j)
-    (h : IsQuasiAffineHom φ.left) : IsQuasiAffineHom φ.right := by
+    (h : AlgebraicGeometry.IsQuasiAffineHom φ.left) : AlgebraicGeometry.IsQuasiAffineHom φ.right := by
   refine ⟨fun U' hU' ↦ ?_⟩
   have hQA : Scheme.IsQuasiAffine (φ.left ⁻¹ᵁ (j ⁻¹ᵁ U')) :=
     h.isQuasiAffine_preimage _ ((isAffineOpen_iff_isAffineOpen_preimage hj U').mp hU')
@@ -571,7 +571,7 @@ source statement. The hypothesis is discharged by
 theorem isQuasiAffineHom_left_iff_right_of_ascends (hasc : QuasiAffineAscendsAlongThickening.{u})
     {X X' S S' : Scheme.{u}} {i : X ⟶ X'} {j : S ⟶ S'}
     (hi : IsThickening i) (hj : IsThickening j) (φ : Arrow.mk i ⟶ Arrow.mk j) :
-    IsQuasiAffineHom φ.left ↔ IsQuasiAffineHom φ.right :=
+    AlgebraicGeometry.IsQuasiAffineHom φ.left ↔ AlgebraicGeometry.IsQuasiAffineHom φ.right :=
   ⟨isQuasiAffineHom_right_of_left hasc hi hj φ, isQuasiAffineHom_left_of_right hi hj φ⟩
 
 /-- **Part (9) of [Stacks Project, Tag 09ZV], reduced to the lifting of one global function.**
@@ -593,7 +593,7 @@ theorem isQuasiAffineHom_left_iff_right_of_affineBasicOpenLifts
     (hlift : AffineBasicOpenLiftsAlongThickening.{u})
     {X X' S S' : Scheme.{u}} {i : X ⟶ X'} {j : S ⟶ S'}
     (hi : IsThickening i) (hj : IsThickening j) (φ : Arrow.mk i ⟶ Arrow.mk j) :
-    IsQuasiAffineHom φ.left ↔ IsQuasiAffineHom φ.right :=
+    AlgebraicGeometry.IsQuasiAffineHom φ.left ↔ AlgebraicGeometry.IsQuasiAffineHom φ.right :=
   isQuasiAffineHom_left_iff_right_of_ascends
     (quasiAffineAscendsAlongThickening_of_affineBasicOpenLifts hlift) hi hj φ
 

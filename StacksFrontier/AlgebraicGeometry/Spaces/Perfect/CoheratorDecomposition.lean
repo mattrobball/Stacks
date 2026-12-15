@@ -49,25 +49,27 @@ of Stacks 0CR4 that moves decomposability along an étale morphism `j : W ⟶ X`
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+  _root_.CategoryTheory.Pretriangulated
   Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `D_QCoh(𝒪_X)`, the complexes of `𝒪_X`-modules with quasi-coherent cohomology sheaves, as a
 property of the objects of `D(𝒪_X)`. -/
@@ -86,14 +88,14 @@ subcategory of `D(𝒪_X)`. -/
 theorem coheratorDecomposable_isTriangulated (X : AlgebraicSpaces B S hS)
     [(qcohDerivedProp B S hS X).IsTriangulated] :
     (coheratorDecomposable B S hS X).IsTriangulated :=
-  isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
+  CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
 
 /-- **Stacks 0CQS** for `D_QCoh(𝒪_X) ⊆ D(𝒪_X)`: the inclusion has a right adjoint if and only if
 every object of `D(𝒪_X)` is decomposable. -/
 theorem coheratorDecomposable_eq_top_iff (X : AlgebraicSpaces B S hS)
     [(qcohDerivedProp B S hS X).IsTriangulated] :
     coheratorDecomposable B S hS X = ⊤ ↔ (qcohDerivedProp B S hS X).ι.IsLeftAdjoint :=
-  ((isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
+  ((CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
     (qcohDerivedProp B S hS X)).1).symm
 
 /-- **The étale step of the first proof of Stacks 0CR4.**  Let `j : W ⟶ X` be an étale morphism
@@ -135,3 +137,4 @@ theorem coheratorDecomposable_derivedPushforward {W X : AlgebraicSpaces B S hS} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

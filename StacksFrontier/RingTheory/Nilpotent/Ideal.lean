@@ -74,7 +74,7 @@ Fix a field `k`, and let `R = k[x_n | n ∈ ℕ]`, `I = (x_n ^ (n + 1) : n ∈ �
 /-- An ideal `I` of a commutative ring `A` is *locally nilpotent* if every
 element of `I` is nilpotent. -/
 @[sga "6 VI 6.1"]
-def Ideal.IsLocallyNilpotent {A : Type*} [CommRing A] (I : Ideal A) : Prop :=
+def _root_.Stacks.Ideal.IsLocallyNilpotent {A : Type*} [CommRing A] (I : Ideal A) : Prop :=
   ∀ x ∈ I, IsNilpotent x
 
 end
@@ -88,21 +88,21 @@ variable {R : Type*} [CommSemiring R]
 /-- An ideal `I ⊂ R` is *locally nilpotent* if every element of `I` is nilpotent,
 i.e. for every `x ∈ I` there exists `n ∈ ℕ` with `x ^ n = 0`. -/
 @[stacks 00IL "locally nilpotent", sga "6 VI 6.1"]
-def LocallyNilpotent (I : Ideal R) : Prop :=
+def _root_.Stacks.Ideal.LocallyNilpotent (I : Ideal R) : Prop :=
   ∀ x ∈ I, IsNilpotent x
 
 /-- An ideal `I ⊂ R` is *nilpotent* if there exists `n ∈ ℕ` with `I ^ n = 0`,
 where `0 = ⊥` is the zero ideal. -/
 @[stacks 00IL "nilpotent"]
-def Nilpotent (I : Ideal R) : Prop :=
+def _root_.Stacks.Ideal.Nilpotent (I : Ideal R) : Prop :=
   ∃ n : ℕ, I ^ n = ⊥
 
 /-- `Ideal.Nilpotent I` is equivalent to Mathlib's `IsNilpotent I` in the monoid `Ideal R`. -/
-theorem nilpotent_iff_isNilpotent (I : Ideal R) : Nilpotent I ↔ IsNilpotent I := by
-  simp only [Nilpotent, IsNilpotent, Ideal.zero_eq_bot]
+theorem _root_.Stacks.Ideal.nilpotent_iff_isNilpotent (I : Ideal R) : Stacks.Ideal.Nilpotent I ↔ IsNilpotent I := by
+  simp only [Stacks.Ideal.Nilpotent, IsNilpotent, Ideal.zero_eq_bot]
 
 /-- A nilpotent ideal is locally nilpotent. -/
-theorem Nilpotent.locallyNilpotent {I : Ideal R} (h : Nilpotent I) : LocallyNilpotent I := by
+theorem _root_.Stacks.Ideal.Nilpotent.locallyNilpotent {I : Ideal R} (h : Stacks.Ideal.Nilpotent I) : Stacks.Ideal.LocallyNilpotent I := by
   obtain ⟨n, hn⟩ := h
   exact fun x hx => ⟨n, by simpa [hn] using Ideal.pow_mem_pow hx n⟩
 
@@ -132,17 +132,17 @@ end
 @[expose] public section
 
 /-- An ideal `I` is *locally nilpotent* if every element of `I` is nilpotent. -/
-def Ideal.IsLocallyNilpotent0544 {R : Type*} [CommSemiring R] (I : Ideal R) : Prop :=
+def _root_.Stacks.Ideal.IsLocallyNilpotent0544 {R : Type*} [CommSemiring R] (I : Ideal R) : Prop :=
   ∀ x ∈ I, IsNilpotent x
 
 /-- If `R → R'` is a ring map and `I ⊂ R` is a locally nilpotent ideal, then
 the extended ideal `IR' = I.map f` is locally nilpotent in `R'`. -/
 @[stacks 0544, ega "III 5.4.6" "more general"]
-theorem Ideal.IsLocallyNilpotent0544.map
+theorem _root_.Stacks.Ideal.IsLocallyNilpotent0544.map
     {R R' : Type*} [CommRing R] [CommRing R']
     (f : R →+* R') (I : Ideal R)
-    (hI : Ideal.IsLocallyNilpotent0544 I) :
-    Ideal.IsLocallyNilpotent0544 (I.map f) := by
+    (hI : Stacks.Ideal.IsLocallyNilpotent0544 I) :
+    Stacks.Ideal.IsLocallyNilpotent0544 (I.map f) := by
   intro y hy
   refine Submodule.span_induction (p := fun z _ => IsNilpotent z) ?_ IsNilpotent.zero
     (fun a b _ _ ha hb => Commute.isNilpotent_add (.all a b) ha hb)
@@ -224,7 +224,7 @@ end Stacks.LocallyNilpotentNotNilpotent
 /-! ### Reducedness of a factor of a product -/
 
 /-- A factor of a reduced product is reduced. -/
-public lemma isReduced_pi_component {ι : Type*} {R : ι → Type*}
+public lemma _root_.Stacks.isReduced_pi_component {ι : Type*} {R : ι → Type*}
     [∀ i, MonoidWithZero (R i)] [IsReduced (∀ i, R i)] (i : ι) : IsReduced (R i) := by
   classical
   rw [isReduced_iff]

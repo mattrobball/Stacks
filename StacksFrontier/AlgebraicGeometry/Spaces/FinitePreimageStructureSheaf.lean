@@ -89,16 +89,18 @@ instead, in a module importing this one.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z Z' : AlgebraicSpaces B S hS}
 
 attribute [local instance] pointTopology
@@ -168,19 +170,19 @@ theorem one_ne_zero_structureRingSheafDirectImage (f : X ⟶ Y) (V : SmallEtale 
         (smallEtaleDirectImageRanIso B S hS f).hom).hom.app (op V)).hom t) h1
     simpa using hmap
   have hone : (chartProjection B S hS f V j).app (structureSetSheaf B S hS X)
-      (ringOneObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) =
+      (CategoryTheory.Sheaf.ringOneObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) =
       (1 : ToType ((structureRingSheaf B S hS X).obj.obj j.right)) :=
-    (ringOneObj_naturality (structureRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.ringOneObj_naturality (structureRingSheaf B S hS X)
       (chartProjection B S hS f V j)).trans
-      (sectionsFunctor_map_ringOneHom (structureRingSheaf B S hS X) j.right default)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (structureRingSheaf B S hS X) j.right default)
   have hzero : (chartProjection B S hS f V j).app (structureSetSheaf B S hS X)
-      (ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) =
+      (CategoryTheory.Sheaf.ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V)) =
       (0 : ToType ((structureRingSheaf B S hS X).obj.obj j.right)) :=
-    (ringZeroObj_naturality (structureRingSheaf B S hS X)
+    (CategoryTheory.Sheaf.ringZeroObj_naturality (structureRingSheaf B S hS X)
       (chartProjection B S hS f V j)).trans
-      (sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) j.right default)
-  have h3 : ringOneObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) =
-      ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) := h2
+      (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) j.right default)
+  have h3 : CategoryTheory.Sheaf.ringOneObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) =
+      CategoryTheory.Sheaf.ringZeroObj (structureRingSheaf B S hS X) (directImageSections B S hS f V) := h2
   rw [← hone, h3, hzero]
 
 /-! ### The support of the direct image of a structure sheaf along a surjection -/
@@ -244,30 +246,30 @@ is `isCoherent_modulePushforward_structureSheaf_preimage_of_isLocallyNoetherian`
 theorem isCoherent_modulePushforward_structureSheaf_preimage (f : Y ⟶ X) (i : Z ⟶ X)
     {i' : Z' ⟶ Y} {f' : Z' ⟶ Z} (sq : IsPullback i' f' f i)
     (hf : IsFinite B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hi : IsClosedImmersion B S hS i.hom)
     (V : SmallEtale B S hS Z.obj) (hsurj : IsSurjective B S hS V.obj.hom)
     (hchart : IsFinite B S hS (chartBaseChangeProjection B S hS f' V).hom →
       HasEtaleLocalProperty B S hS
         ((SpacesEtale.toSpaces B S hS Z).obj ((comparisonFunctor B S hS Z).obj V)).obj
-        (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) →
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) →
       IsCoherent B S hS Z'.obj Z'.property (SheafOfModules.unit (structureRingSheaf B S hS Z')) →
-      ((chartLocalizedModulePushforward B S hS f' V).obj
+      (SheafOfModules.IsCoherentOnSite ((chartLocalizedModulePushforward B S hS f' V).obj
         ((moduleChartBaseChangeRestriction B S hS f' V).obj
-          (SheafOfModules.unit (structureRingSheaf B S hS Z')))).IsCoherentOnSite) :
+          (SheafOfModules.unit (structureRingSheaf B S hS Z')))))) :
     IsCoherent B S hS Z.obj Z.property ((modulePushforward B S hS f').obj
       (SheafOfModules.unit (structureRingSheaf B S hS Z'))) := by
-  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ : HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z.property X.property i.hom
       (isLocallyOfFiniteType_of_isImmersion B S hS i.hom
         (isImmersion_of_isClosedImmersion B S hS hi)) hX
   have hf' : IsFinite B S hS f'.hom :=
     isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+  have hZ' : HasEtaleLocalProperty B S hS Z'.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z'.property Z.property f'.hom
       (isLocallyOfFiniteType_of_isFinite B S hS Z'.property Z.property hf') hZ
   have : Fact (HasEtaleLocalProperty B S hS Z'.obj
-    (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) := ⟨hZ'⟩
+    (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hZ'⟩
   exact isCoherent_modulePushforward_of_isFinite B S hS f' hf' hZ _
     (isCoherent_structureSheaf B S hS Z'.obj Z'.property) V hsurj hchart
 
@@ -292,3 +294,4 @@ theorem supportOfSheaf_modulePushforward_structureSheaf_preimage_eq_univ (f : Y 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,19 +56,19 @@ public def etaleAbelianDerivedDirectImageSingleIsoOfInjective {X Y : Scheme.{u}}
         ((DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj
           ((SheafOfModules.toSheaf _).obj I)) := by
   set G := (SheafOfModules.toSheaf _).obj I
-  have hG₁ : (etaleAbelianDirectImage.{u, 0} f).rightAcyclic G :=
+  have hG₁ : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} f) G) :=
     (rightAcyclic_etaleAbelianDirectImage_iff.{u, 0} f G).2
       (isZero_homology_etaleAbelianDerivedDirectImage_single_toSheaf_of_injective.{u, 0} f ℓ I)
   have hK : CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
       ((CochainComplex.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj
         G) :=
     ⟨0, inferInstance⟩
-  have hac : ∀ n : ℤ, (etaleAbelianDirectImage.{u, 0} f).rightAcyclic
+  have hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} f)
       (((CochainComplex.singleFunctor
-        (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj G).X n) := by
+        (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj G).X n)) := by
     intro n
     rcases eq_or_ne n 0 with rfl | hn
-    · exact (etaleAbelianDirectImage.{u, 0} f).rightAcyclic.prop_of_iso
+    · exact (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} f)).prop_of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 G).symm hG₁
     · exact Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn)

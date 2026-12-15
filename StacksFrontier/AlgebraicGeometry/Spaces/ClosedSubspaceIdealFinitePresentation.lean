@@ -67,20 +67,22 @@ closed immersion.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 private instance locallyOfFinitePresentation_respectsIso :
     MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over an affine étale chart a closed subspace with finitely generated defining ideal is
 cut out by a locally finitely presented closed immersion of schemes.**  The ideal sheaf of the
@@ -90,22 +92,22 @@ generation of that ideal gives finite generation over every affine open of `U`. 
 theorem locallyOfFinitePresentation_rep_snd_of_fg_definingIdealAt
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (U : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (hfg : (definingIdealAt B S hS X Z (op U)).FG) :
     _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)) := by
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map
           (Z.property.2.rep.snd U.obj.hom)) := Z.property.2.property_snd _
-  rw [_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker]
+  rw [locallyOfFinitePresentation_iff_fg_ker]
   have htop : (⊤ : ((BigFppfOver.toScheme B S hS).obj U.obj.left).Opens) ∈
-      ((BigFppfOver.toScheme B S hS).obj U.obj.left).affineOpens := isAffineOpen_top _
-  rw [definingIdealAt_eq_ker, Scheme.Γ_map_op] at hfg
+      ((BigFppfOver.toScheme B S hS).obj U.obj.left).affineOpens := AlgebraicGeometry.isAffineOpen_top _
+  rw [definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op] at hfg
   refine Stacks.IdealSheafFiniteType.fg_ideal_of_fg_cover _
     (fun _ : Unit => (⟨⊤, htop⟩ :
       ((BigFppfOver.toScheme B S hS).obj U.obj.left).affineOpens)) (by simp) ?_
   intro _
-  rw [Scheme.Hom.ker_apply]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
   exact hfg
 
 /-- **The base change of a closed subspace over an arbitrary étale chart is locally of finite
@@ -115,11 +117,11 @@ change over an affine open is the restriction of the base change over the chart.
 theorem locallyOfFinitePresentation_rep_snd_of_forall_fg_definingIdealAt
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hfg : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         (definingIdealAt B S hS X Z (op U)).FG)
     {V : BigFppfOver B S hS} (q : yoneda.obj V ⟶ X.obj)
     (hq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd q)) := by
@@ -138,17 +140,17 @@ theorem locallyOfFinitePresentation_rep_snd_of_forall_fg_definingIdealAt
   intro A
   set iA : openSiteObject B S hS V A.val ⟶ V := openSiteObjectHom B S hS V A.val
   have hjA : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map iA ≫ q) :=
     MorphismProperty.comp_mem _ _ _
       (presheaf_etale_yonedaMap_openSiteObjectHom B S hS V A.val) hq
   set U' : SmallEtale B S hS X.obj :=
     ⟨CostructuredArrow.mk (yoneda.map iA ≫ q), hjA⟩ with hU'
-  have hU'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left) := by
+  have hU'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'.obj.left) := by
     have : (BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS V A.val) =
         (A.val : ((BigFppfOver.toScheme B S hS).obj V).Opens).toScheme := rfl
     rw [hU']
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS V A.val))
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS V A.val))
     rw [this]
     exact A.property
   have hP' := locallyOfFinitePresentation_rep_snd_of_fg_definingIdealAt B S hS X Z U'
@@ -194,14 +196,14 @@ remaining two conjuncts of finite presentation hold for every closed immersion. 
 theorem isFinitePresentation_subspaceInclusion_of_forall_fg_definingIdealAt
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (hfg : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         (definingIdealAt B S hS X Z (op U)).FG) :
     IsFinitePresentation B S hS (subspaceInclusion B S hS X Z).hom := by
   refine (isFinitePresentation_iff_isLocallyOfFinitePresentation B S hS
     (subspaceInclusion B S hS X Z) Z.property.2).mpr ?_
   exact holdsOnEveryEtaleChart_of_forall_etale_chart B S hS
     (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u})
-    _root_.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
+    LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     Z.property.1 X.property (subspaceInclusion B S hS X Z).hom Z.property.2.rep
     fun _ q hq =>
       locallyOfFinitePresentation_rep_snd_of_forall_fg_definingIdealAt B S hS X Z hfg q hq
@@ -209,3 +211,4 @@ theorem isFinitePresentation_subspaceInclusion_of_forall_fg_definingIdealAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,15 +42,17 @@ proper support those two results take.
 * [Stacks Project, Tag 0D03](https://stacks.math.columbia.edu/tag/0D03)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : PicardSituation B S hS)
 
 /-- **An invertible module on `X_T` meets the hypotheses of Proposition 08K6 over `T`.**  It is
@@ -62,7 +64,7 @@ private theorem targetHypotheses_of_isInvertibleModule
     (hproper : IsProper B S hS s.f.hom) (T : s.SchemesOver)
     (M : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property)
     (hM : IsInvertibleModule (s.baseChange T) M) :
-    M.IsFinitePresentationOnSite ∧
+    (SheafOfModules.IsFinitePresentationOnSite M) ∧
       IsFlatOver B S hS (s.baseChange T).property (baseChangeInclusion s.f T).hom M ∧
       CoherentSituation.HasProperSupportOver (baseChangeInclusion s.f T) M := by
   have hp : IsLocallyOfFiniteType B S hS (baseChangeInclusion s.f T).hom :=
@@ -118,3 +120,4 @@ theorem isQuasiSeparated_of_represents_picardFunctor
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

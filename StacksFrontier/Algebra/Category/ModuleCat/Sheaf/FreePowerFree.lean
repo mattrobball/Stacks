@@ -77,7 +77,7 @@ genuinely need, since their index types depend on it.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
 
 universe v u₁ u
 

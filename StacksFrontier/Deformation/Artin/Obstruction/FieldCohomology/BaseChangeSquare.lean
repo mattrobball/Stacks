@@ -12,9 +12,10 @@ at a field-valued point, lifts across categorical pullback and (RS*) squares, an
 `A[M] = A ×_{A'} A'[N]` and its incarnation in the site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -73,7 +74,7 @@ public theorem extIntoFieldRestriction_eq_extPushforward
     (f : A →+* A') (g : A' →+* k)
     (E : DerivedCategory (ModuleCat.{u} A)) (F : DerivedCategory (ModuleCat.{u} A'))
     (c : E ⟶ (ModuleCat.restrictScalars f).mapDerivedCategory.obj F) (i : ℤ)
-    (α : DerivedCategory.Ext F ((DerivedCategory.singleFunctor (ModuleCat.{u} A') 0).obj
+    (α : CategoryTheory.DerivedCategory.Ext F ((DerivedCategory.singleFunctor (ModuleCat.{u} A') 0).obj
       ((ModuleCat.restrictScalars g).obj (ModuleCat.of k (ULift.{u} k)))) i) :
     DerivedCategory.extIntoFieldRestriction.{u, u, u, u} f g E F c i α =
       extPushforward E
@@ -127,7 +128,7 @@ private theorem bijective_of_comm_square {T₁ T₂ E₁ E₂ E₃ : Type*} (u :
 
 /-- The field `k`, viewed as a module over a ring mapping to it, as a module of the chosen
 big site. -/
-public abbrev fieldSiteModule (R : Type u) [CommRing R] (Bs : BigFppfSite.{u}) {k : Type u}
+public abbrev fieldSiteModule (R : Type u) [CommRing R] (Bs : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u}
     [Field k] (g : R →+* k)
     (hg : IsSiteModule R Bs
       ((ModuleCat.restrictScalars g).obj (ModuleCat.of k (ULift.{u} k)))) :
@@ -138,7 +139,7 @@ public abbrev fieldSiteModule (R : Type u) [CommRing R] (Bs : BigFppfSite.{u}) {
 field receiving `A'`: the semilinear map over `A ⟶ A'` relating the site modules of the
 field. -/
 public abbrev fieldSiteModuleComparison {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (Bs : BigFppfSite.{u}) {k : Type u} [Field k] (g : A' →+* k)
+    (f : A →+* A') (Bs : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u} [Field k] (g : A' →+* k)
     (hM : IsSiteModule A Bs ((ModuleCat.restrictScalars (g.comp f)).obj
       (ModuleCat.of k (ULift.{u} k))))
     (hN : IsSiteModule A' Bs ((ModuleCat.restrictScalars g).obj
@@ -149,9 +150,9 @@ public abbrev fieldSiteModuleComparison {A A' : Type u} [CommRing A] [CommRing A
 
 section Fibre
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
-  {hp : p.IsFiberedInGroupoids} {hRS : SatisfiesRSStar B S hS p hp} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} {hRS : SatisfiesRSStar B S hS p hp} {c : AffineChart S}
 
 /-- The transformation `T_x(M) → Ext^0_A(E_x, M)` of a naive obstruction theory turns
 bijectivity of the transition on lift classes into bijectivity of the pullback of `Ext^0`
@@ -284,7 +285,7 @@ attribute [local implicit_reducible] CategoryTheory.Limits.CategoricalPullback.�
 
 section CategoricalPullbackLift
 
-open CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 variable {A₁ A₂ A₃ : Type*} [Category A₁] [Category A₂] [Category A₃]
   (F : A₁ ⥤ A₃) (G : A₂ ⥤ A₃) (x : A₁)
@@ -293,7 +294,7 @@ variable {A₁ A₂ A₃ : Type*} [Category A₁] [Category A₂] [Category A₃
 categorical pullback: the second component of the point, with its structure arrow read
 through the structural isomorphism of the point. -/
 @[implicit_reducible] public def categoricalPullbackIsoFiberRestrict :
-    IsoFiber (CategoricalPullback.π₁ F G) x ⥤ IsoFiber G (F.obj x) where
+    CategoryTheory.Functor.IsoFiber (CategoricalPullback.π₁ F G) x ⥤ CategoryTheory.Functor.IsoFiber G (F.obj x) where
   obj t :=
     ⟨CostructuredArrow.mk (S := G) (T := F.obj x)
         (t.obj.left.iso.inv ≫ F.map t.obj.hom),
@@ -357,7 +358,7 @@ public theorem categoricalPullbackIsoFiberRestrict_surjective :
   refine ⟨⟨(⟨⟨x, u.obj.left, (asIso u.obj.hom).symm⟩, ⟨⟨⟩⟩, 𝟙 x⟩ :
       CostructuredArrow (CategoricalPullback.π₁ F G) x),
     show IsIso (𝟙 x) from inferInstance⟩, ?_⟩
-  refine IsoFiber.ext rfl (heq_of_eq ?_)
+  refine CategoryTheory.Functor.IsoFiber.ext rfl (heq_of_eq ?_)
   change u.obj.hom ≫ F.map (𝟙 x) = u.obj.hom
   rw [F.map_id, Category.comp_id]
 
@@ -377,7 +378,7 @@ end CategoricalPullbackLift
 
 section IsoFiberPrecomp
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂] [Category C₃]
 
@@ -403,7 +404,7 @@ public theorem isoClassMap_bijective_of_essSurj {E F : Type*} [Category E] [Cate
 is a lift of `x` across the functor it factors through. -/
 public def isoFiberPrecompEquivalence (E : C₁ ⥤ C₂) [E.IsEquivalence] (K : C₂ ⥤ C₃)
     {L : C₁ ⥤ C₃} (α : E ⋙ K ≅ L) (x : C₃) :
-    IsoFiber L x ≌ IsoFiber K x := by
+    CategoryTheory.Functor.IsoFiber L x ≌ CategoryTheory.Functor.IsoFiber K x := by
   let α' : E ⋙ K ≅ L ⋙ 𝟭 C₃ := α ≪≫ L.rightUnitor.symm
   let : IsIso α'.hom := α'.isIso_hom
   let : IsIso (𝟙 x) := inferInstance
@@ -413,8 +414,8 @@ public def isoFiberPrecompEquivalence (E : C₁ ⥤ C₂) [E.IsEquivalence] (K :
   let : A₀.IsEquivalence := by
     change (CostructuredArrow.map₂ α'.hom (𝟙 x)).IsEquivalence
     infer_instance
-  have hA₀ : (IsIsoCostructuredArrow K x).inverseImage A₀.asEquivalence.functor =
-      IsIsoCostructuredArrow L x := by
+  have hA₀ : (CategoryTheory.Functor.IsIsoCostructuredArrow K x).inverseImage A₀.asEquivalence.functor =
+      CategoryTheory.Functor.IsIsoCostructuredArrow L x := by
     ext t
     change IsIso (A₀.obj t).hom ↔ IsIso t.hom
     have he : (A₀.obj t).hom = α'.hom.app t.left ≫ t.hom := by
@@ -432,10 +433,10 @@ end IsoFiberPrecomp
 
 section SquareLift
 
-open CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] (p : D ⥤ C)
-  (c : p.ChoiceOfPullbacks) {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
   (h : f ≫ i = g ≫ j)
 
 /-- The comparison functor of a commutative square, followed by the first projection of the
@@ -452,8 +453,8 @@ the fourth corner is the same thing as a lift of the restriction of `x` to the f
 along the other branch of the square. -/
 public def squareLiftEquivalence
     (hE : (fiberSquareComparison p c f g i j h).IsEquivalence) (x : p.Fiber V) :
-    IsoFiber (c.pullbackFunctor i) x ≌
-      IsoFiber (c.pullbackFunctor g) ((c.pullbackFunctor f).obj x) :=
+    CategoryTheory.Functor.IsoFiber (c.pullbackFunctor i) x ≌
+      CategoryTheory.Functor.IsoFiber (c.pullbackFunctor g) ((c.pullbackFunctor f).obj x) :=
   letI := hE
   letI := categoricalPullbackIsoFiberRestrict_isEquivalence
     (c.pullbackFunctor f) (c.pullbackFunctor g) x
@@ -465,10 +466,10 @@ public def squareLiftEquivalence
 /-- **(RS*) on isomorphism classes of lifts.** The lift classes of `x` along the arrow into
 the fourth corner of a commutative square whose comparison functor is an equivalence are the
 lift classes of the restriction of `x` to the first corner along the other branch. -/
-public def squareLiftClassesEquiv (hp : p.IsFiberedInGroupoids)
+public def squareLiftClassesEquiv (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hE : (fiberSquareComparison p c f g i j h).IsEquivalence) (x : p.Fiber V) :
-    Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ i)))) ≃
-      Quotient (isIsomorphicSetoid ((Under.post p).Fiber
+    _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ i)))) ≃
+      _root_.Quotient (isIsomorphicSetoid ((Under.post p).Fiber
         (Under.mk (eqToHom ((c.pullbackFunctor f).obj x).property ≫ g)))) :=
   (isoFiberUnderClassesEquiv p hp c i x).symm.trans
     ((Equiv.ofBijective _ (isoClassMap_bijective_of_essSurj
@@ -481,7 +482,7 @@ end SquareLift
 
 section BaseChangeSquare
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
   {M : ModuleCat.{u} A} {N : ModuleCat.{u} A'}
@@ -555,10 +556,10 @@ end BaseChangeSquare
 
 section BaseChangeSquareSite
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
   (hA : B.Contains (Spec (.of A))) (hA' : B.Contains (Spec (.of A')))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS')
@@ -615,7 +616,7 @@ include hf hψ in
 /-- The morphism `squareZeroOverBaseMap` is the morphism of spectra determined by
 `squareZeroRingBaseMap`. -/
 public theorem squareZeroOverBaseMap_spec :
-    (BigFppfOver.toScheme B S hS).map (squareZeroOverBaseMap f B S hS toS toS' hf M N ψ hψ) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverBaseMap f B S hS toS toS' hf M N ψ hψ) =
       Spec.map (CommRingCat.ofHom (squareZeroRingBaseMap f ψ hψ)) :=
   rfl
 
@@ -630,10 +631,10 @@ site would otherwise hit. -/
 public theorem squareZeroOverBaseMap_comp_spec
     (h : squareZeroOver A B S hS toS M ⟶ algebraOver A B S hS toS hA)
     (r : A →+* TrivSqZeroExt A (M.obj : Type u))
-    (hr : (BigFppfOver.toScheme B S hS).map h = Spec.map (CommRingCat.ofHom r)) :
-    (BigFppfOver.toScheme B S hS).map (squareZeroOverBaseMap f B S hS toS toS' hf M N ψ hψ ≫ h) =
+    (hr : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h = Spec.map (CommRingCat.ofHom r)) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverBaseMap f B S hS toS toS' hf M N ψ hψ ≫ h) =
       Spec.map (CommRingCat.ofHom ((squareZeroRingBaseMap f ψ hψ).comp r)) := by
-  rw [(BigFppfOver.toScheme B S hS).map_comp,
+  rw [(AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp,
     squareZeroOverBaseMap_spec f B S hS toS toS' hf M N ψ hψ, hr]
   exact (Spec.map_comp (CommRingCat.ofHom r)
       (CommRingCat.ofHom (squareZeroRingBaseMap f ψ hψ))).symm.trans
@@ -661,10 +662,10 @@ include hf hψ in
 from the fibre over `Spec A[M]` to the two-fibre product of the fibres over `Spec A`,
 `Spec A'[N]` and `Spec A'`. -/
 public theorem baseChangeSquare_isEquivalence {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) (hbij : Function.Bijective ψ) :
     letI : p.IsFibered := hp.isFibered
-    (fiberSquareComparison p (Functor.chosenPullbacks p)
+    (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p)
       (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)
       (squareZeroArrow A' B S hS toS' hA' N)
       (squareZeroArrow A B S hS toS hA M)
@@ -672,14 +673,14 @@ public theorem baseChangeSquare_isEquivalence {X : Type v} [Category.{w} X]
       (algebraOverMap_comp_squareZeroArrow f B S hS toS toS' hA hA' hf M N
         ψ hψ)).IsEquivalence := by
   let : p.IsFibered := hp.isFibered
-  let U : BigAffineFppf B S hS :=
+  let U : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨algebraOver A' B S hS toS' hA', show IsAffine (Spec (.of A')) from inferInstance⟩
-  let V : BigAffineFppf B S hS :=
+  let V : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨algebraOver A B S hS toS hA, show IsAffine (Spec (.of A)) from inferInstance⟩
-  let W : BigAffineFppf B S hS :=
+  let W : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨squareZeroOver A' B S hS toS' N,
       show IsAffine (Spec (squareZeroRing A' N.obj)) from inferInstance⟩
-  let Z : BigAffineFppf B S hS :=
+  let Z : AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨squareZeroOver A B S hS toS M,
       show IsAffine (Spec (squareZeroRing A M.obj)) from inferInstance⟩
   let fa : U ⟶ V := ObjectProperty.homMk (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)
@@ -690,10 +691,10 @@ public theorem baseChangeSquare_isEquivalence {X : Type v} [Category.{w} X]
   have hcomm : fa ≫ ia = ga ≫ ja :=
     ObjectProperty.hom_ext _
       (algebraOverMap_comp_squareZeroArrow f B S hS toS toS' hA hA' hf M N ψ hψ)
-  have hpb : IsPullback ((BigAffineFppf.toScheme B S hS).map ia).appTop
-      ((BigAffineFppf.toScheme B S hS).map ja).appTop
-      ((BigAffineFppf.toScheme B S hS).map fa).appTop
-      ((BigAffineFppf.toScheme B S hS).map ga).appTop := by
+  have hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ia).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ja).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map fa).appTop
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ga).appTop := by
     apply (squareZeroRingBaseMap_isPullback f ψ hψ hbij).of_iso'
       (Scheme.ΓSpecIso _) (Scheme.ΓSpecIso _) (Scheme.ΓSpecIso _) (Scheme.ΓSpecIso _)
     · exact (Scheme.ΓSpecIso_naturality
@@ -704,7 +705,7 @@ public theorem baseChangeSquare_isEquivalence {X : Type v} [Category.{w} X]
     · exact (Scheme.ΓSpecIso_naturality
         (CommRingCat.ofHom (TrivSqZeroExt.fstHom A' A' N.obj).toRingHom)).symm
   have hsurj : Function.Surjective
-      ((BigAffineFppf.toScheme B S hS).map ga).appTop.hom :=
+      ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ga).appTop.hom :=
     surjective_specMap_appTop
       (CommRingCat.ofHom (TrivSqZeroExt.fstHom A' A' N.obj).toRingHom)
       (fun a => ⟨TrivSqZeroExt.inl a, rfl⟩)
@@ -722,7 +723,7 @@ public theorem baseChangeSquare_isEquivalence {X : Type v} [Category.{w} X]
     · change a.fst • b.snd + MulOpposite.op b.fst • a.snd = 0
       rw [ha, hb]
       simp
-  have hsq : RingHom.ker ((BigAffineFppf.toScheme B S hS).map ga).appTop.hom ^ 2 = ⊥ :=
+  have hsq : RingHom.ker ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ga).appTop.hom ^ 2 = ⊥ :=
     Stacks.Smooth.ker_specMap_appTop_pow_eq_bot _ hker
   exact hRS U V W Z fa ga ia ja hcomm hpb hsurj hsq
 
@@ -733,18 +734,18 @@ are the isomorphism classes of lifts of the restriction of `x` to `Spec A'` over
 `Spec A'[N]`. This is the Rim–Schlessinger input `Lift(x, A[M]) = Lift(x|_{Spec A'}, A'[N])`
 of Stacks 07YT. -/
 public def baseChangeLiftClassesEquiv {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) (hbij : Function.Bijective ψ)
     (x : X) (hx : p.obj x = algebraOver A B S hS toS hA) :
     letI : p.IsFibered := hp.isFibered
     squareZeroLiftClasses A B S hS toS hA p x hx M ≃
       squareZeroLiftClasses A' B S hS toS' hA' p
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property N :=
   letI : p.IsFibered := hp.isFibered
-  squareLiftClassesEquiv p (Functor.chosenPullbacks p)
+  squareLiftClassesEquiv p (CategoryTheory.Functor.chosenPullbacks p)
     (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)
     (squareZeroArrow A' B S hS toS' hA' N)
     (squareZeroArrow A B S hS toS hA M)
@@ -758,3 +759,4 @@ end BaseChangeSquareSite
 end Deformation.Artin
 
 end
+end Stacks

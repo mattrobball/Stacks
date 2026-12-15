@@ -52,6 +52,7 @@ finite type over the polynomial ring, and not that it is finite over it.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- **A quotient of a finitely presented algebra which is a finitely presented module over it is
@@ -134,3 +135,4 @@ theorem weaklyAssociatedPrimes_eq_singleton_bot_of_isDomain (R : Type u) [CommRi
 theorem weaklyAssociatedPrimes_finite_of_isDomain (R : Type u) [CommRing R] [IsDomain R] :
     (weaklyAssociatedPrimes R R).Finite := by
   simp [weaklyAssociatedPrimes_eq_singleton_bot_of_isDomain R]
+end Stacks

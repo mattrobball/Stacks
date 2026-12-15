@@ -48,9 +48,10 @@ product sheaf of [Stacks, Tag 01CA] with unit `SheafOfModules.unit`, provided at
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory
 
 universe u
 
@@ -155,3 +156,4 @@ end Crystalline
 end
 
 end
+end Stacks

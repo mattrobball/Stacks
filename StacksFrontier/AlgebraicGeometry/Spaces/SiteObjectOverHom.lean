@@ -26,15 +26,17 @@ morphism `σ : T ⟶ U` whose underlying morphism of schemes factors through `φ
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category over `S` into
 `AlgebraicGeometry.BigFppfOver.siteObjectOver`.**
@@ -44,7 +46,7 @@ underlying morphism of schemes through `φ : Z ⟶ U` maps to the object `Z` pre
 the structure morphism of `AlgebraicGeometry.BigFppfOver.siteObjectOver` to `S` is `φ` followed
 by that of `U`, so the triangle over `S` is the given factorization followed by the triangle of
 `σ`. -/
-def siteHomOver (U : BigFppfOver B S hS) {Z : Scheme.{u}} (hZ : B.Contains Z)
+def siteHomOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z)
     (φ : Z ⟶ (toScheme B S hS).obj U) {T : BigFppfOver B S hS} (σ : T ⟶ U)
     (ψ : (toScheme B S hS).obj T ⟶ Z) (hψ : ψ ≫ φ = (toScheme B S hS).map σ) :
     T ⟶ siteObjectOver B S hS U hZ φ :=
@@ -57,7 +59,7 @@ def siteHomOver (U : BigFppfOver B S hS) {Z : Scheme.{u}} (hZ : B.Contains Z)
 /-- The underlying morphism of schemes of `AlgebraicGeometry.BigFppfOver.siteHomOver` is the given
 factorization `ψ`. -/
 @[simp]
-theorem toScheme_map_siteHomOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
+theorem toScheme_map_siteHomOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (toScheme B S hS).obj U) {T : BigFppfOver B S hS} (σ : T ⟶ U)
     (ψ : (toScheme B S hS).obj T ⟶ Z) (hψ : ψ ≫ φ = (toScheme B S hS).map σ) :
     (toScheme B S hS).map (siteHomOver B S hS U hZ φ σ ψ hψ) = ψ :=
@@ -66,7 +68,7 @@ theorem toScheme_map_siteHomOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
 /-- The morphism of `AlgebraicGeometry.BigFppfOver.siteHomOver` composed with the morphism to the
 given object is the morphism it was built over. -/
 @[simp]
-theorem siteHomOver_comp_siteMapOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
+theorem siteHomOver_comp_siteMapOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (toScheme B S hS).obj U) {T : BigFppfOver B S hS} (σ : T ⟶ U)
     (ψ : (toScheme B S hS).obj T ⟶ Z) (hψ : ψ ≫ φ = (toScheme B S hS).map σ) :
     siteHomOver B S hS U hZ φ σ ψ hψ ≫ siteMapOver B S hS U hZ φ = σ := by
@@ -77,3 +79,4 @@ theorem siteHomOver_comp_siteMapOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
 end BigFppfOver
 
 end AlgebraicGeometry
+end Stacks

@@ -70,14 +70,16 @@ Everything is at an arbitrary `B`-algebra map and an arbitrary simplicial degree
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicTopology
+open _root_.CategoryTheory Opposite _root_.AlgebraicTopology
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section
 
@@ -203,3 +205,4 @@ end
 end CommAlgCat
 
 end
+end Stacks

@@ -95,15 +95,17 @@ contained in the closure of the intersection.
 * [Stacks Project, Tag 06G2](https://stacks.math.columbia.edu/tag/06G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine open charts of a scheme of the site -/
 
@@ -132,7 +134,7 @@ theorem exists_isFiniteTypePoint_of_nonempty (𝒳 : AlgebraicStacks.{u, w} B S 
   obtain ⟨-, ⟨V₀, hV₀, rfl⟩, hmem, -⟩ :=
     ((BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (pointsHomeomorphScheme B S hS U z₀)) isOpen_univ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
     isAffine_affChart U ⟨V₀, hV₀⟩
   obtain ⟨v, -, hvclosed⟩ :=
     Stacks.SerreAffinenessCriterion.exists_isClosed_singleton_mem
@@ -223,3 +225,4 @@ theorem subset_closure_inter_finiteTypePoints (𝒳 : AlgebraicStacks.{u, w} B S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

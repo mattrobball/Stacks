@@ -49,11 +49,12 @@ in the namespace `CategoryTheory`.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
   (hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
     hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
     hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
@@ -74,7 +75,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open scoped Simplicial
@@ -145,10 +146,11 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 section FaceTransport
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : SimplicialObject (AlgebraicSpaces B S hS)} {X : AlgebraicSpaces B S hS}
   (a : U ⟶ (Functor.const _).obj X)
 
@@ -198,7 +200,7 @@ theorem strictComponent_shift_hom_eq_zero (n : SimplexCategory) (j : ℤ)
   have := derivedPullback_commShift (X := spacesEtaleRingedTopos B S hS (U.obj (op n)))
     (Y := (strictSituation U).componentRingedTopos (strictStructureSheaf U) n)
     (strictComponentRingedToposHom U n)
-  have h2 := eq_zero_of_shift_of_forall_eq_zero j hv
+  have h2 := CategoryTheory.eq_zero_of_shift_of_forall_eq_zero j hv
     ((shiftFunctor _ j).map ((strictAugmentationDegreeDerivedIso a n).inv.app K) ≫
       ((derivedPullback (X := spacesEtaleRingedTopos B S hS (U.obj (op n)))
         (Y := (strictSituation U).componentRingedTopos (strictStructureSheaf U) n)
@@ -340,7 +342,7 @@ theorem exists_derivedPullback_strictAugmentation_hom_of_augmentationFaceTranspo
         (strictAugmentationDegreeDerivedIso a ⦋0 + 1⦌).inv.app E) hψ).trans
         (derivedPullback_map_strictTransport_face a 1 ψ ψ₀ hψ₀').symm))
   have hex :=
-    SimplicialSiteSituation.exists_hom_derivedComponentModuleRestriction_zero_eq_of_transport_eq
+    CategoryTheory.SimplicialSiteSituation.exists_hom_derivedComponentModuleRestriction_zero_eq_of_transport_eq
       (isCartesianDerivedModule_strictAugmentation a K)
       (isCartesianDerivedModule_strictAugmentation a E (𝟙 ⦋0⦌))
       (fun i _ g ↦ strictComponent_shift_hom_eq_zero a ⦋i⦌ ((i : ℤ) - 1)
@@ -357,7 +359,7 @@ end FaceTransport
 
 section HomDescent
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   {a : U ⟶ (SimplicialObject.const T.Spaces).obj X}
 
 variable (h : IsHypercoveringAugmentation T.pretopologyBigFppfPretopology U a)
@@ -385,7 +387,7 @@ theorem bijective_derivedPullback_strictAugmentationRingedToposHom_map
     (RingedToposHom.comp (X := ringedTopos U) (Y := strictRingedTopos U)
       (Z := spacesEtaleRingedTopos T.schemeSite S T.scheme_mem X)
       (strictAugmentationRingedToposHom a) (strictRingedToposHom U))
-  exact Functor.bijective_map_of_comp_iso _
+  exact CategoryTheory.Functor.bijective_map_of_comp_iso _
     (derivedPullback (X := ringedTopos U) (Y := strictRingedTopos U) (strictRingedToposHom U)) _
     (derivedPullbackCompIso (strictRingedToposHom U) (strictAugmentationRingedToposHom a) ≪≫
       derivedPullbackIsoOfPullbackModulesIso
@@ -425,7 +427,7 @@ theorem injective_derivedPullback_map_of_negativeExt
         (spacesEtaleRingedToposHom (a.app (op ⦋0⦌)))).map g) := by
   intro γ γ' hγ
   refine (bijective_derivedPullback_strictAugmentationRingedToposHom_map h hK hE).1
-    (SimplicialSiteSituation.degreeZeroFaithful_of_eq_zero (strictSituation U)
+    (CategoryTheory.SimplicialSiteSituation.degreeZeroFaithful_of_eq_zero (strictSituation U)
       (strictStructureSheaf U) _ _
       (fun f hf ↦
         (strictSituation U).eq_zero_of_isCartesian_of_derivedComponentModuleRestriction_map_eq_zero
@@ -574,3 +576,5 @@ theorem negativeExt_eq_zero_and_exact_derivedPullback
 end HomDescent
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

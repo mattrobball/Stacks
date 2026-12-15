@@ -74,15 +74,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
 
@@ -193,7 +195,7 @@ noncomputable def isLimitForkSheafChartDirectImageCanonical
     IsLimit (Fork.ofι
       (chartDirectImageUnitArrow B S hS f ((comparisonFunctor B S hS X).obj U).property G)
       (fork_condition_chartDirectImageCanonical B S hS f G t s)) :=
-  isLimitForkOfMap (𝟭 _) (fork_condition_sheafChartDirectImage B S hS f G t s)
+  CategoryTheory.Limits.isLimitForkOfMap (𝟭 _) (fork_condition_sheafChartDirectImage B S hS f G t s)
     (isLimitForkSheafDirectImage B S hS f G hU hR) (Iso.refl _) (Iso.refl _)
     ((sheafChartDirectImageUnit_eq_chartDirectImageUnitArrow B S hS f G U).symm.trans
       (Category.comp_id _).symm)
@@ -208,3 +210,4 @@ noncomputable def isLimitForkSheafChartDirectImageCanonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,14 +54,14 @@ of [Stacks, Tag 068N] is applied to a statement phrased with explicit regular se
 
 namespace Stacks.CompleteIntersection
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.Tor
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
-open RingTheory.Sequence
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
+open _root_.RingTheory.Sequence
 
 /-- A local homomorphism of local rings induces a local homomorphism between quotients by proper
 ideals that correspond under it. -/
@@ -82,19 +82,19 @@ private theorem isLocalHom_quotientMap {A B : Type*} [CommRing A] [CommRing B]
 
 /-- A ring isomorphism carries a regular sequence to a regular sequence. -/
 private theorem isRegular_map_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
-    (rs : List A) (hr : IsRegular A rs) : IsRegular B (rs.map e) :=
+    (rs : List A) (hr : RingTheory.Sequence.IsRegular A rs) : RingTheory.Sequence.IsRegular B (rs.map e) :=
   (e.toAddEquiv.isRegular_congr (List.forall₂_map_right_iff.mpr
     (List.forall₂_same.mpr fun r _ x => by simp))).mp hr
 
 /-- An ideal spanned by a regular sequence is Koszul-regular: the localization away from `1` is
 the ring itself, and a regular sequence is Koszul-regular by [Stacks, Tag 062F]. -/
 private theorem isKoszulRegular_of_regularSequence {R : Type*} [CommRing R]
-    (I : Ideal R) (rs : List R) (hr : IsRegular R rs)
+    (I : Ideal R) (rs : List R) (hr : RingTheory.Sequence.IsRegular R rs)
     (hI : Ideal.ofList rs = I) : Ideal.IsKoszulRegular I := by
   intro p hp
   let e : R ≃ₐ[R] Localization.Away (1 : R) :=
     IsLocalization.atOne R (Localization.Away (1 : R))
-  have hreg : IsRegular (Localization.Away (1 : R))
+  have hreg : RingTheory.Sequence.IsRegular (Localization.Away (1 : R))
       (rs.map (algebraMap R (Localization.Away (1 : R)))) := by
     have he : ⇑e.toRingEquiv = algebraMap R (Localization.Away (1 : R)) := by
       ext x
@@ -124,7 +124,7 @@ is the ring itself, and a Koszul-regular sequence of elements of the maximal ide
 private theorem exists_regularSequence_of_isKoszulRegular
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (I : Ideal R) (hI : I ≠ ⊤) (hK : Ideal.IsKoszulRegular I) :
-    ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = I := by
+    ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = I := by
   have hIm : I ≤ IsLocalRing.maximalIdeal R := IsLocalRing.le_maximalIdeal hI
   obtain ⟨g, hg, n, f, hf, hspan⟩ := hK (IsLocalRing.closedPoint R) hIm
   have hgu : IsUnit g := IsLocalRing.notMem_maximalIdeal.mp hg
@@ -147,11 +147,11 @@ private theorem exists_regularSequence_of_isKoszulRegular
       (IsLocalRing.map_maximalIdeal_le (algebraMap R (Localization.Away g)))
   have hmem : ∀ i, f i ∈ IsLocalRing.maximalIdeal (Localization.Away g) := fun i =>
     hmapI (hspan ▸ Ideal.subset_span ⟨i, rfl⟩)
-  have hreg : IsRegular (Localization.Away g) (List.ofFn f) :=
+  have hreg : RingTheory.Sequence.IsRegular (Localization.Away g) (List.ofFn f) :=
     ((Koszul.regular_koszulRegular_h1Regular_quasiRegular_tfae
       (M := Localization.Away g) f hmem).2.out 2 1).mp hf
   let rs : List R := (List.ofFn f).map e.symm
-  have hregR : IsRegular R rs := by
+  have hregR : RingTheory.Sequence.IsRegular R rs := by
     exact isRegular_map_ringEquiv e.symm.toRingEquiv _ hreg
   refine ⟨rs, hregR, ?_⟩
   have hspan' : I.map e.toRingHom = Ideal.ofList (List.ofFn f) := by
@@ -176,9 +176,9 @@ public theorem exists_regularSequence_of_map_of_flat_local
     [IsNoetherianRing R] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] [Module.Flat R S]
     (I : Ideal R) (hI : I ≠ ⊤)
-    (hreg : ∃ rs : List S, IsRegular S rs ∧
+    (hreg : ∃ rs : List S, RingTheory.Sequence.IsRegular S rs ∧
       Ideal.ofList rs = I.map (algebraMap R S)) :
-    ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = I := by
+    ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = I := by
   have : Module.FaithfullyFlat R S := Module.FaithfullyFlat.of_flat_of_isLocalHom
   obtain ⟨rs, hrs, hspan⟩ := hreg
   exact exists_regularSequence_of_isKoszulRegular I hI
@@ -212,7 +212,7 @@ private theorem exists_hasProjectiveDimensionLE_of_isPerfectModule {B : Type u} 
     ∃ e : ℕ, HasProjectiveDimensionLE (ModuleCat.of B M) e := by
   obtain ⟨e, F, hFP, hzero⟩ :=
     (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mp hM
-  let Fleft : ObjectProperty.LeftResolution
+  let Fleft : CategoryTheory.ObjectProperty.LeftResolution
       (fun X : ModuleCat.{u} B => Projective X ∧ Module.Finite B X) (ModuleCat.of B M) :=
     let : QuasiIso F.π := F.quasiIso
     { complex := F.complex
@@ -368,8 +368,8 @@ private theorem exists_hasProjectiveDimensionLE_quotient_of_eventualTor
     (ModuleCat.restrictScalars (algebraMap (R ⧸ I) (S ⧸ I.map (algebraMap R S)))).obj
       (ModuleCat.of _ (S ⧸ J))
   let eMlin : (↑M_A) ≃ₗ[R ⧸ I] (↑M0) :=
-    { toFun := id
-      invFun := id
+    { toFun := _root_.id
+      invFun := _root_.id
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl

@@ -327,15 +327,15 @@ variable (R : Type u) [CommRing R] (m n : ℕ) (i : Fin n)
 
 /-- The `i`-th standard affine chart of the coordinate blowup, as an open subscheme of it. -/
 public abbrev coordinateBlowupChart :
-    Spec (.of (coordinateBlowupChartRing R m n i)) ⟶ blowUp (coordinateIdeal R m n) :=
-  blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n) (coordinateIdealSection R m n i)
+    Spec (.of (coordinateBlowupChartRing R m n i)) ⟶ AlgebraicGeometry.blowUp (coordinateIdeal R m n) :=
+  AlgebraicGeometry.blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n) (coordinateIdealSection R m n i)
 
 /-- The structure morphism of the `i`-th standard chart of the coordinate blowup over the ambient
 affine space is `Spec` of the chart's structure map. -/
 public theorem coordinateBlowupChart_comp_blowUpToBase :
-    coordinateBlowupChart R m n i ≫ blowUpToBase (coordinateIdeal R m n) =
+    coordinateBlowupChart R m n i ≫ AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) =
       Spec.map (CommRingCat.ofHom (coordinateBlowupChartStructureMap R m n i)) := by
-  rw [coordinateBlowupChart, blowupChartι_comp_blowUpToBase, IsAffineOpen.fromSpec_top,
+  rw [coordinateBlowupChart, AlgebraicGeometry.blowupChartι_comp_blowUpToBase, IsAffineOpen.fromSpec_top,
     Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
   rfl
 
@@ -343,7 +343,7 @@ public theorem coordinateBlowupChart_comp_blowUpToBase :
 standard chart. -/
 public abbrev coordinateExceptionalChartIdeal :
     (Spec (.of (coordinateBlowupChartRing R m n i))).IdealSheafData :=
-  (exceptionalIdeal (coordinateIdeal R m n)).comap (coordinateBlowupChart R m n i)
+  (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)).comap (coordinateBlowupChart R m n i)
 
 /-- The identification of the coordinate ring with the global sections, read as a bare ring
 homomorphism. -/
@@ -404,10 +404,10 @@ public abbrev coordinateExceptionalChartRing :=
 /-- The `i`-th standard affine chart of the exceptional divisor of the coordinate blowup. -/
 public abbrev coordinateExceptionalChartι :
     Spec (.of (coordinateExceptionalChartRing R m n i)) ⟶
-      exceptionalDivisor (coordinateIdeal R m n) :=
+      AlgebraicGeometry.exceptionalDivisor (coordinateIdeal R m n) :=
   (coordinateExceptionalChartIdeal R m n i).subschemeCover.f
       ⟨⊤, isAffineOpen_top (Spec (.of (coordinateBlowupChartRing R m n i)))⟩ ≫
-    Stacks.IdealSheaf.subschemeRestrict (exceptionalIdeal (coordinateIdeal R m n))
+    Stacks.IdealSheaf.subschemeRestrict (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n))
       (coordinateBlowupChart R m n i)
 
 /-- The structure map of the `i`-th standard chart of the exceptional divisor over the base
@@ -423,19 +423,19 @@ public def coordinateExceptionalChartStructureMap :
 ring is `Spec` of `Stacks.MoreMorphisms.coordinateExceptionalChartStructureMap`. -/
 public theorem coordinateExceptionalChartι_comp :
     coordinateExceptionalChartι R m n i ≫
-        (exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
-        blowUpToBase (coordinateIdeal R m n) ≫
+        (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
+        AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
         Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R)) =
       Spec.map (CommRingCat.ofHom (coordinateExceptionalChartStructureMap R m n i)) := by
-  have hφ : coordinateBlowupChart R m n i ≫ (blowUpToBase (coordinateIdeal R m n) ≫
+  have hφ : coordinateBlowupChart R m n i ≫ (AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
         Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) =
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R) ≫
         CommRingCat.ofHom (coordinateBlowupChartStructureMap R m n i)) := by
     rw [← Category.assoc, coordinateBlowupChart_comp_blowUpToBase, ← Spec.map_comp]
   refine (Category.assoc _ _ _).trans
     ((Stacks.IdealSheaf.subschemeRestrict_chart_comp
-      (exceptionalIdeal (coordinateIdeal R m n)) (coordinateBlowupChart R m n i)
-      (blowUpToBase (coordinateIdeal R m n) ≫
+      (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)) (coordinateBlowupChart R m n i)
+      (AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
         Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R)))
       (Stacks.IdealSheaf.fromSpec_top_comp_spec _ _ hφ)).trans ?_)
   exact (Spec.map_comp _ _).symm.trans
@@ -510,8 +510,8 @@ public theorem coordinateExceptionalChartStructureMap_smooth :
 /-- **The `i`-th standard chart of the exceptional divisor is smooth over the base ring.** -/
 public theorem coordinateExceptionalChart_smooth :
     Smooth (coordinateExceptionalChartι R m n i ≫
-      (exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
-      blowUpToBase (coordinateIdeal R m n) ≫
+      (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
+      AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) :=
   Eq.mpr (congrArg (fun t ↦ Smooth t) (coordinateExceptionalChartι_comp R m n i))
     (smooth_specMap _ (coordinateExceptionalChartStructureMap_smooth R m n i))
@@ -523,10 +523,10 @@ public instance isOpenImmersion_coordinateExceptionalChartι :
 
 /-- The standard charts of the exceptional divisor of the coordinate blowup cover it. -/
 public theorem exists_mem_range_coordinateExceptionalChart
-    (z : exceptionalDivisor (coordinateIdeal R m n)) :
+    (z : AlgebraicGeometry.exceptionalDivisor (coordinateIdeal R m n)) :
     ∃ (i : Fin n) (q : _), coordinateExceptionalChartι R m n i q = z :=
   Stacks.IdealSheaf.exists_mem_range_subschemeRestrict_chart
-    (exceptionalIdeal (coordinateIdeal R m n)) _ (fun i ↦ coordinateBlowupChart R m n i)
+    (AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)) _ (fun i ↦ coordinateBlowupChart R m n i)
     (exists_mem_range_coordinateBlowupChart R m n) z
 
 /-- The exceptional divisor of the blowup of affine `(m + n)`-space along the coordinate affine
@@ -534,8 +534,8 @@ public theorem exists_mem_range_coordinateExceptionalChart
 on `n` is needed: for `n = 0` the ideal sheaf of the centre is zero and the blowup, hence also
 its exceptional divisor, is empty. -/
 public theorem exceptionalDivisor_smooth_of_pos :
-    Smooth ((exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
-      blowUpToBase (coordinateIdeal R m n) ≫
+    Smooth ((AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
+      AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) := by
   have _ := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth) (Q := RingHom.Smooth)
   refine IsZariskiLocalAtSource.of_openCover (P := @Smooth)
@@ -551,8 +551,8 @@ The hypothesis `0 < n` is the one the source carries and is not used; see
 `Stacks.MoreMorphisms.exceptionalDivisor_smooth_of_pos` for the same theorem without it. -/
 @[stacks 0H1H "smoothness of the exceptional divisor"]
 public theorem exceptionalDivisor_smooth (_hn : 0 < n) :
-    Smooth ((exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
-      blowUpToBase (coordinateIdeal R m n) ≫
+    Smooth ((AlgebraicGeometry.exceptionalIdeal (coordinateIdeal R m n)).subschemeι ≫
+      AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) :=
   exceptionalDivisor_smooth_of_pos R m n
 

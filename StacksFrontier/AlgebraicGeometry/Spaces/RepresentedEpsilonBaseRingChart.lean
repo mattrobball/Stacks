@@ -33,14 +33,16 @@ Zariski opens `Z ⊆ f_0^{-1}W`, against the unit of `f⁻¹ ⊣ f_*` on the cha
   and étale halves of the comparison.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonCharts
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonChartsBaseChange
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -57,21 +59,21 @@ theorem unit_comp_map_homEquiv_mate_inv {L₀ : 𝒴₀ ⥤ 𝒳₀} {R₀ : �
     (a₀ : L₀ ⊣ R₀) (ax : Lx ⊣ Rx) (ay : Ly ⊣ Ry) (af : Lf ⊣ Rf) (e : Rx ⋙ R₀ ≅ Rf ⋙ Ry)
     (O₀ : 𝒴₀) (O : 𝒴) (σ : Ly.obj O₀ ⟶ O) :
     a₀.unit.app O₀ ≫ R₀.map (ax.homEquiv _ _
-        ((leftAdjointUniq ((ay.comp af).ofNatIsoRight e.symm) (a₀.comp ax)).inv.app O₀ ≫
+        ((Adjunction.leftAdjointUniq ((ay.comp af).ofNatIsoRight e.symm) (a₀.comp ax)).inv.app O₀ ≫
           Lf.map σ)) ≫ e.hom.app (Lf.obj O) =
       ay.homEquiv _ _ σ ≫ Ry.map (af.unit.app O) := by
-  have hm := homEquiv_leftAdjointUniq_hom_app ((ay.comp af).ofNatIsoRight e.symm)
+  have hm := Adjunction.homEquiv_leftAdjointUniq_hom_app ((ay.comp af).ofNatIsoRight e.symm)
     (a₀.comp ax) O₀
-  set m := leftAdjointUniq ((ay.comp af).ofNatIsoRight e.symm) (a₀.comp ax)
+  set m := Adjunction.leftAdjointUniq ((ay.comp af).ofNatIsoRight e.symm) (a₀.comp ax)
   have h1 : a₀.unit.app O₀ ≫ R₀.map (ax.homEquiv _ _ (m.inv.app O₀ ≫ Lf.map σ)) =
       (a₀.comp ax).homEquiv _ _ (m.inv.app O₀ ≫ Lf.map σ) := by
-    rw [comp_homEquiv, Equiv.trans_apply, a₀.homEquiv_unit]
+    rw [Adjunction.comp_homEquiv, Equiv.trans_apply, a₀.homEquiv_unit]
   have h2 : (a₀.comp ax).homEquiv _ _ (m.inv.app O₀ ≫ Lf.map σ) =
       ((ay.comp af).ofNatIsoRight e.symm).homEquiv _ _ (Lf.map σ) := by
     rw [(a₀.comp ax).homEquiv_unit, ← hm,
       ← Adjunction.homEquiv_naturality_right, Iso.hom_inv_id_app_assoc]
-  rw [← Category.assoc, h1, h2, homEquiv_ofNatIsoRight_apply, Category.assoc, Iso.symm_hom,
-    Iso.inv_hom_id_app, Category.comp_id, comp_homEquiv, Equiv.trans_apply,
+  rw [← Category.assoc, h1, h2, Adjunction.homEquiv_ofNatIsoRight_apply, Category.assoc, Iso.symm_hom,
+    Iso.inv_hom_id_app, Category.comp_id, Adjunction.comp_homEquiv, Equiv.trans_apply,
     af.homEquiv_unit]
   exact (congrArg (ay.homEquiv _ _) (af.unit_naturality σ)).trans
     (ay.homEquiv_naturality_right _ _)
@@ -79,12 +81,13 @@ theorem unit_comp_map_homEquiv_mate_inv {L₀ : 𝒴₀ ⥤ 𝒳₀} {R₀ : �
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u₀
 
 section ChartCorrespondence
 
-variable (B : BigFppfSite.{u₀}) (S : Scheme.{u₀}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u₀}) (S : AlgebraicGeometry.Scheme.{u₀}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The chart correspondence read through the chart comparison.**  For a representable
@@ -202,7 +205,7 @@ end ChartCorrespondence
 
 /-- The restriction maps of the restriction of a sheaf of commutative rings along a continuous
 functor, on elements, are those of the sheaf of sets underlying the sheaf. -/
-theorem _root_.CategoryTheory.Functor.sheafPushforwardContinuous_obj_map_apply
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuous_obj_map_apply
     {C D : Type*} [Category C] [Category D] {J : GrothendieckTopology C}
     {K : GrothendieckTopology D} (G : C ⥤ D) [G.IsContinuous J K]
     [K.HasSheafCompose (forget CommRingCat.{u₀})] (F : Sheaf K CommRingCat.{u₀}) {A A' : Cᵒᵖ}
@@ -213,7 +216,7 @@ theorem _root_.CategoryTheory.Functor.sheafPushforwardContinuous_obj_map_apply
 
 /-- The action of a natural isomorphism on pushforward functors of sheaves of sets, on
 sections. -/
-theorem _root_.CategoryTheory.Functor.sheafPushforwardContinuousIso_hom_app_hom_app_apply
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuousIso_hom_app_hom_app_apply
     {C D : Type*} [Category C] [Category D] {F F' : C ⥤ D} (e : F ≅ F')
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) [F.IsContinuous J K]
     [F'.IsContinuous J K] (G : Sheaf K (Type u₀)) (A : Cᵒᵖ) (z : G.obj.obj (F.op.obj A)) :
@@ -236,22 +239,22 @@ theorem map_op_comp_hom_app_map_inv_app_op {C D : Type*} [Category C] [Category 
 
 /-- The canonical map `𝒪_Y(V) ⟶ (f⁻¹𝒪_Y)(U)` of an inclusion `U ⊆ f⁻¹V` of Zariski opens is the
 unit of `f⁻¹ ⊣ f_*` on underlying sheaves of sets over `V`, followed by restriction. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.inverseImageSections_hom_apply {X' Y' : Scheme.{u₀}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSections_hom_apply {X' Y' : AlgebraicGeometry.Scheme.{u₀}}
     (f : X' ⟶ Y') {U' : X'.Opens} {V' : Y'.Opens} (e : U' ≤ f ⁻¹ᵁ V') (t : Γ(Y', V')) :
     (Scheme.Hom.inverseImageSections f e).hom t =
       (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map (homOfLE e).op
-        ((f.zariskiRingedToposHom.toToposHom.adj.unit.app
-          (Y'.zariskiRingedTopos.forgetRing.obj Y'.zariskiRingedTopos.O)).hom.app (op V') t) :=
+        (((AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom.adj.unit.app
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos Y').forgetRing.obj (AlgebraicGeometry.Scheme.zariskiRingedTopos Y').O)).hom.app (op V') t) :=
   congrArg (fun y ↦ (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map (homOfLE e).op y)
     (congrArg (fun m ↦ m.hom.app (op V') t)
       (Stacks.Sheaves.ToposPushforward.forgetRing_map_commRingImageAdjunction_unit_app
-        Y'.zariskiRingedTopos f.zariskiRingedToposHom.toToposHom))
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos Y') (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom))
 
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u v₁' u₁' v₂' u₂' v₃' u₃' v₄' u₄' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 section General
@@ -269,7 +272,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp Morph
 
 /-- On underlying sheaves of sets the inverse of the ring-level mate is the inverse of the
 mate. -/
-theorem _root_.AlgebraicGeometry.RingedToposHom.forgetRing_map_inverseImageCommRingMate_inv
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_inverseImageCommRingMate_inv
     (f g : AlgebraicGeometry.RingedToposHom A' B')
     (e : f.toToposHom.pushforward ≅ g.toToposHom.pushforward) :
     A'.forgetRing.map ((AlgebraicGeometry.RingedToposHom.inverseImageCommRingMate f g e).inv.app
@@ -282,7 +285,7 @@ a square `f₀ ∘ εX`, `εY ∘ f` of morphisms of ringed topoi and an isomorp
 images of the two composites, the composite of the comparison of iterated inverse images, the
 inverse of the ring-level mate of `e`, the inverse comparison and `f⁻¹σ` is, after forgetting the
 ring operations, the inverse of the mate of `e` followed by `f⁻¹` of `σ`. -/
-theorem _root_.AlgebraicGeometry.RingedToposHom.forgetRing_map_inverseImageCommRingComp_mate_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_inverseImageCommRingComp_mate_comp
     (F₀ : AlgebraicGeometry.RingedToposHom B' C') (εX : AlgebraicGeometry.RingedToposHom A' B')
     (εY : AlgebraicGeometry.RingedToposHom D' C') (f : AlgebraicGeometry.RingedToposHom A' D')
     (e : (F₀.comp εX).toToposHom.pushforward ≅ (εY.comp f).toToposHom.pushforward)
@@ -314,8 +317,8 @@ theorem forgetRing_map_representedEpsilonBaseRingMap :
             (representedZariskiEpsilonCompLeft B S hS φ)
             (representedZariskiEpsilonCompRight B S hS φ)
             (representedEpsilonPushforwardIso B S hS φ)).inv.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O) ≫
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O) ≫
         (smallEtaleRingedToposHom B S hS
             (representedSpaceMap B S hS φ)).toToposHom.inverseImage.map
           ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.map
@@ -335,15 +338,15 @@ of the inverse mate of the square of Stacks 08GH followed by `f⁻¹` of the str
 `ε_Y` in inverse-image form: the comparisons of iterated inverse images and the comparison of
 the inverse image with restriction are identities on underlying sheaves of sets. -/
 theorem forgetRing_map_representedEpsilonBaseRingAdjunct :
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
         (representedEpsilonBaseRingAdjunct B S hS φ) =
       (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom.adj.homEquiv _ _
         ((AlgebraicGeometry.RingedToposHom.inverseImageMate
             (representedZariskiEpsilonCompLeft B S hS φ)
             (representedZariskiEpsilonCompRight B S hS φ)
             (representedEpsilonPushforwardIso B S hS φ)).inv.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O) ≫
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O) ≫
         (smallEtaleRingedToposHom B S hS
             (representedSpaceMap B S hS φ)).toToposHom.inverseImage.map
           ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.map
@@ -351,11 +354,11 @@ theorem forgetRing_map_representedEpsilonBaseRingAdjunct :
   have h1 := forget_map_commRingImageAdjunction_homEquiv
       (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom _ _
       (representedEpsilonBaseRingMap B S hS φ)
-  have h2 := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map_comp
+  have h2 := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map_comp
     ((commRingImageAdjunction
         (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).homEquiv
       _ _ (representedEpsilonBaseRingMap B S hS φ))
-    (@restrictionCommRingIso _ _ _ _ ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+    (@restrictionCommRingIso _ _ _ _ (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J _
       (representedEpsilonFunctor B S hS U) (isContinuous_representedEpsilonFunctor B S hS U)
       ((inverseImageCommRingFunctor
@@ -376,10 +379,10 @@ Stacks 08GH.**  On underlying sheaves of sets on the Zariski site of `Y₀`, the
 `ε_{Y,*}` of the unit `𝒪_Y ⟶ f_*f⁻¹𝒪_Y`. -/
 theorem representedEpsilonBaseRingAdjunct_unit :
     (representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-        (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O) ≫
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O) ≫
       (representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ)) ≫
       (representedEpsilonPushforwardIso B S hS φ).hom.app
         ((smallEtaleRingedToposHom B S hS
@@ -394,8 +397,8 @@ theorem representedEpsilonBaseRingAdjunct_unit :
             ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
               (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)) :=
   (congrArg (fun k ↦ (representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-        (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O) ≫
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O) ≫
       (representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map k ≫
       (representedEpsilonPushforwardIso B S hS φ).hom.app
         ((smallEtaleRingedToposHom B S hS
@@ -409,8 +412,8 @@ theorem representedEpsilonBaseRingAdjunct_unit :
       (representedToSchemeZariskiRingedToposHom B S hS V).toToposHom.adj
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom.adj
       (representedEpsilonPushforwardIso B S hS φ)
-      (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
+      ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)
       ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)
       ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.map
@@ -427,20 +430,20 @@ theorem representedEpsilonBaseRingAdjunct_unit :
 /-- `AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct_unit` on sections over a Zariski
 open `W` of `Y₀`. -/
 theorem representedEpsilonBaseRingAdjunct_unit_app
-    (W : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
-    (t : ToType ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj W)) :
+    (W : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
+    (t : ToType (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).obj.obj W)) :
     ((representedEpsilonPushforwardIso B S hS φ).hom.app
         ((smallEtaleRingedToposHom B S hS
             (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
           ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
             (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O))).hom.app W
       (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W t)) =
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W t)) =
       ((representedToSchemeZariskiRingedToposHom B S hS V).toToposHom.pushforward.map
           ((smallEtaleRingedToposHom B S hS
               (representedSpaceMap B S hS φ)).toToposHom.adj.unit.app
@@ -456,19 +459,19 @@ theorem representedEpsilonPushforwardIso_hom_app_eq
     (P : Sheaf (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J (Type u)) :
     (representedEpsilonPushforwardIso B S hS φ).hom.app P =
       (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app P ≫
         (representedZariskiEpsilonCompRightIso B S hS φ).inv.app P := by
   have h1 := congrArg (fun m ↦ NatTrans.app m P)
     (Iso.trans_hom (representedZariskiEpsilonCompLeftIso B S hS φ)
       (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J ≪≫
         (representedZariskiEpsilonCompRightIso B S hS φ).symm))
   have h2 := congrArg (fun m ↦ NatTrans.app m P)
     (Iso.trans_hom
       (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J)
         (representedZariskiEpsilonCompRightIso B S hS φ).symm)
   exact h1.trans ((Category.id_comp _).trans h2)
@@ -480,7 +483,7 @@ theorem representedEpsilonPushforwardIso_hom_app_comp_compRightIso_hom_app
     (representedEpsilonPushforwardIso B S hS φ).hom.app P ≫
         (representedZariskiEpsilonCompRightIso B S hS φ).hom.app P =
       (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app P := by
   refine (congrArg (· ≫ (representedZariskiEpsilonCompRightIso B S hS φ).hom.app P)
     (representedEpsilonPushforwardIso_hom_app_eq B S hS φ P)).trans ?_
@@ -492,7 +495,7 @@ theorem representedEpsilonPushforwardIso_hom_app_comp_compRightIso_hom_app
 of `Y₀` is the chart comparison over the étale chart of `Y` cut out by `W`, for every sheaf. -/
 theorem representedZariskiEpsilonCompRightIso_hom_app_app
     (P : Sheaf (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J (Type u))
-    (Oop : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
+    (Oop : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
     (x : ((representedZariskiEpsilonCompRight B S hS φ).toToposHom.pushforward.obj P).obj.obj
       Oop) :
     (((representedZariskiEpsilonCompRightIso B S hS φ).hom.app P).hom.app Oop) x =
@@ -505,7 +508,7 @@ theorem representedZariskiEpsilonCompRightIso_hom_app_app
 comparison, on sections over a Zariski open `W` of `Y₀`: restriction along the square of sites. -/
 theorem representedZariskiEpsilonCompRightIso_hom_app_pushforwardIso_hom_app_apply
     (P : Sheaf (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J (Type u))
-    (W : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
+    (W : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
     (x : ((representedZariskiEpsilonCompLeft B S hS φ).toToposHom.pushforward.obj P).obj.obj W) :
     ((representedZariskiEpsilonCompRightIso B S hS φ).hom.app P).hom.app W
         (((representedEpsilonPushforwardIso B S hS φ).hom.app P).hom.app W x) =
@@ -517,20 +520,20 @@ theorem representedZariskiEpsilonCompRightIso_hom_app_pushforwardIso_hom_app_app
 Zariski open `W` of `Y₀`, the section `f_{0,*}ψ(u₀(t))` read over the base-changed chart through
 the square of sites is the chart comparison of the étale unit of `ε_Y^♯(t)`. -/
 theorem representedEpsilonSiteSquare_baseRingAdjunct_unit
-    (W : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
-    (t : ToType ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj W)) :
+    (W : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
+    (t : ToType (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).obj.obj W)) :
     ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.map
         ((representedEpsilonSiteSquare B S hS φ).inv.app W.unop).op
       (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W t)) =
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W t)) =
       ((chartComparison B S hS (representedSpaceMap B S hS φ)
           (relativelyRepresentable_yoneda_map B S hS φ)).hom.app ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
@@ -556,11 +559,11 @@ theorem representedEpsilonSiteSquare_baseRingAdjunct_unit
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)) W
       (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W t))
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W t))
   exact h5.symm.trans h4
 
 variable {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
@@ -609,8 +612,8 @@ theorem representedEpsilonBaseRingAdjunct_app_inverseImageSections_eq_map
         (((representedEpsilonBaseRingAdjunct B S hS φ).hom.app
             (op ((BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W))).hom
             (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-              (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-                ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app
+              ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+                (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app
               (op W) t)) := by
   have s1 :=
         congrArg ((representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom
@@ -619,16 +622,16 @@ theorem representedEpsilonBaseRingAdjunct_app_inverseImageSections_eq_map
         (NatTrans.naturality_apply (representedEpsilonBaseRingAdjunct B S hS φ).hom
           (homOfLE hZW).op
           (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-              (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-                ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app (op W) t))
+              ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+                (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app (op W) t))
   exact s1.trans s2
 
 /-- `AlgebraicGeometry.Space.chartComparison_inverseImage_unit` for the represented morphism at
 the étale chart of `Y` cut out by a Zariski open of `Y₀`, at the structure map of `ε_Y`. -/
 theorem representedChartComparison_inverseImage_unit
-    (W : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
-    (t : ToType ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj W)) :
+    (W : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
+    (t : ToType (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).obj.obj W)) :
     ((chartComparison B S hS (representedSpaceMap B S hS φ)
           (relativelyRepresentable_yoneda_map B S hS φ)).hom.app ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
@@ -656,20 +659,20 @@ theorem representedChartComparison_inverseImage_unit
 /-- The étale half of step M3 over a Zariski open of `Y₀` given as an object of the Zariski
 site. -/
 theorem representedEpsilonSiteSquare_inv_baseRingAdjunct_unit_app
-    (W' : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
-    (t : ToType ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj W')) :
+    (W' : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
+    (t : ToType (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).obj.obj W')) :
     ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.map
         ((representedEpsilonSiteSquare B S hS φ).inv.app W'.unop).op
         (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W'
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-              (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-                ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W' t)) =
+              ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+                (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W' t)) =
       (inverseImageUnitFMap B S hS (representedSpaceMap B S hS φ)).app
         (chartDiagramOfIndex B S hS (representedSpaceMap B S hS φ)
           ((representedEpsilonFunctor B S hS V).obj W'.unop)
@@ -692,18 +695,18 @@ theorem representedEpsilonBaseRingAdjunct_unit_map_eq {A : SmallEtale B S hS (yo
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.map g.op
         (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app (op W)
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-              (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-                ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app (op W) t)) =
+              ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+                (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app (op W) t)) =
       ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).forgetRing.obj
           (inverseImageStructureSheaf B S hS (representedSpaceMap B S hS φ))).obj.map g.op
         (((representedEpsilonBaseRingAdjunct B S hS φ).hom.app
             (op ((BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W))).hom
             (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-              (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-                ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app (op W) t)) :=
+              ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+                (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app (op W) t)) :=
   rfl
 
 /-- The restriction maps of the inverse image of the sheaf of sets underlying `𝒪_Y` are those of
@@ -732,11 +735,11 @@ theorem representedEpsilonBaseRingAdjunct_app_inverseImageSections_eq_map'
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.map
         ((representedEpsilonFunctor B S hS U).map (homOfLE hZW)).op
         (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app (op W)
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app (op W) t)) :=
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app (op W) t)) :=
   (representedEpsilonBaseRingAdjunct_app_inverseImageSections_eq_map B S hS φ hZW t).trans
     (representedEpsilonBaseRingAdjunct_unit_map_eq B S hS φ
       ((representedEpsilonFunctor B S hS U).map (homOfLE hZW)) t).symm
@@ -744,21 +747,21 @@ theorem representedEpsilonBaseRingAdjunct_app_inverseImageSections_eq_map'
 /-- The étale half of step M3, restricted along a morphism of étale charts into the chart of
 `f_0^{-1}W'`. -/
 theorem representedEpsilonBaseRingAdjunct_unit_map_eq_fMap
-    (W' : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
+    (W' : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
     {A : SmallEtale B S hS (yoneda.obj U)}
     (g : A ⟶ (representedEpsilonCharts B S hS φ).obj W'.unop)
-    (t : ToType ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj W')) :
+    (t : ToType (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O).obj.obj W')) :
     ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.map g.op
         (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W'
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W' t)) =
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W' t)) =
       ((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
@@ -778,11 +781,11 @@ theorem representedEpsilonBaseRingAdjunct_unit_map_eq_fMap
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj
     (representedEpsilonSiteSquare B S hS φ) W'.unop g
     (((representedZariskiSchemeHom B S hS φ).toToposHom.pushforward.map
-        (((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.forgetRing.map
+        ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).forgetRing.map
           (representedEpsilonBaseRingAdjunct B S hS φ))).hom.app W'
         (((representedZariskiSchemeHom B S hS φ).toToposHom.adj.unit.app
-          (((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).hom.app W' t))).symm.trans
+          ((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).hom.app W' t))).symm.trans
     (congrArg (((smallEtaleRingedToposHom B S hS
           (representedSpaceMap B S hS φ)).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).forgetRing.obj
@@ -827,3 +830,5 @@ theorem representedEpsilonBaseRingAdjunct_app_inverseImageSections
           (representedToSchemeZariskiRingedToposHom B S hS V)).hom.app (op W) t)).symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

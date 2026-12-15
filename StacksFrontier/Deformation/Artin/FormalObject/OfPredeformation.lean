@@ -44,11 +44,12 @@ complete local bases is `Spec A' ⟶ Spec A`.
 * [Stacks Project, Tag 0DQV](https://stacks.math.columbia.edu/tag/0DQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -56,8 +57,8 @@ universe u v w
 
 section Ext
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- Formal objects over the site agreeing on base, levels and transitions are equal, the
 transitions being compared through the identifications of the levels. -/
@@ -88,14 +89,14 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {S : Scheme.{u}}
 infinitesimal thickening, is the point `Spec k ⟶ Spec Λ ⟶ S` up to the spectrum of the chosen
 identification of the residue field with `k`. -/
 theorem completeLocalAlg_residuePoint_eq (A : CompleteLocalAlgCat.{u, u, u} Λ k) :
-    adicThickeningι A (maximalIdeal A) 0 ≫
+    AlgebraicGeometry.adicThickeningι A (maximalIdeal A) 0 ≫
         Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ =
       Spec.map (((Ideal.quotientEquivAlgOfEq Λ (pow_one (maximalIdeal A))).trans
           A.residueEquiv).toRingEquiv.toCommRingCatIso.inv) ≫
         Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ := by
   let e₀ : (A ⧸ maximalIdeal A ^ (0 + 1)) ≃ₐ[Λ] k :=
     (Ideal.quotientEquivAlgOfEq Λ (pow_one (maximalIdeal A))).trans A.residueEquiv
-  rw [adicThickeningι, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+  rw [AlgebraicGeometry.adicThickeningι, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
   congr 2
   apply CommRingCat.hom_ext
   ext a
@@ -146,16 +147,16 @@ end FormalBase
 
 section Bridge
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (x₀ : F) (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
   (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
     QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- An object of the big fppf site over `S` is determined by the object of `Over S` it gives. -/
-theorem bigFppfOver_eq_of_post_obj_eq {U V : BigFppfOver B S hS}
+theorem bigFppfOver_eq_of_post_obj_eq {U V : AlgebraicGeometry.BigFppfOver B S hS}
     (h : (Over.post B.inclusion).obj U = (Over.post B.inclusion).obj V) : U = V := by
   rcases U with ⟨U, ⟨⟨⟩⟩, f⟩
   rcases V with ⟨V, ⟨⟨⟩⟩, g⟩
@@ -170,11 +171,11 @@ theorem bigFppfOver_eq_of_post_obj_eq {U V : BigFppfOver B S hS}
 /-- The morphism of schemes underlying a morphism of the site conjugated by comparison
 isomorphisms of equalities of objects is the underlying morphism conjugated by the comparison
 isomorphisms of the underlying schemes. -/
-theorem bigFppfOver_left_hom_eqToHom {U V T₁ T₂ : BigFppfOver B S hS} (m : U ⟶ V)
+theorem bigFppfOver_left_hom_eqToHom {U V T₁ T₂ : AlgebraicGeometry.BigFppfOver B S hS} (m : U ⟶ V)
     (h₁ : T₁ = U) (h₂ : V = T₂) :
     (eqToHom h₁ ≫ m ≫ eqToHom h₂).left.hom =
-      eqToHom (congrArg (fun W : BigFppfOver B S hS => W.left.obj) h₁) ≫ m.left.hom ≫
-        eqToHom (congrArg (fun W : BigFppfOver B S hS => W.left.obj) h₂) := by
+      eqToHom (congrArg (fun W : AlgebraicGeometry.BigFppfOver B S hS => W.left.obj) h₁) ≫ m.left.hom ≫
+        eqToHom (congrArg (fun W : AlgebraicGeometry.BigFppfOver B S hS => W.left.obj) h₂) := by
   subst h₁ h₂
   simp
 
@@ -205,9 +206,9 @@ theorem predeformation_formalObject_level_over
       Over.mk ((completeLocalAlgFormalBase iΛ hfinite ξ.base).truncationToS n) := by
   refine (predeformation_point_over B S hS iΛ p x₀ hx₀ (ξ.level_eq n)).trans ?_
   congr 1
-  change _ = adicThickeningι ξ.base (maximalIdeal ξ.base) n ≫
+  change _ = AlgebraicGeometry.adicThickeningι ξ.base (maximalIdeal ξ.base) n ≫
     Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base)) ≫ iΛ
-  rw [adicThickeningι, ← Category.assoc, ← Spec.map_comp]
+  rw [AlgebraicGeometry.adicThickeningι, ← Category.assoc, ← Spec.map_comp]
   rfl
 
 /-- Each infinitesimal thickening of the base of a formal object of the predeformation category
@@ -372,8 +373,8 @@ theorem FormalObject.ofPredeformationMap_isBaseMap
       ((AdicTruncation.functor n).map f.base) (f.app_lift n) (ha ξ n) (ha ξ' n)
     have hsq : Spec.map (CommRingCat.ofHom
           ((AdicTruncation.functor n).map f.base).hom.toRingHom) ≫
-        adicThickeningι ξ.base (maximalIdeal ξ.base) n =
-        adicThickeningι ξ'.base (maximalIdeal ξ'.base) n ≫
+        AlgebraicGeometry.adicThickeningι ξ.base (maximalIdeal ξ.base) n =
+        AlgebraicGeometry.adicThickeningι ξ'.base (maximalIdeal ξ'.base) n ≫
           Spec.map (CommRingCat.ofHom f.base.hom.toRingHom) := by
       have e₁ := Spec.map_comp
         (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal ξ.base ^ (n + 1))) :
@@ -381,14 +382,15 @@ theorem FormalObject.ofPredeformationMap_isBaseMap
         (CommRingCat.ofHom ((AdicTruncation.functor n).map f.base).hom.toRingHom)
       have e₂ := Spec.map_comp (CommRingCat.ofHom f.base.hom.toRingHom)
         (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal ξ'.base ^ (n + 1))))
-      rw [adicThickeningι, adicThickeningι]
+      rw [AlgebraicGeometry.adicThickeningι, AlgebraicGeometry.adicThickeningι]
       refine e₁.symm.trans (Eq.trans ?_ e₂)
       congr 1
     rw [bigFppfOver_left_hom_eqToHom]
-    exact (congrArg (· ≫ adicThickeningι ξ.base (maximalIdeal ξ.base) n) ht).trans hsq
+    exact (congrArg (· ≫ AlgebraicGeometry.adicThickeningι ξ.base (maximalIdeal ξ.base) n) ht).trans hsq
 
 end Bridge
 
 end Deformation.Artin
 
 end
+end Stacks

@@ -97,8 +97,8 @@ variable {X X' X'' : Scheme.{u}}
 ideal sheaf is of finite type, by [Stacks, Tag 01TV]: the kernel of the inclusion of the closed
 subscheme is the ideal sheaf itself. -/
 private theorem finitePresentation_subschemeι_iff (I : X.IdealSheafData) :
-    FinitePresentation I.subschemeι ↔ I.IsFiniteType := by
-  rw [finitePresentation_iff_fg_ker, Scheme.IdealSheafData.ker_subschemeι]
+    AlgebraicGeometry.FinitePresentation I.subschemeι ↔ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) := by
+  rw [AlgebraicGeometry.finitePresentation_iff_fg_ker, Scheme.IdealSheafData.ker_subschemeι]
   exact Iff.rfl
 
 /-- Transporting a centre across an isomorphism transports its blowup: if the inverse image of
@@ -143,10 +143,10 @@ quasi-compact quasi-separated base schemes, because it is applied to bases produ
 proofs that use it. -/
 def SecondCentreFactorization : Prop :=
   ∀ {Y : Scheme.{u}} [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (I : Y.IdealSheafData), FinitePresentation I.subschemeι →
-    ∀ Z' : (AlgebraicGeometry.blowUp I).IdealSheafData, FinitePresentation Z'.subschemeι →
+    (I : Y.IdealSheafData), AlgebraicGeometry.FinitePresentation I.subschemeι →
+    ∀ Z' : (AlgebraicGeometry.blowUp I).IdealSheafData, AlgebraicGeometry.FinitePresentation Z'.subschemeι →
       ∃ (d : ℕ) (J : Y.IdealSheafData), 0 < d ∧
-        Scheme.IdealSheafData.IsFiniteType J ∧ J ≤ I ^ d ∧
+        AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J ∧ J ≤ I ^ d ∧
         (∀ x : Y, x ∉ I.supportSet ∪
             (AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet →
           AlgebraicGeometry.IdealSheafData.stalk J x =
@@ -180,10 +180,10 @@ theorem notMem_supportSet_of_secondCentreFactorization {Y : Scheme.{u}} (I : Y.I
 argument supplied by `Stacks.Blowup.exists_secondCentre`. -/
 theorem IsAdmissibleBlowup.comp_of_secondCentreIdeal [CompactSpace X] [QuasiSeparatedSpace X]
     (U : X.Opens) (b : X' ⟶ X) (b' : X'' ⟶ X')
-    (secondCentreIdeal : ∀ I : X.IdealSheafData, FinitePresentation I.subschemeι →
+    (secondCentreIdeal : ∀ I : X.IdealSheafData, AlgebraicGeometry.FinitePresentation I.subschemeι →
       ∀ Z' : (AlgebraicGeometry.blowUp I).IdealSheafData,
-        FinitePresentation Z'.subschemeι →
-          ∃ (d : ℕ) (J : X.IdealSheafData), J.IsFiniteType ∧
+        AlgebraicGeometry.FinitePresentation Z'.subschemeι →
+          ∃ (d : ℕ) (J : X.IdealSheafData), (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧
             (∀ x : X, x ∉ I.supportSet ∪
                 (AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet →
               x ∉ J.supportSet) ∧
@@ -198,16 +198,16 @@ theorem IsAdmissibleBlowup.comp_of_secondCentreIdeal [CompactSpace X] [QuasiSepa
       ∃ Z' : (AlgebraicGeometry.blowUp I).IdealSheafData, Z' = K.comap e.inv := ⟨_, rfl⟩
   -- The transported centre is still of finite presentation, because finite type of an ideal
   -- sheaf is preserved by inverse images.
-  have hZ'fp : FinitePresentation Z'.subschemeι := by
+  have hZ'fp : AlgebraicGeometry.FinitePresentation Z'.subschemeι := by
     rw [finitePresentation_subschemeι_iff, hZ'def]
     exact ((finitePresentation_subschemeι_iff K).1 hK).comap e.inv
   obtain ⟨d, J, hJ, -, hcomap⟩ := secondCentreIdeal I hI Z' hZ'fp
   -- The product centre is of finite presentation, with support `Supp I ∪ b(Supp Z')`; the
   -- factorization of the inverse image of `J` already forces that support identity.
-  have hL : FinitePresentation (I * J).subschemeι := finitePresentation_mul_subschemeι I J hI hJ
+  have hL : AlgebraicGeometry.FinitePresentation (I * J).subschemeι := AlgebraicGeometry.finitePresentation_mul_subschemeι I J hI hJ
   have hSupport : (I * J).supportSet =
       I.supportSet ∪ (AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet :=
-    supportSet_mul_eq_union_image I Z' d J hcomap
+    AlgebraicGeometry.supportSet_mul_eq_union_image I Z' d J hcomap
   -- The image of the support of `Z'` misses `U`, because the support of `K` misses `b⁻¹(U)`.
   have hImage : Disjoint (U : Set X)
       ((AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet) := by
@@ -229,7 +229,7 @@ theorem IsAdmissibleBlowup.comp_of_secondCentreIdeal [CompactSpace X] [QuasiSepa
     rw [hSupport]
     exact Set.disjoint_union_right.mpr ⟨hIU, hImage⟩
   -- The two-step blowup is the blowup in the product centre, over `X`.
-  obtain ⟨eBlow⟩ := nonempty_blowUpCompositionIso I Z' d J hcomap
+  obtain ⟨eBlow⟩ := AlgebraicGeometry.nonempty_blowUpCompositionIso I Z' d J hcomap
   obtain ⟨g, hg⟩ := exists_iso_blowUp_of_comap_eq e Z' K (by
     rw [hZ'def, ← Scheme.IdealSheafData.comap_comp, e.hom_inv_id, Scheme.IdealSheafData.comap_id])
   refine ⟨I * J, hL, hLU, e' ≪≫ g ≪≫ (Over.forget X).mapIso eBlow, ?_⟩
@@ -279,7 +279,7 @@ theorem IsAdmissibleBlowup.comp [CompactSpace X] [QuasiSeparatedSpace X]
     change x ∈ ((K * J).support : Set X)
     rw [hsup]
     exact Or.inr hxJ
-  rwa [supportSet_mul_eq_union_image K Y d J hcomap] at hmem
+  rwa [AlgebraicGeometry.supportSet_mul_eq_union_image K Y d J hcomap] at hmem
 
 end Stacks.Blowup
 

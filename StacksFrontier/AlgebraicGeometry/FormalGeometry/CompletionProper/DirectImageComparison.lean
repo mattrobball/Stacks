@@ -103,7 +103,7 @@ public theorem pushforward_completion_obj [IsLocallyNoetherian X] (f : X ⟶ Y)
 
 /-! ### The maps `γ_n` -/
 
-variable [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData)
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (J : Y.IdealSheafData)
   (G : CoherentAdicSystems J)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (β : (coherentAdicPullback f J).obj G ≅ (completionFunctor X (J.comap f)).obj F)

@@ -27,9 +27,11 @@ sufficient conditions for that.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section GeneralUniverses
 
@@ -65,12 +67,12 @@ attribute [local instance] reflectsLimits_of_reflectsIsomorphisms in
 theorem preservesFiniteLimits_sheafPullback (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] [RepresentablyFlat u] :
     PreservesFiniteLimits (u.sheafPullback (Type u) J K) :=
-  sheafPullbackConstruction.preservesFiniteLimits u (Type u) J K
+  Functor.sheafPullbackConstruction.preservesFiniteLimits u (Type u) J K
 
 /-- A continuous representably flat functor defines a morphism of sites. -/
 theorem isMorphismOfSites_of_representablyFlat (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] [RepresentablyFlat u] :
-    u.IsMorphismOfSites J K :=
+    (IsMorphismOfSites u J K) :=
   (isMorphismOfSites_iff_preservesFiniteLimits u J K).mpr
     (preservesFiniteLimits_sheafPullback u J K)
 
@@ -81,7 +83,7 @@ in other words `u_s` is exact. -/
   a morphism of sites; equivalently a continuous representably flat functor does."]
 theorem isMorphismOfSites_of_isFiltered_op (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K]
-    (h : ∀ V : D, IsFiltered (StructuredArrow V u)ᵒᵖ) : u.IsMorphismOfSites J K :=
+    (h : ∀ V : D, IsFiltered (StructuredArrow V u)ᵒᵖ) : (IsMorphismOfSites u J K) :=
   have := (representablyFlat_iff_isFiltered_op u).mpr h
   isMorphismOfSites_of_representablyFlat u J K
 
@@ -90,7 +92,7 @@ theorem isMorphismOfSites_of_isFiltered_op (u : C ⥤ D) (J : GrothendieckTopolo
 @[sga "4 IV 4.1.1" "more general", sga "4 IV 4.9.2", sga "4 VI 7.2.4" "special case"]
 theorem isMorphismOfSites_of_preservesFiniteLimits (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] [HasFiniteLimits C]
-    [PreservesFiniteLimits u] : u.IsMorphismOfSites J K :=
+    [PreservesFiniteLimits u] : (IsMorphismOfSites u J K) :=
   have := flat_of_preservesFiniteLimits u
   isMorphismOfSites_of_representablyFlat u J K
 
@@ -107,7 +109,7 @@ Then `u` defines a morphism of sites `D → C`, in other words `u_s` is exact. -
 theorem isMorphismOfSites_of_isTerminal (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K] [HasPullbacks C]
     [PreservesLimitsOfShape WalkingCospan u] {X : C} (hX : IsTerminal X)
-    (huX : IsTerminal (u.obj X)) : u.IsMorphismOfSites J K :=
+    (huX : IsTerminal (u.obj X)) : (IsMorphismOfSites u J K) :=
   have := hX.hasTerminal
   have := preservesLimitsOfShape_pempty_of_isTerminal u hX huX
   have : HasFiniteLimits C := hasFiniteLimits_of_hasTerminal_and_pullbacks
@@ -115,3 +117,4 @@ theorem isMorphismOfSites_of_isTerminal (u : C ⥤ D) (J : GrothendieckTopology 
   isMorphismOfSites_of_preservesFiniteLimits u J K
 
 end CategoryTheory.Functor
+end Stacks

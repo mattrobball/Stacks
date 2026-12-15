@@ -41,6 +41,7 @@ transitions are not flat in general.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
@@ -170,7 +171,7 @@ theorem derivedComponentModuleRestriction_map_leftDerived_homEquiv_symm
   have hs := S.ι_derivedModuleSumComparison O ψ ((S.derivedComponentModuleRestriction O m).obj K)
   have hcounit := S.derivedTransitionPullback_map_leftDerivedUnit_comp_map_homEquiv_symm O
     (𝟙 ((S.derivedComponentModuleRestriction O m).obj K)) ψ
-  rw [Adjunction.homEquiv_symm_id, Functor.map_id, Category.id_comp] at hcounit
+  rw [Adjunction.homEquiv_symm_id, CategoryTheory.Functor.map_id, Category.id_comp] at hcounit
   exact (Category.assoc _ _ _).symm.trans ((congrArg (fun k => k ≫ _) hs).trans
     ((leg_comp_eq_leg_comp _ _ _ _ _ _ _ _
       (S.derivedTransitionPullback_map_leftDerivedUnit_comp_map_homEquiv_symm O (f.app m) ψ)
@@ -330,3 +331,4 @@ theorem exists_hom_of_isCartesianDerivedModule
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

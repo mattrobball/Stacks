@@ -78,18 +78,20 @@ spelling, `AlgebraicGeometry.Space.SpacesEtale.final`, is the same object.
 * [Stacks Project, Tag 05ZN](https://stacks.math.columbia.edu/tag/05ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section EtaleLocalization
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {T₁' T₂' X₁' X₂' B₁ B₂ : AlgebraicSpaces C S hS}
   {GT₁ : Subfunctor T₁'.obj} {GT₂ : Subfunctor T₂'.obj}
   {GX₁ : Subfunctor X₁'.obj} {GX₂ : Subfunctor X₂'.obj}
@@ -320,3 +322,4 @@ end EtaleLocalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

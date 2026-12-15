@@ -36,23 +36,25 @@ target.
 * [Stacks Project, Tag 03LR](https://stacks.math.columbia.edu/tag/03LR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A chart of `D` lying over a member chart of an étale covering is, up to isomorphism, the
 composite of a chart of that member. -/
@@ -62,7 +64,7 @@ private theorem exists_smallEtalePostcomp_iso_aux {D : AlgebraicSpaces B S hS}
     (p : Σ i, Space.SmallEtale B S hS (W i).obj) (φ : V' ⟶ Space.memberChart B S hS W w hw p) :
     ∃ W'' : Space.SmallEtale B S hS (W p.1).obj,
       Nonempty ((Space.smallEtalePostcomp B S hS (w p.1) (hw p.1)).obj W'' ≅ V') := by
-  have hφ : Etale ((BigFppfOver.toScheme B S hS).map φ.hom.left) :=
+  have hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ.hom.left) :=
     Space.etale_toScheme_toOver_map B S hS D.obj φ
   have hW'' : Space.IsEtale B S hS (yoneda.map φ.hom.left ≫ p.2.obj.hom) :=
     Space.isEtale_of_presheaf_etale B S hS (Space.etale_comp_of_scheme B S hS φ.hom.left
@@ -160,7 +162,7 @@ end General
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' X Y' Y : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- The comparison `AlgebraicGeometry.Space.baseChangeRingMap` of the two transports of `𝒪_X` is
@@ -210,7 +212,7 @@ end BaseChange
 
 section General'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The invertibility of the structure map is étale local on the target.** Let `a : A ⟶ D` be a
 morphism of algebraic spaces and `{wᵢ : Wᵢ ⟶ D}` an étale covering with cartesian squares
@@ -259,3 +261,4 @@ theorem isZero_firstDirectImage_of_isPullback_etale {A D : AlgebraicSpaces B int
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

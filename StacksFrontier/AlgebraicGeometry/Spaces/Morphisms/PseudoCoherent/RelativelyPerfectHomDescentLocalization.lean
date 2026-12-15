@@ -29,13 +29,15 @@ conclusion for the pair `(A, Lu^*L)` in the restricted situation.
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -43,7 +45,7 @@ universe u v
 instance search times out finding them through the functor-category limit instances. -/
 local instance (priority := high)
     hasLimit_cospan_presheaf_RelativelyPerfectHomDescentLocalization (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   @HasLimitsOfShape.has_limit _ _ _ _ functorCategoryHasLimitsOfShape _
 
@@ -51,7 +53,7 @@ attribute [local instance 3000] Abelian.toPreadditive
 
 section Adjunction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étale restriction of modules, in the spelling of the sheaves of rings of the small étale
 ringed topoi that the derived pullback is indexed by. -/
@@ -137,7 +139,7 @@ def etaleDerivedLowerShriekAdjunction {X Y : AlgebraicSpaces B S hS} (f : X ⟶ 
     (hf : IsEtale B S hS f.hom) :
     (etaleExtensionByZero B S hS f hf).mapDerivedCategory ⊣
       smallEtaleDerivedModulePullback B S hS f :=
-  (Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
+  (CategoryTheory.Adjunction.mapDerivedCategory (F := etaleExtensionByZero B S hS f hf)
       (G := etaleRestriction B S hS f hf)
       (etaleModuleLowerShriekAdjunction B S hS f hf)).ofNatIsoRight
     (smallEtaleDerivedModulePullbackIsoOfIsEtale B S hS f hf).symm
@@ -150,7 +152,7 @@ namespace DerivedPullbackComposition
 the standard model of the derived category, so the declarations below are stated at it too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (P : DerivedPullbackComposition B S hS)
 
 /-- A factorisation `f ≫ g = k` induces maps on derived homomorphisms that only depend on `f`
@@ -336,8 +338,8 @@ namespace RelativeDescentSituation
 standard model of the derived category, so the declarations below are stated at it too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I) (P : DerivedPullbackComposition B S hS)
   {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU₀ : IsAlgebraicSpace B S hS U₀) (g : U₀ ⟶ D.X₀)
   (hgflat : IsFlat B S hS g) (hgfp : IsFinitePresentation B S hS g)
@@ -557,3 +559,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

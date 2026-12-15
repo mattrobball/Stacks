@@ -62,8 +62,8 @@ private lemma summand_chase {C : Type*} [Category C]
   rw [reassoc_of% hnat, reassoc_of% hg, reassoc_of% hf, hm, hι, hδ]
   simp only [Category.assoc]
 
-variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
-  {Z : RingedSite.{u₃, v₃, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {Z : AlgebraicGeometry.RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -147,7 +147,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u c c' c''
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.{c'', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}} {Z : AlgebraicGeometry.RingedSite.{c'', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -159,7 +159,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-! ## The compositor of degreewise pullbacks -/
 
@@ -168,7 +168,7 @@ each degree. -/
 def pullbackComplexCompIso
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ) :
     (pullbackComplex f).obj ((pullbackComplex g).obj K) ≅ (pullbackComplex (g.comp f)).obj K :=
-  (NatIso.mapHomologicalComplex (RingedToposHom.pullbackModulesCompIso f g).symm
+  (NatIso.mapHomologicalComplex (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm
     (ComplexShape.up ℤ)).app K
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -179,7 +179,7 @@ lemma pullbackComplexCompIso_hom_f
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ)
     (n : ℤ) :
     (pullbackComplexCompIso f g K).hom.f n =
-      (RingedToposHom.pullbackModulesCompIso f g).inv.app (K.X n) := rfl
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).inv.app (K.X n) := rfl
 
 omit [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)] in
@@ -189,7 +189,7 @@ lemma pullbackComplexCompIso_inv_f
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ)
     (n : ℤ) :
     (pullbackComplexCompIso f g K).inv.f n =
-      (RingedToposHom.pullbackModulesCompIso f g).hom.app (K.X n) := rfl
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).hom.app (K.X n) := rfl
 
 /-! ## Stacks 03EL along a composite, at the curried tensor bifunctor -/
 
@@ -217,8 +217,8 @@ lemma pullbackTensorTotalComplexIso_comp
           (pullbackComplexCompIso f g L).symm.inv (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
           (ComplexShape.up ℤ) := by
   have h := Stacks.Sheaves.DerivedPullback.pullbackTensorTotalIso_comp_ofComp f.toModulesHom
-    g.toModulesHom (g.comp f).toModulesHom (RingedToposHom.pullbackModulesCompIso f g)
-    (fun A B ↦ RingedToposHom.pullbackTensorIso_hom_app_comp f g A B)
+    g.toModulesHom (g.comp f).toModulesHom (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g)
+    (fun A B ↦ AlgebraicGeometry.RingedToposHom.pullbackTensorIso_hom_app_comp f g A B)
     (fun K ↦ (pullbackComplexCompIso f g K).symm) (fun K n ↦ pullbackComplexCompIso_inv_f f g K n)
     (fun K n ↦ pullbackComplexCompIso_hom_f f g K n) K L
   exact cancel_aux h

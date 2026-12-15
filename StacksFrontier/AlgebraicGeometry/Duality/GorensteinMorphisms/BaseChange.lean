@@ -81,15 +81,17 @@ discharged this way, so the statement is never vacuous.
 
 @[expose] public section
 
-open CategoryTheory Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Gorensteinness of a stalk transports along an isomorphism of schemes. -/
-private theorem isGorensteinLocalRing_stalk_iso {A B : Scheme.{u}} (e : A ≅ B) (x : A)
+private theorem isGorensteinLocalRing_stalk_iso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (x : A)
     [IsNoetherianRing (A.presheaf.stalk x)]
     [IsNoetherianRing (B.presheaf.stalk (e.hom x))]
     [IsLocalRing (A.presheaf.stalk x)]
@@ -102,12 +104,12 @@ private theorem isGorensteinLocalRing_stalk_iso {A B : Scheme.{u}} (e : A ≅ B)
 /-- The point of the fibre of `f` over `g y'` corresponding to `x'` is the image of the point of
 the fibre of the base change over `y'` under the identification of the latter with the base change
 of the former along the residue field extension. -/
-private theorem fiberIsoOfEq_asFiber_eq_fst {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (x' : (pullback f g : Scheme.{u})) (hxy : f (pullback.fst f g x') = g (pullback.snd f g x')) :
+private theorem fiberIsoOfEq_asFiber_eq_fst {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    (x' : (pullback f g : AlgebraicGeometry.Scheme.{u})) (hxy : f (pullback.fst f g x') = g (pullback.snd f g x')) :
     (fiberIsoOfEq f hxy).hom (f.asFiber (pullback.fst f g x')) =
       pullback.fst (f.fiberToSpecResidueField (g (pullback.snd f g x')))
-        (Spec.map (g.residueFieldMap (pullback.snd f g x')))
-        ((isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g)
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap (pullback.snd f g x')))
+        ((AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g)
           (pullback.snd f g x')).isoPullback.hom ((pullback.snd f g).asFiber x')) := by
   let pX := pullback.fst f g
   let pY := pullback.snd f g
@@ -116,17 +118,17 @@ private theorem fiberIsoOfEq_asFiber_eq_fst {X Y Y' : Scheme.{u}} (f : X ⟶ Y) 
   let eFiber := fiberIsoOfEq f hxy
   let oldPoint := eFiber.hom (f.asFiber (pX x'))
   let F := f.fiberToSpecResidueField y
-  let G := Spec.map (g.residueFieldMap y')
-  let hpb := isPullback_fiberToSpecResidueField_of_isPullback
+  let G := AlgebraicGeometry.Spec.map (g.residueFieldMap y')
+  let hpb := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) y'
   let e := hpb.isoPullback
   let z := pY.asFiber x'
   let z' := e.hom z
   have hefst : e.hom ≫
       pullback.fst (f.fiberToSpecResidueField (g y'))
-        (Spec.map (g.residueFieldMap y')) =
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) =
       pullback.map pY (Y'.fromSpecResidueField y') f
-        (Y.fromSpecResidueField (g y')) pX (Spec.map (g.residueFieldMap y')) g
+        (Y.fromSpecResidueField (g y')) pX (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) g
         pullback.condition.symm
         (g.SpecMap_residueFieldMap_fromSpecResidueField y').symm :=
     hpb.isoPullback_hom_fst
@@ -135,7 +137,7 @@ private theorem fiberIsoOfEq_asFiber_eq_fst {X Y Y' : Scheme.{u}} (f : X ⟶ Y) 
   apply (f.fiberι y).isEmbedding.injective
   have hold : f.fiberι y oldPoint = pX x' := by
     have h := congrArg (fun k => k (f.asFiber (pX x'))) hFiberι
-    simpa [oldPoint, Scheme.Hom.fiberι_asFiber] using h
+    simpa [oldPoint, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using h
   have hnew : f.fiberι y (pullback.fst F G z') = pX x' := by
     have hm :
         (pullback.map pY (Y'.fromSpecResidueField y') f
@@ -166,16 +168,16 @@ private theorem fiberIsoOfEq_asFiber_eq_fst {X Y Y' : Scheme.{u}} (f : X ⟶ Y) 
       _ = pX x' := by
         change pX ((pullback.snd f g).fiberι y'
           ((pullback.snd f g).asFiber x')) = pX x'
-        rw [Scheme.Hom.fiberι_asFiber]
+        rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   exact hold.trans hnew.symm
 
 /-- The fibre local rings of a morphism and of its base change along a morphism locally of finite
 type have the same Gorensteinness. -/
 private theorem fiber_stalk_isGorenstein_iff_pullback
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (x' : (pullback f g : Scheme.{u}))
-    [IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x'))] :
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x'))] :
     Dualizing.IsGorensteinLocalRing
         ((f.fiber (f ((pullback.fst f g) x'))).presheaf.stalk
           (f.asFiber ((pullback.fst f g) x'))) ↔
@@ -191,8 +193,8 @@ private theorem fiber_stalk_isGorenstein_iff_pullback
   let eFiber := fiberIsoOfEq f hxy
   let oldPoint := eFiber.hom (f.asFiber (pX x'))
   let F := f.fiberToSpecResidueField y
-  let G := Spec.map (g.residueFieldMap y')
-  let hpb := isPullback_fiberToSpecResidueField_of_isPullback
+  let G := AlgebraicGeometry.Spec.map (g.residueFieldMap y')
+  let hpb := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) y'
   let e := hpb.isoPullback
   let z := pY.asFiber x'
@@ -203,15 +205,15 @@ private theorem fiber_stalk_isGorenstein_iff_pullback
   let _ : Algebra K L := (g.residueFieldMap y').hom.toAlgebra
   let _ : Algebra.EssFiniteType K L :=
     residueField_essFiniteType_of_locallyOfFiniteType g y'
-  let _ : IsLocallyNoetherian (f.fiber y) := hf y
-  let _ : IsLocallyNoetherian (f.fiber (f (pX x'))) := hf (f (pX x'))
-  let _ : IsLocallyNoetherian (pY.fiber y') :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := hf y
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f (pX x'))) := hf (f (pX x'))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pY.fiber y') :=
     isLocallyNoetherian_fiber_pullback f g hf y'
   have he : CommRingCat.ofHom (algebraMap K L) = g.residueFieldMap y' := by
     ext r
     rfl
-  have hG : G = Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg Spec.map he.symm
-  let G₀ := Spec.map (CommRingCat.ofHom (algebraMap K L))
+  have hG : G = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg AlgebraicGeometry.Spec.map he.symm
+  let G₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
   let e₀ : pullback F G ≅ pullback F G₀ := pullback.congrHom rfl hG
   have he₀fst : e₀.hom ≫ pullback.fst F G₀ = pullback.fst F G := by
     dsimp [e₀, pullback.congrHom, pullback.map]
@@ -221,7 +223,7 @@ private theorem fiber_stalk_isGorenstein_iff_pullback
   let z₀ := e₀.hom z'
   have hpoint₀ : pullback.fst F G₀ z₀ = oldPoint :=
     (congrArg (fun k => k z') he₀fst).trans hpoint.symm
-  let _ : IsLocallyNoetherian (pullback F G₀) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pullback F G₀) :=
     (AlgebraicGeometry.isLocallyNoetherian_baseChange_iff K L (f.fiber y) F).mp inferInstance
   have hgor : Dualizing.IsGorensteinLocalRing ((f.fiber y).presheaf.stalk oldPoint) ↔
       Dualizing.IsGorensteinLocalRing ((pullback F G₀).presheaf.stalk z₀) :=
@@ -234,8 +236,8 @@ private theorem fiber_stalk_isGorenstein_iff_pullback
 /-- Flatness at a point passes both ways across the base-change square: it ascends from the
 original morphism to its base change, and, when the base morphism is flat at the relevant point,
 it descends again. -/
-private theorem isFlatAt_pullback_snd_and {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (x' : (pullback f g : Scheme.{u})) :
+private theorem isFlatAt_pullback_snd_and {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    (x' : (pullback f g : AlgebraicGeometry.Scheme.{u})) :
     (IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x') →
         IsFlatAt (pullback.snd f g).toLRSHom.toShHom x') ∧
       (IsFlatAt (pullback.snd f g).toLRSHom.toShHom x' →
@@ -295,13 +297,13 @@ private theorem isFlatAt_pullback_snd_and {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g
 /-- **Stacks Project, Tag 0C07 (1).** Gorensteinness at a point is preserved under a base change
 locally of finite type. -/
 @[stacks 0C07 "part (1)"]
-public theorem isGorensteinAt_pullback {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme.{u}))
+public theorem isGorensteinAt_pullback {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
     (h : IsGorensteinAt f hf ((pullback.fst f g).base x')) :
     IsGorensteinAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x' := by
-  let _ : IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
     isLocallyNoetherian_fiber_pullback f g hf ((pullback.snd f g) x')
   change IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x') ∧
       Dualizing.IsGorensteinLocalRing
@@ -317,14 +319,14 @@ public theorem isGorensteinAt_pullback {X Y Y' : Scheme.{u}}
 /-- **Stacks Project, Tag 0C07 (2).** Gorensteinness descends from a base change locally of
 finite type when the original morphism is flat at the point in question. -/
 @[stacks 0C07 "part (2)"]
-public theorem isGorensteinAt_of_pullback_of_flat {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme.{u}))
+public theorem isGorensteinAt_of_pullback_of_flat {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
     (hflat : IsFlatAt f.toLRSHom.toShHom ((pullback.fst f g).base x'))
     (h : IsGorensteinAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x') :
     IsGorensteinAt f hf ((pullback.fst f g).base x') := by
-  let _ : IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
     isLocallyNoetherian_fiber_pullback f g hf ((pullback.snd f g) x')
   change IsFlatAt (pullback.snd f g).toLRSHom.toShHom x' ∧
       Dualizing.IsGorensteinLocalRing
@@ -339,14 +341,14 @@ public theorem isGorensteinAt_of_pullback_of_flat {X Y Y' : Scheme.{u}}
 /-- **Stacks Project, Tag 0C07 (3).** Gorensteinness descends from a base change locally of
 finite type that is flat at the image of the point in the new base. -/
 @[stacks 0C07 "part (3)"]
-public theorem isGorensteinAt_of_pullback_of_flat_base {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme.{u}))
+public theorem isGorensteinAt_of_pullback_of_flat_base {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
     (hflat : IsFlatAt g.toLRSHom.toShHom ((pullback.snd f g).base x'))
     (h : IsGorensteinAt (pullback.snd f g)
       (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x') :
     IsGorensteinAt f hf ((pullback.fst f g).base x') := by
-  let _ : IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x')) :=
     isLocallyNoetherian_fiber_pullback f g hf ((pullback.snd f g) x')
   change IsFlatAt (pullback.snd f g).toLRSHom.toShHom x' ∧
       Dualizing.IsGorensteinLocalRing
@@ -365,9 +367,9 @@ of `f` along `g`, and let `x'` be a point of the base change with image `x` in `
 `f` is Gorenstein at `x`, so is `f'` at `x'`; (2) if `f` is flat at `x` and `f'` is Gorenstein at
 `x'`, then `f` is Gorenstein at `x`; (3) if `g` is flat at the image of `x'` in `Y'` and `f'` is
 Gorenstein at `x'`, then `f` is Gorenstein at `x`. -/
-public theorem isGorensteinAt_pullback_and {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType g]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : Scheme.{u})) :
+public theorem isGorensteinAt_pullback_and {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x' : (pullback f g : AlgebraicGeometry.Scheme.{u})) :
     (IsGorensteinAt f hf ((pullback.fst f g).base x') →
         IsGorensteinAt (pullback.snd f g)
           (fun y' => isLocallyNoetherian_fiber_pullback f g hf y') x') ∧
@@ -389,10 +391,10 @@ public theorem isGorensteinAt_pullback_and {X Y Y' : Scheme.{u}}
 /-- The fibre local rings of a morphism locally of finite type and of its base change along an
 *arbitrary* morphism have the same Gorensteinness. -/
 private theorem fiber_stalk_isGorenstein_iff_pullback_of_locallyOfFiniteType
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [LocallyOfFiniteType f]
-    (x' : (pullback f g : Scheme.{u}))
-    [IsLocallyNoetherian (f.fiber (f ((pullback.fst f g).base x')))]
-    [IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x'))] :
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (x' : (pullback f g : AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f ((pullback.fst f g).base x')))]
+    [AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber ((pullback.snd f g) x'))] :
     Dualizing.IsGorensteinLocalRing
         ((f.fiber (f ((pullback.fst f g).base x'))).presheaf.stalk
           (f.asFiber ((pullback.fst f g).base x'))) ↔
@@ -408,8 +410,8 @@ private theorem fiber_stalk_isGorenstein_iff_pullback_of_locallyOfFiniteType
   let eFiber := fiberIsoOfEq f hxy
   let oldPoint := eFiber.hom (f.asFiber (pX x'))
   let F := f.fiberToSpecResidueField y
-  let G := Spec.map (g.residueFieldMap y')
-  let hpb := isPullback_fiberToSpecResidueField_of_isPullback
+  let G := AlgebraicGeometry.Spec.map (g.residueFieldMap y')
+  let hpb := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) y'
   let e := hpb.isoPullback
   let z := pY.asFiber x'
@@ -418,17 +420,17 @@ private theorem fiber_stalk_isGorenstein_iff_pullback_of_locallyOfFiniteType
   let K := Y.residueField y
   let L := Y'.residueField y'
   let _ : Algebra K L := (g.residueFieldMap y').hom.toAlgebra
-  let _ : LocallyOfFiniteType F :=
-    inferInstanceAs (LocallyOfFiniteType (f.fiberToSpecResidueField y))
-  let _ : IsLocallyNoetherian (f.fiber y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
-  let _ : IsLocallyNoetherian (pY.fiber y') :=
-    LocallyOfFiniteType.isLocallyNoetherian ((pullback.snd f g).fiberToSpecResidueField y')
+  let _ : AlgebraicGeometry.LocallyOfFiniteType F :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pY.fiber y') :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((pullback.snd f g).fiberToSpecResidueField y')
   have he : CommRingCat.ofHom (algebraMap K L) = g.residueFieldMap y' := by
     ext r
     rfl
-  have hG : G = Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg Spec.map he.symm
-  let G₀ := Spec.map (CommRingCat.ofHom (algebraMap K L))
+  have hG : G = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := congrArg AlgebraicGeometry.Spec.map he.symm
+  let G₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
   let e₀ : pullback F G ≅ pullback F G₀ := pullback.congrHom rfl hG
   have he₀fst : e₀.hom ≫ pullback.fst F G₀ = pullback.fst F G := by
     dsimp [e₀, pullback.congrHom, pullback.map]
@@ -438,8 +440,8 @@ private theorem fiber_stalk_isGorenstein_iff_pullback_of_locallyOfFiniteType
   let z₀ := e₀.hom z'
   have hpoint₀ : pullback.fst F G₀ z₀ = oldPoint :=
     (congrArg (fun k => k z') he₀fst).trans hpoint.symm
-  let _ : IsLocallyNoetherian (pullback F G₀) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd F G₀)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (pullback F G₀) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd F G₀)
   have hgor : Dualizing.IsGorensteinLocalRing ((f.fiber y).presheaf.stalk oldPoint) ↔
       Dualizing.IsGorensteinLocalRing ((pullback F G₀).presheaf.stalk z₀) :=
     AlgebraicGeometry.isGorensteinLocalRing_stalk_iff_of_locallyOfFiniteType
@@ -454,18 +456,19 @@ change of `f` along `g` is Gorenstein is the inverse image, under the projection
 set of points of `X` at which `f` is Gorenstein; that is, formation of the Gorenstein locus of
 `f` commutes with arbitrary base change. -/
 @[stacks 0E0Q]
-public theorem setOf_isGorensteinAt_pullback_eq_preimage {X Y Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [Flat f] [LocallyOfFiniteType f]
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y))
-    (hf' : ∀ y' : Y', IsLocallyNoetherian ((pullback.snd f g).fiber y')) :
-    {x' : (pullback f g : Scheme.{u}) | IsGorensteinAt (pullback.snd f g) hf' x'} =
+public theorem setOf_isGorensteinAt_pullback_eq_preimage {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y' ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y))
+    (hf' : ∀ y' : Y', AlgebraicGeometry.IsLocallyNoetherian ((pullback.snd f g).fiber y')) :
+    {x' : (pullback f g : AlgebraicGeometry.Scheme.{u}) | IsGorensteinAt (pullback.snd f g) hf' x'} =
       (pullback.fst f g).base ⁻¹' {x : X | IsGorensteinAt f hf x} := by
   ext x'
   simp only [Set.mem_ofPred_eq, Set.mem_preimage]
   let _ := hf (f ((pullback.fst f g).base x'))
   let _ := hf' ((pullback.snd f g) x')
   have hiff := fiber_stalk_isGorenstein_iff_pullback_of_locallyOfFiniteType f g x'
-  exact ⟨fun h => ⟨Flat.stalkMap f ((pullback.fst f g).base x'), hiff.mpr h.2⟩,
-    fun h => ⟨Flat.stalkMap (pullback.snd f g) x', hiff.mp h.2⟩⟩
+  exact ⟨fun h => ⟨AlgebraicGeometry.Flat.stalkMap f ((pullback.fst f g).base x'), hiff.mpr h.2⟩,
+    fun h => ⟨AlgebraicGeometry.Flat.stalkMap (pullback.snd f g) x', hiff.mp h.2⟩⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

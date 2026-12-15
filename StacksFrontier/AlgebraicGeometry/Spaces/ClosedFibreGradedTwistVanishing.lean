@@ -46,6 +46,7 @@ Serre vanishing applies
   transfer of a single vanishing from `U` to `X`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_twistPowFunctor
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -53,7 +54,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Ample Stacks.RelativeVeryAmple
@@ -61,8 +62,9 @@ open Stacks.Ample Stacks.RelativeVeryAmple
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An equivalence from an abelian category to a preadditive one is additive. -/
 theorem additive_of_isEquivalence {𝒜 ℬ : Type*} [Category 𝒜] [Category ℬ] [Abelian 𝒜]
@@ -74,14 +76,14 @@ section Setting
 
 variable {X : AlgebraicSpaces B S hS} {P T U : BigFppfOver B S hS} (ι : P ⟶ T)
   (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (f : X ⟶ representedAlgebraicSpace B S hS T) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ P)
   (hsq : IsPullback p (yoneda.map q) f.hom (yoneda.map ι))
   {r : ℕ} (x : Fin r → Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   (hx : Ideal.span (Set.range x) = RingHom.ker ((BigFppfOver.toScheme B S hS).map ι).appTop.hom)
 
 include hx in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The pulled-back generators of `J` lie in the ideal of the fibre. -/
 theorem baseScalar_mem_fibreIdeal (i : Fin r) (W : SmallEtale B S hS X.obj) :
     (baseScalar f (x i)).val (op W) ∈ (fibreIdeal ι hι f).obj (op W) :=
@@ -90,17 +92,17 @@ theorem baseScalar_mem_fibreIdeal (i : Fin r) (W : SmallEtale B S hS X.obj) :
 include hx in
 /-- On affine charts the pulled-back generators of `J` generate the ideal of the fibre. -/
 theorem exists_eq_sum_baseScalar (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
     (b : (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op A))
     (hb : b ∈ (fibreIdeal ι hι f).obj (op A)) :
     ∃ c : Fin r → (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op A),
       b = ∑ i, c i * (baseScalar f (x i)).val (op A) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   rw [fibreIdeal_obj_eq_span (ι := ι) (hι := hι) (f := f) (x := x) (hx := hx) (W := A)] at hb
   exact (Ideal.mem_span_range_iff_exists_fun.1 hb).imp fun _ hc => hc.symm
 
 include hsq hι in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The base change `p` of the closed immersion `ι` is a closed immersion. -/
 theorem isClosedImmersion_of_fibreSquare : IsClosedImmersion B S hS p := by
   have hιc : IsClosedImmersion B S hS (yoneda.map ι) :=
@@ -108,13 +110,13 @@ theorem isClosedImmersion_of_fibreSquare : IsClosedImmersion B S hS p := by
       (@AlgebraicGeometry.IsClosedImmersion.{u}) ι).2 hι
   exact (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hsq.flip hιc
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The graded pieces of a coherent module along the fibre are coherent. -/
 theorem isCoherent_idealPowGradedPiece_fibreIdeal
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
         F) (n : ℕ) :
     IsCoherent B S hS X.obj X.property (idealPowGradedPiece (fibreIdeal ι hι f) F n) :=
@@ -128,7 +130,7 @@ include hsq hx in
 `Hᵠ(U, (p^* IⁿF/Iⁿ⁺¹F)|_U ⊗ ℒ_U^{⊗ (d+1)})` vanishes, so does
 `Hᵠ(X, Iⁿ(ℱ ⊗ ℒ^{⊗ (d+1)})/Iⁿ⁺¹(ℱ ⊗ ℒ^{⊗ (d+1)}))`. -/
 theorem isZero_rightDerived_idealPowGradedPiece_twist_of_isZero_Hgroup
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (L : Modules.{u, u} B S hS X.obj X.property)
     [Stacks.SheafOfModules.IsInvertible (structureSheaf B S hS X.obj X.property).obj
@@ -162,19 +164,19 @@ theorem isZero_rightDerived_idealPowGradedPiece_twist_of_isZero_Hgroup
     rw [kerIdeal_structureSharp_eq_fibreIdeal ι hι f p q hsq] at ha
     exact smul_idealPowGradedPiece_eq_zero I (Φ.obj F) n W a ha m
   -- quasi-coherence
-  have hL : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS X L
+  have hL : (SheafOfModules.IsQuasicoherentOnSite L) := isQuasicoherentOnSite_of_isInvertible B S hS X L
     (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L ‹_›)
   have hGr := isCoherent_idealPowGradedPiece_fibreIdeal ι hι f F hF n
-  have hKqc : (idealPowGradedPiece I (Φ.obj F) n).IsQuasicoherentOnSite :=
+  have hKqc : (SheafOfModules.IsQuasicoherentOnSite (idealPowGradedPiece I (Φ.obj F) n)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso e₁
       (isQuasicoherentOnSite_twistPowFunctor_obj _ L hGr.toIsQuasicoherentOnSite hL (d + 1))
   refine isZero_rightDerived_globalSections_of_annihilatedByKerIdeal P'
     (isClosedImmersion_of_fibreSquare ι hι f p q hsq) _ hK hKqc q' ?_
   -- on the fibre, the pullback of the twist is the twist of the pullback
-  have hpb : ((modulePullback B S hS P').obj (idealPowGradedPiece I F n)).IsQuasicoherentOnSite :=
+  have hpb : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS P').obj (idealPowGradedPiece I F n))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS P' _
       hGr.toIsQuasicoherentOnSite
-  have hpL : ((modulePullback B S hS P').obj L).IsQuasicoherentOnSite :=
+  have hpL : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS P').obj L)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS P' _ hL
   have : IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj U)
       (zariskiModule U ((modulePullback B S hS P').obj L)) :=
@@ -194,8 +196,8 @@ with `U ⟶ P` proper.  For a coherent `ℱ` and an invertible `ℒ` on `X` whos
 ample, there is one `d₀` such that `Hᵠ(X, Iⁿ(ℱ ⊗ ℒ^{⊗ d})/Iⁿ⁺¹(ℱ ⊗ ℒ^{⊗ d})) = 0` for all
 `d ≥ d₀`, all `n` and all `q > 0`, where `I = J 𝒪_X`. -/
 theorem exists_isZero_rightDerived_idealPowGradedPiece_twist
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)]
     (hq : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map q))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
@@ -216,16 +218,16 @@ theorem exists_isZero_rightDerived_idealPowGradedPiece_twist
     (baseScalar_mem_fibreIdeal ι hι f x hx)
   -- the scheme `U` is Noetherian and proper over `Spec Γ(P)`
   let fU : (BigFppfOver.toScheme B S hS).obj U ⟶
-      Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)) :=
     (BigFppfOver.toScheme B S hS).map q ≫ ((BigFppfOver.toScheme B S hS).obj P).isoSpec.hom
   have : _root_.AlgebraicGeometry.IsProper fU := by
     have := hq
     unfold fU
     infer_instance
-  have hUn : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian fU
+  have hUn : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fU
   have : Fact (HasEtaleLocalProperty B S hS (representedAlgebraicSpace B S hS U).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_of_representable B S hS _ _ U (Iso.refl _) hUn⟩
   have hGr := isCoherent_idealPowGradedPiece_fibreIdeal ι hι f F hF
   have hpb : ∀ n, IsCoherent B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -241,8 +243,8 @@ theorem exists_isZero_rightDerived_idealPowGradedPiece_twist
     have := isQuasicoherent_restrictToChart B S hS (representedAlgebraicSpace B S hS U) _
       (hpb n).toIsQuasicoherentOnSite (idEtaleChart B S hS U)
     rwa [restrictToChart_eq_restrictToChartScheme] at this
-  have : IsLocallyNoetherian (chartScheme (idEtaleChart B S hS U)) := hUn
-  have hcoh : ∀ n, _root_.SheafOfModules.IsCoherent (G.obj n) := fun n =>
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme (idEtaleChart B S hS U)) := hUn
+  have hcoh : ∀ n, Root.SheafOfModules.IsCoherent (G.obj n) := fun n =>
     Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_of_iso
       (restrictToChartSchemeIdEtaleChartIso B S hS U _ ≪≫ selfOpensPushforwardIso B S hS U _).symm
       (isCoherent_representedZariskiDirectImage B S hS U _ (hpb n))
@@ -261,8 +263,8 @@ there is one `d₀` such that for every `d ≥ d₀`, writing `ℱ' = ℱ ⊗ �
 1. `Hᵖ(X, ℱ'/Iⁿℱ') = 0` for all `n` and all `p > 0`;
 2. `H⁰(X, ℱ'/Iⁿ⁺¹ℱ') ⟶ H⁰(X, ℱ'/Iⁿℱ')` is surjective for all `n`. -/
 theorem exists_isZero_rightDerived_idealPowTower_twist
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)]
     (hq : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map q))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
@@ -296,3 +298,4 @@ end Setting
 end AlgebraicGeometry.Space
 
 end
+end Stacks

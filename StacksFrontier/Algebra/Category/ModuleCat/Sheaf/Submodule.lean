@@ -37,6 +37,7 @@ characterising properties below are what the construction is used for.
 * [Stacks Project, Definition 17.4.2 (Tag 01AQ)](https://stacks.math.columbia.edu/tag/01AQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -44,6 +45,7 @@ open CategoryTheory Opposite
 universe w v v₁ u₁ u
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}} {F : SheafOfModules.{v} R}
@@ -60,7 +62,7 @@ noncomputable def generatedBy : F.Submodule :=
 @[stacks 01AQ "each s_i is a local section of the generated subsheaf"]
 theorem mem_generatedBy (i : ι) : s i ∈ (generatedBy U s).obj (U i) := by
   change s i ∈ (sInf {G : F.Submodule | ∀ j, s j ∈ G.obj (U j)}).toSubmodule.obj (U i)
-  rw [toSubmodule_sInf, PresheafOfModules.Submodule.sInf_obj]
+  rw [SheafOfModules.Submodule.toSubmodule_sInf, PresheafOfModules.Submodule.sInf_obj]
   simp only [_root_.Submodule.mem_iInf, Set.mem_image, forall_exists_index, and_imp]
   rintro N G hG rfl
   exact hG i
@@ -90,3 +92,4 @@ theorem isLeast_generatedBy :
 end SheafOfModules.Submodule
 
 end
+end Stacks

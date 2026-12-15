@@ -71,9 +71,10 @@ that statement transported to a restricted domain.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AdequateFunctor.LaurentDomain
@@ -309,3 +310,4 @@ public theorem exists_retraction_of_shortExact (b : BaseAlgebraObject.{v} Q.ι)
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

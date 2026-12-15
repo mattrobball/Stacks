@@ -164,14 +164,16 @@ stack, which `[U/G_m]` now is.
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 section Points
 
@@ -640,3 +642,4 @@ end Minimality
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

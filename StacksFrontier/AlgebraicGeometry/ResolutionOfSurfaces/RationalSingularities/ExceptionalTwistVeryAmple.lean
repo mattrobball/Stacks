@@ -60,14 +60,16 @@ that restriction with the pullback of `AlgebraicGeometry.blowUpTwist` is
 * [Stacks Project, Tag 0B4W](https://stacks.math.columbia.edu/tag/0B4W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Ample
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Blowup BlowUpDualizing in
 /-- **[Stacks, Tag 0B63] clause (2).** For a Noetherian local ring `(A, 𝔪, κ)`, with `X` the
@@ -82,25 +84,26 @@ residue field"]
 theorem isRelativelyVeryAmple_curveTwistSheaf_one (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple
-      (exceptionalDivisorToCentre (residuePoint A)) (curveTwistSheaf A 1) := by
-  have hNoeth : IsNoetherianRing Γ(Spec (.of A), (⊤ : (Spec (.of A)).Opens)) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (Spec (.of A))⟩
+      (exceptionalDivisorToCentre (residuePoint A)) (BlowUpDualizing.curveTwistSheaf A 1) := by
+  have hNoeth : IsNoetherianRing Γ(AlgebraicGeometry.Spec (.of A), (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens)) :=
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))⟩
   obtain ⟨n, r, hr, hrbase, ⟨etw⟩⟩ :=
-    exists_isImmersion_blowUp_projectiveSpaceOver (centre A)
+    exists_isImmersion_blowUp_projectiveSpaceOver (BlowUpDualizing.centre A)
       (Ideal.fg_of_isNoetherianRing _)
   have := hr
-  have : IsImmersion (exceptionalImmersion A ≫ r) := inferInstance
+  have : AlgebraicGeometry.IsImmersion (BlowUpDualizing.exceptionalImmersion A ≫ r) := inferInstance
   refine Stacks.VeryAmpleProjectiveSpace.isRelativelyVeryAmple_of_immersion_over n
-    (residuePoint A) (exceptionalDivisorToCentre (residuePoint A)) (curveTwistSheaf A 1)
-    (exceptionalImmersion A ≫ r) inferInstance ?_ ?_
+    (residuePoint A) (exceptionalDivisorToCentre (residuePoint A)) (BlowUpDualizing.curveTwistSheaf A 1)
+    (BlowUpDualizing.exceptionalImmersion A ≫ r) inferInstance ?_ ?_
   · exact (Category.assoc _ _ _).trans
-      ((congrArg (fun m => exceptionalImmersion A ≫ m) hrbase).trans
+      ((congrArg (fun m => BlowUpDualizing.exceptionalImmersion A ≫ m) hrbase).trans
         (exceptionalDivisorToCentre_comp (residuePoint A)).symm)
-  · exact (pullbackTwistSheafIso A 1).symm ≪≫
-      (Scheme.Modules.pullback (exceptionalImmersion A)).mapIso
-        ((twistSheafOneIso A) ≪≫ etw) ≪≫
-      (Scheme.Modules.pullbackComp (exceptionalImmersion A) r).app _
+  · exact (BlowUpDualizing.pullbackTwistSheafIso A 1).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (BlowUpDualizing.exceptionalImmersion A)).mapIso
+        ((BlowUpDualizing.twistSheafOneIso A) ≪≫ etw) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (BlowUpDualizing.exceptionalImmersion A) r).app _
 
 end AlgebraicGeometry
 
 end
+end Stacks

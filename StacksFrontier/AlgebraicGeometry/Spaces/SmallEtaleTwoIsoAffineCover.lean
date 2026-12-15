@@ -36,25 +36,27 @@ be checked on an open cover.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the source of a cartesian square of schemes above a compatible pair of points of
 the two middle objects. -/
-theorem exists_preimage_of_isPullback {P A A' C : Scheme.{u}} {p₁ : P ⟶ A} {p₂ : P ⟶ A'}
+theorem exists_preimage_of_isPullback {P A A' C : AlgebraicGeometry.Scheme.{u}} {p₁ : P ⟶ A} {p₂ : P ⟶ A'}
     {q₁ : A ⟶ C} {q₂ : A' ⟶ C} (h : IsPullback p₁ p₂ q₁ q₂) (x : A) (y : A')
     (hxy : q₁ x = q₂ y) : ∃ z : P, p₁ z = x := by
-  obtain ⟨w, hw, -⟩ := Scheme.Pullback.exists_preimage_pullback x y hxy
-  exact ⟨h.isoPullback.inv w, by rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hw]⟩
+  obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hxy
+  exact ⟨h.isoPullback.inv w, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.isoPullback_inv_fst, hw]⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Base change of étale scheme charts along a morphism of charts is cartesian.** For a
@@ -113,20 +115,20 @@ theorem eq_of_twoIso_representable (a b : X ⟶ Y)
       ∃ (i : I) (y : (BigFppfOver.toScheme B S hS).obj (W i)),
         (BigFppfOver.toScheme B S hS).map (j i) y = z := by
     intro z
-    obtain ⟨q, key⟩ : ∃ q, sigmaMk (fun i => (BigFppfOver.toScheme B S hS).obj (W i)) q =
+    obtain ⟨q, key⟩ : ∃ q, AlgebraicGeometry.sigmaMk (fun i => (BigFppfOver.toScheme B S hS).obj (W i)) q =
         eco.inv z := ⟨_, Homeomorph.apply_symm_apply _ _⟩
     obtain ⟨i, y⟩ := q
     refine ⟨i, y, ?_⟩
     have h1 : Sigma.ι (fun i => (BigFppfOver.toScheme B S hS).obj (W i)) i y = eco.inv z := by
-      rw [← sigmaMk_mk]
+      rw [← AlgebraicGeometry.sigmaMk_mk]
       exact key
     calc (BigFppfOver.toScheme B S hS).map (j i) y
         = (Sigma.ι (fun i => (BigFppfOver.toScheme B S hS).obj (W i)) i ≫ eco.hom) y := by
           rw [hι]
       _ = eco.hom (Sigma.ι (fun i => (BigFppfOver.toScheme B S hS).obj (W i)) i y) :=
-          Scheme.Hom.comp_apply _ _ _
+          AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
       _ = eco.hom (eco.inv z) := by rw [h1]
-      _ = z := by rw [← Scheme.Hom.comp_apply, eco.inv_hom_id]; rfl
+      _ = z := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, eco.inv_hom_id]; rfl
   have hnat : ∀ i, ((smallBaseChange B S hS b hb).map (kk i)).hom.left ≫
         (e.hom.app UC).hom.left =
       (e.hom.app (VC i)).hom.left ≫ ((smallBaseChange B S hS a ha).map (kk i)).hom.left :=
@@ -139,9 +141,9 @@ theorem eq_of_twoIso_representable (a b : X ⟶ Y)
       ← Category.assoc, hcompat (VC i) (haff i), smallBaseChange_map_snd B S hS b hb (kk i)]
     rfl
   apply (BigFppfOver.toScheme B S hS).map_injective
-  let 𝒰 : Scheme.OpenCover.{u} ((BigFppfOver.toScheme B S hS).obj
+  let 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u} ((BigFppfOver.toScheme B S hS).obj
       ((smallBaseChange B S hS b hb).obj UC).obj.left) :=
-    Scheme.Cover.mkOfCovers I
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers I
       (fun i => (BigFppfOver.toScheme B S hS).obj
         ((smallBaseChange B S hS b hb).obj (VC i)).obj.left)
       (fun i => (BigFppfOver.toScheme B S hS).map
@@ -242,3 +244,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

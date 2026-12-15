@@ -124,7 +124,7 @@ the derived-limit property of `hL`, which for the adic quotient tower is the con
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase
 
 universe u
@@ -337,7 +337,7 @@ theorem isIso_toLimit_homology_puncturedSpectrumSections
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ)
     (hML : IsMittagLefflerCategorical (puncturedSpectrumCohomologySystem A S (i - 1))) :
@@ -405,7 +405,7 @@ theorem nonempty_homologyIso_limit_puncturedSpectrumSections
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ)
     (hML : IsMittagLefflerCategorical (puncturedSpectrumCohomologySystem A S (i - 1))) :

@@ -105,8 +105,8 @@ theorem isIso_restrictedModification_affineChart
     (projectiveLineAffineChart (q ≫ f))).paste_horiz
     (IsPullback.of_hasPullback b (familyBaseChange f q))
   rw [projectiveLineAffineChart_comp_familyBaseChange] at H
-  let m : pullback (baseChangedModification f b q) (projectiveLineAffineChart (q ≫ f)) ⟶
-      pullback b (projectiveLineAffineChart f) :=
+  let m : Limits.pullback (baseChangedModification f b q) (projectiveLineAffineChart (q ≫ f)) ⟶
+      Limits.pullback b (projectiveLineAffineChart f) :=
     pullback.lift (pullback.fst _ _ ≫ pullback.fst b (familyBaseChange f q))
       (pullback.snd _ _ ≫ affineLineOverMap q)
       (by rw [Category.assoc (pullback.snd _ _)]; exact H.w)
@@ -119,7 +119,7 @@ theorem isIso_restrictedModification_affineChart
 
 /-- The canonical identification `W ×_X X' ≅ W' = W ×_{𝐏¹_X} 𝐏¹_{X'}`. -/
 def restrictedModificationIso :
-    pullback (modificationProjection f b) q ≅ pullback b (familyBaseChange f q) :=
+    Limits.pullback (modificationProjection f b) q ≅ Limits.pullback b (familyBaseChange f q) :=
   (IsPullback.of_hasPullback _ _).isoIsPullback _ _ (isPullback_baseChangedModification f b q)
 
 /-- The identification `W ×_X X' ≅ W'` is compatible with the maps to `W`. -/
@@ -145,7 +145,7 @@ theorem infinitySection_comp_familyBaseChange :
 /-- The canonical identification `W_∞ ×_X X' ≅ W'_∞` of the base change of the fibre at infinity
 with the fibre at infinity of the base change. -/
 def restrictedModificationInfinityIso :
-    pullback (modificationProjectionAtInfinity f b) q ≅
+    Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) (baseChangedModification f b q) :=
   (pullback.congrHom (modificationProjectionAtInfinity_eq_snd f b) rfl).trans
     ((pullbackLeftPullbackSndIso b (infinitySection f) q).trans

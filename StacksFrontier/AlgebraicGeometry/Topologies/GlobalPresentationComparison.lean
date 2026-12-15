@@ -131,21 +131,21 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- The universe lift appearing in `SheafOfModules.HasGlobalPresentation` is the functor
 `Stacks.SheafOfModules.moduleULift` on objects. -/
 theorem uliftForPresentation_eq_moduleULift (M : _root_.SheafOfModules.{r} R) :
-    _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} M =
+    uliftForPresentation.{u, v, r, r, max u v r} M =
       (moduleULift.{max u v r, r} R).obj M := rfl
 
 /-- The universe lift appearing in `SheafOfModules.HasGlobalPresentation` is the functor
 `Stacks.SheafOfModules.moduleULift` on morphisms. -/
 theorem uliftForPresentationMap_eq_moduleULift_map {M N : _root_.SheafOfModules.{r} R}
     (f : M ⟶ N) :
-    _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} f =
+    uliftForPresentationMap.{u, v, r, r, max u v r} f =
       (moduleULift.{max u v r, r} R).map f := rfl
 
 /-- Raising the universe of the sections of a sheaf of modules is fully faithful, so a morphism
 between two lifted modules is the lift of a unique morphism. -/
 noncomputable def uliftForPresentationHomEquiv (M N : _root_.SheafOfModules.{r} R) :
-    (M ⟶ N) ≃ (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} M ⟶
-      _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} N) :=
+    (M ⟶ N) ≃ (uliftForPresentation.{u, v, r, r, max u v r} M ⟶
+      uliftForPresentation.{u, v, r, r, max u v r} N) :=
   (moduleULiftFullyFaithful.{max u v r, r} R).homEquiv
 
 /-- The equivalence of `Stacks.SheafOfModules.uliftForPresentationHomEquiv` sends a morphism to
@@ -153,15 +153,15 @@ its universe lift. -/
 @[simp]
 theorem uliftForPresentationHomEquiv_apply {M N : _root_.SheafOfModules.{r} R} (f : M ⟶ N) :
     uliftForPresentationHomEquiv M N f =
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} f := rfl
+      uliftForPresentationMap.{u, v, r, r, max u v r} f := rfl
 
 /-- A morphism from the lifted structure sheaf to a lifted sheaf of modules is the same data as
 a global section of the module: the lift is fully faithful, and the structure sheaf is free of
 rank one. -/
 noncomputable def uliftForPresentationSectionsEquiv (N : _root_.SheafOfModules.{r} R) :
-    (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+    (uliftForPresentation.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.unit R) ⟶
-      _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} N) ≃ N.sections :=
+      uliftForPresentation.{u, v, r, r, max u v r} N) ≃ N.sections :=
   (uliftForPresentationHomEquiv (_root_.SheafOfModules.unit R) N).symm.trans N.unitHomEquiv
 
 /-- On an essentially small site the global sections of a sheaf of modules form a type in the
@@ -235,7 +235,7 @@ bijections, as the instances the universe lift of sheaves of modules needs. -/
 private theorem hasSheafify_and_wEqualsLocallyBijective_addCommGrpCat (J : GrothendieckTopology C) :
     HasSheafify J AddCommGrpCat.{max u v r} ∧
       J.WEqualsLocallyBijective AddCommGrpCat.{max u v r} :=
-  ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r, v, u} J,
+  ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r, v, u} J,
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r, u, v} J⟩
 
 variable [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
@@ -328,11 +328,11 @@ of the structure sheaf**, indexed by the `ULift` of the original index type.  Th
 noncomputable def isColimitCofanUliftForPresentationFree (I : Type r) :
     IsColimit (Cofan.mk
       (f := fun _ : ULift.{max u v r} I =>
-        _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+        uliftForPresentation.{u, v, r, r, max u v r}
           (_root_.SheafOfModules.unit R))
-      (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+      (uliftForPresentation.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.free I))
-      fun j => _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+      fun j => uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree j.down)) := by
   have := preservesColimitsOfShape_moduleULift (R := R) I
   exact isColimitCofanULift ((Cofan.isColimitMapCoconeEquiv (moduleULift.{max u v r, r} R) _
@@ -385,11 +385,11 @@ theorem epi_kernel_lift_presentationRelationsHom (P : N.Presentation) :
 /-- The universe lifts of the two morphisms of a `SheafOfModules.Presentation` compose to
 zero. -/
 theorem uliftForPresentationMap_presentationRelationsHom_comp (P : N.Presentation) :
-    _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+    uliftForPresentationMap.{u, v, r, r, max u v r}
         (presentationRelationsHom P) ≫
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+      uliftForPresentationMap.{u, v, r, r, max u v r}
         P.generators.π = 0 := by
-  rw [← _root_.SheafOfModules.uliftForPresentationMap_comp,
+  rw [← uliftForPresentationMap_comp,
     presentationRelationsHom_comp_generators_π]
   ext X x
   exact ULift.ext rfl
@@ -400,10 +400,10 @@ every section it kills lies locally in the submodule generated by the relations,
 relations surject onto its kernel. -/
 noncomputable def isColimitCokernelCoforkPresentation (P : N.Presentation) :
     IsColimit (CokernelCofork.ofπ
-      (_root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} P.generators.π)
+      (uliftForPresentationMap.{u, v, r, r, max u v r} P.generators.π)
       (uliftForPresentationMap_presentationRelationsHom_comp P)) := by
   have : HasSheafify J AddCommGrpCat.{max u v r} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r, v, u} J
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r, u, v} J
   exact isColimitCokernelCoforkMapModuleULift.{max u v r, r, r, u, v} (presentationRelationsHom P)
@@ -418,7 +418,7 @@ modules admitting a `SheafOfModules.Presentation` admits a
 diagram to a cokernel diagram, and it carries the two free sheaves of modules to coproducts of
 copies of the lifted structure sheaf. -/
 theorem hasGlobalPresentation_of_presentation (P : N.Presentation) :
-    N.HasGlobalPresentation :=
+    (HasGlobalPresentation N) :=
   ⟨ULift.{max u v r} P.generators.I, ULift.{max u v r} P.relations.I, _, _, _, _,
     ⟨isColimitCofanUliftForPresentationFree P.generators.I⟩,
     ⟨isColimitCofanUliftForPresentationFree P.relations.I⟩,
@@ -438,16 +438,16 @@ relations along. -/
 theorem exists_generatingSections_of_isColimit_cofan
     {M : _root_.SheafOfModules.{r} R} (hsmall : Small.{r} M.sections)
     {I : Type (max u v r)} {Pt : _root_.SheafOfModules.{max u v r} R}
-    {ι : I → (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+    {ι : I → (uliftForPresentation.{u, v, r, r, max u v r}
       (_root_.SheafOfModules.unit R) ⟶ Pt)}
     (hPt : IsColimit (Cofan.mk Pt ι))
-    (p : Pt ⟶ _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} M)
+    (p : Pt ⟶ uliftForPresentation.{u, v, r, r, max u v r} M)
     (hp : Epi p) :
     ∃ (G : M.GeneratingSections)
-      (θ : Pt ⟶ _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+      (θ : Pt ⟶ uliftForPresentation.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.free (R := R) G.I)),
       Epi θ ∧
-        θ ≫ _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} G.π = p := by
+        θ ≫ uliftForPresentationMap.{u, v, r, r, max u v r} G.π = p := by
   classical
   have := hsmall
   have := hp
@@ -467,18 +467,18 @@ theorem exists_generatingSections_of_isColimit_cofan
       (equivShrink {x : M.sections // x ∈ Set.range σ}).symm k := Subtype.ext hi
     simp only [hc, hk, Equiv.apply_symm_apply]
   set g : _root_.SheafOfModules.free (R := R) I' ⟶ M := M.freeHomEquiv.symm s' with hg
-  set θ : Pt ⟶ _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r}
+  set θ : Pt ⟶ uliftForPresentation.{u, v, r, r, max u v r}
       (_root_.SheafOfModules.free (R := R) I') :=
     Cofan.IsColimit.desc hPt (fun i =>
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+      uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree (c i))) with hθ
   have hinj : ∀ i, (Cofan.mk Pt ι).inj i ≫ θ =
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+      uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree (c i)) := fun i => Cofan.IsColimit.fac hPt _ i
-  have hfac : θ ≫ _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} g = p := by
+  have hfac : θ ≫ uliftForPresentationMap.{u, v, r, r, max u v r} g = p := by
     refine Cofan.IsColimit.hom_ext hPt _ _ fun i => ?_
     change (Cofan.mk Pt ι).inj i ≫ θ ≫ _ = (Cofan.mk Pt ι).inj i ≫ p
-    rw [← Category.assoc, hinj i, ← _root_.SheafOfModules.uliftForPresentationMap_comp]
+    rw [← Category.assoc, hinj i, ← uliftForPresentationMap_comp]
     have h2 : _root_.SheafOfModules.ιFree (c i) ≫ g = M.unitHomEquiv.symm (σ i) := by
       rw [← hcs i, ← _root_.SheafOfModules.unitHomEquiv_symm_freeHomEquiv_apply g (c i), hg,
         Equiv.apply_symm_apply]
@@ -493,15 +493,15 @@ theorem exists_generatingSections_of_isColimit_cofan
     refine Cofan.IsColimit.hom_ext (isColimitCofanUliftForPresentationFree (R := R) I') _ _
       fun j => ?_
     obtain ⟨i, hi⟩ := hcsurj j.down
-    have h4 : _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+    have h4 : uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree (R := R) j.down) = (Cofan.mk Pt ι).inj i ≫ θ := by
       rw [hinj i, hi]
-    change _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+    change uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree (R := R) j.down) ≫ ψ₁ =
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r}
+      uliftForPresentationMap.{u, v, r, r, max u v r}
         (_root_.SheafOfModules.ιFree (R := R) j.down) ≫ ψ₂
     rw [h4, Category.assoc, hψ, Category.assoc]
-  have hgepi : Epi (_root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} g) :=
+  have hgepi : Epi (uliftForPresentationMap.{u, v, r, r, max u v r} g) :=
     epi_of_epi_fac hfac
   have : (moduleULift.{max u v r, r} R).Faithful :=
     (moduleULiftFullyFaithful.{max u v r, r} R).faithful
@@ -521,20 +521,20 @@ admissible index type; after that replacement the presenting morphism is still a
 of the original relations composed with the comparison morphism, so the relation coproduct still
 surjects onto the new kernel and the same replacement applies to it. -/
 theorem nonempty_presentation_of_hasGlobalPresentation [EssentiallySmall.{r} C]
-    (h : N.HasGlobalPresentation) : Nonempty N.Presentation := by
+    (h : (HasGlobalPresentation N)) : Nonempty N.Presentation := by
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective_addCommGrpCat.{u, v, r} J
   obtain ⟨I, K, Pt, Q, ι, κ, ⟨hPt⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := h
   have hbepi : Epi b := Cofork.IsColimit.epi hcok
   obtain ⟨G, θ, hθepi, hfac⟩ :=
     exists_generatingSections_of_isColimit_cofan (small_sections N) hPt b hbepi
-  have hπepi : Epi (_root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} G.π) :=
+  have hπepi : Epi (uliftForPresentationMap.{u, v, r, r, max u v r} G.π) :=
     epi_of_epi_fac hfac
   have hz : (a ≫ θ) ≫
-      _root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} G.π = 0 := by
+      uliftForPresentationMap.{u, v, r, r, max u v r} G.π = 0 := by
     rw [Category.assoc, hfac]; exact hab
   have hck := isColimitCokernelCoforkOfEpiComp hab hcok hfac hz
   let S := ShortComplex.mk (a ≫ θ)
-    (_root_.SheafOfModules.uliftForPresentationMap.{u, v, r, r, max u v r} G.π) hz
+    (uliftForPresentationMap.{u, v, r, r, max u v r} G.π) hz
   have hSex : S.Exact := ShortComplex.exact_of_g_is_cokernel S hck
   have hlift : Epi (kernel.lift S.g S.f S.zero) := hSex.epi_kernelLift
   have := preservesFiniteLimits_moduleULift.{u, v, r} (R := R)
@@ -552,7 +552,7 @@ theorem nonempty_presentation_of_hasGlobalPresentation [EssentiallySmall.{r} C]
 /-- **The two encodings of Stacks 03DL(6) agree** on a site that is essentially small in the
 universe of the sections of the ring sheaf. -/
 theorem nonempty_presentation_iff_hasGlobalPresentation [EssentiallySmall.{r} C] :
-    Nonempty N.Presentation ↔ N.HasGlobalPresentation :=
+    Nonempty N.Presentation ↔ (HasGlobalPresentation N) :=
   ⟨fun h => h.elim hasGlobalPresentation_of_presentation,
     nonempty_presentation_of_hasGlobalPresentation⟩
 

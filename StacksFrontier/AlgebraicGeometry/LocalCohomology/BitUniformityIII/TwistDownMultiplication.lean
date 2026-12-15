@@ -102,7 +102,7 @@ commuting a degree-zero scalar past `twistDownMap`.
 
 open CategoryTheory Polynomial
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistScalarSheafMap twistedDegree_zero
   twistScalarSheafMap_mul twistScalarSheafMap_one)
 

@@ -73,9 +73,10 @@ The coefficient ring `Λ` lives in the universe of the schemes, as in
 * [Stacks Project, Tag 05K0](https://stacks.math.columbia.edu/tag/05K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -86,12 +87,13 @@ attribute [local instance 1100] AlgebraicGeometry.IsFinite.instLocallyOfFiniteTy
   AlgebraicGeometry.instLocallyQuasiFiniteOfIsFinite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ]
 
 section ExtensionByZero
 
-variable {X Xbar : B.Scheme} (j : X ⟶ Xbar) [IsOpenImmersion (B.inclusion.map j)]
+variable {X Xbar : B.Scheme} (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 /-- Restriction of sheaves of `Λ`-modules along an open immersion `j : X ⟶ X̄` of a big étale
 site, on the small étale sites of the site: precomposition with composition with `j`. -/
@@ -178,8 +180,8 @@ end ExtensionByZero
 
 section Transport
 
-variable {X Y : B.Scheme} (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+variable {X Y : B.Scheme} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The direct image with compact support `f_!` of Stacks 0F6R, with coefficients in `Λ`, on
 Mathlib's small étale sites**: the `Λ`-linear `f_!` of the size-bounded small étale sites,
@@ -244,7 +246,7 @@ section Factorization
 open Stacks.EtaleCohomology
 
 variable {X Xbar Y : B.Scheme} (j : X ⟶ Xbar) (fbar : Xbar ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] [IsFinite (B.inclusion.map fbar)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] [AlgebraicGeometry.IsFinite (B.inclusion.map fbar)]
 
 /-- **Stacks 0F52 on Mathlib's small étale sites**: for `f = j ≫ f̄` with `j` an open immersion
 and `f̄` finite, the transported `f_!` is extension by zero along `j` followed by the direct image
@@ -293,15 +295,18 @@ morphism.** -/
 def derivedLowerShriekCompactificationOfFactorizationIso :
     derivedLowerShriek.{u, u} (B.inclusion.map (j ≫ fbar))
         (compactificationOfFactorization B j fbar) Λ ≅
-      (etaleModulesFShriek B Λ (j ≫ fbar)).mapDerivedCategoryPlus :=
+      (haveI := etaleModulesFShriek_additive B Λ (j ≫ fbar)
+       haveI := etaleModulesFShriek_preservesFiniteLimits B Λ (j ≫ fbar)
+       haveI := etaleModulesFShriek_preservesFiniteColimits B Λ (j ≫ fbar)
+       CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModulesFShriek B Λ (j ≫ fbar))) :=
   haveI := etaleModulesFShriek_additive B Λ (j ≫ fbar)
   haveI := etaleModulesFShriek_preservesFiniteLimits B Λ (j ≫ fbar)
   haveI := etaleModulesFShriek_preservesFiniteColimits B Λ (j ≫ fbar)
   Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
         (etaleModuleExtensionByZero.{u, u} Λ (B.inclusion.map j))) _ ≪≫
     Functor.isoWhiskerLeft _
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
         (etaleModuleDirectImage.{u, u} Λ (B.inclusion.map fbar))) ≪≫
     Stacks.DerivedFunctor.mapDerivedCategoryPlusCompIso _ _ ≪≫
     Stacks.DerivedFunctor.mapDerivedCategoryPlusNatIso
@@ -318,8 +323,8 @@ open Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [QuasiCompact (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)]
   [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj]
 
 /-- **Stacks 0GKM on `D⁺_tors(X_étale, Λ)`.** For every compactification `j` of a quasi-finite
@@ -367,42 +372,42 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- A morphism of schemes locally of finite type, read as a morphism of a big étale site
 containing its source and target, is locally of finite type. -/
-instance locallyOfFiniteType_inclusion_map_homMk {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (hX : B.Contains X) (hY : B.Contains Y) :
-    LocallyOfFiniteType (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-  inferInstanceAs (LocallyOfFiniteType f)
+instance locallyOfFiniteType_inclusion_map_homMk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : B.Contains X) (hY : B.Contains Y) :
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType f)
 
 /-- A locally quasi-finite morphism of schemes, read as a morphism of a big étale site containing
 its source and target, is locally quasi-finite. -/
-instance locallyQuasiFinite_inclusion_map_homMk {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
-    LocallyQuasiFinite (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-  inferInstanceAs (LocallyQuasiFinite f)
+instance locallyQuasiFinite_inclusion_map_homMk {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
+    AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyQuasiFinite f)
 
 /-- The transported `f_!` of a morphism of schemes read in a big étale site is additive. -/
-instance etaleModulesFShriek_homMk_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
+instance etaleModulesFShriek_homMk_additive {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
     (etaleModulesFShriek B Λ (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)).Additive :=
   etaleModulesFShriek_additive B Λ _
 
 /-- The transported `f_!` of a morphism of schemes read in a big étale site preserves finite
 limits. -/
-instance etaleModulesFShriek_homMk_preservesFiniteLimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
+instance etaleModulesFShriek_homMk_preservesFiniteLimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
     PreservesFiniteLimits
       (etaleModulesFShriek B Λ (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
   etaleModulesFShriek_preservesFiniteLimits B Λ _
 
 /-- The transported `f_!` of a morphism of schemes read in a big étale site preserves finite
 colimits. -/
-instance etaleModulesFShriek_homMk_preservesFiniteColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
+instance etaleModulesFShriek_homMk_preservesFiniteColimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (hX : B.Contains X) (hY : B.Contains Y) :
     PreservesFiniteColimits
       (etaleModulesFShriek B Λ (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
   etaleModulesFShriek_preservesFiniteColimits B Λ _
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyQuasiFinite f]
-  [LocallyOfFiniteType f] [QuasiCompact f] [CompactSpace Y] [QuasiSeparatedSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyQuasiFinite f]
+  [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [CompactSpace Y] [QuasiSeparatedSpace Y]
   (hX : B.Contains X) (hY : B.Contains Y)
 
 /-- **Stacks 0GKM** for the functors `Rf_! : D⁺_tors(X_étale, Λ) ⥤ D⁺_tors(Y_étale, Λ)` of
@@ -424,10 +429,10 @@ theorem nonempty_derivedLowerShriek_iso_fShriek (j : CompactificationOf (Over.mk
       (isTorsionPlus.{u, u} Λ X).ι ⋙ DerivedCategory.Plus.ι ⋙
         (etaleModulesFShriek B Λ
           (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)).mapDerivedCategory) := by
-  have : IsSeparated (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-    inferInstanceAs (IsSeparated f)
-  have : QuasiCompact (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-    inferInstanceAs (QuasiCompact f)
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+    inferInstanceAs (AlgebraicGeometry.IsSeparated f)
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact f)
   have : CompactSpace (B.obj Y hY).obj := inferInstanceAs (CompactSpace Y)
   have : QuasiSeparatedSpace (B.obj Y hY).obj := inferInstanceAs (QuasiSeparatedSpace Y)
   exact nonempty_derivedLowerShriek_iso_mapDerivedCategory B Λ
@@ -449,10 +454,10 @@ theorem nonempty_derivedLowerShriekUnbounded_iso_fShriek (hΛ : ∃ m : ℕ, 0 <
     Nonempty (derivedLowerShriekUnbounded.{u, u} f j Λ ≅
       (etaleModulesFShriek B Λ
         (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)).mapDerivedCategory) := by
-  have : IsSeparated (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-    inferInstanceAs (IsSeparated f)
-  have : QuasiCompact (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
-    inferInstanceAs (QuasiCompact f)
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+    inferInstanceAs (AlgebraicGeometry.IsSeparated f)
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (ObjectProperty.homMk f : B.obj X hX ⟶ B.obj Y hY)) :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact f)
   have : CompactSpace (B.obj Y hY).obj := inferInstanceAs (CompactSpace Y)
   have : QuasiSeparatedSpace (B.obj Y hY).obj := inferInstanceAs (QuasiSeparatedSpace Y)
   exact nonempty_derivedLowerShriekUnbounded_iso_mapDerivedCategory B Λ
@@ -463,3 +468,4 @@ end Schemes
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

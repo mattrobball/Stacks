@@ -78,7 +78,7 @@ theorem germFunctionField_eq_germToFunctionField (Y : Scheme.{u}) [IrreducibleSp
   rfl
 
 /-- **The germ at the generic point of an integral scheme is injective.** -/
-theorem germFunctionField_injective (Y : Scheme.{u}) [IsIntegral Y] {U : Y.Opens}
+theorem germFunctionField_injective (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] {U : Y.Opens}
     (hU : genericPoint ↥Y ∈ U) :
     Function.Injective (germFunctionField Y hU).hom :=
   @Scheme.germToFunctionField_injective Y _ U ⟨⟨genericPoint ↥Y, hU⟩⟩
@@ -137,7 +137,7 @@ theorem exists_opens_polynomial_map_eq (Y : Scheme.{u}) [IrreducibleSpace Y]
 sections of a nonempty open can be taken monic of the same degree: the germ map of an integral
 scheme is injective, so it neither lowers the degree nor moves the leading coefficient away
 from `1`. -/
-theorem exists_opens_monic_polynomial_map_eq (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_opens_monic_polynomial_map_eq (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     {p : Polynomial ↑Y.functionField} (hp : p.Monic) :
     ∃ (U : Y.Opens) (hU : genericPoint ↥Y ∈ U) (q : Polynomial ↑Γ(Y, U)),
       q.Monic ∧ q.natDegree = p.natDegree ∧ q.map (germFunctionField Y hU).hom = p := by

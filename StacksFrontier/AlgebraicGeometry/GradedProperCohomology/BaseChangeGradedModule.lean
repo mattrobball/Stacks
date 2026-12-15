@@ -337,7 +337,7 @@ variable {X : Scheme.{u}} (A : Type u) [CommRing A] {B : Type u} [CommRing B] [A
 This is `baseChangeIsoRelativeSpecGradedTildePullback`, which is an isomorphism in `Over X`,
 read through `Over.forget X`. -/
 public noncomputable def baseChangeIsoRelativeSpec :
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f ≅
+    Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f ≅
       relativeSpec (gradedTildePullbackAlgebraSheaf A 𝒜 f) :=
   (Over.forget X).mapIso (baseChangeIsoRelativeSpecGradedTildePullback A 𝒜 f)
 
@@ -356,7 +356,7 @@ public theorem isQuasicoherent_pullback_baseChangeIsoRelativeSpec
     (G : (relativeSpec (gradedTildePullbackAlgebraSheaf A 𝒜 f)).Modules) [G.IsQuasicoherent] :
     ((Scheme.Modules.pullback (baseChangeIsoRelativeSpec A 𝒜 f).hom).obj G).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).ringCatSheaf).prop_of_iso
+      (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).ringCatSheaf).prop_of_iso
     ((Scheme.Modules.restrictFunctorIsoPullback (baseChangeIsoRelativeSpec A 𝒜 f).hom).app G)
     (Scheme.Modules.isQuasicoherent_restrictFunctor (baseChangeIsoRelativeSpec A 𝒜 f).hom G)
 
@@ -376,7 +376,7 @@ public noncomputable def pushforwardPullbackBaseChangeIso
         (relativeSpecToBase (gradedTildePullbackAlgebraSheaf A 𝒜 f))).obj G :=
   ((Scheme.Modules.pushforward
     (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).mapIso
-      ((Scheme.Modules.pullbackIsoPushforward
+      ((AlgebraicGeometry.Scheme.Modules.pullbackIsoPushforward
         (baseChangeIsoRelativeSpec A 𝒜 f).symm).app G)).trans
     (((Scheme.Modules.pushforwardComp (baseChangeIsoRelativeSpec A 𝒜 f).inv
       (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).app G).trans
@@ -389,7 +389,7 @@ identification `X' ≅ Spec_X(𝓑)` of [Stacks, Tag 01LX]. The module `ℱ'` of
 produces. -/
 public abbrev baseChangeModuleOfRelativeSpec
     (G : (relativeSpec (gradedTildePullbackAlgebraSheaf A 𝒜 f)).Modules) :
-    (pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).Modules :=
+    (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).Modules :=
   (Scheme.Modules.pullback (baseChangeIsoRelativeSpec A 𝒜 f).hom).obj G
 
 /-- **The ungraded realization of the graded `𝓑`-module `ℱ`, read as a quasi-coherent
@@ -484,7 +484,7 @@ public theorem exists_isQuasicoherent_pushforward_baseChange_iso_intCoprod
     (F : SheafOfModules.GradedModule.{u, u, u}
       (Stacks.Conormal.gradedPullback f (gradedTildeOf A 𝒜)))
     (hF : ∀ n : ℤ, (F.piece n).IsQuasicoherent) :
-    ∃ F' : (pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).Modules,
+    ∃ F' : (Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f).Modules,
       F'.IsQuasicoherent ∧
       Nonempty ((Scheme.Modules.pushforward
         (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).obj F' ≅

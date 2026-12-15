@@ -26,13 +26,14 @@ essential-surjectivity half of Stacks 09RF.
   ring is, up to isomorphism, the derived pullback of a perfect object at some stage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isPerfect_derivedPullback)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (isPerfect_derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -77,3 +78,4 @@ theorem exists_isPerfect_stage {J : Type u} [Category.{u} J] [IsFiltered J]
 end AlgebraicGeometry.AffinePerfectLimit
 
 end
+end Stacks

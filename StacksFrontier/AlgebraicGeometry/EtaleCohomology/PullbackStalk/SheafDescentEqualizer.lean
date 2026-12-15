@@ -56,9 +56,10 @@ canonical descent datum carry the corresponding transport along
 * [Stacks Project, Tag 0GEZ](https://stacks.math.columbia.edu/tag/0GEZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u
 
@@ -191,3 +192,4 @@ public theorem smallEtaleDescentComparison_adjoint :
 end AlgebraicGeometry
 
 end
+end Stacks

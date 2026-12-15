@@ -50,17 +50,19 @@ subspace on `V` gives `Z₂` with `|O₁| ⊆ |Z₂|` and `|Z₂| ∩ |V| = ∅`
 * [Stacks Project, Tag 080P](https://stacks.math.columbia.edu/tag/080P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A finitely presented closed subspace containing one quasi-compact open subspace and
 avoiding a disjoint one.**  Let `X` be a quasi-compact and quasi-separated algebraic space and
@@ -71,7 +73,7 @@ those of `V`.
 The whole of `V`, a finitely presented closed subspace of `V`, has no points over `U ∩ V`, so
 it extends to such a `Z` with `Z ∩ V = V` by
 `AlgebraicGeometry.Space.exists_closedSubspace_extension_disjoint`. -/
-theorem exists_closedSubspace_disjoint_superset (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_closedSubspace_disjoint_superset (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U V : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U) (hV : IsOpenSubspace B S hS V)
@@ -115,7 +117,7 @@ quasi-compact open complement of `Z₁`; the blowup in `Z₁ ∩ Z₂` is then t
 `exists_isAdmissibleBlowup_disjoint_openSubspace_decomposition_of_closedSubspaces`. -/
 @[stacks 086F]
 theorem exists_isAdmissibleBlowup_disjoint_openSubspace_decomposition'
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U V : OpenSubspaces B S hS X.obj)
@@ -157,3 +159,4 @@ theorem exists_isAdmissibleBlowup_disjoint_openSubspace_decomposition'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

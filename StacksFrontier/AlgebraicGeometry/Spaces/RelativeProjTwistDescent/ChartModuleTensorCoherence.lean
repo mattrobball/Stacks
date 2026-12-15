@@ -62,7 +62,7 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D] [mD 
 
 /-- The composite of comparisons of `G₁` with the comparison `δ₂` of `G₂`, read through the
 conjugation `tD` on the target, is compatible with the associators. -/
-private theorem comp_conj_associativity
+private theorem _root_.Stacks.comp_conj_associativity
     (hw₃l : ∀ (a : D) {b b' : D} (g : b ⟶ b'), w₃l a g = (tD a b).inv ≫ (a ◁ g) ≫ (tD a b').hom)
     (hw₃r : ∀ {a a' : D} (g : a ⟶ a') (b : D), w₃r g b = (tD a b).inv ≫ (g ▷ b) ≫ (tD a' b).hom)
     (hR : ∀ (a : C₂) {b b' : C₂} (g : b ⟶ b'),
@@ -125,7 +125,7 @@ private theorem comp_conj_associativity
 
 /-- The composite of comparisons of `G₁` with the comparison `δ₂` of `G₂`, read through the
 conjugation `tD` on the target, is compatible with the braidings. -/
-private theorem comp_conj_braiding [bD : BraidedCategory D] {M N MN NM : C₁} (b₁ : MN ⟶ NM)
+private theorem _root_.Stacks.comp_conj_braiding [bD : BraidedCategory D] {M N MN NM : C₁} (b₁ : MN ⟶ NM)
     (dMN : G₁.obj MN ≅ T₂ (G₁.obj M) (G₁.obj N)) (dNM : G₁.obj NM ≅ T₂ (G₁.obj N) (G₁.obj M))
     (b₂ : T₂ (G₁.obj M) (G₁.obj N) ⟶ T₂ (G₁.obj N) (G₁.obj M))
     (h₁ : G₁.map b₁ ≫ dNM.hom = dMN.hom ≫ b₂)
@@ -146,7 +146,7 @@ private theorem comp_conj_braiding [bD : BraidedCategory D] {M N MN NM : C₁} (
 /-- The composite of the comparison `dOM` of `G₁` with the comparison `δ₂` of `G₂`, read through
 the conjugation `tD` on the target, is compatible with the left unitors, the units being matched by
 `ε`. -/
-private theorem comp_conj_leftUnitality
+private theorem _root_.Stacks.comp_conj_leftUnitality
     (hw₃r : ∀ {a a' : D} (g : a ⟶ a') (b : D), w₃r g b = (tD a b).inv ≫ (g ▷ b) ≫ (tD a' b).hom)
     {M OM u₁ : C₁} {u₂ : C₂} (l₁ : OM ⟶ M)
     (dOM : G₁.obj OM ≅ T₂ (G₁.obj u₁) (G₁.obj M)) (e₁ : G₁.obj u₁ ⟶ u₂)
@@ -168,7 +168,7 @@ private theorem comp_conj_leftUnitality
 /-- The composite of the comparison `dMO` of `G₁` with the comparison `δ₂` of `G₂`, read through
 the conjugation `tD` on the target, is compatible with the right unitors, the units being matched
 by `ε`. -/
-private theorem comp_conj_rightUnitality
+private theorem _root_.Stacks.comp_conj_rightUnitality
     (hw₃l : ∀ (a : D) {b b' : D} (g : b ⟶ b'), w₃l a g = (tD a b).inv ≫ (a ◁ g) ≫ (tD a b').hom)
     {M MO u₁ : C₁} {u₂ : C₂} (r₁ : MO ⟶ M)
     (dMO : G₁.obj MO ≅ T₂ (G₁.obj M) (G₁.obj u₁)) (e₁ : G₁.obj u₁ ⟶ u₂)
@@ -398,20 +398,20 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesMonoidalCategory Stacks.AlgebraicGeometry.Space.modulesBraidedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The associator of the tensor product sheaf of Tag 01CA, between quasi-coherent tensor
 products on the scheme underlying `U`. -/
-abbrev quasicoherentAssociator
+abbrev _root_.Stacks.AlgebraicGeometry.Space.quasicoherentAssociator
     (M N K : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    quasicoherentTensorObj B S hS U (quasicoherentTensorObj B S hS U M N) K ≅
-      quasicoherentTensorObj B S hS U M (quasicoherentTensorObj B S hS U N K) :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+    Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U (Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U M N) K ≅
+      Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U M (Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U N K) :=
   ObjectProperty.isoMk _ (MonoidalCategoryStruct.associator (self :=
-      ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf ((BigFppfOver.toScheme B S hS).obj
-          U).zariskiRingedSite.toRingedTopos.O).toMonoidalCategoryStruct)) M.obj N.obj K.obj)
+      ((Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+          U)).toRingedTopos.O).toMonoidalCategoryStruct)) M.obj N.obj K.obj)
 
 section Irreducible
 
@@ -422,80 +422,80 @@ attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor
 associators: for quasi-coherent modules `M`, `N`, `K` on the scheme underlying `U`, the two ways
 of identifying `((M ⊗ N) ⊗ K)_{yoneda U}` with `M_{yoneda U} ⊗ (N_{yoneda U} ⊗ K_{yoneda U})`
 agree. -/
-theorem representedQuasicoherentSchemeTensorIso_associativity
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso_associativity
     (M N K : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map
-        (quasicoherentAssociator B S hS U M N K).hom).hom ≫
-      (representedQuasicoherentSchemeTensorIso B S hS U M
-        (quasicoherentTensorObj B S hS U N K)).hom ≫
-      MonoidalCategoryStruct.whiskerLeft (C := Modules.{u, u} B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
-        (representedQuasicoherentSchemeTensorIso B S hS U N K).hom =
-    (representedQuasicoherentSchemeTensorIso B S hS U
-        (quasicoherentTensorObj B S hS U M N) K).hom ≫
-      MonoidalCategoryStruct.whiskerRight (C := Modules.{u, u} B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-        (representedQuasicoherentSchemeTensorIso B S hS U M N).hom
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj K).obj ≫
-      (MonoidalCategoryStruct.associator (C := Modules.{u, u} B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj K).obj).hom := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.map
+        (Stacks.AlgebraicGeometry.Space.quasicoherentAssociator B S hS U M N K).hom).hom ≫
+      (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U M
+        (Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U N K)).hom ≫
+      MonoidalCategoryStruct.whiskerLeft (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
+        (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U N K).hom =
+    (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U
+        (Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U M N) K).hom ≫
+      MonoidalCategoryStruct.whiskerRight (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+        (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U M N).hom
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj K).obj ≫
+      (MonoidalCategoryStruct.associator (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj K).obj).hom := by
   refine Stacks.SheafOfModules.pullbackTensorIsoTransport_comp_associativity
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (Stacks.SheafOfModules.reindexRingedToposModulesHom (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U))
-    (Stacks.SheafOfModules.pullbackModulesReindexIso (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U))
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (Stacks.SheafOfModules.reindexRingedToposModulesHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))
+    (Stacks.SheafOfModules.pullbackModulesReindexIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))
     M.obj N.obj K.obj _ ?_ _ ?_ _ ?_ _ ?_ _ ?_
   all_goals first
-    | exact representedQuasicoherentSchemeEquivalence_functor_map_hom B S hS U _
-    | exact representedQuasicoherentSchemeTensorIso_eq B S hS U _ _
+    | exact Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence_functor_map_hom B S hS U _
+    | exact Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso_eq B S hS U _ _
 
 /-- The braiding of the tensor product sheaf of Tag 01CA, between quasi-coherent tensor products
 on the scheme underlying `U`. -/
-abbrev quasicoherentBraiding (M N : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    quasicoherentTensorObj B S hS U M N ≅ quasicoherentTensorObj B S hS U N M :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.quasicoherentBraiding (M N : (SheafOfModules.isQuasicoherent
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+    Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U M N ≅ Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS U N M :=
   ObjectProperty.isoMk _ (BraidedCategory.braiding (self :=
       (Stacks.SheafOfModules.Strict.braidedUnderlyingRingSheaf
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O)) M.obj N.obj)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O)) M.obj N.obj)
 
 /-- The tensor identification of Stacks 03DX (2) on a representable is compatible with the
 braidings. -/
-theorem representedQuasicoherentSchemeTensorIso_braiding (M N : (SheafOfModules.isQuasicoherent
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map
-        (quasicoherentBraiding B S hS U M N).hom).hom ≫
-      (representedQuasicoherentSchemeTensorIso B S hS U N M).hom =
-    (representedQuasicoherentSchemeTensorIso B S hS U M N).hom ≫
-      (BraidedCategory.braiding (C := Modules.{u, u} B S hS (yoneda.obj U)
-          (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
-        ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj).hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso_braiding (M N : (SheafOfModules.isQuasicoherent
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
+    ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.map
+        (Stacks.AlgebraicGeometry.Space.quasicoherentBraiding B S hS U M N).hom).hom ≫
+      (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U N M).hom =
+    (Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso B S hS U M N).hom ≫
+      (BraidedCategory.braiding (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (yoneda.obj U)
+          (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
+        ((Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence B S hS U).functor.obj N).obj).hom := by
   refine Stacks.SheafOfModules.pullbackTensorIsoTransport_comp_braiding
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (Stacks.SheafOfModules.reindexRingedToposModulesHom (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U))
-    (Stacks.SheafOfModules.pullbackModulesReindexIso (SmallEtale.topology B S hS (yoneda.obj U))
-      (representedSmallEtaleEquivalence B S hS U)
-      (representedSchemeCommRingStructureSheaf B S hS U))
+    (Stacks.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property)
+    (Stacks.SheafOfModules.reindexRingedToposModulesHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))
+    (Stacks.SheafOfModules.pullbackModulesReindexIso (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj U))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeCommRingStructureSheaf B S hS U))
     M.obj N.obj _ ?_ _ ?_ _ ?_
   all_goals first
-    | exact representedQuasicoherentSchemeEquivalence_functor_map_hom B S hS U _
-    | exact representedQuasicoherentSchemeTensorIso_eq B S hS U _ _
+    | exact Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeEquivalence_functor_map_hom B S hS U _
+    | exact Stacks.AlgebraicGeometry.Space.representedQuasicoherentSchemeTensorIso_eq B S hS U _ _
 
 end Irreducible
 

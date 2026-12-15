@@ -184,7 +184,7 @@ lemma pOpcycles_comp_fromLeftDerivedZero'_aug0 {A : Type*} [Category A] [Abelian
     [G.Additive] :
     HomologicalComplex.pOpcycles
         ((G.mapHomologicalComplex (ComplexShape.down ℕ)).obj P.complex) 0 ≫
-      P.fromLeftDerivedZero' G = G.map (ProjectiveResolution.aug0 P) :=
+      P.fromLeftDerivedZero' G = G.map (CategoryTheory.ProjectiveResolution.aug0 P) :=
   ProjectiveResolution.pOpcycles_comp_fromLeftDerivedZero' P G
 
 section Aux
@@ -195,17 +195,17 @@ variable [EnoughProjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v})]
 /-- The lift used to define the canonical map with identity coefficients is compatible with the
 degree-zero augmentations, in the `CategoryTheory.ProjectiveResolution.aug0` spelling. -/
 lemma lift'_f_zero_comp_aug0 (f : C' ⥤ C) (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u u' v}) :
-    (ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
-        ((presheafRestriction.{u, u', v} f).mapAugmentation
-          (ProjectiveResolution.of F).π)).f 0 ≫
-      (presheafRestriction.{u, u', v} f).map (ProjectiveResolution.aug0
+    (CategoryTheory.ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
+        ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f)
+          (ProjectiveResolution.of F).π))).f 0 ≫
+      (presheafRestriction.{u, u', v} f).map (CategoryTheory.ProjectiveResolution.aug0
         (ProjectiveResolution.of F)) =
-      ProjectiveResolution.aug0 (ProjectiveResolution.of (f.op ⋙ F)) := by
-  have h := ProjectiveResolution.lift'_commutes_zero
+      CategoryTheory.ProjectiveResolution.aug0 (ProjectiveResolution.of (f.op ⋙ F)) := by
+  have h := CategoryTheory.ProjectiveResolution.lift'_commutes_zero
     (𝟙 ((presheafRestriction.{u, u', v} f).obj F))
     (ProjectiveResolution.of ((presheafRestriction.{u, u', v} f).obj F))
-    (Functor.mapAugOf (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F))
-  simp only [Functor.mapAugmentation_f_zero] at h
+    (CategoryTheory.Functor.mapAugOf (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F))
+  simp only [CategoryTheory.Functor.mapAugmentation_f_zero] at h
   exact h
 
 /-- **In degree zero the canonical map on homology is the comparison of the two colimits**, read
@@ -218,14 +218,14 @@ lemma homologyMapAux_fromLeftDerivedZero (f : C' ⥤ C)
         colimit.pre F f.op := by
   rw [ProjectiveResolution.fromLeftDerivedZero_eq (ProjectiveResolution.of F) colim,
     ProjectiveResolution.fromLeftDerivedZero_eq (ProjectiveResolution.of (f.op ⋙ F)) colim]
-  dsimp only [homologyMapAux, ProjectiveResolution.transferHomology]
+  dsimp only [homologyMapAux, CategoryTheory.ProjectiveResolution.transferHomology]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   congr 1
   have hopc : HomologicalComplex.opcyclesMap
         ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).map
-            (ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
-              ((presheafRestriction.{u, u', v} f).mapAugmentation
-                (ProjectiveResolution.of F).π)) ≫
+            (CategoryTheory.ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
+              ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f)
+                (ProjectiveResolution.of F).π))) ≫
           colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) 0 ≫
         (ProjectiveResolution.of F).fromLeftDerivedZero' colim =
       (ProjectiveResolution.of (f.op ⋙ F)).fromLeftDerivedZero' colim ≫ colimit.pre F f.op := by
@@ -240,13 +240,13 @@ lemma homologyMapAux_fromLeftDerivedZero (f : C' ⥤ C)
         (colimitRestrictionPre.{u, u', v} f).app
           ((ProjectiveResolution.of F).complex.X 0) from rfl,
       ← (colimitRestrictionPre.{u, u', v} f).naturality
-        (ProjectiveResolution.aug0 (ProjectiveResolution.of F)), Functor.comp_map,
+        (CategoryTheory.ProjectiveResolution.aug0 (ProjectiveResolution.of F)), Functor.comp_map,
       ← Functor.map_comp_assoc, lift'_f_zero_comp_aug0, colimitRestrictionPre_app]
   have hhom : HomologicalComplex.homologyMap
         ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).map
-            (ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
-              ((presheafRestriction.{u, u', v} f).mapAugmentation
-                (ProjectiveResolution.of F).π)) ≫
+            (CategoryTheory.ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
+              ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f)
+                (ProjectiveResolution.of F).π))) ≫
           colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) 0 ≫
         (ChainComplex.isoHomologyι₀ ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).obj
           (ProjectiveResolution.of F).complex)).hom =
@@ -254,9 +254,9 @@ lemma homologyMapAux_fromLeftDerivedZero (f : C' ⥤ C)
           (ProjectiveResolution.of (f.op ⋙ F)).complex)).hom ≫
         HomologicalComplex.opcyclesMap
           ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).map
-              (ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
-                ((presheafRestriction.{u, u', v} f).mapAugmentation
-                  (ProjectiveResolution.of F).π)) ≫
+              (CategoryTheory.ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
+                ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f)
+                  (ProjectiveResolution.of F).π))) ≫
             colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) 0 := by
     rw [← cancel_epi (ChainComplex.isoHomologyι₀
         ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).obj
@@ -265,9 +265,9 @@ lemma homologyMapAux_fromLeftDerivedZero (f : C' ⥤ C)
       Category.comp_id]
   have key : HomologicalComplex.homologyMap
         ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).map
-            (ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
-              ((presheafRestriction.{u, u', v} f).mapAugmentation
-                (ProjectiveResolution.of F).π)) ≫
+            (CategoryTheory.ProjectiveResolution.lift' (𝟙 (f.op ⋙ F)) (ProjectiveResolution.of (f.op ⋙ F))
+              ((CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f)
+                (ProjectiveResolution.of F).π))) ≫
           colimitRestrictionPreComplex.{u, u', v} f (ProjectiveResolution.of F).complex) 0 ≫
         (ChainComplex.isoHomologyι₀ ((colim.mapHomologicalComplex (ComplexShape.down ℕ)).obj
             (ProjectiveResolution.of F).complex)).hom ≫
@@ -375,17 +375,17 @@ lemma homologyMapAux_eq_comp (f : C' ⥤ C) {F : Cᵒᵖ ⥤ AddCommGrpCat.{max 
         homologyMapAux.{u, u', v} f (𝟙 (f.op ⋙ F)) n := by
   have hφ : (ProjectiveResolution.lift t (ProjectiveResolution.of F')
           (ProjectiveResolution.of (f.op ⋙ F)) ≫
-        Functor.leftDerivedCompLift (presheafRestriction.{u, u', v} f)
+        CategoryTheory.Functor.leftDerivedCompLift (presheafRestriction.{u, u', v} f)
           (ProjectiveResolution.of F) (ProjectiveResolution.of (f.op ⋙ F))) ≫
-      (presheafRestriction.{u, u', v} f).mapAugmentation (ProjectiveResolution.of F).π =
+      (CategoryTheory.Functor.mapAugmentation (presheafRestriction.{u, u', v} f) (ProjectiveResolution.of F).π) =
       (ProjectiveResolution.of F').π ≫ (ChainComplex.single₀ _).map t := by
-    rw [Category.assoc, ProjectiveResolution.lift'_commutes, CategoryTheory.Functor.map_id,
+    rw [Category.assoc, CategoryTheory.ProjectiveResolution.lift'_commutes, CategoryTheory.Functor.map_id,
       Category.comp_id, ProjectiveResolution.lift_commutes]
   rw [homologyMapAux_eq f t n _ hφ,
     Functor.leftDerived_map_eq colim n t (P := ProjectiveResolution.of F')
       (Q := ProjectiveResolution.of (f.op ⋙ F)) (ProjectiveResolution.lift t _ _)
       (ProjectiveResolution.lift_commutes _ _ _)]
-  dsimp only [homologyMapAux, ProjectiveResolution.transferHomology]
+  dsimp only [homologyMapAux, CategoryTheory.ProjectiveResolution.transferHomology]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Functor.comp_map]
   simp only [CategoryTheory.Functor.map_comp_assoc]
   rfl

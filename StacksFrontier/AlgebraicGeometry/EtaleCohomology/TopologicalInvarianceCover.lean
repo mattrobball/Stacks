@@ -84,14 +84,14 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
 /-- The first projection of a base change along a universal homeomorphism is a homeomorphism. -/
-theorem isHomeomorph_pullbackFst (f : X ⟶ Y) [UniversalHomeomorphism f] {V : Scheme.{u}}
+theorem isHomeomorph_pullbackFst (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] {V : Scheme.{u}}
     (q : V ⟶ Y) : IsHomeomorph (pullback.fst q f).base :=
-  UniversalHomeomorphism.universally_isHomeomorph _ _ _ (IsPullback.of_hasPullback q f)
+  AlgebraicGeometry.UniversalHomeomorphism.universally_isHomeomorph _ _ _ (IsPullback.of_hasPullback q f)
 
 section Family
 
@@ -105,7 +105,7 @@ diagram of schemes étale over `Y`, indexed by the same category, whose maps are
 over `Y`. If the base change of `D` along `f` is identified with the cover, compatibly with the
 transition morphisms and with the projections to `U`, then the colimit of `D` is étale over `Y`
 and its base change is `U`. -/
-theorem exists_etale_pullback_iso_of_locallyDirectedFamily [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_locallyDirectedFamily [AlgebraicGeometry.UniversalHomeomorphism f]
     (hqnat : ∀ {i j : 𝒰.I₀} (a : i ⟶ j), D.map a ≫ q j = q i) (hq : ∀ i, Etale (q i))
     (ε : ∀ i, 𝒰.X i ≅ pullback (q i) f)
     (hε : ∀ i, (ε i).hom ≫ pullback.snd (q i) f = 𝒰.f i ≫ p)
@@ -203,7 +203,7 @@ variable (f : X ⟶ Y) {U V W : Scheme.{u}} (p : U ⟶ X) {A B : U.Opens}
 subschemes of a scheme `U` over `X`, each realized as a base change along `f` of a scheme étale
 over `Y`. The inclusion of `A` in `B` is the base change of a unique morphism over `Y` between the
 two realizations. -/
-theorem existsUnique_hom_of_le_of_pullback_iso [UniversalHomeomorphism f] (hAB : A ≤ B)
+theorem existsUnique_hom_of_le_of_pullback_iso [AlgebraicGeometry.UniversalHomeomorphism f] (hAB : A ≤ B)
     {qA : V ⟶ Y} {qB : W ⟶ Y} [Etale qA] [Etale qB] (eA : pullback qA f ≅ A.toScheme)
     (hA : eA.hom ≫ A.ι ≫ p = pullback.snd qA f) (eB : pullback qB f ≅ B.toScheme)
     (hB : eB.hom ≫ B.ι ≫ p = pullback.snd qB f) :
@@ -216,7 +216,7 @@ theorem existsUnique_hom_of_le_of_pullback_iso [UniversalHomeomorphism f] (hAB :
 /-- The descended inclusion of one descended open subscheme in another is an open immersion: it is
 the inclusion of the open subscheme which cuts out the smaller one inside the realization of the
 larger one. -/
-theorem isOpenImmersion_of_le_of_pullback_iso [UniversalHomeomorphism f] (hAB : A ≤ B)
+theorem isOpenImmersion_of_le_of_pullback_iso [AlgebraicGeometry.UniversalHomeomorphism f] (hAB : A ≤ B)
     {qA : V ⟶ Y} {qB : W ⟶ Y} [Etale qA] [Etale qB] (eA : pullback qA f ≅ A.toScheme)
     (hA : eA.hom ≫ A.ι ≫ p = pullback.snd qA f) (eB : pullback qB f ≅ B.toScheme)
     (hB : eB.hom ≫ B.ι ≫ p = pullback.snd qB f) (m : V ⟶ W) (hmq : m ≫ qB = qA)
@@ -254,7 +254,7 @@ def descendedOpens : Set U.Opens :=
 
 /-- **The descended open subschemes are closed downwards.** An open subscheme of a descended open
 subscheme is descended, because an open subscheme of a base change is a base change. -/
-theorem descendedOpens_of_le [UniversalHomeomorphism f] (hB : B ∈ descendedOpens f p)
+theorem descendedOpens_of_le [AlgebraicGeometry.UniversalHomeomorphism f] (hB : B ∈ descendedOpens f p)
     (hAB : A ≤ B) : A ∈ descendedOpens f p := by
   obtain ⟨V, q, hq, e, he⟩ := hB
   have : Etale q := hq
@@ -265,7 +265,7 @@ theorem descendedOpens_of_le [UniversalHomeomorphism f] (hB : B ∈ descendedOpe
 
 /-- **The descended open subschemes form a basis** as soon as they cover: they are closed
 downwards, so the intersection of a descended open subscheme with an arbitrary one is descended. -/
-theorem descendedOpens_isBasis [UniversalHomeomorphism f]
+theorem descendedOpens_isBasis [AlgebraicGeometry.UniversalHomeomorphism f]
     (hcov : ∀ x : U, ∃ A ∈ descendedOpens f p, x ∈ A) :
     TopologicalSpace.Opens.IsBasis (descendedOpens f p) := by
   refine TopologicalSpace.Opens.isBasis_iff_nbhd.mpr fun {O x} hx ↦ ?_
@@ -279,7 +279,7 @@ over `Y`. Then `U` itself is the base change along `f` of a scheme étale over `
 
 This is the essential surjectivity half of the topological invariance of the étale site, reduced
 to its local form: it remains only to produce the local descents. -/
-theorem exists_etale_pullback_iso_of_descendedOpens_cover [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_descendedOpens_cover [AlgebraicGeometry.UniversalHomeomorphism f]
     (hcov : ∀ x : U, ∃ A ∈ descendedOpens f p, x ∈ A) :
     ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
       e.hom ≫ p = pullback.snd q f := by

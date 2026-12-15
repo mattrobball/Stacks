@@ -40,13 +40,15 @@ Let `X ⟶ S` be a family of curves and `s ∈ S`. Then there is an étale morph
 * [Stacks Project, Tag 0ADD](https://stacks.math.columbia.edu/tag/0ADD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -59,7 +61,7 @@ def residueFieldIntegerMap (X : CurveFamily B hZ) (s : (𝒯).obj X.base) :
   Over.homMk (⟨X.base.left.obj.fromSpecResidueField s⟩ :
       B.obj (B.residueField_spec_contains X.base.left.property s) ⟶ X.base.left) (by
     apply ObjectProperty.hom_ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- The morphism of schemes underlying `residueFieldIntegerMap X s` is `Spec κ(s) ⟶ S`. -/
 theorem toScheme_map_residueFieldIntegerMap (X : CurveFamily B hZ) (s : (𝒯).obj X.base) :
@@ -75,7 +77,7 @@ theorem exists_isPullback_residueField (X : CurveFamily B hZ) (s : (𝒯).obj X.
       IsPullback j (yoneda.map v) X.toBase.hom (yoneda.map (residueFieldIntegerMap X s)) ∧
         topologicalKrullDim ((𝒯).obj V) ≤ 1 := by
   let r := residueFieldIntegerMap X s
-  let P := pullback X.toBase.hom (yoneda.map r)
+  let P := Limits.pullback X.toBase.hom (yoneda.map r)
   have sq : IsPullback (pullback.fst X.toBase.hom (yoneda.map r))
       (pullback.snd X.toBase.hom (yoneda.map r)) X.toBase.hom (yoneda.map r) :=
     IsPullback.of_hasPullback _ _
@@ -128,26 +130,26 @@ theorem exists_elementaryEtaleChart_of_mem_fibre (X : CurveFamily B hZ) (s : (�
     (hsq : IsPullback j (yoneda.map v) X.toBase.hom (yoneda.map (residueFieldIntegerMap X s)))
     (x : (𝒯).obj V) :
     ∃ (W : BigFppfOver B integerBase hZ) (e : yoneda.obj W ⟶ X.total.obj) (w : W.left.obj)
-      (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base),
-      (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e ∧
+      (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base),
+      (MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)).presheaf e ∧
       Mono (yoneda.map (Space.residueFieldMap B integerBase hZ W w hw) ≫ e) ∧
-      e ≫ X.toBase.hom = yoneda.map gW ∧ IsAffine ((𝒯).obj W) ∧
+      e ≫ X.toBase.hom = yoneda.map gW ∧ AlgebraicGeometry.IsAffine ((𝒯).obj W) ∧
       Space.pointsMap B integerBase hZ _ e (Space.presheafPoint B integerBase hZ W w hw) =
         Space.pointsMap B integerBase hZ _ j (Space.presheafPoint B integerBase hZ V x
           (B.residueField_spec_contains V.left.property x)) := by
   let fX : X.total.obj ⟶ yoneda.obj X.base := X.toBase.hom
   have hsq' : IsPullback j (yoneda.map v) fX (yoneda.map (residueFieldIntegerMap X s)) := hsq
-  obtain ⟨S₁, hS₁, hsS₁, -⟩ := exists_isAffineOpen_mem_and_subset (X := (𝒯).obj X.base) (x := s)
+  obtain ⟨S₁, hS₁, hsS₁, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (𝒯).obj X.base) (x := s)
     (U := ⊤) trivial
-  have : IsAffine (S₁ : Scheme.{u}) := hS₁
-  have hc : B.Contains (S₁ : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsAffine (S₁ : AlgebraicGeometry.Scheme.{u}) := hS₁
+  have hc : B.Contains (S₁ : AlgebraicGeometry.Scheme.{u}) :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B S₁.ι X.base.left.property
   let U₁ : BigFppfOver B integerBase hZ :=
     BigFppfOver.siteObjectOver B integerBase hZ X.base hc S₁.ι
   let ι₁ : U₁ ⟶ X.base := BigFppfOver.siteMapOver B integerBase hZ X.base hc S₁.ι
   have hι₁ : (𝒯).map ι₁ = S₁.ι := rfl
-  have : IsAffine ((𝒯).obj U₁) := hS₁
-  let X₁ := pullback fX (yoneda.map ι₁)
+  have : AlgebraicGeometry.IsAffine ((𝒯).obj U₁) := hS₁
+  let X₁ := Limits.pullback fX (yoneda.map ι₁)
   have sq₁ : IsPullback (pullback.fst fX (yoneda.map ι₁))
       (pullback.snd fX (yoneda.map ι₁)) fX (yoneda.map ι₁) :=
     IsPullback.of_hasPullback _ _
@@ -165,15 +167,15 @@ theorem exists_elementaryEtaleChart_of_mem_fibre (X : CurveFamily B hZ) (s : (�
   let r := residueFieldIntegerMap X s
   have hrange : Set.range ((𝒯).map r) ⊆ Set.range S₁.ι := by
     change Set.range (((𝒯).obj X.base).fromSpecResidueField s) ⊆ _
-    rwa [Scheme.range_fromSpecResidueField, Scheme.Opens.range_ι, Set.singleton_subset_iff]
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecResidueField, AlgebraicGeometry.Scheme.Opens.range_ι, Set.singleton_subset_iff]
   let l : (𝒯).obj (integerSiteObject B hZ (B.residueField_spec_contains X.base.left.property s)) ⟶
-      (S₁ : Scheme.{u}) := IsOpenImmersion.lift S₁.ι ((𝒯).map r) hrange
-  have hl : l ≫ S₁.ι = (𝒯).map r := IsOpenImmersion.lift_fac S₁.ι ((𝒯).map r) hrange
+      (S₁ : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.IsOpenImmersion.lift S₁.ι ((𝒯).map r) hrange
+  have hl : l ≫ S₁.ι = (𝒯).map r := AlgebraicGeometry.IsOpenImmersion.lift_fac S₁.ι ((𝒯).map r) hrange
   let r' : integerSiteObject B hZ (B.residueField_spec_contains X.base.left.property s) ⟶ U₁ :=
     Over.homMk (⟨l⟩ :
         B.obj (B.residueField_spec_contains X.base.left.property s) ⟶ U₁.left) (by
       apply ObjectProperty.hom_ext
-      exact specULiftZIsTerminal.hom_ext _ _)
+      exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   have hr' : r' ≫ ι₁ = r := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
@@ -185,16 +187,16 @@ theorem exists_elementaryEtaleChart_of_mem_fibre (X : CurveFamily B hZ) (s : (�
     (B.residueField_spec_contains V.left.property x))
   obtain ⟨E, hEaff, -, -⟩ :=
     Space.exists_affine_elementaryEtaleNeighborhood' B integerBase hZ hX₁ hdec p
-  have hι₁et : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf (yoneda.map ι₁) :=
+  have hι₁et : (MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)).presheaf (yoneda.map ι₁) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B integerBase hZ _ ι₁).2
-      (inferInstance : Etale S₁.ι)
+      (inferInstance : AlgebraicGeometry.Etale S₁.ι)
   have := MorphismProperty.relative_isStableUnderBaseChange
-    (P := MorphismProperty.inverseImage @Etale (𝒯)) (F := yoneda)
-  have hfst : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf
+    (P := MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)) (F := yoneda)
+  have hfst : (MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)).presheaf
       (pullback.fst fX (yoneda.map ι₁)) :=
     MorphismProperty.of_isPullback sq₁.flip hι₁et
   let e := E.toSpace ≫ pullback.fst fX (yoneda.map ι₁)
-  have he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e :=
+  have he : (MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)).presheaf e :=
     MorphismProperty.comp_mem _ _ _ (Space.ElementaryEtaleNeighborhood.presheaf_etale_toSpace
       B integerBase hZ hX₁ E) hfst
   have hmono : Mono (yoneda.map (Space.residueFieldMap B integerBase hZ E.scheme E.point
@@ -213,10 +215,10 @@ theorem exists_elementaryEtaleChart_of_mem_fibre (X : CurveFamily B hZ) (s : (�
 
 /-- A cartesian square over the residue-field point at `s` is one over the residue-field point at
 any point equal to `s`. -/
-theorem exists_isPullback_fromSpecResidueField_of_eq {P W S : Scheme.{u}} {a : P ⟶ W}
-    {g : W ⟶ S} {s : S} {b : P ⟶ Spec (S.residueField s)}
+theorem exists_isPullback_fromSpecResidueField_of_eq {P W S : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ W}
+    {g : W ⟶ S} {s : S} {b : P ⟶ AlgebraicGeometry.Spec (S.residueField s)}
     (sq : IsPullback a b g (S.fromSpecResidueField s)) {s' : S} (h : s = s') :
-    ∃ b' : P ⟶ Spec (S.residueField s'), IsPullback a b' g (S.fromSpecResidueField s') := by
+    ∃ b' : P ⟶ AlgebraicGeometry.Spec (S.residueField s'), IsPullback a b' g (S.fromSpecResidueField s') := by
   subst h; exact ⟨b, sq⟩
 
 open Stacks.Divisors in
@@ -231,14 +233,14 @@ theorem exists_chartDivisor_of_fibre_equation (X : CurveFamily B hZ) (s : (𝒯)
     (v : V ⟶ integerSiteObject B hZ (B.residueField_spec_contains X.base.left.property s))
     (j : yoneda.obj V ⟶ X.total.obj)
     (hsq : IsPullback j (yoneda.map v) X.toBase.hom (yoneda.map (residueFieldIntegerMap X s)))
-    {A : ((𝒯).obj V).Opens} (hA : IsAffineOpen A) (f : Γ((𝒯).obj V, A)) (hf : _root_.IsRegular f)
+    {A : ((𝒯).obj V).Opens} (hA : AlgebraicGeometry.IsAffineOpen A) (f : Γ((𝒯).obj V, A)) (hf : _root_.IsRegular f)
     {x : (𝒯).obj V} (hxA : x ∈ A) (hx : x ∉ ((𝒯).obj V).basicOpen f) (O : ((𝒯).obj V).Opens)
     (hxO : x ∈ O) (hiso : ∀ y ∈ O, y ∈ A → y ∉ ((𝒯).obj V).basicOpen f → y = x)
     {W : BigFppfOver B integerBase hZ} (e : yoneda.obj W ⟶ X.total.obj) (w : W.left.obj)
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base)
-    (he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e)
-    (hgW : e ≫ X.toBase.hom = yoneda.map gW) [IsAffine ((𝒯).obj W)]
-    [LocallyOfFiniteType ((𝒯).map gW)]
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base)
+    (he : (MorphismProperty.inverseImage @AlgebraicGeometry.Etale (𝒯)).presheaf e)
+    (hgW : e ≫ X.toBase.hom = yoneda.map gW) [AlgebraicGeometry.IsAffine ((𝒯).obj W)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((𝒯).map gW)]
     (hpt : Space.pointsMap B integerBase hZ _ e (Space.presheafPoint B integerBase hZ W w hw) =
       Space.pointsMap B integerBase hZ _ j (Space.presheafPoint B integerBase hZ V x
         (B.residueField_spec_contains V.left.property x))) :
@@ -256,7 +258,7 @@ theorem exists_chartDivisor_of_fibre_equation (X : CurveFamily B hZ) (s : (𝒯)
   let fst' : W' ⟶ W := rel.fst' j
   let snd : W' ⟶ V := rel.snd j
   have sqWV : IsPullback (yoneda.map fst') (yoneda.map snd) e j := rel.isPullback' j
-  have hsnd : Etale ((𝒯).map snd) := he.property_snd j
+  have hsnd : AlgebraicGeometry.Etale ((𝒯).map snd) := he.property_snd j
   have sq2 :
       IsPullback (yoneda.map fst') (yoneda.map (snd ≫ v)) (yoneda.map gW) (yoneda.map r) := by
     have := sqWV.paste_vert hsq'
@@ -280,8 +282,8 @@ theorem exists_chartDivisor_of_fibre_equation (X : CurveFamily B hZ) (s : (𝒯)
       (B.residueField_spec_contains V.left.property x)
       (B.residueField_spec_contains X.base.left.property _)
     have hr : (𝒯).map (v ≫ r) x = s := by
-      rw [Functor.map_comp, Scheme.Hom.comp_apply]
-      exact Scheme.fromSpecResidueField_apply _ _
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
+      exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
     rw [← hgW', Space.pointsMap_comp, Function.comp_apply, hpt, ← Function.comp_apply
       (f := Space.pointsMap B integerBase hZ _ fX), ← Space.pointsMap_comp, hsq'.w,
       ← Functor.map_comp] at h1
@@ -292,14 +294,14 @@ theorem exists_chartDivisor_of_fibre_equation (X : CurveFamily B hZ) (s : (𝒯)
   have hΦ : Ψ ≫ (𝒯).map fst' = ((𝒯).map gW).fiberι ((𝒯).map gW w) :=
     sq5.isoPullback_inv_fst
   let h : ((𝒯).map gW).fiber ((𝒯).map gW w) ⟶ (𝒯).obj V := Ψ ≫ (𝒯).map snd
-  have : Etale h := inferInstanceAs (Etale (Ψ ≫ (𝒯).map snd))
+  have : AlgebraicGeometry.Etale h := inferInstanceAs (AlgebraicGeometry.Etale (Ψ ≫ (𝒯).map snd))
   have hjmono : Mono j := by
     have := mono_yoneda_map_of_mono_map r
       (inferInstance : Mono (((𝒯).obj X.base).fromSpecResidueField s))
     exact hsq'.mono_fst_of_mono
   have hhx : h (((𝒯).map gW).asFiber w) = x := by
     have hy' : (𝒯).map fst' (Ψ (((𝒯).map gW).asFiber w)) = w := by
-      rw [← Scheme.Hom.comp_apply, hΦ, Scheme.Hom.fiberι_asFiber]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hΦ, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     apply hpp
     apply Space.pointsMap_injective_of_mono B integerBase hZ j
     have e1 := Space.pointsMap_presheafPoint B integerBase hZ W' V snd
@@ -328,3 +330,4 @@ theorem exists_chartDivisor_of_fibre_equation (X : CurveFamily B hZ) (s : (𝒯)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

@@ -54,11 +54,13 @@ down to the chain-level identity
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -478,3 +480,4 @@ theorem derivedTensorHomDiagonal_eq_leftTensorHomDiagonal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

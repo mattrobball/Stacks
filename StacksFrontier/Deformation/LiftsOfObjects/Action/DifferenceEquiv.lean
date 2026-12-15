@@ -44,12 +44,13 @@ into a class in the fibre over `k[I]`, i.e. an element of the associated functor
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Replacing the second lift by the difference -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- Pairs of isomorphism classes of lifts of `x` along `f` are in bijection with a class
@@ -225,7 +226,7 @@ end
 /-! ### The bijection in tangent coordinates -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- Pairs of isomorphism classes of lifts of `x` along `f` are in bijection with a class
@@ -280,3 +281,4 @@ public noncomputable def tangentPairEquiv
 end
 
 end Deformation
+end Stacks

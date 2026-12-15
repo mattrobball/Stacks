@@ -124,11 +124,12 @@ injectivity of the bijection in one direction and injectivity of the comparison 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 open Stacks.FiniteLocallyFree Stacks.Cohomology.PerfectComplexes
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Tag01VSPullbackTensor
@@ -136,6 +137,7 @@ open Stacks.Tag01VSPullbackTensor
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
 
@@ -155,15 +157,15 @@ is `k`-linear: the scalar action of `AlgebraicGeometry.modulesLinear` on a Hom g
 precomposition with multiplication by the image of the scalar among the global functions, and
 that of `AlgebraicGeometry.globalSectionsOverField` on sections is multiplication by the same
 global function. -/
-def unitHomLinearEquiv (X : Over (Spec (.of k))) (M : X.left.Modules) :
+def unitHomLinearEquiv (X : Over (AlgebraicGeometry.Spec (.of k))) (M : X.left.Modules) :
     letI := modulesLinear k X
     (𝟙_ X.left.Modules ⟶ M) ≃ₗ[k] ↑(globalSectionsOverField k X.hom M) :=
   letI := modulesLinear k X
-  { toFun := fun φ => Scheme.Modules.Hom.app φ ⊤ (1 : Γ(X.left, ⊤))
+  { toFun := fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ ⊤ (1 : Γ(X.left, ⊤))
     map_add' := fun _ _ => rfl
     map_smul' := fun c φ => by
       rw [RingHom.id_apply]
-      change Scheme.Modules.Hom.app ((baseScalar k X c).app _ ≫ φ) ⊤ (1 : Γ(X.left, ⊤)) = _
+      change AlgebraicGeometry.Scheme.Modules.Hom.app ((baseScalar k X c).app _ ≫ φ) ⊤ (1 : Γ(X.left, ⊤)) = _
       exact (φ.val.app (op ⊤)).hom.map_smul (baseRingToSections k X (op ⊤) c)
         (1 : Γ(X.left, ⊤))
     invFun := Scheme.Modules.unitHomEquivTop M
@@ -174,7 +176,7 @@ def unitHomLinearEquiv (X : Over (Spec (.of k))) (M : X.left.Modules) :
 `AlgebraicGeometry.dualTensorHomEquiv` with the additivity of
 `AlgebraicGeometry.dualTensorHomEquiv_add` and the `k`-linearity of
 `AlgebraicGeometry.dualTensorHomEquiv_smul` attached to it. -/
-def dualTensorHomLinearEquivHom (X : Over (Spec (.of k))) (P F : X.left.Modules)
+def dualTensorHomLinearEquivHom (X : Over (AlgebraicGeometry.Spec (.of k))) (P F : X.left.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) P) :
     letI := modulesLinear k X
     (P ⟶ F) ≃ₗ[k] (𝟙_ X.left.Modules ⟶ F ⊗ dualSheaf P) :=
@@ -186,14 +188,14 @@ def dualTensorHomLinearEquivHom (X : Over (Spec (.of k))) (P F : X.left.Modules)
 /-- **`Hom(P, ℱ) ≃ₗ[k] Γ(X, ℱ ⊗ P^∨)` for a finite locally free `P`** on a scheme over `k`:
 `AlgebraicGeometry.dualTensorHomLinearEquivHom` read into global sections by
 `AlgebraicGeometry.unitHomLinearEquiv`. -/
-def dualTensorHomLinearEquiv (X : Over (Spec (.of k))) (P F : X.left.Modules)
+def dualTensorHomLinearEquiv (X : Over (AlgebraicGeometry.Spec (.of k))) (P F : X.left.Modules)
     (hP : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) P) :
     letI := modulesLinear k X
     (P ⟶ F) ≃ₗ[k] ↑(globalSectionsOverField k X.hom (F ⊗ dualSheaf P)) :=
   letI := modulesLinear k X
   (dualTensorHomLinearEquivHom k X P F hP).trans (unitHomLinearEquiv k X (F ⊗ dualSheaf P))
 
-variable (X Y : Over (Spec (.of k)))
+variable (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The duality bijection carries the zero morphism to zero**, being additive. -/
 theorem externalTensorDualTensorHomEquiv_zero
@@ -244,10 +246,10 @@ theorem externalTensorDualTensorHomEquiv_tensorIso_add
   exact Preadditive.add_comp _ _ _ _ _ _
 
 /-- **The global section of a morphism out of the structure sheaf depends only on the morphism.** -/
-private theorem app_one_congr {W : Scheme.{u}} {M : W.Modules} {α β : 𝟙_ W.Modules ⟶ M}
+private theorem app_one_congr {W : AlgebraicGeometry.Scheme.{u}} {M : W.Modules} {α β : 𝟙_ W.Modules ⟶ M}
     (h : α = β) :
-    Scheme.Modules.Hom.app α ⊤ (1 : Γ(W, ⊤)) = Scheme.Modules.Hom.app β ⊤ (1 : Γ(W, ⊤)) :=
-  congrArg (fun z : 𝟙_ W.Modules ⟶ M => Scheme.Modules.Hom.app z ⊤ (1 : Γ(W, ⊤))) h
+    AlgebraicGeometry.Scheme.Modules.Hom.app α ⊤ (1 : Γ(W, ⊤)) = AlgebraicGeometry.Scheme.Modules.Hom.app β ⊤ (1 : Γ(W, ⊤)) :=
+  congrArg (fun z : 𝟙_ W.Modules ⟶ M => AlgebraicGeometry.Scheme.Modules.Hom.app z ⊤ (1 : Γ(W, ⊤))) h
 
 /-- **The duality bijection followed by the interchange, read on global sections, is
 additive.** -/
@@ -257,19 +259,19 @@ theorem app_externalTensorDualTensorHomEquiv_tensorIso_add
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.left.ringCatSheaf) G)
     (φ φ' : externalTensorProduct X.hom Y.hom E G ⟶
       externalTensorProduct X.hom Y.hom E₂ G₂) :
-    Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
         (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
           (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG (φ + φ') ≫
         (externalTensorProductTensorIso X.hom Y.hom E₂ (dualSheaf E) G₂ (dualSheaf G)).hom) ⊤
         (1 : Γ(Limits.pullback X.hom Y.hom, ⊤))
-      = Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+      = AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
           (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG φ ≫
           (externalTensorProductTensorIso X.hom Y.hom E₂ (dualSheaf E) G₂ (dualSheaf G)).hom) ⊤
           (1 : Γ(Limits.pullback X.hom Y.hom, ⊤))
-        + Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+        + AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
             (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG φ' ≫
@@ -285,7 +287,7 @@ theorem app_externalTensorDualTensorHomEquiv_tensorIso_zero
     (E E₂ : X.left.Modules) (G G₂ : Y.left.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) E)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.left.ringCatSheaf) G) :
-    Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
           (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG 0 ≫
@@ -303,13 +305,13 @@ theorem app_externalTensorDualTensorHomEquiv_tensorIso_neg
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.left.ringCatSheaf) G)
     (φ : externalTensorProduct X.hom Y.hom E G ⟶
       externalTensorProduct X.hom Y.hom E₂ G₂) :
-    Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
           (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG (-φ) ≫
           (externalTensorProductTensorIso X.hom Y.hom E₂ (dualSheaf E) G₂ (dualSheaf G)).hom) ⊤
         (1 : Γ(Limits.pullback X.hom Y.hom, ⊤))
-      = -Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+      = -AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
           (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG φ ≫
@@ -328,13 +330,13 @@ theorem eq_of_app_externalTensorDualTensorHomEquiv_tensorIso_eq
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.left.ringCatSheaf) G)
     (φ ψ : externalTensorProduct X.hom Y.hom E G ⟶
       externalTensorProduct X.hom Y.hom E₂ G₂)
-    (h : Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    (h : AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
         (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG φ ≫
           (externalTensorProductTensorIso X.hom Y.hom E₂ (dualSheaf E) G₂ (dualSheaf G)).hom) ⊤
           (1 : Γ(Limits.pullback X.hom Y.hom, ⊤))
-        = Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+        = AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
             (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG ψ ≫
@@ -363,7 +365,7 @@ theorem app_externalTensorDualTensorHomEquiv_tensorIso_externalTensorProductMap
     (a : E ⟶ E₂) (b : G ⟶ G₂) :
     letI := modulesLinear k X
     letI := modulesLinear k Y
-    Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
         (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
           (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG
@@ -393,7 +395,7 @@ Properness is consumed in
 `AlgebraicGeometry.bijective_globalBoxSectionMap_of_isProper`, and without it the statement is
 false; see the module documentation. Smoothness is not used. -/
 theorem isTensorPairing_externalTensorProductPairing (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k))) [IsProper X.hom] [IsProper Y.hom]
+    (X Y : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom]
     (E E₂ : X.left.Modules) (G G₂ : Y.left.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) E)
     (hE₂ : IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) E₂)
@@ -410,7 +412,7 @@ theorem isTensorPairing_externalTensorProductPairing (k : Type u) [Field k]
   let := modulesLinear k Y
   let : Linear k (Limits.pullback X.hom Y.hom).Modules :=
     modulesLinear k (externalTensorOver k X Y)
-  have key : ∀ {Z : Scheme.{u}} (M : Z.Modules),
+  have key : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules),
       IsFiniteLocallyFree.{u, u, u} (R := Z.ringCatSheaf) M →
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧ M.IsQuasicoherent :=
     fun M h => have := (isFiniteLocallyFree_iff_algebraicGeometry M).1 h
@@ -427,7 +429,7 @@ theorem isTensorPairing_externalTensorProductPairing (k : Type u) [Field k]
   set Ψ := dualTensorHomLinearEquiv k Y G G₂ hG with hΨ
   set D : (externalTensorProduct X.hom Y.hom E G ⟶ externalTensorProduct X.hom Y.hom E₂ G₂) →
       Γ(externalTensorProduct X.hom Y.hom (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G), ⊤) :=
-    fun φ => Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
+    fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app (N := externalTensorProduct X.hom Y.hom
           (E₂ ⊗ dualSheaf E) (G₂ ⊗ dualSheaf G))
         (externalTensorDualTensorHomEquiv X.hom Y.hom E G
             (externalTensorProduct X.hom Y.hom E₂ G₂) hE hG φ ≫
@@ -493,8 +495,8 @@ exhibits `Hom(ℰᵢ ⊠ 𝒢ᵢ, ℰⱼ ⊠ 𝒢ⱼ)` as `Hom(ℰᵢ, ℰⱼ) �
 The terms of a `AlgebraicGeometry.DiagonalResolution` are finite locally free by
 `AlgebraicGeometry.DiagonalResolution.left_finiteLocallyFree` and `…right_finiteLocallyFree`, so
 this is `AlgebraicGeometry.isTensorPairing_externalTensorProductPairing` at `Y = X`. -/
-theorem isTensorPairing_boxPairing {k : Type u} [Field k] (X : Over (Spec (.of k)))
-    [IsProper X.hom] (R : DiagonalResolution X.hom) (i j : ℕ) :
+theorem isTensorPairing_boxPairing {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper X.hom] (R : DiagonalResolution X.hom) (i j : ℕ) :
     letI := modulesLinear k X
     IsTensorPairing k (R.left i ⟶ R.left j) (R.right i ⟶ R.right j) (R.boxPairing i j) :=
   isTensorPairing_externalTensorProductPairing k X X (R.left i) (R.left j) (R.right i)
@@ -547,8 +549,8 @@ of the source's display, the vanishing of `Ext^{-p}_Y(F(𝒢ᵢ), F(𝒢ⱼ))` f
 `StacksFrontier.AlgebraicGeometry.DerivedVarieties.SiblingFunctors.Basic` fixes as the convention
 for an exact functor of triangulated categories. -/
 theorem exists_kunnethComplex_of_imagePairing (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k))) [Smooth X.hom] [Smooth Y.hom]
-    [IsProper X.hom] [IsProper Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.Smooth Y.hom]
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] :
     letI : Linear k X.left.Modules := modulesLinear k X
     letI : Linear k Y.left.Modules := modulesLinear k Y
     ∀ (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] [F.IsTriangulated],
@@ -572,3 +574,4 @@ theorem exists_kunnethComplex_of_imagePairing (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

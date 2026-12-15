@@ -38,15 +38,17 @@ of the base object is also cut out at a member of the sieve, where it lies in `T
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of `X` cut out of a section `x` over `U` by a field-valued point of `U` depends
 only on the class of that field-valued point: a common field-valued extension of two
@@ -70,7 +72,7 @@ itself, as a field-valued point, a point of `X` lying in `T`: test the point-set
 identity field-valued point. -/
 theorem class_mem_of_hasImageInULift (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1))
     (T : Set (pointsULift.{u + 1} B S hS X)) (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (str : Spec (.of K) ⟶ S)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (str : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (y : X.obj (op (Over.mk (⟨str⟩ : B.obj hK ⟶ B.obj hS))))
     (hy : HasImageInULift B S hS X T (Over.mk (⟨str⟩ : B.obj hK ⟶ B.obj hS)) y) :
     (⟨K, hK, str, y⟩ : FieldValuedPointULift.{u + 1} B S hS X).class B S hS X ∈ T := by
@@ -120,3 +122,4 @@ theorem isSheaf_completionSubfunctorULift (X : FormalSpace.FppfSheaf B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

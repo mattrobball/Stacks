@@ -139,26 +139,26 @@ variable {A : Type u} {B : Type u'} {C : Type u''}
 `CategoryTheory.Functor.rightDerivedFunctorPlusComp` are the descents along the unit of
 `R(Q ∘ P)` of `Stacks.DerivedIndexing.rightDerivedPlusCompUnit` and of
 `CategoryTheory.Functor.rightComparisonUnit`, which are the same transformation. -/
-public theorem rightDerivedPlusCompTrans_eq (P : A ⥤ B) (Q : B ⥤ C) [P.Additive] [Q.Additive] :
-    Stacks.DerivedIndexing.rightDerivedPlusCompTrans P Q = rightDerivedFunctorPlusComp P Q :=
+public theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedPlusCompTrans_eq (P : A ⥤ B) (Q : B ⥤ C) [P.Additive] [Q.Additive] :
+    Stacks.DerivedIndexing.rightDerivedPlusCompTrans P Q = Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp P Q :=
   rfl
 
 /-- **The two spellings of the composition isomorphism `R(Q ∘ P) ≅ RQ ∘ RP`** of
 [Stacks, Tag 015M] agree: both are the canonical transformation, inverted. -/
-public theorem rightDerivedPlusCompIso_eq (P : A ⥤ B) (Q : B ⥤ C) [P.Additive] [Q.Additive]
+public theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedPlusCompIso_eq (P : A ⥤ B) (Q : B ⥤ C) [P.Additive] [Q.Additive]
     [P.PreservesInjectiveObjects] :
     Stacks.DerivedIndexing.rightDerivedPlusCompIso P Q =
-      rightDerivedFunctorPlusCompIsoOfRightAcyclic P Q
-        (fun I hI => rightAcyclic_obj_of_preservesInjectiveObjects P Q I hI) :=
+      Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic P Q
+        (fun I hI => Stacks.CategoryTheory.Functor.rightAcyclic_obj_of_preservesInjectiveObjects P Q I hI) :=
   Iso.ext rfl
 
 omit [EnoughInjectives B] in
 /-- **The two spellings of the invariance comparison `RF ≅ RG` of an isomorphism `F ≅ G`**
 agree: both are the descent along the units of the degreewise action of the isomorphism. -/
-public theorem rightDerivedFunctorPlusNatTrans_eq {F G : A ⥤ B} [F.Additive] [G.Additive]
+public theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatTrans_eq {F G : A ⥤ B} [F.Additive] [G.Additive]
     (e : F ≅ G) :
     Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans e.hom =
-      (rightDerivedFunctorPlusNatIso e).hom :=
+      (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom :=
   rfl
 
 end Spellings
@@ -203,25 +203,25 @@ public theorem collapseIso_comp_rightDerivedIso (L : C ⥤ D) (G : D ⥤ E) (H :
     [PreservesFiniteLimits L] [PreservesFiniteColimits L] [L.PreservesInjectiveObjects]
     (c : L ⋙ G ≅ H) (q : ℕ) (X : C) :
     ((Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso L G q).symm ≪≫
-            Functor.rightDerivedIsoOfNatIso c q).hom.app X ≫
+            CategoryTheory.Functor.rightDerivedIsoOfNatIso c q).hom.app X ≫
         (rightDerivedIso H q).hom.app X =
       (rightDerivedIso G q).hom.app (L.obj X) ≫
         (DerivedCategory.Plus.homologyFunctor E (q : ℤ)).map
           (G.rightDerivedFunctorPlus.map ((rightDerivedPlusUnitSingle L).app X) ≫
-            (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
+            (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
               ((DerivedCategory.Plus.singleFunctor C 0).obj X)) := by
   have hnat := NatTrans.congr_app (rightDerivedIso_hom_naturality c.hom q) X
   simp only [NatTrans.comp_app] at hnat
-  have hiso : (Functor.rightDerivedIsoOfNatIso c q).hom.app X =
+  have hiso : (CategoryTheory.Functor.rightDerivedIsoOfNatIso c q).hom.app X =
       (NatTrans.rightDerived c.hom q).app X := rfl
   have e1 : (rightDerivedPlusCompIso L G).inv.app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) ≫
-        (Functor.rightDerivedFunctorPlusNatIso c).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso c).hom.app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) =
-      (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives L G H c).hom.app
         ((DerivedCategory.Plus.singleFunctor C 0).obj X) := by
-    rw [Functor.rightDerivedPlusCompIso_eq,
-      Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom]
+    rw [CategoryTheory.Functor.rightDerivedPlusCompIso_eq,
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives_hom]
     exact (NatTrans.comp_app _ _ _).symm
   have key : (rightDerivedPlusEdge L G (q : ℤ)).app X ≫
         (rightDerivedPlusNatTrans c.hom (q : ℤ)).app X =
@@ -229,7 +229,7 @@ public theorem collapseIso_comp_rightDerivedIso (L : C ⥤ D) (G : D ⥤ E) (H :
         (G.rightDerivedFunctorPlus.map ((rightDerivedPlusUnitSingle L).app X) ≫
           (rightDerivedPlusCompIso L G).inv.app
               ((DerivedCategory.Plus.singleFunctor C 0).obj X) ≫
-            (Functor.rightDerivedFunctorPlusNatIso c).hom.app
+            (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso c).hom.app
               ((DerivedCategory.Plus.singleFunctor C 0).obj X)) :=
     (congrArg (fun z => z ≫ (rightDerivedPlusNatTrans c.hom (q : ℤ)).app X)
         (rightDerivedPlusEdge_app L G (q : ℤ) X)).trans
@@ -285,10 +285,10 @@ public theorem smallEtaleRelativeLerayIsoOfIntegral_hom_app_comp_rightDerivedIso
   let : PreservesFiniteColimits (smallEtalePushforwardAb π) :=
     ((exactFunctor_iff _).mp (smallEtalePushforwardAb_exact_of_isIntegralHom π)).2
   have hc : smallEtaleDerivedPushforwardAbCompIso' π g (π ≫ g) rfl =
-      Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives (smallEtalePushforwardAb π)
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives (smallEtalePushforwardAb π)
         (smallEtalePushforwardAb g) (smallEtalePushforwardAb (π ≫ g))
         (smallEtalePushforwardAbCompIso π g) :=
-    congrArg (Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives _ _ _)
+    congrArg (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfPreservesInjectives _ _ _)
       (smallEtalePushforwardAbCompIso'_rfl π g)
   rw [hc]
   exact Stacks.DerivedIndexing.collapseIso_comp_rightDerivedIso

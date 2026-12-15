@@ -44,13 +44,15 @@ So the closed subscheme of `Spec B` cut out by `x` is a relative effective Carti
 * [Stacks Project, Tag 062X](https://stacks.math.columbia.edu/tag/062X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.NonflatAmbient
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -93,9 +95,9 @@ def baseMap : Polynomial k →+* ambientRing k :=
   (Polynomial.aeval (t k)).toRingHom
 
 /-- **Stacks Project, Tag 062X.** The closed subscheme of `Spec B` cut out by `x`. -/
-def divisor : (Spec (.of (ambientRing k))).IdealSheafData :=
-  Scheme.IdealSheafData.ofIdealTop
-    (Ideal.span {((Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k))})
+def divisor : (AlgebraicGeometry.Spec (.of (ambientRing k))).IdealSheafData :=
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.span {((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k))})
 
 /-- Evaluation into the field of rational functions `k(X)` with `t ↦ 0`, `x ↦ X` and
 `yₙ ↦ X⁻ⁿ`. -/
@@ -534,25 +536,25 @@ theorem x_isRegular : IsRegular (x k) := by
 
 /-- A closed subscheme of an affine scheme cut out on the whole space by a single
 nonzerodivisor is an effective Cartier divisor. -/
-private lemma effectiveCartier_of_principal {X : Scheme.{u}} [IsAffine X]
+private lemma effectiveCartier_of_principal {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (I : X.IdealSheafData) (f : Γ(X, ⊤)) (hf : IsRegular f)
-    (hI : I.ideal ⟨⊤, isAffineOpen_top X⟩ = Ideal.span {f}) :
+    (hI : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = Ideal.span {f}) :
     Stacks.Divisors.IsEffectiveCartierDivisor I :=
   Stacks.Divisors.isEffectiveCartierDivisor_of_forall_exists_affineOpen I
-    fun _ => ⟨⊤, isAffineOpen_top X, trivial, f, hf, hI⟩
+    fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X, trivial, f, hf, hI⟩
 
 private lemma divisor_flat :
-    Flat ((divisor k).subschemeι ≫ Spec.map (CommRingCat.ofHom (baseMap k))) := by
-  let X := Spec (.of (ambientRing k))
-  let e := (Scheme.ΓSpecIso (.of (ambientRing k))).commRingCatIsoToRingEquiv
-  let ι := (Scheme.ΓSpecIso (.of (Polynomial k))).commRingCatIsoToRingEquiv
-  have : IsAffine (divisor k).subscheme :=
-    isAffine_of_isAffineHom (divisor k).subschemeι
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Flat), Scheme.Hom.comp_appTop,
+    AlgebraicGeometry.Flat ((divisor k).subschemeι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))) := by
+  let X := AlgebraicGeometry.Spec (.of (ambientRing k))
+  let e := (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).commRingCatIsoToRingEquiv
+  let ι := (AlgebraicGeometry.Scheme.ΓSpecIso (.of (Polynomial k))).commRingCatIsoToRingEquiv
+  have : AlgebraicGeometry.IsAffine (divisor k).subscheme :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (divisor k).subschemeι
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat), AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.hom_comp]
-  set χ := ((Spec.map (CommRingCat.ofHom (baseMap k))).appTop).hom with hχ
+  set χ := ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))).appTop).hom with hχ
   have hsurj : Function.Surjective ((divisor k).subschemeι.appTop).hom :=
-    (divisor k).subschemeι_app_surjective ⟨⊤, isAffineOpen_top X⟩
+    (divisor k).subschemeι_app_surjective ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   set K := RingHom.ker ((divisor k).subschemeι.appTop).hom with hK
   let q := RingHom.quotientKerEquivOfSurjective hsurj
   have hψ : ((divisor k).subschemeι.appTop).hom.comp χ =
@@ -562,18 +564,18 @@ private lemma divisor_flat :
   rw [hψ]
   refine (RingHom.Flat.comp_iff_of_bijective_left (f := (Ideal.Quotient.mk K).comp χ)
     (g := q.toRingHom) q.bijective).mpr ?_
-  have hKideal : K = (divisor k).ideal ⟨⊤, isAffineOpen_top X⟩ :=
-    (divisor k).ker_subschemeι_app ⟨⊤, isAffineOpen_top X⟩
+  have hKideal : K = (divisor k).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ :=
+    (divisor k).ker_subschemeι_app ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   have hJ : Ideal.span {x k} = K.map (e : _ →+* ambientRing k) := by
     rw [hKideal]
-    simp only [divisor, Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_leOfHom,
+    simp only [divisor, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, homOfLE_leOfHom,
       Ideal.map_span, Set.image_singleton]
     exact congrArg (fun b : ambientRing k => Ideal.span {b}) (e.apply_symm_apply (x k)).symm
   let eQ := Ideal.quotientEquiv K (Ideal.span {x k}) e hJ
   refine (RingHom.Flat.comp_iff_of_bijective_left (f := (Ideal.Quotient.mk K).comp χ)
     (g := eQ.toRingHom) eQ.bijective).mp ?_
   have hnat : (e : _ →+* ambientRing k).comp χ = (baseMap k).comp ι.toRingHom :=
-    congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (baseMap k)))
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (baseMap k)))
   have hcomp : eQ.toRingHom.comp ((Ideal.Quotient.mk K).comp χ) =
       ((Ideal.Quotient.mk (Ideal.span {x k})).comp (baseMap k)).comp
         ι.toRingHom := by
@@ -592,18 +594,18 @@ private lemma divisor_flat :
 @[stacks 062X "relative effective Cartier divisor"]
 theorem divisor_isRelativeEffectiveCartierDivisor :
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor
-      (Spec.map (CommRingCat.ofHom (baseMap k))) (divisor k) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))) (divisor k) := by
   refine ⟨?_, divisor_flat k⟩
   apply effectiveCartier_of_principal (divisor k)
-    ((Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k))
-  · let e := (Scheme.ΓSpecIso (.of (ambientRing k))).commRingCatIsoToRingEquiv
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k))
+  · let e := (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).commRingCatIsoToRingEquiv
     rw [isRegular_iff_eq_zero_of_mul]
-    have h (a : Γ(Spec (.of (ambientRing k)), ⊤))
-        (ha : (Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k) * a = 0) : a = 0 := by
+    have h (a : Γ(AlgebraicGeometry.Spec (.of (ambientRing k)), ⊤))
+        (ha : (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k) * a = 0) : a = 0 := by
       apply e.injective
       have hm := congrArg e ha
       simp only [map_mul, map_zero] at hm
-      rw [show e ((Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)) = x k from
+      rw [show e ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)) = x k from
         e.apply_symm_apply _] at hm
       simpa using x_mul_eq_zero k (e a) hm
     exact ⟨h, fun a ha => h a (by simpa [mul_comm] using ha)⟩
@@ -698,12 +700,12 @@ private lemma genericPrime_le_originPrime : genericPrime k ≤ originPrime k := 
 
 private lemma originPrime_mem_support :
     originPrime k ∈ (divisor k).supportSet := by
-  change originPrime k ∈ (Spec (.of (ambientRing k))).zeroLocus (U := ⊤)
-    ((Ideal.span {(Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)} : Ideal _) : Set _)
-  rw [Scheme.zeroLocus_span,
-    show ({(Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)} : Set _) =
-      (Scheme.ΓSpecIso (.of (ambientRing k))).inv '' ({x k} : Set _) by simp,
-    Spec_zeroLocus_eq_zeroLocus]
+  change originPrime k ∈ (AlgebraicGeometry.Spec (.of (ambientRing k))).zeroLocus (U := ⊤)
+    ((Ideal.span {(AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)} : Ideal _) : Set _)
+  rw [AlgebraicGeometry.Scheme.zeroLocus_span,
+    show ({(AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv (x k)} : Set _) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ambientRing k))).inv '' ({x k} : Set _) by simp,
+    AlgebraicGeometry.Spec_zeroLocus_eq_zeroLocus]
   rintro b (rfl : b = x k)
   change originMap k (x k) = 0
   simp [originMap, axisMap, axisEvaluation, x, xPoly]
@@ -715,9 +717,9 @@ private lemma yZero_notMem_genericPrime : yZero k ∉ (genericPrime k).asIdeal :
 /-- No open subscheme of `Spec B` containing the divisor is flat over `Spec k[t]`. -/
 @[stacks 062X "no flat neighbourhood"]
 theorem no_flat_neighbourhood
-    (U : (Spec (.of (ambientRing k))).Opens)
-    (hU : (divisor k).supportSet ⊆ (U : Set (Spec (.of (ambientRing k))))) :
-    ¬ Flat (U.ι ≫ Spec.map (CommRingCat.ofHom (baseMap k))) := by
+    (U : (AlgebraicGeometry.Spec (.of (ambientRing k))).Opens)
+    (hU : (divisor k).supportSet ⊆ (U : Set (AlgebraicGeometry.Spec (.of (ambientRing k))))) :
+    ¬ AlgebraicGeometry.Flat (U.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))) := by
   intro hf
   let _ := hf
   have hqU : genericPrime k ∈ U :=
@@ -725,10 +727,10 @@ theorem no_flat_neighbourhood
       U.isOpen (hU (originPrime_mem_support k))
   let q : U := ⟨genericPrime k, hqU⟩
   let z : PrimeSpectrum (Polynomial k) := ⟨⊥, inferInstance⟩
-  have hz : z ⤳ (U.ι ≫ Spec.map (CommRingCat.ofHom (baseMap k))) q :=
+  have hz : z ⤳ (U.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))) q :=
     (PrimeSpectrum.le_iff_specializes _ _).mp bot_le
-  obtain ⟨r, hr, he⟩ := Flat.generalizingMap
-    (U.ι ≫ Spec.map (CommRingCat.ofHom (baseMap k))) hz
+  obtain ⟨r, hr, he⟩ := AlgebraicGeometry.Flat.generalizingMap
+    (U.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseMap k))) hz
   have hle : (U.ι r : PrimeSpectrum (ambientRing k)).asIdeal ≤ (genericPrime k).asIdeal :=
     (PrimeSpectrum.le_iff_specializes _ _).mpr (hr.map U.ι.continuous)
   have hy : yZero k ∉ (U.ι r : PrimeSpectrum (ambientRing k)).asIdeal :=
@@ -746,3 +748,4 @@ theorem no_flat_neighbourhood
 end AlgebraicGeometry.NonflatAmbient
 
 end
+end Stacks

@@ -81,15 +81,17 @@ structure sheaf, is
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 open Stacks.AlgebraicGeometry.TorsionQuasicoherent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The annihilator ideal subsheaf of a section -/
 
@@ -231,7 +233,7 @@ theorem submoduleVal_restrictₗ {M : X.Modules} (H : M.Submodule) {W W' : X.Ope
 Every section of a quasi-coherent submodule subsheaf over `X.basicOpen a` is a multiple of the
 restriction of a section of that subsheaf over the affine open `U`. -/
 theorem exists_smul_eq_restrict_of_mem_sections_basicOpen (M : X.Modules) [M.IsQuasicoherent]
-    (H : M.Submodule) [H.toSheafOfModules.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
+    (H : M.Submodule) [H.toSheafOfModules.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (a : Γ(X, U)) {c : Γ(M, X.basicOpen a)}
     (hc : c ∈ H.toSubmodule.obj (op (X.basicOpen a))) :
     ∃ (v : Γ(X, X.basicOpen a)) (y : Γ(M, U)), y ∈ H.toSubmodule.obj (op U) ∧
@@ -382,7 +384,7 @@ because `I` is quasi-coherent. -/
 theorem mem_idealPowerAnnihilator_affine_iff
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (F : X.Modules) (n : ℕ)
-    {U : X.Opens} (hU : IsAffineOpen U) (s : Γ(F, U)) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (s : Γ(F, U)) :
     s ∈ (idealPowerAnnihilator I F n).toSubmodule.obj (op U) ↔
       ∀ b ∈ idealSections I U ^ n, b • s = 0 := by
   refine ⟨fun hs b hb ↦ smul_eq_zero_of_mem_idealPowerAnnihilator I F n U s hs b hb, fun hs ↦ ?_⟩
@@ -436,12 +438,12 @@ finitely many generators make that power uniform. -/
 theorem isLocalizedModule_idealPowerAnnihilator
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    {U : X.Opens} (hU : IsAffineOpen U) (hFG : (idealSections I U ^ n).FG) (a : Γ(X, U)) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hFG : (idealSections I U ^ n).FG) (a : Γ(X, U)) :
     letI := moduleOfLE (submoduleModules (idealPowerAnnihilator I F n)) (X.basicOpen_le a)
     IsLocalizedModule.Away a
       (restrictₗ (submoduleModules (idealPowerAnnihilator I F n)) (X.basicOpen_le a)) := by
   classical
-  have hDa : IsAffineOpen (X.basicOpen a) := hU.basicOpen a
+  have hDa : AlgebraicGeometry.IsAffineOpen (X.basicOpen a) := hU.basicOpen a
   have hunit : IsUnit (X.presheaf.map (homOfLE (X.basicOpen_le a)).op a) :=
     X.toRingedSpace.isUnit_res_basicOpen a
   set H := idealPowerAnnihilator I F n with hH
@@ -519,7 +521,7 @@ quasi-coherent sheaf of ideals `I` whose `n`-th power is of finite type on every
 theorem idealPowerAnnihilator_isQuasicoherent_of_fg
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    (hFG : ∀ U : X.Opens, IsAffineOpen U → (idealSections I U ^ n).FG) :
+    (hFG : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → (idealSections I U ^ n).FG) :
     (idealPowerAnnihilator I F n).toSheafOfModules.IsQuasicoherent :=
   isQuasicoherent_of_isLocalizedModule_restrictₗ
     (submoduleModules (idealPowerAnnihilator I F n))
@@ -532,7 +534,7 @@ of sections annihilated by `I ^ n` is quasi-coherent. -/
 theorem idealPowerAnnihilator_isQuasicoherent_of_fg_ideal
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    (hFG : ∀ U : X.Opens, IsAffineOpen U → (idealSections I U).FG) :
+    (hFG : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → (idealSections I U).FG) :
     (idealPowerAnnihilator I F n).toSheafOfModules.IsQuasicoherent :=
   idealPowerAnnihilator_isQuasicoherent_of_fg I F n fun U hU ↦ (hFG U hU).pow
 
@@ -542,12 +544,13 @@ Noetherian scheme, for a quasi-coherent `𝒪_X`-module `F` and a quasi-coherent
 
 This is the hypothesis that `AlgebraicGeometry.exists_ideal_pow_smul_inf_eq` (tag 01YA) requires
 of the subsheaf it is applied to in the Artin–Rees separation step of tag 01YB. -/
-instance idealPowerAnnihilator_isQuasicoherent [IsLocallyNoetherian X]
+instance idealPowerAnnihilator_isQuasicoherent [AlgebraicGeometry.IsLocallyNoetherian X]
     (I : (SheafOfModules.unit.{u} X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     (idealPowerAnnihilator I F n).toSheafOfModules.IsQuasicoherent :=
   idealPowerAnnihilator_isQuasicoherent_of_fg I F n fun U hU ↦
-    letI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    letI : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     IsNoetherian.noetherian _
 
 end AlgebraicGeometry
+end Stacks

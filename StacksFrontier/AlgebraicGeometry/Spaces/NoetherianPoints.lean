@@ -38,17 +38,19 @@ made a local instance here.
 * [Stacks Project, Tag 04ZF](https://stacks.math.columbia.edu/tag/04ZF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF
@@ -57,12 +59,12 @@ include hF
 over `S` is a locally Noetherian topological space. -/
 @[stacks 04ZF "part (1)"]
 theorem isLocallyNoetherianSpace_of_isLocallyNoetherian
-    (hN : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsLocallyNoetherian X)) :
-    IsLocallyNoetherianSpace (points B S hS F) := by
+    (hN : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X)) :
+    TopologicalSpace.IsLocallyNoetherianSpace (points B S hS F) := by
   obtain ⟨U, f, hsurj, hetale, hloc⟩ := hN
-  have hUloc : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hloc
-  have hU : IsLocallyNoetherianSpace (points B S hS (yoneda.obj U)) :=
-    (_root_.AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian
+  have hUloc : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hloc
+  have hU : TopologicalSpace.IsLocallyNoetherianSpace (points B S hS (yoneda.obj U)) :=
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj U)).of_homeomorph
       (schemePointsHomeomorph B S hS U).symm
   exact hU.of_isOpenMap_surjective _ (continuous_pointsMap B S hS f)
@@ -74,7 +76,7 @@ algebraic space over `S` is a Noetherian topological space. -/
 @[stacks 04ZF "part (2)"]
 theorem noetherianSpace_of_isQuasiCompact_of_isLocallyNoetherian
     (hqc : IsQuasiCompactSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsLocallyNoetherian X)) :
+    (hN : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X)) :
     NoetherianSpace (points B S hS F) :=
   have : CompactSpace (points B S hS F) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS F hF).mp hqc
@@ -84,3 +86,4 @@ theorem noetherianSpace_of_isQuasiCompact_of_isLocallyNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

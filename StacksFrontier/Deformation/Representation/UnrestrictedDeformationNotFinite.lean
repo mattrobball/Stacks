@@ -39,6 +39,7 @@ This file proves that statement for any topological group `π` that has continuo
   `ℤ/ℓ^j` for all `j`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IsLocalRing PowerSeries
@@ -372,7 +373,7 @@ theorem not_moduleFinite (hR : IsUniversalDeformation ℓ n π ρ₀ R reduce ρ
   have halg : ∀ a : ℤ_[ℓ], algebraMap ℤ_[ℓ] A a = algebraMap (ZMod ℓ) A (PadicInt.toZMod a) :=
     fun _ => rfl
   -- the reduction map
-  let red : A →+* ZMod ℓ := residue hN
+  let red : A →+* ZMod ℓ := Deformation.TruncatedPowerSeries.residue hN
   have hred_alg : ∀ c : ZMod ℓ, red (algebraMap (ZMod ℓ) A c) = c := residue_algebraMap hN
   -- the twisting character
   obtain ⟨φ, hφs, hφo⟩ := hquot (s.card + 1)
@@ -413,3 +414,4 @@ end IsUniversalDeformation
 end Deformation
 
 end
+end Stacks

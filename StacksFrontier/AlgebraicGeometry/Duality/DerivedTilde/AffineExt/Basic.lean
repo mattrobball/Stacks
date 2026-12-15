@@ -28,11 +28,13 @@ and the cohomology sheaves of `R𝓗om(K̃, L̃)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
     AlgebraicGeometry.tilde.preservesFiniteLimits
@@ -41,24 +43,24 @@ attribute [local instance 10000] HasDerivedCategory.standard
 variable (R : CommRingCat.{u})
 
 /-- The principal open `D(f)` of `Spec R`. -/
-abbrev basicOpen (f : R) : (Spec R).Opens := PrimeSpectrum.basicOpen f
+abbrev basicOpen (f : R) : (AlgebraicGeometry.Spec R).Opens := PrimeSpectrum.basicOpen f
 
 /-- The ring `R_f` of sections of `Spec R` over the principal open `D(f)`. -/
-abbrev locRing (f : R) : CommRingCat.{u} := Γ(Spec R, basicOpen R f)
+abbrev locRing (f : R) : CommRingCat.{u} := Γ(AlgebraicGeometry.Spec R, basicOpen R f)
 
 /-- The localization map `R ⟶ R_f`. -/
 abbrev locMap (f : R) : R ⟶ locRing R f :=
-  (Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.map (homOfLE le_top).op
+  (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.map (homOfLE le_top).op
 
 /-- The restriction map `R_f ⟶ R_g` for `D(g) ⊆ D(f)`. -/
 abbrev resMap {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
     locRing R f ⟶ locRing R g :=
-  (Spec R).presheaf.map (homOfLE h).op
+  (AlgebraicGeometry.Spec R).presheaf.map (homOfLE h).op
 
 /-- For `D(g) ⊆ D(f)`, the composite `R ⟶ R_f ⟶ R_g` is the localization map `R ⟶ R_g`. -/
 lemma locMap_comp_resMap {f g : R} (h : basicOpen R g ≤ basicOpen R f) :
     locMap R f ≫ resMap R h = locMap R g :=
-  (Category.assoc _ _ _).trans (congrArg _ ((Spec R).presheaf.map_comp _ _).symm)
+  (Category.assoc _ _ _).trans (congrArg _ ((AlgebraicGeometry.Spec R).presheaf.map_comp _ _).symm)
 
 /-- The ring `R_f` is a localization of `R` away from `f`. -/
 instance (f : R) : IsLocalization.Away f (locRing R f) := inferInstance
@@ -123,11 +125,12 @@ def localizedExtRestrict (K L : DerivedCategory (ModuleCat.{u} R)) {f g : R}
     ((extD (resMap R h)).commShiftIso n).hom.app _ ≫ ((extDCompIso R h).app L).hom⟦n⟧'
 
 /-- The `n`-th cohomology sheaf of `R𝓗om(K̃, L̃)` on `Spec R`. -/
-abbrev cohomologySheaf (K L : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) : (Spec R).Modules :=
-  (DerivedCategory.homologyFunctor (Stacks.SheafOfModules.StructureSheafModules (Spec R).sheaf)
+abbrev cohomologySheaf (K L : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) : (AlgebraicGeometry.Spec R).Modules :=
+  (DerivedCategory.homologyFunctor (Stacks.SheafOfModules.StructureSheafModules (AlgebraicGeometry.Spec R).sheaf)
       n).obj
-    (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-      (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-        ((tilde.functor R).mapDerivedCategory.obj L))
+    (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+      (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L))
 
 end AlgebraicGeometry.AffineExt
+end Stacks

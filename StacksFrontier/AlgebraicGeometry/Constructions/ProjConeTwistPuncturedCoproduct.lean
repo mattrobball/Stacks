@@ -90,24 +90,24 @@ direct sum** `⨁_{m ∈ ℤ} 𝒪_P(m) ⟶ (π|_U)_* 𝒪_U`. -/
 @[stacks 0EKG "the family of degreewise inclusions O_P(m) -> (pi|_U)_* O_U as one morphism out \
 of the objectwise direct sum over all integers m, for the truncation cone"]
 def puncturedTwistDirectSumHom :
-    Stacks.directSum (fun m : ℤ => (twistingSheaf 𝒜 m).val) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val :=
+    Stacks.directSum (fun m : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val :=
   Stacks.directSumDesc _ fun m => (puncturedTwistHom 𝒜 m).val
 
 /-- **On a standard open of the basis the morphism out of the objectwise direct sum sends the
 `m`-th summand to the local degreewise inclusion.** -/
 theorem puncturedTwistDirectSumHom_app_of (m : ℤ) (p : PositiveElem 𝒜)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p))) :
     (puncturedTwistDirectSumHom 𝒜).app (op (positiveBasicOpen 𝒜 p))
         (DirectSum.of _ m s) =
       (puncturedConeTwistStandardOpenApp 𝒜 m p).hom s := by
-  refine Eq.trans (congrArg (fun q : (twistingSheaf 𝒜 m).val ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val =>
+  refine Eq.trans (congrArg (fun q : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val =>
         q.app (op (positiveBasicOpen 𝒜 p)) s)
-    (Stacks.inclHom_directSumDesc (fun k : ℤ => (twistingSheaf 𝒜 k).val)
+    (Stacks.inclHom_directSumDesc (fun k : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val)
       (fun k => (puncturedTwistHom 𝒜 k).val) m)) ?_
-  exact congrArg (fun φ : (twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val.obj
+  exact congrArg (fun φ : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (positiveBasicOpen 𝒜 p)) => φ.hom s) (puncturedTwistHom_app 𝒜 m p)
 
 /-- **Over a standard open of a positive-degree homogeneous element the morphism out of the
@@ -126,7 +126,7 @@ theorem bijective_puncturedTwistDirectSumHom_app (p : PositiveElem 𝒜) :
       (puncturedConeAlgebraSectionsEquivTwistSections 𝒜 (Classical.choose p.property) hmem
         hdpos).symm z := by
     refine DFunLike.congr_fun (DirectSum.addHom_ext
-      (f := Stacks.homToAddMonoidHom (fun k : ℤ => (twistingSheaf 𝒜 k).val)
+      (f := Stacks.homToAddMonoidHom (fun k : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val)
         (puncturedTwistDirectSumHom 𝒜) (op (positiveBasicOpen 𝒜 p)))
       (g := (puncturedConeAlgebraSectionsEquivTwistSections 𝒜 (Classical.choose p.property) hmem
         hdpos).symm.toAddMonoidHom) fun k s => ?_)
@@ -147,8 +147,8 @@ positive-degree homogeneous element, and those form a basis of `P`. -/
 sheafification of the objectwise direct sum of all the twisting sheaves, for the truncation cone"]
 def puncturedConeStructureSheafifyIso :
     (PresheafOfModules.sheafification (𝟙 _)).obj
-        (Stacks.directSum fun m : ℤ => (twistingSheaf 𝒜 m).val) ≅
-      Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜) :=
+        (Stacks.directSum fun m : ℤ => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val) ≅
+      Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) :=
   Stacks.sheafifyIsoOfLocallyBijective (puncturedTwistDirectSumHom 𝒜)
     (Stacks.AlgebraicGeometry.MeromorphicConstantModule.isLocallyInjective_of_injective_basis
       (Y := ProjectiveSpectrum.top 𝒜) (B := positiveBasicOpen 𝒜) _
@@ -164,10 +164,10 @@ twisting sheaves of `P = Proj A`. -/
 twisting sheaves O_P(m), as sheaves of O_P-modules, for the punctured cone of the truncation \
 algebra"]
 def puncturedConeStructureCoproductIso :
-    Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜) ≅
-      ∐ fun m : ℤ => twistingSheaf 𝒜 m :=
+    Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ≅
+      ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m :=
   (puncturedConeStructureSheafifyIso 𝒜).symm ≪≫
-    Stacks.sheafifyDirectSumIso fun m : ℤ => twistingSheaf 𝒜 m
+    Stacks.sheafifyDirectSumIso fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m
 
 /-- The forward map of `Stacks.AlgebraicGeometry.ProjConeTwist.puncturedConeStructureSheafifyIso`
 is the sheafification of the morphism out of the objectwise direct sum. -/
@@ -180,15 +180,15 @@ theorem puncturedConeStructureSheafifyIso_hom :
 the sheafified direct sum with the coproduct, followed by the sheafified comparison morphism. -/
 theorem puncturedConeStructureCoproductIso_inv :
     (puncturedConeStructureCoproductIso 𝒜).inv =
-      (Stacks.sheafifyDirectSumIso fun m : ℤ => twistingSheaf 𝒜 m).inv ≫
+      (Stacks.sheafifyDirectSumIso fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).inv ≫
         Stacks.sheafifyHomOfPresheafHom (puncturedTwistDirectSumHom 𝒜) :=
   -- Unfold the composite as an isomorphism before taking its inverse: an `rfl` compares the two
   -- sides under the projection `Iso.inv`, which the kernel does by evaluating the sheafification.
   (congrArg Iso.inv (rfl : puncturedConeStructureCoproductIso 𝒜 =
       (puncturedConeStructureSheafifyIso 𝒜).symm ≪≫
-        Stacks.sheafifyDirectSumIso fun m : ℤ => twistingSheaf 𝒜 m)).trans
+        Stacks.sheafifyDirectSumIso fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)).trans
     ((Iso.trans_inv _ _).trans
-      (congrArg (fun g => (Stacks.sheafifyDirectSumIso fun m : ℤ => twistingSheaf 𝒜 m).inv ≫ g)
+      (congrArg (fun g => (Stacks.sheafifyDirectSumIso fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).inv ≫ g)
         ((Iso.symm_inv _).trans (puncturedConeStructureSheafifyIso_hom 𝒜))))
 
 /-- **`(π|_U)_* 𝒪_U ≅ ∐_{m ∈ ℤ} 𝒪_P(m)`**, with the source written as the direct image along
@@ -204,7 +204,7 @@ def puncturedConeStructurePushforwardCoproductIso :
         (SheafOfModules.unit
           (Stacks.AlgebraicGeometry.ProjAndSpec.openUInL
             (truncationConeData 𝒜)).toScheme.ringCatSheaf) ≅
-      ∐ fun m : ℤ => twistingSheaf 𝒜 m :=
+      ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m :=
   puncturedConeStructureCoproductIso 𝒜
 
 end Stacks.AlgebraicGeometry.ProjConeTwist

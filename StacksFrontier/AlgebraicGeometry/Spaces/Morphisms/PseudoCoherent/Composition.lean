@@ -63,13 +63,15 @@ and Stacks 03MJ upgrades the one surjective square to every square.
 * [Stacks Project, Tag 0AML](https://stacks.math.columbia.edu/tag/0AML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pseudo-coherence of morphisms of schemes is étale local on the source and target in the sense
 of Stacks 04QZ.
@@ -80,7 +82,7 @@ by `AlgebraicGeometry.pseudoCoherent_isEtaleLocalOnSourceAndTarget`.
 The source states this as the standing fact of its section on pseudo-coherent morphisms of
 algebraic spaces rather than as a numbered lemma, so no attribute is attached. -/
 theorem PseudoCoherent.isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@PseudoCoherent.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   pseudoCoherent_isEtaleLocalOnSourceAndTarget
     PseudoCoherent.isLocalAtSource_etalePrecoverage.{u}
 
@@ -92,7 +94,7 @@ pseudo-coherent.
 This is the case at pseudo-coherence of Stacks 0AML, the composition law for an every-étale-chart
 property, whose inputs are Stacks 0681 and étale locality on the source and target. -/
 @[stacks 06BT]
-theorem isPseudoCoherent_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isPseudoCoherent_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -108,7 +110,7 @@ An étale atlas of the base is lifted twice to produce a square of étale charts
 of the source is surjective, and the scheme-level cancellation of Stacks 0683 applies to the two
 factors of the induced chart morphism of `f ≫ g`. -/
 @[stacks 06BW, sga "6 III 1.14" "partial"]
-theorem isPseudoCoherent_of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isPseudoCoherent_of_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -139,3 +141,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

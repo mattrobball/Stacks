@@ -41,17 +41,19 @@ the source.
 * [Stacks Project, Tag 05JU](https://stacks.math.columbia.edu/tag/05JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 add_to_stacks 01Y5 "closedness of the support" SheafOfModules.isClosed_supp
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
   [F.IsFiniteType]
 
 /-- **Every quasi-coherent descent of `F` to its scheme-theoretic support is coherent.** It is
@@ -59,10 +61,10 @@ of finite type, and the scheme-theoretic support is a closed subscheme of `X`, h
 Noetherian. -/
 theorem module_on_schemeTheoreticSupport_isCoherent
     (G : (schemeTheoreticSupport F).subscheme.Modules) [G.IsQuasicoherent]
-    (e : (Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
-    G.IsCoherent :=
-  have : IsLocallyNoetherian (schemeTheoreticSupport F).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (schemeTheoreticSupport F).subschemeι
+    (e : (AlgebraicGeometry.Scheme.Modules.pushforward (schemeTheoreticSupport F).subschemeι).obj G ≅ F) :
+    (Root.SheafOfModules.IsCoherent G) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (schemeTheoreticSupport F).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (schemeTheoreticSupport F).subschemeι
   have : G.IsFiniteType := module_on_schemeTheoreticSupport_isFiniteType F G e
   Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isQuasicoherent_isFiniteType G
 
@@ -71,8 +73,8 @@ image of a coherent module on its scheme-theoretic support. -/
 @[stacks 01Y5 "descent to a coherent module on the scheme-theoretic support"]
 theorem exists_coherent_module_on_schemeTheoreticSupport :
     ∃ G : (schemeTheoreticSupport F).subscheme.Modules,
-      G.IsCoherent ∧
-        Nonempty ((Scheme.Modules.pushforward
+      (Root.SheafOfModules.IsCoherent G) ∧
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward
           (schemeTheoreticSupport F).subschemeι).obj G ≅ F) := by
   obtain ⟨G, _, -, ⟨e⟩⟩ := exists_module_on_schemeTheoreticSupport F
   exact ⟨G, module_on_schemeTheoreticSupport_isCoherent F G e, ⟨e⟩⟩
@@ -80,3 +82,4 @@ theorem exists_coherent_module_on_schemeTheoreticSupport :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

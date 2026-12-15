@@ -24,11 +24,13 @@ localization of the base without further work.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 namespace CompleteDevissage
 
@@ -86,3 +88,4 @@ end NonemptyCompleteDevissageAt
 end Module
 
 end
+end Stacks

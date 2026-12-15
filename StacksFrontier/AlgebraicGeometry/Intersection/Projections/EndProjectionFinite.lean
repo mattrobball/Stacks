@@ -68,9 +68,10 @@ merging the two would mean giving that module the import on which affineness res
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -327,3 +328,4 @@ public theorem nonempty_endProjectionImage_inter [IsAlgClosed k] [FiniteDimensio
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

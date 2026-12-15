@@ -59,77 +59,77 @@ end Stacks.FlatChangeOfRings
 
 namespace AlgebraicGeometry.Space.CoherentSituation
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
-  (x : CoherentObject D) [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : Stacks.AlgebraicGeometry.Space.CoherentSituation B S hS)
+  (x : Stacks.AlgebraicGeometry.Space.CoherentObject D) [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj x.T.left)]
   {A : Type u} [CommRing A] (e : A ≃+* D.baseRing x)
 
 section Coefficient
 
 variable {P : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O)}
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O)}
   {K : ModuleCat.{u} A}
 
 /-- **The coefficient identification `𝒫 ⊗ ℱ ≅ ℱ ⊗ ψ^*K̃`** of an identification `𝒫 ≅ φ^*K̃`, for
 equal morphisms `φ = ψ` of ringed topoi `X_T ⟶ T`. -/
-def coefficientIsoOfIdealAt (φ ψ : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
-      (smallEtaleRingedTopos B S hS ((schemeSpaceFunctor B S hS).obj x.T.left))) (h : φ = ψ)
+def _root_.Stacks.AlgebraicGeometry.Space.CoherentSituation.coefficientIsoOfIdealAt (φ ψ : Stacks.Sheaves.RingedToposModules.RingedToposHom
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).obj x.T.left))) (h : φ = ψ)
     (ι : P ≅ φ.pullbackModules.obj
-      ((representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) :
+      ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
-        (objectToposModule x)).obj P ≅
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).obj P ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-        (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
-        (objectToposModule x)).obj (ψ.pullbackModules.obj
-          ((representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).obj (ψ.pullbackModules.obj
+          ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
-      (objectToposModule x)).mapIso ι ≪≫
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).mapIso ι ≪≫
     Stacks.FlatChangeOfRings.sheafTensorSymmIso.{u, u + 1, u} _ _ _ ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
-        (objectToposModule x)).mapIso
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).mapIso
       (eqToIso (congrArg (fun χ : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
-      (smallEtaleRingedTopos B S hS ((schemeSpaceFunctor B S hS).obj x.T.left)) =>
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).obj x.T.left)) =>
         χ.pullbackModules.obj
-          ((representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) h))
+          ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K))) h))
 
 /-- **The coefficient identifications are natural**: a map `𝒫₁ ⟶ 𝒫₂` matching a map `K₁ ⟶ K₂`
 of `A`-modules under `𝒫ᵢ ≅ φ^*K̃ᵢ` induces, under `𝒫ᵢ ⊗ ℱ ≅ ℱ ⊗ ψ^*K̃ᵢ`, the map
 `ℱ ⊗ ψ^*K̃₁ ⟶ ℱ ⊗ ψ^*K̃₂`. -/
-theorem coefficientIsoOfIdealAt_hom_naturality
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentSituation.coefficientIsoOfIdealAt_hom_naturality
     (φ ψ : Stacks.Sheaves.RingedToposModules.RingedToposHom
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
-      (smallEtaleRingedTopos B S hS ((schemeSpaceFunctor B S hS).obj x.T.left))) (h : φ = ψ)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ((Stacks.AlgebraicGeometry.schemeSpaceFunctor B S hS).obj x.T.left))) (h : φ = ψ)
     {P₁ P₂ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O)}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O)}
     {K₁ K₂ : ModuleCat.{u} A} (κ : K₁ ⟶ K₂) (l : P₁ ⟶ P₂)
     (ι₁ : P₁ ≅ φ.pullbackModules.obj
-      ((representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K₁)))
+      ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K₁)))
     (ι₂ : P₂ ≅ φ.pullbackModules.obj
-      ((representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K₂)))
+      ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).obj (D.baseModule x e K₂)))
     (hl : l ≫ ι₂.hom = ι₁.hom ≫ φ.pullbackModules.map
-      ((representedAffineAssociated B S hS x.T.left).map
+      ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).map
       ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.symm).functor.map κ))) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
-        (objectToposModule x)).map l ≫ (D.coefficientIsoOfIdealAt x e φ ψ h ι₂).hom =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).flip.obj
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).map l ≫ (D.coefficientIsoOfIdealAt x e φ ψ h ι₂).hom =
       (D.coefficientIsoOfIdealAt x e φ ψ h ι₁).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
-          (objectToposModule x)).map (ψ.pullbackModules.map
-            ((representedAffineAssociated B S hS x.T.left).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O).obj
+          (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x)).map (ψ.pullbackModules.map
+            ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).map
             ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.symm).functor.map κ))) := by
   subst h
   exact Stacks.FlatChangeOfRings.sheafTensorSymmIso_trans_naturality
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O (objectToposModule x) l
-    (φ.pullbackModules.map ((representedAffineAssociated B S hS x.T.left).map
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space x.T)).O (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule x) l
+    (φ.pullbackModules.map ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).map
       ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.symm).functor.map κ)))
-    (φ.pullbackModules.map ((representedAffineAssociated B S hS x.T.left).map
+    (φ.pullbackModules.map ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS x.T.left).map
       ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv e.symm).functor.map κ)))
     ι₁ ι₂ (eqToIso rfl) (eqToIso rfl) hl (by simp)
 

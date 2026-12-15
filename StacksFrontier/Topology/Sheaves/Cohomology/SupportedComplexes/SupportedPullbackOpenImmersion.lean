@@ -73,7 +73,7 @@ it must be for `R𝓗_Z` to be defined at all.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.SheafOfModules.SupportedSections
@@ -107,7 +107,7 @@ private theorem isIso_derivedSupportedSectionsOnClosedUnit_app {Y : RingedSpace.
     [CochainComplex.IsKInjective I] :
     IsIso ((derivedSupportedSectionsOnClosedUnit Y S hS).app
       ((HomotopyCategory.quotient _ _).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((supportedSectionsOnClosedFunctor Y S hS).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
     (Stacks.Cohomology.sheaf_exists_kInjective_resolution Y)).2 DerivedCategory.Qh

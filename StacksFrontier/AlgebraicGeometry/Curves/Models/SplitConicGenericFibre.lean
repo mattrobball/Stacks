@@ -136,16 +136,16 @@ variable {K : Type u} [Field K] (a : K)
 abbrev lineGrading (K : Type u) [Field K] := polyGrading K 1
 
 /-- The fraction `vⱼ / vᵢ` on the chart `D₊(vᵢ)` of `ℙ¹_K`. -/
-def lineFrac (i j : Fin 2) : Away (lineGrading K) (X i) :=
-  Away.mk (lineGrading K) (X_mem K i) 1 (X j) (by simpa using X_mem K j)
+def lineFrac (i j : Fin 2) : Away (lineGrading K) (_root_.MvPolynomial.X i) :=
+  Away.mk (lineGrading K) (X_mem K i) 1 (_root_.MvPolynomial.X j) (by simpa using X_mem K j)
 
 /-- The constants on the chart `D₊(vᵢ)` of `ℙ¹_K`. -/
-def lineConst (i : Fin 2) : K →+* Away (lineGrading K) (X i) :=
+def lineConst (i : Fin 2) : K →+* Away (lineGrading K) (_root_.MvPolynomial.X i) :=
   (fromZeroRingHom (lineGrading K) _).comp (algebraMap K (lineGrading K 0))
 
 /-- The point of the conic attached to the chart `D₊(vᵢ)`: `(u/v, 1, a(u/v)²)` on `D₊(v)` and
 `(v/u, (v/u)², a)` on `D₊(u)`, the parametrization `[u : v] ↦ [uv : v² : au²]` read there. -/
-def paramVec : (i : Fin 2) → Fin 3 → Away (lineGrading K) (X i)
+def paramVec : (i : Fin 2) → Fin 3 → Away (lineGrading K) (_root_.MvPolynomial.X i)
   | 0 => ![lineFrac 0 1, lineFrac 0 1 ^ 2, lineConst 0 a]
   | 1 => ![lineFrac 1 0, 1, lineConst 1 a * lineFrac 1 0 ^ 2]
 
@@ -169,52 +169,52 @@ theorem isUnit_paramVec (ha : a ≠ 0) (i : Fin 2) : IsUnit (paramVec a i (param
 
 /-- The parametrization on the chart `D₊(vᵢ)`. -/
 def paramChart (ha : a ≠ 0) (i : Fin 2) :
-    Spec (.of (Away (lineGrading K) (X i))) ⟶ conicScheme a :=
+    Spec (.of (Away (lineGrading K) (_root_.MvPolynomial.X i))) ⟶ conicScheme a :=
   ProjPoint.point (conicGrading a) (conicHom a (lineConst i) (paramVec a i) (paramVec_rel a i))
     (conicCoord a (paramS i)) (conicCoord_mem a _) one_pos
     (by rw [conicHom_coord]; exact isUnit_paramVec ha i)
 
 /-- The inclusion of the chart `D₊(vⱼ)` into `D₊(vᵢvⱼ)`. -/
 private abbrev overlapLeft (i j : Fin 2) :=
-  awayMap (lineGrading K) (X_mem K j) (rfl : (X i : MvPolynomial (Fin (1 + 1)) K) * X j = X i * X j)
+  awayMap (lineGrading K) (X_mem K j) (rfl : (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j = _root_.MvPolynomial.X i * _root_.MvPolynomial.X j)
 
 /-- The inclusion of the chart `D₊(vᵢ)` into `D₊(vᵢvⱼ)`. -/
 private abbrev overlapRight (i j : Fin 2) :=
-  awayMap (lineGrading K) (X_mem K i) (mul_comm (X i : MvPolynomial (Fin (1 + 1)) K) (X j))
+  awayMap (lineGrading K) (X_mem K i) (mul_comm (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) (_root_.MvPolynomial.X j))
 
 /-- On `D₊(vᵢvⱼ)`, the fractions `vⱼ/vᵢ` and `vᵢ/vⱼ` are inverse to each other. -/
 private theorem overlapRight_lineFrac_sq_mul (i j : Fin 2) :
     overlapRight (K := K) i j (lineFrac j i) ^ 2 * overlapLeft i j (lineFrac i j) ^ 2 = 1 ∧
     overlapRight (K := K) i j (lineFrac j i) =
       overlapRight i j (lineFrac j i) ^ 2 * overlapLeft i j (lineFrac i j) := by
-  obtain ⟨wi, hwi⟩ : ∃ w : Localization.Away ((X i : MvPolynomial (Fin (1 + 1)) K) * X j),
-      algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * w = 1 :=
+  obtain ⟨wi, hwi⟩ : ∃ w : Localization.Away ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j),
+      algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * w = 1 :=
     isUnit_iff_exists_inv.mp (isUnit_of_dvd_unit (map_dvd (algebraMap _ _)
-      (dvd_mul_right (X i : MvPolynomial (Fin (1 + 1)) K) (X j)))
+      (dvd_mul_right (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) (_root_.MvPolynomial.X j)))
       (IsLocalization.Away.algebraMap_isUnit _))
-  obtain ⟨wj, hwj⟩ : ∃ w : Localization.Away ((X i : MvPolynomial (Fin (1 + 1)) K) * X j),
-      algebraMap _ _ (X j : MvPolynomial (Fin (1 + 1)) K) * w = 1 :=
+  obtain ⟨wj, hwj⟩ : ∃ w : Localization.Away ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j),
+      algebraMap _ _ (_root_.MvPolynomial.X j : MvPolynomial (Fin (1 + 1)) K) * w = 1 :=
     isUnit_iff_exists_inv.mp (isUnit_of_dvd_unit (map_dvd (algebraMap _ _)
-      (dvd_mul_left (X j : MvPolynomial (Fin (1 + 1)) K) (X i)))
+      (dvd_mul_left (_root_.MvPolynomial.X j : MvPolynomial (Fin (1 + 1)) K) (_root_.MvPolynomial.X i)))
       (IsLocalization.Away.algebraMap_isUnit _))
   have hL : (overlapLeft i j (lineFrac i j)).val =
-      algebraMap _ _ (X j : MvPolynomial (Fin (1 + 1)) K) * wi := by
+      algebraMap _ _ (_root_.MvPolynomial.X j : MvPolynomial (Fin (1 + 1)) K) * wi := by
     rw [lineFrac, ProjPoint.val_awayMap_mk _ _ _ _ _ _ _ wi hwi, pow_one]
   have hR : (overlapRight i j (lineFrac j i)).val =
-      algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wj := by
+      algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wj := by
     rw [lineFrac, ProjPoint.val_awayMap_mk _ _ _ _ _ _ _ wj hwj, pow_one]
   constructor
   · apply HomogeneousLocalization.val_injective
     simp only [HomogeneousLocalization.val_mul, HomogeneousLocalization.val_pow,
       HomogeneousLocalization.val_one, hL, hR]
-    linear_combination (algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wi *
-      (algebraMap _ _ (X j : MvPolynomial (Fin (1 + 1)) K) * wj) + 1) *
-      ((algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wi) * hwj + hwi)
+    linear_combination (algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wi *
+      (algebraMap _ _ (_root_.MvPolynomial.X j : MvPolynomial (Fin (1 + 1)) K) * wj) + 1) *
+      ((algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wi) * hwj + hwi)
   · apply HomogeneousLocalization.val_injective
     simp only [HomogeneousLocalization.val_mul, HomogeneousLocalization.val_pow, hL, hR]
-    linear_combination (-(algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wj *
-      (algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wi))) * hwj -
-      (algebraMap _ _ (X i : MvPolynomial (Fin (1 + 1)) K) * wj) * hwi
+    linear_combination (-(algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wj *
+      (algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wi))) * hwj -
+      (algebraMap _ _ (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * wj) * hwi
 
 /-- The constants of the two charts agree on `D₊(vᵢvⱼ)`. -/
 private theorem overlapLeft_lineConst (i j : Fin 2) (c : K) :
@@ -229,7 +229,7 @@ private theorem paramChart_compat_of_comp (ha : a ≠ 0) (i j : Fin 2)
     Spec.map (CommRingCat.ofHom (overlapLeft i j)) ≫ paramChart ha i =
       Spec.map (CommRingCat.ofHom (overlapRight i j)) ≫ paramChart ha j := by
   obtain ⟨hprod, -⟩ := overlapRight_lineFrac_sq_mul (K := K) i j
-  let μ : (Away (lineGrading K) ((X i : MvPolynomial (Fin (1 + 1)) K) * X j))ˣ :=
+  let μ : (Away (lineGrading K) ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j))ˣ :=
     ⟨overlapRight i j (lineFrac j i) ^ 2, overlapLeft i j (lineFrac i j) ^ 2, hprod,
       (mul_comm _ _).trans hprod⟩
   have hf : (overlapLeft (K := K) i j).comp (lineConst i) = (overlapRight i j).comp (lineConst j) :=
@@ -242,26 +242,26 @@ private theorem paramChart_compat_of_comp (ha : a ≠ 0) (i j : Fin 2)
       (by rw [conicHom_coord]; exact (isUnit_paramVec ha j).map _)]
   have hrel := congrArg (overlapLeft i j) (paramVec_rel a i)
   simp only [map_mul, map_pow] at hrel
-  have hx' : ((μ : Away (lineGrading K) ((X i : MvPolynomial (Fin (1 + 1)) K) * X j)) *
+  have hx' : ((μ : Away (lineGrading K) ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j)) *
       overlapLeft i j (paramVec a i 1)) * (μ * overlapLeft i j (paramVec a i 2)) =
       ((overlapLeft i j).comp (lineConst i)) a * (μ * overlapLeft i j (paramVec a i 0)) ^ 2 := by
     rw [RingHom.comp_apply]
     linear_combination
-      (μ : Away (lineGrading K) ((X i : MvPolynomial (Fin (1 + 1)) K) * X j)) ^ 2 * hrel
-  have hu' : IsUnit ((μ : Away (lineGrading K) ((X i : MvPolynomial (Fin (1 + 1)) K) * X j)) *
+      (μ : Away (lineGrading K) ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j)) ^ 2 * hrel
+  have hu' : IsUnit ((μ : Away (lineGrading K) ((_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j)) *
       overlapLeft i j (paramVec a i (paramS j))) := by
     rw [show _ = _ from hcomp _]; exact (isUnit_paramVec ha j).map _
   refine (point_conicHom_eq_of_mul a ((overlapLeft i j).comp (lineConst i)) μ
     (fun k => overlapLeft i j (paramVec a i k)) _ hx' (paramS i) (paramS j)
     ((isUnit_paramVec ha i).map _) hu').trans ?_
-  exact ProjPoint.point_congr_ringHom _ (conicHom_congr a hf (funext hcomp) _ _) _ _ _ _ _
+  exact ProjPoint.point_congr_ringHom _ (conicHom_congr a hf (_root_.funext hcomp) _ _) _ _ _ _ _
 
 /-- The charts of the parametrization agree on the overlap. -/
 theorem param_compat (ha : a ≠ 0) : ∀ i j : Fin 2,
     Spec.map (CommRingCat.ofHom (awayMap (lineGrading K) (X_mem K j)
-        (rfl : (X i : MvPolynomial (Fin (1 + 1)) K) * X j = X i * X j))) ≫ paramChart ha i =
+        (rfl : (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) * _root_.MvPolynomial.X j = _root_.MvPolynomial.X i * _root_.MvPolynomial.X j))) ≫ paramChart ha i =
       Spec.map (CommRingCat.ofHom (awayMap (lineGrading K) (X_mem K i)
-        (mul_comm (X i : MvPolynomial (Fin (1 + 1)) K) (X j)))) ≫ paramChart ha j
+        (mul_comm (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K) (_root_.MvPolynomial.X j)))) ≫ paramChart ha j
   | 0, 0 => rfl
   | 1, 1 => rfl
   | 0, 1 => by
@@ -296,13 +296,13 @@ theorem param_compat (ha : a ≠ 0) : ∀ i j : Fin 2,
 /-- **The parametrization `[u : v] ↦ [uv : v² : au²]`** of the conic `V(T₁T₂ - aT₀²)` by the
 polynomial model `Proj K[u, v]` of `ℙ¹_K`, glued from its two charts. -/
 def parametrizationP (ha : a ≠ 0) : AlgebraicGeometry.Proj (lineGrading K) ⟶ conicScheme a :=
-  ProjPoint.glue (lineGrading K) (fun i : Fin 2 => (X i : MvPolynomial (Fin (1 + 1)) K))
+  ProjPoint.glue (lineGrading K) (fun i : Fin 2 => (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K))
     (X_mem K) (fun _ => one_pos) (irrelevant_le_span_X K 1) (paramChart ha) (param_compat ha)
 
 /-- The parametrization, on points of the chart `D₊(v)`. -/
 theorem point_comp_parametrizationP (ha : a ≠ 0) {L : Type u} [CommRing L]
-    (ψ : MvPolynomial (Fin (1 + 1)) K →+* L) (hu : IsUnit (ψ (X 1))) :
-    ProjPoint.point (lineGrading K) ψ (X 1) (X_mem K 1) one_pos hu ≫ parametrizationP ha =
+    (ψ : MvPolynomial (Fin (1 + 1)) K →+* L) (hu : IsUnit (ψ (_root_.MvPolynomial.X 1))) :
+    ProjPoint.point (lineGrading K) ψ (_root_.MvPolynomial.X 1) (X_mem K 1) one_pos hu ≫ parametrizationP ha =
       ProjPoint.point (conicGrading a)
         (conicHom a ((ProjPoint.awayEval _ ψ _ hu).comp (lineConst 1))
           (fun k => ProjPoint.awayEval _ ψ _ hu (paramVec a 1 k))
@@ -311,20 +311,20 @@ theorem point_comp_parametrizationP (ha : a ≠ 0) {L : Type u} [CommRing L]
         (by rw [conicHom_coord]; simp [paramVec]) := by
   rw [parametrizationP]
   exact ((ProjPoint.point_comp_glue (lineGrading K)
-    (fun i : Fin 2 => (X i : MvPolynomial (Fin (1 + 1)) K))
+    (fun i : Fin 2 => (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K))
     (X_mem K) (fun _ => one_pos) (irrelevant_le_span_X K 1) (paramChart ha) (param_compat ha)
     ψ 1 hu).trans (ProjPoint.SpecMap_comp_point _ _ _ _ _ _ _)).trans
     (ProjPoint.point_congr_ringHom _ (comp_conicHom a _ _ _ _) _ _ _ _ _)
 
 /-- `awayEval` on the fraction `vⱼ / vᵢ`. -/
 theorem awayEval_lineFrac {L : Type u} [CommRing L] (ψ : MvPolynomial (Fin (1 + 1)) K →+* L)
-    (i j : Fin 2) (hu : IsUnit (ψ (X i))) :
-    ProjPoint.awayEval _ ψ _ hu (lineFrac i j) = ψ (X j) * ↑hu.unit⁻¹ := by
+    (i j : Fin 2) (hu : IsUnit (ψ (_root_.MvPolynomial.X i))) :
+    ProjPoint.awayEval _ ψ _ hu (lineFrac i j) = ψ (_root_.MvPolynomial.X j) * ↑hu.unit⁻¹ := by
   rw [lineFrac, ProjPoint.awayEval_mk, pow_one]
 
 /-- `awayEval` on the constants. -/
 theorem awayEval_lineConst {L : Type u} [CommRing L] (ψ : MvPolynomial (Fin (1 + 1)) K →+* L)
-    (i : Fin 2) (hu : IsUnit (ψ (X i))) (c : K) :
+    (i : Fin 2) (hu : IsUnit (ψ (_root_.MvPolynomial.X i))) (c : K) :
     ProjPoint.awayEval _ ψ _ hu (lineConst i c) = ψ (C c) := by
   rw [lineConst, RingHom.comp_apply, ProjPoint.awayEval_fromZeroRingHom _ _ _ (X_mem K i)]
   rfl
@@ -345,7 +345,7 @@ theorem comp_coordinateMap_eq_vecHom {B L : Type u} [CommRing B] [CommRing L]
     (φ : MvPolynomial (Fin (1 + 1)) B →+* L) :
     φ.comp ((polynomialComparison B 1).coordinateMap :
       MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* MvPolynomial (Fin (1 + 1)) B) =
-      vecHom L (φ (X 0)) (φ (X 1)) := by
+      vecHom L (φ (_root_.MvPolynomial.X 0)) (φ (_root_.MvPolynomial.X 1)) := by
   refine MvPolynomial.ringHom_ext (fun n => ?_) (fun i => ?_)
   · simp [(polynomialComparison B 1).coordinateMap_apply, vecHom]
   · fin_cases i <;> simp [(polynomialComparison B 1).coordinateMap_apply, vecHom]
@@ -359,18 +359,18 @@ theorem isSeparated_terminal_from {Y : Scheme.{u}} {B : CommRingCat.{u}} (p : Y 
 
 /-- In a field, the images of the coordinates are units. -/
 theorem isUnit_algebraMap_X {σ : Type*} (i : σ) :
-    IsUnit (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) (X i)) :=
+    IsUnit (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) (_root_.MvPolynomial.X i)) :=
   isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr (X_ne_zero i))
 
 /-- **The parametrization followed by the first projection is the identity of `ℙ¹_K`**, read
 through the comparison of the polynomial and base-change models. -/
 theorem parametrizationP_comp_firstProjection (ha : a ≠ 0) :
     parametrizationP ha ≫ firstProjection a = (polynomialComparison K 1).iso.inv := by
-  have : IsSeparated (terminal.from (projectiveSpaceOverRing 1 (.of K))) :=
-    isSeparated_terminal_from (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
+  have : IsSeparated (terminal.from (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K))) :=
+    isSeparated_terminal_from (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K))
   let φ := algebraMap (MvPolynomial (Fin (1 + 1)) K) (FractionRing (MvPolynomial (Fin (1 + 1)) K))
   refine ProjPoint.hom_ext_of_point (lineGrading K) (terminal.from _) (terminal.hom_ext _ _)
-    (fun i : Fin 2 => (X i : MvPolynomial (Fin (1 + 1)) K)) (X_mem K) (fun _ => one_pos)
+    (fun i : Fin 2 => (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) K)) (X_mem K) (fun _ => one_pos)
     (irrelevant_le_span_X K 1) φ (fun i => isUnit_algebraMap_X i)
     (fun i => ProjPoint.injective_awayEval_algebraMap _ _ _) (fun i => ?_)
   rw [ProjPoint.point_indep _ φ (X_mem K i) (X_mem K 1) one_pos one_pos
@@ -392,7 +392,7 @@ theorem parametrizationP_comp_firstProjection (ha : a ≠ 0) :
     simp only [firstA, firstB, map_one, awayEval_frac, conicHom_coord, paramVec,
       awayEval_lineFrac, Matrix.cons_val_zero, Matrix.cons_val_one]
     simp only [Units.val_inv_eq_inv_val, IsUnit.unit_spec, inv_one, mul_one]
-    have : φ (X 1) ≠ 0 := hu1.ne_zero
+    have : φ (_root_.MvPolynomial.X 1) ≠ 0 := hu1.ne_zero
     field_simp
 
 /-- The coordinates do not vanish in the homogeneous coordinate ring of the conic: `T₁T₂ - aT₀²`
@@ -401,7 +401,7 @@ theorem conicCoord_ne_zero {R : Type u} [CommRing R] [IsDomain R] [UniqueFactori
     {b : R} (hb : b ≠ 0) (i : Fin 3) : conicCoord b i ≠ 0 := by
   intro h
   rw [conicCoord, Ideal.Quotient.eq_zero_iff_mem] at h
-  change X i ∈ Ideal.span {conicEquation b} at h
+  change _root_.MvPolynomial.X i ∈ Ideal.span {conicEquation b} at h
   rw [Ideal.mem_span_singleton] at h
   obtain ⟨q, hq⟩ := h
   have hF : conicEquation b ≠ 0 := (prime_conicEquation hb).ne_zero
@@ -430,13 +430,13 @@ theorem firstProjection_comp_parametrizationP (ha : a ≠ 0) :
   let x0 := ProjPoint.awayEval _ ψ _ (hψ 1) (firstA a 1)
   let f := ψ.comp ((Ideal.Quotient.mk (conicIdeal a)).comp C)
   let φ' : MvPolynomial (Fin (1 + 1)) K →+* FractionRing A := eval₂Hom f ![x0, 1]
-  have hφ'1 : IsUnit (φ' (X 1)) := by simp [φ']
+  have hφ'1 : IsUnit (φ' (_root_.MvPolynomial.X 1)) := by simp [φ']
   have hlift := point_comp_iso_inv K φ' 1 hφ'1
   have hlift' : pullback.lift (Spec.map (CommRingCat.ofHom f))
       (intPointOf (vecHom (FractionRing A) x0 (ProjPoint.awayEval _ ψ _ (hψ 1) (firstB a 1)))
         (firstS 1) (by rw [← comp_vecHom, RingHom.comp_apply]; exact (isUnit_first a 1).map _))
       (terminal.hom_ext _ _) =
-      ProjPoint.point (lineGrading K) φ' (X 1) (X_mem K 1) one_pos hφ'1 ≫
+      ProjPoint.point (lineGrading K) φ' (_root_.MvPolynomial.X 1) (X_mem K 1) one_pos hφ'1 ≫
         (polynomialComparison K 1).iso.inv := by
     rw [hlift]
     refine pullback.hom_ext ?_ ?_
@@ -467,14 +467,14 @@ theorem firstProjection_comp_parametrizationP (ha : a ≠ 0) :
   have hx0 : x0 = ψ (conicCoord a 0) * (ψ (conicCoord a 1))⁻¹ := by
     simp only [x0, firstA]
     rw [awayEval_frac, Units.val_inv_eq_inv_val, IsUnit.unit_spec]
-  have hf : (ProjPoint.awayEval (lineGrading K) φ' (X 1) hφ'1).comp (lineConst 1) = f := by
+  have hf : (ProjPoint.awayEval (lineGrading K) φ' (_root_.MvPolynomial.X 1) hφ'1).comp (lineConst 1) = f := by
     ext c
     rw [RingHom.comp_apply, awayEval_lineConst]
     simp [φ']
-  have hxx : (fun k => ProjPoint.awayEval (lineGrading K) φ' (X 1) hφ'1 (paramVec a 1 k)) =
+  have hxx : (fun k => ProjPoint.awayEval (lineGrading K) φ' (_root_.MvPolynomial.X 1) hφ'1 (paramVec a 1 k)) =
       fun k => (μ : FractionRing A) * ψ (conicCoord a k) := by
-    have hφ'X0 : φ' (X 0) = x0 := by simp [φ']
-    have hφ'X1 : φ' (X 1) = 1 := by simp [φ']
+    have hφ'X0 : φ' (_root_.MvPolynomial.X 0) = x0 := by simp [φ']
+    have hφ'X1 : φ' (_root_.MvPolynomial.X 1) = 1 := by simp [φ']
     have hinv1 : (↑hφ'1.unit⁻¹ : FractionRing A) = 1 := by
       simp [hφ'X1]
     funext k
@@ -603,7 +603,7 @@ theorem point_comp_baseConic {L : Type u} [CommRing L] (f : S →+* L) (x : Fin 
         (by rw [RingHom.comp_apply]; exact hx)) (conicCoord π s)
         (conicCoord_mem _ s) one_pos (by rw [conicHom_coord]; exact hu) := by
   have hmt : baseHom φ π (conicCoord π s) = conicCoord (φ π) s := by
-    change Ideal.Quotient.mk _ (MvPolynomial.map φ (X s)) = _
+    change Ideal.Quotient.mk _ (MvPolynomial.map φ (_root_.MvPolynomial.X s)) = _
     rw [map_X]
   have hring : (conicHom (φ π) f x hx).comp (baseHom φ π :
       MvPolynomial (Fin 3) R ⧸ conicIdeal π →+* MvPolynomial (Fin 3) S ⧸ conicIdeal (φ π)) =
@@ -613,7 +613,7 @@ theorem point_comp_baseConic {L : Type u} [CommRing L] (f : S →+* L) (x : Fin 
       change conicHom (φ π) f x hx (Ideal.Quotient.mk _ (MvPolynomial.map φ (C r))) = _
       rw [map_C, conicHom_mk, eval₂_C]
     · simp only [RingHom.comp_apply, conicHom_mk, eval₂_X]
-      change conicHom (φ π) f x hx (Ideal.Quotient.mk _ (MvPolynomial.map φ (X i))) = _
+      change conicHom (φ π) f x hx (Ideal.Quotient.mk _ (MvPolynomial.map φ (_root_.MvPolynomial.X i))) = _
       rw [map_X, conicHom_mk, eval₂_X]
   rw [ProjPoint.point_congr _ _ hmt.symm _ ((baseHom φ π).map_mem (conicCoord_mem π s)) _ _
     (by rw [hmt, conicHom_coord]; exact hu), baseConic, ProjPoint.point_comp_map]

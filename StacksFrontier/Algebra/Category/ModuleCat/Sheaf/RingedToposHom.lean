@@ -107,7 +107,8 @@ The four `GrothendieckTopology.HasSheafCompose` hypotheses are those of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w'
@@ -153,3 +154,4 @@ noncomputable def fSharpInverseImage :
 end RingedToposHom
 
 end AlgebraicGeometry
+end Stacks

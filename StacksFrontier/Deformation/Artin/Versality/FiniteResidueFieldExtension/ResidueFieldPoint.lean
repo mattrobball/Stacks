@@ -30,9 +30,10 @@ These are ingredients of `Deformation.Artin.isSmooth_mapPredeformationCategory_o
 (Stacks 07XG).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -53,7 +54,7 @@ variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver 
 
 /-- The two-Yoneda morphism `(Sch/U)_{fppf} ⟶ 𝒳` attached to an object `x` by a choice of
 Cartesian pullbacks is a morphism of categories over `Over S`. -/
-public theorem sliceFunctor_comp_post (c : p.ChoiceOfPullbacks) (x : X) :
+public theorem sliceFunctor_comp_post (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) (x : X) :
     c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)) ⋙ (p ⋙ Over.post B.inclusion) =
       Over.forget (p.obj x) ⋙ Over.post B.inclusion := by
   simpa only [Functor.assoc] using
@@ -123,7 +124,7 @@ public theorem residueFieldPoint_site_contains
   have hmono : Mono f := SurjectiveOnStalks.mono_of_injective f.isEmbedding.injective
   have hqc : QuasiCompact f :=
     fromSpecResidueField_quasiCompact u₀
-  exact lt_of_le_of_lt (@Scheme.size_le_of_mono_quasiCompact _ _ f hmono hqc)
+  exact lt_of_le_of_lt (@AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact _ _ f hmono hqc)
     Usite.property
 
 /-- The canonical morphism `Spec κ(u₀) ⟶ U`, for a point `u₀` of the scheme `U` underlying `x`,
@@ -346,7 +347,7 @@ attribute [local implicit_reducible] Functor.Fiber BasedCategory.ofFunctor
 /-- The image in schemes of the chosen pullback morphism of `x` along `uₗ₀`, read from `Spec l`
 through the cast `hx₀`, is `fieldPointMap`. -/
 public theorem chosenPullback_fieldPointMap
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (hx₀ : (p ⋙ Over.post B.inclusion).obj
         ((c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x))).obj uₗ₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ)) :
@@ -432,3 +433,4 @@ public theorem exists_sliceArrow_of_fieldPointMap
 end Deformation.Artin
 
 end
+end Stacks

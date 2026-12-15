@@ -77,15 +77,17 @@ hypothesis `hForward` of the conditional statements here.
 * [Stacks Project, Tag 0CIQ](https://stacks.math.columbia.edu/tag/0CIQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The data of condition (3) of Stacks 0CIQ is an étale-smooth diagram over the base
 change.** Given a surjective étale `e : T ⟶ W ×_𝒴 𝒳` and `h : T ⟶ W` inducing `e` followed by the
@@ -108,17 +110,17 @@ theorem hasPropertyOnSomeEtaleSmoothDiagram_snd_of_etaleCover
       (fun {_ _} (k : _ ⟶ _) => Space.IsEtale B S hS k.hom :
         MorphismProperty (AlgebraicSpaces B S hS))
       (twoFibreProductSquareAlgebraicStacks B S hS f g).snd := by
-  have hQ₁ : Bicategory.IsTwoFibreProduct
-      (Bicategory.trivialBaseChangeSquare (twoFibreProductSquareAlgebraicStacks B S hS f
+  have hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.Bicategory.trivialBaseChangeSquare (twoFibreProductSquareAlgebraicStacks B S hS f
           g).snd.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare (twoFibreProductSquareAlgebraicStacks B
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare (twoFibreProductSquareAlgebraicStacks B
           S hS f g).snd.hom
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom (𝟙 _)))
   exact ⟨T, W, hT, hW, e, 𝟙 _, h,
     Bicategory.whiskerRightIso ι (𝟙 _) ≪≫
-      Bicategory.whiskerLeftIso e.hom (Bicategory.trivialBaseChangeSquare
+      Bicategory.whiskerLeftIso e.hom (CategoryTheory.Bicategory.trivialBaseChangeSquare
           (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom).swap.iso,
     heSurj, isRelativelySmooth_id B S hS (isRepresentableByAlgebraicSpace_fibredCategory B S hS W
         hW),
@@ -155,18 +157,18 @@ theorem etaleOnEveryAlgebraicSpaceDiagram_of_isEtale_of_forward
   refine ⟨hf.1, fun U V hU hV a b h η hk => ?_⟩
   have hbc := hasEtaleSmoothLocalProperty_baseChange B S hS (Space.etaleMorphisms B S hS)
     (Space.isEtale_isEtaleSmoothLocalOnSourceAndTarget B S hS) f b hf
-  have hQ₀ : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom b.hom)
   let k := Quotient.out (hQ₀.from (diagramCone B S hS f.hom a.hom b.hom h η))
-  have hQ₁ : Bicategory.IsTwoFibreProduct
-      (Bicategory.trivialBaseChangeSquare
+  have hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.Bicategory.trivialBaseChangeSquare
         (AlgebraicStacks.twoFibreProductSquare B S hS f b).snd.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare _
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare _
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           (AlgebraicStacks.twoFibreProductSquare B S hS f b).snd.hom (𝟙 _)))
   exact prop_of_etaleChart B S hS (Space.etaleMorphisms B S hS)
     (AlgebraicStacks.twoFibreProductSquare B S hS f b).snd hbc.2 hU hV (𝟙 _)
@@ -191,17 +193,17 @@ theorem hasEtaleAlgebraicSpaceCoverAfterFppfBaseChange_of_forward
     hasPropertyOnSomeSmoothDiagram_of_isRelativelySmooth B S hS _ v V hV
       (StacksRepresentableCFG.EquivalenceOver.refl _) hvsm (Space.isSmooth_id B S hS hV)
   -- the surjective étale presentation of `𝒳 ×_𝒴 V`
-  set Jf₀ : Bicategory.TwoCommSq f.hom v :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom v
-  have hJfFP : Bicategory.IsTwoFibreProduct Jf₀.swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom v)
+  set Jf₀ : CategoryTheory.Bicategory.TwoCommSq f.hom v :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom v
+  have hJfFP : CategoryTheory.Bicategory.IsTwoFibreProduct Jf₀.swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom v)
   obtain ⟨W, pres, hpreset, hpressu⟩ :=
     exists_etalePresentation_of_isDeligneMumfordStack.{u, w} B S hS (𝒜 := Jf₀.pt)
       (AlgebraicStacks.isDeligneMumfordStack_twoFibreProduct_algebraicSpace.{u, w}
         B S hS B.contains_terminal hForward f hf.1 V hV vS)
   have hU : IsAlgebraicSpace B S hS (yoneda.obj W) := isAlgebraicSpace_yoneda B S hS W
-  set eU := PresheafOfCategories.sliceElementsEquivalenceOver W
+  set eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   set cc : fibredCategory B S hS (yoneda.obj W) ⟶ Jf₀.pt :=
     equivalenceOverInvMap B S hS (yoneda.obj W) eU ≫ pres
   have hccet : IsRelativelyEtale B S hS cc :=
@@ -210,12 +212,12 @@ theorem hasEtaleAlgebraicSpaceCoverAfterFppfBaseChange_of_forward
           exact eU.toEquivalence.symm.isEquivalence_functor) hpreset
   have hccsu : IsSurjectiveOnObjects B S hS
       (fibredCategory B S hS (yoneda.obj W)).val.p Jf₀.pt.val.p
-      (CatFiberedInGroupoids.homFunctor cc) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor cc) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS (yoneda.obj W)).val.p
       (schemeFibredCategory B S hS W).val.p Jf₀.pt.val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS (yoneda.obj W) eU))
-      (CatFiberedInGroupoids.homFunctor pres)
-      (CatFiberedInGroupoids.homFunctor_comp_p pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS (yoneda.obj W) eU))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pres)
       (isSurjectiveOnObjects_equivalenceOverInvMap
         (𝒳 := schemeFibredCategory B S hS W) B S hS (yoneda.obj W) eU)
       hpressu
@@ -264,3 +266,4 @@ theorem isEtale_tfae_of_forward
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

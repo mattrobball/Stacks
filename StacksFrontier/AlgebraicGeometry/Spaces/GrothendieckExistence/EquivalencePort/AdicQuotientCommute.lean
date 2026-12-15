@@ -2,11 +2,13 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.IdealPowerAnnihilationAffine
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -29,14 +31,15 @@ killed by `𝓘^m` and by `𝓚^e`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 section Lift
@@ -149,3 +152,4 @@ theorem C1573.smallEtaleAdicQuotientProjection_adicQuotientQuotientIso_hom (e : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

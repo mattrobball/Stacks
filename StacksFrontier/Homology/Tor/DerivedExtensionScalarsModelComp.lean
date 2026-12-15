@@ -100,9 +100,10 @@ categories are instance arguments, as they are in
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -518,3 +519,4 @@ end Square
 end StacksDraft.DerivedExtensionScalarsModelComp
 
 end
+end Stacks

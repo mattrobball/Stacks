@@ -49,7 +49,7 @@ components of the category `StructuredArrow y z` of arrows from `y` to the image
 restriction maps are precomposition. -/
 @[simps obj]
 def componentPresheaf (z : 𝒵 ⥤ 𝒳) : 𝒳ᵒᵖ ⥤ Type (max u₂ v₁) where
-  obj y := Quotient (Zigzag.setoid (StructuredArrow y.unop z))
+  obj y := _root_.Quotient (Zigzag.setoid (StructuredArrow y.unop z))
   map g := ↾Quotient.map (StructuredArrow.map g.unop).obj
     (fun _ _ => zigzag_obj_of_zigzag (StructuredArrow.map g.unop))
   map_id y := TypeCat.homEquiv.injective (funext fun c => by
@@ -230,15 +230,15 @@ private theorem isHomLift_id_of_comp_eq_aux {𝒞 : Type*} [Category 𝒞] (p : 
 
 /-- A morphism over an identity in a category fibred in groupoids is an isomorphism. -/
 private theorem isIso_of_isHomLift_id_fibered {𝒟 : Type*} [Category 𝒟] {𝒞 : Type*} [Category 𝒞]
-    (p : 𝒟 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {x x' : 𝒟} (φ : x ⟶ x')
+    (p : 𝒟 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x x' : 𝒟} (φ : x ⟶ x')
     [p.IsHomLift (𝟙 (p.obj x)) φ] : IsIso φ := by
   have : p.IsStronglyCartesian (𝟙 (p.obj x)) φ := hp.isStronglyCartesian_homLift _ _
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p.obj x)) φ
 
 section Fibred
 
-variable {𝒞 : Type u₃} [Category.{v₃} 𝒞] (p : 𝒳 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids)
-  (hz : (z ⋙ p).IsFiberedInGroupoids)
+variable {𝒞 : Type u₃} [Category.{v₃} 𝒞] (p : 𝒳 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+  (hz : (CategoryTheory.Functor.IsFiberedInGroupoids (z ⋙ p)))
 
 include hp hz
 
@@ -251,7 +251,7 @@ lemma exists_vertical_factor {y : 𝒳} {ζ : 𝒵} (φ : y ⟶ z.obj ζ) :
       p.IsHomLift (𝟙 (p.obj y)) φ' ∧ φ' ≫ z.map c = φ := by
   obtain ⟨ζ', c, hc⟩ := hz.exists_lift (p.map φ) ζ rfl
   have h₁ : p.IsHomLift (p.map φ) (z.map c) :=
-    PresheafOfCategories.isHomLift_map_of_comp rfl (p.map φ) c hc
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp rfl (p.map φ) c hc
   have : p.IsStronglyCartesian (p.map φ) (z.map c) := hp.isStronglyCartesian_homLift _ _
   exact ⟨ζ', Functor.IsStronglyCartesian.map p (p.map φ) (z.map c) (Category.id_comp _).symm φ,
     c, inferInstance, Functor.IsStronglyCartesian.fac p (p.map φ) (z.map c) _ φ⟩
@@ -373,11 +373,11 @@ of the presheaves of components.** The class of `φ : y ⟶ z(a)` for an object 
 `𝒜 ×_𝒮 ℬ` goes to the pair of classes of `φ`, read as an arrow to the image of `a`, and of
 `φ ≫ z(ι)`, read as an arrow to the image of `b`. -/
 def componentPresheafTwoFibreProductHom :
-    componentPresheaf (TwoFibreProductOver.fst pA pB pS eA eB ⋙ eA ⋙ zS) ⟶
+    componentPresheaf (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB ⋙ eA ⋙ zS) ⟶
       fibreProductPresheaf (componentPresheafMap zS eA) (componentPresheafMap zS eB) :=
-  fibreProductLift _ _ (componentPresheafMap (eA ⋙ zS) (TwoFibreProductOver.fst pA pB pS eA eB))
-    (componentPresheafMapOfNatTrans (TwoFibreProductOver.snd pA pB pS eA eB) (eB ⋙ zS)
-      (Functor.whiskerRight (TwoFibreProductOver.psi pA pB pS eA eB) zS))
+  fibreProductLift _ _ (componentPresheafMap (eA ⋙ zS) (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB))
+    (componentPresheafMapOfNatTrans (CategoryTheory.TwoFibreProductOver.snd pA pB pS eA eB) (eB ⋙ zS)
+      (Functor.whiskerRight (CategoryTheory.TwoFibreProductOver.psi pA pB pS eA eB) zS))
     (natTrans_ext fun y c => by
       obtain ⟨ξ, φ, rfl⟩ := componentMk_surjective _ c
       exact componentMk_eq_of_comp zS φ ξ.iso.hom)
@@ -385,9 +385,9 @@ def componentPresheafTwoFibreProductHom :
 /-- The comparison map sends the class of `φ : y ⟶ z(a)`, for an object `(a, b, ι)` of the
 2-fibre product, to the pair of the class of `φ` and the class of `φ ≫ z(ι)`. -/
 lemma componentPresheafTwoFibreProductHom_mk {y : 𝒳}
-    (ξ : TwoFibreProductOver pA pB pS eA eB) (φ : y ⟶ zS.obj (eA.obj ξ.x)) :
+    (ξ : CategoryTheory.TwoFibreProductOver pA pB pS eA eB) (φ : y ⟶ zS.obj (eA.obj ξ.x)) :
     ((componentPresheafTwoFibreProductHom zS pA pB pS eA eB).app (op y)
-      (componentMk (TwoFibreProductOver.fst pA pB pS eA eB ⋙ eA ⋙ zS) φ)).val =
+      (componentMk (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB ⋙ eA ⋙ zS) φ)).val =
       (componentMk (eA ⋙ zS) φ, componentMk (eB ⋙ zS) (φ ≫ zS.map ξ.iso.hom)) := rfl
 
 /-- **The presheaf of components of a 2-fibre product of categories fibred in groupoids is the
@@ -399,26 +399,26 @@ lies over an identity and hence is an isomorphism, and the object `(a, b, ψ)` o
 product is a preimage. Injectivity: two vertical arrows to the image of the 2-fibre product with
 the same images differ by morphisms `α` on the first and `β` on the second component; faithfulness
 of `z` makes `(α, β)` a morphism of the 2-fibre product, which joins the two arrows. -/
-lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids)
-    (hS : (zS ⋙ p).IsFiberedInGroupoids) (hA : (eA ⋙ zS ⋙ p).IsFiberedInGroupoids)
-    (hB : (eB ⋙ zS ⋙ p).IsFiberedInGroupoids) (hpA : eA ⋙ zS ⋙ p = pA)
+lemma bijective_componentPresheafTwoFibreProductHom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hS : (CategoryTheory.Functor.IsFiberedInGroupoids (zS ⋙ p))) (hA : (CategoryTheory.Functor.IsFiberedInGroupoids (eA ⋙ zS ⋙ p)))
+    (hB : (CategoryTheory.Functor.IsFiberedInGroupoids (eB ⋙ zS ⋙ p))) (hpA : eA ⋙ zS ⋙ p = pA)
     (hpB : eB ⋙ zS ⋙ p = pB) (hpS : zS ⋙ p = pS) [zS.Faithful] (y : 𝒳ᵒᵖ) :
     Function.Bijective ((componentPresheafTwoFibreProductHom zS pA pB pS eA eB).app y) := by
   subst hpA hpB hpS
   obtain ⟨y⟩ := y
-  have hP : ((TwoFibreProductOver.fst (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB ⋙ eA ⋙ zS) ⋙
-      p).IsFiberedInGroupoids := by
-    have := TwoFibreProductOver.isFiberedInGroupoids (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB
+  have hP : (CategoryTheory.Functor.IsFiberedInGroupoids ((CategoryTheory.TwoFibreProductOver.fst (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB ⋙ eA ⋙ zS) ⋙
+      p)) := by
+    have := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB
       hA hB hS rfl rfl
-    rwa [← TwoFibreProductOver.fst_comp_eq] at this
+    rwa [← CategoryTheory.TwoFibreProductOver.fst_comp_eq] at this
   refine ⟨fun c₁ c₂ h => ?_, fun x => ?_⟩
-  · obtain ⟨ξ₁, φ₁, hφ₁, rfl⟩ : ∃ (ξ₁ : TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p)
+  · obtain ⟨ξ₁, φ₁, hφ₁, rfl⟩ : ∃ (ξ₁ : CategoryTheory.TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p)
         (zS ⋙ p) eA eB) (φ₁ : y ⟶ zS.obj (eA.obj ξ₁.x)), p.IsHomLift (𝟙 (p.obj y)) φ₁ ∧
-        componentMk (TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) φ₁ = c₁ :=
+        componentMk (CategoryTheory.TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) φ₁ = c₁ :=
       exists_vertical_componentMk _ p hp hP c₁
-    obtain ⟨ξ₂, φ₂, hφ₂, rfl⟩ : ∃ (ξ₂ : TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p)
+    obtain ⟨ξ₂, φ₂, hφ₂, rfl⟩ : ∃ (ξ₂ : CategoryTheory.TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p)
         (zS ⋙ p) eA eB) (φ₂ : y ⟶ zS.obj (eA.obj ξ₂.x)), p.IsHomLift (𝟙 (p.obj y)) φ₂ ∧
-        componentMk (TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) φ₂ = c₂ :=
+        componentMk (CategoryTheory.TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) φ₂ = c₂ :=
       exists_vertical_componentMk _ p hp hP c₂
     have h' : (componentMk (eA ⋙ zS) φ₁, componentMk (eB ⋙ zS) (φ₁ ≫ zS.map ξ₁.iso.hom)) =
         (componentMk (eA ⋙ zS) φ₂, componentMk (eB ⋙ zS) (φ₂ ≫ zS.map ξ₂.iso.hom)) :=
@@ -426,9 +426,9 @@ lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids
     rw [Prod.mk.injEq] at h'
     obtain ⟨α, hα⟩ : ∃ α : ξ₁.x ⟶ ξ₂.x, φ₁ ≫ zS.map (eA.map α) = φ₂ :=
       exists_comp_eq_of_componentMk_eq (eA ⋙ zS) p hp hA φ₁ φ₂ h'.1
-    have hι : ∀ ξ : TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB,
+    have hι : ∀ ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB,
         p.IsHomLift (𝟙 ξ.base) (zS.map ξ.iso.hom) := fun ξ =>
-      PresheafOfCategories.isHomLift_map_of_comp rfl _ _ ξ.vertical
+      CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp rfl _ _ ξ.vertical
     have : p.IsHomLift (𝟙 (p.obj y)) (φ₁ ≫ zS.map ξ₁.iso.hom) := by
       have := hι ξ₁
       exact IsHomLift.comp_lift_id_right' p (𝟙 (p.obj y)) φ₁ ξ₁.base _
@@ -447,7 +447,7 @@ lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids
           ((Category.assoc _ _ _).trans (congrArg (φ₁ ≫ ·) (zS.map_comp _ _).symm))))
     have hbase : eqToHom ξ₁.hy.symm ≫ (eB ⋙ zS ⋙ p).map β ≫ eqToHom ξ₂.hy =
         eqToHom ξ₁.hx.symm ≫ (eA ⋙ zS ⋙ p).map α ≫ eqToHom ξ₂.hx := by
-      have hι' : ∀ ξ : TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB,
+      have hι' : ∀ ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB,
           (zS ⋙ p).map ξ.iso.hom = eqToHom (ξ.hx.trans ξ.hy.symm) := by
         intro ξ
         have := ξ.vertical
@@ -467,7 +467,7 @@ lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids
         eqToHom _ ≫ (zS ⋙ p).map (eA.map α) ≫ eqToHom _
       rw [key]
       simp
-    let m : ξ₁ ⟶ ξ₂ := TwoFibreProductOver.Hom.mk' α β hbase hw
+    let m : ξ₁ ⟶ ξ₂ := CategoryTheory.TwoFibreProductOver.Hom.mk' α β hbase hw
     exact Quot.sound (Zigzag.of_hom (StructuredArrow.homMk m hα))
   · obtain ⟨⟨cA, cB⟩, hx⟩ := x
     obtain ⟨a, φa, hφa, rfl⟩ := exists_vertical_componentMk _ p hp hA cA
@@ -475,7 +475,7 @@ lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids
     obtain ⟨ψ, hψ⟩ := exists_comp_eq_of_componentMk_eq zS p hp hS φa φb hx
     have hψv := isHomLift_id_of_comp_eq zS p φa φb ψ hψ
     have : IsIso ψ := isIso_of_isHomLift_id_fibered (zS ⋙ p) hS ψ
-    let ξ : TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB :=
+    let ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ zS ⋙ p) (eB ⋙ zS ⋙ p) (zS ⋙ p) eA eB :=
       { base := (eA ⋙ zS ⋙ p).obj a
         x := a
         y := b
@@ -483,7 +483,7 @@ lemma bijective_componentPresheafTwoFibreProductHom (hp : p.IsFiberedInGroupoids
         hy := (IsHomLift.codomain_eq (zS ⋙ p) (𝟙 ((zS ⋙ p).obj (eA.obj a))) ψ)
         iso := asIso ψ
         vertical := hψv }
-    refine ⟨componentMk (TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) (ζ := ξ) φa, ?_⟩
+    refine ⟨componentMk (CategoryTheory.TwoFibreProductOver.fst _ _ _ eA eB ⋙ eA ⋙ zS) (ζ := ξ) φa, ?_⟩
     refine Subtype.ext ?_
     rw [componentPresheafTwoFibreProductHom_mk]
     exact Prod.ext rfl (congrArg (componentMk (eB ⋙ zS)) hψ)
@@ -503,7 +503,7 @@ sieve of `y`, a composite with the image of a morphism `α : e(a) ⟶ ζ` over t
 such a `g` is the class of the arrow `y' ⟶ z(e(a))` through which `g ≫ φ` factors, `z(α)` being
 cartesian. -/
 lemma isLocallySurjective_componentPresheafMap {𝒜 : Type u₂} [Category.{v₃} 𝒜] (e : 𝒜 ⥤ 𝒵)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (h : ∀ ⦃y : 𝒳⦄ ⦃ζ : 𝒵⦄ (φ : y ⟶ z.obj ζ), ∃ S ∈ J y, ∀ ⦃y' : 𝒳⦄ ⦃g : y' ⟶ y⦄,
       S.arrows g → ∃ (a : 𝒜) (α : e.obj a ⟶ ζ), p.IsHomLift (p.map (g ≫ φ)) (z.map α)) :
     Presheaf.IsLocallySurjective J (componentPresheafMap z e) where

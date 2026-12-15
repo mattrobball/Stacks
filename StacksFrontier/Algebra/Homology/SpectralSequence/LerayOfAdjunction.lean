@@ -50,13 +50,15 @@ of global sections (`SheafOfModules.unitHomEquiv`), and its right derived functo
 * [Stacks Project, Tag 06WE](https://stacks.math.columbia.edu/tag/06WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u₁ u₂ w₁ w₂ w₃
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒜 : Type u₁} {ℬ : Type u₂} [Category.{v} 𝒜] [Category.{v} ℬ]
 
@@ -99,7 +101,7 @@ abutting to `H^{p+q}(𝒜, K) = H^{p+q}(R Hom(𝒪_𝒜, -)(K))`. -/
 theorem exists_leraySpectralSequence (K : DerivedCategory.Plus 𝒜) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{v} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((preadditiveCoyoneda.obj (Opposite.op Oℬ)).rightDerivedPlus p).obj
+        ((Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op Oℬ)) p)).obj
           ((DerivedCategory.Plus.homologyFunctor ℬ q).obj (P.rightDerivedFunctorPlus.obj K)))) ∧
       SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{v} n).obj
@@ -118,7 +120,7 @@ theorem exists_leraySpectralSequence (K : DerivedCategory.Plus 𝒜) :
     Dc (fun _ _ _ => rfl)
   refine ⟨E, h2, habuts.of_nonempty_iso fun n => ⟨?_⟩⟩
   exact (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{v} n).mapIso
-    ((Functor.rightDerivedFunctorPlusNatIso (adj.compPreadditiveCoyonedaIso e)).app K)
+    ((Functor.rightDerivedFunctorPlusNatIso ((Adjunction.compPreadditiveCoyonedaIso adj e))).app K)
 
 include adj e in
 /-- **The Leray spectral sequence of an adjunction, with its second page read through a
@@ -133,40 +135,41 @@ abutting to `H^{p+q}(𝒜, M)`. -/
 @[sga "4 V 5.3" "more general"]
 theorem exists_leraySpectralSequence_of_coreflection {𝒬 : Type*} [Category 𝒬] {incl : 𝒬 ⥤ ℬ}
     {Q : ℬ ⥤ 𝒬} (adjQ : incl ⊣ Q) (M : 𝒜)
-    (hker : ∀ q : ℕ, ∀ p : ℕ, IsZero (((preadditiveCoyoneda.obj (Opposite.op Oℬ)).rightDerivedPlus
-      (p : ℤ)).obj (kernel (adjQ.counit.app ((P.rightDerived q).obj M)))))
+    (hker : ∀ q : ℕ, ∀ p : ℕ, IsZero (((Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op Oℬ))
+      (p : ℤ))).obj (kernel (adjQ.counit.app ((P.rightDerived q).obj M)))))
     (hcoker : ∀ q : ℕ, ∀ p : ℕ, IsZero
-      (((preadditiveCoyoneda.obj (Opposite.op Oℬ)).rightDerivedPlus (p : ℤ)).obj
+      (((Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op Oℬ)) (p : ℤ))).obj
         (cokernel (adjQ.counit.app ((P.rightDerived q).obj M))))) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{v} 0,
       (∀ p q : ℕ, Nonempty ((E.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
-        ((preadditiveCoyoneda.obj (Opposite.op Oℬ)).rightDerivedPlus (p : ℤ)).obj
+        ((Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op Oℬ)) (p : ℤ))).obj
           (incl.obj (Q.obj ((P.rightDerived q).obj M))))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 zero_le_two).X (p, q))) ∧
       SpectralSequence.AbutsTo E (fun n =>
-        ((preadditiveCoyoneda.obj (Opposite.op O𝒜)).rightDerivedPlus n).obj M) := by
+        ((Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op O𝒜)) n)).obj M) := by
   obtain ⟨E, hE₂, habuts⟩ :=
     exists_leraySpectralSequence adj e ((DerivedCategory.Plus.singleFunctor 𝒜 0).obj M)
   let G := preadditiveCoyoneda.obj (Opposite.op Oℬ)
   refine ⟨E, fun p q => ?_, fun p q hpq => ?_, habuts⟩
-  · have hiso : IsIso ((G.rightDerivedPlus (p : ℤ)).map
+  · have hiso : IsIso (((Functor.rightDerivedPlus G (p : ℤ))).map
         (adjQ.counit.app ((P.rightDerived q).obj M))) :=
       Stacks.Cohomology.isIso_rightDerivedPlus_map_of_isZero_kernel_cokernel G _
         (hker q) (hcoker q) p
-    exact ⟨(hE₂ p q).some ≪≫ (G.rightDerivedPlus (p : ℤ)).mapIso
+    exact ⟨(hE₂ p q).some ≪≫ ((Functor.rightDerivedPlus G (p : ℤ))).mapIso
       ((Stacks.DerivedIndexing.rightDerivedIso P q).app M).symm ≪≫
-      (asIso ((G.rightDerivedPlus (p : ℤ)).map
+      (asIso (((Functor.rightDerivedPlus G (p : ℤ))).map
         (adjQ.counit.app ((P.rightDerived q).obj M)))).symm⟩
   · refine IsZero.of_iso ?_ (hE₂ p q).some
     rcases hpq with hp | hq
     · exact Functor.isZero_rightDerivedPlus_of_neg G _ p hp
-    · let : G.rightDerivedFunctorPlus.CommShift ℤ := G.commShiftRightDerivedFunctorPlus
-      have : G.rightDerivedFunctorPlus.IsTriangulated := G.isTriangulated_rightDerivedFunctorPlus
-      have : (G.rightDerivedPlus p).Additive := by
+    · let : G.rightDerivedFunctorPlus.CommShift ℤ := (Functor.commShiftRightDerivedFunctorPlus G)
+      have : G.rightDerivedFunctorPlus.IsTriangulated := (Functor.isTriangulated_rightDerivedFunctorPlus G)
+      have : ((Functor.rightDerivedPlus G p)).Additive := by
         unfold Functor.rightDerivedPlus
         infer_instance
-      exact (G.rightDerivedPlus p).map_isZero (Functor.isZero_rightDerivedPlus_of_neg P M q hq)
+      exact ((Functor.rightDerivedPlus G p)).map_isZero (Functor.isZero_rightDerivedPlus_of_neg P M q hq)
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

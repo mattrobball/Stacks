@@ -25,25 +25,27 @@ the existence and uniqueness halves of the proof of Stacks 0GI5 use.
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_assoc
   pullback.lift_snd_assoc
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Descent
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS}
   {c : Cone E} (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-  (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-  (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+  (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
 
 include hc hE hpt in
 /-- **A morphism out of the base change to the limit of a proper algebraic space into an algebraic
@@ -70,10 +72,10 @@ theorem exists_stage_hom_restricting_of_isLimit
     (hG : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G)
     (p₁ : Y₁ ⟶ yoneda.obj (E.obj i)) (hp₁ : IsProper B S hS p₁)
     (p₂ : Y₂ ⟶ yoneda.obj (E.obj i)) (hp₂ : IsLocallyOfFinitePresentation B S hS p₂)
-    (x₁ : Y₁ ⟶ G) (x₂ : Y₂ ⟶ G) (a : pullback (yoneda.map (c.π.app i)) p₁ ⟶ Y₂)
+    (x₁ : Y₁ ⟶ G) (x₂ : Y₂ ⟶ G) (a : Limits.pullback (yoneda.map (c.π.app i)) p₁ ⟶ Y₂)
     (hap : a ≫ p₂ = pullback.fst (yoneda.map (c.π.app i)) p₁ ≫ yoneda.map (c.π.app i))
     (hax : a ≫ x₂ = pullback.snd (yoneda.map (c.π.app i)) p₁ ≫ x₁) :
-    ∃ (k : Over i) (a' : pullback (yoneda.map (E.map k.hom)) p₁ ⟶ Y₂),
+    ∃ (k : Over i) (a' : Limits.pullback (yoneda.map (E.map k.hom)) p₁ ⟶ Y₂),
       a' ≫ p₂ = pullback.fst (yoneda.map (E.map k.hom)) p₁ ≫ yoneda.map (E.map k.hom) ∧
         a' ≫ x₂ = pullback.snd (yoneda.map (E.map k.hom)) p₁ ≫ x₁ ∧
           pullback.lift (pullback.fst (yoneda.map (c.π.app i)) p₁ ≫ yoneda.map (c.π.app k.left))
@@ -88,7 +90,7 @@ theorem exists_stage_hom_restricting_of_isLimit
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y₁ hY₁).1 hqc
   have hnet' := (isEtale_iff_presheaf_of_yoneda B S hS n).1 hnet
   obtain ⟨R, s, t, hR⟩ := exists_kernelPair_of_etale_atlas B S hS n hnet'
-  have hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
     isAffine_of_isAbsolutelySeparated B S hS B.contains_terminal
       (isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal (E.obj i) (hE i)
         p₁ hp₁.1) hR hN hN
@@ -107,10 +109,10 @@ theorem exists_stage_hom_restricting_of_isLimit
   -- its two pullbacks to the kernel pair agree in the limit
   have hsr : s ≫ n₀ = r₀ := rfl
   have htr : t ≫ n₀ = r₀ := hst.symm
-  let D₁ := overBaseChangeDiagram E i n₀
-  let D₂ := overBaseChangeDiagram E i r₀
-  let C₁ := overBaseChangeCone E c i n₀
-  let C₂ := overBaseChangeCone E c i r₀
+  let D₁ := CategoryTheory.Limits.overBaseChangeDiagram E i n₀
+  let D₂ := CategoryTheory.Limits.overBaseChangeDiagram E i r₀
+  let C₁ := CategoryTheory.Limits.overBaseChangeCone E c i n₀
+  let C₂ := CategoryTheory.Limits.overBaseChangeCone E c i r₀
   have hDsnd : ∀ {k k' : Over i} (g : k' ⟶ k), D₁.map g ≫ pullback.snd (E.map k.hom) n₀ =
       pullback.snd (E.map k'.hom) n₀ := fun g => pullback.lift_snd _ _ _
   have hCsnd : ∀ k : Over i, C₁.π.app k ≫ pullback.snd (E.map k.hom) n₀ =
@@ -200,7 +202,7 @@ theorem exists_stage_hom_restricting_of_isLimit
         rw [Functor.map_comp, yoneda.map_preimage, hR.lift_fst])
       have hρt : ρ₀ ≫ t = t' ≫ pullback.snd (E.map k₃.hom) n₀ := yoneda.map_injective (by
         rw [Functor.map_comp, yoneda.map_preimage, hR.lift_snd])
-      let τ : R' ⟶ pullback (E.map k₃.hom) r₀ :=
+      let τ : R' ⟶ Limits.pullback (E.map k₃.hom) r₀ :=
         pullback.lift (s' ≫ pullback.fst _ _) ρ₀ (by
           rw [Category.assoc, pullback.condition, ← Category.assoc, ← hρs, Category.assoc])
       have hτs : τ ≫ pullbackMapRight (E.map k₃.hom) s hsr = s' := by
@@ -241,3 +243,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

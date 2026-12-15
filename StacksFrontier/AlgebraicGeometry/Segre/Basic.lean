@@ -108,11 +108,13 @@ implementation notes of
 * [Stacks Project, Tag 0200](https://stacks.math.columbia.edu/tag/0200)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -143,11 +145,11 @@ theorem IsPullback.of_isPullback_four {C : Type*} [Category C] {Z S X Y A B Q W 
 `θ` is proper because `f` is and `g` is separated, and a proper monomorphism is a closed
 immersion, which is Stacks 04XV. -/
 @[ega "IV 18.12.6" "(b)⇒(a)", ega "IV 8.11.5" "b ⇒ a", sga "3 VIB 1.4.2" "more general"]
-theorem isClosedImmersion_of_mono_of_isProper_of_comp {X Y S : Scheme.{u}} (f : X ⟶ S)
-    (g : Y ⟶ S) (θ : X ⟶ Y) (hθ : θ ≫ g = f) [IsProper f] [IsSeparated g] [Mono θ] :
-    IsClosedImmersion θ := by
-  have hp : IsProper (θ ≫ g) := by rw [hθ]; infer_instance
-  exact (IsClosedImmersion.iff_isProper_and_mono θ).mpr ⟨IsProper.of_comp θ g, ‹Mono θ›⟩
+theorem isClosedImmersion_of_mono_of_isProper_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : Y ⟶ S) (θ : X ⟶ Y) (hθ : θ ≫ g = f) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsSeparated g] [Mono θ] :
+    AlgebraicGeometry.IsClosedImmersion θ := by
+  have hp : AlgebraicGeometry.IsProper (θ ≫ g) := by rw [hθ]; infer_instance
+  exact (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono θ).mpr ⟨AlgebraicGeometry.IsProper.of_comp θ g, ‹Mono θ›⟩
 
 /-- **The Segre embedding of the integral models.** For all `n` and `m` there are an `N` and a
 closed immersion `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ ⟶ ℙᴺ_ℤ`, where `Spec ℤ` is realised as the terminal
@@ -157,14 +159,14 @@ No compatibility with the maps to `Spec ℤ` is asked for, because there is only
 of each scheme. -/
 def HasSegreEmbeddingZ : Prop :=
   ∀ n m : ℕ, ∃ (N : ℕ) (e : pullback (terminal.from (ProjectiveSpaceZ.{u} n))
-      (terminal.from (ProjectiveSpaceZ.{u} m)) ⟶ ProjectiveSpaceZ.{u} N), IsClosedImmersion e
+      (terminal.from (ProjectiveSpaceZ.{u} m)) ⟶ ProjectiveSpaceZ.{u} N), AlgebraicGeometry.IsClosedImmersion e
 
 /-- **Stacks 01WD for the integral models**: a closed immersion
 `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ ⟶ ℙ^{nm + n + m}_ℤ`, with the dimension the source produces. -/
 def HasSegreEmbeddingZSharp : Prop :=
   ∀ n m : ℕ, ∃ e : pullback (terminal.from (ProjectiveSpaceZ.{u} n))
       (terminal.from (ProjectiveSpaceZ.{u} m)) ⟶ ProjectiveSpaceZ.{u} (n * m + n + m),
-    IsClosedImmersion e
+    AlgebraicGeometry.IsClosedImmersion e
 
 /-- **The Segre embedding of the integral models, asked for only as a monomorphism.** This is
 equivalent to `AlgebraicGeometry.HasSegreEmbeddingZ` — see
@@ -184,10 +186,10 @@ closed immersion into `ℙ^{nm + n + m}_S` over `S`.
 
 This is `AlgebraicGeometry.HasSegreEmbedding` with the existential over the target dimension
 replaced by the dimension Stacks 01WD actually produces, so it is strictly stronger. -/
-def HasSegreEmbeddingSharp (S : Scheme.{u}) : Prop :=
+def HasSegreEmbeddingSharp (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ n m : ℕ, ∃ e : pullback (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ⟶
       ProjectiveSpace (n * m + n + m) S,
-    IsClosedImmersion e ∧ e ≫ (ProjectiveSpace (n * m + n + m) S ↘ S) =
+    AlgebraicGeometry.IsClosedImmersion e ∧ e ≫ (ProjectiveSpace (n * m + n + m) S ↘ S) =
       pullback.fst (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ≫
         (ProjectiveSpace n S ↘ S)
 
@@ -209,7 +211,7 @@ theorem HasSegreMonoZSharp.hasSegreMonoZ (h : HasSegreMonoZSharp.{u}) :
 
 /-- `AlgebraicGeometry.HasSegreEmbeddingSharp S` implies `AlgebraicGeometry.HasSegreEmbedding S`,
 with target dimension `n * m + n + m`. -/
-theorem HasSegreEmbeddingSharp.hasSegreEmbedding {S : Scheme.{u}}
+theorem HasSegreEmbeddingSharp.hasSegreEmbedding {S : AlgebraicGeometry.Scheme.{u}}
     (h : HasSegreEmbeddingSharp S) : HasSegreEmbedding S := by
   intro n m
   obtain ⟨e, he, hc⟩ := h n m
@@ -217,7 +219,7 @@ theorem HasSegreEmbeddingSharp.hasSegreEmbedding {S : Scheme.{u}}
 
 /-- **The fibre product of the two integral models is proper over the terminal scheme.** -/
 theorem isProper_terminal_from_pullback (n m : ℕ) :
-    IsProper (terminal.from (pullback (terminal.from (ProjectiveSpaceZ.{u} n))
+    AlgebraicGeometry.IsProper (terminal.from (pullback (terminal.from (ProjectiveSpaceZ.{u} n))
       (terminal.from (ProjectiveSpaceZ.{u} m)))) := by
   have hn := ProjectiveSpace.isProper_terminal_from.{u} n
   have hm := ProjectiveSpace.isProper_terminal_from.{u} m
@@ -236,7 +238,7 @@ Stacks 04XV. -/
 theorem isClosedImmersion_of_mono_projectiveSpaceZ {n m N : ℕ}
     (e : pullback (terminal.from (ProjectiveSpaceZ.{u} n))
       (terminal.from (ProjectiveSpaceZ.{u} m)) ⟶ ProjectiveSpaceZ.{u} N) [Mono e] :
-    IsClosedImmersion e := by
+    AlgebraicGeometry.IsClosedImmersion e := by
   have := isProper_terminal_from_pullback.{u} n m
   have := ProjectiveSpace.isProper_terminal_from.{u} N
   exact isClosedImmersion_of_mono_of_isProper_of_comp
@@ -269,9 +271,9 @@ This is the first sentence of the proof of Stacks 01WD, *"It suffices to prove t
 theorem exists_isClosedImmersion_pullback_projectiveSpace_of_projectiveSpaceZ {n m N : ℕ}
     (e₀ : pullback (terminal.from (ProjectiveSpaceZ.{u} n))
       (terminal.from (ProjectiveSpaceZ.{u} m)) ⟶ ProjectiveSpaceZ.{u} N)
-    (he₀ : IsClosedImmersion e₀) (S : Scheme.{u}) :
+    (he₀ : AlgebraicGeometry.IsClosedImmersion e₀) (S : AlgebraicGeometry.Scheme.{u}) :
     ∃ e : pullback (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ⟶ ProjectiveSpace N S,
-      IsClosedImmersion e ∧ e ≫ (ProjectiveSpace N S ↘ S) =
+      AlgebraicGeometry.IsClosedImmersion e ∧ e ≫ (ProjectiveSpace N S ↘ S) =
         pullback.fst (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ≫
           (ProjectiveSpace n S ↘ S) := by
   -- the defining cartesian squares of the three relative projective spaces
@@ -324,13 +326,13 @@ theorem exists_isClosedImmersion_pullback_projectiveSpace_of_projectiveSpaceZ {n
       (e₀ ≫ terminal.from (ProjectiveSpaceZ.{u} N)) (terminal.from S) := by
     rw [hefst, heq]
     exact hW.flip
-  exact ⟨e, MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsClosedImmersion)
+  exact ⟨e, MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (IsPullback.of_bot hs hesnd.symm hN.flip) he₀, hefst⟩
 
 /-- **The Segre embedding over the integral models gives it over every base.** Granted
 `AlgebraicGeometry.HasSegreEmbeddingZ`, the hypothesis `AlgebraicGeometry.HasSegreEmbedding S`
 consumed by the proof of Chow's lemma over a Noetherian base holds for every `S`. -/
-theorem hasSegreEmbedding_of_hasSegreEmbeddingZ (h : HasSegreEmbeddingZ.{u}) (S : Scheme.{u}) :
+theorem hasSegreEmbedding_of_hasSegreEmbeddingZ (h : HasSegreEmbeddingZ.{u}) (S : AlgebraicGeometry.Scheme.{u}) :
     HasSegreEmbedding S := by
   intro n m
   obtain ⟨N, e₀, he₀⟩ := h n m
@@ -339,7 +341,7 @@ theorem hasSegreEmbedding_of_hasSegreEmbeddingZ (h : HasSegreEmbeddingZ.{u}) (S 
 /-- **Stacks 01WD over the integral models gives Stacks 01WD over every base**, with the explicit
 dimension `n * m + n + m` on both sides. -/
 theorem hasSegreEmbeddingSharp_of_hasSegreEmbeddingZSharp (h : HasSegreEmbeddingZSharp.{u})
-    (S : Scheme.{u}) : HasSegreEmbeddingSharp S := by
+    (S : AlgebraicGeometry.Scheme.{u}) : HasSegreEmbeddingSharp S := by
   intro n m
   obtain ⟨e₀, he₀⟩ := h n m
   exact exists_isClosedImmersion_pullback_projectiveSpace_of_projectiveSpaceZ e₀ he₀ S
@@ -347,3 +349,4 @@ theorem hasSegreEmbeddingSharp_of_hasSegreEmbeddingZSharp (h : HasSegreEmbedding
 end AlgebraicGeometry
 
 end
+end Stacks

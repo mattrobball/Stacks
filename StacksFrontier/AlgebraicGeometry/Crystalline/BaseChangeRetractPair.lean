@@ -67,6 +67,7 @@ which carries the tag.
 * [Stacks Project, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,8 +77,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v' w
 
@@ -258,3 +259,4 @@ end CompletedConnection
 end Crystalline
 
 end
+end Stacks

@@ -37,9 +37,10 @@ hypothesis `AlgebraicGeometry.Stack.HasSheafFlatLfpBaseChangeProperty` is this c
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -47,7 +48,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
 
@@ -71,3 +72,4 @@ theorem isSheaf_fppf_of_isLocallyQuasicoherent_of_isLocallyBijective_flatLfp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

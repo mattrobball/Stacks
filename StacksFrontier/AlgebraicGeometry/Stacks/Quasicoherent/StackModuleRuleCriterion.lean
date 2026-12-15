@@ -43,9 +43,10 @@ the higher direct images at the two universes are compared, which is the hypothe
 * [Stacks Project, Tag 075H](https://stacks.math.columbia.edu/tag/075H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe u t
 
@@ -67,7 +68,7 @@ abbrev HigherDirectImageULiftComparison : Prop :=
     Nonempty (stackModuleULift B S hS τ 𝒜 ⋙
         moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS 𝒜.val.val.p 𝒞.val.val.p
           𝒜.val.isFiberedInGroupoids 𝒞.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor k.hom) (CatFiberedInGroupoids.homFunctor_comp_p k.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom)
           (B.baseTopology τ) (B.baseTopology_le_topology τ) q ≅
       stackModuleHigherDirectImage B S hS k τ q ⋙ stackModuleULift B S hS τ 𝒞)
 
@@ -95,7 +96,7 @@ theorem hasCechSpectralSequence_stackModuleDirectImageData
   simp only [HasCechSpectralSequence, stackModuleDirectImageData_higherDirectImage]
   let ι𝒴 := stackModuleULift B S hS τ 𝒴
   have hcover : ∀ x : 𝒵.val.val.obj,
-      ∃ (z : 𝒱.val.val.obj) (α : (CatFiberedInGroupoids.homFunctor g.hom).obj z ⟶ x),
+      ∃ (z : 𝒱.val.val.obj) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj z ⟶ x),
         Sieve.generate (Presieve.singleton α) ∈
           BigFppfOver.associatedTopology B S hS 𝒵.val.val.p τ x := fun x => by
     obtain ⟨z, α, hα⟩ := Stack.exists_etaleLocalLift B S hS g hsurj hsm x
@@ -105,7 +106,7 @@ theorem hasCechSpectralSequence_stackModuleDirectImageData
   have : PreservesFiniteLimits ι𝒴 := Stacks.SheafOfModules.preservesFiniteLimits_moduleULift
   have : PreservesFiniteColimits ι𝒴 :=
     Stacks.SheafOfModules.preservesFiniteColimits_moduleULift _
-  have : ι𝒴.essImage.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass ι𝒴.essImage) :=
     Stacks.SheafOfModules.isWeakSerreClass_essImage_moduleULift _
   have hterm : ∀ p q : ℕ, Nonempty ((E.page 1 le_rfl).X ((p : ℤ), (q : ℤ)) ≅
       ι𝒴.obj ((stackModuleHigherDirectImage B S hS (cechNerveProjection B S hS g p ≫ h) τ q).obj
@@ -116,8 +117,8 @@ theorem hasCechSpectralSequence_stackModuleDirectImageData
     have heq := moduleInverseImage_eq_modulePullback B S hS
       (cechNerveTerm B S hS g p).val.val.p 𝒵.val.val.p
       (cechNerveTerm B S hS g p).val.isFiberedInGroupoids 𝒵.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor (cechNerveProjection B S hS g p).hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p (cechNerveProjection B S hS g p).hom) τ
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechNerveProjection B S hS g p).hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (cechNerveProjection B S hS g p).hom) τ
     exact ⟨e₁ ≪≫ (moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS _ _ _ _ _ _
       (B.baseTopology τ) (B.baseTopology_le_topology τ) q).mapIso
         (eqToIso (congrArg (fun G => G.obj ((stackModuleULift B S hS τ 𝒵).obj F)) heq.symm) ≪≫
@@ -133,7 +134,7 @@ theorem hasCechSpectralSequence_stackModuleDirectImageData
       rw [Int.toNat_of_nonneg hp, Int.toNat_of_nonneg hq] at e
       exact ⟨_, ⟨e.symm⟩⟩
   obtain ⟨E', H', hpage', hH', habuts'⟩ :=
-    SpectralSequence.exists_descend_abutsTo ι𝒴 hE habuts
+    CategoryTheory.SpectralSequence.exists_descend_abutsTo ι𝒴 hE habuts
   refine ⟨E', fun p q => ⟨ι𝒴.preimageIso ((hpage' 1 le_rfl _).some ≪≫ (hterm p q).some)⟩,
     fun p q hpq => isZero_of_isZero_obj ι𝒴
       ((hzero p q hpq).of_iso (hpage' 1 le_rfl (p, q)).some), H', habuts', fun n => ?_⟩
@@ -167,3 +168,4 @@ end StackModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

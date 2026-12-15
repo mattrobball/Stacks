@@ -40,10 +40,11 @@ ideals to the product of the individual henselizations.
 * [Stacks: Tag 0EM7](https://stacks.math.columbia.edu/tag/0EM7)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial
+open scoped _root_.TensorProduct
 open Stacks.Henselization.EtaleColimit
 
 universe u v w
@@ -53,7 +54,7 @@ section
 /-- The underlying cocone of types has the universal property in every target universe. -/
 private lemma coconeTypes_isColimit
     {K : Type v} [SmallCategory K] [IsFiltered K]
-    (F : Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c) :
+    (F : CategoryTheory.Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c) :
     ((F ⋙ forget CommRingCat).coconeTypesEquiv.symm
       ((forget CommRingCat).mapCocone c)).IsColimit := by
   let h0 := CommRingCat.FilteredColimits.colimitCoconeIsColimit.{v, u} F
@@ -69,7 +70,7 @@ private lemma coconeTypes_isColimit
 /-- Descend a compatible family of ring homomorphisms to an arbitrary target universe. -/
 private noncomputable def ringHomDesc
     {K : Type v} [SmallCategory K] [IsFiltered K]
-    (F : Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
     {B : Type w} [CommRing B] (g : ∀ k, F.obj k →+* B)
     (hg : ∀ {j k} (f : j ⟶ k), g j = (g k).comp (F.map f).hom) : c.pt →+* B := by
   have hcT := coconeTypes_isColimit F c hc
@@ -115,7 +116,7 @@ private noncomputable def ringHomDesc
 
 private lemma ringHomDesc_comp
     {K : Type v} [SmallCategory K] [IsFiltered K]
-    (F : Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
     {B : Type w} [CommRing B] (g : ∀ k, F.obj k →+* B)
     (hg : ∀ {j k} (f : j ⟶ k), g j = (g k).comp (F.map f).hom) (k : K) :
     (ringHomDesc F c hc g hg).comp (c.ι.app k).hom = g k := by
@@ -125,7 +126,7 @@ private lemma ringHomDesc_comp
 
 private lemma ringHom_ext_of_isColimit
     {K : Type v} [SmallCategory K] [IsFiltered K]
-    (F : Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor K CommRingCat.{max u v}) (c : Cocone F) (hc : IsColimit c)
     {B : Type w} [CommRing B] (f g : c.pt →+* B)
     (h : ∀ k, f.comp (c.ι.app k).hom = g.comp (c.ι.app k).hom) : f = g := by
   apply RingHom.ext
@@ -143,7 +144,7 @@ extended ideals at the stages. -/
 @[stacks 0A04]
 theorem henselization_preserves_filtered_colimits
     {K : Type v} [SmallCategory K] [IsFiltered K]
-    (F Fh : Functor K CommRingCat.{max u v})
+    (F Fh : CategoryTheory.Functor K CommRingCat.{max u v})
     (I : ∀ k, Ideal (F.obj k))
     (hI : ∀ ⦃j k⦄ (f : j ⟶ k), Ideal.map (F.map f).hom (I j) ≤ I k)
     (η : F ⟶ Fh)
@@ -661,3 +662,4 @@ theorem henselization_iInf_equiv_pi {ι : Type} [Finite ι] [Nonempty ι]
 end
 
 end
+end Stacks

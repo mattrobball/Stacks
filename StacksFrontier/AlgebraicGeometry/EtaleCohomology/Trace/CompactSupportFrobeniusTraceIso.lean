@@ -19,7 +19,7 @@ actions, and perfectness and traces agree.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived AlgebraicGeometry
 
 universe u r
 
@@ -28,7 +28,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 

@@ -24,15 +24,17 @@ chart is.
 * [Stacks Project, Tag 03FS](https://stacks.math.columbia.edu/tag/03FS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étaleness from one surjective étale chart of the source -/
 
@@ -43,27 +45,27 @@ surjective étale chart of its source is étale after every represented base cha
 theorem isEtale_of_presheaf_etale_comp_chart (hG : IsAlgebraicSpace B S hS G)
     {U : BigFppfOver B S hS} {p : yoneda.obj U ⟶ F}
     (hp_surj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hp_etale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (f : F ⟶ G)
     (hpf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (p ≫ f)) :
     IsEtale B S hS f := by
   intro T φ hφ
   set hrep := hp_etale.rep
   set χ := hrep.snd φ
   have sqp : IsPullback (hrep.fst φ) (yoneda.map χ) p φ := hrep.isPullback φ
-  have hχsurj : Surjective ((BigFppfOver.toScheme B S hS).map χ) :=
+  have hχsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map χ) :=
     hp_surj.property φ (hrep.fst φ) χ sqp
-  have hχetale : Etale ((BigFppfOver.toScheme B S hS).map χ) :=
+  have hχetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map χ) :=
     hp_etale.property φ (hrep.fst φ) χ sqp
   set δ := yoneda.preimage (hrep.fst φ) with hδdef
   have hδm : yoneda.map δ = hrep.fst φ := by simp [hδdef]
-  have hδ : Etale ((BigFppfOver.toScheme B S hS).map δ) :=
+  have hδ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map δ) :=
     etale_of_comp_etale_chart B S hS (etale_comp_of_scheme B S hS χ φ hχetale hφ) hp_etale
       (by rw [hδm]; exact sqp.w)
   refine etale_of_comp_surjective_etale B S hS hG χ (φ ≫ f) ?_
@@ -73,3 +75,4 @@ theorem isEtale_of_presheaf_etale_comp_chart (hG : IsAlgebraicSpace B S hS G)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -100,7 +100,7 @@ instance additive_finiteTypeContinuousModuleToRes :
 /-- **The δ-functor `M ↦ H^i(G, M)` on finite `Λ`-modules with continuous `Γ`-action.** The right
 derived functors of `G`-invariants, precomposed with restriction along `φ`. -/
 def restrictedCohomologyDelta :
-    DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} Λ Γ) (ModuleCat.{w} Λ) :=
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{0, w, w} Λ Γ) (ModuleCat.{w} Λ) :=
   have := preservesFiniteLimits_finiteTypeContinuousModuleToRes Λ φ
   have := preservesFiniteColimits_finiteTypeContinuousModuleToRes Λ φ
   (invariantsDelta.{0, w, w} Λ (G := G)).precomp (finiteTypeContinuousModuleToRes Λ φ)
@@ -143,7 +143,7 @@ theorem elementwiseEffaceable_restrictedCohomologyDelta (hφ : Topology.IsInduci
 theorem isUniversal_restrictedCohomologyDelta (hφ : Topology.IsInducing φ) :
     (restrictedCohomologyDelta Λ φ).IsUniversal :=
   have := elementwiseEffaceable_restrictedCohomologyDelta Λ φ hφ
-  DeltaFunctor.isUniversal_of_elementwiseEffaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_elementwiseEffaceable _
 
 end Stacks.ContinuousCohomology
 

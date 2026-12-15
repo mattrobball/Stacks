@@ -44,15 +44,17 @@ are the transition morphisms.
 * [Stacks Project, Tag 0G4U](https://stacks.math.columbia.edu/tag/0G4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {J C : Type*} [Category* J] [Category* C] [Preadditive C] [HasBinaryBiproducts C]
   {A B : J ⥤ CochainComplex C ℤ}
@@ -62,30 +64,31 @@ transformation `φ : A ⟶ B` between diagrams of cochain complexes, with the tr
 of triangles induced by the naturality squares of `φ`. -/
 @[simps]
 def triangleFunctor (φ : A ⟶ B) : J ⥤ Triangle (CochainComplex C ℤ) where
-  obj j := triangle (φ.app j)
-  map {j k} g := triangleMap (φ.app j) (φ.app k) (A.map g) (B.map g) (φ.naturality g).symm
+  obj j := _root_.CochainComplex.mappingCone.triangle (φ.app j)
+  map {j k} g := _root_.CochainComplex.mappingCone.triangleMap (φ.app j) (φ.app k) (A.map g) (B.map g) (φ.naturality g).symm
   map_id j := by
     have key : ∀ (a : A.obj j ⟶ A.obj j) (b : B.obj j ⟶ B.obj j) (ha : a = 𝟙 _)
         (hb : b = 𝟙 _) (comm : φ.app j ≫ b = a ≫ φ.app j),
-        triangleMap (φ.app j) (φ.app j) a b comm = 𝟙 _ := by
+        _root_.CochainComplex.mappingCone.triangleMap (φ.app j) (φ.app j) a b comm = 𝟙 _ := by
       rintro _ _ rfl rfl _
-      exact Triangle.hom_ext _ _ rfl rfl (map_id (φ.app j))
+      exact Triangle.hom_ext _ _ rfl rfl (_root_.CochainComplex.mappingCone.map_id (φ.app j))
     exact key _ _ (A.map_id j) (B.map_id j) _
   map_comp {j k l} g g' := by
     have key : ∀ (a : A.obj j ⟶ A.obj l) (b : B.obj j ⟶ B.obj l)
         (ha : a = A.map g ≫ A.map g') (hb : b = B.map g ≫ B.map g')
         (comm : φ.app j ≫ b = a ≫ φ.app l),
-        triangleMap (φ.app j) (φ.app l) a b comm =
-          triangleMap (φ.app j) (φ.app k) (A.map g) (B.map g) (φ.naturality g).symm ≫
-            triangleMap (φ.app k) (φ.app l) (A.map g') (B.map g') (φ.naturality g').symm := by
+        _root_.CochainComplex.mappingCone.triangleMap (φ.app j) (φ.app l) a b comm =
+          _root_.CochainComplex.mappingCone.triangleMap (φ.app j) (φ.app k) (A.map g) (B.map g) (φ.naturality g).symm ≫
+            _root_.CochainComplex.mappingCone.triangleMap (φ.app k) (φ.app l) (A.map g') (B.map g') (φ.naturality g').symm := by
       rintro _ _ rfl rfl _
-      exact Triangle.hom_ext _ _ rfl rfl (map_comp (φ.app j) (φ.app k) (φ.app l) _ _
+      exact Triangle.hom_ext _ _ rfl rfl (_root_.CochainComplex.mappingCone.map_comp (φ.app j) (φ.app k) (φ.app l) _ _
         (φ.naturality g).symm _ _ (φ.naturality g').symm)
     exact key _ _ (A.map_comp g g') (B.map_comp g g') _
 
 end CochainComplex.mappingCone
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Pro-isomorphisms of systems of complexes are local on a quasi-compact scheme.** Let `X` be
 a quasi-compact scheme and `φ : A ⟶ B` a morphism of inverse systems of complexes of
@@ -94,21 +97,21 @@ such that the restriction of `φ` along `f` is an isomorphism of pro-objects of 
 `n` there are `m ≥ n` and `s : B_m|_Y ⟶ A_n|_Y` such that `A_m|_Y ⟶ B_m|_Y ⟶ A_n|_Y` and
 `B_m|_Y ⟶ A_n|_Y ⟶ B_n|_Y` are the transition morphisms. Then `φ` is an isomorphism of
 pro-objects of `D(𝒪_X)`, in the same sense. -/
-public theorem proInverse_whiskerRight_Q_of_cover {X : Scheme.{u}} [CompactSpace X]
+public theorem proInverse_whiskerRight_Q_of_cover {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     {A B : ℕᵒᵖ ⥤ CochainComplex X.Modules ℤ} (φ : A ⟶ B)
-    (h : ∀ x : X, ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsOpenImmersion f), x ∈ Set.range f.base ∧
+    (h : ∀ x : X, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsOpenImmersion f), x ∈ Set.range f.base ∧
       ∀ n : ℕ, ∃ (m : ℕ) (hnm : n ≤ m)
-        (s : (B ⋙ (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (s : (B ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q).obj (op m) ⟶
-          (A ⋙ (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (A ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q).obj (op n)),
-        (Functor.whiskerRight φ ((Scheme.Modules.restrictFunctor f).mapHomologicalComplex
+        (Functor.whiskerRight φ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)).app (op m) ≫ s =
-          (A ⋙ (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (A ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q).map (homOfLE hnm).op ∧
-        s ≫ (Functor.whiskerRight φ ((Scheme.Modules.restrictFunctor f).mapHomologicalComplex
+        s ≫ (Functor.whiskerRight φ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)).app (op n) =
-          (B ⋙ (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (B ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q).map (homOfLE hnm).op) :
     ∀ n : ℕ, ∃ (m : ℕ) (hnm : n ≤ m)
       (s : (B ⋙ DerivedCategory.Q).obj (op m) ⟶ (A ⋙ DerivedCategory.Q).obj (op n)),
@@ -125,15 +128,15 @@ public theorem proInverse_whiskerRight_Q_of_cover {X : Scheme.{u}} [CompactSpace
   have hC := proZero_of_isOpenImmersion_cover (T ⋙ Triangle.π₃) (fun x => by
     obtain ⟨Y, f, hf, hx, hpro⟩ := h x
     refine ⟨Y, f, hf, hx, fun n => ?_⟩
-    let F := (Scheme.Modules.restrictFunctor f).mapDerivedCategory
-    let e := (Scheme.Modules.restrictFunctor f).mapDerivedCategoryFactors
+    let F := (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory
+    let e := (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategoryFactors
     let S := T ⋙ F.mapTriangle
     have hS : ∀ j, S.obj j ∈ distTriang _ := fun j => F.map_distinguished _ (hT j)
     have h₁ : ∀ j : ℕᵒᵖ, ∃ (k : ℕᵒᵖ) (g : k ⟶ j) (s : (S.obj k).obj₂ ⟶ (S.obj j).obj₁),
         (S.obj k).mor₁ ≫ s = (S.map g).hom₁ ∧ s ≫ (S.obj j).mor₁ = (S.map g).hom₂ := by
       rintro ⟨j⟩
       obtain ⟨m, hjm, s, hs₁, hs₂⟩ := hpro j
-      let Fc := (Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)
+      let Fc := (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)
       let g : op m ⟶ op j := (homOfLE hjm).op
       have hs₁' : DerivedCategory.Q.map (Fc.map (φ.app (op m))) ≫ s =
           DerivedCategory.Q.map (Fc.map (A.map g)) := hs₁
@@ -156,11 +159,11 @@ public theorem proInverse_whiskerRight_Q_of_cover {X : Scheme.{u}} [CompactSpace
           F.map (DerivedCategory.Q.map (B.map g))
         rw [Category.assoc, Category.assoc, nA, ← Category.assoc s, hs₂', ← nA,
           Iso.hom_inv_id_app_assoc]
-    obtain ⟨⟨k⟩, g, hg⟩ := proZero_π₃_of_proInverse_mor₁ S hS h₁ (op n)
+    obtain ⟨⟨k⟩, g, hg⟩ := CategoryTheory.Pretriangulated.proZero_π₃_of_proInverse_mor₁ S hS h₁ (op n)
     exact ⟨k, leOfHom g.unop, hg⟩)
   -- hence they are pro-zero, and Stacks 0G3C applies
   intro n
-  obtain ⟨⟨m⟩, g, s, hs₁, hs₂⟩ := exists_proInverse_mor₁_of_proZero_π₃ T hT (fun j => by
+  obtain ⟨⟨m⟩, g, s, hs₁, hs₂⟩ := CategoryTheory.Pretriangulated.exists_proInverse_mor₁_of_proZero_π₃ T hT (fun j => by
     obtain ⟨m, hjm, hm⟩ := hC j.unop
     exact ⟨op m, (homOfLE hjm).op, hm⟩) (op n)
   exact ⟨m, leOfHom g.unop, s, hs₁, hs₂⟩
@@ -168,3 +171,4 @@ public theorem proInverse_whiskerRight_Q_of_cover {X : Scheme.{u}} [CompactSpace
 end AlgebraicGeometry
 
 end
+end Stacks

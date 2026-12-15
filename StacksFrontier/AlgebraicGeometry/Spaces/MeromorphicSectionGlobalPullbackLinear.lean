@@ -78,19 +78,21 @@ square can be eliminated: every chart of `X` is covered by the charts of `X` of 
 * [Stacks Project, Tag 0EN8](https://stacks.math.columbia.edu/tag/0EN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sheafification map of Stacks 0EN5 over a chart is additive.**  The section of the
 sheaf `𝒦_F(M)` that a sum `t + t'` of meromorphic sections over a chart becomes is the sum of
@@ -249,9 +251,9 @@ additivity of the chartwise rule; the sheaf of meromorphic sections is separated
 theorem pullbackMeromorphicSection_eval_add_chartDiagram
     (s s' w : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj d.U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V)))
     (hw : w.eval (op d.V) = s.eval (op d.V) + s'.eval (op d.V)) :
     (pullbackMeromorphicSection B S hS f M hf w).eval (op d.U) =
@@ -340,9 +342,9 @@ need the global map on meromorphic functions, which is not available"]
 theorem pullbackMeromorphicSection_eval_smul_chartDiagram
     (s s' : MeromorphicSection.{u, u} B S hS Y.obj Y.property M)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj d.U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS Y.obj).obj d.V)))
     (c : (Stacks.SheafOfModules.Tensor.ringSheaf
         (meromorphicRingedSite B S hS Y.obj Y.property).O).obj.obj
@@ -391,3 +393,4 @@ end Linear
 end AlgebraicGeometry.Space
 
 end
+end Stacks

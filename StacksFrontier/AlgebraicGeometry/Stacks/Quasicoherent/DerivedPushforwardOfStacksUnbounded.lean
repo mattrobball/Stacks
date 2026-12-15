@@ -43,11 +43,13 @@ direct image on bounded below complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂ w₁ w₂
 
@@ -70,16 +72,17 @@ theorem hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective :
   have := (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       v₁, w₂, w₂, u₁, max u₂ v₂, max u₂ v₂}
     (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).1
-  hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
+  Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fppf modules of an algebraic stack at module universe `u + 1` form a Grothendieck
 abelian category**: the site, its homs and the structure rings all inject into `u + 1`. -/
@@ -114,7 +117,7 @@ right-hand vertical arrow of the diagram of **Stacks 07BC**. -/
 def fppfDerivedPushforwardOfStacks :
     DerivedCategory (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳) ⥤
       DerivedCategory (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴) :=
-  haveI := Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
+  haveI := CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
     (fppfModuleSheafPushforwardOfStacks B S hS f)
     (existsKInjectiveResolution_fppfModulesUnivLESucc B S hS 𝒳)
   ((fppfModuleSheafPushforwardOfStacks B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -126,7 +129,7 @@ def fppfDerivedPushforwardOfStacksUnit :
     (fppfModuleSheafPushforwardOfStacks B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ fppfDerivedPushforwardOfStacks B S hS f :=
-  haveI := Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
+  haveI := CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
     (fppfModuleSheafPushforwardOfStacks B S hS f)
     (existsKInjectiveResolution_fppfModulesUnivLESucc B S hS 𝒳)
   ((fppfModuleSheafPushforwardOfStacks B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -139,7 +142,7 @@ theorem isRightDerivedFunctor_fppfDerivedPushforwardOfStacks :
     (fppfDerivedPushforwardOfStacks B S hS f).IsRightDerivedFunctor
       (fppfDerivedPushforwardOfStacksUnit B S hS f)
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-  have := Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
+  have := CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategory_of_kInjective
     (fppfModuleSheafPushforwardOfStacks B S hS f)
     (existsKInjectiveResolution_fppfModulesUnivLESucc B S hS 𝒳)
   by
@@ -154,8 +157,9 @@ def fppfDerivedPushforwardPlusOfStacksCompιIso :
     fppfDerivedPushforwardPlusOfStacks B S hS f ⋙ DerivedCategory.Plus.ι ≅
       DerivedCategory.Plus.ι ⋙ fppfDerivedPushforwardOfStacks B S hS f :=
   haveI := isRightDerivedFunctor_fppfDerivedPushforwardOfStacks B S hS f
-  Functor.boundedDerivedIso (fppfModuleSheafPushforwardOfStacks B S hS f)
+  CategoryTheory.Functor.boundedDerivedIso (fppfModuleSheafPushforwardOfStacks B S hS f)
     (fppfDerivedPushforwardOfStacks B S hS f) (fppfDerivedPushforwardOfStacksUnit B S hS f)
     (existsKInjectiveResolution_fppfModulesUnivLESucc B S hS 𝒳)
 
 end AlgebraicGeometry.Stack
+end Stacks

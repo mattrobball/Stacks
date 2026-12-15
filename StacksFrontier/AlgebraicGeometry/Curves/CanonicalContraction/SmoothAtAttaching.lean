@@ -84,24 +84,24 @@ theorem exists_irreducibleComponent_complementaryCurveIdeal_le_vanishingIdeal
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hnodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData) {x : X}
-    (hx : x ∈ ((complementaryCurveIdeal I).support : Set X)) :
+    (hx : x ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
     ∃ D : Closeds X, (D : Set X) ∈ irreducibleComponents X ∧
       ¬ (D : Set X) ⊆ (I.support : Set X) ∧ x ∈ (D : Set X) ∧
-        complementaryCurveIdeal I ≤ Scheme.IdealSheafData.vanishingIdeal D := by
+        AlgebraicGeometry.complementaryCurveIdeal I ≤ Scheme.IdealSheafData.vanishingIdeal D := by
   classical
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   let Zcomps := {C : Set X // C ∈ irreducibleComponents X ∧ ¬ C ⊆ (I.support : Set X)}
-  have hZcomp : complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
+  have hZcomp : AlgebraicGeometry.complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
       (⨆ C : Zcomps, Closeds.closure C.val) :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hnodal I
   have hcomponents : LocallyFinite (fun C : irreducibleComponents X => (C : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hZcomps_closed : IsClosed (⋃ C : Zcomps, (C.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
       isClosed_of_mem_irreducibleComponents C.val C.property.1
   have hZsup : (↑(⨆ C : Zcomps, Closeds.closure C.val) : Set X) = ⋃ C : Zcomps, (C.val : Set X) :=
-    coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
+    TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
       (fun C => isClosed_of_mem_irreducibleComponents C.val C.property.1) hZcomps_closed
   have hxV : x ∈ ((Scheme.IdealSheafData.vanishingIdeal
       (⨆ C : Zcomps, Closeds.closure C.val)).support : Set X) := by rw [← hZcomp]; exact hx
@@ -127,24 +127,24 @@ support; that support is an irreducible component through the attaching point, a
 point of the vanishing ideal of an irreducible component through it is a minimal prime. -/
 theorem stalk_mem_minimalPrimes_of_isRationalTail
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
-    IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ∈
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ∈
       minimalPrimes (X.presheaf.stalk (C.subschemeι hC.attachingPoint)) := by
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hmem : (C.support : Set X) ∈ irreducibleComponents X := hC.support_mem_irreducibleComponents
   have hx : C.subschemeι hC.attachingPoint ∈ (C.support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨hC.attachingPoint, rfl⟩
   have hCeq : C = Scheme.IdealSheafData.vanishingIdeal C.support :=
-    Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl
-  have hstalk : IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) =
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
           ⟨(C.support : Set X), isClosed_of_mem_irreducibleComponents _ hmem⟩)
         (C.subschemeι hC.attachingPoint) :=
     congrArg (fun I : X.IdealSheafData =>
-      IdealSheafData.stalk I (C.subschemeι hC.attachingPoint)) hCeq
+      AlgebraicGeometry.IdealSheafData.stalk I (C.subschemeι hC.attachingPoint)) hCeq
   rw [hstalk]
-  exact stalk_vanishingIdeal_mem_minimalPrimes _ ⟨(C.support : Set X), hmem⟩ hx
+  exact AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes _ ⟨(C.support : Set X), hmem⟩ hx
 
 /-! ### A minimal prime of a local ring with several of them is not the maximal ideal -/
 
@@ -177,7 +177,7 @@ theorem encard_minimalPrimes_stalk_attachingPoint_eq_two
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     Set.encard (minimalPrimes
         (X.presheaf.stalk (C.subschemeι hC.attachingPoint))) = 2 := by
   obtain ⟨-, -, hbr⟩ :=
@@ -185,13 +185,13 @@ theorem encard_minimalPrimes_stalk_attachingPoint_eq_two
       k X hdim (C.subschemeι hC.attachingPoint) (isNode_attachingPoint k X hdim hnodal C hC)
   obtain ⟨y, hy⟩ := exists_base_eq_attachingPoint hC
   have hx₀compl : C.subschemeι hC.attachingPoint ∈
-      ((complementaryCurveIdeal C).support : Set X) := by
+      ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨y, hy⟩
   obtain ⟨D, hD, hDC, hxD, -⟩ :=
     exists_irreducibleComponent_complementaryCurveIdeal_le_vanishingIdeal hnodal C hx₀compl
   have hxZ : C.subschemeι hC.attachingPoint ∈ (C.support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨hC.attachingPoint, rfl⟩
-  exact encard_minimalPrimes_stalk_eq_two X _ hC.support_mem_irreducibleComponents hD
+  exact AlgebraicGeometry.encard_minimalPrimes_stalk_eq_two X _ hC.support_mem_irreducibleComponents hD
     (fun h => hDC (h ▸ subset_rfl)) hxZ hxD hbr
 
 /-! ### The stalk of the closure of the complement is the second minimal prime -/
@@ -210,8 +210,8 @@ theorem stalk_complementaryCurveIdeal_mem_minimalPrimes
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    IdealSheafData.stalk (complementaryCurveIdeal C) (C.subschemeι hC.attachingPoint) ∈
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) (C.subschemeι hC.attachingPoint) ∈
       minimalPrimes (X.presheaf.stalk (C.subschemeι hC.attachingPoint)) := by
   obtain ⟨hred, -, hbr⟩ :=
     isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_of_isNode
@@ -219,38 +219,38 @@ theorem stalk_complementaryCurveIdeal_mem_minimalPrimes
   have : _root_.IsReduced (X.presheaf.stalk (C.subschemeι hC.attachingPoint)) := hred
   obtain ⟨y, hy⟩ := exists_base_eq_attachingPoint hC
   have hx₀compl : C.subschemeι hC.attachingPoint ∈
-      ((complementaryCurveIdeal C).support : Set X) := by
+      ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
     rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨y, hy⟩
   obtain ⟨D, hD, -, hxD, hle⟩ :=
     exists_irreducibleComponent_complementaryCurveIdeal_le_vanishingIdeal hnodal C hx₀compl
   -- the two minimal primes: the tail, and the component carrying the complement
   have hp := stalk_mem_minimalPrimes_of_isRationalTail hC
-  have hq : IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
+  have hq : AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
       (C.subschemeι hC.attachingPoint) ∈
       minimalPrimes (X.presheaf.stalk (C.subschemeι hC.attachingPoint)) :=
-    stalk_vanishingIdeal_mem_minimalPrimes _ ⟨(D : Set X), hD⟩ hxD
+    AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes _ ⟨(D : Set X), hD⟩ hxD
   have htwo := encard_minimalPrimes_stalk_attachingPoint_eq_two k X hdim hnodal C hC
-  have hJq : IdealSheafData.stalk (complementaryCurveIdeal C)
+  have hJq : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C)
         (C.subschemeι hC.attachingPoint) ≤
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
         (C.subschemeι hC.attachingPoint) :=
-    IdealSheafData.stalk_mono hle _
-  have hsup := stalk_sup_stalk_complementaryCurveIdeal_eq_maximalIdeal hC
+    AlgebraicGeometry.IdealSheafData.stalk_mono hle _
+  have hsup := AlgebraicGeometry.stalk_sup_stalk_complementaryCurveIdeal_eq_maximalIdeal hC
   have honelt : 1 < Set.encard (minimalPrimes
       (X.presheaf.stalk (C.subschemeι hC.attachingPoint))) := by
     rw [htwo]; decide
   -- the tail's stalk is not the maximal ideal, so the two minimal primes found are distinct
   have hpm := ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard hp honelt
-  have hpq : IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ≠
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
+  have hpq : AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint) ≠
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
         (C.subschemeι hC.attachingPoint) := by
     intro h
     exact hpm (by rw [← hsup, sup_eq_left.mpr (h ▸ hJq)])
   -- so they exhaust the minimal primes
   obtain ⟨a, b, hab, hset⟩ := Set.encard_eq_two.mp htwo
   have hpair : minimalPrimes (X.presheaf.stalk (C.subschemeι hC.attachingPoint)) =
-      {IdealSheafData.stalk C (C.subschemeι hC.attachingPoint),
-        IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
+      {AlgebraicGeometry.IdealSheafData.stalk C (C.subschemeι hC.attachingPoint),
+        AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D)
           (C.subschemeι hC.attachingPoint)} := by
     have hpab := by rw [hset] at hp; simpa using hp
     have hqab := by rw [hset] at hq; simpa using hq
@@ -261,7 +261,7 @@ theorem stalk_complementaryCurveIdeal_mem_minimalPrimes
     · rcases hqab with hqa | hqb
       · rw [hset, hpb, hqa]; exact Set.pair_comm a b
       · exact absurd (hpb.trans hqb.symm) hpq
-  rw [eq_of_le_of_sup_eq_maximalIdeal_of_minimalPrimes_eq_pair hpair hJq hsup]
+  rw [AlgebraicGeometry.eq_of_le_of_sup_eq_maximalIdeal_of_minimalPrimes_eq_pair hpair hJq hsup]
   exact hq
 
 /-! ### The local ring of the closure of the complement at the attaching point -/
@@ -276,11 +276,11 @@ theorem stalk_complementaryCurveIdeal_base_mem_minimalPrimes
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y) ∈
-      minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y)) := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y) ∈
+      minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
   rw [hy]
   exact stalk_complementaryCurveIdeal_mem_minimalPrimes k X hdim hnodal C hC
 
@@ -292,14 +292,14 @@ theorem stalk_complementaryCurveIdeal_base_ne_maximalIdeal
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y) ≠
-      IsLocalRing.maximalIdeal (X.presheaf.stalk ((complementaryCurveι C).base y)) := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y) ≠
+      IsLocalRing.maximalIdeal (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
   refine ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard
     (stalk_complementaryCurveIdeal_base_mem_minimalPrimes k X hdim hnodal C hC y hy) ?_
-  rw [show Set.encard (minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y))) = 2 by
+  rw [show Set.encard (minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y))) = 2 by
     rw [hy]; exact encard_minimalPrimes_stalk_attachingPoint_eq_two k X hdim hnodal C hC]
   decide
 
@@ -314,25 +314,25 @@ theorem ringKrullDim_stalk_complementaryCurve_eq_one
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    ringKrullDim ((complementaryCurve C).presheaf.stalk y) = 1 := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    ringKrullDim ((AlgebraicGeometry.complementaryCurve C).presheaf.stalk y) = 1 := by
   have hJmin := stalk_complementaryCurveIdeal_base_mem_minimalPrimes k X hdim hnodal C hC y hy
   have hJne := stalk_complementaryCurveIdeal_base_ne_maximalIdeal k X hdim hnodal C hC y hy
-  have : (IdealSheafData.stalk (complementaryCurveIdeal C)
-      ((complementaryCurveι C).base y)).IsPrime := hJmin.1.1
-  have : IsDomain (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y)) :=
+  have : (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C)
+      ((AlgebraicGeometry.complementaryCurveι C).base y)).IsPrime := hJmin.1.1
+  have : IsDomain (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
     Ideal.Quotient.isDomain _
-  obtain ⟨e⟩ := nonempty_ringEquiv_stalk_complementaryCurve C y
-  rw [ker_stalkMap_complementaryCurveι C y] at e
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_ringEquiv_stalk_complementaryCurve C y
+  rw [AlgebraicGeometry.ker_stalkMap_complementaryCurveι C y] at e
   -- the quotient is not a field, since the minimal prime is not the maximal ideal
-  have hone : 1 ≤ ringKrullDim (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y)) := by
-    have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-        IdealSheafData.stalk (complementaryCurveIdeal C)
-          ((complementaryCurveι C).base y)) := fun _ =>
+  have hone : 1 ≤ ringKrullDim (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
+    have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+        AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C)
+          ((AlgebraicGeometry.complementaryCurveι C).base y)) := fun _ =>
       hJne (IsLocalRing.eq_maximalIdeal ((Ideal.Quotient.maximal_ideal_iff_isField_quotient
         _).mpr Ring.KrullDimLE.isField_of_isDomain))
     rw [Ring.krullDimLE_iff] at hnk
@@ -340,7 +340,7 @@ theorem ringKrullDim_stalk_complementaryCurve_eq_one
   rw [ringKrullDim_eq_of_ringEquiv e] at hone
   refine le_antisymm ?_ hone
   rw [← topologicalKrullDim_complementaryCurve k X hdim C hC]
-  exact ringKrullDim_stalk_le_topologicalKrullDim y
+  exact AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim y
 
 /-- **Stacks 0E3H, step (v), the ring-theoretic half: the local ring of the closure of the
 complement of a rational tail at the attaching point is a regular local ring.** The ambient local
@@ -356,56 +356,56 @@ theorem isRegularLocalRing_stalk_complementaryCurve
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    IsRegularLocalRing ((complementaryCurve C).presheaf.stalk y) := by
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    IsRegularLocalRing ((AlgebraicGeometry.complementaryCurve C).presheaf.stalk y) := by
   obtain ⟨hred, hδ, -⟩ :=
     isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_of_isNode
       k X hdim (C.subschemeι hC.attachingPoint) (isNode_attachingPoint k X hdim hnodal C hC)
-  have hredy : _root_.IsReduced (X.presheaf.stalk ((complementaryCurveι C).base y)) := by
+  have hredy : _root_.IsReduced (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
     rw [hy]; exact hred
-  have hδy : Ring.deltaInvariant (X.presheaf.stalk ((complementaryCurveι C).base y)) = 1 := by
+  have hδy : Ring.deltaInvariant (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) = 1 := by
     rw [hy]; exact hδ
   have htwo : Set.encard (minimalPrimes
-      (X.presheaf.stalk ((complementaryCurveι C).base y))) = 2 := by
+      (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y))) = 2 := by
     rw [hy]; exact encard_minimalPrimes_stalk_attachingPoint_eq_two k X hdim hnodal C hC
   have := hredy
-  have : IsNagataRing (X.presheaf.stalk ((complementaryCurveι C).base y)) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
+  have : IsNagataRing (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) _
   have hJmin := stalk_complementaryCurveIdeal_base_mem_minimalPrimes k X hdim hnodal C hC y hy
-  have : (IdealSheafData.stalk (complementaryCurveIdeal C)
-      ((complementaryCurveι C).base y)).IsPrime := hJmin.1.1
-  have : IsDomain (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y)) :=
+  have : (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C)
+      ((AlgebraicGeometry.complementaryCurveι C).base y)).IsPrime := hJmin.1.1
+  have : IsDomain (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
     Ideal.Quotient.isDomain _
-  have : IsLocalRing (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y)) :=
+  have : IsLocalRing (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  obtain ⟨e⟩ := nonempty_ringEquiv_stalk_complementaryCurve C y
-  rw [ker_stalkMap_complementaryCurveι C y] at e
-  have hdimq : ringKrullDim (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C)
-        ((complementaryCurveι C).base y)) = 1 := by
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_ringEquiv_stalk_complementaryCurve C y
+  rw [AlgebraicGeometry.ker_stalkMap_complementaryCurveι C y] at e
+  have hdimq : ringKrullDim (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C)
+        ((AlgebraicGeometry.complementaryCurveι C).base y)) = 1 := by
     rw [ringKrullDim_eq_of_ringEquiv e]
     exact ringKrullDim_stalk_complementaryCurve_eq_one k X hdim hnodal C hC y hy
   -- two distinct minimal primes, and finitely many of them
   obtain ⟨a, b, hab, hset⟩ := Set.encard_eq_two.mp htwo
-  have ha : a ∈ minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y)) := by
+  have ha : a ∈ minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
     rw [hset]; exact Set.mem_insert _ _
-  have hb : b ∈ minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y)) := by
+  have hb : b ∈ minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := by
     rw [hset]; exact Set.mem_insert_of_mem _ rfl
-  have hNag : IsNagataRing (X.presheaf.stalk ((complementaryCurveι C).base y)) := inferInstance
-  have hfin : (minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y))).Finite :=
+  have hNag : IsNagataRing (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) := inferInstance
+  have hfin : (minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y))).Finite :=
     Set.encard_ne_top_iff.mp (by rw [htwo]; decide)
-  have hab' : (⟨a, ha⟩ : minimalPrimes (X.presheaf.stalk ((complementaryCurveι C).base y))) ≠
+  have hab' : (⟨a, ha⟩ : minimalPrimes (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y))) ≠
       ⟨b, hb⟩ := fun h => hab (Subtype.ext_iff.mp h)
   have hpack := Ring.isDiscreteValuationRing_quotient_minimalPrimes_of_deltaInvariant_eq_one
-    (X.presheaf.stalk ((complementaryCurveι C).base y)) hNag hfin hab' hδy ⟨_, hJmin⟩ hdimq
+    (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y)) hNag hfin hab' hδy ⟨_, hJmin⟩ hdimq
   obtain ⟨hdom, hdvr⟩ := hpack
   have := hdom
-  have : IsRegularLocalRing (X.presheaf.stalk ((complementaryCurveι C).base y) ⧸
-      IdealSheafData.stalk (complementaryCurveIdeal C) ((complementaryCurveι C).base y)) :=
+  have : IsRegularLocalRing (X.presheaf.stalk ((AlgebraicGeometry.complementaryCurveι C).base y) ⧸
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
     ((isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _ hdimq).out 3 1).mp hdvr
   exact IsRegularLocalRing.of_ringEquiv e
 
@@ -435,14 +435,14 @@ theorem isTranscendentalSeparable_residueField_complementaryCurve
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    letI : Algebra k ((complementaryCurve C).residueField y) :=
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    letI : Algebra k ((AlgebraicGeometry.complementaryCurve C).residueField y) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop ≫
-          (complementaryCurve C).Γevaluation y).hom.toAlgebra
-    Algebra.IsTranscendentalSeparable k ((complementaryCurve C).residueField y) := by
+        (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop ≫
+          (AlgebraicGeometry.complementaryCurve C).Γevaluation y).hom.toAlgebra
+    Algebra.IsTranscendentalSeparable k ((AlgebraicGeometry.complementaryCurve C).residueField y) := by
   have key : ∀ z : X, z = C.subschemeι hC.attachingPoint →
       @Algebra.IsTranscendentalSeparable k (X.residueField z) _ _
         (((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
@@ -450,22 +450,22 @@ theorem isTranscendentalSeparable_residueField_complementaryCurve
     intro z hz
     subst hz
     exact (isFiniteSeparable_residueField_attachingPoint k X hdim hnodal C hC).2
-  let algX : Algebra k (X.residueField ((complementaryCurveι C).base y)) :=
+  let algX : Algebra k (X.residueField ((AlgebraicGeometry.complementaryCurveι C).base y)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
-      X.Γevaluation ((complementaryCurveι C).base y)).hom.toAlgebra
+      X.Γevaluation ((AlgebraicGeometry.complementaryCurveι C).base y)).hom.toAlgebra
   have hsepX : @Algebra.IsTranscendentalSeparable k
-      (X.residueField ((complementaryCurveι C).base y)) _ _ algX := key _ hy
-  let algX' : Algebra k ((complementaryCurve C).residueField y) :=
+      (X.residueField ((AlgebraicGeometry.complementaryCurveι C).base y)) _ _ algX := key _ hy
+  let algX' : Algebra k ((AlgebraicGeometry.complementaryCurve C).residueField y) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop ≫
-        (complementaryCurve C).Γevaluation y).hom.toAlgebra
+      (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop ≫
+        (AlgebraicGeometry.complementaryCurve C).Γevaluation y).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
-    (AlgEquiv.ofCommutes (RingEquiv.ofBijective ((complementaryCurveι C).residueFieldMap y).hom
-        (bijective_residueFieldMap_of_isClosedImmersion (complementaryCurveι C) y)) fun r => by
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective ((AlgebraicGeometry.complementaryCurveι C).residueFieldMap y).hom
+        (bijective_residueFieldMap_of_isClosedImmersion (AlgebraicGeometry.complementaryCurveι C) y)) fun r => by
       simp only [algX, RingHom.algebraMap_toAlgebra,
         CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
         Scheme.Hom.comp_appTop]
-      exact Scheme.Γevaluation_naturality_apply (complementaryCurveι C) y _)
+      exact Scheme.Γevaluation_naturality_apply (AlgebraicGeometry.complementaryCurveι C) y _)
 
 /-- **Stacks 0E3H, step (v): the closure of the complement of a rational tail is smooth over the
 base field at the attaching point.** Its local ring there is regular
@@ -479,13 +479,13 @@ theorem smoothAt_complementaryCurve_attachingPoint
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C)
-    (y : complementaryCurve C)
-    (hy : (complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
-    InfinitesimalLifting.SmoothAt (complementaryCurveι C ≫ (X ↘ Spec (.of k))) y := by
-  have : IsProper (complementaryCurveι C ≫ (X ↘ Spec (.of k))) :=
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C)
+    (y : AlgebraicGeometry.complementaryCurve C)
+    (hy : (AlgebraicGeometry.complementaryCurveι C).base y = C.subschemeι hC.attachingPoint) :
+    InfinitesimalLifting.SmoothAt (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) y := by
+  have : IsProper (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) :=
     isProper_complementaryCurve k X C
-  rw [smoothAt_iff_isRegularLocalRing_stalk (complementaryCurveι C ≫ (X ↘ Spec (.of k))) y
+  rw [AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) y
     (isTranscendentalSeparable_residueField_complementaryCurve k X hdim hnodal C hC y hy)]
   exact isRegularLocalRing_stalk_complementaryCurve k X hdim hnodal C hC y hy
 
@@ -504,10 +504,10 @@ theorem nodal_complementaryCurve
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    letI : (complementaryCurve C).Over (Spec (.of k)) :=
-      ⟨complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
-    HasAtWorstNodalSingularities k (complementaryCurve C) :=
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    letI : (AlgebraicGeometry.complementaryCurve C).Over (Spec (.of k)) :=
+      ⟨AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))⟩
+    HasAtWorstNodalSingularities k (AlgebraicGeometry.complementaryCurve C) :=
   hasAtWorstNodalSingularities_complementaryCurve_of_attachingPoint k X hdim hnodal C hC
     fun y _ hy =>
       Or.inl (smoothAt_complementaryCurve_attachingPoint k X hdim hnodal C hC y hy)

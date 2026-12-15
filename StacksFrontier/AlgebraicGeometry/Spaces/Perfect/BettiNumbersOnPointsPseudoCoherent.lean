@@ -65,6 +65,7 @@ perfect)", is `AlgebraicGeometry.RingedSite.IsPseudoCoherent` on the small étal
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -79,16 +80,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Pseudo-coherent objects on a represented algebraic space -/
 
@@ -188,7 +190,7 @@ theorem geometricFibreBetti_eq_derivedFibreBettiAt
   rw [geometricFibreBetti_eq_finrank_idChart]
   have : IsIso x.val.fieldToSections :=
     inferInstanceAs (IsIso ((forget₂ CommRingCat.{u} RingCat.{u}).map
-      (Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).inv))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.val.carrier)).inv))
   exact (finrank_restrictScalars_of_bijective x.val.fieldToSections.hom
     (ConcreteCategory.bijective_of_isIso x.val.fieldToSections) _).symm
 
@@ -250,3 +252,4 @@ theorem isEtaleLocallyConstructible_setOf_geometricFibreBettiFunction_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

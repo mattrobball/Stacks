@@ -51,7 +51,7 @@ open Stacks.SheafOfModules.InternalHom
 
 section TensorTransport
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]

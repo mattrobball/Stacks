@@ -71,15 +71,17 @@ hypotheses of that other declaration are untouched by it.
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- **Stacks 0GMJ, the fibre-product assertion at the presenting chart.**  For a groupoid in
@@ -99,7 +101,7 @@ normalized groupoid as data; Stacks 0GMJ, for every smooth morphism from a schem
 `AlgebraicStacks.isIntegralHom_normalization_and_isTwoFibreProduct_normSpace`. -/
 noncomputable def isTwoFibreProduct_normalizationChartSquare
     (N : NormalizationGroupoid C S hS G) :
-    Bicategory.IsTwoFibreProduct (functorialitySquare N.hom) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (functorialitySquare N.hom) :=
   isTwoFibreProduct_functorialitySquare_of_isPullback N.hom N.isPullback_source
 
 /-- The square of `AlgebraicGeometry.Stack.isTwoFibreProduct_normalizationChartSquare` read over
@@ -107,8 +109,8 @@ the reversed cospan, so that the presenting chart `𝒮_U ⟶ [U/R]` is its firs
 normalization `ν` its second. -/
 noncomputable def isTwoFibreProduct_normalizationChartSquare_swap
     (N : NormalizationGroupoid C S hS G) :
-    Bicategory.IsTwoFibreProduct (functorialitySquare N.hom).swap :=
-  Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare N)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (functorialitySquare N.hom).swap :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_normalizationChartSquare N)
 
 /-- The morphism of object spaces underlying the normalization morphism of groupoids is the
 normalization morphism `U^ν ⟶ U` of the object space, read through the identification of the
@@ -125,3 +127,4 @@ theorem objectsMap_hom_eq_normalizationData_hom (N : NormalizationGroupoid C S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

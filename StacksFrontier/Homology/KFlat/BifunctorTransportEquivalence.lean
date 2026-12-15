@@ -93,11 +93,13 @@ needed: `(overEquiv U).functor` *is* `whiskerRestriction` by `rfl`.
 * [Stacks Project, Tag 0BFQ](https://stacks.math.columbia.edu/tag/0BFQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A A' : Type*} [Category A] [Category A'] [Abelian A] [Abelian A']
   (F : A ⥤ A ⥤ A) [F.Additive] [∀ X, (F.obj X).Additive]
@@ -122,7 +124,7 @@ private theorem acyclic_of_iso_map (Φ : A ⥤ A') [Φ.Additive] [PreservesFinit
     [PreservesFiniteColimits Φ]
     {X : CochainComplex A ℤ} {Y : CochainComplex A' ℤ} (hX : X.Acyclic)
     (i : (Φ.mapHomologicalComplex (ComplexShape.up ℤ)).obj X ≅ Y) : Y.Acyclic :=
-  fun n => HomologicalComplex.ExactAt.of_iso (hX.map Φ n) i
+  fun n => HomologicalComplex.ExactAt.of_iso ((HomologicalComplex.Acyclic.map (hM := hX) Φ n)) i
 
 variable (ε : ∀ a b : A, e.functor.obj ((F.obj a).obj b) ≅
     (F'.obj (e.functor.obj a)).obj (e.functor.obj b))
@@ -146,7 +148,7 @@ theorem hasTotal_mapBicomplex_of_equivalence (K L : CochainComplex A ℤ) :
       (((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L))
       (ComplexShape.up ℤ) :=
   HomologicalComplex₂.hasTotal_of_iso
-    (Functor.mapBifunctorBicomplexIso F F' e.functor e.functor e.functor ε
+    (CategoryTheory.Functor.mapBifunctorBicomplexIso F F' e.functor e.functor e.functor ε
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (fun f b => hε₁ f b)
       (fun a {_ _} g => hε₂ a g) K L).symm (ComplexShape.up ℤ)
 
@@ -159,7 +161,7 @@ theorem kFlat_map_of_equivalence (L : CochainComplex A ℤ) (hL : KFlat F L) :
     KFlat F' ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) := by
   let := fun K L => hasTotal_mapBicomplex_of_equivalence F F' e ε hε₁ hε₂ K L
   intro G hG
-  exact acyclic_of_iso_map e.functor (hL _ (hG.map e.inverse))
+  exact acyclic_of_iso_map e.functor (hL _ ((HomologicalComplex.Acyclic.map (hM := hG) e.inverse)))
     (transportComplexIso F F' e.functor e.functor e.functor ε hε₁ hε₂ _ L ≪≫
       ((F'.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ)).mapIso (equivalenceCounitComplexIso e G)).app _)
@@ -171,7 +173,7 @@ theorem kFlatLeft_map_of_equivalence (K : CochainComplex A ℤ) (hK : KFlatLeft 
     KFlatLeft F' ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
   let := fun K L => hasTotal_mapBicomplex_of_equivalence F F' e ε hε₁ hε₂ K L
   intro G hG
-  exact acyclic_of_iso_map e.functor (hK _ (hG.map e.inverse))
+  exact acyclic_of_iso_map e.functor (hK _ ((HomologicalComplex.Acyclic.map (hM := hG) e.inverse)))
     (transportComplexIso F F' e.functor e.functor e.functor ε hε₁ hε₂ K _ ≪≫
       ((F'.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ)).obj _).mapIso (equivalenceCounitComplexIso e G))
@@ -249,14 +251,14 @@ theorem isInvertible_of_isInvertible_mapDerivedCategory
     (unitε : letI := mA; letI := mA';
       e.functor.mapDerivedCategory.obj (𝟙_ (DerivedCategory A)) ≅ 𝟙_ (DerivedCategory A'))
     (K : DerivedCategory A)
-    (hK : letI := mA'; MonoidalCategory.IsInvertible
+    (hK : letI := mA'; CategoryTheory.MonoidalCategory.IsInvertible
       (e.functor.mapDerivedCategory.obj K)) :
-    letI := mA; MonoidalCategory.IsInvertible K :=
+    letI := mA; CategoryTheory.MonoidalCategory.IsInvertible K :=
   let := mA
   let := mA'
   let := bA
   have := Stacks.Injectives.mapDerivedCategory_isEquivalence e.functor
-  MonoidalCategory.isInvertible_of_isInvertible_obj_of_tensorComparison
+  CategoryTheory.MonoidalCategory.isInvertible_of_isInvertible_obj_of_tensorComparison
     e.functor.mapDerivedCategory
     (fun X Y => e.functor.mapDerivedCategory.mapIso (cmpA X Y) ≪≫
       derivedTransportObjIsoOfEquivalence F F' e ε hε₁ hε₂ X Y ≪≫ (cmpA' _ _).symm)
@@ -288,12 +290,12 @@ theorem isInvertible_mapDerivedCategory_of_isInvertible
     (unitε : letI := mA; letI := mA';
       e.functor.mapDerivedCategory.obj (𝟙_ (DerivedCategory A)) ≅ 𝟙_ (DerivedCategory A'))
     (K : DerivedCategory A)
-    (hK : letI := mA; MonoidalCategory.IsInvertible K) :
-    letI := mA'; MonoidalCategory.IsInvertible (e.functor.mapDerivedCategory.obj K) :=
+    (hK : letI := mA; CategoryTheory.MonoidalCategory.IsInvertible K) :
+    letI := mA'; CategoryTheory.MonoidalCategory.IsInvertible (e.functor.mapDerivedCategory.obj K) :=
   let := mA
   let := mA'
   let := bA'
-  MonoidalCategory.isInvertible_of_tensorComparison_of_braided
+  CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided
     e.functor.mapDerivedCategory
     (fun X Y => e.functor.mapDerivedCategory.mapIso (cmpA X Y) ≪≫
       derivedTransportObjIsoOfEquivalence F F' e ε hε₁ hε₂ X Y ≪≫ (cmpA' _ _).symm)
@@ -304,3 +306,4 @@ end Derived
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

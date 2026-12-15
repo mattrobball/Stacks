@@ -22,22 +22,24 @@ is reflexive.
 * [Stacks Project, Tag 0EBG](https://stacks.math.columbia.edu/tag/0EBG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluating an exact sequence `0 → ℱ → ℱ' → ℱ''` of modules on a scheme at an open `U` gives
 an exact sequence of modules of sections over `U`. -/
-private theorem sections_exact {X : Scheme.{u}} {U : X.Opens} {F F' F'' : X.Modules}
+private theorem sections_exact {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} {F F' F'' : X.Modules}
     (f : F ⟶ F') (g : F' ⟶ F'') [Mono f] (hfg : f ≫ g = 0)
     (hexact : (ShortComplex.mk f g hfg).Exact) :
     Function.Exact (fun s : Γ(F, U) => (f.app U) s) (fun s : Γ(F', U) => (g.app U) s) := by
-  let T := Scheme.Modules.toPresheaf X
+  let T := AlgebraicGeometry.Scheme.Modules.toPresheaf X
   let E := (evaluation X.Opensᵒᵖ Ab.{u}).obj (Opposite.op U)
   have : E.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have : PreservesFiniteLimits E := inferInstance
@@ -51,33 +53,33 @@ private theorem sections_exact {X : Scheme.{u}} {U : X.Opens} {F F' F'' : X.Modu
 /-- In an exact sequence `0 → ℱ → ℱ' → ℱ''` of coherent modules on an integral locally
 Noetherian scheme, if `ℱ'` is reflexive and `ℱ''` is torsion free then `ℱ` is reflexive. -/
 @[stacks 0EBG]
-theorem isReflexive_of_exact_of_isReflexive_of_isTorsionFree {X : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X] {F F' F'' : X.Modules} [_root_.SheafOfModules.IsCoherent F]
-    [_root_.SheafOfModules.IsCoherent F'] [_root_.SheafOfModules.IsCoherent F'']
+theorem isReflexive_of_exact_of_isReflexive_of_isTorsionFree {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {F F' F'' : X.Modules} [Root.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent F'] [Root.SheafOfModules.IsCoherent F'']
     (f : F ⟶ F') (g : F' ⟶ F'') [Mono f] (hfg : f ≫ g = 0)
     (hexact : (ShortComplex.mk f g hfg).Exact) (hF' : IsReflexive F')
-    (hF'' : (letI : F''.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F'';
+    (hF'' : (letI : F''.IsQuasicoherent := isQuasicoherent_of_isCoherent F'';
       IsTorsionFree F'')) :
     IsReflexive F := by
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have : F'.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F'
-  have : F''.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F''
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have : F'.IsQuasicoherent := isQuasicoherent_of_isCoherent F'
+  have : F''.IsQuasicoherent := isQuasicoherent_of_isCoherent F''
   refine (isReflexive_iff_sections_isReflexive X F).2 fun U hU => ?_
   by_cases hne : Nonempty U
-  · have : IsDomain Γ(X, U) := IsIntegral.component_integral U
-    have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-    have hfin : ∀ (G : X.Modules) [_root_.SheafOfModules.IsCoherent G] [G.IsQuasicoherent],
+  · have : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
+    have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    have hfin : ∀ (G : X.Modules) [Root.SheafOfModules.IsCoherent G] [G.IsQuasicoherent],
         Module.Finite Γ(X, U) Γ(G, U) := fun G _ _ =>
-      have := _root_.IsCoherent.toIsFiniteType G
+      have := IsCoherent.toIsFiniteType G
       Stacks.AlgebraicGeometry.CoherentFinite.finite_sections G hU
     have := hfin F
     have := hfin F'
     have := hfin F''
-    let sections := Scheme.Modules.toPresheafOfModules X ⋙
+    let sections := AlgebraicGeometry.Scheme.Modules.toPresheafOfModules X ⋙
       PresheafOfModules.evaluation X.ringCatSheaf.obj (Opposite.op U)
     let fU : Γ(F, U) →ₗ[Γ(X, U)] Γ(F', U) := (sections.map f).hom
     let gU : Γ(F', U) →ₗ[Γ(X, U)] Γ(F'', U) := (sections.map g).hom
-    exact _root_.isReflexive_of_exact_of_isReflexive_of_isTorsionFree fU gU
+    exact Stacks.isReflexive_of_exact_of_isReflexive_of_isTorsionFree fU gU
       ((ModuleCat.mono_iff_injective _).mp inferInstance) (sections_exact f g hfg hexact)
       ((isReflexive_iff_sections_isReflexive X F').mp hF' U hU)
       ((isTorsionFree_iff_forall_isAffineOpen F'').mp hF'' U hU)
@@ -93,3 +95,4 @@ theorem isReflexive_of_exact_of_isReflexive_of_isTorsionFree {X : Scheme.{u}} [I
 end AlgebraicGeometry
 
 end
+end Stacks

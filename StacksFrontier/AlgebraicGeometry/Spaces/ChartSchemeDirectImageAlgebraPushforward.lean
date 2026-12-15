@@ -89,17 +89,19 @@ sections of one direct image over the Zariski opens of a chart is a clause of no
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Y : AlgebraicSpaces B S hS} (p : Z ⟶ Y)
     (hp : yoneda.relativelyRepresentable p.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -120,7 +122,7 @@ def chartBaseChangeAlgebraPushforwardPresheafIso :
       (structurePresheaf B S hS Z.obj) ≪≫
     Functor.isoWhiskerLeft
       (Opens.map (smallBaseChangeSchemeProjection B S hS p hp V).base).op
-      (Scheme.restrictFunctorΓ (X := chartScheme ((smallBaseChange B S hS p hp).obj V)))
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme ((smallBaseChange B S hS p hp).obj V)))
 
 /-- **The comparison, as sheaves of commutative rings.**  The presheaf comparison pulled back
 along the fully faithful `CategoryTheory.sheafToPresheaf`. -/
@@ -161,19 +163,19 @@ theorem hom_comp_chartBaseChangeAlgebraPushforwardRingIso :
           (op ((openChartFunctor B S hS Y.obj V).obj O.unop)) ≫
         (structurePresheaf B S hS Z.obj).map
           (smallBaseChangeOpenChartIso B S hS p hp V O.unop).inv.op =
-      Scheme.Γ.map (smallBaseChangeSchemeProjection B S hS p hp V ∣_ O.unop).op := by
+      AlgebraicGeometry.Scheme.Γ.map (smallBaseChangeSchemeProjection B S hS p hp V ∣_ O.unop).op := by
     refine Eq.trans ?_ (congrArg
-      (fun m => Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op) hproj)
+      (fun m => AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op) hproj)
     rw [Functor.map_comp, op_comp, Functor.map_comp]
     rfl
-  refine (congrArg (fun m => (Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app O ≫ m)
+  refine (congrArg (fun m => (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv.app O ≫ m)
     ((Category.assoc _ _ _).symm.trans (congrArg (fun m => m ≫
-      (Scheme.restrictFunctorΓ
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ
           (X := chartScheme ((smallBaseChange B S hS p hp).obj V))).hom.app
         (op (smallBaseChangeSchemeProjection B S hS p hp V ⁻¹ᵁ O.unop))) hmid))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun m => m ≫
-      (Scheme.restrictFunctorΓ
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ
           (X := chartScheme ((smallBaseChange B S hS p hp).obj V))).hom.app
         (op (smallBaseChangeSchemeProjection B S hS p hp V ⁻¹ᵁ O.unop)))
     (Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_morphismRestrict
@@ -181,7 +183,7 @@ theorem hom_comp_chartBaseChangeAlgebraPushforwardRingIso :
   exact (Category.assoc _ _ _).trans ((congrArg
     (fun m => (smallBaseChangeSchemeProjection B S hS p hp V).app O.unop ≫ m)
     (Iso.inv_hom_id_app
-      (Scheme.restrictFunctorΓ (X := chartScheme ((smallBaseChange B S hS p hp).obj V)))
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme ((smallBaseChange B S hS p hp).obj V)))
       (op (smallBaseChangeSchemeProjection B S hS p hp V ⁻¹ᵁ O.unop)))).trans
     (Category.comp_id _))
 
@@ -217,3 +219,4 @@ def chartSchemeDirectImageAlgebraPushforwardIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

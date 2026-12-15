@@ -142,13 +142,13 @@ variable {S : Type u} [CommRing S] (R : Type*) [CommRing R] [Algebra R S]
   (𝒜 : ℕ → Submodule R S)
 
 /-- **Each piece of an `ℤ`-extended grading by `R`-submodules is stable under `R`.** -/
-theorem smul_mem_integerGrading (c : R) {j : ℤ} {a : S} (ha : a ∈ integerGrading 𝒜 j) :
-    c • a ∈ integerGrading 𝒜 j := by
+theorem smul_mem_integerGrading (c : R) {j : ℤ} {a : S} (ha : a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 j) :
+    c • a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 j := by
   by_cases hj : 0 ≤ j
   · lift j to ℕ using hj with jn
-    rw [integerGrading_natCast] at ha ⊢
+    rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast] at ha ⊢
     exact Submodule.smul_mem (𝒜 jn) c ha
-  · rw [integerGrading_neg _ _ (not_le.mp hj), Submodule.mem_bot] at ha ⊢
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ (not_le.mp hj), Submodule.mem_bot] at ha ⊢
     rw [ha, smul_zero]
 
 end Scalars
@@ -265,7 +265,7 @@ theorem awayGradingSubmodule_eq_twistWeightSpan (d : ℤ) :
     · have hahom : a.IsHomogeneous (((m * (r + 1) : ℕ) : ℤ) + d).toNat := by
         rwa [show ((m * (r + 1) : ℕ) : ℤ) + d =
           ((((m * (r + 1) : ℕ) : ℤ) + d).toNat : ℤ) from (Int.toNat_of_nonneg hj).symm,
-          integerGrading_natCast] at ha
+          AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast] at ha
       have hdeg : ∀ μ ∈ a.support, ((∑ i, μ i : ℕ) : ℤ) = ((m * (r + 1) : ℕ) : ℤ) + d := by
         intro μ hμ
         have hw := hahom (MvPolynomial.mem_support_iff.mp hμ)
@@ -290,7 +290,7 @@ theorem awayGradingSubmodule_eq_twistWeightSpan (d : ℤ) :
       rw [← twistWeightMonomial_eq_mk R s d
         ⟨(fun i => (μ i : ℤ) - m * (chartExponent s i : ℤ)), hmem⟩ m μ hw]
       exact Submodule.subset_span ⟨_, rfl⟩
-    · rw [integerGrading_neg _ _ (not_le.mp hj), Submodule.mem_bot] at ha
+    · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ (not_le.mp hj), Submodule.mem_bot] at ha
       rw [ha, LocalizedModule.zero_mk]
       exact zero_mem _
   · rw [twistWeightSpan, Submodule.span_le]
@@ -304,7 +304,7 @@ theorem awayGradingSubmodule_eq_twistWeightSpan (d : ℤ) :
       simpa [nsmul_eq_mul] using congrArg (fun t : Fin (n + 1) →₀ ℤ => t i) hmμ
     rw [twistWeightMonomial_eq_mk R s d e m μ hw]
     refine mk_mem_awayGrading _ (prod_X_mem_degree R s) ?_
-    rw [← (sum_eq_iff_sum_cast_eq s d m e.val μ hw).1 e.property.1, integerGrading_natCast]
+    rw [← (sum_eq_iff_sum_cast_eq s d m e.val μ hw).1 e.property.1, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
     exact MvPolynomial.isHomogeneous_monomial 1 (Finsupp.degree_eq_sum μ)
 
 /-- **The degree-`d` part of a Čech term is free on the Laurent monomials of total
@@ -344,7 +344,7 @@ coordinate charts of `Proj R[T₀, …, Tₙ]` form the free `R`-module on the e
 `e : ℤ^{n+1}` with `∑ᵢ eᵢ = d` that are nonnegative on every coordinate not among
 `i₀, …, i_p`, as an additive group. -/
 def sectionsTwistProdXEquivWeightSpan (d : ℤ) :
-    ((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
         (op (ProjectiveSpectrum.basicOpen _ (∏ j, MvPolynomial.X (s j))))) ≃+
       twistWeightSpan R s d :=
   (sectionsTwistProdXEquiv R s d).trans (awayGradingAddEquivTwistWeightSpan R s d)

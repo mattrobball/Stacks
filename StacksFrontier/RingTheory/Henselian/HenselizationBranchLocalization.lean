@@ -66,11 +66,12 @@ reduced fibres, and only the henselization corollaries need the ind-étale input
 * [Stacks Project, Tag 0EE9](https://stacks.math.columbia.edu/tag/0EE9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -199,3 +200,4 @@ theorem flat_localRingHom_of_isHenselization
 end IsLocalRing
 
 end
+end Stacks

@@ -435,8 +435,8 @@ theorem exists_eq_pow_smul_of_limitCohomologyProjection_eq_zero_and_pow_smul_mem
     moduleCat_hasExactLimitsOfShape_discrete ℤ_[ℓ] ℕ
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} ℤ_[ℓ])) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-  obtain ⟨K, hKlim⟩ : ∃ K, Pretriangulated.IsDerivedLimit F K := by
-    obtain ⟨K, p, δ, hK⟩ := Pretriangulated.exists_isDerivedLimit F
+  obtain ⟨K, hKlim⟩ : ∃ K, CategoryTheory.Pretriangulated.IsDerivedLimit F K := by
+    obtain ⟨K, p, δ, hK⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit F
     exact ⟨K, p, δ, hK⟩
   obtain ⟨a, b, htri, hH⟩ := DerivedCategory.isDerivedLimit_homology_shortExact F K hKlim
   have htri' : Pretriangulated.Triangle.mk a (Pi.lift (fun n => Pi.π X n -

@@ -94,9 +94,9 @@ exact, so it preserves finite direct sums and monomorphisms; the isomorphism for
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -115,7 +115,7 @@ along `AddCommGrpCat.uliftIntForgetEquivalence`, whose functor is the forgetful 
 def etaleModuleULiftIntEquivalence :
     EtaleModules.{u, max (u + 1) v} (ULift.{max (u + 1) v} ℤ) X ≌
       Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-  Sheaf.coefficientEquivalence X.smallEtaleTopology
+  CategoryTheory.Sheaf.coefficientEquivalence X.smallEtaleTopology
     AddCommGrpCat.uliftIntForgetEquivalence.{max (u + 1) v}
 
 /-- The functor of `Stacks.EtaleCohomology.etaleModuleULiftIntEquivalence` is the functor
@@ -141,7 +141,7 @@ theorem isConstructibleEtaleModule_etaleModuleULiftIntEquivalence_inverse_obj
       ((etaleModuleULiftIntEquivalence.{0} X).inverse.obj F) := by
   have := fun S T f ↦
     isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing.{u, 0} X S T f
-  exact isConstructibleModuleSheaf_uliftIntEquivalence _ _ _ hF
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_uliftIntEquivalence _ _ _ hF
 
 /-- A sheaf of `ULift ℤ`-modules is constructible iff its image under the equivalence with abelian
 sheaves and back is. -/
@@ -169,24 +169,24 @@ theorem isConstructibleEtaleAbelianSheaf_etaleModuleForget_uliftInt
     _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0}
       ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} (ULift.{u + 1} ℤ) X).obj
         G) := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   have : ∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
           (ModuleCat.{u + 1} ℤ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := fun _ _ f ↦
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B ℤ f
   have := fun S T f ↦
     isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing.{u, 0} X S T f
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} ℤ) := fun T V ↦
-    SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ T V
-  exact isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int_general B (B.obj X hX) _
-    (isConstructibleModuleSheaf_int_of_uliftIntRestrictScalars B (B.obj X hX) _
+    AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B ℤ T V
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int_general B (B.obj X hX) _
+    (AlgebraicGeometry.isConstructibleModuleSheaf_int_of_uliftIntRestrictScalars B (B.obj X hX) _
       ((isConstructibleEtaleModule_inverse_obj_functor_obj_iff G).2 hG))
-    (SmallEtale.torsionSheafProperty_sheafEquiv_inverse_obj B (B.obj X hX) _ hT)
+    (AlgebraicGeometry.SmallEtale.torsionSheafProperty_sheafEquiv_inverse_obj B (B.obj X hX) _ hT)
 
 /-- **A constructible abelian sheaf is torsion**, on Mathlib's small étale site: its transport to
 the small étale site of Tag 021B is torsion
@@ -196,14 +196,14 @@ theorem torsionSheafProperty_of_isConstructibleEtaleAbelianSheaf
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} F) :
     Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
-  let e := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have := fun S T f ↦
     isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing.{u, 0} X S T f
   exact (Stacks.Torsion.torsionSheafProperty _).prop_of_iso (e.counitIso.app F)
-    (SmallEtale.torsionSheafProperty_sheafEquiv_functor_obj B (B.obj X hX) _
-      (torsionSheafProperty_of_isConstructibleAbelianSheaf B (B.obj X hX) _ hF))
+    (AlgebraicGeometry.SmallEtale.torsionSheafProperty_sheafEquiv_functor_obj B (B.obj X hX) _
+      (AlgebraicGeometry.torsionSheafProperty_of_isConstructibleAbelianSheaf B (B.obj X hX) _ hF))
 
 /-- **Constructibility across `Stacks.EtaleCohomology.etaleModuleULiftIntEquivalence`.** The
 underlying abelian sheaf of a sheaf `G` of `ULift ℤ`-modules on `X_étale` is constructible

@@ -22,16 +22,19 @@ ambient category.
   based functor is fully faithful.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] (𝒳 : BasedCategory.{v₂, u₂} 𝒮)
-  {𝒴 : BasedCategory.{v₃, u₃} 𝒮} {𝒵 : BasedCategory.{v₄, u₄} 𝒮}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒮)
+  {𝒴 : CategoryTheory.BasedCategory.{v₃, u₃} 𝒮} {𝒵 : CategoryTheory.BasedCategory.{v₄, u₄} 𝒮}
 
 namespace BasedFunctor
+open scoped _root_.CategoryTheory.BasedFunctor
 
 /-- An arrow of `𝒴` whose image under a based functor lies over an identity lies over that
 identity. -/
@@ -39,7 +42,7 @@ theorem isHomLift_id_of_map_eq (F : 𝒴 ⥤ᵇ 𝒵) {a b : 𝒴.obj} {S : 𝒮
     {n : F.obj a ⟶ F.obj b} (h : F.map m = n) (hn : 𝒵.p.IsHomLift (𝟙 S) n) :
     𝒴.p.IsHomLift (𝟙 S) m := by
   subst h
-  exact isHomLift_map F _ _
+  exact CategoryTheory.BasedFunctor.isHomLift_map F _ _
 
 /-- **Postcomposition with a fully faithful based functor is fully faithful.** -/
 def postcompFullyFaithful (F : 𝒴 ⥤ᵇ 𝒵) (hF : F.toFunctor.FullyFaithful) :
@@ -50,15 +53,15 @@ def postcompFullyFaithful (F : 𝒴 ⥤ᵇ 𝒵) (hF : F.toFunctor.FullyFaithful
       isHomLift' := fun a =>
         isHomLift_id_of_map_eq F
           (n := (θ.toNatTrans : g.toFunctor ⋙ F.toFunctor ⟶ h.toFunctor ⋙ F.toFunctor).app a)
-          (congrArg (fun k => NatTrans.app k a) ((hF.whiskeringRight 𝒳.obj).map_preimage
+          (congrArg (fun k => CategoryTheory.NatTrans.app k a) ((hF.whiskeringRight 𝒳.obj).map_preimage
             (θ.toNatTrans : g.toFunctor ⋙ F.toFunctor ⟶ h.toFunctor ⋙ F.toFunctor)))
           (θ.isHomLift' a) }
   map_preimage {g h} θ := by
-    refine BasedNatTrans.ext _ _ ?_
+    refine CategoryTheory.BasedNatTrans.ext _ _ ?_
     exact (hF.whiskeringRight 𝒳.obj).map_preimage
       (θ.toNatTrans : g.toFunctor ⋙ F.toFunctor ⟶ h.toFunctor ⋙ F.toFunctor)
   preimage_map {g h} θ := by
-    refine BasedNatTrans.ext _ _ ?_
+    refine CategoryTheory.BasedNatTrans.ext _ _ ?_
     exact (hF.whiskeringRight 𝒳.obj).preimage_map θ.toNatTrans
 
 /-- Postcomposition with a fully faithful based functor is full. -/
@@ -76,3 +79,4 @@ end BasedFunctor
 end CategoryTheory
 
 end
+end Stacks

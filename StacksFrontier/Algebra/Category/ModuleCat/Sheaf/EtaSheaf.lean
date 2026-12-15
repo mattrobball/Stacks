@@ -601,7 +601,7 @@ end
 
 open Opposite
 
-open MonoidalCategory TensorProduct in
+open MonoidalCategory _root_.TensorProduct in
 /-- On a pure tensor the zeroth ideal-power inclusion is the action of the ambient section of
 the ideal factor. -/
 lemma idealPowerIncl_zero_app_toTensorSheafSection
@@ -645,7 +645,7 @@ lemma idealPowerIncl_zero_app_toTensorSheafSection
         (op U)).hom ((adj.unit.app T).app (op U) (m ⊗ₜ[X.presheaf.obj (op U)] a))))
       (Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map X.sheaf (𝟙 M) ι)).trans hv)
 
-open TensorProduct in
+open _root_.TensorProduct in
 private lemma eq_zero_of_idealPowerIncl_comp_eq_zero
     (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I]
@@ -732,7 +732,7 @@ public lemma idealStalkMap_injective
     Function.Injective (idealStalkMap X ι x) :=
   (unitStalkLinearEquiv X x).injective.comp (stalkMapL_injective_of_mono X ι x)
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- On stalks, the inclusion `I ⊗ M ⟶ M` (the case `n = 0` of `idealPowerIncl`), read through
 the identification `tensorStalkIso` of the stalk of a tensor product, sends `m ⊗ a` to
 `ι_x(a) • m`. -/
@@ -805,7 +805,7 @@ private lemma idealStalkMap_smul_comm
   apply idealStalkMap_injective X ι x
   simp only [map_smul, smul_eq_mul, mul_comm]
 
-open TensorProduct in
+open _root_.TensorProduct in
 private lemma idealPowerMap_one_stalk_tmul
     (I : SheafOfModules.{u} Oₓ)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I]
@@ -852,7 +852,7 @@ private lemma sheafHom_ext_stalk
   rw [stalkMapL_germ, stalkMapL_germ] at hx'
   exact hx'
 
-open TensorProduct in
+open _root_.TensorProduct in
 private lemma idealPowerIncl_zero_tensor
     (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪) [Mono ι]
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I]
@@ -1094,7 +1094,7 @@ public noncomputable def moduleStalkIso
     rw [hid] at h
     exact (congrArg (fun q => q m) h).symm
 
-open TensorProduct in
+open _root_.TensorProduct in
 private lemma idealStalk_faithfulSMul
     (I : SheafOfModules.{u} Oₓ)
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I] (x : X) :
@@ -1449,7 +1449,7 @@ public theorem nonempty_grpStalk_linearEquiv_of_generatesStalkIdeal
     Nonempty (grpStalk X I.val x ≃ₗ[ringStalk X x] ringStalk X x) :=
   ⟨(idealGeneratorEquiv X I ι x f hf).symm⟩
 
-open TensorProduct in
+open _root_.TensorProduct in
 private noncomputable def tensorGeneratorEquiv
     (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪) [Mono ι]
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I]
@@ -1461,7 +1461,7 @@ private noncomputable def tensorGeneratorEquiv
     ((TensorProduct.congr (LinearEquiv.refl _ _)
       (idealGeneratorEquiv X I ι x f hf).symm).trans (TensorProduct.rid _ _))
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- Two linear maps out of a tensor product that agree on pure tensors agree everywhere. The
 zero and additivity steps are taken here, where the element is a bound variable of a plain
 module: at the use sites below the goal's type mentions both spellings of the ring sheaf, and
@@ -1473,7 +1473,7 @@ public lemma eq_of_forall_tmul {R : Type u} [CommRing R] {A B C : Type u}
     (h : ∀ (a : A) (b : B), L (a ⊗ₜ[R] b) = N (a ⊗ₜ[R] b)) (t : A ⊗[R] B) : L t = N t :=
   LinearMap.congr_fun (TensorProduct.ext' h) t
 
-open TensorProduct in
+open _root_.TensorProduct in
 private lemma tensorGeneratorEquiv_smul
     (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪) [Mono ι]
     [Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I]

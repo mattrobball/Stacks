@@ -84,10 +84,11 @@ choice of inverse.
 * [Stacks Project, Tag 01U8](https://stacks.math.columbia.edu/tag/01U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u
 
@@ -143,7 +144,7 @@ theorem diagonalOver_comp_snd (X : Over (Spec (.of R))) :
 
 /-- **`Δ × id_Y : X ×_R Y ⟶ (X ×_R X) ×_R Y`.** -/
 abbrev diagonalTripleMap (X Y : Over (Spec (.of R))) :
-    pullback X.hom Y.hom ⟶ pullback (baseChangeSourceOver R X X).hom Y.hom :=
+    Limits.pullback X.hom Y.hom ⟶ Limits.pullback (baseChangeSourceOver R X X).hom Y.hom :=
   sourceChangeMap R (baseChangeSourceOver R X X) X Y (diagonalOver R X)
 
 /-- **`Δ × id_Y` followed by `pr_{13}` is the identity.** -/
@@ -185,23 +186,23 @@ theorem isPullback_projections (X Y : Over (Spec (.of R))) :
 `AlgebraicGeometry.integralTransformIntegrand` at the kernel
 `AlgebraicGeometry.baseChangeKernel`. -/
 abbrev diagonalIntegrand (X Y : Over (Spec (.of R)))
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (baseChangeSourceOver R X X).left.Modules ⥤
-      (pullback (baseChangeSourceOver R X X).hom Y.hom).Modules :=
+      (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).Modules :=
   Scheme.Modules.pullback (pullback.fst (baseChangeSourceOver R X X).hom Y.hom) ⋙
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-        ⟨(pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf,
+        ⟨(Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf,
           Presheaf.isSheaf_of_isSheaf_comp _
-            ((pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf)
+            ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf)
             (forget₂ CommRingCat RingCat)
-            ((pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property)⟩).obj
+            ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property)⟩).obj
       ((baseChangeKernel R X X Y K).obj))
 
 /-- **The integrand is exact.**  This is [Stacks, Tag 0GMU] for the kernel `pr_{23}^*K`, which
 is flat over `X ×_R X` because `K` is flat over `X` and flatness is stable under base change
 ([Stacks, Tag 01U8]). -/
 theorem exactFunctor_diagonalIntegrand (X Y : Over (Spec (.of R)))
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K) :
     exactFunctor _ _ (diagonalIntegrand R X Y K) := by
   have hKq : K.obj.IsQuasicoherent := K.property
@@ -215,8 +216,8 @@ theorem exactFunctor_diagonalIntegrand (X Y : Over (Spec (.of R)))
     (Functor.isoWhiskerLeft
       (Scheme.Modules.pullback (pullback.fst (baseChangeSourceOver R X X).hom Y.hom))
       ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-        ((pullback (baseChangeSourceOver R X X).hom Y.hom)).presheaf
-        ((pullback (baseChangeSourceOver R X X).hom Y.hom)).ringCatSheaf.property
+        ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom)).presheaf
+        ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom)).ringCatSheaf.property
         ((baseChangeKernel R X X Y K).obj)))).symm
     (Stacks.SheafOfModules.pullbackTensorFunctor_exact
       (pullback.fst (baseChangeSourceOver R X X).hom Y.hom).toLRSHom.toShHom
@@ -226,14 +227,14 @@ theorem exactFunctor_diagonalIntegrand (X Y : Over (Spec (.of R)))
 acyclic for the direct image along `pr_{13}`. -/
 theorem rightAcyclic_pushforward_diagonalIntegrand (X Y : Over (Spec (.of R)))
     [QuasiCompact X.hom] [QuasiSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K)
     (M : (baseChangeSourceOver R X X).left.Modules) (hM : M.IsQuasicoherent) :
-    (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).rightAcyclic
-      ((diagonalIntegrand R X Y K).obj M) := by
-  refine (((Scheme.Modules.pushforward
-    (baseChangeTargetMap R X X Y)).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-      _).2 inferInstance).2 ?_
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y))
+      ((diagonalIntegrand R X Y K).obj M)) := by
+  refine (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.Modules.pushforward
+    (baseChangeTargetMap R X X Y))
+      _)).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩
   rw [← Stacks.DerivedIndexing.isZero_rightDerived_obj_iff]
@@ -278,7 +279,7 @@ a short exact sequence because its first two terms are `pr_{13}`-acyclic by
 [Stacks, Tag 0FZI]. -/
 theorem epi_pushforward_diagonalIntegrand_map (X Y : Over (Spec (.of R)))
     [QuasiCompact X.hom] [IsSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K) :
     Epi ((Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).map
       ((diagonalIntegrand R X Y K).map (diagonalUnitMap R X))) := by
@@ -291,7 +292,7 @@ theorem epi_pushforward_diagonalIntegrand_map (X Y : Over (Spec (.of R)))
     hGlim.preservesFiniteLimits _
   have hGzero : (diagonalIntegrand R X Y K).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
-  have hSES := ShortComplex.shortExact_mk_kernel_ι (diagonalUnitMap R X)
+  have hSES := CategoryTheory.ShortComplex.shortExact_mk_kernel_ι (diagonalUnitMap R X)
   have hmapped := @ShortComplex.ShortExact.map_of_exact _ _ _ _ _ _ _ hSES
     (diagonalIntegrand R X Y K) hGzero hGlim hGcolim
   have h1 := rightAcyclic_pushforward_diagonalIntegrand R X Y K hK
@@ -299,7 +300,7 @@ theorem epi_pushforward_diagonalIntegrand_map (X Y : Over (Spec (.of R)))
   have h2 := rightAcyclic_pushforward_diagonalIntegrand R X Y K hK
     (SheafOfModules.unit (baseChangeSourceOver R X X).left.ringCatSheaf)
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _)
-  exact (((Functor.rightAcyclic_and_shortExact_map_of_shortExact
+  exact (((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact
     (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)) _ hmapped).2.1 h1 h2).2).epi_g
 
 /-! ### Identification of the source: flat base change -/
@@ -309,7 +310,7 @@ of the structure sheaf along the first projection is the structure sheaf, and te
 the identity. -/
 def integralTransformUnitObjIso (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [IsSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     ((quasicoherentIntegralTransform R X Y K).obj
         ⟨SheafOfModules.unit X.left.ringCatSheaf,
           Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩).obj ≅
@@ -318,54 +319,54 @@ def integralTransformUnitObjIso (X Y : Over (Spec (.of R)))
       ⟨SheafOfModules.unit X.left.ringCatSheaf,
         Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩ ≪≫
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).mapIso
-      (Stacks.SheafOfModules.Invertible.tensorProductIso (pullback X.hom Y.hom).presheaf
-          (pullback X.hom Y.hom).ringCatSheaf.property (Iso.refl K.obj)
+      (Stacks.SheafOfModules.Invertible.tensorProductIso (Limits.pullback X.hom Y.hom).presheaf
+          (Limits.pullback X.hom Y.hom).ringCatSheaf.property (Iso.refl K.obj)
           (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)) ≪≫
         Stacks.SheafOfModules.Invertible.tensorProductRightUnitor
-          (pullback X.hom Y.hom).presheaf (pullback X.hom Y.hom).ringCatSheaf.property K.obj)
+          (Limits.pullback X.hom Y.hom).presheaf (Limits.pullback X.hom Y.hom).ringCatSheaf.property K.obj)
 
 /-- **`𝒪_X ⊠ F_K(𝒪_X)` is `pr_2^*pr_{2,*}K`.**  The first factor is the structure sheaf after
 inverse image, so the external tensor product is the inverse image of the second factor, which
 is `pr_{2,*}K` by `AlgebraicGeometry.integralTransformUnitObjIso`. -/
 def externalTensorUnitIso (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [IsSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     externalTensorProduct X.hom Y.hom (SheafOfModules.unit X.left.ringCatSheaf)
         ((quasicoherentIntegralTransform R X Y K).obj
           ⟨SheafOfModules.unit X.left.ringCatSheaf,
             Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X.left⟩).obj ≅
       (Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
         ((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj) :=
-  Stacks.SheafOfModules.Invertible.tensorProductIso (pullback X.hom Y.hom).presheaf
-      (pullback X.hom Y.hom).ringCatSheaf.property
+  Stacks.SheafOfModules.Invertible.tensorProductIso (Limits.pullback X.hom Y.hom).presheaf
+      (Limits.pullback X.hom Y.hom).ringCatSheaf.property
       (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom))
       ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).mapIso
         (integralTransformUnitObjIso R X Y K)) ≪≫
     ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-        ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property
-        ((SheafOfModules.unit (pullback X.hom Y.hom).ringCatSheaf)))).app
+        ((Limits.pullback X.hom Y.hom)).presheaf ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property
+        ((SheafOfModules.unit (Limits.pullback X.hom Y.hom).ringCatSheaf)))).app
       ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
         ((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj)) ≪≫
-    Stacks.SheafOfModules.Invertible.tensorProductRightUnitor (pullback X.hom Y.hom).presheaf
-      (pullback X.hom Y.hom).ringCatSheaf.property
+    Stacks.SheafOfModules.Invertible.tensorProductRightUnitor (Limits.pullback X.hom Y.hom).presheaf
+      (Limits.pullback X.hom Y.hom).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
         ((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj))
 
 /-- The integrand at the structure sheaf of `X ×_R X` is the kernel `pr_{23}^*K`. -/
 def diagonalIntegrandUnitIso (X Y : Over (Spec (.of R)))
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (diagonalIntegrand R X Y K).obj
         (SheafOfModules.unit (baseChangeSourceOver R X X).left.ringCatSheaf) ≅
       (baseChangeKernel R X X Y K).obj :=
   Stacks.SheafOfModules.Invertible.tensorProductIso
-      (pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf
-      (pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property
+      (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf
+      (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property
       (Iso.refl _)
       (Scheme.Modules.pullbackUnitIso
         (pullback.fst (baseChangeSourceOver R X X).hom Y.hom)) ≪≫
     Stacks.SheafOfModules.Invertible.tensorProductRightUnitor
-      (pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf
-      (pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property _
+      (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).presheaf
+      (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).ringCatSheaf.property _
 
 /-- **Flat base change, [Stacks, Tag 02KH] in degree zero**, for the cartesian square of
 `AlgebraicGeometry.isPullback_projections`:  the inverse image along `pr_2` of `pr_{2,*}K` is the
@@ -373,7 +374,7 @@ direct image along `pr_{13}` of `pr_{23}^*K`.  The flat morphism is the second p
 `X ×_R Y`, a base change of the flat structure morphism of `X`. -/
 def flatBaseChangeKernelIso (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [IsSeparated X.hom] [Flat X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (Scheme.Modules.pullback (pullback.snd X.hom Y.hom)).obj
         ((Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).obj K.obj) ≅
       (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).obj
@@ -393,7 +394,7 @@ def pullbackDiagonalUnitIso (X Y : Over (Spec (.of R))) [IsSeparated X.hom] :
         ((Scheme.Modules.pushforward (pullback.diagonal X.hom)).obj
           (SheafOfModules.unit X.left.ringCatSheaf)) ≅
       (Scheme.Modules.pushforward (diagonalTripleMap R X Y)).obj
-        (SheafOfModules.unit (pullback X.hom Y.hom).ringCatSheaf) :=
+        (SheafOfModules.unit (Limits.pullback X.hom Y.hom).ringCatSheaf) :=
   (baseChangeIsoOfFunctor
         (isPullback_sourceChangeMap R (baseChangeSourceOver R X X) X Y (diagonalOver R X))
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent X.left.ringCatSheaf))
@@ -406,32 +407,32 @@ def pullbackDiagonalUnitIso (X Y : Over (Spec (.of R))) [IsSeparated X.hom] :
 /-- The inverse image of `pr_{23}^*K` along `Δ × id_Y` is `K`:  `Δ × id_Y` followed by `pr_{23}`
 is the identity. -/
 def pullbackDiagonalKernelIso (X Y : Over (Spec (.of R)))
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (Scheme.Modules.pullback (diagonalTripleMap R X Y)).obj
         (baseChangeKernel R X X Y K).obj ≅ K.obj :=
   (Scheme.Modules.pullbackComp (diagonalTripleMap R X Y)
         (sourceChangeMap R X (baseChangeSourceOver R X X) Y
           (baseChangeSourceOverSnd R X X))).app K.obj ≪≫
     (Scheme.Modules.pullbackCongr (diagonalTripleMap_comp_kernelMap R X Y)).app K.obj ≪≫
-    (Scheme.Modules.pullbackId (pullback X.hom Y.hom)).app K.obj
+    (Scheme.Modules.pullbackId (Limits.pullback X.hom Y.hom)).app K.obj
 
 /-- The direct image along `pr_{13}` of a direct image along `Δ × id_Y` is the module itself:
 `Δ × id_Y` followed by `pr_{13}` is the identity. -/
 def pushforwardDiagonalTripleIso (X Y : Over (Spec (.of R)))
-    (M : (pullback X.hom Y.hom).Modules) :
+    (M : (Limits.pullback X.hom Y.hom).Modules) :
     (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).obj
         ((Scheme.Modules.pushforward (diagonalTripleMap R X Y)).obj M) ≅ M :=
   ((Scheme.Modules.pushforwardComp (diagonalTripleMap R X Y)
         (baseChangeTargetMap R X X Y)).app M).symm ≪≫
     (Scheme.Modules.pushforwardCongr (diagonalTripleMap_comp_targetMap R X Y)).app M ≪≫
-    (Scheme.Modules.pushforwardId (pullback X.hom Y.hom)).app M
+    (Scheme.Modules.pushforwardId (Limits.pullback X.hom Y.hom)).app M
 
 /-- **The direct image along `pr_{13}` of the integrand at `𝒪_Δ` is `K`.**  The integrand at
 `𝒪_Δ` is `(Δ × id_Y)_*𝒪_{X ×_R Y} ⊗ pr_{23}^*K`, which the projection formula
 ([Stacks, Tag 0B55]) rewrites as `(Δ × id_Y)_*(Δ × id_Y)^*pr_{23}^*K`;  both `Δ × id_Y`
 followed by `pr_{23}` and `Δ × id_Y` followed by `pr_{13}` are the identity. -/
 def pushforwardDiagonalIntegrandDiagonalIso (X Y : Over (Spec (.of R))) [IsSeparated X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).obj
         ((diagonalIntegrand R X Y K).obj
           ((Scheme.Modules.pushforward (pullback.diagonal X.hom)).obj
@@ -441,28 +442,28 @@ def pushforwardDiagonalIntegrandDiagonalIso (X Y : Over (Spec (.of R))) [IsSepar
     (baseChangeKernel R X X Y K).property
   (Scheme.Modules.pushforward (baseChangeTargetMap R X X Y)).mapIso
       (((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-          ((pullback (baseChangeSourceOver R X X).hom Y.hom)).presheaf
-          ((pullback (baseChangeSourceOver R X X).hom Y.hom)).ringCatSheaf.property
+          ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom)).presheaf
+          ((Limits.pullback (baseChangeSourceOver R X X).hom Y.hom)).ringCatSheaf.property
           ((baseChangeKernel R X X Y K).obj))).app
           ((Scheme.Modules.pullback (pullback.fst (baseChangeSourceOver R X X).hom Y.hom)).obj
             ((Scheme.Modules.pushforward (pullback.diagonal X.hom)).obj
               (SheafOfModules.unit X.left.ringCatSheaf))) ≪≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (pullback (baseChangeSourceOver R X X).hom Y.hom).sheaf).flip.obj
+            (Limits.pullback (baseChangeSourceOver R X X).hom Y.hom).sheaf).flip.obj
               (baseChangeKernel R X X Y K).obj).mapIso (pullbackDiagonalUnitIso R X Y) ≪≫
           Stacks.AlgebraicGeometry.ProjectionFormula.projectionFormulaIsoOfQuasicoherent
             (diagonalTripleMap R X Y)
-            (SheafOfModules.unit (pullback X.hom Y.hom).ringCatSheaf)
+            (SheafOfModules.unit (Limits.pullback X.hom Y.hom).ringCatSheaf)
             (baseChangeKernel R X X Y K).obj
             (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _) hKK ≪≫
           (Scheme.Modules.pushforward (diagonalTripleMap R X Y)).mapIso
             (((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-                ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property
-                ((SheafOfModules.unit (pullback X.hom Y.hom).ringCatSheaf)))).app
+                ((Limits.pullback X.hom Y.hom)).presheaf ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property
+                ((SheafOfModules.unit (Limits.pullback X.hom Y.hom).ringCatSheaf)))).app
                 ((Scheme.Modules.pullback (diagonalTripleMap R X Y)).obj
                   (baseChangeKernel R X X Y K).obj) ≪≫
               Stacks.SheafOfModules.Invertible.tensorProductRightUnitor
-                (pullback X.hom Y.hom).presheaf (pullback X.hom Y.hom).ringCatSheaf.property
+                (Limits.pullback X.hom Y.hom).presheaf (Limits.pullback X.hom Y.hom).ringCatSheaf.property
                 ((Scheme.Modules.pullback (diagonalTripleMap R X Y)).obj
                   (baseChangeKernel R X X Y K).obj) ≪≫
               pullbackDiagonalKernelIso R X Y K)) ≪≫
@@ -484,7 +485,7 @@ exhibits is the one asserted, once flat base change identifies its source with
 @[stacks 0FZJ "the surjection O_X ⊠ F(O_X) ⟶ K"]
 theorem exists_epi_externalTensorProduct_unit (X Y : Over (Spec (.of R)))
     [CompactSpace X.left] [IsSeparated X.hom] [Flat X.hom]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     (hK : integralTransformExactKernel R X Y K) :
     ∃ e : externalTensorProduct X.hom Y.hom (SheafOfModules.unit X.left.ringCatSheaf)
         ((quasicoherentIntegralTransform R X Y K).obj
@@ -505,3 +506,4 @@ theorem exists_epi_externalTensorProduct_unit (X Y : Over (Spec (.of R)))
 end AlgebraicGeometry
 
 end
+end Stacks

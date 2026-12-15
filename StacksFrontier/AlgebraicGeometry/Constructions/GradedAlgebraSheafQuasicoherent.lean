@@ -211,12 +211,12 @@ quasi-coherent by [Stacks, Tag 01CL], so
 This is what `StacksFrontier.AlgebraicGeometry.Constructions.VectorBundleOfModule` imports this file
 for: the vector bundle `𝐕(ℰ) = Spec_S(Sym(ℰ))` and its projection exist for every quasi-coherent
 `ℰ`, with no finiteness and no local freeness. -/
-instance isQuasicoherent_symmetricAlgebraSheaf (S : Scheme.{u})
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf (S : Scheme.{u})
     (E : SheafOfModules.{u} S.ringCatSheaf) [E.IsQuasicoherent] :
-    Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (symmetricAlgebraSheaf S E) :=
-  Stacks.RelativeSpec.isQuasicoherent_gradedAlgebraSheaf S (symmetricAlgebra S E)
-    (symmetricAlgebra_mul_comm S E) (fun n hn => isZero_symmetricAlgebra_piece S E n hn)
-    (isQuasicoherent_coprod_symmetricAlgebra S E)
+    Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf S E) :=
+  Stacks.RelativeSpec.isQuasicoherent_gradedAlgebraSheaf S (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm S E) (fun n hn => Stacks.AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece S E n hn)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_coprod_symmetricAlgebra S E)
 
 end AlgebraicGeometry.Scheme.Modules
 

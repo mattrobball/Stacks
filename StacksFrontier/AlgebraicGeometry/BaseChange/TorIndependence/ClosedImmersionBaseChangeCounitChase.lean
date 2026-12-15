@@ -59,9 +59,10 @@ The kernel cannot afford some of the conversions the natural statements would de
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
@@ -335,3 +336,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

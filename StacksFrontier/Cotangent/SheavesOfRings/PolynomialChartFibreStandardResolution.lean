@@ -39,28 +39,30 @@ Tag 08P8 formed by `C_{X/Λ} ⥤ X_Zar`, these are the inputs of Tag 08VB.
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry.Space.PolynomialChart (polyIndex polyEquiv specMap_injective specPreimage
+open _root_.Stacks.AlgebraicGeometry.Space.PolynomialChart (polyIndex polyEquiv specMap_injective specPreimage
   specMap_specPreimage toSpecΓ_specMap_injective commRingCat_apply_congr commAlgCat_apply_congr
   ofAlgHom)
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The fibred category situation of Tag 08P8 formed by the polynomial charts of `X`: the small
 Zariski ringed site `(X_Zar, 𝒪_X)` and the fibred forgetful functor `C_{X/Λ} ⥤ X_Zar`. -/
 def fibredCategorySituation :
     Stacks.Sites.FibredCategory.FibredCategorySituation.{u, u, u + 1, u, u} where
-  base := X.zariskiRingedSite
+  base := (Scheme.zariskiRingedSite X)
   C := PolynomialChart Λ X structureMap
   p := openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)
   isFibered := openFunctor_isFibered Λ X structureMap
@@ -111,13 +113,13 @@ def siteChartFunctor :
   map := siteChartHom Λ X structureMap U
   map_id a := by
     ext
-    change Spec.map _ = 𝟙 _
-    rw [← Spec.map_id]
+    change AlgebraicGeometry.Spec.map _ = 𝟙 _
+    rw [← AlgebraicGeometry.Spec.map_id]
     rfl
   map_comp f g := by
     ext
-    change Spec.map _ = Spec.map _ ≫ Spec.map _
-    rw [← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp]
     rfl
 
 /-- The charts of `siteChartFunctor` lie over `U`. -/
@@ -135,15 +137,15 @@ def specFunctor : CommAlgCat.polynomialSite Λ ((openAlgebra Λ X structureMap).
 the augmentation induces through the `Γ`–`Spec` adjunction. -/
 theorem siteChart_toAffine
     (a : CommAlgCat.polynomialSite Λ ((openAlgebra Λ X structureMap).obj (op U))) :
-    (siteChart Λ X structureMap U a).toAffine = (U : Scheme.{u}).toSpecΓ ≫
-      Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) := rfl
+    (siteChart Λ X structureMap U a).toAffine = (U : AlgebraicGeometry.Scheme.{u}).toSpecΓ ≫
+      AlgebraicGeometry.Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) := rfl
 
 /-- The structural arrow of the chart attached to an object of `C_{𝒪_X(U)/Λ}` is the spectrum of
 the structure map of its algebra. -/
 theorem siteChart_toBase
     (a : CommAlgCat.polynomialSite Λ ((openAlgebra Λ X structureMap).obj (op U))) :
     (siteChart Λ X structureMap U a).toBase =
-      Spec.map (CommRingCat.ofHom (algebraMap Λ a.unop.obj.left)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ a.unop.obj.left)) :=
   ofAugmentation_toBase _ _
 
 /-- A morphism of the site `C_{𝒪_X(U)/Λ}` is determined by the morphism of charts it induces. -/
@@ -166,35 +168,35 @@ instance specFunctor_full : (specFunctor Λ X structureMap U).Full where
       ⟨φ.val, φ.property, rfl⟩
     obtain ⟨g, hgspec⟩ : ∃ g : (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj b.unop.obj.left ⟶
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj a.unop.obj.left,
-        Spec.map g = ψ.affine :=
+        AlgebraicGeometry.Spec.map g = ψ.affine :=
       ⟨specPreimage ψ.affine, specMap_specPreimage ψ.affine⟩
     have hbc := ψ.base_comm
     rw [siteChart_toBase, siteChart_toBase] at hbc
     have hbase : CommRingCat.ofHom (algebraMap Λ b.unop.obj.left) ≫ g =
         CommRingCat.ofHom (algebraMap Λ a.unop.obj.left) := by
       refine specMap_injective ?_
-      rw [Spec.map_comp, hgspec]
+      rw [AlgebraicGeometry.Spec.map_comp, hgspec]
       exact hbc
     have hmc : (siteChart Λ X structureMap U a).toAffine ≫ ψ.affine =
         (siteChart Λ X structureMap U b).toAffine := by
       refine ψ.map_comm.trans ?_
-      have h : X.homOfLE ψ.open_le = 𝟙 (U : Scheme.{u}) := Scheme.homOfLE_rfl X U
+      have h : X.homOfLE ψ.open_le = 𝟙 (U : AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.Scheme.homOfLE_rfl X U
       rw [h]
       exact Category.id_comp _
     have haug : g ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom =
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map b.unop.obj.hom := by
-      have e1 : Spec.map (g ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) =
-          Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) ≫ ψ.affine :=
-        (Spec.map_comp _ _).trans (by rw [hgspec]; rfl)
-      exact toSpecΓ_specMap_injective (V := (U : Scheme.{u}))
-        ((congrArg (fun t => (U : Scheme.{u}).toSpecΓ ≫ t) e1).trans
+      have e1 : AlgebraicGeometry.Spec.map (g ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) =
+          AlgebraicGeometry.Spec.map ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map a.unop.obj.hom) ≫ ψ.affine :=
+        (AlgebraicGeometry.Spec.map_comp _ _).trans (by rw [hgspec]; rfl)
+      exact toSpecΓ_specMap_injective (V := (U : AlgebraicGeometry.Scheme.{u}))
+        ((congrArg (fun t => (U : AlgebraicGeometry.Scheme.{u}).toSpecΓ ≫ t) e1).trans
           ((Category.assoc _ _ _).symm.trans hmc))
     refine ⟨(ObjectProperty.homMk (Over.homMk (ofAlgHom Λ
       ({ __ := g.hom, commutes' := fun r => commRingCat_apply_congr hbase r } :
         (b.unop.obj.left : Type u) →ₐ[Λ] (a.unop.obj.left : Type u))) ?_)).op, ?_⟩
     · exact CommAlgCat.hom_ext (AlgHom.ext fun x => commRingCat_apply_congr haug x)
     · refine Functor.Fiber.hom_ext (Hom.ext ?_)
-      change Spec.map _ = ψ.affine
+      change AlgebraicGeometry.Spec.map _ = ψ.affine
       rw [← hgspec]
       rfl
 
@@ -210,14 +212,14 @@ theorem isHomLift_id_of_openPart {P Q : PolynomialChart Λ X structureMap} (hP :
 
 variable {Λ X structureMap} in
 /-- The affine space of a polynomial chart is an affine scheme. -/
-instance isAffine_affineSpace (P : PolynomialChart Λ X structureMap) : IsAffine P.affineSpace :=
-  IsAffine.of_isIso P.affineEquiv.hom
+instance isAffine_affineSpace (P : PolynomialChart Λ X structureMap) : AlgebraicGeometry.IsAffine P.affineSpace :=
+  AlgebraicGeometry.IsAffine.of_isIso P.affineEquiv.hom
 
 /-- The ring of global functions on the affine space of a polynomial chart is a `Λ`-algebra
 through the structural arrow of the chart. -/
 instance chartAlgebraStructure (P : PolynomialChart Λ X structureMap) :
     Algebra Λ (Γ(P.affineSpace, ⊤) : Type u) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop).hom.toAlgebra
 
 /-- The `Λ`-algebra of global functions on the affine space of a polynomial chart. -/
 def chartAlgebra (P : PolynomialChart Λ X structureMap) : CommAlgCat.{u} Λ :=
@@ -230,18 +232,18 @@ def chartAugmentation (P : PolynomialChart Λ X structureMap) :
   ofAlgHom Λ
     { __ := P.toAffine.appTop.hom
       commutes' := fun r => by
-        have h : (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ (P.toAffine ≫ P.toBase).appTop =
+        have h : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ (P.toAffine ≫ P.toBase).appTop =
             baseRingHom Λ X structureMap ≫ P.openPart.ι.appTop := by
           rw [show P.toAffine ≫ P.toBase = P.openPart.ι ≫ structureMap from P.comm,
-            baseRingHom, Scheme.Hom.comp_appTop, Category.assoc]
+            baseRingHom, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
         exact commRingCat_apply_congr h r }
 
 /-- The presentation, through the affine space of a chart, of its ring of functions as a
 polynomial algebra. -/
 def chartAlgebraIso (P : PolynomialChart Λ X structureMap) :
     CommRingCat.of (MvPolynomial P.variableIndex Λ) ≅ Γ(P.affineSpace, ⊤) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).symm ≪≫
-    Scheme.Γ.mapIso P.affineEquiv.op
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).symm ≪≫
+    AlgebraicGeometry.Scheme.Γ.mapIso P.affineEquiv.op
 
 /-- The presentation of the ring of functions on the affine space of a chart is a map of
 `Λ`-algebras. -/
@@ -250,11 +252,11 @@ theorem chartAlgebraIso_hom_comp (P : PolynomialChart Λ X structureMap) :
         (chartAlgebraIso Λ X structureMap P).hom =
       CommRingCat.ofHom (algebraMap Λ (chartAlgebra Λ X structureMap P : Type u)) := by
   change CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial P.variableIndex Λ) ≫
-      (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial P.variableIndex Λ))).inv ≫
         P.affineEquiv.hom.appTop =
-    (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop
-  rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-    ← Scheme.Hom.comp_appTop]
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The ring of functions on the affine space of a polynomial chart is a polynomial
@@ -278,15 +280,15 @@ def chartSpecHom (P : PolynomialChart Λ X structureMap) :
   open_le := le_rfl
   affine := P.affineSpace.isoSpec.inv
   map_comm := by
-    change ((P.openPart : Scheme.{u}).toSpecΓ ≫ Spec.map P.toAffine.appTop) ≫
+    change ((P.openPart : AlgebraicGeometry.Scheme.{u}).toSpecΓ ≫ AlgebraicGeometry.Spec.map P.toAffine.appTop) ≫
         P.affineSpace.isoSpec.inv = X.homOfLE (le_refl P.openPart) ≫ P.toAffine
-    rw [Scheme.homOfLE_rfl, Category.id_comp, ← Scheme.toSpecΓ_naturality, Category.assoc,
-      Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+    rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+      AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
   base_comm := by
     rw [siteChart_toBase]
     change P.affineSpace.isoSpec.inv ≫ P.toBase =
-      Spec.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop)
-    rw [Iso.inv_comp_eq, Scheme.isoSpec_hom]
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop)
+    rw [Iso.inv_comp_eq, AlgebraicGeometry.Scheme.isoSpec_hom]
     exact (AlgebraicGeometry.Space.PolynomialChart.toSpecΓ_specMap_appTop P.toBase).symm
 
 /-- The comparison from a polynomial chart to the chart attached to its augmentation, inverse to
@@ -298,13 +300,13 @@ def chartSpecInv (P : PolynomialChart Λ X structureMap) :
   map_comm := by
     change P.toAffine ≫ P.affineSpace.isoSpec.hom =
       X.homOfLE (le_refl P.openPart) ≫
-        (P.openPart : Scheme.{u}).toSpecΓ ≫ Spec.map P.toAffine.appTop
-    rw [Scheme.homOfLE_rfl, Category.id_comp, Scheme.isoSpec_hom, Scheme.toSpecΓ_naturality]
+        (P.openPart : AlgebraicGeometry.Scheme.{u}).toSpecΓ ≫ AlgebraicGeometry.Spec.map P.toAffine.appTop
+    rw [AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp, AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
   base_comm := by
     rw [siteChart_toBase]
     change P.affineSpace.isoSpec.hom ≫
-      Spec.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop) = P.toBase
-    rw [Scheme.isoSpec_hom]
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ P.toBase.appTop) = P.toBase
+    rw [AlgebraicGeometry.Scheme.isoSpec_hom]
     exact AlgebraicGeometry.Space.PolynomialChart.toSpecΓ_specMap_appTop P.toBase
 
 /-- Every object of the fibre over `U` is isomorphic to the chart attached to its own
@@ -388,20 +390,20 @@ def standardResolutionFibreChartIso :
         hom_inv_id := by
           apply Functor.Fiber.hom_ext
           apply Hom.ext
-          change Spec.map _ ≫ Spec.map _ = 𝟙 _
-          rw [← Spec.map_comp, ← Spec.map_id]
+          change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = 𝟙 _
+          rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
           rfl
         inv_hom_id := by
           apply Functor.Fiber.hom_ext
           apply Hom.ext
-          change Spec.map _ ≫ Spec.map _ = 𝟙 _
-          rw [← Spec.map_comp, ← Spec.map_id]
+          change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = 𝟙 _
+          rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
           rfl })
     (fun {n m} g => by
       apply Functor.Fiber.hom_ext
       apply Hom.ext
-      change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
-      rw [← Spec.map_comp, ← Spec.map_comp]
+      change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+      rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
       rfl)
 
 /-- **The condition of Tag 08Q9 on `𝐀_{•,U}`.** For every open `U` of `X` and every object `W`
@@ -413,7 +415,7 @@ theorem exists_homotopyEquivalences_standardResolutionFibreChartMor
     (W : (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).Fiber U) :
     ∃ f : (standardResolutionFibreChart Λ X structureMap U).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f := by
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f := by
   let E := fibreEquivalence Λ X structureMap U
   obtain ⟨f, hf⟩ := CommAlgCat.exists_homotopyEquivalences_standardResolutionMor Λ
     ((openAlgebra Λ X structureMap).obj (op U)) (E.functor.obj W)
@@ -427,7 +429,7 @@ theorem exists_homotopyEquivalences_standardResolutionFibreChartMor
     NatIso.ofComponents (fun _ => Equiv.toIso E.fullyFaithfulFunctor.homEquiv)
       (by intro _ _ _; ext x; simp)
   exact ⟨(α ≪≫ (Functor.isoWhiskerRight (NatIso.op γ) (yoneda.obj (E.functor.obj W))).symm).hom ≫
-    f, SimplicialObject.homotopyEquivalences_iso_comp _ hf⟩
+    f, CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp _ hf⟩
 
 /-- **The condition of Tag 08Q9 on `U ↦ 𝐀_{•,U}`**, in the spelling of the fibred category
 situation: `exists_homotopyEquivalences_standardResolutionFibreChartMor` read through
@@ -439,7 +441,7 @@ theorem exists_homotopyEquivalences_standardResolutionChart
           (standardResolutionChart_comp_whiskeringRight Λ X structureMap) U)).op ⋙
           yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f :=
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f :=
   exists_homotopyEquivalences_standardResolutionFibreChartMor Λ X structureMap U W
 
 end AlgebraicGeometry.PolynomialChart
@@ -447,3 +449,4 @@ end AlgebraicGeometry.PolynomialChart
 end
 
 end
+end Stacks

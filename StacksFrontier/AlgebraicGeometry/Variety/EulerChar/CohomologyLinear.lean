@@ -37,16 +37,18 @@ scalars to `k` along the same ring map turns that into linearity over `k`.
 * [Stacks Project, Tag 0BEF](https://stacks.math.columbia.edu/tag/0BEF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped ModuleCat.Algebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The `k`-linear structure on the category of modules on a scheme over `k`: a scalar acts on a
 morphism through multiplication by its image in the functions on each open. -/
@@ -72,7 +74,7 @@ theorem cohomologyOverFieldMap_smul (c : k) {F G : X.Modules} (φ : F ⟶ G) (n 
   set g := ((Stacks.Cohomology.AffineBase.moduleGlobalSections (Over.mk f).left).rightDerived
     n).map φ
   change (algebraMap k Γ((Over.mk f).left, ⊤) c) • (g.hom x) =
-    (((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) • (g.hom x)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom c) • (g.hom x)
   congr 1
 
 /-- A global section of a sheaf on a scheme is determined by its value on the whole space, and
@@ -127,8 +129,8 @@ def unitHomLinearEquivCohomologyZero (M : X.Modules) :
             ((g.val.app (op ⊤)).hom (1 : X.ringCatSheaf.obj.obj (op ⊤)))
         have hr : (show X.ringCatSheaf.obj.obj (op ⊤) from
             AlgebraicGeometry.baseRingToSections k (Over.mk f) (op ⊤) c) =
-            ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c := by
-          change ((forget₂ CommRingCat RingCat).map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c := by
+          change ((forget₂ CommRingCat RingCat).map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) ≫
             X.ringCatSheaf.obj.map (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)).op).hom c = _
           rw [show (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ from rfl, op_id,
             CategoryTheory.Functor.map_id]
@@ -142,3 +144,4 @@ def unitHomLinearEquivCohomologyZero (M : X.Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

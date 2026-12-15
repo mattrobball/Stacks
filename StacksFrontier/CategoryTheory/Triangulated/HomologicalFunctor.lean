@@ -70,6 +70,7 @@ The relevant notions are already present in Mathlib:
   Definition 4.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -115,3 +116,4 @@ theorem main_statement_comp_homological_exact
   intro T hT
   rw [ShortComplex.map_comp]
   exact (Functor.IsHomological.exact (F := H) T hT).map G
+end Stacks

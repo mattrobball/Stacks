@@ -59,7 +59,7 @@ variable {T Z Z' : Scheme.{u}} (c : Z ⟶ T) (c' : Z' ⟶ T) (k : Z' ⟶ Z) (hk 
 /-- **Étale cohomology of the inverse image along `c : Z ⟶ T`**, `F ↦ H^n(Z, c⁻¹F)`, as a
 δ-functor in the abelian sheaf `F` on `T`. -/
 abbrev etaleCohomologyPullbackDeltaFunctor :
-    DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
+    CategoryTheory.DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
   ModuleSheafCohomology.extDeltaFunctor (smallEtalePullbackAb c)
     (AlgebraicGeometry.smallEtaleConstantSheafInt Z)
 
@@ -182,14 +182,14 @@ variable {X Y S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S) (h : Y ⟶ X) (e : Y
 
 /-- The stalks of the higher direct images along `g` at `x ≫ f`, as a δ-functor. -/
 abbrev higherDirectImageStalkAtDeltaFunctor :
-    DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
+    CategoryTheory.DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
   (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (smallEtalePushforwardAb g)).postcomp (smallEtaleStalkAb (x ≫ f))
 
 /-- The stalks at `x` of the higher direct images along `h` of the inverse images along `e`, as a
 δ-functor in the sheaf on `T`. -/
 abbrev higherDirectImagePullbackStalkDeltaFunctor :
-    DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
+    CategoryTheory.DeltaFunctor (Sheaf (smallEtaleTopology T) Ab.{u + 1}) Ab.{u + 1} :=
   ((Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (smallEtalePushforwardAb h)).postcomp (smallEtaleStalkAb x)).precomp (smallEtalePullbackAb e)
 
@@ -265,7 +265,7 @@ theorem stalk_higherBaseChangeMapAb_comp_deltaFunctor_δ
       ((smallEtaleStalkPullbackAbIso f x).inv.app
           (((smallEtalePushforwardAb g).rightDerived (n + 1)).obj S.X₁) ≫
         (smallEtaleStalkAb x).map ((higherBaseChangeMapAb f g h e w (n + 1)).app S.X₁)) := by
-  simp only [DeltaFunctor.precomp_δ, DeltaFunctor.postcomp_δ]
+  simp only [CategoryTheory.DeltaFunctor.precomp_δ, CategoryTheory.DeltaFunctor.postcomp_δ]
   exact stalk_higherBaseChangeMapAb_comp_δ f g h e w x hS n
 
 /-- **The stalk at `x` of the base change map, as a morphism of δ-functors**: the components are

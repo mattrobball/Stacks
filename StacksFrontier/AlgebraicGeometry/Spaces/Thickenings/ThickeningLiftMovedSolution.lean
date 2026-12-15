@@ -99,16 +99,18 @@ lives elsewhere, so no single declaration here carries the tag.
   morphism from its comorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W Bas Bas₀ : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (W₀ : ClosedSubspaces B S hS W.obj) (hZ : IsFirstOrderThickening B S hS X Z.val)
   (c : X ⟶ W)
@@ -263,7 +265,7 @@ discharged: `hred` by
 theorem exists_hom_of_movedThickeningLift :
     ∃ ε : X.obj ⟶ W.obj, ε ≫ qb.hom = p.hom ∧ Z.val.ι ≫ ε = Z.val.ι ≫ c.hom ∧
       ∀ (V : SmallEtale B S hS W.obj)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
         (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
         (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
           (SmallEtale.toOver B S hS W.obj).obj V),
@@ -313,7 +315,7 @@ the transport to the site of `W₀` is injective
 theorem restrictedSharpThroughThickening_eq_movedThickeningLift_g (ε : X ⟶ W)
     (hres : subspaceInclusion B S hS X Z ≫ ε = e₀ ≫ subspaceInclusion B S hS W W₀)
     (hchart : ∀ (Q : SmallEtale B S hS W.obj)
-        (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS W.obj).obj Q)))
         (j : StructuredArrow (op (chartBaseChange B S hS c Q))
           (comparisonFunctor B S hS X).op)
@@ -346,3 +348,4 @@ end Identify
 end AlgebraicGeometry.Space
 
 end
+end Stacks

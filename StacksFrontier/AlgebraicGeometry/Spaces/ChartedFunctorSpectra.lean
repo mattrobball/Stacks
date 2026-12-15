@@ -30,22 +30,24 @@ functor over `A'` lying over it is an extension of the given section to `T'`.
   from lifts of sections of the functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal Limits Stacks.ChartedFunctor
+open _root_.CategoryTheory Opposite _root_.Cardinal Limits Stacks.ChartedFunctor
 
 universe u
 
 namespace AlgebraicGeometry.Space.OverAffine
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- The global sections of `T'`, as a bounded algebra over themselves. -/
 noncomputable abbrev baseAlg : BoundedAlg (sectionsRing T') B.cutoff :=
   BoundedAlg.of (sectionsRing T') (by
-    have h : ((BigFppfOver.toScheme B S hS).obj T').size < B.cutoff := T'.left.property
+    have h : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T')) < B.cutoff := T'.left.property
     rw [Scheme.size_of_isAffine] at h
     exact lt_of_le_of_lt (le_max_right _ _) h)
 
@@ -55,7 +57,7 @@ instance isIso_specOverToBase_baseAlg : IsIso (specOverToBase T' (baseAlg T')) :
     rw [toScheme_map_specOverToBase, specToBase]
     have h : IsIso (CommRingCat.ofHom (algebraMap (sectionsRing T') (baseAlg T').obj)) :=
       (ConcreteCategory.isIso_iff_bijective _).2 Function.bijective_id
-    exact @IsIso.comp_isIso _ _ _ _ _ _ _ (@instIsIsoSchemeMapOfCommRingCat _ _ _ h) inferInstance
+    exact @IsIso.comp_isIso _ _ _ _ _ _ _ (@AlgebraicGeometry.instIsIsoSchemeMapOfCommRingCat _ _ _ h) inferInstance
   exact isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
 
 
@@ -63,12 +65,12 @@ instance isIso_specOverToBase_baseAlg : IsIso (specOverToBase T' (baseAlg T')) :
 
 section AffineOver
 
-variable {T'} (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {T'} (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (v : V ⟶ T')
 
 /-- The global sections of an affine object of the site have cardinality below the cutoff. -/
 lemma mk_sections_lt : #Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) < B.cutoff := by
-  have h : ((BigFppfOver.toScheme B S hS).obj V).size < B.cutoff := V.left.property
+  have h : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) < B.cutoff := V.left.property
   rw [Scheme.size_of_isAffine] at h
   exact lt_of_le_of_lt (le_max_right _ _) h
 
@@ -91,7 +93,7 @@ instance isIso_specAlgOfHom : IsIso (specAlgOfHom V v) := by
   have h : IsIso (chartRingHom (P := algOf V v) V v (𝟙 _)) :=
     (ConcreteCategory.isIso_iff_bijective _).2 Function.bijective_id
   have : IsIso ((BigFppfOver.toScheme B S hS).map (specAlgOfHom V v)) :=
-    @IsIso.comp_isIso _ _ _ _ _ _ _ (@instIsIsoSchemeMapOfCommRingCat _ _ _ h) inferInstance
+    @IsIso.comp_isIso _ _ _ _ _ _ _ (@AlgebraicGeometry.instIsIsoSchemeMapOfCommRingCat _ _ _ h) inferInstance
   exact isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
 
 end AffineOver
@@ -100,17 +102,17 @@ end AffineOver
 lemma exists_specOverMap_eq {P Q : BoundedAlg (sectionsRing T') B.cutoff}
     (z : specOver T' P ⟶ specOver T' Q) (hz : z ≫ specOverToBase T' Q = specOverToBase T' P) :
     ∃ m : Q ⟶ P, specOverMap T' m = z := by
-  let zS : Spec (CommRingCat.of P.obj) ⟶ Spec (CommRingCat.of Q.obj) :=
+  let zS : AlgebraicGeometry.Spec (CommRingCat.of P.obj) ⟶ AlgebraicGeometry.Spec (CommRingCat.of Q.obj) :=
     (BigFppfOver.toScheme B S hS).map z
   have hzS : zS ≫ specToBase T' Q = specToBase T' P :=
     ((BigFppfOver.toScheme B S hS).map_comp z _).symm.trans
       (congrArg (BigFppfOver.toScheme B S hS).map hz)
-  let φ : CommRingCat.of Q.obj ⟶ CommRingCat.of P.obj := Spec.preimage zS
-  have hφ : Spec.map φ = zS := Spec.map_preimage zS
+  let φ : CommRingCat.of Q.obj ⟶ CommRingCat.of P.obj := AlgebraicGeometry.Spec.preimage zS
+  have hφ : AlgebraicGeometry.Spec.map φ = zS := AlgebraicGeometry.Spec.map_preimage zS
   have hcomm : CommRingCat.ofHom (algebraMap (sectionsRing T') Q.obj) ≫ φ =
       CommRingCat.ofHom (algebraMap (sectionsRing T') P.obj) := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hφ]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hφ]
     simpa only [specToBase, ← Category.assoc, cancel_mono] using hzS
   let m : Q.obj →ₐ[sectionsRing T'] P.obj :=
     { toRingHom := φ.hom
@@ -120,7 +122,7 @@ lemma exists_specOverMap_eq {P Q : BoundedAlg (sectionsRing T') B.cutoff}
 /-- The cutoff of a big fppf site is uncountable. -/
 instance fact_aleph0_lt_cutoff : Fact (ℵ₀ < B.cutoff) := ⟨B.aleph0_lt_cutoff⟩
 
-variable {T'} {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable {T'} {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (i : T ⟶ T')
 
 /-- The ideal of `Γ(T')` cutting out `T`. -/
@@ -129,18 +131,18 @@ noncomputable abbrev thickeningIdeal : Ideal (baseAlg T').obj :=
 
 variable [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i)]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- A closed immersion of affine objects is surjective on global sections. -/
 lemma surjective_appTop_of_isClosedImmersion :
     Function.Surjective ((BigFppfOver.toScheme B S hS).map i).appTop.hom :=
-  Scheme.Hom.app_surjective _ ⊤ (isAffineOpen_top _)
+  AlgebraicGeometry.Scheme.Hom.app_surjective _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
 
 /-- `Γ(T) ≅ Γ(T') ⧸ I` for the closed immersion `T ⟶ T'` of affines. -/
 noncomputable def sectionsEquivQuot :
     Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) ≃+* (quot (baseAlg T') (thickeningIdeal i)).obj :=
   (RingHom.quotientKerEquivOfSurjective (surjective_appTop_of_isClosedImmersion i)).symm
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The restriction `Γ(T') ⟶ Γ(T)` followed by `Γ(T) ≅ Γ(T') ⧸ I` is the quotient map
 `Γ(T') ⟶ Γ(T') ⧸ I`. -/
 lemma appTop_comp_sectionsEquivQuot :
@@ -155,9 +157,9 @@ lemma appTop_comp_sectionsEquivQuot :
 
 /-- The scheme isomorphism `Spec(Γ(T') ⧸ I) ≅ T`. -/
 noncomputable def specQuotToSchemeHom :
-    Spec (CommRingCat.of (quot (baseAlg T') (thickeningIdeal i)).obj) ⟶
+    AlgebraicGeometry.Spec (CommRingCat.of (quot (baseAlg T') (thickeningIdeal i)).obj) ⟶
       (BigFppfOver.toScheme B S hS).obj T :=
-  Spec.map (CommRingCat.ofHom (sectionsEquivQuot i).toRingHom) ≫
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sectionsEquivQuot i).toRingHom) ≫
     ((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv
 
 /-- The isomorphism `Spec(Γ(T') ⧸ I) ≅ T` followed by `T ⟶ T'` is the structure morphism
@@ -165,8 +167,8 @@ noncomputable def specQuotToSchemeHom :
 lemma specQuotToSchemeHom_comp :
     specQuotToSchemeHom i ≫ (BigFppfOver.toScheme B S hS).map i =
       specToBase T' (quot (baseAlg T') (thickeningIdeal i)) := by
-  rw [specQuotToSchemeHom, Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Category.assoc,
-    ← Spec.map_comp, appTop_comp_sectionsEquivQuot]
+  rw [specQuotToSchemeHom, Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp, appTop_comp_sectionsEquivQuot]
   rfl
 
 /-- The isomorphism `Spec(Γ(T') ⧸ I) ≅ T` as a morphism of the site. -/
@@ -194,7 +196,7 @@ instance isIso_specQuotToObj : IsIso (specQuotToObj i) := by
     rw [specQuotToSchemeHom]
     have h : IsIso (CommRingCat.ofHom (sectionsEquivQuot i).toRingHom) :=
       (ConcreteCategory.isIso_iff_bijective _).2 (sectionsEquivQuot i).bijective
-    exact @IsIso.comp_isIso _ _ _ _ _ _ _ (@instIsIsoSchemeMapOfCommRingCat _ _ _ h)
+    exact @IsIso.comp_isIso _ _ _ _ _ _ _ (@AlgebraicGeometry.instIsIsoSchemeMapOfCommRingCat _ _ _ h)
       inferInstance
   exact isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
 
@@ -234,3 +236,4 @@ theorem exists_extension_of_chartedFunctor (X : (BigFppfOver B S hS)ᵒᵖ ⥤ T
 end AlgebraicGeometry.Space.OverAffine
 
 end
+end Stacks

@@ -54,15 +54,17 @@ direct-image map is the identification `\underline{Spec}_X(f_* 𝒪_Y)_* 𝒪 �
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hfqc : IsQuasiCompact B S hS f.hom)
   (hfqs : IsQuasiSeparated B S hS f.hom)
 
@@ -118,3 +120,4 @@ instance isIso_pushforwardRingMap_toDirectImageSpec :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

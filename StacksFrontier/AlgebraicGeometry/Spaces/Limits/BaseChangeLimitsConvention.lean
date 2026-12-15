@@ -51,7 +51,8 @@ agree, and for a base change the slices are the same and the diagrams are isomor
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -86,10 +87,11 @@ theorem overOpSubtypeGeEquivalence_functor {I : Type u} [Preorder I] (a : I)
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section LimitInSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {J K : Type u} [Category.{u} J] [Category.{u} K]
 
 /-- The convention for one diagram of the site passes to its precomposition with an initial
@@ -111,7 +113,7 @@ end LimitInSite
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -242,8 +244,9 @@ theorem SiteContainsBaseChangeLimits.comp_subtypeGe {I : Type u} [Preorder I]
     SiteContainsBaseChangeLimits B S hS
       ((Subtype.val_monotone fun i => a ≤ i).functor.op ⋙ Dsys) := by
   intro j Z g W hW
-  exact h.limitInSite_of_equivalence (g' := g) (overOpSubtypeGeEquivalence a j) (Iso.refl _) W hW
+  exact h.limitInSite_of_equivalence (g' := g) (CategoryTheory.overOpSubtypeGeEquivalence a j) (Iso.refl _) W hW
 
 end Space
 
 end AlgebraicGeometry
+end Stacks

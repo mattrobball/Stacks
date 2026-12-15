@@ -107,18 +107,18 @@ recognised as the chart description of the inverse image along the chart compari
 two spellings are the same term. -/
 public theorem pullbackIsoOfRestrictIso_comp_twistMap (t : Situation.{u}) (n : ℤ)
     {W W' : t.base.affineOpens} (h : W ≤ W') :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (twistSheafChartIso t n W')
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (twistSheafChartIso t n W')
           (projInclusionMap t W.val W'.val h W.property W'.property)
           (relativeProjChart_transition t h).symm).hom
         ≫ twistMap (gradedSectionRestriction t W.val W'.val h)
             (irrelevant_le_map_gradedSectionRestriction t W.val W'.val h W.property W'.property) n
       = (((Scheme.Modules.restrictFunctorIsoPullback (relativeProjChart t W)).app
             (twistSheaf t n)).symm ≪≫ twistSheafChartIso t n W).hom :=
-  ((eq_whisker (Scheme.Modules.pullbackIsoOfRestrictIso_hom (relativeProjChart t W')
+  ((eq_whisker (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_hom (relativeProjChart t W')
         (twistSheafChartIso t n W') (projInclusionMap t W.val W'.val h W.property W'.property)
         (relativeProjChart_transition t h).symm) _).trans
       (((Category.assoc _ _ _).trans (whisker_eq _ (Category.assoc _ _ _))).trans
-        (eq_whisker (Scheme.Modules.pullbackCongr_symm_hom_app
+        (eq_whisker (AlgebraicGeometry.Scheme.Modules.pullbackCongr_symm_hom_app
           (relativeProjChart_transition t h) (twistSheaf t n)) _))).trans
     (pullbackCongr_inv_comp_twistMap t n h)
 
@@ -126,7 +126,7 @@ public theorem pullbackIsoOfRestrictIso_comp_twistMap (t : Situation.{u}) (n : �
 which is the one the base-change chart members are written with. -/
 public theorem pullbackIsoOfRestrictIso_comp_twistMap_projMap (t : Situation.{u}) (n : ℤ)
     {W W' : t.base.affineOpens} (h : W ≤ W') :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (twistSheafChartIso t n W')
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (twistSheafChartIso t n W')
           (AlgebraicGeometry.Proj.map (gradedSectionRestriction t W.val W'.val h)
             (irrelevant_le_map_gradedSectionRestriction t W.val W'.val h W.property W'.property))
           (projMap_comp_relativeProjChart h).symm).hom
@@ -147,7 +147,7 @@ public theorem twistSheafPullbackChartIso_eq {T : Scheme.{u}} (W : s.base.affine
     (b : T ⟶ AlgebraicGeometry.Proj (s.sectionRingGrading W.val)) {hm : T ⟶ relativeProj s}
     (hfac : hm = b ≫ relativeProjChart s W) :
     twistSheafPullbackChartIso s n W b hfac
-      = Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+      = AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
           (twistSheafChartIso s n W) b hfac :=
   rfl
 
@@ -176,11 +176,11 @@ public theorem twistChartBaseChangeHom_comp_eq_of_target_le
     {hm : AlgebraicGeometry.Proj (s'.sectionRingGrading W'.val) ⟶ relativeProj s}
     (hfac₁ : hm = baseChangeChart g Φ hΦ W₁ W' h₁ ≫ relativeProjChart s W₁)
     (hfac₂ : hm = baseChangeChart g Φ hΦ W₂ W' h₂ ≫ relativeProjChart s W₂) :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
           (twistSheafChartIso s n W₂) (baseChangeChart g Φ hΦ W₂ W' h₂) hfac₂).hom
         ≫ twistMap (gradedBaseChange g Φ W₂.val W'.val h₂)
             (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ) n
-      = (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
             (twistSheafChartIso s n W₁) (baseChangeChart g Φ hΦ W₁ W' h₁) hfac₁).hom
         ≫ twistMap (gradedBaseChange g Φ W₁.val W'.val h₁)
             (irrelevant_le_gradedBaseChange g Φ W₁ W' h₁ hΦ) n :=
@@ -201,7 +201,7 @@ the middle two here. The outer two factors do not mention the affine open of `S`
 public theorem baseChangeTwistMember_target_le :
     (Scheme.Modules.pullbackComp (relativeProjChart s' W')
           (relativeProjBaseChange g Φ hΦ)).hom.app (twistSheaf s n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₂)
               (twistSheafChartIso s n W₂) (baseChangeChart g Φ hΦ W₂ W' h₂)
               (relativeProjChart_comp_projMap g Φ hΦ W₂ W' h₂)).hom
         ≫ twistMap (gradedBaseChange g Φ W₂.val W'.val h₂)
@@ -211,7 +211,7 @@ public theorem baseChangeTwistMember_target_le :
             ≪≫ twistSheafChartIso s' n W').inv
       = (Scheme.Modules.pullbackComp (relativeProjChart s' W')
             (relativeProjBaseChange g Φ hΦ)).hom.app (twistSheaf s n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W₁)
               (twistSheafChartIso s n W₁) (baseChangeChart g Φ hΦ W₁ W' h₁)
               (relativeProjChart_comp_projMap g Φ hΦ W₁ W' h₁)).hom
         ≫ twistMap (gradedBaseChange g Φ W₁.val W'.val h₁)
@@ -263,7 +263,7 @@ image with the chart sheaf, which is the value of its first factor. The factors 
 defining equation of `Stacks.RelativeProj.Situation.twistSheafBaseChangeChartHom`. -/
 public theorem twistSheafBaseChangeChartHom_eq (p : (baseChangeCover g).I₀) :
     twistSheafBaseChangeChartHom g Φ hΦ n p
-      = (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
               (twistSheafChartIso s n p.val.2) (baseChangeChart g Φ hΦ p.val.2 p.val.1 p.property)
               (relativeProjChart_comp_projMap g Φ hΦ p.val.2 p.val.1 p.property)).hom
         ≫ twistMap (gradedBaseChange g Φ p.val.2.val p.val.1.val p.property)
@@ -282,7 +282,7 @@ public theorem twistSheafBaseChangePullbackHom_eq (p : (baseChangeCover g).I₀)
     twistSheafBaseChangePullbackHom g Φ hΦ n p
       = (Scheme.Modules.pullbackComp (relativeProjChart s' p.val.1)
             (relativeProjBaseChange g Φ hΦ)).hom.app (twistSheaf s n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s p.val.2)
               (twistSheafChartIso s n p.val.2) (baseChangeChart g Φ hΦ p.val.2 p.val.1 p.property)
               (relativeProjChart_comp_projMap g Φ hΦ p.val.2 p.val.1 p.property)).hom
         ≫ twistMap (gradedBaseChange g Φ p.val.2.val p.val.1.val p.property)
@@ -333,7 +333,7 @@ public theorem twistSheafBaseChangePullbackHom_source_le :
                     W₂'.property))).map
             ((Scheme.Modules.pullbackComp (relativeProjChart s' W₂')
                   (relativeProjBaseChange g Φ hΦ)).hom.app (twistSheaf s n)
-              ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+              ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
                     (twistSheafChartIso s n W) (baseChangeChart g Φ hΦ W W₂' h₂)
                     (relativeProjChart_comp_projMap g Φ hΦ W W₂' h₂)).hom
               ≫ twistMap (gradedBaseChange g Φ W.val W₂'.val h₂)
@@ -350,7 +350,7 @@ public theorem twistSheafBaseChangePullbackHom_source_le :
               (projMap_comp_relativeProjChart h')).hom.app (twistSheaf s' n)
       = (Scheme.Modules.pullbackComp (relativeProjChart s' W₁')
             (relativeProjBaseChange g Φ hΦ)).hom.app (twistSheaf s n)
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
               (twistSheafChartIso s n W) (baseChangeChart g Φ hΦ W W₁' h₁)
               (relativeProjChart_comp_projMap g Φ hΦ W W₁' h₁)).hom
         ≫ twistMap (gradedBaseChange g Φ W.val W₁'.val h₁)
@@ -472,7 +472,7 @@ comparison is the chart component, an isomorphism by
 `Stacks.RelativeProj.Situation.isIso_twistSheafBaseChangeRestrictHom`. -/
 public instance isIso_twistSheafBaseChangeHom :
     IsIso (twistSheafBaseChangeHom g Φ hΦ n) := by
-  refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
     (fun p : (baseChangeCover g).I₀ => relativeProjChart s' p.val.1)
     (fun x => ⟨(baseChangeCover g).idx x, (baseChangeCover g).covers x⟩) fun p => ?_
   rw [restrictFunctor_map_twistSheafBaseChangeHom]

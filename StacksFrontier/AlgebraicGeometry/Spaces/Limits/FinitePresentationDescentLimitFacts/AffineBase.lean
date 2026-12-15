@@ -22,9 +22,10 @@ whose cone of underlying schemes is a limit, the three statements of Stacks 07SK
 cardinality hypothesis on the index category.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -550,3 +551,4 @@ end AffineBaseDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

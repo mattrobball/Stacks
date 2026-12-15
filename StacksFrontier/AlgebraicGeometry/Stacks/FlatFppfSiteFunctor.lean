@@ -51,21 +51,23 @@ functor of the two flat-fppf sites, and that restriction is continuous and cocon
 * [Stacks Project, Tag 07AT](https://stacks.math.columbia.edu/tag/07AT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v u₁ u₂ u₃ v₁ v₂ v₃
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The existential smooth-diagram criterion is invariant under a 2-isomorphism of its
 1-morphism. -/
 theorem hasPropertyOnSomeSmoothDiagram_of_twoIso
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {f g : 𝒳 ⟶ 𝒴} (e : f ≅ g)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS P f) :
     HasPropertyOnSomeSmoothDiagram B S hS P g := by
@@ -77,11 +79,11 @@ theorem hasPropertyOnSomeSmoothDiagram_of_twoIso
 precomposition of `g` with the `eqToHom` of an equality of sources. -/
 theorem hasPropertyOnSomeSmoothDiagram_of_eqToHom_comp
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒳' 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒳' 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (e : 𝒳 = 𝒳') (g : 𝒳' ⟶ 𝒴)
     (hg : HasPropertyOnSomeSmoothDiagram B S hS P
       (Bicategory.InducedBicategory.mkHom
-        (eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+        (eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
           (BigFppfOver B S hS) => Z.val) e)) ≫ g)) :
     HasPropertyOnSomeSmoothDiagram B S hS P g := by
   subst 𝒳'
@@ -91,11 +93,11 @@ theorem hasPropertyOnSomeSmoothDiagram_of_eqToHom_comp
 the represented categories fibred in groupoids attached to an equality `U = V`. -/
 theorem eqToHom_schemeFibredCategory_obj_unit
     (U V : BigFppfOver B S hS) (e : U = V) :
-    ∃ hleft : ((eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+    ∃ hleft : ((eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
         (BigFppfOver B S hS) => Z.val)
         (congrArg (schemeFibredCategory B S hS) e))).toFunctor.obj
           (Over.mk (𝟙 U))).left = U,
-      ((eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+      ((eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
         (BigFppfOver B S hS) => Z.val)
         (congrArg (schemeFibredCategory B S hS) e))).toFunctor.obj
           (Over.mk (𝟙 U))).hom = eqToHom hleft ≫ eqToHom e := by
@@ -112,7 +114,7 @@ def objectMorphismComp_twoIso (f : 𝒳 ⟶ 𝒴) (x : 𝒳.val.val.obj) :
         (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl)) :
         schemeStack B S hS (𝒳.val.val.p.obj x) ⟶ 𝒳) ≫ f).hom ≅
       Bicategory.InducedBicategory.mkHom
-        (eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+        (eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
           (BigFppfOver B S hS) => Z.val)
           (congrArg (schemeFibredCategory B S hS)
             (Functor.congr_obj f.hom.hom.w x).symm)) ≫
@@ -125,12 +127,12 @@ def objectMorphismComp_twoIso (f : 𝒳 ⟶ 𝒴) (x : 𝒳.val.val.obj) :
   have hfx : pY.obj (f.hom.hom.toFunctor.obj x) = U :=
     Functor.congr_obj f.hom.hom.w x
   let xY : pY.Fiber U := ⟨f.hom.hom.toFunctor.obj x, hfx⟩
-  let LX := Functor.TwoYoneda.liftBased pX 𝒳.val.isFiberedInGroupoids U xX
-  let Eₓ := Functor.twoYonedaEvaluation pX U
-  let Eᵧ := Functor.twoYonedaEvaluation pY U
+  let LX := CategoryTheory.Functor.TwoYoneda.liftBased pX 𝒳.val.isFiberedInGroupoids U xX
+  let Eₓ := CategoryTheory.Functor.twoYonedaEvaluation pX U
+  let Eᵧ := CategoryTheory.Functor.twoYonedaEvaluation pY U
   let V := pY.obj (f.hom.hom.toFunctor.obj x)
   let xYV : pY.Fiber V := ⟨f.hom.hom.toFunctor.obj x, rfl⟩
-  let j := eqToHom (congrArg (fun Z : CatFiberedInGroupoids
+  let j := eqToHom (congrArg (fun Z : CategoryTheory.CatFiberedInGroupoids
       (BigFppfOver B S hS) => Z.val)
       (congrArg (schemeFibredCategory B S hS) hfx.symm))
   let m := (objectMorphism B S hS 𝒴.val
@@ -145,14 +147,14 @@ def objectMorphismComp_twoIso (f : 𝒳 ⟶ 𝒴) (x : 𝒳.val.val.obj) :
   have ex : Eₓ.obj LX ≅ xX :=
     fiberIsoOfHomLift B S hS pX 𝒳.val.isFiberedInGroupoids U
       (a := Eₓ.obj LX) (b := xX)
-      (Functor.TwoYoneda.chosenLift pX 𝒳.val.isFiberedInGroupoids U
+      (CategoryTheory.Functor.TwoYoneda.chosenLift pX 𝒳.val.isFiberedInGroupoids U
         xX (Over.mk (𝟙 U))).φ
-      (Functor.TwoYoneda.chosenLift pX 𝒳.val.isFiberedInGroupoids U
+      (CategoryTheory.Functor.TwoYoneda.chosenLift pX 𝒳.val.isFiberedInGroupoids U
         xX (Over.mk (𝟙 U))).isStronglyCartesian.toIsHomLift
   have eK : Eᵧ.obj K ≅ xY := by
     haveI := 𝒴.val.isFiberedInGroupoids.fiber_isGroupoid U
     let a := j.toFunctor.obj (Over.mk (𝟙 U))
-    let targetLift := Functor.TwoYoneda.chosenLift pY
+    let targetLift := CategoryTheory.Functor.TwoYoneda.chosenLift pY
       𝒴.val.isFiberedInGroupoids V xYV a
     letI : pY.IsStronglyCartesian a.hom targetLift.φ :=
       targetLift.isStronglyCartesian
@@ -188,7 +190,7 @@ def objectMorphismComp_twoIso (f : 𝒳 ⟶ 𝒴) (x : 𝒳.val.val.obj) :
   have ee : Eᵧ.obj G ≅ Eᵧ.obj K := by
     rw [hev]
     exact F.mapIso ex ≪≫ eK.symm
-  letI : Eᵧ.IsEquivalence := Functor.twoYonedaEvaluation_isEquivalence pY
+  letI : Eᵧ.IsEquivalence := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence pY
     𝒴.val.isFiberedInGroupoids U
   have hff : Eᵧ.FullyFaithful := Eᵧ.asEquivalence.fullyFaithfulFunctor
   let e := hff.preimageIso ee
@@ -224,7 +226,7 @@ theorem flatObject_map (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFlat B S hS f
 
 /-- If `G` is fully faithful and cocontinuous and the composite `F ⋙ G` is continuous, then `F` is
 continuous. -/
-theorem _root_.CategoryTheory.Functor.isContinuous_of_comp_fullyFaithful
+theorem _root_.Stacks.CategoryTheory.Functor.isContinuous_of_comp_fullyFaithful
     {C D E : Type v} [Category.{u} C] [Category.{u} D] [Category.{u} E]
     (F : C ⥤ D) (G : D ⥤ E)
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -240,7 +242,7 @@ theorem _root_.CategoryTheory.Functor.isContinuous_of_comp_fullyFaithful
 
 /-- If `G` is fully faithful and continuous and the composite `F ⋙ G` is cocontinuous, then `F`
 is cocontinuous. -/
-theorem _root_.CategoryTheory.Functor.isCocontinuous_of_comp_fullyFaithful
+theorem _root_.Stacks.CategoryTheory.Functor.isCocontinuous_of_comp_fullyFaithful
     {C : Type u₁} {D : Type u₂} {E : Type u₃}
     [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E]
     (F : C ⥤ D) (G : D ⥤ E)
@@ -301,7 +303,7 @@ theorem siteFunctor_isContinuous (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsFla
       (topology B S hS 𝒳) (associatedTopology B S hS 𝒴.val.val.p B.topology) := by
     rw [(siteFunctor B S hS f hf).property]
     exact Functor.isContinuous_comp _ _ _ (associatedTopology B S hS 𝒳.val.val.p B.topology) _
-  exact Functor.isContinuous_of_comp_fullyFaithful _ (inclusion B S hS 𝒴) _ _
+  exact CategoryTheory.Functor.isContinuous_of_comp_fullyFaithful _ (inclusion B S hS 𝒴) _ _
     (associatedTopology B S hS 𝒴.val.val.p B.topology)
 
 /-- The restriction of a flat 1-morphism to the flat-fppf sites is cocontinuous. -/
@@ -323,7 +325,7 @@ theorem siteFunctor_isCocontinuous (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsF
       (topology B S hS 𝒳) (associatedTopology B S hS 𝒴.val.val.p B.topology) := by
     rw [(siteFunctor B S hS f hf).property]
     exact isCocontinuous_comp _ _ _ (associatedTopology B S hS 𝒳.val.val.p B.topology)
-  exact Functor.isCocontinuous_of_comp_fullyFaithful _ (inclusion B S hS 𝒴) _ _
+  exact CategoryTheory.Functor.isCocontinuous_of_comp_fullyFaithful _ (inclusion B S hS 𝒴) _ _
     (associatedTopology B S hS 𝒴.val.val.p B.topology)
 
 end FlatFppf
@@ -331,3 +333,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

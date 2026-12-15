@@ -44,16 +44,18 @@ avoid replacing the specified objects by merely isomorphic ones.
 * [Stacks Project, Tag 0234](https://stacks.math.columbia.edu/tag/0234)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {S : Scheme.{u}} (Y : Over S) (G X : Over Y.left) [GrpObj G] [ModObj G X]
+variable {S : AlgebraicGeometry.Scheme.{u}} (Y : Over S) (G X : Over Y.left) [GrpObj G] [ModObj G X]
 
 /-- Regarding schemes over `Y` as schemes over a base of `Y` preserves fibre products. -/
 theorem overMap_preserves_pullback (A B C : Over Y.left) (f : A ⟶ C) (g : B ⟶ C) :
@@ -540,3 +542,4 @@ noncomputable def groupoidSchemeOfAction : ActionGroupoidConstruction Y G X := b
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,9 +35,10 @@ statement of one.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleProjectiveImmersion
 open Stacks.ProjectiveSpace
 
@@ -49,7 +50,7 @@ namespace AlgebraicGeometry
 ring `R`.**  Every binder is filled in and nothing is assumed. -/
 theorem exists_isAffineHom_isNoetherian_hasResolutionProperty_spec (R : CommRingCat.{u}) :
     ∃ (Y : Scheme.{u}) (f : Spec R ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y :=
+      IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ HasResolutionProperty Y :=
   have _ : HasResolutionProperty (Spec R) := hasResolutionProperty_of_isAffine (Spec R)
   exists_isAffineHom_isNoetherian_hasResolutionProperty (Spec R)
 
@@ -63,7 +64,7 @@ the constant one and the scheme `Y` produced is not `ℙⁿ_S` itself. -/
 theorem exists_isAffineHom_isNoetherian_hasResolutionProperty_projectiveSpace
     (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
     ∃ (Y : Scheme.{u}) (f : projectiveSpaceOver n S ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y :=
+      IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ HasResolutionProperty Y :=
   have hL := isAmple_projectiveSpaceTwistingSheaf n S
   have _ : CompactSpace (projectiveSpaceOver n S) := hL.1
   have _ : HasResolutionProperty (projectiveSpaceOver n S) :=
@@ -76,3 +77,4 @@ theorem exists_isAffineHom_isNoetherian_hasResolutionProperty_projectiveSpace
 end AlgebraicGeometry
 
 end
+end Stacks

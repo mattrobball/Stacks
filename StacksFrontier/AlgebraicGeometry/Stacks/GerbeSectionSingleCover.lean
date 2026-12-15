@@ -113,15 +113,17 @@ iterated chosen pullback.
 * [Stacks Project, Tag 06QI](https://stacks.math.columbia.edu/tag/06QI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The category represented by `U` is fibred over the site, being fibred in groupoids. -/
 local instance instIsFibered_schemeFibredCategory (U : BigFppfOver B S hS) :
@@ -140,7 +142,7 @@ theorem exists_fiber_glue_schemeFibredCategory
     (hV : Limits.IsColimit (Limits.Cofan.mk V j))
     (z : ∀ i, (schemeFibredCategory B S hS U).val.p.Fiber (X i)) :
     ∃ zz : (schemeFibredCategory B S hS U).val.p.Fiber V,
-      ∀ i, Nonempty (pullbackFiber (schemeFibredCategory B S hS U).val.p zz (j i) ≅ z i) := by
+      ∀ i, Nonempty (CategoryTheory.Functor.pullbackFiber (schemeFibredCategory B S hS U).val.p zz (j i) ≅ z i) := by
   classical
   have h₂ : ∀ i, ((z i).val.left : BigFppfOver B S hS) = X i := fun i => (z i).property
   obtain ⟨d, hd⟩ : ∃ d : V ⟶ U, ∀ i, j i ≫ d = eqToHom (h₂ i).symm ≫ (z i).val.hom :=
@@ -157,7 +159,7 @@ theorem exists_fiber_glue_schemeFibredCategory
     simp
   have : (schemeFibredCategory B S hS U).val.p.IsStronglyCartesian (j i) φ :=
     (schemeFibredCategory B S hS U).isFiberedInGroupoids.isStronglyCartesian_homLift (j i) φ
-  exact ⟨fiberIsoOfCartesian (j i)
+  exact ⟨CategoryTheory.Functor.fiberIsoOfCartesian (j i)
     (IsPreFibered.pullbackMap (Functor.Fiber.mk
       (p := (schemeFibredCategory B S hS U).val.p) (a := Over.mk d) rfl).property (j i)) φ
     (IsPreFibered.pullbackMap.IsCartesian _ _)
@@ -166,23 +168,23 @@ theorem exists_fiber_glue_schemeFibredCategory
 /-- A morphism which, precomposed with an isomorphism out of the coproduct of an fppf covering,
 is the induced map out of that coproduct is flat, locally of finite presentation and surjective. -/
 theorem flat_locallyOfFinitePresentation_surjective_of_iso_comp_eq_sigmaDesc
-    {X Y : Scheme.{u}} (W : FppfCovering.{u} X) (e : ∐ W.X ≅ Y) {g : Y ⟶ X}
+    {X Y : AlgebraicGeometry.Scheme.{u}} (W : FppfCovering.{u} X) (e : ∐ W.X ≅ Y) {g : Y ⟶ X}
     (h : e.hom ≫ g = Limits.Sigma.desc W.f) :
-    Flat g ∧ LocallyOfFinitePresentation g ∧ Surjective g := by
-  have : ∀ i, Flat (W.f i) := W.flat
-  have : ∀ i, LocallyOfFinitePresentation (W.f i) := W.lfp
-  have : MorphismProperty.RespectsIso (@Flat.{u}) := Flat.isStableUnderBaseChange.respectsIso
-  have : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-  have : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
-    locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
-  refine ⟨(MorphismProperty.cancel_left_of_respectsIso (@Flat.{u}) e.hom _).mp ?_,
-    (MorphismProperty.cancel_left_of_respectsIso (@LocallyOfFinitePresentation.{u}) e.hom _).mp ?_,
+    AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧ AlgebraicGeometry.Surjective g := by
+  have : ∀ i, AlgebraicGeometry.Flat (W.f i) := W.flat
+  have : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (W.f i) := W.lfp
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
+  refine ⟨(MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat.{u}) e.hom _).mp ?_,
+    (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) e.hom _).mp ?_,
     ⟨fun t => ?_⟩⟩
   · rw [h]
     infer_instance
   · rw [h]
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation.{u}) W.lfp
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) W.lfp
   · obtain ⟨i, a, ha⟩ := W.jointly_surjective t
     refine ⟨e.hom ((Limits.Sigma.ι W.X i) a), ?_⟩
     exact (congrArg (fun q : W.X i ⟶ X => q a)
@@ -201,24 +203,24 @@ resulting disjoint cover by `CategoryTheory.Functor.exists_fiber_glue_of_disjoin
 — which needs no compatibility datum, the pairwise overlaps of a disjoint cover being covered by
 the empty sieve — and the isomorphisms glue over the same cover because `𝒳` has `Mor`-sheaves. -/
 theorem exists_single_cover_fiber_image_of_locallyEssSurjOnFibers
-    {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     [𝒳.val.p.IsFibered]
     (x : 𝒰 ⟶ 𝒳)
-    (h𝒰 : 𝒰.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒰 : (CategoryTheory.Functor.IsStack 𝒰.val.p (BigFppfOver.topology B S hS)))
     (hmor : ∀ (T : BigFppfOver B S hS) (a b : 𝒳.val.p.Fiber T),
-      𝒳.val.p.IsMorSheaf (BigFppfOver.topology B S hS) T a b)
-    (hloc : Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS))
+      (CategoryTheory.Functor.IsMorSheaf 𝒳.val.p (BigFppfOver.topology B S hS) T a b))
+    (hloc : CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒳.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) (BigFppfOver.topology B S hS))
     (T : BigFppfOver B S hS) (ξ : 𝒳.val.p.Fiber T) :
     ∃ (V : BigFppfOver B S hS) (b : V ⟶ T),
-      Flat (B.inclusion.map b.left) ∧
-      LocallyOfFinitePresentation (B.inclusion.map b.left) ∧
-      Surjective (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.Surjective (B.inclusion.map b.left) ∧
       ∃ z : 𝒰.val.p.Fiber V,
-        Nonempty ((Fiber.mapOfComp 𝒰.val.p 𝒳.val.p
-            (CatFiberedInGroupoids.homFunctor x)
-            (CatFiberedInGroupoids.homFunctor_comp_p x) V).obj z ≅
-          pullbackFiber 𝒳.val.p ξ b) := by
+        Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒰.val.p 𝒳.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor x)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) V).obj z ≅
+          CategoryTheory.Functor.pullbackFiber 𝒳.val.p ξ b) := by
   classical
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have : 𝒰.val.p.IsFibered := 𝒰.isFiberedInGroupoids.isFibered
@@ -232,7 +234,7 @@ theorem exists_single_cover_fiber_image_of_locallyEssSurjOnFibers
     have hi := hmem i (hW i)
     rwa [Sieve.overEquiv_iff] at hi
   have hsum : B.Contains (∐ (fun i => (BigFppfOver.toScheme B S hS).obj (Wi i))) :=
-    (schemeSize_coproduct_le W.X T.left.obj.size T.left.obj.aleph0_le_size hcard
+    (schemeSize_coproduct_le W.X (AlgebraicGeometry.Scheme.size T.left.obj) (AlgebraicGeometry.Scheme.aleph0_le_size T.left.obj) hcard
       hsize).trans_lt T.left.property
   obtain ⟨V, j, ⟨hV⟩, e, he⟩ := exists_coproduct_of_contains B S hS Wi hsum
   obtain ⟨hm, hj, hd⟩ := coproduct_cover B S hS Wi V j e he
@@ -256,11 +258,11 @@ theorem exists_single_cover_fiber_image_of_locallyEssSurjOnFibers
   refine ⟨V, f, hfFlat, hfLfp, hfSurj, zz, ?_⟩
   refine exists_iso_of_disjoint_cover (BigFppfOver.topology B S hS) 𝒳.val.p hmor
     𝒳.isFiberedInGroupoids Wi V j hm hj hd _ _ (fun i => ?_)
-  exact ⟨Functor.mapPullbackFiberIso' (𝒳.isFiberedInGroupoids.isFibredOneMorphism
-      (CatFiberedInGroupoids.homFunctor_comp_p x)) zz (j i) ≪≫
-    (Fiber.mapOfComp _ _ _ (CatFiberedInGroupoids.homFunctor_comp_p x) (Wi i)).mapIso
+  exact ⟨CategoryTheory.Functor.mapPullbackFiberIso' (𝒳.isFiberedInGroupoids.isFibredOneMorphism
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x)) zz (j i) ≪≫
+    (CategoryTheory.Functor.Fiber.mapOfComp _ _ _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) (Wi i)).mapIso
       (hzz i).some ≪≫
-    (ezi i).some ≪≫ (Functor.pullbackFiberCompIso' ξ f (j i) (fi i) (hfac i)).symm⟩
+    (ezi i).some ≪≫ (CategoryTheory.Functor.pullbackFiberCompIso' ξ f (j i) (fi i) (hfac i)).symm⟩
 
 /-- The arrow of the site named by an object of a fibre of the category represented by `U`. -/
 def fiberArrow {U T : BigFppfOver B S hS}
@@ -291,22 +293,22 @@ With `fiberArrow_eq_of_iso` this is the local surjectivity input of the route de
 module documentation: a point of `V` whose image under `q ≅ g ≫ x` agrees with the `x`-image of a
 point of `U` has the *same* image in `U` under `g`. -/
 theorem nonempty_iso_fiber_of_iso_section_image
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (π : 𝒳 ⟶ 𝒴) (x : 𝒴 ⟶ 𝒳) (hx : x ≫ π ≅ 𝟙 𝒴)
     {T : BigFppfOver B S hS} (z z' : 𝒴.val.p.Fiber T)
-    (e : (Fiber.mapOfComp 𝒴.val.p 𝒳.val.p (CatFiberedInGroupoids.homFunctor x)
-          (CatFiberedInGroupoids.homFunctor_comp_p x) T).obj z ≅
-        (Fiber.mapOfComp 𝒴.val.p 𝒳.val.p (CatFiberedInGroupoids.homFunctor x)
-          (CatFiberedInGroupoids.homFunctor_comp_p x) T).obj z') :
+    (e : (CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor x)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) T).obj z ≅
+        (CategoryTheory.Functor.Fiber.mapOfComp 𝒴.val.p 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor x)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) T).obj z') :
     Nonempty (z ≅ z') := by
   have hlift : ∀ {F G : 𝒴 ⟶ 𝒴} (t : F ⟶ G) (w : 𝒴.val.p.Fiber T),
       𝒴.val.p.IsHomLift (𝟙 T) (t.hom.toNatTrans.app w.val) := fun t w => by
-    have hi := CatFiberedInGroupoids.isHomLift_app t w.val
+    have hi := CategoryTheory.CatFiberedInGroupoids.isHomLift_app t w.val
     rwa [w.property] at hi
   have he : 𝒳.val.p.IsHomLift (𝟙 T) e.hom.val := e.hom.property
   have h2 : 𝒴.val.p.IsHomLift (𝟙 T) (π.hom.toFunctor.map e.hom.val) :=
-    (Functor.isHomLift_comp_iff (CatFiberedInGroupoids.homFunctor π) 𝒴.val.p (𝟙 T)
-      e.hom.val).1 (by rwa [CatFiberedInGroupoids.homFunctor_comp_p π])
+    (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.CatFiberedInGroupoids.homFunctor π) 𝒴.val.p (𝟙 T)
+      e.hom.val).1 (by rwa [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π])
   have hobj : ∀ w : 𝒴.val.p.Fiber T,
       𝒴.val.p.obj (π.hom.toFunctor.obj (x.hom.toFunctor.obj w.val)) = T := fun w =>
     (BasedFunctor.w_obj π.hom _).trans ((BasedFunctor.w_obj x.hom w.val).trans w.property)
@@ -334,23 +336,23 @@ from the object `z` to the 1-morphism `g : 𝒱 ⟶ 𝒰` it names by the 2-Yone
 the 2-isomorphism `q ≅ g ≫ x` — is
 `AlgebraicGeometry.Stack.exists_single_cover_section_factorisation_of_isGerbeOver`. -/
 theorem exists_single_cover_section_image_of_isGerbeOver
-    {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     [𝒳.val.p.IsFibered]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (h𝒰 : 𝒰.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒰 : (CategoryTheory.Functor.IsStack 𝒰.val.p (BigFppfOver.topology B S hS)))
     (π : 𝒳 ⟶ 𝒰) (x : 𝒰 ⟶ 𝒳) (hx : x ≫ π ≅ 𝟙 𝒰)
     (hπ : CategoryTheory.IsGerbeOver (BigFppfOver.topology B S hS)
-      𝒰.val.p (CatFiberedInGroupoids.homFunctor π))
+      𝒰.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor π))
     (T : BigFppfOver B S hS) (ξ : 𝒳.val.p.Fiber T) :
     ∃ (V : BigFppfOver B S hS) (b : V ⟶ T),
-      Flat (B.inclusion.map b.left) ∧
-      LocallyOfFinitePresentation (B.inclusion.map b.left) ∧
-      Surjective (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map b.left) ∧
+      AlgebraicGeometry.Surjective (B.inclusion.map b.left) ∧
       ∃ z : 𝒰.val.p.Fiber V,
-        Nonempty ((Fiber.mapOfComp 𝒰.val.p 𝒳.val.p
-            (CatFiberedInGroupoids.homFunctor x)
-            (CatFiberedInGroupoids.homFunctor_comp_p x) V).obj z ≅
-          pullbackFiber 𝒳.val.p ξ b) := by
+        Nonempty ((CategoryTheory.Functor.Fiber.mapOfComp 𝒰.val.p 𝒳.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor x)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x) V).obj z ≅
+          CategoryTheory.Functor.pullbackFiber 𝒳.val.p ξ b) := by
   obtain ⟨-, h𝒳stack, -, -⟩ := id h𝒳
   exact exists_single_cover_fiber_image_of_locallyEssSurjOnFibers x h𝒰
     (fun W a b => h𝒳stack.1.isMorSheaf W a b)
@@ -359,3 +361,4 @@ theorem exists_single_cover_section_image_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

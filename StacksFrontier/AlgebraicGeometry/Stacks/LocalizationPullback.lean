@@ -33,9 +33,10 @@ families; only their underlying categories are identified here.
 * [Stacks Project, Tag 06W1](https://stacks.math.columbia.edu/tag/06W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w t s
 
@@ -81,7 +82,7 @@ transport across the localization equivalence of Stacks 06W0. -/
 noncomputable abbrev presheafPullback
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     {A : Type t} [Category.{s} A] (F : 𝒳ᵒᵖ ⥤ A) :
     (Over (p.obj x).left)ᵒᵖ ⥤ A :=
   letI := isEquivalence_overPost B S hS p hp x
@@ -94,7 +95,7 @@ noncomputable abbrev restrictToSmallEtale
     (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
     (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     {A : Type t} [Category.{s} A] (F : 𝒳ᵒᵖ ⥤ A) :
     (SmallEtale E (p.obj x).left.obj
       (show E.Contains (p.obj x).left.obj from by simpa [h] using (p.obj x).left.property))ᵒᵖ ⥤ A :=
@@ -105,3 +106,4 @@ noncomputable abbrev restrictToSmallEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

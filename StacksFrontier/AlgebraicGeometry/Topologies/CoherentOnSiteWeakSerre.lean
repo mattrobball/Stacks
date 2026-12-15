@@ -46,8 +46,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} 
 
 /-- **The preimage of a weak Serre subcategory under an equivalence of abelian categories is a
 weak Serre subcategory.** -/
-theorem isWeakSerreClass_inverseImage_of_isEquivalence (F : C ⥤ D) [F.IsEquivalence]
-    (P : ObjectProperty D) [P.IsWeakSerreClass] : (P.inverseImage F).IsWeakSerreClass := by
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_of_isEquivalence (F : C ⥤ D) [F.IsEquivalence]
+    (P : ObjectProperty D) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)] : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (P.inverseImage F)) := by
   have : F.Additive := Functor.additive_of_preserves_binary_products F
   have : PreservesFiniteLimits F := inferInstance
   have : PreservesFiniteColimits F := inferInstance
@@ -71,13 +71,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J
 
 /-- Coherence on a site (Stacks 03DL(8)) as a property of objects of the category of sheaves of
 modules. -/
-abbrev isCoherentOnSite : ObjectProperty (SheafOfModules.{w} R) :=
-  fun M => SheafOfModules.IsCoherentOnSite M
+abbrev _root_.Stacks.SheafOfModules.isCoherentOnSite : ObjectProperty (SheafOfModules.{w} R) :=
+  fun M => Stacks.SheafOfModules.IsCoherentOnSite M
 
 /-- **The coherent sheaves of modules on a site form a weak Serre subcategory**: they contain
 zero and are closed under isomorphisms, kernels, cokernels (Stacks 01BY (3)) and extensions
 (Stacks 01BY (4)). -/
-instance isCoherentOnSite_isWeakSerreClass : (isCoherentOnSite R).IsWeakSerreClass where
+instance _root_.Stacks.SheafOfModules.isCoherentOnSite_isWeakSerreClass : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.SheafOfModules.isCoherentOnSite R)) where
   exists_zero := ⟨0, isZero_zero _, Stacks.SheafOfModules.isCoherentOnSite_zero (isZero_zero _)⟩
   of_iso e h := Stacks.SheafOfModules.isCoherentOnSite_of_iso e h
   kernels_le := by
@@ -94,8 +94,8 @@ instance isCoherentOnSite_isWeakSerreClass : (isCoherentOnSite R).IsWeakSerreCla
 
 /-- The coherent sheaves of modules on a site form a weak Serre subcategory in the sense of
 Stacks 02MO. -/
-theorem isWeakSerre_isCoherentOnSite : WeakSerre.IsWeakSerre (isCoherentOnSite R) :=
-  WeakSerre.isWeakSerre_of_isWeakSerreClass _
+theorem _root_.Stacks.Root.SheafOfModules.isWeakSerre_isCoherentOnSite : Stacks.WeakSerre.IsWeakSerre (Stacks.SheafOfModules.isCoherentOnSite R) :=
+  Stacks.WeakSerre.isWeakSerre_of_isWeakSerreClass _
 
 end SheafOfModules
 

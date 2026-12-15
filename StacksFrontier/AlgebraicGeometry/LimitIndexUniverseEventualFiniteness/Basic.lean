@@ -108,23 +108,25 @@ statability measurement and the reason the remaining obstruction is not about un
 project tag attribute is attached to anything below.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventualFinitenessUniverse
 
-variable {I : Type w} [Category.{v} I] {S : Scheme.{u}} (D : I ⥤ Scheme.{u})
+variable {I : Type w} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}} (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D)
 
 /-- Preimages along the legs of a natural transformation to a constant functor compose. -/
 private theorem map_preimage_app_preimage {i j : I} (g : j ⟶ i) (V : S.Opens) :
     D.map g ⁻¹ᵁ (t.app i ⁻¹ᵁ V) = t.app j ⁻¹ᵁ V := by
-  rw [← Scheme.Hom.comp_preimage, EventualFiniteness.map_comp_app]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, EventualFiniteness.map_comp_app]
 
 variable [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
 
@@ -132,11 +134,11 @@ include c in
 /-- The eventual affineness of the preimage of a quasi-compact open, at an index universe
 independent of the scheme universe. -/
 lemma exists_isAffineOpen_map_preimage_of_initiallySmall (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, QuasiSeparatedSpace (D.obj i)]
     {i : I} (U : (D.obj i).Opens) (hU : IsCompact (U : Set (D.obj i)))
-    (h : IsAffineOpen (c.π.app i ⁻¹ᵁ U)) :
-    ∃ (j : I) (g : j ⟶ i), IsAffineOpen (D.map g ⁻¹ᵁ U) := by
+    (h : AlgebraicGeometry.IsAffineOpen (c.π.app i ⁻¹ᵁ U)) :
+    ∃ (j : I) (g : j ⟶ i), AlgebraicGeometry.IsAffineOpen (D.map g ⁻¹ᵁ U) := by
   obtain ⟨i', V, hV, hVU⟩ :=
     exists_isAffineOpen_preimage_eq_of_initiallySmall D c hc (c.π.app i ⁻¹ᵁ U) h
   set m := IsCofiltered.min i i' with hm
@@ -144,13 +146,13 @@ lemma exists_isAffineOpen_map_preimage_of_initiallySmall (hc : IsLimit c)
   set b : m ⟶ i' := IsCofiltered.minToRight i i' with hb
   have hcone : ∀ {k : I} (e : m ⟶ k) (W : (D.obj k).Opens),
       c.π.app m ⁻¹ᵁ (D.map e ⁻¹ᵁ W) = c.π.app k ⁻¹ᵁ W := fun e W ↦ by
-    rw [← Scheme.Hom.comp_preimage, c.w e]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w e]
   obtain ⟨j, g, hg⟩ := exists_map_preimage_eq_map_preimage_of_initiallySmall D c hc
-    (QuasiCompact.isCompact_preimage (f := D.map a) _ U.isOpen hU)
-    (QuasiCompact.isCompact_preimage (f := D.map b) _ V.isOpen hV.isCompact)
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map a) _ U.isOpen hU)
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map b) _ V.isOpen hV.isCompact)
     ((hcone a U).trans (hVU.symm.trans (hcone b V).symm))
   refine ⟨j, g ≫ a, ?_⟩
-  rw [D.map_comp, Scheme.Hom.comp_preimage, hg]
+  rw [D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage, hg]
   exact hV.preimage (D.map g ≫ D.map b)
 
 open Stacks.RingTheory.EventualFiniteness AlgebraicGeometry.EventualFiniteness in
@@ -161,33 +163,33 @@ map `Γ(S, V) → Γ(Dⱼ, tⱼ⁻¹V)` is integral at some stage `j` below any 
 lemma exists_isAffineOpen_and_isIntegral_app_of_initiallySmall
     [Quiver.IsThin I] [QuasiSeparatedSpace S] [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)]
-    (hc : IsLimit c) (f : c.pt ⟶ S) [IsIntegralHom f]
+    (hc : IsLimit c) (f : c.pt ⟶ S) [AlgebraicGeometry.IsIntegralHom f]
     (hf : ∀ i, f = c.π.app i ≫ t.app i)
-    [∀ {i j : I} (g : i ⟶ j), IsFinite (D.map g)]
-    [∀ i, LocallyOfFiniteType (t.app i)]
-    (i : I) (V : S.Opens) (hV : IsAffineOpen V) :
-    ∃ (j : I) (_ : j ⟶ i), IsAffineOpen (t.app j ⁻¹ᵁ V) ∧
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsFinite (D.map g)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (t.app i)]
+    (i : I) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
+    ∃ (j : I) (_ : j ⟶ i), AlgebraicGeometry.IsAffineOpen (t.app j ⁻¹ᵁ V) ∧
       RingHom.IsIntegral (((t.app j).app V).hom) := by
   classical
   have : ∀ j : I, QuasiSeparatedSpace ↥(((Functor.const I).obj S).obj j) :=
     fun _ ↦ inferInstanceAs (QuasiSeparatedSpace ↥S)
   have hUcpt : IsCompact ((t.app i ⁻¹ᵁ V : (D.obj i).Opens) : Set (D.obj i)) :=
-    QuasiCompact.isCompact_preimage (f := t.app i) _ V.is_open' hV.isCompact
-  have hlim : IsAffineOpen (c.π.app i ⁻¹ᵁ (t.app i ⁻¹ᵁ V)) := by
-    rw [← Scheme.Hom.comp_preimage, ← hf i]; exact hV.preimage f
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := t.app i) _ V.is_open' hV.isCompact
+  have hlim : AlgebraicGeometry.IsAffineOpen (c.π.app i ⁻¹ᵁ (t.app i ⁻¹ᵁ V)) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← hf i]; exact hV.preimage f
   obtain ⟨j₀, g₀, haff₀⟩ :=
     exists_isAffineOpen_map_preimage_of_initiallySmall D c hc (t.app i ⁻¹ᵁ V) hUcpt hlim
-  have haff : IsAffineOpen (t.app j₀ ⁻¹ᵁ V) := by
+  have haff : AlgebraicGeometry.IsAffineOpen (t.app j₀ ⁻¹ᵁ V) := by
     rwa [← map_preimage_app_preimage D t g₀]
   obtain rfl := hf j₀
   have hintlim : RingHom.IsIntegral ((((c.π.app j₀).app (t.app j₀ ⁻¹ᵁ V)).hom).comp
       (((t.app j₀).app V).hom)) := by
     rw [← Scheme.Hom.comp_app_hom]
-    exact IsIntegralHom.isIntegral_app _ V hV
+    exact AlgebraicGeometry.IsIntegralHom.isIntegral_app _ V hV
   have hftype : RingHom.FiniteType (((t.app j₀).app V).hom) := by
-    have h := HasRingHomProperty.appLE @LocallyOfFiniteType (t.app j₀) inferInstance ⟨V, hV⟩
+    have h := AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType (t.app j₀) inferInstance ⟨V, hV⟩
       ⟨t.app j₀ ⁻¹ᵁ V, haff⟩ le_rfl
-    rwa [← Scheme.Hom.app_eq_appLE] at h
+    rwa [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE] at h
   obtain ⟨s, hs⟩ := exists_finset_gens _ hftype
   have key : ∀ x : Γ(D.obj j₀, t.app j₀ ⁻¹ᵁ V), ∃ (j : I) (g : j ⟶ j₀)
       (P : Polynomial Γ(S, V)), P.Monic ∧
@@ -206,7 +208,7 @@ lemma exists_isAffineOpen_and_isIntegral_app_of_initiallySmall
   obtain ⟨g₁⟩ := T (Finset.mem_insert_self _ _)
   refine ⟨k, g₁ ≫ g₀, ?_⟩
   have hphi : RingHom.Finite (((D.map g₁).app (t.app j₀ ⁻¹ᵁ V)).hom) :=
-    IsFinite.finite_app (D.map g₁) (t.app j₀ ⁻¹ᵁ V) haff
+    AlgebraicGeometry.IsFinite.finite_app (D.map g₁) (t.app j₀ ⁻¹ᵁ V) haff
   have hintim : ∀ a : Γ(D.obj j₀, t.app j₀ ⁻¹ᵁ V),
       ((((D.map g₁).app (t.app j₀ ⁻¹ᵁ V)).hom).comp
         (((t.app j₀).app V).hom)).IsIntegralElem
@@ -220,7 +222,7 @@ lemma exists_isAffineOpen_and_isIntegral_app_of_initiallySmall
     have hmem : jx x ∈ insert j₀ (s.image jx) :=
       Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hx)
     rw [show g₁ = (T hmem).some ≫ gx x from Subsingleton.elim _ _]
-    exact app_map_eq_zero_of_comp D (gx x) _ _ _ (hPxzero x)
+    exact EventualFiniteness.app_map_eq_zero_of_comp D (gx x) _ _ _ (hPxzero x)
   have hint2 : RingHom.IsIntegral ((((D.map g₁).app (t.app j₀ ⁻¹ᵁ V)).hom).comp
       (((t.app j₀).app V).hom)) :=
     isIntegral_comp_of_isIntegralElem_image (((t.app j₀).app V).hom)
@@ -230,7 +232,7 @@ lemma exists_isAffineOpen_and_isIntegral_app_of_initiallySmall
   refine ⟨?_, ?_⟩
   · rw [← map_preimage_app_preimage D t g₁]
     exact haff.preimage (D.map g₁)
-  · rw [← map_comp_app D t g₁]
+  · rw [← EventualFiniteness.map_comp_app D t g₁]
     exact hintring
 
 end EventualFinitenessUniverse
@@ -240,10 +242,11 @@ site of its opens, is its own `AlgebraicGeometry.Scheme.ringCatSheaf`.  This ide
 what lets a module over the latter be the subject of the invertibility predicate of Stacks 01CS,
 which is stated over the former; it holds by `rfl` at default transparency, and instance search,
 being keyed syntactically, does not see it. -/
-lemma Scheme.structureSheaf_sheaf_obj_property (X : Scheme.{u}) :
+lemma Scheme.structureSheaf_sheaf_obj_property (X : AlgebraicGeometry.Scheme.{u}) :
     Stacks.SheafOfModules.TensorSheafification.structureSheaf X.sheaf.obj X.ringCatSheaf.property =
       X.ringCatSheaf := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

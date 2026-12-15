@@ -118,32 +118,32 @@ Nothing about dualizing complexes or about the space enters. The bijection of
 `CategoryTheory.MonoidalCategory.isIso_tensorHomEquiv_id_of_isInvertible` is that situation. -/
 theorem isIso_derivedSheafHomCounit_of_isInvertible
     (L M : DerivedCategory (StructureSheafModules Rc))
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L) :
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L) :
     IsIso (derivedSheafHomCounit Rc L M) := by
   let := derivedMonoidalStructure Rc
-  refine MonoidalCategory.isIso_of_isInvertible_of_tensorHomBijective
+  refine CategoryTheory.MonoidalCategory.isIso_of_isInvertible_of_tensorHomBijective
     (derivedSheafHomCounit Rc L M) (fun Z => ?_) hL
   have hnat : ∀ (a : Z ⟶ ((derivedSheafHom Rc).obj (op L)).obj M)
       (g : ((derivedSheafHom Rc).obj (op L)).obj M ⟶ ((derivedSheafHom Rc).obj (op L)).obj M),
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M (a ≫ g) =
-        a ▷ L ≫ RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M (a ≫ g) =
+        a ▷ L ≫ AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
           (((derivedSheafHom Rc).obj (op L)).obj M) L M g :=
-    fun a g => RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) a g
+    fun a g => AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) a g
   have hcounit : derivedSheafHomCounit Rc L M =
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
         (((derivedSheafHom Rc).obj (op L)).obj M) L M
         (𝟙 (((derivedSheafHom Rc).obj (op L)).obj M)) := rfl
   have hfun : (fun a : Z ⟶ ((derivedSheafHom Rc).obj (op L)).obj M =>
         a ▷ L ≫ derivedSheafHomCounit Rc L M) =
-      ⇑(RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M) := by
+      ⇑(AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M) := by
     rw [hcounit]
     refine funext fun a => ?_
     have h0 := hnat a (𝟙 (((derivedSheafHom Rc).obj (op L)).obj M))
     exact h0.symm.trans
       (congrArg (fun v : Z ⟶ ((derivedSheafHom Rc).obj (op L)).obj M =>
-        RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M v) (Category.comp_id a))
+        AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M v) (Category.comp_id a))
   rw [hfun]
-  exact EquivLike.bijective (RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M)
+  exact EquivLike.bijective (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z L M)
 
 end Stacks.SheafOfModules
 

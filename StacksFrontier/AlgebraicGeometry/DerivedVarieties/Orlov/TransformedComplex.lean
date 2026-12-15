@@ -29,27 +29,29 @@ in `Hom(ℰᵢ₊₁, ℰᵢ) ⊗_k Hom(𝒢ᵢ₊₁, 𝒢ᵢ)`; sending `a ⊗
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] (A : Over (Spec (.of k)))
+variable {k : Type u} [Field k] (A : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The external tensor product of morphisms of modules, as a box pairing** on the terms of a
 resolution of the diagonal. -/
 def moduleBoxPairing (R : DiagonalResolution A.hom) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
-    Linear.BoxPairing (k := k) R.left R.right R.boxTerm :=
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+    CategoryTheory.Linear.BoxPairing (k := k) R.left R.right R.boxTerm :=
   letI := modulesLinear k A
-  letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
   { box := fun _ _ => LinearMap.mk₂ k (fun a b => externalTensorProductMap A.hom A.hom a b)
       (fun a a' b => externalTensorProductMap_add_left A.hom A.hom a a' b)
       (fun r a b => externalTensorProductMap_smul_left k A A r a b)
@@ -62,14 +64,14 @@ pairing, is the additive extension of `(a, b) ↦ a ⊠ b`. -/
 theorem moduleBoxPairing_κ_freeAbelianGroupToTensor (R : DiagonalResolution A.hom) (i j : ℕ)
     (z : FreeAddCommGroup (R.FactorPair i j)) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
     (moduleBoxPairing A R).κ i j (freeAbelianGroupToTensor k _ _ z) = R.boxPairing i j z := by
   let := modulesLinear k A
-  let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
   induction z using FreeAddCommGroup.induction_on with
   | zero => simp
   | of p =>
-    simp only [freeAbelianGroupToTensor_of, Linear.BoxPairing.κ_tmul]
+    simp only [freeAbelianGroupToTensor_of, CategoryTheory.Linear.BoxPairing.κ_tmul]
     exact (FreeAddCommGroup.lift_apply_of _ _).symm
   | neg z hz => simp only [map_neg, hz]
   | add z w hz hw => simp only [map_add, hz, hw]
@@ -77,12 +79,12 @@ theorem moduleBoxPairing_κ_freeAbelianGroupToTensor (R : DiagonalResolution A.h
 /-- **The Künneth formula in degree zero**, for the terms of a resolution of the diagonal of a
 proper scheme over a field: `Hom(ℰᵢ, ℰⱼ) ⊗_k Hom(𝒢ᵢ, 𝒢ⱼ) ⟶ Hom(ℰᵢ ⊠ 𝒢ᵢ, ℰⱼ ⊠ 𝒢ⱼ)` is
 bijective. -/
-theorem bijective_moduleBoxPairing_κ [IsProper A.hom] (R : DiagonalResolution A.hom) (i j : ℕ) :
+theorem bijective_moduleBoxPairing_κ [AlgebraicGeometry.IsProper A.hom] (R : DiagonalResolution A.hom) (i j : ℕ) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
     Function.Bijective ((moduleBoxPairing A R).κ i j) := by
   let := modulesLinear k A
-  let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
   have h := DiagonalResolution.isTensorPairing_boxPairing A R i j
   refine ⟨(injective_iff_map_eq_zero _).2 fun t ht => ?_, fun d => ?_⟩
   · obtain ⟨z, rfl⟩ := surjective_freeAbelianGroupToTensor k _ _ t
@@ -96,7 +98,7 @@ theorem bijective_moduleBoxPairing_κ [IsProper A.hom] (R : DiagonalResolution A
 
 section Transformed
 
-variable (B : Over (Spec (.of k))) (R : DiagonalResolution A.hom)
+variable (B : Over (AlgebraicGeometry.Spec (.of k))) (R : DiagonalResolution A.hom)
   (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B.left)
   (hG : ∀ i, IsPerfect (X := A.left.toRingedSpace)
     ((DerivedCategory.singleFunctor A.left.Modules 0).obj (R.right i)))
@@ -164,7 +166,7 @@ def imageLinearMap
       rfl }
 
 /-- The term `ℰᵢ ⊠ F(𝒢ᵢ)` of the transformed complex on `X ×_k Y`. -/
-abbrev transformedTerm (i : ℕ) : DerivedCategory (pullback A.hom B.hom).Modules :=
+abbrev transformedTerm (i : ℕ) : DerivedCategory (Limits.pullback A.hom B.hom).Modules :=
   derivedBox A.hom B.hom ((DerivedCategory.singleFunctor A.left.Modules 0).obj (R.left i))
     (imageOfRight A B R F hG i)
 
@@ -172,8 +174,8 @@ abbrev transformedTerm (i : ℕ) : DerivedCategory (pullback A.hom B.hom).Module
 def transformedBoxPairing
     (hF : letI := modulesLinear k A; letI := modulesLinear k B; F.Linear k) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
-    Linear.BoxPairing (k := k) R.left R.right (transformedTerm A B R F hG) :=
+    letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+    CategoryTheory.Linear.BoxPairing (k := k) R.left R.right (transformedTerm A B R F hG) :=
   letI := modulesLinear k A
   letI := modulesLinear k B
   derivedBoxPairing k R.left R.right
@@ -183,7 +185,7 @@ def transformedBoxPairing
     (fun _ _ _ a a' => (DerivedCategory.singleFunctor A.left.Modules 0).map_comp a a')
     (imageLinearMap A B R F hG hF) (fun _ _ _ b b' => imageOfRightMap_comp A B R F hG b b')
 
-variable [IsProper A.hom]
+variable [AlgebraicGeometry.IsProper A.hom]
 
 /-- The tensor in `Hom(ℰᵢ₊₁, ℰᵢ) ⊗_k Hom(𝒢ᵢ₊₁, 𝒢ᵢ)` whose image under the Künneth map is the
 differential of the resolution of the diagonal. -/
@@ -191,17 +193,17 @@ def resolutionTensor (i : ℕ) :
     letI := modulesLinear k A
     (R.left (i + 1) ⟶ R.left i) ⊗[k] (R.right (i + 1) ⟶ R.right i) :=
   letI := modulesLinear k A
-  letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
   Function.surjInv (bijective_moduleBoxPairing_κ A R (i + 1) i).2 (R.boxDifferential i)
 
 /-- The image of `resolutionTensor` under the Künneth map is the differential
 `ℰᵢ₊₁ ⊠ 𝒢ᵢ₊₁ ⟶ ℰᵢ ⊠ 𝒢ᵢ` of the resolution of the diagonal. -/
 theorem moduleBoxPairing_κ_resolutionTensor (i : ℕ) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
     (moduleBoxPairing A R).κ (i + 1) i (resolutionTensor A R i) = R.boxDifferential i :=
   let := modulesLinear k A
-  let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
   Function.surjInv_eq (bijective_moduleBoxPairing_κ A R (i + 1) i).2 (R.boxDifferential i)
 
 /-- **The differential `ℰᵢ₊₁ ⊠ F(𝒢ᵢ₊₁) ⟶ ℰᵢ ⊠ F(𝒢ᵢ)` of the transformed complex** (0G0A). -/
@@ -209,7 +211,7 @@ def transformedDifferential
     (hF : letI := modulesLinear k A; letI := modulesLinear k B; F.Linear k) (i : ℕ) :
     transformedTerm A B R F hG (i + 1) ⟶ transformedTerm A B R F hG i :=
   letI := modulesLinear k A
-  letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+  letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
   (transformedBoxPairing A B R F hG hF).κ (i + 1) i (resolutionTensor A R i)
 
 /-- **The transformed differentials compose to zero**, so (0G0A) is a complex. -/
@@ -218,8 +220,8 @@ theorem transformedDifferential_comp
     transformedDifferential A B R F hG hF (i + 1) ≫ transformedDifferential A B R F hG hF i =
       0 := by
   let := modulesLinear k A
-  let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
-  let : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+  let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+  let : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
   exact (moduleBoxPairing A R).transport_comp (transformedBoxPairing A B R F hG hF)
     R.boxDifferential R.boxDifferential_comp (resolutionTensor A R)
     (moduleBoxPairing_κ_resolutionTensor A R)
@@ -228,3 +230,4 @@ theorem transformedDifferential_comp
 end Transformed
 
 end AlgebraicGeometry
+end Stacks

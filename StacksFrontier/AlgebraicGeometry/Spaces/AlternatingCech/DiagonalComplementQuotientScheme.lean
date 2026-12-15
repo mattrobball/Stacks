@@ -66,33 +66,35 @@ change of group along `MulEquiv.ulift` changes no orbit.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An endomorphism of a scheme fixing a point and acting trivially on its residue field fixes
 the canonical morphism from the residue-field point. -/
-theorem fromSpecResidueField_comp_of_residueFieldMap_eq {Y : Scheme.{u}} (g : Y ⟶ Y) (y : Y)
+theorem fromSpecResidueField_comp_of_residueFieldMap_eq {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Y) (y : Y)
     (hy : g y = y) (hres : g.residueFieldMap y = (Y.residueFieldCongr hy).hom) :
     Y.fromSpecResidueField y ≫ g = Y.fromSpecResidueField y := by
   have h := g.SpecMap_residueFieldMap_fromSpecResidueField y
-  rw [hres, Scheme.residueFieldCongr_fromSpecResidueField hy] at h
+  rw [hres, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hy] at h
   exact h.symm
 
 namespace Space
 
 section ResidueFieldPoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical point of the presheaf represented by the residue-field point of a scheme in
 the big fppf site: the identity of that object, read as a field-valued point. -/
 def residueFieldObjectPoint (V : BigFppfOver B S hS) (w : V.left.obj)
-    (hw : B.Contains (Spec (.of (V.left.obj.residueField w)))) :
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField w)))) :
     points B S hS (yoneda.obj (residueFieldObject B S hS V w hw)) :=
   (⟨V.left.obj.residueField w, hw, V.left.obj.fromSpecResidueField w ≫ V.hom.hom,
       𝟙 (residueFieldObject B S hS V w hw)⟩ :
@@ -103,7 +105,7 @@ end ResidueFieldPoint
 
 namespace SpacesEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (V : BigFppfOver B S hS)
     (e : yoneda.obj V ≅
@@ -175,7 +177,7 @@ theorem eq_one_of_yoneda_comp_diagonalComplementAut (T : BigFppfOver B S hS)
 /-- If the automorphism of `V` given by `σ` fixes the canonical morphism `Spec κ(w) ⟶ V` of
 underlying schemes, then it fixes the corresponding morphism `residueFieldMap` in the site. -/
 theorem residueFieldMap_comp_schemeAut_eq (w : V.left.obj)
-    (hw : B.Contains (Spec (.of (V.left.obj.residueField w)))) (σ : Equiv.Perm (Fin n))
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField w)))) (σ : Equiv.Perm (Fin n))
     (h : V.left.obj.fromSpecResidueField w ≫
       ((Functor.mapAut V (Over.post B.inclusion)).comp
         (diagonalComplementSchemeAut B S hS X U n hsep V e) σ).asIso.hom.left =
@@ -194,7 +196,7 @@ theorem actsNontriviallyOnFixedResidueFields_diagonalComplementSchemeAut :
       ((Functor.mapAut V (Over.post B.inclusion)).comp
         (diagonalComplementSchemeAut B S hS X U n hsep V e)) := by
   intro σ w hw hσ hres
-  have hcon : B.Contains (Spec (.of (V.left.obj.residueField w))) :=
+  have hcon : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField w))) :=
     B.residueField_spec_contains V.left.property w
   have hbase := fromSpecResidueField_comp_of_residueFieldMap_eq
     (((Functor.mapAut V (Over.post B.inclusion)).comp
@@ -231,7 +233,7 @@ end SpacesEtale
 
 section OrbitCongr
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {G G' : Type*} [Group G] [Group G']
     {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [∀ T, MulAction G (Y.obj T)]
     [∀ T, MulAction G' (Y'.obj T)]
@@ -283,7 +285,7 @@ end OrbitCongr
 
 namespace SpacesEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (V : BigFppfOver B S hS)
     (e : yoneda.obj V ≅
@@ -363,3 +365,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,13 +22,15 @@ builds these evaluation morphisms.
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of presheaves from a family of maps on representable sources, natural in the
 source. -/
@@ -58,11 +60,12 @@ theorem comp_natTransOfYoneda {C : Type w} [Category.{v} C] {F F' : Cᵒᵖ ⥤ 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesHomSheafCounit
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
@@ -70,11 +73,11 @@ local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesHomShe
 
 /-- Pullbacks in presheaves on `BigFppfOver B S hS`, given directly (see above). -/
 local instance (priority := high) hasPullbacks_presheaf_FormalGlueingSpacesHomSheafCounit
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {D : FormalGlueingSituation B S hS} {G : glueingData D}
 
 /-- The first component of the pair underlying a section `s` of `homPresheaf D G` corresponds,
@@ -129,7 +132,7 @@ theorem legEval₀_restrict
 /-- For a section `x` of `P ×_X J`, the first component of the pair underlying its `P`-component is
 its `J`-component followed by `j`. -/
 theorem symm_yonedaEquiv_fst {W : BigFppfOver B S hS}
-    (x : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j) :
+    (x : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j) :
     ((equivShrink (glueSections D G W)).symm
       (yonedaEquiv (x ≫ pullback.fst (homPresheafProjection D G) j))).1 =
         (x ≫ pullback.snd (homPresheafProjection D G) j) ≫ j := by
@@ -138,7 +141,7 @@ theorem symm_yonedaEquiv_fst {W : BigFppfOver B S hS}
 
 /-- The evaluation of a leg on a section of `P ×_X J`. -/
 noncomputable def legEvalYoneda {W : BigFppfOver B S hS}
-    (x : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j) : yoneda.obj W ⟶ M.left :=
+    (x : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j) : yoneda.obj W ⟶ M.left :=
   legEval₀ j M leg ((equivShrink (glueSections D G W)).symm
       (yonedaEquiv (x ≫ pullback.fst (homPresheafProjection D G) j)))
     (x ≫ pullback.snd (homPresheafProjection D G) j) (symm_yonedaEquiv_fst j x)
@@ -148,7 +151,7 @@ theorem legEvalYoneda_naturality
     (hleg : ∀ {A A' : Over D.X} (h : A ⟶ A') (φ : (restrictionDiagram D).obj A' ⟶ G.obj),
       leg A ((restrictionDiagram D).map h ≫ φ) = (Over.pullback j).map h ≫ leg A' φ)
     {W W' : BigFppfOver B S hS} (g : W' ⟶ W)
-    (x : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j) :
+    (x : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j) :
     legEvalYoneda j M leg (yoneda.map g ≫ x) = yoneda.map g ≫ legEvalYoneda j M leg x := by
   have key := legEval₀_restrict j M leg hleg g
     ((equivShrink (glueSections D G W)).symm
@@ -167,7 +170,7 @@ value of the `J`-component of `φ` at the section `(id, b)`. -/
 noncomputable def legEval
     (hleg : ∀ {A A' : Over D.X} (h : A ⟶ A') (φ : (restrictionDiagram D).obj A' ⟶ G.obj),
       leg A ((restrictionDiagram D).map h ≫ φ) = (Over.pullback j).map h ≫ leg A' φ) :
-    pullback (homPresheafProjection D G) j ⟶ M.left :=
+    Limits.pullback (homPresheafProjection D G) j ⟶ M.left :=
   natTransOfYoneda (fun _ x => legEvalYoneda j M leg x)
     (by intro W W' g x; exact legEvalYoneda_naturality j M leg hleg g x)
 
@@ -175,7 +178,7 @@ noncomputable def legEval
 theorem comp_legEval
     (hleg : ∀ {A A' : Over D.X} (h : A ⟶ A') (φ : (restrictionDiagram D).obj A' ⟶ G.obj),
       leg A ((restrictionDiagram D).map h ≫ φ) = (Over.pullback j).map h ≫ leg A' φ)
-    {W : BigFppfOver B S hS} (x : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j) :
+    {W : BigFppfOver B S hS} (x : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j) :
     x ≫ legEval j M leg hleg = legEvalYoneda j M leg x :=
   comp_natTransOfYoneda (fun _ x => legEvalYoneda j M leg x)
     (by intro W W' g x; exact legEvalYoneda_naturality j M leg hleg g x) x
@@ -194,7 +197,7 @@ theorem legEval_hom
 
 /-- `legEvalYoneda` computed from any description of the pair underlying a section. -/
 theorem legEvalYoneda_eq {W : BigFppfOver B S hS}
-    (x : yoneda.obj W ⟶ pullback (homPresheafProjection D G) j) (t : glueSections D G W)
+    (x : yoneda.obj W ⟶ Limits.pullback (homPresheafProjection D G) j) (t : glueSections D G W)
     (ht : (equivShrink (glueSections D G W)).symm
       (yonedaEquiv (x ≫ pullback.fst (homPresheafProjection D G) j)) = t)
     (h : t.1 = (x ≫ pullback.snd (homPresheafProjection D G) j) ≫ j) :
@@ -223,7 +226,7 @@ theorem legEval₀_ofSpace
 /-- The canonical morphism `T ⟶ P` attached to `θ : F(T) ⟶ G`, base changed to `J`. -/
 noncomputable def toHomPresheafPullback (T : spacesOverX D)
     (θ : (formalGlueingFunctor D).1.obj T ⟶ G) :
-    pullback T.obj.hom j ⟶ pullback (homPresheafProjection D G) j :=
+    Limits.pullback T.obj.hom j ⟶ Limits.pullback (homPresheafProjection D G) j :=
   pullback.lift (pullback.fst T.obj.hom j ≫ toHomPresheaf D T ≫ homPresheafMap D θ)
     (pullback.snd T.obj.hom j) (by
       have h1 : toHomPresheaf D T ≫ homPresheafMap D θ ≫ homPresheafProjection D G =
@@ -267,3 +270,4 @@ theorem legEval_toHomPresheaf
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

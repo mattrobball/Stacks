@@ -25,6 +25,7 @@ presheaf to the constant sheaf is harmless because the fiber functor inverts the
 which sheafification inverts, so `toSheafify` becomes an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -32,6 +33,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w vC uC vA uA
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 /-- **The fiber of a constant sheaf is its value.** For a point `p` of a site `(C, J)` and an
 object `M` of the coefficient category, the fiber of the constant sheaf on `M` at `p` is
@@ -43,7 +45,7 @@ public noncomputable def constantFiberIso
     (p : GrothendieckTopology.Point.{w} J) (M : A) :
     p.sheafFiber.obj ((constantSheaf J A).obj M) ≅ M := by
   let P := (Functor.const Cᵒᵖ).obj M
-  haveI : IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
+  haveI : CategoryTheory.IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
   let e : p.presheafFiber.obj P ≅ M :=
     (colimit.isColimit _).coconePointUniqueUpToIso
       (Limits.isColimitConstCocone p.fiber.Elementsᵒᵖ M)
@@ -52,3 +54,4 @@ public noncomputable def constantFiberIso
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

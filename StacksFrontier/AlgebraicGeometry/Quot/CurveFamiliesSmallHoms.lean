@@ -39,18 +39,20 @@ model and the equivalence over the site, and transports algebraicity to it (Stac
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Morphisms between two algebraic spaces over `S` form a `u`-small type: a morphism is
 determined by its composite with a surjective étale atlas of the source, and those composites are
 sections of the target over a scheme of the site. -/
-theorem small_hom_algebraicSpaces (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem small_hom_algebraicSpaces (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : AlgebraicSpaces B S hS) : Small.{u} (X ⟶ Y) := by
   obtain ⟨U, b, hsurj, het⟩ := X.property.exists_atlas
   exact small_of_injective (f := fun φ : X ⟶ Y => yonedaEquiv (b ≫ φ.hom)) fun _ _ h =>
@@ -89,15 +91,15 @@ def curvesShrinkHomsEquivalenceOver :
 
 /-- The small-hom model of the stack of curves is fibred in groupoids. -/
 theorem curvesSmallProjection_isFiberedInGroupoids :
-    (curvesSmallProjection B hZ).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (curvesSmallProjection B hZ)) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (curvesShrinkHomsEquivalenceOver B hZ).symm (curvesFiberedCategory B hZ).property
 
 /-- The stack of curves with small hom-sets, as a category fibred in groupoids over the big fppf
 site. -/
 abbrev curvesSmallFiberedCategory :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (curvesSmallProjection B hZ))
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (curvesSmallProjection B hZ))
     (curvesSmallProjection_isFiberedInGroupoids B hZ)
 
 /-- **Algebraicity transfers to the small-hom model** (Stacks 03YQ, the two categories in
@@ -121,3 +123,4 @@ abbrev curvesShrinkHomsAlgebraicStack
 end AlgebraicGeometry
 
 end
+end Stacks

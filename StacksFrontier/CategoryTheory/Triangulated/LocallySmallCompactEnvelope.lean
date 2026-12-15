@@ -20,10 +20,11 @@ half of Stacks 09SR, transported from a model with small morphisms.
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  _root_.CategoryTheory.ObjectProperty
 
 universe w v u
 
@@ -68,7 +69,7 @@ variable {T : Type u} [Category.{v} T] [Preadditive T] [HasZeroObject T] [HasShi
 a compact weak generator of `T`, then the triangulated envelope of `E` consists exactly of the
 compact objects of `T`. -/
 theorem triangEnvelope_eq_isCompactObject_of_locallySmall (E : T)
-    (hEc : IsCompactObject.{w} E) (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (hEc : IsCompactObject.{w} E) (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     (ObjectProperty.singleton E).triangEnvelope = IsCompactObject.{w, _, _} (C := T) := by
   obtain ⟨D, _, _, _, _, _, _, e, _, _, _, _, _, _, hD⟩ :=
     exists_triangulatedEquivalence_of_locallySmall.{w} T
@@ -76,12 +77,12 @@ theorem triangEnvelope_eq_isCompactObject_of_locallySmall (E : T)
   have : HasCoproducts.{w} D := ⟨fun _ => Adjunction.hasColimitsOfShape_of_equivalence e.inverse⟩
   have hEs : IsCompactObject.{w} (e.functor.obj E) :=
     (isCompactObject_iff_isCompactObject_obj e.functor E).1 hEc
-  have hgen : (ObjectProperty.singleton (e.functor.obj E)).IsWeakTriangulatedGenerator := by
+  have hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (e.functor.obj E))) := by
     have h := isWeakTriangulatedGenerator_ofObj_of_equivalence e (fun _ : PUnit.{w + 1} => E)
       (by rwa [ofObj_punit_eq_singleton_aux])
     rwa [ofObj_punit_eq_singleton_aux] at h
   have hD' :=
-    (isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+    (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       (e.functor.obj E)).1 hgen |>.1
   ext X
   constructor
@@ -105,3 +106,4 @@ theorem triangEnvelope_eq_isCompactObject_of_locallySmall (E : T)
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

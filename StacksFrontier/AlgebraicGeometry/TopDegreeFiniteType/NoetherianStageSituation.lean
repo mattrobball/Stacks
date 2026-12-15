@@ -112,16 +112,16 @@ end AlgebraMap
 
 section Coherent
 
-variable [IsProper g] [IsAffine S] [IsNoetherian S]
+variable [IsProper g] [IsAffine S] [AlgebraicGeometry.IsNoetherian S]
 
 /-- For a proper morphism `g : X ⟶ S` to an affine Noetherian scheme, if `H ʲ (X, G) = 0` for
 every coherent `G` and every natural number `j > i`, then `R ʲ g_* G = 0` for every
 quasi-coherent `G` and every integer `j > i`. -/
 theorem vanishes_above_of_forall_isCoherent (i : ℕ)
-    (h : ∀ j : ℕ, i < j → ∀ G : X.Modules, G.IsCoherent →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus (j : ℤ)).obj G)) :
+    (h : ∀ j : ℕ, i < j → ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) →
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (j : ℤ))).obj G)) :
     ∀ j : ℤ, (i : ℤ) < j → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus j).obj G) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) j)).obj G) := by
   have _ : CompactSpace (X : Type u) := QuasiCompact.compactSpace_of_compactSpace g
   have _ : QuasiSeparatedSpace (X : Type u) := quasiSeparatedSpace_of_quasiSeparated g
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
@@ -142,7 +142,7 @@ section Situation
 
 variable [IsProper g] [IsAffine S] (i : ℕ)
   (hvan : ∀ j : ℤ, (i : ℤ) < j → ∀ G : X.Modules, G.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus j).obj G))
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) j)).obj G))
 
 /-- The base-changed source of the situation is `X` itself. -/
 lemma situation_X' : (TopDegreeFiniteType.situation g i hvan).X' = X := rfl
@@ -159,9 +159,9 @@ ring map by `baseRingToSections_eq_appTop`. -/
 lemma topDegreeCohomology_eq (F : X.Modules) (hF : F.IsQuasicoherent) :
     (TopDegreeFiniteType.situation g i hvan).topDegreeCohomology ⟨F, hF⟩ =
       (ModuleCat.restrictScalars g.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived i).obj F) :=
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived i).obj F) :=
   congrArg (fun φ => (ModuleCat.restrictScalars φ).obj
-    (((moduleGlobalSections X).rightDerived i).obj F)) (baseRingToSections_eq_appTop g)
+    (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived i).obj F)) (baseRingToSections_eq_appTop g)
 
 end Situation
 

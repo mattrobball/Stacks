@@ -34,16 +34,18 @@ the same pair of underlying morphisms on either side.
   `AlgebraicGeometry.Space.groupCompIso_hom_snd`: the components of `groupCompIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B B' : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {hB' : IsAlgebraicSpace 𝒞 S hS B'}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB} {G' : GroupAlgebraicSpace 𝒞 S hS B' hB'}
@@ -563,3 +565,4 @@ end TorsorsFor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

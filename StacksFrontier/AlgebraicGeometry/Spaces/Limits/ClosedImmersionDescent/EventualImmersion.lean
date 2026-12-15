@@ -78,28 +78,30 @@ The private auxiliaries of the inverse system of affine base changes are used he
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] affinePullbackTail_nonempty affinePullbackTail_isDirected
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_eventualImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_eventualImmersion
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 private instance hasFiniteProducts_presheaf_eventualImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasFiniteProducts ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- An immersion of algebraic spaces is recognised on one surjective étale chart of its target:
@@ -108,13 +110,13 @@ the underlying morphism of schemes of `k` is an immersion, then `g` is an immers
 fourth criterion of Stacks 03M4 at the immersions, with effective descent of immersions along
 surjective étale morphisms discharged. -/
 private lemma isImmersion_of_isPullback_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY' : IsAlgebraicSpace B S hS Y') (hX' : IsAlgebraicSpace B S hS X') (g : Y' ⟶ X')
     {W' U' : BigFppfOver B S hS} (p : yoneda.obj U' ⟶ X')
-    (hpS : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hpS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hpE : (MorphismProperty.inverseImage (@Etale.{u})
+    (hpE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (k : W' ⟶ U') (m : yoneda.obj W' ⟶ Y') (sq : IsPullback (yoneda.map k) m p g)
     (hk : _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map k)) :
@@ -143,13 +145,13 @@ private lemma isImmersion_of_isPullback_chart
 /-- The preimage of a quasi-compact open subspace along an affine morphism of algebraic spaces
 is quasi-compact. -/
 private lemma isQuasiCompactSpace_preimage_of_isAffineHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : X ⟶ Y) (V : Subfunctor Y)
     (hV : IsOpenSubspace B S hS V) (hVp : IsOpenSubspace B S hS (V.preimage p))
     (hVqc : IsQuasiCompactSpace B S hS V.toFunctor) (hp : IsAffineHom B S hS p) :
     IsQuasiCompactSpace B S hS (V.preimage p).toFunctor := by
   have haff : IsAffineHom B S hS (V.fromPreimage p) :=
-    isAffineHom_of_isPullback (Subfunctor.isPullback_fromPreimage V p).flip hp
+    isAffineHom_of_isPullback (CategoryTheory.Subfunctor.isPullback_fromPreimage V p).flip hp
   have hq : IsQuasiCompact B S hS (V.fromPreimage p) := by
     refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hVp.1 hV.1 _
       fun T hT k => ?_
@@ -173,7 +175,7 @@ immersion into the limit along an affine étale atlas of a stage is represented 
 of the site immersed into the limit of the affine base changes of the stages, computed in the
 category of schemes. -/
 private lemma exists_chart_representation_of_isImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj (op i)))
@@ -183,10 +185,10 @@ private lemma exists_chart_representation_of_isImmersion
     (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ limit D)
     (hImmersion : Space.IsImmersion B S hS f)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     ∃ (V : BigFppfOver B S hS)
-      (eV : yoneda.obj V ≅ pullback (f ≫ limit.π D (op i₀)) p₀)
+      (eV : yoneda.obj V ≅ Limits.pullback (f ≫ limit.π D (op i₀)) p₀)
       (k : ∀ j : (AffinePullbackTail I i₀)ᵒᵖ,
         V ⟶ (affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀).obj j)
       (sc : Cone (affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀ ⋙
@@ -204,28 +206,28 @@ private lemma exists_chart_representation_of_isImmersion
   let F := Over.post (X := B.obj hS) B.inclusion
   let T := BigFppfOver.toScheme B S hS
   let R := restrictedPoints F
-  let E := (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf
+  let E := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf
   let C := (MorphismProperty.inverseImage
     (@_root_.AlgebraicGeometry.IsImmersion.{u}) T).presheaf
   let J := AffinePullbackTail I i₀
-  let : IsConnected Jᵒᵖ := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected Jᵒᵖ := IsCofiltered.isConnected _
   let A := affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀
   let P := affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀
   let eA := affinePullbackChosenPresheafDiagramIsoCanonical
     B S hS D hAffine i₀ U₀ hU₀ p₀
   let cc := affinePullbackCanonicalLimitCone B S hS D i₀ U₀ p₀
   let pc : Cone (A ⋙ yoneda) :=
-    { pt := pullback (limit.π D (op i₀)) p₀
+    { pt := Limits.pullback (limit.π D (op i₀)) p₀
       π := ((Cone.postcompose eA.inv).obj cc).π }
   have hpc : IsLimit pc := (IsLimit.postcomposeHomEquiv eA.symm cc).symm
     (affinePullbackCanonicalLimitCone_isLimit B S hS D i₀ U₀ p₀)
-  have hAs (j) : IsAffine (T.obj (A.obj j)) :=
+  have hAs (j) : AlgebraicGeometry.IsAffine (T.obj (A.obj j)) :=
     affinePullbackSchemeDiagram_obj_isAffine B S hS D hAffine i₀ U₀ hU₀ p₀ j
   obtain ⟨lc, ⟨hlc⟩, hla, e, he⟩ := exists_over_limit_of_affine B S hS A
     (affinePullbackSchemeLimitCone B S hS D hAffine i₀ U₀ hU₀ p₀)
     (affinePullbackSchemeLimitCone_isLimit B S hS D hAffine i₀ U₀ hU₀ p₀)
     hAs pc hpc
-  have : IsAffine lc.pt.left := hla
+  have : AlgebraicGeometry.IsAffine lc.pt.left := hla
   let shA : Jᵒᵖ ⥤ Sheaf (BigFppfOver.topology B S hS) (Type u) := {
     obj j := ⟨yoneda.obj (A.obj j),
       (isAlgebraicSpace_yoneda B S hS (A.obj j)).isSheaf⟩
@@ -238,16 +240,16 @@ private lemma exists_chart_representation_of_isImmersion
   have hps : Presheaf.IsSheaf _ pc.pt := Sheaf.isSheaf_of_isLimit shA pc hpc
   have hls : Presheaf.IsSheaf _ (R.obj lc.pt) :=
     (Presheaf.isSheaf_of_iso_iff e).mpr hps
-  let G := pullback (f ≫ limit.π D (op i₀)) p₀
+  let G := Limits.pullback (f ≫ limit.π D (op i₀)) p₀
   let a : G ⟶ Y := pullback.fst _ _
   let b : G ⟶ yoneda.obj U₀ := pullback.snd _ _
-  have hG := _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS
+  have hG := isAlgebraicSpace_pullback B S hS
     (f ≫ limit.π D (op i₀)) p₀ hY
     (isAlgebraicSpace_yoneda B S hS U₀) (hD i₀)
   have hcond : (a ≫ f) ≫ limit.π D (op i₀) = b ≫ p₀ := by
     simpa only [Category.assoc, a, b] using
       pullback.condition (f := f ≫ limit.π D (op i₀)) (g := p₀)
-  let d : G ⟶ pullback (limit.π D (op i₀)) p₀ := pullback.lift (a ≫ f) b hcond
+  let d : G ⟶ Limits.pullback (limit.π D (op i₀)) p₀ := pullback.lift (a ≫ f) b hcond
   have hdfst : d ≫ pullback.fst (limit.π D (op i₀)) p₀ = a ≫ f := pullback.lift_fst _ _ _
   have hdsnd : d ≫ pullback.snd (limit.π D (op i₀)) p₀ = b := pullback.lift_snd _ _ _
   have hd : IsPullback d a (pullback.fst (limit.π D (op i₀)) p₀) f := by
@@ -332,7 +334,7 @@ is quasi-compact. The scheme-level input is Stacks 081B, part (2), in the form
 `AlgebraicGeometry.EventualLimit.eventually_isImmersion_comp_π_app`, and the descent to the
 stages uses effective descent of immersions along surjective étale morphisms. -/
 private lemma eventually_isImmersion_of_affine_atlas
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj (op i)))
@@ -342,27 +344,27 @@ private lemma eventually_isImmersion_of_affine_atlas
     (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ limit D)
     (hImmersion : Space.IsImmersion B S hS f)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀))
-    (hpS : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hpS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀)
-    (hpE : (MorphismProperty.inverseImage (@Etale.{u})
+    (hpE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀)
     (hFinite : Space.IsLocallyOfFiniteType B S hS (f ≫ limit.π D (op i₀)))
-    (hGqc : IsQuasiCompactSpace B S hS (pullback (f ≫ limit.π D (op i₀)) p₀)) :
+    (hGqc : IsQuasiCompactSpace B S hS (Limits.pullback (f ≫ limit.π D (op i₀)) p₀)) :
     ∀ᶠ i in atTop, Space.IsImmersion B S hS (f ≫ limit.π D (op i)) := by
   classical
   let T := BigFppfOver.toScheme B S hS
-  let E := (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf
+  let E := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf
   let J := AffinePullbackTail I i₀
   let A := affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀
   let P := affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀
-  have hAs (j) : IsAffine (T.obj (A.obj j)) :=
+  have hAs (j) : AlgebraicGeometry.IsAffine (T.obj (A.obj j)) :=
     affinePullbackSchemeDiagram_obj_isAffine B S hS D hAffine i₀ U₀ hU₀ p₀ j
   obtain ⟨V, eV, k, sc, hsc, vl, hvcl, hks, hkP, hkQ⟩ :=
     exists_chart_representation_of_isImmersion B S hS D hD hAffine hY f hImmersion i₀ U₀ hU₀ p₀
-  let a : pullback (f ≫ limit.π D (op i₀)) p₀ ⟶ Y := pullback.fst _ _
-  let b : pullback (f ≫ limit.π D (op i₀)) p₀ ⟶ yoneda.obj U₀ := pullback.snd _ _
+  let a : Limits.pullback (f ≫ limit.π D (op i₀)) p₀ ⟶ Y := pullback.fst _ _
+  let b : Limits.pullback (f ≫ limit.π D (op i₀)) p₀ ⟶ yoneda.obj U₀ := pullback.snd _ _
   have : CompactSpace (T.obj V) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       (isQuasiCompactSpace_of_iso B S hS eV.symm hGqc)
@@ -373,7 +375,7 @@ private lemma eventually_isImmersion_of_affine_atlas
   have hPE (j : Jᵒᵖ) : E (P j.unop).p :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (P j.unop).isPullback.flip hpE
-  have hft : LocallyOfFiniteType (T.map (k (op j₀))) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (T.map (k (op j₀))) :=
     hFinite V (A.obj (op j₀)) (eV.hom ≫ a) (P j₀).p (k (op j₀))
       hVE (hPE (op j₀)) (by simpa only [Category.assoc] using hkP (op j₀))
   let τ : A ⋙ T ⟶ (Functor.const Jᵒᵖ).obj (T.obj (A.obj (op j₀))) := {
@@ -387,20 +389,20 @@ private lemma eventually_isImmersion_of_affine_atlas
     ext j
     exact sc.w (homOfLE (show j₀ ≤ j.unop from j.unop.property)).op
   let s₀ : sc.pt ⟶ T.obj (A.obj (op j₀)) := sc.π.app (op j₀)
-  have hlft : LocallyOfFiniteType (vl ≫ s₀) := by
-    have h : LocallyOfFiniteType (T.map (k (op j₀))) := hft
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (vl ≫ s₀) := by
+    have h : AlgebraicGeometry.LocallyOfFiniteType (T.map (k (op j₀))) := hft
     rw [hks (op j₀)] at h
     exact h
   have := hlft
-  let (j : Jᵒᵖ) : IsAffine ((A ⋙ T).obj j) := hAs j
+  let (j : Jᵒᵖ) : AlgebraicGeometry.IsAffine ((A ⋙ T).obj j) := hAs j
   have (j : J) : CompactSpace ((A ⋙ T).obj (op j)) := by
-    rw [compactSpace_iff_quasiCompact]
+    rw [AlgebraicGeometry.compactSpace_iff_quasiCompact]
     infer_instance
   have {j l : J} (h : j ≤ l) :
       _root_.AlgebraicGeometry.IsAffineHom ((A ⋙ T).map (homOfLE h).op) :=
-    isAffineHom_of_isAffine _
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   have hEventually :=
-    _root_.AlgebraicGeometry.EventualLimit.eventually_isImmersion_comp_π_app
+    EventualLimit.eventually_isImmersion_comp_π_app
       (A ⋙ T) τ sc hsc s₀ vl hτ
   obtain ⟨j, hj⟩ := eventually_atTop.1 hEventually
   refine eventually_atTop.2 ⟨j.val, fun i hi => ?_⟩
@@ -422,7 +424,7 @@ private lemma eventually_isImmersion_of_affine_atlas
     exact hOuter
   have hSquare := hOuter'.of_right (hkP (op l)) (P l).isPullback.flip
   have hpS' := (MorphismProperty.relative_isStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Surjective.{u}) T)).of_isPullback
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) T)).of_isPullback
         (P l).isPullback.flip hpS
   exact isImmersion_of_isPullback_chart B S hS hY (hD i) (f ≫ limit.π D (op i)) (P l).p hpS'
     (hPE (op l)) (k (op l)) (eV.hom ≫ a) hSquare this
@@ -444,9 +446,9 @@ of the target; that is the step which transports the scheme-level statement
 The hypothesis is discharged in
 `AlgebraicGeometry.Space.eventually_isClosedImmersion_comp_limitπ'`, which carries the tag. -/
 theorem eventually_isClosedImmersion_comp_limitπ
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (Bspace : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hBspace : IsAlgebraicSpace B S hS Bspace)
@@ -498,7 +500,7 @@ algebraic space `Bspace`, with affine transition morphisms and quasi-compact sta
 is a closed immersion for all sufficiently large `i`. -/
 @[stacks 0828 "part (1): closed immersions"]
 theorem eventually_isClosedImmersion_comp_limitπ'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (Bspace : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u)
     (algebraicBase : IsAlgebraicSpace B S contains Bspace)
@@ -523,7 +525,7 @@ theorem eventually_isClosedImmersion_comp_limitπ'
 
 section Immersions
 
-open Cardinal
+open _root_.Cardinal
 
 /-- The eventual immersion into the stages of a directed limit of algebraic spaces with affine
 transition morphisms, for an immersion `f : Y ⟶ X` whose source is quasi-compact and locally of
@@ -536,7 +538,7 @@ to the inverse system of quasi-compact open subspaces of the stages supplied by
 Stacks 0828, part (2), with no bound on the index set and quasi-separated stages, is
 `AlgebraicGeometry.Space.eventually_isImmersion_comp_limitπ`. -/
 theorem eventually_isImmersion_comp_limitπ_of_small
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (small : #I < B.cutoff.ord.cof)
     (Bspace : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u)
@@ -577,7 +579,7 @@ theorem eventually_isImmersion_comp_limitπ_of_small
     isLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit D) a
   have _hbc : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S contains))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hf' : IsImmersion B S contains (f ≫ e.hom) :=
@@ -609,8 +611,8 @@ theorem eventually_isImmersion_comp_limitπ_of_small
           (Category.comp_id _).symm }
   have hσ : ∀ j, ct.π.app j ≫ τ.app j = limit.π D (op i₀) := fun j =>
     limit.w D (homOfLE j.unop.property).op
-  have hcE : IsLimit (Subfunctor.preimageCone τ V hσ) :=
-    Subfunctor.isLimitPreimageCone τ V hσ hct
+  have hcE : IsLimit (CategoryTheory.Subfunctor.preimageCone τ V hσ) :=
+    CategoryTheory.Subfunctor.isLimitPreimageCone τ V hσ hct
   have hctπ : ∀ j, ct.π.app j = limit.π D (G.obj j) := fun _ => rfl
   -- Each stage of the system of preimages is a quasi-compact open subspace.
   have hVp : ∀ j : (LimitTail I i₀)ᵒᵖ, IsOpenSubspace B S contains (V.preimage (τ.app j)) :=
@@ -619,27 +621,27 @@ theorem eventually_isImmersion_comp_limitπ_of_small
   have hτaff : ∀ j : (LimitTail I i₀)ᵒᵖ, IsAffineHom B S contains (τ.app j) := fun j =>
     affine j.unop.property
   have hEqc : ∀ j : LimitTail I i₀,
-      IsQuasiCompactSpace B S contains ((Subfunctor.preimageDiagram τ V).obj (op j)) := by
+      IsQuasiCompactSpace B S contains ((CategoryTheory.Subfunctor.preimageDiagram τ V).obj (op j)) := by
     intro j
     exact isQuasiCompactSpace_preimage_of_isAffineHom B S contains (τ.app (op j)) V hVopen
       (hVp (op j)) hVqc (hτaff (op j))
   have hEaff : ∀ ⦃x y : LimitTail I i₀⦄ (h : x ≤ y),
-      IsAffineHom B S contains ((Subfunctor.preimageDiagram τ V).map (homOfLE h).op) := by
+      IsAffineHom B S contains ((CategoryTheory.Subfunctor.preimageDiagram τ V).map (homOfLE h).op) := by
     intro x y h
     exact isAffineHom_of_isPullback
-      (Subfunctor.isPullback_preimageDiagram_map τ V (homOfLE h).op).flip
+      (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V (homOfLE h).op).flip
       (affine (show x.val ≤ y.val from h))
   -- The structure morphisms of the system of preimages over the base.
-  let tE : Subfunctor.preimageDiagram τ V ⟶
+  let tE : CategoryTheory.Subfunctor.preimageDiagram τ V ⟶
       (Functor.const ((LimitTail I i₀)ᵒᵖ)).obj Bspace :=
     { app := fun j => (V.preimage (τ.app j)).ι ≫ t.app (G.obj j)
       naturality := fun j k φ => by
-        have hw := (Subfunctor.isPullback_preimageDiagram_map τ V φ).w
+        have hw := (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V φ).w
         have hn := t.naturality (G.map φ)
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at hn
-        have h1 : (Subfunctor.preimageDiagram τ V).map φ ≫
+        have h1 : (CategoryTheory.Subfunctor.preimageDiagram τ V).map φ ≫
               ((V.preimage (τ.app k)).ι ≫ t.app (G.obj k))
-            = ((Subfunctor.preimageDiagram τ V).map φ ≫ (V.preimage (τ.app k)).ι) ≫
+            = ((CategoryTheory.Subfunctor.preimageDiagram τ V).map φ ≫ (V.preimage (τ.app k)).ι) ≫
               t.app (G.obj k) := (Category.assoc _ _ _).symm
         have h2 := congrArg (· ≫ t.app (G.obj k)) hw
         have h3 : ((V.preimage (τ.app j)).ι ≫ (G ⋙ D).map φ) ≫ t.app (G.obj k)
@@ -655,16 +657,16 @@ theorem eventually_isImmersion_comp_limitπ_of_small
       rw [← Category.assoc, he a]; exact h
     rw [← h2]
     simp
-  let sE : (Subfunctor.preimageCone τ V hσ).pt ⟶ Bspace :=
+  let sE : (CategoryTheory.Subfunctor.preimageCone τ V hσ).pt ⟶ Bspace :=
     (V.preimage (limit.π D (op i₀))).ι ≫ e.inv ≫ s
-  have hcommE : (Subfunctor.preimageCone τ V hσ).π ≫ tE
+  have hcommE : (CategoryTheory.Subfunctor.preimageCone τ V hσ).π ≫ tE
       = (Functor.const ((LimitTail I i₀)ᵒᵖ)).map sE := by
     refine NatTrans.ext (funext fun j => ?_)
-    have h1 : (Subfunctor.preimageCone τ V hσ).π.app j ≫ (V.preimage (τ.app j)).ι
+    have h1 : (CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app j ≫ (V.preimage (τ.app j)).ι
         = (V.preimage (limit.π D (op i₀))).ι ≫ ct.π.app j := rfl
-    have h0 : ((Subfunctor.preimageCone τ V hσ).π.app j ≫ (V.preimage (τ.app j)).ι) ≫
+    have h0 : ((CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app j ≫ (V.preimage (τ.app j)).ι) ≫
           t.app (G.obj j)
-        = (Subfunctor.preimageCone τ V hσ).π.app j ≫
+        = (CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app j ≫
           ((V.preimage (τ.app j)).ι ≫ t.app (G.obj j)) := Category.assoc _ _ _
     have h2 := congrArg (· ≫ t.app (G.obj j)) h1
     have h3 : ((V.preimage (limit.π D (op i₀))).ι ≫ ct.π.app j) ≫ t.app (G.obj j)
@@ -681,22 +683,22 @@ theorem eventually_isImmersion_comp_limitπ_of_small
     exact finiteType
   -- Part (1) at the system of quasi-compact opens.
   have hres := eventually_isClosedImmersion_comp_limitπ' B S contains Bspace algebraicBase
-    (Subfunctor.preimageDiagram τ V) (fun j => (hVp (op j)).1) tE
-    (Subfunctor.preimageCone τ V hσ) hcE sE hcommE Y algebraic g hEqc hEaff hFT hgclosed
+    (CategoryTheory.Subfunctor.preimageDiagram τ V) (fun j => (hVp (op j)).1) tE
+    (CategoryTheory.Subfunctor.preimageCone τ V hσ) hcE sE hcommE Y algebraic g hEqc hEaff hFT hgclosed
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 hres
   refine eventually_atTop.2 ⟨j₀.val, fun i hi => ?_⟩
   have hclo := hj₀ ⟨i, j₀.property.trans hi⟩ hi
   have himm : IsImmersion B S contains
-      ((g ≫ (Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩)) ≫
+      ((g ≫ (CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩)) ≫
         (V.preimage (τ.app (op ⟨i, j₀.property.trans hi⟩))).ι) :=
     isImmersion_comp B S contains _ _ (isImmersion_of_isClosedImmersion B S contains hclo)
       (isImmersion_of_isOpenImmersion B S contains (hVp (op ⟨i, j₀.property.trans hi⟩)).2)
-  have k1 : (g ≫ (Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩)) ≫
+  have k1 : (g ≫ (CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩)) ≫
         (V.preimage (τ.app (op ⟨i, j₀.property.trans hi⟩))).ι
-      = g ≫ ((Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩) ≫
+      = g ≫ ((CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩) ≫
         (V.preimage (τ.app (op ⟨i, j₀.property.trans hi⟩))).ι) := Category.assoc _ _ _
   have k2 := congrArg (g ≫ ·)
-    (show (Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩) ≫
+    (show (CategoryTheory.Subfunctor.preimageCone τ V hσ).π.app (op ⟨i, j₀.property.trans hi⟩) ≫
           (V.preimage (τ.app (op ⟨i, j₀.property.trans hi⟩))).ι
         = (V.preimage (limit.π D (op i₀))).ι ≫ limit.π D (op i) from rfl)
   have k3 : g ≫ ((V.preimage (limit.π D (op i₀))).ι ≫ limit.π D (op i))
@@ -723,7 +725,7 @@ morphisms; quasi-separatedness of `Xᵢ₀` makes the base change of `Y` to the 
 -/
 @[stacks 0828 "part (2): immersions"]
 theorem eventually_isImmersion_comp_limitπ
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (contains : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (contains : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (Bspace : (BigFppfOver B S contains)ᵒᵖ ⥤ Type u)
     (algebraicBase : IsAlgebraicSpace B S contains Bspace)
@@ -764,9 +766,9 @@ theorem eventually_isImmersion_comp_limitπ
   have hσ : ∀ j, ct.π.app j ≫ τ.app j = c.π.app (op i₀) := fun j =>
     c.w (homOfLE j.unop.property).op
   -- The system of preimages of `V`, and its limit.
-  let E := Subfunctor.preimageDiagram τ V
-  let cE := Subfunctor.preimageCone τ V hσ
-  have hcE : IsLimit cE := Subfunctor.isLimitPreimageCone τ V hσ hct
+  let E := CategoryTheory.Subfunctor.preimageDiagram τ V
+  let cE := CategoryTheory.Subfunctor.preimageCone τ V hσ
+  have hcE : IsLimit cE := CategoryTheory.Subfunctor.isLimitPreimageCone τ V hσ hct
   have hVp : ∀ j : (LimitTail I i₀)ᵒᵖ, IsOpenSubspace B S contains (V.preimage (τ.app j)) :=
     fun j => isOpenSubspace_preimage B S contains (τ.app j) V (algebraicStage i₀)
       (algebraicStage j.unop.val) hVopen
@@ -778,7 +780,7 @@ theorem eventually_isImmersion_comp_limitπ
       IsAffineHom B S contains (E.map (homOfLE h).op) := by
     intro x y h
     exact isAffineHom_of_isPullback
-      (Subfunctor.isPullback_preimageDiagram_map τ V (homOfLE h).op).flip
+      (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V (homOfLE h).op).flip
       (affine (show x.val ≤ y.val from h))
   -- `f` factors through the preimage of `V` in the limit, by an immersion.
   have hrange : Subfunctor.range f ≤ V.preimage (c.π.app (op i₀)) := by
@@ -792,7 +794,7 @@ theorem eventually_isImmersion_comp_limitπ
   have hgι : g ≫ ιP = f := Subfunctor.lift_ι f hrange
   have _hbc : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S contains))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hg : IsImmersion B S contains g :=
@@ -837,7 +839,7 @@ theorem eventually_isImmersion_comp_limitπ
     exact isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S contains B.contains_terminal
       (hVp (op j₀)).1 (quasiSeparated i₀) hqs
   have hGqc : IsQuasiCompactSpace B S contains
-      (pullback ((g ≫ e.hom) ≫ limit.π E (op j₀)) p₀) :=
+      (Limits.pullback ((g ≫ e.hom) ≫ limit.π E (op j₀)) p₀) :=
     isQuasiCompactSpace_pullback B S contains B.contains_terminal _ p₀ algebraic
       (hVp (op j₀)).1 quasiCompact (isQuasiCompactSpace_yoneda_of_isAffine B S contains _ hU₀aff)
       hEqs
@@ -858,3 +860,4 @@ theorem eventually_isImmersion_comp_limitπ
 end Immersions
 
 end AlgebraicGeometry.Space
+end Stacks

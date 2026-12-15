@@ -21,9 +21,11 @@ and `r ∈ R`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -31,19 +33,20 @@ universe w v₁ v₂ v₃ u₁ u₂ u₃
 of the class `P`, and `G` carries `L (r • 𝟙 Y)` to `r • 𝟙` for `Y ∈ P`, then `G` is
 `R`-linear. -/
 theorem Functor.linear_of_map_smul_id_of_resolving {R : Type w} [Semiring R] {C : Type u₁}
-    [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {E : Type u₃} [Category.{v₃} E]
-    [Preadditive C] [Preadditive D] [Preadditive E] [CategoryTheory.Linear R C]
+    [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {E : Type u₃} [CategoryTheory.Category.{v₃} E]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive E] [CategoryTheory.Linear R C]
     [CategoryTheory.Linear R D] [CategoryTheory.Linear R E]
     (L : C ⥤ D) [L.Linear R] (G : D ⥤ E)
     [G.Additive] (P : C → Prop) (hP : ∀ X : D, ∃ Y : C, P Y ∧ Nonempty (L.obj Y ≅ X))
     (h : ∀ (Y : C), P Y → ∀ r : R, G.map (L.map (r • 𝟙 Y)) = r • 𝟙 (G.obj (L.obj Y))) :
     G.Linear R := by
-  rw [Functor.linear_iff]
+  rw [CategoryTheory.Functor.linear_iff]
   intro X r
   obtain ⟨Y, hY, ⟨e⟩⟩ := hP X
   have hX : r • 𝟙 X = e.inv ≫ L.map (r • 𝟙 Y) ≫ e.hom := by
-    rw [L.map_smul, L.map_id, Linear.smul_comp, Linear.comp_smul, id_comp, e.inv_hom_id]
-  rw [hX, G.map_comp, G.map_comp, h Y hY r, Linear.smul_comp, Linear.comp_smul, id_comp,
+    rw [L.map_smul, L.map_id, CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul, id_comp, e.inv_hom_id]
+  rw [hX, G.map_comp, G.map_comp, h Y hY r, CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul, id_comp,
     ← G.map_comp, e.inv_hom_id, G.map_id]
 
 end CategoryTheory
+end Stacks

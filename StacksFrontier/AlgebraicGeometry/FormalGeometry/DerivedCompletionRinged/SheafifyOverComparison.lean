@@ -52,8 +52,8 @@ and the ringed-site statements are obtained from them by a single term.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -344,20 +344,20 @@ end Stacks.SheafOfModules.SliceSheafification
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- **The augmentation of a sheafified complex of presheaves of modules**: the sheafification of
 an augmentation `P ⟶ 𝒪` of presheaves, with the sheafification of `𝒪` read as `𝒪` through the
 counit of the sheafification adjunction. -/
-def sheafifyAugmentation
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafifyAugmentation
     {P : CochainComplex
       (PresheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj) ℤ}
     (aP : P ⟶ (CochainComplex.singleFunctor _ 0).obj
       (PresheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj)) :
-    ((moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P ⟶
-      structureSheafComplex X :=
-  ((moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).map aP ≫
-    ((moduleSheafificationFunctor X).mapCochainComplexSingleFunctor 0).hom.app
+    ((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P ⟶
+      Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X :=
+  ((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).map aP ≫
+    ((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor X).mapCochainComplexSingleFunctor 0).hom.app
       (PresheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj) ≫
     (CochainComplex.singleFunctor _ 0).map
       ((PresheafOfModules.sheafificationAdjunction.{u}
@@ -366,20 +366,20 @@ def sheafifyAugmentation
 
 /-- The augmentation of the sheafified presheaf of Čech complexes is the sheafified
 augmentation. -/
-theorem sheafifiedCechAugmentation_eq_sheafifyAugmentation {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    sheafifiedCechAugmentation X f = sheafifyAugmentation X (cechPresheafAugmentation X f) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation_eq_sheafifyAugmentation {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    Stacks.AlgebraicGeometry.RingedSite.sheafifiedCechAugmentation X f = Stacks.AlgebraicGeometry.RingedSite.sheafifyAugmentation X (Stacks.AlgebraicGeometry.RingedSite.cechPresheafAugmentation X f) :=
   rfl
 
 variable (U : X.C)
 
 /-- Restriction of presheaves of `𝒪`-modules to the slice at `U`. -/
-abbrev presheafOver : PresheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj ⥤
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.presheafOver : PresheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj ⥤
     PresheafOfModules.{u} (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U).obj :=
   Stacks.SheafOfModules.SliceSheafification.presheafOverFunctor.{u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U
 
-attribute [local instance] additive_overFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.additive_overFunctor
 
 variable {X U}
   {P : CochainComplex (PresheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj) ℤ}
@@ -388,14 +388,14 @@ variable {X U}
 
 /-- **The map `Q^# ⟶ (P^#)|_U` induced by `ψ : Q ⟶ P|_U`**: the sheafification of `ψ` on the
 slice, followed by the comparison of sheafification with restriction to the slice. -/
-def sheafifyOverMap
-    (ψ : Q ⟶ ((presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :
-    ((moduleSheafificationFunctor (X.over U)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q ⟶
+def _root_.Stacks.AlgebraicGeometry.RingedSite.sheafifyOverMap
+    (ψ : Q ⟶ ((Stacks.AlgebraicGeometry.RingedSite.presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :
+    ((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor (X.over U)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q ⟶
       ((SheafOfModules.overFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-          (((moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
-  ((moduleSheafificationFunctor (X.over U)).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ ≫
+          (((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
+  ((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor (X.over U)).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ ≫
     (NatTrans.mapHomologicalComplex
       (Stacks.SheafOfModules.SliceSheafification.sheafifyOverNatTrans.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U)
@@ -405,8 +405,8 @@ def sheafifyOverMap
 `ψ : Q ⟶ P|_U` are locally bijective**: sheafification turns `ψ` into a quasi-isomorphism by
 `PresheafOfModules.quasiIso_sheafification_map_of_isLocallyBijective`, and the comparison of
 sheafification with restriction is an isomorphism. -/
-theorem quasiIso_sheafifyOverMap
-    (ψ : Q ⟶ ((presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.quasiIso_sheafifyOverMap
+    (ψ : Q ⟶ ((Stacks.AlgebraicGeometry.RingedSite.presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
     (hinj : ∀ n : ℤ, Presheaf.IsLocallyInjective (X.J.over U)
       ((PresheafOfModules.toPresheaf.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)).obj).map
@@ -415,11 +415,11 @@ theorem quasiIso_sheafifyOverMap
       ((PresheafOfModules.toPresheaf.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)).obj).map
         (HomologicalComplex.homologyMap ψ n))) :
-    QuasiIso (sheafifyOverMap ψ) := by
+    QuasiIso (Stacks.AlgebraicGeometry.RingedSite.sheafifyOverMap ψ) := by
   have h1 : QuasiIso
-      (((moduleSheafificationFunctor (X.over U)).mapHomologicalComplex
+      (((Stacks.AlgebraicGeometry.RingedSite.moduleSheafificationFunctor (X.over U)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map ψ) :=
-    PresheafOfModules.quasiIso_sheafification_map_of_isLocallyBijective
+    Stacks.PresheafOfModules.quasiIso_sheafification_map_of_isLocallyBijective
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)).obj) ψ hinj hsurj
   have h2 : IsIso ((NatTrans.mapHomologicalComplex
       (Stacks.SheafOfModules.SliceSheafification.sheafifyOverNatTrans.{u}
@@ -441,18 +441,18 @@ theorem quasiIso_sheafifyOverMap
 /-- **`Q^# ⟶ (P^#)|_U` is a map over `𝒪_U`**, as soon as `ψ : Q ⟶ P|_U` is a map over `𝒪_U` of
 the presheaf complexes: composed with the restriction of the augmentation `P^# ⟶ 𝒪` it is the
 augmentation `Q^# ⟶ 𝒪_U`. -/
-theorem sheafifyOverMap_comp_restrictStructureSheafMap
-    (ψ : Q ⟶ ((presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sheafifyOverMap_comp_restrictStructureSheafMap
+    (ψ : Q ⟶ ((Stacks.AlgebraicGeometry.RingedSite.presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
     (aP : P ⟶ (CochainComplex.singleFunctor _ 0).obj
       (PresheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj))
     (aQ : Q ⟶ (CochainComplex.singleFunctor _ 0).obj
       (PresheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)).obj))
-    (h : ψ ≫ ((presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).map aP =
-      aQ ≫ (HomologicalComplex.singleMapHomologicalComplex (presheafOver X U)
+    (h : ψ ≫ ((Stacks.AlgebraicGeometry.RingedSite.presheafOver X U).mapHomologicalComplex (ComplexShape.up ℤ)).map aP =
+      aQ ≫ (HomologicalComplex.singleMapHomologicalComplex (Stacks.AlgebraicGeometry.RingedSite.presheafOver X U)
           (ComplexShape.up ℤ) 0).inv.app
             (PresheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj)) :
-    sheafifyOverMap ψ ≫ restrictStructureSheafMap X U (sheafifyAugmentation X aP) =
-      sheafifyAugmentation (X.over U) aQ :=
+    Stacks.AlgebraicGeometry.RingedSite.sheafifyOverMap ψ ≫ Stacks.AlgebraicGeometry.RingedSite.restrictStructureSheafMap X U (Stacks.AlgebraicGeometry.RingedSite.sheafifyAugmentation X aP) =
+      Stacks.AlgebraicGeometry.RingedSite.sheafifyAugmentation (X.over U) aQ :=
   (Category.assoc _ _ _).symm.trans
     (Stacks.SheafOfModules.SliceSheafification.sheafifyOverNatTrans_comp_augmentation
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U ψ aP aQ h)

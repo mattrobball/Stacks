@@ -26,15 +26,17 @@ rings on `X_étale`, and that sheaf is a structure sheaf for `X` in the sense of
   structure sheaf for `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 namespace Reduction
 
@@ -46,22 +48,22 @@ variable {R : Reduction B S hS X} (hC : R.AffineEtaleCorrespondence)
 
 /-- A chart `U` with a reduction square at `W` maps to the chosen chart `U_W`. -/
 noncomputable def chartComparison {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) : U ⟶ hC.chart W :=
   (hC.existsUnique_hom ha (hC.isReductionSquare_chart W) (𝟙 W)).exists.choose
 
 /-- The comparison square over the identity of `W` is just a composite with the map `b`. -/
 private theorem map_id_comp_eq_iff {W : R.AffineEtale} {T : _}
-    (b : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶ T)
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶ T) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (b : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶ T)
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶ T) :
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((Space.AffineEtale.toOver B S hS R.space.obj).map (𝟙 W)) ≫ b = x ↔ b = x := by
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- The map `a` of the reduction square, followed by the comparison `U ⟶ U_W`, is the chart map
 of `U_W`. -/
 theorem chartComparison_spec {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) :
     a ≫ (hC.chartComparison ha).hom.left = hC.chartMap W := by
   exact ((map_id_comp_eq_iff _ _).1
@@ -69,12 +71,12 @@ theorem chartComparison_spec {U : AffineEtaleFormalCharts B S hS X} {W : R.Affin
 
 /-- The comparison of charts is compatible with morphisms of charts and of reductions. -/
 theorem chartComparison_comp {U V : AffineEtaleFormalCharts B S hS X} {W W' : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left}
-    {a' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
+    {a' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
       V.obj.left} (ha : R.IsReductionSquare U W a) (ha' : R.IsReductionSquare V W' a')
     (g : U ⟶ V) (h : W ⟶ W')
-    (hgh : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hgh : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ a' = a ≫ g.hom.left) :
     hC.chartComparison ha ≫ hC.chartHom h = g ≫ hC.chartComparison ha' := by
   refine (hC.existsUnique_hom ha (hC.isReductionSquare_chart W') h).unique ?_ ?_
@@ -86,13 +88,13 @@ theorem chartComparison_comp {U V : AffineEtaleFormalCharts B S hS X} {W W' : R.
 /-- The inverse comparison, from the chosen chart `U_W` to a chart `U` with a reduction square at
 `W`. -/
 noncomputable def chartComparisonInv {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) : hC.chart W ⟶ U :=
   (hC.existsUnique_hom (hC.isReductionSquare_chart W) ha (𝟙 W)).exists.choose
 
 /-- The chart map of `U_W` composed with the inverse comparison `U_W ⟶ U` is the map `a`. -/
 theorem chartComparisonInv_spec {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) :
     hC.chartMap W ≫ (hC.chartComparisonInv ha).hom.left = a := by
   exact ((map_id_comp_eq_iff _ _).1
@@ -100,7 +102,7 @@ theorem chartComparisonInv_spec {U : AffineEtaleFormalCharts B S hS X} {W : R.Af
 
 /-- **A chart with a reduction square at `W` is canonically isomorphic to `U_W`.** -/
 noncomputable def chartIso {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) : U ≅ hC.chart W where
   hom := hC.chartComparison ha
   inv := hC.chartComparisonInv ha
@@ -128,7 +130,7 @@ noncomputable def chartIso {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineE
 /-- The forward map of `chartIso` is `chartComparison`. -/
 @[simp]
 theorem chartIso_hom {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a) :
     (hC.chartIso ha).hom = hC.chartComparison ha :=
   rfl
@@ -137,7 +139,7 @@ theorem chartIso_hom {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
 
 omit hC in
 /-- The affine étale charts form a dense subsite of `X_étale` (Stacks 04JS). -/
-theorem _root_.AlgebraicGeometry.FormalSpace.Reduction.isDenseSubsite_affineEtaleInclusion
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.Reduction.isDenseSubsite_affineEtaleInclusion
     (R : Reduction B S hS X) :
     (Space.AffineEtale.inclusion B S hS R.space.obj).IsDenseSubsite R.affineEtaleTopology
       R.smallEtaleTopology :=
@@ -183,7 +185,7 @@ theorem sectionsIso_naturality {W W' : R.AffineEtale} (h : W ⟶ W') :
 /-- The comparison of the sections of the structure sheaf over the reduction `W` of a chart `U`
 with the limit over the stages of a presentation of `U`. -/
 noncomputable def sectionsLimitIso {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a)
     (P : ThickeningPresentation B S hS U.obj.left) :
     hC.structureSheaf.obj.obj (op ((Space.AffineEtale.inclusion B S hS R.space.obj).obj W)) ≅
@@ -196,7 +198,7 @@ noncomputable def sectionsLimitIso {U : AffineEtaleFormalCharts B S hS X} {W : R
 /-- The forward map of `sectionsLimitIso` is `sectionsIso`, followed by the map on rings of
 functions induced by `chartComparison` and by `ThickeningPresentation.ringOfFunctionsIso`. -/
 theorem sectionsLimitIso_hom {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a)
     (P : ThickeningPresentation B S hS U.obj.left) :
     (hC.sectionsLimitIso ha P).hom = (hC.sectionsIso W).hom ≫
@@ -208,7 +210,7 @@ theorem sectionsLimitIso_hom {U : AffineEtaleFormalCharts B S hS X} {W : R.Affin
 `i`. -/
 @[reassoc]
 theorem sectionsLimitIso_hom_π {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left} (ha : R.IsReductionSquare U W a)
     (P : ThickeningPresentation B S hS U.obj.left) (i : P.Index) :
     (hC.sectionsLimitIso ha P).hom ≫ limit.π P.rings (op i) =
@@ -222,8 +224,8 @@ theorem sectionsLimitIso_hom_π {U : AffineEtaleFormalCharts B S hS X} {W : R.Af
 theorem app_point_eq_sectionEquiv {U V : AffineEtaleFormalCharts B S hS X}
     (P : ThickeningPresentation B S hS U.obj.left) (i : P.Index) (f : U.obj.left ⟶ V.obj.left) :
     f.hom.app _ (P.point i) =
-      Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (P.stageMap i ≫ f) :=
-  (Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) (P.stageMap i) f).symm
+      CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (P.stageMap i ≫ f) :=
+  (CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) (P.stageMap i) f).symm
 
 end AffineEtaleCorrespondence
 
@@ -244,26 +246,26 @@ theorem isStructureSheaf_structureSheaf (hX : IsFormalAlgebraicSpace B S hS X)
       (hC.chart W').obj.left.obj.map ((BigAffineFppf.inclusion B S hS).map t).op
         ((hC.chartComparison ha').hom.left.hom.app _ (Q.point j)) := by
     have hmor : P.stageMap i ≫ (hC.chartComparison ha).hom.left ≫ (hC.chartHom h).hom.left =
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map t) ≫ Q.stageMap j ≫
             (hC.chartComparison ha').hom.left := by
       have hc := congrArg (fun k => k.hom.left) (hC.chartComparison_comp ha ha' g h hgh)
-      rw [← Category.assoc ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      rw [← Category.assoc ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map t)), ht, Category.assoc]
       exact congrArg (P.stageMap i ≫ ·) hc
     calc (hC.chartHom h).hom.left.hom.app _
           ((hC.chartComparison ha).hom.left.hom.app _ (P.point i))
-        = Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
             ((P.stageMap i ≫ (hC.chartComparison ha).hom.left) ≫ (hC.chartHom h).hom.left) := by
-          rw [Sheaf.sectionEquiv_comp]
+          rw [CategoryTheory.Sheaf.sectionEquiv_comp]
           rfl
-      _ = Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-            ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      _ = CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
               ((BigAffineFppf.inclusion B S hS).map t) ≫ Q.stageMap j ≫
                 (hC.chartComparison ha').hom.left) := by
           rw [Category.assoc, hmor]
       _ = _ := by
-          rw [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_comp]
+          rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_comp]
           rfl
   rw [hC.sectionsLimitIso_hom_π ha P i, hC.sectionsLimitIso_hom_π_assoc ha' Q j, ← Category.assoc,
     hC.sectionsIso_naturality h, Category.assoc, ringOfFunctionsMap_π, ringOfFunctionsπ_map]
@@ -273,3 +275,4 @@ theorem isStructureSheaf_structureSheaf (hX : IsFormalAlgebraicSpace B S hS X)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

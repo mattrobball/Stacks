@@ -204,12 +204,12 @@ public noncomputable def CoherentTriple.tensorInvertible {A : Type u} [CommRing 
   F := tensorModules (Stacks.Divisors.puncturedSpectrum A).toScheme T.F L.F
   F₀ := tensorModules (closedFibre A f) T.F₀ L.F₀
   coherent_F :=
-    have : _root_.SheafOfModules.IsCoherent T.F := T.coherent_F
+    have : Root.SheafOfModules.IsCoherent T.F := T.coherent_F
     have : Stacks.Ample.IsInvertibleModule
       (Stacks.Divisors.puncturedSpectrum A).toScheme L.F := hL.invertible_F
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible _ T.F L.F
   coherent_F₀ :=
-    have : _root_.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
+    have : Root.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
     have : Stacks.Ample.IsInvertibleModule (closedFibre A f) L.F₀ := hL.invertible_F₀
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible _ T.F₀ L.F₀
   torsionFree :=

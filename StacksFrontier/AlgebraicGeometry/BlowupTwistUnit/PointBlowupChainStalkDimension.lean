@@ -61,19 +61,19 @@ theorem ringKrullDim_stalk_eq_two_of_pointBlowupChain
     (w : W) (hw : IsClosed ({w} : Set W)) :
     ringKrullDim (W.presheaf.stalk w) = 2 := by
   have := hS.isIntegral
-  have : IsNormalDomain ↑Γ(S, (⊤ : S.Opens)) := isNormalDomain_of_isRegularLocalRing _
+  have : IsNormalDomain ↑Γ(S, (⊤ : S.Opens)) := AlgebraicGeometry.isNormalDomain_of_isRegularLocalRing _
   obtain ⟨hWsurface, hWproper⟩ :=
     ResolutionOfSurfaces.isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional
       hc hS
   have := hWsurface.isIntegral
-  have hbir : IsBirational h :=
+  have hbir : AlgebraicGeometry.IsBirational h :=
     Stacks.ResolutionOfSurfaces.isBirational_of_pointBlowupChain_of_isIntegralRegularSurface hc hS
-  have hbirIso : IsBirational S.isoSpec.hom := isBirational_of_isIso_stalkMap_genericPoint _
+  have hbirIso : AlgebraicGeometry.IsBirational S.isoSpec.hom := AlgebraicGeometry.isBirational_of_isIso_stalkMap_genericPoint _
   have hproper : IsProper (h ≫ S.isoSpec.hom) :=
     MorphismProperty.comp_mem _ _ _ hWproper inferInstance
-  have hmod : IsModification (h ≫ S.isoSpec.hom) :=
+  have hmod : AlgebraicGeometry.IsModification (h ≫ S.isoSpec.hom) :=
     ⟨hbir.comp hbirIso, hproper, inferInstance⟩
-  exact ringKrullDim_stalk_eq_two_of_isModification ↑Γ(S, (⊤ : S.Opens)) hdimA
+  exact AlgebraicGeometry.ringKrullDim_stalk_eq_two_of_isModification ↑Γ(S, (⊤ : S.Opens)) hdimA
     (h ≫ S.isoSpec.hom) hmod w hw
 
 end Stacks.BlowupTwistUnit

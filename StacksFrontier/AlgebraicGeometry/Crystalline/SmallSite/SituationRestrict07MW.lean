@@ -65,6 +65,7 @@ Everything stated is proved.  No tag attribute is placed: this is bookkeeping to
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -77,8 +78,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -460,3 +461,5 @@ theorem restrictToOpenCrystallineThickeningIso_inv_hom :
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 end
+end
+end Stacks

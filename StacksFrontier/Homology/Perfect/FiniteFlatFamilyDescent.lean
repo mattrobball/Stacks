@@ -29,7 +29,8 @@ at `e_i` is `A_i`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -74,3 +75,4 @@ theorem isPerfect_of_finite_flat_family {A : Type u} [CommRing A] {ι : Type} [F
     (fun p => let ⟨i, q, hq⟩ := hsurj p; ⟨⟨i⟩, q, hq⟩) K fun i => hK i.down
 
 end StacksDraft.Perfect
+end Stacks

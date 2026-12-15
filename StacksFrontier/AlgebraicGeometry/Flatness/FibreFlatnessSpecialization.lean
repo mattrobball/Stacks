@@ -92,7 +92,7 @@ universe u
 map `R → R'` is bijective and `M` carries compatible actions of both, then `M` is flat over `R'`
 as soon as it is flat over `R`. A bijective algebra map is a localization at the trivial
 submonoid. -/
-theorem Module.Flat.of_bijective_algebraMap {R R' M : Type*} [CommRing R] [CommRing R']
+theorem _root_.Stacks.Module.Flat.of_bijective_algebraMap {R R' M : Type*} [CommRing R] [CommRing R']
     [Algebra R R'] [AddCommGroup M] [Module R M] [Module R' M] [IsScalarTower R R' M]
     (hb : Function.Bijective (algebraMap R R')) [Module.Flat R M] : Module.Flat R' M := by
   have : IsLocalization (⊥ : Submonoid R) R' :=
@@ -103,7 +103,7 @@ theorem Module.Flat.of_bijective_algebraMap {R R' M : Type*} [CommRing R] [CommR
 
 namespace Stacks.Divisors
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The fibre dictionary at an arbitrary point of an arbitrary fibre.** A point `x'` of the
 scheme-theoretic fibre of `f : X ⟶ S` over `y` is associated to the restriction of an
@@ -142,19 +142,19 @@ namespace AlgebraicGeometry
 `F_{x'}` — regarded as an `𝒪_{X, x}`-module through the specialization map
 `𝒪_{X, x} → 𝒪_{X, x'}` — is the localization of `F_x` at a multiplicative subset of
 `𝒪_{X, x}`. -/
-theorem exists_isLocalizedModule_stalkSpecializes {X : Scheme.{u}} (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isLocalizedModule_stalkSpecializes {X : Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] {x w : X} (h : w ⤳ x) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
-      Scheme.Modules.moduleStalk F x
+      Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F x
     letI : Module (X.presheaf.stalk w) (F.presheaf.stalk w) :=
-      Scheme.Modules.moduleStalk F w
+      Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F w
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk w) :=
       Module.compHom _ (X.presheaf.stalkSpecializes h).hom
     ∃ (T : Submonoid (X.presheaf.stalk x))
       (g : F.presheaf.stalk x →ₗ[X.presheaf.stalk x] F.presheaf.stalk w),
       IsLocalizedModule T g := by
-  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Scheme.Modules.moduleStalk F x
-  let : Module (X.presheaf.stalk w) (F.presheaf.stalk w) := Scheme.Modules.moduleStalk F w
+  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F x
+  let : Module (X.presheaf.stalk w) (F.presheaf.stalk w) := Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F w
   let : Module (X.presheaf.stalk x) (F.presheaf.stalk w) :=
     Module.compHom _ (X.presheaf.stalkSpecializes h).hom
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
@@ -166,12 +166,12 @@ theorem exists_isLocalizedModule_stalkSpecializes {X : Scheme.{u}} (F : X.Module
       (hU.primeIdealOf ⟨x, hxU⟩).asIdeal := hU.isLocalization_stalk ⟨x, hxU⟩
   have : IsLocalization.AtPrime (X.presheaf.stalk w)
       (hU.primeIdealOf ⟨w, hwU⟩).asIdeal := hU.isLocalization_stalk ⟨w, hwU⟩
-  let : Module Γ(X, U) (F.presheaf.stalk x) := affineStalkModule F U x hxU
-  let : Module Γ(X, U) (F.presheaf.stalk w) := affineStalkModule F U w hwU
+  let : Module Γ(X, U) (F.presheaf.stalk x) := Stacks.AlgebraicGeometry.affineStalkModule F U x hxU
+  let : Module Γ(X, U) (F.presheaf.stalk w) := Stacks.AlgebraicGeometry.affineStalkModule F U w hwU
   have : IsLocalizedModule (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
-      (affineGerm F U x hxU) := affineGerm_isLocalized F U hU x hxU
+      (Stacks.AlgebraicGeometry.affineGerm F U x hxU) := Stacks.AlgebraicGeometry.affineGerm_isLocalized F U hU x hxU
   have : IsLocalizedModule (hU.primeIdealOf ⟨w, hwU⟩).asIdeal.primeCompl
-      (affineGerm F U w hwU) := affineGerm_isLocalized F U hU w hwU
+      (Stacks.AlgebraicGeometry.affineGerm F U w hwU) := Stacks.AlgebraicGeometry.affineGerm_isLocalized F U hU w hwU
   have hqp : (hU.primeIdealOf ⟨w, hwU⟩).asIdeal ≤ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
     (PrimeSpectrum.le_iff_specializes _ _).mpr (by
       change (Scheme.homeoOfIso hU.isoSpec) (⟨w, hwU⟩ : U) ⤳
@@ -190,7 +190,7 @@ theorem exists_isLocalizedModule_stalkSpecializes {X : Scheme.{u}} (F : X.Module
   set g₀ := IsLocalizedModule.liftOfLE
       (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
       (hU.primeIdealOf ⟨w, hwU⟩).asIdeal.primeCompl hpq
-      (affineGerm F U x hxU) (affineGerm F U w hwU)
+      (Stacks.AlgebraicGeometry.affineGerm F U x hxU) (Stacks.AlgebraicGeometry.affineGerm F U w hwU)
   have : IsLocalizedModule (hU.primeIdealOf ⟨w, hwU⟩).asIdeal.primeCompl
       ((g₀.extendScalarsOfIsLocalization
         (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
@@ -206,12 +206,12 @@ theorem exists_isLocalizedModule_stalkSpecializes {X : Scheme.{u}} (F : X.Module
 `S` at `x`, then it is flat over `S` at every point `w` generalizing `x` with the same image in
 `S`, because `F_w` is a localization of `F_x` over `𝒪_{X, x}` and the base stalk does not
 change. -/
-theorem isFlatOverAt_of_specializes {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isFlatOverAt_of_specializes {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     [F.IsQuasicoherent] {x w : X} (h : w ⤳ x) (hfx : f.base w = f.base x)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
-    IsFlatOverAt f.toLRSHom.toShHom F w := by
-  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Scheme.Modules.moduleStalk F x
-  let : Module (X.presheaf.stalk w) (F.presheaf.stalk w) := Scheme.Modules.moduleStalk F w
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
+    Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F w := by
+  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F x
+  let : Module (X.presheaf.stalk w) (F.presheaf.stalk w) := Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F w
   let : Module (X.presheaf.stalk x) (F.presheaf.stalk w) :=
     Module.compHom _ (X.presheaf.stalkSpecializes h).hom
   let : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
@@ -227,9 +227,9 @@ theorem isFlatOverAt_of_specializes {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modu
   have : IsScalarTower (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x)
       (F.presheaf.stalk w) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : Module.Flat (S.presheaf.stalk (f.base x)) (F.presheaf.stalk x) := hflat
-  obtain ⟨T, g, hg⟩ := exists_isLocalizedModule_stalkSpecializes F h
+  obtain ⟨T, g, hg⟩ := Stacks.AlgebraicGeometry.exists_isLocalizedModule_stalkSpecializes F h
   have : Module.Flat (S.presheaf.stalk (f.base x)) (F.presheaf.stalk w) :=
-    Module.Flat.of_isLocalizedModule_of_tower T g
+    Stacks.Module.Flat.of_isLocalizedModule_of_tower T g
   let : Algebra (S.presheaf.stalk (f.base x)) (S.presheaf.stalk (f.base w)) :=
     (S.presheaf.stalkSpecializes (f.base.hom.map_specializes h)).hom.toAlgebra
   have hnat := Scheme.Hom.stalkSpecializes_stalkMap f w x h
@@ -254,14 +254,14 @@ theorem isFlatOverAt_of_specializes {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modu
     · exact congrArg (fun φ : S.presheaf.stalk (f.base w) ⟶ S.presheaf.stalk (f.base w) =>
         φ.hom a) h2
   change Module.Flat (S.presheaf.stalk (f.base w)) (F.presheaf.stalk w)
-  exact Module.Flat.of_bijective_algebraMap hbij
+  exact Stacks.Module.Flat.of_bijective_algebraMap hbij
 
 /-- A module with vanishing stalk at `x` is flat over the base at `x`: the zero module is free,
 hence flat, over any ring. -/
-theorem isFlatOverAt_of_subsingleton_stalk {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isFlatOverAt_of_subsingleton_stalk {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) (hF : Subsingleton (F.presheaf.stalk x)) :
-    IsFlatOverAt f.toLRSHom.toShHom F x := by
-  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Scheme.Modules.moduleStalk F x
+    Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x := by
+  let : Module (X.presheaf.stalk x) (F.presheaf.stalk x) := Stacks.AlgebraicGeometry.Scheme.Modules.moduleStalk F x
   let : Module (S.presheaf.stalk (f.base x)) (F.presheaf.stalk x) :=
     Module.compHom _ (f.stalkMap x).hom
   change Module.Flat (S.presheaf.stalk (f.base x)) (F.presheaf.stalk x)
@@ -279,7 +279,7 @@ Consequently the converse implication of Stacks 05UA carries content only at a p
 *not* associated to its own fibre, equivalently (by
 `Stacks.Divisors.isAssociatedPoint_pullback_fiberι_iff`) at a point whose maximal ideal is not
 an associated prime of `F_x ⧸ 𝔪_{S, f x} · F_x`. -/
-theorem isFlatOverAt_of_isAssociatedPoint_asFiber {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isFlatOverAt_of_isAssociatedPoint_asFiber {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X)
     (hx : Stacks.Divisors.IsAssociatedPoint
       ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) (f.asFiber x))
@@ -287,8 +287,8 @@ theorem isFlatOverAt_of_isAssociatedPoint_asFiber {X S : Scheme.{u}} (f : X ⟶ 
         x' ∈ Stacks.Divisors.associatedPoints
             ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
           Specializes (f.fiberι (f x) x') x →
-            IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x')) :
-    IsFlatOverAt f.toLRSHom.toShHom F x := by
+            Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x')) :
+    Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x := by
   have hsp : Specializes (f.fiberι (f x) (f.asFiber x)) x := by
     rw [Scheme.Hom.fiberι_asFiber]
   exact Scheme.Hom.fiberι_asFiber f x ▸ h (f.asFiber x) hx hsp
@@ -301,15 +301,15 @@ prime of `F_z ⧸ 𝔪_{S, f z} · F_z`, where `z` is the image of `x'` in `X`.
 This is the fibre dictionary `Stacks.Divisors.isAssociatedPoint_pullback_fiberι_iff_of_eq`
 applied under the quantifier; it eliminates the associated points of a pullback of modules from
 condition (2) in favour of associated primes of stalks. -/
-theorem forall_isAssociatedPoint_specializes_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.forall_isAssociatedPoint_specializes_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x : X) :
     (∀ x' : f.fiber (f x),
         x' ∈ Stacks.Divisors.associatedPoints
             ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
           Specializes (f.fiberι (f x) x') x →
-            IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x')) ↔
+            Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x')) ↔
       ∀ x' : f.fiber (f x),
-        IsAssociatedPrimeStacks (X.presheaf.stalk (f.fiberι (f x) x'))
+        Stacks.IsAssociatedPrimeStacks (X.presheaf.stalk (f.fiberι (f x) x'))
             ((TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (f.fiberι (f x) x')) ⧸
               (Ideal.map (f.stalkMap (f.fiberι (f x) x')).hom
                   (IsLocalRing.maximalIdeal
@@ -319,7 +319,7 @@ theorem forall_isAssociatedPoint_specializes_iff {X S : Scheme.{u}} (f : X ⟶ S
                     (f.fiberι (f x) x')))))
             (IsLocalRing.maximalIdeal (X.presheaf.stalk (f.fiberι (f x) x'))) →
           Specializes (f.fiberι (f x) x') x →
-            IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x') :=
+            Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x') :=
   forall_congr' fun x' =>
     imp_congr_left (Stacks.Divisors.isAssociatedPoint_pullback_fiberι_iff_of_eq f F x' rfl)
 

@@ -34,15 +34,17 @@ equal when `X` is locally Noetherian.
 * [Stacks Project, Tag 05EY](https://stacks.math.columbia.edu/tag/05EY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The representation of the source of an affine morphism over an affine scheme of the
 site**, with the weakly associated points of both sides of the statement transported to it: an
@@ -52,42 +54,42 @@ associated points of `g_*H` are those of `q_*F` and the images of those of `H` a
 those of `F`. -/
 private theorem exists_representedSpaceMap_weaklyAssociatedPoints_transport
     (V : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS} (g : X ⟶ schemeSpace V)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hg : IsAffineHom B S hS g.hom)
-    (H : Modules.{u, u} B S hS X.obj X.property) (hH : H.IsQuasicoherentOnSite) :
+    (H : Modules.{u, u} B S hS X.obj X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     ∃ (W : BigFppfOver B S hS) (q : W ⟶ V)
       (F : Modules.{u, u} B S hS (yoneda.obj W)
-        (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W)),
+        (isAlgebraicSpace_yoneda B S hS W)),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) ∧
-        F.IsQuasicoherentOnSite ∧
+        (SheafOfModules.IsQuasicoherentOnSite F) ∧
         Nonempty (X.obj ≅ yoneda.obj W) ∧
         weaklyAssociatedPoints B S hS (schemeSpace V)
             ((modulePushforward B S hS g).obj H) =
           weaklyAssociatedPoints B S hS
-            ⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩
+            ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
             ((modulePushforward B S hS (representedSpaceMap B S hS q)).obj F) ∧
         pointsMap B S hS X.obj g.hom '' weaklyAssociatedPoints B S hS X H =
           pointsMap B S hS (yoneda.obj W) (yoneda.map q) ''
             weaklyAssociatedPoints B S hS
-              ⟨yoneda.obj W, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ F := by
+              ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ F := by
   obtain ⟨W₀, p, q₀, sq₀⟩ := hg ⟨V, hV⟩ (𝟙 (schemeSpace V).obj)
   let W' : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj W₀
   let q : W' ⟶ V := q₀
   have sq : IsPullback p (yoneda.map q) g.hom (𝟙 (schemeSpace V).obj) := sq₀
-  have hW' : IsAffine ((BigFppfOver.toScheme B S hS).obj W') := W₀.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have hW' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W') := W₀.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   have sq2 : IsPullback (𝟙 X.obj) g.hom g.hom (𝟙 (schemeSpace V).obj) :=
     IsPullback.of_horiz_isIso ⟨by simp⟩
   obtain ⟨e, hesnd⟩ : ∃ e : yoneda.obj W' ≅ X.obj, e.hom ≫ g.hom = yoneda.map q :=
     ⟨sq.isoIsPullback _ _ sq2, sq.isoIsPullback_hom_snd _ _ sq2⟩
-  let ψ : (⟨yoneda.obj W', _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W'⟩ :
+  let ψ : (⟨yoneda.obj W', isAlgebraicSpace_yoneda B S hS W'⟩ :
       AlgebraicSpaces B S hS) ⟶ X := ObjectProperty.homMk e.hom
   have : IsIso ψ := (ObjectProperty.isIso_hom_iff ψ).1 (inferInstanceAs (IsIso e.hom))
-  let fV : X ⟶ (⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :
+  let fV : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :
       AlgebraicSpaces B S hS) := ObjectProperty.homMk g.hom
-  let g0 : (⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :
+  let g0 : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :
       AlgebraicSpaces B S hS) ⟶
-      ⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :=
+      ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :=
     ObjectProperty.homMk (𝟙 (yoneda.obj V))
   have : IsIso g0 := (ObjectProperty.isIso_hom_iff g0).1
     (inferInstanceAs (IsIso (𝟙 (yoneda.obj V))))
@@ -147,7 +149,7 @@ weakly associated point of `F`. -/
 @[stacks 0CU2]
 theorem weaklyAssociatedPoints_modulePushforward_subset_image_of_isAffineHom
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) ⊆
       pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F :=
   affinePushforwardWeaklyAssociatedImage B S hS
@@ -159,11 +161,11 @@ quasi-coherent `𝒪_X`-module `H`, the weakly associated points of `g_*H` are e
 of those of `H`. -/
 theorem weaklyAssociatedPoints_modulePushforward_schemeTargetAffine_eq_image
     (V : BigFppfOver B S hS) {X : AlgebraicSpaces B S hS} (g : X ⟶ schemeSpace V)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hg : IsAffineHom B S hS g.hom)
     (hX : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))
-    (H : Modules.{u, u} B S hS X.obj X.property) (hH : H.IsQuasicoherentOnSite) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+    (H : Modules.{u, u} B S hS X.obj X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     weaklyAssociatedPoints B S hS (schemeSpace V) ((modulePushforward B S hS g).obj H) =
       pointsMap B S hS X.obj g.hom '' weaklyAssociatedPoints B S hS X H := by
   obtain ⟨W, q, F, hq, hF, ⟨e⟩, hleft, hright⟩ :=
@@ -171,7 +173,7 @@ theorem weaklyAssociatedPoints_modulePushforward_schemeTargetAffine_eq_image
   have hW : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj W) :=
     (exists_atlas_iff_of_representable B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) W e).1 hX
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) W e).1 hX
   rw [hleft, hright]
   exact weaklyAssociatedPoints_modulePushforward_representedSpaceMap_eq_image_of_isAffineHom
     B S hS q hq hW F hF
@@ -179,3 +181,4 @@ theorem weaklyAssociatedPoints_modulePushforward_schemeTargetAffine_eq_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

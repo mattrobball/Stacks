@@ -23,17 +23,19 @@ a left derived functor along the quasi-isomorphisms, for every morphism `f` of a
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Degreewise pullback of `𝒪_Y`-modules along a morphism `f : X ⟶ Y` of algebraic spaces,
@@ -47,3 +49,4 @@ instance hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy (f : X ⟶ Y) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

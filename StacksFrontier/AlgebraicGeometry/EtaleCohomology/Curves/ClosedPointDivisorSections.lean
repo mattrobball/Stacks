@@ -77,14 +77,14 @@ private instance isIntegral_obj_id {X : Scheme.{u}} (U : X.Etale)
     AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj U.left) :=
   inferInstanceAs (AlgebraicGeometry.IsIntegral U.left)
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (U : X.Etale)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (U : X.Etale)
   [IsLocallyNoetherian U.left]
 
 /-- **The order of vanishing at a point of `U` of an invertible global function on the generic
 fibre `η ×_X U`**, for `U` an arbitrary étale `X`-scheme. This is
 `Stacks.EtaleCohomology.genericFibreOrdOfPoint` at the structure morphism of `U`. -/
 def etaleGenericFibreOrdOfPoint (y : U.left) :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+ ℤ :=
   have : IsLocallyNoetherian ((𝟭 Scheme).obj U.left) :=
     inferInstanceAs (IsLocallyNoetherian U.left)
   have : Etale U.hom := U.prop
@@ -93,7 +93,7 @@ def etaleGenericFibreOrdOfPoint (y : U.left) :
 /-- **On an irreducible `U` the order of vanishing at a point is the one of the irreducible
 case.** -/
 theorem etaleGenericFibreOrdOfPoint_eq_etaleGenericFibreOrd [AlgebraicGeometry.IsIntegral U.left]
-    (y : U.left) (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (y : U.left) (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     etaleGenericFibreOrdOfPoint U y a = etaleGenericFibreOrd U y a := by
   have hiso : (⊤ : U.left.Opens).toScheme ≅ (𝟭 Scheme).obj U.left :=
     IsOpenImmersion.isoOfRangeEq (⊤ : U.left.Opens).ι (𝟙 _) (by simp)
@@ -115,7 +115,7 @@ theorem etaleGenericFibreOrdOfPoint_restrict_eq_zero (y : U.left) (a : (Γ(U.lef
 /-- **The order of vanishing of an invertible global function on the generic fibre is nonzero at
 only finitely many points of `U`.** -/
 theorem finite_support_etaleGenericFibreOrdOfPoint [NoetherianSpace U.left]
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     {y : U.left | etaleGenericFibreOrdOfPoint U y a ≠ 0}.Finite :=
   finite_support_genericFibreOrdOfPoint (X := X) U.hom a
 
@@ -125,9 +125,9 @@ end Ord
 
 /-- **A point of the fibre `Z ×_X Spec κ(x)` of a morphism of schemes lies over `x`.** -/
 theorem base_pullback_fst_fromSpecResidueField {X Z : Scheme.{u}} (q : Z ⟶ X) (x : X)
-    (y : ↥(pullback q (X.fromSpecResidueField x))) :
+    (y : ↥(Limits.pullback q (X.fromSpecResidueField x))) :
     q ((pullback.fst q (X.fromSpecResidueField x)) y) = x := by
-  have h := congrArg (fun φ : pullback q (X.fromSpecResidueField x) ⟶ X => φ y)
+  have h := congrArg (fun φ : Limits.pullback q (X.fromSpecResidueField x) ⟶ X => φ y)
     (pullback.condition (f := q) (g := X.fromSpecResidueField x))
   rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply] at h
   exact h
@@ -136,14 +136,14 @@ theorem base_pullback_fst_fromSpecResidueField {X Z : Scheme.{u}} (q : Z ⟶ X) 
 does.** -/
 theorem subsingleton_pullback_fromSpecResidueField {X Z : Scheme.{u}} (q : Z ⟶ X) (x : X)
     (h : Set.Subsingleton (q.base ⁻¹' {x})) :
-    Subsingleton ↥(pullback q (X.fromSpecResidueField x)) :=
+    Subsingleton ↥(Limits.pullback q (X.fromSpecResidueField x)) :=
   ⟨fun a b => (pullback.fst q (X.fromSpecResidueField x)).isEmbedding.injective
     (h (base_pullback_fst_fromSpecResidueField q x a)
       (base_pullback_fst_fromSpecResidueField q x b))⟩
 
 /-- **The fibre `Z ×_X Spec κ(x)` is nonempty as soon as some point of `Z` lies over `x`.** -/
 theorem nonempty_pullback_fromSpecResidueField {X Z : Scheme.{u}} (q : Z ⟶ X) {x : X} {z : Z}
-    (hz : q.base z = x) : Nonempty ↥(pullback q (X.fromSpecResidueField x)) := by
+    (hz : q.base z = x) : Nonempty ↥(Limits.pullback q (X.fromSpecResidueField x)) := by
   have hmem : z ∈ Set.range (pullback.fst q (X.fromSpecResidueField x)).base := by
     rw [Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
     exact hz
@@ -155,9 +155,9 @@ theorem nonempty_pullback_fromSpecResidueField {X Z : Scheme.{u}} (q : Z ⟶ X) 
 restriction along a morphism of the small étale site of `X`**, read on the order of vanishing at a
 point. -/
 theorem etaleGenericFibreOrdOfPoint_appTop {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-    [IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
+    [AlgebraicGeometry.IsNormal X] {U V : X.Etale} [IsLocallyNoetherian U.left] [IsLocallyNoetherian V.left]
     (φ : U ⟶ V) (y : U.left)
-    (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) :
     etaleGenericFibreOrdOfPoint U y
         (Additive.ofMul (Units.map (etaleGenericFibreMap φ).appTop.hom.toMonoidHom a)) =
       etaleGenericFibreOrdOfPoint V (φ.left.base y) (Additive.ofMul a) := by
@@ -171,7 +171,7 @@ theorem etaleGenericFibreOrdOfPoint_appTop {X : Scheme.{u}} [AlgebraicGeometry.I
 
 section Divisor
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (U : X.Etale)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (U : X.Etale)
   [IsLocallyNoetherian U.left]
 
 /-- **The `x`-component of the second map of the fundamental exact sequence of Stacks 03RI, on
@@ -180,7 +180,7 @@ fibre `η ×_X U` is sent to the `𝐙`-valued map on the fibre `x ×_X U` takin
 to the order of vanishing, at its image in `U`, of the function read as a rational function on an
 integral open neighbourhood of that image. -/
 def residueFibreOrdOfPoint (x : X) :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
       LocallyConstant ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj U).left
         (ULift.{max (u + 1) v} ℤ) where
   toFun a :=
@@ -200,7 +200,7 @@ def residueFibreOrdOfPoint (x : X) :
 `x ×_X U` is the order of vanishing of `a` at the image of `y` in `U`, lifted to `ULift ℤ`. -/
 @[simp]
 theorem residueFibreOrdOfPoint_apply (x : X)
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ))
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ))
     (y : ((smallEtaleBaseChange (X.fromSpecResidueField x)).obj U).left) :
     residueFibreOrdOfPoint.{u, v} U x a y =
       ULift.up (etaleGenericFibreOrdOfPoint U
@@ -217,7 +217,7 @@ theorem residueFibreOrdOfPoint_restrict_eq_zero (x : X) (a : (Γ(U.left, ⊤))ˣ
 
 /-- **The components of the second map are nonzero at only finitely many points of `X`.** -/
 theorem finite_support_residueFibreOrdOfPoint [NoetherianSpace U.left]
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     {x : X | residueFibreOrdOfPoint.{u, v} U x a ≠ 0}.Finite := by
   refine Set.Finite.subset
     ((finite_support_etaleGenericFibreOrdOfPoint U a).image fun y => U.hom y) ?_
@@ -234,7 +234,7 @@ theorem finite_support_residueFibreOrdOfPoint [NoetherianSpace U.left]
 `(i_x)_* 𝐙`**, through the identification of those sections with the locally constant `𝐙`-valued
 maps on the fibre `x ×_X U` of Stacks 03P5. -/
 def integerSkyscraperDivisorOfPoint (x : X) :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
       (integerSkyscraper.{u, v} X x).obj.obj (op U) :=
   ((integerSkyscraperSectionsIsoLocallyConstantMaps.{u, v} X x U).inv.hom).comp
     (residueFibreOrdOfPoint.{u, v} U x)
@@ -248,7 +248,7 @@ theorem integerSkyscraperDivisorOfPoint_restrict_eq_zero (x : X) (a : (Γ(U.left
 
 /-- **Only finitely many points of `X` carry a nonzero component of the second map.** -/
 theorem finite_support_integerSkyscraperDivisorOfPoint [NoetherianSpace U.left]
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) :
     {x : X | integerSkyscraperDivisorOfPoint.{u, v} U x a ≠ 0}.Finite :=
   (finite_support_residueFibreOrdOfPoint.{u, v} U a).subset fun x hx hc =>
     hx (by rw [integerSkyscraperDivisorOfPoint, AddMonoidHom.comp_apply, hc, map_zero])
@@ -259,7 +259,7 @@ end Divisor
 
 section Sequence
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] (U : X.Etale)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (U : X.Etale)
   [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
 
 /-- **The second map of the fundamental exact sequence
@@ -271,7 +271,7 @@ the order of vanishing at each point of `U` over `x`. -/
 @[stacks 03RI "the second map on sections over an arbitrary étale X-scheme, for X integral and
 normal"]
 def closedPointDivisorSections :
-    Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
+    Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ) →+
       DirectSum ↥(closedPoints X)
         fun x : closedPoints X => (integerSkyscraper.{u, v} X x.val).obj.obj (op U) where
   toFun a := directSumOfFiniteSupport
@@ -288,7 +288,7 @@ def closedPointDivisorSections :
 is `Stacks.EtaleCohomology.integerSkyscraperDivisorOfPoint U x a`. -/
 @[simp]
 theorem closedPointDivisorSections_apply
-    (a : Additive ((Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)) (x : closedPoints X) :
+    (a : Additive ((Γ(Limits.pullback U.hom (genericPointInclusion X), ⊤))ˣ)) (x : closedPoints X) :
     closedPointDivisorSections.{u, v} U a x = integerSkyscraperDivisorOfPoint.{u, v} U x.val a :=
   directSumOfFiniteSupport_apply _ _ x
 

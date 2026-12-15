@@ -75,9 +75,10 @@ injectivity hypothesis and the conclusion speak about the same type with no comp
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.ProjectiveGradedAlgebra
 
@@ -188,3 +189,4 @@ theorem finiteDimensional_tangentSpace_of_gradedJacobian_natural_injection
 end Deformation.Examples.ProjectiveGradedAlgebra
 
 end
+end Stacks

@@ -39,21 +39,23 @@ products of the covers, which are the chosen pullbacks by
 * [Stacks Project, Tag 026C](https://stacks.math.columbia.edu/tag/026C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] finiteCoverPointObj finiteCoverProjection
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {U : BigFppfOver B S hS} {R : Sieve U}
 
-variable (D : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).SieveDescentDatum R)
+variable (D : (CategoryTheory.Functor.SieveDescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)) R))
 
 /-- **The gluing isomorphism of a descent datum of `ℋ_d` between the two fibre-product covers.**
 The datum's isomorphism is between the chosen pullbacks; conjugating it by
@@ -80,7 +82,7 @@ the same morphism into its source is the identity. -/
 @[simp]
 theorem datumCoverIso_self ⦃V Z : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄ (hf : R f) (ε : Z ⟶ V)
     (heq : ε ≫ f = ε ≫ f) : (datumCoverIso D hf hf ε ε heq).hom = 𝟙 _ := by
-  simp only [datumCoverIso, Iso.trans_hom, Iso.symm_hom, Functor.SieveDescentDatum.iso_self D,
+  simp only [datumCoverIso, Iso.trans_hom, Iso.symm_hom, CategoryTheory.Functor.SieveDescentDatum.iso_self D,
     Category.id_comp, Iso.inv_hom_id]
 
 /-- **The gluing isomorphism of a descent datum of `ℋ_d`, as an isomorphism of the two covering
@@ -88,7 +90,7 @@ objects of the site.** This is the cover component of
 `AlgebraicGeometry.Stack.datumCoverIso`. -/
 def datumGluing ⦃V W Z : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄ (hf : R f) ⦃g : W ⟶ U⦄ (hg : R g)
     (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g) :
-    pullback (fiberCoverHom (D.obj f hf)) ε ≅ pullback (fiberCoverHom (D.obj g hg)) ε' where
+    Limits.pullback (fiberCoverHom (D.obj f hf)) ε ≅ Limits.pullback (fiberCoverHom (D.obj g hg)) ε' where
   hom := (datumCoverIso D hf hg ε ε' heq).hom.val.g
   inv := (datumCoverIso D hf hg ε ε' heq).inv.val.g
   hom_inv_id := congrArg (fun m => (Subtype.val m).g) (datumCoverIso D hf hg ε ε' heq).hom_inv_id
@@ -169,3 +171,4 @@ theorem datumGluing_self ⦃V Z : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄ (hf : 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

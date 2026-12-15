@@ -16,6 +16,7 @@ because it is finite, and locally of finite presentation because it is étale.
   `FÉt_T` is of finite presentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -23,10 +24,11 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure morphism of a scheme finite étale over `T` is of finite presentation. -/
 theorem finitePresentation_of_finiteEtale
-    {T : Scheme.{u}} (V : FiniteEtaleOver T) : FinitePresentation V.hom := by
+    {T : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver T) : FinitePresentation V.hom := by
   have := V.prop.1
   have := V.prop.2
   exact ⟨inferInstance, inferInstance, inferInstance⟩
@@ -34,3 +36,4 @@ theorem finitePresentation_of_finiteEtale
 end AlgebraicGeometry
 
 end
+end Stacks

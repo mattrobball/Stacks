@@ -56,20 +56,22 @@ of products taken in `Over S`, and its cocycle triangle reads, on a point `((v, 
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Simplicial.Descent
-open scoped Simplicial
+open scoped _root_.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The simplicial scheme `(X/S)_•` associated to `f : X ⟶ S`: its degree-`n` part is the
 `(n + 1)`-fold fibre product of `X` over `S`, i.e. it is the Čech nerve of `f`. -/
 @[stacks 024A]
-def simplicialScheme : SimplicialObject Scheme.{u} := (Arrow.mk f).cechNerve
+def simplicialScheme : SimplicialObject AlgebraicGeometry.Scheme.{u} := (Arrow.mk f).cechNerve
 
 namespace SimplicialScheme
 
@@ -84,14 +86,14 @@ abbrev baseMap (n : ℕ) : (simplicialScheme f).obj (op ⦋n⦌) ⟶ S :=
     proj f n i ≫ f = baseMap f n :=
   WidePullback.π_arrow _ i
 /-- The `n`-simplex of `(X/S)_•` with vertices `x`, all lying over `s : T ⟶ S`. -/
-def simplex {T : Scheme.{u}} {n : ℕ} (x : Fin (n + 1) → (T ⟶ X)) (s : T ⟶ S)
+def simplex {T : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (x : Fin (n + 1) → (T ⟶ X)) (s : T ⟶ S)
     (h : ∀ i, x i ≫ f = s) : T ⟶ (simplicialScheme f).obj (op ⦋n⦌) := WidePullback.lift s x h
 /-- The `i`-th vertex of `simplex f x s h` is `x i`. -/
-@[reassoc (attr := simp)] lemma simplex_proj {T : Scheme.{u}} {n : ℕ}
+@[reassoc (attr := simp)] lemma simplex_proj {T : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (x : Fin (n + 1) → (T ⟶ X)) (s : T ⟶ S) (h : ∀ i, x i ≫ f = s) (i : Fin (n + 1)) :
     simplex f x s h ≫ proj f n i = x i := by apply WidePullback.lift_π
 /-- A point of `(X/S)_n` is determined by its `n + 1` vertices. -/
-lemma hom_ext {T : Scheme.{u}} {n : ℕ} {a b : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)}
+lemma hom_ext {T : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {a b : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)}
     (h : ∀ i, a ≫ proj f n i = b ≫ proj f n i) : a = b :=
   WidePullback.hom_ext _ _ _ h <| by
     change a ≫ baseMap f n = b ≫ baseMap f n
@@ -101,7 +103,7 @@ lemma hom_ext {T : Scheme.{u}} {n : ℕ} {a b : T ⟶ (simplicialScheme f).obj (
     (k : Fin (m + 1)) : (simplicialScheme f).map g.op ≫ proj f m k = proj f n (g.toOrderHom k) := by
   apply WidePullback.lift_π
 /-- A point of `(X/S)_0` is determined by its unique vertex. -/
-lemma zero_hom_ext {T : Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋0⦌)}
+lemma zero_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋0⦌)}
     (h : a ≫ proj f 0 0 = b ≫ proj f 0 0) : a = b := by
   apply hom_ext; intro k; fin_cases k; exact h
 
@@ -122,24 +124,24 @@ lemma delta_zero_ohom (k : Fin 1) : (SimplexCategory.δ (0 : Fin 2)).toOrderHom 
   fin_cases k; decide
 
 /-- The 1-simplex of `(X/S)_•` with vertices `x` and `y`. -/
-def edgeSimplex {T : Scheme.{u}} (x y : T ⟶ X) (h : x ≫ f = y ≫ f) :
+def edgeSimplex {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ X) (h : x ≫ f = y ≫ f) :
     T ⟶ (simplicialScheme f).obj (op ⦋1⦌) :=
   simplex f ![x, y] (x ≫ f) (by intro k; fin_cases k <;> simp [h])
 /-- The vertex `0` of the 1-simplex with vertices `x` and `y` is `x`. -/
-@[reassoc (attr := simp)] lemma edgeSimplex_proj_zero {T : Scheme.{u}} (x y : T ⟶ X)
+@[reassoc (attr := simp)] lemma edgeSimplex_proj_zero {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ X)
     (h : x ≫ f = y ≫ f) : edgeSimplex f x y h ≫ proj f 1 0 = x := by simp [edgeSimplex]
 /-- The vertex `1` of the 1-simplex with vertices `x` and `y` is `y`. -/
-@[reassoc (attr := simp)] lemma edgeSimplex_proj_one {T : Scheme.{u}} (x y : T ⟶ X)
+@[reassoc (attr := simp)] lemma edgeSimplex_proj_one {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ X)
     (h : x ≫ f = y ≫ f) : edgeSimplex f x y h ≫ proj f 1 1 = y := by simp [edgeSimplex]
 /-- Precomposing the 1-simplex with vertices `x` and `y` with `a` gives the 1-simplex with
 vertices `a ≫ x` and `a ≫ y`. -/
-lemma edgeSimplex_precomp {T T' : Scheme.{u}} (a : T' ⟶ T) (x y : T ⟶ X)
+lemma edgeSimplex_precomp {T T' : AlgebraicGeometry.Scheme.{u}} (a : T' ⟶ T) (x y : T ⟶ X)
     (hxy : x ≫ f = y ≫ f) :
     a ≫ edgeSimplex f x y hxy =
       edgeSimplex f (a ≫ x) (a ≫ y) (by simp [Category.assoc, hxy]) := by
   apply hom_ext; intro k; fin_cases k <;> simp
 /-- Any edge of a simplex is the 1-simplex on its two vertices. -/
-lemma map_edge_eq {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j) {T : Scheme.{u}}
+lemma map_edge_eq {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j) {T : AlgebraicGeometry.Scheme.{u}}
     (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)) :
     t ≫ (simplicialScheme f).map (edge i j hij).op =
       edgeSimplex f (t ≫ proj f n i) (t ≫ proj f n j) (by simp) := by
@@ -150,7 +152,7 @@ lemma map_edge_eq {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j) {T : Scheme.{u}}
 
 variable {f} in
 /-- Transport of a point of `V` along the edge of `(X/S)_•` from `x` to `y`. -/
-def transport (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f)) {T : Scheme.{u}}
+def transport (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f)) {T : AlgebraicGeometry.Scheme.{u}}
     (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f) (v : T ⟶ D.V.left)
     (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) : T ⟶ D.V.left :=
   action D.iso.hom (edgeSimplex f x y hxy) v
@@ -159,7 +161,7 @@ def transport (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f)) 
 variable {f} in
 /-- Transport from `x` to `y` lands over `y`. -/
 @[reassoc] lemma transport_base (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T : Scheme.{u}} (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f) (v : T ⟶ D.V.left)
+    {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f) (v : T ⟶ D.V.left)
     (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) :
     transport D x y hxy v hv ≫ D.V.hom ≫ proj f 0 0 = y := by
   rw [← Category.assoc, show transport D x y hxy v hv ≫ D.V.hom = _ from
@@ -170,7 +172,7 @@ variable {f} in
 variable {f} in
 /-- Transport depends only on the two endpoints and on the point transported. -/
 lemma transport_congr (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T : Scheme.{u}} {x y x' y' : T ⟶ X} (hxy : x ≫ f = y ≫ f) (hxy' : x' ≫ f = y' ≫ f)
+    {T : AlgebraicGeometry.Scheme.{u}} {x y x' y' : T ⟶ X} (hxy : x ≫ f = y ≫ f) (hxy' : x' ≫ f = y' ≫ f)
     {v v' : T ⟶ D.V.left} (hv : v ≫ D.V.hom ≫ proj f 0 0 = x)
     (hv' : v' ≫ D.V.hom ≫ proj f 0 0 = x')
     (hx : x = x') (hy : y = y') (hvv : v = v') :
@@ -180,7 +182,7 @@ lemma transport_congr (D : Stacks.Simplicial.Descent.DescentDatum (simplicialSch
 variable {f} in
 /-- On `(X/S)_•` the edge action depends only on the two vertices. -/
 lemma edgeAction_eq_transport (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {n : ℕ} {T : Scheme.{u}} (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌))
+    {n : ℕ} {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌))
     (i j : Fin (n + 1)) (hij : i ≤ j)
     (v : T ⟶ D.V.left) (hv : v ≫ D.V.hom = t ≫ (simplicialScheme f).map (vertex i).op) :
     edgeAction D t i j hij v hv =
@@ -191,7 +193,7 @@ lemma edgeAction_eq_transport (D : Stacks.Simplicial.Descent.DescentDatum (simpl
 variable {f} in
 /-- Transport commutes with precomposition. -/
 lemma transport_precomp (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T T' : Scheme.{u}} (a : T' ⟶ T) (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f)
+    {T T' : AlgebraicGeometry.Scheme.{u}} (a : T' ⟶ T) (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f)
     (v : T ⟶ D.V.left) (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) :
     a ≫ transport D x y hxy v hv =
       transport D (a ≫ x) (a ≫ y) (by simp [Category.assoc, hxy]) (a ≫ v)
@@ -200,30 +202,30 @@ lemma transport_precomp (D : Stacks.Simplicial.Descent.DescentDatum (simplicialS
     (action_congr D.iso.hom _ _ (edgeSimplex_precomp f a x y hxy) rfl)
 
 /-- The 0-simplex of `(X/S)_•` at `x`. -/
-def vertexSimplex {T : Scheme.{u}} (x : T ⟶ X) : T ⟶ (simplicialScheme f).obj (op ⦋0⦌) :=
+def vertexSimplex {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ X) : T ⟶ (simplicialScheme f).obj (op ⦋0⦌) :=
   simplex f (fun _ => x) (x ≫ f) (by intro k; fin_cases k; rfl)
 /-- The vertex of the 0-simplex at `x` is `x`. -/
-@[simp] lemma vertexSimplex_proj {T : Scheme.{u}} (x : T ⟶ X) (k : Fin 1) :
+@[simp] lemma vertexSimplex_proj {T : AlgebraicGeometry.Scheme.{u}} (x : T ⟶ X) (k : Fin 1) :
     vertexSimplex f x ≫ proj f 0 k = x := by simp [vertexSimplex]
 
 /-- The 2-simplex of `(X/S)_•` with vertices `x`, `y` and `z`. -/
-def triSimplex {T : Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
+def triSimplex {T : AlgebraicGeometry.Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
     (hyz : y ≫ f = z ≫ f) : T ⟶ (simplicialScheme f).obj (op ⦋2⦌) :=
   simplex f ![x, y, z] (x ≫ f) (by intro k; fin_cases k <;> simp [hxy, hyz])
 /-- The vertex `0` of the 2-simplex with vertices `x`, `y` and `z` is `x`. -/
-@[simp] lemma triSimplex_proj_zero {T : Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
+@[simp] lemma triSimplex_proj_zero {T : AlgebraicGeometry.Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
     (hyz : y ≫ f = z ≫ f) : triSimplex f x y z hxy hyz ≫ proj f 2 0 = x := by simp [triSimplex]
 /-- The vertex `1` of the 2-simplex with vertices `x`, `y` and `z` is `y`. -/
-@[simp] lemma triSimplex_proj_one {T : Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
+@[simp] lemma triSimplex_proj_one {T : AlgebraicGeometry.Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
     (hyz : y ≫ f = z ≫ f) : triSimplex f x y z hxy hyz ≫ proj f 2 1 = y := by simp [triSimplex]
 /-- The vertex `2` of the 2-simplex with vertices `x`, `y` and `z` is `z`. -/
-@[simp] lemma triSimplex_proj_two {T : Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
+@[simp] lemma triSimplex_proj_two {T : AlgebraicGeometry.Scheme.{u}} (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f)
     (hyz : y ≫ f = z ≫ f) : triSimplex f x y z hxy hyz ≫ proj f 2 2 = z := by simp [triSimplex]
 
 /-- A point of `V` lying over vertex `i` of a simplex `t` is compatible with `t` at vertex `i`. -/
 private lemma hom_eq_vertex {f : X ⟶ S}
     (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f)) {n : ℕ}
-    {T : Scheme.{u}} (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)) (i : Fin (n + 1))
+    {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)) (i : Fin (n + 1))
     (v : T ⟶ D.V.left) (hv : v ≫ D.V.hom ≫ proj f 0 0 = t ≫ proj f n i) :
     v ≫ D.V.hom = t ≫ (simplicialScheme f).map (vertex i).op := by
   apply zero_hom_ext; simpa [vertex_ohom] using hv
@@ -232,7 +234,7 @@ private lemma hom_eq_vertex {f : X ⟶ S}
 vertices, applied to any point equal to `v`. -/
 private lemma edgeAction_eq_transport_of_eq
     {f : X ⟶ S} (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f)) {n : ℕ}
-    {T : Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}}
     (t : T ⟶ (simplicialScheme f).obj (op ⦋n⦌)) (i j : Fin (n + 1)) (hij : i ≤ j) {x y : T ⟶ X}
     (hx : t ≫ proj f n i = x) (hy : t ≫ proj f n j = y) (hxy : x ≫ f = y ≫ f)
     {v v' : T ⟶ D.V.left} (hvv : v = v') (hv : v ≫ D.V.hom = t ≫ (simplicialScheme f).map
@@ -244,7 +246,7 @@ private lemma edgeAction_eq_transport_of_eq
 variable {f} in
 /-- Transport along a degenerate edge is the identity. -/
 lemma transport_self (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T : Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}}
     (x : T ⟶ X) (hxx : x ≫ f = x ≫ f) (v : T ⟶ D.V.left)
     (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) : transport D x x hxx v hv = v := by
   have hv0 := hom_eq_vertex D (vertexSimplex f x) (0 : Fin 1) v (by simpa using hv)
@@ -254,7 +256,7 @@ lemma transport_self (D : Stacks.Simplicial.Descent.DescentDatum (simplicialSche
 variable {f} in
 /-- Transport is transitive; this is the cocycle condition. -/
 lemma transport_trans (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T : Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}}
     (x y z : T ⟶ X) (hxy : x ≫ f = y ≫ f) (hyz : y ≫ f = z ≫ f) (v : T ⟶ D.V.left)
     (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) :
     transport D x z (hxy.trans hyz) v hv =
@@ -270,7 +272,7 @@ lemma transport_trans (D : Stacks.Simplicial.Descent.DescentDatum (simplicialSch
 variable {f} in
 /-- Transporting back along the reversed edge recovers the original point. -/
 lemma transport_inv (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme f))
-    {T : Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}}
     (x y : T ⟶ X) (hxy : x ≫ f = y ≫ f) (v : T ⟶ D.V.left)
     (hv : v ≫ D.V.hom ≫ proj f 0 0 = x) :
     transport D y x hxy.symm (transport D x y hxy v hv) (transport_base D x y hxy v hv) = v := by
@@ -469,16 +471,16 @@ abbrev triple : Over S :=
 transition action applied to `(φ(v, x₁), x₂)`. -/
 lemma cocycle_lhs_snd :
     prod.map (transitionHom D) (𝟙 (Over.mk f)) ≫
-        prodMapLastTwo (transitionHom D) ≫ prod.snd =
+        CategoryTheory.Limits.prodMapLastTwo (transitionHom D) ≫ prod.snd =
       prod.lift (prod.fst ≫ actMap D) (prod.snd : triple D ⟶ Over.mk f) ≫ actMap D := by
-  simp [prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc]
+  simp [CategoryTheory.Limits.prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc]
 
 /-- The `V`-component of the right-hand side of the cocycle triangle at `((v, x₁), x₂)` is the
 transition action applied to `(v, x₂)`. -/
 lemma cocycle_rhs_snd :
-    prodMapFirstThird (transitionHom D) ≫ prod.snd =
+    CategoryTheory.Limits.prodMapFirstThird (transitionHom D) ≫ prod.snd =
       prod.lift (prod.fst ≫ prod.fst) (prod.snd : triple D ⟶ Over.mk f) ≫ actMap D := by
-  simp [prodMapFirstThird, prodMapLastTwo, prod.comp_lift]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.comp_lift]
 
 section Cocycle
 
@@ -559,7 +561,7 @@ def toDescentDatum (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme
     rw [hleft]
     refine prod.hom_ext ?_ ?_
     · refine prod.hom_ext ?_ ?_ <;>
-        simp [prodMapLastTwo, prodMapFirstThird, prod.comp_lift, prod.comp_lift_assoc]
+        simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, prod.comp_lift, prod.comp_lift_assoc]
     · have hpf : prod.lift (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) =
           (prod.fst : triple D ⟶ (Over.map f).obj (descentObj D) ⨯ Over.mk f) := by
         refine prod.hom_ext ?_ ?_ <;> simp
@@ -569,7 +571,7 @@ def toDescentDatum (D : Stacks.Simplicial.Descent.DescentDatum (simplicialScheme
       exact H)
 
 /-- A point of `(X/S)_1` is determined by its two vertices. -/
-lemma one_hom_ext {T : Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋1⦌)}
+lemma one_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ (simplicialScheme f).obj (op ⦋1⦌)}
     (h₀ : a ≫ proj f 1 0 = b ≫ proj f 1 0) (h₁ : a ≫ proj f 1 1 = b ≫ proj f 1 1) : a = b := by
   refine hom_ext f (fun k => ?_)
   fin_cases k
@@ -704,3 +706,4 @@ def cartesianIsoRight (Y : Stacks.Simplicial.Descent.Cartesian (simplicialScheme
 end SimplicialScheme
 
 end AlgebraicGeometry
+end Stacks

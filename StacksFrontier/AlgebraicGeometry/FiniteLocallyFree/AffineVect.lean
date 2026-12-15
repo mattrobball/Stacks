@@ -49,44 +49,47 @@ composing with `CategoryTheory.ObjectProperty.ι` returns the ambient functor de
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction of vector bundles along a morphism of schemes -/
 
 namespace Scheme.Vect
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Pullback of finite locally free modules is pullback of modules: composing with the inclusion
 of the full subcategory of finite locally free modules recovers
 `AlgebraicGeometry.Scheme.Modules.pullback`. -/
 lemma ι_comp_pullback (g : X ⟶ Y) :
-    pullback g ⋙ ObjectProperty.ι _ = ObjectProperty.ι _ ⋙ Scheme.Modules.pullback g :=
+    pullback g ⋙ ObjectProperty.ι _ = ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback g :=
   rfl
 
 /-- The same identification as `AlgebraicGeometry.Scheme.Vect.ι_comp_pullback`, in the form of a
 natural isomorphism. -/
 noncomputable def ιCompPullbackIso (g : X ⟶ Y) :
-    pullback g ⋙ ObjectProperty.ι _ ≅ ObjectProperty.ι _ ⋙ Scheme.Modules.pullback g :=
+    pullback g ⋙ ObjectProperty.ι _ ≅ ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback g :=
   Iso.refl _
 
 /-- The underlying module of a pullback of finite locally free modules. -/
 @[simp]
-lemma pullback_obj_obj (g : X ⟶ Y) (M : Y.Vect) :
-    ((pullback g).obj M).obj = (Scheme.Modules.pullback g).obj M.obj :=
+lemma pullback_obj_obj (g : X ⟶ Y) (M : (Vect Y)) :
+    ((pullback g).obj M).obj = (AlgebraicGeometry.Scheme.Modules.pullback g).obj M.obj :=
   rfl
 
 /-- The underlying morphism of modules of the pullback of a morphism of finite locally free
 modules. -/
 @[simp]
-lemma pullback_map_hom (g : X ⟶ Y) {M N : Y.Vect} (φ : M ⟶ N) :
-    ((pullback g).map φ).hom = (Scheme.Modules.pullback g).map φ.hom :=
+lemma pullback_map_hom (g : X ⟶ Y) {M N : (Vect Y)} (φ : M ⟶ N) :
+    ((pullback g).map φ).hom = (AlgebraicGeometry.Scheme.Modules.pullback g).map φ.hom :=
   rfl
 
 end Scheme.Vect
@@ -161,39 +164,39 @@ end FinProj
 associated to an `R`-module `M` is finite locally free if and only if `M` is a finite projective
 `R`-module. -/
 theorem isFiniteLocallyFree_tilde_functor_iff (L : ModuleCat.{u} R) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((tilde.functor R).obj L) ↔
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u} ((AlgebraicGeometry.tilde.functor R).obj L) ↔
       finiteProjectiveProperty R L :=
   Iff.trans (Stacks.Modules.tilde_isFiniteLocallyFree_iff_module R L)
     (Module.isFiniteLocallyFree_iff_finite_projective R L)
 
 /-- **The affine comparison functor from finite projective modules to vector bundles.** It sends
 a finite projective `R`-module `M` to the finite locally free `𝒪_{Spec R}`-module `M^~`. -/
-noncomputable def tildeVect (R : CommRingCat.{u}) : FinProj R ⥤ (Spec R).Vect :=
-  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ tilde.functor R)
+noncomputable def tildeVect (R : CommRingCat.{u}) : FinProj R ⥤ (Scheme.Vect (AlgebraicGeometry.Spec R)) :=
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ AlgebraicGeometry.tilde.functor R)
     (fun L ↦ (isFiniteLocallyFree_tilde_functor_iff L.obj).mpr L.property)
 
 /-- The comparison functor is `M ↦ M^~`: composing it with the inclusion of the full subcategory
 of finite locally free modules recovers `AlgebraicGeometry.tilde.functor`. -/
 lemma tildeVect_comp_ι (R : CommRingCat.{u}) :
-    tildeVect R ⋙ ObjectProperty.ι _ = ObjectProperty.ι _ ⋙ tilde.functor R :=
+    tildeVect R ⋙ ObjectProperty.ι _ = ObjectProperty.ι _ ⋙ AlgebraicGeometry.tilde.functor R :=
   rfl
 
 /-- The same identification as `AlgebraicGeometry.tildeVect_comp_ι`, in the form of a natural
 isomorphism. -/
 noncomputable def tildeVectCompιIso (R : CommRingCat.{u}) :
-    ObjectProperty.ι _ ⋙ tilde.functor R ≅ tildeVect R ⋙ ObjectProperty.ι _ :=
+    ObjectProperty.ι _ ⋙ AlgebraicGeometry.tilde.functor R ≅ tildeVect R ⋙ ObjectProperty.ι _ :=
   Iso.refl _
 
 /-- The underlying module of the sheaf attached to a finite projective module. -/
 @[simp]
 lemma tildeVect_obj_obj (R : CommRingCat.{u}) (L : FinProj R) :
-    ((tildeVect R).obj L).obj = (tilde.functor R).obj L.obj :=
+    ((tildeVect R).obj L).obj = (AlgebraicGeometry.tilde.functor R).obj L.obj :=
   rfl
 
 /-- The underlying morphism of modules attached to a morphism of finite projective modules. -/
 @[simp]
 lemma tildeVect_map_hom (R : CommRingCat.{u}) {L L' : FinProj R} (f : L ⟶ L') :
-    ((tildeVect R).map f).hom = (tilde.functor R).map f.hom :=
+    ((tildeVect R).map f).hom = (AlgebraicGeometry.tilde.functor R).map f.hom :=
   rfl
 
 /-- The comparison functor is faithful. -/
@@ -221,7 +224,7 @@ instance tildeVect_isEquivalence (R : CommRingCat.{u}) : (tildeVect R).IsEquival
 
 /-- **The equivalence between finite projective `R`-modules and vector bundles on `Spec R`**,
 the bundled form of `AlgebraicGeometry.tildeVect_isEquivalence`. -/
-noncomputable def tildeVectEquivalence (R : CommRingCat.{u}) : FinProj R ≌ (Spec R).Vect :=
+noncomputable def tildeVectEquivalence (R : CommRingCat.{u}) : FinProj R ≌ (Scheme.Vect (AlgebraicGeometry.Spec R)) :=
   (tildeVect R).asEquivalence
 
 /-- The equivalence of `AlgebraicGeometry.tildeVectEquivalence` is given by `M ↦ M^~`. -/
@@ -235,7 +238,7 @@ lemma tildeVectEquivalence_functor (R : CommRingCat.{u}) :
 `Spec.map φ : Spec S ⟶ Spec R` gives `(S ⊗_R M)^~`, naturally in the finite projective
 `R`-module `M`. -/
 noncomputable def tildeVectPullbackIso (φ : R ⟶ S) :
-    tildeVect R ⋙ Scheme.Vect.pullback (Spec.map φ) ≅ FinProj.extendScalars φ ⋙ tildeVect S :=
+    tildeVect R ⋙ Scheme.Vect.pullback (AlgebraicGeometry.Spec.map φ) ≅ FinProj.extendScalars φ ⋙ tildeVect S :=
   NatIso.ofComponents
     (fun L ↦ ObjectProperty.isoMk _
       ((Stacks.AlgebraicGeometry.SectionsColimit.tildePullbackIso φ).app L.obj))
@@ -253,3 +256,4 @@ lemma tildeVectPullbackIso_hom_app_hom (φ : R ⟶ S) (L : FinProj R) :
 end AlgebraicGeometry
 
 end
+end Stacks

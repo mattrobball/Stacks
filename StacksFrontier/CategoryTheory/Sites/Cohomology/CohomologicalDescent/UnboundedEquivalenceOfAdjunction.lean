@@ -268,8 +268,8 @@ variable (S : OlssonLaszloSituation.{v, u, wRing, wModule})
   (hRsingleA : ∀ M, S.A M → ∀ p : ℕ,
     S'.A ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule'} S'.O) (p : ℤ)).obj
       (R.obj ((DerivedCategory.singleFunctor (SheafOfModules.{wModule} S.O) 0).obj M))))
-  (hUnit : DerivedCategoryB.derivedCategoryB S'.A ≤ adj.unitIsIso)
-  (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus S.A ≤ adj.counitIsIso)
+  (hUnit : DerivedCategoryB.derivedCategoryB S'.A ≤ (CategoryTheory.Adjunction.unitIsIso adj))
+  (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus S.A ≤ (CategoryTheory.Adjunction.counitIsIso adj))
 
 include eH hA in
 /-- The left adjoint carries `D_{A'}` into `D_A`: its cohomology is `F` of the cohomology of its
@@ -309,7 +309,7 @@ theorem isIso_counit_app_of_derivedCategoryB
   let H := DerivedCategory.homologyFunctor (SheafOfModules.{wModule} S.O) j
   let H' := DerivedCategory.homologyFunctor (SheafOfModules.{wModule'} S'.O) j
   let π := (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app K
-  have hπ : IsIso (H.map π) := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
+  have hπ : IsIso (H.map π) := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) j hn K
   have hε : IsIso (adj.counit.app ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj K)) :=
     hCounitPlus _ (Stacks.Cohomology.OlssonLaszlo.truncGETower_obj_mem_plus S.A K hK n)
   have hRπ : IsIso (H'.map (R.map π)) :=
@@ -357,10 +357,10 @@ the counit on `D⁺_A`, then the restriction of the adjunction is an equivalence
 def equivalenceOfAdjunctionUnbounded :
     (DerivedCategoryB.derivedCategoryB S'.A).FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryB S.A).FullSubcategory :=
-  have hCounitB : DerivedCategoryB.derivedCategoryB S.A ≤ adj.counitIsIso := fun K hK ↦
+  have hCounitB : DerivedCategoryB.derivedCategoryB S.A ≤ (CategoryTheory.Adjunction.counitIsIso adj) := fun K hK ↦
     isIso_counit_app_of_derivedCategoryB S S' adj F eH hRGE hRsingleLE hRsingleA hCounitPlus K hK
-  letI hL := adj.fullyFaithfulιCompLeftAdjointOfLE hUnit
-  letI hR := adj.fullyFaithfulιCompRightAdjointOfLE hCounitB
+  letI hL := (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE adj hUnit)
+  letI hR := (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE adj hCounitB)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full

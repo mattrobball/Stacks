@@ -37,13 +37,15 @@ the global functions of the source over the global functions of the target.
 * [Stacks Project, Tag 0EMW](https://stacks.math.columbia.edu/tag/0EMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A bijective homomorphism of fields presents an extension of degree one. -/
 theorem degreeOfFieldHom_eq_one_of_bijective {K L : Type u} [Field K] [Field L] {φ : K →+* L}
@@ -54,18 +56,18 @@ theorem degreeOfFieldHom_eq_one_of_bijective {K L : Type u} [Field K] [Field L] 
   rw [Module.finrank_self] at h
   exact h.symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_singlePointGlobalFunctions
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : Limits.HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 /-- Shortcut instance: `u`-small products of presheaves on the big fppf site. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_singlePointGlobalFunctions'
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type u) : Limits.HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
@@ -77,7 +79,7 @@ a field with a nonempty source is an isomorphism by Stacks 06MG. -/
 theorem isIso_residueFieldMorphism_of_subsingleton_points
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hdec : IsDecentSpace B S hS F) (hsub : Subsingleton (points B S hS F))
-    (hred : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsReduced T))
+    (hred : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (x : points B S hS F) : IsIso (residueFieldMorphism B S hS F hdec x) := by
   obtain ⟨M, k, hk, ⟨e⟩, ⟨ε⟩⟩ :=
     exists_iso_yoneda_spec_of_subsingleton_points B S hS hF hdec ⟨x⟩ hsub hred
@@ -112,7 +114,7 @@ def globalFunctionsResidueFieldEquiv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
           (⟨F, hF⟩ : AlgebraicSpaces B S hS))).trans
     ((reprGlobalFunctionsEquiv B S hS
         ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F)).trans
-      (Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).commRingCatIsoToRingEquiv)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).commRingCatIsoToRingEquiv)
 
 /-- A global regular function is read in the residue field by restricting it along the
 isomorphism from the spectrum of that field. -/
@@ -120,7 +122,7 @@ theorem globalFunctionsResidueFieldEquiv_apply (F : (BigFppfOver B S hS)ᵒᵖ �
     (hF : IsAlgebraicSpace B S hS F) (hdec : IsDecentSpace B S hS F) (x : points B S hS F)
     (hiso : IsIso (residueFieldMorphism B S hS F hdec x)) (a : globalFunctions' B S hS F) :
     globalFunctionsResidueFieldEquiv B S hS F hF hdec x hiso a =
-      (Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).hom.hom
         (reprGlobalFunctionsRestriction B S hS
           ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F)
           (globalFunctionsMap B S hS
@@ -142,8 +144,8 @@ theorem residueDegree_eq_finrank_globalFunctions (Z Y : (BigFppfOver B S hS)ᵒ�
     (hZ : IsAlgebraicSpace B S hS Z) (hY : IsAlgebraicSpace B S hS Y)
     (hZdec : IsDecentSpace B S hS Z) (hYdec : IsDecentSpace B S hS Y)
     (hZsub : Subsingleton (points B S hS Z)) (hYsub : Subsingleton (points B S hS Y))
-    (hZred : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsReduced T))
-    (hYred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hZred : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hYred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (f : Z ⟶ Y) (z : points B S hS Z) :
     letI : Algebra (globalFunctions' B S hS Y) (globalFunctions' B S hS Z) :=
       (globalFunctionsMap B S hS
@@ -197,14 +199,14 @@ theorem residueDegree_eq_finrank_globalFunctions (Z Y : (BigFppfOver B S hS)ᵒ�
         (ObjectProperty.homMk
           (residueFieldMorphism B S hS Y hYdec (pointsMap B S hS Z f z)) :
             representedAlgebraicSpace B S hS _ ⟶ (⟨Y, hY⟩ : AlgebraicSpaces B S hS)) a)
-    have hgmap : (BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom φ) := hgspec
-    have hΓ : ∀ b : Γ(Spec (.of (residueField B S hS Y hYdec (pointsMap B S hS Z f z))), ⊤),
-        (Scheme.ΓSpecIso (.of (residueField B S hS Z hZdec z))).hom.hom
-            ((Spec.map (CommRingCat.ofHom φ)).appTop.hom b) =
-          φ ((Scheme.ΓSpecIso
+    have hgmap : (BigFppfOver.toScheme B S hS).map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := hgspec
+    have hΓ : ∀ b : Γ(AlgebraicGeometry.Spec (.of (residueField B S hS Y hYdec (pointsMap B S hS Z f z))), ⊤),
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (residueField B S hS Z hZdec z))).hom.hom
+            ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop.hom b) =
+          φ ((AlgebraicGeometry.Scheme.ΓSpecIso
             (.of (residueField B S hS Y hYdec (pointsMap B S hS Z f z)))).hom.hom b) :=
       fun b => RingHom.congr_fun (congrArg CommRingCat.Hom.hom
-        (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))) b
+        (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))) b
     rw [heZ, heY, globalFunctionsResidueFieldEquiv_apply, globalFunctionsResidueFieldEquiv_apply,
       hring, hnat, hgmap]
     exact hΓ _
@@ -214,3 +216,4 @@ theorem residueDegree_eq_finrank_globalFunctions (Z Y : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

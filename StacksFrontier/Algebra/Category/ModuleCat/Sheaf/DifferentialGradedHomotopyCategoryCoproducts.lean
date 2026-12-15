@@ -27,11 +27,13 @@ Both are proved under the hypotheses `HasWeakSheafify J AddCommGrpCat.{m}` and
 
 public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -276,3 +278,4 @@ end HomotopyCategory
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

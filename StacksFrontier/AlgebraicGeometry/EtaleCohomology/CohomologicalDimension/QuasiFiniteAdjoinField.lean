@@ -40,9 +40,10 @@ algebraic over those of their images in `Spec R`.
 * [Stacks Project, Tag 00PL](https://stacks.math.columbia.edu/tag/00PL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial TensorProduct
+open Polynomial _root_.TensorProduct
 
 universe u v w
 
@@ -207,3 +208,4 @@ theorem exists_fg_quasiFinite_mem_of_ind_etale {R O : CommRingCat.{u}} (f : R ‚ü
 end AlgebraicGeometry
 
 end
+end Stacks

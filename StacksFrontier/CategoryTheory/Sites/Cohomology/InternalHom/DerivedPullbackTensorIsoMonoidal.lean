@@ -11,7 +11,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.InterfaceD
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe u
 
@@ -55,12 +55,12 @@ end Stacks.SheafOfModules.DerivedMonoidal
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -68,9 +68,9 @@ variable (X : RingedSite.{u, u, u})
 one are the same.** Both are the comparison of `CochainComplex.KFlatBifunctor.derivedBifunctor`
 with the derived tensor product of the ringed site, descended from the same K-flat comparison,
 followed by `Stacks.SheafOfModules.DerivedMonoidal.canonicalTensorIso`. -/
-theorem interfaceTensorCanonicalIso_eq_derivedTensorFunctorIso :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.interfaceTensorCanonicalIso_eq_derivedTensorFunctorIso :
     Stacks.SheafOfModules.DerivedMonoidal.interfaceTensorCanonicalIso X =
-      derivedTensorFunctorIso X :=
+      Stacks.AlgebraicGeometry.RingedSite.derivedTensorFunctorIso X :=
   rfl
 
 end AlgebraicGeometry.RingedSite

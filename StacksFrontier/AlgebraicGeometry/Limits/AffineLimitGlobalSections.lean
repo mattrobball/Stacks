@@ -39,16 +39,18 @@ at no later stage.
 * [Stacks Project, Tag 01YW](https://stacks.math.columbia.edu/tag/01YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α]
-  (E : αᵒᵖ ⥤ Scheme.{u}) (c : Cone E) (hc : IsLimit c) [∀ a, IsAffine (E.obj a)]
+  (E : αᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone E) (hc : IsLimit c) [∀ a, AlgebraicGeometry.IsAffine (E.obj a)]
 
 include hc
 
@@ -58,7 +60,7 @@ section of the limit is the image of a global section at some stage. -/
 theorem exists_appTop_eq_of_isAffine_of_isLimit_of_directed (r : Γ(c.pt, ⊤)) :
     ∃ (a : α) (x : Γ(E.obj (op a), ⊤)), (c.π.app (op a)).appTop.hom x = r := by
   have : IsCofiltered αᵒᵖ := inferInstance
-  obtain ⟨j, t, ht⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit E c hc r
+  obtain ⟨j, t, ht⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit E c hc r
   exact ⟨j.unop, t, ht⟩
 
 /-- **A global section dying in a limit of affine schemes dies at a later stage.**  For an
@@ -69,10 +71,11 @@ theorem exists_ge_appTop_map_eq_zero_of_isAffine_of_isLimit_of_directed (a : α)
     (x : Γ(E.obj (op a), ⊤)) (hx : (c.π.app (op a)).appTop.hom x = 0) :
     ∃ (b : α) (h : a ≤ b), (E.map (homOfLE h).op).appTop.hom x = 0 := by
   have : IsCofiltered αᵒᵖ := inferInstance
-  obtain ⟨j, g, hg⟩ := exists_appTop_map_eq_zero_of_isAffine_of_isLimit E c hc (op a) x hx
+  obtain ⟨j, g, hg⟩ := AlgebraicGeometry.exists_appTop_map_eq_zero_of_isAffine_of_isLimit E c hc (op a) x hx
   refine ⟨j.unop, leOfHom g.unop, ?_⟩
   rwa [show (homOfLE (leOfHom g.unop)).op = g from Subsingleton.elim _ _]
 
 end AlgebraicGeometry
 
 end
+end Stacks

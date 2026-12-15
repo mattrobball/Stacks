@@ -39,11 +39,11 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **Finitely many points of a curve lie in a common affine open** (Stacks Tag 09NN). This is
 the hypothesis of Stacks Tag 0B9A for a curve, in every degree. -/
-theorem exists_isAffineOpen_forall_mem_of_isCurve [IsCurve k f] {ι : Type*} [Finite ι]
+theorem exists_isAffineOpen_forall_mem_of_isCurve [AlgebraicGeometry.IsCurve k f] {ι : Type*} [Finite ι]
     (x : ι → X) : ∃ U : X.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U := by
   have : X.IsSeparated := ⟨by rw [← terminal.comp_from f]; infer_instance⟩
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  refine exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components X
+  refine AlgebraicGeometry.exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components X
     (fun U _ => ?_) x (fun _ => inferInstance) (fun i => ?_)
   · rcases isEmpty_or_nonempty U with hU | hU
     · exact Set.toFinite _
@@ -55,24 +55,24 @@ theorem exists_isAffineOpen_forall_mem_of_isCurve [IsCurve k f] {ι : Type*} [Fi
       exact Set.finite_singleton _
   · rw [Ring.krullDimLE_iff]
     calc ringKrullDim (X.presheaf.stalk (x i)) ≤ topologicalKrullDim X := by
-          rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
+          rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
           exact le_iSup_of_le (x i) le_rfl
-      _ = 1 := IsCurve.topologicalKrullDim_eq_one (f := f)
+      _ = 1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)
 
 /-- **The hypothesis of Stacks Tag 0B9A holds for a curve**, in every degree. -/
-theorem hilbertHypothesis_of_isCurve [IsCurve k f] (d : ℕ) :
+theorem hilbertHypothesis_of_isCurve [AlgebraicGeometry.IsCurve k f] (d : ℕ) :
     ∀ (s : Spec (.of k)) (x : Fin d → (Over.mk f).left), (∀ i, (Over.mk f).hom (x i) = s) →
       ∃ U : (Over.mk f).left.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U :=
   fun _ x _ => exists_isAffineOpen_forall_mem_of_isCurve f x
 
 /-- A curve is separated over its base field. -/
-instance isSeparated_over_mk_of_isCurve [IsCurve k f] : IsSeparated (Over.mk f).hom :=
+instance isSeparated_over_mk_of_isCurve [AlgebraicGeometry.IsCurve k f] : IsSeparated (Over.mk f).hom :=
   inferInstanceAs (IsSeparated f)
 
 /-! ### Rational points -/
 
 /-- The isomorphism `X ≅ X ×_k k`, the inverse of the first projection. -/
-def selfBaseChange : X ⟶ pullback f (𝟙 (Spec (.of k))) :=
+def selfBaseChange : X ⟶ Limits.pullback f (𝟙 (Spec (.of k))) :=
   pullback.lift (𝟙 X) f (by simp)
 
 /-- The morphism `selfBaseChange f : X ⟶ X ×_k k` is an isomorphism, whose inverse is the first
@@ -110,7 +110,7 @@ theorem isFiniteLocallyFreeOfRank_comap_iff {Y Y' B : Scheme.{u}} (e : Y' ⟶ Y)
 /-- **The `k`-rational points of a scheme representing `Hilb^d_{X/k}`, for a smooth curve `X`,
 are the effective Cartier divisors of `X` of degree `d`**, that is, finite locally free of rank
 `d` over `k`. -/
-def rationalPointsEquivDivisors [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
+def rationalPointsEquivDivisors [AlgebraicGeometry.IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (.of k))}
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     (Over.mk (𝟙 (Spec (.of k))) ⟶ H) ≃
       {D : X.IdealSheafData // Stacks.Divisors.IsEffectiveCartierDivisor D ∧
@@ -118,7 +118,7 @@ def rationalPointsEquivDivisors [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Sp
   hH.family.trans
     { toFun := fun Z =>
         ⟨Z.ideal.comap (selfBaseChange f), by
-          have : SmoothOfRelativeDimension 1 f := smoothOfRelativeDimension_one_of_isCurve _ f
+          have : SmoothOfRelativeDimension 1 f := AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve _ f
           have hrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
               ((Z.ideal.comap (selfBaseChange f)).subschemeι ≫ f) d := by
             have := (isFiniteLocallyFreeOfRank_comap_iff (selfBaseChange f) (pullback.snd f _)
@@ -127,7 +127,7 @@ def rationalPointsEquivDivisors [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Sp
           have : Stacks.Morphisms.IsFiniteLocallyFree
               ((Z.ideal.comap (selfBaseChange f)).subschemeι ≫ f) :=
             @Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ d hrank
-          exact ⟨(isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f _).1, hrank⟩⟩
+          exact ⟨(AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f _).1, hrank⟩⟩
       invFun := fun D =>
         ⟨D.val.comap (inv (selfBaseChange f)), by
           have := (isFiniteLocallyFreeOfRank_comap_iff (inv (selfBaseChange f)) f D.val d).mpr

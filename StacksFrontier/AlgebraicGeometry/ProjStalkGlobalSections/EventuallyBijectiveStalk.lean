@@ -82,12 +82,12 @@ theorem bijOn_degreeZeroModuleAt_of_eventually_bijective
     (hsurj : ∀ j : ℤ, N₀ ≤ j → ∀ n : N, n ∈ 𝒩 j → ∃ m : M, m ∈ 𝒨 j ∧ φ m = n)
     (x : ProjectiveSpectrum.top 𝒮) :
     letI : Module (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
-        (ModuleFiber (M := M) 𝒮 x) :=
+        (ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x) :=
       Module.compHom _ (algebraMap
         (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
         (Localization x.asHomogeneousIdeal.toIdeal.primeCompl))
     letI : Module (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
-        (ModuleFiber (M := N) 𝒮 x) :=
+        (ProjectiveSpectrum.Proj.ModuleFiber (M := N) 𝒮 x) :=
       Module.compHom _ (algebraMap
         (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
         (Localization x.asHomogeneousIdeal.toIdeal.primeCompl))
@@ -95,7 +95,7 @@ theorem bijOn_degreeZeroModuleAt_of_eventually_bijective
       (degreeZeroModuleAt 𝒮 𝒨 x) (degreeZeroModuleAt 𝒮 𝒩 x) := by
   let _ (P : Type v) [AddCommGroup P] [Module S P] :
       Module (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
-        (ModuleFiber (M := P) 𝒮 x) :=
+        (ProjectiveSpectrum.Proj.ModuleFiber (M := P) 𝒮 x) :=
     Module.compHom _ (algebraMap
       (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
       (Localization x.asHomogeneousIdeal.toIdeal.primeCompl))
@@ -104,7 +104,7 @@ theorem bijOn_degreeZeroModuleAt_of_eventually_bijective
   set g := LocalizedModule.map T φ with hg
   have hbij := bijective_localizedModule_map_of_eventually_bijective 𝒮 𝒨 𝒩 φ hφ hinj hsurj x
   have hsmul : ∀ (c : HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
-      (a : ModuleFiber (M := M) 𝒮 x), g (c • a) = c • g a := fun c a => g.map_smul
+      (a : ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x), g (c • a) = c • g a := fun c a => g.map_smul
     (algebraMap (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
       (Localization T) c) a
   obtain ⟨e_deg, he_deg, e, he, hex⟩ := exists_homogeneous_pos_degree_notMem 𝒮 x

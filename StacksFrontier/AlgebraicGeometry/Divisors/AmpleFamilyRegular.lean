@@ -84,27 +84,29 @@ sheaves are equal by `rfl`, and the former is the one
 * [Stacks Project, Tag 01WX](https://stacks.math.columbia.edu/tag/01WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section CoproductOpens
 
-variable {X : Scheme.{u}} {ι : Type u}
+variable {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u}
 
 /-- The image in `X` of a chosen open of the `i`-th component, along an isomorphism
 `e : X ≅ ∐ Y`. -/
-noncomputable def coproductComponentImage (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y)
+noncomputable def coproductComponentImage (Y : ι → AlgebraicGeometry.Scheme.{u}) (e : X ≅ ∐ Y)
     (t : ∀ i, (Y i).Opens) (i : ι) : X.Opens :=
   ((t i).ι ≫ Sigma.ι Y i ≫ e.inv).opensRange
 
 /-- The union, over the components of `X ≅ ∐ Y`, of the images of a chosen open in each
 component. -/
-noncomputable def coproductComponentUnion (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y)
+noncomputable def coproductComponentUnion (Y : ι → AlgebraicGeometry.Scheme.{u}) (e : X ≅ ∐ Y)
     (t : ∀ i, (Y i).Opens) : X.Opens :=
   ⨆ i, coproductComponentImage Y e t i
 
@@ -112,27 +114,27 @@ noncomputable def coproductComponentUnion (Y : ι → Scheme.{u}) (e : X ≅ ∐
 there are finitely many components: the pieces are pairwise disjoint and a finite disjoint union
 of affine schemes is affine. -/
 @[ega "II 1.4.9" "more general"]
-theorem coproductComponentUnion_isAffineOpen [Finite ι] (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y)
-    (t : ∀ i, (Y i).Opens) (hAff : ∀ i, IsAffineOpen (t i)) :
-    IsAffineOpen (coproductComponentUnion Y e t) := by
-  refine IsAffineOpen.iSup_of_disjoint (fun i => ?_) (fun i j hij => ?_)
-  · have : IsAffine (t i).toScheme := hAff i
-    exact isAffineOpen_opensRange _
+theorem coproductComponentUnion_isAffineOpen [Finite ι] (Y : ι → AlgebraicGeometry.Scheme.{u}) (e : X ≅ ∐ Y)
+    (t : ∀ i, (Y i).Opens) (hAff : ∀ i, AlgebraicGeometry.IsAffineOpen (t i)) :
+    AlgebraicGeometry.IsAffineOpen (coproductComponentUnion Y e t) := by
+  refine AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint (fun i => ?_) (fun i j hij => ?_)
+  · have : AlgebraicGeometry.IsAffine (t i).toScheme := hAff i
+    exact AlgebraicGeometry.isAffineOpen_opensRange _
   · refine disjoint_iff.mpr (Opens.ext ?_)
     rw [Opens.coe_inf, Opens.coe_bot, Set.eq_empty_iff_forall_notMem]
     rintro x ⟨⟨a, ha⟩, ⟨b, hb⟩⟩
     have hsum : Sigma.ι Y i ((t i).ι a) = Sigma.ι Y j ((t j).ι b) := by
-      simpa [coproductComponentImage, Scheme.Hom.comp_apply] using congrArg e.hom (ha.trans hb.symm)
-    exact hij (congrArg Sigma.fst ((sigmaι_eq_iff Y i j _ _).mp hsum))
+      simpa [coproductComponentImage, AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg e.hom (ha.trans hb.symm)
+    exact hij (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff Y i j _ _).mp hsum))
 
 /-- Every point of `X ≅ ∐ Y` is the image of a point of some component. -/
-private theorem exists_sigma_ι_inv_eq (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y) (x : X) :
+private theorem exists_sigma_ι_inv_eq (Y : ι → AlgebraicGeometry.Scheme.{u}) (e : X ≅ ∐ Y) (x : X) :
     ∃ (i : ι) (y : Y i), e.inv (Sigma.ι Y i y) = x := by
-  obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk Y).surjective (e.hom x)
+  obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk Y).surjective (e.hom x)
   exact ⟨i, y, by simpa using congrArg e.inv hy⟩
 
 /-- A union over the components of `X ≅ ∐ Y` of opens dense in their component is dense. -/
-theorem coproductComponentUnion_dense (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y)
+theorem coproductComponentUnion_dense (Y : ι → AlgebraicGeometry.Scheme.{u}) (e : X ≅ ∐ Y)
     (t : ∀ i, (Y i).Opens) (hDense : ∀ i, Dense (t i : Set (Y i))) :
     Dense (coproductComponentUnion Y e t : Set X) := by
   refine dense_iff_inter_open.2 fun W hW ⟨x, hxW⟩ => ?_
@@ -140,7 +142,7 @@ theorem coproductComponentUnion_dense (Y : ι → Scheme.{u}) (e : X ≅ ∐ Y)
   set f : Y i ⟶ X := Sigma.ι Y i ≫ e.inv with hf
   replace hmap : f y = x := hmap
   obtain ⟨y', hy'W, hy'U⟩ := (hDense i).inter_open_nonempty (f ⁻¹' W)
-    (hW.preimage (Scheme.Hom.continuous f)) ⟨y, by rw [Set.mem_preimage, hmap]; exact hxW⟩
+    (hW.preimage (AlgebraicGeometry.Scheme.Hom.continuous f)) ⟨y, by rw [Set.mem_preimage, hmap]; exact hxW⟩
   exact ⟨f y', hy'W, Opens.mem_iSup.mpr ⟨i, ⟨⟨y', hy'U⟩, rfl⟩⟩⟩
 
 end CoproductOpens
@@ -155,15 +157,15 @@ is affine.
 
 This is the first step of the Stacks proof of Tag 0GML; it is what the reduction to the integral
 case there is used for. -/
-theorem exists_isAffineOpen_dense_mem_of_isNormal (X : Scheme.{u}) [IsNoetherian X]
+theorem exists_isAffineOpen_dense_mem_of_isNormal (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsNormal X) (x : X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ Dense (U : Set X) ∧ x ∈ U := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ Dense (U : Set X) ∧ x ∈ U := by
   classical
   obtain ⟨ι, hfin, Y, -, hint, ⟨e⟩⟩ :=
     (isNormal_iff_exists_iso_finite_coproduct_integral_normal X).mp hX
   have : Finite ι := hfin
   obtain ⟨i₀, y₀, hxi⟩ := exists_sigma_ι_inv_eq Y e x
-  have hne : ∀ i, Nonempty (Y i) := fun i => have := hint i; IsIntegral.nonempty
+  have hne : ∀ i, Nonempty (Y i) := fun i => have := hint i; AlgebraicGeometry.IsIntegral.nonempty
   -- a point of every component, taken to be `y₀` in the component of `x`
   set z : ∀ i, Y i := Function.update (fun i => (hne i).some) i₀ y₀ with hz
   have hzi₀ : z i₀ = y₀ := by rw [hz]; exact Function.update_self ..
@@ -172,7 +174,7 @@ theorem exists_isAffineOpen_dense_mem_of_isNormal (X : Scheme.{u}) [IsNoetherian
   refine ⟨coproductComponentUnion Y e (fun i => (V i).val),
     coproductComponentUnion_isAffineOpen Y e _ (fun i => (V i).property),
     coproductComponentUnion_dense Y e _ (fun i => ?_), Opens.mem_iSup.mpr ⟨i₀, ?_⟩⟩
-  · have : IsIntegral (Y i) := hint i
+  · have : AlgebraicGeometry.IsIntegral (Y i) := hint i
     exact (V i).val.isOpen.dense ⟨z i, hVmem i⟩
   · exact ⟨⟨y₀, hzi₀ ▸ hVmem i₀⟩, hxi⟩
 
@@ -184,13 +186,13 @@ divisor whose support is the complement of a dense affine open around `x`, suppl
 the required section of `𝒪_X(D x)` is the canonical section `1_{D x}`, whose nonvanishing locus
 is exactly that affine open. -/
 @[stacks 0GML, sga "6 II 2.2.7.1" "more general"]
-theorem exists_isAmpleFamily_of_isRegular (X : Scheme.{u}) [CompactSpace X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
-    ∃ (I : Type u) (L : I → X.Modules), X.IsAmpleFamily L := by
+theorem exists_isAmpleFamily_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) :
+    ∃ (I : Type u) (L : I → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X L) := by
   classical
   have hreg := ((isRegular_tfae X).out 1 2).mp hX
-  have : IsLocallyNoetherian X := hreg.1
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X := hreg.1
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hUFD : ∀ y : X, UniqueFactorizationMonoid (X.presheaf.stalk y) := fun y =>
     have := hreg.2 y
     IsRegularLocalRing.uniqueFactorizationMonoid _
@@ -215,3 +217,4 @@ theorem exists_isAmpleFamily_of_isRegular (X : Scheme.{u}) [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

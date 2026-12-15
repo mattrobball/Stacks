@@ -73,20 +73,22 @@ The two schemes and all the rings live in one universe.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The qcqs lemma for an open equal to a basic open.**  Tag 01P7 in the form that applies to
 an open presented as something other than a basic open, with the algebra structure given by the
 restriction along a chosen morphism to `⊤`. -/
-lemma isLocalization_away_of_eq_basicOpen {X : Scheme.{u}} [CompactSpace X]
+lemma isLocalization_away_of_eq_basicOpen {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (r : Γ(X, ⊤)) {V : X.Opens} (i : V ⟶ ⊤) (e : V = X.basicOpen r) :
     @IsLocalization.Away _ _ r Γ(X, V) _ (X.presheaf.map i.op).hom.toAlgebra := by
   subst e
-  exact isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ r
+  exact AlgebraicGeometry.isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ r
 
 /-- **The localization hypothesis of Tag 01Z9, from the qcqs lemma applied twice.**  Let
 `j : V ⟶ Y` be an open immersion with `V` quasi-compact and `Y` quasi-compact and
@@ -95,19 +97,19 @@ quasi-separated, and let `g : Γ(Y, ⊤)` have its standard open inside the imag
 
 Tag 01P7 identifies both sides with the sections over `Y.basicOpen g`, which is an open of `Y`
 inside the image of `j` and so has the same sections on either side. -/
-lemma bijective_awayMap_appTop_of_basicOpen_le_opensRange {V Y : Scheme.{u}} (j : V ⟶ Y)
-    [IsOpenImmersion j] [CompactSpace V] [CompactSpace Y] [QuasiSeparatedSpace Y]
+lemma bijective_awayMap_appTop_of_basicOpen_le_opensRange {V Y : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] [CompactSpace V] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (g : Γ(Y, ⊤)) (hg : Y.basicOpen g ≤ j.opensRange) :
     Function.Bijective (Localization.awayMap j.appTop.hom g) := by
-  have hqsV : QuasiSeparatedSpace V := quasiSeparatedSpace_of_quasiSeparated j
+  have hqsV : QuasiSeparatedSpace V := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated j
   have hiso : IsIso (j.app (Y.basicOpen g)) := j.isIso_app _ hg
   have instY : IsLocalization.Away g Γ(Y, Y.basicOpen g) :=
-    isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ g
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ g
   let algV : Algebra Γ(V, ⊤) Γ(V, j ⁻¹ᵁ Y.basicOpen g) :=
     (V.presheaf.map (homOfLE (le_top : j ⁻¹ᵁ Y.basicOpen g ≤ ⊤)).op).hom.toAlgebra
   have instV : IsLocalization.Away (j.appTop g) Γ(V, j ⁻¹ᵁ Y.basicOpen g) :=
     isLocalization_away_of_eq_basicOpen (X := V) (j.appTop g)
-      (homOfLE (le_top : j ⁻¹ᵁ Y.basicOpen g ≤ ⊤)) (Scheme.preimage_basicOpen_top j g)
+      (homOfLE (le_top : j ⁻¹ᵁ Y.basicOpen g ≤ ⊤)) (AlgebraicGeometry.Scheme.preimage_basicOpen_top j g)
   have hsq : ∀ c : Γ(Y, ⊤),
       (j.app (Y.basicOpen g)) (algebraMap Γ(Y, ⊤) Γ(Y, Y.basicOpen g) c) =
         algebraMap Γ(V, ⊤) Γ(V, j ⁻¹ᵁ Y.basicOpen g) (j.appTop c) := fun c ↦
@@ -139,3 +141,4 @@ lemma bijective_awayMap_appTop_of_basicOpen_le_opensRange {V Y : Scheme.{u}} (j 
     ring
 
 end AlgebraicGeometry
+end Stacks

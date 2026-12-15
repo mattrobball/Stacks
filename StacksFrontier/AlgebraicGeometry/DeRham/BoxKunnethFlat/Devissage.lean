@@ -31,11 +31,11 @@ complexes concentrated in a single degree.  This is the dévissage of the proof 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.BoxKunneth
 open Stacks.SheafOfModules.Tensor.Reduction
 open scoped CategoryTheory.Prod
@@ -61,14 +61,14 @@ local instance hasZeroObject_modules_inverseImageBase {Z : Scheme.{u}} (g : Z �
   inferInstance
 
 /-- The category of finite-order differential operators has a zero object. -/
-instance hasZeroObject_finiteOrder : HasZeroObject (FiniteOrderDifferentialOperatorCategory a) :=
+instance hasZeroObject_finiteOrder : HasZeroObject (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) :=
   hasZeroObject_of_hasFiniteBiproducts _
 
 /-- The total complexes of the box-product double complexes exist, for all pairs of complexes at
 once, which is the form the descended functors of the homotopy categories ask for. -/
 instance hasMapBifunctor_boxProductRelativeCurried :
-    ∀ (K₁ : HomologicalComplex (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ))
-      (K₂ : HomologicalComplex (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ)),
+    ∀ (K₁ : HomologicalComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ))
+      (K₂ : HomologicalComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ)),
       K₁.HasMapBifunctor K₂ (boxProductRelativeCurried a b) (ComplexShape.up ℤ) :=
   fun _ _ => inferInstance
 
@@ -88,11 +88,11 @@ private theorem derivedPushforward_isTriangulated {Z : Scheme.{u}} (g : Z ⟶ S)
 
 section Left
 
-variable (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-- The source of the relative map, as a functor of the complex on `X`. -/
 abbrev sourceLeft :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   (toInverseImageModules a).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a) ⋙
@@ -102,7 +102,7 @@ abbrev sourceLeft :
 
 /-- The target of the relative map, as a functor of the complex on `X`. -/
 abbrev targetLeft :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   bifunctorPhiR (boxProductRelativeCurried a b) L ⋙ DerivedCategory.Qh ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection (pullback.fst a b ≫ a))
@@ -186,7 +186,7 @@ theorem targetLeft_isTriangulated :
 
 /-- The source of the relative map, as a functor of complexes on `X`. -/
 abbrev sourceLeftComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   (toInverseImageModules a).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a) ⋙
@@ -196,7 +196,7 @@ abbrev sourceLeftComplex :
 
 /-- The target of the relative map, as a functor of complexes on `X`. -/
 abbrev targetLeftComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   ((boxProductRelativeCurried a b).map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)).flip.obj L ⋙ DerivedCategory.Q ⋙
@@ -242,17 +242,17 @@ private theorem isIso_comp_three_iff {E : Type*} [Category E] {w x y z : E}
 /-- The relative map in the first variable is invertible at the class of `K` exactly when the
 relative map at `K` is. -/
 theorem isIso_relativeBoxMapLeft_app_iff
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) :
     IsIso ((relativeBoxMapLeft a b L).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K))
       ↔ IsIso (relativeBoxMap a b K L) :=
   (isIso_comp_three_iff ((sourceLeftIso a b L).app K) ((relativeBoxMapLeftComplex a b L).app K)
     ((targetLeftIso a b L).app K).symm)
 
 /-- **Dévissage in the first variable.** -/
-theorem isIso_relativeBoxMap_of_finite_left (P : FiniteOrderDifferentialOperatorCategory a → Prop)
-    (hsingle : ∀ (i : ℤ) (E : FiniteOrderDifferentialOperatorCategory a), P E →
+theorem isIso_relativeBoxMap_of_finite_left (P : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+    (hsingle : ∀ (i : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a), P E →
       IsIso (relativeBoxMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E) L))
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) (hP : ∀ n, P (K.X n))
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) (hP : ∀ n, P (K.X n))
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite) :
     IsIso (relativeBoxMap a b K L) := by
   let := sourceLeftCommShift a b L
@@ -270,11 +270,11 @@ end Left
 
 section Right
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
 
 /-- The source of the relative map, as a functor of the complex on `Y`. -/
 abbrev sourceRight :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   (toInverseImageModules b).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b) ⋙
@@ -284,7 +284,7 @@ abbrev sourceRight :
 
 /-- The target of the relative map, as a functor of the complex on `Y`. -/
 abbrev targetRight :
-    HomotopyCategory (FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) (ComplexShape.up ℤ) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   bifunctorPhi (boxProductRelativeCurried a b) K ⋙ DerivedCategory.Qh ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection (pullback.fst a b ≫ a))
@@ -368,7 +368,7 @@ theorem targetRight_isTriangulated :
 
 /-- The source of the relative map, as a functor of complexes on `Y`. -/
 abbrev sourceRightComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   (toInverseImageModules b).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q ⋙
     derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b) ⋙
@@ -378,7 +378,7 @@ abbrev sourceRightComplex :
 
 /-- The target of the relative map, as a functor of complexes on `Y`. -/
 abbrev targetRightComplex :
-    CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
+    CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
   ((boxProductRelativeCurried a b).map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)).obj K ⋙ DerivedCategory.Q ⋙
@@ -418,7 +418,7 @@ def relativeBoxMapRight : sourceRight a b K ⟶ targetRight a b K :=
 /-- The relative map in the second variable is invertible at the class of `L` exactly when the
 relative map at `L` is. -/
 theorem isIso_relativeBoxMapRight_app_iff
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     IsIso ((relativeBoxMapRight a b K).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L)) ↔
       IsIso (relativeBoxMap a b K L) :=
@@ -426,10 +426,10 @@ theorem isIso_relativeBoxMapRight_app_iff
     ((targetRightIso a b K).app L).symm)
 
 /-- **Dévissage in the second variable.** -/
-theorem isIso_relativeBoxMap_of_finite_right (Q : FiniteOrderDifferentialOperatorCategory b → Prop)
-    (hsingle : ∀ (j : ℤ) (G : FiniteOrderDifferentialOperatorCategory b), Q G →
+theorem isIso_relativeBoxMap_of_finite_right (Q : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop)
+    (hsingle : ∀ (j : ℤ) (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), Q G →
       IsIso (relativeBoxMap a b K ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G)))
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (hQ : ∀ n, Q (L.X n))
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (hQ : ∀ n, Q (L.X n))
     (hL : {j : ℤ | ¬ IsZero (L.X j)}.Finite) :
     IsIso (relativeBoxMap a b K L) := by
   let := sourceRightCommShift a b K
@@ -447,15 +447,15 @@ end Right
 at every pair of complexes concentrated in a single degree on objects with properties `P` and
 `Q`, it is invertible at every pair of complexes with finitely many nonzero terms, all with `P`,
 respectively `Q`. -/
-theorem isIso_relativeBoxMap_of_finite (P : FiniteOrderDifferentialOperatorCategory a → Prop)
-    (Q : FiniteOrderDifferentialOperatorCategory b → Prop)
-    (hsingle : ∀ (i j : ℤ) (F : FiniteOrderDifferentialOperatorCategory a)
-      (G : FiniteOrderDifferentialOperatorCategory b), P F → Q G →
+theorem isIso_relativeBoxMap_of_finite (P : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+    (Q : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop)
+    (hsingle : ∀ (i j : ℤ) (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+      (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), P F → Q G →
       IsIso (relativeBoxMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj F)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj G)))
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ) (hP : ∀ n, P (K.X n))
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ) (hP : ∀ n, P (K.X n))
     (hK : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) (hQ : ∀ n, Q (L.X n))
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) (hQ : ∀ n, Q (L.X n))
     (hL : {j : ℤ | ¬ IsZero (L.X j)}.Finite) :
     IsIso (relativeBoxMap a b K L) :=
   isIso_relativeBoxMap_of_finite_left a b L P

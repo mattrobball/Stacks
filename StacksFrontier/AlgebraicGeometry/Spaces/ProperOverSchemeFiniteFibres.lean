@@ -42,15 +42,17 @@ structure").
 * [Stacks Project, Tag 06RV](https://stacks.math.columbia.edu/tag/06RV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a proper morphism from an algebraic space to a scheme of the site, the fibre over a point
 of the target is finite exactly when the morphism is quasi-finite at every point of that fibre.
@@ -136,3 +138,4 @@ theorem isFinite_comp_iff_forall_finite_fibre_of_isClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

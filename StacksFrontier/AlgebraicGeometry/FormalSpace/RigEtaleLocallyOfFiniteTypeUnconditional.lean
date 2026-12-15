@@ -58,13 +58,15 @@ isomorphic to that one as a topological ring (Stacks 0AIC), hence Noetherian and
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace RingHom.IsRigEtale
+open scoped _root_.RingHom
 
 variable {A : Type u} {C : Type v}
   [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
@@ -86,8 +88,9 @@ theorem isTautTopologicallyOfFiniteTypeHom {φ : A →+* C} (hφ : RingHom.IsRig
 end RingHom.IsRigEtale
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A weakly admissible topological ring over `S` whose formal spectrum is isomorphic to a
 Noetherian affine formal algebraic space is Noetherian and adic: it presents that space, and so
@@ -132,3 +135,4 @@ theorem isLocallyOfFiniteType_of_isRigEtale_of_isLocallyNoetherian {X Y : FppfSh
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -45,15 +45,17 @@ reducibly equal, so a `rewrite` leaves the goal ill-typed at the transparency it
 * [Stacks Project, Tag 01XK](https://stacks.math.columbia.edu/tag/01XK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The isomorphism `Hom_{𝒪_X}(𝒪_X, ℱ) ≃ₗ[k] Γ(ℱ, ⊤)` of `k`-vector spaces on a scheme over `k`,
 sending a morphism out of the structure sheaf to the global section it sends the unit section
@@ -63,7 +65,7 @@ def unitHomLinearEquivSections (M : X.Modules) :
     letI := Scheme.Modules.linearOverBase f
     (Stacks.Ample.unitModule X ⟶ M) ≃ₗ[k]
       (restrictScalarsOverBase k f).obj
-        ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj M) := by
+        ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj M) := by
   letI := Scheme.Modules.linearOverBase f
   let one : (Stacks.Ample.unitModule X).val.obj (op (⊤ : X.Opens)) := by
     change X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))
@@ -75,7 +77,7 @@ def unitHomLinearEquivSections (M : X.Modules) :
          Scheme.smul_val_app_top X k (Stacks.LocalCohomology.baseScalars k f) a g one } :
       (Stacks.Ample.unitModule X ⟶ M) →ₗ[k]
         (restrictScalarsOverBase k f).obj
-          ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj M)) ⟨?_, ?_⟩
+          ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj M)) ⟨?_, ?_⟩
   · intro g h hgh
     apply M.unitHomEquiv.injective
     apply Subtype.ext
@@ -111,3 +113,4 @@ def unitHomLinearEquivCohomologyOverFieldZero (M : X.Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

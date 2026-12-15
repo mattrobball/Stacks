@@ -23,15 +23,17 @@ that it is Guitart exact.
 * `CategoryTheory.Grothendieck.guitartExact_ιCompMap`: that square is Guitart exact.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CategoryTheory
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 /-- Two successive transports on the left of a morphism amount to a single transport. -/
 private theorem transport_trans_comp {C : Type*} [Category* C] {X X' X'' Y : C} (p : X = X')
@@ -119,7 +121,7 @@ theorem guitartExact_ιCompMap (α : F ⟶ G) (c : I) :
   have comm : (Grothendieck.map α).map a ≫ w.app Z ≫ (Grothendieck.ι G c).map b = g := by
     refine Eq.trans (hcomp (𝟙 Z) b) ?_
     refine Grothendieck.ext _ _ rfl ?_
-    simp only [eqToHom_refl, Category.id_comp, b, Functor.map_id]
+    simp only [eqToHom_refl, Category.id_comp, b, CategoryTheory.Functor.map_id]
     exact transport_absorb_id _ _ g.fiber
   let P : w.StructuredArrowRightwards g :=
     TwoSquare.StructuredArrowRightwards.mk w g Z a b comm
@@ -151,3 +153,4 @@ end Grothendieck
 end CategoryTheory
 
 end
+end Stacks

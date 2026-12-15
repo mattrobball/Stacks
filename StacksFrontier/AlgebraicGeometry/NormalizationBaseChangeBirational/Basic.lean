@@ -77,13 +77,15 @@ not attached.
 * [Stacks Project, Tag 0356](https://stacks.math.columbia.edu/tag/0356)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section GenericPoints
 
@@ -114,7 +116,7 @@ public theorem mem_genericPoints_iff_forall_specializes_eq [T0Space α] [QuasiSo
   obtain ⟨η, hη, hηa⟩ := exists_mem_genericPoints_specializes a
   rwa [← h η hηa]
 
-variable {A B : Scheme.{u}}
+variable {A B : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open immersion reflects generic points: the preimage of an irreducible component
 containing the image of a point is an irreducible component containing that point. -/
@@ -123,7 +125,7 @@ public alias mem_genericPoints_source_of_isOpenImmersion :=
 
 /-- An open immersion carries generic points to generic points: a point specializing to the
 image of a generic point lifts through the open immersion. -/
-public theorem mem_genericPoints_target_of_isOpenImmersion (f : A ⟶ B) [IsOpenImmersion f]
+public theorem mem_genericPoints_target_of_isOpenImmersion (f : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion f]
     {x : A} (hx : x ∈ genericPoints A) : f x ∈ genericPoints B := by
   refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun y hy ↦ ?_
   obtain ⟨x', hx', rfl⟩ := f.isOpenEmbedding.generalizingMap hy
@@ -138,15 +140,15 @@ public theorem bijOn_genericPoints_of_iso (e : A ≅ B) :
 
 /-- A surjection can be cancelled on the left of a generic-point-preserving composite: every
 point of the middle scheme that is generic is hit by a generic point of the source. -/
-public theorem mapsTo_genericPoints_of_surjective_comp {C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
-    [Surjective f] (h : Set.MapsTo (f ≫ g) (genericPoints A) (genericPoints C)) :
+public theorem mapsTo_genericPoints_of_surjective_comp {C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C)
+    [AlgebraicGeometry.Surjective f] (h : Set.MapsTo (f ≫ g) (genericPoints A) (genericPoints C)) :
     Set.MapsTo g (genericPoints B) (genericPoints C) := by
   intro b hb
   obtain ⟨a, ha⟩ := f.surjective b
   obtain ⟨η, hη, hηa⟩ := exists_mem_genericPoints_specializes a
   have heq : f η = b :=
     eq_of_specializes_of_mem_genericPoints hb (by simpa only [ha] using hηa.map f.continuous)
-  simpa only [Scheme.Hom.comp_apply, heq] using h hη
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, heq] using h hη
 
 /-- A generic point of an irreducible component of a Noetherian space lies in every dense
 open: a dense open meets an open subset of that component, and the generic point specializes
@@ -163,12 +165,12 @@ end GenericPoints
 
 section Birational
 
-variable {A B C : Scheme.{u}}
+variable {A B C : AlgebraicGeometry.Scheme.{u}}
 
 /-- An isomorphism of schemes is birational. -/
 public theorem isBirational_of_iso (e : A ≅ B) : IsBirational e.hom :=
   ⟨bijOn_genericPoints_of_iso e,
-    fun x _ ↦ ((isIso_iff_isIso_stalkMap e.hom).mp inferInstance).2 x⟩
+    fun x _ ↦ ((AlgebraicGeometry.isIso_iff_isIso_stalkMap e.hom).mp inferInstance).2 x⟩
 
 /-- Birationality cancels on the right against a birational morphism whose preimage of the
 generic points is exactly the generic points. -/
@@ -178,14 +180,14 @@ public theorem isBirational_of_comp_of_isBirational (f : A ⟶ B) (g : B ⟶ C)
   have hmap : Set.MapsTo f (genericPoints A) (genericPoints B) := fun x hx ↦
     (Set.ext_iff.mp hpre (f x)).mp (hfg.bijOn.mapsTo hx)
   refine ⟨⟨hmap, fun x hx y hy hxy ↦ hfg.bijOn.injOn hx hy
-      (by simpa only [Scheme.Hom.comp_apply] using congrArg g hxy), fun y hy ↦ ?_⟩,
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg g hxy), fun y hy ↦ ?_⟩,
     fun x hx ↦ ?_⟩
   · obtain ⟨x, hx, hxy⟩ := hfg.bijOn.surjOn (hg.bijOn.mapsTo hy)
     exact ⟨x, hx, hg.bijOn.injOn (hmap hx) hy
-      (by simpa only [Scheme.Hom.comp_apply] using hxy)⟩
+      (by simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using hxy)⟩
   · have : IsIso (g.stalkMap (f x)) := hg.2 (f x) (hmap hx)
     have : IsIso (g.stalkMap (f x) ≫ f.stalkMap x) := by
-      rw [← Scheme.Hom.stalkMap_comp]
+      rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       exact hfg.2 x hx
     exact IsIso.of_isIso_comp_left (g.stalkMap (f x)) (f.stalkMap x)
 
@@ -195,7 +197,7 @@ the stalk maps of the morphism. -/
 public theorem IsBirational.restrict {f : A ⟶ B} (hf : IsBirational f) (U : B.Opens) :
     IsBirational (f ∣_ U) := by
   have hmap (z : (f ⁻¹ᵁ U).toScheme) : U.ι ((f ∣_ U) z) = f ((f ⁻¹ᵁ U).ι z) :=
-    congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ B ↦ g z) (morphismRestrict_ι f U)
+    congrArg (fun g : (f ⁻¹ᵁ U).toScheme ⟶ B ↦ g z) (AlgebraicGeometry.morphismRestrict_ι f U)
   refine ⟨Set.BijOn.mk ?_ ?_ ?_, ?_⟩
   · intro z hz
     apply mem_genericPoints_source_of_isOpenImmersion U.ι
@@ -214,22 +216,23 @@ public theorem IsBirational.restrict {f : A ⟶ B} (hf : IsBirational f) (U : B.
     exact U.ι.isOpenEmbedding.injective ((hmap _).trans hzy)
   · intro z hz
     exact (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-      (morphismRestrictStalkMap f U z)).mpr
+      (AlgebraicGeometry.morphismRestrictStalkMap f U z)).mpr
       (hf.2 _ (mem_genericPoints_target_of_isOpenImmersion (f ⁻¹ᵁ U).ι hz))
 
 end Birational
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 section Reduction
 
-variable {A B C : Scheme.{u}}
+variable {A B C : AlgebraicGeometry.Scheme.{u}}
 
 /-- The closed subscheme cut out by the nilradical is reduced, as a local instance so that
 the factorization through it applies. -/
 @[ega "I 5.1.2" "partial"]
-local instance isReduced_nilradical_subscheme' (X : Scheme.{u}) :
-    IsReduced X.nilradical.subscheme :=
+local instance isReduced_nilradical_subscheme' (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsReduced X.nilradical.subscheme :=
   AlgebraicGeometry.isReduced_nilradical_subscheme X
 
 /-- The morphism of reductions induced by a morphism of schemes, read on the closed subscheme
@@ -272,20 +275,20 @@ public instance reductionMap'_isIso (f : A ⟶ B) [IsIso f] : IsIso (reductionMa
 contained in the nilradical, so the reduction of the target lifts along the immersion, and that
 lift factors through the reduction of the source. -/
 public theorem reductionMap'_isIso_of_isClosedImmersion_of_surjective (f : A ⟶ B)
-    [IsClosedImmersion f] [Surjective f] : IsIso (reductionMap' f) := by
+    [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.Surjective f] : IsIso (reductionMap' f) := by
   have hsup : f.ker.support = ⊤ := by
     apply Closeds.ext
-    rw [Scheme.Hom.support_ker]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker]
     simp [Set.range_eq_univ.mpr f.surjective]
   have hker : f.ker ≤ B.nilradical := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
-      (Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
+      (AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal
         (I := f.ker) (Z := ⊤)).mp (by simp [hsup])
   let s : B.nilradical.subscheme ⟶ A :=
-    IsClosedImmersion.lift f B.nilradical.subschemeι (by
-      simpa only [Scheme.IdealSheafData.ker_subschemeι] using hker)
+    AlgebraicGeometry.IsClosedImmersion.lift f B.nilradical.subschemeι (by
+      simpa only [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] using hker)
   have hs : s ≫ f = B.nilradical.subschemeι :=
-    IsClosedImmersion.lift_fac f B.nilradical.subschemeι _
+    AlgebraicGeometry.IsClosedImmersion.lift_fac f B.nilradical.subschemeι _
   obtain ⟨t, ht, -⟩ := Scheme.existsUnique_lift_nilradical_subschemeι s
   refine ⟨⟨t, ?_, ?_⟩⟩
   · apply (cancel_mono A.nilradical.subschemeι).mp
@@ -305,7 +308,7 @@ public theorem reductionMap'_isIso_of_isClosedImmersion_of_surjective (f : A ⟶
 
 /-- Transport of the canonical closed immersion along an equality of ideal-sheaf data. -/
 public theorem subschemeι_eqToHom {I J : A.IdealSheafData} (h : I = J) :
-    eqToHom (congrArg Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
+    eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme h) ≫ J.subschemeι = I.subschemeι := by
   subst J
   simp
 
@@ -314,30 +317,30 @@ the pullback of the reduction of the ambient scheme along an open immersion is r
 reduced closed subscheme structure on a closed subset is its vanishing-ideal structure
 (Tag 01J3), which identifies it with the reduction of the source. -/
 @[ega "I 5.1.6"]
-public theorem exists_isOpenImmersion_reduction {U A : Scheme.{u}} (j : U ⟶ A)
-    [IsOpenImmersion j] :
-    ∃ jr : U.nilradical.subscheme ⟶ A.nilradical.subscheme, IsOpenImmersion jr ∧
+public theorem exists_isOpenImmersion_reduction {U A : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ A)
+    [AlgebraicGeometry.IsOpenImmersion j] :
+    ∃ jr : U.nilradical.subscheme ⟶ A.nilradical.subscheme, AlgebraicGeometry.IsOpenImmersion jr ∧
       jr ≫ A.nilradical.subschemeι = U.nilradical.subschemeι ≫ j := by
   let I := A.nilradical.comap j
   let q := (A.nilradical.comapIso j).hom ≫ pullback.snd j A.nilradical.subschemeι
-  have : IsOpenImmersion q := inferInstance
-  have : IsReduced I.subscheme := isReduced_of_isOpenImmersion q
+  have : AlgebraicGeometry.IsOpenImmersion q := inferInstance
+  have : AlgebraicGeometry.IsReduced I.subscheme := AlgebraicGeometry.isReduced_of_isOpenImmersion q
   have heq : I = U.nilradical := by
-    rw [← Scheme.IdealSheafData.vanishingIdeal_top]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top]
     apply Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I ⊤
-    simp only [I, Scheme.IdealSheafData.support_comap, Scheme.support_nilradical]
+    simp only [I, AlgebraicGeometry.Scheme.IdealSheafData.support_comap, AlgebraicGeometry.Scheme.support_nilradical]
     ext x
     rfl
-  refine ⟨eqToHom (congrArg Scheme.IdealSheafData.subscheme heq.symm) ≫ q, inferInstance, ?_⟩
+  refine ⟨eqToHom (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme heq.symm) ≫ q, inferInstance, ?_⟩
   have hq : q ≫ A.nilradical.subschemeι = I.subschemeι ≫ j := by
     rw [Category.assoc, ← pullback.condition, ← Category.assoc,
-      Scheme.IdealSheafData.comapIso_hom_fst]
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
   rw [Category.assoc, hq, ← Category.assoc, subschemeι_eqToHom heq.symm]
 
 /-- The reduction map of an open immersion is an open immersion. -/
 @[ega "I 5.1.6"]
-public instance reductionMap'_isOpenImmersion {U A : Scheme.{u}} (j : U ⟶ A)
-    [IsOpenImmersion j] : IsOpenImmersion (reductionMap' j) := by
+public instance reductionMap'_isOpenImmersion {U A : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ A)
+    [AlgebraicGeometry.IsOpenImmersion j] : AlgebraicGeometry.IsOpenImmersion (reductionMap' j) := by
   obtain ⟨jr, hjr, heq⟩ := exists_isOpenImmersion_reduction j
   have h : jr = reductionMap' j := by
     apply (cancel_mono A.nilradical.subschemeι).mp
@@ -346,21 +349,21 @@ public instance reductionMap'_isOpenImmersion {U A : Scheme.{u}} (j : U ⟶ A)
 
 /-- The range of the reduction map of an open immersion is the preimage of its range: the
 canonical morphisms from the reductions are homeomorphisms. -/
-public theorem reductionMap'_range_of_isOpenImmersion {U A : Scheme.{u}} (j : U ⟶ A)
-    [IsOpenImmersion j] :
+public theorem reductionMap'_range_of_isOpenImmersion {U A : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ A)
+    [AlgebraicGeometry.IsOpenImmersion j] :
     Set.range (reductionMap' j) = A.nilradical.subschemeι ⁻¹' Set.range j := by
-  have hr (X : Scheme.{u}) : IsHomeomorph X.nilradical.subschemeι :=
+  have hr (X : AlgebraicGeometry.Scheme.{u}) : IsHomeomorph X.nilradical.subschemeι :=
     (inferInstance : UniversalHomeomorphism X.nilradical.subschemeι).universally_isHomeomorph
       _ _ _ IsPullback.of_id_snd
   ext a
   refine ⟨?_, ?_⟩
   · rintro ⟨v, rfl⟩
     exact ⟨U.nilradical.subschemeι v, by
-      simp only [← Scheme.Hom.comp_apply, reductionMap'_comp_subschemeι]⟩
+      simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, reductionMap'_comp_subschemeι]⟩
   · rintro ⟨v, hv⟩
     obtain ⟨v', rfl⟩ := (hr U).surjective v
     refine ⟨v', (hr A).injective ?_⟩
-    simpa only [← Scheme.Hom.comp_apply, reductionMap'_comp_subschemeι] using hv
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, reductionMap'_comp_subschemeι] using hv
 
 end Reduction
 
@@ -369,3 +372,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

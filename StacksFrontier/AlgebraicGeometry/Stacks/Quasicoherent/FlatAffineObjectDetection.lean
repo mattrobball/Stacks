@@ -43,15 +43,17 @@ objects over affine schemes the map `φ_z` is the base change of `φ_w`
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- A flat object is covered by flat objects over affine schemes, along morphisms with flat
@@ -61,13 +63,13 @@ theorem exists_affine_flatObject_covering {w : 𝒳.val.val.obj}
     ∃ (I : Type (u + 1)) (y : I → 𝒳.val.val.obj) (φ : ∀ j, y j ⟶ w),
       (∀ j, IsAffineOver B S hS (𝒳.val.val.p.obj (y j))) ∧
       (∀ j, flatObject B S hS 𝒳.val (y j)) ∧
-      (∀ j, Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ j)))) ∧
+      (∀ j, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ j)))) ∧
       (∀ t : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj w),
         ∃ j, t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (φ j)))) ∧
       Sieve.ofArrows y φ ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf w := by
   obtain ⟨I, y, φ, haff, hcov, hfppf⟩ :=
     FibredSite.exists_affine_fppf_ofArrows B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids w
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf
   exact ⟨I, y, φ, haff, fun j => flatObject_of_flat B S hS 𝒳 (φ j) (hfppf.2 j).1 hw,
     fun j => (hfppf.2 j).1, hfppf.1, hcov⟩
 
@@ -94,10 +96,10 @@ theorem flatAffineFactorSieve_mem (x : 𝒳.val.val.obj) :
 
 /-- **The members with affine source of `flatAffineFactorSieve` generate a covering sieve.** -/
 theorem generate_affine_flatAffineFactorSieve_mem (x : 𝒳.val.val.obj) :
-    Sieve.generate ((flatAffineFactorSieve B S hS 𝒳 x).restrictToObjects
+    Sieve.generate ((CategoryTheory.Sieve.restrictToObjects (flatAffineFactorSieve B S hS 𝒳 x))
         fun z => IsAffineOver B S hS (𝒳.val.val.p.obj z)) ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf x :=
-  GrothendieckTopology.generate_restrictToObjects_mem _ _
+  CategoryTheory.GrothendieckTopology.generate_restrictToObjects_mem _ _
     (fun X => by
       obtain ⟨I, y, φ, haff, hcov, -⟩ :=
         FibredSite.exists_affine_fppf_ofArrows B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids X
@@ -108,7 +110,7 @@ variable {B S hS 𝒳}
 
 /-- The members of `flatAffineFactorSieve` with affine source. -/
 abbrev affineFlatAffineFactorArrows (x : 𝒳.val.val.obj) : Presieve x :=
-  (flatAffineFactorSieve B S hS 𝒳 x).restrictToObjects
+  (CategoryTheory.Sieve.restrictToObjects (flatAffineFactorSieve B S hS 𝒳 x))
     fun z => IsAffineOver B S hS (𝒳.val.val.p.obj z)
 
 section Sections
@@ -212,3 +214,4 @@ end Sections
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

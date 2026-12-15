@@ -53,6 +53,7 @@ in the same way.
 * [Stacks Project, Tag 0FSI](https://stacks.math.columbia.edu/tag/0FSI)
 -/
 
+namespace Stacks
 attribute [local instance]
   SheafOfModules.DifferentialGradedModule.hasSheafify_inverseImageRingedTopos_addCommGrpCat
 attribute [local instance]
@@ -62,29 +63,30 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.RingedToposModules.RingedToposHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section Comparison
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {R R' : Sheaf J CommRingCat.{w}} (α : toRingCat J R ⟶ toRingCat J R')
+  {R R' : Sheaf J CommRingCat.{w}} (α : CategoryTheory.Sheaf.toRingCat J R ⟶ CategoryTheory.Sheaf.toRingCat J R')
   {D : Type u₂} [Category.{v₂} D] {K : GrothendieckTopology D}
   [K.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] {S : Sheaf K CommRingCat.{w}}
   [K.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify K AddCommGrpCat.{w}]
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G₁ : SheafOfModules.{w} (toRingCat J R') ⥤ SheafOfModules.{w} (toRingCat K S))
+variable (G₁ : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R') ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K S))
   [iG₁ : G₁.LaxMonoidal] [G₁.Additive]
-  (G₂ : SheafOfModules.{w} (toRingCat J R) ⥤ SheafOfModules.{w} (toRingCat K S))
+  (G₂ : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K S))
   [iG₂ : G₂.LaxMonoidal] [G₂.Additive]
   (c : G₁ ≅ restrictCoeffSheaf α ⋙ G₂)
 
@@ -93,7 +95,7 @@ sheaves of `R'`-modules and `m' : M♭ ⊗ N♭ ⟶ P♭` of sheaves of `R`-modu
 tensors of local sections, the tensorator of `G₁` followed by `G₁m` and by `c` agrees on pure
 tensors with `c ⊗ c` followed by the tensorator of `G₂`, by `G₂m'` and by `c⁻¹`. -/
 def TensoratorCompatible : Prop :=
-  ∀ {M N P : SheafOfModules.{w} (toRingCat J R')} (m : M ⊗ N ⟶ P)
+  ∀ {M N P : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R')} (m : M ⊗ N ⟶ P)
     (m' : (restrictCoeffSheaf α).obj M ⊗ (restrictCoeffSheaf α).obj N ⟶
       (restrictCoeffSheaf α).obj P),
     (∀ (U : Cᵒᵖ) (a : ((restrictCoeffSheaf α).obj M).val.obj U)
@@ -118,7 +120,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [K.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify K AddCommGrpCat.{w}]
   iG₁ [G₁.Additive] iG₂ [G₂.Additive] in
 /-- `c` followed by its inverse is the identity on local sections. -/
-theorem hom_inv_val_app (M : SheafOfModules.{w} (toRingCat J R')) (U : Dᵒᵖ)
+theorem hom_inv_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R')) (U : Dᵒᵖ)
     (x : (G₁.obj M).val.obj U) :
     (c.inv.app M).val.app U ((c.hom.app M).val.app U x) = x :=
   congrArg (fun φ : G₁.obj M ⟶ G₁.obj M => φ.val.app U x) (c.hom_inv_id_app M)
@@ -127,14 +129,14 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrp
   [K.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify K AddCommGrpCat.{w}]
   iG₁ [G₁.Additive] iG₂ [G₂.Additive] in
 /-- The inverse of `c` followed by `c` is the identity on local sections. -/
-theorem inv_hom_val_app (M : SheafOfModules.{w} (toRingCat J R')) (U : Dᵒᵖ)
+theorem inv_hom_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J R')) (U : Dᵒᵖ)
     (x : (G₂.obj ((restrictCoeffSheaf α).obj M)).val.obj U) :
     (c.hom.app M).val.app U ((c.inv.app M).val.app U x) = x :=
   congrArg (fun φ : G₂.obj ((restrictCoeffSheaf α).obj M) ⟶ G₂.obj ((restrictCoeffSheaf α).obj M) =>
     φ.val.app U x) (c.inv_hom_id_app M)
 
 variable (hc : TensoratorCompatible α G₁ G₂ c)
-  (B : DifferentialGradedAlgebra.{w, w} (toRingCat J R'))
+  (B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J R'))
 
 include hc in
 /-- `c` is multiplicative from `G₁B` to `G₂B♭`. -/
@@ -195,7 +197,7 @@ theorem TensoratorCompatible.isUnital_algebraHom : (hc.algebraHom B).IsUnital :=
 
 /-! ### Direct images of differential graded modules -/
 
-variable {B} {A : DifferentialGradedAlgebra.{w, w} (toRingCat K S)}
+variable {B} {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K S)}
   (ψ : A ⟶ toposPushforwardAlgebra G₁ B) (hψ : ψ.IsUnital)
 
 /-- **`ψ` read into `G₂B♭`**: the structure homomorphism `ψ` followed by `G₁B ⟶ G₂B♭`. -/
@@ -291,14 +293,14 @@ variable (f : RingedToposHom X Y)
 
 /-- **`f_*M` is `g_*M♭`**: the identity of sheaves of `O`-modules from the direct image along
 `f` to the direct image along `g` of the restriction of scalars along `α`. -/
-noncomputable def directImageRestrictCoeffHom (M : SheafOfModules.{w} (toRingCat X.J X.O)) :
+noncomputable def directImageRestrictCoeffHom (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     (toposDirectImageModules f).obj M ⟶
       (toposDirectImageModules (inverseImageRingedToposHom f)).obj
         ((restrictCoeffSheaf (coeffMap f)).obj M) :=
   𝟙 _
 
 /-- The inverse of `directImageRestrictCoeffHom`, again the identity. -/
-noncomputable def directImageRestrictCoeffInv (M : SheafOfModules.{w} (toRingCat X.J X.O)) :
+noncomputable def directImageRestrictCoeffInv (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     (toposDirectImageModules (inverseImageRingedToposHom f)).obj
         ((restrictCoeffSheaf (coeffMap f)).obj M) ⟶
       (toposDirectImageModules f).obj M :=
@@ -309,7 +311,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- `directImageRestrictCoeffHom` is the identity on local sections. -/
 @[simp]
-theorem directImageRestrictCoeffHom_val_app (M : SheafOfModules.{w} (toRingCat X.J X.O))
+theorem directImageRestrictCoeffHom_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (U : Y.Cᵒᵖ) (x : ((toposDirectImageModules f).obj M).val.obj U) :
     (directImageRestrictCoeffHom f M).val.app U x = x :=
   rfl
@@ -319,7 +321,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- `directImageRestrictCoeffInv` is the identity on local sections. -/
 @[simp]
-theorem directImageRestrictCoeffInv_val_app (M : SheafOfModules.{w} (toRingCat X.J X.O))
+theorem directImageRestrictCoeffInv_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (U : Y.Cᵒᵖ) (x : ((toposDirectImageModules f).obj M).val.obj U) :
     (directImageRestrictCoeffInv f M).val.app U x = x :=
   rfl
@@ -335,7 +337,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- `directImageRestrictCoeffInv` is inverse to `directImageRestrictCoeffHom`. -/
-theorem directImageRestrictCoeffHom_inv (M : SheafOfModules.{w} (toRingCat X.J X.O)) :
+theorem directImageRestrictCoeffHom_inv (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     directImageRestrictCoeffHom f M ≫ directImageRestrictCoeffInv f M = 𝟙 _ :=
   hom_ext_of_val_app_eq fun _ _ => rfl
 
@@ -343,7 +345,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- `directImageRestrictCoeffHom` is inverse to `directImageRestrictCoeffInv`. -/
-theorem directImageRestrictCoeffInv_hom (M : SheafOfModules.{w} (toRingCat X.J X.O)) :
+theorem directImageRestrictCoeffInv_hom (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     directImageRestrictCoeffInv f M ≫ directImageRestrictCoeffHom f M = 𝟙 _ :=
   hom_ext_of_val_app_eq fun _ _ => rfl
 
@@ -351,7 +353,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- The comparison is natural. -/
-theorem directImageRestrictCoeffHom_naturality {M N : SheafOfModules.{w} (toRingCat X.J X.O)}
+theorem directImageRestrictCoeffHom_naturality {M N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     (k : M ⟶ N) :
     (toposDirectImageModules f).map k ≫ directImageRestrictCoeffHom f N =
       directImageRestrictCoeffHom f M ≫ (toposDirectImageModules (inverseImageRingedToposHom f)).map
@@ -362,7 +364,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- The inverse comparison is natural. -/
-theorem directImageRestrictCoeffInv_naturality {M N : SheafOfModules.{w} (toRingCat X.J X.O)}
+theorem directImageRestrictCoeffInv_naturality {M N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     (k : M ⟶ N) :
     (toposDirectImageModules (inverseImageRingedToposHom f)).map
         ((restrictCoeffSheaf (coeffMap f)).map k) ≫ directImageRestrictCoeffInv f N =
@@ -376,11 +378,11 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
 /-- The direct image along `g` is additive, with its source spelled as sheaves of modules over
 `f⁻¹O` on the site of `X`. -/
 theorem additive_toposDirectImageModules_inverseImageRingedToposHom :
-    @Functor.Additive (SheafOfModules.{w} (toRingCat X.J (inverseImageStructureSheaf f)))
-      (SheafOfModules.{w} (toRingCat Y.J Y.O)) SheafOfModules.instCategory
+    @Functor.Additive (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J (inverseImageStructureSheaf f)))
+      (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) SheafOfModules.instCategory
       SheafOfModules.instCategory
-      (SheafOfModules.instPreadditive (toRingCat X.J (inverseImageStructureSheaf f)))
-      (SheafOfModules.instPreadditive (toRingCat Y.J Y.O))
+      (SheafOfModules.instPreadditive (CategoryTheory.Sheaf.toRingCat X.J (inverseImageStructureSheaf f)))
+      (SheafOfModules.instPreadditive (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
       (toposDirectImageModules (inverseImageRingedToposHom f)) :=
   toposDirectImageModules_additive (inverseImageRingedToposHom f)
 
@@ -403,7 +405,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- `f_* ≅ restrictCoeffSheaf α ⋙ g_*` is the identity on local sections. -/
 @[simp]
-theorem directImageRestrictCoeffIso_hom_val_app (M : SheafOfModules.{w} (toRingCat X.J X.O))
+theorem directImageRestrictCoeffIso_hom_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (U : Y.Cᵒᵖ) (x : ((toposDirectImageModules f).obj M).val.obj U) :
     ((directImageRestrictCoeffIso f).hom.app M).val.app U x = x :=
   rfl
@@ -413,7 +415,7 @@ omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}] in
 /-- The inverse of `f_* ≅ restrictCoeffSheaf α ⋙ g_*` is the identity on local sections. -/
 @[simp]
-theorem directImageRestrictCoeffIso_inv_val_app (M : SheafOfModules.{w} (toRingCat X.J X.O))
+theorem directImageRestrictCoeffIso_inv_val_app (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (U : Y.Cᵒᵖ) (x : ((toposDirectImageModules f).obj M).val.obj U) :
     ((directImageRestrictCoeffIso f).inv.app M).val.app U x = x :=
   rfl
@@ -432,15 +434,15 @@ theorem directImageRestrictCoeffTensorator :
   rw [directImageRestrictCoeffIso_hom_val_app, directImageRestrictCoeffIso_hom_val_app]
   exact h'
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O)}
+variable {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
   (ψ : A ⟶ toposPushforwardAlgebra (toposDirectImageModules f) B) (hψ : ψ.IsUnital)
 
 /-- **`f_*B` is `g_*B♭`**: the identity of sheaves of differential graded `O`-algebras from the
 direct image of `B` along `f` to the direct image along `g` of its restriction of scalars along
 `α`. -/
 noncomputable abbrev directImageRestrictCoeffAlgebraHom (B : DifferentialGradedAlgebra.{w, w}
-    (toRingCat X.J X.O)) :
+    (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     toposPushforwardAlgebra (toposDirectImageModules f) B ⟶
       toposPushforwardAlgebra (toposDirectImageModules (inverseImageRingedToposHom f))
         (B.restrictCoeff (coeffMap f)) :=
@@ -489,3 +491,4 @@ end ToposComparison
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

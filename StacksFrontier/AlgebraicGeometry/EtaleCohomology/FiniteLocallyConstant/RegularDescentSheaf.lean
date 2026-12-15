@@ -24,13 +24,15 @@ in Steps 7 and 8 of the proof of [Stacks, Tag 03UG].
 * `AlgebraicGeometry.EtaleGaloisCovering.regularDescentSheaf`: the descent sheaf of `A[H]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type) [CommRing A] (H : Type) [Group H]
 
@@ -62,15 +64,16 @@ def rightRegularRepULift :
     ext y
     simp [map_mul]
 
-variable {X : Scheme.{u}} {A H} (G : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {A H} (G : EtaleGaloisCovering X H)
 
 /-- **The sheaf `f_* A` of a Galois covering, as a sheaf of `A[H]`-modules**: the descent sheaf
 of `A[H]` with the right regular action. -/
 abbrev regularDescentSheaf :
-    Sheaf (Scheme.smallEtaleTopology X) (ModuleCat.{u + 1} (MonoidAlgebra A H)) :=
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) (ModuleCat.{u + 1} (MonoidAlgebra A H)) :=
   G.descentSheaf.{u, 0, 0, u + 1} (MonoidAlgebra A H) (ULift.{u + 1} (MonoidAlgebra A H))
     (rightRegularRepULift.{u} A H)
 
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

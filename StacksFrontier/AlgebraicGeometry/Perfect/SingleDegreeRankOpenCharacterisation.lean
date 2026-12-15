@@ -33,14 +33,16 @@ The tag at the source's integer rank is
 * [The Stacks Project, Lemma 36.31.3 (0BDK)](https://stacks.math.columbia.edu/tag/0BDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -84,15 +86,15 @@ that makes the two descriptions a characterisation. -/
 theorem singleDegreeRankOpen_spec (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (i : ℤ) (r : ℕ) :
-    (Nonempty ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E ≅
+    (Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E ≅
           (DerivedCategory.singleFunctor (singleDegreeRankOpen E i r).toScheme.Modules i).obj
             ((DerivedCategory.homologyFunctor
                 (singleDegreeRankOpen E i r).toScheme.Modules i).obj
-              ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E))) ∧
+              ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E))) ∧
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((DerivedCategory.homologyFunctor
               (singleDegreeRankOpen E i r).toScheme.Modules i).obj
-            ((restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) r) ∧
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (singleDegreeRankOpen E i r).ι).mapDerivedCategory.obj E)) r) ∧
       ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
         (∃ g : Y ⟶ (singleDegreeRankOpen E i r).toScheme,
             g ≫ (singleDegreeRankOpen E i r).ι = f) ↔
@@ -119,13 +121,13 @@ theorem existsUnique_opens_singleDegreeRank (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (i : ℤ) (r : ℕ) :
     ∃! U : X.Opens,
-      (Nonempty ((restrictFunctor U.ι).mapDerivedCategory.obj E ≅
+      (Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E ≅
             (DerivedCategory.singleFunctor U.toScheme.Modules i).obj
               ((DerivedCategory.homologyFunctor U.toScheme.Modules i).obj
-                ((restrictFunctor U.ι).mapDerivedCategory.obj E))) ∧
+                ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E))) ∧
           AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
             ((DerivedCategory.homologyFunctor U.toScheme.Modules i).obj
-              ((restrictFunctor U.ι).mapDerivedCategory.obj E)) r) ∧
+              ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)) r) ∧
         ∀ (Y : Scheme.{u}) (f : Y ⟶ X),
           (∃ g : Y ⟶ U.toScheme, g ≫ U.ι = f) ↔
             ∃ M : Y.Modules,
@@ -142,3 +144,4 @@ theorem existsUnique_opens_singleDegreeRank (E : DerivedCategory X.Modules)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -36,18 +36,20 @@ in those of `𝓓_X`, which are `Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X)` and
 * [Stacks Project, Tag 0E42](https://stacks.math.columbia.edu/tag/0E42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Examples
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} {k : Type u} [Field k]
   [Algebra (ULift.{u} ℤ) k] (x₀ : CartesianProperFlatSpaces B integerBase hZ)
   (hx₀ : (projection B hZ).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase))
 
 /-- The deformation category `𝓓_X` of the algebraic space `X` of `x₀` is a deformation category
 (Stacks 0E40). -/
@@ -85,11 +87,11 @@ theorem finiteDimensional_tangentSpace :
         (BasedCategory.ofFunctor (predeformation x₀ hx₀).projection).p) :=
       ⟨(isDeformationCategory_predeformation x₀ hx₀).predeformation⟩
     letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-        (isomorphismClasses (BasedCategory.ofFunctor (predeformation x₀ hx₀).projection)
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformation x₀ hx₀).projection)
           (isDeformationCategory_predeformation x₀ hx₀).predeformation.cofibered))) :=
       ⟨tangentConditionS2.{u, u, u} (isDeformationCategory_predeformation x₀ hx₀)⟩
     FiniteDimensional k (artinianTangentSpace (ULift.{u} ℤ) k
-      (isomorphismClasses (BasedCategory.ofFunctor (predeformation x₀ hx₀).projection)
+      (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformation x₀ hx₀).projection)
         (isDeformationCategory_predeformation x₀ hx₀).predeformation.cofibered)) := by
   let := (predeformation x₀ hx₀).category
   have hD := isDeformationCategory_predeformation x₀ hx₀
@@ -136,7 +138,7 @@ theorem finiteDimensional_infinitesimalAutomorphisms
 
 section Functors
 
-variable {k : Type u} [Field k] (toS : Spec (.of k) ⟶ integerBase) (hk : B.Contains (Spec (.of k)))
+variable {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
   (x : CartesianProperFlatSpaces B integerBase hZ)
   (hx : (cartesianProperFlatProjection B integerBase hZ).obj x =
     Deformation.Artin.algebraOver k B integerBase hZ toS hk)
@@ -147,12 +149,12 @@ presented through the unique ring map `ℤ ⟶ k`. -/
 theorem projection_obj_eq_of_eq_algebraOver :
     letI : Algebra (ULift.{u} ℤ) k := ULift.algebra' ℤ k
     (projection B hZ).obj x =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase) := by
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase) := by
   change (Over.post B.inclusion).obj ((cartesianProperFlatProjection B integerBase hZ).obj x) = _
   rw [hx]
   change Over.mk (B.inclusion.map (ObjectProperty.homMk toS : B.obj hk ⟶ B.obj hZ)) = _
   congr 1
-  exact specULiftZIsTerminal.hom_ext _ _
+  exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- **The tangent space `T_x(k)` of Stacks 07Y9 is finite dimensional**, for every `k`-linear
 tangent functor of `x` and every field `k`. -/
@@ -189,3 +191,4 @@ end Functors
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

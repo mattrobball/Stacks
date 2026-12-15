@@ -97,14 +97,14 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 /-- The comparison morphism `L (S M) ⟶ L' M` attached to a natural transformation
 `α : R' ⋙ S ⟶ R` between the right adjoints of two adjunctions: the mate of `α`, that is, the
 morphism adjoint to `S (η' M) ≫ α`, where `η'` is the unit of `adj'`. -/
-def restrictionMate (M : A) : L.obj (S.obj M) ⟶ L'.obj M :=
+def _root_.Stacks.CategoryTheory.Adjunction.restrictionMate (M : A) : L.obj (S.obj M) ⟶ L'.obj M :=
   (adj.homEquiv _ _).symm (S.map (adj'.unit.app M) ≫ α.app (L'.obj M))
 
 /-- The defining property of `CategoryTheory.Adjunction.restrictionMate`, written out with the
 unit of `adj`. -/
 @[reassoc]
-lemma unit_comp_map_restrictionMate (M : A) :
-    adj.unit.app (S.obj M) ≫ R.map (restrictionMate adj adj' S α M) =
+lemma _root_.Stacks.CategoryTheory.Adjunction.unit_comp_map_restrictionMate (M : A) :
+    adj.unit.app (S.obj M) ≫ R.map (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M) =
       S.map (adj'.unit.app M) ≫ α.app (L'.obj M) := by
   have h := (adj.homEquiv (S.obj M) (L'.obj M)).apply_symm_apply
     (S.map (adj'.unit.app M) ≫ α.app (L'.obj M))
@@ -132,10 +132,10 @@ L (S M₁) ⊗ L (S M₂) ------------- c ⊗ c -----------------> L' M₁ ⊗ L
 
 commutes.  Both oplax structures are the canonical ones, that is, the mates of the lax monoidal
 structures of the right adjoints; that is what `adj.IsMonoidal` and `adj'.IsMonoidal` say. -/
-lemma δ_comp_restrictionMate (M₁ M₂ : A) :
+lemma _root_.Stacks.CategoryTheory.Adjunction.δ_comp_restrictionMate (M₁ M₂ : A) :
     δ L (S.obj M₁) (S.obj M₂) ≫
-        (restrictionMate adj adj' S α M₁ ⊗ₘ restrictionMate adj adj' S α M₂) =
-      L.map (μ S M₁ M₂) ≫ restrictionMate adj adj' S α (M₁ ⊗ M₂) ≫ δ L' M₁ M₂ := by
+        (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₁ ⊗ₘ Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₂) =
+      L.map (μ S M₁ M₂) ≫ Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α (M₁ ⊗ M₂) ≫ δ L' M₁ M₂ := by
   apply (adj.homEquiv _ _).injective
   have hα : μ S (R'.obj (L'.obj M₁)) (R'.obj (L'.obj M₂)) ≫
       S.map (μ R' (L'.obj M₁) (L'.obj M₂)) ≫ α.app (L'.obj M₁ ⊗ L'.obj M₂) =
@@ -143,18 +143,18 @@ lemma δ_comp_restrictionMate (M₁ M₂ : A) :
     simpa only [Functor.LaxMonoidal.comp_μ, Category.assoc] using
       NatTrans.IsMonoidal.tensor (τ := α) (L'.obj M₁) (L'.obj M₂)
   have hL : adj.homEquiv _ _ (δ L (S.obj M₁) (S.obj M₂) ≫
-      (restrictionMate adj adj' S α M₁ ⊗ₘ restrictionMate adj adj' S α M₂)) =
+      (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₁ ⊗ₘ Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₂)) =
       ((S.map (adj'.unit.app M₁) ≫ α.app (L'.obj M₁)) ⊗ₘ
         (S.map (adj'.unit.app M₂) ≫ α.app (L'.obj M₂))) ≫ μ R (L'.obj M₁) (L'.obj M₂) := by
     rw [homEquiv_unit, Functor.map_comp, ← Category.assoc, adj.unit_app_tensor_comp_map_δ,
       Category.assoc, ← μ_natural, ← Category.assoc, tensorHom_comp_tensorHom,
-      unit_comp_map_restrictionMate, unit_comp_map_restrictionMate]
+      Stacks.CategoryTheory.Adjunction.unit_comp_map_restrictionMate, Stacks.CategoryTheory.Adjunction.unit_comp_map_restrictionMate]
   have hR : adj.homEquiv _ _ (L.map (μ S M₁ M₂) ≫
-      restrictionMate adj adj' S α (M₁ ⊗ M₂) ≫ δ L' M₁ M₂) =
+      Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α (M₁ ⊗ M₂) ≫ δ L' M₁ M₂) =
       ((S.map (adj'.unit.app M₁) ≫ α.app (L'.obj M₁)) ⊗ₘ
         (S.map (adj'.unit.app M₂) ≫ α.app (L'.obj M₂))) ≫ μ R (L'.obj M₁) (L'.obj M₂) := by
     rw [homEquiv_unit, Functor.map_comp, ← Category.assoc, adj.unit_naturality,
-      Category.assoc, Functor.map_comp, unit_comp_map_restrictionMate_assoc,
+      Category.assoc, Functor.map_comp, Stacks.CategoryTheory.Adjunction.unit_comp_map_restrictionMate_assoc,
       ← α.naturality, Functor.comp_map,
       ← Functor.map_comp_assoc, adj'.unit_app_tensor_comp_map_δ, Functor.map_comp,
       ← tensorHom_comp_tensorHom]
@@ -167,16 +167,16 @@ lemma δ_comp_restrictionMate (M₁ M₂ : A) :
 comparison of `L (S -)` with `L'` is invertible at `M₁`, at `M₂` and at `M₁ ⊗ M₂`, the lax
 structure of `S` is invertible at `(M₁, M₂)`, and the canonical oplax comparison of `L'` is
 invertible at `(M₁, M₂)`. -/
-lemma isIso_δ_of_isIso_restrictionMate (M₁ M₂ : A)
-    [IsIso (restrictionMate adj adj' S α M₁)] [IsIso (restrictionMate adj adj' S α M₂)]
-    [IsIso (restrictionMate adj adj' S α (M₁ ⊗ M₂))] [IsIso (μ S M₁ M₂)]
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_δ_of_isIso_restrictionMate (M₁ M₂ : A)
+    [IsIso (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₁)] [IsIso (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₂)]
+    [IsIso (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α (M₁ ⊗ M₂))] [IsIso (μ S M₁ M₂)]
     [IsIso (δ L' M₁ M₂)] :
     IsIso (δ L (S.obj M₁) (S.obj M₂)) := by
   have h : IsIso (δ L (S.obj M₁) (S.obj M₂) ≫
-      (restrictionMate adj adj' S α M₁ ⊗ₘ restrictionMate adj adj' S α M₂)) := by
-    rw [δ_comp_restrictionMate]; infer_instance
-  exact IsIso.of_isIso_comp_right _ (restrictionMate adj adj' S α M₁ ⊗ₘ
-    restrictionMate adj adj' S α M₂)
+      (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₁ ⊗ₘ Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₂)) := by
+    rw [Stacks.CategoryTheory.Adjunction.δ_comp_restrictionMate]; infer_instance
+  exact IsIso.of_isIso_comp_right _ (Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₁ ⊗ₘ
+    Stacks.CategoryTheory.Adjunction.restrictionMate adj adj' S α M₂)
 
 end Monoidal
 
@@ -186,7 +186,7 @@ variable [MonoidalCategory B] [MonoidalCategory E] (L) [L.OplaxMonoidal]
 
 /-- The invertibility of the canonical oplax comparison of a functor at a pair of objects only
 depends on that pair up to isomorphism. -/
-lemma isIso_δ_of_iso {X₁ X₂ Y₁ Y₂ : B} (e₁ : X₁ ≅ Y₁) (e₂ : X₂ ≅ Y₂)
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_δ_of_iso {X₁ X₂ Y₁ Y₂ : B} (e₁ : X₁ ≅ Y₁) (e₂ : X₂ ≅ Y₂)
     [IsIso (δ L X₁ X₂)] : IsIso (δ L Y₁ Y₂) := by
   have h : IsIso (L.map (e₁.hom ⊗ₘ e₂.hom) ≫ δ L Y₁ Y₂) := by
     rw [← δ_natural L e₁.hom e₂.hom]; infer_instance
@@ -212,7 +212,7 @@ categories whose composite is isomorphic to the identity.**  The isomorphism is 
 universal property of the quasi-isomorphism localization: on cochain complexes the two composites
 agree up to the canonical comparisons of `CategoryTheory.Functor.mapHomologicalComplex` with
 composition and with the identity. -/
-def mapDerivedCategoryCompIsoId (F : A ⥤ B) (G : B ⥤ A)
+def _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoId (F : A ⥤ B) (G : B ⥤ A)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (h : F ⋙ G = 𝟭 A) :
@@ -365,7 +365,7 @@ def fstDerivedRestrictionCompDiagIso [Abelian E] :
     (fstPresheafRestriction C E).mapDerivedCategory ⋙
         (diagPresheafRestriction C E).mapDerivedCategory ≅
       𝟭 (DerivedCategory (Cᵒᵖ ⥤ E)) :=
-  Functor.mapDerivedCategoryCompIsoId _ _
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoId _ _
     (fstPresheafRestriction_comp_diagPresheafRestriction C E)
 
 /-- **The diagonal restriction of the second external image is the identity on derived
@@ -374,7 +374,7 @@ def sndDerivedRestrictionCompDiagIso [Abelian E] :
     (sndPresheafRestriction C E).mapDerivedCategory ⋙
         (diagPresheafRestriction C E).mapDerivedCategory ≅
       𝟭 (DerivedCategory (Cᵒᵖ ⥤ E)) :=
-  Functor.mapDerivedCategoryCompIsoId _ _
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoId _ _
     (sndPresheafRestriction_comp_diagPresheafRestriction C E)
 end Presheaves
 
@@ -432,8 +432,8 @@ theorem isIso_totalDerivedColimitTensorComparison
     letI := derivedMonoidal E hresE
     letI := derivedMonoidal (Cᵒᵖ ⥤ E) hresCE
     letI := derivedMonoidal ((C × C)ᵒᵖ ⥤ E) hresCCE
-    letI := Functor.constMapDerivedCategoryMonoidal hresE hresCE
-    letI := Functor.constMapDerivedCategoryMonoidal hresE hresCCE
+    letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal hresE hresCE
+    letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal hresE hresCCE
     letI := totalDerivedColimitOplaxMonoidal C E hresE hresCE
     letI := totalDerivedColimitOplaxMonoidal (C × C) E hresE hresCCE
     ∀ (_h07A4 : (diagPresheafRestriction C E).mapDerivedCategory.Monoidal)
@@ -444,9 +444,9 @@ theorem isIso_totalDerivedColimitTensorComparison
       (_h08QA : ∀ V : CosimplicialObject C, IsPointResolution V →
           IsPointResolution (V ⋙ Functor.diag C) →
           ∀ M : DerivedCategory ((C × C)ᵒᵖ ⥤ E),
-            IsIso ((totalDerivedColimitAdjunction C E).restrictionMate
+            IsIso ((CategoryTheory.Adjunction.restrictionMate (totalDerivedColimitAdjunction C E)
               (totalDerivedColimitAdjunction (C × C) E)
-              (diagPresheafRestriction C E).mapDerivedCategory α M))
+              (diagPresheafRestriction C E).mapDerivedCategory α M)))
       (α₁ : (Functor.const Cᵒᵖ : E ⥤ _).mapDerivedCategory ⋙
             (fstPresheafRestriction C E).mapDerivedCategory ⟶
           (Functor.const ((C × C)ᵒᵖ) : E ⥤ _).mapDerivedCategory)
@@ -456,25 +456,25 @@ theorem isIso_totalDerivedColimitTensorComparison
       (_h08QA₁ : ∀ V : CosimplicialObject (C × C), IsPointResolution V →
           IsPointResolution (V ⋙ CategoryTheory.Prod.fst C C) →
           ∀ M : DerivedCategory (Cᵒᵖ ⥤ E),
-            IsIso ((totalDerivedColimitAdjunction (C × C) E).restrictionMate
+            IsIso ((CategoryTheory.Adjunction.restrictionMate (totalDerivedColimitAdjunction (C × C) E)
               (totalDerivedColimitAdjunction C E)
-              (fstPresheafRestriction C E).mapDerivedCategory α₁ M))
+              (fstPresheafRestriction C E).mapDerivedCategory α₁ M)))
       (_h08QA₂ : ∀ V : CosimplicialObject (C × C), IsPointResolution V →
           IsPointResolution (V ⋙ CategoryTheory.Prod.snd C C) →
           ∀ M : DerivedCategory (Cᵒᵖ ⥤ E),
-            IsIso ((totalDerivedColimitAdjunction (C × C) E).restrictionMate
+            IsIso ((CategoryTheory.Adjunction.restrictionMate (totalDerivedColimitAdjunction (C × C) E)
               (totalDerivedColimitAdjunction C E)
-              (sndPresheafRestriction C E).mapDerivedCategory α₂ M))
-      (_h08QB : IsIso ((totalDerivedColimitAdjunction (C × C) E).externalMate
+              (sndPresheafRestriction C E).mapDerivedCategory α₂ M)))
+      (_h08QB : IsIso ((CategoryTheory.Adjunction.externalMate (totalDerivedColimitAdjunction (C × C) E)
           (totalDerivedColimitAdjunction C E) (totalDerivedColimitAdjunction C E)
           (fstPresheafRestriction C E).mapDerivedCategory
-          (sndPresheafRestriction C E).mapDerivedCategory α₁ α₂ K₁ K₂)),
+          (sndPresheafRestriction C E).mapDerivedCategory α₁ α₂ K₁ K₂))),
       IsIso (totalDerivedColimitTensorComparison C E hresE hresCE K₁ K₂) := by
   let _ := derivedMonoidal E hresE
   let _ := derivedMonoidal (Cᵒᵖ ⥤ E) hresCE
   let _ := derivedMonoidal ((C × C)ᵒᵖ ⥤ E) hresCCE
-  let _ := Functor.constMapDerivedCategoryMonoidal hresE hresCE
-  let _ := Functor.constMapDerivedCategoryMonoidal hresE hresCCE
+  let _ := CategoryTheory.Functor.constMapDerivedCategoryMonoidal hresE hresCE
+  let _ := CategoryTheory.Functor.constMapDerivedCategoryMonoidal hresE hresCCE
   let _ := totalDerivedColimitOplaxMonoidal C E hresE hresCE
   let _ := totalDerivedColimitOplaxMonoidal (C × C) E hresE hresCCE
   intro h07A4 α h08PH h08QA α₁ α₂ h08QA₁ h08QA₂ h08QB
@@ -484,26 +484,26 @@ theorem isIso_totalDerivedColimitTensorComparison
   have _hδ : IsIso (Functor.OplaxMonoidal.δ (totalDerivedColimit (C × C) E)
       ((fstPresheafRestriction C E).mapDerivedCategory.obj K₁)
       ((sndPresheafRestriction C E).mapDerivedCategory.obj K₂)) :=
-    (totalDerivedColimitAdjunction (C × C) E).isIso_δ_of_isIso_externalMate
+    (CategoryTheory.Adjunction.isIso_δ_of_isIso_externalMate (totalDerivedColimitAdjunction (C × C) E)
       (totalDerivedColimitAdjunction C E) (totalDerivedColimitAdjunction C E)
       (fstPresheafRestriction C E).mapDerivedCategory
       (sndPresheafRestriction C E).mapDerivedCategory α₁ α₂ K₁ K₂ _ _
-      ((totalDerivedColimitAdjunction (C × C) E).unit_comp_map_restrictionMate
+      ((CategoryTheory.Adjunction.unit_comp_map_restrictionMate (totalDerivedColimitAdjunction (C × C) E)
         (totalDerivedColimitAdjunction C E)
-        (fstPresheafRestriction C E).mapDerivedCategory α₁ K₁)
-      ((totalDerivedColimitAdjunction (C × C) E).unit_comp_map_restrictionMate
+        (fstPresheafRestriction C E).mapDerivedCategory α₁ K₁))
+      ((CategoryTheory.Adjunction.unit_comp_map_restrictionMate (totalDerivedColimitAdjunction (C × C) E)
         (totalDerivedColimitAdjunction C E)
-        (sndPresheafRestriction C E).mapDerivedCategory α₂ K₂)
+        (sndPresheafRestriction C E).mapDerivedCategory α₂ K₂)))
   have := h08QA U hU (isPointResolution_comp_diag U hU)
   have : IsIso (Functor.OplaxMonoidal.δ (totalDerivedColimit C E)
       (((fstPresheafRestriction C E).mapDerivedCategory ⋙
         (diagPresheafRestriction C E).mapDerivedCategory).obj K₁)
       (((sndPresheafRestriction C E).mapDerivedCategory ⋙
         (diagPresheafRestriction C E).mapDerivedCategory).obj K₂)) :=
-    (totalDerivedColimitAdjunction C E).isIso_δ_of_isIso_restrictionMate
+    (CategoryTheory.Adjunction.isIso_δ_of_isIso_restrictionMate (totalDerivedColimitAdjunction C E)
       (totalDerivedColimitAdjunction (C × C) E)
-      (diagPresheafRestriction C E).mapDerivedCategory α _ _
-  exact Adjunction.isIso_δ_of_iso (totalDerivedColimit C E)
+      (diagPresheafRestriction C E).mapDerivedCategory α _ _)
+  exact CategoryTheory.Adjunction.isIso_δ_of_iso (totalDerivedColimit C E)
     ((fstDerivedRestrictionCompDiagIso C E).app K₁)
     ((sndDerivedRestrictionCompDiagIso C E).app K₂)
 

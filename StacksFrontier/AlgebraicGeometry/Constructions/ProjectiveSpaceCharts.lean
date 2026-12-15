@@ -75,9 +75,10 @@ the charts have to be available over both.
 * [Stacks Project, Tag 01NG](https://stacks.math.columbia.edu/tag/01NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
 
 universe u
 
@@ -166,3 +167,4 @@ public theorem isAffineOpen_standardOpen [IsAffine S] (i : Fin (n + 1)) :
 end AlgebraicGeometry.ProjectiveSpace
 
 end
+end Stacks

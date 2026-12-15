@@ -34,16 +34,17 @@ for every open `V` of `S` and every degree `p`, and in particular, at `V = ⊤`,
 * [Stacks Project, Tag 072W](https://stacks.math.columbia.edu/tag/072W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
   Stacks.Topology.enoughInjectives_sheafOpens
@@ -63,7 +64,7 @@ public def smallEtaleQuasiCoherentCohomologyIso (p : ℕ) (V : S.Opens) :
   ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology S) p).mapIso
       (smallEtaleSectionsUnitIso S F)).app (op V) ≪≫
     Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso
-      (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S) (opensToEtale S)
+      (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S) (opensToEtale S)
       (smallEtaleAssociatedSheaf S F) V p
       (fun q hq _ ↦ isZero_rightDerived_pushforward_opensToEtale S F q hq)
 
@@ -94,3 +95,4 @@ public def smallEtaleQuasiCoherentGlobalCohomologyIso (p : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

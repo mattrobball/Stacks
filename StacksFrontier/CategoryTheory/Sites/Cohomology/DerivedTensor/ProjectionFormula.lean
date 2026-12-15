@@ -165,7 +165,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -180,11 +180,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-! ### The map from an arbitrary pair of derived tensor products -/
 
@@ -198,7 +198,7 @@ variable (TD : DerivedTensorProduct Y.O) (TC : DerivedTensorProduct X.O)
 derived tensor product `TD` on `D(O_D)`, one `TC` on `D(O_C)`, and a comparison `α` of derived
 pullback with the two: the map adjoint to `α` followed by the counit `Lf^*Rf_*E ⟶ E` in the
 first factor. -/
-def projectionFormulaMapOfComparison (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def projectionFormulaMapOfComparison (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (TD : DerivedTensorProduct Y.O) (TC : DerivedTensorProduct X.O)
     (α : Functor.uncurry.obj TD.tensor ⋙ derivedPullback f ⟶
       (derivedPullback f).prod (derivedPullback f) ⋙ Functor.uncurry.obj TC.tensor)
@@ -258,7 +258,7 @@ with no further hypothesis.  It is the map adjoint, for the adjunction `Lf^* ⊣
 `Lf^*(Rf_*E ⊗^L K) ≅ Lf^*Rf_*E ⊗^L Lf^*K` of [Stacks, Tag 07A4] followed by the counit
 `Lf^*Rf_*E ⟶ E` in the first factor. -/
 @[stacks 0B56 "the map"]
-def projectionFormulaMap (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def projectionFormulaMap (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     ((derivedTensorProductFunctor Y.O).obj ((derivedPushforward f).obj E)).obj K ⟶
@@ -425,31 +425,31 @@ theorem adjunctionTensorMap_baseChange_square (E : T) (K : S)
     (hsq : TensorComparisonCompatible eg ef A A' B B' αf αf' αg αg' (Rf.obj E) K) :
     αg.app (Rf.obj E, K) ≫
         A'.map (Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef E ×ₘ 𝟙 (Lg.obj K)) ≫
-          adjunctionTensorMap adjf' A' B' αf' (Lg'.obj E) (Lg.obj K) =
-      Lg.map (adjunctionTensorMap adjf A B αf E K) ≫
+          CategoryTheory.adjunctionTensorMap adjf' A' B' αf' (Lg'.obj E) (Lg.obj K) =
+      Lg.map (CategoryTheory.adjunctionTensorMap adjf A B αf E K) ≫
         Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef (B.obj (E, Lf.obj K)) ≫
           Rf'.map (αg'.app (E, Lf.obj K) ≫
             B'.map (𝟙 (Lg'.obj E) ×ₘ (squareCompositeIso eg ef).inv.app K)) := by
   rw [TensorComparisonCompatible] at hsq
   have h1 := map_comp_tensorComparison_app_prod_id αf'
     (Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef E) (Lg.obj K)
-  have h2 : Lf'.map (Lg.map (adjunctionTensorMap adjf A B αf E K)) ≫
+  have h2 : Lf'.map (Lg.map (CategoryTheory.adjunctionTensorMap adjf A B αf E K)) ≫
       (squareCompositeIso eg ef).hom.app (Rf.obj (B.obj (E, Lf.obj K))) =
       (squareCompositeIso eg ef).hom.app (A.obj (Rf.obj E, K)) ≫
-        Lg'.map (Lf.map (adjunctionTensorMap adjf A B αf E K)) := by
+        Lg'.map (Lf.map (CategoryTheory.adjunctionTensorMap adjf A B αf E K)) := by
     have h := (squareCompositeIso eg ef).hom.naturality
-      (adjunctionTensorMap adjf A B αf E K)
+      (CategoryTheory.adjunctionTensorMap adjf A B αf E K)
     simpa using h
   have h3 := map_comp_tensorComparison_app_prod_id αg' (adjf.counit.app E) (Lf.obj K)
   refine (adjf'.homEquiv _ _).symm.injective ?_
   simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
-    map_adjunctionTensorMap_comp_counit,
+    CategoryTheory.map_adjunctionTensorMap_comp_counit,
     Adjunction.counit_naturality, Adjunction.counit_naturality_assoc,
     map_baseChangeMap_comp_counit_assoc]
   conv_lhs => rw [reassoc_of% h1, ← Functor.map_comp, prod_comp, Category.comp_id,
     map_baseChangeMap_comp_counit]
   conv_rhs => rw [reassoc_of% h2, ← Functor.map_comp_assoc,
-    map_adjunctionTensorMap_comp_counit, Functor.map_comp, Category.assoc,
+    CategoryTheory.map_adjunctionTensorMap_comp_counit, Functor.map_comp, Category.assoc,
     reassoc_of% h3, ← Functor.map_comp, prod_comp, Category.comp_id, Category.id_comp,
     ← reassoc_of% hsq, ← Functor.map_comp, prod_comp, Iso.hom_inv_id_app]
   rfl
@@ -470,7 +470,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section BaseChangeSquare
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -499,8 +499,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (g' : RingedToposSiteHom X' X)
-  (f' : RingedToposSiteHom X' Y') (g : RingedToposSiteHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g' : AlgebraicGeometry.RingedToposSiteHom X' X)
+  (f' : AlgebraicGeometry.RingedToposSiteHom X' Y') (g : AlgebraicGeometry.RingedToposSiteHom Y' Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -519,8 +519,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy (f.comp g')).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg' : g'.u.IsMorphismOfSites X.J X'.J)
-  (hmosf' : f'.u.IsMorphismOfSites Y'.J X'.J) (hmosg : g.u.IsMorphismOfSites Y.J Y'.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg' : (CategoryTheory.Functor.IsMorphismOfSites g'.u X.J X'.J))
+  (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Y'.J X'.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Y.J Y'.J))
   (h : g.comp f' = f.comp g')
 
 /-- **The identification `c` of [Stacks, Tag 0E48].**  For a commutative square of ringed topoi,

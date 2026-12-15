@@ -45,6 +45,7 @@ into another tower of shifted quotients.
 * [Stacks Project, Tag 09B8](https://stacks.math.columbia.edu/tag/09B8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w w'
@@ -263,3 +264,4 @@ end
 end Crystalline
 
 end
+end Stacks

@@ -37,14 +37,16 @@ All three are in the namespace `AlgebraicGeometry.Stack`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (1) of Stacks 076Z for `LQCoh^fbc`**: at every algebraic stack the rule cuts out a
 weak Serre subcategory of `Mod(𝒳_étale, 𝒪_𝒳)` (**Stacks 0771** part (2), étale half). -/
@@ -65,7 +67,7 @@ theorem lqcohSheafFbcModuleRule_stackModuleDirectImage_of_isAffineRepresentable
   have hlqc := isLocallyQuasicoherent_stackModuleDirectImage_of_isAffineRepresentable B S hS E h
     f h𝒳 h𝒴 F hF.1
   exact ⟨hlqc, hasSheafFlatBaseChangeProperty_of_isIso_restrictionBaseChange B E h S hS _ _ _
-    fun {_ _} φ hy hy' hφ ↦ isIso_restrictionBaseChange_stackModuleDirectImage B S hS @Flat .etale
+    fun {_ _} φ hy hy' hφ ↦ isIso_restrictionBaseChange_stackModuleDirectImage B S hS @AlgebraicGeometry.Flat .etale
       f h𝒳 h𝒴 F (fun _ _ ψ hx hx' hψ ↦
         isIso_restrictionBaseChange_of_flat B E h S hS _ _ F.val hF ψ hψ hx hx') φ hy hy' hφ⟩
 
@@ -87,3 +89,4 @@ theorem preservesHigherDirectImagesOfAffine_lqcohSheafFbcModuleRule :
         (i + 1) (Nat.succ_pos i))
 
 end AlgebraicGeometry.Stack
+end Stacks

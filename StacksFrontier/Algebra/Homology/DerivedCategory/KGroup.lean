@@ -124,9 +124,10 @@ pretriangulated category at all.
 * [Stacks project, Tag 0FCN](https://stacks.math.columbia.edu/tag/0FCN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ObjectProperty Pretriangulated Triangulated ZeroObject
+open _root_.CategoryTheory Limits ObjectProperty Pretriangulated Triangulated ZeroObject
 
 universe w v u
 
@@ -225,7 +226,7 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
 
 /-- The class of an object in `K₀(C)`, for `C` pretriangulated. -/
-private abbrev clsT (X : C) : Pretriangulated.K0 C := QuotientAddGroup.mk (FreeAddCommGroup.of X)
+private abbrev clsT (X : C) : CategoryTheory.Pretriangulated.K0 C := QuotientAddGroup.mk (FreeAddCommGroup.of X)
 
 private lemma clsT_eq_add {T : Triangle C} (hT : T ∈ distTriang C) :
     clsT T.obj₂ = clsT T.obj₁ + clsT T.obj₃ :=
@@ -269,7 +270,7 @@ private lemma clsT_shift (X : C) (n : ℤ) : clsT (X⟦n⟧) = (n.negOnePow : �
       mul_neg_one, neg_smul]
 
 /-- A homomorphism to `K₀(C)` whose range contains every class `[X]` is surjective. -/
-private lemma surjective_of_clsT_mem_range {M : Type*} [AddCommGroup M] (f : M →+ K0 C)
+private lemma surjective_of_clsT_mem_range {M : Type*} [AddCommGroup M] (f : M →+ CategoryTheory.Pretriangulated.K0 C)
     (h : ∀ X : C, clsT X ∈ AddMonoidHom.range f) : Function.Surjective f := by
   intro z
   rw [← AddMonoidHom.mem_range]
@@ -391,14 +392,14 @@ end Derived
 
 section WeakSerre
 
-variable {A : Type u} [Category.{v} A] [Abelian A] (B : ObjectProperty A) [B.IsWeakSerreClass]
+variable {A : Type u} [Category.{v} A] [Abelian A] (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
 
 /-- Exactness of a short complex of a weak Serre subcategory `B` is exactness of its image in the
 ambient category: the inclusion of `B` is exact and faithful. -/
 private lemma exact_of_exact_map_ι (S : ShortComplex B.FullSubcategory) (h : (S.map B.ι).Exact) :
     S.Exact := by
-  have := B.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := B.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass B)
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass B)
   rwa [← ShortComplex.exact_map_iff_of_faithful S B.ι]
 
 /-- Exactness in `B` of a short complex given by morphisms of the ambient category. -/
@@ -411,11 +412,11 @@ private lemma exact_of_exact_hom {X Y Z : B.FullSubcategory} (f : X ⟶ Y) (g : 
 /-- A short exact sequence of a weak Serre subcategory is short exact in the ambient category. -/
 private lemma shortExact_map_ι {S : ShortComplex B.FullSubcategory} (hS : S.ShortExact) :
     (S.map B.ι).ShortExact := by
-  have := B.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := B.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass B)
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass B)
   exact hS.map_of_exact B.ι
 
-omit [B.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] in
 private lemma isZero_of_isZero_obj {X : B.FullSubcategory} (h : IsZero X.obj) : IsZero X :=
   (IsZero.iff_id_eq_zero X).2 (B.ι.map_injective (h.eq_of_src _ _))
 
@@ -515,7 +516,7 @@ private noncomputable abbrev sng (X : A) : DerivedCategory.Bounded A :=
 /-- The class of an object of a triangulated subcategory of `D(A)` whose underlying object is zero
 lies in the range of every homomorphism to `K₀`. -/
 private lemma clsT_mem_range_of_isZero_obj {P : ObjectProperty (DerivedCategory A)}
-    [P.IsTriangulated] {M : Type*} [AddCommGroup M] {f : M →+ K0 P.FullSubcategory}
+    [P.IsTriangulated] {M : Type*} [AddCommGroup M] {f : M →+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory}
     {X : P.FullSubcategory} (h : IsZero X.obj) : clsT X ∈ AddMonoidHom.range f :=
   ⟨0, by rw [map_zero, clsT_eq_zero_of_isZero ((IsZero.iff_id_eq_zero X).2
     (P.ι.map_injective (h.eq_of_src _ _)))]⟩
@@ -542,7 +543,7 @@ private lemma clsT_sng_eq_add {S : ShortComplex A} (hS : S.ShortExact) :
     ((DerivedCategory.singleFunctor A 0).map S.g) hS.singleδ hS.singleTriangle_distinguished
 
 /-- The canonical homomorphism `K₀(A) ⟶ K₀(D^b(A))`, sending `[X]` to `[X[0]]`. -/
-private noncomputable def toK0 : KZero A →+ Pretriangulated.K0 (DerivedCategory.Bounded A) :=
+private noncomputable def toK0 : KZero A →+ CategoryTheory.Pretriangulated.K0 (DerivedCategory.Bounded A) :=
   KZero.lift (fun X => clsT (sng X)) fun _ hS => clsT_sng_eq_add hS
 
 private lemma toK0_mk (X : A) : toK0 (KZero.mk _ X) = clsT (sng X) := KZero.lift_mk _ _ _
@@ -629,7 +630,7 @@ private lemma sum_Icc_eq_of_distTriang_bounded (T : Triangle (DerivedCategory.Bo
 
 /-- The Euler characteristic as a homomorphism `K₀(D^b(A)) ⟶ K₀(A)`. -/
 private noncomputable def ofK0 :
-    Pretriangulated.K0 (DerivedCategory.Bounded A) →+ KZero A :=
+    CategoryTheory.Pretriangulated.K0 (DerivedCategory.Bounded A) →+ KZero A :=
   liftCls _ (fun X => eulerChar X.obj) (by
     rintro x ⟨T, hT, rfl⟩
     simp only [map_sub, lift_of]
@@ -659,7 +660,7 @@ generate `K₀(A)`. -/
 @[stacks 0FCP]
 theorem DerivedCategory.Bounded.exists_addEquiv_K0 {A : Type u} [Category.{v} A]
     [Abelian A] [HasDerivedCategory.{w} A] :
-    ∃ e : KZero A ≃+ Pretriangulated.K0 (DerivedCategory.Bounded A),
+    ∃ e : KZero A ≃+ CategoryTheory.Pretriangulated.K0 (DerivedCategory.Bounded A),
       ∀ X : A, e (KZero.mk A X) =
         QuotientAddGroup.mk (FreeAddCommGroup.of
           (⟨(DerivedCategory.singleFunctor A 0).obj X,
@@ -674,9 +675,9 @@ theorem DerivedCategory.Bounded.exists_addEquiv_K0 {A : Type u} [Category.{v} A]
 section Db
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
-  (B : ObjectProperty A) [B.IsWeakSerreClass]
+  (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 /-- The object property cutting `D^b_B(A)` out of `D(A)`: the bounded objects all of whose
 homology objects lie in `B`. -/
@@ -692,7 +693,7 @@ private noncomputable abbrev homologyFunctorB (i : ℤ) :
     (Db B).FullSubcategory ⥤ B.FullSubcategory :=
   B.lift ((Db B).ι ⋙ DerivedCategory.homologyFunctor A i) (fun X ↦ X.property.2 i)
 
-omit [B.IsWeakSerreClass] hDb in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] hDb in
 private lemma isZero_homologyFunctorB_obj {i : ℤ} {X : (Db B).FullSubcategory}
     (h : IsZero (Hobj i X.obj)) : IsZero ((homologyFunctorB B i).obj X) :=
   isZero_of_isZero_obj B h
@@ -785,15 +786,15 @@ private noncomputable abbrev sngB (X : B.FullSubcategory) : (Db B).FullSubcatego
         · exact Or.inl h
         · exact Or.inr h⟩
 
-omit [B.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] in
 /-- The class of an object of `D^b_B(A)` whose underlying object is zero lies in the range of every
 homomorphism to `K₀(D^b_B(A))`. -/
 private lemma clsT_mem_rangeB_of_isZero_obj {M : Type*} [AddCommGroup M]
-    {f : M →+ K0 (Db B).FullSubcategory} {X : (Db B).FullSubcategory} (h : IsZero X.obj) :
+    {f : M →+ CategoryTheory.Pretriangulated.K0 (Db B).FullSubcategory} {X : (Db B).FullSubcategory} (h : IsZero X.obj) :
     clsT X ∈ AddMonoidHom.range f :=
   clsT_mem_range_of_isZero_obj h
 
-omit [B.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] in
 /-- Additivity of the class in `K₀(D^b_B(A))`, read off a distinguished triangle of `D(A)` whose
 three vertices are objects of `D^b_B(A)`. -/
 private lemma clsT_eq_add_of_distTriang_ιB {X Y Z : (Db B).FullSubcategory} (u : X.obj ⟶ Y.obj)
@@ -810,7 +811,7 @@ private lemma clsT_sngB_eq_add {S : ShortComplex B.FullSubcategory} (hS : S.Shor
 
 /-- The canonical homomorphism `K₀(B) ⟶ K₀(D^b_B(A))`, sending `[X]` to `[X[0]]`. -/
 private noncomputable def toK0B :
-    KZero B.FullSubcategory →+ Pretriangulated.K0 (Db B).FullSubcategory :=
+    KZero B.FullSubcategory →+ CategoryTheory.Pretriangulated.K0 (Db B).FullSubcategory :=
   KZero.lift (fun X => clsT (sngB B X)) fun _ hS => clsT_sngB_eq_add B hS
 
 private lemma toK0B_mk (X : B.FullSubcategory) : toK0B B (KZero.mk _ X) = clsT (sngB B X) :=
@@ -829,7 +830,7 @@ private lemma eulerCharB_sng (X : B.FullSubcategory) : eulerCharB B (sngB B X) =
 
 /-- The Euler characteristic as a homomorphism `K₀(D^b_B(A)) ⟶ K₀(B)`. -/
 private noncomputable def ofK0B :
-    Pretriangulated.K0 (Db B).FullSubcategory →+ KZero B.FullSubcategory :=
+    CategoryTheory.Pretriangulated.K0 (Db B).FullSubcategory →+ KZero B.FullSubcategory :=
   liftCls _ (fun X => eulerCharB B X) (by
     rintro x ⟨T, hT, rfl⟩
     simp only [map_sub, lift_of]
@@ -945,7 +946,7 @@ private lemma surjective_toK0B : Function.Surjective ⇑(toK0B B) :=
     exact clsT_mem_rangeB_aux B (b + 1 - a).toNat X a b ha hb (by omega)
 
 end Db
-open DerivedCategory in
+open _root_.DerivedCategory in
 /-- **The zeroth `K`-group of `D^b_B(A)` is that of `B`**: for a weak Serre subcategory `B` of an
 abelian category `A` there is a group isomorphism from the zeroth `K`-group of `B` (the free
 abelian group on the objects of `B` modulo `[X₂] - [X₁] - [X₃]` for every short exact sequence
@@ -957,12 +958,12 @@ classes of objects generate `K₀(B)`. The description of its inverse as the Eul
 `DerivedCategory.exists_addEquiv_K0_symm_eq_finsum_of_isWeakSerreClass`. -/
 theorem DerivedCategory.exists_addEquiv_K0_of_isWeakSerreClass
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
-    (B : ObjectProperty A) [B.IsWeakSerreClass]
+    (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
     {P : ObjectProperty (DerivedCategory A)}
     (hP : P = (DerivedCategory.TStructure.t (C := A)).bounded ⊓
       fun X ↦ ∀ n : ℤ, B ((DerivedCategory.homologyFunctor A n).obj X))
     [P.IsTriangulated] :
-    ∃ e : KZero B.FullSubcategory ≃+ Pretriangulated.K0 P.FullSubcategory,
+    ∃ e : KZero B.FullSubcategory ≃+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory,
       (∀ X : B.FullSubcategory, ∃ Y : P.FullSubcategory,
           Nonempty (P.ι.obj Y ≅ (DerivedCategory.singleFunctor A 0).obj (B.ι.obj X))) ∧
         ∀ (X : B.FullSubcategory) (Y : P.FullSubcategory),
@@ -975,7 +976,7 @@ theorem DerivedCategory.exists_addEquiv_K0_of_isWeakSerreClass
     fun X => ⟨sngB B X, ⟨Iso.refl _⟩⟩, fun X Y e => ?_⟩
   exact (toK0B_mk B X).trans (clsT_eq_of_iso (ObjectProperty.isoMk _ e)).symm
 
-open DerivedCategory in
+open _root_.DerivedCategory in
 /-- **The zeroth `K`-group of `D^b_B(A)` is that of `B`, with the inverse given by the Euler
 characteristic**: for a weak Serre subcategory `B` of an abelian category `A` there is a group
 isomorphism `e` from the zeroth `K`-group of `B` to the zeroth `K`-group of the triangulated
@@ -986,12 +987,12 @@ and its inverse sends the class `[Y]` of an object of `D^b_B(A)` to the alternat
 @[stacks 0FCS "isomorphism `[B] ↦ [B[0]]` with inverse `[X] ↦ ∑ (-1)ⁱ [Hⁱ(X)]`"]
 theorem DerivedCategory.exists_addEquiv_K0_symm_eq_finsum_of_isWeakSerreClass
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
-    (B : ObjectProperty A) [B.IsWeakSerreClass]
+    (B : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)]
     {P : ObjectProperty (DerivedCategory A)}
     (hP : P = (DerivedCategory.TStructure.t (C := A)).bounded ⊓
       fun X ↦ ∀ n : ℤ, B ((DerivedCategory.homologyFunctor A n).obj X))
     [P.IsTriangulated] :
-    ∃ e : KZero B.FullSubcategory ≃+ Pretriangulated.K0 P.FullSubcategory,
+    ∃ e : KZero B.FullSubcategory ≃+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory,
       (∀ X : B.FullSubcategory, ∃ Y : P.FullSubcategory,
           Nonempty (P.ι.obj Y ≅ (DerivedCategory.singleFunctor A 0).obj (B.ι.obj X))) ∧
         (∀ (X : B.FullSubcategory) (Y : P.FullSubcategory),
@@ -1014,3 +1015,4 @@ theorem DerivedCategory.exists_addEquiv_K0_symm_eq_finsum_of_isWeakSerreClass
     _ = eulerCharB B Y := by rw [hy, ofK0B_clsT]
 
 end
+end Stacks

@@ -33,11 +33,12 @@ preserves versality, so the two versality predicates agree.
 * [Stacks Project, Tag 07T2](https://stacks.math.columbia.edu/tag/07T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing AlgebraicGeometry.Stack
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing AlgebraicGeometry.Stack
 
 universe u v w
 
@@ -67,8 +68,8 @@ private theorem rebaseCompleteLocalAlgebra_congr'
   subst e
   rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **The structure morphism of a formal object factors through an affine open.** For a formal
 object `ξ`, there are an affine open `iΛ : Spec Λ ⟶ S` of `S` and a `Λ`-algebra structure on the
@@ -182,8 +183,8 @@ end ChartChange
 
 section Independence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (ξ : FormalObject B S hS p)
 
 /-- Versality relative to one affine open gives versality relative to another. -/
@@ -254,3 +255,4 @@ end Independence
 end Deformation.Artin
 
 end
+end Stacks

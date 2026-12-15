@@ -183,7 +183,7 @@ anywhere in the tree. The tail identity the reduction still owes is untouched he
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.AffineBase
@@ -290,7 +290,7 @@ theorem higherDirectImageRestrictIso_target_app_comp_restrictFunctor_map (M : X.
             ((Stacks.DerivedIndexing.rightDerivedIso
               (Scheme.Modules.pushforward f) p).hom.app M) ≫
           eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm =
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm =
       (moduleRestriction Y.toSheafedSpace V).map
         ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) p).hom.app M) :=
   (comp_congr_left (eqToIso_higherDirectImageRestrictIso_target_hom_app f V p M) _).trans
@@ -317,9 +317,9 @@ theorem restrictCompSectionsIso_hom_app_naturality_rightDerivedIso (M : X.Module
                 (Scheme.Modules.pushforward f) p).hom.app M)) ≫
           (openSubschemeTopSections V).map
               (eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-                (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm) ≫
+                (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm) ≫
             (restrictCompSectionsIso V).hom.app
-              (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) =
+              (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) =
       (restrictCompSectionsIso V).hom.app
           (((Scheme.Modules.pushforward f).rightDerived p).obj M) ≫
         (sectionsOverOpen Y.toSheafedSpace V).map
@@ -403,9 +403,9 @@ theorem higherDirectImageRestrictIso_hom_app_comp_restrictCompSectionsIso_eq (M 
                 (Scheme.Modules.pushforward f) p).hom.app M)) ≫
           (openSubschemeTopSections V).map
               (eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-                (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm) ≫
+                (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm) ≫
             (restrictCompSectionsIso V).hom.app
-              (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) :=
+              (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) :=
   (comp₄_split_head_absorb
     (openSubschemeTopSections_map_higherDirectImageRestrictIso_hom_app f V p M)
     (restrictCompSectionsIso_hom_app_naturality_rightDerivedIso f V p M)).symm
@@ -425,9 +425,9 @@ theorem schemeHigherDirectImageRestrictIso_hom_app_comp_tail_eq (M : X.Modules) 
                 (Scheme.Modules.pushforward f) p).hom.app M)) ≫
           (openSubschemeTopSections V).map
               (eqToHom (moduleRestriction_obj_eq_restrictFunctor_obj V
-                (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M)).symm) ≫
+                (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M)).symm) ≫
             (restrictCompSectionsIso V).hom.app
-              (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj M) =
+              (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj M) =
       (openSubschemeTopSections V).map
           ((eqToIso (higherDirectImageRestrictIso_source f V p)).hom.app M) ≫
         (openSubschemeTopSections V).map

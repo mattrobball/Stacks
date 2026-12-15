@@ -95,9 +95,9 @@ element `1` covers the spectrum, and the away-localization at `1` is the module 
 
 `Module.IsFiniteLocallyFreeOfRank.of_basis'` is the same statement with the module left in a
 universe unrelated to that of the ring. -/
-public theorem Module.IsFiniteLocallyFreeOfRank.of_basis {R M : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.of_basis {R M : Type u} [CommRing R]
     [AddCommGroup M] [Module R M] {n : ℕ} (b : Module.Basis (Fin n) R M) :
-    Module.IsFiniteLocallyFreeOfRank R M n := by
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M n := by
   classical
   refine ⟨PUnit, fun _ => 1, by simp, ?_⟩
   intro _
@@ -111,9 +111,9 @@ public theorem Module.IsFiniteLocallyFreeOfRank.of_basis {R M : Type u} [CommRin
 /-- A finite-dimensional vector space over a field is finite locally free of rank its
 dimension. -/
 @[ega "IV 18.2.7" "partial"]
-public theorem Module.isFiniteLocallyFreeOfRank_of_field {k : Type u} [Field k] (M : Type u)
+public theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_of_field {k : Type u} [Field k] (M : Type u)
     [AddCommGroup M] [Module k M] [Module.Finite k M] :
-    Module.IsFiniteLocallyFreeOfRank k M (Module.finrank k M) :=
+    Stacks.Module.IsFiniteLocallyFreeOfRank k M (Module.finrank k M) :=
   .of_basis (Module.finBasis k M)
 
 /-- A morphism of spectra is finite locally free of rank `d` exactly when the source ring is a
@@ -165,14 +165,14 @@ namespace AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CC2.** A finite locally free morphism has universally bounded
 fibres. -/
-public theorem hasUniversallyBoundedFibers_of_isFiniteLocallyFreeOfRank {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.hasUniversallyBoundedFibers_of_isFiniteLocallyFreeOfRank {X Y : Scheme.{u}}
     (f : X ⟶ Y) (d : ℕ) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d] :
-    HasUniversallyBoundedFibers f :=
-  ⟨(d : ℤ), boundsFiberDegrees_of_isFiniteLocallyFreeOfRank f d⟩
+    Stacks.AlgebraicGeometry.HasUniversallyBoundedFibers f :=
+  ⟨(d : ℤ), Stacks.AlgebraicGeometry.boundsFiberDegrees_of_isFiniteLocallyFreeOfRank f d⟩
 
 /-- The fibre of a morphism of spectra at a prime `p` is finite locally free of rank the
 dimension over `κ(p)` of the fibre algebra `κ(p) ⊗_A B`. -/
-public theorem isFiniteLocallyFreeOfRank_fiberToSpecResidueField_specMap {A B : Type u}
+public theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_fiberToSpecResidueField_specMap {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] [Module.Finite A B] (p : PrimeSpectrum A) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberToSpecResidueField p)
@@ -186,7 +186,7 @@ public theorem isFiniteLocallyFreeOfRank_fiberToSpecResidueField_specMap {A B : 
 
 /-- A finite family spanning `B` as an `A`-module bounds by its cardinality the dimension of
 every field-valued base change `k ⊗_A B`: the images of the family span that base change. -/
-public theorem finrank_tensorProduct_le_of_span_eq_top {A B : Type u} [CommRing A] [CommRing B]
+public theorem _root_.Stacks.AlgebraicGeometry.finrank_tensorProduct_le_of_span_eq_top {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B] (k : Type u) [Field k] [Algebra A k] {ι : Type v} [Fintype ι] (s : ι → B)
     (hs : Submodule.span A (Set.range s) = ⊤) :
     Module.finrank k (k ⊗[A] B) ≤ Fintype.card ι := by
@@ -201,37 +201,37 @@ public theorem finrank_tensorProduct_le_of_span_eq_top {A B : Type u} [CommRing 
 /-- **Stacks Project, Tag 03JA**, the affine case. If `B` is spanned as an `A`-module by a finite
 family, then the cardinality of that family bounds the degrees of the fibres of the induced
 morphism of spectra. -/
-public theorem boundsFiberDegrees_specMap_of_span_eq_top {A B : Type u} [CommRing A] [CommRing B]
+public theorem _root_.Stacks.AlgebraicGeometry.boundsFiberDegrees_specMap_of_span_eq_top {A B : Type u} [CommRing A] [CommRing B]
     [Algebra A B] {ι : Type v} [Fintype ι] (s : ι → B)
     (hs : Submodule.span A (Set.range s) = ⊤) :
-    BoundsFiberDegrees (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    Stacks.AlgebraicGeometry.BoundsFiberDegrees (Spec.map (CommRingCat.ofHom (algebraMap A B)))
       (Fintype.card ι : ℤ) := by
   have : Module.Finite A B :=
     Module.finite_def.mpr (Submodule.fg_def.mpr ⟨Set.range s, Set.finite_range s, hs⟩)
   intro y
   let p : PrimeSpectrum A := y
   refine ⟨Module.finrank p.asIdeal.ResidueField (p.asIdeal.Fiber B), ?_,
-    isFiniteLocallyFreeOfRank_fiberToSpecResidueField_specMap p⟩
-  exact_mod_cast finrank_tensorProduct_le_of_span_eq_top (A := A) (B := B)
+    Stacks.AlgebraicGeometry.isFiniteLocallyFreeOfRank_fiberToSpecResidueField_specMap p⟩
+  exact_mod_cast Stacks.AlgebraicGeometry.finrank_tensorProduct_le_of_span_eq_top (A := A) (B := B)
     p.asIdeal.ResidueField s hs
 
 /-- **Stacks Project, Tag 03JA**, the affine case, with the generators indexed as in the source.
 If `B` is generated as an `A`-module by `x₁, …, xₙ`, then `n` bounds the degrees of the fibres of
 the induced morphism of spectra. -/
-public theorem boundsFiberDegrees_specMap_of_span_range_eq_top {A B : Type u} [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.boundsFiberDegrees_specMap_of_span_range_eq_top {A B : Type u} [CommRing A]
     [CommRing B] [Algebra A B] {n : ℕ} (s : Fin n → B)
     (hs : Submodule.span A (Set.range s) = ⊤) :
-    BoundsFiberDegrees (Spec.map (CommRingCat.ofHom (algebraMap A B))) (n : ℤ) :=
-  Fintype.card_fin n ▸ boundsFiberDegrees_specMap_of_span_eq_top s hs
+    Stacks.AlgebraicGeometry.BoundsFiberDegrees (Spec.map (CommRingCat.ofHom (algebraMap A B))) (n : ℤ) :=
+  Fintype.card_fin n ▸ Stacks.AlgebraicGeometry.boundsFiberDegrees_specMap_of_span_eq_top s hs
 
 /-- **Stacks Project, Tag 03JA**, the affine case. A module-finite ring map induces a morphism of
 spectra with universally bounded fibres. -/
-public theorem hasUniversallyBoundedFibers_specMap_of_finite {A B : Type u} [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.hasUniversallyBoundedFibers_specMap_of_finite {A B : Type u} [CommRing A]
     [CommRing B] [Algebra A B] [Module.Finite A B] :
-    HasUniversallyBoundedFibers (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+    Stacks.AlgebraicGeometry.HasUniversallyBoundedFibers (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
   obtain ⟨t, ht⟩ := Module.finite_def.mp (inferInstance : Module.Finite A B)
   exact ⟨(Fintype.card {x // x ∈ t} : ℤ),
-    boundsFiberDegrees_specMap_of_span_eq_top (ι := {x // x ∈ t}) Subtype.val
+    Stacks.AlgebraicGeometry.boundsFiberDegrees_specMap_of_span_eq_top (ι := {x // x ∈ t}) Subtype.val
       (by rw [Subtype.range_coe]; exact ht)⟩
 
 end AlgebraicGeometry

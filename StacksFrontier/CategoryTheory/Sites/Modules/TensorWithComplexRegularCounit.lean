@@ -19,7 +19,8 @@ the counit is the cocycle of this isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedModule
 open CochainComplex.HomComplex
 
@@ -190,3 +191,4 @@ public theorem isIso_tensorWithComplexDG_adjunction_counit_app
   exact Iso.isIso_hom _
 
 end AlgebraicGeometry.RingedSite
+end Stacks

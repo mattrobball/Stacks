@@ -43,20 +43,22 @@ and not the essential surjectivity of base change.
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity of the induced homomorphism -/
 
 /-- **An element of `π₁` acting trivially on every Galois cover is trivial.** A point of the
 geometric fibre of an arbitrary finite étale cover `V` is the image of a point of the fibre of a
 Galois cover under a morphism to `V`, and naturality transports the triviality. -/
-theorem eq_one_of_app_isGalois_eq_id {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+theorem eq_one_of_app_isGalois_eq_id {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
     (γ : EtaleFundamentalGroup X x)
     (hA : ∀ A : FiniteEtaleOver X, CategoryTheory.PreGaloisCategory.IsGalois A →
       γ.asIso.hom.app A = 𝟙 _) :
@@ -85,7 +87,7 @@ change functor, followed by conjugation by the fibre projections. An element in 
 restricts to the identity on every cover in the essential image of base change, hence — by
 naturality against the given isomorphism — on every Galois cover, hence is trivial by
 `AlgebraicGeometry.eq_one_of_app_isGalois_eq_id`. -/
-theorem injective_etaleFundamentalGroupMap_of_essImage_isGalois {X Y : Scheme.{u}}
+theorem injective_etaleFundamentalGroupMap_of_essImage_isGalois {X Y : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X)
     (hgal : ∀ A : FiniteEtaleOver X, CategoryTheory.PreGaloisCategory.IsGalois A →
       ∃ B : FiniteEtaleOver Y, Nonempty ((finiteEtaleBaseChange f).obj B ≅ A)) :
@@ -115,9 +117,9 @@ theorem injective_etaleFundamentalGroupMap_of_essImage_isGalois {X Y : Scheme.{u
 a base change.** The hypothesis of
 `AlgebraicGeometry.injective_of_essSurj_of_specializationMapEquation` weakened to the Galois
 covers. -/
-theorem injective_of_essImage_isGalois_of_specializationMapEquation {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] [GeometricallyConnected f] {s' s : GeometricPoint S}
-    {T : Scheme.{u}} (g : T ⟶ S) [ConnectedSpace ↥(pullback f g)]
+theorem injective_of_essImage_isGalois_of_specializationMapEquation {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] {s' s : GeometricPoint S}
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [ConnectedSpace ↥(Limits.pullback f g)]
     (p' : s'.source ⟶ T) (hp' : p' ≫ g = s'.hom)
     (p : s.source ⟶ T) (hp : p ≫ g = s.hom)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -126,7 +128,7 @@ theorem injective_of_essImage_isGalois_of_specializationMapEquation {X S : Schem
       EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
     (hgal : ∀ A : FiniteEtaleOver (fiberOverGeometricPoint f s'),
       CategoryTheory.PreGaloisCategory.IsGalois A →
-      ∃ B : FiniteEtaleOver (pullback f g),
+      ∃ B : FiniteEtaleOver (Limits.pullback f g),
         Nonempty ((finiteEtaleBaseChange
           (fiberOverGeometricPointMap f s' g p' hp')).obj B ≅ A))
     (t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' g p' hp')) ≅
@@ -148,13 +150,13 @@ hypothesis weakened: only the finite étale covers of the geometric generic fibr
 objects need to be base changes of covers of `X_A`.
 
 This is the shape the extension theorems for Galois covers of a generic fibre can discharge. -/
-theorem injective_specializationMap_of_essImage_isGalois {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem injective_specializationMap_of_essImage_isGalois {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -163,11 +165,11 @@ theorem injective_specializationMap_of_essImage_isGalois {X S : Scheme.{u}} (f :
     (hgal : ∀ B : FiniteEtaleOver (fiberOverGeometricPoint f s'),
       CategoryTheory.PreGaloisCategory.IsGalois B →
       ∃ C : FiniteEtaleOver
-          (pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)),
+          (Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)),
         Nonempty ((finiteEtaleBaseChange
           (fiberOverGeometricPointMap f s' _ p' hp')).obj C ≅ B)) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -176,7 +178,7 @@ theorem injective_specializationMap_of_essImage_isGalois {X S : Scheme.{u}} (f :
             (etaleFundamentalGroupMap (fiberOverGeometricPointMap f s' _ p' hp') x' γ)) →
         Function.Injective sp := by
   let : ConnectedSpace
-      ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+      ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
     connectedSpace_pullback_spec_of_isProper f A _
   exact fun t hform ↦ injective_of_essImage_isGalois_of_specializationMapEquation f _ p' hp' p hp
     x' x sp hgal t hform
@@ -199,8 +201,8 @@ This is the shape in which [Stacks, Tag 0C0Q] needs its remaining input: over a 
 discrete valuation ring with algebraically closed residue field of characteristic zero, every
 Galois finite étale cover of the geometric generic fibre `Y_{η̄}` is the base change of a finite
 étale cover of `Y`. -/
-theorem injective_isSpecializationMap_of_essImage_isGalois {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem injective_isSpecializationMap_of_essImage_isGalois {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
@@ -248,7 +250,7 @@ the residue characteristic of the ring it produces to be zero and hands that equ
 
 **No `@[stacks 0C0Q]` attribute is attached**: `Hgal` is an input, not a theorem. -/
 theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_essImage_isGalois
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -258,11 +260,11 @@ theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_essImage_isGalo
     (hchar : ringChar (S.residueField (s.hom default)) = 0)
     (Hgal : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
         [StrictlyHenselianLocalRing R] [IsAlgClosed (ResidueField R)]
-        (Y : Scheme.{u}) (h : Y ⟶ Spec (.of R)) [IsProper h] [Smooth h]
-        [GeometricallyConnected h] (η : GeometricPoint (Spec (.of R)))
+        (Y : AlgebraicGeometry.Scheme.{u}) (h : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h]
+        [AlgebraicGeometry.GeometricallyConnected h] (η : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
         (A : FiniteEtaleOver (fiberOverGeometricPoint h η)),
-        ringChar ((Spec (.of R)).residueField (closedPoint R)) = 0 →
-          η.hom default = genericPoint (Spec (.of R)) →
+        ringChar ((AlgebraicGeometry.Spec (.of R)).residueField (closedPoint R)) = 0 →
+          η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) →
             CategoryTheory.PreGaloisCategory.IsGalois A →
               ∃ B : FiniteEtaleOver Y,
                 Nonempty ((finiteEtaleBaseChange (pullback.fst h η.hom)).obj B ≅ A)) :
@@ -276,3 +278,4 @@ theorem bijective_isSpecializationMap_of_ringChar_zero_of_forall_essImage_isGalo
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -144,17 +144,19 @@ type.
 * [Stacks Project, Tag 05ZI](https://stacks.math.columbia.edu/tag/05ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -179,7 +181,7 @@ induces a homeomorphism on the spaces of points. -/
 @[stacks 05Z5]
 abbrev UniversalHomeomorphism (f : F ⟶ G) : Prop :=
   ∀ (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS Z →
-    ∀ g : Z ⟶ G, IsHomeomorph (pointsMap B S hS (pullback g f) (pullback.fst g f))
+    ∀ g : Z ⟶ G, IsHomeomorph (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f))
 
 end Defs
 
@@ -270,12 +272,12 @@ theorem universalHomeomorphism_comp (hY : IsAlgebraicSpace B S hS Y)
     (hf : UniversalHomeomorphism B S hS f) (hg : UniversalHomeomorphism B S hS g) :
     UniversalHomeomorphism B S hS (f ≫ g) := by
   intro W hW k
-  have hP : IsAlgebraicSpace B S hS (pullback k g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback k g) :=
     isAlgebraicSpace_pullback B S hS k g hW hY hZ
   exact isHomeomorph_pointsMap_of_comp_isIso B S hS (pullbackLeftPullbackSndIso k g f).inv
     (pullbackLeftPullbackSndIso_inv_fst k g f)
     (isHomeomorph_pointsMap_comp B S hS (hg W hW k)
-      (hf (pullback k g) hP (pullback.snd k g)))
+      (hf (Limits.pullback k g) hP (pullback.snd k g)))
 
 end Comp
 
@@ -295,7 +297,7 @@ theorem universalHomeomorphism_of_isPullback (hC : IsAlgebraicSpace B S hS C)
     (hZ : IsAlgebraicSpace B S hS Z) (hT : IsAlgebraicSpace B S hS T) (f : C ⟶ T) (g : Z ⟶ T)
     (hf : UniversalHomeomorphism B S hS f) {a : A ⟶ Z} {b : A ⟶ C}
     (hpb : IsPullback a b g f) : UniversalHomeomorphism B S hS a := by
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f hZ hC hT
   have hc := universalHomeomorphism_comp B S hS hP hZ hpb.isoPullback.hom (pullback.fst g f)
     (universalHomeomorphism_of_isIso B S hS hpb.isoPullback.hom)
@@ -331,7 +333,7 @@ private theorem isLocallySurjective_of_isPullback
 the first projections and fits in a cartesian square over `f`. -/
 private theorem exists_lift_pullback_comp {X Y T W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (k : W ⟶ T) (f : X ⟶ Y) (q : Y ⟶ T) :
-    ∃ r : pullback k (f ≫ q) ⟶ pullback k q, r ≫ pullback.fst k q = pullback.fst k (f ≫ q) ∧
+    ∃ r : Limits.pullback k (f ≫ q) ⟶ Limits.pullback k q, r ≫ pullback.fst k q = pullback.fst k (f ≫ q) ∧
       IsPullback r (pullback.snd k (f ≫ q)) (pullback.snd k q) f := by
   have hcomm : pullback.fst k (f ≫ q) ≫ k = (pullback.snd k (f ≫ q) ≫ f) ≫ q := by
     rw [Category.assoc]
@@ -363,7 +365,7 @@ theorem universallyClosed_of_isLocallySurjective_comp (f : X ⟶ Y) (q : Y ⟶ T
       (isLocallySurjective_of_isPullback B S hS _ hsquare.flip hf)
   refine IsClosedMap.of_comp_surjective hsurj (continuous_pointsMap B S hS r) ?_
   have hgoal : IsClosedMap
-      (pointsMap B S hS (pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
+      (pointsMap B S hS (Limits.pullback k (f ≫ q)) (r ≫ pullback.fst k q)) := by
     rw [hrfst]
     exact hfq W hW k
   rwa [pointsMap_comp] at hgoal
@@ -497,53 +499,53 @@ end
 space with the spectrum of its coordinate ring, the morphism of spectra induced by the ring
 map `X ↦ X ^ 2`. -/
 private theorem affineLineSquare_left_eq_specMap :
-    (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).hom ≫
-        Spec.map (CommRingCat.ofHom (squarePolynomialMap k)) ≫
-          (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv =
+    (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k)) ≫
+          (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv =
       (affineLineSquare k).left := by
   let R : CommRingCat.{u} := .of (MvPolynomial PUnit.{u + 1} k)
-  let e := AffineSpace.SpecIso PUnit.{u + 1} (.of k)
+  let e := AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)
   let φ : R ⟶ R := CommRingCat.ofHom (squarePolynomialMap k)
-  change e.hom ≫ Spec.map φ ≫ e.inv = (affineLineSquare k).left
-  refine AffineSpace.hom_ext ?_ ?_
+  change e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e.inv = (affineLineSquare k).left
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_
   · dsimp only [e]
-    simp only [Category.assoc, AffineSpace.SpecIso_inv_over]
+    simp only [Category.assoc, AlgebraicGeometry.AffineSpace.SpecIso_inv_over]
     have hC : CommRingCat.ofHom (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k) =
         CommRingCat.ofHom (MvPolynomial.C : k →+* MvPolynomial PUnit.{u + 1} k) ≫ φ := by
       ext r
       simp [φ, squarePolynomialMap]
     calc
-      e.hom ≫ Spec.map φ ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C) =
-          e.hom ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C ≫ φ) := by
-            rw [← Spec.map_comp]
-      _ = e.hom ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C) := by rw [← hC]
-      _ = AffineSpace PUnit.{u + 1} (Spec (.of k)) ↘ Spec (.of k) := by
-            rw [← AffineSpace.SpecIso_inv_over, ← Category.assoc]
+      e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) =
+          e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C ≫ φ) := by
+            rw [← AlgebraicGeometry.Spec.map_comp]
+      _ = e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom MvPolynomial.C) := by rw [← hC]
+      _ = AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k) := by
+            rw [← AlgebraicGeometry.AffineSpace.SpecIso_inv_over, ← Category.assoc]
             simp
       _ = (affineLineSquare k).left ≫
-          (AffineSpace PUnit.{u + 1} (Spec (.of k)) ↘ Spec (.of k)) := by
+          (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) := by
             simp [affineLineSquare]
   · intro i
     obtain rfl : i = PUnit.unit := Subsingleton.elim _ _
-    change e.hom.appTop ((Spec.map φ).appTop
-      (e.inv.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit))) =
-      (affineLineSquare k).left.appTop (AffineSpace.coord (Spec (.of k)) PUnit.unit)
+    change e.hom.appTop ((AlgebraicGeometry.Spec.map φ).appTop
+      (e.inv.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))) =
+      (affineLineSquare k).left.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)
     dsimp only [e]
-    rw [AffineSpace.SpecIso_inv_appTop_coord]
+    rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
     have hnat := congrArg (fun g => g.hom (.X PUnit.unit))
-      (Scheme.ΓSpecIso_inv_naturality φ)
-    have hnat' : (Spec.map φ).appTop.hom
-        ((Scheme.ΓSpecIso R).inv (.X PUnit.unit)) =
-          (Scheme.ΓSpecIso R).inv (φ.hom (.X PUnit.unit)) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ)
+    have hnat' : (AlgebraicGeometry.Spec.map φ).appTop.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv (.X PUnit.unit)) =
+          (AlgebraicGeometry.Scheme.ΓSpecIso R).inv (φ.hom (.X PUnit.unit)) := by
       simpa only [CommRingCat.hom_comp, RingHom.comp_apply] using hnat.symm
-    rw [hnat', AffineSpace.SpecIso_hom_appTop]
+    rw [hnat', AlgebraicGeometry.AffineSpace.SpecIso_hom_appTop]
     simp [R, φ, squarePolynomialMap]
 
 /-- The morphism of spectra induced by `X ↦ X ^ 2` is an integral morphism of schemes. -/
 private instance isIntegralHom_specMap_squarePolynomialMap :
     _root_.AlgebraicGeometry.IsIntegralHom
-      (Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) :=
-  IsIntegralHom.SpecMap_iff.mpr (squarePolynomialMap_isIntegral k)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) :=
+  AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (squarePolynomialMap_isIntegral k)
 
 /-- Squaring of the coordinate is an integral morphism of schemes: on the affine model it is
 the ring map `X ↦ X ^ 2`, which is integral. -/
@@ -565,17 +567,17 @@ is surjective: being integral it is a closed map, and being induced by an inject
 it has dense image, so its image is closed and dense. -/
 private theorem surjective_specMap_squarePolynomialMap :
     _root_.AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) := by
-  have hcl : IsClosedMap (Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) :=
-    Scheme.Hom.isClosedMap _
-  have hdense : DenseRange (Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) := by
+  have hcl : IsClosedMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) :=
+    AlgebraicGeometry.Scheme.Hom.isClosedMap _
+  have hdense : DenseRange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k))) := by
     change DenseRange (PrimeSpectrum.comap (squarePolynomialMap k))
     rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical,
       (RingHom.injective_iff_ker_eq_bot (squarePolynomialMap k)).mp
         (squarePolynomialMap_injective k)]
     exact bot_le
   have hclosed : IsClosed
-      (Set.range (Spec.map (CommRingCat.ofHom (squarePolynomialMap k)))) := by
+      (Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squarePolynomialMap k)))) := by
     simpa [Set.image_univ] using hcl _ isClosed_univ
   exact ⟨by rw [← Set.range_eq_univ, ← hclosed.closure_eq]; exact hdense.closure_range⟩
 
@@ -589,7 +591,7 @@ private instance surjective_affineLineSquare :
 /-- The restricted functor of points of the affine line over `k` is the presheaf represented by
 its chart in the site: the functor presenting the site is fully faithful, and the chart has the
 affine line as its underlying scheme over `k`. -/
-private noncomputable def affineLinePointsIso (hk : B.Contains (Spec (.of k))) :
+private noncomputable def affineLinePointsIso (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
     Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k) ≅
       yoneda.obj (affineLineChart k B hk) :=
   pointsYonedaIso (Over.post (X := B.obj hk) B.inclusion) (affineLineChart k B hk)
@@ -597,20 +599,20 @@ private noncomputable def affineLinePointsIso (hk : B.Contains (Spec (.of k))) :
 /-- The restricted functor of points of the affine line over `k` is an algebraic space over
 `k`, being the presheaf represented by the chart
 `AlgebraicGeometry.AffineLineInvolution.affineLineChart`. -/
-theorem isAlgebraicSpace_points_affineLine (hk : B.Contains (Spec (.of k))) :
-    IsAlgebraicSpace B (Spec (.of k)) hk
+theorem isAlgebraicSpace_points_affineLine (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk
       (Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)) :=
-  AlgebraicGeometry.isAlgebraicSpace_of_iso B (Spec (.of k)) hk (affineLinePointsIso B k hk)
-    (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (affineLineChart k B hk))
+  AlgebraicGeometry.isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (.of k)) hk (affineLinePointsIso B k hk)
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk))
 
 /-- Squaring of the coordinate, as an endomorphism of the chart of the affine line in the
 site. -/
-private noncomputable def affineLineChartSquare (hk : B.Contains (Spec (.of k))) :
+private noncomputable def affineLineChartSquare (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
     affineLineChart k B hk ⟶ affineLineChart k B hk :=
   Over.homMk (ObjectProperty.homMk (affineLineSquare k).left)
     (by apply ObjectProperty.hom_ext; exact (affineLineSquare k).w)
 
-private theorem post_map_affineLineChartSquare (hk : B.Contains (Spec (.of k))) :
+private theorem post_map_affineLineChartSquare (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
     (Over.post (X := B.obj hk) B.inclusion).map (affineLineChartSquare B k hk) =
       affineLineSquare k := by
   apply Over.OverMorphism.ext
@@ -624,9 +626,9 @@ is the morphism of represented presheaves induced by squaring of the coordinate.
 Only the defining property
 `AlgebraicGeometry.AffineLineInvolution.toQuotientSheaf_comp_squaringMap` of the descended
 morphism is used. -/
-private theorem toQuotientSheaf_comp_squaringMap_eq_conj (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] :
-    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+private theorem toQuotientSheaf_comp_squaringMap_eq_conj (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] :
+    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
         squaringMap k B hk =
       (affineLinePointsIso B k hk).hom ≫
@@ -642,19 +644,19 @@ private theorem toQuotientSheaf_comp_squaringMap_eq_conj (hk : B.Contains (Spec 
 /-- A property `P` of morphisms of schemes, stable under base change, holds for the composite of
 the projection onto the involution quotient with the descended squaring map, after every
 represented base change, as soon as it holds for squaring of the coordinate on the chart. -/
-private theorem presheaf_toQuotientSheaf_comp_squaringMap {P : MorphismProperty Scheme.{u}}
-    (hP : P.IsStableUnderBaseChange) (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
-    (hsq : P ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (affineLineChartSquare B k hk))) :
-    (P.inverseImage (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+private theorem presheaf_toQuotientSheaf_comp_squaringMap {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : P.IsStableUnderBaseChange) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
+    (hsq : P ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (affineLineChartSquare B k hk))) :
+    (P.inverseImage (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
         squaringMap k B hk) := by
   have := hP.respectsIso
   rw [toQuotientSheaf_comp_squaringMap_eq_conj B k hk]
   exact MorphismProperty.RespectsIso.precomp _ (affineLinePointsIso B k hk).hom _
     (MorphismProperty.RespectsIso.postcomp _ (affineLinePointsIso B k hk).inv _
-      ((presheaf_yoneda_map_iff B (Spec (.of k)) hk hP (affineLineChartSquare B k hk)).mpr hsq))
+      ((presheaf_yoneda_map_iff B (AlgebraicGeometry.Spec (.of k)) hk hP (affineLineChartSquare B k hk)).mpr hsq))
 
 /-- **Stacks 05Z6.** The composite of the projection onto the quotient of the affine line by
 the punctured involution relation with the descended squaring map of Stacks 05VS is
@@ -668,32 +670,32 @@ universally closed after every represented base change, and Stacks 03XD turns th
 universal closedness in the sense of Stacks 03HI. No assumption on the characteristic is
 needed. -/
 @[stacks 05Z6 "closed_squaring"]
-theorem universallyClosed_toQuotientSheaf_comp_squaringMap (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] :
-    UniversallyClosed B (Spec (.of k)) hk
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+theorem universallyClosed_toQuotientSheaf_comp_squaringMap (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] :
+    UniversallyClosed B (AlgebraicGeometry.Spec (.of k)) hk
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
         squaringMap k B hk) := by
   have hA := isAlgebraicSpace_points_affineLine B k hk
   have hsq : AlgebraicGeometry.UniversallyClosed
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (affineLineChartSquare B k hk)) := by
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (affineLineChartSquare B k hk)) := by
     change AlgebraicGeometry.UniversallyClosed (affineLineSquare k).left
     infer_instance
   have hprop := presheaf_toQuotientSheaf_comp_squaringMap B k
     AlgebraicGeometry.universallyClosed_isStableUnderBaseChange hk hsq
-  exact (presheaf_universallyClosed_iff B (Spec (.of k)) hk hA hA hprop.rep).mp hprop
+  exact (presheaf_universallyClosed_iff B (AlgebraicGeometry.Spec (.of k)) hk hA hA hprop.rep).mp hprop
 
 /-- The composite of the projection onto the involution quotient with the descended squaring
 map is surjective after every represented base change: it is the morphism of represented
 presheaves induced by squaring of the coordinate, which is a surjective morphism of
 schemes. -/
 private theorem presheafSurjective_toQuotientSheaf_comp_squaringMap
-    (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] :
     (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) ≫
         squaringMap k B hk) := by
   refine presheaf_toQuotientSheaf_comp_squaringMap B k inferInstance hk ?_
@@ -707,28 +709,28 @@ represented base change, and that property is stable under base change, so the b
 the composite along any morphism of presheaves is surjective on points by Stacks 03MD. The
 base change of the composite factors through the base change of the squaring map, so the
 latter is surjective too. -/
-theorem isSurjective_pullback_fst_squaringMap (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
-    (Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+theorem isSurjective_pullback_fst_squaringMap (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
     (g : Z ⟶ Stacks.Groupoids.points (Over.post (X := B.obj hk) B.inclusion) (affineLine k)) :
-    IsSurjective B (Spec (.of k)) hk (pullback.fst g (squaringMap k B hk)) := by
+    IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk (pullback.fst g (squaringMap k B hk)) := by
   set P := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (Spec (.of k)) hk) with hP
-  set q := Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk) with hP
+  set q := Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
     (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k) with hq
   let := MorphismProperty.relative_isStableUnderBaseChange P (F := yoneda)
   have hbc : P.presheaf (pullback.fst g (q ≫ squaringMap k B hk)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback g (q ≫ squaringMap k B hk)).flip
       (presheafSurjective_toQuotientSheaf_comp_squaringMap B k hk)
-  have hs : IsSurjective B (Spec (.of k)) hk
+  have hs : IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk
       (pullback.fst g (q ≫ squaringMap k B hk)) :=
-    isSurjective_of_presheafSurjective B (Spec (.of k)) hk _ hbc
-  obtain ⟨r, hrfst, -⟩ := exists_lift_pullback_comp B (Spec (.of k)) hk g q (squaringMap k B hk)
+    isSurjective_of_presheafSurjective B (AlgebraicGeometry.Spec (.of k)) hk _ hbc
+  obtain ⟨r, hrfst, -⟩ := exists_lift_pullback_comp B (AlgebraicGeometry.Spec (.of k)) hk g q (squaringMap k B hk)
   have key : Function.Surjective
-      (pointsMap B (Spec (.of k)) hk _ (pullback.fst g (squaringMap k B hk)) ∘
-        pointsMap B (Spec (.of k)) hk _ r) := by
+      (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (pullback.fst g (squaringMap k B hk)) ∘
+        pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ r) := by
     rw [← pointsMap_comp, hrfst]
     exact hs
   exact Function.Surjective.of_comp key
@@ -741,13 +743,13 @@ projection is locally surjective for the fppf topology by
 `AlgebraicGeometry.Space.universallyClosed_of_isLocallySurjective_comp` applies. No assumption
 on the characteristic is needed, and neither is the algebraic-space property of the
 quotient. -/
-theorem universallyClosed_squaringMap (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] :
-    UniversallyClosed B (Spec (.of k)) hk (squaringMap k B hk) :=
-  universallyClosed_of_isLocallySurjective_comp B (Spec (.of k)) hk _ _
+theorem universallyClosed_squaringMap (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] :
+    UniversallyClosed B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) :=
+  universallyClosed_of_isLocallySurjective_comp B (AlgebraicGeometry.Spec (.of k)) hk _ _
     (universallyClosed_toQuotientSheaf_comp_squaringMap B k hk)
     (Stacks.Groupoids.isLocallySurjective_toQuotientSheaf
-      (BigFppfOver.topology B (Spec (.of k)) hk)
+      (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (Over.post (X := B.obj hk) B.inclusion) (involutionRelation k))
 
 /-- **Stacks 05ZI, the last sentence: there is a universal homeomorphism `X ⟶ 𝐀¹_k`, exhibited
@@ -770,10 +772,10 @@ same as the quotient Y/G of the remark's alternative construction, that Y ⟶ X 
 connected finite étale covering, and that 𝐀¹_k has no nontrivial connected finite étale \
 coverings"]
 theorem universalHomeomorphism_squaringMap (hchar : (2 : k) ≠ 0)
-    (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)] :
-    UniversalHomeomorphism B (Spec (.of k)) hk (squaringMap k B hk) :=
-  universalHomeomorphism_of_universallyClosed_of_universallyInjective B (Spec (.of k)) hk _
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)] :
+    UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) :=
+  universalHomeomorphism_of_universallyClosed_of_universallyInjective B (AlgebraicGeometry.Spec (.of k)) hk _
     (universallyClosed_squaringMap B k hk)
     (universallyInjective_squaringMap k hchar B hk)
     (isSurjective_pullback_fst_squaringMap B k hk)
@@ -783,3 +785,4 @@ end Squaring
 end AlgebraicGeometry.Space
 
 end
+end Stacks

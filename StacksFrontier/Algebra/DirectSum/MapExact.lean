@@ -29,11 +29,13 @@ extended by zero.
 Nothing here is specific to a grading: the index type is arbitrary with decidable equality.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 variable {ι : Type u} [DecidableEq ι] {β₁ β₂ β₃ : ι → Type v}
   [∀ i, AddCommGroup (β₁ i)] [∀ i, AddCommGroup (β₂ i)] [∀ i, AddCommGroup (β₃ i)]
@@ -41,24 +43,25 @@ variable {ι : Type u} [DecidableEq ι] {β₁ β₂ β₃ : ι → Type v}
 omit [DecidableEq ι] in
 /-- **A direct sum of exact pairs is an exact pair.** -/
 theorem exact_map (a : ∀ i, β₁ i →+ β₂ i) (b : ∀ i, β₂ i →+ β₃ i)
-    (h : ∀ i, Function.Exact (a i) (b i)) : Function.Exact (map a) (map b) := by
+    (h : ∀ i, Function.Exact (a i) (b i)) : Function.Exact (DirectSum.map a) (DirectSum.map b) := by
   classical
   choose! u hu using fun (i : ι) (y : β₂ i) (hy : b i y = 0) => (h i y).1 hy
   refine fun w => ⟨fun hw => ?_, ?_⟩
   · have hker : ∀ i, b i (w i) = 0 := fun i => by
-      rw [← map_apply b i w, hw, DFinsupp.zero_apply]
+      rw [← DirectSum.map_apply b i w, hw, DFinsupp.zero_apply]
     refine ⟨DFinsupp.mapRange (fun i y => if y = 0 then 0 else u i y)
       (fun i => ite_eq_left rfl) w, DFinsupp.ext fun i => ?_⟩
-    rw [map_apply, DFinsupp.mapRange_apply]
+    rw [DirectSum.map_apply, DFinsupp.mapRange_apply]
     by_cases hi : w i = 0
     · rw [ite_eq_left hi, map_zero, hi]
     · rw [ite_eq_right hi]
       exact hu i (w i) (hker i)
   · rintro ⟨z, rfl⟩
     refine DFinsupp.ext fun i => ?_
-    rw [map_apply, map_apply, DFinsupp.zero_apply]
+    rw [DirectSum.map_apply, DirectSum.map_apply, DFinsupp.zero_apply]
     exact (h i).apply_apply_eq_zero (z i)
 
 end DirectSum
 
 end
+end Stacks

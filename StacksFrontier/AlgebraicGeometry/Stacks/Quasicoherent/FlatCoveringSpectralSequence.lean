@@ -50,11 +50,13 @@ stated here.
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v w m
 
@@ -66,9 +68,9 @@ variable {C D : Type v} [Category.{w} C] [Category.{w} D]
 functor is the restriction of the abelian sheaf underlying it: both are the precomposition of
 its presheaf of sections with the functor. -/
 theorem toSheaf_obj_restrictAlongContinuous (M : SheafOfModules.{m} R) :
-    (toSheaf ((F.sheafPushforwardContinuous RingCat.{u} J K).obj R)).obj
+    (_root_.SheafOfModules.toSheaf ((F.sheafPushforwardContinuous RingCat.{u} J K).obj R)).obj
         ((restrictAlongContinuous (J := J) F R).obj M) =
-      (F.sheafPushforwardContinuous AddCommGrpCat.{m} J K).obj ((toSheaf R).obj M) :=
+      (F.sheafPushforwardContinuous AddCommGrpCat.{m} J K).obj ((_root_.SheafOfModules.toSheaf R).obj M) :=
   rfl
 
 end SheafOfModules
@@ -89,11 +91,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     AddCommGrpCat.{max (u + 1) a})]
   [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a}]
   [∀ n : ℕ, HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) n ⋙ 𝒳.val.val.p) SiteKind.fppf)
     AddCommGrpCat.{max (u + 1) a})]
 
 /-- The abelian sheaf on the fppf site of `𝒳` underlying a sheaf of `𝒪_𝒳`-modules. -/
@@ -124,7 +126,7 @@ theorem exists_fppfSpectralSequenceData_module
     (F : SheafOfModules.{max (u + 1) a} (FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids SiteKind.fppf)) :
     Nonempty (Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
       (fppfAbelianSheaf B S hS F)) :=
   exists_fppfSpectralSequenceData.{u, w, a, b} B S hS f hrep hsurj hflat hlfp
     (fppfAbelianSheaf B S hS F)
@@ -137,17 +139,17 @@ def pageOneIsoModule
     (F : SheafOfModules.{max (u + 1) a} (FibredSite.ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids SiteKind.fppf))
     (data : Stacks.RelativeCech.SpectralSequenceData B S hS 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) SiteKind.fppf
       (fppfAbelianSheaf B S hS F)) (i j : ℕ) :
     letI := data.continuous i
     (data.sequence.page 1).X ((i : ℤ), (j : ℤ)) ≅
       (Sheaf.functorH (BigFppfOver.associatedTopology B S hS
         (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf) j).obj
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i ⋙ 𝒳.val.val.p) SiteKind.fppf) j).obj
         ((SheafOfModules.toSheaf _).obj
           ((SheafOfModules.restrictAlongContinuous
             (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-              (CatFiberedInGroupoids.homFunctor f.hom) i)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) i)
             (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
               𝒳.val.isFiberedInGroupoids SiteKind.fppf)).obj F)) :=
   data.pageOneIso i j
@@ -155,3 +157,4 @@ def pageOneIsoModule
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

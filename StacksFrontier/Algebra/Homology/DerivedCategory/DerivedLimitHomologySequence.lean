@@ -134,7 +134,7 @@ homology objects, the second map is the connecting morphism of the derived-limit
 the third is induced by its structural morphism `L ⟶ ∏ Kₙ`, both transported along the
 canonical product comparisons for the homology functor. -/
 public theorem exists_cohomologySequence_of_isDerivedLimit
-    (K : ℕᵒᵖ ⥤ DerivedCategory A) (L : DerivedCategory A) (hL : IsDerivedLimit K L) (p : ℤ) :
+    (K : ℕᵒᵖ ⥤ DerivedCategory A) (L : DerivedCategory A) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) (p : ℤ) :
     ∃ (a : L ⟶ ∏ᶜ fun n : ℕ => K.obj ⟨n⟩)
       (δ : (∏ᶜ fun n : ℕ => K.obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧),
       let T := Triangle.mk a (inverseSystemDifference K) δ

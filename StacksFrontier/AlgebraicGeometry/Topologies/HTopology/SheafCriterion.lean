@@ -152,13 +152,15 @@ outside that module.
 * [Stacks Project, Tag 0G1L](https://stacks.math.columbia.edu/tag/0G1L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a morphism `f : V ⟶ U` completed to a cartesian square by `p₁, p₂ : W ⟶ V`, so that
 `W = V ×_U V`, the sheaf condition for the one-element family `{f}` is equivalent to the
@@ -203,7 +205,7 @@ public theorem isSheafFor_singleton_iff_bijective_mapToEqualizer
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- **Condition (1) of Stacks 0EU5.** A presheaf on the big h category over `S` satisfies the
@@ -213,7 +215,7 @@ sections has a unique amalgamation. -/
 public def IsZariskiSheaf : Prop :=
   ∀ (X : BigHOver B S hS) (E : PreZeroHypercover.{u + 1} X),
     (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X) →
       Presieve.IsSheafFor F E.presieve₀
 
 /-- **Condition (2) of Stacks 0EU5.** A presheaf on the big h category over `S` satisfies the
@@ -225,8 +227,8 @@ source's requirement that the sections over the target map bijectively onto the 
 the two maps from the sections over the source to the sections over `V ×_U V`. -/
 public def IsProperFinitePresentationSheaf : Prop :=
   ∀ (X Y : BigHOver B S hS) (f : Y ⟶ X),
-    IsProper ((BigHOver.toScheme B S hS).map f) →
-    Surjective ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
     FinitePresentation ((BigHOver.toScheme B S hS).map f) →
     Presieve.IsSheafFor F (Presieve.singleton f)
 
@@ -234,9 +236,9 @@ public def IsProperFinitePresentationSheaf : Prop :=
 affine underlying scheme. -/
 public def IsAffineProperFinitePresentationSheaf : Prop :=
   ∀ (X Y : BigHOver B S hS) (f : Y ⟶ X),
-    IsAffine ((BigHOver.toScheme B S hS).obj X) →
-    IsProper ((BigHOver.toScheme B S hS).map f) →
-    Surjective ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) →
+    AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) →
     FinitePresentation ((BigHOver.toScheme B S hS).map f) →
     Presieve.IsSheafFor F (Presieve.singleton f)
 
@@ -269,7 +271,7 @@ public theorem sieve₀_mem_topology_of_isHCovering
   obtain ⟨⟨T', V⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨X.left, E'⟩ hW
   cases hT
   have hE'sieve : Sieve.generate E'.presieve₀ ∈ B.topology X.left := by
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
     exact B.precoverage.generate_mem_toGrothendieck ⟨V, rfl, hV⟩
   rw [BigHOver.topology, GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate]
   apply B.topology.superset_covering _ hE'sieve
@@ -307,7 +309,7 @@ public theorem isZariskiSheaf_of_isSheaf
     ⟨E.map (BigHOver.toScheme B S hS), hE⟩
   refine ⟨fun i ↦ ?_, IsPHCovering.of_openCover O⟩
   have := O.map_prop i
-  change LocallyOfFinitePresentation (O.f i)
+  change AlgebraicGeometry.LocallyOfFinitePresentation (O.f i)
   infer_instance
 
 /-- **Stacks 0EU5, a sheaf satisfies condition (2).** A sheaf on the big h site over `S`
@@ -342,8 +344,8 @@ public theorem bijective_mapToEqualizer_of_isSheaf
     (hF : Presheaf.IsSheaf (BigHOver.topology B S hS) F)
     {V U W : BigHOver B S hS} (f : V ⟶ U) (p₁ p₂ : W ⟶ V)
     (hW : IsPullback p₁ p₂ f f)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f)) :
     Function.Bijective (regularTopology.mapToEqualizer F f p₁ p₂ hW.w) :=
   (isSheafFor_singleton_iff_bijective_mapToEqualizer f p₁ p₂ hW).1
@@ -351,7 +353,7 @@ public theorem bijective_mapToEqualizer_of_isSheaf
 
 section AffineReduction
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Properness, surjectivity and finite presentation of a morphism of the big h category over
 `S` pass to its base change along an arbitrary morphism of the site.
@@ -361,20 +363,20 @@ underlying morphisms of schemes by the pullback comparison isomorphism, the incl
 site into schemes preserving fibre products. -/
 private theorem properSurjectiveFP_pullback_snd
     {X Y Z : BigHOver B S hS} (f : Y ⟶ X) (g : Z ⟶ X)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f)) :
-    IsProper ((BigHOver.toScheme B S hS).map (Limits.pullback.snd f g)) ∧
-      Surjective ((BigHOver.toScheme B S hS).map (Limits.pullback.snd f g)) ∧
+    AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map (Limits.pullback.snd f g)) ∧
+      AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map (Limits.pullback.snd f g)) ∧
       FinitePresentation ((BigHOver.toScheme B S hS).map (Limits.pullback.snd f g)) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   let : Limits.PreservesLimitsOfShape Limits.WalkingCospan (BigHOver.toScheme B S hS) :=
     inferInstance
-  let : IsProper ((BigHOver.toScheme B S hS).map f) := hproper
-  let : Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
-  let : LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
-  let : QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
-  let : QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
+  let : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f) := hproper
+  let : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f) := hsurj
+  let : AlgebraicGeometry.LocallyOfFinitePresentation ((BigHOver.toScheme B S hS).map f) := hfp.1
+  let : AlgebraicGeometry.QuasiCompact ((BigHOver.toScheme B S hS).map f) := hfp.2.1
+  let : AlgebraicGeometry.QuasiSeparated ((BigHOver.toScheme B S hS).map f) := hfp.2.2
   have hcompIso : IsIso (Limits.pullbackComparison (BigHOver.toScheme B S hS) f g) :=
     inferInstance
   let : IsIso (Limits.pullbackComparison (BigHOver.toScheme B S hS) f g) := hcompIso
@@ -404,7 +406,7 @@ is a Zariski covering family. -/
 private theorem preZeroHypercoverOfOpenCover_mem_zariskiPrecoverage {X : BigHOver B S hS}
     (U : ((BigHOver.toScheme B S hS).obj X).OpenCover.{u + 1}) :
     (((preZeroHypercoverOfOpenCover U).map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) := by
   simpa [preZeroHypercoverOfOpenCover, PreZeroHypercover.presieve₀, PreZeroHypercover.map]
     using U.mem₀
 
@@ -440,7 +442,7 @@ a Zariski covering family. -/
 public theorem openCoverFamily_mem_zariskiPrecoverage {X : BigHOver B S hS}
     (U : ((BigHOver.toScheme B S hS).obj X).OpenCover.{u + 1}) :
     (((openCoverFamily U).map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) := by
   exact preZeroHypercoverOfOpenCover_mem_zariskiPrecoverage U
 
 /-- A Zariski covering family of the big h category over `S` stays one after base change along
@@ -449,18 +451,18 @@ products. -/
 private theorem zariskiPrecoverage_pullback₂ {X Y : BigHOver B S hS}
     (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
     (g : Y ⟶ X) :
     ((E.pullback₂ g).map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y) := by
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   let : Limits.PreservesLimitsOfShape Limits.WalkingCospan (BigHOver.toScheme B S hS) :=
     inferInstance
   let Eb := E.map (BigHOver.toScheme B S hS)
   let Eb' := Eb.pullback₂ ((BigHOver.toScheme B S hS).map g)
-  have hmem : Eb'.presieve₀ ∈ Scheme.zariskiPrecoverage
+  have hmem : Eb'.presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage
       ((BigHOver.toScheme B S hS).obj Y) :=
-    Scheme.zariskiPrecoverage.mem_coverings_of_isPullback Eb.f (by simpa [Eb] using hE)
+    AlgebraicGeometry.Scheme.zariskiPrecoverage.mem_coverings_of_isPullback Eb.f (by simpa [Eb] using hE)
       ((BigHOver.toScheme B S hS).map g)
       (fun i => Limits.pullback.snd (Eb.f i) ((BigHOver.toScheme B S hS).map g))
       (fun i => Limits.pullback.fst (Eb.f i) ((BigHOver.toScheme B S hS).map g))
@@ -490,7 +492,7 @@ public theorem isSheafFor_pullback_of_zariskiCover {F : (BigHOver B S hS)ᵒᵖ 
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     {X Y : BigHOver B S hS} (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X))
     (g : Y ⟶ X) :
     Presieve.IsSheafFor F ((Sieve.generate E.presieve₀).pullback g).arrows := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
@@ -525,9 +527,9 @@ presentation along a morphism with affine source. -/
 private theorem affineProperFP_pullback_isSheafFor {F : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
     (hA : BigHOver.IsAffineProperFinitePresentationSheaf B S hS F)
     {X Y Z : BigHOver B S hS} (f : Y ⟶ X) (g : Z ⟶ X)
-    (hAffine : IsAffine ((BigHOver.toScheme B S hS).obj Z))
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (hAffine : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Z))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f)) :
     Presieve.IsSheafFor F (Presieve.singleton (Limits.pullback.snd f g)) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
@@ -542,14 +544,14 @@ private theorem properFP_pullback_isSeparated {F : (BigHOver B S hS)ᵒᵖ ⥤ T
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     (hA : BigHOver.IsAffineProperFinitePresentationSheaf B S hS F)
     {X Y Z : BigHOver B S hS} (f : Y ⟶ X) (g : Z ⟶ X)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map f))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map f))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map f))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map f))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map f)) :
     Presieve.IsSeparatedFor F (Presieve.singleton (Limits.pullback.snd f g)) := by
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   let p := Limits.pullback.snd f g
-  let U0 := (Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj Z)).openCover
-  let U : Scheme.OpenCover.{u + 1, u} ((BigHOver.toScheme B S hS).obj Z) :=
+  let U0 := (AlgebraicGeometry.Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj Z)).openCover
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u + 1, u} ((BigHOver.toScheme B S hS).obj Z) :=
     U0.reindex (Equiv.ulift.{u + 1, u})
   let E := preZeroHypercoverOfOpenCover U
   have hE := preZeroHypercoverOfOpenCover_isSheafFor hZ Z U
@@ -560,8 +562,8 @@ private theorem properFP_pullback_isSeparated {F : (BigHOver B S hS)ᵒᵖ ⥤ T
   rintro W q ⟨i⟩
   let q₁ := E.f i
   let pᵢ := Limits.pullback.snd p q₁
-  have hAffine : IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) :=
-    Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+  have hAffine : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) :=
+    AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
   obtain ⟨hp', hs', hq'⟩ := properSurjectiveFP_pullback_snd f g hproper hsurj hfp
   have hlocal := affineProperFP_pullback_isSheafFor hA p q₁ hAffine hp' hs' hq'
   have hlocalEq : F.map pᵢ.op (F.map q₁.op t₁) = F.map pᵢ.op (F.map q₁.op t₂) := by
@@ -592,8 +594,8 @@ public theorem isProperFinitePresentationSheaf_of_affine
   intro X Y f hproper hsurj hfp
   let := schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan B.cutoff
   let Xs := (BigHOver.toScheme B S hS).obj X
-  let U0 := (Scheme.affineOpenCover.{u} Xs).openCover
-  let U : Scheme.OpenCover.{u + 1, u} Xs := U0.reindex (Equiv.ulift.{u + 1, u})
+  let U0 := (AlgebraicGeometry.Scheme.affineOpenCover.{u} Xs).openCover
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u + 1, u} Xs := U0.reindex (Equiv.ulift.{u + 1, u})
   let E := preZeroHypercoverOfOpenCover U
   let E₁ := E.toPreOneHypercover
   have hstrong := isStronglySheafFor_preZeroHypercoverOfOpenCover hZ X U
@@ -606,8 +608,8 @@ public theorem isProperFinitePresentationSheaf_of_affine
   have hlocal (i : E₁.I₀) :
       Presieve.IsSheafFor F
         ((Sieve.generate (Presieve.singleton f)).pullback (E₁.f i)).arrows := by
-    have hAffine : IsAffine ((BigHOver.toScheme B S hS).obj (E₁.X i)) :=
-      Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+    have hAffine : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (E₁.X i)) :=
+      AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
     rw [← Sieve.pullbackArrows_comm, Presieve.pullback_singleton,
       ← Presieve.isSheafFor_iff_generate]
     exact affineProperFP_pullback_isSheafFor hA f (E₁.f i) hAffine hproper hsurj hfp
@@ -636,7 +638,7 @@ end AffineReduction
 
 section Sufficiency
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Under condition (2), the pushforward along a proper surjective morphism of finite
 presentation of a sieve all of whose base changes `F` is a sheaf for is again a presieve `F`
@@ -650,8 +652,8 @@ private theorem isSheafFor_pushforward_of_properFP {F : (BigHOver B S hS)ᵒᵖ 
     {U X : BigHOver B S hS} (g : U ⟶ X) (O : Sieve U)
     (hO : ∀ ⦃Y : BigHOver B S hS⦄ (a : Y ⟶ U),
       Presieve.IsSheafFor F (O.pullback a).arrows)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map g))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map g))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map g))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map g)) :
     Presieve.IsSheafFor F (O.pushforward g : Presieve X) := by
   classical
@@ -703,8 +705,8 @@ private theorem isSheafFor_composite_of_properFP {F : (BigHOver B S hS)ᵒᵖ �
     {I : Type (u + 1)} {V : I → BigHOver B S hS} (j : ∀ i, V i ⟶ U)
     (hO : ∀ ⦃Y : BigHOver B S hS⦄ (a : Y ⟶ U),
       Presieve.IsSheafFor F ((Sieve.generate (Presieve.ofArrows V j)).pullback a).arrows)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map g))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map g))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map g))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map g)) :
     Presieve.IsSheafFor F (Presieve.ofArrows V (fun i ↦ j i ≫ g)) := by
   let O : Sieve U := Sieve.generate (Presieve.ofArrows V j)
@@ -723,12 +725,12 @@ private theorem isSheafFor_zariskiComp_properFP {F : (BigHOver B S hS)ᵒᵖ ⥤
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     (hP : BigHOver.IsProperFinitePresentationSheaf B S hS F)
     {X Y : BigHOver B S hS} (G : Y ⟶ X)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map G))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map G))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map G))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map G))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map G))
     (D : PreZeroHypercover.{u + 1} Y)
     (hD : (D.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y)) :
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y)) :
     Presieve.IsSheafFor F (Presieve.ofArrows D.X (fun k ↦ D.f k ≫ G)) :=
   isSheafFor_composite_of_properFP hP G D.f
     (fun {_} a ↦ isSheafFor_pullback_of_zariskiCover hZ D hD a) hproper hsurj hfp
@@ -767,12 +769,12 @@ private theorem isSeparatedFor_pullback_zariskiComp_properFP
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     (hP : BigHOver.IsProperFinitePresentationSheaf B S hS F)
     {X Y Z : BigHOver B S hS} (G : Y ⟶ X)
-    (hproper : IsProper ((BigHOver.toScheme B S hS).map G))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map G))
+    (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map G))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map G))
     (hfp : FinitePresentation ((BigHOver.toScheme B S hS).map G))
     (D : PreZeroHypercover.{u + 1} Y)
     (hD : (D.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y))
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj Y))
     (q : Z ⟶ X) :
     Presieve.IsSeparatedFor F
       ((Sieve.generate (Presieve.ofArrows D.X (fun k ↦ D.f k ≫ G))).pullback q).arrows := by
@@ -798,7 +800,7 @@ separatedness supplied by `isSeparatedFor_pullback_zariskiComp_properFP`. -/
 private theorem isSheafFor_hCovering_affine {F : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     (hP : BigHOver.IsProperFinitePresentationSheaf B S hS F)
-    {X : BigHOver B S hS} [IsAffine ((BigHOver.toScheme B S hS).obj X)]
+    {X : BigHOver B S hS} [AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X)]
     (E : PreZeroHypercover.{u + 1} X)
     (hE : IsHCovering
       (E.map (BigHOver.toScheme B S hS)).X
@@ -809,21 +811,21 @@ private theorem isSheafFor_hCovering_affine {F : (BigHOver B S hS)ᵒᵖ ⥤ Typ
   obtain ⟨J, Y, p, V, j, hfinJ, hproper, hsurj, hfpp, haff, hopen, hcover, hrefine⟩ :=
     exists_finitePresentation_proper_refinement_of_isHCovering
       (E.map (BigHOver.toScheme B S hS)).X (E.map (BigHOver.toScheme B S hS)).f hE
-  have hT : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff := X.left.property
-  let : IsProper p := hproper
-  have hY : Y.size < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hT
+  have hT : (AlgebraicGeometry.Scheme.size ((BigHOver.toScheme B S hS).obj X)) < B.cutoff := X.left.property
+  let : AlgebraicGeometry.IsProper p := hproper
+  have hY : (AlgebraicGeometry.Scheme.size Y) < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hT
   let Yobj : BigHOver B S hS :=
     Over.mk ((ObjectProperty.homMk p : B.obj Y hY ⟶ (BigHOver.forget B S hS).obj X) ≫ X.hom)
   let G : Yobj ⟶ X := Over.homMk (ObjectProperty.homMk p) (by simp [Yobj])
-  have hproperG : IsProper ((BigHOver.toScheme B S hS).map G) := hproper
-  have hsurjG : Surjective ((BigHOver.toScheme B S hS).map G) := hsurj
+  have hproperG : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map G) := hproper
+  have hsurjG : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map G) := hsurj
   have hfpG : FinitePresentation ((BigHOver.toScheme B S hS).map G) := hfpp
   let OY : ((BigHOver.toScheme B S hS).obj Yobj).OpenCover.{u + 1} :=
     { I₀ := ULift.{u + 1} J
       X k := V k.down
       f k := j k.down
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ?_, fun k ↦ hopen k.down⟩
         have hx : x ∈ ⋃ k, Set.range (j k) := by
           rw [hcover]
@@ -896,17 +898,17 @@ public theorem isSeparatedFor_of_affine_pullbacks {F : (BigHOver B S hS)ᵒᵖ �
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     {X : BigHOver B S hS} (R : Sieve X)
     (H : ∀ (Y : BigHOver B S hS) (f : Y ⟶ X),
-      IsAffine ((BigHOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) →
       Presieve.IsSheafFor F (R.pullback f).arrows) :
     Presieve.IsSeparatedFor F R.arrows := by
-  let U₀ := (Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj X)).openCover
+  let U₀ := (AlgebraicGeometry.Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj X)).openCover
   let U := U₀.reindex (Equiv.ulift.{u + 1, u})
   let E := preZeroHypercoverOfOpenCover U
   intro x s t hs ht
   apply (preZeroHypercoverOfOpenCover_isSheafFor hZ X U).isSeparatedFor.ext
   rintro Y f ⟨i⟩
-  have hA : IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) :=
-    Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
+  have hA : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj (E.X i)) :=
+    AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i)
   apply (H (E.X i) (E.f i) hA).isSeparatedFor.ext
   intro Z g hg
   simpa only [← types_comp_apply, ← F.map_comp, ← op_comp] using
@@ -918,10 +920,10 @@ public theorem isSheafFor_of_affine_pullbacks {F : (BigHOver B S hS)ᵒᵖ ⥤ T
     (hZ : BigHOver.IsZariskiSheaf B S hS F)
     {X : BigHOver B S hS} (R : Sieve X)
     (H : ∀ (Y : BigHOver B S hS) (f : Y ⟶ X),
-      IsAffine ((BigHOver.toScheme B S hS).obj Y) →
+      AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) →
       Presieve.IsSheafFor F (R.pullback f).arrows) :
     Presieve.IsSheafFor F R.arrows := by
-  let U₀ := (Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj X)).openCover
+  let U₀ := (AlgebraicGeometry.Scheme.affineOpenCover.{u} ((BigHOver.toScheme B S hS).obj X)).openCover
   let U := U₀.reindex (Equiv.ulift.{u + 1, u})
   let E := preZeroHypercoverOfOpenCover U
   let E₁ := E.toPreOneHypercover
@@ -932,7 +934,7 @@ public theorem isSheafFor_of_affine_pullbacks {F : (BigHOver B S hS)ᵒᵖ ⥤ T
       (preZeroHypercoverOfOpenCover_mem_zariskiPrecoverage U) f).isSeparatedFor
   · intro i
     exact H (E.X i) (E.f i)
-      (Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i))
+      (AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ _ (Equiv.ulift.{u + 1, u} i))
   · intro i j k
     apply isSeparatedFor_of_affine_pullbacks hZ
     intro Y f hY
@@ -962,7 +964,7 @@ private theorem isSheafFor_covering_over_affine_pullback
     (hP : BigHOver.IsProperFinitePresentationSheaf B S hS F)
     {X Y : BigHOver B S hS}
     (E : PreZeroHypercover.{u + 1} X.left) (hE : B.IsCovering ⟨X.left, E⟩)
-    (f : Y ⟶ X) (hY : IsAffine ((BigHOver.toScheme B S hS).obj Y)) :
+    (f : Y ⟶ X) (hY : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y)) :
     Presieve.IsSheafFor F
       (((Sieve.overEquiv X).symm (Sieve.generate E.presieve₀)).pullback f).arrows := by
   obtain ⟨P, p, q, hpq, hPc⟩ := B.isSite.2.2 ⟨X.left, E⟩ hE Y.left f.left
@@ -973,7 +975,7 @@ private theorem isSheafFor_covering_over_affine_pullback
   have hD : IsHCovering
       (D.map (BigHOver.toScheme B S hS)).X
       (D.map (BigHOver.toScheme B S hS)).f := hPc.h
-  let : IsAffine ((BigHOver.toScheme B S hS).obj Y) := hY
+  let : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj Y) := hY
   have hsheaf := (Presieve.isSheafFor_iff_generate D.presieve₀).mp
     (isSheafFor_hCovering_affine hZ hP D hD)
   convert hsheaf using 1
@@ -1030,7 +1032,7 @@ source's requirement that the sections over the target map bijectively onto the 
 the two maps to the sections over `V ×_U V`. -/
 @[stacks 0EU5 "sheaf characterization"]
 public theorem isSheaf_iff_isZariskiSheaf_and_isProperFinitePresentationSheaf
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
     Presheaf.IsSheaf (BigHOver.topology B S hS) F ↔
       (BigHOver.IsZariskiSheaf B S hS F ∧
@@ -1045,3 +1047,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

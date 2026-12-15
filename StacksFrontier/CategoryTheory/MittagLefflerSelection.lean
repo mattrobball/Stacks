@@ -32,11 +32,13 @@ goodness at one level to goodness at all levels.
 
 @[expose] public section
 
+namespace Stacks
 universe u v u' v'
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Every morphism in `ℕᵒᵖ` is `(homOfLE h).op` for a proof `h` of the corresponding inequality. -/
 private theorem exists_eq_homOfLE_op {a b : ℕᵒᵖ} (f : a ⟶ b) :
@@ -87,7 +89,7 @@ theorem exists_mem_sections_of_mem_eventualRange {F : ℕᵒᵖ ⥤ Type u} (hF 
     · exact ⟨(hGsurj (homOfLE h).op x').choose⟩
   let sx : Set (G.obj i) := {x'}
   obtain ⟨s⟩ := nonempty_sections_of_isMittagLeffler
-    (IsMittagLeffler.toPreimages G sx (isMittagLeffler_of_surjective G hGsurj))
+    (Functor.IsMittagLeffler.toPreimages G sx (Functor.isMittagLeffler_of_surjective G hGsurj))
     (G.toPreimages_nonempty_of_surjective sx hGsurj (Set.singleton_nonempty x'))
   refine ⟨fun j => ((s.val j).val).val, fun {j k} g => ?_, ?_⟩
   · exact congrArg (fun y => y.val.val) (s.property g)
@@ -164,3 +166,4 @@ theorem exists_natTrans_forall_of_isMittagLeffler {K : Type u'} [Category.{v'} K
       exact hNak j h (φ j) (φ i₀) hi₀ (hnat i₀ j h)
 
 end CategoryTheory.Functor
+end Stacks

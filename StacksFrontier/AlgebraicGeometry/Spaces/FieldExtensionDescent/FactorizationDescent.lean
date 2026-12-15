@@ -29,28 +29,30 @@ to `k`, the second factor being `s ≫ f` for the section `s`.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
   (g : B.obj hK ⟶ B.obj hk)
 
 /-- **The second factor of a descended factorization is forced.** If `p : X ⟶ Y` has a section
 `s` and the base change of `f : X ⟶ Z` factors through the base change of `p` by `u`, then `u`
 is the base change of `s ≫ f`. -/
 theorem relocalizeRestrict_map_section_comp
-    {X Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (p : X ⟶ Y) (s : Y ⟶ X) (hsp : s ≫ p = 𝟙 Y) (f : X ⟶ Z)
-    (u : (OverShriek.relocalizeRestrict g).obj Y ⟶ (OverShriek.relocalizeRestrict g).obj Z)
-    (hfac : (OverShriek.relocalizeRestrict g).map f =
-      (OverShriek.relocalizeRestrict g).map p ≫ u) :
-    (OverShriek.relocalizeRestrict g).map (s ≫ f) = u := by
+    (u : (CategoryTheory.OverShriek.relocalizeRestrict g).obj Y ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj Z)
+    (hfac : (CategoryTheory.OverShriek.relocalizeRestrict g).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map p ≫ u) :
+    (CategoryTheory.OverShriek.relocalizeRestrict g).map (s ≫ f) = u := by
   rw [Functor.map_comp, hfac, ← Category.assoc, ← Functor.map_comp, hsp,
     CategoryTheory.Functor.map_id, Category.id_comp]
 
@@ -60,18 +62,18 @@ reduced and let `f : X ⟶ Z` be a morphism to an algebraic space separated over
 presheaf. If the base change of `f` along a morphism `Spec K ⟶ Spec k` of the site factors
 through the base change of `p`, then `f` factors through `p`, by `s ≫ f`. -/
 theorem eq_comp_section_comp_of_relocalizeRestrict_factorization
-    {T X Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {T X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (hTterm : IsTerminal T)
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hk Z)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (qZ : Z ⟶ T) (hqZ : IsSeparated B (Spec (.of k)) hk qZ)
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Z)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (qZ : Z ⟶ T) (hqZ : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk qZ)
     (p : X ⟶ Y) (s : Y ⟶ X) (hsp : s ≫ p = 𝟙 Y) (f : X ⟶ Z)
-    (u : (OverShriek.relocalizeRestrict g).obj Y ⟶ (OverShriek.relocalizeRestrict g).obj Z)
-    (hfac : (OverShriek.relocalizeRestrict g).map f =
-      (OverShriek.relocalizeRestrict g).map p ≫ u) :
+    (u : (CategoryTheory.OverShriek.relocalizeRestrict g).obj Y ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj Z)
+    (hfac : (CategoryTheory.OverShriek.relocalizeRestrict g).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map p ≫ u) :
     f = p ≫ s ≫ f :=
   eq_of_relocalizeRestrict_map_eq_of_isTerminal B k K hk hK g hTterm hT hX hZ hXred
     qZ hqZ f (p ≫ s ≫ f) (by
@@ -84,19 +86,19 @@ presheaf. If the base change of `f` along a morphism `Spec K ⟶ Spec k` of the 
 through the base change of `p`, then `f` factors through `p` over `k`, by a *unique* morphism,
 and that morphism base changes to the given second factor. -/
 theorem exists_factorization_of_relocalizeRestrict_factorization
-    {T X Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {T X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (hTterm : IsTerminal T)
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hk Z)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (qZ : Z ⟶ T) (hqZ : IsSeparated B (Spec (.of k)) hk qZ)
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Z)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (qZ : Z ⟶ T) (hqZ : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk qZ)
     (p : X ⟶ Y) (s : Y ⟶ X) (hsp : s ≫ p = 𝟙 Y) (f : X ⟶ Z)
-    (u : (OverShriek.relocalizeRestrict g).obj Y ⟶ (OverShriek.relocalizeRestrict g).obj Z)
-    (hfac : (OverShriek.relocalizeRestrict g).map f =
-      (OverShriek.relocalizeRestrict g).map p ≫ u) :
-    ∃ v : Y ⟶ Z, f = p ≫ v ∧ (OverShriek.relocalizeRestrict g).map v = u ∧
+    (u : (CategoryTheory.OverShriek.relocalizeRestrict g).obj Y ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj Z)
+    (hfac : (CategoryTheory.OverShriek.relocalizeRestrict g).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map p ≫ u) :
+    ∃ v : Y ⟶ Z, f = p ≫ v ∧ (CategoryTheory.OverShriek.relocalizeRestrict g).map v = u ∧
       ∀ w : Y ⟶ Z, f = p ≫ w → w = v := by
   refine ⟨s ≫ f, eq_comp_section_comp_of_relocalizeRestrict_factorization B k K hk hK g
       hTterm hT hX hZ hXred qZ hqZ p s hsp f u hfac,
@@ -107,21 +109,21 @@ theorem exists_factorization_of_relocalizeRestrict_factorization
 morphism of spectra attached to a field extension `K/k`: a factorization constructed after
 extending the ground field descends. -/
 theorem exists_factorization_of_relocalizeRestrict_fieldExtensionMap [Algebra k K]
-    {T X Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {T X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (hTterm : IsTerminal T)
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hk Z)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (qZ : Z ⟶ T) (hqZ : IsSeparated B (Spec (.of k)) hk qZ)
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Z)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (qZ : Z ⟶ T) (hqZ : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk qZ)
     (p : X ⟶ Y) (s : Y ⟶ X) (hsp : s ≫ p = 𝟙 Y) (f : X ⟶ Z)
-    (u : (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj Y ⟶
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj Z)
-    (hfac : (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map f =
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map p ≫ u) :
+    (u : (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj Y ⟶
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).obj Z)
+    (hfac : (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map p ≫ u) :
     ∃ v : Y ⟶ Z, f = p ≫ v ∧
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map v = u ∧
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map v = u ∧
       ∀ w : Y ⟶ Z, f = p ≫ w → w = v :=
   exists_factorization_of_relocalizeRestrict_factorization B k K hk hK
     (fieldExtensionMap B k K hk hK) hTterm hT hX hZ hXred qZ hqZ p s hsp f u hfac
@@ -129,3 +131,4 @@ theorem exists_factorization_of_relocalizeRestrict_fieldExtensionMap [Algebra k 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

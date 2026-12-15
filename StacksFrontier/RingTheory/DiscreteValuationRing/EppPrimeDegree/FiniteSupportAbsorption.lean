@@ -111,7 +111,7 @@ theorem
   EppCondition.exists_fractionField_isWeaklyUnramified_forall_exists_pow_eq_of_residueOverfield
     {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Algebra R K] [IsFractionRing R K]
-    [IsAdicComplete (maximalIdeal R) R] [PerfectField (ResidueField R)]
+    [IsAdicComplete (IsLocalRing.maximalIdeal R) R] [PerfectField (ResidueField R)]
     {ι : Type w} [Finite ι] (S : ι → Type v)
     [∀ i, CommRing (S i)] [∀ i, IsLocalRing (S i)]
     [∀ i, Algebra R (S i)] [∀ i, IsLocalHom (algebraMap R (S i))]
@@ -122,7 +122,7 @@ theorem
     ∃ (R₂ : Type u) (_ : CommRing R₂) (_ : IsDomain R₂)
       (_ : IsDiscreteValuationRing R₂) (_ : Algebra R R₂) (_ : Module.Finite R R₂)
       (_ : IsDiscreteValuationRing.IsExtension R R₂)
-      (_ : IsAdicComplete (maximalIdeal R₂) R₂) (_ : PerfectField (ResidueField R₂))
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal R₂) R₂) (_ : PerfectField (ResidueField R₂))
       (K₂ : Type u) (_ : Field K₂) (_ : Algebra R₂ K₂) (_ : IsFractionRing R₂ K₂)
       (_ : Algebra K K₂) (_ : Algebra R K₂) (_ : IsScalarTower R K K₂)
       (_ : IsScalarTower R R₂ K₂) (_ : Module.Finite K K₂),
@@ -145,7 +145,7 @@ theorem
   let := hRR₂
   let := hR₂fin
   let := hR₂ext
-  let hR₂complete : IsAdicComplete (maximalIdeal R₂) R₂ :=
+  let hR₂complete : IsAdicComplete (IsLocalRing.maximalIdeal R₂) R₂ :=
     IsDiscreteValuationRing.isAdicComplete_of_finite R R₂
   let hR₂perfect : PerfectField (ResidueField R₂) :=
     IsDiscreteValuationRing.perfectField_residueField_of_finite R R₂
@@ -175,7 +175,7 @@ theorem EppCondition.exists_fractionField_finiteEtale_absorbs_finset
     [HenselianLocalRing B]
     [Field K] [Algebra A B] [Algebra A K]
     [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K]
-    [IsAdicComplete (maximalIdeal A) A] [PerfectField (ResidueField A)]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] [PerfectField (ResidueField A)]
     {p : ℕ} [ExpChar (ResidueField A) p] [PerfectRing (ResidueField A) p]
     [ExpChar (ResidueField B) p]
     (h : EppCondition A B p) (s : Finset (ResidueField B))
@@ -185,7 +185,7 @@ theorem EppCondition.exists_fractionField_finiteEtale_absorbs_finset
       (_ : IsDiscreteValuationRing.IsExtension A A₁)
       (_ : Algebra A₁ B) (_ : IsScalarTower A A₁ B)
       (_ : IsLocalHom (algebraMap A₁ B))
-      (_ : IsAdicComplete (maximalIdeal A₁) A₁)
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal A₁) A₁)
       (_ : PerfectField (ResidueField A₁))
       (K₁ : Type u) (_ : Field K₁) (_ : Algebra A₁ K₁) (_ : IsFractionRing A₁ K₁)
       (_ : Algebra K K₁) (_ : Algebra A K₁) (_ : IsScalarTower A K K₁)
@@ -206,7 +206,7 @@ theorem EppCondition.exists_fractionField_finiteEtale_absorbs_finset
   let := hA₁B
   let := hAA₁B
   let := hlocal
-  let hA₁complete : IsAdicComplete (maximalIdeal A₁) A₁ :=
+  let hA₁complete : IsAdicComplete (IsLocalRing.maximalIdeal A₁) A₁ :=
     IsDiscreteValuationRing.isAdicComplete_of_finite A A₁
   let hA₁perfect : PerfectField (ResidueField A₁) :=
     IsDiscreteValuationRing.perfectField_residueField_of_finite A A₁
@@ -237,7 +237,7 @@ theorem EppCondition.absorb_finiteSupport_or
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
-    [IsAdicComplete (maximalIdeal A) A] [PerfectField (ResidueField A)]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] [PerfectField (ResidueField A)]
     {p : ℕ} [ExpChar (ResidueField A) p] [PerfectRing (ResidueField A) p]
     [ExpChar (ResidueField B) p]
     (hepp : EppCondition A B p) (πA : A) (hπA : Irreducible πA) (Q : Prop)
@@ -253,7 +253,7 @@ theorem EppCondition.absorb_finiteSupport_or
         (_ : Algebra A₁ B) (_ : IsScalarTower A A₁ B)
         (_ : IsLocalHom (algebraMap A₁ B))
         (_ : IsDiscreteValuationRing.IsExtension A₁ B)
-        (_ : IsAdicComplete (maximalIdeal A₁) A₁)
+        (_ : IsAdicComplete (IsLocalRing.maximalIdeal A₁) A₁)
         (_ : PerfectField (ResidueField A₁))
         (K₁ : Type u) (_ : Field K₁) (_ : Algebra A₁ K₁) (_ : IsFractionRing A₁ K₁)
         (_ : Algebra K K₁) (_ : Algebra A K₁) (_ : IsScalarTower A K K₁)
@@ -328,7 +328,7 @@ theorem EppCondition.absorb_finiteSupport_or
     obtain ⟨hK₁L, hA₁K₁L, hKK₁L⟩ :=
       exists_fractionField_algebra_tower (A := A) (A₁ := A₁) (K := K) (K₁ := K₁) (L := L)
     have hπA₁ : Irreducible (algebraMap A A₁ πA) :=
-      irreducible_algebraMap_of_isWeaklyUnramified hweak hπA
+      Stacks.IsDiscreteValuationRing.irreducible_algebraMap_of_isWeaklyUnramified hweak hπA
     exact Or.inr ⟨A₁, hA₁comm, hA₁dom, hA₁dvr, hAA₁, hA₁fin, hAA₁ext,
       hA₁B, hAA₁B, hlocal, hA₁Bext, hA₁complete, hA₁perfect,
       K₁, hK₁field, hA₁K₁, hfrac, hKK₁, hAK₁, hAKK₁, hAA₁K₁, hK₁fin,
@@ -361,7 +361,7 @@ theorem EppCondition.absorb_mixedLevelSupport_or
     [IsDiscreteValuationRing.IsExtension A C]
     [IsFractionRing A K] [IsFractionRing B L] [IsFractionRing C M]
     [HenselianLocalRing B]
-    [IsAdicComplete (maximalIdeal A) A] [PerfectField (ResidueField A)]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] [PerfectField (ResidueField A)]
     (p : ℕ) [Fact p.Prime] [CharZero K]
     [CharP (ResidueField A) p] [ExpChar (ResidueField B) p]
     (hweak : IsDiscreteValuationRing.IsWeaklyUnramified A B)
@@ -384,7 +384,7 @@ theorem EppCondition.absorb_mixedLevelSupport_or
         (_ : Algebra A₁ B) (_ : IsScalarTower A A₁ B)
         (_ : IsLocalHom (algebraMap A₁ B))
         (_ : IsDiscreteValuationRing.IsExtension A₁ B)
-        (_ : IsAdicComplete (maximalIdeal A₁) A₁)
+        (_ : IsAdicComplete (IsLocalRing.maximalIdeal A₁) A₁)
         (_ : PerfectField (ResidueField A₁))
         (K₁ : Type u) (_ : Field K₁) (_ : Algebra A₁ K₁) (_ : IsFractionRing A₁ K₁)
         (_ : Algebra K K₁) (_ : Algebra A K₁) (_ : IsScalarTower A K K₁)

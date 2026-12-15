@@ -131,7 +131,7 @@ def IsProperModel [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 def IsRegularModel [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
     {V X : Scheme.{u}} (v : V ⟶ Spec (CommRingCat.of K)) (p : X ⟶ Spec (CommRingCat.of R))
     (e : V ≅ pullback p (genericPointInclusion R K)) : Prop :=
-  IsModel v p e ∧ IsRegular X
+  IsModel v p e ∧ AlgebraicGeometry.IsRegular X
 
 end Morphisms
 

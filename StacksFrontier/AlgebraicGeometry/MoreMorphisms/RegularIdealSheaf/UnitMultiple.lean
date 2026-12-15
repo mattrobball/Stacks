@@ -80,7 +80,7 @@ compatibly, regularity of the image in `S` of a sequence in `R` is regularity of
 itself. -/
 theorem isRegular_map_algebraMap_iff {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (rs : List R) :
-    IsRegular M (rs.map (algebraMap R S)) ↔ IsRegular M rs :=
+    RingTheory.Sequence.IsRegular M (rs.map (algebraMap R S)) ↔ RingTheory.Sequence.IsRegular M rs :=
   (AddEquiv.refl M).isRegular_congr <| List.forall₂_map_left_iff.mpr <|
     List.forall₂_same.mpr fun x _ => algebraMap_smul S x
 

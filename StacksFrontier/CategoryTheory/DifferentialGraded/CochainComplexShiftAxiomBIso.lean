@@ -61,11 +61,13 @@ are `CochainComplex.dgShiftFunctor`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe v u
 
@@ -120,7 +122,7 @@ private theorem dgZeroIso_natural_aux {x y : CochainComplex B ℤ} {k : ℤ} (f 
   ext p q hpq
   rw [Cochain.comp_zero_cochain_v, Cochain.zero_cochain_comp_v,
     Cochain.shift_v f 0 p q hpq p q (add_zero p).symm (add_zero q).symm,
-    Cochain.ofHom_v, Cochain.ofHom_v, shiftFunctorZero_hom_app_f, shiftFunctorZero_hom_app_f]
+    Cochain.ofHom_v, Cochain.ofHom_v, _root_.CochainComplex.shiftFunctorZero_hom_app_f, _root_.CochainComplex.shiftFunctorZero_hom_app_f]
   simp
 
 /-- The comparison of `CategoryTheory.shiftFunctorAdd` is natural for cochains of every degree,
@@ -138,7 +140,7 @@ private theorem shift_add_comp_eq (n m : ℤ) {x y : CochainComplex B ℤ} {k : 
     Cochain.shift_v f (n + m) p q hpq (p + m + n) (q + m + n) (by ring) (by ring),
     Cochain.shift_v (f.shift n) m p q hpq (p + m) (q + m) rfl rfl,
     Cochain.shift_v f n (p + m) (q + m) (by lia) (p + m + n) (q + m + n) rfl rfl,
-    Cochain.ofHom_v, Cochain.ofHom_v, shiftFunctorAdd_hom_app_f, shiftFunctorAdd_hom_app_f]
+    Cochain.ofHom_v, Cochain.ofHom_v, _root_.CochainComplex.shiftFunctorAdd_hom_app_f, _root_.CochainComplex.shiftFunctorAdd_hom_app_f]
   simp [HomologicalComplex.XIsoOfEq]
 
 /-- The comparison of `CategoryTheory.shiftFunctorAdd` is natural for cochains of every degree,
@@ -223,3 +225,4 @@ noncomputable def dgShiftAxiomBIso (B : Type u) [Category.{v} B] [Preadditive B]
     exact toShift_comp_left_aux n g f
 
 end CochainComplex
+end Stacks

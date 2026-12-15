@@ -13,11 +13,13 @@ coequalizer of character modules, which is spread over the tensor factors and re
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 open scoped ModuleCat.Algebra
@@ -538,3 +540,4 @@ public noncomputable def tensorPushforward_isEqualizer
 end ModuleCat
 
 end
+end Stacks

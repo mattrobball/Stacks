@@ -35,8 +35,8 @@ preservation of injective objects — are `AlgebraicGeometry.etaleUlift_properti
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -50,18 +50,18 @@ namespace AlgebraicGeometry
 /-- **A nonempty open subscheme of a curve is a curve.** It is integral as a nonempty open
 subscheme of an integral scheme, separated and of finite type as an open subscheme of a
 Noetherian separated scheme of finite type, and of dimension one by Tag 0A21. -/
-theorem isCurve_opensι_comp (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] (U : X.Opens) [Nonempty U] : IsCurve k (U.ι ≫ g) := by
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_opensι_comp (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
+    [Stacks.AlgebraicGeometry.IsCurve k g] (U : X.Opens) [Nonempty U] : Stacks.AlgebraicGeometry.IsCurve k (U.ι ≫ g) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
   have : IsNoetherian X := { }
   have : CompactSpace U :=
     isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact _)
   have : QuasiCompact (U.ι ≫ g) := (quasiCompact_iff_compactSpace _).mpr inferInstance
-  refine (isCurve_iff k _).2 ⟨{ }, ?_⟩
-  rw [← IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)]
+  refine (Stacks.AlgebraicGeometry.isCurve_iff k _).2 ⟨{ }, ?_⟩
+  rw [← Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := g)]
   obtain ⟨x⟩ := ‹Nonempty U›
-  exact (topologicalKrullDim_eq_of_isOpen k X g (U : Set X) U.isOpen ⟨x.val, x.property⟩).symm
+  exact (Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k X g (U : Set X) U.isOpen ⟨x.val, x.property⟩).symm
 
 end AlgebraicGeometry
 
@@ -85,14 +85,14 @@ def multiplicativeSheafUliftIso (X : Scheme.{u}) :
 site, from `u + 1` to `max (u + 1) v`. -/
 local instance preservesSheafification_uliftFunctor_succ (X : Scheme.{u}) :
     X.smallEtaleTopology.PreservesSheafification AddCommGrpCat.uliftFunctor.{v, u + 1} :=
-  (etaleUlift_properties.{u, u + 1, v} X).1
+  (AlgebraicGeometry.etaleUlift_properties.{u, u + 1, v} X).1
 
 /-- Universe lifting of the coefficients preserves injective sheaves on the small étale site,
 from `u + 1` to `max (u + 1) v`. -/
 local instance preservesInjectiveObjects_uliftFunctor_succ (X : Scheme.{u}) :
     (sheafCompose X.smallEtaleTopology
       AddCommGrpCat.uliftFunctor.{v, u + 1}).PreservesInjectiveObjects :=
-  (etaleUlift_properties.{u, u + 1, v} X).2
+  (AlgebraicGeometry.etaleUlift_properties.{u, u + 1, v} X).2
 
 /-- **Raising the coefficient universe from `u + 1` preserves vanishing of étale cohomology.**
 If the degree-`n` étale cohomology of `F` at coefficients `AddCommGrpCat.{u + 1}` (and `Ext` in
@@ -117,7 +117,7 @@ theorem subsingleton_sheafH_of_iso_ulift {X : Scheme.{u}}
 over an algebraically closed field `k`. Then `H^q_étale(X, 𝐆_m) = 0` for every `q ≥ 2`, for `𝐆_m`
 with coefficients in `AddCommGrpCat.{max (u + 1) v}` and cohomology in any `Ext` universe. -/
 theorem subsingleton_sheafH_multiplicativeSheaf_of_smoothCurve_univ {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{w} (Stacks.Kummer.multiplicativeSheaf.{u, v} X) q) :=
@@ -128,12 +128,12 @@ theorem subsingleton_sheafH_multiplicativeSheaf_of_smoothCurve_univ {k : Type u}
 of a smooth curve `X` over an algebraically closed field, `H^q_étale(U, 𝐆_m) = 0` for `q ≥ 2`,
 `U` being again a smooth curve. -/
 theorem subsingleton_sheafH_multiplicativeSheaf_opens_of_smoothCurve {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (U : X.Opens) [Nonempty U]
     [HasExt.{w} (Sheaf (U : Scheme.{u}).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton (Sheaf.H.{w} (Stacks.Kummer.multiplicativeSheaf.{u, v} (U : Scheme.{u})) q) :=
-  have := isCurve_opensι_comp k g U
+  have := AlgebraicGeometry.isCurve_opensι_comp k g U
   subsingleton_sheafH_multiplicativeSheaf_of_smoothCurve_univ (U.ι ≫ g) q hq
 
 end Stacks.EtaleCohomology

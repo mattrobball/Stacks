@@ -32,7 +32,7 @@ This file assembles the two assertions of [Stacks, Tag 0BUL] into one statement.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -59,8 +59,8 @@ Then `H⁰(f_new^!𝒪_Y)` is the sheaf of a relative dualizing module datum of 
 @[stacks 0BUL "the whole lemma: H^0(V, f^! O) = omega_{B/A} compatibly with restriction, the \
   canonical isomorphism H^0(f^! O) = omega_{Y/X}, and H^0(f_new^! O) = omega_{Y/X}"]
 theorem relativeDualizingModule_upperShriek_structureSheaf :
-    (∀ {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y) [LocallyQuasiFinite f.left]
-        (j : CompactificationOf (Over.mk f.left)),
+    (∀ {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) [LocallyQuasiFinite f.left]
+        (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)),
         (∃ D : RelativeDualizingModuleData f.left, D.sheaf = upperShriekStructureSheafZeroth f j) ∧
         ∀ ω : RelativeDualizingModuleData f.left,
           ∃! E : ∀ W : X.left.Opens,
@@ -75,7 +75,7 @@ theorem relativeDualizingModule_upperShriek_structureSheaf :
                   (s : Γ(upperShriekStructureSheafZeroth f j, V.val)),
                   ω.localEquiv U V hVU F (E V.val s) =
                     (upperShriekRelativeDualizingModuleData f j).localEquiv U V hVU F s) ∧
-    (∀ (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+    (∀ (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
         {X Y S : Scheme.{u}} (f : X ⟶ Y) {q : Y ⟶ S} {p : X ⟶ S}
         {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
         {ωS : quasiCoherentDerivedCategoryPlusOfModel S}

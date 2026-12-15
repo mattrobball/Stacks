@@ -50,18 +50,20 @@ An fpqc covering is expressed as membership of its family of arrows in
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.FlatBaseChange
 open scoped TensorProduct
 
 /-- Being of finite type is invariant under isomorphism, with the hypothesis supplied
 explicitly rather than by instance search. -/
-lemma isFiniteType_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+lemma isFiniteType_of_iso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (h : M.IsFiniteType) : N.IsFiniteType :=
   have := h
   Stacks.SheafOfModules.isFiniteType_of_iso.{u} e
@@ -70,11 +72,11 @@ lemma isFiniteType_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
 given as a family of morphisms rather than as a `Scheme.Cover` and with quasi-coherence as an
 explicit hypothesis. This is the unbundled form of
 `Stacks.AlgebraicGeometry.FlatBaseChange.isFiniteType_of_pullback_fpqcCover`. -/
-public lemma isFiniteType_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
-    (hF : F.IsQuasicoherent) {ι : Type w} (X' : ι → Scheme.{u})
+public lemma isFiniteType_of_pullback_fpqc {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    (hF : F.IsQuasicoherent) {ι : Type w} (X' : ι → AlgebraicGeometry.Scheme.{u})
     (f : ∀ i, X' i ⟶ X)
-    (hcover : Presieve.ofArrows X' f ∈ Scheme.fpqcPrecoverage X)
-    (hfinite : ∀ i, ((Scheme.Modules.pullback (f i)).obj F).IsFiniteType) :
+    (hcover : Presieve.ofArrows X' f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X)
+    (hfinite : ∀ i, ((AlgebraicGeometry.Scheme.Modules.pullback (f i)).obj F).IsFiniteType) :
     F.IsFiniteType :=
   have : F.IsQuasicoherent := hF
   isFiniteType_of_pullback_fpqcCover F
@@ -88,9 +90,9 @@ public lemma isFiniteType_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
 morphism is of finite type is itself of finite type. Such a morphism is a one-member fpqc
 covering of its target. -/
 public theorem isFiniteType_of_pullback_of_flat_surjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Surjective f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f]
     (M : Y.Modules) [M.IsQuasicoherent]
-    (h : ((Scheme.Modules.pullback f).obj M).IsFiniteType) :
+    (h : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).IsFiniteType) :
     M.IsFiniteType :=
   isFiniteType_of_pullback_fpqcCover M
     { CategoryTheory.PreZeroHypercover.singleton.{0} f with
@@ -98,3 +100,4 @@ public theorem isFiniteType_of_pullback_of_flat_surjective
     fun _ => h
 
 end AlgebraicGeometry
+end Stacks

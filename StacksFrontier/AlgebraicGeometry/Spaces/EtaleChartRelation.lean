@@ -39,17 +39,19 @@ diagonal, a flip, and a composition, all as morphisms of the site and all étale
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasPullbacks_bigFppfOver preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A separated étale chart of a presheaf on the big fppf site, together with its kernel
 pair.**  The chart is surjective and étale after every representable base change, its underlying
@@ -68,13 +70,13 @@ structure EtaleChartRelation (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) where
   /-- `R` represents `U ×_F U`. -/
   isPullback : IsPullback (yoneda.map t) (yoneda.map s) u u
   /-- The underlying scheme of the chart is separated. -/
-  isSeparated_U : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U)
+  isSeparated_U : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U)
   /-- The chart is surjective after every representable base change. -/
   surjective_u : (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u
   /-- The chart is étale after every representable base change. -/
-  etale_u : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale_u : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf u
 
 namespace EtaleChartRelation
@@ -101,11 +103,11 @@ theorem exists_of_isAlgebraicSpace (hF : IsAlgebraicSpace B S hS F) :
 /-! ### The two projections -/
 
 /-- The target projection is étale: it is a represented base change of the chart. -/
-theorem etale_t : Etale ((BigFppfOver.toScheme B S hS).map c.t) :=
+theorem etale_t : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.t) :=
   c.etale_u.property c.u (yoneda.map c.s) c.t c.isPullback.flip
 
 /-- The source projection is étale: it is a represented base change of the chart. -/
-theorem etale_s : Etale ((BigFppfOver.toScheme B S hS).map c.s) :=
+theorem etale_s : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.s) :=
   c.etale_u.property c.u (yoneda.map c.t) c.s c.isPullback
 
 /-- The target projection is separated. -/
@@ -137,23 +139,23 @@ theorem yoneda_map_diag :
 
 /-- A morphism into `R` is étale once its composite with the target projection is. -/
 private theorem etale_of_map_comp_t {X : BigFppfOver B S hS} (f : X ⟶ c.R)
-    (h : Etale ((BigFppfOver.toScheme B S hS).map (f ≫ c.t))) :
-    Etale ((BigFppfOver.toScheme B S hS).map f) := by
+    (h : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (f ≫ c.t))) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) := by
   have := c.etale_t
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.t) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.t) :=
     (locallyQuasiFinite_of_etale _).1
   rw [CategoryTheory.Functor.map_comp] at h
-  exact Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map c.t)
+  exact AlgebraicGeometry.Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map c.t)
 
 /-- A morphism into `R` is separated once its composite with the target projection is. -/
 private theorem isSeparated_of_map_comp_t {X : BigFppfOver B S hS} (f : X ⟶ c.R)
     (h : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map (f ≫ c.t))) :
     _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map f) := by
   rw [CategoryTheory.Functor.map_comp] at h
-  exact IsSeparated.of_comp _ ((BigFppfOver.toScheme B S hS).map c.t)
+  exact AlgebraicGeometry.IsSeparated.of_comp _ ((BigFppfOver.toScheme B S hS).map c.t)
 
 /-- The diagonal is étale. -/
-theorem etale_diag : Etale ((BigFppfOver.toScheme B S hS).map c.diag) :=
+theorem etale_diag : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.diag) :=
   c.etale_of_map_comp_t _ (by rw [c.diag_comp_t, CategoryTheory.Functor.map_id]; infer_instance)
 
 /-- The diagonal is separated. -/
@@ -183,7 +185,7 @@ theorem yoneda_map_flip :
   yoneda.map_injective (by simp [c.yoneda_map_flip])
 
 /-- The flip is étale. -/
-theorem etale_flip : Etale ((BigFppfOver.toScheme B S hS).map c.flip) :=
+theorem etale_flip : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.flip) :=
   c.etale_of_map_comp_t _ (by rw [c.flip_comp_t]; exact c.etale_s)
 
 /-- The flip is separated. -/
@@ -194,7 +196,7 @@ theorem isSeparated_flip :
 /-! ### Composable pairs and the composition -/
 
 /-- The object of composable pairs of the relation, representing `R ×_{s, U, t} R`. -/
-def two : BigFppfOver B S hS := pullback c.s c.t
+def two : BigFppfOver B S hS := Limits.pullback c.s c.t
 
 /-- The first projection from the composable pairs. -/
 def first : c.two ⟶ c.R := pullback.fst c.s c.t
@@ -210,12 +212,12 @@ theorem isPullback_two : IsPullback c.first c.second c.s c.t :=
 theorem first_comp_s : c.first ≫ c.s = c.second ≫ c.t := c.isPullback_two.w
 
 /-- The first projection from the composable pairs is étale. -/
-theorem etale_first : Etale ((BigFppfOver.toScheme B S hS).map c.first) :=
+theorem etale_first : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.first) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (c.isPullback_two.map (BigFppfOver.toScheme B S hS)).flip c.etale_t
 
 /-- The second projection from the composable pairs is étale. -/
-theorem etale_second : Etale ((BigFppfOver.toScheme B S hS).map c.second) :=
+theorem etale_second : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.second) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (c.isPullback_two.map (BigFppfOver.toScheme B S hS)) c.etale_s
 
@@ -259,7 +261,7 @@ theorem yoneda_map_comp :
   yoneda.map_injective (by simp [c.yoneda_map_comp])
 
 /-- The composition is étale. -/
-theorem etale_comp : Etale ((BigFppfOver.toScheme B S hS).map c.comp) := by
+theorem etale_comp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c.comp) := by
   have := c.etale_t
   have := c.etale_first
   exact c.etale_of_map_comp_t _
@@ -318,3 +320,4 @@ end EtaleChartRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

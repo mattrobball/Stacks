@@ -650,9 +650,10 @@ Stacks 0FPT.
 * [Stacks Project, Tag 08G7](https://stacks.math.columbia.edu/tag/08G7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite
 
 namespace AlgebraicGeometry.RingedSite
@@ -928,3 +929,4 @@ end Pairing
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

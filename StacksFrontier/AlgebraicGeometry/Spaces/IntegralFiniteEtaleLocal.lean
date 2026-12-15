@@ -61,22 +61,24 @@ Stacks 03ZQ, which is
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- If a property of schemes `P` of affine morphisms descends along fppf morphisms, and the base
 change of `f` along a surjective étale chart is representable with `P`, so is `f`. -/
 private theorem presheaf_and_rep_of_surjectiveEtaleChart
-    {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.RespectsIso]
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (hle : P ≤ @_root_.AlgebraicGeometry.IsAffineHom.{u})
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Y} (hqs : IsSurjective B S hS q)
@@ -85,7 +87,7 @@ private theorem presheaf_and_rep_of_surjectiveEtaleChart
     yoneda.relativelyRepresentable f ∧
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f := by
   have _hra : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have h := presheaf_of_surjectiveEtaleChart_of_descent
     (isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS) hX.isSheaf hY.isSheaf
@@ -142,8 +144,8 @@ quasi-compact morphisms, the first by Stacks 02L9. -/
 @[sga "1 VIII 5.7" "detection (finite)"]
 theorem isFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact :
     MorphismProperty.DescendsAlong
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have _h :=
     Stacks.Descent.isIntegralHom_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   rw [_root_.AlgebraicGeometry.IsFinite.eq_inf]
@@ -155,7 +157,7 @@ theorem isFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact :
 This is Stacks 03I2 at the class of finite morphisms of schemes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isFinite :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have _hri := Stacks.Morphisms.isFinite_respectsIso.{u}
   have _hfppf := isFinite_descendsAlong_fppf.{u}
   isEffectiveDescentAlongSurjectiveEtale_of_le
@@ -176,10 +178,10 @@ theorem isIntegralHom_iff_etaleLocal (f : X ⟶ Y)
     IsIntegralHom B S hS f ↔
       ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y),
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsIntegralHom B S hS (pullback.snd f g) :=
   have _hri := Stacks.Descent.isIntegralHom_respectsIso.{u}
@@ -198,10 +200,10 @@ theorem isFinite_iff_etaleLocal (f : X ⟶ Y)
     IsFinite B S hS f ↔
       ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y),
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsFinite B S hS (pullback.snd f g) := by
   have _hri := Stacks.Morphisms.isFinite_respectsIso.{u}
@@ -218,3 +220,4 @@ theorem isFinite_iff_etaleLocal (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

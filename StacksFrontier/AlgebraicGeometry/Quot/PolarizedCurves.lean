@@ -90,11 +90,13 @@ cospan live.
 * [Stacks Project, Tag 0DPZ](https://stacks.math.columbia.edu/tag/0DPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -131,23 +133,23 @@ theorem forgetPolarizationUp_comp :
 of polarized families is fibred in groupoids over the big fppf site of `Spec(ℤ)`, then so is its
 repackaging at the raised morphism universe. -/
 theorem isFiberedInGroupoids_polarizedProjectionOver
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
-    (polarizedProjectionOver B hZ).IsFiberedInGroupoids :=
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjectionOver B hZ)) :=
   h3Z.uliftHomDown
 
 /-- The stack `𝒫olarized` of polarized proper schemes (Stacks 0D1M) as an object of the
 2-category of categories fibred in groupoids over the big fppf site of `Spec(ℤ)`, given the
 second assertion of Stacks 0D3Z. -/
 def polarizedFiberedCategory
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjectionOver B hZ))
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjectionOver B hZ))
     (isFiberedInGroupoids_polarizedProjectionOver B hZ h3Z)
 
 /-- **Stacks 0D3Y.** Forgetting the polarization, as a 1-morphism of categories fibred in
 groupoids over the big fppf site of `Spec(ℤ)`. -/
 def polarizedToCartesianProperFlatHom
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
     polarizedFiberedCategory B hZ h3Z ⟶ cartesianProperFlatFiberedCategory B integerBase hZ :=
   Bicategory.InducedBicategory.mkHom
     ({ toFunctor := forgetPolarizationUp B hZ, w := forgetPolarizationUp_comp B hZ })
@@ -158,23 +160,23 @@ def polarizedToCartesianProperFlatHom
 cospan is the forgetful 1-morphism of Stacks 0D3Y and the inclusion of Stacks 0D50, and the apex
 is the canonical 2-fibre product of Stacks 0040. -/
 def polarizedCurvesSquare
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
-    Bicategory.TwoCommSq (polarizedToCartesianProperFlatHom B hZ h3Z)
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
+    CategoryTheory.Bicategory.TwoCommSq (polarizedToCartesianProperFlatHom B hZ h3Z)
       (curvesToCartesianProperFlatHom B hZ) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
 
 /-- **Stacks 0DPY.** *PolarizedCurves*, the 2-fibre product
 `𝒞urves ×_{𝒮paces'_{fp, flat, proper}} 𝒫olarized`: a family of curves together with a relatively
 ample invertible module on its total space. -/
 def polarizedCurvesFiberedCategory
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   (polarizedCurvesSquare B hZ h3Z).pt
 
 /-- **Stacks 0DPY.** The projection `PolarizedCurves ⟶ 𝒫olarized`, which forgets the bound on
 the relative dimension of the family. -/
 def polarizedCurvesToPolarized
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
     polarizedCurvesFiberedCategory B hZ h3Z ⟶ polarizedFiberedCategory B hZ h3Z :=
   (polarizedCurvesSquare B hZ h3Z).fst
 
@@ -182,9 +184,9 @@ def polarizedCurvesToPolarized
 canonical one. Being a 2-fibre product is terminality in the category of 2-commutative squares
 over the cospan, so this is data rather than a proposition. -/
 def isTwoFibreProduct_polarizedCurvesSquare
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
-    Bicategory.IsTwoFibreProduct (polarizedCurvesSquare B hZ h3Z) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (polarizedCurvesSquare B hZ h3Z) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
 
 /-! ### Stacks 0DPZ -/
 
@@ -193,7 +195,7 @@ spaces, being the base change of the inclusion of Stacks 0D50, which is represen
 algebraic spaces by Stacks 0D5B. -/
 @[stacks 0DPZ "representability by algebraic spaces, given Stacks 0D3Z"]
 theorem isRepresentableByAlgebraicSpaces_polarizedCurvesToPolarized
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
     Stack.IsRepresentableByAlgebraicSpaces B integerBase hZ
       (polarizedCurvesToPolarized B hZ h3Z).hom :=
   Stack.isRepresentableByAlgebraicSpaces_baseChange.{u, u + 1, u + 1} B integerBase hZ
@@ -207,7 +209,7 @@ theorem isRepresentableByAlgebraicSpaces_polarizedCurvesToPolarized
 the base change of the inclusion of Stacks 0D50, which is an open immersion by Stacks 0D5B. -/
 @[stacks 0DPZ "open immersion, given Stacks 0D3Z"]
 theorem isOpenImmersion_polarizedCurvesToPolarized
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
     Stack.IsOpenImmersion B integerBase hZ (polarizedCurvesToPolarized B hZ h3Z) :=
   Stack.isOpenImmersion_baseChange.{u, u + 1, u + 1} B integerBase hZ
     (curvesFiberedCategory B hZ) (cartesianProperFlatFiberedCategory B integerBase hZ)
@@ -220,7 +222,7 @@ theorem isOpenImmersion_polarizedCurvesToPolarized
 the base change of the inclusion of Stacks 0D50, which is a closed immersion by Stacks 0D5B. -/
 @[stacks 0DPZ "closed immersion, given Stacks 0D3Z"]
 theorem isClosedImmersion_polarizedCurvesToPolarized
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids) :
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B))) :
     Stack.IsClosedImmersion B integerBase hZ (polarizedCurvesToPolarized B hZ h3Z) :=
   Stack.isClosedImmersion_baseChange.{u, u + 1, u + 1} B integerBase hZ
     (curvesFiberedCategory B hZ) (cartesianProperFlatFiberedCategory B integerBase hZ)
@@ -232,3 +234,4 @@ theorem isClosedImmersion_polarizedCurvesToPolarized
 end AlgebraicGeometry
 
 end
+end Stacks

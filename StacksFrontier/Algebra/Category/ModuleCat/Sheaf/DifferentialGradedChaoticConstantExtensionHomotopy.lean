@@ -37,11 +37,11 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.ChaoticSite
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
   DifferentialGraded.Bimodule
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
@@ -55,7 +55,7 @@ variable {C D : Type*} [Category C] [Category D] (r : HomRel C) (s : HomRel D)
 
 /-- **An adjunction descends to quotient categories** along congruences respected by both
 functors: the unit and counit are the images of the given ones. -/
-def liftAdjunction (adj : F ⊣ G)
+def _root_.Stacks.CategoryTheory.Quotient.liftAdjunction (adj : F ⊣ G)
     (hF : ∀ ⦃X Y : C⦄ (f g : X ⟶ Y), r f g → s (F.map f) (F.map g))
     (hG : ∀ ⦃X Y : D⦄ (f g : X ⟶ Y), s f g → r (G.map f) (G.map g)) :
     lift r (F ⋙ functor s) (fun _ _ f g h => CategoryTheory.Quotient.sound s (hF f g h)) ⊣
@@ -91,11 +91,11 @@ end CategoryTheory.Quotient
 
 namespace Stacks.ChaoticSite
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
   DifferentialGraded.Bimodule
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
@@ -104,9 +104,9 @@ variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
 
 section BaseHomotopy
 
-attribute [local instance] _root_.DifferentialGradedModule.degreeZeroOppositeModule
+attribute [local instance] DifferentialGradedModule.degreeZeroOppositeModule
 
-variable {K L : CochainComplex (ModuleCat.{u} R) ℤ} {f g : K ⟶ L} (H : Homotopy f g)
+variable {K L : CochainComplex (ModuleCat.{u} R) ℤ} {f g : K ⟶ L} (H : _root_.Homotopy f g)
 
 /-- A homotopy, as a linear map of the direct sums of the terms, of degree `-1`. -/
 def baseHomotopyLin : (DirectSum ℤ fun n => K.X n) →ₗ[R] (DirectSum ℤ fun n => L.X n) :=
@@ -128,11 +128,11 @@ theorem baseHomotopyLin_of' (q m : ℤ) (h : q - 1 = m) (x : K.X q) :
 
 theorem complexDifferential_of' (M : CochainComplex (ModuleCat.{u} R) ℤ) (m n : ℤ) (h : m + 1 = n)
     (x : M.X m) :
-    _root_.DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) M
+    DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) M
         (DirectSum.of (fun n => M.X n) m x) =
       DirectSum.of (fun n => M.X n) n (M.d m n x) := by
   subst h
-  exact _root_.DifferentialGradedModule.complexDifferential_of M m x
+  exact DifferentialGradedModule.complexDifferential_of M m x
 
 theorem baseHomotopy_eq_of (p : ℤ) (x : K.X p) :
     DirectSum.of (fun n => L.X n) p (f.f p x) - DirectSum.of (fun n => L.X n) p (g.f p x) =
@@ -152,10 +152,10 @@ theorem baseHomotopy_eq_of (p : ℤ) (x : K.X p) :
 
 theorem baseHomotopy_eq (x : DirectSum ℤ fun n => K.X n) :
     DirectSum.lmap (fun n => (f.f n).hom) x - DirectSum.lmap (fun n => (g.f n).hom) x =
-      _root_.DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) L
+      DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) L
           (baseHomotopyLin H x) +
         baseHomotopyLin H
-          (_root_.DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) K x) := by
+          (DifferentialGradedModule.complexDifferential (R := ULift.{u} ℤ) K x) := by
   induction x using DirectSum.induction_on with
   | zero => simp only [map_zero, sub_zero, add_zero]
   | add x y hx hy =>
@@ -165,16 +165,16 @@ theorem baseHomotopy_eq (x : DirectSum ℤ fun n => K.X n) :
   | of p x =>
     rw [DirectSum.lmap_of, DirectSum.lmap_of, baseHomotopyLin_of,
       complexDifferential_of' L (p - 1) p (by omega),
-      _root_.DifferentialGradedModule.complexDifferential_of,
+      DifferentialGradedModule.complexDifferential_of,
       baseHomotopyLin_of' H (p + 1) p (by omega)]
     exact baseHomotopy_eq_of H p x
 
 /-- **A homotopy of maps of complexes of `R`-modules, read as a homotopy of differential graded
 modules over `R` in degree zero.** -/
 def baseModuleHomotopy :
-    _root_.DifferentialGradedModule.Homotopy
-      ((_root_.DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map f)
-      ((_root_.DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map g) where
+    DifferentialGradedModule.Homotopy
+      ((DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map f)
+      ((DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map g) where
   toLinearMap :=
     { toFun := baseHomotopyLin H
       map_add' := map_add _
@@ -190,9 +190,9 @@ end BaseHomotopy
 
 section ExtensionHomotopy
 
-variable (A : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+variable (A : SheafOfModules.DifferentialGradedAlgebra.{u, u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)))
-  {K L : CochainComplex (ModuleCat.{u} R) ℤ} {f g : K ⟶ L} (H : Homotopy f g)
+  {K L : CochainComplex (ModuleCat.{u} R) ℤ} {f g : K ⟶ L} (H : _root_.Homotopy f g)
 
 theorem baseModuleHomotopy_mem (p : ℤ) (x : (baseModule K).grading p) :
     (baseModuleHomotopy H).toLinearMap (x : (baseModule K).M) ∈ (baseModule L).grading (p - 1) :=
@@ -220,8 +220,8 @@ def extensionSystemHomotopy :
     exact DFunLike.congr_fun key z
 
 /-- **Extension of scalars carries homotopic maps of complexes to homotopic homomorphisms.** -/
-theorem extendFunctor_map_homotopic (H : Homotopy f g) :
-    _root_.SheafOfModules.DifferentialGradedModule.Homotopic
+theorem extendFunctor_map_homotopic (H : _root_.Homotopy f g) :
+    Homotopic
       ((extendFunctor A).map f) ((extendFunctor A).map g) :=
   SectionSystem.realizeMap_homotopic.{u, u, u, u} (extensionSystemHomotopy A H)
 
@@ -231,39 +231,39 @@ end ExtensionHomotopy
 
 section HomotopyCategory
 
-variable (A : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+variable (A : SheafOfModules.DifferentialGradedAlgebra.{u, u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)))
 
 /-- **Extension of scalars on the homotopy categories**, `K(R) ⥤ K(A, d)`. -/
 def homotopyExtend :
     _root_.HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ) ⥤
-      _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A :=
+      SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A :=
   CategoryTheory.Quotient.lift _ (extendFunctor A ⋙
-      _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A)
+      SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A)
     fun _ _ _ _ ⟨H⟩ =>
-      (_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient_map_eq_iff
+      (HomotopyCategory.quotient_map_eq_iff
       _ _).2 (extendFunctor_map_homotopic A H)
 
 theorem quotient_comp_homotopyExtend :
     _root_.HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ) ⋙ homotopyExtend A =
       extendFunctor A ⋙
-        _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A :=
+        SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient A :=
   CategoryTheory.Quotient.lift_spec _ _ _
 
-variable (B : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
+variable (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R))
 
 /-- `B` read over the underlying sheaf of rings of the constant sheaf of commutative rings. -/
-def castAlg : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+def castAlg : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)) := B
 
 /-- The identification of right differential graded modules over `B` and over `castAlg B`. -/
-def castDGMod : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} (castAlg B) ⥤
-    _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} B := 𝟭 _
+def castDGMod : SheafOfModules.DifferentialGradedModule.{u, u, u} (castAlg B) ⥤
+    SheafOfModules.DifferentialGradedModule.{u, u, u} B := 𝟭 _
 
 /-- **Extension of scalars on the homotopy categories**, with its target read over `B`. -/
 def homotopyExtend' :
     _root_.HomotopyCategory (ModuleCat.{u} R) (ComplexShape.up ℤ) ⥤
-      _root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} B :=
+      SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} B :=
   homotopyExtend (castAlg B)
 
 /-- **The adjunction `K(- ⊗_R B) ⊣ K(Γ)` of homotopy categories**, descended from the adjunction

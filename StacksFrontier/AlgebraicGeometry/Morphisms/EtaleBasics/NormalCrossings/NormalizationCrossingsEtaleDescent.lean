@@ -92,7 +92,7 @@ private theorem isPullback_resLE_of_eq {W W' T T' : Scheme.{u}} {p : W' ⟶ T'} 
     (hV : V' = q ⁻¹ᵁ V) :
     IsPullback (V'.ι ≫ p) (q.resLE V V' hV.le) b (V.ι ≫ r) := by
   subst hV
-  exact isPullback_resLE_preimage h V
+  exact AlgebraicGeometry.isPullback_resLE_preimage h V
 
 /-- **The scheme `Z_n` of the pullback divisor along an étale chart is the base change of `Z_n`.**
 The normalization of the pullback of `D` along `f` is the fibre product of the normalization of
@@ -109,10 +109,10 @@ theorem isPullback_normalizationDistinctToAmbient_comap
       (comapSubschemeMap f D) (divisorNormalization D) :=
     (isPullback_comapNormalizationMap f D).flip
   have hopen : normalizationDistinctOpens (D.comap f) n
-      = fibrePowerBaseChangeMap h1 n ⁻¹ᵁ normalizationDistinctOpens D n :=
-    TopologicalSpace.Opens.ext (fibrePowerDistinctLocus_eq_preimage h1 n)
+      = AlgebraicGeometry.fibrePowerBaseChangeMap h1 n ⁻¹ᵁ normalizationDistinctOpens D n :=
+    TopologicalSpace.Opens.ext (AlgebraicGeometry.fibrePowerDistinctLocus_eq_preimage h1 n)
   exact ⟨_, isPullback_resLE_of_eq
-    ((isPullback_fibrePowerBaseChangeMap h1 n).paste_horiz (isPullback_comapSubschemeMap f D))
+    ((AlgebraicGeometry.isPullback_fibrePowerBaseChangeMap h1 n).paste_horiz (isPullback_comapSubschemeMap f D))
     (normalizationDistinctOpens D n) (normalizationDistinctOpens (D.comap f) n) hopen⟩
 
 /-- The left column of a cartesian square is étale when the bottom row is. -/
@@ -123,11 +123,11 @@ private theorem etale_of_isPullback_of_etale {A B C D : Scheme.{u}} {p : A ⟶ B
 /-- Once the normalization of the divisor is unramified, `Z_n` is locally Noetherian: it is
 unramified, hence locally of finite type, over the locally Noetherian ambient scheme. -/
 private theorem isLocallyNoetherian_normalizationDistinct {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (D : X.IdealSheafData) [Unramified (divisorNormalization D)] (n : ℕ) :
+    [IsLocallyNoetherian X] (D : X.IdealSheafData) [AlgebraicGeometry.Unramified (divisorNormalization D)] (n : ℕ) :
     IsLocallyNoetherian (normalizationDistinct D n) := by
   have := unramified_normalizationDistinctToAmbient D n
   have : LocallyOfFiniteType (normalizationDistinctToAmbient D n) :=
-    ((unramified_iff_locallyOfFiniteType_and_formallyUnramified
+    ((AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified
       (normalizationDistinctToAmbient D n)).mp inferInstance).1
   exact LocallyOfFiniteType.isLocallyNoetherian (normalizationDistinctToAmbient D n)
 
@@ -148,7 +148,7 @@ target of which that morphism is a member; the identity supplies the surjectivit
 private theorem etaleChartWithIdMap_mem {V W : Scheme.{u}} (a : V ⟶ W) [Etale a] :
     Presieve.ofArrows (etaleChartWithIdFamily a) (etaleChartWithIdMap a)
       ∈ Scheme.etalePrecoverage W :=
-  ofArrows_mem_etalePrecoverage_iff.mpr
+  AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.mpr
     ⟨fun x => ⟨false, show x ∈ Set.range (𝟙 W : W ⟶ W).base by simp⟩, by
       rintro (_ | _)
       · exact (inferInstance : Etale (𝟙 W))
@@ -158,7 +158,7 @@ private theorem etaleChartWithIdMap_mem {V W : Scheme.{u}} (a : V ⟶ W) [Etale 
 power of the normalization and then down to the subscheme. -/
 private def pointBelowOfNormalizationDistinct {X : Scheme.{u}} [IsLocallyNoetherian X]
     (D : X.IdealSheafData) (n : ℕ) (z : normalizationDistinct D n) : D.subscheme :=
-  (fibrePowerProj (divisorNormalization D) n).base
+  (AlgebraicGeometry.fibrePowerProj (divisorNormalization D) n).base
     ((normalizationDistinctOpens D n).ι.base z)
 
 /-- The morphism `Z_n ⟶ X` sends a point to the image in `X` of the point of the divisor
@@ -183,8 +183,8 @@ morphism with an étale one; and the rank of the conormal sheaf follows from Tag
 morphisms of the squares being flat. -/
 theorem isNormalizationCrossingsDivisor_of_forall_etaleChart
     {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
-    (hred : IsReduced D.subscheme)
-    (hν : Unramified (divisorNormalization D))
+    (hred : AlgebraicGeometry.IsReduced D.subscheme)
+    (hν : AlgebraicGeometry.Unramified (divisorNormalization D))
     (H : ∀ y : D.subscheme, ∃ (U : Scheme.{u}) (f : U ⟶ X) (hU : IsLocallyNoetherian U)
             (_ : Etale f), (∃ q : U, f q = D.subschemeι y) ∧
               @IsNormalizationCrossingsDivisor U hU (D.comap f)) :
@@ -206,7 +206,7 @@ theorem isNormalizationCrossingsDivisor_of_forall_etaleChart
   have hrange : ∀ z : normalizationDistinct D n,
       z ∈ Set.range (Ψ (pointBelowOfNormalizationDistinct D n z)).base := by
     intro z
-    rw [range_base_of_isPullback (hΨ (pointBelowOfNormalizationDistinct D n z)).flip]
+    rw [AlgebraicGeometry.range_base_of_isPullback (hΨ (pointBelowOfNormalizationDistinct D n z)).flip]
     exact ⟨q (pointBelowOfNormalizationDistinct D n z),
       (hq (pointBelowOfNormalizationDistinct D n z)).trans
         (normalizationDistinctToAmbient_apply D n z).symm⟩
@@ -215,20 +215,20 @@ theorem isNormalizationCrossingsDivisor_of_forall_etaleChart
     isLocallyNoetherian_normalizationDistinct D n
   -- (a) regularity of `Z_n`
   have hregular : AlgebraicGeometry.IsRegular (normalizationDistinct D n) := by
-    refine (isRegular_iff_regular_stalks _).mpr ⟨hLN, fun z => ?_⟩
+    refine (AlgebraicGeometry.isRegular_iff_regular_stalks _).mpr ⟨hLN, fun z => ?_⟩
     set y := pointBelowOfNormalizationDistinct D n z with hy
     obtain ⟨z', hz'⟩ := hrange z
     have := hU y
     have := hEt y
     obtain ⟨_, _, hcl⟩ := hNC y
-    have hz'reg := ((isRegular_iff_regular_stalks _).mp (hcl n hn).1).2 z'
-    have hmain := (isRegularLocalRing_stalk_iff_of_etale (Ψ y) z').mp hz'reg
+    have hz'reg := ((AlgebraicGeometry.isRegular_iff_regular_stalks _).mp (hcl n hn).1).2 z'
+    have hmain := (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale (Ψ y) z').mp hz'reg
     rwa [hz'] at hmain
   -- (b) the Koszul property
-  have hlci : IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D n) := by
-    let := isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
+  have hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D n) := by
+    let := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
     have hcov : Presieve.ofArrows _ Ψ ∈ Scheme.etalePrecoverage (normalizationDistinct D n) :=
-      ofArrows_mem_etalePrecoverage_iff.mpr
+      AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.mpr
         ⟨fun z => ⟨pointBelowOfNormalizationDistinct D n z, hrange z⟩, hEt⟩
     refine MorphismProperty.IsLocalAtSource.of_forall_comp hcov ?_
     rintro W g ⟨y⟩
@@ -236,14 +236,14 @@ theorem isNormalizationCrossingsDivisor_of_forall_etaleChart
     have := hU y
     have := hf y
     obtain ⟨_, _, hcl⟩ := hNC y
-    exact isLocalCompleteIntersectionMorphism_comp _ _ (hcl n hn).2.1
-      (isLocalCompleteIntersectionMorphism_of_syntomic (syntomic_of_etale (f y)))
+    exact AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _ (hcl n hn).2.1
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_syntomic (AlgebraicGeometry.syntomic_of_etale (f y)))
   -- (c) the rank of the conormal sheaf
   have := formallyUnramified_normalizationDistinctToAmbient D n
   refine ⟨hregular, hlci, ?_⟩
-  refine isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback
+  refine AlgebraicGeometry.isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback
     (normalizationDistinctToAmbient D n) n
-    (isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection _ hlci)
+    (AlgebraicGeometry.isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection _ hlci)
     fun z => ?_
   set y := pointBelowOfNormalizationDistinct D n z with hy
   obtain ⟨z', hz'⟩ := hrange z
@@ -270,29 +270,29 @@ theorem isNormalizationCrossingsDivisor_comap
     IsNormalizationCrossingsDivisor (D.comap f) := by
   obtain ⟨hred, hν, hcl⟩ := h
   have := hν
-  have hνc : Unramified (divisorNormalization (D.comap f)) :=
-    unramified_isStableUnderBaseChange.of_isPullback (isPullback_comapNormalizationMap f D) hν
-  refine ⟨ObjectProperty.IsLocal.component (P := fun Y : Scheme.{u} => IsReduced Y)
+  have hνc : AlgebraicGeometry.Unramified (divisorNormalization (D.comap f)) :=
+    AlgebraicGeometry.unramified_isStableUnderBaseChange.of_isPullback (isPullback_comapNormalizationMap f D) hν
+  refine ⟨ObjectProperty.IsLocal.component (P := fun Y : Scheme.{u} => AlgebraicGeometry.IsReduced Y)
       (etaleChartWithIdMap_mem (comapSubschemeMap f D)) (comapSubschemeMap f D) ⟨true⟩ hred,
     hνc, fun n hn => ?_⟩
   obtain ⟨Ψ, hsq⟩ := isPullback_normalizationDistinctToAmbient_comap f D n
   have := etale_of_isPullback_of_etale hsq
   obtain ⟨hreg, hlci, hconormal⟩ := hcl n hn
   refine ⟨?_, ?_, ?_⟩
-  · refine (isRegular_iff_regular_stalks _).mpr
+  · refine (AlgebraicGeometry.isRegular_iff_regular_stalks _).mpr
       ⟨isLocallyNoetherian_normalizationDistinct (D.comap f) n, fun z => ?_⟩
-    exact (isRegularLocalRing_stalk_iff_of_etale Ψ z).mpr
-      (((isRegular_iff_regular_stalks _).mp hreg).2 (Ψ z))
+    exact (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale Ψ z).mpr
+      (((AlgebraicGeometry.isRegular_iff_regular_stalks _).mp hreg).2 (Ψ z))
   · rw [← hsq.flip.isoPullback_hom_snd]
-    exact isLocalCompleteIntersectionMorphism_comp _ _
-      (isLocalCompleteIntersectionMorphism_of_isOpenImmersion hsq.flip.isoPullback.hom)
-      (isLocalCompleteIntersectionMorphism_pullback_snd
+    exact AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion hsq.flip.isoPullback.hom)
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_pullback_snd
         (normalizationDistinctToAmbient D n) f hlci)
   · have := formallyUnramified_normalizationDistinctToAmbient D n
     have := formallyUnramified_normalizationDistinctToAmbient (D.comap f) n
-    exact SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (universalConormalSheafFlatBaseChangeIso hsq)
-      (Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj Ψ _ n hconormal)
+    exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      (AlgebraicGeometry.universalConormalSheafFlatBaseChangeIso hsq)
+      (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj Ψ _ n hconormal)
 
 end Stacks.Divisors
 

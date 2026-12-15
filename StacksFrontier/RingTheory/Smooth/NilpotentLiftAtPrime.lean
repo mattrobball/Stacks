@@ -18,9 +18,11 @@ over `R` at `𝔷`.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Let `P` be formally smooth over `R`, let `J ≤ nilradical R`, let `f : Fin r → P`, and let `𝔷`
 be a prime of `P ⧸ (f)`. Suppose that `(P ⧸ JP) ⧸ (f̄)` is formally smooth over `R ⧸ J`, and that
@@ -28,9 +30,9 @@ be a prime of `P ⧸ (f)`. Suppose that `(P ⧸ JP) ⧸ (f̄)` is formally smoot
 coefficients in an ideal `q₀` contained in the preimage under `φ` of the image in `P ⧸ JP` of the
 preimage of `𝔷` in `P`. Then `P ⧸ (f)` is smooth over `R` at `𝔷`. -/
 theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRing P]
-    [Algebra R P] [FormallySmooth R P] (J : Ideal R) (hJ : J ≤ nilradical R) {r : ℕ}
+    [Algebra R P] [_root_.Algebra.FormallySmooth R P] (J : Ideal R) (hJ : J ≤ nilradical R) {r : ℕ}
     (f : Fin r → P)
-    [FormallySmooth (R ⧸ J) ((P ⧸ J.map (algebraMap R P)) ⧸
+    [_root_.Algebra.FormallySmooth (R ⧸ J) ((P ⧸ J.map (algebraMap R P)) ⧸
       Ideal.span (Set.range (Ideal.Quotient.mk (J.map (algebraMap R P)) ∘ f)))]
     {Q : Type*} [CommRing Q] (φ : Q →+* P ⧸ J.map (algebraMap R P)) (hφ : φ.Flat)
     (f₀ : Fin r → Q) (hf₀ : ∀ i, φ (f₀ i) = Ideal.Quotient.mk _ (f i)) (q₀ : Ideal Q)
@@ -38,7 +40,7 @@ theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRi
     (𝔷 : Ideal (P ⧸ Ideal.span (Set.range f))) [𝔷.IsPrime]
     (hq₀ : q₀ ≤ ((𝔷.comap (algebraMap P (P ⧸ Ideal.span (Set.range f)))).map
       (Ideal.Quotient.mk (J.map (algebraMap R P)))).comap φ) :
-    IsSmoothAt R 𝔷 := by
+    _root_.Algebra.IsSmoothAt R 𝔷 := by
   classical
   let S := P ⧸ Ideal.span (Set.range f)
   let 𝔭 : Ideal P := 𝔷.comap (algebraMap P S)
@@ -118,19 +120,19 @@ theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRi
     change Ideal.Quotient.mk JL' (algebraMap R L x) =
       Ideal.Quotient.mk JL' (algebraMap P L (algebraMap R P x))
     rw [← IsScalarTower.algebraMap_apply]
-  have : FormallySmooth (R ⧸ J) (P ⧸ JP) :=
-    FormallySmooth.of_equiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor P J).symm
-  have : FormallySmooth (P ⧸ JP) (L ⧸ JL') :=
-    FormallySmooth.of_isLocalization (Algebra.algebraMapSubmonoid (P ⧸ JP) 𝔭.primeCompl)
-  have : FormallySmooth (R ⧸ J) (L ⧸ JL') := FormallySmooth.comp (R ⧸ J) (P ⧸ JP) _
+  have : _root_.Algebra.FormallySmooth (R ⧸ J) (P ⧸ JP) :=
+    _root_.Algebra.FormallySmooth.of_equiv (Algebra.TensorProduct.quotIdealMapEquivQuotTensor P J).symm
+  have : _root_.Algebra.FormallySmooth (P ⧸ JP) (L ⧸ JL') :=
+    _root_.Algebra.FormallySmooth.of_isLocalization (Algebra.algebraMapSubmonoid (P ⧸ JP) 𝔭.primeCompl)
+  have : _root_.Algebra.FormallySmooth (R ⧸ J) (L ⧸ JL') := _root_.Algebra.FormallySmooth.comp (R ⧸ J) (P ⧸ JP) _
   -- the reduced quotient, as a localization of the global one
   let I₀ : Ideal (P ⧸ JP) := Ideal.span (Set.range (Ideal.Quotient.mk JP ∘ f))
   have hI₀ : I₀.map (algebraMap (P ⧸ JP) (L ⧸ JL')) =
       Ideal.span (Set.range (Ideal.Quotient.mk JL' ∘ fL)) := by
     rw [Ideal.map_span, ← Set.range_comp]
     rfl
-  have : FormallySmooth ((P ⧸ JP) ⧸ I₀) ((L ⧸ JL') ⧸ I₀.map (algebraMap (P ⧸ JP) (L ⧸ JL'))) :=
-    FormallySmooth.of_isLocalization (Algebra.algebraMapSubmonoid ((P ⧸ JP) ⧸ I₀)
+  have : _root_.Algebra.FormallySmooth ((P ⧸ JP) ⧸ I₀) ((L ⧸ JL') ⧸ I₀.map (algebraMap (P ⧸ JP) (L ⧸ JL'))) :=
+    _root_.Algebra.FormallySmooth.of_isLocalization (Algebra.algebraMapSubmonoid ((P ⧸ JP) ⧸ I₀)
       (Algebra.algebraMapSubmonoid (P ⧸ JP) 𝔭.primeCompl))
   have : IsScalarTower (R ⧸ J) ((P ⧸ JP) ⧸ I₀)
       ((L ⧸ JL') ⧸ I₀.map (algebraMap (P ⧸ JP) (L ⧸ JL'))) :=
@@ -139,10 +141,10 @@ theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRi
       change Ideal.Quotient.mk _ (Ideal.Quotient.mk JL' (algebraMap R L x)) =
         Ideal.Quotient.mk _ (Ideal.Quotient.mk JL' (algebraMap P L (algebraMap R P x)))
       rw [← IsScalarTower.algebraMap_apply]
-  have : FormallySmooth (R ⧸ J)
+  have : _root_.Algebra.FormallySmooth (R ⧸ J)
       ((L ⧸ JL') ⧸ Ideal.span (Set.range (Ideal.Quotient.mk JL' ∘ fL))) := by
     rw [← hI₀]
-    exact FormallySmooth.comp (R ⧸ J) ((P ⧸ JP) ⧸ I₀) _
+    exact _root_.Algebra.FormallySmooth.comp (R ⧸ J) ((P ⧸ JP) ⧸ I₀) _
   have hfm0 : Ideal.span (Set.range (Ideal.Quotient.mk JL' ∘ fL)) ≤ maximalIdeal (L ⧸ JL') := by
     rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
@@ -155,7 +157,7 @@ theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRi
       ∀ i, δ₀ (Ideal.Quotient.mk _ (fL i)) = Pi.single i 1 := by
     rw [hJL]
     exact ⟨δ.restrictScalars R, hδ⟩
-  have hFS : FormallySmooth R (L ⧸ Ideal.span (Set.range fL)) :=
+  have hFS : _root_.Algebra.FormallySmooth R (L ⧸ Ideal.span (Set.range fL)) :=
     FormallySmooth.quotient_span_of_derivation_reduction J hJ fL δ₀ hδ₀
   -- transport to the localization of `S` at `𝔷`
   let I := Ideal.span (Set.range f)
@@ -180,6 +182,7 @@ theorem isSmoothAt_quotient_span_of_reduction {R P : Type*} [CommRing R] [CommRi
       rw [← IsScalarTower.algebraMap_apply]
   let e := (IsLocalization.algEquiv 𝔷.primeCompl (Localization.AtPrime 𝔷)
     (L ⧸ I.map (algebraMap P L))).restrictScalars R
-  exact FormallySmooth.of_equiv e.symm
+  exact _root_.Algebra.FormallySmooth.of_equiv e.symm
 
 end Algebra
+end Stacks

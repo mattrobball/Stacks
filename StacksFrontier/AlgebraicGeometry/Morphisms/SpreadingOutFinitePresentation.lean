@@ -32,6 +32,7 @@ presentation instead, and no hypothesis on `X` is needed.
 * [Stacks Project, Tag 0BX6](https://stacks.math.columbia.edu/tag/0BX6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -39,6 +40,7 @@ universe u
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /--
 Suppose `X` is a scheme, `x : X` a point, and `U` a neighbourhood of `x`.
@@ -54,11 +56,11 @@ such that `A` is of finite presentation over `R`, we may lift `A ⟶ 𝒪_{X, x}
 No injectivity assumption on the germ maps of `X` is needed, unlike in
 `AlgebraicGeometry.exists_lift_of_germInjective`.
 -/
-public theorem exists_lift_of_finitePresentation {R A : CommRingCat.{u}} {X : Scheme.{u}} {x : X}
+public theorem exists_lift_of_finitePresentation {R A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     {U : X.Opens} (hxU : x ∈ U) (φ : A ⟶ X.presheaf.stalk x) (φRA : R ⟶ A) (φRX : R ⟶ Γ(X, U))
     (hφRA : RingHom.FinitePresentation φRA.hom)
     (e : φRA ≫ φ = φRX ≫ X.presheaf.germ U x hxU) :
-    ∃ (V : X.Opens) (hxV : x ∈ V) (φ' : A ⟶ Γ(X, V)) (i : V ≤ U), IsAffineOpen V ∧
+    ∃ (V : X.Opens) (hxV : x ∈ V) (φ' : A ⟶ Γ(X, V)) (i : V ≤ U), AlgebraicGeometry.IsAffineOpen V ∧
       φ = φ' ≫ X.presheaf.germ V x hxV ∧ φRX ≫ X.presheaf.map i.hom.op = φRA ≫ φ' := by
   obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU₀, hU₀U⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU U.is_open'
@@ -149,12 +151,12 @@ provided that `Y` is locally of finite presentation over `S`. No hypothesis on `
 unlike in `AlgebraicGeometry.spread_out_of_isGermInjective`.
 -/
 public theorem spread_out_of_locallyOfFinitePresentation
-    {X Y S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [LocallyOfFinitePresentation sY]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation sY]
     {x : X} {y : Y} (e : sX x = sY y) (φ : Y.presheaf.stalk y ⟶ X.presheaf.stalk x)
     (h : sY.stalkMap y ≫ φ =
       S.presheaf.stalkSpecializes (Inseparable.of_eq e).specializes ≫ sX.stalkMap x) :
     ∃ (U : X.Opens) (hxU : x ∈ U) (f : U.toScheme ⟶ Y),
-      Spec.map φ ≫ Y.fromSpecStalk y = U.fromSpecStalkOfMem x hxU ≫ f ∧
+      AlgebraicGeometry.Spec.map φ ≫ Y.fromSpecStalk y = U.fromSpecStalkOfMem x hxU ≫ f ∧
       f ≫ sY = U.ι ≫ sX := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU₀, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (sX x)) isOpen_univ
@@ -168,32 +170,32 @@ public theorem spread_out_of_locallyOfFinitePresentation
       sX.app U ≫ X.presheaf.germ (sX ⁻¹ᵁ U) x hxU :=
     calc sY.appLE U V iVU ≫ Y.presheaf.germ V y hyV ≫ φ
         = sY.app U ≫ (Y.presheaf.map (homOfLE iVU).op ≫ Y.presheaf.germ V y hyV) ≫ φ := by
-          rw [Scheme.Hom.appLE]; simp only [Category.assoc]
+          rw [AlgebraicGeometry.Scheme.Hom.appLE]; simp only [Category.assoc]
       _ = sY.app U ≫ Y.presheaf.germ (sY ⁻¹ᵁ U) y hyU ≫ φ := by
           rw [TopCat.Presheaf.germ_res]
       _ = (S.presheaf.germ U (sY y) hyU ≫ sY.stalkMap y) ≫ φ := by
-          rw [Scheme.Hom.germ_stalkMap sY U y hyU]; simp only [Category.assoc]
+          rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap sY U y hyU]; simp only [Category.assoc]
       _ = S.presheaf.germ U (sY y) hyU ≫
             S.presheaf.stalkSpecializes (Inseparable.of_eq e).specializes ≫ sX.stalkMap x := by
           rw [Category.assoc, h]
       _ = S.presheaf.germ U (sX x) hxU ≫ sX.stalkMap x := by
           rw [← Category.assoc,
             S.presheaf.germ_stalkSpecializes hyU (Inseparable.of_eq e).specializes]
-      _ = sX.app U ≫ X.presheaf.germ (sX ⁻¹ᵁ U) x hxU := Scheme.Hom.germ_stalkMap sX U x hxU
+      _ = sX.app U ≫ X.presheaf.germ (sX ⁻¹ᵁ U) x hxU := AlgebraicGeometry.Scheme.Hom.germ_stalkMap sX U x hxU
   obtain ⟨W, hxW, φ', i, hW, h₁, h₂⟩ :=
     exists_lift_of_finitePresentation (R := Γ(S, U)) (A := Γ(Y, V)) (U := sX ⁻¹ᵁ U) (x := x) hxU
       (Y.presheaf.germ _ y hyV ≫ φ) (sY.appLE U V iVU) (sX.app U)
       (sY.finitePresentation_appLE hU hV _) hcomm
-  have hfsV : Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec = Y.fromSpecStalk y :=
-    (rfl : hV.fromSpecStalk hyV = Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec).symm.trans
+  have hfsV : AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec = Y.fromSpecStalk y :=
+    (rfl : hV.fromSpecStalk hyV = AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hyV) ≫ hV.fromSpec).symm.trans
       (hV.fromSpecStalk_eq_fromSpecStalk hyV)
-  refine ⟨W, hxW, W.toSpecΓ ≫ Spec.map φ' ≫ hV.fromSpec, ?_, ?_⟩
-  · rw [W.fromSpecStalkOfMem_toSpecΓ_assoc x hxW, ← Spec.map_comp_assoc, ← h₁,
-      Spec.map_comp, Category.assoc, hfsV]
+  refine ⟨W, hxW, W.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ' ≫ hV.fromSpec, ?_, ?_⟩
+  · rw [W.fromSpecStalkOfMem_toSpecΓ_assoc x hxW, ← AlgebraicGeometry.Spec.map_comp_assoc, ← h₁,
+      AlgebraicGeometry.Spec.map_comp, Category.assoc, hfsV]
   · simp only [Category.assoc]
-    rw [← IsAffineOpen.SpecMap_appLE_fromSpec sY hU hV iVU, ← Spec.map_comp_assoc, ← h₂,
-      ← Scheme.Hom.appLE, ← hW.isoSpec_hom, IsAffineOpen.SpecMap_appLE_fromSpec sX hU hW i,
-      ← Iso.eq_inv_comp, IsAffineOpen.isoSpec_inv_ι_assoc]
+    rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec sY hU hV iVU, ← AlgebraicGeometry.Spec.map_comp_assoc, ← h₂,
+      ← AlgebraicGeometry.Scheme.Hom.appLE, ← hW.isoSpec_hom, AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec sX hU hW i,
+      ← Iso.eq_inv_comp, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι_assoc]
 
 /--
 Given `S`-schemes `X Y`, a point `x : X`, and an `S`-morphism `φ : Spec 𝒪_{X, x} ⟶ Y`, we may
@@ -202,23 +204,24 @@ spread it out to an `S`-morphism `f : U ⟶ Y` on an open neighbourhood `U` of `
 `AlgebraicGeometry.spread_out_of_isGermInjective'`.
 -/
 public theorem spread_out_of_locallyOfFinitePresentation'
-    {X Y S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [LocallyOfFinitePresentation sY]
-    {x : X} (φ : Spec (X.presheaf.stalk x) ⟶ Y)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation sY]
+    {x : X} (φ : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ Y)
     (h : φ ≫ sY = X.fromSpecStalk x ≫ sX) :
     ∃ (U : X.Opens) (hxU : x ∈ U) (f : U.toScheme ⟶ Y),
       φ = U.fromSpecStalkOfMem x hxU ≫ f ∧ f ≫ sY = U.ι ≫ sX := by
-  have := spread_out_of_locallyOfFinitePresentation sX sY ?_ (Scheme.stalkClosedPointTo φ) ?_
-  · simpa only [Scheme.Spec_stalkClosedPointTo_fromSpecStalk] using this
+  have := spread_out_of_locallyOfFinitePresentation sX sY ?_ (AlgebraicGeometry.Scheme.stalkClosedPointTo φ) ?_
+  · simpa only [AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk] using this
   · refine .trans ?_
-      (Scheme.Hom.comp_apply φ sY (IsLocalRing.closedPoint (X.presheaf.stalk x)))
-    rw [h, Scheme.Hom.comp_apply (X.fromSpecStalk x) sX
-      (IsLocalRing.closedPoint (X.presheaf.stalk x)), Scheme.fromSpecStalk_closedPoint]
-  · apply Spec.map_injective
+      (AlgebraicGeometry.Scheme.Hom.comp_apply φ sY (IsLocalRing.closedPoint (X.presheaf.stalk x)))
+    rw [h, AlgebraicGeometry.Scheme.Hom.comp_apply (X.fromSpecStalk x) sX
+      (IsLocalRing.closedPoint (X.presheaf.stalk x)), AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
+  · apply AlgebraicGeometry.Spec.map_injective
     rw [← cancel_mono (S.fromSpecStalk _)]
-    simpa only [Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkMap_fromSpecStalk,
-      Scheme.Spec_stalkClosedPointTo_fromSpecStalk_assoc,
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    simpa only [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
+      AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk_assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
 end AlgebraicGeometry
 
 end
+end Stacks

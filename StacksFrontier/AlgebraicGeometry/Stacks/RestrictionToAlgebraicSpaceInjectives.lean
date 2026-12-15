@@ -86,15 +86,17 @@ parts for abelian sheaves in the universe of the schemes with no size hypothesis
 * [Stacks Project, Tag 04BH](https://stacks.math.columbia.edu/tag/04BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe t u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -161,9 +163,9 @@ theorem smallEtale_hasEqualizers : HasEqualizers (SmallEtale B S hS F) := by
 /-- **Stacks 073M, equation 075K.** The restriction `ℱ|_{F_étale} = i_F^{-1}ℱ = π_{F,*}ℱ` of an
 abelian sheaf on the inherited étale site of `𝒳` to the small étale site of the algebraic space
 `F`. -/
-noncomputable abbrev restrictionAbSheafFunctor (hp : p.IsFiberedInGroupoids)
+noncomputable abbrev restrictionAbSheafFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Sheaf (BigFppfOver.associatedTopology B S hS p .etale) Ab.{t} ⥤
       Sheaf (SmallEtale.topology B S hS F) Ab.{t} :=
   letI := restrictionFunctor_isContinuous B S hS F p hp e
@@ -172,9 +174,9 @@ noncomputable abbrev restrictionAbSheafFunctor (hp : p.IsFiberedInGroupoids)
 
 /-- The restriction functor on abelian sheaves has an exact additive left adjoint, the lower
 shriek functor. -/
-private theorem exists_exact_leftAdjoint_restrictionAbSheafFunctor (hp : p.IsFiberedInGroupoids)
+private theorem exists_exact_leftAdjoint_restrictionAbSheafFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     [HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{t}]
     [HasSheafify (SmallEtale.topology B S hS F) Ab.{t}]
     [∀ G : (SmallEtale B S hS F)ᵒᵖ ⥤ Ab.{t},
@@ -205,9 +207,9 @@ private theorem exists_exact_leftAdjoint_restrictionAbSheafFunctor (hp : p.IsFib
 big fppf site of `S` representable by the algebraic space `F`. If `I` is injective in
 `Ab(𝒳_étale)`, then `I|_{F_étale}` is injective in `Ab(F_étale)`. -/
 @[stacks 075L "part (1), injective abelian sheaves"]
-theorem injective_restrictionAbSheafFunctor_obj (hp : p.IsFiberedInGroupoids)
+theorem injective_restrictionAbSheafFunctor_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     [HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{t}]
     [HasSheafify (SmallEtale.topology B S hS F) Ab.{t}]
     [∀ G : (SmallEtale B S hS F)ᵒᵖ ⥤ Ab.{t},
@@ -223,9 +225,9 @@ theorem injective_restrictionAbSheafFunctor_obj (hp : p.IsFiberedInGroupoids)
 big fppf site of `S` representable by the algebraic space `F`. If `I` is a K-injective complex
 in `Ab(𝒳_étale)`, then `I|_{F_étale}` is a K-injective complex in `Ab(F_étale)`. -/
 @[stacks 075L "part (2), K-injective complexes"]
-theorem isKInjective_restrictionAbSheafFunctor_obj (hp : p.IsFiberedInGroupoids)
+theorem isKInjective_restrictionAbSheafFunctor_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     [HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) Ab.{t}]
     [HasSheafify (SmallEtale.topology B S hS F) Ab.{t}]
     [∀ G : (SmallEtale B S hS F)ᵒᵖ ⥤ Ab.{t},
@@ -241,3 +243,4 @@ theorem isKInjective_restrictionAbSheafFunctor_obj (hp : p.IsFiberedInGroupoids)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

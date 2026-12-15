@@ -87,9 +87,10 @@ the separate equation `unitTensorIsoAux_naturality`.
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial TensorProduct
 
 universe v₀ u₀ u
@@ -166,12 +167,12 @@ variable {C : Type u₀} [Category.{v₀} C] {E E' : Cᵒᵖ ⥤ Type u₀} (ε 
   (R : Cᵒᵖ ⥤ CommRingCat.{u₀})
   (N : PresheafOfModules.{u₀} (R ⋙ forget₂ CommRingCat.{u₀} RingCat.{u₀}))
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 /-- The identification of `R[E] ⊗_R N` with the copower of `N` by `E` is natural in `E`. -/
 theorem freeTensorCopowerIso_reindex :
     (toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map
-          (tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N)) ≫
+          (Stacks.PresheafOfModules.tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N)) ≫
         (freeTensorCopowerIso E' R N).hom =
       (freeTensorCopowerIso E R N).hom ≫
         copowerReindex ε ((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).obj N) := by
@@ -184,9 +185,9 @@ theorem freeTensorCopowerIso_reindex :
   have h1 : AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N X).inv
       (Finsupp.single e m) = _ :=
     freeTensorCopowerIsoApp_inv_single E R N X e m
-  have h2 : Hom.app (tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N)) X
+  have h2 : Hom.app (Stacks.PresheafOfModules.tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N)) X
       (ModuleCat.freeMk (R := (R.obj X : Type u₀)) e ⊗ₜ[(R.obj X : Type u₀)] m) = _ :=
-    tensorHom_tmul ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N) X _ m
+    Stacks.PresheafOfModules.tensorHom_tmul ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N) X _ m
   have h3 : AddCommGrpCat.Hom.hom ((copowerReindex ε
       ((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).obj N)).app X) (Finsupp.single e m) = _ :=
     copowerReindex_app_single ε _ X e m
@@ -195,14 +196,14 @@ theorem freeTensorCopowerIso_reindex :
     freeTensorCopowerIsoApp_inv_single E' R N X _ m
   change AddCommGrpCat.Hom.hom
       (((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map
-        (tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N))).app X)
+        (Stacks.PresheafOfModules.tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N))).app X)
       (AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E R N X).inv (Finsupp.single e m)) =
     AddCommGrpCat.Hom.hom (freeTensorCopowerIsoApp E' R N X).inv
       (AddCommGrpCat.Hom.hom ((copowerReindex ε
         ((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).obj N)).app X) (Finsupp.single e m))
   refine Eq.trans (congrArg (AddCommGrpCat.Hom.hom
     (((toPresheaf (R ⋙ forget₂ CommRingCat RingCat)).map
-      (tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N))).app X)) h1) ?_
+      (Stacks.PresheafOfModules.tensorHom ((free (R ⋙ forget₂ CommRingCat RingCat)).map ε) (𝟙 N))).app X)) h1) ?_
   refine Eq.trans h2 ?_
   refine Eq.trans ?_ (congrArg (AddCommGrpCat.Hom.hom
     (freeTensorCopowerIsoApp E' R N X).inv) h3).symm
@@ -220,8 +221,9 @@ end CategoryTheory
 /-! ### The free presheaf of modules over the integers is natural in the presheaf of labels -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 section FreeAb
 
@@ -230,7 +232,7 @@ variable {C : Type u₀} [Category.{v₀} C] {E E' : Cᵒᵖ ⥤ Type u₀} (ε 
 /-- The underlying presheaf of abelian groups of the free presheaf of modules on `E` over the
 constant presheaf of rings `ℤ` is natural in `E`. -/
 theorem freeObjToPresheafIso_naturality :
-    (toPresheaf (intRingPresheaf C)).map ((free (intRingPresheaf C)).map ε) ≫
+    (_root_.PresheafOfModules.toPresheaf (intRingPresheaf C)).map ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε) ≫
         (freeObjToPresheafIso E').hom =
       (freeObjToPresheafIso E).hom ≫
         Functor.whiskerRight ε AddCommGrpCat.freeIntModule.{u₀} := by
@@ -240,12 +242,12 @@ theorem freeObjToPresheafIso_naturality :
   apply Finsupp.addHom_ext
   intro x c
   change AddCommGrpCat.Hom.hom
-      (((toPresheaf (intRingPresheaf C)).map ((free (intRingPresheaf C)).map ε)).app X)
+      (((_root_.PresheafOfModules.toPresheaf (intRingPresheaf C)).map ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε)).app X)
       (Finsupp.single x c) =
     AddCommGrpCat.Hom.hom ((Functor.whiskerRight ε AddCommGrpCat.freeIntModule.{u₀}).app X)
       (Finsupp.single x c)
   have hl : AddCommGrpCat.Hom.hom
-      (((toPresheaf (intRingPresheaf C)).map ((free (intRingPresheaf C)).map ε)).app X)
+      (((_root_.PresheafOfModules.toPresheaf (intRingPresheaf C)).map ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε)).app X)
       (Finsupp.single x c) = Finsupp.single (ConcreteCategory.hom (ε.app X) x) c := by
     change Finsupp.mapDomain (ConcreteCategory.hom (ε.app X)) (Finsupp.single x c) = _
     rw [Finsupp.mapDomain_single]
@@ -258,7 +260,7 @@ theorem freeObjToPresheafIso_naturality :
 /-- The identification of the free presheaf of modules on `E` with the free abelian presheaf on
 `E` is natural in `E`. -/
 theorem freeObjToFreeAbIso_naturality :
-    (toPresheaf (intRingPresheaf C)).map ((free (intRingPresheaf C)).map ε) ≫
+    (_root_.PresheafOfModules.toPresheaf (intRingPresheaf C)).map ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε) ≫
         (freeObjToFreeAbIso E').hom =
       (freeObjToFreeAbIso E).hom ≫ Functor.whiskerRight ε AddCommGrpCat.free.{u₀} :=
   square_comp (freeObjToPresheafIso_naturality ε) <| NatTrans.ext <| funext fun X ↦
@@ -273,13 +275,13 @@ variable {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u₀}}
 labels.** -/
 theorem sheafifyFreeObjIso_naturality :
     (SheafOfModules.toSheaf R).map
-          ((sheafification α).map ((free (intRingPresheaf C)).map ε)) ≫
+          ((_root_.PresheafOfModules.sheafification α).map ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε)) ≫
         (sheafifyFreeObjIso α E').hom =
       (sheafifyFreeObjIso α E).hom ≫
         (presheafToSheaf J AddCommGrpCat.{u₀}).map
           (Functor.whiskerRight ε AddCommGrpCat.free.{u₀}) :=
-  square_comp ((sheafificationCompToSheaf α).hom.naturality
-      ((free (intRingPresheaf C)).map ε))
+  square_comp ((_root_.PresheafOfModules.sheafificationCompToSheaf α).hom.naturality
+      ((_root_.PresheafOfModules.free (intRingPresheaf C)).map ε))
     (square_map (presheafToSheaf J AddCommGrpCat.{u₀}) _ _ _ _
       (freeObjToFreeAbIso_naturality ε))
 
@@ -289,7 +291,7 @@ end FreeAb
 
 section MixedLeft
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₀} [Category.{v₀} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u₀} RingCat.{u₀})]
@@ -371,7 +373,7 @@ end PresheafOfModules
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor PresheafOfModules
+open Stacks.DerivedTensor.AbelianSheaves Stacks.SheafOfModules.Tensor PresheafOfModules _root_.PresheafOfModules
 
 /-! ### The simplex-coefficient identification is natural in the degree -/
 
@@ -590,7 +592,7 @@ theorem barTermIsoIntegerTensor_face {n m : SimplexCategory} (θ : n ⟶ m)
       (square_map (moduleEquivalence S.totalTopology).functor _ _ _ _
         (barTensorIso_face S θ F))
       (square_comp
-        ((sheafificationCompToSheaf
+        ((_root_.PresheafOfModules.sheafificationCompToSheaf
           (Sheaf.toRingCatMap S.totalTopology (intUnit S))).hom.naturality
             (tensorHom
               ((free (intPresheaf S ⋙ forget₂ CommRingCat RingCat)).map
@@ -842,7 +844,7 @@ def unitTensorIsoAux (F : Sheaf S.totalTopology Ab.{u}) :
           ((moduleEquivalence S.totalTopology).inverse.obj (totalIntegerSheaf S),
             barModule S F)) ≅ F :=
   (moduleEquivalence S.totalTopology).functor.mapIso (pointTensorIso S F) ≪≫
-    (sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
+    (_root_.PresheafOfModules.sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
         (tensorObj (freeObj (pointPresheaf S)) (barRestrict S F)) ≪≫
       (presheafToSheaf S.totalTopology Ab.{u}).mapIso
           (freeTensorCopowerIso (pointPresheaf S) (intPresheaf S) (barRestrict S F)) ≪≫
@@ -850,13 +852,13 @@ def unitTensorIsoAux (F : Sheaf S.totalTopology Ab.{u}) :
             ((copowerPresheaf (pointPresheaf S)).mapIso (barCounitIso S F)) ≪≫
           (presheafToSheaf S.totalTopology Ab.{u}).mapIso (copowerPointIso S F.obj) ≪≫
             (@asIso _ _ _ _ _
-              (isIso_sheafificationAdjunction_counit (J := S.totalTopology) (D := Ab.{u}) F))
+              (CategoryTheory.isIso_sheafificationAdjunction_counit (J := S.totalTopology) (D := Ab.{u}) F))
 
 /-- `unitTensorIsoAux`, written out. -/
 theorem unitTensorIsoAux_hom (F : Sheaf S.totalTopology Ab.{u}) :
     (unitTensorIsoAux S F).hom =
       ((moduleEquivalence S.totalTopology).functor.mapIso (pointTensorIso S F)).hom ≫
-        ((sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
+        ((_root_.PresheafOfModules.sheafificationCompToSheaf (Sheaf.toRingCatMap S.totalTopology (intUnit S))).app
             (tensorObj (freeObj (pointPresheaf S)) (barRestrict S F))).hom ≫
           ((presheafToSheaf S.totalTopology Ab.{u}).mapIso
               (freeTensorCopowerIso (pointPresheaf S) (intPresheaf S)
@@ -865,7 +867,7 @@ theorem unitTensorIsoAux_hom (F : Sheaf S.totalTopology Ab.{u}) :
                 ((copowerPresheaf (pointPresheaf S)).mapIso (barCounitIso S F))).hom ≫
               ((presheafToSheaf S.totalTopology Ab.{u}).mapIso
                   (copowerPointIso S F.obj)).hom ≫
-                (sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F :=
+                (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F :=
   rfl
 
 /-- Tensoring with `ℤ` as an endofunctor of abelian sheaves on the total site. -/
@@ -897,7 +899,7 @@ theorem unitTensorIsoAux_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F
     (square_map (moduleEquivalence S.totalTopology).functor _ _ _ _
       (pointTensorIso_naturality S α))
     (square_comp
-      ((sheafificationCompToSheaf
+      ((_root_.PresheafOfModules.sheafificationCompToSheaf
         (Sheaf.toRingCatMap S.totalTopology (intUnit S))).hom.naturality
           (tensorHom (𝟙 (freeObj (pointPresheaf S)))
             ((restrictSheafFunctor.{u, u, u, u} S.totalTopology (intUnit S)).map
@@ -915,7 +917,7 @@ theorem unitTensorIsoAux_naturality {F G : Sheaf S.totalTopology Ab.{u}} (α : F
             (square_map (presheafToSheaf S.totalTopology Ab.{u}) _ _ _ _
               (copowerPointIso_naturality S
                 ((sheafToPresheaf S.totalTopology Ab.{u}).map α)))
-            ((sheafificationAdjunction S.totalTopology Ab.{u}).counit.naturality α)))))
+            ((CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.naturality α)))))
 
 /-- **The unit identification `ℤ ⊗_ℤ - ≅ 𝟭`**, as an isomorphism of endofunctors. -/
 def unitTensorIso : unitIntegerTensorAb S ≅ 𝟭 (Sheaf S.totalTopology Ab.{u}) :=
@@ -988,9 +990,9 @@ theorem presheafAugmentation_comp_counit (F : Sheaf S.totalTopology Ab.{u}) :
     (presheafToSheaf S.totalTopology Ab.{u}).map
           ((simplexCoefficientAugmentation' (totalSimplexDegree S).leftOp F.obj).app
             (Opposite.op ⦋0⦌)) ≫
-        (sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F =
+        (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F =
       barAugmentation' S F :=
-  congrArg (fun t => t ≫ (sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F)
+  congrArg (fun t => t ≫ (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F)
     (Category.comp_id _).symm
 
 /-- **`barTermIsoIntegerTensor` is compatible with the augmentation.** -/
@@ -1014,12 +1016,12 @@ theorem barTermIsoIntegerTensor_augmentation (F : Sheaf S.totalTopology Ab.{u}) 
             (copowerReindex (stdSimplexPresheafToPoint' S ⦋0⦌) F.obj) ≫
           (((presheafToSheaf S.totalTopology Ab.{u}).mapIso
               (copowerPointIso S F.obj)).hom ≫
-            (sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F) =
+            (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F) =
         ((presheafToSheaf S.totalTopology Ab.{u}).mapIso
             (copowerStdSimplexIso S ⦋0⦌ F.obj)).hom ≫ barAugmentation' S F := by
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg
-      (fun t => t ≫ (sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F)
+      (fun t => t ≫ (CategoryTheory.sheafificationAdjunction S.totalTopology Ab.{u}).counit.app F)
       (((presheafToSheaf S.totalTopology Ab.{u}).map_comp _ _).symm.trans
         ((congrArg (presheafToSheaf S.totalTopology Ab.{u}).map
           (copowerPointIso_simplexCoefficientAugmentation S F)).trans
@@ -1035,7 +1037,7 @@ theorem barTermIsoIntegerTensor_augmentation (F : Sheaf S.totalTopology Ab.{u}) 
     exact square_comp
       (square_map (moduleEquivalence S.totalTopology).functor _ _ _ _ hstep1)
       (square_comp
-        ((sheafificationCompToSheaf
+        ((_root_.PresheafOfModules.sheafificationCompToSheaf
           (Sheaf.toRingCatMap S.totalTopology (intUnit S))).hom.naturality
             (tensorHom
               ((free (intPresheaf S ⋙ forget₂ CommRingCat RingCat)).map
@@ -1067,3 +1069,4 @@ end Augmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

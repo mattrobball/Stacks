@@ -40,7 +40,8 @@ of rings `ExtensionByZeroModules.resRing U O`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
@@ -64,3 +65,4 @@ instance preservesInjectiveObjects_jStar : (jStar U O).PreservesInjectiveObjects
     ⟨jShriek_preservesFiniteLimits U O, inferInstance⟩
 
 end ExtensionByZeroModules
+end Stacks

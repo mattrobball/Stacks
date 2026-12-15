@@ -41,9 +41,10 @@ for; its hypothesis is the equality of the image of the point with the given poi
 * [Stacks Project, Tag 0B2E](https://stacks.math.columbia.edu/tag/0B2E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory IsLocalRing
 
 universe u
 
@@ -58,6 +59,7 @@ public theorem IsPurelyInseparable.of_bijective_algebraMap {F E : Type*} [Field 
   (AlgEquiv.ofBijective (Algebra.ofId F E) h).isPurelyInseparable
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.stalkMapAlgebra
   AlgebraicGeometry.stalkMapIsLocalHom AlgebraicGeometry.residueFieldMapAlgebra
@@ -65,7 +67,7 @@ attribute [local instance] AlgebraicGeometry.stalkMapAlgebra
 /-- **The residue field extension at a closed point over an algebraically closed field is
 separable**, being an isomorphism: both residue fields are the ground field. -/
 public theorem isSeparable_residueField_of_isClosed {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType (f ≫ q)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)]
     (x : X) (hx : IsClosed ({x} : Set X)) :
     Algebra.IsSeparable (Y.residueField (f.base x)) (X.residueField x) :=
   have : IsIso (f.residueFieldMap x) := isIso_residueFieldMap_of_isClosed f q x hx
@@ -76,7 +78,7 @@ public theorem isSeparable_residueField_of_isClosed {k : Type u} [Field k] [IsAl
 inseparable**, being an isomorphism. The algebra structure is the one attached to the composite of
 the residue-field comparison at the image with the residue-field map, as in Tag 04DG. -/
 public theorem isPurelyInseparable_residueField_of_isClosed {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType (f ≫ q)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)]
     (s : Y) (x : X) (hxs : f.base x = s) (hx : IsClosed ({x} : Set X)) :
     letI := ((Y.residueFieldCongr hxs).inv ≫ f.residueFieldMap x).hom.toAlgebra
     IsPurelyInseparable (Y.residueField s) (X.residueField x) := by
@@ -89,3 +91,4 @@ public theorem isPurelyInseparable_residueField_of_isClosed {k : Type u} [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

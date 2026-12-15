@@ -39,44 +39,46 @@ and quasi-compact.
 * [Stacks Project, Tag 0B7R](https://stacks.math.columbia.edu/tag/0B7R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 
-private theorem flat_ker_subschemeι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [hClosed : IsClosedImmersion f] [hFlat : Flat f] : Flat f.ker.subschemeι := by
-  let A : MorphismProperty.Over @IsClosedImmersion ⊤ Y :=
+private theorem flat_ker_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [hClosed : AlgebraicGeometry.IsClosedImmersion f] [hFlat : AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat f.ker.subschemeι := by
+  let A : MorphismProperty.Over @AlgebraicGeometry.IsClosedImmersion ⊤ Y :=
     MorphismProperty.Over.mk ⊤ f hClosed
-  let : Category (MorphismProperty.Over @IsClosedImmersion ⊤ Y) := by
-    change Category (MorphismProperty.Comma (Functor.id Scheme)
-      (Functor.fromPUnit.{0} Y) @IsClosedImmersion ⊤ ⊤)
-    exact @MorphismProperty.Comma.instCategory Scheme inferInstance
-      (Discrete PUnit.{1}) inferInstance Scheme inferInstance (Functor.id Scheme)
+  let : Category (MorphismProperty.Over @AlgebraicGeometry.IsClosedImmersion ⊤ Y) := by
+    change Category (MorphismProperty.Comma (Functor.id AlgebraicGeometry.Scheme)
+      (Functor.fromPUnit.{0} Y) @AlgebraicGeometry.IsClosedImmersion ⊤ ⊤)
+    exact @MorphismProperty.Comma.instCategory AlgebraicGeometry.Scheme inferInstance
+      (Discrete PUnit.{1}) inferInstance AlgebraicGeometry.Scheme inferInstance (Functor.id AlgebraicGeometry.Scheme)
       (Functor.fromPUnit.{0} Y)
-      @IsClosedImmersion ⊤ ⊤ inferInstance inferInstance
-  let E := IsClosedImmersion.overEquivIdealSheafData Y
+      @AlgebraicGeometry.IsClosedImmersion ⊤ ⊤ inferInstance inferInstance
+  let E := AlgebraicGeometry.IsClosedImmersion.overEquivIdealSheafData Y
   let hunit := E.unitIso.app (Opposite.op A)
   let e := Iso.unop hunit
-  let eOver := (MorphismProperty.Over.forget @IsClosedImmersion ⊤ Y).mapIso e
+  let eOver := (MorphismProperty.Over.forget @AlgebraicGeometry.IsClosedImmersion ⊤ Y).mapIso e
   let eScheme := (Over.forget Y).mapIso eOver
   have hfac : eScheme.hom ≫ f = f.ker.subschemeι := by
     change eOver.hom.left ≫ f = f.ker.subschemeι
     exact Over.w eOver.hom
   rw [← hfac]
-  exact @Flat.comp _ _ _ eScheme.hom f inferInstance hFlat
+  exact @AlgebraicGeometry.Flat.comp _ _ _ eScheme.hom f inferInstance hFlat
 
-private theorem ker_eq_of_flat_closedImmersion_range_eq {X Y Z : Scheme.{u}}
-    (f : X ⟶ Z) (g : Y ⟶ Z) [IsClosedImmersion f] [IsClosedImmersion g]
-    [Flat f] [Flat g] (h : Set.range f = Set.range g) : f.ker = g.ker := by
+private theorem ker_eq_of_flat_closedImmersion_range_eq {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Z) (g : Y ⟶ Z) [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.IsClosedImmersion g]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat g] (h : Set.range f = Set.range g) : f.ker = g.ker := by
   refine (AlgebraicGeometry.support_bijOn_flat_closedImmersions Z).injOn (flat_ker_subschemeι f)
     (flat_ker_subschemeι g) (TopologicalSpace.Closeds.ext ?_)
-  rw [Scheme.Hom.support_ker, Scheme.Hom.support_ker, h]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.Hom.support_ker, h]
 
 private theorem grpHom_of_factor {C : Type u} [Category C]
     [CartesianMonoidalCategory C] {A B T : Grp C}
@@ -132,9 +134,9 @@ private theorem connectedSpace_of_range_connectedComponent {X Y : Type*}
   exact ⟨⟨x⟩⟩
 
 private theorem exists_flat_identityComponent_ideal (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     ∃ I : G.X.left.IdealSheafData,
-      Flat I.subschemeι ∧
+      AlgebraicGeometry.Flat I.subschemeι ∧
         I.support = ⟨connectedComponent (identityPoint k G),
           isClosed_connectedComponent⟩ := by
   let Z : TopologicalSpace.Closeds G.X.left :=
@@ -148,8 +150,8 @@ private theorem exists_flat_identityComponent_ideal (k : Type u) [Field k]
 /-- A morphism in `Over (Spec k)` into `G` whose range lies in the support of a flat closed
 subscheme factors through it. -/
 private theorem exists_factor_of_range_subset_support (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
-    (hFlat : Flat I.subschemeι) (X : Over (Spec (.of k))) (f : X ⟶ G.X)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (hFlat : AlgebraicGeometry.Flat I.subschemeι) (X : Over (AlgebraicGeometry.Spec (.of k))) (f : X ⟶ G.X)
     (hf : Set.range f.left ⊆ I.support) :
     ∃ m : X ⟶ Over.mk (I.subschemeι ≫ G.X.hom), m ≫ Over.homMk I.subschemeι = f := by
   let := hFlat
@@ -160,65 +162,65 @@ private theorem exists_factor_of_range_subset_support (k : Type u) [Field k]
   exact ⟨Over.homMk m₀ hw, Over.OverMorphism.ext hm₀⟩
 
 private theorem exists_identityUnit_factor (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
-    (hFlat : Flat I.subschemeι)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (hFlat : AlgebraicGeometry.Flat I.subschemeι)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩) :
-    ∃ e : Over.mk (𝟙 (Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom),
+    ∃ e : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom),
       e ≫ Over.homMk I.subschemeι = η[G.X] := by
   have hrange : Set.range (η[G.X]).left ⊆ I.support := by
     rw [hSupport]
     rintro _ ⟨s, rfl⟩
     change (η[G.X]).left s ∈ connectedComponent
       (identityPoint k G)
-    have : Subsingleton (↥((𝟙_ (Over (Spec (.of k)))).left)) := by
+    have : Subsingleton (↥((𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left)) := by
       change Subsingleton (PrimeSpectrum k)
       exact Ring.KrullDimLE.subsingleton_primeSpectrum k
-    obtain rfl : s = (default : Spec (.of k)) := Subsingleton.elim _ _
+    obtain rfl : s = (default : AlgebraicGeometry.Spec (.of k)) := Subsingleton.elim _ _
     exact mem_connectedComponent
   exact exists_factor_of_range_subset_support k G I hFlat _ η[G.X] hrange
 
 private theorem idealSubscheme_connected (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩) :
     ConnectedSpace I.subscheme := by
   apply connectedSpace_of_range_connectedComponent I.subschemeι
-    (IsClosedImmersion.isClosedEmbedding _) (identityPoint k G)
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding _) (identityPoint k G)
   rw [I.range_subschemeι, hSupport]
   rfl
 
 @[sga "3 IX 5.5" "more general"]
 private theorem idealSubscheme_geometricallyConnected (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩)
-    (e : Over.mk (𝟙 (Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom)) :
-    GeometricallyConnected (I.subschemeι ≫ G.X.hom) := by
+    (e : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom)) :
+    AlgebraicGeometry.GeometricallyConnected (I.subschemeι ≫ G.X.hom) := by
   have := idealSubscheme_connected k G I hSupport
   exact geometricallyConnected_of_connectedSpace_of_section _ e.left e.w
 
 private theorem identityProduct_connected (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩)
-    (e : Over.mk (𝟙 (Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom)) :
+    (e : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom)) :
     ConnectedSpace (MonoidalCategoryStruct.tensorObj
       (Over.mk (I.subschemeι ≫ G.X.hom)) (Over.mk (I.subschemeι ≫ G.X.hom))).left := by
   let p := I.subschemeι ≫ G.X.hom
   let : ConnectedSpace I.subscheme := idealSubscheme_connected k G I hSupport
-  let : GeometricallyConnected p := idealSubscheme_geometricallyConnected k G I hSupport e
-  let : UniversallyOpen p := by infer_instance
-  let : GeometricallyConnected (pullback.fst p p) := inferInstance
-  have : GeometricallyConnected
+  let : AlgebraicGeometry.GeometricallyConnected p := idealSubscheme_geometricallyConnected k G I hSupport e
+  let : AlgebraicGeometry.UniversallyOpen p := by infer_instance
+  let : AlgebraicGeometry.GeometricallyConnected (pullback.fst p p) := inferInstance
+  have : AlgebraicGeometry.GeometricallyConnected
       (MonoidalCategoryStruct.tensorObj (Over.mk p) (Over.mk p)).hom := by
-    simpa [Over.tensorObj_hom] using GeometricallyConnected.comp (pullback.fst p p) p
-  exact GeometricallyConnected.connectedSpace_of_subsingleton
+    simpa [Over.tensorObj_hom] using AlgebraicGeometry.GeometricallyConnected.comp (pullback.fst p p) p
+  exact AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton
     (MonoidalCategoryStruct.tensorObj (Over.mk p) (Over.mk p)).hom
 
 private theorem exists_identityInverse_factor (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
-    (hFlat : Flat I.subschemeι)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (hFlat : AlgebraicGeometry.Flat I.subschemeι)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩) :
     ∃ i : Over.mk (I.subschemeι ≫ G.X.hom) ⟶ Over.mk (I.subschemeι ≫ G.X.hom),
@@ -229,7 +231,7 @@ private theorem exists_identityInverse_factor (k : Type u) [Field k]
       (show η[G.X] ≫ ι[G.X] = η[G.X] by simp)
     change (ι[G.X]).left ((η[G.X]).left (IsLocalRing.closedPoint k)) =
       (η[G.X]).left (IsLocalRing.closedPoint k) at hp
-    have hpoint : (default : Spec (.of k)) = IsLocalRing.closedPoint k := Subsingleton.elim _ _
+    have hpoint : (default : AlgebraicGeometry.Spec (.of k)) = IsLocalRing.closedPoint k := Subsingleton.elim _ _
     simpa [identityPoint, hpoint] using hp
   have himage := Continuous.image_connectedComponent_subset
     (ι[G.X]).left.continuous (identityPoint k G)
@@ -251,23 +253,23 @@ private theorem exists_identityInverse_factor (k : Type u) [Field k]
   exact exists_factor_of_range_subset_support k G I hFlat _ (j ≫ ι[G.X]) hrange
 
 private theorem exists_identityMul_factor (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) (I : G.X.left.IdealSheafData)
-    (hFlat : Flat I.subschemeι)
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (I : G.X.left.IdealSheafData)
+    (hFlat : AlgebraicGeometry.Flat I.subschemeι)
     (hSupport : I.support =
       ⟨connectedComponent (identityPoint k G), isClosed_connectedComponent⟩)
-    (e : Over.mk (𝟙 (Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom))
+    (e : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ Over.mk (I.subschemeι ≫ G.X.hom))
     (he : e ≫ Over.homMk I.subschemeι = η[G.X]) :
     ∃ m : MonoidalCategoryStruct.tensorObj
       (Over.mk (I.subschemeι ≫ G.X.hom)) (Over.mk (I.subschemeι ≫ G.X.hom)) ⟶
       Over.mk (I.subschemeι ≫ G.X.hom),
       m ≫ Over.homMk I.subschemeι =
         ((Over.homMk I.subschemeι) ⊗ₘ (Over.homMk I.subschemeι)) ≫ μ[G.X] := by
-  let H : Over (Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
+  let H : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
   let j : H ⟶ G.X := Over.homMk I.subschemeι
   let D := MonoidalCategoryStruct.tensorObj H H
   let g : D ⟶ G.X := (j ⊗ₘ j) ≫ μ[G.X]
-  let u : Over.mk (𝟙 (Spec (.of k))) ⟶ D :=
-    (MonoidalCategoryStruct.leftUnitor (Over.mk (𝟙 (Spec (.of k))))).inv ≫ (e ⊗ₘ e)
+  let u : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ D :=
+    (MonoidalCategoryStruct.leftUnitor (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))))).inv ≫ (e ⊗ₘ e)
   let : ConnectedSpace D.left := identityProduct_connected k G I hSupport e
   have hcomp := tensorHom_comp_tensorHom e e j j
   have hu : u ≫ g = η[G.X] := by
@@ -276,10 +278,10 @@ private theorem exists_identityMul_factor (k : Type u) [Field k]
     rw [← Category.assoc (e ⊗ₘ e) (j ⊗ₘ j) μ[G.X], hcomp, he, MonObj.one_mul_hom]
     simp
   have hpoint : identityPoint k G ∈ Set.range g.left := by
-    let x : Spec (.of k) := default
+    let x : AlgebraicGeometry.Spec (.of k) := default
     refine ⟨u.left x, ?_⟩
     have hp := congrArg (fun f => f.left x) hu
-    simp only [Over.comp_left, Scheme.Hom.comp_apply] at hp
+    simp only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] at hp
     simpa [identityPoint] using hp
   have hrange : Set.range g.left ⊆ I.support := by
     rw [hSupport]
@@ -293,16 +295,16 @@ private theorem exists_identityMul_factor (k : Type u) [Field k]
 connected component of its identity. -/
 @[sga "3 VIA 2.6.5" "(i), (i)(b)"]
 theorem exists_identityComponent_subgroup (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     ∃ K : ClosedSubgroupScheme G,
       Set.range K.ι.hom.hom.left =
         connectedComponent (identityPoint k G) ∧
-      Flat K.ι.hom.hom.left := by
+      AlgebraicGeometry.Flat K.ι.hom.hom.left := by
   obtain ⟨I, hFlat, hSupport⟩ := exists_flat_identityComponent_ideal k G
-  let H : Over (Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
+  let H : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (I.subschemeι ≫ G.X.hom)
   let j : H ⟶ G.X := Over.homMk I.subschemeι
-  let : IsClosedImmersion j.left := by
-    change IsClosedImmersion I.subschemeι
+  let : AlgebraicGeometry.IsClosedImmersion j.left := by
+    change AlgebraicGeometry.IsClosedImmersion I.subschemeι
     infer_instance
   obtain ⟨e, he⟩ := exists_identityUnit_factor k G I hFlat hSupport
   have hm := exists_identityMul_factor k G I hFlat hSupport e he
@@ -319,20 +321,20 @@ theorem exists_identityComponent_subgroup (k : Type u) [Field k]
     intro z
     refine ⟨eK.inv.left z, ?_⟩
     have hz := congrArg (fun f => f.left.base z) eK.inv_hom_id
-    simpa only [Over.comp_left, Scheme.Hom.comp_base, TopCat.comp_app,
-      Over.id_left, Scheme.Hom.id_base, CategoryTheory.id_apply] using hz
+    simpa only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app,
+      Over.id_left, AlgebraicGeometry.Scheme.Hom.id_base, CategoryTheory.id_apply] using hz
   have hrangeIso : Set.range K.ι.hom.hom.left = Set.range j.left := by
     ext x
     constructor
     · rintro ⟨z, rfl⟩
       obtain ⟨y, rfl⟩ := hsurj z
       refine ⟨y, ?_⟩
-      simpa only [Over.comp_left, Scheme.Hom.comp_apply] using
+      simpa only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun f => f.left y) hfactor
     · rintro ⟨y, rfl⟩
       refine ⟨eK.hom.left y, ?_⟩
       have h := congrArg (fun f => f.left y) hfactor
-      simpa only [Over.comp_left, Scheme.Hom.comp_apply] using h.symm
+      simpa only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] using h.symm
   have hrangeJ : Set.range j.left = connectedComponent
       (identityPoint k G) := by
     change Set.range I.subschemeι = _
@@ -341,9 +343,9 @@ theorem exists_identityComponent_subgroup (k : Type u) [Field k]
   let : IsIso eK.inv.left := ⟨⟨eK.hom.left,
     by simp,
     by simp⟩⟩
-  let : Flat eK.inv.left := inferInstance
-  let : Flat j.left := hFlat
-  have hflatK : Flat K.ι.hom.hom.left := by
+  let : AlgebraicGeometry.Flat eK.inv.left := inferInstance
+  let : AlgebraicGeometry.Flat j.left := hFlat
+  have hflatK : AlgebraicGeometry.Flat K.ι.hom.hom.left := by
     have heq : eK.inv.left ≫ j.left = K.ι.hom.hom.left := by
       rw [hfactor', ← Category.assoc]
       simp [← Over.comp_left]
@@ -357,16 +359,16 @@ the identity of `G`. -/
   sga "3 VIA 2.6.5" "(i) existence of G^0",
   sga "6 XIII 4.1" "G^0 over a field", ega "IV 15.6.10", sga "3 VIA 2.3"]
 noncomputable def identityComponent (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) : ClosedSubgroupScheme G :=
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) : ClosedSubgroupScheme G :=
   Classical.choose (exists_identityComponent_subgroup k G)
 
 private theorem identityComponent_carrier_connected (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     ConnectedSpace (identityComponent k G).carrier.X.left := by
   let K := identityComponent k G
-  let : IsClosedImmersion K.ι.hom.hom.left := K.isClosedImmersion
+  let : AlgebraicGeometry.IsClosedImmersion K.ι.hom.hom.left := K.isClosedImmersion
   apply connectedSpace_of_range_connectedComponent K.ι.hom.hom.left
-    (IsClosedImmersion.isClosedEmbedding _) (identityPoint k G)
+    (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding _) (identityPoint k G)
   exact (Classical.choose_spec (exists_identityComponent_subgroup k G)).1
 
 @[ega "IV 4.5.14" "Rational-point case",
@@ -375,8 +377,8 @@ private theorem identityComponent_carrier_connected (k : Type u) [Field k]
   sga "3 VIB 10.9" "special case",
   sga "3 VIB 3.3"]
 private theorem identityComponent_geometricallyConnected (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
-    GeometricallyConnected (identityComponent k G).carrier.X.hom := by
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
+    AlgebraicGeometry.GeometricallyConnected (identityComponent k G).carrier.X.hom := by
   let H := (identityComponent k G).carrier.X
   let p := H.hom
   let : ConnectedSpace H.left := identityComponent_carrier_connected k G
@@ -385,7 +387,7 @@ private theorem identityComponent_geometricallyConnected (k : Type u) [Field k]
 
 @[sga "3 VIA 2.4" "(i), special case"]
 private theorem identityComponent_irreducibleSpace (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     IrreducibleSpace (identityComponent k G).carrier.X.left := by
   let : ConnectedSpace (identityComponent k G).carrier.X.left :=
     identityComponent_carrier_connected k G
@@ -395,14 +397,14 @@ private theorem identityComponent_irreducibleSpace (k : Type u) [Field k]
 /-- The inclusion of the identity component is flat. -/
 @[stacks 0B7R "part (1): flatness", sga "3 VIA 2.6.5" "(i)(b) flatness"]
 theorem identityComponent_flat (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
-    Flat (identityComponent k G).ι.hom.hom.left :=
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
+    AlgebraicGeometry.Flat (identityComponent k G).ι.hom.hom.left :=
   (Classical.choose_spec (exists_identityComponent_subgroup k G)).2
 
 /-- The underlying set of the identity subgroup is the connected component of the identity. -/
 @[stacks 0B7R "part (2): support"]
 theorem identityComponent_range (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     Set.range (identityComponent k G).ι.hom.hom.left =
       connectedComponent (identityPoint k G) :=
   (Classical.choose_spec (exists_identityComponent_subgroup k G)).1
@@ -414,23 +416,23 @@ theorem identityComponent_range (k : Type u) [Field k]
   sga "3 VIA 2.6.2",
   sga "3 VIA 2.6.5"]
 theorem identityComponent_geometricallyIrreducible (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
-    GeometricallyIrreducible (identityComponent k G).carrier.X.hom := by
-  rw [GeometricallyIrreducible.eq_geometrically]
-  apply (geometrically_iff_of_isClosedUnderIsomorphisms
-    (P := fun X : Scheme => IrreducibleSpace X)).2
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
+    AlgebraicGeometry.GeometricallyIrreducible (identityComponent k G).carrier.X.hom := by
+  rw [AlgebraicGeometry.GeometricallyIrreducible.eq_geometrically]
+  apply (AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms
+    (P := fun X : AlgebraicGeometry.Scheme => IrreducibleSpace X)).2
   intro K inst y
   let H := (identityComponent k G).carrier.X
   let : GrpObj (Over.mk H.hom) := by
     change GrpObj H
     exact (identityComponent k G).carrier.grp
-  let : GeometricallyConnected H.hom := identityComponent_geometricallyConnected k G
+  let : AlgebraicGeometry.GeometricallyConnected H.hom := identityComponent_geometricallyConnected k G
   let T := Limits.pullback H.hom y
   let q := Limits.pullback.snd H.hom y
-  let : GeometricallyConnected q := inferInstance
+  let : AlgebraicGeometry.GeometricallyConnected q := inferInstance
   let : GrpObj (Over.mk q) := Over.grpObjMkPullbackSnd
   let : ConnectedSpace (Over.mk q).left :=
-    GeometricallyConnected.connectedSpace_of_subsingleton q
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton q
   exact irreducibleSpace_of_connectedSpace
     (Over.mk q)
 
@@ -441,7 +443,7 @@ theorem identityComponent_geometricallyIrreducible (k : Type u) [Field k]
   sga "3 VIA 2.4" "(ii), base field",
   sga "3 VIB 3.9" "special case"]
 theorem identityComponent_compactSpace (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k)))) :
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) :
     CompactSpace (identityComponent k G).carrier.X.left := by
   let : IrreducibleSpace (identityComponent k G).carrier.X.left :=
     identityComponent_irreducibleSpace k G
@@ -451,9 +453,9 @@ theorem identityComponent_compactSpace (k : Type u) [Field k]
 isomorphic to the identity component over `G`. -/
 @[stacks 0B7R "canonicality"]
 theorem identityComponent_unique (k : Type u) [Field k]
-    (G : Grp (Over (Spec (.of k))))
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k))))
     (H : ClosedSubgroupScheme G)
-    [Flat H.ι.hom.hom.left]
+    [AlgebraicGeometry.Flat H.ι.hom.hom.left]
     (hH : Set.range H.ι.hom.hom.left =
       connectedComponent (identityPoint k G)) :
     ∃! φ : H.carrier ≅ (identityComponent k G).carrier,
@@ -461,27 +463,27 @@ theorem identityComponent_unique (k : Type u) [Field k]
   let K := identityComponent k G
   let iH := H.ι.hom.hom.left
   let iK := K.ι.hom.hom.left
-  let : IsClosedImmersion iH := H.isClosedImmersion
-  let : IsClosedImmersion iK := K.isClosedImmersion
-  let : Flat iH := inferInstance
-  let : Flat iK := identityComponent_flat k G
+  let : AlgebraicGeometry.IsClosedImmersion iH := H.isClosedImmersion
+  let : AlgebraicGeometry.IsClosedImmersion iK := K.isClosedImmersion
+  let : AlgebraicGeometry.Flat iH := inferInstance
+  let : AlgebraicGeometry.Flat iK := identityComponent_flat k G
   have hker : iH.ker = iK.ker :=
     ker_eq_of_flat_closedImmersion_range_eq iH iK
       (hH.trans (identityComponent_range k G).symm)
-  have hfacS : IsClosedImmersion.lift iK iH hker.symm.le ≫ iK = iH :=
-    IsClosedImmersion.lift_fac iK iH hker.symm.le
+  have hfacS : AlgebraicGeometry.IsClosedImmersion.lift iK iH hker.symm.le ≫ iK = iH :=
+    AlgebraicGeometry.IsClosedImmersion.lift_fac iK iH hker.symm.le
   let fS : H.carrier.X.left ⟶ K.carrier.X.left :=
-    IsClosedImmersion.lift iK iH hker.symm.le
-  let : IsIso fS := IsClosedImmersion.isIso_of_ker_eq iH iK fS hfacS hker
+    AlgebraicGeometry.IsClosedImmersion.lift iK iH hker.symm.le
+  let : IsIso fS := AlgebraicGeometry.IsClosedImmersion.isIso_of_ker_eq iH iK fS hfacS hker
   have hfbase : fS ≫ K.carrier.X.hom = H.carrier.X.hom := by
     rw [← K.ι.hom.hom.w, ← Category.assoc, hfacS, H.ι.hom.hom.w]
   let f : H.carrier.X ⟶ K.carrier.X := Over.homMk fS hfbase
   have hf : f ≫ K.ι.hom.hom = H.ι.hom.hom := Over.OverMorphism.ext hfacS
   let : Mono iK :=
-    (IsClosedImmersion.iff_isFinite_and_mono iK).mp K.isClosedImmersion |>.2
+    (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono iK).mp K.isClosedImmersion |>.2
   let : Mono K.ι.hom.hom := Over.mono_of_mono_left K.ι.hom.hom
   let : Mono iH :=
-    (IsClosedImmersion.iff_isFinite_and_mono iH).mp H.isClosedImmersion |>.2
+    (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono iH).mp H.isClosedImmersion |>.2
   let : Mono H.ι.hom.hom := Over.mono_of_mono_left H.ι.hom.hom
   obtain ⟨φ, hφ, hφfac⟩ := grpHom_of_factor K.ι H.ι f hf
   let fInvS : K.carrier.X.left ⟶ H.carrier.X.left := inv fS
@@ -521,3 +523,4 @@ theorem identityComponent_unique (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

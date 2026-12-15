@@ -34,9 +34,10 @@ the step from that condition to `X ≅ 𝐏¹_k`.
 * [Stacks Project, Tag 04L2](https://stacks.math.columbia.edu/tag/04L2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 
 universe u
@@ -44,25 +45,26 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **A smooth geometrically irreducible scheme over a field is geometrically integral and
 Gorenstein.** Smoothness gives geometric reducedness ([Stacks, Tag 056T]) and regularity
 ([Stacks, Tag 056S]), and a regular scheme is Gorenstein ([Stacks, Tag 0DWG]). -/
-theorem geometricallyIntegral_and_isGorenstein_of_smooth [Smooth f] [GeometricallyIrreducible f] :
-    GeometricallyIntegral f ∧ IsGorenstein X := by
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-  exact ⟨GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f,
+theorem geometricallyIntegral_and_isGorenstein_of_smooth [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.GeometricallyIntegral f ∧ IsGorenstein X := by
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_smooth f
+  exact ⟨AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f,
     isGorenstein_of_isRegular X (isRegular_of_smooth_over_field f)⟩
 
 /-- **`H⁰(X, 𝒪_X) = k` when the global functions are one-dimensional over `k`.** The structure
 map `k → Γ(X, 𝒪_X)` is an injective `k`-linear map between one-dimensional spaces. -/
 theorem isIso_globalSections_of_finrank_eq_one
-    (h : letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (h : letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
       Module.finrank k Γ(X, ⊤) = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   have : Nontrivial Γ(X, ⊤) := Module.nontrivial_of_finrank_pos (R := k) (by rw [h]; norm_num)
   have hinj : Function.Injective (Algebra.linearMap k Γ(X, ⊤)) :=
     (algebraMap k Γ(X, ⊤)).injective
@@ -77,11 +79,11 @@ theorem isIso_globalSections_of_finrank_eq_one
 /-- **An invertible module of degree `1` on a proper curve forces `H⁰(X, 𝒪_X) = k`.** The degree
 of the field extension `Γ(X, 𝒪_X)/k` divides every degree ([Stacks, Tag 0C6P]), hence divides
 `1`. -/
-theorem isIso_globalSections_of_invertibleCurveDegree_eq_one [IsCurve k f] [IsProper f]
+theorem isIso_globalSections_of_invertibleCurveDegree_eq_one [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hdeg : invertibleCurveDegree k f hdim L = 1) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     Stacks.ProjectiveFromSections.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule L
   have hdvd := finrank_globalSections_dvd_curveDegree k f hdim L 1
@@ -100,7 +102,7 @@ theorem genus_eq_zero_of_isZero
 /-- **An odd degree and degree `-2` give degree `1`.** On a proper curve with invertible modules
 of odd degree and of degree `-2`, there is an invertible module of degree `1`: the degrees form a
 subgroup of `ℤ` (`AlgebraicGeometry.invertibleCurveDegreeSubgroup`). -/
-theorem exists_invertibleCurveDegree_eq_one_of_odd [IsCurve k f] [IsProper f]
+theorem exists_invertibleCurveDegree_eq_one_of_odd [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hodd : Odd (invertibleCurveDegree k f hdim L)) (N : X.Modules)
@@ -122,3 +124,4 @@ theorem exists_invertibleCurveDegree_eq_one_of_odd [IsCurve k f] [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

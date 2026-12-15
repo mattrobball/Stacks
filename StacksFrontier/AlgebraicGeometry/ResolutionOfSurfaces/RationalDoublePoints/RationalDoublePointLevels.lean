@@ -43,13 +43,15 @@ ring of the blowup compatibly with the maps from the base. This is the input of
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The levels of the termination argument.** -/
 def rationalDoublePointLevel : ℕ → ∀ (R : Type u) [CommRing R] [IsLocalRing R], R → Prop
@@ -286,3 +288,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

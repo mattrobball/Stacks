@@ -51,48 +51,50 @@ change of `g` along the identity is a closed immersion, and that base change is 
 * [Stacks Project, Tag 0AGM](https://stacks.math.columbia.edu/tag/0AGM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of the residue field of a local ring `A` lies in every big fppf site which
 contains `Spec A`. -/
 theorem contains_residueSpec (A : Type u) [CommRing A] [IsLocalRing A] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of A))) :
-    B.Contains (Spec (.of (A ⧸ IsLocalRing.maximalIdeal A))) :=
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) :
+    B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ IsLocalRing.maximalIdeal A))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hS
     ((Cardinal.mk_le_of_surjective
       (Ideal.Quotient.mk_surjective (I := IsLocalRing.maximalIdeal A))).trans
       (le_max_right _ _))
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of A)))
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The closed point `Spec κ → Spec A` of a local ring `A`, as a morphism of the big fppf
 site. -/
 def residueSpecHom :
     B.obj (contains_residueSpec A B hS) ⟶ B.obj hS :=
   B.inclusion.preimage
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))
 
 /-- The spectrum of the residue field of `A`, as an object of the big fppf site over `Spec A`. -/
-def residueSpecOver : BigFppfOver B (Spec (.of A)) hS :=
+def residueSpecOver : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS :=
   Over.mk (residueSpecHom A B hS)
 
 /-- The structure morphism of `AlgebraicGeometry.Space.residueSpecOver`: the closed point of
 `Spec A`, as a morphism of the big fppf site over `Spec A`. -/
 def residueSpecToBase :
-    residueSpecOver A B hS ⟶ baseTerminal B (Spec (.of A)) hS :=
+    residueSpecOver A B hS ⟶ baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS :=
   Over.homMk (residueSpecHom A B hS) rfl
 
 /-- The spectrum of the residue field of `A`, as a field-valued point of itself: the field is
 the residue field and the section is the identity. -/
 def residueSpecPoint :
-    FieldValuedPoint B (Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS)) where
+    FieldValuedPoint B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS)) where
   carrier := A ⧸ IsLocalRing.maximalIdeal A
   field := Ideal.Quotient.field (IsLocalRing.maximalIdeal A)
   contained := contains_residueSpec A B hS
@@ -102,21 +104,21 @@ def residueSpecPoint :
 /-- The point of `Spec A` underlying the image of `AlgebraicGeometry.Space.residueSpecPoint`
 along the closed point is the closed point of `Spec A`. -/
 theorem schemePoint_residueSpecPoint :
-    schemePoint B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)
-        (FieldValuedPoint.map B (Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS))
+    schemePoint B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)
+        (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS))
           (yoneda.map (residueSpecToBase A B hS)) (residueSpecPoint A B hS)) =
       IsLocalRing.closedPoint A := by
-  have hvalue : (BigFppfOver.toScheme B (Spec (.of A)) hS).map
-      (FieldValuedPoint.map B (Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS))
+  have hvalue : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map
+      (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of A)) hS (yoneda.obj (residueSpecOver A B hS))
         (yoneda.map (residueSpecToBase A B hS)) (residueSpecPoint A B hS)).value =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))) := by
-    change (BigFppfOver.toScheme B (Spec (.of A)) hS).map
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))) := by
+    change (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map
       (𝟙 (residueSpecOver A B hS) ≫ residueSpecToBase A B hS) = _
     rw [Category.id_comp]
     exact B.inclusion.map_preimage _
   let _ : Field (A ⧸ IsLocalRing.maximalIdeal A) :=
     Ideal.Quotient.field (IsLocalRing.maximalIdeal A)
-  change ((BigFppfOver.toScheme B (Spec (.of A)) hS).map _) _ = _
+  change ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hS).map _) _ = _
   rw [hvalue]
   have : IsLocalHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
@@ -129,48 +131,48 @@ Its set of points is open by the order isomorphism of Tag 03BZ and contains the 
 so it is all of `Spec A` because every point of the spectrum of a local ring specialises to the
 closed point; the identity then factors through the subspace by Tag 03IE. -/
 theorem subfunctor_eq_top_of_factorsThrough_closedPoint
-    (W : Subfunctor (yoneda.obj (baseTerminal B (Spec (.of A)) hS)))
-    (hWopen : IsOpenSubspace B (Spec (.of A)) hS W)
-    {Z : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (.of A)) hS Z)
-    (z : Z ⟶ yoneda.obj (baseTerminal B (Spec (.of A)) hS))
-    (p : FieldValuedPoint B (Spec (.of A)) hS Z)
-    (hp : schemePoint B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)
-      (FieldValuedPoint.map B (Spec (.of A)) hS Z z p) = IsLocalRing.closedPoint A)
+    (W : Subfunctor (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)))
+    (hWopen : IsOpenSubspace B (AlgebraicGeometry.Spec (.of A)) hS W)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS Z)
+    (z : Z ⟶ yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS))
+    (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of A)) hS Z)
+    (hp : schemePoint B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)
+      (FieldValuedPoint.map B (AlgebraicGeometry.Spec (.of A)) hS Z z p) = IsLocalRing.closedPoint A)
     (hfac : ∃ k : Z ⟶ W.toFunctor, k ≫ W.ι = z) :
     W = ⊤ := by
-  have hT := isAlgebraicSpace_yoneda B (Spec (CommRingCat.of A)) hS
-    (baseTerminal B (Spec (CommRingCat.of A)) hS)
+  have hT := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+    (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)
   have hpoints :=
-    (factorsThrough_openSubspace_iff_points B (Spec (CommRingCat.of A)) hS hT hZ
+    (factorsThrough_openSubspace_iff_points B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS hT hZ
       W hWopen z).mp hfac
-  let _ : TopologicalSpace (points B (Spec (CommRingCat.of A)) hS
-    (yoneda.obj (baseTerminal B (Spec (CommRingCat.of A)) hS))) :=
-      pointTopology B (Spec (CommRingCat.of A)) hS
-        (yoneda.obj (baseTerminal B (Spec (CommRingCat.of A)) hS))
-  have hpW : (FieldValuedPoint.map B (Spec (CommRingCat.of A)) hS Z z p).class
-      B (Spec (CommRingCat.of A)) hS
-      (yoneda.obj (baseTerminal B (Spec (CommRingCat.of A)) hS)) ∈
-      Set.range (pointsMap B (Spec (CommRingCat.of A)) hS W.toFunctor W.ι) :=
-    hpoints ⟨p.class B (Spec (CommRingCat.of A)) hS Z, by simp⟩
+  let _ : TopologicalSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+    (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS))) :=
+      pointTopology B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+        (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS))
+  have hpW : (FieldValuedPoint.map B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS Z z p).class
+      B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+      (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)) ∈
+      Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS W.toFunctor W.ι) :=
+    hpoints ⟨p.class B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS Z, by simp⟩
   have hWopenPoints : IsOpen
-      (Set.range (pointsMap B (Spec (CommRingCat.of A)) hS W.toFunctor W.ι)) := by
+      (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS W.toFunctor W.ι)) := by
     simpa only [openSubspacesOrderIso_apply] using
-      ((openSubspacesOrderIso B (Spec (CommRingCat.of A)) hS
-        (yoneda.obj (baseTerminal B (Spec (CommRingCat.of A)) hS)) hT) ⟨W, hWopen⟩).is_open'
+      ((openSubspacesOrderIso B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+        (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)) hT) ⟨W, hWopen⟩).is_open'
   obtain ⟨V, hVopen, hV⟩ :=
-    ((pointTopologyFamily B (Spec (CommRingCat.of A)) hS).scheme
-      (baseTerminal B (Spec (CommRingCat.of A)) hS)
-      (Set.range (pointsMap B (Spec (CommRingCat.of A)) hS W.toFunctor W.ι))).mp hWopenPoints
+    ((pointTopologyFamily B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS).scheme
+      (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)
+      (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS W.toFunctor W.ι))).mp hWopenPoints
   have hclosedV : IsLocalRing.closedPoint A ∈ V := by
     rw [← hp]
     exact (hV _).mp hpW
-  have hpts : Set.range (pointsMap B (Spec (CommRingCat.of A)) hS W.toFunctor W.ι)
+  have hpts : Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS W.toFunctor W.ι)
       = Set.univ :=
     Set.eq_univ_of_forall fun x ↦ Quot.inductionOn x fun q ↦
       (hV q).mpr ((IsLocalRing.specializes_closedPoint _).mem_open hVopen hclosedV)
   obtain ⟨k, hk⟩ :=
-    (factorsThrough_openSubspace_iff_points B (Spec (CommRingCat.of A)) hS hT hT
+    (factorsThrough_openSubspace_iff_points B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS hT hT
       W hWopen (𝟙 _)).mpr (by simp [hpts])
   apply top_unique
   intro U f _
@@ -181,7 +183,7 @@ theorem subfunctor_eq_top_of_factorsThrough_closedPoint
 /-- Pullbacks of presheaves on the big fppf site over `Spec A` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_properModificationSpecialFibre
-    {X Y Z : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -197,15 +199,15 @@ contains the closed point, hence is the whole of `Spec A`. -/
 @[stacks 0AGM]
 theorem isClosedImmersion_of_isClosedImmersion_specialFibre
     {X Y : ProperModification A B hS} (g : X ⟶ Y)
-    (hg : IsClosedImmersion B (Spec (.of A)) hS
-      (baseChangeOverBase B (Spec (.of A)) hS g.hom.left X.obj.hom Y.obj.hom g.hom.w
+    (hg : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS
+      (baseChangeOverBase B (AlgebraicGeometry.Spec (.of A)) hS g.hom.left X.obj.hom Y.obj.hom g.hom.w
         (yoneda.map (residueSpecToBase A B hS)))) :
-    IsClosedImmersion B (Spec (.of A)) hS g.hom.left := by
-  have hZ := isAlgebraicSpace_yoneda B (Spec (CommRingCat.of A)) hS
-    (baseTerminal B (Spec (CommRingCat.of A)) hS)
-  have hR := isAlgebraicSpace_yoneda B (Spec (CommRingCat.of A)) hS (residueSpecOver A B hS)
+    IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS g.hom.left := by
+  have hZ := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
+    (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)
+  have hR := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS (residueSpecOver A B hS)
   obtain ⟨W, hWopen, hW⟩ :=
-    exists_isOpenSubspace_iff_isClosedImmersion_baseChange B (Spec (CommRingCat.of A)) hS
+    exists_isOpenSubspace_iff_isClosedImmersion_baseChange B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS
       X.property.1.1 Y.property.1.1 hZ g.hom.left X.obj.hom Y.obj.hom g.hom.w X.property.2.2.1.1
       X.property.2.2.2 Y.property.2.1
   obtain ⟨lift, hlift⟩ :=
@@ -215,14 +217,15 @@ theorem isClosedImmersion_of_isClosedImmersion_specialFibre
     subfunctor_eq_top_of_factorsThrough_closedPoint A B hS W hWopen hR
       (yoneda.map (residueSpecToBase A B hS)) (residueSpecPoint A B hS)
       (schemePoint_residueSpecPoint A B hS) ⟨lift, hlift⟩
-  have hci := (hW (yoneda.obj (baseTerminal B (Spec (CommRingCat.of A)) hS)) hZ (𝟙 _)).mp
+  have hci := (hW (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS)) hZ (𝟙 _)).mp
     ⟨Subfunctor.lift (𝟙 _) fun U x _ ↦ by simp, by ext U x; rfl⟩
   exact ((MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hS))).arrow_mk_iso_iff
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of A)) hS))).arrow_mk_iso_iff
       (Arrow.isoMk (asIso (pullback.fst X.obj.hom (𝟙 _))) (asIso (pullback.fst Y.obj.hom (𝟙 _)))
         (by exact (pullback.lift_fst _ _ _).symm))).mp hci
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

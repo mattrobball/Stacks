@@ -67,36 +67,38 @@ are stated separately.
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05P3.** The fibre product of two varieties over an
 algebraically closed field is a variety. -/
 @[stacks 05P3]
 public instance isVariety_pullback (k : Type u) [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k f] [IsVariety k g] :
     IsVariety k (pullback.fst f g ≫ f) := by
-  have : GeometricallyIrreducible f :=
+  have : AlgebraicGeometry.GeometricallyIrreducible f :=
     geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
-  have : GeometricallyReduced f := geometricallyReduced_of_isReduced f
-  have : GeometricallyIntegral f :=
-    GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_isReduced f
+  have : AlgebraicGeometry.GeometricallyIntegral f :=
+    AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   constructor
 
 /-- Let `X` and `Y` be varieties over a field `k`. The dimension of the product
 `X ×_{Spec k} Y` is the sum of the dimensions of `X` and of `Y`. -/
 public theorem topologicalKrullDim_pullback_of_isVariety (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k f] [IsVariety k g] :
-    topologicalKrullDim ↑(pullback f g) = topologicalKrullDim X + topologicalKrullDim Y :=
+    topologicalKrullDim ↑(Limits.pullback f g) = topologicalKrullDim X + topologicalKrullDim Y :=
   topologicalKrullDim_pullback k f g
 
 /-- **Stacks Project, Tag 0AZM.** Let `X` and `Y` be varieties over an algebraically closed
@@ -115,10 +117,10 @@ equation there. The first conclusion is also Stacks 05P3, \
 `AlgebraicGeometry.isVariety_pullback`; the second holds over an arbitrary field, \
 `AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety`."]
 public theorem isVariety_and_topologicalKrullDim_pullback (k : Type u) [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k f] [IsVariety k g] :
     IsVariety k (pullback.fst f g ≫ f) ∧
-      topologicalKrullDim ↑(pullback f g) = topologicalKrullDim X + topologicalKrullDim Y :=
+      topologicalKrullDim ↑(Limits.pullback f g) = topologicalKrullDim X + topologicalKrullDim Y :=
   ⟨isVariety_pullback k f g, topologicalKrullDim_pullback_of_isVariety k f g⟩
 
 private theorem gaussianImaginaryUnit_isIntegral : _root_.IsIntegral ℚ Complex.I := by
@@ -288,8 +290,8 @@ private theorem gaussianTensorSection_comp_evaluation :
 
 /-- The canonical structure morphism `Spec ℚ(i) ⟶ Spec ℚ`. -/
 public noncomputable abbrev gaussianRationalsToRat :
-    Spec (.of GaussianRationals) ⟶ Spec (.of ℚ) :=
-  Spec.map (CommRingCat.ofHom (algebraMap ℚ GaussianRationals))
+    AlgebraicGeometry.Spec (.of GaussianRationals) ⟶ AlgebraicGeometry.Spec (.of ℚ) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ GaussianRationals))
 
 /-- `Spec ℚ(i)` is a variety over `ℚ`. -/
 @[stacks 020G "each factor is a variety"]
@@ -298,8 +300,8 @@ public theorem gaussianRationals_isVariety :
   have : FiniteDimensional ℚ GaussianRationals :=
     IntermediateField.adjoin.finiteDimensional gaussianImaginaryUnit_isIntegral
   have : Algebra.FiniteType ℚ GaussianRationals := Module.Finite.finiteType _
-  have : LocallyOfFiniteType gaussianRationalsToRat := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  have : AlgebraicGeometry.LocallyOfFiniteType gaussianRationalsToRat := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     simpa [RingHom.finiteType_algebraMap]
   exact IsVariety.mk
 
@@ -307,11 +309,11 @@ public theorem gaussianRationals_isVariety :
 @[stacks 020G "the product is reducible"]
 public theorem gaussianRationals_product_reducible :
     ¬ IrreducibleSpace
-      (pullback gaussianRationalsToRat gaussianRationalsToRat : Scheme) := by
+      (Limits.pullback gaussianRationalsToRat gaussianRationalsToRat : AlgebraicGeometry.Scheme) := by
   intro hpullback
   let T := GaussianRationals ⊗[ℚ] GaussianRationals
   have : IrreducibleSpace (PrimeSpectrum T) :=
-    (pullbackSpecIso ℚ GaussianRationals GaussianRationals).hom.homeomorph.irreducibleSpace_iff.mp
+    (AlgebraicGeometry.pullbackSpecIso ℚ GaussianRationals GaussianRationals).hom.homeomorph.irreducibleSpace_iff.mp
       hpullback
   have hne (f : T →ₐ[ℚ] GaussianRationals) (e : T) (he : f e = 1) :
       (PrimeSpectrum.basicOpen e : Set (PrimeSpectrum T)).Nonempty := by
@@ -347,18 +349,19 @@ public theorem gaussianRationals_product_not_isVariety :
 /-- The product is isomorphic to two disjoint copies of `Spec ℚ(i)`. -/
 @[stacks 020G "the product is two copies of the factor"]
 public theorem gaussianRationals_product_iso_coprod :
-    Nonempty ((pullback gaussianRationalsToRat gaussianRationalsToRat) ≅
-      (Spec (.of GaussianRationals) ⨿ Spec (.of GaussianRationals))) := by
+    Nonempty ((Limits.pullback gaussianRationalsToRat gaussianRationalsToRat) ≅
+      (AlgebraicGeometry.Spec (.of GaussianRationals) ⨿ AlgebraicGeometry.Spec (.of GaussianRationals))) := by
   let e := gaussianTensorProductEquiv
-  let pull := pullbackSpecIso ℚ GaussianRationals GaussianRationals
-  let ringIso : Spec (.of (GaussianRationals ⊗[ℚ] GaussianRationals)) ≅
-      Spec (.of (GaussianRationals × GaussianRationals)) :=
-    Functor.mapIso Scheme.Spec e.symm.toCommRingCatIso.op
-  let sumIso : (Spec (.of GaussianRationals) ⨿ Spec (.of GaussianRationals)) ≅
-      Spec (.of (GaussianRationals × GaussianRationals)) :=
-    asIso (coprodSpec GaussianRationals GaussianRationals)
+  let pull := AlgebraicGeometry.pullbackSpecIso ℚ GaussianRationals GaussianRationals
+  let ringIso : AlgebraicGeometry.Spec (.of (GaussianRationals ⊗[ℚ] GaussianRationals)) ≅
+      AlgebraicGeometry.Spec (.of (GaussianRationals × GaussianRationals)) :=
+    Functor.mapIso AlgebraicGeometry.Scheme.Spec e.symm.toCommRingCatIso.op
+  let sumIso : (AlgebraicGeometry.Spec (.of GaussianRationals) ⨿ AlgebraicGeometry.Spec (.of GaussianRationals)) ≅
+      AlgebraicGeometry.Spec (.of (GaussianRationals × GaussianRationals)) :=
+    asIso (AlgebraicGeometry.coprodSpec GaussianRationals GaussianRationals)
   exact ⟨pull ≪≫ ringIso ≪≫ sumIso.symm⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

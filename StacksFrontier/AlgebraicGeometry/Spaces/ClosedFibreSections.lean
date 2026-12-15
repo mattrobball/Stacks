@@ -20,23 +20,25 @@ fibre ideal `I` (`AlgebraicGeometry.Space.fibreIdeal`), the inverse image of glo
   `Γ(X, ℱ) ⟶ Γ(X, ℱ/Iℱ)` is surjective, so is `Γ(X, ℱ) ⟶ Γ(h_U, p^*ℱ)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of modules that is an epimorphism on `H⁰` is surjective on global sections. -/
 theorem surjective_globalSections_map_of_epi_rightDerived_zero {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
     (h : have := hasInjectiveResolutions_modules B S hS X.obj X.property
       Epi (((globalSectionsFunctor.{u + 1, u, u, u}
@@ -56,14 +58,14 @@ theorem surjective_globalSections_map_of_epi_rightDerived_zero {B : BigFppfSite.
     infer_instance
   exact (ModuleCat.epi_iff_surjective _).1 inferInstance
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P T U : BigFppfOver B S hS} (ι : P ⟶ T)
   (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (f : X ⟶ representedAlgebraicSpace B S hS T) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ P)
   (hsq : IsPullback p (yoneda.map q) f.hom (yoneda.map ι))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 include hsq in
 /-- If `Γ(X, ℱ) ⟶ Γ(X, ℱ/Iℱ)` is surjective, `I` being the fibre ideal, so is the inverse image of
 global sections `Γ(X, ℱ) ⟶ Γ(h_U, p^*ℱ)`. -/
@@ -113,3 +115,4 @@ theorem surjective_globalSectionsPullbackMap_of_surjective_quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

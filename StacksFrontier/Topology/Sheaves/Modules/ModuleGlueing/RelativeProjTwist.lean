@@ -72,7 +72,7 @@ variable (s : Situation.{u}) (n : ℤ)
 `Proj (s.sectionRingGrading W)`. -/
 noncomputable abbrev twistChart (W : s.base.affineOpens) :
     (AlgebraicGeometry.Proj (s.sectionRingGrading W.val)).Modules :=
-  ProjectiveSpectrum.Proj.twistingSheaf (s.sectionRingGrading W.val) n
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (s.sectionRingGrading W.val) n
 
 /-- Transition data for the twisting sheaves of a relative projective spectrum: for each pair of
 charts and each open `V` of the relative `Proj` contained in the images of both, a comparison of

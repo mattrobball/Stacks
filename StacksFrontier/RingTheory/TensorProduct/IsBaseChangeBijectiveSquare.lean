@@ -21,6 +21,7 @@ rings, for instance the ring of global sections of `Spec A` with `A`.
 * `IsBaseChange.of_bijective_square`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -78,3 +79,4 @@ theorem IsBaseChange.of_bijective_square {R₂ R₁ Γ₂ Γ₁ M N : Type*} [Co
   rfl
 
 end
+end Stacks

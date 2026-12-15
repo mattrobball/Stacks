@@ -105,7 +105,7 @@ family is `Stacks.Chow.esymRec w m k`. This is the bridge between the unordered 
 is stated at. -/
 theorem esymmOfRoots_eq_esymRec {ι : Type*} [Fintype ι] {m : ℕ} (e : ι ≃ Fin m) (z : ι → A)
     (w : ℕ → A) (hw : ∀ a : ι, w ((e a : Fin m) : ℕ) = z a) (k : ℕ) :
-    esymmOfRoots z k = esymRec w m k := by
+    AlgebraicGeometry.esymmOfRoots z k = esymRec w m k := by
   rw [← esymm_range_map_eq_esymRec w m k]
   have hw' : ∀ i : Fin m, w (i : ℕ) = z (e.symm i) := by
     intro i
@@ -128,14 +128,14 @@ theorem esymmOfRoots_eq_esymRec {ι : Type*} [Fintype ι] {m : ℕ} (e : ι ≃ 
 /-- The elementary symmetric functions of a family indexed by `Fin m`. -/
 theorem esymmOfRoots_fin_eq_esymRec {m : ℕ} (x : Fin m → A) (w : ℕ → A)
     (hw : ∀ i : Fin m, w (i : ℕ) = x i) (k : ℕ) :
-    esymmOfRoots x k = esymRec w m k :=
+    AlgebraicGeometry.esymmOfRoots x k = esymRec w m k :=
   esymmOfRoots_eq_esymRec (Equiv.refl _) x w hw k
 
 /-- The elementary symmetric functions of a family indexed by `Fin r × Fin s`, enumerated
 lexicographically: the pair `(i, j)` gets the number `i·s + j`. -/
 theorem esymmOfRoots_finProd_eq_esymRec {r s : ℕ} (z : Fin r × Fin s → A) (w : ℕ → A)
     (hw : ∀ (i : Fin r) (j : Fin s), w ((i : ℕ) * s + (j : ℕ)) = z (i, j)) (k : ℕ) :
-    esymmOfRoots z k = esymRec w (r * s) k := by
+    AlgebraicGeometry.esymmOfRoots z k = esymRec w (r * s) k := by
   refine esymmOfRoots_eq_esymRec finProdFinEquiv z w (fun a => ?_) k
   have hval : ((finProdFinEquiv a : Fin (r * s)) : ℕ) = (a.1 : ℕ) * s + (a.2 : ℕ) := by
     change (a.2 : ℕ) + s * (a.1 : ℕ) = (a.1 : ℕ) * s + (a.2 : ℕ)
@@ -156,9 +156,9 @@ theorem lexSeq_apply {s : ℕ} (wx wy : ℕ → A) (i j : ℕ) (hj : j < s) :
 /-- Sequences enumerating `x`, `y` and the family `x_i + y_j` lexicographically, with the
 elementary symmetric functions of the three families as `Stacks.Chow.esymRec`. -/
 private theorem exists_esymRec_lex {r s : ℕ} (x : Fin r → A) (y : Fin s → A) :
-    ∃ wx wy : ℕ → A, (∀ k, esymmOfRoots x k = esymRec wx r k) ∧
-      (∀ k, esymmOfRoots y k = esymRec wy s k) ∧
-      (∀ k, esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) k
+    ∃ wx wy : ℕ → A, (∀ k, AlgebraicGeometry.esymmOfRoots x k = esymRec wx r k) ∧
+      (∀ k, AlgebraicGeometry.esymmOfRoots y k = esymRec wy s k) ∧
+      (∀ k, AlgebraicGeometry.esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) k
         = esymRec (fun k => wx (k / s) + wy (k % s)) (r * s) k) ∧
       ∀ i, i < r → ∀ j, j < s →
         (fun k => wx (k / s) + wy (k % s)) (i * s + j) = wx i + wy j := by
@@ -175,8 +175,8 @@ private theorem exists_esymRec_lex {r s : ℕ} (x : Fin r → A) (y : Fin s → 
 /-- **The degree-one half of the formal computation the proof of Stacks 0FA6 omits**, read on the
 elementary symmetric functions of the family `x_i + y_j`. -/
 theorem esymmOfRoots_lex_one {r s : ℕ} (x : Fin r → A) (y : Fin s → A) :
-    esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) 1
-      = (s : A) * esymmOfRoots x 1 + (r : A) * esymmOfRoots y 1 := by
+    AlgebraicGeometry.esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) 1
+      = (s : A) * AlgebraicGeometry.esymmOfRoots x 1 + (r : A) * AlgebraicGeometry.esymmOfRoots y 1 := by
   obtain ⟨wx, wy, hx, hy, hxy, hw⟩ := exists_esymRec_lex x y
   rw [hx, hy, hxy, esymRec_one, esymRec_one, esymRec_one]
   exact sum_range_lexFamily wx wy _ r s hw r le_rfl
@@ -185,11 +185,11 @@ theorem esymmOfRoots_lex_one {r s : ℕ} (x : Fin r → A) (y : Fin s → A) :
 elementary symmetric functions of the family `x_i + y_j`. The cross-term coefficient is
 `r·s − 1`. -/
 theorem esymmOfRoots_lex_two {r s : ℕ} (x : Fin r → A) (y : Fin s → A) :
-    esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) 2
-      = (s : A) * esymmOfRoots x 2 + (r : A) * esymmOfRoots y 2
-        + (r.choose 2 : A) * esymmOfRoots y 1 ^ 2
-        + ((r : A) * s - 1) * (esymmOfRoots x 1 * esymmOfRoots y 1)
-        + (s.choose 2 : A) * esymmOfRoots x 1 ^ 2 := by
+    AlgebraicGeometry.esymmOfRoots (fun ij : Fin r × Fin s => x ij.1 + y ij.2) 2
+      = (s : A) * AlgebraicGeometry.esymmOfRoots x 2 + (r : A) * AlgebraicGeometry.esymmOfRoots y 2
+        + (r.choose 2 : A) * AlgebraicGeometry.esymmOfRoots y 1 ^ 2
+        + ((r : A) * s - 1) * (AlgebraicGeometry.esymmOfRoots x 1 * AlgebraicGeometry.esymmOfRoots y 1)
+        + (s.choose 2 : A) * AlgebraicGeometry.esymmOfRoots x 1 ^ 2 := by
   obtain ⟨wx, wy, hx, hy, hxy, hw⟩ := exists_esymRec_lex x y
   rw [hx 1, hx 2, hy 1, hy 2, hxy, esymRec_one, esymRec_one, esymRec_two, esymRec_two,
     esymRec_two]
@@ -239,19 +239,19 @@ theorem chernClassSub_tensorObj_one_of_hasQuotients (r s : ℕ) (E F : X.Modules
     (N : Fin s → X.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N j)]
     (h₁ : HasQuotients X r E L) (h₂ : HasQuotients X s F N) :
-    chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 1
+    chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 1
       = (s : chernSubring C sX) * chernClassSub C sX E r 1
         + (r : chernSubring C sX) * chernClassSub C sX F s 1 := by
   have hr1 := hasChernRoots_of_hasQuotients C sX r E L h₁
   have hr2 := hasChernRoots_of_hasQuotients C sX s F N h₂
   have hrT := hasChernRoots_tensorObj_of_hasQuotients C sX r s (r * s) E F L N h₁ h₂ rfl
-  have hT1 : chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 1
-      = esymmOfRoots (fun ij : Fin r × Fin s =>
+  have hT1 : chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 1
+      = AlgebraicGeometry.esymmOfRoots (fun ij : Fin r × Fin s =>
           firstChernSub C sX (L ij.1) + firstChernSub C sX (N ij.2)) 1 := hrT.chernClass 1
   have h11 : chernClassSub C sX E r 1
-      = esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 1 := hr1.chernClass 1
+      = AlgebraicGeometry.esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 1 := hr1.chernClass 1
   have h21 : chernClassSub C sX F s 1
-      = esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 1 := hr2.chernClass 1
+      = AlgebraicGeometry.esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 1 := hr2.chernClass 1
   rw [hT1, h11, h21]
   exact esymmOfRoots_lex_one (fun i : Fin r => firstChernSub C sX (L i))
     (fun j : Fin s => firstChernSub C sX (N j))
@@ -270,7 +270,7 @@ theorem chernClassSub_tensorObj_two_of_hasQuotients (r s : ℕ) (E F : X.Modules
     (N : Fin s → X.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N j)]
     (h₁ : HasQuotients X r E L) (h₂ : HasQuotients X s F N) :
-    chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 2
+    chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 2
       = (s : chernSubring C sX) * chernClassSub C sX E r 2
         + (r : chernSubring C sX) * chernClassSub C sX F s 2
         + (r.choose 2 : chernSubring C sX) * chernClassSub C sX F s 1 ^ 2
@@ -280,17 +280,17 @@ theorem chernClassSub_tensorObj_two_of_hasQuotients (r s : ℕ) (E F : X.Modules
   have hr1 := hasChernRoots_of_hasQuotients C sX r E L h₁
   have hr2 := hasChernRoots_of_hasQuotients C sX s F N h₂
   have hrT := hasChernRoots_tensorObj_of_hasQuotients C sX r s (r * s) E F L N h₁ h₂ rfl
-  have hT2 : chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 2
-      = esymmOfRoots (fun ij : Fin r × Fin s =>
+  have hT2 : chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 2
+      = AlgebraicGeometry.esymmOfRoots (fun ij : Fin r × Fin s =>
           firstChernSub C sX (L ij.1) + firstChernSub C sX (N ij.2)) 2 := hrT.chernClass 2
   have h11 : chernClassSub C sX E r 1
-      = esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 1 := hr1.chernClass 1
+      = AlgebraicGeometry.esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 1 := hr1.chernClass 1
   have h12 : chernClassSub C sX E r 2
-      = esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 2 := hr1.chernClass 2
+      = AlgebraicGeometry.esymmOfRoots (fun i : Fin r => firstChernSub C sX (L i)) 2 := hr1.chernClass 2
   have h21 : chernClassSub C sX F s 1
-      = esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 1 := hr2.chernClass 1
+      = AlgebraicGeometry.esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 1 := hr2.chernClass 1
   have h22 : chernClassSub C sX F s 2
-      = esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 2 := hr2.chernClass 2
+      = AlgebraicGeometry.esymmOfRoots (fun j : Fin s => firstChernSub C sX (N j)) 2 := hr2.chernClass 2
   rw [hT2, h11, h12, h21, h22]
   exact esymmOfRoots_lex_two (fun i : Fin r => firstChernSub C sX (L i))
     (fun j : Fin s => firstChernSub C sX (N j))
@@ -330,7 +330,7 @@ Stacks.Chow.sum_range_lexFamily is proved for an arbitrary ring"]
 theorem chernClassSub_tensorObj_one (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 1
+    chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 1
       = (s : chernSubring C sX) * chernClassSub C sX E r 1
         + (r : chernSubring C sX) * chernClassSub C sX F s 1 := by
   classical
@@ -360,13 +360,13 @@ theorem chernClassSub_tensorObj_one (E F : X.Modules) (r s : ℕ)
       ((Scheme.Modules.pullback T.π).obj F) s :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π F s
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s) :=
-    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π (Scheme.Modules.tensorObj E F) (r * s)
+      ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s) :=
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s)
   have hup := chernClassSub_tensorObj_one_of_hasQuotients C T.sP r s
     ((Scheme.Modules.pullback T.π).obj E) ((Scheme.Modules.pullback T.π).obj F) L N hL hN
   rw [← chernClassSub_congr C T.sP (pullbackTensorObjIso T.π E F) (r' := r * s) rfl 1] at hup
   have hupamb : homComponent 1 (GenuineChern.chernFamily C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s))
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s))
       = (s : GradedCapFamily (chowGroup C T.sP)) *
           homComponent 1 (GenuineChern.chernFamily C T.sP
             ((Scheme.Modules.pullback T.π).obj E) r)
@@ -383,10 +383,10 @@ theorem chernClassSub_tensorObj_one (E F : X.Modules) (r s : ℕ)
       (GenuineChern.chernFamily C T.sP ((Scheme.Modules.pullback T.π).obj F) s) :=
     GenuineChern.intertwines_chernFamily C sX F s T.sP T.π T.hsP _ T.relDim _ (Iso.refl _)
   have hintT : Intertwines T.pullbackChow
-      (GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s))
+      (GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       (GenuineChern.chernFamily C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s)) :=
-    GenuineChern.intertwines_chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s) T.sP T.π
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s)) :=
+    GenuineChern.intertwines_chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) T.sP T.π
       T.hsP _ T.relDim _ (Iso.refl _)
   refine Subtype.ext ?_
   have hcoe : (Subring.subtype (chernSubring C sX))
@@ -438,7 +438,7 @@ Stacks.Chow.esymmOfRoots_eq_esymRec"]
 theorem chernClassSub_tensorObj_two (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
-    chernClassSub C sX (Scheme.Modules.tensorObj E F) (r * s) 2
+    chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) 2
       = (s : chernSubring C sX) * chernClassSub C sX E r 2
         + (r : chernSubring C sX) * chernClassSub C sX F s 2
         + (r.choose 2 : chernSubring C sX) * chernClassSub C sX F s 1 ^ 2
@@ -472,13 +472,13 @@ theorem chernClassSub_tensorObj_two (E F : X.Modules) (r s : ℕ)
       ((Scheme.Modules.pullback T.π).obj F) s :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π F s
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s) :=
-    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π (Scheme.Modules.tensorObj E F) (r * s)
+      ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s) :=
+    AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback T.π (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s)
   have hup := chernClassSub_tensorObj_two_of_hasQuotients C T.sP r s
     ((Scheme.Modules.pullback T.π).obj E) ((Scheme.Modules.pullback T.π).obj F) L N hL hN
   rw [← chernClassSub_congr C T.sP (pullbackTensorObjIso T.π E F) (r' := r * s) rfl 2] at hup
   have hupamb : homComponent 2 (GenuineChern.chernFamily C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s))
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s))
       = (s : GradedCapFamily (chowGroup C T.sP)) *
           homComponent 2 (GenuineChern.chernFamily C T.sP
             ((Scheme.Modules.pullback T.π).obj E) r)
@@ -511,10 +511,10 @@ theorem chernClassSub_tensorObj_two (E F : X.Modules) (r s : ℕ)
       (GenuineChern.chernFamily C T.sP ((Scheme.Modules.pullback T.π).obj F) s) :=
     GenuineChern.intertwines_chernFamily C sX F s T.sP T.π T.hsP _ T.relDim _ (Iso.refl _)
   have hintT : Intertwines T.pullbackChow
-      (GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s))
+      (GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s))
       (GenuineChern.chernFamily C T.sP
-        ((Scheme.Modules.pullback T.π).obj (Scheme.Modules.tensorObj E F)) (r * s)) :=
-    GenuineChern.intertwines_chernFamily C sX (Scheme.Modules.tensorObj E F) (r * s) T.sP T.π
+        ((Scheme.Modules.pullback T.π).obj (AlgebraicGeometry.Scheme.Modules.tensorObj E F)) (r * s)) :=
+    GenuineChern.intertwines_chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) T.sP T.π
       T.hsP _ T.relDim _ (Iso.refl _)
   refine Subtype.ext ?_
   have hcoe : (Subring.subtype (chernSubring C sX))

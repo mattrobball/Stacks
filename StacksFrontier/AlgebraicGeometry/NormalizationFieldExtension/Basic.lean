@@ -71,11 +71,13 @@ formalized all sit on declarations in
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A continuous map that lifts generalizations into a quasi-sober space carries generic points
 to generic points: a generization of the image of a generic point lifts to a generization of
@@ -101,73 +103,74 @@ public theorem mem_genericPoints_of_generalizingMap_of_continuous {α β : Type*
     _ ⊆ closure {f x} := closure_minimal (Set.singleton_subset_iff.2 h) isClosed_closure
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The morphism of generic-point residue spectra induced by a morphism of schemes that carries
 generic points to generic points: on the summand at a generic point it is the spectrum of the
 residue-field map, landing in the summand at the image point. -/
-public noncomputable def genericPointResidueSpectrumMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+public noncomputable def genericPointResidueSpectrumMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : ∀ x ∈ genericPoints X, f x ∈ genericPoints Y) :
     genericPointResidueSpectrum X ⟶ genericPointResidueSpectrum Y :=
-  Sigma.desc fun η ↦ Spec.map (f.residueFieldMap η.val) ≫
-    Sigma.ι (fun ξ : genericPoints Y ↦ Spec (.of (Y.residueField ξ.val))) ⟨f η.val,
+  Sigma.desc fun η ↦ AlgebraicGeometry.Spec.map (f.residueFieldMap η.val) ≫
+    Sigma.ι (fun ξ : genericPoints Y ↦ AlgebraicGeometry.Spec (.of (Y.residueField ξ.val))) ⟨f η.val,
         hf η.val η.property⟩
 
 /-- The induced morphism of generic-point residue spectra restricts on the summand at a generic
 point to the spectrum of the residue-field map followed by the inclusion of the summand at the
 image point. -/
 @[reassoc]
-public theorem ι_genericPointResidueSpectrumMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem ι_genericPointResidueSpectrumMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : ∀ x ∈ genericPoints X, f x ∈ genericPoints Y) (η : genericPoints X) :
-    Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) η ≫
+    Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) η ≫
         genericPointResidueSpectrumMap f hf =
-      Spec.map (f.residueFieldMap η.val) ≫
-        Sigma.ι (fun ξ : genericPoints Y ↦ Spec (.of (Y.residueField ξ.val)))
+      AlgebraicGeometry.Spec.map (f.residueFieldMap η.val) ≫
+        Sigma.ι (fun ξ : genericPoints Y ↦ AlgebraicGeometry.Spec (.of (Y.residueField ξ.val)))
           ⟨f η.val, hf η.val η.property⟩ :=
   Sigma.ι_comp_desc _ _
 
 /-- The induced morphism of generic-point residue spectra lies over the given morphism. -/
 @[reassoc]
 public theorem genericPointResidueSpectrumMap_fromGenericPointResidueFields
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : ∀ x ∈ genericPoints X, f x ∈ genericPoints Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : ∀ x ∈ genericPoints X, f x ∈ genericPoints Y) :
     genericPointResidueSpectrumMap f hf ≫ fromGenericPointResidueFields Y =
       fromGenericPointResidueFields X ≫ f :=
   Sigma.hom_ext _ _ fun η ↦
     (ι_genericPointResidueSpectrumMap_assoc f hf η (fromGenericPointResidueFields Y)).trans <|
-      (congrArg (fun g ↦ Spec.map (f.residueFieldMap η.val) ≫ g)
+      (congrArg (fun g ↦ AlgebraicGeometry.Spec.map (f.residueFieldMap η.val) ≫ g)
           (genericPointResidueSpectrum_ι_fromGenericPointResidueFields Y
             ⟨f η.val, hf η.val η.property⟩)).trans <|
-        (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f η.val).trans
+        (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f η.val).trans
           (genericPointResidueSpectrum_ι_fromGenericPointResidueFields_assoc X η f).symm
 
 end Scheme
 
 /-- The morphism of affine spectra induced by an extension of the ground ring. -/
 public noncomputable abbrev specMapAlgebraMap (k K : Type u) [CommRing k] [CommRing K]
-    [Algebra k K] : Spec (.of K) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k K))
+    [Algebra k K] : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
 
 section BaseChange
 
-variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- The morphism from the generic-point residue spectrum of a scheme is quasi-separated. -/
-local instance quasiSeparatedFromGenericPointResidueFields' (Z : Scheme.{u}) :
-    QuasiSeparated (Scheme.fromGenericPointResidueFields Z) :=
+local instance quasiSeparatedFromGenericPointResidueFields' (Z : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.QuasiSeparated (Scheme.fromGenericPointResidueFields Z) :=
   Scheme.quasiSeparatedFromGenericPointResidueFields Z
 
-variable [LocallyOfFiniteType X.hom] in
+variable [AlgebraicGeometry.LocallyOfFiniteType X.hom] in
 /-- For a scheme locally of finite type over a field, the morphism from its generic-point residue
 spectrum is quasi-compact. -/
 local instance quasiCompactFromGenericPointResidueFields_left :
-    QuasiCompact (Scheme.fromGenericPointResidueFields X.left) :=
+    AlgebraicGeometry.QuasiCompact (Scheme.fromGenericPointResidueFields X.left) :=
   Scheme.quasiCompactFromGenericPointResidueFields X.left
     (finite_irreducibleComponents_of_locallyOfFiniteType k X.hom)
 
-variable [LocallyOfFiniteType X.hom] in
+variable [AlgebraicGeometry.LocallyOfFiniteType X.hom] in
 /-- For a scheme locally of finite type over `k`, the morphism from the generic-point residue
 spectrum of its base change to `K` is quasi-compact. -/
 local instance quasiCompactFromGenericPointResidueFields_baseChange :
-    QuasiCompact (Scheme.fromGenericPointResidueFields
+    AlgebraicGeometry.QuasiCompact (Scheme.fromGenericPointResidueFields
       (pullback X.hom (specMapAlgebraMap k K))) :=
   Scheme.quasiCompactFromGenericPointResidueFields _
     (finite_irreducibleComponents_of_locallyOfFiniteType K
@@ -198,7 +201,7 @@ public theorem genericPointResidueSpectrumBaseChangeMap_comp :
   Scheme.genericPointResidueSpectrumMap_fromGenericPointResidueFields
     (pullback.fst X.hom (specMapAlgebraMap k K)) (mem_genericPoints_pullbackFst X)
 
-variable [LocallyOfFiniteType X.hom]
+variable [AlgebraicGeometry.LocallyOfFiniteType X.hom]
 
 /-- The morphism of normalizations induced by the base-change square, through functoriality of
 relative normalization. -/
@@ -239,3 +242,4 @@ public theorem baseChangeNormalization_snd :
 end BaseChange
 
 end AlgebraicGeometry
+end Stacks

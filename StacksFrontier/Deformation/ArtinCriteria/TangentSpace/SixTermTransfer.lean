@@ -19,6 +19,7 @@ six-term sequence transported along an arbitrary mediating
 `Deformation.infBoundaryLinearMapOfLift`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation
@@ -26,7 +27,7 @@ namespace Deformation
 /-! ### Fibres and tangent modules along a based functor that is an equivalence -/
 
 section Transfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe uC vC u₁ v₁ u₂ v₂
 
 variable {C : Type uC} [Category.{vC} C]
@@ -77,7 +78,7 @@ end Transfer
 /-! ### Tangent modules along a composite and along an equivalence -/
 
 section TangentTransfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -125,7 +126,7 @@ end TangentTransfer
 /-! ### The tangent row for a category equivalent to the 2-fibre product -/
 
 section TangentRowTransfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -141,8 +142,8 @@ private def liftBased
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x)) :
     BasedCategory.ofFunctor pW ⥤ᵇ productBased.{u, v, w} pF f g :=
-  { toFunctor := TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht
-    w := TwoFibreProductOver.lift_comp_structureFunctor .. }
+  { toFunctor := CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht
+    w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. }
 
 /-- The pair of maps induced by `A` and `B` is the pair of projections after the map induced by
 the mediating `1`-morphism. -/
@@ -200,7 +201,7 @@ public theorem exact_tangentPairOfLift_tangentLegDiffOfEq
     (hf : f ⋙ pF = pH) (hg : g ⋙ pF = pG) (hA : A ⋙ pH = pW) (hB : B ⋙ pG = pW)
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
-    (hlift : (TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence)
+    (hlift : (CategoryTheory.TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} pH)
     (hG : IsDeformationCategory.{u, v, w} pG) (hF : IsDeformationCategory.{u, v, w} pF)
     (M : FGModuleCat.{max v w} k) :
@@ -237,7 +238,7 @@ end TangentRowTransfer
 2-fibre product -/
 
 section InfProjPairTransfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -258,8 +259,8 @@ private theorem prod_inducedInfinitesimalLinearMapOfEq_eq_infProjPair_comp
     {w₀ : W} (PW : ChosenPushforwardsAt pW w₀) (QH : ChosenPushforwardsAt (f ⋙ pF) (A.obj w₀))
     (QG : ChosenPushforwardsAt (g ⋙ pF) (B.obj w₀))
     (PL : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
-      ((TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀)) :
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+      ((CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀)) :
     letI := naturalLocalizedTangentAddCommGroup PW hW.satisfiesRS
     letI := naturalLocalizedTangentModule PW hW.satisfiesRS
     letI := naturalLocalizedTangentAddCommGroup QH hH.satisfiesRS
@@ -318,14 +319,14 @@ public theorem injective_infProjPairOfLift
     (hf : f ⋙ pF = pH) (hg : g ⋙ pF = pG) (hA : A ⋙ pH = pW) (hB : B ⋙ pG = pW)
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
-    (hlift : (TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence)
+    (hlift : (CategoryTheory.TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} pH)
     (hG : IsDeformationCategory.{u, v, w} pG) (hF : IsDeformationCategory.{u, v, w} pF)
     {w₀ : W} (PW : ChosenPushforwardsAt pW w₀) (QH : ChosenPushforwardsAt pH (A.obj w₀))
     (QG : ChosenPushforwardsAt pG (B.obj w₀))
     (PL : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor pH pG pF f g)
-      ((TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).obj w₀)) :
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pH pG pF f g)
+      ((CategoryTheory.TwoFibreProductOver.lift pH pG pF f g pW A B hA hB t ht).obj w₀)) :
     letI := naturalLocalizedTangentAddCommGroup PW hW.satisfiesRS
     letI := naturalLocalizedTangentModule PW hW.satisfiesRS
     letI := naturalLocalizedTangentAddCommGroup QH hH.satisfiesRS
@@ -360,7 +361,7 @@ end InfProjPairTransfer
 /-! ### Exactness at `Inf(ℋ) ⊕ Inf(𝒢)` for a category equivalent to the 2-fibre product -/
 
 section InfProjPairExactTransfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -390,14 +391,14 @@ public theorem exact_infProjPairOfLift
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
     (hlift :
-      (TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
+      (CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF)) (hF : IsDeformationCategory.{u, v, w} pF)
     {w₀ : W} (PW : ChosenPushforwardsAt pW w₀) (QH : ChosenPushforwardsAt (f ⋙ pF) (A.obj w₀))
     (QG : ChosenPushforwardsAt (g ⋙ pF) (B.obj w₀))
     (PL : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
-      ((TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+      ((CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀))
     (PF : ChosenPushforwardsAt pF (f.obj (A.obj w₀)))
     (PF' : ChosenPushforwardsAt pF (g.obj (B.obj w₀)))
     (hw₀ : (f ⋙ pF).obj (A.obj w₀) = residueFieldObject.{u, v, w} Λ k) :
@@ -417,7 +418,7 @@ public theorem exact_infProjPairOfLift
         (w₀ :=
           (⟨pW.obj w₀, A.obj w₀, B.obj w₀, Functor.congr_obj hA w₀, Functor.congr_obj hB w₀,
               t.app w₀, ht w₀⟩ :
-            TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
+            CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
         QH QG PF PF' hw₀) := by
   let := naturalLocalizedTangentAddCommGroup.{u, v, w, u₄, v₄} PW hW.satisfiesRS
   let := naturalLocalizedTangentModule.{u, v, w, u₄, v₄} PW hW.satisfiesRS
@@ -444,7 +445,7 @@ end InfProjPairExactTransfer
 /-! ### Fibrewise fullness and faithfulness from a based functor -/
 
 section FiberFunctorFullFaithful
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v u₁ v₁ u₂ v₂
 
 variable {C : Type u} [Category.{v} C] {𝓐 : BasedCategory.{v₁, u₁} C}
@@ -472,7 +473,7 @@ end FiberFunctorFullFaithful
 /-! ### The boundary map for a category equivalent to the 2-fibre product -/
 
 section InfBoundaryTransfer
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -489,7 +490,7 @@ private noncomputable def tangentEquivOfLift
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
     (hlift :
-      (TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
+      (CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF)) (hF : IsDeformationCategory.{u, v, w} pF) :
     ↥(tangentModuleAt.{u, v, w} (BasedCategory.ofFunctor pW) hW
@@ -522,7 +523,7 @@ public noncomputable def infBoundaryLinearMapOfLift
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
     (hlift :
-      (TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
+      (CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF)) (hF : IsDeformationCategory.{u, v, w} pF)
     {w₀ : W} (QH : ChosenPushforwardsAt (f ⋙ pF) (A.obj w₀))
@@ -537,8 +538,8 @@ public noncomputable def infBoundaryLinearMapOfLift
   letI := naturalLocalizedTangentModule.{u, v, w, u₃, v₃} PF hF.satisfiesRS
   have hP := isDeformationCategory_productBased.{u, v, w} pF f g hH hG hF
   let L : BasedCategory.ofFunctor pW ⥤ᵇ productBased.{u, v, w} pF f g :=
-    { toFunctor := TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht
-      w := TwoFibreProductOver.lift_comp_structureFunctor .. }
+    { toFunctor := CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht
+      w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor .. }
   have _ : L.toFunctor.IsEquivalence := hlift
   have hfull := full_fiberFunctorOfLift L
     ((squareZeroExtensionArtinian.{u, w, max v w} Λ k).obj (FGModuleCat.of k (ULift.{v} k)))
@@ -552,7 +553,7 @@ public noncomputable def infBoundaryLinearMapOfLift
       (w₀ :=
         (⟨pW.obj w₀, A.obj w₀, B.obj w₀, Functor.congr_obj hA w₀, Functor.congr_obj hB w₀,
             t.app w₀, ht w₀⟩ :
-          TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
+          CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
       QH QG PF)
 
 /-- **Exactness of the six-term sequence of a 2-fibre product at `Inf(ℱ)`, read on a category
@@ -577,13 +578,13 @@ public theorem exact_infLegDiff_infBoundaryLinearMapOfLift
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
     (hlift :
-      (TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
+      (CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF)) (hF : IsDeformationCategory.{u, v, w} pF)
     {w₀ : W}
     (PL : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
-      ((TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+      ((CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).obj w₀))
     (QH : ChosenPushforwardsAt (f ⋙ pF) (A.obj w₀))
     (QG : ChosenPushforwardsAt (g ⋙ pF) (B.obj w₀))
     (PF : ChosenPushforwardsAt pF (f.obj (A.obj w₀)))
@@ -600,7 +601,7 @@ public theorem exact_infLegDiff_infBoundaryLinearMapOfLift
         (w₀ :=
           (⟨pW.obj w₀, A.obj w₀, B.obj w₀, Functor.congr_obj hA w₀, Functor.congr_obj hB w₀,
               t.app w₀, ht w₀⟩ :
-            TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
+            CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g))
         QH QG PF PF' hw₀)
       (infBoundaryLinearMapOfLift pF pW f g A B hA hB t ht hlift hW hH hG hF QH QG PF) := by
   let := naturalLocalizedTangentAddCommGroup.{u, v, w, u₁, v₁} QH hH.satisfiesRS
@@ -639,7 +640,7 @@ public theorem exact_infBoundaryLinearMapOfLift_tangentProjPairOfLift
     (t : A ⋙ f ≅ B ⋙ g)
     (ht : ∀ x, pF.IsHomLift (𝟙 (pW.obj x)) (t.hom.app x))
     (hlift :
-      (TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
+      (CategoryTheory.TwoFibreProductOver.lift (f ⋙ pF) (g ⋙ pF) pF f g pW A B hA hB t ht).IsEquivalence)
     (hW : IsDeformationCategory.{u, v, w} pW) (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF)) (hF : IsDeformationCategory.{u, v, w} pF)
     {w₀ : W} (QH : ChosenPushforwardsAt (f ⋙ pF) (A.obj w₀))
@@ -667,7 +668,7 @@ public theorem exact_infBoundaryLinearMapOfLift_tangentProjPairOfLift
     isHomLift_fibreProduct_iso_hom.{u, v, w} pF f g
       (⟨pW.obj w₀, A.obj w₀, B.obj w₀, Functor.congr_obj hA w₀, Functor.congr_obj hB w₀,
           t.app w₀, ht w₀⟩ :
-        TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g)
+        CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g)
   have habs1 := exact_boundaryLinearMap_tangentProjPair.{u, v, w} pF f g hH hG hF hzy hcmp
     QH QG PF (FGModuleCat.of k (ULift.{v} k))
   have habs2 := (LinearEquiv.conj_exact_iff_exact
@@ -685,3 +686,4 @@ end InfBoundaryTransfer
 end Deformation
 
 end
+end Stacks

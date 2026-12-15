@@ -39,17 +39,19 @@ coefficients.
 * [Stacks Project, Tag 0ERZ](https://stacks.math.columbia.edu/tag/0ERZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject ZeroObject
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}} {X : D.Ambient} {sX : X ⟶ D.space}
   {hX : D.IsGood sX}
@@ -225,3 +227,4 @@ theorem totalChernCap_eq_prod_one_add_chernCap_one_of_filtration
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

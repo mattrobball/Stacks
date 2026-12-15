@@ -26,28 +26,31 @@ morphisms of schemes gives the fpqc topology on them.
 * [Stacks Project, Tag 083H](https://stacks.math.columbia.edu/tag/083H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying-scheme functor on the test schemes over an algebraic space: forget the
 structure morphism to `Y`, then take the underlying scheme of the object of the big fppf
 site. -/
-def testSchemeFunctor (Y : AlgebraicSpaces B S hS) : SchemesOver Y ⥤ Scheme.{u} :=
+def testSchemeFunctor (Y : AlgebraicSpaces B S hS) : SchemesOver Y ⥤ AlgebraicGeometry.Scheme.{u} :=
   CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y ⋙ BigFppfOver.toScheme B S hS
 
 /-- The fpqc topology on the test schemes over an algebraic space: a sieve covers exactly when
 the family of underlying morphisms of schemes it contains covers for the fpqc topology on
 schemes. -/
 def fpqcTopology (Y : AlgebraicSpaces B S hS) : GrothendieckTopology (SchemesOver Y) :=
-  (Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)).toGrothendieck
+  (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)).toGrothendieck
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

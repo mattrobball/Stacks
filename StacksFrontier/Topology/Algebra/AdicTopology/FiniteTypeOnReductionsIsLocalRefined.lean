@@ -33,12 +33,13 @@ there; its strengthened form lives here under a primed name.
   is a local property of morphisms of countably indexed weakly admissible topological rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 section Nilradical
 
@@ -153,3 +154,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

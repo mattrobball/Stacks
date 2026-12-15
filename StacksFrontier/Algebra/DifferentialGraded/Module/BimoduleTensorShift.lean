@@ -39,6 +39,7 @@ lands in a double shift, which `DifferentialGradedModule.shiftShiftNegIso` cance
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped TensorProduct
 
@@ -257,3 +258,4 @@ noncomputable def tensorShiftIso (N : Bimodule A B) (M : DifferentialGradedModul
     exact tensorShiftForward_pure N M k x y
 
 end DifferentialGraded.Bimodule
+end Stacks

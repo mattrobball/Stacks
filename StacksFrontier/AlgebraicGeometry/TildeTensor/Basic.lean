@@ -36,18 +36,20 @@ unit is invertible at every module.  Nothing about tensor sheafification is repr
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Tensoring sheaves of modules on `Spec R` is functorial in both arguments. -/
 noncomputable def tensorSheafCongr (R : CommRingCat.{u})
-    {F F' G G' : (Spec R).Modules} (e : F ≅ F') (d : G ≅ G') :
+    {F F' G G' : (AlgebraicGeometry.Spec R).Modules} (e : F ≅ F') (d : G ≅ G') :
     specTensorSheaf R F G ≅ specTensorSheaf R F' G' :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor (specRingSheaf R)).mapIso e).app G ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor (specRingSheaf R)).obj F').mapIso d
@@ -55,9 +57,9 @@ noncomputable def tensorSheafCongr (R : CommRingCat.{u})
 /-- **Global sections of a tensor product of associated sheaves.**
 `Γ(Spec R, M~ ⊗ N~) ≅ M ⊗_R N`. -/
 noncomputable def tildeTensorSectionsIso (R : CommRingCat.{u}) (M N : ModuleCat.{u} R) :
-    moduleSpecΓFunctor.obj (specTensorSheaf R (tilde M) (tilde N)) ≅ M ⊗ N :=
-  (moduleSpecΓFunctor.mapIso (tildeTensorIso R M N)).symm ≪≫
-    (asIso ((tilde.adjunction (R := R)).unit.app (M ⊗ N))).symm
+    AlgebraicGeometry.moduleSpecΓFunctor.obj (specTensorSheaf R (AlgebraicGeometry.tilde M) (AlgebraicGeometry.tilde N)) ≅ M ⊗ N :=
+  (AlgebraicGeometry.moduleSpecΓFunctor.mapIso (tildeTensorIso R M N)).symm ≪≫
+    (asIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app (M ⊗ N))).symm
 
 /-- **Global sections of a tensor product of quasi-coherent modules on an affine scheme.**
 For quasi-coherent `F` and `G` on `Spec R`,
@@ -68,17 +70,18 @@ This is the form in which the affine case of the projection formula of
 rather than associated sheaves, and the two sides of the formula are compared by their
 global sections over the affine target. -/
 noncomputable def isQuasicoherentTensorSectionsIso (R : CommRingCat.{u})
-    (F G : (Spec R).Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
-    moduleSpecΓFunctor.obj (specTensorSheaf R F G) ≅
-      moduleSpecΓFunctor.obj F ⊗ moduleSpecΓFunctor.obj G := by
-  letI := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F
-  letI := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G
-  exact moduleSpecΓFunctor.mapIso
+    (F G : (AlgebraicGeometry.Spec R).Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
+    AlgebraicGeometry.moduleSpecΓFunctor.obj (specTensorSheaf R F G) ≅
+      AlgebraicGeometry.moduleSpecΓFunctor.obj F ⊗ AlgebraicGeometry.moduleSpecΓFunctor.obj G := by
+  letI := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F
+  letI := AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G
+  exact AlgebraicGeometry.moduleSpecΓFunctor.mapIso
       (tensorSheafCongr R (asIso F.fromTildeΓ).symm (asIso G.fromTildeΓ).symm ≪≫
-        (tildeTensorIso R (moduleSpecΓFunctor.obj F) (moduleSpecΓFunctor.obj G)).symm) ≪≫
-    (asIso ((tilde.adjunction (R := R)).unit.app
-      (moduleSpecΓFunctor.obj F ⊗ moduleSpecΓFunctor.obj G))).symm
+        (tildeTensorIso R (AlgebraicGeometry.moduleSpecΓFunctor.obj F) (AlgebraicGeometry.moduleSpecΓFunctor.obj G)).symm) ≪≫
+    (asIso ((AlgebraicGeometry.tilde.adjunction (R := R)).unit.app
+      (AlgebraicGeometry.moduleSpecΓFunctor.obj F ⊗ AlgebraicGeometry.moduleSpecΓFunctor.obj G))).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

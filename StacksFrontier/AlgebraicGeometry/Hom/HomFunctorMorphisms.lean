@@ -172,11 +172,13 @@ the homomorphisms are taken in all `𝒪`-modules, as in
 * [Stacks Project, Tag 0CZY](https://stacks.math.columbia.edu/tag/0CZY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Conjugation by a comparison is injective as soon as the further functor is injective on
 the Hom set.**  The two ends of `CategoryTheory.Functor.conjHom` are isomorphisms and cancel.
@@ -200,6 +202,7 @@ theorem conjHom_injective {C : Type*} {D₁ : Type*} {D₂ : Type*}
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -207,7 +210,7 @@ universe u
 
 section Points
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism of algebraic spaces `V ⟶ T` determined by a scheme-valued point of `T` at a
 scheme `V` of the big fppf site. -/
@@ -257,10 +260,10 @@ to every scheme-valued point of it. -/
 theorem exists_pointCover {T : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     {a : yoneda.obj U ⟶ T.obj}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {V : BigFppfOver B S hS} (y : yoneda.obj V ⟶ T.obj) :
     ∃ (P : BigFppfOver B S hS) (π : P ⟶ V) (ρ : P ⟶ U),
@@ -277,7 +280,7 @@ end Points
 
 namespace HomSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : HomSituation B S hS)
 
 /-! ### The relative Hom functor indexed by the algebraic spaces over the base -/
@@ -326,11 +329,11 @@ theorem spaceBaseChangeComparison_eq {U T : Over s.base} (g : U ⟶ T) :
 /-- Pullback of a homomorphism `F_T ⟶ G_T` along a morphism `U ⟶ T` of algebraic spaces over
 the base, as a function. -/
 def homOverSpaceMap {U T : Over s.base} (g : U ⟶ T) (α : s.spaceHomAt T) : s.spaceHomAt U :=
-  Functor.conjHom (s.spaceBaseChangeComparison g) α
+  CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) α
 
 /-- Pullback of homomorphisms is conjugation by the comparison of the two base changes. -/
 theorem homOverSpaceMap_def {U T : Over s.base} (g : U ⟶ T) :
-    s.homOverSpaceMap g = Functor.conjHom (s.spaceBaseChangeComparison g) :=
+    s.homOverSpaceMap g = CategoryTheory.Functor.conjHom (s.spaceBaseChangeComparison g) :=
   rfl
 
 /-- Pullback of a homomorphism is the action of the relative Hom functor over the algebraic
@@ -430,7 +433,7 @@ theorem homOverSpaceMap_injective {U T : Over s.base} (g : U ⟶ T)
     (hsurj : IsSurjective B S hS g.left.hom) (hetale : IsEtale B S hS g.left.hom) :
     Function.Injective (s.homOverSpaceMap g) := by
   have hcov := s.isEtaleCovering_overBaseChangeMap g hsurj hetale
-  refine Functor.conjHom_injective (M := s.F) (N := s.G) (s.spaceBaseChangeComparison g)
+  refine CategoryTheory.Functor.conjHom_injective (M := s.F) (N := s.G) (s.spaceBaseChangeComparison g)
     fun α β hαβ => ?_
   exact QuasiCoherentDescent.modulePullback_map_injective_of_isEtaleCovering B S hS
     (fun _ : PUnit.{u + 1} => overBaseChange s.f U) (fun _ => overBaseChangeMap s.f g) hcov
@@ -824,10 +827,10 @@ def morOver (hc : ModulePushforwardCoherence B S hS) {T : AlgebraicSpaces B S hS
 private theorem pointOver_surjective_and_etale {T : AlgebraicSpaces B S hS} (h : T ⟶ s.base)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ T.obj}
     (hasurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {x : T.obj.obj (Opposite.op U)} (hx : yonedaEquiv.symm x = a) :
     IsSurjective B S hS (s.pointOver h x).left.hom ∧ IsEtale B S hS (s.pointOver h x).left.hom := by
@@ -864,10 +867,10 @@ theorem exists_spaceHom_of_chart (hc : ModulePushforwardCoherence B S hS)
     (v : T.obj ⋙ uliftFunctor.{u + 1, u} ⟶ s.homSitePresheaf hc) (hv : s.baseOfMor hc v = h)
     {U : BigFppfOver B S hS} {a : yoneda.obj U ⟶ T.obj}
     (hasurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {x : T.obj.obj (Opposite.op U)} (hx : yonedaEquiv.symm x = a) :
     ∃ u : s.spaceHomAt (Over.mk h),
@@ -988,3 +991,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

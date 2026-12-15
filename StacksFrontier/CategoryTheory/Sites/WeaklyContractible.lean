@@ -38,9 +38,11 @@ In a site `C`:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 universe v u
 variable {C : Type u} [Category.{v} C] [Small.{v} C] (J : GrothendieckTopology C)
@@ -86,3 +88,4 @@ theorem isWeaklyContractible_bot [HasSheafify (⊥ : GrothendieckTopology C) (Ty
   exact ⟨t, by simpa using ht⟩
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

@@ -28,15 +28,17 @@ faithful and that is the pentagon for `rP` outright.
   equality of morphisms of `C` from one system to the other.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v v₁ v₂ u u₁ u₂
 
-variable {C : Type u} [Category.{v} C]
-  (D : C → Type u₁) [∀ X, Category.{v₁} (D X)]
-  (E : C → Type u₂) [∀ X, Category.{v₂} (E X)]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
+  (D : C → Type u₁) [∀ X, CategoryTheory.Category.{v₁} (D X)]
+  (E : C → Type u₂) [∀ X, CategoryTheory.Category.{v₂} (E X)]
   (T : ∀ {X Y : C}, (X ⟶ Y) → (D X ⥤ D Y))
   (P : ∀ {X Y : C}, (X ⟶ Y) → (E X ⥤ E Y))
   (c : ∀ X : C, D X ⥤ E X)
@@ -47,9 +49,9 @@ variable {C : Type u} [Category.{v} C]
 /-- The comparison family `γ` carries the identification of the two sides of an equality of
 morphisms of `C` from one system to the other. -/
 lemma conjugateComp_eqToHom {X Y : C} {p q : X ⟶ Y} (e : p = q) (F : D X) :
-    (eqToHom (congrArg (fun k : X ⟶ Y => P k) e)).app ((c X).obj F) ≫ (γ q).hom.app F =
+    (CategoryTheory.eqToHom (congrArg (fun k : X ⟶ Y => P k) e)).app ((c X).obj F) ≫ (γ q).hom.app F =
       (γ p).hom.app F ≫
-        (c Y).map ((eqToHom (congrArg (fun k : X ⟶ Y => T k) e)).app F) := by
+        (c Y).map ((CategoryTheory.eqToHom (congrArg (fun k : X ⟶ Y => T k) e)).app F) := by
   subst e
   simp
 
@@ -63,10 +65,10 @@ lemma conjugateComp_hom
     (rP f g).hom.app ((c X).obj F) ≫ (P g).map ((γ f).hom.app F) ≫
         (γ g).hom.app ((T f).obj F) =
       (γ (f ≫ g)).hom.app F ≫ (c Z).map ((rT f g).hom.app F) := by
-  rw [← cancel_mono ((c Z).map ((rT f g).inv.app F))]
-  simp only [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id, hcomp,
-    Iso.hom_inv_id_app_assoc]
-  exact (Category.comp_id _).symm
+  rw [← CategoryTheory.cancel_mono ((c Z).map ((rT f g).inv.app F))]
+  simp only [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, hcomp,
+    CategoryTheory.Iso.hom_inv_id_app_assoc]
+  exact (CategoryTheory.Category.comp_id _).symm
 
 /-- The composition pentagon transfers along a conjugation: if a system `P` of functors on
 the `E`-side is compared with a system `T` on the `D`-side by a family `γ` of natural
@@ -78,20 +80,20 @@ lemma pentagon_of_conjugateComp
           (c Z).map ((rT f g).inv.app F) =
         (rP f g).inv.app ((c X).obj F) ≫ (γ (f ≫ g)).hom.app F)
     (hassocT : ∀ {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W),
-      (rT (f ≫ g) h).hom ≫ Functor.whiskerRight (rT f g).hom (T h) ≫
-          (Functor.associator (T f) (T g) (T h)).hom ≫
-            Functor.whiskerLeft (T f) (rT g h).inv ≫ (rT f (g ≫ h)).inv =
-        eqToHom (congrArg (fun k : X ⟶ W => T k) (Category.assoc f g h)))
+      (rT (f ≫ g) h).hom ≫ CategoryTheory.Functor.whiskerRight (rT f g).hom (T h) ≫
+          (CategoryTheory.Functor.associator (T f) (T g) (T h)).hom ≫
+            CategoryTheory.Functor.whiskerLeft (T f) (rT g h).inv ≫ (rT f (g ≫ h)).inv =
+        CategoryTheory.eqToHom (congrArg (fun k : X ⟶ W => T k) (CategoryTheory.Category.assoc f g h)))
     {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) (F : D X) :
-    ((rP (f ≫ g) h).hom ≫ Functor.whiskerRight (rP f g).hom (P h) ≫
-        (Functor.associator (P f) (P g) (P h)).hom ≫
-          Functor.whiskerLeft (P f) (rP g h).inv ≫ (rP f (g ≫ h)).inv).app
+    ((rP (f ≫ g) h).hom ≫ CategoryTheory.Functor.whiskerRight (rP f g).hom (P h) ≫
+        (CategoryTheory.Functor.associator (P f) (P g) (P h)).hom ≫
+          CategoryTheory.Functor.whiskerLeft (P f) (rP g h).inv ≫ (rP f (g ≫ h)).inv).app
       ((c X).obj F) =
-      (eqToHom (congrArg (fun k : X ⟶ W => P k) (Category.assoc f g h))).app
+      (CategoryTheory.eqToHom (congrArg (fun k : X ⟶ W => P k) (CategoryTheory.Category.assoc f g h))).app
         ((c X).obj F) := by
-  have hT := NatTrans.congr_app (hassocT f g h) F
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.associator_hom_app, Category.id_comp] at hT ⊢
+  have hT := CategoryTheory.NatTrans.congr_app (hassocT f g h) F
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Functor.whiskerLeft_app,
+    CategoryTheory.Functor.associator_hom_app, CategoryTheory.Category.id_comp] at hT ⊢
   have hnatP : (rP g h).inv.app ((P f).obj ((c X).obj F)) ≫
       (P (g ≫ h)).map ((γ f).hom.app F) =
       (P h).map ((P g).map ((γ f).hom.app F)) ≫
@@ -108,8 +110,8 @@ lemma pentagon_of_conjugateComp
             (rP f (g ≫ h)).inv.app ((c X).obj F)) ≫
       (γ (f ≫ g ≫ h)).hom.app F =
       (γ ((f ≫ g) ≫ h)).hom.app F ≫
-        (c W).map ((eqToHom (congrArg (fun k : X ⟶ W => T k)
-          (Category.assoc f g h))).app F) := by
+        (c W).map ((CategoryTheory.eqToHom (congrArg (fun k : X ⟶ W => T k)
+          (CategoryTheory.Category.assoc f g h))).app F) := by
     calc _
         = (rP (f ≫ g) h).hom.app ((c X).obj F) ≫
             (P h).map ((rP f g).hom.app ((c X).obj F)) ≫
@@ -117,7 +119,7 @@ lemma pentagon_of_conjugateComp
                 ((P (g ≫ h)).map ((γ f).hom.app F) ≫
                   (γ (g ≫ h)).hom.app ((T f).obj F) ≫
                     (c W).map ((rT f (g ≫ h)).inv.app F)) := by
-          rw [hcomp f (g ≫ h) F]; simp only [Category.assoc]
+          rw [hcomp f (g ≫ h) F]; simp only [CategoryTheory.Category.assoc]
       _ = (rP (f ≫ g) h).hom.app ((c X).obj F) ≫
             (P h).map ((rP f g).hom.app ((c X).obj F)) ≫
               ((P h).map ((P g).map ((γ f).hom.app F)) ≫
@@ -125,7 +127,7 @@ lemma pentagon_of_conjugateComp
                   (γ (g ≫ h)).hom.app ((T f).obj F) ≫
                     (c W).map ((rT f (g ≫ h)).inv.app F) := by
           rw [reassoc_of% hnatP]
-          simp only [Category.assoc]
+          simp only [CategoryTheory.Category.assoc]
       _ = (rP (f ≫ g) h).hom.app ((c X).obj F) ≫
             (P h).map ((rP f g).hom.app ((c X).obj F)) ≫
               (P h).map ((P g).map ((γ f).hom.app F)) ≫
@@ -133,37 +135,38 @@ lemma pentagon_of_conjugateComp
                   (γ h).hom.app ((T g).obj ((T f).obj F)) ≫
                     (c W).map ((rT g h).inv.app ((T f).obj F))) ≫
                   (c W).map ((rT f (g ≫ h)).inv.app F) := by
-          rw [hcomp g h ((T f).obj F)]; simp only [Category.assoc]
+          rw [hcomp g h ((T f).obj F)]; simp only [CategoryTheory.Category.assoc]
       _ = (rP (f ≫ g) h).hom.app ((c X).obj F) ≫
             (P h).map ((γ (f ≫ g)).hom.app F ≫ (c Z).map ((rT f g).hom.app F)) ≫
               (γ h).hom.app ((T g).obj ((T f).obj F)) ≫
                 (c W).map ((rT g h).inv.app ((T f).obj F)) ≫
                   (c W).map ((rT f (g ≫ h)).inv.app F) := by
           rw [← conjugateComp_hom D E T P c γ rT rP hcomp f g F]
-          simp only [Functor.map_comp, Category.assoc]
+          simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
       _ = (rP (f ≫ g) h).hom.app ((c X).obj F) ≫
             (P h).map ((γ (f ≫ g)).hom.app F) ≫
               ((γ h).hom.app ((T (f ≫ g)).obj F) ≫
                 (c W).map ((T h).map ((rT f g).hom.app F))) ≫
                 (c W).map ((rT g h).inv.app ((T f).obj F)) ≫
                   (c W).map ((rT f (g ≫ h)).inv.app F) := by
-          simp only [Functor.map_comp, Category.assoc]
+          simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
           rw [reassoc_of% hnatG]
       _ = ((γ ((f ≫ g) ≫ h)).hom.app F ≫ (c W).map ((rT (f ≫ g) h).hom.app F)) ≫
             (c W).map ((T h).map ((rT f g).hom.app F)) ≫
               (c W).map ((rT g h).inv.app ((T f).obj F)) ≫
                 (c W).map ((rT f (g ≫ h)).inv.app F) := by
           rw [← conjugateComp_hom D E T P c γ rT rP hcomp (f ≫ g) h F]
-          simp only [Category.assoc]
+          simp only [CategoryTheory.Category.assoc]
       _ = (γ ((f ≫ g) ≫ h)).hom.app F ≫
-            (c W).map ((eqToHom (congrArg (fun k : X ⟶ W => T k)
-              (Category.assoc f g h))).app F) := by
-          simp only [Category.assoc, ← Functor.map_comp]
+            (c W).map ((CategoryTheory.eqToHom (congrArg (fun k : X ⟶ W => T k)
+              (CategoryTheory.Category.assoc f g h))).app F) := by
+          simp only [CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp]
           rw [hT]
   have hcancel :=
-    haux.trans (conjugateComp_eqToHom D E T P c γ (Category.assoc f g h) F).symm
-  exact (cancel_mono ((γ (f ≫ g ≫ h)).hom.app F)).1 hcancel
+    haux.trans (conjugateComp_eqToHom D E T P c γ (CategoryTheory.Category.assoc f g h) F).symm
+  exact (CategoryTheory.cancel_mono ((γ (f ≫ g ≫ h)).hom.app F)).1 hcancel
 
 end CategoryTheory
 
 end
+end Stacks

@@ -53,8 +53,8 @@ as a smooth projective scheme over `k'`. -/
 abbrev fieldBaseChangeObj (X : (SmoothProjectiveScheme k).FullSubcategory) :
     (SmoothProjectiveScheme k').FullSubcategory :=
   mk (pullback.snd X.obj.hom (specStructure k k')) inferInstance
-    (IsProjective.of_isPullback
-      (IsPullback.of_hasPullback X.obj.hom (specStructure k k')).flip (isProjective X))
+    (AlgebraicGeometry.IsProjective.of_isPullback
+      (IsPullback.of_hasPullback X.obj.hom (specStructure k k')).flip (WeilCohomology.SmoothProjectiveScheme.isProjective X))
 
 /-- The base change `f_{k'} : X_{k'} ⟶ Y_{k'}` of a morphism `f : X ⟶ Y` over `k`. -/
 def fieldBaseChangeMap {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) :
@@ -105,7 +105,7 @@ variable {k k'}
 @[simp]
 theorem toScheme_obj_fieldBaseChange (X : (SmoothProjectiveScheme k).FullSubcategory) :
     (toScheme k').obj ((fieldBaseChange k k').obj X) =
-      pullback X.obj.hom (specStructure k k') :=
+      Limits.pullback X.obj.hom (specStructure k k') :=
   rfl
 
 /-- The structure morphism of `X_{k'}` is the projection `X ×_{Spec(k)} Spec(k') ⟶ Spec(k')`. -/

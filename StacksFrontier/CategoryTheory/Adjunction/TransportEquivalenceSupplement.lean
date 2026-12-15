@@ -13,9 +13,11 @@ If `P₀ ⊣ W ⋙ R` and `W` is an equivalence, then `P₀ ⋙ W ⊣ R`.
   adjunction `P₀ ⊣ W ⋙ R` with `W` an equivalence.
 -/
 
+namespace Stacks
 @[expose] public section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 universe v₀ v₁ v₂ v₃ u₀ u₁ u₂ u₃
 variable {C₀ : Type u₀} [Category.{v₀} C₀] {C₁ : Type u₁} [Category.{v₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] {C₃ : Type u₃} [Category.{v₃} C₃]
@@ -34,3 +36,4 @@ noncomputable def ofConjugateTarget
 end
 end CategoryTheory.Adjunction
 end
+end Stacks

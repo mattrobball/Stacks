@@ -16,11 +16,13 @@ source of `f` in degree `-1` and its target in degree `0`; `singleConeDoubleIso`
 with the two-term complex on `f` in that cochain presentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- A complex vanishing outside two adjacent degrees `i₀`, `i₁`, together with isomorphisms of
 its terms there onto the source and target of `f : X₀ ⟶ X₁` commuting with its differential, is
@@ -134,3 +136,4 @@ end ConeDouble
 end HomologicalComplex
 
 end
+end Stacks

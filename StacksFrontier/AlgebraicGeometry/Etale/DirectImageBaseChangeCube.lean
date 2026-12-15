@@ -47,13 +47,15 @@ agree, both being the pullback map of the base change of `h` by `b` (Sites, Rema
 * [Stacks Project, Tag 06UM](https://stacks.math.columbia.edu/tag/06UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -404,3 +406,4 @@ end Cube
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

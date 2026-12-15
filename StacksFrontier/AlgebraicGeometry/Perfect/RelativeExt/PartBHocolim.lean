@@ -40,7 +40,7 @@ attribute [local instance] HasDerivedCategory.standard hasSheafifyOpensSpace
 variable {U S : Scheme.{u}} {g : U ⟶ S} {G : CochainComplex (TModules U.toRingedSpace) ℤ}
   {E : DStd U} (D : PartBApproxSystem g G E) (hG : IsBoundedFlatOver g.toLRSHom.toShHom G)
   [HasCoproduct (partBSystem D).obj] {L : DStd S} {d : ∀ n, (partBSystem D).obj n ⟶ L}
-  (hL : IsHomotopyColimitWith (partBSystem D) L d)
+  (hL : CategoryTheory.Pretriangulated.IsHomotopyColimitWith (partBSystem D) L d)
 
 /-- A map out of `∐ Fₙ` kills `1 - fₙ` iff its restrictions to the summands are compatible. -/
 private theorem desc_sub_comp_eq_zero_iff {C : Type*} [Category C] [Preadditive C] {F : ℕ ⥤ C}

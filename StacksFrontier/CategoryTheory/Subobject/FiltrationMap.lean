@@ -26,34 +26,36 @@ filtration with invertible successive quotients, the inclusions being split éta
   quotients identified with the images of the successive quotients.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v' u u'
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Subobject
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
-  (G : C ⥤ D) {r : ℕ} {E : C} (F : Fin (r + 1) → Subobject E) (hF : Monotone F)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  (G : C ⥤ D) {r : ℕ} {E : C} (F : Fin (r + 1) → CategoryTheory.Subobject E) (hF : Monotone F)
 
 /-- **The members of a filtration stay subobjects.** If a functor carries every inclusion
 `E_i ⊂ E_{i+1}` of a filtration `0 = E_0 ⊂ ⋯ ⊂ E_r = E` to a monomorphism, it carries the
 inclusion of every `E_i` into `E` to a monomorphism: downward from `E_r = E`, the inclusion of
 `E_i` is that of `E_i ⊂ E_{i+1}` followed by that of `E_{i+1}`. -/
 theorem mono_map_arrow_of_filtration (hr : F (Fin.last r) = ⊤)
-    (hG : ∀ i : Fin r, Mono (G.map (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ))))
-    (j : Fin (r + 1)) : Mono (G.map (F j).arrow) := by
+    (hG : ∀ i : Fin r, CategoryTheory.Mono (G.map (CategoryTheory.Subobject.ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ))))
+    (j : Fin (r + 1)) : CategoryTheory.Mono (G.map (F j).arrow) := by
   induction j using Fin.reverseInduction with
   | last =>
-    have : IsIso (F (Fin.last r)).arrow := (isIso_arrow_iff_eq_top _).2 hr
+    have : CategoryTheory.IsIso (F (Fin.last r)).arrow := (CategoryTheory.Subobject.isIso_arrow_iff_eq_top _).2 hr
     infer_instance
   | cast i ih =>
     have := hG i
-    rw [← ofLE_arrow (hF i.castSucc_le_succ), G.map_comp]
-    exact mono_comp _ _
+    rw [← CategoryTheory.Subobject.ofLE_arrow (hF i.castSucc_le_succ), G.map_comp]
+    exact CategoryTheory.mono_comp _ _
 
-variable [Abelian C] [Abelian D]
+variable [CategoryTheory.Abelian C] [CategoryTheory.Abelian D]
 
 /-- **The image of a filtration under a functor.** Let `F` be a filtration
 `0 = E_0 ⊂ E_1 ⊂ ⋯ ⊂ E_r = E` and let `G` preserve zero morphisms and cokernels and carry every
@@ -62,27 +64,28 @@ inclusion `E_i ⊂ E_{i+1}` to a monomorphism. Then `G E` has a filtration
 images under `G` of those of `F`. -/
 theorem exists_filtration_map [G.PreservesZeroMorphisms]
     [PreservesColimitsOfShape WalkingParallelPair G] (h0 : F 0 = ⊥) (hr : F (Fin.last r) = ⊤)
-    (hG : ∀ i : Fin r, Mono (G.map (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))) :
-    ∃ (F' : Fin (r + 1) → Subobject (G.obj E)) (hF' : Monotone F'), F' 0 = ⊥ ∧
+    (hG : ∀ i : Fin r, CategoryTheory.Mono (G.map (CategoryTheory.Subobject.ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))) :
+    ∃ (F' : Fin (r + 1) → CategoryTheory.Subobject (G.obj E)) (hF' : Monotone F'), F' 0 = ⊥ ∧
       F' (Fin.last r) = ⊤ ∧ ∀ i : Fin r,
-        Nonempty (cokernel (ofLE (F' i.castSucc) (F' i.succ) (hF' i.castSucc_le_succ)) ≅
-          G.obj (cokernel (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))) := by
+        Nonempty (cokernel (CategoryTheory.Subobject.ofLE (F' i.castSucc) (F' i.succ) (hF' i.castSucc_le_succ)) ≅
+          G.obj (cokernel (CategoryTheory.Subobject.ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))) := by
   have hm := mono_map_arrow_of_filtration G F hF hr hG
-  have hle : ∀ i j : Fin (r + 1), i ≤ j → mk (G.map (F i).arrow) ≤ mk (G.map (F j).arrow) :=
-    fun i j hij ↦ mk_le_mk_of_comm (G.map (ofLE _ _ (hF hij))) (by rw [← G.map_comp, ofLE_arrow])
-  refine ⟨fun j ↦ mk (G.map (F j).arrow), hle, ?_, ?_, fun i ↦ ⟨?_⟩⟩
+  have hle : ∀ i j : Fin (r + 1), i ≤ j → CategoryTheory.Subobject.mk (G.map (F i).arrow) ≤ CategoryTheory.Subobject.mk (G.map (F j).arrow) :=
+    fun i j hij ↦ CategoryTheory.Subobject.mk_le_mk_of_comm (G.map (CategoryTheory.Subobject.ofLE _ _ (hF hij))) (by rw [← G.map_comp, CategoryTheory.Subobject.ofLE_arrow])
+  refine ⟨fun j ↦ CategoryTheory.Subobject.mk (G.map (F j).arrow), hle, ?_, ?_, fun i ↦ ⟨?_⟩⟩
   · have h₀ : (F 0).arrow = 0 :=
-      (mk_eq_bot_iff_zero (f := (F 0).arrow)).1 (by rw [mk_arrow]; exact h0)
-    refine (mk_eq_bot_iff_zero (f := G.map (F 0).arrow)).2 ?_
+      (CategoryTheory.Subobject.mk_eq_bot_iff_zero (f := (F 0).arrow)).1 (by rw [CategoryTheory.Subobject.mk_arrow]; exact h0)
+    refine (CategoryTheory.Subobject.mk_eq_bot_iff_zero (f := G.map (F 0).arrow)).2 ?_
     rw [h₀, G.map_zero]
-  · have : IsIso (F (Fin.last r)).arrow := (isIso_arrow_iff_eq_top _).2 hr
-    exact mk_eq_top_of_isIso _
-  · refine cokernel.mapIso _ (G.map (ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))
-      (underlyingIso _) (underlyingIso _) ?_ ≪≫ (PreservesCokernel.iso G _).symm
-    rw [ofLE_mk_le_mk_of_comm (G.map (ofLE _ _ (hF i.castSucc_le_succ)))
-      (by rw [← G.map_comp, ofLE_arrow])]
+  · have : CategoryTheory.IsIso (F (Fin.last r)).arrow := (CategoryTheory.Subobject.isIso_arrow_iff_eq_top _).2 hr
+    exact CategoryTheory.Subobject.mk_eq_top_of_isIso _
+  · refine cokernel.mapIso _ (G.map (CategoryTheory.Subobject.ofLE (F i.castSucc) (F i.succ) (hF i.castSucc_le_succ)))
+      (CategoryTheory.Subobject.underlyingIso _) (CategoryTheory.Subobject.underlyingIso _) ?_ ≪≫ (PreservesCokernel.iso G _).symm
+    rw [CategoryTheory.Subobject.ofLE_mk_le_mk_of_comm (G.map (CategoryTheory.Subobject.ofLE _ _ (hF i.castSucc_le_succ)))
+      (by rw [← G.map_comp, CategoryTheory.Subobject.ofLE_arrow])]
     simp
 
 end CategoryTheory.Subobject
 
 end
+end Stacks

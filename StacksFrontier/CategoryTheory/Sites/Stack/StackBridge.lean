@@ -61,13 +61,16 @@ The two renderings are related in one direction only, and the asymmetry is not a
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- **The implication (3) ⟹ (1) of Stacks 02ZJ.** A stack in the sense of Stacks 026F
 (`CategoryTheory.Functor.IsStack`) whose structure functor is fibred in groupoids is a stack in
@@ -77,8 +80,8 @@ No hypothesis on the base beyond it being a site is needed: the fibre products `
 02ZI conditions quantify over are *given* in each instance of those conditions, and they are what
 makes a system indexed by a covering family into one indexed by the sieve it generates. The
 converse implication is *not* available in this generality — see the module docstring. -/
-theorem IsStack.isStackInGroupoids {p : 𝒳 ⥤ 𝒞} {J : GrothendieckTopology 𝒞} (hp : p.IsStack J)
-    (hgpd : p.IsFiberedInGroupoids) : IsStackInGroupoids.{w} p J where
+theorem IsStack.isStackInGroupoids {p : 𝒳 ⥤ 𝒞} {J : CategoryTheory.GrothendieckTopology 𝒞} (hp : (IsStack p J))
+    (hgpd : (IsFiberedInGroupoids p)) : IsStackInGroupoids.{w} p J where
   isFiberedInGroupoids := hgpd
   isom_isSheaf := by
     have := hp.isFibered
@@ -92,3 +95,4 @@ theorem IsStack.isStackInGroupoids {p : 𝒳 ⥤ 𝒞} {J : GrothendieckTopology
 end Functor
 
 end CategoryTheory
+end Stacks

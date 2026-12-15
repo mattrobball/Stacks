@@ -51,15 +51,17 @@ regular functions in the defining ideal of `Z'`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
     (Z' : ClosedSubspaces B S hS X'.obj) (g : X ⟶ X')
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -114,3 +116,4 @@ theorem epi_idealSheafMap_of_spanSieve_mem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

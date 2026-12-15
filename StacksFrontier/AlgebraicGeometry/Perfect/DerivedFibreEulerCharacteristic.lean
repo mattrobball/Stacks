@@ -88,9 +88,10 @@ This is the pattern of
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.DerivedFibreBetti
@@ -399,3 +400,4 @@ public theorem isLocallyConstant_chiDerivedFibre (X : Scheme.{u})
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

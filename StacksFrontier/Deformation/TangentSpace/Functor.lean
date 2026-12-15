@@ -122,6 +122,7 @@ that vector space.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Trivial square-zero extensions preserve products -/
@@ -758,3 +759,4 @@ theorem tangentSpaceFunctor_iso_tensorLeft
 end
 
 end Deformation
+end Stacks

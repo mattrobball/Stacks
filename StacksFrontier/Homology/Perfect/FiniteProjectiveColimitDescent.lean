@@ -28,7 +28,8 @@ projectives computing it (Section 064F).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe uI uR
 
@@ -75,3 +76,4 @@ theorem exists_finiteProjective_extendScalars_iso
   exact (asIso (D.comparison.app P)).symm ≪≫ D.functor.mapIso eP.symm ≪≫ eK.symm
 
 end StacksDraft.Perfect
+end Stacks

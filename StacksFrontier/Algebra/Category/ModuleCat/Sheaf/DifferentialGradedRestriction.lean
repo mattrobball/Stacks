@@ -142,13 +142,15 @@ product with the bimodule `{}_A B_B` supplied by `toBimodule` here.
   opens with the restriction functor and its triviality as a derived functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -390,3 +392,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

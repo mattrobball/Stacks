@@ -39,32 +39,34 @@ universe-polymorphic morphism property, so it is supplied by hand.
 * [Stacks Project, Tag 01KQ](https://stacks.math.columbia.edu/tag/01KQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
 /-- The structure morphism of either affine chart of the projective line is locally of finite
 type: it is `Spec` of `k ⟶ k[X]`, and `k[X]` is a finitely generated `k`-algebra. -/
 theorem projectiveLineAffineStructureMorphism_locallyOfFiniteType :
-    LocallyOfFiniteType (projectiveLineAffineStructureMorphism k) :=
-  (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+    AlgebraicGeometry.LocallyOfFiniteType (projectiveLineAffineStructureMorphism k) :=
+  (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
     (RingHom.finiteType_algebraMap.mpr inferInstance)
 
 /-- The structure morphism of the projective line is locally of finite type: finite type is
 Zariski local at the source, and on either of the two standard charts the structure morphism is
 the structure morphism of the affine line. -/
 theorem projectiveLine_locallyOfFiniteType :
-    LocallyOfFiniteType (projectiveLine k ↘ Spec (.of k)) := by
-  have hloc : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  refine IsZariskiLocalAtSource.of_openCover (projectiveLineGluingData k).openCover fun i ↦ ?_
-  have h : (projectiveLineGluingData k).openCover.f i ≫ (projectiveLine k ↘ Spec (.of k)) =
+    AlgebraicGeometry.LocallyOfFiniteType (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
+  have hloc : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (projectiveLineGluingData k).openCover fun i ↦ ?_
+  have h : (projectiveLineGluingData k).openCover.f i ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
       projectiveLineAffineStructureMorphism k := (projectiveLineStructureMorphism k).property i
   rw [h]
   exact projectiveLineAffineStructureMorphism_locallyOfFiniteType k
@@ -72,28 +74,29 @@ theorem projectiveLine_locallyOfFiniteType :
 /-- The structure morphism of the projective line is proper: it is separated by Stacks 01KQ,
 universally closed by Stacks 01KG and locally of finite type by
 `AlgebraicGeometry.projectiveLine_locallyOfFiniteType`. -/
-theorem projectiveLine_isProper : IsProper (projectiveLine k ↘ Spec (.of k)) :=
+theorem projectiveLine_isProper : AlgebraicGeometry.IsProper (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   { __ := projectiveLine_isSeparated k
     __ := projectiveLine_universallyClosed k
     __ := projectiveLine_locallyOfFiniteType k }
 
 /-- The structure morphism of the projective line over `k` is proper. -/
-instance projectiveLine_isProper_inst : IsProper (projectiveLine k ↘ Spec (.of k)) :=
+instance projectiveLine_isProper_inst : AlgebraicGeometry.IsProper (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   projectiveLine_isProper k
 
 /-- The structure morphism of the projective line over `k` is locally of finite type. -/
 instance projectiveLine_locallyOfFiniteType_inst :
-    LocallyOfFiniteType (projectiveLine k ↘ Spec (.of k)) :=
+    AlgebraicGeometry.LocallyOfFiniteType (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   projectiveLine_locallyOfFiniteType k
 
 /-- The structure morphism of the projective line over `k` is quasi-compact. -/
-instance projectiveLine_quasiCompact_inst : QuasiCompact (projectiveLine k ↘ Spec (.of k)) :=
+instance projectiveLine_quasiCompact_inst : AlgebraicGeometry.QuasiCompact (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   projectiveLine_quasiCompact k
 
 /-- The structure morphism of the projective line over `k` is separated. -/
-instance projectiveLine_isSeparated_inst : IsSeparated (projectiveLine k ↘ Spec (.of k)) :=
+instance projectiveLine_isSeparated_inst : AlgebraicGeometry.IsSeparated (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
   projectiveLine_isSeparated k
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -100,13 +100,15 @@ closure is brought back to the local ring itself by [Stacks, Tag 0BGH].
 * [Stacks Project, Tag 0BGL](https://stacks.math.columbia.edu/tag/0BGL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A resolution by normalized blowups is a resolution -/
 
@@ -120,17 +122,17 @@ integral scheme is integral, while a normalized blowup at a closed point `x` of 
 scheme is birational and has integral source as soon as some point differs from `x`. Such a
 point exists because each stage maps onto `Y`, a proper birational morphism onto an integral
 scheme being surjective, and because a two-dimensional scheme has more than one point. -/
-theorem isModification_of_normalizedBlowUpChain {Y : Scheme.{u}} [IsIntegral Y]
+theorem isModification_of_normalizedBlowUpChain {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     (hdim : topologicalKrullDim Y = 2)
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hchain : NormalizedBlowUpChain Y hY X f) :
     IsModification f := by
   induction hchain with
   | normalization hproper =>
       exact ⟨Scheme.isBirational_normalization Y hY, hproper, inferInstance⟩
   | @blowUp W g _ hX x hx hproper ih =>
-      have : IsProper g := ih.isProper
-      have : IsIntegral W := ih.source_isIntegral
+      have : AlgebraicGeometry.IsProper g := ih.isProper
+      have : AlgebraicGeometry.IsIntegral W := ih.source_isIntegral
       obtain ⟨z, hz⟩ := exists_ne_of_topologicalKrullDim_eq_two hdim (g x)
       obtain ⟨w, hw⟩ := surjective_of_isProper_of_isBirational g ih.isBirational z
       have hwx : w ≠ x := by
@@ -143,25 +145,25 @@ theorem isModification_of_normalizedBlowUpChain {Y : Scheme.{u}} [IsIntegral Y]
 This is the implication `(3) ⇒ (2)` of the theorem on resolution of two-dimensional schemes
 ([Stacks, Tag 0BGP], registered in full on `AlgebraicGeometry.tfae_exists_isAlteration_isRegular`).
 -/
-theorem exists_resolution_of_hasResolutionByNormalizedBlowUps (Y : Scheme.{u}) [IsIntegral Y]
-    [IsNoetherian Y] (hdim : topologicalKrullDim Y = 2)
+theorem exists_resolution_of_hasResolutionByNormalizedBlowUps (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsNoetherian Y] (hdim : topologicalKrullDim Y = 2)
     (hres : HasResolutionByNormalizedBlowUps Y) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsResolution f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsResolution f := by
   obtain ⟨_, X, f, hchain, hreg⟩ := hres
   exact ⟨X, f, isModification_of_normalizedBlowUpChain hdim hchain, hreg⟩
 
 /-! ### A resolution is an alteration by a regular scheme -/
 
 /-- The generic point of an integral scheme lies in every nonempty open subset. -/
-private theorem genericPoint_mem_of_nonempty {Y : Scheme.{u}} [IsIntegral Y] (U : Y.Opens)
+private theorem genericPoint_mem_of_nonempty {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (U : Y.Opens)
     (hU : Nonempty U) : genericPoint Y ∈ U := by
   obtain ⟨y⟩ := hU
   exact (genericPoint_specializes y.val).mem_open U.isOpen y.property
 
 /-- A separated birational morphism locally of finite type between integral schemes is an
 isomorphism over a nonempty open subset of its target. -/
-private theorem exists_nonempty_open_isIso_morphismRestrict {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : X ⟶ Y) [IsSeparated f] [LocallyOfFiniteType f] (hf : IsBirational f) :
+private theorem exists_nonempty_open_isIso_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] (hf : IsBirational f) :
     ∃ V : Y.Opens, Nonempty V ∧ IsIso (f ∣_ V) := by
   have : Finite (irreducibleComponents X) := by
     rw [irreducibleComponents_eq_singleton]
@@ -178,10 +180,10 @@ private theorem exists_nonempty_open_isIso_morphismRestrict {X Y : Scheme.{u}} [
 source, and birational, hence dominant; and a birational morphism between schemes with finitely
 many irreducible components is an isomorphism over a dense open subscheme of its target, so in
 particular finite there. -/
-theorem isAlteration_of_isResolution {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y]
+theorem isAlteration_of_isResolution {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     {f : X ⟶ Y} (hf : IsResolution f) : IsAlteration f := by
-  have : IsProper f := hf.isModification.isProper
-  have : IsIntegral X := hf.isModification.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isModification.isProper
+  have : AlgebraicGeometry.IsIntegral X := hf.isModification.source_isIntegral
   obtain ⟨V, hV, _⟩ :=
     exists_nonempty_open_isIso_morphismRestrict f hf.isModification.isBirational
   exact ⟨inferInstance, hf.isModification.isBirational.isDominant, inferInstance, V, hV,
@@ -190,9 +192,9 @@ theorem isAlteration_of_isResolution {X Y : Scheme.{u}} [IsIntegral Y] [IsNoethe
 /-- **A scheme with a resolution of singularities has an alteration by a regular scheme.** This
 is the implication `(2) ⇒ (1)` of the theorem on resolution of two-dimensional schemes; it holds
 in any dimension. -/
-theorem exists_regular_alteration_of_exists_resolution (Y : Scheme.{u}) [IsIntegral Y]
-    [IsNoetherian Y] (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsResolution f) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X := by
+theorem exists_regular_alteration_of_exists_resolution (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsNoetherian Y] (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsResolution f) :
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X := by
   obtain ⟨X, f, hf⟩ := hres
   exact ⟨X, f, isAlteration_of_isResolution hf, hf.source_isRegular⟩
 
@@ -202,13 +204,13 @@ theorem exists_regular_alteration_of_exists_resolution (Y : Scheme.{u}) [IsInteg
 is surjective and that second morphism is an isomorphism over an open subset of its own target
 containing the image of the generic point: some point then maps to the generic point. -/
 private theorem isDominant_of_surjective_comp_of_isIso_morphismRestrict
-    {X N Y : Scheme.{u}} [IsIntegral N] (g : X ⟶ N) (ν : N ⟶ Y) [Surjective (g ≫ ν)]
-    (V : Y.Opens) [IsIso (ν ∣_ V)] (hη : ν (genericPoint N) ∈ V) : IsDominant g := by
+    {X N Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral N] (g : X ⟶ N) (ν : N ⟶ Y) [AlgebraicGeometry.Surjective (g ≫ ν)]
+    (V : Y.Opens) [IsIso (ν ∣_ V)] (hη : ν (genericPoint N) ∈ V) : AlgebraicGeometry.IsDominant g := by
   obtain ⟨x, hx⟩ := (g ≫ ν).surjective (ν (genericPoint N))
   change ν (g x) = ν (genericPoint N) at hx
   have hxV : ν (g x) ∈ V := by rwa [hx]
   have hrestrict (t : (ν ⁻¹ᵁ V).toScheme) : V.ι ((ν ∣_ V) t) = ν ((ν ⁻¹ᵁ V).ι t) :=
-    congrArg (fun h : (ν ⁻¹ᵁ V).toScheme ⟶ Y => h t) (morphismRestrict_ι ν V)
+    congrArg (fun h : (ν ⁻¹ᵁ V).toScheme ⟶ Y => h t) (AlgebraicGeometry.morphismRestrict_ι ν V)
   have h₁ : V.ι ((ν ∣_ V) (⟨g x, hxV⟩ : (ν ⁻¹ᵁ V).toScheme)) = ν (g x) :=
     hrestrict ⟨g x, hxV⟩
   have h₂ : V.ι ((ν ∣_ V) (⟨genericPoint N, hη⟩ : (ν ⁻¹ᵁ V).toScheme)) =
@@ -228,18 +230,18 @@ source of the alteration is regular, hence normal, so the alteration factors uni
 the normalization; the lift is proper because the normalization is separated, dominant because
 the normalization is an isomorphism over a dense open of the target, and finite over the
 preimage of an open over which the original alteration is finite. -/
-private theorem exists_isAlteration_lift_normalization (Y : Scheme.{u}) [IsIntegral Y]
-    [IsNoetherian Y]
+private theorem exists_isAlteration_lift_normalization (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsNoetherian Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
-    (X : Scheme.{u}) (f : X ⟶ Y) (hf : IsAlteration f) (hreg : IsRegular X)
-    (hfin : IsFinite (Scheme.normalization Y hY)) :
-    ∃ g : X ⟶ Y.normalizationScheme hY,
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y) (hf : IsAlteration f) (hreg : IsRegular X)
+    (hfin : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY)) :
+    ∃ g : X ⟶ (AlgebraicGeometry.Scheme.normalizationScheme Y hY),
       g ≫ Scheme.normalization Y hY = f ∧ IsAlteration g := by
   let ν := Scheme.normalization Y hY
-  have : IsFinite ν := hfin
-  have : IsProper f := hf.1
-  have : IsDominant f := hf.2.1
-  have : IsIntegral X := hf.2.2.1
+  have : AlgebraicGeometry.IsFinite ν := hfin
+  have : AlgebraicGeometry.IsProper f := hf.1
+  have : AlgebraicGeometry.IsDominant f := hf.2.1
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
   have : IsNormal X := isNormal_of_isRegular X hreg
   have hgen : f (genericPoint X) = genericPoint Y :=
     ((tfae_isDominant_of_isIntegral f).out 1 2).mp hf.2.1
@@ -251,42 +253,42 @@ private theorem exists_isAlteration_lift_normalization (Y : Scheme.{u}) [IsInteg
     exact Set.mem_singleton _
   obtain ⟨g, hg, -⟩ := Scheme.existsUnique_lift_normalization hY f hgeneric
   have hgν : g ≫ ν = f := hg
-  have : IsProper (g ≫ ν) := by
+  have : AlgebraicGeometry.IsProper (g ≫ ν) := by
     rw [hgν]
     infer_instance
-  have : IsProper g := IsProper.of_comp g ν
-  have : Surjective (g ≫ ν) := by
+  have : AlgebraicGeometry.IsProper g := AlgebraicGeometry.IsProper.of_comp g ν
+  have : AlgebraicGeometry.Surjective (g ≫ ν) := by
     rw [hgν]
-    exact Surjective.of_universallyClosed_of_isDominant f
+    exact AlgebraicGeometry.Surjective.of_universallyClosed_of_isDominant f
   have hνbir : IsBirational ν := Scheme.isBirational_normalization Y hY
   obtain ⟨V, hV, _⟩ := exists_nonempty_open_isIso_morphismRestrict ν hνbir
-  have hνgen : ν (genericPoint (Y.normalizationScheme hY)) = genericPoint Y :=
+  have hνgen : ν (genericPoint ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))) = genericPoint Y :=
     ((tfae_isDominant_of_isIntegral ν).out 1 2).mp hνbir.isDominant
-  have hηV : ν (genericPoint (Y.normalizationScheme hY)) ∈ V := by
+  have hηV : ν (genericPoint ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))) ∈ V := by
     rw [hνgen]
     exact genericPoint_mem_of_nonempty V hV
-  have hdom : IsDominant g :=
+  have hdom : AlgebraicGeometry.IsDominant g :=
     isDominant_of_surjective_comp_of_isIso_morphismRestrict g ν V hηV
   obtain ⟨U, hUne, hUfin⟩ := hf.2.2.2
   have hηU : genericPoint Y ∈ U := genericPoint_mem_of_nonempty U hUne
-  have hfinComp : IsFinite ((g ≫ ν) ∣_ U) := by rwa [hgν]
-  rw [morphismRestrict_comp] at hfinComp
+  have hfinComp : AlgebraicGeometry.IsFinite ((g ≫ ν) ∣_ U) := by rwa [hgν]
+  rw [AlgebraicGeometry.morphismRestrict_comp] at hfinComp
   refine ⟨g, hgν, inferInstance, hdom, inferInstance, ν ⁻¹ᵁ U,
-    ⟨⟨genericPoint (Y.normalizationScheme hY), ?_⟩⟩, IsFinite.comp_iff.mp hfinComp⟩
-  change ν (genericPoint (Y.normalizationScheme hY)) ∈ U
+    ⟨⟨genericPoint ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)), ?_⟩⟩, AlgebraicGeometry.IsFinite.comp_iff.mp hfinComp⟩
+  change ν (genericPoint ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))) ∈ U
   rw [hνgen]
   exact hηU
 
 /-! ### Finiteness of the singular locus -/
 
 /-- A scheme is regular iff it is locally Noetherian with regular local rings. -/
-private theorem isRegular_iff_isLocallyNoetherian_and_forall_stalk (X : Scheme.{u}) :
-    IsRegular X ↔ IsLocallyNoetherian X ∧ ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
+private theorem isRegular_iff_isLocallyNoetherian_and_forall_stalk (X : AlgebraicGeometry.Scheme.{u}) :
+    IsRegular X ↔ AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
   (isRegular_tfae X).out 1 2 (by simp) (by simp)
 
 /-- On a scheme of dimension at most two a point whose local ring has dimension greater than one
 is a closed point: its coheight is already maximal, so nothing specializes to it properly. -/
-private theorem isClosed_singleton_of_one_lt_ringKrullDim_stalk (Y : Scheme.{u})
+private theorem isClosed_singleton_of_one_lt_ringKrullDim_stalk (Y : AlgebraicGeometry.Scheme.{u})
     (hdim : topologicalKrullDim Y ≤ 2) (y : Y)
     (hy : 1 < ringKrullDim (Y.presheaf.stalk y)) : IsClosed ({y} : Set Y) := by
   have hbound (z : Y) : Order.coheight z ≤ 2 := by
@@ -294,7 +296,7 @@ private theorem isClosed_singleton_of_one_lt_ringKrullDim_stalk (Y : Scheme.{u})
     rw [← Order.krullDim_eq_of_orderIso (irreducibleSetEquivPoints (α := Y))] at h
     exact WithBot.coe_le_coe.mp (h.trans hdim)
   have hy' : 1 < Order.coheight y := by
-    rw [ringKrullDim_stalk_eq_coheight] at hy
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hy
     exact_mod_cast hy
   have hy2 : Order.coheight y = 2 :=
     le_antisymm (hbound y) ((ENat.add_one_le_iff (by simp : (1 : ℕ∞) ≠ ⊤)).mpr hy')
@@ -311,8 +313,8 @@ private theorem isClosed_singleton_of_one_lt_ringKrullDim_stalk (Y : Scheme.{u})
 /-- Over a normal base of dimension at most one at the image point, an injective map of local
 rings induced by a morphism with integral source is flat: the base local ring is Dedekind and the
 source local ring is torsion-free over it. -/
-private theorem flat_stalkMap_of_injective_of_ringKrullDim_stalk_le_one {X Y : Scheme.{u}}
-    [IsIntegral X] [IsLocallyNoetherian Y] [IsNormal Y] (f : X ⟶ Y) (x : X)
+private theorem flat_stalkMap_of_injective_of_ringKrullDim_stalk_le_one {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian Y] [IsNormal Y] (f : X ⟶ Y) (x : X)
     (hinj : Function.Injective (f.stalkMap x).hom)
     (hdim : ringKrullDim (Y.presheaf.stalk (f x)) ≤ 1) :
     (f.stalkMap x).hom.Flat := by
@@ -335,10 +337,10 @@ regular scheme has a finite singular locus.** Away from the locus where the morp
 flat the local rings of the base are regular, by descent of regularity along a flat local
 homomorphism; that locus is closed, and its image misses every point whose local ring has
 dimension at most one, so every point of the image is closed and the image is finite. -/
-private theorem finite_singularLocus_of_regular_alteration {X N : Scheme.{u}} [IsIntegral X]
-    [IsIntegral N] [IsNoetherian N] [IsNormal N] (g : X ⟶ N) [IsProper g] [IsDominant g]
+private theorem finite_singularLocus_of_regular_alteration {X N : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral N] [AlgebraicGeometry.IsNoetherian N] [IsNormal N] (g : X ⟶ N) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsDominant g]
     (hreg : IsRegular X) (hdim : topologicalKrullDim N ≤ 2) : (singularLocus N).Finite := by
-  have hinj := ((tfae_isDominant_of_isIntegral g).out 1 6).mp (inferInstance : IsDominant g)
+  have hinj := ((tfae_isDominant_of_isIntegral g).out 1 6).mp (inferInstance : AlgebraicGeometry.IsDominant g)
   let Z : Set N := g '' {x : X | ¬ (g.stalkMap x).hom.Flat}
   have hZ : IsClosed Z :=
     g.isClosedMap _ (isOpen_setOf_isFlatAt_of_isLocallyNoetherian g).isClosed_compl
@@ -365,8 +367,8 @@ private theorem finite_singularLocus_of_regular_alteration {X N : Scheme.{u}} [I
 
 /-- Regularity descends along a flat preimmersion onto a locally Noetherian scheme: such a
 morphism induces isomorphisms on local rings. -/
-private theorem isRegular_of_flat_isPreimmersion {X Y : Scheme.{u}} (i : Y ⟶ X) [Flat i]
-    [IsPreimmersion i] (hY : IsLocallyNoetherian Y) (hX : IsRegular X) : IsRegular Y := by
+private theorem isRegular_of_flat_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.Flat i]
+    [AlgebraicGeometry.IsPreimmersion i] (hY : AlgebraicGeometry.IsLocallyNoetherian Y) (hX : IsRegular X) : IsRegular Y := by
   obtain ⟨-, hregX⟩ := (isRegular_iff_isLocallyNoetherian_and_forall_stalk X).mp hX
   refine (isRegular_iff_isLocallyNoetherian_and_forall_stalk Y).mpr ⟨hY, fun y => ?_⟩
   have : IsIso (i.stalkMap y) := isIso_stalkMap_of_flat_isPreimmersion i y
@@ -376,72 +378,72 @@ private theorem isRegular_of_flat_isPreimmersion {X Y : Scheme.{u}} (i : Y ⟶ X
 /-- Integrality descends along a flat preimmersion with nonempty source onto an integral scheme:
 the local rings are preserved, so the source is reduced, and a generic point of the target lifts
 because a flat morphism lifts specializations. -/
-private theorem isIntegral_of_flat_isPreimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [IsPreimmersion f] [IsIntegral Y] [Nonempty X] : IsIntegral X := by
+private theorem isIntegral_of_flat_isPreimmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsPreimmersion f] [AlgebraicGeometry.IsIntegral Y] [Nonempty X] : AlgebraicGeometry.IsIntegral X := by
   have : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x => by
     have := isIso_stalkMap_of_flat_isPreimmersion f x
     exact isReduced_of_injective (inv (f.stalkMap x)).hom
       (ConcreteCategory.bijective_of_isIso _).1
-  have : IsReduced X := isReduced_of_isReduced_stalk X
+  have : AlgebraicGeometry.IsReduced X := AlgebraicGeometry.isReduced_of_isReduced_stalk X
   obtain ⟨x⟩ := ‹Nonempty X›
-  obtain ⟨η, -, hη⟩ := Flat.generalizingMap f (genericPoint_specializes (f x))
+  obtain ⟨η, -, hη⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f x))
   have hgen : IsGenericPoint η (Set.univ : Set X) := by
     refine Set.eq_univ_iff_forall.mpr fun z => ?_
     refine specializes_iff_mem_closure.mp (f.isEmbedding.isInducing.specializes_iff.mp ?_)
     rw [hη]
     exact genericPoint_specializes (f z)
   have : IrreducibleSpace X := (irreducibleSpace_def X).mpr hgen.isIrreducible
-  exact isIntegral_of_irreducibleSpace_of_isReduced X
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
 
 /-- Finiteness over an open subset of the base is inherited by a base change: the restriction of
 the second projection over the preimage of that open is a base change of the restriction. -/
-private theorem isFinite_morphismRestrict_pullback_snd {X Y S : Scheme.{u}} (f : X ⟶ S)
-    (g : Y ⟶ S) (U : S.Opens) (hf : IsFinite (f ∣_ U)) :
-    IsFinite (Limits.pullback.snd f g ∣_ (g ⁻¹ᵁ U)) := by
+private theorem isFinite_morphismRestrict_pullback_snd {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (g : Y ⟶ S) (U : S.Opens) (hf : AlgebraicGeometry.IsFinite (f ∣_ U)) :
+    AlgebraicGeometry.IsFinite (Limits.pullback.snd f g ∣_ (g ⁻¹ᵁ U)) := by
   have heq : Limits.pullback.snd f g ⁻¹ᵁ (g ⁻¹ᵁ U) =
       Limits.pullback.snd f g ⁻¹ᵁ (g ⁻¹ᵁ U) ⊓ Limits.pullback.fst f g ⁻¹ᵁ (f ⁻¹ᵁ U) := by
     have hpre := congrArg (fun a : Limits.pullback f g ⟶ S => a ⁻¹ᵁ U)
       (Limits.pullback.condition (f := f) (g := g))
-    simp only [Scheme.Hom.comp_preimage] at hpre
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_preimage] at hpre
     rw [← hpre]
     simp
-  have H := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g).flip
+  have H := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g).flip
     (US := U) le_rfl le_rfl heq
-  have hres : IsFinite (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using hf
-  have hbase := MorphismProperty.of_isPullback (P := @IsFinite) H.flip hres
-  simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using hbase
+  have hres : AlgebraicGeometry.IsFinite (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hf
+  have hbase := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsFinite) H.flip hres
+  simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hbase
 
 /-- **The base change of an alteration by a regular scheme to the spectrum of a local ring of
 the target is again an alteration by a regular scheme.** The morphism out of the spectrum of a
 local ring is a flat preimmersion, so the first projection of the fibre product is one too; that
 makes the fibre product integral and regular, and properness, dominance and generic finiteness
 are inherited from the alteration by base change. -/
-private theorem isAlteration_pullback_fromSpecStalk {X Y : Scheme.{u}} [IsIntegral Y]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsAlteration f) (hX : IsRegular X) (y : Y) :
+private theorem isAlteration_pullback_fromSpecStalk {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsAlteration f) (hX : IsRegular X) (y : Y) :
     IsAlteration (Limits.pullback.snd f (Y.fromSpecStalk y)) ∧
-      IsRegular (Limits.pullback f (Y.fromSpecStalk y) : Scheme.{u}) := by
+      IsRegular (Limits.pullback f (Y.fromSpecStalk y) : AlgebraicGeometry.Scheme.{u}) := by
   let i := Y.fromSpecStalk y
   let p : Limits.pullback f i ⟶ X := Limits.pullback.fst f i
-  let q : Limits.pullback f i ⟶ Spec (Y.presheaf.stalk y) := Limits.pullback.snd f i
-  have : IsProper f := hf.1
-  have : IsDominant f := hf.2.1
-  have : IsIntegral X := hf.2.2.1
-  have : Surjective f := Surjective.of_universallyClosed_of_isDominant f
-  have : Flat i := flat_fromSpecStalk Y y
-  have : Surjective q := MorphismProperty.of_isPullback (P := @Surjective)
+  let q : Limits.pullback f i ⟶ AlgebraicGeometry.Spec (Y.presheaf.stalk y) := Limits.pullback.snd f i
+  have : AlgebraicGeometry.IsProper f := hf.1
+  have : AlgebraicGeometry.IsDominant f := hf.2.1
+  have : AlgebraicGeometry.IsIntegral X := hf.2.2.1
+  have : AlgebraicGeometry.Surjective f := AlgebraicGeometry.Surjective.of_universallyClosed_of_isDominant f
+  have : AlgebraicGeometry.Flat i := flat_fromSpecStalk Y y
+  have : AlgebraicGeometry.Surjective q := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective)
     (IsPullback.of_hasPullback f i) inferInstance
-  have : Nonempty (Limits.pullback f i : Scheme.{u}) := by
+  have : Nonempty (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) := by
     obtain ⟨z, -⟩ := q.surjective (IsLocalRing.closedPoint (Y.presheaf.stalk y))
     exact ⟨z⟩
-  have hZ : IsIntegral (Limits.pullback f i : Scheme.{u}) := isIntegral_of_flat_isPreimmersion p
-  have hregular : IsRegular (Limits.pullback f i : Scheme.{u}) :=
-    isRegular_of_flat_isPreimmersion p (LocallyOfFiniteType.isLocallyNoetherian q) hX
+  have hZ : AlgebraicGeometry.IsIntegral (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) := isIntegral_of_flat_isPreimmersion p
+  have hregular : IsRegular (Limits.pullback f i : AlgebraicGeometry.Scheme.{u}) :=
+    isRegular_of_flat_isPreimmersion p (AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q) hX
   refine ⟨⟨inferInstance, inferInstance, hZ, ?_⟩, hregular⟩
   obtain ⟨U, hU, hfinite⟩ := hf.2.2.2
   have hηU : genericPoint Y ∈ U := genericPoint_mem_of_nonempty U hU
   obtain ⟨η, hη⟩ : genericPoint Y ∈ Set.range i := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact genericPoint_specializes y
   refine ⟨i ⁻¹ᵁ U, ⟨⟨η, ?_⟩⟩, isFinite_morphismRestrict_pullback_snd f i U hfinite⟩
   change i η ∈ U
@@ -453,8 +455,8 @@ change of the alteration to `Spec A` is again an alteration by a regular scheme,
 [Stacks, Tag 0BGI] makes the completion of the integral closure `B` of `A` in `Frac(A)` normal
 and `B` a finite `A`-module; [Stacks, Tag 0BGH] applied to the pair `A ⊆ B` of finite
 `A`-algebras then makes the completion of `A` itself normal. -/
-private theorem isNormalRing_adicCompletion_stalk_of_regular_alteration {X N : Scheme.{u}}
-    [IsIntegral N] [IsLocallyNoetherian N] [IsNormal N] (g : X ⟶ N) (hg : IsAlteration g)
+private theorem isNormalRing_adicCompletion_stalk_of_regular_alteration {X N : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral N] [AlgebraicGeometry.IsLocallyNoetherian N] [IsNormal N] (g : X ⟶ N) (hg : IsAlteration g)
     (hreg : IsRegular X) (y : N) :
     IsNormalRing (AdicCompletion (IsLocalRing.maximalIdeal (N.presheaf.stalk y))
       (N.presheaf.stalk y)) := by
@@ -490,35 +492,36 @@ contained in the image of the non-flat locus of the alteration, which is closed 
 closed points; and the completion of each of its local rings is normal by [Stacks, Tags 0BGI and
 0BGH]. -/
 theorem finite_normalization_and_normal_completions_of_exists_regular_alteration
-    (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim Y = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X) :
-    IsFinite (Scheme.normalization Y hY) ∧
-      (singularLocus (Y.normalizationScheme hY)).Finite ∧
-      ∀ y : Y.normalizationScheme hY, y ∈ singularLocus (Y.normalizationScheme hY) →
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), IsAlteration f ∧ IsRegular X) :
+    AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) ∧
+      (singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY))).Finite ∧
+      ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme Y hY), y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) →
         IsNormalRing (AdicCompletion
-          (IsLocalRing.maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-          ((Y.normalizationScheme hY).presheaf.stalk y)) := by
+          (IsLocalRing.maximalIdeal (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+          (((AlgebraicGeometry.Scheme.normalizationScheme Y hY)).presheaf.stalk y)) := by
   obtain ⟨X, f, hf, hreg⟩ := hres
-  have hfin : IsFinite (Scheme.normalization Y hY) :=
+  have hfin : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY) :=
     normalization_isFinite_of_regular_alteration Y X f hf hreg
   let ν := Scheme.normalization Y hY
-  have : IsFinite ν := hfin
-  have : IsNormal (Y.normalizationScheme hY) := Scheme.isNormal_normalizationScheme Y hY
-  have : IsLocallyNoetherian (Y.normalizationScheme hY) :=
-    LocallyOfFiniteType.isLocallyNoetherian ν
-  have : CompactSpace (Y.normalizationScheme hY) := QuasiCompact.compactSpace_of_compactSpace ν
-  have : IsNoetherian (Y.normalizationScheme hY) := {}
-  have hdimN : topologicalKrullDim (Y.normalizationScheme hY) ≤ 2 :=
+  have : AlgebraicGeometry.IsFinite ν := hfin
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := Scheme.isNormal_normalizationScheme Y hY
+  have : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ν
+  have : CompactSpace ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ν
+  have : AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) := {}
+  have hdimN : topologicalKrullDim ((AlgebraicGeometry.Scheme.normalizationScheme Y hY)) ≤ 2 :=
     (topologicalKrullDim_le_of_isIntegralHom ν).trans_eq hdim
   obtain ⟨g, -, hg⟩ := exists_isAlteration_lift_normalization Y hY X f hf hreg hfin
-  have : IsProper g := hg.1
-  have : IsDominant g := hg.2.1
-  have : IsIntegral X := hg.2.2.1
+  have : AlgebraicGeometry.IsProper g := hg.1
+  have : AlgebraicGeometry.IsDominant g := hg.2.1
+  have : AlgebraicGeometry.IsIntegral X := hg.2.2.1
   exact ⟨hfin, finite_singularLocus_of_regular_alteration g hreg hdimN,
     fun y _ => isNormalRing_adicCompletion_stalk_of_regular_alteration g hg hreg y⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

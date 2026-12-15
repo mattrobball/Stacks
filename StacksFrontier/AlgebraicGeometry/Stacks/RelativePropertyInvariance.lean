@@ -84,19 +84,21 @@ the abbreviation is `AlgebraicGeometry.Stack.hasRelativeProperty_of_equivalences
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v v₁ v₂ v₃ v₄ w w₁ w₂ w₃ w₄
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The isomorphism of underlying based functors attached to a 2-isomorphism of 1-morphisms of
 categories fibred in groupoids. -/
-def twoIsoHomIso {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+def twoIsoHomIso {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
     {f g : 𝒳 ⟶ 𝒴} (e : f ≅ g) : f.hom ≅ g.hom where
   hom := e.hom.hom
   inv := e.inv.hom
@@ -105,10 +107,10 @@ def twoIsoHomIso {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigF
 
 section Pointwise
 
-variable {𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-  {𝒴' : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
-  {𝒴 : CatFiberedInGroupoids.{u, v₄, u + 1, w₄} (BigFppfOver B S hS)}
+variable {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+  {𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+  {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₄, u + 1, w₄} (BigFppfOver B S hS)}
 
 /-- **The pointwise comparison behind Stacks 0457.** In a 2-commutative square whose two
 horizontal 1-morphisms `a` and `b` are equivalences, the base change of `f'` along a
@@ -127,8 +129,8 @@ theorem nonempty_equivalenceOver_fst_of_equivalences
     (y' : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴'.val.obj)
     (hy' : y' ⋙ 𝒴'.val.p = Over.map U.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (y' ⋙ b.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p (y' ⋙ b.toFunctor)
         f.toFunctor)) := by
   have hb : b.toFunctor ⋙ 𝒴.val.p = 𝒴'.val.p := b.w
   have hG : (y' ⋙ b.toFunctor) ⋙ 𝒴.val.p = Over.map U.hom := by
@@ -137,24 +139,24 @@ theorem nonempty_equivalenceOver_fst_of_equivalences
     rw [Functor.assoc, hb, f'.w]
   -- (1) postcompose both legs with the equivalence `b` of targets
   obtain ⟨e₁⟩ : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴.val.p (y' ⋙ b.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴.val.p (y' ⋙ b.toFunctor)
         (f'.toFunctor ⋙ b.toFunctor))) :=
     StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
       (fst_isFiberedInGroupoids_overMap U.hom 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor
         𝒳'.isFiberedInGroupoids 𝒴'.isFiberedInGroupoids hy' f'.w)
       (fst_isFiberedInGroupoids_overMap U.hom 𝒳'.val.p 𝒴.val.p (y' ⋙ b.toFunctor)
         (f'.toFunctor ⋙ b.toFunctor) 𝒳'.isFiberedInGroupoids 𝒴.isFiberedInGroupoids hG hf'b)
-      (TwoFibreProductOver.mapBase (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p) y' f'.toFunctor
+      (CategoryTheory.TwoFibreProductOver.mapBase (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p) y' f'.toFunctor
         b.toFunctor hb)
-      (TwoFibreProductOver.mapBase_comp_fst (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p) y'
+      (CategoryTheory.TwoFibreProductOver.mapBase_comp_fst (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p) y'
         f'.toFunctor b.toFunctor hb)
-      (TwoFibreProductOver.isEquivalence_mapBase (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p)
+      (CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase (pT := Over.map U.hom) (p𝒜 := 𝒳'.val.p)
         (G := y') (F := f'.toFunctor) hb)
   -- (2) reindex along the 2-commutativity isomorphism
   let α₀ : a.toFunctor ⋙ f.toFunctor ≅ f'.toFunctor ⋙ b.toFunctor :=
     (BasedNatTrans.forgetful 𝒳'.val 𝒴.val).mapIso α
-  let e₂ := TwoFibreProductOver.reindexSndEquivalenceOver (p𝒳 := Over.map U.hom)
+  let e₂ := CategoryTheory.TwoFibreProductOver.reindexSndEquivalenceOver (p𝒳 := Over.map U.hom)
     (p𝒴 := 𝒳'.val.p) (p𝒮 := 𝒴.val.p) (F := y' ⋙ b.toFunctor) α₀.symm
     fun x => α.inv.isHomLift' x
   -- (3) precompose the second leg with the equivalence `a` of sources
@@ -183,8 +185,8 @@ theorem relativeProperty_of_equivalences (P : MorphismProperty (AlgebraicSpaces 
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -193,8 +195,8 @@ theorem relativeProperty_of_equivalences (P : MorphismProperty (AlgebraicSpaces 
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.val.p 𝒴'.val.p y' f'.toFunctor)
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   rintro U y' hy' F hF ⟨E⟩
@@ -205,8 +207,8 @@ end Pointwise
 
 section Transport
 
-variable {𝒳' 𝒴' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- `AlgebraicGeometry.Stack.relativeProperty_of_equivalences` stated through the abbreviation
 `AlgebraicGeometry.Stack.HasRelativeProperty` of Stacks 03YK. The two instance hypotheses of that
@@ -243,12 +245,12 @@ end Transport
 
 section TwoIso
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- Smoothness transports along an equivalence of targets `b` once the source equivalence is the
 identity. -/
 private theorem isRelativelySmooth_of_isEquivalence_target
-    {𝒳 𝒴' 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴' 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f' : 𝒳 ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴) (b : 𝒴'.val ⥤ᵇ 𝒴.val)
     (α : f.hom ≅ BasedFunctor.comp f'.hom b) [Functor.IsEquivalence b.toFunctor]
     (h : IsRelativelySmooth.{u, v, w} B S hS f) : IsRelativelySmooth.{u, v, w} B S hS f' :=
@@ -282,19 +284,19 @@ with `Q₁` is an equivalence by
 composite of the given `T ⟶ Q₂` with it 2-isomorphic to the given `T ⟶ Q₁`, so
 `AlgebraicGeometry.Stack.isRelativelySmooth_of_equivalences` applies with that equivalence as the
 horizontal 1-morphism of targets. -/
-theorem isRelativelySmooth_preHom_of_isTwoFibreProduct {𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w}
+theorem isRelativelySmooth_preHom_of_isTwoFibreProduct {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)} {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    {T Q₁ Q₂ : Bicategory.TwoCommSq g f}
-    (hQ₁ : Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : Bicategory.IsTwoFibreProduct Q₂)
-    (k₁ : Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : Bicategory.TwoCommSq.PreHom T Q₂)
+    {T Q₁ Q₂ : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₂)
+    (k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₂)
     (h : IsRelativelySmooth.{u, v, w} B S hS k₁.hom) :
     IsRelativelySmooth.{u, v, w} B S hS k₂.hom := by
   -- the comparison of the two 2-fibre products, as a morphism of 2-commutative squares
-  let d : Bicategory.TwoCommSq.PreHom Q₂ Q₁ := Quotient.out (hQ₁.from Q₂)
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom Q₂ Q₁ := Quotient.out (hQ₁.from Q₂)
   have hd : Functor.IsEquivalence d.hom.hom.toFunctor :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct hQ₂ hQ₁ d
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ₂ hQ₁ d
   -- terminality of `Q₁` identifies `k₂ ≫ d` with `k₁` up to a 2-isomorphism
-  obtain ⟨θ, -, -⟩ : Bicategory.TwoCommSq.PreHom.Rel (k₂.comp d) k₁ :=
+  obtain ⟨θ, -, -⟩ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (k₂.comp d) k₁ :=
     Quotient.exact (hQ₁.hom_ext (Quotient.mk _ (k₂.comp d)) (Quotient.mk _ k₁))
   exact isRelativelySmooth_of_isEquivalence_target B S hS k₂.hom k₁.hom d.hom.hom
     (twoIsoHomIso B S hS θ.symm) h
@@ -304,3 +306,4 @@ end TwoIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

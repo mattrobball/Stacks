@@ -50,6 +50,7 @@ product read through it — and proves
 * [Stacks Project, Tag 01OG](https://stacks.math.columbia.edu/tag/01OG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -57,15 +58,16 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-add_to_stacks 0EV5 "cartesian square" Scheme.IdealSheafData.comapIso
+add_to_stacks 0EV5 "cartesian square" AlgebraicGeometry.Scheme.IdealSheafData.comapIso
 
 /-- The data fixed by a blowup square: a closed centre of finite presentation in its base
 scheme. The other corners and all the arrows are canonically determined. -/
 @[stacks 0EV5]
 public structure BlowUpSquare where
   /-- The base scheme, the lower-right corner of the square. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The quasi-coherent ideal sheaf cutting out the centre of the blowup. -/
   centerIdeal : base.IdealSheafData
   /-- The centre is a closed subscheme of finite presentation. -/
@@ -76,10 +78,10 @@ namespace BlowUpSquare
 variable (s : BlowUpSquare.{u})
 
 /-- The closed centre of a blowup square, the lower-left corner. -/
-public abbrev center : Scheme.{u} := s.centerIdeal.subscheme
+public abbrev center : AlgebraicGeometry.Scheme.{u} := s.centerIdeal.subscheme
 
 /-- The blowup of the base in its centre, the upper-right corner. -/
-public abbrev blownUp : Scheme.{u} := blowUp s.centerIdeal
+public abbrev blownUp : AlgebraicGeometry.Scheme.{u} := blowUp s.centerIdeal
 
 /-- The exceptional divisor, the scheme-theoretic inverse image of the centre in the blowup and
 the upper-left corner. -/
@@ -88,7 +90,7 @@ the upper-left corner. -/
   sga "6 0 6.Lemma3",
   sga "6 VII 3.1",
   sga "6 VII 3.7"]
-public abbrev exceptionalDivisor : Scheme.{u} := AlgebraicGeometry.exceptionalDivisor s.centerIdeal
+public abbrev exceptionalDivisor : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.exceptionalDivisor s.centerIdeal
 
 /-- The closed immersion of the centre into the base. -/
 public abbrev centerInclusion : s.center ⟶ s.base := s.centerIdeal.subschemeι
@@ -125,14 +127,15 @@ public theorem isPullback :
     IsPullback s.exceptionalInclusion s.exceptionalProjection s.blowUpMorphism
       s.centerInclusion := by
   refine IsPullback.of_iso_pullback ⟨?_⟩ (s.centerIdeal.comapIso s.blowUpMorphism)
-    (Scheme.IdealSheafData.comapIso_hom_fst _ _) rfl
+    (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst _ _) rfl
   change _ = ((s.centerIdeal.comapIso s.blowUpMorphism).hom ≫
     pullback.snd s.blowUpMorphism s.centerInclusion) ≫ s.centerInclusion
   rw [Category.assoc, ← pullback.condition, ← Category.assoc,
-    Scheme.IdealSheafData.comapIso_hom_fst]
+    AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
 
 end BlowUpSquare
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,7 +51,7 @@ universe u
 
 namespace Stacks.DeRham.BlowupTwist
 
-open _root_.RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 
 variable {L X : Scheme.{u}} (b : L ⟶ X)
 

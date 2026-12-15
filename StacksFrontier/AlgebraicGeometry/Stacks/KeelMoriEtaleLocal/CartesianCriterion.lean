@@ -34,15 +34,17 @@ Stacks 0DUD for the comparison `𝒳' ⟶ M' ×_M 𝒳`.
 * `AlgebraicGeometry.Stack.nonempty_isTwoFibreProduct_spaceModuliSquare`: the criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Criterion
 
@@ -54,18 +56,18 @@ variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳)
 
 /-- The commutative square `𝒳' ⟶ 𝒳` over `g : M' ⟶ M`, with first leg `f'` and second leg `h`. -/
 noncomputable abbrev spaceModuliSquare :
-    Bicategory.TwoCommSq (associatedMap B S hS g.hom).val f.hom :=
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS g.hom).val f.hom :=
   ⟨𝒳'.val, f'.hom, h.hom, eqToIso hcomm⟩
 
 /-- The canonical 2-fibre product `M' ×_M 𝒳` in the 2-category of algebraic stacks. -/
 noncomputable abbrev spaceModuliBaseChange :
-    Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map g) f :=
+    CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map g) f :=
   twoFibreProductSquareAlgebraicStacks B S hS ((algebraicSpaceStackFunctor.{u, w} B S hS).map g) f
 
 /-- The comparison 1-morphism `𝒳' ⟶ M' ×_M 𝒳` of the square. -/
 noncomputable def spaceModuliComparison : 𝒳' ⟶ (spaceModuliBaseChange B S hS f g).pt :=
   Bicategory.InducedBicategory.mkHom
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
       (spaceModuliSquare B S hS h f f' g hcomm))
 
 /-- The comparison followed by the projection to `𝒳` is `h`. -/
@@ -79,7 +81,7 @@ theorem fibredCategory_obj_eq_of_isHomLift_id {F : (BigFppfOver B S hS)ᵒᵖ �
     {X Y : (fibredCategory B S hS F).val.obj} {V : BigFppfOver B S hS} (hX : X.base = V)
     (hY : Y.base = V) (φ : X ⟶ Y) (hφ : (fibredCategory B S hS F).val.p.IsHomLift (𝟙 V) φ) :
     X = Y :=
-  PresheafOfCategories.obj_eq_of_elementOf_eq hX hY (by
+  CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq hX hY (by
     rw [ChartBaseChange.fibredCategory_elementOf_eq_map hX hY (𝟙 V) φ hφ]
     simp)
 
@@ -93,10 +95,10 @@ theorem isRelativelyEtale_spaceModuliBaseChange_snd (hg : Space.IsEtale B S hS g
       ((algebraicSpaceStackFunctor.{u, w} B S hS).obj M).property
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS M'.obj M'.property) _
   exact isRelativelyEtale_baseChange B S hS _ _ _ _ _
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       ((algebraicSpaceStackFunctor.{u, w} B S hS).map g).hom f.hom).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
     (isRelativelyEtale_of_isEtale B S hS _ hrep
       ((isEtale_algebraicSpaceStackFunctor_map_iff g).2 hg))
 
@@ -128,36 +130,36 @@ over that spectrum. -/
 theorem full_geometricFibreFunctor_spaceModuliComparison
     (hAut : ∀ a, Function.Surjective (automorphismGroupMap B S hS h a))
     (hinj' : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ (x₁ x₂ : 𝒳'.val.val.obj), 𝒳'.val.val.p.obj x₁ = V → 𝒳'.val.val.p.obj x₂ = V →
         f'.hom.hom.obj x₁ = f'.hom.hom.obj x₂ → ∃ α : x₁ ⟶ x₂, 𝒳'.val.val.p.IsHomLift (𝟙 V) α)
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) :
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) :
     (geometricFibreFunctor B S hS (spaceModuliComparison B S hS h f f' g hcomm) V).Full := by
   constructor
   intro a₁ a₂ Φ
   have hΦ := Φ.property
   have ha : (fibredCategory B S hS M'.obj).val.p.IsHomLift (𝟙 V) Φ.val.a :=
-    Functor.isHomLift_map_of_comp_eq (p := (spaceModuliBaseChange B S hS f g).pt.val.val.p)
-      TwoFibreProductOver.fst_comp_eq (𝟙 V) Φ.val
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := (spaceModuliBaseChange B S hS f g).pt.val.val.p)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq (𝟙 V) Φ.val
   have hb : 𝒳.val.val.p.IsHomLift (𝟙 V) Φ.val.b :=
-    Functor.isHomLift_map_of_comp_eq (p := (spaceModuliBaseChange B S hS f g).pt.val.val.p)
-      TwoFibreProductOver.snd_comp_eq (𝟙 V) Φ.val
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := (spaceModuliBaseChange B S hS f g).pt.val.val.p)
+      CategoryTheory.TwoFibreProductOver.snd_comp_eq (𝟙 V) Φ.val
   have hx : f'.hom.hom.obj a₁.val = f'.hom.hom.obj a₂.val :=
     fibredCategory_obj_eq_of_isHomLift_id B S hS
       ((Functor.congr_obj f'.hom.hom.w a₁.val).trans a₁.property)
       ((Functor.congr_obj f'.hom.hom.w a₂.val).trans a₂.property) Φ.val.a ha
   obtain ⟨β, hβ⟩ := hinj' k V hV a₁.val a₂.val a₁.property a₂.property hx
-  have hgpd := Functor.IsFiberedInGroupoids.fiber_isGroupoid 𝒳.val.isFiberedInGroupoids V
-  have : IsIso (h.hom.hom.map β) := Functor.isIso_of_fiber_isGroupoid hgpd _
-    (Functor.isHomLift_map_of_comp_eq h.hom.hom.w (𝟙 V) β)
+  have hgpd := CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid 𝒳.val.isFiberedInGroupoids V
+  have : IsIso (h.hom.hom.map β) := CategoryTheory.Functor.isIso_of_fiber_isGroupoid hgpd _
+    (CategoryTheory.Functor.isHomLift_map_of_comp_eq h.hom.hom.w (𝟙 V) β)
   let c : h.hom.hom.obj a₂.val ⟶ h.hom.hom.obj a₂.val := inv (h.hom.hom.map β) ≫ Φ.val.b
   have hc : 𝒳.val.val.p.IsHomLift (𝟙 V) c :=
     @IsHomLift.comp_of_lift_id _ _ _ _ 𝒳.val.val.p V _ _ _ (inv (h.hom.hom.map β)) Φ.val.b
       inferInstance hb
-  have : IsIso c := Functor.isIso_of_fiber_isGroupoid hgpd _ hc
-  let cA : 𝒳.val.val.p.verticalAut (h.hom.hom.obj a₂.val) :=
-    ⟨Aut.of (asIso c), (Functor.mem_verticalAut_iff _ _).2 (by
+  have : IsIso c := CategoryTheory.Functor.isIso_of_fiber_isGroupoid hgpd _ hc
+  let cA : (CategoryTheory.Functor.verticalAut 𝒳.val.val.p (h.hom.hom.obj a₂.val)) :=
+    ⟨Aut.of (asIso c), (CategoryTheory.Functor.mem_verticalAut_iff _ _).2 (by
       change 𝒳.val.val.p.map c = _
       rw [IsHomLift.fac' 𝒳.val.val.p (𝟙 V) c]
       simp)⟩
@@ -166,7 +168,7 @@ theorem full_geometricFibreFunctor_spaceModuliComparison
     congrArg (fun x => x.val.asIso.hom) hγ
   have hγV : 𝒳'.val.val.p.IsHomLift (𝟙 V) (γ : Aut a₂.val).asIso.hom := by
     refine IsHomLift.of_fac' _ _ _ a₂.property a₂.property ?_
-    rw [Functor.verticalAut.cond γ]
+    rw [CategoryTheory.Functor.verticalAut.cond γ]
     simp
   let α : a₁.val ⟶ a₂.val := β ≫ (γ : Aut a₂.val).asIso.hom
   have hα : 𝒳'.val.val.p.IsHomLift (𝟙 V) α :=
@@ -175,12 +177,12 @@ theorem full_geometricFibreFunctor_spaceModuliComparison
     change h.hom.hom.map (β ≫ (γ : Aut a₂.val).asIso.hom) = Φ.val.b
     rw [Functor.map_comp, hγc]
     exact IsIso.hom_inv_id_assoc (h.hom.hom.map β) Φ.val.b
-  have hM'set : (fibredCategory B S hS M'.obj).val.p.IsFiberedInSetoids :=
-    PresheafOfCategories.isFiberedInSetoids_discreteProjection M'.obj
+  have hM'set : (CategoryTheory.Functor.IsFiberedInSetoids (fibredCategory B S hS M'.obj).val.p) :=
+    CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection M'.obj
   have hαa : f'.hom.hom.map α = Φ.val.a :=
-    Functor.hom_unique_of_isFiberedInSetoids (q := (fibredCategory B S hS M'.obj).val.p)
-      (𝟙 V) _ _ (Functor.isHomLift_map_of_comp_eq f'.hom.hom.w (𝟙 V) α) ha
-  exact ⟨⟨α, hα⟩, Subtype.ext (TwoFibreProductOver.Hom.ext' hαa hαb)⟩
+    CategoryTheory.Functor.hom_unique_of_isFiberedInSetoids (q := (fibredCategory B S hS M'.obj).val.p)
+      (𝟙 V) _ _ (CategoryTheory.Functor.isHomLift_map_of_comp_eq f'.hom.hom.w (𝟙 V) α) ha
+  exact ⟨⟨α, hα⟩, Subtype.ext (CategoryTheory.TwoFibreProductOver.Hom.ext' hαa hαb)⟩
 
 /-- **Essential surjectivity on geometric fibres.** If `f` is injective on isomorphism classes of
 objects over the spectrum of an algebraically closed field and `f'` is surjective onto the points
@@ -188,24 +190,24 @@ of `M'` with values in it, then the comparison `𝒳' ⟶ M' ×_M 𝒳` is essen
 fibres over that spectrum. -/
 theorem essSurj_geometricFibreFunctor_spaceModuliComparison
     (hinj : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ (x₁ x₂ : 𝒳.val.val.obj), 𝒳.val.val.p.obj x₁ = V → 𝒳.val.val.p.obj x₂ = V →
         f.hom.hom.obj x₁ = f.hom.hom.obj x₂ → ∃ α : x₁ ⟶ x₂, 𝒳.val.val.p.IsHomLift (𝟙 V) α)
     (hsurj' : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ n : M'.obj.obj (op V), ∃ (x : 𝒳'.val.val.obj) (_ : 𝒳'.val.val.p.obj x = V),
         f'.hom.hom.obj x = (⟨V, Discrete.mk n⟩ : (fibredCategory B S hS M'.obj).val.obj))
     (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS)
-    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) :
+    (hV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) :
     (geometricFibreFunctor B S hS (spaceModuliComparison B S hS h f f' g hcomm) V).EssSurj := by
   constructor
   rintro ⟨Q, hQ⟩
   have hQb : Q.base = V := hQ
   subst hQb
-  set n := PresheafOfCategories.elementOf M'.obj Q.hx
+  set n := CategoryTheory.PresheafOfCategories.elementOf M'.obj Q.hx
   obtain ⟨y', hy', hfy'⟩ := hsurj' k Q.base hV n
   have hxQ : Q.x = (⟨Q.base, Discrete.mk n⟩ : (fibredCategory B S hS M'.obj).val.obj) :=
-    PresheafOfCategories.obj_eq_of_elementOf_eq Q.hx rfl rfl
+    CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq Q.hx rfl rfl
   have hgf : (associatedMap B S hS g.hom).val.hom.obj Q.x = f.hom.hom.obj Q.y :=
     fibredCategory_obj_eq_of_isHomLift_id B S hS
       ((Functor.congr_obj (associatedMap B S hS g.hom).val.hom.w Q.x).trans Q.hx)
@@ -217,8 +219,8 @@ theorem essSurj_geometricFibreFunctor_spaceModuliComparison
     rw [e1, hfy', ← hxQ, hgf]
   obtain ⟨β, hβ⟩ := hinj k Q.base hV (h.hom.hom.obj y') Q.y
     ((Functor.congr_obj h.hom.hom.w y').trans hy') Q.hy h1
-  have hMset : (fibredCategory B S hS M.obj).val.p.IsFiberedInSetoids :=
-    PresheafOfCategories.isFiberedInSetoids_discreteProjection M.obj
+  have hMset : (CategoryTheory.Functor.IsFiberedInSetoids (fibredCategory B S hS M.obj).val.p) :=
+    CategoryTheory.PresheafOfCategories.isFiberedInSetoids_discreteProjection M.obj
   have hxy : f'.hom.hom.obj y' = Q.x := hfy'.trans hxQ.symm
   have ha : (fibredCategory B S hS M'.obj).val.p.IsHomLift (eqToHom hy' ≫ 𝟙 Q.base)
       (eqToHom hxy) :=
@@ -226,7 +228,7 @@ theorem essSurj_geometricFibreFunctor_spaceModuliComparison
       (𝟙 Q.base) (eqToHom hxy)
       (IsHomLift.eqToHom_domain_lift_id hxy ((Functor.congr_obj f'.hom.hom.w y').trans hy')) _ hy'
   have hb : 𝒳.val.val.p.IsHomLift (eqToHom hy' ≫ 𝟙 Q.base) β := inferInstance
-  let m : (CatFiberedInGroupoids.homFunctor
+  let m : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (spaceModuliComparison B S hS h f f' g hcomm).hom).obj y' ⟶ Q :=
     ChartBaseChange.twoFibreProductHomOfSetoids
       (p𝒮 := (fibredCategory B S hS M.obj).val.p) (associatedMap B S hS g.hom).val.hom.w
@@ -237,7 +239,7 @@ theorem essSurj_geometricFibreFunctor_spaceModuliComparison
       simp)
   let mF : (geometricFibreFunctor B S hS (spaceModuliComparison B S hS h f f' g hcomm)
       Q.base).obj ⟨y', hy'⟩ ⟶ ⟨Q, hQ⟩ := ⟨m, hm⟩
-  have : IsIso mF := (Functor.IsFiberedInGroupoids.fiber_isGroupoid
+  have : IsIso mF := (CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid
     (spaceModuliBaseChange B S hS f g).pt.val.isFiberedInGroupoids Q.base).all_isIso mF
   exact ⟨⟨y', hy'⟩, ⟨asIso mF⟩⟩
 
@@ -267,24 +269,24 @@ theorem nonempty_isTwoFibreProduct_spaceModuliSquare
       InducesIsomorphismAt B S hS h q)
     (hg : Space.IsEtale B S hS g.hom)
     (hinj : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ (x₁ x₂ : 𝒳.val.val.obj), 𝒳.val.val.p.obj x₁ = V → 𝒳.val.val.p.obj x₂ = V →
         f.hom.hom.obj x₁ = f.hom.hom.obj x₂ → ∃ α : x₁ ⟶ x₂, 𝒳.val.val.p.IsHomLift (𝟙 V) α)
     (hinj' : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ (x₁ x₂ : 𝒳'.val.val.obj), 𝒳'.val.val.p.obj x₁ = V → 𝒳'.val.val.p.obj x₂ = V →
         f'.hom.hom.obj x₁ = f'.hom.hom.obj x₂ → ∃ α : x₁ ⟶ x₂, 𝒳'.val.val.p.IsHomLift (𝟙 V) α)
     (hsurj' : ∀ (k : Type u) [Field k] [IsAlgClosed k] (V : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) →
       ∀ n : M'.obj.obj (op V), ∃ (x : 𝒳'.val.val.obj) (_ : 𝒳'.val.val.p.obj x = V),
         f'.hom.hom.obj x = (⟨V, Discrete.mk n⟩ : (fibredCategory B S hS M'.obj).val.obj)) :
-    Nonempty (Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) := by
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (spaceModuliSquare B S hS h f f' g hcomm)) := by
   obtain ⟨Ein⟩ := inertiaPullbackComparison_isEquivalenceOver_of_inducesIsomorphismAt B S hS h
     (isUnramified_of_isEtale B S hS he) hauto
   have := Ein.isEquivalence
   have hAut : ∀ a, Function.Surjective (automorphismGroupMap B S hS h a) := fun a =>
-    (Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor h.hom) (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+    (CategoryTheory.Functor.bijective_verticalAutMap 𝒳'.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
       a).2
   have hrep := AlgebraicStacks.isRepresentableByAlgebraicSpaces_of_isEtale_of_inducesIsomorphismAt
     h he hauto
@@ -298,12 +300,13 @@ theorem nonempty_isTwoFibreProduct_spaceModuliSquare
     (universallyInjective_of_isSurjective_relativeDiagonal B S hS φ hΔ)
     (isSurjective_of_fiberMap_essSurj B S hS φ
       (essSurj_geometricFibreFunctor_spaceModuliComparison B S hS h f f' g hcomm hinj hsurj'))
-  exact ⟨Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _ _) hequiv⟩
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _ _) hequiv⟩
 
 end Criterion
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

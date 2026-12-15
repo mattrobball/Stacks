@@ -110,7 +110,7 @@ sites, stated at the type that pushforward along the composite continuous functo
 This is the composite that appears in `SheafOfModules.pushforwardComp`, named so that it can be
 composed further: the two spellings of its target agree only up to unfolding
 `CategoryTheory.Functor.sheafPushforwardContinuous`. -/
-public abbrev comparisonComp (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
+public abbrev _root_.Stacks.SheafOfModules.comparisonComp (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
     R ⟶ ((F ⋙ G).sheafPushforwardContinuous RingCat.{u} J L).obj R'' :=
   φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ
@@ -141,10 +141,10 @@ two composites agree after transporting along `e`.
 Unlike the pullbacks, this comparison has a formula on sections: over an object of `C` it is
 restriction along the component of `e`, which is
 `SheafOfModules.pushforwardSquareIso_hom_app_val_app`. -/
-public noncomputable def pushforwardSquareIso (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+public noncomputable def _root_.Stacks.Root.SheafOfModules.pushforwardSquareIso (e : a ⋙ b ≅ c ⋙ d)
+    (he : Stacks.SheafOfModules.comparisonComp φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      Stacks.SheafOfModules.comparisonComp φa φb) :
     pushforward.{v} φd ⋙ pushforward.{v} φc ≅ pushforward.{v} φb ⋙ pushforward.{v} φa :=
   pushforwardComp.{v} φc φd ≪≫ pushforwardCongr₂.{v} _ e he ≪≫
     (pushforwardComp.{v} φa φb).symm
@@ -155,12 +155,12 @@ omit [(pushforward.{v} φa).IsRightAdjoint] [(pushforward.{v} φb).IsRightAdjoin
 composites are the identity on underlying presheaves — pushforward along a continuous functor is
 restriction, and `SheafOfModules.pushforwardComp` is the identity isomorphism — so the whole
 comparison is the single restriction map that `e` induces. -/
-public theorem pushforwardSquareIso_hom_app_val_app (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+public theorem _root_.Stacks.SheafOfModules.pushforwardSquareIso_hom_app_val_app (e : a ⋙ b ≅ c ⋙ d)
+    (he : Stacks.SheafOfModules.comparisonComp φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) (N : SheafOfModules.{v} RD') (U : Cᵒᵖ)
+      Stacks.SheafOfModules.comparisonComp φa φb) (N : SheafOfModules.{v} RD') (U : Cᵒᵖ)
     (x : ((pushforward.{v} φd ⋙ pushforward.{v} φc).obj N).val.obj U) :
-    ((pushforwardSquareIso.{v} φa φb φc φd e he).hom.app N).val.app U x =
+    ((Stacks.Root.SheafOfModules.pushforwardSquareIso.{v} φa φb φc φd e he).hom.app N).val.app U x =
       N.val.map (e.hom.app U.unop).op x :=
   rfl
 
@@ -173,16 +173,16 @@ The proof is that each composite pullback is left adjoint to the corresponding c
 pushforward, that those two pushforwards are isomorphic by
 `SheafOfModules.pushforwardSquareIso`, and that a left adjoint is determined by its right
 adjoint. -/
-public noncomputable def pullbackSquareIso (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+public noncomputable def _root_.Stacks.SheafOfModules.pullbackSquareIso (e : a ⋙ b ≅ c ⋙ d)
+    (he : Stacks.SheafOfModules.comparisonComp φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) :
+      Stacks.SheafOfModules.comparisonComp φa φb) :
     pullback.{v} φa ⋙ pullback.{v} φb ≅ pullback.{v} φc ⋙ pullback.{v} φd :=
   Adjunction.leftAdjointUniq
     ((pullbackPushforwardAdjunction.{v} φa).comp (pullbackPushforwardAdjunction.{v} φb))
     (((pullbackPushforwardAdjunction.{v} φc).comp
         (pullbackPushforwardAdjunction.{v} φd)).ofNatIsoRight
-      (pushforwardSquareIso.{v} φa φb φc φd e he))
+      (Stacks.Root.SheafOfModules.pushforwardSquareIso.{v} φa φb φc φd e he))
 
 /-- **The adjunct square of `SheafOfModules.pullbackSquareIso`.**  The isomorphism of the two
 composite pullbacks is the unique one compatible with the units of the two composite
@@ -193,17 +193,17 @@ pushforwards.
 This is the only description a composite of left adjoints admits, and it is what gives the
 isomorphism a reading on sections: the right-hand side is a composite of two units with a
 restriction map, each of which has a formula over an object. -/
-public theorem unit_comp_pullbackSquareIso_hom_app (e : a ⋙ b ≅ c ⋙ d)
-    (he : comparisonComp φc φd ≫
+public theorem _root_.Stacks.SheafOfModules.unit_comp_pullbackSquareIso_hom_app (e : a ⋙ b ≅ c ⋙ d)
+    (he : Stacks.SheafOfModules.comparisonComp φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
-      comparisonComp φa φb) (M : SheafOfModules.{v} RC) :
+      Stacks.SheafOfModules.comparisonComp φa φb) (M : SheafOfModules.{v} RC) :
     ((pullbackPushforwardAdjunction.{v} φa).comp
           (pullbackPushforwardAdjunction.{v} φb)).unit.app M ≫
         (pushforward.{v} φb ⋙ pushforward.{v} φa).map
-          ((pullbackSquareIso.{v} φa φb φc φd e he).hom.app M) =
+          ((Stacks.SheafOfModules.pullbackSquareIso.{v} φa φb φc φd e he).hom.app M) =
       ((pullbackPushforwardAdjunction.{v} φc).comp
             (pullbackPushforwardAdjunction.{v} φd)).unit.app M ≫
-        (pushforwardSquareIso.{v} φa φb φc φd e he).hom.app
+        (Stacks.Root.SheafOfModules.pushforwardSquareIso.{v} φa φb φc φd e he).hom.app
           ((pullback.{v} φc ⋙ pullback.{v} φd).obj M) :=
   Adjunction.unit_leftAdjointUniq_hom_app _ _ M
 
@@ -211,12 +211,12 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
-  (f : X ⟶ Y) (Ff : BigFppfOver B Y hY ⥤ BigFppfOver B X hX)
-  [Ff.IsContinuous (topology B Y hY) (topology B X hX)]
-  (ψ : structureSheaf B Y hY ⟶
-    (Ff.sheafPushforwardContinuous RingCat.{u} (topology B Y hY) (topology B X hX)).obj
-      (structureSheaf B X hX))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+  (f : X ⟶ Y) (Ff : Stacks.AlgebraicGeometry.BigFppfOver B Y hY ⥤ Stacks.AlgebraicGeometry.BigFppfOver B X hX)
+  [Ff.IsContinuous (Stacks.AlgebraicGeometry.BigFppfOver.topology B Y hY) (Stacks.AlgebraicGeometry.BigFppfOver.topology B X hX)]
+  (ψ : Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B Y hY ⟶
+    (Ff.sheafPushforwardContinuous RingCat.{u} (Stacks.AlgebraicGeometry.BigFppfOver.topology B Y hY) (Stacks.AlgebraicGeometry.BigFppfOver.topology B X hX)).obj
+      (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX))
   [(SheafOfModules.pushforward.{u} ψ).IsRightAdjoint]
 
 /-- **Stacks 03FH (2), over a morphism of ringed sites between the two big fppf sites.**  The
@@ -224,14 +224,14 @@ associated module of a pullback is the pullback of the associated module.  The h
 identification of the two restriction functors `SheafOfModules 𝒪_{(Sch/X)} ⥤ Y.Modules` obtained
 by traversing the square of ringed sites the other way; the conclusion follows because each side
 of it is the right adjoint of the corresponding side of the conclusion. -/
-public noncomputable def associatedModulePullbackIso
-    (e : restrictModule B X hX ⋙ Scheme.Modules.pushforward f ≅
-      SheafOfModules.pushforward.{u} ψ ⋙ restrictModule B Y hY) :
-    Scheme.Modules.pullback f ⋙ associatedModule B X hX ≅
-      associatedModule B Y hY ⋙ SheafOfModules.pullback.{u} ψ :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModulePullbackIso
+    (e : Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B X hX ⋙ Scheme.Modules.pushforward f ≅
+      SheafOfModules.pushforward.{u} ψ ⋙ Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B Y hY) :
+    Scheme.Modules.pullback f ⋙ Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B X hX ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B Y hY ⋙ SheafOfModules.pullback.{u} ψ :=
   Adjunction.leftAdjointUniq
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).comp (associatedModuleAdjunction B X hX))
-    (((associatedModuleAdjunction B Y hY).comp
+    ((Scheme.Modules.pullbackPushforwardAdjunction f).comp (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B X hX))
+    (((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B Y hY).comp
       (SheafOfModules.pullbackPushforwardAdjunction.{u} ψ)).ofNatIsoRight e.symm)
 
 /-- **Stacks 03FH (2), over the square of sites.**  The same conclusion as
@@ -239,31 +239,31 @@ public noncomputable def associatedModulePullbackIso
 an isomorphism `e` between the two routes `V ↦ f⁻¹(V)` then into the big fppf site of `X`, and
 into the big fppf site of `Y` then along `f_big`, compatible with the two composite comparisons
 of structure sheaves.  The geometric content of `e` is that `X ×_Y V` is `f⁻¹(V)`. -/
-public noncomputable def associatedModulePullbackIsoOfSquare
-    [(TopologicalSpace.Opens.map f.base ⋙ opensToBig B X hX).IsContinuous
-      (Opens.grothendieckTopology ↥Y) (topology B X hX)]
-    [(opensToBig B Y hY ⋙ Ff).IsContinuous (Opens.grothendieckTopology ↥Y) (topology B X hX)]
-    (e : TopologicalSpace.Opens.map f.base ⋙ opensToBig B X hX ≅ opensToBig B Y hY ⋙ Ff)
-    (he : SheafOfModules.comparisonComp (structureMap B Y hY) ψ ≫
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModulePullbackIsoOfSquare
+    [(TopologicalSpace.Opens.map f.base ⋙ Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B X hX).IsContinuous
+      (Opens.grothendieckTopology ↥Y) (Stacks.AlgebraicGeometry.BigFppfOver.topology B X hX)]
+    [(Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B Y hY ⋙ Ff).IsContinuous (Opens.grothendieckTopology ↥Y) (Stacks.AlgebraicGeometry.BigFppfOver.topology B X hX)]
+    (e : TopologicalSpace.Opens.map f.base ⋙ Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B X hX ≅ Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B Y hY ⋙ Ff)
+    (he : Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B Y hY) ψ ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u}
-          (Opens.grothendieckTopology ↥Y) (topology B X hX)).app (structureSheaf B X hX) =
-      SheafOfModules.comparisonComp f.toRingCatSheafHom (structureMap B X hX)) :
-    Scheme.Modules.pullback f ⋙ associatedModule B X hX ≅
-      associatedModule B Y hY ⋙ SheafOfModules.pullback.{u} ψ :=
+          (Opens.grothendieckTopology ↥Y) (Stacks.AlgebraicGeometry.BigFppfOver.topology B X hX)).app (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX) =
+      Stacks.SheafOfModules.comparisonComp f.toRingCatSheafHom (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B X hX)) :
+    Scheme.Modules.pullback f ⋙ Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B X hX ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B Y hY ⋙ SheafOfModules.pullback.{u} ψ :=
   haveI : (SheafOfModules.pushforward.{u} f.toRingCatSheafHom).IsRightAdjoint :=
     inferInstanceAs (Scheme.Modules.pushforward f).IsRightAdjoint
-  SheafOfModules.pullbackSquareIso.{u} f.toRingCatSheafHom (structureMap B X hX)
-    (structureMap B Y hY) ψ e he
+  Stacks.SheafOfModules.pullbackSquareIso.{u} f.toRingCatSheafHom (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B X hX)
+    (Stacks.AlgebraicGeometry.BigFppfOver.structureMap B Y hY) ψ e he
 
 /-- **Stacks 03FH (2), at one module.**  `(f^*𝓕)^a ≅ f_big^*(𝓕^a)`, read off from
 `AlgebraicGeometry.BigFppfOver.associatedModulePullbackIso`. -/
-public noncomputable def associatedModuleObjPullbackIso
-    (e : restrictModule B X hX ⋙ Scheme.Modules.pushforward f ≅
-      SheafOfModules.pushforward.{u} ψ ⋙ restrictModule B Y hY)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjPullbackIso
+    (e : Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B X hX ⋙ Scheme.Modules.pushforward f ≅
+      SheafOfModules.pushforward.{u} ψ ⋙ Stacks.AlgebraicGeometry.BigFppfOver.restrictModule B Y hY)
     (𝓕 : Y.Modules) :
-    (associatedModule B X hX).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
-      (SheafOfModules.pullback.{u} ψ).obj ((associatedModule B Y hY).obj 𝓕) :=
-  (associatedModulePullbackIso B hX hY f Ff ψ e).app 𝓕
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B X hX).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
+      (SheafOfModules.pullback.{u} ψ).obj ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B Y hY).obj 𝓕) :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.associatedModulePullbackIso B hX hY f Ff ψ e).app 𝓕
 
 end AlgebraicGeometry.BigFppfOver
 

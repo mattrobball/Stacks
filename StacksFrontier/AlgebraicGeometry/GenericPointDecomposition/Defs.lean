@@ -72,14 +72,14 @@ rings. This is the form over which sheaves of modules are taken, exactly as
 `AlgebraicGeometry.Scheme.ringCatSheaf` is for the structure sheaf. -/
 noncomputable abbrev totalQuotientRingCatSheaf : TopCat.Sheaf RingCat.{u} X :=
   (sheafCompose (Opens.grothendieckTopology X)
-    (forget₂ CommRingCat RingCat.{u})).obj X.totalQuotientSheaf
+    (forget₂ CommRingCat RingCat.{u})).obj (Scheme.totalQuotientSheaf X)
 
 /-- The canonical morphism from the structure sheaf of a scheme to its sheaf of total quotient
 rings, regarded as a morphism of `RingCat`-valued sheaves of rings. -/
 noncomputable abbrev toTotalQuotientRingCatSheaf :
     X.ringCatSheaf ⟶ totalQuotientRingCatSheaf X :=
   (sheafCompose (Opens.grothendieckTopology X)
-    (forget₂ CommRingCat RingCat.{u})).map X.toTotalQuotientSheaf
+    (forget₂ CommRingCat RingCat.{u})).map (Scheme.toTotalQuotientSheaf X)
 
 /-- The sheaf of meromorphic functions on `X`, regarded as an `𝒪_X`-module: the free module of
 rank one over the sheaf of total quotient rings, with scalars restricted along the canonical

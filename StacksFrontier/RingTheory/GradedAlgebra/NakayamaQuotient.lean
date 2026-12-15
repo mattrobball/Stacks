@@ -30,6 +30,7 @@ map `M → M/𝒜₊M` span the quotient.
 * [StacksProject 0EKB](https://stacks.math.columbia.edu/tag/0EKB)
 -/
 
+namespace Stacks
 open scoped HomogeneousIdeal
 
 @[expose] public section
@@ -55,8 +56,8 @@ public theorem LinearMap.surjective_of_surjective_mapQ_irrelevant_smul_top {σP 
   rw [← LinearMap.range_eq_top]
   have hrange := LinearMap.range_eq_top.mpr h
   rw [Submodule.range_mapQ] at hrange
-  refine (f.isHomogeneous_range hf).eq_top_of_sup_irrelevant_smul_eq_top (𝒜 := 𝒜) (N' := ⊤)
-    (fun _ _ _ => Submodule.mem_top) Module.Finite.fg_top ?_
+  refine (Stacks.Submodule.IsHomogeneous.eq_top_of_sup_irrelevant_smul_eq_top ((isHomogeneous_range f hf)) (𝒜 := 𝒜) (N' := ⊤)
+    (fun _ _ _ => Submodule.mem_top) Module.Finite.fg_top) ?_
   rw [sup_comm, ← Submodule.comap_map_mkQ, hrange, Submodule.comap_top]
 
 /-- **Stacks 0EKB (4)**. Let `A = ⨁ᵢ 𝒜ᵢ` be a graded ring and `M = ⨁_d ℳ_d` a finite graded
@@ -71,11 +72,12 @@ public theorem Submodule.span_range_eq_top_of_span_range_mkQ_irrelevant_eq_top
     (hx : ∀ k, ∃ i, x k ∈ ℳ i)
     (h : Submodule.span A (Set.range ((𝒜₊.toIdeal • ⊤ : Submodule A M).mkQ ∘ x)) = ⊤) :
     Submodule.span A (Set.range x) = ⊤ := by
-  refine (Submodule.isHomogeneous_span (𝒜 := 𝒜) (ℳ := ℳ) ?_).eq_top_of_sup_irrelevant_smul_eq_top
-    (𝒜 := 𝒜) (N' := ⊤) (fun _ _ _ => Submodule.mem_top) Module.Finite.fg_top ?_
+  refine (IsHomogeneous.eq_top_of_sup_irrelevant_smul_eq_top (Submodule.isHomogeneous_span (𝒜 := 𝒜) (ℳ := ℳ) ?_)
+    (𝒜 := 𝒜) (N' := ⊤) (fun _ _ _ => Submodule.mem_top) Module.Finite.fg_top) ?_
   · rintro _ ⟨k, rfl⟩
     exact hx k
   · rw [Set.range_comp, ← Submodule.map_span] at h
     rw [sup_comm, ← Submodule.comap_map_mkQ, h, Submodule.comap_top]
 
 end
+end Stacks

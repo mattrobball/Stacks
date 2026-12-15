@@ -57,7 +57,7 @@ variable {C : Type*} [Category* C] [GaloisCategory C] (F : C ⥤ FintypeCat) [Fi
 
 /-- A connected object `A` with a monomorphism into `Y` is Galois as soon as `A` has as many
 morphisms to `Y` as `Y` has points in the fibre. -/
-private theorem isGalois_of_mono_of_natCard_hom_eq {A Y : C} [IsConnected A] (ι : A ⟶ Y) [Mono ι]
+private theorem _root_.Stacks.CategoryTheory.PreGaloisCategory.isGalois_of_mono_of_natCard_hom_eq {A Y : C} [IsConnected A] (ι : A ⟶ Y) [Mono ι]
     (h : Nat.card (A ⟶ Y) = Nat.card (F.obj Y)) : IsGalois A := by
   have hιinj : Function.Injective (F.map ι) := by
     have : Mono (F.map ι) := Functor.map_mono F ι
@@ -130,7 +130,7 @@ constant section with value `k` is a bijection from `M` onto the sections over `
 theorem bijective_constSection (W : X.Etale) [IrreducibleSpace W.left] :
     Function.Bijective (constSection S e W) :=
   ((ConcreteCategory.bijective_of_isIso (e.inv.hom.app (op W)))).comp
-    (Scheme.bijective_toSheafify_const_app_of_irreducibleSpace_addCommGrpCat M W)
+    (AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace_addCommGrpCat M W)
 
 include hS e
 
@@ -199,17 +199,17 @@ theorem natCard_fiberSheaf {W : X.Etale} [IrreducibleSpace W.left]
 /-- **The difference characters of a component of a finite étale cover representing the fibre
 sheaf.** If `Y` represents the fibre sheaf on finite étale covers via `ν` and `ι : A ⟶ Y` is a
 monomorphism from a finite étale cover with irreducible total space, then `Aut A` embeds in `M`. -/
-private theorem natCard_aut_dvd_natCard_of_bijective {A Y : FiniteEtaleOver X}
-    [IrreducibleSpace ((finiteEtaleToEtale X).obj A).left]
-    (ν : (fiberSheaf S c).obj.obj (op ((finiteEtaleToEtale X).obj Y)))
-    (hYbij : ∀ B : FiniteEtaleOver X, Function.Bijective
-      (fun f : B ⟶ Y ↦ (fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map f).op ν))
+private theorem natCard_aut_dvd_natCard_of_bijective {A Y : AlgebraicGeometry.FiniteEtaleOver X}
+    [IrreducibleSpace ((AlgebraicGeometry.finiteEtaleToEtale X).obj A).left]
+    (ν : (fiberSheaf S c).obj.obj (op ((AlgebraicGeometry.finiteEtaleToEtale X).obj Y)))
+    (hYbij : ∀ B : AlgebraicGeometry.FiniteEtaleOver X, Function.Bijective
+      (fun f : B ⟶ Y ↦ (fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map f).op ν))
     (ι : A ⟶ Y) [Mono ι] : Nat.card (Aut A) ∣ Nat.card M := by
-  let β : ∀ B : FiniteEtaleOver X, (B ⟶ Y) → (fiberSheaf S c).obj.obj
-      (op ((finiteEtaleToEtale X).obj B)) :=
-    fun B f => (fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map f).op ν
-  have hβcomp : ∀ {B B' : FiniteEtaleOver X} (g : B' ⟶ B) (f : B ⟶ Y),
-      β B' (g ≫ f) = (fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map g).op (β B f) := by
+  let β : ∀ B : AlgebraicGeometry.FiniteEtaleOver X, (B ⟶ Y) → (fiberSheaf S c).obj.obj
+      (op ((AlgebraicGeometry.finiteEtaleToEtale X).obj B)) :=
+    fun B f => (fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map f).op ν
+  have hβcomp : ∀ {B B' : AlgebraicGeometry.FiniteEtaleOver X} (g : B' ⟶ B) (f : B ⟶ Y),
+      β B' (g ≫ f) = (fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map g).op (β B f) := by
     intro B B' g f
     simp only [β, Functor.map_comp, op_comp]
     rfl
@@ -219,7 +219,7 @@ private theorem natCard_aut_dvd_natCard_of_bijective {A Y : FiniteEtaleOver X}
   have hχmul : ∀ σ τ : Aut A, χfun (σ * τ) = χfun σ * χfun τ := by
     intro σ τ
     have h1 : β A ((σ * τ).asIso.hom ≫ ι) =
-        (fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map τ.asIso.hom).op
+        (fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map τ.asIso.hom).op
           (β A (σ.asIso.hom ≫ ι)) := by
       change β A ((τ.asIso.hom ≫ σ.asIso.hom) ≫ ι) = _
       rw [Category.assoc, hβcomp]
@@ -246,13 +246,13 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 /-- A finite étale cover `Y` representing the fibre sheaf on finite étale covers has nonempty
 total space, as the fibre sheaf is locally nonempty. -/
-private theorem nonempty_left_of_fiberSheaf [Nonempty X] (hS : S.ShortExact) {Y : FiniteEtaleOver X}
+private theorem nonempty_left_of_fiberSheaf [Nonempty X] (hS : S.ShortExact) {Y : AlgebraicGeometry.FiniteEtaleOver X}
     (hYne : ∀ W : X.Etale, Nonempty W.left → Nonempty ((fiberSheaf S c).obj.obj (op W)) →
       Nonempty Y.left) : Nonempty Y.left := by
   obtain ⟨R, hR, hne⟩ := Stacks.Cohomology.Torsors.fiberPseudoTorsor_isTorsor.{u + 1} S hS
     (boundaryPresheafSection S c) (etaleSiteTerminal X)
   by_contra hcon
-  refine Scheme.bot_not_mem_smallEtaleTopology (T := etaleSiteTerminal X)
+  refine AlgebraicGeometry.Scheme.bot_not_mem_smallEtaleTopology (T := etaleSiteTerminal X)
     (Classical.arbitrary X) (X.smallEtaleTopology.transitive hR ⊥ fun {V} g hg => ?_)
   rw [show (⊥ : Sieve (etaleSiteTerminal X)).pullback g = ⊥ from
     le_antisymm (fun _ _ hk => hk) bot_le]
@@ -268,10 +268,10 @@ attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 `ξ ∈ H¹(X, ℤ/dℤ)`. There is a finite étale Galois cover `Z ⟶ X` with group `G` of order dividing
 `d`, with a point over `x`, on which `ξ` dies. -/
 theorem exists_finiteEtaleGaloisCover_mapExactFunctor_eq_zero {X : Scheme.{u}}
-    [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X) (d : ℕ) (hd : 0 < d)
-    (ξ : Sheaf.H.{u + 1} (FirstFailureDiagram.constantZMod X d) 1) (x : GeometricPoint X) :
+    [IrreducibleSpace X] (hX : AlgebraicGeometry.IsGeometricallyUnibranch X) (d : ℕ) (hd : 0 < d)
+    (ξ : Sheaf.H.{u + 1} (FirstFailureDiagram.constantZMod X d) 1) (x : AlgebraicGeometry.GeometricPoint X) :
     ∃ (G : Type u) (_ : Group G) (_ : Finite G), Nat.card G ∣ d ∧
-      ∃ (Z : FiniteEtaleGaloisCover X G) (z : Spec (.of x.residueField) ⟶ Z.obj.left),
+      ∃ (Z : AlgebraicGeometry.FiniteEtaleGaloisCover X G) (z : Spec (.of x.residueField) ⟶ Z.obj.left),
         z ≫ Z.obj.hom = x.hom ∧
           ξ.mapExactFunctor (etaleAbelianInverseImage.{u, 0} Z.obj.hom) = 0 := by
   have : NeZero d := ⟨hd.ne'⟩
@@ -286,41 +286,41 @@ theorem exists_finiteEtaleGaloisCover_mapExactFunctor_eq_zero {X : Scheme.{u}}
   have : Finite M := inferInstanceAs (Finite (ULift (ZMod d)))
   have := isFiniteLocallyConstant_fiberSheaf S c hS M e
   obtain ⟨Y, ν, hYbij, hYne⟩ :=
-    exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant (fiberSheaf S c)
-  let Fx := finiteEtaleFiberFintypeFunctor X x
+    AlgebraicGeometry.exists_finiteEtaleOver_bijective_of_isFiniteLocallyConstant (fiberSheaf S c)
+  let Fx := AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x
   have : Nonempty X := ‹IrreducibleSpace X›.toNonempty
   have hYleft := nonempty_left_of_fiberSheaf S c hS hYne
   have hFxY : Nonempty (Fx.obj Y) := by
     rw [← PreGaloisCategory.not_initial_iff_fiber_nonempty]
-    exact fun hi => (isEmpty_left_of_isInitial_finiteEtaleOver Y hi).elim hYleft.some
+    exact fun hi => (AlgebraicGeometry.isEmpty_left_of_isInitial_finiteEtaleOver Y hi).elim hYleft.some
   obtain ⟨y⟩ := hFxY
   obtain ⟨A, ι, a, -, hAconn, hιmono⟩ := PreGaloisCategory.fiber_in_connected_component Fx Y y
-  have hirr : ∀ (B : FiniteEtaleOver X) [PreGaloisCategory.IsConnected B],
-      IrreducibleSpace ((finiteEtaleToEtale X).obj B).left := fun B _ =>
-    have : ConnectedSpace ((finiteEtaleToEtale X).obj B).left :=
-      connectedSpace_left_of_isConnected B inferInstance
-    have : Etale ((finiteEtaleToEtale X).obj B).hom := ((finiteEtaleToEtale X).obj B).prop
-    irreducibleSpace_of_etale_of_isGeometricallyUnibranch (X := X)
-      ((finiteEtaleToEtale X).obj B).hom hX
-  have hcard : ∀ (B : FiniteEtaleOver X) [PreGaloisCategory.IsConnected B], Nonempty (B ⟶ Y) →
+  have hirr : ∀ (B : AlgebraicGeometry.FiniteEtaleOver X) [PreGaloisCategory.IsConnected B],
+      IrreducibleSpace ((AlgebraicGeometry.finiteEtaleToEtale X).obj B).left := fun B _ =>
+    have : ConnectedSpace ((AlgebraicGeometry.finiteEtaleToEtale X).obj B).left :=
+      AlgebraicGeometry.connectedSpace_left_of_isConnected B inferInstance
+    have : Etale ((AlgebraicGeometry.finiteEtaleToEtale X).obj B).hom := ((AlgebraicGeometry.finiteEtaleToEtale X).obj B).prop
+    AlgebraicGeometry.irreducibleSpace_of_etale_of_isGeometricallyUnibranch (X := X)
+      ((AlgebraicGeometry.finiteEtaleToEtale X).obj B).hom hX
+  have hcard : ∀ (B : AlgebraicGeometry.FiniteEtaleOver X) [PreGaloisCategory.IsConnected B], Nonempty (B ⟶ Y) →
       Nat.card (B ⟶ Y) = d := by
     intro B _ ⟨f⟩
     have := hirr B
     rw [Nat.card_eq_of_bijective _ (hYbij B), natCard_fiberSheaf S c hS e
-      ((fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map f).op ν), hM]
+      ((fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map f).op ν), hM]
   obtain ⟨B, b, hBgal, hBbij⟩ := PreGaloisCategory.exists_galois_representative Fx Y
   have hcardY : Nat.card (Fx.obj Y) = d := by
     rw [← Nat.card_eq_of_bijective _ hBbij]
     exact hcard B ⟨(hBbij.2 y).choose⟩
-  have := PreGaloisCategory.isGalois_of_mono_of_natCard_hom_eq Fx ι
+  have := CategoryTheory.PreGaloisCategory.isGalois_of_mono_of_natCard_hom_eq Fx ι
     ((hcard A ⟨ι⟩).trans hcardY.symm)
   have := hirr A
-  let a' : finiteEtaleFiber x A := a
+  let a' : AlgebraicGeometry.finiteEtaleFiber x A := a
   refine ⟨Aut A, inferInstance, inferInstance,
     hM ▸ natCard_aut_dvd_natCard_of_bijective S c hS e ν hYbij ι,
-    FiniteEtaleGaloisCover.ofIsGalois A, a'.val, a'.property, ?_⟩
+    AlgebraicGeometry.FiniteEtaleGaloisCover.ofIsGalois A, a'.val, a'.property, ?_⟩
   have h := mapExactFunctor_eq_zero_of_fiberSheaf S c hS
-    ((fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map ι).op ν)
+    ((fiberSheaf S c).obj.map ((AlgebraicGeometry.finiteEtaleToEtale X).map ι).op ν)
   rwa [hc] at h
 
 end Stacks.EtaleCohomology

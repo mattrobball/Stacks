@@ -27,15 +27,17 @@ fibre, and `f_*` is characterised by its action on fibres of base-changed covers
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace TorsorCover
 
-variable {X Y : Scheme.{u}} {K : Type*} [AddCommGroup K] (T : TorsorCover X K) (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {K : Type*} [AddCommGroup K] (T : TorsorCover X K) (f : Y ⟶ X)
 
 /-- The fibre projections intertwine the base-changed action with the action. -/
 public theorem finiteEtaleFiberProjection_map_τ (y : GeometricPoint Y) (a : K)
@@ -94,3 +96,4 @@ public theorem baseChange_character (y : GeometricPoint Y)
 end TorsorCover
 
 end AlgebraicGeometry
+end Stacks

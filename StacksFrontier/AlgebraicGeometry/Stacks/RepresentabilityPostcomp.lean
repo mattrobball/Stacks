@@ -75,11 +75,13 @@ should be refactored onto it.
 * [Stacks Project, Tag 050Q](https://stacks.math.columbia.edu/tag/050Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PresheafOfCategories Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PresheafOfCategories Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂ v₃ w₃ uC vC
 
@@ -89,38 +91,38 @@ variable {𝒞 : Type uC} [Category.{vC} 𝒞]
 
 /-- The slice `𝒞/U ⟶ 𝒞/S` along `U ⟶ S` is fibred in groupoids. -/
 theorem overMap_isFiberedInGroupoids {U S : 𝒞} (f : U ⟶ S) :
-    (Over.map f).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.of_comp_over S (Over.forget U) (Over.map f)
-    (Over.mapForget_eq f) (Functor.IsFiberedInGroupoids.over_forget U)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Over.map f)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over S (Over.forget U) (Over.map f)
+    (Over.mapForget_eq f) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U)
 
 /-- The first projection of a 2-fibre product over `𝒞/S` whose first factor is the slice
 `𝒞/U` along a morphism `U ⟶ S` is fibred in groupoids over `𝒞/U`. -/
 theorem fst_isFiberedInGroupoids_overMap {S U : 𝒞} (f : U ⟶ S)
     {𝒜 : Type*} {𝒟 : Type*} [Category 𝒜] [Category 𝒟]
     (p𝒜 : 𝒜 ⥤ Over S) (p𝒟 : 𝒟 ⥤ Over S) (G : Over U ⥤ 𝒟) (F : 𝒜 ⥤ 𝒟)
-    (h𝒜 : p𝒜.IsFiberedInGroupoids) (h𝒟 : p𝒟.IsFiberedInGroupoids)
+    (h𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜)) (h𝒟 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒟))
     (hG : G ⋙ p𝒟 = Over.map f) (hF : F ⋙ p𝒟 = p𝒜) :
-    (TwoFibreProductOver.fst (Over.map f) p𝒜 p𝒟 G F).IsFiberedInGroupoids := by
-  have hs : (TwoFibreProductOver.structureFunctor (Over.map f) p𝒜 p𝒟 G F).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids (Over.map f) p𝒜 p𝒟 G F
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map f) p𝒜 p𝒟 G F)) := by
+  have hs : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map f) p𝒜 p𝒟 G F)) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map f) p𝒜 p𝒟 G F
       (overMap_isFiberedInGroupoids f) h𝒜 h𝒟 hG hF
-  have hcomp : TwoFibreProductOver.fst (Over.map f) p𝒜 p𝒟 G F ⋙ Over.forget U =
-      TwoFibreProductOver.structureFunctor (Over.map f) p𝒜 p𝒟 G F ⋙ Over.forget S := by
-    rw [← TwoFibreProductOver.fst_comp_eq, Functor.assoc, Over.mapForget_eq f]
-  exact Functor.IsFiberedInGroupoids.of_comp_over U _ _ hcomp
-    (Functor.IsFiberedInGroupoids.comp _ _ hs (Functor.IsFiberedInGroupoids.over_forget S))
+  have hcomp : CategoryTheory.TwoFibreProductOver.fst (Over.map f) p𝒜 p𝒟 G F ⋙ Over.forget U =
+      CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map f) p𝒜 p𝒟 G F ⋙ Over.forget S := by
+    rw [← CategoryTheory.TwoFibreProductOver.fst_comp_eq, Functor.assoc, Over.mapForget_eq f]
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over U _ _ hcomp
+    (CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ hs (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget S))
 
 /-- The first projection of a 2-fibre product over `𝒯` whose first factor is `𝒯` itself, with
 the identity as structure functor, is fibred in groupoids over `𝒯`: it is the structure functor
 of the 2-fibre product. -/
 theorem fst_isFiberedInGroupoids_id {𝒯 : Type*} [Category 𝒯] {𝒜 : Type*} [Category 𝒜]
     {ℬ : Type*} [Category ℬ] (p𝒜 : 𝒜 ⥤ 𝒯) (pℬ : ℬ ⥤ 𝒯) (G : 𝒯 ⥤ ℬ) (F : 𝒜 ⥤ ℬ)
-    (h𝒜 : p𝒜.IsFiberedInGroupoids) (hℬ : pℬ.IsFiberedInGroupoids)
+    (h𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜)) (hℬ : (CategoryTheory.Functor.IsFiberedInGroupoids pℬ))
     (hG : G ⋙ pℬ = 𝟭 𝒯) (hF : F ⋙ pℬ = p𝒜) :
-    (TwoFibreProductOver.fst (𝟭 𝒯) p𝒜 pℬ G F).IsFiberedInGroupoids := by
-  have h := TwoFibreProductOver.isFiberedInGroupoids (𝟭 𝒯) p𝒜 pℬ G F
-    Functor.isFiberedInGroupoids_id h𝒜 hℬ hG hF
-  rwa [← TwoFibreProductOver.fst_comp_eq, Functor.comp_id] at h
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (𝟭 𝒯) p𝒜 pℬ G F)) := by
+  have h := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (𝟭 𝒯) p𝒜 pℬ G F
+    CategoryTheory.Functor.isFiberedInGroupoids_id h𝒜 hℬ hG hF
+  rwa [← CategoryTheory.TwoFibreProductOver.fst_comp_eq, Functor.comp_id] at h
 
 end Fibred
 
@@ -136,10 +138,10 @@ both factors and the base are equivalent over that site to algebraic spaces by t
 hypotheses, so the 2-fibre product is equivalent to the category of elements of the presheaf
 fibre product, which is an algebraic space by Stacks 02X2. -/
 theorem isRepresentableByAlgebraicSpaces_of_postcomp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒵 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (a : 𝒳.val ⥤ᵇ 𝒵.val) (b : 𝒴.val ⥤ᵇ 𝒵.val) (c : 𝒴.val ⥤ᵇ 𝒳.val)
     (α : BasedFunctor.comp c a ≅ b)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a)
@@ -162,68 +164,68 @@ theorem isRepresentableByAlgebraicSpaces_of_postcomp
   obtain ⟨Fa, hFa, ⟨eA⟩⟩ := ha U (x ⋙ A₀) hz
   obtain ⟨Fb, hFb, ⟨eB⟩⟩ := hb U (x ⋙ A₀) hz
   -- the fibredness facts the comparisons need
-  have hp𝒰fib : p𝒰.IsFiberedInGroupoids := overMap_isFiberedInGroupoids U.hom
-  have hπA : (TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀).IsFiberedInGroupoids :=
+  have hp𝒰fib : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒰) := overMap_isFiberedInGroupoids U.hom
+  have hπA : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀)) :=
     fst_isFiberedInGroupoids_overMap U.hom 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀
       𝒳.isFiberedInGroupoids 𝒵.isFiberedInGroupoids hz a.w
-  have hπB : (TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀).IsFiberedInGroupoids :=
+  have hπB : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀)) :=
     fst_isFiberedInGroupoids_overMap U.hom 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀
       𝒴.isFiberedInGroupoids 𝒵.isFiberedInGroupoids hz b.w
-  have hπD : (TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒳.val.p x C₀).IsFiberedInGroupoids :=
+  have hπD : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒳.val.p x C₀)) :=
     fst_isFiberedInGroupoids_overMap U.hom 𝒴.val.p 𝒳.val.p x C₀
       𝒴.isFiberedInGroupoids 𝒳.isFiberedInGroupoids hx c.w
-  have hdpA : (discreteProjection Fa).IsFiberedInGroupoids :=
+  have hdpA : (CategoryTheory.Functor.IsFiberedInGroupoids (discreteProjection Fa)) :=
     (isFiberedInSetoids_discreteProjection Fa).isFiberedInGroupoids
-  have hdpB : (discreteProjection Fb).IsFiberedInGroupoids :=
+  have hdpB : (CategoryTheory.Functor.IsFiberedInGroupoids (discreteProjection Fb)) :=
     (isFiberedInSetoids_discreteProjection Fb).isFiberedInGroupoids
   -- the section and the 1-morphism of the decomposition
-  set Sec := TwoFibreProductOver.baseChangeSection (pT := p𝒰) (pZ := 𝒵.val.p) x A₀ hx a.w
+  set Sec := CategoryTheory.TwoFibreProductOver.baseChangeSection (pT := p𝒰) (pZ := 𝒵.val.p) x A₀ hx a.w
     with hSec
-  set Mid := TwoFibreProductOver.middleMap (pT := p𝒰) x C₀ A₀ c.w α₀ hα with hMid
-  have hSecw : Sec ⋙ TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀ = 𝟭 𝒰 :=
-    TwoFibreProductOver.baseChangeSection_comp_fst x A₀ hx a.w
-  have hMidw : Mid ⋙ TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀ =
-      TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀ := rfl
-  have hP₀ : (TwoFibreProductOver.fst (𝟭 𝒰)
-      (TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀)
-      (TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀) Sec Mid).IsFiberedInGroupoids :=
+  set Mid := CategoryTheory.TwoFibreProductOver.middleMap (pT := p𝒰) x C₀ A₀ c.w α₀ hα with hMid
+  have hSecw : Sec ⋙ CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀ = 𝟭 𝒰 :=
+    CategoryTheory.TwoFibreProductOver.baseChangeSection_comp_fst x A₀ hx a.w
+  have hMidw : Mid ⋙ CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀ =
+      CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀ := rfl
+  have hP₀ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (𝟭 𝒰)
+      (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀)
+      (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.p 𝒵.val.p (x ⋙ A₀) A₀) Sec Mid)) :=
     fst_isFiberedInGroupoids_id _ _ _ _ hπB hπA hSecw hMidw
   -- step 1: the decomposition
   have E1 := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence hπD hP₀ _
-    (TwoFibreProductOver.middleComparison_comp_fst (pT := p𝒰) x C₀ A₀ hx c.w a.w α₀ hα)
-    (TwoFibreProductOver.isEquivalence_middleComparison (pT := p𝒰) x C₀ A₀ hx c.w a.w α₀ hα)
+    (CategoryTheory.TwoFibreProductOver.middleComparison_comp_fst (pT := p𝒰) x C₀ A₀ hx c.w a.w α₀ hα)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_middleComparison (pT := p𝒰) x C₀ A₀ hx c.w a.w α₀ hα)
   -- step 2: replace the base by the algebraic space representing it
   have heA : Functor.IsEquivalence eA.hom.functor := eA.isEquivalence_hom_functor
   have hσ : (Sec ⋙ eA.hom.functor) ⋙ discreteProjection Fa = 𝟭 𝒰 := by
     rw [Functor.assoc, eA.hom.w, hSecw]
   have hμ : (Mid ⋙ eA.hom.functor) ⋙ discreteProjection Fa =
-      TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀ := by
+      CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀ := by
     rw [Functor.assoc, eA.hom.w, hMidw]
-  have hP₁ : (TwoFibreProductOver.fst (𝟭 𝒰)
-      (TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀) (discreteProjection Fa)
-      (Sec ⋙ eA.hom.functor) (Mid ⋙ eA.hom.functor)).IsFiberedInGroupoids :=
+  have hP₁ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (𝟭 𝒰)
+      (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒴.val.p 𝒵.val.p (x ⋙ A₀) B₀) (discreteProjection Fa)
+      (Sec ⋙ eA.hom.functor) (Mid ⋙ eA.hom.functor))) :=
     fst_isFiberedInGroupoids_id _ _ _ _ hπB hdpA hσ hμ
   have E2 := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence hP₀ hP₁ _
-    (TwoFibreProductOver.mapBase_comp_fst (pT := 𝟭 𝒰) Sec Mid eA.hom.functor eA.hom.w)
-    (TwoFibreProductOver.isEquivalence_mapBase (pT := 𝟭 𝒰) (G := Sec) (F := Mid) eA.hom.w)
+    (CategoryTheory.TwoFibreProductOver.mapBase_comp_fst (pT := 𝟭 𝒰) Sec Mid eA.hom.functor eA.hom.w)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase (pT := 𝟭 𝒰) (G := Sec) (F := Mid) eA.hom.w)
   -- step 3: replace the second factor by the algebraic space representing it
   have heB : Functor.IsEquivalence eB.inv.functor := eB.isEquivalence_inv_functor
   have hθ : (eB.inv.functor ⋙ Mid ⋙ eA.hom.functor) ⋙ discreteProjection Fa =
       discreteProjection Fb := by
     rw [Functor.assoc, hμ, eB.inv.w]
-  have hP₂ : (TwoFibreProductOver.fst (𝟭 𝒰) (discreteProjection Fb) (discreteProjection Fa)
-      (Sec ⋙ eA.hom.functor) (eB.inv.functor ⋙ Mid ⋙ eA.hom.functor)).IsFiberedInGroupoids :=
+  have hP₂ : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (𝟭 𝒰) (discreteProjection Fb) (discreteProjection Fa)
+      (Sec ⋙ eA.hom.functor) (eB.inv.functor ⋙ Mid ⋙ eA.hom.functor))) :=
     fst_isFiberedInGroupoids_id _ _ _ _ hdpB hdpA hσ hθ
   have E3 := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence hP₂ hP₁ _
-    (TwoFibreProductOver.precomposeSnd_comp_fst (pT := 𝟭 𝒰) (pℬ := discreteProjection Fa)
+    (CategoryTheory.TwoFibreProductOver.precomposeSnd_comp_fst (pT := 𝟭 𝒰) (pℬ := discreteProjection Fa)
       (Sec ⋙ eA.hom.functor) (Mid ⋙ eA.hom.functor) eB.inv.functor eB.inv.w)
-    (TwoFibreProductOver.isEquivalence_precomposeSnd (pT := 𝟭 𝒰)
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd (pT := 𝟭 𝒰)
       (pℬ := discreteProjection Fa) (G := Sec ⋙ eA.hom.functor) (F := Mid ⋙ eA.hom.functor)
-      Functor.isFiberedInGroupoids_id hdpB hπB eB.inv.w hμ)
+      CategoryTheory.Functor.isFiberedInGroupoids_id hdpB hπB eB.inv.w hμ)
   -- step 4: the 2-fibre product of categories of elements
   set H := twoFibreProductPresheaf (Sec ⋙ eA.hom.functor) hσ
     (eB.inv.functor ⋙ Mid ⋙ eA.hom.functor) hθ with hH
-  have hdpH : (discreteProjection H).IsFiberedInGroupoids :=
+  have hdpH : (CategoryTheory.Functor.IsFiberedInGroupoids (discreteProjection H)) :=
     (isFiberedInSetoids_discreteProjection H).isFiberedInGroupoids
   have E4 := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence hdpH hP₂ _
     (toTwoFibreProduct_comp_fst (Sec ⋙ eA.hom.functor) hσ
@@ -244,3 +246,4 @@ theorem isRepresentableByAlgebraicSpaces_of_postcomp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

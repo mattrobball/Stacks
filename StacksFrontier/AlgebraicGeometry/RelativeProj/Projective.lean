@@ -129,7 +129,7 @@ theorem isQuasiProjective_projInclusionToOpen (U : s.base.Opens) (hU : IsAffineO
     (hzero : (show Γ(s.base, U) →+* s.sectionRingGrading U 0 from
       (s.sectionRingZeroMap U).hom).Finite)
     (hdeg : Algebra.FiniteType (s.sectionRingGrading U 0) (s.sectionRing U)) :
-    IsQuasiProjective (projInclusionToOpen s U hU) := by
+    AlgebraicGeometry.IsQuasiProjective (projInclusionToOpen s U hU) := by
   have : IsAffine U.toScheme := hU
   have hproper : IsProper (projInclusionToOpen s U hU) :=
     isProper_projInclusionToOpen s U hU hzero hdeg
@@ -152,9 +152,9 @@ theorem isProjective_projInclusionToOpen (U : s.base.Opens) (hU : IsAffineOpen U
     (hzero : (show Γ(s.base, U) →+* s.sectionRingGrading U 0 from
       (s.sectionRingZeroMap U).hom).Finite)
     (hdeg : Algebra.FiniteType (s.sectionRingGrading U 0) (s.sectionRing U)) :
-    IsProjective (projInclusionToOpen s U hU) := by
+    AlgebraicGeometry.IsProjective (projInclusionToOpen s U hU) := by
   have : IsAffine U.toScheme := hU
-  have htfae := (isProjective_tfae_seven_of_exists_isAmple (projInclusionToOpen s U hU)
+  have htfae := (AlgebraicGeometry.isProjective_tfae_seven_of_exists_isAmple (projInclusionToOpen s U hU)
     ⟨Stacks.Ample.unitModule U.toScheme, inferInstance,
       Stacks.Ample.isAmple_unitModule_of_isAffine _⟩).out 3 1
   exact htfae.mp ⟨isQuasiProjective_projInclusionToOpen s U hU hzero hdeg,
@@ -171,15 +171,15 @@ The affine opens of the base cover it, and over each one the structure morphism 
 chart, which is projective. -/
 theorem isLocallyProjective_relativeProjToBase (h₀ : s.IsDegreeZeroFiniteType)
     (hft : s.IsFiniteTypeOverDegreeZero) :
-    IsLocallyProjective (relativeProjToBase s) := by
+    AlgebraicGeometry.IsLocallyProjective (relativeProjToBase s) := by
   refine ⟨s.base.affineOpens, fun U => (U : s.base.Opens), iSup_affineOpens_eq_top s.base,
     fun U => ?_⟩
-  have key : IsProjective
+  have key : AlgebraicGeometry.IsProjective
       (((chartData s).chartIso U).hom ≫ (chartData s).toBase ∣_ (U : s.base.Opens)) := by
     rw [(chartData s).chartIso_hom_morphismRestrict U]
     exact isProjective_projInclusionToOpen s U.val U.property (h₀ U.val U.property) (hft U.val
         U.property)
-  have hcancel := IsProjective.comp_iso ((chartData s).chartIso U).symm key
+  have hcancel := AlgebraicGeometry.IsProjective.comp_iso ((chartData s).chartIso U).symm key
   rw [Iso.symm_hom, Iso.inv_hom_id_assoc] at hcancel
   exact hcancel
 
@@ -189,14 +189,14 @@ morphism is proper (Stacks 01WC). -/
 theorem isProper_relativeProjToBase_of_isDegreeZeroFiniteType (h₀ : s.IsDegreeZeroFiniteType)
     (hft : s.IsFiniteTypeOverDegreeZero) :
     IsProper (relativeProjToBase s) :=
-  isProper_of_isLocallyProjective (isLocallyProjective_relativeProjToBase s h₀ hft)
+  AlgebraicGeometry.isProper_of_isLocallyProjective (isLocallyProjective_relativeProjToBase s h₀ hft)
 
 /-- **The local projectivity clause of Stacks 0800 read off condition (2), affine-locally.** The
 same conclusion when the graded ring of sections is instead of finite type over the functions,
 which `Stacks.RelativeProj.Situation.properFiniteType_tfae` identifies with condition (1). -/
 theorem isLocallyProjective_relativeProjToBase_of_isFiniteTypeOverBase
     (h₀ : s.IsDegreeZeroFiniteType) (hb : s.IsFiniteTypeOverBase) :
-    IsLocallyProjective (relativeProjToBase s) := by
+    AlgebraicGeometry.IsLocallyProjective (relativeProjToBase s) := by
   have htfae := (properFiniteType_tfae s).out 2 1
   have h := htfae.mp ⟨h₀, hb⟩
   exact isLocallyProjective_relativeProjToBase s h.1 h.2
@@ -205,7 +205,7 @@ theorem isLocallyProjective_relativeProjToBase_of_isFiniteTypeOverBase
 theorem isProper_relativeProjToBase_of_isFiniteTypeOverBase (h₀ : s.IsDegreeZeroFiniteType)
     (hb : s.IsFiniteTypeOverBase) :
     IsProper (relativeProjToBase s) :=
-  isProper_of_isLocallyProjective
+  AlgebraicGeometry.isProper_of_isLocallyProjective
     (isLocallyProjective_relativeProjToBase_of_isFiniteTypeOverBase s h₀ hb)
 
 end Stacks.RelativeProj.Situation

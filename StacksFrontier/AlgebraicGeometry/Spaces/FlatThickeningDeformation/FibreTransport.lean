@@ -30,16 +30,18 @@ restriction (`CategoryTheory.bijective_comp_map_of_transport`).
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
 
@@ -296,3 +298,4 @@ end IdealTransport
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

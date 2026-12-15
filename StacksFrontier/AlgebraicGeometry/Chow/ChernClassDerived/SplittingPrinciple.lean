@@ -126,7 +126,7 @@ uniqueness half of Stacks 0GUC, followed by a transport along `X ×_X Y ≅ Y`. 
 theorem chowCohomologyRestriction_injective_of_isEnvelope (C : ChowSituation.{u})
     (G : GysinSystem C) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X)
     [LocallyOfFiniteType f] (p : ℤ) (hgys : G.IsNaturalUnderBaseChangeIso)
-    (hf : IsEnvelope f) :
+    (hf : AlgebraicGeometry.IsEnvelope f) :
     Function.Injective (chowCohomologyRestriction C G sX f p hgys) := by
   intro c d hcd
   refine bivariantRestrictionAddHom_injective_of_isEnvelope' C G sX sX (𝟙 X)

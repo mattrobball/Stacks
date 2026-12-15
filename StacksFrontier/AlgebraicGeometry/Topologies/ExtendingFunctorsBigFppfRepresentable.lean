@@ -47,11 +47,13 @@ restriction of `F'` to the locally Noetherian site of `S` has representable diag
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v v₁ u₁ u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] (P : Cᵒᵖ ⥤ Type (max w v₁))
 
@@ -162,6 +164,7 @@ theorem uliftYoneda_relativelyRepresentable_diag_iff :
 end CategoryTheory.Presheaf
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] (P : Cᵒᵖ ⥤ Type (max w v₁))
 
@@ -322,6 +325,7 @@ lemma eq_of_representsEqualizer {J : GrothendieckTopology C} [J.Subcanonical] {X
 end CategoryTheory.Presheaf
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **The sheaf condition passes to an equalizer.** If `ι : E ⟶ Q` exhibits `E` as the equalizer
 of `b₁, b₂ : Q ⟶ P` objectwise, `Q` satisfies the sheaf condition for `R` and `P` is separated for
@@ -347,8 +351,9 @@ theorem isSheafFor_of_isEqualizer {C : Type*} [Category C] {X : C} {R : Presieve
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-- **Limit preservation passes to the locally Noetherian site.** -/
 theorem limitPreserving_restriction_locallyNoetherian {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
@@ -367,7 +372,7 @@ def fullyFaithfulBigFppfOverToOver : (bigFppfOverToOver B hS).FullyFaithful :=
 /-- **A representable presheaf on the big fppf site of `S` of an object locally of finite
 presentation over `S` is limit preserving.** -/
 theorem limitPreserving_uliftYoneda_of_locallyOfFinitePresentation (X : BigFppfOver B S hS)
-    (hX : LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj X).hom) :
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj X).hom) :
     LimitPreserving.{u, max w u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS)
       (uliftYoneda.{w}.obj X) := by
   have h₁ : Scheme.IsLimitPreserving S (uliftYoneda.{w}.obj ((bigFppfOverToOver B hS).obj X)) := by
@@ -398,9 +403,9 @@ theorem preservesAffineLimitsOnSubcategory_isContainedOver_of_limitPreserving
   have hlim : IsLimit ((BigFppfOver.toScheme B S hS).mapCone
       ((toBigFppfOver B hS).mapCone c)) :=
     isLimitOfPreserves (Over.forget S) hc
-  have : ∀ i : Λᵒᵖ, IsAffine (((D ⋙ (IsContainedOver B).ι) ⋙ Over.forget S).obj i) := haff
-  have hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj ((toBigFppfOver B hS).mapCone c).pt) :=
-    Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
+  have : ∀ i : Λᵒᵖ, AlgebraicGeometry.IsAffine (((D ⋙ (IsContainedOver B).ι) ⋙ Over.forget S).obj i) := haff
+  have hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((toBigFppfOver B hS).mapCone c).pt) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hc)
   obtain ⟨hcol⟩ := hF Λᵒᵖ (D ⋙ toBigFppfOver B hS) ((toBigFppfOver B hS).mapCone c) hlim
     haff hpt
   exact ⟨hcol⟩
@@ -410,7 +415,7 @@ and `G` be functors on the big fppf site of `S` satisfying the sheaf condition f
 coverings by objects of the site and limit preserving in the sense of Stacks 049J. Every
 transformation between their restrictions to the locally Noetherian objects is the restriction of
 exactly one transformation `F ⟶ G`. -/
-theorem existsUnique_hom_whiskerLeft_eq_of_isCoveringSheafOnSubcategory [IsLocallyNoetherian S]
+theorem existsUnique_hom_whiskerLeft_eq_of_isCoveringSheafOnSubcategory [AlgebraicGeometry.IsLocallyNoetherian S]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1))}
     (hFs : IsCoveringSheafOnSubcategory.{max w (u + 1), u, u} .zariski
       (IsContainedOver B (S := S)) ((toBigFppfOver B hS).op ⋙ F))
@@ -457,11 +462,11 @@ private theorem preservesLimitsOfShape_walkingCospan_toScheme :
 
 section Diagonal
 
-open Presheaf
+open Presheaf _root_.Stacks.CategoryTheory.Presheaf
 
-variable [IsLocallyNoetherian S] {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1))}
+variable [AlgebraicGeometry.IsLocallyNoetherian S] {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1))}
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- A representable presheaf on the big fppf site of `S` is a sheaf for the Zariski coverings by
 objects of the site. -/
 theorem isCoveringSheafOnSubcategory_uliftYoneda (T : BigFppfOver B S hS) :
@@ -470,7 +475,7 @@ theorem isCoveringSheafOnSubcategory_uliftYoneda (T : BigFppfOver B S hS) :
   isCoveringSheafOnSubcategory_of_isSheaf B hS
     ((BigFppfOver.topology B S hS).uliftYoneda.{max w (u + 1)}.obj T).property
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 include hS in
 /-- The equalizer of two sections of a Zariski sheaf on the big fppf site of `S` is a Zariski
 sheaf. -/
@@ -481,7 +486,7 @@ theorem isCoveringSheafOnSubcategory_sectionEqualizer
     IsCoveringSheafOnSubcategory.{max w (u + 1), u, u} .zariski (IsContainedOver B (S := S))
       ((toBigFppfOver B hS).op ⋙ (sectionEqualizer.{max w (u + 1)} F' a b).toFunctor) := by
   intro ι X Y f hcov
-  refine Presieve.isSheafFor_of_isEqualizer
+  refine CategoryTheory.Presieve.isSheafFor_of_isEqualizer
     (Functor.whiskerLeft (toBigFppfOver B hS).op (sectionEqualizer F' a b).ι)
     (Functor.whiskerLeft (toBigFppfOver B hS).op (uliftYonedaEquiv.symm a))
     (Functor.whiskerLeft (toBigFppfOver B hS).op (uliftYonedaEquiv.symm b))
@@ -492,7 +497,7 @@ theorem isCoveringSheafOnSubcategory_sectionEqualizer
   ext Z ⟨q, hq⟩
   exact hq
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- The equalizer of two sections of a limit preserving functor over a limit preserving
 representable object is limit preserving. -/
 theorem limitPreserving_sectionEqualizer
@@ -509,9 +514,9 @@ theorem limitPreserving_sectionEqualizer
         ⟨⟨q, (mem_sectionEqualizer a b q).2 (by simpa using hq)⟩, rfl⟩)
     hT hFl
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- Limit preservation of a functor follows from that of its lift to a larger universe. -/
-theorem limitPreserving_of_comp_uliftFunctor {C : Type*} [Category C] {toScheme : C ⥤ Scheme.{u}}
+theorem limitPreserving_of_comp_uliftFunctor {C : Type*} [Category C] {toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}}
     {P : Cᵒᵖ ⥤ Type u} (h : LimitPreserving.{u, max u w, u, u} toScheme (P ⋙ uliftFunctor.{w})) :
     LimitPreserving.{u, u, u, u} toScheme P := by
   intro I _ _ D c hc haff hpt
@@ -547,14 +552,14 @@ theorem representsEqualizer_of_locallyNoetherian
       ((toBigFppfOver B hS).op ⋙ F'))
     (hFl : LimitPreserving.{u, max w (u + 1), u, u, u + 1, u} (BigFppfOver.toScheme B S hS) F')
     {V X : LocallyNoetherianOver B S hS} (snd : X ⟶ V)
-    (hV : LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj
+    (hV : AlgebraicGeometry.LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj
       ((LocallyNoetherianOver.toBigFppfOver B S hS).obj V)).hom)
     (a b : F'.obj (op ((LocallyNoetherianOver.toBigFppfOver B S hS).obj V)))
     (h : RepresentsEqualizer.{max w (u + 1)}
       ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F') snd a b) :
     RepresentsEqualizer.{max w (u + 1)} F'
         ((LocallyNoetherianOver.toBigFppfOver B S hS).map snd) a b ∧
-      LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
   let ι := LocallyNoetherianOver.toBigFppfOver B S hS
   have hι : ι.FullyFaithful := ObjectProperty.fullyFaithfulι _
   let E := sectionEqualizer.{max w (u + 1)} F' a b
@@ -625,7 +630,7 @@ theorem representsEqualizer_of_locallyNoetherian
   have : IsIso c := ⟨d, h₁, h₂⟩
   exact ⟨representsEqualizer_of_isIso _ a b c hc, hXlfp⟩
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- **The diagonal of `G` is representable over the affine test objects of finite presentation
 over `S`**, criterion (3) of Stacks 0GE5 for the diagonal of a functor `G` on the locally
 Noetherian site of `S`: for every locally Noetherian object `V` which is affine and locally of
@@ -634,14 +639,14 @@ morphism `X ⟶ V` of the locally Noetherian site. -/
 def DiagRepresentableOnAffineLfp
     (G : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1))) : Prop :=
   ∀ V : LocallyNoetherianOver B S hS,
-    IsAffine ((bigFppfOverToOver B hS).obj
+    AlgebraicGeometry.IsAffine ((bigFppfOverToOver B hS).obj
       ((LocallyNoetherianOver.toBigFppfOver B S hS).obj V)).left →
-    LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj
+    AlgebraicGeometry.LocallyOfFinitePresentation ((bigFppfOverToOver B hS).obj
       ((LocallyNoetherianOver.toBigFppfOver B S hS).obj V)).hom →
     ∀ a b : G.obj (op V), ∃ (X : LocallyNoetherianOver B S hS) (snd : X ⟶ V),
       RepresentsEqualizer.{max w (u + 1)} G snd a b
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- A representable diagonal is representable over the affine test objects of finite
 presentation. -/
 theorem diagRepresentableOnAffineLfp_of_relativelyRepresentable
@@ -666,7 +671,7 @@ theorem exists_representsEqualizer_of_isAffineOverAffineOpen_of_affineLfp
     (W : BigFppfOver B S hS) (hW : IsAffineOverAffineOpen ((bigFppfOverToOver B hS).obj W))
     (a b : F'.obj (op W)) :
     ∃ (X : BigFppfOver B S hS) (snd : X ⟶ W), RepresentsEqualizer.{max w (u + 1)} F' snd a b ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := by
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := by
   let P := IsContainedLocallyNoetherianOver B (S := S)
   obtain ⟨Λ, _, _, _, D, c, hc, ci, haff⟩ :=
     exists_lfpPresentation (hasFinitePresentationAffines_isContainedLocallyNoetherianOver B hS) _ hW
@@ -691,7 +696,7 @@ theorem exists_representsEqualizer_of_isAffineOverAffineOpen_of_affineLfp
       exact (by rw [hK.map_preimage]; exact (Iso.hom_inv_id_assoc ci (c.π.app l)).symm :
         c.π.app l = ci.hom ≫ (bigFppfOverToOver B hS).map
           (hK.preimage (Y := D'.obj l) (ci.inv ≫ c.π.app l)))))
-  have : IsConnected Λᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Λᵒᵖ := IsCofiltered.isConnected _
   have hc' : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c') :=
     isLimitOfPreserves (Over.forget S) hKc
   obtain ⟨hcol⟩ := hFl Λᵒᵖ D' c' hc' haff hW.1
@@ -709,25 +714,25 @@ theorem exists_representsEqualizer_of_isAffineOverAffineOpen_of_affineLfp
   obtain ⟨X₀, snd₀, hrep⟩ := hdiag (G.obj (D.obj l)) (haff l) (D.obj l).property.2 a' b'
   obtain ⟨h₁, hX₀⟩ := representsEqualizer_of_locallyNoetherian B hS hFs hFl snd₀
     (D.obj l).property.2 a' b' hrep
-  refine ⟨pullback (ι.map snd₀) (c'.π.app l), pullback.snd _ _, ?_, ?_⟩
+  refine ⟨Limits.pullback (ι.map snd₀) (c'.π.app l), pullback.snd _ _, ?_, ?_⟩
   · have := representsEqualizer_pullback h₁ (c'.π.app l)
     rwa [ha, hb] at this
   · let A := BigFppfOver.toScheme B S hS
     have := preservesLimitsOfShape_walkingCospan_toScheme B hS
     have hpb := (IsPullback.of_hasPullback (ι.map snd₀) (c'.π.app l)).map A
-    have hV : LocallyOfFinitePresentation (B.inclusion.map (G.obj (D.obj l)).obj.hom) :=
+    have hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (G.obj (D.obj l)).obj.hom) :=
       (D.obj l).property.2
     have hw : A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).obj.hom =
         B.inclusion.map X₀.obj.hom := by
       rw [← Over.w snd₀.hom]
       exact (B.inclusion.map_comp _ _).symm
-    have hft : LocallyOfFiniteType (A.map (ι.map snd₀)) := by
-      have : LocallyOfFiniteType
+    have hft : AlgebraicGeometry.LocallyOfFiniteType (A.map (ι.map snd₀)) := by
+      have : AlgebraicGeometry.LocallyOfFiniteType
           (A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).obj.hom) := by
         rw [hw]
         infer_instance
       exact LocallyOfFiniteType.of_comp this
-    exact MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hpb hft
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) hpb hft
 
 /-- **Step (3) ⇒ (1) of Stacks 0GE5 for the diagonal, at an affine test object over an affine
 open of `S`**, for a functor whose restriction to the locally Noetherian site has representable
@@ -742,17 +747,17 @@ theorem exists_representsEqualizer_of_isAffineOverAffineOpen
     (W : BigFppfOver B S hS) (hW : IsAffineOverAffineOpen ((bigFppfOverToOver B hS).obj W))
     (a b : F'.obj (op W)) :
     ∃ (X : BigFppfOver B S hS) (snd : X ⟶ W), RepresentsEqualizer.{max w (u + 1)} F' snd a b ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) :=
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) :=
   exists_representsEqualizer_of_isAffineOverAffineOpen_of_affineLfp B hS hFs hFl
     (diagRepresentableOnAffineLfp_of_relativelyRepresentable B hS hdiag) W hW a b
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- **The affine opens lying over affine opens of `S` cover every object of the site**, and a
 Zariski sheaf is separated for this covering. -/
 theorem exists_isAffineOverAffineOpen_bigFppfOver_cover (Z : BigFppfOver B S hS) :
     ∃ (ι : Type u) (W : ι → BigFppfOver B S hS) (j : ∀ i, W i ⟶ Z),
       (∀ i, IsAffineOverAffineOpen ((bigFppfOverToOver B hS).obj (W i))) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
       (∀ z : (BigFppfOver.toScheme B S hS).obj Z, ∃ i,
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (j i))) ∧
       ∀ {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v},
@@ -771,16 +776,16 @@ theorem exists_isAffineOverAffineOpen_bigFppfOver_cover (Z : BigFppfOver B S hS)
     exact ⟨⟨V, hV⟩, ⟨⟨z, hzV⟩, rfl⟩⟩
   refine ⟨ι, fun i => (toBigFppfOver B hS).obj (Yc i), fun i => (toBigFppfOver B hS).map (fc i),
     fun i => i.property, fun i => ?_, hsurj, fun {G} hG x y hxy => ?_⟩
-  · change IsOpenImmersion i.val.ι
+  · change AlgebraicGeometry.IsOpenImmersion i.val.ι
     infer_instance
   · have hcov : Presieve.ofArrows (fun i => (Yc i).obj)
         (fun i => (IsContainedOver B (S := S)).ι.map (fc i)) ∈
         coveringPrecoverage S .zariski Zc.obj := by
       rw [ofArrows_mem_coveringPrecoverage_iff]
-      exact ⟨hsurj, fun i => (inferInstance : IsOpenImmersion i.val.ι)⟩
+      exact ⟨hsurj, fun i => (inferInstance : AlgebraicGeometry.IsOpenImmersion i.val.ι)⟩
     exact (hG Zc Yc fc hcov).isSeparatedFor.ext fun _ _ ⟨i⟩ => hxy i
 
-omit [IsLocallyNoetherian S] in
+omit [AlgebraicGeometry.IsLocallyNoetherian S] in
 /-- **A morphism of the site representing an equalizer is a monomorphism of schemes.** -/
 theorem mono_toScheme_map_of_representsEqualizer {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     {X T : BigFppfOver B S hS} {snd : X ⟶ T} {a b : P.obj (op T)}
@@ -849,16 +854,16 @@ locally of finite type. -/
 theorem exists_representsEqualizer_lft_of_affineLfp (T : BigFppfOver B S hS)
     (a b : F'.obj (op T)) :
     ∃ (X : BigFppfOver B S hS) (snd : X ⟶ T), RepresentsEqualizer.{max w (u + 1)} F' snd a b ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := by
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map snd) := by
   let J := BigFppfOver.topology B S hS
   let A := BigFppfOver.toScheme B S hS
   have := preservesLimitsOfShape_walkingCospan_toScheme B hS
   let E := sectionEqualizerYoneda.{max w (u + 1)} F' a b
-  have : MorphismProperty.RespectsIso (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).RespectsIso :=
+  have : (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).RespectsIso :=
     MorphismProperty.RespectsIso.inf _ _
-  have : ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+  have : ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
       (BigFppfOver.toScheme B S hS)).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   let R : Sieve T :=
     Sieve.generate fun Y _ => IsAffineOverAffineOpen ((bigFppfOverToOver B hS).obj Y)
@@ -887,21 +892,21 @@ theorem exists_representsEqualizer_lft_of_affineLfp (T : BigFppfOver B S hS)
       have hout := isPullback_sectionEqualizerYoneda (φ ≫ g ≫ q₀) hrepφ'
       have hbot := IsPullback.of_hasPullback E.ι (yoneda.map (g ≫ q₀) ≫ 𝟙 _)
       have hg' : g' = yoneda.map φ := (Functor.map_preimage yoneda g').symm
-      let top : yoneda.obj (pullback snd₀ π) ⟶ E.toFunctor :=
+      let top : yoneda.obj (Limits.pullback snd₀ π) ⟶ E.toFunctor :=
         E.lift (yoneda.map (pullback.snd snd₀ π ≫ φ ≫ g ≫ q₀))
           (range_le_sectionEqualizerYoneda _ hrepφ')
       have hcond : top ≫ E.ι = (yoneda.map (pullback.snd snd₀ π) ≫ g') ≫
           (yoneda.map (g ≫ q₀) ≫ 𝟙 _) := by
         rw [hout.w, hg', Category.comp_id, ← Functor.map_comp, ← Functor.map_comp,
           ← Functor.map_comp, Category.assoc]
-      refine ⟨pullback snd₀ π, pullback.lift top (yoneda.map (pullback.snd snd₀ π) ≫ g') hcond,
+      refine ⟨Limits.pullback snd₀ π, pullback.lift top (yoneda.map (pullback.snd snd₀ π) ≫ g') hcond,
         pullback.snd snd₀ π, ?_, ?_, ?_⟩
       · refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) hbot
         rw [pullback.lift_fst, hg', Category.comp_id, ← Functor.map_comp]
         exact hout
       · exact mono_toScheme_map_of_representsEqualizer B hS hrepφ'
       · have hpb := (IsPullback.of_hasPullback snd₀ π).map A
-        exact MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) hpb hlft₀)
+        exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) hpb hlft₀)
   obtain ⟨X, snd, fst, hpb⟩ := hdesc.rep (𝟙 (yoneda.obj T))
   have h := hpb.paste_horiz (IsPullback.of_hasPullback E.ι (𝟙 (yoneda.obj T)))
   rw [Category.comp_id] at h
@@ -931,3 +936,4 @@ theorem relativelyRepresentable_diag_of_restriction :
 end Diagonal
 
 end AlgebraicGeometry.ExtendingFunctors
+end Stacks

@@ -17,13 +17,15 @@ read as complexes of `A`-modules in [Stacks, Tag 0CX8] and [Stacks, Tag 0CX9].
   `A ⟶ Γ(U, 𝒪_U)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -36,10 +38,11 @@ def chartBaseRingHom (U : SmallEtale D.B D.S D.containsLimitBase D.X.left.obj) :
       chartRing D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property U :=
   ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).map
       (yoneda.preimage (U.obj.hom ≫ D.X.hom.hom))).appTop.hom.comp
-    (Scheme.ΓSpecIso (limit D.system)).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (limit D.system)).inv.hom
 
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

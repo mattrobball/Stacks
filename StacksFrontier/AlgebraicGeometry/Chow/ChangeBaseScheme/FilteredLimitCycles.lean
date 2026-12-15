@@ -169,7 +169,7 @@ private theorem baseChangeCyclePullback_eq_zero_of_isPullback (B : FlatBaseChang
 with the projections to the new base. -/
 private theorem exists_iso_pullback_pullback_fst {X Y Z S T : Scheme.{u}} {f : X ⟶ S}
     {g : T ⟶ S} {p : Y ⟶ X} {q : Y ⟶ T} (sq : IsPullback p q f g) (ι : Z ⟶ X) :
-    ∃ e : (pullback ι p : Scheme.{u}) ≅ (pullback ι (pullback.fst f g) : Scheme.{u}),
+    ∃ e : (Limits.pullback ι p : Scheme.{u}) ≅ (Limits.pullback ι (pullback.fst f g) : Scheme.{u}),
       e.hom ≫ pullback.snd ι (pullback.fst f g) = pullback.snd ι p ≫ sq.isoPullback.hom :=
   ⟨asIso (pullback.map ι p ι (pullback.fst f g) (𝟙 Z) sq.isoPullback.hom (𝟙 X)
     ((Category.comp_id ι).trans (Category.id_comp ι).symm)
@@ -319,12 +319,12 @@ The integral closed subscheme descends to a stage `i₀` by
 the base change to `X'` by Stacks 0FVI part (1), and base changing twice along
 `X' ⟶ X_i ⟶ X_{i₀}` is base changing once along `X' ⟶ X_{i₀}`. -/
 theorem exists_stage_cycleAssociatedToClosedSubscheme (k : ℤ)
-    (x : (pullback s.X.hom s.limitBaseChange.g : Scheme.{u}))
+    (x : (Limits.pullback s.X.hom s.limitBaseChange.g : Scheme.{u}))
     (hx : schemeDeltaDimension s.limitBaseChange.baseChange
       ((integralComponentAt x).subschemeι ≫ pullback.snd s.X.hom s.limitBaseChange.g) =
         (k : EInt)) :
     ∃ i₀ : I, ∀ (i : I), (i ⟶ i₀) →
-      ∃ (W : Scheme.{u}) (ι : W ⟶ (pullback s.X.hom (s.stageToBase i) : Scheme.{u}))
+      ∃ (W : Scheme.{u}) (ι : W ⟶ (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u}))
         (_ : IsClosedImmersion ι),
         schemeDeltaDimension (s.stageSituation i)
             (ι ≫ pullback.snd s.X.hom (s.stageToBase i)) ≤ (k : EInt) ∧
@@ -334,7 +334,7 @@ theorem exists_stage_cycleAssociatedToClosedSubscheme (k : ℤ)
               (pullback.snd s.X.hom s.limitBaseChange.g) (integralComponentAt x).subschemeι k := by
   let _ : IsClosedImmersion (Over.mk (integralComponentAt x).subschemeι).hom :=
     inferInstanceAs (IsClosedImmersion (integralComponentAt x).subschemeι)
-  let _ : IsIntegral (Over.mk (integralComponentAt x).subschemeι).left :=
+  let _ : AlgebraicGeometry.IsIntegral (Over.mk (integralComponentAt x).subschemeι).left :=
     isIntegral_integralComponentAt x
   obtain ⟨i₀, Zᵢ, hclosed, hintegral, hdim, ⟨e⟩⟩ :=
     s.exists_integral_closedSubscheme_model (Over.mk (integralComponentAt x).subschemeι) k hx
@@ -346,7 +346,7 @@ theorem exists_stage_cycleAssociatedToClosedSubscheme (k : ℤ)
     simpa using schemeDeltaDimension_baseChangeOfIsPullback_le (s.transitionBaseChange f)
       (pullback.snd s.X.hom (s.stageToBase i₀)) (s.isPullback_stageTransition f) Zᵢ.hom
       (le_of_eq hdim)
-  refine ⟨pullback Zᵢ.hom (s.stageTransition f), pullback.snd Zᵢ.hom (s.stageTransition f),
+  refine ⟨Limits.pullback Zᵢ.hom (s.stageTransition f), pullback.snd Zᵢ.hom (s.stageTransition f),
     inferInstance, hbound, ?_⟩
   rw [s.stageCyclePullback_def i k,
     baseChangeCyclePullbackOfIsPullback_cycleAssociatedToClosedSubscheme
@@ -359,7 +359,7 @@ theorem exists_stage_cycleAssociatedToClosedSubscheme (k : ℤ)
   exact (cycleAssociatedToClosedSubscheme_eq_of_iso s.limitBaseChange.baseChange
     (pullback.snd s.X.hom s.limitBaseChange.g) (integralComponentAt x).subschemeι
     (pullback.snd Zᵢ.hom (s.stageProjection i₀))
-    ((Over.forget (pullback s.X.hom s.limitBaseChange.g)).mapIso e) e.hom.w k).symm
+    ((Over.forget (Limits.pullback s.X.hom s.limitBaseChange.g)).mapIso e) e.hom.w k).symm
 
 /-! ### Surjectivity -/
 
@@ -458,13 +458,13 @@ theorem exists_transitionCyclePullback_eq_zero (j : I) (k : ℤ)
     baseChangeCyclePullback_eq_zero_of_isPullback (s.stageToLimitBaseChange j) rfl
       (pullback.snd s.X.hom (s.stageToBase j)) (s.isPullback_stageProjection j) k z hz
   have hsupp : ∀ x ∈ Function.support
-      (z.val : (pullback s.X.hom (s.stageToBase j) : Scheme.{u}) → ℤ),
+      (z.val : (Limits.pullback s.X.hom (s.stageToBase j) : Scheme.{u}) → ℤ),
       (s.stageSchemeObjectIso j).inv.base x ∉ Set.range (s.stageSchemeCone.π.app j).base := by
     rintro x hx ⟨y, hy⟩
     refine Function.mem_support.mp hx ?_
     have h2 : (s.stageSchemeObjectIso j).inv.base ((s.stageProjection j).base y) =
         (s.stageSchemeObjectIso j).inv.base x := by
-      have h3 := congrArg (fun m : (pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) ⟶
+      have h3 := congrArg (fun m : (Limits.pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) ⟶
           s.stageSchemeDiagram.obj j ↦ m.base y)
         (s.stageProjection_comp_stageSchemeObjectIso_inv j)
       simpa only [Scheme.Hom.comp_apply] using h3.trans hy
@@ -476,10 +476,10 @@ theorem exists_transitionCyclePullback_eq_zero (j : I) (k : ℤ)
       ⟨(s.isPullback_stageProjection j).isoPullback.hom.base y, ?_⟩
     rw [← h1]
     simpa only [Scheme.Hom.comp_apply] using congrArg
-      (fun m : (pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) ⟶
-        (pullback s.X.hom (s.stageToBase j) : Scheme.{u}) ↦ m.base y)
+      (fun m : (Limits.pullback s.X.hom s.limitBaseChange.g : Scheme.{u}) ⟶
+        (Limits.pullback s.X.hom (s.stageToBase j) : Scheme.{u}) ↦ m.base y)
       (s.isPullback_stageProjection j).isoPullback_hom_fst
-  obtain ⟨i, g, hg⟩ := exists_forall_notMem_range_map_of_finite s.stageSchemeDiagram
+  obtain ⟨i, g, hg⟩ := AlgebraicGeometry.exists_forall_notMem_range_map_of_finite s.stageSchemeDiagram
     s.stageSchemeCone s.isLimit_stageSchemeCone j
     ((finite_support_of_compactSpace (s.stageSituation j)
       (pullback.snd s.X.hom (s.stageToBase j)) k z).image
@@ -498,7 +498,7 @@ theorem exists_transitionCyclePullback_eq_zero (j : I) (k : ℤ)
         ((s.stageSchemeDiagram.map g).base ((s.stageSchemeObjectIso i).inv.base y)) =
         (s.stageTransition g).base y := by
       have h5 := congrArg (fun m : s.stageSchemeDiagram.obj i ⟶
-          (pullback s.X.hom (s.stageToBase j) : Scheme.{u}) ↦
+          (Limits.pullback s.X.hom (s.stageToBase j) : Scheme.{u}) ↦
           m.base ((s.stageSchemeObjectIso i).inv.base y))
         (s.stageSchemeDiagram_map_comp_stageSchemeObjectIso_hom g)
       simpa only [Scheme.Hom.comp_apply, Scheme.inv_hom_apply] using h5

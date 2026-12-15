@@ -32,6 +32,7 @@ rank `c`. Then for every `n`,
 * [Stacks Project, Tag 09CC](https://stacks.math.columbia.edu/tag/09CC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -39,6 +40,7 @@ open TensorProduct
 universe u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -49,29 +51,29 @@ Let `𝔪 ⊆ B` be a maximal ideal with `A → B/𝔪` surjective, and let `f�
 theorem span_tmul_D_eq_top_of_surjective (m : Ideal B) [m.IsMaximal] {c : ℕ} (f : Fin c → B)
     (hfm : ∀ j, f j ∈ m) (hgen : ∀ x ∈ m, ∃ h ∉ m, h * x ∈ Ideal.span (Set.range f))
     (hsurj : Function.Surjective (algebraMap A (B ⧸ m))) :
-    Submodule.span (B ⧸ m) (Set.range fun j => (1 : B ⧸ m) ⊗ₜ[B] D A B (f j)) = ⊤ := by
+    Submodule.span (B ⧸ m) (Set.range fun j => (1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (f j)) = ⊤ := by
   let : Field (B ⧸ m) := Ideal.Quotient.field m
-  set Sp := Submodule.span (B ⧸ m) (Set.range fun j => (1 : B ⧸ m) ⊗ₜ[B] D A B (f j)) with hSp
-  have hΩ : Subsingleton Ω[(B ⧸ m)⁄A] := subsingleton_of_surjective A (B ⧸ m) hsurj
-  have hex := exact_kerCotangentToTensor_mapBaseChange A B (B ⧸ m) Ideal.Quotient.mk_surjective
+  set Sp := Submodule.span (B ⧸ m) (Set.range fun j => (1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (f j)) with hSp
+  have hΩ : Subsingleton Ω[(B ⧸ m)⁄A] := KaehlerDifferential.subsingleton_of_surjective A (B ⧸ m) hsurj
+  have hex := KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange A B (B ⧸ m) Ideal.Quotient.mk_surjective
   have hkill : ∀ b ∈ m, ∀ ω : Ω[B⁄A], b • ((1 : B ⧸ m) ⊗ₜ[B] ω) = 0 := by
     intro b hb ω
     rw [TensorProduct.smul_tmul', Algebra.smul_def, mul_one, Ideal.Quotient.algebraMap_eq,
       Ideal.Quotient.eq_zero_iff_mem.2 hb, TensorProduct.zero_tmul]
-  have hleib : ∀ (a x : B), x ∈ m → (1 : B ⧸ m) ⊗ₜ[B] D A B (a * x) =
-      a • ((1 : B ⧸ m) ⊗ₜ[B] D A B x) := fun a x hx => by
+  have hleib : ∀ (a x : B), x ∈ m → (1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (a * x) =
+      a • ((1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B x) := fun a x hx => by
     rw [Derivation.leibniz, TensorProduct.tmul_add, TensorProduct.tmul_smul,
       TensorProduct.tmul_smul, hkill _ hx, add_zero]
   have key : ∀ ω : Ω[B⁄A], (1 : B ⧸ m) ⊗ₜ[B] ω ∈ Sp := by
     intro ω
     obtain ⟨y, hy⟩ := (hex ((1 : B ⧸ m) ⊗ₜ[B] ω)).1 (Subsingleton.elim _ _)
     obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective _ y
-    rw [kerCotangentToTensor_toCotangent] at hy
+    rw [KaehlerDifferential.kerCotangentToTensor_toCotangent] at hy
     have hxm : (x : B) ∈ m := Ideal.Quotient.eq_zero_iff_mem.1 x.property
     obtain ⟨h, hhm, hhx⟩ := hgen x hxm
     obtain ⟨b, hb⟩ := (Submodule.mem_span_range_iff_exists_fun B).1 hhx
     have hh : algebraMap B (B ⧸ m) h ≠ 0 := fun h0 => hhm (Ideal.Quotient.eq_zero_iff_mem.1 h0)
-    have hmem : algebraMap B (B ⧸ m) h • ((1 : B ⧸ m) ⊗ₜ[B] D A B (x : B)) ∈ Sp := by
+    have hmem : algebraMap B (B ⧸ m) h • ((1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (x : B)) ∈ Sp := by
       rw [algebraMap_smul, ← hleib _ _ hxm, ← hb, map_sum, TensorProduct.tmul_sum]
       refine Submodule.sum_mem _ fun j _ => ?_
       rw [smul_eq_mul, hleib _ _ (hfm j), ← algebraMap_smul (B ⧸ m)]
@@ -99,21 +101,21 @@ theorem prod_pow_smul_ιMulti_D_notMem [IsNoetherianRing B] (m : Ideal B) [m.IsM
     (hgen : ∀ x ∈ m, ∃ h ∉ m, h * x ∈ Ideal.span (Set.range f))
     (hsurj : Function.Surjective (algebraMap A (B ⧸ m))) (e : Module.Basis (Fin c) B Ω[B⁄A])
     (n : ℕ) :
-    (∏ j, f j) ^ n • exteriorPower.ιMulti B c (fun j => D A B (f j)) ∉
+    (∏ j, f j) ^ n • exteriorPower.ιMulti B c (fun j => KaehlerDifferential.D A B (f j)) ∉
       (Ideal.span (Set.range fun j => f j ^ (n + 1)) • ⊤ :
         Submodule B (⋀[B]^c Ω[B⁄A])) := by
   classical
   intro hmem
   let : Field (B ⧸ m) := Ideal.Quotient.field m
-  set δ := e.det fun j => D A B (f j) with hδdef
+  set δ := e.det fun j => KaehlerDifferential.D A B (f j) with hδdef
   have hδ : δ ∉ m := by
     set eC := Algebra.TensorProduct.basis (B ⧸ m) e
     have hspan := span_tmul_D_eq_top_of_surjective m f hfm hgen hsurj
-    have hli : LinearIndependent (B ⧸ m) fun j => (1 : B ⧸ m) ⊗ₜ[B] D A B (f j) :=
+    have hli : LinearIndependent (B ⧸ m) fun j => (1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (f j) :=
       linearIndependent_of_top_le_span_of_card_eq_finrank hspan.ge
         (by rw [Module.finrank_eq_card_basis eC])
     have hu := (Module.Basis.is_basis_iff_det eC).1 ⟨hli, hspan⟩
-    have hdet : eC.det (fun j => (1 : B ⧸ m) ⊗ₜ[B] D A B (f j)) = Ideal.Quotient.mk m δ := by
+    have hdet : eC.det (fun j => (1 : B ⧸ m) ⊗ₜ[B] KaehlerDifferential.D A B (f j)) = Ideal.Quotient.mk m δ := by
       rw [hδdef, Module.Basis.det_apply, Module.Basis.det_apply, ← Ideal.Quotient.algebraMap_eq,
         RingHom.map_det]
       congr 1
@@ -158,7 +160,7 @@ theorem prod_pow_smul_ιMulti_D_notMem [IsNoetherianRing B] (m : Ideal B) [m.IsM
     refine (Ideal.span_mono ?_) h2
     rintro _ ⟨j, rfl⟩
     exact (List.mem_ofFn' _ _).2 ⟨j, rfl⟩
-  have h3 := hreg.toIsWeaklyRegular.mem_ofList_smul_top_of_prod_pow_smul_mem hmaxL' n hx
+  have h3 := (RingTheory.Sequence.IsWeaklyRegular.mem_ofList_smul_top_of_prod_pow_smul_mem hmaxL' n hreg.toIsWeaklyRegular hx)
   rw [Ideal.smul_eq_mul, Ideal.mul_top] at h3
   have h4 : Ideal.ofList (List.ofFn fL) ≤ IsLocalRing.maximalIdeal L := Ideal.span_le.2 hmaxL'
   exact (IsLocalRing.maximalIdeal.isMaximal L).ne_top
@@ -167,3 +169,4 @@ theorem prod_pow_smul_ιMulti_D_notMem [IsNoetherianRing B] (m : Ideal B) [m.IsM
 end KaehlerDifferential
 
 end
+end Stacks

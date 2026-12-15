@@ -41,7 +41,7 @@ variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [Orde
 object of `A ×_S T`. -/
 def unitBaseChangeToUnit :
     (smallEtaleBaseChange (pullback.snd φ π)).obj (Scheme.Etale.mk (𝟙 c.pt)) ⟶
-      Scheme.Etale.mk (𝟙 (pullback φ π)) :=
+      Scheme.Etale.mk (𝟙 (Limits.pullback φ π)) :=
   MorphismProperty.Over.homMk (pullback.snd _ (pullback.snd φ π)) (Category.comp_id _) trivial
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] [OrderBot I] in
@@ -117,7 +117,7 @@ bijective. -/
 theorem bijective_unitBaseChangeToUnit_map (F : Sheaf A.smallEtaleTopology (Type (u + 1))) :
     Function.Bijective (((smallEtaleInverseImage.{u, 0} (pullback.fst φ π)).obj F).obj.map
       (unitBaseChangeToUnit W c (π := π) φ).op) := by
-  let inv : Scheme.Etale.mk (𝟙 (pullback φ π)) ⟶
+  let inv : Scheme.Etale.mk (𝟙 (Limits.pullback φ π)) ⟶
       (smallEtaleBaseChange (pullback.snd φ π)).obj (Scheme.Etale.mk (𝟙 c.pt)) :=
     MorphismProperty.Over.homMk (pullback.lift (pullback.snd φ π) (𝟙 _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)) (pullback.lift_snd _ _ _) trivial

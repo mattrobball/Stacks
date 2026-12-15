@@ -107,7 +107,7 @@ variable (F G H : _root_.PresheafOfModules.{t} (Oforget O)) (U : C)
 /-- A slice-level morphism out of a restricted tensor product, retyped at `h : W ⟶ U` as a
 linear map on the honest tensor product of the plain sections over `W`. -/
 noncomputable def restrTensorHom
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H) {W : C} (h : W ⟶ U) :
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H) {W : C} (h : W ⟶ U) :
     TensorProduct (O.obj (op W)) (F.obj (op W)) (G.obj (op W)) →ₗ[O.obj (op W)]
       H.obj (op W) :=
   (a.app (op (Over.mk h))).hom
@@ -116,12 +116,12 @@ noncomputable def restrTensorHom
 `h : W ⟶ U`. -/
 noncomputable def restrTmul (U : C) {W : C} (h : W ⟶ U)
     (x : F.obj (op W)) (y : G.obj (op W)) :
-    ((restrFun O U).obj (F.tensorObj G)).obj (op (Over.mk h)) :=
+    ((restrFun O U).obj ((tensorObj F G))).obj (op (Over.mk h)) :=
   x ⊗ₜ[O.obj (op W)] y
 
 /-- Naturality of a slice-level morphism, on pure tensors of plain sections. -/
 theorem restrTensorHom_nat
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H) {W W' : C} (h : W ⟶ U)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H) {W W' : C} (h : W ⟶ U)
     (k : W' ⟶ W) (x : F.obj (op W)) (y : G.obj (op W)) :
     restrTensorHom O F G H U a (k ≫ h)
         (F.restrictₛₗ k.op x ⊗ₜ G.restrictₛₗ k.op y) =
@@ -134,7 +134,7 @@ theorem restrTensorHom_nat
 /-- The curried map at the second slice depth: over `q : T ⟶ S`, send `y` to the value of
 `a` on the restriction of `x` tensored with `y`. -/
 noncomputable def curryValueMap
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (x : F.obj (op S)) {T : C} (q : T ⟶ S) :
     G.obj (op T) →ₗ[O.obj (op T)] H.obj (op T) :=
   (restrTensorHom O F G H U a (q ≫ p)).comp
@@ -142,14 +142,14 @@ noncomputable def curryValueMap
 
 /-- Unfolding `curryValueMap`: it evaluates `a` on the restriction of `x` tensored with `y`. -/
 theorem curryValueMap_apply
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (x : F.obj (op S)) {T : C} (q : T ⟶ S) (y : G.obj (op T)) :
     curryValueMap O F G H U a p x q y =
       restrTensorHom O F G H U a (q ≫ p) (F.restrictₛₗ q.op x ⊗ₜ y) := rfl
 
 /-- `curryValueMap` is additive in the section of `F`. -/
 theorem curryValueMap_add_left
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (x x' : F.obj (op S)) {T : C} (q : T ⟶ S) (y : G.obj (op T)) :
     curryValueMap O F G H U a p (x + x') q y =
       curryValueMap O F G H U a p x q y + curryValueMap O F G H U a p x' q y := by
@@ -158,7 +158,7 @@ theorem curryValueMap_add_left
 
 /-- `curryValueMap` is semilinear in the section of `F`. -/
 theorem curryValueMap_smul_left
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (r : O.obj (op S)) (x : F.obj (op S)) {T : C} (q : T ⟶ S)
     (y : G.obj (op T)) :
     curryValueMap O F G H U a p (r • x) q y =
@@ -168,18 +168,18 @@ theorem curryValueMap_smul_left
 
 /-- `curryValueMap` is compatible with restriction in the second slice. -/
 theorem curryValueMap_restrict
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (x : F.obj (op S)) {T T' : C} (q : T ⟶ S) (k : T' ⟶ T)
     (y : G.obj (op T)) :
     curryValueMap O F G H U a p x (k ≫ q) (G.restrictₛₗ k.op y) =
       H.restrictₛₗ k.op (curryValueMap O F G H U a p x q y) := by
   rw [curryValueMap_apply, curryValueMap_apply, Category.assoc, op_comp,
-    _root_.PresheafOfModules.restrictₛₗ_comp_apply]
+    restrictₛₗ_comp_apply]
   exact restrTensorHom_nat O F G H U a (q ≫ p) k (F.restrictₛₗ q.op x) y
 
 /-- Currying of `a` at a section `x` of `F` over `p : S ⟶ U`: a morphism `G|_S ⟶ H|_S`. -/
 noncomputable def currySectionValue
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H)
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H)
     {S : C} (p : S ⟶ U) (x : F.obj (op S)) :
     (restrFun O S).obj G ⟶ (restrFun O S).obj H :=
   _root_.PresheafOfModules.Hom.mk
@@ -191,7 +191,7 @@ noncomputable def currySectionValue
 
 /-- Currying on sections over `p : S ⟶ U`, as an `O(S)`-linear map into the internal Hom. -/
 noncomputable def currySectionMap
-    (a : (restrFun O U).obj (F.tensorObj G) ⟶ (restrFun O U).obj H) {S : C} (p : S ⟶ U) :
+    (a : (restrFun O U).obj ((tensorObj F G)) ⟶ (restrFun O U).obj H) {S : C} (p : S ⟶ U) :
     F.obj (op S) →ₗ[O.obj (op S)] (internalHom O G H).obj (op S) where
   toFun x := currySectionValue O F G H U a p x
   map_add' x x' := _root_.PresheafOfModules.hom_ext fun Y ↦ ModuleCat.hom_ext <|
@@ -264,14 +264,14 @@ noncomputable def evalAtIdLinear
 
 /-- A global morphism out of a tensor product, retyped as a linear map on an honest tensor
 product of plain sections. -/
-noncomputable def globalTensorHom (b : F.tensorObj G ⟶ H) (W : C) :
+noncomputable def globalTensorHom (b : (tensorObj F G) ⟶ H) (W : C) :
     TensorProduct (O.obj (op W)) (F.obj (op W)) (G.obj (op W)) →ₗ[O.obj (op W)]
       H.obj (op W) :=
   (b.app (op W)).hom
 
 /-- A pure tensor of plain sections, as a section of `F ⊗ G`. -/
 noncomputable def globalTmul (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) :
-    (F.tensorObj G).obj X :=
+    ((tensorObj F G)).obj X :=
   x ⊗ₜ[O.obj X] y
 
 /-- A linear map of plain sections, as a morphism of the sections themselves. -/
@@ -287,18 +287,18 @@ noncomputable def ofGlobalHom
 /-- A linear map on an honest tensor product, as a morphism out of `F ⊗ G`. -/
 noncomputable def ofGlobalTensorHom (X : Cᵒᵖ)
     (b : TensorProduct (O.obj X) (F.obj X) (G.obj X) →ₗ[O.obj X] H.obj X) :
-    (F.tensorObj G).obj X ⟶ H.obj X :=
-  letI : Module ((Oforget O).obj X) ((F.tensorObj G).obj X) :=
-    ((F.tensorObj G).obj X).isModule
+    ((tensorObj F G)).obj X ⟶ H.obj X :=
+  letI : Module ((Oforget O).obj X) (((tensorObj F G)).obj X) :=
+    (((tensorObj F G)).obj X).isModule
   letI : Module ((Oforget O).obj X) (H.obj X) := (H.obj X).isModule
-  letI : AddCommGroup ((F.tensorObj G).obj X) :=
-    ((F.tensorObj G).obj X).isAddCommGroup
+  letI : AddCommGroup (((tensorObj F G)).obj X) :=
+    (((tensorObj F G)).obj X).isAddCommGroup
   letI : AddCommGroup (H.obj X) := (H.obj X).isAddCommGroup
   ConcreteCategory.ofHom (C := ModuleCat ((Oforget O).obj X)) b
 
 /-- Two morphisms out of `F ⊗ G` agree as soon as they agree on pure tensors. -/
 theorem globalTensor_hom_ext {X : Cᵒᵖ} {Z : ModuleCat ((Oforget O).obj X)}
-    {φ ψ : (F.tensorObj G).obj X ⟶ Z}
+    {φ ψ : ((tensorObj F G)).obj X ⟶ Z}
     (h : ∀ (x : F.obj X) (y : G.obj X),
       φ.hom (globalTmul O F G X x y) = ψ.hom (globalTmul O F G X x y)) : φ = ψ := by
   refine ModuleCat.hom_ext (LinearMap.ext fun t ↦ ?_)
@@ -309,18 +309,18 @@ theorem globalTensor_hom_ext {X : Cᵒᵖ} {Z : ModuleCat ((Oforget O).obj X)}
       exact (map_add φ.hom t t').trans (hsum.trans (map_add ψ.hom t t').symm)
 
 /-- Restricting a global morphism to a slice does not change its values on pure tensors. -/
-theorem restrTensorHom_restrFun_map (b : F.tensorObj G ⟶ H) (U : C) {W : C} (h : W ⟶ U)
+theorem restrTensorHom_restrFun_map (b : (tensorObj F G) ⟶ H) (U : C) {W : C} (h : W ⟶ U)
     (x : F.obj (op W)) (y : G.obj (op W)) :
     restrTensorHom O F G H U ((restrFun O U).map b) h (x ⊗ₜ y) =
       globalTensorHom O F G H b W (x ⊗ₜ y) := rfl
 
 /-- Global currying, as an `O(U)`-linear map on sections. -/
-noncomputable def curryGlobalMap (b : F.tensorObj G ⟶ H) (U : C) :
+noncomputable def curryGlobalMap (b : (tensorObj F G) ⟶ H) (U : C) :
     F.obj (op U) →ₗ[O.obj (op U)] (internalHom O G H).obj (op U) :=
   currySectionMap O F G H U ((restrFun O U).map b) (𝟙 U)
 
 /-- Unfolding `curryGlobalMap`: it evaluates `b` on the restriction of `x` tensored with `y`. -/
-theorem curryGlobalMap_apply (b : F.tensorObj G ⟶ H) (U : C) (x : F.obj (op U))
+theorem curryGlobalMap_apply (b : (tensorObj F G) ⟶ H) (U : C) (x : F.obj (op U))
     {T : C} (q : T ⟶ U) (y : G.obj (op T)) :
     sectionOfRestr O H U q
         (((curryGlobalMap O F G H b U x).app (op (Over.mk q))).hom
@@ -337,7 +337,7 @@ theorem internalHom_restrictₛₗ
     (internalHom O G H).restrictₛₗ k.op α = homRestr O G H k α := rfl
 
 /-- Global currying commutes with restriction of the base. -/
-theorem curryGlobalMap_restrict (b : F.tensorObj G ⟶ H) {S S' : C} (k : S' ⟶ S)
+theorem curryGlobalMap_restrict (b : (tensorObj F G) ⟶ H) {S S' : C} (k : S' ⟶ S)
     (x : F.obj (op S)) :
     curryGlobalMap O F G H b S' (F.restrictₛₗ k.op x) =
       homRestr O G H k (curryGlobalMap O F G H b S x) := by
@@ -349,10 +349,10 @@ theorem curryGlobalMap_restrict (b : F.tensorObj G ⟶ H) {S S' : C} (k : S' ⟶
   rw [homRestr_app_apply O G H k (curryGlobalMap O F G H b S x) W y]
   refine (curryGlobalMap_apply O F G H b S' (F.restrictₛₗ k.op x) W.unop.hom y).trans
     (Eq.trans ?_ (curryGlobalMap_apply O F G H b S x (W.unop.hom ≫ k) y).symm)
-  rw [op_comp, _root_.PresheafOfModules.restrictₛₗ_comp_apply]
+  rw [op_comp, restrictₛₗ_comp_apply]
 
 /-- Global currying: a morphism `F ⊗ G ⟶ H` becomes a morphism `F ⟶ Hom_O(G, H)`. -/
-noncomputable def curryGlobal (b : F.tensorObj G ⟶ H) : F ⟶ internalHom O G H :=
+noncomputable def curryGlobal (b : (tensorObj F G) ⟶ H) : F ⟶ internalHom O G H :=
   _root_.PresheafOfModules.Hom.mk
     (fun X ↦ ofGlobalHom O F (internalHom O G H) X (curryGlobalMap O F G H b X.unop))
     (fun f ↦ ModuleCat.hom_ext <| LinearMap.ext fun x ↦
@@ -415,14 +415,14 @@ theorem uncurryGlobalTensorMap_restrict
   exact hr.trans hα
 
 /-- Global uncurrying, inverse to `curryGlobal`. -/
-noncomputable def uncurryGlobal (a : F ⟶ internalHom O G H) : F.tensorObj G ⟶ H :=
+noncomputable def uncurryGlobal (a : F ⟶ internalHom O G H) : (tensorObj F G) ⟶ H :=
   _root_.PresheafOfModules.Hom.mk
     (fun X ↦ ofGlobalTensorHom O F G H X (uncurryGlobalTensorMap O F G H a X.unop))
     (fun f ↦ globalTensor_hom_ext O F G fun x y ↦
       uncurryGlobalTensorMap_restrict O F G H a f.unop x y)
 
 /-- Global uncurrying undoes global currying. -/
-theorem uncurryGlobal_curryGlobal (b : F.tensorObj G ⟶ H) :
+theorem uncurryGlobal_curryGlobal (b : (tensorObj F G) ⟶ H) :
     uncurryGlobal O F G H (curryGlobal O F G H b) = b := by
   apply _root_.PresheafOfModules.hom_ext
   intro X
@@ -434,7 +434,7 @@ theorem uncurryGlobal_curryGlobal (b : F.tensorObj G ⟶ H) :
   change sectionOfRestr O H X.unop (𝟙 X.unop)
       (((curryGlobalMap O F G H b X.unop x).app (op (Over.mk (𝟙 X.unop)))).hom
         (restrSection O G X.unop (𝟙 X.unop) y)) = _
-  rw [curryGlobalMap_apply, op_id, _root_.PresheafOfModules.restrictₛₗ_id_apply]
+  rw [curryGlobalMap_apply, op_id, restrictₛₗ_id_apply]
 
 /-- Currying an uncurried morphism recovers its values on sections. -/
 theorem curryGlobalMap_uncurryGlobal
@@ -464,7 +464,7 @@ theorem curryGlobal_uncurryGlobal
 
 /-- The tensor--internal-Hom correspondence on morphisms. -/
 noncomputable def presheafTensorHomEquivAux :
-    (F.tensorObj G ⟶ H) ≃ (F ⟶ internalHom O G H) where
+    ((tensorObj F G) ⟶ H) ≃ (F ⟶ internalHom O G H) where
   toFun := curryGlobal O F G H
   invFun := uncurryGlobal O F G H
   left_inv := uncurryGlobal_curryGlobal O F G H
@@ -480,7 +480,7 @@ theorem uncurryGlobalTensorMap_comp_left
       uncurryGlobalTensorMap O F G H a W (f.app (op W) x ⊗ₜ y) := rfl
 
 /-- Postcomposing a global morphism applies the postcomposed map to its values. -/
-theorem globalTensorHom_comp_right (b : F.tensorObj G ⟶ H)
+theorem globalTensorHom_comp_right (b : (tensorObj F G) ⟶ H)
     {H' : _root_.PresheafOfModules.{max u v w} (Oforget O)} (h : H ⟶ H') (W : C)
     (x : F.obj (op W)) (y : G.obj (op W)) :
     globalTensorHom O F G H' (b ≫ h) W (x ⊗ₜ y) =
@@ -506,7 +506,7 @@ naturality in both remaining variables. -/
 @[stacks 03EO "presheaf_tensor_hom_adjunction, with the universe of the sections of the \
 structure presheaf independent of the universes of the site"]
 noncomputable def presheafTensorHomAdjunction :
-    (_root_.PresheafOfModules.tensorBifunctor O).flip.obj G ⊣
+    (tensorBifunctor O).flip.obj G ⊣
       internalHomSecondFunctor.{v, u, w, w} O G :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun F' H' ↦ presheafTensorHomEquivAux O F' G H'
@@ -546,14 +546,14 @@ end Adjunction
 /-- The canonical tensor--internal-Hom equivalence on morphisms supplied by
 `presheafTensorHomAdjunction`. -/
 noncomputable def presheafTensorHomEquiv :
-    (F.tensorObj G ⟶ H) ≃ (F ⟶ internalHom O G H) :=
+    ((tensorObj F G) ⟶ H) ≃ (F ⟶ internalHom O G H) :=
   (presheafTensorHomAdjunction O G).homEquiv F H
 
 /-- **Stacks 03EO.** The hom-equivalence of `presheafTensorHomAdjunction` is the canonical
 currying map: on sections it sends `b` to the map taking `x` and `y` to `b (x ⊗ y)`. -/
 @[stacks 03EO "presheaf_tensor_hom_adjunction, with the universe of the sections of the \
 structure presheaf independent of the universes of the site"]
-theorem presheafTensorHomEquiv_apply (b : F.tensorObj G ⟶ H) (U : C) (x : F.obj (op U))
+theorem presheafTensorHomEquiv_apply (b : (tensorObj F G) ⟶ H) (U : C) (x : F.obj (op U))
     {T : C} (q : T ⟶ U) (y : G.obj (op T)) :
     sectionOfRestr O H U q
         (((((presheafTensorHomEquiv O F G H b).app (op U)).hom x).app

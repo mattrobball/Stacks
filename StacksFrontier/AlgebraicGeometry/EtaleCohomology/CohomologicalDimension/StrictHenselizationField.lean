@@ -40,9 +40,10 @@ ind-étale on global sections.
 * [Stacks Project, Tag 0F0X](https://stacks.math.columbia.edu/tag/0F0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
@@ -79,6 +80,7 @@ private theorem MvPolynomial.map_mem_closure_range_X_union_range_C {ι R S : Typ
     exact Subring.mul_mem _ hp (Subring.subset_closure (Or.inl ⟨i, rfl⟩))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -88,8 +90,8 @@ sections.** Let `s` be a geometric point of `Y` and `V` an affine open of `Y` co
 `Γ(V) ⟶ Γ(Spec 𝒪^{sh}_{Y,s})` is a filtered colimit of étale ring maps: up to the identification
 `V ≅ Spec Γ(Y, V)`, `l` is the spectrum of the germ map `Γ(Y, V) ⟶ 𝒪_{Y,y}`, a localization at a
 prime, followed by the ind-étale map `𝒪_{Y,y} ⟶ 𝒪^{sh}_{Y,s}`. -/
-public theorem exists_lift_ind_etale_appTop_strictHenselizationToBase {Y : Scheme.{u}}
-    (hS : B.Contains Y) (s : GeometricPoint Y) (V : Y.Opens) (hV : IsAffineOpen V)
+public theorem exists_lift_ind_etale_appTop_strictHenselizationToBase {Y : AlgebraicGeometry.Scheme.{u}}
+    (hS : B.Contains Y) (s : GeometricPoint Y) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hy : s.hom (closedPoint s.residueField) ∈ V) :
     ∃ l : strictHenselization B Y hS s ⟶ V.toScheme,
       l ≫ V.ι = strictHenselizationToBase B Y hS s ∧
@@ -97,8 +99,8 @@ public theorem exists_lift_ind_etale_appTop_strictHenselizationToBase {Y : Schem
   set y := s.hom (closedPoint s.residueField)
   let φ := CommRingCat.ofHom (structureSheafStalkFromLocalRing B Y hS s)
   let P := MorphismProperty.ind.{u} CommRingCat.etale.{u}
-  refine ⟨Spec.map φ ≫ V.fromSpecStalkOfMem y hy, ?_, ?_⟩
-  · rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι]
+  refine ⟨AlgebraicGeometry.Spec.map φ ≫ V.fromSpecStalkOfMem y hy, ?_, ?_⟩
+  · rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
     rfl
   -- the germ map `Γ(Y, V) ⟶ 𝒪_{Y,y}` is a localization at a prime
   have hgerm : P (Y.presheaf.germ V y hy) := by
@@ -111,20 +113,20 @@ public theorem exists_lift_ind_etale_appTop_strictHenselizationToBase {Y : Schem
   have hsh : P φ := by
     exact CommAlgCat.ind_etale_iff_ind_algebraMap.mp
       (StacksDraft.indEtale_iff.mp (indEtale_etaleLocalRing B Y hS s))
-  have hnat : (Spec.map (Y.presheaf.germ V y hy ≫ φ)).appTop =
-      (Scheme.ΓSpecIso _).hom ≫ (Y.presheaf.germ V y hy ≫ φ) ≫ (Scheme.ΓSpecIso _).inv := by
-    rw [← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
+  have hnat : (AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hy ≫ φ)).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ (Y.presheaf.germ V y hy ≫ φ) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  have h₁ : P (Spec.map (Y.presheaf.germ V y hy ≫ φ)).appTop := by
+  have h₁ : P (AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hy ≫ φ)).appTop := by
     rw [hnat]
     refine (MorphismProperty.cancel_left_of_respectsIso P _ _).mpr ?_
     refine (MorphismProperty.cancel_right_of_respectsIso P _ _).mpr ?_
     exact CommRingCat.ind_etale_comp _ _ hgerm hsh
   -- `l` followed by the isomorphism `V ≅ Spec Γ(Y, V)` is the spectrum of `germ ≫ φ`
-  have hcomp : (Spec.map φ ≫ V.fromSpecStalkOfMem y hy) ≫ V.toSpecΓ =
-      Spec.map (Y.presheaf.germ V y hy ≫ φ) := by
-    rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_toSpecΓ, ← Spec.map_comp]
-  rw [← hcomp, Scheme.Hom.comp_appTop] at h₁
+  have hcomp : (AlgebraicGeometry.Spec.map φ ≫ V.fromSpecStalkOfMem y hy) ≫ V.toSpecΓ =
+      AlgebraicGeometry.Spec.map (Y.presheaf.germ V y hy ≫ φ) := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ, ← AlgebraicGeometry.Spec.map_comp]
+  rw [← hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h₁
   have : IsIso V.toSpecΓ := by
     rw [← hV.isoSpec_hom]
     infer_instance
@@ -134,17 +136,17 @@ public theorem exists_lift_ind_etale_appTop_strictHenselizationToBase {Y : Schem
 /-- **Global sections of the strict henselization, read in the étale local ring.** For a geometric
 point `s` of `Y` with image `y`, the ring map `Γ(Y) ⟶ Γ(Spec 𝒪^{sh}_{Y,s}) ≅ 𝒪^{sh}_{Y,s}` is the
 germ at `y` followed by the canonical map `𝒪_{Y,y} ⟶ 𝒪^{sh}_{Y,s}`. -/
-public theorem strictHenselizationToBase_appTop_ΓSpecIso_hom {Y : Scheme.{u}} (hS : B.Contains Y)
+public theorem strictHenselizationToBase_appTop_ΓSpecIso_hom {Y : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains Y)
     (s : GeometricPoint Y) :
-    (strictHenselizationToBase B Y hS s).appTop ≫ (Scheme.ΓSpecIso _).hom =
+    (strictHenselizationToBase B Y hS s).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom =
       Y.presheaf.germ ⊤ (s.hom (closedPoint s.residueField)) trivial ≫
         CommRingCat.ofHom (structureSheafStalkFromLocalRing B Y hS s) := by
-  rw [strictHenselizationToBase, Scheme.Hom.comp_appTop, Category.assoc,
-    Scheme.ΓSpecIso_naturality, Scheme.fromSpecStalk_appTop]
+  rw [strictHenselizationToBase, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality, AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, Category.comp_id,
     Category.assoc]
   congr 1
-  exact Iso.inv_hom_id_assoc (Scheme.ΓSpecIso _) _
+  exact Iso.inv_hom_id_assoc (AlgebraicGeometry.Scheme.ΓSpecIso _) _
 
 /-- If the residues of `z : ι → O` in a local `K`-algebra `O` are the images of algebraically
 independent elements of a field, then `X_i ↦ z_i` extends to `K(X_i : i ∈ ι) →+* O`. -/
@@ -188,7 +190,7 @@ maps to `O` over `K`, has transcendence degree at least `#ι` over `K`, and ever
 maps to a root of a polynomial with coefficients in the subring generated by the `z_i` and `K`,
 and leading coefficient in the image of `L ∖ 0`. -/
 private theorem exists_sepClosed_field_of_fractionRing_mvPolynomial {ι K O : Type u} [Field K]
-    [CommRing O] [_root_.StrictlyHenselianLocalRing O] [Algebra K O] (z : ι → O)
+    [CommRing O] [StrictlyHenselianLocalRing O] [Algebra K O] (z : ι → O)
     (ψE : FractionRing (MvPolynomial ι K) →+* O)
     (hψE : ∀ a : MvPolynomial ι K, ψE (algebraMap _ _ a) = MvPolynomial.aeval z a) :
     ∃ (L : Type u) (_ : Field L) (_ : IsSepClosed L) (_ : Algebra K L) (ψ : L →+* O),
@@ -227,7 +229,7 @@ private theorem exists_sepClosed_field_of_fractionRing_mvPolynomial {ι K O : Ty
   have hinjA : Function.Injective (algebraMap A L) :=
     (algebraMap E L).injective.comp (IsFractionRing.injective A E)
   obtain ⟨r, hc, hr⟩ :=
-    hℓ.exists_map_comp_leadingCoeff_eq_eval_eq_zero (e.toRingHom : L →+* O) hinjA
+    (Stacks.IsAlgebraic.exists_map_comp_leadingCoeff_eq_eval_eq_zero (hℓ := hℓ) (e.toRingHom : L →+* O) hinjA)
   let ψA : A →+* O := (e.toRingHom : L →+* O).comp (algebraMap A L)
   refine ⟨r.map ψA, fun n => ?_, hc, hr⟩
   -- the coefficients come from `K[X_1, …, X_b]`
@@ -253,16 +255,16 @@ a nonzero polynomial in the `t_i` has nonzero residue, hence is a unit, so
 `K(X_1, …, X_b)` maps to `𝒪^{sh}_{Y,s}` over it, the latter being strictly henselian. Take
 `T₀ = {t_1, …, t_b}`; an element of `L` is algebraic over `K(X_1, …, X_b)`, hence a root of a
 polynomial over `K[X_1, …, X_b]` with leading coefficient a nonzero power. -/
-public theorem exists_sepClosed_field_strictHenselization {K : Type u} [Field K] {Y : Scheme.{u}}
-    (hS : B.Contains Y) (s : GeometricPoint Y) (gY : Y ⟶ Spec (.of K)) [LocallyOfFiniteType gY] :
+public theorem exists_sepClosed_field_strictHenselization {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (hS : B.Contains Y) (s : GeometricPoint Y) (gY : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType gY] :
     letI : Algebra K (Y.residueField (s.hom (closedPoint s.residueField))) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
         Y.Γevaluation (s.hom (closedPoint s.residueField))).hom.toAlgebra
     ∃ (L : Type u) (_ : Field L) (_ : IsSepClosed L) (_ : Algebra K L)
       (ψ : L →+* ↥(etaleLocalRing B Y hS s)) (T₀ : Set ↥(etaleLocalRing B Y hS s)),
       T₀.Finite ∧
-      ψ.comp (algebraMap K L) = ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
-        (strictHenselizationToBase B Y hS s).appTop ≫ (Scheme.ΓSpecIso _).hom).hom ∧
+      ψ.comp (algebraMap K L) = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
+        (strictHenselizationToBase B Y hS s).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom ∧
       Algebra.trdeg K (Y.residueField (s.hom (closedPoint s.residueField))) ≤
         Algebra.trdeg K L ∧
       ∀ ℓ : L, ∃ p : (↥(etaleLocalRing B Y hS s))[X],
@@ -272,10 +274,10 @@ public theorem exists_sepClosed_field_strictHenselization {K : Type u} [Field K]
   set y := s.hom (closedPoint s.residueField)
   let O := ↥(etaleLocalRing B Y hS s)
   let φ := structureSheafStalkFromLocalRing B Y hS s
-  let σ : K →+* O := ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
-    (strictHenselizationToBase B Y hS s).appTop ≫ (Scheme.ΓSpecIso _).hom).hom
+  let σ : K →+* O := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
+    (strictHenselizationToBase B Y hS s).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom
   let : Algebra K (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   let : Algebra K O := σ.toAlgebra
   let : Algebra K (ResidueField O) := ((residue O).comp (algebraMap K O)).toAlgebra
   have : FinTrdeg K (Y.residueField y) := residueField_finTrdeg K gY y
@@ -287,9 +289,9 @@ public theorem exists_sepClosed_field_strictHenselization {K : Type u} [Field K]
     { toRingHom := ResidueField.map φ
       commutes' := fun k => by
         change ResidueField.map φ (residue _ (Y.presheaf.germ ⊤ y trivial
-            (gY.appTop ((Scheme.ΓSpecIso (.of K)).inv k)))) =
+            (gY.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv k)))) =
           residue O (((strictHenselizationToBase B Y hS s).appTop ≫
-            (Scheme.ΓSpecIso _).hom) (gY.appTop ((Scheme.ΓSpecIso (.of K)).inv k)))
+            (AlgebraicGeometry.Scheme.ΓSpecIso _).hom) (gY.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv k)))
         rw [ResidueField.map_residue, strictHenselizationToBase_appTop_ΓSpecIso_hom B hS s]
         rfl }
   -- lift the transcendence basis
@@ -308,3 +310,4 @@ public theorem exists_sepClosed_field_strictHenselization {K : Type u} [Field K]
 end AlgebraicGeometry
 
 end
+end Stacks

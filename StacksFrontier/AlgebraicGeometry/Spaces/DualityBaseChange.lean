@@ -55,20 +55,22 @@ proof cites and which Tor independence provides.
 * [Stacks Project, Tag 0E5D](https://stacks.math.columbia.edu/tag/0E5D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- A cartesian square of algebraic spaces over `S` whose upper right and
 lower left corners are Tor independent over the lower right corner. -/
 @[stacks 0E5B "the Tor-independent cartesian square"]
-structure TorIndependentBaseChangeSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure TorIndependentBaseChangeSquare (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- The upper right corner. -/
   X : AlgebraicSpaces B S hS
@@ -91,7 +93,7 @@ structure TorIndependentBaseChangeSquare (B : BigFppfSite.{u}) (S : Scheme.{u})
   /-- The upper right and lower left corners are Tor independent over the lower right one. -/
   torIndependent : TorIndependent X.property Y'.property Y.property f.hom g.hom
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (sq : TorIndependentBaseChangeSquare B S hS)
     [HasSheafify (smallEtaleRingedSite B S hS sq.X.obj sq.X.property).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS sq.X.obj sq.X.property).J.WEqualsLocallyBijective
@@ -188,3 +190,4 @@ end TorIndependentBaseChangeSquare.DualityData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

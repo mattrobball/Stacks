@@ -50,15 +50,17 @@ This is a definition, so its covering set is the single declaration below.
 * [Stacks Project, Tag 0510](https://stacks.math.columbia.edu/tag/0510)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0510**, verbatim: *"Let `𝒳` be an algebraic stack. We say `𝒳` is Noetherian if `𝒳`
 is quasi-compact, quasi-separated and locally Noetherian."*
@@ -72,8 +74,9 @@ quasi-separatedness is the absolute axiom `AlgebraicGeometry.Stack.IsQuasiSepara
 noncomputable abbrev IsNoetherianStack (𝒳 : AlgebraicStacks.{u, w} B S hS) : Prop :=
   IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property ∧
     IsQuasiSeparatedAbs.{u, w, w'} B S hS 𝒳 ∧
-      HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳
+      HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

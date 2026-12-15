@@ -59,7 +59,7 @@ universe u
 
 namespace Stacks.Duality.Lichtenbaum
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSite
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
 
 variable {X : Scheme.{u}}
 
@@ -192,12 +192,12 @@ theorem homology_derivedDualInto_section_eq_zero (G : X.Modules)
           (homOfLE (inf_le_left : W ⊓ V ≤ W)).op z = 0 → z = 0)
     (σ : Γ((@DerivedCategory.homologyFunctor X.Modules _ _
         (HasDerivedCategory.standard X.Modules) b).obj
-      (RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) L
+      (derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) L
         ((@DerivedCategory.singleFunctor X.Modules _ _
           (HasDerivedCategory.standard X.Modules) 0).obj G)), ⊤))
     (hσ : ((@DerivedCategory.homologyFunctor X.Modules _ _
         (HasDerivedCategory.standard X.Modules) b).obj
-      (RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) L
+      (derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) L
         ((@DerivedCategory.singleFunctor X.Modules _ _
           (HasDerivedCategory.standard X.Modules) 0).obj G))).presheaf.map
             (homOfLE (le_top : V ≤ ⊤)).op σ = 0) :

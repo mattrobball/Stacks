@@ -84,13 +84,15 @@ supported in dimension smaller than `Y`.
 * [Stacks Project, Tag 0BEN](https://stacks.math.columbia.edu/tag/0BEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isClosedImmersion
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent
@@ -190,21 +192,21 @@ private theorem topologicalKrullDim_eq_bot_of_isEmpty {T : Type*} [TopologicalSp
 
 /-- The support of a closed subscheme and the closed subscheme itself have the same Krull
 dimension. -/
-theorem topologicalKrullDim_support_eq {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem topologicalKrullDim_support_eq {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     topologicalKrullDim (I.support : Set X) = topologicalKrullDim I.subscheme := by
   rw [← I.range_subschemeι]
   exact (I.subschemeι.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq _).symm
 
 /-- The range of a closed immersion and its source have the same Krull dimension. -/
-theorem topologicalKrullDim_range_eq {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] : topologicalKrullDim (Set.range i.base) = topologicalKrullDim Y :=
+theorem topologicalKrullDim_range_eq {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] : topologicalKrullDim (Set.range i.base) = topologicalKrullDim Y :=
   (i.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq _).symm
 
 /-! ### Supports and multiplicities along a short exact sequence -/
 
 /-- The stalks of a short exact sequence of modules form a short exact sequence of modules over
 the stalk of the structure sheaf. -/
-private theorem exists_stalk_shortExact {X : Scheme.{u}} {S : ShortComplex X.Modules}
+private theorem exists_stalk_shortExact {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules}
     (hS : S.ShortExact) (x : X) :
     ∃ (α : S.X₁.presheaf.stalk x →ₗ[X.presheaf.stalk x] S.X₂.presheaf.stalk x)
       (β : S.X₂.presheaf.stalk x →ₗ[X.presheaf.stalk x] S.X₃.presheaf.stalk x),
@@ -213,10 +215,10 @@ private theorem exists_stalk_shortExact {X : Scheme.{u}} {S : ShortComplex X.Mod
 
 /-- The support of the middle term of a short exact sequence of modules is the union of the
 supports of the two outer terms. -/
-private theorem supp_eq_union_of_shortExact {X : Scheme.{u}} {S : ShortComplex X.Modules}
+private theorem supp_eq_union_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules}
     (hS : S.ShortExact) :
-    _root_.SheafOfModules.supp S.X₂ =
-      _root_.SheafOfModules.supp S.X₁ ∪ _root_.SheafOfModules.supp S.X₃ := by
+    SheafOfModules.supp S.X₂ =
+      SheafOfModules.supp S.X₁ ∪ SheafOfModules.supp S.X₃ := by
   ext x
   obtain ⟨α, β, hinj, hex, hsurj⟩ := exists_stalk_shortExact hS x
   refine ⟨fun h₂ ↦ ?_, fun h ↦ ?_⟩
@@ -232,15 +234,15 @@ private theorem supp_eq_union_of_shortExact {X : Scheme.{u}} {S : ShortComplex X
 
 /-- If the middle term of a short exact sequence of modules is supported inside a set, so are the
 two outer terms. -/
-private theorem supp_subset_of_shortExact {X : Scheme.{u}} {S : ShortComplex X.Modules}
-    (hS : S.ShortExact) {T : Set X} (h : _root_.SheafOfModules.supp S.X₂ ⊆ T) :
-    _root_.SheafOfModules.supp S.X₁ ⊆ T ∧ _root_.SheafOfModules.supp S.X₃ ⊆ T := by
+private theorem supp_subset_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} {S : ShortComplex X.Modules}
+    (hS : S.ShortExact) {T : Set X} (h : SheafOfModules.supp S.X₂ ⊆ T) :
+    SheafOfModules.supp S.X₁ ⊆ T ∧ SheafOfModules.supp S.X₃ ⊆ T := by
   rw [supp_eq_union_of_shortExact hS] at h
   exact Set.union_subset_iff.mp h
 
 /-- At a point where the two outer stalks have finite length, the multiplicity of the middle
 term of a short exact sequence is the sum of the multiplicities of the outer terms. -/
-private theorem sheafMultiplicity_add_of_shortExact {X : Scheme.{u}}
+private theorem sheafMultiplicity_add_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     {S : ShortComplex X.Modules} (hS : S.ShortExact) (x : X)
     (h₁ : IsFiniteLength (X.presheaf.stalk x) (S.X₁.presheaf.stalk x))
     (h₃ : IsFiniteLength (X.presheaf.stalk x) (S.X₃.presheaf.stalk x)) :
@@ -255,7 +257,7 @@ private theorem sheafMultiplicity_add_of_shortExact {X : Scheme.{u}}
 
 /-- A point outside the support of a module has multiplicity zero there, so a module with no
 support has multiplicity zero everywhere. -/
-private theorem sheafMultiplicity_eq_zero_of_isZero {X : Scheme.{u}} (G : X.Modules)
+private theorem sheafMultiplicity_eq_zero_of_isZero {X : AlgebraicGeometry.Scheme.{u}} (G : X.Modules)
     (hG : IsZero G) (x : X) : Stacks.Chow.sheafMultiplicity G x = 0 :=
   Stacks.Chow.sheafMultiplicity_eq_zero_of_notMem_supp G
     (by rw [Stacks.AlgebraicGeometry.ConfinedDevissage.supp_eq_empty_of_isZero G hG]; exact id)
@@ -305,14 +307,14 @@ private theorem mvPolynomial_add_totalDegree_lt {r : ℕ} {d : WithBot ℕ∞}
 /-- The integral closed subschemes of `X` contained in the support of a module `ℱ` and of the
 same dimension as it: the top-dimensional irreducible components of `Supp ℱ`, carrying their
 reduced induced closed-subscheme structures. -/
-abbrev TopDimIntegralSubscheme {X : Scheme.{u}} (F : X.Modules) : Type u :=
-  {Z : X.IdealSheafData // IsIntegral Z.subscheme ∧
-    (Z.support : Set X) ⊆ _root_.SheafOfModules.supp F ∧
-    topologicalKrullDim Z.subscheme = topologicalKrullDim (_root_.SheafOfModules.supp F)}
+abbrev TopDimIntegralSubscheme {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) : Type u :=
+  {Z : X.IdealSheafData // AlgebraicGeometry.IsIntegral Z.subscheme ∧
+    (Z.support : Set X) ⊆ SheafOfModules.supp F ∧
+    topologicalKrullDim Z.subscheme = topologicalKrullDim (SheafOfModules.supp F)}
 
 namespace TopDimIntegralSubscheme
 
-variable {X : Scheme.{u}} {F : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
 
 /-- The generic point of a top-dimensional integral component of `Supp ℱ`, read as a point of
 the ambient scheme. -/
@@ -330,10 +332,10 @@ private theorem isGenericPoint_genericPt (Z : TopDimIntegralSubscheme F) :
 /-- If the generic point of a top-dimensional integral component lies in the support of a
 coherent module, the whole component does. -/
 private theorem support_subset_supp_of_genericPt_mem (Z : TopDimIntegralSubscheme F)
-    (G : X.Modules) [G.IsCoherent] (h : Z.genericPt ∈ _root_.SheafOfModules.supp G) :
-    (Z.val.support : Set X) ⊆ _root_.SheafOfModules.supp G :=
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (h : Z.genericPt ∈ SheafOfModules.supp G) :
+    (Z.val.support : Set X) ⊆ SheafOfModules.supp G :=
   have := Stacks.Chow.isFiniteType_of_isCoherent G
-  ((isGenericPoint_genericPt Z).mem_closed_set_iff (_root_.SheafOfModules.isClosed_supp G)).mp h
+  ((isGenericPoint_genericPt Z).mem_closed_set_iff (SheafOfModules.isClosed_supp G)).mp h
 
 /-- A top-dimensional integral component of `Supp ℱ` is determined by its underlying closed
 set: the component is reduced, so it is the vanishing ideal of that set. -/
@@ -345,12 +347,12 @@ theorem val_injective (F : X.Modules) :
   have := W.property.1
   rw [Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme Z.val Z.val.support rfl,
     Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W.val W.val.support rfl]
-  exact congrArg Scheme.IdealSheafData.vanishingIdeal (Closeds.ext h)
+  exact congrArg AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.ext h)
 
 /-- Two top-dimensional integral components of `Supp ℱ` with the same preimage in `Supp ℱ` are
 equal. -/
 private theorem eq_of_preimage_support_eq {Z W : TopDimIntegralSubscheme F}
-    (h : (Subtype.val : _root_.SheafOfModules.supp F → X) ⁻¹' (Z.val.support : Set X) =
+    (h : (Subtype.val : SheafOfModules.supp F → X) ⁻¹' (Z.val.support : Set X) =
       Subtype.val ⁻¹' (W.val.support : Set X)) : Z = W := by
   refine val_injective F ?_
   ext x
@@ -361,41 +363,41 @@ end TopDimIntegralSubscheme
 
 /-- The Euler characteristic of the twist of the structure sheaf of a top-dimensional integral
 component `Z` of `Supp ℱ` by the restrictions to `Z` of the invertible modules `𝓛_i`. -/
-def componentTwistEulerCharacteristic (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
+def componentTwistEulerCharacteristic (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (Z : TopDimIntegralSubscheme F) (n : Fin r → ℤ) : ℤ :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian Z.val.subscheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.val.subscheme :=
     isLocallyNoetherian_of_isClosedImmersion Z.val.subschemeι
   have : ∀ i, SheafOfModules.IsInvertible Z.val.subscheme.presheaf
       Z.val.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
     fun i ↦ SheafOfModules.isInvertible_pullback Z.val.subschemeι (L i)
   eulerCharacteristic k (Z.val.subschemeι ≫ f)
     (twistedSheaf (Stacks.Ample.unitModule Z.val.subscheme)
-      (fun i ↦ (Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) n)
+      (fun i ↦ (AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) n)
 
 /-! ### The polynomial of [Stacks, Tag 0BEM] as a function of the module -/
 
 section EulerPolynomial
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ}
   (L : Fin r → X.Modules) [∀ i,
       SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- The polynomial of [Stacks, Tag 0BEM] attached to a coherent module: its value at an integer
 vector `n` is the Euler characteristic of the `n`-th twist of that module. -/
 @[ega "III 2.5.3" "(i), special case", sga "6 X 2.3.1"]
-private def eulerPolynomial (G : X.Modules) [G.IsCoherent] : MvPolynomial (Fin r) ℚ :=
+private def eulerPolynomial (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] : MvPolynomial (Fin r) ℚ :=
   (exists_eulerPolynomial_twistedSheaf_of_isProper k f L G inferInstance).choose
 
 /-- The defining properties of `AlgebraicGeometry.eulerPolynomial`: its total degree is at most
 the dimension of the support, and its values are the Euler characteristics of the twists. -/
-private theorem eulerPolynomial_spec (G : X.Modules) [G.IsCoherent] :
+private theorem eulerPolynomial_spec (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] :
     (eulerPolynomial k f L G = 0 ∨
         ((eulerPolynomial k f L G).totalDegree : WithBot ℕ∞) ≤
-          topologicalKrullDim (_root_.SheafOfModules.supp G)) ∧
+          topologicalKrullDim (SheafOfModules.supp G)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j ↦ (n j : ℚ)) (eulerPolynomial k f L G) =
         (eulerCharacteristic k f (twistedSheaf G L n) : ℚ) :=
   (exists_eulerPolynomial_twistedSheaf_of_isProper k f L G inferInstance).choose_spec
@@ -403,7 +405,7 @@ private theorem eulerPolynomial_spec (G : X.Modules) [G.IsCoherent] :
 /-- The value of the polynomial of [Stacks, Tag 0BEM] at an integer vector is the Euler
 characteristic of the corresponding twist. -/
 @[ega "III 2.5.3" "(i), special case", ega "III 7.9.11" "special case"]
-private theorem eulerPolynomial_eval (G : X.Modules) [G.IsCoherent] (n : Fin r → ℤ) :
+private theorem eulerPolynomial_eval (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (n : Fin r → ℤ) :
     MvPolynomial.eval (fun j ↦ (n j : ℚ)) (eulerPolynomial k f L G) =
       (eulerCharacteristic k f (twistedSheaf G L n) : ℚ) :=
   (eulerPolynomial_spec k f L G).2 n
@@ -411,7 +413,7 @@ private theorem eulerPolynomial_eval (G : X.Modules) [G.IsCoherent] (n : Fin r �
 /-- The polynomial of [Stacks, Tag 0BEM] is the only polynomial taking the Euler
 characteristics of the twists as its values at integer vectors. -/
 @[ega "III 2.5.3" "(i), special case"]
-private theorem eq_eulerPolynomial (G : X.Modules) [G.IsCoherent] (P : MvPolynomial (Fin r) ℚ)
+private theorem eq_eulerPolynomial (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (P : MvPolynomial (Fin r) ℚ)
     (h : ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j ↦ (n j : ℚ)) P =
       (eulerCharacteristic k f (twistedSheaf G L n) : ℚ)) :
     P = eulerPolynomial k f L G :=
@@ -419,8 +421,8 @@ private theorem eq_eulerPolynomial (G : X.Modules) [G.IsCoherent] (P : MvPolynom
 
 /-- The total degree of the polynomial of [Stacks, Tag 0BEM] is below any bound that strictly
 exceeds the dimension of the support. -/
-private theorem eulerPolynomial_totalDegree_lt (G : X.Modules) [G.IsCoherent] {d : WithBot ℕ∞}
-    (hd : topologicalKrullDim (_root_.SheafOfModules.supp G) < d) :
+private theorem eulerPolynomial_totalDegree_lt (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] {d : WithBot ℕ∞}
+    (hd : topologicalKrullDim (SheafOfModules.supp G) < d) :
     eulerPolynomial k f L G = 0 ∨
       ((eulerPolynomial k f L G).totalDegree : WithBot ℕ∞) < d :=
   (eulerPolynomial_spec k f L G).1.imp id fun h ↦ lt_of_le_of_lt h hd
@@ -428,7 +430,7 @@ private theorem eulerPolynomial_totalDegree_lt (G : X.Modules) [G.IsCoherent] {d
 /-- The polynomial of [Stacks, Tag 0BEM] is additive along a short exact sequence of coherent
 modules. -/
 private theorem eulerPolynomial_add_of_shortExact {S : ShortComplex X.Modules}
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent] :
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)] :
     eulerPolynomial k f L S.X₂ = eulerPolynomial k f L S.X₁ + eulerPolynomial k f L S.X₃ := by
   refine (eq_eulerPolynomial k f L S.X₂ _ fun n ↦ ?_).symm
   have h := eulerCharacteristic_twistedSheaf_add_of_shortExact k f L
@@ -438,7 +440,7 @@ private theorem eulerPolynomial_add_of_shortExact {S : ShortComplex X.Modules}
   exact_mod_cast congrArg (fun m : ℤ ↦ (m : ℚ)) h.symm
 
 /-- Isomorphic coherent modules have the same polynomial of [Stacks, Tag 0BEM]. -/
-private theorem eulerPolynomial_eq_of_iso {G H : X.Modules} [G.IsCoherent] [H.IsCoherent]
+private theorem eulerPolynomial_eq_of_iso {G H : X.Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)]
     (e : G ≅ H) : eulerPolynomial k f L G = eulerPolynomial k f L H := by
   refine eq_eulerPolynomial k f L H _ fun n ↦ ?_
   rw [eulerPolynomial_eval]
@@ -447,7 +449,7 @@ private theorem eulerPolynomial_eq_of_iso {G H : X.Modules} [G.IsCoherent] [H.Is
 
 /-- The polynomial of [Stacks, Tag 0BEM] of a zero module vanishes: the support is empty, so no
 nonzero polynomial can satisfy the degree bound. -/
-private theorem eulerPolynomial_eq_zero_of_isZero (G : X.Modules) [G.IsCoherent]
+private theorem eulerPolynomial_eq_zero_of_isZero (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hG : IsZero G) : eulerPolynomial k f L G = 0 := by
   rcases (eulerPolynomial_spec k f L G).1 with h | h
   · exact h
@@ -462,10 +464,10 @@ end EulerPolynomial
 /-- An integral closed subscheme of a scheme locally of finite type over a field has finite
 Krull dimension. -/
 theorem topologicalKrullDim_lt_top_of_isIntegral (k : Type u) [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (i : Y ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Y] : topologicalKrullDim Y < ⊤ := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y] : topologicalKrullDim Y < ⊤ := by
   have : JacobsonSpace (Stacks.Chow.fieldChowSituation k).S :=
-    inferInstanceAs (JacobsonSpace (Spec (.of k)))
+    inferInstanceAs (JacobsonSpace (AlgebraicGeometry.Spec (.of k)))
   rw [Stacks.Chow.topologicalKrullDim_eq_relativeDimension_toNat
     (Stacks.Chow.fieldChowSituation k) (fun s _ ↦ rfl) f i (genericPoint Y)
     (genericPoint_spec Y)]
@@ -474,7 +476,7 @@ theorem topologicalKrullDim_lt_top_of_isIntegral (k : Type u) [Field k]
 /-- The preimage in a subset `S` of the support of a top-dimensional integral component is an
 irreducible component of `S`, provided `S` has no larger dimension than the component. -/
 private theorem preimage_support_mem_irreducibleComponents (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] {F : X.Modules}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
     (Z : TopDimIntegralSubscheme F) {S : Set X} (hZS : (Z.val.support : Set X) ⊆ S)
     (hS : topologicalKrullDim S ≤ topologicalKrullDim Z.val.subscheme) :
     (Subtype.val : S → X) ⁻¹' (Z.val.support : Set X) ∈ irreducibleComponents S := by
@@ -494,29 +496,29 @@ private theorem preimage_support_mem_irreducibleComponents (k : Type u) [Field k
 /-- The preimage in `Supp ℱ` of a top-dimensional integral component is an irreducible
 component of `Supp ℱ`: it is irreducible and closed of the full dimension. -/
 theorem mem_irreducibleComponents_preimage_support (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (F : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
     (Z : TopDimIntegralSubscheme F) :
-    (Subtype.val : _root_.SheafOfModules.supp F → X) ⁻¹' (Z.val.support : Set X) ∈
-      irreducibleComponents (_root_.SheafOfModules.supp F) :=
+    (Subtype.val : SheafOfModules.supp F → X) ⁻¹' (Z.val.support : Set X) ∈
+      irreducibleComponents (SheafOfModules.supp F) :=
   preimage_support_mem_irreducibleComponents k f Z Z.property.2.1 Z.property.2.2.ge
 
 /-- A coherent module on a Noetherian scheme over a field has only finitely many
 top-dimensional integral components of its support. -/
-theorem finite_topDimIntegralSubscheme (k : Type u) [Field k] {X : Scheme.{u}}
-    [NoetherianSpace X] (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (F : X.Modules) :
+theorem finite_topDimIntegralSubscheme (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [NoetherianSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) :
     Finite (TopDimIntegralSubscheme F) := by
-  have : Finite (irreducibleComponents (_root_.SheafOfModules.supp F)) :=
+  have : Finite (irreducibleComponents (SheafOfModules.supp F)) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
   exact Finite.of_injective
     (fun Z : TopDimIntegralSubscheme F ↦
       (⟨_, mem_irreducibleComponents_preimage_support k f F Z⟩ :
-        irreducibleComponents (_root_.SheafOfModules.supp F)))
+        irreducibleComponents (SheafOfModules.supp F)))
     fun Z W h ↦ TopDimIntegralSubscheme.eq_of_preimage_support_eq (congrArg Subtype.val h)
 
 /-- Two top-dimensional integral components of `Supp ℱ` sharing a point that is generic for the
 first are equal: both are irreducible components of `Supp ℱ`, hence maximal. -/
 private theorem topDimIntegralSubscheme_eq_of_genericPt_mem (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (F : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
     (Z W : TopDimIntegralSubscheme F) (h : Z.genericPt ∈ (W.val.support : Set X)) : Z = W := by
   have hZW : (Z.val.support : Set X) ⊆ (W.val.support : Set X) :=
     ((TopDimIntegralSubscheme.isGenericPoint_genericPt Z).mem_closed_set_iff
@@ -530,16 +532,16 @@ private theorem topDimIntegralSubscheme_eq_of_genericPt_mem (k : Type u) [Field 
 /-- At the generic point of a top-dimensional integral component of `Supp ℱ`, the stalk of any
 coherent module supported inside `Supp ℱ` has finite length. -/
 @[ega "IV 4.7.7" "special case"]
-private theorem isFiniteLength_stalk_genericPt (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {F : X.Modules} (Z : TopDimIntegralSubscheme F)
-    (G : X.Modules) [G.IsCoherent]
-    (hGF : _root_.SheafOfModules.supp G ⊆ _root_.SheafOfModules.supp F) :
+private theorem isFiniteLength_stalk_genericPt (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {F : X.Modules} (Z : TopDimIntegralSubscheme F)
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
+    (hGF : SheafOfModules.supp G ⊆ SheafOfModules.supp F) :
     IsFiniteLength (X.presheaf.stalk Z.genericPt) (G.presheaf.stalk Z.genericPt) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := Stacks.Chow.isFiniteType_of_isCoherent G
-  by_cases hx : Z.genericPt ∈ _root_.SheafOfModules.supp G
+  by_cases hx : Z.genericPt ∈ SheafOfModules.supp G
   · have hZG := TopDimIntegralSubscheme.support_subset_supp_of_genericPt_mem Z G hx
-    have himg : (Subtype.val : _root_.SheafOfModules.supp G → X) ''
+    have himg : (Subtype.val : SheafOfModules.supp G → X) ''
         (Subtype.val ⁻¹' (Z.val.support : Set X)) = (Z.val.support : Set X) := by
       rw [Set.image_preimage_eq_inter_range, Subtype.range_coe_subtype]
       exact Set.inter_eq_left.mpr hZG
@@ -551,15 +553,15 @@ private theorem isFiniteLength_stalk_genericPt (k : Type u) [Field k] {X : Schem
     exact TopDimIntegralSubscheme.isGenericPoint_genericPt Z
   · have : Subsingleton (G.presheaf.stalk Z.genericPt) :=
       not_nontrivial_iff_subsingleton.mp fun hn ↦
-        hx ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk G Z.genericPt).mpr hn)
+        hx ((SheafOfModules.mem_supp_iff_nontrivial_stalk G Z.genericPt).mpr hn)
     exact IsFiniteLength.of_subsingleton
 
 /-- A coherent module supported in dimension smaller than `Supp ℱ` contributes no multiplicity
 at the generic point of a top-dimensional component of `Supp ℱ`. -/
-private theorem sheafMultiplicity_genericPt_eq_zero {X : Scheme.{u}} {F : X.Modules}
-    (G : X.Modules) [G.IsCoherent] (Z : TopDimIntegralSubscheme F)
-    (hd : topologicalKrullDim (_root_.SheafOfModules.supp G) <
-      topologicalKrullDim (_root_.SheafOfModules.supp F)) :
+private theorem sheafMultiplicity_genericPt_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (Z : TopDimIntegralSubscheme F)
+    (hd : topologicalKrullDim (SheafOfModules.supp G) <
+      topologicalKrullDim (SheafOfModules.supp F)) :
     Stacks.Chow.sheafMultiplicity G Z.genericPt = 0 := by
   refine Stacks.Chow.sheafMultiplicity_eq_zero_of_notMem_supp G fun hmem ↦ ?_
   have := Stacks.Chow.isFiniteType_of_isCoherent G
@@ -586,7 +588,7 @@ private theorem range_eq_top_of_injective_of_isField {R M N : Type*} [CommRing R
     _ = e y := by rw [hb, mul_one]
 
 /-- The cokernel sequence of a monomorphism of modules on a scheme is short exact. -/
-private theorem shortExact_cokernelSequence {Y : Scheme.{u}} {A B : Y.Modules} (φ : A ⟶ B)
+private theorem shortExact_cokernelSequence {Y : AlgebraicGeometry.Scheme.{u}} {A B : Y.Modules} (φ : A ⟶ B)
     (hφ : Mono φ) : (ShortComplex.cokernelSequence φ).ShortExact :=
   have := hφ
   { exact := ShortComplex.cokernelSequence_exact φ
@@ -595,11 +597,11 @@ private theorem shortExact_cokernelSequence {Y : Scheme.{u}} {A B : Y.Modules} (
 
 /-- The direct image along a closed immersion of a cokernel sequence is short exact: the direct
 image is exact. -/
-private theorem shortExact_map_pushforward_cokernelSequence {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] {A B : Y.Modules} (φ : A ⟶ B) (hφ : Mono φ) :
-    ((ShortComplex.cokernelSequence φ).map (Scheme.Modules.pushforward i)).ShortExact :=
+private theorem shortExact_map_pushforward_cokernelSequence {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] {A B : Y.Modules} (φ : A ⟶ B) (hφ : Mono φ) :
+    ((ShortComplex.cokernelSequence φ).map (AlgebraicGeometry.Scheme.Modules.pushforward i)).ShortExact :=
   have := Stacks.SchemeCohomology.pushforward_preservesFiniteLimits i
-  (shortExact_cokernelSequence φ hφ).map_of_exact (Scheme.Modules.pushforward i)
+  (shortExact_cokernelSequence φ hφ).map_of_exact (AlgebraicGeometry.Scheme.Modules.pushforward i)
 
 /-- **The direct image along a closed immersion of a cokernel sequence is short exact.** This is
 `shortExact_map_pushforward_cokernelSequence` above, made available to other modules: the
@@ -612,10 +614,10 @@ public alias shortExact_map_pushforward_cokernelSequence_of_mono :=
 /-- On an integral scheme the quotient of the structure sheaf by a submodule whose stalk at the
 generic point is nonzero vanishes at the generic point: that stalk is a nonzero submodule of a
 field. -/
-private theorem notMem_supp_cokernel_genericPoint {Y : Scheme.{u}} [IsIntegral Y]
+private theorem notMem_supp_cokernel_genericPoint {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
     {A : Y.Modules} (φ : A ⟶ Stacks.Ample.unitModule Y) (hφ : Mono φ)
-    (hA : genericPoint Y ∈ _root_.SheafOfModules.supp A) :
-    genericPoint Y ∉ _root_.SheafOfModules.supp (cokernel φ) := by
+    (hA : genericPoint Y ∈ SheafOfModules.supp A) :
+    genericPoint Y ∉ SheafOfModules.supp (cokernel φ) := by
   have := hφ
   let S := ShortComplex.cokernelSequence φ
   have hS : S.ShortExact := shortExact_cokernelSequence φ hφ
@@ -643,16 +645,16 @@ public alias notMem_supp_cokernel_genericPoint_of_mono := notMem_supp_cokernel_g
 
 /-- On an integral scheme locally of finite type over a field, the quotient of the structure
 sheaf by a coherent submodule of full support is supported in strictly smaller dimension. -/
-private theorem topologicalKrullDim_supp_cokernel_lt (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (i : Y ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Y] [IsLocallyNoetherian Y] {A : Y.Modules} [A.IsCoherent]
+private theorem topologicalKrullDim_supp_cokernel_lt (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] {A : Y.Modules} [(Root.SheafOfModules.IsCoherent A)]
     (φ : A ⟶ Stacks.Ample.unitModule Y) (hφ : Mono φ)
-    (hA : _root_.SheafOfModules.supp A = Set.univ) :
-    topologicalKrullDim (_root_.SheafOfModules.supp (cokernel φ)) < topologicalKrullDim Y := by
-  have : IrreducibleSpace Y := irreducibleSpace_of_isIntegral Y
+    (hA : SheafOfModules.supp A = Set.univ) :
+    topologicalKrullDim (SheafOfModules.supp (cokernel φ)) < topologicalKrullDim Y := by
+  have : IrreducibleSpace Y := AlgebraicGeometry.irreducibleSpace_of_isIntegral Y
   refine topologicalKrullDim_lt_of_isClosed_ne_univ
     (Stacks.AlgebraicGeometry.DevissageNoetherian.isClosed_supp_of_isCoherent (cokernel φ)
-      (_root_.SheafOfModules.cokernel_isCoherent φ)) (fun h ↦ ?_)
+      (SheafOfModules.cokernel_isCoherent φ)) (fun h ↦ ?_)
     (topologicalKrullDim_lt_top_of_isIntegral k f i)
   exact notMem_supp_cokernel_genericPoint φ hφ (hA.symm.subset (Set.mem_univ _))
     (h.symm.subset (Set.mem_univ _))
@@ -660,59 +662,59 @@ private theorem topologicalKrullDim_supp_cokernel_lt (k : Type u) [Field k] {X Y
 /-! ### The image of a closed immersion as a component of the support -/
 
 /-- The underlying closed set of the kernel ideal of a closed immersion is its range. -/
-private theorem ker_support_eq_range {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] :
+private theorem ker_support_eq_range {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     (i.ker.support : Set X) = Set.range i.base := by
-  rw [Scheme.Hom.support_ker]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker]
   exact i.isClosedEmbedding.isClosed_range.closure_eq
 
 /-- The image of the generic point of an integral scheme under a closed immersion is a generic
 point of the range. -/
-private theorem isGenericPoint_range {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Y] : IsGenericPoint (i (genericPoint Y)) (Set.range i.base) := by
+private theorem isGenericPoint_range {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsIntegral Y] : IsGenericPoint (i (genericPoint Y)) (Set.range i.base) := by
   simpa only [Set.image_univ, i.isClosedEmbedding.isClosed_range.closure_eq] using
     (genericPoint_spec Y).image i.continuous
 
 /-- A closed immersion of an integral scheme whose range is a top-dimensional subset of
 `Supp ℱ` cuts out a top-dimensional integral component of `Supp ℱ`. -/
-private def topDimIntegralSubschemeOfClosedImmersion {X Y : Scheme.{u}} (F : X.Modules)
-    (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y]
-    (hsup : Set.range i.base ⊆ _root_.SheafOfModules.supp F)
-    (hdim : topologicalKrullDim Y = topologicalKrullDim (_root_.SheafOfModules.supp F)) :
+private def topDimIntegralSubschemeOfClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y]
+    (hsup : Set.range i.base ⊆ SheafOfModules.supp F)
+    (hdim : topologicalKrullDim Y = topologicalKrullDim (SheafOfModules.supp F)) :
     TopDimIntegralSubscheme F :=
-  ⟨i.ker, IsIntegral.of_isIso i.toImage, by rwa [ker_support_eq_range i], by
+  ⟨i.ker, AlgebraicGeometry.IsIntegral.of_isIso i.toImage, by rwa [ker_support_eq_range i], by
     rw [← topologicalKrullDim_support_eq, ker_support_eq_range i, topologicalKrullDim_range_eq i]
     exact hdim⟩
 
 /-- A morphism that is an isomorphism identifies the structure sheaf of its target with the
 direct image of the structure sheaf of its source. -/
-private theorem isIso_unitToPushforwardObjUnit {Y Z : Scheme.{u}} (e : Y ⟶ Z) [IsIso e] :
+private theorem isIso_unitToPushforwardObjUnit {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ Z) [IsIso e] :
     IsIso (_root_.SheafOfModules.unitToPushforwardObjUnit e.toRingCatSheafHom) := by
-  refine (Scheme.Modules.Hom.isIso_iff_isIso_app).2 fun V ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app).2 fun V ↦ ?_
   rw [ConcreteCategory.isIso_iff_bijective]
   change Function.Bijective (e.app V).hom
   exact (ConcreteCategory.isIso_iff_bijective (e.app V)).mp inferInstance
 
 /-- The direct image of the structure sheaf along a closed immersion is the direct image of the
 structure sheaf of its scheme-theoretic image. -/
-private def pushforwardUnitIsoImage {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i]
+private def pushforwardUnitIsoImage {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     {I : X.IdealSheafData} (hI : I = i.ker) :
-    (Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y) ≅
-      (Scheme.Modules.pushforward I.subschemeι).obj (Stacks.Ample.unitModule I.subscheme) := by
+    (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj (Stacks.Ample.unitModule I.subscheme) := by
   subst hI
   have : IsIso (_root_.SheafOfModules.unitToPushforwardObjUnit i.toImage.toRingCatSheafHom) :=
     isIso_unitToPushforwardObjUnit i.toImage
-  exact (Scheme.Modules.pushforwardCongr i.toImage_imageι).symm.app _ ≪≫
-    (Scheme.Modules.pushforwardComp i.toImage i.ker.subschemeι).symm.app _ ≪≫
-      (Scheme.Modules.pushforward i.ker.subschemeι).mapIso
+  exact (AlgebraicGeometry.Scheme.Modules.pushforwardCongr i.toImage_imageι).symm.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp i.toImage i.ker.subschemeι).symm.app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward i.ker.subschemeι).mapIso
         (asIso (_root_.SheafOfModules.unitToPushforwardObjUnit
           i.toImage.toRingCatSheafHom)).symm
 
 /-- The direct image of the structure sheaf of an integral closed subscheme has multiplicity
 one at the image of the generic point. -/
-private theorem sheafMultiplicity_pushforward_unit_genericPoint {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] [IsIntegral Y] :
+private theorem sheafMultiplicity_pushforward_unit_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y] :
     Stacks.Chow.sheafMultiplicity
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y))
         (i (genericPoint Y)) = 1 := by
   rw [Stacks.Chow.sheafMultiplicity_pushforwardStructureSheaf i
     ⟨genericPoint Y, Stacks.Chow.genericPoint_mem_genericPoints Y⟩]
@@ -721,25 +723,25 @@ private theorem sheafMultiplicity_pushforward_unit_genericPoint {X Y : Scheme.{u
 /-! ### Dévissage along the filtration of [Stacks, Tag 01YF] -/
 
 /-- Coherence of modules on a scheme is invariant under isomorphism. -/
-private theorem isCoherent_of_iso {X : Scheme.{u}} {G H : X.Modules} [G.IsCoherent]
-    (e : G ≅ H) : H.IsCoherent := by
+private theorem isCoherent_of_iso {X : AlgebraicGeometry.Scheme.{u}} {G H : X.Modules} [(Root.SheafOfModules.IsCoherent G)]
+    (e : G ≅ H) : (Root.SheafOfModules.IsCoherent H) := by
   have := isWeakSerreClass_coherentModules X
-  exact ObjectProperty.prop_of_iso (P := fun M : X.Modules ↦ M.IsCoherent) e inferInstance
+  exact ObjectProperty.prop_of_iso (P := fun M : X.Modules ↦ (Root.SheafOfModules.IsCoherent M)) e inferInstance
 
 /-- **Dévissage.** A property of modules on a Noetherian scheme that holds for zero modules, is
 invariant under isomorphism, is stable under extensions of coherent modules, and holds for the
 direct images of nonzero coherent sheaves of ideals on integral closed subschemes holds for
 every coherent module. -/
-private theorem of_integral_ideal_pushforwards {X : Scheme.{u}} [IsNoetherian X]
+private theorem of_integral_ideal_pushforwards {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop) (hzero : ∀ G : X.Modules, IsZero G → P G)
     (hiso : ∀ {G H : X.Modules}, (G ≅ H) → P G → P H)
-    (hext : ∀ S : ShortComplex X.Modules, S.ShortExact → S.X₁.IsCoherent → S.X₂.IsCoherent →
-      S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ (Y : Scheme.{u}) (i : Y ⟶ X), IsClosedImmersion i → IsIntegral Y →
+    (hext : ∀ S : ShortComplex X.Modules, S.ShortExact → (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) →
+      (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (i : Y ⟶ X), AlgebraicGeometry.IsClosedImmersion i → AlgebraicGeometry.IsIntegral Y →
       ∀ I : (_root_.SheafOfModules.unit Y.ringCatSheaf).Submodule,
-        I.toSheafOfModules.IsCoherent → ¬ IsZero I.toSheafOfModules →
-        P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules))
-    (F : X.Modules) [F.IsCoherent] : P F := by
+        (Root.SheafOfModules.IsCoherent I.toSheafOfModules) → ¬ IsZero I.toSheafOfModules →
+        P ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I.toSheafOfModules))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : P F := by
   obtain ⟨n, G, hG, hbot, htop, hcoh, hfac⟩ :=
     Stacks.AlgebraicGeometry.CoherentDevissage.exists_filtration_by_integral_ideal_pushforwards
       X F
@@ -751,11 +753,11 @@ private theorem of_integral_ideal_pushforwards {X : Scheme.{u}} [IsNoetherian X]
       rw [hbot]
       exact IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero
     | succ j ih =>
-      have h₁ : (G j.castSucc : X.Modules).IsCoherent := hcoh j.castSucc
-      have h₂ : (G j.succ : X.Modules).IsCoherent := hcoh j.succ
+      have h₁ : (Root.SheafOfModules.IsCoherent (G j.castSucc : X.Modules)) := hcoh j.castSucc
+      have h₂ : (Root.SheafOfModules.IsCoherent (G j.succ : X.Modules)) := hcoh j.succ
       refine hext _ (shortExact_cokernelSequence
           (Subobject.ofLE (G j.castSucc) (G j.succ) (hG j.castSucc_le_succ)) inferInstance)
-        h₁ h₂ (_root_.SheafOfModules.cokernel_isCoherent _) ih ?_
+        h₁ h₂ (SheafOfModules.cokernel_isCoherent _) ih ?_
       obtain ⟨Y, i, hi, hY, I, hI, hne, ⟨e⟩⟩ := hfac j
       exact hiso e.symm (hideal Y i hi hY I hI hne)
   have hlast := hP (Fin.last n)
@@ -766,7 +768,7 @@ private theorem of_integral_ideal_pushforwards {X : Scheme.{u}} [IsNoetherian X]
 
 section Correction
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ}
   (L : Fin r → X.Modules) [∀ i,
       SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
   (F : X.Modules) [Fintype (TopDimIntegralSubscheme F)]
@@ -774,7 +776,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 
 /-- The polynomial of [Stacks, Tag 0BEM] of a coherent module minus the multiplicity-weighted
 sum, over the top-dimensional integral components of `Supp ℱ`, of the polynomials `Q`. -/
-private def correctionPolynomial (G : X.Modules) [G.IsCoherent] : MvPolynomial (Fin r) ℚ :=
+private def correctionPolynomial (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] : MvPolynomial (Fin r) ℚ :=
   eulerPolynomial k f L G -
     ∑ Z : TopDimIntegralSubscheme F,
       MvPolynomial.C (Stacks.Chow.sheafMultiplicity G Z.genericPt : ℚ) * Q Z
@@ -782,8 +784,8 @@ private def correctionPolynomial (G : X.Modules) [G.IsCoherent] : MvPolynomial (
 /-- The correction polynomial is additive along a short exact sequence of coherent modules whose
 middle term is supported inside `Supp ℱ`. -/
 private theorem correctionPolynomial_add_of_shortExact {S : ShortComplex X.Modules}
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
-    (hSF : _root_.SheafOfModules.supp S.X₂ ⊆ _root_.SheafOfModules.supp F) :
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
+    (hSF : SheafOfModules.supp S.X₂ ⊆ SheafOfModules.supp F) :
     correctionPolynomial k f L F Q S.X₂ =
       correctionPolynomial k f L F Q S.X₁ + correctionPolynomial k f L F Q S.X₃ := by
   obtain ⟨h₁, h₃⟩ := supp_subset_of_shortExact hS hSF
@@ -800,7 +802,7 @@ private theorem correctionPolynomial_add_of_shortExact {S : ShortComplex X.Modul
   ring
 
 /-- Isomorphic coherent modules have the same correction polynomial. -/
-private theorem correctionPolynomial_eq_of_iso {G H : X.Modules} [G.IsCoherent] [H.IsCoherent]
+private theorem correctionPolynomial_eq_of_iso {G H : X.Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)]
     (e : G ≅ H) : correctionPolynomial k f L F Q G = correctionPolynomial k f L F Q H := by
   have hm : ∀ Z : TopDimIntegralSubscheme F, Stacks.Chow.sheafMultiplicity G Z.genericPt =
       Stacks.Chow.sheafMultiplicity H Z.genericPt :=
@@ -810,7 +812,7 @@ private theorem correctionPolynomial_eq_of_iso {G H : X.Modules} [G.IsCoherent] 
   simp_rw [hm]
 
 /-- The correction polynomial of a zero module vanishes. -/
-private theorem correctionPolynomial_eq_zero_of_isZero (G : X.Modules) [G.IsCoherent]
+private theorem correctionPolynomial_eq_zero_of_isZero (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (hG : IsZero G) : correctionPolynomial k f L F Q G = 0 := by
   unfold correctionPolynomial
   rw [eulerPolynomial_eq_zero_of_isZero k f L G hG]
@@ -820,12 +822,12 @@ private theorem correctionPolynomial_eq_zero_of_isZero (G : X.Modules) [G.IsCohe
 is the polynomial of [Stacks, Tag 0BEM], hence has total degree below the dimension of
 `Supp ℱ`. -/
 private theorem correctionPolynomial_totalDegree_lt_of_supp_dim_lt (G : X.Modules)
-    [G.IsCoherent]
-    (hd : topologicalKrullDim (_root_.SheafOfModules.supp G) <
-      topologicalKrullDim (_root_.SheafOfModules.supp F)) :
+    [(Root.SheafOfModules.IsCoherent G)]
+    (hd : topologicalKrullDim (SheafOfModules.supp G) <
+      topologicalKrullDim (SheafOfModules.supp F)) :
     correctionPolynomial k f L F Q G = 0 ∨
       ((correctionPolynomial k f L F Q G).totalDegree : WithBot ℕ∞) <
-        topologicalKrullDim (_root_.SheafOfModules.supp F) := by
+        topologicalKrullDim (SheafOfModules.supp F) := by
   have heq : correctionPolynomial k f L F Q G = eulerPolynomial k f L G := by
     unfold correctionPolynomial
     simp [fun Z ↦ sheafMultiplicity_genericPt_eq_zero (F := F) G Z hd]
@@ -838,37 +840,37 @@ end Correction
 
 /-- The polynomial of [Stacks, Tag 0BEM] for the structure sheaf of a top-dimensional integral
 component of `Supp ℱ`, twisted by the restrictions of the invertible modules. -/
-private def componentEulerPolynomial (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
+private def componentEulerPolynomial (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (Z : TopDimIntegralSubscheme F) : MvPolynomial (Fin r) ℚ :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian Z.val.subscheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.val.subscheme :=
     isLocallyNoetherian_of_isClosedImmersion Z.val.subschemeι
   have : ∀ i, SheafOfModules.IsInvertible Z.val.subscheme.presheaf
       Z.val.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
     fun i ↦ SheafOfModules.isInvertible_pullback Z.val.subschemeι (L i)
   eulerPolynomial k (Z.val.subschemeι ≫ f)
-    (fun i ↦ (Scheme.Modules.pullback Z.val.subschemeι).obj (L i))
+    (fun i ↦ (AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i))
     (Stacks.Ample.unitModule Z.val.subscheme)
 
 /-- The component polynomial takes the component Euler characteristics as its values. -/
-private theorem componentEulerPolynomial_eval (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
+private theorem componentEulerPolynomial_eval (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {F : X.Modules} {r : ℕ} (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (Z : TopDimIntegralSubscheme F) (n : Fin r → ℤ) :
     MvPolynomial.eval (fun j ↦ (n j : ℚ)) (componentEulerPolynomial k f L Z) =
       (componentTwistEulerCharacteristic k f L Z n : ℚ) :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian Z.val.subscheme :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian Z.val.subscheme :=
     isLocallyNoetherian_of_isClosedImmersion Z.val.subschemeι
   have : ∀ i, SheafOfModules.IsInvertible Z.val.subscheme.presheaf
       Z.val.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i)) :=
     fun i ↦ SheafOfModules.isInvertible_pullback Z.val.subschemeι (L i)
   eulerPolynomial_eval k (Z.val.subschemeι ≫ f)
-    (fun i ↦ (Scheme.Modules.pullback Z.val.subschemeι).obj (L i))
+    (fun i ↦ (AlgebraicGeometry.Scheme.Modules.pullback Z.val.subschemeι).obj (L i))
     (Stacks.Ample.unitModule Z.val.subscheme) n
 
 /-! ### The ideal case of the dévissage -/
@@ -879,22 +881,26 @@ support. The correction polynomial of `i_* 𝒜` vanishes or has total degree be
 of `Supp ℱ`: the structure sheaf contributes exactly the component cut out by `i`, and the
 quotient `𝒪_Y / 𝒜` is supported in smaller dimension. -/
 private theorem correctionPolynomial_pushforward_totalDegree_lt (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsLocallyNoetherian X] {r : ℕ}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian X] {r : ℕ}
     (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (F : X.Modules) [Fintype (TopDimIntegralSubscheme F)]
-    {Y : Scheme.{u}} (i : Y ⟶ X) [IsClosedImmersion i] [IsIntegral Y]
-    {A : Y.Modules} [A.IsCoherent] (φ : A ⟶ Stacks.Ample.unitModule Y) (hφ : Mono φ)
-    (hA : _root_.SheafOfModules.supp A = Set.univ)
-    (hsup : Set.range i.base ⊆ _root_.SheafOfModules.supp F)
-    (hdimY : topologicalKrullDim Y = topologicalKrullDim (_root_.SheafOfModules.supp F)) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y]
+    {A : Y.Modules} [(Root.SheafOfModules.IsCoherent A)] (φ : A ⟶ Stacks.Ample.unitModule Y) (hφ : Mono φ)
+    (hA : SheafOfModules.supp A = Set.univ)
+    (hsup : Set.range i.base ⊆ SheafOfModules.supp F)
+    (hdimY : topologicalKrullDim Y = topologicalKrullDim (SheafOfModules.supp F)) :
     correctionPolynomial k f L F (componentEulerPolynomial k f L)
-        ((Scheme.Modules.pushforward i).obj A) = 0 ∨
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj A) = 0 ∨
       ((correctionPolynomial k f L F (componentEulerPolynomial k f L)
-          ((Scheme.Modules.pushforward i).obj A)).totalDegree : WithBot ℕ∞) <
-        topologicalKrullDim (_root_.SheafOfModules.supp F) := by
-  have hYn : IsLocallyNoetherian Y := isLocallyNoetherian_of_isClosedImmersion i
-  have hCcoh : (cokernel φ).IsCoherent := _root_.SheafOfModules.cokernel_isCoherent φ
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj A)).totalDegree : WithBot ℕ∞) <
+        topologicalKrullDim (SheafOfModules.supp F) := by
+  have hYn : AlgebraicGeometry.IsLocallyNoetherian Y := isLocallyNoetherian_of_isClosedImmersion i
+  have hCcoh : (Root.SheafOfModules.IsCoherent (cokernel φ)) := SheafOfModules.cokernel_isCoherent φ
+  have hCqc := (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
+    Y (cokernel φ) hCcoh).1
+  have hCpush := @Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite
+    Y X i inferInstance inferInstance (cokernel φ) hCqc hCcoh
   let Z₀ : TopDimIntegralSubscheme F := topDimIntegralSubschemeOfClosedImmersion F i hsup hdimY
   have hZ₀supp : (Z₀.val.support : Set X) = Set.range i.base := ker_support_eq_range i
   have hZ₀gen : Z₀.genericPt = i (genericPoint Y) := by
@@ -902,34 +908,34 @@ private theorem correctionPolynomial_pushforward_totalDegree_lt (k : Type u) [Fi
     rw [← hZ₀supp]
     exact TopDimIntegralSubscheme.isGenericPoint_genericPt Z₀
   have hUzero : correctionPolynomial k f L F (componentEulerPolynomial k f L)
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) = 0 := by
     have hpoly : eulerPolynomial k f L
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) =
           componentEulerPolynomial k f L Z₀ := by
       refine (eq_eulerPolynomial k f L _ (componentEulerPolynomial k f L Z₀) fun n ↦ ?_).symm
       rw [componentEulerPolynomial_eval]
       refine congrArg (fun m : ℤ ↦ (m : ℚ)) ?_
-      have hZ₀n : IsLocallyNoetherian Z₀.val.subscheme :=
+      have hZ₀n : AlgebraicGeometry.IsLocallyNoetherian Z₀.val.subscheme :=
         isLocallyNoetherian_of_isClosedImmersion Z₀.val.subschemeι
       have hZ₀inv : ∀ t, SheafOfModules.IsInvertible Z₀.val.subscheme.presheaf
           Z₀.val.subscheme.ringCatSheaf.property
-          ((Scheme.Modules.pullback Z₀.val.subschemeι).obj (L t)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback Z₀.val.subschemeι).obj (L t)) :=
         fun t ↦ SheafOfModules.isInvertible_pullback Z₀.val.subschemeι (L t)
       change eulerCharacteristic k (Z₀.val.subschemeι ≫ f)
           (twistedSheaf (Stacks.Ample.unitModule Z₀.val.subscheme)
-            (fun t ↦ (Scheme.Modules.pullback Z₀.val.subschemeι).obj (L t)) n) = _
+            (fun t ↦ (AlgebraicGeometry.Scheme.Modules.pullback Z₀.val.subschemeι).obj (L t)) n) = _
       rw [← eulerCharacteristic_twistedSheaf_pushforward_of_isClosedImmersion k
         Z₀.val.subschemeι f L (Stacks.Ample.unitModule Z₀.val.subscheme) n inferInstance
         inferInstance]
       exact (eulerCharacteristic_twistedSheaf_eq_of_iso k f L inferInstance inferInstance
         (pushforwardUnitIsoImage i (I := Z₀.val) rfl) n).symm
     have hm₀ : Stacks.Chow.sheafMultiplicity
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) Z₀.genericPt = 1 := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) Z₀.genericPt = 1 := by
       rw [hZ₀gen]
       exact sheafMultiplicity_pushforward_unit_genericPoint i
     have hmW : ∀ W : TopDimIntegralSubscheme F, W ≠ Z₀ →
         Stacks.Chow.sheafMultiplicity
-          ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) W.genericPt = 0 := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) W.genericPt = 0 := by
       intro W hW
       refine Stacks.Chow.sheafMultiplicity_eq_zero_of_notMem_supp _ fun hmem ↦ hW ?_
       rw [Stacks.Chow.supp_pushforwardStructureSheaf i, ← hZ₀supp] at hmem
@@ -938,40 +944,41 @@ private theorem correctionPolynomial_pushforward_totalDegree_lt (k : Type u) [Fi
     rw [hpoly, Finset.sum_eq_single Z₀ (fun W _ hW ↦ by rw [hmW W hW]; simp)
       (fun h ↦ absurd (Finset.mem_univ Z₀) h), hm₀]
     simp
-  have hCdim : topologicalKrullDim (_root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj (cokernel φ))) <
-      topologicalKrullDim (_root_.SheafOfModules.supp F) := by
+  have hCdim : topologicalKrullDim (SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (cokernel φ))) <
+      topologicalKrullDim (SheafOfModules.supp F) := by
     rw [topologicalKrullDim_supp_pushforward_of_isClosedImmersion i (cokernel φ), ← hdimY]
     exact topologicalKrullDim_supp_cokernel_lt k f i φ hφ hA
-  have hCdeg := correctionPolynomial_totalDegree_lt_of_supp_dim_lt k f L F
-    (componentEulerPolynomial k f L) ((Scheme.Modules.pushforward i).obj (cokernel φ)) hCdim
-  have hTU : _root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) ⊆
-      _root_.SheafOfModules.supp F := by
+  have hCdeg := @correctionPolynomial_totalDegree_lt_of_supp_dim_lt
+    k _ X f _ r L _ F _ (componentEulerPolynomial k f L) _ hCpush hCdim
+  have hTU : SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) ⊆
+      SheafOfModules.supp F := by
     rwa [Stacks.Chow.supp_pushforwardStructureSheaf i]
-  have hT₁ : ((ShortComplex.cokernelSequence φ).map
-      (Scheme.Modules.pushforward i)).X₁.IsCoherent :=
-    inferInstanceAs (((Scheme.Modules.pushforward i).obj A).IsCoherent)
-  have hT₂ : ((ShortComplex.cokernelSequence φ).map
-      (Scheme.Modules.pushforward i)).X₂.IsCoherent :=
+  have hT₁ : (Root.SheafOfModules.IsCoherent ((ShortComplex.cokernelSequence φ).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward i)).X₁) :=
+    inferInstanceAs ((Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj A)))
+  have hT₂ : (Root.SheafOfModules.IsCoherent ((ShortComplex.cokernelSequence φ).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward i)).X₂) :=
     inferInstanceAs
-      (((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)).IsCoherent)
-  have hT₃ : ((ShortComplex.cokernelSequence φ).map
-      (Scheme.Modules.pushforward i)).X₃.IsCoherent :=
-    inferInstanceAs (((Scheme.Modules.pushforward i).obj (cokernel φ)).IsCoherent)
+      ((Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y))))
+  have hT₃ : (Root.SheafOfModules.IsCoherent ((ShortComplex.cokernelSequence φ).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward i)).X₃) :=
+    hCpush
   have hadd : correctionPolynomial k f L F (componentEulerPolynomial k f L)
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Y)) =
       correctionPolynomial k f L F (componentEulerPolynomial k f L)
-          ((Scheme.Modules.pushforward i).obj A) +
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj A) +
         correctionPolynomial k f L F (componentEulerPolynomial k f L)
-          ((Scheme.Modules.pushforward i).obj (cokernel φ)) :=
-    correctionPolynomial_add_of_shortExact k f L F (componentEulerPolynomial k f L)
-      (shortExact_map_pushforward_cokernelSequence i φ hφ) hTU
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (cokernel φ)) :=
+    @correctionPolynomial_add_of_shortExact k _ X f _ r L _ F _
+      (componentEulerPolynomial k f L) _
+      (shortExact_map_pushforward_cokernelSequence i φ hφ) hT₁ hT₂ hT₃ hTU
   rw [hUzero] at hadd
   have heq : correctionPolynomial k f L F (componentEulerPolynomial k f L)
-      ((Scheme.Modules.pushforward i).obj A) =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj A) =
       -correctionPolynomial k f L F (componentEulerPolynomial k f L)
-        ((Scheme.Modules.pushforward i).obj (cokernel φ)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (cokernel φ)) := by
     linear_combination -hadd
   rw [heq]
   simpa only [neg_eq_zero, MvPolynomial.totalDegree_neg] using hCdeg
@@ -987,60 +994,60 @@ total degree strictly less than `dim Supp ℱ`. -/
 @[stacks 0BEN "the Euler characteristic minus the length-weighted Euler characteristics of the
 top-dimensional components of the support is a numerical polynomial of lower total degree"]
 theorem exists_eulerPolynomial_sub_topDimComponents_totalDegree_lt (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (L : Fin r → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ} (L : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ P : MvPolynomial (Fin r) ℚ,
       (P = 0 ∨ ((P.totalDegree : ℕ) : WithBot ℕ∞) <
-        topologicalKrullDim (_root_.SheafOfModules.supp F)) ∧
+        topologicalKrullDim (SheafOfModules.supp F)) ∧
       ∀ n : Fin r → ℤ, MvPolynomial.eval (fun j ↦ (n j : ℚ)) P =
         (eulerCharacteristic k f (twistedSheaf F L n) : ℚ) -
           ∑ᶠ Z : TopDimIntegralSubscheme F,
             (Stacks.Chow.sheafMultiplicity F Z.genericPt : ℚ) *
               (componentTwistEulerCharacteristic k f L Z n : ℚ) := by
   classical
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcpt : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hnoe : IsNoetherian X := ⟨⟩
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcpt : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hnoe : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hfinite : Finite (TopDimIntegralSubscheme F) := finite_topDimIntegralSubscheme k f F
   have hft : Fintype (TopDimIntegralSubscheme F) := Fintype.ofFinite _
   refine ⟨correctionPolynomial k f L F (componentEulerPolynomial k f L) F, ?_, fun n ↦ ?_⟩
   · refine of_integral_ideal_pushforwards
-      (fun G ↦ ∀ hG : G.IsCoherent,
-        _root_.SheafOfModules.supp G ⊆ _root_.SheafOfModules.supp F →
+      (fun G ↦ ∀ hG : (Root.SheafOfModules.IsCoherent G),
+        SheafOfModules.supp G ⊆ SheafOfModules.supp F →
         correctionPolynomial k f L F (componentEulerPolynomial k f L) G = 0 ∨
           ((correctionPolynomial k f L F (componentEulerPolynomial k f L) G).totalDegree :
-              WithBot ℕ∞) < topologicalKrullDim (_root_.SheafOfModules.supp F))
+              WithBot ℕ∞) < topologicalKrullDim (SheafOfModules.supp F))
       ?_ ?_ ?_ ?_ F inferInstance Set.Subset.rfl
     · intro G hGz hGc _
       exact Or.inl (correctionPolynomial_eq_zero_of_isZero k f L F
         (componentEulerPolynomial k f L) G hGz)
     · intro G H e hPG hHc hHs
-      have hGc : G.IsCoherent := isCoherent_of_iso e.symm
+      have hGc : (Root.SheafOfModules.IsCoherent G) := isCoherent_of_iso e.symm
       rw [← correctionPolynomial_eq_of_iso k f L F (componentEulerPolynomial k f L) e]
-      exact hPG hGc (by rw [_root_.SheafOfModules.supp_eq_of_iso e]; exact hHs)
+      exact hPG hGc (by rw [SheafOfModules.supp_eq_of_iso e]; exact hHs)
     · intro S hS h₁ h₂ h₃ hP₁ hP₃ _ hSF
       obtain ⟨hF₁, hF₃⟩ := supp_subset_of_shortExact hS hSF
       rw [correctionPolynomial_add_of_shortExact k f L F (componentEulerPolynomial k f L) hS hSF]
       exact mvPolynomial_add_totalDegree_lt (hP₁ h₁ hF₁) (hP₃ h₃ hF₃)
     · intro Y i hi hY I hI hne hGc hsup
-      have hIq : I.toSheafOfModules.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
-      have hsuppA : _root_.SheafOfModules.supp I.toSheafOfModules = Set.univ :=
+      have hIq : I.toSheafOfModules.IsQuasicoherent := isQuasicoherent_of_isCoherent _
+      have hsuppA : SheafOfModules.supp I.toSheafOfModules = Set.univ :=
         Stacks.AlgebraicGeometry.Tag01YHFullSupport.supp_eq_univ_of_not_isZero I hIq hne
-      by_cases hdim : topologicalKrullDim (_root_.SheafOfModules.supp
-          ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) <
-            topologicalKrullDim (_root_.SheafOfModules.supp F)
+      by_cases hdim : topologicalKrullDim (SheafOfModules.supp
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I.toSheafOfModules)) <
+            topologicalKrullDim (SheafOfModules.supp F)
       · exact correctionPolynomial_totalDegree_lt_of_supp_dim_lt k f L F
           (componentEulerPolynomial k f L) _ hdim
-      · have hsupp : _root_.SheafOfModules.supp
-            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) = Set.range i.base := by
+      · have hsupp : SheafOfModules.supp
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I.toSheafOfModules) = Set.range i.base := by
           rw [supp_pushforward_of_isClosedImmersion i I.toSheafOfModules, hsuppA, Set.image_univ]
-        have hdimG : topologicalKrullDim (_root_.SheafOfModules.supp
-            ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) =
-            topologicalKrullDim (_root_.SheafOfModules.supp F) :=
+        have hdimG : topologicalKrullDim (SheafOfModules.supp
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj I.toSheafOfModules)) =
+            topologicalKrullDim (SheafOfModules.supp F) :=
           le_antisymm (topologicalKrullDim_le_of_subset hsup) (le_of_not_gt hdim)
         have hdimY : topologicalKrullDim Y =
-            topologicalKrullDim (_root_.SheafOfModules.supp F) := by
+            topologicalKrullDim (SheafOfModules.supp F) := by
           rw [← topologicalKrullDim_range_eq i, ← hsupp]
           exact hdimG
         exact correctionPolynomial_pushforward_totalDegree_lt k f L F i I.ι
@@ -1056,3 +1063,4 @@ theorem exists_eulerPolynomial_sub_topDimComponents_totalDegree_lt (k : Type u) 
 end AlgebraicGeometry
 
 end
+end Stacks

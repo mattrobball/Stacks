@@ -61,7 +61,7 @@ coherent module `F` on `U = Spec(A) ∖ V(𝔞)` over a Noetherian ring whose as
 lie in `V(I)`, the comparison map `colim_V Γ(V, F) ⟶ lim Γ(U, F / Iⁿ F)` of Stacks 0EG2 is an
 isomorphism. -/
 theorem isIso_comparisonMap_of_associatedPoints_le [IsNoetherianRing A]
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x ∈ Stacks.Divisors.associatedPoints F, I ≤ x.val.asIdeal) :
     IsIso (comparisonMap A I a F) := by
   set J := idealSheafNearVanishing A I a with hJ
@@ -69,7 +69,7 @@ theorem isIso_comparisonMap_of_associatedPoints_le [IsNoetherianRing A]
   have : F.IsQuasicoherent := hqf.1
   have : F.IsFiniteType := hqf.2
   have hsupp : SheafOfModules.supp F ⊆ (J.support : Set (complementZeroLocus A a : Scheme)) := by
-    rw [supp_eq_closure_associatedPoints]
+    rw [AlgebraicGeometry.supp_eq_closure_associatedPoints]
     exact closure_minimal (fun x hx => mem_support_baseIdealSheaf I _ (hAss x hx))
       J.support.isClosed
   obtain ⟨N, hN⟩ := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset F J).2 hsupp

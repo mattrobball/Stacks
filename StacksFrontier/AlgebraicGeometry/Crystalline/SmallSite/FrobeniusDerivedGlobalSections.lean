@@ -155,6 +155,7 @@ this file.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -167,8 +168,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA wP
 
@@ -208,17 +209,17 @@ def derivedChangeBaseBigGlobalSectionsTrans (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X
     derivedBigModuleGlobalSectionsFunctor S' ⟶
       (changeBaseBigModulePullback S S' f g h).rightDerivedFunctorPlus ⋙
         derivedBigModuleGlobalSectionsFunctor S ⋙
-          (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus :=
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))) :=
   Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans
       (changeBaseBigBaseGlobalSectionsTrans f g h) ≫
     Stacks.DerivedIndexing.rightDerivedPlusCompTrans (changeBaseBigModulePullback S S' f g h)
       (bigBaseModuleGlobalSections S ⋙ ModuleCat.restrictScalars (baseChangeRingHom f)) ≫
     Functor.whiskerLeft (changeBaseBigModulePullback S S' f g h).rightDerivedFunctorPlus
-      ((Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (bigBaseModuleGlobalSections S)
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (bigBaseModuleGlobalSections S)
             (ModuleCat.restrictScalars (baseChangeRingHom f))
-            (fun _ _ => Functor.rightAcyclic_of_exact _ _)).hom ≫
+            (fun _ _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _)).hom ≫
         Functor.whiskerLeft (bigBaseModuleGlobalSections S).rightDerivedFunctorPlus
-          (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
             (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).hom)
 
 /-- **The comparison on derived global sections at a single sheaf of modules**,
@@ -237,14 +238,14 @@ def derivedChangeBaseBigGlobalSectionsMap (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber)
     (N : BigModuleSheaf S') :
     (derivedBigModuleGlobalSections S').obj N ⟶
-      (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.obj
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).obj
         ((derivedBigModuleGlobalSections S).obj
           ((changeBaseBigModulePullback S S' f g h).obj N)) :=
   (derivedChangeBaseBigGlobalSectionsTrans f g h).app
       ((DerivedCategory.Plus.singleFunctor (BigModuleSheaf S') 0).obj N) ≫
     (derivedBigModuleGlobalSectionsFunctor S ⋙
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus).map
-      (Functor.rightDerivedFunctorPlusObjSingleIso (changeBaseBigModulePullback S S' f g h)
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)))).map
+      (CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (changeBaseBigModulePullback S S' f g h)
         N).hom
 
 end ChangeBase
@@ -266,8 +267,8 @@ of `...SmallSite.frobeniusSigmaRestrictScalars`, and the ring map is spelled
 abbrev frobeniusSigmaRestrictScalarsPlus :
     DerivedCategory.Plus (ModuleCat.{u + 1} Γ(T.global.S.scheme, ⊤)) ⥤
       DerivedCategory.Plus (ModuleCat.{u + 1} Γ(T.global.S.scheme, ⊤)) :=
-  (ModuleCat.restrictScalars.{u + 1}
-    (baseChangeRingHom (S := T.global) (S' := T.global) T.specSigma)).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
+    (baseChangeRingHom (S := T.global) (S' := T.global) T.specSigma)))
 
 /-- **`(F_X)^*_cris` at the module universe of the cohomology**: change of divided power base
 along `Spec(σ)` and the absolute Frobenius of `X`, read on `...SmallSite.BigModuleSheaf`.
@@ -457,3 +458,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

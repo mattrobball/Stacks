@@ -48,11 +48,12 @@ of the proofs of [Stacks, Tag 09S8] and [Stacks, Tag 09SA]. The first one is
   with `Hom_{D(B,d)}(Q, Q[k])`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -187,3 +188,4 @@ theorem exists_hom_nonpositiveEndomorphismDGA_to_concentrated
 end DifferentialGradedModule
 
 end
+end Stacks

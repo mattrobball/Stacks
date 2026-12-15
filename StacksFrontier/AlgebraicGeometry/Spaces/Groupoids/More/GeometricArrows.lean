@@ -72,15 +72,17 @@ the source and target by naturality.
 * [Stacks Project, Tag 06E2](https://stacks.math.columbia.edu/tag/06E2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace IsAlgClosed
+open scoped _root_.IsAlgClosed
 
-open Cardinal
+open _root_.Cardinal
 
 variable {R K : Type u} [CommRing R] [Field K] [Algebra R K] [IsAlgClosed K]
 variable {ι : Type u} (v : ι → K)
@@ -94,7 +96,7 @@ theorem cardinal_eq_cardinal_transcendence_basis_of_max_lt
     (hv : IsTranscendenceBasis R v) (hK : max #R ℵ₀ < #K) : #K = #ι := by
   have : Nontrivial R := RingHom.domain_nontrivial (algebraMap R K)
   refine le_antisymm ?_ (Cardinal.mk_le_of_injective hv.1.injective)
-  have hb := cardinal_le_max_transcendence_basis' v hv
+  have hb := _root_.IsAlgClosed.cardinal_le_max_transcendence_basis' v hv
   have hR : #R < #K := (le_max_left _ _).trans_lt hK
   have hn : ℵ₀ < #K := (le_max_right _ _).trans_lt hK
   rcases le_max_iff.mp hb with hb | hb
@@ -118,8 +120,8 @@ theorem nonempty_algEquiv_of_cardinal_eq_of_max_lt {R K L : Type u}
   let f : Algebra.adjoin R (Set.range ((↑) : s → K)) ≃ₐ[R]
       Algebra.adjoin R (Set.range ((↑) : t → L)) :=
     hs.1.aevalEquiv.symm.trans ((MvPolynomial.renameEquiv R e).trans ht.1.aevalEquiv)
-  let _ := isAlgClosure_of_transcendence_basis _ hs
-  let _ := isAlgClosure_of_transcendence_basis _ ht
+  let _ := _root_.IsAlgClosed.isAlgClosure_of_transcendence_basis _ hs
+  let _ := _root_.IsAlgClosed.isAlgClosure_of_transcendence_basis _ ht
   let g := IsAlgClosure.equivOfEquiv K L f.toRingEquiv
   refine ⟨AlgEquiv.ofCommutes g fun x => ?_⟩
   change IsAlgClosure.equivOfEquiv K L f.toRingEquiv (algebraMap R K x) = algebraMap R L x
@@ -179,10 +181,11 @@ theorem exists_conjugate_ringHom {k E : Type u} [Field k] [Field E] (a b : k →
 end IsAlgClosed
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-open Cardinal
+open _root_.Cardinal
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The comparison isomorphism of an equality of algebraic spaces is undone by the
@@ -214,16 +217,16 @@ private lemma eqToHom_hom_app_map_op {T : BigFppfOver C S hS}
 cutoff of a big fppf site, is an object of that site: the cutoff is a strong prelimit. -/
 private lemma contains_spec_of_mk_le_two_pow (C : BigFppfSite.{u}) {k : Type u} [Field k]
     {c : Cardinal.{u}} (hc : c < C.cutoff) (hk : #k ≤ 2 ^ c) :
-    C.Contains (Spec (CommRingCat.of k)) := by
-  change (Spec (CommRingCat.of k)).size < C.cutoff
+    C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of k))) < C.cutoff
   rw [Scheme.size_Spec]
   exact max_lt C.aleph0_lt_cutoff (hk.trans_lt (C.cutoff_isStrongPrelimit hc))
 
 /-- The cardinality of a field whose spectrum is an object of a big fppf site is below the
 site's cutoff. -/
 private lemma mk_lt_cutoff_of_contains_spec (C : BigFppfSite.{u}) {k : Type u} [Field k]
-    (hk : C.Contains (Spec (CommRingCat.of k))) : #k < C.cutoff := by
-  have h : (Spec (CommRingCat.of k)).size < C.cutoff := hk
+    (hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) : #k < C.cutoff := by
+  have h : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of k))) < C.cutoff := hk
   rw [Scheme.size_Spec] at h
   exact (le_max_right _ _).trans_lt h
 
@@ -231,10 +234,10 @@ private lemma mk_lt_cutoff_of_contains_spec (C : BigFppfSite.{u}) {k : Type u} [
 a big fppf site, become conjugate in an algebraically closed extension of `E` whose spectrum
 is again an object of the site. -/
 private lemma exists_conjugate_ringHom_of_contains_spec (C : BigFppfSite.{u}) {k E : Type u}
-    [Field k] [Field E] (hk : C.Contains (Spec (CommRingCat.of k)))
-    (hE : C.Contains (Spec (CommRingCat.of E))) (a b : k →+* E) :
+    [Field k] [Field E] (hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    (hE : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of E))) (a b : k →+* E) :
     ∃ (K : Type u) (_ : Field K) (_ : IsAlgClosed K) (j : E →+* K) (τ : K ≃+* K),
-      τ.toRingHom.comp (j.comp a) = j.comp b ∧ C.Contains (Spec (CommRingCat.of K)) := by
+      τ.toRingHom.comp (j.comp a) = j.comp b ∧ C.Contains (AlgebraicGeometry.Spec (CommRingCat.of K)) := by
   obtain ⟨K, instK, instClosed, j, τ, hτ, hcard⟩ :=
     IsAlgClosed.exists_conjugate_ringHom a b (max (max #k #E) ℵ₀)
       ((le_max_left _ _).trans (le_max_left _ _))
@@ -245,35 +248,35 @@ private lemma exists_conjugate_ringHom_of_contains_spec (C : BigFppfSite.{u}) {k
 
 /-- A morphism of a big fppf site between spectra of fields is the spectrum of a ring map. -/
 private lemma exists_ringHom_spec_map_eq {k E : Type u} [Field k] [Field E]
-    {hk : C.Contains (Spec (CommRingCat.of k))} {hE : C.Contains (Spec (CommRingCat.of E))}
+    {hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))} {hE : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of E))}
     (m : C.obj hE ⟶ C.obj hk) :
-    ∃ a : k →+* E, Scheme.Spec.map (CommRingCat.ofHom a).op = C.inclusion.map m :=
-  ⟨(Scheme.Spec.preimage (C.inclusion.map m)).unop.hom, Scheme.Spec.map_preimage _⟩
+    ∃ a : k →+* E, AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom a).op = C.inclusion.map m :=
+  ⟨(AlgebraicGeometry.Scheme.Spec.preimage (C.inclusion.map m)).unop.hom, AlgebraicGeometry.Scheme.Spec.map_preimage _⟩
 
 /-- In a big fppf site, composing the spectrum of `j` with a morphism which is the spectrum of
 `a` gives the spectrum of `j ∘ a`. -/
 private lemma spec_map_comp_eq {k E K : Type u} [Field k] [Field E] [Field K]
-    {hk : C.Contains (Spec (CommRingCat.of k))} {hE : C.Contains (Spec (CommRingCat.of E))}
-    {hK : C.Contains (Spec (CommRingCat.of K))} (a : k →+* E) (j : E →+* K)
-    (m : C.obj hE ⟶ C.obj hk) (hm : Scheme.Spec.map (CommRingCat.ofHom a).op = C.inclusion.map m) :
-    (⟨Scheme.Spec.map (CommRingCat.ofHom j).op⟩ : C.obj hK ⟶ C.obj hE) ≫ m =
-      ⟨Scheme.Spec.map (CommRingCat.ofHom (j.comp a)).op⟩ := by
+    {hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))} {hE : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of E))}
+    {hK : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of K))} (a : k →+* E) (j : E →+* K)
+    (m : C.obj hE ⟶ C.obj hk) (hm : AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom a).op = C.inclusion.map m) :
+    (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom j).op⟩ : C.obj hK ⟶ C.obj hE) ≫ m =
+      ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (j.comp a)).op⟩ := by
   apply C.inclusion.map_injective
-  change Scheme.Spec.map (CommRingCat.ofHom j).op ≫ C.inclusion.map m =
-    Scheme.Spec.map (CommRingCat.ofHom (j.comp a)).op
-  rw [← hm, ← Scheme.Spec.map_comp]
+  change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom j).op ≫ C.inclusion.map m =
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (j.comp a)).op
+  rw [← hm, ← AlgebraicGeometry.Scheme.Spec.map_comp]
   rfl
 
 /-- The spectrum of a ring automorphism of a field `k`, as an endomorphism of an object of the
 big fppf site over `S` with underlying scheme `Spec k`, is an isomorphism. -/
 private lemma isIso_overHomMk_spec_ringEquiv {k : Type u} [Field k]
-    {hk : C.Contains (Spec (CommRingCat.of k))} (τ : k ≃+* k) {X : C.obj hk ⟶ C.obj hS}
-    (w : (⟨Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩ : C.obj hk ⟶ C.obj hk) ≫ X = X) :
+    {hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))} (τ : k ≃+* k) {X : C.obj hk ⟶ C.obj hS}
+    (w : (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩ : C.obj hk ⟶ C.obj hk) ≫ X = X) :
     IsIso (Over.homMk (U := Over.mk X) (V := Over.mk X)
-      ⟨Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩ w) := by
-  let z0 : C.obj hk ⟶ C.obj hk := ⟨Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩
+      ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩ w) := by
+  let z0 : C.obj hk ⟶ C.obj hk := ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩
   have : IsIso (C.inclusion.map z0) := by
-    change IsIso (Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op)
+    change IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op)
     have : IsIso (CommRingCat.ofHom τ.toRingHom) := τ.toCommRingCatIso.isIso_hom
     infer_instance
   have : IsIso z0 :=
@@ -335,23 +338,23 @@ groupoid along `Spec k' ⟶ Spec k`: it maps to `r` in the points of `R`, and bo
 `s' ∘ r'` and its target `t' ∘ r'` are automorphisms of `Spec k'`. -/
 @[stacks 06E2]
 theorem exists_isIso_source_target_over_isAlgClosed {k : Type u} [Field k]
-    (C : BigFppfSite.{u}) {S : Scheme.{u}} (hS : C.Contains S)
-    (structureMap : Spec (CommRingCat.of k) ⟶ S)
-    (hk : C.Contains (Spec (CommRingCat.of k))) (B : AlgebraicSpaces C S hS)
+    (C : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
+    (structureMap : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ S)
+    (hk : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (B : AlgebraicSpaces C S hS)
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (objects_eq : G.objects = schemeSpace
       (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)))
     (r : Space.points C S hS G.arrows.obj) :
     ∃ (k' : Type u) (field' : Field k') (_ : IsAlgClosed k')
-      (i : k →+* k') (hk' : C.Contains (Spec (CommRingCat.of k'))),
+      (i : k →+* k') (hk' : C.Contains (AlgebraicGeometry.Spec (CommRingCat.of k'))),
       let T : BigFppfOver C S hS :=
         Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS)
       let T' : BigFppfOver C S hS :=
-        Over.mk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
+        Over.mk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
           C.obj hk' ⟶ C.obj hS)
       let g : schemeSpace T' ⟶ G.objects :=
         schemeSpaceMap
-          (Over.homMk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op⟩ :
+          (Over.homMk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op⟩ :
             C.obj hk' ⟶ C.obj hk) rfl : T' ⟶ T) ≫
           eqToHom objects_eq.symm
       ∃ r' : (restrictionArrows G g).obj.obj (Opposite.op T'),
@@ -359,7 +362,7 @@ theorem exists_isIso_source_target_over_isAlgClosed {k : Type u} [Field k]
           { carrier := k'
             field := field'
             contained := hk'
-            toBase := Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
+            toBase := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap
             value := (restrictionArrowsToArrows G g).hom.app (Opposite.op T') r' }
         let sourceEnd : T' ⟶ T' := (restrictionSource G g).hom.app (Opposite.op T') r'
         let targetEnd : T' ⟶ T' := (restrictionTarget G g).hom.app (Opposite.op T') r'
@@ -378,19 +381,19 @@ theorem exists_isIso_source_target_over_isAlgClosed {k : Type u} [Field k]
     exists_conjugate_ringHom_of_contains_spec C hk p.contained a b
   let i : k →+* k' := j.comp a
   let T' : BigFppfOver C S hS :=
-    Over.mk (⟨Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
+    Over.mk (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ structureMap⟩ :
       C.obj hk' ⟶ C.obj hS)
-  let d0 : C.obj hk' ⟶ C.obj hk := ⟨Scheme.Spec.map (CommRingCat.ofHom i).op⟩
+  let d0 : C.obj hk' ⟶ C.obj hk := ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op⟩
   let d : T' ⟶ T := Over.homMk d0 rfl
-  let l0 : C.obj hk' ⟶ C.obj p.contained := ⟨Scheme.Spec.map (CommRingCat.ofHom j).op⟩
+  let l0 : C.obj hk' ⟶ C.obj p.contained := ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom j).op⟩
   let z0 : C.obj hk' ⟶ C.obj hk' :=
-    ⟨Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩
+    ⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom τ.toRingHom).op⟩
   have hSourceComp : l0 ≫ sourceMap.left = d0 :=
     spec_map_comp_eq (hE := p.contained) a j sourceMap.left ha
   have hTargetComp : l0 ≫ targetMap.left = z0 ≫ d0 :=
     (spec_map_comp_eq (hE := p.contained) b j targetMap.left hb).trans
       ((congrArg (fun w : k →+* k' =>
-        (⟨Scheme.Spec.map (CommRingCat.ofHom w).op⟩ : C.obj hk' ⟶ C.obj hk)) hτ.symm).trans
+        (⟨AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom w).op⟩ : C.obj hk' ⟶ C.obj hk)) hτ.symm).trans
         (spec_map_comp_eq i τ.toRingHom d0 rfl).symm)
   have hlw : l0 ≫ P.hom = T'.hom := by
     rw [← Over.w sourceMap, ← Category.assoc, hSourceComp]
@@ -415,3 +418,4 @@ theorem exists_isIso_source_target_over_isAlgClosed {k : Type u} [Field k]
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

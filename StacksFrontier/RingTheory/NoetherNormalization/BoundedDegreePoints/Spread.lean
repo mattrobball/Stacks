@@ -28,6 +28,7 @@ We also show that, `k` being an algebraically closed field over `K`, every `K`-p
 
 @[expose] public section
 
+namespace Stacks
 open MvPolynomial
 
 /-- Let `ψ : K[X₁, …, Xₙ] → T` be an injective integral `K`-algebra map and `k` an algebraically
@@ -216,3 +217,4 @@ theorem exists_pow_smul_mem_span_of_finite [Algebra.FiniteType R B] (j : B →�
       rw [smul_mul_smul_comm, smul_smul, ← pow_add, ← pow_succ']
     rw [map_mul, h]
     exact hmul _ ha _ hb
+end Stacks

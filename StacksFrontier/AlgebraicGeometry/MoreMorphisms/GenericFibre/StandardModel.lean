@@ -59,15 +59,17 @@ No Stacks tag is attached: Steps B, C and D are not themselves tags of the sourc
   first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Steps B, C and D(i) of Stacks Tag 0559.** Let `L` be a finitely generated field extension
 of `K` which is geometrically reduced over `K`, and let `K̄` be a field extension of `K` such
@@ -137,15 +139,16 @@ theorem exists_mvPolynomial_model_of_isDomain_tensor (K : Type u) [Field K] (L :
     change aeval (fun j : Fin r ↦ v j.castSucc) (X i) = v i.castSucc
     simp
   have hker := MvPolynomial.ker_aeval_eq_span_finLastEquiv_symm v hv hqker
-  have hQ0 : (finLastEquiv K r).symm q ≠ 0 := fun h ↦ hqirr.ne_zero (by
-    have := congrArg (finLastEquiv K r) h
+  have hQ0 : (MvPolynomial.finLastEquiv K r).symm q ≠ 0 := fun h ↦ hqirr.ne_zero (by
+    have := congrArg (MvPolynomial.finLastEquiv K r) h
     simpa using this)
   have key := fun φ hφ ↦ MvPolynomial.irreducible_map_and_isFractionRing_of_ker_eq_span
     (Kbar := Kbar) v hadj hL hQ0 φ hφ hker
-  refine ⟨r + 1, v, (finLastEquiv K r).symm q, hadj, hker, hQ0, ?_, fun φ hφ ↦ (key φ hφ).2⟩
+  refine ⟨r + 1, v, (MvPolynomial.finLastEquiv K r).symm q, hadj, hker, hQ0, ?_, fun φ hφ ↦ (key φ hφ).2⟩
   exact (key (Ideal.Quotient.liftₐ _ (aeval v) fun a ha ↦ by
     rw [← hker, RingHom.mem_ker] at ha; exact ha) (Ideal.Quotient.liftₐ_comp _ _ _)).1
 
 end Algebra
 
 end
+end Stacks

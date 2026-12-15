@@ -48,7 +48,7 @@ open CategoryTheory CategoryTheory.Limits
 isomorphism.** For `L₁ ⊣ R₁`, `L₂ ⊣ R₂` and `Θ : R₁ ≅ R₂`, the transpose along the first
 adjunction of `g ≫ Θ⁻¹`, preceded by the conjugate `L₂ ⟶ L₁` of `Θ`, is the transpose of `g`
 along the second. -/
-theorem CategoryTheory.Adjunction.conjugateEquiv_symm_app_comp_homEquiv_symm {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.conjugateEquiv_symm_app_comp_homEquiv_symm {C D : Type*}
     [Category C] [Category D] {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (Θ : R₁ ≅ R₂) {A : C} {B : D} (g : A ⟶ R₂.obj B) :
     ((conjugateEquiv adj₁ adj₂).symm Θ.hom).app A ≫ (adj₁.homEquiv A B).symm (g ≫ Θ.inv.app B) =
@@ -100,7 +100,7 @@ theorem pushforwardCommRingCompNatIso_app (O : Sheaf J CommRingCat.{ww}) :
 
 end Stacks.Sheaves.ToposPushforward
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction pushforwardCommRingFunctor_isEquivalence)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
@@ -130,8 +130,8 @@ variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
 `i⁻¹f'⁻¹ ≅ p⁻¹t⁻¹` is conjugate to `Θ : f'_*i_* ≅ t_*p_*`; the second is the counit
 `t⁻¹t_*O_ℬ ≅ O_ℬ`, invertible because the direct image of a first order thickening is an
 equivalence. -/
-noncomputable def relBaseLeftRingIso (ht : FirstOrderThickening t) :
-    (inverseImageCommRingFunctor i.toToposHom).obj (inverseImageReducedBaseRing t f') ≅
+noncomputable def _root_.Stacks.Deformation.ToposThickening.relBaseLeftRingIso (ht : Stacks.Deformation.ToposThickening.FirstOrderThickening t) :
+    (inverseImageCommRingFunctor i.toToposHom).obj (Stacks.Deformation.ToposThickening.inverseImageReducedBaseRing t f') ≅
       (inverseImageCommRingFunctor p.toToposHom).obj S.O :=
   haveI : (pushforwardCommRingFunctor t.toToposHom).IsEquivalence :=
     pushforwardCommRingFunctor_isEquivalence t.toToposHom ht.equiv
@@ -152,14 +152,14 @@ omit [X'.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- **The isomorphism `i⁻¹f'⁻¹t_*O_ℬ ≅ p⁻¹O_ℬ` is compatible with the structure maps**: followed
 by `p^♯ : p⁻¹O_ℬ ⟶ O` it is the structure map `i⁻¹f'⁻¹t_*O_ℬ ⟶ O` of `f̃`, the transpose of
 `Deformation.ToposThickening.relBaseLeftSharp`, when `θ` is the component of `Θ` at `O`. -/
-theorem relBaseLeftRingIso_hom_comp (ht : FirstOrderThickening t)
+theorem _root_.Stacks.Deformation.ToposThickening.relBaseLeftRingIso_hom_comp (ht : Stacks.Deformation.ToposThickening.FirstOrderThickening t)
     (hΘ : Θ.inv.app X.O = θ.inv) :
-    (relBaseLeftRingIso Θ ht).hom ≫ p.fSharpInverseImage =
+    (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom ≫ p.fSharpInverseImage =
       ((commRingImageAdjunction i.toToposHom).homEquiv _ _).symm
-        (relBaseLeftSharp i t f' p θ) := by
+        (Stacks.Deformation.ToposThickening.relBaseLeftSharp i t f' p θ) := by
   have : (pushforwardCommRingFunctor t.toToposHom).IsEquivalence :=
     pushforwardCommRingFunctor_isEquivalence t.toToposHom ht.equiv
-  have key := Adjunction.conjugateEquiv_symm_app_comp_homEquiv_symm
+  have key := Stacks.CategoryTheory.Adjunction.conjugateEquiv_symm_app_comp_homEquiv_symm
     ((commRingImageAdjunction f'.toToposHom).comp (commRingImageAdjunction i.toToposHom))
     ((commRingImageAdjunction t.toToposHom).comp (commRingImageAdjunction p.toToposHom)) Θ
     ((pushforwardCommRingFunctor t.toToposHom).map p.fSharp)
@@ -174,7 +174,7 @@ theorem relBaseLeftRingIso_hom_comp (ht : FirstOrderThickening t)
           ((commRingImageAdjunction t.toToposHom).counit.app S.O) ≫ p.fSharpInverseImage :=
     (commRingImageAdjunction p.toToposHom).homEquiv_naturality_left_symm _ _
   simp only [Equiv.symm_trans_apply, h₂] at key
-  simp only [relBaseLeftRingIso, Iso.trans_hom, Iso.symm_hom, asIso_inv, Functor.mapIso_hom,
+  simp only [Stacks.Deformation.ToposThickening.relBaseLeftRingIso, Iso.trans_hom, Iso.symm_hom, asIso_inv, Functor.mapIso_hom,
     asIso_hom, Category.assoc]
   rw [← h₃]
   refine Eq.trans (congrArg (CategoryStruct.comp _) key.symm) ?_
@@ -184,11 +184,11 @@ omit [X'.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [S'.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- The structure map of `f̃` in inverse-image form is the transpose of
 `Deformation.ToposThickening.relBaseLeftSharp`. -/
-theorem relBaseLeft_fSharpInverseImage :
-    (relBaseLeft i t f' p θ).fSharpInverseImage =
+theorem _root_.Stacks.Deformation.ToposThickening.relBaseLeft_fSharpInverseImage :
+    (Stacks.Deformation.ToposThickening.relBaseLeft i t f' p θ).fSharpInverseImage =
       ((commRingImageAdjunction i.toToposHom).homEquiv _ _).symm
-        (relBaseLeftSharp i t f' p θ) := by
-  unfold RingedToposHom.fSharpInverseImage relBaseLeft
+        (Stacks.Deformation.ToposThickening.relBaseLeftSharp i t f' p θ) := by
+  unfold RingedToposHom.fSharpInverseImage Stacks.Deformation.ToposThickening.relBaseLeft
   rfl
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -199,40 +199,40 @@ omit [X'.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 `i⁻¹f'⁻¹t_*O_ℬ` exactly when it is flat over `p⁻¹O_ℬ`: the two structure maps into `O` differ by
 the isomorphism `Deformation.ToposThickening.relBaseLeftRingIso`, and restriction of scalars along
 an isomorphism preserves flatness. -/
-theorem isFlat_restrictScalars_relBaseLeft_iff (ht : FirstOrderThickening t)
+theorem _root_.Stacks.Deformation.ToposThickening.isFlat_restrictScalars_relBaseLeft_iff (ht : Stacks.Deformation.ToposThickening.FirstOrderThickening t)
     (hΘ : Θ.inv.app X.O = θ.inv)
     (Q : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    AlgebraicGeometry.SheafOfModules.IsFlat
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
         ((SheafOfModules.restrictScalars
           ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
-            (relBaseLeft i t f' p θ).fSharpInverseImage)).obj Q) ↔
-      AlgebraicGeometry.SheafOfModules.IsFlat
+            (Stacks.Deformation.ToposThickening.relBaseLeft i t f' p θ).fSharpInverseImage)).obj Q) ↔
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
         ((SheafOfModules.restrictScalars
           ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
             p.fSharpInverseImage)).obj Q) := by
   have hmap : (sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
-        (relBaseLeft i t f' p θ).fSharpInverseImage =
-      ringMap (relBaseLeftRingIso Θ ht).hom ≫
+        (Stacks.Deformation.ToposThickening.relBaseLeft i t f' p θ).fSharpInverseImage =
+      ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom ≫
         (sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map p.fSharpInverseImage :=
     (congrArg (sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
-      ((relBaseLeft_fSharpInverseImage (i := i) (t := t) (f' := f') (p := p) (θ := θ)).trans
-        (relBaseLeftRingIso_hom_comp Θ ht hΘ).symm)).trans (Functor.map_comp _ _ _)
-  have hiter : (SheafOfModules.restrictScalars (ringMap (relBaseLeftRingIso Θ ht).hom ≫
+      ((Stacks.Deformation.ToposThickening.relBaseLeft_fSharpInverseImage (i := i) (t := t) (f' := f') (p := p) (θ := θ)).trans
+        (Stacks.Deformation.ToposThickening.relBaseLeftRingIso_hom_comp Θ ht hΘ).symm)).trans (Functor.map_comp _ _ _)
+  have hiter : (SheafOfModules.restrictScalars (ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom ≫
         (sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map p.fSharpInverseImage)).obj Q =
-      (SheafOfModules.restrictScalars (ringMap (relBaseLeftRingIso Θ ht).hom)).obj
+      (SheafOfModules.restrictScalars (ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom)).obj
         ((SheafOfModules.restrictScalars
           ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
             p.fSharpInverseImage)).obj Q) :=
     congrArg (fun G => G.obj Q) (Stacks.Sheaves.RingedToposModules.restrictScalars_comp
-      (ringMap (relBaseLeftRingIso Θ ht).hom)
+      (ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom)
       ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map p.fSharpInverseImage)).symm
-  refine (Iff.of_eq (congrArg AlgebraicGeometry.SheafOfModules.IsFlat
+  refine (Iff.of_eq (congrArg Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
     ((congrArg (fun m => (SheafOfModules.restrictScalars m).obj Q) hmap).trans hiter))).trans
-      ⟨fun h => ?_, fun h => isFlat_restrictScalars_of_iso (relBaseLeftRingIso Θ ht) _ h⟩
-  refine AlgebraicGeometry.SheafOfModules.isFlat_of_iso
+      ⟨fun h => ?_, fun h => Stacks.Deformation.ToposThickening.isFlat_restrictScalars_of_iso (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht) _ h⟩
+  refine Stacks.AlgebraicGeometry.SheafOfModules.isFlat_of_iso
     (Stacks.SheafOfModules.restrictScalarsSplitIso
-      (ringMap (relBaseLeftRingIso Θ ht).inv) (ringMap (relBaseLeftRingIso Θ ht).hom) ?_ _)
-    (isFlat_restrictScalars_of_iso (relBaseLeftRingIso Θ ht).symm _ h)
+      (ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).inv) (ringMap (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).hom) ?_ _)
+    (Stacks.Deformation.ToposThickening.isFlat_restrictScalars_of_iso (Stacks.Deformation.ToposThickening.relBaseLeftRingIso Θ ht).symm _ h)
   exact ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map_comp _ _).symm.trans
     ((congrArg (sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map
       (Iso.inv_hom_id _)).trans

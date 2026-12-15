@@ -49,17 +49,19 @@ suppose the comparison map is fppf locally bijective.
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every Zariski covering sieve is an fppf covering sieve. -/
-theorem Scheme.zariskiTopology_le_fppfTopology : zariskiTopology.{u} ≤ fppfTopology :=
-  Precoverage.toGrothendieck_mono zariskiPrecoverage_le_fppfPrecoverage
+theorem Scheme.zariskiTopology_le_fppfTopology : AlgebraicGeometry.Scheme.zariskiTopology.{u} ≤ AlgebraicGeometry.Scheme.fppfTopology :=
+  Precoverage.toGrothendieck_mono AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage
 
 /-- **The functor of points of a McQuillan formal scheme is a colimit of schemes along thickenings
 in fppf sheaves, as in Stacks 0AIU**: there are a nonempty directed preorder `Λ`, a system
@@ -70,11 +72,11 @@ induces an isomorphism of fppf sheafifications exactly when it is fppf locally b
 says that `h_𝔛` is the colimit of the `h_{X_λ}` in fppf sheaves. -/
 def McQuillanFormalScheme.IsFppfColimitOfThickenings (𝔛 : McQuillanFormalScheme.{u}) : Prop :=
   ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
-    (D : Λ ⥤ Scheme.{u}) (_ : ∀ ⦃i j : Λ⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening (D.map g))
+    (D : Λ ⥤ AlgebraicGeometry.Scheme.{u}) (_ : ∀ ⦃i j : Λ⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening (D.map g))
     (ι : D ⋙ yoneda ⟶ (Functor.const Λ).obj (mcQuillanFormalSchemePoints 𝔛)),
-    Presheaf.IsLocallyInjective Scheme.fppfTopology
+    Presheaf.IsLocallyInjective AlgebraicGeometry.Scheme.fppfTopology
         (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)) ∧
-      Presheaf.IsLocallySurjective Scheme.fppfTopology
+      Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.fppfTopology
         (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι))
 
 namespace McQuillanFormalScheme
@@ -82,14 +84,14 @@ namespace McQuillanFormalScheme
 open LocallyTopologicallyRingedSpace.IdealSheaf
 
 /-- Every element of the presheaf colimit over `T` comes from some stage. -/
-private theorem exists_colimit_ι_app_eq {J : Type u} [SmallCategory J] {F : J ⥤ Scheme.{u}}
-    (T : Scheme.{u}) (x : (colimit (F ⋙ yoneda)).obj (op T)) :
+private theorem exists_colimit_ι_app_eq {J : Type u} [SmallCategory J] {F : J ⥤ AlgebraicGeometry.Scheme.{u}}
+    (T : AlgebraicGeometry.Scheme.{u}) (x : (colimit (F ⋙ yoneda)).obj (op T)) :
     ∃ (l : J) (a : T ⟶ F.obj l), (colimit.ι (F ⋙ yoneda) l).app (op T) a = x :=
   Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves ((evaluation _ (Type u)).obj (op T)) (colimit.isColimit (F ⋙ yoneda))) x
 
 variable {𝔛 : McQuillanFormalScheme.{u}} {Λ : Type u} [Preorder Λ] [IsDirected Λ (· ≤ ·)]
-  [Nonempty Λ] {D : Λ ⥤ Scheme.{u}}
+  [Nonempty Λ] {D : Λ ⥤ AlgebraicGeometry.Scheme.{u}}
   (ι : D ⋙ yoneda ⟶ (Functor.const Λ).obj (mcQuillanFormalSchemePoints 𝔛))
   (hD : ∀ ⦃i j : Λ⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening (D.map g))
 
@@ -98,10 +100,10 @@ include hD in
 comparison map is locally injective: two morphisms `T → X_λ` with the same image in `h_𝔛` agree
 `J`-locally in the filtered colimit, hence after some transition `X_λ → X_μ`, which is a thickening
 and hence a monomorphism, and `h_{X_λ}` is a `J`-sheaf. -/
-theorem injective_coconeMap_app_of_isLocallyInjective (J : GrothendieckTopology Scheme.{u})
+theorem injective_coconeMap_app_of_isLocallyInjective (J : GrothendieckTopology AlgebraicGeometry.Scheme.{u})
     [J.Subcanonical]
     (hinj : Presheaf.IsLocallyInjective J (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι))) (l : Λ)
-    (T : Scheme.{u}) : Function.Injective ((ι.app l).app (op T)) := by
+    (T : AlgebraicGeometry.Scheme.{u}) : Function.Injective ((ι.app l).app (op T)) := by
   intro a b hab
   have hS := Presheaf.equalizerSieve_mem J
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι))
@@ -123,8 +125,8 @@ theorem injective_coconeMap_app_of_isLocallyInjective (J : GrothendieckTopology 
 omit [Nonempty Λ] in
 /-- If the stages are injective, so is the comparison map from the colimit: two elements of the
 colimit come from a common stage, the system being directed. -/
-theorem injective_colimitDesc_app (hι : ∀ (l : Λ) (T : Scheme.{u}),
-    Function.Injective ((ι.app l).app (op T))) (T : Scheme.{u}) :
+theorem injective_colimitDesc_app (hι : ∀ (l : Λ) (T : AlgebraicGeometry.Scheme.{u}),
+    Function.Injective ((ι.app l).app (op T))) (T : AlgebraicGeometry.Scheme.{u}) :
     Function.Injective ((colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)).app (op T)) := by
   intro x y hxy
   obtain ⟨l, a, rfl⟩ := exists_colimit_ι_app_eq T x
@@ -142,27 +144,27 @@ omit [IsDirected Λ (· ≤ ·)] [Nonempty Λ] in
 /-- If the comparison map is fppf locally surjective, every point of `𝔛` lifts to some stage along
 the members of an fppf covering. -/
 theorem exists_fppfCover_coconeMap_app_eq
-    (hsurj : Presheaf.IsLocallySurjective Scheme.fppfTopology
+    (hsurj : Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.fppfTopology
       (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)))
-    {T : Scheme.{u}} (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T)) :
-    ∃ (𝒰 : Scheme.Cover.{u} (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)) T)
+    {T : AlgebraicGeometry.Scheme.{u}} (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T)) :
+    ∃ (𝒰 : AlgebraicGeometry.Scheme.Cover.{u} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)) T)
       (m : 𝒰.I₀ → Λ) (a : ∀ j, 𝒰.X j ⟶ D.obj (m j)),
       ∀ j, (ι.app (m j)).app (op (𝒰.X j)) (a j) =
         (mcQuillanFormalSchemePoints 𝔛).map (𝒰.f j).op s := by
-  have hS := Presheaf.imageSieve_mem Scheme.fppfTopology
+  have hS := Presheaf.imageSieve_mem AlgebraicGeometry.Scheme.fppfTopology
     (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)) s
   have : MorphismProperty.IsStableUnderBaseChange
-      (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   have : MorphismProperty.ContainsIdentities
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) := ⟨fun _ => inferInstance⟩
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) := ⟨fun _ => inferInstance⟩
   have : MorphismProperty.IsMultiplicative
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) := {}
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) := {}
   have : MorphismProperty.IsMultiplicative
-      (@Flat ⊓ @LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.inf
-  obtain ⟨𝒰, h𝒰⟩ := Scheme.exists_cover_of_mem_grothendieckTopology
-    (P := @Flat ⊓ @LocallyOfFinitePresentation) hS
+  obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.exists_cover_of_mem_grothendieckTopology
+    (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) hS
   have hlift : ∀ j, ∃ (m : Λ) (a : 𝒰.X j ⟶ D.obj m), (ι.app m).app (op (𝒰.X j)) a =
       (mcQuillanFormalSchemePoints 𝔛).map (𝒰.f j).op s := by
     intro j
@@ -179,10 +181,10 @@ their lifts land in a common stage `X_μ`. The lifts agree on overlaps, the stag
 being injective, so they glue, `h_{X_μ}` being an fppf sheaf; the glued morphism maps to the point
 since `h_𝔛` is fpqc separated. -/
 theorem exists_coconeMap_app_eq_of_compactSpace
-    (hsurj : Presheaf.IsLocallySurjective Scheme.fppfTopology
+    (hsurj : Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.fppfTopology
       (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)))
-    (hι : ∀ (l : Λ) (T : Scheme.{u}), Function.Injective ((ι.app l).app (op T)))
-    {T : Scheme.{u}} [CompactSpace T] (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T)) :
+    (hι : ∀ (l : Λ) (T : AlgebraicGeometry.Scheme.{u}), Function.Injective ((ι.app l).app (op T)))
+    {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T] (s : (mcQuillanFormalSchemePoints 𝔛).obj (op T)) :
     ∃ (μ : Λ) (c : T ⟶ D.obj μ), (ι.app μ).app (op T) c = s := by
   classical
   obtain ⟨𝒰, m, a, ha⟩ := exists_fppfCover_coconeMap_app_eq ι hsurj s
@@ -198,18 +200,18 @@ theorem exists_coconeMap_app_eq_of_compactSpace
   have hb : ∀ j : t, (ι.app μ).app (op (𝒰.X j)) (b j) =
       (mcQuillanFormalSchemePoints 𝔛).map (𝒰.f j).op s := fun j =>
     (coconeMap_app_comp_map ι _ (a j)).trans (ha j)
-  have hbc : ∀ (j : t) {Z : Scheme.{u}} (g : Z ⟶ 𝒰.X j), (ι.app μ).app (op Z) (g ≫ b j) =
+  have hbc : ∀ (j : t) {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ 𝒰.X j), (ι.app μ).app (op Z) (g ≫ b j) =
       (mcQuillanFormalSchemePoints 𝔛).map (g ≫ 𝒰.f j).op s := fun j Z g =>
     (NatTrans.naturality_apply (ι.app μ) g.op (b j)).trans ((congrArg _ (hb j)).trans
       (Functor.map_comp_apply (mcQuillanFormalSchemePoints 𝔛) (𝒰.f j).op g.op s).symm)
   have hcov : Presieve.ofArrows (fun j : t => 𝒰.X j) (fun j => 𝒰.f j) ∈
-      Scheme.fppfPrecoverage T := by
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage T := by
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x => ?_, fun j => 𝒰.map_prop j⟩
     obtain ⟨j, hj, hx⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
     exact ⟨⟨j, hj⟩, hx⟩
   have hgen := Precoverage.generate_mem_toGrothendieck hcov
-  have hshD : Presieve.IsSheaf Scheme.fppfTopology (yoneda.obj (D.obj μ)) :=
+  have hshD : Presieve.IsSheaf AlgebraicGeometry.Scheme.fppfTopology (yoneda.obj (D.obj μ)) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
   have hcompat : Presieve.Arrows.Compatible (yoneda.obj (D.obj μ)) (fun j : t => 𝒰.f j) b := by
     intro i j Z gi gj hij
@@ -222,7 +224,7 @@ theorem exists_coconeMap_app_eq_of_compactSpace
   have hsep : Presieve.IsSeparatedFor (mcQuillanFormalSchemePoints 𝔛)
       (Presieve.ofArrows (fun j : t => 𝒰.X j) (fun j => 𝒰.f j)) :=
     Presieve.isSeparatedFor_iff_generate.mpr
-      (Presieve.isSeparated_of_le _ Scheme.fppfTopology_le_fpqcTopology
+      (Presieve.isSeparated_of_le _ AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology
         (isSeparated_fpqcTopology_mcQuillanFormalSchemePoints 𝔛) _ hgen)
   refine hsep.ext ?_
   rintro Y f ⟨j⟩
@@ -233,13 +235,13 @@ theorem exists_coconeMap_app_eq_of_compactSpace
 comparison map is Zariski locally surjective: over each affine open of a scheme, a point comes
 from a stage. -/
 theorem isLocallySurjective_zariskiTopology_of_fppfTopology
-    (hsurj : Presheaf.IsLocallySurjective Scheme.fppfTopology
+    (hsurj : Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.fppfTopology
       (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)))
-    (hι : ∀ (l : Λ) (T : Scheme.{u}), Function.Injective ((ι.app l).app (op T))) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology
+    (hι : ∀ (l : Λ) (T : AlgebraicGeometry.Scheme.{u}), Function.Injective ((ι.app l).app (op T))) :
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology
       (colimit.desc (D ⋙ yoneda) (Cocone.mk _ ι)) := by
   refine ⟨fun {T} s => ?_⟩
-  rw [Scheme.mem_grothendieckTopology_iff]
+  rw [AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
   refine ⟨T.affineCover, ?_⟩
   rintro _ _ ⟨j⟩
   obtain ⟨μ, c, hc⟩ := exists_coconeMap_app_eq_of_compactSpace ι hsurj hι
@@ -255,7 +257,7 @@ theorem McQuillanFormalScheme.isFppfColimitOfThickenings_iff (𝔛 : McQuillanFo
     𝔛.IsFppfColimitOfThickenings ↔ 𝔛.IsColimitOfThickenings := by
   refine ⟨fun ⟨Λ, _, _, _, D, hD, ι, hinj, hsurj⟩ => ?_,
     fun ⟨Λ, _, _, _, D, hD, ι, hinj, hsurj⟩ => ?_⟩
-  · have hι := injective_coconeMap_app_of_isLocallyInjective ι hD Scheme.fppfTopology hinj
+  · have hι := injective_coconeMap_app_of_isLocallyInjective ι hD AlgebraicGeometry.Scheme.fppfTopology hinj
     exact ⟨Λ, inferInstance, inferInstance, inferInstance, D, hD, ι,
       Presheaf.isLocallyInjective_of_injective _ _ fun ⟨T⟩ => injective_colimitDesc_app ι hι T,
       isLocallySurjective_zariskiTopology_of_fppfTopology ι hsurj hι⟩
@@ -266,3 +268,4 @@ theorem McQuillanFormalScheme.isFppfColimitOfThickenings_iff (𝔛 : McQuillanFo
 end AlgebraicGeometry
 
 end
+end Stacks

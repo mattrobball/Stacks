@@ -41,11 +41,13 @@ sequence `0 ⟶ B ⊗_A Ω_{A/R} ⟶ Ω_{B/R} ⟶ Ω_{B/A} ⟶ 0` is split exact
 * [Stacks Project, Tag 0FUM](https://stacks.math.columbia.edu/tag/0FUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum TensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {B : Type*} [CommRing B] {E : Type*} [AddCommGroup E] [Module B E]
   {H : Type*} [AddCommGroup H] [Module B H] {G : Type*} [AddCommGroup G] [Module B G]
@@ -53,8 +55,8 @@ variable {B : Type*} [CommRing B] {E : Type*} [AddCommGroup E] [Module B E]
 /-- The image of `⋀ʲ E` under a linear map lies in `⋀ʲ H`. -/
 theorem map_coe_mem (ι : E →ₗ[B] H) {j : ℕ} (x : ⋀[B]^j E) :
     ExteriorAlgebra.map ι (x : ExteriorAlgebra B E) ∈ ⋀[B]^j H := by
-  rw [← coe_map]
-  exact (map j ι x).property
+  rw [← exteriorPower.coe_map]
+  exact (exteriorPower.map j ι x).property
 
 /-- A wedge of an element of `⋀ʲ` with one of `⋀ᵐ` lies in `⋀ʲ⁺ᵐ`. -/
 theorem mul_mem_of_mem {j m n : ℕ} (h : j + m = n) {a b : ExteriorAlgebra B H}
@@ -112,15 +114,15 @@ theorem wedgeStep_mono (ι : E →ₗ[B] H) {k k' : ℕ} (hk : k ≤ k') (n : �
 image under `e ∘ ι`. -/
 theorem map_wedgeLeftMul {H' : Type*} [AddCommGroup H'] [Module B H'] (ι : E →ₗ[B] H)
     (e : H →ₗ[B] H') {j m n : ℕ} (h : j + m = n) (x : ⋀[B]^j E) (y : ⋀[B]^m H) :
-    map n e (wedgeLeftMul ι h x y) = wedgeLeftMul (e ∘ₗ ι) h x (map m e y) := by
+    exteriorPower.map n e (wedgeLeftMul ι h x y) = wedgeLeftMul (e ∘ₗ ι) h x (exteriorPower.map m e y) := by
   refine Subtype.ext ?_
-  rw [coe_map, coe_wedgeLeftMul, coe_wedgeLeftMul, coe_map, map_mul,
+  rw [exteriorPower.coe_map, coe_wedgeLeftMul, coe_wedgeLeftMul, exteriorPower.coe_map, map_mul,
     ← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map]
 
 /-- A linear map `e` with `e ∘ ι = ι'` carries the `k`-th step for `ι` into the one for `ι'`. -/
 private theorem wedgeStep_le_comap_map {H' : Type*} [AddCommGroup H'] [Module B H']
     (ι : E →ₗ[B] H) (ι' : E →ₗ[B] H') (e : H →ₗ[B] H') (he : e ∘ₗ ι = ι') (k n : ℕ) :
-    wedgeStep ι k n ≤ (wedgeStep ι' k n).comap (map n e) := by
+    wedgeStep ι k n ≤ (wedgeStep ι' k n).comap (exteriorPower.map n e) := by
   rw [wedgeStep_le_iff]
   intro j m h hj x y
   rw [Submodule.mem_comap, map_wedgeLeftMul, he]
@@ -132,14 +134,14 @@ under `⋀ⁿ e`. -/
 theorem wedgeStep_comap_map_of_comp_eq {H' : Type*} [AddCommGroup H'] [Module B H']
     (ι : E →ₗ[B] H) (ι' : E →ₗ[B] H') (e : H ≃ₗ[B] H') (he : e.toLinearMap ∘ₗ ι = ι')
     (k n : ℕ) :
-    wedgeStep ι k n = (wedgeStep ι' k n).comap (map n e.toLinearMap) := by
+    wedgeStep ι k n = (wedgeStep ι' k n).comap (exteriorPower.map n e.toLinearMap) := by
   refine le_antisymm (wedgeStep_le_comap_map ι ι' _ he k n) fun z hz => ?_
   have he' : e.symm.toLinearMap ∘ₗ ι' = ι := by
     rw [← he, ← LinearMap.comp_assoc]
     simp
   have hz' := wedgeStep_le_comap_map ι' ι _ he' k n hz
-  rw [Submodule.mem_comap, ← LinearMap.comp_apply, ← map_comp] at hz'
-  simpa [map_id] using hz'
+  rw [Submodule.mem_comap, ← LinearMap.comp_apply, ← exteriorPower.map_comp] at hz'
+  simpa [exteriorPower.map_id] using hz'
 
 /-! ### The split case -/
 
@@ -195,9 +197,9 @@ theorem blockComponent_prodBlock_of_ne {k m n : ℕ} (h : k + m = n)
 of the second. -/
 theorem prodBlock_tmul {k m n : ℕ} (h : k + m = n) (a : ⋀[B]^k E) (b : ⋀[B]^m G) :
     prodBlock h (a ⊗ₜ b) =
-      wedgeLeftMul (LinearMap.inl B E G) h a (map m (LinearMap.inr B E G) b) := by
+      wedgeLeftMul (LinearMap.inl B E G) h a (exteriorPower.map m (LinearMap.inr B E G) b) := by
   refine Subtype.ext ?_
-  rw [coe_prodBlock_tmul, coe_wedgeLeftMul, coe_map]
+  rw [coe_prodBlock_tmul, coe_wedgeLeftMul, exteriorPower.coe_map]
 
 /-- **The `k`-th block lies in the `k`-th step.** -/
 theorem prodBlock_mem_wedgeStep {k m n : ℕ} (h : k + m = n)
@@ -323,7 +325,7 @@ theorem map_zero_coe_eq_zero {j : ℕ} (hj : 1 ≤ j) (x : ⋀[B]^j E) :
 variable (B E G) in
 /-- The second projection `⋀ⁿ (E × G) ⟶ ⋀ⁿ G`. -/
 noncomputable abbrev sndPower (n : ℕ) : ⋀[B]^n (E × G) →ₗ[B] ⋀[B]^n G :=
-  map n (LinearMap.snd B E G)
+  exteriorPower.map n (LinearMap.snd B E G)
 
 /-- The first step lies in the kernel of the second projection. -/
 theorem wedgeStep_one_le_ker_sndPower (n : ℕ) :
@@ -332,22 +334,22 @@ theorem wedgeStep_one_le_ker_sndPower (n : ℕ) :
   intro j m h hj x y
   rw [LinearMap.mem_ker]
   refine Subtype.ext ?_
-  rw [coe_map, coe_wedgeLeftMul, map_mul, ← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map,
+  rw [exteriorPower.coe_map, coe_wedgeLeftMul, map_mul, ← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map,
     LinearMap.snd_comp_inl, map_zero_coe_eq_zero hj, zero_mul]
   rfl
 
 /-- On the block of bidegree `(0, n)` the second projection is `c ⊗ b ↦ c • b`. -/
 theorem sndPower_prodBlock_zero {n : ℕ} (a : ⋀[B]^0 E) (b : ⋀[B]^n G) :
-    sndPower B E G n (prodBlock (zero_add n) (a ⊗ₜ b)) = zeroEquiv B E a • b := by
-  obtain ⟨c, rfl⟩ := (zeroEquiv B E).symm.surjective a
+    sndPower B E G n (prodBlock (zero_add n) (a ⊗ₜ b)) = exteriorPower.zeroEquiv B E a • b := by
+  obtain ⟨c, rfl⟩ := (exteriorPower.zeroEquiv B E).symm.surjective a
   refine Subtype.ext ?_
-  rw [coe_map, coe_prodBlock_tmul, map_mul, LinearEquiv.apply_symm_apply,
+  rw [exteriorPower.coe_map, coe_prodBlock_tmul, map_mul, LinearEquiv.apply_symm_apply,
     ← AlgHom.comp_apply, ← AlgHom.comp_apply (ExteriorAlgebra.map (LinearMap.snd B E G)),
     ExteriorAlgebra.map_comp_map, ExteriorAlgebra.map_comp_map, LinearMap.snd_comp_inl,
     LinearMap.snd_comp_inr, ExteriorAlgebra.map_id, AlgHom.id_apply]
-  have hc : ((zeroEquiv B E).symm c : ExteriorAlgebra B E) =
+  have hc : ((exteriorPower.zeroEquiv B E).symm c : ExteriorAlgebra B E) =
       algebraMap B (ExteriorAlgebra B E) c := by
-    rw [zeroEquiv_symm_apply]
+    rw [exteriorPower.zeroEquiv_symm_apply]
     simp [Algebra.algebraMap_eq_smul_one]
   rw [hc, AlgHom.commutes, Submodule.coe_smul, Algebra.smul_def]
 
@@ -375,15 +377,16 @@ theorem ker_sndPower (n : ℕ) :
   have hinj : Function.Injective (sndPower B E G n ∘ₗ prodBlock (zero_add n)) := by
     have heq : sndPower B E G n ∘ₗ prodBlock (zero_add n) =
         (TensorProduct.lid B _).toLinearMap ∘ₗ
-          TensorProduct.map (zeroEquiv B E).toLinearMap LinearMap.id := by
+          TensorProduct.map (exteriorPower.zeroEquiv B E).toLinearMap LinearMap.id := by
       refine TensorProduct.ext' fun a b => ?_
       rw [LinearMap.comp_apply, sndPower_prodBlock_zero]
       simp
     rw [heq]
     exact (TensorProduct.lid B _).injective.comp
-      (TensorProduct.congr (zeroEquiv B E) (LinearEquiv.refl B _)).injective
+      (TensorProduct.congr (exteriorPower.zeroEquiv B E) (LinearEquiv.refl B _)).injective
   exact hinj (by rw [LinearMap.comp_apply, h0, map_zero])
 
 end exteriorPower
 
 end
+end Stacks

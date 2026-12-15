@@ -228,18 +228,18 @@ dimension one over a field, not either tag's own statement, and both are already
 this library — 01V9 on `Stacks.Tag01V9NumericalCriterion.smoothAt_tfae` and 02G1 on
 `AlgebraicGeometry.finrank_stalk_relativeDifferentials_eq_fiberDimensionAt`. -/
 theorem smoothOfRelativeDimension_one_of_topologicalKrullDim_eq_one (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [GeometricallyIrreducible f]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     (hdim : topologicalKrullDim X = ((1 : ℕ) : WithBot ℕ∞)) :
     SmoothOfRelativeDimension 1 f := by
   have : Subsingleton (Spec (CommRingCat.of k)) := by
     change Subsingleton (PrimeSpectrum k); infer_instance
   have : IrreducibleSpace X := GeometricallyIrreducible.irreducibleSpace_of_subsingleton f
-  have hrel : RelativeDimension f 1 :=
+  have hrel : AlgebraicGeometry.RelativeDimension f 1 :=
     relativeDimension_one_of_equidimensional k f
       (TopologicalSpace.Equidimensional.of_preirreducibleSpace X) (by rw [hdim]; norm_num)
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f 1 fun x => ?_
-  exact topologicalKrullDimAt_fiber_eq_of_relativeDimension f ⊤ 1
-    (RelativeDimension.comp_isOpenImmersion (⊤ : X.Opens).ι f hrel) x trivial
+  exact AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_relativeDimension f ⊤ 1
+    (AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (⊤ : X.Opens).ι f hrel) x trivial
 
 end Stacks.Curves
 
@@ -250,7 +250,7 @@ namespace Stacks.WeilCohomology
 /-- **A field is geometrically integral over itself.** The identity of `Spec k` is geometrically
 integral, because `k ⊗_k k'` is `k'`, a field, for every field extension `k'/k`. -/
 theorem geometricallyIntegral_id (k : Type u) [Field k] :
-    GeometricallyIntegral (𝟙 (Spec (CommRingCat.of k))) := by
+    AlgebraicGeometry.GeometricallyIntegral (𝟙 (Spec (CommRingCat.of k))) := by
   have h : Algebra.IsGeometricallyIntegral k k :=
     (Algebra.isGeometricallyIntegral_iff_isDomain_tensorProduct k k).2 fun k' _ _ =>
       (Algebra.TensorProduct.lid k k').toRingEquiv.isDomain_iff.mpr inferInstance
@@ -272,8 +272,8 @@ theorem isAbelianVariety_grpTrivial (k : Type u) [Field k] :
   have : LocallyOfFiniteType T.hom :=
     (inferInstance : LocallyOfFiniteType (𝟙 (Spec (CommRingCat.of k))))
   have : QuasiCompact T.hom := (inferInstance : QuasiCompact (𝟙 (Spec (CommRingCat.of k))))
-  have : IsIntegral T.left := (inferInstance : IsIntegral (Spec (CommRingCat.of k)))
-  have : GeometricallyIntegral T.hom := geometricallyIntegral_id k
+  have : AlgebraicGeometry.IsIntegral T.left := (inferInstance : AlgebraicGeometry.IsIntegral (Spec (CommRingCat.of k)))
+  have : AlgebraicGeometry.GeometricallyIntegral T.hom := geometricallyIntegral_id k
   have : AlgebraicGeometry.IsVariety k T.hom := ⟨⟩
   have : AlgebraicGeometry.IsProperVariety k T.hom := ⟨⟩
   exact ⟨⟩
@@ -310,7 +310,7 @@ def JacobianParametrization (k : Type u) [Field k] (n : ℤ) {X : Scheme.{u}}
   ∃ (A : CategoryTheory.Grp (Over (Spec (.of k))))
       (_ : AlgebraicGeometry.IsAbelianVariety k A.X)
       (φ : (Spec (.of k) ⟶ A.X.left) → Stacks.Picard.ofScheme X),
-    (∀ c : Stacks.Picard.ofScheme X, invertibleCurveDegreeHom k f hdim c = 0 →
+    (∀ c : Stacks.Picard.ofScheme X, AlgebraicGeometry.invertibleCurveDegreeHom k f hdim c = 0 →
         ∃ g : Spec (.of k) ⟶ A.X.left, g ≫ A.X.hom = 𝟙 (Spec (.of k)) ∧ φ g = c) ∧
       ∀ g g' : Spec (.of k) ⟶ A.X.left, g ≫ A.X.hom = 𝟙 (Spec (.of k)) →
         g' ≫ A.X.hom = 𝟙 (Spec (.of k)) →
@@ -326,7 +326,7 @@ zero map. Surjectivity onto the degree-zero classes is then the triviality hypot
 So the disclosed hypothesis has a model and is not an unprovable statement in disguise. -/
 theorem jacobianParametrization_of_degreeZero_trivial (k : Type u) [Field k] (n : ℤ)
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
-    (hker : ∀ c : Stacks.Picard.ofScheme X, invertibleCurveDegreeHom k f hdim c = 0 → c = 0) :
+    (hker : ∀ c : Stacks.Picard.ofScheme X, AlgebraicGeometry.invertibleCurveDegreeHom k f hdim c = 0 → c = 0) :
     JacobianParametrization k n f hdim :=
   ⟨CategoryTheory.Grp.trivial (Over (Spec (.of k))), isAbelianVariety_grpTrivial k, fun _ => 0,
     fun c hc => ⟨(𝟙 (Spec (.of k)) :
@@ -340,7 +340,7 @@ quantified over all curves. See `Stacks.WeilCohomology.JacobianParametrization` 
 asserts, why no declaration of this library proves it, and why it is not vacuous. -/
 def HasJacobianParametrizations (k : Type u) [Field k] (n : ℤ) : Prop :=
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f] (hdim : topologicalKrullDim X ≤ 1),
+    [AlgebraicGeometry.GeometricallyIrreducible f] (hdim : topologicalKrullDim X ≤ 1),
     JacobianParametrization k n f hdim
 
 /-! ### The sections of a proper smooth geometrically irreducible scheme -/
@@ -365,9 +365,9 @@ statement is left at the hypotheses its proof uses rather than at the dimension-
 `Stacks.WeilCohomology.RationalPointDifferenceDivisible` hands on. -/
 @[sga "1 IX 6.1" "special case", sga "7 X 1.13" "H^0(Y,O_Y)=k"]
 theorem curveHasOneDimensionalSections (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [GeometricallyIrreducible f] :
-    Module.finrank k (structureSheafCohomology f 0) = 1 := by
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
+    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology f 0) = 1 := by
+  have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
   have : GeometricallyConnected f := by
     rw [GeometricallyConnected.eq_geometrically]
     intro K _ y Z fst snd hpull
@@ -380,8 +380,8 @@ theorem curveHasOneDimensionalSections (k : Type u) [Field k] {X : Scheme.{u}}
   have hbij : Function.Bijective (algebraMap k Γ(X, ⊤)) := by
     rw [RingHom.algebraMap_toAlgebra]
     exact ConcreteCategory.bijective_of_isIso _
-  rw [(structureSheafCohomologyIsoCohomologyOverField k f 0).toLinearEquiv.finrank_eq,
-    finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k f,
+  rw [(AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k f 0).toLinearEquiv.finrank_eq,
+    AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections k f,
     ← (AlgEquiv.ofBijective (Algebra.ofId k Γ(X, ⊤)) hbij).toLinearEquiv.finrank_eq,
     Module.finrank_self]
 
@@ -438,14 +438,14 @@ theorem rationalPointDifferenceDivisible_one (k : Type u) [Field k] [IsSepClosed
   have hdimle : topologicalKrullDim X ≤ 1 := by rw [hdim]; norm_num
   have : SmoothOfRelativeDimension 1 f :=
     Stacks.Curves.smoothOfRelativeDimension_one_of_topologicalKrullDim_eq_one k f hdim
-  obtain ⟨c, hdeg, hc⟩ := exists_curvePicardToChowZero_eq_rationalPointChowClass_sub k f hdimle
+  obtain ⟨c, hdeg, hc⟩ := AlgebraicGeometry.exists_curvePicardToChowZero_eq_rationalPointChowClass_sub k f hdimle
     (curveHasOneDimensionalSections k f) x x' hx hx'
   obtain ⟨A, hAV, φ, hsurj, hcompat⟩ := hJac f hdimle
   have := hAV
   obtain ⟨g, hg, hφg⟩ := hsurj c hdeg
   obtain ⟨g', hg'sec, hg'eq⟩ := Stacks.Groupoids.exists_comp_zpow_id_left_eq_of_isSepClosed A.X
     (h03RP A.X) n hn g hg
-  exact ⟨curvePicardToChowZero k f (φ g'), by
+  exact ⟨AlgebraicGeometry.curvePicardToChowZero k f (φ g'), by
     rw [← hc, ← hφg, hcompat g g' hg hg'sec hg'eq, map_zsmul]⟩
 
 end Stacks.WeilCohomology

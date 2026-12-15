@@ -96,7 +96,7 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.CategoryTheory
 
-open _root_.CategoryTheory
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory
 
 universe v₁ u₁
 
@@ -133,13 +133,13 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transports at the level of objects -/
 
 section Obj
 
-variable {U V W : AlgebraicSpaces B S hS}
+variable {U V W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The transport along an equality of morphisms, read at a sheaf, is the transport between
 that sheaf's two direct images.**  The left-hand side is the transport between the two direct
@@ -149,12 +149,12 @@ The two are equal, and only the right-hand side is affordable: identifying two d
 bracketed spellings of one morphism inside an `eqToHom` costs, at functor level, an unfolding of
 `AlgebraicGeometry.Space.smallToposMorphismTypeU`, and at object level nothing.  See the
 implementation notes. -/
-theorem eqToIso_pushforward_hom_app {k₁ k₂ : U ⟶ V} (e : k₁ = k₂)
-    (F : Sheaf (SmallEtale.topology B S hS U.obj) (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eqToIso_pushforward_hom_app {k₁ k₂ : U ⟶ V} (e : k₁ = k₂)
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Type u)) :
     (eqToIso (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward) e)).hom.app F =
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward) e)).hom.app F =
       eqToHom (congrArg
-        (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) e) := by
+        (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) e) := by
   subst e
   simp
 
@@ -162,20 +162,20 @@ theorem eqToIso_pushforward_hom_app {k₁ k₂ : U ⟶ V} (e : k₁ = k₂)
 with object-level transports.  This is
 `AlgebraicGeometry.Space.map_eqToIso_comp_smallToposMorphismTypeU_comp` respelled so that no
 transport between direct image functors occurs. -/
-theorem map_eqToHom_comp_smallToposMorphismTypeU_comp {k₁ k₂ : U ⟶ V} (e : k₁ = k₂) (q : V ⟶ W)
-    (e' : k₁ ≫ q = k₂ ≫ q) (F : Sheaf (SmallEtale.topology B S hS U.obj) (Type u)) :
-    (smallToposMorphismTypeU B S hS q).pushforward.map
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_eqToHom_comp_smallToposMorphismTypeU_comp {k₁ k₂ : U ⟶ V} (e : k₁ = k₂) (q : V ⟶ W)
+    (e' : k₁ ≫ q = k₂ ≫ q) (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
           (eqToHom (congrArg
-            (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) e)) ≫
-        (smallToposMorphismTypeU_comp B S hS k₂ q).hom.app F =
-      (smallToposMorphismTypeU_comp B S hS k₁ q).hom.app F ≫
+            (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) e)) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS k₂ q).hom.app F =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS k₁ q).hom.app F ≫
         eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) e') := by
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) e') := by
   subst e
   have he' : e' = rfl := rfl
   subst he'
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.comp_id]
-  exact Category.id_comp ((smallToposMorphismTypeU_comp B S hS k₁ q).hom.app F)
+  exact Category.id_comp ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS k₁ q).hom.app F)
 
 /-- **A transport along an equality of the second morphism crosses the composition
 isomorphism**, with object-level transports.  This is
@@ -185,20 +185,20 @@ Because the transport is object-level, this fires at `g₁ := a' ≫ q` and `g�
 *left*-bracketed equality `(i ≫ a') ≫ q = (i ≫ b') ≫ q` supplied for `e'`, which is what the
 first slot's lemma produces.  That coercion is the one the kernel could not afford at functor
 level. -/
-theorem eqToHom_comp_smallToposMorphismTypeU_comp (i : U ⟶ V) {g₁ g₂ : V ⟶ W} (e : g₁ = g₂)
-    (e' : i ≫ g₁ = i ≫ g₂) (F : Sheaf (SmallEtale.topology B S hS U.obj) (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eqToHom_comp_smallToposMorphismTypeU_comp (i : U ⟶ V) {g₁ g₂ : V ⟶ W} (e : g₁ = g₂)
+    (e' : i ≫ g₁ = i ≫ g₂) (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Type u)) :
     eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj
-            ((smallToposMorphismTypeU B S hS i).pushforward.obj F)) e) ≫
-        (smallToposMorphismTypeU_comp B S hS i g₂).hom.app F =
-      (smallToposMorphismTypeU_comp B S hS i g₁).hom.app F ≫
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj
+            ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i).pushforward.obj F)) e) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i g₂).hom.app F =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i g₁).hom.app F ≫
         eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) e') := by
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) e') := by
   subst e
   have he' : e' = rfl := rfl
   subst he'
   simp only [eqToHom_refl, Category.comp_id]
-  exact Category.id_comp ((smallToposMorphismTypeU_comp B S hS i g₁).hom.app F)
+  exact Category.id_comp ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i g₁).hom.app F)
 
 end Obj
 
@@ -206,7 +206,7 @@ end Obj
 
 section Cocycle
 
-variable {U V W Z : AlgebraicSpaces B S hS}
+variable {U V W Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The cocycle chase at an arbitrary inclusion.**  The three factors of the comparison of
 [Stacks Project, Tag 05ZM] on a sheaf `i_*F` — the composition isomorphism at `(i, a')`, the
@@ -218,34 +218,34 @@ No thickening is involved and the comparison of Tag 05ZM does not appear: the in
 associativity cocycle `AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_assoc` of
 [Stacks Project, Tag 03G2] part (3) at `(i, a', q)` and at `(i, b', q)`, and the two slots'
 bookkeeping lemmas. -/
-theorem smallToposMorphismTypeU_comp_postcomp_cocycle (i : U ⟶ V) (a' b' : V ⟶ W) (q : W ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_postcomp_cocycle (i : U ⟶ V) (a' b' : V ⟶ W) (q : W ⟶ Z)
     (h : i ≫ a' = i ≫ b') (hq : a' ≫ q = b' ≫ q) (h' : (i ≫ a') ≫ q = (i ≫ b') ≫ q)
-    (F : Sheaf (SmallEtale.topology B S hS U.obj) (Type u)) :
-    (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallToposMorphismTypeU_comp B S hS i a').hom.app F) ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i a').hom.app F) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
           (eqToHom (congrArg
-            (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) h)) ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallToposMorphismTypeU_comp B S hS i b').inv.app F) ≫
-        (smallToposMorphismTypeU_comp B S hS b' q).hom.app
-          ((smallToposMorphismTypeU B S hS i).pushforward.obj F) =
-      (smallToposMorphismTypeU_comp B S hS a' q).hom.app
-          ((smallToposMorphismTypeU B S hS i).pushforward.obj F) ≫
+            (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) h)) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i b').inv.app F) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS b' q).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i).pushforward.obj F) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a' q).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i).pushforward.obj F) ≫
         eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj
-            ((smallToposMorphismTypeU B S hS i).pushforward.obj F)) hq) := by
-  have hBi : (smallToposMorphismTypeU B S hS q).pushforward.map
-        ((smallToposMorphismTypeU_comp B S hS i b').inv.app F) ≫
-      (smallToposMorphismTypeU B S hS q).pushforward.map
-        ((smallToposMorphismTypeU_comp B S hS i b').hom.app F) = 𝟙 _ := by
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj
+            ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i).pushforward.obj F)) hq) := by
+  have hBi : (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i b').inv.app F) ≫
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i b').hom.app F) = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   exact Stacks.CategoryTheory.comp_eq_of_cocycle_chase _ _ _ _ _
-    ((smallToposMorphismTypeU_comp B S hS i (b' ≫ q)).app F) _ _ _ _ _ _
-    hBi (smallToposMorphismTypeU_comp_assoc B S hS i b' q F)
-    (smallToposMorphismTypeU_comp_assoc B S hS i a' q F)
-    (map_eqToHom_comp_smallToposMorphismTypeU_comp B S hS h q h' F)
-    (eqToHom_comp_smallToposMorphismTypeU_comp B S hS i hq h' F)
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS i (b' ≫ q)).app F) _ _ _ _ _ _
+    hBi (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_assoc B S hS i b' q F)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_assoc B S hS i a' q F)
+    (Stacks.AlgebraicGeometry.Space.map_eqToHom_comp_smallToposMorphismTypeU_comp B S hS h q h' F)
+    (Stacks.AlgebraicGeometry.Space.eqToHom_comp_smallToposMorphismTypeU_comp B S hS i hq h' F)
 
 end Cocycle
 
@@ -253,9 +253,9 @@ end Cocycle
 
 section Restrict
 
-variable {X' Y' Bb : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
-  (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
-  (h : IsThickening.inclusion B S hS hG ≫ a' = IsThickening.inclusion B S hS hG ≫ b')
+variable {X' Y' Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
+  (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
+  (h : Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ a' = Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ b')
 
 /-- **The comparison of the two direct images of [Stacks Project, Tag 05ZM], read through
 `q_*`, is the comparison induced by `a' ≫ q = b' ≫ q`** — in the form with no inverse: followed
@@ -268,58 +268,58 @@ along the inclusion of the thickening being an equivalence; and there the compar
 is the composite of three factors by
 `AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward`, so
 `AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_postcomp_cocycle` applies. -/
-theorem whiskerRight_smallEtalePushforwardIsoOfRestrictEq_comp (q : Y' ⟶ Bb)
+theorem _root_.Stacks.AlgebraicGeometry.Space.whiskerRight_smallEtalePushforwardIsoOfRestrictEq_comp (q : Y' ⟶ Bb)
     (hq : a' ≫ q = b' ≫ q) :
-    Functor.whiskerRight (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom
-          (smallToposMorphismTypeU B S hS q).pushforward ≫
-        (smallToposMorphismTypeU_comp B S hS b' q).hom =
-      (smallToposMorphismTypeU_comp B S hS a' q).hom ≫
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS b' q).hom =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a' q).hom ≫
         (eqToIso (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward) hq)).hom := by
-  let := isEquivalence_smallEtaleDirectImage_of_isThickening B S hS hG
-  refine NatTrans.ext_of_essSurj
-    (smallToposMorphismTypeU B S hS (IsThickening.inclusion B S hS hG)).pushforward
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward) hq)).hom := by
+  let := Stacks.AlgebraicGeometry.Space.isEquivalence_smallEtaleDirectImage_of_isThickening B S hS hG
+  refine Stacks.CategoryTheory.NatTrans.ext_of_essSurj
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward
     (fun F => ?_)
-  have e0 : (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-        ((smallToposMorphismTypeU B S hS
-          (IsThickening.inclusion B S hS hG)).pushforward.obj F) =
-      (smallToposMorphismTypeU_comp B S hS
-            (IsThickening.inclusion B S hS hG) a').hom.app F ≫
+  have e0 : (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+          (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a').hom.app F ≫
         eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) h) ≫
-        (smallToposMorphismTypeU_comp B S hS
-          (IsThickening.inclusion B S hS hG) b').inv.app F := by
-    rw [smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward,
-      ← eqToIso_pushforward_hom_app B S hS h F]
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) h) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS
+          (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b').inv.app F := by
+    rw [Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward,
+      ← Stacks.AlgebraicGeometry.Space.eqToIso_pushforward_hom_app B S hS h F]
     exact NatTrans.congr_app
-      (congrArg Iso.hom (smallEtaleCompPushforwardIsoOfRestrictEq_eq B S hS hG a' b' h)) F
-  have e2 : (smallToposMorphismTypeU B S hS q).pushforward.map
-        ((smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          ((smallToposMorphismTypeU B S hS
-            (IsThickening.inclusion B S hS hG)).pushforward.obj F)) =
-      (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallToposMorphismTypeU_comp B S hS
-            (IsThickening.inclusion B S hS hG) a').hom.app F) ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map
+      (congrArg Iso.hom (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq_eq B S hS hG a' b' h)) F
+  have e2 : (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F)) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a').hom.app F) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
           (eqToHom (congrArg
-            (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj F) h)) ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallToposMorphismTypeU_comp B S hS
-            (IsThickening.inclusion B S hS hG) b').inv.app F) := by
+            (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj F) h)) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b').inv.app F) := by
     exact (congrArg _ e0).trans
       ((Functor.map_comp _ _ _).trans (congrArg _ (Functor.map_comp _ _ _)))
-  exact (congrArg (fun m => m ≫ (smallToposMorphismTypeU_comp B S hS b' q).hom.app
-        ((smallToposMorphismTypeU B S hS
-          (IsThickening.inclusion B S hS hG)).pushforward.obj F)) e2).trans
-    ((smallToposMorphismTypeU_comp_postcomp_cocycle B S hS
-        (IsThickening.inclusion B S hS hG) a' b' q h hq
+  exact (congrArg (fun m => m ≫ (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS b' q).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+          (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F)) e2).trans
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_postcomp_cocycle B S hS
+        (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a' b' q h hq
         (congrArg (fun k => k ≫ q) h) F).trans
-      (congrArg (fun m => (smallToposMorphismTypeU_comp B S hS a' q).hom.app
-          ((smallToposMorphismTypeU B S hS
-            (IsThickening.inclusion B S hS hG)).pushforward.obj F) ≫ m)
-        (eqToIso_pushforward_hom_app B S hS hq
-          ((smallToposMorphismTypeU B S hS
-            (IsThickening.inclusion B S hS hG)).pushforward.obj F)).symm))
+      (congrArg (fun m => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a' q).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F) ≫ m)
+        (Stacks.AlgebraicGeometry.Space.eqToIso_pushforward_hom_app B S hS hq
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS
+            (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)).pushforward.obj F)).symm))
 
 /-- **The same read at an arbitrary sheaf**, which is the form a consumer uses: the comparison
 of [Stacks Project, Tag 05ZM] at `X`, pushed forward along `q` and followed by the composition
@@ -329,18 +329,18 @@ along `a' ≫ q = b' ≫ q`.
 Nothing is known about the comparison of Tag 05ZM at a sheaf which is not a direct image along
 the inclusion; what is known is this equation, and it holds at every sheaf because both sides
 are natural. -/
-theorem map_smallEtalePushforwardIsoOfRestrictEq_hom_app (q : Y' ⟶ Bb)
-    (hq : a' ≫ q = b' ≫ q) (X : Sheaf (SmallEtale.topology B S hS X'.obj) (Type u)) :
-    (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app X) ≫
-        (smallToposMorphismTypeU_comp B S hS b' q).hom.app X =
-      (smallToposMorphismTypeU_comp B S hS a' q).hom.app X ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_smallEtalePushforwardIsoOfRestrictEq_hom_app (q : Y' ⟶ Bb)
+    (hq : a' ≫ q = b' ≫ q) (X : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X'.obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app X) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS b' q).hom.app X =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a' q).hom.app X ≫
         eqToHom (congrArg
-          (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj X) hq) :=
+          (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj X) hq) :=
   (NatTrans.congr_app
-      (whiskerRight_smallEtalePushforwardIsoOfRestrictEq_comp B S hS hG a' b' h q hq) X).trans
-    (congrArg (fun m => (smallToposMorphismTypeU_comp B S hS a' q).hom.app X ≫ m)
-      (eqToIso_pushforward_hom_app B S hS hq X))
+      (Stacks.AlgebraicGeometry.Space.whiskerRight_smallEtalePushforwardIsoOfRestrictEq_comp B S hS hG a' b' h q hq) X).trans
+    (congrArg (fun m => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a' q).hom.app X ≫ m)
+      (Stacks.AlgebraicGeometry.Space.eqToIso_pushforward_hom_app B S hS hq X))
 
 /-- **The two structure maps of two lifts agree after the comparison of [Stacks Project,
 Tag 05ZM], once both are read on the structure sheaf of the base** — at the level of sheaves of
@@ -360,35 +360,35 @@ structure sheaf of `Bb`, and so is a `Bb`-derivation — the content of hypothes
 `AlgebraicGeometry.Space.structureSharpPush_comp_smallEtalePushforwardIsoOfRestrictEq`, which
 composes with the structure map of the inclusion and so says nothing a difference landing in the
 defining ideal does not already say, this is read against `𝒪_{Bb}` and is the real content. -/
-theorem structureSharpPush_comp_map_smallEtalePushforwardIsoOfRestrictEq (q : Y' ⟶ Bb)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_map_smallEtalePushforwardIsoOfRestrictEq (q : Y' ⟶ Bb)
     (hq : a' ≫ q = b' ≫ q) :
-    structureSharpPush B S hS q ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map (structureSharpPush B S hS a') ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map
-          ((smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-            (structureSetSheaf B S hS X')) =
-      structureSharpPush B S hS q ≫
-        (smallToposMorphismTypeU B S hS q).pushforward.map (structureSharpPush B S hS b') := by
+    Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS q ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a') ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map
+          ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+            (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X')) =
+      Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS q ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS b') := by
   refine (Iso.cancel_iso_hom_right _ _
-    ((smallToposMorphismTypeU_comp B S hS b' q).app (structureSetSheaf B S hS X'))).mp ?_
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS b' q).app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X'))).mp ?_
   refine Eq.trans ?_ (((Category.assoc _ _ _).trans
-    (structureSharpPush_comp B S hS b' q)).symm)
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp B S hS b' q)).symm)
   refine ((Category.assoc _ _ _).trans
-    (congrArg (fun m => structureSharpPush B S hS q ≫ m) (Category.assoc _ _ _))).trans ?_
-  refine (congrArg (fun m => structureSharpPush B S hS q ≫
-      (smallToposMorphismTypeU B S hS q).pushforward.map (structureSharpPush B S hS a') ≫ m)
-    (map_smallEtalePushforwardIsoOfRestrictEq_hom_app B S hS hG a' b' h q hq
-      (structureSetSheaf B S hS X'))).trans ?_
+    (congrArg (fun m => Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS q ≫ m) (Category.assoc _ _ _))).trans ?_
+  refine (congrArg (fun m => Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS q ≫
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS q).pushforward.map (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a') ≫ m)
+    (Stacks.AlgebraicGeometry.Space.map_smallEtalePushforwardIsoOfRestrictEq_hom_app B S hS hG a' b' h q hq
+      (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X'))).trans ?_
   refine (((Category.assoc _ _ _).trans
-    (congrArg (fun m => structureSharpPush B S hS q ≫ m)
+    (congrArg (fun m => Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS q ≫ m)
       (Category.assoc _ _ _))).symm).trans ?_
   refine (congrArg (fun m => m ≫ eqToHom (congrArg
-      (fun k => (smallToposMorphismTypeU B S hS k).pushforward.obj
-        (structureSetSheaf B S hS X')) hq))
-    (structureSharpPush_comp B S hS a' q)).trans ?_
-  exact (congrArg (fun m => structureSharpPush B S hS (a' ≫ q) ≫ m)
-      (eqToIso_pushforward_hom_app B S hS hq (structureSetSheaf B S hS X')).symm).trans
-    (structureSharpPush_comp_eqToIso_hom_app B S hS hq)
+      (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward.obj
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X')) hq))
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp B S hS a' q)).trans ?_
+  exact (congrArg (fun m => Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (a' ≫ q) ≫ m)
+      (Stacks.AlgebraicGeometry.Space.eqToIso_pushforward_hom_app B S hS hq (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X')).symm).trans
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_eqToIso_hom_app B S hS hq)
 
 end Restrict
 

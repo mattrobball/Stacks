@@ -49,15 +49,16 @@ change for `U ⟶ Spec A` followed by an isomorphism.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
-open StacksDraft.DerivedInverseLimit (derivedBaseChangeComparison)
+open _root_.Stacks.StacksDraft.DerivedInverseLimit (derivedBaseChangeComparison)
 
 universe u
 
@@ -66,6 +67,7 @@ attribute [-instance] SheafOfModules.hasDerivedCategory
   ModuleCat.hasDerivedCategory
 
 namespace AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : DerivedExistenceSituation.{u}) (U : S.X.left.Opens) (n : ℕ)
 
@@ -73,8 +75,8 @@ variable (S : DerivedExistenceSituation.{u}) (U : S.X.left.Opens) (n : ℕ)
 theorem levelOpenInclusion_comp_ι :
     (S.levelOpenInclusion U n).toLRSHom.toShHom ≫ U.ι.toLRSHom.toShHom =
       (S.levelOpen U n).ι.toLRSHom.toShHom ≫ S.levelInclusion n := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-    congrArg (fun t => t.toLRSHom.toShHom) (morphismRestrict_ι (schemeProjection S.system S.X n) U)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+    congrArg (fun t => t.toLRSHom.toShHom) (AlgebraicGeometry.morphismRestrict_ι (schemeProjection S.system S.X n) U)
 
 /-- The restriction to `Uₙ` of a map `c : Liₙ^*K ⟶ Kₙ`, read as a map out of the pullback of
 `K|_U` along `Uₙ ⟶ U`. -/
@@ -165,3 +167,4 @@ theorem isIso_derivedBaseChangeComparison_derivedSections (hU : IsCompact (U : S
 end AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation
 
 end
+end Stacks

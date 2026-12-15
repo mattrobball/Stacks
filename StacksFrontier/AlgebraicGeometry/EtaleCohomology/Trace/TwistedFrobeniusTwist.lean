@@ -170,7 +170,7 @@ def twistedFrobeniusCohomologyEndo (K : CochainComplex.Plus (EtaleModules.{u, r}
       (etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar K)) :=
-  Functor.derivedTwistEndo
+  CategoryTheory.Functor.derivedTwistEndo
     (etaleModuleDirectImage.{u, r} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -223,7 +223,7 @@ theorem perfectDerivedTrace_twistedFrobeniusCohomologyEndo_X₂_eq_add
           (twistedFrobeniusCohomologyEndo.{u, r} Λ Y σ kbar p q hcard ⟨S.X₁, h₁⟩ ε.τ₁)) +
         CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hp₃⟩ (DerivedCategory.Plus.ι.map
           (twistedFrobeniusCohomologyEndo.{u, r} Λ Y σ kbar p q hcard ⟨S.X₃, h₃⟩ ε.τ₃)) :=
-  Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
+  CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add.{r, u + 1}
     (etaleModuleDirectImage.{u, r} Λ (twistedGeometricFrobenius Y σ kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))

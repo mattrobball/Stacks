@@ -43,9 +43,11 @@ with an element of the image modulo `q`", which is what the Chinese remainder st
 `RingHom.exists_sub_mem_of_surjective_quotientMap` converts the quotient-map form into it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
@@ -138,3 +140,4 @@ theorem bijective_of_bijective_comap_of_forall_surjective_quotientMap [IsReduced
 end RingHom
 
 end
+end Stacks

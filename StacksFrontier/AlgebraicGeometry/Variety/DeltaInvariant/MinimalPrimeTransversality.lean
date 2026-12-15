@@ -24,11 +24,13 @@ ideal of `A`: the two branches through the closed point meet transversally.
 * [Stacks Project, Tag 0C4A](https://stacks.math.columbia.edu/tag/0C4A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- For two distinct minimal primes `p` and `q` of a reduced local ring `A` with finitely many
 minimal primes and delta invariant one, the length of `A ⧸ (p ⊔ q)` is at most the delta
@@ -184,3 +186,4 @@ public theorem sup_eq_maximalIdeal_of_mem_minimalPrimes_of_deltaInvariant_eq_one
 end Ring
 
 end
+end Stacks

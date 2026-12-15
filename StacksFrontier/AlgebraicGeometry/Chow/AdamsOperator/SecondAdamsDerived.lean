@@ -111,10 +111,10 @@ universe u
 
 /-- If a morphism `g : X ⟶ X'` of arrows of modules, with `X'` of zero source, is surjective on
 targets and `X₀ → X₁ → X'₁` is exact, then `g` induces an isomorphism of cokernels. -/
-theorem CategoryTheory.ComposableArrows.isIso_cokernelFunctor_map_of_exact {A : Type u} [Ring A]
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.isIso_cokernelFunctor_map_of_exact {A : Type u} [Ring A]
     {X X' : ComposableArrows (ModuleCat.{u} A) 1} (g : X ⟶ X') (hX' : IsZero X'.left)
     (hex : Function.Exact X.hom (g.app 1)) (hsurj : Function.Surjective (g.app 1)) :
-    IsIso (cokernelFunctor.map g) := by
+    IsIso (Stacks.CategoryTheory.ComposableArrows.cokernelFunctor.map g) := by
   have hπ : IsIso (cokernel.π X'.hom) := cokernel.π_of_zero (hX'.eq_of_src _ _)
   have hπX : Function.Surjective (cokernel.π X.hom) :=
     (ModuleCat.epi_iff_surjective _).1 inferInstance
@@ -122,9 +122,9 @@ theorem CategoryTheory.ComposableArrows.isIso_cokernelFunctor_map_of_exact {A : 
     (ModuleCat.mono_iff_injective _).1 inferInstance
   have hπX's : Function.Surjective (cokernel.π X'.hom) :=
     (ModuleCat.epi_iff_surjective _).1 inferInstance
-  have h : cokernel.π X.hom ≫ cokernelFunctor.map g = g.app 1 ≫ cokernel.π X'.hom :=
+  have h : cokernel.π X.hom ≫ Stacks.CategoryTheory.ComposableArrows.cokernelFunctor.map g = g.app 1 ≫ cokernel.π X'.hom :=
     cokernel.π_desc _ _ _
-  have hcomp : ∀ x, (cokernelFunctor.map g) (cokernel.π X.hom x) =
+  have hcomp : ∀ x, (Stacks.CategoryTheory.ComposableArrows.cokernelFunctor.map g) (cokernel.π X.hom x) =
       cokernel.π X'.hom (g.app 1 x) := fun x => ConcreteCategory.congr_hom h x
   refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨fun z₁ z₂ h => ?_, fun z => ?_⟩
   · obtain ⟨x₁, rfl⟩ := hπX z₁
@@ -211,9 +211,9 @@ theorem isIso_cokernelFunctor_map_arrowSectionsMap [F'.IsQuasicoherent] [F.IsQua
     {F'' G₀ : Y.Modules} [F''.IsQuasicoherent] (u : F' ⟶ F) (v : F ⟶ F'') (huv : u ≫ v = 0)
     (hS : (ShortComplex.mk u v huv).ShortExact) (g₀ : G₀ ⟶ F'') (hG₀ : IsZero G₀)
     (w : u ≫ v = 0 ≫ g₀) (U : Y.affineOpens) :
-    IsIso (ComposableArrows.cokernelFunctor.map (arrowSectionsMap 0 v w U)) := by
+    IsIso (CategoryTheory.ComposableArrows.cokernelFunctor.map (arrowSectionsMap 0 v w U)) := by
   have := hS.epi_g
-  refine ComposableArrows.isIso_cokernelFunctor_map_of_exact _
+  refine CategoryTheory.ComposableArrows.isIso_cokernelFunctor_map_of_exact _
     (isZero_arrowSections_left g₀ hG₀ U) (fun y => ⟨fun hy => ?_, ?_⟩)
     (Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen Y v U U.property)
   · exact Stacks.CechElementChase.exists_app_map_f_eq _ _ hS U y hy
@@ -325,7 +325,7 @@ theorem sum_range_length_tensor_right_sub_two_mul_length_exteriorPower_right
 
 /-! ### Derived sheaves: vanishing, coherence, support and comparisons -/
 
-open Modules SimplicialProjectiveResolution
+open Modules _root_.Stacks.AlgebraicGeometry.Modules SimplicialProjectiveResolution
 
 variable {Y : Scheme.{u}} {F' F G' G : Y.Modules} [F'.IsQuasicoherent] [F.IsQuasicoherent]
 
@@ -344,7 +344,7 @@ theorem isZero_derivedSheaf_of_cover (hΦ : Φ.HasFlatBaseChange) (f : F' ⟶ F)
 Noetherian scheme, at a morphism of quasi-coherent modules of finite type. -/
 theorem isCoherent_derivedSheaf_of_preservesFinite [IsLocallyNoetherian Y] [F'.IsFiniteType]
     [F.IsFiniteType] (hΦ : Φ.HasFlatBaseChange) (hfin : Φ.PreservesFinite) (f : F' ⟶ F)
-    (j : ℕ) : _root_.SheafOfModules.IsCoherent (Φ.derivedSheaf f hΦ j) :=
+    (j : ℕ) : Root.SheafOfModules.IsCoherent (Φ.derivedSheaf f hΦ j) :=
   Φ.isCoherent_derivedSheaf f hΦ j fun A hA _X h₀ h₁ P =>
     have := hA
     have := h₀
@@ -471,7 +471,7 @@ end Stacks.SemilinearArrowFunctor
 
 namespace Stacks.Chow
 
-open SemilinearArrowFunctor Modules SimplicialProjectiveResolution
+open SemilinearArrowFunctor Modules _root_.Stacks.AlgebraicGeometry.Modules SimplicialProjectiveResolution
 
 variable {Y : Scheme.{u}}
 
@@ -479,7 +479,7 @@ variable {Y : Scheme.{u}}
 
 /-- The zero `𝒪_Y`-module is quasi-coherent. -/
 instance isQuasicoherent_zeroModule : (0 : Y.Modules).IsQuasicoherent :=
-  isQuasicoherent_zero Y
+  AlgebraicGeometry.isQuasicoherent_zero Y
 
 /-- The zero `𝒪_Y`-module is of finite type. -/
 instance isFiniteType_zeroModule : (0 : Y.Modules).IsFiniteType :=
@@ -520,12 +520,12 @@ def derivedExteriorSquareSheaf (j : ℕ) : Y.Modules :=
 
 /-- `Lⱼ T(F)` is coherent for `F` coherent on a locally Noetherian scheme. -/
 theorem isCoherent_derivedTensorSquareSheaf [IsLocallyNoetherian Y] [F.IsFiniteType] (j : ℕ) :
-    _root_.SheafOfModules.IsCoherent (derivedTensorSquareSheaf F j) :=
+    Root.SheafOfModules.IsCoherent (derivedTensorSquareSheaf F j) :=
   isCoherent_derivedSheaf_of_preservesFinite _ preservesFinite_tensorSquareRight _ j
 
 /-- `Lⱼ Λ²(F)` is coherent for `F` coherent on a locally Noetherian scheme. -/
 theorem isCoherent_derivedExteriorSquareSheaf [IsLocallyNoetherian Y] [F.IsFiniteType] (j : ℕ) :
-    _root_.SheafOfModules.IsCoherent (derivedExteriorSquareSheaf F j) :=
+    Root.SheafOfModules.IsCoherent (derivedExteriorSquareSheaf F j) :=
   isCoherent_derivedSheaf_of_preservesFinite _ preservesFinite_exteriorSquareRight _ j
 
 /-- `Lⱼ T(F)` is supported in `supp F`. -/
@@ -544,7 +544,7 @@ theorem supp_derivedExteriorSquareSheaf_subset (j : ℕ) :
 quasi-coherent module of finite type vanish in large degrees: `Y` is covered by finitely many
 affine opens `U` with regular ring of sections, over which `Γ(F, U)` has finite projective
 dimension `d_U`, and `Lⱼ T` and `Lⱼ Λ²` vanish there for `j > 2 d_U`. -/
-theorem exists_isZero_derivedTensorSquareSheaf (hY : IsRegular Y) [CompactSpace Y]
+theorem exists_isZero_derivedTensorSquareSheaf (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y]
     [F.IsFiniteType] :
     ∃ N : ℕ, ∀ j, N < j → IsZero (derivedTensorSquareSheaf F j) ∧
       IsZero (derivedExteriorSquareSheaf F j) := by
@@ -575,7 +575,7 @@ def secondAdamsBound : ℕ :=
 
 /-- On a regular quasi-compact scheme the derived squares of `F` vanish past
 `Stacks.Chow.secondAdamsBound`. -/
-theorem isZero_of_secondAdamsBound_lt (hY : IsRegular Y) [CompactSpace Y] [F.IsFiniteType]
+theorem isZero_of_secondAdamsBound_lt (hY : AlgebraicGeometry.IsRegular Y) [CompactSpace Y] [F.IsFiniteType]
     {j : ℕ} (hj : secondAdamsBound F < j) :
     IsZero (derivedTensorSquareSheaf F j) ∧ IsZero (derivedExteriorSquareSheaf F j) :=
   Nat.sInf_mem (s := {N | ∀ j, N < j → IsZero (derivedTensorSquareSheaf F j) ∧
@@ -640,7 +640,7 @@ end DerivedClass
 finite type supported in `W` with `L_{N+1} Φ₃(f) = 0`,
 `Σ_{j ≤ N} (-1)ʲ [Lⱼ Φ₂(f)] = Σ_{j ≤ N} (-1)ʲ [Lⱼ Φ₁(f)] + Σ_{j ≤ N} (-1)ʲ [Lⱼ Φ₃(f)]`. -/
 theorem derivedSheafEulerClass_eq_add {Φ₁ Φ₂ Φ₃ : SemilinearArrowFunctor.{u}} {α : Φ₁ ⟶ Φ₂}
-    {β : Φ₂ ⟶ Φ₃} (h : ShortExact α β) (hΦ₁ : Φ₁.HasFlatBaseChange)
+    {β : Φ₂ ⟶ Φ₃} (h : Stacks.SemilinearArrowFunctor.ShortExact α β) (hΦ₁ : Φ₁.HasFlatBaseChange)
     (hΦ₂ : Φ₂.HasFlatBaseChange) (hΦ₃ : Φ₃.HasFlatBaseChange) (hfin₁ : Φ₁.PreservesFinite)
     (hfin₂ : Φ₂.PreservesFinite) (hfin₃ : Φ₃.PreservesFinite) (hzero₁ : Φ₁.VanishesOnZero)
     (hzero₂ : Φ₂.VanishesOnZero) (hzero₃ : Φ₃.VanishesOnZero) {F' F : Y.Modules}
@@ -758,7 +758,7 @@ theorem secondAdamsSum_add {F' F F'' : Y.Modules} [F'.IsQuasicoherent] [F.IsQuas
   have zRT := vanishesOnZero_tensorSquareRight.{u}
   have fCT := hasFlatBaseChange_tensor hasFlatBaseChange_coker.{u} hasFlatBaseChange_coker
   have pCT := preservesFinite_tensor preservesFinite_coker.{u} preservesFinite_coker
-  have zCT := vanishesOnZero_tensor_left vanishesOnZero_coker.{u} coker
+  have zCT := vanishesOnZero_tensor_left vanishesOnZero_coker.{u} Stacks.SemilinearArrowFunctor.coker
   have fD2 := hasFlatBaseChange_relExteriorSquare.{u}
   have pD2 := preservesFinite_relExteriorSquare.{u}
   have zD2 := vanishesOnZero_relExteriorSquare.{u}
@@ -775,19 +775,19 @@ theorem secondAdamsSum_add {F' F F'' : Y.Modules} [F'.IsQuasicoherent] [F.IsQuas
   have pS := preservesFinite_crossSum.{u}
   have zS := vanishesOnZero_crossSum.{u}
   -- the five short exact sequences of functors
-  have sA : ShortExact (exteriorPowerMap 2 leftToRight.{u})
-      (cokernelπ (exteriorPowerMap 2 leftToRight)) :=
+  have sA : Stacks.SemilinearArrowFunctor.ShortExact (Stacks.SemilinearArrowFunctor.exteriorPowerMap 2 Stacks.SemilinearArrowFunctor.leftToRight.{u})
+      (cokernelπ (Stacks.SemilinearArrowFunctor.exteriorPowerMap 2 Stacks.SemilinearArrowFunctor.leftToRight)) :=
     ShortExact.mk' (fun A => comp_cokernelπ_app _ A) fun A P hP => shortExact_exteriorSquare A P hP
-  have sB : ShortExact crossToRelExteriorSquare.{u} relExteriorSquareToCoker :=
+  have sB : Stacks.SemilinearArrowFunctor.ShortExact crossToRelExteriorSquare.{u} relExteriorSquareToCoker :=
     ShortExact.mk' crossToRelExteriorSquare_comp_relExteriorSquareToCoker_app
       fun A P hP => shortExact_relExteriorSquare A P hP
-  have sC : ShortExact (tensorHom leftToRight.{u} leftToRight)
-      (cokernelπ (tensorHom leftToRight leftToRight)) :=
+  have sC : Stacks.SemilinearArrowFunctor.ShortExact (tensorHom Stacks.SemilinearArrowFunctor.leftToRight.{u} Stacks.SemilinearArrowFunctor.leftToRight)
+      (cokernelπ (tensorHom Stacks.SemilinearArrowFunctor.leftToRight Stacks.SemilinearArrowFunctor.leftToRight)) :=
     ShortExact.mk' (fun A => comp_cokernelπ_app _ A) fun A P hP => shortExact_tensorSquare A P hP
-  have sD : ShortExact crossSumToRelTensorSquare.{u} relTensorSquareToCoker :=
+  have sD : Stacks.SemilinearArrowFunctor.ShortExact crossSumToRelTensorSquare.{u} relTensorSquareToCoker :=
     ShortExact.mk' crossSumToRelTensorSquare_comp_relTensorSquareToCoker_app
       fun A P hP => shortExact_relTensorSquare A P hP
-  have sE : ShortExact (biprodInl (Φ := cross.{u}) (Ψ := crossRev)) biprodSnd :=
+  have sE : Stacks.SemilinearArrowFunctor.ShortExact (biprodInl (Φ := cross.{u}) (Ψ := crossRev)) biprodSnd :=
     shortExact_biprodInl_biprodSnd
   -- the comparison isomorphisms with the derived squares of `F'`, `F` and `F''`
   have wR : ∀ {G : Y.Modules} (b : G ⟶ F), (0 : (0 : Y.Modules) ⟶ G) ≫ b = 0 ≫ u := fun _ => by
@@ -817,15 +817,15 @@ theorem secondAdamsSum_add {F' F F'' : Y.Modules} [F'.IsQuasicoherent] [F.IsQuas
         (asIso (Ψ.derivedSheafMapOfSquare hΨ 0 v w₃ j)).symm
   have eR2 := eR fR2 (isIso_derivedSheafMapOfSquare_exteriorPower_right 2 fR2 0 (𝟙 F) (wR (𝟙 F)))
   have eRT := eR fRT (isIso_derivedSheafMapOfSquare_tensor_right fRT 0 (𝟙 F) (wR (𝟙 F)))
-  have eL2 := eL (exteriorPowerMap 2 leftToRight) fL2 fR2
+  have eL2 := eL (Stacks.SemilinearArrowFunctor.exteriorPowerMap 2 Stacks.SemilinearArrowFunctor.leftToRight) fL2 fR2
     (isIso_derivedSheafMapOfSquare_exteriorPower_right 2 fR2 0 (𝟙 F') w₁)
     (isIso_derivedSheafMap_exteriorPowerMap_leftToRight 2 (𝟙 F') fL2 fR2)
     (isIso_derivedSheafMapOfSquare_exteriorPower_left 2 fL2 (𝟙 F') u rfl)
-  have eLT := eL (tensorHom leftToRight leftToRight) fLT fRT
+  have eLT := eL (tensorHom Stacks.SemilinearArrowFunctor.leftToRight Stacks.SemilinearArrowFunctor.leftToRight) fLT fRT
     (isIso_derivedSheafMapOfSquare_tensor_right fRT 0 (𝟙 F') w₁)
     (isIso_derivedSheafMap_tensorHom_leftToRight (𝟙 F') fLT fRT)
     (isIso_derivedSheafMapOfSquare_tensor_left fLT (𝟙 F') u rfl)
-  have eC2 := eC (exteriorPowerMap 2 rightToCoker) fR2 fC2
+  have eC2 := eC (Stacks.SemilinearArrowFunctor.exteriorPowerMap 2 rightToCoker) fR2 fC2
     (isIso_derivedSheafMap_exteriorPowerMap_rightToCoker 2 _ (isZero_zero _) fR2 fC2)
     (isIso_derivedSheafMapOfSquare_exteriorPower_coker 2 fC2 u v huv hS _ (isZero_zero _) w₃)
   have eCT := eC (tensorHom rightToCoker rightToCoker) fRT fCT
@@ -835,9 +835,9 @@ theorem secondAdamsSum_add {F' F F'' : Y.Modules} [F'.IsQuasicoherent] [F.IsQuas
     have := isIso_derivedSheafMap_crossIsoCrossRev u fX fXr j
     asIso (derivedSheafMap u crossIsoCrossRev.hom fX fXr j)
   -- vanishing in degree `N + 2` of the third terms of the long exact sequences
-  have vC2 : ∀ j, N < j → IsZero ((exteriorPower 2 coker).derivedSheaf u fC2 j) := fun j hj =>
+  have vC2 : ∀ j, N < j → IsZero ((exteriorPower 2 Stacks.SemilinearArrowFunctor.coker).derivedSheaf u fC2 j) := fun j hj =>
     (hN'' j hj).2.of_iso (eC2 j).symm
-  have vCT : ∀ j, N < j → IsZero ((tensor coker coker).derivedSheaf u fCT j) := fun j hj =>
+  have vCT : ∀ j, N < j → IsZero ((tensor Stacks.SemilinearArrowFunctor.coker Stacks.SemilinearArrowFunctor.coker).derivedSheaf u fCT j) := fun j hj =>
     (hN'' j hj).1.of_iso (eCT j).symm
   have vD2 : IsZero (relExteriorSquare.derivedSheaf u fD2 (N + 2)) :=
     (exact_derivedSheafMap_derivedSheafδ u sA fL2 fR2 fD2 (N + 1)).isZero_X₂
@@ -904,7 +904,7 @@ finite type supported in `W`, on which the relative dimension is at most `k`, an
 relative dimension `k` and local ring of dimension `n`. For `N ≥ 2n` the coefficient at `y` of the
 `k`-cycle of the second Adams sum of `F` up to `N` is `2ⁿ` times the multiplicity of `F` at `y`. -/
 theorem cycleCoeffHom_supportedCoherentKZeroCycle_secondAdamsSum (C : ChowSituation.{u})
-    (a : Y ⟶ C.S) [LocallyOfFiniteType a] (hY : IsRegular Y) (W : Closeds Y) (k : ℤ)
+    (a : Y ⟶ C.S) [LocallyOfFiniteType a] (hY : AlgebraicGeometry.IsRegular Y) (W : Closeds Y) (k : ℤ)
     (hW : ∀ z ∈ W, relativeDimension C.dimensionFunction a z ≤ k)
     (F : Y.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (hF : SheafOfModules.supp F ⊆ W)
     {y : Y} (hy : relativeDimension C.dimensionFunction a y = k) {n : ℕ}
@@ -936,7 +936,7 @@ theorem cycleCoeffHom_supportedCoherentKZeroCycle_secondAdamsSum (C : ChowSituat
     let e : Localization.AtPrime 𝔭 ≃+* Y.presheaf.stalk y :=
       (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭)
         (Y.presheaf.stalk y)).toRingEquiv
-    have := IsRegular.isRegularLocalRing_stalk hY y
+    have := AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hY y
     exact ⟨IsRegularLocalRing.of_ringEquiv e.symm, (ringKrullDim_eq_of_ringEquiv e).trans hn⟩
   -- the length of `X₁ = Γ(F, U)_𝔭` is the length of the stalk `F_y`, which is finite
   have hlen : Module.length R X.right =
@@ -980,7 +980,7 @@ variable [CompactSpace Y]
 
 /-- The second Adams sum taken past the bound `Stacks.Chow.secondAdamsBound` is the sum up to
 the bound. -/
-theorem secondAdamsSum_eq_of_secondAdamsBound_le (hY : IsRegular Y) (F : Y.Modules)
+theorem secondAdamsSum_eq_of_secondAdamsBound_le (hY : AlgebraicGeometry.IsRegular Y) (F : Y.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (hF : SheafOfModules.supp F ⊆ W) {M : ℕ}
     (hM : secondAdamsBound F ≤ M) :
     secondAdamsSum W F hF M = secondAdamsSum W F hF (secondAdamsBound F) :=
@@ -990,12 +990,12 @@ theorem secondAdamsSum_eq_of_secondAdamsBound_le (hY : IsRegular Y) (F : Y.Modul
 Noetherian scheme `Y` and a closed subset `W`: the class of a coherent module `F` supported in
 `W` goes to `Σ_{j ≤ N} (-1)ʲ ([Lⱼ T(F)] - 2 [Lⱼ Λ²(F)])`, for `N` past the vanishing of the derived
 squares. -/
-def supportedSecondAdams (hY : IsRegular Y) (W : Closeds Y) :
+def supportedSecondAdams (hY : AlgebraicGeometry.IsRegular Y) (W : Closeds Y) :
     supportedCoherentKZero W →+ supportedCoherentKZero W :=
   KZero.lift (fun A => secondAdamsSum W A.obj.obj A.property (secondAdamsBound A.obj.obj))
     fun S hS => by
-      have hS' := (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf).shortExact_map_ι
-        ((coherentSupportedIn (W : Set Y)).shortExact_map_ι hS)
+      have hS' := (CategoryTheory.ObjectProperty.shortExact_map_ι (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf)
+        ((CategoryTheory.ObjectProperty.shortExact_map_ι (coherentSupportedIn (W : Set Y)) hS)))
       obtain ⟨N, h₁, h₂, h₃⟩ : ∃ N, secondAdamsBound S.X₁.obj.obj ≤ N ∧
           secondAdamsBound S.X₂.obj.obj ≤ N ∧ secondAdamsBound S.X₃.obj.obj ≤ N :=
         ⟨_, le_max_left _ _, (le_max_left _ _).trans (le_max_right _ _),
@@ -1014,7 +1014,7 @@ def supportedSecondAdams (hY : IsRegular Y) (W : Closeds Y) :
         (fun j hj => isZero_of_secondAdamsBound_lt _ hY (by omega))
 
 /-- The value of `ψ_W` on a class, with the bound `Stacks.Chow.secondAdamsBound`. -/
-theorem supportedSecondAdams_mk (hY : IsRegular Y)
+theorem supportedSecondAdams_mk (hY : AlgebraicGeometry.IsRegular Y)
     (A : (coherentSupportedIn (W : Set Y)).FullSubcategory) :
     supportedSecondAdams hY W (KZero.mk _ A) =
       secondAdamsSum W A.obj.obj A.property (secondAdamsBound A.obj.obj) :=
@@ -1022,7 +1022,7 @@ theorem supportedSecondAdams_mk (hY : IsRegular Y)
 
 /-- **The value of `ψ_W` on a class** `[F]`: the second Adams sum up to any `N` past which the
 derived squares of `F` vanish. -/
-theorem supportedSecondAdams_mk_eq_secondAdamsSum (hY : IsRegular Y)
+theorem supportedSecondAdams_mk_eq_secondAdamsSum (hY : AlgebraicGeometry.IsRegular Y)
     (A : (coherentSupportedIn (W : Set Y)).FullSubcategory) {N : ℕ}
     (hN : ∀ j, N < j → IsZero (derivedTensorSquareSheaf A.obj.obj j) ∧
       IsZero (derivedExteriorSquareSheaf A.obj.obj j)) :
@@ -1034,7 +1034,7 @@ theorem supportedSecondAdams_mk_eq_secondAdamsSum (hY : IsRegular Y)
 
 /-- **The value of `ψ_W` on a class** `[F]`: the second Adams sum up to any `N` past the bound
 `Stacks.Chow.secondAdamsBound`. -/
-theorem supportedSecondAdams_mk_eq_secondAdamsSum_of_le (hY : IsRegular Y)
+theorem supportedSecondAdams_mk_eq_secondAdamsSum_of_le (hY : AlgebraicGeometry.IsRegular Y)
     (A : (coherentSupportedIn (W : Set Y)).FullSubcategory) {N : ℕ}
     (hN : secondAdamsBound A.obj.obj ≤ N) :
     supportedSecondAdams hY W (KZero.mk _ A) = secondAdamsSum W A.obj.obj A.property N :=
@@ -1042,7 +1042,7 @@ theorem supportedSecondAdams_mk_eq_secondAdamsSum_of_le (hY : IsRegular Y)
     isZero_of_secondAdamsBound_lt _ hY (by omega)
 
 /-- **Naturality of `ψ_W`**: it commutes with the maps induced by inclusions `W' ⊆ W`. -/
-theorem supportedSecondAdams_comp_supportedCoherentKZeroMap (hY : IsRegular Y) {W' : Closeds Y}
+theorem supportedSecondAdams_comp_supportedCoherentKZeroMap (hY : AlgebraicGeometry.IsRegular Y) {W' : Closeds Y}
     (h : W' ≤ W) :
     (supportedSecondAdams hY W).comp (supportedCoherentKZeroMap h) =
       (supportedCoherentKZeroMap h).comp (supportedSecondAdams hY W') :=
@@ -1054,7 +1054,7 @@ theorem supportedSecondAdams_comp_supportedCoherentKZeroMap (hY : IsRegular Y) {
 variable (Y) in
 /-- **The second Adams operation `ψ` on `W ↦ 𝐐 ⊗ K₀(Coh_W(Y))`**, the natural endomorphism
 `𝐐 ⊗ ψ_W`. -/
-def supportedSecondAdamsRat (hY : IsRegular Y) :
+def supportedSecondAdamsRat (hY : AlgebraicGeometry.IsRegular Y) :
     supportedCoherentKZeroRat Y ⟶ supportedCoherentKZeroRat Y where
   app W := ModuleCat.ofHom ((supportedSecondAdams hY W).toIntLinearMap.baseChange ℚ)
   naturality {W' W} f := by
@@ -1069,7 +1069,7 @@ def supportedSecondAdamsRat (hY : IsRegular Y) :
       exact (map_add _ _ _).trans ((congrArg₂ (· + ·) hx hy).trans (map_add _ _ _).symm)
 
 /-- `ψ` on a pure tensor. -/
-theorem supportedSecondAdamsRat_app_tmul (hY : IsRegular Y) (q : ℚ)
+theorem supportedSecondAdamsRat_app_tmul (hY : AlgebraicGeometry.IsRegular Y) (q : ℚ)
     (a : supportedCoherentKZero W) :
     ((supportedSecondAdamsRat Y hY).app W).hom (q ⊗ₜ[ℤ] a) =
       q ⊗ₜ[ℤ] supportedSecondAdams hY W a :=
@@ -1082,7 +1082,7 @@ variable (C : ChowSituation.{u}) (a : Y ⟶ C.S) [LocallyOfFiniteType a]
 /-- **The leading term of `ψ_W`**, integrally: at a point `y` of relative dimension `k`, where
 `k` bounds the relative dimension on `W`, with local ring of dimension `n`, the coefficient of
 the `k`-cycle of `ψ_W b` is `2ⁿ` times that of `b`. -/
-theorem cycleCoeffHom_supportedCoherentKZeroCycle_supportedSecondAdams (hY : IsRegular Y)
+theorem cycleCoeffHom_supportedCoherentKZeroCycle_supportedSecondAdams (hY : AlgebraicGeometry.IsRegular Y)
     (W : Closeds Y) (k : ℤ) (hW : ∀ z ∈ W, relativeDimension C.dimensionFunction a z ≤ k)
     (b : supportedCoherentKZero W) {y : Y} (hy : relativeDimension C.dimensionFunction a y = k)
     {n : ℕ} (hn : ringKrullDim (Y.presheaf.stalk y) = (n : ℕ∞)) :
@@ -1109,7 +1109,7 @@ dimension `n`. Then for `x ∈ 𝐐 ⊗ K₀(Coh_W(Y))` the coefficient at `y` o
 `Stacks.Chow.injective_liftBaseChange_coherentChowCharacter_of_codimensionWeightOperator` with
 `ℓ = 2`, for the identity of `Y`. -/
 theorem rationalCycleCoeff_supportedCoherentKZeroRatCycle_supportedSecondAdamsRat
-    (hY : IsRegular Y) (W : Closeds Y) (k : ℤ)
+    (hY : AlgebraicGeometry.IsRegular Y) (W : Closeds Y) (k : ℤ)
     (hW : ∀ z ∈ W, relativeDimension C.dimensionFunction a z ≤ k)
     (x : (supportedCoherentKZeroRat Y).obj W) (y : Y)
     (hy : relativeDimension C.dimensionFunction a y = k) (n : ℕ)

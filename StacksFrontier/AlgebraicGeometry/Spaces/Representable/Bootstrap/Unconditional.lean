@@ -33,15 +33,17 @@ relation of algebraic spaces is an algebraic space. This file deduces conditions
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `F` be a sheaf on the big fppf site of `S`, and suppose there are an algebraic space `X`
 over `S` and a morphism `X ⟶ F` which is representable by algebraic spaces, surjective, flat and
@@ -78,8 +80,8 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_of_presheaf
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hG : IsAlgebraicSpace B S hS G) (g : G ⟶ F) (hg : yoneda.relativelyRepresentable g)
     (hgP : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) g) :
     IsAlgebraicSpace B S hS F := by
   have hrep : IsRepresentableByAlgebraicSpaces B S hS g :=
@@ -102,8 +104,9 @@ theorem theorem04S6Quotient [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sheaf on the big fppf site of `S` receiving a morphism from an algebraic space which is
 representable by algebraic spaces, surjective, flat and locally of finite presentation is an
@@ -122,3 +125,4 @@ theorem bootstrap04S6 : Bootstrap04S6 B S hS :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

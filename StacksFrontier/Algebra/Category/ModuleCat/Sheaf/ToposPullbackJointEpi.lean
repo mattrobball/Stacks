@@ -66,7 +66,7 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
   [K.HasSheafCompose (forget AddCommGrpCat.{ww'})]
   (Φ : Sheaf K (Type ww') ⥤ Sheaf J (Type ww)) [PreservesFiniteLimits Φ]
   (R : Sheaf K RingCat.{ww'}) (M : SheafOfModules.{ww'} R) (n : ℕ)
-  (hc : ∀ (Y : Dᵒᵖ) (x y : (sectionsFunctor K Y).obj (ringSheaf R)), x * y = y * x)
+  (hc : ∀ (Y : Dᵒᵖ) (x y : (CategoryTheory.Sheaf.sectionsFunctor K Y).obj (CategoryTheory.Sheaf.ringSheaf R)), x * y = y * x)
 
 section
 

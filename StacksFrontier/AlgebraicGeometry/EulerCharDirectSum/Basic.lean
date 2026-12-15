@@ -89,9 +89,10 @@ appears at the end, after the `n` summands have been identified with one another
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open scoped ZeroObject
 
 universe u
@@ -99,6 +100,7 @@ universe u
 /-! ### The dimension of a finite power of a vector space -/
 
 namespace Module
+open scoped _root_.Module
 
 /-- **`Module.finrank k (Fin n → V) = n * Module.finrank k V`, with no finiteness hypothesis on
 `V`.** Both sides vanish when `V` is infinite-dimensional and `n` is positive: a power of an
@@ -108,27 +110,28 @@ The analogous statement for a product of two *different* spaces is false — `Mo
 an infinite-dimensional space is `0`, so `finrank (V × k) = 0` while
 `finrank V + finrank k = 1`. Equal summands are exactly the case that escapes it. -/
 theorem finrank_fun_fin (k : Type*) [Field k] (V : Type*) [AddCommGroup V] [Module k V]
-    (n : ℕ) : finrank k (Fin n → V) = n * finrank k V := by
+    (n : ℕ) : Module.finrank k (Fin n → V) = n * Module.finrank k V := by
   classical
   by_cases hV : FiniteDimensional k V
-  · rw [finrank_pi_fintype k (M := fun _ : Fin n => V)]
+  · rw [Module.finrank_pi_fintype k (M := fun _ : Fin n => V)]
     simp
   · rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
       have : Subsingleton (Fin 0 → V) := ⟨fun a b => funext fun i => i.elim0⟩
-      simp [finrank_zero_of_subsingleton]
-    · have h0 : finrank k V = 0 := finrank_of_infinite_dimensional hV
+      simp [Module.finrank_zero_of_subsingleton]
+    · have h0 : Module.finrank k V = 0 := Module.finrank_of_infinite_dimensional hV
       have hne : ¬ FiniteDimensional k (Fin n → V) := fun h =>
         hV (Module.Finite.of_surjective
           (LinearMap.proj (R := k) (φ := fun _ : Fin n => V) ⟨0, hn⟩)
           (fun v => ⟨fun _ => v, rfl⟩))
-      rw [finrank_of_infinite_dimensional hne, h0, mul_zero]
+      rw [Module.finrank_of_infinite_dimensional hne, h0, mul_zero]
 
 end Module
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Powers of a module under the biproduct -/
 
@@ -136,33 +139,33 @@ variable {X : Scheme.{u}}
 `n = 0` it is the zero object. -/
 noncomputable def Scheme.Modules.biprodPow (G : X.Modules) : ℕ → X.Modules
   | 0 => 0
-  | (n + 1) => G ⊞ G.biprodPow n
+  | (n + 1) => G ⊞ (biprodPow G n)
 
 /-- A module isomorphic to a zero object is coherent: coherent modules contain the zero object
 and are closed under isomorphism, being a weak Serre class ([Stacks, Tag 01BY] (5)). -/
 theorem SheafOfModules.isCoherent_of_isZero {Z : X.Modules} (hZ : IsZero Z) :
-    Z.IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-  let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+    (Root.SheafOfModules.IsCoherent Z) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
   exact P.prop_of_iso hZ.isoZero.symm P.prop_zero
 
 /-- **A biproduct of coherent modules is coherent**: coherent modules are closed under
 extensions ([Stacks, Tag 01BY] (4)) and a biproduct is an extension of one summand by the
 other. -/
-theorem SheafOfModules.isCoherent_biprod (A B : X.Modules) (hA : A.IsCoherent)
-    (hB : B.IsCoherent) : (A ⊞ B).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-  let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+theorem SheafOfModules.isCoherent_biprod (A B : X.Modules) (hA : (Root.SheafOfModules.IsCoherent A))
+    (hB : (Root.SheafOfModules.IsCoherent B)) : Root.SheafOfModules.IsCoherent (A ⊞ B : X.Modules) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
   exact P.prop_biprod hA hB
 
 /-- **Every power of a coherent module is coherent.** -/
-theorem SheafOfModules.isCoherent_biprodPow (G : X.Modules) (hG : G.IsCoherent) :
-    ∀ n : ℕ, (G.biprodPow n).IsCoherent
+theorem SheafOfModules.isCoherent_biprodPow (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) :
+    ∀ n : ℕ, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.biprodPow G n)))
   | 0 =>
     SheafOfModules.isCoherent_of_isZero
-      (show IsZero (G.biprodPow 0) from isZero_zero X.Modules)
+      (show IsZero ((Scheme.Modules.biprodPow G 0)) from isZero_zero X.Modules)
   | (n + 1) =>
-    SheafOfModules.isCoherent_biprod G (G.biprodPow n) hG
+    SheafOfModules.isCoherent_biprod G ((Scheme.Modules.biprodPow G n)) hG
       (SheafOfModules.isCoherent_biprodPow G hG n)
 
 /-! ### The short exact sequence of a biproduct, and its splitting -/
@@ -182,7 +185,7 @@ noncomputable def biprodShortComplexSplitting (A B : X.Modules) :
   s_g := biprod.inr_snd
   id := biprod.total
 
-variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Cohomology of a biproduct -/
 
@@ -223,7 +226,7 @@ theorem nonempty_cohomologyOverField_biprod_linearEquiv (A B : X.Modules) (m : �
 /-- **The cohomology of a power is the power of the cohomology**, as `k`-vector spaces, with no
 hypothesis on `f` or on the module. -/
 theorem nonempty_cohomologyOverField_biprodPow_linearEquiv (G : X.Modules) (m : ℕ) :
-    ∀ n : ℕ, Nonempty (cohomologyOverField k f (G.biprodPow n) m ≃ₗ[k]
+    ∀ n : ℕ, Nonempty (cohomologyOverField k f ((Scheme.Modules.biprodPow G n)) m ≃ₗ[k]
       (Fin n → cohomologyOverField k f G m))
   | 0 => by
     obtain ⟨d, -, hab, -, -⟩ :=
@@ -233,7 +236,7 @@ theorem nonempty_cohomologyOverField_biprodPow_linearEquiv (G : X.Modules) (m : 
         { mono_f := inferInstance
           epi_g := inferInstance
           exact := ShortComplex.exact_of_isZero_X₂ _ (isZero_zero X.Modules) }
-    have hsub : Subsingleton (cohomologyOverField k f (G.biprodPow 0) m) := by
+    have hsub : Subsingleton (cohomologyOverField k f ((Scheme.Modules.biprodPow G 0)) m) := by
       have h := hab m
       rw [cohomologyOverFieldMap_id] at h
       exact ⟨fun a b => ((h a).2 ⟨a, rfl⟩).trans ((h b).2 ⟨b, rfl⟩).symm⟩
@@ -241,14 +244,14 @@ theorem nonempty_cohomologyOverField_biprodPow_linearEquiv (G : X.Modules) (m : 
       ⟨fun a b => funext fun i => i.elim0⟩
     exact ⟨LinearEquiv.ofSubsingleton _ _⟩
   | (n + 1) => by
-    obtain ⟨e⟩ := nonempty_cohomologyOverField_biprod_linearEquiv k f G (G.biprodPow n) m
+    obtain ⟨e⟩ := nonempty_cohomologyOverField_biprod_linearEquiv k f G ((Scheme.Modules.biprodPow G n)) m
     obtain ⟨e'⟩ := nonempty_cohomologyOverField_biprodPow_linearEquiv G m n
     exact ⟨e.trans (((LinearEquiv.refl k _).prodCongr e').trans
       (Fin.consLinearEquiv k (fun _ : Fin (n + 1) => cohomologyOverField k f G m)))⟩
 
 /-- The dimension of the cohomology of a power is `n` times the dimension of the cohomology. -/
 theorem finrank_cohomologyOverField_biprodPow (G : X.Modules) (n m : ℕ) :
-    Module.finrank k (cohomologyOverField k f (G.biprodPow n) m) =
+    Module.finrank k (cohomologyOverField k f ((Scheme.Modules.biprodPow G n)) m) =
       n * Module.finrank k (cohomologyOverField k f G m) := by
   obtain ⟨e⟩ := nonempty_cohomologyOverField_biprodPow_linearEquiv k f G m n
   rw [e.finrank_eq, Module.finrank_fun_fin]
@@ -258,9 +261,9 @@ theorem finrank_cohomologyOverField_biprodPow (G : X.Modules) (n m : ℕ) :
 /-- **`χ(X, 𝒢^{⊞ n}) = n · χ(X, 𝒢)`, unconditionally.** No finiteness of the cohomology is
 needed: see the module docstring for why the equal-summand case escapes the obstruction that
 makes [Stacks, Tag 08AA] depend on [Stacks, Tag 02O6]. -/
-theorem eulerCharacteristic_biprodPow [IsProper f] (G : X.Modules) [hG : G.IsCoherent]
-    (n : ℕ) (hGn : (G.biprodPow n).IsCoherent) :
-    @eulerCharacteristic k _ X f _ (G.biprodPow n) hGn =
+theorem eulerCharacteristic_biprodPow [AlgebraicGeometry.IsProper f] (G : X.Modules) [hG : (Root.SheafOfModules.IsCoherent G)]
+    (n : ℕ) (hGn : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.biprodPow G n)))) :
+    @eulerCharacteristic k _ X f _ ((Scheme.Modules.biprodPow G n)) hGn =
       (n : ℤ) * eulerCharacteristic k f G := by
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum, mul_finsum]
   refine finsum_congr fun m => ?_
@@ -278,19 +281,20 @@ with support of dimension at most zero; this theorem reduces it to the sheaf iso
 neighbouring tags in the chain rest on.
 
 No `@[stacks 0AYT]` attribute is attached: the hypothesis `e` is not a hypothesis of the tag. -/
-theorem exists_eulerCharacteristic_eq_mul_of_iso_biprodPow [IsProper f] (G : X.Modules)
-    [hG : G.IsCoherent] (T : X.Modules) (n : ℕ) (e : T ≅ G.biprodPow n) :
-    ∃ hT : T.IsCoherent,
+theorem exists_eulerCharacteristic_eq_mul_of_iso_biprodPow [AlgebraicGeometry.IsProper f] (G : X.Modules)
+    [hG : (Root.SheafOfModules.IsCoherent G)] (T : X.Modules) (n : ℕ) (e : T ≅ (Scheme.Modules.biprodPow G n)) :
+    ∃ hT : (Root.SheafOfModules.IsCoherent T),
       @eulerCharacteristic k _ X f _ T hT = (n : ℤ) * eulerCharacteristic k f G := by
-  have hGn : (G.biprodPow n).IsCoherent := SheafOfModules.isCoherent_biprodPow G hG n
-  have hT : T.IsCoherent := by
-    let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-    let : P.IsWeakSerreClass := _root_.SheafOfModules.coherentModules_isWeakSerreClass
+  have hGn : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.biprodPow G n))) := SheafOfModules.isCoherent_biprodPow G hG n
+  have hT : (Root.SheafOfModules.IsCoherent T) := by
+    let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+    let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := Root.SheafOfModules.coherentModules_isWeakSerreClass
     exact P.prop_of_iso e.symm hGn
   refine ⟨hT, ?_⟩
-  rw [@eulerCharacteristic_eq_of_iso k _ X f _ T (G.biprodPow n) hT hGn e,
+  rw [@eulerCharacteristic_eq_of_iso k _ X f _ T ((Scheme.Modules.biprodPow G n)) hT hGn e,
     eulerCharacteristic_biprodPow k f G n hGn]
 
 end AlgebraicGeometry
 
 end
+end Stacks

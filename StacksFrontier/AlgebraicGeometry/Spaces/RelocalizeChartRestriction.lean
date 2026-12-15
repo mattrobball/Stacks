@@ -24,29 +24,31 @@ restriction to `U` of the corresponding `𝒪_X`-module, as modules on one and t
   chart of `X` attached to `U'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
   (hX : IsAlgebraicSpace B T hT X)
 
 /-- The inclusion of the chart cut out by a Zariski open of an étale chart into that chart. -/
-def chartOpensι {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def chartOpensι {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS Y)
     (V : (etaleChartScheme B S hS U).Opens) : (chartOpens B S hS U).obj V ⟶ U :=
   ObjectProperty.homMk (CostructuredArrow.homMk (chartOpenOverι B S hS U V) rfl)
 
 /-- The structure sheaf's `Γ` followed by `forget₂` sends the opposite of an identity to the
 identity. -/
-private theorem forget₂_Γ_map_id_op (Y : Scheme.{u}) :
-    (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (𝟙 Y).op) = 𝟙 _ := by
-  rw [op_id, Scheme.Γ.map_id]
+private theorem forget₂_Γ_map_id_op (Y : AlgebraicGeometry.Scheme.{u}) :
+    (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (𝟙 Y).op) = 𝟙 _ := by
+  rw [op_id, AlgebraicGeometry.Scheme.Γ.map_id]
   exact (forget₂ CommRingCat RingCat).map_id _
 
 section Functor
@@ -178,7 +180,7 @@ theorem chartRestrictionSheafHom_relocalize :
 restriction to a chart `U` of `X` is the restriction of `M` to the chart of `Λ X` attached to
 `U`, as modules on the same scheme. -/
 def restrictToChartRelocalizeInverseIso
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     restrictToChart B T hT hX ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M) U ≅
       restrictToChart B S hS (isAlgebraicSpace_relocalize' B hT hS g X hX) M
@@ -194,7 +196,7 @@ def restrictToChartRelocalizeInverseIso
       (𝟙 (Stacks.SheafOfModules.reindexRing (SmallEtale.topology B T hT X)
         (SmallEtale.relocalize B hT hS g X hX) (relocalizeRingSheaf B hT hS g X hX)))).app M ≪≫
     (@SheafOfModules.pushforwardCongr₂ (chartScheme U).Opens _
-      (SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)) _
+      (SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)) _
       (Opens.grothendieckTopology (chartScheme U)) (SmallEtale.topology B S hS _)
       (chartOpens B S hS ((SmallEtale.relocalize B hT hS g X hX).functor.obj U))
       (chartOpens B T hT U ⋙ (SmallEtale.relocalize B hT hS g X hX).functor)
@@ -214,7 +216,7 @@ end Functor
 
 section Inverse
 
-variable (U : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor g).obj X))
+variable (U : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X))
 
 /-- The open subscheme cut out by `V`, read over `T`, has the structure morphism of the chart of
 `X` attached to the chart it cuts out of `U`. -/
@@ -309,7 +311,7 @@ def chartOpensRelocalizeInverseIso :
 /-- The counit of the equivalence of small étale sites, read in `Λ X`, is the identity on
 underlying schemes, so the structure sheaf sends it to the identity. -/
 theorem relocalizeRingSheaf_map_counit
-    (W : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)) :
+    (W : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)) :
     (relocalizeRingSheaf B hT hS g X hX).obj.map
       ((SmallEtale.relocalize B hT hS g X hX).counit.app W).op = 𝟙 _ :=
   forget₂_Γ_map_id_op _
@@ -393,3 +395,4 @@ end Inverse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

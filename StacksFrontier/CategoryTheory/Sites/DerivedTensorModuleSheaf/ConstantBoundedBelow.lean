@@ -38,7 +38,7 @@ cycles is automatic.
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w v u
 

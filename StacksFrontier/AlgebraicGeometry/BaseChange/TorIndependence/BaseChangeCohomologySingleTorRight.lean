@@ -40,15 +40,17 @@ binder for each of the three rings, and `totalDerivedExtensionScalars` is writte
 universe arguments explicit, as in the files this one builds on.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
@@ -97,7 +99,7 @@ theorem baseChangeCohomologySingleIsoTor_smul (i : ℕ) (M : ModuleCat.{u} A) (r
             (totalDerivedExtensionScalars.{u, u, u, w, w} (algebraMap R R')).functor ⋙
               DerivedCategory.homologyFunctor (ModuleCat.{u} R') (-(i : ℤ))).obj
                 ((ModuleCat.restrictScalars.{u, u, u} (algebraMap R A)).obj M))) :=
-    Functor.map_smul_id_comp _ _ r
+    CategoryTheory.Functor.map_smul_id_comp _ _ r
   rw [baseChangeCohomologySingleIsoTor_hom_app, ← Category.assoc, hsq, Category.assoc,
     derivedExtensionSingleIsoTor_smul, ← Category.assoc]
   rfl
@@ -120,3 +122,4 @@ theorem baseChangeCohomologySingleIsoTor_includeRight_smul (i : ℕ) (M : Module
 end RingTheory.TorIndependence
 
 end
+end Stacks

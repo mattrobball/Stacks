@@ -98,11 +98,13 @@ of `D(𝒪_Y)` rather than about a composite of three functors.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks Set TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks _root_.Set _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -140,7 +142,7 @@ theorem topologicalKrullDim_singleton {X : Type u} [TopologicalSpace X] (x : X) 
 zero.** The support of a module of finite type is closed ([Stacks, Tag 056J]), a nonempty closed
 subset of a Jacobson space meets the closed points, and a point lies outside the support exactly
 when the stalk there is zero. -/
-theorem isZero_of_forall_isZero_stalk_closedPoints {X : Scheme.{u}} [JacobsonSpace X]
+theorem isZero_of_forall_isZero_stalk_closedPoints {X : AlgebraicGeometry.Scheme.{u}} [JacobsonSpace X]
     (F : X.Modules) [F.IsFiniteType]
     (h : ∀ x ∈ closedPoints X, IsZero ((Scheme.Modules.stalkFunctor X x).obj F)) :
     IsZero F := by
@@ -162,15 +164,15 @@ theorem isZero_of_forall_isZero_stalk_closedPoints {X : Scheme.{u}} [JacobsonSpa
 /-- **The fibre product of two schemes locally of finite type over a Jacobson base is a Jacobson
 space** ([Stacks, Tag 02J6]): the second projection is locally of finite type by base change, and
 so is its composite with the structure morphism of `Y`. -/
-theorem jacobsonSpace_pullback {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] [JacobsonSpace S] :
-    JacobsonSpace ↥(Limits.pullback f g : Scheme.{u}) :=
-  have : LocallyOfFiniteType (Limits.pullback.snd f g) := inferInstance
-  LocallyOfFiniteType.jacobsonSpace (Limits.pullback.snd f g ≫ g)
+theorem jacobsonSpace_pullback {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] [JacobsonSpace S] :
+    JacobsonSpace ↥(Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f g) := inferInstance
+  AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (Limits.pullback.snd f g ≫ g)
 
 /-! ### The hypotheses of the bounded-fibres lemma -/
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The Fourier-Mukai functor is functorial in its kernel.** A morphism `K ⟶ K'` of objects of
 `D(𝒪_{X ×_S Y})` induces `Φ_K ⟶ Φ_{K'}`, namely the derived tensor product in its second
@@ -205,14 +207,14 @@ structure BoundedFibreTransforms
     IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj (K n))
   /-- For a coherent module with zero-dimensional support, the cohomology of the integral
   transform by `Kₙ` is concentrated in `[-m, m] ∪ [-m-n, m-n]`. -/
-  fibreBand : ∀ (F : X.Modules) [F.IsCoherent],
+  fibreBand : ∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)],
       topologicalKrullDim (SheafOfModules.supp F) = 0 →
       ∀ (n : ℕ) (i : ℤ), ¬ InBands m n i →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
         ((fourierMukai f g (K n)).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F)))
   /-- For a coherent module with zero-dimensional support and `n > 2m`, the transition map `τ n`
   is an isomorphism on the cohomology of the integral transforms throughout `[-m, m]`. -/
-  fibreStable : ∀ (F : X.Modules) [F.IsCoherent],
+  fibreStable : ∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)],
       topologicalKrullDim (SheafOfModules.supp F) = 0 →
       ∀ (n : ℕ) (i : ℤ), 2 * m < n → -(m : ℤ) ≤ i → i ≤ (m : ℤ) →
       IsIso ((DerivedCategory.homologyFunctor Y.Modules i).map
@@ -225,8 +227,8 @@ structure BoundedFibreTransforms
 a degree as soon as its stalks at the closed points do.** The cohomology sheaf of a perfect
 complex is of finite type in every degree, which is the hypothesis that
 `AlgebraicGeometry.isZero_of_forall_isZero_stalk_closedPoints` needs. -/
-theorem isZero_homology_of_forall_isZero_stalk_closedPoints {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [JacobsonSpace X] (E : DerivedCategory X.Modules)
+theorem isZero_homology_of_forall_isZero_stalk_closedPoints {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [JacobsonSpace X] (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (i : ℤ)
     (h : ∀ x ∈ closedPoints X, IsZero ((Scheme.Modules.stalkFunctor X x).obj
       ((DerivedCategory.homologyFunctor X.Modules i).obj E))) :
@@ -245,11 +247,11 @@ open Stacks.AlgebraicGeometry.SupportedPushforwardReflect
 /-- **A locally finite type morphism into a Jacobson scheme carries closed points to closed
 points** ([Stacks, Tag 01TB]). -/
 @[ega "IV 10.9.2" "more general"]
-public theorem isClosed_singleton_base_of_isClosed_singleton {X' Y' : Scheme.{u}} (h : X' ⟶ Y')
-    [LocallyOfFiniteType h] [JacobsonSpace ↥Y'] {x : X'}
+public theorem isClosed_singleton_base_of_isClosed_singleton {X' Y' : AlgebraicGeometry.Scheme.{u}} (h : X' ⟶ Y')
+    [AlgebraicGeometry.LocallyOfFiniteType h] [JacobsonSpace ↥Y'] {x : X'}
     (hx : IsClosed ({x} : Set X')) : IsClosed ({h.base x} : Set Y') := by
   have hJ : JacobsonSpace ↥Y' := inferInstance
-  have hY : ∀ (T : Scheme.{u}) (p : T ⟶ Y') [LocallyOfFiniteType p] (t : T),
+  have hY : ∀ (T : AlgebraicGeometry.Scheme.{u}) (p : T ⟶ Y') [AlgebraicGeometry.LocallyOfFiniteType p] (t : T),
       IsClosed ({t} : Set T) → IsClosed ({p t} : Set Y') :=
     ((jacobsonSpace_finiteTypePoints_tfae Y').out 1 3).mp hJ
   exact hY X' h x hx
@@ -257,7 +259,7 @@ public theorem isClosed_singleton_base_of_isClosed_singleton {X' Y' : Scheme.{u}
 /-- The two spellings of the stalk of a sheaf of modules on a scheme have the same carrier, so a
 module whose stalk over the local ring vanishes has vanishing stalk over the `RingCat`-valued
 stalk of the structure sheaf. -/
-public theorem isZero_stalkFunctor_of_isZero_modulesStalk {W : Scheme.{u}} (w : W)
+public theorem isZero_stalkFunctor_of_isZero_modulesStalk {W : AlgebraicGeometry.Scheme.{u}} (w : W)
     {M : W.Modules} (h : IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor W w).obj M)) :
     IsZero ((Scheme.Modules.stalkFunctor W w).obj M) := by
   have h2 := h.of_iso ((restrictScalarsStalkFunctorIso w).app M)
@@ -280,7 +282,7 @@ public abbrev fibreTransform (K : DerivedCategory (Limits.pullback f g).Modules)
     (F : X.Modules) : DerivedCategory Y.Modules :=
   (fourierMukaiPushforward f g).obj ((fourierMukaiTensor f g K).obj
     ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-      ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)))
 
 /-- **The three general comparisons for the derived tensor product on `D(𝒪_{X ×_S Y})`** that the
 reflection step of [Stacks, Tag 0FZ9] consumes: the derived form of [Stacks, Tag 01CB] at each
@@ -316,7 +318,7 @@ public structure FibreTensorComparisons where
       ((Limits.pullback.fst f g).base ⁻¹' Z)
       ((fourierMukaiTensor f g E).obj
         ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)))
 
 /-- **The degreewise reflection step of [Stacks, Tag 0FZ9].** Let `S` be affine and Jacobson, let
 `X` and `Y` be locally of finite type over `S` with `X` and `X ×_S Y` locally Noetherian, and let
@@ -329,19 +331,19 @@ The transforms of the infinitesimal neighbourhoods `𝒪_X/𝔪_x^t` of a closed
 the second projection detects vanishing of cohomology supported over `x`, the adic criterion
 [Stacks, Tag 0EGV] then kills the cohomology of the stalk of `K` at every point over `x`, and a
 cohomology sheaf of a perfect complex vanishing at all closed points vanishes. -/
-public theorem isZero_homology_of_isZero_homology_fibreTransform [IsAffine S] [JacobsonSpace ↥S]
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian (Limits.pullback f g)] (cmp : FibreTensorComparisons f g)
+public theorem isZero_homology_of_isZero_homology_fibreTransform [AlgebraicGeometry.IsAffine S] [JacobsonSpace ↥S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g)] (cmp : FibreTensorComparisons f g)
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : RingedSpace.IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
     (b : ℤ) (hb : ∀ j : ℤ, b < j →
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K))
     (i : ℤ)
-    (hvan : ∀ F : X.Modules, F.IsCoherent →
+    (hvan : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj (fibreTransform f g K F))) :
     IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj K) := by
-  have hJX : JacobsonSpace ↥X := LocallyOfFiniteType.jacobsonSpace f
+  have hJX : JacobsonSpace ↥X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   have hJP : JacobsonSpace ↥(Limits.pullback f g) := jacobsonSpace_pullback f g
   have hKqc : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K).IsQuasicoherent :=
@@ -359,9 +361,9 @@ public theorem isZero_homology_of_isZero_homology_fibreTransform [IsAffine S] [J
     change IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj
       ((fourierMukaiTensor f g K).obj
         ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-          ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj
             (pointTestModule ((Limits.pullback.fst f g).base w) (t + 1))))))
-    have hcoh : (pointTestModule ((Limits.pullback.fst f g).base w) (t + 1)).IsCoherent :=
+    have hcoh : (Root.SheafOfModules.IsCoherent (pointTestModule ((Limits.pullback.fst f g).base w) (t + 1))) :=
       isCoherent_pointTestModule _ _
     have hqc : (pointTestModule ((Limits.pullback.fst f g).base w) (t + 1)).IsQuasicoherent :=
       isQuasicoherent_of_isCoherent _
@@ -376,8 +378,8 @@ public theorem isZero_homology_of_isZero_homology_fibreTransform [IsAffine S] [J
   refine (isZero_homology_derivedStalk_of_isZero_homology_pullbackPointTestModule
     (Limits.pullback.fst f g) w hx (fourierMukaiTensorFlip f g) (cmp.ringTensor w)
     (cmp.stalk w) K ?_ i hten).of_iso
-      (((Stacks.ModuleSkyscraper.modulesStalkFunctor _ w).mapDerivedCategoryHomologyIso
-        i).app K).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor _ w)
+        i)).app K).symm
   exact isPseudoCoherent_derivedStalk_of_finite_stalk_homology w K ⟨b, hb⟩
     fun j => finite_modulesStalk_homology_of_isPerfect _ K hK w j
 
@@ -387,7 +389,7 @@ end Reflect
 
 section Triangles
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
   (T : Triangle (DerivedCategory A)) (hT : T ∈ distTriang (DerivedCategory A)) (n₀ n₁ : ℤ)
@@ -424,7 +426,7 @@ end Triangles
 
 section Bands
 
-open CategoryTheory.Pretriangulated RingedSpaceModuleAdjunction
+open _root_.CategoryTheory.Pretriangulated RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct derivedTensorProductFunctor)
 
@@ -434,7 +436,7 @@ public abbrev fibreTransformFunctor (F : X.Modules) :
     DerivedCategory (Limits.pullback f g).Modules ⥤ DerivedCategory Y.Modules :=
   (derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
       ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)) ⋙
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F)) ⋙
     fourierMukaiPushforward f g
 
 /-- `R pr_{2,*}` commutes with the shift, being the right adjoint in the derived adjunction of
@@ -452,17 +454,17 @@ local instance isTriangulated_pushforward : (fourierMukaiPushforward f g).IsTria
 local instance commShift_tensorFibre (F : X.Modules) :
     ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
       ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))).CommShift ℤ :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))).CommShift ℤ :=
   (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).commShift_right _
 
 /-- `pr_1^*𝓕 ⊗^𝐋 -` is exact, by [Stacks, Tag 06YU]. -/
 local instance isTriangulated_tensorFibre (F : X.Modules) :
     ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
       ((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
-        ((Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))).IsTriangulated :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f g)).obj F))).IsTriangulated :=
   (canonicalDerivedTensorProduct (Limits.pullback f g).toRingedSpace.sheaf).exact_right _
-variable [IsAffine S] [JacobsonSpace ↥S] [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-  [IsLocallyNoetherian X] [IsLocallyNoetherian (Limits.pullback f g)]
+variable [AlgebraicGeometry.IsAffine S] [JacobsonSpace ↥S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g)]
 
 /-- **Stacks Project, Tag 0FZ9, part (1).** Let `S` be affine and Jacobson, let `X` and `Y` be
 locally of finite type over `S` with `X` and `X ×_S Y` locally Noetherian, and let `K` be a
@@ -477,7 +479,7 @@ public theorem isZero_homology_of_notInBands (cmp : FibreTensorComparisons f g)
     (hK : RingedSpace.IsPerfect (X := (Limits.pullback f g).toRingedSpace) K) (m n : ℕ)
     (hupper : ∀ j : ℤ, (m : ℤ) < j →
       IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K))
-    (hband : ∀ F : X.Modules, F.IsCoherent →
+    (hband : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       topologicalKrullDim (SheafOfModules.supp F) = 0 → ∀ j : ℤ, ¬ InBands m n j →
       IsZero ((DerivedCategory.homologyFunctor Y.Modules j).obj (fibreTransform f g K F)))
     (i : ℤ) (hi : ¬ InBands m n i) :
@@ -490,3 +492,4 @@ end Bands
 end AlgebraicGeometry
 
 end
+end Stacks

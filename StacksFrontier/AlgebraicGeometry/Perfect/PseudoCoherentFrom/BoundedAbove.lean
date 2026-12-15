@@ -60,15 +60,17 @@ its corresponding point of `X|_U` lies in `V`.
 * [Stacks Project, Tag 08DN](https://stacks.math.columbia.edu/tag/08DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **Near every point, the degree-`r` cycles of a strictly perfect complex with no cohomology
 above `r` are a direct summand of a finite free module after restriction.**
@@ -90,14 +92,14 @@ theorem exists_isDirectSummandOfFiniteFree_cycles
   obtain ⟨V, hxV, hhom⟩ := exists_local_homotopy_zero_of_isZero_homology
     (P.ιStupidTrunc (ComplexShape.embeddingUpIntGE (r + 1))) (r + 1)
     (isStrictlyPerfect_stupidTrunc P hP _)
-    (fun i hi => P.isZero_X_stupidTrunc_embeddingUpIntGE (r + 1) i hi)
+    (fun i hi => (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE P (r + 1) i hi))
     (fun i hi => hvan i (by omega)) x
   obtain ⟨H⟩ := nonempty_homotopy_zero_restrictModules V _ hhom
   refine ⟨V, hxV, ?_⟩
   have h : ∀ n : ℤ, r + 1 ≤ n → IsIso ((((restrictModules X V).mapHomologicalComplex
       (ComplexShape.up ℤ)).map (P.ιStupidTrunc (ComplexShape.embeddingUpIntGE (r + 1)))).f n) := by
     intro n hn
-    have := P.isIso_ιStupidTrunc_embeddingUpIntGE_f (r + 1) n hn
+    have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f P (r + 1) n hn)
     exact inferInstanceAs (IsIso ((restrictModules X V).map
       ((P.ιStupidTrunc (ComplexShape.embeddingUpIntGE (r + 1))).f n)))
   have key := isDirectSummandOfFiniteFree_cycles_of_tailHomotopy
@@ -146,3 +148,4 @@ end AlgebraicGeometry.RingedSpace
 
 end
 
+end Stacks

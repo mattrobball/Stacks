@@ -34,17 +34,19 @@ along algebraic spaces are reduced to base changes along schemes by
 * [Stacks Project, Tag 0E6T](https://stacks.math.columbia.edu/tag/0E6T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`g_*𝒪_Y = 𝒪_Z` universally, from the same for `f` along a morphism with universally
 invertible structure map.** Let `f : X ⟶ Z` and `g : Y ⟶ Z` be morphisms of algebraic spaces and
@@ -128,3 +130,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

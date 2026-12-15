@@ -63,17 +63,19 @@ hypothesis the same way.
 * [Stacks Project, Tag 0B9D](https://stacks.math.columbia.edu/tag/0B9D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closed subscheme cut out on a fibre of `f` by the restriction of an ideal sheaf `I` is
 the fibre of the structure morphism of the closed subscheme cut out by `I`. -/
-noncomputable def Scheme.IdealSheafData.comapFiberιSubschemeIso {X S : Scheme.{u}} (f : X ⟶ S)
+noncomputable def Scheme.IdealSheafData.comapFiberιSubschemeIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (s : S) :
     (I.comap (f.fiberι s)).subscheme ≅ (I.subschemeι ≫ f).fiber s :=
   I.comapIso (f.fiberι s) ≪≫ pullbackSymmetry (f.fiberι s) I.subschemeι ≪≫
@@ -83,16 +85,16 @@ noncomputable def Scheme.IdealSheafData.comapFiberιSubschemeIso {X S : Scheme.{
 effective Cartier divisor on the corresponding fibre of the ambient morphism: the divisor is
 flat over the base, so it stays an effective Cartier divisor after base change to the residue
 field at the point. -/
-theorem isEffectiveCartierDivisor_comap_fiberι {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isEffectiveCartierDivisor_comap_fiberι {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) (hI : IsRelativeEffectiveCartierDivisor f I) (s : S) :
     IsEffectiveCartierDivisor (I.comap (f.fiberι s)) := by
-  have : Flat (I.subschemeι ≫ f) := hI.2
+  have : AlgebraicGeometry.Flat (I.subschemeι ≫ f) := hI.2
   have hswap : IsEffectiveCartierDivisor
       ((I.comap (pullback.snd (S.fromSpecResidueField s) f)).comap
         (pullbackSymmetry f (S.fromSpecResidueField s)).hom) :=
     isPullbackDefined_of_flat _ _
       (isEffectiveCartierDivisor_comap_pullback f (S.fromSpecResidueField s) I hI.1)
-  rwa [← Scheme.IdealSheafData.comap_comp, pullbackSymmetry_hom_comp_snd] at hswap
+  rwa [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, pullbackSymmetry_hom_comp_snd] at hswap
 
 private theorem maximalIdeal_ne_bot_of_ringKrullDim_eq_one {R : Type*} [CommRing R]
     [IsLocalRing R] (h : ringKrullDim R = 1) : IsLocalRing.maximalIdeal R ≠ ⊥ := by
@@ -102,7 +104,7 @@ private theorem maximalIdeal_ne_bot_of_ringKrullDim_eq_one {R : Type*} [CommRing
 
 /-- In an ideal sheaf whose closed subscheme is discrete, a point of the support that
 specializes to another point of the support is equal to it. -/
-private theorem Scheme.IdealSheafData.eq_of_specializes_of_mem_support {Y : Scheme.{u}}
+private theorem Scheme.IdealSheafData.eq_of_specializes_of_mem_support {Y : AlgebraicGeometry.Scheme.{u}}
     (J : Y.IdealSheafData) [DiscreteTopology J.subscheme] {x y : Y} (hx : x ∈ J.support)
     (hy : y ∈ J.support) (h : y ⤳ x) : y = x := by
   obtain ⟨z₀, hz₀⟩ := Set.mem_range.mp
@@ -130,13 +132,13 @@ a prime strictly below the point; the corresponding point of the scheme is then 
 generalization of the given point that still lies in the support, contradicting the fact that
 a discrete closed subscheme isolates each of its points. -/
 theorem Scheme.IdealSheafData.stalk_ne_bot_of_discreteTopology_subscheme
-    {Y : Scheme.{u}} (J : Y.IdealSheafData) [DiscreteTopology J.subscheme]
+    {Y : AlgebraicGeometry.Scheme.{u}} (J : Y.IdealSheafData) [DiscreteTopology J.subscheme]
     (x : Y) (hx : x ∈ J.support)
     (hregular : IsRegularLocalRing (Y.presheaf.stalk x))
     (hdim : ringKrullDim (Y.presheaf.stalk x) = 1) :
     IdealSheafData.stalk J x ≠ ⊥ := by
   obtain ⟨U, hxU⟩ := exists_affineOpens_mem x
-  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   set A := Γ(Y, U.val)
   set R := Y.presheaf.stalk x
   set p := U.property.primeIdealOf ⟨x, hxU⟩
@@ -181,21 +183,21 @@ theorem Scheme.IdealSheafData.stalk_ne_bot_of_discreteTopology_subscheme
         hq_lt.le).map U.property.fromSpec.continuous
     rwa [U.property.fromSpec_primeIdealOf ⟨x, hxU⟩] at hsp
   have hqp : U.property.fromSpec q = U.property.fromSpec p :=
-    (J.eq_of_specializes_of_mem_support hx hySupport hspec).trans
+    ((eq_of_specializes_of_mem_support J hx hySupport hspec)).trans
       (U.property.fromSpec_primeIdealOf ⟨x, hxU⟩).symm
   exact hq_lt.ne (congrArg PrimeSpectrum.asIdeal
       (U.property.fromSpec.isOpenEmbedding.injective hqp))
 
-private theorem smoothOfRelativeDimension_fiberToSpecResidueField {n : ℕ} {X S : Scheme.{u}}
-    (f : X ⟶ S) [SmoothOfRelativeDimension n f] (s : S) :
-    SmoothOfRelativeDimension n (f.fiberToSpecResidueField s) :=
-  (smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback
+private theorem smoothOfRelativeDimension_fiberToSpecResidueField {n : ℕ} {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension n f] (s : S) :
+    AlgebraicGeometry.SmoothOfRelativeDimension n (f.fiberToSpecResidueField s) :=
+  (AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback
     (IsPullback.of_hasPullback f (S.fromSpecResidueField s)) inferInstance
 
 /-- Every point of a fibre of a morphism smooth of relative dimension one has local dimension
 one. -/
-private theorem topologicalKrullDimAt_fiber_eq_one {X S : Scheme.{u}} (f : X ⟶ S)
-    [SmoothOfRelativeDimension 1 f] (s : S) (x : f.fiber s) :
+private theorem topologicalKrullDimAt_fiber_eq_one {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (s : S) (x : f.fiber s) :
     topologicalKrullDimAt (f.fiber s) x = 1 :=
   @topologicalKrullDimAt_eq_one_of_smoothOfRelativeDimension_one
     (IsLocalRing.ResidueField (S.presheaf.stalk s)) inferInstance (f.fiber s)
@@ -203,25 +205,25 @@ private theorem topologicalKrullDimAt_fiber_eq_one {X S : Scheme.{u}} (f : X ⟶
 
 /-- A relative effective Cartier divisor on a scheme smooth of relative dimension one is locally
 quasi-finite, flat and locally of finite presentation over the base. -/
-private theorem locallyQuasiFinite_flat_of_isRelativeEffectiveCartierDivisor {X S : Scheme.{u}}
-    (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
+private theorem locallyQuasiFinite_flat_of_isRelativeEffectiveCartierDivisor {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
     (hI : IsRelativeEffectiveCartierDivisor f I) :
-    LocallyOfFiniteType (I.subschemeι ≫ f) ∧ LocallyQuasiFinite (I.subschemeι ≫ f) ∧
-      Flat (I.subschemeι ≫ f) ∧ LocallyOfFinitePresentation (I.subschemeι ≫ f) := by
-  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : Flat (I.subschemeι ≫ f) := hI.2
-  have : LocallyOfFinitePresentation I.subschemeι :=
+    AlgebraicGeometry.LocallyOfFiniteType (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ f) ∧
+      AlgebraicGeometry.Flat (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (I.subschemeι ≫ f) := by
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
+  have : AlgebraicGeometry.Flat (I.subschemeι ≫ f) := hI.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation I.subschemeι :=
     (Stacks.Flatness.locallyOfFinitePresentation_subschemeι_iff I).2
       (fg_ideal_of_isEffectiveCartierDivisor I hI.1)
   refine ⟨inferInstance, ?_, hI.2, inferInstance⟩
-  refine locallyQuasiFinite_iff_isDiscrete_preimage_singleton.2 fun s => ?_
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
-  have : IsLocallyNoetherian (f.fiber s) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+  refine AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.2 fun s => ?_
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
   have hJ := isEffectiveCartierDivisor_comap_fiberι f I hI s
-  have : IsLocallyNoetherian (I.comap (f.fiberι s)).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian (I.comap (f.fiberι s)).subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian (I.comap (f.fiberι s)).subscheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (I.comap (f.fiberι s)).subschemeι
   have hdim (z : (I.comap (f.fiberι s)).subscheme) :
       topologicalKrullDimAt (I.comap (f.fiberι s)).subscheme z = 0 := by
     have hz := topologicalKrullDimAt_fiber_eq_one f s ((I.comap (f.fiberι s)).subschemeι z)
@@ -241,21 +243,21 @@ private theorem locallyQuasiFinite_flat_of_isRelativeEffectiveCartierDivisor {X 
 /-- A closed subscheme of a scheme smooth of relative dimension one that is locally
 quasi-finite, flat and locally of finite presentation over the base is a relative effective
 Cartier divisor. -/
-private theorem isRelativeEffectiveCartierDivisor_of_locallyQuasiFinite_flat {X S : Scheme.{u}}
-    (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
-    (h : LocallyOfFiniteType (I.subschemeι ≫ f) ∧ LocallyQuasiFinite (I.subschemeι ≫ f) ∧
-      Flat (I.subschemeι ≫ f) ∧ LocallyOfFinitePresentation (I.subschemeι ≫ f)) :
+private theorem isRelativeEffectiveCartierDivisor_of_locallyQuasiFinite_flat {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
+    (h : AlgebraicGeometry.LocallyOfFiniteType (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ f) ∧
+      AlgebraicGeometry.Flat (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (I.subschemeι ≫ f)) :
     IsRelativeEffectiveCartierDivisor f I := by
   obtain ⟨_, _, _, _⟩ := h
-  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
   refine isRelativeEffectiveCartierDivisor_of_flat_of_fibres f I fun s => ?_
-  have hqType : LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
-  have : IsLocallyNoetherian (f.fiber s) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+  have hqType : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
   have := smoothOfRelativeDimension_fiberToSpecResidueField (n := 1) f s
-  have hqSmooth : Smooth (f.fiberToSpecResidueField s) :=
-    SmoothOfRelativeDimension.smooth 1 (f.fiberToSpecResidueField s)
+  have hqSmooth : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField s) :=
+    AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 (f.fiberToSpecResidueField s)
   have hregular (x : f.fiber s) : IsRegularLocalRing ((f.fiber s).presheaf.stalk x) :=
     IsRegular.isRegularLocalRing_stalk
       (@isRegular_of_smooth_over_field (IsLocalRing.ResidueField (S.presheaf.stalk s))
@@ -288,10 +290,10 @@ discrete closed subscheme of a smooth curve meets each local ring, a discrete va
 a nonzero ideal, which is therefore generated by a nonzerodivisor. -/
 @[stacks 0B9D "(2) iff (3)"]
 theorem isRelativeEffectiveCartierDivisor_iff_locallyQuasiFinite_flat
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData) :
     IsRelativeEffectiveCartierDivisor f I ↔
-      LocallyOfFiniteType (I.subschemeι ≫ f) ∧ LocallyQuasiFinite (I.subschemeι ≫ f) ∧
-        Flat (I.subschemeι ≫ f) ∧ LocallyOfFinitePresentation (I.subschemeι ≫ f) :=
+      AlgebraicGeometry.LocallyOfFiniteType (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ f) ∧
+        AlgebraicGeometry.Flat (I.subschemeι ≫ f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (I.subschemeι ≫ f) :=
   ⟨locallyQuasiFinite_flat_of_isRelativeEffectiveCartierDivisor f I,
     isRelativeEffectiveCartierDivisor_of_locallyQuasiFinite_flat f I⟩
 
@@ -300,25 +302,25 @@ relative dimension one over a base that is finite locally free over the base is 
 effective Cartier divisor: a finite locally free morphism is finite, flat and locally of finite
 presentation, hence in particular locally quasi-finite. -/
 @[stacks 0B9D "(1) implies (2)"]
-theorem isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree {X S : Scheme.{u}} (f : X ⟶ S)
-    [SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
+theorem isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] (I : X.IdealSheafData)
     [Stacks.Morphisms.IsFiniteLocallyFree (I.subschemeι ≫ f)] :
     IsRelativeEffectiveCartierDivisor f I := by
   obtain ⟨hfin, hflat, hlfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (I.subschemeι ≫ f)).1 inferInstance
-  have : IsFinite (I.subschemeι ≫ f) := hfin
-  have : LocallyOfFinitePresentation (I.subschemeι ≫ f) := hlfp
+  have : AlgebraicGeometry.IsFinite (I.subschemeι ≫ f) := hfin
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (I.subschemeι ≫ f) := hlfp
   exact (isRelativeEffectiveCartierDivisor_iff_locallyQuasiFinite_flat f I).2
     ⟨inferInstance, inferInstance, hflat, hlfp⟩
 
 /-- **Stacks Project, Tag 0B9D (3) implies (4).** Dropping the local finite presentation
 conjunct from the third condition gives the fourth. -/
 @[stacks 0B9D "(3) implies (4)"]
-theorem locallyQuasiFinite_flat_of_locallyOfFinitePresentation {D S : Scheme.{u}} (g : D ⟶ S)
-    (h : LocallyOfFiniteType g ∧ LocallyQuasiFinite g ∧ Flat g ∧
-      LocallyOfFinitePresentation g) :
-    LocallyOfFiniteType g ∧ LocallyQuasiFinite g ∧ Flat g :=
+theorem locallyQuasiFinite_flat_of_locallyOfFinitePresentation {D S : AlgebraicGeometry.Scheme.{u}} (g : D ⟶ S)
+    (h : AlgebraicGeometry.LocallyOfFiniteType g ∧ AlgebraicGeometry.LocallyQuasiFinite g ∧ AlgebraicGeometry.Flat g ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation g) :
+    AlgebraicGeometry.LocallyOfFiniteType g ∧ AlgebraicGeometry.LocallyQuasiFinite g ∧ AlgebraicGeometry.Flat g :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 
 /-- **Stacks Project, Tag 0B9D (1) iff (2) for a proper morphism.** On a proper scheme smooth of
@@ -327,18 +329,19 @@ closed subschemes that are finite locally free over the base. Such a divisor is 
 over the base, and proper since it is a closed subscheme of a proper scheme, hence finite; being
 also flat and locally of finite presentation it is finite locally free. -/
 @[stacks 0B9D "(1) iff (2) when X over S is proper", sga "4 XVIII 1.5.10.3" "special case"]
-theorem isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper {X S : Scheme.{u}}
-    (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] [IsProper f] (I : X.IdealSheafData) :
+theorem isFiniteLocallyFree_iff_isRelativeEffectiveCartierDivisor_of_isProper {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.IsProper f] (I : X.IdealSheafData) :
     Stacks.Morphisms.IsFiniteLocallyFree (I.subschemeι ≫ f) ↔
       IsRelativeEffectiveCartierDivisor f I := by
   refine ⟨fun _ => isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree f I, fun h => ?_⟩
   obtain ⟨-, hqf, hflat, hlfp⟩ := locallyQuasiFinite_flat_of_isRelativeEffectiveCartierDivisor f I h
-  have : LocallyQuasiFinite (I.subschemeι ≫ f) := hqf
-  have : IsFinite (I.subschemeι ≫ f) :=
-    IsFinite.of_isProper_of_locallyQuasiFinite (I.subschemeι ≫ f)
+  have : AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ f) := hqf
+  have : AlgebraicGeometry.IsFinite (I.subschemeι ≫ f) :=
+    AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite (I.subschemeι ≫ f)
   exact (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     (I.subschemeι ≫ f)).2 ⟨inferInstance, hflat, hlfp⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

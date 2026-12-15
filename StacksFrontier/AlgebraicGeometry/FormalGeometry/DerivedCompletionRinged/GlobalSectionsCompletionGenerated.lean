@@ -148,13 +148,15 @@ a completeness condition on `ModuleCat A`, not a mathematical hypothesis.
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasMapBifunctor
 
@@ -164,7 +166,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] linearCatCenterRingSheaf
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat] in
 /-- **The universal property of the derived completion reflector, in elementary form.** For `E`
@@ -359,7 +361,7 @@ theorem exists_pages_derivedCompletion_globalSections_generatedIdealSheaf
       (_ : DerivedCategory.Q.obj K ≅ (derivedCompletion X (generatedIdealSheaf f)).obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj F)),
-      ∀ (Ires : K.CartanEilenbergResolution)
+      ∀ (Ires : (CochainComplex.CartanEilenbergResolution K))
         [HomologicalComplex₂.HasTotal
           ((((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
             (ComplexShape.up ℤ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Ires.bicomplex)
@@ -393,3 +395,4 @@ end AlgebraicGeometry.RingedSite
 
 end
 
+end Stacks

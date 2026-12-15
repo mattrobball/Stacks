@@ -97,15 +97,17 @@ structure on sheaves of modules of Tag 01CA, exactly as in
   sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf PresheafOfModules
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf _root_.PresheafOfModules
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The right action of a differential graded module at morphism level -/
 
@@ -118,7 +120,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{w, w, w} A)
 
 /-- **The right action in degrees `n` and `i`, `M_n ⊗ A_i ⟶ M_{n+i}`, as a morphism of sheaves
@@ -126,7 +128,7 @@ of modules out of the tensor product sheaf.** The action of a right differential
 is given on local sections, as a bilinear map; this is the morphism it descends to. -/
 noncomputable def smulSheaf (n i : ℤ) :
     M.complex.X n ⊗ A.complex.X i ⟶ M.complex.X (n + i) :=
-  tensorSheafDesc (PresheafOfModules.ofBilinear (M.mul n i))
+  PresheafOfModules.tensorSheafDesc (PresheafOfModules.ofBilinear (M.mul n i))
 
 /-- `smulSheaf M n i` sends the image of `x ⊗ₜ y` under the sheafification unit to the action
 `M.mul n i` evaluated at `x` and `y`. -/
@@ -134,9 +136,9 @@ noncomputable def smulSheaf (n i : ℤ) :
 theorem smulSheaf_unit (n i : ℤ) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (smulSheaf M n i).val.app U
-        ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+        ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
       (M.mul n i).app U x y :=
-  (tensorSheafDesc_unit (PresheafOfModules.ofBilinear (M.mul n i)) U x y).trans
+  (PresheafOfModules.tensorSheafDesc_unit (PresheafOfModules.ofBilinear (M.mul n i)) U x y).trans
     (PresheafOfModules.ofBilinear_tmul (M.mul n i) U x y)
 
 variable (hO : Presheaf.IsSheaf J
@@ -154,28 +156,28 @@ theorem smulSheaf_assoc (n i j : ℤ) :
   refine PresheafOfModules.tensorSheaf_hom_ext₂ (Osharp := Osharp) (F := M.complex.X n)
     (G := A.complex.X i) (H := A.complex.X j) (Q := M.complex.X (n + i + j)) fun U x y z ↦ ?_
   have hL : (smulSheaf M n i ▷ A.complex.X j ≫ smulSheaf M (n + i) j).val.app U
-        ((tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (M.complex.X
+        ((PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (M.complex.X
             n)).obj (A.complex.X i)) (A.complex.X j)).app U
-          ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+          ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
       (M.mul (n + i) j).app U ((M.mul n i).app U x y) z :=
     (congrArg ((smulSheaf M (n + i) j).val.app U)
         ((Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp hO U
             (smulSheaf M n i) (A.complex.X j)
-            ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) z).trans
-          (congrArg (fun t ↦ (tensorSheafUnit (M.complex.X (n + i)) (A.complex.X j)).app U
+            ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) z).trans
+          (congrArg (fun t ↦ (PresheafOfModules.tensorSheafUnit (M.complex.X (n + i)) (A.complex.X j)).app U
               (t ⊗ₜ z))
             (smulSheaf_unit M n i U x y)))).trans
       (smulSheaf_unit M (n + i) j U ((M.mul n i).app U x y) z)
   have h2 : (M.complex.X n ◁ GradedAlgebra.mulSheaf A.toGradedAlgebra i j).val.app U
-        ((tensorSheafUnit (M.complex.X n) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
+        ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
             (A.complex.X i)).obj (A.complex.X j))).app U
-          (x ⊗ₜ (tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z))) =
-      (tensorSheafUnit (M.complex.X n) (A.complex.X (i + j))).app U
+          (x ⊗ₜ (PresheafOfModules.tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z))) =
+      (PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X (i + j))).app U
         (x ⊗ₜ (A.mul i j).app U y z) :=
     (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO U
         (M.complex.X n) (GradedAlgebra.mulSheaf A.toGradedAlgebra i j) x
-        ((tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z))).trans
-      (congrArg (fun t ↦ (tensorSheafUnit (M.complex.X n) (A.complex.X (i + j))).app U (x ⊗ₜ t))
+        ((PresheafOfModules.tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z))).trans
+      (congrArg (fun t ↦ (PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X (i + j))).app U (x ⊗ₜ t))
         (GradedAlgebra.mulSheaf_unit A.toGradedAlgebra i j U y z))
   have h4 : (M.mul (n + i) j).app U ((M.mul n i).app U x y) z =
       (eqToHom (congrArg M.complex.X (add_assoc n i j).symm)).val.app U
@@ -195,7 +197,7 @@ theorem smulSheaf_assoc (n i j : ℤ) :
 omit hO in
 /-- Acting on a local section of `M_n` by the image of a scalar under the unit morphism of the
 algebra is multiplication by that scalar, transported along `n + 0 = n`. -/
-theorem smul_oneHom_right (n : ℤ) (U : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj U)
+theorem smul_oneHom_right (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
     (x : (M.complex.X n).val.obj U) :
     (M.mul n 0).app U x ((GradedAlgebra.oneHom A.toGradedAlgebra).val.app U r) =
       (eqToHom (congrArg M.complex.X (add_zero n).symm)).val.app U (r • x) :=
@@ -212,7 +214,7 @@ theorem smulSheaf_mul_one (n : ℤ) :
     M.complex.X n ◁ GradedAlgebra.oneHom A.toGradedAlgebra ≫ smulSheaf M n 0 =
       (ρ_ (M.complex.X n)).hom ≫ eqToHom (congrArg M.complex.X (add_zero n).symm) := by
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp)
-    (F := M.complex.X n) (G := 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))
+    (F := M.complex.X n) (G := 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)))
     (Q := M.complex.X (n + 0)) fun V y s ↦ ?_
   exact (congrArg ((smulSheaf M n 0).val.app V)
       (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO V
@@ -229,7 +231,7 @@ private theorem tensorHom_id_smulSheaf_unit (N : DifferentialGradedModule.{w, w,
     (φ : M.complex.X n ⟶ N.complex.X m) (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     ((φ ⊗ₘ 𝟙 (A.complex.X i)) ≫ smulSheaf N m i).val.app U
-        ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+        ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
       (N.mul m i).app U (φ.val.app U x) y :=
   (congrArg ((smulSheaf N m i).val.app U)
       (Stacks.TensorSheafWorld.tensorHom_val_app_tensorSheafUnit Osharp hO U
@@ -251,7 +253,7 @@ theorem smulSheaf_comp_eq_iff (N : DifferentialGradedModule.{w, w, w} A)
     exact (congrArg ((φ (n + i)).val.app U) (smulSheaf_unit M n i U x y).symm).trans
       ((congrArg (fun ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (M.complex.X
           n)).obj (A.complex.X i) ⟶ N.complex.X (n + i) ↦
-            ψ.val.app U ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h).trans
+            ψ.val.app U ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h).trans
         (tensorHom_id_smulSheaf_unit M hO N n n i (φ n) U x y))
   · intro h
     refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := M.complex.X n)
@@ -277,22 +279,22 @@ theorem smulSheaf_comp_heq_iff (N : DifferentialGradedModule.{w, w, w} A)
   have key : ∀ (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U) (y : (A.complex.X i).val.obj U),
       ((smulSheaf M n i ≫ φ (n + i) ≫
             eqToHom (congrArg N.complex.X (show n + i - 1 = n - 1 + i by omega))).val.app U
-          ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+          ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         ((φ n ⊗ₘ 𝟙 (A.complex.X i)) ≫ smulSheaf N (n - 1) i).val.app U
-          ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) ↔
+          ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) ↔
       HEq ((φ (n + i)).val.app U ((M.mul n i).app U x y))
         ((N.mul (n - 1) i).app U ((φ n).val.app U x) y) := by
     intro U x y
     have hL : (smulSheaf M n i ≫ φ (n + i) ≫
           eqToHom (congrArg N.complex.X (show n + i - 1 = n - 1 + i by omega))).val.app U
-            ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+            ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         (eqToHom (congrArg N.complex.X (show n + i - 1 = n - 1 + i by omega))).val.app U
           ((φ (n + i)).val.app U ((M.mul n i).app U x y)) :=
       congrArg (fun t ↦ (eqToHom (congrArg N.complex.X
           (show n + i - 1 = n - 1 + i by omega))).val.app U ((φ (n + i)).val.app U t))
         (smulSheaf_unit M n i U x y)
     have hR : ((φ n ⊗ₘ 𝟙 (A.complex.X i)) ≫ smulSheaf N (n - 1) i).val.app U
-            ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+            ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         (N.mul (n - 1) i).app U ((φ n).val.app U x) y :=
       tensorHom_id_smulSheaf_unit M hO N n (n - 1) i (φ n) U x y
     rw [hL, hR]
@@ -303,7 +305,7 @@ theorem smulSheaf_comp_heq_iff (N : DifferentialGradedModule.{w, w, w} A)
   exact ⟨fun h U x y ↦ (key U x y).mp (congrArg (fun ψ :
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (M.complex.X n)).obj (A.complex.X i) ⟶
         N.complex.X (n - 1 + i) ↦
-      ψ.val.app U ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h),
+      ψ.val.app U ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h),
     fun h ↦ PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := M.complex.X n)
       (G := A.complex.X i) (Q := N.complex.X (n - 1 + i)) fun U x y ↦ (key U x y).mpr (h U x y)⟩
 
@@ -320,35 +322,35 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  (cpx : CochainComplex (SheafOfModules.{w} (toRingCat J Osharp)) ℤ)
-  (act : ∀ n i : ℤ, (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (toRingCat J Osharp)) ⟶
+variable {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  (cpx : CochainComplex (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ)
+  (act : ∀ n i : ℤ, (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶
     cpx.X (n + i))
   (n i : ℤ)
 
 /-- The bilinear map on local sections underlying a morphism-level right action:
 `x, y ↦ act (η (x ⊗ₜ y))`, for `η` the sheafification unit. -/
 noncomputable def bilinearOfAct : BilinearMap (cpx.X n) (A.complex.X i) (cpx.X (n + i)) :=
-  PresheafOfModules.toBilinear (tensorSheafUnit (cpx.X n) (A.complex.X i) ≫ (act n i).val)
+  PresheafOfModules.toBilinear (PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i) ≫ (act n i).val)
 
 /-- `bilinearOfAct` on a pure tensor of local sections. -/
 theorem bilinearOfAct_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (bilinearOfAct (A := A) cpx act n i).app U x y =
-      (act n i).val.app U ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) :=
+      (act n i).val.app U ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) :=
   rfl
 
 /-- The first summand of the morphism-level Leibniz rule for an action: differentiate the
 module factor. -/
 noncomputable def leibnizLeft :
-    (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) :=
+    (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) :=
   (cpx.d n (n + 1) ⊗ₘ 𝟙 (A.complex.X i)) ≫ act (n + 1) i ≫
     eqToHom (congrArg cpx.X (add_right_comm n 1 i))
 
 /-- The second summand of the morphism-level Leibniz rule for an action: differentiate the
 algebra factor. -/
 noncomputable def leibnizRight :
-    (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) :=
+    (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) :=
   (𝟙 (cpx.X n) ⊗ₘ A.complex.d i (i + 1)) ≫ act n (i + 1) ≫
     eqToHom (congrArg cpx.X (add_assoc n i 1).symm)
 
@@ -369,7 +371,7 @@ include hO
 theorem leibnizLeft_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (leibnizLeft (A := A) cpx act n i).val.app U
-        ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+        ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
       gradedCast (fun q ↦ (cpx.X q).val.obj U) (add_right_comm n 1 i)
         ((bilinearOfAct (A := A) cpx act (n + 1) i).app U
           ((cpx.d n (n + 1)).val.app U x) y) :=
@@ -383,7 +385,7 @@ theorem leibnizLeft_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
 theorem leibnizRight_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (leibnizRight (A := A) cpx act n i).val.app U
-        ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+        ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
       gradedCast (fun q ↦ (cpx.X q).val.obj U) (add_assoc n i 1).symm
         ((bilinearOfAct (A := A) cpx act n (i + 1)).app U x
           ((A.complex.d i (i + 1)).val.app U y)) :=
@@ -399,7 +401,7 @@ theorem leibnizSum_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
     (leibnizLeft (A := A) cpx act n i +
           (Int.negOnePow n : ℤ) • leibnizRight (A := A) cpx act n i).val.app U
-        ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+        ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
       gradedCast (fun q ↦ (cpx.X q).val.obj U) (add_right_comm n 1 i)
           ((bilinearOfAct (A := A) cpx act (n + 1) i).app U
             ((cpx.d n (n + 1)).val.app U x) y) +
@@ -408,7 +410,7 @@ theorem leibnizSum_app (U : Cᵒᵖ) (x : (cpx.X n).val.obj U)
             ((bilinearOfAct (A := A) cpx act n (i + 1)).app U x
               ((A.complex.d i (i + 1)).val.app U y)) := by
   have hright : ((Int.negOnePow n : ℤ) • leibnizRight (A := A) cpx act n i).val.app U
-      ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+      ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         (Int.negOnePow n : ℤ) • gradedCast (fun q ↦ (cpx.X q).val.obj U)
           (add_assoc n i 1).symm ((bilinearOfAct (A := A) cpx act n (i + 1)).app U x
             ((A.complex.d i (i + 1)).val.app U y)) :=
@@ -433,8 +435,8 @@ theorem smulSheafLeibniz_iff :
                 ((bilinearOfAct (A := A) cpx act n (i + 1)).app U x
                   ((A.complex.d i (i + 1)).val.app U y)) :=
   ⟨fun h U x y ↦ (congrArg (fun φ : (cpx.X n ⊗ A.complex.X i :
-        SheafOfModules.{w} (toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) ↦
-      φ.val.app U ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h).trans
+        SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ cpx.X (n + i + 1) ↦
+      φ.val.app U ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h).trans
     (leibnizSum_app cpx act n i hO U x y),
   fun h ↦ PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := cpx.X n)
     (G := A.complex.X i) (Q := cpx.X (n + i + 1)) fun U x y ↦
@@ -453,7 +455,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{w, w, w} A)
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -492,13 +494,13 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  (cpx : CochainComplex (SheafOfModules.{w} (toRingCat J Osharp)) ℤ)
-  (act : ∀ n i : ℤ, (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (toRingCat J Osharp)) ⟶
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  (cpx : CochainComplex (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ)
+  (act : ∀ n i : ℤ, (cpx.X n ⊗ A.complex.X i : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶
     cpx.X (n + i))
   (amul : ∀ i j : ℤ, (A.complex.X i ⊗ A.complex.X j :
-    SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.complex.X (i + j))
-  (aone : 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.complex.X 0)
+    SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.complex.X (i + j))
+  (aone : 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.complex.X 0)
 
 include hO
 
@@ -510,10 +512,10 @@ noncomputable def ofMorphismData
     (hamul : ∀ (i j : ℤ) (U : Cᵒᵖ) (y : (A.complex.X i).val.obj U)
       (z : (A.complex.X j).val.obj U),
       (amul i j).val.app U
-          ((tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)) =
+          ((PresheafOfModules.tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)) =
         (A.mul i j).app U y z)
     (haone : ∀ U : Cᵒᵖ,
-      aone.val.app U (1 : (toRingCat J Osharp).obj.obj U) = A.one.eval U)
+      aone.val.app U (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) = A.one.eval U)
     (hassoc : ∀ n i j : ℤ, act n i ▷ A.complex.X j ≫ act (n + i) j =
       (α_ (cpx.X n) (A.complex.X i) (A.complex.X j)).hom ≫
         cpx.X n ◁ amul i j ≫ act n (i + j) ≫
@@ -526,19 +528,19 @@ noncomputable def ofMorphismData
   mul := bilinearOfAct (A := A) cpx act
   mul_assoc n i j U x y z := by
     have hL : (act n i ▷ A.complex.X j ≫ act (n + i) j).val.app U
-          ((tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
-            ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
+            ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
         (bilinearOfAct (A := A) cpx act (n + i) j).app U
           ((bilinearOfAct (A := A) cpx act n i).app U x y) z :=
       congrArg ((act (n + i) j).val.app U)
         (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp hO U
           (act n i) (A.complex.X j)
-          ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) z)
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y)) z)
     have hR : ((α_ (cpx.X n) (A.complex.X i) (A.complex.X j)).hom ≫
           cpx.X n ◁ amul i j ≫ act n (i + j) ≫
             eqToHom (congrArg cpx.X (add_assoc n i j).symm)).val.app U
-          ((tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
-            ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
+            ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)) =
         (eqToHom (congrArg cpx.X (add_assoc n i j).symm)).val.app U
           ((bilinearOfAct (A := A) cpx act n (i + j)).app U x ((A.mul i j).app U y z)) :=
       congrArg ((eqToHom (congrArg cpx.X (add_assoc n i j).symm)).val.app U)
@@ -548,37 +550,37 @@ noncomputable def ofMorphismData
                   (cpx.X n) (A.complex.X i) (A.complex.X j) U x y z)).trans
               (Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO U
                 (cpx.X n) (amul i j) x
-                ((tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)))).trans
-            (congrArg (fun t ↦ (tensorSheafUnit (cpx.X n) (A.complex.X (i + j))).app U (x ⊗ₜ t))
+                ((PresheafOfModules.tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)))).trans
+            (congrArg (fun t ↦ (PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X (i + j))).app U (x ⊗ₜ t))
               (hamul i j U y z))))
     refine HEq.trans (heq_of_eq (hL.symm.trans ((congrArg
       (fun ψ : (cpx.X n ⊗ A.complex.X i) ⊗ A.complex.X j ⟶ cpx.X (n + i + j) ↦ ψ.val.app U
-        ((tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
-          ((tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)))
+        ((PresheafOfModules.tensorSheafUnit (cpx.X n ⊗ A.complex.X i) (A.complex.X j)).app U
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X i)).app U (x ⊗ₜ y) ⊗ₜ z)))
       (hassoc n i j)).trans hR))) ?_
     exact Stacks.TensorSheafWorld.heq_eqToHom_val_app cpx.X (add_assoc n i j).symm U _
   mul_one n U x := by
     have hL : (cpx.X n ◁ aone ≫ act n 0).val.app U
-          ((tensorSheafUnit (cpx.X n) (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-            (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))) =
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n) (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+            (x ⊗ₜ (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))) =
         (bilinearOfAct (A := A) cpx act n 0).app U x (A.one.eval U) :=
       congrArg ((act n 0).val.app U)
         ((Stacks.TensorSheafWorld.whiskerLeft_val_app_tensorSheafUnit Osharp hO U
-            (cpx.X n) aone x (1 : (toRingCat J Osharp).obj.obj U)).trans
-          (congrArg (fun t ↦ (tensorSheafUnit (cpx.X n) (A.complex.X 0)).app U (x ⊗ₜ t))
+            (cpx.X n) aone x (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)).trans
+          (congrArg (fun t ↦ (PresheafOfModules.tensorSheafUnit (cpx.X n) (A.complex.X 0)).app U (x ⊗ₜ t))
             (haone U)))
     have hR : ((ρ_ (cpx.X n)).hom ≫ eqToHom (congrArg cpx.X (add_zero n).symm)).val.app U
-          ((tensorSheafUnit (cpx.X n) (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-            (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))) =
+          ((PresheafOfModules.tensorSheafUnit (cpx.X n) (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+            (x ⊗ₜ (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))) =
         (eqToHom (congrArg cpx.X (add_zero n).symm)).val.app U x :=
       congrArg ((eqToHom (congrArg cpx.X (add_zero n).symm)).val.app U)
         ((Stacks.TensorSheafWorld.rightUnitor_hom_val_app_tensorSheafUnit Osharp hO
-          (cpx.X n) U x (1 : (toRingCat J Osharp).obj.obj U)).trans (one_smul _ x))
+          (cpx.X n) U x (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)).trans (one_smul _ x))
     refine HEq.trans (heq_of_eq (hL.symm.trans ((congrArg
-      (fun ψ : cpx.X n ⊗ 𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)) ⟶ cpx.X (n + 0) ↦
-        ψ.val.app U ((tensorSheafUnit (cpx.X n)
-          (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app U
-            (x ⊗ₜ (1 : (toRingCat J Osharp).obj.obj U))))
+      (fun ψ : cpx.X n ⊗ 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ cpx.X (n + 0) ↦
+        ψ.val.app U ((PresheafOfModules.tensorSheafUnit (cpx.X n)
+          (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)))).app U
+            (x ⊗ₜ (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U))))
       (hone n)).trans hR))) ?_
     exact Stacks.TensorSheafWorld.heq_eqToHom_val_app cpx.X (add_zero n).symm U x
   leibniz n i := (smulSheafLeibniz_iff cpx act n i hO).mp (hleib n i)
@@ -586,9 +588,9 @@ noncomputable def ofMorphismData
 variable (hamul : ∀ (i j : ℤ) (U : Cᵒᵖ) (y : (A.complex.X i).val.obj U)
     (z : (A.complex.X j).val.obj U),
     (amul i j).val.app U
-        ((tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)) =
+        ((PresheafOfModules.tensorSheafUnit (A.complex.X i) (A.complex.X j)).app U (y ⊗ₜ z)) =
       (A.mul i j).app U y z)
-  (haone : ∀ U : Cᵒᵖ, aone.val.app U (1 : (toRingCat J Osharp).obj.obj U) = A.one.eval U)
+  (haone : ∀ U : Cᵒᵖ, aone.val.app U (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) = A.one.eval U)
   (hassoc : ∀ n i j : ℤ, act n i ▷ A.complex.X j ≫ act (n + i) j =
     (α_ (cpx.X n) (A.complex.X i) (A.complex.X j)).hom ≫
       cpx.X n ◁ amul i j ≫ act n (i + j) ≫
@@ -627,8 +629,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (L : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable (L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
+  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{w, w, w} A)
 
 /-- **The transported right action** `L(M_n) ⊗ L(A_i) ⟶ L(M_{n+i})`: the action of `M` in
@@ -747,8 +749,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (L : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable (L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
+  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
   (hP : Presheaf.IsSheaf K
@@ -825,3 +827,4 @@ end Functoriality
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

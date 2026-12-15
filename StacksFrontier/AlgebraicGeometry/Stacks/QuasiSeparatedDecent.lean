@@ -27,16 +27,18 @@ decent: the quasi-separated case of Stacks 0GW2.
 * [Stacks Project, Tag 0GW2](https://stacks.math.columbia.edu/tag/0GW2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A quasi-separated algebraic stack is decent.** If `𝒳` is quasi-separated in the absolute
 sense, then every point of `𝒳` has a field-valued representative which is quasi-compact. -/
@@ -58,3 +60,4 @@ theorem isDecent_of_isQuasiSeparated (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

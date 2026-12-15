@@ -46,6 +46,7 @@ Mathlib's `IsSMulRegular.notMem_of_mem_minimalPrimes`.
 * [Stacks Project, Tag 00KW](https://stacks.math.columbia.edu/tag/00KW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing Ideal Pointwise
@@ -72,17 +73,18 @@ theorem ringKrullDim_le_quotient_span_singleton_add_one_and_eq_of_notMem_minimal
   exact h
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
 /-- For a finite module, the minimal elements of the support are the minimal primes of the
 annihilator. -/
 theorem minimal_mem_support_iff_mem_minimalPrimes_annihilator {p : PrimeSpectrum R} :
-    Minimal (· ∈ support R M) p ↔ p.asIdeal ∈ (annihilator R M).minimalPrimes := by
-  refine ⟨fun hp ↦ ⟨⟨p.isPrime, mem_support_iff_of_finite.mp hp.1⟩, fun q hq hle ↦ ?_⟩,
-    fun hp ↦ ⟨mem_support_iff_of_finite.mpr hp.1.2, fun q hq hle ↦ ?_⟩⟩
-  · exact hp.2 (y := ⟨q, hq.1⟩) (mem_support_iff_of_finite.mpr hq.2) hle
-  · exact hp.2 ⟨q.isPrime, mem_support_iff_of_finite.mp hq⟩ hle
+    Minimal (· ∈ Module.support R M) p ↔ p.asIdeal ∈ (Module.annihilator R M).minimalPrimes := by
+  refine ⟨fun hp ↦ ⟨⟨p.isPrime, Module.mem_support_iff_of_finite.mp hp.1⟩, fun q hq hle ↦ ?_⟩,
+    fun hp ↦ ⟨Module.mem_support_iff_of_finite.mpr hp.1.2, fun q hq hle ↦ ?_⟩⟩
+  · exact hp.2 (y := ⟨q, hq.1⟩) (Module.mem_support_iff_of_finite.mpr hq.2) hle
+  · exact hp.2 ⟨q.isPrime, Module.mem_support_iff_of_finite.mp hq⟩ hle
 
 /-- **Stacks 0B52.** Let `R` be a Noetherian local ring, `M` a finite `R`-module and `x ∈ 𝔪`.
 Then `dim Supp(M/xM) ≤ dim Supp(M) ≤ dim Supp(M/xM) + 1`. If `x` is not in any of the minimal
@@ -91,19 +93,20 @@ nonzerodivisor on `M`: then `x` lies in no minimal prime of `Supp(M)`. -/
 @[stacks 0B52 "both inequalities, the equality case, and the nonzerodivisor example"]
 theorem supportDim_quotSMulTop_le_and_le_succ_and_eq_of_notMem_minimal
     [IsNoetherianRing R] [IsLocalRing R] {x : R} (hx : x ∈ IsLocalRing.maximalIdeal R) :
-    supportDim R (QuotSMulTop x M) ≤ supportDim R M ∧
-      supportDim R M ≤ supportDim R (QuotSMulTop x M) + 1 ∧
-      ((∀ p : PrimeSpectrum R, Minimal (· ∈ support R M) p → x ∉ p.asIdeal) →
-        supportDim R M = supportDim R (QuotSMulTop x M) + 1) ∧
+    Module.supportDim R (QuotSMulTop x M) ≤ Module.supportDim R M ∧
+      Module.supportDim R M ≤ Module.supportDim R (QuotSMulTop x M) + 1 ∧
+      ((∀ p : PrimeSpectrum R, Minimal (· ∈ Module.support R M) p → x ∉ p.asIdeal) →
+        Module.supportDim R M = Module.supportDim R (QuotSMulTop x M) + 1) ∧
       (IsSMulRegular M x →
-        ∀ p : PrimeSpectrum R, Minimal (· ∈ support R M) p → x ∉ p.asIdeal) := by
-  refine ⟨supportDim_le_of_surjective _ (Submodule.mkQ_surjective _),
-    supportDim_le_supportDim_quotSMulTop_succ hx, fun hn ↦ ?_, fun reg p hp ↦
+        ∀ p : PrimeSpectrum R, Minimal (· ∈ Module.support R M) p → x ∉ p.asIdeal) := by
+  refine ⟨Module.supportDim_le_of_surjective _ (Submodule.mkQ_surjective _),
+    Module.supportDim_le_supportDim_quotSMulTop_succ hx, fun hn ↦ ?_, fun reg p hp ↦
       reg.notMem_of_mem_minimalPrimes (minimal_mem_support_iff_mem_minimalPrimes_annihilator.mp hp)⟩
-  refine (supportDim_quotSMulTop_succ_eq_of_notMem_minimalPrimes_of_mem_maximalIdeal
+  refine (Module.supportDim_quotSMulTop_succ_eq_of_notMem_minimalPrimes_of_mem_maximalIdeal
     (fun q hq ↦ ?_) hx).symm
   exact hn ⟨q, hq.1.1⟩ (minimal_mem_support_iff_mem_minimalPrimes_annihilator.mpr hq)
 
 end Module
 
 end
+end Stacks

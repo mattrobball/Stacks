@@ -51,15 +51,17 @@ bookkeeping routine.
 * [Stacks Project, Tag 021K](https://stacks.math.columbia.edu/tag/021K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- The reconstruction moves constantly between the sections of a small étale sheaf over a
 -- base-changed object and the sections of its direct image over the original object, and
@@ -202,7 +204,7 @@ public theorem dataPushforwardMap_comp (D : BigEtaleSheafData.{u, v} B S hS)
             (fun q => adj.homEquiv (D.sheaf T) (D.sheaf T'') q) (D.pullback_comp f g)
     _ = dataPushforwardMap B S hS D (g ≫ f) := by
       rw [smallInverseImageCompIso_eq_leftAdjointUniq]
-      exact Adjunction.homEquiv_leftAdjointUniq_hom_app_comp adj adj₃ (D.pullback (g ≫ f))
+      exact CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp adj adj₃ (D.pullback (g ≫ f))
 
 /-- The action on sections of the presheaf reconstructed from a compatible system: sections
 over `T` are the sections of the sheaf at `T` over the final object of its small étale site. -/
@@ -304,7 +306,7 @@ public theorem reconstructedPresheafMap_id
   have : (B.smallPushforward (𝟙 T.left) (Type (max (u + 1) v))).IsEquivalence :=
     Functor.isEquivalence_of_iso (smallPushforwardIdIso B T.left).symm
   have : IsIso (adj.unit.app (D.sheaf T)) := inferInstance
-  have : Etale (B.inclusion.map (𝟙 T.left)) := by infer_instance
+  have : AlgebraicGeometry.Etale (B.inclusion.map (𝟙 T.left)) := by infer_instance
   have : IsIso (D.pullback (𝟙 T)) := D.isIso_pullback (𝟙 T)
   have hu := isIso_hom_app_of_isIso (adj.unit.app (D.sheaf T)) (op A)
   have hpull := isIso_hom_app_of_isIso (D.pullback (𝟙 T))
@@ -390,7 +392,7 @@ public def smallStructureArrow (T : BigEtaleOver B S hS)
 corresponding morphism of the big étale site over `S`. -/
 public instance etale_smallStructureArrow (T : BigEtaleOver B S hS)
     (U : SmallEtale B T.left.obj T.left.property) :
-    Etale (B.inclusion.map (smallStructureArrow B S hS T U).left) :=
+    AlgebraicGeometry.Etale (B.inclusion.map (smallStructureArrow B S hS T U).left) :=
   U.property
 
 /-- Sections of the sheaf at `T` over a small étale object `U` are the sections of the
@@ -595,7 +597,7 @@ public theorem reconstructedSmallSectionsMap_eq_sectionMap
           ((smallEtaleToBigEtaleFunctor B T.left (B.obj S hS) T.hom).obj U))
         (𝟙 _) (by simp [smallStructureArrow, smallEtaleTerminal, SmallEtale.final]) := by
   let r := smallStructureArrow B S hS T U
-  have : Etale (B.inclusion.map r.left) := U.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map r.left) := U.property
   have h := smallInverseImageIsoPostcomposePushforward_inv_app_comp B r.left
     (D.sheaf T) (D.sheaf _) (D.pullback r)
     (smallEtaleTerminal B S hS
@@ -746,7 +748,7 @@ public theorem pullback_comp_of_pushforward_comp
   let adj := (adj₁.comp adj₂).ofNatIsoRight e
   apply (adj.homEquiv _ _).injective
   rw [smallInverseImageCompIso_eq_leftAdjointUniq,
-    Adjunction.homEquiv_leftAdjointUniq_hom_app_comp]
+    CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp]
   change adj.homEquiv _ _ ((B.smallInverseImage g.left (Type (max (u + 1) v))).map
     ((adj₁.homEquiv _ _).symm a) ≫
     (adj₂.homEquiv _ _).symm b) = adj₃.homEquiv _ _ ((adj₃.homEquiv _ _).symm c)
@@ -771,7 +773,7 @@ public def restrictionPullbackMap
 
 public theorem restrictionPullbackMap_isIso
     (F : Sheaf (BigEtaleOver.topology B S hS) (Type (max (u + 1) v)))
-    {T T' : BigEtaleOver B S hS} (f : T' ⟶ T) [Etale (B.inclusion.map f.left)] :
+    {T T' : BigEtaleOver B S hS} (f : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map f.left)] :
     IsIso (restrictionPullbackMap B S hS F f) := by
   let adj := smallEtalePostcomposePushforwardAdjunction B f.left (Type (max (u + 1) v))
   let e := smallInverseImageIsoPostcomposePushforward B f.left (Type (max (u + 1) v))
@@ -784,7 +786,7 @@ public theorem restrictionPullbackMap_isIso
       ((Adjunction.leftAdjointUniq
         (B.smallPullbackAdjunction f.left (Type (max (u + 1) v))) adj).inv.app _ ≫ _) = _
     rw [Adjunction.leftAdjointUniq_inv_app,
-      Adjunction.homEquiv_leftAdjointUniq_hom_app_comp]
+      CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp]
     exact Equiv.apply_symm_apply _ _
   have hi : IsIso ((adj.homEquiv _ _).symm (restrictionPushforwardMap B S hS F f)) := by
     refine @isIso_of_reflects_iso _ _ _ _ _ _ _ (sheafToPresheaf _ _) ?_ inferInstance
@@ -867,13 +869,13 @@ public theorem reconstructedPresheaf_isSheafFor_bigCover
   let j := smallEtaleToBigEtaleFunctor B T.left (B.obj S hS) T.hom
   have hcover := BigEtaleSite.IsCovering.etale (B := B) hE
   change (E.map (BigEtaleOver.toScheme B S hS)).presieve₀ ∈
-    Scheme.etalePrecoverage _ at hcover
-  simp only [Scheme.etalePrecoverage] at hcover
+    AlgebraicGeometry.Scheme.etalePrecoverage _ at hcover
+  simp only [AlgebraicGeometry.Scheme.etalePrecoverage] at hcover
   have hEtale (i : E.I₀) :
-      Etale ((BigEtaleOver.toScheme B S hS).map (E.f i)) := hcover.2 ⟨i⟩
+      AlgebraicGeometry.Etale ((BigEtaleOver.toScheme B S hS).map (E.f i)) := hcover.2 ⟨i⟩
   let Y (i : E.I₀) : SmallEtale B T.left.obj T.left.property :=
     ⟨Over.mk (E.f i).left, by
-      change Etale (B.inclusion.map (E.f i).left)
+      change AlgebraicGeometry.Etale (B.inclusion.map (E.f i).left)
       simpa [BigEtaleOver.toScheme] using hEtale i⟩
   let A := smallEtaleTerminal B S hS T
   let q (i : E.I₀) : Y i ⟶ A :=
@@ -916,7 +918,7 @@ public theorem reconstructedPresheaf_isSheafFor_bigCover
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hp'
   let e : j.obj A ≅ T := Over.isoMk (Iso.refl _) (by
     simp [A, j, smallEtaleToBigEtaleFunctor, smallEtaleTerminal, SmallEtale.final])
-  have hp'' := (isSheafFor_postcomp_iso P (fun i => j.map (q i)) e).mp hp'
+  have hp'' := (CategoryTheory.isSheafFor_postcomp_iso P (fun i => j.map (q i)) e).mp hp'
   let eY (i : E.I₀) : j.obj (Y i) ≅ E.X i :=
     Over.isoMk (Iso.refl _) (by simp [j, Y, smallEtaleToBigEtaleFunctor])
   have heq (i : E.I₀) : j.map (q i) ≫ e.hom = (eY i).hom ≫ E.f i := by
@@ -1249,3 +1251,4 @@ public instance bigEtaleSheafRestriction_isEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

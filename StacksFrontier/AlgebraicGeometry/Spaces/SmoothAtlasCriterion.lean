@@ -65,15 +65,17 @@ spaces, and neither hypothesis is the one used here.  The module is infrastructu
 * [Stacks Project, Tag 0BGQ](https://stacks.math.columbia.edu/tag/0BGQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### An fppf sheaf is an étale sheaf -/
 
@@ -100,7 +102,7 @@ theorem isSheaf_etaleTopologyOver_of_isSheaf {F : (BigFppfOver B S hS)ᵒᵖ ⥤
 represented base change is surjective in the sense of Stacks 03XZ. -/
 theorem hasProperty_surjectiveMorphismProperty_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     HasProperty B S hS (surjectiveMorphismProperty B S hS) f hf := by
@@ -112,16 +114,16 @@ theorem hasProperty_surjectiveMorphismProperty_of_presheaf
 base change is smooth in the sense of Stacks 03XZ. -/
 theorem hasProperty_smoothMorphismProperty_of_presheaf
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hsmooth : (MorphismProperty.inverseImage (@Smooth.{u} : MorphismProperty Scheme.{u})
+    (hsmooth : (MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     HasProperty B S hS (smoothMorphismProperty B S hS) f hf := by
   intro U ξ
   refine presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS
-    (@Smooth.{u} : MorphismProperty Scheme.{u}) (fun i p hi hp => ?_) _
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (fun i p hi hp => ?_) _
     (presheaf_of_isPullback B S hS (IsPullback.of_hasPullback ξ f).flip hsmooth)
-  have : Etale i := hi
-  have : Smooth p := hp
+  have : AlgebraicGeometry.Etale i := hi
+  have : AlgebraicGeometry.Smooth p := hp
   infer_instance
 
 /-! ### The criterion -/
@@ -138,9 +140,9 @@ theorem isAlgebraicSpace_of_surjective_smooth_atlas
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
-    (hsmooth : (MorphismProperty.inverseImage (@Smooth.{u} : MorphismProperty Scheme.{u})
+    (hsmooth : (MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (h04S6 : Bootstrap04S6QuotientSheaf B S hS) :
     IsAlgebraicSpace B S hS F :=
@@ -153,3 +155,4 @@ theorem isAlgebraicSpace_of_surjective_smooth_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

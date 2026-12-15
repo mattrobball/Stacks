@@ -76,14 +76,14 @@ public theorem canonicalδ_koszul_baseChange (p q : ℕ) :
           (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase
           (bundleBaseChange g E hqc E' hqc' hE) (bundleBaseChange_toBase g E hqc E' hqc' hE) (q + 1)
           (koszulTwistSequence E hqc D p).X₁ ≫
-        ((bundlePushforward E' hqc').rightDerivedPlus ((q + 1 : ℕ) : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqc') ((q + 1 : ℕ) : ℤ))).map
           (koszulTwistSequenceBaseChange g E hqc E' hqc' hE D D' p).hom.τ₁ =
       Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.higherBaseChange
           (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase g
           (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase
           (bundleBaseChange g E hqc E' hqc' hE) (bundleBaseChange_toBase g E hqc E' hqc' hE) q
           (koszulTwistSequence E hqc D p).X₃ ≫
-        ((bundlePushforward E' hqc').rightDerivedPlus (q : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E' hqc') (q : ℤ))).map
           (koszulTwistSequenceBaseChange g E hqc E' hqc' hE D D' p).hom.τ₃ ≫
         Stacks.DerivedIndexing.canonicalδ (bundlePushforward E' hqc')
           (shortExact_koszulTwistSequence E' hqc' D' p) q := by

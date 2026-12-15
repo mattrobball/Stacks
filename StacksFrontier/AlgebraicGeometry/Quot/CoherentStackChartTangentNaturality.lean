@@ -43,11 +43,12 @@ agree with the spelling of a theorem statement up to beta-reduction and proof ir
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -58,15 +59,16 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
 
 /-- `AlgebraicGeometry.Space.CoherentSituation.tangentLiftDifference` is the difference from the
 trivial lift followed by the transport of `Ext` classes, with the `Ext` structures of its
@@ -291,3 +293,4 @@ theorem chartTangentEquiv_map_of_tangentLiftDifferencePullback
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

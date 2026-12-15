@@ -130,22 +130,24 @@ conjugation of a natural isomorphism across adjunctions is a bijection,
 * [Stacks Project, Tag 0FN6](https://stacks.math.columbia.edu/tag/0FN6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 
 universe u w dC dC' dD dD'
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
 
 /-- Continuity of the underlying functor of a 1-morphism of algebraic stacks for the sites of
 **Stacks 06TP**, as a local instance. -/
-local instance instIsContinuousHomFunctor (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instIsContinuousHomFunctor (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (τ : GrothendieckTopology B.Schemes)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     f.hom.hom.toFunctor.IsContinuous (associatedTopology B S hS 𝒳.val.val.p τ)
@@ -154,7 +156,7 @@ local instance instIsContinuousHomFunctor (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Cocontinuity of the underlying functor of a 1-morphism of algebraic stacks for the sites of
 **Stacks 06TP**, as a local instance. -/
-local instance instIsCocontinuousHomFunctor (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instIsCocontinuousHomFunctor (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (τ : GrothendieckTopology B.Schemes)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     f.hom.hom.toFunctor.IsCocontinuous (associatedTopology B S hS 𝒳.val.val.p τ)
@@ -183,7 +185,7 @@ local instance instHasPointwiseRightKanExtensionAddCommGrpCat {X : Type (u + 1)}
 
 section Subsite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
@@ -380,7 +382,7 @@ namespace FlatFppf
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure sheaf of the fppf site of an algebraic stack as a sheaf of rings: the
 `RingCat`-valued structure sheaf of **Stacks 06TV** at the fppf topology, which is the sheaf of
@@ -536,7 +538,7 @@ namespace LisseEtale
 
 attribute [local instance] isContinuous_inclusion_topology' isCocontinuous_inclusion_topology'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big étale site of an algebraic stack: the site of **Stacks 06TP** at the étale topology
 of the base, the ambient site of the lisse-étale subsite. -/
@@ -700,3 +702,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

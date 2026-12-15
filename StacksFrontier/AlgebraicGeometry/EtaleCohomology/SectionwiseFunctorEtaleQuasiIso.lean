@@ -30,36 +30,38 @@ This is the exactness input of Step 7 of the proof of [Stacks, Tag 03UG].
 * `AlgebraicGeometry.Scheme.quasiIso_sheafCompose_map_of_injective_stalks`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u r
 
 /-- Modules over a ring in a smaller universe satisfy AB5 in the module universe, filtered
 colimits and finite limits being computed in abelian groups. -/
-instance _root_.ModuleCat.ab5OfSize_of_small (R : Type r) [Ring R] [Small.{w} R] :
+instance _root_.Stacks.ModuleCat.ab5OfSize_of_small (R : Type r) [Ring R] [Small.{w} R] :
     AB5OfSize.{w, w} (ModuleCat.{w} R) where
   ofShape J _ _ :=
     HasExactColimitsOfShape.domain_of_functor J (forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w})
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The point of the small étale site of `X` at the separable closure of the residue field of
 `x`, with fibers in `Type (max (u + 1) r)`. -/
 @[sga "4 VIII 3.4"]
 abbrev residueEtalePoint (x : X) :
     GrothendieckTopology.Point.{max (u + 1) r} X.smallEtaleTopology :=
-  (pointSmallEtale ((SpecToEquivOfField (SeparableClosure (X.residueField x)) _).invFun
-    ⟨x, CommRingCat.ofHom (algebraMap (X.residueField x) _)⟩)).ulift.{max (u + 1) r}
+  (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (AlgebraicGeometry.Scheme.pointSmallEtale ((AlgebraicGeometry.Scheme.SpecToEquivOfField (SeparableClosure (X.residueField x)) _).invFun
+    ⟨x, CommRingCat.ofHom (algebraMap (X.residueField x) _)⟩)))
 
 /-- The points at the separable closures of the residue fields form a conservative family. -/
 theorem isConservativeFamilyOfPoints_residueEtalePoint :
     (ObjectProperty.ofObj (residueEtalePoint.{u, r} X)).IsConservativeFamilyOfPoints :=
   isConservative_pointSmallEtale_ulift _ (Set.eq_univ_of_forall fun s =>
-    Set.mem_iUnion.2 ⟨s, default, by simp [SpecToEquivOfField]⟩)
+    Set.mem_iUnion.2 ⟨s, default, by simp [AlgebraicGeometry.Scheme.SpecToEquivOfField]⟩)
 
 variable {X}
 
@@ -68,7 +70,7 @@ theorem moduleInjective_residueEtalePoint_sheafFiber {R : Type r} [Ring R] [Fini
     (I : Stacks.EtaleCohomology.EtaleModules.{u, r} R X) [Injective I] (x : X) :
     Module.Injective R (((residueEtalePoint.{u, r} X x).sheafFiber
       (A := ModuleCat.{max (u + 1) r} R)).obj I) :=
-  (residueEtalePoint X x).moduleInjective_sheafFiber I fun W =>
+  (CategoryTheory.GrothendieckTopology.Point.moduleInjective_sheafFiber (residueEtalePoint X x) I) fun W =>
     Stacks.EtaleCohomology.moduleInjective_etaleModule_sections R I W.unop
 
 /-- **A sectionwise functor carries a quasi-isomorphism of bounded below complexes of étale sheaves
@@ -95,9 +97,10 @@ theorem quasiIso_sheafCompose_map_of_injective_stalks {R S : Type r} [Ring R] [R
   have : ∀ (T : Type r) [Ring T] (Φ : GrothendieckTopology.Point.{max (u + 1) r}
       X.smallEtaleTopology), (Φ.sheafFiber (A := ModuleCat.{max (u + 1) r} T)).PreservesHomology :=
     fun T _ Φ => Functor.preservesHomology_of_preservesEpis_and_kernels _
-  exact (isConservativeFamilyOfPoints_residueEtalePoint.{u, r} X).quasiIso_sheafCompose_map
-    (R := R) (S := S) H φ d (fun ⟨_, ⟨x⟩⟩ => hK x) fun ⟨_, ⟨x⟩⟩ => hL x
+  exact (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.quasiIso_sheafCompose_map (isConservativeFamilyOfPoints_residueEtalePoint.{u, r} X)
+    (R := R) (S := S) H φ d (fun ⟨_, ⟨x⟩⟩ => hK x)) fun ⟨_, ⟨x⟩⟩ => hL x
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

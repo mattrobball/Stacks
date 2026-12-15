@@ -41,16 +41,18 @@ compatibility of the universe lift with `j^{-1}`, `j_*` and the unit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.UniverseLift
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The morphism of schemes `j : U ⟶ X` underlying the inclusion of the open complement of a
 closed immersion. -/
@@ -63,11 +65,11 @@ complement of a closed immersion, quasi-compact, and a quasi-coherent `𝒪_X`-m
 carries the associated sheaf of the unit `𝓕 ⟶ j_* j^* 𝓕` to
 `AlgebraicGeometry.complementRestriction`
 (`AlgebraicGeometry.associatedSheafULift_map_unit_comp_complementAssociatedSheafULiftIso_hom`). -/
-def complementAssociatedSheafULiftIso [QuasiCompact (closedComplementSchemeHom B i)]
+def complementAssociatedSheafULiftIso [AlgebraicGeometry.QuasiCompact (closedComplementSchemeHom B i)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     (SmallEtale.associatedSheafULift B X).obj
-        ((Scheme.Modules.pushforward (closedComplementSchemeHom B i)).obj
-          ((Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕)) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (closedComplementSchemeHom B i)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕)) ≅
       (complementPullbackPushforward B i).obj ((SmallEtale.associatedSheafULift B X).obj 𝓕) :=
   (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).mapIso
       (SmallEtale.openPushforwardRestrictionAssociatedSheafIso B (closedComplementInclusion B i)
@@ -78,9 +80,9 @@ def complementAssociatedSheafULiftIso [QuasiCompact (closedComplementSchemeHom B
 /-- **The isomorphism `(j_* j^* 𝓕)^a ≅ j_* j^{-1} (𝓕^a)` carries the unit to the restriction
 map** `AlgebraicGeometry.complementRestriction`. -/
 theorem associatedSheafULift_map_unit_comp_complementAssociatedSheafULiftIso_hom
-    [QuasiCompact (closedComplementSchemeHom B i)] (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
+    [AlgebraicGeometry.QuasiCompact (closedComplementSchemeHom B i)] (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     (SmallEtale.associatedSheafULift B X).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app
           𝓕) ≫ (complementAssociatedSheafULiftIso B i 𝓕).hom =
       (complementRestriction B i).app ((SmallEtale.associatedSheafULift B X).obj 𝓕) := by
   have h := NatTrans.congr_app (whiskerRight_complementAdjunctionULift_unit_comp B i)
@@ -89,7 +91,7 @@ theorem associatedSheafULift_map_unit_comp_complementAssociatedSheafULiftIso_hom
   refine Eq.trans ?_ h
   change (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).map
       ((SmallEtale.associatedSheaf B X).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (closedComplementSchemeHom B i)).unit.app
           𝓕)) ≫
       ((uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).map
         (SmallEtale.openPushforwardRestrictionAssociatedSheafIso B (closedComplementInclusion B i)
@@ -116,7 +118,7 @@ def rightDerivedComplementPullbackPushforwardAssociatedSheafULiftIso (p : ℕ)
       (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).obj
         (((SmallEtale.openPushforwardAb B (closedComplementInclusion B i)).rightDerived p).obj
           ((SmallEtale.associatedSheaf B (closedComplement B i)).obj
-            ((Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕))) :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕))) :=
   (complementPullbackPushforwardRightDerivedIso B i p).app _ ≪≫
     ((complementPushforward B i).rightDerived p).mapIso
       ((complementPullbackULiftIso B i).app ((SmallEtale.associatedSheaf B X).obj 𝓕)).symm ≪≫
@@ -134,16 +136,17 @@ of the sequences of Stacks 0A45 consumes:
 the universe lift of `AlgebraicGeometry.SmallEtale.higherDirectImageAssociatedSheafIso` for `j`
 and `j^* 𝓕`. -/
 def complementHigherDirectImageAssociatedSheafULiftIso
-    [QuasiCompact (closedComplementSchemeHom B i)] (p : ℕ) (𝓕 : X.obj.Modules)
+    [AlgebraicGeometry.QuasiCompact (closedComplementSchemeHom B i)] (p : ℕ) (𝓕 : X.obj.Modules)
     [𝓕.IsQuasicoherent] :
     ((complementPullbackPushforward B i).rightDerived p).obj
         ((SmallEtale.associatedSheafULift B X).obj 𝓕) ≅
       (SmallEtale.associatedSheafULift B X).obj
-        (((Scheme.Modules.pushforward (closedComplementSchemeHom B i)).rightDerived p).obj
-          ((Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕)) :=
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (closedComplementSchemeHom B i)).rightDerived p).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕)) :=
   rightDerivedComplementPullbackPushforwardAssociatedSheafULiftIso B i p 𝓕 ≪≫
     (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).mapIso
       (SmallEtale.higherDirectImageAssociatedSheafIso B (closedComplementInclusion B i)
-        ((Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕) p)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (closedComplementSchemeHom B i)).obj 𝓕) p)
 
 end AlgebraicGeometry
+end Stacks

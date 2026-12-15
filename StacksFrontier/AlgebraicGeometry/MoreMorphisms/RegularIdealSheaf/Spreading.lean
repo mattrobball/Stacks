@@ -61,7 +61,7 @@ universe u
 `Stacks.AlgebraicGeometry.RegularIdealSheaf.isQuasiRegular_ofFn_of_isWeaklyRegular` with the
 family replaced by the indexing function of the list. -/
 theorem isQuasiRegular_of_isWeaklyRegular {R : Type*} [CommRing R] (l : List R)
-    (h : IsWeaklyRegular R l) : IsQuasiRegular R l := by
+    (h : IsWeaklyRegular R l) : RingTheory.Sequence.IsQuasiRegular R l := by
   simpa using RegularIdealSheaf.isQuasiRegular_ofFn_of_isWeaklyRegular
     (fun i : Fin l.length => l[i]) (by simpa using h)
 
@@ -70,7 +70,7 @@ Noetherian scheme, if the germs at `z` of a list `b` of global sections form a r
 then on some open neighbourhood of `z` the zero scheme of `b` is a quasi-regular immersion. -/
 theorem exists_mem_isQuasiRegularImmersion_of_isRegular_germ {Z : Scheme.{u}}
     (hN : IsLocallyNoetherian Z) (b : List Γ(Z, ⊤)) (z : Z)
-    (hreg : IsRegular (Z.presheaf.stalk z) (b.map (Z.presheaf.germ ⊤ z trivial).hom)) :
+    (hreg : RingTheory.Sequence.IsRegular (Z.presheaf.stalk z) (b.map (Z.presheaf.germ ⊤ z trivial).hom)) :
     ∃ V : Z.Opens, z ∈ V ∧ IsQuasiRegularImmersion
       ((Scheme.IdealSheafData.ofIdealTop (Ideal.ofList b)).comap V.ι).subschemeι := by
   -- an affine open neighbourhood of `z`, with Noetherian ring of sections
@@ -88,7 +88,7 @@ theorem exists_mem_isQuasiRegularImmersion_of_isRegular_germ {Z : Scheme.{u}}
       (Z.presheaf.germ ⊤ z trivial).hom := by
     funext y
     exact TopCat.Presheaf.germ_res_apply Z.presheaf (homOfLE (le_top : W ≤ ⊤)) z hzW y
-  have hquasi : IsQuasiRegular (Z.presheaf.stalk z)
+  have hquasi : RingTheory.Sequence.IsQuasiRegular (Z.presheaf.stalk z)
       ((b.map (Z.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom).map
         (algebraMap Γ(Z, W) (Z.presheaf.stalk z))) := by
     rw [List.map_map, hfun]

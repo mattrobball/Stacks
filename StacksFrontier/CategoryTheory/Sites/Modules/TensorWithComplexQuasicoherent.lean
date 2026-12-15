@@ -100,12 +100,13 @@ stated for `liftComplex X K`, which is the complex the functor actually tensors 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits DifferentialGradedModule
+open _root_.CategoryTheory _root_.CategoryTheory.Limits DifferentialGradedModule
 
 namespace DGCategory
 
@@ -224,9 +225,10 @@ theorem isIso_tensorWithComplexDerivedCounit_app
       (tensorWithComplexToDerivedCategory.{u, v, w, t, s, 0} X ℤ K).HasPointwiseLeftDerivedFunctor
         (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra) := by
     rw [← acyclic_trW_eq_quasiIsomorphisms]
-    exact (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
-      |>.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions _
-        (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, 0} X ℤ K)
+    exact Stacks.CategoryTheory.ObjectProperty.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions
+      (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
+      (tensorWithComplexToDerivedCategory.{u, v, w, t, s, 0} X ℤ K)
+      (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, 0} X ℤ K)
   have hloc : (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q.IsLocalization
       (acyclic (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).trW := by
     rw [acyclic_trW_eq_quasiIsomorphisms]
@@ -238,7 +240,7 @@ theorem isIso_tensorWithComplexDerivedCounit_app
     (α := tensorWithComplexDerivedCounit.{u, v, w, t, s, 0} X ℤ K)
     (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra)
   simpa using (h _).isIso_π_app_of_isInitial _
-    (structuredArrowMkIdIsInitial _ P hbij)
+    (CategoryTheory.structuredArrowMkIdIsInitial _ P hbij)
 
 /-- **The reduction of Stacks 09MA.** Every value of `- ⊗_E^𝐋 K` is the plain tensor product
 with `K` of a differential graded `E`-module orthogonal on the left to the acyclic modules —
@@ -325,3 +327,4 @@ theorem derivedCategoryB_tensorWithComplexDerived_obj_regular
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

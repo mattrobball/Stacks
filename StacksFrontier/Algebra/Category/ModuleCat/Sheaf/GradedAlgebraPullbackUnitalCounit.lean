@@ -30,7 +30,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.GradedAlgebraPullback
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.GradedAlgebraInverseImage
 open Stacks.Sheaves.GradedAlgebraExtendScalars
 
@@ -74,7 +74,7 @@ namespace Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 universe v u₁ w
 
-variable {X Y : RingedSite.{u₁, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u₁, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

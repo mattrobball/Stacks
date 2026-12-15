@@ -101,12 +101,13 @@ that the library's form of that tag does not carry.
 * [Stacks Project, Tag 072Z](https://stacks.math.columbia.edu/tag/072Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -114,8 +115,9 @@ noncomputable section
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The vanishing hypothesis of Stacks 07UY, read at the module universe of the structure
 rings: every quasi-coherent `𝒪_X`-module with sections in the universe of the schemes has
@@ -125,7 +127,7 @@ This is the hypothesis of the situation at the one module universe at which the 
 modules exists; see the implementation notes of this file. -/
 def FirstCohomologyVanishingAtRingUniverse (X : AlgebraicSpaces B S hS) : Prop :=
   have := enoughInjectives_modules B S hS X.obj X.property
-  ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
+  ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj
           X.property).O))).rightDerived 1).obj M)
@@ -139,3 +141,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

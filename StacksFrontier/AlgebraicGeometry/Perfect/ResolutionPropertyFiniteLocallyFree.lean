@@ -83,9 +83,10 @@ stalk of the original at `f x` does; surjectivity of `f` then covers every point
 * [Stacks Project, Tag 05B4](https://stacks.math.columbia.edu/tag/05B4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ProjectionFormula
 open Stacks.AlgebraicGeometry.ModuleLimits (affinePushforwardFaithful)
@@ -93,6 +94,7 @@ open Stacks.AlgebraicGeometry.ModuleLimits (affinePushforwardFaithful)
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tensoring with the unit -/
 
@@ -106,7 +108,7 @@ private theorem eq_of_tensorHom_id_eq {C : Type u} [Category.{v} C] [MonoidalCat
 
 /-- Tensoring on the left with the structure sheaf is injective on morphisms of sheaves of
 modules on a ringed space. -/
-private theorem tensorSheafMap_unit_injective {X : RingedSpace.{u, u}}
+private theorem tensorSheafMap_unit_injective {X : AlgebraicGeometry.RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing X)} {a b : M ⟶ N}
     (h : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X)).presheaf, ((X)).IsSheaf⟩)).map
@@ -133,13 +135,13 @@ private theorem tensorSheafMap_unit_injective {X : RingedSpace.{u, u}}
 
 /-- Pullback along a surjective flat morphism of schemes is injective on morphisms: a morphism
 whose pullback vanishes has vanishing stalks at every point of the target. -/
-private theorem pullback_map_injective {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [Surjective f]
+private theorem pullback_map_injective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
     {M N : Y.Modules} {a b : M ⟶ N}
-    (h : (Scheme.Modules.pullback f).map a = (Scheme.Modules.pullback f).map b) : a = b := by
-  have h0 : (Scheme.Modules.pullback f).map (a - b) = 0 := by
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback f).map a = (AlgebraicGeometry.Scheme.Modules.pullback f).map b) : a = b := by
+  have h0 : (AlgebraicGeometry.Scheme.Modules.pullback f).map (a - b) = 0 := by
     rw [CategoryTheory.Functor.map_sub, h, sub_self]
   have hz := (SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero X.ringCatSheaf
-    ((Scheme.Modules.pullback f).map (a - b))).1 h0
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).map (a - b))).1 h0
   rw [← sub_eq_zero]
   refine (SheafOfModules.eq_zero_iff_stalkMap_apply_eq_zero Y.ringCatSheaf (a - b)).2 fun y m => ?_
   obtain ⟨x, rfl⟩ := f.surjective y
@@ -148,7 +150,7 @@ private theorem pullback_map_injective {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
 /-! ### The direct image of a finite locally free module -/
 
 /-- A flat module on the source of a flat morphism of schemes is flat over the target. -/
-private theorem isFlatOver_of_isFlat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (E : X.Modules)
+private theorem isFlatOver_of_isFlat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (E : X.Modules)
     (hE : SheafOfModules.IsFlat (C := Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) E) :
     IsFlatOver f.toLRSHom.toShHom E := by
@@ -167,11 +169,11 @@ private theorem isFlatOver_of_isFlat {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) E.val.presheaf x) :=
     (SheafOfModules.isFlat_iff_stalk_flat X.sheaf E).mp hE x
   have h2 : Module.Flat (Y.presheaf.stalk (f.toLRSHom.toShHom.hom.base x))
-      (X.presheaf.stalk x) := Flat.stalkMap f x
+      (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   exact @Module.Flat.trans _ (X.presheaf.stalk x) _ _ _ alg _ mod inferInstance tower h2 h1
 
 /-- A finite locally free module on a scheme is quasi-coherent, being of finite presentation. -/
-private theorem isQuasicoherent_of_isFiniteLocallyFree {X : Scheme.{u}} (M : X.Modules)
+private theorem isQuasicoherent_of_isFiniteLocallyFree {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M] :
     M.IsQuasicoherent := by
   obtain ⟨σ, -⟩ := (Stacks.FiniteLocallyFree.isFinitePresentation M).exists_quasicoherentData
@@ -179,11 +181,11 @@ private theorem isQuasicoherent_of_isFiniteLocallyFree {X : Scheme.{u}} (M : X.M
 
 /-- The direct image of a finite locally free module along a finite locally free morphism is
 finite locally free. -/
-private theorem isFiniteLocallyFree_pushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem isFiniteLocallyFree_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Stacks.Morphisms.IsFiniteLocallyFree f] (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E] :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
-      ((Scheme.Modules.pushforward f).obj E) := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) := by
   have hfin := Stacks.Morphisms.IsFiniteLocallyFree.isFinite f
   have hfp := Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation f
   have hflat := Stacks.Morphisms.IsFiniteLocallyFree.flat f
@@ -191,16 +193,16 @@ private theorem isFiniteLocallyFree_pushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hE := ((Stacks.FiniteLocallyFree.ModuleTFAE.finiteLocallyFree_tfae E).out 4 1).mp
     (inferInstance : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
   have hqc := Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom f E hqcE
-  have hflat' := (isFlatOver_id_iff_isFlat ((Scheme.Modules.pushforward f).obj E)).mp
+  have hflat' := (isFlatOver_id_iff_isFlat ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E)).mp
     ((isFlatOver_pushforward_iff f (𝟙 Y) E).mp
       (by simpa only [Category.comp_id] using isFlatOver_of_isFlat f E hE.1))
   have hfp' := (isFinitePresentation_iff_pushforward_isFinitePresentation f
     ⟨hfp, inferInstance, inferInstance⟩ E).mp hE.2
   exact ((Stacks.FiniteLocallyFree.ModuleTFAE.finiteLocallyFree_tfae
-    ((Scheme.Modules.pushforward f).obj E)).out 1 4).mp (And.intro hflat' hfp')
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E)).out 1 4).mp (And.intro hflat' hfp')
 
 /-- The tensor product of two finite locally free modules on a scheme is finite locally free. -/
-private theorem isFiniteLocallyFree_tensorSheaf {X : Scheme.{u}} (E F : X.Modules)
+private theorem isFiniteLocallyFree_tensorSheaf {X : AlgebraicGeometry.Scheme.{u}} (E F : X.Modules)
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E]
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F] :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
@@ -242,8 +244,8 @@ private theorem epi_adjunction_homEquiv_symm {C : Type u} [Category.{v} C] [Abel
 
 /-- Tensoring with the direct image of the structure sheaf of a surjective affine flat morphism
 is injective on morphisms of quasi-coherent modules. -/
-private theorem tensorSheafMap_pushforwardStructureSheaf_injective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] [Flat f] [Surjective f] {M N : Y.Modules}
+private theorem tensorSheafMap_pushforwardStructureSheaf_injective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] {M N : Y.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] {a b : M ⟶ N}
     (h : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩)).map
@@ -263,8 +265,8 @@ private theorem tensorSheafMap_pushforwardStructureSheaf_injective {X Y : Scheme
     (ha.symm.trans ((congrArg (· ≫ (projectionFormulaIso f
       (SheafOfModules.unit X.ringCatSheaf) N).hom) h).trans hb))
   have hqcU : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent := inferInstance
-  have hqcM : ((Scheme.Modules.pullback f).obj M).IsQuasicoherent := inferInstance
-  have hqcN : ((Scheme.Modules.pullback f).obj N).IsQuasicoherent := inferInstance
+  have hqcM : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).IsQuasicoherent := inferInstance
+  have hqcN : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N).IsQuasicoherent := inferInstance
   exact pullback_map_injective f (tensorSheafMap_unit_injective
     (affinePushforwardFaithful.{u} f
       (@tensorSheaf_isQuasicoherent X.toRingedSpace _ _ hqcU hqcM)
@@ -273,17 +275,17 @@ private theorem tensorSheafMap_pushforwardStructureSheaf_injective {X Y : Scheme
 /-- **Stacks Project, Tag 0GTC.** If `f : X ⟶ Y` is a surjective finite locally free morphism of
 schemes and `X` has the resolution property, then so does `Y`. -/
 @[stacks 0GTC]
-theorem hasResolutionProperty_of_surjective_isFiniteLocallyFree {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Surjective f] [Stacks.Morphisms.IsFiniteLocallyFree f] [HasResolutionProperty X] :
+theorem hasResolutionProperty_of_surjective_isFiniteLocallyFree {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Surjective f] [Stacks.Morphisms.IsFiniteLocallyFree f] [HasResolutionProperty X] :
     HasResolutionProperty Y := by
   have hflat := Stacks.Morphisms.IsFiniteLocallyFree.flat f
   rw [hasResolutionProperty_iff]
   intro G hGqc hGft
   obtain ⟨E, hE, p, hp⟩ := HasResolutionProperty.exists_finiteLocallyFree_quotient
-    ((Scheme.Modules.pullback f).obj G)
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)
   have hqcE : E.IsQuasicoherent := isQuasicoherent_of_isFiniteLocallyFree E
   have hA : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
-      ((Scheme.Modules.pushforward f).obj E) := isFiniteLocallyFree_pushforward f E
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) := isFiniteLocallyFree_pushforward f E
   have hB : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
       (Stacks.Morphisms.pushforwardStructureSheaf f) := inferInstance
   obtain ⟨m, _hunit, htensor, htensorMap, pairing, _, _⟩ :=
@@ -303,24 +305,24 @@ theorem hasResolutionProperty_of_surjective_isFiniteLocallyFree {X Y : Scheme.{u
   have hpf := isIso_projectionFormulaMap f (SheafOfModules.unit X.ringCatSheaf) G
     inferInstance inferInstance
   let e : Stacks.Morphisms.pushforwardStructureSheaf f ⊗ G ≅
-      (Scheme.Modules.pushforward f).obj ((Scheme.Modules.pullback f).obj G) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) :=
     eqToIso (htensor _ G) ≪≫ projectionFormulaIso f (SheafOfModules.unit X.ringCatSheaf) G ≪≫
-      (Scheme.Modules.pushforward f).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).mapIso
         (SheafOfModules.tensorSheafUnitLeftIso X.toRingedSpace
-          ((Scheme.Modules.pullback f).obj G))
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G))
   have hqcD := isQuasicoherent_of_isFiniteLocallyFree
     (Stacks.SheafOfModules.OnSpace.dualSheaf Y.toRingedSpace
       (Stacks.Morphisms.pushforwardStructureSheaf f))
-  have hqcA := isQuasicoherent_of_isFiniteLocallyFree ((Scheme.Modules.pushforward f).obj E)
-  have hpe : Epi ((Scheme.Modules.pushforward f).map p) :=
+  have hqcA := isQuasicoherent_of_isFiniteLocallyFree ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E)
+  have hpe : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward f).map p) :=
     Stacks.AlgebraicGeometry.AffineQcohExactness.epi_pushforward_map f p
-  have hepi : Epi ((Scheme.Modules.pushforward f).map p ≫ e.inv) := epi_comp _ _
+  have hepi : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward f).map p ≫ e.inv) := epi_comp _ _
   refine ⟨Stacks.SheafOfModules.OnSpace.dualSheaf Y.toRingedSpace
-      (Stacks.Morphisms.pushforwardStructureSheaf f) ⊗ (Scheme.Modules.pushforward f).obj E,
+      (Stacks.Morphisms.pushforwardStructureSheaf f) ⊗ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj E,
     ?_, (tensorLeftAdjunction (Stacks.Morphisms.pushforwardStructureSheaf f)
       (Stacks.SheafOfModules.OnSpace.dualSheaf Y.toRingedSpace
         (Stacks.Morphisms.pushforwardStructureSheaf f))).homEquiv _ G |>.symm
-      ((Scheme.Modules.pushforward f).map p ≫ e.inv), ?_⟩
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).map p ≫ e.inv), ?_⟩
   · exact SheafOfModules.IsFiniteLocallyFree.of_iso (eqToIso (htensor _ _)).symm
       (h := isFiniteLocallyFree_tensorSheaf _ _)
   · refine epi_adjunction_homEquiv_symm _ (SheafOfModules.isQuasicoherent Y.ringCatSheaf)
@@ -343,3 +345,4 @@ theorem hasResolutionProperty_of_surjective_isFiniteLocallyFree {X Y : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -71,9 +71,10 @@ balanced bilinear map, and its naturality is proved by
   [Tag 0FQJ](https://stacks.math.columbia.edu/tag/0FQJ) differential graded bimodules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -206,3 +207,4 @@ theorem tensorCompNatTransOfSemilinear_id (φ : A.Hom A') (P' : Bimodule A' B) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

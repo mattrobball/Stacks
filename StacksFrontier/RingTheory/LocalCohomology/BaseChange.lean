@@ -36,7 +36,7 @@ functorially in `K ∈ D(A)`. No flatness or finiteness hypothesis on `A → B` 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

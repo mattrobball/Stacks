@@ -44,18 +44,19 @@ stated on vertical natural transformations between two such systems.
 * [Stacks Project, Tag 0CXT](https://stacks.math.columbia.edu/tag/0CXT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace Deformation.Artin
 
 universe u v w
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  diagonal
 
 /-- **Condition (4) of Stacks 0CXV.** For every tower `Tₙ` of affine schemes of the site over an
 affine open `G` of `S`, whose transition maps are surjective with square-zero kernels on global
@@ -90,8 +91,8 @@ system of rings indexed by `ℕ`, each of whose spectra lies in the site, lies i
 theorem contains_spec_limit (B : AlgebraicGeometry.BigFppfSite.{u}) (F : ℕᵒᵖ ⥤ CommRingCat.{u})
     (hF : ∀ n, B.Contains (Spec (F.obj n))) : B.Contains (Spec (limit F)) := by
   have hc : ∀ n, Cardinal.mk (F.obj n) < B.cutoff := fun n => by
-    have h : Scheme.size (Spec (F.obj n)) < B.cutoff := hF n
-    rw [Scheme.size_Spec] at h
+    have h : AlgebraicGeometry.Scheme.size (Spec (F.obj n)) < B.cutoff := hF n
+    rw [AlgebraicGeometry.Scheme.size_Spec] at h
     exact (le_max_right _ _).trans_lt h
   let κ := ⨆ n, Cardinal.mk (F.obj n)
   have hN : Cardinal.lift.{u, 0} (Cardinal.mk ℕᵒᵖ) = Cardinal.aleph0 := by
@@ -113,8 +114,8 @@ theorem contains_spec_limit (B : AlgebraicGeometry.BigFppfSite.{u}) (F : ℕᵒ�
           Cardinal.prod_le_prod _ _ (fun n => le_ciSup Cardinal.bddAbove_of_small n)
       _ = κ ^ Cardinal.aleph0 := by
           rw [Cardinal.prod_const, hN, Cardinal.lift_uzero]
-  change Scheme.size (Spec (limit F)) < B.cutoff
-  rw [Scheme.size_Spec]
+  change AlgebraicGeometry.Scheme.size (Spec (limit F)) < B.cutoff
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (hle.trans_lt (Cardinal.power_lt_of_isStrongPrelimit
     B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hκ B.aleph0_lt_cutoff))
 
@@ -177,11 +178,11 @@ theorem isFirstOrderThickening_of_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffi
   exact ⟨inferInstance, (Stacks.Smooth.ker_pow_eq_bot_iff_of_isAffine f 2).mpr hk⟩
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
   (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-  (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+  (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 /-- The affine opens of `V` whose image in `S` lies in an affine open of `S`. -/
 abbrev IsAffineOpenOverAffineOpen (W : V.left.obj.Opens) : Prop :=
@@ -228,16 +229,16 @@ effective, in the sense of `Deformation.Artin.HasEffectiveThickeningTowers`. -/
 theorem hasEffectiveThickeningTowers_diagonalFibre
     (h4 : IsFullyFaithfulOnSquareZeroTowers B S hS 𝒳.val.p) :
     HasEffectiveThickeningTowers B V.left.obj V.left.property
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (fst (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
       (IsAffineOpenOverAffineOpen B S hS V) := by
   classical
   intro x xs step fromX hfromS hxaff _ ⟨W, ⟨hWaff, G, hGaff, hWG⟩, hxW⟩ hthick hstep
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
-  let q := TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+  let q := fst (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
     (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
   have : q.Faithful := faithful_fst
   let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.obj V.left.property
@@ -296,10 +297,10 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
   have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
     intro n
     have : IsAffine (VV.obj (Tn.obj n.unop)) := hTaff n.unop
-    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
-    rw [Scheme.size_of_isAffine] at h
-    change Scheme.size (Spec (F.obj n)) < B.cutoff
-    rw [Scheme.size_Spec]
+    have h : AlgebraicGeometry.Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
+    rw [AlgebraicGeometry.Scheme.size_of_isAffine] at h
+    change AlgebraicGeometry.Scheme.size (Spec (F.obj n)) < B.cutoff
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact h
   have hRc : B.Contains (Spec R) := contains_spec_limit B F hFc
   let lam : Γ(W, ⊤) ⟶ R := limit.lift F
@@ -431,3 +432,4 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
 end Deformation.Artin
 
 end
+end Stacks

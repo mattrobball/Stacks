@@ -29,13 +29,15 @@ the atlas, and its inverse descends from `V` along the atlas `V ⟶ Y ×_X A`.
   surjective étale atlas.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.IsKernelPair
+open scoped _root_.CategoryTheory.IsKernelPair
 
 variable {C : Type*} [Category C]
 
@@ -54,8 +56,9 @@ theorem of_isPullback {V W U Y R R' : C} {a : V ⟶ W} {q : W ⟶ Y} {p : V ⟶ 
 end CategoryTheory.IsKernelPair
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Cartesian squares descend along a surjective étale atlas.** A commutative square
 `φ : A' ⟶ A` over `f : Y ⟶ X` of sheaves is cartesian as soon as it is after the base change
@@ -70,10 +73,10 @@ theorem isPullback_of_isPullback_atlas {A' A Y X : (BigFppfOver B S hS)ᵒᵖ �
     {φ : A' ⟶ A} {π' : A' ⟶ Y} {π : A ⟶ X} {f : Y ⟶ X} (w : φ ≫ π = π' ≫ f)
     {U R V R' : BigFppfOver B S hS} {u : yoneda.obj U ⟶ Y}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     {s t : R ⟶ U} (hR : IsPullback (yoneda.map s) (yoneda.map t) u u)
     {a : yoneda.obj V ⟶ A'} {p : V ⟶ U} (ha : IsPullback a (yoneda.map p) π' u)
@@ -98,10 +101,10 @@ theorem isPullback_of_isPullback_atlas {A' A Y X : (BigFppfOver B S hS)ᵒᵖ �
       exact ha.w
   have := MorphismProperty.relative_isStableUnderBaseChange
     (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have := MorphismProperty.relative_isStableUnderBaseChange
     (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hsa := MorphismProperty.of_isPullback ha.flip hsurj
   have hea := MorphismProperty.of_isPullback ha.flip hetale
   have hsa' := MorphismProperty.of_isPullback ha'.flip hsurj
@@ -109,7 +112,7 @@ theorem isPullback_of_isPullback_atlas {A' A Y X : (BigFppfOver B S hS)ᵒᵖ �
   have hst' : yoneda.map s' ≫ a ≫ c = yoneda.map t' ≫ a ≫ c := by
     rw [← Category.assoc, hst, Category.assoc]
   have hK : IsKernelPair (a ≫ c) (yoneda.map s') (yoneda.map t') :=
-    IsKernelPair.of_isPullback ha' hR hs' (by rw [← Functor.map_comp, ht', Functor.map_comp])
+    CategoryTheory.IsKernelPair.of_isPullback ha' hR hs' (by rw [← Functor.map_comp, ht', Functor.map_comp])
       hst'
   obtain ⟨d, hd, -⟩ := existsUnique_desc_of_surjective_etale_atlas B S hS hQ (a ≫ c) hK hsa' hea'
     hA' a hst
@@ -124,3 +127,4 @@ theorem isPullback_of_isPullback_atlas {A' A Y X : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

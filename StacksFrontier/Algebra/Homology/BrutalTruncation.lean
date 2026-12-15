@@ -50,6 +50,7 @@ from `HomologicalComplex.shortExact_iff_degreewise_shortExact`, rather than from
 construction of the cokernel.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
@@ -57,6 +58,7 @@ universe v u
 open CategoryTheory Category Limits HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {V : Type u} [Category.{v} V] [Abelian V] (K : CochainComplex V ℤ) (b : ℤ)
   [K.IsStrictlyLE b]
@@ -197,7 +199,7 @@ theorem isZero_brutalTrunc_X_self : IsZero ((brutalTrunc K b).X b) := by
 /-- The brutal truncation of a complex strictly supported in degrees `≤ b` is strictly supported
 in degrees `≤ b - 1`. -/
 instance isStrictlyLE_brutalTrunc : (brutalTrunc K b).IsStrictlyLE (b - 1) := by
-  rw [isStrictlyLE_iff]
+  rw [_root_.CochainComplex.isStrictlyLE_iff]
   intro i hi
   by_cases hib : i = b
   · rw [hib]
@@ -207,7 +209,7 @@ instance isStrictlyLE_brutalTrunc : (brutalTrunc K b).IsStrictlyLE (b - 1) := by
 /-- The brutal truncation inherits any lower bound on the support of `K`. -/
 instance isStrictlyGE_brutalTrunc (a : ℤ) [K.IsStrictlyGE a] :
     (brutalTrunc K b).IsStrictlyGE a := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
   by_cases hib : i = b
   · rw [hib]
@@ -217,3 +219,4 @@ instance isStrictlyGE_brutalTrunc (a : ℤ) [K.IsStrictlyGE a] :
 end CochainComplex
 
 end
+end Stacks

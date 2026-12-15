@@ -45,7 +45,7 @@ This file proves that the specification has at most one solution.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
 open Stacks.SmoothAtJacobian
 open scoped TensorProduct
@@ -70,11 +70,11 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
 inside the stalk at `x` of the sheaf of relative differentials of `f`. -/
 public noncomputable def germDifferentials :
     Set (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-      (Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
   {m | ∃ (U : X.Opens) (hxU : x ∈ U) (a : ToType (X.presheaf.obj (op U))),
     (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-      (moduleOfDifferentials (inverseImageStructureMap f)).val.presheaf U x hxU).hom
-      ((universalDerivation (inverseImageStructureMap f)).d a) = m}
+      (moduleOfDifferentials (AlgebraicGeometry.inverseImageStructureMap f)).val.presheaf U x hxU).hom
+      ((universalDerivation (AlgebraicGeometry.inverseImageStructureMap f)).d a) = m}
 
 /-- **The germs of the universal relative differentials generate the stalk of the sheaf of
 relative differentials** over the local ring `𝒪_{X,x}`. -/
@@ -118,14 +118,14 @@ public noncomputable def tmulGermDifferentials : Set (relativeCotangentSpace f x
 public theorem span_tmulGermDifferentials_eq_top :
     Submodule.span (ToType (X.residueField x)) (tmulGermDifferentials f x) = ⊤ := by
   let : Module (ToType (X.presheaf.stalk x)) (ToType (TopCat.Presheaf.stalk
-      (C := AddCommGrpCat.{u}) (Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
+      (C := AddCommGrpCat.{u}) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
     relativeDifferentialStalkModule f x
   let : Algebra (ToType (X.presheaf.stalk x)) (ToType (X.residueField x)) :=
     (X.residue x).hom.toAlgebra
   exact span_tmul_one_eq_top
     (B := ToType (X.presheaf.stalk x))
     (M := ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-      (Scheme.Hom.relativeDifferentials f).val.presheaf x))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x))
     (span_germDifferentials_eq_top f x)
 
 /-- **The specification of the comparison in part (4) of the source has at most one solution.**

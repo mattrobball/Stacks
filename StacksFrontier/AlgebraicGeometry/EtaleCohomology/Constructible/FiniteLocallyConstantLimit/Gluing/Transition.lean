@@ -23,13 +23,15 @@ This file translates between the descent data of the pseudofunctor
   isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtaleGluing
 
@@ -188,3 +190,4 @@ end SmallEtaleGluing
 end AlgebraicGeometry
 
 end
+end Stacks

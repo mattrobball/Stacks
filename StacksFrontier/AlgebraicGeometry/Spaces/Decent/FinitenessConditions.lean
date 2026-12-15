@@ -54,19 +54,21 @@ quasi-compactness and local quasi-finiteness of an étale morphism between affin
 * [Stacks Project, Tag 03JS](https://stacks.math.columbia.edu/tag/03JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Points of a representable presheaf and points of the representing scheme -/
 
 section Points
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem pointsToScheme_symm_apply (V : BigFppfOver B S hS)
     (z : (BigFppfOver.toScheme B S hS).obj V) :
@@ -81,12 +83,12 @@ private theorem injective_pointsMap_yoneda_of_injective {V W : BigFppfOver B S h
   rw [← pointsToScheme_pointsMap_yoneda, ← pointsToScheme_pointsMap_yoneda, hab]
 
 private theorem finite_preimage_pointsMap_yoneda (V W : BigFppfOver B S hS) (q : V ⟶ W)
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map q))
-    (hlqf : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q))
+    (hlqf : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q))
     (x : points B S hS (yoneda.obj W)) :
     (pointsMap B S hS (yoneda.obj V) (yoneda.map q) ⁻¹' {x}).Finite := by
-  let : QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := hqc
-  let : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q) := hlqf
+  let : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map q) := hqc
+  let : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map q) := hlqf
   have hscheme := ((BigFppfOver.toScheme B S hS).map q).finite_preimage_singleton
     (pointsToScheme B S hS W x)
   have heq : pointsMap B S hS (yoneda.obj V) (yoneda.map q) ⁻¹' {x} =
@@ -109,13 +111,13 @@ private theorem finite_preimage_comp {A C D : Type*} (f : A → C) (g : C → D)
 
 section Site
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every object of the big fppf category over `S` is covered, inside the site, by a family
 of affine objects mapping to it by open immersions. -/
 private theorem exists_affineOpenFamily_cover (T : BigFppfOver B S hS) :
     ∃ (I : Type u) (V : I → BigFppfOver B S hS) (q : ∀ i, V i ⟶ T),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (q i))) ∧
       Sieve.ofArrows V q ∈ BigFppfOver.topology B S hS T := by
@@ -136,9 +138,9 @@ private theorem exists_affineOpenFamily_cover (T : BigFppfOver B S hS) :
     exact Over.homMk (mi i)
   refine ⟨I, V, q, ?_, ?_, ?_⟩
   · intro i
-    change IsAffine (U.X i)
+    change AlgebraicGeometry.IsAffine (U.X i)
     dsimp [U]
-    exact isAffine_Spec _
+    exact AlgebraicGeometry.isAffine_Spec _
   · intro i
     change _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (mi i))
     rw [show B.inclusion.map (mi i) = U.f i from
@@ -173,13 +175,13 @@ theorem exists_point_lift_of_sieve_mem {T : BigFppfOver B S hS} {R : Sieve T}
     (GrothendieckTopology.mem_over_iff (J := B.topology) R).mp hR
   obtain ⟨E, hE, hER⟩ := exists_covering_refining_sieve B hR'
   let T₀ := (BigFppfOver.toScheme B S hS).obj T
-  let C : Scheme.Cover Scheme.fppfPrecoverage T₀ := by
-    have hfp : (E.map B.inclusion).presieve₀ ∈ Scheme.fppfPrecoverage T₀ := by
+  let C : AlgebraicGeometry.Scheme.Cover AlgebraicGeometry.Scheme.fppfPrecoverage T₀ := by
+    have hfp : (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T₀ := by
       have hEfp := B.isFppfCovering_of_isCovering hE
-      simpa [IsFppfCovering, Scheme.fppfPrecoverage, PreZeroHypercover.presieve₀_map, T₀]
+      simpa [IsFppfCovering, AlgebraicGeometry.Scheme.fppfPrecoverage, PreZeroHypercover.presieve₀_map, T₀]
         using hEfp
     exact ⟨E.map B.inclusion, hfp⟩
-  have hcover := (Scheme.presieve₀_mem_precoverage_iff C.toPreZeroHypercover).mp C.mem₀
+  have hcover := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff C.toPreZeroHypercover).mp C.mem₀
   obtain ⟨i, z, hz⟩ := hcover.1 y
   let V : BigFppfOver B S hS := Over.mk (E.f i ≫ T.hom)
   let g : V ⟶ T := Over.homMk (E.f i) (by simp [V])
@@ -367,7 +369,7 @@ end Sieves
 
 section Pullbacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Base changing a jointly locally surjective family of maps into `X` along a
 representable map `a : h_U ⟶ X` gives a covering family of `U`. -/
@@ -411,25 +413,25 @@ end Pullbacks
 /-- The class of morphisms of `BigFppfOver B S hS` whose underlying morphism of schemes is
 étale is stable under base change. -/
 instance etale_inverseImage_isStableUnderBaseChange (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
-  ⟨fun sq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale.{u})
+  ⟨fun sq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale.{u})
     (sq.map (BigFppfOver.toScheme B S hS)) hg⟩
 
 
 /-- Precomposing an étale map of presheaves with an open immersion of representing objects
 gives an étale map of presheaves. -/
-private theorem presheaf_etale_yoneda_map_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem presheaf_etale_yoneda_map_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T V : BigFppfOver B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (q : V ⟶ T)
     (hq : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q))
     (φ : yoneda.obj T ⟶ X) (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map q ≫ φ) := by
-  let Pe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let Pe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : Pe.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -437,7 +439,7 @@ private theorem presheaf_etale_yoneda_map_comp (B : BigFppfSite.{u}) (S : Scheme
     MorphismProperty.relative_isStableUnderComposition Pe
   refine MorphismProperty.comp_mem _ _ _ ?_ hφ
   apply (MorphismProperty.relative_map_iff (P := Pe)).2
-  change Etale ((BigFppfOver.toScheme B S hS).map q)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)
   let := hq
   infer_instance
 
@@ -448,17 +450,17 @@ jointly locally surjective family of étale charts of `X` has finite fibres abov
 étale chart of `X` by an affine scheme has a finite fibre above `x`. -/
 @[stacks 03JS]
 theorem exists_etaleCover_finite_fibre_iff_forall_affine_etale (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (x : points B S hS X) :
     (∃ (I : Type u) (U : I → BigFppfOver B S hS) (φ : ∀ i, yoneda.obj (U i) ⟶ X),
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc φ) ∧
       ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) (φ i) ∧
         (pointsMap B S hS (yoneda.obj (U i)) (φ i) ⁻¹' {x}).Finite) ↔
-    (∀ U : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (∀ U : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ φ : yoneda.obj U ⟶ X, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) φ →
         (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x}).Finite) := by
   constructor
@@ -469,7 +471,7 @@ theorem exists_etaleCover_finite_fibre_iff_forall_affine_etale (B : BigFppfSite.
     let C := BigFppfOver B S hS
     let : HasTerminal C := inferInstance
     let : HasBinaryProducts C := hasBinaryProducts_of_hasTerminal_and_pullbacks C
-    let Pe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    let Pe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     let : (MorphismProperty.presheaf Pe).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange Pe
@@ -521,28 +523,28 @@ theorem exists_etaleCover_finite_fibre_iff_forall_affine_etale (B : BigFppfSite.
       exists_point_factor_of_cover B S hS W g hCoverW y
     have hPointOpen (k : K) :
         IsOpen (Set.range (((BigFppfOver.toScheme B S hS).map (g k)).base)) := by
-      have hgEtale : Etale ((BigFppfOver.toScheme B S hS).map (g k)) :=
+      have hgEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g k)) :=
         (MorphismProperty.relative_map_iff (P := Pe)).1
           (presheaf_etale_yoneda_map_comp B S hS (qi k.1 k.2) (hOpenI k.1 k.2) _ (hpEtale k.1))
-      exact (Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map (g k))).isOpen_range
+      exact (AlgebraicGeometry.Scheme.Hom.isOpenMap ((BigFppfOver.toScheme B S hS).map (g k))).isOpen_range
     let images (k : K) : Set ((BigFppfOver.toScheme B S hS).obj U) :=
       Set.range (((BigFppfOver.toScheme B S hS).map (g k)).base)
     have himagesCover : Set.univ ⊆ ⋃ k, images k := by
       intro y _
       obtain ⟨k, z, hz⟩ := hPointCover y
       exact Set.mem_iUnion.mpr ⟨k, ⟨z, hz⟩⟩
-    let : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hAffine
+    let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hAffine
     let : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
     have hcompact : IsCompact (Set.univ : Set ((BigFppfOver.toScheme B S hS).obj U)) :=
       isCompact_univ
     obtain ⟨t, ht⟩ := hcompact.elim_finite_subcover images hPointOpen himagesCover
-    have hEtaleD (k : K) : Etale ((BigFppfOver.toScheme B S hS).map (d k)) :=
+    have hEtaleD (k : K) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (d k)) :=
       (MorphismProperty.relative_map_iff (P := Pe)).1
         (presheaf_etale_yoneda_map_comp B S hS (qi k.1 k.2) (hOpenI k.1 k.2) _ (hsEtale k.1))
     have hqcD (k : K) :
-        QuasiCompact ((BigFppfOver.toScheme B S hS).map (d k)) := by
-      let : IsAffine ((BigFppfOver.toScheme B S hS).obj (W k)) := hAffineI k.1 k.2
-      let : IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui k.1)) := hAffineᵢ k.1.1 k.1.2
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (d k)) := by
+      let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W k)) := hAffineI k.1 k.2
+      let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui k.1)) := hAffineᵢ k.1.1 k.1.2
       let : CompactSpace ((BigFppfOver.toScheme B S hS).obj (W k)) := inferInstance
       let : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (Ui k.1)) :=
         inferInstance
@@ -593,7 +595,7 @@ theorem exists_etaleCover_finite_fibre_iff_forall_affine_etale (B : BigFppfSite.
     obtain ⟨T, a, haSurj, haEtale⟩ := hX.exists_atlas
     obtain ⟨I, V, q, hAffine, hOpen, hCover⟩ := exists_affineOpenFamily_cover B S hS T
     let φ : ∀ i, yoneda.obj (V i) ⟶ X := fun i => yoneda.map (q i) ≫ a
-    let Pe := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    let Pe := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     have hφEtale (i : I) : (MorphismProperty.presheaf Pe) (φ i) :=
       presheaf_etale_yoneda_map_comp B S hS (q i) (hOpen i) a haEtale
@@ -617,3 +619,4 @@ theorem exists_etaleCover_finite_fibre_iff_forall_affine_etale (B : BigFppfSite.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

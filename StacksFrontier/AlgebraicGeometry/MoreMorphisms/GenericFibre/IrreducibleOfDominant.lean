@@ -47,6 +47,7 @@ statement is directly about `f.fiberToSpecResidueField η`'s source.
 * [Stacks Project, Tag 054Q](https://stacks.math.columbia.edu/tag/054Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -65,8 +66,9 @@ theorem isIrreducible_of_mem_of_isGenericPoint {α : Type*} [TopologicalSpace α
     (hx.mem_open_set_iff hv).mpr ⟨b, trivial, hbv⟩⟩
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The fibre through the generic point of an irreducible scheme is irreducible.** If `X` is
 irreducible and its generic point lies over `y`, then the scheme-theoretic fibre `X_y` is
@@ -93,8 +95,9 @@ theorem base_genericPoint_eq_of_denseRange [IrreducibleSpace X] (hf : DenseRange
 /-- **The generic fibre of a dominant morphism from an irreducible scheme is irreducible.** -/
 theorem irreducibleSpace_fiber_of_denseRange [IrreducibleSpace X] (hf : DenseRange f.base)
     {η : Y} (hη : IsGenericPoint η Set.univ) : IrreducibleSpace (f.fiber η) :=
-  f.irreducibleSpace_fiber_of_genericPoint (f.base_genericPoint_eq_of_denseRange hf hη)
+  (Hom.irreducibleSpace_fiber_of_genericPoint f ((Hom.base_genericPoint_eq_of_denseRange f hf hη)))
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

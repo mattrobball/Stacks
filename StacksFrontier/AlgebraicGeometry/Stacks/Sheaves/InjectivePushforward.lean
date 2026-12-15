@@ -50,9 +50,10 @@ this tag's covering set is incomplete; see the implementation note below.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v₁ v₂ w₁ w₂ t
 
@@ -68,7 +69,7 @@ theorem abelianDirectImage_preservesInjectiveObjects
     {p𝒳 : 𝒳 ⥤ BigFppfOver B S hS}
     {p𝒴 : 𝒴 ⥤ BigFppfOver B S hS}
     [p𝒳.IsFibered] [p𝒴.IsFibered]
-    {F : 𝒳 ⥤ 𝒴} (hF : p𝒳.IsFibredOneMorphism p𝒴 F)
+    {F : 𝒳 ⥤ 𝒴} (hF : (CategoryTheory.Functor.IsFibredOneMorphism p𝒳 p𝒴 F))
     (τ : SiteKind)
     [∀ (G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{t}), F.op.HasPointwiseRightKanExtension G] :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
@@ -81,11 +82,12 @@ theorem abelianDirectImage_preservesInjectiveObjects
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
   have := hF.preservesFiniteLimits_inverseImage (J := J) (A := AddCommGrpCat.{t})
   have := preservesMonomorphisms_of_preservesLimitsOfShape
-    (F.sheafPushforwardContinuous AddCommGrpCat.{t} (p𝒳.inheritedTopology J)
-      (p𝒴.inheritedTopology J))
+    (F.sheafPushforwardContinuous AddCommGrpCat.{t} ((CategoryTheory.Functor.inheritedTopology p𝒳 J))
+      ((CategoryTheory.Functor.inheritedTopology p𝒴 J)))
   exact Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (hF.sheafAdjunctionInheritedTopology J AddCommGrpCat.{t})
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

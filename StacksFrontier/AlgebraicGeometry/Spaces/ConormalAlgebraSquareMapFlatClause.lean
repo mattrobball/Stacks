@@ -130,19 +130,21 @@ identification, is what carrying `h0` and `h1` still owes.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' Z' : AlgebraicSpaces B S hS}
 
 /-- **The ambient comparison of a commutative square along a flat morphism is injective in every
@@ -216,7 +218,7 @@ theorem isIso_conormalAlgebraSquareAmbientComparison_app_of_isFlat (i : Z ⟶ X)
           structureSheafMap B S hS g)
     (n : ℤ) (hn : 0 ≤ n) :
     IsIso ((conormalAlgebraSquareAmbientComparison B S hS i i' f g Ψ).app n) := by
-  have hbal : Balanced (Modules.{u, u} B S hS X.obj X.property) := by
+  have hbal : CategoryTheory.Balanced (Modules.{u, u} B S hS X.obj X.property) := by
     have habelian : Abelian (Modules.{u, u} B S hS X.obj X.property) := inferInstance
     exact Stacks.SheafOfModules.ImageSubsheaf.balanced_of_abelian
   exact SheafOfModules.isIso_unitalHom_app_of_nonneg (structureRingSheaf B S hS X).property
@@ -275,3 +277,4 @@ theorem isIso_conormalAlgebraSquareMapOfPullbackHom_app_of_isFlat (i : Z ⟶ X) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

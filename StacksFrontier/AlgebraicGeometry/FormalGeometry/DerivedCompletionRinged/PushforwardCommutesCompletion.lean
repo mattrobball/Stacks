@@ -165,15 +165,17 @@ not used by that proof.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- For an adjunction `F ⊣ G`, the round trip `g ↦ F g ≫ ε_Y ↦ η_X ≫ G (-)` is the identity:
 this is `Equiv.apply_symm_apply` for `CategoryTheory.Adjunction.homEquiv`, written out so that it
@@ -294,7 +296,7 @@ pro-isomorphism of the dual Koszul tower with the tower of adic quotients. -/
   parts (4) and (5) are in `PushforwardAdicLimit.lean`"]
 def derivedCompletePullbackPushforwardAdjunction :
     derivedCompletePullback f I I' ⊣ derivedCompletePushforward f I I' hI :=
-  @Adjunction.restrictReflective _ _ _ _ _ _ (derivedPullbackPushforwardAdjunction f) _ _ ‹_›
+  @CategoryTheory.Adjunction.restrictReflective _ _ _ _ _ _ (derivedPullbackPushforwardAdjunction f) _ _ ‹_›
     (fun K ↦ derivedPushforward_isDerivedComplete f I I' hI K.obj K.property)
 
 end Restricted
@@ -381,9 +383,9 @@ theorem derivedCompletionUnit_comp_derivedCompletionPushforwardComparison
         (derivedCompletionPushforwardComparison f I I' hI).app K =
       (derivedPushforward.{u} f.toRingedToposSiteHom).map
         ((derivedCompletionUnit X I').app K) :=
-  (derivedCompletionAdjunction Y I).unit_comp_map_comp_counit
+  (CategoryTheory.Adjunction.unit_comp_map_comp_counit (derivedCompletionAdjunction Y I)
     (B := (completedPushforwardOfDerivedCompletion f I I' hI).obj K)
-    ((pushforwardDerivedCompletionUnit f I').app K)
+    ((pushforwardDerivedCompletionUnit f I').app K))
 
 include hI in
 /-- **A criterion for `Rf_*` to commute with derived completion at `K`.** If `Rf_*` applied to
@@ -449,3 +451,4 @@ end Commutation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

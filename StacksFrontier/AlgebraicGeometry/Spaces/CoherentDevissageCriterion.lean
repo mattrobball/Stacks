@@ -65,6 +65,7 @@ universe of the schemes, which is where the `𝒪_X`-modules form an abelian cat
 * [Stacks Project, Tag 04ZF](https://stacks.math.columbia.edu/tag/04ZF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -72,7 +73,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -123,10 +124,11 @@ theorem prop_biproductConst (Q : C → Prop) (zero : ∀ Z : C, IsZero Z → Q Z
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Supports
 
@@ -140,7 +142,7 @@ theorem moduleSupportSet_cokernel_comp_subset {A M N : Modules.{u, u} B S hS X.o
       moduleSupportSet B S hS X (cokernel (C := Modules.{u, u} B S hS X.obj X.property) f) ∪
         moduleSupportSet B S hS X (cokernel (C := Modules.{u, u} B S hS X.obj X.property) g) := by
   let _ := spaceModulesAbelian B S hS X
-  have hE := shortExact_cokernel_comp f g
+  have hE := CategoryTheory.shortExact_cokernel_comp f g
   have h := supportOfSheaf_middle_subset_union B S hS X _ hE
   exact h
 
@@ -152,7 +154,7 @@ theorem moduleSupportSet_cokernel_subset_cokernel_comp
     moduleSupportSet B S hS X (cokernel (C := Modules.{u, u} B S hS X.obj X.property) f) ⊆
       moduleSupportSet B S hS X (cokernel (C := Modules.{u, u} B S hS X.obj X.property) (f ≫ g)) :=
   let _ := spaceModulesAbelian B S hS X
-  moduleSupportSet_subset_of_mono B S hS X _ (shortExact_cokernel_comp f g).mono_f
+  moduleSupportSet_subset_of_mono B S hS X _ (CategoryTheory.shortExact_cokernel_comp f g).mono_f
 
 end Supports
 
@@ -230,12 +232,12 @@ theorem exists_quasicoherentIdeal_ne_bot_le_annihilatorIdealSheaf
   have hT : IsClosed (moduleSupportSet B S hS X M) := isClosed_moduleSupportSet B S hS X M hM
   set T := moduleSupportSet B S hS X M with hTdef
   set K := reducedIdealSheaf B S hS X T hT with hKdef
-  have hKq : K.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hKq : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) :=
     isQuasicoherentOnSite_reducedIdealSheaf B S hS X T hT
   obtain ⟨n, hn⟩ := (exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus B S hS
     B.contains_terminal X noeth M hM K hKq).2 (idealZeroLocus_reducedIdealSheaf B S hS X T hT).ge
-  have hOq : (SheafOfModules.unit (structureRingSheaf B S hS X)).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
+  have hOq : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (structureRingSheaf B S hS X))) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
   refine ⟨⟨idealPowSubmodule K n (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))),
     isQuasicoherentOnSite_idealPowSubmodule B S hS X.obj X.property K _ hOq hKq n⟩, ?_,
@@ -253,7 +255,7 @@ theorem exists_quasicoherentIdeal_ne_bot_le_annihilatorIdealSheaf
 
 /-- A nonzero sheaf of ideals on a reduced space does not vanish everywhere. -/
 private theorem idealZeroLocus_ne_univ_of_ne_bot
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     {K : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule} (hK : K ≠ ⊥) :
     idealZeroLocus B S hS X K ≠ Set.univ := fun h => by
   obtain ⟨x, hx⟩ := idealUnitLocus_nonempty_of_ne_bot B S hS X hred K hK
@@ -302,7 +304,7 @@ def HasGenericSubsheaves (X : AlgebraicSpaces B S hS) (P : Modules.{u, u} B S hS
       moduleSupportSet B S hS (closedSubfunctorSpace B S hS closed) G = Set.univ ∧
       ∀ I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS closed), I.val ≠ ⊥ →
         ∃ G' : G.Submodule, G' ≤ Stacks.Sites.idealSmul (M := G) I.val ⊤ ∧
-          G'.toSheafOfModules.IsQuasicoherentOnSite ∧
+          (SheafOfModules.IsQuasicoherentOnSite G'.toSheafOfModules) ∧
           (∃ T : Set (points B S hS Z.toFunctor), IsClosed T ∧ T ≠ Set.univ ∧
             moduleSupportSet B S hS (closedSubfunctorSpace B S hS closed) (cokernel G'.ι) ⊆ T) ∧
           P ((modulePushforward B S hS (closedSubfunctorι B S hS closed)).obj
@@ -323,7 +325,7 @@ theorem property_biproductConst
         M) (hPM : P M)
     (r : ℕ) : P (⨁ fun _ : Fin r => M) := by
   let _ : Abelian (Modules.{u, u} B S hS X.obj X.property) := spaceModulesAbelian B S hS X
-  exact (prop_biproductConst (fun N => IsCoherent B S hS X.obj X.property N ∧ P N)
+  exact (CategoryTheory.prop_biproductConst (fun N => IsCoherent B S hS X.obj X.property N ∧ P N)
     (fun Z hZ => ⟨IsCoherent.of_isZero B S hS X.obj X.property hZ, zero Z hZ⟩)
     (fun T hT h₁ h₃ => ⟨isCoherent_X₂_of_shortExact B S hS X.obj X.property hT h₁.1 h₃.1,
       extension T hT h₁.1 (isCoherent_X₂_of_shortExact B S hS X.obj X.property hT h₁.1 h₃.1) h₃.1
@@ -357,13 +359,13 @@ theorem property_idealPushforward_of_hasGenericSubsheaf
       ∀ r : ℕ, 1 ≤ r → P (⨁ fun _ : Fin r => F) → P F)
     {Y : AlgebraicSpaces B S hS} (i : Y ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
     (hNY : IsNoetherian B S hS B.contains_terminal Y.obj)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hirr : IrreducibleSpace (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCoherent B S hS Y.obj Y.property G)
     (hGsupp : moduleSupportSet B S hS Y G = Set.univ)
     (hGgen : ∀ I : QuasicoherentIdeals B S hS Y, I.val ≠ ⊥ →
       ∃ G' : G.Submodule, G' ≤ Stacks.Sites.idealSmul (M := G) I.val ⊤ ∧
-        G'.toSheafOfModules.IsQuasicoherentOnSite ∧
+        (SheafOfModules.IsQuasicoherentOnSite G'.toSheafOfModules) ∧
         (∃ T : Set (points B S hS Y.obj), IsClosed T ∧ T ≠ Set.univ ∧
           moduleSupportSet B S hS Y (cokernel G'.ι) ⊆ T) ∧
         P ((modulePushforward B S hS i).obj G'.toSheafOfModules))
@@ -376,9 +378,9 @@ theorem property_idealPushforward_of_hasGenericSubsheaf
     exact zero _ (isZero_modulePushforward_of_isZero B S hS _ X i
       (SheafOfModules.Submodule.isZero_toSheafOfModules_bot _))
   have _ : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hNY.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hNY.2.2⟩
   have _ : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
   have hinj := pointsMap_hom_injective_of_isClosedImmersion B S hS i hi
   obtain ⟨r, I₂, hI₂q, hr, hI₂ne, ψ, hψ, Q₂, q₂, hq₂, ⟨hcol₂⟩, T₂, hT₂, hT₂ne, hQ₂⟩ :=
     exists_mono_biproduct_idealSheaf_cokernel_support_subset B S hS B.contains_terminal Y hNY
@@ -569,11 +571,11 @@ theorem property_of_isIrreducible
     P F := by
   let _ : Abelian (Modules.{u, u} B S hS X.obj X.property) := spaceModulesAbelian B S hS X
   have _ : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨noeth.2.2⟩
   have hT : IsClosed (moduleSupportSet B S hS X F) := isClosed_moduleSupportSet B S hS X F hF
   set T := moduleSupportSet B S hS X F with hTdef
   set J := reducedIdealSheaf B S hS X T hT with hJdef
-  have hJq : J.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) :=
     isQuasicoherentOnSite_reducedIdealSheaf B S hS X T hT
   obtain ⟨n, hn⟩ := (exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus B S hS
     B.contains_terminal X noeth F hF J hJq).2 (idealZeroLocus_reducedIdealSheaf B S hS X T hT).ge
@@ -589,7 +591,7 @@ theorem property_of_isIrreducible
       IsCoherent B S hS X.obj X.property A → IsCoherent B S hS X.obj X.property M → P A →
       P (cokernel (C := Modules.{u, u} B S hS X.obj X.property) i) → P M := by
     intro A M i _ hA hM hPA hPQ
-    exact extension _ (shortExact_mk_cokernel_condition i) hA hM
+    exact extension _ (CategoryTheory.shortExact_mk_cokernel_condition i) hA hM
       (isCoherent_cokernel B S hS X.obj X.property hA hM i) hPA hPQ
   have chain : ∀ m k : ℕ, k + m = n → P (idealPowModule J (k + 1) F) := by
     intro m
@@ -724,15 +726,15 @@ theorem exists_hasGenericSubsheaves_not_forall
     have hNZ : IsNoetherian B S hS B.contains_terminal (closedSubfunctorSpace B S hS hZ).obj :=
       isNoetherian_closedSubfunctor B S hS B.contains_terminal X noeth hZ
     have _ : Fact (HasEtaleLocalProperty B S hS (closedSubfunctorSpace B S hS hZ).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hNZ.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hNZ.2.2⟩
     set G := structureSheafModule B S hS (closedSubfunctorSpace B S hS hZ) with hGdef
     have hG : IsCoherent B S hS Z.toFunctor hZ.1 G := isCoherent_structureSheaf B S hS _ _
     refine ⟨G, hG, supportOfSheaf_structureSheafModule B S hS (closedSubfunctorSpace B S hS hZ),
       fun I hI => ?_⟩
-    have hq : (Stacks.Sites.idealSmul (M := G) I.val ⊤).toSheafOfModules.IsQuasicoherentOnSite := by
+    have hq : (SheafOfModules.IsQuasicoherentOnSite (Stacks.Sites.idealSmul (M := G) I.val ⊤).toSheafOfModules) := by
       have h := isQuasicoherentOnSite_idealPowSubmodule B S hS _ _ I.val G
-        (SheafOfModules.isQuasicoherentOnSite_unit _) I.property 1
-      change (idealPowSubmodule I.val 1 G).toSheafOfModules.IsQuasicoherentOnSite at h
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _) I.property 1
+      change (SheafOfModules.IsQuasicoherentOnSite (idealPowSubmodule I.val 1 G).toSheafOfModules) at h
       exact (idealPowSubmodule_one I.val G) ▸ h
     have hsub := supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS
       (closedSubfunctorSpace B S hS hZ) I.val (Stacks.Sites.idealSmul (M := G) I.val ⊤).ι
@@ -773,3 +775,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

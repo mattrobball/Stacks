@@ -36,25 +36,27 @@ discrete; over the open complement `U` of that image `g` is étale.
   `Yᵢ ⟶ X` in the last sentence of Stacks 09Z6.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite morphism of integral schemes with separable function field extension is étale over
 a nonempty open of the target.** -/
-theorem exists_nonempty_open_etale_restrict_of_isSeparable {Y Z : Scheme.{u}} [IsIntegral Y]
-    [IsIntegral Z] (g : Y ⟶ Z) [IsFinite g] [LocallyOfFinitePresentation g]
-    [LocallyQuasiFinite g] (hg : g (genericPoint Y) = genericPoint Z)
+theorem exists_nonempty_open_etale_restrict_of_isSeparable {Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral Z] (g : Y ⟶ Z) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.LocallyQuasiFinite g] (hg : g (genericPoint Y) = genericPoint Z)
     (hsep : letI := (g.residueFieldMap (genericPoint Y)).hom.toAlgebra
       Algebra.IsSeparable (Z.residueField (g (genericPoint Y))) (Y.residueField (genericPoint Y))) :
-    ∃ U : Z.Opens, (U : Set Z).Nonempty ∧ Etale (g ∣_ U) := by
+    ∃ U : Z.Opens, (U : Set Z).Nonempty ∧ AlgebraicGeometry.Etale (g ∣_ U) := by
   set η := genericPoint Y
   have hfieldZ : IsField (Z.presheaf.stalk (g η)) := by
-    refine isField_stalk_of_closure_mem_irreducibleComponents Z (g η) ?_
+    refine AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents Z (g η) ?_
     rw [hg, (genericPoint_spec Z).def, irreducibleComponents_eq_singleton]
     exact Set.mem_singleton _
   have hfieldY : IsField (Y.presheaf.stalk η) := Field.toIsField Y.functionField
@@ -68,7 +70,7 @@ theorem exists_nonempty_open_etale_restrict_of_isSeparable {Y Z : Scheme.{u}} [I
       (IsLocalRing.isField_iff_maximalIdeal_eq).1 hfieldY, Ideal.map_bot]
   have hEt : EtaleAt g η := by
     have h := (etaleAt_tfae g η).out 1 7
-    exact h.2 ⟨hflat, hmax, g.finite_residueField_of_quasiFiniteAt η (g.quasiFiniteAt η), hsep⟩
+    exact h.2 ⟨hflat, hmax, (AlgebraicGeometry.Scheme.Hom.finite_residueField_of_quasiFiniteAt g η (g.quasiFiniteAt η)), hsep⟩
   obtain ⟨V, -, hηV, hV⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt g η hEt
   let C : Set Z := g '' (V : Set Y)ᶜ
   have hηC : g η ∉ C := by
@@ -83,19 +85,20 @@ theorem exists_nonempty_open_etale_restrict_of_isSeparable {Y Z : Scheme.{u}} [I
   let U : Z.Opens := ⟨Cᶜ, (g.isClosedMap _ V.isOpen.isClosed_compl).isOpen_compl⟩
   refine ⟨U, ⟨g η, hηC⟩, ?_⟩
   have hle : g ⁻¹ᵁ U ≤ V := fun y hy ↦ Classical.byContradiction fun hyV ↦ hy ⟨y, hyV, rfl⟩
-  have : Etale ((g ∣_ U) ≫ U.ι) := by
-    rw [morphismRestrict_ι, ← Scheme.homOfLE_ι Y hle, Category.assoc]
+  have : AlgebraicGeometry.Etale ((g ∣_ U) ≫ U.ι) := by
+    rw [AlgebraicGeometry.morphismRestrict_ι, ← AlgebraicGeometry.Scheme.homOfLE_ι Y hle, Category.assoc]
     infer_instance
-  exact Etale.of_comp (g ∣_ U) U.ι
+  exact AlgebraicGeometry.Etale.of_comp (g ∣_ U) U.ι
 
 /-- The property of a morphism `f : Y ⟶ X` in the last sentence of Stacks 09Z6: `Y` is irreducible
 and reduced, and `f` maps `Y` onto an irreducible and reduced closed subscheme `ι : Z ⟶ X`,
 through a morphism `g : Y ⟶ Z` which is finite étale over a nonempty open of `Z`. -/
-def IsGenericallyFiniteEtaleOntoImage {X Y : Scheme.{u}} (f : Y ⟶ X) : Prop :=
-  IsIntegral Y ∧ ∃ (Z : Scheme.{u}) (ι : Z ⟶ X) (g : Y ⟶ Z), IsClosedImmersion ι ∧ IsIntegral Z ∧
-    Surjective g ∧ g ≫ ι = f ∧
-      ∃ U : Z.Opens, (U : Set Z).Nonempty ∧ IsFinite (g ∣_ U) ∧ Etale (g ∣_ U)
+def IsGenericallyFiniteEtaleOntoImage {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
+  AlgebraicGeometry.IsIntegral Y ∧ ∃ (Z : AlgebraicGeometry.Scheme.{u}) (ι : Z ⟶ X) (g : Y ⟶ Z), AlgebraicGeometry.IsClosedImmersion ι ∧ AlgebraicGeometry.IsIntegral Z ∧
+    AlgebraicGeometry.Surjective g ∧ g ≫ ι = f ∧
+      ∃ U : Z.Opens, (U : Set Z).Nonempty ∧ AlgebraicGeometry.IsFinite (g ∣_ U) ∧ AlgebraicGeometry.Etale (g ∣_ U)
 
 end AlgebraicGeometry
 
 end
+end Stacks

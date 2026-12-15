@@ -70,7 +70,7 @@ theorem specializedDivisor_self_eq_comap (c : Fin (Module.finrank D.k D.V) → D
     D.specializedDivisor D.k c =
       (D.divisor (∑ i, c i • D.basis i)).comap (D.baseChangeToX D.k) := by
   rw [specializedDivisor,
-    show D.specializedSection D.k c = pullbackGlobalSections (D.baseChangeToX D.k) D.L
+    show D.specializedSection D.k c = AlgebraicGeometry.pullbackGlobalSections (D.baseChangeToX D.k) D.L
       (D.constCoeffSection c) from D.specializedSection_eq_pullbackGlobalSections D.k c,
     divisor, constCoeffSection_eq_sectionOf]
   exact Divisors.zeroScheme_pullback _ _ _
@@ -80,7 +80,7 @@ divisor `H_v` of the coordinate tuple `c` over `k` itself is geometrically irred
 then `|H_v| ⊆ X` is irreducible, for `v = ∑ᵢ cᵢ vᵢ`. -/
 theorem isIrreducible_divisorSet_of_geometricallyIrreducible
     (c : Fin (Module.finrank D.k D.V) → D.k)
-    (h : GeometricallyIrreducible
+    (h : AlgebraicGeometry.GeometricallyIrreducible
       ((D.specializedDivisor D.k c).subschemeι ≫ D.baseChangeToSpec D.k)) :
     IsIrreducible (D.divisorSet (∑ i, c i • D.basis i)) := by
   have : IrreducibleSpace (D.specializedDivisor D.k c).subscheme :=
@@ -191,10 +191,10 @@ theorem toSections_symm_smul (c : k) (x : sections k R) :
 /-- `𝒪_{Spec R}` is an invertible module over itself, in the spelling of
 `Stacks.Bertini.FamilyDivisors`. -/
 instance isInvertible_unit_spec :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible
+    AlgebraicGeometry.SheafOfModules.IsInvertible
       (Spec (CommRingCat.of R)).sheaf.obj (Spec (CommRingCat.of R)).ringCatSheaf.property
       (SheafOfModules.unit (Spec (CommRingCat.of R)).ringCatSheaf) :=
-  _root_.AlgebraicGeometry.SheafOfModules.isInvertible_unit _ _
+  AlgebraicGeometry.SheafOfModules.isInvertible_unit _ _
 
 variable {k R}
 
@@ -228,10 +228,10 @@ theorem divisorSet_family (V : Submodule k (sections k R)) [FiniteDimensional k 
     (family V).divisorSet w =
       PrimeSpectrum.zeroLocus {(toSections R).symm (w : sections k R)} := by
   ext x
-  change x ∈ (zeroScheme _ _ _).supportSet ↔ _
+  change x ∈ (AlgebraicGeometry.zeroScheme _ _ _).supportSet ↔ _
   rw [Scheme.IdealSheafData.mem_supportSet_iff_of_mem
       (U := ⟨⊤, isAffineOpen_top (Spec (CommRingCat.of R))⟩) trivial,
-    zeroScheme_ideal_of_trivialization _ _ _ _ (LinearEquiv.refl _ _) _ rfl,
+    AlgebraicGeometry.zeroScheme_ideal_of_trivialization _ _ _ _ (LinearEquiv.refl _ _) _ rfl,
     Scheme.zeroLocus_span, Spec_zeroLocus]
   rw [preimage_ΓSpecIso_inv_singleton]
   congr! 3
@@ -513,7 +513,7 @@ theorem exists_integral_extension_algebraicClosure (k R : Type u) [Field k] [Com
     refine ⟨fun x => ?_⟩
     induction x using TensorProduct.inductionOn with
     | tmul a r =>
-      have h1 : IsIntegral k (a ⊗ₜ[k] (1 : R) : T) :=
+      have h1 : _root_.IsIntegral k (a ⊗ₜ[k] (1 : R) : T) :=
         (Algebra.IsIntegral.isIntegral (R := k) a).map
           (Algebra.TensorProduct.includeLeft : K →ₐ[k] T)
       have h2 : (a ⊗ₜ[k] r : T) = (a ⊗ₜ[k] (1 : R)) * algebraMap R T r := by

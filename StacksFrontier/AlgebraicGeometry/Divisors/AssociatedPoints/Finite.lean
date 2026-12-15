@@ -30,21 +30,23 @@ Noetherian ring; a quasi-compact open is covered by finitely many affine opens.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A coherent module on a locally Noetherian scheme has finitely many associated points in an
 affine open. -/
-private lemma associatedPoints_inter_affine_finite {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (U : X.Opens) (hU : IsAffineOpen U) :
+private lemma associatedPoints_inter_affine_finite {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     (Stacks.Divisors.associatedPoints F ∩ (U : Set X)).Finite := by
   classical
   obtain ⟨hqc, hft⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
-  have hnoeth : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have hnoeth : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hfin : Module.Finite Γ(X, U) Γ(F, U) := moduleFinite_sections_on_affine F U hU
   let p : U → Ideal Γ(X, U) := fun x => (hU.primeIdealOf x).asIdeal
   have hp_inj : Function.Injective p := by
@@ -67,8 +69,8 @@ private lemma associatedPoints_inter_affine_finite {X : Scheme.{u}} [IsLocallyNo
 /-- **Stacks Project, Tag 05AF.** A coherent module on a locally Noetherian scheme has only
 finitely many associated points in a quasi-compact open subset. -/
 @[stacks 05AF]
-theorem associatedPoints_inter_finite {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (U : X.Opens) (hU : IsCompact (U : Set X)) :
+theorem associatedPoints_inter_finite {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (U : X.Opens) (hU : IsCompact (U : Set X)) :
     (Stacks.Divisors.associatedPoints F ∩ (U : Set X)).Finite := by
   classical
   obtain ⟨Us, hUs, hUs_finite, hUs_sup⟩ := X.isBasis_affineOpens.exists_finite_of_isCompact hU
@@ -82,3 +84,4 @@ theorem associatedPoints_inter_finite {X : Scheme.{u}} [IsLocallyNoetherian X] (
   exact Set.mem_iUnion.mpr ⟨⟨i, h⟩, hxAss, hxi⟩
 
 end AlgebraicGeometry
+end Stacks

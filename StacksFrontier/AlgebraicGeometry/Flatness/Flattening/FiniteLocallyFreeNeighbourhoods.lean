@@ -54,9 +54,10 @@ every `A ⊓ W i` contains the whole open.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open CategoryTheory Limits _root_.AlgebraicGeometry TopologicalSpace
 
 universe u
 
@@ -165,3 +166,4 @@ theorem isFiniteLocallyFree_over_iSup {X : Scheme.{u}} (F : X.Modules) {ι : Typ
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

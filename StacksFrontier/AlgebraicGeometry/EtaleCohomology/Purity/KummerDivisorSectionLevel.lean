@@ -72,10 +72,10 @@ carries `∂_N t` to `∂_{N'} t`. -/
 theorem map_rootsOfUnityPowMap_localKummerClass (V : U.Opens) (t : Γ(U, V))
     (ht : IsUnit (puncturedFunction j V t)) :
     (((smallEtalePushforwardAb j).rightDerived 1).map
-        (rootsOfUnityPowMap.{u, 0} U₀ e N' N hN)).hom.app (op ((opensToEtale U).obj V))
+        (rootsOfUnityPowMap.{u, 0} U₀ e N' N hN)).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
         (localKummerClass j hN0 hNu V t ht) =
       localKummerClass j hN'0 hN' V t ht := by
-  have h := congrArg (fun φ => φ.hom.app (op ((opensToEtale U).obj V))
+  have h := congrArg (fun φ => φ.hom.app (op ((AlgebraicGeometry.opensToEtale U).obj V))
       (ofUnit.{u, 0} (X := U₀) (U := puncturedOpen j V) ht.unit))
     (kummerDirectImageδ_comp_map_rootsOfUnityPowMap j hN hN'0 hN0 hN' hNu)
   exact h
@@ -88,13 +88,13 @@ theorem map_rootsOfUnityPowMap_kummerDivisorSection (hNU : IsUnit ((N : ℕ) : �
     (hj : Set.range j.base ⊆ (Set.range i.base)ᶜ)
     (hcov : ∀ x : U, ∃ (V : U.Opens) (t : Γ(U, V)), x ∈ V ∧ IsLocalEquation i V t) :
     (((smallEtalePushforwardAb j).rightDerived 1).map
-        (rootsOfUnityPowMap.{u, 0} U₀ e N' N hN)).hom.app (op ((opensToEtale U).obj ⊤))
+        (rootsOfUnityPowMap.{u, 0} U₀ e N' N hN)).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
         (kummerDivisorSection j hN0 hNu hNU i hj hcov) =
       kummerDivisorSection j hN'0 hN' hNU' i hj hcov := by
   refine eq_kummerDivisorSection j hN'0 hN' hNU' i hj hcov _ fun V t ht => ?_
   have hnat := NatTrans.naturality_apply (((smallEtalePushforwardAb j).rightDerived 1).map
       (rootsOfUnityPowMap.{u, 0} U₀ e N' N hN)).hom
-    ((opensToEtale U).map (homOfLE (le_top : V ≤ ⊤))).op
+    ((AlgebraicGeometry.opensToEtale U).map (homOfLE (le_top : V ≤ ⊤))).op
     (kummerDivisorSection j hN0 hNu hNU i hj hcov)
   refine hnat.symm.trans ?_
   rw [kummerDivisorSection_restrict j hN0 hNu hNU i hj hcov V t ht]

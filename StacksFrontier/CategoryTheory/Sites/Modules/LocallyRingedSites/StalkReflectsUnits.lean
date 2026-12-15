@@ -78,9 +78,10 @@ elaborated first and determines everything.
 * [Stacks Project, Tag 04EH](https://stacks.math.columbia.edu/tag/04EH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.StalkTransport
 
 attribute [local instance] CategoryTheory.Sheaf.ringObjRing
@@ -114,7 +115,7 @@ commutative rings.** The comparison is the fibre comparison for `forget RingCat`
 fibre comparison for `forget₂ CommRingCat RingCat`. -/
 noncomputable def stalkRingCmp :
     (Φ.sheafFiber (A := Type w)).obj
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) →
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) →
       ↥((Φ.sheafFiber (A := CommRingCat.{w})).obj O) :=
   fun a ↦ (stalkForget₂Iso Φ O).hom.hom
     (ringStalkComparison Φ ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) a)
@@ -129,7 +130,7 @@ theorem stalkRingCmp_bijective : Function.Bijective (stalkRingCmp Φ O) :=
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The comparison with the fibre in commutative rings is multiplicative. -/
 theorem stalkRingCmp_mul (p q : (Φ.sheafFiber (A := Type w)).obj
-    (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))) :
+    (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))) :
     stalkRingCmp Φ O (p * q) = stalkRingCmp Φ O p * stalkRingCmp Φ O q :=
   (congrArg (stalkForget₂Iso Φ O).hom.hom
     (ringStalkComparison_ringMulObj Φ
@@ -146,7 +147,7 @@ theorem stalkRingCmp_one : stalkRingCmp Φ O 1 = 1 := by
 /-- The comparison with the fibre in commutative rings, as a monoid homomorphism. -/
 noncomputable def stalkRingMonoidHom :
     (Φ.sheafFiber (A := Type w)).obj
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) →*
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) →*
       ↥((Φ.sheafFiber (A := CommRingCat.{w})).obj O) where
   toFun := stalkRingCmp Φ O
   map_one' := stalkRingCmp_one Φ O
@@ -156,7 +157,7 @@ noncomputable def stalkRingMonoidHom :
 equivalence with the fibre of `O` taken in commutative rings. -/
 noncomputable def stalkRingMulEquiv :
     (Φ.sheafFiber (A := Type w)).obj
-        (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) ≃*
+        (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) ≃*
       ↥((Φ.sheafFiber (A := CommRingCat.{w})).obj O) :=
   MulEquiv.ofBijective (stalkRingMonoidHom Φ O) (stalkRingCmp_bijective Φ O)
 
@@ -169,7 +170,7 @@ components of a natural isomorphism, so the fibre of a morphism of sheaves of co
 is computed by the comparison from the fibre of the underlying morphism of sheaves of sets. -/
 theorem stalkRingCmp_naturality (φ : O₁ ⟶ O₂)
     (a : (Φ.sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O₁))) :
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O₁))) :
     stalkRingCmp Φ O₂ ((Φ.sheafFiber (A := Type w)).map (forgetRingMap φ) a) =
       ((Φ.sheafFiber (A := CommRingCat.{w})).map φ).hom (stalkRingCmp Φ O₁ a) := by
   have h₁ : ringStalkComparison Φ ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O₂)
@@ -198,7 +199,7 @@ private theorem isUnit_stalkRingCmp_iff {C : Type u} [Category.{v} C] [LocallySm
     [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] (Φ : J.Point.{w})
     (O : Sheaf J CommRingCat.{w})
     {a : (Φ.sheafFiber (A := Type w)).obj
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))} :
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O))} :
     IsUnit (stalkRingCmp Φ O a) ↔ IsUnit a :=
   MulEquiv.isUnit_map (stalkRingMulEquiv Φ O)
 
@@ -286,3 +287,4 @@ theorem isLocalHom_sheafFiber_iff_reflectsUnitsObj {C : Type u} [Category.{v} C]
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -132,7 +132,7 @@ omit [HasSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.
   [IsFiltered I] in
 /-- Over a quasi-compact object of the site the sections of the coproduct of the stages are
 generated, as an abelian group, by the images of the coproduct injections. -/
-private lemma mem_closure_range_ι (W : C) (hW : J.IsQuasiCompactObject W)
+private lemma mem_closure_range_ι (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (y : ToType ((∐ fun i => D.obj i).val.obj (op W))) :
     y ∈ AddSubgroup.closure
       (⋃ i : I, Set.range (fun x : ToType ((D.obj i).val.obj (op W)) =>
@@ -161,7 +161,7 @@ private lemma mem_closure_range_ι (W : C) (hW : J.IsQuasiCompactObject W)
 omit [HasSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- Over a quasi-compact object of the site, the image of a section of the coproduct of the
 stages under the canonical map to the vertex is the image of a section of a single stage. -/
-private lemma exists_stage (W : C) (hW : J.IsQuasiCompactObject W)
+private lemma exists_stage (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (y : ToType ((∐ fun i => D.obj i).val.obj (op W))) :
     ∃ (k : I) (z : ToType ((D.obj k).val.obj (op W))),
       (c.ι.app k).val.app (op W) z = (stagesDesc D c).val.app (op W) y := by
@@ -198,7 +198,7 @@ whose quasi-compact members the restriction of `x` is the image of a section of 
 of the diagram. -/
 theorem exists_covering_stage_of_section (hc : IsColimit c) {Z : C}
     (x : ToType (c.pt.val.obj (op Z))) :
-    ∃ S : Sieve Z, S ∈ J Z ∧ ∀ (V : C) (g : V ⟶ Z), S g → J.IsQuasiCompactObject V →
+    ∃ S : Sieve Z, S ∈ J Z ∧ ∀ (V : C) (g : V ⟶ Z), S g → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J V) →
       ∃ (k : I) (z : ToType ((D.obj k).val.obj (op V))),
         (c.ι.app k).val.app (op V) z = c.pt.val.map g.op x := by
   have := epi_stagesDesc D c hc
@@ -215,7 +215,7 @@ theorem exists_covering_stage_of_section (hc : IsColimit c) {Z : C}
 from one stage.** The sieve and the stage are common to all members of the family. -/
 theorem exists_covering_stage_of_finite_family (hc : IsColimit c) {Z : C} {T : Type w}
     [Finite T] (x : T → ToType (c.pt.val.obj (op Z))) :
-    ∃ S : Sieve Z, S ∈ J Z ∧ ∀ (V : C) (g : V ⟶ Z), S g → J.IsQuasiCompactObject V →
+    ∃ S : Sieve Z, S ∈ J Z ∧ ∀ (V : C) (g : V ⟶ Z), S g → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J V) →
       ∃ (k : I) (z : T → ToType ((D.obj k).val.obj (op V))),
         ∀ t, (c.ι.app k).val.app (op V) (z t) = c.pt.val.map g.op (x t) := by
   classical

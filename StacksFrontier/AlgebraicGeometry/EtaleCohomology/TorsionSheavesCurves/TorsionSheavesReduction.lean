@@ -58,11 +58,11 @@ theorem curveStatements_of_torsionSheafProperty {k : Type u} [Field k] [IsAlgClo
     CurveStatements.{u, 0, u + 1} π F := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace π
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨I, _, _, D, ι, ⟨hc⟩, hD⟩ := exists_isColimit_isConstructibleOnEveryBigSite_mono F hF
   have hDj : ∀ j, CurveStatements.{u, 0, u + 1} π (D.obj j) := fun j ↦
     curveStatements_of_isConstructible π hdim hbase _ (hD j).1
-  have hcF : ∀ (B : BigEtaleSite.{u}) (hX : B.Contains X),
+  have hcF : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X),
       IsConstructibleEtaleAbelianSheaf.{u, 0} B X hX F → CurveStatements.{u, 0, u + 1} π F :=
     fun B hX h ↦ curveStatements_of_isConstructible π hdim hbase F
       (IsConstructibleOnEveryBigSite.of_contains hX h)

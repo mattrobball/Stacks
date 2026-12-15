@@ -49,9 +49,10 @@ restriction along the cross-fibre arrow.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -202,3 +203,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

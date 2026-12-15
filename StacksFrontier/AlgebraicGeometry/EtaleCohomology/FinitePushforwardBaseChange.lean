@@ -55,9 +55,10 @@ geometric point is an isomorphism.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
@@ -77,6 +78,7 @@ theorem unit_mateEquiv_symm' {C : Type u₁} {D : Type u₂} {E : Type u₃} {F 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -119,7 +121,7 @@ end CartesianLifts
 
 section Conservativity
 
-variable (X : Scheme.{u}) (hX : B.Contains X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 variable {F G : Sheaf (SmallEtale.topology B X hX) (Type (u + 1))}
 
 /-- Local surjectivity of a morphism of sheaves of sets from surjectivity on all stalks at
@@ -257,7 +259,7 @@ through `f`, the two sets of lifts being matched by composition with `g'`. -/
 public def finiteBaseChangeStalkEquiv
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (y : GeometricPoint Y'.obj)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (y : GeometricPoint Y'.obj)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     etaleStalk B Y'.obj Y'.property y
         (((B.smallPushforward f' (Type (u + 1))).obj
@@ -265,7 +267,7 @@ public def finiteBaseChangeStalkEquiv
       etaleStalk B Y'.obj Y'.property y
         (((B.smallInverseImage g (Type (u + 1))).obj
           ((B.smallPushforward f (Type (u + 1))).obj F)).obj) :=
-  haveI : IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
+  haveI : AlgebraicGeometry.IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
   (finitePushforwardStalkEquiv B f' y ((B.smallInverseImage g' (Type (u + 1))).obj F)).trans
     (((Equiv.piCongr (cartesianLiftEquiv B g' f' f g sq y) fun p =>
       ((smallEtalePullbackStalkIso B g'
@@ -280,7 +282,7 @@ bijection `AlgebraicGeometry.finiteBaseChangeStalkEquiv`. -/
 public theorem isIso_smallEtaleBaseChangeNatTrans_of_stalkMap_eq
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
     (h : g' ≫ f = f' ≫ g)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hstalk : ∀ (y : GeometricPoint Y'.obj)
@@ -303,14 +305,14 @@ end StalkBaseChange
 /-- If composing a geometric point `x` of `X` with `f : X ⟶ Y` gives the geometric point `y`,
 then `f` carries the morphism of `x` to that of `y`, along the identification of their
 sources. -/
-theorem GeometricPoint.hom_comp_of_map_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem GeometricPoint.hom_comp_of_map_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : GeometricPoint X) (y : GeometricPoint Y) (h : x.map f = y) :
     x.hom ≫ f = eqToHom (congrArg (fun q : GeometricPoint Y => q.source) h) ≫ y.hom := by
   subst h; simp
 
 /-- Composing a geometric point with a composite of morphisms is composing it with the two
 morphisms in turn. -/
-theorem GeometricPoint.map_comp {X Y Z : Scheme.{u}} (x : GeometricPoint X) (a : X ⟶ Y)
+theorem GeometricPoint.map_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) (a : X ⟶ Y)
     (b : Y ⟶ Z) : x.map (a ≫ b) = (x.map a).map b :=
   congrArg (fun hh : x.source ⟶ Z => (⟨x.residueField, hh⟩ : GeometricPoint Z))
     (Category.assoc x.hom a b).symm
@@ -427,7 +429,7 @@ theorem smallEtaleBaseChange_compIso_toScheme_fst (V : SmallEtale B S.obj S.prop
       pullback.fst ((smallEtaleBaseChange B l).obj V).obj.hom k ≫
         pullback.fst V.obj.hom l := by
     rw [hl]
-    exact Over.pullbackComp_inv_app_left_fst k l V.obj
+    exact CategoryTheory.Over.pullbackComp_inv_app_left_fst k l V.obj
   exact ((B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map hbase)).trans
     (B.inclusion.map_comp _ _)
 
@@ -638,7 +640,7 @@ theorem unit_comp_smallEtaleBaseChangeNatTrans (h : g' ≫ f = f' ≫ g)
           (((mateEquiv (B.smallPullbackAdjunction g' (Type (u + 1)))
             (B.smallPullbackAdjunction g (Type (u + 1)))).symm
             (smallEtaleBaseChangeMate B g' f' f g h)).app F) :=
-  unit_mateEquiv_symm' (B.smallPullbackAdjunction g' (Type (u + 1)))
+  CategoryTheory.unit_mateEquiv_symm' (B.smallPullbackAdjunction g' (Type (u + 1)))
     (B.smallPullbackAdjunction g (Type (u + 1))) (smallEtaleBaseChangeMate B g' f' f g h) F
 
 /-- For a cartesian square and a lift `p` of a geometric point `y` of `Y'` through `f'`, the
@@ -711,10 +713,10 @@ of `X`. Then the canonical comparison `g⁻¹ f_* F ⟶ f'_* (g')⁻¹ F` is an 
 theorem isIso_smallEtaleBaseChangeNatTrans
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     IsIso ((smallEtaleBaseChangeNatTrans B g' f' f g h).app F) := by
-  have hf' : IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
+  have hf' : AlgebraicGeometry.IsFinite (B.inclusion.map f') := MorphismProperty.of_isPullback sq inferInstance
   refine isIso_smallEtaleBaseChangeNatTrans_of_stalkMap_eq B g' f' f g sq h F fun y z => ?_
   refine (finitePushforwardStalkEquiv B f' y ((B.smallInverseImage g' (Type (u + 1))).obj
       F)).injective ?_
@@ -776,3 +778,4 @@ theorem pushforwardEtaleStalkComponent_counit_comp
 end AlgebraicGeometry
 
 end
+end Stacks

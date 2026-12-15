@@ -69,13 +69,15 @@ instance; `isIso_exteriorGenerator` is the `IsIso` form, obtained from it.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-! ### The degree-one piece of the sectionwise exterior algebra -/
 
@@ -120,7 +122,7 @@ noncomputable def exteriorAlgebraGenIso : F ≅ exteriorAlgebraPiece 1 F := by
   have hiso : ∀ X : Cᵒᵖ, IsIso ((exteriorAlgebraGen F).app X) := fun X =>
     (ConcreteCategory.isIso_iff_bijective _).mpr
       ⟨exteriorAlgebraGen_injective F X, exteriorAlgebraGen_surjective F X⟩
-  refine isoMk (fun X => asIso ((exteriorAlgebraGen F).app X)) ?_
+  refine PresheafOfModules.isoMk (fun X => asIso ((exteriorAlgebraGen F).app X)) ?_
   intro X Y f
   exact (exteriorAlgebraGen F).naturality f
 
@@ -133,14 +135,15 @@ end Sectionwise
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open PresheafOfModules
+open PresheafOfModules _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-! ### The degree-one piece of the constructed exterior algebra -/
 
@@ -148,9 +151,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 degreewise sheafification of the sectionwise exterior algebra: the sectionwise degree-one
 generator is an isomorphism, and the sheafification of `F.val` is `F`. -/
 noncomputable def sheafifiedExteriorPieceOneIso :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
         (exteriorAlgebraPiece (1 : ℤ) F.val) ≅ F :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).mapIso
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mapIso
       (exteriorAlgebraGenIso F.val).symm ≪≫
     sheafifiedValIso J F
 
@@ -165,7 +168,7 @@ theorem sheafifiedExteriorGeneratorIso_hom :
 
 /-- The degree-one identification of `⋀(F)`, followed by the comparison of degree-one pieces with
 any exterior algebra of `F`, is the generator of that exterior algebra. -/
-private theorem generatorIso_hom_comp_pieceIso_hom {A : GradedAlgebra.{w, w} (toRingCat J Osharp)}
+private theorem generatorIso_hom_comp_pieceIso_hom {A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {ι : F ⟶ A.piece 1} (hA : GradedAlgebra.IsExteriorAlgebra A ι) :
     (sheafifiedExteriorGeneratorIso J F).hom ≫
       ((isExteriorAlgebra_sheafifiedExteriorAlgebra J F).pieceIso hA 1).hom = ι := by
@@ -176,7 +179,7 @@ namespace GradedAlgebra
 
 /-- **The degree-one generator of an exterior algebra of `F` is an isomorphism**: the degree-one
 exterior power of a sheaf of modules is the sheaf itself. -/
-theorem IsExteriorAlgebra.isIso_gen {A : GradedAlgebra.{w, w} (toRingCat J Osharp)}
+theorem IsExteriorAlgebra.isIso_gen {A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {ι : F ⟶ A.piece 1} (hA : IsExteriorAlgebra A ι) : IsIso ι := by
   rw [← generatorIso_hom_comp_pieceIso_hom J F hA]
   infer_instance
@@ -223,3 +226,4 @@ end TensorExteriorSymmetricAlgebras
 end SheafOfModules
 
 end
+end Stacks

@@ -174,14 +174,14 @@ end ProdLemmas
 section UnitalHomProd
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {B D : _root_.SheafOfModules.GradedAlgebra.{u, u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {B D : GradedAlgebra.{u, u}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The ordered product of `n` degree-one local sections of a sheaf of graded algebras: the
 wedge `z₀ ∧ ⋯ ∧ z_{n-1}` when the algebra is an exterior algebra. -/
 noncomputable abbrev wedgeProd
-    (B : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (B : GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (U : (Opens ↥X)ᵒᵖ) (n : ℕ) (z : Fin n → (B.piece 1).val.obj U) :
     (B.piece (n : ℤ)).val.obj U :=
   Stacks.GradedAlgebra.homogeneousProd (Pc := fun i => (B.piece i).val)
@@ -189,7 +189,7 @@ noncomputable abbrev wedgeProd
 
 /-- A unital homomorphism of sheaves of graded algebras carries the ordered product of
 degree-one local sections to the ordered product of their images. -/
-theorem unitalHom_homogeneousProd (φ : _root_.SheafOfModules.GradedAlgebra.UnitalHom B D)
+theorem unitalHom_homogeneousProd (φ : GradedAlgebra.UnitalHom B D)
     (U : (Opens ↥X)ᵒᵖ) (n : ℕ) (z : Fin n → (B.piece 1).val.obj U) :
     (φ.app (n : ℤ)).val.app U (wedgeProd B U n z) =
       wedgeProd D U n fun i => (φ.app 1).val.app U (z i) := by
@@ -221,7 +221,7 @@ attribute [local implicit_reducible] LocallyFreeRank.toRingSheaf
 local-generator data: on `q.X i` the restriction of `F` is the free sheaf on the index type of
 the `i`-th family of generators. -/
 noncomputable def trivializationOfGenerators
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (q : _root_.SheafOfModules.LocalGeneratorsData.{u} F) (hq : q.IsLocallyFreeData) (i : q.I) :
     LocallyFreeRank.Trivialization X (LocallyFreeRank.toRingSheaf X Osharp) F (q.X i) := by
   have hiso : IsIso (q.generators i).π := hq.isIso i
@@ -236,7 +236,7 @@ noncomputable def trivializationOfGenerators
 A member of the local-generator data through the point trivialises `F` there, and the index type
 of that trivialisation is equivalent to `Fin r`. -/
 theorem nonempty_stalkLinearEquiv_finsupp
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (r : ℕ)
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (r : ℕ)
     [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (x : ↥X) :
     Nonempty (↑(TopCat.Presheaf.stalk F.val.presheaf x)
       ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
@@ -254,7 +254,7 @@ theorem nonempty_stalkLinearEquiv_finsupp
 /-- A sheaf of modules all of whose stalks have a single element is a zero object: its identity
 is the zero morphism. -/
 theorem id_eq_zero_of_subsingleton_stalk
-    (F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (h : ∀ x : ↥X, Subsingleton ↑(TopCat.Presheaf.stalk F.val.presheaf x)) :
     (𝟙 F : F ⟶ F) = 0 := by
   have hmono : Mono (0 : F ⟶ F) := by
@@ -268,8 +268,8 @@ The degree-`n` exterior power of a sheaf of modules of rank `r` is finite locall
 `binom(r, n)`, which is zero for `n > r`, so all its stalks vanish and so do all its sections. -/
 @[ega "0 5.5.4" "partial", sga "6 VII 4.1" "partial"]
 theorem exteriorPower_eq_zero_of_lt
-    {E' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    {E' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E') (r n : ℕ) (hrn : r < n)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
     (U : (Opens ↥X)ᵒᵖ) (z : (A'.exteriorPower n).val.obj U) : z = 0 := by
@@ -296,16 +296,16 @@ end StalkFree
 section Wedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E' E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
   (f : E' ⟶ E)
 
 /-- The homomorphism of exterior algebras induced by a morphism of sheaves of modules. -/
-noncomputable abbrev extHom : _root_.SheafOfModules.GradedAlgebra.UnitalHom A'.exterior
+noncomputable abbrev extHom : GradedAlgebra.UnitalHom A'.exterior
     A.exterior :=
   A'.exterior_isExteriorAlgebra.map A.exterior_isExteriorAlgebra f
 
@@ -314,7 +314,7 @@ theorem extHom_app_one (V : (Opens ↥X)ᵒᵖ) (a : E'.val.obj V) :
     ((extHom A' A f).app 1).val.app V (A'.exteriorGenerator.val.app V a) =
       A.exteriorGenerator.val.app V (f.val.app V a) :=
   congrArg (fun m : E' ⟶ A.exterior.piece 1 => m.val.app V a)
-    (_root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.map_app_one
+    (GradedAlgebra.IsExteriorAlgebra.map_app_one
       A'.exterior_isExteriorAlgebra A.exterior_isExteriorAlgebra f)
 
 /-- Wedging a local section of `⋀ʳ E'` into `⋀ʳ E` against a local section of `⋀ˢ E`, as a
@@ -414,7 +414,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {Osharp : Sheaf J CommRingCat.{u}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-  {F G H Q : _root_.SheafOfModules.{u} (toRingCat J Osharp)}
+  {F G H Q : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **Two morphisms out of `F ⊗ (G ⊗ H)` agreeing on the images of the nested pure tensors of
 local sections are equal.** This is the mirror of
@@ -451,13 +451,13 @@ end SheafHomExtRight
 section Vanishing
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
 
@@ -465,8 +465,8 @@ variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
 `k + 1`: `E' ⊗ ⋀ᵏ E ⟶ ⋀ᵏ⁺¹ E ⟶ ⋀ᵏ⁺¹ E''`. -/
 noncomputable abbrev relComplex (k : ℕ) :
     ShortComplex (_root_.SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
-  _root_.SheafOfModules.ExtPresentation.extComplex A.exteriorGenerator A''.exteriorGenerator
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+  ExtPresentation.extComplex A.exteriorGenerator A''.exteriorGenerator
     A.exterior_isExteriorAlgebra A''.exterior_isExteriorAlgebra g f hfg k
 
 /-- The second map of the complex of Tag 01CJ is the exterior power of `g`. -/
@@ -491,7 +491,7 @@ theorem mul_extHom_generator_eq_zero
 
 /-- The tensor product `F ⊗ -` on a morphism `u`, computed on the image of a local pure tensor. -/
 private theorem tensorLeftMap_unit
-    {F P Q : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {F P Q : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (u : P ⟶ Q) (V : (Opens ↥X)ᵒᵖ) (ω : F.val.obj V) (x : P.val.obj V) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj F).map u).val.app V
         ((PresheafOfModules.tensorSheafUnit F P).app V (ω ⊗ₜ x)) =
@@ -524,10 +524,10 @@ theorem wedgeHom_tensorLeftMap_relComplex_f_unit
       Stacks.degCast (F := fun l : ℤ => ((A.exterior.piece l).val.obj V : Type u)) hdeg
         ((A.exterior.mul 1 (k : ℤ)).app V
           (A.exteriorGenerator.val.app V (f.val.app V a)) b) :=
-    Eq.trans (_root_.SheafOfModules.GradedAlgebra.presentationShortComplex_f_unit
+    Eq.trans (GradedAlgebra.presentationShortComplex_f_unit
         A.exterior_isExteriorAlgebra.isUniversal f g _ _ (k : ℤ) ((k + 1 : ℕ) : ℤ) hdeg V a b)
-      (_root_.SheafOfModules.SymPresentation.eqToHom_val_app A.exterior.piece hdeg V _)
-  refine Eq.trans (_root_.SheafOfModules.comp_val_app_apply
+      (SymPresentation.eqToHom_val_app A.exterior.piece hdeg V _)
+  refine Eq.trans (Root.SheafOfModules.comp_val_app_apply
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
       (A'.exteriorPower r')).map (relComplex A A'' f g hfg k).f)
     (wedgeHom A' A f r' (k + 1)) V _) ?_
@@ -563,8 +563,8 @@ map descend along the presentation of `⋀ʳ'' E''` by `⋀ʳ'' E`. -/
 theorem wedgeHom_tensorLeftMap_relComplex_f
     (r' : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r']
     (k : ℕ) :
-    (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
           (A'.exteriorPower r')).map (relComplex A A'' f g hfg k).f ≫
         wedgeHom A' A f r' (k + 1) = 0 :=
@@ -574,8 +574,8 @@ theorem wedgeHom_tensorLeftMap_relComplex_f
       (A'.exteriorPower r')).map (relComplex A A'' f g hfg k).f ≫
         wedgeHom A' A f r' (k + 1))
     (ψ := (0 : (show _root_.SheafOfModules.{u}
-            (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-          _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+            (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+          _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
         (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
           (A'.exteriorPower r')).obj (relComplex A A'' f g hfg k).X₁ ⟶
       A.exteriorPower (r' + (k + 1))))
@@ -589,12 +589,12 @@ end Vanishing
 section Descent
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The category of sheaves of modules is balanced, being abelian. -/
 theorem balanced_sheafOfModules :
     CategoryTheory.Balanced (_root_.SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   ⟨fun fm _ _ => (AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap fm).2 fun x =>
     ⟨(AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap fm).1 inferInstance x,
       (AlgebraicGeometry.SheafOfModules.epi_iff_surjective_stalkMap fm).1 inferInstance x⟩⟩
@@ -603,49 +603,49 @@ theorem balanced_sheafOfModules :
 cokernel of `⋀ʳ' E' ⊗ (E' ⊗ ⋀ᵏ E) ⟶ ⋀ʳ' E' ⊗ ⋀ᵏ⁺¹ E`, because the sequence of
 [Stacks, Tag 01CJ] is a presentation and the tensor product is right exact. -/
 noncomputable def relCokernelIsColimit
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E')
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E)
-    (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A'' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E'')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Epi g] (r' k : ℕ) :
     Limits.IsColimit (@Limits.CokernelCofork.map _ _ _ _ _ _ _ _ _
       (Limits.CokernelCofork.ofπ (relComplex A A'' f g hfg k).g
         (relComplex A A'' f g hfg k).zero)
-      (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-            _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+      (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+            _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
           (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
             (A'.exteriorPower r'))
       (Stacks.SheafOfModules.TensorLocalProperties.preservesZeroMorphisms_tensorSheafRight
         (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r'))) := by
-  letI : (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-        _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+  letI : (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+        _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
       (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
         (A'.exteriorPower r')).PreservesZeroMorphisms :=
     Stacks.SheafOfModules.TensorLocalProperties.preservesZeroMorphisms_tensorSheafRight
       (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r')
   letI : ∀ {P Q : _root_.SheafOfModules.{u}
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (h h' : P ⟶ Q),
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (h h' : P ⟶ Q),
       Limits.PreservesColimit (Limits.parallelPair h h')
-        (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-              _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+        (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+              _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
             (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
               (A'.exteriorPower r')) := fun h h' =>
     Stacks.SheafOfModules.TensorLocalProperties.preservesColimit_parallelPair_tensorSheafRight
       (Opens.grothendieckTopology ↥X) Osharp (A'.exteriorPower r') h h'
   have hepi : Epi (relComplex A A'' f g hfg k).g :=
-    (_root_.SheafOfModules.ExtPresentation.exteriorPresentation_exact A.exteriorGenerator
+    (ExtPresentation.exteriorPresentation_exact A.exteriorGenerator
       A''.exteriorGenerator A.exterior_isExteriorAlgebra A''.exterior_isExteriorAlgebra g f hfg
       hS k).2
   have hbal := balanced_sheafOfModules (X := X) (Osharp := Osharp)
   exact Limits.CokernelCofork.mapIsColimit _
-    (_root_.SheafOfModules.ExtPresentation.exteriorPresentation_exact A.exteriorGenerator
+    (ExtPresentation.exteriorPresentation_exact A.exteriorGenerator
       A''.exteriorGenerator A.exterior_isExteriorAlgebra A''.exterior_isExteriorAlgebra g f hfg
       hS k).1.gIsCokernel
-        (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-              _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+        (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+              _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
             (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
               (A'.exteriorPower r'))
 
@@ -657,11 +657,11 @@ It is the descent of the wedge map `⋀ʳ' E' ⊗ ⋀ᵏ⁺¹ E ⟶ ⋀ʳ'⁺ᵏ
 `E' ⊗ ⋀ᵏ E ⟶ ⋀ᵏ⁺¹ E ⟶ ⋀ᵏ⁺¹ E'' ⟶ 0` of [Stacks, Tag 01CJ] tensored with `⋀ʳ' E'`, which is
 still a presentation because the tensor product of sheaves of modules is right exact. -/
 noncomputable def detComparison
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E')
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E)
-    (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A'' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E'')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Epi g] (r' k : ℕ)
@@ -678,11 +678,11 @@ noncomputable def detComparison
 with the degree-`k+1` exterior power of `g`, it is the wedge map. That morphism is an
 epimorphism, so this equation determines `detComparison`. -/
 theorem tensorLeftMap_comp_detComparison
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E')
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E)
-    (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A'' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E'')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Epi g] (r' k : ℕ)
@@ -696,8 +696,8 @@ theorem tensorLeftMap_comp_detComparison
 /-- The wedge `t₀ ∧ ⋯ ∧ t_{n-1}` of `n` local sections of a sheaf of modules, as a local
 section of the degree-`n` exterior power. -/
 noncomputable abbrev wedgeSec
-    {M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (B : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M)
     (V : (Opens ↥X)ᵒᵖ) (n : ℕ) (t : Fin n → M.val.obj V) : (B.exteriorPower n).val.obj V :=
   wedgeProd B.exterior V n fun i => B.exteriorGenerator.val.app V (t i)
@@ -705,10 +705,10 @@ noncomputable abbrev wedgeSec
 /-- A homomorphism of exterior algebras carries a wedge of local sections to the wedge of their
 images. -/
 theorem extHom_wedgeSec
-    {M N : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    {M N : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (B : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M)
-    (D : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (D : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) N)
     (h : M ⟶ N) (V : (Opens ↥X)ᵒᵖ) (n : ℕ) (t : Fin n → M.val.obj V) :
     ((extHom B D h).app (n : ℤ)).val.app V (wedgeSec B V n t) =
@@ -723,11 +723,11 @@ theorem fin_append_comp {α β : Type*} (h : α → β) {m n : ℕ} (z : Fin m �
 
 section Equations
 
-variable (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
   (hS : (ShortComplex.mk f g hfg).Exact) (r' k : ℕ)
@@ -753,7 +753,7 @@ theorem detComparison_unit [Epi g]
         (A.exteriorPower (k + 1))).app V (ω ⊗ₜ η)))
     (tensorLeftMap_comp_detComparison A' A A'' f g hfg hS r' k)
   refine Eq.trans ?_ (h.trans (wedgeHom_unit A' A f r' (k + 1) V ω η))
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ V _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ V _).symm
   exact congrArg ((detComparison A' A A'' f g hfg hS r' k).val.app V)
     (tensorLeftMap_unit ((extHom A A'' g).app ((k + 1 : ℕ) : ℤ)) V ω η).symm
 

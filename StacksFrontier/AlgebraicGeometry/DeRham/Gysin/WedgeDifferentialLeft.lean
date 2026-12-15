@@ -57,14 +57,16 @@ along an equality of natural numbers.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Reindexing -/
@@ -148,3 +150,4 @@ theorem d_formProduct_exactOne_left (p : ℕ) (U : (Opens X.carrier)ᵒᵖ) (c :
   exact reindexForm_neg_one_pow_one_reindexForm B h (congrArg (· + 1) (Nat.add_comm 1 p)) U _
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

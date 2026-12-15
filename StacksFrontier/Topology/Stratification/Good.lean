@@ -54,6 +54,7 @@ frontier condition: a stratum meeting the closure of another stratum is containe
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 /-- A *good stratification* of a topological space `X`, indexed by `I`, is a
@@ -95,7 +96,7 @@ theorem IsGoodStratification.isPartition_range {X : Type*} [TopologicalSpace X]
     Setoid.IsPartition (Set.range S) := by
   refine ⟨?_, fun x => ?_⟩
   · rintro ⟨i, hi⟩
-    exact not_nonempty_empty (hi ▸ hS.nonempty i)
+    exact _root_.Set.not_nonempty_empty (hi ▸ hS.nonempty i)
   · obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp (hS.iUnion_eq ▸ mem_univ x)
     refine ⟨S i₀, ⟨⟨i₀, rfl⟩, hi₀⟩, ?_⟩
     rintro b ⟨⟨i, rfl⟩, hxi⟩
@@ -103,3 +104,4 @@ theorem IsGoodStratification.isPartition_range {X : Type*} [TopologicalSpace X]
     by_contra hne
     exact (hS.disjoint hne).notMem_of_mem_left hxi hi₀
 
+end Stacks

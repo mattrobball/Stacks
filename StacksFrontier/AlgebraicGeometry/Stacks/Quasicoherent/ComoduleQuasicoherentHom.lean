@@ -32,15 +32,17 @@ quasi-coherent there.  Then `g_!ℋ` is quasi-coherent on `𝒳` (Stacks 07B0 (2
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 attribute [local instance] objModule
@@ -67,21 +69,21 @@ theorem isIso_restrictionBaseChange_comoduleSubsheaf
     {u : 𝒳.val.val.obj} (hu : IsAffineOver B S hS (𝒳.val.val.p.obj u))
     (H : Submodule (objRing B S hS 𝒳.val.val.p u) (F.obj.val.obj (op u)))
     ⦃z x : 𝒳.val.val.obj⦄ (φ : z ⟶ x)
-    (hφ : Flat (B.inclusion.map (𝒳.val.val.p.map φ).left))
-    (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
-    (hx : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x)) :
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map φ).left))
+    (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hx : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x)) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
       (R := (AlgebraicGeometry.Stack.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         (etaleTopology B) (etaleTopology_le_topology B)).obj)
       (comoduleSubsheaf F.obj H F.property).toSheafOfModules.val φ.op) := by
   obtain ⟨v, pr₁, pr₂, hv, hpr⟩ := exists_isUniversalPair_of_isQuasiSeparatedAbs h𝒳 hx hu
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)) := hφ
   have hR : ((AlgebraicGeometry.Stack.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (etaleTopology B) (etaleTopology_le_topology B)).obj.map φ.op).hom.Flat := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) := hz
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj z)) := hz
     change RingHom.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ)).appTop.hom
-    exact HasRingHomProperty.appTop (P := @Flat) _ hflat
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Flat) _ hflat
   exact Stacks.PresheafOfModules.isIso_restrictionBaseChange_submodule
     (R := (AlgebraicGeometry.Stack.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         (etaleTopology B) (etaleTopology_le_topology B)).obj) F.obj.val
@@ -116,7 +118,7 @@ theorem exists_quasicoherent_hom_range_eq_comoduleSubmodule
   let N := comoduleSubsheaf F.obj H F.property
   let G := N.toSheafOfModules
   let H' := (FlatFppf.modulePullback B S hS 𝒳).obj G
-  have hH' : H'.IsQuasicoherentOnSite :=
+  have hH' : (Stacks.SheafOfModules.IsQuasicoherentOnSite H') :=
     FlatFppf.isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine B S hS 𝒳 H'
       fun y y' f hy hy' => FlatFppf.isIso_restrictionBaseChange_modulePullback B S hS G
         (isIso_restrictionBaseChange_comoduleSubsheaf 𝒳 h𝒳 F hu H) f hy hy'
@@ -152,3 +154,4 @@ theorem exists_quasicoherent_hom_range_eq_comoduleSubmodule
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

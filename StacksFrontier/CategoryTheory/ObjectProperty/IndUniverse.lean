@@ -46,6 +46,7 @@ characterises `ind` without naming an index category, Lemma 07C3
 (`CommRingCat.ind_under_iff_exists_factorization`), is available only at the ambient universe.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -53,18 +54,19 @@ open CategoryTheory CategoryTheory.Limits
 universe t t' v
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- **Raising the index universe of `ind` is free.** A diagram indexed in `Type t` is
 essentially small in any larger universe. -/
 theorem ind_of_univLE {C : Type*} [Category* C] (P : ObjectProperty C) {X : C}
-    (h : ind.{t} P X) : ind.{max t t'} P X := by
+    (h : CategoryTheory.ObjectProperty.ind.{t} P X) : CategoryTheory.ObjectProperty.ind.{max t t'} P X := by
   obtain ⟨J, _, _, pres, hp⟩ := h
-  exact of_essentiallySmall_index (J := J) pres hp
+  exact CategoryTheory.ObjectProperty.of_essentiallySmall_index (J := J) pres hp
 
 /-- A presentation of a set of types as a filtered colimit of finite sets, indexed by a category
 in `Type v`, exhibits it as a union of `Type v`-many finite sets, hence as a `Small.{v}` set. -/
 theorem small_of_ind_finite_set {s : Set (Type v)}
-    (h : ind.{v} (fun u : Set (Type v) ↦ u.Finite) s) : Small.{v} ↥s := by
+    (h : CategoryTheory.ObjectProperty.ind.{v} (fun u : Set (Type v) ↦ u.Finite) s) : Small.{v} ↥s := by
   obtain ⟨J, _, _, pres, hp⟩ := h
   have hub : ∀ j, pres.diag.obj j ≤ s := fun j ↦ leOfHom (pres.ι.app j)
   have hle : s ≤ ⋃ j, pres.diag.obj j :=
@@ -83,7 +85,7 @@ theorem small_of_ind_finite_set {s : Set (Type v)}
 /-- The whole of `Type v` is the filtered colimit of its finite subsets, a presentation whose
 index category lives in `Type (v + 1)`. -/
 theorem ind_finite_set_univ :
-    ind.{v + 1} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) := by
+    CategoryTheory.ObjectProperty.ind.{v + 1} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) := by
   refine ⟨Finset (Type v), inferInstance, inferInstance,
     { diag :=
         { obj s := (↑s : Set (Type v))
@@ -99,8 +101,8 @@ theorem ind_finite_set_univ :
 predicates, and the index universe of a definition built from `ind` is a genuine parameter of
 that definition rather than a notational choice. -/
 theorem ind_not_universe_invariant :
-    ind.{v + 1} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) ∧
-      ¬ ind.{v} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) :=
+    CategoryTheory.ObjectProperty.ind.{v + 1} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) ∧
+      ¬ CategoryTheory.ObjectProperty.ind.{v} (fun u : Set (Type v) ↦ u.Finite) (Set.univ : Set (Type v)) :=
   ⟨ind_finite_set_univ, fun h ↦ by
     have := small_of_ind_finite_set h
     exact not_small_type.{v, v} (small_of_surjective (Equiv.Set.univ (Type v)).surjective)⟩
@@ -108,3 +110,4 @@ theorem ind_not_universe_invariant :
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

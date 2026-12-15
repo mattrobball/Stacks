@@ -18,15 +18,17 @@ whose fibre at `base` every element of `U` acts trivially, and whose fibre has a
 * `AlgebraicGeometry.exists_connected_cover_of_isOpen_normal`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X}
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {base : GeometricPoint X}
 
 /-- The action of an element of the étale fundamental group on a fibre is the action of the
 corresponding automorphism of the `FintypeCat`-valued fibre functor. -/
@@ -125,7 +127,7 @@ theorem exists_connected_cover_of_isOpen_normal (U : Subgroup (EtaleFundamentalG
     simpa using h2
   have hgal : PreGaloisCategory.IsGalois Z := by
     have := hconn
-    refine PreGaloisCategory.isGalois_of_stabilizer_conj_mem F Z z (fun y => ?_) ?_
+    refine CategoryTheory.PreGaloisCategory.isGalois_of_stabilizer_conj_mem F Z z (fun y => ?_) ?_
     · obtain ⟨σ, hσ⟩ := htrans (F.map i y)
       exact ⟨σ, hinj (by rw [hequiv, hz, hσ])⟩
     · intro g h hg
@@ -162,3 +164,4 @@ theorem exists_connected_cover_of_isOpen_normal (U : Subgroup (EtaleFundamentalG
 end AlgebraicGeometry
 
 end
+end Stacks

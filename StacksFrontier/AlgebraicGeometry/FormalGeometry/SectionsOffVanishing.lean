@@ -86,7 +86,7 @@ theorem complementZeroLocus_le_of_le (hJ : J ≤ a) :
 by definition the preimage of `V` along `ι`, and `V` is contained in `U`. -/
 theorem ι_image_opensOffVanishing (hJ : J ≤ a) :
     (complementZeroLocus A a).ι ''ᵁ opensOffVanishing A J a = complementZeroLocus A J :=
-  Scheme.Opens.image_preimage_ι (complementZeroLocus A a)
+  AlgebraicGeometry.Scheme.Opens.image_preimage_ι (complementZeroLocus A a)
     (complementZeroLocus_le_of_le J a hJ)
 
 /-- One of the two inclusions coming from `ι ''ᵁ (U ∖ V(J)) = V`. -/

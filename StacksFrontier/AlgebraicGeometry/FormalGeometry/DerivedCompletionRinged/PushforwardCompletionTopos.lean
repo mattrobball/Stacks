@@ -71,13 +71,15 @@ Tag 099J is proved for a morphism of ringed topoi.
 * [Stacks Project, Tag 099K](https://stacks.math.columbia.edu/tag/099K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology
+open _root_.CategoryTheory Stacks.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -130,8 +132,8 @@ objects are reflective and given that `Rf_*` preserves derived completeness: the
 `Lf^* ⊣ Rf_*` ([Stacks, Tag 07A6]) along the reflection onto `D_comp(𝒪', ℐ')`. -/
 def derivedCompletePullbackAdjunctionOfPreserves :
     derivedCompletePullback f I I' ⊣ derivedCompletePushforwardOfPreserves f I I' hRf :=
-  (DerivedPushforward.derivedPullbackPushforwardAdjunctionOfToposHom
-    f).restrictReflective _ _ hRf
+  (CategoryTheory.Adjunction.restrictReflective (DerivedPushforward.derivedPullbackPushforwardAdjunctionOfToposHom
+    f) _ _ hRf)
 
 end Pushforward
 
@@ -144,15 +146,15 @@ of the inclusion `ℐ ↪ 𝒪` followed by `f^♯` factors through `ℐ' ↪ �
 `AlgebraicGeometry.RingedToposHom.derivedPushforward_isDerivedComplete`. -/
 abbrev IdealCompatible : Prop :=
   ∃ φ : f.toToposHom.inverseImage.obj
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).obj I.toSheafOfModules) ⟶
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).obj I'.toSheafOfModules,
       f.toToposHom.inverseImage.map
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map I.ι) ≫
         X.forgetRing.map f.fSharpInverseImage =
-          φ ≫ (Sheaf.moduleSheafFunctor
+          φ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).map I'.ι
 
 /-- **[Stacks, Tag 099K], first statement.** Let `f : (Sh(𝒟), 𝒪') ⟶ (Sh(𝒞), 𝒪)` be a morphism
@@ -211,3 +213,4 @@ end FiniteType
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

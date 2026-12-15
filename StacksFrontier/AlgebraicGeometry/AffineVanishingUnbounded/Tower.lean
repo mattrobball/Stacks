@@ -130,19 +130,21 @@ sections carries them to the algebraic `πTruncGE` itself by naturality of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.DerivedCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### Derived global sections of a bounded below complex with acyclic terms -/
 
@@ -154,7 +156,7 @@ Leray's acyclicity lemma identifies `RΓ(X, Q(K))` with `Q(Γ(X, K))`, and `Γ(X
 strictly `≥ m`, global sections being applied degreewise. -/
 theorem isZero_homologyFunctor_derivedGlobalSectionsOver_of_isStrictlyGE
     (K : CochainComplex X.Modules ℤ) (m : ℤ) (hK : K.IsStrictlyGE m)
-    (hac : ∀ i : ℤ, (globalSectionsOver f).rightAcyclic (K.X i)) (r : ℤ) (hr : r < m) :
+    (hac : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic (globalSectionsOver f) (K.X i))) (r : ℤ) (hr : r < m) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) r).obj
       ((derivedGlobalSectionsOver f).obj (DerivedCategory.Q.obj K))) := by
   have := hK
@@ -225,7 +227,7 @@ its cone (Stacks 090Y). -/
 theorem isIso_globalSectionsComplexComparison_of_isDerivedLimit
     (K : CochainComplex X.Modules ℤ) (𝓘 : ℕᵒᵖ ⥤ CochainComplex X.Modules ℤ)
     (hGE : ∀ n : ℕ, CochainComplex.IsStrictlyGE (𝓘.obj ⟨n⟩) (-(n : ℤ)))
-    (hac : ∀ (n : ℕ) (i : ℤ), (globalSectionsOver f).rightAcyclic ((𝓘.obj ⟨n⟩).X i))
+    (hac : ∀ (n : ℕ) (i : ℤ), (CategoryTheory.Functor.rightAcyclic (globalSectionsOver f) ((𝓘.obj ⟨n⟩).X i)))
     (φ : ∀ n : ℕ, K ⟶ 𝓘.obj ⟨n⟩)
     (hφ : ∀ (n : ℕ) (r : ℤ), -(n : ℤ) ≤ r →
       QuasiIsoAt (((globalSectionsOver f).mapHomologicalComplex (ComplexShape.up ℤ)).map (φ n)) r)
@@ -294,25 +296,25 @@ Both complexes are bounded below with terms that are right acyclic for global se
 the source are quasi-coherent, being sheafifications — so this is Leray's acyclicity lemma in the
 form of Stacks 05T8. -/
 theorem quasiIso_globalSectionsOver_map_of_tilde_truncGE
-    (M : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ) (N : CochainComplex (Spec R).Modules ℤ)
-    (hN : N.IsStrictlyGE m) (hacN : ∀ i : ℤ, (globalSectionsOver (𝟙 (Spec R))).rightAcyclic
-      (N.X i))
-    (g : ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (M.truncGE m) ⟶ N)
+    (M : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ) (N : CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
+    (hN : N.IsStrictlyGE m) (hacN : ∀ i : ℤ, (CategoryTheory.Functor.rightAcyclic (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
+      (N.X i)))
+    (g : ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (M.truncGE m) ⟶ N)
     (hg : QuasiIso g) :
-    QuasiIso (((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+    QuasiIso (((globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapHomologicalComplex
       (ComplexShape.up ℤ)).map g) := by
   have := hg
   have hsource : CochainComplex.IsStrictlyGE
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (M.truncGE m)) m :=
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (M.truncGE m)) m :=
     inferInstance
-  exact Functor.RightAcyclicCriterion.map_quasiIso (globalSectionsOver (𝟙 (Spec R)))
-    ((globalSectionsOver (𝟙 (Spec R))).rightAcyclic)
-    (exists_mono_rightAcyclic_globalSectionsOver (𝟙 (Spec R)))
+  exact CategoryTheory.Functor.RightAcyclicCriterion.map_quasiIso (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
+    ((CategoryTheory.Functor.rightAcyclic (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))))
+    (exists_mono_rightAcyclic_globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)))
     (fun S hS h₁ h₂ =>
-      rightAcyclic_X₃_and_shortExact_map_globalSectionsOver (𝟙 (Spec R)) S hS h₁ h₂)
+      rightAcyclic_X₃_and_shortExact_map_globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R)) S hS h₁ h₂)
     g ⟨m, hsource⟩ ⟨m, hN⟩
-    (fun i => rightAcyclic_globalSectionsOver_of_isQuasicoherent (𝟙 (Spec R))
-      ((tilde.functor R).obj ((M.truncGE m).X i)))
+    (fun i => rightAcyclic_globalSectionsOver_of_isQuasicoherent (𝟙 (AlgebraicGeometry.Spec R))
+      ((AlgebraicGeometry.tilde.functor R).obj ((M.truncGE m).X i)))
     hacN
 
 /-- **Termwise global sections of the sheafified canonical map to a truncation.** For a cochain
@@ -321,9 +323,9 @@ every degree `r ≥ m`: it *is* the canonical map `π` itself, up to the isomorp
 `𝟭 ≅ (-)^\sim ⋙ Γ(Spec R, -)` of `AlgebraicGeometry.tildeGlobalSectionsComplexUnit`. -/
 theorem quasiIsoAt_globalSectionsOver_map_tilde_map_πTruncGE
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (m r : ℤ) (hr : m ≤ r) :
-    QuasiIsoAt (((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+    QuasiIsoAt (((globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (M.πTruncGE m))) r := by
   have hnat := (tildeGlobalSectionsComplexUnit R).naturality (M.πTruncGE m)
   dsimp only [Functor.id_map, Functor.comp_map] at hnat
@@ -333,8 +335,8 @@ theorem quasiIsoAt_globalSectionsOver_map_tilde_map_πTruncGE
     NatIso.isIso_app_of_isIso _ _
   have := M.quasiIsoAt_πTruncGE m r hr
   have : QuasiIsoAt ((tildeGlobalSectionsComplexUnit R).app M ≫
-      ((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      ((globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (M.πTruncGE m))) r := by
     rw [← hnat]
     infer_instance
@@ -364,33 +366,33 @@ because each `𝓘ₙ` is bounded below with acyclic terms, and a derived limit 
 the source of its cone (Stacks 090Y). -/
 theorem isIso_globalSectionsComplexComparison_tilde_of_isDerivedLimit
     (M : CochainComplex (ModuleCat.{u} R) ℤ)
-    (𝓘 : ℕᵒᵖ ⥤ CochainComplex (Spec R).Modules ℤ)
+    (𝓘 : ℕᵒᵖ ⥤ CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ)
     (hGE : ∀ n : ℕ, (𝓘.obj ⟨n⟩).IsStrictlyGE (-(n : ℤ)))
     (hac : ∀ (n : ℕ) (i : ℤ),
-      (globalSectionsOver (𝟙 (Spec R))).rightAcyclic ((𝓘.obj ⟨n⟩).X i))
-    (g : ∀ n : ℕ, ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (CategoryTheory.Functor.rightAcyclic (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))) ((𝓘.obj ⟨n⟩).X i)))
+    (g : ∀ n : ℕ, ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (M.truncGE (-(n : ℤ))) ⟶ 𝓘.obj ⟨n⟩)
     (hg : ∀ n : ℕ, QuasiIso (g n))
     [HasProduct fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩]
     (p : DerivedCategory.Q.obj
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ⟶
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ⟶
       ∏ᶜ fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩)
     (δ : (∏ᶜ fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩) ⟶
       (DerivedCategory.Q.obj
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))⟦(1 : ℤ)⟧)
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))⟦(1 : ℤ)⟧)
     (hT : Triangle.mk p (Pi.lift fun n : ℕ =>
         Pi.π (fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩) n -
           Pi.π (fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩) (n + 1) ≫
             (𝓘 ⋙ DerivedCategory.Q).map (homOfLE (Nat.le_succ n)).op) δ ∈
-      distTriang (DerivedCategory (Spec R).Modules))
+      distTriang (DerivedCategory (AlgebraicGeometry.Spec R).Modules))
     (hc : ∀ n : ℕ, p ≫ Pi.π (fun n : ℕ => (𝓘 ⋙ DerivedCategory.Q).obj ⟨n⟩) n =
       DerivedCategory.Q.map
-        (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (M.πTruncGE (-(n : ℤ))) ≫ g n)) :
-    IsIso (globalSectionsComplexComparison (𝟙 (Spec R))
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
-  refine isIso_globalSectionsComplexComparison_of_isDerivedLimit (𝟙 (Spec R)) _ 𝓘 hGE hac
-    (fun n => ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+    IsIso (globalSectionsComplexComparison (𝟙 (AlgebraicGeometry.Spec R))
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
+  refine isIso_globalSectionsComplexComparison_of_isDerivedLimit (𝟙 (AlgebraicGeometry.Spec R)) _ 𝓘 hGE hac
+    (fun n => ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
       (M.πTruncGE (-(n : ℤ))) ≫ g n) (fun n r hr => ?_) p δ hT hc
   have := quasiIsoAt_globalSectionsOver_map_tilde_map_πTruncGE R M (-(n : ℤ)) r hr
   have := quasiIso_globalSectionsOver_map_of_tilde_truncGE R M (-(n : ℤ)) (𝓘.obj ⟨n⟩)
@@ -401,3 +403,4 @@ theorem isIso_globalSectionsComplexComparison_tilde_of_isDerivedLimit
 end AlgebraicGeometry
 
 end
+end Stacks

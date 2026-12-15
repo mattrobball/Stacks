@@ -67,7 +67,7 @@ include hU hV in
 an arbitrary Kähler form. -/
 theorem deRhamComplex_d_formsSectionsIso_inv (p : ℕ)
     (x : ⋀[Γ(X, U)]^p ↥(CommRingCat.KaehlerDifferential (f.appLE V U e))) :
-    ((f.deRhamComplex.d p (p + 1)).val.app (op U)) ((formsSectionsIso f hU hV e p).inv x) =
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)).val.app (op U)) ((formsSectionsIso f hU hV e p).inv x) =
       (formsSectionsIso f hU hV e (p + 1)).inv
         (((AffineDifferentialsIso.ringDeRhamComplex (f.appLE V U e)).d p (p + 1)).hom x) :=
   congrArg (fun φ => φ.hom x) (sectionsAbTermMap_comm f hU hV e p)
@@ -77,7 +77,7 @@ include hU hV in
 through its forward map. -/
 theorem formsSectionsIso_hom_deRhamComplex_d (p : ℕ)
     (y : Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), U)) :
-    (formsSectionsIso f hU hV e (p + 1)).hom (((f.deRhamComplex.d p (p + 1)).val.app (op U)) y) =
+    (formsSectionsIso f hU hV e (p + 1)).hom ((((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)).val.app (op U)) y) =
       ((AffineDifferentialsIso.ringDeRhamComplex (f.appLE V U e)).d p (p + 1)).hom
         ((formsSectionsIso f hU hV e p).hom y) := by
   have h := deRhamComplex_d_formsSectionsIso_inv f hU hV e p ((formsSectionsIso f hU hV e p).hom y)
@@ -90,7 +90,7 @@ theorem ringDeRhamComplex_d_apply (p : ℕ)
     (x : ⋀[Γ(X, U)]^p ↥(CommRingCat.KaehlerDifferential (f.appLE V U e))) :
     letI := (f.appLE V U e).hom.toAlgebra
     ((AffineDifferentialsIso.ringDeRhamComplex (f.appLE V U e)).d p (p + 1)).hom x =
-      deRhamDifferential (A := Γ(S, V)) (B := Γ(X, U)) p x := by
+      KaehlerDifferential.deRhamDifferential (A := Γ(S, V)) (B := Γ(X, U)) p x := by
   let := (f.appLE V U e).hom.toAlgebra
   change ((KaehlerDifferential.deRhamComplex Γ(S, V) Γ(X, U)).d p (p + 1)).hom x = _
   rw [KaehlerDifferential.deRhamComplex_d]
@@ -149,7 +149,7 @@ include hU hV in
 `d b`.** -/
 theorem formsSectionsIso_hom_exactOne (b : Γ(X, U)) :
     (formsSectionsIso f hU hV e 1).hom
-        (_root_.AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f) (op U) b) =
+        (SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f) (op U) b) =
       exteriorPower.ιMulti Γ(X, U) 1 fun _ => CommRingCat.KaehlerDifferential.d b := by
   have h := formsSectionsIso_inv_ιMulti_d f hU hV e 1 fun _ => b
   rw [← Iso.inv_hom_id_apply (formsSectionsIso f hU hV e 1)
@@ -175,8 +175,8 @@ variable (D : Situation.{u})
 the degree-`p` component of the canonical map of Tag 07HX for the square of `π` over `S`, with its
 value seated at `π⁻¹U`. -/
 def Situation.pullbackForms (p : ℕ) (U : D.X.Opens)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
-    Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ U) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections
     D.laurentSpectrumToBase D.f (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S)
@@ -184,13 +184,13 @@ def Situation.pullbackForms (p : ℕ) (U : D.X.Opens)
 
 /-- The pullback of relative forms along `π` is additive. -/
 theorem Situation.pullbackForms_add (p : ℕ) (U : D.X.Opens)
-    (ω χ : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (ω χ : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.pullbackForms p U (ω + χ) = D.pullbackForms p U ω + D.pullbackForms p U χ :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections_add _ _ _ _ _ p ω χ
 
 /-- The pullback of relative forms along `π` is semilinear over `π^♯ : Γ(X, U) → Γ(L^⋆, π⁻¹U)`. -/
 theorem Situation.pullbackForms_smul (p : ℕ) (U : D.X.Opens) (b : Γ(D.X, U))
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.pullbackForms p U (b • ω) = (D.laurentSpectrumToBase.app U).hom b • D.pullbackForms p U ω :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.deRhamFormsPushforwardSections_smul _ _ _ _ _ p b ω
 
@@ -204,7 +204,7 @@ theorem Situation.pullbackForms_zero (p : ℕ) (U : D.X.Opens) : D.pullbackForms
 of the relative forms of `π ≫ f`: the same group in two spellings. -/
 def Situation.secG (p : ℕ) (U : D.X.Opens) :
     Γ(D.gradedAmbient p, U) ≃+
-      Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
         D.laurentSpectrumToBase ⁻¹ᵁ U) :=
   AddEquiv.refl _
 
@@ -213,7 +213,7 @@ def Situation.secG (p : ℕ) (U : D.X.Opens) :
 theorem Situation.secG_gradedWedge (p : ℕ) (U : D.X.Opens) (η : Γ(D.gradedAmbient p, U))
     (ξ : Γ(D.gradedAmbient 1, U)) :
     D.secG (p + 1) U (D.gradedWedge p U η ξ) =
-      ((Scheme.Modules.exteriorAlgebra (Scheme.Hom.relativeDifferentials
+      ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (D.laurentSpectrumToBase ≫ D.f))).mul (p : ℤ) 1).app
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) (D.secG p U η) (D.secG 1 U ξ) :=
   rfl
@@ -222,15 +222,15 @@ theorem Situation.secG_gradedWedge (p : ℕ) (U : D.X.Opens) (η : Γ(D.gradedAm
 theorem Situation.secG_gradedD (U : D.X.Opens)
     (b : D.laurentSpectrum.sheaf.obj.obj (op (D.laurentSpectrumToBase ⁻¹ᵁ U))) :
     D.secG 1 U (D.gradedD U b) =
-      _root_.AlgebraicGeometry.SheafOfModules.exactOne
-        (Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f))
+      AlgebraicGeometry.SheafOfModules.exactOne
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f))
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) b :=
   rfl
 
 /-- Read over `π⁻¹U`, the constant form `1` is the unit of the exterior algebra of `π ≫ f`. -/
 theorem Situation.secG_gradedOne (U : D.X.Opens) :
     D.secG 0 U (D.gradedOne U) =
-      (Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f)).exterior.one.eval
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f)).exterior.one.eval
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) :=
   rfl
 
@@ -263,26 +263,26 @@ theorem Situation.smul_eq_gradedSmul (p : ℕ) (U : D.X.Opens) (r : Γ(D.X, U))
 differential of `π ≫ f`. -/
 theorem Situation.secG_gradedDiff (p : ℕ) (U : D.X.Opens) (ω : Γ(D.gradedAmbient p, U)) :
     D.secG (p + 1) U (D.gradedDiff p U ω) =
-      (((D.laurentSpectrumToBase ≫ D.f).deRhamComplex.d p (p + 1)).val.app
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex (D.laurentSpectrumToBase ≫ D.f)).d p (p + 1)).val.app
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U))) (D.secG p U ω) :=
   rfl
 
 /-- **The relative de Rham differential of `X` over `S`**, on sections over an open `U` of `X`. -/
 def Situation.dX (p : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), U) :=
-  ((D.f.deRhamComplex.d p (p + 1)).val.app (op U)) α
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), U) :=
+  (((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).d p (p + 1)).val.app (op U)) α
 
 /-- `Stacks.LineBundle.Situation.dX` is the de Rham differential of `f` on sections over `U`. -/
 theorem Situation.dX_eq (p : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
-    D.dX p U α = ((D.f.deRhamComplex.d p (p + 1)).val.app (op U)) α :=
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    D.dX p U α = (((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).d p (p + 1)).val.app (op U)) α :=
   rfl
 
 /-- The pullback of forms along `π`, with its value read as a section over `U` of the
 pushed-forward forms. -/
 def Situation.pullbackG (p : ℕ) (U : D.X.Opens)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) : Γ(D.gradedAmbient p, U) :=
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) : Γ(D.gradedAmbient p, U) :=
   (D.secG p U).symm (D.pullbackForms p U α)
 
 /-- **A base chart**: an affine open `U` of `X` lying over an affine open `V` of `S`, together
@@ -349,7 +349,7 @@ theorem d_eq_D (b : c.A) :
 
 /-- **The relative forms of `L^⋆` over `π⁻¹U`, as Kähler forms** `⋀^p Ω[Γ(L^⋆, π⁻¹U)⁄Γ(S, V)]`. -/
 abbrev formsL (p : ℕ) :
-    ModuleCat.of c.B Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f)
+    ModuleCat.of c.B Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f)
         (p : ℤ), D.laurentSpectrumToBase ⁻¹ᵁ c.U.val) ≅ ModuleCat.of c.B (⋀[c.B]^p c.ΩB) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso (D.laurentSpectrumToBase ≫ D.f)
     c.isAffineOpen_preimage c.V.property c.preimage_le p
@@ -385,11 +385,11 @@ theorem formsL_pullbackForms_ιMulti (p : ℕ) (a : Fin p → c.A) :
 
 /-- The pullback of Kähler forms on a generator. -/
 theorem mapExteriorPower_gen (p : ℕ) (a : Fin (p + 1) → c.A) :
-    mapExteriorPower c.R c.A c.B p (a 0 • exteriorPower.ιMulti c.A p fun i =>
+    KaehlerDifferential.mapExteriorPower c.R c.A c.B p (a 0 • exteriorPower.ιMulti c.A p fun i =>
         KaehlerDifferential.D c.R c.A (a i.succ)) =
       (D.laurentSpectrumToBase.app c.U.val).hom (a 0) • exteriorPower.ιMulti c.B p fun i =>
         KaehlerDifferential.D c.R c.B ((D.laurentSpectrumToBase.app c.U.val).hom (a i.succ)) := by
-  rw [LinearMap.map_smul, mapExteriorPower_ιMulti, ← algebraMap_smul c.B (a 0)]
+  rw [LinearMap.map_smul, KaehlerDifferential.mapExteriorPower_ιMulti, ← algebraMap_smul c.B (a 0)]
   refine congrArg (fun z => algebraMap c.A c.B (a 0) • z) ?_
   refine congrArg (exteriorPower.ιMulti c.B p) (funext fun i => ?_)
   exact map_D c.R c.R c.A c.B (a i.succ)
@@ -429,18 +429,18 @@ theorem formsL_pullbackForms_eq_of_gen (p : ℕ) (G : ⋀[c.A]^p c.ΩA → ⋀[c
 of Kähler forms along `Γ(X, U) → Γ(L^⋆, π⁻¹U)`.** -/
 theorem formsL_pullbackForms (p : ℕ) (x : ⋀[c.A]^p c.ΩA) :
     (c.formsL p).hom (D.pullbackForms p c.U.val ((c.formsX p).inv x)) =
-      mapExteriorPower c.R c.A c.B p x :=
+      KaehlerDifferential.mapExteriorPower c.R c.A c.B p x :=
   c.formsL_pullbackForms_eq_of_gen p _ (fun _ _ => map_add _ _ _)
     (fun a => c.mapExteriorPower_gen p a) x
 /-- **Over a base chart the identification of the forms of `L^⋆` carries the product by a
 one-form to the wedge product.** -/
 theorem formsL_mul_one (p : ℕ)
-    (x : Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
+    (x : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ c.U.val))
-    (y : Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) ((1 : ℕ) : ℤ),
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) ((1 : ℕ) : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) :
     (c.formsL (p + 1)).hom
-        (((Scheme.Modules.exteriorAlgebra (Scheme.Hom.relativeDifferentials
+        (((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           (D.laurentSpectrumToBase ≫ D.f))).mul (p : ℤ) 1).app
           (op (D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) x y) =
       exteriorPower.wedgeMul p 1 ((c.formsL p).hom x) ((c.formsL 1).hom y) :=
@@ -450,8 +450,8 @@ theorem formsL_mul_one (p : ℕ)
 /-- **Over a base chart the identification of the forms of `L^⋆` carries the exact one-form of a
 function to its Kähler differential.** -/
 theorem formsL_exactOne (b : c.B) :
-    (c.formsL 1).hom (_root_.AlgebraicGeometry.SheafOfModules.exactOne
-        (Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f))
+    (c.formsL 1).hom (AlgebraicGeometry.SheafOfModules.exactOne
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f))
         (op (D.laurentSpectrumToBase ⁻¹ᵁ c.U.val)) b) =
       exteriorPower.ιMulti c.B 1 fun _ => CommRingCat.KaehlerDifferential.d b :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_exactOne
@@ -460,7 +460,7 @@ theorem formsL_exactOne (b : c.B) :
 /-- **Over a base chart the identification of the forms of `L^⋆` carries the constant form `1` to
 the empty wedge.** -/
 theorem formsL_one :
-    (c.formsL 0).hom ((Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f)).exterior.one.eval
+    (c.formsL 0).hom ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (D.laurentSpectrumToBase ≫ D.f)).exterior.one.eval
         (op (D.laurentSpectrumToBase ⁻¹ᵁ c.U.val))) =
       exteriorPower.ιMulti c.B 0 Fin.elim0 :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_one
@@ -596,7 +596,7 @@ theorem formsLF_smul (p : ℕ) (r : c.A) (ω : Γ(D.gradedAmbient p, c.U.val)) :
 of Stacks 0FU9.** -/
 theorem formsLF_mem_of_isHomogeneous {p : ℕ} {n : ℤ} {ω : Γ(D.gradedAmbient p, c.U.val)}
     (h : D.IsHomogeneousLaurentForm c.U p n ω) :
-    c.formsLF p ω ∈ gradedDifferentialFormComponent c.grading p n := by
+    c.formsLF p ω ∈ KaehlerDifferential.gradedDifferentialFormComponent c.grading p n := by
   induction p generalizing n with
   | zero =>
       obtain ⟨x, hx⟩ := h
@@ -607,7 +607,7 @@ theorem formsLF_mem_of_isHomogeneous {p : ℕ} {n : ℤ} {ω : Γ(D.gradedAmbien
             ((fun _ : Fin 1 => D.secR _ (D.laurentFunction n c.U x)) i.succ)) :=
         congrArg _ (funext fun i => i.elim0)
       rw [h2]
-      exact smul_ιMulti_D_mem_gradedDifferentialFormComponent c.grading (fun _ => n)
+      exact KaehlerDifferential.smul_ιMulti_D_mem_gradedDifferentialFormComponent c.grading (fun _ => n)
         (fun _ => D.secR _ (D.laurentFunction n c.U x))
         (fun _ => c.laurentFunction_mem_grading n x) (by simp)
   | succ p ih =>
@@ -616,7 +616,7 @@ theorem formsLF_mem_of_isHomogeneous {p : ℕ} {n : ℤ} {ω : Γ(D.gradedAmbien
           (D.gradedD c.U.val (D.laurentFunction j c.U x)) := hω
       have hη' : D.IsHomogeneousLaurentForm c.U p i (D.secF p c.U.val η) := hη
       rw [hω', c.formsLF_gradedWedge, c.formsLF_gradedD, ← hij]
-      exact wedgeMul_ιMulti_D_mem_gradedDifferentialFormComponent (ih hη')
+      exact KaehlerDifferential.wedgeMul_ιMulti_D_mem_gradedDifferentialFormComponent (ih hη')
         (c.laurentFunction_mem_grading j x)
 
 /-- **Every generator of the degree-`n` component is the image of a homogeneous form of degree
@@ -662,7 +662,7 @@ theorem exists_isHomogeneous_formsLF_eq (p : ℕ) (degree : Fin (p + 1) → ℤ)
 component.** -/
 theorem formsLF_mem_of_mem {p : ℕ} {n : ℤ} {ω : Γ(D.gradedAmbient p, c.U.val)}
     (hω : ω ∈ (D.gradedLaurentForms p n).obj (op c.U.val)) :
-    c.formsLF p ω ∈ gradedDifferentialFormComponent c.grading p n := by
+    c.formsLF p ω ∈ KaehlerDifferential.gradedDifferentialFormComponent c.grading p n := by
   rw [← D.homogeneousSheafSubmodule_eq] at hω
   have hω' : ω ∈ Submodule.span Γ(D.X, c.U.val) (D.homogeneousSet p n c.U) := by
     rw [← D.homogeneousSheafSubmodule_obj p n c.U]
@@ -686,7 +686,7 @@ theorem formsLF_mem_of_mem {p : ℕ} {n : ℤ} {ω : Γ(D.gradedAmbient p, c.U.v
 over `U`.** -/
 theorem formsLFInv_mem_of_mem {p : ℕ} {n : ℤ}
     {x : ⋀[c.B]^p Ω[c.B⁄c.R]}
-    (hx : x ∈ gradedDifferentialFormComponent c.grading p n) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent c.grading p n) :
     c.formsLFInv p x ∈ (D.gradedLaurentForms p n).obj (op c.U.val) := by
   induction hx using Submodule.span_induction with
   | mem y hy =>
@@ -719,18 +719,18 @@ theorem formsLFInv_mem_of_mem {p : ℕ} {n : ℤ}
 
 /-- The relative forms of `X` over `U` as Kähler forms, in the spelling of the algebra
 `Γ(S, V) → Γ(X, U)`. -/
-def formsXF (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+def formsXF (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     ⋀[c.A]^p Ω[c.A⁄c.R] :=
   c.toΩA p ((c.formsX p).hom α)
 
 /-- The value of `Stacks.LineBundle.Situation.BaseChart.formsXF` on a form. -/
-theorem formsXF_apply (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+theorem formsXF_apply (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.formsXF p α = c.toΩA p ((c.formsX p).hom α) :=
   rfl
 
 /-- The inverse of `Stacks.LineBundle.Situation.BaseChart.formsXF`. -/
 def formsXFInv (p : ℕ) (x : ⋀[c.A]^p Ω[c.A⁄c.R]) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) :=
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) :=
   (c.formsX p).inv ((c.toΩA p).symm x)
 
 /-- `Stacks.LineBundle.Situation.BaseChart.formsXFInv` is a right inverse of `formsXF`. -/
@@ -742,7 +742,7 @@ theorem formsXF_formsXFInv (p : ℕ) (x : ⋀[c.A]^p Ω[c.A⁄c.R]) :
 /-- `Stacks.LineBundle.Situation.BaseChart.formsXFInv` is a left inverse of `formsXF`. -/
 @[simp]
 theorem formsXFInv_formsXF (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.formsXFInv p (c.formsXF p α) = α := by
   rw [formsXF, formsXFInv, LinearEquiv.symm_apply_apply, Iso.hom_inv_id_apply]
 
@@ -753,8 +753,8 @@ theorem formsXF_injective (p : ℕ) : Function.Injective (c.formsXF p) :=
 /-- **The pullback of forms along `π`, read through the identifications, is the pullback of
 Kähler forms along `Γ(X, U) → Γ(L^⋆, π⁻¹U)`.** -/
 theorem formsLF_pullbackG (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
-    c.formsLF p (D.pullbackG p c.U.val α) = mapExteriorPower c.R c.A c.B p (c.formsXF p α) := by
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    c.formsLF p (D.pullbackG p c.U.val α) = KaehlerDifferential.mapExteriorPower c.R c.A c.B p (c.formsXF p α) := by
   have h := c.formsL_pullbackForms p ((c.toΩA p).symm (c.formsXF p α))
   have e : (c.formsX p).inv ((c.toΩA p).symm (c.formsXF p α)) = α := c.formsXFInv_formsXF p α
   rw [e] at h
@@ -766,7 +766,7 @@ theorem formsLF_pullbackG (p : ℕ)
 /-- **The identification of the forms of `L^⋆` commutes with the de Rham differential.** -/
 theorem formsLF_gradedDiff (p : ℕ) (ω : Γ(D.gradedAmbient p, c.U.val)) :
     c.formsLF (p + 1) (D.gradedDiff p c.U.val ω) =
-      deRhamDifferential (A := c.R) p (c.formsLF p ω) := by
+      KaehlerDifferential.deRhamDifferential (A := c.R) p (c.formsLF p ω) := by
   rw [formsLF_apply, formsLF_apply, D.secG_gradedDiff]
   have h := Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_deRhamComplex_d
     (D.laurentSpectrumToBase ≫ D.f) c.isAffineOpen_preimage c.V.property c.preimage_le p
@@ -777,8 +777,8 @@ theorem formsLF_gradedDiff (p : ℕ) (ω : Γ(D.gradedAmbient p, c.U.val)) :
   exact (congrArg (c.toΩB (p + 1)) h).trans h2
 
 /-- **The identification of the forms of `X` commutes with the de Rham differential.** -/
-theorem formsXF_dX (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
-    c.formsXF (p + 1) (D.dX p c.U.val α) = deRhamDifferential (A := c.R) p (c.formsXF p α) := by
+theorem formsXF_dX (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    c.formsXF (p + 1) (D.dX p c.U.val α) = KaehlerDifferential.deRhamDifferential (A := c.R) p (c.formsXF p α) := by
   rw [formsXF_apply, formsXF_apply, D.dX_eq]
   have h := Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso_hom_deRhamComplex_d
     D.f c.U.property c.V.property c.le p α
@@ -826,18 +826,18 @@ theorem formsLF_laurentDlog
 
 /-- The pullback of forms along `π` over a base chart is additive. -/
 theorem pullbackG_add (p : ℕ)
-    (α β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     D.pullbackG p c.U.val (α + β) = D.pullbackG p c.U.val α + D.pullbackG p c.U.val β := by
   rw [Situation.pullbackG, Situation.pullbackG, Situation.pullbackG, D.pullbackForms_add, map_add]
 
 /-- `Stacks.LineBundle.Situation.BaseChart.formsXF` is additive. -/
-theorem formsXF_add (p : ℕ) (α β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+theorem formsXF_add (p : ℕ) (α β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.formsXF p (α + β) = c.formsXF p α + c.formsXF p β := by
   rw [formsXF_apply, formsXF_apply, formsXF_apply, map_add, map_add]
 
 /-- `Stacks.LineBundle.Situation.BaseChart.formsXF` is linear over `Γ(X, U)`. -/
 theorem formsXF_smul (p : ℕ) (a : c.A)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.formsXF p (a • α) = a • c.formsXF p α := by
   rw [formsXF_apply, formsXF_apply, map_smul, map_smul]
 
@@ -854,7 +854,7 @@ theorem ψE_apply (p : ℕ) (x : Γ(D.gradedAmbient p, c.U.val)) : c.ψE p x = c
 
 /-- The identification of the forms of `X` over `U`, as an additive equivalence. -/
 def χE (p : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) ≃+ ⋀[c.A]^p Ω[c.A⁄c.R] where
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) ≃+ ⋀[c.A]^p Ω[c.A⁄c.R] where
   toFun := c.formsXF p
   invFun := c.formsXFInv p
   left_inv := c.formsXFInv_formsXF p
@@ -862,16 +862,16 @@ def χE (p : ℕ) :
   map_add' := c.formsXF_add p
 
 /-- `Stacks.LineBundle.Situation.BaseChart.χE` is `formsXF`. -/
-theorem χE_apply (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+theorem χE_apply (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.χE p α = c.formsXF p α := rfl
 
 /-- The pullback of forms along `π` over a base chart, as an additive map. -/
 def pullE (p : ℕ) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) →+ Γ(D.gradedAmbient p, c.U.val) :=
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val) →+ Γ(D.gradedAmbient p, c.U.val) :=
   AddMonoidHom.mk' (D.pullbackG p c.U.val) (c.pullbackG_add p)
 
 /-- `Stacks.LineBundle.Situation.BaseChart.pullE` is `Stacks.LineBundle.Situation.pullbackG`. -/
-theorem pullE_apply (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+theorem pullE_apply (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
     c.pullE p α = D.pullbackG p c.U.val α := rfl
 
 /-- `Stacks.LineBundle.Situation.BaseChart.ψE` is semilinear over `Γ(X, U) → Γ(L^⋆, π⁻¹U)`. -/
@@ -881,15 +881,15 @@ theorem ψE_smul (p : ℕ) (a : c.A) (x : Γ(D.gradedAmbient p, c.U.val)) :
   rfl
 
 /-- `Stacks.LineBundle.Situation.BaseChart.χE` is linear over `Γ(X, U)`. -/
-theorem χE_smul (p : ℕ) (a : c.A) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ),
+theorem χE_smul (p : ℕ) (a : c.A) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ),
     c.U.val)) :
     c.χE p (a • α) = a • c.χE p α := by
   rw [χE_apply, χE_apply, c.formsXF_smul]
 
 /-- Through `ψE` and `χE`, the pullback of forms along `π` is the pullback of Kähler forms along
 `Γ(X, U) → Γ(L^⋆, π⁻¹U)`. -/
-theorem ψE_pullE (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
-    c.ψE p (c.pullE p α) = mapExteriorPower c.R c.A c.B p (c.χE p α) := by
+theorem ψE_pullE (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    c.ψE p (c.pullE p α) = KaehlerDifferential.mapExteriorPower c.R c.A c.B p (c.χE p α) := by
   rw [ψE_apply, pullE_apply, χE_apply, c.formsLF_pullbackG]
 
 /-- `Stacks.LineBundle.Situation.BaseChart.ψE` carries the product by a one-form to the wedge
@@ -902,19 +902,19 @@ theorem ψE_gradedWedge (p : ℕ) (x : Γ(D.gradedAmbient p, c.U.val)) (y : Γ(D
 
 /-- `Stacks.LineBundle.Situation.BaseChart.ψE` commutes with the de Rham differential. -/
 theorem ψE_gradedDiff (p : ℕ) (x : Γ(D.gradedAmbient p, c.U.val)) :
-    c.ψE (p + 1) (D.gradedDiff p c.U.val x) = deRhamDifferential (A := c.R) p (c.ψE p x) := by
+    c.ψE (p + 1) (D.gradedDiff p c.U.val x) = KaehlerDifferential.deRhamDifferential (A := c.R) p (c.ψE p x) := by
   rw [ψE_apply, ψE_apply, c.formsLF_gradedDiff]
 
 /-- `Stacks.LineBundle.Situation.BaseChart.χE` commutes with the de Rham differential. -/
-theorem χE_dX (p : ℕ) (α : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
-    c.χE (p + 1) (D.dX p c.U.val α) = deRhamDifferential (A := c.R) p (c.χE p α) := by
+theorem χE_dX (p : ℕ) (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)) :
+    c.χE (p + 1) (D.dX p c.U.val α) = KaehlerDifferential.deRhamDifferential (A := c.R) p (c.χE p α) := by
   rw [χE_apply, χE_apply, c.formsXF_dX]
 
 /-- A section over `U` of the pushed-forward forms lies in the weight-zero part
 `Ω^p_{L^⋆/S,0}` if and only if its image under `ψE` lies in the degree-zero component. -/
 theorem mem_iff_ψE (p : ℕ) (x : Γ(D.gradedAmbient p, c.U.val)) :
     x ∈ ((D.gradedLaurentForms p 0).obj (op c.U.val)).toAddSubgroup ↔
-      c.ψE p x ∈ gradedDifferentialFormComponent c.grading p 0 := by
+      c.ψE p x ∈ KaehlerDifferential.gradedDifferentialFormComponent c.grading p 0 := by
   rw [ψE_apply]
   exact ⟨fun h => c.formsLF_mem_of_mem h, fun h => by
     rw [← c.formsLFInv_formsLF p x]
@@ -925,7 +925,7 @@ of `L^⋆` and of the forms of `X`, identified with Kähler forms. -/
 abbrev model : LaurentDeRham.FormsModel.{u, u} c.R c.A c.B where
   equiv := c.equiv
   F p := Γ(D.gradedAmbient p, c.U.val)
-  G p := Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)
+  G p := Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val)
   ψ := c.ψE
   ψ_smul := c.ψE_smul
   χ := c.χE

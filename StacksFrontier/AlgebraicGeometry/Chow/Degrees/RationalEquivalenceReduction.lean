@@ -180,10 +180,10 @@ theorem coherentDimensionLayerHom_comp_toKZero_comp_dimensionLayerFinitePushforw
           (KZero.ofGrothendieckGroup)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   refine (AddMonoidHom.cancel_right
-    (ObjectProperty.SerreClassLocalization.grothendieckGroup_map_surjective
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.grothendieckGroup_map_surjective
       (lowerDimensionClass C sW (k - 1) k).isoModSerre.Q (lowerDimensionClass C sW (k - 1) k)
-      (shortExact_map_q_lowerDimensionClass C sW k))).1 (GrothendieckGroup.hom_ext fun F ↦ ?_)
-  simp only [AddMonoidHom.comp_apply, GrothendieckGroup.map_of,
+      (shortExact_map_q_lowerDimensionClass C sW k))).1 (CategoryTheory.GrothendieckGroup.hom_ext fun F ↦ ?_)
+  simp only [AddMonoidHom.comp_apply, CategoryTheory.GrothendieckGroup.map_of,
     dimensionLayerFinitePushforwardHom_of, KZero.ofGrothendieckGroup_of]
   rw [show KZero.mk (coherentDimensionQuotient C sX (k - 1) k)
       ((lowerDimensionClass C sX (k - 1) k).isoModSerre.Q.obj
@@ -204,7 +204,7 @@ theorem coherentDimensionLayerHom_comp_toKZero_comp_dimensionLayerFinitePushforw
 of the class in the wide layer over `W` of `c`. -/
 theorem cycleDimensionLayerWideHom_properPushforwardHom (C : ChowSituation.{u}) (sW : W ⟶ C.S)
     [LocallyOfFiniteType sW] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (π : W ⟶ X) [IsFinite π]
-    [IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ) (c : CycleGroup C sW k) :
+    [AlgebraicGeometry.IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ) (c : CycleGroup C sW k) :
     cycleDimensionLayerWideHom C sX k (properPushforwardHom C sW sX π hπ k c) =
       coherentDimensionKZeroFinitePushforwardHom C sW sX π hπ (k - 1) (k + 1)
         (cycleDimensionLayerWideHom C sW k c) := by
@@ -222,7 +222,7 @@ does the class of its proper pushforward along a finite morphism `π : W ⟶ X` 
 Noetherian. -/
 theorem cycleDimensionLayerWideHom_properPushforwardHom_eq_zero (C : ChowSituation.{u})
     (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (π : W ⟶ X) [IsFinite π] [IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ)
+    (π : W ⟶ X) [IsFinite π] [AlgebraicGeometry.IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ)
     (c : CycleGroup C sW k) (hc : cycleDimensionLayerWideHom C sW k c = 0) :
     cycleDimensionLayerWideHom C sX k (properPushforwardHom C sW sX π hπ k c) = 0 := by
   rw [cycleDimensionLayerWideHom_properPushforwardHom, hc, map_zero]
@@ -232,7 +232,7 @@ with `X` Noetherian, of a `k`-cycle whose class in the wide layer `(k - 1, k + 1
 vanishes, has vanishing class in the wide layer over `X`. -/
 theorem cycleDimensionLayerWideHom_eq_zero_of_properPushforwardHom_eq (C : ChowSituation.{u})
     (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (π : W ⟶ X) [IsFinite π] [IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ)
+    (π : W ⟶ X) [IsFinite π] [AlgebraicGeometry.IsNoetherian X] (hπ : π ≫ sX = sW) (k : ℤ)
     {α : CycleGroup C sX k} {c : CycleGroup C sW k}
     (hα : properPushforwardHom C sW sX π hπ k c = α)
     (hc : cycleDimensionLayerWideHom C sW k c = 0) :

@@ -44,6 +44,7 @@ topologized ring is *weakly admissible* when it is weakly pre-admissible, comple
 * [Stacks Project, Tag 0AI3](https://stacks.math.columbia.edu/tag/0AI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -246,3 +247,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

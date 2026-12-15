@@ -44,22 +44,22 @@ namespace AlgebraicGeometry
 
 /-- **A nonempty open subscheme of a curve is a curve**: it is integral, and it has the dimension
 of the curve because a variety has the dimension of each of its nonempty opens. -/
-theorem isCurve_comp_of_isOpenImmersion_of_nonempty (k : Type u) [Field k] {U C : Scheme.{u}}
-    (q : C ⟶ Spec (.of k)) [IsCurve k q] (j : U ⟶ C) [IsOpenImmersion j] [Nonempty U] :
-    IsCurve k (j ≫ q) := by
-  have : IsIntegral C := IsCurve.toIsVariety.toIsIntegral (k := k) (f := q)
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_comp_of_isOpenImmersion_of_nonempty (k : Type u) [Field k] {U C : Scheme.{u}}
+    (q : C ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k q] (j : U ⟶ C) [IsOpenImmersion j] [Nonempty U] :
+    Stacks.AlgebraicGeometry.IsCurve k (j ≫ q) := by
+  have : IsIntegral C := Stacks.AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := q)
   have : IsIntegral U := isIntegral_of_isOpenImmersion j
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian q
   have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace q
   have : IsNoetherian C := ⟨⟩
   have hdim : topologicalKrullDim U = 1 := by
-    rw [← IsCurve.topologicalKrullDim_eq_one q,
-      topologicalKrullDim_eq_of_isOpen k C q (Set.range j.base) j.isOpenEmbedding.isOpen_range
+    rw [← Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one q,
+      Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k C q (Set.range j.base) j.isOpenEmbedding.isOpen_range
         (Set.range_nonempty _)]
     exact IsHomeomorph.topologicalKrullDim_eq _
       (j.isOpenEmbedding.toIsEmbedding.toHomeomorph).isHomeomorph
   have : IsIntegral ((𝟭 Scheme).obj U) := ‹IsIntegral U›
-  exact (isCurve_iff k _).2 ⟨IsVariety.mk, hdim⟩
+  exact (Stacks.AlgebraicGeometry.isCurve_iff k _).2 ⟨Stacks.AlgebraicGeometry.IsVariety.mk, hdim⟩
 
 end AlgebraicGeometry
 
@@ -139,7 +139,7 @@ lemma linearEquiv_trans_apply_of_squares {R : Type*} [Ring R] {A A' B B' E E' : 
 section Trace
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   {U : Scheme.{u}} (jC : U ⟶ C) [IsOpenImmersion jC]
   {V : Scheme.{u}} (φ : V ⟶ U) [IsFinite φ] [Etale φ] [ConnectedSpace V]
@@ -148,21 +148,21 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec
 curve `V̄` over `K` with an open immersion `V ⟶ V̄` of finite complement and a finite
 `φ̄ : V̄ ⟶ C` extending `φ`, with `V = V̄ ×_C U`. The field `K` is perfect, being algebraically
 closed, and `U` is a smooth curve, being a nonempty open of `C`. -/
-def curveCoverCompactification : CoverCompactification K q jC φ :=
+def curveCoverCompactification : AlgebraicGeometry.CoverCompactification K q jC φ :=
   haveI : Nonempty V := ConnectedSpace.toNonempty
   haveI : Nonempty U := ⟨φ.base (Classical.arbitrary V)⟩
-  haveI := isCurve_comp_of_isOpenImmersion_of_nonempty K q jC
-  (nonempty_coverCompactification K (jC ≫ q) q jC rfl φ).some
+  haveI := AlgebraicGeometry.isCurve_comp_of_isOpenImmersion_of_nonempty K q jC
+  (AlgebraicGeometry.nonempty_coverCompactification K (jC ≫ q) q jC rfl φ).some
 
 /-- **`H²(C, j_!(φ_* G)) ≅ H²(V̄, j_{V!} G)`** for a sheaf `G` of `Λ`-modules on `V`: extension by
 zero commutes with the finite direct image `φ̄_*`, which is exact. -/
 def curveCoverExtensionByZeroCohomologyIso (G : EtaleModules.{u, 0} Λ V) :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj ((etaleModuleDirectImage.{u, 0} Λ φ).obj G)) ≅
-      ((etaleModuleGlobalSections.{u, 0} Λ (curveCoverCompactification q jC φ).Vb).rightDerivedPlus
-          ((2 : ℕ) : ℤ)).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (curveCoverCompactification q jC φ).Vb)
+          ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ (curveCoverCompactification q jC φ).j).obj G) :=
-  ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).mapIso
+  ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).mapIso
       ((extensionByZeroDirectImageIntegralIso Λ jC (curveCoverCompactification q jC φ).j φ
         (curveCoverCompactification q jC φ).fb
         (curveCoverCompactification q jC φ).isPullback.flip).app G) ≪≫
@@ -172,14 +172,14 @@ omit [Fintype Λ] in
 /-- `Stacks.EtaleCohomology.curveCoverExtensionByZeroCohomologyIso` is natural in the sheaf. -/
 theorem curveCoverExtensionByZeroCohomologyIso_hom_naturality {G G' : EtaleModules.{u, 0} Λ V}
     (m : G ⟶ G') :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).map ((etaleModuleDirectImage.{u, 0} Λ φ).map m)) ≫
         (curveCoverExtensionByZeroCohomologyIso q Λ jC φ G').hom =
       (curveCoverExtensionByZeroCohomologyIso q Λ jC φ G).hom ≫
-        ((etaleModuleGlobalSections.{u, 0} Λ
-          (curveCoverCompactification q jC φ).Vb).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+          (curveCoverCompactification q jC φ).Vb) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ (curveCoverCompactification q jC φ).j).map m) := by
-  have h1 := congrArg ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have h1 := congrArg ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
     ((extensionByZeroDirectImageIntegralIso Λ jC (curveCoverCompactification q jC φ).j φ
       (curveCoverCompactification q jC φ).fb
       (curveCoverCompactification q jC φ).isPullback.flip).hom.naturality m)
@@ -198,7 +198,7 @@ field, and a finite module `E` over a finite ring `Λ` of order invertible in th
 the compactification `V̄` of the cover, `j_! φ_* = φ̄_* j_{V!}` and `H²(C, φ̄_* -) = H²(V̄, -)`,
 and `H²(V̄, j_{V!} E_V) = E` by the trace (depending on the primitive root `ζ`). -/
 def curveExtensionByZeroDirectImageConstantTrace (E : ModuleCat.{u + 1} Λ) [Finite E] :
-    ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((etaleModuleDirectImage.{u, 0} Λ φ).obj
             ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) ≃ₗ[Λ] E :=
@@ -221,21 +221,21 @@ lemma curveExtensionByZeroDirectImageConstantTrace_eq (E : ModuleCat.{u + 1} Λ)
 /-- **`H²(C, j_!(φ_* E_V)) ≃ E` is natural in `E`.** -/
 theorem curveExtensionByZeroDirectImageConstantTrace_naturality {E E' : ModuleCat.{u + 1} Λ}
     [Finite E] [Finite E'] (g : E ⟶ E')
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((etaleModuleDirectImage.{u, 0} Λ φ).obj
             ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)))) :
     curveExtensionByZeroDirectImageConstantTrace q Λ hn hζ jC φ E'
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map ((etaleModuleDirectImage.{u, 0} Λ φ).map
             ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map g)))).hom x) =
       g (curveExtensionByZeroDirectImageConstantTrace q Λ hn hζ jC φ E x) := by
   have hS : ∀ y, (curveCoverExtensionByZeroCohomologyIso q Λ jC φ _).toLinearEquiv
-      ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+      ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZero.{u, 0} Λ jC).map ((etaleModuleDirectImage.{u, 0} Λ φ).map
             ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map g)))).hom y) =
-      (((etaleModuleGlobalSections.{u, 0} Λ (curveCoverCompactification q jC φ).Vb).rightDerivedPlus
-          ((2 : ℕ) : ℤ)).map ((etaleModuleExtensionByZero.{u, 0} Λ
+      (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (curveCoverCompactification q jC φ).Vb)
+          ((2 : ℕ) : ℤ))).map ((etaleModuleExtensionByZero.{u, 0} Λ
             (curveCoverCompactification q jC φ).j).map
               ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).map g))).hom
         ((curveCoverExtensionByZeroCohomologyIso q Λ jC φ _).toLinearEquiv y) := fun y ↦ by

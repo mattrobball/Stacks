@@ -39,18 +39,20 @@ connected generic fibre.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GaloisCoverLimits
 
 /-- A scheme flat and locally of finite presentation over an integral scheme, whose generic
 fibre is connected, is connected: the generic fibre is dense, the morphism being open. -/
-theorem connectedSpace_of_connectedSpace_genericFiber {S Y : Scheme.{u}} [IsIntegral S]
-    (f : Y ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+theorem connectedSpace_of_connectedSpace_genericFiber {S Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    (f : Y ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [ConnectedSpace (f.fiber (genericPoint S))] : ConnectedSpace Y := by
   have hη : Dense ({genericPoint S} : Set S) := by
     rw [dense_iff_closure_eq, (genericPoint_spec S).def]
@@ -79,7 +81,7 @@ theorem isPullback_of_isPullback_comp_mono {C : Type*} [Category* C] {P U X Y S 
 
 namespace Abhyankar
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
 
 /-- The generic fibre of `f` is the generic fibre of its restriction to `f⁻¹(U)`. -/
 theorem isPullback_genericFiberToPreimage (U : S.Opens) (hη : genericPoint S ∈ U) :
@@ -91,12 +93,12 @@ theorem isPullback_genericFiberToPreimage (U : S.Opens) (hη : genericPoint S �
 
 /-- A finite étale cover of `f⁻¹(U)`, for `f` flat and locally of finite presentation, is
 connected as soon as its restriction to the generic fibre is. -/
-theorem connectedSpace_of_isPullback_genericFiberToPreimage [Flat f]
-    [LocallyOfFinitePresentation f] (U : S.Opens) (hη : genericPoint S ∈ U)
-    (V : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme) {W : Scheme.{u}} (q : W ⟶ f.fiber (genericPoint S))
+theorem connectedSpace_of_isPullback_genericFiberToPreimage [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (U : S.Opens) (hη : genericPoint S ∈ U)
+    (V : FiniteEtaleOver (f ⁻¹ᵁ U).toScheme) {W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ f.fiber (genericPoint S))
     (P : W ⟶ V.left) (hP : IsPullback P q V.hom (genericFiberToPreimage f U hη))
     [ConnectedSpace W] : ConnectedSpace V.left := by
-  have : Etale V.hom := V.prop.2
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
   have : ConnectedSpace ((V.hom ≫ (f ⁻¹ᵁ U).ι ≫ f).fiber (genericPoint S)) :=
     (hP.paste_vert (isPullback_genericFiberToPreimage f U hη)).isoPullback.hom.homeomorph
       |>.connectedSpace_iff.mp inferInstance
@@ -111,9 +113,9 @@ def genericFiberCone : Cone (preimageAffineOpenNhdsDiagram f (genericPoint S)) w
     naturality := fun W W' g ↦ by
       change 𝟙 _ ≫ genericFiberToPreimage f W'.opens W'.mem_opens =
         genericFiberToPreimage f W.opens W.mem_opens ≫
-          X.homOfLE (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
+          X.homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
       rw [← cancel_mono (f ⁻¹ᵁ W'.opens).ι]
-      simp only [Category.assoc, Scheme.homOfLE_ι, genericFiberToPreimage_ι, Category.id_comp] }
+      simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, genericFiberToPreimage_ι, Category.id_comp] }
 
 /-- The cone point of `genericFiberCone f` is the generic fibre of `f`. -/
 @[simp]
@@ -133,20 +135,20 @@ generic point**: it is the fibre over the local scheme `Spec 𝒪_{S,η}`, whose
 def isLimitGenericFiberCone : IsLimit (genericFiberCone f) := by
   haveI : IsIso (S.residue (genericPoint S)) := isIso_residue_genericPoint S
   have hι₀ : IsIso (pullback.map f (S.fromSpecResidueField (genericPoint S)) f
-      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (Spec.map (S.residue (genericPoint S))) (𝟙 S)
+      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (AlgebraicGeometry.Spec.map (S.residue (genericPoint S))) (𝟙 S)
       (by rw [Category.id_comp, Category.comp_id])
-      (by rw [Category.comp_id, Scheme.fromSpecResidueField])) := inferInstance
+      (by rw [Category.comp_id, AlgebraicGeometry.Scheme.fromSpecResidueField])) := inferInstance
   have hι₀fst : pullback.map f (S.fromSpecResidueField (genericPoint S)) f
-      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (Spec.map (S.residue (genericPoint S))) (𝟙 S)
+      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (AlgebraicGeometry.Spec.map (S.residue (genericPoint S))) (𝟙 S)
       (by rw [Category.id_comp, Category.comp_id])
-      (by rw [Category.comp_id, Scheme.fromSpecResidueField]) ≫
+      (by rw [Category.comp_id, AlgebraicGeometry.Scheme.fromSpecResidueField]) ≫
         pullback.fst f (S.fromSpecStalk (genericPoint S)) =
       pullback.fst f (S.fromSpecResidueField (genericPoint S)) := by
     rw [pullback.lift_fst, Category.comp_id]
   generalize pullback.map f (S.fromSpecResidueField (genericPoint S)) f
-      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (Spec.map (S.residue (genericPoint S))) (𝟙 S)
+      (S.fromSpecStalk (genericPoint S)) (𝟙 X) (AlgebraicGeometry.Spec.map (S.residue (genericPoint S))) (𝟙 S)
       (by rw [Category.id_comp, Category.comp_id])
-      (by rw [Category.comp_id, Scheme.fromSpecResidueField]) = ι₀ at hι₀ hι₀fst
+      (by rw [Category.comp_id, AlgebraicGeometry.Scheme.fromSpecResidueField]) = ι₀ at hι₀ hι₀fst
   haveI : IsIso (X := f.fiber (genericPoint S)) (Y := (preimageSpecStalkCone f (genericPoint S)).pt)
       ι₀ := hι₀
   refine (IsLimit.extendIso (s := preimageSpecStalkCone f (genericPoint S))
@@ -162,14 +164,14 @@ def isLimitGenericFiberCone : IsLimit (genericFiberCone f) := by
 finite étale Galois cover of the generic fibre `X_η` with group `G` is, equivariantly, the
 restriction of a finite étale Galois cover of `f⁻¹(U)` with group `G`, for some open
 neighbourhood `U` of `η`. -/
-theorem exists_galoisExtendsOver_of_flat [QuasiCompact f] [QuasiSeparated f] [Flat f]
-    [LocallyOfFinitePresentation f] (G : Type v) [Group G] [Finite G]
+theorem exists_galoisExtendsOver_of_flat [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (G : Type v) [Group G] [Finite G]
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G) :
     ∃ U : S.Opens, GaloisExtendsOver f Z U := by
   obtain ⟨W, V, act, P, hP, hact, hiso⟩ := @GaloisCoverLimits.exists_torsor_model _ _
     (preimageAffineOpenNhdsDiagram f (genericPoint S)) (genericFiberCone f) _ _ _ _
     (isLimitGenericFiberCone f) G _ _ Z.obj Z.action Z.comparisonIsIso
-  have : ConnectedSpace ((𝟭 Scheme).obj Z.obj.left) := Z.connected
+  have : ConnectedSpace ((𝟭 AlgebraicGeometry.Scheme).obj Z.obj.left) := Z.connected
   have hconn : ConnectedSpace V.left :=
     connectedSpace_of_isPullback_genericFiberToPreimage f W.opens W.mem_opens V Z.obj.hom P hP
   let Y : FiniteEtaleGaloisCover (f ⁻¹ᵁ W.opens).toScheme G :=
@@ -194,20 +196,21 @@ geometrically connected fibres need not be: `S ×_k L`, for `L` the affine line 
 many origins, is a counterexample to quasi-compactness. Charts of `X_η` then spread out over
 opens of `S` with no common open neighbourhood of `η` in general. Here the step is proved for
 quasi-compact `f`, and Tag 0EYJ for general `f` is reduced to the quasi-compact case. -/
-theorem exists_galoisExtendsOver {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S]
-    [IsNormal S] [QuasiCompact f] [Smooth f] [GeometricallyConnected f]
+theorem exists_galoisExtendsOver {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S]
+    [IsNormal S] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type v) [Group G] [Finite G]
     (_ : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (_ : z ≫ Z.obj.hom = genericFiberSection f σ hσ) :
     ∃ U : S.Opens, GaloisExtendsOver f Z U := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   exact exists_galoisExtendsOver_of_flat f G Z
 
 end Abhyankar
 
 end AlgebraicGeometry
+end Stacks

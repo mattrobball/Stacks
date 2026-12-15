@@ -58,7 +58,7 @@ include hI in
 scheme.** This is `Stacks.Divisors.pullbackGlobalSections_eq_zero_iff_le_ker` at a closed
 immersion, where the kernel of the immersion is the ideal sheaf itself. -/
 theorem pullbackGlobalSections_subschemeι_eq_zero_of_le :
-    pullbackGlobalSections I.subschemeι L s = 0 :=
+    AlgebraicGeometry.pullbackGlobalSections I.subschemeι L s = 0 :=
   (pullbackGlobalSections_eq_zero_iff_le_ker L s I.subschemeι).mpr
     (hI.trans I.ker_subschemeι.ge)
 

@@ -45,14 +45,16 @@ compatibility is not a numbered statement of the Stacks project either (§4.21.4
 only through [Stacks, Tag 0FFV]).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
@@ -131,3 +133,4 @@ end FullyFaithful
 end CategoryTheory.ExactPairing
 
 end
+end Stacks

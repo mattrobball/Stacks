@@ -162,7 +162,7 @@ theorem irrelevant_le_map_regrade (h : ∀ i, (𝒜 i : Set A) = ℬ i) :
 /-- **Two families of additive subgroups with the same carriers have the same projective
 spectrum.** -/
 def projIso (h : ∀ i, (𝒜 i : Set A) = ℬ i) : Proj ℬ ≅ Proj 𝒜 :=
-  @asIso _ _ _ _ _ (Proj.isIso_map (irrelevant_le_map_regrade h)
+  @asIso _ _ _ _ _ (AlgebraicGeometry.Proj.isIso_map (irrelevant_le_map_regrade h)
     (irrelevant_le_map_regrade fun i ↦ (h i).symm) (regrade_comp_regrade h)
     (regrade_comp_regrade fun i ↦ (h i).symm))
 
@@ -176,7 +176,7 @@ parts, which are themselves identified by the degreewise identity. -/
 theorem projIso_hom_comp_toSpecZero (h : ∀ i, (𝒜 i : Set A) = ℬ i) :
     (projIso h).hom ≫ Proj.toSpecZero 𝒜 = Proj.toSpecZero ℬ ≫
       Spec.map (CommRingCat.ofHom (regrade h).gradedZeroRingHom) :=
-  Proj.map_toSpecZero _ _
+  AlgebraicGeometry.Proj.map_toSpecZero _ _
 
 end Proj
 

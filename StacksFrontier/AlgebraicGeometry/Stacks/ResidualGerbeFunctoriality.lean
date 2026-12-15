@@ -86,11 +86,13 @@ differ only by the membership proof that the inclusion forgets.
 * [Stacks Project, Tag 0DTH](https://stacks.math.columbia.edu/tag/0DTH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -119,7 +121,7 @@ In the application `P` and `Q` are the residual gerbes of `𝒳` at `x` and of `
 and `hmem` is `AlgebraicGeometry.Stack.map_mem_of_isResidualGerbeAt`. -/
 @[stacks 0DTH "the 1-morphism induced between substacks whose objects f carries into one another"]
 def residualGerbeMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     {P : ObjectProperty 𝒳.val.val.obj} {Q : ObjectProperty 𝒴.val.val.obj}
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
@@ -136,7 +138,7 @@ def residualGerbeMap
 the inclusion of `𝒵_y` into `𝒴` is the inclusion of `𝒵_x` into `𝒳` composed with `f`. -/
 @[stacks 0DTH "the commutativity of the square for that 1-morphism"]
 theorem residualGerbeMap_comp_inclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     {P : ObjectProperty 𝒳.val.val.obj} {Q : ObjectProperty 𝒴.val.val.obj}
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
@@ -149,7 +151,7 @@ theorem residualGerbeMap_comp_inclusion
 /-- The 1-morphism `𝒵_x ⟶ 𝒵_y` making the square of Stacks 0DTH commute is unique: this is what
 it means for it to be *induced* by `f`. -/
 theorem eq_residualGerbeMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     {P : ObjectProperty 𝒳.val.val.obj} {Q : ObjectProperty 𝒴.val.val.obj}
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
@@ -159,7 +161,7 @@ theorem eq_residualGerbeMap
     (hg : g ≫ fullSubcategoryInclusion 𝒴 Q hQ = fullSubcategoryInclusion 𝒳 P hP ≫ f) :
     g = residualGerbeMap B S hS f hP hQ hmem := by
   refine Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext ?_)
-  refine BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
   exact eq_lift_of_comp_ι_eq Q g.hom.hom.toFunctor
     (fullSubcategoryInclusion 𝒳 P hP ≫ f).hom.hom.toFunctor _
     (congrArg (fun u => u.hom.hom.toFunctor) hg)
@@ -177,7 +179,7 @@ Both residual gerbes satisfy condition (2) of **Stacks 06MP**, and every point o
 `𝒵_y ⟶ 𝒴`, the implication (2) ⟹ (3) of **Stacks 04Y5**, which the library has from the
 bootstrap theorem Stacks 04S6 part (3). -/
 theorem map_mem_of_isResidualGerbeAt
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (y : points B S hS 𝒴.val.val (Classical.choose 𝒴.property))
@@ -209,7 +211,7 @@ it uses the bootstrap theorem Stacks 04S6 part (3) for the representability by a
 of the inclusion of the residual gerbe at `y` that the source takes from Stacks 04Y5. -/
 @[stacks 0DTH]
 theorem residualGerbeMap_comp_inclusion_of_isResidualGerbeAt
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (x : points B S hS 𝒳.val.val (Classical.choose 𝒳.property))
     (y : points B S hS 𝒴.val.val (Classical.choose 𝒴.property))
@@ -226,3 +228,4 @@ theorem residualGerbeMap_comp_inclusion_of_isResidualGerbeAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

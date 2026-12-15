@@ -114,15 +114,17 @@ the range over a chart and is used here through
 * [Stacks Project, Tag 0CKE](https://stacks.math.columbia.edu/tag/0CKE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Germs in the stalk of the structure sheaf -/
 
@@ -373,3 +375,4 @@ end FirstOrder
 end AlgebraicGeometry.Space
 
 end
+end Stacks

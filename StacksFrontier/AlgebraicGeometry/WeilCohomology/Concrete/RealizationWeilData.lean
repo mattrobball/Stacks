@@ -65,7 +65,7 @@ is reread on the twisted Karoubi envelope (`WeilRealization.functorTK`), with it
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory CategoryTheory.GradedCategory Stacks.Chow
+open AlgebraicGeometry CategoryTheory MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory Stacks.Chow
 
 universe u w
 
@@ -84,7 +84,7 @@ Karoubi envelope. -/
 @[instance_reducible]
 def braidedTK : @Functor.Braided (TwistedKaroubi ℚ (canonicalCorrespondenceCompositionData k).Obj)
     _ TwistedKaroubi.monoidalCategory TwistedKaroubi.braidedCategory
-    (GradedObject ℤ (ModuleCat.{w} F)) _ _ GradedObject.koszulBraidedCategory G.functorTK :=
+    (GradedObject ℤ (ModuleCat.{w} F)) _ _ CategoryTheory.GradedObject.koszulBraidedCategory G.functorTK :=
   G.braided
 
 /-- (D0) **The Tate line `F(1) = G^{-2}(𝟏(1))`.** -/
@@ -143,12 +143,12 @@ theorem tateMul_tateGen (n m : ℤ) :
 
 /-- (D1) **`H^*(X) = G(h(X))`**, as an externally graded algebra. -/
 abbrev cohAlg (X : (SmoothProjectiveScheme k).FullSubcategory) : ExternallyGradedAlgebra.{w, w} F :=
-  G.functorTK.cohomologyAlgebra (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
+  (CategoryTheory.Functor.cohomologyAlgebra G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)))
 
 /-- (D1) **The pullback `f^* = G(h(f))`.** -/
 def cohPull {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) :
     (G.cohAlg Y).Total →ₐ[F] (G.cohAlg X).Total :=
-  G.functorTK.cohomologyMap (ChowMotiveCat.motMap f)
+  (CategoryTheory.Functor.cohomologyMap G.functorTK (ChowMotiveCat.motMap f))
 
 /-- `F(m)` in coordinates. -/
 abbrev twCoord (V : Type w) [AddCommGroup V] [Module F V] (m : ℤ) :
@@ -165,8 +165,8 @@ def cycleClassCoord (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℤ) :
 def traceCoord (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) :
     (G.cohAlg X).grade (2 * (d : ℤ)) →ₗ[F] F :=
-  G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
-    (G.tateGen d) (2 * d) (by ring) ∘ₗ ((G.cohAlg X).gradeEquiv (2 * (d : ℤ))).toLinearMap
+  (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+    (G.tateGen d) (2 * d) (by ring)) ∘ₗ ((G.cohAlg X).gradeEquiv (2 * (d : ℤ))).toLinearMap
 
 /-- **The data (D0)–(D3) of a realization** (Stacks 0FHK). -/
 def toWeilData : WeilData k F where
@@ -174,13 +174,13 @@ def toWeilData : WeilData k F where
   finrank_tate := G.finrank_tateLine
   H X := (G.cohAlg X).Total
   grade X := (G.cohAlg X).grade
-  graded_comm X i j a b ha hb := G.functorTK.cohomologyAlgebra_mul_comm _ i j a b ha hb
+  graded_comm X i j a b ha hb := (CategoryTheory.Functor.cohomologyAlgebra_mul_comm G.functorTK _ i j a b ha hb)
   pull f := G.cohPull f
   pull_id X := by
-    simp only [cohPull, ChowMotiveCat.motMap_id, Functor.cohomologyMap_id]
+    simp only [cohPull, ChowMotiveCat.motMap_id, CategoryTheory.Functor.cohomologyMap_id]
   pull_comp f g := by
-    simp only [cohPull, ← ChowMotiveCat.motMap_comp, Functor.cohomologyMap_comp]
-  pull_grade f n a ha := G.functorTK.cohomologyMap_mem_grade _ n ha
+    simp only [cohPull, ← ChowMotiveCat.motMap_comp, CategoryTheory.Functor.cohomologyMap_comp]
+  pull_grade f n a ha := (CategoryTheory.Functor.cohomologyMap_mem_grade G.functorTK _ n ha)
   cycleClass X i := (G.twCoord _ i).symm.toLinearMap.toAddMonoidHom.comp (G.cycleClassCoord X i)
   trace X d hX := G.traceCoord X d hX ∘ₗ (G.twCoord _ d).toLinearMap
 
@@ -205,7 +205,7 @@ theorem toWeilData_traceCoord (X : (SmoothProjectiveScheme k).FullSubcategory) (
 theorem gradeEquiv_cup (X : (SmoothProjectiveScheme k).FullSubcategory) (i j n : ℤ) (h : i + j = n)
     (a : (G.cohAlg X).grade i) (b : (G.cohAlg X).grade j) :
     (G.cohAlg X).gradeEquiv n (G.toWeilData.cup X i j n h a b) =
-      Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j n h
+      CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j n h
         ((G.cohAlg X).gradeEquiv i a) ((G.cohAlg X).gradeEquiv j b) := by
   subst h
   obtain ⟨a, ha⟩ := a
@@ -221,12 +221,12 @@ private theorem traceCoord_cup (X : (SmoothProjectiveScheme k).FullSubcategory) 
     (hX : IsNonemptyEquidimensional X d) (i j : ℤ) (h : i + j = 2 * (d : ℤ))
     (a : (G.cohAlg X).grade i) (b : (G.cohAlg X).grade j) :
     G.toWeilData.traceCoord X d hX (G.toWeilData.cup X i j _ h a b) =
-      G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+      (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
         (G.tateGen d) (2 * d) (by ring)
-        (Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j (2 * d) h
-          ((G.cohAlg X).gradeEquiv i a) ((G.cohAlg X).gradeEquiv j b)) := by
+        (CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j (2 * d) h
+          ((G.cohAlg X).gradeEquiv i a) ((G.cohAlg X).gradeEquiv j b))) := by
   rw [toWeilData_traceCoord]
-  exact congrArg (G.functorTK.gradedTrace _ _ _ _) (G.gradeEquiv_cup X i j _ h a b)
+  exact congrArg ((CategoryTheory.Functor.gradedTrace G.functorTK _ _ _ _)) (G.gradeEquiv_cup X i j _ h a b)
 
 /-! ### Axiom (A) -/
 
@@ -235,7 +235,7 @@ theorem finiteDimensionality : G.toWeilData.FiniteDimensionality := by
   intro X d hX i
   let := ChowMotiveCat.exactPairingMotive hX.relativeDimension
   have : FiniteDimensional F ((G.cohAlg X).piece i) :=
-    Functor.finiteDimensional_of_exactPairing G.functorTK
+    CategoryTheory.Functor.finiteDimensional_of_exactPairing G.functorTK
     (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
     (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X) ⊗
       TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d) i
@@ -246,7 +246,7 @@ theorem finiteDimensionality : G.toWeilData.FiniteDimensionality := by
 theorem perfectPairing : G.toWeilData.PerfectPairing := by
   refine WeilData.perfectPairing_of_coord _ fun X d hX i j hij ↦ ?_
   let := ChowMotiveCat.exactPairingMotive hX.relativeDimension
-  have hP := Functor.isPerfPair_gradedTrace_gradedMonMul G.functorTK
+  have hP := CategoryTheory.Functor.isPerfPair_gradedTrace_gradedMonMul G.functorTK
     (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X))
     (TwistedKaroubi.tateTriple ℚ (canonicalCorrespondenceCompositionData k).Obj d)
     (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
@@ -255,10 +255,10 @@ theorem perfectPairing : G.toWeilData.PerfectPairing := by
     (G.tateGen_ne_zero d) (ChowMotiveCat.finrank_tate_apply G.tate_degree d) i j (2 * d) hij
     (by ring)
   have heq : (G.toWeilData.cup X i j _ hij).compr₂ (G.toWeilData.traceCoord X d hX) =
-      ((Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j (2 * d)
-        hij).compr₂ (G.functorTK.gradedTrace
+      ((CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i j (2 * d)
+        hij).compr₂ ((CategoryTheory.Functor.gradedTrace G.functorTK
           (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) (G.tateGen d) (2 * d)
-          (by ring))).compl₁₂
+          (by ring)))).compl₁₂
         ((G.cohAlg X).gradeEquiv i).toLinearMap ((G.cohAlg X).gradeEquiv j).toLinearMap := by
     refine LinearMap.ext fun a ↦ LinearMap.ext fun b ↦ ?_
     exact G.traceCoord_cup X d hX i j hij a b
@@ -276,14 +276,14 @@ theorem poincareDuality : G.toWeilData.PoincareDuality :=
 theorem kunnethIsomorphism : G.toWeilData.KunnethIsomorphism := by
   intro X Y
   have := ChowMotiveCat.isIso_motMap_fst_snd_mul X Y
-  refine Functor.bijective_of_gradedMonMul_map_map
+  refine CategoryTheory.Functor.bijective_of_gradedMonMul_map_map
     (ChowMotiveCat.motMap (CorrespondenceCategory.tensorFst X Y))
     (ChowMotiveCat.motMap (CorrespondenceCategory.tensorSnd X Y)) (G.toWeilData.kunnethMap X Y)
     fun i j a b ↦ ?_
   change G.cohPull _ (DirectSum.of (G.cohAlg X).piece i a) *
     G.cohPull _ (DirectSum.of (G.cohAlg Y).piece j b) = _
-  refine (congrArg₂ (· * ·) (G.functorTK.cohomologyMap_of _ i a)
-    (G.functorTK.cohomologyMap_of _ j b)).trans ?_
+  refine (congrArg₂ (· * ·) ((CategoryTheory.Functor.cohomologyMap_of G.functorTK _ i a))
+    ((CategoryTheory.Functor.cohomologyMap_of G.functorTK _ j b))).trans ?_
   refine ((G.cohAlg (SmoothProjectiveScheme.prod X Y)).of_mul_of _ _).trans ?_
   exact (DirectSum.lof_eq_of F _ _ _ _).symm
 
@@ -297,7 +297,7 @@ theorem cycleClassPullback : G.toWeilData.CycleClassPullback := by
   change ((G.cohAlg X).gradeEquiv (2 * i)).symm _ =
     (G.cohPull f : _ → _) (((G.cohAlg Y).gradeEquiv (2 * i)).symm _)
   rw [ExternallyGradedAlgebra.gradeEquiv_symm_apply_coe,
-    ExternallyGradedAlgebra.gradeEquiv_symm_apply_coe, cohPull, Functor.cohomologyMap_of]
+    ExternallyGradedAlgebra.gradeEquiv_symm_apply_coe, cohPull, CategoryTheory.Functor.cohomologyMap_of]
   congr 1
   exact (ChowMotiveCat.cycleClassMotive_gysin G.functorTK G.tateGen f i β).symm
 
@@ -311,7 +311,7 @@ theorem gradeEquiv_pullDeg {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f
   obtain ⟨a, ha⟩ := a
   obtain ⟨a, rfl⟩ := ((G.cohAlg Y).mem_grade_iff _).1 ha
   rw [(G.cohAlg Y).gradeEquiv_apply ⟨_, ha⟩ a rfl]
-  exact (G.cohAlg X).gradeEquiv_apply _ _ (G.functorTK.cohomologyMap_of _ n a)
+  exact (G.cohAlg X).gradeEquiv_apply _ _ ((CategoryTheory.Functor.cohomologyMap_of G.functorTK _ n a))
 
 /-- **The trace of `pr₁^*a ∪ pr₂^*b`** on `X × Y`: `∫_X a · ∫_Y b` on the Künneth component
 `H^{2d}(X) ⊗ H^{2e}(Y)`, and `0` on the others. -/
@@ -323,14 +323,14 @@ theorem traceCoord_cup_pullDeg (X Y : (SmoothProjectiveScheme k).FullSubcategory
         (G.toWeilData.pullDeg (SmoothProjectiveScheme.fst X Y) i a)
         (G.toWeilData.pullDeg (SmoothProjectiveScheme.snd X Y) j b)) =
       if hi : i + -2 * (d : ℤ) = 0 then
-        G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
-            (G.tateGen d) i hi ((G.cohAlg X).gradeEquiv i a) *
-          G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hY.relativeDimension)
+        (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+            (G.tateGen d) i hi ((G.cohAlg X).gradeEquiv i a)) *
+          (CategoryTheory.Functor.gradedTrace G.functorTK) (ChowMotiveCat.fundamentalClassMot hY.relativeDimension)
             (G.tateGen e) j (by push_cast at h; omega) ((G.cohAlg Y).gradeEquiv j b)
       else 0 := by
   refine (G.traceCoord_cup _ (d + e) hXY i j h _ _).trans ?_
   rw [gradeEquiv_pullDeg, gradeEquiv_pullDeg]
-  exact Functor.gradedTrace_gradedMonMul_map_map
+  exact CategoryTheory.Functor.gradedTrace_gradedMonMul_map_map
     (ChowMotiveCat.motMap (CorrespondenceCategory.tensorFst X Y))
     (ChowMotiveCat.motMap (CorrespondenceCategory.tensorSnd X Y))
     (TwistedKaroubi.tateTensorHom (R := ℚ) (C := (canonicalCorrespondenceCompositionData k).Obj)
@@ -370,7 +370,7 @@ theorem cycleClassMul_of_motive
       (α : codimensionChowGroup k X.obj.hom i) (β : codimensionChowGroup k X.obj.hom j),
       ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen X (i + j)
           (codimensionIntersectionProduct k X.obj.hom i j α β) =
-        Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) (2 * i) (2 * j)
+        CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) (2 * i) (2 * j)
           (2 * (i + j)) (by ring) (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen X i α)
           (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen X j β)) :
     G.toWeilData.CycleClassMul := by
@@ -383,15 +383,15 @@ theorem cycleClassMul_of_motive
 
 /-- Axiom (C)(d) for a realization, from `∫_{Spec k} γ([Spec k]) = 1` in `G(h(Spec k))`. -/
 theorem cycleClassPoint_of_motive
-    (h : G.functorTK.gradedTrace
+    (h : (CategoryTheory.Functor.gradedTrace G.functorTK
       (ChowMotiveCat.fundamentalClassMot isNonemptyEquidimensional_point.relativeDimension)
       (G.tateGen ((0 : ℕ) : ℤ)) (2 * ((0 : ℕ) : ℤ)) (by ring)
       (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen (SmoothProjectiveScheme.point k) 0
-        (fundamentalClass (SmoothProjectiveScheme.point k))) = 1) :
+        (fundamentalClass (SmoothProjectiveScheme.point k)))) = 1) :
     G.toWeilData.CycleClassPoint := by
   refine WeilData.cycleClassPoint_of_coord _ ?_
   rw [toWeilData_traceCoord, toWeilData_cycleClassCoord]
-  exact (congrArg (G.functorTK.gradedTrace _ _ _ _)
+  exact (congrArg ((CategoryTheory.Functor.gradedTrace G.functorTK _ _ _ _))
     (G.gradeEquiv_cycleClassCoord (SmoothProjectiveScheme.point k) 0 _)).trans h
 
 /-- Axiom (C)(b) for a realization, from `∫_X f^*b · γ(α) = ∫_Y b · γ(f_*α)` in `G(h(X))`,
@@ -402,16 +402,16 @@ theorem cycleClassPushforward_of_motive
       (hpq : q = p + e - d) (α : codimensionChowGroup k X.obj.hom p) (i : ℤ)
       (hi : i + 2 * p = 2 * d) (hi' : i + 2 * q = 2 * e)
       (b : G.functorTK.obj (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) i),
-      G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
+      (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hX.relativeDimension)
           (G.tateGen d) (2 * d) (by ring)
-          (Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i (2 * p)
+          (CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 X)) i (2 * p)
             (2 * d) hi (G.functorTK.map (ChowMotiveCat.motMap f) i b)
-            (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen X p α)) =
-        G.functorTK.gradedTrace (ChowMotiveCat.fundamentalClassMot hY.relativeDimension)
+            (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen X p α))) =
+        (CategoryTheory.Functor.gradedTrace G.functorTK (ChowMotiveCat.fundamentalClassMot hY.relativeDimension)
           (G.tateGen e) (2 * e) (by ring)
-          (Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) i (2 * q)
+          (CategoryTheory.Functor.gradedMonMul G.functorTK (TwistedKaroubi.ofObj (R := ℚ) (𝐎 Y)) i (2 * q)
             (2 * e) hi' b (ChowMotiveCat.cycleClassMotive G.functorTK G.tateGen Y q
-              (equidimensionalPushforward f d e p q hpq α)))) :
+              (equidimensionalPushforward f d e p q hpq α))))) :
     G.toWeilData.CycleClassPushforward G.perfectPairing := by
   refine WeilData.cycleClassPushforward_of_coord _ _
     fun {X Y} f d e hX hY p q hpq α i hi hi' b ↦ ?_
@@ -446,9 +446,9 @@ theorem tateGenNeg_add (i j : ℤ) :
           (C := (canonicalCorrespondenceCompositionData k).Obj) (M := ChowMotiveCat.tate k (-i))
           (N := ChowMotiveCat.tate k (-j)) (P := ChowMotiveCat.tate k (-(i + j))) (-i) (-j)
           (-(i + j)) (by ring) rfl rfl rfl)
-        (2 * (i + j)) (G.functorTK.gradedMul _ _ (2 * i) (2 * j) (2 * (i + j)) (by ring)
+        (2 * (i + j)) ((CategoryTheory.Functor.gradedMul G.functorTK _ _ (2 * i) (2 * j) (2 * (i + j)) (by ring)
           (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen i)
-          (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen j)) :=
+          (ChowMotiveCat.tateGenNeg G.functorTK G.tateGen j))) :=
   TwistedKaroubi.eq_map_tateTensorHomOfEq_of_heq G.tate_degree G.tateBasis_ne_zero (-i) (-j)
     (-(i + j)) (by ring) rfl rfl rfl (by ring) (by ring) (by ring) (by ring) _ _ _
     (G.tateGenNeg_heq i) (G.tateGenNeg_heq j) (G.tateGenNeg_heq (i + j))
@@ -468,7 +468,7 @@ theorem cycleClassMul_of_pointMotiveHom
             (codimensionIntersectionProduct k X.obj.hom i j α β)) :
     G.toWeilData.CycleClassMul :=
   G.cycleClassMul_of_motive fun X i j α β ↦
-    (Functor.gradedMonMul_map_map_eq_map _ _ _ _ (h X i j α β) _ _ _ _
+    (CategoryTheory.Functor.gradedMonMul_map_map_eq_map _ _ _ _ (h X i j α β) _ _ _ _
       (G.tateGenNeg_add i j)).symm
 
 /-- **Axiom (C)(b)** for a realization. -/

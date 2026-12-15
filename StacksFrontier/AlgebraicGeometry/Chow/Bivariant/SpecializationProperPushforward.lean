@@ -160,13 +160,13 @@ structure InfinityDivisorPresentation (C : ChowSituation.{u}) {X WInf WInf' T : 
   /-- The section whose zero scheme is the divisor at infinity of `W_T`. -/
   divisorSection : Γ(line, ⊤)
   /-- The divisor at infinity of `W_T` is the base change of `W_∞`. -/
-  iso : (Stacks.Divisors.zeroScheme amb line divisorSection).subscheme ≅ pullback pInf t
+  iso : (Stacks.Divisors.zeroScheme amb line divisorSection).subscheme ≅ Limits.pullback pInf t
   /-- That identification lies over the base of the Chow situation. -/
   iso_comp : iso.hom ≫ (pullback.fst pInf t ≫ sWInf) =
     (Stacks.Divisors.zeroScheme amb line divisorSection).subschemeι ≫ ambStructure
   /-- The divisor at infinity of `W'_T`, the zero scheme of the pulled-back section, is the base
   change of `W'_∞`. -/
-  iso' : (pullbackZeroScheme compare line divisorSection).subscheme ≅ pullback (gInf ≫ pInf) t
+  iso' : (pullbackZeroScheme compare line divisorSection).subscheme ≅ Limits.pullback (gInf ≫ pInf) t
   /-- That identification lies over the base of the Chow situation. -/
   iso'_comp : iso'.hom ≫ (pullback.fst (gInf ≫ pInf) t ≫ sWInf') =
     (pullbackZeroScheme compare line divisorSection).subschemeι ≫ (compare ≫ ambStructure)

@@ -41,16 +41,16 @@ namespace Stacks.EtaleCohomology
 which some geometric point has nonzero stalk. -/
 def smallEtaleSupport {X : Scheme.{u}} (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :
     Set X :=
-  {x | ∃ s : GeometricPoint X, s.LiesOver x ∧ ¬ IsZero ((smallEtaleStalkAb s.hom).obj F)}
+  {x | ∃ s : AlgebraicGeometry.GeometricPoint X, s.LiesOver x ∧ ¬ IsZero ((smallEtaleStalkAb s.hom).obj F)}
 
 /-- The support of `F` is contained in `E` exactly when the stalk of `F` vanishes at every
 geometric point whose image does not lie in `E`. -/
 theorem smallEtaleSupport_subset_iff {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (E : Set X) :
     smallEtaleSupport F ⊆ E ↔
-      ∀ s : GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∉ E →
+      ∀ s : AlgebraicGeometry.GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∉ E →
         IsZero ((smallEtaleStalkAb s.hom).obj F) := by
-  have hpt : ∀ s : GeometricPoint X,
+  have hpt : ∀ s : AlgebraicGeometry.GeometricPoint X,
       s.hom default = s.hom (IsLocalRing.closedPoint s.residueField) := fun s =>
     congrArg s.hom (Subsingleton.elim _ _)
   constructor

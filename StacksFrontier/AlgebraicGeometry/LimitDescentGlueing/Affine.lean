@@ -79,11 +79,13 @@ weaker than `Small.{u} I`, and is what the last result below assumes.
 
 @[expose] public section
 
+namespace Stacks
 universe v uI u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine scheme locally of finite presentation over a cofiltered limit of affine schemes with
 affine transition morphisms is the base change of an affine scheme locally of finite presentation
@@ -94,32 +96,32 @@ Stacks Tag 0EY1. The index category is at the universe of the schemes; see
 `AlgebraicGeometry.exists_isPullback_of_isAffine_of_isLimit_of_initiallySmall` for the version
 with the index universes free. -/
 public theorem exists_isPullback_of_isAffine_of_isLimit
-    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, IsAffine (D.obj i)]
-    {X : Scheme.{u}} [IsAffine X] (f : X ⟶ c.pt) [LocallyOfFinitePresentation f] :
-    ∃ (i : I) (Xᵢ : Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
-      IsAffine Xᵢ ∧ LocallyOfFinitePresentation fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
+    {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ c.pt) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    ∃ (i : I) (Xᵢ : AlgebraicGeometry.Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
+      AlgebraicGeometry.IsAffine Xᵢ ∧ AlgebraicGeometry.LocallyOfFinitePresentation fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have : IsAffine c.pt :=
-    have := isAffineHom_π_app D c hc i₀
-    isAffine_of_isAffineHom (c.π.app i₀)
-  obtain ⟨hcol⟩ := nonempty_isColimit_Γ_mapCocone D c hc
+  have : AlgebraicGeometry.IsAffine c.pt :=
+    have := AlgebraicGeometry.isAffineHom_π_app D c hc i₀
+    AlgebraicGeometry.isAffine_of_isAffineHom (c.π.app i₀)
+  obtain ⟨hcol⟩ := AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone D c hc
   obtain ⟨j, A, φ, a, hφ, hpo⟩ :=
     (CommRingCat.exists_isPushout_and_exists_eq_comp_and_exists_comp_eq_of_isColimit hcol).1
-      (Scheme.Γ.obj (.op X)) (Scheme.Γ.map f.op) (Scheme.Hom.finitePresentation_appTop f)
-  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _ hpo
-  refine ⟨j.unop, Spec A, Spec.map φ ≫ (D.obj j.unop).isoSpec.inv, X.isoSpec.hom ≫ Spec.map a,
+      (AlgebraicGeometry.Scheme.Γ.obj (.op X)) (AlgebraicGeometry.Scheme.Γ.map f.op) (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop f)
+  have hpb := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpo
+  refine ⟨j.unop, AlgebraicGeometry.Spec A, AlgebraicGeometry.Spec.map φ ≫ (D.obj j.unop).isoSpec.inv, X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map a,
     inferInstance, ?_, ?_⟩
-  · have h₁ : LocallyOfFinitePresentation (Spec.map φ) :=
-      (LocallyOfFinitePresentation.SpecMap_iff φ).2 hφ
-    have h₂ : LocallyOfFinitePresentation (D.obj j.unop).isoSpec.inv := inferInstance
+  · have h₁ : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map φ) :=
+      (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff φ).2 hφ
+    have h₂ : AlgebraicGeometry.LocallyOfFinitePresentation (D.obj j.unop).isoSpec.inv := inferInstance
     exact MorphismProperty.comp_mem _ _ _ h₁ h₂
-  · have : IsAffine (((Functor.const I).obj c.pt).obj j.unop) := ‹IsAffine c.pt›
+  · have : AlgebraicGeometry.IsAffine (((Functor.const I).obj c.pt).obj j.unop) := ‹AlgebraicGeometry.IsAffine c.pt›
     refine hpb.of_iso' X.isoSpec (Iso.refl _) c.pt.isoSpec (D.obj j.unop).isoSpec ?_ ?_ ?_ ?_
     · simp
-    · exact Scheme.isoSpec_hom_naturality f
+    · exact AlgebraicGeometry.Scheme.isoSpec_hom_naturality f
     · simp
-    · exact Scheme.isoSpec_hom_naturality (c.π.app j.unop)
+    · exact AlgebraicGeometry.Scheme.isoSpec_hom_naturality (c.π.app j.unop)
 
 /-- `AlgebraicGeometry.exists_isPullback_of_isAffine_of_isLimit` with the index universes
 independent of the scheme universe, at the cost of `CategoryTheory.LocallySmall.{u}` and
@@ -127,15 +129,15 @@ independent of the scheme universe, at the cost of `CategoryTheory.LocallySmall.
 @[ega "IV 8.8.3" "essential surjectivity"]
 public theorem exists_isPullback_of_isAffine_of_isLimit_of_initiallySmall
     {I : Type uI} [Category.{v} I] [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, IsAffine (D.obj i)]
-    {X : Scheme.{u}} [IsAffine X] (f : X ⟶ c.pt) [LocallyOfFinitePresentation f] :
-    ∃ (i : I) (Xᵢ : Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
-      IsAffine Xᵢ ∧ LocallyOfFinitePresentation fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ c.pt) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
+    ∃ (i : I) (Xᵢ : AlgebraicGeometry.Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
+      AlgebraicGeometry.IsAffine Xᵢ ∧ AlgebraicGeometry.LocallyOfFinitePresentation fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
   have h₁ : ∀ {a b : CofilteredInitialModel.{u} I} (g : a ⟶ b),
-      IsAffineHom ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
+      AlgebraicGeometry.IsAffineHom ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
     intros; dsimp; infer_instance
-  have h₂ : ∀ a, IsAffine ((fromCofilteredInitialModel.{u} I ⋙ D).obj a) := by
+  have h₂ : ∀ a, AlgebraicGeometry.IsAffine ((fromCofilteredInitialModel.{u} I ⋙ D).obj a) := by
     intro a; dsimp; infer_instance
   obtain ⟨a, Xᵢ, fᵢ, g, h⟩ := exists_isPullback_of_isAffine_of_isLimit
     (fromCofilteredInitialModel.{u} I ⋙ D) _
@@ -163,22 +165,22 @@ implied by affineness. -/
   sga "4 VII 5.2" "b, special case"]
 public theorem exists_model_of_locallyOfFinitePresentation_of_isAffine
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [FinallySmall.{u} I]
-    (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, IsAffine (D.obj i)]
-    (c : Cone D) (hc : IsLimit c) (X : Over c.pt) [IsAffine X.left]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
+    (c : Cone D) (hc : IsLimit c) (X : Over c.pt) [AlgebraicGeometry.IsAffine X.left]
     (hXqc : CompactSpace X.left) (hXqs : QuasiSeparatedSpace X.left)
-    (hX : LocallyOfFinitePresentation X.hom) :
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) :
     ∃ (i : I) (Xᵢ : Over (D.obj (.op i))),
       CompactSpace Xᵢ.left ∧ QuasiSeparatedSpace Xᵢ.left ∧
-        LocallyOfFinitePresentation Xᵢ.hom ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app (.op i))).obj Xᵢ) := by
   -- The two quasi-compactness hypotheses follow from affineness; they are the source's.
   have := hXqc
   have := hXqs
-  have : LocallyOfFinitePresentation X.hom := hX
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX
   obtain ⟨i, Xᵢ, fᵢ, g, hXᵢ, hfᵢ, hpb⟩ :=
     exists_isPullback_of_isAffine_of_isLimit_of_initiallySmall D c hc X.hom
-  have : IsAffine Xᵢ := hXᵢ
+  have : AlgebraicGeometry.IsAffine Xᵢ := hXᵢ
   refine ⟨i.unop, Over.mk fᵢ, inferInstanceAs (CompactSpace Xᵢ),
     inferInstanceAs (QuasiSeparatedSpace Xᵢ), hfᵢ, ⟨Over.isoMk hpb.isoPullback ?_⟩⟩
   simp
@@ -186,3 +188,4 @@ public theorem exists_model_of_locallyOfFinitePresentation_of_isAffine
 end LimitDescent
 
 end AlgebraicGeometry
+end Stacks

@@ -43,7 +43,7 @@ universe u
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open scoped AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -54,22 +54,22 @@ open AlgebraicGeometry.SheafOfModules.Submodule in
 own sectionwise kernel, compatibly with the quotient projection. -/
 public theorem exists_cokernelIso_of_kernelSubmodule_eq {M N : X.Modules} (p : M ⟶ N) [Epi p]
     (K : M.Submodule) (hK : AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p = K) :
-    ∃ e : cokernel K.ιModules ≅ N, cokernel.π K.ιModules ≫ e.hom = p := by
+    ∃ e : cokernel (ιModules K) ≅ N, cokernel.π (ιModules K) ≫ e.hom = p := by
   subst hK
-  have hzero : (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p).ιModules ≫ p = 0 :=
+  have hzero : (ιModules (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p)) ≫ p = 0 :=
     ιModules_kernelSubmodule_comp p
   have hkι : (kernelIso p).inv ≫
-      (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p).ιModules = kernel.ι p := by
+      (ιModules (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p)) = kernel.ι p := by
     rw [← kernelIso_hom_comp_ι p, Iso.inv_hom_id_assoc]
   have hι : kernel.ι p ≫
-      cokernel.π (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p).ιModules = 0 := by
+      cokernel.π (ιModules (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p)) = 0 := by
     rw [← hkι, Category.assoc, cokernel.condition, comp_zero]
   refine ⟨⟨cokernel.desc _ p hzero,
     Abelian.epiDesc p
-      (cokernel.π (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p).ιModules) hι, ?_, ?_⟩,
+      (cokernel.π (ιModules (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p))) hι, ?_, ?_⟩,
     cokernel.π_desc _ _ _⟩
   · refine (cancel_epi
-      (cokernel.π (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p).ιModules)).mp ?_
+      (cokernel.π (ιModules (AlgebraicGeometry.RegularIdealSheaf.kernelSubmodule p)))).mp ?_
     rw [Category.comp_id, ← Category.assoc, cokernel.π_desc, Abelian.comp_epiDesc]
   · refine (cancel_epi p).mp ?_
     rw [Category.comp_id, ← Category.assoc, Abelian.comp_epiDesc, cokernel.π_desc]
@@ -144,7 +144,7 @@ public theorem exists_idealPowerQuotientIso_of_affine_ker (I : X.IdealSheafData)
 annihilated by the successive ideal powers, whose transitions are epimorphisms with the expected
 kernel over every affine open, is a coherent adic system along `I`. -/
 public theorem isCoherentAdicSystem_of_affine_ker (I : X.IdealSheafData) (F : ℕᵒᵖ ⥤ X.Modules)
-    (hcoh : ∀ n : ℕ, SheafOfModules.IsCoherent.{u} (F.obj (op n)))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)))
     (hann : ∀ n : ℕ, idealPowerMultiple I (n + 1) (F.obj (op n)) = ⊥)
     (hepi : ∀ n : ℕ, Epi (F.map (homOfLE (Nat.le_succ n)).op))
     (hker : ∀ (n : ℕ) (U : X.affineOpens),
@@ -162,7 +162,7 @@ along `I`. -/
 public theorem isCoherentAdicSystem_of_basis_ker (I : X.IdealSheafData) (F : ℕᵒᵖ ⥤ X.Modules)
     (S : Set X.affineOpens)
     (hS : ∀ (W : X.Opens) (x : X), x ∈ W → ∃ V ∈ S, x ∈ V.val ∧ V.val ≤ W)
-    (hcoh : ∀ n : ℕ, SheafOfModules.IsCoherent.{u} (F.obj (op n)))
+    (hcoh : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)))
     (hann : ∀ n : ℕ, idealPowerMultiple I (n + 1) (F.obj (op n)) = ⊥)
     (hepi : ∀ n : ℕ, Epi (F.map (homOfLE (Nat.le_succ n)).op))
     (hker : ∀ n : ℕ, ∀ V ∈ S,

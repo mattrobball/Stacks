@@ -43,14 +43,16 @@ comparison identity `h` is untouched, and its frontier remains
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 universe u v
 
 namespace HomologicalComplex₂.TotalMap
+open scoped _root_.HomologicalComplex₂
 
 /-- The degree-`n` component of `totalIso` is `totalMapf`. -/
 public theorem totalIso_hom_f
@@ -88,6 +90,7 @@ public theorem ιTotal_mapIso_trans_totalIso_hom
 end HomologicalComplex₂.TotalMap
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 /-- **The summand formula for the comparison of restriction of scalars with the total tensor
 product.**  On the antidiagonal summand of bidegree `(p, q)`,
@@ -113,3 +116,4 @@ public theorem ι_restrictScalarsTensorComplexIso_hom
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

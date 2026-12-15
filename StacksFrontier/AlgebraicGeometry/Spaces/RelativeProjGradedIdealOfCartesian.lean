@@ -37,13 +37,15 @@ product with a section lying in `P_n` along a covering sieve lies in `P` along t
 * [Stacks Project, Tag 085M](https://stacks.math.columbia.edu/tag/085M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u}) (P : ∀ n : ℤ, (s.algebra.piece n).val.Submodule)
 
@@ -86,7 +88,7 @@ variable
     {x : (s.algebra.piece i).val.obj V} (b : (s.algebra.piece j).val.obj V),
     x ∈ (P i).obj V → (s.algebra.mul i j).app V x b ∈ (P (i + j)).obj V)
   (hcart : ∀ (n : ℤ) {U V : SmallEtale s.site s.base s.containsBase s.space.obj},
-    IsAffine (chartScheme U) → IsAffine (chartScheme V) → ∀ φ : V ⟶ U,
+    AlgebraicGeometry.IsAffine (chartScheme U) → AlgebraicGeometry.IsAffine (chartScheme V) → ∀ φ : V ⟶ U,
     (P n).obj (op V) ≤
         Submodule.span (chartRing s.site s.base s.containsBase s.space.obj s.space.property V)
       (chartRestrictLinear (s.algebra.piece n) φ ''
@@ -113,7 +115,7 @@ theorem gradedIdealOfCartesian_piece (n : ℤ) :
 
 /-- **Over an affine chart the sections of `gradedIdealOfCartesian` are those of `P_n`.** -/
 theorem gradedIdealOfCartesian_obj_of_isAffine (n : ℤ)
-    {U : SmallEtale s.site s.base s.containsBase s.space.obj} (hU : IsAffine (chartScheme U)) :
+    {U : SmallEtale s.site s.base s.containsBase s.space.obj} (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     ((gradedIdealOfCartesian s P hmul_left hmul_right hcart).piece n).obj (op U) =
       (P n).obj (op U) :=
   sheafifySubmodule_obj_eq_of_isAffine
@@ -140,3 +142,4 @@ theorem mem_gradedIdealOfCartesian_iff (n : ℤ)
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

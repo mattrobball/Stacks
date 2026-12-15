@@ -74,9 +74,10 @@ whole computation, between the comparison map at `(quotient _ _).obj I` and the 
 * [Stacks Project, Tag 0A76](https://stacks.math.columbia.edu/tag/0A76)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DerivedCategoryComparisons
   (mapDerivedCategoryFactorsh_hom_app_comp_quotientCompQhIso_hom)
 
@@ -113,13 +114,13 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app_quotie
         DerivedCategory.Qh.map
           ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
               (ComplexShape.up ℤ)).map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I)) := by
   have h := S.derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app
     ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
       (ComplexShape.up ℤ)).obj I)
-  rw [Adjunction.mapHomotopyCategoryAdjunction_counit_app_quotient] at h
+  rw [CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_counit_app_quotient] at h
   exact h
 
 /-- The cochain-level derived-functor comparison map of sheaf Hom with exact support at a cochain
@@ -181,7 +182,7 @@ private theorem derivedTrace_keyStep
         (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
           DerivedCategory.Q.map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I) := by
   have hnat : (modulePushforward S.i).mapDerivedCategory.map
@@ -211,12 +212,12 @@ private theorem derivedTrace_keyStep
         (ComplexShape.up ℤ)).obj
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫ t)
     (DerivedCategory.quotientCompQhIso_hom_naturality
-      ((Adjunction.mapHomologicalComplexAdjunction
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         S.modulePushforwardSheafHomExactSupportAdjunction
           (ComplexShape.up ℤ)).counit.app I))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun t => t ≫ DerivedCategory.Q.map
-      ((Adjunction.mapHomologicalComplexAdjunction
+      ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         S.modulePushforwardSheafHomExactSupportAdjunction
           (ComplexShape.up ℤ)).counit.app I))
     (mapDerivedCategoryFactorsh_hom_app_comp_quotientCompQhIso_hom (modulePushforward S.i)
@@ -237,7 +238,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app_Q
       (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
         DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction
               (ComplexShape.up ℤ)).counit.app I) := by
   rw [S.derivedSheafHomExactSupportCochainComparison_app_eq I,
@@ -267,7 +268,7 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app_Q_of_i
         (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
           DerivedCategory.Q.map
-            ((Adjunction.mapHomologicalComplexAdjunction
+            ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction
                 (ComplexShape.up ℤ)).counit.app I) := by
   have h : (S.derivedSheafHomExactSupportKInjectiveIso I).hom ≫
@@ -279,3 +280,4 @@ theorem derivedModulePushforwardSheafHomExactSupportAdjunction_counit_app_Q_of_i
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

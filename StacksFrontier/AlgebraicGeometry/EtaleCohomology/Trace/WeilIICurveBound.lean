@@ -51,7 +51,7 @@ from the bound along every embedding
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -59,7 +59,7 @@ namespace Stacks.EtaleCohomology
 
 section DualCharpoly
 
-open Polynomial
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 /-- `dualCharpoly` is multiplicative. -/
 public theorem dualCharpoly_mul {F : Type*} [Field F] (P Q : F[X]) :
@@ -127,7 +127,7 @@ end DualCharpoly
 section Pointwise
 
 variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [ConnectedSpace X]
-  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : GeometricPoint X)
+  (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : AlgebraicGeometry.GeometricPoint X)
   {K : Type*} [Field K] {r : ℕ}
 
 /-- **Pointwise `ι`-mixedness of weights `≤ w`** (Weil II 1.2.2) of a representation
@@ -136,7 +136,7 @@ elements: at every closed point `y`, every complex root of the characteristic po
 geometric Frobenius `ρ(F_y)` read along `ι` has absolute value `q ^ (deg y · w' / 2)` for some
 integer `w' ≤ w`. -/
 public def IsPointwiseMixedOfWeightLE (q : ℕ) (ι : K →+* ℂ) (w : ℤ)
-    (ρ : EtaleFundamentalGroup X x →* GL (Fin r) K) : Prop :=
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K) : Prop :=
   ∀ (y : closedPoints X) (z : ℂ),
     (((ρ (geometricFrobeniusFamily f x y) : GL (Fin r) K) :
       Matrix (Fin r) (Fin r) K).charpoly.map ι).IsRoot z →
@@ -148,8 +148,8 @@ i.e. there is a continuous `ρ' : π₁(X, x̄) → GL_{r'}(K)` such that at eve
 characteristic polynomial of `(ρ ⊕ ρ')(F_y)`, the product of those of `ρ(F_y)` and `ρ'(F_y)`, has
 coefficients which `ι` maps into `ℝ`. -/
 public def IsIotaRealizable [TopologicalSpace K] (ι : K →+* ℂ)
-    (ρ : EtaleFundamentalGroup X x →* GL (Fin r) K) : Prop :=
-  ∃ (r' : ℕ) (ρ' : EtaleFundamentalGroup X x →* GL (Fin r') K), Continuous ρ' ∧
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K) : Prop :=
+  ∃ (r' : ℕ) (ρ' : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r') K), Continuous ρ' ∧
     ∀ (y : closedPoints X) (n : ℕ),
       ι (((((ρ (geometricFrobeniusFamily f x y) : GL (Fin r) K) :
           Matrix (Fin r) (Fin r) K).charpoly *
@@ -160,7 +160,7 @@ variable {f x}
 
 /-- Pointwise mixedness is monotone in the weight. -/
 public theorem IsPointwiseMixedOfWeightLE.mono {q : ℕ} {ι : K →+* ℂ} {w w₂ : ℤ}
-    {ρ : EtaleFundamentalGroup X x →* GL (Fin r) K} (h : IsPointwiseMixedOfWeightLE f x q ι w ρ)
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K} (h : IsPointwiseMixedOfWeightLE f x q ι w ρ)
     (hw : w ≤ w₂) : IsPointwiseMixedOfWeightLE f x q ι w₂ ρ := fun y z hz =>
   let ⟨w', hw', hz'⟩ := h y z hz
   ⟨w', hw'.trans hw, hz'⟩
@@ -168,7 +168,7 @@ public theorem IsPointwiseMixedOfWeightLE.mono {q : ℕ} {ι : K →+* ℂ} {w w
 /-- Pointwise mixedness only sees `ι` on the coefficients of the Frobenius characteristic
 polynomials: it passes to any `ι₁` agreeing with `ι` there. -/
 public theorem IsPointwiseMixedOfWeightLE.of_eq_on_coeff {q : ℕ} {ι ι₁ : K →+* ℂ} {w : ℤ}
-    {ρ : EtaleFundamentalGroup X x →* GL (Fin r) K} (h : IsPointwiseMixedOfWeightLE f x q ι w ρ)
+    {ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K} (h : IsPointwiseMixedOfWeightLE f x q ι w ρ)
     (heq : ∀ (y : closedPoints X) (n : ℕ),
       ι (((ρ (geometricFrobeniusFamily f x y) : GL (Fin r) K) :
         Matrix (Fin r) (Fin r) K).charpoly.coeff n) =
@@ -188,7 +188,7 @@ public theorem IsPointwiseMixedOfWeightLE.of_eq_on_coeff {q : ℕ} {ι ι₁ : K
 Frobenius elements is pointwise `ι`-mixed of weights `≤ 0`: its Frobenius eigenvalues have
 absolute value `1 = q ^ 0`. -/
 public theorem HasDeligneConclusions.isPointwiseMixedOfWeightLE [TopologicalSpace K] [CharZero K]
-    {p q : ℕ} {ι : K →+* ℂ} {ρ : EtaleFundamentalGroup X x →* GL (Fin r) K}
+    {p q : ℕ} {ι : K →+* ℂ} {ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K}
     (h : HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) :
     IsPointwiseMixedOfWeightLE f x q ι 0 ρ := fun y z hz =>
   ⟨0, le_rfl, by rw [h.norm_eq_one y z hz]; simp⟩
@@ -199,7 +199,7 @@ witness its contragredient: the Frobenius eigenvalues of `ρ^∨` are the invers
 which are their complex conjugates since they have absolute value `1`, so the characteristic
 polynomial of `(ρ ⊕ ρ^∨)(F_y)` is real along `ι`. -/
 public theorem HasDeligneConclusions.isIotaRealizable [TopologicalSpace K] [CharZero K]
-    {p : ℕ} {ι : K →+* ℂ} {ρ : EtaleFundamentalGroup X x →* GL (Fin r) K} (hρ : Continuous ρ)
+    {p : ℕ} {ι : K →+* ℂ} {ρ : AlgebraicGeometry.EtaleFundamentalGroup X x →* GL (Fin r) K} (hρ : Continuous ρ)
     (h : HasDeligneConclusions (geometricFrobeniusFamily f x) p ι ρ) :
     IsIotaRealizable f x ι ρ := by
   refine ⟨r, Stacks.EtaleCohomology.contragredient ρ, continuous_contragredient hρ, fun y n => ?_⟩
@@ -230,25 +230,25 @@ object of a bounded big étale site `B`), every prime `ℓ ≠ p`, every continu
 `π_U^*` on `Hⁱ_c(U_k̄, ℱ_ρ ⊗ ℚ_ℓ)`, read along `ι`, has absolute value `q ^ (w' / 2)` for an
 integer `w' ≤ w + i`. -/
 public def WeilIICurveBound : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj) {r : ℕ} (ρ : EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ])
+    (x : AlgebraicGeometry.GeometricPoint U.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ])
     (hρ : Continuous ρ) (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ),
     IsPointwiseMixedOfWeightLE f x (p ^ n) ι w ρ → IsIotaRealizable f x ι ρ →
     ∀ (i : ℤ) [FiniteDimensional ℚ_[ℓ]

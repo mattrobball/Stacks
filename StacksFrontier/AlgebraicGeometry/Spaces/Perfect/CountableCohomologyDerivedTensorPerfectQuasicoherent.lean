@@ -26,6 +26,7 @@ derived tensor product by Stacks 08F5
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -36,15 +37,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived tensor product of a quasi-coherent object with a perfect one is
 quasi-coherent.**  For `K` in `D_QCoh(𝒪_X)`, `E` a perfect object of `D(𝒪_X)` and any derived
@@ -66,3 +68,4 @@ theorem qcohDerived_derivedTensor_of_isPerfect (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

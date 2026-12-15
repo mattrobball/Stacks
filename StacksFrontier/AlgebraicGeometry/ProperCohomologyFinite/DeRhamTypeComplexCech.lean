@@ -55,16 +55,18 @@ since `A` is Noetherian; this gives the finiteness. The vanishing is
 * [Stacks Project, Tag 0FLY](https://stacks.math.columbia.edu/tag/0FLY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.DeRhamDirectImage Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamTypeComplex
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### The rings -/
 
@@ -87,7 +89,7 @@ def inverseImageBaseRingHom :
 theorem inverseImageBaseRingMap_comp_inverseImageBaseRingHom :
     ((inverseImageBaseRingMap f).hom.app (op ⊤)).hom.comp (inverseImageBaseRingHom f) =
       f.appTop.hom := by
-  have h := PresheafedSpace.congr_app
+  have h := AlgebraicGeometry.PresheafedSpace.congr_app
     (congrArg InducedCategory.Hom.hom (toInverseImageBase_comp f)) (op ⊤)
   ext a
   refine (congrArg (fun φ => (CommRingCat.Hom.hom φ) a) h).trans ?_
@@ -110,12 +112,12 @@ the Čech complex of `M` read as a sheaf of `f^{-1}𝒪_S`-modules is `H^p(X, M)
 along that map (`cechComplexRestrictScalarsIso`), restriction of scalars is exact, and the Čech
 cohomology over `𝒪_X` is `H^p(X, M)` by [Stacks, Tag 01XD]. -/
 def cechHomologyRestrictScalarsIso
-    (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, U (s j)))
+    (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ j, U (s j)))
     (M : X.Modules) [M.IsQuasicoherent] (p : ℕ) :
     ((cechComplexIntFunctor (inverseImageBaseRing f) ⊤ U hU).obj
         ((pushforward (toInverseImageBase f)).obj M)).homology (p : ℤ) ≅
       (ModuleCat.restrictScalars ((inverseImageBaseRingMap f).hom.app (op ⊤)).hom).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived p).obj M) :=
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived p).obj M) :=
   haveI := Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars
     ((inverseImageBaseRingMap f).hom.app (op ⊤)).hom
   HomologicalComplex.extendHomologyIso _ embeddingUpNat (embeddingUpNat_f p) ≪≫
@@ -133,8 +135,8 @@ end Cech
 /-- **A scheme proper over an affine scheme has affine diagonal**: it is separated, as the
 composite of the separated morphisms `X ⟶ S ⟶ Spec ℤ`, and the diagonal of a separated scheme is
 a closed immersion. -/
-theorem isAffineHom_diagonal_of_isProper [IsAffine S] [IsProper f] :
-    IsAffineHom (pullback.diagonal (terminal.from X)) := by
+theorem isAffineHom_diagonal_of_isProper [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsProper f] :
+    AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := by
   rw [← terminal.hom_ext (f ≫ terminal.from S) (terminal.from X)]
   infer_instance
 
@@ -168,21 +170,21 @@ def totalCechComplexHomologyIso (K : CochainComplex (SheafOfModules.{u} (inverse
     ((cechBicomplex (inverseImageBaseRing f) ⊤ U hU K).totalFlipIso (up ℤ))
 
 /-- The ring of global sections of a locally Noetherian scheme that is affine is Noetherian. -/
-private theorem isNoetherianRing_of_isLocallyNoetherian (S : Scheme.{u}) [IsAffine S]
-    [IsLocallyNoetherian S] : IsNoetherianRing Γ(S, ⊤) :=
-  IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top S⟩
+private theorem isNoetherianRing_of_isLocallyNoetherian (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsLocallyNoetherian S] : IsNoetherianRing Γ(S, ⊤) :=
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
 
 /-- **The column cohomology is finite**: for a coherent `𝒪_X`-module `M` and a cover with
 affine finite intersections, every cohomology module of the Čech complex of `M` read over
 `f^{-1}𝒪_S` is finite over `Γ(S, 𝒪_S)`. In nonnegative degree it is `H^p(X, M)`
 (`cechHomologyRestrictScalarsIso`), finite by [Stacks, Tag 02O6]. -/
-theorem finiteOver_homology_cechComplexInt [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
-    (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ j, U (s j)))
-    (M : X.Modules) [M.IsCoherent] (p : ℤ) :
+theorem finiteOver_homology_cechComplexInt [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f]
+    (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ j, U (s j)))
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] (p : ℤ) :
     finiteOver (inverseImageBaseRingHom f)
       (((cechComplexIntFunctor (inverseImageBaseRing f) ⊤ U hU).obj
         ((pushforward (toInverseImageBase f)).obj M)).homology p) := by
-  have : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
+  have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   have := isNoetherianRing_of_isLocallyNoetherian S
   have := isSerreClass_finiteOver.{u} (inverseImageBaseRingHom f)
   rcases lt_or_ge p 0 with hp | hp
@@ -203,15 +205,15 @@ theorem finiteOver_homology_cechComplexInt [IsAffine S] [IsLocallyNoetherian S] 
 `𝒪_X`-module `M` on a scheme with affine diagonal and a cover by `t` affine opens, the Čech
 complex of `M` read over `f^{-1}𝒪_S` is exact in degrees `≥ t`. It computes `H^p(X, M)`
 (`cechHomologyRestrictScalarsIso`), which vanishes for `p ≥ t` by [Stacks, Tag 01XI]. -/
-theorem exactAt_cechComplexInt [IsAffineHom (pullback.diagonal (terminal.from X))] [Finite I]
-    (hUaff : ∀ i, IsAffineOpen (U i)) (M : X.Modules) [M.IsQuasicoherent] (p : ℤ)
+theorem exactAt_cechComplexInt [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] [Finite I]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (M : X.Modules) [M.IsQuasicoherent] (p : ℤ)
     (hp : (Nat.card I : ℤ) ≤ p) :
     ((cechComplexIntFunctor (inverseImageBaseRing f) ⊤ U hU).obj
         ((pushforward (toInverseImageBase f)).obj M)).ExactAt p := by
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (le_trans (Int.natCast_nonneg _) hp)
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   refine IsZero.of_iso ?_ (cechHomologyRestrictScalarsIso f U hU
-    (fun _ s => IsAffineOpen.iInf fun j => hUaff (s j)) M n)
+    (fun _ s => AlgebraicGeometry.IsAffineOpen.iInf fun j => hUaff (s j)) M n)
   refine Functor.map_isZero _ ?_
   let e := Finite.equivFin I
   refine Stacks.Cohomology.Cech.isZero_rightDerived_evaluation_of_isZero_hgroup X ⊤ M n ?_
@@ -231,11 +233,11 @@ The column cohomology `Ȟ^p(𝒰, K^q) = H^p(X, K^q)` is finite (`finiteOver_hom
 finite modules over the Noetherian ring `Γ(S, 𝒪_S)` form a weak Serre class, and a weak Serre
 class containing the column cohomology of a diagonally finite double complex contains the
 cohomology of its total complex. -/
-theorem moduleFinite_homology_totalCechComplex [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
-    (hUaff : ∀ i, IsAffineOpen (U i))
+theorem moduleFinite_homology_totalCechComplex [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (K : CochainComplex (SheafOfModules.{u} (inverseImageBaseRing f)) ℤ)
     (a : ℤ) [K.IsStrictlyGE a]
-    (hK : ∀ q, ∃ M : X.Modules, M.IsCoherent ∧
+    (hK : ∀ q, ∃ M : X.Modules, (Root.SheafOfModules.IsCoherent M) ∧
       Nonempty (K.X q ≅ (pushforward (toInverseImageBase f)).obj M))
     (j : ℤ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars (inverseImageBaseRingHom f)).obj
@@ -257,7 +259,7 @@ theorem moduleFinite_homology_totalCechComplex [IsAffine S] [IsLocallyNoetherian
     refine P.prop_of_iso ((HomologicalComplex.homologyFunctor _ (up ℤ) p).mapIso
       ((cechComplexIntFunctor (inverseImageBaseRing f) ⊤ U hU).mapIso e)).symm ?_
     exact finiteOver_homology_cechComplexInt f U hU
-      (fun _ s => IsAffineOpen.iInf fun j => hUaff (s j)) M p
+      (fun _ s => AlgebraicGeometry.IsAffineOpen.iInf fun j => hUaff (s j)) M p
   exact P.prop_of_iso (totalCechComplexHomologyIso f U hU K j).symm
     (weakSerre_homology_total B hB P hcol j)
 
@@ -269,8 +271,8 @@ terms is a quasi-coherent `𝒪_X`-module read over `f^{-1}𝒪_S`. Then the tot
 double complex has no cohomology in degrees `> b + t - 1`: the columns `Č^•(𝒰, K^q)` are exact
 above `t - 1` (`exactAt_cechComplexInt`), which is
 `AlgebraicGeometry.DeRhamTypeComplex.isZero_homology_total_of_exactAt`. -/
-theorem isZero_homology_totalCechComplex [IsAffineHom (pullback.diagonal (terminal.from X))]
-    [Finite I] (hUaff : ∀ i, IsAffineOpen (U i))
+theorem isZero_homology_totalCechComplex [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    [Finite I] (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i))
     (K : CochainComplex (SheafOfModules.{u} (inverseImageBaseRing f)) ℤ) (a b : ℤ)
     [K.IsStrictlyGE a]
     [K.IsStrictlyLE b]
@@ -300,3 +302,4 @@ end Total
 end AlgebraicGeometry.DeRhamTypeComplex
 
 end
+end Stacks

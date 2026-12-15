@@ -29,13 +29,15 @@ it.
 * [Stacks Project, Tag 015J](https://stacks.math.columbia.edu/tag/015J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -87,9 +89,9 @@ theorem exists_pages_derivedCompletion_globalSections_of_forall_isNilpotent
     (hnil : ∀ (V : X.C) (g : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op V)),
       g ∈ 𝓘.toSubmodule.obj (op V) → IsNilpotent g)
     (F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (Ires : ((CochainComplex.singleFunctor
+    (Ires : (CochainComplex.CartanEilenbergResolution ((CochainComplex.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).obj
-      F).CartanEilenbergResolution) :
+      F))) :
     letI : (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X 𝓘)).IsRightAdjoint :=
       isRightAdjoint_ι_isDerivedComplete_of_forall_isNilpotent X 𝓘 hnil
     let L := (((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
@@ -141,3 +143,4 @@ theorem exists_pages_derivedCompletion_globalSections_of_forall_isNilpotent
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

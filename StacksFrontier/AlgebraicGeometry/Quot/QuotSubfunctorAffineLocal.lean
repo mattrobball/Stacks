@@ -39,15 +39,17 @@ by a condition that is local on the test scheme, once the Quot presheaf itself i
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **A model of a sheaf subfunctor of the Quot presheaf is a sheaf**: its universe lift is
 isomorphic to the subfunctor, and the universe lift reflects the sheaf condition. -/
@@ -76,7 +78,7 @@ algebraic space proper over `B`. -/
 theorem isProperAlgebraicSpaceOver_of_isAffine (Q : Subfunctor D.quotSitePresheaf)
     (hQ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Q.toFunctor) (M : D.SubfunctorModel Q)
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ M.presheaf) (q : Z ⟶ W),
           IsPullback s (yoneda.map q) M.toBase ξ ∧
             _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map q)) :
@@ -87,3 +89,4 @@ theorem isProperAlgebraicSpaceOver_of_isAffine (Q : Subfunctor D.quotSitePreshea
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

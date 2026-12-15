@@ -35,11 +35,13 @@ colimit of maps of coherent modules.
 
 @[expose] public section
 
-open CategoryTheory Category Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory Category Limits Cardinal
 
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
@@ -51,7 +53,7 @@ namespace ArrowGenerators
 variable (φ : Arrow C)
 
 /-- The category of `P`-arrows over a fixed arrow `φ`. -/
-abbrev J := CostructuredArrow P.arrow.ι φ
+abbrev J := CostructuredArrow (ObjectProperty.arrow P).ι φ
 
 /-- The category of `P`-objects over the source of `φ`. -/
 abbrev J₁ := CostructuredArrow P.ι φ.left
@@ -63,7 +65,7 @@ variable {P φ}
 
 /-- Constructor for objects of `J P φ`. -/
 abbrev J.mk (a : Arrow C) (ha₁ : P a.left) (ha₂ : P a.right) (u : a ⟶ φ) : J P φ :=
-  CostructuredArrow.mk (Y := (⟨a, ha₁, ha₂⟩ : P.arrow.FullSubcategory)) u
+  CostructuredArrow.mk (Y := (⟨a, ha₁, ha₂⟩ : (ObjectProperty.arrow P).FullSubcategory)) u
 
 /-- Constructor for morphisms of `J P φ`. -/
 abbrev J.homMk {j j' : J P φ} (m : j.left.obj ⟶ j'.left.obj) (h : m ≫ j'.hom = j.hom) :
@@ -185,7 +187,7 @@ variable [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasInitial C]
   [P.IsClosedUnderColimitsOfShape (Discrete WalkingPair)]
   [P.IsClosedUnderColimitsOfShape WalkingParallelPair]
   [P.IsClosedUnderColimitsOfShape (Discrete PEmpty.{1})]
-  (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
+  (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
 
 include hP hgen
 
@@ -202,7 +204,7 @@ theorem final_π₁ : (π₁ P φ).Final := by
       (d.hom ≫ φ.hom)
     exact ⟨J.mk (Arrow.mk g) d.left.property (hpres i)
       (Arrow.homMk d.hom (pres.ι.app i) hg.symm),
-      ⟨CostructuredArrow.homMk (𝟙 d.left) (by rw [Functor.map_id, id_comp]; rfl)⟩⟩
+      ⟨CostructuredArrow.homMk (𝟙 d.left) (by rw [CategoryTheory.Functor.map_id, id_comp]; rfl)⟩⟩
   · let a := c.left.obj
     let δ : d.left.obj ⟶ a.left := s.left.hom - s'.left.hom
     have hw : c.hom.left ≫ φ.hom = a.hom ≫ c.hom.right := Arrow.w c.hom
@@ -232,7 +234,7 @@ theorem final_π₂ : (π₂ P φ).Final := by
   refine ⟨fun d ↦ ?_, fun {d c} s s' ↦ ?_⟩
   · exact ⟨J.mk (Arrow.mk (initial.to d.left.obj)) (prop_initial (P := P)) d.left.property
       (Arrow.homMk (initial.to φ.left) d.hom (initial.hom_ext _ _)),
-      ⟨CostructuredArrow.homMk (𝟙 d.left) (by rw [Functor.map_id, id_comp]; rfl)⟩⟩
+      ⟨CostructuredArrow.homMk (𝟙 d.left) (by rw [CategoryTheory.Functor.map_id, id_comp]; rfl)⟩⟩
   · let a := c.left.obj
     let δ : d.left.obj ⟶ a.right := s.left.hom - s'.left.hom
     have hw : c.hom.left ≫ φ.hom = a.hom ≫ c.hom.right := Arrow.w c.hom
@@ -248,7 +250,7 @@ theorem final_π₂ : (π₂ P φ).Final := by
 
 /-- **The arrows between `P`-objects are dense in `Arrow C`**: every arrow is the colimit of the
 canonical diagram of arrows between `P`-objects over it. -/
-theorem arrow_ι_isDense : P.arrow.ι.IsDense := by
+theorem arrow_ι_isDense : (ObjectProperty.arrow P).ι.IsDense := by
   have := isDense_ι P hP hgen
   refine ⟨fun φ ↦ ?_⟩
   have := final_π₁ P φ hP hgen
@@ -266,7 +268,7 @@ variable [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasInitial C]
   [P.IsClosedUnderColimitsOfShape WalkingParallelPair]
   [P.IsClosedUnderColimitsOfShape (Discrete PEmpty.{1})]
   [LocallySmall.{w} P.FullSubcategory]
-  (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
+  (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)
 
 omit [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasInitial C]
   [P.IsClosedUnderColimitsOfShape (Discrete WalkingPair)]
@@ -284,7 +286,7 @@ omit [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasInitial C]
   [P.IsClosedUnderColimitsOfShape (Discrete PEmpty.{1})] in
 variable (P) in
 /-- The full subcategory of `P`-arrows in `Arrow C` is `w`-locally small. -/
-theorem locallySmall_arrow : LocallySmall.{w} P.arrow.FullSubcategory where
+theorem locallySmall_arrow : LocallySmall.{w} (ObjectProperty.arrow P).FullSubcategory where
   hom_small f g := by
     have : Small.{w} (f.obj.left ⟶ g.obj.left) :=
       small_hom_of_mem (P := P) f.property.1 g.property.1
@@ -318,9 +320,9 @@ theorem finallySmall_J : FinallySmall.{w} (J P φ) := by
   let s : Set (J P φ) := Set.range f
   have hs : ∀ c : J P φ, ∃ c' ∈ s, Nonempty (c ⟶ c') := by
     intro c
-    have hA : IsFinitelyPresentable.{w} (P.arrow.ι.obj c.left).left := hP _ c.left.property.1
-    have hB : IsFinitelyPresentable.{w} (P.arrow.ι.obj c.left).right := hP _ c.left.property.2
-    have hw : c.hom.left ≫ φ.hom = (P.arrow.ι.obj c.left).hom ≫ c.hom.right := Arrow.w c.hom
+    have hA : IsFinitelyPresentable.{w} ((ObjectProperty.arrow P).ι.obj c.left).left := hP _ c.left.property.1
+    have hB : IsFinitelyPresentable.{w} ((ObjectProperty.arrow P).ι.obj c.left).right := hP _ c.left.property.2
+    have hw : c.hom.left ≫ φ.hom = ((ObjectProperty.arrow P).ι.obj c.left).hom ≫ c.hom.right := Arrow.w c.hom
     obtain ⟨i, g₁, hg₁⟩ := IsFinitelyPresentable.exists_hom_of_isColimit pX.isColimit c.hom.left
     have hXi : IsFinitelyPresentable.{w} (pX.diag.obj i) := hP _ (hpX i)
     obtain ⟨i₁, b, hb : b ≫ pY.ι.app i₁ = pX.ι.app i ≫ φ.hom⟩ :=
@@ -330,7 +332,7 @@ theorem finallySmall_J : FinallySmall.{w} (J P φ) := by
     change g₁ ≫ pX.ι.app i = c.hom.left at hg₁
     have : IsCardinalFiltered I' ℵ₀ := (isCardinalFiltered_aleph0_iff I').2 inferInstance
     obtain ⟨k, α, hα⟩ := IsCardinalPresentable.exists_eq_of_isColimit' ℵ₀ pY.isColimit
-      ((P.arrow.ι.obj c.left).hom ≫ g₂ ≫ pY.diag.map (IsFiltered.rightToMax i₁ i₂))
+      (((ObjectProperty.arrow P).ι.obj c.left).hom ≫ g₂ ≫ pY.diag.map (IsFiltered.rightToMax i₁ i₂))
       (g₁ ≫ b ≫ pY.diag.map (IsFiltered.leftToMax i₁ i₂)) (by
         change (_ ≫ _ ≫ _) ≫ pY.ι.app (IsFiltered.max i₁ i₂) =
           (_ ≫ _ ≫ _) ≫ pY.ι.app (IsFiltered.max i₁ i₂)
@@ -340,7 +342,7 @@ theorem finallySmall_J : FinallySmall.{w} (J P φ) := by
         ((g₂ ≫ pY.diag.map (IsFiltered.rightToMax i₁ i₂)) ≫ pY.diag.map α) ?_) ?_⟩⟩
     · rw [assoc, assoc, hnY, hnY, hb]
     · change g₁ ≫ ((b ≫ pY.diag.map _) ≫ pY.diag.map α) =
-        (P.arrow.ι.obj c.left).hom ≫ ((g₂ ≫ pY.diag.map _) ≫ pY.diag.map α)
+        ((ObjectProperty.arrow P).ι.obj c.left).hom ≫ ((g₂ ≫ pY.diag.map _) ≫ pY.diag.map α)
       simpa only [assoc] using hα.symm
     · ext
       · exact hg₁
@@ -363,8 +365,8 @@ theorem arrow_ind [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasI
     [P.IsClosedUnderColimitsOfShape WalkingParallelPair]
     [P.IsClosedUnderColimitsOfShape (Discrete PEmpty.{1})]
     [LocallySmall.{w} P.FullSubcategory]
-    (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X) (φ : Arrow C) :
-    P.arrow.ind.{w} φ := by
+    (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X) (φ : Arrow C) :
+    (ObjectProperty.arrow P).ind.{w} φ := by
   have := isFiltered_J P φ
   have := finallySmall_J P φ hP hgen
   have := locallySmall_arrow.{w} P
@@ -372,14 +374,14 @@ theorem arrow_ind [Preadditive C] [HasBinaryCoproducts C] [HasCokernels C] [HasI
   have := arrow_ι_isDense hP hgen
   let G := FinallySmall.fromFilteredFinalModel.{w} (J P φ)
   exact ⟨FinallySmall.FilteredFinalModel.{w} (J P φ), inferInstance, inferInstance,
-    ⟨G ⋙ CostructuredArrow.proj _ _ ⋙ P.arrow.ι, _,
-      (Functor.Final.isColimitWhiskerEquiv G _).symm (P.arrow.ι.denseAt φ)⟩,
+    ⟨G ⋙ CostructuredArrow.proj _ _ ⋙ (ObjectProperty.arrow P).ι, _,
+      (Functor.Final.isColimitWhiskerEquiv G _).symm ((ObjectProperty.arrow P).ι.denseAt φ)⟩,
     fun k ↦ (G.obj k).left.property⟩
 
 /-- **Arrows between categorically compact objects are categorically compact** in `Arrow C`. -/
 theorem arrow_le_isFinitelyPresentable [HasFilteredColimitsOfSize.{w, w} C]
-    (hP : P ≤ isFinitelyPresentable.{w} C) :
-    P.arrow ≤ isFinitelyPresentable.{w} (Arrow C) := by
+    (hP : P ≤ ObjectProperty.isFinitelyPresentable.{w} C) :
+    (ObjectProperty.arrow P) ≤ ObjectProperty.isFinitelyPresentable.{w} (Arrow C) := by
   intro f hf
   have : HasCardinalFilteredColimits.{w} C ℵ₀ :=
     HasCardinalFilteredColimits_iff_hasFilteredColimitsOfSize.2 inferInstance
@@ -388,3 +390,4 @@ theorem arrow_le_isFinitelyPresentable [HasFilteredColimitsOfSize.{w, w} C]
   exact Comma.isCardinalPresentable_mk (F₁ := 𝟭 C) (F₂ := 𝟭 C) f.hom
 
 end CategoryTheory.ObjectProperty
+end Stacks

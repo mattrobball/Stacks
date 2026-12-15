@@ -58,7 +58,7 @@ tags where they are built.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 open Stacks.Cohomology.HigherDirectImage
 
 universe u

@@ -81,7 +81,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -100,7 +100,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-! ### The construction at an abstract tensor–internal-Hom bijection -/
 
@@ -210,12 +210,12 @@ by `Rf_*` of the evaluation morphism `RHom_{O_C}(L, M) ⊗^L_{O_C} L ⟶ M`. -/
 def derivedPushforwardSheafHomMap
     (L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPushforward f).obj
-        (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
-      ((RingedSite.derivedSheafHomBifunctor Y).obj
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ⟶
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj
         (op ((derivedPushforward f).obj L))).obj ((derivedPushforward f).obj M) :=
   pushforwardInternalHomMap f
-    (RingedSite.derivedSheafHomBifunctor X)
-    (RingedSite.derivedSheafHomBifunctor Y)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)
     (derivedTensorHomBijection X)
     (derivedTensorHomBijection Y) L M
 
@@ -225,8 +225,8 @@ theorem derivedPushforwardSheafHomMap_eq
     (L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     derivedPushforwardSheafHomMap f L M =
       pushforwardInternalHomMap f
-        (RingedSite.derivedSheafHomBifunctor X)
-        (RingedSite.derivedSheafHomBifunctor Y)
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X)
+        (AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)
         (derivedTensorHomBijection X)
         (derivedTensorHomBijection Y) L M :=
   rfl
@@ -241,12 +241,12 @@ theorem derivedPushforwardSheafHomMap_homEquiv
     (L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedTensorHomBijection Y).homEquiv
         ((derivedPushforward f).obj
-          (((RingedSite.derivedSheafHomBifunctor
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
             X).obj (op L)).obj M))
         ((derivedPushforward f).obj L) ((derivedPushforward f).obj M)
         (derivedPushforwardSheafHomMap f L M) =
       relativeCupProduct f
-          (((RingedSite.derivedSheafHomBifunctor
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
             X).obj (op L)).obj M) L ≫
         (derivedPushforward f).map
           ((derivedTensorHomBijection X).evaluation L M) := by

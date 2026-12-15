@@ -33,20 +33,22 @@ presheaf is, as an fppf sheaf, the restriction of a quasi-coherent module.
 * [Stacks Project, Tag 06WG](https://stacks.math.columbia.edu/tag/06WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The structure presheaf `x ↦ Γ(p(x), 𝒪)` of the affine subcategory. -/
 abbrev structureRings : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (toScheme B S hS p).op ⋙ Scheme.Γ
+  (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The restriction to `𝒳_{affine}` of a quasi-coherent module on `𝒳`, as a presheaf of
 modules. -/
@@ -138,3 +140,4 @@ def quasicoherentEquivCartesian :
 end AlgebraicGeometry.Stack.AffineCategory
 
 end
+end Stacks

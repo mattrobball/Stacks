@@ -48,9 +48,11 @@ base-independent specialization of part (2).
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -182,3 +184,4 @@ add_to_ega "I 3.5.1" CategoryTheory.MorphismProperty.IsStableUnderBaseChange
 add_to_ega "I 5.5.12" CategoryTheory.MorphismProperty.IsStableUnderBaseChange
 
 end CategoryTheory
+end Stacks

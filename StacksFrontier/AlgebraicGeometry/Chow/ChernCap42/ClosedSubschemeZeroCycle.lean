@@ -96,7 +96,7 @@ multiplicity `nᵢ` into that power.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.Scheme.Modules (sectionsLinearMap sectionsLinearMap_apply)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (sectionsLinearMap sectionsLinearMap_apply)
 
 universe u
 
@@ -139,7 +139,7 @@ def topComponentSubscheme (j : topComponents C p i k) : X.IdealSheafData :=
 
 /-- A top-dimensional component, read as a closed subscheme of `X`, is integral. -/
 theorem isIntegral_topComponentSubscheme (j : topComponents C p i k) :
-    IsIntegral (topComponentSubscheme C p i k j).subscheme :=
+    AlgebraicGeometry.IsIntegral (topComponentSubscheme C p i k j).subscheme :=
   isIntegral_integralComponentAt _
 
 /-- A top-dimensional component has delta-dimension `k + 1` over the base. -/
@@ -172,7 +172,7 @@ theorem locallyFinite_topComponentSubscheme :
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have hinj : Function.Injective fun j : topComponents C p i k => j.val :=
     fun _ _ h => Subtype.ext h
-  have h := (locallyFinite_irreducibleComponents_image i).comp_injective hinj
+  have h := (AlgebraicGeometry.locallyFinite_irreducibleComponents_image i).comp_injective hinj
   refine h.subset fun j => ?_
   rw [coe_support_topComponentSubscheme]
   exact subset_rfl
@@ -400,10 +400,10 @@ theorem exists_pullbackSection (s : Γ((Scheme.Modules.pullback i).obj L, ⊤))
         ((Scheme.Modules.pullback i).obj L))) s)), ?_, ?_⟩
   · intro h0 hcontra
     refine h0 ?_
-    have h1 := Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackComp g i).app L) ⊤
+    have h1 := AlgebraicGeometry.Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackComp g i).app L) ⊤
       ((ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections g
         ((Scheme.Modules.pullback i).obj L))) s)
-    have h2 := Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackCongr hgi).app L) ⊤
+    have h2 := AlgebraicGeometry.Scheme.Modules.app_inv_app ((Scheme.Modules.pullbackCongr hgi).app L) ⊤
       (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackComp g i).app L).hom ⊤
         ((ConcreteCategory.hom (AlgebraicGeometry.pullbackGlobalSections g
           ((Scheme.Modules.pullback i).obj L))) s))
@@ -440,7 +440,7 @@ theorem pullbackSection_topComponent_ne_zero (j : topComponents C p i k)
       ((Scheme.Modules.pullback i).obj L))) s ≠ 0 := by
   have _ : AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
       ((Scheme.Modules.pullback i).obj L) := isInvertible_sheafObj_modulePullback L i
-  have _ : IsIntegral (topComponentSubscheme C p i k j).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (topComponentSubscheme C p i k j).subscheme :=
     isIntegral_topComponentSubscheme C p i k j
   intro h0
   obtain ⟨q, hq⟩ := (Stacks.Divisors.pullbackSection_eq_zero_iff_factorsThrough_zeroScheme Y
@@ -504,7 +504,7 @@ variable (L : X.Modules)
 divisor cycle of the meromorphic image of a nonzero global section `t` of an invertible module
 is the cycle of the zero scheme of `t`. -/
 theorem chernComponentCycle_coe_eq_cycleAssociatedToZeroScheme {V : Scheme.{u}} (q : V ⟶ C.S)
-    [LocallyOfFiniteType q] [IsIntegral V] (N : V.Modules)
+    [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral V] (N : V.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible V.sheaf.obj V.ringCatSheaf.property N]
     [IsLocallyNoetherian V]
     (hq : schemeDeltaDimension C q = ((k + 1 : ℤ) : EInt)) (t : Γ(N, ⊤)) (ht : t ≠ 0)
@@ -524,7 +524,7 @@ closed subscheme `W ⊆ X` of delta-dimension `k + 1`, the cycle the component r
 differs from the cycle of the zero scheme of a nonzero global section `t` of `L|_W` by the
 principal divisor of a nonzero rational function on `W`. -/
 theorem exists_firstChernComponentCycleRule_coe_eq (W : X.IdealSheafData)
-    [IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (t : Γ((Scheme.Modules.pullback W.subschemeι).obj L, ⊤)) (ht : t ≠ 0) :
     ∃ f : W.subscheme.functionField, f ≠ 0 ∧
@@ -573,7 +573,7 @@ section Principal
 
 /-- The principal divisor of a rational function on an integral closed subscheme of
 delta-dimension `k + 1`, as a `k`-cycle on that subscheme. -/
-def principalCycleAt (V : X.IdealSheafData) [IsIntegral V.subscheme]
+def principalCycleAt (V : X.IdealSheafData) [AlgebraicGeometry.IsIntegral V.subscheme]
     [IsLocallyNoetherian V.subscheme]
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (f : V.subscheme.functionField) : CycleGroup C (V.subschemeι ≫ p) k :=
@@ -583,7 +583,7 @@ def principalCycleAt (V : X.IdealSheafData) [IsIntegral V.subscheme]
 
 /-- Proper pushforward of the principal divisor cycle along the immersion of an integral closed
 subscheme is the pushforward cycle of `Stacks.Chow.principalDivisorPushforward`. -/
-theorem properPushforward_principalCycleAt (V : X.IdealSheafData) [IsIntegral V.subscheme]
+theorem properPushforward_principalCycleAt (V : X.IdealSheafData) [AlgebraicGeometry.IsIntegral V.subscheme]
     [IsLocallyNoetherian V.subscheme]
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
@@ -593,7 +593,7 @@ theorem properPushforward_principalCycleAt (V : X.IdealSheafData) [IsIntegral V.
       principalDivisorPushforward C p V inferInstance g := rfl
 
 /-- **The principal divisor of an integer power.** -/
-theorem principalDivisorPushforward_zpow (V : X.IdealSheafData) [IsIntegral V.subscheme]
+theorem principalDivisorPushforward_zpow (V : X.IdealSheafData) [AlgebraicGeometry.IsIntegral V.subscheme]
     [IsLocallyNoetherian V.subscheme]
     (hDim : schemeDeltaDimension C (V.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) (n : ℤ) (x : X) :
@@ -747,7 +747,7 @@ theorem exists_firstChernComponentCycle_apply_eq (j : topComponents C p i k)
               i) k).val x +
           principalDivisorPushforward C p (topComponentSubscheme C p i k j)
             (isIntegral_topComponentSubscheme C p i k j) g x := by
-  have _ : IsIntegral (topComponentSubscheme C p i k j).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (topComponentSubscheme C p i k j).subscheme :=
     isIntegral_topComponentSubscheme C p i k j
   have _ : IsLocallyNoetherian (topComponentSubscheme C p i k j).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian
@@ -904,7 +904,7 @@ theorem firstChernClassCapOfInvertible_closedSubscheme_eq_zeroScheme
     (topComponentSubscheme C p i k j) (isIntegral_topComponentSubscheme C p i k j)
     (g j ^ componentMultiplicity i (topComponentPoint C p i k j)) x
   refine finsum_congr fun j => ?_
-  have _ : IsIntegral (topComponentSubscheme C p i k j).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (topComponentSubscheme C p i k j).subscheme :=
     isIntegral_topComponentSubscheme C p i k j
   have _ : IsLocallyNoetherian (topComponentSubscheme C p i k j).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian

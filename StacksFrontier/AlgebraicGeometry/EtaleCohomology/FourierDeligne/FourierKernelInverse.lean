@@ -47,8 +47,8 @@ theorem nonempty_inverseImage_tensor_iso_tensorUnit {X Y : Scheme.{u}} (f : X �
     (etaleModuleInverseImage.{u, 0} Λ f).mapIso e ≪≫
     (Functor.Monoidal.εIso (etaleModuleInverseImage.{u, 0} Λ f)).symm⟩
 
-variable (k : Type u) [Field k] [Fintype k] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+variable (k : Type u) [Field k] [Fintype k] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **`L_ψ(X)` is invertible**, with an étale-locally free inverse. -/
 theorem exists_affineLineArtinSchreierSheaf_inverse :
@@ -78,14 +78,14 @@ theorem exists_affineLineArtinSchreierSheaf_inverse :
 /-- **The Fourier kernel `μ⁻¹ L_ψ` on `𝔸¹ ×_k 𝔸¹` is invertible**, with an étale-locally free
 inverse. -/
 theorem exists_fourierKernel_inverse :
-    ∃ L' : EtaleModules.{u, 0} Λ (pullback (affineLineStructureMap k) (affineLineStructureMap k)),
+    ∃ L' : EtaleModules.{u, 0} Λ (Limits.pullback (affineLineStructureMap k) (affineLineStructureMap k)),
       IsLocallyFreeEtaleModule Λ L' ∧
       Nonempty ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
           (affineLineArtinSchreierSheaf k Λ ψ B p₀) ⊗ L' ≅ 𝟙_ (EtaleModules.{u, 0} Λ
-            (pullback (affineLineStructureMap k) (affineLineStructureMap k)))) ∧
+            (Limits.pullback (affineLineStructureMap k) (affineLineStructureMap k)))) ∧
       Nonempty (L' ⊗ (etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
           (affineLineArtinSchreierSheaf k Λ ψ B p₀) ≅ 𝟙_ (EtaleModules.{u, 0} Λ
-            (pullback (affineLineStructureMap k) (affineLineStructureMap k)))) := by
+            (Limits.pullback (affineLineStructureMap k) (affineLineStructureMap k)))) := by
   obtain ⟨L', hL', ⟨e₁⟩, ⟨e₂⟩⟩ := exists_affineLineArtinSchreierSheaf_inverse Λ k ψ B p₀
   exact ⟨(etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj L',
     isLocallyFreeEtaleModule_inverseImage Λ _ hL',

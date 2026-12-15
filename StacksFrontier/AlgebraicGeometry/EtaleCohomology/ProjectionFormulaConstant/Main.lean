@@ -64,8 +64,8 @@ smaller universe entering through `ULift`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.additive_pointModuleEquivalence
 attribute [local instance]
@@ -97,7 +97,7 @@ variable (Λ : Type (u + 1)) [CommRing Λ] (X : Scheme.{u})
 /-- The target `K ↦ Rπ_*(E ⊗^L Lπ^*K)` of the projection formula map commutes with direct
 sums. -/
 theorem preservesColimitsOfShape_projectionFormulaTarget [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
     (E : DerivedCategory (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ X).O))) (I : Type (u + 1)) :
     PreservesColimitsOfShape (Discrete I)
@@ -213,7 +213,7 @@ is an isomorphism. -/
 the point ringed by `Λ`, on the shared ringed topos `EtaleCoefficients.ringedTopos`; `D(pt, Λ)`
 is `D(Λ)` through `EtaleCoefficients.pointDerivedEquivalence`"]
 theorem isIso_projectionFormulaMap_toPoint [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
     (E : DerivedCategory (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ X).O)))
     (K : DerivedCategory (SheafOfModules.{u + 1}
@@ -235,7 +235,7 @@ theorem isIso_projectionFormulaMap_toPoint [CompactSpace X] [QuasiSeparatedSpace
 /-- [Stacks, Tag 0F12] with `K` taken in `D(Λ)`: the canonical map is invertible at the complex
 of sheaves of modules on the point attached to any `K ∈ D(Λ)`. -/
 theorem isIso_projectionFormulaMap_toPoint_pointDerived [CompactSpace X] [QuasiSeparatedSpace X]
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) (hΛ : IsAddTorsion Λ)
     (E : DerivedCategory (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ X).O)))
     (K : DerivedCategory (ModuleCat.{u + 1} Λ)) :

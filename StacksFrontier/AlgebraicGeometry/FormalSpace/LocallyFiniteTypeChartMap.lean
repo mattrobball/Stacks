@@ -38,15 +38,17 @@ local finite type half of its hypothesis. Then Stacks 0ANT and Stacks 0GBW concl
 * [Stacks Project, Tag 0GC0](https://stacks.math.columbia.edu/tag/0GC0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
   [IsLinearTopology C C]
@@ -72,7 +74,7 @@ theorem finiteType_quotientMap_of_isLocallyOfFiniteType_formalSpectrumMap
     (f.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map f.toRingHom), hKw⟩ hIK) with hk
   have hright := hsq.map G
   have hleft : IsPullback (sheafifiedYonedaObjIso B S hS _).hom ((uliftYoneda.{u + 1}).map k)
-      (G.map ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
+      (G.map ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
       (sheafifiedYonedaObjIso B S hS _).hom :=
     IsPullback.of_horiz_isIso ⟨(sheafifiedYonedaObjIso_naturality B S hS k).symm⟩
   have hpaste := hleft.paste_horiz hright
@@ -90,7 +92,7 @@ theorem finiteType_quotientMap_of_isLocallyOfFiniteType_formalSpectrumMap
   have hk' := prop_of_holdsOnEveryEtaleChartULift B S hS k hchart'
   rw [hk] at hk'
   exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from hk')
 
 /-- **The chart homomorphism of a morphism locally of finite type is adic and topologically of
@@ -135,3 +137,4 @@ theorem finiteTypeAdicAlgebraForEveryIdeal_of_isLocallyOfFiniteType
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

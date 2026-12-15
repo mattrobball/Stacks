@@ -92,10 +92,11 @@ automatic, a kernel of a map to a nontrivial ring being proper.
   comes from
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x
 
@@ -287,3 +288,4 @@ theorem exists_ringEquiv_quotient_of_isHenselization [IsHenselization R (Residue
 end IsLocalRing.IsHenselization
 
 end
+end Stacks

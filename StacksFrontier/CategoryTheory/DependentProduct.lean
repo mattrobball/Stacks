@@ -56,6 +56,7 @@ of the pair is shrunk. The accessors `DepProdSection.app`, `DepProdSection.over`
 family of values.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -680,3 +681,4 @@ end Counit
 end CategoryTheory.Presheaf
 
 end
+end Stacks

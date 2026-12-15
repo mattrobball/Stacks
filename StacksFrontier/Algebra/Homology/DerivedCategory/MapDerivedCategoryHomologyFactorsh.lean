@@ -79,11 +79,13 @@ with one field, so `K` and `(HomotopyCategory.quotient _ _).obj K.as` are defini
 * [Stacks Project, Remark 20.34.12 (Tag 0G78)](https://stacks.math.columbia.edu/tag/0G78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -97,20 +99,20 @@ factorisation of `F.mapDerivedCategory` through `Q`, the factorisation of the ho
 `D(C₂)` through `Q`, the termwise comparison `mapHomologicalComplexHomologyIso`, and the
 factorisation of the homology functor of `D(C₁)` through `Q`, inverted. -/
 theorem mapDerivedCategoryHomologyIso_hom_app_Q (n : ℤ) (M : CochainComplex C₁ ℤ) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj M) =
+    ((mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj M) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app M) ≫
         (DerivedCategory.homologyFunctorFactors C₂ n).hom.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
-          (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app M ≫
+          ((mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app M ≫
             F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app M) := by
-  have h : (F.mapDerivedCategoryHomologyIso n).hom = Localization.liftNatTrans
+  have h : ((mapDerivedCategoryHomologyIso F n)).hom = Localization.liftNatTrans
       DerivedCategory.Q (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ))
       ((F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) ⋙
         DerivedCategory.homologyFunctor C₂ n)
       (DerivedCategory.Q ⋙ DerivedCategory.homologyFunctor C₁ n ⋙ F)
       (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor C₂ n)
       (DerivedCategory.homologyFunctor C₁ n ⋙ F)
-      (F.mapDerivedCategoryHomologyIsoAux n).hom := rfl
+      ((mapDerivedCategoryHomologyIsoAux F n)).hom := rfl
   rw [h, Localization.liftNatTrans_app]
   simp only [Functor.mapDerivedCategoryHomologyIsoAux, Iso.trans_hom, NatTrans.comp_app,
     Functor.associator_hom_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
@@ -128,7 +130,7 @@ isomorphism of functors; both are `CategoryTheory.ShortComplex.mapHomologyIso` a
 short complex, so this holds by definition. It is the crossing the chase below closes over. -/
 theorem mapExactHomologyIso_hom_eq (n : ℤ) (M : CochainComplex C₁ ℤ) :
     (Stacks.DerivedIndexing.mapExactHomologyIso F M n).hom =
-      (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app M := rfl
+      ((mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app M := rfl
 
 /-- Four factors under a functor, with the last two cancelling against a fifth factor outside it.
 Stated at arbitrary categories with the objects implicit and the morphisms explicit. -/
@@ -187,7 +189,7 @@ factorisations through the homotopy category, at the class of a complex.** See
 `CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Qh` for the statement at an
 arbitrary object of the homotopy category, which is this one. -/
 theorem mapDerivedCategoryHomologyIso_hom_app_Qh_quotient (n : ℤ) (M : CochainComplex C₁ ℤ) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app
+    ((mapDerivedCategoryHomologyIso F n)).hom.app
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj M)) =
       (DerivedCategory.homologyFunctor C₂ n).map
           (F.mapDerivedCategoryFactorsh.hom.app
@@ -195,7 +197,7 @@ theorem mapDerivedCategoryHomologyIso_hom_app_Qh_quotient (n : ℤ) (M : Cochain
         (DerivedCategory.homologyFunctorFactorsh C₂ n).hom.app
             ((HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).obj
               ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) ≫
-          (F.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) n).hom.app
+          ((mapHomotopyCategoryHomologyIso F (ComplexShape.up ℤ) n)).hom.app
               ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj M) ≫
             F.map ((DerivedCategory.homologyFunctorFactorsh C₁ n).inv.app
               ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj M)) := by
@@ -216,7 +218,7 @@ theorem mapDerivedCategoryHomologyIso_hom_app_Qh_quotient (n : ℤ) (M : Cochain
     ((DerivedCategory.homologyFunctor C₂ n).map
       (F.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso C₁).hom.app M)))
     ((DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app M))
-    ((F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj M))
+    (((mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj M))
     (F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app M))
     (F.map ((DerivedCategory.homologyFunctor C₁ n).map
       ((DerivedCategory.quotientCompQhIso C₁).hom.app M)))
@@ -227,7 +229,7 @@ theorem mapDerivedCategoryHomologyIso_hom_app_Qh_quotient (n : ℤ) (M : Cochain
     (map_unfold F _ _ _ _ (Iso.inv_hom_id_app _ _))
     (Iso.inv_hom_id_app _ _)
     (mapDerivedCategoryHomologyIso_hom_app_Q F n M)
-    ((F.mapDerivedCategoryHomologyIso n).hom.naturality
+    (((mapDerivedCategoryHomologyIso F n)).hom.naturality
       ((DerivedCategory.quotientCompQhIso C₁).hom.app M))
     (map_map_id (DerivedCategory.homologyFunctor C₁ n) F _ _ (Iso.hom_inv_id_app _ _))
 
@@ -245,14 +247,15 @@ This is one of the two derived-category statements the *post-composition* cohere
 computation of the unit of `Rw ⋙ G.mapDerivedCategory` in terms of the unit of `Rw`. -/
 theorem mapDerivedCategoryHomologyIso_hom_app_Qh (n : ℤ)
     (K : HomotopyCategory C₁ (ComplexShape.up ℤ)) :
-    (F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Qh.obj K) =
+    ((mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Qh.obj K) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactorsh.hom.app K) ≫
         (DerivedCategory.homologyFunctorFactorsh C₂ n).hom.app
             ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) ≫
-          (F.mapHomotopyCategoryHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+          ((mapHomotopyCategoryHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
             F.map ((DerivedCategory.homologyFunctorFactorsh C₁ n).inv.app K) :=
   mapDerivedCategoryHomologyIso_hom_app_Qh_quotient F n K.as
 
 end CategoryTheory.Functor
 
 end
+end Stacks

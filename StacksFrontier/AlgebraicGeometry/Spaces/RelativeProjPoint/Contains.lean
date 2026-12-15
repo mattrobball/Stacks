@@ -70,50 +70,52 @@ pullback.
 * [Stacks Project, Section 000H](https://stacks.math.columbia.edu/tag/000H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coproduct
 
-variable {I : Type u} {Y : I → Scheme.{u}} {Z : Scheme.{u}} (j : ∀ i, Y i ⟶ Z)
+variable {I : Type u} {Y : I → AlgebraicGeometry.Scheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}} (j : ∀ i, Y i ⟶ Z)
   (e : (∐ Y) ≅ Z) (hje : ∀ i, Sigma.ι Y i ≫ e.hom = j i)
 
 include hje in
 /-- The legs of a coproduct decomposition of a scheme cover it. -/
-theorem iSup_opensRange_eq_top_of_sigma_iso [∀ i, IsOpenImmersion (j i)] :
+theorem iSup_opensRange_eq_top_of_sigma_iso [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)] :
     ⨆ i, (j i).opensRange = ⊤ := by
   refine eq_top_iff.mpr fun y _ => ?_
-  obtain ⟨z, hz⟩ := (sigmaOpenCover Y).covers (e.inv y)
-  let k : I := (sigmaOpenCover Y).idx (e.inv y)
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.sigmaOpenCover Y).covers (e.inv y)
+  let k : I := (AlgebraicGeometry.sigmaOpenCover Y).idx (e.inv y)
   refine Opens.mem_iSup.mpr ⟨k, show Y k from z, ?_⟩
   have hz' : (Sigma.ι Y k) (show Y k from z) = e.inv y := hz
   change (j k) (show Y k from z) = y
-  rw [← hje k, Scheme.Hom.comp_apply, hz', ← Scheme.Hom.comp_apply, e.inv_hom_id]
+  rw [← hje k, AlgebraicGeometry.Scheme.Hom.comp_apply, hz', ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
   rfl
 
 include hje in
 /-- Distinct legs of a coproduct decomposition of a scheme have disjoint images. -/
-theorem disjoint_opensRange_of_sigma_iso [∀ i, IsOpenImmersion (j i)] {i k : I} (hik : i ≠ k) :
+theorem disjoint_opensRange_of_sigma_iso [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)] {i k : I} (hik : i ≠ k) :
     Disjoint (j i).opensRange (j k).opensRange := by
-  rw [← Opens.coe_disjoint, Scheme.Hom.coe_opensRange, Scheme.Hom.coe_opensRange,
+  rw [← Opens.coe_disjoint, AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Hom.coe_opensRange,
     Set.disjoint_left]
   rintro _ ⟨z, rfl⟩ ⟨z', hz'⟩
   have h : (Sigma.ι Y i) z = (Sigma.ι Y k) z' := by
     have h2 := congrArg (fun x => e.inv x) hz'
-    simp only [← hje, ← Scheme.Hom.comp_apply, Category.assoc, e.hom_inv_id,
+    simp only [← hje, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, e.hom_inv_id,
       Category.comp_id] at h2
     exact h2.symm
-  exact hik (congrArg Sigma.fst ((sigmaι_eq_iff Y i k z z').mp h))
+  exact hik (congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff Y i k z z').mp h))
 
 include hje in
 /-- The sections of a module over one leg of a coproduct decomposition of a scheme are at most its
 global sections. -/
-theorem mk_sections_opensRange_le_of_sigma_iso [∀ i, IsOpenImmersion (j i)] (N : Z.Modules)
+theorem mk_sections_opensRange_le_of_sigma_iso [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)] (N : Z.Modules)
     (i : I) : #Γ(N, (j i).opensRange) ≤ #Γ(N, ⊤) := by
   have hbot : (j i).opensRange ⊓ ⨆ k : {k // k ≠ i}, (j k).opensRange = ⊥ := by
     rw [inf_iSup_eq]
@@ -133,14 +135,15 @@ end Coproduct
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Isomorphic sheaves of modules have the same number of sections over any object. -/
 private theorem mk_sections_eq_of_iso {C : Type*} [Category C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat} {M N : SheafOfModules R} (e : M ≅ N) (U : Cᵒᵖ) :
     #(M.val.obj U) = #(N.val.obj U) :=
-  Cardinal.mk_congr ((SheafOfModules.evaluation _ U ⋙ forget₂ _ AddCommGrpCat).mapIso
+  Cardinal.mk_congr ((_root_.SheafOfModules.evaluation _ U ⋙ forget₂ _ AddCommGrpCat).mapIso
     e).addCommGroupIsoToAddEquiv.toEquiv
 
 /-- The sections of the Zariski restriction of an `𝒪_X`-module to the scheme of an étale chart,
@@ -159,7 +162,7 @@ theorem mk_restrictToChart_sections (X : AlgebraicSpaces B S hS)
 injective. -/
 theorem injective_val_map_of_surjective (X : AlgebraicSpaces B S hS)
     (N : Modules.{u, u} B S hS X.obj X.property) {P W : SmallEtale B S hS X.obj} (c : P ⟶ W)
-    (hc : Surjective ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map c))) :
+    (hc : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map c))) :
     Function.Injective (N.val.map c.op) := by
   intro s t hst
   have hsep := Stacks.SheafOfModules.isSeparated_presheaf N _
@@ -178,7 +181,7 @@ The cardinal is `(max (size P) c) ^ size P`, where `P = T ×_X U` for a surjecti
 `U ⟶ X` which is a disjoint union of affine schemes and `c` is the cardinality of the sections of
 `ℳ` over `U`; see the module documentation. -/
 theorem exists_mk_modulePullback_sections_le (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (hbound : ∀ U : (SmallEtale B S hS X.obj)ᵒᵖ, HasCardinalLT (M.val.obj U) B.cutoff)
     (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) :
     ∃ c < B.cutoff, ∀ O : ((BigFppfOver.toScheme B S hS).obj T).Opens,
@@ -202,7 +205,7 @@ theorem exists_mk_modulePullback_sections_le (X : AlgebraicSpaces B S hS)
       ((BigFppfOver.toScheme B S hS).map (j i)) := hjimm
   let O : I → (chartScheme V0).Opens := fun i =>
     ((BigFppfOver.toScheme B S hS).map (j i)).opensRange
-  have hOaff : ∀ i, IsAffineOpen (O i) := fun i => have := hWaff i; isAffineOpen_opensRange _
+  have hOaff : ∀ i, AlgebraicGeometry.IsAffineOpen (O i) := fun i => have := hWaff i; AlgebraicGeometry.isAffineOpen_opensRange _
   have hcov : ⨆ i, O i = ⊤ :=
     iSup_opensRange_eq_top_of_sigma_iso (fun i => (BigFppfOver.toScheme B S hS).map (j i)) e hje
   have hcO : ∀ i, #Γ(P0, O i) ≤ c :=
@@ -212,8 +215,8 @@ theorem exists_mk_modulePullback_sections_le (X : AlgebraicSpaces B S hS)
     rw [hc, mk_restrictToChart_sections]
     exact (hasCardinalLT_iff_cardinal_mk_lt _ _).1 (hbound _)
   set Y := (BigFppfOver.toScheme B S hS).obj P'
-  have hY : Y.size < B.cutoff := P'.left.property
-  refine ⟨max Y.size c ^ Y.size, power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
+  have hY : (AlgebraicGeometry.Scheme.size Y) < B.cutoff := P'.left.property
+  refine ⟨max (AlgebraicGeometry.Scheme.size Y) c ^ (AlgebraicGeometry.Scheme.size Y), Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit (max_lt hY hclt) hY, fun Ω => ?_⟩
   let M' := (modulePullback B S hS (pointHom f)).obj M
   let g : W0 ⟶ idEtaleChart B S hS T :=
@@ -225,13 +228,13 @@ theorem exists_mk_modulePullback_sections_le (X : AlgebraicSpaces B S hS)
           (chartSchemeMap g ⁻¹ᵁ Ω)))) := Cardinal.mk_le_of_injective
           (injective_val_map_of_surjective (yonedaSpace B S hS T) M'
             (openChartRestrict B S hS (yoneda.obj T) g Ω)
-            (IsZariskiLocalAtTarget.restrict (hsurj.property_snd f) Ω))
+            (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (hsurj.property_snd f) Ω))
     _ = #Γ(restrictToChart B S hS (yonedaSpace B S hS T).property M' W0, chartSchemeMap g ⁻¹ᵁ Ω) :=
         (mk_restrictToChart_sections (yonedaSpace B S hS T) M' W0 _).symm
-    _ = #Γ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map fst')).obj P0,
+    _ = #Γ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map fst')).obj P0,
           chartSchemeMap g ⁻¹ᵁ Ω) :=
         (mk_sections_eq_of_iso ebc _).symm
-    _ ≤ max Y.size c ^ Y.size :=
+    _ ≤ max (AlgebraicGeometry.Scheme.size Y) c ^ (AlgebraicGeometry.Scheme.size Y) :=
         Scheme.Modules.mk_sections_pullback_le _ P0 O hOaff hcov hcO _
 
 namespace RelativeProjSituation
@@ -274,3 +277,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

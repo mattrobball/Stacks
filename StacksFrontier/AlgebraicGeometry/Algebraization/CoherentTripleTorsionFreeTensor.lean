@@ -274,11 +274,11 @@ public theorem CoherentTriple.isFTorsionFree_cokernel_onPunctured_mulSectionTwis
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (n : ℤ) (hmonoφ : Mono (T.mulSectionTwistZ L hL σ σ₀ hcompat n).onPunctured)
     (hmono : letI := hL.invertible_F
@@ -308,11 +308,11 @@ public theorem CoherentTriple.isFTorsionFree_cokernel_onPunctured_mulSectionTwis
     (σ : Stacks.Ample.unitModule (Stacks.Divisors.puncturedSpectrum A).toScheme ⟶ L.F)
     (σ₀ : Stacks.Ample.unitModule (closedFibre A f) ⟶ L.F₀)
     (hcompat :
-      ((Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).inv ≫
           (Scheme.Modules.pullback (morphismRestrict (closedImmersion A f)
             (Stacks.Divisors.puncturedSpectrum A))).map σ) ≫ L.alpha.hom =
-        (Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (puncturedClosedFibre A f).ι).inv ≫
           (Scheme.Modules.pullback (puncturedClosedFibre A f).ι).map σ₀)
     (n : ℤ) (hmonoφ : Mono (T.mulSectionTwistZ L hL σ σ₀ hcompat n).onPunctured)
     {N : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules}

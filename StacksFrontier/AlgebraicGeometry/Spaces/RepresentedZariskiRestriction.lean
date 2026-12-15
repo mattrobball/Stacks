@@ -166,15 +166,17 @@ and with an extra hypothesis in one direction, so they assert less than that tag
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-! ### The identity chart of a represented presheaf -/
 
@@ -261,7 +263,7 @@ scheme below `x̄` is weakly associated, in the Zariski sense of Stacks 056L, to
 of `M`, then the point of the algebraic space below `x̄` is weakly associated to `M`. -/
 theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_zariski
     (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [M.IsQuasicoherentOnSite]
+    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [(SheafOfModules.IsQuasicoherentOnSite M)]
     (x : GeometricPoint B S hS (yoneda.obj U))
     (h : Stacks.Divisors.IsWeaklyAssociatedPoint
       (representedZariskiRestriction B S hS U hU M) (pointsToScheme B S hS U x.image)) :
@@ -280,7 +282,7 @@ association along the strict henselization of Stacks 04KF by Stacks 0CTU, so it 
 the representing scheme. -/
 theorem isWeaklyAssociatedPoint_zariski_of_isWeaklyAssociatedPoint
     (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [M.IsQuasicoherentOnSite]
+    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [(SheafOfModules.IsQuasicoherentOnSite M)]
     (z : points B S hS (yoneda.obj U))
     (h : IsWeaklyAssociatedPoint B S hS ⟨yoneda.obj U, hU⟩ M z) :
     Stacks.Divisors.IsWeaklyAssociatedPoint (representedZariskiRestriction B S hS U hU M)
@@ -297,7 +299,7 @@ to a quasi-coherent `𝒪`-module `M` exactly when the corresponding point of th
 scheme is weakly associated, in the Zariski sense of Stacks 056L, to the restriction of `M`. -/
 theorem isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPoint_zariski
     (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [M.IsQuasicoherentOnSite]
+    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [(SheafOfModules.IsQuasicoherentOnSite M)]
     (z : points B S hS (yoneda.obj U)) :
     IsWeaklyAssociatedPoint B S hS ⟨yoneda.obj U, hU⟩ M z ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint (representedZariskiRestriction B S hS U hU M)
@@ -314,7 +316,7 @@ comparison of Stacks 03BV, of the Zariski weakly associated points of its restri
 representing scheme. -/
 theorem weaklyAssociatedPoints_eq_preimage_zariski
     (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
-    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [M.IsQuasicoherentOnSite] :
+    (M : Modules.{u, u} B S hS (yoneda.obj U) hU) [(SheafOfModules.IsQuasicoherentOnSite M)] :
     weaklyAssociatedPoints B S hS ⟨yoneda.obj U, hU⟩ M =
       pointsToScheme B S hS U ⁻¹'
         Stacks.Divisors.weaklyAssociatedPoints (representedZariskiRestriction B S hS U hU M) :=
@@ -389,3 +391,4 @@ end EtaleHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

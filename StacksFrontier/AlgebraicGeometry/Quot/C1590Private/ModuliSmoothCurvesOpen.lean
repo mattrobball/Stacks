@@ -83,13 +83,15 @@ relative dimension, through `AlgebraicGeometry.IsSmoothH0Family`.
 * [Stacks Project, Tag 0CD7](https://stacks.math.columbia.edu/tag/0CD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -149,7 +151,7 @@ have genus `g`, the characterization of `𝓜_g` in part (2) of Stacks 0E83. By
 families with `R¹f_*𝒪_X` locally free of rank `g` of part (1)(b), once the genus of a prestable
 family is compared with the rank of `R¹f_*𝒪_X`. -/
 abbrev moduliSmoothCurvesOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsSmoothH0FamilyOfFibreGenus B hZ g)
     (isSmoothH0FamilyOfFibreGenus_of_hom B hZ g)
 
@@ -180,7 +182,7 @@ partition `S`. -/
 theorem moduliSmoothCurves_genus_decomposition (hopen : PrestableGenusLociOpen B hZ)
     (G : CurveFamily B hZ) (hG : IsSmoothH0Family B hZ G) :
     ∃ Ω : ℕ → Set ((BigFppfOver.toScheme B integerBase hZ).obj G.base),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         ⋃ g, Ω g = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsSmoothH0FamilyOfFibreGenus B hZ g F ↔
@@ -238,3 +240,4 @@ theorem moduliSmoothCurvesOfGenus_isOpenSubstack_and_factors_iff_of
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -51,15 +51,17 @@ epimorphism with `SheafOfModules.GeneratingSections.ofEpi`.
 * [Stacks Project, Lemma 20.46.12 (08DN)](https://stacks.math.columbia.edu/tag/08DN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **A cochain complex with vanishing term just above degree `m` has an epimorphism from its
 degree-`m` term onto its degree-`m` cohomology.** The differential out of `P^m` lands in the zero
@@ -115,3 +117,4 @@ theorem isFiniteType_of_forall_exists_generatingSections (M : OXMod.{u, u} X)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -180,12 +180,12 @@ private lemma injective_single_obj_as_X (I : D) [Injective I] (m : ℤ) :
 ([Stacks, Tag 015M]). -/
 instance isIso_rightDerivedPlusCompTrans [P.PreservesInjectiveObjects] :
     IsIso (rightDerivedPlusCompTrans P Q) := by
-  rw [Functor.isIso_iff_rightAcyclic_obj_injective P Q (rightDerivedPlusCompTrans P Q)
+  rw [CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective P Q (rightDerivedPlusCompTrans P Q)
     (rightDerivedPlusCompTrans_fac P Q)]
   intro I hI
   have : Injective I := hI
   have : Injective (P.obj I) := P.injective_obj_of_injective hI
-  exact Q.rightAcyclic_of_injective (P.obj I)
+  exact (CategoryTheory.Functor.rightAcyclic_of_injective Q (P.obj I))
 
 /-- The composition isomorphism `R(Q ∘ P) ≅ RQ ∘ RP` for `P` preserving injective objects,
 [Stacks, Tag 015M]. -/
@@ -200,17 +200,17 @@ of `ℱ[0]` in `D⁺` with its image from `K⁺`. -/
 def rightDerivedPlusUnitSingle :
     P ⋙ DerivedCategory.Plus.singleFunctor D 0 ⟶
       DerivedCategory.Plus.singleFunctor C 0 ⋙ P.rightDerivedFunctorPlus :=
-  (Functor.mapSingleFunctorCompQhIso P).inv ≫
+  (CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv ≫
     Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor C 0)
       P.rightDerivedFunctorPlusUnith ≫
-    Functor.whiskerRight (Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv
+    Functor.whiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv
       P.rightDerivedFunctorPlus
 
 /-- The degreewise comparison `R ⁱQ(Pℱ) ⟶ R ⁱ(Q ∘ P)(ℱ)` in the `ℤ`-indexing of
 `CategoryTheory.Functor.rightDerivedPlus`: `H ⁱ(RQ(-))` applied to the canonical map
 `(Pℱ)[0] ⟶ RP(ℱ[0])`, transported along the composition isomorphism `R(Q ∘ P) ≅ RQ ∘ RP`. -/
 def rightDerivedPlusEdge [P.PreservesInjectiveObjects] (i : ℤ) :
-    P ⋙ Q.rightDerivedPlus i ⟶ (P ⋙ Q).rightDerivedPlus i :=
+    P ⋙ (CategoryTheory.Functor.rightDerivedPlus Q i) ⟶ (CategoryTheory.Functor.rightDerivedPlus (P ⋙ Q) i) :=
   Functor.whiskerRight (rightDerivedPlusUnitSingle P)
       (Q.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.homologyFunctor E i) ≫
     Functor.whiskerLeft (DerivedCategory.Plus.singleFunctor C 0)
@@ -583,7 +583,7 @@ omit [EnoughInjectives C] in
 /-- The components of `CategoryTheory.Functor.singleFunctorPlusIsoCompQh` are
 `Plus.ι`-preimages of the components of `DerivedCategory.singleFunctorIsoCompQh`. -/
 lemma ι_map_singleFunctorPlusIsoCompQh_inv_app_degree (n : ℤ) (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.singleFunctorPlusIsoCompQh (A := C) n).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) n).inv.app X) =
       (DerivedCategory.singleFunctorIsoCompQh C n).inv.app X :=
   DerivedCategory.Plus.ι.map_preimage _
 
@@ -591,7 +591,7 @@ omit [EnoughInjectives C] in
 /-- The components of `CategoryTheory.Functor.singleFunctorPlusIsoCompQh` are
 `Plus.ι`-preimages of the components of `DerivedCategory.singleFunctorIsoCompQh`. -/
 lemma ι_map_singleFunctorPlusIsoCompQh_inv_app (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X) =
       (DerivedCategory.singleFunctorIsoCompQh C 0).inv.app X :=
   ι_map_singleFunctorPlusIsoCompQh_inv_app_degree 0 X
 
@@ -663,7 +663,7 @@ resolution is, after the identification of the single functor into `D⁺(𝒜)` 
 functor into `K⁺(𝒜)` followed by `Qh`, the image under `Qh` of the augmentation `ℱ[0] ⟶ I` of
 `K⁺(𝒜)`. -/
 theorem singleFunctorPlusIsoCompQh_inv_app_comp_singleIsoResPlusQh_hom_app (X : C) :
-    (Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X ≫
+    (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X ≫
         (singleIsoResPlusQh (C := C)).hom.app X =
       DerivedCategory.Plus.Qh.map (resUnitPlusApp X) := by
   apply DerivedCategory.Plus.ι.map_injective
@@ -734,10 +734,10 @@ lemma mapHomotopyCategoryFactors_inv_app (K : HomologicalComplex C (ComplexShape
 `HomologicalComplex.singleMapHomologicalComplex`: the identification of `P(ℱ[n])` with
 `(Pℱ)[n]` in the homotopy category is the one on complexes, read through the quotient. -/
 lemma mapHomotopyCategorySingleFunctor_inv_app_degree (n : ℤ) (X : C) :
-    (P.mapHomotopyCategorySingleFunctor n).inv.app X =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)).inv.app X =
       (HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex P (ComplexShape.up ℤ) n).inv.app X) := by
-  simp only [Functor.mapHomotopyCategorySingleFunctor, Iso.trans_inv, Iso.symm_inv,
+  simp only [CategoryTheory.Functor.mapHomotopyCategorySingleFunctor, Iso.trans_inv, Iso.symm_inv,
     NatTrans.comp_app, Functor.associator_hom_app, Functor.associator_inv_app,
     Functor.isoWhiskerRight_inv, Functor.whiskerRight_app, Functor.isoWhiskerLeft_inv,
     Functor.whiskerLeft_app, singleFunctorPostcompQuotientIso_hom_app_degree,
@@ -750,7 +750,7 @@ lemma mapHomotopyCategorySingleFunctor_inv_app_degree (n : ℤ) (X : C) :
 `HomologicalComplex.singleMapHomologicalComplex` in degree zero: the case `n = 0` of
 `mapHomotopyCategorySingleFunctor_inv_app_degree`. -/
 lemma mapHomotopyCategorySingleFunctor_inv_app (X : C) :
-    (P.mapHomotopyCategorySingleFunctor 0).inv.app X =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P 0)).inv.app X =
       (HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex P (ComplexShape.up ℤ) 0).inv.app X) :=
   mapHomotopyCategorySingleFunctor_inv_app_degree P 0 X
@@ -760,10 +760,10 @@ variable [HasDerivedCategory.{w} D]
 /-- The components of `CategoryTheory.Functor.mapSingleFunctorCompQhIsoOfDegree` are
 `Plus.ι`-preimages of the components of the four-step comparison it is built from. -/
 lemma ι_map_mapSingleFunctorCompQhIsoOfDegree_inv_app_steps (n : ℤ) (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIsoOfDegree P n).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIsoOfDegree P n).inv.app X) =
       ((Functor.associator (HomotopyCategory.singleFunctor C n)
             (P.mapHomotopyCategory (ComplexShape.up ℤ)) DerivedCategory.Qh).symm ≪≫
-        Functor.isoWhiskerRight (P.mapHomotopyCategorySingleFunctor n) DerivedCategory.Qh ≪≫
+        Functor.isoWhiskerRight ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P n)) DerivedCategory.Qh ≪≫
         Functor.associator P (HomotopyCategory.singleFunctor D n) DerivedCategory.Qh ≪≫
         Functor.isoWhiskerLeft P
           (DerivedCategory.singleFunctorIsoCompQh D n).symm).inv.app X :=
@@ -774,7 +774,7 @@ identification `HomologicalComplex.singleMapHomologicalComplex` of complexes, re
 quotient and the localization, composed with the identification of the single functor into
 `D(ℬ)` with the single functor into `K(ℬ)` followed by `Qh`. -/
 lemma ι_map_mapSingleFunctorCompQhIsoOfDegree_inv_app (n : ℤ) (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIsoOfDegree P n).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIsoOfDegree P n).inv.app X) =
       (DerivedCategory.singleFunctorIsoCompQh D n).hom.app (P.obj X) ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex P
@@ -790,10 +790,10 @@ lemma ι_map_mapSingleFunctorCompQhIsoOfDegree_inv_app (n : ℤ) (X : C) :
 of the components of the four-step comparison it is built from. This is the case `n = 0` of
 `ι_map_mapSingleFunctorCompQhIsoOfDegree_inv_app_steps`. -/
 lemma ι_map_mapSingleFunctorCompQhIso_inv_app' (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIso P).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv.app X) =
       ((Functor.associator (HomotopyCategory.singleFunctor C 0)
             (P.mapHomotopyCategory (ComplexShape.up ℤ)) DerivedCategory.Qh).symm ≪≫
-        Functor.isoWhiskerRight (P.mapHomotopyCategorySingleFunctor 0) DerivedCategory.Qh ≪≫
+        Functor.isoWhiskerRight ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor P 0)) DerivedCategory.Qh ≪≫
         Functor.associator P (HomotopyCategory.singleFunctor D 0) DerivedCategory.Qh ≪≫
         Functor.isoWhiskerLeft P
           (DerivedCategory.singleFunctorIsoCompQh D 0).symm).inv.app X :=
@@ -802,7 +802,7 @@ lemma ι_map_mapSingleFunctorCompQhIso_inv_app' (X : C) :
 /-- The closed form of `CategoryTheory.Functor.mapSingleFunctorCompQhIso`: the case `n = 0` of
 `ι_map_mapSingleFunctorCompQhIsoOfDegree_inv_app`. -/
 lemma ι_map_mapSingleFunctorCompQhIso_inv_app (X : C) :
-    DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIso P).inv.app X) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv.app X) =
       (DerivedCategory.singleFunctorIsoCompQh D 0).hom.app (P.obj X) ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex P
@@ -880,7 +880,7 @@ resolution of `ℱ`. -/
 theorem singleIsoResPlusQh_hom_app_comp_extendResolutionComparisonPlus (X : C) :
     (singleIsoResPlusQh (C := D)).hom.app (P.obj X) ≫
         DerivedCategory.Plus.Qh.map (extendResolutionComparisonPlus P X) =
-      (Functor.mapSingleFunctorCompQhIso P).inv.app X ≫
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv.app X ≫
         DerivedCategory.Plus.Qh.map
           (P.mapHomotopyCategoryPlus.map (resUnitPlusApp X)) := by
   apply DerivedCategory.Plus.ι.map_injective
@@ -898,10 +898,10 @@ omit [EnoughInjectives D] [P.PreservesInjectiveObjects] in
 /-- The components of `Stacks.DerivedIndexing.rightDerivedPlusUnitSingle`. -/
 lemma rightDerivedPlusUnitSingle_app (X : C) :
     (rightDerivedPlusUnitSingle P).app X =
-      (Functor.mapSingleFunctorCompQhIso P).inv.app X ≫
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso P).inv.app X ≫
         P.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor C 0).obj X) ≫
           P.rightDerivedFunctorPlus.map
-            ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X) := rfl
+            ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).inv.app X) := rfl
 
 /-- In `D⁺(ℬ)`: the canonical map `(Pℱ)[0] ⟶ RP(ℱ[0])`, followed by `RP` applied to the
 identification of `ℱ[0]` with the image of the chosen extended injective resolution `I` of `ℱ`,
@@ -1168,7 +1168,7 @@ theorem edge_comp_rightDerivedIso (i : ℕ) (X : C) :
 theorem map_comp_edge_comp_rightDerivedIso (i : ℕ) {X : C} {Y : D} (u : Y ⟶ P.obj X) :
     (Q.rightDerived i).map u ≫ (Stacks.Cohomology.RightDerivedEdge.edge P Q i).app X ≫
         (rightDerivedIso (P ⋙ Q) i).hom.app X =
-      (rightDerivedIso Q i).hom.app Y ≫ (Q.rightDerivedPlus (i : ℤ)).map u ≫
+      (rightDerivedIso Q i).hom.app Y ≫ ((CategoryTheory.Functor.rightDerivedPlus Q (i : ℤ))).map u ≫
         (rightDerivedPlusEdge P Q (i : ℤ)).app X := by
   rw [edge_comp_rightDerivedIso P Q i X, ← Category.assoc,
     (rightDerivedIso Q i).hom.naturality u, Category.assoc]

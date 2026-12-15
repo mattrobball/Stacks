@@ -87,21 +87,21 @@ This is
 `AlgebraicGeometry.SheafOfModules.DeRhamDifferential.differential_smul_homogeneousProdLeft`, read
 on the arrows of the relative de Rham complex of a morphism of schemes and with the `p + 1`
 functions given as one tuple rather than as `Fin.cons`. -/
-theorem deRhamComplex_d_homogeneousProdLeft (U : (X.Opens)ᵒᵖ) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex_d_homogeneousProdLeft (U : (X.Opens)ᵒᵖ) (p : ℕ)
     (c : Fin (p + 1) → ↥(X.sheaf.obj.obj U)) :
-    ((deRhamComplex f).d p (p + 1)).val.app U
-        (c 0 • (deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U p
-          fun i => SheafOfModules.exactOne (deRhamAlgebras f) U (c i.succ)) =
-      (deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U (p + 1)
-        fun i => SheafOfModules.exactOne (deRhamAlgebras f) U (c i) := by
-  rw [deRhamComplex_d]
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)).val.app U
+        (c 0 • (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U p
+          fun i => Stacks.AlgebraicGeometry.SheafOfModules.exactOne (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) U (c i.succ)) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U (p + 1)
+        fun i => Stacks.AlgebraicGeometry.SheafOfModules.exactOne (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) U (c i) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.deRhamComplex_d]
   refine Eq.trans
-    (SheafOfModules.DeRhamDifferential.differential_smul_homogeneousProdLeft
-      (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) p U (c 0)
+    (Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential.differential_smul_homogeneousProdLeft
+      (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) p U (c 0)
       fun i : Fin p => c i.succ) ?_
   exact congrArg
-    ((deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U (p + 1))
-    (funext fun i => congrArg (SheafOfModules.exactOne (deRhamAlgebras f) U)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft U (p + 1))
+    (funext fun i => congrArg (Stacks.AlgebraicGeometry.SheafOfModules.exactOne (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) U)
       (congrFun (Fin.cons_self_tail c) i))
 
 end AnyScheme
@@ -182,7 +182,7 @@ comparison, in every degree.** On the image of the generator `a₀ · (d a₁ �
 These generators span `⋀^p_A Ω[A⁄R]` over `R`, so this is the whole of the degree-`p` square of
 [Stacks Project, Tag 0FLW], for every `p` — not only `p = 0`. -/
 theorem deRhamComplex_d_sectionsIso (p : ℕ) (a : Fin (p + 1) → ↥A) :
-    (((Spec.map φ).deRhamComplex).d p (p + 1)).val.app (op ⊤)
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex (Spec.map φ))).d p (p + 1)).val.app (op ⊤)
         ((differentialFormsSectionsIso φ p).hom.hom
           (a 0 • exteriorPower.ιMulti ↥A p fun i =>
             CommRingCat.KaehlerDifferential.d (a i.succ))) =

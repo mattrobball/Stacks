@@ -35,9 +35,11 @@ The weaker conjunction "MS1 and MS4" is `MorphismProperty.IsSaturatedMultiplicat
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type*} [Category C]
 
@@ -61,3 +63,4 @@ lemma IsSaturated.isMultiplicative {W : MorphismProperty C} (hW : IsSaturated W)
   hW.hasLeftCalculusOfFractions.toIsMultiplicative
 
 end CategoryTheory.MorphismProperty
+end Stacks

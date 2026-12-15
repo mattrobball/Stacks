@@ -91,9 +91,10 @@ compatibility with the extension comparison is stated separately, so the formula
 * [Stacks Project, Tag 020Z](https://stacks.math.columbia.edu/tag/020Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u v w
 
@@ -851,3 +852,4 @@ public theorem isIso_extension_unit (S : Scheme.{u})
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

@@ -34,19 +34,22 @@ open- and closed-immersion instances first.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An immersion into a locally Noetherian scheme is quasi-compact. -/
 @[stacks 01OX "all immersions", sga "3 VIB 1.4.2"]
 instance (priority := 50) quasiCompact_of_isImmersion
-    {X Z : Scheme.{u}} [IsLocallyNoetherian X]
-    {f : Z ⟶ X} [IsImmersion f] : QuasiCompact f := by
-  obtain ⟨W, a, b, ha, hb, hab⟩ := IsImmersion.isImmersion_iff_exists.mp ‹IsImmersion f›
-  have : IsLocallyNoetherian W := isLocallyNoetherian_of_isOpenImmersion b
-  have : QuasiCompact a := ⟨fun _ _ hc => ha.isClosedEmbedding.isCompact_preimage hc⟩
+    {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    {f : Z ⟶ X} [AlgebraicGeometry.IsImmersion f] : AlgebraicGeometry.QuasiCompact f := by
+  obtain ⟨W, a, b, ha, hb, hab⟩ := AlgebraicGeometry.IsImmersion.isImmersion_iff_exists.mp ‹AlgebraicGeometry.IsImmersion f›
+  have : AlgebraicGeometry.IsLocallyNoetherian W := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion b
+  have : AlgebraicGeometry.QuasiCompact a := ⟨fun _ _ hc => ha.isClosedEmbedding.isCompact_preimage hc⟩
   rw [← hab]
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

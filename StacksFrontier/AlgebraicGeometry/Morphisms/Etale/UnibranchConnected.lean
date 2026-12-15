@@ -25,28 +25,30 @@ then `f` is étale and `X` is irreducible.
 * [Stacks Project, Tag 0GS9](https://stacks.math.columbia.edu/tag/0GS9)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The generic point of an irreducible component of a scheme is a generic point of it. -/
 private theorem isGenericPoint_genericPoint_component
-    {U : Scheme.{u}} (C : irreducibleComponents U) :
+    {U : AlgebraicGeometry.Scheme.{u}} (C : irreducibleComponents U) :
     IsGenericPoint C.property.1.genericPoint (C : Set U) :=
   C.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ C.property)
 
 /-- Along a flat morphism to an integral scheme the generic point of an irreducible component of
 the source maps to the generic point of the target. -/
 private theorem map_genericPoint_of_flat
-    {U V : Scheme.{u}} (g : U ⟶ V) [Flat g] [IsIntegral V]
+    {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsIntegral V]
     (C : irreducibleComponents U) : g C.property.1.genericPoint = genericPoint V := by
   have hξ := isGenericPoint_genericPoint_component C
   obtain ⟨ξ', hξ'ξ, hξ'η⟩ :=
-    Flat.generalizingMap g ((genericPoint_spec V).specializes (Set.mem_univ (g _)))
+    AlgebraicGeometry.Flat.generalizingMap g ((genericPoint_spec V).specializes (Set.mem_univ (g _)))
   have hsub : (C : Set U) ⊆ closure ({ξ'} : Set U) := by
     rw [← hξ]
     exact closure_minimal (Set.singleton_subset_iff.mpr hξ'ξ.mem_closure) isClosed_closure
@@ -57,11 +59,11 @@ private theorem map_genericPoint_of_flat
 /-- The source of an étale morphism of affine schemes to an integral scheme has finitely many
 irreducible components. -/
 private theorem finite_irreducibleComponents_of_etale_of_isAffine
-    {U V : Scheme.{u}} [IsAffine U] [IsAffine V] [IsIntegral V] (g : U ⟶ V) [Etale g] :
+    {U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsIntegral V] (g : U ⟶ V) [AlgebraicGeometry.Etale g] :
     (irreducibleComponents U).Finite := by
   obtain ⟨hft, hlqf⟩ := locallyQuasiFinite_of_etale g
-  have : LocallyOfFiniteType g := hft
-  have : QuasiCompact g := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType g := hft
+  have : AlgebraicGeometry.QuasiCompact g := inferInstance
   exact Set.Finite.subset
     ((finite_setOf_mapsTo_and_quasiFiniteAt g (genericPoint V)).image
       fun x ↦ closure ({x} : Set U)) fun C hC ↦ ⟨hC.1.genericPoint,
@@ -95,14 +97,14 @@ theorem isOpen_of_mem_irreducibleComponents_of_finite
 of an irreducible component of its source whose image is dense. -/
 @[ega "IV 18.10.1" "(i), special case"]
 private theorem etaleAt_of_mem_dominant_component
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [Unramified f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] [Unramified f]
     (hY : IsGeometricallyUnibranch Y) (Z : irreducibleComponents X)
     (hZ : closure (f '' (Z : Set X)) = Set.univ) {x : X} (hx : x ∈ (Z : Set X)) :
     EtaleAt f x := by
   have hη := isGenericPoint_genericPoint_component Z
   have hgeneric : f Z.property.1.genericPoint = genericPoint Y :=
     (hZ ▸ hη.image f.continuous).eq (genericPoint_spec Y)
-  have : LocallyOfFiniteType f :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f :=
     ((unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mp ‹Unramified f›).1
   exact etaleAt_of_unramifiedAt_of_specializes_genericPoint f (hY (f x))
     (hη.specializes hx) hgeneric (Unramified.unramifiedAt x)
@@ -112,7 +114,7 @@ scheme, if some irreducible component of the source has dense image, then one su
 the whole source. -/
 @[ega "IV 18.10.3" "partial", sga "1 I 9.11" "irreducibility of X", sga "3 X 5.14.0" "partial"]
 private theorem dominant_component_eq_univ
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [Unramified f] [ConnectedSpace X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] [Unramified f] [ConnectedSpace X]
     (hY : IsGeometricallyUnibranch Y)
     (hdom : ∃ Z : irreducibleComponents X, closure (f '' (Z : Set X)) = Set.univ) :
     ∃ Z : irreducibleComponents X,
@@ -122,13 +124,13 @@ private theorem dominant_component_eq_univ
     rw [isOpen_iff_mem_nhds]
     intro x hx
     obtain ⟨U, hU, hxU, V, hV, hUV, hEt⟩ := etaleAt_of_mem_dominant_component f hY Z hZ hx
-    have : IsAffine U.toScheme := hU
-    have : IsAffine V.toScheme := hV
+    have : AlgebraicGeometry.IsAffine U.toScheme := hU
+    have : AlgebraicGeometry.IsAffine V.toScheme := hV
     have : Nonempty V := ⟨⟨f x, hUV hxU⟩⟩
-    have : IsIntegral V.toScheme := inferInstance
-    have hres : Etale (f.resLE V U hUV) := etale_resLE_of_appLE_etale f U hU V hV hUV hEt
-    have hcomp : Etale (U.ι ≫ f) := by
-      rw [← Scheme.Hom.resLE_comp_ι f hUV]
+    have : AlgebraicGeometry.IsIntegral V.toScheme := inferInstance
+    have hres : AlgebraicGeometry.Etale (f.resLE V U hUV) := etale_resLE_of_appLE_etale f U hU V hV hUV hEt
+    have hcomp : AlgebraicGeometry.Etale (U.ι ≫ f) := by
+      rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV]
       infer_instance
     have hfin : (irreducibleComponents U.toScheme).Finite :=
       finite_irreducibleComponents_of_etale_of_isAffine (f.resLE V U hUV)
@@ -154,10 +156,10 @@ private theorem dominant_component_eq_univ
 is étale as soon as one irreducible component of its source dominates the target. -/
 @[stacks 0GS9 "etaleness", sga "1 I 9.11" "f étale", ega "IV 18.10.3" "f étale"]
 theorem etale_of_unramified_of_dominant_component
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [Unramified f] [ConnectedSpace X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] [Unramified f] [ConnectedSpace X]
     (hY : IsGeometricallyUnibranch Y)
     (hdom : ∃ Z : irreducibleComponents X, closure (f '' (Z : Set X)) = Set.univ) :
-    Etale f := by
+    AlgebraicGeometry.Etale f := by
   obtain ⟨Z, hZ, hZeq⟩ := dominant_component_eq_univ f hY hdom
   exact (etale_iff_forall_etaleAt f).2 fun x ↦
     etaleAt_of_mem_dominant_component f hY Z hZ (hZeq ▸ Set.mem_univ x)
@@ -167,7 +169,7 @@ unibranch scheme is irreducible as soon as one of its irreducible components dom
 target. -/
 @[stacks 0GS9 "irreducibility", sga "1 I 9.11" "X irreducible", ega "IV 18.10.3" "X irreducible"]
 theorem irreducibleSpace_of_unramified_of_dominant_component
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] [Unramified f] [ConnectedSpace X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] [Unramified f] [ConnectedSpace X]
     (hY : IsGeometricallyUnibranch Y)
     (hdom : ∃ Z : irreducibleComponents X, closure (f '' (Z : Set X)) = Set.univ) :
     IrreducibleSpace X := by
@@ -180,3 +182,4 @@ theorem irreducibleSpace_of_unramified_of_dominant_component
 end AlgebraicGeometry
 
 end
+end Stacks

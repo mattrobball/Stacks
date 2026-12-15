@@ -63,7 +63,7 @@ theorem finite_constantExt_of_smooth_of_isProper {Ω : Type u} [Field Ω] [IsAlg
       Finite (CurveFamily.H ℓ Z q) := fun h hm => Nat.finite_of_card_ne_zero (h ▸ hm)
   have hcard0 : ConnectedSpace Z → Finite (CurveFamily.H ℓ Z 0) := fun _ =>
     hfin (Stacks.EtaleCohomology.LevelChange.natCard_ext_zero_unitSheaf (Y := Z) ℓ) hℓ0
-  rcases smoothOfRelativeDimension_zero_or_one π hd with h0 | h1
+  rcases AlgebraicGeometry.smoothOfRelativeDimension_zero_or_one π hd with h0 | h1
   · obtain ⟨hconn, hsub⟩ :=
       CurveFamily.connectedSpace_and_subsingleton_of_smoothOfRelativeDimension_zero (ℓ := ℓ) π
         (𝟙 _) sq
@@ -89,7 +89,7 @@ point or a smooth proper curve over the algebraically closed field `κ(s̄)`. -/
 theorem finite_smallEtaleStalkAb_homology_derivedDirectImage_constantZMod_of_isUnit
     {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Smooth f] [GeometricallyConnected f]
     (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞)) (ℓ : ℕ)
-    [Fact ℓ.Prime] (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) (s : GeometricPoint S) (q : ℤ) :
+    [Fact ℓ.Prime] (hℓ : IsUnit ((ℓ : ℕ) : Γ(S, ⊤))) (s : AlgebraicGeometry.GeometricPoint S) (q : ℤ) :
     Finite ((smallEtaleStalkAb s.hom).obj
       ((DerivedCategory.homologyFunctor (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) q).obj
         ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
@@ -102,7 +102,7 @@ theorem finite_smallEtaleStalkAb_homology_derivedDirectImage_constantZMod_of_isU
     (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))
   let F := (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj A
   have hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F :=
-    torsionSheafProperty_constantZModAb X ℓ
+    AlgebraicGeometry.torsionSheafProperty_constantZModAb X ℓ
   rcases lt_or_ge q 0 with hq | hq
   · -- Negative degrees: the cohomology sheaf vanishes.
     have hZ : IsZero ((DerivedCategory.homologyFunctor
@@ -121,18 +121,18 @@ theorem finite_smallEtaleStalkAb_homology_derivedDirectImage_constantZMod_of_isU
     infer_instance
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hq
     let y := s.hom
-    let Z := pullback f y
+    let Z := Limits.pullback f y
     let g' := pullback.fst f y
     let π : Z ⟶ Spec (.of s.residueField) := pullback.snd f y
     -- The stalk is a stalk at the universe lift of the point.
-    let e₁ := ((GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
+    let e₁ := ((CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1}
       (A := AddCommGrpCat.{u + 1}) (Scheme.pointSmallEtale y)).app
         ((DerivedCategory.homologyFunctor
           (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) n).obj
           ((etaleAbelianDerivedDirectImage.{u, 0} f).obj
             ((DerivedCategory.singleFunctor _ 0).obj F))).obj).symm
     -- The cohomology sheaf of `Rf_* F[0]` is `R^n f_* F`, whose stalk is `H^n(X_s̄, F)`.
-    let e₂ := ((Scheme.pointSmallEtale y).ulift.{u + 1}).sheafFiber.mapIso
+    let e₂ := ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale y))).sheafFiber.mapIso
       (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
         (etaleAbelianDirectImage.{u, 0} f) (etaleAbelianDerivedDirectImage.{u, 0} f)
         (etaleAbelianDerivedDirectImageUnit.{u, 0} f)
@@ -145,21 +145,21 @@ theorem finite_smallEtaleStalkAb_homology_derivedDirectImage_constantZMod_of_isU
       ((Sheaf.Γ Z.smallEtaleTopology AddCommGrpCat.{u + 1}).rightDerived n).mapIso
         ((etaleAbelianInverseImageConstantIso.{u, 0} g').app A) ≪≫
       (Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{0}
-        Z.smallEtaleTopology n).app (constantZModAb Z ℓ)
+        Z.smallEtaleTopology n).app (AlgebraicGeometry.constantZModAb Z ℓ)
     -- `H^n(X_s̄, ℤ/ℓ)` is finite.
     have hℓΩ : IsUnit (ℓ : s.residueField) := by
       have := hℓ.map (y.appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom
       simpa using this
     have hd : topologicalKrullDim (π.fiber (IsLocalRing.closedPoint s.residueField)) ≤ 1 :=
-      topologicalKrullDim_fiber_pullbackSnd_le f y _ hdim _
+      AlgebraicGeometry.topologicalKrullDim_fiber_pullbackSnd_le f y _ hdim _
     have := finite_constantExt_of_smooth_of_isProper π hd ℓ hℓΩ n
     have hH₀ : Finite (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian Z (ZMod ℓ)).obj
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod ℓ) Z.smallEtaleTopology)) n) :=
       Finite.of_surjective _ (extForgetSheafH_bijective (ZMod ℓ) Z n
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod ℓ) Z.smallEtaleTopology)).2
-    have hH : Finite (Sheaf.H.{u + 1} (constantZModAb Z ℓ) n) :=
-      Finite.of_surjective (Sheaf.H.map (constantZModAbIso Z ℓ).hom n) (fun z => ⟨Sheaf.H.map
-        (constantZModAbIso Z ℓ).inv n z, by
+    have hH : Finite (Sheaf.H.{u + 1} (AlgebraicGeometry.constantZModAb Z ℓ) n) :=
+      Finite.of_surjective (Sheaf.H.map (AlgebraicGeometry.constantZModAbIso Z ℓ).hom n) (fun z => ⟨Sheaf.H.map
+        (AlgebraicGeometry.constantZModAbIso Z ℓ).inv n z, by
           rw [← Sheaf.H.map_comp_apply, Iso.inv_hom_id, Sheaf.H.map_id_apply]⟩)
     have hH' : Finite (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0} g').obj F) n) :=
       @Finite.of_equiv _ _ hH e₃.addCommGroupIsoToAddEquiv.toEquiv.symm

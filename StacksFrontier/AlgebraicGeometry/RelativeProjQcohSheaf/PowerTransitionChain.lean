@@ -212,7 +212,7 @@ def CofinallyEqual (x y : PositiveQuadruple f A) : Prop :=
 /-- **Cofinal equality is an equivalence relation.** Transitivity is the only content: a common
 degree for `x, y` and one for `y, z` are carried into a single one by two further transitions,
 which compose by `Fd.congrDegree_scale_congrDegree_scale`. -/
-theorem cofinallyEqual_equivalence : Equivalence (CofinallyEqual (f := f) (A := A)) where
+theorem cofinallyEqual_equivalence : _root_.Equivalence (CofinallyEqual (f := f) (A := A)) where
   refl x := ⟨1 * x.1.val, 1, 1, one_pos, one_pos, rfl, rfl, rfl⟩
   symm := fun ⟨e, a, a', ha, ha', h, h', hEq⟩ => ⟨e, a', a, ha', ha, h', h, hEq.symm⟩
   trans := by

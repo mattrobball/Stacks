@@ -43,11 +43,12 @@ later arguments use about the base.
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory IsLocalRing Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing _root_.Cardinal
 
 universe u
 
@@ -75,7 +76,7 @@ def completionBase : FormalBase (Spec (.of Λ)) where
   complete := inferInstance
   toS := Spec.map (CommRingCat.ofHom (algebraMap Λ (Completion 𝔪)))
   residueLocallyFiniteType := by
-    rw [adicThickeningι, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    rw [AlgebraicGeometry.adicThickeningι, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
       HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     exact RingHom.FiniteType.of_surjective _ (completion_quotient_surjective 𝔪 (0 + 1))
   residueQuasiCompact := inferInstance
@@ -93,15 +94,15 @@ theorem completionBase_toS :
 omit [IsNoetherianRing Λ] in
 /-- `Λ_𝔪` has at most the size of `Spec Λ`. -/
 theorem mk_localization_le_size :
-    #(Localization.AtPrime 𝔪) ≤ (Spec (.of Λ)).size := by
-  rw [Scheme.size_Spec]
+    #(Localization.AtPrime 𝔪) ≤ (AlgebraicGeometry.Scheme.size (Spec (.of Λ))) := by
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact Cardinal.mk_le_of_isLocalization 𝔪.primeCompl _
 
 omit [IsNoetherianRing Λ] in
 /-- The spectrum of `Λ_𝔪^∧` lies in every big fppf site containing `Spec Λ`. -/
-theorem completion_contains (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ))) :
+theorem completion_contains (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ))) :
     B.Contains (Spec (.of (Completion 𝔪))) := by
-  apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hS
+  apply AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hS
   set I := maximalIdeal (Localization.AtPrime 𝔪)
   set Q : ℕ → Type u := fun n =>
     Localization.AtPrime 𝔪 ⧸ (I ^ n • (⊤ : Submodule (Localization.AtPrime 𝔪)
@@ -110,9 +111,9 @@ theorem completion_contains (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ
         mk_le_of_injective (f := fun x : AdicCompletion I (Localization.AtPrime 𝔪) => x.val)
           Subtype.val_injective
     _ = Cardinal.prod (fun n : ℕ => #(Q n)) := mk_pi _
-    _ ≤ Cardinal.prod (fun _ : ℕ => (Spec (.of Λ)).size) :=
+    _ ≤ Cardinal.prod (fun _ : ℕ => (AlgebraicGeometry.Scheme.size (Spec (.of Λ)))) :=
         prod_le_prod _ _ fun _ => mk_quotient_le.trans (mk_localization_le_size 𝔪)
-    _ = (Spec (.of Λ)).size ^ ℵ₀ := by simp
+    _ = (AlgebraicGeometry.Scheme.size (Spec (.of Λ))) ^ ℵ₀ := by simp
 
 end Base
 
@@ -130,11 +131,11 @@ theorem factorsThrough_of_algHom {X : Type u} [CommRing X] [Algebra Λ X] (ψ : 
   rw [Category.assoc, inr_puncturedCoprodMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     AlgHom.comp_algebraMap]
 
-variable [IsNoetherianRing Λ] (φ : C →ₐ[Λ] Completion 𝔪) (B : BigFppfSite.{u})
+variable [IsNoetherianRing Λ] (φ : C →ₐ[Λ] Completion 𝔪) (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of Λ)))
 
 /-- `Spec Λ_𝔪^∧` as an object of the big fppf site of `S = Spec Λ`. -/
-abbrev completionOver : BigFppfOver B (Spec (.of Λ)) hS :=
+abbrev completionOver : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS :=
   baseOver B (Spec (.of Λ)) hS (completionBase 𝔪) (completion_contains 𝔪 B hS)
 
 /-- The object of `𝒳` over `Spec Λ_𝔪^∧` given by `Spec Λ_𝔪^∧ → Spec C → S'`. -/
@@ -182,7 +183,7 @@ theorem isCompletionBase_completionBase : IsCompletionBase 𝔪 (completionBase 
 omit [IsNoetherianRing Λ] [𝔪.IsMaximal] in
 /-- Two complete local bases with the same spectrum over `S` in the site are isomorphic over
 `S`. -/
-theorem exists_ringEquiv_of_baseOver_eq (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+theorem exists_ringEquiv_of_baseOver_eq (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
     {A A' : FormalBase (Spec (.of Λ))} {hA : B.Contains (Spec (.of A.R))}
     {hA' : B.Contains (Spec (.of A'.R))}
     (h : baseOver B (Spec (.of Λ)) hS A' hA' = baseOver B (Spec (.of Λ)) hS A hA) :
@@ -205,7 +206,7 @@ theorem exists_ringEquiv_of_baseOver_eq (B : BigFppfSite.{u}) (hS : B.Contains (
   rwa [CommRingCat.ofHom_hom, Spec.map_preimage]
 
 variable (C : Type u) [CommRing C] [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪)
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
 
 /-- The object of `𝒳` underlying `completionLocalObject` lies over `Spec Λ_𝔪^∧`. -/
 theorem p_obj_completionLocalObject :
@@ -242,3 +243,4 @@ end CompletionBase
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

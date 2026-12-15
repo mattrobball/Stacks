@@ -20,9 +20,10 @@ and `tr ∘ H²_c(θ)` is the degree-zero pairing with the restriction of `θ` t
 (`AlgebraicGeometry.compactSupportCyclotomicTrace_restrictScalarsMapOfBar`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Frobenius Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.Frobenius _root_.Opposite
 
 universe u
 
@@ -256,3 +257,4 @@ theorem galoisCompactSupportResolutionIso_homologyπ_pair_eq_restrictScalarsMapO
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,18 +66,20 @@ ordered by factorization through `X` is a colimit cocone.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t v₁ v₂ u₁ u₂
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- The category of sheaves of types on the big fppf site of `S` has all colimits indexed by
 categories in `Type (u + 1)`. -/
 noncomputable local instance sheafHasColimits
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasColimitsOfSize.{u + 1, u + 1}
       (Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) :=
   Sheaf.instHasColimitsOfSize
@@ -221,24 +223,24 @@ private def isColimit_factorizationCocone
 /-- Thickenings of schemes are stable under composition. -/
 theorem isThickening_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   ⟨fun _ _ hf hg => Stacks.Thickenings.isThickening_comp hf hg⟩
 
 /-- A thickening of objects of the big fppf site of `S` is a monomorphism. -/
-private theorem thickening_le_monomorphisms (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem thickening_le_monomorphisms (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
   intro U V f hf
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map f) := hf.1
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map f) := hf.1
   exact Functor.mono_of_mono_map (BigFppfOver.toScheme B S hS) inferInstance
 
 /-- The sheafified Yoneda embedding of the big fppf site of `S` preserves monomorphisms. -/
-private theorem preservesMonomorphisms_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem preservesMonomorphisms_sheafifiedYoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).PreservesMonomorphisms := by
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).PreservesMonomorphisms := by
   let J := BigFppfOver.topology B S hS
   change ((uliftYoneda.{u + 1}) ⋙ presheafToSheaf J (Type (u + 1))).PreservesMonomorphisms
   infer_instance
@@ -246,12 +248,12 @@ private theorem preservesMonomorphisms_sheafifiedYoneda (B : BigFppfSite.{u}) (S
 /-- A morphism of fppf sheaves which is representable and all of whose represented base changes
 are monomorphisms of the site is a monomorphism: a section of the source over an object of the
 site is a splitting of such a base change, and a monomorphism admits at most one splitting. -/
-private theorem mono_of_relative_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem mono_of_relative_sheafifiedYoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (P : MorphismProperty (BigFppfOver B S hS))
     (hP : P ≤ MorphismProperty.monomorphisms (BigFppfOver B S hS))
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} {f : X ⟶ Y}
     (hf : MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) P f) :
     Mono f := by
   let J := BigFppfOver.topology B S hS
   have := preservesMonomorphisms_sheafifiedYoneda B S hS
@@ -261,24 +263,24 @@ private theorem mono_of_relative_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Sch
   | op U =>
     rw [CategoryTheory.mono_iff_injective]
     intro x y hxy
-    let a : (Sheaf.sheafifiedYoneda J).obj U ⟶ X := (Sheaf.sectionEquiv J).symm x
-    let b : (Sheaf.sheafifiedYoneda J).obj U ⟶ X := (Sheaf.sectionEquiv J).symm y
+    let a : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ X := (CategoryTheory.Sheaf.sectionEquiv J).symm x
+    let b : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ X := (CategoryTheory.Sheaf.sectionEquiv J).symm y
     have hab : a ≫ f = b ≫ f := by
-      apply (Sheaf.sectionEquiv J).injective
-      rw [Sheaf.sectionEquiv_comp, Sheaf.sectionEquiv_comp]
+      apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+      rw [CategoryTheory.Sheaf.sectionEquiv_comp, CategoryTheory.Sheaf.sectionEquiv_comp]
       simpa only [a, b, Equiv.apply_symm_apply] using hxy
-    let g : (Sheaf.sheafifiedYoneda J).obj U ⟶ Y := a ≫ f
+    let g : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ Y := a ≫ f
     have hp := hf.rep.isPullback g
     have : Mono (hf.rep.snd g) := hP _ (hf.property_snd g)
-    have : Mono ((Sheaf.sheafifiedYoneda J).map (hf.rep.snd g)) := inferInstance
+    have : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (hf.rep.snd g)) := inferInstance
     let la := hp.lift a (𝟙 _) (by simp [g])
     let lb := hp.lift b (𝟙 _) (by simpa [g] using hab.symm)
-    have hla : la ≫ (Sheaf.sheafifiedYoneda J).map (hf.rep.snd g) = 𝟙 _ :=
+    have hla : la ≫ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (hf.rep.snd g) = 𝟙 _ :=
       hp.lift_snd _ _ _
-    have hlb : lb ≫ (Sheaf.sheafifiedYoneda J).map (hf.rep.snd g) = 𝟙 _ :=
+    have hlb : lb ≫ (CategoryTheory.Sheaf.sheafifiedYoneda J).map (hf.rep.snd g) = 𝟙 _ :=
       hp.lift_snd _ _ _
     have hl : la = lb := (cancel_mono _).mp (hla.trans hlb.symm)
-    exact (Sheaf.sectionEquiv J).symm.injective <|
+    exact (CategoryTheory.Sheaf.sectionEquiv J).symm.injective <|
       calc
         a = la ≫ hf.rep.fst g := (hp.lift_fst _ _ _).symm
         _ = lb ≫ hf.rep.fst g := by rw [hl]
@@ -286,19 +288,19 @@ private theorem mono_of_relative_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Sch
 
 /-- A morphism of fppf sheaves which is representable and a thickening is a
 monomorphism. -/
-private theorem mono_of_relativeThickening (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem mono_of_relativeThickening (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} {f : X ⟶ Y}
-    (hf : MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (hf : MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) f) :
     Mono f :=
   mono_of_relative_sheafifiedYoneda B S hS _ (thickening_le_monomorphisms B S hS) hf
 
 /-- The colimit injections of a directed system of fppf sheaves whose transition morphisms are
 monomorphisms are themselves monomorphisms. -/
-private theorem mono_colimit_ι (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem mono_colimit_ι (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     [∀ i j (f : i ⟶ j), Mono (D.map f)] (i : I) : Mono (colimit.ι D i) :=
@@ -306,12 +308,12 @@ private theorem mono_colimit_ι (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 
 /-- The fully faithful structure of the sheafified Yoneda embedding of the big fppf site
 of `S`, which is subcanonical. -/
-private def fullyFaithful_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def fullyFaithful_sheafifiedYoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).FullyFaithful := by
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).FullyFaithful := by
   let J := BigFppfOver.topology B S hS
   letI : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let e : J.uliftYoneda.{u + 1} ≅ Sheaf.sheafifiedYoneda J :=
+  let e : J.uliftYoneda.{u + 1} ≅ CategoryTheory.Sheaf.sheafifiedYoneda J :=
     (Functor.rightUnitor _).symm ≪≫
     Functor.isoWhiskerLeft _ (sheafificationNatIso J (Type (u + 1))) ≪≫
     (Functor.associator _ _ _).symm ≪≫
@@ -322,7 +324,7 @@ private def fullyFaithful_sheafifiedYoneda (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- A presentation of a sheaf on the big fppf site of `S` as a directed colimit of sheaves
 represented by affine schemes over `S` whose transition morphisms are thickenings. -/
-private structure AffinePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
+private structure AffinePresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) where
   /-- The index type of the presentation. -/
   Index : Type (u + 1)
@@ -340,10 +342,10 @@ private structure AffinePresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
   /-- The sheaf is the colimit of the represented stages. -/
   comparison : letI : Preorder Index := preorder; Nonempty (X ≅ colimit
     (stages ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 /-- A chosen affine presentation of an affine formal algebraic space. -/
-private def affinePresentation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def affinePresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hX : IsAffineFormalAlgebraicSpace B S hS X) : AffinePresentation B S hS X := by
   classical
@@ -359,14 +361,14 @@ private def affinePresentation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Co
 
 /-- The index type of the combined presentation of a colimit: the disjoint union of the index
 types of the chosen presentations of the stages. -/
-private abbrev CombinedStageIndex (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private abbrev CombinedStageIndex (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type (u + 1)} [Preorder I]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i)) :=
   Σ i : I, (affinePresentation B S hS (D.obj i) (hD i)).Index
 
 /-- The diagram of sheaves represented by the stages of an affine presentation. -/
-private def affinePresentationSheafDiagram (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def affinePresentationSheafDiagram (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) :
     letI : Preorder P.Index := P.preorder
@@ -374,7 +376,7 @@ private def affinePresentationSheafDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}
   letI : Preorder P.Index := P.preorder
   let J := BigFppfOver.topology B S hS
   let inc := BigAffineFppf.inclusion B S hS
-  let y := Sheaf.sheafifiedYoneda.{u, u + 1} J
+  let y := CategoryTheory.Sheaf.sheafifiedYoneda.{u, u + 1} J
   exact {
     obj i := y.obj (inc.obj (P.stages.obj i))
     map f := y.map (inc.map (P.stages.map f))
@@ -383,7 +385,7 @@ private def affinePresentationSheafDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}
   }
 
 /-- The chosen identification of a sheaf with the colimit of an affine presentation of it. -/
-private def affinePresentationComparison (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def affinePresentationComparison (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) :
     letI : Preorder P.Index := P.preorder
@@ -392,7 +394,7 @@ private def affinePresentationComparison (B : BigFppfSite.{u}) (S : Scheme.{u})
   exact Classical.choice P.comparison
 
 /-- The morphism from a stage of an affine presentation to the sheaf it presents. -/
-private def affinePresentationStageMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def affinePresentationStageMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) (i : P.Index) :
     letI : Preorder P.Index := P.preorder
@@ -402,7 +404,7 @@ private def affinePresentationStageMap (B : BigFppfSite.{u}) (S : Scheme.{u})
     (affinePresentationComparison B S hS X P).inv
 
 /-- The stage morphisms of an affine presentation form a cocone. -/
-private theorem affinePresentationStageMap_fac (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem affinePresentationStageMap_fac (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) :
     letI : Preorder P.Index := P.preorder
@@ -418,13 +420,13 @@ private theorem affinePresentationStageMap_fac (B : BigFppfSite.{u}) (S : Scheme
 /-- Each stage of an affine presentation maps to the presented sheaf by a representable
 thickening. -/
 private theorem affinePresentationStageMap_relativeThickening (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) (i : P.Index) :
     letI : Preorder P.Index := P.preorder
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
       (affinePresentationStageMap B S hS X P i) := by
   let : Preorder P.Index := P.preorder
@@ -434,7 +436,7 @@ private theorem affinePresentationStageMap_relativeThickening (B : BigFppfSite.{
     (affinePresentationComparison B S hS X P).symm i
 
 /-- Each stage of an affine presentation maps monomorphically to the presented sheaf. -/
-private theorem affinePresentationStageMap_mono (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem affinePresentationStageMap_mono (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (P : AffinePresentation B S hS X) (i : P.Index) :
     letI : Preorder P.Index := P.preorder
@@ -444,7 +446,7 @@ private theorem affinePresentationStageMap_mono (B : BigFppfSite.{u}) (S : Schem
     (affinePresentationStageMap_relativeThickening B S hS X P i)
 
 /-- The affine scheme over `S` indexed by a point of the combined index. -/
-private def combinedStageObject (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def combinedStageObject (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type (u + 1)} [Preorder I]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
@@ -454,62 +456,62 @@ private def combinedStageObject (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
   P.stages.obj p.2
 
 /-- The morphism from a combined stage to the colimit of the system. -/
-private def combinedStageMapToColimit (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def combinedStageMapToColimit (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (p : CombinedStageIndex B S hS D hD) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD p)) ⟶
       colimit D := by
   let P := affinePresentation B S hS (D.obj p.1) (hD p.1)
   letI : Preorder P.Index := P.preorder
   let F : P.Index ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)) :=
     P.stages ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let eP : D.obj p.1 ≅ colimit F := Classical.choice P.comparison
   change F.obj p.2 ⟶ colimit D
   exact colimit.ι F p.2 ≫ eP.inv ≫ colimit.ι D p.1
 
 /-- The morphism from a combined stage to a sheaf identified with the colimit of the
 system. -/
-private def combinedStageMap (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def combinedStageMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type (u + 1)} [Preorder I]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D)
     (p : CombinedStageIndex B S hS D hD) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD p)) ⟶ X :=
   combinedStageMapToColimit B S hS D hD p ≫ e.inv
 
 /-- A morphism from a sheaf represented by an affine scheme over `S` into an affine formal
 algebraic space factors through a stage of any presentation of it. -/
 private theorem exists_factor_affine_through_presentation (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {K : Type (u + 1)} [Preorder K] [Nonempty K] [IsDirected K (· ≤ ·)]
     (E : K ⥤ BigAffineFppf B S hS)
     (hE : ∀ ⦃i j : K⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map f)))
     (Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : Y ≅ colimit (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (T : BigAffineFppf B S hS)
-    (f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (f : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Y) :
-    ∃ i : K, ∃ g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    ∃ i : K, ∃ g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj T) ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (E.obj i)),
       g ≫ colimit.ι (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = f := by
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv = f := by
   let J := BigFppfOver.topology B S hS
   let V := (BigAffineFppf.inclusion B S hS).obj T
   let Z := yoneda.obj V
   have hZ : IsAlgebraicSpace B S hS Z := isAlgebraicSpace_yoneda B S hS V
   have hZqc : Space.IsQuasiCompactSpace B S hS Z := by
     refine ⟨V, 𝟙 (yoneda.obj V), ?_, ?_, ?_⟩
-    · have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := T.property
+    · have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := T.property
       infer_instance
     · let C := BigFppfOver B S hS
       let q := BigFppfOver.toScheme B S hS
@@ -517,13 +519,13 @@ private theorem exists_factor_affine_through_presentation (B : BigFppfSite.{u})
       have : HasPullbacks C := inferInstance
       have : HasBinaryProducts C := hasBinaryProducts_of_hasTerminal_and_pullbacks C
       change (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) q).relative yoneda (𝟙 _)
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) q).relative yoneda (𝟙 _)
       refine ⟨Functor.relativelyRepresentable.of_isIso yoneda _, ?_⟩
       intro A C' g fst snd hpb
       have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
       have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
       have : IsIso (q.map snd) := Functor.map_isIso _ _
-      change Surjective (q.map snd)
+      change AlgebraicGeometry.Surjective (q.map snd)
       infer_instance
     · intro W φ hφ
       simpa using hφ
@@ -532,21 +534,21 @@ private theorem exists_factor_affine_through_presentation (B : BigFppfSite.{u})
 
 /-- Any two combined stages are dominated by a third: pass to a common stage of the outer
 system and factor both through a single stage of its presentation. -/
-private theorem combinedStage_exists_upper (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem combinedStage_exists_upper (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D)
     (p q : CombinedStageIndex B S hS D hD) :
     ∃ r : CombinedStageIndex B S hS D hD,
-      (∃ f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (∃ f : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD p)) ⟶
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
             ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD r)),
         f ≫ combinedStageMap B S hS D hD X e r = combinedStageMap B S hS D hD X e p) ∧
-      (∃ f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (∃ f : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD q)) ⟶
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
             ((BigAffineFppf.inclusion B S hS).obj (combinedStageObject B S hS D hD r)),
         f ≫ combinedStageMap B S hS D hD X e r = combinedStageMap B S hS D hD X e q) := by
   classical
@@ -558,10 +560,10 @@ private theorem combinedStage_exists_upper (B : BigFppfSite.{u}) (S : Scheme.{u}
   have : Nonempty Pk.Index := Pk.nonempty
   have : IsDirected Pk.Index (· ≤ ·) := Pk.directed
   let Fk := Pk.stages ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let ePk : D.obj k ≅ colimit Fk := Classical.choice Pk.comparison
   have hFk : Fk = Pk.stages ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) := rfl
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) := rfl
   have key (p : CombinedStageIndex B S hS D hD) (α : p.1 ⟶ k) :
       ∃ i, ∀ n, i ≤ n → ∃ f, f ≫ combinedStageMap B S hS D hD X e ⟨k, n⟩ =
         combinedStageMap B S hS D hD X e p := by
@@ -610,26 +612,26 @@ private theorem exists_liftDiagram {C : Type u₁} [Category.{v₁} C] {E : Type
 
 /-- The combined presentation of the colimit by the sheaves represented by the stages of the
 presentations of the members of the system. -/
-private theorem exists_combinedPresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_combinedPresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D) :
     ∃ (K : Type (u + 1)) (pre : Preorder K), letI := pre
       Nonempty K ∧ IsDirected K (· ≤ ·) ∧
       ∃ (F : K ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
         (A : K → BigAffineFppf B S hS),
-        (∀ p, F.obj p = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (∀ p, F.obj p = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (A p))) ∧
         (∀ ⦃p q : K⦄ (f : p ⟶ q),
-          MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+          MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
             (MorphismProperty.inverseImage
-              (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+              (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
               (BigFppfOver.toScheme B S hS)) (F.map f)) ∧
         Nonempty (X ≅ colimit F) := by
   classical
@@ -690,9 +692,9 @@ private theorem exists_combinedPresentation (B : BigFppfSite.{u}) (S : Scheme.{u
         ((P i).stages.obj x) ((s i).app x ≫ D.map f)
       exact ⟨y, g, hg⟩
   have hmaps : ∀ ⦃p q : K⦄ (f : p ⟶ q),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (F.map f) := by
     intro p q f
     obtain ⟨k, hpk, hqk⟩ := exists_ge_ge p.1 q.1
@@ -705,13 +707,13 @@ private theorem exists_combinedPresentation (B : BigFppfSite.{u}) (S : Scheme.{u
     have := ff.faithful
     have := isThickening_isStableUnderComposition.{u}
     let Q := MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
     have := MorphismProperty.IsStableUnderComposition.inverseImage
-      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}))
+      (P := (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)
     have hbp : Q.relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) bp :=
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) bp :=
       (Q.relative _).comp_mem _ _
         (affinePresentationStageMap_relativeThickening B S hS _ (P p.1) p.2) (hthick α)
     have : Mono bq := by
@@ -743,14 +745,14 @@ private theorem exists_combinedPresentation (B : BigFppfSite.{u}) (S : Scheme.{u
 /-- The colimit of a directed system of affine formal algebraic spaces over `S` whose
 transition morphisms are representable thickenings is a directed colimit of affine schemes
 over `S` along thickenings. -/
-theorem exists_affinePresentation_of_colimit (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_affinePresentation_of_colimit (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D) :
     ∃ (K : Type (u + 1)) (pre : Preorder K), letI := pre
@@ -759,7 +761,7 @@ theorem exists_affinePresentation_of_colimit (B : BigFppfSite.{u}) (S : Scheme.{
         (∀ ⦃p q : K⦄ (f : p ⟶ q), Stacks.Thickenings.IsThickening
           ((BigAffineFppf.toScheme B S hS).map (F.map f))) ∧
         Nonempty (X ≅ colimit (F ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) := by
   obtain ⟨K, pre, hne, hdir, F, A, hA, hF, ⟨eF⟩⟩ :=
     exists_combinedPresentation B S hS D hD hthick X e
   let : Preorder K := pre
@@ -767,15 +769,15 @@ theorem exists_affinePresentation_of_colimit (B : BigFppfSite.{u}) (S : Scheme.{
   have := ff.full
   have := ff.faithful
   let Y := BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨G, ⟨eG⟩⟩ := exists_liftDiagram Y F A hA
   refine ⟨K, pre, hne, hdir, G, ?_, ⟨eF.trans (HasColimit.isoOfNatIso eG.symm)⟩⟩
   intro p q f
   let Q := MorphismProperty.inverseImage
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hg : Q.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (Y.map (G.map f)) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (Y.map (G.map f)) :=
     (MorphismProperty.arrow_mk_iso_iff (P := Q.relative _)
       (Arrow.isoMk (eG.app p) (eG.app q) (eG.hom.naturality f).symm)).mpr (hF f)
   exact hg.property (𝟙 _) (𝟙 _)
@@ -792,14 +794,14 @@ Stacks 0GVM itself is registered on
 `AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_colimit_iff`, with the
 counterexample `AlgebraicGeometry.FormalSpace.not_forall_isAffineFormalAlgebraicSpace_colimit`
 to the printed form. -/
-theorem isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hD : ∀ i, IsAffineFormalAlgebraicSpace B S hS (D.obj i))
     (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j),
-      MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
         (MorphismProperty.inverseImage
-          (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+          (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) (D.map f))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) (e : X ≅ colimit D)
     (hset : SatisfiesSetTheoreticCondition B S hS X) :
@@ -811,3 +813,4 @@ theorem isAffineFormalAlgebraicSpace_colimit (B : BigFppfSite.{u}) (S : Scheme.{
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

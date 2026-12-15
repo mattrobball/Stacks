@@ -120,31 +120,33 @@ projections — `relationToInertiaBase_comp_snd` is `rfl` — which is why the 2
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibres of the algebraic stack of an object of the site are thin**, so two of its
 morphisms lying over one morphism of the site agree. This is **Stacks 02ZX** for a category
 fibred in groupoids representable by an algebraic space, which the algebraic stack of an object of
 the site is by **Stacks 04SV**. -/
 theorem thinData_schemeStack (U : BigFppfOver B S hS) :
-    InertiaSelfIntersection.ThinData
+    CategoryTheory.InertiaSelfIntersection.ThinData
       (Stack.schemeStack.{u, w} B S hS U).val.val.p := by
-  have hset : (Stack.schemeStack.{u, w} B S hS U).val.val.p.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (Stack.schemeStack.{u, w} B S hS U).val.val.p) :=
     Stack.isFiberedInSetoids_of_isRepresentableByAlgebraicSpace B S hS
       (Stack.schemeStack.{u, w} B S hS U).val
       (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
   have : (Stack.schemeStack.{u, w} B S hS U).val.val.p.IsFibered :=
     hset.isFiberedInGroupoids.isFibered
   intro R T k a b φ₁ φ₂ h₁ h₂
-  exact Functor.hom_unique_of_fiber_isThin _ k (hset.fiber_isThin _) φ₁ φ₂ h₁ h₂
+  exact CategoryTheory.Functor.hom_unique_of_fiber_isThin _ k (hset.fiber_isThin _) φ₁ φ₂ h₁ h₂
 
 /-- **A section separates the two ends of an arrow of the self-intersection.** Let `x : 𝒮_U ⟶ 𝒴`
 be a section of `q : 𝒴 ⟶ 𝒮_U`. The two ends of an object of `𝒮_U ×_{x, 𝒴, x} 𝒮_U` are objects of
@@ -158,17 +160,17 @@ noncomputable def separationData_of_section {U : BigFppfOver B S hS}
     (q : 𝒴 ⟶ Stack.schemeStack.{u, w} B S hS U)
     (x : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴)
     (hx : x ≫ q ≅ 𝟙 (Stack.schemeStack.{u, w} B S hS U)) :
-    InertiaSelfIntersection.SeparationData
+    CategoryTheory.InertiaSelfIntersection.SeparationData
       (Stack.schemeStack.{u, w} B S hS U).val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor x.hom) := fun R =>
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom) := fun R =>
   let ε := (Stack.nonempty_iso_fiber_of_iso_section_image q.hom x.hom
-      (Bicategory.InducedBicategory.isoHom (f := x ≫ q)
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ q)
         (g := 𝟙 (Stack.schemeStack.{u, w} B S hS U)) hx)
       (⟨R.x, R.hx⟩ : (Stack.schemeStack.{u, w} B S hS U).val.val.p.Fiber R.base)
       (⟨R.y, R.hy⟩ : (Stack.schemeStack.{u, w} B S hS U).val.val.p.Fiber R.base)
       { hom := ⟨R.iso.hom, R.vertical⟩
         inv := ⟨R.iso.inv,
-          InertiaSelfIntersection.isHomLift_inv 𝒴.val.val.p R.iso R.vertical⟩
+          CategoryTheory.InertiaSelfIntersection.isHomLift_inv 𝒴.val.val.p R.iso R.vertical⟩
         hom_inv_id := Functor.Fiber.hom_ext R.iso.hom_inv_id
         inv_hom_id := Functor.Fiber.hom_ext R.iso.inv_hom_id }).some
   ⟨{ hom := ε.hom.val
@@ -192,10 +194,10 @@ noncomputable def relationToInertiaBase {U : BigFppfOver B S hS}
         (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒴) x).pt :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
-      { toFunctor := InertiaSelfIntersection.toInertiaBase
+      { toFunctor := CategoryTheory.InertiaSelfIntersection.toInertiaBase
           (Stack.schemeStack.{u, w} B S hS U).val.val.p 𝒴.val.val.p
-          (CatFiberedInGroupoids.homFunctor x.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p x.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x.hom)
           (separationData_of_section B S hS q x hx)
           (thinData_schemeStack.{u, w} B S hS U)
         w := rfl })
@@ -219,10 +221,10 @@ lemma isEquivalence_relationToInertiaBase {U : BigFppfOver B S hS}
     (q : 𝒴 ⟶ Stack.schemeStack.{u, w} B S hS U)
     (x : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴)
     (hx : x ≫ q ≅ 𝟙 (Stack.schemeStack.{u, w} B S hS U)) :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (relationToInertiaBase B S hS q x hx).hom) :=
-  InertiaSelfIntersection.isEquivalence_toInertiaBase
-    (CatFiberedInGroupoids.homFunctor_comp_p x.hom)
+  CategoryTheory.InertiaSelfIntersection.isEquivalence_toInertiaBase
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p x.hom)
     (separationData_of_section B S hS q x hx) (thinData_schemeStack.{u, w} B S hS U)
 
 /-- **Clause (2) of Stacks 06QJ for a gerbe over the algebraic stack of an object of the site
@@ -288,7 +290,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_inertiaProjection_of_section
     (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒴) x
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS
       (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒴) x).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒴) x))
     hxsurj hxflat hPflat, ?_⟩
@@ -335,3 +337,4 @@ theorem isFlat_and_isLocallyOfFinitePresentation_inertiaProjection_of_isGerbeOve
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

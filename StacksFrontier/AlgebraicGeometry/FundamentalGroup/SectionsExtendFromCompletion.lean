@@ -241,13 +241,13 @@ namespace SectionsNearTower
 
 variable {S : Scheme.{u}} [IsLocallyNoetherian S] (T : InfinitesimalTower S)
   (hT : ∀ P : S.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
-    T.IsHomsComplete P (Scheme.unitModule S))
+    T.IsHomsComplete P (AlgebraicGeometry.Scheme.unitModule S))
 include hT
 
 /-- **A compatible system of sections of a finite étale cover over the terms of a tower comes
 from a section over a neighbourhood of the support**, granted condition (4) of
 [Stacks, Tag 0EK2] for all pairs `(P, 𝒪_S)` with `P` finite locally free. -/
-theorem exists_section (U : FiniteEtaleOver S) (τ : ∀ n : ℕ, (T.obj n).left ⟶ U.left)
+theorem exists_section (U : AlgebraicGeometry.FiniteEtaleOver S) (τ : ∀ n : ℕ, (T.obj n).left ⟶ U.left)
     (hτ : ∀ n : ℕ, τ n ≫ U.hom = (T.obj n).hom)
     (hcompat : ∀ (n m : ℕ) (h : n ≤ m), (T.trans n m h).left ≫ τ m = τ n) :
     ∃ (W : S.Opens) (hW : T.support ⊆ W) (s : W.toScheme ⟶ U.left),
@@ -257,7 +257,7 @@ theorem exists_section (U : FiniteEtaleOver S) (τ : ∀ n : ℕ, (T.obj n).left
   have hN := ExtendedEtale.isFiniteLocallyFree_underlyingModule_pushforwardAlgebra
     (U := S) (V := U.left) U.hom
   let α : ∀ n : ℕ, AlgebraSheaf.underlyingModule (pushforwardAlgebra U.hom) ⟶
-      (Scheme.Modules.pushforward (T.obj n).hom).obj (Scheme.unitModule (T.obj n).left) :=
+      (Scheme.Modules.pushforward (T.obj n).hom).obj (AlgebraicGeometry.Scheme.unitModule (T.obj n).left) :=
     fun n => AlgebraSheaf.underlyingModuleMap
       (sectionAlgebraHomEquiv U.hom (T.obj n).hom ⟨τ n, hτ n⟩)
   have hα : ∀ (n m : ℕ) (h : n ≤ m), α m ≫
@@ -334,7 +334,7 @@ theorem exists_section (U : FiniteEtaleOver S) (τ : ∀ n : ℕ, (T.obj n).left
 /-- **Two sections of a finite étale cover over a neighbourhood of the support of a tower that
 agree on every term of the tower agree on a smaller neighbourhood**, granted condition (4) of
 [Stacks, Tag 0EK2] for all pairs `(P, 𝒪_S)` with `P` finite locally free. -/
-theorem eq_section (U : FiniteEtaleOver S) (W : S.Opens) (hW : T.support ⊆ W)
+theorem eq_section (U : AlgebraicGeometry.FiniteEtaleOver S) (W : S.Opens) (hW : T.support ⊆ W)
     (s₁ s₂ : W.toScheme ⟶ U.left) (hs₁ : s₁ ≫ U.hom = W.ι) (hs₂ : s₂ ≫ U.hom = W.ι)
     (h : ∀ n : ℕ, T.homToOpen hW n ≫ s₁ = T.homToOpen hW n ≫ s₂) :
     ∃ (W' : S.Opens) (_ : T.support ⊆ W') (hle : W' ≤ W),
@@ -433,7 +433,7 @@ infinitesimal neighbourhood to the closed subscheme is bijective, because the in
 thickening. -/
 theorem bijective_restrictSection_nbhdInclusion (V : X.Opens)
     (hV : Set.range Y.subschemeι.base ⊆ V) (r : Y.subscheme ⟶ V.toScheme)
-    (hr : r ≫ V.ι = Y.subschemeι) (U : FiniteEtaleOver V.toScheme) (n : ℕ) :
+    (hr : r ≫ V.ι = Y.subschemeι) (U : AlgebraicGeometry.FiniteEtaleOver V.toScheme) (n : ℕ) :
     (∀ t : Y.subscheme ⟶ U.left, t ≫ U.hom = r →
       ∃ a : ((nbhdTower Y.subschemeι V hV).obj n).left ⟶ U.left,
         a ≫ U.hom = ((nbhdTower Y.subschemeι V hV).obj n).hom ∧
@@ -442,8 +442,8 @@ theorem bijective_restrictSection_nbhdInclusion (V : X.Opens)
       a ≫ U.hom = ((nbhdTower Y.subschemeι V hV).obj n).hom →
       b ≫ U.hom = ((nbhdTower Y.subschemeι V hV).obj n).hom →
       nbhdInclusion X Y V hV n ≫ a = nbhdInclusion X Y V hV n ≫ b → a = b := by
-  have hE : (finiteEtaleBaseChange (nbhdInclusion X Y V hV n)).IsEquivalence :=
-    finiteEtaleBaseChange_isEquivalence_of_isThickening _ (isThickening_nbhdInclusion X Y V hV n)
+  have hE : (AlgebraicGeometry.finiteEtaleBaseChange (nbhdInclusion X Y V hV n)).IsEquivalence :=
+    AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_isThickening _ (isThickening_nbhdInclusion X Y V hV n)
   have hb := bijective_restrictSection_of_fullyFaithful _ (nbhdInclusion X Y V hV n) r
     (nbhdInclusion_comp_hom X Y V hV r hr n) (.ofFullyFaithful _) U
   refine ⟨fun t ht => ?_, fun a b ha hb' hab => ?_⟩
@@ -505,13 +505,13 @@ faithful on the finite locally free objects, then for every open neighbourhood `
 every finite étale cover `U` of `V`, every section of `U` over `Y` extends to a section over a
 smaller neighbourhood, and two sections over a neighbourhood that agree over `Y` agree over a
 smaller one. -/
-theorem sectionsExtendNearSubscheme_of_completionFullyFaithfulComplete [IsNoetherian X]
+theorem sectionsExtendNearSubscheme_of_completionFullyFaithfulComplete [AlgebraicGeometry.IsNoetherian X]
     (h : NeighbourhoodCompletion.CompletionFullyFaithfulComplete Y.subschemeι) :
     SectionsExtendNearSubscheme X Y := by
   have hT : ∀ (V : Neighborhood X Y) (P : (Neighborhood.open X Y V).toScheme.Modules),
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} P →
       (nbhdTower Y.subschemeι _ (range_subschemeι_subset_open X Y V)).IsHomsComplete P
-        (Scheme.unitModule _) := fun V P hP =>
+        (AlgebraicGeometry.Scheme.unitModule _) := fun V P hP =>
     h _ _ P _ hP (AlgebraSheaf.isFiniteLocallyFree_unitModule _)
   have hbij := fun V U => bijective_restrictSection_nbhdInclusion X Y _
     (range_subschemeι_subset_open X Y V) _ (Neighborhood.toSchemeHom_fac X Y V) U
@@ -634,7 +634,7 @@ extension of sections of one finite étale cover
 `sectionsExtendNearSubscheme_of_completionFullyFaithfulComplete`. -/
 @[stacks 0ELA "the full statement: full faithfulness of completion on the finite locally free \
 objects of the neighbourhood colimit gives full faithfulness of restriction of finite étale covers"]
-theorem finiteEtaleColimitFullyFaithful_of_completionFullyFaithfulComplete [IsNoetherian X]
+theorem finiteEtaleColimitFullyFaithful_of_completionFullyFaithfulComplete [AlgebraicGeometry.IsNoetherian X]
     (h : NeighbourhoodCompletion.CompletionFullyFaithfulComplete Y.subschemeι) :
     FiniteEtaleColimitFullyFaithful X Y :=
   finiteEtaleColimitFullyFaithful_of_sectionsExtendNearSubscheme X Y

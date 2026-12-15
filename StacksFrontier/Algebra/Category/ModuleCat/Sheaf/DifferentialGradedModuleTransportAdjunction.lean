@@ -57,15 +57,17 @@ with `η` on the algebra factor, `smulSheaf_restrictScalarsObj`.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The action of a restriction of scalars, at morphism level -/
 
@@ -82,7 +84,7 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 the module precomposed with `φ` on the algebra factor.** -/
 theorem smulSheaf_restrictScalarsObj (hO : Presheaf.IsSheaf J
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
-    {A B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)} (φ : A ⟶ B)
+    {A B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : A ⟶ B)
     (hφ : φ.IsUnital) (Q : DifferentialGradedModule.{w, w, w} B) (n i : ℤ) :
     smulSheaf (restrictScalarsObj φ hφ Q) n i =
       (𝟙 (Q.complex.X n) ⊗ₘ φ.toHomologicalComplex.f i) ≫ smulSheaf Q n i := by
@@ -111,15 +113,15 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal] [L.Additive] [G.Additive]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
   (hP : Presheaf.IsSheaf K
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Psharp.obj))
 
-variable (B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp))
+variable (B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp))
 
 /-- **The unit `η : B ⟶ G(L(B))` of the adjunction, as a homomorphism of sheaves of
 differential graded algebras**: the adjoint transpose of the identity of `L(B)`. -/
@@ -154,8 +156,8 @@ theorem oneHom_comp_unit :
 theorem isUnital_transportUnit : (transportUnit adj hO hP B).IsUnital := by
   intro U
   rw [transportUnit_f]
-  let one : (𝟙_ (SheafOfModules.{w} (toRingCat K Psharp))).val.obj U :=
-    (1 : (toRingCat K Psharp).obj.obj U)
+  let one : (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))).val.obj U :=
+    (1 : (CategoryTheory.Sheaf.toRingCat K Psharp).obj.obj U)
   have h := SheafOfModules.hom_congr_app_apply (oneHom_comp_unit adj B) U one
   have hB : (SheafOfModules.GradedAlgebra.oneHom B.toGradedAlgebra).val.app U one =
       B.one.eval U :=
@@ -182,7 +184,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat]
   [K.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify K AddCommGrpCat] [L.Monoidal]
   [G.LaxMonoidal] [adj.IsMonoidal] [L.Additive] [G.Additive] in
 /-- The adjoint transpose of the identity of `L(X)` is the unit of the adjunction at `X`. -/
-theorem homEquiv_id_eq_unit (X : SheafOfModules.{w} (toRingCat K Psharp)) :
+theorem homEquiv_id_eq_unit (X : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     adj.homEquiv X (L.obj X) (𝟙 (L.obj X)) = adj.unit.app X := by
   simp [Adjunction.homEquiv_unit]
 
@@ -204,7 +206,7 @@ theorem transportedSmul_comp_iff (M : DifferentialGradedModule.{w, w, w} B)
 of the adjunction on the algebra factor. -/
 theorem smulSheaf_restrictScalarsObj_transportUnit
     (Q : DifferentialGradedModule.{w, w, w} (DifferentialGradedAlgebra.transport L hP hO B))
-    (n i : ℤ) {X : SheafOfModules.{w} (toRingCat K Psharp)}
+    (n i : ℤ) {X : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (h : X ⟶ (transport G Q hO hP).complex.X n) :
     (h ⊗ₘ 𝟙 (B.complex.X i)) ≫ smulSheaf (restrictScalarsObj (transportUnit adj hO hP B)
         (isUnital_transportUnit adj hO hP B) (transport G Q hO hP)) n i =
@@ -329,3 +331,4 @@ end Transport
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

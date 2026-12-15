@@ -51,7 +51,8 @@ modules under the Noetherian and finiteness hypotheses.
 * [Stacks Project, Tag 0G9D](https://stacks.math.columbia.edu/tag/0G9D)
 -/
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace TwoTermComplex
 
@@ -138,10 +139,10 @@ acts as the identity. -/
 private lemma subsingleton_iff_top_annihilates
     {R : Type u} [CommRing R] (K : DerivedCategory (ModuleCat.{v} R))
     (N : ModuleCat.{v} R) :
-    Subsingleton (DerivedCategory.Ext K
+    Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1) ↔
       ∀ a : R, a ∈ (⊤ : Ideal R) →
-        ∀ ξ : DerivedCategory.Ext K
+        ∀ ξ : CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0 := by
   refine ⟨fun _ _ _ _ => Subsingleton.elim _ _, fun h => ⟨fun x y => ?_⟩⟩
   rw [← one_smul R x, ← one_smul R y, h 1 Submodule.mem_top x, h 1 Submodule.mem_top y]
@@ -164,9 +165,9 @@ public theorem projective_homology_iff_ext_one_vanishing
         Module.Projective R
           ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) 0).obj K)
     let extVanishes := ∀ N : ModuleCat.{v} R,
-      Subsingleton (DerivedCategory.Ext K (moduleObject N) 1)
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1)
     let finiteExtVanishes := ∀ N : ModuleCat.{v} R, Module.Finite R N →
-      Subsingleton (DerivedCategory.Ext K (moduleObject N) 1)
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) 1)
     (projectiveHomology ↔ extVanishes) ∧
       (IsNoetherianRing R →
         Module.Finite R
@@ -179,7 +180,7 @@ public theorem projective_homology_iff_ext_one_vanishing
   have hEV : (IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) (-1)).obj K) ∧
       Module.Projective R
         ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) 0).obj K)) ↔
-      ∀ N : ModuleCat.{v} R, Subsingleton (DerivedCategory.Ext K
+      ∀ N : ModuleCat.{v} R, Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1) := by
     refine (projectiveHomology_iff_hasProjectiveAmplitude K hK).trans
       (hA.1.trans (hA.2.1.trans (hA.2.2.trans ?_)))
@@ -365,7 +366,7 @@ public theorem smooth_and_formallySmooth_iff_ext_one_vanishing
           (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl))
     let extOneVanishes := ∀ N : ModuleCat.{max u' v'} S,
       Subsingleton
-        (DerivedCategory.Ext naiveCotangentObject
+        (CategoryTheory.DerivedCategory.Ext naiveCotangentObject
           ((DerivedCategory.singleFunctor (ModuleCat.{max u' v'} S) 0).obj N) 1)
     (f.Smooth ↔ f.FinitePresentation ∧ extOneVanishes) ∧
       (f.FormallySmooth ↔ extOneVanishes) := by
@@ -376,7 +377,7 @@ public theorem smooth_and_formallySmooth_iff_ext_one_vanishing
     (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)
   let K : DerivedCategory (ModuleCat.{max u' v'} S) := DerivedCategory.Q.obj C
   have hformal : f.FormallySmooth ↔ ∀ N : ModuleCat.{max u' v'} S,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{max u' v'} S) 0).obj N) 1) :=
     (projective_homology_iff_formallySmooth f).symm.trans
       (projective_homology_iff_ext_one_vanishing K (derived_homology_vanishes_outside f)).1
@@ -385,3 +386,4 @@ public theorem smooth_and_formallySmooth_iff_ext_one_vanishing
 end NaiveCotangent
 
 end TwoTermComplex
+end Stacks

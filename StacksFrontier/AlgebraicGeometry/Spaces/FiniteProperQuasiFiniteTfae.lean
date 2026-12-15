@@ -52,17 +52,19 @@ The cycle is closed by five of the six facts:
 * [Stacks Project, Tag 06RW](https://stacks.math.columbia.edu/tag/06RW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -92,10 +94,10 @@ theorem isFinite_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
       [IsFinite B S hS f,
         IsProper B S hS f ∧ IsLocallyQuasiFinite B S hS f,
         IsProper B S hS f ∧ ∀ p : FieldValuedPoint B S hS Y,
-          DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)),
+          DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)),
         UniversallyClosed B S hS f ∧ IsSeparated B S hS f ∧ IsLocallyOfFiniteType B S hS f ∧
           ∀ p : FieldValuedPoint B S hS Y,
-            DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f))] := by
+            DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f))] := by
   tfae_have 1 → 2 := isProper_and_isLocallyQuasiFinite_of_isFinite B S hS hX hY f
   tfae_have 2 → 1 := fun h ↦
     isFinite_of_isProper_of_isLocallyQuasiFinite B S hS hX hY f h.1 h.2
@@ -109,3 +111,4 @@ theorem isFinite_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

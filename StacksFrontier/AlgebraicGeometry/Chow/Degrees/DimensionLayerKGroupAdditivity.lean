@@ -46,10 +46,10 @@ namespace Stacks.Chow
 
 /-- **A weak Serre subcategory inherits short exactness from the ambient category.** -/
 theorem shortExact_of_shortExact_map_ι {A : Type*} [Category A] [Abelian A] (B : ObjectProperty A)
-    [B.IsWeakSerreClass] {S : ShortComplex B.FullSubcategory} (h : (S.map B.ι).ShortExact) :
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass B)] {S : ShortComplex B.FullSubcategory} (h : (S.map B.ι).ShortExact) :
     S.ShortExact := by
-  have := B.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have := B.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass B)
+  have := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass B)
   exact .mk' ((ShortComplex.exact_map_iff_of_faithful S B.ι).1 h.exact)
     (B.ι.mono_of_mono_map h.mono_f) (B.ι.epi_of_epi_map h.epi_g)
 
@@ -73,7 +73,7 @@ theorem coherentDimensionKZeroMk_add (a b : ℤ) {S : ShortComplex (CoherentModu
     coherentDimensionKZeroMk C f a b S.X₂ =
       coherentDimensionKZeroMk C f a b S.X₁ + coherentDimensionKZeroMk C f a b S.X₃ :=
   KZero.mk_of_shortExact _
-    (ObjectProperty.SerreClassLocalization.shortExact_map
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.shortExact_map
       (lowerDimensionClass C f a b).isoModSerre.Q (lowerDimensionClass C f a b) hS)
 
 /-- The class in the K-group of a layer is an isomorphism invariant. -/

@@ -33,15 +33,17 @@ surjectivity on points is functorial.
 * [Stacks Project, Tag 0BPH](https://stacks.math.columbia.edu/tag/0BPH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BPH.** A thickening `X ⊂ X'` of a closed subspace `X' ⊂ X''` of an algebraic
 space `X''` which is itself a thickening of `X''` presents `X` as a thickening of `X''`, the
@@ -58,10 +60,10 @@ theorem isThickening_image (X'' : AlgebraicSpaces B S hS) (X' : Subfunctor X''.o
   set m : X.toFunctor ⟶ X''.obj := X.ι ≫ X'.ι with hm
   have hclosed : IsClosedImmersion B S hS m := by
     have : MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
     have := MorphismProperty.IsStableUnderComposition.inverseImage
-      (P := (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)
     exact MorphismProperty.comp_mem _ X.ι X'.ι hX.1.2 hX'.1.2
   have hsurj : Function.Surjective (pointsMap B S hS X.toFunctor m) := by
@@ -76,3 +78,4 @@ theorem isThickening_image (X'' : AlgebraicSpaces B S hS) (X' : Subfunctor X''.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

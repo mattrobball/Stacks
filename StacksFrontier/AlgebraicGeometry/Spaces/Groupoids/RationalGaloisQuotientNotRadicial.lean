@@ -47,11 +47,13 @@ numbers, and neither of those is `ℚ`, both containing a square root of two.
 * [Stacks Project, Tag 0483](https://stacks.math.columbia.edu/tag/0483)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace RationalGaloisQuotient
 
@@ -186,8 +188,8 @@ theorem not_isRadicial_galoisQuotientToBase :
     have : Algebra.IsAlgebraic ℚ L := IsPurelyInseparable.isAlgebraic ℚ L
     have hsurj : Function.Surjective (algebraMap ℚ L) :=
       IsPurelyInseparable.surjective_algebraMap_of_isSeparable ℚ L
-    have hsize : ((BigFppfOver.toScheme B base hS).obj U).size < B.cutoff := U.left.property
-    have hK : B.Contains (Spec (.of L)) := by rwa [Scheme.size_congr eU] at hsize
+    have hsize : (Scheme.size ((BigFppfOver.toScheme B base hS).obj U)) < B.cutoff := U.left.property
+    have hK : B.Contains (AlgebraicGeometry.Spec (.of L)) := by rwa [Scheme.size_congr eU] at hsize
     have eW : (Over.mk (ObjectProperty.homMk (eU.inv ≫ B.inclusion.map U.hom) :
         B.obj hK ⟶ B.obj hS) : BigFppfOver B base hS) ≅ U :=
       Over.isoMk (ObjectProperty.isoMk _ eU.symm) (by rfl)
@@ -238,7 +240,7 @@ theorem exists_universallyInjective_not_isRadicial :
       Space.UniversallyInjective B base hS f ∧
         ¬ Space.IsRadicial B base hS hX
           (isAlgebraicSpace_yoneda B base hS (Over.mk (𝟙 (B.obj hS)))) f := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({base, cover.left} : Set Scheme.{0})
+  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({base, cover.left} : Set AlgebraicGeometry.Scheme.{0})
   have hS : B.Contains base := hB _ (by simp)
   have hU : B.Contains cover.left := hB _ (by simp)
   exact ⟨B, hS, galoisQuotient B hS hU, isAlgebraicSpace_galoisQuotient B hS hU,
@@ -249,3 +251,4 @@ end RationalGaloisQuotient
 end AlgebraicGeometry
 
 end
+end Stacks

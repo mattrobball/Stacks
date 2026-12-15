@@ -39,20 +39,22 @@ the base triple is *not* assumed good — `b` is what makes it good — so goodn
 * [Stacks Project, Tag 02OO](https://stacks.math.columbia.edu/tag/02OO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- **A good triple is good over every morphism along which the divisor's pullback is
 defined.**  The two fields of `IsGoodOver` are the hypothesis itself and part (3) of Stacks tag
 0F8T, `AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback`. -/
-theorem isGoodOver_of_isGoodTriple (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}}
+theorem isGoodOver_of_isGoodTriple (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D) (hS : IsGoodTriple S) :
     S.IsGoodOver h where
   pullbackDefined := hD
@@ -61,7 +63,7 @@ theorem isGoodOver_of_isGoodTriple (S : ComplexAndDivisorSituation.{u, d}) {Y : 
 /-- **A good triple is good over every flat morphism.**  The pullback of an effective Cartier
 divisor along a flat morphism is defined, by Stacks tag 02OO (6)
 (`Stacks.Divisors.isPullbackDefined_of_flat`), so no hypothesis beyond flatness is needed. -/
-theorem isGoodOver_of_flat (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}}
+theorem isGoodOver_of_flat (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) [AlgebraicGeometry.Flat h] (hS : IsGoodTriple S) :
     S.IsGoodOver h :=
   S.isGoodOver_of_isGoodTriple h
@@ -77,3 +79,4 @@ theorem isGoodOver_ι (S : ComplexAndDivisorSituation.{u, d}) (V : S.X.Opens)
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

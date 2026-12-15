@@ -54,9 +54,10 @@ of [Stacks, Tag 0GF1], both carried as explicit hypotheses.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -156,7 +157,7 @@ public theorem finiteDominationBySections_of_exists (B : BigEtaleSite.{u}) {X Y 
           (U c).ι ≫ g = t ≫ B.inclusion.map f) :
     FiniteDominationBySections B f := by
   obtain ⟨Z, g, hgsurj, hgfin, hgfp, K, U, hUtop, hUfac⟩ := h
-  have hZ : Z.size < B.cutoff :=
+  have hZ : (AlgebraicGeometry.Scheme.size Z) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g Y.property
   refine ⟨B.obj Z hZ, ObjectProperty.homMk g, hgsurj, (inferInstance : IsIntegralHom g), K,
     fun c ↦ B.obj (U c).toScheme (Scheme.size_lt_of_isOpenImmersion (U c).ι hZ),
@@ -262,3 +263,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_fppf_of_compactSpa
 end AlgebraicGeometry
 
 end
+end Stacks

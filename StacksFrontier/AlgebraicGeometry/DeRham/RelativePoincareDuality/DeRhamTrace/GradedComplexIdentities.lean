@@ -58,15 +58,16 @@ multiplication of `Ω^•_{X/S}` is that lax comparison followed by the wedge pr
 (`AlgebraicGeometry.SheafOfModules.laxComparison_comp_restrictScalars_mulSheaf`).
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase pushedCupMap)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex naiveCupProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
@@ -75,6 +76,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDeriv
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
   StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
@@ -194,10 +196,10 @@ theorem toTensor_shiftedPairing_inducedDeRhamPairing
             (((pushforwardComplex (toInverseImageBase D.f)).commShiftIso b).hom.app B) ≫
           (DerivedCategory.Q.commShiftIso b).hom.app
             ((pushforwardComplex (toInverseImageBase D.f)).obj B)) ≫
-      (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).shiftedPairing
-        (D.inducedDeRhamPairing h) a b hab =
-    D.inducedDeRhamPairing ((tensorComplexBifunctorOn D.X.toRingedSpace).shiftedPairing h a b
-      hab) := by
+      (CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor (inverseImageBase D.f).sheaf)
+        (D.inducedDeRhamPairing h) a b hab) =
+    D.inducedDeRhamPairing ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn D.X.toRingedSpace) h a b
+      hab)) := by
   let := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
   have k1 := Stacks.Cohomology.DerivedPullbackTensor.shiftedPairing_toTensor_comp
     (inverseImageBase D.f) (pushedCupMap D.f h ≫ D.topComplexToDeRham) a b hab
@@ -206,17 +208,17 @@ theorem toTensor_shiftedPairing_inducedDeRhamPairing
     (((pushforwardComplex (toInverseImageBase D.f)).commShiftIso b).hom.app B)
   have k3 := Stacks.DeRhamDirectImage.mapBifunctorMap_commShiftIso_shiftedPairing_pushedCupMap
     D.f h a b hab
-  have k4 := Functor.shiftedPairing_comp (tensorComplexBifunctorOn (inverseImageBase D.f))
+  have k4 := CategoryTheory.Functor.shiftedPairing_comp (tensorComplexBifunctorOn (inverseImageBase D.f))
     (pushedCupMap D.f h) D.topComplexToDeRham a b hab
-  refine Functor.map_comp_app_map_comp_eq
+  refine CategoryTheory.Functor.map_comp_app_map_comp_eq
     (derivedTensorProductFunctor (inverseImageBase D.f).sheaf) _ _ _ _ _ _ _ (Eq.trans ?_ k1) ?_
   · exact congrArg (_ ≫ _ ≫ ·) (congrArg
-      (fun φ => (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).shiftedPairing φ a b hab)
+      (fun φ => (CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor (inverseImageBase D.f).sheaf) φ a b hab))
       (inducedDeRhamPairing_eq_pushedCupMap D h))
   refine ((reassoc_of% k2) _).trans ?_
   refine Eq.trans ?_ (inducedDeRhamPairing_eq_pushedCupMap D _).symm
   refine (Category.assoc _ _ _).trans ?_
-  exact Functor.comp_map_comp_map_eq DerivedCategory.Q _ _ _ _ ((congrArg (_ ≫ ·) k4).trans
+  exact CategoryTheory.Functor.comp_map_comp_map_eq DerivedCategory.Q _ _ _ _ ((congrArg (_ ≫ ·) k4).trans
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ D.topComplexToDeRham) k3)))
 
 /-- **The shift of an induced pairing is induced**, by the shift of the pairing of complexes of
@@ -235,14 +237,14 @@ theorem pairingCompatible_shiftedPairing_inducedDeRhamPairing
       (e' : DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj (B⟦b⟧)) ⟶
         (DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj B))⟦b⟧)
       (_ : IsIso e) (_ : IsIso e'),
-      (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).PairingCompatible
-        ((derivedTensorProductFunctor (inverseImageBase D.f).sheaf).shiftedPairing
-          (D.inducedDeRhamPairing h) a b hab)
-        (D.inducedDeRhamPairing ((tensorComplexBifunctorOn D.X.toRingedSpace).shiftedPairing h a b
-          hab)) e e' := by
+      (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor (inverseImageBase D.f).sheaf)
+        ((CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor (inverseImageBase D.f).sheaf)
+          (D.inducedDeRhamPairing h) a b hab))
+        (D.inducedDeRhamPairing ((CategoryTheory.Functor.shiftedPairing (tensorComplexBifunctorOn D.X.toRingedSpace) h a b
+          hab))) e e') := by
   let := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
   exact ⟨_, _, inferInstance, inferInstance,
-    Functor.pairingCompatible_inv_of_eq _ _
+    CategoryTheory.Functor.pairingCompatible_inv_of_eq _ _
       (D.toTensor_shiftedPairing_inducedDeRhamPairing h a b hab)⟩
 
 /-- The complex-level identity behind `toTensor_commShift_inducedDeRhamPairing`: the naive cup
@@ -298,9 +300,9 @@ theorem toTensor_commShift_inducedDeRhamPairing
   refine Eq.trans ?_ (D.inducedShiftedDeRhamPairing_eq_pushedCupMap h).symm
   refine (congrArg (fun φ => _ ≫ _ ≫ φ⟦(2 * D.n : ℤ)⟧')
     (D.inducedDeRhamPairing_eq_pushedCupMap h)).trans ?_
-  refine Functor.map_comp_comp_shift_map_comp_eq _ (2 * D.n : ℤ) _ _ _ _ _ _ _ k1 ?_
-  exact Functor.comp_comp_map_comp_eq DerivedCategory.Q _ _ _ _ _ _ _ _ _ _
-    ((Functor.map_map_id_app_comp _ _ _ _).symm.trans k2) k4.symm
+  refine CategoryTheory.Functor.map_comp_comp_shift_map_comp_eq _ (2 * D.n : ℤ) _ _ _ _ _ _ _ k1 ?_
+  exact CategoryTheory.Functor.comp_comp_map_comp_eq DerivedCategory.Q _ _ _ _ _ _ _ _ _ _
+    ((CategoryTheory.Functor.map_map_id_app_comp _ _ _ _).symm.trans k2) k4.symm
     (D.mapBifunctorMap_commShiftIso_rightShift_deRhamCup h)
 
 /-- **The commutation of an induced pairing with the shift of its second variable and target is
@@ -316,17 +318,17 @@ theorem pairingCompatible_commShift_inducedDeRhamPairing
           : ℤ)⟧ ⟶
         DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj
           (B⟦(2 * D.n : ℤ)⟧))) (_ : IsIso e'),
-      (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).PairingCompatible
+      (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor (inverseImageBase D.f).sheaf)
         (D.inducedShiftedDeRhamPairing h)
         ((((derivedTensorProductFunctor (inverseImageBase D.f).sheaf).obj
             (DerivedCategory.Q.obj
               ((pushforwardComplex (toInverseImageBase D.f)).obj A))).commShiftIso
               (2 * D.n : ℤ)).hom.app
             (DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj B)) ≫
-          (D.inducedDeRhamPairing h)⟦(2 * D.n : ℤ)⟧') (𝟙 _) e' := by
+          (D.inducedDeRhamPairing h)⟦(2 * D.n : ℤ)⟧') (𝟙 _) e') := by
   let := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).commShift₂
   exact ⟨_, inferInstance,
-    Functor.pairingCompatible_id_inv_of_eq _ (D.toTensor_commShift_inducedDeRhamPairing h)⟩
+    CategoryTheory.Functor.pairingCompatible_id_inv_of_eq _ (D.toTensor_commShift_inducedDeRhamPairing h)⟩
 
 section GradedMul
 
@@ -501,7 +503,7 @@ theorem pairingCompatible_gradedMul_inducedDeRhamPairing
         DerivedCategory.Q.obj ((HomologicalComplex.single (ModulesOn (inverseImageBase D.f))
           (ComplexShape.up ℤ) q).obj ((D.deRhamCx.extend ComplexShape.embeddingUpNat).X q)))
       (_ : IsIso e) (_ : IsIso e'),
-      (derivedTensorProductFunctor (inverseImageBase D.f).sheaf).PairingCompatible
+      (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor (inverseImageBase D.f).sheaf)
         ((canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).toTensor
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) p).obj
               ((D.deRhamCx.extend ComplexShape.embeddingUpNat).X p))
@@ -513,17 +515,19 @@ theorem pairingCompatible_gradedMul_inducedDeRhamPairing
               (SheafOfModules.wedgeProduct (Scheme.Hom.deRhamAlgebras D.f)
                 (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))))
             hM p q hpq))
-        (D.inducedDeRhamPairing (D.gradedWedgeX p q hpq)) e e' := by
+        (D.inducedDeRhamPairing (D.gradedWedgeX p q hpq)) e e') := by
   have k1 := (canonicalDerivedTensorProduct (inverseImageBase D.f).sheaf).toTensor_naturality
     (D.formsSingleIso p).hom (D.formsSingleIso q).hom
   refine ⟨DerivedCategory.Q.map (D.formsSingleIso p).hom,
     CategoryTheory.inv (DerivedCategory.Q.map (D.formsSingleIso q).hom), inferInstance,
-    inferInstance, Functor.pairingCompatible_of_eq _ _ ?_⟩
+    inferInstance, CategoryTheory.Functor.pairingCompatible_of_eq _ _ ?_⟩
   refine ((reassoc_of% k1) _).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  exact Functor.comp_map_comp_map_eq DerivedCategory.Q _ _ _ _
+  exact CategoryTheory.Functor.comp_map_comp_map_eq DerivedCategory.Q _ _ _ _
     (D.mapBifunctorMap_formsSingleIso_naiveCupProduct_gradedWedgeX hM p q hpq)
 
 end GradedMul
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

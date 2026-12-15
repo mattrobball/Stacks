@@ -67,10 +67,12 @@ at any model and any certificate, through the roof.
 * [The Stacks Project, Lemma 15.83.2 (068Y)](https://stacks.math.columbia.edu/tag/068Y)
 -/
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v w
 
@@ -91,7 +93,7 @@ theorem ringGlobalDimension_le_of_ringEquiv
   rw [← ModuleCat.projectiveDimension_eq_of_semiLinearEquiv e.symm eM]
   exact (le_iSup (fun X : ModuleCat.{u} S => projectiveDimension X) N).trans h
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- Every fibre of `A[x_1, …, x_n]` over `A` is a polynomial algebra in `n` variables over a
 field, so has global dimension at most `n`. -/
 theorem polynomial_fibre_globalDimension_le
@@ -104,7 +106,7 @@ theorem polynomial_fibre_globalDimension_le
       (MvPolynomial.algebraTensorAlgEquiv A p.asIdeal.ResidueField).toRingEquiv
   apply ringGlobalDimension_le_of_ringEquiv e n
   simpa only [ringGlobalDimension, Nat.card_fin] using
-    (isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization.{u, 0, u}
+    (Stacks.MvPolynomial.isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization.{u, 0, u}
       p.asIdeal.ResidueField (Fin n)).2.1.le
 
 /-! ### Transport along a polynomial presentation -/
@@ -136,7 +138,7 @@ noncomputable def restrictScalarsSingleIso
 
 /-- A ring map is pseudo-coherent exactly when, for some finite polynomial presentation of the
 target, the target becomes a pseudo-coherent object over the polynomial algebra. -/
-private theorem _root_.Algebra.pseudoCoherent_iff_exists_polynomialPresentation
+private theorem _root_.Stacks.Algebra.pseudoCoherent_iff_exists_polynomialPresentation
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
     Algebra.PseudoCoherent A B ↔
       ∃ (n : ℕ) (α : MvPolynomial (Fin n) A →ₐ[A] B), Function.Surjective α ∧
@@ -276,7 +278,7 @@ direction restricts a finite resolution by finite projective modules over a poly
 `A`, reading no model; the reverse direction is Stacks 068X at a presentation, which reads
 Stacks 066Q and 065H in the standard model. -/
 @[stacks 068Y]
-public theorem _root_.Algebra.perfect_iff_pseudoCoherent_and_exists_flat_roof {A B : Type u}
+public theorem _root_.Stacks.Algebra.perfect_iff_pseudoCoherent_and_exists_flat_roof {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] :
     Algebra.Perfect A B ↔
       Algebra.PseudoCoherent A B ∧
@@ -302,7 +304,7 @@ resolution makes `A → B` pseudo-coherent, so pseudo-coherence drops from the r
 `Algebra.perfect_iff_pseudoCoherent_and_exists_finite_projective_resolution`. The statement
 mentions no derived category; the proof reads Stacks 066Q and 0658 in the standard model, which
 make `B` pseudo-coherent over the polynomial algebra. -/
-public theorem _root_.Algebra.perfect_iff_exists_finite_projective_resolution {A B : Type u}
+public theorem _root_.Stacks.Algebra.perfect_iff_exists_finite_projective_resolution {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] :
     Algebra.Perfect A B ↔
       ∃ (n : ℕ) (α : MvPolynomial (Fin n) A →ₐ[A] B), Function.Surjective α ∧
@@ -328,7 +330,7 @@ a finite resolution by finite projective modules, not only for the presentation 
 (`StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution`) this says that `B`
 is a perfect `A[x₁, …, xₙ]`-module. The statement mentions no derived category; the proof is
 Stacks 068X at `α`. -/
-public theorem _root_.Algebra.Perfect.exists_finite_projective_resolution {A B : Type u}
+public theorem _root_.Stacks.Algebra.Perfect.exists_finite_projective_resolution {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] [h : Algebra.Perfect A B] {n : ℕ}
     (α : MvPolynomial (Fin n) A →ₐ[A] B) (hα : Function.Surjective α) :
     letI : Module (MvPolynomial (Fin n) A) B := Module.compHom B α.toRingHom
@@ -342,7 +344,7 @@ public theorem _root_.Algebra.Perfect.exists_finite_projective_resolution {A B :
 /-- **Stacks 067H (2) as worded, at any model and any certificate.** An `A`-algebra `B` is perfect
 exactly when it is pseudo-coherent and `B` has finite Tor dimension as an `A`-module, read off any
 certified derived tensor product on any model of `D(A)`. -/
-public theorem _root_.Algebra.perfect_iff_pseudoCoherent_and_moduleHasFiniteTorDimension
+public theorem _root_.Stacks.Algebra.perfect_iff_pseudoCoherent_and_moduleHasFiniteTorDimension
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     [HasDerivedCategory.{w} (ModuleCat.{u} A)]
     {derivedTensor :
@@ -369,7 +371,7 @@ public theorem _root_.Algebra.perfect_iff_pseudoCoherent_and_moduleHasFiniteTorD
 
 /-- The Tor half of a perfect algebra, at any model of `D(A)` and any certified derived tensor
 product: `B` has finite Tor dimension as an `A`-module. -/
-public theorem _root_.Algebra.Perfect.moduleHasFiniteTorDimension {A B : Type u} [CommRing A]
+public theorem _root_.Stacks.Algebra.Perfect.moduleHasFiniteTorDimension {A B : Type u} [CommRing A]
     [CommRing B] [Algebra A B] [h : Algebra.Perfect A B]
     [HasDerivedCategory.{w} (ModuleCat.{u} A)]
     {derivedTensor :
@@ -398,13 +400,13 @@ which lives in the universe of `A`. That quotient is pseudo-coherent
 (`Algebra.PseudoCoherent.of_flat_of_finitePresentation`) and, being flat, is its own bounded flat
 roof, so it is perfect by Stacks 068Y; `Algebra.Perfect.equiv` carries this back to `B`. -/
 @[stacks 067J]
-public theorem _root_.Algebra.Perfect.of_flat_of_finitePresentation (A : Type u) (B : Type v)
+public theorem _root_.Stacks.Algebra.Perfect.of_flat_of_finitePresentation (A : Type u) (B : Type v)
     [CommRing A] [CommRing B] [Algebra A B] [Module.Flat A B] [Algebra.FinitePresentation A B] :
     Algebra.Perfect A B := by
   obtain ⟨n, α, hα, -⟩ := Algebra.FinitePresentation.out (R := A) (A := B)
   let e := Ideal.quotientKerAlgEquivOfSurjective hα
-  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ ker α) := .of_linearEquiv e.toLinearEquiv
-  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ ker α) := .equiv e.symm
+  have : Module.Flat A (MvPolynomial (Fin n) A ⧸ RingHom.ker α) := .of_linearEquiv e.toLinearEquiv
+  have : Algebra.FinitePresentation A (MvPolynomial (Fin n) A ⧸ RingHom.ker α) := .equiv e.symm
   refine Algebra.Perfect.equiv ?_ e
   exact Algebra.perfect_iff_pseudoCoherent_and_exists_flat_roof.mpr
     ⟨.of_flat_of_finitePresentation _ _, 0, 0, _,
@@ -412,3 +414,4 @@ public theorem _root_.Algebra.Perfect.of_flat_of_finitePresentation (A : Type u)
       .of_iso (Iso.refl _)⟩
 
 end RingHom
+end Stacks

@@ -80,7 +80,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### The canonical identification along a composite, and the inverse of `canConj` -/
 

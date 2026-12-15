@@ -93,14 +93,16 @@ different inverse-image functor.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 open scoped MonObj
 
 universe u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] (P : ObjectProperty C) [P.IsMonoidal]
 
@@ -114,11 +116,11 @@ each law is the ambient law, the structural morphisms of
 @[instance_reducible]
 def monObjFullSubcategory {X : C} [MonObj X] (hX : P X) :
     MonObj (⟨X, hX⟩ : P.FullSubcategory) where
-  one := homMk η[X]
-  mul := homMk μ[X]
-  one_mul := hom_ext _ (by simp)
-  mul_one := hom_ext _ (by simp)
-  mul_assoc := hom_ext _ (by simp)
+  one := ObjectProperty.homMk η[X]
+  mul := ObjectProperty.homMk μ[X]
+  one_mul := ObjectProperty.hom_ext _ (by simp)
+  mul_one := ObjectProperty.hom_ext _ (by simp)
+  mul_assoc := ObjectProperty.hom_ext _ (by simp)
 
 /-- The unit of `CategoryTheory.ObjectProperty.monObjFullSubcategory` is the ambient unit. -/
 theorem monObjFullSubcategory_one {X : C} [MonObj X] (hX : P X) :
@@ -142,15 +144,16 @@ theorem isCommMonObjFullSubcategory [BraidedCategory C] {X : C} [MonObj X] [IsCo
     letI := monObjFullSubcategory P hX
     IsCommMonObj (⟨X, hX⟩ : P.FullSubcategory) := by
   let := monObjFullSubcategory P hX
-  exact ⟨hom_ext _ (IsCommMonObj.mul_comm X)⟩
+  exact ⟨ObjectProperty.hom_ext _ (IsCommMonObj.mul_comm X)⟩
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     (A : AlgebraSheaf.{u, u} B S hS F hF) (hA : A.IsQuasicoherent)
 
@@ -176,7 +179,7 @@ noncomputable def quasicoherentMonObj :
     @MonObj (QuasicoherentSheaves.{u, u} B S hS F hF) _
       (quasicoherentSheavesMonoidalCategory B S hS F hF) (A.quasicoherentObj hA) :=
   let := A.monObj
-  ObjectProperty.monObjFullSubcategory
+  CategoryTheory.ObjectProperty.monObjFullSubcategory
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) hA
 
@@ -189,7 +192,7 @@ theorem quasicoherentIsCommMonObj :
       (A.quasicoherentMonObj hA) :=
   let := A.monObj
   let := A.isCommMonObj
-  ObjectProperty.isCommMonObjFullSubcategory
+  CategoryTheory.ObjectProperty.isCommMonObjFullSubcategory
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) hA
 
@@ -220,3 +223,4 @@ theorem quasicoherentCommMon_X_obj :
 end AlgebraicGeometry.Space.AlgebraSheaf
 
 end
+end Stacks

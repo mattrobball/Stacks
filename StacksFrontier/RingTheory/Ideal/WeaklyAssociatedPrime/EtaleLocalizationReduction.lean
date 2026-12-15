@@ -135,7 +135,7 @@ structure Reduction (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
   /-- `q₁` contracts to `q`. -/
   comap_q₁ : q₁.comap (algebraMap S S₁) = q
   /-- `R₁ → S₁` is essentially of finite presentation. -/
-  essFP : (algebraMap R₁ S₁).EssentiallyOfFinitePresentation
+  essFP : (RingHom.EssentiallyOfFinitePresentation (algebraMap R₁ S₁))
   /-- Weak association of a prime of `S₁` to `N₁ ⊗_R X` is weak association of its contraction
   to `N ⊗_R X`:  [Stacks, Tag 05FP] and [Stacks, Tag 05C9]. -/
   transΦ : ∀ (s : Ideal S₁), s.IsPrime → ∀ (X : Type u) [AddCommGroup X] [Module R X],

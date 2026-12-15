@@ -37,15 +37,17 @@ Mathlib's small étale sites is one, at the coefficient universe `u + 1` of the 
   small étale sites is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_smallEtaleBaseChange
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 variable {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
@@ -92,3 +94,4 @@ public theorem isIso_smallEtaleBaseChangeNatTrans_of_isIso_smallEtaleSetBaseChan
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

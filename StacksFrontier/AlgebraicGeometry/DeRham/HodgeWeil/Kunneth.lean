@@ -68,7 +68,7 @@ decomposition `Ω^r_{P/k} = ⨁_{a + c = r} pr₁^*Ω^a_{X/k} ⊗ pr₂^*Ω^c_{Y
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent deRhamTerm baseRingedSpace
   reindexHodgeDeg hodgeCohomologyCup hodgeCupProduct_add_left hodgeCupProduct_add_right
   reindexHodgeDeg_add)
 
@@ -135,7 +135,7 @@ end Fibres
 section RingedSpace
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier)
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
@@ -178,7 +178,7 @@ theorem hodgeScalarsOverField_smul_one {X : Scheme.{u}} (f : X ⟶ Spec (CommRin
           (f.app ⊤).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) •
           (formsAlgebras f).exterior.one.eval (op ⊤)) := by
   have h := ConcreteCategory.congr_hom
-    (Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app f)
+    (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app f)
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)
   exact congrArg (fun r : X.sheaf.obj.obj (op ⊤) =>
     (show globalForms (formsAlgebras f) 0 from

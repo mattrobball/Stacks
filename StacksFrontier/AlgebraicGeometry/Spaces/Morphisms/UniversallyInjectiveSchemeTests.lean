@@ -55,28 +55,30 @@ factor the map through it.
 * [Stacks Project, Tag 03MX](https://stacks.math.columbia.edu/tag/03MX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of field spectra are fpqc coverings -/
 
 /-- A morphism between the spectra of two fields is flat, surjective and quasi-compact. -/
 private theorem flat_surjective_quasiCompact_of_fieldSpec (K L : Type u) [Field K] [Field L]
-    (f : Spec (.of L) ⟶ Spec (.of K)) : Flat f ∧ Surjective f ∧ QuasiCompact f := by
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K)) : AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.QuasiCompact f := by
   let _ : Field (↑(CommRingCat.of K)) := inferInstanceAs (Field K)
   let _ : Field (↑(CommRingCat.of L)) := inferInstanceAs (Field L)
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   refine ⟨?_, ?_, ?_⟩
-  · rw [Flat.SpecMap_iff]
+  · rw [AlgebraicGeometry.Flat.SpecMap_iff]
     exact RingHom.Flat.of_isField (Field.toIsField (↑(CommRingCat.of K))) φ.hom
-  · rw [surjective_iff]
+  · rw [AlgebraicGeometry.surjective_iff]
     exact fun _ ↦ ⟨(⊥ : PrimeSpectrum (CommRingCat.of L)), Subsingleton.elim _ _⟩
   · infer_instance
 
@@ -86,19 +88,19 @@ the spectrum of another field in the site are equal: that morphism is a one-memb
 covering and an algebraic space is an fpqc sheaf by Stacks 0APL. -/
 private theorem eq_of_map_eq_fieldSpec {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (K L : Type u) [Field K] [Field L]
-    (hK : B.Contains (Spec (.of K))) (hL : B.Contains (Spec (.of L)))
-    (sK : Spec (.of K) ⟶ S) (sL : Spec (.of L) ⟶ S)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
+    (sK : AlgebraicGeometry.Spec (.of K) ⟶ S) (sL : AlgebraicGeometry.Spec (.of L) ⟶ S)
     (c : fieldObject (hS := hS) L hL sL ⟶ fieldObject (hS := hS) K hK sK)
     (x y : X.obj (Opposite.op (fieldObject (hS := hS) K hK sK)))
     (h : X.map c.op x = X.map c.op y) : x = y := by
   obtain ⟨_, _, _⟩ := flat_surjective_quasiCompact_of_fieldSpec K L
     ((BigFppfOver.toScheme B S hS).map c)
   have hcover : Sieve.generate (Presieve.singleton c) ∈
-      (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck
         (fieldObject (hS := hS) K hK sK) := by
     apply Precoverage.generate_mem_toGrothendieck
     rw [Precoverage.mem_comap_iff, Presieve.map_singleton]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _
   refine hX.isSheaf_fpqc.isSeparated _ (Sieve.generate (Presieve.singleton c)) hcover x y ?_
   rintro A' b ⟨W, e, g, hg, rfl⟩
   cases hg
@@ -158,7 +160,7 @@ for the fpqc topology. -/
 private theorem injective_app_fieldSpec_of_universallyInjective
     {P Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P) (k : P ⟶ Z)
     (hk : UniversallyInjective B S hS k) (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (s : Spec (.of K) ⟶ S) :
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S) :
     Function.Injective (k.app (Opposite.op (fieldObject (hS := hS) K hK s))) := by
   intro x y hxy
   have hcomp := yonedaEquiv_symm_comp_eq_of_app_eq k hxy
@@ -204,8 +206,8 @@ private theorem injective_app_fieldSpec_of_universallyInjective
 it is injective on the sections over the spectrum of every field in the site. -/
 private theorem universallyInjective_of_injective_fieldSections
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    (h : ∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-      (s : Spec (.of K) ⟶ S),
+    (h : ∀ (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+      (s : AlgebraicGeometry.Spec (.of K) ⟶ S),
       Function.Injective (f.app (Opposite.op (fieldObject (hS := hS) K hK s)))) :
     UniversallyInjective B S hS f := by
   refine universallyInjective_of_fieldPoints B S hS f fun p y hy ↦ ?_
@@ -222,7 +224,7 @@ private theorem eq_of_universallyInjective_pullback_snd
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y)
     (g : Z ⟶ Y) (hsnd : UniversallyInjective B S hS (pullback.snd f g))
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (s : Spec (.of K) ⟶ S)
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (v₁ v₂ : yoneda.obj (fieldObject (hS := hS) K hK s) ⟶ X)
     (w : yoneda.obj (fieldObject (hS := hS) K hK s) ⟶ Z)
     (h₁ : v₁ ≫ f = w ≫ g) (h₂ : v₂ ≫ f = w ≫ g) : v₁ = v₂ :=
@@ -235,7 +237,7 @@ private theorem eq_of_universallyInjective_pullback_snd
 morphism out of it sends every point to the class of its own section. -/
 private theorem pointsMap_yoneda_fieldObject_eq
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (s : Spec (.of K) ⟶ S)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S)
     (g : yoneda.obj (fieldObject (hS := hS) K hK s) ⟶ Y)
     (p : FieldValuedPoint B S hS (yoneda.obj (fieldObject (hS := hS) K hK s))) :
     pointsMap B S hS (yoneda.obj (fieldObject (hS := hS) K hK s)) g
@@ -265,14 +267,14 @@ private theorem universallyInjective_of_affine_scheme_tests
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (h : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         UniversallyInjective B S hS (pullback.snd f g)) :
     UniversallyInjective B S hS f := by
   refine universallyInjective_of_injective_fieldSections B S hS f ?_
   intro K _ hK s x y hxy
   have hcomp := yonedaEquiv_symm_comp_eq_of_app_eq f hxy
-  have hA : IsAffine ((BigFppfOver.toScheme B S hS).obj (fieldObject (hS := hS) K hK s)) := by
-    change IsAffine (Spec (.of K))
+  have hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (fieldObject (hS := hS) K hK s)) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of K))
     infer_instance
   refine yonedaEquiv.symm.injective (eq_of_universallyInjective_pullback_snd B S hS hX hY
     (isAlgebraicSpace_yoneda B S hS (fieldObject (hS := hS) K hK s)) f
@@ -366,7 +368,7 @@ theorem universallyInjective_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
           UniversallyInjective B S hS (pullback.snd f g),
         ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
             UniversallyInjective B S hS (pullback.snd f g),
         ∃ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
           IsSurjective B S hS g ∧ UniversallyInjective B S hS (pullback.snd f g),
@@ -393,3 +395,4 @@ theorem universallyInjective_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

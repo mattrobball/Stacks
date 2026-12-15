@@ -82,16 +82,18 @@ remain between the statement below and such a conclusion, and neither is availab
   small Zariski and small étale differentials of a morphism of schemes.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **A morphism of schemes whose Kähler differentials vanish on every pair of affine charts has
 a zero sheaf of relative differentials.**  Formal unramifiedness of a morphism of schemes is, by
@@ -105,8 +107,8 @@ This is the converse of the consequence of Stacks 01UT that
 which a scheme-level vanishing is produced from data on affine charts. -/
 @[ega "IV 17.4.2" "a) ⇒ c)"]
 theorem isZero_relativeDifferentials_of_subsingleton_kaehlerDifferential
-    {X T : Scheme.{u}} (f : X ⟶ T)
-    (h : ∀ {V : T.Opens}, IsAffineOpen V → ∀ {U : X.Opens}, IsAffineOpen U →
+    {X T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T)
+    (h : ∀ {V : T.Opens}, AlgebraicGeometry.IsAffineOpen V → ∀ {U : X.Opens}, AlgebraicGeometry.IsAffineOpen U →
       ∀ hUV : U ≤ f ⁻¹ᵁ V,
         Subsingleton (CommRingCat.KaehlerDifferential (f.appLE V U hUV))) :
     IsZero (relativeDifferentials f) := by
@@ -120,8 +122,9 @@ theorem isZero_relativeDifferentials_of_subsingleton_kaehlerDifferential
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The unit of the sheafification presenting `Ω_{X/Y}` is locally injective: it is a local
@@ -194,3 +197,4 @@ theorem isZero_sheafOfDifferentials_iff_locally_kaehlerDifferential_eq_zero (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

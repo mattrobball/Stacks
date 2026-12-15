@@ -99,7 +99,7 @@ presentation is taken: `SheafOfModules.unitHomEquiv` pins the module universe of
 universe of the coefficient rings, whereas `SheafOfModules.HasGlobalPresentation` lifts the free
 modules into a larger common universe first. -/
 noncomputable def uliftUnitSheafHomEquiv (M : _root_.SheafOfModules.{max t r} R) :
-    (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    (uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M) ≃ M.sections :=
   (_root_.SheafOfModules.fullyFaithfulForget R).homEquiv.trans
     (Stacks.SheafOfModules.uliftUnitHomEquiv.{u, v, r, t} M)
@@ -107,7 +107,7 @@ noncomputable def uliftUnitSheafHomEquiv (M : _root_.SheafOfModules.{max t r} R)
 /-- The global section attached to a morphism out of the universe lift of the free module of rank
 one is the image of the canonical generator `ULift.up 1`, over every object of the site. -/
 lemma uliftUnitSheafHomEquiv_apply_coe (M : _root_.SheafOfModules.{max t r} R)
-    (f : _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    (f : uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M) (X : Cᵒᵖ) :
     (uliftUnitSheafHomEquiv.{u, v, r, t} M f).val X =
       f.val.app X (ULift.up (1 : (R.obj.obj X : Type r))) :=
@@ -116,7 +116,7 @@ lemma uliftUnitSheafHomEquiv_apply_coe (M : _root_.SheafOfModules.{max t r} R)
 /-- **`Stacks.SheafOfModules.uliftUnitSheafHomEquiv` is natural in the target.**  Postcomposing a
 morphism out of the universe lift with `p : M ⟶ N` transports its section along `p`. -/
 lemma uliftUnitSheafHomEquiv_comp_apply {M N : _root_.SheafOfModules.{max t r} R}
-    (f : _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    (f : uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M) (p : M ⟶ N) :
     uliftUnitSheafHomEquiv.{u, v, r, t} N (f ≫ p) =
       PresheafOfModules.sectionsMap p.val (uliftUnitSheafHomEquiv.{u, v, r, t} M f) :=
@@ -135,7 +135,7 @@ lemma uliftUnitSheafHomEquiv_symm_comp {M N : _root_.SheafOfModules.{max t r} R}
 /-- Two morphisms out of the universe lift of the free module of rank one with the same global
 section are equal, `Stacks.SheafOfModules.uliftUnitSheafHomEquiv` being a bijection. -/
 theorem eq_of_sections_eq {M : _root_.SheafOfModules.{max t r} R}
-    {f g : _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    {f g : uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M}
     (h : uliftUnitSheafHomEquiv.{u, v, r, t} M f = uliftUnitSheafHomEquiv.{u, v, r, t} M g) :
     f = g :=
@@ -145,7 +145,7 @@ theorem eq_of_sections_eq {M : _root_.SheafOfModules.{max t r} R}
 canonical generator `ULift.up 1` over every object are equal**, the sections of the lift over `X`
 being the free `R(X)`-module on that element. -/
 theorem hom_ext_val_app_one {M : _root_.SheafOfModules.{max t r} R}
-    {f g : _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    {f g : uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M}
     (h : ∀ X : Cᵒᵖ, f.val.app X (ULift.up (1 : (R.obj.obj X : Type r))) =
       g.val.app X (ULift.up (1 : (R.obj.obj X : Type r)))) :
@@ -164,11 +164,11 @@ those of its underlying presheaf, so that declaration serves unchanged and no sh
 restatement of it is needed. -/
 lemma sectionsEquivObjOfIsTerminal_uliftUnitSheafHomEquiv
     (M : _root_.SheafOfModules.{max t r} R) {Z : C} (hZ : IsTerminal Z)
-    (f : _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, t}
+    (f : uliftForPresentation.{u, v, r, r, t}
       (_root_.SheafOfModules.unit R) ⟶ M) :
     PresheafOfModules.sectionsEquivObjOfIsTerminal M.val hZ
         (uliftUnitSheafHomEquiv.{u, v, r, t} M f) =
-      _root_.SheafOfModules.uliftUnitHomEquiv.{u, v, r, t} hZ M f :=
+      Root.SheafOfModules.uliftUnitHomEquiv.{u, v, r, t} hZ M f :=
   rfl
 
 end Stacks.SheafOfModules

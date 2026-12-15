@@ -106,25 +106,27 @@ Two steps separate this file from an evaluation of Tag 03QU part (3) at `𝐆_m`
 * [Stacks Project, Tag 03P4](https://stacks.math.columbia.edu/tag/03P4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- `𝐆_m` on the small étale site of Tag 021B of `Spec K`: the restriction along the embedding
 of that site into Mathlib's of the multiplicative sheaf of the Kummer theory. -/
 abbrev multiplicativeSheafRestriction :
-    Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
+    Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{u + 1} :=
   (smallEtaleSheafRestriction B K hK).obj
-    (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K)))
+    (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K)))
 
 /-- The separable closure of the residue field at the image of the geometric point, written
 additively as the abelian group in which the stalk of `𝐆_m` is computed. -/
@@ -133,45 +135,45 @@ abbrev sepClosureUnits : AddCommGrpCat.{u + 1} :=
 
 /-- Evaluating a global function on an object of the small étale site at a lift of the
 separable-closure point of the geometric point. -/
-def sepClosureFiberEval (U : SmallEtale B (Spec (.of K)) hK)
-    (q : (sepClosureFiber B (Spec (.of K)) hK sbar).obj U) :
-    Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) ⟶
+def sepClosureFiberEval (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (q : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
+    Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) ⟶
       CommRingCat.of ↥(GeometricPoint.separableClosure sbar) :=
-  q.val.appTop ≫ (Scheme.ΓSpecIso _).hom
+  q.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom
 
 /-- Evaluation at a lift of the separable-closure point is compatible with restriction along a
 morphism of the small étale site. -/
-theorem sepClosureFiberEval_map {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (q : (sepClosureFiber B (Spec (.of K)) hK sbar).obj U) :
-    ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop ≫
+theorem sepClosureFiberEval_map {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (q : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
+    ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop ≫
         sepClosureFiberEval B K hK sbar U q =
       sepClosureFiberEval B K hK sbar V
-        ((sepClosureFiber B (Spec (.of K)) hK sbar).map f q) := by
-  change ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop ≫
-      (q.val.appTop ≫ (Scheme.ΓSpecIso _).hom) =
-    (q.val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop ≫ (Scheme.ΓSpecIso _).hom
-  rw [Scheme.Hom.comp_appTop, Category.assoc]
+        ((sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f q) := by
+  change ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop ≫
+      (q.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom) =
+    (q.val ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
 
 /-- Evaluating a global function at a lift of the geometric point: the lift factors through
 the spectrum of the separable closure, where the function is evaluated. -/
-def geometricPointFiberEval (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
-    Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤) ⟶
+def geometricPointFiberEval (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
+    Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤) ⟶
       CommRingCat.of ↥(GeometricPoint.separableClosure sbar) :=
   sepClosureFiberEval B K hK sbar U
     ((geometricPointFiberSepClosureEquiv B K hK sbar U).symm p)
 
 /-- Evaluation at a lift of the geometric point is compatible with restriction along a morphism
 of the small étale site. -/
-theorem geometricPointFiberEval_map {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
-    ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop ≫
+theorem geometricPointFiberEval_map {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
+    ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop ≫
         geometricPointFiberEval B K hK sbar U p =
       geometricPointFiberEval B K hK sbar V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) := by
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) := by
   have key : (geometricPointFiberSepClosureEquiv B K hK sbar V).symm
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) =
-      (sepClosureFiber B (Spec (.of K)) hK sbar).map f
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) =
+      (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f
         ((geometricPointFiberSepClosureEquiv B K hK sbar U).symm p) :=
     (geometricPointFiberSepClosureEquiv B K hK sbar V).symm_apply_eq.mpr
       (by rw [← geometricPointFiberSepClosureEquiv_map, Equiv.apply_symm_apply])
@@ -180,26 +182,26 @@ theorem geometricPointFiberEval_map {U V : SmallEtale B (Spec (.of K)) hK} (f : 
 
 /-- Germ evaluation at the lift of the geometric point coming from a lift of the
 separable-closure point is germ evaluation at the latter. -/
-theorem geometricPointFiberEval_sepClosureEquiv (U : SmallEtale B (Spec (.of K)) hK)
-    (q : (sepClosureFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem geometricPointFiberEval_sepClosureEquiv (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (q : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     geometricPointFiberEval B K hK sbar U
         (geometricPointFiberSepClosureEquiv B K hK sbar U q) =
       sepClosureFiberEval B K hK sbar U q := by
   rw [geometricPointFiberEval, Equiv.symm_apply_apply]
 
 /-- Evaluation at a lift of the geometric point, read on units of global functions. -/
-def geometricPointFiberEvalUnits (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
-    (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ →*
+def geometricPointFiberEvalUnits (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
+    (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ →*
       (↥(GeometricPoint.separableClosure sbar))ˣ :=
   Units.map (geometricPointFiberEval B K hK sbar U p).hom.toMonoidHom
 
 /-- A multiplicative map out of the invertible global functions on an object of the small étale
 site, read additively and raised to the coefficient universe of étale cohomology. -/
-def multiplicativeSectionHom (U : SmallEtale B (Spec (.of K)) hK)
-    (φ : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ →*
+def multiplicativeSectionHom (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (φ : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ →*
       (↥(GeometricPoint.separableClosure sbar))ˣ) :
-    ULift.{u + 1} (Additive (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ) →+
+    ULift.{u + 1} (Additive (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ) →+
       ULift.{u + 1} (Additive (↥(GeometricPoint.separableClosure sbar))ˣ) :=
   ((AddEquiv.ulift).symm.toAddMonoidHom.comp (MonoidHom.toAdditive φ)).comp
     (AddEquiv.ulift).toAddMonoidHom
@@ -216,40 +218,40 @@ def sepClosureUnitsHom (φ : (↥(GeometricPoint.separableClosure sbar))ˣ →*
 /-- **The germ-evaluation map on sections of `𝐆_m`**: an invertible global function on a pointed
 étale neighbourhood of the geometric point is evaluated at the lift, giving an element of the
 separable closure. -/
-def multiplicativeSectionEval (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+def multiplicativeSectionEval (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (multiplicativeSheafRestriction B K hK).obj.obj (op U) ⟶ sepClosureUnits K sbar :=
   AddCommGrpCat.ofHom
     (multiplicativeSectionHom B K hK sbar U (geometricPointFiberEvalUnits B K hK sbar U p))
 
 /-- The germ-evaluation map on sections, computed on an invertible global function. -/
-theorem multiplicativeSectionEval_apply (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
-    (x : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ) :
+theorem multiplicativeSectionEval_apply (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
+    (x : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ) :
     ConcreteCategory.hom (multiplicativeSectionEval B K hK sbar U p)
         (ULift.up (Additive.ofMul x)) =
       ULift.up (Additive.ofMul (geometricPointFiberEvalUnits B K hK sbar U p x)) := rfl
 
 /-- Germ evaluation on units is compatible with restriction along a morphism of the small étale
 site. -/
-theorem geometricPointFiberEvalUnits_map {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem geometricPointFiberEvalUnits_map {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     geometricPointFiberEvalUnits B K hK sbar V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) =
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) =
       (geometricPointFiberEvalUnits B K hK sbar U p).comp
-        (Units.map ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom.toMonoidHom) := by
+        (Units.map ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom.toMonoidHom) := by
   rw [geometricPointFiberEvalUnits, geometricPointFiberEvalUnits,
     ← geometricPointFiberEval_map B K hK sbar f p]
   exact Units.map_comp _ _
 
 /-- Germ evaluation is compatible with restriction along a morphism of the small étale site,
 which is what lets it descend to the stalk. -/
-theorem multiplicativeSectionEval_naturality {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem multiplicativeSectionEval_naturality {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (multiplicativeSheafRestriction B K hK).obj.map f.op ≫
         multiplicativeSectionEval B K hK sbar U p =
       multiplicativeSectionEval B K hK sbar V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) :=
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) :=
   by
   rw [multiplicativeSectionEval, multiplicativeSectionEval, geometricPointFiberEvalUnits_map]
   rfl
@@ -258,7 +260,7 @@ theorem multiplicativeSectionEval_naturality {U V : SmallEtale B (Spec (.of K)) 
 the separable closure.**  The germ of an invertible global function on a pointed étale
 neighbourhood is sent to the value of that function at the lift. -/
 def multiplicativeStalkToUnits :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (multiplicativeSheafRestriction B K hK) ⟶ sepClosureUnits K sbar :=
   (fieldSitePoint B K hK sbar).presheafFiberDesc
     (P := (multiplicativeSheafRestriction B K hK).obj)
@@ -267,8 +269,8 @@ def multiplicativeStalkToUnits :
 
 /-- The comparison map out of the stalk, precomposed with the germ map over a pointed étale
 neighbourhood, is germ evaluation there. -/
-theorem toPresheafFiber_comp_multiplicativeStalkToUnits (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem toPresheafFiber_comp_multiplicativeStalkToUnits (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (fieldSitePoint B K hK sbar).toPresheafFiber U p
           (multiplicativeSheafRestriction B K hK).obj ≫
         multiplicativeStalkToUnits B K hK sbar =
@@ -289,21 +291,21 @@ evaluation followed by the Galois automorphism.**  The action translates a lift 
 with the spectrum of the automorphism, and global sections of that spectrum return the
 automorphism. -/
 theorem sepClosureFiberEval_sepClosureFiberSmul (σ : GeometricPoint.absoluteGaloisGroup sbar)
-    (U : SmallEtale B (Spec (.of K)) hK)
-    (q : (sepClosureFiber B (Spec (.of K)) hK sbar).obj U) :
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (q : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     sepClosureFiberEval B K hK sbar U
-        (sepClosureFiberSmul B (Spec (.of K)) hK sbar σ q) =
+        (sepClosureFiberSmul B (AlgebraicGeometry.Spec (.of K)) hK sbar σ q) =
       sepClosureFiberEval B K hK sbar U q ≫ CommRingCat.ofHom σ.toAlgHom.toRingHom := by
-  change (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ q.val).appTop ≫
-      (Scheme.ΓSpecIso _).hom =
-    (q.val.appTop ≫ (Scheme.ΓSpecIso _).hom) ≫ CommRingCat.ofHom σ.toAlgHom.toRingHom
-  rw [Scheme.Hom.comp_appTop, Category.assoc, Category.assoc, Scheme.ΓSpecIso_naturality]
+  change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ q.val).appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom =
+    (q.val.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom) ≫ CommRingCat.ofHom σ.toAlgHom.toRingHom
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
 
 /-- Germ evaluation at a Galois translate of a lift of the geometric point is germ evaluation
 followed by the Galois automorphism. -/
 theorem geometricPointFiberEval_galoisFiberAction
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     geometricPointFiberEval B K hK sbar U (galoisFiberAction B K hK sbar σ p) =
       geometricPointFiberEval B K hK sbar U p ≫ CommRingCat.ofHom σ.toAlgHom.toRingHom := by
   rw [galoisFiberAction, geometricPointFiberEval_sepClosureEquiv,
@@ -312,8 +314,8 @@ theorem geometricPointFiberEval_galoisFiberAction
 /-- Germ evaluation on units at a Galois translate of a lift is germ evaluation followed by the
 Galois action on the units of the separable closure. -/
 theorem geometricPointFiberEvalUnits_galoisFiberAction
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     geometricPointFiberEvalUnits B K hK sbar U (galoisFiberAction B K hK sbar σ p) =
       (Units.map σ.toAlgHom.toRingHom.toMonoidHom).comp
         (geometricPointFiberEvalUnits B K hK sbar U p) := by
@@ -326,8 +328,8 @@ translate of the lift is evaluating and then acting by the automorphism.  This i
 equivariance that makes the comparison of the stalk with the units of the separable closure a map
 of Galois modules. -/
 theorem multiplicativeSectionEval_galoisFiberAction
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     multiplicativeSectionEval B K hK sbar U (galoisFiberAction B K hK sbar σ p) =
       multiplicativeSectionEval B K hK sbar U p ≫ sepClosureUnitsSmul K sbar σ :=
   by
@@ -353,65 +355,65 @@ neighbourhood of the geometric point**, and germ evaluation there is the inclusi
 subextension into the separable closure.  Consequently an invertible element of such a
 subextension is the value at the lift of an invertible global function. -/
 theorem exists_geometricPointFiberEvalUnits_eq_algebraMap
-    (E : IntermediateField ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+    (E : IntermediateField ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
       ↥(GeometricPoint.separableClosure sbar))
     (hfd : FiniteDimensional
-      ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)
+      ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)
     (hsep : Algebra.IsSeparable
-      ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E) (a : (↥E)ˣ) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK)
-      (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V)
-      (y : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ),
+      ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E) (a : (↥E)ˣ) :
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+      (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V)
+      (y : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ),
       geometricPointFiberEvalUnits B K hK sbar V p y =
         Units.map (algebraMap ↥E ↥(GeometricPoint.separableClosure sbar)).toMonoidHom a := by
   have := hfd
   have := hsep
-  have hEt : Etale (Spec.map (CommRingCat.ofHom (algebraMap
-      ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E))) :=
+  have hEt : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E))) :=
     etale_specMap_algebraMap_of_finite_separable _ _
-  have hVst : Etale (Spec.map (CommRingCat.ofHom (algebraMap
-      ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
+  have hVst : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
       (residuePointIso K sbar).hom) := inferInstance
-  have hEcon : B.Contains (Spec (.of ↥E)) :=
-    (Scheme.size_le_of_locallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap
-      ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
+  have hEcon : B.Contains (AlgebraicGeometry.Spec (.of ↥E)) :=
+    (Scheme.size_le_of_locallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
       (residuePointIso K sbar).hom)).trans_lt hK
-  let V : SmallEtale B (Spec (.of K)) hK :=
-    Stacks.EtaleCohomology.mkObj B hK (Spec (.of ↥E))
-      (Spec.map (CommRingCat.ofHom (algebraMap
-        ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
+  let V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK :=
+    Stacks.EtaleCohomology.mkObj B hK (AlgebraicGeometry.Spec (.of ↥E))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E)) ≫
         (residuePointIso K sbar).hom) hEcon hVst
   have htower : CommRingCat.ofHom (algebraMap
-        ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E) ≫
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E) ≫
       CommRingCat.ofHom (algebraMap ↥E ↥(GeometricPoint.separableClosure sbar)) =
       CommRingCat.ofHom (algebraMap
-        ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
         ↥(GeometricPoint.separableClosure sbar)) := by
     rw [← CommRingCat.ofHom_comp]
     exact congrArg CommRingCat.ofHom (IsScalarTower.algebraMap_eq
-      ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E
+      ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)) ↥E
       ↥(GeometricPoint.separableClosure sbar)).symm
-  have hq2 : Spec.map (CommRingCat.ofHom (algebraMap ↥E
+  have hq2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥E
         ↥(GeometricPoint.separableClosure sbar))) ≫ B.inclusion.map V.obj.hom =
       GeometricPoint.sepClosureOver sbar :=
     (Category.assoc _ _ _).symm.trans
       (congrArg (fun w ↦ w ≫ (residuePointIso K sbar).hom)
-        ((Spec.map_comp _ _).symm.trans (congrArg Spec.map htower)))
-  let q' : (sepClosureFiber B (Spec (.of K)) hK sbar).obj V :=
-    ⟨Spec.map (CommRingCat.ofHom (algebraMap ↥E
+        ((AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg AlgebraicGeometry.Spec.map htower)))
+  let q' : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V :=
+    ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥E
       ↥(GeometricPoint.separableClosure sbar))), hq2⟩
   have hsep' : sepClosureFiberEval B K hK sbar V q' =
-      (Scheme.ΓSpecIso (CommRingCat.of ↥E)).hom ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥E)).hom ≫
         CommRingCat.ofHom (algebraMap ↥E ↥(GeometricPoint.separableClosure sbar)) :=
-    Scheme.ΓSpecIso_naturality
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality
       (CommRingCat.ofHom (algebraMap ↥E ↥(GeometricPoint.separableClosure sbar)))
-  have hkey : (Scheme.ΓSpecIso (CommRingCat.of ↥E)).inv ≫
+  have hkey : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥E)).inv ≫
       geometricPointFiberEval B K hK sbar V
         (geometricPointFiberSepClosureEquiv B K hK sbar V q') =
       CommRingCat.ofHom (algebraMap ↥E ↥(GeometricPoint.separableClosure sbar)) := by
     rw [geometricPointFiberEval_sepClosureEquiv, hsep', Iso.inv_hom_id_assoc]
   exact ⟨V, geometricPointFiberSepClosureEquiv B K hK sbar V q',
-    Units.map (Scheme.ΓSpecIso (CommRingCat.of ↥E)).inv.hom.toMonoidHom a,
+    Units.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥E)).inv.hom.toMonoidHom a,
     Units.ext (congrArg (fun r : CommRingCat.of ↥E ⟶
       CommRingCat.of ↥(GeometricPoint.separableClosure sbar) => r.hom (a : ↥E)) hkey)⟩
 
@@ -421,13 +423,13 @@ spectrum is an object of the small étale site carrying the tautological lift of
 point, and there the element itself is an invertible global function. -/
 theorem exists_geometricPointFiberEvalUnits_eq
     (x : (↥(GeometricPoint.separableClosure sbar))ˣ) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK)
-      (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V)
-      (y : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ),
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+      (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V)
+      (y : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ),
       geometricPointFiberEvalUnits B K hK sbar V p y = x := by
   obtain ⟨E, hfd, hsep, hxE⟩ :=
     exists_finiteDimensional_isSeparable_mem
-      (κ := ↥((Spec (CommRingCat.of K)).residueField (sbar.hom default)))
+      (κ := ↥((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default)))
       (L := ↥(GeometricPoint.separableClosure sbar))
       (x : ↥(GeometricPoint.separableClosure sbar))
   have hxne : (⟨(x : ↥(GeometricPoint.separableClosure sbar)), hxE⟩ : ↥E) ≠ 0 :=
@@ -440,14 +442,14 @@ theorem exists_geometricPointFiberEvalUnits_eq
 The lift factors through the spectrum of a finite separable extension, which is an object of the
 small étale site refining the neighbourhood, and there the function is already trivial since the
 extension embeds into the separable closure. -/
-theorem exists_refinement_appTop_eq_zero (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
-    (y : Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))
+theorem exists_refinement_appTop_eq_zero (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
+    (y : Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))
     (hy : (geometricPointFiberEval B K hK sbar U p).hom y = 0) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK) (f : V ⟶ U)
-      (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V),
-      (geometricPointFiber B (Spec (.of K)) hK sbar).map f q = p ∧
-        ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom y = 0 := by
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK) (f : V ⟶ U)
+      (q : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V),
+      (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f q = p ∧
+        ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom y = 0 := by
   classical
   set yq := (geometricPointFiberSepClosureEquiv B K hK sbar U).symm p with hyq
   have hpy : geometricPointFiberSepClosureEquiv B K hK sbar U yq = p :=
@@ -459,44 +461,44 @@ theorem exists_refinement_appTop_eq_zero (U : SmallEtale B (Spec (.of K)) hK)
   let _ := hEfin
   let _ := hEsep
   let _ := hj
-  have hEcontains : B.Contains (Spec (.of E)) :=
+  have hEcontains : B.Contains (AlgebraicGeometry.Spec (.of E)) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ B.inclusion.map U.obj.hom)).trans_lt hK
-  let V : SmallEtale B (Spec (.of K)) hK :=
-    Stacks.EtaleCohomology.mkObj B hK (Spec (.of E)) (j ≫ B.inclusion.map U.obj.hom)
+  let V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK :=
+    Stacks.EtaleCohomology.mkObj B hK (AlgebraicGeometry.Spec (.of E)) (j ≫ B.inclusion.map U.obj.hom)
       hEcontains inferInstance
   have hVhom : B.inclusion.map V.obj.hom = j ≫ B.inclusion.map U.obj.hom := rfl
   let f : V ⟶ U := Stacks.EtaleCohomology.mkHom B hK (V := V) (W := U) j rfl
-  have hfj : (SmallEtale.toScheme B (Spec (.of K)) hK).map f = j := rfl
+  have hfj : (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f = j := rfl
   have hq2 : g ≫ B.inclusion.map V.obj.hom = GeometricPoint.sepClosureOver sbar := by
     rw [hVhom, ← Category.assoc, ← hgy]
     exact yq.property
-  let q' : (sepClosureFiber B (Spec (.of K)) hK sbar).obj V := ⟨g, hq2⟩
-  set ψ := Spec.preimage g with hψ
-  have hgψ : Spec.map ψ = g := Spec.map_preimage g
+  let q' : (sepClosureFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V := ⟨g, hq2⟩
+  set ψ := AlgebraicGeometry.Spec.preimage g with hψ
+  have hgψ : AlgebraicGeometry.Spec.map ψ = g := AlgebraicGeometry.Spec.map_preimage g
   have hnat : g.appTop ≫
-      (Scheme.ΓSpecIso (CommRingCat.of ↥(GeometricPoint.separableClosure sbar))).hom =
-      (Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ ψ := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ↥(GeometricPoint.separableClosure sbar))).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ ψ := by
     rw [← hgψ]
-    exact Scheme.ΓSpecIso_naturality ψ
+    exact AlgebraicGeometry.Scheme.ΓSpecIso_naturality ψ
   have hfactor : geometricPointFiberEval B K hK sbar U p =
-      j.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ ψ := by
-    rw [geometricPointFiberEval, ← hyq, sepClosureFiberEval, hgy, Scheme.Hom.comp_appTop,
+      j.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom ≫ ψ := by
+    rw [geometricPointFiberEval, ← hyq, sepClosureFiberEval, hgy, AlgebraicGeometry.Scheme.Hom.comp_appTop,
       Category.assoc, hnat]
   refine ⟨V, f, geometricPointFiberSepClosureEquiv B K hK sbar V q', ?_, ?_⟩
   · rw [geometricPointFiberSepClosureEquiv_map, ← hpy]
     refine congrArg _ (Subtype.ext ?_)
-    change g ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map f = yq.val
+    change g ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f = yq.val
     rw [hfj, hgy]
-  · have h1 : ψ.hom ((Scheme.ΓSpecIso (CommRingCat.of E)).hom.hom
+  · have h1 : ψ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom.hom
         (j.appTop.hom y)) = 0 := by
       rw [← hy, hfactor]
       rfl
-    have h2 : (Scheme.ΓSpecIso (CommRingCat.of E)).hom.hom (j.appTop.hom y) = 0 :=
+    have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom.hom (j.appTop.hom y) = 0 :=
       (map_eq_zero_iff _ ψ.hom.injective).mp h1
     have h3 : Function.Injective
-        (ConcreteCategory.hom (Scheme.ΓSpecIso (CommRingCat.of E)).hom) :=
+        (ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom) :=
       ((ConcreteCategory.isIso_iff_bijective
-        (Scheme.ΓSpecIso (CommRingCat.of E)).hom).mp inferInstance).1
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).hom).mp inferInstance).1
     rw [hfj]
     exact h3 (h2.trans (map_zero _).symm)
 
@@ -530,9 +532,9 @@ theorem multiplicativeStalkToUnits_bijective :
             (toPresheafFiber_comp_multiplicativeStalkToUnits B K hK sbar U p) z₁).symm.trans
         (hab.trans (ConcreteCategory.congr_hom
           (toPresheafFiber_comp_multiplicativeStalkToUnits B K hK sbar U p) z₂))
-    set x₁ : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ :=
+    set x₁ : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ :=
       Additive.toMul (ULift.down z₁) with hx₁
-    set x₂ : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ :=
+    set x₂ : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ :=
       Additive.toMul (ULift.down z₂) with hx₂
     have hval : (geometricPointFiberEval B K hK sbar U p).hom x₁.val =
         (geometricPointFiberEval B K hK sbar U p).hom x₂.val :=
@@ -544,7 +546,7 @@ theorem multiplicativeStalkToUnits_bijective :
     rw [map_sub, sub_eq_zero] at hz
     refine ((fieldSitePoint B K hK sbar).toPresheafFiber_eq_iff' U p z₁ z₂).mpr
       ⟨V, f, q, hq, ?_⟩
-    exact congrArg (fun w : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ =>
+    exact congrArg (fun w : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ =>
       ULift.up (Additive.ofMul w)) (Units.ext hz)
   · obtain ⟨V, p, y, hy⟩ := exists_geometricPointFiberEvalUnits_eq B K hK sbar
       (Additive.toMul (ULift.down t))
@@ -566,10 +568,11 @@ instance isIso_multiplicativeStalkToUnits :
 group of the separable closure**, written additively and raised to the coefficient universe of
 étale cohomology. -/
 def multiplicativeStalkIsoUnits :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (multiplicativeSheafRestriction B K hK) ≅ sepClosureUnits K sbar :=
   asIso (multiplicativeStalkToUnits B K hK sbar)
 
 end AlgebraicGeometry
 
 end
+end Stacks

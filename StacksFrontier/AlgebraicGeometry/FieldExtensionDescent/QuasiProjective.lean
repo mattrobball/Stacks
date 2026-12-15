@@ -52,37 +52,39 @@ The hypothesis is discharged, and Tag 0BDE registered, in
 * [Stacks Project, Tag 01VW](https://stacks.math.columbia.edu/tag/01VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0BDE] given [Stacks, Tag 0BDC].** If the base change of a scheme over a field
 `k` to an extension field `K` is quasi-projective over `K`, and the existence of an ample
 invertible sheaf descends from that base change to the scheme, then the scheme is quasi-projective
 over `k`. The hypothesis `hample` is the content of [Stacks, Tag 0BDC]. -/
 public theorem isQuasiProjective_of_fieldExtension_of_exists_isAmple
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (hample : (∃ L : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).Modules,
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (hample : (∃ L : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).Modules,
         ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-          (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).toRingedSpace.presheaf
+          (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).toRingedSpace.presheaf
           (structureSheafRing
-            (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).toRingedSpace).property L,
+            (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).toRingedSpace).property L,
           Scheme.Modules.IsAmple
-            (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) L) →
+            (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) L) →
       ∃ M : X.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property M,
         Scheme.Modules.IsAmple X M)
-    (h : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : IsQuasiProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     IsQuasiProjective f := by
   refine ⟨locallyOfFiniteType_and_quasiCompact_of_fieldExtension k K f h.1, ?_⟩
   obtain ⟨L, hL, hrel⟩ := h.2
   obtain ⟨M, hM, hamp⟩ := hample ⟨L, hL,
     Scheme.Modules.isAmple_of_isRelativelyAmple
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) L hrel⟩
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) L hrel⟩
   exact ⟨M, hM, Scheme.Modules.isRelativelyAmple_of_isAmple f M hamp⟩
 
 /-- **[Stacks, Tag 0BDE] given [Stacks, Tag 0BDC] at Tag 0BDC's own order of the two factors.**
@@ -91,23 +93,24 @@ that the base change is written `Spec K ×_{Spec k} X` rather than `X ×_{Spec k
 the order [Stacks, Tag 0BDC] is stated at. The two are reconciled by
 `AlgebraicGeometry.Scheme.Modules.exists_isAmple_pullback_comm`. -/
 public theorem isQuasiProjective_of_fieldExtension_of_exists_isAmple_comm
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (hample : (∃ L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules,
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (hample : (∃ L : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules,
         ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-          (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
+          (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
           (structureSheafRing
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L,
+            (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L,
           Scheme.Modules.IsAmple
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) →
+            (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) →
       ∃ M : X.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property M,
         Scheme.Modules.IsAmple X M)
-    (h : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : IsQuasiProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     IsQuasiProjective f :=
   isQuasiProjective_of_fieldExtension_of_exists_isAmple k K f
     (fun hK => hample ((Scheme.Modules.exists_isAmple_pullback_comm f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)))).mp hK)) h
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).mp hK)) h
 
 end AlgebraicGeometry
 
 end
+end Stacks

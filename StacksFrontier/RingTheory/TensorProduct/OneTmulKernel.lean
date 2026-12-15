@@ -16,9 +16,11 @@ and its kernel is `ker f · M`. This is the identification `B ⊗_A M = M / (ker
 * `TensorProduct.one_tmul_eq_zero_iff_of_surjective_ringHom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 variable {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (hf : Function.Surjective f)
   {M : Type*} [AddCommGroup M] [Module A M]
@@ -36,10 +38,11 @@ theorem one_tmul_eq_zero_iff_of_surjective_ringHom (m : M) :
   have h1 : eT (1 ⊗ₜ m) = (1 : B) ⊗ₜ[A] m := by
     simp [eT]
   rw [← h1, LinearEquiv.map_eq_zero_iff,
-    ← (quotTensorEquivQuotSMul M (RingHom.ker f)).map_eq_zero_iff,
+    ← (TensorProduct.quotTensorEquivQuotSMul M (RingHom.ker f)).map_eq_zero_iff,
     show (1 : A ⧸ RingHom.ker f) = Ideal.Quotient.mk _ 1 from rfl,
-    quotTensorEquivQuotSMul_mk_tmul, one_smul, Submodule.Quotient.mk_eq_zero]
+    TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul, Submodule.Quotient.mk_eq_zero]
 
 end TensorProduct
 
 end
+end Stacks

@@ -42,8 +42,8 @@ This is the form in which the proof of [Stacks, Tag 09DM] reads the vanishing `H
 * [Stacks Project, Tag 04EQ](https://stacks.math.columbia.edu/tag/04EQ)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
-attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
+attribute [local instance] Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
@@ -79,7 +79,7 @@ theorem isZero_homology_of_forall_isZero_homology_derivedModuleFiber
   obtain ⟨k, rfl⟩ := (ObjectProperty.ofObj_iff p Φ).1 hΦ
   have hstalk : IsZero ((sheafModuleFiberOfCommRing (p k) O).obj
       ((DerivedCategory.homologyFunctor _ i).obj E)) :=
-    (h k).of_iso (((sheafModuleFiberOfCommRing (p k) O).mapDerivedCategoryHomologyIso i).app E).symm
+    (h k).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (sheafModuleFiberOfCommRing (p k) O) i)).app E).symm
   rw [ModuleCat.isZero_iff_subsingleton] at hstalk ⊢
   exact hstalk
 
@@ -91,45 +91,45 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- The point of the small étale site of `W`, with fibres in the universe of the coefficients,
 attached to a geometric point `x̄` of `W`. -/
-abbrev geometricSitePoint (x : GeometricPoint B S hS W.obj) :
-    (smallEtaleRingedTopos B S hS W).J.Point.{u + 1} :=
-  (etaleSitePoint B S hS W.obj x W.property).ulift.{u + 1}
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricSitePoint (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS W.obj) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS W).J.Point.{u + 1} :=
+  (Stacks.CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS W.obj x W.property))
 
 /-- **The derived stalk at a geometric point.** The functor `D(𝒪_W) ⥤ D(𝒪_{W, x̄})`, `E ↦ E_x̄`,
 induced by the exact stalk functor at the geometric point `x̄`; the ring is the stalk of the lifted
 structure sheaf, which is the étale local ring by
 `AlgebraicGeometry.Space.smallEtaleStructureSheafULiftStalkEquiv`. -/
-noncomputable abbrev derivedStalk (x : GeometricPoint B S hS W.obj) :
-    DerivedCategory (smallEtaleModulesULift B S hS W) ⥤
-      DerivedCategory (ModuleCat.{u + 1} (((geometricSitePoint B S hS W x).presheafFiber
-        (A := CommRingCat.{u + 1})).obj (smallEtaleStructureSheafULift B S hS W).obj)) :=
-  Stacks.derivedModuleFiber (geometricSitePoint B S hS W x) (smallEtaleStructureSheafULift B S hS W)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.derivedStalk (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS W.obj) :
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS W) ⥤
+      DerivedCategory (ModuleCat.{u + 1} (((Stacks.AlgebraicGeometry.Space.geometricSitePoint B S hS W x).presheafFiber
+        (A := CommRingCat.{u + 1})).obj (Stacks.AlgebraicGeometry.Space.smallEtaleStructureSheafULift B S hS W).obj)) :=
+  Stacks.derivedModuleFiber (Stacks.AlgebraicGeometry.Space.geometricSitePoint B S hS W x) (Stacks.AlgebraicGeometry.Space.smallEtaleStructureSheafULift B S hS W)
 
 /-- **The stalk of a cohomology sheaf is the cohomology of the derived stalk**:
 `H^i(E)_x̄ ≅ H^i(E_x̄)`, the stalk functor being exact. -/
-noncomputable def homologyDerivedStalkIso (x : GeometricPoint B S hS W.obj)
-    (E : DerivedCategory (smallEtaleModulesULift B S hS W)) (i : ℤ) :
-    (Stacks.sheafModuleFiberOfCommRing (geometricSitePoint B S hS W x)
-        (smallEtaleStructureSheafULift B S hS W)).obj
-        ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) i).obj E) ≅
-      (DerivedCategory.homologyFunctor _ i).obj ((derivedStalk B S hS W x).obj E) :=
-  (((Stacks.sheafModuleFiberOfCommRing (geometricSitePoint B S hS W x)
-    (smallEtaleStructureSheafULift B S hS W)).mapDerivedCategoryHomologyIso i).app E).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.homologyDerivedStalkIso (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS W.obj)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS W)) (i : ℤ) :
+    (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.geometricSitePoint B S hS W x)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleStructureSheafULift B S hS W)).obj
+        ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS W) i).obj E) ≅
+      (DerivedCategory.homologyFunctor _ i).obj ((Stacks.AlgebraicGeometry.Space.derivedStalk B S hS W x).obj E) :=
+  (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.geometricSitePoint B S hS W x)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStructureSheafULift B S hS W)) i)).app E).symm
 
 /-- **A cohomology sheaf of an object of `D(𝒪_W)` vanishes when it vanishes on derived stalks at
 the geometric points.** -/
-theorem isZero_homology_of_forall_derivedStalk
-    (E : DerivedCategory (smallEtaleModulesULift B S hS W)) (i : ℤ)
-    (h : ∀ x : GeometricPoint B S hS W.obj,
-      IsZero ((DerivedCategory.homologyFunctor _ i).obj ((derivedStalk B S hS W x).obj E))) :
-    IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) i).obj E) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_homology_of_forall_derivedStalk
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS W)) (i : ℤ)
+    (h : ∀ x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS W.obj,
+      IsZero ((DerivedCategory.homologyFunctor _ i).obj ((Stacks.AlgebraicGeometry.Space.derivedStalk B S hS W x).obj E))) :
+    IsZero ((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.smallEtaleModulesULift B S hS W) i).obj E) :=
   Stacks.isZero_homology_of_forall_isZero_homology_derivedModuleFiber
-    (smallEtaleStructureSheafULift B S hS W) E (geometricSitePoint B S hS W)
-    (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS W.obj W.property) i h
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStructureSheafULift B S hS W) E (Stacks.AlgebraicGeometry.Space.geometricSitePoint B S hS W)
+    (Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS W.obj W.property) i h
 
 end AlgebraicGeometry.Space
 

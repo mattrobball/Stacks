@@ -7,7 +7,8 @@ import StacksCore.FieldTheory.Galois.Basic
 
 @[expose] public section
 
-open Nat IntermediateField
+namespace Stacks
+open Nat _root_.IntermediateField
 
 /-- **Stacks 0EXN**.
 For a cyclotomic extension `L = K(ζ_n)` of `K`, the degree `[L : K]` divides Euler's totient
@@ -26,3 +27,4 @@ theorem IsCyclotomicExtension.finrank_dvd_totient
   have := IsCyclotomicExtension.isGalois {n} K L
   simpa [IsGalois.fintypeCard_aut_eq_finrank K L, ZMod.card_units_eq_totient]
     using Subgroup.card_dvd_of_injective _ <| IsPrimitiveRoot.autToPow_injective K hμ
+end Stacks

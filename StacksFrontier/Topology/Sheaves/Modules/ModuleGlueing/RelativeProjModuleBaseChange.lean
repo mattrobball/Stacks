@@ -120,7 +120,7 @@ public theorem fibreMap_gradedBaseChange_target_le
     (y : ProjectiveSpectrum (s'.sectionRingGrading W'.val))
     {Q : ProjectiveSpectrum (s.sectionRingGrading W₂.val) → Prop}
     (a : ∀ q : Subtype Q,
-      ModuleFiber (M := sectionModule ℳ W₂.val) (s.sectionRingGrading W₂.val) q.val)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule ℳ W₂.val) (s.sectionRingGrading W₂.val) q.val)
     (k₁ : Q (ProjectiveSpectrum.comapFun (gradedBaseChange g Φ W₂.val W'.val h₂)
       (irrelevant_le_gradedBaseChange g Φ W₂ W' h₂ hΦ) y))
     (k₂ : Q (ProjectiveSpectrum.comapFun (gradedSectionRestriction s W₁.val W₂.val h₁₂)
@@ -162,7 +162,7 @@ public theorem fibreMap_gradedBaseChange_source_le (W : s.base.affineOpens)
     (y : ProjectiveSpectrum (s'.sectionRingGrading W₁'.val))
     {Q : ProjectiveSpectrum (s.sectionRingGrading W.val) → Prop}
     (a : ∀ q : Subtype Q,
-      ModuleFiber (M := sectionModule ℳ W.val) (s.sectionRingGrading W.val) q.val)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := sectionModule ℳ W.val) (s.sectionRingGrading W.val) q.val)
     (k₁ : Q (ProjectiveSpectrum.comapFun (gradedBaseChange g Φ W.val W₁'.val h₁)
       (irrelevant_le_gradedBaseChange g Φ W W₁' h₁ hΦ) y))
     (k₂ : Q (ProjectiveSpectrum.comapFun (gradedBaseChange g Φ W.val W₂'.val h₂)

@@ -56,9 +56,11 @@ that Mathlib's `HomogeneousLocalization.instSMul` applies.
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace HomogeneousLocalization
+open scoped _root_.HomogeneousLocalization
 
 universe u v w
 
@@ -69,29 +71,29 @@ variable {x} in
 /-- A degree-zero element is the fraction with that numerator and denominator `1`. -/
 @[simp]
 public theorem val_fromZeroRingHom (f : 𝒜 0) :
-    (fromZeroRingHom 𝒜 x f).val = Localization.mk (f : A) 1 := rfl
+    (HomogeneousLocalization.fromZeroRingHom 𝒜 x f).val = Localization.mk (f : A) 1 := rfl
 
 /-- The `R`-algebra structure on a homogeneous localization of a graded `R`-algebra: the
 structure map is the composite `R → 𝒜 0 → HomogeneousLocalization 𝒜 x`, while the scalar action
 is Mathlib's `HomogeneousLocalization.instSMul` — the action on numerators — definitionally. -/
 public instance instAlgebra : Algebra R (HomogeneousLocalization 𝒜 x) where
-  toSMul := instSMul x
-  algebraMap := (fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0))
+  toSMul := HomogeneousLocalization.instSMul x
+  algebraMap := (HomogeneousLocalization.fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0))
   commutes' _ _ := mul_comm _ _
-  smul_def' r z := val_injective x <| by
-    have h : (((fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0))) r).val =
+  smul_def' r z := HomogeneousLocalization.val_injective x <| by
+    have h : (((HomogeneousLocalization.fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0))) r).val =
         algebraMap R (Localization x) r := by
       rw [RingHom.comp_apply, val_fromZeroRingHom, SetLike.GradeZero.coe_algebraMap,
         Localization.mk_one_eq_algebraMap, ← IsScalarTower.algebraMap_apply R A (Localization x)]
-    rw [val_mul, h, ← Algebra.smul_def]
-    exact val_smul x r z
+    rw [HomogeneousLocalization.val_mul, h, ← Algebra.smul_def]
+    exact HomogeneousLocalization.val_smul x r z
 
 /-- **The `R`-algebra structure is the one induced from the degree-zero part.** The structure map
 is the composite of the structure map `R → 𝒜 0` of the graded algebra with the canonical map
 `𝒜 0 → HomogeneousLocalization 𝒜 x`, `g ↦ g / 1`. -/
 public theorem algebraMap_eq_fromZeroRingHom_comp :
     algebraMap R (HomogeneousLocalization 𝒜 x) =
-      (fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0)) := rfl
+      (HomogeneousLocalization.fromZeroRingHom 𝒜 x).comp (algebraMap R (𝒜 0)) := rfl
 
 /-- The structure map of a homogeneous localization is compatible with the embedding into the
 ordinary localization. -/
@@ -115,8 +117,9 @@ public theorem isScalarTower_localization :
     IsScalarTower R (HomogeneousLocalization 𝒜 x) (Localization x) where
   smul_assoc r z w := by
     change (r • z).val * w = r • (z.val * w)
-    rw [val_smul, smul_mul_assoc]
+    rw [HomogeneousLocalization.val_smul, smul_mul_assoc]
 
 end HomogeneousLocalization
 
 end
+end Stacks

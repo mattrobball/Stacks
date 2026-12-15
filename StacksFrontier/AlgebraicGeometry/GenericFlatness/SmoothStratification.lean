@@ -80,26 +80,26 @@ open Stacks.GenericFlatness (finitePresentation_pullback)
 
 universe u
 
-private local instance finiteLocallyFree_isStableUnderBaseChange :
+private local instance _root_.Stacks.finiteLocallyFree_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) where
   of_isPullback sq hf := by
     rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation] at hf ⊢
     exact ⟨MorphismProperty.of_isPullback sq hf.1,
       MorphismProperty.of_isPullback sq hf.2.1,
       MorphismProperty.of_isPullback sq hf.2.2⟩
-private local instance finiteLocallyFree_respectsIso :
+private local instance _root_.Stacks.finiteLocallyFree_respectsIso :
     MorphismProperty.RespectsIso (@Stacks.Morphisms.IsFiniteLocallyFree.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
-private local instance universallyInjective_respectsIso :
+private local instance _root_.Stacks.universallyInjective_respectsIso :
     MorphismProperty.RespectsIso (@UniversallyInjective.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
-private local instance flat_respectsIso :
+private local instance _root_.Stacks.flat_respectsIso :
     MorphismProperty.RespectsIso (@Flat.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
-private local instance isAffineHom_respectsIso :
+private local instance _root_.Stacks.isAffineHom_respectsIso :
     MorphismProperty.RespectsIso (@IsAffineHom.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
-private instance smooth_respectsIso :
+private instance _root_.Stacks.smooth_respectsIso :
     MorphismProperty.RespectsIso (@Smooth.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
@@ -133,15 +133,15 @@ private noncomputable def pullbackConeCompIso
     (Over.pullbackComp (c.π.app j) (D.map h)).app X
 private lemma universallyInjective_pullback_iff_surjective_diagonal
     {S T : Scheme.{u}} (X : Over S) (f : T ⟶ S) :
-    UniversallyInjective ((Over.pullback f).obj X).hom ↔
+    AlgebraicGeometry.UniversallyInjective ((Over.pullback f).obj X).hom ↔
       Surjective ((Over.pullback f).map
         (Over.homMk (pullback.diagonal X.hom) :
           X ⟶ Over.mk (pullback.snd X.hom X.hom ≫ X.hom))).left := by
-  change UniversallyInjective (pullback.snd X.hom f) ↔ _
+  change AlgebraicGeometry.UniversallyInjective (pullback.snd X.hom f) ↔ _
   have h : (pullbackSymmetry f X.hom).hom ≫ pullback.snd X.hom f =
       pullback.fst f X.hom := by simp
   rw [← MorphismProperty.cancel_left_of_respectsIso
-    (@UniversallyInjective) (pullbackSymmetry f X.hom).hom, h,
+    (@AlgebraicGeometry.UniversallyInjective) (pullbackSymmetry f X.hom).hom, h,
     UniversallyInjective.iff_diagonal, diagonal_pullback_fst]
   rw [MorphismProperty.cancel_left_of_respectsIso (@Surjective),
     MorphismProperty.cancel_right_of_respectsIso (@Surjective)]
@@ -151,10 +151,10 @@ private lemma exists_universallyInjective_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
-    [UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
+    [AlgebraicGeometry.UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i),
-      UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
+      AlgebraicGeometry.UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
   have : LocallyOfFinitePresentation X.hom := hX.1
   have : QuasiCompact X.hom := hX.2.1
   have : QuasiSeparated X.hom := hX.2.2
@@ -162,7 +162,7 @@ private lemma exists_universallyInjective_baseChange
   have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
   let Y : Over (D.obj i) := Over.mk (pullback.snd X.hom X.hom ≫ X.hom)
   let a : X ⟶ Y := Over.homMk (pullback.diagonal X.hom)
-  have : CompactSpace Y.left := inferInstanceAs (CompactSpace (pullback X.hom X.hom : Scheme))
+  have : CompactSpace Y.left := inferInstanceAs (CompactSpace (Limits.pullback X.hom X.hom : Scheme))
   have : QuasiSeparatedSpace Y.left :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd X.hom X.hom)
   have : LocallyOfFinitePresentation a.left :=
@@ -177,7 +177,7 @@ once it descends for the morphism from the object to the terminal over object. -
 private lemma exists_baseChange_of_terminal
     {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
     (hP : P ((Over.pullback (c.π.app i)).obj X).hom)
     (H : ∀ [CompactSpace X.left] [QuasiSeparatedSpace X.left]
@@ -207,7 +207,7 @@ private lemma exists_surjective_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Surjective ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i), Surjective ((Over.pullback (D.map h)).obj X).hom :=
   exists_baseChange_of_terminal D c i X hX (@Surjective.{u}) inferInstance fun _ =>
@@ -233,11 +233,11 @@ private lemma exists_surjective_universallyInjective_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Surjective ((Over.pullback (c.π.app i)).obj X).hom]
-    [UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
+    [AlgebraicGeometry.UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i), Surjective ((Over.pullback (D.map h)).obj X).hom ∧
-      UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
+      AlgebraicGeometry.UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
   obtain ⟨j₁, h₁, hsurj⟩ := exists_surjective_baseChange D c hc i X hX
   obtain ⟨j₂, h₂, hinj⟩ := exists_universallyInjective_baseChange D c hc i X hX
   obtain ⟨j, a, b, hab⟩ := IsCofiltered.cospan h₁ h₂
@@ -253,7 +253,7 @@ private lemma exists_flat_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Flat ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i), Flat ((Over.pullback (D.map h)).obj X).hom :=
   exists_baseChange_of_terminal D c i X hX (@Flat.{u}) inferInstance fun _ =>
@@ -267,7 +267,7 @@ private lemma exists_isAffineHom_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [IsAffineHom ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i), IsAffineHom ((Over.pullback (D.map h)).obj X).hom :=
   exists_baseChange_of_terminal D c i X hX (@IsAffineHom.{u}) inferInstance fun _ =>
@@ -284,14 +284,14 @@ private lemma exists_finiteLocallyFree_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (c.π.app i)).obj X).hom]
     [Surjective ((Over.pullback (c.π.app i)).obj X).hom]
-    [UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
+    [AlgebraicGeometry.UniversallyInjective ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i),
       Stacks.Morphisms.IsFiniteLocallyFree ((Over.pullback (D.map h)).obj X).hom ∧
         Surjective ((Over.pullback (D.map h)).obj X).hom ∧
-        UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
+        AlgebraicGeometry.UniversallyInjective ((Over.pullback (D.map h)).obj X).hom := by
   obtain ⟨hfin, hflat, -⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       ((Over.pullback (c.π.app i)).obj X).hom).mp inferInstance
@@ -306,7 +306,7 @@ private lemma exists_finiteLocallyFree_baseChange
   obtain ⟨j, v, w, hvw⟩ := IsCofiltered.cospan (a ≫ h₁) h₃
   have hs : Surjective ((Over.pullback (D.map ((v ≫ a) ≫ h₁))).obj X).hom :=
     property_hom_baseChange_comp _ D h₁ (v ≫ a) X hsurj
-  have hi : UniversallyInjective ((Over.pullback (D.map ((v ≫ a) ≫ h₁))).obj X).hom :=
+  have hi : AlgebraicGeometry.UniversallyInjective ((Over.pullback (D.map ((v ≫ a) ≫ h₁))).obj X).hom :=
     property_hom_baseChange_comp _ D h₁ (v ≫ a) X hinj
   have he₂ : (v ≫ a) ≫ h₁ = (v ≫ b) ≫ h₂ := by
     rw [Category.assoc, hab, Category.assoc]
@@ -327,12 +327,12 @@ private lemma exists_finiteLocallyFree_surjective_universallyInjective_model
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (X : Over c.pt) (hX : FinitePresentation X.hom)
+    (X : Over c.pt) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Stacks.Morphisms.IsFiniteLocallyFree X.hom] [Surjective X.hom]
-    [UniversallyInjective X.hom] :
+    [AlgebraicGeometry.UniversallyInjective X.hom] :
     ∃ (i : I) (Y : Over (D.obj i)),
-      FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
-        Surjective Y.hom ∧ UniversallyInjective Y.hom ∧
+      AlgebraicGeometry.FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
+        Surjective Y.hom ∧ AlgebraicGeometry.UniversallyInjective Y.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app i)).obj Y) := by
   obtain ⟨i, Y, hY, ⟨e⟩⟩ :=
     AlgebraicGeometry.LimitFPObjectDescent.exists_model_of_finitePresentation D c hc X hX
@@ -340,7 +340,7 @@ private lemma exists_finiteLocallyFree_surjective_universallyInjective_model
     property_hom_of_iso _ e inferInstance
   have : Surjective ((Over.pullback (c.π.app i)).obj Y).hom :=
     property_hom_of_iso _ e inferInstance
-  have : UniversallyInjective ((Over.pullback (c.π.app i)).obj Y).hom :=
+  have : AlgebraicGeometry.UniversallyInjective ((Over.pullback (c.π.app i)).obj Y).hom :=
     property_hom_of_iso _ e inferInstance
   obtain ⟨j, h, hfree, hsurj, hinj⟩ := exists_finiteLocallyFree_baseChange D c hc i Y hY
   exact ⟨j, (Over.pullback (D.map h)).obj Y, finitePresentation_pullback _ Y hY,
@@ -396,7 +396,7 @@ private lemma exists_smooth_baseChange
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (i : I) (X : Over (D.obj i)) (hX : FinitePresentation X.hom)
+    (i : I) (X : Over (D.obj i)) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Smooth ((Over.pullback (c.π.app i)).obj X).hom] :
     ∃ (j : I) (h : j ⟶ i), Smooth ((Over.pullback (D.map h)).obj X).hom :=
   exists_baseChange_of_terminal D c i X hX (@Smooth.{u}) inferInstance fun _ =>
@@ -411,7 +411,7 @@ private lemma exists_smooth_baseChange_finite
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) {A : Type*} [Finite A] (X : A → Over (D.obj i))
-    (hX : ∀ a, FinitePresentation (X a).hom)
+    (hX : ∀ a, AlgebraicGeometry.FinitePresentation (X a).hom)
     [∀ a, Smooth ((Over.pullback (c.π.app i)).obj (X a)).hom] :
     ∃ (j : I) (h : j ⟶ i), ∀ a, Smooth ((Over.pullback (D.map h)).obj (X a)).hom := by
   apply exists_common_refinement i
@@ -427,10 +427,10 @@ private lemma exists_isClosedImmersion_model
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    (X : Over c.pt) (hX : FinitePresentation X.hom)
+    (X : Over c.pt) (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [IsClosedImmersion X.hom] :
     ∃ (i : I) (Y : Over (D.obj i)),
-      FinitePresentation Y.hom ∧ IsClosedImmersion Y.hom ∧
+      AlgebraicGeometry.FinitePresentation Y.hom ∧ IsClosedImmersion Y.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app i)).obj Y) := by
   obtain ⟨i, Y, hY, ⟨e⟩⟩ :=
     AlgebraicGeometry.LimitFPObjectDescent.exists_model_of_finitePresentation D c hc X hX
@@ -451,10 +451,10 @@ private lemma exists_closedSubscheme_family_model
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     {A : Type*} [Finite A] (Z : A → Over c.pt)
-    (hZ : ∀ a, FinitePresentation (Z a).hom)
+    (hZ : ∀ a, AlgebraicGeometry.FinitePresentation (Z a).hom)
     [∀ a, IsClosedImmersion (Z a).hom] :
     ∃ (i : I) (Y : A → Over (D.obj i)),
-      (∀ a, FinitePresentation (Y a).hom) ∧
+      (∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom) ∧
       (∀ a, IsClosedImmersion (Y a).hom) ∧
       (∀ a, Nonempty (Z a ≅ (Over.pullback (c.π.app i)).obj (Y a))) := by
   classical
@@ -478,8 +478,8 @@ private lemma exists_hom_baseChange
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
-    (hX : FinitePresentation X.hom)
-    (hY : FinitePresentation Y.hom)
+    (hX : AlgebraicGeometry.FinitePresentation X.hom)
+    (hY : AlgebraicGeometry.FinitePresentation Y.hom)
     (f : (Over.pullback (c.π.app i)).obj X ⟶ (Over.pullback (c.π.app i)).obj Y) :
     ∃ (j : I) (h : j ⟶ i),
       Nonempty ((Over.pullback (D.map h)).obj X ⟶ (Over.pullback (D.map h)).obj Y) := by
@@ -494,8 +494,8 @@ private lemma exists_hom_baseChange_finite
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) {A : Type*} [Finite A] (X Y : A → Over (D.obj i))
-    (hX : ∀ a, FinitePresentation (X a).hom)
-    (hY : ∀ a, FinitePresentation (Y a).hom)
+    (hX : ∀ a, AlgebraicGeometry.FinitePresentation (X a).hom)
+    (hY : ∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom)
     (f : ∀ a, (Over.pullback (c.π.app i)).obj (X a) ⟶
       (Over.pullback (c.π.app i)).obj (Y a)) :
     ∃ (j : I) (h : j ⟶ i), ∀ a,
@@ -519,12 +519,12 @@ private lemma exists_closedSubscheme_chain_model
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (t : ℕ) (Z : Fin (t + 1) → Over c.pt)
-    (hZ : ∀ a, FinitePresentation (Z a).hom)
+    (hZ : ∀ a, AlgebraicGeometry.FinitePresentation (Z a).hom)
     [∀ a, IsClosedImmersion (Z a).hom]
     (k : ∀ a : Fin t, Z a.succ ⟶ Z a.castSucc) :
     ∃ (i : I) (Y : Fin (t + 1) → Over (D.obj i))
       (l : ∀ a : Fin t, Y a.succ ⟶ Y a.castSucc),
-      (∀ a, FinitePresentation (Y a).hom) ∧
+      (∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom) ∧
       (∀ a, IsClosedImmersion (Y a).hom) ∧
       (∀ a, IsClosedImmersion (l a).left) ∧
       (∀ a, Nonempty (Z a ≅ (Over.pullback (c.π.app i)).obj (Y a))) := by
@@ -562,7 +562,7 @@ private noncomputable def stageBaseChangeConeIsLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (i : I) (X : Over (D.obj i)) : IsLimit (stageBaseChangeCone D c i X) := by
-  have : IsConnected (Over i) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
   exact isLimitOfPreserves (Over.pullback X.hom ⋙ Over.forget X.left)
     (Over.isLimitConePost i hc)
 
@@ -579,7 +579,7 @@ private lemma stageBaseChangeDiagram_obj_compact
     [∀ i : I, CompactSpace (D.obj i)]
     (i : I) (X : Over (D.obj i)) [QuasiCompact X.hom] (j : Over i) :
     CompactSpace ((stageBaseChangeDiagram D i X).obj j) := by
-  change CompactSpace (pullback (D.map j.hom) X.hom : Scheme)
+  change CompactSpace (Limits.pullback (D.map j.hom) X.hom : Scheme)
   infer_instance
 
 private lemma stageBaseChangeDiagram_obj_quasiSeparated
@@ -588,7 +588,7 @@ private lemma stageBaseChangeDiagram_obj_quasiSeparated
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X : Over (D.obj i)) [QuasiSeparated X.hom] (j : Over i) :
     QuasiSeparatedSpace ((stageBaseChangeDiagram D i X).obj j) := by
-  change QuasiSeparatedSpace (pullback (D.map j.hom) X.hom : Scheme)
+  change QuasiSeparatedSpace (Limits.pullback (D.map j.hom) X.hom : Scheme)
   have : QuasiSeparated (pullback.fst (D.map j.hom) X.hom) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (D.map j.hom) X.hom).flip
       (inferInstanceAs (QuasiSeparated X.hom))
@@ -608,13 +608,13 @@ private lemma exists_isEmpty_baseChange
     fun _ => stageBaseChangeDiagram_map_isAffineHom D i X _
   have : ∀ j : Over i, CompactSpace ((stageBaseChangeDiagram D i X).obj j) :=
     stageBaseChangeDiagram_obj_compact D i X
-  have : IsEmpty (pullback X.hom (c.π.app i) : Scheme) :=
+  have : IsEmpty (Limits.pullback X.hom (c.π.app i) : Scheme) :=
     inferInstanceAs (IsEmpty ((Over.pullback (c.π.app i)).obj X).left)
   have : IsEmpty (stageBaseChangeCone D c i X).pt :=
     ⟨fun x => isEmptyElim ((pullbackSymmetry (c.π.app i) X.hom).hom x)⟩
   obtain ⟨j, hj⟩ := exists_isEmpty_obj_of_isEmpty_limit (stageBaseChangeDiagram D i X)
     (stageBaseChangeCone D c i X) (stageBaseChangeConeIsLimit D c hc i X)
-  have : IsEmpty (pullback (D.map j.hom) X.hom : Scheme) := hj
+  have : IsEmpty (Limits.pullback (D.map j.hom) X.hom : Scheme) := hj
   exact ⟨j.left, j.hom,
     ⟨fun x => isEmptyElim ((pullbackSymmetry X.hom (D.map j.hom)).hom x)⟩⟩
 
@@ -627,13 +627,13 @@ private lemma exists_closedFiltration_model
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (t : ℕ) (Z : Fin (t + 1) → Over c.pt)
-    (hZ : ∀ a, FinitePresentation (Z a).hom)
+    (hZ : ∀ a, AlgebraicGeometry.FinitePresentation (Z a).hom)
     [∀ a, IsClosedImmersion (Z a).hom]
     (k : ∀ a : Fin t, Z a.succ ⟶ Z a.castSucc)
     (hthick : Stacks.Thickenings.IsThickening (Z 0).hom) [IsEmpty (Z (Fin.last t)).left] :
     ∃ (i : I) (Y : Fin (t + 1) → Over (D.obj i))
       (l : ∀ a : Fin t, Y a.succ ⟶ Y a.castSucc),
-      (∀ a, FinitePresentation (Y a).hom) ∧
+      (∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom) ∧
       (∀ a, IsClosedImmersion (Y a).hom) ∧
       Stacks.Thickenings.IsThickening (Y 0).hom ∧ IsEmpty (Y (Fin.last t)).left ∧
       (∀ a, IsClosedImmersion (l a).left) ∧
@@ -768,13 +768,13 @@ end PrincipalLocalization
 private theorem genericLocalization_exists_finiteLocallyFree_cover_model
     {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime]
     (X : Over (Spec (.of (Localization.AtPrime p))))
-    (hX : FinitePresentation X.hom)
+    (hX : AlgebraicGeometry.FinitePresentation X.hom)
     [Stacks.Morphisms.IsFiniteLocallyFree X.hom] [Surjective X.hom]
-    [UniversallyInjective X.hom] :
+    [AlgebraicGeometry.UniversallyInjective X.hom] :
     ∃ (i : (PrincipalLocalization.Index p)ᵒᵖ)
       (Y : Over ((PrincipalLocalization.diagram p).obj i)),
-      FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
-        Surjective Y.hom ∧ UniversallyInjective Y.hom ∧
+      AlgebraicGeometry.FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
+        Surjective Y.hom ∧ AlgebraicGeometry.UniversallyInjective Y.hom ∧
         Nonempty (X ≅ (Over.pullback ((PrincipalLocalization.cone p).π.app i)).obj Y) := by
   let I := ULiftHom.{u} (PrincipalLocalization.Index p)ᵒᵖ
   let F : I ⥤ (PrincipalLocalization.Index p)ᵒᵖ := ULiftHom.down
@@ -794,7 +794,7 @@ private theorem genericLocalization_exists_finiteLocallyFree_cover_model
   let X' : Over c.pt := X
   have : Stacks.Morphisms.IsFiniteLocallyFree X'.hom := ‹Stacks.Morphisms.IsFiniteLocallyFree X.hom›
   have : Surjective X'.hom := ‹Surjective X.hom›
-  have : UniversallyInjective X'.hom := ‹UniversallyInjective X.hom›
+  have : AlgebraicGeometry.UniversallyInjective X'.hom := ‹AlgebraicGeometry.UniversallyInjective X.hom›
   obtain ⟨i, Y, hfp, hfree, hsurj, hinj, he⟩ :=
     exists_finiteLocallyFree_surjective_universallyInjective_model D c hc X' hX
   exact ⟨F.obj i, Y, hfp, hfree, hsurj, hinj, he⟩
@@ -833,9 +833,9 @@ private lemma stratumOpen_finitePresentation
     {X Y Z S : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
     (j : Y ⟶ X) (k : Z ⟶ X) (f : X ⟶ S)
     [IsClosedImmersion j] [IsClosedImmersion k]
-    (hj : FinitePresentation j) (hk : FinitePresentation k)
-    (hf : FinitePresentation f) :
-    FinitePresentation ((stratumOpen j k).ι ≫ j ≫ f) := by
+    (hj : AlgebraicGeometry.FinitePresentation j) (hk : AlgebraicGeometry.FinitePresentation k)
+    (hf : AlgebraicGeometry.FinitePresentation f) :
+    AlgebraicGeometry.FinitePresentation ((stratumOpen j k).ι ≫ j ≫ f) := by
   have : LocallyOfFinitePresentation j := hj.1
   have : LocallyOfFinitePresentation k := hk.1
   have : LocallyOfFinitePresentation f := hf.1
@@ -913,12 +913,12 @@ private lemma exists_smooth_closedFiltration_model
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     [∀ i : I, CompactSpace (E.obj i)] [∀ i : I, QuasiSeparatedSpace (E.obj i)]
     (φ : D ⟶ E) (f : c.pt ⟶ d.pt)
-    (hφ : ∀ i, FinitePresentation (φ.app i))
+    (hφ : ∀ i, AlgebraicGeometry.FinitePresentation (φ.app i))
     (hsq : ∀ i, IsPullback (c.π.app i) f (φ.app i) (d.π.app i))
     (htrans : ∀ {i j} (h : i ⟶ j),
       IsPullback (D.map h) (φ.app i) (φ.app j) (E.map h))
     (t : ℕ) (Z : Fin (t + 1) → Over c.pt)
-    (hZ : ∀ a, FinitePresentation (Z a).hom)
+    (hZ : ∀ a, AlgebraicGeometry.FinitePresentation (Z a).hom)
     [∀ a, IsClosedImmersion (Z a).hom]
     (k : ∀ a : Fin t, Z a.succ ⟶ Z a.castSucc)
     (hthick : Stacks.Thickenings.IsThickening (Z 0).hom) [IsEmpty (Z (Fin.last t)).left]
@@ -926,7 +926,7 @@ private lemma exists_smooth_closedFiltration_model
       ((stratumOpen (Z a.castSucc).hom (Z a.succ).hom).ι ≫ (Z a.castSucc).hom ≫ f)) :
     ∃ (i : I) (Y : Fin (t + 1) → Over (D.obj i))
       (l : ∀ a : Fin t, Y a.succ ⟶ Y a.castSucc),
-      (∀ a, FinitePresentation (Y a).hom) ∧
+      (∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom) ∧
       (∀ a, IsClosedImmersion (Y a).hom) ∧
       Stacks.Thickenings.IsThickening (Y 0).hom ∧ IsEmpty (Y (Fin.last t)).left ∧
       (∀ a, IsClosedImmersion (l a).left) ∧
@@ -939,7 +939,7 @@ private lemma exists_smooth_closedFiltration_model
   have : ∀ a, IsClosedImmersion (Y a).hom := hcl
   let W (a : Fin t) := stratumOpen (Y a.castSucc).hom (Y a.succ).hom
   let T (a : Fin t) : Over (E.obj i) := Over.mk ((W a).ι ≫ (Y a.castSucc).hom ≫ φ.app i)
-  have hT (a : Fin t) : FinitePresentation (T a).hom :=
+  have hT (a : Fin t) : AlgebraicGeometry.FinitePresentation (T a).hom :=
     stratumOpen_finitePresentation _ _ _ (hY _) (hY _) (hφ i)
   let q (a : Fin (t + 1)) := (e a).some.hom.left ≫ pullback.fst (Y a).hom (c.π.app i)
   have sq (a : Fin (t + 1)) :
@@ -1002,9 +1002,9 @@ private lemma exists_smooth_closedFiltration_overDiagram
     [∀ {i j : I} (h : i ⟶ j), IsAffineHom (F.map h).left]
     [∀ i : I, CompactSpace (F.obj i).left]
     [∀ i : I, QuasiSeparatedSpace (F.obj i).left]
-    (f : X ⟶ S) (hf : FinitePresentation f)
+    (f : X ⟶ S) (hf : AlgebraicGeometry.FinitePresentation f)
     (t : ℕ) (Z : Fin (t + 1) → Over ((Over.pullback f).obj c.pt).left)
-    (hZ : ∀ a, FinitePresentation (Z a).hom)
+    (hZ : ∀ a, AlgebraicGeometry.FinitePresentation (Z a).hom)
     [∀ a, IsClosedImmersion (Z a).hom]
     (k : ∀ a : Fin t, Z a.succ ⟶ Z a.castSucc)
     (hthick : Stacks.Thickenings.IsThickening (Z 0).hom) [IsEmpty (Z (Fin.last t)).left]
@@ -1013,7 +1013,7 @@ private lemma exists_smooth_closedFiltration_overDiagram
         pullback.fst c.pt.hom f)) :
     ∃ (i : I) (Y : Fin (t + 1) → Over ((Over.pullback f).obj (F.obj i)).left)
       (l : ∀ a : Fin t, Y a.succ ⟶ Y a.castSucc),
-      (∀ a, FinitePresentation (Y a).hom) ∧
+      (∀ a, AlgebraicGeometry.FinitePresentation (Y a).hom) ∧
       (∀ a, IsClosedImmersion (Y a).hom) ∧
       Stacks.Thickenings.IsThickening (Y 0).hom ∧ IsEmpty (Y (Fin.last t)).left ∧
       (∀ a, IsClosedImmersion (l a).left) ∧
@@ -1043,7 +1043,7 @@ private lemma exists_smooth_closedFiltration_overDiagram
     (isLimitOfPreserves _ hc) (isLimitOfPreserves _ hc)
     (pullbackDiagramToBase F f) (pullback.fst c.pt.hom f)
     (fun i => by
-      change FinitePresentation (pullback.fst (F.obj i).hom f)
+      change AlgebraicGeometry.FinitePresentation (pullback.fst (F.obj i).hom f)
       exact ⟨inferInstance, inferInstance, inferInstance⟩)
     (fun i => isPullback_pullbackMap_fst f (c.π.app i))
     (fun h => isPullback_pullbackMap_fst f (F.map h)) t Z hZ k hthick hsm
@@ -1057,8 +1057,8 @@ private lemma stratumOpen_comp_iso
   rw [Set.range_comp, e.hom.injective.mem_set_image]
 
 private lemma finitePresentation_comp_iso
-    {A B X : Scheme.{u}} (j : X ⟶ A) (hj : FinitePresentation j)
-    (e : A ≅ B) : FinitePresentation (j ≫ e.hom) := by
+    {A B X : Scheme.{u}} (j : X ⟶ A) (hj : AlgebraicGeometry.FinitePresentation j)
+    (e : A ≅ B) : AlgebraicGeometry.FinitePresentation (j ≫ e.hom) := by
   have : LocallyOfFinitePresentation j := hj.1
   have : QuasiCompact j := hj.2.1
   have : QuasiSeparated j := hj.2.2
@@ -1068,7 +1068,7 @@ private lemma finitePresentation_comp_iso
 private lemma exists_pullbackTowerIso
     {X S K K₀ P V : Scheme.{u}} (f : X ⟶ S) (ξ : K₀ ⟶ S) (g : K ⟶ K₀)
     (p : P ⟶ V) (v : V ⟶ S) (e : K ≅ P) (he : e.hom ≫ p ≫ v = g ≫ ξ) :
-    ∃ a : pullback (pullback.snd f ξ) g ≅ pullback p (pullback.snd f v),
+    ∃ a : Limits.pullback (pullback.snd f ξ) g ≅ Limits.pullback p (pullback.snd f v),
       a.hom ≫ pullback.fst p (pullback.snd f v) = pullback.snd (pullback.snd f ξ) g ≫ e.hom := by
   let e₀ : Over.mk (g ≫ ξ) ≅ Over.mk (p ≫ v) := Over.isoMk e he
   let e₁ := (Over.forget X).mapIso ((Over.pullback f).mapIso e₀)
@@ -1088,7 +1088,7 @@ private theorem closedImmersion_idealSheaf_finiteType
     {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     [IsLocallyNoetherian X] :
     (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsFiniteType :=
-  (finitePresentation_iff_isFiniteType_idealSheaf i).mp
+  (AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf i).mp
     (AlgebraicGeometry.finitePresentation_of_finiteType i)
 
 -- Converting the finite filtration to scheme arrows expands substantial subscheme data.
@@ -1100,7 +1100,7 @@ private theorem field_stratification_as_schemes
       (_ : Module.Finite k k') (_ : IsPurelyInseparable k k'),
       let g : Spec (.of k') ⟶ Spec (.of k) :=
         Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      let Y : Scheme.{u} := pullback f g
+      let Y : Scheme.{u} := Limits.pullback f g
       let p : Y ⟶ Spec (.of k') := pullback.snd f g
       ∃ (t : ℕ) (Z : Fin (t + 1) → Scheme.{u})
           (j : (i : Fin (t + 1)) → Z i ⟶ Y)
@@ -1123,7 +1123,7 @@ private theorem field_stratification_as_schemes
   let : IsPurelyInseparable k k' := hPure
   let g : Spec (.of k') ⟶ Spec (.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k k'))
-  let Y : Scheme.{u} := pullback f g
+  let Y : Scheme.{u} := Limits.pullback f g
   let p : Y ⟶ Spec (.of k') := pullback.snd f g
   obtain ⟨t, J, hzero, htop, hmono, hopen⟩ := h
   let Z : Fin (t + 1) → Scheme.{u} := fun i => (J i).subscheme
@@ -1176,7 +1176,7 @@ private theorem pureInseparable_field_specMap_good
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     [Module.Finite k K] [IsPurelyInseparable k K] :
     Function.Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
-      UniversallyInjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
+      AlgebraicGeometry.UniversallyInjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
       Stacks.Morphisms.IsFiniteLocallyFree (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
   let g : Spec (.of K) ⟶ Spec (.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k K))
@@ -1211,7 +1211,7 @@ private theorem pureInseparable_field_specMap_good
       ⟨hfin, hflat, hfp⟩
 
 private lemma finiteLocallyFree_finitePresentation {X S : Scheme.{u}} (f : X ⟶ S)
-    [Stacks.Morphisms.IsFiniteLocallyFree f] : FinitePresentation f := by
+    [Stacks.Morphisms.IsFiniteLocallyFree f] : AlgebraicGeometry.FinitePresentation f := by
   obtain ⟨hfinite, hflat, hfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp
       inferInstance
@@ -1229,8 +1229,8 @@ theorem exists_purelyInseparable_cover {R : Type u} [CommRing R] (p : Ideal R) [
     (hpure : letI := hp.toField; IsPurelyInseparable (Localization.AtPrime p) K) :
     let g := Spec.map (CommRingCat.ofHom (algebraMap (Localization.AtPrime p) K))
     ∃ (i : (Index p)ᵒᵖ) (Y : Over ((diagram p).obj i)),
-      FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
-        Surjective Y.hom ∧ UniversallyInjective Y.hom ∧
+      AlgebraicGeometry.FinitePresentation Y.hom ∧ Stacks.Morphisms.IsFiniteLocallyFree Y.hom ∧
+        Surjective Y.hom ∧ AlgebraicGeometry.UniversallyInjective Y.hom ∧
         Nonempty (Over.mk g ≅ (Over.pullback ((cone p).π.app i)).obj Y) := by
   let := hp.toField
   have : IsPurelyInseparable (Localization.AtPrime p) K := hpure
@@ -1238,10 +1238,10 @@ theorem exists_purelyInseparable_cover {R : Type u} [CommRing R] (p : Ideal R) [
   obtain ⟨hsurj, hinj, hfree⟩ := pureInseparable_field_specMap_good (Localization.AtPrime p) K
   have : Stacks.Morphisms.IsFiniteLocallyFree g := hfree
   have : Surjective g := ⟨hsurj⟩
-  have : UniversallyInjective g := hinj
+  have : AlgebraicGeometry.UniversallyInjective g := hinj
   have : Stacks.Morphisms.IsFiniteLocallyFree (Over.mk g).hom := hfree
   have : Surjective (Over.mk g).hom := ⟨hsurj⟩
-  have : UniversallyInjective (Over.mk g).hom := hinj
+  have : AlgebraicGeometry.UniversallyInjective (Over.mk g).hom := hinj
   exact genericLocalization_exists_finiteLocallyFree_cover_model p (Over.mk g)
     (finiteLocallyFree_finitePresentation g)
 
@@ -1250,7 +1250,7 @@ end PrincipalLocalization
 /-- A generic point of an irreducible component of a reduced scheme has an affine open
 neighbourhood `Spec R` in which it is a prime `𝔭` with `R_𝔭` a field. -/
 theorem exists_affine_genericPoint_isField
-    {S : Scheme.{u}} [IsReduced S] (η : S)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsReduced S] (η : S)
     (hη : ∃ C ∈ irreducibleComponents S, IsGenericPoint η C) :
     ∃ (R : CommRingCat.{u}) (α : Spec R ⟶ S) (_ : IsOpenImmersion α)
       (p : PrimeSpectrum R), α p = η ∧ IsField (Localization.AtPrime p.asIdeal) := by
@@ -1276,8 +1276,8 @@ open Stacks.SmoothStrata
 /-- **Stacks Project, Tag 0H43.** Smooth stratification near the generic
 point of an irreducible component of a reduced base. -/
 @[stacks 0H43]
-theorem exists_smooth_stratification_at_generic_point
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
+theorem _root_.Stacks.AlgebraicGeometry.exists_smooth_stratification_at_generic_point
+    {X S : Scheme.{u}} (f : X ⟶ S) (hf : Stacks.AlgebraicGeometry.FinitePresentation f)
     [IsReduced S] (η : S)
     (hη : ∃ C ∈ irreducibleComponents S, IsGenericPoint η C) :
     ∃ (U : S.Opens) (_ : η ∈ U) (V : Scheme.{u}) (g : V ⟶ U.toScheme),
@@ -1328,7 +1328,7 @@ theorem exists_smooth_stratification_at_generic_point
     (Functor.Initial.isLimitWhiskerEquiv F₀ (PrincipalLocalization.cone p.asIdeal)).symm
       (PrincipalLocalization.cone_isLimit p.asIdeal)
   let i₀ : I := i
-  have : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   have : ∀ {i j : I} (h : i ⟶ j), IsAffineHom (D₀.map h) :=
     fun h => PrincipalLocalization.diagram_map_isAffine p.asIdeal (F₀.map h)
   have : ∀ i : I, CompactSpace (D₀.obj i) :=
@@ -1371,9 +1371,9 @@ theorem exists_smooth_stratification_at_generic_point
   have : ∀ a, IsClosedImmersion (jZ a) := hclZ
   let Z' (a : Fin (t + 1)) : Over ((Over.pullback fV).obj cF.pt).left :=
     Over.mk (jZ a ≫ eX.hom)
-  have hfpZ (a : Fin (t + 1)) : FinitePresentation (jZ a) :=
-    (finitePresentation_iff_isFiniteType_idealSheaf (jZ a)).mpr (hftZ a)
-  have hfpZ' (a : Fin (t + 1)) : FinitePresentation (Z' a).hom :=
+  have hfpZ (a : Fin (t + 1)) : Stacks.AlgebraicGeometry.FinitePresentation (jZ a) :=
+    (Stacks.AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf (jZ a)).mpr (hftZ a)
+  have hfpZ' (a : Fin (t + 1)) : Stacks.AlgebraicGeometry.FinitePresentation (Z' a).hom :=
     finitePresentation_comp_iso _ (hfpZ a) eX
   have : ∀ a, IsClosedImmersion (Z' a).hom := fun a => by
     change IsClosedImmersion (jZ a ≫ eX.hom)
@@ -1443,7 +1443,7 @@ theorem exists_smooth_stratification_at_generic_point
     (fun b => (l b).left), (fun b => stratumOpen (Y b.castSucc).hom (Y b.succ).hom),
     ?_, ?_, ?_, hYempty, hl, ?_, ?_, ?_⟩
   · exact fun _ => inferInstance
-  · exact fun b => (finitePresentation_iff_isFiniteType_idealSheaf _).mp
+  · exact fun b => (Stacks.AlgebraicGeometry.finitePresentation_iff_isFiniteType_idealSheaf _).mp
       (finitePresentation_comp_iso _ (hYfp b) eA)
   · exact ⟨inferInstance, eA.hom.surjective.comp hYth.2⟩
   · intro b

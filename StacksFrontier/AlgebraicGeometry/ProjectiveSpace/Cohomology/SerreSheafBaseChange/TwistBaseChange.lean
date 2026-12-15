@@ -40,9 +40,9 @@ abbrev projModelRingedHom :
 pullback--pushforward adjunction followed by the direct image of the identification
 `(ℙⁿ_S ⟶ ℙⁿ_R)^* 𝒪(d) ≅ 𝒪(d)`. -/
 def twistBaseChangeAdjoint (d : ℤ) :
-    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d ⟶
       (Scheme.Modules.pushforward (projModelMap n φ)).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d) :=
   (Scheme.Modules.pullbackPushforwardAdjunction (projModelMap n φ)).unit.app _ ≫
     (Scheme.Modules.pushforward (projModelMap n φ)).map (projModelTwistTransport n φ d).hom
 
@@ -50,8 +50,8 @@ def twistBaseChangeAdjoint (d : ℤ) :
 functoriality of derived global sections of [Stacks, Tag 01F9] takes. -/
 def twistBaseChangeFMap (d : ℤ) :
     (RingedSpaceModuleAdjunction.modulePullback (projModelRingedHom φ n)).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) ⟶
-      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) ⟶
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d :=
   (RingedSpaceModuleAdjunction.homEquiv (projModelRingedHom φ n) _ _).symm
     (twistBaseChangeAdjoint φ n d)
 
@@ -62,8 +62,8 @@ of the pullback of `𝒪(d)` with `𝒪(d)`, read on the cohomology groups as ri
 global sections. -/
 abbrev twistBaseChangeCohomology (d : ℤ) (q : ℕ) :=
   Stacks.Cohomology.CechIso.fMapCohomology (projModelMap n φ)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d) q
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d) q
 
 /-- The standard chart `D₊(Tᵢ)` of `ℙⁿ_S` is the inverse image of the standard chart `D₊(Tᵢ)` of
 `ℙⁿ_R`. -/
@@ -81,8 +81,8 @@ theorem basicOpenXAtUniverse_le_preimage (i : ULift.{u} (Fin (n + 1))) :
 standard covers. -/
 abbrev twistRefinementMap (d : ℤ) :=
   Stacks.Cohomology.CechRefinement.cechComplexRefinementMap (projModelRingedHom φ n)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
     (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n)
     (iSup_basicOpenXAtUniverse_eq_top S n).symm (iSup_basicOpenXAtUniverse_eq_top R n).symm id
     (basicOpenXAtUniverse_le_preimage φ n)
@@ -100,14 +100,14 @@ theorem twistBaseChangeCohomology_comp_cechHomologyIso (d : ℤ) (q : ℕ) :
           (Stacks.Cohomology.globalSectionsRingHom (projModelRingedHom φ n)).hom
           (cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading S n)).Opens)
             (basicOpenXAtUniverse S n) (iSup_basicOpenXAtUniverse_eq_top S n).symm
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) q).hom :=
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)) q).hom :=
   @Stacks.Cohomology.CechIso.fMapCohomology_comp_cechHomologyIsoRightDerived _ _
     (projModelMap n φ) _ _ (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n)
     (iSup_basicOpenXAtUniverse_eq_top S n).symm (iSup_basicOpenXAtUniverse_eq_top R n).symm
     (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse S n r s)
     (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse R n r s)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
     (isQuasicoherent_twistingSheaf S n d) (isQuasicoherent_twistingSheaf R n d)
     (twistBaseChangeFMap φ n d) id (basicOpenXAtUniverse_le_preimage φ n) q
 
@@ -116,7 +116,7 @@ open Stacks.Homology.HomologyRep in
 identification of [Stacks, Equation 01XU] to the element whose diagonal cochain it is. -/
 theorem rep_homologyZeroIso (R : Type u) [CommRing R] {N : ℕ} {d : ℤ}
     {h : (laurentCechComplex R (N + 1) d).homology 0} {v : (laurentCechComplex R (N + 1) d).X 0}
-    (H : Rep (laurentCechComplex R (N + 1) d) 0 h v) :
+    (H : Homology.HomologyRep.Rep (laurentCechComplex R (N + 1) d) 0 h v) :
     ((laurentCechCohomologyZeroEquiv (R := R) (n := N + 1) (d := d) N.succ_pos
         (ConcreteCategory.hom (homologyZeroIso R N d).hom h) :
           LinearMap.ker (laurentCechDiffRestrict R (N + 1) d 0)) :
@@ -141,7 +141,7 @@ identification of [Stacks, Equation 01XU] to the functional of that cochain. -/
 theorem rep_homologyTopIso (R : Type u) [CommRing R] {N : ℕ} {d : ℤ}
     {h : (laurentCechComplex R (N + 1) d).homology (N + 1)}
     {v : (laurentCechComplex R (N + 1) d).X (N + 1)}
-    (H : Rep (laurentCechComplex R (N + 1) d) (N + 1) h v) :
+    (H : Homology.HomologyRep.Rep (laurentCechComplex R (N + 1) d) (N + 1) h v) :
     ConcreteCategory.hom (homologyTopIso R N d).hom h =
       laurentCechCohomologyTopEquiv R N d (Submodule.Quotient.mk v) := by
   have hπ : ConcreteCategory.hom (homologyTopπ R N d) v = h := by
@@ -297,11 +297,11 @@ map of localizations. -/
 theorem standardOpenEquiv_map_eq {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜] (t : ℤ) {k : ℕ} (hk : 0 < k)
     {f₁ f₂ : A} (h₁ : f₁ ∈ 𝒜 k) (h₂ : f₂ ∈ 𝒜 k) (e : f₁ = f₂)
-    (z : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.obj
+    (z : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.obj
       (op (ProjectiveSpectrum.basicOpen 𝒜 f₁))) :
     ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) h₂ hk
-        (ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map
+        (ConcreteCategory.hom ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map
           (homOfLE (le_of_eq (congrArg (ProjectiveSpectrum.basicOpen 𝒜) e.symm))).op) z)) :
         LocalizedModule.Away f₂ A) =
       LocalizedModule.liftOfLE _ _ (le_of_eq (congrArg Submonoid.powers e))
@@ -311,9 +311,9 @@ theorem standardOpenEquiv_map_eq {A : Type u} {σ : Type u} [CommRing A] [SetLik
   subst e
   have hid : (homOfLE (le_of_eq (congrArg (ProjectiveSpectrum.basicOpen 𝒜) (rfl : f₁ = f₁)))).op =
       𝟙 (op (ProjectiveSpectrum.basicOpen 𝒜 f₁)) := rfl
-  have hz : ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map
+  have hz : ConcreteCategory.hom ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map
       (homOfLE (le_of_eq (congrArg (ProjectiveSpectrum.basicOpen 𝒜) (rfl : f₁ = f₁)))).op) z = z :=
-    (ConcreteCategory.congr_hom ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map_id
+    (ConcreteCategory.congr_hom ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t).val.map_id
       (op (ProjectiveSpectrum.basicOpen 𝒜 f₁))) z).trans (ConcreteCategory.id_apply z)
   refine (congrArg (fun w =>
     ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜
@@ -339,7 +339,7 @@ the monomial coordinates.** -/
 theorem chartSectionsAddEquivTwistChart_pushforwardTwistMap (d : ℤ) (T : Finset (Fin (n + 1)))
     (hT : T.Nonempty) (x : chartSheafSections R n d T) :
     chartSectionsAddEquivTwistChart S n d T hT
-        (ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).val.map
+        (ConcreteCategory.hom ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).val.map
           (homOfLE (basicOpen_chartDenom_le_map φ n T)).op)
           (ConcreteCategory.hom ((Stacks.ProjTwistComparison.pushforwardTwistMap
             (polyGradedMap (Fin (n + 1)) φ) (irrelevant_le_map_polyGradedMap (Fin (n + 1)) φ)
@@ -364,7 +364,7 @@ theorem chartSectionsAddEquivTwistChart_pushforwardTwistMap (d : ℤ) (T : Finse
   have h3 := chartAwayTransport_twistChartEquivTwistSections φ n d T
     (chartSectionsAddEquivTwistChart R n d T hT x)
   have key : chartSectionsAddEquiv S n d T hT
-      (ConcreteCategory.hom ((ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).val.map
+      (ConcreteCategory.hom ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d).val.map
           (homOfLE (basicOpen_chartDenom_le_map φ n T)).op)
           (ConcreteCategory.hom ((Stacks.ProjTwistComparison.pushforwardTwistMap
             (polyGradedMap (Fin (n + 1)) φ) (irrelevant_le_map_polyGradedMap (Fin (n + 1)) φ)
@@ -387,7 +387,7 @@ theorem coe_ordInterChartAddEquiv_pushforwardTwistMap (d : ℤ) (p : ℕ)
     (k : CechCochains.OrdIndex (I := ULift.{u} (Fin (n + 1))) p)
     (u : twistInterSections R n d k.val) :
     ((ordInterChartAddEquiv S n d p k
-        (res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
+        (res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
           (Stacks.Cohomology.CechRefinement.cechInter_le_map_cechInter (projModelRingedHom φ n)
             (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n) id
             (basicOpenXAtUniverse_le_preimage φ n) k.val)
@@ -401,7 +401,7 @@ theorem coe_ordInterChartAddEquiv_pushforwardTwistMap (d : ℤ) (p : ℕ)
         twistChart R n d (Set.range (chartIndices k.val))) : (Fin (n + 1) → ℤ) →₀ R) := by
   have inj := (strictMono_chartIndices k.property).injective
   have aR := (inter_eq_basicOpen_chartDenom R n p k.val inj).ge
-  have hnat := res_app (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+  have hnat := res_app (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
     ((PresheafOfModules.toPresheaf _).map (Stacks.ProjTwistComparison.pushforwardTwistMap
       (polyGradedMap (Fin (n + 1)) φ) (irrelevant_le_map_polyGradedMap (Fin (n + 1)) φ) d).val)
     aR u
@@ -412,7 +412,7 @@ theorem coe_ordInterChartAddEquiv_pushforwardTwistMap (d : ℤ) (p : ℕ)
           (CechCochains.inter (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
             (basicOpenXAtUniverse R n) k.val) :=
     (Opens.map (projModelRingedHom φ n).hom.base).monotone aR
-  have eq1 := (res_res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
+  have eq1 := (res_res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
       aS (Stacks.Cohomology.CechRefinement.cechInter_le_map_cechInter (projModelRingedHom φ n)
         (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n) id
         (basicOpenXAtUniverse_le_preimage φ n) k.val)
@@ -421,14 +421,14 @@ theorem coe_ordInterChartAddEquiv_pushforwardTwistMap (d : ℤ) (p : ℕ)
           d).val.app (op (CechCochains.inter
             (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
             (basicOpenXAtUniverse R n) k.val))) u)).trans
-    ((res_res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
+    ((res_res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
       (basicOpen_chartDenom_le_map φ n (Finset.image (chartIndices k.val) Finset.univ)) maR
       (ConcreteCategory.hom ((Stacks.ProjTwistComparison.pushforwardTwistMap
         (polyGradedMap (Fin (n + 1)) φ) (irrelevant_le_map_polyGradedMap (Fin (n + 1)) φ)
           d).val.app (op (CechCochains.inter
             (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
             (basicOpenXAtUniverse R n) k.val))) u)).symm.trans
-      (congrArg (res (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
+      (congrArg (res (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d))
         (basicOpen_chartDenom_le_map φ n (Finset.image (chartIndices k.val) Finset.univ))) hnat))
   have e1 := congrArg (fun z => ((chartSectionsAddEquivTwistChart S n d
       (Finset.image (chartIndices k.val) Finset.univ) (image_univ_nonempty (chartIndices k.val)) z :
@@ -444,10 +444,10 @@ theorem coe_ordInterChartAddEquiv_pushforwardTwistMap (d : ℤ) (p : ℕ)
 abbrev twistRefineOrd (d : ℤ) {p : ℕ}
     (v : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :=
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :=
   Stacks.Cohomology.CechRefinement.refineOrd (projModelRingedHom φ n)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
     (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n) (basicOpenXAtUniverse_le_preimage φ n) v
 
 /-- **In the monomial model, the ordered Čech cochain map of the base change of `𝒪(d)` is the
@@ -455,7 +455,7 @@ coefficientwise base change of the monomial Čech cochains.** -/
 theorem twistOrdCochainEquiv_twistRefineOrd (d : ℤ) (p : ℕ)
     (v : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
     twistOrdCochainEquiv S n d p (twistRefineOrd φ n d v) =
       baseChangeCechCochain φ n d p (twistOrdCochainEquiv R n d p v) := by
   refine (ordChartEquiv S n d p).injective (funext fun t => Subtype.ext ?_)
@@ -464,8 +464,8 @@ theorem twistOrdCochainEquiv_twistRefineOrd (d : ℤ) (p : ℕ)
   have h₂ := congrArg (fun z : twistChart R n d (Set.range t.val) => (z : (Fin (n + 1) → ℤ) →₀ R))
     (congrFun (ordChartEquiv_twistOrdCochainEquiv R n d p v) t)
   have h₃ := Stacks.Cohomology.CechRefinement.refineOrd_apply (projModelRingedHom φ n)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (twistBaseChangeFMap φ n d)
     (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n) (basicOpenXAtUniverse_le_preimage φ n)
     v (ordIndexUp n p t)
   rw [homEquiv_twistBaseChangeFMap] at h₃
@@ -479,7 +479,7 @@ theorem twistOrdCochainEquiv_twistRefineOrd (d : ℤ) (p : ℕ)
 elements. -/
 theorem twistCohomologyIsoLaurentHomology_hom_apply {T : Type u} [CommRing T] (m : ℕ) (d : ℤ)
     (q : ℕ) (x : ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading T m))
-      ⊤).rightDerived q).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) :
+      ⊤).rightDerived q).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) :
     ConcreteCategory.hom (twistCohomologyIsoLaurentHomology T m d q).hom x =
       ConcreteCategory.hom (HomologicalComplex.homologyMap
         (twistOrderedComplexIsoLaurent T m d).hom q)
@@ -497,7 +497,7 @@ theorem sheafCohomologyIsoOrderedHomology_eq {T : Type u} [CommRing T] (m : ℕ)
         (AlgebraicGeometry.Proj (polyGrading T m)) ⊤ (basicOpenXAtUniverse T m)
         (iSup_basicOpenXAtUniverse_eq_top T m).symm
         (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse T m r s)
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)
         (hF := isQuasicoherent_twistingSheaf T m d) q :=
   rfl
 
@@ -507,28 +507,28 @@ by the identification with the monomial Čech homology to the class of the monom
 `v`. -/
 theorem rep_twistCohomologyIsoLaurentHomology {T : Type u} [CommRing T] (m : ℕ) (d : ℤ) (q : ℕ)
     (x : ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading T m))
-      ⊤).rightDerived q).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d))
+      ⊤).rightDerived q).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d))
     (v : (twistOrderedComplex T m d).X q)
-    (H : Rep (orderedModuleComplex (R := (AlgebraicGeometry.Proj (polyGrading T m)).ringCatSheaf)
+    (H : Homology.HomologyRep.Rep (orderedModuleComplex (R := (AlgebraicGeometry.Proj (polyGrading T m)).ringCatSheaf)
         (⊤ : (AlgebraicGeometry.Proj (polyGrading T m)).Opens) (basicOpenXAtUniverse T m)
         (iSup_basicOpenXAtUniverse_eq_top T m).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) q
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) q
       (ConcreteCategory.hom (Stacks.Cohomology.CechIso.orderedCechHomologyIsoRightDerived
         (AlgebraicGeometry.Proj (polyGrading T m)) ⊤ (basicOpenXAtUniverse T m)
         (iSup_basicOpenXAtUniverse_eq_top T m).symm
         (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse T m r s)
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)
         (hF := isQuasicoherent_twistingSheaf T m d) q).hom x) v) :
-    Rep (laurentCechComplex T m d) q
+    Homology.HomologyRep.Rep (laurentCechComplex T m d) q
       (ConcreteCategory.hom (twistCohomologyIsoLaurentHomology T m d q).hom x)
       (twistOrdCochainEquiv T m d q v) :=
-  have H' : Rep (twistOrderedComplex T m d) q
+  have H' : Homology.HomologyRep.Rep (twistOrderedComplex T m d) q
       (ConcreteCategory.hom (sheafCohomologyIsoOrderedHomology T m d q).hom x) v :=
     (congrArg (fun e : ((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading T m)) ⊤).rightDerived q).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d) ≅
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d) ≅
             (twistOrderedComplex T m d).homology q =>
-        Rep (twistOrderedComplex T m d) q (ConcreteCategory.hom e.hom x) v)
+        Homology.HomologyRep.Rep (twistOrderedComplex T m d) q (ConcreteCategory.hom e.hom x) v)
       (sheafCohomologyIsoOrderedHomology_eq m d q)).mpr H
   (twistCohomologyIsoLaurentHomology_hom_apply m d q x).symm ▸
     rep_map (twistOrderedComplexIsoLaurent T m d).hom
@@ -537,12 +537,12 @@ theorem rep_twistCohomologyIsoLaurentHomology {T : Type u} [CommRing T] (m : ℕ
 /-- The identification of the cohomology of `𝒪(d)` with the ordered Čech homology, on elements. -/
 theorem sheafCohomologyIsoOrderedHomology_hom_apply {T : Type u} [CommRing T] (m : ℕ) (d : ℤ)
     (q : ℕ) (x : ((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading T m))
-      ⊤).rightDerived q).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) :
+      ⊤).rightDerived q).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d)) :
     ConcreteCategory.hom (sheafCohomologyIsoOrderedHomology T m d q).hom x =
       ConcreteCategory.hom (orderedCechHomologyModuleIso
         (⊤ : (AlgebraicGeometry.Proj (polyGrading T m)).Opens) (basicOpenXAtUniverse T m)
         (iSup_basicOpenXAtUniverse_eq_top T m).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d) q).inv
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading T m) d) q).inv
         (ConcreteCategory.hom (cechHomologyIsoRightDerivedTwistingSheaf T m d q).hom x) :=
   rfl
 
@@ -553,13 +553,13 @@ and its base change over `S` are sent by the identifications with the monomial �
 to classes represented by a monomial cochain and by its coefficientwise base change. -/
 theorem exists_rep_twistBaseChangeCohomology (d : ℤ) (q : ℕ) (x : twistCohomology R n d q) :
     ∃ c : laurentCechCochains R n d q,
-      Rep (laurentCechComplex R n d) q
+      Homology.HomologyRep.Rep (laurentCechComplex R n d) q
         (ConcreteCategory.hom (twistCohomologyIsoLaurentHomology R n d q).hom x) c ∧
-      Rep (laurentCechComplex S n d) q
+      Homology.HomologyRep.Rep (laurentCechComplex S n d) q
         (ConcreteCategory.hom (twistCohomologyIsoLaurentHomology S n d q).hom
           (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap n φ)
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
             (twistBaseChangeFMap φ n d) q) x))
         (baseChangeCechCochain φ n d q c) := by
   obtain ⟨v, H⟩ := exists_rep (ConcreteCategory.hom
@@ -567,12 +567,12 @@ theorem exists_rep_twistBaseChangeCohomology (d : ℤ) (q : ℕ) (x : twistCohom
       (AlgebraicGeometry.Proj (polyGrading R n)) ⊤ (basicOpenXAtUniverse R n)
       (iSup_basicOpenXAtUniverse_eq_top R n).symm
       (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse R n r s)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
       (hF := isQuasicoherent_twistingSheaf R n d) q).hom x)
   have HS :=
     @Stacks.Cohomology.CechIso.rep_fMapCohomology _ _ (projModelMap n φ)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
       (isQuasicoherent_twistingSheaf S n d) (isQuasicoherent_twistingSheaf R n d)
       (twistBaseChangeFMap φ n d) _ _ (basicOpenXAtUniverse S n) (basicOpenXAtUniverse R n)
       (iSup_basicOpenXAtUniverse_eq_top S n).symm (iSup_basicOpenXAtUniverse_eq_top R n).symm
@@ -580,12 +580,12 @@ theorem exists_rep_twistBaseChangeCohomology (d : ℤ) (q : ℕ) (x : twistCohom
       (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse R n r s)
       (basicOpenXAtUniverse_le_preimage φ n) q x v H
   refine ⟨twistOrdCochainEquiv R n d q v, rep_twistCohomologyIsoLaurentHomology n d q x v H,
-    (congrArg (Rep (laurentCechComplex S n d) q _)
+    (congrArg (Homology.HomologyRep.Rep (laurentCechComplex S n d) q _)
       (twistOrdCochainEquiv_twistRefineOrd φ n d q v)).mp ?_⟩
   exact rep_twistCohomologyIsoLaurentHomology (T := S) n d q
     (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap n φ)
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
-            (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S n) d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
             (twistBaseChangeFMap φ n d) q) x) (twistRefineOrd φ n d v) HS
 
 /-- **[Stacks, Tag 01XV], base change on `H⁰`.** For a ring map `φ : R → S`, the base-change map
@@ -599,8 +599,8 @@ theorem serreTwistCohomology_degreeZero_baseChange (N : ℕ) (d : ℤ)
     (x : twistCohomology R (N + 1) d 0) :
     ConcreteCategory.hom (serreTwistCohomology S N d).degreeZero.hom
         (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap (N + 1) φ)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S (N + 1)) d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R (N + 1)) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S (N + 1)) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R (N + 1)) d)
           (twistBaseChangeFMap φ (N + 1) d) 0) x) =
       baseChangeChart φ (N + 1) d ∅
         (ConcreteCategory.hom (serreTwistCohomology R N d).degreeZero.hom x) := by
@@ -630,8 +630,8 @@ theorem serreTwistCohomology_degreeTop_baseChange (N : ℕ) (d : ℤ)
     (h : twistChart R (N + 1) (-d - (((N + 1 : ℕ) : ℤ) + 1)) (∅ : Set (Fin (N + 1 + 1)))) :
     ConcreteCategory.hom (serreTwistCohomology S N d).degreeTop.hom
         (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap (N + 1) φ)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S (N + 1)) d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R (N + 1)) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S (N + 1)) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R (N + 1)) d)
           (twistBaseChangeFMap φ (N + 1) d) (N + 1)) x)
         (baseChangeChart φ (N + 1) (-d - (((N + 1 : ℕ) : ℤ) + 1)) ∅ h) =
       φ (ConcreteCategory.hom (serreTwistCohomology R N d).degreeTop.hom x h) := by

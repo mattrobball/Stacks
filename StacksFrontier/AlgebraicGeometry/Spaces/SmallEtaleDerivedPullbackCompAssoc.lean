@@ -35,22 +35,24 @@ images, adjoint to the composition law of derived pullbacks.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pullbackMapHomotopy)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The composition law of pullbacks of modules -/
 
@@ -83,7 +85,7 @@ theorem smallEtaleModulePullbackCompIso_eq_leftAdjointCompIso (f : X ⟶ Y) (g :
         (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS f))
         (RingedToposHom.pullbackAdjPushforwardModules (smallEtaleRingedToposHom B S hS (f ≫ g)))
         (pushforwardModulesCompAt B S hS f g) :=
-  Adjunction.leftAdjointUniq_symm_trans_leftAdjointUniq_ofNatIsoRight _ _ _ _ _ _
+  CategoryTheory.Adjunction.leftAdjointUniq_symm_trans_leftAdjointUniq_ofNatIsoRight _ _ _ _ _ _
 
 /-- **The cocycle identity for the composition law of pullbacks of modules.** -/
 theorem smallEtaleModulePullbackCompIso_assoc (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) :
@@ -244,3 +246,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

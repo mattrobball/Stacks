@@ -30,31 +30,31 @@ independently.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 attribute [local instance] underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_isLeftAdjoint
   underlyingLevelFunctor_preservesKernels underlyingLevelFunctor_full
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -84,11 +84,11 @@ private theorem modelTransition_comp_modelVerschiebung :
 bound: `F₁` is flat over `ℤ/ℓ²`, so a section of `F₁` killed by `ℓ` is locally a multiple of `ℓ`
 and dies in `F₀ = F₁ / ℓ`. -/
 theorem mono_modelVerschiebung (hN : torsionBound G ≤ N) : Mono (modelVerschiebung G N) := by
-  have : Epi (torsionFreeModelπ G N 1) := epi_factorThruImage_comp_inv _ _
-  have : Mono (torsionFreeModelι G N 1) := mono_hom_comp_image_ι _ _
-  have hP : PowExact ℓ (1 + 1)
+  have : Epi (torsionFreeModelπ G N 1) := CategoryTheory.Abelian.epi_factorThruImage_comp_inv _ _
+  have : Mono (torsionFreeModelι G N 1) := CategoryTheory.Abelian.mono_hom_comp_image_ι _ _
+  have hP : CategoryTheory.Abelian.PowExact ℓ (1 + 1)
       ((underlyingLevelFunctor B X ℓ 1).obj (torsionFreeModelLevel G N 1)) :=
-    powExact_of_image (torsionBound_divisible G hN 1) (torsionFreeModelπ G N 1)
+    CategoryTheory.Abelian.powExact_of_image (torsionBound_divisible G hN 1) (torsionFreeModelπ G N 1)
       (torsionFreeModelι G N 1) (torsionFreeModelπ_ι G N 1)
   have hτ : Epi (modelTransition G N) :=
     Cofork.IsColimit.epi (underlyingTransition_isCokernel B X ℓ (torsionFreeModel G N) 0)
@@ -121,8 +121,8 @@ theorem torsionFreeModelπ_transition_verschiebung_ι :
 followed by a monomorphism out of it. -/
 def torsionFreeModelLevelZeroSuccIso (hN : torsionBound G ≤ N) :
     (torsionFreeModel G (N + 1)).level 0 ≅ (torsionFreeModel G N).level 0 :=
-  haveI : Epi (torsionFreeModelπ G N 1) := epi_factorThruImage_comp_inv _ _
-  haveI : Mono (torsionFreeModelι G N 1) := mono_hom_comp_image_ι _ _
+  haveI : Epi (torsionFreeModelπ G N 1) := CategoryTheory.Abelian.epi_factorThruImage_comp_inv _ _
+  haveI : Mono (torsionFreeModelι G N 1) := CategoryTheory.Abelian.mono_hom_comp_image_ι _ _
   haveI : Epi (modelTransition G N) :=
     Cofork.IsColimit.epi (underlyingTransition_isCokernel B X ℓ (torsionFreeModel G N) 0)
   haveI := mono_modelVerschiebung G hN

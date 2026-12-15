@@ -42,20 +42,20 @@ complex `S` of `𝒪_X`-modules exact at its middle term. -/
 public theorem surjective_stalkHom_of_forall_modStalk_eq_zero {S : ShortComplex X.Modules}
     (hS : S.Exact) {x : X} (h3 : ∀ a : modStalk S.X₃ x, a = 0) :
     Function.Surjective (stalkHom S.f x) := by
-  have hSx := (_root_.AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
+  have hSx := (AlgebraicGeometry.SheafOfModules.exact_iff_stalkShortComplex_exact
     (structureSheaf X.sheaf) S).mp hS x
-  have hz : Limits.IsZero ((_root_.AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor
+  have hz : Limits.IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor
       (structureSheaf X.sheaf) x).obj S.X₃) :=
     AddCommGrpCat.isZero_iff_subsingleton.mpr ⟨fun a b => (h3 a).trans (h3 b).symm⟩
-  have hg : (_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  have hg : (AlgebraicGeometry.SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).g = 0 := hz.eq_of_tgt _ _
-  have hepi : Epi (_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+  have hepi : Epi (AlgebraicGeometry.SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).f :=
-    ((_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+    ((AlgebraicGeometry.SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).exact_iff_epi hg).1 hSx
   intro n
   obtain ⟨m, hm⟩ := (AddCommGrpCat.epi_iff_surjective
-    (_root_.AlgebraicGeometry.SheafOfModules.stalkShortComplex
+    (AlgebraicGeometry.SheafOfModules.stalkShortComplex
       (structureSheaf X.sheaf) S x).f).1 hepi n
   exact ⟨m, (stalkFunctor_map_apply S.f x m).symm.trans hm⟩
 

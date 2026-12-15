@@ -37,20 +37,22 @@ quasi-affine, with `Y` quasi-compact and quasi-separated, factors as a closed im
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
 
 /-- A sheaf of modules of finite presentation on a site is quasi-coherent. -/
 @[ega "0 5.2.5" "more general"]
 theorem IsFinitePresentationOnSite.isQuasicoherentOnSite {M : SheafOfModules R}
-    (h : M.IsFinitePresentationOnSite) : M.IsQuasicoherentOnSite where
+    (h : (IsFinitePresentationOnSite M)) : (IsQuasicoherentOnSite M) where
   locally_hasGlobalPresentation U := by
     obtain ⟨I, V, f, hcov, hp⟩ := h.locally_hasFiniteGlobalPresentation U
     exact ⟨I, V, f, hcov, fun i => (hp i).hasGlobalPresentation⟩
@@ -58,15 +60,16 @@ theorem IsFinitePresentationOnSite.isQuasicoherentOnSite {M : SheafOfModules R}
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of modules from a quasi-coherent module of finite presentation into an algebra
 sheaf extends to a morphism out of a quasi-coherent algebra of finite presentation reaching the
 same sections**: the symmetric algebra, with the ungraded lift of the morphism. -/
 theorem exists_symmetricAlgebra_algebraHom_of_hom_underlyingModule (W : AlgebraicSpaces B S hS)
     (A : AlgebraSheaf.{u, u} B S hS W.obj W.property)
-    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) (p : G ⟶ AlgebraSheaf.underlyingModule A)
     (U : SmallEtale B S hS W.obj) (s : Set (A.right.obj.obj (op U)))
     (hs : s ⊆ Set.range (p.val.app (op U))) :
@@ -82,13 +85,13 @@ theorem exists_symmetricAlgebra_algebraHom_of_hom_underlyingModule (W : Algebrai
 /-- **Finitely many sections of a quasi-coherent module over an affine étale chart of a
 quasi-compact quasi-separated algebraic space lie in a quasi-coherent submodule of finite
 type.** -/
-theorem exists_isFiniteTypeOnSite_submodule_of_finset (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFiniteTypeOnSite_submodule_of_finset (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U))
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (s : Finset (F.val.obj (op U))) :
     ∃ N : F.Submodule, SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules ∧
-      N.toSheafOfModules.IsQuasicoherentOnSite ∧ ∀ σ ∈ s, σ ∈ N.obj (op U) := by
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules) ∧ ∀ σ ∈ s, σ ∈ N.obj (op U) := by
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property F hF
   obtain ⟨D, hD⟩ := (chartExtensionProperty_id (hX := X.property) hZ hqc hqs
       hcart).exists_forall_mem
@@ -101,10 +104,10 @@ theorem exists_isFiniteTypeOnSite_submodule_of_finset (hZ : B.Contains (⊤_ Sch
 quasi-coherent module onto the (quasi-coherent) submodule. -/
 theorem subset_range_comp_ι_of_epi {X : AlgebraicSpaces B S hS}
     {F : Modules.{u, u} B S hS X.obj X.property} (N : F.Submodule)
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite) {G : Modules.{u, u} B S hS X.obj X.property}
-    (hG : G.IsQuasicoherentOnSite) (π : G ⟶ N.toSheafOfModules) (hπ : Epi π)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules)) {G : Modules.{u, u} B S hS X.obj X.property}
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (π : G ⟶ N.toSheafOfModules) (hπ : Epi π)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (s : Set (F.val.obj (op U))) (hs : ∀ σ ∈ s, σ ∈ N.obj (op U)) :
     s ⊆ Set.range ((π ≫ N.ι).val.app (op U)) := by
   intro σ hσ
@@ -130,24 +133,24 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom_of_qcq
   let Xs : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let g : Xs ⟶ Ys := ObjectProperty.homMk (P := IsAlgebraicSpace B S hS) (X := Xs) (Y := Ys) f
   have hfpre : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f :=
     ((isQuasiAffineHom_tfae_of_isAlgebraicSpace hX hY f).out 2 1).mp hfqa
   have hfqc : IsQuasiCompact B S hS f :=
     isQuasiCompact_of_presheaf_quasiCompact B S hS
       (MorphismProperty.relative_monotone (MorphismProperty.monotone_inverseImage _
-        (fun X' Y' k (hk : @_root_.AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
-          have := hk; exact (inferInstance : QuasiCompact k))) _ hfpre)
+        (fun X' Y' k (hk : @AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
+          have := hk; exact (inferInstance : AlgebraicGeometry.QuasiCompact k))) _ hfpre)
   have hfqs : IsQuasiSeparated B S hS f :=
     (isQuasiSeparated_iff_presheaf B S hS f hX hY hfpre.rep).2
       (MorphismProperty.relative_monotone (MorphismProperty.monotone_inverseImage _
-        (fun X' Y' k (hk : @_root_.AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
-          have := hk; exact (inferInstance : QuasiSeparated k))) _ hfpre)
+        (fun X' Y' k (hk : @AlgebraicGeometry.IsQuasiAffineHom X' Y' k) => by
+          have := hk; exact (inferInstance : AlgebraicGeometry.QuasiSeparated k))) _ hfpre)
   obtain ⟨U, hU, s, hs⟩ := exists_finset_forall_algebraHom_exists_isClosedImmersion B S hS
     B.contains_terminal g hfqa hft hYqc hYqs
   let F : Modules.{u, u} B S hS Ys.obj Ys.property :=
     AlgebraSheaf.underlyingModule (pushforwardAlgebra B S hS (Over.mk g))
-  have hF : F.IsQuasicoherentOnSite :=
+  have hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
     isQuasicoherent_pushforwardAlgebra_unconditional B S hS (Over.mk g) hfqc hfqs
   let s' : Finset (F.val.obj (op U)) := s
   obtain ⟨N, hNft, hNqc, hsN⟩ := exists_isFiniteTypeOnSite_submodule_of_finset B S hS
@@ -155,7 +158,7 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom_of_qcq
   have := hNft
   obtain ⟨G, hGfp, π, hπ⟩ := exists_epi_of_isFinitePresentationOnSite_of_isFiniteType B S hS
     B.contains_terminal hY hYqc hYqs N.toSheafOfModules hNqc
-  have hGqc : G.IsQuasicoherentOnSite := hGfp.isQuasicoherentOnSite
+  have hGqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := hGfp.isQuasicoherentOnSite
   have hrange : (s' : Set (F.val.obj (op U))) ⊆ Set.range ((π ≫ N.ι).val.app (op U)) :=
     subset_range_comp_ι_of_epi B S hS N hNqc hGqc π hπ U hU (s' : Set _) (fun σ hσ => hsN σ hσ)
   obtain ⟨C, hC, hCfp, φ, hφ⟩ := exists_symmetricAlgebra_algebraHom_of_hom_underlyingModule B S hS
@@ -164,3 +167,4 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom_of_qcq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

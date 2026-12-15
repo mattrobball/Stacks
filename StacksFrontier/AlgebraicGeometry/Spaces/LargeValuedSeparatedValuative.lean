@@ -63,15 +63,17 @@ dominating extension of the square is the one of the hypothesis.
 * [Stacks Project, Tag 0DNJ](https://stacks.math.columbia.edu/tag/0DNJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Two morphisms of site objects over `S` agree as soon as their underlying morphisms of
 schemes do. -/
@@ -92,15 +94,15 @@ ring `R'` dominating `R`, through a homomorphism of fraction fields compatible w
 def ValuativeUniquenessUpToExtension (f : F ⟶ G) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (ring_mem : B.Contains (Spec (.of R))) (field_mem : B.Contains (Spec (.of K)))
-    (base : Spec (.of R) ⟶ S)
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R))) (field_mem : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (a b : uliftYoneda.{w}.obj (siteObject B S hS ring_mem base) ⟶ F),
     a ≫ f = b ≫ f →
     uliftYoneda.map (specSiteObjectMap (algebraMap R K) ring_mem field_mem base) ≫ a =
       uliftYoneda.map (specSiteObjectMap (algebraMap R K) ring_mem field_mem base) ≫ b →
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : ValuationRing R')
       (K' : Type u) (_ : Field K') (_ : Algebra R' K') (_ : IsFractionRing R' K')
-      (ring_mem' : B.Contains (Spec (.of R'))) (_ : B.Contains (Spec (.of K')))
+      (ring_mem' : B.Contains (AlgebraicGeometry.Spec (.of R'))) (_ : B.Contains (AlgebraicGeometry.Spec (.of K')))
       (φ : R →+* R') (ψ : K →+* K'),
       IsLocalHom φ ∧ (algebraMap R' K').comp φ = ψ.comp (algebraMap R K) ∧
         uliftYoneda.map (specSiteObjectMap φ ring_mem ring_mem' base) ≫ a =
@@ -113,7 +115,7 @@ criterion up to an extension of valuation rings, then `yoneda.map snd` satisfies
 part of Stacks 03IX. -/
 theorem valuativeCriterion_existence_of_diagonal_uniqueness (f : F ⟶ G)
     (hval : ValuativeUniquenessUpToExtension.{w} f) {V W : BigFppfOver B S hS}
-    (g : uliftYoneda.{w}.obj V ⟶ pullback f f) (fst : uliftYoneda.{w}.obj W ⟶ F)
+    (g : uliftYoneda.{w}.obj V ⟶ Limits.pullback f f) (fst : uliftYoneda.{w}.obj W ⟶ F)
     (snd : W ⟶ V) (hp : IsPullback fst (uliftYoneda.{w}.map snd) (pullback.diagonal f) g) :
     ValuativeCriterion.Existence (yoneda.map snd) := by
   intro q
@@ -132,7 +134,7 @@ theorem valuativeCriterion_existence_of_diagonal_uniqueness (f : F ⟶ G)
   have hab : a ≫ f = b ≫ f := by
     rw [ha, hb, Category.assoc, Category.assoc, Category.assoc, Category.assoc,
       pullback.condition]
-  have hgen : ∀ (pr : pullback f f ⟶ F), pullback.diagonal f ≫ pr = 𝟙 F →
+  have hgen : ∀ (pr : Limits.pullback f f ⟶ F), pullback.diagonal f ≫ pr = 𝟙 F →
       uliftYoneda.{w}.map fr ≫ uliftYoneda.{w}.map sR ≫ g ≫ pr =
         uliftYoneda.{w}.map gK ≫ fst := by
     intro pr hpr
@@ -145,29 +147,29 @@ theorem valuativeCriterion_existence_of_diagonal_uniqueness (f : F ⟶ G)
   -- The dominating extension.
   set sO := specSiteObjectMap (hS := hS) φ q.ring_mem ring_mem' q.base with hsO
   set fr' := specSiteObjectMap (hS := hS) (algebraMap R' K') ring_mem' field_mem'
-    (Spec.map (CommRingCat.ofHom φ) ≫ q.base) with hfr'
-  have hSpec : Spec.map (CommRingCat.ofHom ψ) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ Spec.map (CommRingCat.ofHom φ) := by
-    rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base) with hfr'
+  have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← CommRingCat.ofHom_comp, hfrac]
   set gO : siteObject B S hS field_mem'
-      (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        (Spec.map (CommRingCat.ofHom φ) ≫ q.base)) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base)) ⟶
       siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom ψ)) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) :=
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) :
       B.obj field_mem' ⟶ B.obj q.field_mem) (by
         ext1
-        change Spec.map (CommRingCat.ofHom ψ) ≫
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) =
-          Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-            (Spec.map (CommRingCat.ofHom φ) ≫ q.base)
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base)
         rw [← Category.assoc, hSpec, Category.assoc]) with hgO
   have hsquare : gO ≫ fr = fr' ≫ sO := siteObject_hom_ext hSpec
   let square : ValuativeSquare (yoneda.map snd) :=
     { R := R', K := K', ring_mem := ring_mem', field_mem := field_mem'
-      base := Spec.map (CommRingCat.ofHom φ) ≫ q.base
+      base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ q.base
       generic := yoneda.map gO ≫ q.generic
       special := yoneda.map sO ≫ q.special
       comm := by
@@ -235,18 +237,18 @@ hence universally closed by Stacks 03KA, and an immersion with closed image is a
 immersion. -/
 theorem isSeparatedULift_of_diagonal_of_valuativeUniqueness (f : F ⟶ G)
     (hΔ : (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{w} (pullback.diagonal f))
     (hval : ValuativeUniquenessUpToExtension.{w} f) :
     IsSeparatedULift.{w} B S hS f := by
   refine ⟨hΔ.1, fun V W g fst snd hp ↦ ?_⟩
   obtain ⟨himm, hqc⟩ := hΔ.2 g fst snd hp
   have himm' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map snd) := himm
-  have hqc' : QuasiCompact ((BigFppfOver.toScheme B S hS).map snd) := hqc
+  have hqc' : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map snd) := hqc
   have hqcY : IsQuasiCompact B S hS (yoneda.map snd) :=
     isQuasiCompact_of_presheaf_quasiCompact B S hS
-      ((presheaf_yoneda_map_iff B S hS (P := @QuasiCompact.{u}) inferInstance snd).mpr hqc')
+      ((presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.QuasiCompact.{u}) inferInstance snd).mpr hqc')
   have hUC : UniversallyClosed B S hS (yoneda.map snd) :=
     universallyClosed_of_isQuasiCompact_of_valuativeCriterion_existence
       (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS V) (yoneda.map snd)
@@ -257,7 +259,7 @@ theorem isSeparatedULift_of_diagonal_of_valuativeUniqueness (f : F ⟶ G)
       (presheaf_universallyClosed_of_universallyClosed B S hS
         (Functor.relativelyRepresentable.map yoneda snd) hUC)
   change AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd)
-  exact IsClosedImmersion.of_isPreimmersion _
+  exact AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _
     ((BigFppfOver.toScheme B S hS).map snd).isClosedMap.isClosed_range
 
 end Diagonal
@@ -265,3 +267,4 @@ end Diagonal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

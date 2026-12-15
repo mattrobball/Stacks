@@ -35,9 +35,10 @@ modules as the kernel of a map between finite products of copies of the target.
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -369,3 +370,4 @@ noncomputable def internalHomSheafOverIso (U : Y.C)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -90,9 +90,10 @@ no generality to derive it: the underlying dimension equality
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.DerivedFibreBetti
@@ -301,3 +302,4 @@ end Semicontinuity
 end AlgebraicGeometry.DerivedFibreBetti
 
 end
+end Stacks

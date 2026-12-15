@@ -168,7 +168,7 @@ variable {C : Type uC} [Category.{vC} C]
 `CategoryTheory.Over.post f : U/u ⥤ X/f u` is fully faithful: a morphism of `X/f u` has a unique
 lift to `U`, by the fill-in property of `p`, and that lift automatically lies over `u`. -/
 private def overPostFullyFaithful (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hf : f ⋙ q = p) (u : U) : (Over.post (X := u) f).FullyFaithful := by
   subst p
   letI : (Over.post (X := u) f).Full := ⟨by
@@ -197,14 +197,14 @@ private def overPostFullyFaithful (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X)
 `CategoryTheory.Over.post f` of an object of the slice `U/u`: lift the structure morphism along
 `p` and compare the two strongly cartesian lifts of it. -/
 private lemma exists_vertical_over_lift (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hf : f ⋙ q = p) (u : U) (a : Over (f.obj u)) :
     ∃ b : Over u, ∃ e : (Over.post f).obj b ≅ a,
       q.IsHomLift (𝟙 (q.obj a.left)) e.hom.left := by
   subst p
   obtain ⟨z, k, hk⟩ := hp.exists_lift (q.map a.hom) u rfl
   have hk' : q.IsHomLift (q.map a.hom) (f.map k) :=
-    Functor.isHomLift_map_of_comp_eq rfl _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl _ _
   have := hq.isStronglyCartesian_homLift (q.map a.hom) (f.map k)
   have := hq.isStronglyCartesian_homLift (q.map a.hom) a.hom
   let e := Functor.IsCartesian.domainUniqueUpToIso q (q.map a.hom) (f.map k) a.hom
@@ -216,7 +216,7 @@ private lemma exists_vertical_over_lift (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X
 up to a vertical `2`-isomorphism: the objectwise lifts of `exists_vertical_over_lift` assemble
 into a functor because `CategoryTheory.Over.post f` is fully faithful. -/
 private lemma exists_slice_lift (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hf : f ⋙ q = p) (u : U) :
     ∃ s : Over (f.obj u) ⥤ U, ∃ e : s ⋙ f ≅ Over.forget (f.obj u),
       ∀ a, q.IsHomLift (𝟙 (q.obj a.left)) (e.hom.app a) := by
@@ -241,11 +241,11 @@ private def sliceCoverProjection (f : U ⥤ X) : SliceCover f ⥤ X :=
 `CategoryTheory.Functor.IsFiberedInGroupoids.comp`, and lifts and fill-ins in a disjoint union
 are computed summandwise. -/
 private lemma sliceCoverProjection_comp_isFiberedInGroupoids (q : X ⥤ C)
-    (hq : q.IsFiberedInGroupoids) (f : U ⥤ X) :
-    (sliceCoverProjection f ⋙ q).IsFiberedInGroupoids := by
-  have hslice : ∀ x : X, (Over.forget x ⋙ q).IsFiberedInGroupoids := fun x =>
-    Functor.IsFiberedInGroupoids.comp (Over.forget x) q
-      (Functor.IsFiberedInGroupoids.over_forget x) hq
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : U ⥤ X) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (sliceCoverProjection f ⋙ q)) := by
+  have hslice : ∀ x : X, (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget x ⋙ q)) := fun x =>
+    CategoryTheory.Functor.IsFiberedInGroupoids.comp (Over.forget x) q
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget x) hq
   constructor
   · rintro V W k ⟨u, a⟩ ha
     obtain ⟨b, l, hl⟩ := (hslice (f.obj u)).exists_lift k a ha
@@ -265,7 +265,7 @@ private lemma sliceCoverProjection_comp_isFiberedInGroupoids (q : X ⥤ C)
 /-- A `1`-morphism `f` of categories fibred in groupoids has a section over its slice cover, up
 to a vertical `2`-isomorphism. -/
 private lemma exists_sliceCover_lift (p : U ⥤ C) (q : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hf : f ⋙ q = p) :
     ∃ s : SliceCover f ⥤ U, ∃ e : s ⋙ f ≅ sliceCoverProjection f,
       ∀ a, q.IsHomLift (𝟙 (q.obj ((sliceCoverProjection f).obj a))) (e.hom.app a) := by
@@ -308,8 +308,8 @@ underlying categorical pullback: the base object of a quadruple is determined by
 the first factor. -/
 private lemma small_twoFibreProductOver (p𝒳 : U ⥤ C) (p𝒴 : Y ⥤ C) (p𝒮 : X ⥤ C)
     (f : U ⥤ X) (e : Y ⥤ X) :
-    Small.{max uU uY vX} (TwoFibreProductOver p𝒳 p𝒴 p𝒮 f e) := by
-  apply small_of_injective (f := fun a : TwoFibreProductOver p𝒳 p𝒴 p𝒮 f e =>
+    Small.{max uU uY vX} (CategoryTheory.TwoFibreProductOver p𝒳 p𝒴 p𝒮 f e) := by
+  apply small_of_injective (f := fun a : CategoryTheory.TwoFibreProductOver p𝒳 p𝒴 p𝒮 f e =>
     (⟨a.x, a.y, a.iso⟩ : CategoricalPullback f e))
   rintro ⟨b, x, y, hx, hy, i, hi⟩ ⟨b', x', y', hx', hy', i', hi'⟩ h
   cases hx
@@ -320,9 +320,9 @@ private lemma small_twoFibreProductOver (p𝒳 : U ⥤ C) (p𝒴 : Y ⥤ C) (p�
 /-- Precomposition with a fully faithful functor surjective on objects preserves being fibred in
 groupoids. -/
 private lemma isFiberedInGroupoids_comp_of_surjective
-    (q : X ⥤ C) (hq : q.IsFiberedInGroupoids)
+    (q : X ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (e : Y ⥤ X) [e.Full] [e.Faithful] (he : Function.Surjective e.obj) :
-    (e ⋙ q).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ q)) := by
   constructor
   · intro V W k a ha
     obtain ⟨b, l, hl⟩ := hq.exists_lift k (e.obj a) ha
@@ -447,8 +447,8 @@ private lemma exact_restriction_of_lift
     {𝒰 : Type uU} [Category.{vU} 𝒰] {𝒳 : Type uX} [Category.{vX} 𝒳]
     {𝒴 : Type uY} [Category.{vY} 𝒴]
     (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : 𝒰 ⥤ 𝒳) (e : 𝒴 ⥤ 𝒳)
-    (hp : (f ⋙ q).IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (he : (e ⋙ q).IsFiberedInGroupoids) (τ : AlgebraicGeometry.SiteKind)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q))) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ q))) (τ : AlgebraicGeometry.SiteKind)
     [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (e ⋙ q) τ)
       AddCommGrpCat.{max uU uX vX uY vY w}]
     (F : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
@@ -466,34 +466,34 @@ private lemma exact_restriction_of_lift
           (ComplexShape.up ℕ)).obj
           (complex.{vU, vX, _, uU, uX, _, max uY vY w} q f F.obj))).ExactAt (n + 1) := by
   let : Abelian AddCommGrpCat.{max uU uX vX uY vY w} := AddCommGrpCat.instAbelian
-  let P := TwoFibreProductOver (f ⋙ q) (e ⋙ q) q f e
+  let P := CategoryTheory.TwoFibreProductOver (f ⋙ q) (e ⋙ q) q f e
   let : Small.{max uU uY vX} P := small_twoFibreProductOver (f ⋙ q) (e ⋙ q) q f e
   let V := Shrink.{max uU uY vX} P
   let E := CategoryTheory.Shrink.equivalence.{max uU uY vX} P
   let d := E.inverse
-  let pP := TwoFibreProductOver.structureFunctor (f ⋙ q) (e ⋙ q) q f e
-  let g := d ⋙ TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e
-  let h := d ⋙ TwoFibreProductOver.fst (f ⋙ q) (e ⋙ q) q f e
+  let pP := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ q) (e ⋙ q) q f e
+  let g := d ⋙ CategoryTheory.TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e
+  let h := d ⋙ CategoryTheory.TwoFibreProductOver.fst (f ⋙ q) (e ⋙ q) q f e
   let α : h ⋙ f ≅ g ⋙ e := Functor.isoWhiskerLeft d
-    (TwoFibreProductOver.psiIso (f ⋙ q) (e ⋙ q) q f e)
+    (CategoryTheory.TwoFibreProductOver.psiIso (f ⋙ q) (e ⋙ q) q f e)
   have hα : ∀ v, q.IsHomLift (𝟙 (q.obj (f.obj (h.obj v)))) (α.hom.app v) := by
     intro v
     change q.IsHomLift (𝟙 ((f ⋙ q).obj (d.obj v).x)) (d.obj v).iso.hom
     rw [(d.obj v).hx]
     exact (d.obj v).vertical
-  have hpP : pP.IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hp he hq rfl rfl
+  have hpP : (CategoryTheory.Functor.IsFiberedInGroupoids pP) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ hp he hq rfl rfl
   have hcompg : g ⋙ (e ⋙ q) = d ⋙ pP := by
     dsimp only [g, pP]
-    rw [Functor.assoc, TwoFibreProductOver.snd_comp_eq]
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.snd_comp_eq]
   have hcomph : h ⋙ (f ⋙ q) = d ⋙ pP := by
     dsimp only [h, pP]
-    rw [Functor.assoc, TwoFibreProductOver.fst_comp_eq]
-  have hpV : (g ⋙ e ⋙ q).IsFiberedInGroupoids := by
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.fst_comp_eq]
+  have hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ q)) := by
     rw [hcompg]
     exact isFiberedInGroupoids_comp_of_surjective pP hpP d (equivShrink P).symm.surjective
   have hbase : s ⋙ (f ⋙ q) = e ⋙ q := comp_eq_of_vertical_iso q (s ⋙ f) e β hβ
-  let sP : 𝒴 ⥤ P := TwoFibreProductOver.lift (f ⋙ q) (e ⋙ q) q f e
+  let sP : 𝒴 ⥤ P := CategoryTheory.TwoFibreProductOver.lift (f ⋙ q) (e ⋙ q) q f e
     (e ⋙ q) s (𝟭 𝒴) hbase rfl β hβ
   let o : 𝒴 → V := fun y => equivShrink P (sP.obj y)
   let ι : ∀ y, d.obj (o y) ≅ sP.obj y :=
@@ -501,16 +501,16 @@ private lemma exact_restriction_of_lift
   let sV := liftAlongFullyFaithful d E.fullyFaithfulInverse sP o ι
   let γ : sV ⋙ g ≅ 𝟭 𝒴 := Functor.isoWhiskerRight
     (liftAlongFullyFaithfulCompIso d E.fullyFaithfulInverse sP o ι)
-    (TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e)
+    (CategoryTheory.TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e)
   have hγ : ∀ y, (e ⋙ q).IsHomLift (𝟙 ((e ⋙ q).obj y)) (γ.hom.app y) := by
     intro y
     have hy : d.obj (o y) = sP.obj y := (equivShrink P).symm_apply_apply (sP.obj y)
     have key : (e ⋙ q).IsHomLift (𝟙 ((e ⋙ q).obj y))
-        ((TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e).map (eqToHom hy)) := by
+        ((CategoryTheory.TwoFibreProductOver.snd (f ⋙ q) (e ⋙ q) q f e).map (eqToHom hy)) := by
       rw [eqToHom_map]
       exact IsHomLift.eqToHom_codomain_lift_id _ rfl
     exact key
-  have hprod : (TwoFibreProductOver.lift (f ⋙ q) (e ⋙ q) q f e
+  have hprod : (CategoryTheory.TwoFibreProductOver.lift (f ⋙ q) (e ⋙ q) q f e
       (d ⋙ pP) h g hcomph hcompg α (by
         intro v
         change q.IsHomLift (𝟙 (d.obj v).base) (d.obj v).iso.hom
@@ -565,7 +565,7 @@ private lemma exact_of_exact_restriction
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type uX} [Category.{vX} 𝒳] {𝒴 : Type uY} [Category.{vY} 𝒴]
     (q : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (e : 𝒴 ⥤ 𝒳)
-    (hq : q.IsFiberedInGroupoids) (he : (e ⋙ q).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ q)))
     (τ : AlgebraicGeometry.SiteKind)
     (hc : ∀ x : 𝒳, ∃ R : Sieve x,
       R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
@@ -644,8 +644,8 @@ public theorem mono_sheafAugmentation
 /-- Over the slice cover, the sheafified augmented relative Čech complex of `f` is exact, in the
 form needed for the degree-zero and the positive-degree statements. -/
 private lemma exact_map_presheafToSheaf_of_slice_cover
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
       Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))
@@ -659,9 +659,9 @@ private lemma exact_map_presheafToSheaf_of_slice_cover
       (presheafToSheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) _)).Exact := by
   let : Abelian AddCommGrpCat.{max vᵤ vₓ wₓ t} := AddCommGrpCat.instAbelian
   let e := sliceCoverProjection f
-  have he : (e ⋙ q).IsFiberedInGroupoids :=
+  have he : (CategoryTheory.Functor.IsFiberedInGroupoids (e ⋙ q)) :=
     sliceCoverProjection_comp_isFiberedInGroupoids q hq f
-  have hp' : (f ⋙ q).IsFiberedInGroupoids := by rwa [hf.comp_eq]
+  have hp' : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)) := by rwa [hf.comp_eq]
   let : HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (e ⋙ q) τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ t} :=
     CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max vᵤ vₓ wₓ t, _, _} _
@@ -680,8 +680,8 @@ the augmentation of an abelian sheaf is the kernel of the first differential of 
 relative Čech complex. -/
 @[stacks 06XE "exactness at degree zero"]
 public theorem exact_sheafAugmentation
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
       Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))
@@ -705,8 +705,8 @@ locally, the sheafified relative Čech complex of an abelian sheaf is exact in e
 degree. -/
 @[stacks 06XE "exactness in positive degrees"]
 public theorem exactAt_sheafComplex_succ
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
       Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))

@@ -13,11 +13,12 @@ public import StacksFrontier.RingTheory.Nilpotent.Ideal
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u₁ u₂ u₃ v₁ v₂ v₃
 
@@ -25,7 +26,7 @@ end
 
 section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -57,23 +58,23 @@ four hypotheses to openness of versality.  The precedent for writing a tag's sta
 reusable named predicate without registering it is
 `AlgebraicGeometry.Space.ProperPushoutRS`. -/
 public abbrev IsSquareZeroFormallyEffective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S] {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS)
-    (_hp : p.IsFiberedInGroupoids) : Prop :=
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) : Prop :=
   ∀ (Λ : Type u) [CommRing Λ] (chart : Spec (.of Λ) ⟶ S) [IsOpenImmersion chart]
     (R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ) (cR : Cone R) (_hcR : IsLimit cR)
     (_hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
     (_hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j),
       RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
     (ξ : ℕ ⥤ X) (c : Cocone (ξ ⋙ p))
-    (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj ((ξ ⋙ p).obj n) ≅
+    (e : ∀ n : ℕ, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((ξ ⋙ p).obj n) ≅
       Spec (.of (R.obj (.op n))))
-    (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)),
-    (∀ {i j : ℕ} (f : i ⟶ j), (BigFppfOver.toScheme B S hS).map ((ξ ⋙ p).map f) ≫
+    (eLimit : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)),
+    (∀ {i j : ℕ} (f : i ⟶ j), (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((ξ ⋙ p).map f) ≫
       (e j).hom = (e i).hom ≫
         Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op) →
-    (∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
+    (∀ n : ℕ, (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
       (e n).hom ≫
         Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op) →
     (eLimit.inv ≫ B.inclusion.map c.pt.hom =
@@ -83,3 +84,4 @@ public abbrev IsSquareZeroFormallyEffective
 end
 
 end Deformation.Artin
+end Stacks

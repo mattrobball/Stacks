@@ -36,17 +36,19 @@ to `X`:
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace EtaleShriekStalk
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   (x : GeometricPoint B S hS Y.obj)
 
@@ -470,3 +472,4 @@ end EtaleShriekStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

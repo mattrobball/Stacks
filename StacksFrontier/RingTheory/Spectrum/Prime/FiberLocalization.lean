@@ -21,9 +21,11 @@ prime of the fibre and the prime of `S` under it. The second isomorphism is base
 
 @[expose] public section
 
+namespace Stacks
 open Algebra
 
 namespace Ideal
+open scoped _root_.Ideal
 
 section LocalRingFibre
 
@@ -55,7 +57,7 @@ noncomputable def Fiber.localizationAlgEquivQuotientOfComapEq (Q : Ideal (p.Fibe
     Localization.AtPrime Q ≃ₐ[R]
       Localization.AtPrime q ⧸ p.map (algebraMap R (Localization.AtPrime q)) := by
   subst h
-  exact (Fiber.algEquivAux₂ p Q).trans (Ideal.quotientEquivAlgOfEq R
+  exact (Ideal.Fiber.algEquivAux₂ p Q).trans (Ideal.quotientEquivAlgOfEq R
     (by rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]))
 
 /-- **Stacks 0H9M**, the composite isomorphism: for a prime `𝔮 ⊂ S` over `𝔭 ⊂ R` and the
@@ -94,3 +96,4 @@ noncomputable def Fiber.localizationPrimeOfLiesOverRingEquivTensor :
 end LocalRingFibre
 
 end Ideal
+end Stacks

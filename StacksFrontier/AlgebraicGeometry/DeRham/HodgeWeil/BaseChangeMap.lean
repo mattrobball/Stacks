@@ -36,7 +36,7 @@ hence its `K`-linear extension `K ⊗_k H^q(X, Ω^p_{X/k}) ⟶ H^q(X_K, Ω^p_{X_
 open CategoryTheory AlgebraicGeometry Opposite Stacks.WeilCohomology
 open Stacks.WeilDeRham
 open Stacks.WeilCohomology.SmoothProjectiveScheme hiding specStructure
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 open scoped TensorProduct
 
 universe u

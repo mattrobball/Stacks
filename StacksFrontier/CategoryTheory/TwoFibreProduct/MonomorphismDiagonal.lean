@@ -48,9 +48,10 @@ an equivalence — which is exactly the two steps of the source's proof, in orde
 * [Stacks Project, Tag 0CBB](https://stacks.math.columbia.edu/tag/0CBB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CategoricalPullback
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
 namespace CategoryTheory.Limits.CategoricalPullback
 
@@ -104,3 +105,4 @@ theorem isEquivalence_monomorphism_diagonalComparison
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

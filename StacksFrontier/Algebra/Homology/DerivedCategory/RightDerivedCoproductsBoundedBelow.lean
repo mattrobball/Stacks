@@ -96,13 +96,13 @@ private lemma rightAcyclic_sigma_X [EnoughInjectives A]
     (F : A ⥤ C) [F.Additive] [PreservesFiniteLimits F]
     (I : Type i) [HasColimitsOfShape (Discrete I) A]
     (hcoproducts : ∀ q : ℕ, PreservesColimitsOfShape (Discrete I) (F.rightDerived q))
-    (K : I → CochainComplex A ℤ) (hK : ∀ j n, F.rightAcyclic ((K j).X n)) (n : ℤ) :
-    F.rightAcyclic ((∐ K).X n) := by
-  apply (rightAcyclic_iff_isZero_rightDerived F _).2
+    (K : I → CochainComplex A ℤ) (hK : ∀ j n, (CategoryTheory.Functor.rightAcyclic F ((K j).X n))) (n : ℤ) :
+    (CategoryTheory.Functor.rightAcyclic F ((∐ K).X n)) := by
+  apply (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F _).2
   intro q hq
   have := hcoproducts q
   exact isZero_obj_sigma (HomologicalComplex.eval A (ComplexShape.up ℤ) n ⋙ F.rightDerived q)
-    K (fun j => (rightAcyclic_iff_isZero_rightDerived F _).1 (hK j n) q hq)
+    K (fun j => (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F _).1 (hK j n) q hq)
 
 omit [HasDerivedCategory A] in
 private lemma sigma_isStrictlyGE {I : Type i} [HasCoproductsOfShape I A]
@@ -141,8 +141,8 @@ theorem preservesColimit_of_forall_isGE
         (fun X => ⟨Injective.under X, inferInstance, Injective.ι X, inferInstance⟩) a L
     exact ⟨K, hge, hK, ⟨e ≪≫ asIso (DerivedCategory.Q.map f)⟩⟩
   choose K hK hinj he using hrep
-  have hacyclic (j : I) (n : ℤ) : F.rightAcyclic ((K j).X n) := by
-    apply (rightAcyclic_iff_isZero_rightDerived F _).2
+  have hacyclic (j : I) (n : ℤ) : (CategoryTheory.Functor.rightAcyclic F ((K j).X n)) := by
+    apply (CategoryTheory.rightAcyclic_iff_isZero_rightDerived F _).2
     intro q hq
     obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
     have : Injective ((K j).X n) := hinj j n
@@ -153,7 +153,7 @@ theorem preservesColimit_of_forall_isGE
   let G := F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q
   let β := complexUnit F RF α
   have hβ (L : CochainComplex A ℤ) (b : ℤ) (hL : L.IsStrictlyGE b)
-      (hLa : ∀ n, F.rightAcyclic (L.X n)) : IsIso (β.app L) := by
+      (hLa : ∀ n, (CategoryTheory.Functor.rightAcyclic F (L.X n))) : IsIso (β.app L) := by
     have := Stacks.DerivedAcyclic.isIso_app_of_plus_of_rightAcyclic F RF α L ⟨b, hL⟩ hLa
     dsimp [β, complexUnit]
     infer_instance

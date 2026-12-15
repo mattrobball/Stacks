@@ -31,13 +31,15 @@ proved theorem, the tame half of [Stacks, Tag 0EYD],
 * [Stacks Project, Tag 0EYJ](https://stacks.math.columbia.edu/tag/0EYJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.FiniteEtaleGaloisCover
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EZJ.** Let `S` be a quasi-compact and quasi-separated integral normal
 scheme with generic point `η`, let `f : X ⟶ S` be a quasi-compact and quasi-separated smooth
@@ -53,14 +55,14 @@ smooth with geometrically connected fibres and a section σ; Z a finite étale G
 with group G of order invertible on S and a κ(η)-point over σ(η); the extension Y is \
 G-equivariantly a Galois cover restricting to Z"]
 theorem exists_extending_genericFiber
-    {S X : Scheme.{u}} (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsIntegral S] [IsNormal S]
-    [QuasiCompact f] [QuasiSeparated f] [Smooth f] [GeometricallyConnected f]
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type v) [Group G] [Finite G]
     (hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
     (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-    (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+    (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
     (hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ) :
     ∃ (Y : FiniteEtaleGaloisCover X G)
       (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
@@ -73,3 +75,4 @@ theorem exists_extending_genericFiber
 end AlgebraicGeometry.FiniteEtaleGaloisCover
 
 end
+end Stacks

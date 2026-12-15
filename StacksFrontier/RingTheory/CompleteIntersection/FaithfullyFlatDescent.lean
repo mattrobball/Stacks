@@ -55,9 +55,10 @@ same three ingredients `IsRegularRing.of_faithfullyFlat` uses. The prime `𝔮` 
 * [Stacks Project, Tag 09Q6](https://stacks.math.columbia.edu/tag/09Q6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -116,3 +117,4 @@ theorem IsLocalCompleteIntersection.of_faithfullyFlat (k : Type u) [Field k] (S 
     (Localization.AtPrime q) (hT' q)
 
 end
+end Stacks

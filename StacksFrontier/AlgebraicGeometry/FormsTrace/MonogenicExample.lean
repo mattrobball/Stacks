@@ -35,27 +35,29 @@ Proposition 0FLC.
 * [Stacks Project, Tag 0FLC](https://stacks.math.columbia.edu/tag/0FLC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Polynomial KaehlerDifferential Stacks.FormsTrace
+open _root_.CategoryTheory Opposite _root_.Polynomial _root_.KaehlerDifferential Stacks.FormsTrace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
 /-- `Spec B → Spec A` is finite for an algebra with a power basis. -/
 theorem isFinite_specMap_of_powerBasis (pb : PowerBasis A B) :
-    IsFinite (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+    AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
   have : Module.Finite A B := .of_basis pb.basis
-  rw [IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
+  rw [AlgebraicGeometry.IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
   exact RingHom.finite_algebraMap.mpr inferInstance
 
 /-- `Spec B → Spec A` is syntomic for an algebra with a power basis. -/
 theorem syntomic_specMap_of_powerBasis (pb : PowerBasis A B) :
-    Syntomic (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Syntomic), CommRingCat.hom_ofHom, RingHom.syntomic_iff,
+    Syntomic (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @Syntomic), CommRingCat.hom_ofHom, RingHom.syntomic_iff,
     show (algebraMap A B).toAlgebra = ‹Algebra A B› from Algebra.algebra_ext _ _ fun _ => rfl]
   exact syntomic_of_powerBasis pb
 
@@ -67,48 +69,48 @@ corresponding to `x` to the global section of `Ω^p_{Spec A/ℤ}` corresponding 
 `Θ_{B/A}(x) = frameTrace A B p x`; here `Γ(Spec R, Ω^p) = Ω^p_{Γ(Spec R, 𝒪)}` and the forms of
 `R` are carried to those of `Γ(Spec R, 𝒪)` along `R ≅ Γ(Spec R, 𝒪)`. -/
 theorem absoluteFormsSectionsEquiv_formsTrace_app_top (pb : PowerBasis A B) (hdim : 0 < pb.dim)
-    (g : Spec (.of B) ⟶ Spec (.of A)) (hgdef : g = Spec.map (CommRingCat.ofHom (algebraMap A B)))
-    [hfin : IsFinite g] (hg : Syntomic g) [Algebra A Γ(Spec (.of A), ⊤)]
-    [Algebra B Γ(Spec (.of B), g ⁻¹ᵁ ⊤)]
-    (hA : algebraMap A Γ(Spec (.of A), ⊤) = (Scheme.ΓSpecIso (.of A)).inv.hom)
-    (hB : algebraMap B Γ(Spec (.of B), g ⁻¹ᵁ ⊤) = (Scheme.ΓSpecIso (.of B)).inv.hom)
+    (g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A)) (hgdef : g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    [hfin : AlgebraicGeometry.IsFinite g] (hg : Syntomic g) [Algebra A Γ(AlgebraicGeometry.Spec (.of A), ⊤)]
+    [Algebra B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤)]
+    (hA : algebraMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)
+    (hB : algebraMap B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv.hom)
     (p : ℕ) (x : ⋀[B]^p Ω[B⁄ℤ]) :
-    Scheme.absoluteFormsSectionsEquiv (Spec (.of A)) (isAffineOpen_top _) p
-        ((g.formsTrace hg p).app ⊤
-          ((Scheme.absoluteFormsSectionsEquiv (Spec (.of B))
-              ((isAffineOpen_top _).preimage g) p).symm
-            (formsMap B Γ(Spec (.of B), g ⁻¹ᵁ ⊤) p x))) =
-      formsMap A Γ(Spec (.of A), ⊤) p (frameTrace A B p x) := by
-  have hR : IsAffineOpen (⊤ : (Spec (.of A)).Opens) := isAffineOpen_top _
+    Scheme.absoluteFormsSectionsEquiv (AlgebraicGeometry.Spec (.of A)) (AlgebraicGeometry.isAffineOpen_top _) p
+        (((Scheme.Hom.formsTrace g hg p)).app ⊤
+          ((Scheme.absoluteFormsSectionsEquiv (AlgebraicGeometry.Spec (.of B))
+              ((AlgebraicGeometry.isAffineOpen_top _).preimage g) p).symm
+            (formsMap B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) p x))) =
+      formsMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤) p (frameTrace A B p x) := by
+  have hR : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := AlgebraicGeometry.isAffineOpen_top _
   let := (g.app ⊤).hom.toAlgebra
-  let : Algebra A Γ(Spec (.of B), g ⁻¹ᵁ ⊤) :=
-    ((g.app ⊤).hom.comp (algebraMap A Γ(Spec (.of A), ⊤))).toAlgebra
-  let eA : A ≃+* Γ(Spec (.of A), ⊤) := (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
-  let eB : B ≃+* Γ(Spec (.of B), g ⁻¹ᵁ ⊤) :=
-    (Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv
-  have heB : ∀ r, algebraMap B Γ(Spec (.of B), g ⁻¹ᵁ ⊤) r = eB r := fun r => by
+  let : Algebra A Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) :=
+    ((g.app ⊤).hom.comp (algebraMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤))).toAlgebra
+  let eA : A ≃+* Γ(AlgebraicGeometry.Spec (.of A), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+  let eB : B ≃+* Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv
+  have heB : ∀ r, algebraMap B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) r = eB r := fun r => by
     rw [hB]
     rfl
   have hcomm : ∀ r, eB (algebraMap A B r) = algebraMap _ _ (eA r) := fun r => by
     subst hgdef
     exact congrArg (fun φ => φ.hom r)
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap A B)))
-  have : IsScalarTower A Γ(Spec (.of A), ⊤) Γ(Spec (.of B), g ⁻¹ᵁ ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap A B)))
+  have : IsScalarTower A Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : IsScalarTower A B Γ(Spec (.of B), g ⁻¹ᵁ ⊤) :=
+  have : IsScalarTower A B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) :=
     IsScalarTower.of_algebraMap_eq fun r => by
-      change (g.app ⊤).hom (algebraMap A Γ(Spec (.of A), ⊤) r) = _
+      change (g.app ⊤).hom (algebraMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤) r) = _
       rw [hA, heB, hcomm]
       rfl
   let pb' := powerBasisOfRingEquiv eA eB hcomm pb
   have := isPushout_of_powerBasis pb pb' rfl (heB _)
   have : NeZero pb'.dim := ⟨hdim.ne'⟩
-  let F : AnyFrame Γ(Spec (.of A), ⊤) Γ(Spec (.of B), g ⁻¹ᵁ ⊤) := ⟨pb'.dim, powerBasisFrame pb' rfl⟩
-  rw [g.absoluteFormsSectionsEquiv_formsTrace_app_of_frame hg p hR F.frame
-      ((Scheme.absoluteFormsSectionsEquiv (Spec (.of B)) (hR.preimage g) p).symm
-        (formsMap B Γ(Spec (.of B), g ⁻¹ᵁ ⊤) p x)),
+  let F : AnyFrame Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) := ⟨pb'.dim, powerBasisFrame pb' rfl⟩
+  rw [(Scheme.Hom.absoluteFormsSectionsEquiv_formsTrace_app_of_frame g hg p hR F.frame
+      ((Scheme.absoluteFormsSectionsEquiv (AlgebraicGeometry.Spec (.of B)) (hR.preimage g) p).symm
+        (formsMap B Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤) p x))),
     LinearEquiv.apply_symm_apply, ← frameTrace_eq F]
-  exact frameTrace_formsMap_of_isPushout Γ(Spec (.of A), ⊤) Γ(Spec (.of B), g ⁻¹ᵁ ⊤)
+  exact frameTrace_formsMap_of_isPushout Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(AlgebraicGeometry.Spec (.of B), g ⁻¹ᵁ ⊤)
     (subsingleton_or_nonempty_anyFrame_of_powerBasis pb) (Or.inr ⟨F⟩) p x
 
 /-- **Stacks, Example 0FLD: the map `Θ_{B/A}` is the one of Proposition 0FLC.** Let `B` have a
@@ -122,26 +124,27 @@ identified with their rings of global sections by the canonical isomorphisms). -
 @[stacks 0FLD "the map `Θ_{B/A} : Ω^•_B → Ω^•_A` of the example is the map of Proposition 0FLC \
 for `Spec B → Spec A` on global sections"]
 theorem formsTrace_app_top_eq_frameTrace (pb : PowerBasis A B) (hdim : 0 < pb.dim)
-    [Algebra A Γ(Spec (.of A), ⊤)]
-    [Algebra B Γ(Spec (.of B), Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤)]
-    (hA : algebraMap A Γ(Spec (.of A), ⊤) = (Scheme.ΓSpecIso (.of A)).inv.hom)
-    (hB : algebraMap B Γ(Spec (.of B), Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤) =
-      (Scheme.ΓSpecIso (.of B)).inv.hom)
+    [Algebra A Γ(AlgebraicGeometry.Spec (.of A), ⊤)]
+    [Algebra B Γ(AlgebraicGeometry.Spec (.of B), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤)]
+    (hA : algebraMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)
+    (hB : algebraMap B Γ(AlgebraicGeometry.Spec (.of B), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv.hom)
     (p : ℕ) (x : ⋀[B]^p Ω[B⁄ℤ]) :
     haveI := isFinite_specMap_of_powerBasis pb
-    Scheme.absoluteFormsSectionsEquiv (Spec (.of A)) (isAffineOpen_top _) p
-        (((Spec.map (CommRingCat.ofHom (algebraMap A B))).formsTrace
-            (syntomic_specMap_of_powerBasis pb) p).app ⊤
-          ((Scheme.absoluteFormsSectionsEquiv (Spec (.of B))
-              ((isAffineOpen_top _).preimage (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    Scheme.absoluteFormsSectionsEquiv (AlgebraicGeometry.Spec (.of A)) (AlgebraicGeometry.isAffineOpen_top _) p
+        (((Scheme.Hom.formsTrace (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+            (syntomic_specMap_of_powerBasis pb) p)).app ⊤
+          ((Scheme.absoluteFormsSectionsEquiv (AlgebraicGeometry.Spec (.of B))
+              ((AlgebraicGeometry.isAffineOpen_top _).preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
                 p).symm
-            (formsMap B Γ(Spec (.of B), Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤) p
+            (formsMap B Γ(AlgebraicGeometry.Spec (.of B), AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ ⊤) p
               x))) =
-      formsMap A Γ(Spec (.of A), ⊤) p (frameTrace A B p x) :=
+      formsMap A Γ(AlgebraicGeometry.Spec (.of A), ⊤) p (frameTrace A B p x) :=
   absoluteFormsSectionsEquiv_formsTrace_app_top pb hdim
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))) rfl (hfin := isFinite_specMap_of_powerBasis pb)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) rfl (hfin := isFinite_specMap_of_powerBasis pb)
     (syntomic_specMap_of_powerBasis pb) hA hB p x
 
 end AlgebraicGeometry
 
 end
+end Stacks

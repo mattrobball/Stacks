@@ -30,15 +30,17 @@ image to the identity chart is the identity of `Γ(T, ⊤)`
 (`AlgebraicGeometry.Space.structureSheaf_map_structureMap_app_top`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **`ε^*` of an endomorphism `t` of `𝒪_T`, read on `𝒪` through
 `AlgebraicGeometry.Space.representedAssociatedModuleObjUnitIso`, takes the section `1` over the
@@ -52,7 +54,7 @@ theorem representedAssociatedModuleObjUnitIso_conj_val_app_selfChart
             (isAlgebraicSpace_yoneda B S hS U)).hom).val.app
         (Opposite.op (selfChart B S hS U)) (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) =
       t.val.app (Opposite.op ⊤) (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) := by
-  let φ := _root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+  let φ := SmallEtale.structureMap (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
   let Y := (representedSmallEtaleEquivalence B S hS U).functor.obj (selfChart B S hS U)
   let c := inv (SheafOfModules.pullbackObjUnitToUnit φ) ≫ (SheafOfModules.pullback φ).map t ≫
@@ -64,16 +66,16 @@ theorem representedAssociatedModuleObjUnitIso_conj_val_app_selfChart
             (isAlgebraicSpace_yoneda B S hS U)).hom).val.app
         (Opposite.op (selfChart B S hS U)) z = c.val.app (Opposite.op Y) z := fun _ => rfl
   refine (hc (1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))).trans ?_
-  let g : Y ⟶ _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+  let g : Y ⟶ SmallEtale.opensObj (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤ :=
-    _root_.AlgebraicGeometry.SmallEtale.homOfRangeLe _ _ _ ⊤ (by simp)
-  have hnat := congrArg (fun f => f (1 : (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    SmallEtale.homOfRangeLe _ _ _ ⊤ (by simp)
+  have hnat := congrArg (fun f => f (1 : (SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.obj
-        (Opposite.op (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (Opposite.op (SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⊤))))
     (congrArg ModuleCat.Hom.hom (c.val.naturality g.op))
   simp only [ModuleCat.hom_comp] at hnat
-  have h1 := map_one ((_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  have h1 := map_one ((SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
         g.op).hom
   have s3 := pullbackObjUnitToUnit_conj_val_app_one φ t (Opposite.op ⊤)
@@ -82,10 +84,11 @@ theorem representedAssociatedModuleObjUnitIso_conj_val_app_selfChart
   refine (congrArg (fun y => c.val.app (Opposite.op Y) y) h1).symm.trans ?_
   refine hnat.trans ?_
   refine Eq.trans ?_ hz
-  exact congrArg (fun y => ((_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+  exact congrArg (fun y => ((SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj.map
         g.op) y) s3
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

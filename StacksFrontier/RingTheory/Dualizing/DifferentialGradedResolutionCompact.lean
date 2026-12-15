@@ -71,9 +71,10 @@ identity no longer intervenes.
   attached to a quasi-isomorphism of differential graded algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedAlgebra DifferentialGradedModule
 
 universe u
@@ -232,3 +233,4 @@ theorem isCompactBimodule_resolvingBimodule
 end Dualizing.DGAResolution
 
 end
+end Stacks

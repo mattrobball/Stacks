@@ -27,17 +27,19 @@ self-product `U ×_X ⋯ ×_X U` is both an open and a closed immersion of algeb
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 namespace SpacesEtale
@@ -76,3 +78,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

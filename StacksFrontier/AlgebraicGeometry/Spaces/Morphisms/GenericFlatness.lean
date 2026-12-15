@@ -135,30 +135,32 @@ which is the one surjective étale chart with reduced source that the argument c
 * [Stacks Project, Tag 03MM](https://stacks.math.columbia.edu/tag/03MM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_genericFlatness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_genericFlatness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_genericFlatness B S hS).has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The locus of points of an algebraic space at which a module is of finite presentation:
@@ -182,15 +184,15 @@ theorem exists_dense_open_genericFlatness_chart
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
     (hft : IsFiniteTypeOnCharts B S hS hX F)
     {U V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)]
     {p : yoneda.obj U ⟶ X} {b : yoneda.obj V ⟶ Y} (a : U ⟶ V)
     (hpE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hbE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : p ≫ f = yoneda.map a ≫ b)
     (hLFT : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a)) :
@@ -218,12 +220,12 @@ theorem exists_dense_open_genericFlatness_chart
   obtain ⟨W, hWdense, hWflat, hWfp, hWmodflat, hWmodfp⟩ :=
     AlgebraicGeometry.exists_dense_open_flat_finitePresentation g
       (chartModule B S hS hX F Uc)
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at hWflat hWfp hWmodflat
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hWflat hWfp hWmodflat
   refine ⟨W, hWdense, hWflat, hWfp.1, fun u hu => ?_⟩
   refine ⟨⟨d, u, rfl, ?_⟩, ⟨Uc, u, g ⁻¹ᵁ W, rfl, hu, hWmodfp⟩⟩
   have h4 := hWmodflat ⟨u, hu⟩
   have : ((chartModule B S hS hX F Uc).restrict (g ⁻¹ᵁ W).ι).IsQuasicoherent :=
-    Scheme.Modules.isQuasicoherent_restrictFunctor (g ⁻¹ᵁ W).ι
+    AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor (g ⁻¹ᵁ W).ι
       (chartModule B S hS hX F Uc)
   rw [← AlgebraicGeometry.isFlatOverAt_comp_iff_of_etale (g ∣_ W) W.ι
       ((chartModule B S hS hX F Uc).restrict (g ⁻¹ᵁ W).ι) ⟨u, hu⟩,
@@ -236,15 +238,15 @@ under composition and base change and implied by étaleness holds on every étal
 base change of `f : X ⟶ h_Z` over an open of `Z`, as soon as it holds of the restriction over
 that open of the chart morphism of one surjective étale affine chart of `X`. -/
 theorem holdsOnEveryEtaleChart_pullback_snd_openSiteObject
-    (Q : MorphismProperty Scheme.{u}) (hQ : IsEtaleLocalOnSourceAndTarget Q)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (hQcomp : Q.IsStableUnderComposition) (hQbc : Q.IsStableUnderBaseChange)
     (hX : IsAlgebraicSpace B S hS X) (Z : BigFppfOver B S hS) (f : X ⟶ yoneda.obj Z)
     {U : BigFppfOver B S hS} {p : yoneda.obj U ⟶ X} (a : U ⟶ Z)
     (hpE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (ha : yoneda.map a = p ≫ f)
     (W : ((BigFppfOver.toScheme B S hS).obj Z).Opens)
@@ -255,12 +257,12 @@ theorem holdsOnEveryEtaleChart_pullback_snd_openSiteObject
   have := hQbc
   set iW : openSiteObject B S hS Z W ⟶ Z := openSiteObjectHom B S hS Z W with hiW
   set j : yoneda.obj (openSiteObject B S hS Z W) ⟶ yoneda.obj Z := yoneda.map iW with hj
-  set kW : pullback a iW ⟶ U := pullback.fst a iW with hkW
-  set aW : pullback a iW ⟶ openSiteObject B S hS Z W := pullback.snd a iW with haW
+  set kW : Limits.pullback a iW ⟶ U := pullback.fst a iW with hkW
+  set aW : Limits.pullback a iW ⟶ openSiteObject B S hS Z W := pullback.snd a iW with haW
   have hcomm : (yoneda.map kW ≫ p) ≫ f = yoneda.map aW ≫ j := by
     rw [Category.assoc, ← ha, hj, ← Functor.map_comp, ← Functor.map_comp, hkW, haW]
     exact congrArg yoneda.map pullback.condition
-  set pW : yoneda.obj (pullback a iW) ⟶ pullback f j :=
+  set pW : yoneda.obj (Limits.pullback a iW) ⟶ Limits.pullback f j :=
     pullback.lift (yoneda.map kW ≫ p) (yoneda.map aW) hcomm with hpW
   have hpWfst : pW ≫ pullback.fst f j = yoneda.map kW ≫ p := pullback.lift_fst _ _ _
   have hpWsnd : pW ≫ pullback.snd f j = yoneda.map aW := pullback.lift_snd _ _ _
@@ -269,11 +271,11 @@ theorem holdsOnEveryEtaleChart_pullback_snd_openSiteObject
     rw [hpWsnd, ← ha, hkW, haW, hj]
     exact (IsPullback.of_hasPullback a iW).map yoneda
   have hpWE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf pW :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq hpE
   have hpWS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf pW :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq hpS
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -290,7 +292,7 @@ theorem holdsOnEveryEtaleChart_pullback_snd_openSiteObject
         ((BigFppfOver.toScheme B S hS).map a) W) hsqS
     rw [← hiso] at hQW
     exact (Q.cancel_left_of_respectsIso _ _).mp hQW
-  have hXW : IsAlgebraicSpace B S hS (pullback f j) :=
+  have hXW : IsAlgebraicSpace B S hS (Limits.pullback f j) :=
     isAlgebraicSpace_pullback B S hS f j hX
       (isAlgebraicSpace_yoneda B S hS (openSiteObject B S hS Z W))
       (isAlgebraicSpace_yoneda B S hS Z)
@@ -310,11 +312,11 @@ private theorem exists_dense_open_genericFlatness_etaleAffine
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
     (hft : IsFiniteTypeOnCharts B S hS hX F)
     (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)]
     (b : yoneda.obj V ⟶ Y)
     (hbE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ W : ((BigFppfOver.toScheme B S hS).obj V).Opens,
       Dense (W : Set ((BigFppfOver.toScheme B S hS).obj V)) ∧
@@ -329,34 +331,34 @@ private theorem exists_dense_open_genericFlatness_etaleAffine
   classical
   have hmulEtale := isMultiplicative_presheaf_etale B S hS
   have hVy : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hPb : IsAlgebraicSpace B S hS (pullback f b) :=
+  have hPb : IsAlgebraicSpace B S hS (Limits.pullback f b) :=
     isAlgebraicSpace_pullback B S hS f b hX hVy hY
   have hgQC : IsQuasiCompact B S hS (pullback.snd f b) :=
     isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback f b) hf.2
   have hVcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := inferInstance
   obtain ⟨Ua, pU, hUaaff, hpUS, hpUE0⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
-      (pullback f b) hPb).mp
+      (Limits.pullback f b) hPb).mp
       (isQuasiCompactSpace_source_of_isQuasiCompact B S hS hVy
         (isQuasiCompactSpace_yoneda_obj B S hS hVcpt) hgQC)
   have hpUE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf pU :=
     (isEtale_iff_presheaf_of_yoneda B S hS pU).mp hpUE0
   obtain ⟨aV, haV⟩ := yoneda.map_surjective (pU ≫ pullback.snd f b)
   have hfstE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst f b) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback f b).flip hbE
   have hpE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pU ≫ pullback.fst f b) :=
     MorphismProperty.comp_mem _ pU (pullback.fst f b) hpUE hfstE
   have hcomm : (pU ≫ pullback.fst f b) ≫ f = yoneda.map aV ≫ b := by
     rw [haV, Category.assoc, Category.assoc, pullback.condition]
   have hVE1 : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) :=
     MorphismProperty.id_mem _ _
   have hgLFT : IsLocallyOfFiniteType B S hS (pullback.snd f b) :=
@@ -367,7 +369,7 @@ private theorem exists_dense_open_genericFlatness_etaleAffine
   have hLFT : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map aV) :=
     hgLFT Ua V pU (𝟙 (yoneda.obj V)) aV hpUE hVE1 (by rwa [Category.comp_id])
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Ua) := hUaaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ua) := hUaaff
   obtain ⟨W, hWdense, hWflat, hWlfp, hWpt⟩ :=
     exists_dense_open_genericFlatness_chart B S hS hX f F hqc hft aV hpE hbE hcomm hLFT
   have hAy : IsAlgebraicSpace B S hS (yoneda.obj (openSiteObject B S hS V W)) :=
@@ -392,7 +394,7 @@ private theorem exists_dense_open_genericFlatness_etaleAffine
   · obtain ⟨w, hwX, hwV⟩ := exists_points_of_isPullback B S hS
       (IsPullback.of_hasPullback f b) x v hxv
     obtain ⟨uu, huu⟩ :=
-      (surjective_iff_surjective_pointsMap B S hS (pullback f b) hPb Ua pU).mp hpUS w
+      (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f b) hPb Ua pU).mp hpUS w
     have hmapaV : pointsMap B S hS (yoneda.obj Ua) (yoneda.map aV) uu = v := by
       simp only [haV, pointsMap_comp, Function.comp_apply, huu, hwV]
     have hau : (BigFppfOver.toScheme B S hS).map aV (pointsEquivScheme B S hS Ua uu) ∈ W := by
@@ -414,8 +416,8 @@ of the base. -/
 @[stacks 06QS "step 3 of the proof: the case of a reduced affine base"]
 theorem exists_dense_open_genericFlatness_of_isAffine
     (hX : IsAlgebraicSpace B S hS X) (Z : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
     (f : X ⟶ yoneda.obj Z) (hf : IsFiniteType B S hS f)
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
@@ -452,17 +454,17 @@ private theorem exists_etaleCover_genericFlatness
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
     (hft : IsFiniteTypeOnCharts B S hS hX F)
-    (V₀ : BigFppfOver B S hS) [IsReduced ((BigFppfOver.toScheme B S hS).obj V₀)]
+    (V₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V₀)]
     (q : yoneda.obj V₀ ⟶ Y)
     (hqS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (I : Type u) (A : I → BigFppfOver B S hS) (c : ∀ i, yoneda.obj (A i) ⟶ Y),
       (∀ i, (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (c i)) ∧
       (∀ (i : I) (c' : yoneda.obj (A i) ⟶ Y), c' = c i →
         IsFlat B S hS (pullback.snd f c') ∧
@@ -476,7 +478,7 @@ private theorem exists_etaleCover_genericFlatness
   have hmulEtale := isMultiplicative_presheaf_etale B S hS
   have hbE : ∀ i : ((BigFppfOver.toScheme B S hS).obj V₀).affineOpens,
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (openSiteObjectHom B S hS V₀ i.val) ≫ q) := by
     intro i
@@ -499,10 +501,10 @@ private theorem exists_etaleCover_genericFlatness
               x ∈ flatLocus B S hS hX f F ∧
                 x ∈ finitePresentationLocus B S hS hX F := by
     intro i
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (openSiteObject B S hS V₀ i.val)) := i.property
-    have : IsReduced ((BigFppfOver.toScheme B S hS).obj
-      (openSiteObject B S hS V₀ i.val)) := inferInstanceAs (IsReduced i.val.toScheme)
+    have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
+      (openSiteObject B S hS V₀ i.val)) := inferInstanceAs (AlgebraicGeometry.IsReduced i.val.toScheme)
     exact exists_dense_open_genericFlatness_etaleAffine B S hS hX hY f hf F hqc hft
       (openSiteObject B S hS V₀ i.val) _ (hbE i)
   choose Wo hWdense hWmor hWpt using hdata
@@ -576,7 +578,7 @@ private theorem exists_etaleCover_genericFlatness
 private theorem isOpen_range_pointsMap_of_presheaf_etale
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (c : yoneda.obj V ⟶ Y)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c) :
     IsOpen (Set.range (pointsMap B S hS (yoneda.obj V) c)) := by
   have h := isOpenMap_pointsMap_of_presheafEtale B S hS c hc Set.univ isOpen_univ
@@ -590,14 +592,14 @@ chart of the open subspace cut out by its point image, so the condition descends
 Stacks 03MJ; the open subspaces so cut out cover, so Zariski locality on the target
 assembles them. -/
 private theorem holdsOnEveryEtaleChart_pullback_snd_etaleFamily
-    (Q : MorphismProperty Scheme.{u}) (hQ : IsEtaleLocalOnSourceAndTarget Q)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (hQcomp : Q.IsStableUnderComposition) (hQbc : Q.IsStableUnderBaseChange)
-    (hQetale : ∀ {Z' W' : Scheme.{u}} (k : Z' ⟶ W'), AlgebraicGeometry.Etale k → Q k)
+    (hQetale : ∀ {Z' W' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ W'), AlgebraicGeometry.Etale k → Q k)
     (hX : IsAlgebraicSpace B S hS X) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     {I : Type u} (A : I → BigFppfOver B S hS) (c : ∀ i, yoneda.obj (A i) ⟶ Y)
     (hcE : ∀ i, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c i))
     (hQc : ∀ (i : I) (c' : yoneda.obj (A i) ⟶ Y), c' = c i →
       HoldsOnEveryEtaleChart B S hS Q (pullback.snd f c')) :
@@ -627,11 +629,11 @@ private theorem holdsOnEveryEtaleChart_pullback_snd_etaleFamily
         Set.range (pointsMap B S hS (yoneda.obj (A i)) (c i)) :=
     fun i => range_pointsMap_ι_openSubspaceOfPoints B S hS _
   have hOIcomp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition := by
     have : MorphismProperty.IsStableUnderComposition
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     exact MorphismProperty.relative_isStableUnderComposition _
@@ -657,7 +659,7 @@ private theorem holdsOnEveryEtaleChart_pullback_snd_etaleFamily
       rw [hθ]
       exact (isEtale_iff_presheaf_of_yoneda B S hS (c i)).mpr (hcE i)
     have hθS : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf θ := by
       refine (surjective_iff_surjective_pointsMap B S hS (D i).toFunctor (hDo i).1
         (A i) θ).mpr (fun z => ?_)
@@ -689,7 +691,7 @@ charts. Then there is a dense open subspace `W` of `Y` such that the base change
 theorem exists_dense_open_genericFlatness
     (hX : IsAlgebraicSpace B S hS X) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y)
-    (hYred : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hYred : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (f : X ⟶ Y) (hf : IsFiniteType B S hS f)
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
@@ -704,7 +706,7 @@ theorem exists_dense_open_genericFlatness
             x ∈ finitePresentationLocus B S hS hX F := by
   classical
   obtain ⟨V₀, q, hqS, hqE, hV₀red⟩ := hYred
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj V₀) := hV₀red
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V₀) := hV₀red
   obtain ⟨I, A, c, hcE, hcmor, hcdense, hcpt⟩ :=
     exists_etaleCover_genericFlatness B S hS hX hY f hf F hqc hft V₀ q hqS hqE
   have hΩi : ∀ i, IsOpen (Set.range (pointsMap B S hS (yoneda.obj (A i)) (c i))) :=
@@ -735,7 +737,7 @@ taken as the surjective étale chart witnessing reducedness. -/
 @[stacks 06QS "step 2 of the proof: the case of a reduced scheme base"]
 theorem exists_dense_open_genericFlatness_of_isScheme
     (hX : IsAlgebraicSpace B S hS X) (Z : BigFppfOver B S hS)
-    [IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj Z)]
     (f : X ⟶ yoneda.obj Z) (hf : IsFiniteType B S hS f)
     (F : Modules.{u, u} B S hS X hX)
     (hqc : IsQuasicoherentOnCharts B S hS hX F)
@@ -751,9 +753,10 @@ theorem exists_dense_open_genericFlatness_of_isScheme
             x ∈ finitePresentationLocus B S hS hX F :=
   exists_dense_open_genericFlatness B S hS hX (isAlgebraicSpace_yoneda B S hS Z)
     (hasEtaleLocalProperty_of_representable B S hS (yoneda.obj Z)
-      (fun T : Scheme.{u} => IsReduced T) Z (Iso.refl _) inferInstance) f hf F
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) Z (Iso.refl _) inferInstance) f hf F
     hqc hft
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

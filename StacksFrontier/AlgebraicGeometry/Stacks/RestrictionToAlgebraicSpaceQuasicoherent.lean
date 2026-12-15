@@ -52,15 +52,17 @@ sections in the universe `u` of the schemes.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -77,7 +79,7 @@ abbrev spaceRestriction :
     (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
     (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)
 
 /-- `LQCoh(𝒪_𝒳)`, the locally quasi-coherent modules of Stacks 06WJ on the étale site of `𝒳`. -/
@@ -104,7 +106,7 @@ def lqcohSpaceRestriction :
       (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
       (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom) F.obj F.property
 
 /-- `b` followed by the inclusion `QCoh(U_étale, 𝒪_U) ⊆ Mod(U_étale, 𝒪_U)` is `a` on
@@ -145,3 +147,4 @@ def qcohSpaceRestriction :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

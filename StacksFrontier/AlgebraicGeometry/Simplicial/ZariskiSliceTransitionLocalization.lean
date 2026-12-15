@@ -50,17 +50,19 @@ transition under the adjunction.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) {a b : SimplexCategoryᵒᵖ} (W : Opens ↥(X.obj a))
   (φ : b ⟶ a)
 
 /-- **The direct transition on a slice of a restricted module is the restricted direct
@@ -79,7 +81,7 @@ agree on morphisms. -/
 public theorem sliceSchemePushforward_map_over {G G' : (X.obj b).Modules} (t : G ⟶ G') :
     (sliceSchemePushforward X W φ).map (t.over (slicePreimage X W φ)) =
       (SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W).map
-        ((Scheme.Modules.pushforward (X.map φ)).map t) := rfl
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).map t) := rfl
 
 /-- The direct transition on the slice at `(a, W)` of a restricted module, factored as the
 restriction of the unit of the pullback adjunction of `X φ` followed by the localized direct
@@ -87,25 +89,25 @@ image of the transition of `F`. -/
 public theorem sliceComponentModuleDirectTransition_over_comp (F : Modules X) :
     (sliceComponentModuleDirectTransition X W φ).app (F.over (sliceObj X a W)) =
       (SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
             ((componentModule X a).obj F)) ≫
         (sliceSchemePushforward X W φ).map
           ((componentModuleTransition X φ F).over (slicePreimage X W φ)) := by
-  have hdir : (Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
+  have hdir : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
         ((componentModule X a).obj F) ≫
-      (Scheme.Modules.pushforward (X.map φ)).map (componentModuleTransition X φ F) =
+      (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).map (componentModuleTransition X φ F) =
       (componentModuleDirectTransition X φ).app F :=
     Equiv.apply_symm_apply
-      ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).homEquiv
         ((componentModule X a).obj F) ((componentModule X b).obj F))
       ((componentModuleDirectTransition X φ).app F)
   refine Eq.trans (sliceComponentModuleDirectTransition_over X W φ F) ?_
   rw [sliceSchemePushforward_map_over X W φ (componentModuleTransition X φ F)]
   refine Eq.trans ?_ (Functor.map_comp
     (SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W)
-    ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
       ((componentModule X a).obj F))
-    ((Scheme.Modules.pushforward (X.map φ)).map (componentModuleTransition X φ F)))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ)).map (componentModuleTransition X φ F)))
   exact congrArg (fun t => (SheafOfModules.overFunctor.{u} ((X.obj a).ringCatSheaf) W).map t)
     hdir.symm
 
@@ -121,10 +123,10 @@ public theorem sliceComponentModuleTransition_over (F : Modules X) :
   have hmate : ((sliceSchemePullbackAdj X W φ).homEquiv _ _)
         ((sliceSchemePullbackOverFunctorIso X W φ).hom.app ((componentModule X a).obj F)) =
       (SheafOfModules.overFunctor.{u} _ W).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ)).unit.app
           ((componentModule X a).obj F)) :=
     SheafOfModules.homEquiv_overFunctorPullbackIso_hom_app.{u}
-      ((X.map φ).toRingCatSheafHom) W (starCompOverPostIso (Opens.map (X.map φ).base) W)
+      ((X.map φ).toRingCatSheafHom) W (CategoryTheory.starCompOverPostIso (Opens.map (X.map φ).base) W)
       (fun _ => rfl) ((componentModule X a).obj F)
   have hslice : ((sliceSchemePullbackAdj X W φ).homEquiv _ _)
       (sliceComponentModuleTransition X W φ (F.over (sliceObj X a W))) =
@@ -179,3 +181,4 @@ public theorem isIso_componentModuleTransition_of_coversTop (F : Modules X) {I :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

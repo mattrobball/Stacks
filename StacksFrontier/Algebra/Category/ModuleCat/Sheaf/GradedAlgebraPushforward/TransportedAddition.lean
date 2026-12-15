@@ -17,7 +17,7 @@ image of sheaves of modules along a morphism of ringed topoi.
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.GradedAlgebraPushforward
 
@@ -141,17 +141,17 @@ lemma map_modulePlusHom
 lemma transportedModuleAddition_apply
     {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
     {O : Sheaf J RingCat.{u}} (M : SheafOfModules.{u} O)
-    [IsIso (prodComparison (Sheaf.moduleSheafFunctor O) M M)]
+    [IsIso (prodComparison (CategoryTheory.Sheaf.moduleSheafFunctor O) M M)]
     (U : Cᵒᵖ)
     (element : ((Stacks.underlyingModuleSheaf J M) ⨯
       (Stacks.underlyingModuleSheaf J M)).obj.obj U) :
-    (transportedModuleAddition (Sheaf.moduleSheafFunctor O) M).hom.app U
+    (transportedModuleAddition (CategoryTheory.Sheaf.moduleSheafFunctor O) M).hom.app U
         element =
       (show M.val.obj U from (prod.fst : Stacks.underlyingModuleSheaf J M ⨯
         Stacks.underlyingModuleSheaf J M ⟶ _).hom.app U element) +
       (show M.val.obj U from (prod.snd : Stacks.underlyingModuleSheaf J M ⨯
         Stacks.underlyingModuleSheaf J M ⟶ _).hom.app U element) := by
-  let H := Sheaf.moduleSheafFunctor O
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor O
   have h₁ : inv (prodComparison H M M) ≫ H.map prod.fst = prod.fst := by
     rw [← prodComparison_fst, IsIso.inv_hom_id_assoc]
   have h₂ : inv (prodComparison H M M) ≫ H.map prod.snd = prod.snd := by
@@ -339,19 +339,19 @@ lemma pushforwardModulesUnderlyingIso_addition
     (M : SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
     [IsIso (prodComparison
       (f.pushforwardModules ⋙
-        Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) M M)]
+        CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) M M)]
     [IsIso (prodComparison
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
         f.toToposHom.pushforward) M M)] :
     transportedModuleAddition
         (f.pushforwardModules ⋙
-          Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) M ≫
+          CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) M ≫
       f.pushforwardModulesUnderlyingIso.hom.app M =
     prod.map
         (f.pushforwardModulesUnderlyingIso.hom.app M)
         (f.pushforwardModulesUnderlyingIso.hom.app M) ≫
       transportedModuleAddition
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
           f.toToposHom.pushforward) M :=
   naturalIso_transportedModuleAddition _ _ f.pushforwardModulesUnderlyingIso M
 
@@ -361,31 +361,31 @@ lemma pushforwardModules_underlying_plus_naturality
     (f : RingedToposHom X Y)
     (M : SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
     [IsIso (prodComparison
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
         f.toToposHom.pushforward) M M)] :
     transportedModuleAddition
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
         (f.pushforwardModules.obj M) ≫
       f.pushforwardModulesUnderlyingIso.hom.app M =
       prod.map
         (f.pushforwardModulesUnderlyingIso.hom.app M)
         (f.pushforwardModulesUnderlyingIso.hom.app M) ≫
       transportedModuleAddition
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
           f.toToposHom.pushforward) M := by
   let P := f.pushforwardModules
-  let H := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-  let H₀ := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+  let H₀ := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
   let G := H₀ ⋙ f.toToposHom.pushforward
   let α := f.pushforwardModulesUnderlyingIso
   have : P.IsRightAdjoint := (f.pullbackAdjPushforwardModulesViaComparison).isRightAdjoint
   have : f.toToposHom.pushforward.IsRightAdjoint := f.toToposHom.adj.isRightAdjoint
   have : P.Additive := pushforwardModules_additive f
   have : PreservesFiniteLimits H := by
-    dsimp [H, Sheaf.moduleSheafFunctor]
+    dsimp [H, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : PreservesFiniteLimits H₀ := by
-    dsimp [H₀, Sheaf.moduleSheafFunctor]
+    dsimp [H₀, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : IsIso (prodComparison P M M) := by infer_instance
   have : IsIso (prodComparison H (P.obj M) (P.obj M)) := by infer_instance

@@ -92,9 +92,10 @@ on `B`.
   distinguished.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
@@ -103,6 +104,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **`B` as an algebra over `B ⊗_A B` through the multiplication map** `b ⊗ b' ↦ b b'`. This is
 the ring map whose relative cotangent complex is the `L_{B/(B ⊗_A B)}` of [Stacks, Tag 08R1]. -/
@@ -206,3 +208,4 @@ end Diagonal
 end CommAlgCat
 
 end
+end Stacks

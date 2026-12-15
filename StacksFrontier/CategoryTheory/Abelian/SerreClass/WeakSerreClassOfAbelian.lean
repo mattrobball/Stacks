@@ -19,18 +19,20 @@ under another.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-- **A weak Serre class for one abelian structure is a weak Serre class for any other**, the
 conditions only involving the zero morphisms, which are unique. -/
-theorem isWeakSerreClass_of_abelian {C : Type u} [Category.{v} C] (A₁ A₂ : Abelian C)
-    (P : ObjectProperty C) (h : @IsWeakSerreClass C _ A₁ P) : @IsWeakSerreClass C _ A₂ P := by
-  have hz : (@Preadditive.preadditiveHasZeroMorphisms C _ A₂.toPreadditive) =
-      @Preadditive.preadditiveHasZeroMorphisms C _ A₁.toPreadditive := Subsingleton.elim _ _
+theorem isWeakSerreClass_of_abelian {C : Type u} [CategoryTheory.Category.{v} C] (A₁ A₂ : CategoryTheory.Abelian C)
+    (P : CategoryTheory.ObjectProperty C) (h : @IsWeakSerreClass C _ A₁ P) : @IsWeakSerreClass C _ A₂ P := by
+  have hz : (@CategoryTheory.Preadditive.preadditiveHasZeroMorphisms C _ A₂.toPreadditive) =
+      @CategoryTheory.Preadditive.preadditiveHasZeroMorphisms C _ A₁.toPreadditive := Subsingleton.elim _ _
   let := A₂
   exact
   { toContainsZero := @IsWeakSerreClass.toContainsZero C _ A₁ P h
@@ -43,3 +45,4 @@ theorem isWeakSerreClass_of_abelian {C : Type u} [Category.{v} C] (A₁ A₂ : A
       convert @IsWeakSerreClass.toIsClosedUnderExtensions C _ A₁ P h }
 
 end CategoryTheory.ObjectProperty
+end Stacks

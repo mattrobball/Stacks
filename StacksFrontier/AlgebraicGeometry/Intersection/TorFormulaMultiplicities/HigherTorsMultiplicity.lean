@@ -1174,8 +1174,8 @@ theorem length_tor_two_eq_zero :
 `x - z`, `y - w`, so the alternating sum of the lengths of the Tor modules runs over degrees
 `0, 1, 2` only, and those lengths are `3`, `1` and `0`. -/
 theorem localIntersectionMultiplicity_eq_two :
-    diagonalPlane.localIntersectionMultiplicity
-      (MvPowerSeries (Fin 4) ℂ ⧸ unionOfPlanes) = 2 := by
+    (Stacks.Ideal.localIntersectionMultiplicity diagonalPlane
+      (MvPowerSeries (Fin 4) ℂ ⧸ unionOfPlanes)) = 2 := by
   rw [Ideal.localIntersectionMultiplicity_eq_sum_tor_length diagonalPair isRegular_diagonalPair
     diagonalPlane diagonalPlane_eq_span_range_diagonalPair
     (MvPowerSeries (Fin 4) ℂ ⧸ unionOfPlanes)]
@@ -1205,8 +1205,8 @@ pair is 2; the statement on a variety and the existence clause are registered se
 theorem length_quotient_sup_eq_three_and_localIntersectionMultiplicity_eq_two :
     Module.length (MvPowerSeries (Fin 4) ℂ)
         (MvPowerSeries (Fin 4) ℂ ⧸ (unionOfPlanes ⊔ diagonalPlane)) = 3 ∧
-      diagonalPlane.localIntersectionMultiplicity
-        (MvPowerSeries (Fin 4) ℂ ⧸ unionOfPlanes) = 2 :=
+      (Stacks.Ideal.localIntersectionMultiplicity diagonalPlane
+        (MvPowerSeries (Fin 4) ℂ ⧸ unionOfPlanes)) = 2 :=
   ⟨length_quotient_sup_eq_three, localIntersectionMultiplicity_eq_two⟩
 
 end Stacks.Intersection.TwoPlanes

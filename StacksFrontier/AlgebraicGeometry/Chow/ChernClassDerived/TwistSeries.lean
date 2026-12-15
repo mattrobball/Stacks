@@ -90,7 +90,7 @@ theorem twistBinomial_zero (x : R) : twistBinomial x 0 = 1 := by
 `∑_{k ≤ i} c_k binom(r - k, i - k) x^{i-k}`, the coefficient of `t^i` in
 `∑_k c_k t^k (1 + x t)^{r - k}`. -/
 def twistSeries (r : ℤ) (x : R) (c : R⟦X⟧) : R⟦X⟧ :=
-  mk fun i => ∑ k ∈ range (i + 1), coeff k c * coeff (i - k) (twistBinomial x (r - k))
+  PowerSeries.mk fun i => ∑ k ∈ range (i + 1), coeff k c * coeff (i - k) (twistBinomial x (r - k))
 
 /-- The `i`-th coefficient of `T_{r,x}(c)` is the coefficient of `t^i` in
 `∑_k c_k t^k (1 + x t)^{r - k}`. -/

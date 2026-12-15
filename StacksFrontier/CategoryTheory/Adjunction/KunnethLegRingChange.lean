@@ -28,7 +28,8 @@ of natural transformations in reasonable time (see the implementation notes of
 
 @[expose] public section
 
-open CategoryTheory Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.Functor _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.KunnethLegRingChange
 
@@ -99,7 +100,7 @@ theorem leg_ringChange
     Category.assoc, reassoc_of% n3, reassoc_of% n4]
   rw [← LA.map_comp_assoc, Iso.hom_inv_id_app]
   dsimp only [Functor.comp_obj]
-  simp only [Functor.map_id, Category.id_comp]
+  simp only [CategoryTheory.Functor.map_id, Category.id_comp]
   have key : eW.hom.app (Ra₂.obj (RιX.obj K)) ≫ eP.inv.app (Ra₂.obj (RιX.obj K)) ≫
       Lp₁.map (eXA.inv.app (Ra₂.obj (RιX.obj K))) =
       LιW.map (e₂.inv.app (Ra₂.obj (RιX.obj K))) ≫
@@ -272,3 +273,4 @@ theorem kunneth_ringChange
 end Assembly
 
 end CategoryTheory.KunnethLegRingChange
+end Stacks

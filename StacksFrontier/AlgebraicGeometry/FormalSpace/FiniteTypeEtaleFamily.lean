@@ -97,11 +97,13 @@ affine opens be used in place of the members they sit inside.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -165,7 +167,7 @@ theorem imageSieve_iSup_mem_comp {ι : Type*} {A B' : ι → Cᵒᵖ ⥤ Type w}
 
 end Sieves
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A base change of a morphism into a formal algebraic space receives a surjection from an
 object of the site.** If `X` satisfies the set-theoretic condition of **Stacks 0AIS** and `Y` is
@@ -183,7 +185,7 @@ theorem exists_representable_locallySurjective_pullback {X Y : FppfSheaf B S hS}
     (hX : SatisfiesSetTheoreticCondition B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (T : BigFppfOver B S hS) (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y.obj) :
-    ∃ (W : BigFppfOver B S hS) (t : uliftYoneda.{u + 1}.obj W ⟶ pullback ξ f.hom),
+    ∃ (W : BigFppfOver B S hS) (t : uliftYoneda.{u + 1}.obj W ⟶ Limits.pullback ξ f.hom),
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) t := by
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
@@ -200,7 +202,7 @@ theorem exists_representable_locallySurjective_pullback {X Y : FppfSheaf B S hS}
   have := ht'
   have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (pullback.fst (pullback.snd ξ f.hom) t') :=
-    Presheaf.isLocallySurjective_pullback_fst _ _ _
+    CategoryTheory.Presheaf.isLocallySurjective_pullback_fst _ _ _
   infer_instance
 
 /-- **A jointly surjective family of étale charts of a sheaf covered by one object of the site
@@ -241,7 +243,7 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
       (Space.surjectiveOnSite B S hS).relative uliftYoneda.{u + 1} q ∧
       (Space.etaleOnSite B S hS).relative uliftYoneda.{u + 1} q ∧
       ∀ (T : BigFppfOver B S hS) (π : E.obj ⟶ uliftYoneda.{u + 1}.obj T)
-        (P : MorphismProperty Scheme.{u}), IsZariskiLocalAtSource P →
+        (P : MorphismProperty AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsZariskiLocalAtSource P →
         (∀ i, P ((BigFppfOver.toScheme B S hS).map
           (uliftYoneda.{u + 1}.preimage (g i ≫ π)))) →
         P ((BigFppfOver.toScheme B S hS).map (uliftYoneda.{u + 1}.preimage (q ≫ π))) := by
@@ -252,16 +254,16 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
   let : (Space.etaleOnSite B S hS).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   let : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Etale.{u}) :=
-    Etale.etale_isStableUnderBaseChange
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   let : (Space.etaleOnSite B S hS).IsStableUnderComposition :=
     { comp_mem := fun f₁ f₂ h₁ h₂ => by
-        have _ : Etale ((BigFppfOver.toScheme B S hS).map f₁) := h₁
-        have _ : Etale ((BigFppfOver.toScheme B S hS).map f₂) := h₂
-        change Etale ((BigFppfOver.toScheme B S hS).map (f₁ ≫ f₂))
+        have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f₁) := h₁
+        have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f₂) := h₂
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (f₁ ≫ f₂))
         rw [Functor.map_comp]
         infer_instance }
   -- the base changes of the members along `t`, and the points of `W'` they meet
-  have hqqet : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map ((hge i).rep.snd t)) := fun i =>
+  have hqqet : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((hge i).rep.snd t)) := fun i =>
     (hge i).property_snd t
   have hpoint : ∀ x : (BigFppfOver.toScheme B S hS).obj W',
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map ((hge i).rep.snd t)) := by
@@ -272,7 +274,7 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
     have hEF := B.isFppfCovering_of_isCovering hEc
     rw [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff,
       PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
-      Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hEF
+      AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hEF
     obtain ⟨j, y, hy⟩ := hEF.1 x
     have hb := (Sieve.overEquiv_iff _ _).mp (hEcR _ _ ⟨j⟩)
     change (⨆ i, Presheaf.imageSieve (g i) (uliftYonedaEquiv t))
@@ -295,7 +297,7 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
       exact ((hge i).rep.isPullback t).lift_snd _ _ hw
     refine ⟨i, (BigFppfOver.toScheme B S hS).map
       (uliftYoneda.{u + 1}.preimage (((hge i).rep.isPullback t).lift _ _ hw)) y, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hl]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hl]
   choose idx hidx using hpoint
   -- an affine open of the chosen member around a chosen preimage of the point
   have hchoice : ∀ x : (BigFppfOver.toScheme B S hS).obj W',
@@ -305,7 +307,7 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
         A.val.ι a = (BigFppfOver.toScheme B S hS).map ((hge (idx x)).rep.fst' t) z := by
     intro x
     obtain ⟨z, hz⟩ := hidx x
-    obtain ⟨A, hA, hzA, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨A, hA, hzA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := (BigFppfOver.toScheme B S hS).obj (Zt (idx x)))
       (x := (BigFppfOver.toScheme B S hS).map ((hge (idx x)).rep.fst' t) z) (U := ⊤) trivial
     exact ⟨⟨A, hA⟩, z, ⟨_, hzA⟩, hz, by simp⟩
@@ -325,13 +327,13 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
     have := hkxoi x
     exact MorphismProperty.comp_mem _ _ _
       (Space.relative_uliftYoneda_map B S hS _ _ inferInstance) (hge (idx x))
-  have hsizeV : ∀ x, ((BigFppfOver.toScheme B S hS).obj (V x)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj W').size := fun x => by
-    have : IsAffine (V x).left.obj := (Aff x).property
+  have hsizeV : ∀ x, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V x))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W')) := fun x => by
+    have : AlgebraicGeometry.IsAffine (V x).left.obj := (Aff x).property
     exact affineChart_size_le' B S hS W' (V x) t ht _
       (MorphismProperty.relative_monotone
         (inverseImage_etale_le_locallyOfFiniteType B S hS) _ (hfxe x))
-  have hμ : (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj W').size < B.cutoff :=
+  have hμ : (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W')) < B.cutoff :=
     B.cutoff_isStrongPrelimit W'.left.property
   obtain ⟨Wc, kk, qc, hkq, hopenk, hcovk, hqrep⟩ :=
     exists_chart_of_size_le B S hS (X := E) V
@@ -345,10 +347,10 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
     rw [← Category.assoc, ← Functor.map_comp, pullback.condition, Functor.map_comp,
       Functor.map_comp, Category.assoc, Category.assoc,
       (hge (idx x)).rep.map_fst' t, ((hge (idx x)).rep.isPullback t).w]
-  have hgqet : ∀ x, Etale (pullback.snd (k x) ((hge (idx x)).rep.fst' t) ≫
+  have hgqet : ∀ x, AlgebraicGeometry.Etale (pullback.snd (k x) ((hge (idx x)).rep.fst' t) ≫
       (hge (idx x)).rep.snd t).left.hom := fun x => by
     have := hkxoi x
-    have : Etale ((BigFppfOver.toScheme B S hS).map
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (pullback.snd (k x) ((hge (idx x)).rep.fst' t))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         ((IsPullback.of_hasPullback (k x) ((hge (idx x)).rep.fst' t)).map
@@ -360,37 +362,37 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
     intro x
     have hpbsq := (IsPullback.of_hasPullback (k x) ((hge (idx x)).rep.fst' t)).map
       (BigFppfOver.toScheme B S hS)
-    obtain ⟨v, -, hv⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨v, -, hv⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := (BigFppfOver.toScheme B S hS).map (k x))
       (g := (BigFppfOver.toScheme B S hS).map ((hge (idx x)).rep.fst' t))
       (pt x) (pz x) (by rw [hkxmap x]; exact hpt x)
     have h1 : ((BigFppfOver.toScheme B S hS).map
         (pullback.snd (k x) ((hge (idx x)).rep.fst' t))) (hpbsq.isoPullback.inv v) = pz x := by
-      rw [← Scheme.Hom.comp_apply, hpbsq.isoPullback_inv_snd]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpbsq.isoPullback_inv_snd]
       exact hv
     refine ⟨x, hpbsq.isoPullback.inv v, ?_⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, h1]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, h1]
     exact hpzq x
   have hu : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun x => uliftYoneda.{u + 1}.map (pullback.snd (k x)
+      (Limits.Sigma.desc fun x => uliftYoneda.{u + 1}.map (pullback.snd (k x)
         ((hge (idx x)).rep.fst' t) ≫ (hge (idx x)).rep.snd t)) :=
     ((BigFppfOver.topology B S hS).ofArrows_mem_iff_isLocallySurjective_sigmaDesc_uliftYoneda_map
       _).mp
       (fppf_ofArrows_mem B S hS _ _
         (fun x => by have := hgqet x; infer_instance)
         (fun x => by have := hgqet x; infer_instance) hgqcov)
-  have hfxls := Presheaf.isLocallySurjective_sigmaDesc_of_fac
+  have hfxls := CategoryTheory.Presheaf.isLocallySurjective_sigmaDesc_of_fac
     (BigFppfOver.topology B S hS) _ _ _ t hu ht hsq
-  have hcomp : (Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) ≫ qc =
-      Sigma.desc fun x => uliftYoneda.{u + 1}.map (k x) ≫ g (idx x) := by
+  have hcomp : (Limits.Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) ≫ qc =
+      Limits.Sigma.desc fun x => uliftYoneda.{u + 1}.map (k x) ≫ g (idx x) := by
     refine Sigma.hom_ext _ _ fun x => ?_
     rw [← Category.assoc, Sigma.ι_comp_desc, Sigma.ι_comp_desc, hkq x]
   have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      ((Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) ≫ qc) := by
+      ((Limits.Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) ≫ qc) := by
     rw [hcomp]; exact hfxls
   have hqls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) qc :=
     Presheaf.isLocallySurjective_of_isLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) qc
+      (Limits.Sigma.desc fun x => uliftYoneda.{u + 1}.map (kk x)) qc
   refine ⟨Wc, qc, relative_surjective_of_locallySurjective B S hS qc hqrep hqls,
     etale_of_openCover B S hS _ kk hopenk hcovk qc hqrep
       (fun x => by rw [hkq x]; exact hfxe x), ?_⟩
@@ -402,17 +404,17 @@ theorem exists_chart_of_etaleChartFamily {E : FppfSheaf B S hS}
     apply uliftYoneda.{u + 1}.map_injective
     rw [Functor.map_comp, Functor.map_comp, uliftYoneda.{u + 1}.map_preimage,
       ← Category.assoc, hkq x, Category.assoc, uliftYoneda.{u + 1}.map_preimage]
-  refine IsZariskiLocalAtSource.of_openCover (P := P)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := P)
     { I₀ := _
       X := fun x => (BigFppfOver.toScheme B S hS).obj (V x)
       f := fun x => (BigFppfOver.toScheme B S hS).map (kk x)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hcovk, hopenk⟩ } fun x => ?_
   change P ((BigFppfOver.toScheme B S hS).map (kk x) ≫
     (BigFppfOver.toScheme B S hS).map (uliftYoneda.{u + 1}.preimage (qc ≫ π)))
   rw [← Functor.map_comp, hkkwc x, Functor.map_comp, hkxmap x]
-  exact IsZariskiLocalAtSource.comp (hwP (idx x)) (Aff x).val.ι
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.comp (hwP (idx x)) (Aff x).val.ι
 
 /-- **A chart of every base change, from a jointly surjective étale family which is locally of
 finite type over the target.** Let `f : X ⟶ Y` be a morphism of fppf sheaves on the big fppf
@@ -440,23 +442,23 @@ theorem exists_schemeChart_pullback_of_etaleFamily {X Y : FppfSheaf B S hS} (f :
     (hp : ∀ i, IsRepresentableEtale B S hS (p i))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     (hlft : ∀ i, IsLocallyOfFiniteType B S hS (p i ≫ f))
     (T : BigFppfOver B S hS) (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y.obj) :
     ∃ (Z : BigFppfOver B S hS) (w : Z ⟶ T)
-      (q : uliftYoneda.{u + 1}.obj Z ⟶ pullback ξ f.hom),
+      (q : uliftYoneda.{u + 1}.obj Z ⟶ Limits.pullback ξ f.hom),
       q ≫ pullback.fst ξ f.hom = uliftYoneda.{u + 1}.map w ∧
       (Space.surjectiveOnSite B S hS).relative uliftYoneda.{u + 1} q ∧
       (Space.etaleOnSite B S hS).relative uliftYoneda.{u + 1} q ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) := by
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map w) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hEsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ f.hom) :=
-    Presheaf.isSheaf_pullback _ ξ f.hom
+  have hEsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback ξ f.hom) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T).isSheaf X.property Y.property
   choose Zt β hβS hβE hge using fun i =>
     exists_memberChart_pullback B S hS f (p i) (hp i) (hlft i).1 T ξ
   -- each member chart is locally of finite type over `T`
-  have hwlft : ∀ i, LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hwlft : ∀ i, AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (uliftYoneda.{u + 1}.preimage
         ((β i ≫ pullback.fst (pullback.snd ξ f.hom) (p i).hom) ≫ pullback.fst ξ f.hom))) := by
     intro i
@@ -474,7 +476,7 @@ theorem exists_schemeChart_pullback_of_etaleFamily {X Y : FppfSheaf B S hS} (f :
     rw [Category.comp_id, Functor.map_preimage, Category.assoc]
   obtain ⟨W', t, ht⟩ := exists_representable_locallySurjective_pullback B S hS f hX hY T ξ
   obtain ⟨Z, q, hqs, hqe, hqP⟩ := exists_chart_of_etaleChartFamily B S hS
-    (E := (⟨pullback ξ f.hom, hEsheaf⟩ : FppfSheaf B S hS)) t ht
+    (E := (⟨Limits.pullback ξ f.hom, hEsheaf⟩ : FppfSheaf B S hS)) t ht
     (fun i => β i ≫ pullback.fst (pullback.snd ξ f.hom) (p i).hom) hge
     (imageSieve_iSup_mem_comp (BigFppfOver.topology B S hS)
       (fun i => pullback.fst (pullback.snd ξ f.hom) (p i).hom) β
@@ -485,7 +487,7 @@ theorem exists_schemeChart_pullback_of_etaleFamily {X Y : FppfSheaf B S hS} (f :
   exact ⟨Z, uliftYoneda.{u + 1}.preimage (q ≫ pullback.fst ξ f.hom), q,
     (uliftYoneda.{u + 1}.map_preimage _).symm, hqs, hqe,
     hqP T (pullback.fst ξ f.hom) (@AlgebraicGeometry.LocallyOfFiniteType.{u})
-      (HasRingHomProperty.instIsZariskiLocalAtSource
+      (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
         (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})) hwlft⟩
 
 /-- **Being locally of finite type is local on the source, along a jointly surjective étale
@@ -515,7 +517,7 @@ theorem IsLocallyOfFiniteType.of_etaleFamily {X Y : FppfSheaf B S hS} (f : X ⟶
     (hp : ∀ i, IsRepresentableEtale B S hS (p i))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     (hlft : ∀ i, IsLocallyOfFiniteType B S hS (p i ≫ f)) :
     IsLocallyOfFiniteType B S hS f := by
   have hchart := fun (T : BigFppfOver B S hS) (ξ : uliftYoneda.{u + 1}.obj T ⟶ Y.obj) =>
@@ -524,7 +526,7 @@ theorem IsLocallyOfFiniteType.of_etaleFamily {X Y : FppfSheaf B S hS} (f : X ⟶
     intro T ξ
     obtain ⟨Z, -, q, -, hqs, hqe, -⟩ := hchart T ξ
     exact Space.isAlgebraicSpaceULift_of_relative_surjective_etale B S hS
-      (Presheaf.isSheaf_pullback _ ξ f.hom
+      (CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom
         (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T).isSheaf X.property Y.property)
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS Z) q hqs hqe
   refine ⟨hrepf, fun T ξ => ?_⟩
@@ -543,3 +545,4 @@ end AlgebraicGeometry.FormalSpace
 
 
 end
+end Stacks

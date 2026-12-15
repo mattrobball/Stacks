@@ -63,8 +63,8 @@ notes that `y, sy - f` is a regular sequence there; here the chart ring is the s
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -96,7 +96,7 @@ theorem exists_affineOpen_ker_eq_span_of_kerGeneratedBy_pullback
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     {Z X : Scheme.{u}} (j : Z ⟶ X) [IsClosedImmersion j] (O : X.Opens)
-    (hO : KerGeneratedBy Seq (pullback.snd j O.ι)) {x : X} (hxO : x ∈ O)
+    (hO : AlgebraicGeometry.KerGeneratedBy Seq (pullback.snd j O.ι)) {x : X} (hxO : x ∈ O)
     (hx : x ∈ Set.range j.base) :
     ∃ (U : X.affineOpens) (_ : x ∈ (U : Set X)) (r : ℕ) (f : Fin r → Γ(X, U.val)),
       RingHom.ker (j.app U.val).hom = Ideal.span (Set.range f) ∧ Seq f := by
@@ -105,7 +105,7 @@ theorem exists_affineOpen_ker_eq_span_of_kerGeneratedBy_pullback
   obtain ⟨V, hxV, r, f, hker, hseq⟩ := hO ⟨x, hxO⟩ hx'
   let e := (O.ι.appIso V.val).symm.commRingCatIsoToRingEquiv
   refine ⟨⟨O.ι ''ᵁ V.val, V.property.image_of_isOpenImmersion O.ι⟩, ⟨⟨x, hxO⟩, hxV, rfl⟩, r,
-    fun a => e (f a), ?_, seq_of_ringEquiv hSeq e f hseq⟩
+    fun a => e (f a), ?_, AlgebraicGeometry.seq_of_ringEquiv hSeq e f hseq⟩
   have hk := Scheme.ker_ideal_of_isPullback_of_isOpenImmersion j (pullback.snd j O.ι)
     (pullback.fst j O.ι) O.ι (IsPullback.of_hasPullback j O.ι).flip V
   rw [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply, hker,
@@ -123,7 +123,7 @@ restriction of `𝐏¹_Z ⟶ W` over the preimage of that open in `W` satisfies 
 for regular sequences of length `c`. -/
 theorem kerGeneratedBy_pullback_isomorphismLocusAtInfinity {c : ℕ}
     (h : IsRegularClosedImmersionOfCodim ℐ.subschemeι c) :
-    KerGeneratedBy
+    AlgebraicGeometry.KerGeneratedBy
       (fun {A} _ {r} f => r = c ∧ RingTheory.Sequence.IsWeaklyRegular A (List.ofFn f))
       (pullback.snd (lineToBlowupAtInfinity ℐ)
         (blowupAtInfinityToLine ℐ ⁻¹ᵁ isomorphismLocusAtInfinity ℐ).ι) := by
@@ -142,7 +142,7 @@ theorem kerGeneratedBy_pullback_isomorphismLocusAtInfinity {c : ℕ}
         (blowupAtInfinityToLine ℐ ∣_ isomorphismLocusAtInfinity ℐ)) :=
     MorphismProperty.of_isPullback hsq inferInstance
   rw [isRegularClosedImmersionOfCodim_iff_kerGeneratedBy] at hP
-  exact (kerGeneratedBy_comp_iso_iff (regularSequenceOfLength_map_of_flat c)
+  exact (AlgebraicGeometry.kerGeneratedBy_comp_iso_iff (regularSequenceOfLength_map_of_flat c)
     _ (asIso (blowupAtInfinityToLine ℐ ∣_ isomorphismLocusAtInfinity ℐ))).mp hP
 
 /-! ### On the chart `D₊(S)` -/
@@ -216,8 +216,8 @@ theorem ker_appTop_lineToBlowupAtInfinity_chartS (U : X.affineOpens) :
           (algebraMap (Polynomial Γ(X, U.val)) (infinityChartAlgebra (ℐ.ideal U))))).ker =
       ℐ.comap (Spec.map (CommRingCat.ofHom
         (Polynomial.C : Γ(X, U.val) →+* Polynomial Γ(X, U.val))) ≫ U.property.fromSpec) := by
-    rw [ker_eq_comap_ker_of_isPullback (isPullback_lineToBlowupAtInfinity_chartS ℐ U),
-      ker_eq_comap_ker_of_isPullback (isPullback_projectiveLineBaseChange ℐ.subschemeι).flip,
+    rw [AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_lineToBlowupAtInfinity_chartS ℐ U),
+      AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_projectiveLineBaseChange ℐ.subschemeι).flip,
       Scheme.IdealSheafData.ker_subschemeι, ← Scheme.IdealSheafData.comap_comp,
       infinityChartOver_comp]
   have h := ideal_comap_SpecMap_fromSpec_top ℐ U
@@ -387,20 +387,20 @@ theorem isRegularClosedImmersionOfCodim_lineToBlowupAtInfinity {Z : Scheme.{u}} 
 /-- **`𝐏¹_Z ⟶ W` is a perfect morphism** (Stacks 068C) when `Z ⟶ X` is a regular immersion. -/
 theorem perfect_lineToBlowupAtInfinity {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     {r : ℕ} (hreg : IsRegularClosedImmersionOfCodim i r) :
-    Perfect (lineToBlowupAtInfinity i.ker) :=
-  perfect_of_isRegularImmersion _
+    AlgebraicGeometry.Perfect (lineToBlowupAtInfinity i.ker) :=
+  AlgebraicGeometry.perfect_of_isRegularImmersion _
     (isRegularClosedImmersionOfCodim_lineToBlowupAtInfinity i hreg).isRegularImmersion
 
 /-- **`Q = i'_*𝒪_{𝐏¹_Z}` is a perfect object of `D(𝒪_W)`** (Stacks 0G2E), for
 `i' : 𝐏¹_Z ⟶ W` the closed immersion of Stacks 0FE9 and `Z ⟶ X` regular. -/
 theorem isPerfect_pushforward_lineToBlowupAtInfinity {Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] {r : ℕ} (hreg : IsRegularClosedImmersionOfCodim i r) :
-    RingedSpace.IsPerfect.{u}
+    AlgebraicGeometry.RingedSpace.IsPerfect.{u}
       ((DerivedCategory.singleFunctor (blowupAtInfinity i.ker).Modules 0).obj
         ((Scheme.Modules.pushforward (lineToBlowupAtInfinity i.ker)).obj
           (SheafOfModules.unit _))) :=
   have := perfect_lineToBlowupAtInfinity i hreg
-  isPerfect_pushforward_structureSheaf _
+  AlgebraicGeometry.isPerfect_pushforward_structureSheaf _
 
 /-- **The Chern classes of `Q = i'_*𝒪_{𝐏¹_Z}` are defined** (Stacks 0GUE), for `X` locally of
 finite type over the base of chapter 42 which is quasi-compact or has quasi-compact irreducible

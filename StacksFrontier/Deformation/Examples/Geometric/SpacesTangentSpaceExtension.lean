@@ -38,9 +38,10 @@ Stacks 0E3Z: no properness is used.
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Deformation.Artin Deformation.AlgebraExtension
 
 universe u
@@ -48,10 +49,10 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-! ### Residue maps -/
@@ -83,13 +84,13 @@ theorem isSquareZeroClosedImmersion_spaceDefoBaseImmersion :
 include hA in
 /-- The base immersion is a closed immersion. -/
 theorem isClosedImmersion_spaceDefoBaseImmersion :
-    AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (spaceDefoBaseImmersion B hΛ hSpec X hX toK y)) :=
   (isSquareZeroClosedImmersion_spaceDefoBaseImmersion B hΛ hSpec X hX toK y hA).1
 
 /-- The base `Spec A` of a point is affine. -/
 theorem isAffine_spaceDefoBase :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
       (spaceBaseOver B hΛ hSpec y.left.base)) :=
   isAffine_toScheme_spaceBaseOver B hΛ hSpec y.left.base
 
@@ -104,12 +105,12 @@ abbrev spaceDefoAlgebraEquiv (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
 /-- **Pullback of functions along `Spec k ⟶ Spec A` is the residue map**, through
 `A ≃ Γ(Spec A)` and `k ≃ Γ(Spec k)`. -/
 theorem spaceDefoBaseImmersion_Γ_comp :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
         (spaceDefoBaseImmersion B hΛ hSpec X hX toK y)).op).hom.comp
         (spaceDefoAlgebraEquiv (B := B) (hΛ := hΛ) (hSpec := hSpec) y.left.base).toRingHom =
       (spaceDefoAlgebraEquiv (B := B) (hΛ := hΛ) (hSpec := hSpec)
         (residueFieldBase Λ k)).toRingHom.comp (residueMap y.left.base) := by
-  have hm : (BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+  have hm : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (spaceDefoBaseImmersion B hΛ hSpec X hX toK y) =
       Spec.map (CommRingCat.ofHom y.hom.base.hom.toRingHom) := B.inclusion.map_preimage _
   rw [hm, ← hom_residueFieldBase_eq_residueMap y.hom.base]
@@ -119,7 +120,7 @@ theorem spaceDefoBaseImmersion_Γ_comp :
 
 /-- The ring map `Γ(Spec A) ⟶ Γ(Spec k)` of the base immersion is surjective. -/
 theorem spaceDefoBaseImmersion_Γ_surjective :
-    Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    Function.Surjective (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (spaceDefoBaseImmersion B hΛ hSpec X hX toK y)).op).hom :=
   RingHom.surjective_of_ringEquiv _ _ _ _ (spaceDefoBaseImmersion_Γ_comp B hΛ hSpec X hX toK y)
     (residueMap_surjective' y.left.base)
@@ -138,7 +139,7 @@ theorem ker_residueMap_sq_of_maximalIdeal_sq {A : ArtinianLocalAlgCat.{u, u, u} 
 include hA in
 /-- The kernel of `Γ(Spec A) ⟶ Γ(Spec k)` squares to zero when `𝔪_A² = 0`. -/
 theorem spaceDefoBaseImmersion_Γ_ker_sq :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    RingHom.ker (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (spaceDefoBaseImmersion B hΛ hSpec X hX toK y)).op).hom ^ 2 = ⊥ :=
   RingHom.ker_sq_eq_bot_of_ringEquiv _ _ _ _ (spaceDefoBaseImmersion_Γ_comp B hΛ hSpec X hX toK y)
     (ker_residueMap_sq_of_maximalIdeal_sq hA)
@@ -162,7 +163,7 @@ theorem isFirstOrderThickening_spaceDefoThickening :
     (spaceTotalToBase B hΛ hSpec y.left)
 
 /-- The closed fibre, as an algebraic space. -/
-abbrev spaceDefoFibreSpace : AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+abbrev spaceDefoFibreSpace : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
   ⟨(spaceDefoThickening B hΛ hSpec X hX toK y hA).val.toFunctor,
     (spaceDefoThickening B hΛ hSpec X hX toK y hA).property.1⟩
 
@@ -217,7 +218,7 @@ theorem spaceDefoThickeningIso_hom_comp_subspaceInclusion :
 /-- The projection `Z ⟶ Spec k` of the closed fibre. -/
 abbrev spaceDefoFibreBaseProjection :
     spaceDefoFibreSpace B hΛ hSpec X hX toK y hA ⟶
-      schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
+      AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
   preimageRangeProjection B (Spec (.of Λ)) hΛ (spaceTotalToBase B hΛ hSpec y.left)
     (spaceDefoBaseImmersion B hΛ hSpec X hX toK y)
     (isClosedImmersion_spaceDefoBaseImmersion B hΛ hSpec X hX toK y hA)
@@ -258,7 +259,7 @@ def spaceDefoTensorIdealIso :
 /-- **The extension of the closed fibre, with ideal `𝒪_Z ⊗_R I`.** The extension of the first
 order thickening `Z ⊆ X'` (`AlgebraicGeometry.Space.firstOrderAlgebraExtension`), for any
 `g : X' ⟶ Y`, with its ideal read through `Deformation.Examples.spaceDefoTensorIdealIso`. -/
-def spaceDefoTensorAlgebraExtension {Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ}
+def spaceDefoTensorAlgebraExtension {Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ}
     (g : spaceTotalSpace B hΛ hSpec y.left ⟶ Y) :
     AlgebraExtension
       (J := SmallEtale.topology B (Spec (.of Λ)) hΛ
@@ -283,8 +284,8 @@ variable {y} (r : spaceBaseOver B hΛ hSpec y.left.base ⟶
 `r` of `Spec k ⟶ Spec A`. -/
 abbrev spaceDefoRetractedStructureMap :
     spaceTotalSpace B hΛ hSpec y.left ⟶
-      schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
-  spaceTotalToBase B hΛ hSpec y.left ≫ schemeSpaceMap r
+      AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) :=
+  spaceTotalToBase B hΛ hSpec y.left ≫ AlgebraicGeometry.schemeSpaceMap r
 
 include hr in
 /-- Restricted to `X` through the closed fibre, the retracted structure morphism of a point is
@@ -383,3 +384,4 @@ def spaceDefoKernelExtension :
 end Deformation.Examples
 
 end
+end Stacks

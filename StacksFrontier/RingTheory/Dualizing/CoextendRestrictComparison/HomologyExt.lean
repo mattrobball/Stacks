@@ -60,7 +60,8 @@ property, exactly as in `StacksFrontier/RingTheory/Dualizing/CoextendRestrictCom
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u v wA wB
 
@@ -79,7 +80,7 @@ cochain complexes, evaluated at the complex `N[q]` with `N` in degree `q`, is th
 at `N` read through the two identifications of `F`, resp. `G`, with their degreewise action on
 single complexes. -/
 lemma unit_app_single_mapHomologicalComplex :
-    (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
         ((HomologicalComplex.single C (ComplexShape.up ℤ) q).obj N) ≫
       (F.mapHomologicalComplex (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) q).app N).hom =
@@ -89,7 +90,7 @@ lemma unit_app_single_mapHomologicalComplex :
   ext n
   by_cases h : n = q
   · subst h
-    simp [Adjunction.mapHomologicalComplex, NatTrans.mapHomologicalComplex,
+    simp [CategoryTheory.Adjunction.mapHomologicalComplex, NatTrans.mapHomologicalComplex,
       HomologicalComplex.single_map_f_self]
   · have hz : IsZero (F.obj (((HomologicalComplex.single D (ComplexShape.up ℤ) q).obj
         (G.obj N)).X n)) := by
@@ -748,14 +749,14 @@ end SecondHalf
 section ExtFromSingle
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory.{wA} C]
-  (R : Type*) [Ring R] [Linear R C] (q : ℤ) (M : C) (K : DerivedCategory C)
+  (R : Type*) [Ring R] [CategoryTheory.Linear R C] (q : ℤ) (M : C) (K : DerivedCategory C)
 
 /-- Morphisms `M[q] ⟶ K` in the derived category are the degree-`q` extension classes of `K` by
 `M[0]`: shift by `q` and use the structural identification `M[q]⟦q⟧ ≅ M[0]`.  It is `R`-linear
 when the category is `R`-linear. -/
 def extFromSingleEquiv :
     ((DerivedCategory.singleFunctor C q).obj M ⟶ K) ≃ₗ[R]
-      DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj M) K q :=
+      CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj M) K q :=
   LinearEquiv.ofBijective
     { toFun := fun g => ((DerivedCategory.singleFunctors C).shiftIso q 0 q (by simp)).inv.app M ≫
         (shiftFunctor (DerivedCategory C) q).map g
@@ -1041,3 +1042,4 @@ end Comparison
 end
 
 end Dualizing
+end Stacks

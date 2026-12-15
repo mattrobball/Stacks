@@ -45,15 +45,17 @@ which costs nothing and makes the statement usable before the base is identified
 * [Stacks Project, Tag 04LW](https://stacks.math.columbia.edu/tag/04LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U W V₀ : BigFppfOver B S hS} (gU : U ⟶ V₀) (gW : W ⟶ V₀)
     (ρ : RingedToposHom
       (smallEtaleRingedTopos B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
@@ -87,8 +89,8 @@ theorem eq_comp_of_twoIso_schemeOfRepresentedRingedToposHom
   have c2 := RingedToposHom.TwoIso.whiskerRight ta.symm
     (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) gW.left)
   have c3 := RingedToposHom.TwoIso.whiskerLeft
-    (C := _root_.AlgebraicGeometry.RingedSite.toRingedTopos
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (C := RingedSite.toRingedTopos
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V₀) V₀.left.property))
     (schemeOfRepresentedRingedToposHom B S hS U W ρ)
     (twoIsoSchemeOfSmallEtaleRingedToposHom B S hS W V₀ gW).symm
@@ -117,7 +119,7 @@ theorem exists_hom_twoIso_of_isLocallyRinged_of_twoIso
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS gU))) :
     ∃ g : U ⟶ W, Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} ρ
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g))) := by
-  have : IsAffine ((BigFppfOver.forget B S hS).obj W).obj := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.forget B S hS).obj W).obj := hW
   obtain ⟨a, ⟨ta⟩, -⟩ :=
     AlgebraicGeometry.existsUnique_schemeHom_twoIso_of_isLocallyRinged (associatedBigEtaleSite B)
       (schemeOfRepresentedRingedToposHom B S hS U W ρ)
@@ -133,3 +135,4 @@ theorem exists_hom_twoIso_of_isLocallyRinged_of_twoIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

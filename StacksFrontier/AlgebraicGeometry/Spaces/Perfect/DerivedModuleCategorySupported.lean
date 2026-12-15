@@ -55,6 +55,7 @@ of the right size.
 * [Stacks Project, Tag 0AED](https://stacks.math.columbia.edu/tag/0AED)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Space.commShift_modelEquivalence
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
@@ -72,7 +73,7 @@ attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 -- The derived categories here are the standard models, on which 09MC, 0AEC and `D_QCoh` are
 -- stated; the locally small model of `D(𝒪_Y)`, whose morphisms are one universe lower, is not.
@@ -82,13 +83,14 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section
 
@@ -250,3 +252,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

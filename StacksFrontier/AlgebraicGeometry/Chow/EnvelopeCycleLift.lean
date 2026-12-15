@@ -111,17 +111,17 @@ theorem residueDegree_eq_one_of_residueFieldMap_isIso {X Y : Scheme.{u}} (f : Y 
 
 /-- The preimage of `x` chosen by the complete decomposition of `f`: a point of `Y` above `x` at
 which `f` induces an isomorphism of residue fields. -/
-def envelopePointLift {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f) (x : X) :
+def envelopePointLift {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (x : X) :
     Y := Classical.choose (hcd x)
 
 /-- The chosen preimage lies above the point it was chosen for. -/
 @[simp]
-theorem envelopePointLift_map {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f)
+theorem envelopePointLift_map {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f)
     (x : X) : f.base (envelopePointLift f hcd x) = x := (Classical.choose_spec (hcd x)).1
 
 /-- At the chosen preimage the morphism induces an isomorphism of residue fields. -/
 theorem envelopePointLift_residueFieldMap_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (x : X) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (x : X) :
     IsIso (f.residueFieldMap (envelopePointLift f hcd x)) := (Classical.choose_spec (hcd x)).2
 
 /-! ### Lifting a cycle -/
@@ -129,32 +129,32 @@ theorem envelopePointLift_residueFieldMap_isIso {X Y : Scheme.{u}} (f : Y ⟶ X)
 open scoped Classical in
 /-- The coefficient function of the lifted cycle: it carries the coefficient of `c` at `f y` to
 the chosen preimage of `f y`, and vanishes at every other point. -/
-def envelopeLiftCycleCoeff {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f)
+def envelopeLiftCycleCoeff {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f)
     (c : AlgebraicCycle X ℤ) (y : Y) : ℤ :=
   if envelopePointLift f hcd (f.base y) = y then c (f.base y) else 0
 
 /-- At a point which is the chosen preimage of its own image, the lifted coefficient is the
 coefficient of `c` at that image. -/
 theorem envelopeLiftCycleCoeff_of_eq {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
     (hy : envelopePointLift f hcd (f.base y) = y) :
     envelopeLiftCycleCoeff f hcd c y = c (f.base y) := ite_eq_left hy
 
 /-- At every other point the lifted coefficient vanishes. -/
 theorem envelopeLiftCycleCoeff_of_ne {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
     (hy : envelopePointLift f hcd (f.base y) ≠ y) :
     envelopeLiftCycleCoeff f hcd c y = 0 := ite_eq_right hy
 
 /-- A point where the lifted coefficient is nonzero is the chosen preimage of its image. -/
 private theorem envelopePointLift_eq_of_envelopeLiftCycleCoeff_ne_zero {X Y : Scheme.{u}}
-    (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
+    (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) {y : Y}
     (hy : envelopeLiftCycleCoeff f hcd c y ≠ 0) : envelopePointLift f hcd (f.base y) = y :=
   of_not_not fun h ↦ hy (envelopeLiftCycleCoeff_of_ne f hcd c h)
 
 /-- The lifted coefficient function has locally finite support. -/
 theorem envelopeLiftCycleCoeff_locallyFiniteSupport {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) :
     LocallyFiniteSupport (envelopeLiftCycleCoeff f hcd c) := by
   classical
   intro y
@@ -175,7 +175,7 @@ theorem envelopeLiftCycleCoeff_locallyFiniteSupport {X Y : Scheme.{u}} (f : Y �
 
 /-- The lift of a cycle along a completely decomposed morphism: the cycle on `Y` with the
 coefficients of `Stacks.Chow.envelopeLiftCycleCoeff`. -/
-def envelopeLiftCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomposed f)
+def envelopeLiftCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : AlgebraicGeometry.IsCompletelyDecomposed f)
     (c : AlgebraicCycle X ℤ) : AlgebraicCycle Y ℤ where
   toFun := envelopeLiftCycleCoeff f hcd c
   supportWithinDomain' := by simp
@@ -186,13 +186,13 @@ def envelopeLiftCycle {X Y : Scheme.{u}} (f : Y ⟶ X) (hcd : IsCompletelyDecomp
 `Stacks.Chow.envelopeLiftCycleCoeff f hcd c y`. -/
 @[simp]
 theorem envelopeLiftCycle_apply {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hcd : IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) (y : Y) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (c : AlgebraicCycle X ℤ) (y : Y) :
     envelopeLiftCycle f hcd c y = envelopeLiftCycleCoeff f hcd c y := rfl
 
 /-- The lift of a `k`-cycle is a `k`-cycle. -/
 theorem envelopeLiftCycle_mem_cyclesOfDimension (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [LocallyOfFiniteType f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
     envelopeLiftCycle f hcd c.val ∈ cyclesOfDimension C (f ≫ sX) k := by
   classical
   rw [mem_cyclesOfDimension_iff_forall_point]
@@ -211,14 +211,14 @@ theorem envelopeLiftCycle_mem_cyclesOfDimension (C : ChowSituation.{u}) {X Y : S
 `Z_k(X) → Z_k(Y)`. -/
 def envelopeCycleLift (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (f : Y ⟶ X) [LocallyOfFiniteType f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
     CycleGroup C (f ≫ sX) k :=
   ⟨envelopeLiftCycle f hcd c.val, envelopeLiftCycle_mem_cyclesOfDimension C sX f hcd k c⟩
 
 /-- Proper pushforward of the lift of a cycle is the cycle itself. -/
 theorem envelopeCycleLift_pushforward (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : Y ⟶ X) [IsProper f]
-    (hcd : IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed f) (k : ℤ) (c : CycleGroup C sX k) :
     properPushforward C (f ≫ sX) sX f rfl k (envelopeCycleLift C sX f hcd k c) = c := by
   classical
   apply Subtype.ext
@@ -259,7 +259,7 @@ theorem envelopeCycleLift_pushforward (C : ChowSituation.{u}) {X Y : Scheme.{u}}
 
 /-- Proper pushforward on Chow groups along an envelope `f : Y ⟶ X` is surjective. -/
 theorem envelope_chow_surjective (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S)
-    [LocallyOfFiniteType sX] (f : Y ⟶ X) (hf : IsEnvelope f) (k : ℤ)
+    [LocallyOfFiniteType sX] (f : Y ⟶ X) (hf : AlgebraicGeometry.IsEnvelope f) (k : ℤ)
     (hfac : letI : IsProper f := hf.isProper
       ProperPushforwardFactorsThroughRationalEquivalence C (f ≫ sX) sX f rfl k) :
     letI : IsProper f := hf.isProper

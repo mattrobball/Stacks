@@ -149,8 +149,8 @@ essential image of the derived direct image `Rε_*`, the canonical map `c^{K'}_{
 Stacks 0F16 for the coarser topology is an isomorphism. -/
 @[stacks 0F19]
 theorem isCSquareIso_ofLe_of_isPushout (sq : Square S.C)
-    (hpushout : (sq.map (Sheaf.sheafifiedYoneda S.J)).IsPushout)
-    (hmono : Mono ((Sheaf.sheafifiedYoneda S.J).map sq.f₁₂))
+    (hpushout : (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda S.J)).IsPushout)
+    (hmono : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda S.J).map sq.f₁₂))
     (Rε : DerivedCategory (SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) ⥤
       DerivedCategory (SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf (S.ofLe h).O)))
     (η : letI := (modulePushforward_additive.{u, v, w, r} h

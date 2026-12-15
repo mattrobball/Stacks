@@ -107,16 +107,18 @@ to `α` once more: `AlgebraicGeometry.surjective_sectionsLinearMap_of_epi` and
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.OneStepDevissage
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 variable (D : OneStepDevissage f F s)
 
@@ -247,10 +249,10 @@ downstairs, are the sections of the original module with scalars restricted alon
 Both module structures are the restriction of scalars, so the equivalence is the identity; it
 exists to launder the two spellings, the one `AlgebraicGeometry.Scheme.Modules` produces for a
 direct image and the `Module.compHom` one `Module.CompleteDevissage` is stated in. -/
-public def pushforwardSectionsEquiv {Y Z : Scheme.{u}} (π : Z ⟶ Y) (G : Z.Modules) :
+public def pushforwardSectionsEquiv {Y Z : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ Y) (G : Z.Modules) :
     letI : Module Γ(Y, (⊤ : Y.Opens)) Γ(G, (⊤ : Z.Opens)) :=
       Module.compHom Γ(G, (⊤ : Z.Opens)) π.appTop.hom
-    Γ((Scheme.Modules.pushforward π).obj G, (⊤ : Y.Opens)) ≃ₗ[Γ(Y, (⊤ : Y.Opens))]
+    Γ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G, (⊤ : Y.Opens)) ≃ₗ[Γ(Y, (⊤ : Y.Opens))]
       Γ(G, (⊤ : Z.Opens)) :=
   letI : Module Γ(Y, (⊤ : Y.Opens)) Γ(G, (⊤ : Z.Opens)) :=
     Module.compHom Γ(G, (⊤ : Z.Opens)) π.appTop.hom
@@ -264,9 +266,10 @@ public def pushforwardSectionsEquiv {Y Z : Scheme.{u}} (π : Z ⟶ Y) (G : Z.Mod
 end AlgebraicGeometry.OneStepDevissage
 
 namespace AlgebraicGeometry.DevissageStage
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **The map of modules induced by the free map of a stage of a complete dévissage.**
 
@@ -298,6 +301,7 @@ public def sectionsAlpha (stage : DevissageStage f F s) :
 end AlgebraicGeometry.DevissageStage
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The prime of `Γ(Y, ⊤)` corresponding to a generic point of the fibre of `g` over `s` is the
 extension `rΓ(Y, ⊤)` of the prime `r` corresponding to `s`.**
@@ -305,13 +309,13 @@ extension `rΓ(Y, ⊤)` of the prime `r` corresponding to `s`.**
 This is the scheme-theoretic reading of `Ideal.eq_map_of_mem_fiber_of_fiber_le`: the canonical
 isomorphism `Y ≅ Spec Γ(Y, ⊤)` carries the fibre of `g` over `s` to the fibre of
 `Spec Γ(Y, ⊤) → Spec Γ(S, ⊤)` over `r`, and specializations to containments of primes. -/
-public theorem asIdeal_isoSpec_hom_fiberι_eq_map {Y S : Scheme.{u}} (g : Y ⟶ S) [IsAffine Y]
-    [IsAffine S] (s : S) (ξ : g.fiber s) (hξ : IsGenericPoint ξ Set.univ)
+public theorem asIdeal_isoSpec_hom_fiberι_eq_map {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.IsAffine S] (s : S) (ξ : g.fiber s) (hξ : IsGenericPoint ξ Set.univ)
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r)
     [Algebra Γ(S, (⊤ : S.Opens)) Γ(Y, (⊤ : Y.Opens))]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(Y, (⊤ : Y.Opens)) = (g.appTop).hom)
     [Algebra.Smooth Γ(S, (⊤ : S.Opens)) Γ(Y, (⊤ : Y.Opens))]
-    [GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
+    [AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ(S, (⊤ : S.Opens)) Γ(Y, (⊤ : Y.Opens)))))] :
     (Y.isoSpec.hom (g.fiberι s ξ)).asIdeal =
       Ideal.map (algebraMap Γ(S, (⊤ : S.Opens)) Γ(Y, (⊤ : Y.Opens))) r := by
@@ -320,8 +324,8 @@ public theorem asIdeal_isoSpec_hom_fiberι_eq_map {Y S : Scheme.{u}} (g : Y ⟶ 
       S.isoSpec.hom (g y) := by
     intro y
     rw [halg]
-    change Spec.map g.appTop (Y.isoSpec.hom y) = _
-    rw [← Scheme.Hom.comp_apply, Scheme.isoSpec_hom_naturality g, Scheme.Hom.comp_apply]
+    change AlgebraicGeometry.Spec.map g.appTop (Y.isoSpec.hom y) = _
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.isoSpec_hom_naturality g, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hfib : ∀ ξ' : g.fiber s, g (g.fiberι s ξ') = s := by
     intro ξ'
     have h : g.fiberι s ξ' ∈ g ⁻¹' {s} := (g.range_fiberι s) ▸ Set.mem_range_self ξ'
@@ -332,9 +336,9 @@ public theorem asIdeal_isoSpec_hom_fiberι_eq_map {Y S : Scheme.{u}} (g : Y ⟶ 
   · rw [hnat, hfib, hs]
   · intro q' hq'
     have hhom : Y.isoSpec.hom (Y.isoSpec.inv q') = q' :=
-      (Scheme.homeoOfIso Y.isoSpec).apply_symm_apply q'
+      (AlgebraicGeometry.Scheme.homeoOfIso Y.isoSpec).apply_symm_apply q'
     have hgy : g (Y.isoSpec.inv q') = s := by
-      refine (Scheme.homeoOfIso S.isoSpec).injective ?_
+      refine (AlgebraicGeometry.Scheme.homeoOfIso S.isoSpec).injective ?_
       change S.isoSpec.hom _ = S.isoSpec.hom s
       rw [← hnat, hhom, hq', hs]
     obtain ⟨ξ', hξ'⟩ : Y.isoSpec.inv q' ∈ Set.range (g.fiberι s) := by
@@ -348,8 +352,8 @@ public theorem asIdeal_isoSpec_hom_fiberι_eq_map {Y S : Scheme.{u}} (g : Y ⟶ 
 
 namespace DevissageStage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {s : S}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **The generic-fibre condition of a stage is the bijectivity condition of an algebraic
 stage.** The map of modules induced by the free map of a stage of a complete dévissage becomes
@@ -358,7 +362,7 @@ bijective after base change to the residue field of the extended prime `rΓ(Y, �
 This is the last of the twelve items of Stacks 05HX for the stage
 `AlgebraicGeometry.OneStepDevissage.toDevissageStage` builds, and the shape in which that
 definition takes it. -/
-public theorem fiber_bijective_sectionsAlpha [IsAffine S] (stage : DevissageStage f F s)
+public theorem fiber_bijective_sectionsAlpha [AlgebraicGeometry.IsAffine S] (stage : DevissageStage f F s)
     (r : Ideal Γ(S, ⊤)) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r) :
     letI := stage.oneStep.algebraSmooth
     letI : Module Γ(stage.oneStep.Y, ⊤) Γ(stage.oneStep.G, ⊤) :=
@@ -372,16 +376,16 @@ public theorem fiber_bijective_sectionsAlpha [IsAffine S] (stage : DevissageStag
     Module.compHom Γ(stage.oneStep.G, ⊤) stage.oneStep.π.appTop.hom
   have _ : (Ideal.map (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)) r).IsPrime :=
     stage.oneStep.map_isPrime_g_appTop r
-  have hY : IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
-  have hZ : IsAffine stage.oneStep.Z := stage.oneStep.affine_Z
-  have hfin : IsFinite stage.oneStep.π := stage.oneStep.finite
+  have hY : AlgebraicGeometry.IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
+  have hZ : AlgebraicGeometry.IsAffine stage.oneStep.Z := stage.oneStep.affine_Z
+  have hfin : AlgebraicGeometry.IsFinite stage.oneStep.π := stage.oneStep.finite
   have hqG : stage.oneStep.G.IsQuasicoherent := stage.oneStep.quasi_coherent_G
   have := Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom
     stage.oneStep.π stage.oneStep.G
   have hsm : Algebra.Smooth Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤) :=
     stage.oneStep.algebraSmooth_g_appTop
-  have hgi : GeometricallyIrreducible
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(stage.oneStep.Y, ⊤)))) :=
     stage.oneStep.geometricallyIrreducible_specMap_algebraMap
   have hp := asIdeal_isoSpec_hom_fiberι_eq_map stage.oneStep.g s stage.genericPoint
     stage.genericPoint_spec r hr (RingHom.algebraMap_toAlgebra _)
@@ -487,7 +491,7 @@ public def cokerSectionsEquiv (stage : DevissageStage f F s) :
   letI := stage.oneStep.algebraSmooth
   letI : Module Γ(stage.oneStep.Y, ⊤) Γ(stage.oneStep.G, ⊤) :=
     Module.compHom Γ(stage.oneStep.G, ⊤) stage.oneStep.π.appTop.hom
-  letI : ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsQuasicoherent :=
+  letI : ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom _ _
   (Submodule.Quotient.equiv _ _
       (OneStepDevissage.pushforwardSectionsEquiv stage.oneStep.π stage.oneStep.G)
@@ -499,3 +503,4 @@ end DevissageStage
 end AlgebraicGeometry
 
 end
+end Stacks

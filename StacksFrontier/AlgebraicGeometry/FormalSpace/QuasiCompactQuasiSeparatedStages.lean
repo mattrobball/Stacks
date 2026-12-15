@@ -59,15 +59,17 @@ relation. These invariant stages form a monotone system indexed by the same dire
 * [Stacks Project, Tag 0AJE](https://stacks.math.columbia.edu/tag/0AJE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading a sheaf morphism out of a sheafified representable as a presheaf morphism -/
 
@@ -163,18 +165,18 @@ theorem isPullback_uliftYonedaHom {T T' : BigFppfOver B S hS} {Z Z' : FppfSheaf 
 /-- The scheme-theoretic image of a morphism of the big fppf site of `S` with affine target is
 affine. -/
 theorem isAffine_schemeImageObj {W T : BigFppfOver B S hS} (a : W ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Space.schemeImageObj B S hS a)) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Space.schemeImageObj B S hS a)) := by
   have _ := hT
-  exact (IsClosedImmersion.isAffine_surjective_of_isAffine
+  exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (((BigFppfOver.toScheme B S hS).map a).imageι)).1
 
 /-- A morphism of the big fppf site of `S` out of a quasi-compact object dominates its
 scheme-theoretic image scheme-theoretically, when the target is affine. -/
 theorem isSchemeTheoreticallyDominant_toSchemeImageObj {W T : BigFppfOver B S hS} (a : W ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hW : CompactSpace ((BigFppfOver.toScheme B S hS).obj W)) :
-    IsSchemeTheoreticallyDominant
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant
       ((BigFppfOver.toScheme B S hS).map (Space.toSchemeImageObj B S hS a)) := by
   have _ := hW
   exact Space.isSchemeTheoreticallyDominant_of_factor_schemeImage B S hS a
@@ -206,7 +208,7 @@ theorem isEtaleEquivalenceRelation_of_isKernelPair {Z R : BigFppfOver B S hS} (t
     EquivalenceRelation.isEquivalenceRelation
       (IsKernelPair.equivalenceRelation g (H.map t) (H.map r)
         (pullback.isLimit (H.map r) (H.map t)) hkp)
-  obtain ⟨esite⟩ := (isEquivalenceRelation_of_map H t r hpre).nonempty_equivalenceRelation
+  obtain ⟨esite⟩ := (CategoryTheory.isEquivalenceRelation_of_map H t r hpre).nonempty_equivalenceRelation
   have hsymm : esite.s ≫ esite.s = 𝟙 R := by
     refine esite.right_cancellation _ _ ?_ ?_
     · rw [Category.assoc, esite.symmetry₁, esite.symmetry₂, Category.id_comp]
@@ -299,7 +301,7 @@ include hD in
 theorem isThickening_stageMap (i : I) :
     (MorphismProperty.relative (fppfYoneda B S hS)
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (stageMap' B S hS D e i) :=
   isThickening_colimitι B S hS D hD Y e.symm i
@@ -324,7 +326,7 @@ include hD in
 representable thickening. -/
 theorem relative_isThickening_uliftYonedaHom_stageMap (i : I) :
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       (uliftYonedaHom B S hS (stageMap' B S hS D e i)) :=
   MorphismProperty.RespectsIso.precomp _
@@ -340,23 +342,23 @@ theorem relative_isClosedImmersion_stageSub {j : I} {Z : BigFppfOver B S hS}
     (zq : Z ⟶ stageObj B S hS D j)
     (hzq : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map zq)) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
       ((uliftYoneda.{u + 1}).map zq ≫ uliftYonedaHom B S hS (stageMap' B S hS D e j)) := by
   have _ : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   refine MorphismProperty.IsStableUnderComposition.comp_mem _ _
     (MorphismProperty.relative_map hzq) ?_
   have hle : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     fun _ _ k hk ↦ hk.1
   exact MorphismProperty.relative_monotone hle _
@@ -404,8 +406,8 @@ noncomputable def overlapTransition {i j : I} (g : i ⟶ j) :
 
 /-- The scheme underlying an affine object of the site is affine. -/
 private theorem isAffine_toScheme_inclusion_obj (A : BigAffineFppf B S hS) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj A)) := by
-  change IsAffine ((BigAffineFppf.toScheme B S hS).obj A)
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj A)) := by
+  change AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj A)
   infer_instance
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
@@ -455,7 +457,7 @@ theorem exists_factor_stageMap {T : BigFppfOver B S hS}
   let J := BigFppfOver.topology B S hS
   let F := fppfYoneda B S hS
   let _ := hT
-  have hUqc : J.IsQuasiCompactObject T :=
+  have hUqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J T) :=
     isQuasiCompactObject_over_of_compact_scheme B S hS T
   obtain ⟨j, h, hh⟩ := compact_map_factors_through_filtered_colimit
     (D ⋙ BigAffineFppf.inclusion B S hS ⋙ F)
@@ -473,13 +475,13 @@ kernel pair of the composite `Z ⟶ Y ⟶ X` with étale projections — the res
 étale equivalence relation `Y ×_X Y`. -/
 theorem exists_invariantStage (hqs : IsQuasiSeparated B S hS X)
     (hcet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) c.hom)
     (i : I) :
     ∃ (j : I) (Z R : BigFppfOver B S hS) (zq : Z ⟶ stageObj B S hS D j)
       (si : stageObj B S hS D i ⟶ Z) (t r : R ⟶ Z)
       (l : overlapObj B S hS D e c hc i ⟶ Z),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
       AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map zq) ∧
       (uliftYoneda.{u + 1}).map si ≫
           ((uliftYoneda.{u + 1}).map zq ≫ uliftYonedaHom B S hS (stageMap' B S hS D e j)) =
@@ -498,7 +500,7 @@ theorem exists_invariantStage (hqs : IsQuasiSeparated B S hS X)
       (uliftYoneda.{u + 1}).map l ≫
           ((uliftYoneda.{u + 1}).map zq ≫ uliftYonedaHom B S hS (stageMap' B S hS D e j)) =
         uliftYonedaHom B S hS (overlapToSheaf B S hS D e c hc i) ∧
-      IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map l) := by
+      AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map l) := by
   classical
   let F := fppfYoneda B S hS
   let G := BigFppfOver.toScheme B S hS
@@ -513,7 +515,7 @@ theorem exists_invariantStage (hqs : IsQuasiSeparated B S hS X)
     (overlapToSheaf B S hS D e c hc i)
   have haffj := isAffine_toScheme_inclusion_obj B S hS (D.obj j)
   set Z := Space.schemeImageObj B S hS a with hZdef
-  have haffZ : IsAffine (G.obj Z) := isAffine_schemeImageObj B S hS a haffj
+  have haffZ : AlgebraicGeometry.IsAffine (G.obj Z) := isAffine_schemeImageObj B S hS a haffj
   let zq : Z ⟶ stageObj B S hS D j := Space.schemeImageObjι B S hS a
   let l : overlapObj B S hS D e c hc i ⟶ Z := Space.toSchemeImageObj B S hS a
   have hlzq : l ≫ zq = a := Space.toSchemeImageObj_comp_schemeImageObjι B S hS a
@@ -528,12 +530,12 @@ theorem exists_invariantStage (hqs : IsQuasiSeparated B S hS X)
   have hlz : H.map l ≫ z = p := by
     rw [hzdef, ← Category.assoc, ← H.map_comp, hlzq, hap]
   have hclosed : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) G).relative H z :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).relative H z :=
     relative_isClosedImmersion_stageSub B S hS D hD e zq
       (Space.isClosedImmersion_schemeImageObjι B S hS a)
-  have hdom : IsSchemeTheoreticallyDominant (G.map l) :=
+  have hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant (G.map l) :=
     isSchemeTheoreticallyDominant_toSchemeImageObj B S hS a haffj hWcompact
-  have hlqc : QuasiCompact (G.map l) := inferInstance
+  have hlqc : AlgebraicGeometry.QuasiCompact (G.map l) := inferInstance
   obtain ⟨R, t, r, hrel, hker, hret⟩ :=
     Space.exists_invariantImage_relation B S hS c.hom hcet s p
       (overlapToStage B S hS D e c hc i) hp z hclosed l hdom hlqc hlz
@@ -557,7 +559,7 @@ inclusions `Z_i ⊆ Y` such that
   through `Z_i`. -/
 theorem exists_invariantStageSystem (hqs : IsQuasiSeparated B S hS X)
     (hcet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) c.hom) :
     ∃ (Z : I → BigFppfOver B S hS) (z : ∀ i, (fppfYoneda B S hS).obj (Z i) ⟶ Y),
       (∀ i, Space.IsRepresentableThickeningULift.{u + 1} B S hS
@@ -616,3 +618,4 @@ end Stages
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

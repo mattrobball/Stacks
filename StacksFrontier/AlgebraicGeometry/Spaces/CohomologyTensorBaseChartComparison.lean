@@ -107,13 +107,14 @@ No declaration here carries a `stacks` tag.
 * [Stacks Project, Tag 058G](https://stacks.math.columbia.edu/tag/058G)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_tensorByBaseChartModule
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 open Stacks.FlatDevissage
 open Stacks.SheafOfModules.Tensor (ringSheaf)
@@ -126,6 +127,7 @@ noncomputable section
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A functor linear over `S` is linear over any commutative ring mapping to `S`**, for the
 linear structures `CategoryTheory.Linear.ofRingHom` puts on its source and target: a scalar acts
@@ -145,6 +147,7 @@ theorem linear_ofRingHom {R S : Type*} [CommRing R] [CommRing S] {C D : Type*}
 end CategoryTheory.Functor
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Restriction of scalars along `g : S ⟶ T` is `R`-linear** when `S` and `T` are read over
 `R` through a ring map `φ : R ⟶ S` and its composite with `g`: a scalar acts on a `T`-module by
@@ -171,8 +174,9 @@ theorem linear_restrictScalars_base {R T : Type*} [CommRing R] [CommRing T] (g :
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The ring map `A ⟶ Γ(Y, 𝒪_Y)`**: the inverse of the chart equivalence
@@ -284,10 +288,10 @@ theorem linear_cohomologyTensorFunctor (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     letI := linearOfHom (baseChartRing B S hS Y V₀) (SmallEtale.topology B S hS X.obj)
       (structureSheaf B S hS X.obj X.property) (baseChartCoefficientMap B S hS f hV₀)
-    letI := Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
+    letI := CategoryTheory.Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj))
       (baseChartGlobalSectionRingHom B S hS f hV₀)
-    letI := Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
+    letI := CategoryTheory.Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj))
       (baseChartBaseRingHom B S hS Y hV₀)
     Functor.Linear (baseChartRing B S hS Y V₀)
@@ -296,16 +300,16 @@ theorem linear_cohomologyTensorFunctor (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y
   let : Linear (baseChartRing B S hS Y V₀) (Modules.{u, u} B S hS X.obj X.property) :=
     linearOfHom (baseChartRing B S hS Y V₀) (SmallEtale.topology B S hS X.obj)
       (structureSheaf B S hS X.obj X.property) (baseChartCoefficientMap B S hS f hV₀)
-  let := Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
+  let := CategoryTheory.Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
     (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).obj))
     (baseChartGlobalSectionRingHom B S hS f hV₀)
-  let := Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
+  let := CategoryTheory.Linear.ofRingHom (D := ModuleCat.{u + 1} (RingCat.sectionsSubring
     (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj))
     (baseChartBaseRingHom B S hS Y hV₀)
   have hGS : Functor.Linear (baseChartRing B S hS Y V₀)
       (globalSectionsFunctor.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)) :=
-    Functor.linear_ofRingHom (baseChartGlobalSectionRingHom B S hS f hV₀)
+    CategoryTheory.Functor.linear_ofRingHom (baseChartGlobalSectionRingHom B S hS f hV₀)
       (globalSectionsFunctor.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
   have := ModuleCat.linear_restrictScalars_comp.{u + 1}
@@ -332,7 +336,7 @@ colimits of that size with nothing assumed of `X`; the cohomological factor pres
 ones by **Stacks 073E**, in the form
 `AlgebraicGeometry.Space.preservesColimit_cohomologyOverBase`; and restriction of scalars
 preserves all colimits, being a left adjoint to coextension of scalars. -/
-theorem preservesFilteredColimitsOfSize_cohomologyTensorFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesFilteredColimitsOfSize_cohomologyTensorFunctor (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y.obj} (hV₀ : IsTerminal V₀)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -389,7 +393,7 @@ The three structural hypotheses the comparison needs are the three results above
 `A`-linearity and preservation of filtered colimits indexed by a category in `Type u`.  The last
 is the only one that assumes anything of `X`, and what it assumes is what **Stacks 073E**
 assumes: quasi-compactness and absolute quasi-separatedness. -/
-def cohomologyTensorComparison (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+def cohomologyTensorComparison (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     {V₀ : SmallEtale B S hS Y.obj} (hV₀ : IsTerminal V₀)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -419,7 +423,7 @@ def cohomologyTensorComparison (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
 `M ↦ H^i(X, 𝓕 ⊗_A M)`: a flat module is a filtered colimit of finite free ones, both sides
 commute with such colimits, and at the free module of rank one the comparison is the right
 unitor. -/
-theorem isIso_cohomologyTensorComparison_app_of_flat (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_cohomologyTensorComparison_app_of_flat (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) {V₀ : SmallEtale B S hS Y.obj} (hV₀ : IsTerminal V₀)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -443,3 +447,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

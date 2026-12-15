@@ -217,14 +217,16 @@ to them.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -242,6 +244,7 @@ theorem isIso_app_of_isIso {A D : GradedAlgebra.{t, a} R} (φ : A ⟶ D) (hφ : 
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The category-theoretic steps, at a readable size -/
 
@@ -263,7 +266,7 @@ private theorem comp_fac {C : Type*} [Category C] {W Y₁ Y₂ Y₃ Y₄ Y₅ : 
     (a ≫ b) ≫ c ≫ d = a ≫ e ≫ m := by
   rw [← hm, Category.assoc, ← Category.assoc b, h, Category.assoc]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' Z' : AlgebraicSpaces B S hS}
 
 /-! ### The ambient comparison of a square -/
@@ -449,3 +452,4 @@ theorem isIso_conormalAlgebraSquareMapOfPullbackHom_app_of_isIso_ambientComparis
 end AlgebraicGeometry.Space
 
 end
+end Stacks

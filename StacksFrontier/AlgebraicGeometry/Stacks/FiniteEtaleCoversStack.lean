@@ -45,15 +45,17 @@ fibre product, so it is settled by the two projections.
 * [Stacks Project, Tag 0BLZ](https://stacks.math.columbia.edu/tag/0BLZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factorisations through a base change -/
 
@@ -315,8 +317,8 @@ compatibly over a covering sieve of the base glue. -/
   sieve glue. Condition (1) is `AlgebraicGeometry.finiteEtaleProjection_isFibered`."]
 theorem finiteEtaleProjection_isMorSheaf (U : BigFppfOver B S hS)
     (x y : (finiteEtaleProjection B S hS).Fiber U) :
-    Functor.IsMorSheaf (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS) U x y := by
-  refine Functor.isMorSheaf_of_locallyEqual_of_amalgamation
+    CategoryTheory.Functor.IsMorSheaf (finiteEtaleProjection B S hS) (BigFppfOver.topology B S hS) U x y := by
+  refine CategoryTheory.Functor.isMorSheaf_of_locallyEqual_of_amalgamation
     (fun h ↦ finiteEtaleProjection_eq_of_locallyEqual B S hS h) ?_ U x y
   intro a b u R hRmem F hFbase hFcomp
   exact finiteEtaleProjection_exists_glue B S hS u hRmem F hFbase hFcomp
@@ -324,3 +326,4 @@ theorem finiteEtaleProjection_isMorSheaf (U : BigFppfOver B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

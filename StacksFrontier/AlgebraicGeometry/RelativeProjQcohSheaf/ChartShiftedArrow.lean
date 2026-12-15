@@ -107,8 +107,8 @@ that the underlying element is the summand inclusion itself. This is the module-
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.AlgebraicGeometry.ProjShiftedSections
   (pullbackDegreeN pullbackDegreeN_add pullbackDegreeN_smul_appTop structureCompositeSharp)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -219,7 +219,7 @@ def arrow [IsAffine S] (k : ℤ) :
 section**, which is what characterises it: a morphism out of `f^*ℳ_k` over an affine base is
 determined by its values there. -/
 theorem arrow_pullbackUnit [IsAffine S] (k : ℤ) (x : Γ(𝔐.piece k, ⊤)) :
-    (arrow 𝔐 h k).val.app ((opensMap (baseHom A h).toLRSHom.toShHom).op.obj (op ⊤))
+    (arrow 𝔐 h k).val.app ((RingedSpaceModuleAdjunction.opensMap (baseHom A h).toLRSHom.toShHom).op.obj (op ⊤))
         (pullbackUnit (baseHom A h).toLRSHom.toShHom (𝔐.piece k) (op ⊤) x)
       = pullbackDegreeN (A.grading (⊤ : S.Opens)) (𝔐.sectionModuleGrading (⊤ : S.Opens)) h k
           (ofPiece 𝔐 k x) := by

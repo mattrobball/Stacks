@@ -50,6 +50,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -59,7 +60,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -83,8 +84,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Amalgamations from the fppf sheaf property -/
 
@@ -182,7 +184,7 @@ theorem existsUnique_amalgamation_of_isFppfSheafOver (hR : IsFppfSheafOver R)
       (CostructuredArrow.hom_ext _ _ (by
         change h ≫ 𝟙 _ = 𝟙 Z ≫ h
         rw [Category.comp_id, Category.id_comp])) g', ht' h hh]
-    exact FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+    exact CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
       (by rw [← op_comp, restrictTestPointInv_hom, op_id]) _
   · have h₁ := hu ⟨y₀, R.map (pointTestSchemeIso T).hom.op g₁⟩ (fun Z h hh => by
       change (⟨Y.obj.map h.op y₀, R.map (pointTestHom h rfl).op
@@ -196,7 +198,7 @@ theorem existsUnique_amalgamation_of_isFppfSheafOver (hR : IsFppfSheafOver R)
     have h₂ : R.map (pointTestSchemeIso T).hom.op g₁ = g' :=
       eq_of_heq (Sigma.mk.inj_iff.1 h₁).2
     rw [← h₂]
-    exact (FunctorToTypes.map_map_eq_self_of_comp_eq_id R
+    exact (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R
       (pointTestSchemeIso T).op.hom_inv_id g₁).symm
 
 /-- **Amalgamations over a test scheme lying over an affine test scheme.**  Let `T` be a test
@@ -205,10 +207,10 @@ factoring through `a`.  If the restriction of `R` to the test schemes over the a
 `A` is an fppf sheaf, then a compatible family on a sieve `𝒮` of `T` whose pullback to `Z₀`
 covers has exactly one amalgamation over `Z₀`. -/
 theorem existsUnique_amalgamation_of_affine
-    (haff : ∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (haff : ∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsFppfSheafOver ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙ R))
     (T : SchemesOver Y) {A Z₀ : BigFppfOver B S hS} (a : A ⟶ T.left)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A)) (k₀ : Z₀ ⟶ A) (h₀ : Z₀ ⟶ T.left)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)) (k₀ : Z₀ ⟶ A) (h₀ : Z₀ ⟶ T.left)
     (e₀ : k₀ ≫ a = h₀) (𝒮 : Sieve T.left)
     (h𝒮 : 𝒮.pullback h₀ ∈ BigFppfOver.topology B S hS Z₀)
     (r : ∀ ⦃Z : BigFppfOver B S hS⦄ (h : Z ⟶ T.left), 𝒮.arrows h →
@@ -271,7 +273,7 @@ theorem existsUnique_amalgamation_of_affine
         (CostructuredArrow.hom_ext _ _ (hlr k)) g₁).trans
           (congrArg (R.map (φ k).op) (hg₁ k _ rfl hk))
     rw [← h₁]
-    exact (FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hψ, op_id]) g₁).symm
+    exact (CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hψ, op_id]) g₁).symm
 
 end Amalgamation
 
@@ -309,14 +311,14 @@ def IsZariskiSheafOver : Prop :=
 on the test schemes over `Y` which is a Zariski sheaf (`hZ`) and whose restriction to the test
 schemes over every affine test scheme is an fppf sheaf (`haff`) is an fppf sheaf over `Y`. -/
 theorem isFppfSheafOver_of_isZariskiSheafOver (hZ : IsZariskiSheafOver R)
-    (haff : ∀ V : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
+    (haff : ∀ V : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.left) →
       IsFppfSheafOver ((CostructuredArrow.map (S := schemeSpaceFunctor B S hS) V.hom).op ⋙ R)) :
     IsFppfSheafOver R := by
   refine isFppfSheafOver_of_amalgamation R fun T 𝒮 h𝒮 r hr => ?_
   let X₀ := (BigFppfOver.toScheme B S hS).obj T.left
   let V : X₀.affineOpens → T.left.left.obj.Opens := fun i => i.val
-  have hV : iSup V = ⊤ := iSup_affineOpens_eq_top X₀
-  have ha : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hV : iSup V = ⊤ := AlgebraicGeometry.iSup_affineOpens_eq_top X₀
+  have ha : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (BigFppfOver.openSubObj B S hS T.left (V i))) := fun i => i.property
   have hpull : ∀ {Z : BigFppfOver B S hS} (h : Z ⟶ T.left),
       𝒮.pullback h ∈ BigFppfOver.topology B S hS Z := fun h =>
@@ -402,7 +404,7 @@ theorem isFppfSheafOver_of_isZariskiSheafOver (hZ : IsZariskiSheafOver R)
     have hι : ι₀ ≫ restrictTestHom T (𝟙 T.left) = 𝟙 _ :=
       CostructuredArrow.hom_ext _ _ (Category.comp_id _)
     have hG'0 : R.map ι₀.op (R.map (restrictTestHom T (𝟙 T.left)).op G') = G' :=
-      FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hι, op_id]) G'
+      CategoryTheory.FunctorToTypes.map_map_eq_self_of_comp_eq_id R (by rw [← op_comp, hι, op_id]) G'
     rw [← hG'0]
     congr 1
     refine hGu _ fun i => hgu i _ fun Z m h' e hh => ?_
@@ -469,3 +471,4 @@ theorem relativeDerivedHomRepresentableOfFibres_of_dual_of_zariskiGluing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

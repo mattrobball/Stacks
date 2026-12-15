@@ -57,19 +57,19 @@ variable {X : TopCat.{u}} {O : X.Presheaf CommRingCat.{u}}
 
 /-- The multiplicative subset of the stalk `O_x` consisting of the germs represented, on some
 open neighbourhood `U` of `x`, by a section belonging to `S(U)`. -/
-noncomputable def stalk (S : O.SubmonoidPresheaf) (x : X) : Submonoid (O.stalk x) :=
+noncomputable def _root_.Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk (S : O.SubmonoidPresheaf) (x : X) : Submonoid (O.stalk x) :=
   ⨆ (U : Opens X) (hx : x ∈ U), (S.obj (op U)).map (O.germ U x hx).hom
 
 /-- The germ at `x` of a section of `S(U)` belongs to the stalk submonoid `S.stalk x`. -/
-private theorem germ_mem_stalk (S : O.SubmonoidPresheaf) {U : Opens X} {x : X} (hx : x ∈ U)
-    {s : O.obj (op U)} (hs : s ∈ S.obj (op U)) : O.germ U x hx s ∈ S.stalk x :=
+private theorem _root_.Stacks.TopCat.Presheaf.SubmonoidPresheaf.germ_mem_stalk (S : O.SubmonoidPresheaf) {U : Opens X} {x : X} (hx : x ∈ U)
+    {s : O.obj (op U)} (hs : s ∈ S.obj (op U)) : O.germ U x hx s ∈ (Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk S x) :=
   Submonoid.mem_iSup_of_mem U (Submonoid.mem_iSup_of_mem hx (Submonoid.mem_map_of_mem _ hs))
 
 end TopCat.Presheaf.SubmonoidPresheaf
 
 namespace Stacks.Presheaf.Localization
 
-open TopCat
+open _root_.TopCat
 
 /-- The stalk of a sectionwise localization of a presheaf of rings is a localization of the
 original stalk at the germs of the prescribed denominators. -/
@@ -78,15 +78,15 @@ theorem localizationPresheaf_stalk_isLocalization
     letI : Algebra (D.O.stalk x) (D.S.localizationPresheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
         D.S.toLocalizationPresheaf).hom.toAlgebra
-    IsLocalization (D.S.stalk x) (D.S.localizationPresheaf.stalk x) := by
+    IsLocalization ((Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x)) (D.S.localizationPresheaf.stalk x) := by
   let : Algebra (D.O.stalk x) (D.S.localizationPresheaf.stalk x) :=
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf).hom.toAlgebra
-  change IsLocalization (D.S.stalk x) (D.S.localizationPresheaf.stalk x)
+  change IsLocalization ((Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x)) (D.S.localizationPresheaf.stalk x)
   let f := ((TopCat.Presheaf.stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf).hom
   have hf (U : Opens D.X) (hx : x ∈ U) (s : D.O.obj (op U)) :
       f (D.O.germ U x hx s) = D.S.localizationPresheaf.germ U x hx (algebraMap _ _ s) :=
     TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx D.S.toLocalizationPresheaf s
-  have hunit : D.S.stalk x ≤ (IsUnit.submonoid (D.S.localizationPresheaf.stalk x)).comap
+  have hunit : (Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x) ≤ (IsUnit.submonoid (D.S.localizationPresheaf.stalk x)).comap
       (algebraMap (D.O.stalk x) (D.S.localizationPresheaf.stalk x)) := by
     refine iSup_le fun U => iSup_le fun hx => ?_
     rw [Submonoid.map_le_iff_le_comap]
@@ -102,7 +102,7 @@ theorem localizationPresheaf_stalk_isLocalization
     rw [← hz]
     obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.surj (D.S.obj (op U)) zU
     refine ⟨⟨D.O.germ U x hx a, ?_⟩, ?_⟩
-    · exact ⟨D.O.germ U x hx s, D.S.germ_mem_stalk hx s.property⟩
+    · exact ⟨D.O.germ U x hx s, (Stacks.TopCat.Presheaf.SubmonoidPresheaf.germ_mem_stalk D.S hx s.property)⟩
     · change _ * f (D.O.germ U x hx s) = f (D.O.germ U x hx a)
       rw [hf, hf]
       change (D.S.localizationPresheaf.germ U x hx).hom zU *
@@ -137,7 +137,7 @@ theorem localizationPresheaf_stalk_isLocalization
     obtain ⟨c, hloc⟩ := (IsLocalization.eq_iff_exists (D.S.obj (op W.unop.val))
       (D.S.localizationPresheaf.obj (op W.unop.val))).mp hij
     refine ⟨⟨D.O.germ W.unop.val x W.unop.property c, ?_⟩, ?_⟩
-    · exact D.S.germ_mem_stalk W.unop.property c.property
+    · exact (Stacks.TopCat.Presheaf.SubmonoidPresheaf.germ_mem_stalk D.S W.unop.property c.property)
     · rw [← ha, ← hb]
       have h := congrArg (D.O.germ W.unop.val x W.unop.property).hom hloc
       rwa [map_mul, map_mul, D.O.germ_res_apply' i' x W.unop.property aU,
@@ -177,16 +177,16 @@ localization of the original stalk at the germs of the prescribed denominators. 
 lemma isLocalization_stalk_localizationSheaf (D : PresheafLocalizationData.{u}) (x : D.X) :
     letI : Algebra (D.O.stalk x) ((localizationSheaf D).presheaf.stalk x) :=
       (toLocalizationSheafStalk D x).hom.toAlgebra
-    IsLocalization (D.S.stalk x) ((localizationSheaf D).presheaf.stalk x) := by
+    IsLocalization ((Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x)) ((localizationSheaf D).presheaf.stalk x) := by
   let : Algebra (D.O.stalk x) ((localizationSheaf D).presheaf.stalk x) :=
     (toLocalizationSheafStalk D x).hom.toAlgebra
-  change IsLocalization (D.S.stalk x) ((localizationSheaf D).presheaf.stalk x)
+  change IsLocalization ((Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x)) ((localizationSheaf D).presheaf.stalk x)
   let : Algebra (D.O.stalk x) (D.S.localizationPresheaf.stalk x) :=
     ((stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf).hom.toAlgebra
   have := localizationPresheaf_stalk_isLocalization D x
   let f : D.S.localizationPresheaf.stalk x ⟶ (localizationSheaf D).presheaf.stalk x :=
     (stalkFunctor CommRingCat x).map
-      (toSheafify (Opens.grothendieckTopology D.X) D.S.localizationPresheaf)
+      (CategoryTheory.toSheafify (Opens.grothendieckTopology D.X) D.S.localizationPresheaf)
   have : IsIso f :=
     stalkFunctor_map_unit_toSheafify_isIso x CommRingCat D.S.localizationPresheaf
   have hf : (stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf ≫ f =
@@ -195,7 +195,7 @@ lemma isLocalization_stalk_localizationSheaf (D : PresheafLocalizationData.{u}) 
   let e : D.S.localizationPresheaf.stalk x ≃ₐ[D.O.stalk x]
       (localizationSheaf D).presheaf.stalk x :=
     .ofCommutes (asIso f).commRingCatIsoToRingEquiv fun r => ConcreteCategory.congr_hom hf r
-  exact IsLocalization.isLocalization_of_algEquiv (M := D.S.stalk x) e
+  exact IsLocalization.isLocalization_of_algEquiv (M := (Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk D.S x)) e
 
 end Stacks.Presheaf.Localization
 

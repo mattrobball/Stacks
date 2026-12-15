@@ -70,9 +70,10 @@ the map of Stacks 0DG3; its invertibility at `E` is the hypothesis of
 * [Stacks Project, Tag 0DG2](https://stacks.math.columbia.edu/tag/0DG2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 -- The slice-category smallness instances `CategoryTheory.small_over` and
 -- `CategoryTheory.locallySmall_over` send the searches for the sheaf pullback's left Kan
@@ -84,8 +85,9 @@ open AlgebraicGeometry.Space
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
 
@@ -119,7 +121,7 @@ instance preservesFiniteLimits_spacesEtaleSitePoint_sheafFiber :
     PreservesFiniteLimits ((spacesEtaleSitePoint z).sheafFiber (A := Ab.{u + 1})) :=
   preservesFiniteLimits_of_natIso
     (Functor.isoWhiskerLeft (sheafToPresheaf _ Ab.{u + 1})
-      (GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1} (spacesEtaleSitePoint z)))
+      (CategoryTheory.GrothendieckTopology.Point.uliftPresheafFiberIso.{u + 1} (spacesEtaleSitePoint z)))
 
 /-- The stalk functor at a geometric point on abelian sheaves on the spaces-étale site is right
 exact, being a left adjoint. -/
@@ -235,20 +237,20 @@ def abelianSheafFiberHomologyDerivedPushforwardIsoOfIsIso
           ((totalRightDerived (smallEtalePushforward T f)).obj E)) ≅
     (DerivedCategory.homologyFunctor Ab.{u + 1} n).obj
       ((totalRightDerived (Sheaf.Γ (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem
-          (pullback f (geometricPointHom x))) Ab.{u + 1})).obj
+          (Limits.pullback f (geometricPointHom x))) Ab.{u + 1})).obj
         ((CategoryTheory.Sites.abelianInverseImage
           (smallEtaleMorphism T (pullback.fst f (geometricPointHom x)))).mapDerivedCategory.obj
             E)) :=
   let Sb := (spacesEtaleSitePoint (geometricPointSpaceBase x)).sheafFiber (A := Ab.{u + 1})
   (abelianSheafFiberIsoInverseImageSheafFiber T x).app _ ≪≫
-    Sb.mapIso (((CategoryTheory.Sites.abelianInverseImage
-      (smallEtaleMorphism T (geometricPointHom x))).mapDerivedCategoryHomologyIso n).app
+    Sb.mapIso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (CategoryTheory.Sites.abelianInverseImage
+      (smallEtaleMorphism T (geometricPointHom x))) n)).app
         ((totalRightDerived (smallEtalePushforward T f)).obj E)).symm ≪≫
     Sb.mapIso ((DerivedCategory.homologyFunctor _ n).mapIso (asIso
       ((spacesEtaleDerivedBaseChange T f (geometricPointHom x)
         (pullback.fst f (geometricPointHom x)) (pullback.snd f (geometricPointHom x))
         (IsPullback.of_hasPullback f (geometricPointHom x))).app E))) ≪≫
-    ((Sb.mapDerivedCategoryHomologyIso n).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Sb n)).app _).symm ≪≫
     (DerivedCategory.homologyFunctor _ n).mapIso
       ((abelianSheafFiberMapDerivedCategoryDerivedPushforwardIso T x
         (pullback.snd f (geometricPointHom x))).app _)
@@ -258,3 +260,4 @@ end Stalk
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

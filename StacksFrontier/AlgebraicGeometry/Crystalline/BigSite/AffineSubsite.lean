@@ -32,9 +32,10 @@ the ambient schemes, the families `{(U, T, δ)|_{D(rᵢ)} ⟶ (U, T, δ)}` attac
   subsite and is cocontinuous.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -289,3 +290,4 @@ instance instIsDenseSubsiteBigAffineι :
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

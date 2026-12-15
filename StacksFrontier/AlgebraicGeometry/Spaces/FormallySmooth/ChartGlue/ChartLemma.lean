@@ -19,16 +19,18 @@ the pair `(e_U, e_T)` have unique solutions. Then:
   (`AlgebraicGeometry.Space.ChartGlue.exists_lift_of_pair`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (y : Y.obj (op T'))
   {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X)
   {E : BigFppfOver B S hS} (eT : E ⟶ T') (eU : E ⟶ U)
@@ -36,8 +38,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFpp
 /-- **Formal étaleness of `E ⟶ U ×_Y T'`**, in the form of unique solutions of infinitesimal
 lifting problems against the pair `(e_U, e_T)`. -/
 def PairFormallyEtale : Prop :=
-  ∀ (C₀ D₀ : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj C₀) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj D₀) → ∀ (j : D₀ ⟶ C₀),
+  ∀ (C₀ D₀ : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C₀) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D₀) → ∀ (j : D₀ ⟶ C₀),
       IsSquareZeroClosedImmersion B S hS j → ∀ (u : C₀ ⟶ U) (c : C₀ ⟶ T'),
         f.app _ (a.app (op C₀) u) = Y.map c.op y →
         ∀ (e₀ : D₀ ⟶ E), e₀ ≫ eU = j ≫ u → e₀ ≫ eT = j ≫ c →
@@ -59,7 +61,7 @@ variable (hfa : FormallyEtale a) (hfs : FormallySmooth (a ≫ f))
   (hpair : PairFormallyEtale B S hS T' f y a eT eU)
 
 include hfa hpair in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- **The section `a(e_U)` is formally étale relative to `T'`.** -/
 theorem relFormallyEtale_of_pair : RelFormallyEtale B S hS T' f y eT (aPt (a := a) eU) := by
   intro C₀ D₀ hC hD j hj c g hg e₀ he₀ hge
@@ -80,11 +82,11 @@ theorem relFormallyEtale_of_pair : RelFormallyEtale B S hS T' f y eT (aPt (a := 
     exact heu e' ⟨he'₁, hu', he'₂⟩
 
 include hfs hpair hyE in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- **`E` is formally smooth relative to `T'`.** -/
 theorem exists_lift_of_pair (C₀ D₀ : BigFppfOver B S hS)
-    (hC : IsAffine ((BigFppfOver.toScheme B S hS).obj C₀))
-    (hD : IsAffine ((BigFppfOver.toScheme B S hS).obj D₀)) (j : D₀ ⟶ C₀)
+    (hC : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C₀))
+    (hD : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D₀)) (j : D₀ ⟶ C₀)
     (hj : IsSquareZeroClosedImmersion B S hS j) (c : C₀ ⟶ T') (e₀ : D₀ ⟶ E)
     (he₀ : e₀ ≫ eT = j ≫ c) : ∃ e : C₀ ⟶ E, j ≫ e = e₀ ∧ e ≫ eT = c := by
   obtain ⟨u, hu₁, hu₂⟩ := hfs D₀ C₀ hD hC j hj (e₀ ≫ eU) (Y.map c.op y) (by
@@ -111,7 +113,7 @@ abbrev UZsnd : UZ B S hS T' f y a hrep ⟶ T' := hrep.snd (yonedaEquiv.symm y)
 
 variable {B S hS T' f y a hrep}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- If `f(a(u)) = Y(c)(y)`, then `yoneda u ≫ a ≫ f = yoneda c ≫ y` as transformations. -/
 lemma yoneda_compat {C₀ : BigFppfOver B S hS} (u : C₀ ⟶ U) (c : C₀ ⟶ T')
     (h : f.app _ (a.app (op C₀) u) = Y.map c.op y) :
@@ -119,7 +121,7 @@ lemma yoneda_compat {C₀ : BigFppfOver B S hS} (u : C₀ ⟶ U) (c : C₀ ⟶ T
   apply yonedaEquiv.injective
   simpa [yonedaEquiv_comp, yonedaEquiv_apply, yonedaEquiv_symm_app_apply] using h
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- If `yoneda u ≫ a ≫ f = yoneda c ≫ y` as transformations, then `f(a(u)) = Y(c)(y)`. -/
 lemma compat_of_yoneda {C₀ : BigFppfOver B S hS} (u : C₀ ⟶ U) (c : C₀ ⟶ T')
     (h : yoneda.map u ≫ (a ≫ f) = yoneda.map c ≫ yonedaEquiv.symm y) :
@@ -127,7 +129,7 @@ lemma compat_of_yoneda {C₀ : BigFppfOver B S hS} (u : C₀ ⟶ U) (c : C₀ �
   have := congrArg (fun φ ↦ yonedaEquiv φ) h
   simpa [yonedaEquiv_comp, yonedaEquiv_apply, yonedaEquiv_symm_app_apply] using this
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The two projections of `U ×_Y T'` satisfy `f(a(UZfst)) = Y(UZsnd)(y)`. -/
 lemma UZ_compat : f.app _ (aPt (a := a) (UZfst B S hS T' f y a hrep)) =
     Y.map (UZsnd B S hS T' f y a hrep).op y := by
@@ -135,7 +137,7 @@ lemma UZ_compat : f.app _ (aPt (a := a) (UZfst B S hS T' f y a hrep)) =
   rw [Functor.relativelyRepresentable.map_fst']
   exact hrep.w (yonedaEquiv.symm y)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- **An object formally étale over `U ×_Y T'` has the pair lifting property.** -/
 theorem pairFormallyEtale_of_formallyEtale {E : BigFppfOver B S hS}
     (eZ : E ⟶ UZ B S hS T' f y a hrep) (heZ : FormallyEtale (yoneda.map eZ)) :
@@ -167,3 +169,4 @@ end Pullback
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

@@ -139,9 +139,10 @@ replacements and their good truncations. When `n = 0`, `F = 0` and everything de
 * [StacksProject 07K6](https://stacks.math.columbia.edu/tag/07K6), acyclic replacements
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject DerivedCategory Pretriangulated
+open _root_.CategoryTheory Limits ZeroObject _root_.DerivedCategory Pretriangulated
 
 namespace StacksDraft.RightDerivedBoundedDimension
 
@@ -165,7 +166,7 @@ distinguished triangle. -/
 private lemma exists_distTriang_map_single (S : ShortComplex A) (hS : S.ShortExact) :
     ∃ δ, RF.mapTriangle.obj (Triangle.mk ((Plus.singleFunctor A 0).map S.f)
       ((Plus.singleFunctor A 0).map S.g) δ) ∈ distTriang (Plus B) := by
-  obtain ⟨δ, hT⟩ := Functor.exists_distTriang_singleFunctor (A := A) hS
+  obtain ⟨δ, hT⟩ := CategoryTheory.Functor.exists_distTriang_singleFunctor (A := A) hS
   exact ⟨δ, RF.map_distinguished _ hT⟩
 
 include hGE in
@@ -197,10 +198,10 @@ private lemma isIso_homology_zero_unit [PreservesFiniteLimits F] (X : A) :
     (HomotopyCategory.Plus.singleFunctor A 0) α) (Plus.homologyFunctor B 0)
   have i₁ : PreservesFiniteLimits ((HomotopyCategory.Plus.singleFunctor A 0 ⋙
       F.mapHomotopyCategoryPlus ⋙ Plus.Qh) ⋙ Plus.homologyFunctor B 0) :=
-    preservesFiniteLimits_of_natIso (Functor.rightDerivedZeroSourceIso F).symm
+    preservesFiniteLimits_of_natIso (CategoryTheory.Functor.rightDerivedZeroSourceIso F).symm
   have i₂ : PreservesFiniteLimits ((HomotopyCategory.Plus.singleFunctor A 0 ⋙
       Plus.Qh ⋙ RF) ⋙ Plus.homologyFunctor B 0) :=
-    preservesFiniteLimits_of_natIso (Functor.rightDerivedZeroTargetIso RF).symm
+    preservesFiniteLimits_of_natIso (CategoryTheory.Functor.rightDerivedZeroTargetIso RF).symm
   obtain ⟨Y, i, hi, hY⟩ := hres X
   obtain ⟨Z, j, hj, hZ⟩ := hres (cokernel i)
   let g := cokernel.π i ≫ j
@@ -212,14 +213,14 @@ private lemma isIso_homology_zero_unit [PreservesFiniteLimits F] (X : A) :
     (α.app ((HomotopyCategory.Plus.singleFunctor A 0).obj Y))))
   have : IsIso (β.app Z) := inferInstanceAs (IsIso ((Plus.homologyFunctor B 0).map
     (α.app ((HomotopyCategory.Plus.singleFunctor A 0).obj Z))))
-  exact Functor.isIso_app_of_isLimit_kernelFork w β hlim
+  exact CategoryTheory.Functor.isIso_app_of_isLimit_kernelFork w β hlim
 
 /-- `Hⁱ(RF(X[0]))`, read through the two presentations of the complex `X[0]`. -/
 public noncomputable def homologyTargetIso (X : A) (i : ℤ) :
     (Plus.homologyFunctor B i).obj (RF.obj ((Plus.singleFunctor A 0).obj X)) ≅
       (Plus.homologyFunctor B i).obj ((Plus.Qh ⋙ RF).obj
         ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) :=
-  (Plus.homologyFunctor B i).mapIso (RF.mapIso ((Functor.singleFunctorPlusIsoCompQh 0).app X))
+  (Plus.homologyFunctor B i).mapIso (RF.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app X))
 
 omit [HasDerivedCategory A] in
 /-- The complex `F(X[0]) = F(X)[0]` has no homology outside degree `0`. -/
@@ -231,7 +232,7 @@ public lemma isZero_homology_source_single (X : A) (i : ℤ) (hi : i ≠ 0) :
   · rcases hi.lt_or_gt with hi | hi
     · exact Plus.isZero_homology_of_isGE _ 0 i hi
     · exact Plus.isZero_homology_of_isLE _ 0 i hi
-  · exact (Plus.homologyFunctor B i).mapIso ((Functor.mapSingleFunctorCompQhIso F).app X)
+  · exact (Plus.homologyFunctor B i).mapIso ((CategoryTheory.Functor.mapSingleFunctorCompQhIso F).app X)
 
 omit [RF.CommShift ℤ] [RF.IsTriangulated] in
 /-- If `X[0]` computes `RF`, then `Rⁱ F(X) = 0` for `i ≠ 0`. -/
@@ -470,8 +471,8 @@ private noncomputable def derivedZeroIso [PreservesFiniteLimits F] :
     (HomotopyCategory.Plus.singleFunctor A 0) α) (Plus.homologyFunctor B 0)
   have (X : A) : IsIso (β.app X) := isIso_homology_zero_unit F RF α hGE hres X
   have : IsIso β := NatIso.isIso_of_isIso_app β
-  exact (Functor.rightDerivedZeroSourceIso F).symm ≪≫ asIso β ≪≫
-    Functor.rightDerivedZeroTargetIso RF
+  exact (CategoryTheory.Functor.rightDerivedZeroSourceIso F).symm ≪≫ asIso β ≪≫
+    CategoryTheory.Functor.rightDerivedZeroTargetIso RF
 
 include hGE hres in
 /-- For left exact `F` and a short exact sequence `0 → X₁ → X₂ → X₃ → 0` with `X₁[0]` computing
@@ -584,11 +585,11 @@ private lemma map_quasiIso_of_bounded_dimension [PreservesFiniteLimits F]
     (hK : ∀ i, P (K.X i)) (hL : ∀ i, P (L.X i)) :
     QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) := by
   have hc := map_acyclic_of_bounded_dimension F RF α hGE hres P hP d hd hdP N hN
-    (CochainComplex.mappingCone f) (Functor.acyclic_mappingCone f hf) (fun i =>
+    (CochainComplex.mappingCone f) (CategoryTheory.Functor.acyclic_mappingCone f hf) (fun i =>
       property_of_iso F RF α P hP
         (HomologicalComplex.homotopyCofiber.XIsoBiprod f i (i + 1) rfl).symm
         (property_biprod P d hd hdP _ _ (hK (i + 1)) (hL i)))
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   intro i
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   exact (hc i).isZero_homology.of_iso
@@ -806,7 +807,7 @@ private lemma hasPointwiseRightDerivedFunctor_and_isIso_of_resolutions
         ∀ X : C, P X → IsIso (α.app X) := by
   let Φ := LocalizerMorphism.ofEq (F := P.ι) (W₁ := W.inverseImage P.ι) rfl
   have : Φ.IsRightDerivabilityStructure :=
-    Functor.rightDerivability_of_resolutions W P hres
+    CategoryTheory.Functor.rightDerivability_of_resolutions W P hres
   have hderive : Φ.Derives G := fun X Y f hf ↦ hinv f.hom hf X.property Y.property
   exact ⟨hderive.hasPointwiseRightDerivedFunctor,
     fun _ _ RG α _ X hX ↦ hderive.isIso_of_isRightDerivedFunctor α ⟨X, hX⟩⟩
@@ -884,9 +885,9 @@ private lemma isZero_obj_of_isZero_homology_zero
   have hFY : IsZero (F.obj Y) := (hzero Y).of_iso
     (((DerivedCategory.singleFunctorCompHomologyFunctorIso B 0).app (F.obj Y)).symm ≪≫
       (DerivedCategory.Plus.homologyFunctor B 0).mapIso
-        (((Functor.mapSingleFunctorCompQhIso F).app Y).symm ≪≫
+        (((CategoryTheory.Functor.mapSingleFunctorCompQhIso F).app Y).symm ≪≫
           asIso (α.app ((HomotopyCategory.Plus.singleFunctor A 0).obj Y)) ≪≫
-          RF.mapIso ((Functor.singleFunctorPlusIsoCompQh 0).app Y).symm))
+          RF.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app Y).symm))
   exact hFY.of_mono (F.map i)
 
 omit [HasDerivedCategory A] [HasDerivedCategory B] in
@@ -1101,8 +1102,8 @@ private lemma conclusion_of_replacements (F : A ⥤ B) [F.Additive] (P : ObjectP
     rwa [show b + (N : ℤ) = b + ((N + 1 : ℕ) : ℤ) - 1 by omega] at h
 
 variable (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] (P : ObjectProperty A)
-  (hP : ∀ X : A, P X ↔ (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-    (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X))
+  (hP : ∀ X : A, P X ↔ (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+    (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X)))
   (hmono : ∀ X : A, ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), P Y)
 
 omit [PreservesFiniteLimits F] in
@@ -1113,7 +1114,7 @@ private lemma iff_isIso_unit (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Pl
     (α : F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ⟶ DerivedCategory.Plus.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso A)] (X : A) :
     P X ↔ IsIso (α.app ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) :=
-  (hP X).trans (Functor.computesRightDerived_iff_isIso_unit_of_enough_source_acyclic_objects F
+  (hP X).trans (CategoryTheory.Functor.computesRightDerived_iff_isIso_unit_of_enough_source_acyclic_objects F
     (fun X ↦ (hmono X).imp fun Y ⟨i, hi, hY⟩ ↦ ⟨i, hi, (hP Y).1 hY⟩) RF α _)
 
 include hP hmono in
@@ -1129,11 +1130,11 @@ private lemma conclusion_of_pos (RF' : DerivedCategory.Plus A ⥤ DerivedCategor
       (RF'.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X)))) :
     Conclusion F P (N + 1) := by
   have hsource (X : A) : ∃ (Y : A) (i : X ⟶ Y), Mono i ∧
-      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-        (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj Y) :=
+      (CategoryTheory.Functor.ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+        (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj Y)) :=
     (hmono X).imp fun Y ⟨i, hi, hY⟩ ↦ ⟨i, hi, (hP Y).1 hY⟩
   obtain ⟨hpoint, htri, _⟩ :=
-    Functor.hasRightDerivedFunctor_of_enough_source_acyclic_objects F hsource
+    CategoryTheory.Functor.hasRightDerivedFunctor_of_enough_source_acyclic_objects F hsource
   let R₀ := (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerived
     Plus.Qh (HomotopyCategory.Plus.quasiIso A)
   let α₀ := (F.mapHomotopyCategoryPlus ⋙ Plus.Qh).totalRightDerivedUnit
@@ -1148,10 +1149,10 @@ private lemma conclusion_of_pos (RF' : DerivedCategory.Plus A ⥤ DerivedCategor
     have hX : CochainComplex.IsGE ((HomotopyCategory.Plus.singleFunctor A 0).obj X).obj.as 0 :=
       inferInstanceAs (CochainComplex.IsGE ((CochainComplex.singleFunctor A 0).obj X) 0)
     have : (R₀.obj ((HomotopyCategory.Plus.singleFunctor A 0 ⋙ Plus.Qh).obj X)).IsGE 0 :=
-      (Functor.isIso_unit_and_isGE_of_enough_source_acyclic_objects F hsource R₀ α₀).2
+      (CategoryTheory.Functor.isIso_unit_and_isGE_of_enough_source_acyclic_objects F hsource R₀ α₀).2
         ((HomotopyCategory.Plus.singleFunctor A 0).obj X) 0 hX
     exact Plus.TStructure.t.isGE_of_iso
-      (R₀.mapIso ((Functor.singleFunctorPlusIsoCompQh 0).app X).symm) 0
+      (R₀.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app X).symm) 0
   have hv := isZero_homology_ge F R₀ α₀ hr₀ (N + 1)
     fun X ↦ (hn X).of_iso ((Plus.homologyFunctor B (N + 1 : ℕ)).mapIso (e.app _))
   let d := dimension R₀ (N + 1) hv
@@ -1170,6 +1171,7 @@ private lemma conclusion_of_pos (RF' : DerivedCategory.Plus A ⥤ DerivedCategor
 end StacksDraft.RightDerivedBoundedDimension
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open StacksDraft.RightDerivedBoundedDimension
 
@@ -1205,8 +1207,8 @@ public theorem hasRightDerivedFunctor_of_isZero_rightDerived
       DerivedCategory.Plus.Qh ⋙ RF')
     [RF'.IsRightDerivedFunctor α' (HomotopyCategory.Plus.quasiIso A)]
     (P : ObjectProperty A)
-    (hP : ∀ X : A, P X ↔ (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
-      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X))
+    (hP : ∀ X : A, P X ↔ (ComputesRightDerived (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
+      (HomotopyCategory.Plus.quasiIso A) ((HomotopyCategory.Plus.singleFunctor A 0).obj X)))
     (hmono : ∀ X : A, ∃ (Y : A) (i : X ⟶ Y) (_ : Mono i), P Y)
     (n : ℕ) (hn : ∀ X : A, IsZero ((DerivedCategory.Plus.homologyFunctor B n).obj
       (RF'.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X)))) :
@@ -1243,3 +1245,4 @@ public theorem hasRightDerivedFunctor_of_isZero_rightDerived
 end CategoryTheory.Functor
 
 end
+end Stacks

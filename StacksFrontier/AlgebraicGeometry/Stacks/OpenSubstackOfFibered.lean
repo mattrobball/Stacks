@@ -58,30 +58,32 @@ property for property.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The full subcategory of a category fibred in groupoids `𝒳` over the big fppf site of `S`
 selected by a property of objects, as a category fibred in groupoids, given that the restriction
 of the structure functor to it is fibred in groupoids. -/
-abbrev fiberedFullSubcategory (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (P : ObjectProperty 𝒳.val.obj) (hP : (P.ι ⋙ 𝒳.val.p).IsFiberedInGroupoids) :
-    CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (P.ι ⋙ 𝒳.val.p)) hP
+abbrev fiberedFullSubcategory (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (P : ObjectProperty 𝒳.val.obj) (hP : (CategoryTheory.Functor.IsFiberedInGroupoids (P.ι ⋙ 𝒳.val.p))) :
+    CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (P.ι ⋙ 𝒳.val.p)) hP
 
 /-- The inclusion of the full subcategory `AlgebraicGeometry.Stack.fiberedFullSubcategory` into
 `𝒳`, as a 1-morphism of categories fibred in groupoids over the big fppf site of `S`. -/
 @[implicit_reducible]
 def fiberedFullSubcategoryInclusion
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (P : ObjectProperty 𝒳.val.obj) (hP : (P.ι ⋙ 𝒳.val.p).IsFiberedInGroupoids) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (P : ObjectProperty 𝒳.val.obj) (hP : (CategoryTheory.Functor.IsFiberedInGroupoids (P.ι ⋙ 𝒳.val.p))) :
     fiberedFullSubcategory 𝒳 P hP ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom { toFunctor := P.ι, w := rfl }
 
@@ -99,14 +101,14 @@ algebraic stack the dropped clause follows from the others by Stacks 05UM, and
 groupoids is part of `𝒳'` being a substack (for Stacks it is implied by `𝒳'` being an algebraic
 stack); for a strictly full subcategory it says exactly that `𝒳'` is closed under base change,
 see `AlgebraicGeometry.Stack.FiberedOpenSubstack.property_of_hom`. -/
-structure FiberedOpenSubstack (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+structure FiberedOpenSubstack (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     where
   /-- The property of objects of `𝒳` selecting the full subcategory. -/
   property : ObjectProperty 𝒳.val.obj
   /-- Strict fullness: membership is invariant under isomorphism. -/
   strictlyFull : property.IsClosedUnderIsomorphisms
   /-- The full subcategory is fibred in groupoids over the site. -/
-  isFiberedInGroupoids : (property.ι ⋙ 𝒳.val.p).IsFiberedInGroupoids
+  isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (property.ι ⋙ 𝒳.val.p))
   /-- Its inclusion into `𝒳` is representable by algebraic spaces. -/
   isRepresentable : IsRepresentableByAlgebraicSpaces B S hS
     (fiberedFullSubcategoryInclusion 𝒳 property isFiberedInGroupoids).hom
@@ -117,7 +119,7 @@ structure FiberedOpenSubstack (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (Bi
 /-- Two open substacks of a category fibred in groupoids with the same objects are equal. -/
 @[ext]
 theorem FiberedOpenSubstack.ext
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     {U V : FiberedOpenSubstack 𝒳} (h : U.property = V.property) : U = V := by
   cases U with
   | mk up us uf ur uo =>
@@ -128,23 +130,23 @@ theorem FiberedOpenSubstack.ext
 
 /-- The open substack `𝒳' ⊆ 𝒳` as a category fibred in groupoids. -/
 abbrev FiberedOpenSubstack.toFibered
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
-    (U : FiberedOpenSubstack 𝒳) : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS) :=
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    (U : FiberedOpenSubstack 𝒳) : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS) :=
   fiberedFullSubcategory 𝒳 U.property U.isFiberedInGroupoids
 
 /-- The inclusion `𝒳' → 𝒳` of an open substack, as a 1-morphism of categories fibred in
 groupoids. -/
 abbrev FiberedOpenSubstack.inclusion
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (U : FiberedOpenSubstack 𝒳) : U.toFibered ⟶ 𝒳 :=
   fiberedFullSubcategoryInclusion 𝒳 U.property U.isFiberedInGroupoids
 
 /-- An object of `𝒳` lies in the image on objects of the inclusion of an open substack exactly
 when it satisfies the property selecting the substack. -/
 theorem FiberedOpenSubstack.exists_obj_eq_iff
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (U : FiberedOpenSubstack 𝒳) (x : 𝒳.val.obj) :
-    (∃ Y : U.toFibered.val.obj, (CatFiberedInGroupoids.homFunctor U.inclusion).obj Y = x) ↔
+    (∃ Y : U.toFibered.val.obj, (CategoryTheory.CatFiberedInGroupoids.homFunctor U.inclusion).obj Y = x) ↔
       U.property x := by
   constructor
   · rintro ⟨Y, rfl⟩
@@ -157,7 +159,7 @@ closed under base change. A morphism `x ⟶ y` of `𝒳` with `y` in the substac
 lift inside the substack of its image in the site; the two are isomorphic because `𝒳` is fibred
 in groupoids, and the substack is strictly full. -/
 theorem FiberedOpenSubstack.property_of_hom
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (U : FiberedOpenSubstack 𝒳) {x y : 𝒳.val.obj} (f : x ⟶ y) (hy : U.property y) :
     U.property x := by
   obtain ⟨x', φ, hφ⟩ := U.isFiberedInGroupoids.exists_lift (𝒳.val.p.map f)
@@ -222,3 +224,4 @@ theorem openSubstackEquivFibered_property (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -27,20 +27,22 @@ quasi-coherent `𝒪_F`-module over every affine étale chart of `F`, at module 
 * [Stacks Project, Tag 08F6](https://stacks.math.columbia.edu/tag/08F6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 attribute [local instance] enoughInjectives_sheaf_smallEtaleRingedSite
@@ -55,8 +57,8 @@ open Stacks.Cohomology.ModuleDirectImageOnACover in
 chart of an algebraic space. -/
 theorem isZero_rightDerived_evaluation_of_isQuasicoherentOnSite
     (U : SmallEtale B S hS F) (hU : IsAffineChart B S hS F U)
-    (M : Modules.{u, u} B S hS F hF) (hM : M.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation
+    (M : Modules.{u, u} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℕ) (hp : 0 < p) :
+    IsZero (((_root_.SheafOfModules.evaluation
       (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
       (op U)).rightDerived p).obj M) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp).symm⟩
@@ -69,8 +71,8 @@ theorem isZero_rightDerived_evaluation_of_isQuasicoherentOnSite
 chart of an algebraic space, at module universe `u`. -/
 theorem chartwise_isZero_rightDerived_evaluation :
     ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
-        IsZero (((SheafOfModules.evaluation
+      ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
+        IsZero (((_root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
           (op U)).rightDerived p).obj M) :=
   fun U hU M hM p hp ↦
@@ -79,3 +81,4 @@ theorem chartwise_isZero_rightDerived_evaluation :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

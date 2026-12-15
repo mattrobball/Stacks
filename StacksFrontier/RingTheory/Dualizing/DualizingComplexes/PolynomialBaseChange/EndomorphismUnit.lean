@@ -27,7 +27,8 @@ and this condition transports along polynomial base change.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -511,3 +512,4 @@ private theorem isDualizingComplex_of_canonicalHomothety
   exact (isIso_homZeroEquiv_symm_id_iff I).1 hQI
 
 end Dualizing
+end Stacks

@@ -152,15 +152,17 @@ registered form of **Stacks 0ANG**:
 * [Stacks Project, Tag 05ZH](https://stacks.math.columbia.edu/tag/05ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 0AIU as a proposition -/
 
@@ -200,7 +202,7 @@ theorem isFormalAlgebraicSpace_pullback_of_representable_of_isAffineFormal
     (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hv : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS v.hom) :
-    IsFormalAlgebraicSpace B S hS (pullback v f) := by
+    IsFormalAlgebraicSpace B S hS (Limits.pullback v f) := by
   have hsnd : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
       (pullback.snd v f).hom :=
     Space.isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS
@@ -232,7 +234,7 @@ theorem isFormalAlgebraicSpace_pullback_chart
     (hX : IsFormalAlgebraicSpace B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (V : FppfSheaf B S hS) (v : V ⟶ Y) (hV : IsAffineFormalAlgebraicSpace B S hS V)
     (hv : IsRepresentableEtale B S hS v) :
-    IsFormalAlgebraicSpace B S hS (pullback v f) := by
+    IsFormalAlgebraicSpace B S hS (Limits.pullback v f) := by
   have hYrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY
   have hVrep := hasRepresentableRelativeProducts_of_isAffineFormalAlgebraicSpace B S hS hV
   refine isFormalAlgebraicSpace_pullback_of_representable B S hS v f hX hv.1
@@ -282,14 +284,14 @@ theorem exists_affineEtaleCover_refining_sourceCover
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hUaffine, hUetale, hUsurj⟩ := hUcover
   -- `Qᵢ = Vᵢ ×_Y V₀` and `Nᵢ = Uᵢ ×_X U₀` are formal algebraic spaces
-  have hQ : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (v i) b) := fun i ↦
+  have hQ : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (v i) b) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_representable_of_isAffineFormal B S hS hcolim (v i) b
       hYformal (hVaffine i) hV₀ (hVetale i).1
-  have hN : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (u i) a) := fun i ↦
+  have hN : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (u i) a) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_representable_of_isAffineFormal B S hS hcolim (u i) a
       hXformal (hUaffine i) hU₀ (hUetale i).1
   -- the morphism `gᵢ : Nᵢ ⟶ Qᵢ` induced by `Uᵢ ⟶ Vᵢ` and `U₀ ⟶ V₀`
-  obtain ⟨g, hgfst, hgsnd⟩ : ∃ g : ∀ i, pullback (u i) a ⟶ pullback (v i) b,
+  obtain ⟨g, hgfst, hgsnd⟩ : ∃ g : ∀ i, Limits.pullback (u i) a ⟶ Limits.pullback (v i) b,
       (∀ i, g i ≫ pullback.fst (v i) b = pullback.fst (u i) a ≫ t i) ∧
         ∀ i, g i ≫ pullback.snd (v i) b = pullback.snd (u i) a ≫ τ := by
     refine ⟨fun i ↦ pullback.lift (pullback.fst (u i) a ≫ t i) (pullback.snd (u i) a ≫ τ) ?_,
@@ -301,7 +303,7 @@ theorem exists_affineEtaleCover_refining_sourceCover
   choose L M ml hMaffine hMetale hMsurj using fun i ↦ (hN i).2
   -- `Tᵢⱼₗ = Zᵢⱼ ×_{Qᵢ} Mᵢₗ` is a formal algebraic space, both its legs being affine
   have hT : ∀ i (l : L i) (j : J i),
-      IsFormalAlgebraicSpace B S hS (pullback (z i j) (ml i l ≫ g i)) := fun i l j ↦
+      IsFormalAlgebraicSpace B S hS (Limits.pullback (z i j) (ml i l ≫ g i)) := fun i l j ↦
     isFormalAlgebraicSpace_pullback_of_representable_of_isAffineFormal B S hS hcolim (z i j)
       (ml i l ≫ g i) (hQ i) (hZaffine i j) (hMaffine i l) (hZetale i j).1
   -- coverings `{Wᵢⱼₗₖ ⟶ Tᵢⱼₗ}`
@@ -322,16 +324,16 @@ theorem exists_affineEtaleCover_refining_sourceCover
     refine ⟨fun s ↦ hWaffine s.1 s.2.1 s.2.2.1 s.2.2.2, fun s ↦ IsRepresentableEtale.comp B S hS
       (hWM s.1 s.2.1 s.2.2.1 s.2.2.2)
       (isRepresentableEtale_pullback_snd B S hS (u s.1) a (hUetale s.1)), ?_⟩
-    refine Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun i ↦ pullback.snd (u i) a)
+    refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun i ↦ pullback.snd (u i) a)
       (fun i (p : (l : L i) × ((j : J i) × K i l j)) ↦
         (w i p.1 p.2.1 p.2.2 ≫ pullback.snd (z i p.2.1) (ml i p.1 ≫ g i)) ≫ ml i p.1)
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd a u hUsurj) fun i ↦ ?_
-    refine Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (ml i)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd a u hUsurj) fun i ↦ ?_
+    refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (ml i)
       (fun l (p : (j : J i) × K i l j) ↦
         w i l p.1 p.2 ≫ pullback.snd (z i p.1) (ml i l ≫ g i)) (hMsurj i) fun l ↦ ?_
-    exact Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
+    exact CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp
       (fun j ↦ pullback.snd (z i j) (ml i l ≫ g i)) (w i l)
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (ml i l ≫ g i) (z i) (hZsurj i))
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (ml i l ≫ g i) (z i) (hZsurj i))
       (hWsurj i l)
   refine ⟨(i : I) × ((l : L i) × ((j : J i) × K i l j)), fun s ↦ s.1,
     fun s ↦ W s.1 s.2.1 s.2.2.1 s.2.2.2, fun s ↦ Z s.1 s.2.2.1,
@@ -466,3 +468,4 @@ theorem hasProperty_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -176,7 +176,7 @@ theorem eq_of_isChart_of_coords [IsAffine S] {T : Over S} [IsAffine T.left]
   let := algebraOver T
   have : IsAffineHom (affineSpaceOver S n).hom := inferInstanceAs (IsAffineHom (𝔸(n; S) ↘ S))
   have : IsAffine ((Over.pullback T.hom).obj (affineSpaceOver S n)).left :=
-    inferInstanceAs (IsAffine (pullback _ _))
+    inferInstanceAs (IsAffine (Limits.pullback _ _))
   have hpo := isPushout_appTop_of_isPullback
     (IsPullback.of_hasPullback (𝔸(n; S) ↘ S) T.hom)
   have key (s : Γ(((Over.pullback T.hom).obj (affineSpaceOver S n)).left, ⊤)) :
@@ -375,7 +375,7 @@ theorem univImmersion_snd : univImmersion S n d W ≫
 /-- The universal family is a closed subscheme of `𝔸(n; R_univ)`. -/
 instance isClosedImmersion_univImmersion : IsClosedImmersion (univImmersion S n d W) := by
   have : IsAffineHom (affineSpaceOver S n).hom := inferInstanceAs (IsAffineHom (𝔸(n; S) ↘ S))
-  have : IsAffine (univAmbientSpace S n d W) := inferInstanceAs (IsAffine (pullback _ _))
+  have : IsAffine (univAmbientSpace S n d W) := inferInstanceAs (IsAffine (Limits.pullback _ _))
   refine IsClosedImmersion.of_surjective_of_isAffine _ ?_
   have hmem (c : UnivQuot S n d W) : (Scheme.ΓSpecIso (.of (UnivQuot S n d W))).inv c ∈
       (univImmersion S n d W).appTop.hom.range := by

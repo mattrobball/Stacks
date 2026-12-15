@@ -42,21 +42,23 @@ isomorphisms compose around a square
 * [Stacks Project, Tag 09RI](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- **The homomorphism groups of a derived pullback between represented affine spaces are
@@ -122,3 +124,4 @@ def representedAffineDerivedPullbackHomEquivBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

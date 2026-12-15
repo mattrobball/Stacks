@@ -28,20 +28,22 @@ over `Spec R` whose restrictions to the `Z_n` are flat over the `T_n` flat over 
 * [Stacks Project, Tag 05VW](https://stacks.math.columbia.edu/tag/05VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace SiteChangeTower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
   {X : AlgebraicSpaces B S hS} {π : X ⟶ schemeSpace (Over.mk h)} {I : Ideal R}
   {Z : ℕ → AlgebraicSpaces B S hS} {i : ∀ n, Z n ⟶ X} {s : ∀ n, Z n ⟶ Z (n + 1)}
   {T : ℕ → BigFppfOver B S hS} {ι : ∀ n, T n ⟶ Over.mk h} {p : ∀ n, Z n ⟶ schemeSpace (T n)}
@@ -82,41 +84,41 @@ theorem thickeningIsoOver_hom_comp :
 
 /-- `Λ(Spec(R/I^{n+1})) ≅ T_n`, as presheaves. -/
 def thickeningPresheafIso :
-    (OverShriek.relocalizePresheafFunctor h).obj
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj
         (yoneda.obj (adicThickeningObject R I B hR (contains_adicThickening R I B hR) n)) ≅
       yoneda.obj (T n) :=
-  (OverShriek.relocalizeYonedaIso h).app _ ≪≫ yoneda.mapIso (𝒯.thickeningIsoOver n)
+  (CategoryTheory.OverShriek.relocalizeYonedaIso h).app _ ≪≫ yoneda.mapIso (𝒯.thickeningIsoOver n)
 
 /-- The relocalized map `Λ(Spec(R/I^{n+1})) ⟶ Λ(Spec R) ⟶ Spec R` is `ι_n`, through
 `thickeningPresheafIso`. -/
 theorem relocalize_thickeningMap_comp :
-    (OverShriek.relocalizePresheafFunctor h).map
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map
         (yoneda.map (adicThickeningMap R I B hR (contains_adicThickening R I B hR) n)) ≫
-        OverShriek.relocalizeToYoneda h (yoneda.obj (baseObject R B hR)) =
+        CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (baseObject R B hR)) =
       (𝒯.thickeningPresheafIso n).hom ≫ yoneda.map (ι n) := by
-  rw [relocalizeToYoneda_naturality B (Spec (.of R)) S hR hS h,
+  rw [relocalizeToYoneda_naturality B (AlgebraicGeometry.Spec (.of R)) S hR hS h,
     ← AlgebraicGeometry.Stack.relocalizeToYoneda_yoneda h, thickeningPresheafIso, Iso.trans_hom,
     Functor.mapIso_hom, Category.assoc, ← Functor.map_comp, thickeningIsoOver_hom_comp]
 
 /-- The square `Λ(X'_n) ⟶ X`, `Λ(X'_n) ⟶ T_n` over `π` and `ι_n` is cartesian. -/
 theorem isPullback_relocalize_adicFibre :
     IsPullback
-      ((OverShriek.relocalizePresheafFunctor h).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map
           (adicFibreInclusion R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).hom ≫
         (siteChangeIso B X π).hom.hom)
-      ((OverShriek.relocalizePresheafFunctor h).map
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map
           (adicFibreProjection R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).hom ≫
         (𝒯.thickeningPresheafIso n).hom)
       π.hom (yoneda.map (ι n)) := by
-  have : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
-  have h0 := (AlgebraicSpaces.isPullback_hom B (Spec (.of R)) hR
+  have h0 := (AlgebraicSpaces.isPullback_hom B (AlgebraicGeometry.Spec (.of R)) hR
     (isPullback_adicFibre R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n)).map
-      (OverShriek.relocalizePresheafFunctor h)
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h)
   refine h0.of_iso (Iso.refl _) ((ObjectProperty.ι _).mapIso (siteChangeIso B X π))
     (𝒯.thickeningPresheafIso n)
-    (@asIso _ _ _ _ (OverShriek.relocalizeToYoneda h (yoneda.obj (baseObject R B hR)))
-      (isIso_relocalizeToYoneda_yonedaId B (Spec (.of R)) S hR hS h)) ?_ ?_ ?_ ?_
+    (@asIso _ _ _ _ (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (baseObject R B hR)))
+      (isIso_relocalizeToYoneda_yonedaId B (AlgebraicGeometry.Spec (.of R)) S hR hS h)) ?_ ?_ ?_ ?_
   · simp
   · simp
   · exact relocalize_siteChangeStructure_comp X π
@@ -144,7 +146,7 @@ theorem adicFibreIso_hom_i :
 relocalized adic fibre projection followed by `thickeningPresheafIso`. -/
 theorem adicFibreIso_hom_p :
     (𝒯.adicFibreIso n).hom.hom ≫ (p n).hom =
-      (OverShriek.relocalizePresheafFunctor h).map
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map
           (adicFibreProjection R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).hom ≫
         (𝒯.thickeningPresheafIso n).hom :=
   IsPullback.isoIsPullback_hom_snd _ _
@@ -155,31 +157,31 @@ omit 𝒯 in
 theorem relativelyRepresentable_adicFibreInclusion :
     yoneda.relativelyRepresentable
       (adicFibreInclusion R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).hom :=
-  relativelyRepresentable_hom_of_isFinite B (Spec (.of R)) hR _
-    (isFinite_of_isClosedImmersion B (Spec (.of R)) hR _
-      (isClosedImmersion_of_isPullback_schemeSpaceMap B (Spec (.of R)) hR
+  relativelyRepresentable_hom_of_isFinite B (AlgebraicGeometry.Spec (.of R)) hR _
+    (isFinite_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of R)) hR _
+      (isClosedImmersion_of_isPullback_schemeSpaceMap B (AlgebraicGeometry.Spec (.of R)) hR
         (siteChangeStructure X π) _ _ _
         (isPullback_adicFibre R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n)
-        (IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective)))
+        (AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective)))
 
 /-- **Flatness on the tower gives flatness on the adic fibres of `X'`.** -/
 theorem isFlatOver_adicFibre (N : Modules.{u, u} B S hS X.obj
-    X.property) (hN : N.IsQuasicoherentOnSite)
+    X.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hflat : IsFlatOver B S hS (Z n).property (p n).hom
       ((modulePullback B S hS (i n)).obj N)) :
-    IsFlatOver B (Spec (.of R)) hR
+    IsFlatOver B (AlgebraicGeometry.Spec (.of R)) hR
       (adicFibreSpaceOf R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).property
       (adicFibreProjection R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).hom
-      ((modulePullback B (Spec (.of R)) hR
+      ((modulePullback B (AlgebraicGeometry.Spec (.of R)) hR
         (adicFibreInclusion R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n)).obj
           ((siteChangeModules B X π).obj N)) := by
   let ι' := adicFibreInclusion R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n
   let e := siteChangeIso B X π
   let j := 𝒯.adicFibreIso n
   let M := (modulePullback B S hS (i n)).obj N
-  have hMq : M.IsQuasicoherentOnSite :=
+  have hMq : (SheafOfModules.IsQuasicoherentOnSite M) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ N hN
-  have : ((modulePullback B S hS j.hom).obj M).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS j.hom).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ M hMq
   refine (isFlatOver_relocalizeModulesEquivalence_functor_iff B hR hS h
     (adicFibreSpaceOf R I B hR (siteChangeSpace B X π) (siteChangeStructure X π) n).property
@@ -226,7 +228,7 @@ coherent `𝒪_X`-module with support proper over `Spec R`, for `R` Noetherian l
 is flat over `Spec R` as soon as its restrictions to the `Z_n` are flat over the `T_n`. -/
 theorem isFlatOver_of_isFlatOver_restrictions [IsNoetherianRing R] [IsLocalRing R]
     (hI : I ≤ IsLocalRing.maximalIdeal R)
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hπ : IsLocallyOfFiniteType B S hS π.hom) (N : Modules.{u, u} B S hS X.obj X.property)
     (hN : IsCoherent B S hS X.obj X.property N)
     (hNp : HasProperSupport B S hS X.property (schemeSpace (Over.mk h)).property π.hom hπ
@@ -238,11 +240,11 @@ theorem isFlatOver_of_isFlatOver_restrictions [IsNoetherianRing R] [IsLocalRing 
     let := hN.toIsCoherentOnSite
     isFiniteTypeOnSite_of_isCoherentOnSite B S hS X N
   have hf' := (isLocallyOfFiniteType_siteChangeStructure_iff X π).2 hπ
-  have hfp : IsLocallyOfFinitePresentation B (Spec (.of R)) hR (siteChangeStructure X π).hom :=
-    isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (Spec (.of R)) hR
+  have hfp : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeStructure X π).hom :=
+    isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of R)) hR
       (siteChangeSpace B X π).property (schemeSpace (baseObject R B hR)).property _
       (hasEtaleLocalProperty_isLocallyNoetherian_baseObject R B hR) hf'
-  have : IsCoherent B (Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
+  have : IsCoherent B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
       ((siteChangeModules B X π).obj N) := (isCoherent_siteChangeModules_iff X π N).2 hN
   refine isFlatOver_of_isFlatOver_siteChangeModules X π N hN.toIsQuasicoherentOnSite ?_
   exact isFlatOver_of_isFlatOver_adicFibres I hI (siteChangeSpace B X π) (siteChangeStructure X π)
@@ -254,3 +256,4 @@ end SiteChangeTower
 end AlgebraicGeometry.Space
 
 end
+end Stacks

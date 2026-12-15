@@ -29,20 +29,22 @@ torsion free, hence flat, over `Γ(S)`
   morphism `V ⟶ S` is flat at `v`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation.Solution
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} [AlgebraicGeometry.IsAffine S]
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Solution c X) {A : Type u} [CommRing A] [IsLocalRing A] [Algebra Γ(S, ⊤) A]
-    {hA : B.Contains (Spec (.of A))}
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
     (eW : c.W ≅ Space.completionSheaf B S hS
       (yoneda.obj (Space.specOver B S hS S.isoSpec.inv A hA))
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
@@ -68,7 +70,7 @@ theorem truncRes_comp_truncCan {m n : ℕ} (h : m ≤ n) :
   apply (BigFppfOver.toScheme B S hS).map_injective
   rw [Functor.map_comp, truncCan, truncCan, Space.toScheme_map_homOfSpec,
     Space.toScheme_map_homOfSpec, Space.truncRes, Space.toScheme_map_specOverHom,
-    ← Category.assoc, ← Spec.map_comp]
+    ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
 
 /-- The truncation of the chart at level `m` is the restriction of the one at level `n`. -/
@@ -111,7 +113,7 @@ theorem truncRes_comp_truncTau {m n : ℕ} (h : m ≤ n) :
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact DFunLike.congr_fun (s.factorₐ_comp_thetaHom eW a hR hv h) x
 
-variable (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+variable (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   (BigFppfOver.toScheme B S hS)).presheaf a)
 
 include ha in
@@ -129,11 +131,11 @@ theorem bijective_truncTheta_zero [IsAlgClosed (ResidueField A)] :
   let ℓ := ha.rep.lift' (truncCan v hR 0) (s.truncTau eW a hR hv 0) hi
   have h1 : ℓ ≫ ha.rep.fst' b1 = truncCan v hR 0 := ha.rep.lift'_fst _ _ _
   have h2 : ℓ ≫ ha.rep.snd b1 = s.truncTau eW a hR hv 0 := ha.rep.lift'_snd _ _ _
-  have hq : Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.snd b1)) := ha.property_snd b1
+  have hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (ha.rep.snd b1)) := ha.property_snd b1
   have hsurjℓ : Function.Surjective
-      (Scheme.stalkClosedPointTo ((BigFppfOver.toScheme B S hS).map ℓ)) := by
+      (AlgebraicGeometry.Scheme.stalkClosedPointTo ((BigFppfOver.toScheme B S hS).map ℓ)) := by
     have hc : ∀ f, f = (BigFppfOver.toScheme B S hS).map (truncCan v hR 0) →
-        Function.Surjective (Scheme.stalkClosedPointTo f) := by
+        Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo f) := by
       rintro f rfl
       have : IsLocalHom (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal
           (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) ^ (0 + 1)))).hom :=
@@ -141,7 +143,7 @@ theorem bijective_truncTheta_zero [IsAlgClosed (ResidueField A)] :
       exact surjective_stalkClosedPointTo_SpecMap_comp _ Ideal.Quotient.mk_surjective
     have hcomp := hc ((BigFppfOver.toScheme B S hS).map ℓ ≫
       (BigFppfOver.toScheme B S hS).map (ha.rep.fst' b1)) (by rw [← Functor.map_comp, h1])
-    have e := Scheme.stalkClosedPointTo_comp ((BigFppfOver.toScheme B S hS).map ℓ)
+    have e := AlgebraicGeometry.Scheme.stalkClosedPointTo_comp ((BigFppfOver.toScheme B S hS).map ℓ)
       ((BigFppfOver.toScheme B S hS).map (ha.rep.fst' b1))
     intro y
     obtain ⟨x, hx⟩ := hcomp y
@@ -283,7 +285,7 @@ theorem isLocalHom_rhoHom [IsAlgClosed (ResidueField A)] (n : ℕ) :
 
 /-- `Spec` of `rhoHom`, followed by `Spec 𝒪_{V,v} ⟶ V`, is `σₙ`. -/
 theorem SpecMap_rhoHom_comp [IsAlgClosed (ResidueField A)] (n : ℕ) :
-    Spec.map (s.rhoHom eW a hR hv ha n) ≫ ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v =
+    AlgebraicGeometry.Spec.map (s.rhoHom eW a hR hv ha n) ≫ ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v =
       (BigFppfOver.toScheme B S hS).map (s.sigma eW a hR hv ha n) :=
   (exists_eq_SpecMap_comp_fromSpecStalk (L := .of (A ⧸ maximalIdeal A ^ (n + 1)))
     ((BigFppfOver.toScheme B S hS).map (s.sigma eW a hR hv ha n))
@@ -319,7 +321,7 @@ theorem truncTheta_rho [IsAlgClosed (ResidueField A)] (n : ℕ)
     (s.rhoHom eW a hR hv ha n ≫ CommRingCat.ofHom (s.truncTheta eW a hR hv n).toRingHom)
     (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal
       (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) ^ (n + 1)))) (by
-      rw [Spec.map_comp, Category.assoc, s.SpecMap_rhoHom_comp eW a hR hv ha n]
+      rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, s.SpecMap_rhoHom_comp eW a hR hv ha n]
       change (BigFppfOver.toScheme B S hS).map (s.truncTau eW a hR hv n) ≫ _ = _
       rw [← Functor.map_comp, s.truncTau_comp_sigma eW a hR hv ha n]
       rfl)
@@ -342,7 +344,7 @@ theorem factor_rho [IsAlgClosed (ResidueField A)] {m n : ℕ} (h : m ≤ n)
     (s.rhoHom eW a hR hv ha n ≫ CommRingCat.ofHom (Ideal.Quotient.factor
       (Ideal.pow_le_pow_right (Nat.succ_le_succ h) : maximalIdeal A ^ (n + 1) ≤ _)))
     (s.rhoHom eW a hR hv ha m) (by
-      rw [Spec.map_comp, Category.assoc, s.SpecMap_rhoHom_comp eW a hR hv ha n,
+      rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, s.SpecMap_rhoHom_comp eW a hR hv ha n,
         s.SpecMap_rhoHom_comp eW a hR hv ha m]
       change (BigFppfOver.toScheme B S hS).map (Space.truncRes hA (maximalIdeal A) h) ≫ _ = _
       rw [← Functor.map_comp, s.truncRes_comp_sigma eW a hR hv ha h])
@@ -373,20 +375,21 @@ theorem flat_stalkMap_of_mem_T [IsDomain Γ(S, ⊤)] [IsDedekindDomain Γ(S, ⊤
   let : Algebra Γ(S, ⊤) (S.presheaf.stalk (f v)) :=
     (S.presheaf.germ ⊤ (f v) trivial).hom.toAlgebra
   have : IsLocalization.AtPrime (S.presheaf.stalk (f v))
-      ((isAffineOpen_top S).primeIdealOf ⟨f v, trivial⟩).asIdeal :=
-    (isAffineOpen_top S).isLocalization_stalk ⟨f v, trivial⟩
+      ((AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨f v, trivial⟩).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top S).isLocalization_stalk ⟨f v, trivial⟩
   let : Algebra (S.presheaf.stalk (f v))
       (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) := (f.stalkMap v).hom.toAlgebra
   have : IsScalarTower Γ(S, ⊤) (S.presheaf.stalk (f v))
       (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) :=
     IsScalarTower.of_algebraMap_eq fun r => by
       rw [hR]
-      exact (congrArg (fun g => g.hom r) (Scheme.Hom.germ_stalkMap f ⊤ v trivial)).symm
+      exact (congrArg (fun g => g.hom r) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ v trivial)).symm
   exact flat_of_algHom_quotient_pow
-    ((isAffineOpen_top S).primeIdealOf ⟨f v, trivial⟩).asIdeal.primeCompl
+    ((AlgebraicGeometry.isAffineOpen_top S).primeIdealOf ⟨f v, trivial⟩).asIdeal.primeCompl
     hAt (s.rho eW a hR hv ha) (fun _ _ h y => s.factor_rho eW a hR hv ha h y)
     (s.mem_of_rho_eq_zero eW a hR hv ha)
 
 end AlgebraicGeometry.Artin.ContractionSituation.Solution
 
 end
+end Stacks

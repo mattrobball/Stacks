@@ -78,13 +78,15 @@ site by `AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat`, and ar
 * [Stacks Project, Tag 0B8K](https://stacks.math.columbia.edu/tag/0B8K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SheafOfModules
 
 universe w u₁ v₁ u₂ v₂
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
   (X : RingedSite.{u₂, v₂, w}) (G : C ⥤ X.C) [G.IsDenseSubsite J X.J]
@@ -384,10 +386,10 @@ def denseRestrictPicardEquiv :
     Picard.PicardGroup X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property ≃
       Picard.PicardGroup (denseRestrict J X G).O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf (denseRestrict J X G).O).property :=
-  ((Picard.picardGroupData X.O.obj
+  ((SheafOfModules.Picard.picardGroupData X.O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property).classEquiv.symm.trans
       (denseRestrictSkeletonEquiv J X G)).trans
-    (Picard.picardGroupData (denseRestrict J X G).O.obj
+    (SheafOfModules.Picard.picardGroupData (denseRestrict J X G).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (denseRestrict J X G).O).property).classEquiv
 
 /-- The comparison of Picard groups sends the class of an invertible sheaf of modules to the
@@ -403,12 +405,12 @@ theorem denseRestrictPicardEquiv_classOf
         (Stacks.SheafOfModules.Tensor.ringSheaf (denseRestrict J X G).O).property
         ((denseRestrictModules J X G).obj L)
         (isInvertible_denseRestrictModules_obj J X G L hL) := by
-  change (Picard.picardGroupData (denseRestrict J X G).O.obj
+  change (SheafOfModules.Picard.picardGroupData (denseRestrict J X G).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf (denseRestrict J X G).O).property).classEquiv
         (denseRestrictSkeletonEquiv J X G
-          ((Picard.picardGroupData X.O.obj
+          ((SheafOfModules.Picard.picardGroupData X.O.obj
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property).classEquiv.symm
-            ((Picard.picardGroupData X.O.obj
+            ((SheafOfModules.Picard.picardGroupData X.O.obj
                 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property).classEquiv
               (toSkeleton (C := InvertibleModules X.O.obj
                   (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)
@@ -475,3 +477,4 @@ end Picard
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

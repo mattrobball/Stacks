@@ -174,7 +174,7 @@ public instance chartOI (A : SheafGradedAlgebra S) (m : S.affineOpens) :
 the chart module. -/
 public abbrev chartResTop (A : SheafGradedAlgebra S) (n : ℤ) (m : S.affineOpens)
     (W : (relativeProj A).scheme.Opens)
-    (t : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
     (chartModule A n m).obj (op W) :=
   resTop (A.grading (m.val : S.Opens)) n ((relativeProj A).chart (m.val : S.Opens)
       m.property ⁻¹ᵁ W) t
@@ -195,7 +195,7 @@ glued twist over an affine open `m` is the inverse of the model gluing datum's c
 equivalence `SchemeModuleGlue.chartSectionEquiv`. -/
 public theorem gluedChartIso_inv_app (n : ℤ) (hcoc : IsNestedCocycle A n) (m : S.affineOpens)
     (V : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens)
-    (a : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op V)) :
     (Tag01VMVeryAmple.gluedChartIso A n hcoc (m.val : S.Opens) m.property).inv.val.app (op V) a
       = (SchemeModuleGlue.chartSectionEquiv (modelData A n hcoc).toChartGlueData m
           (hom_isOpenImmersion := chartOI A m)
@@ -214,7 +214,7 @@ public theorem restrictAppIso_chartSectionEquiv_top_symm (n : ℤ) (hcoc : IsNes
     (m : S.affineOpens)
     (hV : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ
         (⊤ : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens) ≤ cover A m)
-    (t : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
     (Scheme.Modules.restrictAppIso ((relativeProj A).chart (m.val : S.Opens) m.property)
           (gluedTwist A n hcoc) ⊤).hom
         ((SchemeModuleGlue.chartSectionEquiv (modelData A n hcoc).toChartGlueData m
@@ -229,7 +229,7 @@ chart's own twist, is the inverse of `chartSections` at the restriction `chartRe
 public theorem gluedMapSection_top_eq (n : ℤ) (hcoc : IsNestedCocycle A n) (m : S.affineOpens)
     (hV : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ
         (⊤ : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens) ≤ cover A m)
-    (t : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
     gluedMapSection n hcoc (m.val : S.Opens) m.property ⊤ t
       = (chartSections A n hcoc m hV).symm (chartResTop A n m _ t) :=
   (congrArg (fun z => (Scheme.Modules.restrictAppIso
@@ -243,7 +243,7 @@ public theorem chartSections_gluedMapSection_top (n : ℤ) (hcoc : IsNestedCocyc
     (m : S.affineOpens)
     (hV : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ
         (⊤ : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens) ≤ cover A m)
-    (t : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤)) :
     chartSections A n hcoc m hV (gluedMapSection n hcoc (m.val : S.Opens) m.property ⊤ t)
       = chartResTop A n m _ t :=
   (congrArg (chartSections A n hcoc m hV) (gluedMapSection_top_eq n hcoc m hV t)).trans
@@ -257,11 +257,11 @@ the restriction of a global section to the inverse image of `V` gives its restri
 inverse image of `V₀`. -/
 public theorem resLE_resTop (n : ℤ) (U : S.Opens) (hU : IsAffineOpen U)
     {V V₀ : (relativeProj A).scheme.Opens} (hV₀ : V₀ ≤ V)
-    (t : (twistingSheaf (A.grading U) n).val.obj (op ⊤)) :
-    (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) n)).resLE hV₀
-        (resTop (A.grading U) n ((relativeProj A).chart U hU ⁻¹ᵁ V) t)
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op ⊤)) :
+    (PresheafOfModules.resLE (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)) hV₀
+        (resTop (A.grading U) n ((relativeProj A).chart U hU ⁻¹ᵁ V) t))
       = resTop (A.grading U) n ((relativeProj A).chart U hU ⁻¹ᵁ V₀) t :=
-  map_map_eq_map (twistingSheaf (A.grading U) n).val _ _ _ t
+  map_map_eq_map (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val _ _ _ t
 
 /-- Restricting a homogeneous element along `W ≤ U` is restricting it along `W ≤ V ≤ U` in two
 steps, on the homogeneous global sections of Tag 01MP over any open of the chart. -/
@@ -269,12 +269,12 @@ private theorem resTop_degreeSection_res_comp (k : ℕ) {W V U : S.Opens} (hWV :
     (hVU : V ≤ U) (hW : IsAffineOpen W) (O : (relativeProj A).scheme.Opens)
     (c : (A.grading U) k) :
     resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ O)
-        (degreeSection (A.grading W) k ⟨A.res (hWV.trans hVU) c, (A.res _).map_mem c.property⟩)
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res (hWV.trans hVU) c, (A.res _).map_mem c.property⟩)
       = resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ O)
-          (degreeSection (A.grading W) k ⟨A.res hWV (⟨A.res hVU c, (A.res hVU).map_mem c.property⟩ :
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res hWV (⟨A.res hVU c, (A.res hVU).map_mem c.property⟩ :
             (A.grading V) k), (A.res hWV).map_mem ((A.res hVU).map_mem c.property)⟩) :=
   congrArg (fun z : (A.grading W) k =>
-    resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ O) (degreeSection _ k z))
+    resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ O) (ProjectiveSpectrum.Proj.degreeSection _ k z))
     (Subtype.ext (RingHom.congr_fun (A.resRingHom_comp hWV hVU) c.val))
 
 /-- **The comparison over one member of the cover, on a homogeneous global section.** For affine
@@ -300,9 +300,9 @@ public theorem meetLoc_resTop_degreeSection (k : ℕ) (W U : S.Opens) (h : W ≤
     (hVp : V ≤ (relativeProj A).toBase ⁻¹ᵁ (p.val.val : S.Opens)) :
     (meetLoc A W U hW hU (k : ℤ) p).app V hVp
         (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-          (degreeSection (A.grading U) k c))
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c))
       = resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ V)
-          (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
   have hpW : (p.val.val : S.Opens) ≤ W := p.property.trans inf_le_left
   have hpU : (p.val.val : S.Opens) ≤ U := p.property.trans inf_le_right
   have h2 :=
@@ -312,11 +312,11 @@ public theorem meetLoc_resTop_degreeSection (k : ℕ) (W U : S.Opens) (h : W ≤
   have h6 := h2.trans
     ((resTop_degreeSection_res_comp k hpW h p.val.property V c).trans h3.symm)
   refine Eq.trans (congrArg (fun e : TopCat.Sheaf.LocalModuleEquiv
-        (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) (k : ℤ)))
-        (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) (k : ℤ)))
+        (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)))
+        (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (k : ℤ)))
         ((relativeProj A).toBase ⁻¹ᵁ (p.val.val : S.Opens)) =>
       e.app V hVp (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-        (degreeSection (A.grading U) k c)))
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)))
     (meetLoc_eq A W U hW hU (k : ℤ) p hpW hpU)) ?_
   refine Eq.trans (modelPair_app
     (cmpNested A (p.val.val : S.Opens) U hpU p.val.property hU (k : ℤ))
@@ -341,9 +341,9 @@ public theorem cmpGen_resTop_degreeSection (k : ℕ) (W U : S.Opens) (h : W ≤ 
     (V : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) :
     (cmpGen A W U hW hU (k : ℤ) hpre hcoc).app V hV
         (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-          (degreeSection (A.grading U) k c))
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c))
       = resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ V)
-          (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
   refine TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf (isSheaf_pushChart A W hW (k : ℤ))
     (fun r : {r : S.affineOpens // (r.val : S.Opens) ≤ W ⊓ U} => V ⊓ cover A r.val)
     (fun _ => inf_le_left)
@@ -353,11 +353,11 @@ public theorem cmpGen_resTop_degreeSection (k : ℕ) (W U : S.Opens) (h : W ≤ 
   have hrU : (r.val.val : S.Opens) ≤ U := r.property.trans inf_le_right
   refine Eq.trans ((cmpGen A W U hW hU (k : ℤ) hpre hcoc).naturality hV inf_le_left _).symm ?_
   refine Eq.trans ?_ (resLE_resTop (k : ℤ) W hW (inf_le_left : V ⊓ cover A r.val ≤ V)
-    (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩)).symm
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩)).symm
   refine Eq.trans (congrArg ((cmpGen A W U hW hU (k : ℤ) hpre hcoc).app
       (V ⊓ cover A r.val) (inf_le_left.trans hV))
     (resLE_resTop (k : ℤ) U hU (inf_le_left : V ⊓ cover A r.val ≤ V)
-      (degreeSection (A.grading U) k c))) ?_
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c))) ?_
   refine Eq.trans (cmpGen_agreeOn_meetLoc A W U hW hU (k : ℤ) hpre hcoc r.val hrW hrU
     (V ⊓ cover A r.val) (inf_le_left.trans hV) inf_le_right _) ?_
   exact meetLoc_resTop_degreeSection k W U h hW hU ⟨r.val, le_inf hrW hrU⟩ c
@@ -383,10 +383,10 @@ public theorem trans_resTop_degreeSection (k : ℕ) (hcoc : IsNestedCocycle A (k
     (modelData A (k : ℤ) hcoc).trans m l hm hl
         (resTop (A.grading (m.val : S.Opens)) (k : ℤ)
           ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V)
-          (degreeSection (A.grading (m.val : S.Opens)) k c))
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading (m.val : S.Opens)) k c))
       = resTop (A.grading (l.val : S.Opens)) (k : ℤ)
           ((relativeProj A).chart (l.val : S.Opens) l.property ⁻¹ᵁ V)
-          (degreeSection (A.grading (l.val : S.Opens)) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading (l.val : S.Opens)) k
             ⟨A.res hlm c, (A.res hlm).map_mem c.property⟩) := by
   refine TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf
     (isSheaf_pushChart A (l.val : S.Opens) l.property (k : ℤ))
@@ -413,12 +413,12 @@ public theorem trans_resTop_degreeSection (k : ℕ) (hcoc : IsNestedCocycle A (k
     ?_
   refine Eq.trans ?_ (resLE_resTop (k : ℤ) (l.val : S.Opens) l.property
     (inf_le_left : V ⊓ cover A r.val ≤ V)
-    (degreeSection (A.grading (l.val : S.Opens)) k
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading (l.val : S.Opens)) k
       ⟨A.res hlm c, (A.res hlm).map_mem c.property⟩)).symm
   refine Eq.trans (congrArg ((modelData A (k : ℤ) hcoc).trans m l
       (inf_le_left.trans hm) (inf_le_left.trans hl))
     (resLE_resTop (k : ℤ) (m.val : S.Opens) m.property (inf_le_left : V ⊓ cover A r.val ≤ V)
-      (degreeSection (A.grading (m.val : S.Opens)) k c))) ?_
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading (m.val : S.Opens)) k c))) ?_
   refine Eq.trans (trans_app_cmpGen A (k : ℤ) hcoc m l r.val hk inf_le_right
     (inf_le_left.trans hm) (inf_le_left.trans hl) _) ?_
   refine Eq.trans (congrArg
@@ -436,7 +436,7 @@ comparison at that open, which is why it appears as a hypothesis rather than ins
 public theorem chartSections_pushTransport (n : ℤ) (hcoc : IsNestedCocycle A n)
     (m : S.affineOpens) {W : (relativeProj A).scheme.Opens} (hW : W = cover A m)
     (hV : W ≤ cover A m) (z : (gluedTwist A n hcoc).val.obj (op W))
-    (t : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤))
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op ⊤))
     (hcs : chartSections A n hcoc m hV z = chartResTop A n m W t) :
     chartSections A n hcoc m (le_refl (cover A m))
         (pushTransport (gluedTwist A n hcoc) (m.val : S.Opens) hW z)
@@ -453,7 +453,7 @@ public theorem gluedDegreeSection_eq (hcoc : ∀ n : ℤ, IsNestedCocycle A n) (
       = pushTransport (gluedTwist A (n : ℤ) (hcoc (n : ℤ))) (m.val : S.Opens)
           (RelativeProjTwistGlue.chart_image_top (relativeProj A) (m.val : S.Opens) m.property)
           (gluedMapSection (n : ℤ) (hcoc (n : ℤ)) (m.val : S.Opens) m.property ⊤
-            (degreeSection (A.grading (m.val : S.Opens)) n
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading (m.val : S.Opens)) n
               ⟨DirectSum.of (A.sectionPieces (m.val : S.Opens)) n a,
                 A.of_mem_grading (m.val : S.Opens) a⟩)) :=
   rfl
@@ -466,7 +466,7 @@ public theorem chartSections_gluedDegreeSection (hcoc : ∀ n : ℤ, IsNestedCoc
     chartSections A (n : ℤ) (hcoc (n : ℤ)) m (le_refl (cover A m))
         (gluedDegreeSection A hcoc n (m.val : S.Opens) m.property a)
       = chartResTop A (n : ℤ) m (cover A m)
-          (degreeSection (A.grading (m.val : S.Opens)) n
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading (m.val : S.Opens)) n
             ⟨DirectSum.of (A.sectionPieces (m.val : S.Opens)) n a,
               A.of_mem_grading (m.val : S.Opens) a⟩) :=
   (congrArg (chartSections A (n : ℤ) (hcoc (n : ℤ)) m (le_refl (cover A m)))
@@ -484,7 +484,7 @@ public theorem pushforward_presheaf_map_eq_resLE (M : (relativeProj A).scheme.Mo
     (hcov : (relativeProj A).toBase ⁻¹ᵁ U' ≤ (relativeProj A).toBase ⁻¹ᵁ U)
     (z : M.val.obj (op ((relativeProj A).toBase ⁻¹ᵁ U))) :
     ((Scheme.Modules.pushforward (relativeProj A).toBase).obj M).presheaf.map (homOfLE h).op z
-      = M.val.resLE hcov z := by
+      = (PresheafOfModules.resLE M.val hcov z) := by
   rw [Scheme.Modules.pushforward_obj_presheaf_map]
   exact map_eq_map M.val _ _ z
 
@@ -515,12 +515,12 @@ public theorem gluedDegreeSection_resPiece (hcoc : ∀ n : ℤ, IsNestedCocycle 
   have h0 := pushforward_presheaf_map_eq_resLE (gluedTwist A (n : ℤ) (hcoc (n : ℤ))) h hcov
     (gluedDegreeSection A hcoc n (m.val : S.Opens) m.property a)
   have h1 := trans_chartSections A (n : ℤ) (hcoc (n : ℤ)) m l hcov (le_refl (cover A l))
-    ((gluedTwist A (n : ℤ) (hcoc (n : ℤ))).val.resLE hcov
-      (gluedDegreeSection A hcoc n (m.val : S.Opens) m.property a))
+    ((PresheafOfModules.resLE (gluedTwist A (n : ℤ) (hcoc (n : ℤ))).val hcov
+      (gluedDegreeSection A hcoc n (m.val : S.Opens) m.property a)))
   have h2 := chartSections_resLE A (n : ℤ) (hcoc (n : ℤ)) m (le_refl (cover A m)) hcov
     (gluedDegreeSection A hcoc n (m.val : S.Opens) m.property a)
   have h3 := resLE_resTop (n : ℤ) (m.val : S.Opens) m.property hcov
-    (degreeSection (A.grading (m.val : S.Opens)) n
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading (m.val : S.Opens)) n
       ⟨DirectSum.of (A.sectionPieces (m.val : S.Opens)) n a,
         A.of_mem_grading (m.val : S.Opens) a⟩)
   have h4 := trans_resTop_degreeSection n (hcoc (n : ℤ)) m l h
@@ -535,14 +535,14 @@ public theorem gluedDegreeSection_resPiece (hcoc : ∀ n : ℤ, IsNestedCocycle 
     Subtype.ext (A.resRingHom_of h a)
   have h6 := congrArg (fun z : (A.grading (l.val : S.Opens)) n =>
       chartResTop A (n : ℤ) l (cover A l)
-        (degreeSection (A.grading (l.val : S.Opens)) n z)) h5
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading (l.val : S.Opens)) n z)) h5
   have hy := chartSections_gluedDegreeSection hcoc n l (A.resPiece h n a)
   refine (chartSections A (n : ℤ) (hcoc (n : ℤ)) l (le_refl (cover A l))).injective ?_
   refine hy.trans ?_
   refine Eq.trans (h6.symm.trans (h4.symm.trans (congrArg
     ((modelData A (n : ℤ) (hcoc (n : ℤ))).trans m l hcov (le_refl (cover A l))) h3.symm))) ?_
   refine Eq.trans (congrArg ((modelData A (n : ℤ) (hcoc (n : ℤ))).trans m l hcov
-    (le_refl (cover A l))) (congrArg ((chartModule A (n : ℤ) m).resLE hcov) hx.symm)) ?_
+    (le_refl (cover A l))) (congrArg ((PresheafOfModules.resLE (chartModule A (n : ℤ) m) hcov)) hx.symm)) ?_
   refine Eq.trans (congrArg ((modelData A (n : ℤ) (hcoc (n : ℤ))).trans m l hcov
     (le_refl (cover A l))) h2.symm) ?_
   exact h1.trans (congrArg (chartSections A (n : ℤ) (hcoc (n : ℤ)) l (le_refl (cover A l)))

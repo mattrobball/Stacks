@@ -67,7 +67,8 @@ product of a monoidal structure.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.InternalHomTransfer
 
@@ -106,3 +107,4 @@ theorem isIso_of_tensorHomBijective_of_iso_comp {M' : Type*} [Category M'] (TM :
   exact isIso_of_tensorHomBijective TC TD adj c hc ρ e he e' he' t ht
 
 end CategoryTheory.InternalHomTransfer
+end Stacks

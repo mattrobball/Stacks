@@ -61,18 +61,20 @@ The pointwise bound its proof produces is
 * [Stacks Project, Lemma 20.48.8 (09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- **The chartwise residual of Stacks 0DJZ, demanded only at a pinned family of certificates on
@@ -88,13 +90,13 @@ member of `E` read over `f^{-1}𝒪_S`.
 `AlgebraicGeometry.RingedSpace.firstProjectionFamily` its hypothesis degenerates to
 pseudo-coherence and local boundedness of the cohomology, by
 `isPerfectRelativeTo_firstProjectionFamily_iff`. -/
-public def GenuineChartwiseStalkTorAmplitudeFromClosedFibre [Flat f]
-    [LocallyOfFinitePresentation f] : Prop :=
+public def GenuineChartwiseStalkTorAmplitudeFromClosedFibre [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] : Prop :=
   ∀ D₀ : ∀ U : TopologicalSpace.Opens
-      (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+      (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
         (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding),
     IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀ →
       ChartwiseStalkTorAmplitudeFromClosedFibre f I D₀
@@ -105,13 +107,13 @@ family of certificates on the closed fibre, it would in particular hold at the p
 This is the measurement that nothing is lost by proving only the pinned form, and it is the
 analogue for the pinning of
 `chartwiseStalkTorAmplitudeFromClosedFibre_of_uniform` for the covering. -/
-public theorem genuineChartwiseStalkTorAmplitudeFromClosedFibre_of_forall [Flat f]
-    [LocallyOfFinitePresentation f]
+public theorem genuineChartwiseStalkTorAmplitudeFromClosedFibre_of_forall [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (h : ∀ D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
         RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-          ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+          ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
             (closedFibreToBase f I).base).restrict U.isOpenEmbedding),
       ChartwiseStalkTorAmplitudeFromClosedFibre f I D₀) :
     GenuineChartwiseStalkTorAmplitudeFromClosedFibre f I :=
@@ -121,13 +123,13 @@ public theorem genuineChartwiseStalkTorAmplitudeFromClosedFibre_of_forall [Flat 
 pinning, so that the chain of
 `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectJacobsonClosedFibreChartwise` can be
 entered from the pinned residual. -/
-public theorem chartwiseStalkTorAmplitudeFromClosedFibre_of_genuine [Flat f]
-    [LocallyOfFinitePresentation f]
+public theorem chartwiseStalkTorAmplitudeFromClosedFibre_of_genuine [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hD₀ : IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀)
     (h : GenuineChartwiseStalkTorAmplitudeFromClosedFibre f I) :
@@ -146,28 +148,28 @@ the closed fibre in addition.
 Stacks 0DJZ with no hypothesis beyond the source's is
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine`,
 in `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectJacobsonDescent`. -/
-public theorem isPerfectRelativeTo_of_closedFibre_of_genuineStalkBound [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+public theorem isPerfectRelativeTo_of_closedFibre_of_genuineStalkBound [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (D : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
     (hD : IsGenuineRelativeTensorFamily f D)
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hD₀ : IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀)
     (hTor : GenuineChartwiseStalkTorAmplitudeFromClosedFibre f I)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I) D₀
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo D E :=
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f D E) :=
   isPerfectRelativeTo_of_closedFibre_of_chartwiseStalkBound f I hI D hD D₀
     (chartwiseStalkTorAmplitudeFromClosedFibre_of_genuine f I D₀ hD₀ hTor) E hE hE₀
 
@@ -180,20 +182,20 @@ statement are satisfiable.
 Stacks 0DJZ with no hypothesis beyond the source's is
 `AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_of_isPerfectRelativeTo_closedFibre_of_genuine`,
 in `StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectJacobsonDescent`. -/
-public theorem isPerfectRelativeTo_canonical_of_closedFibre_of_genuineStalkBound [IsProper f]
-    [Flat f] [LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
+public theorem isPerfectRelativeTo_canonical_of_closedFibre_of_genuineStalkBound [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (hI : I ≤ (⊥ : Ideal R).jacobson)
     (hTor : GenuineChartwiseStalkTorAmplitudeFromClosedFibre f I)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo
+    (hE₀ : (IsPerfectRelativeTo (closedFibreToBase f I)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base))
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (closedFibreToTotal f I).toLRSHom.toShHom).obj E)) :
-    f.IsPerfectRelativeTo
+        (closedFibreToTotal f I).toLRSHom.toShHom).obj E))) :
+    (IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace f.base)) E :=
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace f.base)) E) :=
   isPerfectRelativeTo_of_closedFibre_of_genuineStalkBound f I hI _
     (isGenuineRelativeTensorFamily_canonical f) _
     (isGenuineRelativeTensorFamily_canonical (closedFibreToBase f I)) hTor E hE hE₀
@@ -201,3 +203,4 @@ public theorem isPerfectRelativeTo_canonical_of_closedFibre_of_genuineStalkBound
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

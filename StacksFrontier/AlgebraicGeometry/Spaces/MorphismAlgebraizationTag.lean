@@ -20,4 +20,4 @@ The index `n` stands for the source's `n + 1`: `X 0 = X_1`, `S 0 = S_1`.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
-add_to_stacks 0A4Z AlgebraicGeometry.Space.existsUnique_adicFibreMap_eq
+add_to_stacks 0A4Z Stacks.AlgebraicGeometry.Space.existsUnique_adicFibreMap_eq

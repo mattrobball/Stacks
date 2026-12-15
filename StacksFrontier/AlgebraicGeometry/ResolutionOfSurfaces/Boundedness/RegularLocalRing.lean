@@ -118,14 +118,16 @@ the assembly of those two with `transfer` does not refer to it again.
 * [Stacks Project, Tag 0567](https://stacks.math.columbia.edu/tag/0567)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.ResolutionOfSurfaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A regular local ring is a normal domain: it is a domain, and it is integrally closed in its
 fraction field because a regular ring is normal ([Stacks, Tag 0567]). -/
@@ -137,7 +139,7 @@ theorem isNormalDomain_of_isRegularLocalRing (A : Type u) [CommRing A] [IsRegula
 /-- The vanishing `H¹(X, 𝒪_X) = 0` of the first cohomology of the structure sheaf of `X`,
 written in the spelling that `AlgebraicGeometry.DefinesRationalSingularity` uses: Mathlib's
 `CategoryTheory.Sheaf.H` of the abelian sheaf underlying `𝒪_X`. -/
-abbrev FirstStructureSheafCohomologyVanishes (X : Scheme.{u}) : Prop :=
+abbrev FirstStructureSheafCohomologyVanishes (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   letI : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
   letI : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
@@ -150,14 +152,14 @@ abbrev FirstStructureSheafCohomologyVanishes (X : Scheme.{u}) : Prop :=
 the terminal open of `X`, which is affine; global cohomology is the value of the cohomology
 presheaf at that open because it is terminal in the site. -/
 @[sga "1 XI 6.9" "partial", sga "3 XXII 5.9.6" "special case"]
-theorem firstStructureSheafCohomologyVanishes_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+theorem firstStructureSheafCohomologyVanishes_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     FirstStructureSheafCohomologyVanishes X := by
   let _ : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
   let _ : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     hasExt_of_enoughInjectives _
   have hzero := Stacks.Cohomology.FiniteCover.isZero_H'_of_isAffineOpen X
-    (SheafOfModules.unit X.ringCatSheaf) (⊤ : X.Opens) (isAffineOpen_top X) 1 one_pos
+    (SheafOfModules.unit X.ringCatSheaf) (⊤ : X.Opens) (AlgebraicGeometry.isAffineOpen_top X) 1 one_pos
   exact (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H'_top
     ((SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf)) 1).2
     (AddCommGrpCat.subsingleton_of_isZero hzero)
@@ -169,14 +171,14 @@ survives one such blowup, then it holds on `Y`: the sequence starts at the affin
 `Spec(A)`, where the vanishing is Serre's. -/
 theorem firstStructureSheafCohomologyVanishes_of_pointBlowupChain (A : Type u) [CommRing A]
     [IsLocalRing A]
-    (blowUpStep : ∀ (W : Scheme.{u}) (h : W ⟶ Spec (.of A)),
-      PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} W h →
+    (blowUpStep : ∀ (W : AlgebraicGeometry.Scheme.{u}) (h : W ⟶ AlgebraicGeometry.Spec (.of A)),
+      PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} W h →
       ∀ (w : W) (hw : IsClosed ({w} : Set W)),
         FirstStructureSheafCohomologyVanishes W →
         FirstStructureSheafCohomologyVanishes
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)))
-    {Y : Scheme.{u}} {p : Y ⟶ Spec (.of A)}
-    (hp : PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} Y p) :
+          (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩)))
+    {Y : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ AlgebraicGeometry.Spec (.of A)}
+    (hp : PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} Y p) :
     FirstStructureSheafCohomologyVanishes Y := by
   induction hp with
   | refl => exact firstStructureSheafCohomologyVanishes_of_isAffine _
@@ -201,19 +203,19 @@ the whole sequence, and the descent of the vanishing from the dominating sequenc
 modification. -/
 theorem definesRationalSingularity_of_isRegularLocalRing (A : Type u) [CommRing A] [IsDomain A]
     [IsRegularLocalRing A] [IsNagataRing A] (_hdim : ringKrullDim A = 2)
-    (dominate : ∀ (X : Scheme.{u}), IsNormal X → ∀ f : X ⟶ Spec (.of A), IsModification f →
-      ∃ (Y : Scheme.{u}) (p : Y ⟶ Spec (.of A)) (g : Y ⟶ X),
-        PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
+    (dominate : ∀ (X : AlgebraicGeometry.Scheme.{u}), IsNormal X → ∀ f : X ⟶ AlgebraicGeometry.Spec (.of A), IsModification f →
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ X),
+        PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} Y p ∧
           IsNormal Y ∧ IsModification p ∧ g ≫ f = p)
-    (transfer : ∀ (X Y : Scheme.{u}) (f : X ⟶ Spec (.of A)) (p : Y ⟶ Spec (.of A)) (g : Y ⟶ X),
+    (transfer : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (p : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ X),
       IsNormal X → IsNormal Y → IsModification f → IsModification p → g ≫ f = p →
         FirstStructureSheafCohomologyVanishes Y → FirstStructureSheafCohomologyVanishes X)
-    (blowUpStep : ∀ (W : Scheme.{u}) (h : W ⟶ Spec (.of A)),
-      PointBlowupChain (Spec (.of A)) {IsLocalRing.closedPoint A} W h →
+    (blowUpStep : ∀ (W : AlgebraicGeometry.Scheme.{u}) (h : W ⟶ AlgebraicGeometry.Spec (.of A)),
+      PointBlowupChain (AlgebraicGeometry.Spec (.of A)) {IsLocalRing.closedPoint A} W h →
       ∀ (w : W) (hw : IsClosed ({w} : Set W)),
         FirstStructureSheafCohomologyVanishes W →
         FirstStructureSheafCohomologyVanishes
-          (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
+          (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))) :
     DefinesRationalSingularity A := by
   intro X hX f hf
   obtain ⟨Y, p, g, hchain, hYnormal, hpmod, hgp⟩ := dominate X hX f hf
@@ -223,3 +225,4 @@ theorem definesRationalSingularity_of_isRegularLocalRing (A : Type u) [CommRing 
 end AlgebraicGeometry
 
 end
+end Stacks

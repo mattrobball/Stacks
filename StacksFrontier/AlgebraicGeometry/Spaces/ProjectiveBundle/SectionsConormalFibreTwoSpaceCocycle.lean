@@ -31,9 +31,10 @@ identification.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -45,8 +46,9 @@ theorem CategoryTheory.comp_eq_of_eq_comp_of_comp_comp_eq {𝒞 : Type*} [Catego
   rw [H₁, Category.assoc, H₂]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Heq
 
@@ -259,3 +261,4 @@ end TwoSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,14 +86,14 @@ end Stacks.Curves
 
 namespace AlgebraicGeometry.IsCurve
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
 
 /-- **A point of a genus-one curve avoided by the functions of an open subcurve.** Let `X` be a
 smooth proper curve of genus one over an algebraically closed field `k`, and `U ⊆ X` an open
 subset with finite complement containing uncountably many closed points (which holds as soon as
 `k` is uncountable). Then there is a closed point `x ∈ U` such that no regular function on `U`
 vanishes on `U` exactly at `x`. -/
-theorem exists_isClosed_forall_basicOpen_ne [IsAlgClosed k] [IsProper f] (hg : genus f = 1)
+theorem _root_.Stacks.AlgebraicGeometry.IsCurve.exists_isClosed_forall_basicOpen_ne [IsAlgClosed k] [IsProper f] (hg : Stacks.AlgebraicGeometry.genus f = 1)
     (U : X.Opens) (hUc : ((U : Set X)ᶜ).Finite)
     (hunc : ¬ {x : X | x ∈ U ∧ IsClosed ({x} : Set X)}.Countable) :
     ∃ x ∈ U, IsClosed ({x} : Set X) ∧
@@ -101,13 +101,13 @@ theorem exists_isClosed_forall_basicOpen_ne [IsAlgClosed k] [IsProper f] (hg : g
   classical
   set S := {x : X | x ∈ U ∧ IsClosed ({x} : Set X)}
   let cls : X → Stacks.Picard.ofScheme X := fun x =>
-    if h : IsClosed ({x} : Set X) then pointPicardClass k f h else 0
-  have hcls : ∀ x (h : IsClosed ({x} : Set X)), cls x = pointPicardClass k f h := fun x h => by
+    if h : IsClosed ({x} : Set X) then Stacks.AlgebraicGeometry.IsCurve.pointPicardClass k f h else 0
+  have hcls : ∀ x (h : IsClosed ({x} : Set X)), cls x = Stacks.AlgebraicGeometry.IsCurve.pointPicardClass k f h := fun x h => by
     simp only [cls, h, ↓reduceDIte]
   have hinj : Set.InjOn cls S := fun x hx y hy hxy => by
     rw [hcls x hx.2, hcls y hy.2] at hxy
-    exact eq_of_pointPicardClass_eq k f hg hx.2 hy.2 hxy
-  set gens := {c | ∃ (p : X) (hp : IsClosed ({p} : Set X)), p ∉ U ∧ c = pointPicardClass k f hp}
+    exact Stacks.AlgebraicGeometry.IsCurve.eq_of_pointPicardClass_eq k f hg hx.2 hy.2 hxy
+  set gens := {c | ∃ (p : X) (hp : IsClosed ({p} : Set X)), p ∉ U ∧ c = Stacks.AlgebraicGeometry.IsCurve.pointPicardClass k f hp}
   have hgens : gens.Countable := by
     refine ((hUc.image cls).countable).mono ?_
     rintro _ ⟨p, hp, hpU, rfl⟩
@@ -116,7 +116,7 @@ theorem exists_isClosed_forall_basicOpen_ne [IsAlgClosed k] [IsProper f] (hg : g
     (fun n hn => Stacks.Picard.finite_setOf_nsmul_eq_zero_of_isCurve f n hn)
     (Stacks.Curves.countable_addSubgroupClosure hgens) hunc
   refine ⟨x, hxS.1, hxS.2, fun a ha => ?_⟩
-  obtain ⟨n, hn, hmem⟩ := exists_nsmul_pointPicardClass_mem_closure k f U hxS.1 hxS.2 a ha
+  obtain ⟨n, hn, hmem⟩ := Stacks.AlgebraicGeometry.IsCurve.exists_nsmul_pointPicardClass_mem_closure k f U hxS.1 hxS.2 a ha
   exact hx n hn (by rw [hcls x hxS.2]; exact hmem)
 
 end AlgebraicGeometry.IsCurve

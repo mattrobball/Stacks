@@ -42,13 +42,15 @@ between the forward morphisms instead, they exhaust the heartbeat budget at `whn
 * [Stacks Project, Tag 06CB](https://stacks.math.columbia.edu/tag/06CB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The content, at arbitrary equivalences and functors -/
 
@@ -120,7 +122,7 @@ theorem conjugateComparison_comp_inv_naturality {A B A' B' C C' : Type*}
 
 /-! ### The comparison at a representable morphism -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- **The defining equation of `AlgebraicGeometry.Space.representedModuleObjPullbackIso`**: it is
@@ -174,10 +176,10 @@ theorem representedAssociatedModulePullbackIso_eq_yoneda
     representedAssociatedModulePullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g) 𝓕 =
       representedModuleObjPullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj 𝓕) ≪≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+          ((SmallEtale.associatedModuleBaseChangeIso
             (associatedBigEtaleSite B) g.left).app 𝓕).symm :=
   rfl
 
@@ -187,16 +189,16 @@ with the Zariski pullback is natural in the module**, read on the inverses of
 theorem representedAssociatedModulePullbackIso_inv_naturality
     {𝓕 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules} (φ : 𝓕 ⟶ 𝓖) :
     (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-            ((Scheme.Modules.pullback (B.inclusion.map g.left)).map φ)) ≫
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left)).map φ)) ≫
         (representedAssociatedModulePullbackIso B S hS g
             (relativelyRepresentable_yoneda_map B S hS g) 𝓖).inv =
       (representedAssociatedModulePullbackIso B S hS g
           (relativelyRepresentable_yoneda_map B S hS g) 𝓕).inv ≫
         (modulePullback B S hS (representedSpaceMap B S hS g)).map
           ((representedSmallEtaleModuleEquivalence B S hS T).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map φ)) :=
   conjugateComparison_comp_inv_naturality (representedSmallEtaleModuleEquivalence B S hS T)
     (representedSmallEtaleModuleEquivalence B S hS T')
@@ -206,12 +208,12 @@ theorem representedAssociatedModulePullbackIso_inv_naturality
         (relativelyRepresentable_yoneda_map B S hS g)) (representedModuleObjPullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g))
     (representedModuleObjPullbackIso_eq B S hS g)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)
-    (Scheme.Modules.pullback (B.inclusion.map g.left))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map g.left))
+    (SmallEtale.associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left)
     (representedAssociatedModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g))
     (representedAssociatedModulePullbackIso_eq_yoneda B S hS g) φ
@@ -219,3 +221,4 @@ theorem representedAssociatedModulePullbackIso_inv_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

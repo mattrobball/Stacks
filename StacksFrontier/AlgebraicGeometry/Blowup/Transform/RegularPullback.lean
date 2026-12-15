@@ -48,13 +48,15 @@ the meromorphic statement the affine criterion of Stacks tag 02OU
 * [Stacks Project, Tag 0809](https://stacks.math.columbia.edu/tag/0809)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonzerodivisor of the base stays a nonzerodivisor in an affine blowup algebra: the
 structure map factors through the localization at the chosen generator, and the blowup algebra
@@ -71,7 +73,7 @@ private theorem isSMulRegular_algebraMap_affineBlowupAlgebra {R S : Type u} [Com
 
 /-- A section of the structure sheaf of a scheme over an open `U` is a nonzerodivisor as soon
 as all of its germs at points of `U` are. -/
-theorem isSMulRegular_of_forall_germ {X : Scheme.{u}} (U : X.Opens) (s : Γ(X, U))
+theorem isSMulRegular_of_forall_germ {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (s : Γ(X, U))
     (hs : ∀ (x : X) (hx : x ∈ U),
       IsSMulRegular (X.presheaf.stalk x) (X.presheaf.germ U x hx s)) :
     IsSMulRegular Γ(X, U) s := by
@@ -82,7 +84,7 @@ theorem isSMulRegular_of_forall_germ {X : Scheme.{u}} (U : X.Opens) (s : Γ(X, U
     simpa only [smul_eq_mul, map_mul, map_zero] using congrArg (X.presheaf.germ U x hx) hz
   simpa using (hs x hx).right_eq_zero_of_smul (by simpa [Algebra.smul_def] using he)
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- Every point of the blowup over an affine open `U` of the base lies on one of the standard
 charts of Stacks tag 0804 attached to a section of `I(U)`. -/
@@ -90,15 +92,15 @@ private theorem exists_affineBlowupChart_point (V : X.affineOpens) (x : blowUp I
     (hx : x ∈ (blowUpToBase I ⁻¹ᵁ V.val)) :
     letI := (reesSituation I).sectionRingGradedRing V.val
     letI := (reesSituation I).sectionRingGradingGradedRing V.val
-    ∃ (a : I.ideal V) (q : (Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
+    ∃ (a : I.ideal V) (q : (AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
         (reesDegreeOne I V a).val).toScheme),
-      ((Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
+      ((AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
         (reesDegreeOne I V a).val).ι ≫
         Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V) q = x := by
   let := (reesSituation I).sectionRingGradedRing V.val
   let := (reesSituation I).sectionRingGradingGradedRing V.val
   have hx' : x ∈ (⋃ a : I.ideal V,
-      Set.range ((Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
+      Set.range ((AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
         (reesDegreeOne I V a).val).ι ≫
         Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V)) := by
     rw [blownUpAffine_chart_cover]
@@ -113,11 +115,11 @@ private theorem affineBlowupChart_comp_blowUpToBase (V : X.affineOpens) (a : I.i
     letI := (reesSituation I).sectionRingGradedRing V.val
     letI := (reesSituation I).sectionRingGradingGradedRing V.val
     (affineBlowupStandardOpenIso I V a).hom ≫
-        (Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
+        (AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val)
           (reesDegreeOne I V a).val).ι ≫
         Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V ≫
         blowUpToBase I =
-      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op V.val))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (.op V.val))
         (affineBlowupAlgebra (I.ideal V) (a : X.presheaf.obj (.op V.val))
           (Localization.Away (a : X.presheaf.obj (.op V.val)))))) ≫
         V.property.isoSpec.inv ≫ V.val.ι := by
@@ -129,44 +131,45 @@ private theorem affineBlowupChart_comp_blowUpToBase (V : X.affineOpens) (a : I.i
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport of a section along `Spec` of a ring map into an affine open: the global section of
 `Spec B` obtained by pulling back `s ∈ Γ(X, U)` along `Spec φ` followed by the identification of
 `U` with `Spec Γ(X, U)` is the image of `s` under `φ`. -/
-private theorem appTop_specMap_comp_isoSpec_inv {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {B : CommRingCat.{u}} (φ : CommRingCat.of Γ(X, U) ⟶ B) (s : Γ(X, U)) :
-    (Spec.map φ ≫ hU.isoSpec.inv).appTop (U.topIso.inv s) = (Scheme.ΓSpecIso B).inv (φ s) := by
-  change ((Spec.map φ ≫ hU.isoSpec.inv).app ⊤) (U.topIso.inv s) = _
-  rw [Scheme.Hom.comp_app]
-  change (hU.isoSpec.inv.appTop ≫ (Spec.map φ).appTop) (U.topIso.inv s) = _
+private theorem appTop_specMap_comp_isoSpec_inv {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {B : CommRingCat.{u}} (φ : CommRingCat.of Γ(X, U) ⟶ B) (s : Γ(X, U)) :
+    (AlgebraicGeometry.Spec.map φ ≫ hU.isoSpec.inv).appTop (U.topIso.inv s) = (AlgebraicGeometry.Scheme.ΓSpecIso B).inv (φ s) := by
+  change ((AlgebraicGeometry.Spec.map φ ≫ hU.isoSpec.inv).app ⊤) (U.topIso.inv s) = _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_app]
+  change (hU.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Spec.map φ).appTop) (U.topIso.inv s) = _
   rw [hU.isoSpec_inv_appTop]
-  have hnat : φ ≫ (Scheme.ΓSpecIso B).inv =
-      (Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫ (Spec.map φ).appTop :=
-    Scheme.SpecΓIdentity.inv.naturality φ
-  change (U.topIso.hom ≫ ((Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫
-    (Spec.map φ).appTop)) (U.topIso.inv s) = (Scheme.ΓSpecIso B).inv (φ s)
+  have hnat : φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫ (AlgebraicGeometry.Spec.map φ).appTop :=
+    AlgebraicGeometry.Scheme.SpecΓIdentity.inv.naturality φ
+  change (U.topIso.hom ≫ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫
+    (AlgebraicGeometry.Spec.map φ).appTop)) (U.topIso.inv s) = (AlgebraicGeometry.Scheme.ΓSpecIso B).inv (φ s)
   rw [← hnat]
-  change (Scheme.ΓSpecIso B).inv (φ (U.topIso.hom (U.topIso.inv s))) =
-    (Scheme.ΓSpecIso B).inv (φ s)
+  change (AlgebraicGeometry.Scheme.ΓSpecIso B).inv (φ (U.topIso.hom (U.topIso.inv s))) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso B).inv (φ s)
   rw [U.topIso.inv_hom_id_apply]
 
 /-- If a ring map carries a section of the structure sheaf on an affine open to a
 nonzerodivisor, then the pulled-back global section on `Spec` of the target is a
 nonzerodivisor. -/
-private theorem isSMulRegular_appTop_specMap_comp_isoSpec_inv {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {B : CommRingCat.{u}} (φ : CommRingCat.of Γ(X, U) ⟶ B) (s : Γ(X, U))
+private theorem isSMulRegular_appTop_specMap_comp_isoSpec_inv {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {B : CommRingCat.{u}} (φ : CommRingCat.of Γ(X, U) ⟶ B) (s : Γ(X, U))
     (hs : IsSMulRegular B (φ s)) :
-    IsSMulRegular Γ(Spec B, ⊤) ((Spec.map φ ≫ hU.isoSpec.inv).appTop (U.topIso.inv s)) := by
+    IsSMulRegular Γ(AlgebraicGeometry.Spec B, ⊤) ((AlgebraicGeometry.Spec.map φ ≫ hU.isoSpec.inv).appTop (U.topIso.inv s)) := by
   rw [appTop_specMap_comp_isoSpec_inv]
   refine IsSMulRegular.of_right_eq_zero_of_smul fun z hz ↦ ?_
-  have hmul : φ s * (ConcreteCategory.hom (Scheme.ΓSpecIso B).hom) z = 0 := by
+  have hmul : φ s * (ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso B).hom) z = 0 := by
     simpa [Algebra.smul_def] using
-      congrArg (fun w ↦ (ConcreteCategory.hom (Scheme.ΓSpecIso B).hom) w) hz
-  have hz0 : (ConcreteCategory.hom (Scheme.ΓSpecIso B).hom) z = 0 :=
+      congrArg (fun w ↦ (ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso B).hom) w) hz
+  have hz0 : (ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso B).hom) z = 0 :=
     hs.right_eq_zero_of_smul (by simpa [Algebra.smul_def] using hmul)
-  exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso B).hom).1 (by simpa using hz0)
+  exact (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso B).hom).1 (by simpa using hz0)
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The germs of the pullback along a blowup morphism of a nonzerodivisor on an affine open of
 the base are nonzerodivisors. -/
@@ -182,10 +185,10 @@ theorem isSMulRegular_germ_blowUpToBase_app (V : X.affineOpens) (r : Γ(X, V.val
     (Localization.Away (a : X.presheaf.obj (.op V.val)))
   let φ := algebraMap (X.presheaf.obj (.op V.val)) B
   let e := affineBlowupStandardOpenIso I V a
-  let Q := Proj.basicOpen ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val
-  let Z := Spec (.of B)
+  let Q := AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val
+  let Z := AlgebraicGeometry.Spec (.of B)
   let b : blowUp I ⟶ X := blowUpToBase I
-  let gV : Z ⟶ V.val.toScheme := Spec.map (CommRingCat.ofHom φ) ≫ V.property.isoSpec.inv
+  let gV : Z ⟶ V.val.toScheme := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ V.property.isoSpec.inv
   let g : Z ⟶ blowUp I :=
     e.hom ≫ (Q.ι ≫ Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V)
   let qZ : Z := e.inv q
@@ -201,26 +204,26 @@ theorem isSMulRegular_germ_blowUpToBase_app (V : X.affineOpens) (r : Γ(X, V.val
     dsimp only [g, b, e, Q, gV]
     simpa only [Category.assoc] using affineBlowupChart_comp_blowUpToBase I V a
   have htq : IsSMulRegular (Z.presheaf.stalk qZ) (Z.presheaf.germ ⊤ qZ trivial t) :=
-    isSMulRegular_germ_of_isAffineOpen Z (isAffineOpen_top Z)
+    isSMulRegular_germ_of_isAffineOpen Z (AlgebraicGeometry.isAffineOpen_top Z)
       (isSMulRegular_appTop_specMap_comp_isoSpec_inv V.property (CommRingCat.ofHom φ) r
         (isSMulRegular_algebraMap_affineBlowupAlgebra _ _ hr)) ⟨qZ, trivial⟩
   have hι : V.val.ι.appLE V.val ⊤ V.val.ι_preimage_self.ge r = t₀ := by
     have hm : V.val.ι.appLE V.val ⊤ V.val.ι_preimage_self.ge = V.val.topIso.inv := by
       ext z
-      rw [Scheme.Opens.ι_appLE]
+      rw [AlgebraicGeometry.Scheme.Opens.ι_appLE]
       change X.presheaf.map _ z = X.presheaf.map _ z
       exact congrArg (fun i ↦ (X.presheaf.map i) z) (Subsingleton.elim _ _)
     exact congrArg (fun f ↦ f r) hm
   cases hgpoint
   have hxchart : b (g qZ) ∈ V.val := hx
   have hpoint : b (g qZ) = (gV ≫ V.val.ι) qZ := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun f : Z ⟶ X ↦ f qZ) hbase'
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun f : Z ⟶ X ↦ f qZ) hbase'
   let heq : Inseparable (b (g qZ)) ((gV ≫ V.val.ι) qZ) := Inseparable.of_eq hpoint
   let ξ := X.presheaf.germ V.val (b (g qZ)) hxchart r
   let ξ' : X.presheaf.stalk ((gV ≫ V.val.ι) qZ) := X.presheaf.stalkSpecializes heq.ge ξ
   have hinc : (gV ≫ V.val.ι).stalkMap qZ ξ' = Z.presheaf.germ ⊤ qZ (by simp) t := by
     have hv' : (gV ≫ V.val.ι) qZ ∈ V.val := by
-      rw [Scheme.Hom.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (gV qZ).property
     have hvpre : qZ ∈ (gV ≫ V.val.ι) ⁻¹ᵁ V.val := hv'
     have hxi : ξ' = X.presheaf.germ V.val ((gV ≫ V.val.ι) qZ) hv' r := by
@@ -228,7 +231,7 @@ theorem isSMulRegular_germ_blowUpToBase_app (V : X.affineOpens) (r : Γ(X, V.val
       simpa only [CommRingCat.comp_apply] using congrArg (fun f ↦ f r)
         (X.presheaf.germ_stalkSpecializes (U := V.val) (y := b (g qZ)) hxchart
           (x := (gV ≫ V.val.ι) qZ) heq.ge)
-    rw [hxi, Scheme.Hom.germ_stalkMap_apply (f := gV ≫ V.val.ι) V.val qZ hv' r]
+    rw [hxi, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (f := gV ≫ V.val.ι) V.val qZ hv' r]
     have hpre : (Opens.map (gV ≫ V.val.ι).base).obj V.val = ⊤ := by
       change gV ⁻¹ᵁ (V.val.ι ⁻¹ᵁ V.val) = ⊤
       simp [V.val.ι_preimage_self]
@@ -241,15 +244,15 @@ theorem isSMulRegular_germ_blowUpToBase_app (V : X.affineOpens) (r : Γ(X, V.val
       rw [CommRingCat.comp_apply, hι]
       rfl
     have hfinal : ((gV ≫ V.val.ι).appLE V.val ⊤ htop) r = t :=
-      (congrArg (fun f ↦ f r) (Scheme.Hom.appLE_comp_appLE gV V.val.ι V.val ⊤ ⊤
+      (congrArg (fun f ↦ f r) (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE gV V.val.ι V.val ⊤ ⊤
         V.val.ι_preimage_self.ge le_top)).symm.trans hleft
     let idZ : Z ⟶ Z := 𝟙 Z
     have happ : (gV ≫ V.val.ι).app V.val r = tpre := by
       have hcompVal' : ((gV ≫ V.val.ι).appLE V.val ⊤ htop ≫ idZ.appLE ⊤ O le_top) r =
           ((gV ≫ V.val.ι).appLE V.val O le_rfl) r := by
         simpa only [idZ, Category.id_comp] using congrArg (fun f ↦ f r)
-          (Scheme.Hom.appLE_comp_appLE idZ (gV ≫ V.val.ι) V.val ⊤ O htop le_top)
-      rw [← Scheme.Hom.appLE_eq_app, ← hcompVal', CommRingCat.comp_apply, hfinal]
+          (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE idZ (gV ≫ V.val.ι) V.val ⊤ O htop le_top)
+      rw [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app, ← hcompVal', CommRingCat.comp_apply, hfinal]
       rfl
     rw [happ]
     change Z.presheaf.germ O qZ hvpre tpre = Z.presheaf.germ ⊤ qZ (by simp) t
@@ -258,18 +261,18 @@ theorem isSMulRegular_germ_blowUpToBase_app (V : X.affineOpens) (r : Γ(X, V.val
       ((blowUp I).presheaf.germ (b ⁻¹ᵁ V.val) (g qZ) hx (b.app V.val r)) =
       Z.presheaf.germ ⊤ qZ (by simp) t := by
     have hcomp₁ : (g ≫ b).stalkMap qZ ξ = g.stalkMap qZ (b.stalkMap (g qZ) ξ) :=
-      congrArg (fun k ↦ k.hom ξ) (Scheme.Hom.stalkMap_comp g b qZ)
+      congrArg (fun k ↦ k.hom ξ) (AlgebraicGeometry.Scheme.Hom.stalkMap_comp g b qZ)
     calc
       g.stalkMap qZ ((blowUp I).presheaf.germ (b ⁻¹ᵁ V.val) (g qZ) hx (b.app V.val r)) =
           g.stalkMap qZ (b.stalkMap (g qZ) ξ) := by
-        rw [Scheme.Hom.germ_stalkMap_apply (f := b) V.val (g qZ) hxchart r]
+        rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (f := b) V.val (g qZ) hxchart r]
       _ = (g ≫ b).stalkMap qZ ξ := hcomp₁.symm
       _ = (gV ≫ V.val.ι).stalkMap qZ ξ' :=
             congrArg (fun k ↦ k.hom ξ)
-              (Scheme.Hom.stalkMap_congr_hom (g ≫ b) (gV ≫ V.val.ι) hbase' qZ)
+              (AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (g ≫ b) (gV ≫ V.val.ι) hbase' qZ)
       _ = Z.presheaf.germ ⊤ qZ (by simp) t := hinc
-  have hgOI : IsOpenImmersion g := by
-    have : IsOpenImmersion
+  have hgOI : AlgebraicGeometry.IsOpenImmersion g := by
+    have : AlgebraicGeometry.IsOpenImmersion
         (Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V) :=
       MorphismProperty.of_isPullback
         (Stacks.RelativeProj.Situation.relativeProjChart_isPullback
@@ -299,11 +302,11 @@ theorem isPullbackDefined_blowUpToBase (D : X.IdealSheafData)
   set b : blowUp I ⟶ X := blowUpToBase I
   have hySupport : b x ∈ D.support := by
     have h : x ∈ (D.comap b).support :=
-      Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hx
-    rwa [Scheme.IdealSheafData.support_comap] at h
+      AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hx
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at h
   obtain ⟨V, hV, hbxV, t, ht, e, he⟩ :=
     (Stacks.Divisors.isEffectiveCartierDivisor_iff_affineLocal D).mp hD (b x)
-      (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hySupport)
+      (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hySupport)
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
     (blowUp I).isBasis_affineOpens.exists_subset_of_mem_open
       (show x ∈ b ⁻¹ᵁ V from hbxV) (b ⁻¹ᵁ V).isOpen
@@ -345,3 +348,4 @@ theorem pullbacksMeromorphicSections_blowUpToBase :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,11 +49,13 @@ annotation even when the two spellings print alike.
 * [Stacks Project, Tag 03YH](https://stacks.math.columbia.edu/tag/03YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v v' w
 
@@ -62,7 +64,7 @@ types is again a `τ`-covering family: every condition imposed on the members of
 inherited by a subfamily, and the union of the images of the maps on points is unchanged by
 precomposition with a surjection. -/
 theorem Topology.IsCovering.comp_of_surjective {τ : Topology} {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {I : Type v} {J : Type v'}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type v} {J : Type v'}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Yi : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {g : ∀ i, Yi i ⟶ Y} (hg : τ.IsCovering B S hS Yi g) {a : J → I}
     (ha : Function.Surjective a) :
@@ -82,7 +84,7 @@ of `Type (max v w)`, namely by the `ULift` of the original index type. Together 
 `CategoryTheory.MorphismProperty.IsLocalAtTarget.of_le` this carries locality at the target
 from the larger index universe to the smaller one. -/
 theorem Topology.precoverage_le_precoverage_max (τ : Topology) (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     τ.precoverage.{u, v} B S hS ≤ τ.precoverage.{u, max v w} B S hS := by
   intro Y R hR
   obtain ⟨I, Yi, g, rfl, hg⟩ := hR
@@ -93,3 +95,4 @@ theorem Topology.precoverage_le_precoverage_max (τ : Topology) (B : BigFppfSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

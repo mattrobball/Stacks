@@ -171,15 +171,17 @@ exactness follows from the exactness of the set-level sequence by
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### The first arrow on underlying sheaves of sets, and the ladder of its spellings -/
@@ -198,13 +200,13 @@ and it is `AlgebraicGeometry.Space.chartDirectImageUnitArrow` at `𝒱F`, by
 def moduleSheafChartDirectImageUnitArrow (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
     (smallEtaleDirectImage B S hS f).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
       (smallEtaleDirectImage B S hS (τ ≫ f)).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
           ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) :=
   (smallEtaleDirectImage B S hS f).map (moduleSheafRestrictionUnitApp B S hS τ hτ F) ≫
     (smallToposMorphismTypeU_comp B S hS τ f).hom.app
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
         ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))
 
 /-- **The first arrow of Stacks 03M8 at the sheaf of sets underlying an `𝒪_X`-module, with its
@@ -217,14 +219,14 @@ composition comparison is read at. -/
 def moduleSheafChartDirectImageUnitArrowSetRestriction (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
     (smallEtaleDirectImage B S hS f).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
       (smallEtaleDirectImage B S hS (τ ≫ f)).obj
         ((smallEtaleSetRestriction B S hS τ hτ).obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
   (smallEtaleDirectImage B S hS f).map (moduleSheafRestrictionUnitApp B S hS τ hτ F) ≫
     (smallToposMorphismTypeU_comp B S hS τ f).hom.app
       ((smallEtaleSetRestriction B S hS τ hτ).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
 
 /-- **The first arrow of Stacks 03M8 at the sheaf of sets underlying an `𝒪_X`-module, with its
 source and target written through the direct image of modules**, as `𝒱(f_*F) ⟶ 𝒱(a_*(F|_U))`
@@ -237,14 +239,14 @@ a comparison of the two arrows can be *stated*; the two agree on both ends by
 "What is not done" for the comparison itself. -/
 def moduleSheafChartDirectImageUnitArrowModuleEnds (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
         ((modulePushforward B S hS f).obj F) ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).obj
         ((modulePushforward B S hS (τ ≫ f)).obj
           ((etaleModulePullback.{u, u} B S hS τ hτ).obj F)) :=
   (smallEtaleDirectImage B S hS f).map (moduleSheafRestrictionUnitApp B S hS τ hτ F) ≫
     (smallToposMorphismTypeU_comp B S hS τ f).hom.app
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
         ((etaleModulePullback.{u, u} B S hS τ hτ).obj F))
 
 /-- **The first rung: the source and target may be read through the direct image of sheaves of
@@ -279,7 +281,7 @@ so this `rfl` is the reconciliation of that one spelling, and nothing else. -/
 theorem chartDirectImageUnitArrow_moduleSheaf_eq_setRestriction (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
     chartDirectImageUnitArrow B S hS f hτ
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) =
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) =
       moduleSheafChartDirectImageUnitArrowSetRestriction B S hS f hτ F := rfl
 
 /-- **The set-level first arrow `f_*P ⟶ a_*(P|_U)` of Stacks 03M8, read at the sheaf of sets `P`
@@ -298,7 +300,7 @@ file's implementation notes record. -/
 theorem chartDirectImageUnitArrow_moduleSheaf (f : X ⟶ Y) {τ : U ⟶ X}
     (hτ : IsEtale B S hS τ.hom) (F : Modules.{u, u} B S hS X.obj X.property) :
     chartDirectImageUnitArrow B S hS f hτ
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) =
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) =
       moduleSheafChartDirectImageUnitArrow B S hS f hτ F :=
   (chartDirectImageUnitArrow_moduleSheaf_eq_setRestriction B S hS f hτ F).trans
     (moduleSheafChartDirectImageUnitArrow_eq B S hS f hτ F).symm
@@ -306,3 +308,4 @@ theorem chartDirectImageUnitArrow_moduleSheaf (f : X ⟶ Y) {τ : U ⟶ X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

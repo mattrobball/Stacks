@@ -47,11 +47,13 @@ category fibred in groupoids over the site with morphisms in `Type u`, equivalen
 * [Stacks Project, Tag 03YQ](https://stacks.math.columbia.edu/tag/03YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -82,14 +84,14 @@ noncomputable def curvesSmallEquivalenceOver :
   StacksRepresentableCFG.shrinkHomsEquivalenceOver.{u} (curvesProjectionOver B hZ)
 
 /-- The small model of the stack of curves is fibred in groupoids. -/
-theorem isFiberedInGroupoids_curvesSmall : (curvesSmallBased B hZ).p.IsFiberedInGroupoids :=
+theorem isFiberedInGroupoids_curvesSmall : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesSmallBased B hZ).p) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (curvesSmallEquivalenceOver B hZ).symm (curvesFiberedCategory B hZ).property
 
 /-- **The small model of the stack of curves, as a category fibred in groupoids** at hom universe
 `u`, the universes of the objects of `AlgebraicGeometry.Stack.AlgebraicStacks`. -/
 noncomputable def curvesSmall :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   ⟨curvesSmallBased B hZ, isFiberedInGroupoids_curvesSmall B hZ⟩
 
 /-- **The stack of curves is algebraic exactly when its small model is**: algebraicity transports
@@ -113,3 +115,4 @@ noncomputable def curvesAlgebraicStack
 end AlgebraicGeometry
 
 end
+end Stacks

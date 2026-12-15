@@ -31,15 +31,17 @@ of algebraic spaces, which satisfy the site axioms by
 * [Stacks Project, Tag 0DBV](https://stacks.math.columbia.edu/tag/0DBV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 000X for the fppf covering families of the algebraic spaces over `S` presented by a
 big fppf site of schemes `B`, with no initial coverings and index sets in the universe used by
@@ -96,3 +98,4 @@ theorem of_forall {P : ∀ B : BigFppfSite.{u}, B.Contains S → Prop}
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

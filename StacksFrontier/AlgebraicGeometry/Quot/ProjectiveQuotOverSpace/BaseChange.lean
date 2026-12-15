@@ -33,11 +33,13 @@ corresponding quotient of `F/X/B` does: `Quot^P_{F'/X'/B'} = Quot^P_{F/X/B} ×_B
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot
 
@@ -96,7 +98,7 @@ def readingBaseChangeIso (T : Space.SchemesOver Y')
       (reading E ((CostructuredArrow.map p).obj T)).obj M :=
   ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
       (projectiveSite B n T.left)).inverse ⋙
-    _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj (projectiveSite B n T.left))
       (projectiveSite B n T.left).left.property).mapIso
     ((Space.modulePullbackCompIso B integerBase B.contains_integerBase _ _).app M ≪≫
@@ -134,3 +136,4 @@ theorem mem_hilbertSubfunctor_baseChange_iff (P : Polynomial ℚ)
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

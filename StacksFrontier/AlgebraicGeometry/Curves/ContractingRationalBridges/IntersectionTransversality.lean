@@ -64,9 +64,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 the bridge and on that closure. -/
 theorem mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection
     {C : X.IdealSheafData} {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
-    x ∈ (C.support : Set X) ∧ x ∈ ((complementaryCurveIdeal C).support : Set X) := by
-  simpa only [intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    x ∈ (C.support : Set X) ∧ x ∈ ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
+  simpa only [AlgebraicGeometry.intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
     TopologicalSpace.Closeds.coe_inf, Set.mem_inter_iff] using hx
 
 /-- A point of the support of the intersection of a rational bridge with the closure of its
@@ -74,8 +74,8 @@ complement is a node of the ambient curve. -/
 theorem isNode_of_mem_support_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
     IsNode k X x := by
   rw [← Scheme.IdealSheafData.range_subschemeι] at hx
   obtain ⟨w, rfl⟩ := hx
@@ -88,8 +88,8 @@ component through it. -/
 theorem exists_unique_component_complementaryCurve_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
     ∃ D : Closeds X, ((D : Set X) ∈ irreducibleComponents X) ∧
       (¬ (D : Set X) ⊆ (C.support : Set X)) ∧ (x ∈ (D : Set X)) ∧
       (∀ E ∈ irreducibleComponents X, x ∈ E → ¬ E ⊆ (C.support : Set X) → E = (D : Set X)) ∧
@@ -104,9 +104,9 @@ theorem exists_unique_component_complementaryCurve_bridge
     exists_irreducibleComponent_complementaryCurveIdeal_le_vanishingIdeal hnodal C hxJ
   have hCD : (C.support : Set X) ≠ (D : Set X) := fun h => hDC (h ▸ subset_rfl)
   have htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2 :=
-    encard_minimalPrimes_stalk_eq_two X x hC.support_mem_irreducibleComponents hD hCD hxC hxD hbr
+    AlgebraicGeometry.encard_minimalPrimes_stalk_eq_two X x hC.support_mem_irreducibleComponents hD hCD hxC hxD hbr
   have hcompsTwo : Set.encard {Z ∈ irreducibleComponents X | x ∈ Z} = 2 := by
-    rw [encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x]; exact htwo
+    rw [AlgebraicGeometry.encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x]; exact htwo
   have hfinPair : ({(C.support : Set X), (D : Set X)} : Set (Set X)).Finite :=
     (Set.finite_singleton _).insert _
   have hpairComps : ({(C.support : Set X), (D : Set X)} : Set (Set X)) =
@@ -130,44 +130,44 @@ intersection, which is zero-dimensional; a zero-dimensional local domain is a fi
 theorem eq_maximalIdeal_of_isPrime_stalk_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X))
-    (hprime : (IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x).IsPrime) :
-    IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x =
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X))
+    (hprime : (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x).IsPrime) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   classical
   have := hprime
   have : IsDomain (X.presheaf.stalk x ⧸
-      IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x) :=
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x) :=
     Ideal.Quotient.isDomain _
   have : IsLocalRing (X.presheaf.stalk x ⧸
-      IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x) :=
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   have hdim0 : ringKrullDim (X.presheaf.stalk x ⧸
-      IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x) ≤ (0 : ℕ) := by
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x) ≤ (0 : ℕ) := by
     rw [← Scheme.IdealSheafData.range_subschemeι] at hx
     obtain ⟨w, rfl⟩ := hx
     have hker : RingHom.ker
-          ((intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom =
-        IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C)
-          ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w) :=
-      (IdealSheafData.stalk_ker_of_isClosedImmersion
-        (intersectionWithComplementaryCurveIdeal C).subschemeι w).symm.trans
-        (congrArg (fun I : X.IdealSheafData => IdealSheafData.stalk I
-          ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w))
+          ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom =
+        AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)
+          ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w) :=
+      (AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion
+        (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι w).symm.trans
+        (congrArg (fun I : X.IdealSheafData => AlgebraicGeometry.IdealSheafData.stalk I
+          ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w))
           (Scheme.IdealSheafData.ker_subschemeι _))
     have e : (X.presheaf.stalk
-          ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w) ⧸
-          IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C)
-            ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) ≃+*
-        (intersectionWithComplementaryCurveIdeal C).subscheme.presheaf.stalk w :=
+          ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w) ⧸
+          AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)
+            ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) ≃+*
+        (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subscheme.presheaf.stalk w :=
       (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap_surjective w))
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap_surjective w))
     rw [ringKrullDim_eq_of_ringEquiv e, Nat.cast_zero,
       ← topologicalKrullDim_intersection_bridge_eq_zero hdim hnodal hC]
-    exact ringKrullDim_stalk_le_topologicalKrullDim w
+    exact AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim w
   have : Ring.KrullDimLE 0 (X.presheaf.stalk x ⧸
-      IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x) :=
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x) :=
     Ring.krullDimLE_iff.mpr hdim0
   exact IsLocalRing.eq_maximalIdeal
     ((Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mpr
@@ -178,14 +178,14 @@ omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] in
 ring there.** A rational bridge is integral, hence the reduced closed subscheme on its support,
 which is an irreducible component. -/
 theorem stalk_mem_minimalPrimes_of_isRationalBridge
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
     (hx : x ∈ (C.support : Set X)) :
-    IdealSheafData.stalk C x ∈ minimalPrimes (X.presheaf.stalk x) := by
+    AlgebraicGeometry.IdealSheafData.stalk C x ∈ minimalPrimes (X.presheaf.stalk x) := by
   have := hC.isIntegral
   have hCeq : C = Scheme.IdealSheafData.vanishingIdeal C.support :=
-    Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl
-  rw [congrArg (fun I : X.IdealSheafData => IdealSheafData.stalk I x) hCeq]
-  exact stalk_vanishingIdeal_mem_minimalPrimes x
+    AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C C.support rfl
+  rw [congrArg (fun I : X.IdealSheafData => AlgebraicGeometry.IdealSheafData.stalk I x) hCeq]
+  exact AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x
     ⟨(C.support : Set X), hC.support_mem_irreducibleComponents⟩ hx
 
 /-- **At a point of the intersection, the stalk of a rational bridge differs from the stalk of
@@ -196,18 +196,18 @@ minimal primes has none equal to its maximal ideal. -/
 theorem stalk_bridge_ne_stalk_complementaryCurveIdeal
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
-    IdealSheafData.stalk C x ≠ IdealSheafData.stalk (complementaryCurveIdeal C) x := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    AlgebraicGeometry.IdealSheafData.stalk C x ≠ AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) x := by
   intro h
   obtain ⟨hxC, -⟩ := mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection hx
   have hp := stalk_mem_minimalPrimes_of_isRationalBridge hC hxC
   obtain ⟨-, -, -, -, -, htwo⟩ :=
     exists_unique_component_complementaryCurve_bridge hdim hnodal hC hx
   have hpm := ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard hp (by rw [htwo]; decide)
-  have hsup : IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x =
-      IdealSheafData.stalk C x := by
-    rw [IdealSheafData.stalk_sup, ← h, sup_idem]
+  have hsup : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x =
+      AlgebraicGeometry.IdealSheafData.stalk C x := by
+    rw [AlgebraicGeometry.IdealSheafData.stalk_sup, ← h, sup_idem]
   exact hpm (hsup ▸ eq_maximalIdeal_of_isPrime_stalk_intersection_bridge hdim hnodal hC hx
     (hsup ▸ hp.1.1))
 
@@ -217,9 +217,9 @@ the local ring of the ambient curve. -/
 theorem stalk_intersection_bridge_eq_maximalIdeal
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) {x : X}
-    (hx : x ∈ ((intersectionWithComplementaryCurveIdeal C).support : Set X)) :
-    IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal C) x =
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) {x : X}
+    (hx : x ∈ ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X)) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   classical
   obtain ⟨hxC, -⟩ := mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection hx
@@ -230,18 +230,18 @@ theorem stalk_intersection_bridge_eq_maximalIdeal
   obtain ⟨D, hD, hDC, hxD, huniq, htwo⟩ :=
     exists_unique_component_complementaryCurve_bridge hdim hnodal hC hx
   have hp := stalk_mem_minimalPrimes_of_isRationalBridge hC hxC
-  have hq : IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x ∈
+  have hq : AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x ∈
       minimalPrimes (X.presheaf.stalk x) :=
-    stalk_vanishingIdeal_mem_minimalPrimes x ⟨(D : Set X), hD⟩ hxD
-  have hJ : IdealSheafData.stalk (complementaryCurveIdeal C) x =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x :=
+    AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x ⟨(D : Set X), hD⟩ hxD
+  have hJ : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal C) x =
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x :=
     stalk_complementaryCurveIdeal_eq_stalk_vanishingIdeal hnodal C D hD hDC hxD huniq
   have hfin : (minimalPrimes (X.presheaf.stalk x)).Finite :=
     Set.encard_ne_top_iff.mp (by rw [htwo]; decide)
-  have hne' : IdealSheafData.stalk C x ≠
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x := fun hEq =>
+  have hne' : AlgebraicGeometry.IdealSheafData.stalk C x ≠
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x := fun hEq =>
     stalk_bridge_ne_stalk_complementaryCurveIdeal hdim hnodal hC hx (hEq.trans hJ.symm)
-  rw [IdealSheafData.stalk_sup, hJ]
+  rw [AlgebraicGeometry.IdealSheafData.stalk_sup, hJ]
   exact Ring.sup_eq_maximalIdeal_of_mem_minimalPrimes_of_deltaInvariant_eq_one
     (X.presheaf.stalk x) hfin hp hq hne' hδ
 

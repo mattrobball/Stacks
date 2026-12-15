@@ -31,19 +31,21 @@ equal to `k`, `k` being algebraically closed.
 * [Stacks Project, Tag 0E1E](https://stacks.math.columbia.edu/tag/0E1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 /-- A field finite over an algebraically closed field `k` is linearly equivalent to `k`. -/
@@ -67,40 +69,40 @@ include hX in
 field count its connected components.** For `X` reduced and proper over `Spec k` with `k`
 algebraically closed, `dim_k Γ(X, 𝒪_X)` is the number of connected components of `|X|`. -/
 theorem finrank_globalFunctions_eq_card_connectedComponents [IsAlgClosed k]
-    (hf : IsProper B (Spec (.of k)) hS f)
-    (hred : HasEtaleLocalProperty B (Spec (.of k)) hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
-    Module.finrank k (globalFunctions B (Spec (.of k)) hS X) =
-      Nat.card (ConnectedComponents (points B (Spec (.of k)) hS X)) := by
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS X
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
+    Module.finrank k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) =
+      Nat.card (_root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) := by
   classical
-  have hfin : Module.Finite k (globalFunctions B (Spec (.of k)) hS X) :=
+  have hfin : Module.Finite k (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X) :=
     module_finite_globalFunctions_of_isProper B k hS ⟨X, hX⟩ f hf hred
   obtain ⟨fac⟩ := nonempty_componentwiseArtinianFactorization_of_isQuasiCompactSpace k B hS X hX
     (isQuasiCompactSpace_of_isProper_baseObject k B hS X hX f hf)
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hS X hX f hf)
     (IsArtinianRing.of_finite k _)
   have := finite_connectedComponents_points_of_isProper k B hS X hX f hf
-  let _ := Fintype.ofFinite (ConnectedComponents (points B (Spec (.of k)) hS X))
-  let (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
-  let ψ : globalFunctions B (Spec (.of k)) hS X ≃ₗ[k]
-      ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X c :=
+  let _ := Fintype.ofFinite (_root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X))
+  let (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := fac.factorAlgebra c
+  let ψ : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ≃ₗ[k]
+      ∀ c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c :=
     LinearEquiv.ofBijective fac.equivalence.toAlgHom.toLinearMap fac.equivalence.bijective
   have hprod : Module.Finite k
-      (∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X c) :=
+      (∀ c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) :=
     Module.Finite.equiv ψ
-  have hfc (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) :=
+  have hfc (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Module.Finite k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) :=
     Module.Finite.of_surjective (LinearMap.proj c) (LinearMap.proj_surjective c)
-  have hone (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Module.finrank k (componentFunctions B (Spec (.of k)) hS X c) = 1 := by
+  have hone (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Module.finrank k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) = 1 := by
     have := hfc c
     exact finrank_eq_one_of_isField_of_isAlgClosed k
       (isField_componentFunctions k B hS X hX hred fac c)
-  have (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      Module.Free k (componentFunctions B (Spec (.of k)) hS X c) := by
+  have (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      Module.Free k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := by
     have := hfc c
     obtain ⟨e⟩ := nonempty_linearEquiv_of_isField_of_isAlgClosed k
       (isField_componentFunctions k B hS X hX hred fac c)
@@ -111,3 +113,4 @@ theorem finrank_globalFunctions_eq_card_connectedComponents [IsAlgClosed k]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

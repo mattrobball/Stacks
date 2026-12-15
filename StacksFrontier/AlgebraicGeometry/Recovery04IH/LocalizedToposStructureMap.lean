@@ -407,16 +407,16 @@ universe v u
 
 namespace AlgebraicGeometry.RingedToposHom
 
-attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
-  AlgebraicGeometry.hasSheafCompose_forget_commRingCat
+attribute [local instance] Stacks.AlgebraicGeometry.hasSheafCompose_forget_ringCat
+  Stacks.AlgebraicGeometry.hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X Y : RingedSite.{u, v, v}} [EssentiallySmall.{v} X.C] [EssentiallySmall.{v} Y.C]
-  (f : RingedToposHom X Y) (G : Y.Topos)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, v, v}} [EssentiallySmall.{v} X.C] [EssentiallySmall.{v} Y.C]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (G : Y.Topos)
 
 /-- The component of Stacks 04IF's inverse-image square, read through the two identifications
 with the slice topoi. -/
-theorem inverseImageCompLocalizationIso_inv_app' (Z : Y.Topos) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_inv_app' (Z : Y.Topos) :
     (f.inverseImageCompLocalizationIso G).inv.app Z =
       (X.localizationEquivalence (f.toToposHom.inverseImage.obj G)).inverse.map
           ((f.toToposHom.over G).inverseImage.map
@@ -448,7 +448,7 @@ theorem inverseImageCompLocalizationIso_inv_app' (Z : Y.Topos) :
 
 /-- The component of Stacks 04IF's direct-image square, read through the two identifications
 with the slice topoi. -/
-theorem localizationCompPushforwardIso_hom_app (W : X.Topos) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localizationCompPushforwardIso_hom_app (W : X.Topos) :
     (f.localizationCompPushforwardIso G).hom.app W =
       (Y.localizationEquivalence G).inverse.map
           ((f.toToposHom.over G).pushforward.map
@@ -476,7 +476,7 @@ theorem localizationCompPushforwardIso_hom_app (W : X.Topos) :
 /-- **The two squares of Stacks 04IF are Beck–Chevalley mates**, in the element form that
 determines them: the adjunct of the inverse-image square undone, followed by the direct-image
 square, is `j_G⁻¹` of the unit of `f⁻¹ ⊣ f_*`. -/
-theorem homEquiv_inverseImageCompLocalizationIso_inv_app (Z : Y.Topos) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_inverseImageCompLocalizationIso_inv_app (Z : Y.Topos) :
     ((f.localizedToposMorphism G).adj.homEquiv
         ((Y.sheafLocalizationMorphism G).toToposHom.inverseImage.obj Z)
         ((X.sheafLocalizationMorphism (f.toToposHom.inverseImage.obj G)).toToposHom.inverseImage.obj
@@ -490,12 +490,12 @@ theorem homEquiv_inverseImageCompLocalizationIso_inv_app (Z : Y.Topos) :
     (X.localizationInverseImageIso (f.toToposHom.inverseImage.obj G))
     (Y.localizationInverseImageIso G) (f.toToposHom.inverseImageCompToOverIso G)
     (f.toToposHom.toOverCompPushforwardIso G) (f.inverseImageCompLocalizationIso G)
-    (f.localizationCompPushforwardIso G) (inverseImageCompLocalizationIso_inv_app' f G)
-    (localizationCompPushforwardIso_hom_app f G)
-    (MorphismOfTopoi.homEquiv_inverseImageCompToOverIso_inv_app_comp f.toToposHom G) Z
+    (f.localizationCompPushforwardIso G) (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_inv_app' f G)
+    (Stacks.AlgebraicGeometry.RingedToposHom.localizationCompPushforwardIso_hom_app f G)
+    (Stacks.MorphismOfTopoi.homEquiv_inverseImageCompToOverIso_inv_app_comp f.toToposHom G) Z
 
 /-- **The Beck–Chevalley identity, read against the direct-image square.** -/
-theorem inverseImageCompLocalizationIso_inv_app_homEquiv (Z : Y.Topos) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_inv_app_homEquiv (Z : Y.Topos) :
     (Y.sheafLocalizationMorphism G).toToposHom.inverseImage.map (f.toToposHom.adj.unit.app Z) ≫
         (f.localizationCompPushforwardIso G).inv.app (f.toToposHom.inverseImage.obj Z) =
       ((f.localizedToposMorphism G).adj.homEquiv
@@ -505,11 +505,11 @@ theorem inverseImageCompLocalizationIso_inv_app_homEquiv (Z : Y.Topos) :
             (f.toToposHom.inverseImage.obj Z)))
         ((f.inverseImageCompLocalizationIso G).inv.app Z) :=
   Stacks.CategoryTheory.comp_inv_app_of_comp_hom_app (f.localizationCompPushforwardIso G)
-    (homEquiv_inverseImageCompLocalizationIso_inv_app f G Z)
+    (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_inverseImageCompLocalizationIso_inv_app f G Z)
 
 /-- **The structure-map identity of Stacks 04IF, in adjunct form**: the inverse-image square
 followed by the adjunct of a restricted morphism is the restriction of its adjunct. -/
-theorem inverseImageCompLocalizationIso_hom_app_comp_homEquiv_symm (H : Y.Topos) (K : X.Topos)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_hom_app_comp_homEquiv_symm (H : Y.Topos) (K : X.Topos)
     (g : f.toToposHom.inverseImage.obj H ⟶ K) :
     (f.inverseImageCompLocalizationIso G).hom.app H ≫
         ((f.localizedToposMorphism G).adj.homEquiv
@@ -524,16 +524,16 @@ theorem inverseImageCompLocalizationIso_hom_app_comp_homEquiv_symm (H : Y.Topos)
   Stacks.CategoryTheory.homEquiv_symm_comp_of_unit f.toToposHom.adj
     (f.localizedToposMorphism G).adj (f.inverseImageCompLocalizationIso G)
     (f.localizationCompPushforwardIso G)
-    (inverseImageCompLocalizationIso_inv_app_homEquiv f G) H K g
+    (Stacks.AlgebraicGeometry.RingedToposHom.inverseImageCompLocalizationIso_inv_app_homEquiv f G) H K g
 
 /-- On underlying sheaves of sets, the comparison of the two direct images of sheaves of
 commutative rings in Stacks 04IF is the comparison of sheaves of sets.
 
 This is the generic `Stacks.Sheaves.ToposPullback.forget_map_transportCompIso_inv_app`
 instantiated, which is what makes it affordable. -/
-theorem localizedPushforwardCommRingIso_inv_app_forget :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localizedPushforwardCommRingIso_inv_app_forget :
     (Y.localizedRingedTopos G).forgetRing.map
-        ((localizedPushforwardCommRingIso f G).inv.app X.O) =
+        ((Stacks.AlgebraicGeometry.RingedToposHom.localizedPushforwardCommRingIso f G).inv.app X.O) =
       (f.localizationCompPushforwardIso G).inv.app (X.forgetRing.obj X.O) :=
   forget_map_transportCompIso_inv_app
     (X.localizedRingedTopos (f.toToposHom.inverseImage.obj G)).J Y.J
@@ -544,11 +544,11 @@ theorem localizedPushforwardCommRingIso_inv_app_forget :
     (f.localizationCompPushforwardIso G) X.O
 
 /-- The structure map of Stacks 04IF's localized morphism, unfolded into its four factors. -/
-theorem localized_fSharp_eq' :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.localized_fSharp_eq' :
     (f.localized G).fSharp =
       (Y.localizationInverseImageCommRingIso G).inv ≫
         (inverseImageCommRingFunctor (Y.sheafLocalizationMorphism G).toToposHom).map f.fSharp ≫
-          (localizedPushforwardCommRingIso f G).inv.app X.O ≫
+          (Stacks.AlgebraicGeometry.RingedToposHom.localizedPushforwardCommRingIso f G).inv.app X.O ≫
             (pushforwardCommRingFunctor (f.localizedToposMorphism G)).map
               (X.localizationInverseImageCommRingIso
                 (f.toToposHom.inverseImage.obj G)).hom := rfl

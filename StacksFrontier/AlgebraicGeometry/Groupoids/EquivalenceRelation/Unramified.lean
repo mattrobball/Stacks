@@ -37,6 +37,7 @@ pullback of the source and target maps in schemes over the base.
 * [Stacks Project, Tag 0DT7](https://stacks.math.columbia.edu/tag/0DT7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -44,23 +45,24 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If two field-valued points of the source of a morphism of `S`-schemes with the same image
 agree, for every algebraically closed field, then the diagonal of the morphism is
 surjective. -/
 private theorem diagonal_surjective_of_field_injective
-    {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
     (hfield : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (p : Spec (.of k) ⟶ S),
+      (p : AlgebraicGeometry.Spec (.of k) ⟶ S),
       Function.Injective (fun r : Over.mk p ⟶ X ↦ r ≫ f)) :
-    Surjective (pullback.diagonal f.left) := by
-  apply (surjective_iff (pullback.diagonal f.left)).2
+    AlgebraicGeometry.Surjective (pullback.diagonal f.left) := by
+  apply (AlgebraicGeometry.surjective_iff (pullback.diagonal f.left)).2
   intro q
   let P := pullback.diagonalObj f.left
   let k := AlgebraicClosure (P.residueField q)
-  let g : Spec (.of k) ⟶ P :=
-    Spec.map (CommRingCat.ofHom (algebraMap (P.residueField q) k)) ≫ P.fromSpecResidueField q
-  let p : Spec (.of k) ⟶ S := g ≫ pullback.fst f.left f.left ≫ X.hom
+  let g : AlgebraicGeometry.Spec (.of k) ⟶ P :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (P.residueField q) k)) ≫ P.fromSpecResidueField q
+  let p : AlgebraicGeometry.Spec (.of k) ⟶ S := g ≫ pullback.fst f.left f.left ≫ X.hom
   let r₁ : Over.mk p ⟶ X := Over.homMk (g ≫ pullback.fst f.left f.left)
     (by simp [p])
   let r₂ : Over.mk p ⟶ X := Over.homMk (g ≫ pullback.snd f.left f.left) (by
@@ -79,7 +81,7 @@ private theorem diagonal_surjective_of_field_injective
     · simpa [pullback.diagonal_snd] using hlegs.symm
   refine ⟨(g ≫ pullback.fst f.left f.left) default, ?_⟩
   change ((g ≫ pullback.fst f.left f.left) ≫ pullback.diagonal f.left) default = q
-  rw [← hg, Scheme.Hom.comp_apply]
+  rw [← hg, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact P.fromSpecResidueField_apply q _
 
 /-- **Stacks Project, Tag 0DT7.** An unramified pre-relation which is an equivalence relation on
@@ -87,12 +89,12 @@ points over every algebraically closed field, and whose reflexivity, symmetry, a
 operations are represented by morphisms, is an equivalence relation. -/
 @[stacks 0DT7]
 theorem isEquivalenceRelation_of_unramified
-    {S : Scheme.{u}} {R U : Over S} (j : PreRelation R U)
+    {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S} (j : PreRelation R U)
     [Unramified j.source.left] [Unramified j.target.left]
     (hpoints : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (p : Spec (.of k) ⟶ S),
+      (p : AlgebraicGeometry.Spec (.of k) ⟶ S),
       (Function.Injective (fun r : Over.mk p ⟶ R ↦ r ≫ j) ∧
-        Equivalence (j.Rel (T := Over.mk p))))
+        _root_.Equivalence (j.Rel (T := Over.mk p))))
     (e : U ⟶ R)
     (he_target : e ≫ j.target = 𝟙 U)
     (he_source : e ≫ j.source = 𝟙 U)
@@ -106,12 +108,12 @@ theorem isEquivalenceRelation_of_unramified
   rw [isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation]
   constructor
   · have : Unramified j.left := unramified_of_comp j.left (prod.fst : U ⨯ U ⟶ U).left
-    have : IsOpenImmersion (pullback.diagonal j.left) :=
+    have : AlgebraicGeometry.IsOpenImmersion (pullback.diagonal j.left) :=
       Unramified.isOpenImmersion_diagonal j.left
-    have : Surjective (pullback.diagonal j.left) :=
+    have : AlgebraicGeometry.Surjective (pullback.diagonal j.left) :=
       diagonal_surjective_of_field_injective j (fun k _ _ p => (hpoints k p).1)
     have : Mono j.left := (pullback.isIso_diagonal_iff j.left).1 <|
-      (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, inferInstance⟩
+      (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, inferInstance⟩
     exact Over.mono_of_mono_left j
   · intro T
     constructor
@@ -128,3 +130,4 @@ theorem isEquivalenceRelation_of_unramified
 end AlgebraicGeometry
 
 end
+end Stacks

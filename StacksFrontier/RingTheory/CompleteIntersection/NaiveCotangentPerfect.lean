@@ -71,9 +71,10 @@ evaluated at the canonical derived tensor product, so source and target share a 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace NaiveCotangent
 
@@ -254,7 +255,7 @@ end Comparison
 
 section MappingCones
 
-open CochainComplex CochainComplex.HomComplex
+open _root_.CochainComplex CochainComplex.HomComplex
 
 variable {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
   {F G F' G' : CochainComplex C ℤ}
@@ -478,7 +479,7 @@ For a map of modules `d : X₁ ⟶ X₀` with `X₀` flat, if the cone of `d[0]`
 
 section TorAmplitudeTwoTerm
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {R : Type u} [CommRing R]
   (derivedTensor : DerivedCategory (ModuleCat.{u} R) ⥤
@@ -610,7 +611,7 @@ equivalent. -/
 
 section Criterion
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 /-- If the naive cotangent complex has Tor amplitude in `[-1, 0]`, then the conormal module of
 every presentation is flat. -/
@@ -726,7 +727,7 @@ public theorem hasTorAmplitude_tfae_isLocalCompleteIntersection
         (canonicalTensorIsLeftDerived B) hshift htri P h
     let g : R →ₗ[R] B :=
       { toFun := α
-        map_add' := fun x y => map_add α x y
+        map_add' := fun x y => _root_.map_add α x y
         map_smul' := fun r x => map_mul α r x }
     have hS : g.shortComplexKer.ShortExact :=
       LinearMap.shortExact_shortComplexKer (by simpa [g] using hα)
@@ -784,7 +785,7 @@ public theorem hasTorAmplitude_tfae_isLocalCompleteIntersection
     refine ⟨RingHom.finiteType_algebraMap.mpr
       ((Algebra.FiniteType.iff_quotient_mvPolynomial'' (R := A) (S := B)).mpr ⟨n, α, hα⟩),
       n, α, hα, ?_⟩
-    exact (hker.symm ▸ hregI : (RingHom.ker α.toRingHom).IsRegular).isKoszulRegular
+    exact (hker.symm ▸ hregI : (Ideal.IsRegular (RingHom.ker α.toRingHom))).isKoszulRegular
   tfae_finish
 
 end Criterion
@@ -963,3 +964,4 @@ public theorem hasTorAmplitude_tfae_syntomic
 end Syntomic
 
 end NaiveCotangent
+end Stacks

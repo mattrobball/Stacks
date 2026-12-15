@@ -42,23 +42,26 @@ universe levels of the uses here.
 
 @[expose] public section
 
+namespace Stacks
 universe v w
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type w} [Category.{v} C]
+variable {C : Type w} [CategoryTheory.Category.{v} C]
 
 /-- A morphism of representable presheaves is the Yoneda image of the morphism it corresponds to
 under the Yoneda bijection. -/
 @[ega "0 8.1.4" "partial", ega "0 8.1.6", sga "4 I 1.4"]
-theorem yoneda_map_yonedaEquiv {T U : C} (h : yoneda.obj T ⟶ yoneda.obj U) :
-    yoneda.map (yonedaEquiv h) = h :=
-  yonedaEquiv.injective (yonedaEquiv_yoneda_map _)
+theorem yoneda_map_yonedaEquiv {T U : C} (h : CategoryTheory.yoneda.obj T ⟶ CategoryTheory.yoneda.obj U) :
+    CategoryTheory.yoneda.map (CategoryTheory.yonedaEquiv h) = h :=
+  CategoryTheory.yonedaEquiv.injective (CategoryTheory.yonedaEquiv_yoneda_map _)
 
 /-- The Yoneda bijection sends a morphism of the category to the Yoneda image of it. -/
 @[ega "0 8.1.6", sga "4 I 1.4"]
 theorem yonedaEquiv_symm_eq_yoneda_map {T U : C} (u : T ⟶ U) :
-    (yonedaEquiv.symm u : yoneda.obj T ⟶ yoneda.obj U) = yoneda.map u :=
-  yonedaEquiv.injective (by rw [Equiv.apply_symm_apply, yonedaEquiv_yoneda_map])
+    (CategoryTheory.yonedaEquiv.symm u : CategoryTheory.yoneda.obj T ⟶ CategoryTheory.yoneda.obj U) = CategoryTheory.yoneda.map u :=
+  CategoryTheory.yonedaEquiv.injective (by rw [Equiv.apply_symm_apply, CategoryTheory.yonedaEquiv_yoneda_map])
 
 end CategoryTheory
+end Stacks

@@ -56,11 +56,13 @@ because it does so on each coordinate.
 * [Stacks Project, Tag 0G5G](https://stacks.math.columbia.edu/tag/0G5G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Set
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R]
 
@@ -85,12 +87,12 @@ variable {G : Type*} [AddCommGroup G] [Module R G]
 /-- The `a`-th exterior power of the homothety of ratio `y` is the homothety of ratio `y ^ a`:
 each of the `a` wedge factors contributes one scalar. -/
 lemma map_smul_id (y : R) (a : ℕ) :
-    map a (y • LinearMap.id : G →ₗ[R] G) = (y ^ a) • LinearMap.id := by
-  refine linearMap_ext (AlternatingMap.ext fun v => ?_)
-  simp only [LinearMap.compAlternatingMap_apply, map_apply_ιMulti, LinearMap.smul_apply,
+    exteriorPower.map a (y • LinearMap.id : G →ₗ[R] G) = (y ^ a) • LinearMap.id := by
+  refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v => ?_)
+  simp only [LinearMap.compAlternatingMap_apply, exteriorPower.map_apply_ιMulti, LinearMap.smul_apply,
     LinearMap.id_apply]
   have h : ((y • LinearMap.id : G →ₗ[R] G) ∘ v) = fun i => y • v i := rfl
-  rw [h, (ιMulti R a).map_smul_univ (fun _ => y) v]
+  rw [h, (exteriorPower.ιMulti R a).map_smul_univ (fun _ => y) v]
   simp
 
 variable {F : Type*} [AddCommGroup F] [Module R F] {ι : Type*} [LinearOrder ι]
@@ -122,14 +124,14 @@ private lemma map_basis_apply (b : Module.Basis ι R G) (y : R) (β : G →ₗ[R
     (Q : Finset ι) (β' : ι → F)
     (hβ' : ∀ i, β (b i) = (if i ∈ Q then (1 : R) else y) • β' i) (a : ℕ)
     (s : powersetCard ι a) :
-    map a β (b.exteriorPower a s) =
-      y ^ ((s : Finset ι) \ Q).card • ιMulti_family R a β' s := by
-  rw [basis_apply, map_apply_ιMulti_family, ιMulti_family, ιMulti_family]
+    exteriorPower.map a β (b.exteriorPower a s) =
+      y ^ ((s : Finset ι) \ Q).card • exteriorPower.ιMulti_family R a β' s := by
+  rw [exteriorPower.basis_apply, exteriorPower.map_apply_ιMulti_family, exteriorPower.ιMulti_family, exteriorPower.ιMulti_family]
   have h : ((β ∘ b) ∘ (powersetCard.ofFinEmbEquiv.symm s)) =
       fun j => (if powersetCard.ofFinEmbEquiv.symm s j ∈ Q then (1 : R) else y) •
         (β' ∘ powersetCard.ofFinEmbEquiv.symm s) j :=
     funext fun _ => hβ' _
-  rw [h, (ιMulti R a).map_smul_univ, prod_ite_eq_pow]
+  rw [h, (exteriorPower.ιMulti R a).map_smul_univ, prod_ite_eq_pow]
 
 /-- **The counting step.** An `a`-element finset `s` meets `Q` in at most `#Q ≤ r` elements, so at
 least `a - r` of its elements lie outside `Q`; equivalently `a ≤ r + #(s \ Q)`. -/
@@ -157,21 +159,21 @@ theorem exists_comp_map_eq_pow_smul (b : Module.Basis ι R G) (y : R)
     (Q : Finset ι) (β' : ι → F)
     (hβ' : ∀ i, β (b i) = (if i ∈ Q then (1 : R) else y) • β' i)
     {r a : ℕ} (hr : Q.card ≤ r) (hy : ∀ z : ⋀[R]^a G, y • z = 0 → z = 0) :
-    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), map a α ∘ₗ ψ = (y ^ r) • LinearMap.id := by
+    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), exteriorPower.map a α ∘ₗ ψ = (y ^ r) • LinearMap.id := by
   refine ⟨(b.exteriorPower a).constr R fun s =>
-    y ^ (r + ((s : Finset ι) \ Q).card - a) • ιMulti_family R a β' s, ?_⟩
+    y ^ (r + ((s : Finset ι) \ Q).card - a) • exteriorPower.ιMulti_family R a β' s, ?_⟩
   refine (b.exteriorPower a).ext fun s => ?_
   set k := ((s : Finset ι) \ Q).card
   refine eq_of_pow_smul_eq_pow_smul hy k ?_
-  calc y ^ k • (map a α ∘ₗ (b.exteriorPower a).constr R fun s =>
-          y ^ (r + ((s : Finset ι) \ Q).card - a) • ιMulti_family R a β' s)
+  calc y ^ k • (exteriorPower.map a α ∘ₗ (b.exteriorPower a).constr R fun s =>
+          y ^ (r + ((s : Finset ι) \ Q).card - a) • exteriorPower.ιMulti_family R a β' s)
           (b.exteriorPower a s)
-      = y ^ (r + k - a) • (y ^ k • map a α (ιMulti_family R a β' s)) := by
+      = y ^ (r + k - a) • (y ^ k • exteriorPower.map a α (exteriorPower.ιMulti_family R a β' s)) := by
         rw [LinearMap.comp_apply, Module.Basis.constr_basis, map_smul, smul_comm]
-    _ = y ^ (r + k - a) • map a α (map a β (b.exteriorPower a s)) := by
+    _ = y ^ (r + k - a) • exteriorPower.map a α (exteriorPower.map a β (b.exteriorPower a s)) := by
         rw [map_basis_apply b y β Q β' hβ' a s, map_smul]
     _ = y ^ (r + k - a) • (y ^ a • b.exteriorPower a s) := by
-        rw [← LinearMap.comp_apply, ← map_comp, hαβ, map_smul_id]
+        rw [← LinearMap.comp_apply, ← exteriorPower.map_comp, hαβ, map_smul_id]
         simp
     _ = y ^ k • ((y ^ r) • LinearMap.id (b.exteriorPower a s)) := by
         rw [smul_smul, ← pow_add, Nat.sub_add_cancel (le_add_card_sdiff Q hr s),
@@ -194,7 +196,7 @@ theorem exists_comp_map_eq_pow_smul_of_mem_nonZeroDivisors (b : Module.Basis ι 
     (hαβ : α ∘ₗ β = y • LinearMap.id) (Q : Finset ι) (β' : ι → F)
     (hβ' : ∀ i, β (b i) = (if i ∈ Q then (1 : R) else y) • β' i)
     {r a : ℕ} (hr : Q.card ≤ r) :
-    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), map a α ∘ₗ ψ = (y ^ r) • LinearMap.id :=
+    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), exteriorPower.map a α ∘ₗ ψ = (y ^ r) • LinearMap.id :=
   exists_comp_map_eq_pow_smul b y α β hαβ Q β' hβ' hr (eq_zero_of_smul_eq_zero b hy a)
 
 /-- **The retraction, with the divisibility hypothesis split into its two cases.** This is
@@ -206,7 +208,7 @@ theorem exists_comp_map_eq_pow_smul_of_forall (b : Module.Basis ι R G) {y : R}
     (hαβ : α ∘ₗ β = y • LinearMap.id) (Q : Finset ι) (β' : ι → F)
     (hmem : ∀ i ∈ Q, β (b i) = β' i) (hnotmem : ∀ i ∉ Q, β (b i) = y • β' i)
     {r a : ℕ} (hr : Q.card ≤ r) :
-    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), map a α ∘ₗ ψ = (y ^ r) • LinearMap.id :=
+    ∃ ψ : (⋀[R]^a G) →ₗ[R] (⋀[R]^a F), exteriorPower.map a α ∘ₗ ψ = (y ^ r) • LinearMap.id :=
   exists_comp_map_eq_pow_smul_of_mem_nonZeroDivisors b hy α β hαβ Q β'
     (fun i => by
       split_ifs with h
@@ -216,3 +218,4 @@ theorem exists_comp_map_eq_pow_smul_of_forall (b : Module.Basis ι R G) {y : R}
 end exteriorPower
 
 end
+end Stacks

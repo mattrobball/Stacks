@@ -28,7 +28,8 @@ For a prime `p` of `R` the generic idempotent `T` has an image over the residue 
 
 @[expose] public section
 
-open Matrix Polynomial
+namespace Stacks
+open _root_.Matrix Polynomial
 
 namespace StacksDraft.IdempotentMatrices
 
@@ -355,13 +356,13 @@ theorem range_comap_orbitHom {r : ℕ} (hr : r ≤ n) :
     rw [PrimeSpectrum.comap_asIdeal, RingHom.comap_ker, hcomp, Ideal.ker_algebraMap_residueField]
 
 /-- Each rank locus `rankLocus k n r` with `r ≤ n` is irreducible. -/
-theorem isIrreducible_rankLocus {r : ℕ} (hr : r ≤ n) : IsIrreducible (rankLocus k n r) := by
+theorem isIrreducible_rankLocus {r : ℕ} (hr : r ≤ n) : _root_.IsIrreducible (rankLocus k n r) := by
   rw [← range_comap_orbitHom k n hr, ← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _
     (PrimeSpectrum.continuous_comap (orbitHom k n r)).continuousOn
 
 /-- An irreducible subset of `Spec R` lies in one of the rank loci. -/
-lemma exists_subset_rankLocus {Z : Set (PrimeSpectrum (IdemRing k n))} (hZ : IsIrreducible Z) :
+lemma exists_subset_rankLocus {Z : Set (PrimeSpectrum (IdemRing k n))} (hZ : _root_.IsIrreducible Z) :
     ∃ s ≤ n, Z ⊆ rankLocus k n s := by
   classical
   obtain ⟨_, ht, hZt⟩ := (isIrreducible_iff_sUnion_isClosed.1 hZ)
@@ -542,3 +543,4 @@ theorem exists_idempotent_separates {r : ℕ} (hr : r ≤ n) :
     simpa [PrimeSpectrum.mem_basicOpen] using hp
 
 end StacksDraft.IdempotentMatrices
+end Stacks

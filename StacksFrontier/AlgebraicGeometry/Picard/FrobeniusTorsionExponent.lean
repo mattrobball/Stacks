@@ -74,7 +74,7 @@ open Stacks.SheafOfModules.TensorPower (tensorPower tensorPowerSuccIso isInverti
 
 open Stacks.RingedSpace (structureIsSheaf pullbackFunctor modulePullback_isInvertible_of)
 
-open RingedSpaceModuleAdjunction (modulePullbackObjUnitIso)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackObjUnitIso)
 open Stacks.Frobenius
 
 universe v u w
@@ -219,7 +219,7 @@ theorem bijOn_schemePullbackClass_zsmulTorsion_of_hasExponent
       {x : ofScheme X | n • x = 0}
       {y : ofScheme (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) | n • y = 0} := by
   have hk : IsInCharacteristic (Spec (CommRingCat.of k)) p :=
-    isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
+    AlgebraicGeometry.isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   have : ExpChar k p := .prime Fact.out
   exact bijOn_schemePullbackClass_zsmulTorsion_of_pow_mem_range k k' p
     (IsPurelyInseparable.exponent k k')

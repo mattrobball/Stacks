@@ -43,7 +43,7 @@ namespace AlgebraicGeometry
 
 /-- Every point of a scheme locally quasi-finite over a field is closed: the fibre over the
 unique point of the base is the whole scheme, and it is discrete. -/
-public theorem isClosed_singleton_of_locallyQuasiFinite_spec {K : Type u} [Field K]
+public theorem _root_.Stacks.AlgebraicGeometry.isClosed_singleton_of_locallyQuasiFinite_spec {K : Type u} [Field K]
     {Z : Scheme.{u}} (f : Z ⟶ Spec (.of K)) [LocallyQuasiFinite f] (z : Z) :
     IsClosed ({z} : Set Z) := by
   have hd := f.isDiscrete_preimage_singleton (f z)
@@ -66,10 +66,10 @@ public theorem subsingleton_etaleCohomology_of_isFinite_of_isSepClosed {K : Type
     (G : Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{w} G q) :=
   have : IsAffine Z := isAffine_of_isAffineHom f
-  subsingleton_etaleCohomology_of_closed_points' Z
-    (isClosed_singleton_of_locallyQuasiFinite_spec f)
-    (fun z ↦ isSepClosed_residueField_of_isClosed f z
-      (isClosed_singleton_of_locallyQuasiFinite_spec f z)) G q hq
+  AlgebraicGeometry.subsingleton_etaleCohomology_of_closed_points' Z
+    (AlgebraicGeometry.isClosed_singleton_of_locallyQuasiFinite_spec f)
+    (fun z ↦ AlgebraicGeometry.isSepClosed_residueField_of_isClosed f z
+      (AlgebraicGeometry.isClosed_singleton_of_locallyQuasiFinite_spec f z)) G q hq
 
 /-- **Restriction is bijective on a scheme finite over a separably closed field.** For `Z`
 finite over a separably closed field `k`, a separably closed extension `k'/k` and any abelian

@@ -76,79 +76,81 @@ the section belonging to the image object.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two 2-isomorphic 1-morphisms of categories fibred in groupoids over the big fppf site of `S`
 induce the same morphism of representing presheaves: the identification of Stacks 04SW is defined
 on 2-isomorphism classes, and a 2-cell of the 2-category of categories fibred in groupoids has
 all its components over identities. -/
 theorem representingMap_congr_twoIso
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     {a a' : 𝒜 ⟶ 𝒞} (η : a ≅ a') :
     representingMap B S hS 𝒜 𝒞 F G eF eG a = representingMap B S hS 𝒜 𝒞 F G eF eG a' := by
   refine congrArg (morphismSpaceEquiv B S hS 𝒜 𝒞 F G eF eG) (Quotient.sound ?_)
-  exact ⟨CatFiberedInGroupoids.underlyingIso η, fun x => η.hom.hom.isHomLift' x⟩
+  exact ⟨CategoryTheory.CatFiberedInGroupoids.underlyingIso η, fun x => η.hom.hom.isHomLift' x⟩
 
 /-- The identity 1-morphism induces the identity morphism of the representing presheaf. -/
 theorem representingMap_id
-    (𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     representingMap B S hS 𝒜 𝒜 F F eF eF (𝟙 𝒜) = 𝟙 F :=
   morphismSpaceEquiv_eq_of_sectionOfObj B S hS 𝒜 𝒜 F F eF eF _ (𝟙 F) (fun _ _ _ => rfl)
 
 /-- A composite of 1-morphisms induces the composite of the morphisms of representing
 presheaves. -/
 theorem representingMap_comp
-    {𝒜 ℬ 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (a : 𝒜 ⟶ ℬ) (c : ℬ ⟶ 𝒞) :
     representingMap B S hS 𝒜 𝒞 F H eF eH (a ≫ c) =
       representingMap B S hS 𝒜 ℬ F G eF eG a ≫ representingMap B S hS ℬ 𝒞 G H eG eH c := by
   refine morphismSpaceEquiv_eq_of_sectionOfObj B S hS 𝒜 𝒞 F H eF eH
-    ⟨CatFiberedInGroupoids.homFunctor (a ≫ c),
-      CatFiberedInGroupoids.homFunctor_comp_p (a ≫ c)⟩ _ (fun z W hz => ?_)
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor (a ≫ c),
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (a ≫ c)⟩ _ (fun z W hz => ?_)
   have h1 := morphismSpaceEquiv_app_sectionOfObj B S hS 𝒜 ℬ F G eF eG
-    ⟨CatFiberedInGroupoids.homFunctor a, CatFiberedInGroupoids.homFunctor_comp_p a⟩ z hz
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor a, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a⟩ z hz
   have h2 := morphismSpaceEquiv_app_sectionOfObj B S hS ℬ 𝒞 G H eG eH
-    ⟨CatFiberedInGroupoids.homFunctor c, CatFiberedInGroupoids.homFunctor_comp_p c⟩
-    ((CatFiberedInGroupoids.homFunctor a).obj z)
-    ((Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a) z).trans hz)
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor c, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p c⟩
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj z)
+    ((Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) z).trans hz)
   rw [NatTrans.comp_app, types_comp_apply, h1, h2]
   rfl
 
 section ChangeOfEquivalence
 
-variable {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (F F' G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eF' : StacksRepresentableCFG.EquivalenceOver
-    𝒜.val.p (presheafOfCategories (F' ⋙ typeToCat)).p)
+    𝒜.val.p (CategoryTheory.presheafOfCategories (F' ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (eG' : StacksRepresentableCFG.EquivalenceOver
-    𝒞.val.p (presheafOfCategories (G' ⋙ typeToCat)).p)
+    𝒞.val.p (CategoryTheory.presheafOfCategories (G' ⋙ typeToCat)).p)
   (a : 𝒜 ⟶ 𝒞)
 
 /-- **Changing the comparison equivalences conjugates the morphism of representing presheaves.**
@@ -224,12 +226,12 @@ presheaves `U` and `V`, a morphism `h : U ⟶ V`, and an invertible 2-cell exhib
 This is the form in which the hypothesis of a diagram of Stacks 06FM is fed to the criteria of
 Stacks 06FA, which ask for an equation of morphisms of algebraic spaces rather than a 2-cell. -/
 theorem representingMap_square_comm
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : fibredCategory B S hS U ⟶ 𝒳)
     (b : fibredCategory B S hS V ⟶ 𝒴)
@@ -258,12 +260,12 @@ section Uniqueness
 
 universe w
 
-variable (𝒳 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+variable (𝒳 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
   (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
 
 /-- **The uniqueness clause of Stacks 04SW, over `AlgebraicGeometry.Stack.representingMap`.**
 Two 1-morphisms `f, g : 𝒳 ⟶ 𝒵` of categories fibred in groupoids represented by `F` and `H`
@@ -272,11 +274,11 @@ their underlying functors all of whose components lie over identities of the sit
 theorem existsUnique_twoIso_of_representingMap_eq {f g : 𝒳 ⟶ 𝒵}
     (h : representingMap B S hS 𝒳 𝒵 F H eF eH f =
       representingMap B S hS 𝒳 𝒵 F H eF eH g) :
-    ∃! α : CatFiberedInGroupoids.homFunctor f ≅ CatFiberedInGroupoids.homFunctor g,
+    ∃! α : CategoryTheory.CatFiberedInGroupoids.homFunctor f ≅ CategoryTheory.CatFiberedInGroupoids.homFunctor g,
       ∀ x : 𝒳.val.obj, 𝒵.val.p.IsHomLift (𝟙 (𝒳.val.p.obj x)) (α.hom.app x) :=
   existsUnique_twoIso_of_morphismSpaceEquiv_eq B S hS 𝒳 𝒵 F H eF eH
-    ⟨CatFiberedInGroupoids.homFunctor f, CatFiberedInGroupoids.homFunctor_comp_p f⟩
-    ⟨CatFiberedInGroupoids.homFunctor g, CatFiberedInGroupoids.homFunctor_comp_p g⟩ h
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor f, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f⟩
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor g, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g⟩ h
 
 /-- **The uniqueness clause of Stacks 04SW in the source's own wording.** Two 1-morphisms
 `f, g : 𝒳 ⟶ 𝒵` which induce the same morphism of representing presheaves are related by exactly
@@ -291,10 +293,11 @@ theorem nonempty_unique_twoIso_of_representingMap_eq {f g : 𝒳 ⟶ 𝒵}
     Iso.ext <| Bicategory.InducedBicategory.hom₂_ext ?_⟩⟩
   apply BasedNatTrans.ext
   exact congrArg Iso.hom
-    (huniq (CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x))
+    (huniq (CategoryTheory.CatFiberedInGroupoids.underlyingIso η) (fun x => η.hom.hom.isHomLift' x))
 
 end Uniqueness
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

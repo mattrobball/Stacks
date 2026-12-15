@@ -75,6 +75,7 @@ Then there exist open subsets $V_i \subseteq X$ such that
 -- A `(p+1)`-tuple of elements of $I$ is encoded as a function
 -- `Fin (p+1) → I`.
 
+namespace Stacks
 open Set Topology
 
 -- Main Definition(s)
@@ -305,3 +306,4 @@ theorem shrinking_open_covering
   -- Step 3: Assemble V : I → Set X from V1 : Fin n → Set X
   exact assemble_covering U idx V1 V0 hV1_open hV1_sub hV0_sub hV1_cov W hV1_tuple
 
+end Stacks

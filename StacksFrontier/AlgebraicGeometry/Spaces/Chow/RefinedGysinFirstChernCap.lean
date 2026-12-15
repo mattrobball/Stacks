@@ -59,13 +59,15 @@ statement on Chow groups.
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -74,10 +76,10 @@ section GlobalSectionGerm
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
@@ -297,8 +299,8 @@ theorem integralClosedSubspacePushforward_closedSubspaceCycle_preimage_preimage_
   exact cycleGroupClosedPushforward_closedSubspaceCycle_eq_of_iso D sX hX hl
     (closedSubspaceComponentImage D sX hX W.subspace W.isClosedSubspace P).isClosedSubspace.2
     _ hPg _ (isGood_integralClosedSubspace D sX hX _) (Category.assoc _ _ _) rfl _ hYc _ _
-    (Subfunctor.preimageIsoPreimageComp e.symm _ E.val)
-    (by rw [← Category.assoc, Subfunctor.preimageIsoPreimageComp_hom_comp_ι, Category.assoc,
+    (CategoryTheory.Subfunctor.preimageIsoPreimageComp e.symm _ E.val)
+    (by rw [← Category.assoc, CategoryTheory.Subfunctor.preimageIsoPreimageComp_hom_comp_ι, Category.assoc,
       Iso.symm_inv, he]) k hd' _
 
 /-- The image in `X` of an integral closed subspace `P` of `W ⊆ X` lies in a closed subspace `E`
@@ -1376,3 +1378,4 @@ theorem sectionRefinedGysin_firstChernCapCycleMap (k : ℤ) (α : CycleGroup D s
 end AlgebraicGeometry.Space
 
 end
+end Stacks

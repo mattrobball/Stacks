@@ -38,7 +38,7 @@ arbitrary direct sums in its first variable.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 

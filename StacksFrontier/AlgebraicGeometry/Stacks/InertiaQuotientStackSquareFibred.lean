@@ -64,17 +64,19 @@ Stacks 04ZN, and the square with `[G/R']` in place of `ℐ_{[U/R]}`, are 2-carte
 * [Stacks Project, Tag 06PC](https://stacks.math.columbia.edu/tag/06PC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- For a morphism `φ : (U, R, s, t, c) ⟶ (U', R', s', t', c')` of groupoids in algebraic spaces
@@ -110,7 +112,7 @@ over `B`, the 2-commutative square
 of the projections of Stacks 044R, the induced 1-morphism of Stacks 046Q and the 1-morphism of
 Stacks 0458, with every corner read as a category fibred in groupoids over the big fppf site. -/
 noncomputable def functorialitySquareFibred (φ : Hom G G') :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (quotientStackMap φ) :
         quotientStackCFG C S hS G ⟶ quotientStackCFG C S hS G')
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G') :
@@ -128,10 +130,10 @@ is cartesian, then `AlgebraicGeometry.Stack.functorialitySquareFibred` is a 2-fi
 noncomputable def isTwoFibreProduct_functorialitySquareFibred (φ : Hom G G')
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G.source.hom G'.source.hom
       φ.toGroupoidHom.mapObjects) :
-    Bicategory.IsTwoFibreProduct (functorialitySquareFibred φ) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-    (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (functorialitySquareFibred φ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
       (functorialitySquareFibred φ))
     (isEquivalence_functorialityComparison φ hφ)
 
@@ -151,7 +153,7 @@ functoriality square of the forgetful morphism
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.inertiaForgetful` of the inertia groupoid. -/
 noncomputable abbrev inertiaQuotientStackSquareFibred
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (quotientStackMap (inertiaForgetful G)) :
         quotientStackCFG C S hS (inertiaGroupoid G) ⟶ quotientStackCFG C S hS G)
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G) :
@@ -171,7 +173,7 @@ of `AlgebraicGeometry.Stack.inertiaQuotientStackSquareFibred` is a 2-fibre produ
 of categories fibred in groupoids over the big fppf site. -/
 noncomputable def isTwoFibreProduct_inertiaQuotientStackSquareFibred
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (inertiaQuotientStackSquareFibred G) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaQuotientStackSquareFibred G) :=
   isTwoFibreProduct_functorialitySquareFibred (inertiaForgetful G)
     (isPullback_inertiaForgetful_source G)
 
@@ -181,8 +183,8 @@ noncomputable def isTwoFibreProduct_inertiaQuotientStackSquareFibred
 stack in groupoids over the big fppf site (Stacks 02ZI). -/
 theorem isStackInGroupoids_inertiaQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.toBase (quotientStack G).p).IsStackInGroupoids
-      (BigFppfOver.topology C S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
+      (BigFppfOver.topology C S hS)) :=
   (inertiaQuotient_isStack G).isStackInGroupoids (inertiaQuotient_isFiberedInGroupoids G)
 
 /-- For `B → S` and a groupoid `(U, R, s, t, c)` in algebraic spaces over `B` (Stacks 044Q (1))
@@ -203,7 +205,7 @@ of the stabilizer; and its left arrow `𝒮_G ⟶ ℐ_{[U/R]}` is the projection
 inertia groupoid `(G, R', s', t', c')` of Stacks 06PB followed by the comparison
 `[G/R'] ⟶ ℐ_{[U/R]}` of the second assertion of Stacks 06PB. -/
 noncomputable def quotientStackInertiaSquare (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.TwoCommSq (inertiaCatProjection C S hS (quotientStackCFG C S hS G))
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection C S hS (quotientStackCFG C S hS G))
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G) :
         liftedSpaceStack G.objects ⟶ quotientStackCFG C S hS G) :=
   precomposeFstSquare C S hS _ _ (inertiaQuotientStackCompare G)
@@ -248,27 +250,27 @@ site (Stacks 02XS). -/
 @[stacks 06PC "the canonical square with corners S_G, S_U, I_[U/R], [U/R] is 2-cartesian"]
 noncomputable def isTwoFibreProduct_quotientStackInertiaSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (quotientStackInertiaSquare G) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackInertiaSquare G) :=
   isTwoFibreProduct_precomposeFstSquare C S hS _ _ (inertiaQuotientStackCompare G)
     (isEquivalence_inertiaQuotientStackCompare G) _
-    (Bicategory.isTwoFibreProduct_reindexFst (inertiaQuotientStackCompareOver G).symm
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst (inertiaQuotientStackCompareOver G).symm
       (isTwoFibreProduct_inertiaQuotientStackSquareFibred G))
 
 /-! ### Stacks 06PC in the 2-category of stacks in groupoids -/
 
 section StacksInGroupoids
 
-attribute [local implicit_reducible] StackInGroupoids.bicategory
+attribute [local implicit_reducible] CategoryTheory.StackInGroupoids.bicategory
   Bicategory.InducedBicategory Bicategory.InducedBicategory.bicategory
-  Bicategory.InducedBicategory.isoMk Bicategory.InducedBicategory.isoHom
-  Bicategory.TwoCommSq.underlying
+  Bicategory.InducedBicategory.isoMk CategoryTheory.Bicategory.InducedBicategory.isoHom
+  CategoryTheory.Bicategory.TwoCommSq.underlying
 
 /-- The inertia stack `ℐ_{[U/R]}` of the quotient stack of a groupoid in algebraic spaces, as an
 object of the 2-category of stacks in groupoids over the big fppf site (Stacks 02ZK). Its
 underlying category over the site is `AlgebraicGeometry.Stack.inertia` of the quotient stack. -/
 noncomputable abbrev quotientStackInertiaInGroupoids
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
+    CategoryTheory.StackInGroupoids (BigFppfOver C S hS) (BigFppfOver.topology C S hS) :=
   ⟨(inertia C S hS (quotientStackCFG C S hS G)).val,
     isStackInGroupoids_inertiaQuotientStack G⟩
 
@@ -278,7 +280,7 @@ fppf site (Stacks 02ZK): the corners, legs and filler of
 1-morphism or 2-morphism of them. -/
 noncomputable def quotientStackInertiaSquareInGroupoids
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom
         (inertiaCatProjection C S hS (quotientStackCFG C S hS G)).hom :
           quotientStackInertiaInGroupoids G ⟶ quotientStackInGroupoids G)
@@ -288,7 +290,7 @@ noncomputable def quotientStackInertiaSquareInGroupoids
   fst := Bicategory.InducedBicategory.mkHom (quotientStackInertiaSquare G).fst.hom
   snd := Bicategory.InducedBicategory.mkHom (quotientStackInertiaSquare G).snd.hom
   iso := Bicategory.InducedBicategory.isoMk
-    (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (f := (quotientStackInertiaSquare G).fst ≫
         inertiaCatProjection C S hS (quotientStackCFG C S hS G))
       (g := (quotientStackInertiaSquare G).snd ≫
@@ -309,8 +311,8 @@ is 2-cartesian in the 2-category of stacks in groupoids over the big fppf site (
 @[stacks 06PC "that square, in the 2-category of stacks in groupoids, is 2-cartesian"]
 noncomputable def isTwoFibreProduct_quotientStackInertiaSquareInGroupoids
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (quotientStackInertiaSquareInGroupoids G) :=
-  StackInGroupoids.isTwoFibreProduct_of_toFibred
+    CategoryTheory.Bicategory.IsTwoFibreProduct (quotientStackInertiaSquareInGroupoids G) :=
+  CategoryTheory.StackInGroupoids.isTwoFibreProduct_of_toFibred
     (isTwoFibreProduct_quotientStackInertiaSquare G)
 
 end StacksInGroupoids
@@ -318,3 +320,4 @@ end StacksInGroupoids
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -50,7 +50,7 @@ open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeVeroneseTwists
 open Stacks.AlgebraicGeometry.GradedVeronese
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 attribute [local instance] Stacks.PullbackGradedAlgebra.pullbackStrictMonoidal

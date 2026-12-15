@@ -80,26 +80,29 @@ the derived category is `ε⁻¹` applied termwise, `CategoryTheory.Functor.mapD
 * [Stacks Project, Tag 09B1](https://stacks.math.columbia.edu/tag/09B1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe w v u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) (Λ : Type v) [Ring Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [Ring Λ]
 
 /-- Sheaves of `Λ`-modules on the small étale site of `X` admit sheafification. -/
 local instance : HasSheafify X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ) :=
   (Scheme.comparisonSheafification_exists.{u, w, v} X Λ).1
 
 /-- Sheaves of `Λ`-modules on the small pro-étale site of `X` admit sheafification. -/
-local instance : HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) :=
+local instance : HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) :=
   (Scheme.comparisonSheafification_exists.{u, w, v} X Λ).2
 
 /-! ### Exactness of the inverse image -/
@@ -109,10 +112,10 @@ pro-étale category is left exact on presheaves of `Λ`-modules: the comma categ
 the extension pointwise are filtered, and filtered colimits of modules commute with finite
 limits. -/
 theorem preservesFiniteLimits_lan_etaleToProetale_moduleCat :
-    PreservesFiniteLimits (X.etaleToProetale.op.lan :
+    PreservesFiniteLimits ((etaleToProetale X).op.lan :
       (X.Etaleᵒᵖ ⥤ ModuleCat.{max (u + 1) v w} Λ) ⥤ _) := by
-  have : RepresentablyFlat X.etaleToProetale := flat_of_preservesFiniteLimits _
-  have (Y : X.ProEtᵒᵖ) : HasColimitsOfShape (CostructuredArrow X.etaleToProetale.op Y)
+  have : RepresentablyFlat (etaleToProetale X) := flat_of_preservesFiniteLimits _
+  have (Y : X.ProEtᵒᵖ) : HasColimitsOfShape (CostructuredArrow (etaleToProetale X).op Y)
       (ModuleCat.{max (u + 1) v w} Λ) :=
     hasColimitsOfShape_of_essentiallySmall.{max (u + 1) v w} _ _
   exact Stacks.Topology.lan_preservesFiniteLimits_of_flat _ (fun Y ↦ inferInstance)
@@ -120,17 +123,17 @@ theorem preservesFiniteLimits_lan_etaleToProetale_moduleCat :
 /-- The inverse image `ε⁻¹` of sheaves of `Λ`-modules preserves finite limits. -/
 instance : PreservesFiniteLimits (Scheme.etaleInverseImage.{u, w, v} X Λ) :=
   have := preservesFiniteLimits_lan_etaleToProetale_moduleCat.{w} X Λ
-  have := Functor.sheafPullbackConstruction.preservesFiniteLimits X.etaleToProetale
-    (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology (Scheme.ProEt.topology X)
+  have := Functor.sheafPullbackConstruction.preservesFiniteLimits (etaleToProetale X)
+    (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
   preservesFiniteLimits_of_natIso (Functor.sheafPullbackConstruction.sheafPullbackIso
-    X.etaleToProetale (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology
-      (Scheme.ProEt.topology X))
+    (etaleToProetale X) (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.ProEt.topology X))
 
 /-- **The inverse image `ε⁻¹ ⊣ ε_*` on sheaves of `Λ`-modules.** -/
 abbrev etaleInverseImageAdjunction :
     Scheme.etaleInverseImage.{u, w, v} X Λ ⊣ Scheme.etaleDirectImage.{u, w, v} X Λ :=
-  Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
-    (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology (Scheme.ProEt.topology X)
+  Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
+    (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The inverse image `ε⁻¹` of sheaves of `Λ`-modules preserves finite colimits. -/
 instance : PreservesFiniteColimits (Scheme.etaleInverseImage.{u, w, v} X Λ) :=
@@ -145,7 +148,7 @@ instance : PreservesFiniteLimits (Scheme.etaleDirectImage.{u, w, v} X Λ) :=
 /-! ### Stacks 099V for sheaves of modules -/
 
 attribute [local instance]
-  Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
+  CategoryTheory.Functor.hasRightDerivedFunctor_mapHomotopyCategoryPlus_of_enoughInjectives
 
 /-- **The inverse image `ε⁻¹ℱ` of a sheaf of `Λ`-modules is right acyclic for `ε_*`.** Its
 underlying abelian sheaf is the inverse image of an abelian sheaf, which is right acyclic for the
@@ -153,8 +156,8 @@ direct image of abelian sheaves by Stacks 099V, and higher direct images of shea
 computed on underlying abelian sheaves. -/
 theorem rightAcyclic_etaleInverseImage_obj
     (F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ)) :
-    (Scheme.etaleDirectImage.{u, w, v} X Λ).rightAcyclic
-      ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj F) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.etaleDirectImage.{u, w, v} X Λ)
+      ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj F)) := by
   have := ProEtale.instHasSheafifyEtaleSmallEtaleTopologyAddCommGrpCat_stacksFrontier.{max v w, u} X
   have := ProEtale.hasSheafify_proetale.{u, max v w} X
   have := ProEtale.isGrothendieckAbelian_sheaf_proetale.{max v w, u} X
@@ -163,7 +166,7 @@ theorem rightAcyclic_etaleInverseImage_obj
     have := (ProEtale.epsilonAdjunction.{u, max v w} X).isRightAdjoint
     inferInstance
   refine Stacks.Cohomology.ModuleSheaf.rightAcyclic_sheafPushforwardContinuous_of_forget₂.{
-    max (u + 1) w, v, u, u + 1, u, u + 1} X.etaleToProetale Λ _ ?_
+    max (u + 1) w, v, u, u + 1, u, u + 1} (etaleToProetale X) Λ _ ?_
   obtain ⟨G, ⟨e⟩⟩ := (Scheme.etaleInverseImage_essImage_iff_forget₂.{w, v} X Λ _).1
     ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj_mem_essImage F)
   have := ProEtale.instEnoughInjectivesSheafEtaleSmallEtaleTopologyAddCommGrpCat_stacksFrontier.{
@@ -181,8 +184,8 @@ theorem rightAcyclic_etaleInverseImage_obj
     inferInstance
   have : (ProEtale.epsilonInverseImage.{u, max v w} X).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  have h := (ProEtale.epsilonAdjunction.{u, max v w} X).rightAcyclic_obj_of_isIso_unit
-    (fun I _ ↦ ProEtale.rightAcyclic_epsilonInverseImage_obj_of_injective.{max v w, u} X I) G
+  have h := (CategoryTheory.Adjunction.rightAcyclic_obj_of_isIso_unit (ProEtale.epsilonAdjunction.{u, max v w} X)
+    (fun I _ ↦ ProEtale.rightAcyclic_epsilonInverseImage_obj_of_injective.{max v w, u} X I) G)
   exact ObjectProperty.prop_of_iso _ e h
 
 /-- **Stacks 099V (1) for sheaves of `Λ`-modules.** For a sheaf of `Λ`-modules `ℱ` on `X_étale`,
@@ -195,8 +198,8 @@ theorem isIso_etaleInverseImageAdjunction_unit_app_and_isZero_rightDerived
         ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj F)) := by
   refine ⟨inferInstance, fun q hq ↦ ?_⟩
   have hF := rightAcyclic_etaleInverseImage_obj.{w} X Λ F
-  rw [((Scheme.etaleDirectImage.{u, w, v} X Λ).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    _).2 inferInstance] at hF
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Scheme.etaleDirectImage.{u, w, v} X Λ)
+    _)).2 inferInstance] at hF
   exact (hF q (by exact_mod_cast hq)).of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ q).app _)
 
 /-- **Stacks 099V (2) for sheaves of `Λ`-modules.** For `K ∈ D⁺(X_étale, Λ)` the map
@@ -204,9 +207,9 @@ theorem isIso_etaleInverseImageAdjunction_unit_app_and_isZero_rightDerived
 below derived categories is invertible. Here `ε⁻¹` on `D⁺` is the right derived functor of the
 exact functor `ε⁻¹`, that is, `ε⁻¹` applied termwise. -/
 theorem isIso_etaleInverseImageAdjunction_rightDerivedFunctorPlus_unit :
-    IsIso (etaleInverseImageAdjunction.{w} X Λ).rightDerivedFunctorPlus.unit :=
-  (etaleInverseImageAdjunction.{w} X Λ).isIso_rightDerivedFunctorPlus_unit
-    (fun I _ ↦ rightAcyclic_etaleInverseImage_obj.{w} X Λ I)
+    IsIso (CategoryTheory.Adjunction.rightDerivedFunctorPlus (etaleInverseImageAdjunction.{w} X Λ)).unit :=
+  (CategoryTheory.Adjunction.isIso_rightDerivedFunctorPlus_unit (etaleInverseImageAdjunction.{w} X Λ)
+    (fun I _ ↦ rightAcyclic_etaleInverseImage_obj.{w} X Λ I))
 
 /-! ### Stacks 09B1 -/
 
@@ -214,10 +217,10 @@ theorem isIso_etaleInverseImageAdjunction_rightDerivedFunctorPlus_unit :
 `ε⁻¹ : Mod(X_étale, Λ) ⥤ Mod(X_proétale, Λ)` is a weak Serre subcategory: `ε_*` is exact on a
 short exact sequence whose first term comes from `X_étale`, because `R¹ε_* ε⁻¹ = 0`. -/
 theorem isWeakSerreClass_etaleInverseImage_essImage :
-    (Scheme.etaleInverseImage.{u, w, v} X Λ).essImage.IsWeakSerreClass :=
-  (etaleInverseImageAdjunction.{w} X Λ).isWeakSerreClass_essImage
-    ((etaleInverseImageAdjunction.{w} X Λ).shortExact_map_of_isZero_rightDerived_one fun A ↦
-      (isIso_etaleInverseImageAdjunction_unit_app_and_isZero_rightDerived.{w} X Λ A).2 1 one_pos)
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (Scheme.etaleInverseImage.{u, w, v} X Λ).essImage) :=
+  (CategoryTheory.Adjunction.isWeakSerreClass_essImage (etaleInverseImageAdjunction.{w} X Λ)
+    ((CategoryTheory.Adjunction.shortExact_map_of_isZero_rightDerived_one (etaleInverseImageAdjunction.{w} X Λ)) fun A ↦
+      (isIso_etaleInverseImageAdjunction_unit_app_and_isZero_rightDerived.{w} X Λ A).2 1 one_pos))
 
 /-- The equivalence of `D⁺(X_étale, Λ)` with `D⁺_𝒞(X_proétale, Λ)`, where `𝒞` is the essential
 image of `ε⁻¹`: its functor is `ε⁻¹` applied termwise and its quasi-inverse is `Rε_*`. -/
@@ -236,7 +239,7 @@ theorem exists_equivalence_etaleInverseImage_derivedCategoryPlus :
     ∃ e : DerivedCategory.Plus (Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ)) ≌
         (DerivedCategoryB.plusEssImage (Scheme.etaleInverseImage.{u, w, v} X Λ)).FullSubcategory,
       e.functor ⋙ (DerivedCategoryB.plusEssImage (Scheme.etaleInverseImage.{u, w, v} X Λ)).ι =
-          (Scheme.etaleInverseImage.{u, w, v} X Λ).mapDerivedCategoryPlus ∧
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (Scheme.etaleInverseImage.{u, w, v} X Λ)) ∧
         e.inverse = (DerivedCategoryB.plusEssImage (Scheme.etaleInverseImage.{u, w, v} X Λ)).ι ⋙
           (Scheme.etaleDirectImage.{u, w, v} X Λ).rightDerivedFunctorPlus :=
   ⟨etaleInverseImageDerivedEquivalence.{w} X Λ, rfl, rfl⟩
@@ -247,7 +250,7 @@ end Scheme
 
 namespace ProEtale
 
-variable (X : Scheme.{u}) (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ]
 
 attribute [local instance] hasSheafify_proEt_moduleCat hasSheafify_etale_moduleCat
 
@@ -258,7 +261,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_etaleInverseImage
     (hG : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
       X.smallEtaleTopology Λ G) :
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology X) Λ ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj G) := by
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj G) := by
   rw [← isFinitePresentationLocallyConstantModuleSheaf_iff_isFiniteTypeLocallyConstantModuleSheaf]
     at hG ⊢
   exact isFinitePresentationLocallyConstantModuleSheaf_etaleInverseImage G hG
@@ -266,9 +269,9 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_etaleInverseImage
 /-- **Every locally constant sheaf of finite type on `X_proétale` comes from one on `X_étale`**,
 over a Noetherian ring (Stacks 099Y). -/
 theorem exists_isFiniteTypeLocallyConstantModuleSheaf_etaleInverseImage_iso
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology X) Λ F) :
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ F) :
     ∃ G : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ),
       IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} X.smallEtaleTopology Λ G ∧
         Nonempty ((Scheme.etaleInverseImage.{u, w, v} X Λ).obj G ≅ F) := by
@@ -287,7 +290,7 @@ def etaleInverseImageDerivedLocallyConstant :
     (DerivedCategoryB.derivedCategoryBPlus (IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
         max v w, v} X.smallEtaleTopology Λ)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryBPlus (IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
-        max v w, v} (Scheme.ProEt.topology X) Λ)).FullSubcategory :=
+        max v w, v} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ)).FullSubcategory :=
   DerivedCategoryB.mapDerivedCategoryBPlus (Scheme.etaleInverseImage.{u, w, v} X Λ) _ _
     (isFiniteTypeLocallyConstantModuleSheaf_etaleInverseImage.{w} X Λ)
 
@@ -313,7 +316,7 @@ theorem isEquivalence_etaleInverseImageDerivedLocallyConstant :
 /-- **Every constructible sheaf of `Λ`-modules on `X_proétale` comes from a constructible one on
 `X_étale`** (Stacks 09AK). -/
 theorem exists_isConstructibleEtaleModuleSheaf_etaleInverseImage_iso
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsConstructibleModuleSheaf'.{u, v, w} X Λ F) :
     ∃ G : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ),
       Scheme.IsConstructibleEtaleModuleSheaf.{u, v, w} X Λ G ∧
@@ -355,3 +358,4 @@ end ProEtale
 end AlgebraicGeometry
 
 end
+end Stacks

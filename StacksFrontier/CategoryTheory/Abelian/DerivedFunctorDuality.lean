@@ -47,11 +47,13 @@ Stacks project, where `C` is the category of discrete `G`-modules, `C'` that of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
 
@@ -87,7 +89,7 @@ instance {K L : CochainComplex C ℕ} (φ : K ⟶ L) [∀ i, K.HasHomology i] [�
 /-- The opposite of the cochain complex concentrated in degree `0` is the chain complex
 concentrated in degree `0`. -/
 def opFunctorSingle₀Iso [HasZeroObject C] (X : C) :
-    (opFunctor C).obj (op ((single₀ C).obj X)) ≅ (ChainComplex.single₀ Cᵒᵖ).obj (op X) :=
+    (opFunctor C).obj (op ((_root_.CochainComplex.single₀ C).obj X)) ≅ (ChainComplex.single₀ Cᵒᵖ).obj (op X) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun i => match i with
       | 0 => Iso.refl _
@@ -117,6 +119,7 @@ lemma opFunctorHomologyIso_hom_naturality {K L : CochainComplex C ℕ} (φ : K �
 end CochainComplex
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
 
@@ -152,7 +155,7 @@ instance {K L : ChainComplex C ℕ} (φ : K ⟶ L) [∀ i, K.HasHomology i] [∀
 /-- The opposite of the chain complex concentrated in degree `0` is the cochain complex
 concentrated in degree `0`. -/
 def opFunctorSingle₀Iso [HasZeroObject C] (X : C) :
-    (opFunctor C).obj (op ((single₀ C).obj X)) ≅ (CochainComplex.single₀ Cᵒᵖ).obj (op X) :=
+    (opFunctor C).obj (op ((_root_.ChainComplex.single₀ C).obj X)) ≅ (CochainComplex.single₀ Cᵒᵖ).obj (op X) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun i => match i with
       | 0 => Iso.refl _
@@ -186,6 +189,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace InjectiveResolution
+open scoped _root_.CategoryTheory.InjectiveResolution
 
 variable {X : C} (I : InjectiveResolution X)
 
@@ -198,16 +202,17 @@ abbrev op : ProjectiveResolution (op X) where
 
 /-- The complex of the opposite resolution. -/
 @[simp] lemma op_complex :
-    I.op.complex = (CochainComplex.opFunctor C).obj (Opposite.op I.cocomplex) :=
+    (InjectiveResolution.op I).complex = (CochainComplex.opFunctor C).obj (Opposite.op I.cocomplex) :=
   rfl
 
 /-- The augmentation of the opposite resolution is the opposite of the augmentation. -/
-lemma op_π_f_zero : I.op.π.f 0 = (I.ι.f 0).op :=
+lemma op_π_f_zero : (InjectiveResolution.op I).π.f 0 = (I.ι.f 0).op :=
   Category.comp_id _
 
 end InjectiveResolution
 
 namespace ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {X : C} (P : ProjectiveResolution X)
 
@@ -220,16 +225,17 @@ abbrev op : InjectiveResolution (op X) where
 
 /-- The cocomplex of the opposite resolution. -/
 @[simp] lemma op_cocomplex :
-    P.op.cocomplex = (ChainComplex.opFunctor C).obj (Opposite.op P.complex) :=
+    (ProjectiveResolution.op P).cocomplex = (ChainComplex.opFunctor C).obj (Opposite.op P.complex) :=
   rfl
 
 /-- The augmentation of the opposite resolution is the opposite of the augmentation. -/
-lemma op_ι_f_zero : P.op.ι.f 0 = (P.π.f 0).op :=
+lemma op_ι_f_zero : (ProjectiveResolution.op P).ι.f 0 = (P.π.f 0).op :=
   Category.id_comp _
 
 end ProjectiveResolution
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Four commuting squares pasted side by side. -/
 private lemma paste_squares {E : Type*} [Category* E] {X₀ X₁ Y₀ Y₁ Z₀ Z₁ W₀ W₁ V₀ V₁ : E}
@@ -254,8 +260,8 @@ def mapCochainComplexOpIso (K : CochainComplex C ℕ) :
 @[reassoc]
 lemma mapCochainComplexOpIso_hom_naturality {K L : CochainComplex C ℕ} (φ : K ⟶ L) :
     (F.op.mapHomologicalComplex _).map ((CochainComplex.opFunctor C).map φ.op) ≫
-        (F.mapCochainComplexOpIso K).hom =
-      (F.mapCochainComplexOpIso L).hom ≫
+        ((Functor.mapCochainComplexOpIso F K)).hom =
+      ((Functor.mapCochainComplexOpIso F L)).hom ≫
         (CochainComplex.opFunctor A).map ((F.mapHomologicalComplex _).map φ).op := by
   ext n : 1
   exact (Category.comp_id _).trans (Category.id_comp _).symm
@@ -267,8 +273,8 @@ variable [EnoughInjectives C]
 /-- The component at `X` of `CategoryTheory.Functor.leftDerivedOpIso`. -/
 def leftDerivedOpObjIso (n : ℕ) (X : Cᵒᵖ) :
     (F.op.leftDerived n).obj X ≅ op ((F.rightDerived n).obj X.unop) :=
-  (injectiveResolution X.unop).op.isoLeftDerivedObj F.op n ≪≫
-    (HomologicalComplex.homologyFunctor _ _ n).mapIso (F.mapCochainComplexOpIso _) ≪≫
+  (InjectiveResolution.op (injectiveResolution X.unop)).isoLeftDerivedObj F.op n ≪≫
+    (HomologicalComplex.homologyFunctor _ _ n).mapIso ((Functor.mapCochainComplexOpIso F _)) ≪≫
     CochainComplex.opFunctorHomologyIso _ n ≪≫
     ((injectiveResolution X.unop).isoRightDerivedObj F n).op
 
@@ -276,11 +282,11 @@ def leftDerivedOpObjIso (n : ℕ) (X : Cᵒᵖ) :
 `F`**: `(F.op).leftDerived n ≅ (F.rightDerived n).op`, computed on the opposite of the chosen
 injective resolution, which is a projective resolution in `Cᵒᵖ`. -/
 def leftDerivedOpIso (n : ℕ) : F.op.leftDerived n ≅ (F.rightDerived n).op :=
-  NatIso.ofComponents (F.leftDerivedOpObjIso n) (fun {X Y} f => by
+  NatIso.ofComponents ((Functor.leftDerivedOpObjIso F n)) (fun {X Y} f => by
     let I := injectiveResolution X.unop
     let J := injectiveResolution Y.unop
     let ψ := InjectiveResolution.desc f.unop I J
-    have h₁ := I.op.isoLeftDerivedObj_hom_naturality f J.op
+    have h₁ := (InjectiveResolution.op I).isoLeftDerivedObj_hom_naturality f (InjectiveResolution.op J)
       ((CochainComplex.opFunctor C).map ψ.op) (by
         rw [InjectiveResolution.op_π_f_zero, InjectiveResolution.op_π_f_zero]
         exact congrArg Quiver.Hom.op (InjectiveResolution.desc_commutes_zero f.unop I J)) F.op n
@@ -288,8 +294,8 @@ def leftDerivedOpIso (n : ℕ) : F.op.leftDerived n ≅ (F.rightDerived n).op :=
       (InjectiveResolution.desc_commutes_zero _ _ _) F n
     have h₃ : HomologicalComplex.homologyMap
           ((F.op.mapHomologicalComplex _).map ((CochainComplex.opFunctor C).map ψ.op)) n ≫
-          HomologicalComplex.homologyMap (F.mapCochainComplexOpIso _).hom n =
-        HomologicalComplex.homologyMap (F.mapCochainComplexOpIso _).hom n ≫
+          HomologicalComplex.homologyMap ((Functor.mapCochainComplexOpIso F _)).hom n =
+        HomologicalComplex.homologyMap ((Functor.mapCochainComplexOpIso F _)).hom n ≫
           HomologicalComplex.homologyMap
             ((CochainComplex.opFunctor A).map ((F.mapHomologicalComplex _).map ψ).op) n := by
       rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
@@ -311,8 +317,8 @@ def mapChainComplexOpIso (K : ChainComplex C ℕ) :
 @[reassoc]
 lemma mapChainComplexOpIso_hom_naturality {K L : ChainComplex C ℕ} (φ : K ⟶ L) :
     (F.op.mapHomologicalComplex _).map ((ChainComplex.opFunctor C).map φ.op) ≫
-        (F.mapChainComplexOpIso K).hom =
-      (F.mapChainComplexOpIso L).hom ≫
+        ((Functor.mapChainComplexOpIso F K)).hom =
+      ((Functor.mapChainComplexOpIso F L)).hom ≫
         (ChainComplex.opFunctor A).map ((F.mapHomologicalComplex _).map φ).op := by
   ext n : 1
   exact (Category.comp_id _).trans (Category.id_comp _).symm
@@ -324,8 +330,8 @@ variable [EnoughProjectives C]
 /-- The component at `X` of `CategoryTheory.Functor.rightDerivedOpIso`. -/
 def rightDerivedOpObjIso (n : ℕ) (X : Cᵒᵖ) :
     (F.op.rightDerived n).obj X ≅ op ((F.leftDerived n).obj X.unop) :=
-  (projectiveResolution X.unop).op.isoRightDerivedObj F.op n ≪≫
-    (HomologicalComplex.homologyFunctor _ _ n).mapIso (F.mapChainComplexOpIso _) ≪≫
+  (ProjectiveResolution.op (projectiveResolution X.unop)).isoRightDerivedObj F.op n ≪≫
+    (HomologicalComplex.homologyFunctor _ _ n).mapIso ((Functor.mapChainComplexOpIso F _)) ≪≫
     ChainComplex.opFunctorHomologyIso _ n ≪≫
     ((projectiveResolution X.unop).isoLeftDerivedObj F n).op
 
@@ -333,11 +339,11 @@ def rightDerivedOpObjIso (n : ℕ) (X : Cᵒᵖ) :
 `F`**: `(F.op).rightDerived n ≅ (F.leftDerived n).op`, computed on the opposite of the chosen
 projective resolution, which is an injective resolution in `Cᵒᵖ`. -/
 def rightDerivedOpIso (n : ℕ) : F.op.rightDerived n ≅ (F.leftDerived n).op :=
-  NatIso.ofComponents (F.rightDerivedOpObjIso n) (fun {X Y} f => by
+  NatIso.ofComponents ((Functor.rightDerivedOpObjIso F n)) (fun {X Y} f => by
     let P := projectiveResolution X.unop
     let Q := projectiveResolution Y.unop
     let ψ := ProjectiveResolution.lift f.unop Q P
-    have h₁ := InjectiveResolution.isoRightDerivedObj_hom_naturality f P.op Q.op
+    have h₁ := InjectiveResolution.isoRightDerivedObj_hom_naturality f (ProjectiveResolution.op P) (ProjectiveResolution.op Q)
       ((ChainComplex.opFunctor C).map ψ.op) (by
         rw [ProjectiveResolution.op_ι_f_zero, ProjectiveResolution.op_ι_f_zero]
         exact congrArg Quiver.Hom.op (ProjectiveResolution.lift_commutes_zero f.unop Q P)) F.op n
@@ -345,8 +351,8 @@ def rightDerivedOpIso (n : ℕ) : F.op.rightDerived n ≅ (F.leftDerived n).op :
       (ProjectiveResolution.lift_commutes_zero _ _ _) F n
     have h₃ : HomologicalComplex.homologyMap
           ((F.op.mapHomologicalComplex _).map ((ChainComplex.opFunctor C).map ψ.op)) n ≫
-          HomologicalComplex.homologyMap (F.mapChainComplexOpIso _).hom n =
-        HomologicalComplex.homologyMap (F.mapChainComplexOpIso _).hom n ≫
+          HomologicalComplex.homologyMap ((Functor.mapChainComplexOpIso F _)).hom n =
+        HomologicalComplex.homologyMap ((Functor.mapChainComplexOpIso F _)).hom n ≫
           HomologicalComplex.homologyMap
             ((ChainComplex.opFunctor A).map ((F.mapHomologicalComplex _).map ψ).op) n := by
       rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
@@ -360,6 +366,7 @@ end Projective
 end Functor
 
 namespace Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 section AntiEquivalence
 
@@ -377,7 +384,7 @@ omit [Abelian C] in
 projectives**: `Cᵒᵖ` has enough projectives, and these are transported along `e`. -/
 lemma enoughProjectives_of_antiEquivalence (e : Cᵒᵖ ≌ C') [EnoughInjectives C] :
     EnoughProjectives C' :=
-  e.enoughProjectives
+  (enoughProjectives e)
 
 end AntiEquivalence
 
@@ -396,8 +403,8 @@ def leftDerivedCompIsoOfAntiEquivalence (e : Cᵒᵖ ≌ C') (F : C ⥤ A) [F.Ad
     (α : e.functor ⋙ F' ≅ F.op ⋙ δ) (n : ℕ) :
     e.functor ⋙ F'.leftDerived n ≅ (F.rightDerived n).op ⋙ δ :=
   haveI : e.functor.Additive := e.functor.additive_of_preserves_binary_products
-  (e.compLeftDerivedIso F' n).symm ≪≫ Functor.leftDerivedIsoOfNatIso α n ≪≫
-    F.op.leftDerivedCompIso δ n ≪≫ Functor.isoWhiskerRight (F.leftDerivedOpIso n) δ
+  ((compLeftDerivedIso e F' n)).symm ≪≫ Functor.leftDerivedIsoOfNatIso α n ≪≫
+    (Functor.leftDerivedCompIso F.op δ n) ≪≫ Functor.isoWhiskerRight ((Functor.leftDerivedOpIso F n)) δ
 
 /-- The objectwise form of `CategoryTheory.Equivalence.leftDerivedCompIsoOfAntiEquivalence`:
 `L_n F' (e (op M)) ≅ δ (op (R^n F M))`. -/
@@ -406,8 +413,9 @@ def leftDerivedObjIsoOfAntiEquivalence (e : Cᵒᵖ ≌ C') (F : C ⥤ A) [F.Add
     (α : e.functor ⋙ F' ≅ F.op ⋙ δ) (n : ℕ) (M : C) :
     (F'.leftDerived n).obj (e.functor.obj (Opposite.op M)) ≅
       δ.obj (Opposite.op ((F.rightDerived n).obj M)) :=
-  (e.leftDerivedCompIsoOfAntiEquivalence F F' δ α n).app (Opposite.op M)
+  ((Equivalence.leftDerivedCompIsoOfAntiEquivalence e F F' δ α n)).app (Opposite.op M)
 
 end Equivalence
 
 end CategoryTheory
+end Stacks

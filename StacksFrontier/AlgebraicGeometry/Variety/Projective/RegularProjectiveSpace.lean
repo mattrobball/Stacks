@@ -91,12 +91,12 @@ variable (k W : Type u) [Field k] [AddCommGroup W] [Module k W]
 /-- **The projective space of a nonzero finite-dimensional vector space is a regular scheme**:
 all of its local rings are regular. A basis identifies `𝐏(W)` with projective `n`-space over
 the ground field, whose local rings are localizations of polynomial rings at primes. -/
-public theorem isRegularLocalRing_stalk_projectiveSpaceOfModule [FiniteDimensional k W]
-    [Nontrivial W] (y : projectiveSpaceOfModule k W) :
-    IsRegularLocalRing ((projectiveSpaceOfModule k W).presheaf.stalk y) := by
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule.isRegularLocalRing_stalk_projectiveSpaceOfModule [FiniteDimensional k W]
+    [Nontrivial W] (y : Stacks.AlgebraicGeometry.projectiveSpaceOfModule k W) :
+    IsRegularLocalRing ((Stacks.AlgebraicGeometry.projectiveSpaceOfModule k W).presheaf.stalk y) := by
   obtain ⟨n, hn⟩ := Nat.exists_eq_add_one_of_ne_zero (Module.finrank_pos (R := k) (M := W)).ne'
-  rw [isRegularLocalRing_stalk_iff_of_isOpenImmersion
-    (projectiveSpaceOfModuleIsoProjMvPolynomial (Module.finBasisOfFinrankEq k W hn)).hom y]
+  rw [Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion
+    (Stacks.AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial (Module.finBasisOfFinrankEq k W hn)).hom y]
   exact isRegularLocalRing_stalk_proj k n _
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule

@@ -469,7 +469,7 @@ universe u
 /-- **The range of a base change is the inverse image of the range.** In a cartesian square of
 presheaves of types, the subfunctor swept out by one projection is the inverse image of the
 subfunctor swept out by the opposite side. -/
-theorem Subfunctor.range_snd_eq_preimage_range_of_isPullback {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.range_snd_eq_preimage_range_of_isPullback {C : Type*} [Category C]
     {A Bo Z P : C ⥤ Type u} {fst : P ⟶ A} {snd : P ⟶ Bo} {f : A ⟶ Z} {g : Bo ⟶ Z}
     (hP : IsPullback fst snd f g) :
     Subfunctor.range snd = (Subfunctor.range f).preimage g := by
@@ -482,7 +482,7 @@ theorem Subfunctor.range_snd_eq_preimage_range_of_isPullback {C : Type*} [Catego
 
 /-- **A cofan over a one-element index type is a colimit exactly when its single arm is an
 isomorphism.** This reads a rank-one coproduct presentation as a trivialization. -/
-theorem Limits.isIso_cofan_inj_of_unique {C : Type*} [Category C] {M N : C}
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_cofan_inj_of_unique {C : Type*} [Category C] {M N : C}
     {I : Type*} [Unique I] (ι : I → (M ⟶ N))
     (hc : Limits.IsColimit (Limits.Cofan.mk N ι)) : IsIso (ι default) := by
   have hd : ι default ≫ Limits.Cofan.IsColimit.desc hc (fun _ => 𝟙 M) = 𝟙 M :=

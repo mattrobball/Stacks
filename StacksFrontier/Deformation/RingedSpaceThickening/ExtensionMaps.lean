@@ -54,14 +54,16 @@ enters, through full faithfulness of `i_*` for the closed quotient morphism
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace CategoryTheory.Abelian.YonedaExtension
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C] {B A : C}
 
@@ -118,7 +120,7 @@ structure ExtensionPair where
 
 namespace ExtensionPair
 
-open CategoryTheory.Abelian.YonedaExtension (comp_eq_zero exact_shortComplex)
+open _root_.Stacks.CategoryTheory.Abelian.YonedaExtension (comp_eq_zero exact_shortComplex)
 
 /-- A map of the middle terms of the two extensions which induces the prescribed maps on their
 kernel and quotient modules. -/
@@ -203,3 +205,4 @@ end ExtensionPair
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

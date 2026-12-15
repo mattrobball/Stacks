@@ -33,16 +33,19 @@ in an abelian category is the kernel of the cokernel projection.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a morphism of quasi-coherent `𝒪_X`-modules is quasi-coherent. -/
-lemma isQuasicoherent_image {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
+lemma isQuasicoherent_image {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N)
     [M.IsQuasicoherent] [N.IsQuasicoherent] : (image f).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     (Abelian.imageIsoImage f) (inferInstanceAs (Abelian.image f).IsQuasicoherent)
 
 end AlgebraicGeometry
+end Stacks

@@ -157,18 +157,20 @@ equal-universe case and nothing the source says is narrowed.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace _root_.CategoryTheory.Sheaf
 open DirectSum
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {M : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
   (gen : M ⟶ A.piece 1) (hA : GradedAlgebra.IsExteriorAlgebra A gen)
 
 /-! ### The stalk of an exterior power of a sheaf of modules -/
@@ -180,20 +182,20 @@ stalk isomorphism. -/
 theorem isIso_stalkFunctor_map_extPowCmp (n : ℕ) (x : ↥X) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf _).map
-        (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+        (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
           gen hA.1 n))) := by
   have key : (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf _).map
-          (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+          (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
             gen hA.1 n)) =
       (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
           ((PresheafOfModules.toPresheaf _).map
             (PresheafOfModules.sheafifyUnit
-              (toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
+              (CategoryTheory.Sheaf.toRingCatMap (Opens.grothendieckTopology ↥X) (𝟙 Osharp.obj))
               (PresheafOfModules.extPow.{u, u, u, u} n M.val))) ≫
         (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
           ((PresheafOfModules.toPresheaf _).map
-            ((SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
+            ((SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
               (exteriorPieceIso M A gen hA (n : ℤ)).hom)) := by
     refine Eq.trans (congrArg
       (fun f => (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
@@ -204,7 +206,7 @@ theorem isIso_stalkFunctor_map_extPowCmp (n : ℕ) (x : ↥X) :
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map_comp _ _)
   have h2 : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf _).map
-        ((SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
+        ((SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
           (exteriorPieceIso M A gen hA (n : ℤ)).hom))) := inferInstance
   rw [key]
   exact IsIso.comp_isIso'
@@ -224,7 +226,7 @@ noncomputable def exteriorPowerStalkEquiv (n : ℕ) (x : ↥X) :
         ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^n ↑(TopCat.Presheaf.stalk M.val.presheaf x) :=
   PresheafOfModules.extPowStalkEquivOfStalkIso M.val x n
-    (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1 n)
+    (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property) gen hA.1 n)
     (isIso_stalkFunctor_map_extPowCmp A gen hA n x)
 
 /-- **The comparison isomorphism on a wedge of local sections.** The germ at `x` of the local
@@ -244,7 +246,7 @@ theorem exteriorPowerStalkEquiv_germ_homogeneousProd (n : ℕ) (x : ↥X) (U : O
       exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) n
         fun i => TopCat.Presheaf.germ M.val.presheaf U x hx (s i) := by
   have hcmp : PresheafOfModules.Hom.app
-        (A.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+        (A.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
           gen hA.1 n) (op U)
         (exteriorPower.ιMulti
           ((Osharp.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj (op U)) n s) =
@@ -363,9 +365,10 @@ end SheafOfModules
 /-! ### The comparison for a package of the three algebras, and on a ringed space -/
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **Tag 01CH, exterior assertion in degree `n`, for a package of the three algebras of Section
 17.21.** The stalk of the degree-`n` exterior power `⋀ⁿ G` supplied by the package is `⋀ⁿ` of the
@@ -393,18 +396,20 @@ noncomputable def exteriorAlgebraStalkEquiv
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /-- **Tag 01CH, ungraded exterior assertion, on a ringed space**, for the chosen package
 `SheafOfModules.ringedSpaceAlgebras` of the three algebras of Section 17.21: the stalk of the
 exterior algebra of a sheaf of modules on a ringed space is the exterior algebra of the stalk.
 This is the form Section 17.21 states its lemmas in. -/
 noncomputable def ringedSpaceExteriorAlgebraStalkEquiv (Y : RingedSpace.{u, u})
-    (G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
+    (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf))
     (x : ↥Y.carrier) :=
   TensorExteriorSymmetricAlgebras.exteriorAlgebraStalkEquiv (ringedSpaceAlgebras Y G) x
 
 end SheafOfModules
 
 end
+end Stacks

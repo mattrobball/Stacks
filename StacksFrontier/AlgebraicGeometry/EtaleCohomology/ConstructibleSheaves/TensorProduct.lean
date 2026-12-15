@@ -79,27 +79,27 @@ sheaves of `Λ`-modules.** This is the small étale instance of
 `Stacks.InverseImageTensor.sheafPullbackTensorIso`: small étale base change preserves finite
 limits, hence is representably flat, so the comma categories computing the inverse image
 pointwise are filtered. -/
-def smallEtaleSheafPullbackTensorIso (B : BigEtaleSite.{u}) {Z X : B.Scheme} (h : Z ⟶ X)
+def _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackTensorIso (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {Z X : B.Scheme} (h : Z ⟶ X)
     (Λ : Type (max (u + 1) w)) [CommRing Λ]
-    [((smallEtaleBaseChange B h).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B Z.obj Z.property)).IsRightAdjoint]
-    (F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
-    ((smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B Z.obj Z.property)).obj (F ⊗ G)
-      ≅ ((smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-            (SmallEtale.topology B X.obj X.property)
-            (SmallEtale.topology B Z.obj Z.property)).obj F ⊗
-          ((smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-            (SmallEtale.topology B X.obj X.property)
-            (SmallEtale.topology B Z.obj Z.property)).obj G :=
-  letI : ∀ Y : (SmallEtale B Z.obj Z.property)ᵒᵖ,
-      IsFiltered (CostructuredArrow (smallEtaleBaseChange B h).op Y) := fun Y =>
+    [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)).IsRightAdjoint]
+    (F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)) :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)).obj (F ⊗ G)
+      ≅ ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)).obj F ⊗
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)).obj G :=
+  letI : ∀ Y : (Stacks.AlgebraicGeometry.SmallEtale B Z.obj Z.property)ᵒᵖ,
+      IsFiltered (CostructuredArrow (Stacks.AlgebraicGeometry.smallEtaleBaseChange B h).op Y) := fun Y =>
     IsFiltered.of_equivalence
-      (structuredArrowOpEquivalence (smallEtaleBaseChange B h) (Opposite.unop Y))
-  Stacks.InverseImageTensor.sheafPullbackTensorIso (smallEtaleBaseChange B h) Λ
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B Z.obj Z.property) F G
+      (structuredArrowOpEquivalence (Stacks.AlgebraicGeometry.smallEtaleBaseChange B h) (Opposite.unop Y))
+  Stacks.InverseImageTensor.sheafPullbackTensorIso (Stacks.AlgebraicGeometry.smallEtaleBaseChange B h) Λ
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) F G
 
 end AlgebraicGeometry
 
@@ -108,28 +108,28 @@ namespace Stacks.EtaleCohomology
 /-- **Stacks 095I.** The tensor product of two constructible sheaves of `Λ`-modules on the small
 étale site of a scheme, for `Λ` a Noetherian ring, is a constructible sheaf of `Λ`-modules. -/
 @[stacks 095I]
-theorem isConstructibleModuleSheaf_tensor (B : BigEtaleSite.{u}) (X : B.Scheme)
+theorem isConstructibleModuleSheaf_tensor (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (Λ : Type (max (u + 1) w)) [CommRing Λ] [IsNoetherianRing Λ]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    (F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
-    (hF : IsConstructibleModuleSheaf B X Λ F) (hG : IsConstructibleModuleSheaf B X Λ G) :
-    IsConstructibleModuleSheaf B X Λ (F ⊗ G) := by
-  let : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    (F G : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F) (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (F ⊗ G) := by
+  let : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) w} Λ) := fun _ _ => inferInstance
   intro U
-  obtain ⟨r, hr⟩ := exists_stratification_isStratifiedSheaf_pair B X
-    (fun T H => IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B T.obj T.property) H)
+  obtain ⟨r, hr⟩ := AlgebraicGeometry.exists_stratification_isStratifiedSheaf_pair B X
+    (fun T H => IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) H)
     (by intro _ _ _ e h; exact isFiniteTypeLocallyConstant_congr _ Λ e h)
-    (fun _ _ g _ H h => isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ g H h)
+    (fun _ _ g _ H h => AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ g H h)
     hF hG U
   refine ⟨r, fun k => ?_⟩
   obtain ⟨hFk, hGk⟩ := hr k
   exact isFiniteTypeLocallyConstant_congr _ Λ
-    (smallEtaleSheafPullbackTensorIso B (r.inclusion k) Λ F G).symm
+    (AlgebraicGeometry.smallEtaleSheafPullbackTensorIso B (r.inclusion k) Λ F G).symm
     (isFiniteTypeLocallyConstantModuleSheaf_tensor _ Λ _ _ hFk hGk)
 
 end Stacks.EtaleCohomology

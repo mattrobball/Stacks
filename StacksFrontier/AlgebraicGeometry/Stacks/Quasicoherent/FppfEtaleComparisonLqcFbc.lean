@@ -67,9 +67,10 @@ it here and are not hypotheses.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -87,7 +88,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section Module
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   (hlqc : IsLocallyQuasicoherent B E h S hS p hp F)
@@ -125,7 +126,7 @@ enough injectives: they form a Grothendieck abelian category. Unlike
 universes of the objects of `𝒳`, so this applies to an algebraic stack, whose objects live in
 `Type (u + 1)`. -/
 theorem enoughInjectives_fppfSiteModules_of_essentiallySmall {𝒳 : Type v} [Category.{u} 𝒳]
-    [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :
+    [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     EnoughInjectives (fppfSiteModules B S hS p hp) :=
   have := hasSheafifyEssentiallySmallSite.{u}
     (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}
@@ -136,7 +137,7 @@ theorem enoughInjectives_fppfSiteModules_of_essentiallySmall {𝒳 : Type v} [Ca
 section EssentiallySmall
 
 variable {𝒳 : Type v} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -164,7 +165,7 @@ an affine scheme.** For `x` lying over an affine scheme and `i > 0`,
 over `x`. -/
 theorem isZero_rightDerived_evaluation_of_lqc_flatLfp (x : 𝒳)
     (hx : IsAffineOver B S hS (p.obj x)) (i : ℕ) (hi : 0 < i) :
-    IsZero (((SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
+    IsZero (((_root_.SheafOfModules.evaluation.{u} (fppfSiteRingSheaf B S hS p hp)
       (op x)).rightDerived i).obj
       (lqcFbcModule B E h S hS p hp F hlqc hbc)) := by
   obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = j + 1 := ⟨i - 1, (Nat.succ_pred_eq_of_pos hi).symm⟩
@@ -249,3 +250,4 @@ end EssentiallySmall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

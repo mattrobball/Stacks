@@ -99,8 +99,8 @@ object but not by synthesis.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -133,9 +133,9 @@ theorem isPerfect_of_eq_biprod {Y : RingedSpace.{u, u}}
 /-- **The cohomology of a biproduct is supported where that of the two summands is.** -/
 theorem cohomologySupportedOn_biprod (Y : Scheme.{u}) (T : Set Y) (hT : IsClosed T)
     (K L : DerivedCategory Y.Modules)
-    (hK : CohomologySupportedOn Y.ringCatSheaf T K)
-    (hL : CohomologySupportedOn Y.ringCatSheaf T L) :
-    CohomologySupportedOn Y.ringCatSheaf T ((K ⊞ L : DerivedCategory Y.Modules)) :=
+    (hK : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf T K)
+    (hL : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf T L) :
+    AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf T ((K ⊞ L : DerivedCategory Y.Modules)) :=
   Stacks.DerivedQCoh.OpenLift.cohomologySupportedOn_obj₃_of_distinguished Y T hT
     (binaryBiproductTriangle K L).invRotate
     (inv_rot_of_distTriang _ (binaryBiproductTriangle_distinguished K L))
@@ -276,11 +276,11 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
     (hE : Stacks.DerivedQCoh.IsDQCoh (R := X.ringCatSheaf) E)
     (P : DerivedCategory Y.Modules)
     (hP : IsPerfect (X := ringedSpace Y) P)
-    (hPT : CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
+    (hPT : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf (⇑g.base ⁻¹' T) P)
     (α : P ⟶ (derivedRestrict g).obj E) :
     ∃ (R : DerivedCategory X.Modules) (β : R ⟶ E),
       IsPerfect (X := ringedSpace X) R ∧
-      CohomologySupportedOn X.ringCatSheaf T R ∧
+      AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T R ∧
       Nonempty ((derivedRestrict g).obj R ≅
         (P ⊞ P⟦(1 : ℤ)⟧ : DerivedCategory Y.Modules)) ∧
       ∃ (i : P ⟶ (derivedRestrict g).obj R) (p : (derivedRestrict g).obj R ⟶ P),
@@ -317,10 +317,10 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
     ext z
     change ⇑g.base (⇑iU.base z) ∈ T ↔ ⇑f.base (⇑(f ⁻¹ᵁ g.opensRange).ι.base z) ∈ T
     rw [hbase z]
-  have hP'T : CohomologySupportedOn (f ⁻¹ᵁ g.opensRange).toScheme.ringCatSheaf
+  have hP'T : AlgebraicGeometry.CohomologySupportedOn (f ⁻¹ᵁ g.opensRange).toScheme.ringCatSheaf
       (Subtype.val ⁻¹' (⇑f.base ⁻¹' T)) ((derivedPullback (hom iU)).obj P) := by
     refine Stacks.Cohomology.PushforwardRestriction.cohomologySupportedOn_of_iso _ _
-      ((Scheme.Modules.derivedRestrictIsoDerivedPullback iU).app P) ?_
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback iU).app P) ?_
     rw [← hsets]
     exact Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestrictFunctor iU
       (⇑g.base ⁻¹' T) P hPT
@@ -330,12 +330,12 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
       ((derivedRestrict f).obj E) (Stacks.DerivedQCoh.isDQCoh_derivedRestrict f E hE)
       ((derivedPullback (hom iU)).obj P) hP' hP'T
       (((derivedPullback (hom iU)).map
-            (α ≫ (Scheme.Modules.derivedRestrictIsoDerivedPullback g).hom.app E) ≫
+            (α ≫ (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback g).hom.app E) ≫
           (overlapIso (hom g) (hom f) (hom iU)
             (hom (f ⁻¹ᵁ g.opensRange).ι) hpb.w).hom.app E) ≫
         (derivedPullback (hom (f ⁻¹ᵁ g.opensRange).ι)).map
-            ((Scheme.Modules.derivedRestrictIsoDerivedPullback f).inv.app E) ≫
-          (Scheme.Modules.derivedRestrictIsoDerivedPullback (f ⁻¹ᵁ g.opensRange).ι).inv.app
+            ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback f).inv.app E) ≫
+          (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback (f ⁻¹ᵁ g.opensRange).ι).inv.app
             ((derivedRestrict f).obj E))
   -- the comparison of the restriction of the biproduct with the biproduct of the restrictions
   obtain ⟨mbi, hmbi⟩ := exists_mapBiprodShift
@@ -351,11 +351,11 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
       (biprod.inl : P ⟶ (P ⊞ P⟦(1 : ℤ)⟧ : DerivedCategory Y.Modules)) ≫
         biprod.fst = 𝟙 P)
     (derivedRestrict g)
-    (Scheme.Modules.derivedRestrictIsoDerivedPullback g)
+    (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback g)
     (derivedRestrict (f ⁻¹ᵁ g.opensRange).ι)
-    (Scheme.Modules.derivedRestrictIsoDerivedPullback (f ⁻¹ᵁ g.opensRange).ι)
+    (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback (f ⁻¹ᵁ g.opensRange).ι)
     ((derivedRestrict f).obj E)
-    ((Scheme.Modules.derivedRestrictIsoDerivedPullback f).app E)
+    ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback f).app E)
     γ α (mbi ≪≫ e) (trans_hom_comp_eq mbi e _ biprod.fst _ _ he hmbi)
   -- assembling the conclusion
   have hAAp := isPerfect_of_eq_biprod (Y := ringedSpace Y)
@@ -364,8 +364,8 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
   have hAAT := cohomologySupportedOn_biprod Y (⇑g.base ⁻¹' T)
     (hT.preimage g.base.hom.continuous) P (P⟦(1 : ℤ)⟧) hPT
     (Stacks.DerivedQCoh.cohomologySupportedOn_shift _ P hPT 1)
-  have eU := (Scheme.Modules.derivedRestrictIsoDerivedPullback g).app R ≪≫ fU
-  have eV := (Scheme.Modules.derivedRestrictIsoDerivedPullback f).app R ≪≫ fV
+  have eU := (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback g).app R ≪≫ fU
+  have eV := (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback f).app R ≪≫ fV
   refine ⟨R, φ, ?_, ?_, ⟨eU⟩, i, p, hip, hiφ⟩
   · exact Stacks.DerivedQCoh.isPerfect_of_cover g f hcover R
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1} eU.symm hAAp)

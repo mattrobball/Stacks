@@ -99,7 +99,7 @@ every such name is written out fully qualified.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open Stacks.ModuleStalkSpecialization
 
 universe u

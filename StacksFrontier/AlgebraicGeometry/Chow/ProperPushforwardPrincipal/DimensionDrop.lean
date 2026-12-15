@@ -64,7 +64,7 @@ namespace Stacks.Chow
 
 /-- The principal divisor of the zero rational function is the zero cycle. -/
 theorem principalDivisorCycle_zero (C : ChowSituation.{u}) {X : Scheme.{u}} (s : X ⟶ C.S)
-    [LocallyOfFiniteType s] [IsIntegral X] {n : ℤ}
+    [LocallyOfFiniteType s] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
     (hn : schemeDeltaDimension C s = (n : EInt)) :
     principalDivisorCycle C s hn (0 : X.functionField) = 0 := by
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian s
@@ -81,10 +81,10 @@ morphism of `V` being `π ≫ sT`. -/
 @[ega "IV 4.1.2" "(i), special case"]
 theorem schemeDeltaDimension_le_of_isDominant' (C : ChowSituation.{u}) {V T : Scheme.{u}}
     (sT : T ⟶ C.S) [LocallyOfFiniteType sT] (π : V ⟶ T) [LocallyOfFiniteType π] [IsDominant π]
-    [IsIntegral V] [IsIntegral T] :
+    [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral T] :
     schemeDeltaDimension C sT ≤ schemeDeltaDimension C (π ≫ sT) := by
   have hgen : π.base (genericPoint V) = genericPoint T :=
-    ((tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
   let _ : Algebra (T.residueField (π.base (genericPoint V))) (V.residueField (genericPoint V)) :=
     (π.residueFieldMap (genericPoint V)).hom.toAlgebra
   set r : ℕ := Cardinal.toNat (Algebra.trdeg (T.residueField (π.base (genericPoint V)))
@@ -129,7 +129,7 @@ on `V`,
 where `η` is the generic point of `T` and the sum is over the fibre of `π` at `η`. -/
 def GenericFibreDegreeVanishes : Prop :=
   ∀ (C : ChowSituation.{u}) {V T : Scheme.{u}} (sT : T ⟶ C.S) [LocallyOfFiniteType sT]
-    (π : V ⟶ T) [IsProper π] [IsDominant π] [IsIntegral V] [IsIntegral T]
+    (π : V ⟶ T) [IsProper π] [IsDominant π] [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.IsIntegral T]
     [IsLocallyNoetherian V] {n : ℤ},
     schemeDeltaDimension C (π ≫ sT) = (n : EInt) →
       schemeDeltaDimension C sT = ((n - 1 : ℤ) : EInt) →
@@ -148,12 +148,12 @@ delta-dimension `k + 1` and let `g` be a nonzero rational function on `V`. Grant
 delta-dimension `k + 1`, then the proper pushforward of `div(g)` along `p` vanishes. -/
 theorem properPushforwardPrincipalDivisor_eq_zero_of_schemeDeltaDimension_ne
     (hvanish : GenericFibreDegreeVanishes.{u}) (k : ℤ)
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hdimT : schemeDeltaDimension C ((V.map p).subschemeι ≫ sY) ≠ ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
     properPushforwardPrincipalDivisor C sX sY p V hV g = 0 := by
-  have hT : IsIntegral (V.map p).subscheme := isIntegral_subscheme_map_of_isProper p V hV
+  have hT : AlgebraicGeometry.IsIntegral (V.map p).subscheme := isIntegral_subscheme_map_of_isProper p V hV
   have := hV
   have := hT
   set π : V.subscheme ⟶ (V.map p).subscheme := (V.subschemeι ≫ p).toImage with hπdef
@@ -271,14 +271,14 @@ namespace Stacks.Chow
 
 /-! ### The case of a one-point base -/
 
-variable (C : ChowSituation.{u}) [IsIntegral C.S] [Subsingleton C.S] {X : Scheme.{u}}
+variable (C : ChowSituation.{u}) [AlgebraicGeometry.IsIntegral C.S] [Subsingleton C.S] {X : Scheme.{u}}
 
 /-- Over a one-point base with vanishing dimension function, granted
 `Stacks.Chow.GenericFibreDegreeVanishes`, the degree of the principal divisor of a nonzero
 rational function on a proper integral curve vanishes. -/
 theorem principalDivisorDegree_eq_zero_of_genericFibreDegreeVanishes
     (hvanish : GenericFibreDegreeVanishes.{u}) (hδ : ∀ s : C.S, C.dimensionFunction s = 0)
-    (c : X ⟶ C.S) [IsProper c] [IsIntegral X] [IsLocallyNoetherian X]
+    (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdim : schemeDeltaDimension C c = ((1 : ℤ) : EInt)) (f : X.functionField) (hf : f ≠ 0) :
     principalDivisorDegree c f = 0 := by
   have _ : IsDominant c := ⟨by
@@ -303,7 +303,7 @@ theorem principalDivisorDegree_eq_zero_of_genericFibreDegreeVanishes
 divisor of a nonzero rational function on a proper integral curve vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_genericFibreDegreeVanishes
     (hvanish : GenericFibreDegreeVanishes.{u}) (hδ : ∀ s : C.S, C.dimensionFunction s = 0)
-    (c : X ⟶ C.S) [IsProper c] [IsIntegral X] [IsLocallyNoetherian X]
+    (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdim : schemeDeltaDimension C c = ((1 : ℤ) : EInt)) (f : X.functionField) (hf : f ≠ 0) :
     properPushforward C c (𝟙 C.S) c (Category.comp_id c) 0
       (principalDivisorCycle C c hdim f) = 0 := by

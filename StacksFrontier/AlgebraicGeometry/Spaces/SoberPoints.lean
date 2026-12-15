@@ -58,13 +58,15 @@ Tag 04ZF.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -75,16 +77,16 @@ An étale scheme atlas is a continuous open surjection onto the points, its own 
 homeomorphic to the topological space of a scheme by clause (1) of Tag 03BX — hence
 quasi-sober — and local Noetherianity of the algebraic space makes that scheme locally
 Noetherian, so Tag 04ZF makes the atlas's point space locally Noetherian as well. -/
-theorem quasiSober_points_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem quasiSober_points_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     QuasiSober (points B S hS X) := by
   obtain ⟨U, φ, hsurj, hetale, hUnoeth⟩ := hN
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hUnoeth
   have : QuasiSober (points B S hS (yoneda.obj U)) :=
     (schemePointsHomeomorph B S hS U).isOpenEmbedding.quasiSober
   exact quasiSober_of_isLocallyNoetherianSpace_isOpenMap_surjective
-    ((_root_.AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian
+    ((AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj U)).of_homeomorph
       (schemePointsHomeomorph B S hS U).symm)
     (f := pointsMap B S hS (yoneda.obj U) φ) (continuous_pointsMap B S hS φ)
@@ -94,3 +96,4 @@ theorem quasiSober_points_of_isLocallyNoetherian (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.Space
 
 end
+end Stacks

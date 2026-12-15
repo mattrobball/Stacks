@@ -29,21 +29,23 @@ two reductions with it supplied.
 * [Stacks Project, Tag 03F3](https://stacks.math.columbia.edu/tag/03F3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Reduction of the uniform vanishing of higher direct images to a representable base.** Let
 `f : X ⟶ Y` be a quasi-compact and quasi-separated morphism of algebraic spaces over `S` and let
@@ -56,7 +58,7 @@ theorem isZero_rightDerived_modulePushforward_of_schemeBase' {X Y : AlgebraicSpa
     (N : ℕ) (hscheme : SchemeBaseUniformVanishing B S hS f N)
     (Y' X' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y) (i' : X' ⟶ X) (f' : X' ⟶ Y')
     (sq : IsPullback i' f' f g) (F' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hF' : F'.IsQuasicoherentOnSite) (q : ℕ) (hq : N ≤ q) :
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : ℕ) (hq : N ≤ q) :
     have := hasInjectiveResolutions_modules B S hS X'.obj X'.property
     IsZero (((modulePushforward B S hS f').rightDerived q).obj F') :=
   isZero_rightDerived_modulePushforward_of_schemeBase B S hS f hfqc hfqs N
@@ -73,7 +75,7 @@ theorem exists_forall_isZero_rightDerived_modulePushforward' {X Y : AlgebraicSpa
     (hscheme : ∃ N : ℕ, SchemeBaseUniformVanishing B S hS f N) :
     ∃ N : ℕ, ∀ (Y' X' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y) (i' : X' ⟶ X) (f' : X' ⟶ Y'),
       IsPullback i' f' f g →
-      ∀ F' : Modules.{u, u} B S hS X'.obj X'.property, F'.IsQuasicoherentOnSite → ∀ q : ℕ, N ≤ q →
+      ∀ F' : Modules.{u, u} B S hS X'.obj X'.property, (SheafOfModules.IsQuasicoherentOnSite F') → ∀ q : ℕ, N ≤ q →
         have := hasInjectiveResolutions_modules B S hS X'.obj X'.property
         IsZero (((modulePushforward B S hS f').rightDerived q).obj F') :=
   exists_forall_isZero_rightDerived_modulePushforward B S hS f hfqc hfqs
@@ -82,3 +84,4 @@ theorem exists_forall_isZero_rightDerived_modulePushforward' {X Y : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,9 +43,10 @@ is avoided in statements because checking it is expensive.
 * [Stacks Project, Tag 04T4](https://stacks.math.columbia.edu/tag/04T4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.Bicategory
 
@@ -170,6 +171,7 @@ theorem whiskerLeft_comp_eq_of_translation_trivial {T U₀ A P C : 𝔅} {x : A 
 end CategoryTheory.Bicategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -183,10 +185,11 @@ theorem map_comp_map_comp_eq_of_comp_eq {𝒞 : Type u₁} [Category.{v₁} 𝒞
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A chosen 2-fibre product of two algebraic spaces over an algebraic stack**, as an algebraic
 space `I` with morphisms `fst : I ⟶ U`, `snd : I ⟶ V` and the 2-isomorphism `iso` filling the
@@ -204,8 +207,8 @@ structure SpaceTwoFibreProduct {𝒳 : AlgebraicStacks.{u, w} B S hS} {U V : Alg
   iso : (algebraicSpaceStackFunctor.{u, w} B S hS).map fst ≫ x ≅
     (algebraicSpaceStackFunctor.{u, w} B S hS).map snd ≫ y
   /-- The square is a 2-fibre product. -/
-  isTwoFibreProduct : Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, iso⟩ :
-    Bicategory.TwoCommSq x y))
+  isTwoFibreProduct : Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, iso⟩ :
+    CategoryTheory.Bicategory.TwoCommSq x y))
 
 /-- The chosen 2-fibre product of two algebraic spaces over an algebraic stack, from
 `AlgebraicGeometry.Stack.exists_isTwoFibreProduct_algebraicSpaceStackFunctor`. -/
@@ -226,12 +229,12 @@ theorem exists_comp_eq_of_isTwoFibreProduct_snd {𝒳₁ 𝒴 : AlgebraicStacks.
     {g : (algebraicSpaceStackFunctor.{u, w} B S hS).obj V ⟶ 𝒴}
     {a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U₀ ⟶ 𝒳₁} {j : U₀ ⟶ V}
     {φ : a ≫ f ≅ (algebraicSpaceStackFunctor.{u, w} B S hS).map j ≫ g}
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, φ⟩ : Bicategory.TwoCommSq f g))
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, φ⟩ : CategoryTheory.Bicategory.TwoCommSq f g))
     {T : AlgebraicSpaces B S hS} (b : (algebraicSpaceStackFunctor.{u, w} B S hS).obj T ⟶ 𝒳₁)
     (t : T ⟶ V) (η : b ≫ f ≅ (algebraicSpaceStackFunctor.{u, w} B S hS).map t ≫ g) :
     ∃ v : T ⟶ U₀, v ≫ j = t := by
   obtain ⟨hom, isoFst, isoSnd, compat⟩ :=
-    Bicategory.twoFibreProductPreHom hP ⟨_, _, _, η⟩
+    CategoryTheory.Bicategory.twoFibreProductPreHom hP ⟨_, _, _, η⟩
   obtain ⟨v, rfl⟩ : ∃ v : T ⟶ U₀, (algebraicSpaceStackFunctor.{u, w} B S hS).map v = hom :=
     ⟨_, algebraicSpaceStackFunctor_map_homMk_representingMap hom⟩
   exact ⟨v, algebraicSpaceStackFunctor_map_injective
@@ -393,8 +396,8 @@ theorem autLift_comp (ξ : EtaleSmoothLift B S hS ι hι W x hx) (σ τ : Hom ξ
     rfl
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ξ.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp ξ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq ξ.ambientMap).symm ?_
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp ξ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq ξ.ambientMap)).symm ?_
   have he : ∀ (e₀ : F.map (𝟙 ξ.ambient) ≫ ξ.ambientMap = ξ.ambientMap)
       (e₁ : F.map (𝟙 ξ.ambient) ≫ ξ.ambientMap =
         F.map (ξ.autLift (σ.comp τ)) ≫ F.map ξ.selfIntersection.fst ≫ ξ.ambientMap)
@@ -410,7 +413,7 @@ theorem autLift_comp (ξ : EtaleSmoothLift B S hS ι hι W x hx) (σ τ : Hom ξ
     have h₃ : eqToHom e₃ = 𝟙 _ := eqToHom_refl _ _
     exact (congrArg (fun t => eqToHom e₀ ≫ σ.comm ≫ (F.map σ.ambient ◁ τ.comm) ≫ t) h₃).trans
       (congrArg (fun t => eqToHom e₀ ≫ σ.comm ≫ t) (Category.comp_id _))
-  exact whiskerLeft_eq_of_translation ξ.selfIntersection.iso.hom
+  exact CategoryTheory.Bicategory.whiskerLeft_eq_of_translation ξ.selfIntersection.iso.hom
     (one := F.map (𝟙 ξ.ambient)) (s := F.map σ.ambient) (t := F.map τ.ambient)
     (st := F.map (σ.comp τ).ambient) (m := F.map (ξ.selfIntersection.snd ≫ τ.ambient))
     (d := F.map (ξ.autLift σ)) (e := F.map (ξ.autLift (σ.comp τ)))
@@ -508,13 +511,13 @@ theorem comp_rightTranslation_of_fst (ξ : EtaleSmoothLift B S hS ι hι W x hx)
     rw [Category.assoc, rightTranslation_snd, ← Category.assoc, ← hv, Category.assoc, hit]
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ξ.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp ξ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq ξ.ambientMap).symm ?_
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp ξ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq ξ.ambientMap)).symm ?_
   have hone : F.map τ.base.hom.left = 𝟙 _ :=
     (congrArg (fun b : ξ.base ⟶ ξ.base => F.map b.hom.left) hτ).trans (F.map_id _)
-  have hj := whiskerLeft_eq_eqToHom_of_coherence hone ξ.comm.hom τ.comm
+  have hj := CategoryTheory.Bicategory.whiskerLeft_eq_eqToHom_of_coherence hone ξ.comm.hom τ.comm
     (left_leg ξ ξ τ.base) (right_leg ξ ξ τ.base τ.ambient τ.inclusion_comp) τ.coherence
-  exact whiskerLeft_comp_eq_of_translation_trivial ξ.selfIntersection.iso.hom
+  exact CategoryTheory.Bicategory.whiskerLeft_comp_eq_of_translation_trivial ξ.selfIntersection.iso.hom
     (t := F.map τ.ambient) (m := F.map (ξ.selfIntersection.snd ≫ τ.ambient))
     (r := F.map (ξ.rightTranslation τ)) (z := F.map z) (zr := F.map (z ≫ ξ.rightTranslation τ))
     (v := F.map v) (j := F.map ξ.inclusion) (F.map_comp _ _) (F.map_comp _ _)
@@ -529,3 +532,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

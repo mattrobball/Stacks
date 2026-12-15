@@ -194,7 +194,7 @@ public theorem exists_coherent_cohenMacaulay_iso_single_of_connected {X : Scheme
     [IsLocallyNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules]
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (hX : AlgebraicGeometry.IsCohenMacaulay X) :
-    ∃ n : ℤ, _root_.SheafOfModules.IsCoherent
+    ∃ n : ℤ, Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules n).obj K) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X
         ((DerivedCategory.homologyFunctor X.Modules n).obj K) ∧

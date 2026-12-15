@@ -175,7 +175,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (T : X.C)
@@ -184,7 +184,7 @@ variable (X : RingedSite.{u, u, u})
 spelling. This is the identification that Stacks 09JC's hypothesis on the reduction of Stacks
 08JJ is stated against: the bijection Stacks 08JJ produces has the structure sheaf as its
 source, and clause (b) of Stacks 09JC asks for it with `j_{T!}O_T` there. -/
-noncomputable def derivedExtensionByZeroUnitIsoStructureSheaf (hT : IsTerminal T) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedExtensionByZeroUnitIsoStructureSheaf (hT : IsTerminal T) :
     (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         ((SheafOfModules.pullback.{u} (F := Over.forget T)
@@ -200,7 +200,7 @@ noncomputable def derivedExtensionByZeroUnitIsoStructureSheaf (hT : IsTerminal T
 /-- **`j_{T!}O_T[0] ≅ O[0]` in `D(O)`, for `T` a final object of the site**, in the `ULift`ed
 spelling of `Stacks.Sites.OverModules.extensionByZeroUnit`. This is the one clause (a) of Stacks
 09JC is stated against. -/
-noncomputable def derivedOverExtensionByZeroUnitIsoStructureSheaf (hT : IsTerminal T) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedOverExtensionByZeroUnitIsoStructureSheaf (hT : IsTerminal T) :
     (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         (Stacks.Sites.OverModules.extensionByZeroUnit.{u, u, u, u} X.J

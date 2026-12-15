@@ -42,9 +42,10 @@ cohomology vanishes, by the `DerivedCategory.IsLE` and `DerivedCategory.IsGE` in
 * [Stacks Project, Tag 06UP](https://stacks.math.columbia.edu/tag/06UP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace DerivedCategoryB
 
@@ -85,3 +86,4 @@ public theorem derivedCategoryB_singleFunctor_obj
 end DerivedCategoryB
 
 end
+end Stacks

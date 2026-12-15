@@ -77,7 +77,7 @@ section EulerCharacteristic
 
 universe v
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 private lemma length_shortComplex (R : Type u) [Ring R]
     (S : ShortComplex (ModuleCat.{v} R)) :
@@ -294,8 +294,8 @@ private lemma inducedHomologyFiltration_iso_of_eq_top
     (p n : ℤ) (h : F p n = ⊤) :
     Nonempty ((inducedHomologyFiltration T F p n : C) ≅ T.homology n) := by
   have he : inducedHomologyFiltration T F p n = ⊤ := by
-    rw [inducedHomologyFiltration, h, Subobject.pullback_top, Subobject.exists_obj_top]
-    exact Subobject.imageSubobject_eq_top_of_epi _
+    rw [inducedHomologyFiltration, h, Subobject.pullback_top, CategoryTheory.Subobject.exists_obj_top]
+    exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
   rw [he]
   exact ⟨asIso (⊤ : Subobject (T.homology n)).arrow⟩
 
@@ -305,7 +305,7 @@ private lemma inducedHomologyFiltration_isZero_of_eq_bot
     (p n : ℤ) (h : F p n = ⊥) :
     IsZero (inducedHomologyFiltration T F p n : C) := by
   dsimp only [inducedHomologyFiltration]
-  rw [h, Subobject.pullback_bot, Subobject.kernelSubobject_eq_bot_of_mono]
+  rw [h, CategoryTheory.Subobject.pullback_bot, CategoryTheory.Subobject.kernelSubobject_eq_bot_of_mono]
   apply IsZero.of_iso _ (Subobject.existsIsoImage _ _)
   rw [Subobject.bot_arrow, zero_comp]
   exact (isZero_zero C).of_iso imageZero
@@ -537,7 +537,7 @@ private lemma intLength_spectralSequence_abutment (R : Type u) [Ring R]
 
 section TensorFiltration
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 private lemma tensorSubobject_eq_top (R : Type u) [CommRing R]
     (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ)
@@ -694,7 +694,7 @@ private lemma intLength_derivedTensor_spectralSequence_right (R : Type u) [CommR
 
 private lemma quasiIso_tensorRight_of_kFlat
     {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     {A B : CochainComplex (ModuleCat.{u} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((MonoidalCategory.tensorRight
       (C := CochainComplex (ModuleCat.{u} R) ℤ) K).map f) := by
@@ -718,8 +718,8 @@ private noncomputable def derivedTensor_single_homology_iso
   let P := ProjectiveResolution.of M
   let Q := ProjectiveResolution.of N
   let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R
-  have hP : P.cochainComplex.KFlat := CochainComplex.KFlat.kFlat_of_flat P.cochainComplex 0
-  have hQ : Q.cochainComplex.KFlat := CochainComplex.KFlat.kFlat_of_flat Q.cochainComplex 0
+  have hP : (Stacks.CochainComplex.KFlat P.cochainComplex) := CochainComplex.KFlat.kFlat_of_flat P.cochainComplex 0
+  have hQ : (Stacks.CochainComplex.KFlat Q.cochainComplex) := CochainComplex.KFlat.kFlat_of_flat Q.cochainComplex 0
   let eM := (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app M ≪≫
     (asIso (DerivedCategory.Q.map P.π')).symm
   let eN := (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app N ≪≫
@@ -906,7 +906,7 @@ end EulerCharacteristic
 
 section IteratedTor
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance 100000] HasDerivedCategory.standard
 

@@ -83,17 +83,17 @@ applied degreewise to the cotangent complex.** The Moore complex commutes with t
 functor `M ⊗_B -` applied degreewise
 (`Stacks.ChaoticSite.GeneralValued.mooreCochainMapHomologicalComplexIso`), and the case `M = B`
 is `CommAlgCat.standardResolutionCotangentMooreCochainIso`. -/
-def smallAtiyahMooreTensorIso :
-    (mooreCochainComplex (standardResolutionSmallCosimplicialObject A B)).obj
-        (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B) ⋙
+def _root_.Stacks.CommAlgCat.smallAtiyahMooreTensorIso :
+    (mooreCochainComplex (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).obj
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) ⋙
           tensorLeft M) ≅
       ((tensorLeft M).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (cotangentComplex.{u, u} A B) :=
+        (Stacks.CommAlgCat.cotangentComplex.{u, u} A B) :=
   (Stacks.ChaoticSite.GeneralValued.mooreCochainMapHomologicalComplexIso
-      (standardResolutionSmallCosimplicialObject A B) (tensorLeft M)
-      (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B))).symm ≪≫
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B) (tensorLeft M)
+      (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).symm ≪≫
     ((tensorLeft M).mapHomologicalComplex (ComplexShape.up ℤ)).mapIso
-      (standardResolutionCotangentMooreCochainIso A B)
+      (Stacks.CommAlgCat.standardResolutionCotangentMooreCochainIso A B)
 
 /-- **The extended Moore complex of `M ⊗_B i^*Ω_{𝒪/A}` on the standard resolution is
 `L_{B/A} ⊗^𝐋_B M`** in `D(B)`. This is the right-hand side of the first identification displayed
@@ -106,18 +106,18 @@ derived tensor product.
 
 `Nonempty` is inherited from the latter, where it records the non-canonical choice of a K-flat
 resolution. -/
-theorem nonempty_smallAtiyahMooreDerivedTensorIso :
+theorem _root_.Stacks.CommAlgCat.nonempty_smallAtiyahMooreDerivedTensorIso :
     Nonempty (DerivedCategory.Q.obj
-        ((mooreCochainComplex (standardResolutionSmallCosimplicialObject A B)).obj
-          (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B) ⋙
+        ((mooreCochainComplex (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).obj
+          (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) ⋙
             tensorLeft M)) ≅
-      ((CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor (B : Type u)).obj
-          (DerivedCategory.Q.obj (cotangentComplex.{u, u} A B))).obj
-        (DerivedCategory.Q.obj (moduleSingleComplex A B M))) :=
-  (nonempty_cotangentComplexDerivedTensorModule_iso A B M).map fun e =>
-    DerivedCategory.Q.mapIso (smallAtiyahMooreTensorIso A B M ≪≫
-      (StacksDraft.TorAmplitude.FaithfullyFlat.singleTensorLeftMapHomologicalComplexIso
-        M (cotangentComplex.{u, u} A B)).symm) ≪≫ e.symm
+      ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor (B : Type u)).obj
+          (DerivedCategory.Q.obj (Stacks.CommAlgCat.cotangentComplex.{u, u} A B))).obj
+        (DerivedCategory.Q.obj (Stacks.CommAlgCat.moduleSingleComplex A B M))) :=
+  (Stacks.CommAlgCat.nonempty_cotangentComplexDerivedTensorModule_iso A B M).map fun e =>
+    DerivedCategory.Q.mapIso (Stacks.CommAlgCat.smallAtiyahMooreTensorIso A B M ≪≫
+      (Stacks.StacksDraft.TorAmplitude.FaithfullyFlat.singleTensorLeftMapHomologicalComplexIso
+        M (Stacks.CommAlgCat.cotangentComplex.{u, u} A B)).symm) ≪≫ e.symm
 
 end CommAlgCat
 

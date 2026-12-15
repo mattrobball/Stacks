@@ -73,11 +73,13 @@ honest functions and turned into morphisms once — the same convention as
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -95,7 +97,7 @@ theorem faithful_squareComparison_of_jointly_injective
     (h : ∀ (x y : C') (f g : x ⟶ y), a.map f = a.map g → u.map f = u.map g → f = g) :
     (squareComparison a u p b α).Faithful where
   map_injective {x y} {f g} hfg :=
-    h x y f g (congrArg Hom.fst hfg) (congrArg Hom.snd hfg)
+    h x y f g (congrArg CategoricalPullback.Hom.fst hfg) (congrArg CategoricalPullback.Hom.snd hfg)
 
 /-- **The comparison functor of a 2-commutative square is full as soon as every compatible pair
 of morphisms comes from a morphism of the initial corner.** A morphism `A x ⟶ A y` is exactly a
@@ -108,7 +110,7 @@ theorem full_squareComparison_of_exists
     (squareComparison a u p b α).Full where
   map_surjective {x y} φ := by
     obtain ⟨f, hf₁, hf₂⟩ := h x y φ.fst φ.snd φ.w
-    exact ⟨f, hom_ext hf₁ hf₂⟩
+    exact ⟨f, CategoricalPullback.hom_ext hf₁ hf₂⟩
 
 /-- The two functors out of the initial corner are jointly injective on Hom-sets as soon as the
 comparison functor is faithful. This is the converse of
@@ -116,7 +118,7 @@ comparison functor is faithful. This is the converse of
 theorem jointly_injective_of_faithful_squareComparison
     [(squareComparison a u p b α).Faithful] (x y : C') (f g : x ⟶ y)
     (h₁ : a.map f = a.map g) (h₂ : u.map f = u.map g) : f = g :=
-  (squareComparison a u p b α).map_injective (hom_ext h₁ h₂)
+  (squareComparison a u p b α).map_injective (CategoricalPullback.hom_ext h₁ h₂)
 
 /-- Every compatible pair of morphisms comes from a morphism of the initial corner as soon as the
 comparison functor is full. This is the converse of
@@ -128,8 +130,8 @@ theorem exists_of_full_squareComparison [(squareComparison a u p b α).Full] (x 
   let φ : (squareComparison a u p b α).obj x ⟶ (squareComparison a u p b α).obj y :=
     { fst := g, snd := k, w := w }
   ⟨(squareComparison a u p b α).preimage φ,
-    congrArg Hom.fst ((squareComparison a u p b α).map_preimage φ),
-    congrArg Hom.snd ((squareComparison a u p b α).map_preimage φ)⟩
+    congrArg CategoricalPullback.Hom.fst ((squareComparison a u p b α).map_preimage φ),
+    congrArg CategoricalPullback.Hom.snd ((squareComparison a u p b α).map_preimage φ)⟩
 
 end General
 
@@ -254,3 +256,4 @@ end Types
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

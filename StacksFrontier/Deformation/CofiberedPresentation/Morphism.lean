@@ -49,17 +49,18 @@ category.
 * [Stacks Project, Tag 06KZ](https://stacks.math.columbia.edu/tag/06KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ uU
 
 namespace Deformation
 
 attribute [local implicit_reducible]
-  PresentationGroupoid.toGroupoidInFunctors PresentationArrow.comp TwoFibreProductOver.fst
-  TwoFibreProductOver.snd
+  PresentationGroupoid.toGroupoidInFunctors PresentationArrow.comp CategoryTheory.TwoFibreProductOver.fst
+  CategoryTheory.TwoFibreProductOver.snd
 
 variable {C : Type u} [Category.{v} C]
 variable {F : Type u₁} [Category.{w} F]
@@ -165,7 +166,7 @@ private def relationIso :
     (NatTrans.mapElements P.target ⋙ (uliftElementsEquivalence U).inverse) ⋙ f :=
   Functor.isoWhiskerRight P.sourceProjectionIso.symm f ≪≫
     Functor.isoWhiskerLeft P.fibreProductEquivalence.functor
-      (TwoFibreProductOver.psiIso (Functor.Elements.π U) (Functor.Elements.π U) p f f).symm ≪≫
+      (CategoryTheory.TwoFibreProductOver.psiIso (Functor.Elements.π U) (Functor.Elements.π U) p f f).symm ≪≫
     Functor.isoWhiskerRight P.targetProjectionIso f
 
 private lemma arrowIso_eq (T : C) (a : P.arrows.obj T)
@@ -182,7 +183,7 @@ private lemma arrowIso_eq (T : C) (a : P.arrows.obj T)
     eqToIso.hom, eqToIso.inv, Functor.mapIso_inv,
     Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom,
     NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    TwoFibreProductOver.psiIso_inv_app,
+    CategoryTheory.TwoFibreProductOver.psiIso_inv_app,
     Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
 
 private lemma arrowIso_naturality {T S : C} (k : T ⟶ S) (a : P.arrows.obj T)
@@ -460,7 +461,7 @@ private lemma relation_lift {A B : P.arrows.Elements}
     have hh := congrArg (fun t => f.map (α.hom.app A) ≫ t ≫ f.map (β.inv.app B)) hwi.symm
     simp only [relationIso, Iso.trans_inv, Functor.isoWhiskerRight_inv,
       Functor.isoWhiskerLeft_inv, NatTrans.comp_app, Functor.whiskerRight_app,
-      Functor.whiskerLeft_app, Iso.symm_inv, TwoFibreProductOver.psiIso_hom_app] at hh
+      Functor.whiskerLeft_app, Iso.symm_inv, CategoryTheory.TwoFibreProductOver.psiIso_hom_app] at hh
     have hA : f.map (α.hom.app A) ≫ f.map (α.inv.app A) = 𝟙 _ := by
       rw [← f.map_comp]; simp
     have hB : f.map (β.hom.app B) ≫ f.map (β.inv.app B) = 𝟙 _ := by
@@ -468,11 +469,11 @@ private lemma relation_lift {A B : P.arrows.Elements}
     dsimp only [α, β, E, a', b'] at *
     simp only [Functor.map_comp, Category.assoc] at hh ⊢
     simp only [reassoc_of% hA, hB] at hh
-    dsimp only [Functor.comp_obj, TwoFibreProductOver.snd_obj,
+    dsimp only [Functor.comp_obj, CategoryTheory.TwoFibreProductOver.snd_obj,
       NatTrans.mapElements, NatTrans.mapElements, uliftElementsEquivalence] at hh
     simp only [Category.id_comp, Category.comp_id] at hh
     exact hh
-  let r : E.obj A ⟶ E.obj B := TwoFibreProductOver.Hom.mk' a' b' hbase hw'
+  let r : E.obj A ⟶ E.obj B := CategoryTheory.TwoFibreProductOver.Hom.mk' a' b' hbase hw'
   obtain ⟨k, hk⟩ := E.map_surjective r
   refine ⟨k, ?_⟩
   have hnat := α.hom.naturality k
@@ -641,3 +642,4 @@ theorem presentationMorphism_isEquivalence_iff
 end Deformation
 
 end
+end Stacks

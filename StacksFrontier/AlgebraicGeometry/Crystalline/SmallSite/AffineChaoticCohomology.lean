@@ -93,6 +93,7 @@ vanish.
 * [Stacks Project, Tag 07GE](https://stacks.math.columbia.edu/tag/07GE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -102,7 +103,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace Crystalline
 
@@ -133,13 +134,13 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem hasSheafify_littleChaotic :
     HasSheafify (littleChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v (w + 1), w, max u v (w + 1)} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v (w + 1), w, max u v (w + 1)} _
 
 /-- Abelian sheaves on `𝒞` are locally `max u v (w + 1)`-small. -/
 instance locallySmall_sheaf_littleChaotic :
     LocallySmall.{max u v (w + 1)}
       (Sheaf (littleChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)}) :=
-  Sheaf.locallySmall_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
+  CategoryTheory.Sheaf.locallySmall_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
     max u v (w + 1) + 1} _ Ab.{max u v (w + 1)}
 
 /-- **Abelian sheaves on `𝒞 = (Cris(C/A))ᵒᵖ` have enough injectives.**  The objects of
@@ -148,7 +149,7 @@ Grothendieck abelian category there, by `CategoryTheory.Sheaf.enoughInjectives_o
 @[sga "4 I 7.13" "special case", sga "4 V 0.1.1" "special case"]
 instance enoughInjectives_sheaf_littleChaotic :
     EnoughInjectives (Sheaf (littleChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)}) :=
-  Sheaf.enoughInjectives_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
     max u v (w + 1) + 1} _ Ab.{max u v (w + 1)}
 
 /-- **`Ext`-groups of abelian sheaves on `𝒞` exist** in the coefficient universe. -/
@@ -166,13 +167,13 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem hasSheafify_completedChaotic :
     HasSheafify (completedChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v (w + 1), w, max u v (w + 1)} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v (w + 1), w, max u v (w + 1)} _
 
 /-- Abelian sheaves on `𝒞^∧` are locally `max u v (w + 1)`-small. -/
 instance locallySmall_sheaf_completedChaotic :
     LocallySmall.{max u v (w + 1)}
       (Sheaf (completedChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)}) :=
-  Sheaf.locallySmall_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
+  CategoryTheory.Sheaf.locallySmall_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
     max u v (w + 1) + 1} _ Ab.{max u v (w + 1)}
 
 /-- **Abelian sheaves on `𝒞^∧ = (Cris^∧(C/A))ᵒᵖ` have enough injectives.**  An object of
@@ -181,7 +182,7 @@ instance locallySmall_sheaf_completedChaotic :
 @[sga "4 I 7.13" "special case"]
 instance enoughInjectives_sheaf_completedChaotic :
     EnoughInjectives (Sheaf (completedChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)}) :=
-  Sheaf.enoughInjectives_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{max u v (w + 1), max u v (w + 1), w, max u v (w + 1),
     max u v (w + 1) + 1} _ Ab.{max u v (w + 1)}
 
 /-- **`Ext`-groups of abelian sheaves on `𝒞^∧` exist** in the coefficient universe. -/
@@ -245,7 +246,7 @@ thickenings of the whole of `X` is anti-equivalent to the little affine crystall
 sites: both carry the chaotic topology. -/
 abbrev wholeSiteChaoticEquiv :
     WholeSpaceThickening S ≌
-      (_root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))ᵒᵖ :=
+      (Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp))ᵒᵖ :=
   wholeSpaceOpEquivLittleAffineOp hp
 
 /-- **The transport of an abelian sheaf on `𝒞_X` to an abelian sheaf on `𝒞`**, along the
@@ -491,3 +492,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

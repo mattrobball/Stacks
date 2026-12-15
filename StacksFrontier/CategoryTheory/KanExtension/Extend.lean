@@ -25,7 +25,8 @@ universal property of the left Kan extension along the inclusion, which
 
 @[expose] public section
 
-open CategoryTheory Category Limits ObjectProperty
+namespace Stacks
+open _root_.CategoryTheory Category Limits ObjectProperty
 
 universe w v v' u u'
 
@@ -116,3 +117,4 @@ theorem exists_extension_isFinitelyPresentable [IsFinitelyAccessibleCategory.{w}
   exists_extension_of_preservesFilteredColimits _ le_rfl ind_isFinitelyPresentable F'
 
 end CategoryTheory.ObjectProperty
+end Stacks

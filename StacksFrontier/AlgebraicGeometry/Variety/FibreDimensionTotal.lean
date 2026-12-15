@@ -46,9 +46,10 @@ supremum over an empty family is `⊥`.
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -79,19 +80,20 @@ theorem topologicalKrullDim_le_of_isClosed_singleton {T : Type*} [TopologicalSpa
 end TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of a topological space is the supremum of its local dimensions. This is
 `TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim` read through the identification of
 `localKrullDim` with `topologicalKrullDimAt`. -/
 lemma topologicalKrullDim_eq_iSup_dimAt (Z : Type*) [TopologicalSpace Z] :
     topologicalKrullDim Z = ⨆ z : Z, topologicalKrullDimAt Z z := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
-  simp_rw [topologicalKrullDimAt_eq_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  simp_rw [Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
 
 /-- A bound on the dimension of every fibre of `f`, taken as a whole, gives the pointwise bound
 on the local dimension of the fibre that the results below ask for: the local dimension of a
 space at a point never exceeds the dimension of the space. -/
-theorem topologicalKrullDimAt_fiber_le_of_topologicalKrullDim_fiber_le {X Y : Scheme.{u}}
+theorem topologicalKrullDimAt_fiber_le_of_topologicalKrullDim_fiber_le {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) {d : WithBot ℕ∞} (h : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ d) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ d :=
   (topologicalKrullDimAt_le_topologicalKrullDim (f.asFiber x)).trans (h (f x))
@@ -106,9 +108,9 @@ This is the supremum over `x : X` of
 part (3) of [Stacks, Tag 0B2L]; no irreducibility of `X` is needed. -/
 @[ega "IV 10.6.1" "(iii), special case", ega "IV 5.6.7" "special case"]
 theorem topologicalKrullDim_le_add_of_topologicalKrullDimAt_fiber_le
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) {d e : WithBot ℕ∞}
     (hfib : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ d)
     (hY : topologicalKrullDim Y ≤ e) :
@@ -122,9 +124,9 @@ theorem topologicalKrullDim_le_add_of_topologicalKrullDimAt_fiber_le
 `AlgebraicGeometry.topologicalKrullDim_le_add_of_topologicalKrullDimAt_fiber_le`: with the fibres
 bounded by `d` and the target by `e`, the source has dimension `< c` as soon as `d + e < c`. -/
 theorem topologicalKrullDim_lt_of_topologicalKrullDimAt_fiber_le
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) {c d e : WithBot ℕ∞}
     (hfib : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ d)
     (hY : topologicalKrullDim Y ≤ e) (hlt : d + e < c) :
@@ -153,18 +155,19 @@ having dimension `r - (n_y + 1)` and the sum being `r - 1` whatever `n_y` is. -/
   ega "IV 5.6.7" "special case",
   sga "6 X 3.3" "special case"]
 theorem topologicalKrullDim_le_of_isClosed_singleton_fiber_add_target
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.LocallyOfFiniteType pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) {d : WithBot ℕ∞}
     (hfib : ∀ x : X, IsClosed ({x} : Set X) →
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) + topologicalKrullDimAt Y (f x) ≤ d) :
     topologicalKrullDim X ≤ d :=
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace pX
-  topologicalKrullDim_le_of_isClosed_singleton fun x hx =>
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace pX
+  Stacks.TopologicalSpace.topologicalKrullDim_le_of_isClosed_singleton fun x hx =>
     (topologicalKrullDimAt_le_fiber_add_topologicalKrullDimAt_target k pX pY f hf x).trans
       (hfib x hx)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,15 +40,15 @@ namespace AlgebraicGeometry.Scheme.Hom
 source over the target.** If `e : W ≅ P` carries `t : W ⟶ Z` to `q : P ⟶ Z` and the comparison
 map of `q` is an isomorphism, so is that of `t`: by the composition law the map of
 `e.hom ≫ q = t` is the map of `q` followed by `q_*` of the map of the isomorphism `e.hom`. -/
-theorem isIso_formsDirectImageComparison_of_iso {W P Z S : Scheme.{u}} (e : W ≅ P)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_iso {W P Z S : Scheme.{u}} (e : W ≅ P)
     {q : P ⟶ Z} {t : W ⟶ Z} (h : e.hom ≫ q = t) (π : Z ⟶ S) (d : ℤ)
-    (hq : IsIso (formsDirectImageComparison q π d)) :
-    IsIso (formsDirectImageComparison t π d) := by
+    (hq : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison q π d)) :
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison t π d) := by
   subst h
-  rw [formsDirectImageComparison_comp]
-  have := isIso_formsDirectImageComparison_of_isIso e.hom (q ≫ π) d
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_comp]
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso e.hom (q ≫ π) d
   have : IsIso ((Scheme.Modules.pushforward q).map
-      (formsDirectImageComparison e.hom (q ≫ π) d)) := Functor.map_isIso _ _
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison e.hom (q ≫ π) d)) := Functor.map_isIso _ _
   exact IsIso.comp_isIso' hq (IsIso.comp_isIso' this
     (Iso.isIso_hom ((Scheme.Modules.pushforwardComp e.hom q).app _)))
 
@@ -64,11 +64,11 @@ variable (R : Type u) [CommRing R] (m : ℕ)
 closed immersion: both morphisms `E ⟶ Z` become `E ⟶ L ⟶ X` after composing with `Z ⟶ X`. -/
 theorem coordinateExceptionalIsoBundle_hom_exceptionalDivisorToCentre (k : ℕ) :
     (coordinateExceptionalIsoBundle R m k).hom ≫ coordinateBlowupBundleToCentre R m (k + 1) =
-      exceptionalDivisorToCentre (Stacks.MoreMorphisms.coordinateEmbedding R m (k + 1)) := by
+      AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.MoreMorphisms.coordinateEmbedding R m (k + 1)) := by
   refine (cancel_mono (Stacks.MoreMorphisms.coordinateEmbedding R m (k + 1))).mp ?_
   refine ((coordinateExceptionalIsoBundle_hom_toCentre R m k).symm ▸
     (coordinateExceptionalι_comp_blowupToAmbient R m (k + 1)).symm).trans ?_
-  exact (exceptionalDivisorToCentre_comp _).symm
+  exact (AlgebraicGeometry.exceptionalDivisorToCentre_comp _).symm
 
 /-- The centre `Z ⟶ X ⟶ S` is the structure morphism of `𝐀^m_S`. -/
 theorem coordinateEmbedding_comp_ambientToBase (n : ℕ) :
@@ -85,12 +85,12 @@ exceptional divisor of the blowup of `𝐀^{m+n}_S` along `Z = 𝐀^m_S` and
 `p = exceptionalDivisorToCentre i : E ⟶ Z` for the coordinate closed immersion `i`. This is
 `Stacks.DeRham.isIso_coordinateBundleFormsDirectImage`, transported along `E ≅ 𝐏^{n-1}_Z`. -/
 theorem isIso_coordinateExceptionalFormsDirectImage (n : ℕ) (hn : 1 ≤ n) (a : ℕ) :
-    IsIso (Scheme.Hom.formsDirectImageComparison
-      (exceptionalDivisorToCentre (Stacks.MoreMorphisms.coordinateEmbedding R m n))
+    IsIso (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
+      (AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.MoreMorphisms.coordinateEmbedding R m n))
       (Stacks.MoreMorphisms.coordinateEmbedding R m n ≫ coordinateAmbientToBase R m n) a) := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   rw [coordinateEmbedding_comp_ambientToBase]
-  exact Scheme.Hom.isIso_formsDirectImageComparison_of_iso (coordinateExceptionalIsoBundle R m k)
+  exact AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_iso (coordinateExceptionalIsoBundle R m k)
     (coordinateExceptionalIsoBundle_hom_exceptionalDivisorToCentre R m k) _ _
     (isIso_coordinateBundleFormsDirectImage R m (k + 1) a)
 

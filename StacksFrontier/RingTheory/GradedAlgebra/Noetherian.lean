@@ -281,7 +281,7 @@ variable {A σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 is a Noetherian ring and its irrelevant ideal `⨁_{d > 0} 𝒜 d` is finitely generated as an
 ideal of `A`. -/
 @[stacks 00JW, ega "II 2.1.5" "necessity"]
-public theorem isNoetherianRing_iff_isNoetherianRing_gradeZero_and_irrelevant_fg
+public theorem _root_.Stacks.GradedRing.isNoetherianRing_iff_isNoetherianRing_gradeZero_and_irrelevant_fg
     (𝒜 : ℕ → σ) [GradedRing 𝒜] :
     IsNoetherianRing A ↔
       IsNoetherianRing (𝒜 0) ∧ (HomogeneousIdeal.irrelevant 𝒜).toIdeal.FG :=

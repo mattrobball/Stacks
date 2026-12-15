@@ -19,15 +19,17 @@ bundles (Stacks 01O3), and the isomorphism
 inverse image of the tautological quotient of `𝐏(ℰ)` to that of `𝐏(g^*ℰ)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `CategoryTheory.catToReflQuiver` offers a second route from `Category` to `Quiver`, by which an
 -- arrow `M ⟶ N` of modules written in a statement would not match the arrows of the inverse-image
@@ -38,8 +40,8 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 section Twist
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
-  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The identification `π'^*g^*ℰ ≅ θ^*π^*ℰ`** of iterated inverse images, through
@@ -98,25 +100,25 @@ shape of `AlgebraicGeometry.Space.quotientReadingHyp_modulePullback_of_comp`.  T
 quotients, the comparison of twists and the identification of modules are named, so that the
 statement is spelled as the hypothesis it is fed to. -/
 theorem tautologicalDatumTwistBaseChangeIso_spec_chartBundlePullbackSiteMap
-    (univ : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B)
         ((projectiveBundleChartFamily E hfree).siteToChart (bundleBaseChart X)).left)).obj
         (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ⟶
       chartBundleTwist E (bundleBaseChart X))
     (hu : univ = chartBundleTautological E (bundleBaseChart X))
     (c : schemeReading ((modulePullback B S hS g).obj E) (chartToSpace B S hS X' V) ≅
-      (Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) n.left)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback
+        (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) n.left)).obj
         (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))))
     (hc : c = chartBundleModulePullbackIso g E n w)
-    (univ₀ : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (univ₀ : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B)
           ((projectiveBundleChartFamily ((modulePullback B S hS g).obj E)
           (isFiniteLocallyFreeOnSite_modulePullback_obj g E hfree)).siteToChart V).left)).obj
         (schemeReading ((modulePullback B S hS g).obj E) (chartToSpace B S hS X' V)) ⟶
           chartBundleTwist ((modulePullback B S hS g).obj E) V)
     (hu₀ : univ₀ = chartBundleTautological ((modulePullback B S hS g).obj E) V)
-    (θ : (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
         (associatedBigEtaleSite B) (chartBundlePullbackSiteMap g E hfree n w).left)).obj
         (chartBundleTwist E (bundleBaseChart X)) ≅ chartBundleTwist
           ((modulePullback B S hS g).obj E) V)
@@ -124,25 +126,25 @@ theorem tautologicalDatumTwistBaseChangeIso_spec_chartBundlePullbackSiteMap
       (chartBundleModule E (bundleBaseChart X))
         (chartBundleModule ((modulePullback B S hS g).obj E) V)
       (chartBundleModulePullbackIso g E n w)) :
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B) (chartBundlePullbackSiteMap g E hfree n w).left)).map univ ≫
         θ.hom =
-      (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             (chartBundlePullbackSiteMap g E hfree n w).left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             ((projectiveBundleChartFamily E hfree).siteToChart (bundleBaseChart X)).left)).hom.app
           (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq
           (isPullback_chartBundlePullbackSiteMap g E hfree n w).w)).hom.app
           (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             ((projectiveBundleChartFamily ((modulePullback B S hS g).obj E)
               (isFiniteLocallyFreeOnSite_modulePullback_obj g E hfree)).siteToChart V).left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
             n.left)).inv.app (schemeReading E (chartToSpace B S hS X (bundleBaseChart X))) ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
           (associatedBigEtaleSite B)
             ((projectiveBundleChartFamily ((modulePullback B S hS g).obj E)
             (isFiniteLocallyFreeOnSite_modulePullback_obj g E hfree)).siteToChart V).left)).map
@@ -758,3 +760,4 @@ end Twist
 end AlgebraicGeometry.Space
 
 end
+end Stacks

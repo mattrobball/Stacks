@@ -98,7 +98,7 @@ some quasi-coherent `E`, pulling `𝒪(1)` back to the sheaf. Of the identificat
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MvPolynomial TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus (twistMultiplicationMap)
 
 namespace Stacks.ProjEvenPowerRoots
@@ -125,7 +125,7 @@ variable (k : Type u) [Field k]
 
 /-- The `j`-th relation `U^{2(j+1)} - Z_{j+1}²` of the example. -/
 public def relation (j : ℕ) : MvPolynomial Vars k :=
-  X Vars.u ^ (2 * (j + 1)) - X (Vars.z j) ^ 2
+  _root_.MvPolynomial.X Vars.u ^ (2 * (j + 1)) - _root_.MvPolynomial.X (Vars.z j) ^ 2
 
 /-- The weighted degree of the `j`-th relation, namely `2(j + 1)`. -/
 public def relationDegree (j : ℕ) : ℕ := 2 * (j + 1)
@@ -134,11 +134,11 @@ public def relationDegree (j : ℕ) : ℕ := 2 * (j + 1)
 `2d`. -/
 public theorem isWeightedHomogeneous_relation (j : ℕ) :
     (relation k j).IsWeightedHomogeneous weight (relationDegree j) := by
-  have hu : (X Vars.u ^ (2 * (j + 1)) : MvPolynomial Vars k).IsWeightedHomogeneous weight
+  have hu : (_root_.MvPolynomial.X Vars.u ^ (2 * (j + 1)) : MvPolynomial Vars k).IsWeightedHomogeneous weight
       (relationDegree j) := by
     simpa [weight, relationDegree] using
       (isWeightedHomogeneous_X k weight Vars.u).pow (2 * (j + 1))
-  have hz : (X (Vars.z j) ^ 2 : MvPolynomial Vars k).IsWeightedHomogeneous weight
+  have hz : (_root_.MvPolynomial.X (Vars.z j) ^ 2 : MvPolynomial Vars k).IsWeightedHomogeneous weight
       (relationDegree j) := by
     simpa [weight, relationDegree, two_mul] using
       (isWeightedHomogeneous_X k weight (Vars.z j)).pow 2
@@ -274,10 +274,10 @@ theorem linearMap_ext {M : Type*} [AddCommGroup M] [Module k M]
 exponent by `i`. -/
 private theorem normalForm_X_mul (i : Vars)
     (h : ∀ m, reducedExp (m + Finsupp.single i 1) = reducedExp m + Finsupp.single i 1)
-    (p : MvPolynomial Vars k) : normalForm k (X i * p) = X i * normalForm k p := by
-  have := linearMap_ext k (φ := normalForm k ∘ₗ LinearMap.mulLeft k (X i))
-    (ψ := LinearMap.mulLeft k (X i) ∘ₗ normalForm k) fun m => by
-      have hX : (X i : MvPolynomial Vars k) = monomial (Finsupp.single i 1) 1 := rfl
+    (p : MvPolynomial Vars k) : normalForm k (_root_.MvPolynomial.X i * p) = _root_.MvPolynomial.X i * normalForm k p := by
+  have := linearMap_ext k (φ := normalForm k ∘ₗ LinearMap.mulLeft k (_root_.MvPolynomial.X i))
+    (ψ := LinearMap.mulLeft k (_root_.MvPolynomial.X i) ∘ₗ normalForm k) fun m => by
+      have hX : (_root_.MvPolynomial.X i : MvPolynomial Vars k) = monomial (Finsupp.single i 1) 1 := rfl
       simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, normalForm_monomial, hX,
         monomial_mul_monomial, one_mul]
       rw [add_comm, h, add_comm]
@@ -285,30 +285,30 @@ private theorem normalForm_X_mul (i : Vars)
 
 /-- If the normal form commutes with multiplication by `X i`, it commutes with `X i ^ n`. -/
 private theorem normalForm_X_pow_mul (i : Vars)
-    (h : ∀ p, normalForm k (X i * p) = X i * normalForm k p) (n : ℕ) (p : MvPolynomial Vars k) :
-    normalForm k (X i ^ n * p) = X i ^ n * normalForm k p := by
+    (h : ∀ p, normalForm k (_root_.MvPolynomial.X i * p) = _root_.MvPolynomial.X i * normalForm k p) (n : ℕ) (p : MvPolynomial Vars k) :
+    normalForm k (_root_.MvPolynomial.X i ^ n * p) = _root_.MvPolynomial.X i ^ n * normalForm k p := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ', mul_assoc, h, ih, ← mul_assoc]
 
 /-- The normal form commutes with multiplication by `U`. -/
 theorem normalForm_X_u_mul (p : MvPolynomial Vars k) :
-    normalForm k (X Vars.u * p) = X Vars.u * normalForm k p :=
+    normalForm k (_root_.MvPolynomial.X Vars.u * p) = _root_.MvPolynomial.X Vars.u * normalForm k p :=
   normalForm_X_mul k _ (fun m => reducedExp_add_single_u m 1) p
 
 /-- The normal form commutes with multiplication by `V`. -/
 theorem normalForm_X_v_mul (p : MvPolynomial Vars k) :
-    normalForm k (X Vars.v * p) = X Vars.v * normalForm k p :=
+    normalForm k (_root_.MvPolynomial.X Vars.v * p) = _root_.MvPolynomial.X Vars.v * normalForm k p :=
   normalForm_X_mul k _ (fun m => reducedExp_add_single_v m 1) p
 
 /-- The normal form commutes with multiplication by `U^n`. -/
 theorem normalForm_X_u_pow_mul (n : ℕ) (p : MvPolynomial Vars k) :
-    normalForm k (X Vars.u ^ n * p) = X Vars.u ^ n * normalForm k p :=
+    normalForm k (_root_.MvPolynomial.X Vars.u ^ n * p) = _root_.MvPolynomial.X Vars.u ^ n * normalForm k p :=
   normalForm_X_pow_mul k _ (normalForm_X_u_mul k) n p
 
 /-- The normal form commutes with multiplication by `V^n`. -/
 theorem normalForm_X_v_pow_mul (n : ℕ) (p : MvPolynomial Vars k) :
-    normalForm k (X Vars.v ^ n * p) = X Vars.v ^ n * normalForm k p :=
+    normalForm k (_root_.MvPolynomial.X Vars.v ^ n * p) = _root_.MvPolynomial.X Vars.v ^ n * normalForm k p :=
   normalForm_X_pow_mul k _ (normalForm_X_v_mul k) n p
 
 /-- The normal form kills the multiples of each relation. -/
@@ -344,13 +344,13 @@ theorem mk_monomial_reducedExp (m : Vars →₀ ℕ) :
     simp only [reducedPiece]
     rw [show monomial (Finsupp.single (Vars.z j) (m (Vars.z j) % 2) +
         Finsupp.single Vars.u (2 * (j + 1) * (m (Vars.z j) / 2))) (1 : k) =
-        X (Vars.z j) ^ (m (Vars.z j) % 2) * X Vars.u ^ (2 * (j + 1) * (m (Vars.z j) / 2)) by
+        _root_.MvPolynomial.X (Vars.z j) ^ (m (Vars.z j) % 2) * _root_.MvPolynomial.X Vars.u ^ (2 * (j + 1) * (m (Vars.z j) / 2)) by
       rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul_monomial, one_mul],
       ← X_pow_eq_monomial, map_mul, map_pow, map_pow, map_pow]
     have hrel : Ideal.Quotient.mk (Stacks.WeightedQuotient.relationIdeal (relation k))
-        (X (Vars.z j)) ^ 2 =
+        (_root_.MvPolynomial.X (Vars.z j)) ^ 2 =
         Ideal.Quotient.mk (Stacks.WeightedQuotient.relationIdeal (relation k))
-          (X Vars.u) ^ (2 * (j + 1)) := (uGen_pow_eq_zGen_sq k j).symm
+          (_root_.MvPolynomial.X Vars.u) ^ (2 * (j + 1)) := (uGen_pow_eq_zGen_sq k j).symm
     conv_rhs => rw [← Nat.mod_add_div (m (Vars.z j)) 2, pow_add, pow_mul, hrel, ← pow_mul]
   | u => rfl
   | v => rfl
@@ -377,10 +377,10 @@ section Regular
 
 /-- A variable whose multiplication commutes with the normal form is a nonzerodivisor of `A`. -/
 private theorem eq_zero_of_gen_mul_eq_zero (i : Vars)
-    (hi : ∀ p, normalForm k (X i * p) = X i * normalForm k p) {a : ring k}
+    (hi : ∀ p, normalForm k (_root_.MvPolynomial.X i * p) = _root_.MvPolynomial.X i * normalForm k p) {a : ring k}
     (h : Stacks.WeightedQuotient.gen (relation k) i * a = 0) : a = 0 := by
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
-  have hp : X i * p ∈ Stacks.WeightedQuotient.relationIdeal (relation k) :=
+  have hp : _root_.MvPolynomial.X i * p ∈ Stacks.WeightedQuotient.relationIdeal (relation k) :=
     Ideal.Quotient.eq_zero_iff_mem.mp (by rw [map_mul]; exact h)
   have h0 := normalForm_eq_zero_of_mem k hp
   rw [hi, mul_eq_zero, or_iff_right (X_ne_zero _)] at h0
@@ -399,15 +399,15 @@ theorem exists_eq_vGen_pow_mul {a b : ring k} {m l : ℕ} (h : uGen k ^ m * b = 
     ∃ c, b = vGen k ^ l * c := by
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective b
-  have hmem : X Vars.u ^ m * q - X Vars.v ^ l * p ∈
+  have hmem : _root_.MvPolynomial.X Vars.u ^ m * q - _root_.MvPolynomial.X Vars.v ^ l * p ∈
       Stacks.WeightedQuotient.relationIdeal (relation k) := by
     rw [← Ideal.Quotient.eq, map_mul, map_mul, map_pow, map_pow]
     exact h
   have h0 := normalForm_eq_zero_of_mem k hmem
   rw [map_sub, normalForm_X_u_pow_mul, normalForm_X_v_pow_mul, sub_eq_zero] at h0
-  have hdvd : (X Vars.v : MvPolynomial Vars k) ^ l ∣ X Vars.u ^ m * normalForm k q :=
+  have hdvd : (_root_.MvPolynomial.X Vars.v : MvPolynomial Vars k) ^ l ∣ _root_.MvPolynomial.X Vars.u ^ m * normalForm k q :=
     ⟨_, h0⟩
-  have hnd : ¬ (X Vars.v : MvPolynomial Vars k) ∣ X Vars.u ^ m := by
+  have hnd : ¬ (_root_.MvPolynomial.X Vars.v : MvPolynomial Vars k) ∣ _root_.MvPolynomial.X Vars.u ^ m := by
     rw [X_pow_eq_monomial, X_dvd_monomial]
     simp
   obtain ⟨r, hr⟩ := prime_X.pow_dvd_of_dvd_mul_left l hnd hdvd
@@ -673,8 +673,8 @@ section GlobalSections
 
 open Stacks.ProjectiveCohomology (sectionsTwistEquivAwayGrading mem_awayGrading
   coe_sectionsTwistEquivAwayGrading_map_homOfLE)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading integerGrading)
-open _root_.ProjectiveSpectrum (moduleRestrictionMaps)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGrading integerGrading)
+open _root_.Stacks.ProjectiveSpectrum (moduleRestrictionMaps)
 
 /-- `UV` has degree two. -/
 theorem uvGen_mem : uGen k * vGen k ∈ grading k (1 + 1) :=

@@ -26,7 +26,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Duality
@@ -34,11 +34,11 @@ namespace Stacks.Duality
 section Source
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E₁ E₀ F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A₁ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₁)
-  (A₀ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₀)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A₁d : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  {E₁ E₀ F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A₁ : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₁)
+  (A₀ : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₀)
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A₁d : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (dualMod E₁))
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ : ℕ)
@@ -70,7 +70,7 @@ section LocallyRingedSpace
 
 variable (Y : AlgebraicGeometry.LocallyRingedSpace.{u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r₀ : ℕ)
 
@@ -82,7 +82,7 @@ theorem isIso_stalkMap_locallyRingedSpaceDeterminantMap_iff_basis [Epi π]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₀ r₀]
     (x : ↥Y.toRingedSpace.carrier) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf) x
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf) x
         (locallyRingedSpaceDeterminantMap Y α π hαπ hS r₁ r₀)) ↔
       r₁ ≤ r₀ ∧ Nonempty (Module.Basis (Fin (r₀ - r₁))
         ↑(TopCat.Presheaf.stalk Y.toRingedSpace.sheaf.obj x)
@@ -90,10 +90,10 @@ theorem isIso_stalkMap_locallyRingedSpaceDeterminantMap_iff_basis [Epi π]
   have : IsLocalRing ↑(TopCat.Presheaf.stalk Y.toRingedSpace.sheaf.obj x) := Y.isLocalRing x
   rw [ConcreteCategory.isIso_iff_bijective]
   exact bijective_stalkMapL_sheafDeterminantMap_iff_basis
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀ x
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀ x
 
 end LocallyRingedSpace
 
@@ -119,13 +119,13 @@ def conormalSheafCompOpenIso :
 /-- The first arrow of the conormal sequence of `i ≫ U.ι` over `g`, read on `𝒞_i`. -/
 abbrev conormalArrow :
     conormalModules U i ⟶ (Scheme.Modules.pullback (i ≫ U.ι)).obj
-      (Scheme.Hom.relativeDifferentials g) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
   (conormalSheafCompOpenIso U i).hom ≫ Stacks.ConormalSequenceRight.conormalDifferential (i ≫ U.ι) g
 
 /-- The second arrow of the conormal sequence of `i ≫ U.ι` over `g`. -/
 abbrev differentialsArrow :
-    (Scheme.Modules.pullback (i ≫ U.ι)).obj (Scheme.Hom.relativeDifferentials g) ⟶
-      Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g) :=
+    (Scheme.Modules.pullback (i ≫ U.ι)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g) :=
   (Stacks.ConormalSequenceRight.conormalShortComplex (i ≫ U.ι) g).g
 
 /-- The composite `𝒞_i ⟶ (i ≫ U.ι)^* Ω_{P/Y} ⟶ Ω_{X/Y}` of `conormalArrow` and `differentialsArrow`
@@ -149,7 +149,7 @@ theorem exact_conormalArrow :
 
 /-- The map `differentialsArrow : (i ≫ U.ι)^* Ω_{P/Y} ⟶ Ω_{X/Y}` is an epimorphism. -/
 theorem epi_differentialsArrow :
-    Epi (C := _root_.SheafOfModules (toRingCat
+    Epi (C := _root_.SheafOfModules (CategoryTheory.Sheaf.toRingCat
       (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
       X.toLocallyRingedSpace.toRingedSpace.sheaf)) (differentialsArrow U i g) :=
   Stacks.ConormalSequenceRight.epi_conormalShortComplex_g (i ≫ U.ι) g
@@ -159,16 +159,16 @@ omit [IsClosedImmersion i] in
 `d`. -/
 theorem isFiniteLocallyFreeOfRank_pullback_relativeDifferentials :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
         X.toLocallyRingedSpace.toRingedSpace.sheaf)
-      ((Scheme.Modules.pullback (i ≫ U.ι)).obj (Scheme.Hom.relativeDifferentials g)) d := by
+      ((Scheme.Modules.pullback (i ≫ U.ι)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)) d := by
   have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials g d
   exact AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (i ≫ U.ι) _ d
 
 /-- The exterior powers of the ringed space of `X` are those of `X`. -/
 theorem exteriorPower_ringedSpaceAlgebras (F : X.Modules) (n : ℕ) :
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace F).exteriorPower
-      n = Scheme.Modules.exteriorPower F n :=
+    (SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace F).exteriorPower
+      n = AlgebraicGeometry.Scheme.Modules.exteriorPower F n :=
   rfl
 
 /-- The tensor product of sheaves of modules on the ringed space of `X` is the one of `X`. -/
@@ -176,7 +176,7 @@ theorem tensorSheafBifunctor_obj_eq (A B : X.Modules) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toLocallyRingedSpace.toRingedSpace.presheaf,
           X.toLocallyRingedSpace.toRingedSpace.IsSheaf⟩).obj A).obj B =
-      Scheme.Modules.tensorObjRingedSpace X A B :=
+      AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X A B :=
   rfl
 
 /-- The dual of the conormal sheaf of `i` is the normal sheaf of `i`. -/
@@ -185,21 +185,21 @@ theorem dualMod_conormalModules :
   rfl
 
 variable [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-    (R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+    (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
       X.toLocallyRingedSpace.toRingedSpace.sheaf) (conormalModules U i) c]
 
 /-- The canonical map of [Stacks, Tag 0E9Y] for the conormal sequence of `i ≫ U.ι` over `g`. -/
 def determinantMap :
-    Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g))
+    AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g))
         ((d : ℤ) - c) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toLocallyRingedSpace.toRingedSpace.presheaf,
             X.toLocallyRingedSpace.toRingedSpace.IsSheaf⟩).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
+        ((SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
             (dualMod (conormalModules U i))).exteriorPower c)).obj
-          ((_root_.SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
+          ((SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
             ((Scheme.Modules.pullback (i ≫ U.ι)).obj
-              (Scheme.Hom.relativeDifferentials g))).exteriorPower d) :=
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))).exteriorPower d) :=
   haveI := isFiniteLocallyFreeOfRank_pullback_relativeDifferentials U i g d
   haveI := epi_differentialsArrow U i g
   locallyRingedSpaceDeterminantMap X.toLocallyRingedSpace (conormalArrow U i g)
@@ -211,26 +211,26 @@ def tensorExteriorPowerPullbackIso :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toLocallyRingedSpace.toRingedSpace.presheaf,
           X.toLocallyRingedSpace.toRingedSpace.IsSheaf⟩).obj
-      ((_root_.SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
+      ((SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
           (dualMod (conormalModules U i))).exteriorPower c)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
+        ((SheafOfModules.ringedSpaceAlgebras X.toLocallyRingedSpace.toRingedSpace
           ((Scheme.Modules.pullback (i ≫ U.ι)).obj
-            (Scheme.Hom.relativeDifferentials g))).exteriorPower d) ≅
-      Scheme.Modules.tensorObjRingedSpace X
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))).exteriorPower d) ≅
+      AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
         (pulledBackDeterminant U i g d) :=
   Functor.mapIso _
-    (Scheme.Modules.exteriorPowerPullbackIso (i ≫ U.ι) (Scheme.Hom.relativeDifferentials g)
+    (AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso (i ≫ U.ι) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)
       d).symm ≪≫ eqToIso (tensorSheafBifunctor_obj_eq _ _)
 
 /-- **The map `∧^{d-c} Ω_{X/Y} ⟶ ∧^c 𝒩 ⊗ (i ≫ U.ι)^* ∧^d Ω_{P/Y}`** of [Stacks, Tag 0E9Z]: the
 canonical map of [Stacks, Tag 0E9Y] for the conormal sequence, followed by
 `∧^d((i ≫ U.ι)^* Ω_{P/Y}) ≅ (i ≫ U.ι)^* ∧^d Ω_{P/Y}`. -/
 def fundamentalClassMap :
-    Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g))
+    AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g))
         ((d : ℤ) - c) ⟶
-      Scheme.Modules.tensorObjRingedSpace X
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
+      AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
         (pulledBackDeterminant U i g d) :=
   determinantMap U i g d c ≫ (tensorExteriorPowerPullbackIso U i g d c).hom
 
@@ -238,16 +238,16 @@ def fundamentalClassMap :
 isomorphism exactly when `c ≤ d` and the stalk of `Ω_{X/Y}` at `x` is free of rank `d - c`. -/
 theorem isIso_stalkMap_fundamentalClassMap_iff (x : X) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
           ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
           X.toLocallyRingedSpace.toRingedSpace.sheaf) x
         (fundamentalClassMap U i g d c)) ↔
       c ≤ d ∧ Nonempty (Module.Basis (Fin (d - c))
         ↑(TopCat.Presheaf.stalk X.toLocallyRingedSpace.toRingedSpace.sheaf.obj x)
         ↑(TopCat.Presheaf.stalk
-          (Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g)).val.presheaf x)) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials ((i ≫ U.ι) ≫ g)).val.presheaf x)) := by
   have := isFiniteLocallyFreeOfRank_pullback_relativeDifferentials U i g d
-  let R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+  let R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
     X.toLocallyRingedSpace.toRingedSpace.sheaf
   let e := tensorExteriorPowerPullbackIso U i g d c
   have hcomp : AlgebraicGeometry.SheafOfModules.stalkMap R x (fundamentalClassMap U i g d c) =
@@ -263,15 +263,15 @@ theorem isIso_stalkMap_fundamentalClassMap_iff (x : X) :
     (exact_conormalArrow U i g) c d x
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-    (R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+    (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
       X.toLocallyRingedSpace.toRingedSpace.sheaf) (conormalModules U i) c] in
 /-- The rank of the conormal sheaf of `i ≫ U.ι` is the rank of the conormal sheaf of `i`. -/
 theorem isFiniteLocallyFreeOfRank_conormalSheaf_comp
     [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
         X.toLocallyRingedSpace.toRingedSpace.sheaf) (conormalModules U i) c] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
         X.toLocallyRingedSpace.toRingedSpace.sheaf)
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.conormalSheaf (i ≫ U.ι) : X.Modules) c :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso (conormalSheafCompOpenIso U i) h
@@ -281,7 +281,7 @@ composite `X ⟶ P ⟶ Y` is smooth at `x`.** -/
 theorem isIso_stalkMap_fundamentalClassMap_iff_smoothAt [IsLocallyNoetherian Y]
     (x : X) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
           ↥X.toLocallyRingedSpace.toRingedSpace.carrier)
           X.toLocallyRingedSpace.toRingedSpace.sheaf) x
         (fundamentalClassMap U i g d c)) ↔

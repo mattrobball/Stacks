@@ -31,13 +31,15 @@ the nose is absorbed into the augmentation of `T₁`.
 * [Stacks, Tag 013T]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.CategoryTheory Limits _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 /-! ### Cartan-Eilenberg resolutions -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Definition
 
@@ -371,3 +373,4 @@ end Resolutions
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

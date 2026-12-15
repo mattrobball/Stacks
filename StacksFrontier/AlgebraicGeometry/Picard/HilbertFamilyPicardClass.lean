@@ -40,7 +40,7 @@ namespace AlgebraicGeometry
 
 /-- Smoothness of relative dimension `n` of a morphism of schemes is smoothness of relative
 dimension `n` of the structure morphism of the object of the slice category it presents. -/
-instance smoothOfRelativeDimension_overMk_hom {S Y : Scheme.{u}} {g : Y ⟶ S} {n : ℕ}
+instance _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_overMk_hom {S Y : Scheme.{u}} {g : Y ⟶ S} {n : ℕ}
     [SmoothOfRelativeDimension n g] : SmoothOfRelativeDimension n (Over.mk g).hom :=
   inferInstanceAs (SmoothOfRelativeDimension n g)
 
@@ -60,7 +60,7 @@ theorem HilbertFamily.isEffectiveCartierDivisor_ideal {S : Scheme.{u}} {X T : Ov
   have : Stacks.Morphisms.IsFiniteLocallyFree
       (D.ideal.subschemeι ≫ ((Over.pullback T.hom).obj X).hom) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
-  (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
+  (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
     ((Over.pullback T.hom).obj X).hom D.ideal).1
 
 /-- **The Picard class of a degree-`d` Hilbert family**: the class of the invertible sheaf

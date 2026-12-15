@@ -44,7 +44,7 @@ open Stacks.EtaleCohomology.AffineLimitCohomology Stacks.WeakSites.PullbackSyste
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [OrderBot I]
   {D : Iᵒᵖ ⥤ Scheme.{max u v}} {c : Cone D}
-  {B : BigEtaleSite.{max u v}}
+  {B : AlgebraicGeometry.BigEtaleSite.{max u v}}
   {hD : ∀ i, B.Contains (D.obj i)} {hX : B.Contains c.pt}
   {hc : IsLimit c}
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]

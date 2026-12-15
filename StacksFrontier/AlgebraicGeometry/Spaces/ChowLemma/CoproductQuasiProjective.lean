@@ -42,13 +42,15 @@ every base, by `AlgebraicGeometry.hasDisjointProjectiveEmbeddings` in
 * [Stacks Project, Tag 01W8](https://stacks.math.columbia.edu/tag/01W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.QuasiProjectiveCompactification
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.QuasiProjectiveCompactification
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two relative projective spaces over `S` embed disjointly in a third.** For every pair of
 dimensions `n`, `m` there are a dimension `N` and two closed immersions over `S` of `ℙⁿ_S` and
@@ -57,16 +59,16 @@ dimensions `n`, `m` there are a dimension `N` and two closed immersions over `S`
 This is the input `ℙⁿ_S ⊔ ℙᵐ_S ↪ ℙ^{n + m + 1}_S` — the pair of complementary linear
 embeddings — on which the two results below depend. It is a statement about projective spaces
 over `S` only. -/
-def HasDisjointProjectiveEmbeddings (S : Scheme.{u}) : Prop :=
+def HasDisjointProjectiveEmbeddings (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ n m : ℕ, ∃ (N : ℕ) (a : projectiveSpaceOver n S ⟶ projectiveSpaceOver N S)
     (b : projectiveSpaceOver m S ⟶ projectiveSpaceOver N S),
-    IsClosedImmersion a ∧ IsClosedImmersion b ∧
+    AlgebraicGeometry.IsClosedImmersion a ∧ AlgebraicGeometry.IsClosedImmersion b ∧
       a ≫ (projectiveSpaceOver N S ↘ S) = (projectiveSpaceOver n S ↘ S) ∧
       b ≫ (projectiveSpaceOver N S ↘ S) = (projectiveSpaceOver m S ↘ S) ∧
       Disjoint (Set.range a.base) (Set.range b.base)
 
 /-- A morphism out of a coproduct is determined by its composites with the two inclusions. -/
-private theorem coprod_desc_comp_eq_desc {X Y Z S : Scheme.{u}} {a : X ⟶ Z} {b : Y ⟶ Z}
+private theorem coprod_desc_comp_eq_desc {X Y Z S : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Z} {b : Y ⟶ Z}
     {h : Z ⟶ S} {f : X ⟶ S} {g : Y ⟶ S} (ha : a ≫ h = f) (hb : b ≫ h = g) :
     coprod.desc a b ≫ h = coprod.desc f g := by
   rw [coprod.desc_comp, ha, hb]
@@ -78,7 +80,7 @@ The two closed immersions into `ℙⁿ_S` and `ℙᵐ_S` are composed with the t
 immersions into `ℙᴺ_S`; the composites are closed immersions with disjoint images, so the
 morphism they induce out of the coproduct is a closed immersion by
 `AlgebraicGeometry.isClosedImmersion_coprodDesc`, and it is a morphism over `S`. -/
-theorem isProjectiveMorphism_coprodDesc {X Y S : Scheme.{u}}
+theorem isProjectiveMorphism_coprodDesc {X Y S : AlgebraicGeometry.Scheme.{u}}
     (hS : HasDisjointProjectiveEmbeddings S) {f : X ⟶ S} {g : Y ⟶ S}
     (hf : IsProjectiveMorphism f) (hg : IsProjectiveMorphism g) :
     IsProjectiveMorphism (coprod.desc f g) := by
@@ -114,7 +116,7 @@ of the two coproduct inclusions being disjoint — and the composite is quasi-co
 
 This is the step with which the induction of Stacks 089J assembles the cover `X' ⨿ T' ⟶ X`
 out of the cover of the open stratum and the cover of its complement. -/
-theorem isHQuasiProjective_coprodDesc {X Y S : Scheme.{u}}
+theorem isHQuasiProjective_coprodDesc {X Y S : AlgebraicGeometry.Scheme.{u}}
     (hS : HasDisjointProjectiveEmbeddings S) {f : X ⟶ S} {g : Y ⟶ S}
     (hf : IsHQuasiProjective f) (hg : IsHQuasiProjective g) :
     IsHQuasiProjective (coprod.desc f g) := by
@@ -130,7 +132,7 @@ theorem isHQuasiProjective_coprodDesc {X Y S : Scheme.{u}}
       (Set.range (jY ≫ (coprod.inr : Y' ⟶ X' ⨿ Y')).base) := by
     rw [Set.disjoint_left]
     rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
-    exact absurd hy (inr_ne_inl X' Y' (jX.base x) (jY.base y))
+    exact absurd hy (AlgebraicGeometry.inr_ne_inl X' Y' (jX.base x) (jY.base y))
   refine isHQuasiProjective_of_exists_isOpenImmersion_isHProjective
     (quasiCompact_coprodDesc f g)
     ⟨X' ⨿ Y', coprod.desc (jX ≫ coprod.inl) (jY ≫ coprod.inr), coprod.desc p q,
@@ -142,3 +144,4 @@ theorem isHQuasiProjective_coprodDesc {X Y S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

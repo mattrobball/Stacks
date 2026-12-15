@@ -49,13 +49,15 @@ affine chart on which the first section is invertible: it is `K(x₁, …, xₙ)
 * [Stacks Project, Tag 0G4E](https://stacks.math.columbia.edu/tag/0G4E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### Eliminating the first variable -/
 
@@ -67,7 +69,7 @@ variable {R : Type u} [CommRing R] {n : ℕ}
 and `xᵢ` for `xᵢ₊₁`. -/
 noncomputable def eliminateFirst (g : Fin (n + 1) → R) (u : R) :
     MvPolynomial (Fin (n + 1)) R →ₐ[R] MvPolynomial (Fin n) R :=
-  aeval (Fin.cases (-∑ i : Fin n, C (u * g i.succ) * X i) fun i => X i)
+  aeval (Fin.cases (-∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i) fun i => _root_.MvPolynomial.X i)
 
 /-- `Algebra.eliminateFirst` fixes the constants. -/
 @[simp]
@@ -78,23 +80,23 @@ theorem eliminateFirst_C (g : Fin (n + 1) → R) (u : R) (a : R) :
 /-- `Algebra.eliminateFirst` sends `x₀` to `-∑ᵢ u gᵢ₊₁ xᵢ`. -/
 @[simp]
 theorem eliminateFirst_X_zero (g : Fin (n + 1) → R) (u : R) :
-    eliminateFirst g u (X 0) = -∑ i : Fin n, C (u * g i.succ) * X i := by
+    eliminateFirst g u (_root_.MvPolynomial.X 0) = -∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i := by
   simp [eliminateFirst]
 
 /-- `Algebra.eliminateFirst` sends `xᵢ₊₁` to `xᵢ`. -/
 @[simp]
 theorem eliminateFirst_X_succ (g : Fin (n + 1) → R) (u : R) (i : Fin n) :
-    eliminateFirst g u (X i.succ) = X i := by
+    eliminateFirst g u (_root_.MvPolynomial.X i.succ) = _root_.MvPolynomial.X i := by
   simp [eliminateFirst]
 
 /-- **The universal linear form is killed by the elimination of `x₀`.** -/
 theorem eliminateFirst_universalLinearForm (g : Fin (n + 1) → R) {u : R} (hu : u * g 0 = 1) :
     eliminateFirst g u (universalLinearForm g) = 0 := by
   have hsucc : ∀ i : Fin n,
-      eliminateFirst g u (C (g i.succ) * X i.succ) = C (g i.succ) * X i := by
+      eliminateFirst g u (C (g i.succ) * _root_.MvPolynomial.X i.succ) = C (g i.succ) * _root_.MvPolynomial.X i := by
     intro i
     rw [map_mul, eliminateFirst_C, eliminateFirst_X_succ]
-  have hzero : eliminateFirst g u (C (g 0) * X 0) = -∑ i : Fin n, C (g i.succ) * X i := by
+  have hzero : eliminateFirst g u (C (g 0) * _root_.MvPolynomial.X 0) = -∑ i : Fin n, C (g i.succ) * _root_.MvPolynomial.X i := by
     rw [map_mul, eliminateFirst_C, eliminateFirst_X_zero, mul_neg, Finset.mul_sum]
     refine congrArg Neg.neg (Finset.sum_congr rfl fun i _ ↦ ?_)
     rw [← mul_assoc, ← C_mul, ← mul_assoc, mul_comm (g 0) u, hu, one_mul]
@@ -105,7 +107,7 @@ theorem eliminateFirst_universalLinearForm (g : Fin (n + 1) → R) {u : R} (hu :
 linear combination `-∑ᵢ u gᵢ₊₁ xᵢ₊₁` modulo the form. -/
 theorem X_zero_add_sum_eq_C_mul_universalLinearForm (g : Fin (n + 1) → R) {u : R}
     (hu : u * g 0 = 1) :
-    X 0 + ∑ i : Fin n, C (u * g i.succ) * X i.succ = C u * universalLinearForm g := by
+    _root_.MvPolynomial.X 0 + ∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i.succ = C u * universalLinearForm g := by
   rw [universalLinearForm, Finset.mul_sum, Fin.sum_univ_succ]
   congr 1
   · rw [← mul_assoc, ← C_mul, hu, C_1, one_mul]
@@ -135,10 +137,10 @@ noncomputable def quotientSpanUniversalLinearFormEquiv (g : Fin (n + 1) → R) {
     simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
     refine Fin.cases ?_ (fun i ↦ ?_) j
     · rw [eliminateFirst_X_zero, Ideal.Quotient.eq]
-      have hren : (rename (R := R) Fin.succ) (-∑ i : Fin n, C (u * g i.succ) * X i) =
-          -∑ i : Fin n, C (u * g i.succ) * X i.succ := by
+      have hren : (rename (R := R) Fin.succ) (-∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i) =
+          -∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i.succ := by
         simp
-      have hsub : -∑ i : Fin n, C (u * g i.succ) * X i.succ - X (0 : Fin (n + 1)) =
+      have hsub : -∑ i : Fin n, C (u * g i.succ) * _root_.MvPolynomial.X i.succ - _root_.MvPolynomial.X (0 : Fin (n + 1)) =
           -(C u * universalLinearForm g) := by
         rw [← X_zero_add_sum_eq_C_mul_universalLinearForm g hu]; ring
       rw [hren, hsub]
@@ -180,7 +182,7 @@ variable (K Ω : Type u) [Field K] [Field Ω] [Algebra K Ω] {σ : Type*}
 fraction field of `K[xᵢ : i ∈ σ]` are algebraically independent over `K`. -/
 theorem algebraicIndependent_algebraMap_X :
     AlgebraicIndependent K
-      (fun i : σ => algebraMap (MvPolynomial σ K) Ω (X i)) :=
+      (fun i : σ => algebraMap (MvPolynomial σ K) Ω (_root_.MvPolynomial.X i)) :=
   (MvPolynomial.algebraicIndependent_X σ K).map'
     (f := IsScalarTower.toAlgHom K (MvPolynomial σ K) Ω)
     (IsFractionRing.injective (MvPolynomial σ K) Ω)
@@ -189,14 +191,14 @@ theorem algebraicIndependent_algebraMap_X :
 `K[xᵢ : i ∈ σ]` is generated over `K`, as a field, by the images of the variables. -/
 theorem adjoin_range_algebraMap_X_eq_top :
     IntermediateField.adjoin K
-      (Set.range fun i : σ => algebraMap (MvPolynomial σ K) Ω (X i)) = ⊤ := by
-  have himage : (Set.range fun i : σ ↦ algebraMap (MvPolynomial σ K) Ω (X i)) =
+      (Set.range fun i : σ => algebraMap (MvPolynomial σ K) Ω (_root_.MvPolynomial.X i)) = ⊤ := by
+  have himage : (Set.range fun i : σ ↦ algebraMap (MvPolynomial σ K) Ω (_root_.MvPolynomial.X i)) =
       IsScalarTower.toAlgHom K (MvPolynomial σ K) Ω ''
-        Set.range (X : σ → MvPolynomial σ K) := by
+        Set.range (_root_.MvPolynomial.X : σ → MvPolynomial σ K) := by
     rw [← Set.range_comp]; rfl
   have hrange : (IsScalarTower.toAlgHom K (MvPolynomial σ K) Ω).range =
       Algebra.adjoin K
-        (Set.range fun i : σ ↦ algebraMap (MvPolynomial σ K) Ω (X i)) := by
+        (Set.range fun i : σ ↦ algebraMap (MvPolynomial σ K) Ω (_root_.MvPolynomial.X i)) := by
     rw [himage, Algebra.adjoin_image, MvPolynomial.adjoin_range_X, Algebra.map_top]
   have h := IsFractionRing.algHom_fieldRange_eq_of_comp_eq_of_range_eq
     (g := IsScalarTower.toAlgHom K (MvPolynomial σ K) Ω) (f := AlgHom.id K Ω)
@@ -224,7 +226,7 @@ theorem isGeometricallyIrreducible_chartFunctionField
     (hcodim : ∃ p : Ideal A,
       p ∈ (Ideal.span {g ⟨0, by omega⟩, g ⟨1, by omega⟩}).minimalPrimes ∧
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
-    let x : Fin n → Ω := fun i => algebraMap (MvPolynomial (Fin n) K) Ω (X i)
+    let x : Fin n → Ω := fun i => algebraMap (MvPolynomial (Fin n) K) Ω (_root_.MvPolynomial.X i)
     let ξ : Ω := ∑ i, algebraMap K Ω (algebraMap A K (g i)) * x i
     let F : IntermediateField k Ω := IntermediateField.adjoin k (Set.range x ∪ {ξ})
     letI : Algebra F Ω := F.toSubalgebra.toAlgebra
@@ -249,10 +251,10 @@ theorem algebraicIndependent_and_adjoin_eq_top_of_isFractionRing
     [IsFractionRing (MvPolynomial (Fin n) A) Ω]
     (hcompat : ∀ a : A, algebraMap K Ω (algebraMap A K a) =
       algebraMap (MvPolynomial (Fin n) A) Ω (C a)) :
-    AlgebraicIndependent K (fun i : Fin n => algebraMap (MvPolynomial (Fin n) A) Ω (X i)) ∧
+    AlgebraicIndependent K (fun i : Fin n => algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i)) ∧
       IntermediateField.adjoin K
-        (Set.range fun i : Fin n => algebraMap (MvPolynomial (Fin n) A) Ω (X i)) = ⊤ := by
-  set x : Fin n → Ω := fun i ↦ algebraMap (MvPolynomial (Fin n) A) Ω (X i)
+        (Set.range fun i : Fin n => algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i)) = ⊤ := by
+  set x : Fin n → Ω := fun i ↦ algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i)
   let ψ : MvPolynomial (Fin n) K →ₐ[K] Ω := MvPolynomial.aeval x
   let : Algebra (MvPolynomial (Fin n) K) Ω := ψ.toRingHom.toAlgebra
   have halg : algebraMap (MvPolynomial (Fin n) K) Ω = ψ.toRingHom := rfl
@@ -268,8 +270,8 @@ theorem algebraicIndependent_and_adjoin_eq_top_of_isFractionRing
       rw [ψ.commutes]
       exact (hcompat a).symm
     · rw [halg]
-      change algebraMap (MvPolynomial (Fin n) A) Ω (X i) =
-        ψ (MvPolynomial.map (algebraMap A K) (X i))
+      change algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i) =
+        ψ (MvPolynomial.map (algebraMap A K) (_root_.MvPolynomial.X i))
       rw [map_X]
       exact (MvPolynomial.aeval_X x i).symm
   have : IsLocalization ((nonZeroDivisors A).map (C (σ := Fin n))) (MvPolynomial (Fin n) K) :=
@@ -277,8 +279,8 @@ theorem algebraicIndependent_and_adjoin_eq_top_of_isFractionRing
   have : IsFractionRing (MvPolynomial (Fin n) K) Ω :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
       ((nonZeroDivisors A).map (C (σ := Fin n))) (MvPolynomial (Fin n) K) Ω
-  have hxeq : (fun i : Fin n ↦ algebraMap (MvPolynomial (Fin n) K) Ω (X i)) = x :=
-    funext (MvPolynomial.aeval_X x)
+  have hxeq : (fun i : Fin n ↦ algebraMap (MvPolynomial (Fin n) K) Ω (_root_.MvPolynomial.X i)) = x :=
+    _root_.funext (MvPolynomial.aeval_X x)
   rw [← hxeq]
   exact ⟨algebraicIndependent_algebraMap_X K Ω, adjoin_range_algebraMap_X_eq_top K Ω⟩
 
@@ -299,7 +301,7 @@ theorem isGeometricallyIrreducible_chartFunctionField_of_isFractionRing
     (hcodim : ∃ p : Ideal A,
       p ∈ (Ideal.span {g ⟨0, by omega⟩, g ⟨1, by omega⟩}).minimalPrimes ∧
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
-    let x : Fin n → Ω := fun i => algebraMap (MvPolynomial (Fin n) A) Ω (X i)
+    let x : Fin n → Ω := fun i => algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i)
     let ξ : Ω := ∑ i, algebraMap K Ω (algebraMap A K (g i)) * x i
     let F : IntermediateField k Ω := IntermediateField.adjoin k (Set.range x ∪ {ξ})
     letI : Algebra F Ω := F.toSubalgebra.toAlgebra
@@ -348,9 +350,9 @@ of the coordinate `x₀` that the universal linear form eliminates. -/
 theorem range_universalDivisorChartMap_X {A Ω : Type u} [CommRing A] [CommRing Ω] {n : ℕ}
     (f : Fin (n + 1) → A)
     [Algebra (MvPolynomial (Fin (n + 1)) A ⧸ Ideal.span {universalLinearForm f}) Ω] :
-    (Set.range fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (X j)) =
-      (Set.range fun i : Fin n => universalDivisorChartMap A Ω f (X i.succ)) ∪
-        {universalDivisorChartMap A Ω f (X 0)} := by
+    (Set.range fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j)) =
+      (Set.range fun i : Fin n => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ)) ∪
+        {universalDivisorChartMap A Ω f (_root_.MvPolynomial.X 0)} := by
   ext z
   simp only [Set.mem_range, Set.mem_union, Set.mem_singleton_iff]
   constructor
@@ -372,12 +374,12 @@ private theorem universalDivisorChart_eliminateFirst (A K Ω : Type u) [CommRing
     [IsFractionRing (MvPolynomial (Fin (n + 1)) A ⧸ Ideal.span {universalLinearForm f}) Ω]
     (hcompat : ∀ a : A, algebraMap K Ω (algebraMap A K a) =
       universalDivisorChartMap A Ω f (C a)) :
-    AlgebraicIndependent K (fun i : Fin n => universalDivisorChartMap A Ω f (X i.succ)) ∧
+    AlgebraicIndependent K (fun i : Fin n => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ)) ∧
       IntermediateField.adjoin K
-          (Set.range fun i : Fin n => universalDivisorChartMap A Ω f (X i.succ)) = ⊤ ∧
-      universalDivisorChartMap A Ω f (X 0) =
+          (Set.range fun i : Fin n => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ)) = ⊤ ∧
+      universalDivisorChartMap A Ω f (_root_.MvPolynomial.X 0) =
         ∑ i : Fin n, algebraMap K Ω (algebraMap A K (-(u * f i.succ))) *
-          universalDivisorChartMap A Ω f (X i.succ) := by
+          universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ) := by
   set e := quotientSpanUniversalLinearFormEquiv f hu with he
   let : Algebra (MvPolynomial (Fin n) A) Ω :=
     ((algebraMap (MvPolynomial (Fin (n + 1)) A ⧸ Ideal.span {universalLinearForm f}) Ω).comp
@@ -389,10 +391,10 @@ private theorem universalDivisorChart_eliminateFirst (A K Ω : Type u) [CommRing
         universalDivisorChartMap A Ω f (rename Fin.succ p) := fun _ ↦ rfl
   have hπC : ∀ a : A, universalDivisorChartMap A Ω f (C a) =
       algebraMap K Ω (algebraMap A K a) := fun a ↦ (hcompat a).symm
-  have hxeq : (fun i : Fin n ↦ algebraMap (MvPolynomial (Fin n) A) Ω (X i)) =
-      fun i : Fin n ↦ universalDivisorChartMap A Ω f (X i.succ) := by
+  have hxeq : (fun i : Fin n ↦ algebraMap (MvPolynomial (Fin n) A) Ω (_root_.MvPolynomial.X i)) =
+      fun i : Fin n ↦ universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ) := by
     funext i
-    simpa using hπ (X i)
+    simpa using hπ (_root_.MvPolynomial.X i)
   have hcompat' : ∀ a : A, algebraMap K Ω (algebraMap A K a) =
       algebraMap (MvPolynomial (Fin n) A) Ω (C a) := by
     intro a
@@ -400,17 +402,17 @@ private theorem universalDivisorChart_eliminateFirst (A K Ω : Type u) [CommRing
   obtain ⟨hind, hgen⟩ := algebraicIndependent_and_adjoin_eq_top_of_isFractionRing A K Ω hcompat'
   rw [hxeq] at hind hgen
   refine ⟨hind, hgen, ?_⟩
-  have hrel : Ideal.Quotient.mk (Ideal.span {universalLinearForm f}) (X 0) =
+  have hrel : Ideal.Quotient.mk (Ideal.span {universalLinearForm f}) (_root_.MvPolynomial.X 0) =
       Ideal.Quotient.mk (Ideal.span {universalLinearForm f})
-        (-∑ i : Fin n, C (u * f i.succ) * X i.succ) := by
+        (-∑ i : Fin n, C (u * f i.succ) * _root_.MvPolynomial.X i.succ) := by
     rw [Ideal.Quotient.eq]
-    have hdiff : X (0 : Fin (n + 1)) - -∑ i : Fin n, C (u * f i.succ) * X i.succ =
+    have hdiff : _root_.MvPolynomial.X (0 : Fin (n + 1)) - -∑ i : Fin n, C (u * f i.succ) * _root_.MvPolynomial.X i.succ =
         C u * universalLinearForm f := by
       rw [← X_zero_add_sum_eq_C_mul_universalLinearForm f hu]; ring
     rw [hdiff]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-  have hstep : universalDivisorChartMap A Ω f (X 0) =
-      universalDivisorChartMap A Ω f (-∑ i : Fin n, C (u * f i.succ) * X i.succ) :=
+  have hstep : universalDivisorChartMap A Ω f (_root_.MvPolynomial.X 0) =
+      universalDivisorChartMap A Ω f (-∑ i : Fin n, C (u * f i.succ) * _root_.MvPolynomial.X i.succ) :=
     congrArg (algebraMap _ Ω) hrel
   rw [hstep, map_neg, map_sum, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -444,7 +446,7 @@ theorem isGeometricallyIrreducible_universalDivisorChart
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
     letI F : IntermediateField k Ω :=
       IntermediateField.adjoin k
-        (Set.range fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (X j))
+        (Set.range fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j))
     letI : Algebra F Ω := F.toSubalgebra.toAlgebra
     Algebra.IsGeometricallyIrreducible F Ω := by
   obtain ⟨hind, hgen, hX0⟩ := universalDivisorChart_eliminateFirst A K Ω f hu hcompat
@@ -472,12 +474,12 @@ theorem algebraicIndependent_universalDivisorChartMap_X
     (hcodim : ∃ p : Ideal A,
       p ∈ (Ideal.span {f ⟨1, by omega⟩, f ⟨2, by omega⟩}).minimalPrimes ∧
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
-    AlgebraicIndependent k fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (X j) := by
+    AlgebraicIndependent k fun j : Fin (n + 1) => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) := by
   obtain ⟨hind, -, hX0⟩ := universalDivisorChart_eliminateFirst A K Ω f hu hcompat
   set g : Fin n → A := fun i ↦ -(u * f i.succ)
   have hgcodim := codim_two_neg_mul hn f hu hcodim
   have hbase := algebraicIndependent_linearCombination_of_codimTwo k A K Ω hn
-    (fun i : Fin n ↦ universalDivisorChartMap A Ω f (X i.succ)) hind g hgcodim
+    (fun i : Fin n ↦ universalDivisorChartMap A Ω f (_root_.MvPolynomial.X i.succ)) hind g hgcodim
   have hφ : Function.Injective fun j : Fin (n + 1) ↦
       (Fin.cases (Sum.inr ()) Sum.inl j : Fin n ⊕ Unit) :=
     Function.LeftInverse.injective
@@ -492,3 +494,4 @@ end ChartCoordinates
 end Algebra
 
 end
+end Stacks

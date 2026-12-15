@@ -16,9 +16,10 @@ The `A`-linear map on infinitesimal automorphisms induced by a vertical isomorph
 first exactness assertion of the six-term sequence of a `2`-fibre product (Stacks 0DNN).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -29,16 +30,16 @@ namespace Deformation.Artin
 /-! ### The infinitesimal automorphisms along a vertical isomorphism -/
 
 section TransportInf
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v w
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS) (y₁ y₂ : Y)
+variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (y₁ y₂ : Y)
   (hy₁ : p.obj y₁ = algebraOver A B S hS toS hA)
   (hy₂ : p.obj y₂ = algebraOver A B S hS toS hA)
   (ι : y₁ ≅ y₂) (hι : p.IsHomLift (𝟙 (algebraOver A B S hS toS hA)) ι.hom)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hι in
 /-- The inverse of a vertical isomorphism is vertical. -/
@@ -453,7 +454,7 @@ end TransportInf
 /-! ### The six-term sequence of a 2-fibre product -/
 
 section TwoFibreSixTerm
-open Functor CategoryTheory.TwoFibreProductOver
+open _root_.Functor _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver
 universe u v₁ w₁ v₂ w₂ v₃ w₃
 
 /-- **The four assertions of Stacks 0DNN that are carried rather than proved here**: exactness
@@ -461,26 +462,26 @@ of the six-term sequence of the `2`-fibre product at `Inf_x(M) ⊕ Inf_z(M)`, at
 `T_w(M)` and at `T_x(M) ⊕ T_z(M)`, for a given pair of comparison maps out of the `𝒵`-side and
 a given boundary map.  Isolating them as one `Prop` is what lets the theorem below state the
 whole sequence while naming exactly which part of it is hypothesis. -/
-public def TwoFibreSixTermTail (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public def TwoFibreSixTermTail (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
     (hA : B.Contains (Spec (.of A)))
     {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒵 : Type v₂} [Category.{w₂} 𝒵]
     {𝒴 : Type v₃} [Category.{w₃} 𝒴]
-    (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ BigFppfOver B S hS)
-    (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (P : 𝒳 ⥤ 𝒴) (Q : 𝒵 ⥤ 𝒴)
+    (p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (P : 𝒳 ⥤ 𝒴) (Q : 𝒵 ⥤ 𝒴)
     (hP : P ⋙ p𝒴 = p𝒳) (hQ : Q ⋙ p𝒴 = p𝒵)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
-    (hw : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+    (w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
+    (hw : (structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
     (InfW : InfinitesimalAutomorphismFunctorData A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
-        (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ))
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
+        (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ))
     (InfX : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒳 w.x (w.hx.trans hw) h𝒳)
     (InfZ : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒵 w.y (w.hy.trans hw) h𝒵)
     (InfY : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒴 (P.obj w.x)
       (oneMorphism_obj_eq A B S hS toS hA p𝒳 p𝒴 P hP w.x (w.hx.trans hw)) h𝒴)
-    (TW : TangentFunctorData A B S hS toS hA (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w
+    (TW : TangentFunctorData A B S hS toS hA (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w
       hw)
     (TX : TangentFunctorData A B S hS toS hA p𝒳 w.x (w.hx.trans hw))
     (TZ : TangentFunctorData A B S hS toS hA p𝒵 w.y (w.hy.trans hw))
@@ -492,13 +493,13 @@ public def TwoFibreSixTermTail (A : Type u) [CommRing A] (B : BigFppfSite.{u})
     (delta : InfY.functor.obj M →ₗ[A] TW.functor.obj M) : Prop :=
   Function.Exact (LinearMap.prod
         (infLinearMapOfOneMorphism A B S hS toS hA
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴
-              P Q) TwoFibreProductOver.fst_comp_eq w hw (TwoFibreProductOver.isFiberedInGroupoids p𝒳
+            (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (fst p𝒳 p𝒵 p𝒴
+              P Q) fst_comp_eq w hw (isFiberedInGroupoids p𝒳
               p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) h𝒳
             InfW InfX M)
         (infLinearMapOfOneMorphism A B S hS toS hA
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴
-              P Q) TwoFibreProductOver.snd_comp_eq w hw (TwoFibreProductOver.isFiberedInGroupoids p𝒳
+            (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (snd p𝒳 p𝒵 p𝒴
+              P Q) snd_comp_eq w hw (isFiberedInGroupoids p𝒳
               p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) h𝒵
             InfW InfZ M)) (LinearMap.coprod
         (infLinearMapOfOneMorphism A B S hS toS hA p𝒳 p𝒴 P hP w.x (w.hx.trans hw) h𝒳 h𝒴
@@ -510,21 +511,21 @@ public def TwoFibreSixTermTail (A : Type u) [CommRing A] (B : BigFppfSite.{u})
         (-infZY)) delta ∧
     Function.Exact delta (LinearMap.prod
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P
-            Q) TwoFibreProductOver.fst_comp_eq w hw
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (fst p𝒳 p𝒵 p𝒴 P
+            Q) fst_comp_eq w hw
           TW TX h𝒳 M)
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P
-            Q) TwoFibreProductOver.snd_comp_eq w hw
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (snd p𝒳 p𝒵 p𝒴 P
+            Q) snd_comp_eq w hw
           TW TZ h𝒵 M)) ∧
     Function.Exact (LinearMap.prod
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 P
-            Q) TwoFibreProductOver.fst_comp_eq w hw
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (fst p𝒳 p𝒵 p𝒴 P
+            Q) fst_comp_eq w hw
           TW TX h𝒳 M)
         (tangentLinearMapOfOneMorphism A B S hS toS hA
-          (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 P
-            Q) TwoFibreProductOver.snd_comp_eq w hw
+          (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (snd p𝒳 p𝒵 p𝒴 P
+            Q) snd_comp_eq w hw
           TW TZ h𝒵 M)) (LinearMap.coprod
         (tangentLinearMapOfOneMorphism A B S hS toS hA p𝒳 p𝒴 P hP w.x (w.hx.trans hw)
           TX TY h𝒴 M)
@@ -534,12 +535,12 @@ public def TwoFibreSixTermTail (A : Type u) [CommRing A] (B : BigFppfSite.{u})
 image under the functor on lifts, the comparison with the trivial deformation being invertible
 because the lifts form a category fibred in groupoids. -/
 private theorem map_squareZeroLiftPost_eq_of_infFunctorMapOfOneMorphism_eq
-    (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
     {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-    (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS) (F : X ⥤ Y) (hF : F ⋙ q = p)
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (F : X ⥤ Y) (hF : F ⋙ q = p)
     (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (Inf : InfinitesimalAutomorphismFunctorData A B S hS toS hA p x hx hp)
     (Inf' : InfinitesimalAutomorphismFunctorData A B S hS toS hA q (F.obj x)
       (oneMorphism_obj_eq A B S hS toS hA p q F hF x hx) hq)
@@ -575,39 +576,39 @@ by its two components. -/
   T_x(M) (autEquiv_zero, liftEquiv_zero). The sequence with all five of its maps and the \
   exactness at all five of its places is Deformation.Artin.twoFibre_sixTermExact in \
   StacksFrontier.Deformation.Artin.Infinitesimal.TwoFibreInfExact."]
-public theorem injective_twoFibreInfProj (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+public theorem injective_twoFibreInfProj (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
     (hA : B.Contains (Spec (.of A)))
     {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒵 : Type v₂} [Category.{w₂} 𝒵]
     {𝒴 : Type v₃} [Category.{w₃} 𝒴]
-    (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ BigFppfOver B S hS)
-    (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (P : 𝒳 ⥤ 𝒴) (Q : 𝒵 ⥤ 𝒴)
+    (p𝒳 : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (p𝒵 : 𝒵 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (p𝒴 : 𝒴 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (P : 𝒳 ⥤ 𝒴) (Q : 𝒵 ⥤ 𝒴)
     (hP : P ⋙ p𝒴 = p𝒳) (hQ : Q ⋙ p𝒴 = p𝒵)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (w : TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
-    (hw : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
+    (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+    (w : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 P Q)
+    (hw : (structureFunctor p𝒳 p𝒵 p𝒴 P Q).obj w = algebraOver A B S hS toS hA)
     (InfW : InfinitesimalAutomorphismFunctorData A B S hS toS hA
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
-        (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ))
+      (structureFunctor p𝒳 p𝒵 p𝒴 P Q) w hw
+        (isFiberedInGroupoids p𝒳 p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ))
     (InfX : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒳 w.x (w.hx.trans hw) h𝒳)
     (InfZ : InfinitesimalAutomorphismFunctorData A B S hS toS hA p𝒵 w.y (w.hy.trans hw) h𝒵)
     (M : SiteModule A B) :
     Function.Injective (LinearMap.prod
         (infLinearMapOfOneMorphism A B S hS toS hA
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴
-              P Q) TwoFibreProductOver.fst_comp_eq w hw (TwoFibreProductOver.isFiberedInGroupoids p𝒳
+            (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒳 (fst p𝒳 p𝒵 p𝒴
+              P Q) fst_comp_eq w hw (isFiberedInGroupoids p𝒳
               p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) h𝒳
             InfW InfX M)
         (infLinearMapOfOneMorphism A B S hS toS hA
-            (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴
-              P Q) TwoFibreProductOver.snd_comp_eq w hw (TwoFibreProductOver.isFiberedInGroupoids p𝒳
+            (structureFunctor p𝒳 p𝒵 p𝒴 P Q) p𝒵 (snd p𝒳 p𝒵 p𝒴
+              P Q) snd_comp_eq w hw (isFiberedInGroupoids p𝒳
               p𝒵 p𝒴 P Q h𝒳 h𝒵 h𝒴 hP hQ) h𝒵
             InfW InfZ M)) := by
   intro z z' h
   apply (InfW.autEquiv M).injective
   refine Functor.Fiber.hom_ext (Under.UnderMorphism.ext
-    (TwoFibreProductOver.Hom.ext' ?_ ?_))
+    (Hom.ext' ?_ ?_))
   · exact congrArg (fun m =>
       m.val.right) (map_squareZeroLiftPost_eq_of_infFunctorMapOfOneMorphism_eq
       A B S hS toS hA _ _ (fst p𝒳 p𝒵 p𝒴 P Q) _ _ _ _ _ InfW InfX M z z'
@@ -622,3 +623,4 @@ end TwoFibreSixTerm
 end Deformation.Artin
 
 end
+end Stacks

@@ -180,6 +180,7 @@ cannot invert the two projections.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_ringSheaf_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -189,9 +190,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -215,7 +217,7 @@ attribute [local instance] smallEtaleRingedSite_essentiallySmall
 attribute [local instance] hasDerivedCategory_modules hasDerivedCategory_modules_over
   hasDerivedCategory_sections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (U : (smallEtaleRingedSite B S hS F hF).C)
 
@@ -238,14 +240,14 @@ def derivedSectionsOverFunctorIso :
     Stacks.DerivedFunctor.totalRightDerived
         (SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U ⋙
-          SheafOfModules.evaluation.{u}
+          _root_.SheafOfModules.evaluation.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over U)
             (op (Over.mk (𝟙 U)))) ≅
       Stacks.DerivedFunctor.totalRightDerived
           (SheafOfModules.overFunctor.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U) ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u}
+          (_root_.SheafOfModules.evaluation.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over U)
             (op (Over.mk (𝟙 U)))) :=
   (Stacks.Cohomology.LerayUnbounded.derivedCompIsoOfComputes _ _ _ (Iso.refl _)
@@ -267,7 +269,7 @@ def derivedSectionsOverFunctorObjIso
     (Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedSections.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U).obj E ≅
       (Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u}
+          (_root_.SheafOfModules.evaluation.{u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).over U)
             (op (Over.mk (𝟙 U))))).obj
         ((Stacks.DerivedFunctor.totalRightDerived
@@ -288,7 +290,7 @@ attribute [local instance] isGrothendieckAbelian_modules
   abelian_chartLocalizationModules abelian_chartModules
   additive_chartLocalizationReindex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-- The `𝒪_X|_U`-modules on the localization of the small étale site at a chart form a
@@ -353,11 +355,11 @@ sections at which the instances resolve. -/
 def derivedSectionsChartLocalizationReindexIso (W : (chartRingedSite B S hS X U).C) :
     Stacks.DerivedFunctor.totalRightDerived
         (chartLocalizationReindex B S hS X U ⋙
-          SheafOfModules.evaluation.{u}
+          _root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O) (op W)) ≅
       (chartLocalizationReindex B S hS X U).mapDerivedCategory ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u}
+          (_root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (chartRingedSite B S hS X U).O) (op W)) :=
   Stacks.Injectives.derivedPrecompIso _ _
 
@@ -371,7 +373,7 @@ attribute [local instance] isGrothendieckAbelian_modules
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
   additive_representedSchemeReindex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
 
 /-- The modules on the small étale site of the scheme underlying `V` form a Grothendieck abelian
 category, at the `AlgebraicGeometry.Space.representedSchemeRingedSite` spelling of that site.
@@ -435,12 +437,12 @@ because that is the spelling of the ring of sections at which the instances reso
 def derivedSectionsRepresentedSchemeReindexIso (Z : (representedSchemeRingedSite B S hS V).C) :
     Stacks.DerivedFunctor.totalRightDerived
         (representedSchemeReindex B S hS V ⋙
-          SheafOfModules.evaluation.{u}
+          _root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O)
             (op Z)) ≅
       (representedSchemeReindex B S hS V).mapDerivedCategory ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u}
+          (_root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS V).O)
             (op Z)) :=
   Stacks.Injectives.derivedPrecompIso _ _
@@ -450,3 +452,4 @@ end RepresentedScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

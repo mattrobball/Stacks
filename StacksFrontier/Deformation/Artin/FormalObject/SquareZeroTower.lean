@@ -46,6 +46,7 @@ source's assumption that every `Ker(R_m → R_n)` has square zero.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace Deformation.Artin.SquareZeroTower
@@ -429,3 +430,4 @@ public theorem ker_difference_sq : RingHom.ker (difference f hf hsq) ^ 2 = ⊥ :
   exact h
 
 end Deformation.Artin.SquareZeroTower
+end Stacks

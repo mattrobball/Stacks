@@ -34,9 +34,10 @@ cardinal bound, sections of the finite part over a coproduct in the site (Stacks
 (Stacks 04QE).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -107,7 +108,7 @@ private theorem exists_finiteOpenSubspace_of_represented_open
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (U W : BigFppfOver B S hS)
     (a : schemeSpace U ⟶ Y)
-    (j : yoneda.obj W ⟶ pullback a.hom f.hom) (hmono : Mono j)
+    (j : yoneda.obj W ⟶ Limits.pullback a.hom f.hom) (hmono : Mono j)
     (hj : Space.IsOpenImmersion B S hS j)
     (hfin : (MorphismProperty.inverseImage (@IsFinite.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
@@ -227,8 +228,8 @@ private theorem exists_etale_map_of_finiteOpenSubspace
 
 theorem isOpenImmersion_sigmaDesc_opens
     {T : Scheme.{u}} {ι : Type u} (D : ι → T.Opens)
-    (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j))) :
-    IsOpenImmersion (Sigma.desc fun i ↦ (D i).ι) := by
+    (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j))) :
+    IsOpenImmersion (Limits.Sigma.desc fun i ↦ (D i).ι) := by
   apply isOpenImmersion_sigmaDesc
   intro i j hij
   simpa using hD hij
@@ -236,13 +237,13 @@ theorem isOpenImmersion_sigmaDesc_opens
 private theorem finite_open_union
     {T U : Scheme.{u}} (g : T ⟶ U) {ι : Type u} [Finite ι]
     (D : ι → T.Opens)
-    (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
+    (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)))
     (hfin : ∀ i, IsFinite ((D i).ι ≫ g)) :
-    IsOpenImmersion (Sigma.desc fun i ↦ (D i).ι) ∧
-      IsFinite ((Sigma.desc fun i ↦ (D i).ι) ≫ g) := by
+    IsOpenImmersion (Limits.Sigma.desc fun i ↦ (D i).ι) ∧
+      IsFinite ((Limits.Sigma.desc fun i ↦ (D i).ι) ≫ g) := by
   refine ⟨isOpenImmersion_sigmaDesc_opens D hD, ?_⟩
-  have heq : (Sigma.desc fun i ↦ (D i).ι) ≫ g =
-      Sigma.desc (fun i ↦ (D i).ι ≫ g) := by
+  have heq : (Limits.Sigma.desc fun i ↦ (D i).ι) ≫ g =
+      Limits.Sigma.desc (fun i ↦ (D i).ι ≫ g) := by
     ext i
     simp
   rw [heq]
@@ -252,7 +253,7 @@ private theorem finite_open_union
 private theorem exists_finiteOpenSubspace_of_scheme_open
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y U W : BigFppfOver B S hS} (f : X ⟶ Y) (a : U ⟶ Y)
-    (j : W ⟶ pullback a f)
+    (j : W ⟶ Limits.pullback a f)
     (hj : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
     (hf : IsFinite ((BigFppfOver.toScheme B S hS).map
       (j ≫ pullback.fst a f))) :
@@ -263,7 +264,7 @@ private theorem exists_finiteOpenSubspace_of_scheme_open
           (yoneda.map j ≫ ((IsPullback.of_hasPullback a f).map yoneda).isoPullback.hom)) := by
   let q := BigFppfOver.toScheme B S hS
   let e := ((IsPullback.of_hasPullback a f).map yoneda).isoPullback
-  let j' : yoneda.obj W ⟶ pullback (yoneda.map a) (yoneda.map f) := yoneda.map j ≫ e.hom
+  let j' : yoneda.obj W ⟶ Limits.pullback (yoneda.map a) (yoneda.map f) := yoneda.map j ≫ e.hom
   have : IsOpenImmersion (q.map j) := hj
   have : Mono j := q.mono_of_mono_map inferInstance
   have : Mono e.hom := @IsIso.mono_of_iso _ _ _ _ e.hom (Iso.isIso_hom e)
@@ -293,17 +294,17 @@ private theorem mem_range_sigma_ι_iff
 private theorem isPullback_sigma_desc
     {I : Type u} {X Y : I → Scheme.{u}} (f : ∀ i, X i ⟶ Y i) (i : I) :
     IsPullback (f i) (Sigma.ι X i) (Sigma.ι Y i)
-      (Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) := by
+      (Limits.Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) := by
   apply IsOpenImmersion.isPullback
   · simp
   · ext z
     obtain ⟨⟨j, x⟩, rfl⟩ := (sigmaMk X).surjective z
     simp only [sigmaMk_mk]
-    change (Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) (Sigma.ι X j x) ∈
+    change (Limits.Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) (Sigma.ι X j x) ∈
       Set.range (Sigma.ι Y i) ↔ Sigma.ι X j x ∈ Set.range (Sigma.ι X i)
-    have hcomp : (Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) (Sigma.ι X j x) =
+    have hcomp : (Limits.Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) (Sigma.ι X j x) =
         Sigma.ι Y j (f j x) := by
-      change (Sigma.ι X j ≫ Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) x = _
+      change (Sigma.ι X j ≫ Limits.Sigma.desc (fun j ↦ f j ≫ Sigma.ι Y j)) x = _
       rw [Sigma.ι_comp_desc]
       rfl
     rw [hcomp, mem_range_sigma_ι_iff, mem_range_sigma_ι_iff]
@@ -311,8 +312,8 @@ private theorem isPullback_sigma_desc
 private theorem isFinite_sigma_desc_to_sigma
     {I : Type u} {X Y : I → Scheme.{u}} (f : ∀ i, X i ⟶ Y i)
     (hf : ∀ i, IsFinite (f i)) :
-    IsFinite (Sigma.desc (fun i ↦ f i ≫ Sigma.ι Y i)) := by
-  let g := Sigma.desc (fun i ↦ f i ≫ Sigma.ι Y i)
+    IsFinite (Limits.Sigma.desc (fun i ↦ f i ≫ Sigma.ι Y i)) := by
+  let g := Limits.Sigma.desc (fun i ↦ f i ≫ Sigma.ι Y i)
   apply (IsZariskiLocalAtTarget.iff_of_openCover (P := @IsFinite.{u})
     (f := g) (sigmaOpenCover Y)).mpr
   intro i
@@ -325,7 +326,7 @@ private theorem exists_affine_etale_neighborhood_of_point
     {U Y : Scheme.{u}} (a : U ⟶ Y) [Etale a] (u : U) :
     ∃ (V : Scheme.{u}) (j : V ⟶ U) (v : V),
       IsAffine V ∧ IsOpenImmersion j ∧ j v = u ∧
-        Etale (j ≫ a) ∧ V.size ≤ Y.size := by
+        Etale (j ≫ a) ∧ (AlgebraicGeometry.Scheme.size V) ≤ (AlgebraicGeometry.Scheme.size Y) := by
   obtain ⟨v, hv⟩ := U.affineCover.covers u
   exact ⟨_, U.affineCover.f _, v, inferInstance, inferInstance, hv, inferInstance,
     Scheme.size_le_of_locallyOfFiniteType (U.affineCover.f _ ≫ a)⟩
@@ -342,8 +343,8 @@ private theorem exists_site_etale_neighborhood_of_point
       IsOpenImmersion j ∧ j v = u ∧
       j ≫ a = (BigFppfOver.toScheme B S hS).map b ∧
       Etale ((BigFppfOver.toScheme B S hS).map b) ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        ((BigFppfOver.toScheme B S hS).obj Y).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) := by
   obtain ⟨V, j, v, hVaff, hj, hv, ha, hsize⟩ :=
     exists_affine_etale_neighborhood_of_point a u
   have hV : B.Contains V := hsize.trans_lt Y.left.property
@@ -360,14 +361,14 @@ theorem exists_site_pullback_neighborhood
     ∃ (V : BigFppfOver B S hS) (b : V ⟶ Y)
       (j : (BigFppfOver.toScheme B S hS).obj V ⟶ U)
       (v : (BigFppfOver.toScheme B S hS).obj V)
-      (k : (BigFppfOver.toScheme B S hS).obj (pullback b f) ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map f) a),
+      (k : (BigFppfOver.toScheme B S hS).obj (Limits.pullback b f) ⟶
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map f) a),
       IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsOpenImmersion j ∧ j v = u ∧
       j ≫ a = (BigFppfOver.toScheme B S hS).map b ∧
       Etale ((BigFppfOver.toScheme B S hS).map b) ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        ((BigFppfOver.toScheme B S hS).obj Y).size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) ∧
       k ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map f) a =
         (BigFppfOver.toScheme B S hS).map (pullback.snd b f) ∧
       IsPullback k ((BigFppfOver.toScheme B S hS).map (pullback.fst b f))
@@ -376,7 +377,7 @@ theorem exists_site_pullback_neighborhood
   obtain ⟨V, j, b, v, hV, hj, hv, ha, hb, hsize⟩ :=
     exists_site_etale_neighborhood_of_point B S hS Y a u
   have hpb := (IsPullback.of_hasPullback b f).map q
-  let k : q.obj (pullback b f) ⟶ pullback (q.map f) a :=
+  let k : q.obj (Limits.pullback b f) ⟶ Limits.pullback (q.map f) a :=
     pullback.lift (q.map (pullback.snd b f)) (q.map (pullback.fst b f) ≫ j) (by
       rw [Category.assoc, ha]
       exact hpb.w.symm)
@@ -402,7 +403,7 @@ theorem exists_lift_of_subsingleton_of_mem_range
   rw [IsOpenImmersion.lift_fac, hv]
 
 private theorem cardinal_mk_scheme_le_power_size (X : Scheme.{u}) :
-    Cardinal.mk X ≤ 2 ^ X.size := by
+    Cardinal.mk X ≤ 2 ^ (AlgebraicGeometry.Scheme.size X) := by
   let g : X → Set X.affineOpens := fun x ↦ {U | x ∈ U.val}
   have hg : Function.Injective g := by
     intro x y h
@@ -412,7 +413,7 @@ private theorem cardinal_mk_scheme_le_power_size (X : Scheme.{u}) :
   calc
     Cardinal.mk X ≤ Cardinal.mk (Set X.affineOpens) := Cardinal.mk_le_of_injective hg
     _ = 2 ^ Cardinal.mk X.affineOpens := Cardinal.mk_set
-    _ ≤ 2 ^ X.size := Cardinal.power_le_power_left (by norm_num) X.mk_affineOpens_le_size
+    _ ≤ 2 ^ (AlgebraicGeometry.Scheme.size X) := Cardinal.power_le_power_left (by norm_num) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
 
 private theorem cardinal_mk_finset_le_max_aleph0 (A : Type u) :
     Cardinal.mk (Finset A) ≤ max Cardinal.aleph0 (Cardinal.mk A) := by
@@ -465,13 +466,13 @@ theorem exists_uniform_bound_finite_fiber_subsets
     (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hX : B.Contains X) (hY : B.Contains Y) :
     ∃ κ : Cardinal.{u}, Cardinal.aleph0 ≤ κ ∧ κ < B.cutoff ∧
-      Cardinal.mk (Σ y : Y, Finset (f.fiber y)) ≤ κ ∧ Y.size ≤ κ := by
-  let c := max X.size Y.size
+      Cardinal.mk (Σ y : Y, Finset (f.fiber y)) ≤ κ ∧ (AlgebraicGeometry.Scheme.size Y) ≤ κ := by
+  let c := max (AlgebraicGeometry.Scheme.size X) (AlgebraicGeometry.Scheme.size Y)
   have hc : c < B.cutoff := max_lt hX hY
   have hcκ : c ≤ 2 ^ c := (Cardinal.cantor c).le
   have hκ : Cardinal.aleph0 ≤ 2 ^ c :=
-    (X.aleph0_le_size.trans (le_max_left _ _)).trans hcκ
-  have hmk (Z : Scheme.{u}) (hZ : Z.size ≤ c) : Cardinal.mk Z ≤ 2 ^ c :=
+    ((AlgebraicGeometry.Scheme.aleph0_le_size X).trans (le_max_left _ _)).trans hcκ
+  have hmk (Z : Scheme.{u}) (hZ : (AlgebraicGeometry.Scheme.size Z) ≤ c) : Cardinal.mk Z ≤ 2 ^ c :=
     (cardinal_mk_scheme_le_power_size Z).trans (Cardinal.power_le_power_left (by norm_num) hZ)
   exact ⟨2 ^ c, hκ, B.cutoff_isStrongPrelimit hc,
     cardinal_mk_finite_fiber_subsets_le f _ hκ (hmk X (le_max_left _ _))
@@ -483,19 +484,19 @@ theorem exists_site_coproduct_of_uniform_bound
     {I : Type u} (U : I → BigFppfOver B S hS)
     (κ : Cardinal.{u}) (hκ : Cardinal.aleph0 ≤ κ) (hκB : κ < B.cutoff)
     (hI : Cardinal.mk I ≤ κ)
-    (hU : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).size ≤ κ) :
+    (hU : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U i))) ≤ κ) :
     ∃ (V : BigFppfOver B S hS) (ι : ∀ i, U i ⟶ V)
       (e : (BigFppfOver.toScheme B S hS).obj V ≅
         ∐ fun i ↦ (BigFppfOver.toScheme B S hS).obj (U i)),
       (∀ i, (BigFppfOver.toScheme B S hS).map (ι i) ≫ e.hom =
         Sigma.ι (fun i ↦ (BigFppfOver.toScheme B S hS).obj (U i)) i) ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ κ := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ κ := by
   let q := BigFppfOver.toScheme B S hS
   let A := fun i ↦ q.obj (U i)
-  have hsize : (∐ A).size ≤ κ := schemeSize_coproduct_le A κ hκ hI hU
+  have hsize : (AlgebraicGeometry.Scheme.size (∐ A)) ≤ κ := schemeSize_coproduct_le A κ hκ hI hU
   have hV : B.Contains (∐ A) := hsize.trans_lt hκB
   let V : BigFppfOver B S hS :=
-    Over.mk (ObjectProperty.homMk (Sigma.desc fun i ↦ (U i).hom.hom) :
+    Over.mk (ObjectProperty.homMk (Limits.Sigma.desc fun i ↦ (U i).hom.hom) :
       B.obj hV ⟶ B.obj hS)
   let ι : ∀ i, U i ⟶ V := fun i ↦ Over.homMk (ObjectProperty.homMk (Sigma.ι A i))
     (ObjectProperty.hom_ext _ (Sigma.ι_comp_desc _ i))
@@ -503,12 +504,12 @@ theorem exists_site_coproduct_of_uniform_bound
 
 private theorem etale_sigma_desc {I : Type u} (X : I → Scheme.{u})
     {Y : Scheme.{u}} (f : ∀ i, X i ⟶ Y) (hf : ∀ i, Etale (f i)) :
-    Etale (Sigma.desc f) := by
+    Etale (Limits.Sigma.desc f) := by
   have : IsZariskiLocalAtSource (@Etale.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   rw [IsZariskiLocalAtSource.iff_of_openCover (P := @Etale) (sigmaOpenCover X)]
   intro i
-  change Etale (Sigma.ι X i ≫ Sigma.desc f)
+  change Etale (Sigma.ι X i ≫ Limits.Sigma.desc f)
   simpa using hf i
 
 /-- A morphism out of a scheme identified with a coproduct is étale when its restriction to
@@ -516,7 +517,7 @@ each summand is étale. -/
 private theorem etale_of_iso_sigma {I : Type u} (X : I → Scheme.{u}) {T Y : Scheme.{u}}
     (e : T ≅ ∐ X) (f : T ⟶ Y) (hf : ∀ i, Etale (Sigma.ι X i ≫ e.inv ≫ f)) : Etale f := by
   have hdesc := etale_sigma_desc X _ hf
-  have heq : f = e.hom ≫ Sigma.desc fun i ↦ Sigma.ι X i ≫ e.inv ≫ f := by
+  have heq : f = e.hom ≫ Limits.Sigma.desc fun i ↦ Sigma.ι X i ≫ e.inv ≫ f := by
     rw [← Iso.inv_comp_eq]
     ext i
     rw [Sigma.ι_comp_desc]
@@ -548,7 +549,7 @@ private theorem fppf_family_mem_topology (B : BigFppfSite.{u})
   obtain ⟨E', hE', ⟨hT, heq⟩⟩ := B.fppf_has_representative ⟨T, E⟩ hE
   cases hT
   have hp : E.presieve₀ = E'.2.presieve₀ := by
-    simpa using PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent heq
+    simpa using CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent heq
   change Sieve.generate E.presieve₀ ∈ B.topology E'.1
   rw [hp]
   exact Precoverage.generate_mem_toGrothendieck ⟨E'.2, rfl, hE'⟩
@@ -685,18 +686,18 @@ private theorem exists_site_finite_open_union
     {T U : BigFppfOver B S hS} (g : T ⟶ U)
     {ι : Type u} [Finite ι]
     (D : ι → ((BigFppfOver.toScheme B S hS).obj T).Opens)
-    (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
+    (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)))
     (hfin : ∀ i, IsFinite ((D i).ι ≫ (BigFppfOver.toScheme B S hS).map g)) :
     ∃ (W : BigFppfOver B S hS) (j : W ⟶ T)
       (e : (BigFppfOver.toScheme B S hS).obj W ≅ ∐ fun i ↦ (D i).toScheme),
-      e.hom ≫ Sigma.desc (fun i ↦ (D i).ι) =
+      e.hom ≫ Limits.Sigma.desc (fun i ↦ (D i).ι) =
         (BigFppfOver.toScheme B S hS).map j ∧
       IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       IsFinite ((BigFppfOver.toScheme B S hS).map (j ≫ g)) := by
   let q := BigFppfOver.toScheme B S hS
   obtain ⟨hopen, hfinite⟩ := finite_open_union (q.map g) D hD hfin
   obtain ⟨W, j, e, he⟩ := exists_site_open_immersion B S hS T
-    (Sigma.desc fun i ↦ (D i).ι) hopen
+    (Limits.Sigma.desc fun i ↦ (D i).ι) hopen
   refine ⟨W, j, e, he, ?_, ?_⟩
   · rw [← he]
     exact IsOpenImmersion.comp e.hom _
@@ -709,17 +710,17 @@ theorem exists_etale_chart_of_finite_open_union
     {X Y U : BigFppfOver B S hS} (f : X ⟶ Y) (a : U ⟶ Y)
     (ha : Etale ((BigFppfOver.toScheme B S hS).map a))
     {ι : Type u} [Finite ι]
-    (D : ι → ((BigFppfOver.toScheme B S hS).obj (pullback a f)).Opens)
-    (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
+    (D : ι → ((BigFppfOver.toScheme B S hS).obj (Limits.pullback a f)).Opens)
+    (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)))
     (hfin : ∀ i, IsFinite ((D i).ι ≫
       (BigFppfOver.toScheme B S hS).map (pullback.fst a f))) :
-    ∃ (W : BigFppfOver B S hS) (j : W ⟶ pullback a f)
+    ∃ (W : BigFppfOver B S hS) (j : W ⟶ Limits.pullback a f)
       (e : (BigFppfOver.toScheme B S hS).obj W ≅ ∐ fun i ↦ (D i).toScheme)
       (z : Space.FiniteOpenSubspace B S hS (schemeSpaceMap f)
         (schemeSpace U))
       (p : yoneda.obj U ⟶
         (Space.finiteOpenSubspacePresheaf B S hS (schemeSpaceMap f)).toFunctor),
-      e.hom ≫ Sigma.desc (fun i ↦ (D i).ι) =
+      e.hom ≫ Limits.Sigma.desc (fun i ↦ (D i).ι) =
         (BigFppfOver.toScheme B S hS).map j ∧
       z.toBase = schemeSpaceMap a ∧
       HEq z.subspace (Subfunctor.range
@@ -745,3 +746,4 @@ theorem exists_etale_chart_of_finite_open_union
 end AlgebraicGeometry.FinitePartChart
 
 end
+end Stacks

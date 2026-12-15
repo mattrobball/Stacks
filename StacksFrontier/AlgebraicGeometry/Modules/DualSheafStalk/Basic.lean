@@ -84,11 +84,11 @@ presentation by `isFinitePresentation_dualSheaf`, which is the first assertion o
 `𝒢 = 𝒪_X` fed through Tag 01XZ. -/
 public theorem isReflexive_iff_forall_isReflexive_stalk_of_isCoherent (X : Scheme.{u})
     [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : F.IsCoherent) :
+    (hF : (Root.SheafOfModules.IsCoherent F)) :
     IsReflexive F ↔ ∀ x : X, Module.IsReflexive (ringStalk X.sheaf x) (modStalk F x) := by
-  have hcoh : F.IsCoherent := hF
-  have hFP : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
-  have : F.IsCoherent := hF
+  have hcoh : (Root.SheafOfModules.IsCoherent F) := hF
+  have hFP : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
+  have : (Root.SheafOfModules.IsCoherent F) := hF
   have hdual : (dualSheaf F).IsFinitePresentation := isFinitePresentation_dualSheaf F
   exact Stacks.AlgebraicGeometry.ReflexiveModules.isReflexive_iff_forall_modStalk F
 

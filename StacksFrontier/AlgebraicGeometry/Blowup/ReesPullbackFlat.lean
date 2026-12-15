@@ -53,7 +53,7 @@ rewrite.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 open scoped ChangeOfRings
 
 universe u
@@ -71,14 +71,14 @@ the scalars of the ambient-section map `Γ(ℐⁿ, U) ⟶ Γ(X, U)`. -/
 lemma reesChartSquare (n : ℤ) [(Stacks.Conormal.reesModule I n).IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) {V : Z.Opens} (hV : IsAffineOpen V)
     (hVU : V ≤ g ⁻¹ᵁ U) :
-    (affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n) hU hV hVU).hom ≫
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n) hU hV hVU).hom ≫
         ModuleCat.ofHom (reesPullbackComparisonLinear g I n V) ≫
         ModuleCat.ofHom (reesAmbientLinearMap (I.comap g) n V) =
       (ModuleCat.extendScalars (g.appLE U V hVU).hom).map
           (ModuleCat.ofHom (reesAmbientLinearMap I n U)) ≫
         (ModuleCat.ExtendScalars.objSelfIso (g.appLE U V hVU).hom).hom := by
   refine ModuleCat.ExtendScalars.hom_ext_one_tmul _ fun a => ?_
-  have hL := affinePullbackSectionsBaseChangeIso_one_tmul g
+  have hL := AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul g
     (Stacks.Conormal.reesModule I n) hU hV hVU a
   have hA := reesAmbientLinearMap_reesPullbackComparisonLinear g I n U V hVU a
   have hM := ModuleCat.ExtendScalars.map_tmul (g.appLE U V hVU).hom
@@ -103,7 +103,7 @@ lemma injective_reesPullbackComparisonLinear (n : ℤ) (hn : 0 ≤ n) {U : X.Ope
     Function.Injective (reesPullbackComparisonLinear g I n V) := by
   have : (Stacks.Conormal.reesModule I n).IsQuasicoherent := reesPiece_isQuasicoherent I n
   have hα : Function.Injective
-      ((affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n)
+      ((AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n)
             hU hV hVU).hom ≫
         ModuleCat.ofHom (reesPullbackComparisonLinear g I n V) ≫
         ModuleCat.ofHom (reesAmbientLinearMap (I.comap g) n V)) := by
@@ -116,12 +116,12 @@ lemma injective_reesPullbackComparisonLinear (n : ℤ) (hn : 0 ≤ n) {U : X.Ope
     intro x y hxy
     exact h1 (h2 hxy)
   refine Function.Injective.of_comp_right (g := fun x =>
-      (affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n)
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n)
         hU hV hVU).hom x) ?_ ?_
   · intro x y hxy
     exact hα (congrArg (reesAmbientLinearMap (I.comap g) n V) hxy)
   · exact (ConcreteCategory.bijective_of_isIso
-      (affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n) hU hV hVU).hom).2
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g (Stacks.Conormal.reesModule I n) hU hV hVU).hom).2
 
 /-- **`Φ` is bijective on an affine chart** in nonnegative degrees, for a chart on which the map
 on functions is flat: injectivity needs that flatness, surjectivity holds for every `g`. -/

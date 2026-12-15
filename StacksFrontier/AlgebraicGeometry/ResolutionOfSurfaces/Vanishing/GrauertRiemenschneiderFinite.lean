@@ -38,9 +38,10 @@ the cohomology.
 * [Stacks Project, Tag 0B4R](https://stacks.math.columbia.edu/tag/0B4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,6 +54,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a proper morphism to the spectrum of a Noetherian ring and a coherent module, the first
 cohomology is a finite module over that ring.
@@ -60,15 +62,15 @@ cohomology is a finite module over that ring.
 The higher direct image of a coherent module under a proper morphism is coherent, and over an
 affine base the sections of that coherent module are the cohomology. -/
 public theorem moduleFinite_firstCohomologySheafAsBaseModule {A : Type u} [CommRing A]
-    [IsNoetherianRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
-    (ℱ : X.Modules) [ℱ.IsCoherent] :
+    [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    (ℱ : X.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] :
     Module.Finite A (firstCohomologySheafAsBaseModule X f ℱ) := by
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have hΓ := ProperCoherenceWitness.moduleFinite_cohomology f ℱ 1
-  have hsurj : Function.Surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
+  have hsurj : Function.Surjective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
   exact Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_compHom_of_surjective
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hsurj
     ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).obj ℱ))
 
@@ -95,7 +97,7 @@ source's duality step, so it is not an unconditional statement of the tag; the r
 `AlgebraicGeometry.VanishingSituation.isZero_firstCohomology_of_properRightAdjoint_isoShiftTwo`
 of `GrauertRiemenschneiderUnconditional.lean`. -/
 public theorem isZero_firstCohomology_dualizingModule_of_forall_linearMap_eq_zero
-    [IsNormal V.X] [IsLocallyNoetherian V.X]
+    [IsNormal V.X] [AlgebraicGeometry.IsLocallyNoetherian V.X]
     (hnag : IsNagataRing V.A)
     (ωA : DerivedCategory (ModuleCat.{u} V.A)) (hωA : Dualizing.IsDualizingComplex ωA)
     (ω : V.X.Modules) (hω : Stacks.Duality.IsDualizingModule ω)
@@ -104,7 +106,7 @@ public theorem isZero_firstCohomology_dualizingModule_of_forall_linearMap_eq_zer
     IsZero (firstCohomologySheafAsBaseModule V.X V.f ω) := by
   -- A coherent module on a proper source has finite cohomology, which is what lets a nonzero
   -- module be detected by a map to the residue field.
-  have : ω.IsCoherent := hω.1
+  have : (Root.SheafOfModules.IsCoherent ω) := hω.1
   exact isZero_firstCohomology_dualizingModule V hnag ωA hωA ω hω
     (moduleFinite_firstCohomologySheafAsBaseModule V.f ω) hvanish
 
@@ -113,3 +115,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

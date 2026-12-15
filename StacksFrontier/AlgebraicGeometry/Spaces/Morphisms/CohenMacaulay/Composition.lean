@@ -68,15 +68,17 @@ spaces over the residue field of that point through Tag 0CUW.
 * [Stacks Project, Tag 0CUW](https://stacks.math.columbia.edu/tag/0CUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E0X, part (1).** The composite of two morphisms of algebraic spaces with
 locally Noetherian fibres is Cohen–Macaulay at a point of its source as soon as the first
@@ -95,7 +97,7 @@ theorem isCohenMacaulayAt_comp
   obtain ⟨d⟩ := exists_compositeChartData B S hS hX hY hZ f g x
   let T := BigFppfOver.toScheme B S hS
   exact (isCohenMacaulayAt_iff_chart B S hS (f ≫ g) x d.chartComp (d.noethComp hgf)).mpr
-    (_root_.AlgebraicGeometry.isCohenMacaulayAt_comp (T.map d.α) (T.map d.β) (d.noethF hf)
+    (AlgebraicGeometry.isCohenMacaulayAt_comp (T.map d.α) (T.map d.β) (d.noethF hf)
       (d.noethG hg) (d.noethComp hgf) (d.chartF.sourcePoint B S hS)
       ((isCohenMacaulayAt_iff_chart B S hS f x d.chartF (d.noethF hf)).mp hfx)
       ((isCohenMacaulayAt_iff_chart B S hS g _ d.chartG (d.noethG hg)).mp hgy))
@@ -134,10 +136,10 @@ private theorem isCohenMacaulayAt_and_of_comp_of_isFlatAt
   have hF := (MorphismOfGerms.isFlat_ofSchemeHom_iff (T.map d.α)
     (d.chartF.sourcePoint B S hS)).mp (hflat d.chartF)
   exact ⟨fun hf => (isCohenMacaulayAt_iff_chart B S hS f x d.chartF (d.noethF hf)).mpr
-      (_root_.AlgebraicGeometry.isCohenMacaulayAt_left_of_comp_of_flatAt _ _
+      (isCohenMacaulayAt_left_of_comp_of_flatAt _ _
         (d.noethF hf) (d.noethComp hgf) _ hC hF),
     fun hg => (isCohenMacaulayAt_iff_chart B S hS g _ d.chartG (d.noethG hg)).mpr
-      (_root_.AlgebraicGeometry.isCohenMacaulayAt_right_of_comp_of_flatAt _ _
+      (isCohenMacaulayAt_right_of_comp_of_flatAt _ _
         (d.noethG hg) (d.noethComp hgf) _ hC hF)⟩
 
 /-- **Stacks 0E0X, part (3), first conclusion.** If the composite is Cohen–Macaulay at `x`
@@ -203,3 +205,4 @@ theorem isCohenMacaulayAt_right_of_comp_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

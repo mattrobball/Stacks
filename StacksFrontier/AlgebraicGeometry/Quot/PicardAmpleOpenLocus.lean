@@ -34,13 +34,15 @@ enters as the hypothesis `h0D3D`, in the form of its statement.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism `T' ⟶ W` to the image of the terminal object of `𝒞/U`, which is the image of the
 tautological morphism of an object `T` of `𝒞/U` up to the identifications of `T'` with the image
@@ -75,7 +77,7 @@ there is a morphism `V ⟶ W` whose underlying morphism of schemes is an open im
 a morphism `T ⟶ W` factors through `V ⟶ W` if and only if the morphism of represented presheaves
 factors through `G`. -/
 theorem exists_isOpenImmersion_factors_iff_of_isOpenSubspace (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {W : BigFppfOver B S hS}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {W : BigFppfOver B S hS}
     (G : Subfunctor (yoneda.obj W)) (hG : IsOpenSubspace B S hS G) :
     ∃ (V : BigFppfOver B S hS) (v : V ⟶ W),
       AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v) ∧
@@ -89,7 +91,7 @@ theorem exists_isOpenImmersion_factors_iff_of_isOpenSubspace (B : BigFppfSite.{u
     refine ⟨yoneda.preimage (l ≫ e.inv), yoneda.map_injective ?_⟩
     rw [Functor.map_comp, Functor.map_preimage, Category.assoc, ← he, Iso.inv_hom_id_assoc, hl]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (hc : ModulePushforwardCoherence B S hS) (s : PicardSituation B S hS)
 
 /-- **The relatively ample objects of the Picard stack have an open locus**, given Stacks 0D3D
@@ -133,3 +135,4 @@ theorem hasOpenObjectPropertyLocus_picardAmple (hproper : IsProper B S hS s.f.ho
 end AlgebraicGeometry.Space
 
 end
+end Stacks

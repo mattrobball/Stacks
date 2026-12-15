@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory TopologicalSpace Limits Opposite
+open _root_.CategoryTheory TopologicalSpace Limits Opposite
 
 /-- The `CommRingCat`-valued and `RingCat`-valued scalar actions on a stalk of a presheaf of
 modules agree through `SemilinearStalk.commStalkRingEquiv`. -/
@@ -159,7 +159,7 @@ noncomputable def tensorSheafGeneratingSections
         ((hF.s ij.1).eval U ⊗ₜ[X.presheaf.obj U] (hG.s ij.2).eval U)) (by
           intro U V f
           let η := (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            ⟨X.presheaf, X.IsSheaf⟩).unit.app (F.val.tensorObj G.val)
+            ⟨X.presheaf, X.IsSheaf⟩).unit.app ((Stacks.PresheafOfModules.tensorObj F.val G.val))
           refine (PresheafOfModules.restrictₛₗ_naturality_apply η f _).symm.trans
             ((congrArg (PresheafOfModules.Hom.app η V)
               ((PresheafOfModules.tensorObj_restrictₛₗ_tmul f _ _).trans ?_)).trans

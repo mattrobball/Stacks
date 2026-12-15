@@ -70,15 +70,17 @@ that is the form the relative-property statements of Stacks 03YK and Stacks 04XB
 * [Stacks Project, Tag 04NX](https://stacks.math.columbia.edu/tag/04NX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03KR, quasi-separated.** If a composite of morphisms of algebraic spaces over `S`
 is quasi-separated, then so is its first factor.
@@ -88,7 +90,7 @@ Quasi-separatedness is quasi-compactness of the relative diagonal, and the relat
 theorem isQuasiSeparated_of_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (g : Y ⟶ Z) (hfg : IsQuasiSeparated B S hS (f ≫ g)) :
     IsQuasiSeparated B S hS f :=
-  isQuasiCompact_of_isPullback B S hS (Limits.pullback.diagonal_comp_isPullback f g) hfg
+  isQuasiCompact_of_isPullback B S hS (CategoryTheory.Limits.pullback.diagonal_comp_isPullback f g) hfg
 
 /-- Separatedness of a morphism of algebraic spaces over `S` is stable under base change, stated
 for an arbitrary cartesian square in the category of algebraic spaces over `S`.
@@ -104,7 +106,7 @@ instance separatedMorphismProperty_isStableUnderBaseChange :
     { of_isPullback := fun sq hg =>
         (MorphismProperty.IsStableUnderBaseChange.diagonal
           (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)))).of_isPullback
               (AlgebraicSpaces.isPullback_hom B S hS sq) hg }
 
@@ -131,3 +133,4 @@ theorem isProper_of_comp_of_isSeparated {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

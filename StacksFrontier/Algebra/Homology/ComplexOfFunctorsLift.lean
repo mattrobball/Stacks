@@ -57,11 +57,13 @@ complexes is then totalised.
   morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v v' u u'
 
@@ -247,13 +249,13 @@ available through a choice. -/
 noncomputable def extendHomotopyEquiv :
     HomotopyEquiv (Z.extend emb) (Z'.extend emb) :=
   (Classical.choose
-      ((homotopyEquivalences_extendMap_iff e.hom emb).2 e.homotopyEquivalences_hom)).copy
+      ((_root_.HomologicalComplex.homotopyEquivalences_extendMap_iff e.hom emb).2 e.homotopyEquivalences_hom)).copy
     (Homotopy.ofEq (Classical.choose_spec
-      ((homotopyEquivalences_extendMap_iff e.hom emb).2 e.homotopyEquivalences_hom)))
+      ((_root_.HomologicalComplex.homotopyEquivalences_extendMap_iff e.hom emb).2 e.homotopyEquivalences_hom)))
 
 /-- The forward map of `extendHomotopyEquiv` is the extension of the forward map. -/
 lemma extendHomotopyEquiv_hom :
-    (extendHomotopyEquiv e emb).hom = extendMap e.hom emb := rfl
+    (extendHomotopyEquiv e emb).hom = _root_.HomologicalComplex.extendMap e.hom emb := rfl
 
 end ExtendHomotopyEquiv
 
@@ -472,7 +474,7 @@ variable {C D : Type*} [Category C] [Preadditive C] [Category D] [Abelian D]
 /-- **The double complex has finite diagonals**: in total degree `n` its nonzero terms have outer
 degree between `0` and `n - a`, where `a` is a bound of the complex. -/
 lemma diagonalFinite_liftFunctorToComplexExtend (a : ℤ) [F.IsStrictlyGE a] :
-    _root_.DiagonalFinite
+    DiagonalFinite
       (liftFunctorToComplexExtend P hP F) := by
   intro k
   refine (Set.finite_Icc 0 (k - a)).subset fun p hnonzero => ⟨?_, ?_⟩
@@ -484,7 +486,7 @@ lemma diagonalFinite_liftFunctorToComplexExtend (a : ℤ) [F.IsStrictlyGE a] :
 /-- The double complex has a total complex, its diagonals being finite. -/
 lemma hasTotal_liftFunctorToComplexExtend (a : ℤ) [F.IsStrictlyGE a] :
     (liftFunctorToComplexExtend P hP F).HasTotal (ComplexShape.up ℤ) :=
-  _root_.hasTotal_of_diagonalFinite _
+  hasTotal_of_diagonalFinite _
     (diagonalFinite_liftFunctorToComplexExtend P hP F a)
 
 /-- **The total complex is bounded below by the bound of the complex**: a summand of the total
@@ -571,3 +573,4 @@ end HomologicalComplex
 
 
 end
+end Stacks

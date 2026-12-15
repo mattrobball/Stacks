@@ -142,7 +142,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The first differential of the alternating face map complex is `d₀ - d₁`. -/
 @[sga "4 V 1.10" "1.10.5 in degree 1 → 0"]
-lemma alternatingFaceMapComplex_obj_d_one_zero [Preadditive C] (P : SimplicialObject C) :
+lemma _root_.Stacks.AlgebraicTopology.alternatingFaceMapComplex_obj_d_one_zero [Preadditive C] (P : SimplicialObject C) :
     ((alternatingFaceMapComplex C).obj P).d 1 0 = P.δ 0 - P.δ 1 := by
   simp [Fin.sum_univ_two, sub_eq_add_neg]
 
@@ -150,18 +150,18 @@ variable [Abelian C]
 
 /-- The inclusion of the normalized Moore complex into the alternating face map complex is a
 quasi-isomorphism. -/
-instance quasiIso_inclusionOfMooreComplexMap (P : SimplicialObject C) :
+instance _root_.Stacks.AlgebraicTopology.quasiIso_inclusionOfMooreComplexMap (P : SimplicialObject C) :
     QuasiIso (inclusionOfMooreComplexMap P) :=
   DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex.quasiIso_hom
 
 /-- The projection of the alternating face map complex onto the normalized Moore complex is a
 quasi-isomorphism. -/
-instance quasiIso_PInftyToNormalizedMooreComplex (P : SimplicialObject C) :
+instance _root_.Stacks.AlgebraicTopology.quasiIso_PInftyToNormalizedMooreComplex (P : SimplicialObject C) :
     QuasiIso (DoldKan.PInftyToNormalizedMooreComplex P) :=
   DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex.quasiIso_inv
 
 /-- In degree `0` the inclusion of the normalized Moore complex is a split epimorphism. -/
-instance epi_inclusionOfMooreComplexMap_f_zero (P : SimplicialObject C) :
+instance _root_.Stacks.AlgebraicTopology.epi_inclusionOfMooreComplexMap_f_zero (P : SimplicialObject C) :
     Epi ((inclusionOfMooreComplexMap P).f 0) := by
   refine @IsSplitEpi.epi _ _ _ _ _
     (IsSplitEpi.mk' ⟨(DoldKan.PInftyToNormalizedMooreComplex P).f 0, ?_⟩)
@@ -179,16 +179,16 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- A short complex of simplicial objects which is short exact in each degree gives a short exact
 sequence of alternating face map complexes. -/
-theorem map_alternatingFaceMapComplex_of_app {T : ShortComplex (SimplicialObject C)}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app {T : ShortComplex (SimplicialObject C)}
     (hT : ∀ n : ℕ, (T.map ((evaluation SimplexCategoryᵒᵖ C).obj (Opposite.op ⦋n⦌))).ShortExact) :
     (T.map (alternatingFaceMapComplex C)).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ hT
 
 /-- A short exact sequence of simplicial objects gives a short exact sequence of alternating
 face map complexes. -/
-theorem map_alternatingFaceMapComplex {T : ShortComplex (SimplicialObject C)}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex {T : ShortComplex (SimplicialObject C)}
     (hT : T.ShortExact) : (T.map (alternatingFaceMapComplex C)).ShortExact :=
-  map_alternatingFaceMapComplex_of_app fun n =>
+  Stacks.CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
     hT.map_of_exact ((evaluation SimplexCategoryᵒᵖ C).obj (Opposite.op ⦋n⦌))
 
 end CategoryTheory.ShortComplex.ShortExact
@@ -201,7 +201,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} 
   {E : Type u''} [Category.{v''} E] [Abelian E]
 
 /-- A functor preserving homology carries the inclusion of the cycles to a monomorphism. -/
-instance mono_map_iCycles (S : ShortComplex C) (F : C ⥤ D) [F.Additive] [F.PreservesHomology] :
+instance _root_.Stacks.CategoryTheory.ShortComplex.mono_map_iCycles (S : ShortComplex C) (F : C ⥤ D) [F.Additive] [F.PreservesHomology] :
     Mono (F.map S.iCycles) := by
   have h := S.mapCyclesIso_hom_iCycles F
   rw [← Iso.eq_inv_comp] at h
@@ -211,11 +211,11 @@ instance mono_map_iCycles (S : ShortComplex C) (F : C ⥤ D) [F.Additive] [F.Pre
 -- A composite of functors preserving homology preserves homology
 -- (`CategoryTheory.Functor.preservesHomology_comp`,
 -- StacksFrontier/Algebra/Homology/ShortComplex/MapHomologyComp.lean), as an instance here.
-attribute [instance] CategoryTheory.Functor.preservesHomology_comp
+attribute [instance] Stacks.CategoryTheory.Functor.preservesHomology_comp
 
 /-- The identification of cycles for a composite of functors preserving homology is the
 composite of the identifications. -/
-lemma mapCyclesIso_comp (S : ShortComplex C) (F : C ⥤ D) (G : D ⥤ E) [F.Additive] [G.Additive]
+lemma _root_.Stacks.CategoryTheory.ShortComplex.mapCyclesIso_comp (S : ShortComplex C) (F : C ⥤ D) (G : D ⥤ E) [F.Additive] [G.Additive]
     [F.PreservesHomology] [G.PreservesHomology] :
     (S.mapCyclesIso (F ⋙ G)).hom =
       ((S.map F).mapCyclesIso G).hom ≫ G.map (S.mapCyclesIso F).hom := by
@@ -226,7 +226,7 @@ lemma mapCyclesIso_comp (S : ShortComplex C) (F : C ⥤ D) (G : D ⥤ E) [F.Addi
 
 /-- The identifications of cycles are natural in the functor. -/
 @[reassoc]
-lemma cyclesMap_mapNatTrans_comp_mapCyclesIso_hom (S : ShortComplex C) {F G : C ⥤ D}
+lemma _root_.Stacks.CategoryTheory.ShortComplex.cyclesMap_mapNatTrans_comp_mapCyclesIso_hom (S : ShortComplex C) {F G : C ⥤ D}
     [F.Additive] [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (τ : F ⟶ G) :
     cyclesMap (S.mapNatTrans τ) ≫ (S.mapCyclesIso G).hom =
       (S.mapCyclesIso F).hom ≫ τ.app S.cycles := by
@@ -236,24 +236,24 @@ lemma cyclesMap_mapNatTrans_comp_mapCyclesIso_hom (S : ShortComplex C) {F G : C 
 
 /-- The identifications of homology are natural in the functor. -/
 @[reassoc]
-lemma homologyMap_mapNatTrans_comp_mapHomologyIso_hom (S : ShortComplex C) {F G : C ⥤ D}
+lemma _root_.Stacks.CategoryTheory.ShortComplex.homologyMap_mapNatTrans_comp_mapHomologyIso_hom (S : ShortComplex C) {F G : C ⥤ D}
     [F.Additive] [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (τ : F ⟶ G) :
     homologyMap (S.mapNatTrans τ) ≫ (S.mapHomologyIso G).hom =
       (S.mapHomologyIso F).hom ≫ τ.app S.homology := by
   rw [← cancel_epi ((S.map F).homologyπ), homologyπ_naturality_assoc,
-    homologyπ_comp_mapHomologyIso_hom, cyclesMap_mapNatTrans_comp_mapCyclesIso_hom_assoc,
-    homologyπ_comp_mapHomologyIso_hom_assoc, τ.naturality]
+    Stacks.CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom, Stacks.CategoryTheory.ShortComplex.cyclesMap_mapNatTrans_comp_mapCyclesIso_hom_assoc,
+    Stacks.CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom_assoc, τ.naturality]
 
 /-- The identification of cycles for the identity functor is the identity. -/
 @[simp]
-lemma mapCyclesIso_id (S : ShortComplex C) : (S.mapCyclesIso (𝟭 C)).hom = 𝟙 _ := by
+lemma _root_.Stacks.CategoryTheory.ShortComplex.mapCyclesIso_id (S : ShortComplex C) : (S.mapCyclesIso (𝟭 C)).hom = 𝟙 _ := by
   rw [← cancel_mono ((𝟭 C).map S.iCycles), mapCyclesIso_hom_iCycles, Category.id_comp]
   rfl
 
 /-- The identification of homology for the identity functor is the identity. -/
 @[simp]
-lemma mapHomologyIso_id (S : ShortComplex C) : (S.mapHomologyIso (𝟭 C)).hom = 𝟙 _ := by
-  rw [← cancel_epi ((S.map (𝟭 C)).homologyπ), homologyπ_comp_mapHomologyIso_hom, mapCyclesIso_id,
+lemma _root_.Stacks.CategoryTheory.ShortComplex.mapHomologyIso_id (S : ShortComplex C) : (S.mapHomologyIso (𝟭 C)).hom = 𝟙 _ := by
+  rw [← cancel_epi ((S.map (𝟭 C)).homologyπ), Stacks.CategoryTheory.ShortComplex.homologyπ_comp_mapHomologyIso_hom, Stacks.CategoryTheory.ShortComplex.mapCyclesIso_id,
     Category.id_comp, Category.comp_id]
   rfl
 
@@ -266,74 +266,74 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} 
 
 /-- For a functor `F` preserving homology, the homology of the complex `F(K)` is `F` applied to
 the homology of `K`. -/
-def mapHomologyIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
+def _root_.Stacks.HomologicalComplex.mapHomologyIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     (i : ι) : ((F.mapHomologicalComplex c).obj K).homology i ≅ F.obj (K.homology i) :=
   (K.sc i).mapHomologyIso F
 
 /-- The identification `mapHomologyIso` is natural in the complex. -/
 @[reassoc]
-lemma homologyMap_map_comp_mapHomologyIso_hom {K L : HomologicalComplex C c} (φ : K ⟶ L)
+lemma _root_.Stacks.HomologicalComplex.homologyMap_map_comp_mapHomologyIso_hom {K L : HomologicalComplex C c} (φ : K ⟶ L)
     (F : C ⥤ D) [F.Additive] [F.PreservesHomology] (i : ι) :
-    homologyMap ((F.mapHomologicalComplex c).map φ) i ≫ (L.mapHomologyIso F i).hom =
-      (K.mapHomologyIso F i).hom ≫ F.map (homologyMap φ i) :=
+    homologyMap ((F.mapHomologicalComplex c).map φ) i ≫ ((Stacks.HomologicalComplex.mapHomologyIso L F i)).hom =
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).hom ≫ F.map (homologyMap φ i) :=
   ShortComplex.mapHomologyIso_hom_naturality ((shortComplexFunctor C c i).map φ) F
 
 /-- The identification `mapHomologyIso` is natural in the complex. -/
 @[reassoc]
-lemma map_homologyMap_comp_mapHomologyIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L)
+lemma _root_.Stacks.HomologicalComplex.map_homologyMap_comp_mapHomologyIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L)
     (F : C ⥤ D) [F.Additive] [F.PreservesHomology] (i : ι) :
-    F.map (homologyMap φ i) ≫ (L.mapHomologyIso F i).inv =
-      (K.mapHomologyIso F i).inv ≫ homologyMap ((F.mapHomologicalComplex c).map φ) i := by
-  rw [Iso.comp_inv_eq, Category.assoc, homologyMap_map_comp_mapHomologyIso_hom,
+    F.map (homologyMap φ i) ≫ ((Stacks.HomologicalComplex.mapHomologyIso L F i)).inv =
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).inv ≫ homologyMap ((F.mapHomologicalComplex c).map φ) i := by
+  rw [Iso.comp_inv_eq, Category.assoc, Stacks.HomologicalComplex.homologyMap_map_comp_mapHomologyIso_hom,
     Iso.inv_hom_id_assoc]
 
 /-- The identification `mapHomologyIso` for a composite of functors is the composite of the
 identifications. -/
-lemma mapHomologyIso_comp (K : HomologicalComplex C c) (F : C ⥤ D) (G : D ⥤ E) [F.Additive]
+lemma _root_.Stacks.HomologicalComplex.mapHomologyIso_comp (K : HomologicalComplex C c) (F : C ⥤ D) (G : D ⥤ E) [F.Additive]
     [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (i : ι) :
-    (K.mapHomologyIso (F ⋙ G) i).hom =
-      (((F.mapHomologicalComplex c).obj K).mapHomologyIso G i).hom ≫
-        G.map (K.mapHomologyIso F i).hom :=
-  (K.sc i).mapHomologyIso_comp_hom F G
+    ((Stacks.HomologicalComplex.mapHomologyIso K (F ⋙ G) i)).hom =
+      ((Stacks.HomologicalComplex.mapHomologyIso ((F.mapHomologicalComplex c).obj K) G i)).hom ≫
+        G.map ((Stacks.HomologicalComplex.mapHomologyIso K F i)).hom :=
+  (Stacks.CategoryTheory.ShortComplex.mapHomologyIso_comp_hom (K.sc i) F G)
 
 /-- The inverse of `mapHomologyIso` for a composite of functors. -/
-lemma mapHomologyIso_comp_inv (K : HomologicalComplex C c) (F : C ⥤ D) (G : D ⥤ E) [F.Additive]
+lemma _root_.Stacks.HomologicalComplex.mapHomologyIso_comp_inv (K : HomologicalComplex C c) (F : C ⥤ D) (G : D ⥤ E) [F.Additive]
     [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (i : ι) :
-    (K.mapHomologyIso (F ⋙ G) i).inv =
-      G.map (K.mapHomologyIso F i).inv ≫
-        (((F.mapHomologicalComplex c).obj K).mapHomologyIso G i).inv := by
-  rw [← cancel_epi (K.mapHomologyIso (F ⋙ G) i).hom, Iso.hom_inv_id, mapHomologyIso_comp,
+    ((Stacks.HomologicalComplex.mapHomologyIso K (F ⋙ G) i)).inv =
+      G.map ((Stacks.HomologicalComplex.mapHomologyIso K F i)).inv ≫
+        ((Stacks.HomologicalComplex.mapHomologyIso ((F.mapHomologicalComplex c).obj K) G i)).inv := by
+  rw [← cancel_epi ((Stacks.HomologicalComplex.mapHomologyIso K (F ⋙ G) i)).hom, Iso.hom_inv_id, Stacks.HomologicalComplex.mapHomologyIso_comp,
     Category.assoc, ← G.map_comp_assoc, Iso.hom_inv_id, G.map_id, Category.id_comp,
     Iso.hom_inv_id]
 
 /-- The identification `mapHomologyIso` is natural in the functor. -/
 @[reassoc]
-lemma homologyMap_app_comp_mapHomologyIso_hom (K : HomologicalComplex C c) {F G : C ⥤ D}
+lemma _root_.Stacks.HomologicalComplex.homologyMap_app_comp_mapHomologyIso_hom (K : HomologicalComplex C c) {F G : C ⥤ D}
     [F.Additive] [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (τ : F ⟶ G) (i : ι) :
-    homologyMap ((NatTrans.mapHomologicalComplex τ c).app K) i ≫ (K.mapHomologyIso G i).hom =
-      (K.mapHomologyIso F i).hom ≫ τ.app (K.homology i) :=
-  (K.sc i).homologyMap_mapNatTrans_comp_mapHomologyIso_hom τ
+    homologyMap ((NatTrans.mapHomologicalComplex τ c).app K) i ≫ ((Stacks.HomologicalComplex.mapHomologyIso K G i)).hom =
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).hom ≫ τ.app (K.homology i) :=
+  (Stacks.CategoryTheory.ShortComplex.homologyMap_mapNatTrans_comp_mapHomologyIso_hom (K.sc i) τ)
 
 /-- The identification `mapHomologyIso` is natural in the functor. -/
 @[reassoc]
-lemma app_comp_mapHomologyIso_inv (K : HomologicalComplex C c) {F G : C ⥤ D}
+lemma _root_.Stacks.HomologicalComplex.app_comp_mapHomologyIso_inv (K : HomologicalComplex C c) {F G : C ⥤ D}
     [F.Additive] [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (τ : F ⟶ G) (i : ι) :
-    τ.app (K.homology i) ≫ (K.mapHomologyIso G i).inv =
-      (K.mapHomologyIso F i).inv ≫ homologyMap ((NatTrans.mapHomologicalComplex τ c).app K) i := by
-  rw [Iso.comp_inv_eq, Category.assoc, homologyMap_app_comp_mapHomologyIso_hom,
+    τ.app (K.homology i) ≫ ((Stacks.HomologicalComplex.mapHomologyIso K G i)).inv =
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).inv ≫ homologyMap ((NatTrans.mapHomologicalComplex τ c).app K) i := by
+  rw [Iso.comp_inv_eq, Category.assoc, Stacks.HomologicalComplex.homologyMap_app_comp_mapHomologyIso_hom,
     Iso.inv_hom_id_assoc]
 
 /-- The identification `mapHomologyIso` for the identity functor is the identity. -/
 @[simp]
-lemma mapHomologyIso_id (K : HomologicalComplex C c) (i : ι) :
-    (K.mapHomologyIso (𝟭 C) i).hom = 𝟙 _ :=
-  (K.sc i).mapHomologyIso_id
+lemma _root_.Stacks.HomologicalComplex.mapHomologyIso_id (K : HomologicalComplex C c) (i : ι) :
+    ((Stacks.HomologicalComplex.mapHomologyIso K (𝟭 C) i)).hom = 𝟙 _ :=
+  (Stacks.CategoryTheory.ShortComplex.mapHomologyIso_id (K.sc i))
 
 /-- The identification `mapHomologyIso` for the identity functor is the identity. -/
 @[simp]
-lemma mapHomologyIso_id_inv (K : HomologicalComplex C c) (i : ι) :
-    (K.mapHomologyIso (𝟭 C) i).inv = 𝟙 _ := by
-  rw [← cancel_epi (K.mapHomologyIso (𝟭 C) i).hom, Iso.hom_inv_id, mapHomologyIso_id,
+lemma _root_.Stacks.HomologicalComplex.mapHomologyIso_id_inv (K : HomologicalComplex C c) (i : ι) :
+    ((Stacks.HomologicalComplex.mapHomologyIso K (𝟭 C) i)).inv = 𝟙 _ := by
+  rw [← cancel_epi ((Stacks.HomologicalComplex.mapHomologyIso K (𝟭 C) i)).hom, Iso.hom_inv_id, Stacks.HomologicalComplex.mapHomologyIso_id,
     Category.comp_id]
 
 end HomologicalComplex
@@ -347,22 +347,22 @@ variable {D : Type u} [Category.{v} D] [Preadditive D] {D' : Type u'} [Category.
 
 /-- The alternating face map complex of `K ⋙ H` is the image under the additive functor `H` of
 the alternating face map complex of `K`. -/
-def alternatingFaceMapComplexCompIso (K : SimplicialObject D) (H : D ⥤ D') [H.Additive] :
+def _root_.Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso (K : SimplicialObject D) (H : D ⥤ D') [H.Additive] :
     (alternatingFaceMapComplex D').obj (K ⋙ H) ≅
       (H.mapHomologicalComplex _).obj ((alternatingFaceMapComplex D).obj K) :=
   eqToIso (Functor.congr_obj (map_alternatingFaceMapComplex H) K).symm
 
 /-- The components of `alternatingFaceMapComplexCompIso` are identities. -/
 @[simp]
-lemma alternatingFaceMapComplexCompIso_hom_f (K : SimplicialObject D) (H : D ⥤ D') [H.Additive]
-    (n : ℕ) : (alternatingFaceMapComplexCompIso K H).hom.f n = 𝟙 _ := by
-  simp [alternatingFaceMapComplexCompIso, HomologicalComplex.eqToHom_f]
+lemma _root_.Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso_hom_f (K : SimplicialObject D) (H : D ⥤ D') [H.Additive]
+    (n : ℕ) : (Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso K H).hom.f n = 𝟙 _ := by
+  simp [Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso, HomologicalComplex.eqToHom_f]
 
 /-- The components of the inverse of `alternatingFaceMapComplexCompIso` are identities. -/
 @[simp]
-lemma alternatingFaceMapComplexCompIso_inv_f (K : SimplicialObject D) (H : D ⥤ D') [H.Additive]
-    (n : ℕ) : (alternatingFaceMapComplexCompIso K H).inv.f n = 𝟙 _ := by
-  simp [alternatingFaceMapComplexCompIso, HomologicalComplex.eqToHom_f]
+lemma _root_.Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso_inv_f (K : SimplicialObject D) (H : D ⥤ D') [H.Additive]
+    (n : ℕ) : (Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso K H).inv.f n = 𝟙 _ := by
+  simp [Stacks.AlgebraicTopology.alternatingFaceMapComplexCompIso, HomologicalComplex.eqToHom_f]
 
 end AlgebraicTopology
 
@@ -375,7 +375,7 @@ variable {R : Type*} [CommRing R] {P N M : Type*} [AddCommGroup P] [Module R P]
 
 /-- Let `q : N → M` be surjective. Every submodule of `⋀ⁿ N` containing the wedges `v₁ ∧ ⋯ ∧ vₙ`
 with some `vᵢ ∈ ker q` contains the kernel of `⋀ⁿ q`. -/
-theorem ker_map_le_of_surjective {q : N →ₗ[R] M} (hq : Function.Surjective q) {n : ℕ}
+theorem _root_.Stacks.exteriorPower.ker_map_le_of_surjective {q : N →ₗ[R] M} (hq : Function.Surjective q) {n : ℕ}
     (W : Submodule R (⋀[R]^n N))
     (hW : ∀ (v : Fin n → N) (i : Fin n), q (v i) = 0 → ιMulti R n v ∈ W) :
     LinearMap.ker (map n q) ≤ W := by
@@ -418,7 +418,7 @@ a common set-theoretic section (every `y : N` is `a z = b z` for some `z`), and 
 be a surjection with kernel the image of `a - b`, so that `M` is the coequalizer of `a` and `b`.
 Then `⋀ⁿ q` is surjective with kernel the image of `⋀ⁿ a - ⋀ⁿ b`: `⋀ⁿ M` is the coequalizer of
 `⋀ⁿ a` and `⋀ⁿ b`. -/
-theorem range_map_sub_map_eq_ker_map {a b : P →ₗ[R] N} {q : N →ₗ[R] M}
+theorem _root_.Stacks.exteriorPower.range_map_sub_map_eq_ker_map {a b : P →ₗ[R] N} {q : N →ₗ[R] M}
     (hq : Function.Surjective q) (hab : LinearMap.range (a - b) = LinearMap.ker q)
     (hs : ∀ y : N, ∃ z : P, a z = y ∧ b z = y) (n : ℕ) :
     LinearMap.range (map n a - map n b) = LinearMap.ker (map n q) := by
@@ -426,7 +426,7 @@ theorem range_map_sub_map_eq_ker_map {a b : P →ₗ[R] N} {q : N →ₗ[R] M}
     ext z
     have : (a - b) z ∈ LinearMap.ker q := hab ▸ LinearMap.mem_range_self _ z
     simpa [sub_eq_zero] using this
-  refine le_antisymm ?_ (ker_map_le_of_surjective hq _ fun v i hv => ?_)
+  refine le_antisymm ?_ (Stacks.exteriorPower.ker_map_le_of_surjective hq _ fun v i hv => ?_)
   · rintro _ ⟨x, rfl⟩
     rw [LinearMap.mem_ker, LinearMap.sub_apply, map_sub, ← LinearMap.comp_apply,
       ← LinearMap.comp_apply, ← map_comp, ← map_comp, hqab, sub_self]
@@ -554,7 +554,7 @@ simplicial projective resolutions are simplicially homotopic. -/
 theorem IsLift.nonempty_homotopy {g : X ⟶ Y} {f f' : P.obj ⟶ Q.obj} (hf : IsLift P Q g f)
     (hf' : IsLift P Q g f') : Nonempty (SimplicialObject.Homotopy f f') := by
   rw [isLift_iff_normalized] at hf hf'
-  obtain ⟨K, -⟩ := SimplicialObject.exists_homotopy_of_homotopy_normalizedMooreComplex_map
+  obtain ⟨K, -⟩ := CategoryTheory.SimplicialObject.exists_homotopy_of_homotopy_normalizedMooreComplex_map
     (ProjectiveResolution.liftHomotopy g (P := P.normalized) (Q := Q.normalized) _ _ hf hf')
   exact ⟨K⟩
 
@@ -563,7 +563,7 @@ theorem IsLift.nonempty_homotopy {g : X ⟶ Y} {f f' : P.obj ⟶ Q.obj} (hf : Is
 `f' : Q ⟶ P` of the identity is a homotopy inverse, since `f ≫ f'` and `f' ≫ f` lift the identity
 as `𝟙 P` and `𝟙 Q` do. -/
 theorem IsLift.homotopyEquivalences {P Q : SimplicialProjectiveResolution X}
-    {f : P.obj ⟶ Q.obj} (hf : IsLift P Q (𝟙 X) f) : SimplicialObject.homotopyEquivalences C f := by
+    {f : P.obj ⟶ Q.obj} (hf : IsLift P Q (𝟙 X) f) : CategoryTheory.SimplicialObject.homotopyEquivalences C f := by
   obtain ⟨f', hf'⟩ := exists_isLift Q P (𝟙 X)
   have h₁ := hf.comp hf'
   have h₂ := hf'.comp hf
@@ -576,7 +576,7 @@ theorem IsLift.homotopyEquivalences {P Q : SimplicialProjectiveResolution X}
 coproducts of terms of `K`. -/
 def ofProjectiveResolution (K : ProjectiveResolution X) : SimplicialProjectiveResolution X where
   obj := CategoryTheory.Abelian.DoldKan.Γ.obj K.complex
-  projective n := @projective_sigma _ _ _ _ _ fun _ => K.projective _
+  projective n := @CategoryTheory.Limits.projective_sigma _ _ _ _ _ fun _ => K.projective _
   π := DoldKan.PInftyToNormalizedMooreComplex _ ≫
     ((CategoryTheory.Abelian.DoldKan.equivalence (A := C)).counitIso.app K.complex).hom ≫ K.π
   quasiIso := by
@@ -627,8 +627,8 @@ alternating face map complex carries them to chain homotopies. -/
 theorem IsLift.homotopyEquivalences_derivedComplexMap {P Q : SimplicialProjectiveResolution X}
     {f : P.obj ⟶ Q.obj} (hf : IsLift P Q (𝟙 X) f) :
     HomologicalComplex.homotopyEquivalences D (ComplexShape.down ℕ) (derivedComplexMap F f) :=
-  homotopyEquivalences_alternatingFaceMapComplex_map
-    (SimplicialObject.homotopyEquivalences_whiskerRight F hf.homotopyEquivalences)
+  AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskerRight F hf.homotopyEquivalences)
 
 variable [CategoryWithHomology D]
 
@@ -722,7 +722,7 @@ lemma δ_zero_comp_ε (P : SimplicialProjectiveResolution X) :
     P.obj.δ 0 ≫ P.ε = P.obj.δ 1 ≫ P.ε := by
   have h := P.π.comm 1 0
   simp only [HomologicalComplex.single_obj_d, comp_zero] at h
-  rw [← sub_eq_zero, ← Preadditive.sub_comp, ← alternatingFaceMapComplex_obj_d_one_zero]
+  rw [← sub_eq_zero, ← Preadditive.sub_comp, ← AlgebraicTopology.alternatingFaceMapComplex_obj_d_one_zero]
   exact h.symm
 
 /-- The augmentation vanishes on the image of the first differential of the Moore complex. -/
@@ -745,7 +745,7 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] (F : C ⥤ D)
 /-- The first differential of `s(F(P))` is `F(d₀) - F(d₁)`. -/
 lemma derivedComplex_d_one_zero (P : SimplicialProjectiveResolution X) :
     (P.derivedComplex F).d 1 0 = F.map (P.obj.δ 0) - F.map (P.obj.δ 1) :=
-  alternatingFaceMapComplex_obj_d_one_zero (P.obj ⋙ F)
+  AlgebraicTopology.alternatingFaceMapComplex_obj_d_one_zero (P.obj ⋙ F)
 
 /-- `F(ε)` vanishes on the image of the first differential of `s(F(P))`. -/
 lemma derivedComplex_d_one_zero_comp_map_ε (P : SimplicialProjectiveResolution X) :
@@ -870,7 +870,7 @@ theorem isRightExactOn_exteriorPower (P : SimplicialProjectiveResolution M) (n :
   rw [ModuleCat.epi_iff_surjective] at hepi
   have hd : (((alternatingFaceMapComplex _).obj P.obj).d 1 0).hom =
       (P.obj.δ 0).hom - (P.obj.δ 1).hom := by
-    rw [alternatingFaceMapComplex_obj_d_one_zero]
+    rw [AlgebraicTopology.alternatingFaceMapComplex_obj_d_one_zero]
     rfl
   refine ⟨?_, ?_⟩
   · rw [ShortComplex.moduleCat_exact_iff_range_eq_ker]
@@ -971,16 +971,16 @@ complex `s(F(K))` to that of `s(F'(G(K)))`. -/
 def derivedHomologyMapIso (e : F ⋙ H ≅ G ⋙ F') (K : SimplicialObject C) (i : ℕ) :
     H.obj (((alternatingFaceMapComplex D).obj (K ⋙ F)).homology i) ≅
       ((alternatingFaceMapComplex D').obj ((K ⋙ G) ⋙ F')).homology i :=
-  (((alternatingFaceMapComplex D).obj (K ⋙ F)).mapHomologyIso H i).symm ≪≫
-    HomologicalComplex.homologyMapIso ((alternatingFaceMapComplexCompIso (K ⋙ F) H).symm ≪≫
+  ((Stacks.HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex D).obj (K ⋙ F)) H i)).symm ≪≫
+    HomologicalComplex.homologyMapIso ((AlgebraicTopology.alternatingFaceMapComplexCompIso (K ⋙ F) H).symm ≪≫
       (alternatingFaceMapComplex D').mapIso
         (Functor.isoWhiskerLeft K e ≪≫ (Functor.associator K G F').symm)) i
 
 /-- The comparison `derivedHomologyMapIso`, as a composite. -/
 lemma derivedHomologyMapIso_hom (e : F ⋙ H ≅ G ⋙ F') (K : SimplicialObject C) (i : ℕ) :
     (derivedHomologyMapIso e K i).hom =
-      (((alternatingFaceMapComplex D).obj (K ⋙ F)).mapHomologyIso H i).inv ≫
-        HomologicalComplex.homologyMap ((alternatingFaceMapComplexCompIso (K ⋙ F) H).inv ≫
+      ((Stacks.HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex D).obj (K ⋙ F)) H i)).inv ≫
+        HomologicalComplex.homologyMap ((AlgebraicTopology.alternatingFaceMapComplexCompIso (K ⋙ F) H).inv ≫
           (alternatingFaceMapComplex D').map
             (Functor.whiskerLeft K e.hom ≫ (Functor.associator K G F').inv)) i := rfl
 
@@ -1067,7 +1067,7 @@ end Transport
 @[simp]
 theorem derivedHomologyMapIso_refl_hom (K : SimplicialObject C) (i : ℕ) :
     (derivedHomologyMapIso (F.rightUnitor ≪≫ F.leftUnitor.symm) K i).hom = 𝟙 _ := by
-  have h : (alternatingFaceMapComplexCompIso (K ⋙ F) (𝟭 D)).inv ≫
+  have h : (AlgebraicTopology.alternatingFaceMapComplexCompIso (K ⋙ F) (𝟭 D)).inv ≫
       (alternatingFaceMapComplex D).map
         (Functor.whiskerLeft K (F.rightUnitor ≪≫ F.leftUnitor.symm).hom ≫
           (Functor.associator K (𝟭 C) F).inv) = 𝟙 _ := by
@@ -1087,7 +1087,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {C' : Type u'} [Category.{v'}
 resolution `P`, as a morphism from the Moore complex of `G(P)` to `G(X)` in degree `0`. -/
 def mapπ (P : SimplicialProjectiveResolution X) :
     (alternatingFaceMapComplex C').obj (P.obj ⋙ G) ⟶ (ChainComplex.single₀ C').obj (G.obj X) :=
-  (alternatingFaceMapComplexCompIso P.obj G).hom ≫ (G.mapHomologicalComplex _).map P.π ≫
+  (AlgebraicTopology.alternatingFaceMapComplexCompIso P.obj G).hom ≫ (G.mapHomologicalComplex _).map P.π ≫
     (HomologicalComplex.singleMapHomologicalComplex G _ 0).hom.app X
 
 /-- In degree `0`, the image of the augmentation is the image of `ε`. -/

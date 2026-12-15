@@ -39,13 +39,15 @@ an isomorphism over `X` respecting the twists have the same Segre and Chern oper
 * [Stacks Project, Tag 0EPA](https://stacks.math.columbia.edu/tag/0EPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -138,3 +140,4 @@ theorem ProjectiveBundleDatum.chernCap_eq_of_isPullback_id {X : D.Ambient} {sX :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

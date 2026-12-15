@@ -119,7 +119,7 @@ public theorem exists_finite_schemeWeaklyAssociatedPoints_inter (X : Scheme.{u})
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   refine ⟨W, hxW, ?_⟩
-  have hcoh : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   change (Stacks.Divisors.weaklyAssociatedPoints
     (SheafOfModules.unit X.ringCatSheaf) ∩ (W : Set X)).Finite
@@ -153,7 +153,7 @@ public theorem etaleAt_iff_isFlatAt_extendedEtale {U X V : Scheme.{u}}
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     let Y := gluedSpectrum (extendedEtaleSituation j π hdepth)
     ∀ y : Y.scheme,
-      EtaleAt Y.toBase y ↔ IsFlatAt Y.toBase.toLRSHom.toShHom y := by
+      AlgebraicGeometry.EtaleAt Y.toBase y ↔ AlgebraicGeometry.IsFlatAt Y.toBase.toLRSHom.toShHom y := by
   intro Y y
   constructor
   · exact fun hEt =>
@@ -167,7 +167,7 @@ public theorem etaleAt_iff_isFlatAt_extendedEtale {U X V : Scheme.{u}}
       infer_instance
     -- the flat locus, open because the base has locally finite weakly associated points
     let W : Y.scheme.Opens :=
-      ⟨{z : Y.scheme | IsFlatAt f.toLRSHom.toShHom z},
+      ⟨{z : Y.scheme | AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom z},
         AlgebraicGeometry.isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_locally_finite_weakAss
           f (exists_finite_schemeWeaklyAssociatedPoints_inter X)⟩
     have hyW : y ∈ W := hflat
@@ -180,10 +180,10 @@ public theorem etaleAt_iff_isFlatAt_extendedEtale {U X V : Scheme.{u}}
     let g := extendedEtaleCoverMap j π hdepth
     have hpb := extendedEtaleCoverMap_isPullback j π hdepth
     have : IsOpenImmersion g := MorphismProperty.of_isPullback hpb inferInstance
-    have hEtCover : ∀ z : Y.scheme, f z ∈ (j.opensRange : Set X) → EtaleAt f z := by
+    have hEtCover : ∀ z : Y.scheme, f z ∈ (j.opensRange : Set X) → AlgebraicGeometry.EtaleAt f z := by
       intro z hz
       obtain ⟨v, hv⟩ := exists_preimage_of_mem_opensRange j f π g hpb z hz
-      have hEt : EtaleAt (g ≫ f) v := by
+      have hEt : AlgebraicGeometry.EtaleAt (g ≫ f) v := by
         have hgf : g ≫ f = π ≫ j := extendedEtaleCoverMap_comp_toBase j π hdepth
         rw [hgf]
         exact (AlgebraicGeometry.etale_iff_forall_etaleAt (π ≫ j)).mp inferInstance v
@@ -243,10 +243,10 @@ public theorem etale_iff_isFiniteLocallyFree_extendedEtale {U X V : Scheme.{u}}
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     let Y := gluedSpectrum (extendedEtaleSituation j π hdepth)
     Etale Y.toBase ↔
-      _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) := by
   intro Y
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   have : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -261,25 +261,25 @@ public theorem etale_iff_isFiniteLocallyFree_extendedEtale {U X V : Scheme.{u}}
     (AlgebraSheaf.underlyingModuleFunctor X).mapIso
       (pushforwardAlgebraIso (pushforwardAlgebra (π ≫ j)))
   calc Etale Y.toBase
-      ↔ ∀ y : Y.scheme, EtaleAt Y.toBase y :=
+      ↔ ∀ y : Y.scheme, AlgebraicGeometry.EtaleAt Y.toBase y :=
         AlgebraicGeometry.etale_iff_forall_etaleAt Y.toBase
-    _ ↔ ∀ y : Y.scheme, IsFlatAt Y.toBase.toLRSHom.toShHom y :=
+    _ ↔ ∀ y : Y.scheme, AlgebraicGeometry.IsFlatAt Y.toBase.toLRSHom.toShHom y :=
         forall_congr' (etaleAt_iff_isFlatAt_extendedEtale j π hdepth)
     _ ↔ Flat Y.toBase := (AlgebraicGeometry.Flat.iff_flat_stalkMap Y.toBase).symm
-    _ ↔ _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    _ ↔ AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
           (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) := by
         refine ⟨fun hflat => ?_, fun hfree => ?_⟩
         · have hmor : Stacks.Morphisms.IsFiniteLocallyFree Y.toBase :=
             (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_of_isLocallyNoetherian
               Y.toBase).2 ⟨hfin, hflat⟩
-          have hsrc : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+          have hsrc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
               (AlgebraSheaf.underlyingModule (pushforwardAlgebra Y.toBase)) :=
             hmor.toIsFiniteLocallyFree
-          exact _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
+          exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
             (h := hsrc) emod
-        · have hsrc : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+        · have hsrc : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
               (AlgebraSheaf.underlyingModule (pushforwardAlgebra Y.toBase)) :=
-            _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
+            AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
               (h := hfree) emod.symm
           have hmor : Stacks.Morphisms.IsFiniteLocallyFree Y.toBase :=
             (Stacks.Morphisms.isFiniteLocallyFree_iff Y.toBase).2 ⟨haff, hsrc⟩

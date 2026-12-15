@@ -66,15 +66,17 @@ commutativity and joint surjectivity are its defining equation, and joint inject
 * [Stacks Project, Tag 049K](https://stacks.math.columbia.edu/tag/049K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The point of `j^{-1}G` named by a section `y` of `G` over `X`**, where `j^{-1}` is
 restriction along the localization functor `j : (Sch/X)_fppf ⥤ (Sch/S)_fppf`: over an object
@@ -135,3 +137,4 @@ theorem isPullback_sectionFiberι :
 end AlgebraicGeometry
 
 end
+end Stacks

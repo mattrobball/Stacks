@@ -65,6 +65,7 @@ so its source is empty only when its target is: `AlgebraicGeometry.isEmpty_of_is
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -77,7 +78,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe w w' u
 
@@ -248,7 +249,7 @@ corepresentation `...SmallSite.derivedZariskiGlobalSectionsHomologyShiftAddEquiv
 hypercohomology with its naturality. -/
 theorem pow_smul_eq_zero_of_crisCohomologyMap_eq_zero_07QA_of_statement07Q9 (q i : ℕ)
     (h07Q9 : Statement07Q9 S S' fS fX hf q)
-    (hcover : IsIteratedAlphaPCover S'.p fX) (hdeg : HasConstantDegree fX q)
+    (hcover : AlgebraicGeometry.IsIteratedAlphaPCover S'.p fX) (hdeg : AlgebraicGeometry.HasConstantDegree fX q)
     (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1})
     (x : (cohomologyFunctor S' i).obj F)
     (hx : crisCohomologyMap S S' fS fX hf F i x = 0) :
@@ -275,7 +276,7 @@ splitness of `D ⟶ D'` of [Stacks, Lemma 60.25.3, Tag 07N1]; for an arbitrary a
 carried here as `hmono`. -/
 theorem exists_crisCohomologyMap_eq_pow_smul_07QA_of_statement07Q9 (q i : ℕ)
     (h07Q9 : Statement07Q9 S S' fS fX hf q)
-    (hcover : IsIteratedAlphaPCover S'.p fX) (hdeg : HasConstantDegree fX q)
+    (hcover : AlgebraicGeometry.IsIteratedAlphaPCover S'.p fX) (hdeg : AlgebraicGeometry.HasConstantDegree fX q)
     (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1})
     (hmono : Mono ((zariskiDirectImage S').map (crisUnit S S' fS fX hf F)))
     (y : (cohomologyFunctor S i).obj (crisPullback S S' fS fX hf F)) :
@@ -373,7 +374,7 @@ cokernel on its own, and the comparison of the two exponents is what pins down w
 contributes. -/
 theorem exists_crisCohomologyMap_eq_pow_smul_07QA_of_statement07Q9_pow_add_two (q i : ℕ)
     (h07Q9 : Statement07Q9 S S' fS fX hf q)
-    (hcover : IsIteratedAlphaPCover S'.p fX) (hdeg : HasConstantDegree fX q)
+    (hcover : AlgebraicGeometry.IsIteratedAlphaPCover S'.p fX) (hdeg : AlgebraicGeometry.HasConstantDegree fX q)
     (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1})
     (y : (cohomologyFunctor S i).obj (crisPullback S S' fS fX hf F)) :
     ∃ x, ((q : ℤ) ^ (i + 2)) • y = crisCohomologyMap S S' fS fX hf F i x :=
@@ -387,3 +388,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

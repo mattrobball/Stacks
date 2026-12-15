@@ -161,9 +161,9 @@ The presentation of `quasicoherentPresentationOfIsAffine` is converted into the 
 form of Stacks 03DE(6) by `SheafOfModules.Presentation.hasGlobalPresentation`. -/
 theorem hasGlobalPresentation_of_isQuasicoherent (T : Scheme.{u}) [IsAffine T]
     (M : SheafOfModules.{u} T.ringCatSheaf) (hM : M.IsQuasicoherent) :
-    M.HasGlobalPresentation :=
+    (Stacks.SheafOfModules.HasGlobalPresentation M) :=
   have := hM
-  (quasicoherentPresentationOfIsAffine T M).hasGlobalPresentation
+  (Stacks.SheafOfModules.Presentation.hasGlobalPresentation (quasicoherentPresentationOfIsAffine T M))
 
 /-- **The presentation step of Stacks 03DX, on the Zariski site.**  A quasi-coherent
 `𝒪_T`-module on an affine scheme `T` has a *global* presentation: it is the module associated
@@ -183,8 +183,8 @@ is proved here; the same statement at an affine object of the big fppf site is
 `AlgebraicGeometry.BigFppfOver.hasGlobalPresentation_over_of_isQuasicoherentOnSite`. -/
 @[sga "6 0 2.5" "partial"]
 theorem hasGlobalPresentation_of_isQuasicoherentOnSite (T : Scheme.{u}) [IsAffine T]
-    (M : SheafOfModules.{u} T.ringCatSheaf) (hM : M.IsQuasicoherentOnSite) :
-    M.HasGlobalPresentation :=
+    (M : SheafOfModules.{u} T.ringCatSheaf) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation M) :=
   hasGlobalPresentation_of_isQuasicoherent T M hM.isQuasicoherent
 
 /-- **On an affine scheme, quasi-coherence is a global presentation.**  The forward direction is
@@ -192,7 +192,7 @@ the presentation clause of Stacks 03DX; the converse holds on any site, because 
 covering witnesses quasi-coherence once a global presentation is available. -/
 theorem isQuasicoherentOnSite_iff_hasGlobalPresentation (T : Scheme.{u}) [IsAffine T]
     (M : SheafOfModules.{u} T.ringCatSheaf) :
-    M.IsQuasicoherentOnSite ↔ M.HasGlobalPresentation :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔ (Stacks.SheafOfModules.HasGlobalPresentation M) :=
   ⟨hasGlobalPresentation_of_isQuasicoherentOnSite T M,
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_hasGlobalPresentation M⟩
 

@@ -44,38 +44,40 @@ finiteness is local at the target, and that over an affine target it is exactly 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finiteness as an affine-target property -/
 
 /-- A morphism of schemes is finite exactly when it is affine and, over every affine open of the
 target, the induced map of sections is a finite ring map. -/
 private lemma hasAffineProperty_isFinite :
-    HasAffineProperty (@IsFinite) (affineAnd RingHom.Finite) :=
-  (HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
+    AlgebraicGeometry.HasAffineProperty (@AlgebraicGeometry.IsFinite) (AlgebraicGeometry.affineAnd RingHom.Finite) :=
+  (AlgebraicGeometry.HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
       RingHom.finite_localizationPreserves.away RingHom.finite_ofLocalizationSpan).mpr
-    (fun f ↦ by simp [isFinite_iff])
+    (fun f ↦ by simp [AlgebraicGeometry.isFinite_iff])
 
 /-- Finiteness of a morphism of schemes is local at the target. -/
 @[ega "II 6.3.10"]
 public lemma isZariskiLocalAtTarget_isFinite :
-    IsZariskiLocalAtTarget (@IsFinite : MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _ hasAffineProperty_isFinite
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ hasAffineProperty_isFinite
 
 /-- A morphism with affine target is finite exactly when its source is affine and its map of
 global sections is a finite ring map. -/
-private lemma isFinite_iff_finite_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] :
-    IsFinite f ↔ IsAffine X ∧ RingHom.Finite f.appTop.hom :=
+private lemma isFinite_iff_finite_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] :
+    AlgebraicGeometry.IsFinite f ↔ AlgebraicGeometry.IsAffine X ∧ RingHom.Finite f.appTop.hom :=
   have := hasAffineProperty_isFinite
-  HasAffineProperty.iff_of_isAffine (P := (@IsFinite : MorphismProperty Scheme.{u}))
+  AlgebraicGeometry.HasAffineProperty.iff_of_isAffine (P := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}))
 
 /-- A morphism of affine schemes whose map of global sections is finite is finite. -/
-private lemma isFinite_of_finite_appTop {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] [IsAffine Y]
-    (hf : RingHom.Finite f.appTop.hom) : IsFinite f :=
+private lemma isFinite_of_finite_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (hf : RingHom.Finite f.appTop.hom) : AlgebraicGeometry.IsFinite f :=
   (isFinite_iff_finite_appTop f).mpr ⟨inferInstance, hf⟩
 
 /-! ### Finiteness in a directed colimit of rings -/
@@ -172,52 +174,52 @@ private lemma exists_finite_app_of_isColimit {α : Type u} [PartialOrder α] [Is
 
 /-- The base change of a morphism locally of finite type, along a map making both base changes
 affine, induces a ring map of finite type on global sections. -/
-private lemma finiteType_appTop_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S) {X Y : Over S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f.left]
-    [IsAffine (pullback g X.hom)] [IsAffine (pullback g Y.hom)] :
+private lemma finiteType_appTop_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) {X Y : Over S}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f.left]
+    [AlgebraicGeometry.IsAffine (pullback g X.hom)] [AlgebraicGeometry.IsAffine (pullback g Y.hom)] :
     (baseChangeMap g X Y f).appTop.hom.FiniteType := by
-  have : LocallyOfFiniteType (baseChangeMap g X Y f) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (baseChangeMap g X Y f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (baseChangeMap_isPullback g X Y f).flip inferInstance
-  simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-    (baseChangeMap g X Y f).finiteType_appLE (isAffineOpen_top _) (isAffineOpen_top _) (by simp)
+  simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+    (baseChangeMap g X Y f).finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)
 
 /-- A morphism of affine schemes over a stage which is locally of finite type and becomes finite
 over the limit is finite at some later stage. -/
 private lemma exists_isFinite_affine_baseChange {I : Type v} [Category.{w} I] [IsCofiltered I]
-    [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    (X Y : Over (D.obj i₀)) [IsAffine X.left] [IsAffine Y.left] (f : X ⟶ Y)
-    [LocallyOfFiniteType f.left]
-    [IsFinite ((Over.pullback (c.π.app i₀)).map f).left] :
-    ∃ A : Over i₀, IsFinite ((Over.pullback (D.map A.hom)).map f).left := by
+    [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    (X Y : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f.left]
+    [AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).map f).left] :
+    ∃ A : Over i₀, AlgebraicGeometry.IsFinite ((Over.pullback (D.map A.hom)).map f).left := by
   classical
-  have : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨α, _, _, _, e, he⟩ := exists_directed_cofinal_over (I := I) i₀
   let FX := baseChangeDiagram D i₀ X
   let FY := baseChangeDiagram D i₀ Y
   let cX : Cone FX := baseChangeCone D c i₀ X
   let cY : Cone FY := baseChangeCone D c i₀ Y
-  have hA (Z : Over (D.obj i₀)) [IsAffine Z.left] (A : Over i₀) :
-      IsAffine ((baseChangeDiagram D i₀ Z).obj A) := isAffine_baseChangeDiagram_obj D i₀ Z A
-  have (Z : Over (D.obj i₀)) [IsAffine Z.left] (A : Over i₀) :
-      IsAffine (pullback (D.map A.hom) Z.hom) := hA Z A
-  have (Z : Over (D.obj i₀)) [IsAffine Z.left] (A : (Over i₀)ᵒᵖ) :
-      IsAffine ((baseChangeDiagram D i₀ Z).op.obj A).unop := hA Z A.unop
-  have (Z : Over (D.obj i₀)) [IsAffine Z.left] (a : αᵒᵖ) :
-      IsAffine ((e.leftOp ⋙ baseChangeDiagram D i₀ Z).obj a) := hA Z _
+  have hA (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (A : Over i₀) :
+      AlgebraicGeometry.IsAffine ((baseChangeDiagram D i₀ Z).obj A) := isAffine_baseChangeDiagram_obj D i₀ Z A
+  have (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (A : Over i₀) :
+      AlgebraicGeometry.IsAffine (pullback (D.map A.hom) Z.hom) := hA Z A
+  have (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (A : (Over i₀)ᵒᵖ) :
+      AlgebraicGeometry.IsAffine ((baseChangeDiagram D i₀ Z).op.obj A).unop := hA Z A.unop
+  have (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] (a : αᵒᵖ) :
+      AlgebraicGeometry.IsAffine ((e.leftOp ⋙ baseChangeDiagram D i₀ Z).obj a) := hA Z _
   -- The diagrams of global sections over a directed cofinal reindexing of the later stages.
-  let F : α ⥤ CommRingCat.{u} := e ⋙ FY.op ⋙ Scheme.Γ
-  let G : α ⥤ CommRingCat.{u} := e ⋙ FX.op ⋙ Scheme.Γ
+  let F : α ⥤ CommRingCat.{u} := e ⋙ FY.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let G : α ⥤ CommRingCat.{u} := e ⋙ FX.op ⋙ AlgebraicGeometry.Scheme.Γ
   let η : F ⟶ G := Functor.whiskerLeft e
-    (Functor.whiskerRight (NatTrans.op (baseChangeDiagramMap D i₀ f)) Scheme.Γ)
-  let rF : Cocone F := (Scheme.Γ.mapCocone cY.op).whisker e
-  let rG : Cocone G := (Scheme.Γ.mapCocone cX.op).whisker e
+    (Functor.whiskerRight (NatTrans.op (baseChangeDiagramMap D i₀ f)) AlgebraicGeometry.Scheme.Γ)
+  let rF : Cocone F := (AlgebraicGeometry.Scheme.Γ.mapCocone cY.op).whisker e
+  let rG : Cocone G := (AlgebraicGeometry.Scheme.Γ.mapCocone cX.op).whisker e
   let φ : rF.pt ⟶ rG.pt := (baseChangeMap (c.π.app i₀) X Y f).appTop
   -- The sections at the limit are the filtered colimit of the sections at the stages.
-  have hr (Z : Over (D.obj i₀)) [IsAffine Z.left] :
-      IsColimit ((Scheme.Γ.mapCocone (baseChangeCone D c i₀ Z).op).whisker e) :=
+  have hr (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] :
+      IsColimit ((AlgebraicGeometry.Scheme.Γ.mapCocone (baseChangeCone D c i₀ Z).op).whisker e) :=
     (Functor.Final.isColimitWhiskerEquiv e _).symm
       (Classical.choice (nonempty_isColimit_sections_baseChange D c hc i₀ Z))
   have hrF : IsColimit rF := hr Y
@@ -226,35 +228,35 @@ private lemma exists_isFinite_affine_baseChange {I : Type v} [Category.{w} I] [I
   have hcompat : ∀ a, η.app a ≫ rG.ι.app a = rF.ι.app a ≫ φ := fun a ↦
     congrArg (fun q : cX.pt ⟶ FY.obj (e.obj a).unop => q.appTop)
       (baseChangeCone_π_isPullback D i₀ f c (e.obj a).unop).w
-  have hlim (Z : Over (D.obj i₀)) [IsAffine Z.left] : IsAffine (pullback (c.π.app i₀) Z.hom) :=
-    Scheme.isAffine_of_isLimit ((baseChangeCone D c i₀ Z).whisker e.leftOp)
+  have hlim (Z : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine Z.left] : AlgebraicGeometry.IsAffine (pullback (c.π.app i₀) Z.hom) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit ((baseChangeCone D c i₀ Z).whisker e.leftOp)
       ((Functor.Initial.isLimitWhiskerEquiv e.leftOp _).symm (baseChangeConeIsLimit D hc i₀ Z))
   have := hlim X
   have := hlim Y
   have hφ : φ.hom.Finite := ((isFinite_iff_finite_appTop _).mp
-    ((baseChangeMap_prop_iff (@IsFinite) (c.π.app i₀) X Y f).2 inferInstance)).2
+    ((baseChangeMap_prop_iff (@AlgebraicGeometry.IsFinite) (c.π.app i₀) X Y f).2 inferInstance)).2
   -- Each stage map is of finite type, and generators at one stage generate at all later stages.
   have hpush (a b : α) (h : a ≤ b) :
       IsPushout (F.map (homOfLE h)) (η.app a) (η.app b) (G.map (homOfLE h)) :=
-    isPushout_appTop_of_isPullback (baseChangeTransition_isPullback (D.map (e.obj a).unop.hom)
+    AlgebraicGeometry.isPushout_appTop_of_isPullback (baseChangeTransition_isPullback (D.map (e.obj a).unop.hom)
       (D.map (e.obj b).unop.hom) (D.map (e.map (homOfLE h)).unop.left)
       (by rw [← D.map_comp, (e.map (homOfLE h)).unop.w]) X Y f)
   obtain ⟨a, ha⟩ := exists_finite_app_of_isColimit F G η rF rG hrF hrG φ hcompat hφ
     (fun a ↦ finiteType_appTop_baseChangeMap (D.map (e.obj a).unop.hom) f) hpush
   let A : Over i₀ := (e.obj a).unop
-  exact ⟨A, (baseChangeMap_prop_iff (@IsFinite) (D.map A.hom) X Y f).1
+  exact ⟨A, (baseChangeMap_prop_iff (@AlgebraicGeometry.IsFinite) (D.map A.hom) X Y f).1
     (isFinite_of_finite_appTop _ ha)⟩
 
 /-! ### Reduction to the affine case -/
 
 /-- A morphism whose base change is finite over each member of an open cover of the target of the
 base change has finite base change. -/
-private lemma isFinite_of_baseChange_cover {S T : Scheme.{u}} (p : T ⟶ S)
+private lemma isFinite_of_baseChange_cover {S T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S)
     {X Y : Over S} (f : X ⟶ Y) (U : Y.left.OpenCover) (XU : U.I₀ → Over S)
     (fu : ∀ k, XU k ⟶ Over.mk (U.f k ≫ Y.hom)) (vx : ∀ k, XU k ⟶ X)
     (hOver : ∀ k, IsPullback (vx k) (fu k) f (Over.homMk (U.f k)))
-    (H : ∀ k, IsFinite ((Over.pullback p).map (fu k)).left) :
-    IsFinite ((Over.pullback p).map f).left := by
+    (H : ∀ k, AlgebraicGeometry.IsFinite ((Over.pullback p).map (fu k)).left) :
+    AlgebraicGeometry.IsFinite ((Over.pullback p).map f).left := by
   have := isZariskiLocalAtTarget_isFinite.{u}
   let vy (k) : Over.mk (U.f k ≫ Y.hom) ⟶ Y := Over.homMk (U.f k)
   let Up : ((Over.pullback p).obj Y).left.OpenCover :=
@@ -265,12 +267,12 @@ private lemma isFinite_of_baseChange_cover {S T : Scheme.{u}} (p : T ⟶ S)
         (fun k => ((Over.pullback p).map (vy k)).left)
         (fun k => pullback.fst (U.f k ≫ Y.hom) p)
         (fun k => (overPullback_isPullback p (Over.mk (U.f k ≫ Y.hom)) Y (vy k)).flip) }
-  apply IsZariskiLocalAtTarget.of_openCover (P := (@IsFinite : MorphismProperty Scheme.{u})) Up
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (P := (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u})) Up
   intro k
   have hp := (hOver k).map (Over.pullback p ⋙ Over.forget _)
   change IsPullback ((Over.pullback p).map (vx k)).left ((Over.pullback p).map (fu k)).left
     ((Over.pullback p).map f).left ((Over.pullback p).map (vy k)).left at hp
-  change IsFinite (pullback.snd ((Over.pullback p).map f).left
+  change AlgebraicGeometry.IsFinite (pullback.snd ((Over.pullback p).map f).left
     ((Over.pullback p).map (vy k)).left)
   rw [← hp.isoPullback_inv_snd]
   have := H k
@@ -279,15 +281,15 @@ private lemma isFinite_of_baseChange_cover {S T : Scheme.{u}} (p : T ⟶ S)
 /-- If a morphism over a stage is affine and locally of finite type and becomes finite over the
 limit, it is finite at some later stage. -/
 private lemma exists_isFinite_of_isAffineHom {I : Type v} [Category.{w} I] [IsCofiltered I]
-    [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (X Y : Over (D.obj i₀)) (f : X ⟶ Y)
-    [CompactSpace Y.left] [IsAffineHom f.left] [LocallyOfFiniteType f.left]
-    [IsFinite ((Over.pullback (c.π.app i₀)).map f).left] :
-    ∃ A : Over i₀, IsFinite ((Over.pullback (D.map A.hom)).map f).left := by
+    [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (X Y : Over (D.obj i₀)) (f : X ⟶ Y)
+    [CompactSpace Y.left] [AlgebraicGeometry.IsAffineHom f.left] [AlgebraicGeometry.LocallyOfFiniteType f.left]
+    [AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).map f).left] :
+    ∃ A : Over i₀, AlgebraicGeometry.IsFinite ((Over.pullback (D.map A.hom)).map f).left := by
   classical
   let U := Y.left.affineCover.finiteSubcover
-  have (k : U.I₀) : IsAffine (U.X k) := by
-    dsimp [U, Scheme.OpenCover.finiteSubcover]
+  have (k : U.I₀) : AlgebraicGeometry.IsAffine (U.X k) := by
+    dsimp [U, AlgebraicGeometry.Scheme.OpenCover.finiteSubcover]
     infer_instance
   let XU (k : U.I₀) : Over (D.obj i₀) := Over.mk (pullback.fst f.left (U.f k) ≫ X.hom)
   let YU (k : U.I₀) : Over (D.obj i₀) := Over.mk (U.f k ≫ Y.hom)
@@ -301,18 +303,18 @@ private lemma exists_isFinite_of_isAffineHom {I : Type v} [Category.{w} I] [IsCo
   have hOver (k : U.I₀) : IsPullback (vx k) (fu k) f (vy k) :=
     IsPullback.of_map_of_faithful (Over.forget _) (hpb k)
   have hstage (k : U.I₀) : ∃ A : Over i₀,
-      IsFinite ((Over.pullback (D.map A.hom)).map (fu k)).left := by
-    have : IsAffine (YU k).left := by change IsAffine (U.X k); infer_instance
-    have : IsAffine (XU k).left := IsAffine.of_isPullback (hpb k).flip
-    have : LocallyOfFiniteType (fu k).left := by
-      change LocallyOfFiniteType (pullback.snd f.left (U.f k))
+      AlgebraicGeometry.IsFinite ((Over.pullback (D.map A.hom)).map (fu k)).left := by
+    have : AlgebraicGeometry.IsAffine (YU k).left := by change AlgebraicGeometry.IsAffine (U.X k); infer_instance
+    have : AlgebraicGeometry.IsAffine (XU k).left := AlgebraicGeometry.IsAffine.of_isPullback (hpb k).flip
+    have : AlgebraicGeometry.LocallyOfFiniteType (fu k).left := by
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f.left (U.f k))
       infer_instance
-    have : IsFinite ((Over.pullback (c.π.app i₀)).map (fu k)).left :=
+    have : AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).map (fu k)).left :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         ((hOver k).map (Over.pullback (c.π.app i₀) ⋙ Over.forget _))
-        (show IsFinite ((Over.pullback (c.π.app i₀)).map f).left from inferInstance)
+        (show AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).map f).left from inferInstance)
     exact exists_isFinite_affine_baseChange D c hc i₀ (XU k) (YU k) (fu k)
-  obtain ⟨k₁, g₁, hg₁⟩ := common_stage_of_finite_prop (@IsFinite) D i₀ XU YU fu
+  obtain ⟨k₁, g₁, hg₁⟩ := common_stage_of_finite_prop (@AlgebraicGeometry.IsFinite) D i₀ XU YU fu
     (fun k ↦ by
       obtain ⟨A, hA⟩ := hstage k
       exact ⟨A.left, A.hom, hA⟩)
@@ -326,34 +328,35 @@ later stage is finite. -/
 @[stacks 01ZO]
 theorem exists_isFinite_baseChange_of_isLimit
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
-    [IsFinite ((Over.pullback (c.π.app i₀)).map f₀).left] :
-    ∃ (i : I) (hi : i ⟶ i₀), IsFinite ((Over.pullback (D.map hi)).map f₀).left := by
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₀)).map f₀).left] :
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsFinite ((Over.pullback (D.map hi)).map f₀).left := by
   classical
   obtain ⟨i₁, hi₁, hAffine⟩ := exists_isAffineHom_of_isLimit D c hc i₀ X₀ Y₀ f₀
   let X₁ := (Over.pullback (D.map hi₁)).obj X₀
   let Y₁ := (Over.pullback (D.map hi₁)).obj Y₀
   let f₁ : X₁ ⟶ Y₁ := (Over.pullback (D.map hi₁)).map f₀
-  have : IsAffineHom f₁.left := hAffine
+  have : AlgebraicGeometry.IsAffineHom f₁.left := hAffine
   have : CompactSpace Y₁.left := by
     change CompactSpace ↥(pullback Y₀.hom (D.map hi₁))
     infer_instance
-  have : LocallyOfFiniteType f₁.left :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) (D.map hi₁) f₀ inferInstance
-  have : IsFinite ((Over.pullback (c.π.app i₁)).map f₁).left := by
-    apply (overPullback_map_comp_iff (@IsFinite) (D.map hi₁) (c.π.app i₁) f₀).mp
+  have : AlgebraicGeometry.LocallyOfFiniteType f₁.left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) (D.map hi₁) f₀ inferInstance
+  have : AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i₁)).map f₁).left := by
+    apply (overPullback_map_comp_iff (@AlgebraicGeometry.IsFinite) (D.map hi₁) (c.π.app i₁) f₀).mp
     rw [c.w hi₁]
     infer_instance
   obtain ⟨A, hA⟩ := exists_isFinite_of_isAffineHom D c hc i₁ X₁ Y₁ f₁
   refine ⟨A.left, A.hom ≫ hi₁, ?_⟩
   rw [D.map_comp]
-  exact (overPullback_map_comp_iff (@IsFinite) (D.map hi₁) (D.map A.hom) f₀).mpr hA
+  exact (overPullback_map_comp_iff (@AlgebraicGeometry.IsFinite) (D.map hi₁) (D.map A.hom) f₀).mpr hA
 
 end AlgebraicGeometry
+end Stacks

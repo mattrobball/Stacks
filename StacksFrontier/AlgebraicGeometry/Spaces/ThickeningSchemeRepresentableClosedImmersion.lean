@@ -55,16 +55,18 @@ from `AlgebraicGeometry.Space.IsThickeningHom.mono`,
 * [Stacks Project, Tag 081Y](https://stacks.math.columbia.edu/tag/081Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05ZR, closed-immersion form.** Let `S` be a scheme and let `G ⊂ X'` be a
 thickening of algebraic spaces over `S`, in the subspace form of Stacks 05ZK, part (1). If `G`
@@ -104,3 +106,4 @@ theorem isRepresentable_of_isThickeningHom_of_isRepresentable {X X' : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

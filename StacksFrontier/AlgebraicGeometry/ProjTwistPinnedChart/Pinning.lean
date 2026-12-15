@@ -130,7 +130,7 @@ deliberately does not go through. Neither is in this file.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry HomogeneousLocalization
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.ProjChartAlphaInstance

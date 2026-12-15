@@ -59,8 +59,8 @@ module importing this one inherits the second instance and needs the same line.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.CoherentModuleFunctors
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -119,10 +119,10 @@ This is `…TopDegreeBaseChange.rightDerived_moduleGlobalSections_map_baseScalar
 the spectrum of its own global functions. -/
 theorem rightDerived_moduleGlobalSections_map_sectionScalar (Z : Scheme.{u}) (n : ℕ)
     (c : Γ(Z, ⊤)) (M : Z.Modules) :
-    ((moduleGlobalSections Z).rightDerived n).map (sectionScalar Z c M) =
-      c • 𝟙 (((moduleGlobalSections Z).rightDerived n).obj M) :=
+    ((Cohomology.AffineBase.moduleGlobalSections Z).rightDerived n).map (sectionScalar Z c M) =
+      c • 𝟙 (((Cohomology.AffineBase.moduleGlobalSections Z).rightDerived n).obj M) :=
   Eq.trans
-    (congrArg (fun z => ((moduleGlobalSections Z).rightDerived n).map z)
+    (congrArg (fun z => ((Cohomology.AffineBase.moduleGlobalSections Z).rightDerived n).map z)
       (sectionScalar_eq_baseScalar_toSpecΓ Z c M))
     (rightDerived_moduleGlobalSections_map_baseScalar ↑Γ(Z, ⊤)
       (Over.mk Z.toSpecΓ : Over (Spec (CommRingCat.of ↑Γ(Z, ⊤)))) n c M c
@@ -131,10 +131,10 @@ theorem rightDerived_moduleGlobalSections_map_sectionScalar (Z : Scheme.{u}) (n 
 /-- **The `ℤ`-indexed form of `rightDerived_moduleGlobalSections_map_sectionScalar`.** -/
 theorem rightDerivedPlus_moduleGlobalSections_map_sectionScalar (Z : Scheme.{u}) (n : ℕ)
     (c : Γ(Z, ⊤)) (M : Z.Modules) :
-    ((moduleGlobalSections Z).rightDerivedPlus (n : ℤ)).map (sectionScalar Z c M) =
-      c • 𝟙 (((moduleGlobalSections Z).rightDerivedPlus (n : ℤ)).obj M) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Z) (n : ℤ))).map (sectionScalar Z c M) =
+      c • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Z) (n : ℤ))).obj M) :=
   Eq.trans
-    (congrArg (fun z => ((moduleGlobalSections Z).rightDerivedPlus (n : ℤ)).map z)
+    (congrArg (fun z => ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Z) (n : ℤ))).map z)
       (sectionScalar_eq_baseScalar_toSpecΓ Z c M))
     (rightDerivedPlus_moduleGlobalSections_map_baseScalar ↑Γ(Z, ⊤)
       (Over.mk Z.toSpecΓ : Over (Spec (CommRingCat.of ↑Γ(Z, ⊤)))) n c M c

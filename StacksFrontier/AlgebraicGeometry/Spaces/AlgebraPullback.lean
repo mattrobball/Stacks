@@ -39,18 +39,20 @@ along the inverse-image form `g♯ : g⁻¹𝒪_X ⟶ 𝒪_Y` of the structure m
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {R R' : Sheaf (SmallEtale.topology B S hS F) CommRingCat.{u}}
 
@@ -91,7 +93,7 @@ theorem ofHomMap_right {a : structureSheaf B S hS F hF ⟶ R}
 
 end AlgebraSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image `g⁻¹` of sheaves of commutative rings along the morphism of small étale
@@ -182,3 +184,4 @@ theorem algebraPullback_isPushout (g : Y ⟶ X) (A : AlgebraSheaf.{u, u} B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

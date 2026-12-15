@@ -40,6 +40,7 @@ instance through
 `StacksFrontier.AlgebraicGeometry.Morphisms.ConstructibleAssociatedPointsLocusSpreadOut`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,8 +48,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical map from the residue field of `x` to the residue field of the fibre of `f` at
 `f.asFiber x`. -/
@@ -73,3 +75,4 @@ public theorem ofHom_fiberResidueFieldEquiv (f : X ⟶ S) (x : X) :
 end AlgebraicGeometry
 
 end
+end Stacks

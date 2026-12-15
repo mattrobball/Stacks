@@ -47,10 +47,11 @@ morphism `k : 𝒩 ⟶ 𝒩'` of coefficient modules, postcomposition with `ε_*
   sheaf of modules on `Δ × C`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules (derivationsFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (derivationsFunctor)
 open Stacks.Sheaves.RingedToposModules (commRingSheaf commRingSheafMap extendScalars
   extendRestrictScalarsAdjunction)
 open Stacks.SimplicialModules (projection projectionTopology projectionRing projectionCommRing
@@ -60,6 +61,7 @@ open Stacks.SimplicialModules (projection projectionTopology projectionRing proj
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   [(projection C).IsCocontinuous (projectionTopology C J) J]
@@ -299,3 +301,4 @@ def extendAugmentationDifferentialsUncurryIso (D : CotangentSimplicialModuleData
 end CategoryTheory.Sheaf
 
 end
+end Stacks

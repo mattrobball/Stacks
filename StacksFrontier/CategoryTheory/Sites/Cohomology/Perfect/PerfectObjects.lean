@@ -44,9 +44,10 @@ at `Type` would not reach it.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w m d
 
@@ -120,3 +121,4 @@ noncomputable def IsPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

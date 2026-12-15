@@ -28,6 +28,7 @@ idempotents.
   the symmetric difference of those of two idempotents `e` and `e'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -35,8 +36,9 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- At every point the germ of an idempotent global section is `0` or `1`, and it is `1` exactly
 at the points of the nonvanishing locus. -/
@@ -44,14 +46,14 @@ theorem germ_eq_one_iff_mem_basicOpen_of_isIdempotentElem {e : Γ(X, ⊤)}
     (he : IsIdempotentElem e) (x : X) :
     X.presheaf.germ ⊤ x trivial e = 1 ↔ x ∈ X.basicOpen e := by
   have ha := he.map (X.presheaf.germ ⊤ x trivial).hom
-  rw [mem_basicOpen_top]
+  rw [AlgebraicGeometry.Scheme.mem_basicOpen_top]
   exact ⟨fun h ↦ h ▸ isUnit_one, fun h ↦ (IsIdempotentElem.iff_eq_one_of_isUnit h).1 ha⟩
 
 /-- The germ of an idempotent global section at a point outside its nonvanishing locus is `0`. -/
 theorem germ_eq_zero_of_isIdempotentElem_of_notMem {e : Γ(X, ⊤)} (he : IsIdempotentElem e)
     (x : X) (hx : x ∉ X.basicOpen e) : X.presheaf.germ ⊤ x trivial e = 0 := by
   have hu := (IsLocalRing.isUnit_or_isUnit_one_sub_self _).resolve_left
-    (by rwa [← mem_basicOpen_top] : ¬ IsUnit (X.presheaf.germ ⊤ x trivial e))
+    (by rwa [← AlgebraicGeometry.Scheme.mem_basicOpen_top] : ¬ IsUnit (X.presheaf.germ ⊤ x trivial e))
   exact hu.mul_left_eq_zero.1 (he.map (X.presheaf.germ ⊤ x trivial).hom).mul_one_sub_self
 
 /-- The germ of an idempotent global section at `x` is `1` or `0` according as `x` lies in its
@@ -110,7 +112,7 @@ theorem exists_isIdempotentElem_basicOpen_eq (U : Set X) (hU : IsClopen U) :
     have hmem : x ∈ X.basicOpen e ↔ ∀ i (hxi : x ∈ W i),
         IsUnit (X.presheaf.germ (W i) x hxi
           ((X.presheaf.map (homOfLE (le_top : W i ≤ ⊤)).op).hom e)) := by
-      rw [mem_basicOpen_top]
+      rw [AlgebraicGeometry.Scheme.mem_basicOpen_top]
       refine ⟨fun h i hxi ↦ ?_, fun h ↦ ?_⟩
       · rwa [← CommRingCat.comp_apply, TopCat.Presheaf.germ_res]
       · obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (hcover (Set.mem_univ x))
@@ -153,13 +155,13 @@ theorem eq_clopenIdempotent_of_isIdempotentElem {e : Γ(X, ⊤)} (he : IsIdempot
 
 /-- **Pulling back the idempotent of a clopen set** along a morphism gives the idempotent of the
 preimage. -/
-theorem appTop_clopenIdempotent {Y : Scheme.{u}} (f : Y ⟶ X) (U : Set X) (hU : IsClopen U) :
+theorem appTop_clopenIdempotent {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : Set X) (hU : IsClopen U) :
     f.appTop (clopenIdempotent U hU) =
       clopenIdempotent (f ⁻¹' U) (hU.preimage f.continuous) := by
   refine eq_clopenIdempotent_of_isIdempotentElem ?_ _ _ ?_
   · change f.appTop _ * f.appTop _ = f.appTop _
     rw [← map_mul, isIdempotentElem_clopenIdempotent U hU]
-  · rw [← preimage_basicOpen_top]
+  · rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     change f ⁻¹' (X.basicOpen _ : Set X) = _
     rw [coe_basicOpen_clopenIdempotent]
 
@@ -188,3 +190,4 @@ theorem coe_basicOpen_xor {e e' : Γ(X, ⊤)} (he : IsIdempotentElem e)
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

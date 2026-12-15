@@ -44,12 +44,13 @@ limit preserving as soon as the functors of finitely presented quotients of the 
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -57,8 +58,9 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -116,7 +118,7 @@ theorem restrictQuotientBetweenMembers_quotientPullback {W W' : AlgebraicSpaces 
     (baseChangeMap_comp_projection _ h) (baseChangeMap (a ≫ D.f) h) hρ rfl rfl
     (D.baseChangeAlong_comp_sourceNodeMap b hb T) (D.baseChangeAlong_comp_sourceNodeMap b hb T')
     (baseChangeMap_comp_baseChangeAlong b _ h) D.F
-    (quotientTransport (D.sourceNodeIso a T).symm K)
+    (CategoryTheory.Limits.quotientTransport (D.sourceNodeIso a T).symm K)
     (D.quotientTransport_sourceNodeIso_symm_restrictQuotientBetweenMembers b hb T K)
     ((D.quotientTransport_sourceNodeIso_symm_restrictQuotientBetweenMembers b hb T'
       ((D.sourceRestricted a).quotientPullback h K)).trans
@@ -287,3 +289,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

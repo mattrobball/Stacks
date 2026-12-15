@@ -65,9 +65,9 @@ structure WeaklyContractibleTestingFamily
   /-- The chosen collection of testing objects. -/
   B : ObjectProperty C
   /-- Every testing object is weakly contractible. -/
-  isWeaklyContractible : ∀ {U : C}, B U → J.IsWeaklyContractible U
+  isWeaklyContractible : ∀ {U : C}, B U → (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U)
   /-- Every object of the site is covered by testing objects. -/
-  hasEnoughObjects : J.HasEnoughObjects B
+  hasEnoughObjects : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)
 
 section UniverseTransfer
 
@@ -117,7 +117,7 @@ theorem w_whiskerRight_toSheafify_ulift [Small.{v} C]
 universe; this is the same surjectivity statement for sheaves valued in a larger universe. -/
 theorem surjective_sections_of_isWeaklyContractible_large [Small.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type v)]
-    (U : C) (hU : J.IsWeaklyContractible U)
+    (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
     (F G : Sheaf J (Type (max u v t))) (φ : F ⟶ G)
     (hφ : Sheaf.IsLocallySurjective φ) : Function.Surjective (φ.hom.app (op U)) := by
   intro s
@@ -160,7 +160,7 @@ theorem surjective_sections_of_isWeaklyContractible_large [Small.{v} C]
       L.map (toSheafify J P) ≫ (L.map (Stacks.WeaklyContractible.piSharp J V f).hom ≫ b)
     rw [← Category.assoc, hτ, hα, ← Category.assoc, ← L.map_comp,
       Stacks.WeaklyContractible.piSharp, ← toSheafify_naturality, L.map_comp, Category.assoc, hb]
-  obtain ⟨σ, hσ⟩ := (J.isWeaklyContractible_iff_hasRightInverse U).mp hU I V f hcov
+  obtain ⟨σ, hσ⟩ := ((CategoryTheory.GrothendieckTopology.isWeaklyContractible_iff_hasRightInverse J U)).mp hU I V f hcov
   let γ := L.map σ.hom ≫ τ
   have hγ : γ ≫ φ.hom = b := by
     have he : σ.hom ≫ (Stacks.WeaklyContractible.piSharp J V f).hom = 𝟙 _ :=
@@ -177,7 +177,7 @@ theorem surjective_sections_of_isWeaklyContractible_large [Small.{v} C]
 /-- Weak contractibility tests sheaves in any independently chosen value universe. -/
 theorem surjective_sections_of_isWeaklyContractible [Small.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type v)]
-    (U : C) (hU : J.IsWeaklyContractible U)
+    (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
     (F G : Sheaf J (Type t)) (φ : F ⟶ G)
     (hφ : Sheaf.IsLocallySurjective φ) : Function.Surjective (φ.hom.app (op U)) := by
   let L := sheafCompose J uliftFunctor.{max u v, t}

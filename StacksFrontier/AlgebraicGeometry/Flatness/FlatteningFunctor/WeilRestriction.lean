@@ -73,7 +73,7 @@ Tag 07AI then follows from Tag 05PF applied to `u`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -87,7 +87,7 @@ variable {Y X S : Scheme.{u}}
 over `S`.  This is the morphism whose being an isomorphism the Weil restriction records. -/
 @[sga "1 I 5.5" "more general"]
 abbrev closedSubschemeBaseChange (i : Y ⟶ X) (f : X ⟶ S) (T : Over S) :
-    pullback (i ≫ f) T.hom ⟶ pullback f T.hom :=
+    Limits.pullback (i ≫ f) T.hom ⟶ Limits.pullback f T.hom :=
   ((Over.pullback T.hom).map (Over.homMk i (by simp) : Over.mk (i ≫ f) ⟶ Over.mk f)).left
 
 /-- **The surjection `u : 𝒪_X ⟶ 𝒪_X/I` of the source's proof**, spelled as the structure-sheaf map

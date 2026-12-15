@@ -39,6 +39,7 @@ Koszul sign is written by cases on the parity of the two degrees.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace DifferentialGraded
@@ -109,3 +110,4 @@ public theorem isGradedCommutative_int_iff {A : Type u} [Ring A]
   all_goals (simp only [Int.odd_mul] at hij; simp [hij])
 
 end DifferentialGraded
+end Stacks

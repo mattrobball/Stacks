@@ -38,13 +38,13 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   {C : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf X)}
 
 /-- The degreewise adjoint transpose of a homomorphism `A ⟶ f_*C`. -/
-noncomputable def transposeHomApp (h : Hom A (pushforwardAlgebra f C)) (n : ℤ) :
+noncomputable def transposeHomApp (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C)) (n : ℤ) :
     (pullbackGradedAlgebra f A).piece n ⟶ C.piece n :=
   ((pullbackAdjunction f).homEquiv (A.piece n) (C.piece n)).symm (h.app n)
 
 /-- On the image of a section `a` of `A` under the pullback unit, the degreewise transpose of `h`
 agrees with `h`. -/
-lemma transposeHomApp_pullbackUnit (h : Hom A (pushforwardAlgebra f C)) (n : ℤ)
+lemma transposeHomApp_pullbackUnit (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C)) (n : ℤ)
     (V : Opens Y.carrier) (a : (A.piece n).val.obj (op V)) :
     (transposeHomApp f h n).val.app (op ((opensMap f).obj V))
         (pullbackUnit f (A.piece n) (op V) a) =
@@ -54,8 +54,8 @@ lemma transposeHomApp_pullbackUnit (h : Hom A (pushforwardAlgebra f C)) (n : ℤ
 /-- The adjoint transpose of a homomorphism `A ⟶ f_*C` of sheaves of graded algebras, as a
 homomorphism `f^*A ⟶ C`. Both sides of multiplicativity are bilinear, so it is enough to check it
 on images of the pullback unit. -/
-noncomputable def transposeHom (h : Hom A (pushforwardAlgebra f C)) :
-    Hom (pullbackGradedAlgebra f A) C where
+noncomputable def transposeHom (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C)) :
+    SheafOfModules.GradedAlgebra.Hom (pullbackGradedAlgebra f A) C where
   app := transposeHomApp f h
   map_mul i j U x y := by
     obtain ⟨U⟩ := U
@@ -76,7 +76,7 @@ noncomputable def transposeHom (h : Hom A (pushforwardAlgebra f C)) :
     exact h.map_mul i j (op V) a b
 
 /-- The degreewise components of `transposeHom f h` are the adjoint transposes of those of `h`. -/
-@[simp] lemma transposeHom_app (h : Hom A (pushforwardAlgebra f C)) (n : ℤ) :
+@[simp] lemma transposeHom_app (h : SheafOfModules.GradedAlgebra.Hom A (pushforwardAlgebra f C)) (n : ℤ) :
     (transposeHom f h).app n =
       ((pullbackAdjunction f).homEquiv (A.piece n) (C.piece n)).symm (h.app n) := rfl
 

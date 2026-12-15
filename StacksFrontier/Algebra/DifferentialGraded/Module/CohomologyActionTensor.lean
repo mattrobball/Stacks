@@ -99,9 +99,10 @@ proved here; Tag 09LM supplies the universal property used, and is already carri
   orthogonality of the regular module and its shifts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -341,3 +342,4 @@ end Bimodule
 end DifferentialGraded
 
 end
+end Stacks

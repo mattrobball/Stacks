@@ -40,7 +40,7 @@ Let `f : P' ⟶ P`, `g : S' ⟶ S` be morphisms of schemes over structure morphi
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 
 universe u
 

@@ -66,11 +66,13 @@ kills `xy` itself; all nine relations are monomials.
 * [Stacks Project, Tag 07GS](https://stacks.math.columbia.edu/tag/07GS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
 
 namespace DividedPowers.TorsionWitness
+open scoped _root_.DividedPowers
 
 /-- The exponents of the nine monomial relations cutting out the witness ring: in order,
 `xy`, `x³`, `y³`, `xu`, `yu`, `xv`, `yv`, `u²` and `v²`. -/
@@ -508,8 +510,8 @@ public lemma dpowCandidate_smul [Fact p.Prime] (hp2 : p ≠ 2) (a : Witness p) (
 public lemma dpowCandidate_add [hp : Fact p.Prime] (hp2 : p ≠ 2) (k k' : K p) :
     (dpowCandidate p (k + k') : Witness p) = (dpowCandidate p k : Witness p) +
       ∑ ij ∈ (Finset.antidiagonal p).filter (fun ij ↦ ij.1 ≠ 0 ∧ ij.2 ≠ 0),
-        _root_.DividedPowers.factorialInverse p hp.out (isUnit_natCast p) ij.1 *
-          _root_.DividedPowers.factorialInverse p hp.out (isUnit_natCast p) ij.2 *
+        factorialInverse p hp.out (isUnit_natCast p) ij.1 *
+          factorialInverse p hp.out (isUnit_natCast p) ij.2 *
           (k : Witness p) ^ ij.1 * (k' : Witness p) ^ ij.2 +
       (dpowCandidate p k' : Witness p) := by
   have h3 := three_le p hp2
@@ -525,7 +527,7 @@ public lemma dpowCandidate_add [hp : Fact p.Prime] (hp2 : p ≠ 2) (k k' : K p) 
 `DividedPowers.TorsionWitness.dpowCandidate`. -/
 public noncomputable def dividedPowersOfNeTwo [hp : Fact p.Prime] (hp2 : p ≠ 2) :
     _root_.DividedPowers (K p) :=
-  (_root_.DividedPowers.existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
+  (existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
     (dpowCandidate p) (dpowCandidate_factorial p hp2) (dpowCandidate_smul p hp2)
     (dpowCandidate_add p hp2)).choose
 
@@ -533,7 +535,7 @@ public noncomputable def dividedPowersOfNeTwo [hp : Fact p.Prime] (hp2 : p ≠ 2
 `DividedPowers.TorsionWitness.dpowCandidate`. -/
 public lemma dividedPowersOfNeTwo_dpow [hp : Fact p.Prime] (hp2 : p ≠ 2) (k : K p) :
     (dividedPowersOfNeTwo p hp2).dpow p k = dpowCandidate p k :=
-  (_root_.DividedPowers.existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
+  (existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
     (dpowCandidate p) (dpowCandidate_factorial p hp2) (dpowCandidate_smul p hp2)
     (dpowCandidate_add p hp2)).choose_spec.1 k
 
@@ -765,7 +767,7 @@ public lemma dpowCandidateTwo_smul [Fact p.Prime] (hp2 : p = 2) (a : Witness p) 
 
 private lemma factorialInverse_one {A : Type*} [CommRing A] (q : ℕ) (hq : q.Prime)
     (hA : ∀ n : ℕ, ¬q ∣ n → IsUnit (n : A)) :
-    _root_.DividedPowers.factorialInverse q hq hA 1 = 1 := by
+    factorialInverse q hq hA 1 = 1 := by
   have key : ∀ h : ¬ q ∣ Nat.factorial 1,
       (((hA (Nat.factorial 1) h).unit⁻¹ : Aˣ) : A) = 1 := by
     intro h
@@ -773,20 +775,20 @@ private lemma factorialInverse_one {A : Type*} [CommRing A] (q : ℕ) (hq : q.Pr
       rw [IsUnit.unit_spec, Nat.factorial_one, Nat.cast_one]
     rw [show (hA (Nat.factorial 1) h).unit = (1 : Aˣ) from Units.ext h1, inv_one,
       Units.val_one]
-  rw [_root_.DividedPowers.factorialInverse, dite_eq_left hq.one_lt]
+  rw [factorialInverse, dite_eq_left hq.one_lt]
   exact key (by simpa using hq.ne_one)
 
 /-- The addition law for the corrected operation at `p = 2`. -/
 public lemma dpowCandidateTwo_add [hp : Fact p.Prime] (hp2 : p = 2) (k k' : K p) :
     (dpowCandidateTwo p (k + k') : Witness p) = (dpowCandidateTwo p k : Witness p) +
       ∑ ij ∈ (Finset.antidiagonal p).filter (fun ij ↦ ij.1 ≠ 0 ∧ ij.2 ≠ 0),
-        _root_.DividedPowers.factorialInverse p hp.out (isUnit_natCast p) ij.1 *
-          _root_.DividedPowers.factorialInverse p hp.out (isUnit_natCast p) ij.2 *
+        factorialInverse p hp.out (isUnit_natCast p) ij.1 *
+          factorialInverse p hp.out (isUnit_natCast p) ij.2 *
           (k : Witness p) ^ ij.1 * (k' : Witness p) ^ ij.2 +
       (dpowCandidateTwo p k' : Witness p) := by
   have hfilter : (Finset.antidiagonal p).filter (fun ij : ℕ × ℕ ↦ ij.1 ≠ 0 ∧ ij.2 ≠ 0)
       = {(1, 1)} := by subst hp2; decide
-  have hone : _root_.DividedPowers.factorialInverse p hp.out (isUnit_natCast p) 1
+  have hone : factorialInverse p hp.out (isUnit_natCast p) 1
       = (1 : Witness p) := factorialInverse_one p hp.out (isUnit_natCast p)
   have hcross := mul_eq_of_mem p k.property k'.property
   rw [hfilter, Finset.sum_singleton, hone, coe_dpowCandidateTwo, coe_dpowCandidateTwo,
@@ -801,7 +803,7 @@ public lemma dpowCandidateTwo_add [hp : Fact p.Prime] (hp2 : p = 2) (k k' : K p)
 `DividedPowers.TorsionWitness.dpowCandidateTwo`. -/
 public noncomputable def dividedPowersOfTwo [hp : Fact p.Prime] (hp2 : p = 2) :
     _root_.DividedPowers (K p) :=
-  (_root_.DividedPowers.existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
+  (existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
     (dpowCandidateTwo p) (dpowCandidateTwo_factorial p hp2) (dpowCandidateTwo_smul p hp2)
     (dpowCandidateTwo_add p hp2)).choose
 
@@ -809,7 +811,7 @@ public noncomputable def dividedPowersOfTwo [hp : Fact p.Prime] (hp2 : p = 2) :
 `DividedPowers.TorsionWitness.dpowCandidateTwo`. -/
 public lemma dividedPowersOfTwo_dpow [hp : Fact p.Prime] (hp2 : p = 2) (k : K p) :
     (dividedPowersOfTwo p hp2).dpow p k = dpowCandidateTwo p k :=
-  (_root_.DividedPowers.existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
+  (existsUnique_of_prime_operation (K p) p hp.out (isUnit_natCast p)
     (dpowCandidateTwo p) (dpowCandidateTwo_factorial p hp2) (dpowCandidateTwo_smul p hp2)
     (dpowCandidateTwo_add p hp2)).choose_spec.1 k
 
@@ -917,3 +919,4 @@ public lemma mvPolynomialHom_comp_C [Fact p.Prime] :
 end DividedPowers.TorsionWitness
 
 end
+end Stacks

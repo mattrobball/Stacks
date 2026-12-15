@@ -25,19 +25,21 @@ restriction map is just pullback.
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Shapes
 
@@ -46,10 +48,10 @@ variable {D : Type*} [Category D]
 /-- The shape of the unit law along a factored arrow. -/
 theorem comp₃_eq_of_sandwich {P₀ P₁ P₂ P₃ Q₀ Q₃ : D} (u₁ : P₀ ⟶ P₁) (X : P₁ ⟶ P₂) (u₂ : P₂ ⟶ P₃)
     (v₁ : Q₀ ⟶ P₁) (v₂ : P₂ ⟶ Q₃) (w : Q₀ ⟶ Q₃) (a₁ : P₀ ⟶ Q₀) (b₂ : Q₃ ⟶ P₃) {z : P₀ ⟶ P₃}
-    (h : comp₃ v₁ X v₂ = w) (ha : a₁ ≫ v₁ = u₁) (hb : v₂ ≫ b₂ = u₂) (hz : a₁ ≫ w ≫ b₂ = z) :
-    comp₃ u₁ X u₂ = z := by
+    (h : CategoryTheory.comp₃ v₁ X v₂ = w) (ha : a₁ ≫ v₁ = u₁) (hb : v₂ ≫ b₂ = u₂) (hz : a₁ ≫ w ≫ b₂ = z) :
+    CategoryTheory.comp₃ u₁ X u₂ = z := by
   rw [← hz, ← h, ← ha, ← hb]
-  simp [comp₃]
+  simp [CategoryTheory.comp₃]
 
 end Shapes
 
@@ -72,7 +74,7 @@ theorem transitionTwist_comp_of_unit {U V W Y : AlgebraicSpaces C S hS}
     (hunit : transitionReindex C S hS F α e = pullbackTransport F h₀)
     (c : W ⟶ Y) {x y : W ⟶ U} (hx : (c ≫ e) ≫ b = x) (hy : (c ≫ e) ≫ a = y) (hyx : y = x) :
     transitionTwist F α (c ≫ e) hx hy = pullbackTransport F hyx := by
-  have t : transitionTwist F α (c ≫ e) hx hy = comp₃ (pullbackTransport F hy.symm)
+  have t : transitionTwist F α (c ≫ e) hx hy = CategoryTheory.comp₃ (pullbackTransport F hy.symm)
       (transitionReindex C S hS F α (c ≫ e)) (pullbackTransport F hx) := rfl
   have h₁ := transitionReindex_comp_transport F α c e
   have h₂ : transitionReindex C S hS F (transitionReindex C S hS F α e) c =
@@ -109,13 +111,14 @@ theorem pointTransition_of_eq_comp_identityArrow {X X' : AlgebraicSpaces C S hS}
     (a : X ⟶ G.objects) {a' : X' ⟶ G.objects} (r : X' ⟶ G.arrows) (hs : r ≫ G.source = a')
     (ht : r ≫ G.target = f ≫ a) (hr : r = a' ≫ identityArrow G) (hfa : f ≫ a = a') :
     pointTransition M f a r hs ht =
-      comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
+      CategoryTheory.comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
         (pullbackTransport M.F.obj hfa) (𝟙 _) := by
   have t : pointTransition M f a r hs ht =
-      comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
+      CategoryTheory.comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
         (transitionTwist M.F.obj M.alpha r hs ht) (𝟙 _) := rfl
   rw [t, transitionTwist_of_eq_comp_identityArrow M a' r hr hs ht hfa]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

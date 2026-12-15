@@ -46,13 +46,15 @@ later argument: `act_act` and `act_self` are all that is needed.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
-variable {S X : Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
+variable {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} (D : DescentData (fun _ : Unit ↦ a))
 
 /-- The gluing action of a descent datum for a single morphism, as a morphism of `S`-schemes
 `V ×_S X ⟶ V`: it is the second component of the gluing isomorphism. -/
@@ -158,16 +160,16 @@ variable {C : Type*} [Category C] [HasBinaryProducts C]
 
 private lemma lift_prodMapFirstThird_snd {A B W : C} (φ : A ⨯ B ⟶ B ⨯ A)
     (p : W ⟶ A ⨯ B) (q : W ⟶ B) :
-    prod.lift p q ≫ prodMapFirstThird φ ≫ prod.snd =
+    prod.lift p q ≫ CategoryTheory.Limits.prodMapFirstThird φ ≫ prod.snd =
       prod.lift (p ≫ prod.fst) q ≫ φ ≫ prod.snd := by
-  simp [prodMapFirstThird, prodMapLastTwo, prod.braiding, prod.comp_lift,
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.braiding, prod.comp_lift,
     prod.comp_lift_assoc]
 
 private lemma lift_prodMapLastTwo_snd {A B W : C} (φ : A ⨯ B ⟶ B ⨯ A)
     (p : W ⟶ A ⨯ B) (q : W ⟶ B) :
-    prod.lift p q ≫ prod.map φ (𝟙 B) ≫ prodMapLastTwo φ ≫ prod.snd =
+    prod.lift p q ≫ prod.map φ (𝟙 B) ≫ CategoryTheory.Limits.prodMapLastTwo φ ≫ prod.snd =
       prod.lift (p ≫ φ ≫ prod.snd) q ≫ φ ≫ prod.snd := by
-  simp [prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc]
+  simp [CategoryTheory.Limits.prodMapLastTwo, prod.comp_lift, prod.comp_lift_assoc]
 
 end ProductCalculus
 
@@ -179,9 +181,9 @@ lemma lift_gluingAction_gluingAction {W : Over S}
   have hc := D.cocycle () () ()
   calc prod.lift (p ≫ D.gluingAction) q ≫ D.gluingAction
       = prod.lift p q ≫ prod.map (D.gluing () ()).hom.left (𝟙 (Over.mk a)) ≫
-          prodMapLastTwo (D.gluing () ()).hom.left ≫ prod.snd :=
+          CategoryTheory.Limits.prodMapLastTwo (D.gluing () ()).hom.left ≫ prod.snd :=
         (lift_prodMapLastTwo_snd _ p q).symm
-    _ = prod.lift p q ≫ prodMapFirstThird (D.gluing () ()).hom.left ≫ prod.snd := by
+    _ = prod.lift p q ≫ CategoryTheory.Limits.prodMapFirstThird (D.gluing () ()).hom.left ≫ prod.snd := by
         simpa only [Category.assoc] using
           congrArg (fun k ↦ prod.lift p q ≫ k ≫ prod.snd) hc
     _ = prod.lift (p ≫ prod.fst) q ≫ D.gluingAction :=
@@ -189,7 +191,7 @@ lemma lift_gluingAction_gluingAction {W : Over S}
 
 section Act
 
-variable {T : Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The gluing action applied to a generalised point `v` of `V`: the result is the point of
 `V` over `x` that the gluing isomorphism attaches to `v`. -/
@@ -220,7 +222,7 @@ lemma act_structure (v : T ⟶ (D.obj ()).left) (x y : T ⟶ X)
   exact hxy
 
 /-- The action commutes with precomposition by a morphism `t : T' ⟶ T`. -/
-lemma comp_act {T' : Scheme.{u}} (t : T' ⟶ T) (v : T ⟶ (D.obj ()).left) (x : T ⟶ X)
+lemma comp_act {T' : AlgebraicGeometry.Scheme.{u}} (t : T' ⟶ T) (v : T ⟶ (D.obj ()).left) (x : T ⟶ X)
     (h : v ≫ (D.obj ()).hom ≫ a = x ≫ a) :
     t ≫ D.act v x h =
       D.act (t ≫ v) (t ≫ x) (by simp only [Category.assoc]; rw [h]) := by
@@ -376,3 +378,4 @@ lemma act_naturality {D E : DescentData (fun _ : Unit ↦ a)} (g : D ⟶ E)
 end Act
 
 end AlgebraicGeometry.DescentData
+end Stacks

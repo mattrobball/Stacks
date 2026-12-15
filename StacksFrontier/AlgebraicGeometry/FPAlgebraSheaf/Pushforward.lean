@@ -79,7 +79,7 @@ structural ring map of `f_* 𝒪_Y` is `Γ(X, U) ⟶ Γ(Y, f ⁻¹ᵁ U)`; affin
 is of finite presentation. -/
 theorem isOfFinitePresentation_pushforwardAlgebra {Y X : Scheme.{u}} (f : Y ⟶ X)
     [IsAffineHom f] [LocallyOfFinitePresentation f] :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (pushforwardAlgebra f) := by
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (pushforwardAlgebra f) := by
   intro U hU
   have h := LocallyOfFinitePresentation.finitePresentation_appLE f hU (hU.preimage f) le_rfl
   rwa [Scheme.Hom.appLE_eq_app] at h
@@ -90,8 +90,8 @@ the members of the directed system of [Stacks, Tag 05JS], in the conjoined form 
 for them in. -/
 theorem isQuasicoherent_and_isOfFinitePresentation_pushforwardAlgebra
     {Y X : Scheme.{u}} (f : Y ⟶ X) [IsAffineHom f] [LocallyOfFinitePresentation f] :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (pushforwardAlgebra f) ∧
-      Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (pushforwardAlgebra f) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (pushforwardAlgebra f) ∧
+      AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (pushforwardAlgebra f) :=
   ⟨isQuasicoherent_pushforwardAlgebra f, isOfFinitePresentation_pushforwardAlgebra f⟩
 
 end Stacks.FPAlgebraSheaf

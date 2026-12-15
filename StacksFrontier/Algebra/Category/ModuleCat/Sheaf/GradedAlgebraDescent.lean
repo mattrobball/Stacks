@@ -55,13 +55,15 @@ restriction of scalars along a morphism `S ⟶ R`, which takes an algebra over t
 one over the smaller. It is the first thing one tries here and it is the wrong direction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u t a
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 open Stacks.SheafOfModules.ChangeOfRings
 
@@ -106,3 +108,4 @@ def restrictScalars_descend_piece_iso (n : ℤ) :
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

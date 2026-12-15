@@ -48,15 +48,17 @@ a member of the family with the same image to a point of the fibre product.
 * [Stacks Project, Tag 041D](https://stacks.math.columbia.edu/tag/041D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 041D**, the isomorphism clause. An isomorphism of algebraic spaces over `S`,
 regarded as a family indexed by a point, is a smooth covering. -/
@@ -70,7 +72,7 @@ lemma isSmoothCovering_of_isIso
       (Functor.relativelyRepresentable.of_isIso yoneda _) hX
   have hsmooth : IsSmooth B S hS f := by
     simpa using (holdsOnEveryEtaleChart_iso_comp_iff B S hS
-      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u}) f (𝟙 X)).mpr
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f (𝟙 X)).mpr
         (isSmooth_id_presheaf B S hS X)
   have hsurj : Function.Surjective (pointsMap B S hS X' f) := by
     have h : pointsMap B S hS X' f ∘ pointsMap B S hS X (inv f) = id := by
@@ -129,3 +131,4 @@ theorem isSmoothCovering_fiberProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

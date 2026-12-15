@@ -56,7 +56,7 @@ universe v₁ v₂ v₃ v₄ v₅ v₆ w₁ w₂ w₃ w₄ w₅ w₆ u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Conjugation by a natural isomorphism -/
 

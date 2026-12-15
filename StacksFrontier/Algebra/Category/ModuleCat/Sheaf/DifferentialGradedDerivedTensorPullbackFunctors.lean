@@ -80,13 +80,15 @@ part (2), along a morphism of ringed topoi.
 * [Stacks Project, Tag 0FRP](https://stacks.math.columbia.edu/tag/0FRP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m m' s z v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -192,3 +194,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

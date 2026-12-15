@@ -50,18 +50,20 @@ hypothesis is needed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace MorphismAt
 
-variable {X Y Z : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
   {pZ : Z ⟶ D.limitScheme}
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
@@ -175,7 +177,7 @@ end MorphismAt
 morphism `X ⟶ S` are isomorphic at every stage above some index, by a pair of mutually inverse
 morphisms of systems inducing `𝟙 X` on the limits. -/
 public theorem exists_eventual_iso_imageSystem' (D : LimitNoetherianSituation.{v, u} I)
-    {X : Scheme.{u}} (p : X ⟶ D.limitScheme) (G₁ G₂ : GoodDiagram D p) :
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ D.limitScheme) (G₁ G₂ : GoodDiagram D p) :
     ∃ (i₀ : I) (h₁ : G₁.index ≤ i₀) (h₂ : G₂.index ≤ i₀)
       (F : MorphismAt D (𝟙 X) G₁ G₂ i₀ h₁ h₂)
       (G : MorphismAt D (𝟙 X) G₂ G₁ i₀ h₂ h₁),
@@ -206,7 +208,7 @@ public theorem exists_eventual_iso_imageSystem' (D : LimitNoetherianSituation.{v
 sufficiently late stage, with any morphisms of image systems `H₁` and `H₂` inducing the same
 morphism of schemes `f`. -/
 public theorem eventually_natural_imageSystem_comparison' (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme} (f : X ⟶ Y)
     {GX₁ GX₂ : GoodDiagram D pX} {GY₁ GY₂ : GoodDiagram D pY}
     {i₀ : I} {hX₁ : GX₁.index ≤ i₀} {hX₂ : GX₂.index ≤ i₀}
     {hY₁ : GY₁.index ≤ i₀} {hY₂ : GY₂.index ≤ i₀}
@@ -221,3 +223,4 @@ public theorem eventually_natural_imageSystem_comparison' (D : LimitNoetherianSi
     (FX.comp' H₂).ofIdComp
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

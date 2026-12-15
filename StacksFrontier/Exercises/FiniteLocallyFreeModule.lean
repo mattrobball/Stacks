@@ -22,5 +22,5 @@ being finite locally free of rank one.
 * [Stacks Project, Tag 027R](https://stacks.math.columbia.edu/tag/027R)
 -/
 
-add_to_stacks 027R "finite locally free modules" Module.IsFiniteLocallyFree
+add_to_stacks 027R "finite locally free modules" Stacks.Module.IsFiniteLocallyFree
 add_to_stacks 027R "invertible modules" Module.Invertible

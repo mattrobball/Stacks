@@ -66,9 +66,10 @@ the modules all live in a single universe `u`, following `DifferentialGradedModu
   and [Tag 09KM](https://stacks.math.columbia.edu/tag/09KM), of which it is the dual.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -374,3 +375,4 @@ theorem rightOrthogonal_acyclic_of_completeFiltration {I : DifferentialGradedMod
 end DifferentialGradedModule
 
 end
+end Stacks

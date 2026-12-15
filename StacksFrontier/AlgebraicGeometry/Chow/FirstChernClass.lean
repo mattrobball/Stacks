@@ -59,7 +59,7 @@ namespace Stacks.Chow
 `k`-cycle on `W`. -/
 abbrev FirstChernComponentCycleRule (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) : Type u :=
-  ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+  ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
     schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) →
     CycleGroup C (W.subschemeι ≫ p) k
 
@@ -71,14 +71,14 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 /-- **Stacks 02SO.** The cycle on `X` attached to an integral component `W` of delta-dimension
 `k + 1`: the pushforward along the closed immersion `W ⟶ X` of the first Chern class cycle
 on `W`. -/
-def firstChernComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def firstChernComponentCycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     CycleGroup C p k :=
   properPushforward C (W.subschemeι ≫ p) p W.subschemeι rfl k (chern W hW hDim)
 
 /-- The component cycle of `W` is supported on `W`. -/
 theorem support_firstChernComponentCycle_subset (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     Function.support (firstChernComponentCycle C p k chern W hW hDim).val ⊆
       (𝟙 X : X ⟶ X).base ⁻¹' (W.support : Set X) := by
@@ -99,7 +99,7 @@ presentation `α = ∑ n_j [W_j]` of a `(k+1)`-cycle, `F α` is the class of the
 `∑ n_j c₁(L) ∩ [W_j]`. -/
 def IsFirstChernClassCap (F : CycleGroup C p (k + 1) →+ chowGroup C p k) : Prop :=
   ∀ {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (_hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (n : J → ℤ) (α : CycleGroup C p (k + 1)),
@@ -126,7 +126,7 @@ def firstChernClassCap : CycleGroup C p (k + 1) →+ chowGroup C p k :=
 
 /-- **Stacks 02SO.** On the fundamental cycle of a single integral closed subscheme of
 delta-dimension `k + 1` the cap product is the class of the pushforward of the component cycle. -/
-theorem firstChernClassCap_integral_cycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem firstChernClassCap_integral_cycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     firstChernClassCap C p k chern
         (cycleAssociatedToClosedSubscheme C p W.subschemeι (k + 1)) =
@@ -140,7 +140,7 @@ theorem firstChernClassCap_integral_cycle (W : X.IdealSheafData) (hW : IsIntegra
 /-- **Stacks 02SO.** The locally finite component formula for the cap product: on a presentation
 `α = ∑ n_j [W_j]` the cap product is the class of `∑ n_j c₁(L) ∩ [W_j]`. -/
 theorem firstChernClassCap_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

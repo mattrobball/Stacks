@@ -696,7 +696,7 @@ the rank of `φ k` — the largest `r` with `⋀^r (φ k) ≠ 0` — is the alte
 of `φ k` has depth at least `k + 1`, that is, it is `R` or contains a regular sequence of
 length `k + 1`. -/
 @[stacks 00N1]
-public theorem LinearMap.injective_and_exact_iff_forall_rank_eq_and_le_depth_minors
+public theorem _root_.Stacks.LinearMap.injective_and_exact_iff_forall_rank_eq_and_le_depth_minors
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (e : ℕ) (n : ℕ → ℕ)
     (φ : ∀ i, (Fin (n (i + 1)) → R) →ₗ[R] (Fin (n i) → R))
     (hφ : ∀ k < e, φ k ∘ₗ φ (k + 1) = 0) :
@@ -704,7 +704,7 @@ public theorem LinearMap.injective_and_exact_iff_forall_rank_eq_and_le_depth_min
       ∀ k ≤ e, ∃ r : ℕ,
         (r : ℤ) = ∑ t ∈ Finset.range (e + 1 - k), (-1) ^ t * (n (k + 1 + t) : ℤ) ∧
         IsGreatest {j : ℕ | exteriorPower.map j (φ k) ≠ 0} r ∧
-        ((k + 1 : ℕ) : ℕ∞) ≤ Module.depth R (Ideal.span {x : R |
+        ((k + 1 : ℕ) : ℕ∞) ≤ Stacks.Module.depth R (Ideal.span {x : R |
           ∃ (ρ : Fin r → Fin (n k)) (γ : Fin r → Fin (n (k + 1))),
             ((LinearMap.toMatrix' (φ k)).submatrix ρ γ).det = x}) R :=
   Stacks.Depth.BuchsbaumEisenbud.solution e n φ hφ

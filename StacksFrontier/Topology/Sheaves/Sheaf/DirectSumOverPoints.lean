@@ -58,6 +58,7 @@ The complete statement of tag 006Y, both clauses, is
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace TopCat Opposite CategoryTheory
 
 universe u
@@ -230,3 +231,4 @@ theorem directSumOverPointsPresheaf_not_isSheaf_in_general_and_isSheaf_of_isComp
       ∀ (M : X → Type u) [∀ x, AddCommGroup (M x)], (directSumOverPointsPresheaf M).IsSheaf :=
   ⟨directSumOverPointsPresheaf_not_isSheaf_in_general,
     fun _ hX M _ => directSumOverPointsPresheaf_isSheaf_of_isCompact hX M⟩
+end Stacks

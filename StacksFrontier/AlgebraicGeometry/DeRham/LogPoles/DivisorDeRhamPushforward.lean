@@ -34,13 +34,15 @@ de Rham complex of `Y`, and the underlying map of the restriction is
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
 
 /-- **The underlying complex of abelian sheaves of `i_*Ω^•_{Y/S}` is the direct image of that of
 `Ω^•_{Y/S}`**: the identity in every degree. -/
@@ -69,8 +71,9 @@ theorem toSheaf_divisorRestrictionBase_comp_divisorDeRhamAbIso :
   refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun U =>
     AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => ?_)))
   exact congrArg (fun φ : relativeDifferentialForms f (n : ℤ) ⟶
-      (Scheme.Modules.pushforward I.subschemeι).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj
         (relativeDifferentialForms (I.subschemeι ≫ f) (n : ℤ)) => φ.app U.unop x)
     (Stacks.DeRham.FormsGenerators.formsDirectImageComparison_eq f I.subschemeι (n : ℤ))
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

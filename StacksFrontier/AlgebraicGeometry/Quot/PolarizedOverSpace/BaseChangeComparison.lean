@@ -23,16 +23,18 @@ fibre product itself. The two are identified by the canonical isomorphism, natur
   `fibreComparisonIso` are natural in the point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  AlgebraicSpaces.fiberProduct Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd
+  AlgebraicSpaces.fiberProduct Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd
   Grpd.forgetToCat MorphismProperty
 
 variable {B : BigFppfSite.{u}} {T : AlgebraicSpaces B integerBase (hZ B)}
@@ -50,7 +52,7 @@ variable (ξ : PolarizedSpacesOver B T)
 /-- The canonical isomorphism from the scheme representing the fibre product to the presheaf
 fibre product. -/
 abbrev fibreIsoPullback (a : (Points T).obj) :
-    yoneda.obj (fibreScheme ξ a) ≅ pullback (SpacesOverSpace.pointMap a).hom (familyMap ξ).hom :=
+    yoneda.obj (fibreScheme ξ a) ≅ Limits.pullback (SpacesOverSpace.pointMap a).hom (familyMap ξ).hom :=
   (isPullback_fibre ξ a).flip.isoPullback
 
 /-- The isomorphism `fibreIsoPullback` followed by the first projection is the image under
@@ -158,3 +160,4 @@ end Comparison
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

@@ -58,17 +58,19 @@ of `RelativeDescentHomDescentModel.lean`.
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -77,9 +79,9 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The spelling bridge.**  The functor `ε^*` of `RelativeDescentHomDescentZariski.lean`, with
 its categories of modules spelled as in the derived pullbacks, is
@@ -117,26 +119,26 @@ theorem bijective_zariskiEtaleDerived_map (T : BigFppfOver B S hS)
       (structureSheafRing ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace)) i).obj
         ω').IsQuasicoherent) :
     Function.Bijective (fun φ : ω ⟶ ω' => (zariskiEtaleDerived B S hS T).map φ) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
+  have := SmallEtale.derivedAssociatedModule_isEquivalence.{u + 1}
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
-  have : (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  have : (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor).Additive :=
     additive_representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  have : PreservesFiniteLimits (_root_.AlgebraicGeometry.SmallEtale.associatedModule
+  have : PreservesFiniteLimits (SmallEtale.associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor) :=
     preservesFiniteLimits_representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  have : PreservesFiniteColimits (_root_.AlgebraicGeometry.SmallEtale.associatedModule
+  have : PreservesFiniteColimits (SmallEtale.associatedModule
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
         (representedSmallEtaleModuleEquivalence B S hS T).functor) :=
     preservesFiniteColimits_representedAssociatedModule B S hS T
       (isAlgebraicSpace_yoneda B S hS T)
   let c := Stacks.DerivedGlueing.mapDerivedCategoryCompIso
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (representedSmallEtaleModuleEquivalence B S hS T).functor
-  let F := _root_.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{u + 1}
+  let F := SmallEtale.derivedAssociatedModule.{u + 1}
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
   let ω₀ : (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)).FullSubcategory := ⟨ω, hω⟩
@@ -189,7 +191,7 @@ end RepresentedDerivedPullbackComparison
 
 namespace RelativeDescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
   [IsDirected I (· ≤ ·)] {D : RelativeDescentSituation B S hS hZ I} {Z' : BigAffineFppf B S hS}
 
 /-- **The pullback of an object of `D_QCoh(𝒪_{X₀})` to the model of `X₀` is `ε^*` of an object
@@ -272,3 +274,5 @@ theorem homDescent_of_zariskiModelHomDescent_of_quasicoherent (K L : D.InitialDe
 end RelativeDescentSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

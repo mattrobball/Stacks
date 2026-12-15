@@ -57,6 +57,7 @@ does not include finite generation, finiteness is stated separately alongside it
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 section ProjectiveFreeComplement
@@ -274,7 +275,7 @@ end FiniteFreeSummandContainingElement
 
 section UnimodularElement
 
-open Submodule
+open _root_.Submodule
 
 /-- Evaluation of a linear functional at a fixed element, as a linear map on the dual. -/
 private def evalAt {R P : Type*} [CommRing R] [AddCommGroup P] [Module R P]
@@ -1350,3 +1351,4 @@ theorem free_of_countablyGenerated_projective_of_localization_not_finite
   countablyGenerated_propertyP_free hP (propertyP_of_projective_large hR hPinf)
 
 end BigProjectivesAreFree
+end Stacks

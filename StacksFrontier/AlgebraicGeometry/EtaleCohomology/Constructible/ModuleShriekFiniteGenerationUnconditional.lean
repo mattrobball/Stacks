@@ -42,29 +42,29 @@ namespace AlgebraicGeometry
 
 section GeneralRing
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
-attribute [local instance] smallEtaleHasColimitsOfSizeModuleMax
-  SmallEtale.isRightAdjointPushforward_moduleCat SmallEtale.hasWeakSheafifyOver_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleHasColimitsOfSizeModuleMax
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat
 
-attribute [local instance 2000] wEqualsLocallyBijectiveModuleMax
+attribute [local instance 2000] Stacks.AlgebraicGeometry.wEqualsLocallyBijectiveModuleMax
 
-attribute [local instance] hasProductsModuleMax hasLimitsOfSizeModuleMax
+attribute [local instance] Stacks.AlgebraicGeometry.hasProductsModuleMax Stacks.AlgebraicGeometry.hasLimitsOfSizeModuleMax
 
 variable [IsNoetherianRing Λ]
 
 variable [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 
-attribute [local instance] smallEtaleHasSheafifyModuleMax
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleHasSheafifyModuleMax
 
 end GeneralRing
 
 section SelfRing
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
   [IsNoetherianRing Λ] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 
-attribute [local instance] smallEtaleHasSheafifyModuleMax
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleHasSheafifyModuleMax
 
 end SelfRing
 

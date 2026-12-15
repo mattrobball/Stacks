@@ -39,13 +39,14 @@ the same derived direct image (`AlgebraicGeometry.Scheme.Hom.formsDirectImageIso
 * [Stacks Project, Tag 0E7D](https://stacks.math.columbia.edu/tag/0E7D)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -55,13 +56,14 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
 /-- `R^qf_*Ω^p_{X/S} = 0` for `q > n` ([Stacks, Tag 0E7D]), in the form of the right derived
 functors of `f_*`. -/
 theorem isZero_rightDerivedPlus_relativeDifferentialForms (p i : ℤ) (hi : (D.n : ℤ) < i) :
-    IsZero (((Scheme.Modules.pushforward D.f).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward D.f) i)).obj
       (Scheme.Hom.relativeDifferentialForms D.f p)) := by
   have : (Scheme.Hom.relativeDifferentialForms D.f p).IsQuasicoherent := by
     rcases lt_or_ge p 0 with hp | hp
@@ -77,7 +79,7 @@ theorem isZero_rightDerivedPlus_relativeDifferentialForms (p i : ℤ) (hi : (D.n
 /-- `R^qf_*Ω^p_{X/S} = 0` for `q > n`: `Rf_*Ω^p_{X/S}` lies in degrees `≤ n`
 ([Stacks, Tag 0E7D]). -/
 theorem isLE_derivedPushforward_formsInDegreeZero (p : ℤ) :
-    ((Stacks.Duality.derivedPushforward D.f).obj (D.f.formsInDegreeZero p)).IsLE D.n := by
+    ((Stacks.Duality.derivedPushforward D.f).obj ((Scheme.Hom.formsInDegreeZero D.f p))).IsLE D.n := by
   have h := Stacks.AlgebraicGeometry.TopDegreeBaseChange.isLE_derivedPushforward_singleFunctor
     D.f.toLRSHom.toShHom (Scheme.Hom.relativeDifferentialForms D.f p) D.n
     (D.isZero_rightDerivedPlus_relativeDifferentialForms p)
@@ -132,12 +134,12 @@ theorem isLE_deRhamDirectImageTop : D.deRhamDirectImageTop.IsLE 0 := by
     obtain ⟨p, hp, rfl⟩ := D.exists_eq_of_not_isZero_deRhamCx_extend_X i hi
     have h := D.isLE_derivedPushforward_formsInDegreeZero p
     have h' : DerivedCategory.TStructure.t.IsLE
-        ((derivedPushforward D.f.toLRSHom.toShHom).obj (D.f.formsInDegreeZero p)) (2 * D.n - p) :=
+        ((derivedPushforward D.f.toLRSHom.toShHom).obj ((Scheme.Hom.formsInDegreeZero D.f p))) (2 * D.n - p) :=
       DerivedCategory.TStructure.t.isLE_of_le
-        ((Stacks.Duality.derivedPushforward D.f).obj (D.f.formsInDegreeZero p)) D.n (2 * D.n - p)
+        ((Stacks.Duality.derivedPushforward D.f).obj ((Scheme.Hom.formsInDegreeZero D.f p))) D.n (2 * D.n - p)
         (by omega)
     exact DerivedCategory.TStructure.t.isLE_of_iso
-      (D.f.formsDirectImageIso p ≪≫ (derivedPushforward (inverseImageBaseProjection D.f)).mapIso
+      ((Scheme.Hom.formsDirectImageIso D.f p) ≪≫ (derivedPushforward (inverseImageBaseProjection D.f)).mapIso
         ((DerivedCategory.singleFunctor _ 0).mapIso
           (D.deRhamCx.extendXIso ComplexShape.embeddingUpNat (by simp)).symm)) _
   have h := StacksDraft.ExtremalDegrees.isLE_map_Q_of_terms
@@ -148,7 +150,7 @@ theorem isLE_deRhamDirectImageTop : D.deRhamDirectImageTop.IsLE 0 := by
 /-- `Rf_*(Ω^n_{X/S}[n])` lies in degrees `≤ 0`. -/
 theorem isLE_derivedPushforward_formsTop :
     ((Stacks.Duality.derivedPushforward D.f).obj
-      ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧)).IsLE 0 := by
+      (((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧)).IsLE 0 := by
   let := Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCommShift
     D.f.toLRSHom.toShHom
   exact isLE_obj_shift_of_isLE _ _ _ (D.isLE_derivedPushforward_formsInDegreeZero D.n)
@@ -156,3 +158,4 @@ theorem isLE_derivedPushforward_formsTop :
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

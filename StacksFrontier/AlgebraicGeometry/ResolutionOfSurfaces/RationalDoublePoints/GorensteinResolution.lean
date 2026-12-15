@@ -34,13 +34,15 @@ over the closed point (every stage being normal, the normalization does nothing)
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -60,8 +62,8 @@ theorem exists_singularPointBlowupChain_isRegular_of_isGorensteinLocalRing
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
     (hcompl : IsNormalRing (AdicCompletion (maximalIdeal A) A))
     (hgor : letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsRationalDoublePointStageNoetherian (Spec (.of A)) Y f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsRationalDoublePointStageNoetherian (AlgebraicGeometry.Spec (.of A)) Y f ∧
         IsRegular Y :=
   exists_chains_isRegular_of_blowUpProperties rationalDoublePointBlowUpProperties
     RationalDoublePointSituation.wellFounded_blowUpRel A hN hdim hrat hcompl hgor
@@ -74,8 +76,8 @@ theorem exists_normalizedPointBlowupChain_isRegular_of_isGorensteinLocalRing
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A)
     (hcompl : IsNormalRing (AdicCompletion (maximalIdeal A) A))
     (hgor : letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
         {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y := by
   obtain ⟨Y, f, hc, hreg⟩ :=
     exists_singularPointBlowupChain_isRegular_of_isGorensteinLocalRing A hN hdim hrat hcompl hgor
@@ -85,3 +87,4 @@ theorem exists_normalizedPointBlowupChain_isRegular_of_isGorensteinLocalRing
 end AlgebraicGeometry
 
 end
+end Stacks

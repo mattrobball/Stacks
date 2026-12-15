@@ -62,7 +62,7 @@ With that in hand the tower comparison is two whiskerings of the given presentat
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Opposite
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 open Stacks.LocalCohomologyTilde (globalToBase)
 

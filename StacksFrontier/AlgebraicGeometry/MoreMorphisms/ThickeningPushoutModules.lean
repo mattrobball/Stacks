@@ -94,16 +94,16 @@ variable {X X' Y V' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
   (g : V' ⟶ pushout i f)
 
 /-- The restriction `V = Y ×_{Y'} V' ⟶ V'`. -/
-noncomputable abbrev targetRestriction : pullback (pushout.inr i f) g ⟶ V' :=
+noncomputable abbrev targetRestriction : Limits.pullback (pushout.inr i f) g ⟶ V' :=
   pullback.snd _ _
 
 /-- The restriction `U' = X' ×_{Y'} V' ⟶ V'`. -/
-noncomputable abbrev ambientRestriction : pullback (pushout.inl i f) g ⟶ V' :=
+noncomputable abbrev ambientRestriction : Limits.pullback (pushout.inl i f) g ⟶ V' :=
   pullback.snd _ _
 
 /-- The restriction `U = X ×_{Y'} V' ⟶ V`, induced by `f : X ⟶ Y`. -/
 noncomputable def commonToTarget :
-    pullback (i ≫ pushout.inl i f) g ⟶ pullback (pushout.inr i f) g :=
+    Limits.pullback (i ≫ pushout.inl i f) g ⟶ Limits.pullback (pushout.inr i f) g :=
   pullback.lift (pullback.fst (i ≫ pushout.inl i f) g ≫ f)
     (pullback.snd (i ≫ pushout.inl i f) g) (by
       rw [Category.assoc, ← pushout.condition]
@@ -111,7 +111,7 @@ noncomputable def commonToTarget :
 
 /-- The restriction `U = X ×_{Y'} V' ⟶ U'`, induced by the thickening `i`. -/
 noncomputable def commonToAmbient :
-    pullback (i ≫ pushout.inl i f) g ⟶ pullback (pushout.inl i f) g :=
+    Limits.pullback (i ≫ pushout.inl i f) g ⟶ Limits.pullback (pushout.inl i f) g :=
   pullback.lift (pullback.fst (i ≫ pushout.inl i f) g ≫ i)
     (pullback.snd (i ≫ pushout.inl i f) g) (by
       rw [Category.assoc]
@@ -162,9 +162,9 @@ theorem overlapComparison_eq :
 restrictions to `U`. -/
 structure GluingTriple where
   /-- The module on `V = Y ×_{Y'} V'`. -/
-  target : (pullback (pushout.inr i f) g).Modules
+  target : (Limits.pullback (pushout.inr i f) g).Modules
   /-- The module on `U' = X' ×_{Y'} V'`. -/
-  ambient : (pullback (pushout.inl i f) g).Modules
+  ambient : (Limits.pullback (pushout.inl i f) g).Modules
   /-- The comparison of the two restrictions to `U = X ×_{Y'} V'`. -/
   comparison : (Scheme.Modules.pullback (commonToTarget i f g)).obj target ≅
     (Scheme.Modules.pullback (commonToAmbient i f g)).obj ambient
@@ -252,11 +252,11 @@ theorem isFinitePresentation_baseChangeTripleFunctor_obj (hi : IsThickening i) [
 /-! ### Quasi-coherent modules flat over the base -/
 
 /-- The projection `V = Y ×_{Y'} V' ⟶ Y`, the base change of `g` along `Y ⟶ Y'`. -/
-noncomputable abbrev targetBase : pullback (pushout.inr i f) g ⟶ Y :=
+noncomputable abbrev targetBase : Limits.pullback (pushout.inr i f) g ⟶ Y :=
   pullback.fst _ _
 
 /-- The projection `U' = X' ×_{Y'} V' ⟶ X'`, the base change of `g` along `X' ⟶ Y'`. -/
-noncomputable abbrev ambientBase : pullback (pushout.inl i f) g ⟶ X' :=
+noncomputable abbrev ambientBase : Limits.pullback (pushout.inl i f) g ⟶ X' :=
   pullback.fst _ _
 
 variable {i f g}
@@ -541,7 +541,7 @@ private theorem finiteType_restrict_affine (hi : IsThickening i) [IsAffineHom f]
         (Module.compHom.toLinearEquiv E.symm.commRingCatIsoToRingEquiv).symm
     have : Module.Flat base.fibreProduct Γ(M.obj, U) :=
       Module.Flat.trans _ Γ(pushout i f, W) _
-    let L := affineSectionsLinearEquiv M.obj hU
+    let L := AlgebraicGeometry.affineSectionsLinearEquiv M.obj hU
     apply Module.Flat.of_linearEquiv
       (show ((ModuleCat.restrictScalars s.toD').obj
         ((moduleSpecΓFunctor (R := Γ(V', U))).obj N)) ≃ₗ[base.fibreProduct] Γ(M.obj, U) from
@@ -639,7 +639,7 @@ private theorem affineSections_of_isFinitePresentation
     {Z : Scheme.{u}} (M : Z.Modules) [M.IsQuasicoherent] [M.IsFinitePresentation]
     {U : Z.Opens} (hU : IsAffineOpen U) :
     Module.FinitePresentation Γ(Z, U) Γ(M, U) :=
-  (affineSectionsLinearEquiv M hU).finitePresentation_iff.mp
+  (AlgebraicGeometry.affineSectionsLinearEquiv M hU).finitePresentation_iff.mp
     (finitePresentation_sections_of_openImmersion M hU.fromSpec)
 
 /-- A finite presentation can be transported along an isomorphism of modules. -/
@@ -753,7 +753,7 @@ private theorem finitePresentation_of_affineSections
   let N := M.restrict j
   have hA : Module.FinitePresentation Γ(Z, U)
       ((modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)) :=
-    (affineSectionsLinearEquiv M hU).finitePresentation_iff.mpr hM
+    (AlgebraicGeometry.affineSectionsLinearEquiv M hU).finitePresentation_iff.mpr hM
   have : N.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j M
   let eN : tilde ((modulesSpecToSheaf.obj N).presheaf.obj (.op ⊤)) ≅ N := asIso N.fromTildeΓ
   have hExists : ∃ P : N.Presentation, P.IsFinite := by
@@ -869,7 +869,7 @@ theorem affinePullbackChart_isPushout
   let : IsAffine YW.toScheme := hYW
   let : IsAffine T.toScheme := hT
   let : IsAffine W.toScheme := hW
-  have hZ : IsAffineOpen Z := isAffineOpen_inf_preimage u v (le_refl YW) hWT
+  have hZ : IsAffineOpen Z := AlgebraicGeometry.isAffineOpen_inf_preimage u v (le_refl YW) hWT
   let : IsAffine Z.toScheme := hZ
   have hres : IsPullback
       ((pullback.fst u v).resLE YW Z inf_le_left)
@@ -914,14 +914,14 @@ private theorem finitePresentation_tensor_of_affinePullback
   let : IsAffine YW.toScheme := hYW
   let : IsAffine T.toScheme := hT
   let : IsAffine W.toScheme := hW
-  have hZ : IsAffineOpen Z := isAffineOpen_inf_preimage u v (le_refl YW) hWT
+  have hZ : IsAffineOpen Z := AlgebraicGeometry.isAffineOpen_inf_preimage u v (le_refl YW) hWT
   let N := (Scheme.Modules.pullback (pullback.snd u v)).obj M
   let : N.IsFinitePresentation := hM
   have : N.IsQuasicoherent :=
     ⟨⟨(SheafOfModules.IsFinitePresentation.exists_quasicoherentData N).choose⟩⟩
   have hN := affineSections_of_isFinitePresentation N hZ
-  let eN := affinePullbackSectionsBaseChangeIso (pullback.snd u v) M hT hZ inf_le_right
-  have hN' : Module.FinitePresentation Γ(pullback u v, Z)
+  let eN := AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (pullback.snd u v) M hT hZ inf_le_right
+  have hN' : Module.FinitePresentation Γ(Limits.pullback u v, Z)
       ((ModuleCat.extendScalars ((pullback.snd u v).appLE T Z inf_le_right).hom).obj
         (ModuleCat.of Γ(A, T) Γ(M, T))) :=
     eN.toLinearEquiv.finitePresentation_iff.mpr hN

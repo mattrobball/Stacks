@@ -55,12 +55,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 sections `f.app U`: there the pullback of a section is the image of the section under the unit of
 `f^* ⊣ f_*` (`Stacks.Conormal.pullbackSection_self`), and that unit is a morphism of
 `𝒪_X`-modules. -/
-public theorem pullbackSection_preimage_smul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection_preimage_smul {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
     (U : X.Opens) (r : X.ringCatSheaf.obj.obj (op U)) (a : F.val.obj (op U)) :
-    pullbackSection f F U (f ⁻¹ᵁ U) le_rfl (r • a) =
+    Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl (r • a) =
       (show Y.ringCatSheaf.obj.obj (op (f ⁻¹ᵁ U)) from
           (f.app U).hom r) •
-        pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a := by
+        Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f F U (f ⁻¹ᵁ U) le_rfl a := by
   rw [Stacks.Conormal.pullbackSection_self f F U (r • a),
     Stacks.Conormal.pullbackSection_self f F U a]
   exact (((pullbackPushforwardAdjunction f).unit.app F).val.app (op U)).hom.map_smul r a

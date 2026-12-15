@@ -22,6 +22,7 @@ is therefore killed by a change of `u`, and then `r` may be chosen with target `
   `v₀ ∘ u` to `vₗ ∘ u`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -379,3 +380,4 @@ end NerveDatum
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

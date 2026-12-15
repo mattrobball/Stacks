@@ -30,7 +30,7 @@ deduces it from the trace formula over the finite extensions of `k` inside `k̄`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -38,22 +38,22 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+  [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **The trace formula for `(π_X^*)^N` from the trace formula over the finite extensions.** Let
 `F` be an ℓ-adic sheaf on a separated scheme `X` of finite type over a finite field `k` with
@@ -65,7 +65,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
 theorem LAdicSheaf.finsum_trace_pow_eq_of_traceFormula (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (htr : ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
       [Algebra k' kbar] [IsScalarTower k k' kbar] [CharP k' p]
-      [IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
+      [AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f k').obj] (q' : ℕ)
       (hcard' : Fintype.card k' = p ^ q'),
       ∑ᶠ (y : closedPoints (fieldExtensionScheme B X f k').obj)
           (_ : residueDegree (pullback.snd f (specAlgebraMap k k')) y.val = 1),
@@ -103,22 +103,22 @@ theorem LAdicSheaf.finsum_trace_pow_eq_of_traceFormula (F : LAdicSheaf.{u, u + 1
 
 section Curve
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+  [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **On a smooth curve the alternating sum of traces runs over `i ∈ {0, 1, 2}`**: for `X` smooth
 of relative dimension one over `k` and `k̄` an algebraic closure of `k`, `Hⁱ_c(X_k̄, F ⊗ Q_ℓ)`

@@ -101,7 +101,7 @@ private theorem overFunctor_eq_map {U Y : C} (G : Over U ⥤ Over Y)
   simpa using Functor.congr_hom hG φ
 
 private abbrev OverMapRep (U : C) (g : U ⟶ Y) (f : X ⟶ Y) :=
-  TwoFibreProductOver (Over.forget U) (Over.forget X) (Over.forget Y)
+  CategoryTheory.TwoFibreProductOver (Over.forget U) (Over.forget X) (Over.forget Y)
     (Over.map g) (Over.map f)
 
 private noncomputable abbrev OverMapRep.sliceBase (U : C) (g : U ⟶ Y) (f : X ⟶ Y) : Over U :=
@@ -146,7 +146,7 @@ private noncomputable def OverMapRep.toSlice {U : C} (g : U ⟶ Y) (f : X ⟶ Y)
 
 private theorem OverMapRep.toSlice_over {U : C} (g : U ⟶ Y) (f : X ⟶ Y) :
     OverMapRep.toSlice g f ⋙ Over.forget (OverMapRep.sliceBase U g f) =
-      TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
+      CategoryTheory.TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
         (Over.map g) (Over.map f) := by
   refine CategoryTheory.Functor.ext (fun P => ?_) ?_
   · rfl
@@ -206,7 +206,7 @@ private theorem OverMapRep.toSlice_faithful {U : C} (g : U ⟶ Y) (f : X ⟶ Y) 
     apply Over.OverMorphism.ext
     have : IsIso P.iso.hom.left := inferInstanceAs (IsIso ((Over.forget Y).map P.iso.hom))
     exact (cancel_epi P.iso.hom.left).1 (hφ.symm.trans hψ)
-  exact TwoFibreProductOver.Hom.ext' ha hb
+  exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb
 
 private theorem OverMapRep.toSlice_full {U : C} (g : U ⟶ Y) (f : X ⟶ Y) :
     (OverMapRep.toSlice g f).Full := by
@@ -237,7 +237,7 @@ private theorem OverMapRep.toSlice_full {U : C} (g : U ⟶ Y) (f : X ⟶ Y) :
     apply Over.OverMorphism.ext
     simp only [Over.comp_left, Over.map_map_left]
     simp [b]
-  exact ⟨TwoFibreProductOver.Hom.mk' a b hbase hw, Over.OverMorphism.ext rfl⟩
+  exact ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b hbase hw, Over.OverMorphism.ext rfl⟩
 
 private theorem OverMapRep.to_from_hom {U : C} (g : U ⟶ Y) (f : X ⟶ Y)
     (Z : Over (OverMapRep.sliceBase U g f)) :
@@ -249,8 +249,8 @@ private theorem OverMapRep.to_from_hom {U : C} (g : U ⟶ Y) (f : X ⟶ Y)
       OverMapRep.sliceBase] using (Over.w Z.hom).symm
 
 private theorem OverMapRep.verticalPreimages {U : C} (g : U ⟶ Y) (f : X ⟶ Y) :
-    Functor.HasVerticalPreimages
-      (TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
+    CategoryTheory.Functor.HasVerticalPreimages
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
         (Over.map g) (Over.map f))
       (Over.forget (OverMapRep.sliceBase U g f)) (OverMapRep.toSlice g f) := by
   intro Z
@@ -268,13 +268,13 @@ private theorem OverMapRep.verticalPreimages {U : C} (g : U ⟶ Y) (f : X ⟶ Y)
   simp [α]
 
 private noncomputable def OverMapRep.isEquivalenceOver {U : C} (g : U ⟶ Y) (f : X ⟶ Y) :
-    Functor.IsEquivalenceOver
-      (TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
+    CategoryTheory.Functor.IsEquivalenceOver
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
         (Over.map g) (Over.map f))
       (Over.forget (OverMapRep.sliceBase U g f)) (OverMapRep.toSlice g f) := by
   letI := OverMapRep.toSlice_full g f
   letI := OverMapRep.toSlice_faithful g f
-  exact Functor.isEquivalenceOver_of_exists_vertical_iso
+  exact CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso
     (OverMapRep.toSlice_over g f) (OverMapRep.verticalPreimages g f)
 
 /-- An isomorphism lying over an identity, and its inverse, map to `eqToHom`s. -/
@@ -289,7 +289,7 @@ private theorem map_iso_eq_eqToHom_of_isHomLift_id {𝒳 𝒮 : Type*} [Category
 private noncomputable def OverMapRep.sliceEquivalenceOver {U : C} (g : U ⟶ Y)
     (f : X ⟶ Y) :
     StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) (Over.forget X) (Over.forget Y)
         (Over.map g) (Over.map f)) (Over.forget (OverMapRep.sliceBase U g f)) := by
   let e := OverMapRep.isEquivalenceOver g f
   refine

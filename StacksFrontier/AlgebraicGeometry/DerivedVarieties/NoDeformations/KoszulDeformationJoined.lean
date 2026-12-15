@@ -42,13 +42,15 @@ adds no mathematics to it.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -77,3 +79,4 @@ public theorem exists_koszulDescription_of_fibrewise_koszul
 end AlgebraicGeometry
 
 end
+end Stacks

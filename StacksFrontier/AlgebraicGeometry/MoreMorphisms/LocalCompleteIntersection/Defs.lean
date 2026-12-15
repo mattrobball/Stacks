@@ -49,6 +49,7 @@ comparison between the two is not made here, and nothing below depends on it.
 * [The Stacks Project, Definition 31.21.4 (063J)](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -57,43 +58,45 @@ open Stacks.AlgebraicGeometry.RegularIdealSheaf
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 069F, part (1).** A morphism of schemes `f : X ⟶ S` is *Koszul at* `x : X` if it is
 of finite type at `x` and there are an open neighbourhood `U` of `x`, a scheme `P` smooth over
 `S` and a Koszul-regular immersion `i : U ⟶ P` through which the restriction of `f` to `U`
 factors. -/
 @[stacks 069F "part (1): Koszul at a point", sga "6 VIII 1.1" "at a point"]
-def KoszulAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
+def KoszulAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
   finiteTypeAt f x ∧
-    ∃ (U : X.Opens) (_ : x ∈ U) (P : Scheme.{u}) (i : U.toScheme ⟶ P) (π : P ⟶ S)
-      (hi : IsImmersion i),
-      let : IsImmersion i := hi
-      IsKoszulRegularImmersion i ∧ Smooth π ∧ U.ι ≫ f = i ≫ π
+    ∃ (U : X.Opens) (_ : x ∈ U) (P : AlgebraicGeometry.Scheme.{u}) (i : U.toScheme ⟶ P) (π : P ⟶ S)
+      (hi : AlgebraicGeometry.IsImmersion i),
+      let : AlgebraicGeometry.IsImmersion i := hi
+      IsKoszulRegularImmersion i ∧ AlgebraicGeometry.Smooth π ∧ U.ι ≫ f = i ≫ π
 
 /-- **Stacks 069F, part (2).** A *local complete intersection morphism*, also called a *Koszul
 morphism*, is a morphism of schemes that is Koszul at every point of its source. -/
 @[stacks 069F "part (2): local complete intersection morphism", sga "6 VIII 1.1"]
-def IsLocalCompleteIntersectionMorphism {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+def IsLocalCompleteIntersectionMorphism {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
   ∀ x : X, KoszulAt f x
 
 /-- A morphism of schemes is a local complete intersection morphism exactly when it is Koszul at
 every point of its source; this is Stacks 069F, part (2), unfolded. -/
-theorem isLocalCompleteIntersection_iff {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem isLocalCompleteIntersection_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     IsLocalCompleteIntersectionMorphism f ↔ ∀ x : X, KoszulAt f x :=
   Iff.rfl
 
 /-- A morphism that is a local complete intersection morphism is Koszul at each of its points;
 this is Stacks 069F, part (2), in its elimination form. -/
-theorem IsLocalCompleteIntersectionMorphism.koszulAt {X S : Scheme.{u}} {f : X ⟶ S}
+theorem IsLocalCompleteIntersectionMorphism.koszulAt {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : IsLocalCompleteIntersectionMorphism f) (x : X) : KoszulAt f x :=
   hf x
 
 /-- Being Koszul at a point implies finite type at that point, since the latter is part of the
 definition in Stacks 069F, part (1). -/
-theorem KoszulAt.finiteTypeAt {X S : Scheme.{u}} {f : X ⟶ S} {x : X} (hx : KoszulAt f x) :
+theorem KoszulAt.finiteTypeAt {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {x : X} (hx : KoszulAt f x) :
     AlgebraicGeometry.finiteTypeAt f x :=
   hx.1
 
 end AlgebraicGeometry
 
 end
+end Stacks

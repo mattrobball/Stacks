@@ -18,11 +18,13 @@ sheaves of modules. The universe of the module sections is arbitrary.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u u' t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}]
@@ -55,3 +57,4 @@ theorem exact_of_locally_exists_preimage (S : ShortComplex (SheafOfModules.{t} R
   exact (ConcreteCategory.congr_hom (S.iCycles.val.naturality a.op) s).symm
 
 end SheafOfModules
+end Stacks

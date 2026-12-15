@@ -76,33 +76,33 @@ def pullbackSectionsGenerator {X Y : Over S} (g : X ⟶ Y)
 pullback map of sections of Tag 03DS. -/
 theorem pullbackSectionsGenerator_val {X Y : Over S} (g : X ⟶ Y)
     (s : GeneratorSections Y.left.toRingedSpace ((Scheme.Modules.pullback Y.hom).obj L) ⊤) :
-    (pullbackSectionsGenerator L hL g s).val = pullbackSectionsMap L g s.val := by
+    (pullbackSectionsGenerator L hL g s).val = AlgebraicGeometry.pullbackSectionsMap L g s.val := by
   rw [Stacks.Sites.pullbackSectionsMap_eq_topUnitMap]
   rfl
 
 /-- The pullback map of sections of Tag 03DS along an identity is the identity. -/
 theorem pullbackSectionsMap_id_apply (T : Over S)
     (m : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)) :
-    pullbackSectionsMap L (𝟙 T) m = m :=
-  congrArg (fun φ => φ m) ((quasiCoherentPresheafConstruction S L).functor.map_id (op T))
+    AlgebraicGeometry.pullbackSectionsMap L (𝟙 T) m = m :=
+  congrArg (fun φ => φ m) ((AlgebraicGeometry.quasiCoherentPresheafConstruction S L).functor.map_id (op T))
 
 /-- The pullback maps of sections of Tag 03DS compose. -/
 theorem pullbackSectionsMap_comp_apply {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z)
     (m : Γ((Scheme.Modules.pullback Z.hom).obj L, ⊤)) :
-    pullbackSectionsMap L (f ≫ g) m = pullbackSectionsMap L f (pullbackSectionsMap L g m) :=
-  congrArg (fun φ => φ m) ((quasiCoherentPresheafConstruction S L).functor.map_comp g.op f.op)
+    AlgebraicGeometry.pullbackSectionsMap L (f ≫ g) m = AlgebraicGeometry.pullbackSectionsMap L f (AlgebraicGeometry.pullbackSectionsMap L g m) :=
+  congrArg (fun φ => φ m) ((AlgebraicGeometry.quasiCoherentPresheafConstruction S L).functor.map_comp g.op f.op)
 
 /-- **A universal generator** of the pullback of `L` to a scheme `T` over `S`: a global section
 of `T^*L` whose pullback to every scheme `V` over `T` is a global generator of `V^*L`, in the
 sense that multiplication by it is a bijection `Γ(V, 𝒪_V) → Γ(V, V^*L)`. -/
 def IsUniversalGenerator {T : Over S} (s : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)) : Prop :=
   ∀ ⦃V : Over S⦄ (g : V ⟶ T),
-    Function.Bijective (fun r : Γ(V.left, ⊤) => r • pullbackSectionsMap L g s)
+    Function.Bijective (fun r : Γ(V.left, ⊤) => r • AlgebraicGeometry.pullbackSectionsMap L g s)
 
 /-- A universal generator pulls back to a universal generator. -/
 theorem IsUniversalGenerator.pullbackSectionsMap {T T' : Over S} (f : T ⟶ T')
     {s : Γ((Scheme.Modules.pullback T'.hom).obj L, ⊤)} (hs : IsUniversalGenerator L s) :
-    IsUniversalGenerator L (pullbackSectionsMap L f s) := fun V g => by
+    IsUniversalGenerator L (Stacks.AlgebraicGeometry.pullbackSectionsMap L f s) := fun V g => by
   simpa only [pullbackSectionsMap_comp_apply] using hs (g ≫ f)
 
 /-- A universal generator generates the global sections. -/
@@ -115,7 +115,7 @@ theorem IsUniversalGenerator.bijective {T : Over S}
 theorem IsUniversalGenerator.unit_smul {T : Over S}
     {s : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)} (hs : IsUniversalGenerator L s)
     (a : (Γ(T.left, ⊤))ˣ) : IsUniversalGenerator L ((a : Γ(T.left, ⊤)) • s) := fun V g => by
-  rw [pullbackSectionsMap_smul]
+  rw [AlgebraicGeometry.pullbackSectionsMap_smul]
   exact Stacks.Cohomology.Generators.generator_smul_unit _ (hs g)
     (Units.map g.left.appTop.hom.toMonoidHom a)
 
@@ -136,9 +136,9 @@ private theorem isSheaf_fpqc_quasiCoherentPresheafFunctor_forget
     (hL : Stacks.SheafOfModules.IsInvertible S.presheaf
       (Stacks.RingedSpace.structureRingSheaf S.toRingedSpace).property L) :
     Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S L ⋙ CategoryTheory.forget AddCommGrpCat.{u}) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S L ⋙ CategoryTheory.forget AddCommGrpCat.{u}) :=
   have : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
-  Presheaf.isSheaf_comp_of_isSheaf _ _ _ (quasiCoherentPresheaf_isSheaf_fpqc' S L)
+  Presheaf.isSheaf_comp_of_isSheaf _ _ _ (AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc' S L)
 
 include hL in
 /-- **Generation of global sections is fpqc local.** If `t` is a global section of `V^*L` whose
@@ -148,11 +148,11 @@ on the schemes over `S` (Tag 03DT), so this is the sheaf condition for multiplic
 theorem bijective_smul_of_covering {V : Over S} (t : Γ((Scheme.Modules.pullback V.hom).obj L, ⊤))
     (R : Sieve V) (hR : R ∈ (Scheme.fpqcTopology.{u}.over S) V)
     (h : ∀ ⦃W : Over S⦄ (k : W ⟶ V), R k →
-      Function.Bijective (fun r : Γ(W.left, ⊤) => r • pullbackSectionsMap L k t)) :
+      Function.Bijective (fun r : Γ(W.left, ⊤) => r • AlgebraicGeometry.pullbackSectionsMap L k t)) :
     Function.Bijective (fun r : Γ(V.left, ⊤) => r • t) := by
   let J := Scheme.fpqcTopology.{u}.over S
   let F : (Over V)ᵒᵖ ⥤ Type u := (Over.forget V).op ⋙ Stacks.Sites.globalSectionsOver S
-  let G : (Over V)ᵒᵖ ⥤ Type u := (Over.forget V).op ⋙ (quasiCoherentPresheafFunctor S L ⋙
+  let G : (Over V)ᵒᵖ ⥤ Type u := (Over.forget V).op ⋙ (AlgebraicGeometry.quasiCoherentPresheafFunctor S L ⋙
     CategoryTheory.forget AddCommGrpCat)
   have hF : Presheaf.IsSheaf (J.over V) F :=
     ((J.overPullback (Type u) V).obj ⟨_, Stacks.Sites.isSheaf_fpqcOver_globalSections S⟩).property
@@ -161,22 +161,22 @@ theorem bijective_smul_of_covering {V : Over S} (t : Γ((Scheme.Modules.pullback
       ⟨_, isSheaf_fpqc_quasiCoherentPresheafFunctor_forget L hL⟩).property
   let φ : F ⟶ G :=
     { app W := ↾(fun r : F.obj W => (show Γ(W.unop.left.left, ⊤) from r) •
-        pullbackSectionsMap L W.unop.hom t)
+        AlgebraicGeometry.pullbackSectionsMap L W.unop.hom t)
       naturality {W W'} f := by
         ext r
-        change f.unop.left.left.appTop r • pullbackSectionsMap L W'.unop.hom t =
-          pullbackSectionsMap L f.unop.left ((show Γ(W.unop.left.left, ⊤) from r) •
-            pullbackSectionsMap L W.unop.hom t)
-        rw [pullbackSectionsMap_smul, ← pullbackSectionsMap_comp_apply, Over.w f.unop] }
+        change f.unop.left.left.appTop r • AlgebraicGeometry.pullbackSectionsMap L W'.unop.hom t =
+          AlgebraicGeometry.pullbackSectionsMap L f.unop.left ((show Γ(W.unop.left.left, ⊤) from r) •
+            AlgebraicGeometry.pullbackSectionsMap L W.unop.hom t)
+        rw [AlgebraicGeometry.pullbackSectionsMap_smul, ← pullbackSectionsMap_comp_apply, Over.w f.unop] }
   have key := Stacks.Cohomology.Torsors.Generators.bijective_of_bijective_on_cover (J.over V)
     hF hG (U := Over.mk (𝟙 V)) ((Sieve.overEquiv _).symm R)
     (GrothendieckTopology.overEquiv_symm_mem_over _ _ _ hR) φ (fun W k hk => by
       have hk' : R k.left := (Sieve.overEquiv_symm_iff R k).1 hk
       have hW : W.hom = k.left := by simpa using (Over.w k).symm
-      change Function.Bijective (fun r : Γ(W.left.left, ⊤) => r • pullbackSectionsMap L W.hom t)
+      change Function.Bijective (fun r : Γ(W.left.left, ⊤) => r • AlgebraicGeometry.pullbackSectionsMap L W.hom t)
       rw [hW]
       exact h k.left hk')
-  change Function.Bijective (fun r : Γ(V.left, ⊤) => r • pullbackSectionsMap L (𝟙 V) t) at key
+  change Function.Bijective (fun r : Γ(V.left, ⊤) => r • AlgebraicGeometry.pullbackSectionsMap L (𝟙 V) t) at key
   simpa only [pullbackSectionsMap_id_apply] using key
 
 /-! ### The presheaf of generators on the small étale site -/
@@ -184,7 +184,7 @@ theorem bijective_smul_of_covering {V : Over S} (t : Γ((Scheme.Modules.pullback
 /-- The presheaf `U ↦ Γ(U, U^*L)` of Tag 03DS on the small étale site of `S`, as a presheaf of
 sets. -/
 abbrev sectionsPresheaf : S.Etaleᵒᵖ ⥤ Type u :=
-  (Scheme.Etale.forget S).op ⋙ (quasiCoherentPresheafConstruction S L).functor ⋙
+  (Scheme.Etale.forget S).op ⋙ (AlgebraicGeometry.quasiCoherentPresheafConstruction S L).functor ⋙
     CategoryTheory.forget AddCommGrpCat
 
 /-- The universal generators of `U^*L` over the étale `S`-schemes `U`. -/
@@ -202,17 +202,17 @@ theorem isUniversalGenerator_of_covering {U : S.Etale}
     (s : Γ((Scheme.Modules.pullback ((Scheme.Etale.forget S).obj U).hom).obj L, ⊤)) (R : Sieve U)
     (hR : R ∈ S.smallEtaleTopology U)
     (h : ∀ ⦃Z : S.Etale⦄ (a : Z ⟶ U), R a →
-      IsUniversalGenerator L (pullbackSectionsMap L ((Scheme.Etale.forget S).map a) s)) :
+      IsUniversalGenerator L (AlgebraicGeometry.pullbackSectionsMap L ((Scheme.Etale.forget S).map a) s)) :
     IsUniversalGenerator L (T := (Scheme.Etale.forget S).obj U) s := by
   intro V g
-  refine bijective_smul_of_covering L hL (pullbackSectionsMap L g s)
+  refine bijective_smul_of_covering L hL (AlgebraicGeometry.pullbackSectionsMap L g s)
     ((Sieve.functorPushforward (Scheme.Etale.forget S) R).pullback g)
     ((Scheme.fpqcTopology.{u}.over S).pullback_stable g
       ((CoverPreserving.of_isContinuous (Scheme.Etale.forget S) S.smallEtaleTopology
         (Scheme.fpqcTopology.{u}.over S)).cover_preserve hR)) ?_
   rintro W k ⟨Z, a, b, ha, hk⟩
-  have e : pullbackSectionsMap L k (pullbackSectionsMap L g s) =
-      pullbackSectionsMap L b (pullbackSectionsMap L ((Scheme.Etale.forget S).map a) s) := by
+  have e : AlgebraicGeometry.pullbackSectionsMap L k (AlgebraicGeometry.pullbackSectionsMap L g s) =
+      AlgebraicGeometry.pullbackSectionsMap L b (AlgebraicGeometry.pullbackSectionsMap L ((Scheme.Etale.forget S).map a) s) := by
     rw [← pullbackSectionsMap_comp_apply, hk, pullbackSectionsMap_comp_apply]
   rw [e]
   exact h a ha b
@@ -268,7 +268,7 @@ def sec {U : S.Etale} (s : (generatorPresheaf L).obj (op U)) :
 /-- The restriction maps of the presheaf of generators are the pullback maps of Tag 03DS. -/
 theorem sec_map {U V : S.Etale} (f : V ⟶ U) (s : (generatorPresheaf L).obj (op U)) :
     sec L ((generatorPresheaf L).map f.op s) =
-      pullbackSectionsMap L ((Scheme.Etale.forget S).map f) (sec L s) :=
+      AlgebraicGeometry.pullbackSectionsMap L ((Scheme.Etale.forget S).map f) (sec L s) :=
   rfl
 
 /-- The action of a global unit on a generator. -/
@@ -285,7 +285,7 @@ theorem map_unitSmul {U V : S.Etale} (f : V ⟶ U) (a : (Γ(U.left, ⊤))ˣ)
     (s : (generatorPresheaf L).obj (op U)) :
     (generatorPresheaf L).map f.op (unitSmul L a s) =
       unitSmul L (Units.map f.left.appTop.hom a) ((generatorPresheaf L).map f.op s) :=
-  Subtype.ext (pullbackSectionsMap_smul L ((Scheme.Etale.forget S).map f) _ (sec L s))
+  Subtype.ext (AlgebraicGeometry.pullbackSectionsMap_smul L ((Scheme.Etale.forget S).map f) _ (sec L s))
 
 end Stacks.EtaleGenerators
 

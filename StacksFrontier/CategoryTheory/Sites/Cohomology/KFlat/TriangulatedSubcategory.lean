@@ -84,7 +84,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 with the triangulated structure, being the morphisms inverted by all the shifts of the
 degree-zero homology functor. -/
 theorem quasiIso_isSaturated_and_isCompatibleWithTriangulation :
-    MorphismProperty.IsSaturated
+    CategoryTheory.MorphismProperty.IsSaturated
         (HomotopyCategory.quasiIso
           (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) (ComplexShape.up ℤ)) ∧
       MorphismProperty.IsCompatibleWithTriangulation
@@ -100,7 +100,7 @@ theorem quasiIso_isSaturated_and_isCompatibleWithTriangulation :
     dsimp [W]
     rw [HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
     exact H.mem_homologicalKernel_trW_iff f
-  exact Functor.isSaturated_and_isCompatibleWithTriangulation H W hS
+  exact CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation H W hS
 
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} R).Additive]

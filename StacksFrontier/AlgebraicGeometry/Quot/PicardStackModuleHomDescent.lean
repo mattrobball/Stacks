@@ -50,15 +50,17 @@ that reads the pairwise condition off the canonical comparison.
 * [Stacks Project, Tag 0D29](https://stacks.math.columbia.edu/tag/0D29)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open QuasiCoherentDescent in
 /-- The restriction of a homomorphism of inverse images to a refinement is its restricted
@@ -134,7 +136,7 @@ theorem existsUnique_modulePullback_map_eq_of_refinement {ι J : Type*}
     (hv : IsFpqcCovering B S hS fun k ↦ (v k).hom) (ik : J → ι) (t : ∀ k, Xk k ⟶ Ui (ik k))
     (hvt : ∀ k, t k ≫ p (ik k) = v k)
     {M N : Modules.{u, u} B S hS X.obj X.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (α : ∀ i, (modulePullback B S hS (p i)).obj M ⟶ (modulePullback B S hS (p i)).obj N)
     (hα : ModuleHomFamilyCompatible M N p α) :
     ∃! b : M ⟶ N, ∀ i, (modulePullback B S hS (p i)).map b = α i := by
@@ -183,7 +185,7 @@ theorem existsUnique_modulePullback_map_eq_of_moduleHomFamilyCompatible
     (V : BigFppfOver B S hS)
     (M N : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj V).obj
       ((schemeSpaceFunctor B S hS).obj V).property)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {ι : Type*} (U : ι → BigFppfOver B S hS) (r : ∀ i, U i ⟶ V)
     (hr : Sieve.generate (Presieve.ofArrows U r) ∈ BigFppfOver.topology B S hS V)
     (α : ∀ i, (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (r i))).obj M ⟶
@@ -194,7 +196,7 @@ theorem existsUnique_modulePullback_map_eq_of_moduleHomFamilyCompatible
   classical
   have hmem : Sieve.overEquiv V (Sieve.generate (Presieve.ofArrows U r)) ∈ B.topology V.left :=
     (GrothendieckTopology.mem_over_iff _ _).1 hr
-  obtain ⟨E, hE, hEle⟩ := exists_covering_le_of_isSite B.IsCovering B.isSite B.precoverage
+  obtain ⟨E, hE, hEle⟩ := CategoryTheory.exists_covering_le_of_isSite B.IsCovering B.isSite B.precoverage
     (fun _ _ ↦ Iff.rfl) _ hmem
   have hfac : ∀ k : E.I₀, ∃ (i : ι) (t : (Over.mk (E.f k ≫ V.hom) : BigFppfOver B S hS) ⟶ U i),
       t ≫ r i = Over.homMk (E.f k) := by
@@ -220,3 +222,4 @@ theorem existsUnique_modulePullback_map_eq_of_moduleHomFamilyCompatible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

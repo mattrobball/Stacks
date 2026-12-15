@@ -43,12 +43,13 @@ pushforwards supply the functor on the undercategory of that image.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Condition (RS) for a functor on an undercategory -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁ u₂ v₂
 
@@ -348,3 +349,4 @@ public theorem automorphismFunctor_satisfiesRS
 end
 
 end Deformation
+end Stacks

@@ -52,15 +52,17 @@ determined by `F`.
 * [Stacks Project, Tag 04K8](https://stacks.math.columbia.edu/tag/04K8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- The terminal sheaf of sets on the spaces-étale site of `X`: it has exactly one section
@@ -76,15 +78,15 @@ noncomputable def openSubspaceObject
   let Y : AlgebraicSpaces B S hS := ⟨W.val.toFunctor, W.property.1⟩
   let i : Y ⟶ X := ObjectProperty.homMk W.val.ι
   have hi : IsEtale B S hS i.hom := by
-    have hprop : (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+    have hprop : (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       fun _ _ g (_ : AlgebraicGeometry.IsOpenImmersion g) ↦ inferInstance
     have hprop' :
         MorphismProperty.inverseImage
-            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS) ≤
           MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS) := fun _ _ g hg ↦ hprop _ hg
     exact isEtale_of_presheaf_etale B S hS
       (MorphismProperty.relative_monotone hprop' _ W.property.2)
@@ -272,3 +274,4 @@ theorem existsUnique_openSubspace_of_subterminalSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

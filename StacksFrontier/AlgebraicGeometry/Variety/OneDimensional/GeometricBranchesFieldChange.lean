@@ -53,8 +53,9 @@ residue field can be carried out without passing through `ℕ∞`.
 
 public section
 
-open CategoryTheory Limits
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -78,7 +79,7 @@ private theorem sepDegree_eq_of_isPurelyInseparable_top
     IsPurelyInseparable.sepDegree_eq_one l m, mul_one]
 
 private theorem residueFieldMap_isPurelyInseparable_of_universallyInjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : UniversallyInjective f) (x : X) :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.UniversallyInjective f) (x : X) :
     ((f.residueFieldMap x).hom).IsPurelyInseparable := by
   have hpi : Function.Injective f ∧ ∀ x, (f.residueFieldMap x).hom.IsPurelyInseparable :=
     ((AlgebraicGeometry.tfae_universallyInjective f).out 1 3).mp hf
@@ -364,7 +365,7 @@ private theorem universallyInjective_specMap_of_pow_mem_range
     [Algebra k A] [Algebra k B] (f : A →ₐ[k] B)
     (hpow : ∀ b : B, ∃ n : ℕ, ∃ a : A,
       f a = b ^ (ringExpChar k) ^ n) :
-    UniversallyInjective (Spec.map (CommRingCat.ofHom f.toRingHom)) := by
+    AlgebraicGeometry.UniversallyInjective (Spec.map (CommRingCat.ofHom f.toRingHom)) := by
   apply ((AlgebraicGeometry.tfae_universallyInjective
     (Spec.map (CommRingCat.ofHom f.toRingHom))).out 1 2).mpr
   intro T _ g₁ g₂ hcomp
@@ -562,7 +563,7 @@ private theorem sepDegree_eq_sum_residueField_tensor
     rw [hβ]
     exact (PrimeSpectrum.isHomeomorph_comap_tensorProductMap_of_isPurelyInseparable
       (R := k) E l m).bijective
-  have hUI : UniversallyInjective (Spec.map (CommRingCat.ofHom β.toRingHom)) :=
+  have hUI : AlgebraicGeometry.UniversallyInjective (Spec.map (CommRingCat.ofHom β.toRingHom)) :=
     universallyInjective_specMap_of_pow_mem_range k (TensorProduct k E l)
       (TensorProduct k m l) β₀ hpow
   have hsep : Field.sepDegree k m = Field.sepDegree k E :=
@@ -707,7 +708,7 @@ private theorem finite_fiber_residueField {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 private theorem fiberSepDegree_comp {X Y Z : Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyQuasiFinite g]
-    (hf : UniversallyInjective f) (z : Z) (x : {x : X // (f ≫ g) x = z}) :
+    (hf : AlgebraicGeometry.UniversallyInjective f) (z : Z) (x : {x : X // (f ≫ g) x = z}) :
     fiberSepDegree (f ≫ g) z x = fiberSepDegree g z ⟨f x.val, x.property⟩ := by
   let : Algebra (Z.residueField z) (Y.residueField (f x.val)) :=
     (((Z.residueFieldCongr x.property).inv ≫ g.residueFieldMap (f x.val)).hom).toAlgebra
@@ -736,7 +737,7 @@ private theorem fiberSepDegree_comp {X Y Z : Scheme.{u}}
 
 private theorem fiberDegreeCard_comp {X Y Z : Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyQuasiFinite g]
-    (hf : UniversallyInjective f) (hbij : Function.Bijective f) (z : Z) :
+    (hf : AlgebraicGeometry.UniversallyInjective f) (hbij : Function.Bijective f) (z : Z) :
     fiberDegreeCard (f ≫ g) z = fiberDegreeCard g z := by
   apply Cardinal.mk_sigma_congr (fiberPointEquiv f g (f ≫ g) rfl hbij z)
   intro x
@@ -1063,7 +1064,7 @@ public theorem numberOfGeometricBranches_baseChange_fieldExtension
   have hhomeo : IsHomeomorph c :=
     hcuh.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hbij : Function.Bijective c.base := hhomeo.bijective
-  have hUI : UniversallyInjective c := by
+  have hUI : AlgebraicGeometry.UniversallyInjective c := by
     rw [universallyInjective_iff]
     intro X' OY.left' i₁ i₂ f' hpull
     exact (hcuh.universally_isHomeomorph i₁ i₂ f' hpull).injective
@@ -1133,3 +1134,4 @@ public theorem isGeometricallyUnibranchAt_iff_of_fieldExtension
 
 
 end AlgebraicGeometry
+end Stacks

@@ -223,108 +223,108 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-- **The augmentation `Ō ⟶ B̲`** of presheaves of `B`-modules on the small model of the
 polynomial site, assembled from the pointwise `B`-algebra maps
 `CommAlgCat.smallPolynomialQuotientAug`. -/
-def smallPolynomialQuotientModuleAug :
-    smallPolynomialQuotientModule A B κ ⟶
-      (Functor.const (smallBoundedPolynomialSite A B κ)ᵒᵖ).obj
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleAug :
+    Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ ⟶
+      (Functor.const (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ).obj
         (ModuleCat.of (B : Type u) (B : Type u)) where
-  app X := ModuleCat.ofHom (smallPolynomialQuotientAug A B κ X).toLinearMap
+  app X := ModuleCat.ofHom (Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X).toLinearMap
   naturality _ _ f :=
-    ModuleCat.hom_ext (LinearMap.ext fun x => smallPolynomialQuotientAug_map A B κ f x)
+    ModuleCat.hom_ext (LinearMap.ext fun x => Stacks.CommAlgCat.smallPolynomialQuotientAug_map A B κ f x)
 
 /-- The augmentation `Ō ⟶ B̲` acts on a section by the `B`-algebra map
 `CommAlgCat.smallPolynomialQuotientAug`. -/
 @[simp]
-lemma smallPolynomialQuotientModuleAug_app_apply
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ))
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    ((smallPolynomialQuotientModuleAug A B κ).app X).hom x =
-      smallPolynomialQuotientAug A B κ X x :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleAug_app_apply
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ))
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientModuleAug A B κ).app X).hom x =
+      Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x :=
   rfl
 
 /-- **The augmentation is surjective over every object**: the section `b ⊗ 1` of `Ō` is sent to
 `b`. No hypothesis on `A → B` is needed. -/
-theorem surjective_smallPolynomialQuotientAug (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    Function.Surjective (smallPolynomialQuotientAug A B κ X) := fun b =>
-  ⟨b ⊗ₜ[A] 1, by rw [smallPolynomialQuotientAug_tmul, map_one, smul_eq_mul, mul_one]⟩
+theorem _root_.Stacks.CommAlgCat.surjective_smallPolynomialQuotientAug (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    Function.Surjective (Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X) := fun b =>
+  ⟨b ⊗ₜ[A] 1, by rw [Stacks.CommAlgCat.smallPolynomialQuotientAug_tmul, map_one, smul_eq_mul, mul_one]⟩
 
 /-- Membership in the first step of the augmentation filtration is the vanishing of the
 augmentation: `𝒦 = ker(Ō → B̲)`, by the definition of `𝒦` and `pow_one`. -/
-theorem mem_smallPolynomialAugmentationIdealPowSubmodule_one
-    {X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)}
-    (x : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    x ∈ smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X ↔
-      smallPolynomialQuotientAug A B κ X x = 0 := by
-  change x ∈ smallPolynomialAugmentationIdeal A B κ X ^ 1 ↔ _
+theorem _root_.Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdealPowSubmodule_one
+    {X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)}
+    (x : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    x ∈ Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X ↔
+      Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x = 0 := by
+  change x ∈ Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ 1 ↔ _
   rw [pow_one]
-  exact mem_smallPolynomialAugmentationIdeal A B κ x
+  exact Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdeal A B κ x
 
 /-- The composite `𝒦 ⟶ Ō ⟶ B̲` vanishes: a section of `𝒦` is by definition killed by the
 augmentation. -/
-theorem smallPolynomialAugmentationIdealPowι_comp_aug :
-    smallPolynomialAugmentationIdealPowι A B κ 1 ≫ smallPolynomialQuotientModuleAug A B κ = 0 := by
+theorem _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι_comp_aug :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 1 ≫ Stacks.CommAlgCat.smallPolynomialQuotientModuleAug A B κ = 0 := by
   refine NatTrans.ext (funext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
-  change smallPolynomialQuotientAug A B κ X x.val = 0
-  exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
+  change Stacks.CommAlgCat.smallPolynomialQuotientAug A B κ X x.val = 0
+  exact (Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
 
 /-- **The augmentation sequence `0 → 𝒦 → Ō → B̲ → 0`** of presheaves of `B`-modules on the small
 model of the polynomial site, as a short complex. It is short exact by
 `CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex`. -/
-def smallPolynomialAugmentationShortComplex :
-    ShortComplex ((smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
-  ShortComplex.mk (smallPolynomialAugmentationIdealPowι A B κ 1)
-    (smallPolynomialQuotientModuleAug A B κ)
-    (smallPolynomialAugmentationIdealPowι_comp_aug A B κ)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationShortComplex :
+    ShortComplex ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} (B : Type u)) :=
+  ShortComplex.mk (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ 1)
+    (Stacks.CommAlgCat.smallPolynomialQuotientModuleAug A B κ)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι_comp_aug A B κ)
 
 /-- **The augmentation sequence is short exact over every object of the site.** The inclusion of
 `𝒦(X)` into `Ō(X)` is injective with image the kernel of the augmentation, which is `𝒦(X)` by
 definition, and the augmentation `Ō(X) = B ⊗_A P → B` is surjective because it hits `b ⊗ 1`. -/
-theorem shortExact_smallPolynomialAugmentationShortComplex_map_evaluation
-    (X : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
-    ((smallPolynomialAugmentationShortComplex A B κ).map
-      ((evaluation ((smallBoundedPolynomialSite A B κ)ᵒᵖ)
+theorem _root_.Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex_map_evaluation
+    (X : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)) :
+    ((Stacks.CommAlgCat.smallPolynomialAugmentationShortComplex A B κ).map
+      ((evaluation ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)
         (ModuleCat.{u} (B : Type u))).obj X)).ShortExact := by
   refine ModuleCat.shortComplex_shortExact _ (fun y => ?_) (fun x y h => Subtype.ext h)
-    (surjective_smallPolynomialQuotientAug A B κ X)
+    (Stacks.CommAlgCat.surjective_smallPolynomialQuotientAug A B κ X)
   refine ⟨fun hy => ⟨⟨y, ?_⟩, rfl⟩, ?_⟩
-  · exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ y).2 hy
+  · exact (Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ y).2 hy
   · rintro ⟨x, rfl⟩
-    exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
+    exact (Stacks.CommAlgCat.mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
 
 /-- **The augmentation sequence `0 → 𝒦 → Ō → B̲ → 0` is short exact** as a sequence of
 presheaves of `B`-modules: exactness of a sequence of presheaves of modules is objectwise, and
 over each object of the site it is
 `CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex_map_evaluation`. -/
-theorem shortExact_smallPolynomialAugmentationShortComplex :
-    (smallPolynomialAugmentationShortComplex A B κ).ShortExact :=
-  ShortComplex.shortExact_of_app _
-    (shortExact_smallPolynomialAugmentationShortComplex_map_evaluation A B κ)
+theorem _root_.Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationShortComplex A B κ).ShortExact :=
+  Stacks.CategoryTheory.ShortComplex.shortExact_of_app _
+    (Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex_map_evaluation A B κ)
 
 /-! ### The homology of `C_{B/A}` with constant coefficients -/
 
 /-- **`H_0(C_{B/A}, B̲) = B`.** Proved for every ring map `A → B`. -/
-def leftDerivedColimZeroConstPolynomialSiteIso :
+def _root_.Stacks.CommAlgCat.leftDerivedColimZeroConstPolynomialSiteIso :
     ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived 0).obj
         ((Functor.const
-            ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ)).obj
+            ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ)).obj
           (ModuleCat.of (B : Type u) (B : Type u))) ≅
       ModuleCat.of (B : Type u) (B : Type u) :=
   Stacks.ChaoticSite.leftDerivedColimZeroConstIso (B : Type u)
-    (standardResolutionSmallCosimplicialObject A B)
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) _
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _
 
 /-- **`H_{i+1}(C_{B/A}, B̲) = 0`.** Proved for every ring map `A → B`. -/
-theorem isZero_leftDerivedColimSucc_constPolynomialSite (i : ℕ) :
+theorem _root_.Stacks.CommAlgCat.isZero_leftDerivedColimSucc_constPolynomialSite (i : ℕ) :
     IsZero (((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).obj
       ((Functor.const
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ)).obj
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ)).obj
         (ModuleCat.of (B : Type u) (B : Type u)))) :=
   Stacks.ChaoticSite.isZero_leftDerivedColimSucc_const (B : Type u)
-    (standardResolutionSmallCosimplicialObject A B)
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) _ i
+    (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) _ i
 
 /-! ### The inclusion `𝒦 ⊆ Ō` on homology in positive degrees -/
 
@@ -332,81 +332,81 @@ theorem isZero_leftDerivedColimSucc_constPolynomialSite (i : ℕ) :
 exact sequence of the augmentation sequence `0 → 𝒦 → Ō → B̲ → 0` has `H_{i+2}(C,B̲) = 0` before
 `H_{i+1}(C,𝒦)` and `H_{i+1}(C,B̲) = 0` after `H_{i+1}(C,Ō)`, both by
 `CommAlgCat.isZero_leftDerivedColimSucc_constPolynomialSite`. -/
-theorem isIso_leftDerivedColimSucc_map_smallPolynomialAugmentationIdealPowι (i : ℕ) :
+theorem _root_.Stacks.CommAlgCat.isIso_leftDerivedColimSucc_map_smallPolynomialAugmentationIdealPowι (i : ℕ) :
     IsIso (((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-      (smallPolynomialAugmentationIdealPowι A B (standardResolutionVarCardinal A B) 1)) := by
-  have hS := shortExact_smallPolynomialAugmentationShortComplex A B
-    (standardResolutionVarCardinal A B)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1)) := by
+  have hS := Stacks.CommAlgCat.shortExact_smallPolynomialAugmentationShortComplex A B
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
   have : Mono (((colim :
-      ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
         ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-    (smallPolynomialAugmentationIdealPowι A B (standardResolutionVarCardinal A B) 1)) :=
-    (Functor.leftDerived_exact_δ₂ (colim :
-        ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1)) :=
+    (Stacks.CategoryTheory.Functor.leftDerived_exact_δ₂ (colim :
+        ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
           ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)) hS (i + 1)).mono_g
-      ((isZero_leftDerivedColimSucc_constPolynomialSite A B (i + 1)).eq_of_src _ _)
+      ((Stacks.CommAlgCat.isZero_leftDerivedColimSucc_constPolynomialSite A B (i + 1)).eq_of_src _ _)
   have : Epi (((colim :
-      ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
         ModuleCat.{u} (B : Type u)) ⥤
         ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-    (smallPolynomialAugmentationIdealPowι A B (standardResolutionVarCardinal A B) 1)) :=
-    (Functor.leftDerived_exact (colim :
-        ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1)) :=
+    (Stacks.CategoryTheory.Functor.leftDerived_exact (colim :
+        ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
           ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)) hS (i + 1)).epi_f
-      ((isZero_leftDerivedColimSucc_constPolynomialSite A B i).eq_of_tgt _ _)
+      ((Stacks.CommAlgCat.isZero_leftDerivedColimSucc_constPolynomialSite A B i).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
 /-- **`H_{i+1}(C_{B/A}, 𝒦) ≅ H_{i+1}(C_{B/A}, Ō)`**, induced by the inclusion `𝒦 ⊆ Ō`. This is
 `CommAlgCat.isIso_leftDerivedColimSucc_map_smallPolynomialAugmentationIdealPowι` read as an
 isomorphism. -/
-def leftDerivedColimSuccAugmentationIdealIso (i : ℕ) :
+def _root_.Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso (i : ℕ) :
     ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).obj
-        (smallPolynomialAugmentationIdealPow A B (standardResolutionVarCardinal A B) 1) ≅
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) ≅
       ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).obj
-        (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) :=
-  haveI := isIso_leftDerivedColimSucc_map_smallPolynomialAugmentationIdealPowι A B i
+        (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) :=
+  haveI := Stacks.CommAlgCat.isIso_leftDerivedColimSucc_map_smallPolynomialAugmentationIdealPowι A B i
   asIso (((colim :
-      ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
         ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-    (smallPolynomialAugmentationIdealPowι A B (standardResolutionVarCardinal A B) 1))
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1))
 
 /-- The isomorphism `H_{i+1}(C_{B/A}, 𝒦) ≅ H_{i+1}(C_{B/A}, Ō)` is the map induced by the
 inclusion. -/
 @[simp]
-lemma leftDerivedColimSuccAugmentationIdealIso_hom (i : ℕ) :
-    (leftDerivedColimSuccAugmentationIdealIso A B i).hom =
+lemma _root_.Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso_hom (i : ℕ) :
+    (Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso A B i).hom =
       ((colim :
-        ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+        ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
           ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-        (smallPolynomialAugmentationIdealPowι A B (standardResolutionVarCardinal A B) 1) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) :=
   rfl
 
 /-- **`H_i(C_{B/A}, 𝒦) ≅ H_i(C_{B/A}, Ō)` for every `i > 0`**, induced by the inclusion
 `𝒦 ⊆ Ō`. -/
-def leftDerivedColimAugmentationIdealIsoOfPos (i : ℕ) (hi : 0 < i) :
+def _root_.Stacks.CommAlgCat.leftDerivedColimAugmentationIdealIsoOfPos (i : ℕ) (hi : 0 < i) :
     ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived i).obj
-        (smallPolynomialAugmentationIdealPow A B (standardResolutionVarCardinal A B) 1) ≅
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) ≅
       ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived i).obj
-        (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) :=
+        (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) :=
   match i, hi with
   | 0, h => absurd h (lt_irrefl 0)
-  | (j + 1), _ => leftDerivedColimSuccAugmentationIdealIso A B j
+  | (j + 1), _ => Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso A B j
 
 /-! ### `𝒪(U_•)` as a projective resolution of `B` over `A` -/
 
@@ -414,13 +414,13 @@ def leftDerivedColimAugmentationIdealIsoOfPos (i : ℕ) (hi : 0 < i) :
 `𝒪 ⟶ B̲` on Moore complexes, followed by the identification of the Moore complex of the constant
 diagram with the alternating constant complex, followed by the homotopy equivalence of the
 latter with `B` placed in degree zero. -/
-def smallPolynomialStructureModuleMooreπ :
-    smallPolynomialStructureModuleMooreComplex A B ⟶
+def _root_.Stacks.CommAlgCat.smallPolynomialStructureModuleMooreπ :
+    Stacks.CommAlgCat.smallPolynomialStructureModuleMooreComplex A B ⟶
       (ChainComplex.single₀ (ModuleCat.{u} A)).obj (ModuleCat.of A (B : Type u)) :=
   (Stacks.ChaoticSite.ModuleValued.moduleCosimplicialMooreComplex
-        (standardResolutionSmallCosimplicialObject A B)).map
-      (smallPolynomialModuleAugmentation A B (standardResolutionVarCardinal A B)) ≫
-    (Stacks.ChaoticSite.mooreComplexConstIso (standardResolutionSmallCosimplicialObject A B)
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).map
+      (Stacks.CommAlgCat.smallPolynomialModuleAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≫
+    (Stacks.ChaoticSite.mooreComplexConstIso (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
       (ModuleCat.of A (B : Type u))).hom ≫
     (ChainComplex.alternatingConstHomotopyEquiv (ModuleCat.of A (B : Type u))).hom
 
@@ -428,88 +428,88 @@ def smallPolynomialStructureModuleMooreπ :
 complexes is one by
 `CommAlgCat.quasiIso_smallPolynomialStructureModuleMooreComplex_augmentation`, the middle map is
 an isomorphism, and the last map is a homotopy equivalence. -/
-instance quasiIso_smallPolynomialStructureModuleMooreπ :
-    QuasiIso (smallPolynomialStructureModuleMooreπ A B) := by
-  have := quasiIso_smallPolynomialStructureModuleMooreComplex_augmentation A B
+instance _root_.Stacks.CommAlgCat.quasiIso_smallPolynomialStructureModuleMooreπ :
+    QuasiIso (Stacks.CommAlgCat.smallPolynomialStructureModuleMooreπ A B) := by
+  have := Stacks.CommAlgCat.quasiIso_smallPolynomialStructureModuleMooreComplex_augmentation A B
   change QuasiIso (_ ≫ _ ≫ _)
   infer_instance
 
 /-- **`𝒪(U_•)` is a projective resolution of `B` over `A`.** Its terms are free `A`-modules,
 hence projective, and the augmentation to `B` placed in degree zero is a quasi-isomorphism. This
 is the resolution that computes `Tor^A_*(B, B)`. -/
-def smallPolynomialStructureModuleProjectiveResolution :
+def _root_.Stacks.CommAlgCat.smallPolynomialStructureModuleProjectiveResolution :
     ProjectiveResolution (ModuleCat.of A (B : Type u)) where
-  complex := smallPolynomialStructureModuleMooreComplex A B
+  complex := Stacks.CommAlgCat.smallPolynomialStructureModuleMooreComplex A B
   projective n := by
-    have := module_free_smallPolynomialStructureModuleMooreComplex_X A B n
+    have := Stacks.CommAlgCat.module_free_smallPolynomialStructureModuleMooreComplex_X A B n
     exact ModuleCat.projective_of_free
-      (Module.Free.chooseBasis A ((smallPolynomialStructureModuleMooreComplex A B).X n : Type u))
-  π := smallPolynomialStructureModuleMooreπ A B
+      (Module.Free.chooseBasis A ((Stacks.CommAlgCat.smallPolynomialStructureModuleMooreComplex A B).X n : Type u))
+  π := Stacks.CommAlgCat.smallPolynomialStructureModuleMooreπ A B
 
 /-! ### `Ō` is the base change of `𝒪` along `A → B` -/
 
 /-- The transition maps of `Ō` are the base change of the transition maps of `𝒪`: both send
 `b ⊗ p` to `b ⊗ f(p)`. -/
-lemma algebraBaseChange_map_smallPolynomialStructureModulePresheaf_map
-    {X Y : ((smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
+lemma _root_.Stacks.CommAlgCat.algebraBaseChange_map_smallPolynomialStructureModulePresheaf_map
+    {X Y : ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)} (f : X ⟶ Y) :
     (Stacks.algebraBaseChange A (B : Type u)).map
-        ((smallPolynomialStructureModulePresheaf A B κ).map f) =
-      (smallPolynomialQuotientModule A B κ).map f :=
+        ((Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ).map f) =
+      (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ).map f :=
   Stacks.algebraBaseChange_hom_ext A (B : Type u) fun b p => by
     change LinearMap.baseChange (B : Type u)
-        ((smallPolynomialStructureModulePresheaf A B κ).map f).hom (b ⊗ₜ[A] p) =
-      ((smallPolynomialQuotientModule A B κ).map f).hom (b ⊗ₜ[A] p)
+        ((Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ).map f).hom (b ⊗ₜ[A] p) =
+      ((Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ).map f).hom (b ⊗ₜ[A] p)
     rw [LinearMap.baseChange_tmul]
     rfl
 
 /-- **`Ō` is the base change of `𝒪` along `A → B`**, in the spelling `Stacks.algebraBaseChange`:
 the two presheaves of `B`-modules are equal, both sending an object `(P, α)` of the site to
 `B ⊗_A P`. -/
-lemma smallPolynomialStructureModulePresheaf_comp_algebraBaseChange :
-    smallPolynomialStructureModulePresheaf A B κ ⋙ Stacks.algebraBaseChange A (B : Type u) =
-      smallPolynomialQuotientModule A B κ :=
+lemma _root_.Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf_comp_algebraBaseChange :
+    Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ ⋙ Stacks.algebraBaseChange A (B : Type u) =
+      Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ :=
   CategoryTheory.Functor.hext (fun _ => rfl) (fun _ _ f =>
-    heq_of_eq (algebraBaseChange_map_smallPolynomialStructureModulePresheaf_map A B κ f))
+    heq_of_eq (Stacks.CommAlgCat.algebraBaseChange_map_smallPolynomialStructureModulePresheaf_map A B κ f))
 
 /-- **`Ō = 𝒪 ⊗_A B̲`**: the base change of the structure presheaf `𝒪` along `A → B`, in the
 spelling `ModuleCat.extendScalars` that Tor is defined by, is the presheaf `Ō`. -/
-lemma smallPolynomialStructureModulePresheaf_comp_extendScalars :
-    smallPolynomialStructureModulePresheaf A B κ ⋙
+lemma _root_.Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf_comp_extendScalars :
+    Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ ⋙
         ModuleCat.extendScalars (algebraMap A (B : Type u)) =
-      smallPolynomialQuotientModule A B κ :=
+      Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ :=
   (congrArg (fun F : ModuleCat.{u} A ⥤ ModuleCat.{u} (B : Type u) =>
-        smallPolynomialStructureModulePresheaf A B κ ⋙ F)
+        Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ ⋙ F)
       (Stacks.extendScalars_eq_algebraBaseChange A (B : Type u))).trans
-    (smallPolynomialStructureModulePresheaf_comp_algebraBaseChange A B κ)
+    (Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf_comp_algebraBaseChange A B κ)
 
 /-- **`Ō = 𝒪 ⊗_A B̲`**, as an isomorphism of presheaves of `B`-modules. -/
-def smallPolynomialQuotientModuleExtendScalarsIso :
-    smallPolynomialStructureModulePresheaf A B κ ⋙
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleExtendScalarsIso :
+    Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf A B κ ⋙
         ModuleCat.extendScalars (algebraMap A (B : Type u)) ≅
-      smallPolynomialQuotientModule A B κ :=
-  eqToIso (smallPolynomialStructureModulePresheaf_comp_extendScalars A B κ)
+      Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ :=
+  eqToIso (Stacks.CommAlgCat.smallPolynomialStructureModulePresheaf_comp_extendScalars A B κ)
 
 /-- The Moore complex of the evaluation of `Ō` on the standard point resolution. -/
-abbrev smallPolynomialQuotientModuleMooreComplex :
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleMooreComplex :
     ChainComplex (ModuleCat.{u} (B : Type u)) ℕ :=
   (Stacks.ChaoticSite.ModuleValued.moduleCosimplicialMooreComplex
-      (standardResolutionSmallCosimplicialObject A B)).obj
-    (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B))
+      (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).obj
+    (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
 
 /-- **`Ō(U_•) = B ⊗_A 𝒪(U_•)`**: the base change of the Moore complex of `𝒪(U_•)` along `A → B`
 is the Moore complex of `Ō(U_•)`. Extension of scalars is additive, so it commutes with the
 formation of the alternating face map complex, and on the diagrams it is
 `CommAlgCat.smallPolynomialQuotientModuleExtendScalarsIso`. -/
-def smallPolynomialQuotientModuleMooreBaseChangeIso :
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleMooreBaseChangeIso :
     ((ModuleCat.extendScalars (algebraMap A (B : Type u))).mapHomologicalComplex
-          (ComplexShape.down ℕ)).obj (smallPolynomialStructureModuleMooreComplex A B) ≅
-      smallPolynomialQuotientModuleMooreComplex A B :=
+          (ComplexShape.down ℕ)).obj (Stacks.CommAlgCat.smallPolynomialStructureModuleMooreComplex A B) ≅
+      Stacks.CommAlgCat.smallPolynomialQuotientModuleMooreComplex A B :=
   (alternatingFaceMapComplexCompMapHomologicalComplexIso
       (ModuleCat.extendScalars (algebraMap A (B : Type u)))).app _ ≪≫
     (alternatingFaceMapComplex (ModuleCat.{u} (B : Type u))).mapIso
-      (Functor.isoWhiskerLeft (standardResolutionSmallCosimplicialObject A B).op
-        (smallPolynomialQuotientModuleExtendScalarsIso A B
-          (standardResolutionVarCardinal A B)))
+      (Functor.isoWhiskerLeft (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B).op
+        (Stacks.CommAlgCat.smallPolynomialQuotientModuleExtendScalarsIso A B
+          (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
 
 /-! ### The identification of the abutment -/
 
@@ -517,21 +517,21 @@ def smallPolynomialQuotientModuleMooreBaseChangeIso :
 hand side is the homology of the Moore complex of `Ō(U_•)`, which is the base change along
 `A → B` of the Moore complex of `𝒪(U_•)`; the latter is a resolution of `B` by free
 `A`-modules, so its base change computes `Tor^A_*(B, B)`. Proved for every ring map `A → B`. -/
-def leftDerivedColimQuotientTorIso (i : ℕ) :
+def _root_.Stacks.CommAlgCat.leftDerivedColimQuotientTorIso (i : ℕ) :
     ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived i).obj
-        (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) ≅
-      (RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) i).obj
+        (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≅
+      (Stacks.RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) i).obj
         (ModuleCat.of A (B : Type u)) :=
   (Stacks.ChaoticSite.ModuleValued.moduleLeftDerivedColimitNatIso
-        (standardResolutionSmallCosimplicialObject A B)
-        (isPointResolution_standardResolutionSmallCosimplicialObject A B) i).app
-      (smallPolynomialQuotientModule A B (standardResolutionVarCardinal A B)) ≪≫
+        (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)
+        (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) i).app
+      (Stacks.CommAlgCat.smallPolynomialQuotientModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≪≫
     (HomologicalComplex.homologyFunctor (ModuleCat.{u} (B : Type u))
         (ComplexShape.down ℕ) i).mapIso
-      (smallPolynomialQuotientModuleMooreBaseChangeIso A B).symm ≪≫
-    ((smallPolynomialStructureModuleProjectiveResolution A B).isoLeftDerivedObj
+      (Stacks.CommAlgCat.smallPolynomialQuotientModuleMooreBaseChangeIso A B).symm ≪≫
+    ((Stacks.CommAlgCat.smallPolynomialStructureModuleProjectiveResolution A B).isoLeftDerivedObj
       (ModuleCat.extendScalars (algebraMap A (B : Type u))) i).symm
 
 /-! ### The first edge map family of Remark 08RG -/
@@ -541,66 +541,66 @@ def leftDerivedColimQuotientTorIso (i : ℕ) :
 being `CommAlgCat.leftDerivedColimQuotientTorIso` and
 `CommAlgCat.leftDerivedColimSuccAugmentationIdealIso` and the last the map induced by the
 projection onto the graded piece. -/
-def torToCotangentHomologyEdgeSucc (i : ℕ) :
-    (RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) (i + 1)).obj
+def _root_.Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc (i : ℕ) :
+    (Stacks.RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) (i + 1)).obj
         (ModuleCat.of A (B : Type u)) ⟶
       ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).obj
-        (smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) 1) :=
-  (leftDerivedColimQuotientTorIso A B (i + 1)).inv ≫
-    (leftDerivedColimSuccAugmentationIdealIso A B i).inv ≫
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) :=
+  (Stacks.CommAlgCat.leftDerivedColimQuotientTorIso A B (i + 1)).inv ≫
+    (Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso A B i).inv ≫
     ((colim :
-      ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+      ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
         ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-      (smallPolynomialAugmentationGradedπ A B (standardResolutionVarCardinal A B) 1)
+      (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1)
 
 /-- **The first edge map family of Stacks Remark 08RG**: for every `i > 0` the composite
 `Tor^A_i(B,B) ≅ H_i(C_{B/A},Ō) ≅ H_i(C_{B/A},𝒦) ⟶ H_i(C_{B/A}, 𝒦/𝒦²)`. Proved for every ring
 map `A → B`; the remark states it for a surjective one. -/
-def torToCotangentHomologyEdge (i : ℕ) (hi : 0 < i) :
-    (RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) i).obj
+def _root_.Stacks.CommAlgCat.torToCotangentHomologyEdge (i : ℕ) (hi : 0 < i) :
+    (Stacks.RingTheory.TorProducts.torBaseChange.{u, u, u} A (B : Type u) i).obj
         (ModuleCat.of A (B : Type u)) ⟶
       ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤
             ModuleCat.{u} (B : Type u)).leftDerived i).obj
-        (smallPolynomialAugmentationGraded A B (standardResolutionVarCardinal A B) 1) :=
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGraded A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) :=
   match i, hi with
   | 0, h => absurd h (lt_irrefl 0)
-  | (j + 1), _ => torToCotangentHomologyEdgeSucc A B j
+  | (j + 1), _ => Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc A B j
 
 /-- The edge map in degree `i + 1` is `CommAlgCat.torToCotangentHomologyEdgeSucc`. -/
-lemma torToCotangentHomologyEdge_succ (i : ℕ) :
-    torToCotangentHomologyEdge A B (i + 1) i.succ_pos =
-      torToCotangentHomologyEdgeSucc A B i :=
+lemma _root_.Stacks.CommAlgCat.torToCotangentHomologyEdge_succ (i : ℕ) :
+    Stacks.CommAlgCat.torToCotangentHomologyEdge A B (i + 1) i.succ_pos =
+      Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc A B i :=
   rfl
 
 /-- The edge map in degree `i + 1`, written out as the composite of the two identifications and
 the map induced by the projection `𝒦 ⟶ 𝒦/𝒦²`. -/
-lemma torToCotangentHomologyEdgeSucc_eq (i : ℕ) :
-    torToCotangentHomologyEdgeSucc A B i =
-      (leftDerivedColimQuotientTorIso A B (i + 1)).inv ≫
-        (leftDerivedColimSuccAugmentationIdealIso A B i).inv ≫
+lemma _root_.Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc_eq (i : ℕ) :
+    Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc A B i =
+      (Stacks.CommAlgCat.leftDerivedColimQuotientTorIso A B (i + 1)).inv ≫
+        (Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso A B i).inv ≫
         ((colim :
-          ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+          ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
             ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-          (smallPolynomialAugmentationGradedπ A B (standardResolutionVarCardinal A B) 1) :=
+          (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) :=
   rfl
 
 /-- The edge map determines, and is determined by, the map induced by the projection onto the
 graded piece: composing the identification `H_{i+1}(C,𝒦) ≅ H_{i+1}(C,Ō) ≅ Tor^A_{i+1}(B,B)`
 with the edge map gives `H_{i+1}(C, 𝒦) ⟶ H_{i+1}(C, 𝒦/𝒦²)`. -/
-lemma leftDerivedColimSuccAugmentationIdealIso_comp_torToCotangentHomologyEdgeSucc (i : ℕ) :
-    (leftDerivedColimSuccAugmentationIdealIso A B i).hom ≫
-        (leftDerivedColimQuotientTorIso A B (i + 1)).hom ≫
-        torToCotangentHomologyEdgeSucc A B i =
+lemma _root_.Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso_comp_torToCotangentHomologyEdgeSucc (i : ℕ) :
+    (Stacks.CommAlgCat.leftDerivedColimSuccAugmentationIdealIso A B i).hom ≫
+        (Stacks.CommAlgCat.leftDerivedColimQuotientTorIso A B (i + 1)).hom ≫
+        Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc A B i =
       ((colim :
-        ((smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B))ᵒᵖ ⥤
+        ((Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))ᵒᵖ ⥤
           ModuleCat.{u} (B : Type u)) ⥤ ModuleCat.{u} (B : Type u)).leftDerived (i + 1)).map
-        (smallPolynomialAugmentationGradedπ A B (standardResolutionVarCardinal A B) 1) := by
-  rw [torToCotangentHomologyEdgeSucc_eq, Iso.hom_inv_id_assoc, Iso.hom_inv_id_assoc]
+        (Stacks.CommAlgCat.smallPolynomialAugmentationGradedπ A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B) 1) := by
+  rw [Stacks.CommAlgCat.torToCotangentHomologyEdgeSucc_eq, Iso.hom_inv_id_assoc, Iso.hom_inv_id_assoc]
 
 end CommAlgCat
 

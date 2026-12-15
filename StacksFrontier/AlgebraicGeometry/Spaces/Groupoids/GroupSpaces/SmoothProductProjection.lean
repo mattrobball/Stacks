@@ -56,15 +56,17 @@ condition is imposed on the group object beyond smoothness of its structure morp
 * [Stacks Project, Tag 04TK](https://stacks.math.columbia.edu/tag/04TK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S)
 
 namespace AlgebraicSpaces
 
@@ -102,7 +104,7 @@ theorem isSmooth_prod_fst (B P : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u)
       (fst := ObjectProperty.homMk prod.snd) (snd := ObjectProperty.homMk prod.fst)
       (f := ObjectProperty.homMk ((isTerminal_yoneda_obj_base 𝒞 S hS).from P))
       (g := ObjectProperty.homMk ((isTerminal_yoneda_obj_base 𝒞 S hS).from B))
-      ((isTerminal_yoneda_obj_base 𝒞 S hS).isPullback_prod B P).flip)
+      ((CategoryTheory.Limits.IsTerminal.isPullback_prod (isTerminal_yoneda_obj_base 𝒞 S hS) B P)).flip)
     hsm
 
 /-- **The projection `B ⨯ P ⟶ B` is smooth when `P` is represented by an object of the site
@@ -149,13 +151,13 @@ spaces as soon as it is smooth as a morphism of schemes.**  Smoothness of morphi
 is étale local on the source and the target, Stacks 04R3, so a representable morphism whose
 underlying morphism of schemes is smooth satisfies the every-chart condition of Stacks 03MJ. -/
 theorem isSmooth_yoneda_map_mkIdTerminal_from (a : BigFppfOver 𝒞 S hS)
-    (h : Smooth ((BigFppfOver.toScheme 𝒞 S hS).map (Over.mkIdTerminal.from a))) :
+    (h : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme 𝒞 S hS).map (Over.mkIdTerminal.from a))) :
     IsSmooth 𝒞 S hS (yoneda.map (Over.mkIdTerminal.from a)) :=
   holdsOnEveryEtaleChart_yoneda_map 𝒞 S hS Smooth.isEtaleLocalOnSourceAndTarget _ h
 
 /-- The structure morphism of `AlgebraicGeometry.siteObject`, read through
 `AlgebraicGeometry.BigFppfOver.toScheme`, is the prescribed morphism of schemes. -/
-theorem toScheme_map_mkIdTerminal_from_siteObject {T : Scheme.{u}} (hT : 𝒞.Contains T)
+theorem toScheme_map_mkIdTerminal_from_siteObject {T : AlgebraicGeometry.Scheme.{u}} (hT : 𝒞.Contains T)
     (b : T ⟶ S) :
     (BigFppfOver.toScheme 𝒞 S hS).map (Over.mkIdTerminal.from (siteObject 𝒞 S hS hT b)) = b := by
   have h : Over.mkIdTerminal.from (siteObject 𝒞 S hS hT b) =
@@ -169,3 +171,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

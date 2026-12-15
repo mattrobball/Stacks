@@ -108,6 +108,7 @@ hypotheses `hlqc` and `hsurj` below are the source's own standing hypotheses at
 * [Stacks Project, Lemma 60.5.6, Tag 07HP](https://stacks.math.columbia.edu/tag/07HP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,7 +118,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -382,3 +383,5 @@ theorem LevelReduction07JG.faithful_functor07JG_of_levelRestriction [IsAffine S.
 end SmallSite
 
 end Crystalline.GlobalCrystallineSituation
+end
+end Stacks

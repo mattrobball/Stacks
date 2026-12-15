@@ -59,7 +59,7 @@ variable {X : Scheme.{u}} (ℐ : X.IdealSheafData)
 
 /-- The morphism `X' ∩ E ⟶ X'`: the closed subscheme `X' ∩ E` of `E` lies in `X'`. -/
 def strictTransformOnExceptionalToBlowUp :
-    (strictTransformIdealOnExceptional ℐ).subscheme ⟶ blowUp ℐ :=
+    (strictTransformIdealOnExceptional ℐ).subscheme ⟶ AlgebraicGeometry.blowUp ℐ :=
   IsClosedImmersion.lift (blowUpToBlowupAtInfinity ℐ)
     ((strictTransformIdealOnExceptional ℐ).subschemeι ≫
       (exceptionalIdealAtInfinity ℐ).subschemeι)
@@ -85,20 +85,20 @@ theorem isPullback_strictTransformOnExceptional :
 /-- The inverse image of `E` on `X'` is the exceptional divisor of `X' ⟶ X` (assertion (3)), so
 the exceptional ideal of `X' ⟶ X` maps into `E`. -/
 theorem exceptionalIdealAtInfinity_le_map_exceptionalIdeal :
-    exceptionalIdealAtInfinity ℐ ≤ (exceptionalIdeal ℐ).map (blowUpToBlowupAtInfinity ℐ) := by
+    exceptionalIdealAtInfinity ℐ ≤ (AlgebraicGeometry.exceptionalIdeal ℐ).map (blowUpToBlowupAtInfinity ℐ) := by
   rw [← comap_exceptionalIdealAtInfinity ℐ]
   exact Scheme.IdealSheafData.le_map_comap _ _
 
 /-- The morphism from the exceptional divisor of `X' ⟶ X` to `E`. -/
 def exceptionalDivisorToExceptionalAtInfinity :
-    exceptionalDivisor ℐ ⟶ exceptionalDivisorAtInfinity ℐ :=
-  Scheme.IdealSheafData.subschemeMap (exceptionalIdeal ℐ) (exceptionalIdealAtInfinity ℐ)
+    AlgebraicGeometry.exceptionalDivisor ℐ ⟶ exceptionalDivisorAtInfinity ℐ :=
+  Scheme.IdealSheafData.subschemeMap (AlgebraicGeometry.exceptionalIdeal ℐ) (exceptionalIdealAtInfinity ℐ)
     (blowUpToBlowupAtInfinity ℐ) (exceptionalIdealAtInfinity_le_map_exceptionalIdeal ℐ)
 
 /-- **The exceptional divisor of `X' ⟶ X` is the fibre product `X' ×_W E`**, by
 assertion (3). -/
 theorem isPullback_exceptionalDivisor_blowUpToBlowupAtInfinity :
-    IsPullback (exceptionalIdeal ℐ).subschemeι (exceptionalDivisorToExceptionalAtInfinity ℐ)
+    IsPullback (AlgebraicGeometry.exceptionalIdeal ℐ).subschemeι (exceptionalDivisorToExceptionalAtInfinity ℐ)
       (blowUpToBlowupAtInfinity ℐ) (exceptionalIdealAtInfinity ℐ).subschemeι :=
   isPullback_of_isClosedImmersion _ _ _ _
     (Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _).symm
@@ -107,14 +107,14 @@ theorem isPullback_exceptionalDivisor_blowUpToBlowupAtInfinity :
 
 /-- `X' ∩ E`, as a closed subscheme of `E`, is the exceptional divisor of `X' ⟶ X`. -/
 def strictTransformOnExceptionalIsoExceptionalDivisor :
-    (strictTransformIdealOnExceptional ℐ).subscheme ≅ exceptionalDivisor ℐ :=
+    (strictTransformIdealOnExceptional ℐ).subscheme ≅ AlgebraicGeometry.exceptionalDivisor ℐ :=
   (isPullback_strictTransformOnExceptional ℐ).isoIsPullback _ _
     (isPullback_exceptionalDivisor_blowUpToBlowupAtInfinity ℐ).flip
 
 @[reassoc]
 theorem strictTransformOnExceptionalIsoExceptionalDivisor_hom_subschemeι :
     (strictTransformOnExceptionalIsoExceptionalDivisor ℐ).hom ≫
-        (exceptionalIdeal ℐ).subschemeι =
+        (AlgebraicGeometry.exceptionalIdeal ℐ).subschemeι =
       strictTransformOnExceptionalToBlowUp ℐ :=
   (isPullback_strictTransformOnExceptional ℐ).isoIsPullback_hom_snd _ _
     (isPullback_exceptionalDivisor_blowUpToBlowupAtInfinity ℐ).flip

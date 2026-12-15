@@ -45,6 +45,7 @@ the restriction of the two maps to `𝒜 0` is needed.
 * [Stacks Project, Tag 01M3](https://stacks.math.columbia.edu/tag/01M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open DirectSum HomogeneousLocalization
@@ -107,6 +108,7 @@ theorem ProjectiveSpectrum.exists_pow_mul_eq_zero_of_forall_mem_basicOpen {f δ 
   exact ht (hJ𝔮 ((hmemJ t).mpr htδ))
 
 namespace HomogeneousLocalization.Away
+open scoped _root_.HomogeneousLocalization.Away
 
 /-- **A ring map out of `A_{(f)}` is determined in degree one.** If `A` is generated over `𝒜 0` by
 `𝒜 1` and `f ∈ 𝒜 1`, two ring maps out of `A_{(f)}` that agree on every fraction `g / f` with
@@ -186,8 +188,8 @@ theorem ringHom_ext_of_adjoin_degreeOne {R : Type*} [CommRing R] {f : A} (hf : f
                 Away.mk 𝒜 hf ij.2 (decompose 𝒜 b (ij.2 • 1)) (decompose 𝒜 b
                     (ij.2 • 1)).property := by
           apply val_injective
-          simp only [← algebraMap_apply, map_sum, map_mul]
-          simp only [algebraMap_apply, Away.val_mk, Localization.mk_mul]
+          simp only [← HomogeneousLocalization.algebraMap_apply, map_sum, map_mul]
+          simp only [HomogeneousLocalization.algebraMap_apply, Away.val_mk, Localization.mk_mul]
           have hdec : (decompose 𝒜 (a * b) (n • 1) : A) =
               ∑ ij ∈ Finset.antidiagonal n,
                 (decompose 𝒜 a (ij.1 • 1) : A) * (decompose 𝒜 b (ij.2 • 1) : A) := by
@@ -222,3 +224,4 @@ theorem ringHom_ext_of_adjoin_degreeOne {R : Type*} [CommRing R] {f : A} (hf : f
 end HomogeneousLocalization.Away
 
 end
+end Stacks

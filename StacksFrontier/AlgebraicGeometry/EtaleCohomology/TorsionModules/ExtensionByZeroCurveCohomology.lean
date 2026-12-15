@@ -38,8 +38,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [-instance] hasSheafifyEtale
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -47,7 +47,7 @@ attribute [local instance 10000] hasColimit_discrete_fin_etaleModules
 
 section Exponent
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **A constructible sheaf of `Λ`-modules whose torsion is prime to `p`, on a quasi-compact
 quasi-separated scheme, is killed by a single positive integer prime to `p`.** It is a quotient of
@@ -147,7 +147,7 @@ end Generators
 
 section Main
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable {k : Type u} [Field k] [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
   [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k))
   [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] (t : X.obj ⟶ Y) [Etale t]
   (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
@@ -158,7 +158,7 @@ over `X` and an integer `N > 0` prime to `p`, since `t_! j_{V!} = (t ∘ j_V)_!`
 theorem module_finite_etaleCohomology_extensionByZero_cokernel_nsmul_smallEtaleShriekGenerator
     (hdim : topologicalKrullDim Y ≤ 1) (p : ℕ)
     (hp : ∀ ℓ : ℕ, ℓ.Prime → ℓ.Coprime p → ℓ.Coprime (ringExpChar k) ∨ IsProper π)
-    (V : SmallEtale B X.obj X.property) (hV : IsAffine V.obj.left.obj) (N : ℕ) (hN : 0 < N)
+    (V : AlgebraicGeometry.SmallEtale B X.obj X.property) (hV : IsAffine V.obj.left.obj) (N : ℕ) (hN : 0 < N)
     (hNp : N.Coprime p) (q : ℕ) :
     Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ Y).rightDerived q).obj
       ((etaleModuleExtensionByZero.{u, r} Λ t).obj
@@ -232,7 +232,7 @@ theorem module_finite_etaleCohomology_extensionByZero_of_module_finite_succ
   let Q := fun i => cokernel (N • 𝟙 (P i))
   let φ' : ∀ i, Q i ⟶ G := fun i => cokernel.desc _ (Sigma.ι P i ≫ φ)
     (by rw [Preadditive.nsmul_comp, Category.id_comp, hNφ i])
-  let Φ : (∐ Q) ⟶ G := Sigma.desc φ'
+  let Φ : (∐ Q) ⟶ G := Limits.Sigma.desc φ'
   have hfac : Limits.Sigma.map (fun i => cokernel.π (N • 𝟙 (P i))) ≫ Φ = φ := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [Sigma.ι_map_assoc, Sigma.ι_comp_desc, cokernel.π_desc]
@@ -253,7 +253,7 @@ theorem module_finite_etaleCohomology_extensionByZero_of_module_finite_succ
   have hNSum : N • 𝟙 (∐ Q) = 0 := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [Preadditive.comp_nsmul, Category.comp_id, comp_zero, ← Category.id_comp (Sigma.ι Q i),
-      ← Preadditive.nsmul_comp, nsmul_id_cokernel_nsmul_id_eq_zero (P i) N, zero_comp]
+      ← Preadditive.nsmul_comp, CategoryTheory.Limits.nsmul_id_cokernel_nsmul_id_eq_zero (P i) N, zero_comp]
   have hNK : N • 𝟙 (kernel Φ) = 0 := by
     refine (cancel_mono (kernel.ι Φ)).1 ?_
     rw [Preadditive.nsmul_comp, Category.id_comp, zero_comp, ← Category.comp_id (kernel.ι Φ),

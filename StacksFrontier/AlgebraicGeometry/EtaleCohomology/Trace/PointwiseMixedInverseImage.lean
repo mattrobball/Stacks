@@ -36,52 +36,52 @@ roots of `π_y` are `m`-th powers of those of `π_x`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
 
 /-- Composition of morphisms of geometric points is associative. -/
-theorem GeometricPoint.Hom.comp_assoc {S : Scheme.{u}} {s t r v : GeometricPoint S}
-    (a : GeometricPoint.Hom s t) (b : GeometricPoint.Hom t r) (c : GeometricPoint.Hom r v) :
+theorem _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.comp_assoc {S : Scheme.{u}} {s t r v : Stacks.AlgebraicGeometry.GeometricPoint S}
+    (a : Stacks.AlgebraicGeometry.GeometricPoint.Hom s t) (b : Stacks.AlgebraicGeometry.GeometricPoint.Hom t r) (c : Stacks.AlgebraicGeometry.GeometricPoint.Hom r v) :
     (a.comp b).comp c = a.comp (b.comp c) :=
-  GeometricPoint.Hom.ext' (Category.assoc _ _ _)
+  Stacks.AlgebraicGeometry.GeometricPoint.Hom.ext' (Category.assoc _ _ _)
 
 /-- A morphism of geometric points intertwining two endomorphisms intertwines their iterates. -/
-theorem GeometricPoint.Hom.comp_iterate_of_comp_eq {S : Scheme.{u}} {s t : GeometricPoint S}
-    (θ : GeometricPoint.Hom s t) {a : GeometricPoint.Hom s s} {b : GeometricPoint.Hom t t}
+theorem _root_.Stacks.AlgebraicGeometry.GeometricPoint.Hom.comp_iterate_of_comp_eq {S : Scheme.{u}} {s t : Stacks.AlgebraicGeometry.GeometricPoint S}
+    (θ : Stacks.AlgebraicGeometry.GeometricPoint.Hom s t) {a : Stacks.AlgebraicGeometry.GeometricPoint.Hom s s} {b : Stacks.AlgebraicGeometry.GeometricPoint.Hom t t}
     (h : θ.comp b = a.comp θ) (e : ℕ) : θ.comp (b.iterate e) = (a.iterate e).comp θ := by
   induction e with
   | zero => exact h
   | succ e ih =>
-    simp only [GeometricPoint.Hom.iterate]
-    rw [← GeometricPoint.Hom.comp_assoc, ih, GeometricPoint.Hom.comp_assoc, h,
-      ← GeometricPoint.Hom.comp_assoc]
+    simp only [Stacks.AlgebraicGeometry.GeometricPoint.Hom.iterate]
+    rw [← Stacks.AlgebraicGeometry.GeometricPoint.Hom.comp_assoc, ih, Stacks.AlgebraicGeometry.GeometricPoint.Hom.comp_assoc, h,
+      ← Stacks.AlgebraicGeometry.GeometricPoint.Hom.comp_assoc]
 
 end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **An endomorphism of a geometric point acts bijectively on the ℓ-adic stalk**: at every
 level it acts by the isomorphism of stalk functors of Tag 04FN. -/
-theorem LAdicSheaf.bijective_stalkEnd (F : LAdicSheaf B X ℓ) {s : GeometricPoint X.obj}
-    (a : GeometricPoint.Hom s s) : Function.Bijective (LAdicSheaf.stalkEnd B X ℓ F a) := by
+theorem LAdicSheaf.bijective_stalkEnd (F : LAdicSheaf B X ℓ) {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) : Function.Bijective (LAdicSheaf.stalkEnd B X ℓ F a) := by
   have hiso : ∀ n, IsIso (finiteLevelStalkEnd B X ℓ F a n) := fun n => by
-    have := geometricPointStalkMap_isIso B X.obj X.property a
+    have := AlgebraicGeometry.geometricPointStalkMap_isIso B X.obj X.property a
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
     exact NatIso.isIso_app_of_isIso _ _
   have hinj : ∀ n, Function.Injective (finiteLevelStalkEnd B X ℓ F a n).hom := fun n =>
@@ -96,8 +96,8 @@ theorem LAdicSheaf.bijective_stalkEnd (F : LAdicSheaf B X ℓ) {s : GeometricPoi
     exact w.property n
 
 /-- An endomorphism of a geometric point acts invertibly on the rational stalk. -/
-theorem LAdicSheaf.isUnit_rationalStalkEnd (F : LAdicSheaf B X ℓ) {s : GeometricPoint X.obj}
-    (a : GeometricPoint.Hom s s) : IsUnit (LAdicSheaf.rationalStalkEnd B X ℓ F a) := by
+theorem LAdicSheaf.isUnit_rationalStalkEnd (F : LAdicSheaf B X ℓ) {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) : IsUnit (LAdicSheaf.rationalStalkEnd B X ℓ F a) := by
   let e := LinearEquiv.ofBijective _ (LAdicSheaf.bijective_stalkEnd B X ℓ F a)
   exact (Module.End.isUnit_iff _).2 (e.baseChange (PadicInt ℓ) (Padic ℓ) _ _).bijective
 
@@ -105,8 +105,8 @@ theorem LAdicSheaf.isUnit_rationalStalkEnd (F : LAdicSheaf B X ℓ) {s : Geometr
 endomorphism `a` of `s` to an endomorphism `b` of `t` (`θ ∘ b = a ∘ θ`), every characteristic root
 of `a` on the rational stalk `F_s ⊗ ℚ_ℓ`, read along `ι`, is one of `b` on `F_t ⊗ ℚ_ℓ`. -/
 theorem LAdicSheaf.isRoot_charpoly_rationalStalkEnd_of_comp_eq (F : LAdicSheaf B X ℓ)
-    {s t : GeometricPoint X.obj} (θ : GeometricPoint.Hom s t) {a : GeometricPoint.Hom s s}
-    {b : GeometricPoint.Hom t t} (h : θ.comp b = a.comp θ) {L : Type*} [Field L]
+    {s t : AlgebraicGeometry.GeometricPoint X.obj} (θ : AlgebraicGeometry.GeometricPoint.Hom s t) {a : AlgebraicGeometry.GeometricPoint.Hom s s}
+    {b : AlgebraicGeometry.GeometricPoint.Hom t t} (h : θ.comp b = a.comp θ) {L : Type*} [Field L]
     (ι : ℚ_[ℓ] →+* L) {z : L}
     (hz : ((LAdicSheaf.rationalStalkEnd B X ℓ F a).charpoly.map ι).IsRoot z) :
     ((LAdicSheaf.rationalStalkEnd B X ℓ F b).charpoly.map ι).IsRoot z := by
@@ -141,14 +141,14 @@ theorem LAdicSheaf.isRoot_charpoly_rationalStalkEnd_of_comp_eq (F : LAdicSheaf B
 section InverseImage
 
 variable {B} {X' : B.Scheme} (g : X' ⟶ X)
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
-    (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [IsNoetherian X'.obj]
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
+    (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [AlgebraicGeometry.IsNoetherian X'.obj]
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [LocallyOfFiniteType (B.inclusion.map g)]
 
 /-- The identification `(g⁻¹F)_ȳ ≃ F_x̄` intertwines the Frobenius endomorphisms. -/
 private theorem conj_rationalStalkEnd_frobeniusPointHom {Y Z : B.Scheme}
-    [IsNoetherian Y.obj] [IsNoetherian Z.obj]
+    [AlgebraicGeometry.IsNoetherian Y.obj] [AlgebraicGeometry.IsNoetherian Z.obj]
     (g : Z ⟶ Y) (F : LAdicSheaf B Y ℓ) (y : Z.obj) [Finite (Z.obj.residueField y)] :
     (rationalInverseImageStalkEquiv B g F (geometricPointAt Z.obj y)).conj
       (LAdicSheaf.rationalStalkEnd B Z ℓ (LAdicSheaf.inverseImage g F)
@@ -160,7 +160,7 @@ private theorem conj_rationalStalkEnd_frobeniusPointHom {Y Z : B.Scheme}
     ((rationalInverseImageStalkEquiv B g F (geometricPointAt Z.obj y)).symm v)
   simpa [LinearEquiv.conj_apply] using this
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **Pointwise mixedness passes to inverse images.** Let `g : X' ⟶ X` be a morphism of schemes of
 finite type over a finite field `k` sending closed points to closed points, and `F` an ℓ-adic sheaf
@@ -220,7 +220,7 @@ theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.inverseImage {F : LAdicSheaf B X �
   push_cast
   ring
 
-omit [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [LocallyOfFiniteType (B.inclusion.map g)] in
 /-- **The traces of the powers of the geometric Frobenius at a point above a point.** If `y` is a
 point of `X'` with finite residue field over `x = g(y)`, with `#κ(y) = #κ(x) ^ (e + 1)`, then for

@@ -51,17 +51,19 @@ scheme and its target is affine, hence a quasi-separated space
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The third and fourth steps of Stacks 02W8 at one piece of the covering, for a monomorphic
 datum.** Let `G` be a sheaf on the big fppf site of `S` carrying a morphism `π : G ⟶ yoneda.obj a`
@@ -76,17 +78,17 @@ The piece whose descent is asked of the hypothesis is `i ≫ ρ₀`, a quasi-com
 locally of finite type; no passage to the quasi-affine morphisms is involved. -/
 theorem isRepresentable_openSubspaceOfPoints_of_monomorphisms_inf_quasiCompact
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact))
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact))
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {a c : BigFppfOver B S hS} (π : G ⟶ yoneda.obj a) (q : c ⟶ a)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ G} {ρ : yoneda.obj U ⟶ yoneda.obj c}
     (sqg : IsPullback g ρ π (yoneda.map q))
     (hρ : (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)
       (BigFppfOver.toScheme B S hS)).presheaf ρ)
     {W : Set (points B S hS G)} {b : BigFppfOver B S hS} {i : b ⟶ U}
     (hi : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i))
@@ -97,17 +99,17 @@ theorem isRepresentable_openSubspaceOfPoints_of_monomorphisms_inf_quasiCompact
   have _hc := hc
   have _hi := hi
   have _hbc' : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact) := .inf
   have _hri : MorphismProperty.RespectsIso
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- the morphism of the site underlying `ρ`, and the property it carries
   set ρ₀ : U ⟶ c := yoneda.preimage ρ
   have hρmap : yoneda.map ρ₀ = ρ := Functor.map_preimage _ _
   obtain ⟨hmono, hft⟩ :
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)
         ((BigFppfOver.toScheme B S hS).map ρ₀) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ρ₀).1 (hρmap ▸ hρ)
   have _hmono : Mono ((BigFppfOver.toScheme B S hS).map ρ₀) := hmono
@@ -116,14 +118,14 @@ theorem isRepresentable_openSubspaceOfPoints_of_monomorphisms_inf_quasiCompact
   have _hcs : CompactSpace ((BigFppfOver.toScheme B S hS).obj b) :=
     ⟨hi.base_open.isEmbedding.isCompact_iff.2 (by rwa [Set.image_univ])⟩
   have _hqsp : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj c) :=
-    quasiSeparatedSpace_of_isAffine _
+    AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
   -- the piece stays inside the property: it is a quasi-compact monomorphism of finite type
-  have hQ : (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)
+  have hQ : (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)
       ((BigFppfOver.toScheme B S hS).map (i ≫ ρ₀)) := by
     rw [Functor.map_comp]
-    exact ⟨⟨inferInstance, inferInstance⟩, quasiCompact_of_compactSpace _⟩
+    exact ⟨⟨inferInstance, inferInstance⟩, AlgebraicGeometry.quasiCompact_of_compactSpace _⟩
   have hQp : (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i ≫ ρ) := by
     rw [← hρmap, ← Functor.map_comp]
     exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (i ≫ ρ₀)).2 hQ
@@ -133,20 +135,20 @@ theorem isRepresentable_openSubspaceOfPoints_of_monomorphisms_inf_quasiCompact
   have hpb := IsPullback.of_hasPullback
     ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map q)
   have hV : (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)
       (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map q)) := by
     rw [← hpb.isoIsPullback_hom_snd _ _ sqF]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hQp
   have hqs' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqs
   have hqe' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqe
-  exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (presheaf_of_surjectiveEtaleChart hdesc
       (isSheaf_openSubspaceOfPoints B S hS hG W)
       (BigFppfOver.isSheaf_yoneda_obj B S hS a) hqs' hqe' hV).rep
@@ -164,20 +166,20 @@ reduces the statement to and which
 `isRepresentable_openSubspaceOfPoints_of_monomorphisms_inf_quasiCompact` discharges. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFiniteType_of_quasiCompact
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact)) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := by
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := by
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   have _hri : MorphismProperty.RespectsIso
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) :=
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _hd := monomorphisms_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
   refine isEffectiveDescentAlongSurjectiveEtale_of_representable_of_affineBase ?_
   intro X Y f hX hY a c h q ha hc hqs hqe hqqc A m r sq hr U g ρ sqg T b i k hi hirange hcomp hsqb
   have sq₂ := sq.of_right' (IsPullback.of_hasPullback f h)
   have hρ : (MorphismProperty.inverseImage
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)
       (BigFppfOver.toScheme B S hS)).presheaf ρ := by
     rw [← sqg.isoIsPullback_hom_snd _ _ sq₂]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hr
@@ -188,3 +190,4 @@ theorem isEffectiveDescentAlongSurjectiveEtale_monomorphisms_inf_locallyOfFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,15 +44,17 @@ a finite product of fields factors through one factor.
 * [Stacks Project, Tag 0BNE](https://stacks.math.columbia.edu/tag/0BNE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 open scoped CategoryTheory.PreGaloisCategory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 private theorem exists_algHom_lift_to_separableClosure
@@ -171,13 +173,13 @@ private theorem nonempty_algHom_to_separableClosure
 structure map of `Spec (E i)`. -/
 public theorem sigmaSpec_comp_spec_algebraMap
     (K I : Type u) [Field K] (E : I → Type u) [∀ i, Field (E i)] [∀ i, Algebra K (E i)] :
-    sigmaSpec (fun i ↦ CommRingCat.of (E i)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i))) =
-      Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) := by
+    AlgebraicGeometry.sigmaSpec (fun i ↦ CommRingCat.of (E i)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i))) =
+      Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) := by
   apply Sigma.hom_ext
   intro i
-  rw [← Category.assoc, ι_sigmaSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp, Sigma.ι_comp_desc,
-    Spec.map_inj]
+  rw [← Category.assoc, AlgebraicGeometry.ι_sigmaSpec, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Sigma.ι_comp_desc,
+    AlgebraicGeometry.Spec.map_inj]
   apply ConcreteCategory.ext
   ext x
   rfl
@@ -185,27 +187,27 @@ public theorem sigmaSpec_comp_spec_algebraMap
 /-- A coproduct decomposition `U ≅ ∐ Spec (E i)` over `K` gives an isomorphism
 `U ≅ Spec (∀ i, E i)` over `K`. -/
 private theorem exists_iso_spec_pi_of_decomposition
-    (K : Type u) [Field K] {U : Scheme.{u}} (f : U ⟶ Spec (.of K))
+    (K : Type u) [Field K] {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K))
     (I : Type u) (E : I → Type u) [Finite I]
     [∀ i, Field (E i)] [∀ i, Algebra K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
-    ∃ e' : U ≅ Spec (.of (∀ i, E i)),
-      e'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i))) = f :=
-  ⟨e.trans (asIso (sigmaSpec fun i ↦ CommRingCat.of (E i))), by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
+    ∃ e' : U ≅ AlgebraicGeometry.Spec (.of (∀ i, E i)),
+      e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i))) = f :=
+  ⟨e.trans (asIso (AlgebraicGeometry.sigmaSpec fun i ↦ CommRingCat.of (E i))), by
     rw [Iso.trans_hom, asIso_hom, Category.assoc, sigmaSpec_comp_spec_algebraMap, he]⟩
 
 private theorem finite_of_finite_index
-    (K : Type u) [Field K] {U : Scheme.{u}} (f : U ⟶ Spec (.of K))
+    (K : Type u) [Field K] {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K))
     (I : Type u) (E : I → Type u) [Finite I]
     [∀ i, Field (E i)] [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) : IsFinite f := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) : AlgebraicGeometry.IsFinite f := by
   obtain ⟨e', hf⟩ := exists_iso_spec_pi_of_decomposition K f I E e he
-  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i)))) := by
-    rw [IsFinite.SpecMap_iff]
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (∀ i, E i)))) := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
   rw [← hf]
   infer_instance
@@ -213,129 +215,129 @@ private theorem finite_of_finite_index
 /-- A finite étale `K`-scheme decomposed as a coproduct of spectra of finite field extensions
 `E i` of `K` has finitely many summands. -/
 theorem finite_index_of_isFinite
-    (K : Type u) [Field K] {U : Scheme.{u}} (f : U ⟶ Spec (.of K))
-    [Etale f] (I : Type u) (E : I → Type u) [∀ i, Field (E i)]
+    (K : Type u) [Field K] {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.Etale f] (I : Type u) (E : I → Type u) [∀ i, Field (E i)]
     [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (_he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
-    [IsFinite f] : Finite I :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
+    [AlgebraicGeometry.IsFinite f] : Finite I :=
   have : CompactSpace ↥U :=
-    ⟨by simpa using QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
-  finite_index_of_iso_sigma e fun i ↦ (inferInstance : Inhabited (Spec (.of (E i)))).default
+    ⟨by simpa using AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ isCompact_univ⟩
+  finite_index_of_iso_sigma e fun i ↦ (inferInstance : Inhabited (AlgebraicGeometry.Spec (.of (E i)))).default
 
 private theorem finite_index_of_finite_points
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f]
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f]
     (I : Type u) (E : I → Type u) [∀ i, Field (E i)]
     [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
     [∀ i, Algebra.IsSeparable K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
-    [Finite {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))}] : Finite I := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
+    [Finite {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))}] : Finite I := by
   classical
-  let p : ∀ i : I, Spec (.of L) ⟶ U := fun i =>
-    Spec.map (CommRingCat.ofHom
+  let p : ∀ i : I, AlgebraicGeometry.Spec (.of L) ⟶ U := fun i =>
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Classical.choice (nonempty_algHom_to_separableClosure K L (E i)).1).toRingHom) ≫
-      Sigma.ι (fun i ↦ Spec (.of (E i))) i ≫ e.inv
-  have hp (i : I) : p i ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+      Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (E i))) i ≫ e.inv
+  have hp (i : I) : p i ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
     dsimp only [p]
     rw [← he]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, Sigma.ι_comp_desc]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Spec.map_inj]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_inj]
     apply ConcreteCategory.ext
     ext x
     exact (Classical.choice (nonempty_algHom_to_separableClosure K L (E i)).1).commutes x
-  let q : I → {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))} := fun i => ⟨p i, hp i⟩
+  let q : I → {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))} := fun i => ⟨p i, hp i⟩
   have hq : Function.Injective q := by
     intro i j hij
     have hmaps :
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Classical.choice (nonempty_algHom_to_separableClosure K L (E i)).1).toRingHom) ≫
-          Sigma.ι (fun i ↦ Spec (.of (E i))) i =
-        Spec.map (CommRingCat.ofHom
+          Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (E i))) i =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Classical.choice (nonempty_algHom_to_separableClosure K L (E j)).1).toRingHom) ≫
-          Sigma.ι (fun i ↦ Spec (.of (E i))) j := by
-      have h := congrArg (fun g : Spec (.of L) ⟶ U => g ≫ e.hom)
+          Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (E i))) j := by
+      have h := congrArg (fun g : AlgebraicGeometry.Spec (.of L) ⟶ U => g ≫ e.hom)
         (congrArg Subtype.val hij)
       simpa [q, p, Category.assoc] using h
-    have hpoints := congrArg (fun g : Spec (.of L) ⟶ _ => g (IsLocalRing.closedPoint L)) hmaps
-    exact congrArg Sigma.fst ((sigmaι_eq_iff (fun i ↦ Spec (.of (E i))) i j _ _).mp hpoints)
+    have hpoints := congrArg (fun g : AlgebraicGeometry.Spec (.of L) ⟶ _ => g (IsLocalRing.closedPoint L)) hmaps
+    exact congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff (fun i ↦ AlgebraicGeometry.Spec (.of (E i))) i j _ _).mp hpoints)
   exact Finite.of_injective q hq
 
 private theorem finite_of_finite_points
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f]
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f]
     (I : Type u) (E : I → Type u) [∀ i, Field (E i)]
     [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
     [∀ i, Algebra.IsSeparable K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
-    [Finite {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))}] : IsFinite f := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
+    [Finite {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))}] : AlgebraicGeometry.IsFinite f := by
   have := finite_index_of_finite_points K L f I E e he
   exact finite_of_finite_index K f I E e he
 
 private theorem finite_points_of_finite_index
     (K L : Type u) [Field K] [Field L] [Algebra K L]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K))
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K))
     (I : Type u) (E : I → Type u) [Finite I]
     [∀ i, Field (E i)] [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
-    Finite {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))} := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
+    Finite {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))} := by
   classical
   obtain ⟨e', hf⟩ := exists_iso_spec_pi_of_decomposition K f I E e he
   let A : Type u := ∀ i, E i
-  let g : Spec (.of A) ⟶ Spec (.of K) :=
-    Spec.map (CommRingCat.ofHom (algebraMap K A))
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of K) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))
   have : Module.Free K A := Module.Free.of_divisionRing K A
   have : Finite (A →ₐ[K] L) := Finite.algHom K A L
-  let P := {p : Spec (.of L) ⟶ U //
-      p ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))}
+  let P := {p : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      p ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))}
   let r : P → (CommRingCat.of A ⟶ CommRingCat.of L) := fun p =>
-    Spec.homEquiv (p.val ≫ e'.hom)
+    AlgebraicGeometry.Spec.homEquiv (p.val ≫ e'.hom)
   have hr (p : P) :
       CommRingCat.ofHom (algebraMap K A) ≫ r p =
         CommRingCat.ofHom (algebraMap K L) := by
-    have hp : (p.val ≫ e'.hom) ≫ g = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+    have hp : (p.val ≫ e'.hom) ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
       rw [Category.assoc, hf]; exact p.property
-    rw [← Spec.map_inj]
-    simpa [r, g, Spec.homEquiv] using hp
+    rw [← AlgebraicGeometry.Spec.map_inj]
+    simpa [r, g, AlgebraicGeometry.Spec.homEquiv] using hp
   let q : P → A →ₐ[K] L := fun p =>
     { toRingHom := (r p).hom
       commutes' := fun x =>
         congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of L => φ.hom x) (hr p) }
   have hq : Function.Injective q := fun p p' h => Subtype.ext <| (cancel_mono e'.hom).1 <|
-    Spec.homEquiv.injective (CommRingCat.hom_ext (congrArg AlgHom.toRingHom h))
+    AlgebraicGeometry.Spec.homEquiv.injective (CommRingCat.hom_ext (congrArg AlgHom.toRingHom h))
   exact Finite.of_injective q hq
 
 private theorem finite_iff_finite_separablePoints
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f]
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f]
     (I : Type u) (E : I → Type u) [∀ i, Field (E i)]
     [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
     [∀ i, Algebra.IsSeparable K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
-    IsFinite f ↔ Finite {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))} :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f) :
+    AlgebraicGeometry.IsFinite f ↔ Finite {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))} :=
   ⟨fun _ => have := finite_index_of_isFinite K f I E e he
       finite_points_of_finite_index K L f I E e he,
     fun _ => finite_of_finite_points K L f I E e he⟩
 
 private theorem finite_iff_finite_separablePoints_of_etale
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f] :
-    IsFinite f ↔ Finite {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))} := by
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f] :
+    AlgebraicGeometry.IsFinite f ↔ Finite {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))} := by
   obtain ⟨I, E, hField, hAlg, hFinite, hSep, e, he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable K f).mp inferInstance
   let : ∀ i, Field (E i) := hField
@@ -348,18 +350,18 @@ private theorem finite_iff_finite_separablePoints_of_etale
 public def extendSeparablePoint
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K))
-    (p : {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))}) :
-    {g : Spec (.of Ω) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K Ω))} := by
-  let a := Spec.map (CommRingCat.ofHom (algebraMap L Ω))
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K))
+    (p : {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))}) :
+    {g : AlgebraicGeometry.Spec (.of Ω) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))} := by
+  let a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω))
   refine ⟨a ≫ p.val, ?_⟩
   calc
     a ≫ p.val ≫ f = a ≫ (p.val ≫ f) := by simp
-    _ = a ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) := by rw [p.property]
-    _ = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Spec.map_inj]
+    _ = a ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by rw [p.property]
+    _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_inj]
       apply CommRingCat.hom_ext
       ext x
       exact (IsScalarTower.algebraMap_apply K L Ω x).symm
@@ -369,34 +371,34 @@ extensions, extending `L`-points to `Ω`-points is injective. -/
 theorem point_extension_injective_with_decomposition
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f]
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f]
     (I : Type u) (E : I → Type u) [Finite I]
     [∀ i, Field (E i)] [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (_he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
-    (p q : {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))})
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
+    (p q : {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))})
     (h : extendSeparablePoint K L Ω f p = extendSeparablePoint K L Ω f q) : p = q := by
   classical
   obtain ⟨e', -⟩ := exists_iso_spec_pi_of_decomposition K f I E e _he
-  have hmaps : Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+  have hmaps : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         (p.val ≫ e'.hom) =
-      Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         (q.val ≫ e'.hom) := by
     have hh := congrArg Subtype.val h
     simpa [extendSeparablePoint, Category.assoc] using
-      congrArg (fun g : Spec (.of Ω) ⟶ U => g ≫ e'.hom) hh
-  let rp := Spec.homEquiv (p.val ≫ e'.hom)
-  let rq := Spec.homEquiv (q.val ≫ e'.hom)
+      congrArg (fun g : AlgebraicGeometry.Spec (.of Ω) ⟶ U => g ≫ e'.hom) hh
+  let rp := AlgebraicGeometry.Spec.homEquiv (p.val ≫ e'.hom)
+  let rq := AlgebraicGeometry.Spec.homEquiv (q.val ≫ e'.hom)
   have hr : rp ≫ CommRingCat.ofHom (algebraMap L Ω) =
       rq ≫ CommRingCat.ofHom (algebraMap L Ω) := by
-    simpa [rp, rq, Spec.homEquiv, Spec.preimage_comp] using
-      congrArg Spec.preimage hmaps
+    simpa [rp, rq, AlgebraicGeometry.Spec.homEquiv, AlgebraicGeometry.Spec.preimage_comp] using
+      congrArg AlgebraicGeometry.Spec.preimage hmaps
   have hr' : rp = rq := CommRingCat.hom_ext <| RingHom.ext fun a =>
     (IsScalarTower.toAlgHom K L Ω).injective
       (congrArg (fun g : CommRingCat.of (∀ i, E i) ⟶ CommRingCat.of Ω => g.hom a) hr)
-  exact Subtype.ext ((cancel_mono e'.hom).1 (Spec.homEquiv.injective hr'))
+  exact Subtype.ext ((cancel_mono e'.hom).1 (AlgebraicGeometry.Spec.homEquiv.injective hr'))
 
 /-- Every `K`-algebra map from a finite product of finite separable extensions of `K` to `Ω`
 factors through the separable closure `L`. -/
@@ -420,18 +422,18 @@ public theorem exists_spec_point_lift_of_algHom_lift
     [Algebra K L] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
     (A : Type u) [CommRing A] [Algebra K A]
     (hA : ∀ φ : A →ₐ[K] Ω, ∃ ψ : A →ₐ[K] L, (IsScalarTower.toAlgHom K L Ω).comp ψ = φ)
-    (x : Spec (.of Ω) ⟶ Spec (.of A))
-    (hx : x ≫ Spec.map (CommRingCat.ofHom (algebraMap K A)) =
-      Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
-    ∃ y : Spec (.of L) ⟶ Spec (.of A),
-      y ≫ Spec.map (CommRingCat.ofHom (algebraMap K A)) =
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) ∧
-      Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ y = x := by
-  let r := Spec.homEquiv x
+    (x : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of A))
+    (hx : x ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))) :
+    ∃ y : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of A),
+      y ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ∧
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ y = x := by
+  let r := AlgebraicGeometry.Spec.homEquiv x
   have hcomm : CommRingCat.ofHom (algebraMap K A) ≫ r =
       CommRingCat.ofHom (algebraMap K Ω) := by
-    have hpre := congrArg Spec.preimage hx
-    rw [Spec.preimage_comp, Spec.preimage_map] at hpre
+    have hpre := congrArg AlgebraicGeometry.Spec.preimage hx
+    rw [AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map] at hpre
     simpa [r] using hpre
   obtain ⟨φL, hφ⟩ := hA {
     toRingHom := r.hom
@@ -444,10 +446,10 @@ public theorem exists_spec_point_lift_of_algHom_lift
       CommRingCat.ofHom (IsScalarTower.toAlgHom K L Ω).toRingHom = r := by
     rw [← CommRingCat.ofHom_comp]
     exact CommRingCat.hom_ext (RingHom.ext fun a => congrArg (fun b : A →ₐ[K] Ω => b a) hφ)
-  refine ⟨Spec.map (CommRingCat.ofHom φL.toRingHom), ?_, ?_⟩
-  · rwa [← Spec.map_comp, ← CommRingCat.ofHom_comp, Spec.map_inj]
-  · apply Spec.homEquiv.injective
-    simpa [r, Spec.preimage_comp, Spec.preimage_map] using hφring
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom φL.toRingHom), ?_, ?_⟩
+  · rwa [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_inj]
+  · apply AlgebraicGeometry.Spec.homEquiv.injective
+    simpa [r, AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map] using hφring
 
 /-- For an étale `K`-scheme decomposed as a finite coproduct of spectra of finite separable
 field extensions, every `Ω`-point is the extension of an `L`-point, when `L` is a separable
@@ -456,17 +458,17 @@ theorem point_extension_surjective_with_decomposition
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω] [Algebra K Ω]
     [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f]
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f]
     (I : Type u) (E : I → Type u) [Finite I]
     [∀ i, Field (E i)] [∀ i, Algebra K (E i)] [∀ i, Module.Finite K (E i)]
     [∀ i, Algebra.IsSeparable K (E i)]
-    (e : U ≅ ∐ fun i ↦ Spec (.of (E i)))
+    (e : U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (E i)))
     (he : e.hom ≫ Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
-    (p : {g : Spec (.of Ω) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K Ω))}) :
-    ∃ q : {g : Spec (.of L) ⟶ U //
-      g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))},
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (E i)))) = f)
+    (p : {g : AlgebraicGeometry.Spec (.of Ω) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))}) :
+    ∃ q : {g : AlgebraicGeometry.Spec (.of L) ⟶ U //
+      g ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))},
       extendSeparablePoint K L Ω f q = p := by
   classical
   obtain ⟨e', hf⟩ := exists_iso_spec_pi_of_decomposition K f I E e he
@@ -509,7 +511,7 @@ public def discreteActionToFiniteContAction
 
 /-- Morphisms in `Over S` are the same as morphisms of the underlying schemes commuting with
 the structure maps. -/
-public def overHomPointEquiv {S : Scheme.{u}} (P Q : Over S) :
+public def overHomPointEquiv {S : AlgebraicGeometry.Scheme.{u}} (P Q : Over S) :
     (P ⟶ Q) ≃ {f : P.left ⟶ Q.left // f ≫ Q.hom = P.hom} where
   toFun g := ⟨g.left, g.w⟩
   invFun f := Over.homMk f.val f.property
@@ -518,13 +520,13 @@ public def overHomPointEquiv {S : Scheme.{u}} (P Q : Over S) :
 
 private theorem finite_etaleActionCarrier
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X))
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of K)) [Etale f] (hfinite : IsFinite f) :
-    Finite ((E.functor.obj (Scheme.Etale.mk f)).obj.obj.V) :=
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X))
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.Etale f] (hfinite : AlgebraicGeometry.IsFinite f) :
+    Finite ((E.functor.obj (AlgebraicGeometry.Scheme.Etale.mk f)).obj.obj.V) :=
   (pointIso _).finite_iff.mpr ((overHomPointEquiv _ _).finite_iff.mpr
     ((finite_iff_finite_separablePoints_of_etale K L f).mp hfinite))
 
@@ -625,23 +627,23 @@ public def finiteContinuousGSetEquivalence
 
 /-- The full subcategory of the small étale site of `X` on the objects that are finite
 over `X`. -/
-public abbrev finiteEtaleObjectsInEtaleSite (X : Scheme.{u}) :=
-  ObjectProperty.FullSubcategory (fun Y : X.Etale => IsFinite Y.hom)
+public abbrev finiteEtaleObjectsInEtaleSite (X : AlgebraicGeometry.Scheme.{u}) :=
+  ObjectProperty.FullSubcategory (fun Y : X.Etale => AlgebraicGeometry.IsFinite Y.hom)
 
 /-- The functor from finite étale schemes over `X` to the finite objects of the small étale
 site of `X`. -/
-public def finiteEtaleToEtaleFinite (X : Scheme.{u}) :
+public def finiteEtaleToEtaleFinite (X : AlgebraicGeometry.Scheme.{u}) :
     FiniteEtaleOver X ⥤ finiteEtaleObjectsInEtaleSite X :=
   ObjectProperty.lift _
     (MorphismProperty.Over.changeProp (P := finiteEtale) (Q := ⊤)
-      (P' := @Etale) (Q' := ⊤) X (by
+      (P' := @AlgebraicGeometry.Etale) (Q' := ⊤) X (by
         intro A B f hf
         exact (MorphismProperty.inf_iff _ _ f).mp hf |>.2) le_rfl)
     (by intro Y; exact Y.prop.1)
 
 /-- The functor from the finite objects of the small étale site of `X` to finite étale schemes
 over `X`. -/
-public def etaleFiniteToFiniteEtale (X : Scheme.{u}) :
+public def etaleFiniteToFiniteEtale (X : AlgebraicGeometry.Scheme.{u}) :
     finiteEtaleObjectsInEtaleSite X ⥤ FiniteEtaleOver X where
   obj Y := MorphismProperty.Over.mk _ Y.obj.hom ⟨Y.property, Y.obj.prop⟩
   map f := MorphismProperty.Over.homMk f.hom.left f.hom.w
@@ -650,7 +652,7 @@ public def etaleFiniteToFiniteEtale (X : Scheme.{u}) :
 
 /-- Finite étale schemes over `X` are equivalent to the finite objects of the small étale site
 of `X`. -/
-public def finiteEtaleEtaleEquivalence (X : Scheme.{u}) :
+public def finiteEtaleEtaleEquivalence (X : AlgebraicGeometry.Scheme.{u}) :
     FiniteEtaleOver X ≌ finiteEtaleObjectsInEtaleSite X where
   functor := finiteEtaleToEtaleFinite X
   inverse := etaleFiniteToFiniteEtale X
@@ -663,14 +665,14 @@ public def finiteEtaleEtaleEquivalence (X : Scheme.{u}) :
 
 private theorem finiteEtale_of_finite_separablePoints
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X))
-    (Y : (Spec (.of K)).Etale)
-    (hfinite : Finite (E.functor.obj Y).obj.obj.V) : IsFinite Y.hom := by
-  let : Etale Y.hom := Y.prop
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X))
+    (Y : (AlgebraicGeometry.Spec (.of K)).Etale)
+    (hfinite : Finite (E.functor.obj Y).obj.obj.V) : AlgebraicGeometry.IsFinite Y.hom := by
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop
   exact (finite_iff_finite_separablePoints_of_etale K L Y.hom).mpr
     ((overHomPointEquiv _ _).finite_iff.mp ((pointIso Y).finite_iff.mp hfinite))
 
@@ -678,12 +680,12 @@ private theorem finiteEtale_of_finite_separablePoints
 `Gal(L/K)`-sets to the finite objects, landing in finite continuous `Gal(L/K)`-sets. -/
 public def finiteEtaleSiteToFiniteGSet
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X)) :
-    finiteEtaleObjectsInEtaleSite (Spec (.of K)) ⥤
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X)) :
+    finiteEtaleObjectsInEtaleSite (AlgebraicGeometry.Spec (.of K)) ⥤
       FiniteContinuousGSet Gal(L/K) :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ E.functor) (by
     intro Y
@@ -694,13 +696,13 @@ and continuous `Gal(L/K)`-sets to finite continuous `Gal(L/K)`-sets, landing in 
 objects of the étale site. -/
 public def finiteGSetToFiniteEtaleSite
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X)) :
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X)) :
     FiniteContinuousGSet Gal(L/K) ⥤
-      finiteEtaleObjectsInEtaleSite (Spec (.of K)) :=
+      finiteEtaleObjectsInEtaleSite (AlgebraicGeometry.Spec (.of K)) :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ E.inverse) (by
     intro X
     let α := (E.functor.obj (E.inverse.obj X.obj)).obj.obj.V
@@ -721,10 +723,11 @@ public def finiteGSetToFiniteEtaleSite
       exact congrArg (fun k => k b) h
     let : Finite β := X.property
     have hfinite : Finite α := Finite.of_equiv β ⟨g, f, hgf, hfg⟩
-    change IsFinite (E.inverse.obj X.obj).hom
+    change AlgebraicGeometry.IsFinite (E.inverse.obj X.obj).hom
     exact finiteEtale_of_finite_separablePoints K L E pointIso
       (E.inverse.obj X.obj) hfinite)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -945,17 +945,19 @@ reason: it is what makes `RΓ(U, -)` exist.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 attribute [local instance] hasRightDerivedFunctor_chartSections
@@ -983,10 +985,10 @@ theorem relativePseudoCoherence_chart_iff
     (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
     (g : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V)
     (hc : yoneda.map g ≫ V.obj.hom = U.obj.hom ≫ f)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI := hU
     letI := hV
-    letI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
       isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp _ _ U.obj.hom V.obj.hom
         g U.property V.property hc
     letI : Algebra ((structurePresheaf B S hS Y).obj (op V))
@@ -994,7 +996,7 @@ theorem relativePseudoCoherence_chart_iff
       (((BigFppfOver.toScheme B S hS).map g).appTop.hom).toAlgebra
     letI : Algebra.FiniteType ((structurePresheaf B S hS Y).obj (op V))
         ((structurePresheaf B S hS X).obj (op U)) :=
-      HasRingHomProperty.appTop (@LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map g)
+      AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map g)
         inferInstance
     (PseudoCoherence.IsRelativelyPseudoCoherentFrom
         (R := (structurePresheaf B S hS Y).obj (op V))
@@ -1010,18 +1012,18 @@ theorem relativePseudoCoherence_chart_iff
   let := hV
   let : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) :=
     hflat _ _ U.obj.hom V.obj.hom g U.property V.property hc
-  let : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) :=
     hfp _ _ U.obj.hom V.obj.hom g U.property V.property hc
   let : Algebra ((structurePresheaf B S hS Y).obj (op V))
       ((structurePresheaf B S hS X).obj (op U)) :=
     (((BigFppfOver.toScheme B S hS).map g).appTop.hom).toAlgebra
   let : Module.Flat ((structurePresheaf B S hS Y).obj (op V))
       ((structurePresheaf B S hS X).obj (op U)) :=
-    HasRingHomProperty.appTop (@_root_.AlgebraicGeometry.Flat)
+    AlgebraicGeometry.HasRingHomProperty.appTop (@_root_.AlgebraicGeometry.Flat)
       ((BigFppfOver.toScheme B S hS).map g) inferInstance
   let : Algebra.FinitePresentation ((structurePresheaf B S hS Y).obj (op V))
       ((structurePresheaf B S hS X).obj (op U)) :=
-    HasRingHomProperty.appTop (@LocallyOfFinitePresentation)
+    AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFinitePresentation)
       ((BigFppfOver.toScheme B S hS).map g) inferInstance
   exact PseudoCoherence.relativelyPseudoCoherent_iff_pseudoCoherent
     (Algebra.PseudoCoherent.of_flat_of_finitePresentation _ _)
@@ -1048,7 +1050,7 @@ theorem isRelativelyPseudoCoherentFrom_iff_forall_chart
       ∀ (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
           (g : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V),
           yoneda.map g ≫ V.obj.hom = U.obj.hom ≫ f →
-          IsAffine (chartScheme U) → IsAffine (chartScheme V) →
+          AlgebraicGeometry.IsAffine (chartScheme U) → AlgebraicGeometry.IsAffine (chartScheme V) →
         StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
           (chartDerivedSections B S hS X hX U E) m :=
   forall₅_congr fun U V g hc hU => forall_congr' fun hV =>
@@ -1075,7 +1077,7 @@ theorem isRelativelyPseudoCoherent_iff_forall_chart
       ∀ (U : SmallEtale B S hS X) (V : SmallEtale B S hS Y)
           (g : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V),
           yoneda.map g ≫ V.obj.hom = U.obj.hom ≫ f →
-          IsAffine (chartScheme U) → IsAffine (chartScheme V) →
+          AlgebraicGeometry.IsAffine (chartScheme U) → AlgebraicGeometry.IsAffine (chartScheme V) →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
           (chartDerivedSections B S hS X hX U E) :=
   let key := fun U V g hc hU hV =>
@@ -1086,3 +1088,4 @@ theorem isRelativelyPseudoCoherent_iff_forall_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

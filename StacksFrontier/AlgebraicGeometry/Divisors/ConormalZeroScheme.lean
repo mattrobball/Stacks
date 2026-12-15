@@ -72,9 +72,10 @@ short exact sequence is the identification `M ≅ ℐ`. The dual form uses inste
 * [Stacks Project, Tag 0C6K](https://stacks.math.columbia.edu/tag/0C6K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -154,7 +155,7 @@ def conormalSheafZeroSchemeIsoDualOfIsRegularSection (t : L.sections)
 /-- **A short exact sequence `0 ⟶ M ⟶ 𝒪_X ⟶ i_* 𝒪_Z ⟶ 0` ending in the canonical map of
 structure sheaves identifies `M` with the ideal sheaf of `i`**, the kernel of that map. -/
 def idealSheafIsoOfShortExact {Z X : Scheme.{u}} (i : Z ⟶ X) {M : X.Modules}
-    (f : M ⟶ X.unitModule) (w : f ≫ Scheme.Modules.unitToPushforwardUnit i = 0)
+    (f : M ⟶ (AlgebraicGeometry.Scheme.unitModule X)) (w : f ≫ Scheme.Modules.unitToPushforwardUnit i = 0)
     (h : (ShortComplex.mk f (Scheme.Modules.unitToPushforwardUnit i) w).ShortExact) :
     M ≅ Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom :=
   IsLimit.conePointUniqueUpToIso h.fIsKernel (limit.isLimit _)
@@ -266,3 +267,4 @@ end Twist
 end AlgebraicGeometry
 
 end
+end Stacks

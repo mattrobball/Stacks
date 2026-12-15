@@ -113,7 +113,7 @@ up to a unique isomorphism compatible with the identifications `A_{≥ d} ≃+ B
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -160,7 +160,7 @@ theorem projTensorLeft_obj (F G : (AlgebraicGeometry.Proj 𝒜).Modules) :
 /-- The value of `projTensorLeft 𝒜 F` at the twisting sheaf `𝒪_P(m)` is the twist
 `𝓕(m) = 𝓕 ⊗_{𝒪_P} 𝒪_P(m)`. -/
 theorem projTensorLeft_obj_twistingSheaf (F : (AlgebraicGeometry.Proj 𝒜).Modules) (m : ℤ) :
-    (projTensorLeft 𝒜 F).obj (twistingSheaf 𝒜 m) = twistSheafOfModules 𝒜 F m :=
+    (projTensorLeft 𝒜 F).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) = ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m :=
   rfl
 
 /-- Tensoring `𝒪_P`-modules on the left by a fixed `𝓕` preserves `ℤ`-indexed coproducts. -/
@@ -177,9 +177,9 @@ instance preservesColimitsOfShape_discrete_int_projTensorLeft
 
 /-- **`𝓕 ⊗ (⨁_{m ∈ ℤ} 𝒪_P(m)) ≅ ⨁_{m ∈ ℤ} 𝓕(m)`.** -/
 def tensorCoproductTwistIso (F : (AlgebraicGeometry.Proj 𝒜).Modules) :
-    (projTensorLeft 𝒜 F).obj (∐ fun m : ℤ => twistingSheaf 𝒜 m) ≅
-      ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m :=
-  PreservesCoproduct.iso (projTensorLeft 𝒜 F) fun m : ℤ => twistingSheaf 𝒜 m
+    (projTensorLeft 𝒜 F).obj (∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) ≅
+      ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m :=
+  PreservesCoproduct.iso (projTensorLeft 𝒜 F) fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m
 
 end Site
 
@@ -214,9 +214,9 @@ def puncturedConePushforwardTensorIso (F : (AlgebraicGeometry.Proj 𝒜).Modules
 `(π|_U)_*𝒪_U = ⨁_{m ∈ ℤ} 𝒪_P(m)` of [Stacks, Tag 0EKG]. -/
 def puncturedConePushforwardPullbackCoproductIso (F : (AlgebraicGeometry.Proj 𝒜).Modules)
     [F.IsQuasicoherent]
-    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m) :
+    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) :
     (Scheme.Modules.pushforward (puncturedConeProj c)).obj (puncturedConePullback c F) ≅
-      ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m :=
+      ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m :=
   puncturedConePushforwardTensorIso c F ≪≫ (projTensorLeft 𝒜 F).mapIso h0 ≪≫
     tensorCoproductTwistIso 𝒜 F
 
@@ -235,13 +235,13 @@ isomorphism with nothing assumed. -/
 def derivedPushforwardPuncturedConeIsoOfStructureIso
     [CompactSpace (AlgebraicGeometry.Proj 𝒜)] (F : (AlgebraicGeometry.Proj 𝒜).Modules)
     [F.IsQuasicoherent]
-    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => twistingSheaf 𝒜 m) :
+    (h0 : puncturedConeStructurePushforward c ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) :
     (Stacks.Duality.derivedPushforward
           (puncturedConeProj c ≫ AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
         ((DerivedCategory.singleFunctor _ 0).obj (puncturedConePullback c F)) ≅
       ∐ fun m : ℤ => (Stacks.Duality.derivedPushforward
         (AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistSheafOfModules 𝒜 F m)) :=
+        ((DerivedCategory.singleFunctor _ 0).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
   derivedPushforwardPuncturedConeIso c F
     (puncturedConePushforwardPullbackCoproductIso c F h0)
 
@@ -260,7 +260,7 @@ def puncturedConePushforwardPullbackCoproductIsoTruncation
     (F : (AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent] :
     (Scheme.Modules.pushforward (puncturedConeProj (truncationConeData 𝒜))).obj
         (puncturedConePullback (truncationConeData 𝒜) F) ≅
-      ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m :=
+      ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m :=
   puncturedConePushforwardPullbackCoproductIso (truncationConeData 𝒜) F
     (Stacks.AlgebraicGeometry.ProjConeTwist.puncturedConeStructurePushforwardCoproductIso 𝒜)
 
@@ -287,7 +287,7 @@ def derivedPushforwardPuncturedConeIsoTruncation
           (puncturedConePullback (truncationConeData 𝒜) F)) ≅
       ∐ fun m : ℤ => (Stacks.Duality.derivedPushforward
         (AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistSheafOfModules 𝒜 F m)) :=
+        ((DerivedCategory.singleFunctor _ 0).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
   derivedPushforwardPuncturedConeIsoOfStructureIso (truncationConeData 𝒜) F
     (Stacks.AlgebraicGeometry.ProjConeTwist.puncturedConeStructurePushforwardCoproductIso 𝒜)
 

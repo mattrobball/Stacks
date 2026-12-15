@@ -37,27 +37,29 @@ hypothesis of the vanishing criteria of `StacksFrontier.CategoryTheory.Sites.Van
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness of the underlying morphism of schemes of a morphism of the big fppf category over
 `S` is unaffected by precomposition with the comparison isomorphism of an equality of objects. -/
 lemma flat_left_eqToHom_comp {V V' X : BigFppfOver B S hS} (h : V = V')
-    (m : V' ⟶ X) (hm : Flat (B.inclusion.map m.left)) :
-    Flat (B.inclusion.map (eqToHom h ≫ m).left) := by
+    (m : V' ⟶ X) (hm : AlgebraicGeometry.Flat (B.inclusion.map m.left)) :
+    AlgebraicGeometry.Flat (B.inclusion.map (eqToHom h ≫ m).left) := by
   subst h
   simpa using hm
 
 section Fibred
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **An object of the fppf site of a category fibred in groupoids over the big fppf category of
 `S` is covered by objects lying over affine schemes.** The covering family can moreover be
@@ -65,8 +67,8 @@ chosen to consist of morphisms lying over flat morphisms of schemes. -/
 theorem exists_isAffine_covering_of_object (x : 𝒳.val.obj) :
     ∃ (I : Type (u + 1)) (y : I → 𝒳.val.obj) (f : ∀ i, y i ⟶ x),
       Sieve.generate (Presieve.ofArrows y f) ∈ fppfTopology B S hS 𝒳 x ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj (y i)))) ∧
-      ∀ i, Flat (B.inclusion.map (𝒳.val.p.map (f i)).left) := by
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj (y i)))) ∧
+      ∀ i, AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.p.map (f i)).left) := by
   classical
   have hfib := 𝒳.isFiberedInGroupoids.isFibered
   set X : BigFppfOver B S hS := 𝒳.val.p.obj x
@@ -75,12 +77,12 @@ theorem exists_isAffine_covering_of_object (x : 𝒳.val.obj) :
   obtain ⟨W, hW, hWU⟩ := exists_isCovering_tautologicallyEquivalent_openCover B T U
   rcases hWU with ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩
   have hpre : W.presieve₀ ∈ B.precoverage T := ⟨W, rfl, hW⟩
-  have hWaff : ∀ j, IsAffine (B.inclusion.obj (W.X j)) := by
+  have hWaff : ∀ j, AlgebraicGeometry.IsAffine (B.inclusion.obj (W.X j)) := by
     intro j
     obtain ⟨e, _⟩ := hβ j
-    have : IsAffine (U.X (β j)) := isAffine_Spec _
-    exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom this
-  have hWflat : ∀ j, Flat (B.inclusion.map (W.f j)) := fun j =>
+    have : AlgebraicGeometry.IsAffine (U.X (β j)) := AlgebraicGeometry.isAffine_Spec _
+    exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom this
+  have hWflat : ∀ j, AlgebraicGeometry.Flat (B.inclusion.map (W.f j)) := fun j =>
     (flat_and_locallyOfFinitePresentation_of_mem_precoverage B _ hpre _
       (Presieve.ofArrows.mk j)).1
   let Vobj (j : W.I₀) : BigFppfOver B S hS := Over.mk (W.f j ≫ X.hom)
@@ -95,9 +97,9 @@ theorem exists_isAffine_covering_of_object (x : 𝒳.val.obj) :
     intro j
     simpa using IsHomLift.fac' 𝒳.val.p (vmap j) (g j)
   refine ⟨W.I₀, y, g, ?_, fun j => (hproj j) ▸ hWaff j, ?_⟩
-  · rw [fppfTopology, associatedTopology, Functor.inheritedTopology_eq]
+  · rw [fppfTopology, associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     have hBcover : Sieve.ofArrows Vobj vmap ∈ BigFppfOver.topology B S hS X := by
@@ -116,8 +118,8 @@ theorem exists_isAffine_covering_of_object (x : 𝒳.val.obj) :
 /-- **The objects lying over affine schemes are a covering family of the fppf site of a category
 fibred in groupoids over the big fppf category of `S`.** -/
 theorem isCoveringFamily_isAffine_fppfTopology :
-    (fppfTopology B S hS 𝒳).IsCoveringFamily
-      (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj x))) := by
+    (CategoryTheory.GrothendieckTopology.IsCoveringFamily (fppfTopology B S hS 𝒳)
+      (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj x)))) := by
   intro x
   obtain ⟨I, y, f, hcov, haff, -⟩ := exists_isAffine_covering_of_object B S hS 𝒳 x
   exact ⟨Presieve.ofArrows y f, hcov, by rintro _ _ ⟨j⟩; exact haff j⟩
@@ -131,8 +133,8 @@ variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 /-- **The flat objects lying over affine schemes are a covering family of the flat-fppf site of
 an algebraic stack.** -/
 theorem isCoveringFamily_isAffine :
-    (topology B S hS 𝒳).IsCoveringFamily
-      (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj))) := by
+    (CategoryTheory.GrothendieckTopology.IsCoveringFamily (topology B S hS 𝒳)
+      (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj)))) := by
   intro x
   obtain ⟨I, y, f, hcov, haff, hflat⟩ :=
     exists_isAffine_covering_of_object B S hS 𝒳.val x.obj
@@ -143,7 +145,7 @@ theorem isCoveringFamily_isAffine :
   let fh (i : I) : yh i ⟶ x := ObjectProperty.homMk (f i)
   refine ⟨Presieve.ofArrows yh fh, ?_, by rintro _ _ ⟨j⟩; exact haff j⟩
   rw [← inclusionTopology_eq_topology B S hS 𝒳, inclusionTopology,
-    Functor.inheritedTopology_eq]
+    CategoryTheory.Functor.inheritedTopology_eq]
   refine Precoverage.generate_mem_toGrothendieck ⟨fun _ _ _ => inferInstance, ?_⟩
   rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
   exact hcov
@@ -153,3 +155,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -82,8 +82,8 @@ variable (X : Scheme.{u}) (L : SheafOfModules.{u} (O X))
 
 /-- The ring map `𝒪_X ⟶ K_X` to the sheaf of total quotient rings, as a morphism of presheaves
 of commutative rings. -/
-abbrev toK₀ : X.sheaf.obj ⟶ (totalQuotientSheaf X.sheaf).obj :=
-  (toTotalQuotientSheaf X.sheaf).hom
+abbrev toK₀ : X.sheaf.obj ⟶ (AlgebraicGeometry.totalQuotientSheaf X.sheaf).obj :=
+  (AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom
 
 /-- The map `x ↦ 1 ⊗ x` from `L` to the presheaf tensor product `K_X ⊗_{𝒪_X} L`, as a morphism
 of presheaves of `𝒪_X`-modules.  This is the unit of the presheaf-level extension-restriction
@@ -176,7 +176,7 @@ lemma mono_toK
 monomorphism.  In the abelian category of sheaves of `𝒪_X`-modules the kernel of the first
 projection of a fibre product is the kernel of the opposite leg, so this is exactly
 `Stacks.DenominatorIdealResidue.mono_toK`. -/
-lemma mono_denominatorIdealIncl (s : MeromorphicSection.{u, u} X.sheaf L)
+lemma mono_denominatorIdealIncl (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
     (hloc : ∀ (U : Opens X) (p : X), p ∈ U → ∃ V : Opens X, ∃ _ : V ≤ U, p ∈ V ∧
       Function.Injective
         (((PresheafOfModules.toPresheaf (O X).obj).map (tmulOne X L)).app (op V))) :

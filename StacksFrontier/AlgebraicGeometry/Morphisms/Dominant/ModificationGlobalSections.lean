@@ -39,15 +39,17 @@ leg of a pullback square by its composite with an isomorphism preserves this.
 * [Stacks Project, Tag 0BAB](https://stacks.math.columbia.edu/tag/0BAB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private theorem finite_irreducibleComponents_univ_of_irreducibleSpace (X : Scheme.{u})
+private theorem finite_irreducibleComponents_univ_of_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] : Finite (irreducibleComponents X) := by
   have h : irreducibleComponents (X : Type u) = {(Set.univ : Set X)} :=
     irreducibleComponents_eq_singleton
@@ -56,14 +58,14 @@ private theorem finite_irreducibleComponents_univ_of_irreducibleSpace (X : Schem
 
 /-- Precomposing the right leg of a pullback square with an isomorphism does not change whether
 the projection to that leg is an isomorphism. -/
-private theorem isIso_pullback_snd_of_eq_comp {X Y Z W : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+private theorem isIso_pullback_snd_of_eq_comp {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
     (i : W ⟶ Y) [IsIso i] (k : W ⟶ Z) (hk : k = i ≫ g)
     (h : IsIso (pullback.snd f g)) : IsIso (pullback.snd f k) := by
   subst hk
-  let e : pullback f (i ≫ g) ⟶ pullback f g :=
+  let e : Limits.pullback f (i ≫ g) ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst f (i ≫ g)) (pullback.snd f (i ≫ g) ≫ i)
       (by rw [pullback.condition, Category.assoc])
-  let e' : pullback f g ⟶ pullback f (i ≫ g) :=
+  let e' : Limits.pullback f g ⟶ Limits.pullback f (i ≫ g) :=
     pullback.lift (pullback.fst f g) (pullback.snd f g ≫ inv i)
       (by rw [Category.assoc, IsIso.inv_hom_id_assoc, pullback.condition])
   have h1 : e ≫ e' = 𝟙 _ := by
@@ -83,8 +85,8 @@ private theorem isIso_pullback_snd_of_eq_comp {X Y Z W : Scheme.{u}} (f : X ⟶ 
 /-- The fibre of a birational morphism from an irreducible scheme over the generic point of an
 integral target is the spectrum of the residue field at that point. -/
 @[ega "IV 6.15.4" "special case"]
-theorem isIso_fiberToSpecResidueField_genericPoint_of_isBirational {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IrreducibleSpace X] [IsIntegral Y] (hf : IsBirational f) :
+theorem isIso_fiberToSpecResidueField_genericPoint_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [IrreducibleSpace X] [AlgebraicGeometry.IsIntegral Y] (hf : IsBirational f) :
     IsIso (f.fiberToSpecResidueField (genericPoint Y)) := by
   have := finite_irreducibleComponents_univ_of_irreducibleSpace X
   have := finite_irreducibleComponents_univ_of_irreducibleSpace Y
@@ -92,37 +94,37 @@ theorem isIso_fiberToSpecResidueField_genericPoint_of_isBirational {X Y : Scheme
     isIso_pullback_snd_fromSpecStalk_of_isBirational f hf (genericPoint Y)
       (by rw [genericPoints_eq_singleton]; rfl)
   have hres := AlgebraicGeometry.isIso_residue_genericPoint Y
-  have hi : IsIso (Spec.map (Y.residue (genericPoint Y))) := by
+  have hi : IsIso (AlgebraicGeometry.Spec.map (Y.residue (genericPoint Y))) := by
     have := hres; infer_instance
   exact isIso_pullback_snd_of_eq_comp f (Y.fromSpecStalk (genericPoint Y))
-    (Spec.map (Y.residue (genericPoint Y))) (Y.fromSpecResidueField (genericPoint Y))
-    (Scheme.Hom.ext' rfl) hstalk
+    (AlgebraicGeometry.Spec.map (Y.residue (genericPoint Y))) (Y.fromSpecResidueField (genericPoint Y))
+    (AlgebraicGeometry.Scheme.Hom.ext' rfl) hstalk
 
 namespace IsModification
 
 /-- For a modification of the spectrum of a normal domain the direct image of the structure sheaf
 of the source is the structure sheaf of the target. -/
-theorem isIso_c {A : Type u} [CommRing A] [IsNormalDomain A] {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of A)} (hf : IsModification f) : IsIso f.c := by
-  have hX : IsIntegral X := hf.source_isIntegral
-  have hP : IsProper f := hf.isProper
-  have hN : IsNormal (Spec (.of A)) :=
+theorem isIso_c {A : Type u} [CommRing A] [IsNormalDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of A)} (hf : IsModification f) : IsIso f.c := by
+  have hX : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have hP : AlgebraicGeometry.IsProper f := hf.isProper
+  have hN : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hfib : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))) :=
+  have hfib : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))) :=
     isIso_fiberToSpecResidueField_genericPoint_of_isBirational f hf.isBirational
-  have hfibΓ : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).appTop := by
+  have hfibΓ : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).appTop := by
     have := hfib
-    have hc0 : IsIso (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).c :=
-      PresheafedSpace.c_isIso_of_iso
-        (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).toPshHom
+    have hc0 : IsIso (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).c :=
+      AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso
+        (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).toPshHom
     have := hc0
     exact NatIso.isIso_app_of_isIso _ (Opposite.op ⊤)
-  have hΓ : IsIso ((Scheme.ΓSpecIso
-      ((Spec (.of A)).residueField (genericPoint (Spec (.of A))))).inv ≫
-      (f.fiberToSpecResidueField (genericPoint (Spec (.of A)))).appTop) := by
+  have hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso
+      ((AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A))))).inv ≫
+      (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))).appTop) := by
     have := hfibΓ
     infer_instance
-  have hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint (Spec (.of A)) := by
+  have hgen : ∀ x : X, x ∈ genericPoints X → f x = genericPoint (AlgebraicGeometry.Spec (.of A)) := by
     intro x hx
     have hmem := hf.isBirational.bijOn.mapsTo hx
     rwa [genericPoints_eq_singleton, Set.mem_singleton_iff] at hmem
@@ -130,8 +132,8 @@ theorem isIso_c {A : Type u} [CommRing A] [IsNormalDomain A] {X : Scheme.{u}}
 
 /-- The canonical map from a normal domain to the global functions on a modification of its
 spectrum is an isomorphism. -/
-theorem isIso_appTop {A : Type u} [CommRing A] [IsNormalDomain A] {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of A)} (hf : IsModification f) : IsIso f.appTop := by
+theorem isIso_appTop {A : Type u} [CommRing A] [IsNormalDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of A)} (hf : IsModification f) : IsIso f.appTop := by
   have := hf.isIso_c
   exact NatIso.isIso_app_of_isIso f.c (Opposite.op ⊤)
 
@@ -140,3 +142,4 @@ end IsModification
 end AlgebraicGeometry
 
 end
+end Stacks

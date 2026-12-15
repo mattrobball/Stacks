@@ -37,6 +37,7 @@ and the degree range are those of [Stacks, Tag 08RE].
 * [Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -99,6 +100,7 @@ theorem tor'_map_app_eq_zero_of_obj_map_eq_zero {R : Type w} [CommRing R] (i : �
 end StacksDraft.AugmentationTor
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **[Stacks, Tag 08RE] with the first variable resolved.** Let `T = MvPolynomial σ B`, let
 `g : σ → B` and let `K` be the augmentation ideal of `T` at `g`.  For any `T`-module on which `K`
@@ -110,12 +112,12 @@ This is `MvPolynomial.tor_map_augmentationIdeal_pow_succ_eq_zero` read through t
 theorem tor'_map_augmentationIdeal_pow_succ_eq_zero
     (B : Type u) [CommRing B] (σ : Type v) (g : σ → B) (i n : ℕ)
     (M : ModuleCat.{max u v} (MvPolynomial σ B))
-    (hM : ∀ r ∈ RingHom.ker (eval₂Hom (RingHom.id B) g), ∀ m : M, r • m = 0) :
+    (hM : ∀ r ∈ RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g), ∀ m : M, r • m = 0) :
     ((Tor' (ModuleCat.{max u v} (MvPolynomial σ B)) i).obj M).map
       (ModuleCat.ofHom (Submodule.inclusion
         (Ideal.pow_le_pow_right (Nat.le_succ n) :
-          RingHom.ker (eval₂Hom (RingHom.id B) g) ^ (n + 1) ≤
-            RingHom.ker (eval₂Hom (RingHom.id B) g) ^ n))) = 0 :=
+          RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g) ^ (n + 1) ≤
+            RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g) ^ n))) = 0 :=
   StacksDraft.AugmentationTor.tor'_map_eq_zero_of_tor_map_eq_zero i M _
     (tor_map_augmentationIdeal_pow_succ_eq_zero B σ g i n M hM)
 
@@ -130,15 +132,16 @@ for `j` below a bound, which is why `k` single steps suffice in [Stacks, Tag 08Q
 theorem tor'_map_augmentationIdeal_pow_eq_zero_of_lt
     (B : Type u) [CommRing B] (σ : Type v) (g : σ → B) (i n m : ℕ) (hnm : n < m)
     (M : ModuleCat.{max u v} (MvPolynomial σ B))
-    (hM : ∀ r ∈ RingHom.ker (eval₂Hom (RingHom.id B) g), ∀ x : M, r • x = 0) :
+    (hM : ∀ r ∈ RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g), ∀ x : M, r • x = 0) :
     ((Tor' (ModuleCat.{max u v} (MvPolynomial σ B)) i).obj M).map
       (ModuleCat.ofHom (Submodule.inclusion
         (Ideal.pow_le_pow_right hnm.le :
-          RingHom.ker (eval₂Hom (RingHom.id B) g) ^ m ≤
-            RingHom.ker (eval₂Hom (RingHom.id B) g) ^ n))) = 0 :=
+          RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g) ^ m ≤
+            RingHom.ker (MvPolynomial.eval₂Hom (RingHom.id B) g) ^ n))) = 0 :=
   StacksDraft.AugmentationTor.tor'_map_eq_zero_of_tor_map_eq_zero i M _
     (tor_map_augmentationIdeal_pow_eq_zero_of_lt B σ g i n m hnm M hM)
 
 end MvPolynomial
 
 end
+end Stacks

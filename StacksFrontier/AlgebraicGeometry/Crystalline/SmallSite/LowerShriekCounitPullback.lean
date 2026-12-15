@@ -24,6 +24,7 @@ This file defines that map, `lowerShriekCounitPullback`.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,7 +38,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,3 +67,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

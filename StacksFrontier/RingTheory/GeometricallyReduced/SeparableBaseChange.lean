@@ -47,7 +47,7 @@ open scoped TensorProduct
 namespace Stacks.GeometricallyReduced.SeparableBaseChange
 
 /-- Reducedness is invariant under a ring isomorphism. -/
-public theorem _root_.isReduced_congr {R : Type*} {S : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.isReduced_congr {R : Type*} {S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) : IsReduced R ↔ IsReduced S :=
   ⟨fun _ => isReduced_of_injective e.symm e.symm.injective,
     fun _ => isReduced_of_injective e e.injective⟩

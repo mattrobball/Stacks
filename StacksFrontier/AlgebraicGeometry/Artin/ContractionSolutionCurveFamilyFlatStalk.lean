@@ -26,13 +26,15 @@ closed field which the flatness of the contraction in Stacks 0D5E needs.
   `Γ(S)`-algebras is `Spec` of a map of `Γ(S)`-algebras.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Truncations of a local ring -/
 
@@ -58,13 +60,13 @@ theorem comap_mk_eq_maximalIdeal_of_isPrime (n : ℕ) (p : Ideal (L ⧸ maximalI
   exact ((maximalIdeal.isMaximal L).eq_of_le (hp.comap (Ideal.Quotient.mk _)).ne_top hle).symm
 
 /-- Every point of `Spec (L ⧸ 𝔪ⁿ⁺¹)` maps to the closed point of `Spec L`. -/
-theorem SpecMap_quotient_mk_apply (n : ℕ) (y : Spec (.of (L ⧸ maximalIdeal L ^ (n + 1)))) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal L ^ (n + 1)))) y =
+theorem SpecMap_quotient_mk_apply (n : ℕ) (y : AlgebraicGeometry.Spec (.of (L ⧸ maximalIdeal L ^ (n + 1)))) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal L ^ (n + 1)))) y =
       closedPoint L :=
   PrimeSpectrum.ext (comap_mk_eq_maximalIdeal_of_isPrime n y.asIdeal (hp := y.isPrime))
 
 /-- `Spec (L ⧸ 𝔪ⁿ⁺¹)` has a single point. -/
-theorem eq_of_mem_Spec_quotient_pow (n : ℕ) (y y' : Spec (.of (L ⧸ maximalIdeal L ^ (n + 1)))) :
+theorem eq_of_mem_Spec_quotient_pow (n : ℕ) (y y' : AlgebraicGeometry.Spec (.of (L ⧸ maximalIdeal L ^ (n + 1)))) :
     y = y' := by
   refine PrimeSpectrum.ext ?_
   rw [← Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective y.asIdeal,
@@ -113,23 +115,23 @@ end Truncation
 
 section LocalRing
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism from the spectrum of a local ring sending the closed point to `x` is `Spec` of a
 local map `𝒪_{X,x} ⟶ L` followed by `Spec 𝒪_{X,x} ⟶ X`. -/
 theorem exists_eq_SpecMap_comp_fromSpecStalk {L : CommRingCat.{u}} [IsLocalRing L]
-    (f : Spec L ⟶ X) {x : X} (hx : f (closedPoint L) = x) :
-    ∃ φ : X.presheaf.stalk x ⟶ L, IsLocalHom φ.hom ∧ Spec.map φ ≫ X.fromSpecStalk x = f := by
+    (f : AlgebraicGeometry.Spec L ⟶ X) {x : X} (hx : f (closedPoint L) = x) :
+    ∃ φ : X.presheaf.stalk x ⟶ L, IsLocalHom φ.hom ∧ AlgebraicGeometry.Spec.map φ ≫ X.fromSpecStalk x = f := by
   subst hx
-  exact ⟨Scheme.stalkClosedPointTo f, inferInstance, Scheme.Spec_stalkClosedPointTo_fromSpecStalk f⟩
+  exact ⟨AlgebraicGeometry.Scheme.stalkClosedPointTo f, inferInstance, AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk f⟩
 
 /-- Two local maps `𝒪_{X,x} ⟶ L` inducing the same morphism `Spec L ⟶ X` agree. -/
 theorem SpecMap_comp_fromSpecStalk_injective {L : CommRingCat.{u}} [IsLocalRing L] {x : X}
     (φ φ' : X.presheaf.stalk x ⟶ L) [IsLocalHom φ.hom] [IsLocalHom φ'.hom]
-    (h : Spec.map φ ≫ X.fromSpecStalk x = Spec.map φ' ≫ X.fromSpecStalk x) : φ = φ' := by
-  have h' := (SpecToEquivOfLocalRing X L).symm.injective
-    (show (SpecToEquivOfLocalRing X L).symm ⟨x, φ, inferInstance⟩ =
-      (SpecToEquivOfLocalRing X L).symm ⟨x, φ', inferInstance⟩ from h)
+    (h : AlgebraicGeometry.Spec.map φ ≫ X.fromSpecStalk x = AlgebraicGeometry.Spec.map φ' ≫ X.fromSpecStalk x) : φ = φ' := by
+  have h' := (AlgebraicGeometry.SpecToEquivOfLocalRing X L).symm.injective
+    (show (AlgebraicGeometry.SpecToEquivOfLocalRing X L).symm ⟨x, φ, inferInstance⟩ =
+      (AlgebraicGeometry.SpecToEquivOfLocalRing X L).symm ⟨x, φ', inferInstance⟩ from h)
   have := eq_of_heq (Sigma.mk.inj h').2
   exact congrArg Subtype.val this
 
@@ -137,10 +139,10 @@ theorem SpecMap_comp_fromSpecStalk_injective {L : CommRingCat.{u}} [IsLocalRing 
 by `Spec φ` followed by `Spec 𝒪_{X,x} ⟶ X`. -/
 theorem surjective_stalkClosedPointTo_SpecMap_comp {L : CommRingCat.{u}} [IsLocalRing L] {x : X}
     (φ : X.presheaf.stalk x ⟶ L) [IsLocalHom φ.hom] (hφ : Function.Surjective φ) :
-    Function.Surjective (Scheme.stalkClosedPointTo (Spec.map φ ≫ X.fromSpecStalk x)) := by
-  have h := (SpecToEquivOfLocalRing X L).apply_symm_apply ⟨x, φ, inferInstance⟩
-  obtain ⟨h₁, h₂⟩ := SpecToEquivOfLocalRing_eq_iff.1 h
-  change Scheme.stalkClosedPointTo (Spec.map φ ≫ X.fromSpecStalk x) = _ at h₂
+    Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map φ ≫ X.fromSpecStalk x)) := by
+  have h := (AlgebraicGeometry.SpecToEquivOfLocalRing X L).apply_symm_apply ⟨x, φ, inferInstance⟩
+  obtain ⟨h₁, h₂⟩ := AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.1 h
+  change AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map φ ≫ X.fromSpecStalk x) = _ at h₂
   have key : ∀ {A B : CommRingCat.{u}} (i : A ≅ B) (ψ : B ⟶ L), Function.Surjective ψ →
       Function.Surjective (i.hom ≫ ψ) := by
     intro A B i ψ hψ z
@@ -155,65 +157,65 @@ surjective.** Let `θ : k → L` be a map of fields with `k` algebraically close
 a surjection on the local ring at the image of the closed point. Then `θ` is surjective: the
 residue field of `E` there is `k`, since it is a separable algebraic extension of `k`. -/
 theorem surjective_of_etale_of_isAlgClosed {k L : Type u} [Field k] [IsAlgClosed k] [Field L]
-    (θ : k →+* L) {E : Scheme.{u}} (q : E ⟶ Spec (.of k)) [Etale q]
-    (ℓ : Spec (.of L) ⟶ E) (hℓ : ℓ ≫ q = Spec.map (CommRingCat.ofHom θ))
-    (hsurj : Function.Surjective (Scheme.stalkClosedPointTo ℓ)) : Function.Surjective θ := by
+    (θ : k →+* L) {E : AlgebraicGeometry.Scheme.{u}} (q : E ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale q]
+    (ℓ : AlgebraicGeometry.Spec (.of L) ⟶ E) (hℓ : ℓ ≫ q = AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ))
+    (hsurj : Function.Surjective (AlgebraicGeometry.Scheme.stalkClosedPointTo ℓ)) : Function.Surjective θ := by
   set e := ℓ (closedPoint L) with he
   have : (q e).asIdeal.IsPrime := (q e).isPrime
-  have : IsAlgClosed ((Spec (.of k)).residueField (q e)) :=
+  have : IsAlgClosed ((AlgebraicGeometry.Spec (.of k)).residueField (q e)) :=
     isAlgClosed_residueField_of_etale (𝟙 _) (q e)
-  let : Algebra ((Spec (.of k)).residueField (q e)) (E.residueField e) :=
+  let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (q e)) (E.residueField e) :=
     (q.residueFieldMap e).hom.toAlgebra
   have hbij : Function.Bijective (q.residueFieldMap e) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral
-      (k := (Spec (.of k)).residueField (q e)) (K := E.residueField e)
+      (k := (AlgebraicGeometry.Spec (.of k)).residueField (q e)) (K := E.residueField e)
   -- the residue field of `Spec k` at its point is reached by global sections
   have hev : Function.Surjective
-      ((Spec (.of k)).presheaf.germ ⊤ (q e) trivial ≫ (Spec (.of k)).residue (q e)) := by
+      ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (q e) trivial ≫ (AlgebraicGeometry.Spec (.of k)).residue (q e)) := by
     have hp : (q e).asIdeal.IsMaximal := by
       simpa [(q e).asIdeal.eq_bot_of_prime] using Ideal.bot_isMaximal
-    have h := Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (q e)
+    have h := AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (q e)
     intro w
     obtain ⟨c, hc⟩ := (q e).asIdeal.algebraMap_residueField_surjective
-      ((Scheme.Spec.residueFieldIso (.of k) (q e)).hom w)
-    refine ⟨(Scheme.ΓSpecIso (.of k)).inv c, ?_⟩
+      ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (q e)).hom w)
+    refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c, ?_⟩
     have h' := congrArg (fun g => g c) h
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
       CommRingCat.hom_ofHom] at h'
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
     rw [← h', hc]
-    exact (Scheme.Spec.residueFieldIso (.of k) (q e)).hom_inv_id_apply w
+    exact (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) (q e)).hom_inv_id_apply w
   -- the composite through `q` is `θ` on global sections
-  have hθ : ∀ f : Spec (.of L) ⟶ Spec (.of k), f = Spec.map (CommRingCat.ofHom θ) →
-      (Spec (.of k)).presheaf.germ ⊤ (f (closedPoint L)) trivial ≫
-        Scheme.stalkClosedPointTo f = (Scheme.ΓSpecIso (.of k)).hom ≫ CommRingCat.ofHom θ := by
+  have hθ : ∀ f : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k), f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) →
+      (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f (closedPoint L)) trivial ≫
+        AlgebraicGeometry.Scheme.stalkClosedPointTo f = (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom ≫ CommRingCat.ofHom θ := by
     rintro f rfl
-    exact Scheme.germ_stalkClosedPointTo_Spec _
+    exact AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec _
   intro y
   obtain ⟨z, rfl⟩ := hsurj y
   obtain ⟨w, hw⟩ := hbij.2 (E.residue e z)
   obtain ⟨c, rfl⟩ := hev w
-  refine ⟨(Scheme.ΓSpecIso (.of k)).hom c, ?_⟩
-  have hcomp := Scheme.stalkClosedPointTo_comp ℓ q
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom c, ?_⟩
+  have hcomp := AlgebraicGeometry.Scheme.stalkClosedPointTo_comp ℓ q
   have h1 := congrArg (fun g => g c) (hθ (ℓ ≫ q) hℓ)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
     CommRingCat.hom_ofHom] at h1
   rw [← h1, hcomp]
   dsimp only
   -- `z` and the image of `c` agree modulo the maximal ideal of `𝒪_{E,e}`
-  have hres := congrArg (fun g => g ((Spec (.of k)).presheaf.germ ⊤ (q e) trivial c))
-    (Scheme.residue_residueFieldMap (f := q) e)
+  have hres := congrArg (fun g => g ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (q e) trivial c))
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap (f := q) e)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hres hw
   rw [hw] at hres
-  have hmem : q.stalkMap e ((Spec (.of k)).presheaf.germ ⊤ (q e) trivial c) - z ∈
+  have hmem : q.stalkMap e ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (q e) trivial c) - z ∈
       maximalIdeal (E.presheaf.stalk e) := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
     exact hres.symm
-  have hd : Scheme.stalkClosedPointTo ℓ
-      (q.stalkMap e ((Spec (.of k)).presheaf.germ ⊤ (q e) trivial c) - z) = 0 := by
+  have hd : AlgebraicGeometry.Scheme.stalkClosedPointTo ℓ
+      (q.stalkMap e ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (q e) trivial c) - z) = 0 := by
     by_contra hne
     exact (mem_maximalIdeal _).1 hmem
-      (isUnit_of_map_unit (Scheme.stalkClosedPointTo ℓ).hom _ (isUnit_iff_ne_zero.2 hne))
+      (isUnit_of_map_unit (AlgebraicGeometry.Scheme.stalkClosedPointTo ℓ).hom _ (isUnit_iff_ne_zero.2 hne))
   rw [map_sub, sub_eq_zero] at hd
   exact hd
 
@@ -223,11 +225,11 @@ end LocalRing
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} [AlgebraicGeometry.IsAffine S]
 
 /-- The spectrum of a quotient of a ring whose spectrum lies in the site lies in the site. -/
-theorem contains_spec_quotient {L : Type u} [CommRing L] (hL : B.Contains (Spec (.of L)))
-    (J : Ideal L) : B.Contains (Spec (.of (L ⧸ J))) :=
+theorem contains_spec_quotient {L : Type u} [CommRing L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
+    (J : Ideal L) : B.Contains (AlgebraicGeometry.Spec (.of (L ⧸ J))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hL
     ((Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective).trans (le_max_right _ _))
 
@@ -243,53 +245,53 @@ def chartStalkStructureMap (V : BigFppfOver B S hS) (v : (BigFppfOver.toScheme B
 theorem fromSpecStalk_comp_str (V : BigFppfOver B S hS)
     (v : (BigFppfOver.toScheme B S hS).obj V) :
     ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v ≫ B.inclusion.map V.hom =
-      Spec.map (chartStalkStructureMap V v) ≫ S.isoSpec.inv := by
+      AlgebraicGeometry.Spec.map (chartStalkStructureMap V v) ≫ S.isoSpec.inv := by
   rw [← cancel_mono S.isoSpec.hom, Category.assoc, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
   change _ ≫ _ ≫ S.toSpecΓ = _
-  rw [Scheme.toSpecΓ_naturality, Scheme.fromSpecStalk_toSpecΓ_assoc, chartStalkStructureMap,
-    Spec.map_comp]
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality, AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ_assoc, chartStalkStructureMap,
+    AlgebraicGeometry.Spec.map_comp]
 
 /-- A morphism of schemes from the spectrum of a `Γ(S)`-algebra to an object `V` of the site,
 lying over `S`, as a morphism of the site. -/
 def homOfSpec (V : BigFppfOver B S hS) {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
-    (hL : B.Contains (Spec (.of L))) (g : Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (g : AlgebraicGeometry.Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (hg : g ≫ B.inclusion.map V.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
     specOver B S hS S.isoSpec.inv L hL ⟶ V :=
   Over.homMk (ObjectProperty.homMk g) (ObjectProperty.hom_ext _ hg)
 
 /-- The underlying morphism of schemes of `homOfSpec`. -/
 @[simp]
 theorem toScheme_map_homOfSpec (V : BigFppfOver B S hS) {L : Type u} [CommRing L]
-    [Algebra Γ(S, ⊤) L] (hL : B.Contains (Spec (.of L)))
-    (g : Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    [Algebra Γ(S, ⊤) L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
+    (g : AlgebraicGeometry.Spec (.of L) ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (hg : g ≫ B.inclusion.map V.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
     (BigFppfOver.toScheme B S hS).map (homOfSpec V hL g hg) = g := rfl
 
 /-- A morphism of the site from the spectrum of a `Γ(S)`-algebra `L` lies over `S`. -/
 theorem toScheme_map_comp_str {V : BigFppfOver B S hS} {L : Type u} [CommRing L]
-    [Algebra Γ(S, ⊤) L] {hL : B.Contains (Spec (.of L))}
+    [Algebra Γ(S, ⊤) L] {hL : B.Contains (AlgebraicGeometry.Spec (.of L))}
     (w : specOver B S hS S.isoSpec.inv L hL ⟶ V) :
     (BigFppfOver.toScheme B S hS).map w ≫ B.inclusion.map V.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv :=
   congrArg (fun k => k.hom) (Over.w w)
 
 /-- Every morphism of the site between spectra of `Γ(S)`-algebras is `Spec` of a map of
 `Γ(S)`-algebras. -/
 theorem exists_specOverHom_eq {R R' : Type u} [CommRing R] [CommRing R'] [Algebra Γ(S, ⊤) R]
-    [Algebra Γ(S, ⊤) R'] {hR : B.Contains (Spec (.of R))} {hR' : B.Contains (Spec (.of R'))}
+    [Algebra Γ(S, ⊤) R'] {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hR' : B.Contains (AlgebraicGeometry.Spec (.of R'))}
     (w : specOver B S hS S.isoSpec.inv R' hR' ⟶ specOver B S hS S.isoSpec.inv R hR) :
     ∃ q : R →ₐ[Γ(S, ⊤)] R', specOverHom B S hS S.isoSpec.inv hR hR' q = w := by
   let φ : CommRingCat.of R ⟶ CommRingCat.of R' :=
-    Spec.preimage ((BigFppfOver.toScheme B S hS).map w)
-  have hφ : Spec.map φ = (BigFppfOver.toScheme B S hS).map w := Spec.map_preimage _
+    AlgebraicGeometry.Spec.preimage ((BigFppfOver.toScheme B S hS).map w)
+  have hφ : AlgebraicGeometry.Spec.map φ = (BigFppfOver.toScheme B S hS).map w := AlgebraicGeometry.Spec.map_preimage _
   have h := toScheme_map_comp_str w
-  change _ ≫ Spec.map _ ≫ S.isoSpec.inv = _ at h
-  rw [← Category.assoc, cancel_mono, ← hφ, ← Spec.map_comp] at h
+  change _ ≫ AlgebraicGeometry.Spec.map _ ≫ S.isoSpec.inv = _ at h
+  rw [← Category.assoc, cancel_mono, ← hφ, ← AlgebraicGeometry.Spec.map_comp] at h
   have hcomm : φ.hom.comp (algebraMap Γ(S, ⊤) R) = algebraMap Γ(S, ⊤) R' :=
-    congrArg CommRingCat.Hom.hom (Spec.map_injective h)
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h)
   refine ⟨{ φ.hom with commutes' := fun a => RingHom.congr_fun hcomm a }, ?_⟩
   apply (BigFppfOver.toScheme B S hS).map_injective
   rw [toScheme_map_specOverHom, ← hφ]
@@ -300,15 +302,16 @@ through the structure map of `L`, is a map of `Γ(S)`-algebras. -/
 theorem chartStalkStructureMap_comp_eq {V : BigFppfOver B S hS}
     {v : (BigFppfOver.toScheme B S hS).obj V} {L : Type u} [CommRing L] [Algebra Γ(S, ⊤) L]
     (φ : ((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v ⟶ CommRingCat.of L)
-    (h : Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v ≫
+    (h : AlgebraicGeometry.Spec.map φ ≫ ((BigFppfOver.toScheme B S hS).obj V).fromSpecStalk v ≫
         B.inclusion.map V.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) L)) ≫ S.isoSpec.inv) :
     chartStalkStructureMap V v ≫ φ = CommRingCat.ofHom (algebraMap Γ(S, ⊤) L) := by
-  rw [fromSpecStalk_comp_str, ← Category.assoc, ← Spec.map_comp, cancel_mono] at h
-  exact Spec.map_injective h
+  rw [fromSpecStalk_comp_str, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, cancel_mono] at h
+  exact AlgebraicGeometry.Spec.map_injective h
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,11 +86,13 @@ than as a limit, so that its sections are the isomorphisms Stacks 06PP part (2) 
 * [Stacks Project, Tag 003V](https://stacks.math.columbia.edu/tag/003V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -100,7 +102,7 @@ universe u w
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -175,7 +177,7 @@ instance pointFiber_isHomLift (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ �
     (hz : z' = Z.map g z) :
     𝒳.val.val.p.IsHomLift g.unop
       (x.hom.hom.toFunctor.map (spacePointHom.{u, w} B S hS Z hZ g z z' hz)) :=
-  Functor.isHomLift_map_of_comp_eq x.hom.hom.w g.unop _
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq x.hom.hom.w g.unop _
 
 /-! ### Restriction of an isomorphism along a morphism of the site -/
 
@@ -364,7 +366,7 @@ def pointFiberMap (f : 𝒳 ⟶ 𝒴) (x₁ x₂ : algebraicSpaceStack.{u, w} B 
     (φ : pointFiber B S hS Z hZ x₁ W z ⟶ pointFiber B S hS Z hZ x₂ W z) :
     pointFiber B S hS Z hZ (x₁ ≫ f) W z ⟶ pointFiber B S hS Z hZ (x₂ ≫ f) W z :=
   ⟨f.hom.hom.toFunctor.map (Functor.Fiber.fiberInclusion.map φ),
-    Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 W) _⟩
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 W) _⟩
 
 /-- Applying `f` commutes with restriction: both sides are determined by the same universal
 property, `AlgebraicGeometry.Stack.pointRestrict_uniq` in `𝒴`. -/
@@ -419,7 +421,7 @@ noncomputable def isomSpaceOverSpaceMap (f : 𝒳 ⟶ 𝒴)
     isomSpaceOverSpaceMap B S hS Z hZ f x₁ x₂ ≫
         isomSpaceOverSpaceProj B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) =
       isomSpaceOverSpaceProj B S hS Z hZ x₁ x₂ :=
-  Functor.presheafHom_ext fun _ _ => rfl
+  CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl
 
 /-! ### The section determined by a 2-morphism of the target -/
 
@@ -473,7 +475,7 @@ noncomputable def twistedSection (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     twistedSection B S hS Z hZ f x₁ x₂ α ≫
         isomSpaceOverSpaceProj B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) = 𝟙 Z :=
-  Functor.presheafHom_ext fun _ _ => rfl
+  CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl
 
 /-! ### The isomorphisms lifting a 2-morphism -/
 
@@ -621,7 +623,7 @@ theorem isPullback_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
     exact isomSection_val_eq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) (c.fst.app W t).1 h
   refine IsPullback.of_isLimit (Limits.PullbackCone.IsLimit.mk ?_ (fun c => ?_) (fun c => ?_)
     (fun c => ?_) (fun c l h₁ _ => ?_))
-  · refine Functor.presheafHom_ext fun W s => ?_
+  · refine CategoryTheory.Functor.presheafHom_ext fun W s => ?_
     exact isomSection_mk_eq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) s.1 _ _ s.2.property.2
   · exact
       { app := fun W => ↾fun t =>
@@ -631,9 +633,9 @@ theorem isPullback_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
           rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
           refine relativeIsomSection_ext B S hS Z hZ f x₁ x₂ α _ _ ?_
           exact NatTrans.naturality_apply c.fst g t }
-  · exact Functor.presheafHom_ext fun _ _ => rfl
-  · exact Functor.presheafHom_ext fun W t => hfst c W t
-  · refine Functor.presheafHom_ext fun W t => ?_
+  · exact CategoryTheory.Functor.presheafHom_ext fun _ _ => rfl
+  · exact CategoryTheory.Functor.presheafHom_ext fun W t => hfst c W t
+  · refine CategoryTheory.Functor.presheafHom_ext fun W t => ?_
     refine relativeIsomSection_ext B S hS Z hZ f x₁ x₂ α _ _ ?_
     exact congrArg
       (fun (β : c.pt ⟶ isomSpaceOverSpace B S hS Z hZ x₁ x₂) => β.app W t) h₁
@@ -641,3 +643,4 @@ theorem isPullback_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -102,7 +102,7 @@ coproducts of `n` and `k` copies of the structure sheaf
 theorem hasFiniteGlobalPresentation_sectionTensor_of_isTerminal
     (M : ModuleCat.{max u r v} (GlobalFunctionRing O))
     [Module.FinitePresentation (GlobalFunctionRing O) M] :
-    ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M).HasFiniteGlobalPresentation := by
+    (SheafOfModules.HasFiniteGlobalPresentation ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M)) := by
   obtain ⟨n, k, p, q, hp, hpq⟩ := Module.FinitePresentation.exists_fin' (GlobalFunctionRing O) M
   let eN := freeSectionModuleFinEquiv (O := O) n
   let eK := freeSectionModuleFinEquiv (O := O) k
@@ -143,7 +143,7 @@ functions, on a site with a final object: a surjection `Γ^n → M` is carried b
 theorem hasFiniteGlobalGenerators_sectionTensor_of_isTerminal
     (M : ModuleCat.{max u r v} (GlobalFunctionRing O))
     [Module.Finite (GlobalFunctionRing O) M] :
-    ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M).HasFiniteGlobalGenerators := by
+    (SheafOfModules.HasFiniteGlobalGenerators ((sectionTensorSheafFunctor.{u, v, r, v} O).obj M)) := by
   obtain ⟨n, p, hp⟩ := Module.Finite.exists_fin' (GlobalFunctionRing O) M
   have hepi : Epi (freeSectionModuleFinHom (O := O) p) := epi_freeSectionModuleFinHom p hp
   let F := sectionTensorSheafFunctor.{u, v, r, v} O
@@ -156,39 +156,39 @@ end Stacks.Cohomology.SiteModules
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] Stacks.CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### The chart rings of a diagram -/
 
 /-- **The ring of an affine chart is of finite presentation over the ring of the chart below
 it**, for `f` locally of finite presentation. -/
-theorem algebraFinitePresentation_chartDiagram (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
-    letI := chartDiagramAlgebraInst B S hS f d
-    Algebra.FinitePresentation (ToType ((smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V)))
-      (ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U))) := by
-  have hloc : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.algebraFinitePresentation_chartDiagram (hf : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
+    (hU : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.U))
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj d.V)) :
+    letI := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS f d
+    Algebra.FinitePresentation (ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V)))
+      (ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U))) := by
+  have hloc : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
-  have : IsAffine (Opposite.unop ((SmallEtale.toOver B S hS X.obj ⋙
-      BigFppfOver.toScheme B S hS).op.obj (op d.U))) := hU
-  have : IsAffine (Opposite.unop ((SmallEtale.toOver B S hS Y.obj ⋙
-      BigFppfOver.toScheme B S hS).op.obj (op d.V))) := hW
+  have : IsAffine (Opposite.unop ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙
+      Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op.obj (op d.U))) := hU
+  have : IsAffine (Opposite.unop ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj ⋙
+      Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).op.obj (op d.V))) := hW
   exact HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) _ hloc
 
-variable (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+variable (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### Finiteness of `A`-modules read over `Γ` -/
 
 /-- A module over `A`, restricted along a bijective ring map `Γ → A`, is finite (resp. of finite
 presentation) over `Γ` whenever it is so over `A`. -/
-private theorem finite_and_finitePresentation_compHom {Γ A N : Type*} [CommRing Γ] [CommRing A]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.finite_and_finitePresentation_compHom {Γ A N : Type*} [CommRing Γ] [CommRing A]
     [AddCommGroup N] [Module A N] (e : Γ →+* A) (he : Function.Bijective e) :
     letI := Module.compHom N e
     (Module.Finite A N → Module.Finite Γ N) ∧
@@ -205,68 +205,68 @@ private theorem finite_and_finitePresentation_compHom {Γ A N : Type*} [CommRing
 
 /-- **An `A`-module of finite presentation is of finite presentation over `Γ`**, through the
 identification `Γ ≅ A` of evaluation at the final object of the slice. -/
-theorem moduleFinitePresentation_chartModuleLift (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.FinitePresentation (chartSourceRing B S hS f d) N] :
-    Module.FinitePresentation (chartGlobalRing B S hS f d)
-      ((chartModuleLift B S hS f d).obj N) :=
-  letI := Module.compHom N (chartEvalTop B S hS f d)
-  have := (finite_and_finitePresentation_compHom _ (bijective_chartEvalTop B S hS f d)).2 ‹_›
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleFinitePresentation_chartModuleLift (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS f d)
+      ((Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N) :=
+  letI := Module.compHom N (Stacks.AlgebraicGeometry.Space.chartEvalTop B S hS f d)
+  have := (Stacks.AlgebraicGeometry.Space.finite_and_finitePresentation_compHom _ (Stacks.AlgebraicGeometry.Space.bijective_chartEvalTop B S hS f d)).2 ‹_›
   Module.FinitePresentation.of_equiv
-    (ULift.moduleEquiv (R := chartGlobalRing B S hS f d) (M := N)).symm
+    (ULift.moduleEquiv (R := Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS f d) (M := N)).symm
 
 /-- **A finite `A`-module is finite over `Γ`**, through the identification `Γ ≅ A` of evaluation
 at the final object of the slice. -/
-theorem moduleFinite_chartModuleLift (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.Finite (chartSourceRing B S hS f d) N] :
-    Module.Finite (chartGlobalRing B S hS f d) ((chartModuleLift B S hS f d).obj N) :=
-  letI := Module.compHom N (chartEvalTop B S hS f d)
-  have := (finite_and_finitePresentation_compHom _ (bijective_chartEvalTop B S hS f d)).1 ‹_›
-  Module.Finite.equiv (ULift.moduleEquiv (R := chartGlobalRing B S hS f d) (M := N)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleFinite_chartModuleLift (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.Finite (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    Module.Finite (Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS f d) ((Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N) :=
+  letI := Module.compHom N (Stacks.AlgebraicGeometry.Space.chartEvalTop B S hS f d)
+  have := (Stacks.AlgebraicGeometry.Space.finite_and_finitePresentation_compHom _ (Stacks.AlgebraicGeometry.Space.bijective_chartEvalTop B S hS f d)).1 ‹_›
+  Module.Finite.equiv (ULift.moduleEquiv (R := Stacks.AlgebraicGeometry.Space.chartGlobalRing B S hS f d) (M := N)).symm
 
 /-! ### Finiteness of `N ⊗_A 𝒪` -/
 
 /-- **`N ⊗_A 𝒪` has a finite global presentation** on the slice at `V`, for `N` of finite
 presentation over `A`. -/
-theorem hasFiniteGlobalPresentation_chartTensorFunctor_obj
-    (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.FinitePresentation (chartSourceRing B S hS f d) N] :
-    ((chartTensorFunctor B S hS f d).obj N).HasFiniteGlobalPresentation :=
-  have := moduleFinitePresentation_chartModuleLift B S hS f d N
-  hasFiniteGlobalPresentation_sectionTensor_of_isTerminal (chartTopIsTerminal B S hS f d)
-    ((chartModuleLift B S hS f d).obj N)
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteGlobalPresentation_chartTensorFunctor_obj
+    (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation ((Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N)) :=
+  have := Stacks.AlgebraicGeometry.Space.moduleFinitePresentation_chartModuleLift B S hS f d N
+  hasFiniteGlobalPresentation_sectionTensor_of_isTerminal (Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d)
+    ((Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N)
 
 /-- **`N ⊗_A 𝒪` has finite global generators** on the slice at `V`, for `N` finite over `A`. -/
-theorem hasFiniteGlobalGenerators_chartTensorFunctor_obj
-    (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.Finite (chartSourceRing B S hS f d) N] :
-    ((chartTensorFunctor B S hS f d).obj N).HasFiniteGlobalGenerators :=
-  have := moduleFinite_chartModuleLift B S hS f d N
-  hasFiniteGlobalGenerators_sectionTensor_of_isTerminal (chartTopIsTerminal B S hS f d)
-    ((chartModuleLift B S hS f d).obj N)
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_chartTensorFunctor_obj
+    (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.Finite (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    (Stacks.SheafOfModules.HasFiniteGlobalGenerators ((Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N)) :=
+  have := Stacks.AlgebraicGeometry.Space.moduleFinite_chartModuleLift B S hS f d N
+  hasFiniteGlobalGenerators_sectionTensor_of_isTerminal (Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d)
+    ((Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N)
 
 /-- **`N ⊗_A 𝒪` is quasi-coherent** on the slice at `V`, for every `A`-module `N`. -/
-theorem isQuasicoherentOnSite_chartTensorFunctor_obj
-    (N : ModuleCat.{u} (chartSourceRing B S hS f d)) :
-    ((chartTensorFunctor B S hS f d).obj N).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_sectionTensor_of_isTerminal (chartTopIsTerminal B S hS f d)
-    ((chartModuleLift B S hS f d).obj N)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_chartTensorFunctor_obj
+    (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N)) :=
+  isQuasicoherentOnSite_sectionTensor_of_isTerminal (Stacks.AlgebraicGeometry.Space.chartTopIsTerminal B S hS f d)
+    ((Stacks.AlgebraicGeometry.Space.chartModuleLift B S hS f d).obj N)
 
 /-- **`N ⊗_A 𝒪` is of finite presentation** on the slice at `V`, for `N` of finite presentation
 over `A`. -/
-theorem isFinitePresentationOnSite_chartTensorFunctor_obj
-    (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.FinitePresentation (chartSourceRing B S hS f d) N] :
-    ((chartTensorFunctor B S hS f d).obj N).IsFinitePresentationOnSite :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentationOnSite_chartTensorFunctor_obj
+    (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.FinitePresentation (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite ((Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N)) :=
   Stacks.SheafOfModules.isFinitePresentationOnSite_of_hasFiniteGlobalPresentation _
-    (hasFiniteGlobalPresentation_chartTensorFunctor_obj B S hS f d N)
+    (Stacks.AlgebraicGeometry.Space.hasFiniteGlobalPresentation_chartTensorFunctor_obj B S hS f d N)
 
 /-- **`N ⊗_A 𝒪` is of finite type** on the slice at `V`, for `N` finite over `A`. -/
-theorem isFiniteTypeOnSite_chartTensorFunctor_obj
-    (N : ModuleCat.{u} (chartSourceRing B S hS f d))
-    [Module.Finite (chartSourceRing B S hS f d) N] :
-    ((chartTensorFunctor B S hS f d).obj N).IsFiniteTypeOnSite :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_chartTensorFunctor_obj
+    (N : ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d))
+    [Module.Finite (Stacks.AlgebraicGeometry.Space.chartSourceRing B S hS f d) N] :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite ((Stacks.AlgebraicGeometry.Space.chartTensorFunctor B S hS f d).obj N)) :=
   Stacks.SheafOfModules.isFiniteTypeOnSite_of_hasFiniteGlobalGenerators _
-    (hasFiniteGlobalGenerators_chartTensorFunctor_obj B S hS f d N)
+    (Stacks.AlgebraicGeometry.Space.hasFiniteGlobalGenerators_chartTensorFunctor_obj B S hS f d N)
 
 end AlgebraicGeometry.Space
 

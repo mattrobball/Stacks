@@ -22,13 +22,15 @@ submodule `B` as soon as its global sections do: over a basic open `D(g)` every 
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} [IsAffine X] {M : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {M : X.Modules}
 
 /-- **A quasi-coherent submodule of a module over an affine scheme lies in a submodule as soon as
 its global sections do.** -/
@@ -38,7 +40,7 @@ theorem submodule_le_of_obj_top_le {A B : M.Submodule}
   refine SheafOfModules.Submodule.le_iff.2 (PresheafOfModules.Submodule.le_iff.2 ?_)
   rintro ⟨U⟩ x hx
   refine B.isSheaf x fun p hp => ?_
-  obtain ⟨g, hD, hpD⟩ := (isAffineOpen_top X).exists_basicOpen_le ⟨p, hp⟩ (Set.mem_univ p)
+  obtain ⟨g, hD, hpD⟩ := (AlgebraicGeometry.isAffineOpen_top X).exists_basicOpen_le ⟨p, hp⟩ (Set.mem_univ p)
   have hVU : (⊤ : X.Opens) ⊓ X.basicOpen g ≤ U := inf_le_right.trans hD
   let y : Γ((A.toSheafOfModules : X.Modules), (⊤ : X.Opens) ⊓ X.basicOpen g) :=
     ⟨M.val.map (homOfLE hVU).op x, A.map (homOfLE hVU).op hx⟩
@@ -55,9 +57,10 @@ theorem submodule_le_of_obj_top_le {A B : M.Submodule}
       (homOfLE (inf_le_right : (⊤ : X.Opens) ⊓ X.basicOpen g ≤ X.basicOpen g)).op) g
   refine ⟨_, homOfLE hVU, ?_, ⟨Set.mem_univ p, hpD⟩⟩
   refine (Submodule.smul_mem_iff_of_isUnit _ (hu.pow n)).1 ?_
-  have hzB' : ((Scheme.Modules.presheaf (A.toSheafOfModules : X.Modules)).map
+  have hzB' : ((AlgebraicGeometry.Scheme.Modules.presheaf (A.toSheafOfModules : X.Modules)).map
       (homOfLE (inf_le_left : (⊤ : X.Opens) ⊓ X.basicOpen g ≤ ⊤)).op z).val ∈
       B.obj (op ((⊤ : X.Opens) ⊓ X.basicOpen g)) := B.map _ (h z.property)
   rwa [congrArg Subtype.val hz] at hzB'
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

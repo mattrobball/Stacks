@@ -74,16 +74,18 @@ closes from the finiteness hypothesis, and the compatibility remains open.
 * [Stacks Project, Tag 0ATK](https://stacks.math.columbia.edu/tag/0ATK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- An `R`-algebra `B` which is flat is Tor independent over `R` from every `R`-algebra `A`: by
 the symmetry of Tor the vanishing of `Torᵢ^R(A, B)` in positive degrees is that of
@@ -220,3 +222,4 @@ end
 end Dualizing
 
 end
+end Stacks

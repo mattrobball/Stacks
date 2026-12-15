@@ -30,22 +30,24 @@ descent data recoverable from its pullback.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- **Stacks Project, Tag 0240.** Pullback of descent data along a surjective flat morphism
 is faithful. -/
 @[stacks 0240]
 theorem pullbackFunctor_faithful
-    {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S}
+    {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {h : S' ⟶ S}
     {f : X' ⟶ X} {comm : f ≫ a = a' ≫ h}
-    (P : DescentData.PullbackFunctor a a' h f comm) [Surjective f] [Flat f] :
+    (P : DescentData.PullbackFunctor a a' h f comm) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] :
     P.functor.Faithful := by
   have : ∀ Z (g : Z ⟶ X), Epi (Limits.pullback.fst g f) :=
-    fun _ _ => Flat.epi_of_flat_of_surjective _
+    fun _ _ => AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
   constructor
   intro D E φ ψ h
   apply DescentData.hom_ext
@@ -55,3 +57,4 @@ theorem pullbackFunctor_faithful
   rw [← cancel_epi (P.objIso D).hom, P.map φ, P.map ψ, congrArg (fun g => g.hom ()) h]
 
 end AlgebraicGeometry
+end Stacks

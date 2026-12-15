@@ -39,17 +39,19 @@ The application is to the right adjoint `π^!` of the direct image along a finit
 * [Stacks Project, Tag 060Z](https://stacks.math.columbia.edu/tag/060Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Finite generation of sections passes along a surjective map of sections into a direct
@@ -97,12 +99,12 @@ them, and such charts cover (`AlgebraicGeometry.Space.mem_topology_of_hasAffineC
 theorem isFiniteType_of_isAffineHom_of_moduleFinite_modulePushforward (f : Y ⟶ X)
     (hf : IsAffineHom B S hS f.hom) (N : Modules.{u, u} B S hS Y.obj Y.property)
     (hNcart : IsCartesianOnAffineCharts N)
-    (hfin : ∀ V : SmallEtale B S hS X.obj, IsAffine (chartScheme V) →
+    (hfin : ∀ V : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme V) →
       Module.Finite (chartRing B S hS X.obj X.property V)
         (((modulePushforward B S hS f).obj N).val.obj (op V))) :
     PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS Y.obj Y.property).J N.val := by
   choose W b hb hWa hbij hmax using
-    fun V : {V : SmallEtale B S hS X.obj // IsAffine (chartScheme V)} =>
+    fun V : {V : SmallEtale B S hS X.obj // AlgebraicGeometry.IsAffine (chartScheme V)} =>
       exists_affine_chart_bijective_modulePushforwardCounitApp f hf V.val V.property
   refine isFiniteType_of_coversTop_affine_moduleFinite B S hS Y.obj Y.property N hNcart W hWa ?_
     fun V => moduleFinite_sections_of_surjective_modulePushforwardCounitApp B S hS f N
@@ -120,12 +122,12 @@ finite type by
 quasi-coherent plus finite type is coherent on a locally Noetherian space (Stacks 07UB). -/
 theorem isCoherent_of_isAffineHom_of_isCoherent_modulePushforward (f : Y ⟶ X)
     (hf : IsAffineHom B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : N.IsQuasicoherentOnSite)
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (h : IsCoherent B S hS X.obj X.property ((modulePushforward B S hS f).obj N)) :
     IsCoherent B S hS Y.obj Y.property N := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hY⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hY⟩
   exact (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS Y.obj Y.property N).2
     ⟨hN, isFiniteType_of_isAffineHom_of_moduleFinite_modulePushforward B S hS f hf N
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property N hN)
@@ -140,16 +142,16 @@ spaces and a coherent `𝒪_X`-module `ℱ`.
 affine morphism `π` by
 `AlgebraicGeometry.Space.isCoherent_of_isAffineHom_of_isCoherent_modulePushforward`. -/
 theorem isCoherent_affinePushforwardRightAdjoint_obj (π : Y ⟶ X) (hπ : IsFinite B S hS π.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F) :
     IsCoherent B S hS Y.obj Y.property ((affinePushforwardRightAdjoint B S hS π).obj F) := by
   have : Fact (HasEtaleLocalProperty B S hS Y.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hY⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hY⟩
   have hA : IsCoherent B S hS X.obj X.property (pushforwardStructureModule B S hS π) :=
     isCoherent_modulePushforward_of_isFinite' B S hS π hπ hX _
       (isCoherent_structureSheaf B S hS Y.obj Y.property)
-  have hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS π)) :=
     SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite _ hA.toIsCoherentOnSite
   have hH : IsCoherent B S hS X.obj X.property
       (smallEtaleInternalHomSmall B S hS X.obj X.property
@@ -165,3 +167,4 @@ theorem isCoherent_affinePushforwardRightAdjoint_obj (π : Y ⟶ X) (hπ : IsFin
 end AlgebraicGeometry.Space
 
 end
+end Stacks

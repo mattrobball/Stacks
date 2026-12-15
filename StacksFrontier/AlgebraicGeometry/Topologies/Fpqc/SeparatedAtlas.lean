@@ -83,15 +83,17 @@ statement, which is still out of reach: Stacks 0APK is absent from the repositor
 * [Stacks Project, Tag 03FZ](https://stacks.math.columbia.edu/tag/03FZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace IsAlgebraicSpace
 
@@ -107,10 +109,10 @@ isomorphism. The clause of Stacks 03FX saying that each summand maps into an aff
 base is not used. -/
 theorem exists_isSeparated_etale_surjective_atlas (hF : IsAlgebraicSpace B S hS F) :
     ∃ (U : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F),
-      Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u := by
   obtain ⟨U, u, I, Y, e, hus, hue, haff, -⟩ :=
     Space.exists_etale_surjective_coproduct_affine_cover B S hS F hF
@@ -138,15 +140,15 @@ needs `B.cutoff.IsRegular`, and no regularity or cofinality hypothesis on the cu
 introduced. -/
 theorem isSheaf_fpqc_of_isEffectiveFpqcDescent (hF : IsAlgebraicSpace B S hS F)
     (hAPK : ∀ (T T' : BigFppfOver B S hS) (f : T' ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      Surjective ((BigFppfOver.toScheme B S hS).map f) →
-      Flat ((BigFppfOver.toScheme B S hS).map f) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
       ∀ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F) (q : V ⟶ U) (p : V ⟶ T')
       (c : yoneda.obj T' ⟶ F), IsPullback (yoneda.map q) (yoneda.map p) u c →
-      Surjective ((BigFppfOver.toScheme B S hS).map p) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) →
       IsIndQuasiAffineHom ((BigFppfOver.toScheme B S hS).map p) →
       yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c →
@@ -155,7 +157,7 @@ theorem isSheaf_fpqc_of_isEffectiveFpqcDescent (hF : IsAlgebraicSpace B S hS F)
         pullback.fst (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q =
           pullback.snd (pullback.snd f w) (pullback.snd f w) ≫ α.hom ≫ q) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   obtain ⟨U, u, hUsep, hus, hue⟩ := hF.exists_isSeparated_etale_surjective_atlas
   exact hF.isSheaf_fpqc_of_isIndQuasiAffineHom_of_isEffectiveFpqcDescent hUsep hus hue hAPK
 
@@ -164,3 +166,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

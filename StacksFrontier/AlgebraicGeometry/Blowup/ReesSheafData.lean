@@ -160,7 +160,7 @@ theorem opensRange_proj_map_reesRestrict_aux
       (Proj.toSpecZero (reesGrading (ℐ.ideal V)) ≫ Spec.map (reesBase ℐ V)) ⁻¹ᵁ
         (Spec.map (ofHom (algebraMap Γ(S, V.val) Γ(S, U.val)))).opensRange := by
   have hfe := reesRestrict_eq_comp_includeRight ℐ h halg hK
-  exact @Proj.opensRange_eq_preimage_of_isPullback _ _ _ _ _ _ _ _ _
+  exact @AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback _ _ _ _ _ _ _ _ _
     (isOpenImmersion_proj_map_reesRestrict ℐ h)
     (isPullback_map_of_baseChange (reesGrading (ℐ.ideal V)) Γ(S, U.val)
       (reesIrrelevant_le ℐ h)
@@ -190,7 +190,7 @@ theorem opensRange_proj_map_reesRestrict {U V : S.affineOpens} (h : U ≤ V) :
     Stacks.RelativeProj.isoSpec_inv_homOfLE (Stacks.RelativeProj.isAffineOpen U)
       (Stacks.RelativeProj.isAffineOpen V) h
   rw [opensRange_proj_map_reesRestrict_aux ℐ h rfl hK,
-    Proj.opensRange_eq_preimage_of_isPullback (IsPullback.of_horiz_isIso ⟨hsq⟩)]
+    AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback (IsPullback.of_horiz_isIso ⟨hsq⟩)]
   simp only [Stacks.RelativeProj.chartToOpen, Scheme.Hom.comp_preimage]
 
 /-- The restriction maps of the Rees algebras are compatible with the degree-zero

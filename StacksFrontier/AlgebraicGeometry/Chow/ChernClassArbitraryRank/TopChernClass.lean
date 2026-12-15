@@ -88,8 +88,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {I J I' J' : Type u} (UX : I → X.Ope
 decomposition, the inclusion `X_i ×_{Y_{a(i)}} T ⟶ X'_{i'} ×_{Y'_{a'(i')}} T` of the base changes
 along a test morphism `g : T ⟶ Y_{a(i)}`. -/
 def pieceRefinementMap :
-    pullback (pieceMap f UX UY a ha i) g ⟶
-      pullback (pieceMap f UX' UY' a' ha' i') (g ≫ Y.homOfLE hY) :=
+    Limits.pullback (pieceMap f UX UY a ha i) g ⟶
+      Limits.pullback (pieceMap f UX' UY' a' ha' i') (g ≫ Y.homOfLE hY) :=
   pullback.lift (pullback.fst _ _ ≫ X.homOfLE hX) (pullback.snd _ _) (by
     rw [← cancel_mono (UY' (a' i')).ι]
     simp only [Category.assoc, pieceMap_comp_ι, Scheme.homOfLE_ι, Scheme.homOfLE_ι_assoc]
@@ -202,7 +202,7 @@ theorem BivariantClass.subsingleton_of_isEmpty (C : ChowSituation.{u}) (G : Gysi
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX) (p : ℤ) :
     Subsingleton (BivariantClass C G sX sY f hf p) :=
   ⟨fun c d ↦ BivariantClass.ext C G sX sY f hf p fun {T} g _ k α ↦ by
-    have : IsEmpty ↥(pullback f g) := ⟨fun t ↦ isEmptyElim ((pullback.fst f g).base t)⟩
+    have : IsEmpty ↥(Limits.pullback f g) := ⟨fun t ↦ isEmptyElim ((pullback.fst f g).base t)⟩
     have := subsingleton_chowGroup_of_isEmpty C (pullback.fst f g ≫ sX) (k - p)
     exact Subsingleton.elim _ _⟩
 
@@ -299,34 +299,34 @@ theorem connectedComponentsMap_id_apply (i : _root_.ConnectedComponents X) :
 /-- A connected component of `X` lies in the rank locus of the rank of `ℰ` on it. -/
 theorem connectedComponentOpens_le_rankLocus [IsLocallyNoetherian X]
     (i : _root_.ConnectedComponents X) :
-    X.connectedComponentOpens i ≤
-      rankLocus E (Scheme.Modules.rankOnConnectedComponent E i) :=
-  Scheme.Modules.connectedComponentOpens_le_rankStratum E i
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤
+      rankLocus E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) :=
+  AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i
 
 /-- **Stacks 0FA4, componentwise.** On a connected component `X_i` of `X` on which `ℰ` has rank
 `r`, the restriction of `c_top(ℰ)_p` vanishes for every `p ≠ r`: the component lies in `X_r`, on
 which `c_top(ℰ)_p` restricts to zero. -/
 theorem bivariantConnectedComponentRestriction_topChernClassComponent [IsLocallyNoetherian X]
     (i : _root_.ConnectedComponents X) {p : ℤ}
-    (hp : p ≠ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
+    (hp : p ≠ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (topChernClassComponent C sX E p) i = 0 := by
-  set r := Scheme.Modules.rankOnConnectedComponent E i
+  set r := AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i
   have h1 := rankLocusRestriction_topChernClassComponent C sX E p r
   rw [rankLocusTopChernFamily_of_ne C sX E (Ne.symm hp)] at h1
   have h2 := (AddEquiv.map_eq_zero_iff (pieceIdentityCongr C (gysinSystemOfInvertible C) sX
     (rankLociFamily E) (rankLociFamily_le_preimage E) p (ULift.up r)
     (pieceMap_comp_structureMorphism C sX sX (𝟙 X) (Category.id_comp sX) _ _ _ _ _))).1 h1
-  have hX : X.connectedComponentOpens i ≤ rankLociFamily E (ULift.up r) :=
+  have hX : (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤ rankLociFamily E (ULift.up r) :=
     connectedComponentOpens_le_rankLocus E i
-  have hY : X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i) ≤
+  have hY : (AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)) ≤
       rankLociFamily E (id (ULift.up r)) := by
     rw [connectedComponentsMap_id_apply]
     exact hX
-  exact bivariantPieceRestriction_eq_zero_of_le (𝟙 X) X.connectedComponentOpens
-    X.connectedComponentOpens (Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap
-    (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X)) i (rankLociFamily E)
+  exact bivariantPieceRestriction_eq_zero_of_le (𝟙 X) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X) (Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X)) i (rankLociFamily E)
     (rankLociFamily E) id (rankLociFamily_le_preimage E) (ULift.up r) hX hY C
     (gysinSystemOfInvertible C) sX sX (Category.id_comp sX) p
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _ h2
@@ -338,7 +338,7 @@ theorem topChernClassComponent_mem_completedBivariantSubgroup [IsLocallyNoetheri
       completedBivariantSubgroupOfInvertible C sX sX (𝟙 X) (Category.id_comp sX) :=
   (mem_completedBivariantSubgroup C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX)
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _).2 fun i ↦
-  (Set.finite_singleton (Scheme.Modules.rankOnConnectedComponent E i : ℤ)).subset fun p hp ↦ by
+  (Set.finite_singleton (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)).subset fun p hp ↦ by
     by_contra hne
     exact hp (bivariantConnectedComponentRestriction_topChernClassComponent C sX E i hne)
 

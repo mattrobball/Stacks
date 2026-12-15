@@ -37,6 +37,7 @@ prime lying over `p_e` (`Ideal.exists_ltSeries_of_hasGoingDown`).
 
 @[expose] public section
 
+namespace Stacks
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 open Order
@@ -133,10 +134,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 ideal, then its contraction `q.under R` is a maximal ideal of `R`. -/
 @[stacks 00OI]
 theorem Ideal.isMaximal_under_of_hasGoingUp [Algebra.HasGoingUp R S]
-    (q : Ideal S) [hq : q.IsMaximal] : (q.under R).IsMaximal := by
+    (q : _root_.Ideal S) [hq : q.IsMaximal] : (q.under R).IsMaximal := by
   -- get a maximal ideal `p'` containing the proper ideal `q.under R`, and apply going up
-  obtain ⟨p', hp'max, hpp'⟩ := exists_le_maximal (q.under R) (IsPrime.under R q).ne_top
-  obtain ⟨q', hqq', hq'prime, hq'lo⟩ := exists_ideal_ge_liesOver_of_le (p := q.under R) q hpp'
+  obtain ⟨p', hp'max, hpp'⟩ := _root_.Ideal.exists_le_maximal (q.under R) (_root_.Ideal.IsPrime.under R q).ne_top
+  obtain ⟨q', hqq', hq'prime, hq'lo⟩ := _root_.Ideal.exists_ideal_ge_liesOver_of_le (p := q.under R) q hpp'
   -- q is maximal, q ⊆ q', q' prime hence proper, so q' = q and p' = q.under R
   rwa [hq'lo.over, ← hq.eq_of_le hq'prime.ne_top hqq'] at hp'max
 
@@ -204,3 +205,6 @@ theorem integral_dim_up
     rw [PrimeSpectrum.comap_asIdeal, ← halg]
     have := hq
     exact Ideal.isMaximal_under_of_isIntegral_of_isMaximal q.asIdeal
+end
+end
+end Stacks

@@ -29,17 +29,19 @@ closed immersion, and `X` is separated over `S` by Stacks 02WZ.
 * [Stacks Project, Tag 0GHF](https://stacks.math.columbia.edu/tag/0GHF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation.Solution
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A solution of Artin's contraction problem is separated.** In the situation of Stacks 0GH8,
@@ -53,7 +55,7 @@ theorem isSeparated_terminal_from (s : c.Solution X)
     (hW : FormalSpace.IsSeparatedMorphism B S hS (terminal.from c.W))
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
     Space.IsSeparated B S hS (terminal.from X) := by
-  have : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   let T := BigFppfOver.toScheme B S hS
   have : PreservesLimitsOfShape WalkingCospan T := comp_preservesLimitsOfShape _ _
   obtain ⟨N, q, hqs, hqe⟩ := s.isAlgebraicSpace_X.exists_atlas
@@ -67,26 +69,26 @@ theorem isSeparated_terminal_from (s : c.Solution X)
   let n₀ : N ⟶ V := terminal.from N
   let pY : X ⟶ yoneda.obj V := terminal.from X ≫ (Space.yonedaTerminalIso B S hS).inv
   have hn₀ : yoneda.map n₀ = q ≫ pY := (Space.isTerminal_yoneda_obj_terminal B S hS).hom_ext _ _
-  let ι : R ⟶ pullback n₀ n₀ := pullback.lift sR tR (Space.kernelPair_comp_eq hR hn₀)
+  let ι : R ⟶ Limits.pullback n₀ n₀ := pullback.lift sR tR (Space.kernelPair_comp_eq hR hn₀)
   -- the schemes `N`, `R` and `N ×_S N` are locally Noetherian
-  have hNN : IsLocallyNoetherian (T.obj N) :=
+  have hNN : AlgebraicGeometry.IsLocallyNoetherian (T.obj N) :=
     Space.isLocallyNoetherian_of_presheafEtale B S hS hft N q hqe
-  have hRN : IsLocallyNoetherian (T.obj R) := by
-    have : Etale (T.map tR) := hqe.property_snd q
-    exact LocallyOfFiniteType.isLocallyNoetherian (T.map tR)
-  have hPN : IsLocallyNoetherian (T.obj (pullback n₀ n₀)) := by
-    have h1 : LocallyOfFiniteType (T.map n₀) := by
+  have hRN : AlgebraicGeometry.IsLocallyNoetherian (T.obj R) := by
+    have : AlgebraicGeometry.Etale (T.map tR) := hqe.property_snd q
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map tR)
+  have hPN : AlgebraicGeometry.IsLocallyNoetherian (T.obj (Limits.pullback n₀ n₀)) := by
+    have h1 : AlgebraicGeometry.LocallyOfFiniteType (T.map n₀) := by
       have := Space.locallyOfFiniteType_hom_of_presheafEtale B S hS hft N q hqe
       have e : T.map n₀ = B.inclusion.map N.hom ≫ (Space.toSchemeTerminalIso B S hS).inv := by
         rw [← Space.toScheme_map_terminal_from B S hS N, Category.assoc, Iso.hom_inv_id,
           Category.comp_id]
       rw [e]
       infer_instance
-    have : LocallyOfFiniteType (T.map (pullback.fst n₀ n₀)) :=
+    have : AlgebraicGeometry.LocallyOfFiniteType (T.map (pullback.fst n₀ n₀)) :=
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback n₀ n₀).map T).flip h1
-    exact LocallyOfFiniteType.isLocallyNoetherian (T.map (pullback.fst n₀ n₀))
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map (pullback.fst n₀ n₀))
   let Rn : LocallyNoetherianOver B S hS := ⟨R, hRN⟩
-  let Pn : LocallyNoetherianOver B S hS := ⟨pullback n₀ n₀, hPN⟩
+  let Pn : LocallyNoetherianOver B S hS := ⟨Limits.pullback n₀ n₀, hPN⟩
   let ιn : Rn ⟶ Pn := ObjectProperty.homMk ι
   have hι₁ : ι ≫ pullback.fst n₀ n₀ = sR := pullback.lift_fst _ _ _
   have hι₂ : ι ≫ pullback.snd n₀ n₀ = tR := pullback.lift_snd _ _ _
@@ -112,7 +114,7 @@ theorem isSeparated_terminal_from (s : c.Solution X)
   have hinj : ∀ (A : LocallyNoetherianOver B S hS) {x y : X.obj (op A.obj)},
       α.inv.app (op A) (ULift.up x) = α.inv.app (op A) (ULift.up y) → x = y := fun A x y h => by
     exact congrArg ULift.down ((mono_iff_injective (α.inv.app (op A))).1 inferInstance h)
-  have key := isPullback_diag_of_factors_iff.{u + 1} (contractionFunctor c) ιn t₁ t₂
+  have key := CategoryTheory.isPullback_diag_of_factors_iff.{u + 1} (contractionFunctor c) ιn t₁ t₂
     (fun A φ => by
       simp only [t₁, t₂, hnat]
       constructor
@@ -159,3 +161,4 @@ theorem isSeparated_terminal_from (s : c.Solution X)
 end AlgebraicGeometry.Artin.ContractionSituation.Solution
 
 end
+end Stacks

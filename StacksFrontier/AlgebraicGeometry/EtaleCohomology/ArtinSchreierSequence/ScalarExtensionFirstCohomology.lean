@@ -137,8 +137,8 @@ variable {k k' : Type u} [Field k] [Field k'] [Algebra k k'] {X : Scheme.{u}}
 
 /-- **The pullback to `X_{k'}` of the scalar `c ∈ k` is the scalar `c ∈ k'`.** -/
 theorem appTop_scalarExtensionFst_baseScalarSection (c : k) :
-    (scalarExtensionFst k k' f).appTop.hom (baseScalarSection k f c) =
-      baseScalarSection k' (scalarExtensionStructure f) (algebraMap k k' c) := by
+    (scalarExtensionFst k k' f).appTop.hom (AlgebraicGeometry.baseScalarSection k f c) =
+      AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) (algebraMap k k' c) := by
   change (f.appLE ⊤ ⊤ _ ≫ (scalarExtensionFst k k' f).appTop).hom
       ((Scheme.ΓSpecIso (.of k)).inv.hom c) =
     (scalarExtensionStructure f).appLE ⊤ ⊤ _
@@ -209,16 +209,16 @@ theorem bijective_etaleCohomologyRestrictionMap_constantZMod_one_of_cover (U V :
   -- the two comparisons of [Stacks, Tag 03P2], and the restriction map on `𝐆_a`
   let R := additiveRestriction (scalarExtensionFst k k' f) 1
   have hsmul : ∀ (c : k) x, (𝔠).equiv
-      (Sheaf.H.map (additiveSmul.{u, u + 1} X (baseScalarSection k f c)) 1 x) =
+      (Sheaf.H.map (additiveSmul.{u, u + 1} X (AlgebraicGeometry.baseScalarSection k f c)) 1 x) =
       c • (𝔠).equiv x :=
     topDegreeFrobeniusComparison_equiv_additiveSmul hp k f 1
   have hsmul' : ∀ (c : k') x, (𝔠').equiv
         (Sheaf.H.map (additiveSmul.{u, u + 1} (scalarExtension k k' f)
-          (baseScalarSection k' (scalarExtensionStructure f) c)) 1 x) =
+          (AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) c)) 1 x) =
       c • (𝔠').equiv x :=
     topDegreeFrobeniusComparison_equiv_additiveSmul hp k' (scalarExtensionStructure f) 1
-  let β : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1 →+
-      cohomologyOverField k' (scalarExtensionStructure f)
+  let β : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1 →+
+      AlgebraicGeometry.cohomologyOverField k' (scalarExtensionStructure f)
         (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf) 1 :=
     (𝔠').equiv.toAddMonoidHom.comp (R.comp (𝔠).equiv.symm.toAddMonoidHom)
   have hβequiv : ∀ x, β ((𝔠).equiv x) = (𝔠').equiv (R x) := fun x =>
@@ -227,15 +227,15 @@ theorem bijective_etaleCohomologyRestrictionMap_constantZMod_one_of_cover (U V :
   have hβ : ∀ (c : k) v, β (c • v) = algebraMap k k' c • β v := by
     intro c v
     have h1 : (𝔠).equiv.symm (c • v) = Sheaf.H.map
-        (additiveSmul.{u, u + 1} X (baseScalarSection k f c)) 1 ((𝔠).equiv.symm v) :=
+        (additiveSmul.{u, u + 1} X (AlgebraicGeometry.baseScalarSection k f c)) 1 ((𝔠).equiv.symm v) :=
       (𝔠).equiv.injective (((𝔠).equiv.apply_symm_apply _).trans
         ((congrArg (c • ·) ((𝔠).equiv.apply_symm_apply v)).symm.trans (hsmul c _).symm))
     have hsm : (etaleAbelianInverseImage.{u, 0} (scalarExtensionFst k k' f)).map
-        (additiveSmul.{u, u + 1} X (baseScalarSection k f c)) ≫
+        (additiveSmul.{u, u + 1} X (AlgebraicGeometry.baseScalarSection k f c)) ≫
           additiveInverseImageComparison.{u, u + 1} (scalarExtensionFst k k' f) =
         additiveInverseImageComparison.{u, u + 1} (scalarExtensionFst k k' f) ≫
           additiveSmul.{u, u + 1} _
-            (baseScalarSection k' (scalarExtensionStructure f) (algebraMap k k' c)) := by
+            (AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) (algebraMap k k' c)) := by
       rw [← appTop_scalarExtensionFst_baseScalarSection]
       exact inverseImage_additiveSmul_comp_additiveInverseImageComparison.{u, u + 1} _ _
     exact (congrArg (fun z => (𝔠').equiv (R z)) h1).trans
@@ -254,17 +254,17 @@ theorem bijective_etaleCohomologyRestrictionMap_constantZMod_one_of_cover (U V :
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
   -- dimensions and injectivity
   have hfin : FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
-    finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) 1
-  have hdim : Module.finrank k' (cohomologyOverField k' (scalarExtensionStructure f)
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
+    AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f (SheafOfModules.unit X.ringCatSheaf) 1
+  have hdim : Module.finrank k' (AlgebraicGeometry.cohomologyOverField k' (scalarExtensionStructure f)
         (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf) 1) =
-      Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
     ((Stacks.FibreCohomology.cohomologyOverFieldMapIso k' (scalarExtensionStructure f)
-      (Scheme.Modules.pullbackUnitIso (scalarExtensionFst k k' f)) 1).toLinearEquiv.finrank_eq
-      ).symm.trans (finrank_cohomologyOverField_baseChange_field k k' (scalarExtensionFst k k' f)
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (scalarExtensionFst k k' f)) 1).toLinearEquiv.finrank_eq
+      ).symm.trans (AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k k' (scalarExtensionFst k k' f)
         (scalarExtensionStructure f) f
         (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-        (Scheme.unitModule X) 1)
+        (AlgebraicGeometry.Scheme.unitModule X) 1)
   have hinj := injective_of_span_range_eq_top_of_finrank_eq (algebraMap k k') β hβ hspan hdim
   -- the Frobenius
   have hfrob : ∀ v, β ((𝔠).frobenius v) = (𝔠').frobenius (β v) := by

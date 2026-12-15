@@ -76,30 +76,32 @@ comparison is introduced here.  The hull half is
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive toDoubleDual)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] schemePicardGroupAddCommGroup
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **The class in `Cl(X)` of an invertible module on an open subscheme whose complement has
 codimension at least two is additive in the tensor product.**  Restriction `Cl(X) ≅ Cl(U)` is an
 isomorphism of groups, and the first Chern class on `U` is additive by [Stacks, Tag 02SL]. -/
 theorem weilClassOfCodimTwoInvertible_tensorObj (U : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (L M : U.toScheme.Modules) (hL) (hM) (hLM) :
     weilClassOfCodimTwoInvertible U hU (Scheme.Modules.tensorObj L M) hLM =
       weilClassOfCodimTwoInvertible U hU L hL + weilClassOfCodimTwoInvertible U hU M hM := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have := hL
   have := hM
   have := hLM
@@ -113,12 +115,13 @@ theorem weilClassOfCodimTwoInvertible_tensorObj (U : X.Opens)
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
 
 attribute [local instance] schemePicardGroupAddCommGroup rankOneSkeletonCommMonoid
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The tensor product of the restrictions of two rank one coherent reflexive modules to an open
 subscheme on which both are invertible is invertible. -/
@@ -139,7 +142,7 @@ tensor product restricts to the tensor product of the restrictions by [Stacks, T
 is invertible, hence reflexive; so the canonical map to the double dual restricts to an
 isomorphism on that open. -/
 def rankOneTensorObjRestrictIso (U : X.Opens)
-    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (F G : RankOneReflexiveModules X)
     (hFU : SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
       (F.module.restrict U.ι))
@@ -147,18 +150,18 @@ def rankOneTensorObjRestrictIso (U : X.Opens)
       (G.module.restrict U.ι)) :
     (rankOneTensorObj F G).module.restrict U.ι ≅
       Scheme.Modules.tensorObj (F.module.restrict U.ι) (G.module.restrict U.ι) :=
-  haveI : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  haveI : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
+  haveI : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  haveI : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   haveI hT : SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
       (Scheme.Modules.tensorObj (F.module.restrict U.ι) (G.module.restrict U.ι)) :=
     isInvertible_tensorObj_restrict U F G hFU hGU
-  haveI hcoh : _root_.SheafOfModules.IsCoherent
+  haveI hcoh : Root.SheafOfModules.IsCoherent
       (Scheme.Modules.tensorObj F.module G.module) :=
     (ordinaryTensor F.obj G.obj).property
-  haveI : (Scheme.Modules.tensorObj (F.module.restrict U.ι)
-      (G.module.restrict U.ι)).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorObj (F.module.restrict U.ι)
+      (G.module.restrict U.ι))) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible U.toScheme _
-  haveI : ((Scheme.Modules.tensorObj F.module G.module).restrict U.ι).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.tensorObj F.module G.module).restrict U.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent X U _ hcoh
   let e : (Scheme.Modules.tensorObj F.module G.module).restrict U.ι ≅
       Scheme.Modules.tensorObj (F.module.restrict U.ι) (G.module.restrict U.ι) :=
@@ -168,7 +171,7 @@ def rankOneTensorObjRestrictIso (U : X.Opens)
       (isReflexive_of_isInvertible U.toScheme _)
   haveI := Stacks.AlgebraicGeometry.ReflexiveEquivalence.isIso_restrict_toDoubleDual U
     (Scheme.Modules.tensorObj F.module G.module) ‹_›
-  (asIso ((Scheme.Modules.restrictFunctor U.ι).map
+  (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
     (toDoubleDual (Scheme.Modules.tensorObj F.module G.module)))).symm ≪≫ e
 
 variable [IsNormal X]
@@ -214,3 +217,4 @@ theorem rankOneSkeletonToWeilClass_one :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

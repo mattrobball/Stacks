@@ -84,15 +84,17 @@ Mathlib's `CategoryTheory.unit_conjugateEquiv` together with
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' v'' u'' v₃ u₃
 
 namespace CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Composition of adjunctions is associative. The two bracketings have the same left and right
 adjoints, and their units differ only by the functoriality of the outer right adjoint. -/
@@ -165,7 +167,7 @@ theorem directImageTransition_of_inverseImage
   have e2 : conjugateEquiv (adjA.comp (adjm.comp adjf)) (adjBm.comp adjf)
         (Functor.whiskerRight ((conjugateEquiv (adjA.comp adjm) adjBm).symm pm.hom) Rf) =
       Functor.whiskerLeft Gf pm.hom := by
-    rw [Adjunction.comp_assoc adjA adjm adjf, conjugateEquiv_whiskerRight,
+    rw [CategoryTheory.Adjunction.comp_assoc adjA adjm adjf, conjugateEquiv_whiskerRight,
       Equiv.apply_symm_apply]
   have e3 : conjugateEquiv (adjBm.comp adjf) adjBn
       ((conjugateEquiv (adjBm.comp adjf) adjBn).symm t.hom) = t.hom :=
@@ -290,3 +292,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

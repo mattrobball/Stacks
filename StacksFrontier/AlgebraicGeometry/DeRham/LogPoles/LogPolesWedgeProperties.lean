@@ -53,14 +53,16 @@ degree `0`.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
-  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (HasLogPolesDeRhamComplex f I))
 
 /-- **Stacks Project, Tag 0FUP, clause (1).** The wedge products
 `Ω^p_{X/S} × Ω^q_{X/S} → Ω^{p+q}_{X/S}` extend to `𝒪_X`-bilinear maps
@@ -76,7 +78,7 @@ theorem logFormsWedgeMap_spec :
       (logFormsWedgeMap hI hlog p q).app (op W) ((logPolesFormsInclusion f I p).val.app (op W) ω)
           ((logPolesFormsInclusion f I q).val.app (op W) η) =
         (logPolesFormsInclusion f I (p + q)).val.app (op W) (formWedge f p q W ω η)) ∧
-    (∀ (p q : ℕ) (m : _root_.SheafOfModules.BilinearMap (logPolesForms f I p)
+    (∀ (p q : ℕ) (m : SheafOfModules.BilinearMap (logPolesForms f I p)
         (logPolesForms f I q) (logPolesForms f I (p + q))),
       (∀ (W : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), W))
         (η : Γ(relativeDifferentialForms f (q : ℤ), W)),
@@ -102,8 +104,8 @@ Tag 0FU6 to `A`. -/
 @[stacks 0FUP "clause (2): the sheaf of differential graded f⁻¹O_S-algebras on the complex of \
 0FUA, with the multiplication of clause (1), and the inclusion as a homomorphism"]
 theorem logPolesDifferentialGradedAlgebra_spec :
-    ∃ (A : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (baseRingSheaf f))
-      (φ : _root_.SheafOfModules.DifferentialGradedAlgebra.Hom
+    ∃ (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (baseRingSheaf f))
+      (φ : SheafOfModules.DifferentialGradedAlgebra.Hom
         (AlgebraicGeometry.SheafOfModules.relativeDeRhamDifferentialGradedAlgebra
           (inverseImageStructureMap f)) A),
       A.complex = deRhamComplexLogPolesInt f I hI hlog ∧
@@ -163,3 +165,4 @@ theorem logRes_logFormsWedge_spec :
     fun _ _ ω η => logRes_logFormsWedge_logPolesFormsInclusion_zero hI hlog ω η⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

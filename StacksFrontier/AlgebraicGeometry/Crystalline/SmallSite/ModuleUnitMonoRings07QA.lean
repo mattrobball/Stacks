@@ -42,6 +42,7 @@ normal forms form a basis.
 * [Stacks Project, Lemma 60.26.2, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,7 +55,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -297,11 +298,11 @@ every affine open `W` with affine preimage and a chain normal form, the map `D(0
 completed envelopes of the canonical presentation of `Γ(W)` and of the chain presentation of
 `Γ(f⁻¹(W))` has a `D(0)`-linear retraction sending `1` to `1`. -/
 theorem mono_zariskiDirectImage_map_crisModuleUnit_of_retraction
-    (hf : IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
+    (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
     (hF : IsQuasiCoherentCrystal T F)
     (hρ : ∀ {V : T.S.scheme.Opens} {W : T.X.Opens}, IsAffineOpen V → ∀ (hW : IsAffineOpen W)
       (hVW : W ≤ sourceToBase T ⁻¹ᵁ V) (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {n : ℕ}
-      (ch : AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
+      (ch : AlgebraicGeometry.AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
       (he : f.app W ≫ e.hom = ch.toTop),
       ∃ ρ : (tensorPowerEnvelopeThickening _ (chainPresentation07Q9 T hW hVW f hW₂ ch e)
           (surjective_chainPresentation07Q9 T hW hVW f hW₂ ch e he) 0).thickening.ring →+
@@ -318,12 +319,12 @@ theorem mono_zariskiDirectImage_map_crisModuleUnit_of_retraction
   refine mono_zariskiDirectImage_map_of_cechSystemHom _
     (ℬ := {W | ∃ V : T.S.scheme.Opens, IsAffineOpen V ∧ ∃ (hW : IsAffineOpen W)
       (hVW : W ≤ sourceToBase T ⁻¹ᵁ V), IsAffineOpen (f ⁻¹ᵁ W) ∧
-        ∃ (n : ℕ) (ch : AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
+        ∃ (n : ℕ) (ch : AlgebraicGeometry.AlphaPChain T.p Γ(T.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top),
           f.app W ≫ e.hom = ch.toTop}) ?_ ?_
   · refine TopologicalSpace.Opens.isBasis_iff_nbhd.mpr fun {N x} hx => ?_
     obtain ⟨V, hV, hxV, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       T.S.scheme.isBasis_affineOpens (show (sourceToBase T) x ∈ (⊤ : T.S.scheme.Opens) from trivial)
-    obtain ⟨W, hW, hW₂, hxW, hWN, n, ch, e, he⟩ := exists_isAffineOpen_alphaPChain hf
+    obtain ⟨W, hW, hW₂, hxW, hWN, n, ch, e, he⟩ := AlgebraicGeometry.exists_isAffineOpen_alphaPChain hf
       (N := N ⊓ sourceToBase T ⁻¹ᵁ V) ⟨hx, hxV⟩
     exact ⟨W, ⟨V, hV, hW, hWN.trans inf_le_right, hW₂, n, ch, e, he⟩, hxW, hWN.trans inf_le_left⟩
   · rintro W ⟨V, hV, hW, hVW, hW₂, n, ch, e, he⟩
@@ -344,7 +345,7 @@ the map `u_{X/S, *}ℱ ⟶ u_{X/S, *}f_{cris, *}f_cris^*ℱ` is injective.  Equi
 [Stacks, Tag 07Q9] has no cohomology sheaf in degree `-1`.  The retractions of `D(0) ⟶ D'(0)` over
 the chain normal forms are `...SmallSite.chainEnvelopeRetraction07Q9`. -/
 theorem mono_zariskiDirectImage_map_crisModuleUnit_of_isIteratedAlphaPCover
-    (hf : IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
+    (hf : AlgebraicGeometry.IsIteratedAlphaPCover T.p f) (F : SheafOfModules.{u} (structureSheaf T))
     (hF : IsQuasiCoherentCrystal T F) :
     Mono ((zariskiDirectImage T).map (crisModuleUnit (overSituation T f) T (𝟙 T.S) f
       (overSituation_compat T f) ((moduleULift T).obj F))) :=
@@ -360,3 +361,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

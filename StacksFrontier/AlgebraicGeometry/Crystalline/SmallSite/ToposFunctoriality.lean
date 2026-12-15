@@ -53,6 +53,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 0211](https://stacks.math.columbia.edu/tag/0211)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,7 +63,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,7 +124,7 @@ noncomputable def retractionMorphism_comp_smallToBigMorphism_inverseImage
 instance isIso_ιSheafAdjunctionCocontinuous_counit (S : GlobalCrystallineSituation.{u}) :
     IsIso ((ι S).sheafAdjunctionCocontinuous (Type (u + 1))
       (smallTopology S) (topology S)).counit :=
-  Functor.isIso_sheafAdjunctionCocontinuous_counit _ _ _ _
+  CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit _ _ _ _
 
 /-- **`i^{-1} ∘ i_* = 𝟭`**: restricting the pushforward of a sheaf on `Cris(X/S)` along the
 cocontinuous inclusion back to `Cris(X/S)` returns it, the comparison being the counit of
@@ -184,3 +185,4 @@ theorem crisMorphism_inverseImage (S S' : GlobalCrystallineSituation.{u}) (f : S
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

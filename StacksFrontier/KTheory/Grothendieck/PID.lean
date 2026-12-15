@@ -83,6 +83,7 @@ This is Example 10.55.4 (tag `00JF`) of the Stacks Project, the special case
 
 @[expose] public section
 
+namespace Stacks
 variable (R : Type*) [CommRing R]
 
 /-- A generator: a natural number `n` together with a submodule `K ⊆ R^n`,
@@ -1009,3 +1010,4 @@ theorem K0toK0'_polynomial_bijective (k : Type*) [Field k] :
     (congrArg (rankHom (Polynomial k)) h), fun w => ?_⟩
   obtain ⟨y, hy⟩ := (rankHomK0_bijective (Polynomial k)).surjective (rankHom (Polynomial k) w)
   exact ⟨y, (rankHom_bijective (R := Polynomial k)).injective hy⟩
+end Stacks

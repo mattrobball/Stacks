@@ -78,18 +78,20 @@ generizations, the morphism is quasi-finite at `x`. Purity of the branch locus,
 dimension hypothesis is the dimension formula over the excellent base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finiteness of residue field extensions along a composite -/
 
 /-- Finiteness of the residue field extension is transitive along a composite. -/
-theorem finite_residueField_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+theorem finite_residueField_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     (hf : letI := (f.residueFieldMap x).hom.toAlgebra
       Module.Finite (Y.residueField (f x)) (X.residueField x))
     (hg : letI := (g.residueFieldMap (f x)).hom.toAlgebra
@@ -105,7 +107,7 @@ theorem finite_residueField_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
   let _ : IsScalarTower (Z.residueField (g (f x))) (Y.residueField (f x)) (X.residueField x) :=
     IsScalarTower.of_algebraMap_eq fun a ↦
       congrArg (fun φ : CommRingCat.of (Z.residueField (g (f x))) ⟶
-        CommRingCat.of (X.residueField x) => φ.hom a) (Scheme.residueFieldMap_comp f g x)
+        CommRingCat.of (X.residueField x) => φ.hom a) (AlgebraicGeometry.Scheme.residueFieldMap_comp f g x)
   let _ : Module.Finite (Z.residueField (g (f x))) (Y.residueField (f x)) := hg
   let _ : Module.Finite (Y.residueField (f x)) (X.residueField x) := hf
   change Module.Finite (Z.residueField (g (f x))) (X.residueField x)
@@ -113,7 +115,7 @@ theorem finite_residueField_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
 
 /-- If the residue field extension of a composite is finite, so is that of the second factor at
 the image point. -/
-theorem finite_residueField_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
+theorem finite_residueField_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X)
     (hfinite : letI := ((f ≫ g).residueFieldMap x).hom.toAlgebra
       Module.Finite (Z.residueField ((f ≫ g) x)) (X.residueField x)) :
     letI := (g.residueFieldMap (f x)).hom.toAlgebra
@@ -127,7 +129,7 @@ theorem finite_residueField_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y �
   let _ : IsScalarTower (Z.residueField (g (f x))) (Y.residueField (f x)) (X.residueField x) :=
     IsScalarTower.of_algebraMap_eq fun a ↦
       congrArg (fun φ : CommRingCat.of (Z.residueField (g (f x))) ⟶
-        CommRingCat.of (X.residueField x) => φ.hom a) (Scheme.residueFieldMap_comp f g x)
+        CommRingCat.of (X.residueField x) => φ.hom a) (AlgebraicGeometry.Scheme.residueFieldMap_comp f g x)
   let _ : Module.Finite (Z.residueField (g (f x))) (X.residueField x) := hfinite
   exact Module.Finite.left (Z.residueField (g (f x))) (Y.residueField (f x)) (X.residueField x)
 
@@ -137,13 +139,13 @@ theorem finite_residueField_of_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y �
 an affine open neighbourhood of `x` on which the morphism is étale away from the closure of `x`,
 and apply [Stacks, Tag 0EA3] there. -/
 theorem etaleAt_of_etaleAt_generizations_of_ringKrullDim_stalk_eq_two
-    {A : Type u} [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}}
-    [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X)
+    {A : Type u} [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hX : IsNormalRing (X.presheaf.stalk x)) (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (het : ∀ z : X, z ⤳ x → z ≠ x → EtaleAt f z) : EtaleAt f x := by
   obtain ⟨U, hU, hxU, hUet⟩ := exists_isAffineOpen_etaleAt_outside_closure f x het
-  have _ : IsAffine U := hU
+  have _ : AlgebraicGeometry.IsAffine U := hU
   have hn : IsNormalRing (U.toScheme.presheaf.stalk (⟨x, hxU⟩ : U.toScheme)) :=
     IsNormalRing.congr (U.stalkIso (⟨x, hxU⟩ : U.toScheme)).commRingCatIsoToRingEquiv.symm hX
   have hd : ringKrullDim (U.toScheme.presheaf.stalk (⟨x, hxU⟩ : U.toScheme)) = 2 :=
@@ -170,12 +172,12 @@ This is the source's induction on `d = dim 𝒪_{X,x}`, quoting [Stacks, Tag 0EA
 docstring. -/
 @[sga "1 X 3.1" "special case"]
 theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
-    {A : Type u} [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
+    {A : Type u} [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
     (hpositive : 1 ≤ ringKrullDim (X.presheaf.stalk x))
     (hetale : ∀ z : X, z ⤳ x → ringKrullDim (X.presheaf.stalk z) = 1 → EtaleAt f z) :
     EtaleAt f x := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨d, hd⟩ :=
     Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim (X.presheaf.stalk x)
   induction d using Nat.strong_induction_on generalizing A X with
@@ -200,21 +202,21 @@ theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
       exact ih e hlt hA f z (isNormalRing_stalk_of_specializes hz hX) hpos
         (fun w hw hdw ↦ hetale w (hw.trans hz) hdw) inferInstance he
     -- Base change so that the image of `x` is the closed point of the base.
-    let B : Type u := (Spec (.of A)).presheaf.stalk (f x)
+    let B : Type u := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
     have _ : IsRegularLocalRing B := isRegularLocalRing_stalk_spec A (f x)
-    let _ : Algebra A B := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
+    let _ : Algebra A B := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
     have _ : (f x).asIdeal.IsPrime := (f x).isPrime
     have _ : IsLocalization.AtPrime B (f x).asIdeal :=
-      StructureSheaf.IsLocalization.to_stalk A (f x)
+      AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
     have _ : Algebra.EssFiniteType A B := .of_isLocalization B (f x).asIdeal.primeCompl
     have hB : IsExcellent B :=
       (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := A) (S := B)).2 hA
-    let g := (Spec (.of A)).fromSpecStalk (f x)
-    have _ : Flat g := flat_fromSpecStalk (Spec (.of A)) (f x)
-    obtain ⟨x₀, hx₀, hy₀⟩ := Scheme.Pullback.exists_preimage_pullback (f := f) (g := g)
+    let g := (AlgebraicGeometry.Spec (.of A)).fromSpecStalk (f x)
+    have _ : AlgebraicGeometry.Flat g := flat_fromSpecStalk (AlgebraicGeometry.Spec (.of A)) (f x)
+    obtain ⟨x₀, hx₀, hy₀⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g)
       x (IsLocalRing.closedPoint B) (by simp [g, B])
     let j := pullback.fst f g
-    let f₀ : pullback f g ⟶ Spec (.of B) := pullback.snd f g
+    let f₀ : Limits.pullback f g ⟶ AlgebraicGeometry.Spec (.of B) := pullback.snd f g
     change j x₀ = x at hx₀
     have hback : EtaleAt f₀ x₀ → EtaleAt f x := by
       have he := etaleAt_pullback_fromSpecStalk_iff f (f x) x₀
@@ -222,16 +224,16 @@ theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
       rw [hx₀] at he
       exact he.mp
     apply hback
-    have _ : IsLocallyNoetherian (pullback f g) := LocallyOfFiniteType.isLocallyNoetherian f₀
-    have hpunctured₀ : ∀ z : (pullback f g : Scheme.{u}), z ⤳ x₀ → z ≠ x₀ → EtaleAt f₀ z := by
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₀
+    have hpunctured₀ : ∀ z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}), z ⤳ x₀ → z ≠ x₀ → EtaleAt f₀ z := by
       intro z hz hne
       refine (etaleAt_pullback_fromSpecStalk_iff f (f x) z).mpr (hpunctured (j z) ?_ ?_)
       · simpa only [hx₀] using hz.map j.continuous
       · exact fun heq ↦ hne (j.isEmbedding.injective (heq.trans hx₀.symm))
     have _ := isIso_stalkMap_of_flat_isPreimmersion j x₀
-    have hnormal₀ : IsNormalRing ((pullback f g).presheaf.stalk x₀) :=
+    have hnormal₀ : IsNormalRing ((Limits.pullback f g).presheaf.stalk x₀) :=
       IsNormalRing.congr (asIso (j.stalkMap x₀)).commRingCatIsoToRingEquiv (hx₀.symm ▸ hX)
-    have hd₀ : ringKrullDim ((pullback f g).presheaf.stalk x₀) = d :=
+    have hd₀ : ringKrullDim ((Limits.pullback f g).presheaf.stalk x₀) = d :=
       (asIso (j.stalkMap x₀)).commRingCatIsoToRingEquiv.ringKrullDim.symm.trans
         (by rw [hx₀]; exact hd)
     have hd2 : 2 ≤ d := by
@@ -242,14 +244,14 @@ theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
     · exact etaleAt_of_etaleAt_generizations_of_ringKrullDim_stalk_eq_two hB f₀ x₀ hnormal₀
         (by simpa only [htwo, Nat.cast_ofNat] using hd₀) hpunctured₀
     -- `d > 2`: cut the base by a parameter and normalize.
-    have hcodim₀ : ∀ z : (pullback f g : Scheme.{u}), z ⤳ x₀ →
-        ringKrullDim ((pullback f g).presheaf.stalk z) = 1 → EtaleAt f₀ z := by
+    have hcodim₀ : ∀ z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}), z ⤳ x₀ →
+        ringKrullDim ((Limits.pullback f g).presheaf.stalk z) = 1 → EtaleAt f₀ z := by
       intro z hz hdz
       refine hpunctured₀ z hz fun hzx ↦ ?_
       have he : (d : WithBot ℕ∞) = 1 := hd₀.symm.trans (hzx ▸ hdz)
       have hd1 : d = 1 := by exact_mod_cast he
       omega
-    have hpositive₀ : 1 ≤ ringKrullDim ((pullback f g).presheaf.stalk x₀) := by
+    have hpositive₀ : 1 ≤ ringKrullDim ((Limits.pullback f g).presheaf.stalk x₀) := by
       rw [hd₀]
       exact_mod_cast (show 1 ≤ d by omega)
     obtain ⟨z, hz, hdz⟩ := exists_specializes_ringKrullDim_stalk_eq_one x₀ hpositive₀
@@ -258,65 +260,65 @@ theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
       have hle := ringKrullDim_stalk_le_of_specializes (hz.map f₀.continuous)
       rw [← he, hdz, hy₀] at hle
       exact (by norm_num : (0 : WithBot ℕ∞) < 1).trans_le
-        (hle.trans_eq (stalkClosedPointIso (.of B)).commRingCatIsoToRingEquiv.ringKrullDim)
+        (hle.trans_eq (AlgebraicGeometry.stalkClosedPointIso (.of B)).commRingCatIsoToRingEquiv.ringKrullDim)
     have _ : IsDomain B := IsRegularLocalRing.isDomain B
     have hφ : Function.Injective (toStalkStalkMap f₀ x₀) :=
       baseToStalk_injective_of_etaleAt_generization (A := B) f₀ hz (hcodim₀ z hz hdz)
-    have _ : IsDomain ((pullback f g).presheaf.stalk x₀) := hnormal₀.of_isLocalRing.1
+    have _ : IsDomain ((Limits.pullback f g).presheaf.stalk x₀) := hnormal₀.of_isLocalRing.1
     obtain ⟨t, ht, ht2, htnz⟩ := exists_regular_parameter_notMem_sq_map_ne_zero (A := B)
       (toStalkStalkMap f₀ x₀) hφ hbasepos.ne'
     let C := B ⧸ Ideal.span {t}
     have _ : IsRegularLocalRing C := (quotient_isRegularLocalRing B t ht ht2).1
     have hC : IsExcellent C :=
       (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := B) (S := C)).2 hB
-    let q : Spec (.of C) ⟶ Spec (.of B) :=
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
+    let q : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of B) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
     have _ : IsLocalHom (Ideal.Quotient.mk (Ideal.span {t}) : B →+* C) :=
       IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
-    have hqclosed : q (IsLocalRing.closedPoint C) = IsLocalRing.closedPoint B := Spec_closedPoint
-    obtain ⟨x₂, hx₂, hy₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := f₀) (g := q)
+    have hqclosed : q (IsLocalRing.closedPoint C) = IsLocalRing.closedPoint B := AlgebraicGeometry.Spec_closedPoint
+    obtain ⟨x₂, hx₂, hy₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f₀) (g := q)
       x₀ (IsLocalRing.closedPoint C) (hy₀.trans hqclosed.symm)
     let j₂ := pullback.fst f₀ q
     let f₂ := pullback.snd f₀ q
     change j₂ x₂ = x₀ at hx₂
-    have _ : IsClosedImmersion q :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-    have _ : IsLocallyNoetherian (pullback f₀ q) := LocallyOfFiniteType.isLocallyNoetherian f₂
-    have hslice : ringKrullDim ((pullback f₀ q).presheaf.stalk x₂) + 1 = d := by
+    have _ : AlgebraicGeometry.IsClosedImmersion q :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f₀ q) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₂
+    have hslice : ringKrullDim ((Limits.pullback f₀ q).presheaf.stalk x₂) + 1 = d := by
       have hnz : toStalkStalkMap f₀ (j₂ x₂) t ∈
-          nonZeroDivisors ((pullback f g).presheaf.stalk (j₂ x₂)) := by
+          nonZeroDivisors ((Limits.pullback f g).presheaf.stalk (j₂ x₂)) := by
         rw [hx₂]
         exact mem_nonZeroDivisors_iff_ne_zero.mpr htnz
       exact (ringKrullDim_stalk_pullback_quotient_add_one f₀ t x₂ hnz).trans
-        ((congrArg (fun w ↦ ringKrullDim ((pullback f g).presheaf.stalk w)) hx₂).trans hd₀)
+        ((congrArg (fun w ↦ ringKrullDim ((Limits.pullback f g).presheaf.stalk w)) hx₂).trans hd₀)
     obtain ⟨ds, hds⟩ := Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim
-      ((pullback f₀ q).presheaf.stalk x₂)
+      ((Limits.pullback f₀ q).presheaf.stalk x₂)
     have hdsd : ds + 1 = d := by
       rw [hds] at hslice
       exact_mod_cast hslice
-    have hds2 : 2 ≤ ringKrullDim ((pullback f₀ q).presheaf.stalk x₂) := by
+    have hds2 : 2 ≤ ringKrullDim ((Limits.pullback f₀ q).presheaf.stalk x₂) := by
       rw [hds]
       exact_mod_cast (show 2 ≤ ds by omega)
-    have hNagataB : IsNagataScheme (Spec (.of B)) :=
+    have hNagataB : IsNagataScheme (AlgebraicGeometry.Spec (.of B)) :=
       isNagataScheme_spec_of_isNagataRing B (isNagataRing_of_isQuasiExcellent hB.1)
-    have hNagata : IsNagataScheme (pullback f₀ q) :=
+    have hNagata : IsNagataScheme (Limits.pullback f₀ q) :=
       isNagataScheme_of_locallyOfFiniteType (j₂ ≫ f₀) hNagataB
     let hcomponents :=
       Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme
-        (pullback f₀ q) hNagata
-    let n := Scheme.normalization (pullback f₀ q) hcomponents
-    have _ : IsFinite n := Scheme.isFinite_normalization hNagata hcomponents
-    have _ : IsLocallyNoetherian ((pullback f₀ q).normalizationScheme hcomponents) :=
-      LocallyOfFiniteType.isLocallyNoetherian n
+        (Limits.pullback f₀ q) hNagata
+    let n := Scheme.normalization (Limits.pullback f₀ q) hcomponents
+    have _ : AlgebraicGeometry.IsFinite n := Scheme.isFinite_normalization hNagata hcomponents
+    have _ : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f₀ q) hcomponents)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian n
     obtain ⟨x₃, hx₃, hdim₃⟩ := exists_preimage_ringKrullDim_stalk_ge n n.isClosedMap
-      (Scheme.surjective_normalization (pullback f₀ q) hcomponents).surj x₂ 2 hds2
-    have _ : IsNormal ((pullback f₀ q).normalizationScheme hcomponents) :=
-      Scheme.isNormal_normalizationScheme (pullback f₀ q) hcomponents
+      (Scheme.surjective_normalization (Limits.pullback f₀ q) hcomponents).surj x₂ 2 hds2
+    have _ : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f₀ q) hcomponents)) :=
+      Scheme.isNormal_normalizationScheme (Limits.pullback f₀ q) hcomponents
     have hn₃ : IsNormalRing
-        (((pullback f₀ q).normalizationScheme hcomponents).presheaf.stalk x₃) :=
+        (((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f₀ q) hcomponents)).presheaf.stalk x₃) :=
       (isNormal_iff_stalk_isNormalRing _).mp inferInstance x₃
     obtain ⟨dn, hdn⟩ := Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim
-      (((pullback f₀ q).normalizationScheme hcomponents).presheaf.stalk x₃)
+      (((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback f₀ q) hcomponents)).presheaf.stalk x₃)
     have hdnd : dn < d := by
       have hle := ringKrullDim_stalk_le_of_quasiFiniteAt n x₃ (n.quasiFiniteAt x₃)
       rw [hx₃, hds, hdn] at hle
@@ -331,7 +333,7 @@ theorem etaleAt_of_etaleAt_codimensionOne_over_excellent
       intro w hw hdw
       refine etaleAt_normalization_pullback_codimensionOne f₀ q
         (isRegularLocalRing_stalk_spec C) hcomponents x₃ hdim₃ ?_ w hw hdw
-      change ∀ y : (pullback f g : Scheme.{u}), y ⤳ (n ≫ j₂) x₃ →
+      change ∀ y : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}), y ⤳ (n ≫ j₂) x₃ →
         y ≠ (n ≫ j₂) x₃ → EtaleAt f₀ y
       rw [hpoint]
       exact hpunctured₀
@@ -376,8 +378,8 @@ applies, with [Stacks, Tag 0EA3] in dimension two and [Stacks, Tag 0BMB] above i
   ega "IV 21.12.14" "more general",
   sga "1 X 3.1" "more general"]
 theorem etaleAt_of_etaleAt_codimensionOne
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hX : IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
     (hpositive : 1 ≤ ringKrullDim (X.presheaf.stalk x))
@@ -409,8 +411,8 @@ theorem etaleAt_of_etaleAt_codimensionOne
         (fun w hw hdw ↦ hetale w (hw.trans hspec) hdw) hd'
     -- Base change to the spectrum of the local ring of the target.
     let g := Y.fromSpecStalk (f x)
-    have _ : Flat g := flat_fromSpecStalk Y (f x)
-    obtain ⟨x₀, hx₀, hy₀⟩ := Scheme.Pullback.exists_preimage_pullback (f := f) (g := g)
+    have _ : AlgebraicGeometry.Flat g := flat_fromSpecStalk Y (f x)
+    obtain ⟨x₀, hx₀, hy₀⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f) (g := g)
       x (IsLocalRing.closedPoint (Y.presheaf.stalk (f x))) (by simp [g])
     let j := pullback.fst f g
     let f₀ := pullback.snd f g
@@ -421,16 +423,16 @@ theorem etaleAt_of_etaleAt_codimensionOne
       rw [hx₀] at hiff
       exact hiff.mp
     apply hback
-    have _ : IsLocallyNoetherian (pullback f g) := LocallyOfFiniteType.isLocallyNoetherian f₀
-    have hpunctured₀ : ∀ z : (pullback f g : Scheme.{u}), z ⤳ x₀ → z ≠ x₀ → EtaleAt f₀ z := by
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f g) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₀
+    have hpunctured₀ : ∀ z : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}), z ⤳ x₀ → z ≠ x₀ → EtaleAt f₀ z := by
       intro z hz hne
       refine (etaleAt_pullback_fromSpecStalk_iff f (f x) z).mpr (hpunctured (j z) ?_ ?_)
       · simpa only [hx₀] using hz.map j.continuous
       · exact fun heq ↦ hne (j.isEmbedding.injective (heq.trans hx₀.symm))
     have _ := isIso_stalkMap_of_flat_isPreimmersion j x₀
-    have hnormal₀ : IsNormalRing ((pullback f g).presheaf.stalk x₀) :=
+    have hnormal₀ : IsNormalRing ((Limits.pullback f g).presheaf.stalk x₀) :=
       IsNormalRing.congr (asIso (j.stalkMap x₀)).commRingCatIsoToRingEquiv (hx₀.symm ▸ hX)
-    have hd₀ : ringKrullDim ((pullback f g).presheaf.stalk x₀) = d :=
+    have hd₀ : ringKrullDim ((Limits.pullback f g).presheaf.stalk x₀) = d :=
       (asIso (j.stalkMap x₀)).commRingCatIsoToRingEquiv.ringKrullDim.symm.trans
         (by rw [hx₀]; exact hd)
     -- Base change to the spectrum of the completion of that local ring.
@@ -440,42 +442,42 @@ theorem etaleAt_of_etaleAt_codimensionOne
     let Ahat := AdicCompletion (IsLocalRing.maximalIdeal A) A
     have _ : IsLocalHom (algebraMap A Ahat) := inferInstance
     have _ : IsRegularLocalRing Ahat := isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp hY
-    let i : Spec (.of Ahat) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
-    have _ : Flat i :=
-      Flat.SpecMap_iff.mpr (AdicCompletion.flat_of_isNoetherian (IsLocalRing.maximalIdeal A))
-    obtain ⟨x₁, hx₁, hy₁⟩ := Scheme.Pullback.exists_preimage_pullback (f := f₀) (g := i)
+    let i : AlgebraicGeometry.Spec (.of Ahat) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
+    have _ : AlgebraicGeometry.Flat i :=
+      AlgebraicGeometry.Flat.SpecMap_iff.mpr (AdicCompletion.flat_of_isNoetherian (IsLocalRing.maximalIdeal A))
+    obtain ⟨x₁, hx₁, hy₁⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := f₀) (g := i)
       x₀ (IsLocalRing.closedPoint Ahat) (by
         dsimp only [i]
-        rw [Spec_closedPoint]
+        rw [AlgebraicGeometry.Spec_closedPoint]
         exact hy₀)
     let j₁ := pullback.fst f₀ i
     let f₁ := pullback.snd f₀ i
     change j₁ x₁ = x₀ at hx₁
-    have _ : IsLocallyNoetherian (pullback f₀ i) := LocallyOfFiniteType.isLocallyNoetherian f₁
-    have hback₁ (z : (pullback f₀ i : Scheme.{u})) : EtaleAt f₁ z ↔ EtaleAt f₀ (j₁ z) :=
+    have _ : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f₀ i) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₁
+    have hback₁ (z : (Limits.pullback f₀ i : AlgebraicGeometry.Scheme.{u})) : EtaleAt f₁ z ↔ EtaleAt f₀ (j₁ z) :=
       Set.ext_iff.mp (setOf_etaleAt_eq_preimage_of_isPullback
         (IsPullback.of_hasPullback f₀ i) (Or.inr inferInstance)) z
     suffices h : EtaleAt f₁ x₁ by simpa only [hx₁] using (hback₁ x₁).mp h
-    have htwo : 2 ≤ ringKrullDim ((pullback f g).presheaf.stalk x₀) := by
+    have htwo : 2 ≤ ringKrullDim ((Limits.pullback f g).presheaf.stalk x₀) := by
       rw [hd₀]
       have hp : 1 ≤ d := by exact_mod_cast (hd ▸ hpositive)
       have hn : d ≠ 1 := fun hh ↦ hdim (by simp only [hd, hh, Nat.cast_one])
       exact_mod_cast (show 2 ≤ d by omega)
-    have hEt₁ : ∀ z : (pullback f₀ i : Scheme.{u}), z ⤳ x₁ →
-        ringKrullDim ((pullback f g).presheaf.stalk (j₁ z)) ≤ 1 → EtaleAt f₁ z := by
+    have hEt₁ : ∀ z : (Limits.pullback f₀ i : AlgebraicGeometry.Scheme.{u}), z ⤳ x₁ →
+        ringKrullDim ((Limits.pullback f g).presheaf.stalk (j₁ z)) ≤ 1 → EtaleAt f₁ z := by
       intro z hz hzdim
       refine (hback₁ z).mpr (hpunctured₀ (j₁ z) ?_ ?_)
       · simpa only [hx₁] using hz.map j₁.continuous
       · intro heq
         rw [heq] at hzdim
         exact absurd (htwo.trans hzdim) (by norm_num)
-    have hnormal₁ : IsNormalRing ((pullback f₀ i).presheaf.stalk x₁) := by
+    have hnormal₁ : IsNormalRing ((Limits.pullback f₀ i).presheaf.stalk x₁) := by
       refine isNormalRing_stalk_of_flat_of_isRegularLocalRing_codimension_le_one j₁ x₁
         (hx₁.symm ▸ hnormal₀) ?_
       intro z hz hzdim
       exact isRegularLocalRing_stalk_of_etaleAt f₁ z (hEt₁ z hz hzdim)
         (isRegularLocalRing_stalk_spec Ahat (f₁ z))
-    have hpositive₁ : 2 ≤ ringKrullDim ((pullback f₀ i).presheaf.stalk x₁) :=
+    have hpositive₁ : 2 ≤ ringKrullDim ((Limits.pullback f₀ i).presheaf.stalk x₁) :=
       htwo.trans (by
         have hh := ringKrullDim_stalk_le_of_flat j₁ x₁
         rw [hx₁] at hh
@@ -490,3 +492,4 @@ theorem etaleAt_of_etaleAt_codimensionOne
 end AlgebraicGeometry
 
 end
+end Stacks

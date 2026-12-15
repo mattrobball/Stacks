@@ -41,6 +41,7 @@ suffices to compare the derivations; that comparison is Newton's recurrence.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 open MvPolynomial MvPowerSeries
@@ -620,3 +621,4 @@ public theorem log_one_add_universalChernClassSum :
     exact mul_left_cancel₀ (Nat.cast_ne_zero.mpr hw) hcoef
 
 end AlgebraicGeometry
+end Stacks

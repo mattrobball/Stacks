@@ -56,7 +56,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 /-- **Invertibility of a morphism of sheaves of modules is local for a jointly surjective family
 of open immersions.** -/
-public theorem isIso_of_isIso_restrictFunctor_map {X : Scheme.{u}} {M N : X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map {X : Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) {I : Type*} {Y : I → Scheme.{u}} (j : ∀ i, Y i ⟶ X)
     [∀ i, IsOpenImmersion (j i)] (hcov : ∀ x : X, ∃ (i : I) (y : Y i), j i y = x)
     (h : ∀ i, IsIso ((Scheme.Modules.restrictFunctor (j i)).map φ)) : IsIso φ := by
@@ -132,7 +132,7 @@ of the base-change cover the comparison is the chart comparison
 `Stacks.RelativeProj.Situation.moduleChartBaseChangeHom` between identifications. -/
 public theorem isIso_moduleSheafBaseChangeHom (hΨiso : ∀ n : ℤ, IsIso (Ψ n)) :
     IsIso (moduleSheafBaseChangeHom g Φ hΦ Ψ hΨ) := by
-  refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _
     (fun p : (baseChangeCover g).I₀ => relativeProjChart s' p.val.1)
     (fun x => ⟨(baseChangeCover g).idx x, (baseChangeCover g).covers x⟩) fun p => ?_
   rw [restrictFunctor_map_moduleSheafBaseChangeHom]

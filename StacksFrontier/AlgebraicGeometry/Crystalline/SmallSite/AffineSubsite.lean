@@ -127,9 +127,10 @@ monotonicity of `Precoverage.toGrothendieck` does not.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -432,3 +433,4 @@ noncomputable def affineAbelianSheafEquiv (S : GlobalCrystallineSituation.{u}) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

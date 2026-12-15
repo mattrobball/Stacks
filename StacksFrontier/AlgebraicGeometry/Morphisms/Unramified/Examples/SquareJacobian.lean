@@ -45,9 +45,11 @@ smooth of relative dimension zero is étale.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -136,3 +138,4 @@ end FullRankJacobianSystem
 end
 
 end AlgebraicGeometry
+end Stacks

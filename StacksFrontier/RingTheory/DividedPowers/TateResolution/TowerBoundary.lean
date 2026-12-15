@@ -60,9 +60,11 @@ carried along it by `cast`. Casts are compared by `HEq` throughout rather than r
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe t u v w
 
@@ -367,3 +369,4 @@ end Boundary
 end DividedPowers.TateResolution
 
 end
+end Stacks

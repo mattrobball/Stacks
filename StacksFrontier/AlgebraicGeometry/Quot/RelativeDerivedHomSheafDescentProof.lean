@@ -29,13 +29,15 @@ assembly still carries part (2) at `W = Y`, Stacks 0DKY and Stacks 0DL9.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Step (S) of the proof of Stacks 0DLC, part (3)**: granted Stacks 0DL9, the functor
 `T ↦ Hom(K_T, E_T)` is an fppf sheaf over `Y` whenever the negative extensions of `K_V`, `E_V`
@@ -73,3 +75,4 @@ theorem relativeDerivedHomRepresentableOfFibres_of_external
 end AlgebraicGeometry.Space
 
 end
+end Stacks

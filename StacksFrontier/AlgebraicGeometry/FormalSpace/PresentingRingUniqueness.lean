@@ -95,15 +95,17 @@ clause of that tag.
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The identity continuous homomorphism -/
 
@@ -157,8 +159,8 @@ def WeakIdealColimitPresentation.quotientSystem
     (P : WeakIdealColimitPresentation B S hS A X) : QuotientSystem B S hS A where
   inSite J := by
     have hs := Scheme.size_congr (P.quotientIso (OrderDual.toDual J))
-    have hlt : ((BigAffineFppf.toScheme B S hS).obj
-        (P.diagram.obj (OrderDual.toDual J))).size < B.cutoff :=
+    have hlt : (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj
+        (P.diagram.obj (OrderDual.toDual J)))) < B.cutoff :=
       ((P.diagram.obj (OrderDual.toDual J)).obj.left).property
     rwa [hs] at hlt
   overS J := (P.quotientIso (OrderDual.toDual J)).inv ≫
@@ -181,13 +183,13 @@ def WeakIdealColimitPresentation.quotientSystem
       rw [Functor.map_comp]
       exact congrArg B.inclusion.map (Over.w (P.diagram.map f).hom)
     have hfactor :
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
             (show iJ.val ≤ iL.val from leOfHom f))) ≫ (P.quotientIso iJ).inv =
           (P.quotientIso iL).inv ≫
             (BigAffineFppf.toScheme B S hS).map (P.diagram.map f) := by
       simpa [iL, iJ, f, Category.assoc] using
         (congrArg (fun g ↦ (P.quotientIso iL).inv ≫ g ≫ (P.quotientIso iJ).inv) hn).symm
-    change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
           (show iJ.val ≤ iL.val from leOfHom f))) ≫
         ((P.quotientIso iJ).inv ≫
           B.inclusion.map (Over.hom ((BigAffineFppf.inclusion B S hS).obj
@@ -247,7 +249,7 @@ def WeakIdealColimitPresentation.diagramIso (P : WeakIdealColimitPresentation B 
   rw [Functor.map_comp, Functor.map_comp, P.toScheme_map_stageIso_hom,
     P.toScheme_map_stageIso_hom]
   change (BigAffineFppf.toScheme B S hS).map (P.diagram.map f) ≫ (P.quotientIso k).hom =
-    (P.quotientIso j).hom ≫ Spec.map (CommRingCat.ofHom
+    (P.quotientIso j).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.factor (show k.val ≤ j.val from leOfHom f)))
   exact P.quotientIso_natural f
 
@@ -260,7 +262,7 @@ def WeakIdealColimitPresentation.formalSpectrumIso
     (P : WeakIdealColimitPresentation B S hS A X) : X ≅ formalSpectrum P.quotientSystem :=
   P.colimitIso ≪≫ HasColimit.isoOfNatIso (Functor.isoWhiskerRight P.diagramIso
     (BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 end Presentation
 
@@ -424,3 +426,4 @@ end Square
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

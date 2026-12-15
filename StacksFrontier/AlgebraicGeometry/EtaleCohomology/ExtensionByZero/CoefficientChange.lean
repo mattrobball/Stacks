@@ -41,7 +41,7 @@ variable {C D A B : Type*} [Category* C] [Category* D] [Category* A] [Category* 
 
 /-- **Any functor preserves the colimits indexed by `CostructuredArrow S d` when `d` lies in the
 essential image of a fully faithful `S`**: that category has a terminal object. -/
-theorem preservesColimitsOfShape_of_full_of_faithful (S : C ⥤ D) [S.Full] [S.Faithful]
+theorem _root_.Stacks.CategoryTheory.CostructuredArrow.preservesColimitsOfShape_of_full_of_faithful (S : C ⥤ D) [S.Full] [S.Faithful]
     {c : C} {d : D} (e : S.obj c ≅ d) (G : A ⥤ B) :
     PreservesColimitsOfShape (CostructuredArrow S d) G := by
   have ht : IsTerminal (CostructuredArrow.mk (𝟙 (S.obj c))) := CostructuredArrow.mkIdTerminal
@@ -52,7 +52,7 @@ theorem preservesColimitsOfShape_of_full_of_faithful (S : C ⥤ D) [S.Full] [S.F
 
 /-- **A functor preserving initial objects preserves the colimits indexed by an empty
 category.** -/
-theorem preservesColimitsOfShape_of_isEmpty {J : Type*} [Category* J] [IsEmpty J] (G : A ⥤ B)
+theorem _root_.Stacks.CategoryTheory.CostructuredArrow.preservesColimitsOfShape_of_isEmpty {J : Type*} [Category* J] [IsEmpty J] (G : A ⥤ B)
     [PreservesColimitsOfShape (Discrete PEmpty.{1}) G] : PreservesColimitsOfShape J G :=
   preservesColimitsOfShape_of_equiv (equivalenceOfIsEmpty (Discrete PEmpty.{1}) J) G
 
@@ -69,17 +69,17 @@ empty unless `W ⟶ X` factors through `U`, and then it has a terminal object, `
 being fully faithful. -/
 instance preservesLeftKanExtensions_smallEtaleCompose {A B : Type*} [Category* A] [Category* B]
     (G : A ⥤ B) [PreservesColimitsOfShape (Discrete PEmpty.{1}) G]
-    [∀ P : U.Etaleᵒᵖ ⥤ A, (Scheme.Etale.smallEtaleCompose j).op.HasPointwiseLeftKanExtension P] :
-    G.PreservesLeftKanExtensions (Scheme.Etale.smallEtaleCompose j).op := by
+    [∀ P : U.Etaleᵒᵖ ⥤ A, (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.HasPointwiseLeftKanExtension P] :
+    G.PreservesLeftKanExtensions (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op := by
   have : ∀ W : X.Etaleᵒᵖ, PreservesColimitsOfShape
-      (CostructuredArrow (Scheme.Etale.smallEtaleCompose j).op W) G := by
+      (CostructuredArrow (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op W) G := by
     intro W
-    rcases isEmpty_or_nonempty (CostructuredArrow (Scheme.Etale.smallEtaleCompose j).op W) with
+    rcases isEmpty_or_nonempty (CostructuredArrow (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op W) with
       h | ⟨⟨Y⟩⟩
-    · exact CostructuredArrow.preservesColimitsOfShape_of_isEmpty G
-    · exact CostructuredArrow.preservesColimitsOfShape_of_full_of_faithful _
-        (c := op (Scheme.Etale.composeDescend j Y.hom.unop))
-        (Scheme.Etale.composeDescendIso j Y.hom.unop).op.symm G
+    · exact CategoryTheory.CostructuredArrow.preservesColimitsOfShape_of_isEmpty G
+    · exact CategoryTheory.CostructuredArrow.preservesColimitsOfShape_of_full_of_faithful _
+        (c := op (AlgebraicGeometry.Scheme.Etale.composeDescend j Y.hom.unop))
+        (AlgebraicGeometry.Scheme.Etale.composeDescendIso j Y.hom.unop).op.symm G
   infer_instance
 
 variable {R S : Type} [Ring R] [Ring S] (Gf : ModuleCat.{u + 1} R ⥤ ModuleCat.{u + 1} S)
@@ -96,8 +96,8 @@ def extensionByZeroCoefficientIso :
     Functor.preservesInitialObject_of_preservesZeroMorphisms Gf
   haveI : PreservesColimitsOfShape (Discrete PEmpty.{1}) Gf :=
     preservesColimitsOfShape_pempty_of_preservesInitial (G := Gf)
-  haveI : Gf.PreservesLeftKanExtensions (Scheme.Etale.smallEtaleCompose j).op := inferInstance
-  asIso (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+  haveI : Gf.PreservesLeftKanExtensions (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op := inferInstance
+  asIso (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
     X.smallEtaleTopology Gf)
 
 end Stacks.EtaleCohomology

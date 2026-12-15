@@ -66,13 +66,13 @@ variable {A' A M' M : Type*} [Category* A'] [Category* A] [Category* M'] [Catego
 `G' ⋙ r_M ≅ r_A ⋙ G`, if `G'` carries injectives to `r_M`-acyclic objects and `r_A` carries
 injectives to `G`-acyclic objects, then `RG' ⋙ Rr_M ≅ Rr_A ⋙ RG`: both are the right derived
 functor of the composite (Tag 015M). -/
-def rightDerivedFunctorPlusSquareIso (e : G' ⋙ rM ≅ rA ⋙ G)
-    (h₁ : ∀ I : A', Injective I → rM.rightAcyclic (G'.obj I))
-    (h₂ : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I)) :
+def _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusSquareIso (e : G' ⋙ rM ≅ rA ⋙ G)
+    (h₁ : ∀ I : A', Injective I → (Stacks.CategoryTheory.Functor.rightAcyclic rM (G'.obj I)))
+    (h₂ : ∀ I : A', Injective I → (Stacks.CategoryTheory.Functor.rightAcyclic G (rA.obj I))) :
     G'.rightDerivedFunctorPlus ⋙ rM.rightDerivedFunctorPlus ≅
       rA.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusCompIsoOfRightAcyclic G' rM h₁).symm ≪≫
-    rightDerivedFunctorPlusNatIso e ≪≫ rightDerivedFunctorPlusCompIsoOfRightAcyclic rA G h₂
+  (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic G' rM h₁).symm ≪≫
+    Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e ≪≫ Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic rA G h₂
 
 end CategoryTheory.Functor
 
@@ -119,14 +119,14 @@ def etaleModuleDerivedDirectImageInvariants {X Y : Scheme.{u}} (f : X ⟶ Y) :
     etaleModuleDerivedInvariants Λ G X ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ f ≅
       etaleModuleDerivedDirectImage.{u, 0} (MonoidAlgebra Λ G) f ⋙
         etaleModuleDerivedInvariants Λ G Y :=
-  Functor.rightDerivedFunctorPlusSquareIso _ _ _ _ (Iso.refl _)
+  CategoryTheory.Functor.rightDerivedFunctorPlusSquareIso _ _ _ _ (Iso.refl _)
     (fun I _ => have := injective_etaleModuleInvariants_obj Λ G I
-      Functor.rightAcyclic_of_injective _ _)
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _)
     (fun I _ =>
       have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} (MonoidAlgebra Λ G) f
       have : Injective ((etaleModuleDirectImage.{u, 0} (MonoidAlgebra Λ G) f).obj I) :=
         (etaleModuleInverseImageAdj.{u, 0} (MonoidAlgebra Λ G) f).map_injective I inferInstance
-      Functor.rightAcyclic_of_injective _ _)
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _)
 
 /-- Global sections of sheaves of modules on the small étale site preserve injectives: they are
 right adjoint to the constant sheaf functor, which is exact. -/
@@ -164,18 +164,18 @@ def etaleModuleGlobalSectionsInvariants (X : Scheme.{u}) :
 def etaleModuleDerivedGlobalSectionsInvariants (X : Scheme.{u}) :
     etaleModuleDerivedGlobalSections.{u, 0} (MonoidAlgebra Λ G) X ⋙ derivedInvariants Λ G ≅
       etaleModuleDerivedInvariants Λ G X ⋙ etaleModuleDerivedGlobalSections.{u, 0} Λ X :=
-  Functor.rightDerivedFunctorPlusSquareIso _ _ _ _ (etaleModuleGlobalSectionsInvariants Λ G X)
+  CategoryTheory.Functor.rightDerivedFunctorPlusSquareIso _ _ _ _ (etaleModuleGlobalSectionsInvariants Λ G X)
     (fun I _ => have := injective_etaleModuleGlobalSections_obj (MonoidAlgebra Λ G) I
-      Functor.rightAcyclic_of_injective _ _)
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _)
     (fun I _ => have := injective_etaleModuleInvariants_obj Λ G I
-      Functor.rightAcyclic_of_injective _ _)
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _)
 
 section CompactSupport
 
 open Stacks.Frobenius
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The complex `(j_! 𝒩)|_{X̄_k̄}` whose terms the comparison asks to be acyclic for invariants. -/
 abbrev compactSupportRestrictedComplex (R : Type) [Ring R]
@@ -226,8 +226,8 @@ terms acyclic for the sheaf of invariants,
 `RΓ_c(X_k̄, 𝒩^G) ≅ R(-)^G (RΓ_c(X_k̄, 𝒩))`. -/
 def compactSupportInvariantsIso
     (K : CochainComplex.Plus (EtaleModules.{u, 0} (MonoidAlgebra Λ G) X))
-    (hK : ∀ n, (etaleModuleInvariants Λ G _).rightAcyclic
-      ((compactSupportRestrictedComplex f j kbar (MonoidAlgebra Λ G) K).obj.X n)) :
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleInvariants Λ G _)
+      ((compactSupportRestrictedComplex f j kbar (MonoidAlgebra Λ G) K).obj.X n))) :
     compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar
         ((etaleModuleInvariants Λ G X).mapCochainComplexPlus.obj K) ≅
       (derivedInvariants Λ G).obj
@@ -239,7 +239,7 @@ def compactSupportInvariantsIso
           (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).mapIso
         (DerivedCategory.Plus.Q.mapIso
             (compactSupportRestrictedComplexInvariantsIso Λ G f j kbar K) ≪≫
-          asIso ((etaleModuleInvariants Λ G _).mapCochainComplexPlusDerivedUnit.app
+          asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleInvariants Λ G _)).app
             (compactSupportRestrictedComplex f j kbar (MonoidAlgebra Λ G) K)))) ≪≫
     (etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).mapIso
       ((etaleModuleDerivedDirectImageInvariants Λ G

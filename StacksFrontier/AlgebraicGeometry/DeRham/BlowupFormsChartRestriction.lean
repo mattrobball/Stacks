@@ -106,7 +106,7 @@ noncomputable abbrev coordinateBlowupChart : Scheme.{u} :=
 blowup. -/
 noncomputable abbrev coordinateBlowupChartι :
     coordinateBlowupChart R m n i ⟶ coordinateBlowup R m n :=
-  blowupChartι (Stacks.MoreMorphisms.coordinateIdeal R m n)
+  AlgebraicGeometry.blowupChartι (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n)
     (Stacks.MoreMorphisms.coordinateIdealSection R m n i)
 
@@ -140,9 +140,9 @@ theorem coordinateBlowupChartToAmbient_comm :
 immersion. -/
 noncomputable def chartFormsEtaleComparison (a : ℕ) :
     (Scheme.Modules.pullback (coordinateBlowupChartι R m n i)).obj
-        (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a) ⟶
-      Scheme.Hom.relativeDifferentialForms (coordinateBlowupChartToBase R m n i) a :=
-  Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupChartι R m n i)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupChartToBase R m n i) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupChartι R m n i)
     (coordinateBlowupToBase R m n) (coordinateBlowupChartToBase R m n i)
     (𝟙 (coordinateBase R)) (coordinateBlowupChartι_comm R m n i) a
 
@@ -151,7 +151,7 @@ isomorphism**: the chart's inclusion is an open immersion, hence étale, and the
 its square is the identity, so [Stacks, Tag 0FLV] applies. -/
 instance isIso_chartFormsEtaleComparison (a : ℕ) :
     IsIso (chartFormsEtaleComparison R m n i a) :=
-  Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _
+  AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale _ _ _ _
     (coordinateBlowupChartι_comm R m n i) a
 
 /-- The chart-level first canonical map `(j_i ≫ b)^*Ω^a_{X/S} ⟶ Ω^a_{L_i/S}`: the canonical map
@@ -159,9 +159,9 @@ on relative differential forms of the outer square, whose upper edge `j_i ≫ b 
 morphism of affine schemes. -/
 noncomputable def chartFormsPullbackMap (a : ℕ) :
     (Scheme.Modules.pullback (coordinateBlowupChartToAmbient R m n i)).obj
-        (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
-      Scheme.Hom.relativeDifferentialForms (coordinateBlowupChartToBase R m n i) a :=
-  Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupChartToAmbient R m n i)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupChartToBase R m n i) a :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (coordinateBlowupChartToAmbient R m n i)
     (coordinateAmbientToBase R m n) (coordinateBlowupChartToBase R m n i)
     (𝟙 (coordinateBase R)) (coordinateBlowupChartToAmbient_comm R m n i) a
 
@@ -174,11 +174,11 @@ theorem chartFormsPullbackMap_eq (a : ℕ) :
     chartFormsPullbackMap R m n i a =
       (Scheme.Modules.pullbackComp (coordinateBlowupChartι R m n i)
             (coordinateBlowupToAmbient R m n)).inv.app
-          (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ≫
         (Scheme.Modules.pullback (coordinateBlowupChartι R m n i)).map
             (blowupFormsPullbackMap R m n a) ≫
           chartFormsEtaleComparison R m n i a :=
-  Scheme.Hom.relativeDifferentialFormsMap_comp (coordinateBlowupToAmbient R m n)
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp (coordinateBlowupToAmbient R m n)
     (coordinateBlowupChartι R m n i) (coordinateAmbientToBase R m n)
     (coordinateBlowupToBase R m n) (coordinateBlowupChartToBase R m n i)
     (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R)) (𝟙 (coordinateBase R)) (by simp)
@@ -193,7 +193,7 @@ theorem pullback_blowupFormsPullbackMap_eq (a : ℕ) :
         (blowupFormsPullbackMap R m n a) =
       (Scheme.Modules.pullbackComp (coordinateBlowupChartι R m n i)
             (coordinateBlowupToAmbient R m n)).hom.app
-          (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) a) ≫
         chartFormsPullbackMap R m n i a ≫ inv (chartFormsEtaleComparison R m n i a) := by
   rw [chartFormsPullbackMap_eq]
   simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]

@@ -157,7 +157,7 @@ all `i > d`. -/
 private theorem isZero_rightDerivedPlus_moduleGlobalSections_of_forall {X : Scheme.{u}} {d : ℕ}
     {i : ℤ} (hi : (d : ℤ) < i) (F : X.Modules)
     (h : ∀ p : ℕ, d < p → IsZero (((moduleGlobalSections X).rightDerived p).obj F)) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) i)).obj F) := by
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ i by omega)
   exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections X)
     (n := p) rfl F).2 (h p (by exact_mod_cast hi))
@@ -178,7 +178,7 @@ theorem isZero_rightDerivedPlus_moduleGlobalSections_of_noetherianSpace_of_dim_l
     (X : Scheme.{u}) [NoetherianSpace (X : Type u)] {d : ℕ} {i : ℤ}
     (hdim : topologicalKrullDim (X : Type u) ≤ (d : WithBot ℕ∞)) (hi : (d : ℤ) < i)
     (F : X.Modules) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) i)).obj F) :=
   isZero_rightDerivedPlus_moduleGlobalSections_of_forall hi F fun _ hp ↦
     isZero_rightDerived_moduleGlobalSections_of_noetherianSpace_of_dim_le X hdim hp F
 
@@ -216,7 +216,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_noetherianSpace_of_dim_le
     [NoetherianSpace (Z : Type u)] {d : ℕ} {j : ℤ}
     (hdim : topologicalKrullDim (Z : Type u) ≤ (d : WithBot ℕ∞)) (hj : (d : ℤ) < j)
     (G : Z.Modules) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus j).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) j)).obj
       ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) :=
   isZero_rightDerivedPlus_moduleGlobalSections_of_forall hj _ fun _ hp ↦
     isZero_rightDerived_pushforward_of_noetherianSpace_of_dim_le i hdim hp G

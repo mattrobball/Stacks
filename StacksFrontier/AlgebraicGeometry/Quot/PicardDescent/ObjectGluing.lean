@@ -34,15 +34,17 @@ module it descends to is invertible because its inverse images are
 * `AlgebraicGeometry.Space.PicardHom.exists_picardObject_of_isFpqcCovering`: **the gluing.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuasiCoherentDescent
 
@@ -354,3 +356,4 @@ end PicardHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

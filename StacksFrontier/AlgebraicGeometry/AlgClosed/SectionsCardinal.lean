@@ -31,6 +31,7 @@ its rational points (`AlgebraicGeometry.pointEquivClosedPoint`); composing with 
 * [Stacks Project, Tag 00OY](https://stacks.math.columbia.edu/tag/00OY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -38,38 +39,39 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme of positive dimension has an affine open of positive dimension**: the affine opens
 cover it, and a space covered by opens of dimension `≤ 0` has dimension `≤ 0`. -/
-theorem exists_isAffineOpen_zero_lt_topologicalKrullDim {X : Scheme.{u}}
+theorem exists_isAffineOpen_zero_lt_topologicalKrullDim {X : AlgebraicGeometry.Scheme.{u}}
     (hX : 0 < topologicalKrullDim X) :
-    ∃ U : X.Opens, IsAffineOpen U ∧ 0 < topologicalKrullDim U := by
+    ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ 0 < topologicalKrullDim U := by
   by_contra h
   simp only [not_exists, not_and, not_lt] at h
   have := topologicalKrullDim_le_of_isOpen_cover (X := X) (fun U : X.affineOpens => (U : Set X))
     (fun U => U.val.is_open') (fun x => by
-      obtain ⟨W, hW, hx, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
+      obtain ⟨W, hW, hx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
       exact ⟨⟨W, hW⟩, hx⟩) (n := 0) (fun U => h U.val U.property)
   exact absurd hX (not_lt.mpr this)
 
 /-- **A scheme locally of finite type and of positive dimension over an algebraically closed field
 `k` has at least `#k` rational points.** -/
-theorem cardinalMk_le_sections {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hX : 0 < topologicalKrullDim X) :
-    Cardinal.mk k ≤ Cardinal.mk {p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 _} := by
+theorem cardinalMk_le_sections {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hX : 0 < topologicalKrullDim X) :
+    Cardinal.mk k ≤ Cardinal.mk {p : AlgebraicGeometry.Spec (.of k) ⟶ X // p ≫ f = 𝟙 _} := by
   obtain ⟨U, hU, hUdim⟩ := exists_isAffineOpen_zero_lt_topologicalKrullDim hX
   let φ : CommRingCat.of k ⟶ Γ(X, U) :=
-    (Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)
   let : Algebra k Γ(X, U) := φ.hom.toAlgebra
   have hft : Algebra.FiniteType k Γ(X, U) := by
-    have h := HasRingHomProperty.appLE (P := @LocallyOfFiniteType) f ‹_›
-      ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
+    have h := AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.LocallyOfFiniteType) f ‹_›
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
     have h' : φ.hom.FiniteType := by
-      change ((f.appLE ⊤ U _).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom).FiniteType
+      change ((f.appLE ⊤ U _).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).FiniteType
       exact RingHom.FiniteType.comp h
         (RingHom.FiniteType.of_surjective _ (ConcreteCategory.bijective_of_isIso _).2)
     exact h'
-  let e : U.toScheme ≃ₜ PrimeSpectrum Γ(X, U) := Scheme.homeoOfIso hU.isoSpec
+  let e : U.toScheme ≃ₜ PrimeSpectrum Γ(X, U) := AlgebraicGeometry.Scheme.homeoOfIso hU.isoSpec
   have hdim : 0 < ringKrullDim Γ(X, U) := by
     rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
       ← IsHomeomorph.topologicalKrullDim_eq e e.isHomeomorph]
@@ -82,13 +84,13 @@ theorem cardinalMk_le_sections {k : Type u} [Field k] [IsAlgClosed k] {X : Schem
       have hx : IsClosed ({e.symm y} : Set U.toScheme) := by
         have h := e.symm.isClosedMap _ hy
         rwa [Set.image_singleton] at h
-      let s := (pointEquivClosedPoint (U.ι ≫ f)).symm ⟨e.symm y, hx⟩
-      (⟨s.val ≫ U.ι, by simpa using s.property⟩ : {p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 _})) ?_)
+      let s := (AlgebraicGeometry.pointEquivClosedPoint (U.ι ≫ f)).symm ⟨e.symm y, hx⟩
+      (⟨s.val ≫ U.ι, by simpa using s.property⟩ : {p : AlgebraicGeometry.Spec (.of k) ⟶ X // p ≫ f = 𝟙 _})) ?_)
   intro m m' hmm'
   have h1 := congrArg Subtype.val hmm'
   simp only at h1
   have h2 := Subtype.ext ((cancel_mono U.ι).mp h1)
-  have h3 := congrArg Subtype.val ((pointEquivClosedPoint (U.ι ≫ f)).symm.injective h2)
+  have h3 := congrArg Subtype.val ((AlgebraicGeometry.pointEquivClosedPoint (U.ι ≫ f)).symm.injective h2)
   have h4 := e.symm.injective h3
   have h5 := congrArg PrimeSpectrum.asIdeal h4
   exact MaximalSpectrum.ext h5
@@ -96,3 +98,4 @@ theorem cardinalMk_le_sections {k : Type u} [Field k] [IsAlgClosed k] {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

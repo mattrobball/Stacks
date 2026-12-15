@@ -67,7 +67,7 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 /-- **The zero scheme of `t⁻¹` is the complement of `D(t⁻¹)`.** -/
 theorem range_zeroScheme_paramGlobal :
     Set.range (Stacks.Divisors.zeroScheme (deformationSpace I)
-        (Scheme.unitModule (deformationSpace I)) (paramGlobal I)).subschemeι.base =
+        (AlgebraicGeometry.Scheme.unitModule (deformationSpace I)) (paramGlobal I)).subschemeι.base =
       (Set.range (complementOpen I).ι.base)ᶜ := by
   ext x
   rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Opens.range_ι]
@@ -76,7 +76,7 @@ theorem range_zeroScheme_paramGlobal :
   have hW' : IsAffineOpen (deformationSpaceToBase I ⁻¹ᵁ W) :=
     Stacks.RelativeSpec.isAffineOpen_toBase_preimage (extReesSituation I) ⟨W, hW⟩
   have h1 := Stacks.Divisors.basicOpen_eq_inf_compl_support_of_ideal_eq_span
-    (Stacks.Divisors.zeroScheme (deformationSpace I) (Scheme.unitModule (deformationSpace I))
+    (Stacks.Divisors.zeroScheme (deformationSpace I) (AlgebraicGeometry.Scheme.unitModule (deformationSpace I))
       (paramGlobal I)) ⟨_, hW'⟩ (paramChartOf I W) (zeroScheme_paramGlobal_ideal I ⟨W, hW⟩)
   have h2 := complementOpen_inf_preimage I W
   have hx : x ∈ deformationSpaceToBase I ⁻¹ᵁ W := hxW
@@ -106,7 +106,7 @@ abbrev deformationProjection : deformationSpace (coborderIdeal i) ⟶ X :=
 /-- The zero scheme `Z(t⁻¹)` of the parameter on the deformation space. -/
 abbrev specialFibre : (deformationSpace (coborderIdeal i)).IdealSheafData :=
   Stacks.Divisors.zeroScheme (deformationSpace (coborderIdeal i))
-    (Scheme.unitModule (deformationSpace (coborderIdeal i))) (paramGlobal (coborderIdeal i))
+    (AlgebraicGeometry.Scheme.unitModule (deformationSpace (coborderIdeal i))) (paramGlobal (coborderIdeal i))
 
 /-- **The special fibre `Z(t⁻¹)` of the deformation space is the normal cone**: the closed
 immersion `C_ZX ⟶ D` has the ideal of `Z(t⁻¹)`. -/
@@ -178,7 +178,7 @@ def normalConeClass :
   Stacks.Chow.GysinAtInfinity.infinityClass C sX (deformationProjection i)
     (complementOpen (coborderIdeal i)).ι
     (relativeDimension_complementOpen_deformationProjection i)
-    (Scheme.unitModule (deformationSpace (coborderIdeal i))) (paramGlobal (coborderIdeal i))
+    (AlgebraicGeometry.Scheme.unitModule (deformationSpace (coborderIdeal i))) (paramGlobal (coborderIdeal i))
     (range_zeroScheme_paramGlobal (coborderIdeal i))
     (Stacks.Chow.isTrivial_pullback_unitModule _)
 
@@ -194,7 +194,7 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsImmersion i] (𝒩 : VirtualNormalB
 the vector bundle of the virtual normal bundle. -/
 def specialFibreEmbedding :
     (Stacks.Deformation.specialFibre i).subscheme ⟶
-      Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
+      AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
   (Stacks.Deformation.specialFibreIsoNormalCone i).hom ≫ 𝒩.coneEmbedding
 
 /-- `Z(t⁻¹) ⟶ N` is a closed immersion. -/
@@ -204,7 +204,7 @@ instance isClosedImmersion_specialFibreEmbedding : IsClosedImmersion 𝒩.specia
 
 /-- `Z(t⁻¹) ⟶ N ⟶ Z ⟶ X` is `Z(t⁻¹) ⟶ D ⟶ X`. -/
 theorem specialFibreEmbedding_comp :
-    𝒩.specialFibreEmbedding ≫ (Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) ≫ i) =
+    𝒩.specialFibreEmbedding ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) ≫ i) =
       (Stacks.Deformation.specialFibre i).subschemeι ≫
         Stacks.Deformation.deformationProjection i := by
   rw [Stacks.Deformation.specialFibre_ι_comp_deformationProjection, specialFibreEmbedding,

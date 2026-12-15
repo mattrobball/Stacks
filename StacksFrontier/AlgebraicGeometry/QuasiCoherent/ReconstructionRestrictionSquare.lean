@@ -48,19 +48,21 @@ again at every use, and nothing downstream needs the functor to be a particular 
 * [Stacks Project, Lemma 56.6.4 (Tag 0GPH)](https://stacks.math.columbia.edu/tag/0GPH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Step 6 of [Stacks, Tag 0GPJ] -/
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -105,10 +107,10 @@ theorem exists_isEquivalence_restrictionSquare (U : X.Opens) (hUZ : (U : Set X) 
           quasicoherentRestriction U.ι ⋙ F) := by
   have hloc₁ := quasicoherentRestriction_isLocalization X Z U hUZ hU
   have hloc₂ := quasicoherentRestriction_isLocalization Y T V hVT hV
-  set Φ := ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
+  set Φ := CategoryTheory.ObjectProperty.localizerMorphismOfIff (P := quasicoherentSupportedOn X Z)
     (Q := quasicoherentSupportedOn Y T) e.functor hcorr with hΦ
   have hΦeq : Φ.IsLocalizedEquivalence :=
-    ObjectProperty.isLocalizedEquivalence_localizerMorphismOfIff e.functor hcorr
+    CategoryTheory.ObjectProperty.isLocalizedEquivalence_localizerMorphismOfIff e.functor hcorr
   refine ⟨Φ.localizedFunctor (quasicoherentRestriction U.ι) (quasicoherentRestriction V.ι),
     inferInstance, ⟨?_⟩⟩
   exact CatCommSq.iso Φ.functor (quasicoherentRestriction U.ι)
@@ -121,3 +123,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

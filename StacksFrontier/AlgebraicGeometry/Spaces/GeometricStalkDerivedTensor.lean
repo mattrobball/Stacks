@@ -54,10 +54,10 @@ descended by `CategoryTheory.Localization.lift₂NatIso`.
 * [Stacks Project, Tag 04K0](https://stacks.math.columbia.edu/tag/04K0)
 -/
 
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -147,13 +147,13 @@ one, so it is switched off in this namespace. -/
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] (T : DerivedTensorProduct R)
+variable {R : Type u} [CommRing R] (T : Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct R)
 
 /-- The K-flat comparison of a derived tensor product over a ring is natural in the first
 complex alone, with the total tensor complex written as `Functor.map₂HomologicalComplex`. -/
-theorem comparison_naturality_map₂_left {K K' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (f : K ⟶ K') (hK : K.KFlat) (hK' : K'.KFlat)
-    (hL : L.KFlat) :
+theorem _root_.Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_left {K K' : CochainComplex (ModuleCat.{u} R) ℤ}
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (f : K ⟶ K') (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K'))
+    (hL : (Stacks.CochainComplex.KFlat L)) :
     (T.tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
         (T.comparison K' L hK' hL).hom =
       (T.comparison K L hK hL).hom ≫
@@ -164,9 +164,9 @@ theorem comparison_naturality_map₂_left {K K' : CochainComplex (ModuleCat.{u} 
 
 /-- The K-flat comparison of a derived tensor product over a ring is natural in the second
 complex alone, with the total tensor complex written as `Functor.map₂HomologicalComplex`. -/
-theorem comparison_naturality_map₂_right (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    {L L' : CochainComplex (ModuleCat.{u} R) ℤ} (g : L ⟶ L') (hK : K.KFlat) (hL : L.KFlat)
-    (hL' : L'.KFlat) :
+theorem _root_.Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_right (K : CochainComplex (ModuleCat.{u} R) ℤ)
+    {L L' : CochainComplex (ModuleCat.{u} R) ℤ} (g : L ⟶ L') (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L))
+    (hL' : (Stacks.CochainComplex.KFlat L')) :
     (T.tensor.obj (DerivedCategory.Q.obj K)).map (DerivedCategory.Q.map g) ≫
         (T.comparison K L' hK hL').hom =
       (T.comparison K L hK hL).hom ≫
@@ -183,377 +183,378 @@ namespace AlgebraicGeometry.Space
 attribute [local instance 10000] HasDerivedCategory.standard
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (x : GeometricPoint B S hS X.obj)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
 
-attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
 /-- The stalk functor at `x̄` on `𝒪_X`-modules, valued in modules over the geometric stalk ring
 (Stacks 04K0, the module-valued fibre of Stacks 04EQ). -/
-abbrev geometricStalkModuleFunctor :
-    SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X) ⥤
-      ModuleCat.{u} (geometricStalkRing B S hS x) :=
-  Stacks.sheafModuleFiberOfCommRing.{u} (etaleSitePoint B S hS X.obj x X.property)
-    (smallEtaleRingedTopos B S hS X).O
+abbrev _root_.Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X) ⥤
+      ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x) :=
+  Stacks.sheafModuleFiberOfCommRing.{u} (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
 
 /-- The stalk functor at `x̄` is additive. -/
-instance : (geometricStalkModuleFunctor x).Additive :=
+instance _root_.Stacks.AlgebraicGeometry.Space.instAdditiveSheafOfModulesSmallEtaleObjFunctorOppositeBigFppfOverTypeIsAlgebraicSpaceRingedToposStructureRingSheafModuleCatCarrierGeometricStalkRingGeometricStalkModuleFunctor : (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).Additive :=
   Stacks.instAdditiveSheafModuleFiberOfCommRing
-    (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
 
 /-- The stalk functor at `x̄` preserves finite limits. -/
-instance : PreservesFiniteLimits (geometricStalkModuleFunctor x) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.instPreservesFiniteLimitsSheafOfModulesSmallEtaleObjFunctorOppositeBigFppfOverTypeIsAlgebraicSpaceRingedToposStructureRingSheafModuleCatCarrierGeometricStalkRingGeometricStalkModuleFunctor : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) :=
   Stacks.preservesFiniteLimits_sheafModuleFiberOfCommRing
-    (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
 
 /-- The stalk functor at `x̄` preserves finite colimits. -/
-instance : PreservesFiniteColimits (geometricStalkModuleFunctor x) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.instPreservesFiniteColimitsSheafOfModulesSmallEtaleObjFunctorOppositeBigFppfOverTypeIsAlgebraicSpaceRingedToposStructureRingSheafModuleCatCarrierGeometricStalkRingGeometricStalkModuleFunctor : PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) :=
   Stacks.instPreservesFiniteColimitsSheafModuleFiberOfCommRing
-    (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
 
 variable (X) in
 /-- The total tensor complex of complexes of `𝒪_X`-modules, Stacks 06YU's
 `Stacks.SheafOfModules.Tensor.tensorComplex` on the small étale site. -/
-abbrev smallEtaleTensorComplex :
-    CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ ⥤
-      CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ ⥤
-        CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ :=
-  Stacks.SheafOfModules.Tensor.tensorComplex (smallEtaleRingedSite B S hS X.obj X.property).O
+abbrev _root_.Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex :
+    CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ ⥤
+      CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ ⥤
+        CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ :=
+  Stacks.SheafOfModules.Tensor.tensorComplex (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O
 
 /-- **The complexes which are K-flat with K-flat stalk complex at `x̄`**, as a property of the
 homotopy category of `𝒪_X`-modules. -/
-def stalkKFlatObjects :
-    ObjectProperty (HomotopyCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+def _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatObjects :
+    ObjectProperty (HomotopyCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
       (ComplexShape.up ℤ)) :=
-  Stacks.SheafOfModules.kFlatObjects (smallEtaleRingedTopos B S hS X).O ⊓
-    (CochainComplex.KFlatBifunctor.kFlatObjects
-        (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))).inverseImage
-      ((geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ))
+  Stacks.SheafOfModules.kFlatObjects (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ⊓
+    (Stacks.CochainComplex.KFlatBifunctor.kFlatObjects
+        (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))).inverseImage
+      ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ))
 
 /-- `AlgebraicGeometry.Space.stalkKFlatObjects x` is closed under isomorphisms. -/
-instance stalkKFlatObjects_isClosedUnderIsomorphisms :
-    (stalkKFlatObjects x).IsClosedUnderIsomorphisms where
+instance _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatObjects_isClosedUnderIsomorphisms :
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).IsClosedUnderIsomorphisms where
   of_iso e h :=
-    ⟨(Stacks.SheafOfModules.kFlatObjects (smallEtaleRingedTopos B S hS X).O).prop_of_iso e h.1,
-      (CochainComplex.KFlatBifunctor.kFlatObjects
-        (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))).prop_of_iso
-      (((geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ)).mapIso e) h.2⟩
+    ⟨(Stacks.SheafOfModules.kFlatObjects (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).prop_of_iso e h.1,
+      (Stacks.CochainComplex.KFlatBifunctor.kFlatObjects
+        (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))).prop_of_iso
+      (((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ)).mapIso e) h.2⟩
 
 /-- `AlgebraicGeometry.Space.stalkKFlatObjects x` is a triangulated subcategory of the homotopy
 category. -/
-instance stalkKFlatObjects_isTriangulated : (stalkKFlatObjects x).IsTriangulated := by
-  have := Stacks.SheafOfModules.kFlatObjects_isTriangulated (smallEtaleRingedTopos B S hS X).O
-  have := CochainComplex.KFlatBifunctor.kFlatObjects_isTriangulated
-    (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))
-  have : ((CochainComplex.KFlatBifunctor.kFlatObjects
-        (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))).inverseImage
-      ((geometricStalkModuleFunctor x).mapHomotopyCategory
+instance _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatObjects_isTriangulated : (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).IsTriangulated := by
+  have := Stacks.SheafOfModules.kFlatObjects_isTriangulated (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+  have := Stacks.CochainComplex.KFlatBifunctor.kFlatObjects_isTriangulated
+    (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))
+  have : ((Stacks.CochainComplex.KFlatBifunctor.kFlatObjects
+        (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))).inverseImage
+      ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomotopyCategory
         (ComplexShape.up ℤ))).IsClosedUnderIsomorphisms :=
     inferInstance
-  have : ((CochainComplex.KFlatBifunctor.kFlatObjects
-        (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))).inverseImage
-      ((geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ))).IsTriangulated :=
+  have : ((Stacks.CochainComplex.KFlatBifunctor.kFlatObjects
+        (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))).inverseImage
+      ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomotopyCategory (ComplexShape.up ℤ))).IsTriangulated :=
     inferInstance
   exact inferInstanceAs (ObjectProperty.IsTriangulated (_ ⊓ _))
 
 /-- **Resolutions by complexes K-flat with K-flat stalk complex at `x̄`.** Every complex of
 `𝒪_X`-modules receives a quasi-isomorphism from such a complex. -/
-theorem exists_stalkKFlat_resolution
-    (M : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    ∃ (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_stalkKFlat_resolution
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    ∃ (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ)
       (s : P ⟶ M), QuasiIso s ∧
-        stalkKFlatObjects x ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P) := by
-  obtain ⟨P, s, hs, hP, hst⟩ := exists_kFlat_resolution_kFlat_geometricStalks X M
+        Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P) := by
+  obtain ⟨P, s, hs, hP, hst⟩ := Stacks.AlgebraicGeometry.Space.exists_kFlat_resolution_kFlat_geometricStalks X M
   exact ⟨P, s, hs, hP.1, hst x⟩
 
 /-- The quasi-isomorphisms between objects of `stalkKFlatObjects x`. -/
-abbrev stalkKFlatQuasiIso : MorphismProperty (stalkKFlatObjects x).FullSubcategory :=
-  (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)).inverseImage (stalkKFlatObjects x).ι
+abbrev _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatQuasiIso : MorphismProperty (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).FullSubcategory :=
+  (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)).inverseImage (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).ι
 
 /-- The inclusion of `stalkKFlatObjects x`, as a morphism of localizers. -/
-def stalkKFlatLocalizer :
-    LocalizerMorphism (stalkKFlatQuasiIso x)
-      (HomotopyCategory.quasiIso (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+def _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatLocalizer :
+    LocalizerMorphism (Stacks.AlgebraicGeometry.Space.stalkKFlatQuasiIso x)
+      (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
         (ComplexShape.up ℤ)) where
-  functor := (stalkKFlatObjects x).ι
+  functor := (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).ι
   map _ _ _ hf := hf
 
 /-- The inclusion of `AlgebraicGeometry.Space.stalkKFlatObjects x` induces an equivalence of the
 localizations at the quasi-isomorphisms. -/
-theorem stalkKFlatLocalizer_isLocalizedEquivalence :
-    (stalkKFlatLocalizer x).IsLocalizedEquivalence := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatLocalizer_isLocalizedEquivalence :
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatLocalizer x).IsLocalizedEquivalence := by
   have hW := Stacks.SheafOfModules.quasiIso_isSaturated_and_isCompatibleWithTriangulation
-    (smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
   let _ : (HomotopyCategory.quasiIso
-      (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+      (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
       (ComplexShape.up ℤ)).IsCompatibleWithTriangulation := hW.2
-  have h := stalkKFlatObjects x
-    |>.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-      (HomotopyCategory.quasiIso (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+  have h :=
+    Stacks.CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
+      (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x)
+      (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
         (ComplexShape.up ℤ)) hW.1
   refine h.2.2 fun K => ?_
   obtain ⟨M, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
-  obtain ⟨P, s, hs, hP⟩ := exists_stalkKFlat_resolution x M
+  obtain ⟨P, s, hs, hP⟩ := Stacks.AlgebraicGeometry.Space.exists_stalkKFlat_resolution x M
   exact ⟨{
     X₁ := ⟨(HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P, hP⟩
     w := (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map s
     hw := (HomotopyCategory.quotient_map_mem_quasiIso_iff s).2 hs }⟩
 
 /-- `D(𝒪_X)` is the localization of `stalkKFlatObjects x` at the quasi-isomorphisms. -/
-instance stalkKFlatQ_isLocalization :
-    ((stalkKFlatObjects x).ι ⋙ DerivedCategory.Qh).IsLocalization (stalkKFlatQuasiIso x) := by
-  have := stalkKFlatLocalizer_isLocalizedEquivalence x
+instance _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatQ_isLocalization :
+    ((Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x).ι ⋙ DerivedCategory.Qh).IsLocalization (Stacks.AlgebraicGeometry.Space.stalkKFlatQuasiIso x) := by
+  have := Stacks.AlgebraicGeometry.Space.stalkKFlatLocalizer_isLocalizedEquivalence x
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (stalkKFlatLocalizer x) DerivedCategory.Qh
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatLocalizer x) DerivedCategory.Qh
 
 /-- The complexes of `𝒪_X`-modules which are K-flat with K-flat stalk complex at `x̄`. -/
-abbrev stalkKFlatComplexes :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes :
     ObjectProperty
-      (CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :=
-  ObjectProperty.complexSubcategory (stalkKFlatObjects x)
+      (CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :=
+  Stacks.CategoryTheory.ObjectProperty.complexSubcategory (Stacks.AlgebraicGeometry.Space.stalkKFlatObjects x)
 
 /-- The functor from `stalkKFlatComplexes x` to `D(𝒪_X)`. -/
-abbrev stalkKFlatComplexQ :
-    (stalkKFlatComplexes x).FullSubcategory ⥤
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :=
-  (stalkKFlatComplexes x).ι ⋙ DerivedCategory.Q
+abbrev _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ :
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).FullSubcategory ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :=
+  (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙ DerivedCategory.Q
 
 /-- The quasi-isomorphisms between complexes of `stalkKFlatComplexes x`. -/
-abbrev stalkKFlatComplexQuasiIso : MorphismProperty (stalkKFlatComplexes x).FullSubcategory :=
-  (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)).inverseImage (stalkKFlatComplexes x).ι
+abbrev _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso : MorphismProperty (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).FullSubcategory :=
+  (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)).inverseImage (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι
 
 /-- **`D(𝒪_X)` is the localization of the complexes K-flat with K-flat stalk complex at `x̄`**
 at the quasi-isomorphisms between them. -/
-instance stalkKFlatComplexQ_isLocalization :
-    (stalkKFlatComplexQ x).IsLocalization (stalkKFlatComplexQuasiIso x) :=
-  ObjectProperty.ι_comp_Q_isLocalization _
+instance _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ_isLocalization :
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x).IsLocalization (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x) :=
+  Stacks.CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization _
 
 /-! ### The stalk of the total tensor complex -/
 
 /-- The stalk functor at `x̄` commutes with the coproducts of the antidiagonals of a total
 complex. -/
-instance preservesColimitsOfShape_antidiagonal_sheafModuleFiber (n : ℤ) :
+instance _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_antidiagonal_sheafModuleFiber (n : ℤ) :
     PreservesColimitsOfShape
       (Discrete ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) ⁻¹' {n}))
-      (geometricStalkModuleFunctor x) := by
-  have : PreservesColimitsOfSize.{0, 0} (geometricStalkModuleFunctor x) :=
+      (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) := by
+  have : PreservesColimitsOfSize.{0, 0} (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) :=
     Stacks.preservesColimits_sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
   infer_instance
 
 /-- **The stalk at `x̄` of the total tensor complex** of two complexes of `𝒪_X`-modules is the
 total tensor complex of their stalk complexes (Stacks 03EL at the point of Stacks 04K0, in each
 bidegree), naturally in both complexes. -/
-def stalkTensorComplexNatIso :
-    smallEtaleTensorComplex X ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.stalkTensorComplexNatIso :
+    Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X ⋙
       (Functor.whiskeringRight _ _ _).obj
-        ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ)) ≅
-    (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-      (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x))).map₂HomologicalComplex
+        ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ)) ≅
+    (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))).map₂HomologicalComplex
         (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⋙
       (Functor.whiskeringLeft _ _ _).obj
-        ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ)) :=
-  CochainComplex.KFlatBifunctor.transportNatIso
+        ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ)) :=
+  Stacks.CochainComplex.KFlatBifunctor.transportNatIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS X).O)
-    (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x)))
-    (geometricStalkModuleFunctor x) (geometricStalkModuleFunctor x) (geometricStalkModuleFunctor x)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+    (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)))
+    (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x) (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x)
     (Stacks.SheafOfModules.SitePointStalkSheafify.LocallySmall.stalkSheafTensorIso
-      (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O)
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
     (fun f N =>
       Stacks.SheafOfModules.SitePointStalkSheafify.LocallySmall.stalkSheafTensorIso_naturality_left
-        (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O f N)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O f N)
     (fun M _ _ g =>
       Stacks.SheafOfModules.SitePointStalkSheafify.LocallySmall.stalkSheafTensorIso_naturality_right
-        (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O M g)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O M g)
 
 /-! ### The comparison on complexes K-flat with K-flat stalk complex -/
 
 /-- The derived tensor product of `𝒪_X`-modules followed by the derived geometric stalk at `x̄`:
 `(E, K) ↦ (E ⊗ᴸ K)_x̄`. -/
-abbrev derivedTensorGeometricStalkSource :
-    DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-        DerivedCategory (ModuleCat.{u} (geometricStalkRing B S hS x)) :=
-  smallEtaleDerivedTensor B S hS X ⋙
-    (Functor.whiskeringRight _ _ _).obj (geometricDerivedStalk B S hS x)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource :
+    DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+        DerivedCategory (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)) :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS X ⋙
+    (Functor.whiskeringRight _ _ _).obj (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x)
 
 /-- The derived geometric stalks at `x̄` followed by the derived tensor product over the
 geometric stalk ring: `(E, K) ↦ E_x̄ ⊗ᴸ K_x̄`. -/
-abbrev derivedTensorGeometricStalkTarget :
-    DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-        DerivedCategory (ModuleCat.{u} (geometricStalkRing B S hS x)) :=
-  geometricDerivedStalk B S hS x ⋙
-    (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-      (geometricStalkRing B S hS x)).tensor ⋙
-    (Functor.whiskeringLeft _ _ _).obj (geometricDerivedStalk B S hS x)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget :
+    DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+        DerivedCategory (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)) :=
+  Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x ⋙
+    (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+      (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)).tensor ⋙
+    (Functor.whiskeringLeft _ _ _).obj (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x)
 
 /-- A bifunctor out of `D(𝒪_X)`, restricted to the complexes K-flat with K-flat stalk complex
 at `x̄`. -/
-abbrev stalkKFlatRestrict
-    (F : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-        DerivedCategory (ModuleCat.{u} (geometricStalkRing B S hS x))) :
-    (stalkKFlatComplexes x).FullSubcategory ⥤ (stalkKFlatComplexes x).FullSubcategory ⥤
-      DerivedCategory (ModuleCat.{u} (geometricStalkRing B S hS x)) :=
-  (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexQ x)).obj (stalkKFlatComplexQ x)).obj F
+abbrev _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict
+    (F : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+        DerivedCategory (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))) :
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).FullSubcategory ⥤ (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).FullSubcategory ⥤
+      DerivedCategory (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)) :=
+  (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x)).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x)).obj F
 
 /-- The K-flat comparison of Stacks 06YU on the small étale site, followed by the derived
 geometric stalk. -/
-def derivedTensorGeometricStalkComparison₁ :
-    stalkKFlatRestrict x (derivedTensorGeometricStalkSource x) ≅
-      (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (smallEtaleTensorComplex X ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₁ :
+    Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x) ≅
+      (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X ⋙
           (Functor.whiskeringRight _ _ _).obj
-            (DerivedCategory.Q ⋙ geometricDerivedStalk B S hS x)) :=
+            (DerivedCategory.Q ⋙ Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x)) :=
   NatIso.ofComponents
     (fun P => NatIso.ofComponents
-      (fun L => (geometricDerivedStalk B S hS x).mapIso
-        ((smallEtaleDerivedTensorProduct B S hS X).comparison P.obj L.obj P.property.1
+      (fun L => (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).mapIso
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS X).comparison P.obj L.obj P.property.1
           L.property.1))
       (fun {L L'} g =>
-        ((geometricDerivedStalk B S hS x).map_comp _ _).symm.trans
-          ((congrArg (geometricDerivedStalk B S hS x).map
+        ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map_comp _ _).symm.trans
+          ((congrArg (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map
             (Stacks.SheafOfModules.DerivedTensorProduct.comparison_naturality_right
-              (smallEtaleDerivedTensorProduct B S hS X) P.obj g.hom P.property.1 L.property.1
+              (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS X) P.obj g.hom P.property.1 L.property.1
               L'.property.1)).trans
-            ((geometricDerivedStalk B S hS x).map_comp _ _))))
+            ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map_comp _ _))))
     (fun {P P'} f => by
       ext L
-      exact ((geometricDerivedStalk B S hS x).map_comp _ _).symm.trans
-        ((congrArg (geometricDerivedStalk B S hS x).map
+      exact ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map_comp _ _).symm.trans
+        ((congrArg (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map
           (Stacks.SheafOfModules.DerivedTensorProduct.comparison_naturality_left
-            (smallEtaleDerivedTensorProduct B S hS X) f.hom P.property.1 P'.property.1
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS X) f.hom P.property.1 P'.property.1
             L.property.1)).trans
-          ((geometricDerivedStalk B S hS x).map_comp _ _)))
+          ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x).map_comp _ _)))
 
 /-- The derived geometric stalk of a complex is its stalk complex. -/
-def derivedTensorGeometricStalkComparison₂ :
-    (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (smallEtaleTensorComplex X ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₂ :
+    (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X ⋙
           (Functor.whiskeringRight _ _ _).obj
-            (DerivedCategory.Q ⋙ geometricDerivedStalk B S hS x)) ≅
-      (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (smallEtaleTensorComplex X ⋙
+            (DerivedCategory.Q ⋙ Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x)) ≅
+      (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X ⋙
           (Functor.whiskeringRight _ _ _).obj
-            ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+            ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)) :=
-  (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-      (stalkKFlatComplexes x).ι).mapIso
-    (Functor.isoWhiskerLeft (smallEtaleTensorComplex X)
+  (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+      (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).mapIso
+    (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X)
       ((Functor.whiskeringRight _ _ _).mapIso
-        (geometricStalkModuleFunctor x).mapDerivedCategoryFactors))
+        (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapDerivedCategoryFactors))
 
 /-- The stalk of the total tensor complex, Stacks 03EL in each bidegree. -/
-def derivedTensorGeometricStalkComparison₃ :
-    (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (smallEtaleTensorComplex X ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₃ :
+    (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleTensorComplex X ⋙
           (Functor.whiskeringRight _ _ _).obj
-            ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+            ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)) ≅
-      (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-          (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x))).map₂HomologicalComplex
+      (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))).map₂HomologicalComplex
             (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⋙
           (Functor.whiskeringLeft _ _ _).obj
-            ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
+            ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
           (Functor.whiskeringRight _ _ _).obj DerivedCategory.Q) :=
-  (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-      (stalkKFlatComplexes x).ι).mapIso
-    (Functor.isoWhiskerRight (stalkTensorComplexNatIso x)
+  (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+      (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).mapIso
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.stalkTensorComplexNatIso x)
       ((Functor.whiskeringRight _ _ _).obj DerivedCategory.Q))
 
 /-- The K-flat comparison of Stacks 0BYI over the geometric stalk ring, at the stalk complexes,
 which are K-flat. -/
-def derivedTensorGeometricStalkComparison₄ :
-    (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-          (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x))).map₂HomologicalComplex
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₄ :
+    (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))).map₂HomologicalComplex
             (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⋙
           (Functor.whiskeringLeft _ _ _).obj
-            ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
+            ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
           (Functor.whiskeringRight _ _ _).obj DerivedCategory.Q) ≅
-      (((Functor.whiskeringLeft₂ _).obj ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+      (((Functor.whiskeringLeft₂ _).obj ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-          ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-        (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-          (geometricStalkRing B S hS x)).tensor :=
-  (NatIso.ofComponents (F := (((Functor.whiskeringLeft₂ _).obj ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+          (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)).tensor :=
+  (NatIso.ofComponents (F := (((Functor.whiskeringLeft₂ _).obj ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-          ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-        (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-          (geometricStalkRing B S hS x)).tensor)
-    (G := (((Functor.whiskeringLeft₂ _).obj (stalkKFlatComplexes x).ι).obj
-          (stalkKFlatComplexes x).ι).obj
-        (((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-          (curriedTensor (ModuleCat.{u} (geometricStalkRing B S hS x))).map₂HomologicalComplex
+        (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+          (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)).tensor)
+    (G := (((Functor.whiskeringLeft₂ _).obj (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+          (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι).obj
+        (((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (curriedTensor (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))).map₂HomologicalComplex
             (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⋙
           (Functor.whiskeringLeft _ _ _).obj
-            ((geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
+            ((Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ))) ⋙
           (Functor.whiskeringRight _ _ _).obj DerivedCategory.Q))
     (fun P => NatIso.ofComponents
-      (fun L => (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-          (geometricStalkRing B S hS x)).comparison _ _ P.property.2 L.property.2)
+      (fun L => (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+          (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)).comparison _ _ P.property.2 L.property.2)
       (fun {L L'} g =>
-        CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_right
-          (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-            (geometricStalkRing B S hS x)) _ _ P.property.2 L.property.2 L'.property.2))
+        Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_right
+          (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+            (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)) _ _ P.property.2 L.property.2 L'.property.2))
     (fun {P P'} f => by
       ext L
-      exact CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_left
-        (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-          (geometricStalkRing B S hS x)) _ _ P.property.2 P'.property.2 L.property.2)).symm
+      exact Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct.comparison_naturality_map₂_left
+        (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+          (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)) _ _ P.property.2 P'.property.2 L.property.2)).symm
 
 /-- The stalk complexes compute the derived geometric stalks, in both variables. -/
-def derivedTensorGeometricStalkComparison₅ :
-    (((Functor.whiskeringLeft₂ _).obj ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₅ :
+    (((Functor.whiskeringLeft₂ _).obj ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-          ((stalkKFlatComplexes x).ι ⋙
-            (geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙
+            (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
               DerivedCategory.Q)).obj
-        (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-          (geometricStalkRing B S hS x)).tensor ≅
-      stalkKFlatRestrict x (derivedTensorGeometricStalkTarget x) :=
+        (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+          (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x)).tensor ≅
+      Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x) :=
   ((((Functor.whiskeringLeft₂ _).mapIso
-      (Functor.isoWhiskerLeft (stalkKFlatComplexes x).ι
-        (geometricStalkModuleFunctor x).mapDerivedCategoryFactors.symm)).app _).app _) ≪≫
-    ((((Functor.whiskeringLeft₂ _).obj ((stalkKFlatComplexes x).ι ⋙ DerivedCategory.Q ⋙
-        geometricDerivedStalk B S hS x)).mapIso
-      (Functor.isoWhiskerLeft (stalkKFlatComplexes x).ι
-        (geometricStalkModuleFunctor x).mapDerivedCategoryFactors.symm)).app _)
+      (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι
+        (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapDerivedCategoryFactors.symm)).app _).app _) ≪≫
+    ((((Functor.whiskeringLeft₂ _).obj ((Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι ⋙ DerivedCategory.Q ⋙
+        Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x)).mapIso
+      (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).ι
+        (Stacks.AlgebraicGeometry.Space.geometricStalkModuleFunctor x).mapDerivedCategoryFactors.symm)).app _)
 
 /-- The comparison of the two bifunctors on the complexes K-flat with K-flat stalk complex at
 `x̄`. -/
-def derivedTensorGeometricStalkRestrictIso :
-    stalkKFlatRestrict x (derivedTensorGeometricStalkSource x) ≅
-      stalkKFlatRestrict x (derivedTensorGeometricStalkTarget x) :=
-  derivedTensorGeometricStalkComparison₁ x ≪≫ derivedTensorGeometricStalkComparison₂ x ≪≫
-    derivedTensorGeometricStalkComparison₃ x ≪≫ derivedTensorGeometricStalkComparison₄ x ≪≫
-      derivedTensorGeometricStalkComparison₅ x
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkRestrictIso :
+    Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x) ≅
+      Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x) :=
+  Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₁ x ≪≫ Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₂ x ≪≫
+    Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₃ x ≪≫ Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₄ x ≪≫
+      Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkComparison₅ x
 
 /-- Restriction to the complexes K-flat with K-flat stalk complex at `x̄`, as a lifting datum. -/
 @[instance_reducible]
-def stalkKFlatLifting
-    (F : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ⥤
-        DerivedCategory (ModuleCat.{u} (geometricStalkRing B S hS x))) :
-    Localization.Lifting₂ (stalkKFlatComplexQ x) (stalkKFlatComplexQ x)
-      (stalkKFlatComplexQuasiIso x) (stalkKFlatComplexQuasiIso x) (stalkKFlatRestrict x F) F :=
+def _root_.Stacks.AlgebraicGeometry.Space.stalkKFlatLifting
+    (F : DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ⥤
+        DerivedCategory (ModuleCat.{u} (Stacks.AlgebraicGeometry.Space.geometricStalkRing B S hS x))) :
+    Localization.Lifting₂ (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x)
+      (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x) (Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x F) F :=
   ⟨Iso.refl _⟩
 
 /-- **The geometric stalk of a derived tensor product.** For an algebraic space `X`, a
@@ -562,32 +563,32 @@ geometric point `x̄` of `X` and `E, K ∈ D(𝒪_X)`,
 `(E ⊗ᴸ_{𝒪_X} K)_x̄ ≅ E_x̄ ⊗ᴸ_{𝒪_{X,x̄}} K_x̄`,
 
 naturally in `E` and `K`. -/
-def derivedTensorGeometricStalkIso :
-    derivedTensorGeometricStalkSource x ≅ derivedTensorGeometricStalkTarget x :=
-  letI := stalkKFlatLifting x (derivedTensorGeometricStalkSource x)
-  letI := stalkKFlatLifting x (derivedTensorGeometricStalkTarget x)
-  Localization.lift₂NatIso (stalkKFlatComplexQ x) (stalkKFlatComplexQ x)
-    (stalkKFlatComplexQuasiIso x) (stalkKFlatComplexQuasiIso x)
-    (stalkKFlatRestrict x (derivedTensorGeometricStalkSource x))
-    (stalkKFlatRestrict x (derivedTensorGeometricStalkTarget x))
-    (derivedTensorGeometricStalkSource x) (derivedTensorGeometricStalkTarget x)
-    (derivedTensorGeometricStalkRestrictIso x)
+def _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkIso :
+    Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x ≅ Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x :=
+  letI := Stacks.AlgebraicGeometry.Space.stalkKFlatLifting x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x)
+  letI := Stacks.AlgebraicGeometry.Space.stalkKFlatLifting x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x)
+  Localization.lift₂NatIso (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x)
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x)
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x))
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x))
+    (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x) (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x)
+    (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkRestrictIso x)
 
 /-- On a pair of complexes K-flat with K-flat stalk complex at `x̄`, the isomorphism
 `derivedTensorGeometricStalkIso` is the composite of the comparisons above. -/
-theorem derivedTensorGeometricStalkIso_hom_app_app
-    (P L : (stalkKFlatComplexes x).FullSubcategory) :
-    ((derivedTensorGeometricStalkIso x).hom.app (DerivedCategory.Q.obj P.obj)).app
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkIso_hom_app_app
+    (P L : (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexes x).FullSubcategory) :
+    ((Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkIso x).hom.app (DerivedCategory.Q.obj P.obj)).app
         (DerivedCategory.Q.obj L.obj) =
-      ((derivedTensorGeometricStalkRestrictIso x).hom.app P).app L := by
-  let := stalkKFlatLifting x (derivedTensorGeometricStalkSource x)
-  let := stalkKFlatLifting x (derivedTensorGeometricStalkTarget x)
-  refine (Localization.lift₂NatTrans_app_app (stalkKFlatComplexQ x) (stalkKFlatComplexQ x)
-    (stalkKFlatComplexQuasiIso x) (stalkKFlatComplexQuasiIso x)
-    (stalkKFlatRestrict x (derivedTensorGeometricStalkSource x))
-    (stalkKFlatRestrict x (derivedTensorGeometricStalkTarget x))
-    (derivedTensorGeometricStalkSource x) (derivedTensorGeometricStalkTarget x)
-    (derivedTensorGeometricStalkRestrictIso x).hom P L).trans ?_
+      ((Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkRestrictIso x).hom.app P).app L := by
+  let := Stacks.AlgebraicGeometry.Space.stalkKFlatLifting x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x)
+  let := Stacks.AlgebraicGeometry.Space.stalkKFlatLifting x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x)
+  refine (Localization.lift₂NatTrans_app_app (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQ x)
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x) (Stacks.AlgebraicGeometry.Space.stalkKFlatComplexQuasiIso x)
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x))
+    (Stacks.AlgebraicGeometry.Space.stalkKFlatRestrict x (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x))
+    (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkSource x) (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkTarget x)
+    (Stacks.AlgebraicGeometry.Space.derivedTensorGeometricStalkRestrictIso x).hom P L).trans ?_
   exact (Category.id_comp _).trans (Category.comp_id _)
 
 end AlgebraicGeometry.Space

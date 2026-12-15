@@ -62,11 +62,13 @@ it, natural in the test object.
 * [Stacks Project, Tag 04TB](https://stacks.math.columbia.edu/tag/04TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /- The fibre of a fibred category and its inclusion are not unfolded at `implicit` transparency,
 so the composites below -- which mix arrows of a fibre with arrows of the ambient category -- are
@@ -80,17 +82,17 @@ universe u u₁ u₂ v₁ v₂ v w z
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_IsomorphismSheafAlgebraic
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :
     HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_IsomorphismSheafAlgebraic
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 private theorem isAlgebraicSpace_product
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {F G : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace C S hS F)
     (hG : IsAlgebraicSpace C S hS G) :
@@ -102,9 +104,9 @@ private theorem isAlgebraicSpace_product
   let hYTterm : IsTerminal (yoneda.obj T) := hT.isTerminalObj yoneda T
   let r : F ⟶ yoneda.obj T := hYTterm.from F
   let s : G ⟶ yoneda.obj T := hYTterm.from G
-  have hp : IsAlgebraicSpace C S hS (pullback r s) :=
+  have hp : IsAlgebraicSpace C S hS (Limits.pullback r s) :=
     isAlgebraicSpace_pullback C S hS r s hF hG hYT
-  let e : F ⨯ G ≅ pullback r s := by
+  let e : F ⨯ G ≅ Limits.pullback r s := by
     let hP := isProductOfIsTerminalIsPullback r s (pullback.fst r s)
       (pullback.snd r s) hYTterm
       (pullbackIsPullback r s)
@@ -112,7 +114,7 @@ private theorem isAlgebraicSpace_product
   exact AlgebraicGeometry.Space.isAlgebraicSpace_of_iso C S hS e.symm hp
 
 private theorem arrowFiber_isAlgebraicSpace
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -128,10 +130,10 @@ theorem isIso_pullbackFiberHom
     {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     {p : 𝒳 ⥤ 𝒮} [p.IsPreFibered] {U : 𝒮} {x y : p.Fiber U}
     (e : x ≅ y) {V : 𝒮} (f : V ⟶ U) :
-    IsIso (Functor.pullbackFiberHom e.hom f) := by
-  refine ⟨Functor.pullbackFiberHom e.inv f, ?_, ?_⟩
-  · rw [← Functor.pullbackFiberHom_comp, e.hom_inv_id, Functor.pullbackFiberHom_id]
-  · rw [← Functor.pullbackFiberHom_comp, e.inv_hom_id, Functor.pullbackFiberHom_id]
+    IsIso (CategoryTheory.Functor.pullbackFiberHom e.hom f) := by
+  refine ⟨CategoryTheory.Functor.pullbackFiberHom e.inv f, ?_, ?_⟩
+  · rw [← CategoryTheory.Functor.pullbackFiberHom_comp, e.hom_inv_id, CategoryTheory.Functor.pullbackFiberHom_id]
+  · rw [← CategoryTheory.Functor.pullbackFiberHom_comp, e.inv_hom_id, CategoryTheory.Functor.pullbackFiberHom_id]
 
 /-- Isomorphisms `x ≅ x'` and `y ≅ y'` in the fibre of a fibred category over `U` induce an
 isomorphism of isomorphism presheaves `Isom(x, y) ≅ Isom(x', y')`: a local isomorphism is
@@ -140,8 +142,8 @@ noncomputable def isomPresheafIsoOfIso
     {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮}
     {x x' y y' : p.Fiber U} (e : x ≅ x') (e' : y ≅ y') :
-    p.isomPresheaf x y ≅ p.isomPresheaf x' y' := by
-  let m := Functor.morPresheafFiberIso p e e'
+    (CategoryTheory.Functor.isomPresheaf p x y) ≅ (CategoryTheory.Functor.isomPresheaf p x' y') := by
+  let m := CategoryTheory.Functor.morPresheafFiberIso p e e'
   refine NatIso.ofComponents (fun W => Equiv.toIso {
     toFun := fun z => ⟨m.hom.app W z.val, ?_⟩
     invFun := fun z => ⟨m.inv.app W z.val, ?_⟩
@@ -149,21 +151,21 @@ noncomputable def isomPresheafIsoOfIso
     right_inv := ?_ }) ?_
   · change IsIso (m.hom.app W z.val)
     let : IsIso z.val := by exact z.property
-    let : IsIso (Functor.pullbackFiberHom e.inv W.unop.hom) :=
+    let : IsIso (CategoryTheory.Functor.pullbackFiberHom e.inv W.unop.hom) :=
       isIso_pullbackFiberHom e.symm W.unop.hom
-    let : IsIso (Functor.pullbackFiberHom e'.hom W.unop.hom) :=
+    let : IsIso (CategoryTheory.Functor.pullbackFiberHom e'.hom W.unop.hom) :=
       isIso_pullbackFiberHom e' W.unop.hom
-    change IsIso (Functor.pullbackFiberHom e.inv W.unop.hom ≫ z.val ≫
-      Functor.pullbackFiberHom e'.hom W.unop.hom)
+    change IsIso (CategoryTheory.Functor.pullbackFiberHom e.inv W.unop.hom ≫ z.val ≫
+      CategoryTheory.Functor.pullbackFiberHom e'.hom W.unop.hom)
     infer_instance
   · change IsIso (m.inv.app W z.val)
     let : IsIso z.val := by exact z.property
-    let : IsIso (Functor.pullbackFiberHom e.hom W.unop.hom) :=
+    let : IsIso (CategoryTheory.Functor.pullbackFiberHom e.hom W.unop.hom) :=
       isIso_pullbackFiberHom e W.unop.hom
-    let : IsIso (Functor.pullbackFiberHom e'.inv W.unop.hom) :=
+    let : IsIso (CategoryTheory.Functor.pullbackFiberHom e'.inv W.unop.hom) :=
       isIso_pullbackFiberHom e'.symm W.unop.hom
-    change IsIso (Functor.pullbackFiberHom e.hom W.unop.hom ≫ z.val ≫
-      Functor.pullbackFiberHom e'.inv W.unop.hom)
+    change IsIso (CategoryTheory.Functor.pullbackFiberHom e.hom W.unop.hom ≫ z.val ≫
+      CategoryTheory.Functor.pullbackFiberHom e'.inv W.unop.hom)
     infer_instance
   · intro z; apply Subtype.ext
     change m.inv.app W (m.hom.app W z.val) = z.val
@@ -177,15 +179,15 @@ noncomputable def isomPresheafIsoOfIso
     exact m.hom.naturality_apply f z.val
 
 private theorem isAlgebraicSpace_iteratedSliceFiber
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (V : BigFppfOver C S hS)
     {P : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (q : P ⟶ yoneda.obj V) (hP : IsAlgebraicSpace C S hS P) :
     IsAlgebraicSpace C V.left.obj V.left.property
-      ((Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 _) q) := by
-  let R := OverShriek.relocalizeRestrict V.hom
+      ((Over.iteratedSliceBackward V).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 _) q) := by
+  let R := CategoryTheory.OverShriek.relocalizeRestrict V.hom
   let T : BigFppfOver C V.left.obj V.left.property := Over.mk (𝟙 _)
-  let F := (Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 _) q
+  let F := (Over.iteratedSliceBackward V).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 _) q
   let a : yoneda.obj T ⟶ R.obj (yoneda.obj V) := {
     app := fun W => ↾fun _ => Over.homMk W.unop.hom
     naturality := by
@@ -237,7 +239,7 @@ private theorem isAlgebraicSpace_iteratedSliceFiber
 /-- The restriction along the iterated slice of the arrow fibre of two points of the object space
 is an algebraic space. -/
 private theorem isAlgebraicSpace_iteratedSlice_arrowFiberOver
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (V : BigFppfOver C S hS) (x y : G.objects.obj.obj (Opposite.op V)) :
@@ -251,59 +253,59 @@ theorem pullbackFiberCompIso_naturality
     {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U V : 𝒮} (x : p.Fiber U) (f : V ⟶ U)
     {A A' : Over V} (g : A ⟶ A') :
-    Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom ≫
-        p.pullbackFiberMap x ((Over.map f).map g) =
-      p.pullbackFiberMap (p.pullbackFiber x f) g ≫
+    Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom ≫
+        (CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g)) =
+      (CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g) ≫
         Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberCompIso x f A'.hom).hom := by
+          (CategoryTheory.Functor.pullbackFiberCompIso x f A'.hom).hom := by
   unfold Functor.Fiber at x
   have hleft : p.IsHomLift g.left
-      (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom ≫
-        p.pullbackFiberMap x ((Over.map f).map g)) := by
-    have hmap : p.IsHomLift g.left (p.pullbackFiberMap x ((Over.map f).map g)) := by
+      (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom ≫
+        (CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g))) := by
+    have hmap : p.IsHomLift g.left ((CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g))) := by
       rw [← Over.map_map_left (f := f) (g := g)]
-      exact Functor.pullbackFiberMap_isHomLift p x ((Over.map f).map g)
+      exact CategoryTheory.Functor.pullbackFiberMap_isHomLift p x ((Over.map f).map g)
     have hcomp : p.IsHomLift (𝟙 A.left)
-        (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom) :=
-      (Functor.pullbackFiberCompIso x f A.hom).hom.property
+        (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom) :=
+      (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom.property
     exact @IsHomLift.comp_lift_id_left' _ _ _ _ p _ _ _ A.left
-      (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom)
-      hcomp _ _ g.left (p.pullbackFiberMap x ((Over.map f).map g)) hmap
+      (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom)
+      hcomp _ _ g.left ((CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g))) hmap
   have hright : p.IsHomLift g.left
-      (p.pullbackFiberMap (p.pullbackFiber x f) g ≫
+      ((CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g) ≫
         Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberCompIso x f A'.hom).hom) := by
+          (CategoryTheory.Functor.pullbackFiberCompIso x f A'.hom).hom) := by
     have hcomp : p.IsHomLift (𝟙 A'.left)
-        (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A'.hom).hom) :=
-      (Functor.pullbackFiberCompIso x f A'.hom).hom.property
-    have hmap : p.IsHomLift g.left (p.pullbackFiberMap (p.pullbackFiber x f) g) :=
-      Functor.pullbackFiberMap_isHomLift p (p.pullbackFiber x f) g
+        (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A'.hom).hom) :=
+      (CategoryTheory.Functor.pullbackFiberCompIso x f A'.hom).hom.property
+    have hmap : p.IsHomLift g.left ((CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g)) :=
+      CategoryTheory.Functor.pullbackFiberMap_isHomLift p ((CategoryTheory.Functor.pullbackFiber p x f)) g
     exact @IsHomLift.comp_lift_id_right' _ _ _ _ p _ _ _ _ _ g.left
-      (p.pullbackFiberMap (p.pullbackFiber x f) g) hmap A'.left
-      (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A'.hom).hom) hcomp
+      ((CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g)) hmap A'.left
+      (Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A'.hom).hom) hcomp
   refine @Functor.IsStronglyCartesian.ext _ _ _ _ p _ _ _ _ (A'.hom ≫ f)
     (Functor.IsPreFibered.pullbackMap x.property (A'.hom ≫ f))
     (by infer_instance) _ _ g.left _ _ hleft hright ?_
   rw [Category.assoc]
   change _ ≫ _ ≫ Functor.IsPreFibered.pullbackMap x.property
       (((Over.map f).obj A').hom) = _
-  rw [Functor.pullbackFiberMap_fac]
-  change Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom ≫
+  rw [CategoryTheory.Functor.pullbackFiberMap_fac]
+  change Functor.Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso x f A.hom).hom ≫
       Functor.IsPreFibered.pullbackMap x.property (A.hom ≫ f) = _
-  rw [Functor.pullbackFiberCompIso_hom_fac, Category.assoc,
-    Functor.pullbackFiberCompIso_hom_fac, ← Category.assoc,
-    Functor.pullbackFiberMap_fac]
+  rw [CategoryTheory.Functor.pullbackFiberCompIso_hom_fac, Category.assoc,
+    CategoryTheory.Functor.pullbackFiberCompIso_hom_fac, ← Category.assoc,
+    CategoryTheory.Functor.pullbackFiberMap_fac]
 
 /-- The isomorphism presheaf of the chosen pullbacks of `x` and `y` along `f : V ⟶ U` is the
 restriction along `f` of the isomorphism presheaf of `x` and `y`. -/
 noncomputable def isomPresheafPullbackCompIso
     {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U V : 𝒮} (x y : p.Fiber U) (f : V ⟶ U) :
-    p.isomPresheaf (p.pullbackFiber x f) (p.pullbackFiber y f) ≅
-      (Over.map f).op ⋙ p.isomPresheaf x y := by
+    (CategoryTheory.Functor.isomPresheaf p ((CategoryTheory.Functor.pullbackFiber p x f)) ((CategoryTheory.Functor.pullbackFiber p y f))) ≅
+      (Over.map f).op ⋙ (CategoryTheory.Functor.isomPresheaf p x y) := by
   classical
-  let comparisonX (A : Over V) := Functor.pullbackFiberCompIso x f A.hom
-  let comparisonY (A : Over V) := Functor.pullbackFiberCompIso y f A.hom
+  let comparisonX (A : Over V) := CategoryTheory.Functor.pullbackFiberCompIso x f A.hom
+  let comparisonY (A : Over V) := CategoryTheory.Functor.pullbackFiberCompIso y f A.hom
   refine NatIso.ofComponents (fun A => Equiv.toIso {
     toFun := fun z => ⟨(comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom, ?_⟩
     invFun := fun z => ⟨(comparisonX A.unop).hom ≫ z.val ≫ (comparisonY A.unop).inv, ?_⟩
@@ -317,45 +319,45 @@ noncomputable def isomPresheafPullbackCompIso
     ext z
     apply Subtype.ext
     change (comparisonX A'.unop).inv ≫
-        p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.val ≫
+        (CategoryTheory.Functor.morRestrict p ((CategoryTheory.Functor.pullbackFiber p x f)) ((CategoryTheory.Functor.pullbackFiber p y f)) g.unop z.val) ≫
         (comparisonY A'.unop).hom =
-      p.morRestrict x y ((Over.map f).map g.unop)
-        ((comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom)
-    apply Functor.morRestrict_uniq p x y ((Over.map f).map g.unop)
+      (CategoryTheory.Functor.morRestrict p x y ((Over.map f).map g.unop)
+        ((comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom))
+    apply CategoryTheory.Functor.morRestrict_uniq p x y ((Over.map f).map g.unop)
     change Functor.Fiber.fiberInclusion.map
         ((comparisonX A'.unop).inv ≫
-          p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.val ≫
+          (CategoryTheory.Functor.morRestrict p ((CategoryTheory.Functor.pullbackFiber p x f)) ((CategoryTheory.Functor.pullbackFiber p y f)) g.unop z.val) ≫
           (comparisonY A'.unop).hom) ≫
         Functor.IsPreFibered.pullbackMap y.property (A'.unop.hom ≫ f) =
-      p.pullbackFiberMap x ((Over.map f).map g.unop) ≫
+      (CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g.unop)) ≫
         Functor.Fiber.fiberInclusion.map
           ((comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom) ≫
         Functor.IsPreFibered.pullbackMap y.property (A.unop.hom ≫ f)
     dsimp only [comparisonX, comparisonY]
     simp only [Functor.map_comp]
-    rw [Category.assoc, Category.assoc, Functor.pullbackFiberCompIso_hom_fac,
-      Functor.morRestrict_fac_assoc]
+    rw [Category.assoc, Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso_hom_fac,
+      CategoryTheory.Functor.morRestrict_fac_assoc]
     have hnX := pullbackFiberCompIso_naturality x f g.unop
     have hniX : Functor.Fiber.fiberInclusion.map
-        (Functor.pullbackFiberCompIso x f A'.unop.hom).inv ≫
-          p.pullbackFiberMap (p.pullbackFiber x f) g.unop =
-      p.pullbackFiberMap x ((Over.map f).map g.unop) ≫
+        (CategoryTheory.Functor.pullbackFiberCompIso x f A'.unop.hom).inv ≫
+          (CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g.unop) =
+      (CategoryTheory.Functor.pullbackFiberMap p x ((Over.map f).map g.unop)) ≫
         Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberCompIso x f A.unop.hom).inv := by
+          (CategoryTheory.Functor.pullbackFiberCompIso x f A.unop.hom).inv := by
       apply (cancel_epi
         (Functor.Fiber.fiberInclusion.map
-          (Functor.pullbackFiberCompIso x f A'.unop.hom).hom)).mp
+          (CategoryTheory.Functor.pullbackFiberCompIso x f A'.unop.hom).hom)).mp
       rw [← Category.assoc, ← Functor.map_comp, Iso.hom_inv_id]
-      change (𝟙 _) ≫ p.pullbackFiberMap (p.pullbackFiber x f) g.unop = _
+      change (𝟙 _) ≫ (CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g.unop) = _
       rw [Category.id_comp, ← Category.assoc, hnX,
         Category.assoc, ← Functor.map_comp, Iso.hom_inv_id]
-      change _ = p.pullbackFiberMap (p.pullbackFiber x f) g.unop ≫ 𝟙 _
+      change _ = (CategoryTheory.Functor.pullbackFiberMap p ((CategoryTheory.Functor.pullbackFiber p x f)) g.unop) ≫ 𝟙 _
       rw [Category.comp_id]
-    rw [← Category.assoc, hniX, ← Functor.pullbackFiberCompIso_hom_fac]
+    rw [← Category.assoc, hniX, ← CategoryTheory.Functor.pullbackFiberCompIso_hom_fac]
     repeat' rw [Category.assoc]
 
 private noncomputable def quotientPrestackFiberSection
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (V : BigFppfOver C S hS)
@@ -367,12 +369,12 @@ private noncomputable def quotientPrestackFiberSection
   exact (quotientPrestackEquivalence G).inverse.obj z |>.fiber
 
 private lemma quotientPrestackFiberSection_image
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (V : BigFppfOver C S hS)
     (z : (quotientPrestack G).p.Fiber V) :
-    ((Functor.fiberFunctorOfCompEq
+    ((CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_toQuotientStack G).comp_eq V).obj z).val =
       (pointwiseToQuotientStack G).obj
         ⟨V, quotientPrestackFiberSection G V z⟩ := by
@@ -384,7 +386,7 @@ private lemma quotientPrestackFiberSection_image
 /-- After an fppf covering of the test object both quotient-stack objects come from points of the
 object space, and the isomorphism sheaf becomes the slice arrow fibre of those two points. -/
 private theorem exists_covering_arrowFiberOver_iso
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -396,16 +398,16 @@ private theorem exists_covering_arrowFiberOver_iso
             Nonempty (((Over.iteratedSliceBackward V).op ⋙ arrowFiberOver G V x' y') ⋙
                 uliftFunctor.{u + 1, u} ≅
               (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
-                (quotientStack G).p.isomPresheaf x y) := by
+                (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)) := by
   classical
   let J := BigFppfOver.topology C S hS
   obtain ⟨R₁, hR₁, h₁⟩ := essImage_toQuotientStack G T x
   obtain ⟨R₂, hR₂, h₂⟩ := essImage_toQuotientStack G T y
   refine ⟨R₁ ⊓ R₂, J.intersection_covering hR₁ hR₂, fun V f hf => ?_⟩
-  let Φ := Functor.fiberFunctorOfCompEq
+  let Φ := CategoryTheory.Functor.fiberFunctorOfCompEq
     (isFibredOneMorphism_toQuotientStack G).comp_eq V
   rcases h₁ hf.1 with ⟨z₁, ⟨e₁⟩⟩
-  have h₂f : ∃ z₂, Nonempty (Φ.obj z₂ ≅ Functor.pullbackFiber (quotientStack G).p y f) ∧
+  have h₂f : ∃ z₂, Nonempty (Φ.obj z₂ ≅ CategoryTheory.Functor.pullbackFiber (quotientStack G).p y f) ∧
       (x = y → z₂ = z₁) := by
     by_cases hxy : x = y
     · subst hxy
@@ -435,7 +437,7 @@ private theorem exists_covering_arrowFiberOver_iso
 representable by an algebraic space in the fppf topology. -/
 @[stacks 044W]
 theorem isomPresheaf_locallyAlgebraicSpace
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -447,7 +449,7 @@ theorem isomPresheaf_locallyAlgebraicSpace
             IsAlgebraicSpace C V.left.obj V.left.property F ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
-                  (quotientStack G).p.isomPresheaf x y) := by
+                  (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)) := by
   obtain ⟨R, hR, hlocal⟩ := exists_covering_arrowFiberOver_iso C S hS G T x y
   refine ⟨R, hR, fun V f hf => ?_⟩
   obtain ⟨x', y', -, e⟩ := hlocal hf
@@ -461,9 +463,9 @@ that the presheaf of arrows from `x'` to `y'` has `Q` on every étale chart over
 test object, `Isom(x, y)` is an algebraic space whose structure morphism has `Q` on every étale
 chart. -/
 theorem isomPresheaf_locallyHoldsOnEveryEtaleChart
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
-    (G : GroupoidInAlgebraicSpaces C S hS B) (Q : MorphismProperty Scheme.{u})
+    (G : GroupoidInAlgebraicSpaces C S hS B) (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T)
     (hQ : ∀ (V : BigFppfOver C S hS) (x' y' : G.objects.obj.obj (Opposite.op V)),
@@ -479,7 +481,7 @@ theorem isomPresheaf_locallyHoldsOnEveryEtaleChart
             Space.HoldsOnEveryEtaleChart C V.left.obj V.left.property Q (terminal.from F) ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
-                  (quotientStack G).p.isomPresheaf x y) := by
+                  (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)) := by
   obtain ⟨R, hR, hlocal⟩ := exists_covering_arrowFiberOver_iso C S hS G T x y
   refine ⟨R, hR, fun V f hf => ?_⟩
   obtain ⟨x', y', hxy, e⟩ := hlocal hf
@@ -494,7 +496,7 @@ theorem isomPresheaf_locallyHoldsOnEveryEtaleChart
 locally of finite type is, fppf-locally on the test object, an algebraic space which is locally of
 finite type over that object. -/
 theorem isomPresheaf_locallyIsLocallyOfFiniteType
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (hs : Space.IsLocallyOfFiniteType C S hS G.source.hom)
@@ -508,7 +510,7 @@ theorem isomPresheaf_locallyIsLocallyOfFiniteType
             Space.IsLocallyOfFiniteType C V.left.obj V.left.property (terminal.from F) ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
-                  (quotientStack G).p.isomPresheaf x y) :=
+                  (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)) :=
   isomPresheaf_locallyHoldsOnEveryEtaleChart C S hS G _ T x y
     (fun V x' y' _ => Space.isLocallyOfFiniteType_arrowFiber_fst C S hS G hs V x' y')
 
@@ -521,7 +523,7 @@ open Opposite
 /-- A family in the big fppf site over `S` whose coproduct of underlying schemes is again of the
 site's size is realized by an object of the site, together with the comparison isomorphism. -/
 lemma exists_coproduct_of_contains
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {I : Type u} (U : I → BigFppfOver C S hS)
     (hU : C.Contains (∐ (fun i => (BigFppfOver.toScheme C S hS).obj (U i)))) :
     ∃ (V : BigFppfOver C S hS) (j : ∀ i, U i ⟶ V),
@@ -533,7 +535,7 @@ lemma exists_coproduct_of_contains
   let Vobj := C.obj hU
   let vmap : Vobj ⟶ C.obj hS := C.inclusion.preimage
     (show C.inclusion.obj Vobj ⟶ C.inclusion.obj (C.obj hS) from
-      Sigma.desc (fun i => C.inclusion.map (U i).hom))
+      Limits.Sigma.desc (fun i => C.inclusion.map (U i).hom))
   let V : BigFppfOver C S hS := Over.mk vmap
   have hw (i : I) :
       C.inclusion.preimage (show C.inclusion.obj (U i).left ⟶
@@ -545,7 +547,7 @@ lemma exists_coproduct_of_contains
       C.inclusion.obj Vobj from Sigma.ι X i)) (hw i)
   refine ⟨V, j, ⟨Cofan.IsColimit.mk _ (fun c => ?_) ?_ ?_⟩, Iso.refl _, ?_⟩
   · let m₀ : C.inclusion.obj Vobj ⟶ C.inclusion.obj c.pt.left :=
-      Sigma.desc (fun i => C.inclusion.map (c.inj i).left)
+      Limits.Sigma.desc (fun i => C.inclusion.map (c.inj i).left)
     let m : Vobj ⟶ c.pt.left := C.inclusion.preimage m₀
     have hm : m ≫ c.pt.hom = vmap := by
       apply C.inclusion.map_injective
@@ -560,7 +562,7 @@ lemma exists_coproduct_of_contains
     apply C.inclusion.map_injective
     change C.inclusion.map (C.inclusion.preimage (X := (U i).left) (Y := Vobj) (Sigma.ι X i) ≫
       C.inclusion.preimage (X := Vobj) (Y := c.pt.left)
-        (Sigma.desc (fun i => C.inclusion.map (c.inj i).left))) = _
+        (Limits.Sigma.desc (fun i => C.inclusion.map (c.inj i).left))) = _
     rw [Functor.map_comp, Functor.map_preimage, Functor.map_preimage, Sigma.ι_comp_desc]
   · intro c m hm
     apply Over.OverMorphism.ext
@@ -570,7 +572,7 @@ lemma exists_coproduct_of_contains
     have hi := congrArg (fun f : U i ⟶ c.pt => C.inclusion.map f.left) (hm i)
     change Sigma.ι X i ≫ C.inclusion.map m.left = Sigma.ι X i ≫
       C.inclusion.map (C.inclusion.preimage (X := Vobj) (Y := c.pt.left)
-        (Sigma.desc (fun i => C.inclusion.map (c.inj i).left)))
+        (Limits.Sigma.desc (fun i => C.inclusion.map (c.inj i).left)))
     rw [Functor.map_preimage, Sigma.ι_comp_desc]
     change C.inclusion.map (C.inclusion.preimage (X := (U i).left) (Y := Vobj)
       (Sigma.ι X i) ≫ m.left) = _ at hi
@@ -583,23 +585,23 @@ lemma exists_coproduct_of_contains
 /-- A family of the big fppf site over `S` whose image in schemes is an fppf covering is an
 fppf covering family of the underlying category. -/
 private lemma isFppfCovering_of_presieve₀_mem
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {V : BigFppfOver C S hS} (E : PreZeroHypercover.{u + 1} V)
     (hE : (E.map (BigFppfOver.toScheme C S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj V)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj V)) :
     IsFppfCovering (κ := C.cutoff) ⟨V.left, E.map (Over.forget (C.obj hS))⟩ := by
   change (E.map (Over.forget (C.obj hS))).presieve₀ ∈
-    Scheme.fppfPrecoverage.comap C.inclusion V.left
+    AlgebraicGeometry.Scheme.fppfPrecoverage.comap C.inclusion V.left
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
   exact hE
 
 /-- A family of the big fppf site over `S` whose image in schemes is an fppf covering generates a
 covering sieve. -/
 lemma sieve_mem_of_fppf
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {V : BigFppfOver C S hS} (E : PreZeroHypercover.{u + 1} V)
     (hE : (E.map (BigFppfOver.toScheme C S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj V)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme C S hS).obj V)) :
     E.sieve₀ ∈ BigFppfOver.topology C S hS V := by
   let D := E.map (Over.forget (C.obj hS))
   have hD : IsFppfCovering ⟨V.left, D⟩ := isFppfCovering_of_presieve₀_mem C S hS E hE
@@ -620,7 +622,7 @@ lemma sieve_mem_of_fppf
 /-- The summands of a coproduct inside the big fppf site over `S` form a covering by
 monomorphisms with empty pairwise intersections. -/
 lemma coproduct_cover
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {I : Type u} (X : I → BigFppfOver C S hS)
     (V : BigFppfOver C S hS) (j : ∀ i, X i ⟶ V)
     (e : (∐ (fun i => (BigFppfOver.toScheme C S hS).obj (X i))) ≅
@@ -639,19 +641,19 @@ lemma coproduct_cover
     exact T.mono_of_mono_map inferInstance
   · let E : PreZeroHypercover.{u + 1} V :=
       { I₀ := ULift.{u + 1} I, X := fun i => X i.down, f := fun i => j i.down }
-    have hE : (E.map T).presieve₀ ∈ Scheme.fppfPrecoverage (T.obj V) := by
-      rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage,
-        Scheme.ofArrows_mem_precoverage_iff]
+    have hE : (E.map T).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (T.obj V) := by
+      rw [PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.fppfPrecoverage,
+        AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
       constructor
       · intro t
         obtain ⟨t, rfl⟩ := e.hom.homeomorph.surjective t
-        obtain ⟨⟨i, x⟩, rfl⟩ := (sigmaMk A).surjective t
+        obtain ⟨⟨i, x⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk A).surjective t
         refine ⟨ULift.up i, x, ?_⟩
         change T.map (j i) x = _
-        rw [← he i, Scheme.Hom.comp_apply, sigmaMk_mk]
+        rw [← he i, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.sigmaMk_mk]
         rfl
       · intro i
-        change Flat (T.map (j i.down)) ∧ LocallyOfFinitePresentation (T.map (j i.down))
+        change AlgebraicGeometry.Flat (T.map (j i.down)) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (T.map (j i.down))
         rw [← he i.down]
         constructor <;> infer_instance
     have hh := sieve_mem_of_fppf C S hS E hE
@@ -666,7 +668,7 @@ lemma coproduct_cover
     have hh : T.map a ≫ Sigma.ι A i = T.map b ≫ Sigma.ι A k := by
       apply (cancel_mono e.hom).mp
       rw [Category.assoc, he i, Category.assoc, he k, ← T.map_comp, ← T.map_comp, hab]
-    have : IsEmpty (T.obj Y) := isEmpty_of_commSq_sigmaι_of_ne ⟨hh⟩ hik
+    have : IsEmpty (T.obj Y) := AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hh⟩ hik
     exact BigFppfOver.bot_mem_topology Y this
 
 /-- Smallness of the sections of a sheaf is local on a covering sieve, over a small site. -/
@@ -701,12 +703,12 @@ private theorem small_of_locally_small_on_sieve
 /-- Every covering sieve of the big fppf site over `S` contains a size-bounded fppf covering
 family of the underlying scheme. -/
 theorem exists_small_fppf_refinement_in_sieve
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {T : BigFppfOver C S hS} {R : Sieve T}
     (hR : R ∈ BigFppfOver.topology C S hS T) :
     ∃ W : FppfCovering.{u} (C.inclusion.obj T.left),
-      Cardinal.mk W.ι ≤ (C.inclusion.obj T.left).size ∧
-      (∀ j, Scheme.size (W.X j) ≤ (C.inclusion.obj T.left).size) ∧
+      Cardinal.mk W.ι ≤ (AlgebraicGeometry.Scheme.size (C.inclusion.obj T.left)) ∧
+      (∀ j, Scheme.size (W.X j) ≤ (AlgebraicGeometry.Scheme.size (C.inclusion.obj T.left))) ∧
       ∀ j (hWsite : C.Contains (W.X j)), (Sieve.overEquiv T R)
         (C.inclusion.preimage (X := C.obj hWsite) (W.f j)) := by
   let Rbase : Sieve T.left := Sieve.overEquiv T R
@@ -715,11 +717,11 @@ theorem exists_small_fppf_refinement_in_sieve
     exact (C.topology.mem_over_iff R).mp hR
   obtain ⟨E₀, hE₀, hle⟩ := Space.exists_covering_refining_sieve C hRbase
   have hE₀_ambient : (E₀.map C.inclusion).presieve₀ ∈
-      Scheme.fppfPrecoverage (C.inclusion.obj T.left) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (C.inclusion.obj T.left) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact (Precoverage.mem_comap_iff).mp (C.isFppfCovering_of_isCovering hE₀)
   have hE₀_fields := by
-    simpa only [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] using
+    simpa only [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] using
       hE₀_ambient
   let 𝒞 : FppfCovering (C.inclusion.obj T.left) := {
     ι := (E₀.map C.inclusion).I₀
@@ -873,14 +875,14 @@ by monomorphisms with empty pairwise intersections are isomorphic. -/
 theorem exists_iso_of_disjoint_cover
     {D : Type v} [Category.{w} D] {E : Type*} [Category E]
     (J : GrothendieckTopology D) (p : E ⥤ D) [p.IsFibered]
-    (hp : ∀ U x y, p.IsMorSheaf J U x y) (hpg : p.IsFiberedInGroupoids)
+    (hp : ∀ U x y, (CategoryTheory.Functor.IsMorSheaf p J U x y)) (hpg : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {K : Type*} (X : K → D) (V : D) (j : ∀ i, X i ⟶ V)
     (hm : ∀ i, Mono (j i)) (hj : Sieve.ofArrows X j ∈ J V)
     (hd : ∀ {i k}, i ≠ k → ∀ {Y : D} (a : Y ⟶ X i) (b : Y ⟶ X k),
       a ≫ j i = b ≫ j k → ⊥ ∈ J Y)
     (x y : p.Fiber V)
-    (hxy : ∀ i, Nonempty (Functor.pullbackFiber p x (j i) ≅
-      Functor.pullbackFiber p y (j i))) : Nonempty (x ≅ y) := by
+    (hxy : ∀ i, Nonempty (CategoryTheory.Functor.pullbackFiber p x (j i) ≅
+      CategoryTheory.Functor.pullbackFiber p y (j i))) : Nonempty (x ≅ y) := by
   classical
   let Z : K → Over V := fun i => Over.mk (j i)
   let W : Over V := Over.mk (𝟙 V)
@@ -899,23 +901,23 @@ theorem exists_iso_of_disjoint_cover
     apply (J.mem_over_iff _).mpr
     simpa using hd hil a.left b.left (congrArg (fun q => q.left) hab)
   obtain ⟨m, -⟩ := exists_section_of_disjoint_cover (J.over V) Z W k hm' hj' hd'
-    (p.morPresheaf x y) (hp V x y) (fun i => (hxy i).some.hom)
+    ((CategoryTheory.Functor.morPresheaf p x y)) (hp V x y) (fun i => (hxy i).some.hom)
   have : IsGroupoid (p.Fiber V) := hpg.fiber_isGroupoid V
-  exact ⟨(Functor.pullbackFiberIdIso x).symm ≪≫ asIso m ≪≫ Functor.pullbackFiberIdIso y⟩
+  exact ⟨(CategoryTheory.Functor.pullbackFiberIdIso x).symm ≪≫ asIso m ≪≫ CategoryTheory.Functor.pullbackFiberIdIso y⟩
 
 /-- An object of a fibre of the quotient stack in the essential image of the stackification map
 is presented by a point of the object space. -/
 theorem presented_of_essImage_toQuotientStack
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {T V : BigFppfOver C S hS} {f : V ⟶ T} {x : (quotientStack G).p.Fiber T}
-    (h : (Functor.fiberFunctorOfCompEq
+    (h : (CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_toQuotientStack G).comp_eq V).essImage
-      (Functor.pullbackFiber (quotientStack G).p x f)) :
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f)) :
     ∃ a : G.objects.obj.obj (op V), Nonempty
       ((pointwiseToQuotientStackFiber G V).obj a ≅
-        Functor.pullbackFiber (quotientStack G).p x f) := by
+        CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) := by
   obtain ⟨a, ⟨e⟩⟩ := h
   rcases a with ⟨⟨V', a⟩, ha⟩
   change V' = V at ha
@@ -925,7 +927,7 @@ theorem presented_of_essImage_toQuotientStack
 /-- An object of a quotient stack comes from a point of the object space over every member of
 some covering of the test object. -/
 theorem exists_presented_pullback
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -934,14 +936,14 @@ theorem exists_presented_pullback
       ∀ ⦃V⦄ (f : V ⟶ T), R f →
         ∃ a : G.objects.obj.obj (op V), Nonempty
           ((pointwiseToQuotientStackFiber G V).obj a ≅
-            Functor.pullbackFiber (quotientStack G).p x f) := by
+            CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) := by
   obtain ⟨R, hR, hl⟩ := essImage_toQuotientStack G T x
   exact ⟨R, hR, fun V f hf => presented_of_essImage_toQuotientStack C S hS G (hl hf)⟩
 
 /-- Points of the object space presenting an object of a quotient stack over the members of a
 covering by monomorphisms with empty pairwise intersections glue to one over the total object. -/
 theorem presented_pullback_of_disjoint_cover
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {K : Type*} (X : K → BigFppfOver C S hS)
@@ -955,10 +957,10 @@ theorem presented_pullback_of_disjoint_cover
     (x : (quotientStack G).p.Fiber T)
     (hl : ∀ i, ∃ a : G.objects.obj.obj (op (X i)), Nonempty
       ((pointwiseToQuotientStackFiber G (X i)).obj a ≅
-        Functor.pullbackFiber (quotientStack G).p x (fi i))) :
+        CategoryTheory.Functor.pullbackFiber (quotientStack G).p x (fi i))) :
     ∃ a : G.objects.obj.obj (op V), Nonempty
       ((pointwiseToQuotientStackFiber G V).obj a ≅
-        Functor.pullbackFiber (quotientStack G).p x f) := by
+        CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) := by
   classical
   choose ai ei using hl
   obtain ⟨a, ha⟩ := exists_section_of_disjoint_cover
@@ -971,25 +973,25 @@ theorem presented_pullback_of_disjoint_cover
     (Over.mk (j i)) ≪≫
     eqToIso (congrArg (pointwiseToQuotientStackFiber G (X i)).obj (ha i)) ≪≫
     (ei i).some ≪≫ ?_⟩
-  exact (Functor.pullbackFiberCompIso' x f (j i) (fi i) (hfi i)).symm
+  exact (CategoryTheory.Functor.pullbackFiberCompIso' x f (j i) (fi i) (hfi i)).symm
 
 /-- Two objects of a quotient stack both come from points of the object space over a single
 surjective, flat, locally finitely presented member of a covering of the test object. -/
 theorem exists_single_cover_presented_pair
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T) :
     ∃ (V : BigFppfOver C S hS) (f : V ⟶ T),
-      Flat (C.inclusion.map f.left) ∧
-      LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
-      Surjective (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.Flat (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left) ∧
+      AlgebraicGeometry.Surjective (C.inclusion.map f.left) ∧
       ∃ a b : G.objects.obj.obj (op V),
         Nonempty ((pointwiseToQuotientStackFiber G V).obj a ≅
-          Functor.pullbackFiber (quotientStack G).p x f) ∧
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) ∧
         Nonempty ((pointwiseToQuotientStackFiber G V).obj b ≅
-          Functor.pullbackFiber (quotientStack G).p y f) := by
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p y f) := by
   classical
   obtain ⟨Rx, hRx, hx⟩ := exists_presented_pullback C S hS G T x
   obtain ⟨Ry, hRy, hy⟩ := exists_presented_pullback C S hS G T y
@@ -1003,13 +1005,13 @@ theorem exists_single_cover_presented_pair
     have hi := hmem i (hW i)
     rwa [Sieve.overEquiv_iff] at hi
   have hsum : C.Contains (∐ (fun i => (BigFppfOver.toScheme C S hS).obj (Wi i))) :=
-    (schemeSize_coproduct_le W.X T.left.obj.size T.left.obj.aleph0_le_size hcard
+    (schemeSize_coproduct_le W.X (AlgebraicGeometry.Scheme.size T.left.obj) (AlgebraicGeometry.Scheme.aleph0_le_size T.left.obj) hcard
       hsize).trans_lt T.left.property
   obtain ⟨V, j, ⟨hV⟩, e, he⟩ := exists_coproduct_of_contains C S hS Wi hsum
   obtain ⟨hm, hj, hd⟩ := coproduct_cover C S hS Wi V j e he
   let f : V ⟶ T := Cofan.IsColimit.desc hV fi
   have hfac i : j i ≫ f = fi i := Cofan.IsColimit.fac hV fi i
-  have hmap : e.hom ≫ C.inclusion.map f.left = Sigma.desc W.f := by
+  have hmap : e.hom ≫ C.inclusion.map f.left = Limits.Sigma.desc W.f := by
     apply Sigma.hom_ext
     intro i
     rw [← Category.assoc, he i]
@@ -1018,24 +1020,24 @@ theorem exists_single_cover_presented_pair
     change C.inclusion.map (j i ≫ f).left = _
     rw [hfac, Sigma.ι_comp_desc]
     exact C.inclusion.map_preimage (X := C.obj (hW i)) (Y := T.left) (W.f i)
-  let : ∀ i, Flat (W.f i) := W.flat
-  let : ∀ i, LocallyOfFinitePresentation (W.f i) := W.lfp
-  have hfFlat : Flat (C.inclusion.map f.left) := by
-    let : MorphismProperty.RespectsIso (@Flat.{u}) := Flat.isStableUnderBaseChange.respectsIso
-    apply (MorphismProperty.cancel_left_of_respectsIso (@Flat.{u}) e.hom _).mp
+  let : ∀ i, AlgebraicGeometry.Flat (W.f i) := W.flat
+  let : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (W.f i) := W.lfp
+  have hfFlat : AlgebraicGeometry.Flat (C.inclusion.map f.left) := by
+    let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) := AlgebraicGeometry.Flat.isStableUnderBaseChange.respectsIso
+    apply (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat.{u}) e.hom _).mp
     rw [hmap]
     infer_instance
-  have hfLfp : LocallyOfFinitePresentation (C.inclusion.map f.left) := by
-    let : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-    let : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
-      locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
+  have hfLfp : AlgebraicGeometry.LocallyOfFinitePresentation (C.inclusion.map f.left) := by
+    let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+    let : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+      AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.respectsIso
     apply (MorphismProperty.cancel_left_of_respectsIso
-      (@LocallyOfFinitePresentation.{u}) e.hom _).mp
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) e.hom _).mp
     rw [hmap]
-    exact IsZariskiLocalAtSource.sigmaDesc
-      (P := @LocallyOfFinitePresentation.{u}) (fun i => W.lfp i)
-  have hfSurj : Surjective (C.inclusion.map f.left) := by
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) (fun i => W.lfp i)
+  have hfSurj : AlgebraicGeometry.Surjective (C.inclusion.map f.left) := by
     constructor
     intro t
     obtain ⟨i, a, ha⟩ := W.jointly_surjective t
@@ -1055,32 +1057,32 @@ theorem exists_single_cover_presented_pair
 for every `f : V ⟶ T` over which both `x` and `y` come from points of the object space, the
 product of `F` with the presheaf represented by `f` is an algebraic space. -/
 theorem exists_shrunk_isomPresheaf
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T) :
-    let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
+    let I := (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)
     ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
       Presheaf.IsSheaf (BigFppfOver.topology C T.left.obj T.left.property) F ∧
       (∃ e : ∀ U, I.obj U ≃ F.obj U,
         ∀ ⦃U V⦄ (f : U ⟶ V) (z : I.obj U), e V (I.map f z) = F.map f (e U z)) ∧
       ∀ (V : BigFppfOver C S hS) (f : V ⟶ T) (a b : G.objects.obj.obj (op V)),
         ((pointwiseToQuotientStackFiber G V).obj a ≅
-          Functor.pullbackFiber (quotientStack G).p x f) →
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p x f) →
         ((pointwiseToQuotientStackFiber G V).obj b ≅
-          Functor.pullbackFiber (quotientStack G).p y f) →
+          CategoryTheory.Functor.pullbackFiber (quotientStack G).p y f) →
         IsAlgebraicSpace C T.left.obj T.left.property (yoneda.obj (Over.mk f.left) ⨯ F) := by
   classical
   dsimp only
-  let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
+  let I := (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)
   obtain ⟨R, hR, hRlocal⟩ := isomPresheaf_locallyAlgebraicSpace C S hS G T x y
   let p := (quotientStack G).p
   let J := BigFppfOver.topology C S hS
-  let P := p.isomPresheaf x y
+  let P := (CategoryTheory.Functor.isomPresheaf p x y)
   let : LocallySmall.{u} (BigFppfOver C S hS) := inferInstance
-  have hpStack : p.IsStack J := isStack_quotientStack G
-  have hpGroupoid : p.IsFiberedInGroupoids := isFiberedInGroupoids_quotientStack G
+  have hpStack : (CategoryTheory.Functor.IsStack p J) := isStack_quotientStack G
+  have hpGroupoid : (CategoryTheory.Functor.IsFiberedInGroupoids p) := isFiberedInGroupoids_quotientStack G
   let : p.IsFibered := hpGroupoid.isFibered
   have hP : Presheaf.IsSheaf (J.over T) P :=
     (Presheaf.isSheaf_of_iso_iff (isomPresheafIsoMorPresheaf p hpGroupoid x y)).2
@@ -1191,12 +1193,12 @@ of `Type u` which is an algebraic space: the hom sets of the stackification are 
 `Isom(x, y)` itself takes values one universe up. -/
 @[stacks 04TB]
 theorem isAlgebraicSpace_isomPresheaf
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS)
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T) :
-    let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
+    let I := (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)
     ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace C T.left.obj T.left.property F ∧
         ∃ e : ∀ U, I.obj U ≃ F.obj U,
@@ -1212,10 +1214,10 @@ theorem isAlgebraicSpace_isomPresheaf
   let E : PreZeroHypercover.{u + 1} (Over.mk (𝟙 T.left)) :=
     PreZeroHypercover.singleton (Over.homMk f.left : Over.mk f.left ⟶ Over.mk (𝟙 T.left))
   have hEfppf : (E.map (BigFppfOver.toScheme C T.left.obj T.left.property)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme C T.left.obj T.left.property).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme C T.left.obj T.left.property).obj
         (Over.mk (𝟙 T.left))) := by
-    rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage,
-      Scheme.ofArrows_mem_precoverage_iff]
+    rw [PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.fppfPrecoverage,
+      AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     constructor
     · intro t
       obtain ⟨z, hz⟩ := hfSurj.surj t
@@ -1237,3 +1239,4 @@ end Global
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

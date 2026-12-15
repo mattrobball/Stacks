@@ -51,22 +51,24 @@ vacuous on an empty source.
 * [Stacks Project, Tag 02G1](https://stacks.math.columbia.edu/tag/02G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02G1.** The sheaf of relative differentials of a morphism smooth of
 relative dimension one is finite locally free of rank one: it is finite locally free, and the
 rank of its stalk at any point is the local dimension of the fibre there, namely one. -/
 public theorem Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Scheme.Hom.relativeDifferentials f) 1 := by
-  have _ : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+  have _ : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
   have hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
       (Scheme.Hom.relativeDifferentials f) :=
     Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
@@ -84,10 +86,10 @@ public theorem Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials
 the relative differentials are finite locally free of rank one, so their first Fitting ideal is
 the unit ideal. -/
 public theorem isEmpty_relativeSingularIdeal_subscheme_of_smoothOfRelativeDimension_one
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] :
     IsEmpty (relativeSingularIdeal f).subscheme := by
-  have _ : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have _ : LocallyOfFiniteType f := by
+  have _ : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
+  have _ : AlgebraicGeometry.LocallyOfFiniteType f := by
     refine ⟨?_⟩
     intro U hU V hV e
     exact RingHom.FiniteType.of_finitePresentation (f.finitePresentation_appLE hU hV e)
@@ -106,9 +108,9 @@ at-worst-nodal of relative dimension one: it is syntomic with one-dimensional fi
 relative singular subscheme is empty, hence unramified over the base. -/
 @[stacks 0CD7]
 public theorem isAtWorstNodalOfRelativeDimensionOne_of_smoothOfRelativeDimension
-    {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] :
     IsAtWorstNodalOfRelativeDimensionOne f := by
-  let _ : Smooth f := SmoothOfRelativeDimension.smooth 1 f
+  let _ : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
   let _ := isEmpty_relativeSingularIdeal_subscheme_of_smoothOfRelativeDimension_one f
   exact ⟨⟨syntomic_of_smooth f, fiberDimensionAt_eq_of_smoothOfRelativeDimension f 1⟩,
     ⟨fun x => isEmptyElim x⟩⟩
@@ -116,3 +118,4 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_of_smoothOfRelativeDimension
 end AlgebraicGeometry
 
 end
+end Stacks

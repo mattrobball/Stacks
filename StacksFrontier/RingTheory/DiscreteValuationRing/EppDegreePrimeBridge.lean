@@ -92,11 +92,13 @@ the perfect core need not be finite over `κ_A`; see
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u uA uB uC uK uL uF uD₁ uD₂ v
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **A `K`-algebra decomposition of the reduced base change is a `K₁`-algebra decomposition.**
 
@@ -478,3 +480,4 @@ theorem exists_finite_normal_baseChange_forall_reducedFactor_mem_fieldRange
     (fun y hy => ⟨hint y hy, hrep y hy⟩) x hx
 
 end IsDiscreteValuationRing
+end Stacks

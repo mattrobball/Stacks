@@ -54,8 +54,8 @@ universe u
 namespace Stacks.AdicTower
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {Xn : ℕ → Scheme.{u}}
-  (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 /-! ### Local Noetherianity of the tower -/
 
@@ -67,7 +67,7 @@ lemma isLocallyNoetherian_zero [IsNoetherianRing A] [IsProper (q 0)] :
 
 /-- The ring of the affine base `S_{n+1}` is Noetherian. -/
 lemma isNoetherianRing_sections_adicThickening [IsNoetherianRing A] (n : ℕ) :
-    IsNoetherianRing Γ(adicThickening A I n, ⊤) :=
+    IsNoetherianRing Γ(AlgebraicGeometry.adicThickening A I n, ⊤) :=
   IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
 
 include hcart in
@@ -78,7 +78,7 @@ lemma isLocallyNoetherian_succ [IsNoetherianRing A] [IsProper (q 0)] (n : ℕ) :
     IsLocallyNoetherian (Xn (n + 1)) := by
   have : IsLocallyNoetherian (Xn 0) := isLocallyNoetherian_zero q
   have : IsClosedImmersion (incl t (n + 1)) := isClosedImmersion_incl q t hcart (n + 1)
-  have : IsNoetherianRing Γ(adicThickening A I (n + 1), ⊤) :=
+  have : IsNoetherianRing Γ(AlgebraicGeometry.adicThickening A I (n + 1), ⊤) :=
     isNoetherianRing_sections_adicThickening (n + 1)
   refine ⟨fun U => ?_⟩
   have : IsNoetherianRing Γ(Xn 0, incl t (n + 1) ⁻¹ᵁ (U : (Xn (n + 1)).Opens)) :=
@@ -109,16 +109,16 @@ include hcart in
 structure sheaf is coherent, and the direct image of the coherent `𝒪_{Xₙ}` along the finite
 morphism `tₙ` is coherent by [Stacks, Tag 01Y6]. -/
 lemma isCoherent_transitionIdeal [IsNoetherianRing A] [IsProper (q 0)] (n : ℕ) :
-    (transitionIdeal t n).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (transitionIdeal t n)) := by
   have : IsLocallyNoetherian (Xn (n + 1)) := isLocallyNoetherian_succ q t hcart n
   have : IsLocallyNoetherian (Xn n) := isLocallyNoetherian_tower q t hcart n
   have : IsClosedImmersion (t n) := isClosedImmersion_transition q t hcart n
-  have : (SheafOfModules.unit (Xn (n + 1)).ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (Xn (n + 1)).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent (Xn (n + 1))
-  have : (SheafOfModules.unit (Xn n).ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (Xn n).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent (Xn n)
-  have : ((SheafOfModules.pushforward (Scheme.Hom.toRingCatSheafHom (t n))).obj
-      (SheafOfModules.unit (Xn n).ringCatSheaf)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((SheafOfModules.pushforward (Scheme.Hom.toRingCatSheafHom (t n))).obj
+      (SheafOfModules.unit (Xn n).ringCatSheaf))) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
       (t n) (SheafOfModules.unit (Xn n).ringCatSheaf)
   exact AlgebraicGeometry.isCoherent_kernel
@@ -130,9 +130,9 @@ second paragraph of the proof of [Stacks, Tag 089A]: the transition kernel is co
 and annihilated by the ideal of `X₀`, so its inverse image on the locally Noetherian `X₀` is
 coherent. -/
 lemma isCoherent_transitionKernel [IsNoetherianRing A] [IsProper (q 0)] (n : ℕ) :
-    (transitionKernel t n).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (transitionKernel t n)) := by
   have : IsLocallyNoetherian (Xn 0) := isLocallyNoetherian_zero q
-  have : (transitionIdeal t n).IsCoherent := isCoherent_transitionIdeal q t hcart n
+  have : (Root.SheafOfModules.IsCoherent (transitionIdeal t n)) := isCoherent_transitionIdeal q t hcart n
   exact AlgebraicGeometry.isCoherent_pullback (incl t (n + 1)) (transitionIdeal t n)
 
 end Stacks.AdicTower

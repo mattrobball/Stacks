@@ -28,9 +28,11 @@ separately record the pointwise assertion and the independent global consequence
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,15 +40,15 @@ universe u
 descends along a morphism which is flat at that point. -/
 @[stacks 05AW "pointwise statement"]
 public theorem isGeometricallyRegularAt_of_flatAt {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Spec (.of k))
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (x : X)
     (hX : IsGeometricallyRegularAt (f ≫ g) x)
     (hf : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x) :
     IsGeometricallyRegularAt g (f x) := by
-  let stalkAlg {Z : Scheme.{u}} (h : Z ⟶ Spec (.of k)) (z : Z) : Algebra k (Z.presheaf.stalk z) :=
-    let : Algebra k ((Spec (.of k)).presheaf.stalk (h.base z)) :=
-      StructureSheaf.stalkAlgebra k (h.base z)
-    ((h.stalkMap z).hom.comp (algebraMap k ((Spec (.of k)).presheaf.stalk (h.base z)))).toAlgebra
+  let stalkAlg {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of k)) (z : Z) : Algebra k (Z.presheaf.stalk z) :=
+    let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (h.base z)) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (h.base z)
+    ((h.stalkMap z).hom.comp (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (h.base z)))).toAlgebra
   let : Algebra k (Y.presheaf.stalk (f x)) := stalkAlg g (f x)
   let : Algebra k (X.presheaf.stalk x) := stalkAlg (f ≫ g) x
   let : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
@@ -54,7 +56,7 @@ public theorem isGeometricallyRegularAt_of_flatAt {k : Type u} [Field k]
   have : IsScalarTower k (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra]
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl)
   have : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     RingHom.flat_algebraMap_iff.mp (by
@@ -73,12 +75,13 @@ public theorem isGeometricallyRegularAt_of_flatAt {k : Type u} [Field k]
 geometrically regular scheme over a field is geometrically regular. -/
 @[stacks 05AW "global statement"]
 public theorem isGeometricallyRegular_of_flat_surjective {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Spec (.of k))
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f] [Surjective f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f]
     (hX : IsGeometricallyRegular (f ≫ g)) :
     IsGeometricallyRegular g := by
   intro y
   obtain ⟨x, rfl⟩ := f.surjective y
-  exact isGeometricallyRegularAt_of_flatAt f g x (hX x) (Flat.stalkMap f x)
+  exact isGeometricallyRegularAt_of_flatAt f g x (hX x) (AlgebraicGeometry.Flat.stalkMap f x)
 
 end AlgebraicGeometry
+end Stacks

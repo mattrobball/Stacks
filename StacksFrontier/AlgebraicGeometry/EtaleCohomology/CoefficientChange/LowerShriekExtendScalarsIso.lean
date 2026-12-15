@@ -30,7 +30,7 @@ that the projection formula intertwines the actions of `Λ₂`
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -663,7 +663,7 @@ theorem isIso_derivedDirectImageUnboundedExtendScalarsMap [QuasiCompact g] [Quas
     have : IsIso (directImageExtendScalarsProjection φ g E) := by
       dsimp only [directImageExtendScalarsProjection]
       infer_instance
-    exact isIso_mateEquiv_symm_app (adj₁ := etaleModuleDerivedExtendRestrictAdj.{u, r} φ X)
+    exact CategoryTheory.isIso_mateEquiv_symm_app (adj₁ := etaleModuleDerivedExtendRestrictAdj.{u, r} φ X)
       (adj₂ := etaleModuleDerivedExtendRestrictAdj.{u, r} φ Y)
       (α := (etaleModuleDerivedDirectImageUnboundedRestrictScalarsIso.{u, r} φ g).inv)
       (π := directImageExtendScalarsProjection φ g)
@@ -683,7 +683,7 @@ theorem isIso_derivedLowerShriekUnboundedExtendScalarsMap
       CohomologyCommutesWithBaseChange.{u, r} p)
     (h03SC : CurveTorsionCohomologyStatement.{u, r})
     (hΛ₁ : ∀ x : Λ₁, ∃ n : ℕ, 0 < n ∧ (n : Λ₁) * x = 0)
-    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) :
+    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     IsIso (derivedLowerShriekUnboundedExtendScalarsMap.{u, r} φ f j) := by
   -- given by its term: in this module's import closure instance search for
   -- `QuasiSeparated j.toBase` runs out of heartbeats
@@ -708,7 +708,7 @@ theorem nonempty_derivedLowerShriekUnboundedExtendScalarsIso
       CohomologyCommutesWithBaseChange.{u, r} p)
     (h03SC : CurveTorsionCohomologyStatement.{u, r})
     (hΛ₁ : ∀ x : Λ₁, ∃ n : ℕ, 0 < n ∧ (n : Λ₁) * x = 0)
-    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : CompactificationOf (Over.mk f)) :
+    {X Y : Scheme.{u}} [CompactSpace Y] (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     Nonempty (derivedLowerShriekUnbounded.{u, r} f j Λ₁ ⋙ etaleModuleDerivedExtendScalars.{u, r} φ
         Y ≅
       etaleModuleDerivedExtendScalars.{u, r} φ X ⋙ derivedLowerShriekUnbounded.{u, r} f j Λ₂) :=

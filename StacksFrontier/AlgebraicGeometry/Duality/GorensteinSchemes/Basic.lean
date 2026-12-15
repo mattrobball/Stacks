@@ -33,28 +33,31 @@ conjunction in the source.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is Gorenstein if it is locally Noetherian and all of its local rings are
 Gorenstein. -/
 @[stacks 0AWW]
-public class IsGorenstein (X : Scheme.{u}) : Prop extends IsLocallyNoetherian X where
+public class IsGorenstein (X : AlgebraicGeometry.Scheme.{u}) : Prop extends AlgebraicGeometry.IsLocallyNoetherian X where
   /-- The local ring at every point is Gorenstein. -/
   isGorensteinLocalRing (x : X) :
-    letI : IsLocallyNoetherian X := toIsLocallyNoetherian
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := toIsLocallyNoetherian
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x)
 
 /-- A scheme is Gorenstein exactly when it admits a locally Noetherian structure for which
 all its local rings are Gorenstein. -/
 @[simp]
-public theorem isGorenstein_iff (X : Scheme.{u}) :
+public theorem isGorenstein_iff (X : AlgebraicGeometry.Scheme.{u}) :
     IsGorenstein X ↔
-      ∃ h : IsLocallyNoetherian X,
-        letI : IsLocallyNoetherian X := h
+      ∃ h : AlgebraicGeometry.IsLocallyNoetherian X,
+        letI : AlgebraicGeometry.IsLocallyNoetherian X := h
         ∀ x : X, Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) :=
   ⟨fun h => ⟨h.toIsLocallyNoetherian, h.isGorensteinLocalRing⟩,
     fun ⟨hN, hG⟩ => { toIsLocallyNoetherian := hN, isGorensteinLocalRing := hG }⟩
 
 end AlgebraicGeometry
+end Stacks

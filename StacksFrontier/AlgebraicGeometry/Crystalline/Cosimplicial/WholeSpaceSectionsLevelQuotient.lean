@@ -64,6 +64,7 @@ which is carried because nothing in the tree derives it.
 * [Stacks Project, Tag 07JB](https://stacks.math.columbia.edu/tag/07JB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -73,7 +74,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -153,15 +154,15 @@ theorem surjective_wholeSpaceSectionsVal (hM : IsSurjectiveComparison Fc.obj.val
 `p^{N+e}` of `D(n)`; the two agree because that element is the image of the integer. -/
 theorem nsmul_pow_wholeSpaceSectionsLevel_eq_zero (n e : ℕ)
     (z : Fc.obj.val.obj (op (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj e))) :
-    (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) • z = 0 := by
+    (S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) • z = 0 := by
   have h : ∀ w : (wholeSpaceLevelScalars hp n).levelSections Fc e,
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         ((wholeSpaceSystemEnvelope hp n).ring : Type u)) • w = 0 := by
     intro w
     rw [Nat.cast_pow]
     exact pow_smul_eq_zero_wholeSpaceLevelSections hp n e Fc w
   exact (Nat.cast_smul_eq_nsmul ((wholeSpaceSystemEnvelope hp n).ring : Type u)
-    (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+    (S.p ^ (uniformLevel (affineSituation S hp) + e))
     (show (wholeSpaceLevelScalars hp n).levelSections Fc e from z)).symm.trans (h z)
 
 /-- **The kernel clause of the crystal property, on the sections of `ℱ`.**
@@ -175,7 +176,7 @@ what the footnote at [Stacks, Lemma 60.19.3, Tag 07LF] says cannot be dispensed 
 theorem exists_nsmul_of_levelRestrict_eq_zero (n e : ℕ)
     (y : Fc.obj.val.obj (op (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj (e + 1))))
     (h : Fc.obj.val.map (levelDrop hp n e).op y = 0) :
-    ∃ z, y = (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) • z := by
+    ∃ z, y = (S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) • z := by
   have := isAffine_target_wholeSpaceSystem hp n (e + 1)
   have := isAffine_target_wholeSpaceSystem hp n e
   exact (crysRestrict_eq_zero_iff_exists_nsmul Fc.obj (levelDrop hp n e)
@@ -192,7 +193,7 @@ theorem exists_wholeSpaceSectionsVal_eq_nsmul (hM : IsSurjectiveComparison Fc.ob
     (m : wholeSpaceSections hp Fc ⦋n⦌) (h : wholeSpaceSectionsVal hp Fc m e = 0) :
     ∃ u : wholeSpaceSections hp Fc ⦋n⦌,
       wholeSpaceSectionsVal hp Fc m (e + 1) =
-        (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) •
+        (S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) •
           wholeSpaceSectionsVal hp Fc u (e + 1) := by
   have hres : Fc.obj.val.map (levelDrop hp n e).op
       (wholeSpaceSectionsVal hp Fc m (e + 1)) = 0 :=
@@ -215,12 +216,12 @@ theorem mem_pow_smul_top_iff_wholeSpaceSectionsVal_eq_zero
     (hM : IsSurjectiveComparison Fc.obj.val) (n e : ℕ) (x : wholeSpaceSections hp Fc ⦋n⦌) :
     x ∈ (DividedPowers.pAdicIdeal
           (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) S.p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+        (uniformLevel (affineSituation S hp) + e) •
       (⊤ : Submodule ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)
         (wholeSpaceSections hp Fc ⦋n⦌))) ↔ wholeSpaceSectionsVal hp Fc x e = 0 :=
   PAdicCompletion.mem_pow_smul_top_iff_towerLevel_eq_zero S.p
     (wholeSpaceSectionsValHom hp Fc ⦋n⦌)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (fun hab z hz ↦ wholeSpaceSectionsVal_eq_zero_of_le hp Fc ⦋n⦌ hab z hz)
     (fun a z hz ↦ exists_wholeSpaceSectionsVal_eq_nsmul hp Fc hM n a z hz)
     (fun a z ↦ nsmul_pow_wholeSpaceSectionsLevel_eq_zero hp Fc n a z)
@@ -234,12 +235,12 @@ def wholeSpaceSectionsLevelEquiv (hM : IsSurjectiveComparison Fc.obj.val) (n e :
     (wholeSpaceSections hp Fc ⦋n⦌ ⧸
         (DividedPowers.pAdicIdeal
               (A := ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)) S.p ^
-            (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+            (uniformLevel (affineSituation S hp) + e) •
           (⊤ : Submodule ((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)
             (wholeSpaceSections hp Fc ⦋n⦌)))) ≃ₗ[((wholeSpaceEnvelopeRing hp).obj ⦋n⦌ : Type u)]
       Fc.obj.val.obj (op (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).obj e)) :=
   PAdicCompletion.towerLevelEquiv S.p (wholeSpaceSectionsValHom hp Fc ⦋n⦌)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (fun hab z hz ↦ wholeSpaceSectionsVal_eq_zero_of_le hp Fc ⦋n⦌ hab z hz)
     (fun a z hz ↦ exists_wholeSpaceSectionsVal_eq_nsmul hp Fc hM n a z hz)
     (fun a z ↦ nsmul_pow_wholeSpaceSectionsLevel_eq_zero hp Fc n a z)
@@ -257,3 +258,4 @@ component of `x` at the level `e`. -/
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

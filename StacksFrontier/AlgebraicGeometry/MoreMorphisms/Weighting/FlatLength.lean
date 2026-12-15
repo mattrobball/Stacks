@@ -56,8 +56,9 @@ weight are unchanged by an étale base change, which is what makes the compariso
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -83,10 +84,10 @@ private noncomputable def fiberResidueFieldAlgEquiv
       F.Γevaluation (f.asFiber x)).hom.toAlgebra
   let _ : Algebra k (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
   refine AlgEquiv.symm (AlgEquiv.ofCommutes
-    (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
-      (f.bijective_fiberResidueFieldHom x)) ?_)
+    (RingEquiv.ofBijective ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom f x)).hom
+      ((AlgebraicGeometry.Scheme.Hom.bijective_fiberResidueFieldHom f x))) ?_)
   intro a
-  have h := congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)
+  have h := congrArg CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.Hom.fiberResidueFieldHom_algebraMap f x))
   exact (DFunLike.congr_fun h a).symm
 
 private lemma length_tensor_eq_of_map_maximalIdeal_eq
@@ -1138,3 +1139,4 @@ alias separableDegreeWeightedFiberSum_flatQuasiFiniteWeight :=
   flatQuasiFiniteWeight_fiberSum_eq_finrank
 
 end AlgebraicGeometry
+end Stacks

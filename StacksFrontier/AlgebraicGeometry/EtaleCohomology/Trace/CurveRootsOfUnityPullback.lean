@@ -40,7 +40,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g]
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g]
 
 omit [Smooth g] [IsProper g] in
 /-- **`φ^*` on `H⁰(C, μ_n) ≅ ℤ/n` is the identity** for every endomorphism `φ` over `k`. -/
@@ -52,7 +52,7 @@ theorem exists_h0_addEquiv_rootsOfUnityPullbackMap {n : ℕ} (hn : IsUnit (n : k
   have : NeZero n := ⟨hn0⟩
   have : NeZero (n : k) := ⟨hn.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k n
-  have : IsIntegral C := IsCurve.toIsVariety.toIsIntegral (k := k) (f := g)
+  have : AlgebraicGeometry.IsIntegral C := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := g)
   exact ⟨h0RootsOfUnityAddEquivZMod.{u, u + 1, u + 1} g hζ, fun φ w x => by
     rw [rootsOfUnityPullbackMap_zero_eq_self.{u, u + 1, u + 1} g hζ φ w x]⟩
 
@@ -66,7 +66,7 @@ theorem exists_h1_addEquiv_rootsOfUnityPullbackMap {ℓ m : ℕ} (hn : IsUnit ((
         Stacks.Picard.torsionByRestrict (A := Stacks.Picard.ofScheme C)
           (Stacks.Picard.schemePullbackClassHom φ) ((ℓ : ℤ) ^ m) (e x) := by
   have hn0 : ℓ ^ m ≠ 0 := neZero_of_isUnit hn
-  have : IsIntegral C := IsCurve.toIsVariety.toIsIntegral (k := k) (f := g)
+  have : AlgebraicGeometry.IsIntegral C := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := g)
   have hX := isUnit_natCast_globalSections C (ℓ ^ m) g hn
   have hsurj := surjective_sheafH_map_powMap_zero.{u + 1, u, u + 1} C (n := ℓ ^ m)
     (exists_pow_eq_globalUnit C (ℓ ^ m) g (Nat.pos_of_ne_zero hn0))
@@ -84,8 +84,8 @@ theorem exists_h2_addEquiv_rootsOfUnityPullbackMap {n : ℕ} (hn : IsUnit (n : k
     ∃ e : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, u + 1} C n) 2 ≃+ ZMod n,
       ∀ (φ : C ⟶ C) (w : φ ≫ g = g) (hnc : ¬ ∃ y : C, ∀ x : C, φ.base x = y) x,
         e (rootsOfUnityPullbackMap.{u, u + 1, u + 1} φ n 2 x) =
-          ((@degreeOver C C φ _ _ (locallyOfFiniteType_of_isCurve_comp k g g φ w)
-            (isDominant_of_not_constant k g g φ hnc) : ℕ) : ZMod n) * e x := by
+          ((@AlgebraicGeometry.degreeOver C C φ _ _ (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k g g φ w)
+            (AlgebraicGeometry.isDominant_of_not_constant k g g φ hnc) : ℕ) : ZMod n) * e x := by
   refine ⟨smoothProperCurveTrace g hn, fun φ w hnc x => ?_⟩
   rw [smoothProperCurveTrace_rootsOfUnityPullbackMap g g hn hn φ _
     (fun L => Stacks.Picard.picardDegree_schemePullbackClassHom g g _ _ φ w hnc L) x,

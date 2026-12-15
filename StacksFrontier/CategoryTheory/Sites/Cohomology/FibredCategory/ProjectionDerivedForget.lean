@@ -72,7 +72,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
-open Stacks.Cohomology.DerivedLowerShriek StacksDraft.UnboundedLeftDerivedFunctor
+open Stacks.Cohomology.DerivedLowerShriek _root_.Stacks.StacksDraft.UnboundedLeftDerivedFunctor
 
 universe u
 
@@ -108,7 +108,7 @@ instance containsZero_isSumOfForgetGenerators :
     (s.IsSumOfForgetGenerators O).ContainsZero := by
   let E₀ : PEmpty.{u + 1} → s.C ⊕ s.C := fun i => nomatch i
   have hE : IsInitial (∐ fun i => s.forgetGenerator O (E₀ i)) :=
-    IsInitial.ofUniqueHom (fun _ => Sigma.desc (fun i => isEmptyElim i))
+    IsInitial.ofUniqueHom (fun _ => Limits.Sigma.desc (fun i => isEmptyElim i))
       (fun _ _ => Sigma.hom_ext _ _ (fun i => isEmptyElim i))
   exact ⟨_, hE.isZero, ⟨PEmpty.{u + 1}, E₀, ⟨Iso.refl _⟩⟩⟩
 
@@ -144,7 +144,7 @@ lemma exists_epi_isSumOfForgetGenerators (X : Sheaf s.topology AddCommGrpCat.{u}
 
 /-- Every generator is `Ext`-acyclic for `π_!^{Ab} ⊣ π^{-1}`. -/
 lemma extAcyclic_forgetGenerator (E : s.C ⊕ s.C) :
-    s.abelianLowerShriekAdjunction.extAcyclic (s.forgetGenerator O E) := by
+    (CategoryTheory.Adjunction.extAcyclic s.abelianLowerShriekAdjunction (s.forgetGenerator O E)) := by
   rcases E with U | U
   · exact s.extAcyclic_toSheaf_extensionByZeroUnit O U
   · intro I _ n hn
@@ -156,11 +156,11 @@ theorem abelianLowerShriek_acyclic_forgetGenerators (a : ℤ)
     (L : CochainComplex (Sheaf s.topology AddCommGrpCat.{u}) ℤ) (hLE : L.IsStrictlyLE a)
     (hLP : ∀ n, s.IsSumOfForgetGenerators O (L.X n)) (hLac : L.Acyclic) :
     ((s.abelianLowerShriek.mapHomologicalComplex (ComplexShape.up ℤ)).obj L).Acyclic := by
-  refine s.abelianLowerShriekAdjunction.map_acyclic_of_extAcyclic L a hLac fun n => ?_
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic s.abelianLowerShriekAdjunction L a hLac) fun n => ?_
   obtain ⟨ι, E, ⟨e⟩⟩ := hLP n
-  exact s.abelianLowerShriekAdjunction.extAcyclic_of_iso e
-    (s.abelianLowerShriekAdjunction.extAcyclic_coproduct _
-      fun i => s.extAcyclic_forgetGenerator O (E i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso s.abelianLowerShriekAdjunction e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct s.abelianLowerShriekAdjunction _)
+      fun i => s.extAcyclic_forgetGenerator O (E i)))
 
 /-- Forgetting the module structure carries a direct sum of the `j_{U!}O_U` into the class
 `IsSumOfForgetGenerators`, forgetting being a left adjoint and so commuting with direct sums. -/
@@ -205,12 +205,12 @@ def extFreeAbelianSheafOnInverseImageIso (U : s.C) (n : ℕ) :
     extFunctorObj.{u} (freeAbelianSheafOn s.base.J (s.p.obj U)) n ≅
       s.abelianInverseImage ⋙ extFunctorObj.{u} (freeAbelianSheafOn s.topology U) n :=
   have : s.abelianInverseImage.Additive :=
-    Functor.additive_sheafPushforwardContinuous _ s.topology s.base.J _
+    CategoryTheory.Functor.additive_sheafPushforwardContinuous _ s.topology s.base.J _
   have : PreservesFiniteColimits s.abelianInverseImage :=
-    Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _
+    CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _
       s.topology s.base.J (isAlmostCocontinuous_of_isCocontinuous _ s.topology s.base.J)
   have : PreservesFiniteLimits s.abelianInverseImage :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous s.topology s.base.J _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous s.topology s.base.J _ _
   ModuleSheafCohomology.extComparisonIso s.abelianInverseImage
     (freeAbelianSheafOn s.topology U) (freeAbelianSheafOn s.base.J (s.p.obj U))
     (fun I _ n e => s.ext_freeAbelianSheafOn_abelianInverseImage_eq_zero U I n e)
@@ -224,8 +224,8 @@ of `j_{U!} O_U` in modules is `Ext` out of `ℤ_U` in abelian sheaves (Stacks 03
 an inverse image is `Ext` out of `ℤ_{p(U)}` on the base, and the underlying abelian sheaf of an
 injective module is acyclic. -/
 theorem extAcyclic_extensionByZeroUnit (U : s.C) :
-    (adjunctionModules s.topology s.base.J s.p O).extAcyclic
-      (extensionByZeroUnit (s.totalRing O) U) := by
+    (CategoryTheory.Adjunction.extAcyclic (adjunctionModules s.topology s.base.J s.p O)
+      (extensionByZeroUnit (s.totalRing O) U)) := by
   intro I _ n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   let R := s.totalRing O
@@ -257,12 +257,12 @@ theorem lowerShriekModules_acyclic (a : ℤ)
     (hLP : ∀ n, IsSumOfExtensionByZeroUnits (s.totalRing O) (L.X n)) (hLac : L.Acyclic) :
     (((SheafOfModules.pullback.{u} (idRingMap s.topology s.base.J s.p O)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj L).Acyclic := by
-  refine (adjunctionModules s.topology s.base.J s.p O).map_acyclic_of_extAcyclic L a hLac
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (adjunctionModules s.topology s.base.J s.p O) L a hLac)
     fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (adjunctionModules s.topology s.base.J s.p O).extAcyclic_of_iso e
-    ((adjunctionModules s.topology s.base.J s.p O).extAcyclic_coproduct _
-      fun i => s.extAcyclic_extensionByZeroUnit O (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (adjunctionModules s.topology s.base.J s.p O) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (adjunctionModules s.topology s.base.J s.p O) _)
+      fun i => s.extAcyclic_extensionByZeroUnit O (U i)))
 
 end ModuleAcyclic
 

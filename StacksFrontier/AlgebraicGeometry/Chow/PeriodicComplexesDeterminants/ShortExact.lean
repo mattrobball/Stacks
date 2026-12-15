@@ -30,11 +30,13 @@ express these commutative squares as equalities of linear maps.
 
 noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ v₃
 
@@ -393,3 +395,4 @@ theorem periodicDeterminant_short_exact
   exact (eq_periodicDeterminant φ₂ ψ₂ hφψ₂ hψφ₂ hM₂ hprop).symm
 
 end AlgebraicGeometry
+end Stacks

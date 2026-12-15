@@ -46,9 +46,10 @@ No invertibility of `L` is used.
 * [Stacks Project, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage Stacks.AffineProjectionFormula Stacks.RingedSpace
 
 universe u
@@ -151,6 +152,7 @@ theorem isIso_counit_app_of_isIso_structureSheafHom (hO : IsIso (structureSheafH
 end RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 open RingedSpaceModuleAdjunction
 
@@ -158,21 +160,21 @@ open RingedSpaceModuleAdjunction
 isomorphism of restrictions. The inclusion of `p⁻¹U` factors through `P ×_S U` by Mathlib's
 `pullbackRestrictIsoRestrict`, and restriction is the pullback along the inclusion
 (`Stacks.AffineProjectionFormula.moduleRestrictionIsoPullback`). -/
-theorem nonempty_moduleRestriction_iso_of_isTrivial_modulePullback_fst_ι {S P : Scheme.{u}}
+theorem nonempty_moduleRestriction_iso_of_isTrivial_modulePullback_fst_ι {S P : AlgebraicGeometry.Scheme.{u}}
     (p : P ⟶ S) (U : S.Opens)
     (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
-    (hU : IsTrivial (pullback p U.ι).presheaf
+    (hU : IsTrivial (Limits.pullback p U.ι).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback p U.ι).IsSheaf)
+        (Limits.pullback p U.ι).IsSheaf)
       ((modulePullback (pullback.fst p U.ι).toLRSHom.toShHom).obj L)) :
     Nonempty ((moduleRestriction P.toRingedSpace (preimageOpen p.toLRSHom.toShHom U)).obj L ≅
       (moduleRestriction P.toRingedSpace (preimageOpen p.toLRSHom.toShHom U)).obj
         (_root_.SheafOfModules.unit (structureSheafRing P.toRingedSpace))) := by
-  have hfac : (pullbackRestrictIsoRestrict p U).inv.toLRSHom.toShHom ≫
+  have hfac : (AlgebraicGeometry.pullbackRestrictIsoRestrict p U).inv.toLRSHom.toShHom ≫
       (pullback.fst p U.ι).toLRSHom.toShHom =
       openSubspaceInclusion P.toRingedSpace (preimageOpen p.toLRSHom.toShHom U) := by
-    change ((pullbackRestrictIsoRestrict p U).inv ≫ pullback.fst p U.ι).toLRSHom.toShHom = _
-    rw [pullbackRestrictIsoRestrict_inv_fst]
+    change ((AlgebraicGeometry.pullbackRestrictIsoRestrict p U).inv ≫ pullback.fst p U.ι).toLRSHom.toShHom = _
+    rw [AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst]
     rfl
   have hj := isTrivial_modulePullback_of_comp _ _ _ hfac hU
   exact ⟨(moduleRestrictionIsoPullback _ _).app L ≪≫ hj.some ≪≫
@@ -187,7 +189,7 @@ The counit `p^*p_*L ⟶ L` is an isomorphism
 `L ≅ p^*𝒪_S ≅ 𝒪_P`. This is the final step of the proof of
 [Stacks, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4). The invertibility of `L` is not
 used. -/
-theorem isTrivial_of_isTrivial_modulePullback_fst_ι {S P : Scheme.{u}} (p : P ⟶ S)
+theorem isTrivial_of_isTrivial_modulePullback_fst_ι {S P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
     (_hO : IsIso (structureSheafHom p.toLRSHom.toShHom))
     (δ : S ⟶ P) (_hδ : δ ≫ p = 𝟙 S)
     (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
@@ -197,9 +199,9 @@ theorem isTrivial_of_isTrivial_modulePullback_fst_ι {S P : Scheme.{u}} (p : P �
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) S.IsSheaf)
       ((modulePullback δ.toLRSHom.toShHom).obj L))
     (_hloc : ∀ s : S, ∃ U : S.Opens, s ∈ U ∧
-      IsTrivial (pullback p U.ι).presheaf
+      IsTrivial (Limits.pullback p U.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback p U.ι).IsSheaf)
+          (Limits.pullback p U.ι).IsSheaf)
         ((modulePullback (pullback.fst p U.ι).toLRSHom.toShHom).obj L)) :
     IsTrivial P.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) P.IsSheaf) L := by
@@ -226,3 +228,4 @@ theorem isTrivial_of_isTrivial_modulePullback_fst_ι {S P : Scheme.{u}} (p : P �
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

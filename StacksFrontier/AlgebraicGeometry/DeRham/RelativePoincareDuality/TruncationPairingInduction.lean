@@ -37,16 +37,18 @@ both truncations vanish.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace HomologicalComplex ComplexShape
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
 
 universe u
 
 namespace CategoryTheory.Functor.PairingPushData
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ C₂ C D : Type*} [Category* C₁] [Category* C₂] [Category* C] [Category* D]
   [HasZeroObject C₁] [HasZeroObject C₂] [Preadditive C₁] [Preadditive C₂] [Preadditive D]
@@ -69,11 +71,11 @@ theorem allPerf_of_isZero (P₀ : PairingPushData T T' R) {K : C₁} {L : C₂} 
 pairings compatible along isomorphisms `e : K ⟶ K'` and `e' : L' ⟶ L`. -/
 theorem allPerf_iff_of_pairingCompatible (P₀ : PairingPushData T T' R) {K K' : C₁} {L L' : C₂}
     {M : C} {N : D} (τ : R.obj M ⟶ N) {β : (T.obj K).obj L ⟶ M} {β' : (T.obj K').obj L' ⟶ M}
-    (e : K ⟶ K') (e' : L' ⟶ L) [IsIso e] [IsIso e'] (h : T.PairingCompatible β β' e e') :
+    (e : K ⟶ K') (e' : L' ⟶ L) [IsIso e] [IsIso e'] (h : (PairingCompatible T β β' e e')) :
     P₀.AllPerf τ β ↔ P₀.AllPerf τ β' := by
   have key : ∀ (P : PairingPushData T T' R) (Z : D),
-      Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β) Z) ↔
-        Function.Bijective (T'.pairingPrecomp (P.pushedPairing τ β') Z) := by
+      Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β) Z)) ↔
+        Function.Bijective ((pairingPrecomp T' (P.pushedPairing τ β') Z)) := by
     intro P Z
     have hc := P.pairingCompatible_pushedPairing τ h
     have hA : Function.Bijective (fun v : Z ⟶ P.R₁.obj K => v ≫ P.R₁.map e) :=
@@ -81,8 +83,8 @@ theorem allPerf_iff_of_pairingCompatible (P₀ : PairingPushData T T' R) {K K' :
     have hB : Function.Bijective (fun w : (T'.obj Z).obj (P.R₂.obj L) ⟶ N =>
         (T'.obj Z).map (P.R₂.map e') ≫ w) :=
       ((T'.obj Z).mapIso (asIso (P.R₂.map e'))).homFromEquiv.symm.bijective
-    have hcomp : T'.pairingPrecomp (P.pushedPairing τ β') Z ∘ (fun v => v ≫ P.R₁.map e) =
-        (fun w => (T'.obj Z).map (P.R₂.map e') ≫ w) ∘ T'.pairingPrecomp (P.pushedPairing τ β) Z :=
+    have hcomp : (pairingPrecomp T' (P.pushedPairing τ β') Z) ∘ (fun v => v ≫ P.R₁.map e) =
+        (fun w => (T'.obj Z).map (P.R₂.map e') ≫ w) ∘ (pairingPrecomp T' (P.pushedPairing τ β) Z) :=
       funext fun v => hc.pairingPrecomp_comp v
     rw [← Function.Bijective.of_comp_iff _ hA, hcomp, Function.Bijective.of_comp_iff' hB]
   exact ⟨fun hβ P hP Z => (key P Z).1 (hβ P hP Z), fun hβ P hP Z => (key P Z).2 (hβ P hP Z)⟩
@@ -158,14 +160,14 @@ private theorem pairingCompatible_toTensor_of_Q_map_comp
       DerivedCategory.Q.map (mapBifunctorMap (𝟙 K₁) f'
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) (up ℤ)) ≫
         DerivedCategory.Q.map φ) :
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor K₁ L₁ ≫ DerivedCategory.Q.map φ)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor K₂ L₂ ≫ DerivedCategory.Q.map φ')
-      (DerivedCategory.Q.map f) (DerivedCategory.Q.map f') := by
+      (DerivedCategory.Q.map f) (DerivedCategory.Q.map f')) := by
   have h₁ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality f (𝟙 L₂)
   have h₂ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality (𝟙 K₁) f'
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp] at h₁ h₂
-  unfold Functor.PairingCompatible
+  unfold CategoryTheory.Functor.PairingCompatible
   rw [reassoc_of% h₁, reassoc_of% h₂]
   exact (Category.assoc _ _ _).trans ((congrArg _ h).trans (Category.assoc _ _ _).symm)
 
@@ -173,7 +175,7 @@ include hM in
 /-- **The pairings of the top term of `σ^{≤p}K` and of the truncation are compatible along
 `K^p[-p] ⟶ σ^{≤p}K` and `σ^{≥q}L ⟶ L^q[-q]`.** -/
 theorem pairingCompatible_stupidTruncLEι (p q : ℤ) (hpq : p + q = n) :
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor
           ((single (ModulesOn Z) (up ℤ) p).obj (K.X p))
           ((single (ModulesOn Z) (up ℤ) q).obj (L.X q)) ≫
@@ -184,7 +186,7 @@ theorem pairingCompatible_stupidTruncLEι (p q : ℤ) (hpq : p + q = n) :
         DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           Z.sheaf) g hM p q hpq))
       (DerivedCategory.Q.map (stupidTruncLEι K p))
-      (DerivedCategory.Q.map (stupidTruncGEπ L q)) := by
+      (DerivedCategory.Q.map (stupidTruncGEπ L q))) := by
   exact pairingCompatible_toTensor_of_Q_map_comp Z _ _ _ _
     (Q_map_comp_stupidTruncLEι _ g hM p q hpq)
 
@@ -192,7 +194,7 @@ include hM in
 /-- **The pairings of the truncations are compatible along `σ^{≤p}K ⟶ σ^{≤p'}K` and
 `σ^{≥q+1}L ⟶ σ^{≥q}L`** (`p' + 1 = p`). -/
 theorem pairingCompatible_stupidTruncLEMapLE (p' q : ℤ) (hpq : p' + 1 + q = n) :
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor (K.stupidTrunc (embeddingUpIntLE (p' + 1)))
           (L.stupidTrunc (embeddingUpIntGE q)) ≫
         DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -202,7 +204,7 @@ theorem pairingCompatible_stupidTruncLEMapLE (p' q : ℤ) (hpq : p' + 1 + q = n)
         DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           Z.sheaf) g hM p' (q + 1) (by omega)))
       (DerivedCategory.Q.map (stupidTruncLEMapLE K (show p' ≤ p' + 1 by omega)))
-      (DerivedCategory.Q.map (stupidTruncGEMapLE L (show q ≤ q + 1 by omega))) := by
+      (DerivedCategory.Q.map (stupidTruncGEMapLE L (show q ≤ q + 1 by omega)))) := by
   exact pairingCompatible_toTensor_of_Q_map_comp Z _ _ _ _
     (Q_map_comp_stupidTruncLEMapLE _ g hM p' q hpq)
 
@@ -214,7 +216,7 @@ those of the truncations `Q(σ^{≤p}K) ⊗^L Q(σ^{≥q}L) ⟶ QM` for `p ≥ -
 theorem allPerf_truncMul_of_graded {D' : Type*} [Category* D'] [Preadditive D']
     {T' : D' ⥤ D' ⥤ D'} [∀ X, (T'.obj X).Additive] [∀ Y, (T'.flip.obj Y).Additive]
     {R : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Z.sheaf ⥤ D'} [R.Additive]
-    (P₀ : Functor.PairingPushData (derivedTensorProductFunctor Z.sheaf) T' R) {N : D'}
+    (P₀ : CategoryTheory.Functor.PairingPushData (derivedTensorProductFunctor Z.sheaf) T' R) {N : D'}
     (τ : R.obj (DerivedCategory.Q.obj M) ⟶ N) (hK : ∀ k, k < 0 → IsZero (K.X k))
     (hL : ∀ k, n < k → IsZero (L.X k))
     (hgr : ∀ (p q : ℤ) (hpq : p + q = n), 0 ≤ p → 0 ≤ q →
@@ -263,7 +265,7 @@ the pushed pairings of the graded pieces `Q(K^p[-p]) ⊗^L Q(L^q[-q]) ⟶ QM`, `
 theorem allPerf_toTensor_of_graded {D' : Type*} [Category* D'] [Preadditive D']
     {T' : D' ⥤ D' ⥤ D'} [∀ X, (T'.obj X).Additive] [∀ Y, (T'.flip.obj Y).Additive]
     {R : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Z.sheaf ⥤ D'} [R.Additive]
-    (P₀ : Functor.PairingPushData (derivedTensorProductFunctor Z.sheaf) T' R) {N : D'}
+    (P₀ : CategoryTheory.Functor.PairingPushData (derivedTensorProductFunctor Z.sheaf) T' R) {N : D'}
     (τ : R.obj (DerivedCategory.Q.obj M) ⟶ N) (hn : 0 ≤ n) (hK₀ : ∀ k, k < 0 → IsZero (K.X k))
     (hK : ∀ k, n < k → IsZero (K.X k)) (hL₀ : ∀ k, k < 0 → IsZero (L.X k))
     (hL : ∀ k, n < k → IsZero (L.X k))
@@ -301,3 +303,4 @@ theorem allPerf_toTensor_of_graded {D' : Type*} [Category* D'] [Preadditive D']
     (allPerf_truncMul_of_graded Z g hM P₀ τ hK₀ hL hgr n 0 (add_zero n) (by omega) le_rfl)
 
 end StacksDraft.StupidTruncation
+end Stacks

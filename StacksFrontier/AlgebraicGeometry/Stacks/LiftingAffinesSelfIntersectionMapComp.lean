@@ -19,9 +19,11 @@ the strict-bicategory lemma `CategoryTheory.Bicategory.whiskerLeft_comp_eq_of_se
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w₀ v₀ u₀
 
@@ -57,21 +59,22 @@ theorem whiskerLeft_comp_eq_of_selfIntersectionMap {A B D P Q R C : 𝔅} {xA : 
     (congrArg (· ≫ _) hΦp) (congrArg (· ≫ _) hΦp.symm)
   have h2 := whiskerLeft_eq_eqToHom_comp_whiskerLeft_of_eqs hΦq d
     (congrArg (· ≫ _) hΦq) (congrArg (· ≫ _) hΦq.symm)
-  rw [comp_whiskerLeft, hΨ (by rw [← Strict.assoc Ψ pR, hΨp, Strict.assoc])
-    (by rw [← Strict.assoc Ψ qR, hΨq, Strict.assoc])]
-  simp only [whiskerLeft_comp, Strict.associator_eqToIso, eqToIso.hom, eqToIso.inv,
-    whiskerLeft_eqToHom, Category.assoc]
-  rw [hΦ (by rw [← Strict.assoc Φ pQ, hΦp, Strict.assoc])
-      (by rw [← Strict.assoc Φ qQ, hΦq, Strict.assoc]),
-    comp_whiskerLeft_symm Φ pQ, comp_whiskerLeft_symm Φ qQ, h1, h2, comp_whiskerLeft pP f,
-    comp_whiskerLeft qP f]
-  simp only [IsIso.inv_comp, inv_whiskerLeft, whiskerLeft_comp, Strict.associator_eqToIso,
+  rw [Bicategory.comp_whiskerLeft, hΨ (by rw [← Bicategory.Strict.assoc Ψ pR, hΨp, Bicategory.Strict.assoc])
+    (by rw [← Bicategory.Strict.assoc Ψ qR, hΨq, Bicategory.Strict.assoc])]
+  simp only [Bicategory.whiskerLeft_comp, Bicategory.Strict.associator_eqToIso, eqToIso.hom, eqToIso.inv,
+    Bicategory.whiskerLeft_eqToHom, Category.assoc]
+  rw [hΦ (by rw [← Bicategory.Strict.assoc Φ pQ, hΦp, Bicategory.Strict.assoc])
+      (by rw [← Bicategory.Strict.assoc Φ qQ, hΦq, Bicategory.Strict.assoc]),
+    Bicategory.comp_whiskerLeft_symm Φ pQ, Bicategory.comp_whiskerLeft_symm Φ qQ, h1, h2, Bicategory.comp_whiskerLeft pP f,
+    Bicategory.comp_whiskerLeft qP f]
+  simp only [IsIso.inv_comp, Bicategory.inv_whiskerLeft, Bicategory.whiskerLeft_comp, Bicategory.Strict.associator_eqToIso,
     eqToIso.hom, eqToIso.inv, Category.assoc, eqToHom_trans_assoc, eqToHom_trans, eqToHom_refl,
     Category.id_comp]
 
 end CategoryTheory.Bicategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -113,12 +116,13 @@ theorem eqToHom_comp_comp_eqToHom_eq_nested {𝒞 : Type*} [Category 𝒞]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
-open Bicategory
+open Bicategory _root_.Stacks.CategoryTheory.Bicategory
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -147,7 +151,7 @@ theorem whiskerLeft_selfIntersectionMap_eq {ξ η : EtaleSmoothLift B S hS ι h�
     ((Functor.map_comp_assoc _ _ _ _).symm.trans
       (congrArg (fun t => (algebraicSpaceStackFunctor B S hS).map t ≫ η.ambientMap)
         (selfIntersectionMap_snd m))))
-  exact eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _ h.symm
+  exact CategoryTheory.eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _ h.symm
 
 /-- **`Φ` is functorial**: the morphism of self-intersections induced by a composite of smooth
 lifts is the composite of the induced morphisms, `Φ_{m ≫ n} = Φ_m ≫ Φ_n`. -/
@@ -171,28 +175,29 @@ theorem selfIntersectionMap_comp {ξ η ζ : EtaleSmoothLift B S hS ι hι W x h
     rfl
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ζ.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp ζ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq ζ.ambientMap).symm ?_
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp ζ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq ζ.ambientMap)).symm ?_
   have hmn := whiskerLeft_selfIntersectionMap_eq (m.comp n)
-    (F.map_comp_map_comp_eq_of_square (selfIntersectionMap_fst (m.comp n)) ζ.ambientMap)
-    (F.map_comp_map_comp_eq_of_square (selfIntersectionMap_snd (m.comp n)) ζ.ambientMap).symm
-  have hcomp := Bicategory.whiskerLeft_comp_eq_of_selfIntersectionMap ξ.selfIntersection.iso.hom
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_square F (selfIntersectionMap_fst (m.comp n)) ζ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_square F (selfIntersectionMap_snd (m.comp n)) ζ.ambientMap)).symm
+  have hcomp := CategoryTheory.Bicategory.whiskerLeft_comp_eq_of_selfIntersectionMap ξ.selfIntersection.iso.hom
     η.selfIntersection.iso.hom ζ.selfIntersection.iso.hom m.comm n.comm
-    (F.map_comp_eq_of_square (selfIntersectionMap_fst m))
-    (F.map_comp_eq_of_square (selfIntersectionMap_snd m))
-    (F.map_comp_eq_of_square (selfIntersectionMap_fst n))
-    (F.map_comp_eq_of_square (selfIntersectionMap_snd n))
+    ((CategoryTheory.Functor.map_comp_eq_of_square F (selfIntersectionMap_fst m)))
+    ((CategoryTheory.Functor.map_comp_eq_of_square F (selfIntersectionMap_snd m)))
+    ((CategoryTheory.Functor.map_comp_eq_of_square F (selfIntersectionMap_fst n)))
+    ((CategoryTheory.Functor.map_comp_eq_of_square F (selfIntersectionMap_snd n)))
     (whiskerLeft_selfIntersectionMap_eq m) (whiskerLeft_selfIntersectionMap_eq n)
-    ((Bicategory.Strict.assoc _ _ _).trans (F.map_comp_map_comp_map_comp_eq hfst ζ.ambientMap))
-    ((F.map_comp_map_comp_map_comp_eq hsnd ζ.ambientMap).symm.trans
+    ((Bicategory.Strict.assoc _ _ _).trans ((CategoryTheory.Functor.map_comp_map_comp_map_comp_eq F hfst ζ.ambientMap)))
+    (((CategoryTheory.Functor.map_comp_map_comp_map_comp_eq F hsnd ζ.ambientMap)).symm.trans
       (Bicategory.Strict.assoc _ _ _).symm)
-  have hw := Bicategory.whiskerLeft_eq_eqToHom_comp_whiskerLeft_of_eqs
+  have hw := CategoryTheory.Bicategory.whiskerLeft_eq_eqToHom_comp_whiskerLeft_of_eqs
     (F.map_comp (selfIntersectionMap m) (selfIntersectionMap n)) ζ.selfIntersection.iso.hom
     (congrArg (· ≫ F.map ζ.selfIntersection.fst ≫ ζ.ambientMap)
       (F.map_comp (selfIntersectionMap m) (selfIntersectionMap n)))
     (congrArg (· ≫ F.map ζ.selfIntersection.snd ≫ ζ.ambientMap)
       (F.map_comp (selfIntersectionMap m) (selfIntersectionMap n)).symm)
   rw [hmn, hw, hcomp]
-  exact eqToHom_comp_comp_eqToHom_eq_nested _ _ _ _ _ _ _ _ rfl
+  exact CategoryTheory.eqToHom_comp_comp_eqToHom_eq_nested _ _ _ _ _ _ _ _ rfl
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

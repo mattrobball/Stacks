@@ -22,6 +22,7 @@ Algebraic lemmas for the base change of the Čech envelopes of smooth lifts
   `N = R ⊗_{R'} M'`, then `N = A ⊗_{A'} M'`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -34,7 +35,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -245,3 +246,5 @@ theorem isBaseChange_restrictScalars_of_isPushout {ρ : M' →ₗ[R'] N} (hρ : 
 end IsPushout
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

@@ -27,15 +27,17 @@ preserves it when it is surjective. Dimensions are taken in `WithBot ℕ∞`, as
 * [Stacks Project, Tag 0EDB](https://stacks.math.columbia.edu/tag/0EDB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The dimension of a represented algebraic space is the Krull dimension of the representing
 scheme. -/
@@ -83,7 +85,7 @@ private theorem exists_integral_chart (hX : IsAlgebraicSpace B S hS X)
           topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj V) := by
   obtain ⟨V, g, hgSurj, hgEt⟩ := hY.exists_atlas
   obtain ⟨hrep, hprop⟩ := (isIntegralHom_iff_representable B S hS f hX hY).mp hf
-  have hbc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     have := inverseImage_isStableUnderBaseChange B S hS
       AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
@@ -122,7 +124,7 @@ theorem dimension_eq_of_isIntegralHom_of_isSurjective (hX : IsAlgebraicSpace B S
     (hsurj : IsSurjective B S hS f) :
     dimension B S hS X hX = dimension B S hS Y hY := by
   obtain ⟨V, W, p, a, g, sq, hpInt, hdimW, hdimV⟩ := exists_integral_chart B S hS hX hY f hf
-  have : Surjective ((BigFppfOver.toScheme B S hS).map p) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) :=
     (AlgebraicGeometry.surjective_iff _).mpr
       ((surjective_pointsMap_yoneda_iff B S hS p).mp
         (surjective_pointsMap_of_isPullback B S hS sq hsurj))
@@ -133,3 +135,4 @@ theorem dimension_eq_of_isIntegralHom_of_isSurjective (hX : IsAlgebraicSpace B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -20,20 +20,22 @@ of their own so that that module stays unchanged. A primed name `X'` is a varian
 * `isIso_quotFunctorMap'`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotPushforwardSituation
 
@@ -92,7 +94,7 @@ theorem exists_pushforwardQuotient_eq' (I : D.AffinePushforwardQuotInputs')
     (hK' : K' ∈ D.targetSituation'.properlySupportedQuotients T) :
     ∃ K ∈ D.sourceSituation.properlySupportedQuotients T,
       D.pushforwardQuotient' I.comparison T K = K' := by
-  obtain ⟨K, hconj, ⟨ι⟩⟩ := Functor.exists_conjSubobject_eq (I.comparison.iso T)
+  obtain ⟨K, hconj, ⟨ι⟩⟩ := CategoryTheory.Functor.exists_conjSubobject_eq (I.comparison.iso T)
     (D.fullyFaithfulPushforwardBaseChangeOfMap hπ T) K' (J.essImage_quotientModule T K')
   exact ⟨K, (D.sourceSituation.mem_properlySupportedQuotients_iff T K).mpr
     (J.isQuotModule_of_pushforward T (D.sourceSituation.quotientModule T K)
@@ -121,3 +123,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

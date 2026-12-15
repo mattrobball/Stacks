@@ -77,7 +77,7 @@ statement of the implication (1) ⇒ (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry StacksDraft.DerivedFlat
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.StacksDraft.DerivedFlat
 open scoped ZeroObject
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -99,10 +99,10 @@ variable {S : Scheme.{u}}
 
 /-- The derived stalk commutes with cohomology. -/
 def homologyDerivedStalkIso (M : DerivedCategory S.Modules) (s : S) (i : ℤ) :
-    (DerivedCategory.homologyFunctor _ i).obj ((derivedStalkFunctor s).obj M) ≅
+    (DerivedCategory.homologyFunctor _ i).obj ((AlgebraicGeometry.derivedStalkFunctor s).obj M) ≅
       (Stacks.ModuleSkyscraper.modulesStalkFunctor S s).obj
         ((DerivedCategory.homologyFunctor S.Modules i).obj M) :=
-  ((Stacks.ModuleSkyscraper.modulesStalkFunctor S s).mapDerivedCategoryHomologyIso i).app M
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor S s) i)).app M
 
 /-- A sheaf of `𝒪_S`-modules all of whose stalks vanish is zero. -/
 lemma isZero_of_forall_stalk (F : S.Modules)
@@ -130,7 +130,7 @@ private lemma flat_homology_derivedStalk_iff
     (e : M ≅ (DerivedCategory.singleFunctor _ 0).obj F) (s : S) :
     Module.Flat (S.presheaf.stalk s)
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (S.presheaf.stalk s)) 0).obj
-        ((derivedStalkFunctor s).obj M)) ↔
+        ((AlgebraicGeometry.derivedStalkFunctor s).obj M)) ↔
       Module.Flat (S.presheaf.stalk s) ((Stacks.ModuleSkyscraper.modulesStalkFunctor S s).obj F) :=
   Module.Flat.equiv_iff ((homologyDerivedStalkIso M s 0) ≪≫
     (Stacks.ModuleSkyscraper.modulesStalkFunctor S s).mapIso
@@ -141,7 +141,7 @@ private lemma flat_homology_derivedStalk_iff
 isomorphic to a flat `𝒪_S`-module placed in degree zero. -/
 lemma exists_isFlat_of_forall_stalk
     (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)))
-    (h : ∀ s : S, IsFlatInDegreeZero ((derivedStalkFunctor s).obj M)) :
+    (h : ∀ s : S, IsFlatInDegreeZero ((AlgebraicGeometry.derivedStalkFunctor s).obj M)) :
     ∃ F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace),
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
         Nonempty (M ≅ (DerivedCategory.singleFunctor _ 0).obj F) := by
@@ -161,7 +161,7 @@ lemma isFlatInDegreeZero_derivedStalk
     (hM : ∃ F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace),
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
         Nonempty (M ≅ (DerivedCategory.singleFunctor _ 0).obj F)) (s : S) :
-    IsFlatInDegreeZero ((derivedStalkFunctor s).obj M) := by
+    IsFlatInDegreeZero ((AlgebraicGeometry.derivedStalkFunctor s).obj M) := by
   obtain ⟨F, hF, ⟨e⟩⟩ := hM
   rw [isFlatInDegreeZero_iff_homology]
   refine ⟨fun i hi => ?_, ?_⟩
@@ -198,7 +198,7 @@ lemma flat_specGermRingHom : (Stacks.Duality.specGermRingHom R q).Flat := by
 /-- The derived stalk of the derived associated sheaf is the derived base change along the germ
 map. -/
 def tildeDerivedStalkIso (N : DerivedCategory (ModuleCat.{u} R)) :
-    (derivedStalkFunctor q).obj ((tilde.functor R).mapDerivedCategory.obj N) ≅
+    (AlgebraicGeometry.derivedStalkFunctor q).obj ((tilde.functor R).mapDerivedCategory.obj N) ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (Stacks.Duality.specGermRingHom R q)).functor.obj N := by
   have : PreservesFiniteLimits
@@ -249,24 +249,24 @@ theorem exists_affine_model (hU : IsAffineOpen U)
     (hQ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent) :
     ∃ ω : DerivedCategory (ModuleCat.{u} Γ(S, U)), ∀ (s : S) (hs : s ∈ U),
-      Nonempty ((derivedStalkFunctor s).obj M ≅
+      Nonempty ((AlgebraicGeometry.derivedStalkFunctor s).obj M ≅
         (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (S.presheaf.germ U s hs).hom).functor.obj ω) := by
   let ι := hU.fromSpec
   let E := (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     ι.toLRSHom.toShHom).obj M
   have hE := Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel ι M hQ
-  obtain ⟨ω, ⟨eω⟩⟩ := StandardModel.exists_iso_mapDerivedCategory Γ(S, U) E hE
+  obtain ⟨ω, ⟨eω⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory Γ(S, U) E hE
   refine ⟨ω, fun s hs => ?_⟩
   obtain ⟨q, rfl⟩ : s ∈ Set.range hU.fromSpec := by rwa [hU.range_fromSpec]
   let σ : S.presheaf.stalk (ι q) ≃+* (Spec Γ(S, U)).presheaf.stalk q :=
     (asIso (ι.stalkMap q)).commRingCatIsoToRingEquiv
   let e₁ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        σ.toRingHom).functor.obj ((derivedStalkFunctor (ι q)).obj M) ≅
+        σ.toRingHom).functor.obj ((AlgebraicGeometry.derivedStalkFunctor (ι q)).obj M) ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (Stacks.Duality.specGermRingHom Γ(S, U) q)).functor.obj ω :=
-    ((derivedPullbackStalkIso ι q).app M).symm ≪≫
-      (derivedStalkFunctor q).mapIso eω.symm ≪≫ tildeDerivedStalkIso Γ(S, U) q ω
+    ((AlgebraicGeometry.derivedPullbackStalkIso ι q).app M).symm ≪≫
+      (AlgebraicGeometry.derivedStalkFunctor q).mapIso eω.symm ≪≫ tildeDerivedStalkIso Γ(S, U) q ω
   have hid : σ.symm.toRingHom.comp σ.toRingHom = RingHom.id _ :=
     RingHom.ext σ.symm_apply_apply
   have hgerm : σ.symm.toRingHom.comp (Stacks.Duality.specGermRingHom Γ(S, U) q) =
@@ -290,7 +290,7 @@ lemma isZero_homology_of_affine_model (hU : IsAffineOpen U)
     (hM : ∀ i : ℤ, 0 < i → IsZero ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M))
     (ω : DerivedCategory (ModuleCat.{u} Γ(S, U)))
-    (hω : ∀ (s : S) (hs : s ∈ U), Nonempty ((derivedStalkFunctor s).obj M ≅
+    (hω : ∀ (s : S) (hs : s ∈ U), Nonempty ((AlgebraicGeometry.derivedStalkFunctor s).obj M ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (S.presheaf.germ U s hs).hom).functor.obj ω)) :
     ∀ i : ℤ, 0 < i →
@@ -329,7 +329,7 @@ lemma baseChangeFlat_appLE {U : S.Opens}
           (DerivedCategory.singleFunctor
             (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj G))
     (ω : DerivedCategory (ModuleCat.{u} Γ(S, U)))
-    (hω : ∀ (s : S) (hs : s ∈ U), Nonempty ((derivedStalkFunctor s).obj M ≅
+    (hω : ∀ (s : S) (hs : s ∈ U), Nonempty ((AlgebraicGeometry.derivedStalkFunctor s).obj M ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (S.presheaf.germ U s hs).hom).functor.obj ω))
     {V : X.Opens} (hV : IsAffineOpen V) (hle : V ≤ f ⁻¹ᵁ U) :
@@ -346,7 +346,7 @@ lemma baseChangeFlat_appLE {U : S.Opens}
       (S.presheaf.germ U (f x.val) hfx).hom) from ?_).of_eq ?_
   · obtain ⟨e₁⟩ := hω (f x.val) hfx
     exact (isFlatInDegreeZero_derivedStalk _ h₂ x.val).of_iso
-      ((derivedPullbackStalkIso f x.val).app M ≪≫
+      ((AlgebraicGeometry.derivedPullbackStalkIso f x.val).app M ≪≫
         (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (f.stalkMap x.val).hom).functor.mapIso e₁ ≪≫
         (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
@@ -363,7 +363,7 @@ finite presentation and let `M` be an object of `D_QCoh(𝒪_S)` with `H^i(M) = 
 `Lf^*M` is isomorphic to a flat `𝒪_X`-module placed in degree `0`, then `M` is isomorphic to a flat
 `𝒪_S`-module placed in degree `0`. -/
 theorem exists_isFlat_of_exists_isFlat_derivedPullback [Surjective f]
-    (hf : FinitePresentation f)
+    (hf : AlgebraicGeometry.FinitePresentation f)
     (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)))
     (hQCoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent)
@@ -423,24 +423,24 @@ and let `M` be an object of `D_QCoh(𝒪_S)` such that `H^i(M) = 0` for `i > 0`.
 isomorphic to a flat `𝒪_S`-module placed in degree `0` if and only if `Lf^*M` is isomorphic to a
 flat `𝒪_X`-module placed in degree `0`. -/
 @[stacks 0H89]
-theorem exists_isFlat_iff_exists_isFlat_derivedPullback [Surjective f]
-    (hf : FinitePresentation f)
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFlat_iff_exists_isFlat_derivedPullback [Surjective f]
+    (hf : Stacks.AlgebraicGeometry.FinitePresentation f)
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)))
     (hQCoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent)
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent)
     (hM : ∀ i : ℤ, 0 < i → IsZero ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M)) :
-    (∃ F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace),
-      SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) i).obj M)) :
+    (∃ F : SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace),
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
         Nonempty (M ≅ (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) 0).obj F)) ↔
-      ∃ G : SheafOfModules.{u} (structureSheafRing X.toRingedSpace),
-        SheafOfModules.IsFlat.{u, u, u, u} (O := X.toRingedSpace.sheaf) G ∧
+          (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) 0).obj F)) ↔
+      ∃ G : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace),
+        Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.toRingedSpace.sheaf) G ∧
           Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
               f.toLRSHom.toShHom).obj M ≅
             (DerivedCategory.singleFunctor
-              (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj G) :=
-  ⟨exists_isFlat_derivedPullback_of_exists_isFlat f hf M hQCoh hM,
+              (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) 0).obj G) :=
+  ⟨Stacks.AlgebraicGeometry.exists_isFlat_derivedPullback_of_exists_isFlat f hf M hQCoh hM,
     open Stacks.Cohomology.FlatSingleDerivedPullbackConverse in
       exists_isFlat_of_exists_isFlat_derivedPullback f hf M hQCoh hM⟩
 

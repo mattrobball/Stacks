@@ -182,7 +182,7 @@ variable {A : Type u} [Category.{v} A] {B : Type u} [Category.{v} B]
 private theorem nonempty_unique_sections_constantSheaf_punit {C : Type*} [Category C]
     (J : GrothendieckTopology C) [HasWeakSheafify J (Type w)] (X : Cᵒᵖ) :
     Nonempty (Unique (((constantSheaf J (Type w)).obj (PUnit.{w + 1} : Type w)).obj.obj X)) :=
-  ⟨Sheaf.unique_sections_of_isTerminal
+  ⟨CategoryTheory.Sheaf.unique_sections_of_isTerminal
     (isTerminal_constantSheaf_obj J (Type w) Types.isTerminalPUnit) X⟩
 
 /-- **The comparison of global sections at a morphism of sites is compatible with
@@ -215,12 +215,12 @@ public lemma ΓRes_gammaPushforwardEquiv (H : Sheaf K (Type w)) (V : Aᵒᵖ)
   have hsub : Subsingleton
       (((u.sheafPullback (Type w) J K).obj
           ((constantSheaf J (Type w)).obj (PUnit.{w + 1} : Type w))).obj.obj (u.op.obj V)) :=
-    Sheaf.subsingleton_sections_of_isTerminal
+    CategoryTheory.Sheaf.subsingleton_sections_of_isTerminal
       (IsTerminal.isTerminalObj (u.sheafPullback (Type w) J K) _
         (isTerminal_constantSheaf_obj J (Type w) Types.isTerminalPUnit)) _
-  rw [← Sheaf.ΓObjEquivHom_hom_app_apply (X := (PUnit.{w + 1} : Type w))
+  rw [← CategoryTheory.Sheaf.ΓObjEquivHom_hom_app_apply (X := (PUnit.{w + 1} : Type w))
         (gammaPushforwardEquiv u J K H s) (u.op.obj V) default,
-    ← Sheaf.ΓObjEquivHom_hom_app_apply (X := (PUnit.{w + 1} : Type w)) s V default]
+    ← CategoryTheory.Sheaf.ΓObjEquivHom_hom_app_apply (X := (PUnit.{w + 1} : Type w)) s V default]
   obtain ⟨ψ, hψ⟩ : ∃ ψ, (u.sheafAdjunctionContinuous (Type w) J K).homEquiv
       ((constantSheaf J (Type w)).obj (PUnit.{w + 1} : Type w)) H ψ =
       Sheaf.ΓObjEquivHom J ((u.sheafPushforwardContinuous (Type w) J K).obj H)
@@ -258,7 +258,7 @@ This is the form the transitions of an inverse system of sites satisfy:
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites` carries an `IsMorphismOfSites` for
 every transition functor and for every functor to the colimit site, with no terminality and no
 finality available. -/
-public def gammaCompPushforwardIsoOfMorphismOfSites (hu : u.IsMorphismOfSites J K) :
+public def gammaCompPushforwardIsoOfMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u J K)) :
     letI := hu.isContinuous
     u.sheafPushforwardContinuous (Type u) J K ⋙ Sheaf.Γ J (Type u) ≅ Sheaf.Γ K (Type u) :=
   let := hu.isContinuous
@@ -271,7 +271,7 @@ in the form a consumer has it: the hypothesis is
 `Stacks.ConstantSheaf.ΓRes_gammaCompPushforwardIso` with the two instances read off that
 hypothesis, exactly as `gammaCompPushforwardIsoOfMorphismOfSites` is
 `gammaCompPushforwardIso`. -/
-public lemma ΓRes_gammaCompPushforwardIsoOfMorphismOfSites (hu : u.IsMorphismOfSites J K)
+public lemma ΓRes_gammaCompPushforwardIsoOfMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u J K))
     (H : Sheaf K (Type u)) (V : Aᵒᵖ) :
     letI := hu.isContinuous
     (gammaCompPushforwardIsoOfMorphismOfSites u J K hu).hom.app H ≫ H.ΓRes (u.op.obj V) =
@@ -300,8 +300,8 @@ functor to presheaves of sets. The two composites differ only by the associativi
 composition, which is a definitional equality. -/
 def pushforwardForgetAbelianIso :
     u.sheafPushforwardContinuous Ab.{u} J K ⋙
-        (sheafToPresheaf J Ab.{u} ⋙ Presheaf.forgetAbelian) ≅
-      (sheafToPresheaf K Ab.{u} ⋙ Presheaf.forgetAbelian) ⋙
+        (sheafToPresheaf J Ab.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian) ≅
+      (sheafToPresheaf K Ab.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian) ⋙
         (Functor.whiskeringLeft Aᵒᵖ Bᵒᵖ (Type u)).obj u.op :=
   Iso.refl _
 
@@ -317,13 +317,13 @@ presheaf of sets followed by restriction along `u.op`
 `pushforwardForgetAbelianIso`. -/
 @[sga "4 I 5.8.3" "Clause 3, special case"]
 def pullbackFreeAbelianSheafIso :
-    Presheaf.freeAbelianSheaf J ⋙ u.sheafPullback Ab.{u} J K ≅
-      u.op.lan ⋙ Presheaf.freeAbelianSheaf K :=
+    CategoryTheory.Presheaf.freeAbelianSheaf J ⋙ u.sheafPullback Ab.{u} J K ≅
+      u.op.lan ⋙ CategoryTheory.Presheaf.freeAbelianSheaf K :=
   Adjunction.leftAdjointUniq
-    (((Presheaf.freeAbelianSheafAdj J).comp
+    (((CategoryTheory.Presheaf.freeAbelianSheafAdj J).comp
       (u.sheafAdjunctionContinuous Ab.{u} J K)).ofNatIsoRight
         (pushforwardForgetAbelianIso u J K))
-    ((u.op.lanAdjunction (Type u)).comp (Presheaf.freeAbelianSheafAdj K))
+    ((u.op.lanAdjunction (Type u)).comp (CategoryTheory.Presheaf.freeAbelianSheafAdj K))
 
 /-- The underlying presheaf of the final sheaf of sets is a final presheaf: `sheafToPresheaf` is a
 right adjoint and so preserves the final object. -/
@@ -398,12 +398,12 @@ public def pullbackConstantSheafIsoAb :
     (u.sheafPullback Ab.{u} J K).obj
         ((constantSheaf J Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ))) ≅
       (constantSheaf K Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ)) :=
-  have : IsIso ((Presheaf.freeAbelianSheaf K).map (lanTerminalToTerminal u J K)) :=
-    Presheaf.isIso_freeAbelianSheaf_map_of_W K _ (w_lanTerminalToTerminal u J K)
+  have : IsIso ((CategoryTheory.Presheaf.freeAbelianSheaf K).map (lanTerminalToTerminal u J K)) :=
+    CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W K _ (w_lanTerminalToTerminal u J K)
   (u.sheafPullback Ab.{u} J K).mapIso
       (Stacks.Cohomology.ColimitsOfCohomology.freeAbelianSheafTerminalIsoConstantSheaf J).symm ≪≫
     (pullbackFreeAbelianSheafIso u J K).app ((⊤_ (Sheaf J (Type u))).obj) ≪≫
-    asIso ((Presheaf.freeAbelianSheaf K).map (lanTerminalToTerminal u J K)) ≪≫
+    asIso ((CategoryTheory.Presheaf.freeAbelianSheaf K).map (lanTerminalToTerminal u J K)) ≪≫
     Stacks.Cohomology.ColimitsOfCohomology.freeAbelianSheafTerminalIsoConstantSheaf K
 
 end ConstantSheafInverseImage
@@ -513,7 +513,7 @@ sections at its levels at all: the transition datum of a system of abelian sheav
 turns that into a map `Γ_j(F_j) ⟶ Γ_k(F_k)`. Every transition of a
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites` carries an `IsMorphismOfSites`,
 and so does every functor to the colimit site, by Stacks 0A35. -/
-public def gammaCompPushforwardIsoAbOfMorphismOfSites (hu : u.IsMorphismOfSites J K) :
+public def gammaCompPushforwardIsoAbOfMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u J K)) :
     letI := hu.isContinuous
     u.sheafPushforwardContinuous Ab.{u} J K ⋙ Sheaf.Γ J Ab.{u} ≅ Sheaf.Γ K Ab.{u} :=
   let := hu.isContinuous

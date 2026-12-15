@@ -108,17 +108,17 @@ the canonical maps `𝓔xtⁿ(O_X, O_Y) ⟶ 𝓔xtⁿ(O_X, O_X) ≅ ⋀ⁿ𝒩` 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open HomologicalComplex ExtensionByZeroModules
+open HomologicalComplex _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
 namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 
-open Stacks.Sites Stacks.SheafOfModules Stacks.RingedSpace CategoryTheory.Sheaf
+open Stacks.Sites Stacks.SheafOfModules Stacks.RingedSpace _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
 
 /-- A section lies in the kernel of the quotient map exactly when it lies in `𝓘`. -/
@@ -144,9 +144,9 @@ annihilated by `𝓘` (`smul_normalSheaf_eq_zero`), so it is the restriction of 
 `O_Y ⟶ O_X` of this `O_X`-module (`ChangeOfRings.restrictScalarsLiftedSheafIso`). -/
 def normalSheafQuotient :
     SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)) :=
   @Stacks.SheafOfModules.ChangeOfRings.liftedSheaf _ _ _ (structureSheaf Y.sheaf)
-    (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))
     (quotientRingHom J)
     (Stacks.Duality.normalSheafOfIdealSheaf Y J) (smul_normalSheaf_eq_zero J)
     (Stacks.Sites.isLocallySurjective_quotientRingHom J)
@@ -158,7 +158,7 @@ omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}] in
 local, and a point off the support of `O_Y/𝓘` has a neighbourhood on which `1 ∈ 𝓘`. -/
 theorem one_mem_of_forall_notMem (W : Opens Y.carrier)
     (hW : ∀ y ∈ W, y ∉ idealQuotientSupport Y J) : (1 : Y.presheaf.obj (op W)) ∈ J.obj (op W) := by
-  refine J.isSheaf (X := op W) (show (structureSheafModule Y).val.obj (op W) from
+  refine J.isSheaf (X := op W) (show (Stacks.RingedSpace.structureSheafModule Y).val.obj (op W) from
     (1 : Y.presheaf.obj (op W))) ((Opens.mem_grothendieckTopology _).mpr fun y hy => ?_)
   obtain ⟨U, hyU, h1⟩ := (notMem_idealQuotientSupport_iff J y).mp (hW y hy)
   refine ⟨U ⊓ W, homOfLE inf_le_right, ?_, ⟨hyU, hy⟩⟩
@@ -238,7 +238,7 @@ def normalSheafIsoSelfExtOnePiece (hJ : IsKoszulRegularIdealSheaf Y J) :
     Stacks.RingedSpace.sheafExtIsoDerivedSheafExt Y _ _ 1 ≪≫
     derivedSheafExtIsoEndComplexHomology Y.sheaf (koszulQuotientModel J) _
       (koszulQuotientModelIso J).symm 1 ≪≫
-    (_root_.SheafOfModules.GradedAlgebra.restrictScalars_descend_piece_iso
+    (GradedAlgebra.restrictScalars_descend_piece_iso
       (quotientRingHom J) (globalHomologyGradedAlgebra (koszulQuotientModel J))
       (smul_globalHomologyPiece_eq_zero J (koszulQuotientModel J)
         (isKInjective_koszulQuotientModel J) (koszulQuotientModelIso J) hJ) 1).symm
@@ -261,10 +261,10 @@ def normalSheafQuotientIsoSelfExtOne (hJ : IsKoszulRegularIdealSheaf Y J) :
 exterior algebra `A` over `O_X` of the normal sheaf, its degree-`n` piece, read over `O_Y`, is the
 Ext sheaf `𝓔xtⁿ_{O_Y}(O_X, O_X)` of the derived internal Hom. -/
 def exteriorPieceIsoSelfExt (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (ι : normalSheafQuotient J ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
+    (hA : GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
     (_root_.SheafOfModules.restrictScalars (quotientRingHom J)).obj (A.piece n) ≅
       derivedSheafExt Y.sheaf
         (DerivedCategory.Q.obj ((single (StructureSheafModules Y.sheaf) (ComplexShape.up ℤ) 0).obj
@@ -275,11 +275,11 @@ def exteriorPieceIsoSelfExt (hJ : IsKoszulRegularIdealSheaf Y J)
       (show CochainComplex (StructureSheafModules Y.sheaf) ℤ from koszulQuotientModel J) :=
     isKInjective_koszulQuotientModel J
   let c := normalSheafQuotientIsoSelfExtOne J hJ
-  have hA' : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A (c.inv ≫ ι) :=
+  have hA' : GradedAlgebra.IsExteriorAlgebra A (c.inv ≫ ι) :=
     hA.comp_iso c.inv (Iso.isIso_inv c)
   (_root_.SheafOfModules.restrictScalars (quotientRingHom J)).mapIso
       (@asIso _ _ _ _ _ (isIso_desc_app_isKoszulRegularIdealSheaf J hJ A (c.inv ≫ ι) hA' n)) ≪≫
-    _root_.SheafOfModules.GradedAlgebra.restrictScalars_descend_piece_iso
+    GradedAlgebra.restrictScalars_descend_piece_iso
       (quotientRingHom J) (globalHomologyGradedAlgebra (koszulQuotientModel J))
       (smul_globalHomologyPiece_eq_zero J (koszulQuotientModel J)
         (isKInjective_koszulQuotientModel J) (koszulQuotientModelIso J) hJ) n ≪≫
@@ -374,8 +374,8 @@ variable {J} in
 /-- **The terms of `⋀^r 𝒩 [-r]`.** For an exterior algebra `A` of `𝒩` over `O_X`, the degree-`n`
 term is `⋀ⁿ𝒩 = A.piece n`, read over `O_Y`, restricted to the rank-`n` locus — the largest open on
 which every point of the support of `O_X` has `r = n` — and extended by zero. -/
-def rankExteriorTerm (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))) (n : ℤ) :
+def rankExteriorTerm (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))) (n : ℤ) :
     SheafOfModules.{u} (structureSheaf Y.sheaf) :=
   (jShriek (rankLocus J n) (structureSheaf Y.sheaf)).obj
     ((jStar (rankLocus J n) (structureSheaf Y.sheaf)).obj
@@ -414,9 +414,9 @@ theorem isZero_stalk_of_isZero_jStar {V : Opens Y.carrier} {M : StructureSheafMo
     (h : IsZero ((jStar V (structureSheaf Y.sheaf)).obj M)) (x : Y.carrier) (hx : x ∈ V) :
     IsZero (TopCat.Presheaf.stalk (X := Y.carrier) M.val.presheaf x) :=
   IsZero.of_iso ((AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj_iff
-      (resRing V (structureSheaf Y.sheaf)) ⟨x, hx⟩ _).1
+      (ExtensionByZeroModules.resRing V (structureSheaf Y.sheaf)) ⟨x, hx⟩ _).1
       ((AlgebraicGeometry.SheafOfModules.isZero_iff_forall_isZero_stalkFunctor_obj
-        (resRing V (structureSheaf Y.sheaf)) _).1 h ⟨x, hx⟩))
+        (ExtensionByZeroModules.resRing V (structureSheaf Y.sheaf)) _).1 h ⟨x, hx⟩))
     (TopCat.Presheaf.stalkRestrictIso V M.val.presheaf ⟨x, hx⟩).symm
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
@@ -492,16 +492,16 @@ omit [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
 /-- The restriction of scalars of an `O_X`-module is annihilated by `𝓘`. -/
 theorem smul_restrictScalars_eq_zero
     (P : _root_.SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (V : Opens Y.carrier) (a : (Stacks.SheafOfModules.Tensor.ringSheaf Y.sheaf).obj.obj (op V))
     (ha : a ∈ J.obj (op V))
     (m : ((_root_.SheafOfModules.restrictScalars (quotientRingHom J)).obj P).val.obj (op V)) :
     a • m = 0 := by
   have hker : (quotientRingHom J).hom.app (op V) a = 0 := (mem_ker_quotientRingHom_iff J _ a).2 ha
-  change (show (toRingCat (Opens.grothendieckTopology Y.carrier)
+  change (show (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier)
       (quotientRingSheaf.{u, u, u} J)).obj.obj (op V) from
         (quotientRingHom J).hom.app (op V) a) • (show P.val.obj (op V) from m) = 0
-  rw [show (show (toRingCat (Opens.grothendieckTopology Y.carrier)
+  rw [show (show (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier)
       (quotientRingSheaf.{u, u, u} J)).obj.obj (op V) from
         (quotientRingHom J).hom.app (op V) a) = 0 from hker, zero_smul]
 
@@ -539,7 +539,7 @@ omit [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
 theorem isZero_jStar_restrictScalars_of_one_mem {W : Opens Y.carrier}
     (h1 : (1 : Y.presheaf.obj (op W)) ∈ J.obj (op W))
     (P : _root_.SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J))) :
     IsZero ((jStar W (structureSheaf Y.sheaf)).obj
       ((_root_.SheafOfModules.restrictScalars (quotientRingHom J)).obj P)) :=
   isZero_jStar_obj_of_annihilated J (smul_restrictScalars_eq_zero J P) h1
@@ -805,10 +805,10 @@ statements over the opens of Koszul presentations: the vanishing of `𝓔xtⁿ(O
 than the length of the presentation, and the invertibility of
 `𝓔xtʳ(O_X, O_Y) ⟶ 𝓔xtʳ(O_X, O_X)` in that length. -/
 def extIsoRankExteriorTermOfLocal (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (ι : normalSheafQuotient J ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι)
+    (hA : GradedAlgebra.IsExteriorAlgebra A ι)
     (hL1 : ∀ (d : KoszulPresentation Y J) (n : ℤ), n ≠ d.r →
       IsZero ((jStar d.U (structureSheaf Y.sheaf)).obj
         (extInto J (_root_.SheafOfModules.unit (structureSheaf Y.sheaf)) n)))
@@ -870,10 +870,10 @@ def zeroDifferentialComplexIsoOfIso {F G : ℤ → StructureSheafModules Y.sheaf
 
 /-- **[Stacks, Tag 0BQZ], granted the two local statements.** -/
 theorem nonempty_derivedSheafHom_iso_of_local (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (ι : normalSheafQuotient J ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι)
+    (hA : GradedAlgebra.IsExteriorAlgebra A ι)
     (hL1 : ∀ (d : KoszulPresentation Y J) (n : ℤ), n ≠ d.r →
       IsZero ((jStar d.U (structureSheaf Y.sheaf)).obj
         (extInto J (_root_.SheafOfModules.unit (structureSheaf Y.sheaf)) n)))
@@ -908,10 +908,10 @@ variable [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
 an exterior algebra `A` of the normal sheaf over `O_X`, `𝓔xtⁿ_{O_Y}(O_X, O_Y)` is `⋀ⁿ𝒩` on the
 rank-`n` locus, extended by zero. -/
 def extIsoRankExteriorTerm (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (ι : normalSheafQuotient J ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
+    (hA : GradedAlgebra.IsExteriorAlgebra A ι) (n : ℤ) :
     extInto J (_root_.SheafOfModules.unit (structureSheaf Y.sheaf)) n ≅ rankExteriorTerm A n :=
   extIsoRankExteriorTermOfLocal J hJ A ι hA (isZero_jStar_extInto_of_ne J)
     (isIso_jStar_extQuotientMap J) n
@@ -926,10 +926,10 @@ the right-hand side being the complex with zero differential whose degree-`n` te
 the locus where `r = n` and zero elsewhere (`rankExteriorTerm`), `r` sending a point to the
 minimal number of generators of `𝓘` needed near it (`localGeneratorCount`). -/
 theorem nonempty_derivedSheafHom_iso_of_isExteriorAlgebra (hJ : IsKoszulRegularIdealSheaf Y J)
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u}
-      (toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
+    (A : SheafOfModules.GradedAlgebra.{u, u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) (quotientRingSheaf.{u, u, u} J)))
     (ι : normalSheafQuotient J ⟶ A.piece 1)
-    (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A ι) :
+    (hA : GradedAlgebra.IsExteriorAlgebra A ι) :
     Nonempty (((derivedSheafHom Y.sheaf).obj (op (DerivedCategory.Q.obj
         ((single (StructureSheafModules Y.sheaf) (ComplexShape.up ℤ) 0).obj (cokernel J.ι))))).obj
         (DerivedCategory.Q.obj ((single (StructureSheafModules Y.sheaf) (ComplexShape.up ℤ) 0).obj
@@ -957,10 +957,10 @@ theorem nonempty_derivedSheafHom_iso_rankExterior (hJ : IsKoszulRegularIdealShea
         (DerivedCategory.Q.obj ((single (StructureSheafModules Y.sheaf) (ComplexShape.up ℤ) 0).obj
           (_root_.SheafOfModules.unit (structureSheaf Y.sheaf)))) ≅
       DerivedCategory.Q.obj (CochainComplex.zeroDifferentialComplex (rankExteriorTerm (J := J)
-        (_root_.SheafOfModules.algebras (Opens.grothendieckTopology Y.carrier)
+        (algebras (Opens.grothendieckTopology Y.carrier)
           (normalSheafQuotient J)).exterior))) :=
   nonempty_derivedSheafHom_iso_of_isExteriorAlgebra J hJ _ _
-    (_root_.SheafOfModules.algebras (Opens.grothendieckTopology Y.carrier)
+    (algebras (Opens.grothendieckTopology Y.carrier)
       (normalSheafQuotient J)).exterior_isExteriorAlgebra
 
 end Stacks.AlgebraicGeometry.RegularIdealSheaf

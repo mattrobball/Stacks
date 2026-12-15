@@ -58,6 +58,7 @@ evaluation `𝒪(U) ⊗_{R(X)} F_η → F_η` obtained from the ring isomorphism
 * [Stacks Project, Tag 006W](https://stacks.math.columbia.edu/tag/006W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -65,12 +66,13 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections of a constant sheaf of rings on an integral scheme -/
 
 /-- A section on an integral scheme which locally agrees, near every point, with a section from a
 compatible family `c`, with `c` injective on germs at the generic point, is itself from `c`. -/
-private theorem exists_eq_of_germ_eq_generic {X : Scheme.{u}} [IsIntegral X]
+private theorem exists_eq_of_germ_eq_generic {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     {A : Type*} [Category.{u} A] {FC : A → A → Type*} {CC : A → Type u}
     [∀ X Y : A, FunLike (FC X Y) (CC X) (CC Y)] [ConcreteCategory.{u} A FC]
     [HasLimits A] [HasColimits A] [PreservesLimits (forget A)]
@@ -106,9 +108,9 @@ private theorem exists_eq_of_germ_eq_generic {X : Scheme.{u}} [IsIntegral X]
 
 section ConstantRingSheaf
 
-variable (X : Scheme.{u}) [IsIntegral X] (A : CommRingCat.{u})
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (A : CommRingCat.{u})
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Near any point, a section of the constant sheaf with value `A` agrees with the constant
 section of an element of `A`. -/
 private theorem exists_germ_eq_constantSheafOnSpace_section (U : X.Opens)
@@ -134,7 +136,7 @@ private theorem exists_germ_eq_constantSheafOnSpace_section (U : X.Opens)
   rw [TopCat.Presheaf.stalkFunctor_map_germ_apply] at hh
   exact (hh.trans (ex.inv_hom_id_apply tx)).symm
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Two constant sections of the constant sheaf with value `A` with the same germ at a point
 come from the same element of `A`. -/
 private theorem constantSheafOnSpace_germ_injective {x : X} {V W : X.Opens} (hV : x ∈ V)
@@ -294,7 +296,7 @@ end ConstantRingSheaf
 
 /-- The constant sheaf of modules on the stalk of `F` at the generic point, over the constant
 sheaf of rings on the function field. -/
-def constantGenericStalkModuleSheaf (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) :
+def constantGenericStalkModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) :
     SheafOfModules.{u} (Stacks.Sheaves.Differentials.ringSheaf
       (C := Opens X) (J := Opens.grothendieckTopology X)
       (constantSheafOnSpace X CommRingCat.{u} X.functionField)) := by
@@ -315,7 +317,7 @@ def constantGenericStalkModuleSheaf (X : Scheme.{u}) [IsIntegral X] (F : X.Modul
 
 /-- The constant section of `constantGenericStalkModuleSheaf` determined by an element of the
 stalk at the generic point. -/
-def constantGenericStalkModuleSection (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+def constantGenericStalkModuleSection (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (U : X.Opens) (m : F.presheaf.stalk (genericPoint X)) :
     (constantGenericStalkModuleSheaf X F).val.obj (op U) := by
   let O : TopCat.Presheaf CommRingCat.{u} X :=
@@ -339,7 +341,7 @@ def constantGenericStalkModuleSection (X : Scheme.{u}) [IsIntegral X] (F : X.Mod
 /-- A global section of the constant generic-stalk module sheaf agrees, near every point, with
 a constant section. -/
 theorem exists_germ_eq_constantGenericStalkModuleSection
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (t : (constantGenericStalkModuleSheaf X F).val.obj (op ⊤)) (x : X) :
     ∃ (U : X.Opens) (hUx : x ∈ U) (m : F.presheaf.stalk (genericPoint X)),
       TopCat.Presheaf.germ (constantGenericStalkModuleSheaf X F).val.presheaf
@@ -399,7 +401,7 @@ theorem exists_germ_eq_constantGenericStalkModuleSection
 /-- Two constant sections of the constant generic-stalk module sheaf with the same germ at the
 generic point come from the same element of the stalk. -/
 private theorem eq_of_germ_constantGenericStalkModuleSection_eq
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) {V W : X.Opens}
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) {V W : X.Opens}
     (hV : genericPoint X ∈ V) (hW : genericPoint X ∈ W)
     (m n : F.presheaf.stalk (genericPoint X))
     (hab : TopCat.Presheaf.germ (constantGenericStalkModuleSheaf X F).val.presheaf V _ hV
@@ -457,7 +459,7 @@ private theorem eq_of_germ_constantGenericStalkModuleSection_eq
 /-- Restriction sends the constant section of the constant generic-stalk module sheaf
 determined by `m` to the constant section determined by `m`. -/
 private theorem constantGenericStalkModuleSection_map
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) {U V : X.Opens} (hVU : V ≤ U)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) {U V : X.Opens} (hVU : V ≤ U)
     (m : F.presheaf.stalk (genericPoint X)) :
     (ConcreteCategory.hom
       ((constantGenericStalkModuleSheaf X F).val.presheaf.map (homOfLE hVU).op))
@@ -510,7 +512,7 @@ private theorem constantGenericStalkModuleSection_map
 global section of the constant generic-stalk module sheaf of `F` is the constant section of a
 unique element of the stalk of `F` at the generic point. -/
 theorem exists_unique_eq_constantGenericStalkModuleSection
-    (X : Scheme.{u}) [IsIntegral X] (F : X.Modules)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (t : (constantGenericStalkModuleSheaf X F).val.obj (op ⊤)) :
     ∃ m : F.presheaf.stalk (genericPoint X),
       t = constantGenericStalkModuleSection X F ⊤ m ∧
@@ -531,3 +533,4 @@ theorem exists_unique_eq_constantGenericStalkModuleSection
 end AlgebraicGeometry
 
 end
+end Stacks

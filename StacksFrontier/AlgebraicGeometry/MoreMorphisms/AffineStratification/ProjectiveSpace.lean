@@ -40,9 +40,10 @@ that they vanish together.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.ProjectiveCohomology Stacks.ProjectiveSpace.Cohomology
 
 universe u
@@ -50,30 +51,31 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Projective space is nonempty and quasi-compact -/
 
 /-- **Projective `n`-space is quasi-compact.** The `n + 1` standard coordinate opens are affine,
 hence quasi-compact, and they cover. -/
 theorem compactSpace_proj (R : Type u) [CommRing R] (n : ℕ) :
-    CompactSpace (Proj (polyGrading R n)) := by
+    CompactSpace (AlgebraicGeometry.Proj (polyGrading R n)) := by
   refine ⟨?_⟩
   have hcov := TopologicalSpace.IsOpenCover.iSup_set_eq_univ
-    (u := fun i : Fin (n + 1) => Proj.basicOpen (polyGrading R n) (MvPolynomial.X i))
+    (u := fun i : Fin (n + 1) => AlgebraicGeometry.Proj.basicOpen (polyGrading R n) (MvPolynomial.X i))
     (Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top R n)
   rw [← hcov]
   exact isCompact_iUnion fun i =>
-    (Proj.isAffineOpen_basicOpen _ _ (MvPolynomial.isHomogeneous_X R i) one_pos).isCompact
+    (AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ (MvPolynomial.isHomogeneous_X R i) one_pos).isCompact
 
 /-- **Projective `n`-space over a nontrivial ring is nonempty.** A standard coordinate chart is
 the spectrum of a polynomial ring in `n` variables, which has a prime ideal. -/
 theorem nonempty_proj (R : Type u) [CommRing R] [Nontrivial R] (n : ℕ) :
-    Nonempty (Proj (polyGrading R n)) := by
+    Nonempty (AlgebraicGeometry.Proj (polyGrading R n)) := by
   have : Nontrivial (Stacks.ProjectiveChart.ChartRing R n (0 : Fin (n + 1))) :=
     (Stacks.ProjectiveChart.chartRingEquiv R (0 : Fin (n + 1))).symm.toEquiv.nontrivial
   obtain ⟨x⟩ : Nonempty
       (PrimeSpectrum (Stacks.ProjectiveChart.ChartRing R n (0 : Fin (n + 1)))) := inferInstance
-  exact ⟨((Proj.basicOpenIsoSpec (polyGrading R n) (MvPolynomial.X (0 : Fin (n + 1)))
+  exact ⟨((AlgebraicGeometry.Proj.basicOpenIsoSpec (polyGrading R n) (MvPolynomial.X (0 : Fin (n + 1)))
     (Stacks.ProjectiveChart.X_mem_degree_one R 0) one_pos).inv.base x).val⟩
 
 /-! ### The upper bound -/
@@ -83,11 +85,11 @@ most `n`: projective space is separated and the `n + 1` standard coordinate char
 open covering. -/
 @[stacks 0F2Z "the upper bound"]
 theorem affineStratificationNumber_proj_le (k : Type u) [Field k] (n : ℕ) :
-    affineStratificationNumber (Proj (polyGrading k n)) ≤ n :=
+    affineStratificationNumber (AlgebraicGeometry.Proj (polyGrading k n)) ≤ n :=
   affineStratificationNumber_le_of_isOpenCover _
-    (fun i : Fin (n + 1) => Proj.basicOpen (polyGrading k n) (MvPolynomial.X i))
+    (fun i : Fin (n + 1) => AlgebraicGeometry.Proj.basicOpen (polyGrading k n) (MvPolynomial.X i))
     (Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top k n)
-    fun i => Proj.isAffineOpen_basicOpen _ _ (MvPolynomial.isHomogeneous_X k i) one_pos
+    fun i => AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ (MvPolynomial.isHomogeneous_X k i) one_pos
 
 /-! ### Non-vanishing in the top degree -/
 
@@ -136,10 +138,10 @@ module structure forgotten. -/
 theorem isZero_twistCohomology_iff_isZero_Hgroup (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     (q : ℕ) :
     IsZero (twistCohomology R n d q) ↔
-      IsZero (Hgroup (Proj (polyGrading R n)).ringCatSheaf ⊤ q
+      IsZero (Hgroup (AlgebraicGeometry.Proj (polyGrading R n)).ringCatSheaf ⊤ q
         (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) := by
   have e := (Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
-    (Proj (polyGrading R n)).ringCatSheaf (⊤ : (Proj (polyGrading R n)).Opens) q).app
+    (AlgebraicGeometry.Proj (polyGrading R n)).ringCatSheaf (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens) q).app
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
   rw [← e.isZero_iff, ModuleCat.isZero_iff_subsingleton,
     AddCommGrpCat.isZero_iff_subsingleton]
@@ -152,11 +154,11 @@ least `n`: `Hⁿ(ℙⁿ_k, 𝒪(-n-1))` is nonzero, while [Stacks, Tag 0F2Y] mak
 quasi-coherent module vanish above the affine stratification number. -/
 @[stacks 0F2Z "the lower bound"]
 theorem le_affineStratificationNumber_proj (k : Type u) [Field k] (n : ℕ) :
-    n ≤ affineStratificationNumber (Proj (polyGrading k n)) := by
+    n ≤ affineStratificationNumber (AlgebraicGeometry.Proj (polyGrading k n)) := by
   by_contra hlt
   rw [not_le] at hlt
   have hvanish := @isZero_cohomology_of_affineStratificationNumber
-    (Proj (polyGrading k n)) (nonempty_proj k n) (compactSpace_proj k n) inferInstance
+    (AlgebraicGeometry.Proj (polyGrading k n)) (nonempty_proj k n) (compactSpace_proj k n) inferInstance
     (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) (-(n + 1 : ℤ)))
     (isQuasicoherent_twistingSheaf k n (-(n + 1 : ℤ))) n hlt
   exact not_isZero_twistCohomology_top k n
@@ -166,10 +168,11 @@ theorem le_affineStratificationNumber_proj (k : Type u) [Field k] (n : ℕ) :
 over a field is exactly `n`. -/
 @[stacks 0F2Z "the equality"]
 theorem affineStratificationNumber_proj (k : Type u) [Field k] (n : ℕ) :
-    affineStratificationNumber (Proj (polyGrading k n)) = n :=
+    affineStratificationNumber (AlgebraicGeometry.Proj (polyGrading k n)) = n :=
   le_antisymm (affineStratificationNumber_proj_le k n)
     (le_affineStratificationNumber_proj k n)
 
 end AlgebraicGeometry
 
 end
+end Stacks

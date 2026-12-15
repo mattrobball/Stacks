@@ -80,13 +80,15 @@ itself needs no annotation; only the proof term does.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Sites.AbelianPullback.cartesianMonoidalCategorySheaf
   Stacks.Sites.AbelianPullback.braidedCategorySheaf
@@ -95,7 +97,7 @@ attribute [local instance] Stacks.Sites.AbelianPullback.cartesianMonoidalCategor
   Stacks.Sites.AbelianPullback.braidedSheafPushforward
   Functor.Braided.ofChosenFiniteProducts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-- The inverse image of a morphism of small étale topoi is left exact: that is one of the four
@@ -125,14 +127,14 @@ carried across by `CategoryTheory.Functor.mapCommGrpNatIso`. -/
 @[stacks 03LQ "at abelian coefficients: h_small^{-1} of an abelian sheaf is restriction along j"]
 noncomputable def smallToposMorphism_abelianInverseImageIso (h : U ⟶ V)
     (hh : IsEtale B S hS h.hom) :
-    Sites.abelianInverseImage (smallToposMorphism B S hS h) ≅
+    CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS h) ≅
       (smallEtalePostcomp B S hS h hh).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (SmallEtale.topology B S hS U.obj) (SmallEtale.topology B S hS V.obj) :=
   Functor.isoWhiskerLeft
-      (Sites.AbelianSheaf.internalSheaf.{u, u + 1, u + 1} (SmallEtale.topology B S hS V.obj))
+      (CategoryTheory.Sites.AbelianSheaf.internalSheaf.{u, u + 1, u + 1} (SmallEtale.topology B S hS V.obj))
       (Functor.isoWhiskerRight
         (Functor.mapCommGrpNatIso (smallToposMorphism_inverseImageIso B S hS h hh))
-        (Sites.AbelianSheaf.externalSheaf.{u, u + 1, u + 1}
+        (CategoryTheory.Sites.AbelianSheaf.externalSheaf.{u, u + 1, u + 1}
           (SmallEtale.topology B S hS U.obj))) ≪≫
     Stacks.Sites.AbelianPullback.abelianSheafPushforwardIso.{u + 1, u + 1, u, u + 1, u}
       (smallEtalePostcomp B S hS h hh) (SmallEtale.topology B S hS U.obj)
@@ -150,7 +152,7 @@ noncomputable def smallToposMorphism_abelianInverseImage_obj_obj (h : U ⟶ V)
     (hh : IsEtale B S hS h.hom)
     (G : Sheaf (SmallEtale.topology B S hS V.obj) AddCommGrpCat.{u + 1})
     (W : SmallEtale B S hS U.obj) :
-    (((Sites.abelianInverseImage (smallToposMorphism B S hS h)).obj G).obj.obj (.op W)) ≅
+    (((CategoryTheory.Sites.abelianInverseImage (smallToposMorphism B S hS h)).obj G).obj.obj (.op W)) ≅
       G.obj.obj (.op ((smallEtalePostcomp B S hS h hh).obj W)) :=
   (sheafToPresheaf (SmallEtale.topology B S hS U.obj) AddCommGrpCat.{u + 1} ⋙
       (evaluation (SmallEtale B S hS U.obj)ᵒᵖ AddCommGrpCat.{u + 1}).obj (.op W)).mapIso
@@ -159,3 +161,4 @@ noncomputable def smallToposMorphism_abelianInverseImage_obj_obj (h : U ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -83,6 +83,7 @@ only for a finite field.
 * [Stacks Project, Tag 02Z8](https://stacks.math.columbia.edu/tag/02Z8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -90,6 +91,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Space.InfiniteProduct
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
@@ -97,21 +99,21 @@ variable (k : Type u) [CommRing k]
 abbrev productRing := ℕ → k
 
 /-- The base scheme `Spec(k)`. -/
-noncomputable abbrev base : Scheme.{u} := Spec (.of k)
+noncomputable abbrev base : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of k)
 
 /-- The spectrum of the countable product of copies of `k`. -/
-noncomputable abbrev space : Scheme.{u} := Spec (.of (productRing k))
+noncomputable abbrev space : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (productRing k))
 
 /-- The structure morphism from the spectrum of the product to `Spec(k)`, induced by the
 diagonal homomorphism from `k` to its countable product. -/
 @[implicit_reducible]
 noncomputable def structureMap : space k ⟶ base k :=
-  Spec.map (CommRingCat.ofHom (Pi.constRingHom ℕ k))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.constRingHom ℕ k))
 
 /-- The morphism `Spec(k) ⟶ Spec(∏ _ : ℕ, k)` induced by evaluation at `n`. -/
 @[implicit_reducible]
 noncomputable def coordinate (n : ℕ) : base k ⟶ space k :=
-  Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n))
 
 /-- A coordinate morphism followed by the structure morphism is the identity of
 `Spec(k)`. -/
@@ -119,7 +121,7 @@ noncomputable def coordinate (n : ℕ) : base k ⟶ space k :=
 lemma coordinate_comp_structureMap (n : ℕ) :
     coordinate k n ≫ structureMap k = 𝟙 (base k) := by
   unfold coordinate structureMap
-  rw [← Spec.map_comp, ← Spec.map_id]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
   congr 1
 
 /-- Ordered pairs of distinct natural numbers. -/
@@ -130,12 +132,12 @@ followed by a copy of `S` for every off-diagonal ordered pair. -/
 abbrev RelationIndex := Unit ⊕ OffDiagonal
 
 /-- The family whose coproduct is the relation scheme. -/
-noncomputable abbrev relationComponent : RelationIndex → Scheme.{u}
+noncomputable abbrev relationComponent : RelationIndex → AlgebraicGeometry.Scheme.{u}
   | .inl _ => space k
   | .inr _ => base k
 
 /-- The relation scheme `U ⨿ ∐ _ : {p : ℕ × ℕ // p.1 ≠ p.2}, S`. -/
-noncomputable abbrev relation : Scheme.{u} := ∐ relationComponent k
+noncomputable abbrev relation : AlgebraicGeometry.Scheme.{u} := ∐ relationComponent k
 
 /-- On the distinguished summand this is the diagonal of `U` over `S`; on the summand
 indexed by `(n, m)` it is the morphism to the pullback with components `coordinate k n` and
@@ -242,7 +244,7 @@ finite field is closed. -/
 @[stacks 02Z8 "residue_fields_and_closed_points"]
 theorem isClosed_singleton (x : space K) : IsClosed ({x} : Set (space K)) := by
   let e : Γ(space K, ⊤) ≃+* productRing K :=
-    (Scheme.ΓSpecIso (.of (productRing K))).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (productRing K))).commRingCatIsoToRingEquiv
   let pGamma : PrimeSpectrum Γ(space K, ⊤) := (space K).isoSpec.hom x
   let p : PrimeSpectrum (productRing K) := PrimeSpectrum.comap e.symm.toRingHom pGamma
   have hpGamma : pGamma.asIdeal.IsMaximal := by
@@ -368,7 +370,7 @@ theorem isOpen_singleton_iff_coordinate (x : space K) :
       (dense_coordinatePoints K).exists_mem_open hx (Set.singleton_nonempty x)
     exact ⟨n, (Set.mem_singleton_iff.mp hyx).symm⟩
   · rintro ⟨n, rfl⟩
-    have : IsOpenImmersion (coordinate K n) :=
+    have : AlgebraicGeometry.IsOpenImmersion (coordinate K n) :=
       AlgebraicGeometry.instIsOpenImmersionMapOfHomForallEvalRingHom n fun _ : ℕ ↦ K
     have hRange : Set.range (coordinate K n).base =
         {(coordinate K n).base (default : base K)} := by
@@ -378,7 +380,7 @@ theorem isOpen_singleton_iff_coordinate (x : space K) :
       rintro ⟨z, rfl⟩
       exact congrArg _ (Subsingleton.elim _ _)
     rw [← hRange]
-    exact (Scheme.Hom.isOpenEmbedding (coordinate K n)).isOpen_range
+    exact (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (coordinate K n)).isOpen_range
 
 /-- **Stacks Project, Tag 02Z8.** The spectrum of `∏ n : ℕ, k` has a point not coming from any
 coordinate projection. -/
@@ -420,3 +422,4 @@ end Clopen
 end AlgebraicGeometry.Space.InfiniteProduct
 
 end
+end Stacks

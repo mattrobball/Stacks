@@ -69,6 +69,7 @@ instance transport. It is built with `LinearMap.liftBaseChange`.
 * [Stacks Project, Tag 06UW](https://stacks.math.columbia.edu/tag/06UW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -341,3 +342,4 @@ public lemma preservesFlatBaseChange_of_shortExact_large {A : Type u} [CommRing 
 end AdequateFunctor
 
 end
+end Stacks

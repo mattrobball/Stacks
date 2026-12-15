@@ -432,7 +432,7 @@ to `U`, is homotopy equivalent to a point. -/
 @[stacks 08PG "representable_contractible"]
 theorem nerveOver_homotopyEquivalent_point :
     ∃ f : nerve (Over U) ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      (SimplicialObject.homotopyEquivalences (Type u)) f := by
+      (CategoryTheory.SimplicialObject.homotopyEquivalences (Type u)) f := by
   let f : nerve (Over U) ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1} :=
     { app := fun _ => ↾fun _ => PUnit.unit }
   let g : (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1} ⟶ nerve (Over U) :=

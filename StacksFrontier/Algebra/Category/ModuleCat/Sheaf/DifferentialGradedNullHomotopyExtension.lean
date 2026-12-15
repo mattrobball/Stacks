@@ -42,14 +42,16 @@ extension, and the correction restricts to zero on `M₁`.
 * [Stacks Project, Tag 0FSY](https://stacks.math.columbia.edu/tag/0FSY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -150,3 +152,4 @@ end Extension
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

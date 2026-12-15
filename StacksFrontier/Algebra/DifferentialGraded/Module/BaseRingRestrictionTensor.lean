@@ -45,7 +45,8 @@ than by uniqueness of left adjoints is what makes the transposes computable.
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded
+namespace Stacks
+open _root_.CategoryTheory DifferentialGraded
 
 universe u
 
@@ -61,13 +62,13 @@ abbrev derivedTensorRestrictBaseMate (φ : A.Hom B) :
         Bimodule.derivedTensorFunctor (Bimodule.regular (φ.restrictBase S)) ⟶
       Bimodule.derivedTensorFunctor (Bimodule.regular φ) ⋙
         (derivedRestrictBaseEquiv S B).functor :=
-  Adjunction.mateOfRightIso (Bimodule.derivedTensorFunctor_adj_derivedRestriction φ)
+  CategoryTheory.Adjunction.mateOfRightIso (Bimodule.derivedTensorFunctor_adj_derivedRestriction φ)
     (Bimodule.derivedTensorFunctor_adj_derivedRestriction (φ.restrictBase S))
     (derivedRestrictionRestrictBaseIso S φ)
 
 /-- The mate is an isomorphism, both vertical functors of its square being equivalences. -/
 instance (φ : A.Hom B) : IsIso (derivedTensorRestrictBaseMate S φ) :=
-  Adjunction.isIso_mateOfRightIso _ _ _ (derivedRestrictBaseEquiv S A).fullyFaithfulFunctor
+  CategoryTheory.Adjunction.isIso_mateOfRightIso _ _ _ (derivedRestrictBaseEquiv S A).fullyFaithfulFunctor
     (derivedRestrictBaseEquiv S B).fullyFaithfulFunctor
 
 /-- **Changing the base ring commutes with derived extension of scalars.** For a homomorphism
@@ -92,7 +93,7 @@ theorem derivedRestrictBase_map_homEquiv_symm (φ : A.Hom B) {X : derivedCategor
         ((Bimodule.derivedTensorFunctor_adj_derivedRestriction (φ.restrictBase S)).homEquiv _
           _).symm ((derivedRestrictBaseEquiv S A).functor.map g ≫
             (derivedRestrictionRestrictBaseIso S φ).hom.app Y) := by
-  rw [← Adjunction.mateOfRightIso_app_comp_map_homEquiv_symm, ← Category.assoc]
+  rw [← CategoryTheory.Adjunction.mateOfRightIso_app_comp_map_homEquiv_symm, ← Category.assoc]
   show _ = ((derivedTensorRestrictBaseIso S φ).hom.app X ≫
     (derivedTensorRestrictBaseIso S φ).inv.app X) ≫ _
   rw [Iso.hom_inv_id_app, Category.id_comp]
@@ -136,8 +137,9 @@ theorem isIso_homEquiv_symm_iff_restrictBase (φ : A.Hom B) {X : derivedCategory
       IsIso (((Bimodule.derivedTensorFunctor_adj_derivedRestriction (φ.restrictBase S)).homEquiv
         _ _).symm ((derivedRestrictBaseEquiv S A).functor.map g ≫
           (derivedRestrictionRestrictBaseIso S φ).hom.app Y)) :=
-  Adjunction.isIso_homEquiv_symm_iff_of_mateOfRightIso _ _ _
+  CategoryTheory.Adjunction.isIso_homEquiv_symm_iff_of_mateOfRightIso _ _ _
     (derivedRestrictBaseEquiv S A).fullyFaithfulFunctor
     (derivedRestrictBaseEquiv S B).fullyFaithfulFunctor g
 
 end DifferentialGradedModule
+end Stacks

@@ -136,6 +136,7 @@ rather than assumed.  What is left of `hlev` is therefore entirely on the ring s
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -145,7 +146,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -354,3 +355,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

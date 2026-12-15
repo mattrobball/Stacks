@@ -83,10 +83,11 @@ from a section to a lift of the family `x` happens in the site and is a separate
 * [Stacks Project, Tag 07YL](https://stacks.math.columbia.edu/tag/07YL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -467,3 +468,4 @@ end Obstruction
 end Deformation.Artin
 
 end
+end Stacks

@@ -32,9 +32,10 @@ therefore isomorphic to the functor induced on derived categories by localizatio
 * `Dualizing.localizationDerivedIso_naturality`: the object-wise isomorphism is natural.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct ChangeOfRings
 
 namespace Dualizing
@@ -152,3 +153,4 @@ theorem localizationDerivedIso_naturality {R : Type u} [CommRing R] (T : Submono
 end Dualizing
 
 end
+end Stacks

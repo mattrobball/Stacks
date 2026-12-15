@@ -132,17 +132,19 @@ the index type and the factors live at three independent universes.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section OneMorphism
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- An algebra whose structure map is a faithfully flat ring map is faithfully flat. -/
 private theorem faithfullyFlat_of_algebraMap_eq {A B : Type*} [CommRing A] [CommRing B]
@@ -156,9 +158,9 @@ faithfully flat ring map.**  A morphism of affine schemes is flat and surjective
 induced ring map is faithfully flat, by
 `AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine`; this is the direction
 which turns geometry into ring theory. -/
-theorem faithfullyFlat_appTop_of_flat_of_surjective [IsAffine X] [IsAffine Y] [Flat f]
-    [Surjective f] : f.appTop.hom.FaithfullyFlat :=
-  (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨inferInstance, inferInstance⟩
+theorem faithfullyFlat_appTop_of_flat_of_surjective [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.Surjective f] : f.appTop.hom.FaithfullyFlat :=
+  (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨inferInstance, inferInstance⟩
 
 /-- **Faithful flatness of the global functions along a flat surjective morphism of affine
 schemes, as a statement about modules.**  Faithfully flat descent of modules is stated for
@@ -169,8 +171,8 @@ recognised as the structure map of the algebra.
 The algebra structure is an instance argument identified with the map of global functions by a
 hypothesis, not one built here: a consumer holding the algebra structure as part of a scalar
 tower must be given a conclusion about *its* structure. -/
-theorem faithfullyFlat_gamma_of_flat_of_surjective [IsAffine X] [IsAffine Y] [Flat f]
-    [Surjective f] [Algebra Γ(Y, ⊤) Γ(X, ⊤)]
+theorem faithfullyFlat_gamma_of_flat_of_surjective [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.Surjective f] [Algebra Γ(Y, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(Y, ⊤) Γ(X, ⊤) = f.appTop.hom) :
     Module.FaithfullyFlat Γ(Y, ⊤) Γ(X, ⊤) := by
   exact faithfullyFlat_of_algebraMap_eq halg (faithfullyFlat_appTop_of_flat_of_surjective f)
@@ -184,7 +186,7 @@ pre- and post-composition with ring equivalences
 This is the form to use when the two commutative rings arise as rings of sections of a sheaf of
 rings, which are only identified with rings of global functions and are not literally them. -/
 theorem faithfullyFlat_of_ringEquiv_gamma {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    [IsAffine X] [IsAffine Y] [Flat f] [Surjective f] (eA : A ≃+* Γ(Y, ⊤)) (eC : C ≃+* Γ(X, ⊤))
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] (eA : A ≃+* Γ(Y, ⊤)) (eC : C ≃+* Γ(X, ⊤))
     (halg : ∀ a, eC (algebraMap A C a) = f.appTop.hom (eA a)) :
     Module.FaithfullyFlat A C := by
   have hiso := RingHom.FaithfullyFlat.respectsIso
@@ -200,7 +202,7 @@ end OneMorphism
 
 section FppfPrecoverage
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **A morphism of schemes whose one-element family is an fppf covering is flat, surjective and
 locally of finite presentation.**  The fppf precoverage of schemes consists of the jointly
@@ -211,17 +213,17 @@ by `AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff`.
 This is the converse of `AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage`, which
 produces an fppf covering from the three properties. -/
 theorem flat_and_surjective_of_singleton_mem_fppfPrecoverage
-    (hf : Presieve.singleton f ∈ Scheme.fppfPrecoverage Y) :
-    Flat f ∧ Surjective f ∧ LocallyOfFinitePresentation f := by
-  rw [Scheme.fppfPrecoverage, Scheme.singleton_mem_precoverage_iff] at hf
+    (hf : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage Y) :
+    AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.Surjective f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f := by
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff] at hf
   exact ⟨hf.2.1, ⟨hf.1⟩, hf.2.2⟩
 
 /-- **The map of global functions along a one-element fppf covering of an affine scheme by an
 affine scheme is a faithfully flat ring map.**  The covering is flat and surjective by
 `AlgebraicGeometry.flat_and_surjective_of_singleton_mem_fppfPrecoverage`, and
 `AlgebraicGeometry.faithfullyFlat_appTop_of_flat_of_surjective` applies. -/
-theorem faithfullyFlat_appTop_of_singleton_mem_fppfPrecoverage [IsAffine X] [IsAffine Y]
-    (hf : Presieve.singleton f ∈ Scheme.fppfPrecoverage Y) : f.appTop.hom.FaithfullyFlat := by
+theorem faithfullyFlat_appTop_of_singleton_mem_fppfPrecoverage [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (hf : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage Y) : f.appTop.hom.FaithfullyFlat := by
   obtain ⟨hflat, hsurj, -⟩ := flat_and_surjective_of_singleton_mem_fppfPrecoverage f hf
   exact faithfullyFlat_appTop_of_flat_of_surjective f
 
@@ -230,9 +232,9 @@ affine scheme are faithfully flat over the global functions on the target**, as 
 modules.  This is the ring-theoretic input of faithfully flat descent along a single fppf covering
 morphism of affines. -/
 @[ega "IV 2.2.3" "M = B"]
-theorem faithfullyFlat_gamma_of_singleton_mem_fppfPrecoverage [IsAffine X] [IsAffine Y]
+theorem faithfullyFlat_gamma_of_singleton_mem_fppfPrecoverage [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     [Algebra Γ(Y, ⊤) Γ(X, ⊤)] (halg : algebraMap Γ(Y, ⊤) Γ(X, ⊤) = f.appTop.hom)
-    (hf : Presieve.singleton f ∈ Scheme.fppfPrecoverage Y) :
+    (hf : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage Y) :
     Module.FaithfullyFlat Γ(Y, ⊤) Γ(X, ⊤) := by
   exact faithfullyFlat_of_algebraMap_eq halg
     (faithfullyFlat_appTop_of_singleton_mem_fppfPrecoverage f hf)
@@ -286,21 +288,21 @@ schemes.**  A prime of the ring of global functions is a point of the scheme, th
 being `AlgebraicGeometry.Scheme.isoSpec`; joint surjectivity produces a point of a member above
 it, and `AlgebraicGeometry.Scheme.isoSpec_hom_naturality` says that the prime it names is carried
 to the given one by the induced map of global functions. -/
-theorem exists_comap_appTop_eq_of_iUnion_range_eq_univ {Z : Scheme.{u}} [IsAffine Z] {ι : Type w}
-    {Y : ι → Scheme.{u}} [∀ i, IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
+theorem exists_comap_appTop_eq_of_iUnion_range_eq_univ {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] {ι : Type w}
+    {Y : ι → AlgebraicGeometry.Scheme.{u}} [∀ i, AlgebraicGeometry.IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
     (hsurj : (⋃ i, Set.range (g i)) = Set.univ) (q : PrimeSpectrum Γ(Z, ⊤)) :
     ∃ i, ∃ r : PrimeSpectrum Γ(Y i, ⊤), PrimeSpectrum.comap (g i).appTop.hom r = q := by
   obtain ⟨i, y, hy⟩ := Set.mem_iUnion.1 (hsurj ▸ Set.mem_univ (Z.isoSpec.inv q))
   refine ⟨i, (Y i).isoSpec.hom y, ?_⟩
-  have hnat := congrArg (fun t : Y i ⟶ Spec Γ(Z, ⊤) => t y)
-    (Scheme.isoSpec_hom_naturality (g i))
-  simp only [Scheme.Hom.comp_apply] at hnat
+  have hnat := congrArg (fun t : Y i ⟶ AlgebraicGeometry.Spec Γ(Z, ⊤) => t y)
+    (AlgebraicGeometry.Scheme.isoSpec_hom_naturality (g i))
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hnat
   have hid : Z.isoSpec.hom (Z.isoSpec.inv q) = q := by
     change (Z.isoSpec.inv ≫ Z.isoSpec.hom) q = q
     rw [Z.isoSpec.inv_hom_id]
     rfl
   rw [show PrimeSpectrum.comap (g i).appTop.hom ((Y i).isoSpec.hom y) =
-      Spec.map (g i).appTop ((Y i).isoSpec.hom y) from rfl, hnat, hy]
+      AlgebraicGeometry.Spec.map (g i).appTop ((Y i).isoSpec.hom y) from rfl, hnat, hy]
   exact hid
 
 /-- **The product of the rings of global functions on the members of a finite jointly surjective
@@ -318,9 +320,9 @@ Each factor is flat because its morphism is
 `AlgebraicGeometry.faithfullyFlat_pi_of_exists_comap_eq` from joint surjectivity.  As everywhere
 here the algebra structures are the consumer's own, identified with the maps of global functions
 by hypothesis. -/
-theorem faithfullyFlat_pi_gamma_of_iUnion_range_eq_univ {Z : Scheme.{u}} [IsAffine Z]
-    {ι : Type w} [Finite ι] {Y : ι → Scheme.{u}} [∀ i, IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
-    [∀ i, Flat (g i)] (hsurj : (⋃ i, Set.range (g i)) = Set.univ)
+theorem faithfullyFlat_pi_gamma_of_iUnion_range_eq_univ {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    {ι : Type w} [Finite ι] {Y : ι → AlgebraicGeometry.Scheme.{u}} [∀ i, AlgebraicGeometry.IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
+    [∀ i, AlgebraicGeometry.Flat (g i)] (hsurj : (⋃ i, Set.range (g i)) = Set.univ)
     [∀ i, Algebra Γ(Z, ⊤) Γ(Y i, ⊤)]
     (halg : ∀ i, algebraMap Γ(Z, ⊤) Γ(Y i, ⊤) = (g i).appTop.hom) :
     Module.FaithfullyFlat Γ(Z, ⊤) (∀ i, Γ(Y i, ⊤)) := by
@@ -335,14 +337,14 @@ of an affine scheme by affine schemes is faithfully flat over the ring of global
 target.**  Membership in the fppf precoverage of schemes is flatness of every member together with
 joint surjectivity (`AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff`), which is exactly
 what `AlgebraicGeometry.faithfullyFlat_pi_gamma_of_iUnion_range_eq_univ` asks for. -/
-theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {Z : Scheme.{u}} [IsAffine Z]
-    {ι : Type w} [Finite ι] {Y : ι → Scheme.{u}} [∀ i, IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
-    (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage Z)
+theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    {ι : Type w} [Finite ι] {Y : ι → AlgebraicGeometry.Scheme.{u}} [∀ i, AlgebraicGeometry.IsAffine (Y i)] (g : ∀ i, Y i ⟶ Z)
+    (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage Z)
     [∀ i, Algebra Γ(Z, ⊤) Γ(Y i, ⊤)]
     (halg : ∀ i, algebraMap Γ(Z, ⊤) Γ(Y i, ⊤) = (g i).appTop.hom) :
     Module.FaithfullyFlat Γ(Z, ⊤) (∀ i, Γ(Y i, ⊤)) := by
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hg
-  have _ : ∀ i, Flat (g i) := fun i => (hg.2 i).1
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hg
+  have _ : ∀ i, AlgebraicGeometry.Flat (g i) := fun i => (hg.2 i).1
   exact faithfullyFlat_pi_gamma_of_iUnion_range_eq_univ g
     (Set.eq_univ_of_forall fun z => Set.mem_iUnion.2 (hg.1 z)) halg
 
@@ -350,26 +352,26 @@ end FinitePi
 
 namespace IsStandardFppfCovering
 
-variable {T : Scheme.{u}} {I : Type v} [Small.{u} I] {U : I → Scheme.{u}} {g : ∀ i, U i ⟶ T}
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Small.{u} I] {U : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, U i ⟶ T}
 
 /-- **The morphism out of the coproduct of a standard fppf covering is flat.**  Flatness is
 Zariski local at the source, so the morphism induced on a coproduct is flat as soon as every
 member of the family is. -/
-theorem flat_sigmaDesc (hg : IsStandardFppfCovering U g) : Flat (Sigma.desc g) := by
-  have (i : I) : Flat (g i) := hg.flat i
+theorem flat_sigmaDesc (hg : IsStandardFppfCovering U g) : AlgebraicGeometry.Flat (Sigma.desc g) := by
+  have (i : I) : AlgebraicGeometry.Flat (g i) := hg.flat i
   infer_instance
 
 /-- **The morphism out of the coproduct of a standard fppf covering is surjective.**  The images
 of the members of the family cover the target, which is surjectivity of the induced morphism by
 `AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ`. -/
-theorem surjective_sigmaDesc (hg : IsStandardFppfCovering U g) : Surjective (Sigma.desc g) :=
-  Surjective.sigmaDesc_of_union_range_eq_univ hg.jointly_surjective
+theorem surjective_sigmaDesc (hg : IsStandardFppfCovering U g) : AlgebraicGeometry.Surjective (Sigma.desc g) :=
+  AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hg.jointly_surjective
 
 /-- **The coproduct of a standard fppf covering is affine.**  A standard fppf covering is finite
 and all its members are affine, and a finite coproduct of affine schemes is affine. -/
-theorem isAffine_sigmaObj (hg : IsStandardFppfCovering U g) : IsAffine (∐ U) := by
+theorem isAffine_sigmaObj (hg : IsStandardFppfCovering U g) : AlgebraicGeometry.IsAffine (∐ U) := by
   have := hg.finite_index
-  have (i : I) : IsAffine (U i) := hg.affine_source i
+  have (i : I) : AlgebraicGeometry.IsAffine (U i) := hg.affine_source i
   infer_instance
 
 /-- **The ring of global functions on the coproduct of a standard fppf covering is faithfully flat
@@ -410,10 +412,10 @@ inclusion, and for a one-element family that is
 `AlgebraicGeometry.flat_and_surjective_of_singleton_mem_fppfPrecoverage`. -/
 theorem flat_and_surjective_of_singleton_mem_precoverage
     (hh : Presieve.singleton h ∈ B.precoverage Y) :
-    Flat (B.inclusion.map h) ∧ Surjective (B.inclusion.map h) ∧
-      LocallyOfFinitePresentation (B.inclusion.map h) := by
+    AlgebraicGeometry.Flat (B.inclusion.map h) ∧ AlgebraicGeometry.Surjective (B.inclusion.map h) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map h) := by
   obtain ⟨E, hE, hEcov⟩ := hh
-  have hfppf : E.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion Y :=
+  have hfppf : E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion Y :=
     B.isFppfCovering_of_isCovering hEcov
   rw [← hE, Precoverage.mem_comap_iff, Presieve.map_singleton] at hfppf
   exact flat_and_surjective_of_singleton_mem_fppfPrecoverage _ hfppf
@@ -421,7 +423,7 @@ theorem flat_and_surjective_of_singleton_mem_precoverage
 /-- **The map of global functions along a one-element selected covering family of a big fppf site
 between affine schemes is a faithfully flat ring map.** -/
 theorem faithfullyFlat_appTop_of_singleton_mem_precoverage
-    [IsAffine (B.inclusion.obj X)] [IsAffine (B.inclusion.obj Y)]
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj X)] [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)]
     (hh : Presieve.singleton h ∈ B.precoverage Y) :
     (B.inclusion.map h).appTop.hom.FaithfullyFlat := by
   obtain ⟨hflat, hsurj, -⟩ := B.flat_and_surjective_of_singleton_mem_precoverage h hh
@@ -431,7 +433,7 @@ end BigFppfSite
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **The restriction map of the coefficient sheaf of rings of a slice of an associated site along
@@ -442,7 +444,7 @@ is `AlgebraicGeometry.FibredSite.ringStructureSheafCore_obj_map` at the left com
 Like that lemma this is a definitional equation and not a `simp` lemma; it is named because a
 consumer has to recognise the structure map of its algebra as a map of global functions in order
 to apply `AlgebraicGeometry.FibredSite.faithfullyFlat_gamma_of_flat_of_surjective`. -/
-theorem ringStructureSheafCore_over_map (hp : p.IsFiberedInGroupoids) (τ : SiteKind) {x : 𝒳}
+theorem ringStructureSheafCore_over_map (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) {x : 𝒳}
     {D W : Over x} (h : D ⟶ W) :
     ((ringStructureSheafCore B S hS p hp τ).over x).obj.map h.op =
       (forget₂ CommRingCat RingCat).map
@@ -462,8 +464,8 @@ groupoids plays any part: faithful flatness is a property of the one morphism of
 underlying `h`. -/
 theorem faithfullyFlat_gamma_of_flat_of_surjective {x : 𝒳} {D W : Over x} (h : D ⟶ W)
     (hD : IsAffineOver B S hS (p.obj D.left)) (hW : IsAffineOver B S hS (p.obj W.left))
-    [Flat ((BigFppfOver.toScheme B S hS).map (p.map h.left))]
-    [Surjective ((BigFppfOver.toScheme B S hS).map (p.map h.left))]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map h.left))]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p.map h.left))]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj D.left), ⊤)]
     (halg : algebraMap Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
@@ -473,7 +475,7 @@ theorem faithfullyFlat_gamma_of_flat_of_surjective {x : 𝒳} {D W : Over x} (h 
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj D.left), ⊤) := by
   have := hD
   have := hW
-  exact _root_.AlgebraicGeometry.faithfullyFlat_gamma_of_flat_of_surjective _ halg
+  exact AlgebraicGeometry.faithfullyFlat_gamma_of_flat_of_surjective _ halg
 
 /-- **The product of the rings of global functions on the members of a finite fppf covering family
 of affine objects of a slice of an associated fppf site is faithfully flat over the ring of global
@@ -494,7 +496,7 @@ theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {x : 𝒳} {W : 
     (hY : ∀ i, IsAffineOver B S hS (p.obj (Y i).left))
     (hfppf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left))
         (fun i => (BigFppfOver.toScheme B S hS).map (p.map (a i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)))
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)))
     [∀ i, Algebra Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left), ⊤)]
     (halg : ∀ i, algebraMap Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
@@ -503,8 +505,8 @@ theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {x : 𝒳} {W : 
     Module.FaithfullyFlat Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
       (∀ i, Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left), ⊤)) := by
   have _ := hW
-  have _ : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left)) := hY
-  exact _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _
+  have _ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left)) := hY
+  exact AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _
     hfppf halg
 
 end FibredSite
@@ -512,3 +514,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

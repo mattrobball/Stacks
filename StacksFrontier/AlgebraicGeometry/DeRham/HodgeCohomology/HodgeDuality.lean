@@ -77,8 +77,8 @@ there.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -101,21 +101,21 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- **The wedge product `Ω^a_{X/S} ⊗ Ω^b_{X/S} ⟶ Ω^n_{X/S}`** for `a + b = n`: multiplication in
 the algebra of differential forms, read in degree `n`. -/
-def formsMul (a b n : ℤ) (h : a + b = n) :
-    tensorModule (relativeDifferentialForms f a) (relativeDifferentialForms f b) ⟶
-      relativeDifferentialForms f n :=
-  (relativeDifferentialFormsAlgebra f).mulSheaf a b ≫
-    eqToHom (congrArg (relativeDifferentialForms f) h)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsMul (a b n : ℤ) (h : a + b = n) :
+    tensorModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ⟶
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf a b ≫
+    eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) h)
 
 /-- **The cup product of Hodge cohomology** of Section 0FM4,
 `H^i(X, Ω^a) ⊗ H^j(X, Ω^b) ⟶ H^m(X, Ω^n)` for `a + b = n` and `i + j = m`, on the
 `Γ(X, 𝒪_X)`-modules of cohomology: the cup product of Cohomology, Section 0FKU on `(X, 𝒪_X)`
 followed by the wedge product. -/
-def hodgeCupModule (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m) :
-    cohomologyModule (singleModule (relativeDifferentialForms f a)) i ⊗
-        cohomologyModule (singleModule (relativeDifferentialForms f b)) j ⟶
-      cohomologyModule (singleModule (relativeDifferentialForms f n)) m :=
-  cupContraction (cupProductOnSpace X.toRingedSpace) (formsMul f a b n h) i j m hm
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m) :
+    cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) i ⊗
+        cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) j ⟶
+      cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n)) m :=
+  cupContraction (cupProductOnSpace X.toRingedSpace) (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f a b n h) i j m hm
 
 end Cup
 
@@ -155,43 +155,43 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **The cup product of Hodge cohomology** of Section 0FM4,
 `H^i(X, Ω^a_{X/k}) × H^j(X, Ω^b_{X/k}) ⟶ H^m(X, Ω^n_{X/k})` for `a + b = n` and `i + j = m`,
 as a `k`-bilinear map. -/
-def hodgeCup (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m) :
-    sheafCohomology f (relativeDifferentialForms f a) i →ₗ[k]
-      sheafCohomology f (relativeDifferentialForms f b) j →ₗ[k]
-        sheafCohomology f (relativeDifferentialForms f n) m :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m) :
+    sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) i →ₗ[k]
+      sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) j →ₗ[k]
+        sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) m :=
   let B := (TensorProduct.mk ↑(baseRing X.toRingedSpace)
-      ↑(cohomologyModule (singleModule (relativeDifferentialForms f a)) i)
-      ↑(cohomologyModule (singleModule (relativeDifferentialForms f b)) j)).compr₂
-    (hodgeCupModule f a b n h i j m hm).hom
+      ↑(cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) i)
+      ↑(cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) j)).compr₂
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f a b n h i j m hm).hom
   LinearMap.mk₂ k (fun ξ η => B ξ η) (fun ξ₁ ξ₂ η => B.map_add₂ ξ₁ ξ₂ η)
     (fun c ξ η => B.map_smul₂ (Stacks.Duality.globalRingHom f c) ξ η)
     (fun ξ η₁ η₂ => (B ξ).map_add η₁ η₂)
     (fun c ξ η => (B ξ).map_smul (Stacks.Duality.globalRingHom f c) η)
 
 /-- `hodgeCup` sends `(ξ, η)` to the image of `ξ ⊗ η` under the cup product of modules. -/
-theorem hodgeCup_apply (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m)
-    (ξ : sheafCohomology f (relativeDifferentialForms f a) i)
-    (η : sheafCohomology f (relativeDifferentialForms f b) j) :
-    hodgeCup f a b n h i j m hm ξ η = (hodgeCupModule f a b n h i j m hm).hom (ξ ⊗ₜ η) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup_apply (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m)
+    (ξ : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) i)
+    (η : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) j) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f a b n h i j m hm ξ η = (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f a b n h i j m hm).hom (ξ ⊗ₜ η) :=
   rfl
 
 /-- **The pairings of [Stacks, Tag 0FW4]**: for a linear form `t` on `Hᵈ(X, Ω^d_{X/k})`,
 `H^q(X, Ω^p_{X/k}) × H^{d-q}(X, Ω^{d-p}_{X/k}) ⟶ k, (ξ, ξ') ↦ t(ξ ∪ ξ')`. -/
-def hodgePairing (d : ℕ)
-    (t : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k) (p q : ℤ) :
-    sheafCohomology f (relativeDifferentialForms f p) q →ₗ[k]
-      sheafCohomology f (relativeDifferentialForms f (d - p)) (d - q) →ₗ[k] k :=
-  (hodgeCup f p (d - p) d (by ring) q (d - q) d (by ring)).compr₂ t
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing (d : ℕ)
+    (t : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k) (p q : ℤ) :
+    sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p) q →ₗ[k]
+      sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d - p)) (d - q) →ₗ[k] k :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f p (d - p) d (by ring) q (d - q) d (by ring)).compr₂ t
 
 variable [IsProper f]
 
 /-- **The trace `Hᵈ(X, Ω^d_{X/k}) ⟶ k` attached to an isomorphism `ω_X ≅ Ω^d_{X/k}`**: the trace
 `Hᵈ(X, ω_X) ⟶ k` of [Stacks, Tag 0FVW] (`Stacks.Duality.topTrace`) read through the
 isomorphism. -/
-def hodgeTraceOfIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    (e : dualizingModule f ≅ relativeDifferentialForms f d) :
-    sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso (hCM : Stacks.AlgebraicGeometry.IsCohenMacaulay X)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
+    (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) :
+    sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k :=
   (topTrace f hCM hequi d hd).hom ∘ₗ ((ModuleCat.restrictScalars.{u}
     (Stacks.Duality.globalRingHom f)).map
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) d).map
@@ -200,13 +200,13 @@ def hodgeTraceOfIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
 
 /-- The pairing of Tag 0FW4 at the trace attached to `ω_X ≅ Ω^d` is the pairing of Tag 0FW0 for
 the wedge product followed by the inverse of the isomorphism. -/
-theorem hodgeCup_compr₂_hodgeTraceOfIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    (e : dualizingModule f ≅ relativeDifferentialForms f d) (a b : ℤ) (hab : a + b = d)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup_compr₂_hodgeTraceOfIso (hCM : Stacks.AlgebraicGeometry.IsCohenMacaulay X)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
+    (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) (a b : ℤ) (hab : a + b = d)
     (i j : ℤ) (hij : i + j = d) :
-    (hodgeCup f a b d hab i j d hij).compr₂ (hodgeTraceOfIso f hCM hequi d hd e) =
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f a b d hab i j d hij).compr₂ (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso f hCM hequi d hd e) =
       tracePairing f hCM hequi d hd (cupProductOnSpace X.toRingedSpace)
-        (formsMul f a b d hab ≫ e.inv) i j hij := by
+        (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f a b d hab ≫ e.inv) i j hij := by
   refine LinearMap.ext fun ξ => LinearMap.ext fun η => ?_
   rw [Stacks.Duality.tracePairing_apply, Stacks.Duality.cupContraction_comp]
   rfl
@@ -222,47 +222,47 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **`Ω^n_{X/k}` is finite locally free** for `X` smooth of relative dimension `d` over `k`: it is
 the `n`-th exterior power of `Ω_{X/k}`, which is finite locally free of rank `d`
 ([Stacks, Tag 02G1]). -/
-theorem isFiniteLocallyFree_relativeDifferentialForms (d : ℕ) [SmoothOfRelativeDimension d f]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentialForms (d : ℕ) [SmoothOfRelativeDimension d f]
     (n : ℕ) :
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (relativeDifferentialForms f n) := by
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) := by
   have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials f d
-  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
-    (hM := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower (relativeDifferentials f) d n)
-    (relativeDifferentialForms f n) (d.choose n)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
+    (hM := Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d n)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) (d.choose n)
 
 /-- **`Ω^n_{X/k} = 0` for `n > d`**, for `X` smooth of relative dimension `d` over `k`: the
 exterior powers of a finite locally free module of rank `d` vanish above `d`. -/
 @[sga "1 III 5.2" "special case", sga "6 VII 4.1" "special case"]
-theorem isZero_relativeDifferentialForms_of_lt (d : ℕ) [SmoothOfRelativeDimension d f] (n : ℤ)
-    (hn : (d : ℤ) < n) : IsZero (relativeDifferentialForms f n) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_lt (d : ℕ) [SmoothOfRelativeDimension d f] (n : ℤ)
+    (hn : (d : ℤ) < n) : IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) := by
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ n by omega)
-  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) (relativeDifferentials f) d :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d :=
     Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials f d
   refine (IsZero.iff_id_eq_zero _).2 (_root_.SheafOfModules.hom_ext ?_)
   refine PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext (LinearMap.ext fun z => ?_)
   exact Stacks.SheafOfModules.TopWedge.exteriorPower_eq_zero_of_lt
-    (_root_.SheafOfModules.algebras _ (relativeDifferentials f)) d m (by omega) U z
+    (Stacks.SheafOfModules.algebras _ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) d m (by omega) U z
 
 /-- **`Ω^n_{X/k} = 0` for `n < 0`.** -/
-theorem isZero_relativeDifferentialForms_of_neg (n : ℤ) (hn : n < 0) :
-    IsZero (relativeDifferentialForms f n) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_neg (n : ℤ) (hn : n < 0) :
+    IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) :=
   Stacks.DeRhamSmooth.isZero_relativeDifferentialForms_of_neg f n hn
 
 /-- The cohomology of a zero sheaf vanishes. -/
-theorem subsingleton_sheafCohomology_of_isZero {F : X.Modules} (hF : IsZero F) (n : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.subsingleton_sheafCohomology_of_isZero {F : X.Modules} (hF : IsZero F) (n : ℤ) :
     Subsingleton (sheafCohomology f F n) :=
-  have := CochainComplex.CartanEilenbergResolution.additive_rightDerivedPlus
+  have := Stacks.CochainComplex.CartanEilenbergResolution.additive_rightDerivedPlus
     (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace ⊤) n
   have h : IsZero (cohomologyModule (singleModule F) n) := IsZero.of_iso
-    (Functor.map_isZero ((Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace
-      ⊤).rightDerivedPlus n) hF) ((Stacks.Duality.homologyBaseSectionsSingleIso (X := X) n).app F)
+    (Functor.map_isZero ((Stacks.CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace
+      ⊤) n)) hF) ((Stacks.Duality.homologyBaseSectionsSingleIso (X := X) n).app F)
   have h' : Subsingleton (cohomologyModule (singleModule F) n) := ModuleCat.subsingleton_of_isZero h
   h'
 
 /-- A bilinear form between two zero modules is a perfect pairing. -/
-theorem _root_.LinearMap.isPerfPair_of_subsingleton_of_subsingleton {R M N : Type*} [Field R]
+theorem _root_.Stacks.LinearMap.isPerfPair_of_subsingleton_of_subsingleton {R M N : Type*} [Field R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Subsingleton M] [Subsingleton N]
     (B : M →ₗ[R] N →ₗ[R] R) : B.IsPerfPair :=
   ⟨⟨fun _ _ _ => Subsingleton.elim _ _, fun φ => ⟨0, LinearMap.ext fun n => by
@@ -275,33 +275,33 @@ variable [IsProper f]
 /-- **The pairing `H^i(X, Ω^a) × H^j(X, Ω^b) ⟶ k, (ξ, η) ↦ t(ξ ∪ η)` is perfect** for
 `a, b ≥ 0`, `a + b = d` and `i + j = d`, `t` the trace attached to an isomorphism
 `ω_X ≅ Ω^d_{X/k}`. -/
-theorem isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ relativeDifferentialForms f d)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso (hCM : Stacks.AlgebraicGeometry.IsCohenMacaulay X)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
+    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d)
     (a b : ℕ) (hab : (a : ℤ) + b = d) (i j : ℤ) (hij : i + j = d) :
-    ((hodgeCup f a b d hab i j d hij).compr₂ (hodgeTraceOfIso f hCM hequi d hd e)).IsPerfPair := by
-  rw [hodgeCup_compr₂_hodgeTraceOfIso]
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f a b d hab i j d hij).compr₂ (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso f hCM hequi d hd e)).IsPerfPair := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup_compr₂_hodgeTraceOfIso]
   have hab' : a + b = d := by omega
   have : SmoothOfRelativeDimension (a + b) f := hab' ▸ ‹SmoothOfRelativeDimension d f›
   have : IsIso (Stacks.SheafOfModules.WedgeDuality.wedgeHom
-      (relativeDifferentialFormsAlgebra f) (a : ℤ) (b : ℤ)) := isIso_formsWedgeHom f a b
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f) (a : ℤ) (b : ℤ)) := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsWedgeHom f a b
   refine Stacks.Duality.isPerfPair_tracePairing f (canonicalOnePointComparison X.toRingedSpace)
-    hCM hequi d hd (isFiniteLocallyFree_relativeDifferentialForms f d b) _ (fun T => ?_) i j hij
+    hCM hequi d hd (Stacks.AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentialForms f d b) _ (fun T => ?_) i j hij
   have h := Stacks.SheafOfModules.WedgeDuality.bijective_map_app_comp_mulSheaf
-    (relativeDifferentialFormsAlgebra f) (a : ℤ) (b : ℤ) T
-  let w : relativeDifferentialForms f ((a : ℤ) + (b : ℤ)) ≅ dualizingModule f :=
-    eqToIso (congrArg (relativeDifferentialForms f) hab) ≪≫ e.symm
-  have hfun : (fun g : T ⟶ relativeDifferentialForms f a =>
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f) (a : ℤ) (b : ℤ) T
+  let w : Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((a : ℤ) + (b : ℤ)) ≅ dualizingModule f :=
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) hab) ≪≫ e.symm
+  have hfun : (fun g : T ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a =>
       ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map g).app
-        (relativeDifferentialForms f b) ≫ (formsMul f a b d hab ≫ e.inv)) =
-      (fun φ => φ ≫ w.hom) ∘ (fun g : T ⟶ relativeDifferentialForms f a =>
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f a b d hab ≫ e.inv)) =
+      (fun φ => φ ≫ w.hom) ∘ (fun g : T ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a =>
         ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map g).app
-          (relativeDifferentialForms f b) ≫ (relativeDifferentialFormsAlgebra f).mulSheaf a b) := by
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf a b) := by
     funext g
     exact (congrArg (_ ≫ ·) (Category.assoc _ _ _)).trans (Category.assoc _ _ _).symm
   exact (congrArg Function.Bijective hfun).mpr <| (show Function.Bijective
-      (fun φ : tensorModule T (relativeDifferentialForms f b) ⟶
-        relativeDifferentialForms f ((a : ℤ) + (b : ℤ)) => φ ≫ w.hom) from
+      (fun φ : tensorModule T (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ⟶
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((a : ℤ) + (b : ℤ)) => φ ≫ w.hom) from
     ⟨fun φ φ' e' => (Iso.cancel_iso_hom_right φ φ' w).1 e',
       fun φ => ⟨φ ≫ w.inv, (Category.assoc _ _ _).trans
         ((congrArg (φ ≫ ·) w.inv_hom_id).trans (Category.comp_id φ))⟩⟩).comp h
@@ -309,30 +309,30 @@ theorem isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso (hCM : AlgebraicGeometry.Is
 /-- **The pairings of [Stacks, Tag 0FW4] are perfect for every `p` and `q`**, for the trace
 attached to an isomorphism `ω_X ≅ Ω^d_{X/k}`. For `0 ≤ p ≤ d` this is
 `isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso`; otherwise both `Ω^p` and `Ω^{d-p}` vanish. -/
-theorem isPerfPair_hodgePairing_hodgeTraceOfIso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ relativeDifferentialForms f d)
-    (p q : ℤ) : (hodgePairing f d (hodgeTraceOfIso f hCM hequi d hd e) p q).IsPerfPair := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isPerfPair_hodgePairing_hodgeTraceOfIso (hCM : Stacks.AlgebraicGeometry.IsCohenMacaulay X)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
+    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d)
+    (p q : ℤ) : (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso f hCM hequi d hd e) p q).IsPerfPair := by
   by_cases hp : 0 ≤ p ∧ p ≤ d
   · obtain ⟨a, rfl⟩ := Int.eq_ofNat_of_zero_le hp.1
     obtain ⟨b, hb⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ (d : ℤ) - a by omega)
     have key : ∀ (b' : ℤ) (hb' : b' = b),
-        ((hodgeCup f a b' d (by omega) q (d - q) d (by ring)).compr₂
-          (hodgeTraceOfIso f hCM hequi d hd e)).IsPerfPair := by
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f a b' d (by omega) q (d - q) d (by ring)).compr₂
+          (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso f hCM hequi d hd e)).IsPerfPair := by
       rintro b' rfl
-      exact isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso f hCM hequi d hd e a b (by omega) q (d - q)
+      exact Stacks.AlgebraicGeometry.Scheme.Hom.isPerfPair_hodgeCup_compr₂_hodgeTraceOfIso f hCM hequi d hd e a b (by omega) q (d - q)
         (by ring)
     exact key _ hb
-  · obtain ⟨h₁, h₂⟩ : IsZero (relativeDifferentialForms f p) ∧
-        IsZero (relativeDifferentialForms f ((d : ℤ) - p)) := by
+  · obtain ⟨h₁, h₂⟩ : IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f p) ∧
+        IsZero (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((d : ℤ) - p)) := by
       rcases not_and_or.mp hp with h | h
-      · exact ⟨isZero_relativeDifferentialForms_of_neg f p (by omega),
-          isZero_relativeDifferentialForms_of_lt f d _ (by omega)⟩
-      · exact ⟨isZero_relativeDifferentialForms_of_lt f d p (by omega),
-          isZero_relativeDifferentialForms_of_neg f _ (by omega)⟩
-    have := subsingleton_sheafCohomology_of_isZero f h₁ q
-    have := subsingleton_sheafCohomology_of_isZero f h₂ ((d : ℤ) - q)
-    exact LinearMap.isPerfPair_of_subsingleton_of_subsingleton _
+      · exact ⟨Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_neg f p (by omega),
+          Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_lt f d _ (by omega)⟩
+      · exact ⟨Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_lt f d p (by omega),
+          Stacks.AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_neg f _ (by omega)⟩
+    have := Stacks.AlgebraicGeometry.Scheme.Hom.subsingleton_sheafCohomology_of_isZero f h₁ q
+    have := Stacks.AlgebraicGeometry.Scheme.Hom.subsingleton_sheafCohomology_of_isZero f h₂ ((d : ℤ) - q)
+    exact Stacks.LinearMap.isPerfPair_of_subsingleton_of_subsingleton _
 
 end Perfect
 
@@ -343,7 +343,7 @@ section Pasting
 variable {C : Type*} [Category* C]
 
 /-- If `XI⁻¹ = F(g⁻¹) ≫ ι` then `ι ≫ XI = F(g)`. -/
-theorem comp_hom_eq_map_of_inv_eq {A B Q : C} (F : C ⥤ C) (ι : F.obj A ⟶ Q) (XI : Q ≅ F.obj B)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.comp_hom_eq_map_of_inv_eq {A B Q : C} (F : C ⥤ C) (ι : F.obj A ⟶ Q) (XI : Q ≅ F.obj B)
     (g : A ≅ B) (h : XI.inv = F.map g.inv ≫ ι) :
     ι ≫ XI.hom = F.map g.hom := by
   have hι : ι = F.map g.hom ≫ XI.inv := by
@@ -351,7 +351,7 @@ theorem comp_hom_eq_map_of_inv_eq {A B Q : C} (F : C ⥤ C) (ι : F.obj A ⟶ Q)
   rw [hι, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- The degree-zero computation behind `derivedTensorSingleToTensor_sheafTensorUnitLeft`. -/
-theorem unitorSummand_paste (T : C ⥤ C ⥤ C) {K₀ O G₀ G P Q R : C} (eO : K₀ ≅ O) (eG : G₀ ≅ G)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.unitorSummand_paste (T : C ⥤ C ⥤ C) {K₀ O G₀ G P Q R : C} (eO : K₀ ≅ O) (eG : G₀ ≅ G)
     (lam : T.obj O ⟶ 𝟭 C) (ι : P ⟶ Q) (I : Q ⟶ (T.obj K₀).obj G) (M : (T.obj K₀).obj G ⟶ R)
     (L : R ⟶ G₀) (e₁ : R ≅ (T.obj O).obj G) (hP : P = (T.obj K₀).obj G₀)
     (hι : ι ≫ I = eqToHom hP ≫ (T.obj K₀).map eG.hom) (hM : M = (T.map eO.hom).app G ≫ e₁.inv)
@@ -365,7 +365,7 @@ theorem unitorSummand_paste (T : C ⥤ C ⥤ C) {K₀ O G₀ G P Q R : C} (eO : 
 
 /-- The algebra of the unit law: naturality of the cup product, the unit law of
 `totalCupPairing_unitClass`, and a factorisation of the multiplication, pasted together. -/
-theorem unitLaw_paste [MonoidalCategory C] {A A' B T T' Y Z Y' : C} (a : 𝟙_ C ⟶ A)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.unitLaw_paste [MonoidalCategory C] {A A' B T T' Y Z Y' : C} (a : 𝟙_ C ⟶ A)
     (U : A ⟶ A') (η : 𝟙_ C ⟶ B) (V : B ⟶ B) (cup : A ⊗ B ⟶ T) (cup' : A' ⊗ B ⟶ T') (W : T ⟶ T')
     (Mu : T' ⟶ Y) (Tt : T ⟶ Z) (Ul : Z ⟶ Y') (Fq : Y' ⟶ Y) (E : B ⟶ Y')
     (hn : (λ_ (𝟙_ C)).inv ≫ ((a ≫ U) ⊗ₘ (η ≫ V)) ≫ cup' = (λ_ (𝟙_ C)).inv ≫ (a ⊗ₘ η) ≫ cup ≫ W)
@@ -388,10 +388,10 @@ section SingleUnitor
 
 open Stacks.SheafOfModules.DerivedMonoidal (Mod)
 
-attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
-  SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
-  SheafOfModules.monoidalClosedSheafTensor
-  SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.monoidalCategorySheafTensor
+  Stacks.SheafOfModules.symmetricCategorySheafTensor Stacks.SheafOfModules.monoidalPreadditiveSheafTensor
+  Stacks.SheafOfModules.monoidalClosedSheafTensor
+  Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   {R : Sheaf J CommRingCat.{u}}
@@ -400,16 +400,16 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
 /-- **The two identifications of `Tot(𝒪[0] ⊗ 𝒢[0])` with `(𝒪 ⊗ 𝒢)[0]` agree after an action
 `𝒪 ⊗ - ⟶ 𝟭`**: collapsing the second factor and then applying `lam` in degree zero is collapsing
 the first factor and applying `lam` degreewise. -/
-theorem mapBifunctorSingleRightIso_hom_comp_lam (G : Mod R)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.mapBifunctorSingleRightIso_hom_comp_lam (G : Stacks.SheafOfModules.DerivedMonoidal.Mod R)
     (lam : (Stacks.SheafOfModules.Tensor.sheafTensor R).obj
-      (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) ⟶ 𝟭 (Mod R)) :
-    (HomologicalComplex.mapBifunctorSingleRightIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
+      (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) ⟶ 𝟭 (Stacks.SheafOfModules.DerivedMonoidal.Mod R)) :
+    (Stacks.HomologicalComplex.mapBifunctorSingleRightIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
         (Stacks.DerivedTensor.RingedSite.singleComplex
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) G).hom ≫
-      ((MonoidalCategory.tensorRight (C := Mod R) G).mapCochainComplexSingleFunctor 0).hom.app
+      ((MonoidalCategory.tensorRight (C := Stacks.SheafOfModules.DerivedMonoidal.Mod R) G).mapCochainComplexSingleFunctor 0).hom.app
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) ≫
-        (CochainComplex.singleFunctor (Mod R) 0).map (lam.app G) =
-    (HomologicalComplex.mapBifunctorSingleLeftIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
+        (CochainComplex.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod R) 0).map (lam.app G) =
+    (Stacks.HomologicalComplex.mapBifunctorSingleLeftIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))
         (Stacks.DerivedTensor.RingedSite.singleComplex G)).hom ≫
       (NatTrans.mapHomologicalComplex lam (ComplexShape.up ℤ)).app
@@ -420,28 +420,28 @@ theorem mapBifunctorSingleRightIso_hom_comp_lam (G : Mod R)
   refine HomologicalComplex.mapBifunctor.hom_ext fun a c hac => ?_
   by_cases hc : c = 0
   swap
-  · exact (HomologicalComplex.isZero_obj_obj_single_obj_X_right _ _ G a c hc).eq_of_src _ _
+  · exact (Stacks.HomologicalComplex.isZero_obj_obj_single_obj_X_right _ _ G a c hc).eq_of_src _ _
   subst hc
   by_cases ha : a = 0
   swap
-  · exact (HomologicalComplex.isZero_obj_obj_single_obj_X_left _ _ _ a 0 ha).eq_of_src _ _
+  · exact (Stacks.HomologicalComplex.isZero_obj_obj_single_obj_X_left _ _ _ a 0 ha).eq_of_src _ _
   subst ha
   obtain rfl : n = 0 := by simpa using hac.symm
   let O := _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)
-  have h1 := comp_hom_eq_map_of_inv_eq _
-    (HomologicalComplex.singleRightι (Stacks.SheafOfModules.Tensor.sheafTensor R)
+  have h1 := Stacks.AlgebraicGeometry.Scheme.Hom.comp_hom_eq_map_of_inv_eq _
+    (Stacks.HomologicalComplex.singleRightι (Stacks.SheafOfModules.Tensor.sheafTensor R)
       (Stacks.DerivedTensor.RingedSite.singleComplex O) G 0)
-    (HomologicalComplex.mapBifunctorSingleRightXIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
+    (Stacks.HomologicalComplex.mapBifunctorSingleRightXIso (Stacks.SheafOfModules.Tensor.sheafTensor R)
       (Stacks.DerivedTensor.RingedSite.singleComplex O) G 0)
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 G)
-    (HomologicalComplex.mapBifunctorSingleRightXIso_inv _ _ _ 0)
+    (Stacks.HomologicalComplex.mapBifunctorSingleRightXIso_inv _ _ _ 0)
   have hM := HomologicalComplex.singleMapHomologicalComplex_hom_app_self
-    (MonoidalCategory.tensorRight (C := Mod R) G) (ComplexShape.up ℤ) 0 O
+    (MonoidalCategory.tensorRight (C := Stacks.SheafOfModules.DerivedMonoidal.Mod R) G) (ComplexShape.up ℤ) 0 O
   have hL := HomologicalComplex.single_map_f_self (ComplexShape.up ℤ) 0 (lam.app G)
-  have hR := HomologicalComplex.singleLeftι_singleLeftXIso_hom
+  have hR := Stacks.HomologicalComplex.singleLeftι_singleLeftXIso_hom
     (Stacks.SheafOfModules.Tensor.sheafTensor R) O
     (Stacks.DerivedTensor.RingedSite.singleComplex G) 0
-  have key := unitorSummand_paste (Stacks.SheafOfModules.Tensor.sheafTensor R)
+  have key := Stacks.AlgebraicGeometry.Scheme.Hom.unitorSummand_paste (Stacks.SheafOfModules.Tensor.sheafTensor R)
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 O)
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 G) lam _ _ _ _
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _) rfl
@@ -467,78 +467,78 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- **The unit `𝒪_X ⟶ Ω^0_{X/S}`** of the algebra of differential forms: `1 ↦ 1`. -/
-def formsUnit :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit :
     _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf) ⟶
-      relativeDifferentialForms f 0 :=
-  (relativeDifferentialForms f 0).unitHomEquiv.symm (relativeDifferentialFormsAlgebra f).one
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0 :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0).unitHomEquiv.symm (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one
 
 /-- On sections over `U`, `formsUnit` sends `r` to `r • 1`. -/
-theorem formsUnit_val_app (U : (TopologicalSpace.Opens X.carrier)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit_val_app (U : (TopologicalSpace.Opens X.carrier)ᵒᵖ)
     (r : (_root_.SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf)).val.obj U) :
-    (formsUnit f).val.app U r =
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f).val.app U r =
       (show (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace).obj.obj U from r) •
-        (relativeDifferentialFormsAlgebra f).one.eval U :=
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one.eval U :=
   rfl
 
 /-- Reading a section of `Ω^b` in a propositionally equal degree. -/
-theorem eqToHom_relativeDifferentialForms_val_app {b n : ℤ} (hn : b = n)
-    (U : (TopologicalSpace.Opens X.carrier)ᵒᵖ) (z : (relativeDifferentialForms f b).val.obj U)
-    (w : (relativeDifferentialForms f n).val.obj U) (hw : HEq w z) :
-    (eqToHom (congrArg (relativeDifferentialForms f) hn)).val.app U z = w := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.eqToHom_relativeDifferentialForms_val_app {b n : ℤ} (hn : b = n)
+    (U : (TopologicalSpace.Opens X.carrier)ᵒᵖ) (z : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b).val.obj U)
+    (w : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n).val.obj U) (hw : HEq w z) :
+    (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) hn)).val.app U z = w := by
   subst hn
   exact (eq_of_heq hw).symm
 
 /-- **`1 ∧ ω = ω`**: the unit `𝒪_X ⟶ Ω^0` followed by the wedge product `Ω^0 ⊗ Ω^b ⟶ Ω^b` is the
 left unitor `𝒪_X ⊗ Ω^b ≅ Ω^b`. -/
-theorem formsUnit_whisker_mulSheaf (b : ℤ) :
-    ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (formsUnit f)).app
-        (relativeDifferentialForms f b) ≫ (relativeDifferentialFormsAlgebra f).mulSheaf 0 b =
-      (sheafTensorUnitLeft X.toRingedSpace).app (relativeDifferentialForms f b) ≫
-        eqToHom (congrArg (relativeDifferentialForms f) (zero_add b).symm) := by
-  refine PresheafOfModules.tensorSheaf_hom_ext (J := Opens.grothendieckTopology X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit_whisker_mulSheaf (b : ℤ) :
+    ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)).app
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf 0 b =
+      (sheafTensorUnitLeft X.toRingedSpace).app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫
+        eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (zero_add b).symm) := by
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext (J := Opens.grothendieckTopology X)
     (Osharp := X.sheaf)
     (F := _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
-    (G := relativeDifferentialForms f b) (Q := relativeDifferentialForms f (0 + b))
+    (G := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) (Q := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (0 + b))
     fun U r y => ?_
   have h := Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit
     (Osharp := X.sheaf)
     (F := _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
-    (G := relativeDifferentialForms f b) (formsUnit f) (𝟙 (relativeDifferentialForms f b)) U r y
-  have e : ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (formsUnit f)).app
-        (relativeDifferentialForms f b) =
-      ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (formsUnit f)).app
-          (relativeDifferentialForms f b) ≫
+    (G := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f) (𝟙 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) U r y
+  have e : ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)).app
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) =
+      ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)).app
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj
-          (relativeDifferentialForms f 0)).map (𝟙 (relativeDifferentialForms f b)) :=
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0)).map (𝟙 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) :=
     (Category.comp_id _).symm.trans (congrArg (fun k => _ ≫ k)
       (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj
-        (relativeDifferentialForms f 0)).map_id (relativeDifferentialForms f b)).symm)
-  refine (congrArg (fun z => ((relativeDifferentialFormsAlgebra f).mulSheaf 0 b).val.app U z)
-      ((congrArg (fun k => k.val.app U ((PresheafOfModules.tensorSheafUnit
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0)).map_id (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)).symm)
+  refine (congrArg (fun z => ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf 0 b).val.app U z)
+      ((congrArg (fun k => k.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
-        (relativeDifferentialForms f b)).app U (r ⊗ₜ y))) e).trans h)).trans ?_
-  refine (SheafOfModules.GradedAlgebra.mulSheaf_unit _ 0 b U _ _).trans ?_
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)).app U (r ⊗ₜ y))) e).trans h)).trans ?_
+  refine (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit _ 0 b U _ _).trans ?_
   have hl := Stacks.RingedSpace.tensorSheafUnitLeftIso_hom_tensorSheafUnit_tmul X.toRingedSpace
-    (relativeDifferentialForms f b) U r y
-  refine Eq.trans ?_ (congrArg (fun t => (eqToHom (congrArg (relativeDifferentialForms f)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) U r y
+  refine Eq.trans ?_ (congrArg (fun t => (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f)
     (zero_add b).symm)).val.app U t) hl).symm
   let r' : (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace).obj.obj U := r
-  let y₀ : ((relativeDifferentialFormsAlgebra f).piece b).val.obj U := y
-  have h1 := formsUnit_val_app f U r
-  have h2 := ((relativeDifferentialFormsAlgebra f).mul 0 b).map_smul_left U r'
-    ((relativeDifferentialFormsAlgebra f).one.eval U) y
-  have hsmul : ∀ {n : ℤ} (_ : b = n) (w : ((relativeDifferentialFormsAlgebra f).piece n).val.obj U),
+  let y₀ : ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).piece b).val.obj U := y
+  have h1 := Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit_val_app f U r
+  have h2 := ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul 0 b).map_smul_left U r'
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one.eval U) y
+  have hsmul : ∀ {n : ℤ} (_ : b = n) (w : ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).piece n).val.obj U),
       HEq w y₀ → HEq (r' • w) (r' • y₀) := by
     rintro n rfl w hw
     rw [eq_of_heq hw]
-  have hA : HEq (((relativeDifferentialFormsAlgebra f).mul 0 b).app U ((formsUnit f).val.app U r) y)
+  have hA : HEq (((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul 0 b).app U ((Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f).val.app U r) y)
       (r' • y₀) :=
-    (heq_of_eq ((congrArg (fun z => ((relativeDifferentialFormsAlgebra f).mul 0 b).app U z y)
+    (heq_of_eq ((congrArg (fun z => ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mul 0 b).app U z y)
       h1).trans h2)).trans
-      (hsmul (zero_add b).symm _ ((relativeDifferentialFormsAlgebra f).one_mul b U y))
-  have heqToHom : ∀ {n : ℤ} (hn : b = n) (z : (relativeDifferentialForms f b).val.obj U),
-      HEq ((eqToHom (congrArg (relativeDifferentialForms f) hn)).val.app U z) z := by
+      (hsmul (zero_add b).symm _ ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).one_mul b U y))
+  have heqToHom : ∀ {n : ℤ} (hn : b = n) (z : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b).val.obj U),
+      HEq ((eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) hn)).val.app U z) z := by
     rintro n rfl z
     rfl
   exact eq_of_heq (hA.trans (heqToHom (zero_add b).symm _).symm)
@@ -546,7 +546,7 @@ theorem formsUnit_whisker_mulSheaf (b : ℤ) :
 /-- **The canonical map `𝒪_X[0] ⊗^𝐋 𝒢[0] ⟶ (𝒪_X ⊗ 𝒢)[0]` followed by the left unitor is the
 action of `𝒪_X[0]`**: both are the canonical map to the total tensor complex followed by the left
 unitor on the only nonzero summand. -/
-theorem derivedTensorSingleToTensor_sheafTensorUnitLeft (G : X.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedTensorSingleToTensor_sheafTensorUnitLeft (G : X.Modules) :
     Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor (R := X.sheaf)
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf)) G ≫
       DerivedCategory.Q.map ((CochainComplex.singleFunctor X.Modules 0).map
@@ -559,63 +559,63 @@ theorem derivedTensorSingleToTensor_sheafTensorUnitLeft (G : X.Modules) :
   refine (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) ?_)
   refine (DerivedCategory.Q.map_comp _ _).symm.trans (congrArg DerivedCategory.Q.map ?_)
   exact (Category.assoc _ _ _).trans
-    (mapBifunctorSingleRightIso_hom_comp_lam (R := X.sheaf) G (sheafTensorUnitLeft X.toRingedSpace))
+    (Stacks.AlgebraicGeometry.Scheme.Hom.mapBifunctorSingleRightIso_hom_comp_lam (R := X.sheaf) G (sheafTensorUnitLeft X.toRingedSpace))
 
 /-- **The wedge product with the unit, in `D(𝒪_X)`**: `𝒪_X[0] ⊗^𝐋 Ω^b[0] ⟶ Ω^0[0] ⊗^𝐋 Ω^b[0]`
 followed by the wedge product is the canonical map to the total tensor complex, the action of
 `𝒪_X[0]`, and `Ω^b = Ω^{0+b}`. -/
-theorem uncurry_map_formsUnit_comp_contractionMapOf (b : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.uncurry_map_formsUnit_comp_contractionMapOf (b : ℤ) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf)).map
-        (DerivedCategory.Q.map ((CochainComplex.singleFunctor X.Modules 0).map (formsUnit f)) ×ₘ
-          𝟙 (singleModule (relativeDifferentialForms f b))) ≫
-      contractionMapOf (formsMul f 0 b (0 + b) rfl) =
+        (DerivedCategory.Q.map ((CochainComplex.singleFunctor X.Modules 0).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)) ×ₘ
+          𝟙 (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) ≫
+      contractionMapOf (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f 0 b (0 + b) rfl) =
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.sheaf).toTensor
         (unitSingleComplex X.toRingedSpace)
-        ((CochainComplex.singleFunctor X.Modules 0).obj (relativeDifferentialForms f b)) ≫
+        ((CochainComplex.singleFunctor X.Modules 0).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) ≫
       DerivedCategory.Q.map (unitLeftAction X.toRingedSpace
-        ((CochainComplex.singleFunctor X.Modules 0).obj (relativeDifferentialForms f b))) ≫
+        ((CochainComplex.singleFunctor X.Modules 0).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) ≫
       DerivedCategory.Q.map ((CochainComplex.singleFunctor X.Modules 0).map
-        (eqToHom (congrArg (relativeDifferentialForms f) (zero_add b).symm))) := by
+        (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (zero_add b).symm))) := by
   let T := Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf
   let s := CochainComplex.singleFunctor X.Modules 0
   have a1 : (Functor.uncurry.obj T).map
-      (DerivedCategory.Q.map (s.map (formsUnit f)) ×ₘ
-        𝟙 (singleModule (relativeDifferentialForms f b))) =
-      (T.map (DerivedCategory.Q.map (s.map (formsUnit f)))).app
-        (singleModule (relativeDifferentialForms f b)) :=
+      (DerivedCategory.Q.map (s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)) ×ₘ
+        𝟙 (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) =
+      (T.map (DerivedCategory.Q.map (s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)))).app
+        (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) :=
     (congrArg (_ ≫ ·) ((T.obj _).map_id _)).trans (Category.comp_id _)
-  have a2 : contractionMapOf (formsMul f 0 b (0 + b) rfl) =
+  have a2 : contractionMapOf (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f 0 b (0 + b) rfl) =
       Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor (R := X.sheaf)
-          (relativeDifferentialForms f 0) (relativeDifferentialForms f b) ≫
-        DerivedCategory.Q.map (s.map ((relativeDifferentialFormsAlgebra f).mulSheaf 0 b)) :=
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫
+        DerivedCategory.Q.map (s.map ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf 0 b)) :=
     congrArg (fun t => Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor (R := X.sheaf)
-        (relativeDifferentialForms f 0) (relativeDifferentialForms f b) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫
       DerivedCategory.Q.map (s.map t)) (Category.comp_id _)
-  have a3 : (T.map (DerivedCategory.Q.map (s.map (formsUnit f)))).app
-        (singleModule (relativeDifferentialForms f b)) ≫
+  have a3 : (T.map (DerivedCategory.Q.map (s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)))).app
+        (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) ≫
       Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor (R := X.sheaf)
-        (relativeDifferentialForms f 0) (relativeDifferentialForms f b) =
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) =
       Stacks.DerivedTensor.RingedSite.derivedTensorSingleToTensor (R := X.sheaf)
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
-          (relativeDifferentialForms f b) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) ≫
         DerivedCategory.Q.map (s.map
-          (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (formsUnit f)).app
-            (relativeDifferentialForms f b))) :=
-    Stacks.Duality.derivedTensorSingleToTensor_naturality_left (formsUnit f) _
+          (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)).app
+            (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) :=
+    Stacks.Duality.derivedTensorSingleToTensor_naturality_left (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f) _
   have a4 : DerivedCategory.Q.map (s.map
-        (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (formsUnit f)).app
-          (relativeDifferentialForms f b))) ≫
-      DerivedCategory.Q.map (s.map ((relativeDifferentialFormsAlgebra f).mulSheaf 0 b)) =
+        (((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)).app
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) ≫
+      DerivedCategory.Q.map (s.map ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).mulSheaf 0 b)) =
       DerivedCategory.Q.map (s.map ((sheafTensorUnitLeft X.toRingedSpace).app
-          (relativeDifferentialForms f b))) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))) ≫
         DerivedCategory.Q.map (s.map
-          (eqToHom (congrArg (relativeDifferentialForms f) (zero_add b).symm))) :=
+          (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (zero_add b).symm))) :=
     (DerivedCategory.Q.map_comp _ _).symm.trans ((congrArg DerivedCategory.Q.map
-      ((s.map_comp _ _).symm.trans ((congrArg s.map (formsUnit_whisker_mulSheaf f b)).trans
+      ((s.map_comp _ _).symm.trans ((congrArg s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit_whisker_mulSheaf f b)).trans
         (s.map_comp _ _)))).trans (DerivedCategory.Q.map_comp _ _))
-  have a5 := derivedTensorSingleToTensor_sheafTensorUnitLeft (X := X)
-    (relativeDifferentialForms f b)
-  exact (congrArg (· ≫ contractionMapOf (formsMul f 0 b (0 + b) rfl)) a1).trans
+  have a5 := Stacks.AlgebraicGeometry.Scheme.Hom.derivedTensorSingleToTensor_sheafTensorUnitLeft (X := X)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)
+  exact (congrArg (· ≫ contractionMapOf (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f 0 b (0 + b) rfl)) a1).trans
     ((congrArg (_ ≫ ·) a2).trans ((Category.assoc _ _ _).symm.trans
       ((congrArg (· ≫ _) a3).trans ((Category.assoc _ _ _).trans
         ((congrArg (_ ≫ ·) a4).trans ((Category.assoc _ _ _).symm.trans
@@ -624,54 +624,54 @@ theorem uncurry_map_formsUnit_comp_contractionMapOf (b : ℤ) :
 open Stacks.Cohomology.DerivedGlobalCupProduct (unitClass totalCupPairing) in
 /-- **The unit class `1 ∈ H⁰(X, Ω^0)`**: the image of the class `1 ∈ H⁰(X, 𝒪_X)` of the unit
 section under the unit `𝒪_X ⟶ Ω^0` of the algebra of differential forms. -/
-def hodgeUnitModule : cohomologyModule (singleModule (relativeDifferentialForms f 0)) 0 :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0)) 0 :=
   ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) 0).map
     ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
-      ((CochainComplex.singleFunctor X.Modules 0).map (formsUnit f))))).hom
+      ((CochainComplex.singleFunctor X.Modules 0).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f))))).hom
     ((unitClass (S := X.toRingedSpace)).hom 1)
 
 open Stacks.Cohomology.DerivedGlobalCupProduct (unitClass totalCupPairing) in
 /-- **The unit law of the cup product of Hodge cohomology**, as an identity of morphisms out of
 `Γ(X, 𝒪_X)`. -/
-theorem hodgeCupModule_unit_comp (b j : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_unit_comp (b j : ℤ)
     (η : ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace) ⟶
-      cohomologyModule (singleModule (relativeDifferentialForms f b)) j) :
+      cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) j) :
     (λ_ (ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace))).inv ≫
         ((unitClass (S := X.toRingedSpace) ≫
           (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) 0).map
             ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
-              ((CochainComplex.singleFunctor X.Modules 0).map (formsUnit f))))) ⊗ₘ η) ≫
-        hodgeCupModule f 0 b (0 + b) rfl 0 j (0 + j) rfl =
+              ((CochainComplex.singleFunctor X.Modules 0).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f))))) ⊗ₘ η) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f 0 b (0 + b) rfl 0 j (0 + j) rfl =
       η ≫ eqToHom (congrArg (fun n => cohomologyModule
-          (singleModule (relativeDifferentialForms f b)) n) (zero_add j).symm) ≫
+          (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) n) (zero_add j).symm) ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) (0 + j)).map
           ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
             ((CochainComplex.singleFunctor X.Modules 0).map
-              (eqToHom (congrArg (relativeDifferentialForms f) (zero_add b).symm))))) := by
+              (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (zero_add b).symm))))) := by
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace))
   let Γs := baseSections X.toRingedSpace
   let s := CochainComplex.singleFunctor X.Modules 0
   have hn := cupPairing_naturality (cupProductOnSpace X.toRingedSpace)
-    (DerivedCategory.Q.map (s.map (formsUnit f))) (𝟙 (singleModule (relativeDifferentialForms f b)))
+    (DerivedCategory.Q.map (s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f))) (𝟙 (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)))
     0 j unitClass η
-  have hV : η ≫ (H j).map (Γs.map (𝟙 (singleModule (relativeDifferentialForms f b)))) = η :=
+  have hV : η ≫ (H j).map (Γs.map (𝟙 (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)))) = η :=
     (congrArg (η ≫ ·) ((congrArg (H j).map (Γs.map_id _)).trans ((H j).map_id _))).trans
       (Category.comp_id η)
-  have hD := uncurry_map_formsUnit_comp_contractionMapOf f b
+  have hD := Stacks.AlgebraicGeometry.Scheme.Hom.uncurry_map_formsUnit_comp_contractionMapOf f b
   have hW : (H (0 + j)).map (Γs.map ((Functor.uncurry.obj
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf)).map
-          (DerivedCategory.Q.map (s.map (formsUnit f)) ×ₘ
-            𝟙 (singleModule (relativeDifferentialForms f b))))) ≫
-      ((H (0 + j)).map (Γs.map (contractionMapOf (formsMul f 0 b (0 + b) rfl))) ≫ eqToHom rfl) =
+          (DerivedCategory.Q.map (s.map (Stacks.AlgebraicGeometry.Scheme.Hom.formsUnit f)) ×ₘ
+            𝟙 (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))))) ≫
+      ((H (0 + j)).map (Γs.map (contractionMapOf (Stacks.AlgebraicGeometry.Scheme.Hom.formsMul f 0 b (0 + b) rfl))) ≫ eqToHom rfl) =
       (H (0 + j)).map (Γs.map ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
           X.sheaf).toTensor
             (Stacks.Cohomology.DerivedGlobalCupProduct.unitSingleComplex X.toRingedSpace)
-            (s.obj (relativeDifferentialForms f b)))) ≫
+            (s.obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)))) ≫
         (H (0 + j)).map (Γs.map (DerivedCategory.Q.map
           (Stacks.Cohomology.DerivedGlobalCupProduct.unitLeftAction X.toRingedSpace
-            (s.obj (relativeDifferentialForms f b))))) ≫
+            (s.obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))))) ≫
         (H (0 + j)).map (Γs.map (DerivedCategory.Q.map (s.map
-          (eqToHom (congrArg (relativeDifferentialForms f) (zero_add b).symm))))) :=
+          (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (zero_add b).symm))))) :=
     (congrArg (_ ≫ ·) ((congrArg (_ ≫ ·) (eqToHom_refl _ _)).trans (Category.comp_id _))).trans
       (((H _).map_comp _ _).symm.trans ((congrArg (H _).map (Γs.map_comp _ _).symm).trans
         ((congrArg (fun t => (H (0 + j)).map (Γs.map t)) hD).trans
@@ -680,24 +680,24 @@ theorem hodgeCupModule_unit_comp (b j : ℤ)
               ((H _).map_comp _ _))))))))
   have hu := Stacks.Cohomology.DerivedGlobalCupProduct.totalCupPairing_unitClass
     (S := X.toRingedSpace) ((CochainComplex.singleFunctor X.Modules 0).obj
-      (relativeDifferentialForms f b))
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b))
     ⟨0, (CochainComplex.isStrictlyGE_iff _ _).2 fun i hi =>
       HomologicalComplex.isZero_single_obj_X _ _ _ _ (by omega)⟩ j η
-  exact unitLaw_paste _ _ _ _ _ _ _ _ _ _ _ _ hn hV hW hu
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.unitLaw_paste _ _ _ _ _ _ _ _ _ _ _ _ hn hV hW hu
 
 /-- **The unit law of the cup product of Hodge cohomology**: `1 ∪ ξ = ξ` for `ξ ∈ H^j(X, Ω^b)`,
 read in `H^m(X, Ω^n)` for `0 + b = n` and `0 + j = m`. -/
-theorem hodgeCupModule_hodgeUnitModule (b n : ℤ) (h : 0 + b = n) (j m : ℤ) (hm : 0 + j = m)
-    (ξ : cohomologyModule (singleModule (relativeDifferentialForms f b)) j) :
-    (hodgeCupModule f 0 b n h 0 j m hm).hom (hodgeUnitModule f ⊗ₜ ξ) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_hodgeUnitModule (b n : ℤ) (h : 0 + b = n) (j m : ℤ) (hm : 0 + j = m)
+    (ξ : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) j) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f 0 b n h 0 j m hm).hom (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f ⊗ₜ ξ) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) m).map
         ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
           ((CochainComplex.singleFunctor X.Modules 0).map
-            (eqToHom (congrArg (relativeDifferentialForms f) (show b = n by omega))))))).hom
+            (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) (show b = n by omega))))))).hom
         ((eqToHom (congrArg (fun i => cohomologyModule
-          (singleModule (relativeDifferentialForms f b)) i) (show j = m by omega))).hom ξ) := by
+          (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) i) (show j = m by omega))).hom ξ) := by
   subst h hm
-  have key := ConcreteCategory.congr_hom (hodgeCupModule_unit_comp f b j
+  have key := ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_unit_comp f b j
     (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing X.toRingedSpace) _ ξ)))
       (1 : baseRing X.toRingedSpace)
   have key' := (Stacks.Cohomology.DerivedGlobalCupProduct.leftUnitor_inv_tensorHom_comp_hom_one
@@ -707,16 +707,16 @@ theorem hodgeCupModule_hodgeUnitModule (b n : ℤ) (h : 0 + b = n) (j m : ℤ) (
   exact key'
 
 /-- The cup product of Hodge cohomology is `Γ(X, 𝒪_X)`-linear in its first variable. -/
-theorem hodgeCupModule_smul_left (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_smul_left (a b n : ℤ) (h : a + b = n) (i j m : ℤ) (hm : i + j = m)
     (g : baseRing X.toRingedSpace)
-    (x : cohomologyModule (singleModule (relativeDifferentialForms f a)) i)
-    (y : cohomologyModule (singleModule (relativeDifferentialForms f b)) j) :
-    (hodgeCupModule f a b n h i j m hm).hom ((g • x) ⊗ₜ y) =
-      g • (hodgeCupModule f a b n h i j m hm).hom (x ⊗ₜ y) := by
+    (x : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) i)
+    (y : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) j) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f a b n h i j m hm).hom ((g • x) ⊗ₜ y) =
+      g • (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f a b n h i j m hm).hom (x ⊗ₜ y) := by
   rw [← TensorProduct.smul_tmul', map_smul]
 
 /-- Mapping the identity of a single complex through the sections and homology fixes classes. -/
-private theorem homologyFunctor_map_baseSections_map_Q_map_id_hom {X : Scheme.{u}} (G : X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.homologyFunctor_map_baseSections_map_Q_map_id_hom {X : Scheme.{u}} (G : X.Modules)
     (j : ℤ) (v : cohomologyModule (singleModule G) j) :
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) j).map
       ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
@@ -732,21 +732,21 @@ private theorem homologyFunctor_map_baseSections_map_Q_map_id_hom {X : Scheme.{u
 
 /-- **`H⁰(X, Ω^0) ≅ Γ(X, 𝒪_X)`** as `Γ(X, 𝒪_X)`-modules: `H⁰(X, ℱ[0]) = R⁰Γ(X, ℱ) = Γ(X, ℱ)`, and
 `Ω^0 = 𝒪_X`. -/
-def hodgeZeroIso : cohomologyModule (singleModule (relativeDifferentialForms f 0)) 0 ≅
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeZeroIso : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0)) 0 ≅
     ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace) :=
-  (Stacks.Duality.homologyBaseSectionsSingleIso (X := X) 0).app (relativeDifferentialForms f 0) ≪≫
+  (Stacks.Duality.homologyBaseSectionsSingleIso (X := X) 0).app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) ≪≫
     (Stacks.RightDerivedPlus.rightDerivedPlusZeroIso
       (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace ⊤)).app
-        (relativeDifferentialForms f 0) ≪≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) ≪≫
     (Stacks.Cohomology.DerivedSectionsLeray.sectionsOverOpen X.toRingedSpace ⊤).mapIso
-      (_root_.SheafOfModules.algebras _ (relativeDifferentials f)).exteriorPieceZeroIsoUnit
+      (Stacks.SheafOfModules.algebras _ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).exteriorPieceZeroIsoUnit
 
 /-- `H⁰(X, Ω^0)` is free of rank one over `Γ(X, 𝒪_X)`, on the class `x₀` corresponding to `1`. -/
-theorem bijective_smul_hodgeZeroGenerator :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.bijective_smul_hodgeZeroGenerator :
     Function.Bijective (fun g : baseRing X.toRingedSpace =>
-      g • (hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)) := by
+      g • (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)) := by
   have e : (fun g : baseRing X.toRingedSpace =>
-      g • (hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)) = (hodgeZeroIso f).inv.hom := by
+      g • (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)) = (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeZeroIso f).inv.hom := by
     funext g
     rw [← map_smul, smul_eq_mul, mul_one]
   rw [e]
@@ -756,28 +756,28 @@ theorem bijective_smul_hodgeZeroGenerator :
 bijection `Γ(X, 𝒪_X) ⟶ H⁰(X, Ω^0)`. The unit is `s • x₀` for the generator `x₀` of
 `bijective_smul_hodgeZeroGenerator` and some `s`; the unit law `1 ∪ x₀ = x₀` and linearity force
 `s` to be a unit. -/
-theorem bijective_smul_hodgeUnitModule :
-    Function.Bijective (fun g : baseRing X.toRingedSpace => g • hodgeUnitModule f) := by
-  have hφ := bijective_smul_hodgeZeroGenerator f
-  set x₀ := (hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)
-  have hunit : ∀ ξ : cohomologyModule (singleModule (relativeDifferentialForms f 0)) 0,
-      (hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom (hodgeUnitModule f ⊗ₜ ξ) = ξ := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.bijective_smul_hodgeUnitModule :
+    Function.Bijective (fun g : baseRing X.toRingedSpace => g • Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f) := by
+  have hφ := Stacks.AlgebraicGeometry.Scheme.Hom.bijective_smul_hodgeZeroGenerator f
+  set x₀ := (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeZeroIso f).inv.hom (1 : baseRing X.toRingedSpace)
+  have hunit : ∀ ξ : cohomologyModule (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0)) 0,
+      (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f ⊗ₜ ξ) = ξ := by
     intro ξ
-    rw [hodgeCupModule_hodgeUnitModule f 0 0 rfl 0 0 rfl ξ]
+    rw [Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_hodgeUnitModule f 0 0 rfl 0 0 rfl ξ]
     simp only [eqToHom_refl, CategoryTheory.Functor.map_id]
-    exact homologyFunctor_map_baseSections_map_Q_map_id_hom _ 0 ξ
-  obtain ⟨s, hs⟩ := hφ.2 (hodgeUnitModule f)
-  obtain ⟨t, ht⟩ := hφ.2 ((hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom (x₀ ⊗ₜ x₀))
+    exact Stacks.AlgebraicGeometry.Scheme.Hom.homologyFunctor_map_baseSections_map_Q_map_id_hom _ 0 ξ
+  obtain ⟨s, hs⟩ := hφ.2 (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f)
+  obtain ⟨t, ht⟩ := hφ.2 ((Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom (x₀ ⊗ₜ x₀))
   have hst : s * t = 1 := by
     refine hφ.1 ?_
     change (s * t) • x₀ = (1 : baseRing X.toRingedSpace) • x₀
     rw [one_smul, mul_smul]
     change s • (fun g : baseRing X.toRingedSpace => g • x₀) t = x₀
-    rw [ht, ← hodgeCupModule_smul_left]
-    change (hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom
+    rw [ht, ← Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_smul_left]
+    change (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule f 0 0 0 rfl 0 0 0 rfl).hom
       ((fun g : baseRing X.toRingedSpace => g • x₀) s ⊗ₜ x₀) = x₀
     rw [hs, hunit]
-  have key : (fun g : baseRing X.toRingedSpace => g • hodgeUnitModule f) =
+  have key : (fun g : baseRing X.toRingedSpace => g • Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f) =
       (fun g : baseRing X.toRingedSpace => g • x₀) ∘ (fun g => g * s) := by
     funext g
     simp only [Function.comp_apply, mul_smul]
@@ -798,7 +798,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **Multiplication by `g ∈ Γ(X, 𝒪_X)` on `Hⁿ(X, ℱ)`**, as a `k`-linear map: the action of
 `Γ(X, 𝒪_X)` on the cohomology module. -/
-def cohomologySMul (F : X.Modules) (n : ℤ) (g : Γ(X, ⊤)) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.cohomologySMul (F : X.Modules) (n : ℤ) (g : Γ(X, ⊤)) :
     sheafCohomology f F n →ₗ[k] sheafCohomology f F n where
   toFun v := (show baseRing X.toRingedSpace from g) •
     (show cohomologyModule (singleModule F) n from v)
@@ -807,36 +807,36 @@ def cohomologySMul (F : X.Modules) (n : ℤ) (g : Γ(X, ⊤)) :
     (Stacks.Duality.globalRingHom f c) (show cohomologyModule (singleModule F) n from v)
 
 /-- Moving the degrees of `Hⁿ(X, Ω^b)` along equalities and back is the identity. -/
-theorem homologyFunctor_map_eqToHom_eqToHom_cancel {b n : ℤ} (hb : b = n) {j m : ℤ} (hj : j = m)
-    (v : sheafCohomology f (relativeDifferentialForms f n) m) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.homologyFunctor_map_eqToHom_eqToHom_cancel {b n : ℤ} (hb : b = n) {j m : ℤ} (hj : j = m)
+    (v : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) m) :
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing X.toRingedSpace)) m).map
         ((baseSections X.toRingedSpace).map (DerivedCategory.Q.map
           ((CochainComplex.singleFunctor X.Modules 0).map
-            (eqToHom (congrArg (relativeDifferentialForms f) hb)))))).hom
+            (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f) hb)))))).hom
       ((eqToHom (congrArg (fun i => cohomologyModule
-          (singleModule (relativeDifferentialForms f b)) i) hj)).hom
-        ((eqToHom (by subst hb hj; rfl : sheafCohomology f (relativeDifferentialForms f n) m =
-          sheafCohomology f (relativeDifferentialForms f b) j)).hom v)) = v := by
+          (singleModule (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b)) i) hj)).hom
+        ((eqToHom (by subst hb hj; rfl : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f n) m =
+          sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f b) j)).hom v)) = v := by
   subst hb hj
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id]
-  exact homologyFunctor_map_baseSections_map_Q_map_id_hom _ j v
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.homologyFunctor_map_baseSections_map_Q_map_id_hom _ j v
 
 /-- The `k`-algebra structure on `Γ(X, 𝒪_X)` given by the structure morphism `X ⟶ Spec k`. -/
-abbrev algebraOfStructureMap : Algebra k (baseRing X.toRingedSpace) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.algebraOfStructureMap : Algebra k (baseRing X.toRingedSpace) :=
   (Stacks.Duality.globalRingHom f).toAlgebra
 
 /-- `Hⁿ(X, ℱ)` as a module over `Γ(X, 𝒪_X)`: the module structure of the cohomology module. -/
-abbrev moduleSheafCohomology (F : X.Modules) (n : ℤ) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.moduleSheafCohomology (F : X.Modules) (n : ℤ) :
     Module (baseRing X.toRingedSpace) (sheafCohomology f F n) :=
   inferInstanceAs (Module (baseRing X.toRingedSpace) (cohomologyModule (singleModule F) n))
 
 /-- The scalar actions of `k` and `Γ(X, 𝒪_X)` on `Hⁿ(X, ℱ)` form a scalar tower. -/
-theorem isScalarTower_sheafCohomology (F : X.Modules) (n : ℤ) :
-    letI := algebraOfStructureMap f
-    letI := moduleSheafCohomology f F n
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_sheafCohomology (F : X.Modules) (n : ℤ) :
+    letI := Stacks.AlgebraicGeometry.Scheme.Hom.algebraOfStructureMap f
+    letI := Stacks.AlgebraicGeometry.Scheme.Hom.moduleSheafCohomology f F n
     IsScalarTower k (baseRing X.toRingedSpace) (sheafCohomology f F n) :=
-  let := algebraOfStructureMap f
-  let := moduleSheafCohomology f F n
+  let := Stacks.AlgebraicGeometry.Scheme.Hom.algebraOfStructureMap f
+  let := Stacks.AlgebraicGeometry.Scheme.Hom.moduleSheafCohomology f F n
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
 variable [IsProper f]
@@ -848,50 +848,50 @@ of dimension `d`. For every isomorphism `e : ω_X ≅ Ω^d_{X/k}` the linear for
 `H^q(X, Ω^p) × H^{d-q}(X, Ω^{d-p}) ⟶ k, (ξ, ξ') ↦ t(ξ ∪ ξ')` perfect, and a linear form `t'` makes
 all of them perfect if and only if `t' = t ∘ (u · -)` for a unit `u` of `H⁰(X, 𝒪_X)`, which is then
 unique. -/
-theorem hodgeDuality_of_iso (hCM : AlgebraicGeometry.IsCohenMacaulay X)
-    (hequi : TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
-    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ relativeDifferentialForms f d) :
-    ∃ t : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-      (∀ p q : ℤ, (hodgePairing f d t p q).IsPerfPair) ∧
-      ∀ t' : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-        (∀ p q : ℤ, (hodgePairing f d t' p q).IsPerfPair) ↔
-          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ cohomologySMul f (relativeDifferentialForms f d) d u := by
-  let t := hodgeTraceOfIso f hCM hequi d hd e
-  refine ⟨t, isPerfPair_hodgePairing_hodgeTraceOfIso f hCM hequi d hd e, fun t' => ?_⟩
-  let := algebraOfStructureMap f
-  let := fun (F : X.Modules) (n : ℤ) => moduleSheafCohomology f F n
-  have := fun (F : X.Modules) (n : ℤ) => isScalarTower_sheafCohomology f F n
-  let c : ∀ i : ℤ × ℤ, sheafCohomology f (relativeDifferentialForms f i.1) i.2 →ₗ[k]
-      sheafCohomology f (relativeDifferentialForms f (d - i.1)) (d - i.2) →ₗ[k]
-        sheafCohomology f (relativeDifferentialForms f d) d := fun i =>
-    hodgeCup f i.1 (d - i.1) d (by ring) i.2 (d - i.2) d (by ring)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeDuality_of_iso (hCM : Stacks.AlgebraicGeometry.IsCohenMacaulay X)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (d : ℕ) (hd : topologicalKrullDim X = d)
+    [SmoothOfRelativeDimension d f] (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) :
+    ∃ t : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+      (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t p q).IsPerfPair) ∧
+      ∀ t' : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+        (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t' p q).IsPerfPair) ↔
+          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ Stacks.AlgebraicGeometry.Scheme.Hom.cohomologySMul f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d u := by
+  let t := Stacks.AlgebraicGeometry.Scheme.Hom.hodgeTraceOfIso f hCM hequi d hd e
+  refine ⟨t, Stacks.AlgebraicGeometry.Scheme.Hom.isPerfPair_hodgePairing_hodgeTraceOfIso f hCM hequi d hd e, fun t' => ?_⟩
+  let := Stacks.AlgebraicGeometry.Scheme.Hom.algebraOfStructureMap f
+  let := fun (F : X.Modules) (n : ℤ) => Stacks.AlgebraicGeometry.Scheme.Hom.moduleSheafCohomology f F n
+  have := fun (F : X.Modules) (n : ℤ) => Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_sheafCohomology f F n
+  let c : ∀ i : ℤ × ℤ, sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f i.1) i.2 →ₗ[k]
+      sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d - i.1)) (d - i.2) →ₗ[k]
+        sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d := fun i =>
+    Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCup f i.1 (d - i.1) d (by ring) i.2 (d - i.2) d (by ring)
   have hc : ∀ (i : ℤ × ℤ) (g : baseRing X.toRingedSpace)
-      (a : sheafCohomology f (relativeDifferentialForms f i.1) i.2)
-      (b : sheafCohomology f (relativeDifferentialForms f (d - i.1)) (d - i.2)),
+      (a : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f i.1) i.2)
+      (b : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d - i.1)) (d - i.2)),
       c i (g • a) b = g • c i a b := fun i g a b =>
-    hodgeCupModule_smul_left f i.1 (d - i.1) d (by ring) i.2 (d - i.2) d (by ring) g a b
+    Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_smul_left f i.1 (d - i.1) d (by ring) i.2 (d - i.2) d (by ring) g a b
   let lin : baseRing X.toRingedSpace →ₗ[k]
-      sheafCohomology f (relativeDifferentialForms f ((0, 0) : ℤ × ℤ).1) ((0, 0) : ℤ × ℤ).2 :=
-    { toFun := fun g => g • (show sheafCohomology f (relativeDifferentialForms f 0) 0 from
-        hodgeUnitModule f)
+      sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((0, 0) : ℤ × ℤ).1) ((0, 0) : ℤ × ℤ).2 :=
+    { toFun := fun g => g • (show sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f 0) 0 from
+        Stacks.AlgebraicGeometry.Scheme.Hom.hodgeUnitModule f)
       map_add' := fun g h => add_smul g h _
       map_smul' := fun c g => smul_assoc c g _ }
-  let eA := LinearEquiv.ofBijective lin (bijective_smul_hodgeUnitModule f)
-  have hV : sheafCohomology f (relativeDifferentialForms f d) d =
-      sheafCohomology f (relativeDifferentialForms f ((d : ℤ) - ((0, 0) : ℤ × ℤ).1))
+  let eA := LinearEquiv.ofBijective lin (Stacks.AlgebraicGeometry.Scheme.Hom.bijective_smul_hodgeUnitModule f)
+  have hV : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d =
+      sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((d : ℤ) - ((0, 0) : ℤ × ℤ).1))
         ((d : ℤ) - ((0, 0) : ℤ × ℤ).2) := by
     simp
   let eB := (eqToIso hV).toLinearEquiv
   have h₀ : ∀ (g : baseRing X.toRingedSpace)
-      (v : sheafCohomology f (relativeDifferentialForms f d) d),
+      (v : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d),
       c (0, 0) (eA g) (eB v) = g • v := by
     intro g v
     refine (hc (0, 0) g _ (eB v)).trans (congrArg (g • ·) ?_)
-    exact (hodgeCupModule_hodgeUnitModule f ((d : ℤ) - 0) d (by simp) ((d : ℤ) - 0) d (by simp)
-      (eB v)).trans (homologyFunctor_map_eqToHom_eqToHom_cancel f
+    exact (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCupModule_hodgeUnitModule f ((d : ℤ) - 0) d (by simp) ((d : ℤ) - 0) d (by simp)
+      (eB v)).trans (Stacks.AlgebraicGeometry.Scheme.Hom.homologyFunctor_map_eqToHom_eqToHom_cancel f
         (sub_zero _) (sub_zero _) v)
-  have key := LinearMap.isPerfPair_compr₂_iff_existsUnique_unit c hc (i₀ := ((0, 0) : ℤ × ℤ)) eA eB
-    h₀ t t' (fun i => isPerfPair_hodgePairing_hodgeTraceOfIso f hCM hequi d hd e i.1 i.2)
+  have key := Stacks.LinearMap.isPerfPair_compr₂_iff_existsUnique_unit c hc (i₀ := ((0, 0) : ℤ × ℤ)) eA eB
+    h₀ t t' (fun i => Stacks.AlgebraicGeometry.Scheme.Hom.isPerfPair_hodgePairing_hodgeTraceOfIso f hCM hequi d hd e i.1 i.2)
   exact ⟨fun h => key.1 fun i => h i.1 i.2, fun h p q => key.2 h (p, q)⟩
 
 /-- **[Stacks, Tag 0FW4], at the hypotheses of the source, for the trace attached to an
@@ -900,16 +900,16 @@ equidimensional of dimension `d`. For every isomorphism `e : ω_X ≅ Ω^d_{X/k}
 Tag 0FW4 holds for `t = hodgeTraceOfIso e`: `X` is Cohen--Macaulay (a smooth scheme over a field
 is syntomic over it) and smooth of relative dimension `d` over `k`, and
 `hodgeDuality_of_iso` applies. -/
-theorem hodgeDuality_of_smooth_of_iso [Smooth f] [Nonempty X] (d : ℕ)
-    (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = d)
-    (e : dualizingModule f ≅ relativeDifferentialForms f d) :
-    ∃ t : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-      (∀ p q : ℤ, (hodgePairing f d t p q).IsPerfPair) ∧
-      ∀ t' : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-        (∀ p q : ℤ, (hodgePairing f d t' p q).IsPerfPair) ↔
-          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ cohomologySMul f (relativeDifferentialForms f d) d u :=
-  have := smoothOfRelativeDimension_of_equidimensional k f hequi d hd
-  hodgeDuality_of_iso f (isCohenMacaulay_of_syntomic_over_field f (syntomic_of_smooth f))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeDuality_of_smooth_of_iso [Smooth f] [Nonempty X] (d : ℕ)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = d)
+    (e : dualizingModule f ≅ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) :
+    ∃ t : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+      (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t p q).IsPerfPair) ∧
+      ∀ t' : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+        (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t' p q).IsPerfPair) ↔
+          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ Stacks.AlgebraicGeometry.Scheme.Hom.cohomologySMul f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d u :=
+  have := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k f hequi d hd
+  Stacks.AlgebraicGeometry.Scheme.Hom.hodgeDuality_of_iso f (Stacks.AlgebraicGeometry.isCohenMacaulay_of_syntomic_over_field f (Stacks.AlgebraicGeometry.syntomic_of_smooth f))
     hequi d hd e
 
 /-- **[Stacks, Tag 0FW4].** Let `k` be a field and `X` a nonempty smooth proper scheme over `k`,
@@ -923,15 +923,15 @@ trace read through `ω_X ≅ Ω^d_{X/k}` ([Stacks, Tag 0FVV], part (7)). -/
 there is t : H^d(X, Omega^d) -> k, unique up to precomposition with multiplication by a unit of \
 H^0(X, O_X), such that every pairing H^q(X, Omega^p) x H^{d-q}(X, Omega^{d-p}) -> k, \
 (xi, xi') |-> t(xi cup xi') is perfect"]
-theorem hodgeDuality [Smooth f] [Nonempty X] (d : ℕ)
-    (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = d) :
-    ∃ t : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-      (∀ p q : ℤ, (hodgePairing f d t p q).IsPerfPair) ∧
-      ∀ t' : sheafCohomology f (relativeDifferentialForms f d) d →ₗ[k] k,
-        (∀ p q : ℤ, (hodgePairing f d t' p q).IsPerfPair) ↔
-          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ cohomologySMul f (relativeDifferentialForms f d) d u :=
-  have := smoothOfRelativeDimension_of_equidimensional k f hequi d hd
-  hodgeDuality_of_smooth_of_iso f d hequi hd
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeDuality [Smooth f] [Nonempty X] (d : ℕ)
+    (hequi : Stacks.TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = d) :
+    ∃ t : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+      (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t p q).IsPerfPair) ∧
+      ∀ t' : sheafCohomology f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d →ₗ[k] k,
+        (∀ p q : ℤ, (Stacks.AlgebraicGeometry.Scheme.Hom.hodgePairing f d t' p q).IsPerfPair) ↔
+          ∃! u : (Γ(X, ⊤))ˣ, t' = t ∘ₗ Stacks.AlgebraicGeometry.Scheme.Hom.cohomologySMul f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d) d u :=
+  have := Stacks.AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k f hequi d hd
+  Stacks.AlgebraicGeometry.Scheme.Hom.hodgeDuality_of_smooth_of_iso f d hequi hd
     (Stacks.Duality.nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of_smooth
       f d).2.some
 

@@ -30,7 +30,7 @@ level pairings give a perfect `ℚ_ℓ`-pairing (by the tower facts of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem
 
 universe u
@@ -39,23 +39,23 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **Purity from finite level Poincaré duality.**  If the levels of `F` and `F'` are flat with
@@ -65,11 +65,11 @@ perfect `RΓ_c(X_k̄, -)`, and for every `n` a pairing `εₙ` of `Hⁱ_c(X_k̄,
 weight `i`, given that it is mixed of weight `≤ i` and that on `H^{2d-i}_c(X_k̄, F' ⊗ ℚ_ℓ)` is
 mixed of weight `≤ 2d - i`. -/
 theorem LAdicSheaf.isCharpolyPureOfWeight_of_levelPairing (F F' : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n))))
-    (hF' : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
+    (hF' : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F' n))
     (hP' : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F' n))))

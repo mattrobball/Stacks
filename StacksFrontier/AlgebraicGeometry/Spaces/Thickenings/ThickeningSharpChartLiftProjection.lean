@@ -36,16 +36,18 @@ for an index `k` of `Z` above `Z ×_X P`.
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3), diagrams of charts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- The composite chart readings of a solution of the lifting problem and of the comorphism of a
@@ -59,7 +61,7 @@ theorem directImageChartProjection_comp_eq_of_thickeningLiftChartSiteHom
     (hred : a ≫ thickeningLiftReduction B S hS Z c =
       structureSharp B S hS (subspaceInclusion B S hS X Z ≫ c))
     (Q : SmallEtale B S hS W.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj Q))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj Q))]
     (j : StructuredArrow (op (chartBaseChange B S hS c Q)) (comparisonFunctor B S hS X).op)
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
       (SmallEtale.toOver B S hS W.obj).obj Q)
@@ -125,3 +127,4 @@ theorem directImageChartProjection_comp_eq_of_thickeningLiftChartSiteHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

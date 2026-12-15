@@ -55,6 +55,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 -/
 
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,7 +68,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -165,14 +166,14 @@ def derivedAbelianAmbientRestrictionFunctor :
 theorem isZero_rightDerivedPlus_abelianAmbientRestriction_of_injective
     (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) [Injective G] (j : ℤ) (hj : j ≠ 0) :
     haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-    IsZero (((abelianAmbientRestriction A).rightDerivedPlus j).obj G) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (abelianAmbientRestriction A) j)).obj G) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  Functor.isZero_rightDerivedPlus_obj_injective (abelianAmbientRestriction A) j hj G
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (abelianAmbientRestriction A) j hj G
 
 /-- **`R^0(G ↦ G_T) ≅ (G ↦ G_T)`.** -/
 def rightDerivedPlusZeroIsoAbelianAmbientRestriction :
     haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-    (abelianAmbientRestriction A).rightDerivedPlus 0 ≅ abelianAmbientRestriction A :=
+    (CategoryTheory.Functor.rightDerivedPlus (abelianAmbientRestriction A) 0) ≅ abelianAmbientRestriction A :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   haveI : PreservesFiniteLimits (abelianAmbientRestriction A) := inferInstance
   (Stacks.DerivedIndexing.rightDerivedIso (abelianAmbientRestriction A) 0).symm ≪≫
@@ -275,3 +276,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

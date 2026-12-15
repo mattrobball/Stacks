@@ -21,11 +21,13 @@ bounded below complexes of injective modules.
 * `CochainComplex.quasiIso_map_of_injective`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Preadditive D]
   [CategoryWithHomology D]
@@ -37,12 +39,13 @@ theorem quasiIso_map_of_injective (H : C ⥤ D) [H.Additive] {K L : CochainCompl
     (φ : K ⟶ L) [QuasiIso φ] (d : ℤ) [K.IsStrictlyGE d] [L.IsStrictlyGE d]
     [∀ n, Injective (K.X n)] [∀ n, Injective (L.X n)] :
     QuasiIso ((H.mapHomologicalComplex _).map φ) := by
-  have := isKInjective_of_injective K d
-  have := isKInjective_of_injective L d
-  obtain ⟨e, he⟩ := (IsKInjective.quasiIso_iff φ).1 inferInstance
+  have := CochainComplex.isKInjective_of_injective K d
+  have := CochainComplex.isKInjective_of_injective L d
+  obtain ⟨e, he⟩ := (CochainComplex.IsKInjective.quasiIso_iff φ).1 inferInstance
   rw [← he]
   exact homotopyEquivalences_le_quasiIso D _ _ ⟨H.mapHomotopyEquiv e, rfl⟩
 
 end CochainComplex
 
 end
+end Stacks

@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09GG "2, forward part" IntermediateField.adjoin.finiteDimensional
 
 open IntermediateField
@@ -22,3 +23,4 @@ theorem IntermediateField.finrank_adjoin {K L : Type*} [Field K] [Field L] [Alge
     let y : K⟮x⟯ := ⟨x, subset_adjoin _ _ <| by simp⟩
     exact hx <| (Algebra.IsIntegral.isIntegral (R := K) y).map K⟮x⟯.val
   rw [Module.finrank_of_not_finite hf, minpoly.eq_zero hx, Polynomial.natDegree_zero]
+end Stacks

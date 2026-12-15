@@ -24,13 +24,13 @@ is how the proof of [Stacks, Tag 03TV] checks the exactness of the twist complex
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe u r
 

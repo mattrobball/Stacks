@@ -54,9 +54,10 @@ a quasi-compact open of a quasi-separated space meet in a quasi-compact open
 * [Stacks Project, Tag 080Q](https://stacks.math.columbia.edu/tag/080Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -77,15 +78,15 @@ on which the rank takes a given value. -/
 @[ega "III 7.3.4" "special case"]
 theorem exists_finite_opens_constant_fiberRank {X S : Scheme.{u}} [QuasiSeparatedSpace S]
     (g : X ⟶ S) (hg : AlgebraicGeometry.FinitePresentation g) [Flat g]
-    [GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (U : S.Opens)
+    [AlgebraicGeometry.GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (U : S.Opens)
     (hU : IsCompact (U : Set S))
     (hflat : ∀ b : X, g.base b ∈ U → g.base ⁻¹' {g.base b} ⊆ closure {b} →
       IsFlatOverAt g.toLRSHom.toShHom F b) :
     ∃ (ι : Type) (_ : Finite ι) (V : ι → S.Opens) (n : ι → ℕ),
-      (Pairwise fun i j => Disjoint (V i) (V j)) ∧ (⨆ i, V i) = U ∧
+      (_root_.Pairwise fun i j => Disjoint (V i) (V j)) ∧ (⨆ i, V i) = U ∧
         (∀ i, IsCompact (V i : Set S)) ∧
           ∀ i, ∀ b : X, g.base b ∈ V i → g.base ⁻¹' {g.base b} ⊆ closure {b} →
-            F.fiberRank b = n i := by
+            (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = n i := by
   classical
   -- A generic point of the fibre over every point of `S`.
   choose ξ hξ hξcl using fun t : S => exists_fibre_dense_preimage g t
@@ -94,7 +95,7 @@ theorem exists_finite_opens_constant_fiberRank {X S : Scheme.{u}} [QuasiSeparate
   -- An affine open on which the generic-fibre rank is the one at `ξ t`, for `t ∈ U`.
   have hstep : ∀ t : (U : Set S), ∃ A : S.Opens, IsAffineOpen A ∧ (t : S) ∈ A ∧
       ∀ b : X, g.base b ∈ A → g.base ⁻¹' {g.base b} ⊆ closure {b} →
-        F.fiberRank b = F.fiberRank (ξ t) := by
+        (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = (AlgebraicGeometry.Scheme.Modules.fiberRank F (ξ t)) := by
     intro t
     have hcl := hξcl' (t : S)
     have hmemU : g.base (ξ (t : S)) ∈ U := by rw [hξ (t : S)]; exact t.property
@@ -109,12 +110,12 @@ theorem exists_finite_opens_constant_fiberRank {X S : Scheme.{u}} [QuasiSeparate
   obtain ⟨s, hs⟩ := hU.elim_finite_subcover (fun t : (U : Set S) => (A t : Set S))
     (fun t => (A t).is_open') fun t ht => Set.mem_iUnion.mpr ⟨⟨t, ht⟩, hAmem ⟨t, ht⟩⟩
   -- The pieces, indexed by the values the rank takes on that subcover.
-  set m : ↥(U : Set S) → ℕ := fun t => F.fiberRank (ξ (t : S))
+  set m : ↥(U : Set S) → ℕ := fun t => (AlgebraicGeometry.Scheme.Modules.fiberRank F (ξ (t : S)))
   set N : Finset ℕ := s.image m
   -- The rank on a piece is the value indexing it.
   have hrank : ∀ (v : ℕ) (b : X),
       g.base b ∈ (⨆ t ∈ s.filter fun t => m t = v, U ⊓ A t : S.Opens) →
-        g.base ⁻¹' {g.base b} ⊆ closure {b} → F.fiberRank b = v := by
+        g.base ⁻¹' {g.base b} ⊆ closure {b} → (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = v := by
     intro v b hb hbcl
     obtain ⟨t', ht'⟩ := Opens.mem_iSup.mp hb
     obtain ⟨ht'mem, ht'⟩ := Opens.mem_iSup.mp ht'
@@ -156,17 +157,17 @@ blowup through `Stacks.Blowup.exists_admissibleBlowup_pairwise_disjoint_open_cov
 family form of [Stacks, Tag 080P]. -/
 theorem exists_admissibleBlowup_constant_fiberRank {X S : Scheme.{u}} [CompactSpace S]
     [QuasiSeparatedSpace S] (g : X ⟶ S) (hg : AlgebraicGeometry.FinitePresentation g) [Flat g]
-    [GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (U : S.Opens)
+    [AlgebraicGeometry.GeometricallyIntegral g] (F : X.Modules) [F.IsFinitePresentation] (U : S.Opens)
     (hU : IsCompact (U : Set S))
     (hflat : ∀ b : X, g.base b ∈ U → g.base ⁻¹' {g.base b} ⊆ closure {b} →
       IsFlatOverAt g.toLRSHom.toShHom F b) :
     ∃ (ι : Type) (_ : Finite ι) (V : ι → S.Opens) (n : ι → ℕ),
       (⨆ i, V i) = U ∧
         (∀ i, ∀ b : X, g.base b ∈ V i → g.base ⁻¹' {g.base b} ⊆ closure {b} →
-          F.fiberRank b = n i) ∧
+          (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = n i) ∧
           ∃ (S' : Scheme.{u}) (p : S' ⟶ S) (W : ι → S'.Opens),
             Stacks.Blowup.IsAdmissibleBlowup U p ∧
-              (Pairwise fun i j => Disjoint (W i) (W j)) ∧ (⨆ i, W i) = ⊤ ∧
+              (_root_.Pairwise fun i j => Disjoint (W i) (W j)) ∧ (⨆ i, W i) = ⊤ ∧
                 ∀ i, p ⁻¹ᵁ V i ≤ W i := by
   obtain ⟨ι, hιfin, V, n, hdisj, hsup, hcomp, hrank⟩ :=
     exists_finite_opens_constant_fiberRank g hg F U hU hflat
@@ -177,3 +178,4 @@ theorem exists_admissibleBlowup_constant_fiberRank {X S : Scheme.{u}} [CompactSp
 end AlgebraicGeometry
 
 end
+end Stacks

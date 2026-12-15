@@ -103,11 +103,13 @@ unfolding the equivalence under the reducible head `DFunLike.coe`.
 * [Stacks Project, Tag 03EO](https://stacks.math.columbia.edu/tag/03EO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory.GradedObject
 
 variable {I J : Type*} {C D : Type*} [Category C] [Category D]
   (G : C ⥤ D) (Z : GradedObject I C) (p : I → J) [Z.HasMap p] (j : J)
@@ -303,7 +305,7 @@ def tensorComplexOverDesc
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj (K.X t)).obj
         (L.X r)).over U ⟶ N) :
     ((((Stacks.SheafOfModules.Tensor.tensorComplex.{u, u, u} X.O).obj K).obj L).X c).over U ⟶ N :=
-  GradedObject.descMapObjOfPreserves
+  CategoryTheory.GradedObject.descMapObjOfPreserves
     (show SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) from
       SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U)
@@ -317,7 +319,7 @@ lemma ι_tensorComplexOverDesc
         (L.X r)).over U ⟶ N)
     (t r : ℤ) (htr : t + r = c) :
     tensorComplexOverι X U K L t r c htr ≫ tensorComplexOverDesc f = f t r htr :=
-  GradedObject.ι_descMapObjOfPreserves
+  CategoryTheory.GradedObject.ι_descMapObjOfPreserves
     _
     (tensorBicomplex X K L).toGradedObject tensorTotalShape c _ (t, r) (by simpa using htr)
 
@@ -329,7 +331,7 @@ lemma tensorComplexOver_hom_ext
     (h : ∀ (t r : ℤ) (htr : t + r = c),
       tensorComplexOverι X U K L t r c htr ≫ φ = tensorComplexOverι X U K L t r c htr ≫ ψ) :
     φ = ψ :=
-  GradedObject.mapObj_ext_of_preserves
+  CategoryTheory.GradedObject.mapObj_ext_of_preserves
     _
     (tensorBicomplex X K L).toGradedObject tensorTotalShape c
     (fun i hi => h i.1 i.2 (by simpa using hi))
@@ -401,3 +403,4 @@ lemma tensorComplexOverSection_hom_ext
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

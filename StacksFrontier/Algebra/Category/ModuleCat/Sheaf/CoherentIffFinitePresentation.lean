@@ -293,8 +293,8 @@ theorem isCoherent_iff_isFinitePresentation
     [IsCoherent (unit R)] : IsCoherent M ↔ M.IsFinitePresentation := by
   constructor
   · intro h
-    have : _root_.SheafOfModules.IsCoherent M := ⟨h.isFiniteType, h.kernel_isFiniteType⟩
-    exact _root_.isFinitePresentation_of_isCoherent M
+    have : Root.SheafOfModules.IsCoherent M := ⟨h.isFiniteType, h.kernel_isFiniteType⟩
+    exact isFinitePresentation_of_isCoherent M
   · intro h
     refine ⟨inferInstance, fun U I hI f => ?_⟩
     have : (M.over U).IsFinitePresentation := isFinitePresentation_over M inferInstance U

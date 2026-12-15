@@ -57,8 +57,8 @@ Global sections are taken on the abelian sheaf underlying a sheaf of modules, as
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -105,11 +105,11 @@ functor. -/
 theorem isIso_globalSectionsToDerived_of_rightAcyclic
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (K : CochainComplex.Plus (SheafOfModules.{u} R))
-    (hK : ∀ n : ℤ, (abelianGlobalSections X R).rightAcyclic (K.obj.X n)) :
+    (hK : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (abelianGlobalSections X R) (K.obj.X n))) :
     IsIso ((globalSectionsToDerivedNat X R).app K) := by
   have hunit : IsIso ((abelianGlobalSections X R).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (SheafOfModules.{u} R)).obj K)) :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hK
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ hK
   have h1 : IsIso ((DerivedCategory.quotientCompQhIso AddCommGrpCat.{u}).inv.app
       ((CochainComplex.Plus.ι (SheafOfModules.{u} R) ⋙
         (abelianGlobalSections X R).mapHomologicalComplex (up ℤ)).obj K)) :=
@@ -161,8 +161,8 @@ exact. -/
 theorem rightAcyclic_abelianGlobalSections_of_isFlasque
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (A : SheafOfModules.{u} R)
     (hA : TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf R).obj A)) :
-    (abelianGlobalSections X R).rightAcyclic A := by
-  have h : (abelianSections X R ⊤).rightAcyclic A := by
+    (CategoryTheory.Functor.rightAcyclic (abelianGlobalSections X R) A) := by
+  have h : (CategoryTheory.Functor.rightAcyclic (abelianSections X R ⊤) A) := by
     rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
     intro i hi
     exact isZero_rightDerived_abelianSections X ⊤ A i

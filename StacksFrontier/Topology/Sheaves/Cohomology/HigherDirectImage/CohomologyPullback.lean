@@ -42,7 +42,7 @@ cohomology attached to the `f`-map `𝒢' ⟶ 𝒢 ⟶ f_* f^* 𝒢 = 𝒢' ⟶ 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

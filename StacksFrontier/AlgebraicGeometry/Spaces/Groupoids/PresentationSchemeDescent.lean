@@ -71,19 +71,21 @@ and a morphism of such data on the scheme `U` descends uniquely.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Naturality of the identification `g^*(M^a) ≅ (g^*M)^a` -/
 
 section Naturality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback of a morphism of quasi-coherent modules on the scheme underlying `U` along a
 morphism `g : V ⟶ U` of the site, as a morphism of quasi-coherent modules on the scheme
@@ -92,8 +94,8 @@ abbrev quasicoherentPullbackMap {V U : BigFppfOver B S hS} (g : V ⟶ U)
     {M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (φ : M ⟶ N) :
     quasicoherentPullbackObj B S hS g M ⟶ quasicoherentPullbackObj B S hS g N :=
-  ObjectProperty.homMk ((Scheme.Modules.pullback
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map φ.hom)
+  ObjectProperty.homMk ((AlgebraicGeometry.Scheme.Modules.pullback
+    (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map φ.hom)
 
 /-- A naturality square read through a functor, from three squares and two readings. -/
 private theorem map_comp_eq_map_comp_of_readings {E C C' : Type*} [Category E] [Category C]
@@ -142,10 +144,10 @@ theorem modulePullbackRepresentedQuasicoherentIso_naturality {V U : BigFppfOver 
   simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom] at e1 e2
   exact map_comp_eq_map_comp_of_readings
     ((representedSmallEtaleModuleEquivalence B S hS V).inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
+    (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
     _ _ _ _ _ _ _ _ _ _ _ _ e1 e2
     (representedZariskiModulePullbackIso_naturality B S hS g
       (relativelyRepresentable_yoneda_map B S hS g) hM hN
@@ -160,7 +162,7 @@ end Naturality
 
 section Reindex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of modules carries one transition morphism to another**: for `f : ℱ ⟶ 𝒢` of
 modules on `U` and transition morphisms `α : a^*ℱ ⟶ b^*ℱ`, `β : a^*𝒢 ⟶ b^*𝒢` along two morphisms
@@ -426,10 +428,10 @@ private theorem cocycle_of_readings {D E 𝒮 C : Type*} [Category D] [Category 
     (hr : ρr = tr era ≫ (c3 zt).hom ≫ Φ.map σz ≫ (c3 zs).inv ≫
       tr erb)
     (ht : ra = pa) (hm : pb = qa) (hs : rb = qb) :
-    ρr = comp₃ (tr ht) (comp₃ ρp (tr hm) ρq)
+    ρr = CategoryTheory.comp₃ (tr ht) (CategoryTheory.comp₃ ρp (tr hm) ρq)
       (tr hs.symm) := by
   subst hp hq hr hσ epa epb eqa eqb era erb h1 h2 h3
-  simp [comp₃, htr]
+  simp [CategoryTheory.comp₃, htr]
 
 /-- If `ρd` is read through `c3` as the identification `σd` of two equal endpoints, then `ρd` is
 the transport `tr h`. -/
@@ -446,7 +448,7 @@ private theorem unit_of_reading {D E 𝒮 C : Type*} [Category D] [Category E] [
   subst hρ hσ eda edb hd
   simp [htr]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U R : BigFppfOver B S hS} (t s : R ⟶ U)
   (M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory)
@@ -533,7 +535,7 @@ section Presentation
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -623,7 +625,7 @@ section Module
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   (M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory)
@@ -720,7 +722,7 @@ section Descent
 
 attribute [local irreducible] CategoryTheory.yoneda AlgebraicGeometry.Space.modulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
   (M : (SheafOfModules.isQuasicoherent
     ((BigFppfOver.toScheme B S hS).obj P.U).ringCatSheaf).FullSubcategory)
@@ -745,7 +747,7 @@ def presentationDescendedModule : QuasicoherentSheaves.{u, u} B S hS X.obj X.pro
 
 /-- The descended module is quasi-coherent on the small étale site of `X`. -/
 theorem isQuasicoherentOnSite_presentationDescendedModule :
-    (presentationDescendedModule P M τ hc hu).obj.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (presentationDescendedModule P M τ hc hu).obj) :=
   (presentationDescendedModule P M τ hc hu).property
 
 /-- **The groupoid module of the descended module is `(M^a, τ^a)`**: the counit of the
@@ -863,3 +865,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

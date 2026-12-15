@@ -50,28 +50,29 @@ existence and full faithfulness gives uniqueness.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (RS) for a presheaf on the big fppf site of `S`.** For every pushout
 `Y' = Y ⨿_X X'` of spectra of Artinian local rings of finite type over `S` along a closed
 immersion `X ⟶ X'`, every pair of elements over `Y` and `X'` with the same restriction to `X`
 is the pair of restrictions of exactly one element over `Y'`. -/
-abbrev SatisfiesRSFunctor (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v) : Prop :=
-  ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (j : X ⟶ Y) (i' : X' ⟶ Y') (j' : Y ⟶ Y'),
+abbrev SatisfiesRSFunctor (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type v) : Prop :=
+  ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (j : X ⟶ Y) (i' : X' ⟶ Y') (j' : Y ⟶ Y'),
     i ≫ i' = j ≫ j' →
     IsArtinianLocal B S hS X → IsArtinianLocal B S hS X' →
       IsArtinianLocal B S hS Y → IsArtinianLocal B S hS Y' →
       IsFiniteTypeOver B S hS X → IsFiniteTypeOver B S hS X' →
       IsFiniteTypeOver B S hS Y → IsFiniteTypeOver B S hS Y' →
-    IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) →
-      IsPushout ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map j)
-        ((BigFppfOver.toScheme B S hS).map i') ((BigFppfOver.toScheme B S hS).map j') →
+    IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+      IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i') ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j') →
     ∀ (a : F.obj (op Y)) (b : F.obj (op X')), F.map j.op a = F.map i.op b →
       ∃! t : F.obj (op Y'), F.map j'.op t = a ∧ F.map i'.op t = b
 
@@ -118,33 +119,33 @@ end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace Deformation.Artin
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The object of the fibre over `V` of the category fibred in groupoids of `F` given by an
 element `t` of `F(V)`. -/
-abbrev fibredCategoryFiberMk {V : BigFppfOver B S hS} (t : F.obj (op V)) :
-    (Stack.fibredCategory B S hS F).val.p.Fiber V :=
-  Fiber.mk (p := (Stack.fibredCategory B S hS F).val.p)
-    (a := (⟨V, Discrete.mk t⟩ : (Stack.fibredCategory B S hS F).val.obj)) rfl
+abbrev fibredCategoryFiberMk {V : AlgebraicGeometry.BigFppfOver B S hS} (t : F.obj (op V)) :
+    (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.Fiber V :=
+  Fiber.mk (p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p)
+    (a := (⟨V, Discrete.mk t⟩ : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj)) rfl
 
 /-- A morphism of the category fibred in groupoids of `F` sends the element of its target to the
 element of its source. -/
-theorem fiber_as_eq_of_hom {x y : (Stack.fibredCategory B S hS F).val.obj} (φ : x ⟶ y) :
+theorem fiber_as_eq_of_hom {x y : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj} (φ : x ⟶ y) :
     x.fiber.as = F.map φ.base.op y.fiber.as :=
   Discrete.eq_of_hom φ.fiber
 
 /-- A morphism of the category fibred in groupoids of `F` is determined by its base. -/
-theorem fibredCategory_hom_ext {x y : (Stack.fibredCategory B S hS F).val.obj} (φ ψ : x ⟶ y)
+theorem fibredCategory_hom_ext {x y : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj} (φ ψ : x ⟶ y)
     (h : φ.base = ψ.base) : φ = ψ :=
   Pseudofunctor.CoGrothendieck.Hom.ext φ ψ h (by apply Discrete.hom_eq)
 
 /-- Every object of a fibre of the category fibred in groupoids of `F` is the object given by an
 element. -/
-theorem exists_eq_fibredCategoryFiberMk {V : BigFppfOver B S hS}
-    (z : (Stack.fibredCategory B S hS F).val.p.Fiber V) :
+theorem exists_eq_fibredCategoryFiberMk {V : AlgebraicGeometry.BigFppfOver B S hS}
+    (z : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.Fiber V) :
     ∃ t : F.obj (op V), z = fibredCategoryFiberMk t := by
   obtain ⟨⟨V', ⟨t⟩⟩, h⟩ := z
   change V' = V at h
@@ -153,20 +154,20 @@ theorem exists_eq_fibredCategoryFiberMk {V : BigFppfOver B S hS}
 
 /-- A morphism of the category fibred in groupoids of `F` from an object over `V` to the object
 given by `t`, lying over `f`, exhibits that object as the one given by `F(f)(t)`. -/
-theorem fiberMk_eq_of_isHomLift {V U : BigFppfOver B S hS} (f : V ⟶ U) (t : F.obj (op U))
-    {x : (Stack.fibredCategory B S hS F).val.obj}
-    (hx : (Stack.fibredCategory B S hS F).val.p.obj x = V)
-    (m : x ⟶ (⟨U, Discrete.mk t⟩ : (Stack.fibredCategory B S hS F).val.obj))
-    (hm : (Stack.fibredCategory B S hS F).val.p.IsHomLift f m) :
-    (Fiber.mk hx : (Stack.fibredCategory B S hS F).val.p.Fiber V) =
+theorem fiberMk_eq_of_isHomLift {V U : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (t : F.obj (op U))
+    {x : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj}
+    (hx : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.obj x = V)
+    (m : x ⟶ (⟨U, Discrete.mk t⟩ : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj))
+    (hm : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsHomLift f m) :
+    (Fiber.mk hx : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.Fiber V) =
       fibredCategoryFiberMk (F.map f.op t) := by
   obtain ⟨V', ⟨s⟩⟩ := x
   change V' = V at hx
   subst hx
-  have hm : (Stack.fibredCategory B S hS F).val.p.IsHomLift
-      (show (Stack.fibredCategory B S hS F).val.p.obj ⟨V', ⟨s⟩⟩ ⟶
-        (Stack.fibredCategory B S hS F).val.p.obj ⟨U, ⟨t⟩⟩ from f) m := hm
-  have hb : f = m.base := IsHomLift.eq_of_isHomLift (p := (Stack.fibredCategory B S hS F).val.p)
+  have hm : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsHomLift
+      (show (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.obj ⟨V', ⟨s⟩⟩ ⟶
+        (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.obj ⟨U, ⟨t⟩⟩ from f) m := hm
+  have hb : f = m.base := IsHomLift.eq_of_isHomLift (p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p)
     (a := ⟨V', ⟨s⟩⟩) (b := ⟨U, ⟨t⟩⟩) f m
   have h := fiber_as_eq_of_hom m
   rw [← hb] at h
@@ -175,16 +176,16 @@ theorem fiberMk_eq_of_isHomLift {V U : BigFppfOver B S hS} (f : V ⟶ U) (t : F.
   rfl
 
 /-- A morphism of the fibre over `V` lies over the identity of `V`. -/
-theorem base_fiberInclusion_map {V : BigFppfOver B S hS} {t t' : F.obj (op V)}
+theorem base_fiberInclusion_map {V : AlgebraicGeometry.BigFppfOver B S hS} {t t' : F.obj (op V)}
     (φ : fibredCategoryFiberMk t ⟶ fibredCategoryFiberMk t') :
     (Fiber.fiberInclusion.map φ).base = 𝟙 V := by
-  have h := IsHomLift.fac' (Stack.fibredCategory B S hS F).val.p (𝟙 V)
+  have h := IsHomLift.fac' (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p (𝟙 V)
     (Fiber.fiberInclusion.map φ)
   exact h.trans (eqToHom_refl V rfl)
 
 /-- Two objects of the fibre over `V` given by elements are related by a morphism exactly when
 the elements are equal. -/
-theorem eq_of_fiber_hom {V : BigFppfOver B S hS} {t t' : F.obj (op V)}
+theorem eq_of_fiber_hom {V : AlgebraicGeometry.BigFppfOver B S hS} {t t' : F.obj (op V)}
     (φ : fibredCategoryFiberMk t ⟶ fibredCategoryFiberMk t') : t = t' := by
   have h := fiber_as_eq_of_hom (Fiber.fiberInclusion.map φ)
   rw [base_fiberInclusion_map φ] at h
@@ -193,8 +194,8 @@ theorem eq_of_fiber_hom {V : BigFppfOver B S hS} {t t' : F.obj (op V)}
 
 /-- Between two objects of a fibre of the category fibred in groupoids of `F` there is at most
 one morphism. -/
-instance subsingleton_fiber_hom {V : BigFppfOver B S hS}
-    (z z' : (Stack.fibredCategory B S hS F).val.p.Fiber V) : Subsingleton (z ⟶ z') := by
+instance subsingleton_fiber_hom {V : AlgebraicGeometry.BigFppfOver B S hS}
+    (z z' : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.Fiber V) : Subsingleton (z ⟶ z') := by
   obtain ⟨t, rfl⟩ := exists_eq_fibredCategoryFiberMk z
   obtain ⟨t', rfl⟩ := exists_eq_fibredCategoryFiberMk z'
   refine ⟨fun φ ψ => Fiber.hom_ext (fibredCategory_hom_ext _ _ ?_)⟩
@@ -202,8 +203,8 @@ instance subsingleton_fiber_hom {V : BigFppfOver B S hS}
 
 /-- A choice of pullbacks of the category fibred in groupoids of `F` pulls the element `t` back to
 `F(f)(t)`. -/
-theorem pullbackFunctor_obj_eq (c : (Stack.fibredCategory B S hS F).val.p.ChoiceOfPullbacks)
-    {V U : BigFppfOver B S hS} (f : V ⟶ U) (t : F.obj (op U)) :
+theorem pullbackFunctor_obj_eq (c : (CategoryTheory.Functor.ChoiceOfPullbacks (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p))
+    {V U : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (t : F.obj (op U)) :
     (c.pullbackFunctor f).obj (fibredCategoryFiberMk t) =
       fibredCategoryFiberMk (F.map f.op t) :=
   fiberMk_eq_of_isHomLift f t ((c.pullbackFunctor f).obj (fibredCategoryFiberMk t)).property
@@ -219,15 +220,15 @@ of restrictions of exactly one element over `Y'`.
 Essential surjectivity of the comparison functor gives the element, full faithfulness its
 uniqueness; the fibres being discrete, isomorphisms in them are equalities of elements. -/
 theorem satisfiesRSFunctor_of_satisfiesRS
-    (h : SatisfiesRS B S hS (Stack.fibredCategory B S hS F).val.p
-      (Stack.fibredCategory B S hS F).isFiberedInGroupoids) :
+    (h : SatisfiesRS B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+      (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids) :
     SatisfiesRSFunctor B S hS F := by
   intro X X' Y Y' i j i' j' w hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo a b hab
-  let : (Stack.fibredCategory B S hS F).val.p.IsFibered :=
-    (Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
+  let : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p.IsFibered :=
+    (AlgebraicGeometry.Stack.fibredCategory B S hS F).isFiberedInGroupoids.isFibered
   have hE := h i j i' j' w hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo
-  let p := (Stack.fibredCategory B S hS F).val.p
-  let c := p.chosenPullbacks
+  let p := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+  let c := (CategoryTheory.Functor.chosenPullbacks p)
   let G := fiberSquareComparison p c j i j' i' w.symm
   have e : (c.pullbackFunctor j).obj (fibredCategoryFiberMk a) ≅
       (c.pullbackFunctor i).obj (fibredCategoryFiberMk b) :=
@@ -238,7 +239,7 @@ theorem satisfiesRSFunctor_of_satisfiesRS
   rw [pullbackFunctor_obj_eq] at ex ey
   refine ⟨t, ⟨eq_of_fiber_hom ex.hom, eq_of_fiber_hom ey.hom⟩, ?_⟩
   rintro t' ⟨h₁, h₂⟩
-  have key : ∀ {W : BigFppfOver B S hS} (g : W ⟶ Y') (s : F.obj (op W)),
+  have key : ∀ {W : AlgebraicGeometry.BigFppfOver B S hS} (g : W ⟶ Y') (s : F.obj (op W)),
       F.map g.op t' = s → F.map g.op t = s →
       (c.pullbackFunctor g).obj (fibredCategoryFiberMk t') =
         (c.pullbackFunctor g).obj (fibredCategoryFiberMk t) := by
@@ -250,3 +251,4 @@ theorem satisfiesRSFunctor_of_satisfiesRS
   exact eq_of_fiber_hom ((Functor.FullyFaithful.ofFullyFaithful G).preimageIso κ).hom
 
 end Deformation.Artin
+end Stacks

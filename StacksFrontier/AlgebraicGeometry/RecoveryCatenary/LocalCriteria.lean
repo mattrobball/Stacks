@@ -21,15 +21,17 @@ enough that this holds over the members of one affine open covering.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IrreducibleClosedsCodim
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace IrreducibleClosedsCodim
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
 /-- A locally Noetherian scheme is universally catenary as soon as it has an open covering by
 universally catenary schemes. -/
-theorem isUniversallyCatenary_of_openCover (S : Scheme.{u}) [IsLocallyNoetherian S] {ι : Type u}
+theorem isUniversallyCatenary_of_openCover (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] {ι : Type u}
     (U : ι → S.Opens) (hU : IsOpenCover U) (h : ∀ i, IsUniversallyCatenary (U i).toScheme) :
     IsUniversallyCatenary S := by
   intro X f _
@@ -41,7 +43,7 @@ theorem isUniversallyCatenary_of_openCover (S : Scheme.{u}) [IsLocallyNoetherian
 covering, to universal catenarity of the ring of sections over every affine open, and to that
 ring-theoretic condition holding over the members of one affine open covering. -/
 @[stacks 02J9 "local_criteria"]
-theorem isUniversallyCatenary_tfae (S : Scheme.{u}) [IsLocallyNoetherian S] :
+theorem isUniversallyCatenary_tfae (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S] :
     List.TFAE [
       IsUniversallyCatenary S,
       ∃ (ι : Type u) (U : ι → S.Opens),
@@ -56,11 +58,12 @@ theorem isUniversallyCatenary_tfae (S : Scheme.{u}) [IsLocallyNoetherian S] :
   rcases hP with rfl | rfl | rfl | rfl
   · exact Iff.rfl
   · exact ⟨fun ⟨_, U, hU, hUC⟩ => isUniversallyCatenary_of_openCover S U hU hUC,
-      fun hS => ⟨S.affineOpens, fun U => U.val, IsOpenCover.mk (iSup_affineOpens_eq_top S),
+      fun hS => ⟨S.affineOpens, fun U => U.val, IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S),
         fun U => isUniversallyCatenary_of_locallyOfFiniteType U.val.ι hS⟩⟩
   · exact (isUniversallyCatenary_iff_forall_affineOpens S).symm
   · exact ⟨fun ⟨_, U, hU, hUC⟩ => isUniversallyCatenary_of_affineOpenCover S U hU hUC,
-      fun hS => ⟨S.affineOpens, fun U => U, IsOpenCover.mk (iSup_affineOpens_eq_top S),
+      fun hS => ⟨S.affineOpens, fun U => U, IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S),
         fun U => ringIsUniversallyCatenary_of_isUniversallyCatenary hS U⟩⟩
 
 end AlgebraicGeometry.Scheme
+end Stacks

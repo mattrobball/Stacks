@@ -89,7 +89,7 @@ product, which is the fourth assertion of [Stacks Project, Tag 07RT]. -/
 noncomputable def thickeningAffinePushoutSituation
     (H : ∀ (Z Z' : Scheme.{u}) (k : Z ⟶ Z'), IsThickening k → IsAffine Z → IsAffine Z')
     {X X' Y : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickening i)
-    [IsAffineHom f] [HasPushout i f] : ThickeningAffinePushoutSituation.{u} :=
+    [IsAffineHom f] [HasPushout i f] : AlgebraicGeometry.ThickeningAffinePushoutSituation.{u} :=
   haveI : IsClosedImmersion i := hi.1
   haveI : IsClosedImmersion (pushout.inr i f) := (pushout_inr_isThickening H i f hi).1
   haveI : IsAffineHom (i ≫ pushout.inl i f) := by rw [pushout.condition]; infer_instance

@@ -35,6 +35,7 @@ summand `α ∘ φ` when the latter is surjective and to zero otherwise.
 * [Stacks, Tag 0191](https://stacks.math.columbia.edu/tag/0191)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -45,6 +46,7 @@ open scoped SimplexCategory.Truncated
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
@@ -173,9 +175,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SimplicialObject.EilenbergMacLane
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- The morphisms `m ⟶ n` of `SimplexCategory` form a finite type, being the monotone
 functions `Fin (m.len + 1) → Fin (n.len + 1)`. -/
@@ -749,3 +752,4 @@ end CategoryTheory.SimplicialObject.EilenbergMacLane
 end
 
 end
+end Stacks

@@ -37,9 +37,10 @@ object over `p(x)`.
 * [Stacks Project, Tag 06SZ](https://stacks.math.columbia.edu/tag/06SZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -267,3 +268,4 @@ theorem exists_least_lifting_ideal
 end Deformation
 
 end
+end Stacks

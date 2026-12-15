@@ -68,6 +68,7 @@ it is stated for `M` in `D_comp(𝒞, Λ)`, where `Lf^*_comp` is defined.
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -79,7 +80,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,39 +95,39 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 /-- The inclusion of `D_comp(𝒟, Λ)`, the objects of `D(𝒟, Λ)` derived complete along `IΛ̲`, into
 `D(𝒟, Λ)` is a right adjoint. -/
 theorem isRightAdjoint_ι_isDerivedComplete_constant :
-    (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
-      (RingedSite.constant K Λ)
-        (RingedSite.constantIdealSheaf K Λ I))).IsRightAdjoint :=
-  RingedSite.isRightAdjoint_ι_isDerivedComplete (RingedSite.constant K Λ)
-    (RingedSite.constantIdealSheaf K Λ I)
+    (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+      (AlgebraicGeometry.RingedSite.constant K Λ)
+        (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I))).IsRightAdjoint :=
+  AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete (AlgebraicGeometry.RingedSite.constant K Λ)
+    (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I)
 
 attribute [local instance] MorphismOfTopoi.isRightAdjoint_ι_isDerivedComplete_constant
 
 /-- **`Rf_* : D_comp(𝒟, Λ) ⥤ D_comp(𝒞, Λ)`**, the derived direct image restricted to the
 derived-complete objects, which it preserves by part (1) of [Stacks, Tag 099N]. -/
 def constantDerivedCompletePushforward :
-    ObjectProperty.FullSubcategory (RingedSite.IsDerivedComplete.{u, u, u, u}
-        (RingedSite.constant K Λ) (RingedSite.constantIdealSheaf K Λ I)) ⥤
-      ObjectProperty.FullSubcategory (RingedSite.IsDerivedComplete.{u, u, u, u}
-        (RingedSite.constant J Λ) (RingedSite.constantIdealSheaf J Λ I)) :=
-  RingedToposHom.derivedCompletePushforwardOfPreserves (constantRingedToposHom Λ f) _ _
+    ObjectProperty.FullSubcategory (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+        (AlgebraicGeometry.RingedSite.constant K Λ) (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I)) ⥤
+      ObjectProperty.FullSubcategory (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+        (AlgebraicGeometry.RingedSite.constant J Λ) (AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)) :=
+  AlgebraicGeometry.RingedToposHom.derivedCompletePushforwardOfPreserves (constantRingedToposHom Λ f) _ _
     fun E => isDerivedComplete_constantDerivedPushforward Λ f I E.obj E.property
 
 /-- **`Lf^*_comp : D_comp(𝒞, Λ) ⥤ D_comp(𝒟, Λ)`**: the derived pullback `Lf^*` followed by
 derived completion along `IΛ̲`. -/
 def constantDerivedCompletePullback :
-    ObjectProperty.FullSubcategory (RingedSite.IsDerivedComplete.{u, u, u, u}
-        (RingedSite.constant J Λ) (RingedSite.constantIdealSheaf J Λ I)) ⥤
-      ObjectProperty.FullSubcategory (RingedSite.IsDerivedComplete.{u, u, u, u}
-        (RingedSite.constant K Λ) (RingedSite.constantIdealSheaf K Λ I)) :=
-  RingedToposHom.derivedCompletePullback (constantRingedToposHom Λ f) _ _
+    ObjectProperty.FullSubcategory (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+        (AlgebraicGeometry.RingedSite.constant J Λ) (AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I)) ⥤
+      ObjectProperty.FullSubcategory (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+        (AlgebraicGeometry.RingedSite.constant K Λ) (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I)) :=
+  AlgebraicGeometry.RingedToposHom.derivedCompletePullback (constantRingedToposHom Λ f) _ _
 
 /-- `Lf^*_comp`, read in `D(𝒟, Λ)`, is `Lf^*` followed by the derived completion functor. -/
 theorem constantDerivedCompletePullback_comp_ι :
     constantDerivedCompletePullback Λ I f ⋙ ObjectProperty.ι _ =
       ObjectProperty.ι _ ⋙ constantDerivedPullback Λ f ⋙
-        RingedSite.derivedCompletion (RingedSite.constant K Λ)
-          (RingedSite.constantIdealSheaf K Λ I) :=
+        AlgebraicGeometry.RingedSite.derivedCompletion (AlgebraicGeometry.RingedSite.constant K Λ)
+          (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I) :=
   rfl
 
 /-- **[Stacks, Tag 099N], part (2).** Let `Λ` be a Noetherian ring, `I ⊂ Λ` an ideal and
@@ -136,15 +137,15 @@ completion (`MorphismOfTopoi.constantDerivedCompletePullback_comp_ι`). -/
 @[stacks 099N "(2)"]
 def constantDerivedCompletePullbackPushforwardAdjunction :
     constantDerivedCompletePullback Λ I f ⊣ constantDerivedCompletePushforward Λ I f :=
-  RingedToposHom.derivedCompletePullbackAdjunctionOfPreserves (constantRingedToposHom Λ f) _ _ _
+  AlgebraicGeometry.RingedToposHom.derivedCompletePullbackAdjunctionOfPreserves (constantRingedToposHom Λ f) _ _ _
 
 /-- **[Stacks, Tag 099N], part (3).** Let `Λ` be a Noetherian ring, `I ⊂ Λ` an ideal and
 `f : Sh(𝒟) ⟶ Sh(𝒞)` a morphism of topoi. `Rf_*` commutes with derived completion: the canonical
 comparison `(Rf_*K)^∧ ⟶ Rf_*(K^∧)`, natural in `K` in `D(𝒟, Λ)`, is an isomorphism. -/
 @[stacks 099N "(3)"]
 theorem isIso_derivedCompletionComparison_constantDerivedPushforward :
-    IsIso (RingedSite.derivedCompletionComparison (RingedSite.constantIdealSheaf K Λ I)
-      (RingedSite.constantIdealSheaf J Λ I) (constantDerivedPushforward Λ f)
+    IsIso (AlgebraicGeometry.RingedSite.derivedCompletionComparison (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I)
+      (AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I) (constantDerivedPushforward Λ f)
       (fun E hE => isDerivedComplete_constantDerivedPushforward Λ f I E hE)) :=
   @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _
     (isIso_derivedCompletionComparisonApp_constantDerivedPushforward Λ f I)
@@ -156,24 +157,24 @@ theorem isIso_derivedCompletionComparison_constantDerivedPushforward :
 @[stacks 099N "(4)"]
 theorem isDerivedLimit_constantAdicTower_constantDerivedPushforward
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant K Λ).O)))
-    (hE : RingedSite.IsDerivedComplete.{u, u, u, u} (RingedSite.constant K Λ)
-      (RingedSite.constantIdealSheaf K Λ I) E) :
-    IsDerivedLimit (RingedSite.constantAdicTower K Λ I E ⋙ constantDerivedPushforward Λ f)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.constant K Λ).O)))
+    (hE : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (AlgebraicGeometry.RingedSite.constant K Λ)
+      (AlgebraicGeometry.RingedSite.constantIdealSheaf K Λ I) E) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (AlgebraicGeometry.RingedSite.constantAdicTower K Λ I E ⋙ constantDerivedPushforward Λ f)
       ((constantDerivedPushforward Λ f).obj E) :=
   isDerivedLimit_map_constantDerivedPushforward Λ f _ E
-    ((RingedSite.isDerivedComplete_iff_isDerivedLimit_constantAdicTower K Λ I E).1 hE)
+    ((AlgebraicGeometry.RingedSite.isDerivedComplete_iff_isDerivedLimit_constantAdicTower K Λ I E).1 hE)
 
 /-- **[Stacks, Tag 07A4] with the first variable fixed**: `Lf^*(M ⊗^𝐋 -) ≅ Lf^*M ⊗^𝐋 Lf^*(-)`,
 naturally in the second variable. -/
 def constantDerivedPullbackTensorIso
     (M : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.constant J Λ).O))) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.RingedSite.constant J Λ).O))) :
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-        (RingedSite.constant J Λ).O).obj M ⋙ constantDerivedPullback Λ f ≅
+        (AlgebraicGeometry.RingedSite.constant J Λ).O).obj M ⋙ constantDerivedPullback Λ f ≅
       constantDerivedPullback Λ f ⋙
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-          (RingedSite.constant K Λ).O).obj ((constantDerivedPullback Λ f).obj M) :=
+          (AlgebraicGeometry.RingedSite.constant K Λ).O).obj ((constantDerivedPullback Λ f).obj M) :=
   NatIso.ofComponents
     (fun P => (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso
       (constantRingedToposHom Λ f)).app (M, P))
@@ -187,40 +188,41 @@ def constantDerivedPullbackTensorIso
 `n ↦ Lf^*(M ⊗^𝐋_Λ (Λ/Iⁿ)̲)`. -/
 @[stacks 099N "(5)"]
 theorem isDerivedLimit_constantAdicTower_constantDerivedCompletePullback
-    (M : ObjectProperty.FullSubcategory (RingedSite.IsDerivedComplete.{u, u, u, u}
-      (RingedSite.constant J Λ) (RingedSite.constantIdealSheaf J Λ I))) :
-    IsDerivedLimit (RingedSite.constantAdicTower J Λ I M.obj ⋙ constantDerivedPullback Λ f)
+    (M : ObjectProperty.FullSubcategory (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
+      (AlgebraicGeometry.RingedSite.constant J Λ) (AlgebraicGeometry.RingedSite.constantIdealSheaf J Λ I))) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (AlgebraicGeometry.RingedSite.constantAdicTower J Λ I M.obj ⋙ constantDerivedPullback Λ f)
       ((constantDerivedCompletePullback Λ I f).obj M).obj := by
-  let AC := Stacks.ConstantSheaf.adicQuotientSystem I ⋙ RingedSite.constantModuleFunctor J Λ ⋙
+  let AC := Stacks.ConstantSheaf.adicQuotientSystem I ⋙ AlgebraicGeometry.RingedSite.constantModuleFunctor J Λ ⋙
     DerivedCategory.singleFunctor _ 0
-  let AD := Stacks.ConstantSheaf.adicQuotientSystem I ⋙ RingedSite.constantModuleFunctor K Λ ⋙
+  let AD := Stacks.ConstantSheaf.adicQuotientSystem I ⋙ AlgebraicGeometry.RingedSite.constantModuleFunctor K Λ ⋙
     DerivedCategory.singleFunctor _ 0
   let L := constantDerivedPullback Λ f
-  let SC := (Stacks.SheafOfModules.derivedTensorProductFunctor (RingedSite.constant J Λ)).obj M.obj
+  let SC := (Stacks.SheafOfModules.derivedTensorProductFunctor (AlgebraicGeometry.RingedSite.constant J Λ)).obj M.obj
   let OC := (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-    (RingedSite.constant J Λ).O).obj M.obj
-  let SD := (Stacks.SheafOfModules.derivedTensorProductFunctor (RingedSite.constant K Λ)).obj
+    (AlgebraicGeometry.RingedSite.constant J Λ).O).obj M.obj
+  let SD := (Stacks.SheafOfModules.derivedTensorProductFunctor (AlgebraicGeometry.RingedSite.constant K Λ)).obj
     (L.obj M.obj)
   let OD := (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-    (RingedSite.constant K Λ).O).obj (L.obj M.obj)
+    (AlgebraicGeometry.RingedSite.constant K Λ).O).obj (L.obj M.obj)
   obtain ⟨p⟩ := nonempty_proIso_constantAdicTower_derivedPullback Λ f I
   let e₁ : AC ⋙ SC ⋙ L ≅ AC ⋙ OC ⋙ L :=
     Functor.isoWhiskerLeft AC (Functor.isoWhiskerRight
-      ((RingedSite.derivedTensorFunctorIso (RingedSite.constant J Λ)).app M.obj) L)
+      ((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso (AlgebraicGeometry.RingedSite.constant J Λ)).app M.obj) L)
   let e₂ : AC ⋙ OC ⋙ L ≅ (AC ⋙ L) ⋙ OD :=
     Functor.isoWhiskerLeft AC (constantDerivedPullbackTensorIso Λ f M.obj) ≪≫
       (Functor.associator _ _ _).symm
   let e₃ : AD ⋙ OD ≅ AD ⋙ SD :=
-    Functor.isoWhiskerLeft AD ((RingedSite.derivedTensorFunctorIso
-      (RingedSite.constant K Λ)).app (L.obj M.obj)).symm
+    Functor.isoWhiskerLeft AD ((AlgebraicGeometry.RingedSite.derivedTensorFunctorIso
+      (AlgebraicGeometry.RingedSite.constant K Λ)).app (L.obj M.obj)).symm
   let q : InverseSequence.ProIso (AC ⋙ SC ⋙ L) (AD ⋙ SD) :=
     (((InverseSequence.ProIso.ofNatIso e₁).trans (InverseSequence.ProIso.ofNatIso e₂)).trans
       (p.whiskerRight OD)).trans (InverseSequence.ProIso.ofNatIso e₃)
-  obtain ⟨N, hN⟩ := exists_isDerivedLimit (AC ⋙ SC ⋙ L)
+  obtain ⟨N, hN⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (AC ⋙ SC ⋙ L)
   obtain ⟨e⟩ := Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism _ _ N _ hN
-    (RingedSite.isDerivedLimit_constantAdicTower_derivedCompletion K Λ I (L.obj M.obj)) q
-  exact (RingedSite.isDerivedLimit_iff_of_iso e.symm).2 hN
+    (AlgebraicGeometry.RingedSite.isDerivedLimit_constantAdicTower_derivedCompletion K Λ I (L.obj M.obj)) q
+  exact (AlgebraicGeometry.RingedSite.isDerivedLimit_iff_of_iso e.symm).2 hN
 
 end MorphismOfTopoi
 
 end
+end Stacks

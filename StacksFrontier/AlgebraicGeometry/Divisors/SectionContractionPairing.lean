@@ -65,7 +65,7 @@ universe u w
 
 namespace Stacks.SheafOfModules.Invertible
 
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 variable {C : Type u} [Category.{w} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})

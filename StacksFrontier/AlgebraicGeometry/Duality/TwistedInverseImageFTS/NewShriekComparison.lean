@@ -48,7 +48,7 @@ for `f` over the base `Y`, `f^! M ≅ R𝓗om(Lf^* D_Y(M), f^! ω_Y^•)`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -60,11 +60,11 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std sheafHom pull comparison plusCoh IsDualizing
   stdMonoidal stdSymmetric stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed (dualInto)
+open _root_.Stacks.CategoryTheory.MonoidalClosed (dualInto)
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -110,13 +110,13 @@ def dualizingQCohIso (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications
 `e : f^!K ≅ ω` with a complex `ω` on `X`, `f^!M ≅ R𝓗om(Lf^* D_Y(M), ω) = f_new^!M` naturally in
 `M ∈ D^+_Coh(𝒪_Y)`, where `f_new^!` is formed with `ω_X^• = ω` and `ω_Y^• = K`. -/
 def upperShriekStdIsoFNewShriekOfIso {T : Scheme.{u}} [AlgebraicGeometry.IsNoetherian T]
-    {A B : FTS T} (g : A ⟶ B) (j : CompactificationOf (Over.mk g.left)) {K : Std B.left}
+    {A B : AlgebraicGeometry.FTS T} (g : A ⟶ B) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {K : Std B.left}
     (hK : IsDualizing K) {ω : Std A.left}
     (e : UpperShriekDuality.upperShriekDualizing g j hK ≅ ω) :
     UpperShriekDuality.upperShriekStd g j ≅ (plusCoh B.left).ι ⋙ fNewShriekStd g.left ω K :=
   UpperShriekDuality.upperShriekDualityIso g j hK ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
-      ((sheafHom A.left).flip.mapIso e ≪≫ (relativeDualIsoSheafHom _).symm))) ≪≫
+      ((TwistedInverseImageDuality.sheafHom A.left).flip.mapIso e ≪≫ (relativeDualIsoSheafHom _).symm))) ≪≫
     Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight
       (natIsoRightOp (relativeDualIsoSheafHom K).symm) _)
 

@@ -30,11 +30,13 @@ of `W`. This shows that the image sieve of `f` at the pushed section refines the
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -54,10 +56,10 @@ Local surjectivity of `f` is an instance argument, named `hf` so that a caller h
 hypothesis can supply it as `(hf := ‹_›)`. -/
 theorem isLocallySurjective_of_isPullback {W F G' G : Cᵒᵖ ⥤ Type w}
     {p : W ⟶ G'} {q : W ⟶ F} {g : G' ⟶ G} {f : F ⟶ G} (h : IsPullback p q g f)
-    [hf : IsLocallySurjective J f] :
-    IsLocallySurjective J p where
+    [hf : CategoryTheory.Presheaf.IsLocallySurjective J f] :
+    CategoryTheory.Presheaf.IsLocallySurjective J p where
   imageSieve_mem {U} s := by
-    refine J.superset_covering ?_ (imageSieve_mem J f (g.app (op U) s))
+    refine J.superset_covering ?_ (CategoryTheory.Presheaf.imageSieve_mem J f (g.app (op U) s))
     rintro V i ⟨t, ht⟩
     have hV := h.map ((evaluation Cᵒᵖ (Type w)).obj (op V))
     have hcomm : (g.app (op V)) (G'.map i.op s) = (f.app (op V)) t := by
@@ -67,8 +69,9 @@ theorem isLocallySurjective_of_isPullback {W F G' G : Cᵒᵖ ⥤ Type w}
 
 /-- Local surjectivity is inherited by the first projection of the chosen pullback. -/
 theorem isLocallySurjective_pullback_fst {F G' G : Cᵒᵖ ⥤ Type w} (g : G' ⟶ G) (f : F ⟶ G)
-    [IsLocallySurjective J f] :
-    IsLocallySurjective J (pullback.fst g f) :=
+    [CategoryTheory.Presheaf.IsLocallySurjective J f] :
+    CategoryTheory.Presheaf.IsLocallySurjective J (pullback.fst g f) :=
   isLocallySurjective_of_isPullback J (IsPullback.of_hasPullback g f)
 
 end CategoryTheory.Presheaf
+end Stacks

@@ -14,6 +14,7 @@ here are about the bundled lattice `Clopens α`, the singular one about the pred
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 lemma preconnectedSpace_iff_clopens {α : Type*} [TopologicalSpace α] :
@@ -34,3 +35,4 @@ theorem connectedSpace_iff_isSimpleOrder_clopens {α : Type*} [TopologicalSpace 
     ConnectedSpace α ↔ IsSimpleOrder (Clopens α) := by
   simp [connectedSpace_iff, preconnectedSpace_iff_clopens, isSimpleOrder_iff, and_comm,
     Clopens.nontrivial_iff]
+end Stacks

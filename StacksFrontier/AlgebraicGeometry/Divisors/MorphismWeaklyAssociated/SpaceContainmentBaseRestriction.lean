@@ -28,15 +28,17 @@ the inverse image of the second.
 * [Stacks Project, Tag 03BV](https://stacks.math.columbia.edu/tag/03BV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The containment locus over an étale, injective morphism of the base.** For `ψ : V' ⟶ V` a
 morphism of the site whose underlying scheme morphism is étale and injective on points, and for
@@ -92,3 +94,4 @@ theorem relativeAssassinContainmentLocus_comp_schemeSpaceMap_of_isOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

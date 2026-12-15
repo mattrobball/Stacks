@@ -45,43 +45,45 @@ result is `AlgebraicGeometry.CurveFamily.exists_mem_forall_isStableCurveFamily_o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Duality Stacks.Duality.CurveFibres
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.CurveFibres
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **A base change landing in an open is a base change of the restriction.** For a cartesian
 square presenting `C` as `X ×_S K` and an open `V ⊆ S` containing the image of `K ⟶ S`, the
 square factors through `f⁻¹(V) ⟶ V` and the factored square is cartesian. -/
-theorem exists_isPullback_morphismRestrict_of_isPullback {C K : Scheme.{u}} {h : C ⟶ X}
+theorem exists_isPullback_morphismRestrict_of_isPullback {C K : AlgebraicGeometry.Scheme.{u}} {h : C ⟶ X}
     {g : C ⟶ K} {c : K ⟶ S} (hpb : IsPullback h g f c) (V : S.Opens)
     (hcV : Set.range c ⊆ V) :
     ∃ (a : C ⟶ (f ⁻¹ᵁ V).toScheme) (c' : K ⟶ V.toScheme),
       a ≫ (f ⁻¹ᵁ V).ι = h ∧ IsPullback a g (f ∣_ V) c' := by
-  have hc' : Set.range c ⊆ Set.range V.ι := by rwa [Scheme.Opens.range_ι]
+  have hc' : Set.range c ⊆ Set.range V.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have ha' : Set.range h ⊆ Set.range (f ⁻¹ᵁ V).ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨x, rfl⟩
     have hx : f.base (h.base x) = c.base (g.base x) := by
-      simp only [← Scheme.Hom.comp_apply, hpb.w]
+      simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpb.w]
     change f.base (h.base x) ∈ (V : Set S)
     exact hx ▸ hcV ⟨_, rfl⟩
-  have hc := IsOpenImmersion.lift_fac V.ι c hc'
-  have ha := IsOpenImmersion.lift_fac (f ⁻¹ᵁ V).ι h ha'
-  have hsq : IsOpenImmersion.lift (f ⁻¹ᵁ V).ι h ha' ≫ (f ∣_ V) =
-      g ≫ IsOpenImmersion.lift V.ι c hc' := by
-    rw [← cancel_mono V.ι, Category.assoc, Category.assoc, hc, morphismRestrict_ι,
+  have hc := AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι c hc'
+  have ha := AlgebraicGeometry.IsOpenImmersion.lift_fac (f ⁻¹ᵁ V).ι h ha'
+  have hsq : AlgebraicGeometry.IsOpenImmersion.lift (f ⁻¹ᵁ V).ι h ha' ≫ (f ∣_ V) =
+      g ≫ AlgebraicGeometry.IsOpenImmersion.lift V.ι c hc' := by
+    rw [← cancel_mono V.ι, Category.assoc, Category.assoc, hc, AlgebraicGeometry.morphismRestrict_ι,
       ← Category.assoc, ha, hpb.w]
-  refine ⟨_, _, ha, IsPullback.of_right ?_ hsq (isPullback_morphismRestrict f V).flip⟩
+  refine ⟨_, _, ha, IsPullback.of_right ?_ hsq (AlgebraicGeometry.isPullback_morphismRestrict f V).flip⟩
   rwa [ha, hc]
 
-variable [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f] [Flat f]
-  [LocallyOfFinitePresentation f]
+variable [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+  [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- The relative dualizing sheaf of a family with Gorenstein fibres equidimensional of dimension
 one is invertible (Stacks 0E6R), as a `Stacks.Ample.IsInvertibleModule`. -/
@@ -99,15 +101,15 @@ landing in `V` and every scheme `C` presenting `X ×_S Spec k` which is Gorenste
 equidimensional of dimension one, the dualizing sheaf `ω_C` is invertible and ample. -/
 theorem exists_mem_forall_isAmple_dualizingSheafOverField (hG : HasGorensteinCurveFibres f)
     (s : S)
-    (hs : ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ X) (g₀ : C₀ ⟶ Spec (.of (S.residueField s)))
-      (_ : IsPullback h₀ g₀ f (S.fromSpecResidueField s)) (_ : IsProper g₀),
+    (hs : ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ X) (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s)))
+      (_ : IsPullback h₀ g₀ f (S.fromSpecResidueField s)) (_ : AlgebraicGeometry.IsProper g₀),
       (AlgebraicGeometry.IsGorenstein C₀ ∧ TopologicalSpace.Equidimensional C₀ ∧
         topologicalKrullDim C₀ = 1) ∧
       ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible C₀.toRingedSpace.presheaf
           (structureSheafRing C₀.toRingedSpace).property (dualizingSheafOverField g₀),
         Scheme.Modules.IsAmple C₀ (dualizingSheafOverField g₀)) :
-    ∃ V : S.Opens, s ∈ V ∧ ∀ (k : Type u) [Field k] (C : Scheme.{u}) (h : C ⟶ X)
-      (g : C ⟶ Spec (.of k)) (c : Spec (.of k) ⟶ S) (_ : IsPullback h g f c) [IsProper g],
+    ∃ V : S.Opens, s ∈ V ∧ ∀ (k : Type u) [Field k] (C : AlgebraicGeometry.Scheme.{u}) (h : C ⟶ X)
+      (g : C ⟶ AlgebraicGeometry.Spec (.of k)) (c : AlgebraicGeometry.Spec (.of k) ⟶ S) (_ : IsPullback h g f c) [AlgebraicGeometry.IsProper g],
       Set.range c ⊆ V →
       (AlgebraicGeometry.IsGorenstein C ∧ TopologicalSpace.Equidimensional C ∧
         topologicalKrullDim C = 1) →
@@ -150,39 +152,39 @@ theorem exists_mem_forall_isAmple_dualizingSheafOverField (hG : HasGorensteinCur
   exact ⟨inferInstance, (Stacks.AmpleBridge.isAmple_iff_isAmple _ _).1
     ((Stacks.RelativeVeryAmple.isAmple_congr _ _ e2).1 h2)⟩
 
-omit [CompactSpace S] [QuasiSeparatedSpace S] [Flat f] [LocallyOfFinitePresentation f] in
+omit [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- A nodal curve over a field with `H⁰ = k` is Gorenstein and equidimensional of dimension one. -/
 theorem isGorenstein_and_equidimensional_of_hasAtWorstNodalSingularities {k : Type u} [Field k]
-    {C : Scheme.{u}} (g : C ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim C = 1)
+    {C : AlgebraicGeometry.Scheme.{u}} (g : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim C = 1)
     (hglob : Function.Bijective g.appTop)
     (hnodal : @Stacks.Curves.HasAtWorstNodalSingularities k _ C ⟨g⟩) :
     AlgebraicGeometry.IsGorenstein C ∧ TopologicalSpace.Equidimensional C ∧
       topologicalKrullDim C = 1 := by
-  let : C.Over (Spec (.of k)) := ⟨g⟩
-  have : IsProper (C ↘ Spec (.of k)) := inferInstanceAs (IsProper g)
+  let : C.Over (AlgebraicGeometry.Spec (.of k)) := ⟨g⟩
+  have : AlgebraicGeometry.IsProper (C ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper g)
   have : IsIso g.appTop := (ConcreteCategory.isIso_iff_bijective _).2 hglob
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) := inferInstance
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) := inferInstance
   have : ConnectedSpace C := connectedSpace_of_isIso_globalSections k g
-  have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace g
-  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian (C ↘ Spec (.of k))
-  have : IsNoetherian C := {}
+  have : CompactSpace C := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : AlgebraicGeometry.IsLocallyNoetherian C := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (C ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsNoetherian C := {}
   exact ⟨isGorenstein_of_connectedSpace_of_hasAtWorstNodalSingularities _ _ hdim hnodal,
     equidimensional_of_connectedSpace_of_topologicalKrullDim_eq_one hdim, hdim⟩
 
-omit [CompactSpace S] [QuasiSeparatedSpace S] [IsProper f] [Flat f]
-  [LocallyOfFinitePresentation f] in
+omit [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+  [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- **A presentation of a fibre of a nodal family with `H⁰ = κ`.** If `f` is at-worst-nodal of
 relative dimension one and `C` presents the fibre over `Spec κ(t)` with `H⁰(C, 𝒪) = κ(t)`, then
 `C` is nonempty, of dimension one, with at-worst-nodal singularities (Stacks 0C4D on the fibres,
 via 0C59). -/
 theorem dim_and_hasAtWorstNodalSingularities_of_isPullback
-    (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (t : S) {C : Scheme.{u}}
-    {h : C ⟶ X} {g : C ⟶ Spec (.of (S.residueField t))}
+    (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f) (t : S) {C : AlgebraicGeometry.Scheme.{u}}
+    {h : C ⟶ X} {g : C ⟶ AlgebraicGeometry.Spec (.of (S.residueField t))}
     (hpb : IsPullback h g f (S.fromSpecResidueField t)) (hglob : Function.Bijective g.appTop) :
     topologicalKrullDim C = 1 ∧
       @Stacks.Curves.HasAtWorstNodalSingularities (S.residueField t) _ C ⟨g⟩ := by
   have : IsIso g.appTop := (ConcreteCategory.isIso_iff_bijective _).2 hglob
-  have : IsIso ((Scheme.ΓSpecIso (.of (S.residueField t))).inv ≫ g.appTop) := inferInstance
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.residueField t))).inv ≫ g.appTop) := inferInstance
   have : Nonempty C := Stacks.Models.nonempty_of_isIso_globalSections g
   exact Stacks.Models.hasAtWorstNodalSingularities_of_isPullback_fiber hnod t hpb
 
@@ -198,24 +200,24 @@ curves stability is ampleness of the dualizing sheaf (Stacks 0E76 (2)(b) ⟺ (c)
 by Stacks 0D2S. -/
 theorem exists_mem_forall_hasGenusTwoNoRationalTailNoRationalBridge
     (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
-    (hfib : ∀ t : S, ∃ (C : Scheme.{u}) (h : C ⟶ X) (g : C ⟶ Spec (.of (S.residueField t))),
+    (hfib : ∀ t : S, ∃ (C : AlgebraicGeometry.Scheme.{u}) (h : C ⟶ X) (g : C ⟶ AlgebraicGeometry.Spec (.of (S.residueField t))),
       IsPullback h g f (S.fromSpecResidueField t) ∧ Function.Bijective g.appTop) (s : S)
-    (hs : ∃ (C₀ : Scheme.{u}) (h₀ : C₀ ⟶ X) (g₀ : C₀ ⟶ Spec (.of (S.residueField s))),
+    (hs : ∃ (C₀ : AlgebraicGeometry.Scheme.{u}) (h₀ : C₀ ⟶ X) (g₀ : C₀ ⟶ AlgebraicGeometry.Spec (.of (S.residueField s))),
       IsPullback h₀ g₀ f (S.fromSpecResidueField s) ∧ Function.Bijective g₀.appTop ∧
         HasGenusTwoNoRationalTailNoRationalBridge (S.residueField s) g₀) :
-    ∃ V : S.Opens, s ∈ V ∧ ∀ (k : Type u) [Field k] (C : Scheme.{u}) (h : C ⟶ X)
-      (g : C ⟶ Spec (.of k)) (c : Spec (.of k) ⟶ S) (_ : IsPullback h g f c) [IsProper g],
+    ∃ V : S.Opens, s ∈ V ∧ ∀ (k : Type u) [Field k] (C : AlgebraicGeometry.Scheme.{u}) (h : C ⟶ X)
+      (g : C ⟶ AlgebraicGeometry.Spec (.of k)) (c : AlgebraicGeometry.Spec (.of k) ⟶ S) (_ : IsPullback h g f c) [AlgebraicGeometry.IsProper g],
       Set.range c ⊆ V → topologicalKrullDim C = 1 → Function.Bijective g.appTop →
       @Stacks.Curves.HasAtWorstNodalSingularities k _ C ⟨g⟩ →
       HasGenusTwoNoRationalTailNoRationalBridge k g := by
   have hG : HasGorensteinCurveFibres f := fun t => by
     obtain ⟨C, h, g, hpb, hglob⟩ := hfib t
-    have : IsProper g := MorphismProperty.of_isPullback (P := @IsProper) hpb inferInstance
+    have : AlgebraicGeometry.IsProper g := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hpb inferInstance
     obtain ⟨hdim, hnodal⟩ := dim_and_hasAtWorstNodalSingularities_of_isPullback f hnod t hpb hglob
     exact ⟨C, h, g, hpb, isGorenstein_and_equidimensional_of_hasAtWorstNodalSingularities g hdim
       hglob hnodal⟩
   obtain ⟨C₀, h₀, g₀, hpb₀, hglob₀, hst₀⟩ := hs
-  have : IsProper g₀ := MorphismProperty.of_isPullback (P := @IsProper) hpb₀ inferInstance
+  have : AlgebraicGeometry.IsProper g₀ := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hpb₀ inferInstance
   obtain ⟨hdim₀, hnodal₀⟩ := dim_and_hasAtWorstNodalSingularities_of_isPullback f hnod s hpb₀ hglob₀
   obtain ⟨V, hsV, hV⟩ := exists_mem_forall_isAmple_dualizingSheafOverField f hG s
     ⟨C₀, h₀, g₀, hpb₀, inferInstance,
@@ -228,3 +230,4 @@ theorem exists_mem_forall_hasGenusTwoNoRationalTailNoRationalBridge
       (isGorenstein_and_equidimensional_of_hasAtWorstNodalSingularities g hdimC hglobC hnodC))
 
 end AlgebraicGeometry.CurveFibres
+end Stacks

@@ -73,6 +73,7 @@ at the standard model, the one at which Stacks 0CSS is.
 * [Stacks Project, Tag 07KY](https://stacks.math.columbia.edu/tag/07KY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -81,14 +82,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section AnyModel
 
@@ -120,12 +122,12 @@ theorem isDerivedLimit_coherator_obj
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))).ι).obj (op n)]
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hL : IsDerivedLimit (F ⋙ (DerivedCategoryB.derivedCategoryB
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ (DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))).ι) L) :
     ∃ h : HasProduct fun n : ℕ ↦ F.obj (op n),
       letI := h
-      IsDerivedLimit F (DQ.obj L) := by
+      CategoryTheory.Pretriangulated.IsDerivedLimit F (DQ.obj L) := by
   let P := DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
   let : DQ.CommShift ℤ := adj.rightAdjointCommShift ℤ
@@ -142,7 +144,7 @@ theorem isDerivedLimit_coherator_obj
     hasProduct_of_equiv_of_iso (fun n : ℕ ↦ ((F ⋙ P.ι) ⋙ DQ).obj (op n)) _ (.refl ℕ)
       (c.symm.app <| op ·)
   let := hprod
-  exact ⟨hF, IsDerivedLimit.of_natIso c h⟩
+  exact ⟨hF, CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso c h⟩
 
 end AnyModel
 
@@ -158,7 +160,7 @@ modules followed by the forgetful functor to abelian groups. -/
 theorem preservesLimitsOfShape_discrete_chartSectionsAb (U : SmallEtale B S hS X.obj) :
     PreservesLimitsOfShape (Discrete ℕ) (chartSectionsAb B S hS X U) := by
   dsimp only [chartSectionsAb]
-  have : PreservesLimitsOfShape (Discrete ℕ) (SheafOfModules.evaluation
+  have : PreservesLimitsOfShape (Discrete ℕ) (_root_.SheafOfModules.evaluation
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op U)) :=
     SheafOfModules.evaluationPreservesLimitsOfShape _ _ _
   infer_instance
@@ -167,13 +169,13 @@ theorem preservesLimitsOfShape_discrete_chartSectionsAb (U : SmallEtale B S hS X
 module. -/
 theorem isZero_rightDerived_chartSectionsAb_of_isAffineChart (U : SmallEtale B S hS X.obj)
     (hU : IsAffineChart B S hS X.obj U) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℕ) (hp : 0 < p) :
     IsZero (((chartSectionsAb B S hS X U).rightDerived p).obj M) :=
   IsZero.of_iso ((forget₂ (ModuleCat.{u} _) AddCommGrpCat.{u}).map_isZero
       (isZero_rightDerived_evaluation_of_isQuasicoherentOnSite B S hS X.obj X.property U hU M
           hM p hp))
     ((Stacks.Cohomology.ColimitsOfCohomology.rightDerivedCompExactIso
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
           (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op U))
       (forget₂ (ModuleCat.{u} _) AddCommGrpCat.{u}) p).app M)
 
@@ -188,18 +190,18 @@ complex `I` representing `L`, there is a derived limit `M` in `D(Ab)` of the sys
 `(Γ(U, 𝓕ₙ)[0])` with `H^i(Γ(U, I^•)) ≅ H^i(M)` for every `i`; `M` is `RΓ(U, L)`. -/
 private theorem exists_isDerivedLimit_chartSections
     (𝓕 : ℕᵒᵖ ⥤ Modules.{u, u} B S hS X.obj X.property)
-    (hqc : ∀ n : ℕ, (𝓕.obj (op n)).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (𝓕.obj (op n))))
     [HasProduct fun n : ℕ ↦
       (𝓕 ⋙ DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj (op n)]
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
     (U : SmallEtale B S hS X.obj) (hU : IsAffineChart B S hS X.obj U)
     (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (hI : I.IsKInjective)
     (eI : Nonempty (DerivedCategory.Q.obj I ≅ L)) :
     ∃ (M : DerivedCategory AddCommGrpCat.{u}) (_ : HasProduct fun n : ℕ ↦
         (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
           DerivedCategory.singleFunctor AddCommGrpCat.{u} 0).obj (op n)),
-      IsDerivedLimit (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
+      CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
           DerivedCategory.singleFunctor AddCommGrpCat.{u} 0) M ∧
         ∀ i : ℤ, Nonempty ((((chartSectionsAb B S hS X U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I).homology i ≅
@@ -217,7 +219,7 @@ private theorem exists_isDerivedLimit_chartSections
   obtain ⟨p, δ, hT⟩ := hL
   obtain ⟨hP, δ', hT'⟩ := Stacks.Injectives.isDerivedLimit_map_rightDerivedFunctor F RF α
     (𝓕 ⋙ DerivedCategory.singleFunctor A 0) L p ⟨δ, hT⟩
-  have hRL : IsDerivedLimit ((𝓕 ⋙ DerivedCategory.singleFunctor A 0) ⋙ RF) (RF.obj L) :=
+  have hRL : CategoryTheory.Pretriangulated.IsDerivedLimit ((𝓕 ⋙ DerivedCategory.singleFunctor A 0) ⋙ RF) (RF.obj L) :=
     ⟨_, δ', hT'⟩
   have hiso : ∀ n : ℕᵒᵖ, IsIso ((Functor.whiskerLeft 𝓕
       (Stacks.DerivedFunctor.singleUnit F RF α)).app n) := fun n =>
@@ -238,7 +240,7 @@ private theorem exists_isDerivedLimit_chartSections
     hasProduct_of_equiv_of_iso
       (fun n : ℕ ↦ ((𝓕 ⋙ DerivedCategory.singleFunctor A 0) ⋙ RF).obj (op n)) _ (.refl ℕ)
       (c.symm.app <| op ·)
-  refine ⟨RF.obj L, hG, IsDerivedLimit.of_natIso c hRL, fun i => ⟨?_⟩⟩
+  refine ⟨RF.obj L, hG, CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso c hRL, fun i => ⟨?_⟩⟩
   exact ((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} i).app _).symm ≪≫
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).mapIso
       (CategoryTheory.PushforwardMayerVietoris.rightDerivedObjIsoOfKInjective
@@ -258,18 +260,18 @@ affine etale over X; R lim Gamma(U, F_n) is any derived limit in D(Ab), at any m
 H^i(U, K) is computed on a K-injective representative, as in 0CSS"]
 theorem nonempty_homology_chartSections_iso_of_isDerivedLimit_single
     (𝓕 : ℕᵒᵖ ⥤ Modules.{u, u} B S hS X.obj X.property)
-    (hqc : ∀ n : ℕ, (𝓕.obj (op n)).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (𝓕.obj (op n))))
     [HasProduct fun n : ℕ ↦
       (𝓕 ⋙ DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj (op n)]
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
     (U : SmallEtale B S hS X.obj) (hU : IsAffineChart B S hS X.obj U)
     (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (hI : I.IsKInjective)
     (eI : Nonempty (DerivedCategory.Q.obj I ≅ L))
     [HasProduct fun n : ℕ ↦ (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
       DerivedCategory.singleFunctor AddCommGrpCat.{u} 0).obj (op n)]
     (R : DerivedCategory AddCommGrpCat.{u})
-    (hR : IsDerivedLimit (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
+    (hR : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ chartSectionsAb B S hS X U ⋙
       DerivedCategory.singleFunctor AddCommGrpCat.{u} 0) R)
     (i : ℤ) :
     Nonempty ((((chartSectionsAb B S hS X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -293,11 +295,11 @@ chart `U` of `X` and every `i ∉ [0, 1]`. -/
 at any model of D(O_X)"]
 theorem isZero_homology_chartSections_of_isDerivedLimit_single
     (𝓕 : ℕᵒᵖ ⥤ Modules.{u, u} B S hS X.obj X.property)
-    (hqc : ∀ n : ℕ, (𝓕.obj (op n)).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (𝓕.obj (op n))))
     [HasProduct fun n : ℕ ↦
       (𝓕 ⋙ DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj (op n)]
     (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
-    (hL : IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L)
     (U : SmallEtale B S hS X.obj) (hU : IsAffineChart B S hS X.obj U)
     (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (hI : I.IsKInjective)
     (eI : Nonempty (DerivedCategory.Q.obj I ≅ L)) (i : ℤ) (hi : i < 0 ∨ 1 < i) :
@@ -322,10 +324,10 @@ theorem isZero_homology_chartSections_of_isDerivedLimit_single
   obtain ⟨a, b, -, hdeg⟩ := DerivedCategory.isDerivedLimit_homology_shortExact
     (𝓕 ⋙ chartSectionsAb B S hS X U ⋙ DerivedCategory.singleFunctor AddCommGrpCat.{u} 0) M hML
   obtain ⟨e, ι, q, w, -, -, -, hShortExact⟩ := hdeg i
-  refine isZero_X₂_of_shortExact hShortExact ?_ ?_
-  · exact isZero_cokernel_of_isZero
-      (isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
-  · exact isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i (by omega)
+  refine CategoryTheory.Limits.isZero_X₂_of_shortExact hShortExact ?_ ?_
+  · exact CategoryTheory.Limits.isZero_cokernel_of_isZero
+      (CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.as (i - 1) (by omega)) _
+  · exact CategoryTheory.Limits.isZero_limit_of_forall_isZero _ fun n ↦ hterm n.unop i (by omega)
 
 end Sections
 
@@ -355,11 +357,11 @@ theorem exists_isZero_homology_coherator_obj_of_isDerivedLimit_single (X : Algeb
     (adj : (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))).ι ⊣ DQ) :
     ∃ N : ℤ, ∀ (𝓕 : ℕᵒᵖ ⥤ Modules.{u, u} B S hS X.obj X.property),
-      (∀ n : ℕ, (𝓕.obj (op n)).IsQuasicoherentOnSite) →
+      (∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (𝓕.obj (op n)))) →
       ∀ [HasProduct fun n : ℕ ↦
         (𝓕 ⋙ DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj (op n)]
         (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)),
-        IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L →
+        CategoryTheory.Pretriangulated.IsDerivedLimit (𝓕 ⋙ DerivedCategory.singleFunctor _ 0) L →
         ∀ i : ℤ, i < 0 ∨ 1 + N < i →
           IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
             ((DerivedCategoryB.derivedCategoryB
@@ -376,3 +378,4 @@ end Bounded
 end AlgebraicGeometry.Space
 
 end
+end Stacks

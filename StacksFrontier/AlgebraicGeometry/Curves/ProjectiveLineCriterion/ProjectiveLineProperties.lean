@@ -49,34 +49,36 @@ All in the namespace `AlgebraicGeometry.ProjectiveLineCriterion`:
 * [Stacks Project, Tag 0DWG](https://stacks.math.columbia.edu/tag/0DWG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
+  (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)))
 
 /-- The isomorphism of schemes underlying an isomorphism over `k` with `𝐏¹_k`. -/
-def isoOfIsoProjectiveLine : X ≅ projectiveSpaceOver 1 (Spec (.of k)) :=
+def isoOfIsoProjectiveLine : X ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) :=
   (Over.forget _).mapIso e
 
 /-- The isomorphism with `𝐏¹_k` lies over `Spec k`. -/
 theorem isoOfIsoProjectiveLine_hom_comp :
-    (isoOfIsoProjectiveLine e).hom ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f :=
+    (isoOfIsoProjectiveLine e).hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = f :=
   Over.w e.hom
 
 include e
 
 /-- A scheme isomorphic over `k` to `𝐏¹_k` is proper over `k`. -/
-theorem isProper_of_iso_projectiveLine : IsProper f := by
+theorem isProper_of_iso_projectiveLine : AlgebraicGeometry.IsProper f := by
   rw [← isoOfIsoProjectiveLine_hom_comp e]; infer_instance
 
 /-- A scheme isomorphic over `k` to `𝐏¹_k` is smooth over `k`. -/
-theorem smooth_of_iso_projectiveLine : Smooth f := by
+theorem smooth_of_iso_projectiveLine : AlgebraicGeometry.Smooth f := by
   rw [← isoOfIsoProjectiveLine_hom_comp e]; infer_instance
 
 /-- A scheme isomorphic to `𝐏¹_k` has dimension one. -/
@@ -85,25 +87,25 @@ theorem topologicalKrullDim_of_iso_projectiveLine : topologicalKrullDim X = 1 :=
   exact (IsHomeomorph.topologicalKrullDim_eq _
       (isoOfIsoProjectiveLine e).hom.homeomorph.isHomeomorph).trans
     (IsCurve.topologicalKrullDim_eq_one
-      (f := projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)))
+      (f := projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)))
 
 /-- A scheme isomorphic over `k` to `𝐏¹_k` is a curve over `k`. -/
 theorem isCurve_of_iso_projectiveLine : IsCurve k f := by
   have := isCurve_projectiveSpaceOver_one k
-  have : IsIntegral (projectiveSpaceOver 1 (Spec (.of k))) := inferInstance
+  have : AlgebraicGeometry.IsIntegral (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))) := inferInstance
   have : Nonempty X := ⟨(isoOfIsoProjectiveLine e).inv (Nonempty.some inferInstance)⟩
-  have : IsIntegral X := isIntegral_of_isOpenImmersion (isoOfIsoProjectiveLine e).hom
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.isIntegral_of_isOpenImmersion (isoOfIsoProjectiveLine e).hom
   have := isProper_of_iso_projectiveLine e
   have : IsVariety k f := IsVariety.mk
   exact (isCurve_iff k f).mpr ⟨inferInstance, topologicalKrullDim_of_iso_projectiveLine e⟩
 
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` has a section over `k`.** -/
-theorem exists_section_of_iso_projectiveLine : ∃ s : Spec (.of k) ⟶ X, s ≫ f = 𝟙 _ := by
-  obtain ⟨s, hs⟩ := exists_section_projectiveSpaceOver (Spec (.of k)) 1
+theorem exists_section_of_iso_projectiveLine : ∃ s : AlgebraicGeometry.Spec (.of k) ⟶ X, s ≫ f = 𝟙 _ := by
+  obtain ⟨s, hs⟩ := exists_section_projectiveSpaceOver (AlgebraicGeometry.Spec (.of k)) 1
   refine ⟨s ≫ (isoOfIsoProjectiveLine e).inv, ?_⟩
   calc (s ≫ (isoOfIsoProjectiveLine e).inv) ≫ f
       = (s ≫ (isoOfIsoProjectiveLine e).inv) ≫ ((isoOfIsoProjectiveLine e).hom ≫
-          (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) := by
+          (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) := by
         rw [isoOfIsoProjectiveLine_hom_comp e]
     _ = 𝟙 _ := by rw [Category.assoc, Iso.inv_hom_id_assoc, hs]
 
@@ -113,7 +115,7 @@ theorem exists_normalPoints_gcd_eq_one_of_iso_projectiveLine :
     ∃ (n : ℕ) (x : Fin n → X), (∀ i, IsClosed ({x i} : Set X)) ∧
       (∀ i, IsNormalRing (X.presheaf.stalk (x i))) ∧
       Finset.univ.gcd (fun i => letI : Algebra k (X.residueField (x i)) :=
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (x i)).hom.toAlgebra
         Module.finrank k (X.residueField (x i))) = 1 := by
   have := isProper_of_iso_projectiveLine e
   have := smooth_of_iso_projectiveLine e
@@ -125,20 +127,20 @@ ring.** -/
 theorem exists_normalRationalPoint_of_iso_projectiveLine :
     ∃ x : X, IsClosed ({x} : Set X) ∧ IsNormalRing (X.presheaf.stalk x) ∧
       letI : Algebra k (X.residueField x) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Module.finrank k (X.residueField x) = 1 := by
   have := isProper_of_iso_projectiveLine e
   have := smooth_of_iso_projectiveLine e
   obtain ⟨s, hs⟩ := exists_section_of_iso_projectiveLine e
-  obtain ⟨p⟩ : Nonempty (Spec (.of k)) := inferInstance
+  obtain ⟨p⟩ : Nonempty (AlgebraicGeometry.Spec (.of k)) := inferInstance
   exact ⟨s p, normalRationalPoint_of_section f s hs p⟩
 
 omit e in
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` has `H⁰(X, 𝒪_X) = k`**: the global functions form a
 field contained in the residue field `k` of a rational point. -/
 theorem isIso_globalSections_of_iso_projectiveLine
-    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
+    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) :
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) := by
   have := isProper_of_iso_projectiveLine e
   have := isCurve_of_iso_projectiveLine e
   obtain ⟨n, x, -, -, hgcd⟩ := exists_normalPoints_gcd_eq_one_of_iso_projectiveLine e
@@ -146,7 +148,7 @@ theorem isIso_globalSections_of_iso_projectiveLine
 
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` is geometrically irreducible over `k`**
 ([Stacks, Tag 0FD3], `X` being proper and smooth with `H⁰(X, 𝒪_X) = k`). -/
-theorem geometricallyIrreducible_of_iso_projectiveLine : GeometricallyIrreducible f := by
+theorem geometricallyIrreducible_of_iso_projectiveLine : AlgebraicGeometry.GeometricallyIrreducible f := by
   have := isProper_of_iso_projectiveLine e
   have := smooth_of_iso_projectiveLine e
   have := isIso_globalSections_of_iso_projectiveLine e
@@ -155,7 +157,7 @@ theorem geometricallyIrreducible_of_iso_projectiveLine : GeometricallyIrreducibl
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` is geometrically integral over `k`**
 ([Stacks, Tag 0FD3]). -/
 @[ega "II 7.4.14" "more general"]
-theorem geometricallyIntegral_of_iso_projectiveLine : GeometricallyIntegral f := by
+theorem geometricallyIntegral_of_iso_projectiveLine : AlgebraicGeometry.GeometricallyIntegral f := by
   have := isProper_of_iso_projectiveLine e
   have := smooth_of_iso_projectiveLine e
   have := isIso_globalSections_of_iso_projectiveLine e
@@ -177,7 +179,7 @@ theorem genus_of_iso_projectiveLine : genus f = 0 :=
 omit e in
 /-- **A scheme isomorphic over `k` to `𝐏¹_k` has `H¹(X, 𝒪_X) = 0`.** -/
 theorem isZero_cohomologyOverField_one_of_iso_projectiveLine
-    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))) :
+    (e : Over.mk f ≅ Over.mk (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k))) :
     IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
   have := isProper_of_iso_projectiveLine e
   exact (genus_eq_zero_iff_isZero f).mp (genus_of_iso_projectiveLine e)
@@ -207,3 +209,4 @@ theorem exists_invertibleCurveDegree_odd_of_iso_projectiveLine
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks

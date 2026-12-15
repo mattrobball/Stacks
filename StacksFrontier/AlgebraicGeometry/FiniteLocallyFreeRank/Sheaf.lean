@@ -40,13 +40,15 @@ file imports the Picard-group file that carries it rather than reproving it.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- An isomorphism of the restriction of a sheaf of modules to an open with a free sheaf of rank
 `r` gives a free presentation of rank `r` of the sheaf over that open. -/
@@ -99,7 +101,7 @@ theorem IsFiniteLocallyFreeOfRank.of_iso {X : Scheme.{u}} {M N : X.Modules} {r :
     (h : IsFiniteLocallyFreeOfRank M r) : IsFiniteLocallyFreeOfRank N r := by
   intro x
   obtain ⟨U, hU, ⟨ε⟩⟩ := h x
-  exact ⟨U, hU, ⟨((restrictFunctor U.ι).mapIso e).symm ≪≫ ε⟩⟩
+  exact ⟨U, hU, ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso e).symm ≪≫ ε⟩⟩
 
 /-- If `p` factors through an open immersion `q` via an open immersion `k`, and the restriction
 along `q` is free of rank `r`, then so is the restriction along `p`. -/
@@ -109,7 +111,7 @@ private theorem nonempty_restrict_iso_free_of_fac {Y P Q : Scheme.{u}} (M : Y.Mo
     (ε : M.restrict q ≅ SheafOfModules.free.{u} (ULift.{u, 0} (Fin r))) :
     Nonempty (M.restrict p ≅ SheafOfModules.free.{u} (ULift.{u, 0} (Fin r))) := by
   subst hk
-  exact ⟨(restrictFunctorComp k q).app M ≪≫ (restrictFunctor k).mapIso ε ≪≫
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctorComp k q).app M ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor k).mapIso ε ≪≫
     (restrictFreeIso k (ULift.{u, 0} (Fin r))).symm⟩
 
 /-- Finite local freeness of rank `r` is inherited by the restriction along an open immersion. -/
@@ -120,7 +122,7 @@ theorem IsFiniteLocallyFreeOfRank.restrict {X Y : Scheme.{u}} (g : X ⟶ Y) [IsO
   obtain ⟨U, hU, ⟨ε⟩⟩ := h (g.base x)
   obtain ⟨e⟩ := nonempty_restrict_iso_free_of_fac M ((g ⁻¹ᵁ U).ι ≫ g) U.ι (g ∣_ U)
     (morphismRestrict_ι g U) r ε
-  exact ⟨g ⁻¹ᵁ U, hU, ⟨((restrictFunctorComp (g ⁻¹ᵁ U).ι g).app M).symm ≪≫ e⟩⟩
+  exact ⟨g ⁻¹ᵁ U, hU, ⟨((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (g ⁻¹ᵁ U).ι g).app M).symm ≪≫ e⟩⟩
 
 /-- A sheaf of modules whose restriction to each member of an open cover of the base is finite
 locally free of rank `r` is itself finite locally free of rank `r`. -/
@@ -136,16 +138,17 @@ theorem isFiniteLocallyFreeOfRank_of_iSup_eq_top {X : Scheme.{u}} {M : X.Modules
   obtain ⟨e⟩ := nonempty_restrict_iso_free_of_fac M ((U i).ι ''ᵁ V).ι (V.ι ≫ (U i).ι)
     (IsOpenImmersion.isoOfRangeEq ((U i).ι ''ᵁ V).ι (V.ι ≫ (U i).ι) hrange).hom
     (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ hrange) r
-    ((restrictFunctorComp V.ι (U i).ι).app M ≪≫ ε)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp V.ι (U i).ι).app M ≪≫ ε)
   exact ⟨(U i).ι ''ᵁ V, ⟨⟨x, hi⟩, hV, rfl⟩, ⟨e⟩⟩
 
 /-- Finite local freeness of rank `r` is preserved by the direct image along an isomorphism of
 schemes. -/
 theorem IsFiniteLocallyFreeOfRank.pushforward_of_iso {S S' : Scheme.{u}} (e : S ≅ S')
     {N : S.Modules} {r : ℕ} (h : IsFiniteLocallyFreeOfRank N r) :
-    IsFiniteLocallyFreeOfRank ((pushforward e.hom).obj N) r :=
+    IsFiniteLocallyFreeOfRank ((AlgebraicGeometry.Scheme.Modules.pushforward e.hom).obj N) r :=
   .of_iso (pushforwardIsoRestrict e N).symm (h.restrict e.inv)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

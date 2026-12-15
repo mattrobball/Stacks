@@ -90,15 +90,15 @@ variable {m n}
 /-- **Hartogs for the forms of affine space**: for `n ≥ 2`, every `a`-form on `X ∖ Z` extends
 uniquely to `X`. -/
 theorem bijective_res_coordinateAmbientForms_compl (hn : 2 ≤ n) (a : ℕ) :
-    Function.Bijective ((Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
+    Function.Bijective ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
       (a : ℤ)).presheaf.map
         (homOfLE (le_top : (coordinateIdeal R m n).support.compl ≤ ⊤)).op) := by
-  have : (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
-      (a : ℤ)).IsQuasicoherent := Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
+      (a : ℤ)).IsQuasicoherent := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
   have := Stacks.Divisors.projective_sections_relativeDifferentialForms
     (coordinateAmbientToBase R m n) ⟨⊤, isAffineOpen_top _⟩ ⟨⊤, isAffineOpen_top _⟩ (by simp) a
   have h := Stacks.AlgebraicGeometry.BasicOpenUnion.bijective_res_iSup_basicOpen
-    (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ))
     (coordinateSection R m n)
     (fun j => Stacks.Divisors.isSMulRegular_sections_relativeDifferentialForms
       (coordinateAmbientToBase R m n) ⟨⊤, isAffineOpen_top _⟩ ⟨⊤, isAffineOpen_top _⟩ (by simp) a
@@ -113,7 +113,7 @@ theorem bijective_res_coordinateAmbientForms_compl (hn : 2 ≤ n) (a : ℕ) :
 `Γ(L, Ω^a_{L/S}) ⟶ Γ(L ∖ E, Ω^a_{L/S})` is injective, `E` being an effective Cartier divisor
 and `L` smooth over `S`. -/
 theorem injective_res_coordinateBlowupForms_compl (a : ℕ) :
-    Function.Injective ((Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+    Function.Injective ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
       (a : ℤ)).presheaf.map
         (homOfLE (Scheme.Hom.preimage_mono (coordinateBlowupToAmbient R m n)
           (le_top : (coordinateIdeal R m n).support.compl ≤ ⊤))).op) := by
@@ -140,15 +140,15 @@ theorem bijective_coordinateBlowupFormsDirectImage_appTop (hn : 2 ≤ n) (a : �
   set c := coordinateBlowupFormsDirectImage R m n a
   set U := (coordinateIdeal R m n).support.compl
   have hU : IsIso (c.app U) :=
-    Scheme.Hom.isIso_app_formsDirectImageComparison_of_isIso_morphismRestrict _ _ _ U
+    AlgebraicGeometry.Scheme.Hom.isIso_app_formsDirectImageComparison_of_isIso_morphismRestrict _ _ _ U
   have hcU := (ConcreteCategory.isIso_iff_bijective _).mp hU
   have hX := bijective_res_coordinateAmbientForms_compl R (m := m) hn a
   have hL := injective_res_coordinateBlowupForms_compl R (m := m) (n := n) a
-  have hnat : ∀ x, (Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
+  have hnat : ∀ x, (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateBlowupToBase R m n)
       (a : ℤ)).presheaf.map
         (homOfLE (Scheme.Hom.preimage_mono (coordinateBlowupToAmbient R m n)
           (le_top : U ≤ ⊤))).op (c.app ⊤ x) =
-      c.app U ((Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
+      c.app U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
         (a : ℤ)).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op x) := fun x =>
     (congrArg (fun φ => φ x) (c.mapPresheaf.naturality (homOfLE (le_top : U ≤ ⊤)).op)).symm
   refine ⟨fun x y hxy => hX.1 (hcU.1 ?_), fun z => ?_⟩

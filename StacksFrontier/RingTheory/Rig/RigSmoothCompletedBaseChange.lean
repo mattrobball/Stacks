@@ -36,9 +36,10 @@ functor at `B₁`, with the `A₂`-algebra structure of `B₁ ⊗_{A₁} A₂` t
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -97,3 +98,4 @@ public theorem isRigSmooth_completedBaseChangedAlgebra
 end Rig
 
 end
+end Stacks

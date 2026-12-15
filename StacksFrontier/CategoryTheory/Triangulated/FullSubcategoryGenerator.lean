@@ -14,9 +14,11 @@ objects `E` satisfying `Q` is zero, then `Q` is a generator of `P` in the sense 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -28,7 +30,7 @@ a weak generator of `P`. -/
 theorem isWeakTriangulatedGenerator_of_forall_hom_eq_zero (P : ObjectProperty C)
     [P.IsTriangulated] (Q : ObjectProperty P.FullSubcategory)
     (h : ∀ K : C, P K → (∀ E, Q E → ∀ (j : ℤ) (g : E.obj ⟶ K⟦j⟧), g = 0) → IsZero K) :
-    Q.IsWeakTriangulatedGenerator := by
+    (IsWeakTriangulatedGenerator Q) := by
   rw [isWeakTriangulatedGenerator_iff]
   intro K hK
   by_contra! hc
@@ -46,8 +48,9 @@ weak generator of the full subcategory `P`. -/
 theorem isWeakTriangulatedGenerator_singleton_of_forall_hom_eq_zero (P : ObjectProperty C)
     [P.IsTriangulated] (E : P.FullSubcategory)
     (h : ∀ K : C, P K → (∀ (j : ℤ) (g : E.obj ⟶ K⟦j⟧), g = 0) → IsZero K) :
-    (ObjectProperty.singleton E).IsWeakTriangulatedGenerator :=
+    (IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) :=
   isWeakTriangulatedGenerator_of_forall_hom_eq_zero P _ fun K hK hvan =>
     h K hK (hvan E ((ObjectProperty.singleton_iff _ _).2 rfl))
 
 end CategoryTheory.ObjectProperty
+end Stacks

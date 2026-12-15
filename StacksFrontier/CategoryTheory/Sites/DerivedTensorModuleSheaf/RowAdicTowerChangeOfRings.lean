@@ -38,7 +38,7 @@ reductions `j ↦ K ⊗_A \underline{A/𝔞ʲ}` to `j ≤ m` is the restriction 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor Opposite
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor Opposite
 
 universe w v u
 

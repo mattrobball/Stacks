@@ -43,9 +43,10 @@ morphisms rather than next to each other, so `simp` does not cancel them.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -54,6 +55,7 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorProductAssociator)
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringedSiteModulesMonoidal ringedSiteModulesSymmetric
   isInvertible_tensorObj isInvertible_unitRingedSite isInvertible_tensorUnitRingedSite
@@ -329,7 +331,7 @@ theorem tensorTriv_assoc (X : RingedSite.{u, u, u})
 /-- **The tensor product of pairs is associative up to isomorphism of pairs**: the isomorphism
 of invertible sheaves is the associativity constraint, and its compatibility with the
 trivializations is `AlgebraicGeometry.tensorTriv_assoc`. -/
-def pairIsoTensorPairAssoc {S : Scheme.{u}} {n : ℕ} (P Q R : TrivializedPower S n) :
+def pairIsoTensorPairAssoc {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P Q R : TrivializedPower S n) :
     PairIso (tensorPair S n (tensorPair S n P Q) R)
       (tensorPair S n P (tensorPair S n Q R)) where
   sheafIso := tensorProductAssociator S.presheaf (ringSheafCond S) P.sheaf Q.sheaf R.sheaf
@@ -372,7 +374,7 @@ def pairIsoTensorPairAssoc {S : Scheme.{u}} {n : ℕ} (P Q R : TrivializedPower 
       P.trivialization Q.trivialization R.trivialization
 
 /-- **The tensor product of isomorphism classes of pairs is associative.** -/
-theorem tensorPairClass_assoc (S : Scheme.{u}) (n : ℕ) (x y z : PairClasses S n) :
+theorem tensorPairClass_assoc (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (x y z : PairClasses S n) :
     tensorPairClass S n (tensorPairClass S n x y) z =
       tensorPairClass S n x (tensorPairClass S n y z) :=
   Quotient.inductionOn₃ x y z fun P Q R => (pairClass_eq_iff _ _).2 ⟨pairIsoTensorPairAssoc P Q R⟩
@@ -380,3 +382,4 @@ theorem tensorPairClass_assoc (S : Scheme.{u}) (n : ℕ) (x y z : PairClasses S 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -84,9 +84,10 @@ The Noetherian hypothesis of the source is not needed and is omitted: finite pre
 * [Stacks Project, Tag 0BZU](https://stacks.math.columbia.edu/tag/0BZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -391,3 +392,4 @@ theorem nonempty_upperShriekFunctor_iso_derivedTensorProduct_localizationAway
 end Dualizing
 
 end
+end Stacks

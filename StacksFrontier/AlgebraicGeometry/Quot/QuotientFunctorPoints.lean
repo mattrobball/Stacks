@@ -115,19 +115,21 @@ syntactically — equal structure morphisms.
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -181,7 +183,7 @@ Stacks 082M a quotient is recorded by its kernel, the quotient itself being the 
 inclusion. -/
 def spaceQuotients {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
     Set (Subobject (D.spaceBaseModule h)) :=
-  {K | (cokernel K.arrow).IsQuasicoherentOnSite ∧
+  {K | (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)) ∧
     IsFlatOver B S hS (D.spaceBaseChange h).property (D.spaceBaseToSpace h).hom (cokernel K.arrow)}
 
 /-- **Stacks 0CZL over an algebraic-space base.**  The subset of
@@ -189,7 +191,7 @@ def spaceQuotients {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
 presentation as modules on `X_T`. -/
 def spaceFinitePresentationQuotients {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
     Set (Subobject (D.spaceBaseModule h)) :=
-  {K | K ∈ D.spaceQuotients h ∧ (cokernel K.arrow).IsFinitePresentationOnSite}
+  {K | K ∈ D.spaceQuotients h ∧ (SheafOfModules.IsFinitePresentationOnSite (cokernel K.arrow))}
 
 /-- The finitely presented quotients over an algebraic-space base form a subset of all the
 quotients that are quasi-coherent and flat over the base. -/
@@ -269,7 +271,7 @@ def spaceQuotientRestrict {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y)
     {U : BigFppfOver B S hS} (α : (schemeSpaceFunctor B S hS).obj U ⟶ T)
     (K : Subobject (D.spaceBaseModule h)) :
     Subobject (D.baseChangeModule (D.testAt (α ≫ h))) :=
-  Functor.conjSubobject (D.spaceChartComparison h α) K
+  CategoryTheory.Functor.conjSubobject (D.spaceChartComparison h α) K
 
 /-- The quotient by the restriction of a quotient to a test scheme is the inverse image of the
 quotient, so the restriction really does record the source's quotient
@@ -279,7 +281,7 @@ def spaceQuotientRestrictCokernelIso {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y
     (K : Subobject (D.spaceBaseModule h)) :
     D.quotientModule (D.testAt (α ≫ h)) (D.spaceQuotientRestrict h α K) ≅
       (modulePullback B S hS (D.spaceChartMap h α)).obj (cokernel K.arrow) :=
-  Functor.conjSubobjectCokernelIso (D.spaceChartComparison h α) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (D.spaceChartComparison h α) K
 
 /-! ### The identification over a scheme of the site -/
 
@@ -360,3 +362,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

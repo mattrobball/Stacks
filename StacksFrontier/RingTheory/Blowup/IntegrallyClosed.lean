@@ -76,6 +76,7 @@ multiply, so the condition reads `c j ∈ I ^ (k - j)`; the usual indexing by th
 one reversed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -124,6 +125,7 @@ theorem IsIntegral.exists_pow_add_sum_eq_zero {R S : Type*} [CommRing R] [CommRi
   simp [h0] at hpz
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R]
 
@@ -132,8 +134,8 @@ variable {R : Type*} [CommRing R]
 `I ^ (k - j)`: the coefficients of the monic polynomial witnessing
 `RingHom.IsIntegralElemOverIdeal`. A witness of degree zero is `1`, which vanishes only over the
 zero ring, where `x ^ 1 = 0` is such a relation. -/
-theorem _root_.RingHom.IsIntegralElemOverIdeal.exists_sum_eq_zero {I : Ideal R} {x : R}
-    (hx : (RingHom.id R).IsIntegralElemOverIdeal I x) :
+theorem _root_.Stacks.RingHom.IsIntegralElemOverIdeal.exists_sum_eq_zero {I : Ideal R} {x : R}
+    (hx : (RingHom.IsIntegralElemOverIdeal (RingHom.id R) I x)) :
     ∃ (k : ℕ) (c : ℕ → R), 0 < k ∧ (∀ j < k, c j ∈ I ^ (k - j)) ∧
       x ^ k + ∑ j ∈ Finset.range k, c j * x ^ j = 0 := by
   obtain ⟨p, hmon, hcoeff, heval⟩ := hx
@@ -154,7 +156,7 @@ The reverse direction assembles the monic witness `X ^ k + ∑_{j < k} C (c j) �
 `k`, and reads its coefficients: `c j` below `k`, the leading `1 ∈ I ^ 0` at `k`, and `0`
 above. -/
 theorem isIntegralElemOverIdeal_id_iff {I : Ideal R} {x : R} :
-    (RingHom.id R).IsIntegralElemOverIdeal I x ↔
+    (RingHom.IsIntegralElemOverIdeal (RingHom.id R) I x) ↔
       ∃ (k : ℕ) (c : ℕ → R), 0 < k ∧ (∀ j < k, c j ∈ I ^ (k - j)) ∧
         x ^ k + ∑ j ∈ Finset.range k, c j * x ^ j = 0 := by
   classical
@@ -186,24 +188,24 @@ theorem isIntegralElemOverIdeal_id_iff {I : Ideal R} {x : R} :
 /-- **An integrally closed ideal:** every element of `R` integral over `I` (in the sense of
 `RingHom.IsIntegralElemOverIdeal`, along the identity of `R`) lies in `I`. -/
 def IsIntegrallyClosed (I : Ideal R) : Prop :=
-  ∀ x : R, (RingHom.id R).IsIntegralElemOverIdeal I x → x ∈ I
+  ∀ x : R, (RingHom.IsIntegralElemOverIdeal (RingHom.id R) I x) → x ∈ I
 
 /-- Every element of an ideal is integral over it, by the equation `x - x = 0`. So
 `Ideal.IsIntegrallyClosed` says that the set of elements integral over `I` is exactly `I`. -/
 theorem isIntegralElemOverIdeal_id_of_mem {I : Ideal R} {x : R} (hx : x ∈ I) :
-    (RingHom.id R).IsIntegralElemOverIdeal I x := by
+    (RingHom.IsIntegralElemOverIdeal (RingHom.id R) I x) := by
   refine isIntegralElemOverIdeal_id_iff.2 ⟨1, fun _ => -x, Nat.one_pos, fun j hj => ?_, by simp⟩
   obtain rfl : j = 0 := Nat.lt_one_iff.mp hj
   simpa using neg_mem hx
 
 /-- The unit ideal is integrally closed, vacuously. -/
-theorem isIntegrallyClosed_top : (⊤ : Ideal R).IsIntegrallyClosed := fun _ _ => Submodule.mem_top
+theorem isIntegrallyClosed_top : (Stacks.Ideal.IsIntegrallyClosed (⊤ : Ideal R)) := fun _ _ => Submodule.mem_top
 
 /-- **An element integral over `I` has a positive power in `I`.** The monic relation exhibits
 `x ^ k` as minus a combination of the coefficients, and each coefficient lies in `I ^ (k - j)`
 with `k - j ≥ 1`, hence in `I`. -/
-theorem _root_.RingHom.IsIntegralElemOverIdeal.exists_pow_mem {I : Ideal R} {x : R}
-    (hx : (RingHom.id R).IsIntegralElemOverIdeal I x) : ∃ k, 0 < k ∧ x ^ k ∈ I := by
+theorem _root_.Stacks.RingHom.IsIntegralElemOverIdeal.exists_pow_mem {I : Ideal R} {x : R}
+    (hx : (RingHom.IsIntegralElemOverIdeal (RingHom.id R) I x)) : ∃ k, 0 < k ∧ x ^ k ∈ I := by
   obtain ⟨k, c, hk, hc, hrel⟩ := hx.exists_sum_eq_zero
   refine ⟨k, hk, ?_⟩
   rw [eq_neg_of_add_eq_zero_left hrel]
@@ -213,26 +215,26 @@ theorem _root_.RingHom.IsIntegralElemOverIdeal.exists_pow_mem {I : Ideal R} {x :
 
 /-- **A radical ideal is integrally closed:** an element integral over it has a power in it. -/
 theorem isIntegrallyClosed_of_isRadical {I : Ideal R} (hI : I.IsRadical) :
-    I.IsIntegrallyClosed := fun _ hx =>
+    (Stacks.Ideal.IsIntegrallyClosed I) := fun _ hx =>
   let ⟨k, _, hmem⟩ := hx.exists_pow_mem
   hI ⟨k, hmem⟩
 
 /-- **A prime ideal is integrally closed**, being radical. -/
-theorem IsPrime.isIntegrallyClosed {I : Ideal R} (hI : I.IsPrime) : I.IsIntegrallyClosed :=
+theorem IsPrime.isIntegrallyClosed {I : Ideal R} (hI : I.IsPrime) : (Stacks.Ideal.IsIntegrallyClosed I) :=
   isIntegrallyClosed_of_isRadical hI.isRadical
 
 /-- **The maximal ideal of a local ring is an integrally closed ideal**, being prime. So the
 hypothesis `∀ n, (𝔪 ^ n).IsIntegrallyClosed` is automatic at `n = 0` and `n = 1`, and its content
 lies in the exponents `n ≥ 2`. -/
 theorem isIntegrallyClosed_maximalIdeal (A : Type*) [CommRing A] [IsLocalRing A] :
-    (IsLocalRing.maximalIdeal A).IsIntegrallyClosed :=
-  (IsLocalRing.maximalIdeal.isMaximal A).isPrime.isIntegrallyClosed
+    (Stacks.Ideal.IsIntegrallyClosed (IsLocalRing.maximalIdeal A)) :=
+  (IsPrime.isIntegrallyClosed (IsLocalRing.maximalIdeal.isMaximal A).isPrime)
 
 /-- **Integral closedness of an ideal transports along a ring isomorphism**, presented by a pair
 of mutually inverse ring homomorphisms. -/
 theorem isIntegrallyClosed_map_of_inverse {S : Type*} [CommRing S] (f : R →+* S) (g : S →+* R)
     (hgf : ∀ x, g (f x) = x) (hfg : ∀ y, f (g y) = y) {I : Ideal R}
-    (hI : I.IsIntegrallyClosed) : (I.map f).IsIntegrallyClosed := by
+    (hI : (Stacks.Ideal.IsIntegrallyClosed I)) : (Stacks.Ideal.IsIntegrallyClosed (I.map f)) := by
   intro y hy
   obtain ⟨k, c, hk, hc, hrel⟩ := hy.exists_sum_eq_zero
   have hmem : g y ∈ I := by
@@ -252,11 +254,11 @@ the coefficient of `x ^ j` as `d j · t ^ (k - j)`, the monic relation for `x` o
 after division by `t ^ k`, a monic relation over `A` for `y = x / t`; so `y` lies in `A` and `t`
 divides `x`. -/
 theorem isIntegrallyClosed_span_singleton {A : Type*} [CommRing A] [IsDomain A]
-    [_root_.IsIntegrallyClosed A] (t : A) : (Ideal.span {t} : Ideal A).IsIntegrallyClosed := by
+    [_root_.IsIntegrallyClosed A] (t : A) : (Stacks.Ideal.IsIntegrallyClosed (Ideal.span {t} : Ideal A)) := by
   classical
   rcases eq_or_ne t 0 with rfl | ht
   · rw [Ideal.span_singleton_eq_bot.2 rfl]
-    exact (inferInstance : (⊥ : Ideal A).IsPrime).isIntegrallyClosed
+    exact (IsPrime.isIntegrallyClosed (inferInstance : (⊥ : Ideal A).IsPrime))
   intro x hx
   obtain ⟨k, c, hk, hc, hrel⟩ := hx.exists_sum_eq_zero
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
@@ -295,7 +297,7 @@ theorem isIntegrallyClosed_span_singleton {A : Type*} [CommRing A] [IsDomain A]
       + ∑ j ∈ Finset.range (m + 1), algebraMap A K (d j) * y ^ j = 0 :=
     (mul_eq_zero.1 hfac).resolve_left (pow_ne_zero _ hTne)
   -- so `y` is integral over `A`, hence lies in `A`
-  have hint : IsIntegral A y := .of_pow_add_sum_eq_zero hrelK
+  have hint : IsIntegral A y := Stacks.IsIntegral.of_pow_add_sum_eq_zero hrelK
   obtain ⟨w, hw⟩ := _root_.IsIntegrallyClosed.isIntegral_iff.mp hint
   refine Ideal.mem_span_singleton'.2 ⟨w, IsFractionRing.injective A K ?_⟩
   rw [map_mul, hw, ← hxT]
@@ -304,7 +306,7 @@ theorem isIntegrallyClosed_span_singleton {A : Type*} [CommRing A] [IsDomain A]
 ideal**, a power of a principal ideal being principal. -/
 theorem isIntegrallyClosed_pow_span_singleton {A : Type*} [CommRing A] [IsDomain A]
     [_root_.IsIntegrallyClosed A] (t : A) (n : ℕ) :
-    ((Ideal.span {t} : Ideal A) ^ n).IsIntegrallyClosed := by
+    (Stacks.Ideal.IsIntegrallyClosed ((Ideal.span {t} : Ideal A) ^ n)) := by
   rw [Ideal.span_singleton_pow]
   exact Ideal.isIntegrallyClosed_span_singleton _
 
@@ -377,13 +379,13 @@ ideal; hence `z = u / aᴺ` lies in `A[I/a]`. -/
 theorem exists_algebraMap_eq_of_isIntegral_affineBlowup [IsIntegrallyClosed A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
     [Algebra (Localization.Away a) K] [IsScalarTower A (Localization.Away a) K]
-    (haI : a ∈ I) (ha0 : a ≠ 0) (hclosed : ∀ n : ℕ, (I ^ n).IsIntegrallyClosed) {z : K}
+    (haI : a ∈ I) (ha0 : a ≠ 0) (hclosed : ∀ n : ℕ, (Stacks.Ideal.IsIntegrallyClosed (I ^ n))) {z : K}
     (hz : IsIntegral ↥(affineBlowup I a) z) :
     ∃ w : affineBlowup I a, algebraMap ↥(affineBlowup I a) K w = z := by
   classical
   have ha0' : algebraMap A K a ≠ 0 := fun h =>
     ha0 (IsFractionRing.injective A K (by simpa using h))
-  obtain ⟨k, c, hk, hpz⟩ := hz.exists_pow_add_sum_eq_zero
+  obtain ⟨k, c, hk, hpz⟩ := (Stacks.IsIntegral.exists_pow_add_sum_eq_zero hz)
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
   -- representatives for the coefficients, over a common denominator `aᴺ`
   obtain ⟨N, dd, hddmem, hddeq⟩ :=
@@ -408,7 +410,7 @@ theorem exists_algebraMap_eq_of_isIntegral_affineBlowup [IsIntegrallyClosed A]
     rw [map_mul, map_pow]
   rw [Finset.sum_congr rfl hcoeff] at hrel
   -- `u` is integral over `A`, hence lies in `A`
-  have hint : IsIntegral A ((algebraMap A K a) ^ N * z) := .of_pow_add_sum_eq_zero hrel
+  have hint : IsIntegral A ((algebraMap A K a) ^ N * z) := Stacks.IsIntegral.of_pow_add_sum_eq_zero hrel
   obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   -- the relation descends to `A`
   have hwrel : w ^ (m + 1)
@@ -431,7 +433,7 @@ theorem exists_algebraMap_eq_of_isIntegral_affineBlowup [IsIntegrallyClosed A]
 /-- **The affine blowup algebra of an ideal all of whose powers are integrally closed ideals is
 an integrally closed ring.** Here `A` is an integrally closed domain and `a ∈ I` is nonzero. -/
 theorem isIntegrallyClosed_affineBlowup [IsIntegrallyClosed A] (haI : a ∈ I) (ha0 : a ≠ 0)
-    (hclosed : ∀ n : ℕ, (I ^ n).IsIntegrallyClosed) :
+    (hclosed : ∀ n : ℕ, (Stacks.Ideal.IsIntegrallyClosed (I ^ n))) :
     IsIntegrallyClosed ↥(affineBlowup I a) := by
   classical
   have hpow : Submonoid.powers a ≤ nonZeroDivisors A :=
@@ -542,7 +544,7 @@ relation for `x / aⁿ` whose coefficient in degree `j` is `c j / a^(n(k-j))`, a
 an element of `R[I/a]` by `mk_mem_affineBlowup_of_mem_pow`. The division is legitimate because
 `a` is invertible in `Localization.Away a`. -/
 theorem RingHom.IsIntegralElemOverIdeal.isIntegral_affineBlowup {n : ℕ} {x : R}
-    (hx : (RingHom.id R).IsIntegralElemOverIdeal (I ^ n) x) :
+    (hx : (RingHom.IsIntegralElemOverIdeal (RingHom.id R) (I ^ n) x)) :
     _root_.IsIntegral ↥(affineBlowup I a)
       (Localization.mk x ⟨a ^ n, n, rfl⟩ : Localization.Away a) := by
   classical
@@ -576,7 +578,7 @@ theorem RingHom.IsIntegralElemOverIdeal.isIntegral_affineBlowup {n : ℕ} {x : R
     (IsLocalization.map_units S (⟨a, 1, pow_one a⟩ : Submonoid.powers a)).pow _
   have hrelS : y ^ k + ∑ j ∈ Finset.range k, (γ j : S) * y ^ j = 0 :=
     (hunit.mul_left_eq_zero).mp hzero
-  exact _root_.IsIntegral.of_pow_add_sum_eq_zero (c := γ) hrelS
+  exact Stacks.IsIntegral.of_pow_add_sum_eq_zero (c := γ) hrelS
 
 /-- **A single affine blowup chart certifies that `Iⁿ` is an integrally closed ideal.** If every
 `x` in `R` whose fraction `x / aⁿ` is integral over `R[I/a]` already lies in `Iⁿ`, then `Iⁿ` is
@@ -590,7 +592,7 @@ contain `Iⁿ`, so the hypothesis asks exactly that they do not exceed it. -/
 theorem Ideal.isIntegrallyClosed_pow_of_isIntegral_affineBlowup (n : ℕ)
     (hchart : ∀ x : R, IsIntegral ↥(affineBlowup I a)
         (Localization.mk x ⟨a ^ n, n, rfl⟩ : Localization.Away a) → x ∈ I ^ n) :
-    (I ^ n).IsIntegrallyClosed :=
+    (Stacks.Ideal.IsIntegrallyClosed (I ^ n)) :=
   fun _ hx => hchart _ (hx.isIntegral_affineBlowup I a)
 
 /-- **The chart of a principal centre at its own generator is the base:** `R[(t)/t] = R`. Every
@@ -627,7 +629,7 @@ theorem Ideal.mem_pow_span_singleton_of_isIntegral_affineBlowup {A : Type u} [Co
   have hinj : Function.Injective (algebraMap A (Localization.Away t)) :=
     IsLocalization.injective _ (Submonoid.powers_le.2 (mem_nonZeroDivisors_of_ne_zero ht))
   have : Nontrivial (Localization.Away t) := hinj.nontrivial
-  obtain ⟨k, c, hk, hpz⟩ := hx.exists_pow_add_sum_eq_zero
+  obtain ⟨k, c, hk, hpz⟩ := (Stacks.IsIntegral.exists_pow_add_sum_eq_zero hx)
   -- the coefficients of the relation lie in the image of `A`, the chart being `A` itself
   have hbot : ∀ j : ℕ, ∃ r : A,
       algebraMap A (Localization.Away t) r
@@ -668,3 +670,4 @@ theorem Ideal.mem_pow_span_singleton_of_isIntegral_affineBlowup {A : Type u} [Co
 end Chart
 
 end
+end Stacks

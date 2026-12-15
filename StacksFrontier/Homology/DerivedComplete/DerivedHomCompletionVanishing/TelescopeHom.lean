@@ -28,11 +28,12 @@ identifies the Hom complex out of the two-term telescope resolution of `A_f` int
 with a complex built from pairs of sequences in `I`, computing its differentials.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CochainComplex CochainComplex.HomComplex
 open scoped ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -75,8 +76,8 @@ private noncomputable def homTelescopeIso
 private theorem telescopeHom_d_zero
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
-    (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
+    (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
         0 (n + 1) (by omega) =
       z.v 0 n (by omega) ≫ I.d n (n + 1) := by
   change (δ n (n + 1) (z : Cochain (telescopeResolution A f) I n)).v
@@ -89,8 +90,8 @@ private theorem telescopeHom_d_zero
 private theorem telescopeHom_d_negOne
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
-    (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
+    (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
         (-1) n (by omega) =
       z.v (-1) (n - 1) (by omega) ≫ I.d (n - 1) n +
         (n + 1).negOnePow •
@@ -102,7 +103,7 @@ private theorem telescopeHom_d_negOne
 private noncomputable def telescopeHom_zero_lin
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
     (ℕ →₀ A) →ₗ[A] I.X n := by
   let e : (telescopeResolution A f).X 0 ≅ ModuleCat.of A (ℕ →₀ A) :=
     HomologicalComplex.doubleXIso₁ (ModuleCat.ofHom (telescopeDifferential A f))
@@ -112,7 +113,7 @@ private noncomputable def telescopeHom_zero_lin
 private noncomputable def telescopeHom_neg_lin
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
     (ℕ →₀ A) →ₗ[A] I.X (n - 1) := by
   let e : (telescopeResolution A f).X (-1) ≅ ModuleCat.of A (ℕ →₀ A) :=
     HomologicalComplex.doubleXIso₀ (ModuleCat.ofHom (telescopeDifferential A f))
@@ -122,7 +123,7 @@ private noncomputable def telescopeHom_neg_lin
 private noncomputable def telescopeHom_cross_lin
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
     (ℕ →₀ A) →ₗ[A] I.X n := by
   let e : (telescopeResolution A f).X (-1) ≅ ModuleCat.of A (ℕ →₀ A) :=
     HomologicalComplex.doubleXIso₀ (ModuleCat.ofHom (telescopeDifferential A f))
@@ -144,7 +145,7 @@ private theorem telescopeDouble_diff_iso (A : Type u) [CommRing A] (f : A) :
 private theorem telescopeHom_cross_term
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
     freeHomProductEquiv A (I.X n)
       ((telescopeHom_zero_lin A f I n z).comp (telescopeDifferential A f)) index =
       freeHomProductEquiv A (I.X n) (telescopeHom_zero_lin A f I n z) index -
@@ -187,7 +188,7 @@ private theorem telescopeCochain_ext
 private theorem telescopeHom_two_component_injective
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    Function.Injective (fun z : (HomComplexR A (telescopeResolution A f) I).X n =>
+    Function.Injective (fun z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n =>
       (telescopeHom_neg_lin A f I n z, telescopeHom_zero_lin A f I n z)) := by
   intro z z' h
   have hneg : telescopeHom_neg_lin A f I n z = telescopeHom_neg_lin A f I n z' :=
@@ -208,7 +209,7 @@ private theorem telescopeHom_two_component_injective
 private theorem telescopeHom_two_component_surjective
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    Function.Surjective (fun z : (HomComplexR A (telescopeResolution A f) I).X n =>
+    Function.Surjective (fun z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n =>
       (telescopeHom_neg_lin A f I n z, telescopeHom_zero_lin A f I n z)) := by
   intro ⟨a, b⟩
   let eNeg : (telescopeResolution A f).X (-1) ≅ ModuleCat.of A (ℕ →₀ A) :=
@@ -236,7 +237,7 @@ private theorem telescopeHom_two_component_surjective
 private noncomputable def telescopeHom_two_component_linear
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    (HomComplexR A (telescopeResolution A f) I).X n →ₗ[A]
+    (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n →ₗ[A]
       (((ℕ →₀ A) →ₗ[A] I.X (n - 1)) × ((ℕ →₀ A) →ₗ[A] I.X n)) where
   toFun z := (telescopeHom_neg_lin A f I n z, telescopeHom_zero_lin A f I n z)
   map_add' z z' := by
@@ -263,7 +264,7 @@ private noncomputable def telescopeHom_two_component_linear
 private noncomputable def telescopeHom_two_component_equiv
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    (HomComplexR A (telescopeResolution A f) I).X n ≃ₗ[A]
+    (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n ≃ₗ[A]
       (((ℕ →₀ A) →ₗ[A] I.X (n - 1)) × ((ℕ →₀ A) →ₗ[A] I.X n)) :=
   LinearEquiv.ofBijective (telescopeHom_two_component_linear A f I n)
     ⟨telescopeHom_two_component_injective A f I n,
@@ -272,7 +273,7 @@ private noncomputable def telescopeHom_two_component_equiv
 private noncomputable def telescopeHom_product_equiv
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    (HomComplexR A (telescopeResolution A f) I).X n ≃ₗ[A]
+    (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n ≃ₗ[A]
       ((ℕ → I.X (n - 1)) × (ℕ → I.X n)) :=
   (telescopeHom_two_component_equiv A f I n).trans
     ((freeHomProductEquiv A (I.X (n - 1))).prodCongr
@@ -281,14 +282,14 @@ private noncomputable def telescopeHom_product_equiv
 private theorem telescopeHom_zero_differential
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) :
     telescopeHom_zero_lin A f I (n + 1)
-      (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z) =
+      (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z) =
       (I.d n (n + 1)).hom.comp (telescopeHom_zero_lin A f I n z) := by
   let e : (telescopeResolution A f).X 0 ≅ ModuleCat.of A (ℕ →₀ A) :=
     HomologicalComplex.doubleXIso₁ (ModuleCat.ofHom (telescopeDifferential A f))
       (show (ComplexShape.up ℤ).Rel (-1) 0 by simp) (by norm_num)
-  change (e.inv ≫ (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
+  change (e.inv ≫ (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z).v
       0 (n + 1) (by omega)).hom =
     (e.inv ≫ z.v 0 n (by omega) ≫ I.d n (n + 1)).hom
   rw [telescopeHom_d_zero]
@@ -339,7 +340,7 @@ private theorem telescopeHom_neg_differential_index
 private noncomputable def telescopeHom_component_iso
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ) :
-    (HomComplexR A (telescopeResolution A f) I).X n ≅
+    (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n ≅
       ModuleCat.of A ((ℕ → I.X (n - 1)) × (ℕ → I.X n)) :=
   (telescopeHom_product_equiv A f I n).toModuleIso
 
@@ -347,7 +348,7 @@ private noncomputable def telescopeHom_transport_complex
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) :
     CochainComplex (ModuleCat.{u} A) ℤ := by
-  let source := HomComplexR A (telescopeResolution A f) I
+  let source := Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I
   let component n := telescopeHom_component_iso A f I n
   exact CochainComplex.of
     (fun n => ModuleCat.of A ((ℕ → I.X (n - 1)) × (ℕ → I.X n)))
@@ -357,9 +358,9 @@ private noncomputable def telescopeHom_transport_complex
 private noncomputable def telescopeHom_transport_iso
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) :
-    HomComplexR A (telescopeResolution A f) I ≅
+    Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I ≅
       telescopeHom_transport_complex A f I := by
-  let source := HomComplexR A (telescopeResolution A f) I
+  let source := Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I
   let component n := telescopeHom_component_iso A f I n
   refine HomologicalComplex.Hom.isoOfComponents (fun n => component n) ?_
   intro i j hij
@@ -372,13 +373,13 @@ private noncomputable def telescopeHom_transport_iso
 private theorem telescopeHom_pair_second_differential
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
     ((telescopeHom_product_equiv A f I (n + 1))
-      (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z)).2 index =
+      (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z)).2 index =
       (I.d n (n + 1)).hom ((telescopeHom_product_equiv A f I n z).2 index) := by
   change freeHomProductEquiv A (I.X (n + 1))
       (telescopeHom_zero_lin A f I (n + 1)
-        (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z))
+        (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z))
       index =
     (I.d n (n + 1)).hom
       (freeHomProductEquiv A (I.X n) (telescopeHom_zero_lin A f I n z) index)
@@ -450,7 +451,7 @@ private theorem telescopeCochain_v_cast_apply
 private theorem telescopeHom_neg_index_cast
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (w : (HomComplexR A (telescopeResolution A f) I).X (n + 1))
+    (w : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X (n + 1))
     (index : ℕ) :
     cast (congrArg (fun M : ModuleCat.{u} A => (M : Type u))
       (congrArg I.X (show n + 1 - 1 = n by omega)))
@@ -475,10 +476,10 @@ private theorem telescopeHom_neg_index_cast
 private theorem telescopeHom_pair_first_differential_normalized
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
-    (z : (HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
+    (z : (Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).X n) (index : ℕ) :
     ((telescopeHom_next_index_iso A I n).hom
       ((telescopeHom_product_equiv A f I (n + 1))
-        (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z))).1 index =
+        (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z))).1 index =
     (I.d (n - 1) n).hom ((telescopeHom_product_equiv A f I n z).1 index) +
       (n + 1).negOnePow •
         ((telescopeHom_product_equiv A f I n z).2 index -
@@ -488,7 +489,7 @@ private theorem telescopeHom_pair_first_differential_normalized
       (congrArg I.X (show n + 1 - 1 = n by omega)))
       (freeHomProductEquiv A (I.X (n + 1 - 1))
         (telescopeHom_neg_lin A f I (n + 1)
-          (((HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z)) index) = _
+          (((Stacks.CochainComplex.HomComplexR A (telescopeResolution A f) I).d n (n + 1)).hom z)) index) = _
   rw [telescopeHom_neg_index_cast]
   let eNeg := HomologicalComplex.doubleXIso₀
     (ModuleCat.ofHom (telescopeDifferential A f))
@@ -513,3 +514,4 @@ private theorem telescopeHom_pair_first_differential_normalized
 end DerivedHomAway
 
 end
+end Stacks

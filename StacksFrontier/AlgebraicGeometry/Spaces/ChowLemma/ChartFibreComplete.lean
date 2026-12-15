@@ -70,25 +70,27 @@ is the *morphisms* that are counted, as in
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Lifts of `ξ` to the chart embed injectively into the sections of the fibre over `Spec K`. -/
 private theorem exists_injective_lifts_to_sections
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     {K : Type u} [Field K] (T : BigFppfOver B S hS)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (ξ : yoneda.obj T ⟶ X) (V : BigFppfOver B S hS) (p : V ⟶ T)
     (i : yoneda.obj V ⟶ yoneda.obj W) (hsq : IsPullback i (yoneda.map p) c ξ) :
     ∃ f : {m : T ⟶ W // yoneda.map m ≫ c = ξ} →
-        {σ : Spec (CommRingCat.of K) ⟶ (BigFppfOver.toScheme B S hS).obj V //
+        {σ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ (BigFppfOver.toScheme B S hS).obj V //
           σ ≫ (BigFppfOver.toScheme B S hS).map p ≫ eT.hom = 𝟙 _},
       Function.Injective f := by
   -- a morphism `T ⟶ W` over `ξ` is a section of the fibre `V ⟶ T`
@@ -131,7 +133,7 @@ locally free morphism to the spectrum of a field, which is
 theorem exists_eq_of_isFiniteLocallyFreeOfRank_fibre
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     {K : Type u} [Field K] (T : BigFppfOver B S hS)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (ξ : yoneda.obj T ⟶ X) (V : BigFppfOver B S hS) (p : V ⟶ T)
     (i : yoneda.obj V ⟶ yoneda.obj W) (r n : ℕ)
     (hr : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map p) r)
@@ -166,7 +168,7 @@ theorem exists_eq_of_hasUniversallyBoundedFibers
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     (hbound : HasUniversallyBoundedFibers B S hS W c) :
     ∃ n : ℕ, ∀ (K : Type u) (_ : Field K) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
       (ξ : yoneda.obj T ⟶ X) (m : ℕ), n ≤ m → ∀ w : Fin m → (T ⟶ W),
         (∀ k, yoneda.map (w k) ≫ c = ξ) → Function.Injective w →
           ∀ v : T ⟶ W, yoneda.map v ≫ c = ξ → ∃ k, v = w k := by
@@ -193,7 +195,7 @@ of which there are at most `r` by
 theorem le_of_injective_lifts_of_isFiniteLocallyFreeOfRank_fibre
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     {K : Type u} [Field K] (T : BigFppfOver B S hS)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (ξ : yoneda.obj T ⟶ X) (V : BigFppfOver B S hS) (p : V ⟶ T)
     (i : yoneda.obj V ⟶ yoneda.obj W) (r n : ℕ)
     (hr : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map p) r)
@@ -221,7 +223,7 @@ theorem exists_forall_le_of_hasUniversallyBoundedFibers
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X)
     (hbound : HasUniversallyBoundedFibers B S hS W c) :
     ∃ d : ℕ, ∀ (K : Type u) (_ : Field K) (T : BigFppfOver B S hS)
-      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+      (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
       (ξ : yoneda.obj T ⟶ X) (n : ℕ) (w : Fin n → (T ⟶ W)),
         (∀ k, yoneda.map (w k) ≫ c = ξ) → Function.Injective w → n ≤ d := by
   obtain ⟨N, hN⟩ := hbound
@@ -234,3 +236,4 @@ theorem exists_forall_le_of_hasUniversallyBoundedFibers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

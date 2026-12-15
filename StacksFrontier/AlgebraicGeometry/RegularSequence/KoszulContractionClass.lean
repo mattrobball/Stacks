@@ -101,13 +101,13 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
 
 /-- The internal Hom complex of the Koszul cochain complex into itself. -/
 noncomputable abbrev endHom :
-    RingedSite.SheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K) :=
-  RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K)
+    AlgebraicGeometry.RingedSite.SheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K) :=
+  AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) (cochain Rc K) (cochain Rc K)
 
 /-- **The degree-one cochain of the contraction `δⱼ`**, over an open set `U`: in each pair of
 adjacent degrees it is the component of `δⱼ` there, restricted to the site over `U`. The
@@ -115,8 +115,8 @@ degree-`n` term of the cochain complex reading of the Koszul complex is its exte
 degree `-n`, so the component from degree `p` to degree `p + 1` is the contraction from exterior
 degree `-p` to exterior degree `-p - 1`. -/
 noncomputable def contractionCochain (j : ULift.{u} (Fin r)) (U : Opens ↥X) :
-    Cochain (RingedSite.restrictComplex (ringedSite Rc) (cochain Rc K) U)
-      (RingedSite.restrictComplex (ringedSite Rc) (cochain Rc K) U) 1 :=
+    Cochain (AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) (cochain Rc K) U)
+      (AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) (cochain Rc K) U) 1 :=
   Cochain.mk fun p q hpq =>
     SheafOfModules.Hom.over (K.coordKoszulD j (show -q + 1 = -p by omega)) U
 
@@ -137,7 +137,7 @@ to.** This is the only description of the section a computation needs. -/
 theorem applyHomSectionOver_contractionSection (j : ULift.{u} (Fin r)) (U V : Opens ↥X)
     (i : V ⟶ U) (p q : ℤ) (hpq : p + 1 = q)
     (x : ((cochain Rc K).X p).val.obj (op V)) :
-    RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V i 1 p q hpq
+    AlgebraicGeometry.RingedSite.applyHomSectionOver (ringedSite Rc) (endHom Rc K) U V i 1 p q hpq
         (contractionSection Rc K j U) x =
       (K.coordKoszulD j (show -q + 1 = -p by omega)).val.app (op V) x := by
   change (((endHom Rc K).sectionsEquiv U 1 (contractionSection Rc K j U)).v p q hpq).val.app
@@ -152,9 +152,9 @@ slice site does not depend on which slice the section is taken in. -/
 theorem contractionSection_restrict (j : ULift.{u} (Fin r)) {U V : Opens ↥X} (g : V ⟶ U) :
     ((endComplex Rc (cochain Rc K)).X 1).val.map g.op (contractionSection Rc K j U) =
       contractionSection Rc K j V := by
-  refine RingedSite.homSection_ext (ringedSite Rc) (endHom Rc K) V 1 ?_
+  refine AlgebraicGeometry.RingedSite.homSection_ext (ringedSite Rc) (endHom Rc K) V 1 ?_
   intro p q hpq W i x
-  exact (RingedSite.applyHomSectionOver_restrict_comp (ringedSite Rc) (endHom Rc K)
+  exact (AlgebraicGeometry.RingedSite.applyHomSectionOver_restrict_comp (ringedSite Rc) (endHom Rc K)
     U V W g i 1 p q hpq (contractionSection Rc K j U) x).symm.trans
       ((applyHomSectionOver_contractionSection Rc K j U W (i ≫ g) p q hpq x).trans
         (applyHomSectionOver_contractionSection Rc K j V W i p q hpq x).symm)
@@ -261,13 +261,13 @@ theorem contractionClass_val (j : ULift.{u} (Fin r)) (U : (Opens ↥X)ᵒᵖ) :
 components. -/
 private theorem sectionsEquiv_compositionSection_contraction_v (j k : ULift.{u} (Fin r))
     (U : Opens ↥X) (p : ℤ) :
-    (((endHom Rc K).sectionsEquiv U 2) (RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
+    (((endHom Rc K).sectionsEquiv U 2) (AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
         (contractionSection Rc K j U) (contractionSection Rc K k U))).v p (p + 2) rfl =
       (SheafOfModules.overFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O) U).map
         (K.coordKoszulD k (show -(p + 1) + 1 = -p by omega) ≫
           K.coordKoszulD j (show -(p + 2) + 1 = -(p + 1) by omega)) := by
-  refine (congrArg (fun z => z.v p (p + 2) rfl) (RingedSite.compositionSection_cochain
+  refine (congrArg (fun z => z.v p (p + 2) rfl) (AlgebraicGeometry.RingedSite.compositionSection_cochain
     (ringedSite Rc) U 1 1 2 rfl (contractionSection Rc K j U)
       (contractionSection Rc K k U))).trans ?_
   refine (congrArg₂ (fun left right =>
@@ -280,7 +280,7 @@ private theorem sectionsEquiv_compositionSection_contraction_v (j k : ULift.{u} 
 /-- **The composite of the contraction section with itself vanishes**, before passing to
 cohomology: the square of a single coordinate contraction is zero. -/
 theorem compositionSection_contraction_self (j : ULift.{u} (Fin r)) (U : Opens ↥X) :
-    RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
         (contractionSection Rc K j U) (contractionSection Rc K j U) = 0 := by
   refine ((endHom Rc K).sectionsEquiv U 2).injective ?_
   refine Eq.trans ?_ (map_zero _).symm
@@ -296,9 +296,9 @@ theorem compositionSection_contraction_self (j : ULift.{u} (Fin r)) (U : Opens �
 /-- **The two composites of the contraction sections of two coordinate functionals cancel**,
 before passing to cohomology: contraction by two coordinate functionals anticommutes. -/
 theorem compositionSection_contraction_add_swap (j k : ULift.{u} (Fin r)) (U : Opens ↥X) :
-    RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
+    AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
         (contractionSection Rc K j U) (contractionSection Rc K k U) +
-      RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
+      AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) U 1 1 2 rfl
         (contractionSection Rc K k U) (contractionSection Rc K j U) = 0 := by
   refine ((endHom Rc K).sectionsEquiv U 2).injective ?_
   refine (map_add _ _ _).trans (Eq.trans ?_ (map_zero _).symm)
@@ -317,7 +317,7 @@ theorem compositionSection_contraction_add_swap (j k : ULift.{u} (Fin r)) (U : O
   exact congrArg (fun z => (SheafOfModules.overFunctor
     (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O) U).map z) key
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
 
 /-- The product of the classes of two contractions is the class of a cycle whose underlying
 section is the composite of the two contraction sections. -/
@@ -328,11 +328,11 @@ private theorem exists_cycle_homologyMul_contractionClassOn (j k : ULift.{u} (Fi
           (contractionClassOn Rc K j (op W)) (contractionClassOn Rc K k (op W)) =
         ((endComplex Rc (cochain Rc K)).homologyπ (1 + 1)).val.app (op W) c ∧
       (((endComplex Rc (cochain Rc K)).iCycles (1 + 1)).val.app (op W)) c =
-        RingedSite.compositionSection (ringedSite Rc) W 1 1 2 rfl
+        AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) W 1 1 2 rfl
           (contractionSection Rc K j W) (contractionSection Rc K k W) :=
   ⟨_, homologyMul_app_homologyπ Rc (cochain Rc K) (cochain Rc K) (cochain Rc K) 1 1 W _ _,
     (iCycles_cycleComposition_pureSection Rc (cochain Rc K) (cochain Rc K) (cochain Rc K)
-      1 1 W _ _).trans (congrArg₂ (RingedSite.compositionSection (ringedSite Rc) W 1 1 2 rfl)
+      1 1 W _ _).trans (congrArg₂ (AlgebraicGeometry.RingedSite.compositionSection (ringedSite Rc) W 1 1 2 rfl)
         (iCycles_contractionCycle Rc K j (op W)) (iCycles_contractionCycle Rc K k (op W)))⟩
 
 /-- **The square of the class of a contraction is zero** for the composition product on the

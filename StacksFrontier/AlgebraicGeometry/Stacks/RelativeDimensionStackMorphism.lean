@@ -98,15 +98,17 @@ in `StacksFrontier/AlgebraicGeometry/Stacks/RelativeDimensionStackBaseChange.lea
 * [Stacks Project, Tag 0DRM](https://stacks.math.columbia.edu/tag/0DRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre of a 1-morphism of algebraic stacks over a field-valued point -/
 
@@ -119,7 +121,7 @@ variable {𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS}
 of algebraic stacks over `S`. -/
 noncomputable abbrev fieldFibreStackSquare (f : 𝒯 ⟶ 𝒳)
     (p : FieldValuedPoint B S hS 𝒳.val.val) :
-    Bicategory.TwoCommSq (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p) f :=
+    CategoryTheory.Bicategory.TwoCommSq (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p) f :=
   twoFibreProductSquareAlgebraicStacks B S hS
     (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p) f
 
@@ -129,11 +131,11 @@ a field. -/
 theorem isLocallyNoetherianStack_schemeStack_fieldValuedPoint
     (p : FieldValuedPoint B S hS 𝒳.val.val) :
     IsLocallyNoetherianStack.{u, w} B S hS (schemeStack.{u, w} B S hS p.base) := by
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   exact (exists_scheme_atlas_iff_scheme.{u, w} B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) p.base).2
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) p.base).2
     (isLocallyNoetherian_fieldSpectrum B S hS
       { carrier := p.carrier, base := p.base, isSpec := p.isSpec })
 
@@ -310,3 +312,4 @@ end RelativeDimension
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

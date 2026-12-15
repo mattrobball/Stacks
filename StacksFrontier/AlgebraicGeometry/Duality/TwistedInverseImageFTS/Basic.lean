@@ -83,7 +83,7 @@ the two adjunctions, and exactness of a composite is formal.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -112,8 +112,8 @@ def derivedPullbackIdIso : derivedPullback (𝟙 Y) ≅ 𝟭 (DerivedCategory Y.
   have := preservesFiniteLimits_pullback_id Y
   have := AlgebraicGeometry.preservesFiniteColimits_modulesPullback (𝟙 Y)
   derivedPullbackMapDerivedIso (𝟙 Y) ≪≫
-    Functor.mapDerivedCategoryCongr (Scheme.Modules.pullbackId Y) ≪≫
-      Functor.mapDerivedCategoryId Y.Modules
+    CategoryTheory.Functor.mapDerivedCategoryCongr (Scheme.Modules.pullbackId Y) ≪≫
+      CategoryTheory.Functor.mapDerivedCategoryId Y.Modules
 
 /-- **Derived direct image along the identity is the identity.** `R(𝟙_Y)_*` is a right adjoint of
 `L(𝟙_Y)^*`, which is the identity functor, and the identity functor is a right adjoint of itself;
@@ -171,7 +171,7 @@ morphism of schemes over `Y.left`, so the open immersion followed by the structu
 the ambient scheme is `f` itself. This is what ties `Stacks.Duality.upperShriek` to `f`: `j` is
 not arbitrary data on the side but a factorisation of `f` through a proper morphism. -/
 theorem immersion_comp_toBase : j.immersion ≫ j.toBase = f.left := by
-  simp [CompactificationOf.immersion, CompactificationOf.toBase]
+  simp [AlgebraicGeometry.CompactificationOf.immersion, AlgebraicGeometry.CompactificationOf.toBase]
 
 section UpperShriek
 

@@ -331,7 +331,7 @@ affine open cover. -/
 noncomputable def baseChangeCoverAffineIso [IsAffineHom g'] (i : (baseChangeCover g' T).I₀) :
     (Over.mk ((baseChangeCover g' T).f i) : Over X') ≅
       Over.mk ((inverseImageAffineOpenCover g' T).f i) :=
-  Over.isoMk (pullback (T.f i) g').isoSpec (Iso.hom_inv_id_assoc _ _)
+  Over.isoMk (Limits.pullback (T.f i) g').isoSpec (Iso.hom_inv_id_assoc _ _)
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))]
   [IsAffineHom (pullback.diagonal (terminal.from S))] in

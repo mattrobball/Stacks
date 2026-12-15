@@ -477,7 +477,7 @@ public theorem exists_etale_nodalChart_pow_uniformizer_of_nodalChartNeighbourhoo
     inferInstanceAs (IsIso e.symm.toRingEquiv.toCommRingCatIso.hom)
   have : IsIso (Spec.map (CommRingCat.ofHom e.symm.toRingHom)) := inferInstance
   refine ⟨R₁, inferInstance, hd, hv, inferInstance, hext, hetR, h', hh',
-    pullback hCBY.toChart (pullback.fst w₀ i),
+    Limits.pullback hCBY.toChart (pullback.fst w₀ i),
     pullback.fst hCBY.toChart (pullback.fst w₀ i) ≫ hCBY.toSource,
     pullback.snd hCBY.toChart (pullback.fst w₀ i) ≫ hsq.isoPullback.inv ≫
       Spec.map (CommRingCat.ofHom e.symm.toRingHom),
@@ -538,7 +538,7 @@ statement of the tag is
 public theorem exists_etale_nodalChart_pow_uniformizer
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (x : X) (hx : f.base x = IsLocalRing.closedPoint R) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R')
       (_ : IsDiscreteValuationRing R') (_ : Algebra R R')

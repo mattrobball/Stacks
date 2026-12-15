@@ -65,7 +65,7 @@ need.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 

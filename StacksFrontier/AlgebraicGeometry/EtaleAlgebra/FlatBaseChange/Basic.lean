@@ -97,7 +97,7 @@ a morphism of cocones between two colimits of one span. -/
 public theorem isIso_right_baseChangeAlgebraHom_of_isPushout
     (h : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardAlgebra W.hom).hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       (pushforwardBaseChangeMap g W)
       (pushforwardAlgebra ((Over.pullback g).obj W).hom).hom) :
     IsIso (baseChangeAlgebraHom g W).right := by
@@ -123,7 +123,7 @@ canonical base-change comparison of algebras is an isomorphism. -/
 public theorem isIso_baseChangeAlgebraHom_of_isPushout
     (h : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardAlgebra W.hom).hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       (pushforwardBaseChangeMap g W)
       (pushforwardAlgebra ((Over.pullback g).obj W).hom).hom) :
     IsIso (baseChangeAlgebraHom g W) :=
@@ -138,7 +138,7 @@ over `X`, the square exhibiting `f'_* 𝒪_{W ×_X X'}` as the extension of scal
 public theorem isPushout_pushforwardBaseChangeMap_iff_isIso :
     IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map (pushforwardAlgebra W.hom).hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       (pushforwardBaseChangeMap g W)
       (pushforwardAlgebra ((Over.pullback g).obj W).hom).hom ↔
       IsIso (baseChangeAlgebraHom g W) :=
@@ -156,7 +156,7 @@ public theorem isQuasicoherent_algebraPullback_of_isPushout (A : AlgebraSheaf X)
     (h : IsPushout
       ((TopCat.Sheaf.pullback CommRingCat g.base).map
         (pushforwardAlgebra (Over.mk (relativeSpecToBase A)).hom).hom)
-      (inverseImageStructureMap g)
+      (AlgebraicGeometry.inverseImageStructureMap g)
       (pushforwardBaseChangeMap g (Over.mk (relativeSpecToBase A)))
       (pushforwardAlgebra ((Over.pullback g).obj (Over.mk (relativeSpecToBase A))).hom).hom) :
     AlgebraSheaf.IsQuasicoherent ((algebraPullback g).obj A) :=
@@ -177,7 +177,7 @@ public theorem isQuasicoherent_algebraPullback_of_flatBaseChange
       (q : Y' ⟶ Y) [Flat q],
       IsPushout
         ((TopCat.Sheaf.pullback CommRingCat q.base).map (pushforwardAlgebra f).hom)
-        (inverseImageStructureMap q)
+        (AlgebraicGeometry.inverseImageStructureMap q)
         (pushforwardBaseChangeMap q (Over.mk f))
         (pushforwardAlgebra ((Over.pullback q).obj (Over.mk f)).hom).hom)
     [Flat g] (A : AlgebraSheaf X) [A.IsQuasicoherent] :

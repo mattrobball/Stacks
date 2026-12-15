@@ -37,13 +37,15 @@ left adjoint, and with finite limits, being the pullback along a flat morphism o
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C D : Type*} [Category* C] [Category* D] {P : ObjectProperty C} {Q : ObjectProperty D}
 
@@ -131,8 +133,9 @@ theorem isClosedUnderKernels_of_equivalence
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Colimits of quasi-coherent modules on the small étale site are quasi-coherent** (Descent,
 Lemma 0GNB, the colimit clause), for every shape along which modules over a ring and modules on
@@ -151,7 +154,7 @@ theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite (K : Type*) [Category
       ((associatedModuleEquivalence' B S hS).functor ⋙
         (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (structureSheaf B S hS)).ι) :=
     preservesColimitsOfShape_associatedModuleQcoh B S hS K
-  exact ObjectProperty.isClosedUnderColimitsOfShape_of_equivalence
+  exact CategoryTheory.ObjectProperty.isClosedUnderColimitsOfShape_of_equivalence
     (associatedModuleEquivalence' B S hS) K
 
 /-- **Cokernels of quasi-coherent modules on the small étale site are quasi-coherent.** -/
@@ -159,7 +162,7 @@ instance isClosedUnderCokernels_isQuasicoherentOnSite :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).IsClosedUnderCokernels :=
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite B S hS WalkingParallelPair
-  ObjectProperty.isClosedUnderCokernels_of_isClosedUnderColimitsOfShape
+  CategoryTheory.ObjectProperty.isClosedUnderCokernels_of_isClosedUnderColimitsOfShape
 
 /-- **Kernels of quasi-coherent modules on the small étale site are quasi-coherent** (Descent,
 Lemma 0GNB, the kernel clause).  The quasi-coherent modules on `S` are closed under kernels, the
@@ -169,9 +172,10 @@ site. -/
 instance isClosedUnderKernels_isQuasicoherentOnSite :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).IsClosedUnderKernels :=
-  ObjectProperty.isClosedUnderKernels_of_equivalence (associatedModuleEquivalence' B S hS)
+  CategoryTheory.ObjectProperty.isClosedUnderKernels_of_equivalence (associatedModuleEquivalence' B S hS)
     (associatedModuleOfSheaf B S hS) (Iso.refl _)
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

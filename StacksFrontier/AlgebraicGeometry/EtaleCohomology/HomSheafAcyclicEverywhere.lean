@@ -75,27 +75,27 @@ theorem isAcyclicEverywhere_bimoduleHom_of_injective (I : EtaleModules.{u, 0} R 
       ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I) := by
   intro W
   have hI := injective_etaleModuleRestriction R W.hom I
-  have h : (etaleModuleGlobalSections.{u, 0} S W.left).rightAcyclic
+  have h : (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} S W.left)
       ((etaleModuleRestriction.{u, 0} S W.hom).obj
-        ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I)) :=
+        ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I))) :=
     rightAcyclic_bimoduleHom_of_injective N ((etaleModuleRestriction.{u, 0} R W.hom).obj I)
-  have h' := Functor.rightAcyclic_comp_of_exact_of_preservesInjectiveObjects
+  have h' := CategoryTheory.Functor.rightAcyclic_comp_of_exact_of_preservesInjectiveObjects
     (etaleModuleRestriction.{u, 0} S W.hom) (etaleModuleGlobalSections.{u, 0} S W.left) _ h
-  exact Functor.rightAcyclic_of_iso (sheafSectionsIsoRestrictionGlobalSections S W).symm _ h'
+  exact CategoryTheory.Functor.rightAcyclic_of_iso (sheafSectionsIsoRestrictionGlobalSections S W).symm _ h'
 
 /-- **`Hom_R(N, I)` of an injective sheaf of `R`-modules is acyclic for every direct image.** -/
 theorem rightAcyclic_directImage_bimoduleHom_of_injective {Y : Scheme.{u}} (f : X ⟶ Y)
     (I : EtaleModules.{u, 0} R X) [Injective I] :
-    (etaleModuleDirectImage.{u, 0} S f).rightAcyclic
-      ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} S f)
+      ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I)) :=
   rightAcyclic_directImage_of_isAcyclicEverywhere f _
     (isAcyclicEverywhere_bimoduleHom_of_injective N I)
 
 /-- **`Hom_R(N, I)` of an injective sheaf of `R`-modules is acyclic for global sections.** -/
 theorem rightAcyclic_globalSections_bimoduleHom_of_injective (I : EtaleModules.{u, 0} R X)
     [Injective I] :
-    (etaleModuleGlobalSections.{u, 0} S X).rightAcyclic
-      ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} S X)
+      ((sheafCompose X.smallEtaleTopology (ModuleCat.BimoduleHom.functor R S N)).obj I)) :=
   rightAcyclic_bimoduleHom_of_injective N I
 
 end Stacks.EtaleCohomology

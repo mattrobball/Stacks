@@ -37,18 +37,20 @@ with base change, which is
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor.IsFibered CategoryTheory.Functor.IsFibered.CartStruct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor.IsFibered CategoryTheory.Functor.IsFibered.CartStruct
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 
 /-- The cartesian structure of the composite `d ≫ b` around a cartesian square, read over the
@@ -56,8 +58,8 @@ other composite `e ≫ z`.  This is the second argument of the structural isomor
 `AlgebraicGeometry.BigHOver.twoFibreProductComparison`, named so that it can be spoken about. -/
 public def cartCompOfSquare {X X' Z E : BigHOver B S hS} (b : X' ⟶ X) {z : Z ⟶ X} (d : E ⟶ X')
     {e : E ⟶ Z} (hsq : IsPullback e d z b) :
-    CartStruct p (e ≫ z) (fiberPullback (p := p) b ⋙ fiberPullback (p := p) d) :=
-  hsq.w ▸ cartComp b d
+    CategoryTheory.Functor.IsFibered.CartStruct p (e ≫ z) (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) b ⋙ CategoryTheory.Functor.IsFibered.fiberPullback (p := p) d) :=
+  hsq.w ▸ CategoryTheory.Functor.IsFibered.cartComp b d
 
 /-- The structural isomorphism of the comparison functor of a cartesian square, at an object of
 the fibre over the base, is the comparison morphism of the two cartesian structures around the
@@ -66,7 +68,7 @@ public theorem twoFibreProductComparison_obj_iso_hom
     {X X' Z E : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (hsq : IsPullback e d z b) (w : p.Fiber X) :
     ((twoFibreProductComparison B S hS p b z d e hsq).obj w).iso.hom =
-      cmpMor (cartComp z e) (cartCompOfSquare b d hsq) w := rfl
+      cmpMor (CategoryTheory.Functor.IsFibered.cartComp z e) (cartCompOfSquare b d hsq) w := rfl
 
 /-- **The agreement condition over the exceptional corner is h local.** For a category fibred in
 groupoids satisfying conditions (1), (2) and (3) of Stacks 0EX9, a morphism `a` over the centre of
@@ -84,26 +86,26 @@ public theorem fiberPullback_map_comp_iso_eq_of_covering
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     {X X' Z E : BigHOver B S hS} (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (hsq : IsPullback e d z b) {x y : p.Fiber X}
-    (a : (fiberPullback (p := p) z).obj x ⟶ (fiberPullback (p := p) z).obj y)
-    (c : (fiberPullback (p := p) b).obj x ⟶ (fiberPullback (p := p) b).obj y)
+    (a : (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) z).obj x ⟶ (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) z).obj y)
+    (c : (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) b).obj x ⟶ (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) b).obj y)
     {I : Type (u + 1)} {V : I → BigHOver B S hS} (γ : ∀ i, V i ⟶ E)
     (hγ : Sieve.ofArrows V γ ∈ BigHOver.topology B S hS E)
     (hloc : ∀ i,
-      Functor.pullbackFiberHom ((fiberPullback (p := p) e).map a) (γ i) ≫
-          cmpMor (CartStruct.comp (cartComp z e) (cartPullback (γ i)))
-            (CartStruct.comp (cartCompOfSquare b d hsq) (cartPullback (γ i))) y =
-        cmpMor (CartStruct.comp (cartComp z e) (cartPullback (γ i)))
-            (CartStruct.comp (cartCompOfSquare b d hsq) (cartPullback (γ i))) x ≫
-          Functor.pullbackFiberHom ((fiberPullback (p := p) d).map c) (γ i)) :
-    (fiberPullback (p := p) e).map a ≫
+      CategoryTheory.Functor.pullbackFiberHom ((CategoryTheory.Functor.IsFibered.fiberPullback (p := p) e).map a) (γ i) ≫
+          cmpMor (CategoryTheory.Functor.IsFibered.CartStruct.comp (CategoryTheory.Functor.IsFibered.cartComp z e) (CategoryTheory.Functor.IsFibered.cartPullback (γ i)))
+            (CategoryTheory.Functor.IsFibered.CartStruct.comp (cartCompOfSquare b d hsq) (CategoryTheory.Functor.IsFibered.cartPullback (γ i))) y =
+        cmpMor (CategoryTheory.Functor.IsFibered.CartStruct.comp (CategoryTheory.Functor.IsFibered.cartComp z e) (CategoryTheory.Functor.IsFibered.cartPullback (γ i)))
+            (CategoryTheory.Functor.IsFibered.CartStruct.comp (cartCompOfSquare b d hsq) (CategoryTheory.Functor.IsFibered.cartPullback (γ i))) x ≫
+          CategoryTheory.Functor.pullbackFiberHom ((CategoryTheory.Functor.IsFibered.fiberPullback (p := p) d).map c) (γ i)) :
+    (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) e).map a ≫
         ((twoFibreProductComparison B S hS p b z d e hsq).obj y).iso.hom =
       ((twoFibreProductComparison B S hS p b z d e hsq).obj x).iso.hom ≫
-        (fiberPullback (p := p) d).map c := by
-  have key : (fiberPullback (p := p) e).map a ≫
-        cmpMor (cartComp z e) (cartCompOfSquare b d hsq) y =
-      cmpMor (cartComp z e) (cartCompOfSquare b d hsq) x ≫ (fiberPullback (p := p) d).map c := by
+        (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) d).map c := by
+  have key : (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) e).map a ≫
+        cmpMor (CategoryTheory.Functor.IsFibered.cartComp z e) (cartCompOfSquare b d hsq) y =
+      cmpMor (CategoryTheory.Functor.IsFibered.cartComp z e) (cartCompOfSquare b d hsq) x ≫ (CategoryTheory.Functor.IsFibered.fiberPullback (p := p) d).map c := by
     refine eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 _ _ γ hγ fun i ↦ ?_
-    rw [Functor.pullbackFiberHom_comp, Functor.pullbackFiberHom_comp,
+    rw [CategoryTheory.Functor.pullbackFiberHom_comp, CategoryTheory.Functor.pullbackFiberHom_comp,
       pullbackFiberHom_cmpMor, pullbackFiberHom_cmpMor]
     exact hloc i
   exact key
@@ -113,3 +115,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

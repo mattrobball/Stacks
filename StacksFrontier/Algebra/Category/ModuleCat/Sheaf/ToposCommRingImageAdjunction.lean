@@ -115,7 +115,7 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 omit [K.HasSheafCompose (forget₂ CommRingCat.{ww'} RingCat.{ww'})] in
 /-- The sections of the underlying sheaf of rings of a sheaf of commutative rings commute. -/
 lemma commRingSheaf_mul_comm (O : Sheaf K CommRingCat.{ww'}) (X : Dᵒᵖ)
-    (a b : (Sheaf.sectionsFunctor K X).obj (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) :
+    (a b : (CategoryTheory.Sheaf.sectionsFunctor K X).obj (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))) :
     a * b = b * a :=
   mul_comm (G := ToType (O.obj.obj X)) a b
 
@@ -219,14 +219,14 @@ noncomputable def restrictionCommRingHom (X : Cᵒᵖ) :
   CommRingCat.ofHom
     { toFun := id
       map_add' := fun x y ↦
-        Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x y
+        CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x y
       map_mul' := fun x y ↦
-        Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x y
+        CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x y
       map_zero' :=
-        Sheaf.sectionsFunctor_map_ringZeroHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
+        CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
           default
       map_one' :=
-        Sheaf.sectionsFunctor_map_ringOneHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
+        CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
           default }
 
 /-- The same identity, read as a ring homomorphism in the other direction. -/
@@ -238,16 +238,16 @@ noncomputable def restrictionCommRingHomInv (X : Cᵒᵖ) :
   CommRingCat.ofHom
     { toFun := id
       map_add' := fun x y ↦
-        (Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x
           y).symm
       map_mul' := fun x y ↦
-        (Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X) x
           y).symm
       map_zero' :=
-        (Sheaf.sectionsFunctor_map_ringZeroHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
           default).symm
       map_one' :=
-        (Sheaf.sectionsFunctor_map_ringOneHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (SheafOfModules.Tensor.ringSheaf O) (G.op.obj X)
           default).symm }
 
 /-- For a continuous functor of sites `G`, the inverse image of a sheaf of commutative rings

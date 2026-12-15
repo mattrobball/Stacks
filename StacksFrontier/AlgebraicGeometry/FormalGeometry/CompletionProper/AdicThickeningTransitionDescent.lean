@@ -87,13 +87,15 @@ removes that transport from everything the kernel has to check.
 * [Stacks Project, Tag 0EL1](https://stacks.math.columbia.edu/tag/0EL1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Descent (pushUnit pushUnit_app pullbackCompHom
   unit_pullbackPushforwardAdjunction_comp pushforwardCongr_rfl_hom pullbackCongr_rfl_hom)
@@ -104,7 +106,7 @@ open Stacks.AlgebraicGeometry.AffineBaseChange (unitObj pullbackUnitIso structur
 
 section Generic
 
-variable {Z Z' Z'' : Scheme.{u}}
+variable {Z Z' Z'' : AlgebraicGeometry.Scheme.{u}}
 
 /-- The comparison `AlgebraicGeometry.Scheme.Modules.pushforwardComp`, which is the identity on
 components by
@@ -112,8 +114,8 @@ components by
 of a composite. -/
 private theorem comp_comp_pushforwardComp_hom_app (c : Z'' ⟶ Z') (h : Z' ⟶ Z) (M : Z''.Modules)
     {W V : Z.Modules} (a : W ⟶ V)
-    (b : V ⟶ (Scheme.Modules.pushforward h).obj ((Scheme.Modules.pushforward c).obj M)) :
-    a ≫ b ≫ (Scheme.Modules.pushforwardComp c h).hom.app M = a ≫ b :=
+    (b : V ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward h).obj ((AlgebraicGeometry.Scheme.Modules.pushforward c).obj M)) :
+    a ≫ b ≫ (AlgebraicGeometry.Scheme.Modules.pushforwardComp c h).hom.app M = a ≫ b :=
   (congrArg (fun z => a ≫ b ≫ z)
       (Stacks.AlgebraicGeometry.PushforwardCocycle.pushforwardComp_hom_app_eq_id c h M)).trans
     (congrArg (fun z => a ≫ z) (Category.comp_id b))
@@ -131,10 +133,10 @@ equation naming it are binders, and the proof begins by substituting them: the s
 variables, so no concrete fibre product is ever reduced. -/
 public theorem unit_comp_pushUnit_comp_map_pullbackCompHom (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k) (M : Z.Modules) :
-    (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-        (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj M) ≫
-          (Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk M) =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
+        (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M := by
   subst hk
   rw [pushUnit_app, pullbackCompHom, unit_pullbackPushforwardAdjunction_comp]
   simp only [pushforwardCongr_rfl_hom, pullbackCongr_rfl_hom, NatTrans.id_app, Category.comp_id,
@@ -152,12 +154,12 @@ structure morphism. As above, `k` and the equation naming it are binders. -/
 public theorem structureUnitHom_comp_pushUnit_comp_map_pullbackUnitIso (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k) :
     structureUnitHom h ≫ (pushUnit h c k hk).app (unitObj Z') ≫
-        (Scheme.Modules.pushforward k).map (pullbackUnitIso c).hom =
+        (AlgebraicGeometry.Scheme.Modules.pushforward k).map (pullbackUnitIso c).hom =
       structureUnitHom k := by
   subst hk
   rw [pushUnit_app]
   simp only [pushforwardCongr_rfl_hom, NatTrans.id_app, Category.comp_id, Category.assoc]
-  rw [← NatTrans.naturality (Scheme.Modules.pushforwardComp c h).hom (pullbackUnitIso c).hom]
+  rw [← NatTrans.naturality (AlgebraicGeometry.Scheme.Modules.pushforwardComp c h).hom (pullbackUnitIso c).hom]
   simp only [Functor.comp_map, ← Functor.map_comp_assoc, unit_comp_map_pullbackUnitIso]
   exact (comp_comp_pushforwardComp_hom_app c h (unitObj Z'') _ _).trans
     (structureUnitHom_comp c h).symm
@@ -211,33 +213,33 @@ hypothesis downstairs rewrites the tail; and the structure morphism cocycle coll
 head. -/
 public theorem structureUnitHom_comp_map_comp_of_unit_comp (h : Z' ⟶ Z) (c : Z'' ⟶ Z')
     {k : Z'' ⟶ Z} (hk : c ≫ h = k) (G : Z.Modules)
-    (hepi : Epi ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G))
-    {T : (Scheme.Modules.pushforward h).obj ((Scheme.Modules.pullback h).obj G) ⟶
-      (Scheme.Modules.pushforward k).obj ((Scheme.Modules.pullback k).obj G)}
-    (hT : (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G ≫ T =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app G)
-    {u₁ : unitObj Z' ⟶ (Scheme.Modules.pullback h).obj G}
-    {u₀ : unitObj Z'' ⟶ (Scheme.Modules.pullback k).obj G}
-    {Θ : (Scheme.Modules.pullback c).obj ((Scheme.Modules.pullback h).obj G) ⟶
-      (Scheme.Modules.pullback k).obj G}
+    (hepi : Epi ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G))
+    {T : (AlgebraicGeometry.Scheme.Modules.pushforward h).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).obj ((AlgebraicGeometry.Scheme.Modules.pullback k).obj G)}
+    (hT : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G ≫ T =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app G)
+    {u₁ : unitObj Z' ⟶ (AlgebraicGeometry.Scheme.Modules.pullback h).obj G}
+    {u₀ : unitObj Z'' ⟶ (AlgebraicGeometry.Scheme.Modules.pullback k).obj G}
+    {Θ : (AlgebraicGeometry.Scheme.Modules.pullback c).obj ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback k).obj G}
     (hΘ : Θ = pullbackCompHom c h k hk G)
-    (hu : (pullbackUnitIso c).inv ≫ (Scheme.Modules.pullback c).map u₁ ≫ Θ = u₀) :
-    structureUnitHom h ≫ (Scheme.Modules.pushforward h).map u₁ ≫ T =
-      structureUnitHom k ≫ (Scheme.Modules.pushforward k).map u₀ := by
-  have hT' : T = (pushUnit h c k hk).app ((Scheme.Modules.pullback h).obj G) ≫
-      (Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk G) :=
+    (hu : (pullbackUnitIso c).inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback c).map u₁ ≫ Θ = u₀) :
+    structureUnitHom h ≫ (AlgebraicGeometry.Scheme.Modules.pushforward h).map u₁ ≫ T =
+      structureUnitHom k ≫ (AlgebraicGeometry.Scheme.Modules.pushforward k).map u₀ := by
+  have hT' : T = (pushUnit h c k hk).app ((AlgebraicGeometry.Scheme.Modules.pullback h).obj G) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward k).map (pullbackCompHom c h k hk G) :=
     (@cancel_epi _ _ _ _ _
-        ((Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G) hepi _ _).mp
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h).unit.app G) hepi _ _).mp
       (hT.trans (unit_comp_pushUnit_comp_map_pullbackCompHom h c hk G).symm)
-  have key : (Scheme.Modules.pullback c).map u₁ ≫ pullbackCompHom c h k hk G =
+  have key : (AlgebraicGeometry.Scheme.Modules.pullback c).map u₁ ≫ pullbackCompHom c h k hk G =
       (pullbackUnitIso c).hom ≫ u₀ :=
-    (congrArg (fun z => (Scheme.Modules.pullback c).map u₁ ≫ z) hΘ).symm.trans
+    (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback c).map u₁ ≫ z) hΘ).symm.trans
       ((Iso.inv_comp_eq (pullbackUnitIso c)).mp hu)
   refine comp_comp_eq_comp_of_split hT' ((pushUnit h c k hk).naturality u₁) ?_
     (structureUnitHom_comp_pushUnit_comp_map_pullbackUnitIso h c hk)
-  exact (((Scheme.Modules.pushforward k).map_comp _ _).symm.trans
-    (congrArg (Scheme.Modules.pushforward k).map key)).trans
-      ((Scheme.Modules.pushforward k).map_comp _ _)
+  exact (((AlgebraicGeometry.Scheme.Modules.pushforward k).map_comp _ _).symm.trans
+    (congrArg (AlgebraicGeometry.Scheme.Modules.pushforward k).map key)).trans
+      ((AlgebraicGeometry.Scheme.Modules.pushforward k).map_comp _ _)
 
 end Generic
 
@@ -245,10 +247,10 @@ end Generic
 
 section Adic
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-  [IsLocallyNoetherian X] [LocallyOfFiniteType f]
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f]
 
-omit [IsLocallyNoetherian X] [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- The comparison `Stacks.Descent.pullbackCompHom` at `iₙ ≫ vₙ₊₁ = vₙ` is the canonical
 transition of a completion. This is
 `AlgebraicGeometry.pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition`, whose
@@ -261,7 +263,7 @@ private theorem pullbackCompHom_eq_adicThickeningCompletionTransition (n : ℕ) 
       (adicThickeningCompletionTransition A I f G n).hom :=
   pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition A I f n G
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- **The compatibility `hu` of `AlgebraicGeometry.adicThickeningUnitSystemHom`, from the
 compatibility in the thickening picture.** Let `u n : 𝒪_{Xₙ} ⟶ G|_{Xₙ}` be a family of units on
 the adic thickenings which is compatible with the canonical transitions
@@ -283,15 +285,15 @@ public theorem structureUnitHom_comp_map_comp_adicThickeningPushforwardTransitio
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (u : ∀ n : ℕ, unitObj (adicBaseChange A I f n) ⟶ adicThickeningCompletion A I f G.obj n)
     (hu : ∀ n : ℕ, (pullbackUnitIso (adicBaseChangeSucc A I f n)).inv ≫
-        (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (u (n + 1)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (u (n + 1)) ≫
           (adicThickeningCompletionTransition A I f G.obj n).hom = u n)
     (n : ℕ) :
     structureUnitHom (pullback.fst f (adicThickeningι A I (n + 1))) ≫
-        (Scheme.Modules.pushforward
+        (AlgebraicGeometry.Scheme.Modules.pushforward
             (pullback.fst f (adicThickeningι A I (n + 1)))).map (u (n + 1)) ≫
           adicThickeningPushforwardTransition A I f G n =
       structureUnitHom (pullback.fst f (adicThickeningι A I n)) ≫
-        (Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map (u n) :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.fst f (adicThickeningι A I n))).map (u n) :=
   structureUnitHom_comp_map_comp_of_unit_comp
     (pullback.fst f (adicThickeningι A I (n + 1))) (adicBaseChangeSucc A I f n)
     (adicBaseChangeSucc_fst A I f n) G.obj
@@ -317,11 +319,11 @@ public theorem exists_unit_of_adicThickeningTransitionFamily [IsNoetherianRing A
     (hG : Stacks.Algebraization.HasProperSupport f G.obj)
     (u : ∀ n : ℕ, unitObj (adicBaseChange A I f n) ⟶ adicThickeningCompletion A I f G.obj n)
     (hu : ∀ n : ℕ, (pullbackUnitIso (adicBaseChangeSucc A I f n)).inv ≫
-        (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (u (n + 1)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (u (n + 1)) ≫
           (adicThickeningCompletionTransition A I f G.obj n).hom = u n) :
     ∃ μ : SheafOfModules.unit X.ringCatSheaf ⟶ G.obj, ∀ n : ℕ,
       (pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).inv ≫
-        (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = u n :=
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = u n :=
   exists_unit_of_adicThickeningPushforwardFamily A I f G u hG
     (structureUnitHom_comp_map_comp_adicThickeningPushforwardTransition A I f G u hu)
 
@@ -330,3 +332,4 @@ end Adic
 end AlgebraicGeometry
 
 end
+end Stacks

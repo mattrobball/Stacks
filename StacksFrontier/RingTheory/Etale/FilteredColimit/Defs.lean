@@ -60,6 +60,7 @@ also defines the strict fibres of the rectification argument and the total index
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -282,3 +283,4 @@ structure KSetup (D : KData R) where
   hEt : ∀ (i : D.I) (j : D.J i), Algebra.Etale R ((D.F i).obj j)
 
 end LComposeAux
+end Stacks

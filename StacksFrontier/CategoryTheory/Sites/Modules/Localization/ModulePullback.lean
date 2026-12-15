@@ -76,9 +76,10 @@ statement below carries an assumption the source does not make.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -200,3 +201,4 @@ add_to_stacks 04IE "part (4): lower shriek on modules" SheafOfModules.pullback
 add_to_stacks 04IE "part (4): sheafification" SheafOfModules.pullbackIso
 
 end
+end Stacks

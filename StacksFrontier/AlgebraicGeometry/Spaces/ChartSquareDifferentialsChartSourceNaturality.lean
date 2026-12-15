@@ -129,15 +129,17 @@ whose composition law this is, and these are its engine lemmas.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -159,7 +161,7 @@ it has to be paid by *naming* the ascription rather than inside the law's instan
 def chartSquareDifferentialsRepresentedHom :
     (modulePullback B S hS w).obj (sheafOfDifferentials B S hS q) ⟶
       (representedSmallEtaleModuleEquivalence B S hS W).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property).obj
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) :=
   (chartSquareDifferentialsAssociatedIso B S hS q w v k hw hv hsq).hom
@@ -196,13 +198,13 @@ theorem representedAssociatedModulePullbackIso_comp_chartSquare
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))).hom) ≫
         (representedAssociatedModulePullbackIso B S hS ρ
             (relativelyRepresentable_yoneda_map B S hS ρ)
-            ((Scheme.Modules.pullback (B.inclusion.map r.left)).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).obj
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
                 ((BigFppfOver.toScheme B S hS).obj W).Modules))).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS T').functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
-            ((Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
+            ((AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map ρ.left)
                 (B.inclusion.map r.left)).hom.app
               (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k) :
                 ((BigFppfOver.toScheme B S hS).obj W).Modules))) =
@@ -222,3 +224,4 @@ theorem representedAssociatedModulePullbackIso_comp_chartSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -80,21 +80,23 @@ target locally of finite presentation.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- On underlying schemes, the structure morphism of the affine line over `S` is the projection
 from affine one-space. -/
 theorem toScheme_map_affineLineToBase :
     (BigFppfOver.toScheme B S hS).map (affineLineToBase B S hS) =
-      (AffineSpace PUnit.{u + 1} S ↘ S) :=
+      (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S) :=
   rfl
 
 /-- **The affine line over `S` is locally of finite presentation over the base.** Its structure
@@ -104,15 +106,15 @@ relatively representable form by the implication of Stacks 03MJ. -/
 theorem isLocallyOfFinitePresentation_affineLineSpace :
     IsLocallyOfFinitePresentation B S hS
       (terminal.from (affineLineSpace B S hS).obj) := by
-  have hlfp : LocallyOfFinitePresentation
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (affineLineToBase B S hS)) :=
-    inferInstanceAs (LocallyOfFinitePresentation (AffineSpace PUnit.{u + 1} S ↘ S))
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S))
   have hmap := presheaf_yoneda_map_of_inverseImage B S hS
-    (P := @LocallyOfFinitePresentation.{u}) inferInstance (affineLineToBase B S hS) hlfp
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) inferInstance (affineLineToBase B S hS) hlfp
   have hiso : IsIso (terminal.from
       (yoneda.obj (Over.mk (𝟙 (B.obj hS))) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     isIso_of_isTerminal (isTerminal_yoneda_obj_base B S hS) terminalIsTerminal _
-  have hpre : (MorphismProperty.inverseImage (@LocallyOfFinitePresentation.{u})
+  have hpre : (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFinitePresentation.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (terminal.from (affineLineSpace B S hS).obj) := by
     have hrw : terminal.from (affineLineSpace B S hS).obj =
@@ -121,10 +123,11 @@ theorem isLocallyOfFinitePresentation_affineLineSpace :
     exact MorphismProperty.RespectsIso.postcomp _ _ _ hmap
   refine presheafImpliesHoldsOnEveryEtaleChart_of_etale_precomp B S hS _
     (fun i q hi hq => ?_) _ hpre
-  have _ : Etale i := hi
-  have _ : LocallyOfFinitePresentation q := hq
+  have _ : AlgebraicGeometry.Etale i := hi
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation q := hq
   infer_instance
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

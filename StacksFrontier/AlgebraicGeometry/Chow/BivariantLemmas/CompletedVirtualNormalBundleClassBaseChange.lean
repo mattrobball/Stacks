@@ -64,8 +64,8 @@ namespace Stacks.Chow
 private instance isFiniteLocallyFreeOfRank_baseChange_bundle {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (i' : Z' ⟶ X') [IsClosedImmersion i'] (g : Z' ⟶ Z) (f : X' ⟶ X)
     (sq : IsPullback i' g f i) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
   isFiniteLocallyFreeOfRank_modulePullback g 𝒩.bundle r inferInstance
 
 /-! ### Stacked base changes at constant rank -/
@@ -78,7 +78,7 @@ variable (C : ChowSituation.{u}) {Z X Z₁ X₁ Z₂ X₂ : Scheme.{u}} (sX : X 
   (sq₁ : IsPullback i₁ g₁ f₁ i) (i₂ : Z₂ ⟶ X₂) [IsClosedImmersion i₂] (g₂ : Z₂ ⟶ Z₁)
   (f₂ : X₂ ⟶ X₁) [LocallyOfFiniteType f₂] (sq₂ : IsPullback i₂ g₂ f₂ i₁)
   (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Base change along stacked squares, at constant rank** (Stacks 0FBK and Stacks 0FBJ). For
 cartesian squares `Z₁ = Z ×_X X₁` and `Z₂ = Z₁ ×_{X₁} X₂` of closed immersions, the class of the
@@ -88,13 +88,13 @@ base change of `𝒩` along the pasted square `Z₂ = Z ×_X X₂`: both cap as 
 (`Stacks.Chow.virtualNormalGysinClass_cap_baseChange`). -/
 theorem virtualNormalGysinClass_baseChange_baseChange (sZ₂ : Z₂ ⟶ C.S) [LocallyOfFiniteType sZ₂]
     (hi₂ : i₂ ≫ ((f₂ ≫ f₁) ≫ sX) = sZ₂) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i₁ g₁ f₁ sq₁).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g₁ 𝒩.bundle r inferInstance
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.baseChange i i₁ g₁ f₁ sq₁).baseChange i₁ i₂ g₂ f₂ sq₂).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g₂ _ r inferInstance
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i₂ (g₂ ≫ g₁) (f₂ ≫ f₁) (sq₂.paste_vert sq₁)).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback (g₂ ≫ g₁) 𝒩.bundle r inferInstance
     virtualNormalBundleClass C sZ₂ ((f₂ ≫ f₁) ≫ sX) i₂ hi₂
@@ -108,7 +108,7 @@ theorem virtualNormalGysinClass_baseChange_baseChange (sZ₂ : Z₂ ⟶ C.S) [Lo
   -- the class of a bundle does not depend on how the structure morphism of the target is written
   have hbase : ∀ (s s' : X₂ ⟶ C.S) [LocallyOfFiniteType s] [LocallyOfFiniteType s']
       (_ : s = s') (h₁ : i₂ ≫ s = sZ₂) (h₂ : i₂ ≫ s' = sZ₂) (N : VirtualNormalBundle i₂)
-      [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] {T : Scheme.{u}}
+      [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] {T : Scheme.{u}}
       (t : T ⟶ X₂) [LocallyOfFiniteType t] (k : ℤ) (a : chowGroup C (t ≫ s) k)
       (a' : chowGroup C (t ≫ s') k), a ≍ a' →
       (virtualNormalBundleClass C sZ₂ s i₂ h₁ N r).cap t k a =
@@ -212,11 +212,11 @@ theorem VirtualNormalBundle.baseChangeBaseChangeDualIso_hom_comp_surjection :
 /-- The base change of `𝒩` along a pasted square has rank `r` when the iterated base change
 does: the two modules are isomorphic. -/
 theorem isFiniteLocallyFreeOfRank_baseChange_paste_vert (r : ℕ)
-    [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.baseChange i i₁ g₁ f₁ sq₁).baseChange i₁ i₂ g₂ f₂ sq₂).bundle r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChange i i₂ (g₂ ≫ g₁) (f₂ ≫ f₁) (sq₂.paste_vert sq₁)).bundle r :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((modulePullbackComp g₂.toLRSHom.toShHom g₁.toLRSHom.toShHom).app 𝒩.bundle).symm h
 
 /-- **Stacked base changes at any rank.** For a virtual normal bundle `𝒩` of arbitrary rank and
@@ -227,7 +227,7 @@ the two bundles are identified compatibly with the surjections onto the conormal
 theorem virtualNormalGysinClass_baseChange_baseChange_eq_paste_vert (C : ChowSituation.{u})
     (sZ₂ : Z₂ ⟶ C.S) [LocallyOfFiniteType sZ₂] (sX₂ : X₂ ⟶ C.S) [LocallyOfFiniteType sX₂]
     (hi₂ : i₂ ≫ sX₂ = sZ₂) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.baseChange i i₁ g₁ f₁ sq₁).baseChange i₁ i₂ g₂ f₂ sq₂).bundle r] :
     haveI := isFiniteLocallyFreeOfRank_baseChange_paste_vert i i₁ g₁ f₁ sq₁ i₂ g₂ f₂ sq₂ 𝒩 r
     virtualNormalBundleClass C sZ₂ sX₂ i₂ hi₂
@@ -247,7 +247,7 @@ section SideRestriction
 variable (C : ChowSituation.{u}) {Z₁ X₁ W V T₁ S : Scheme.{u}} (sZ₁ : Z₁ ⟶ C.S)
   [LocallyOfFiniteType sZ₁] (sX₁ : X₁ ⟶ C.S) [LocallyOfFiniteType sX₁] (i₁ : Z₁ ⟶ X₁)
   [IsClosedImmersion i₁] (hi₁ : i₁ ≫ sX₁ = sZ₁) (N₁ : VirtualNormalBundle i₁) (m : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₁.bundle m] (iV : W ⟶ V)
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₁.bundle m] (iV : W ⟶ V)
   [IsClosedImmersion iV] (h : W ⟶ Z₁) (ρ : V ⟶ X₁) [LocallyOfFiniteType ρ]
   (sq : IsPullback iV h ρ i₁) (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
   (hiV : iV ≫ (ρ ≫ sX₁) = sW) (t₁ : T₁ ⟶ X₁) [LocallyOfFiniteType t₁] (v : S ⟶ T₁)
@@ -255,7 +255,7 @@ variable (C : ChowSituation.{u}) {Z₁ X₁ W V T₁ S : Scheme.{u}} (sZ₁ : Z�
 
 /-- For a cartesian square `W = Z₁ ×_{X₁} V` and a test scheme `t₁ : T₁ ⟶ X₁` restricted along an
 open immersion `v : S ⟶ T₁` with `v ≫ t₁ = s ≫ ρ`, the map `W ×_V S ⟶ Z₁ ×_{X₁} T₁`. -/
-abbrev testRestrictionMap : pullback iV s ⟶ pullback i₁ t₁ :=
+abbrev testRestrictionMap : Limits.pullback iV s ⟶ Limits.pullback i₁ t₁ :=
   pullback.map iV s i₁ t₁ h v ρ sq.w hs.symm
 
 omit [LocallyOfFiniteType ρ] [LocallyOfFiniteType t₁] [IsOpenImmersion v] [LocallyOfFiniteType s]
@@ -306,7 +306,7 @@ operation with restricting the test scheme to an open
 theorem chowGroupRestrict_testRestrictionMap_virtualNormalGysinClass_cap (k : ℤ)
     (α : chowGroup C (t₁ ≫ sX₁) k) :
     haveI := isOpenImmersion_testRestrictionMap i₁ iV h ρ sq t₁ v s hs
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (N₁.baseChange i₁ iV h ρ sq).bundle m :=
       isFiniteLocallyFreeOfRank_modulePullback h N₁.bundle m inferInstance
     chowGroupRestrict C (pullback.fst i₁ t₁ ≫ sZ₁) (pullback.fst iV s ≫ sW)
@@ -364,17 +364,17 @@ theorem baseChangeComponentOpen_le_preimage :
 include sq in
 /-- The component `Z'_w` lies in the preimage of `V_w`. -/
 theorem connectedComponentOpens_le_preimage_baseChangeComponentOpen :
-    Z'.connectedComponentOpens w ≤
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z' w) ≤
       i' ⁻¹ᵁ baseChangeComponentOpen i i' g f w := by
   intro x hx
   refine ⟨(preimage_componentNeighbourhood i' w).ge hx, ?_⟩
   have h := (preimage_preimage_componentNeighbourhood (sq)
-    (componentBelow g w)).ge (g.connectedComponentOpens_le_preimage w hx)
+    (componentBelow g w)).ge ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage g w hx))
   exact h
 
 /-- The closed immersion `Z'_w ⟶ V_w`, the restriction of `i'`. -/
 def baseChangeComponentImmersion :
-    (Z'.connectedComponentOpens w : Scheme.{u}) ⟶
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w) : Scheme.{u}) ⟶
       (baseChangeComponentOpen i i' g f w : Scheme.{u}) :=
   i'.resLE _ _ (connectedComponentOpens_le_preimage_baseChangeComponentOpen i i' g f sq w)
 
@@ -382,7 +382,7 @@ def baseChangeComponentImmersion :
 @[reassoc (attr := simp)]
 theorem baseChangeComponentImmersion_ι :
     baseChangeComponentImmersion i i' g f sq w ≫ (baseChangeComponentOpen i i' g f w).ι =
-      (Z'.connectedComponentOpens w).ι ≫ i' :=
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ i' :=
   Scheme.Hom.resLE_comp_ι _ _
 
 /-- `Z'_w ⟶ V_w ⟶ U'_w` is the closed immersion `Z'_w ⟶ U'_w` of the construction of the
@@ -426,21 +426,21 @@ instance locallyOfFiniteType_baseChangeComponentMap [LocallyOfFiniteType f] :
   have : LocallyOfFiniteType (baseChangeComponentMap i i' g f w ≫
       (componentNeighbourhood i (componentBelow g w)).ι) := by
     rw [baseChangeComponentMap_ι]; infer_instance
-  exact LocallyOfFiniteType.of_comp this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp this
 
 /-- **`Z'_w = Z_a ×_{U_a} V_w`**: the square of `Z'_w ⟶ V_w` over the closed immersion
 `Z_a ⟶ U_a` of the construction of the completed class is cartesian, since the pasted square over
 `Z ⟶ X` is. -/
 theorem isPullback_baseChangeComponentMap :
     IsPullback (baseChangeComponentImmersion i i' g f sq w)
-      (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
       (componentRestriction i (componentBelow g w)) := by
   have H := ((isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w).paste_vert
     (isPullback_componentRestriction i' w)).paste_vert (sq)
-  have e₁ : (𝟙 _ ≫ (Z'.connectedComponentOpens w).ι) ≫ g =
-      g.resConnectedComponent w ≫
-        (Z.connectedComponentOpens (componentBelow g w)).ι := by
-    rw [Category.id_comp, Scheme.Hom.resConnectedComponent_comp_ι]
+  have e₁ : (𝟙 _ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι) ≫ g =
+      (AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w) ≫
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι := by
+    rw [Category.id_comp, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι]
   have e₂ : (X'.homOfLE (baseChangeComponentOpen_le i i' g f w) ≫
       (componentNeighbourhood i' w).ι) ≫ f =
       baseChangeComponentMap i i' g f w ≫ (componentNeighbourhood i (componentBelow g w)).ι := by
@@ -449,7 +449,7 @@ theorem isPullback_baseChangeComponentMap :
   refine H.of_bot ?_ (isPullback_componentRestriction i (componentBelow g w))
   rw [← cancel_mono (componentNeighbourhood i (componentBelow g w)).ι, Category.assoc,
     Category.assoc, baseChangeComponentMap_ι, componentRestriction_ι,
-    baseChangeComponentImmersion_ι_assoc, sq.w, Scheme.Hom.resConnectedComponent_comp_ι_assoc]
+    baseChangeComponentImmersion_ι_assoc, sq.w, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_assoc]
 
 end ComponentGeometry
 
@@ -468,8 +468,8 @@ rank instances. -/
 theorem virtualNormalGysinClass_congr_bundle {Z₀ X₀ : Scheme.{u}} (sZ₀ : Z₀ ⟶ C.S)
     [LocallyOfFiniteType sZ₀] (sX₀ : X₀ ⟶ C.S) [LocallyOfFiniteType sX₀] (i₀ : Z₀ ⟶ X₀)
     [IsClosedImmersion i₀] (hi₀ : i₀ ≫ sX₀ = sZ₀) {N₁ N₂ : VirtualNormalBundle i₀} (h : N₁ = N₂)
-    (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₁.bundle r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₂.bundle r] :
+    (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₁.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N₂.bundle r] :
     virtualNormalBundleClass C sZ₀ sX₀ i₀ hi₀ N₁ r =
       virtualNormalBundleClass C sZ₀ sX₀ i₀ hi₀ N₂ r := by
   subst h
@@ -480,21 +480,21 @@ omit [LocallyOfFiniteType f] in
 `Z'_w ⟶ U'_w` or through `Z_a ⟶ U_a`, agree. -/
 theorem baseChange_paste_baseChangeComponent :
     𝒩.baseChange i (baseChangeComponentImmersion i i' g f sq w)
-        ((𝟙 _ ≫ (Z'.connectedComponentOpens w).ι) ≫ g)
+        ((𝟙 _ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι) ≫ g)
         ((X'.homOfLE (baseChangeComponentOpen_le i i' g f w) ≫
           (componentNeighbourhood i' w).ι) ≫ f)
         (((isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w).paste_vert
           (isPullback_componentRestriction i' w)).paste_vert
             (sq)) =
       𝒩.baseChange i (baseChangeComponentImmersion i i' g f sq w)
-        (g.resConnectedComponent w ≫
-          (Z.connectedComponentOpens (componentBelow g w)).ι)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w) ≫
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι)
         (baseChangeComponentMap i i' g f w ≫
           (componentNeighbourhood i (componentBelow g w)).ι)
         ((isPullback_baseChangeComponentMap i i' g f sq w).paste_vert
           (isPullback_componentRestriction i (componentBelow g w))) :=
   VirtualNormalBundle.baseChange_congr 𝒩
-    (by rw [Category.id_comp, Scheme.Hom.resConnectedComponent_comp_ι])
+    (by rw [Category.id_comp, AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι])
     (by rw [Scheme.homOfLE_ι, baseChangeComponentMap_ι]) _ _
 
 omit [LocallyOfFiniteType f] in
@@ -502,10 +502,10 @@ omit [LocallyOfFiniteType f] in
 theorem componentRank_baseChange :
     componentRank (𝒩.baseChange i i' g f sq).bundle w =
       componentRank 𝒩.bundle (componentBelow g w) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((((𝒩.baseChange i i' g f (sq)).baseChange
         i' (componentRestriction i' w)
-        (Z'.connectedComponentOpens w).ι
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι
         (componentNeighbourhood i' w).ι
         (isPullback_componentRestriction i' w)).baseChange
           (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
@@ -524,13 +524,13 @@ theorem componentRank_baseChange :
     ((isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w).paste_vert
       (isPullback_componentRestriction i' w)) 𝒩
     (componentRank (𝒩.baseChange i i' g f sq).bundle w)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((𝒩.baseChange i (componentRestriction i (componentBelow g w))
-        (Z.connectedComponentOpens (componentBelow g w)).ι
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι
         (componentNeighbourhood i (componentBelow g w)).ι
         (isPullback_componentRestriction i (componentBelow g w))).baseChange
         (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-        (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
         (isPullback_baseChangeComponentMap i i' g f sq w)).bundle)
       (componentRank 𝒩.bundle (componentBelow g w)) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _
@@ -542,13 +542,13 @@ theorem componentRank_baseChange :
     (componentRank 𝒩.bundle (componentBelow g w))
   rw [baseChange_paste_baseChangeComponent] at h₁
   obtain ⟨x, hx⟩ := _root_.ConnectedComponents.surjective_coe w
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ h₁ h₂
-    ⟨x, (Scheme.mem_connectedComponentOpens Z').2 hx⟩
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ h₁ h₂
+    ⟨x, (AlgebraicGeometry.Scheme.mem_connectedComponentOpens Z').2 hx⟩
 
 omit [LocallyOfFiniteType f] in
 /-- `(g^*𝒩)|_{Z'_w}` has the rank of `𝒩` on the component `Z_a` below `Z'_w`. -/
 theorem isFiniteLocallyFreeOfRank_toComponent_baseChange :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.baseChange i i' g f sq).toComponent i' w).bundle
       (componentRank 𝒩.bundle (componentBelow g w)) := by
   rw [← componentRank_baseChange i i' g f sq 𝒩 w]
@@ -563,17 +563,17 @@ theorem virtualNormalGysinClass_baseChangeComponent (sW : _ ⟶ C.S) [LocallyOfF
     (hiV : baseChangeComponentImmersion i i' g f sq w ≫ (baseChangeComponentMap i i' g f w ≫
       ((componentNeighbourhood i (componentBelow g w)).ι ≫ sX)) = sW) :
     haveI := isFiniteLocallyFreeOfRank_toComponent_baseChange i i' g f sq 𝒩 w
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (((𝒩.baseChange i i' g f sq).toComponent i' w).baseChange
           (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
           (X'.homOfLE (baseChangeComponentOpen_le i i' g f w))
           (isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w)).bundle
         (componentRank 𝒩.bundle (componentBelow g w)) :=
       isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toComponent i (componentBelow g w)).baseChange
           (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-          (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
           (isPullback_baseChangeComponentMap i i' g f sq w)).bundle
         (componentRank 𝒩.bundle (componentBelow g w)) :=
       isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
@@ -590,13 +590,13 @@ theorem virtualNormalGysinClass_baseChangeComponent (sW : _ ⟶ C.S) [LocallyOfF
         (baseChangeComponentImmersion i i' g f sq w) hiV
         ((𝒩.toComponent i (componentBelow g w)).baseChange
           (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-          (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
           (isPullback_baseChangeComponentMap i i' g f sq w))
         (componentRank 𝒩.bundle (componentBelow g w)) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((((𝒩.baseChange i i' g f (sq)).baseChange
         i' (componentRestriction i' w)
-        (Z'.connectedComponentOpens w).ι
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι
         (componentNeighbourhood i' w).ι
         (isPullback_componentRestriction i' w)).baseChange
           (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
@@ -605,13 +605,13 @@ theorem virtualNormalGysinClass_baseChangeComponent (sW : _ ⟶ C.S) [LocallyOfF
       (componentRank 𝒩.bundle (componentBelow g w)) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _
       (isFiniteLocallyFreeOfRank_toComponent_baseChange i i' g f sq 𝒩 w)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((𝒩.baseChange i (componentRestriction i (componentBelow g w))
-        (Z.connectedComponentOpens (componentBelow g w)).ι
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι
         (componentNeighbourhood i (componentBelow g w)).ι
         (isPullback_componentRestriction i (componentBelow g w))).baseChange
         (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-        (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
         (isPullback_baseChangeComponentMap i i' g f sq w)).bundle)
       (componentRank 𝒩.bundle (componentBelow g w)) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _
@@ -677,7 +677,7 @@ theorem virtualNormalGysinClass_cap_congr (C : ChowSituation.{u}) {Z₀ X₀ T :
     (sZ₀ : Z₀ ⟶ C.S) [LocallyOfFiniteType sZ₀] (sX₀ sX₀' : X₀ ⟶ C.S) [LocallyOfFiniteType sX₀]
     [LocallyOfFiniteType sX₀'] (h : sX₀ = sX₀') (i₀ : Z₀ ⟶ X₀) [IsClosedImmersion i₀]
     (hi₀ : i₀ ≫ sX₀ = sZ₀) (hi₀' : i₀ ≫ sX₀' = sZ₀) (N : VirtualNormalBundle i₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] (t : T ⟶ X₀)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] (t : T ⟶ X₀)
     [LocallyOfFiniteType t] (k : ℤ) (a : chowGroup C (t ≫ sX₀) k)
     (a' : chowGroup C (t ≫ sX₀') k) (ha : a ≍ a') :
     (virtualNormalBundleClass C sZ₀ sX₀ i₀ hi₀ N r).cap t k a =
@@ -698,7 +698,7 @@ variable (C : ChowSituation.{u}) {Z X Z' X' : Scheme.{u}} (sZ : Z ⟶ C.S)
   {T : Scheme.{u}} (t : T ⟶ X') [LocallyOfFiniteType t]
 
 /-- The comparison `Z' ×_{X'} T ⟶ Z ×_X T`. -/
-def basePieceIso : pullback i' t ⟶ pullback i (t ≫ f) :=
+def basePieceIso : Limits.pullback i' t ⟶ Limits.pullback i (t ≫ f) :=
   (IsPullback.of_hasPullback i' t).flip.flip.isoPullback.hom ≫
     (subschemeTestBaseChangeIso i i' g f sq t).inv ≫
       (IsPullback.of_hasPullback i (t ≫ f)).flip.flip.isoPullback.inv
@@ -731,15 +731,15 @@ theorem pieceOpen_le_preimage_basePieceIso :
       w, preimage_preimage_componentNeighbourhood (IsPullback.of_hasPullback i (t ≫ f)).flip
       (componentBelow g w), ← Scheme.Hom.comp_preimage, basePieceIso_fst,
     Scheme.Hom.comp_preimage]
-  exact Scheme.Hom.preimage_mono _ (g.connectedComponentOpens_le_preimage w)
+  exact Scheme.Hom.preimage_mono _ ((AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage g w))
 
 /-- The inclusion of the piece of `Z' ×_{X'} T` over `Z'_w` into the piece of `Z ×_X T` over
 `Z_a`. -/
 def basePieceMap :
     ((pullback.snd i' t ⁻¹ᵁ (t ⁻¹ᵁ componentNeighbourhood i' w) :
-      (pullback i' t).Opens) : Scheme.{u}) ⟶
+      (Limits.pullback i' t).Opens) : Scheme.{u}) ⟶
     ((pullback.snd i (t ≫ f) ⁻¹ᵁ ((t ≫ f) ⁻¹ᵁ
-        componentNeighbourhood i (componentBelow g w)) : (pullback i (t ≫ f)).Opens) :
+        componentNeighbourhood i (componentBelow g w)) : (Limits.pullback i (t ≫ f)).Opens) :
       Scheme.{u}) :=
   (basePieceIso i i' g f sq t).resLE _ _ (pieceOpen_le_preimage_basePieceIso i i' g f sq w t)
 
@@ -824,8 +824,8 @@ theorem testOpen_homOfLE_morphismRestrict_base :
 /-- The map from the piece of `Z' ×_{X'} T` over `Z'_w` to `Z'_w ×_V t⁻¹(V)`. -/
 def pieceTestMap :
     ((pullback.snd i' t ⁻¹ᵁ (t ⁻¹ᵁ componentNeighbourhood i' w) :
-      (pullback i' t).Opens) : Scheme.{u}) ⟶
-      pullback (baseChangeComponentImmersion i i' g f sq w)
+      (Limits.pullback i' t).Opens) : Scheme.{u}) ⟶
+      Limits.pullback (baseChangeComponentImmersion i i' g f sq w)
         (t ∣_ baseChangeComponentOpen i i' g f w) :=
   pullback.lift (pieceProjection (IsPullback.of_hasPullback i' t).flip w)
     ((pullback.snd i' t).resLE _ _ (pieceOpen_le_preimage_testOpen i i' g f sq w t)) (by
@@ -887,7 +887,7 @@ omit [LocallyOfFiniteType f] [LocallyOfFiniteType t] in
 `Z'_w ×_{V_w} t⁻¹(V_w)` as through the piece of `Z ×_X T` over `Z_a`. -/
 theorem pieceTestMap_comp_base :
     pieceTestMap i i' g f sq w t ≫ testRestrictionMap (componentRestriction i (componentBelow g w))
-        (baseChangeComponentImmersion i i' g f sq w) (g.resConnectedComponent w)
+        (baseChangeComponentImmersion i i' g f sq w) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w))
         (baseChangeComponentMap i i' g f w) (isPullback_baseChangeComponentMap i i' g f sq w)
         ((t ≫ f) ∣_ componentNeighbourhood i (componentBelow g w))
         (T.homOfLE (testOpen_le_componentNeighbourhood_base i i' g f w t))
@@ -897,11 +897,11 @@ theorem pieceTestMap_comp_base :
         (isPullback_pieceProjection (IsPullback.of_hasPullback i (t ≫ f)).flip
         (componentBelow g w)).flip.isoPullback.hom := by
   refine pullback.hom_ext ?_ ?_
-  · rw [← cancel_mono (Z.connectedComponentOpens (componentBelow g w)).ι]
+  · rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι]
     simp only [Category.assoc]
     rw [pullback.lift_fst_assoc, IsPullback.isoPullback_hom_fst_assoc]
     simp only [Category.assoc]
-    rw [Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.resLE_comp_ι, basePieceMap,
+    rw [AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Scheme.Hom.resLE_comp_ι, basePieceMap,
       Scheme.Hom.resLE_comp_ι_assoc, basePieceIso_fst, pieceTestMap, pullback.lift_fst_assoc,
       Scheme.Hom.resLE_comp_ι_assoc]
   · rw [← cancel_mono ((t ≫ f) ⁻¹ᵁ componentNeighbourhood i (componentBelow g w)).ι]
@@ -1006,7 +1006,7 @@ include hi' in
 theorem baseChangeComponentImmersion_comp_structureMorphism :
     baseChangeComponentImmersion i i' g f sq w ≫
       (X'.homOfLE (baseChangeComponentOpen_le i i' g f w) ≫
-      ((componentNeighbourhood i' w).ι ≫ (f ≫ sX))) = (Z'.connectedComponentOpens w).ι ≫ sZ' := by
+      ((componentNeighbourhood i' w).ι ≫ (f ≫ sX))) = ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ' := by
   rw [Scheme.homOfLE_ι_assoc, baseChangeComponentImmersion_ι_assoc, hi']
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType f] [LocallyOfFiniteType sZ'] in
@@ -1015,7 +1015,7 @@ include hi' in
 theorem baseChangeComponentImmersion_comp_structureMorphism_base :
     baseChangeComponentImmersion i i' g f sq w ≫ (baseChangeComponentMap i i' g f w ≫
       ((componentNeighbourhood i (componentBelow g w)).ι ≫ sX)) =
-      (Z'.connectedComponentOpens w).ι ≫ sZ' := by
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ' := by
   rw [baseChangeComponentMap_ι_assoc, baseChangeComponentImmersion_ι_assoc, hi']
 
 /-- **The side of `Z' ×_{X'} T` on a piece.** On the piece of `Z' ×_{X'} T` over `Z'_w`, the
@@ -1024,7 +1024,7 @@ product with the class of the base change of `(g^*𝒩)|_{Z'_w}` to `Z'_w ⟶ V_
 theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_baseChange_cap (k : ℤ)
     (α : chowGroup C (t ≫ (f ≫ sX)) k) :
     haveI := isFiniteLocallyFreeOfRank_toComponent_baseChange i i' g f sq 𝒩 w
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (((𝒩.baseChange i i' g f sq).toComponent i' w).baseChange
           (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
           (X'.homOfLE (baseChangeComponentOpen_le i i' g f w))
@@ -1044,13 +1044,13 @@ theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_baseChange_cap 
           (completedVirtualNormalGysinClass C sZ' (f ≫ sX) i' hi' (𝒩.baseChange i i' g f sq))
           ((componentRank 𝒩.bundle (componentBelow g w) : ℕ) : ℤ)).cap t k α) =
       chowGroupRestrict C (pullback.fst (baseChangeComponentImmersion i i' g f sq w)
-          (t ∣_ baseChangeComponentOpen i i' g f w) ≫ ((Z'.connectedComponentOpens w).ι ≫ sZ'))
+          (t ∣_ baseChangeComponentOpen i i' g f w) ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ'))
         ((pullback.snd i' t ⁻¹ᵁ (t ⁻¹ᵁ componentNeighbourhood i' w)).ι ≫
           (pullback.fst i' t ≫ sZ'))
         (pieceTestMap i i' g f sq w t)
         (by rw [pieceTestMap, pullback.lift_fst_assoc, Scheme.Hom.resLE_comp_ι_assoc])
         (k - (componentRank 𝒩.bundle (componentBelow g w) : ℕ))
-        ((virtualNormalBundleClass C ((Z'.connectedComponentOpens w).ι ≫ sZ')
+        ((virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
           (X'.homOfLE (baseChangeComponentOpen_le i i' g f w) ≫
             ((componentNeighbourhood i' w).ι ≫ (f ≫ sX)))
           (baseChangeComponentImmersion i i' g f sq w)
@@ -1079,14 +1079,14 @@ theorem chowGroupRestrict_piece_completedVirtualNormalGysinClass_baseChange_cap 
     (pullbackSnd_comp_structureMorphism_eq C sZ' (f ≫ sX) i' hi' t) w _
     (componentRank_baseChange i i' g f sq 𝒩 w) k α]
   rw [← chowGroupRestrict_testRestrictionMap_virtualNormalGysinClass_cap C
-    ((Z'.connectedComponentOpens w).ι ≫ sZ') ((componentNeighbourhood i' w).ι ≫ (f ≫ sX))
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ') ((componentNeighbourhood i' w).ι ≫ (f ≫ sX))
     (componentRestriction i' w)
     (componentRestriction_comp_structureMorphism C sZ' (f ≫ sX) i' hi' w)
     ((𝒩.baseChange i i' g f sq).toComponent i' w) _
     (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
     (X'.homOfLE (baseChangeComponentOpen_le i i' g f w))
     (isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w)
-    ((Z'.connectedComponentOpens w).ι ≫ sZ')
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
     (baseChangeComponentImmersion_comp_structureMorphism C sX i i' g f sq sZ' hi' w)
     (t ∣_ componentNeighbourhood i' w) (T.homOfLE (testOpen_le_componentNeighbourhood i i' g f w t))
     (t ∣_ baseChangeComponentOpen i i' g f w) (testOpen_homOfLE_morphismRestrict i i' g f w t),
@@ -1099,10 +1099,10 @@ degree-`r_a` part of `c(Z ⟶ X, 𝒩) ∩ α` read on `Z' ×_{X'} T` is, throug
 `Z'_w ×_{V_w} t⁻¹(V_w)`, the cap product with the class of the base change of `𝒩|_{Z_a}` to
 `Z'_w ⟶ V_w`. -/
 theorem chowGroupRestrict_piece_cap_baseChange_eq (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)) k) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toComponent i (componentBelow g w)).baseChange
           (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-          (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
           (isPullback_baseChangeComponentMap i i' g f sq w)).bundle
         (componentRank 𝒩.bundle (componentBelow g w)) :=
       isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
@@ -1124,13 +1124,13 @@ theorem chowGroupRestrict_piece_cap_baseChange_eq (k : ℤ) (α : chowGroup C (t
             ((componentRank 𝒩.bundle (componentBelow g w) : ℕ) : ℤ)).cap (t ≫ f) k
             (chowGroupCongr C (Category.assoc t f sX).symm k α))) =
       chowGroupRestrict C (pullback.fst (baseChangeComponentImmersion i i' g f sq w)
-          (t ∣_ baseChangeComponentOpen i i' g f w) ≫ ((Z'.connectedComponentOpens w).ι ≫ sZ'))
+          (t ∣_ baseChangeComponentOpen i i' g f w) ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ'))
         ((pullback.snd i' t ⁻¹ᵁ (t ⁻¹ᵁ componentNeighbourhood i' w)).ι ≫
           (pullback.fst i' t ≫ sZ'))
         (pieceTestMap i i' g f sq w t)
         (by rw [pieceTestMap, pullback.lift_fst_assoc, Scheme.Hom.resLE_comp_ι_assoc])
         (k - (componentRank 𝒩.bundle (componentBelow g w) : ℕ))
-        ((virtualNormalBundleClass C ((Z'.connectedComponentOpens w).ι ≫ sZ')
+        ((virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
           (baseChangeComponentMap i i' g f w ≫
             ((componentNeighbourhood i (componentBelow g w)).ι ≫ sX))
           (baseChangeComponentImmersion i i' g f sq w)
@@ -1138,7 +1138,7 @@ theorem chowGroupRestrict_piece_cap_baseChange_eq (k : ℤ) (α : chowGroup C (t
           ((𝒩.toComponent i (componentBelow g w)).baseChange
             (componentRestriction i (componentBelow g w))
             (baseChangeComponentImmersion i i' g f sq w)
-            (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
             (isPullback_baseChangeComponentMap i i' g f sq w))
           (componentRank 𝒩.bundle (componentBelow g w))).cap
           (t ∣_ baseChangeComponentOpen i i' g f w) k
@@ -1163,21 +1163,21 @@ theorem chowGroupRestrict_piece_cap_baseChange_eq (k : ℤ) (α : chowGroup C (t
       (pullback.fst i (t ≫ f) ≫ sZ) (pullbackSnd_comp_structureMorphism_eq C sZ sX i hi (t ≫ f))
       (componentBelow g w) _ rfl k,
     ← chowGroupRestrict_testRestrictionMap_virtualNormalGysinClass_cap C
-      ((Z.connectedComponentOpens (componentBelow g w)).ι ≫ sZ)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z (componentBelow g w))).ι ≫ sZ)
       ((componentNeighbourhood i (componentBelow g w)).ι ≫ sX)
       (componentRestriction i (componentBelow g w))
       (componentRestriction_comp_structureMorphism C sZ sX i hi (componentBelow g w))
       (𝒩.toComponent i (componentBelow g w)) _
-      (baseChangeComponentImmersion i i' g f sq w) (g.resConnectedComponent w)
+      (baseChangeComponentImmersion i i' g f sq w) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w))
       (baseChangeComponentMap i i' g f w) (isPullback_baseChangeComponentMap i i' g f sq w)
-      ((Z'.connectedComponentOpens w).ι ≫ sZ')
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
       (baseChangeComponentImmersion_comp_structureMorphism_base C sX i i' g f sq sZ' hi' w)
       ((t ≫ f) ∣_ componentNeighbourhood i (componentBelow g w))
       (T.homOfLE (testOpen_le_componentNeighbourhood_base i i' g f w t))
       (t ∣_ baseChangeComponentOpen i i' g f w)
       (testOpen_homOfLE_morphismRestrict_base i i' g f w t)]
   · have := isOpenImmersion_testRestrictionMap (componentRestriction i (componentBelow g w))
-      (baseChangeComponentImmersion i i' g f sq w) (g.resConnectedComponent w)
+      (baseChangeComponentImmersion i i' g f sq w) ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w))
       (baseChangeComponentMap i i' g f w) (isPullback_baseChangeComponentMap i i' g f sq w)
       ((t ≫ f) ∣_ componentNeighbourhood i (componentBelow g w))
       (T.homOfLE (testOpen_le_componentNeighbourhood_base i i' g f w t))
@@ -1190,21 +1190,21 @@ theorem chowGroupRestrict_piece_cap_baseChange_eq (k : ℤ) (α : chowGroup C (t
 (`Stacks.Chow.virtualNormalGysinClass_baseChangeComponent`), and so do the restrictions of `α`. -/
 theorem baseChangeComponent_cap_eq (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)) k) :
     haveI := isFiniteLocallyFreeOfRank_toComponent_baseChange i i' g f sq 𝒩 w
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (((𝒩.baseChange i i' g f sq).toComponent i' w).baseChange
           (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
           (X'.homOfLE (baseChangeComponentOpen_le i i' g f w))
           (isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w)).bundle
         (componentRank 𝒩.bundle (componentBelow g w)) :=
       isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toComponent i (componentBelow g w)).baseChange
           (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-          (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
           (isPullback_baseChangeComponentMap i i' g f sq w)).bundle
         (componentRank 𝒩.bundle (componentBelow g w)) :=
       isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
-    (virtualNormalBundleClass C ((Z'.connectedComponentOpens w).ι ≫ sZ')
+    (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
           (X'.homOfLE (baseChangeComponentOpen_le i i' g f w) ≫
             ((componentNeighbourhood i' w).ι ≫ (f ≫ sX)))
           (baseChangeComponentImmersion i i' g f sq w)
@@ -1226,7 +1226,7 @@ theorem baseChangeComponent_cap_eq (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)
               ((t ∣_ componentNeighbourhood i' w) ≫ ((componentNeighbourhood i' w).ι ≫ (f ≫ sX)))
               (t ⁻¹ᵁ componentNeighbourhood i' w).ι
               (by rw [← Category.assoc (t ∣_ _), morphismRestrict_ι, Category.assoc]) k α)) =
-      (virtualNormalBundleClass C ((Z'.connectedComponentOpens w).ι ≫ sZ')
+      (virtualNormalBundleClass C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z' w)).ι ≫ sZ')
           (baseChangeComponentMap i i' g f w ≫
             ((componentNeighbourhood i (componentBelow g w)).ι ≫ sX))
           (baseChangeComponentImmersion i i' g f sq w)
@@ -1234,7 +1234,7 @@ theorem baseChangeComponent_cap_eq (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)
           ((𝒩.toComponent i (componentBelow g w)).baseChange
             (componentRestriction i (componentBelow g w))
             (baseChangeComponentImmersion i i' g f sq w)
-            (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+            ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
             (isPullback_baseChangeComponentMap i i' g f sq w))
           (componentRank 𝒩.bundle (componentBelow g w))).cap
           (t ∣_ baseChangeComponentOpen i i' g f w) k
@@ -1253,17 +1253,17 @@ theorem baseChangeComponent_cap_eq (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)
                 simp only [Category.assoc])
               k (chowGroupCongr C (Category.assoc t f sX).symm k α))) := by
   have := isFiniteLocallyFreeOfRank_toComponent_baseChange i i' g f sq 𝒩 w
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((𝒩.baseChange i i' g f sq).toComponent i' w).baseChange
         (componentRestriction i' w) (baseChangeComponentImmersion i i' g f sq w) (𝟙 _)
         (X'.homOfLE (baseChangeComponentOpen_le i i' g f w))
         (isPullback_baseChangeComponentImmersion_homOfLE i i' g f sq w)).bundle
       (componentRank 𝒩.bundle (componentBelow g w)) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toComponent i (componentBelow g w)).baseChange
         (componentRestriction i (componentBelow g w)) (baseChangeComponentImmersion i i' g f sq w)
-        (g.resConnectedComponent w) (baseChangeComponentMap i i' g f w)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g w)) (baseChangeComponentMap i i' g f w)
         (isPullback_baseChangeComponentMap i i' g f sq w)).bundle
       (componentRank 𝒩.bundle (componentBelow g w)) :=
     isFiniteLocallyFreeOfRank_modulePullback _ _ _ inferInstance
@@ -1354,7 +1354,7 @@ theorem completedBivariantRestriction_completedVirtualNormalGysinClass (C : Chow
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantRestrictionViaSequence C sZ sX i hi f
         (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) =
@@ -1364,7 +1364,7 @@ theorem completedBivariantRestriction_completedVirtualNormalGysinClass (C : Chow
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
   refine completedBivariantSequence_injective C (gysinSystemOfInvertible C) _ _ _ _
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)

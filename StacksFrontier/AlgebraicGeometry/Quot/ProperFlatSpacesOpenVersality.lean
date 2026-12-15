@@ -41,21 +41,23 @@ for a perfect `K`.
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
-  (fibered : (cartesianProperFlatProjection B S hS).IsFiberedInGroupoids)
+  (fibered : (CategoryTheory.Functor.IsFiberedInGroupoids (cartesianProperFlatProjection B S hS)))
   (rsStar : SatisfiesRSStar B S hS (cartesianProperFlatProjection B S hS) fibered)
   [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
 
@@ -95,7 +97,7 @@ def chartFunctorDeformationTheory
         (Under.mk (eqToHom hx ≫ D₂.arrow)),
       ∃ (hzero : g₃₂.kernelMap ≫ g₂₁.kernelMap = 0)
         (hSq : (ShortComplex.mk g₃₂.kernelMap g₂₁.kernelMap hzero).ShortExact)
-        (hmem : B.Contains (Spec (squareZeroRing A D₁.kernel)))
+        (hmem : B.Contains (AlgebraicGeometry.Spec (squareZeroRing A D₁.kernel)))
         (s : A →+* A₁) (ψ : A₂ →+* (squareZeroRing A D₁.kernel : Type u))
         (_hs : g₂₁.ringHom.comp g₃₂.ringHom = s.comp D₃.q)
         (_hψfst : ∀ y : A₂, (ψ y).fst = D₂.q y)
@@ -105,7 +107,7 @@ def chartFunctorDeformationTheory
           (lift₁ : (Under.post (cartesianProperFlatProjection B S hS)).Fiber
             (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M₁)))
           (φ : lift₁.val.right ⟶ lift₂.val.right),
-          B.inclusion.map dMap.left = Spec.map (CommRingCat.ofHom ψ) ∧
+          B.inclusion.map dMap.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ∧
           squareZeroArrow A B S hS toS hA M₁ ≫ dMap = D₂.arrow ∧
           (cartesianProperFlatProjection B S hS).IsStronglyCartesian dMap φ ∧
           lift₁.val.hom ≫ φ = lift₂.val.hom ∧
@@ -157,7 +159,7 @@ theorem isOpenVersality_cartesianProperFlatProjection
         StacksDraft.Perfect.IsPerfect K ∧
           ∀ {Sq : ShortComplex (ModuleCat.{u} P.ring)} (hSq : Sq.ShortExact),
             boundaryMap P.ring K hSq ≫ e₂.hom.app Sq.X₁ = e₁.hom.app Sq.X₃ ≫ T.δ hSq)
-    (U : Over S) (hUft : LocallyOfFiniteType U.hom) (x : CartesianProperFlatSpaces B S hS)
+    (U : Over S) (hUft : AlgebraicGeometry.LocallyOfFiniteType U.hom) (x : CartesianProperFlatSpaces B S hS)
     (hx : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x = U)
     (u₀ : U.left) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt U (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) u₀ x
@@ -175,3 +177,4 @@ end OpenVersality
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

@@ -47,15 +47,17 @@ None of these declarations is registered.
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Deformation.Artin
+open _root_.CategoryTheory Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`Spaces'_{fp, flat, proper}` satisfies hypothesis (4) of Stacks 0CXU**: systems of objects
 over the spectra of an inverse system of algebras with surjective square-zero transition maps are
@@ -70,7 +72,7 @@ theorem isSquareZeroEffective_cartesianProperFlat :
 /-- **Stacks 0D3X, from the diagonal.** Over a locally Noetherian base `S`, if the diagonal of
 `Spaces'_{fp, flat, proper}` is representable by algebraic spaces (Stacks 0D1F), the stack
 satisfies openness of versality. -/
-theorem openVersalityOf_cartesianProperFlat_of_hasRepresentableDiagonal [IsLocallyNoetherian S]
+theorem openVersalityOf_cartesianProperFlat_of_hasRepresentableDiagonal [AlgebraicGeometry.IsLocallyNoetherian S]
     (hΔ : Stack.HasRepresentableDiagonal B S hS (Space.properFlatSpacesStack B S hS)) :
     OpenVersalityOf (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) :=
   openVersalityOf_cartesianProperFlat_of_isSquareZeroEffective B S hS hΔ
@@ -93,7 +95,7 @@ theorem curves_openVersalityOf_specZ_of_hasRepresentableDiagonal
 /-- **The second clause of Stacks 0D59, from the diagonal**: the stack of `S`-curves over a
 Noetherian scheme `S` satisfies openness of versality over `S`, granted that the diagonal of
 `Spaces'_{fp, flat, proper}` over `S` is representable by algebraic spaces (Stacks 0D1F). -/
-theorem curves_openVersalityOf_of_hasRepresentableDiagonal [IsNoetherian S]
+theorem curves_openVersalityOf_of_hasRepresentableDiagonal [AlgebraicGeometry.IsNoetherian S]
     (hΔ : Stack.HasRepresentableDiagonal B S hS (Space.properFlatSpacesStack B S hS)) :
     OpenVersalityOf
       (CostructuredArrow.pre (AlgebraicGeometry.curvesProjection B hZ)
@@ -107,7 +109,7 @@ theorem curves_openVersalityOf_of_hasRepresentableDiagonal [IsNoetherian S]
 /-- **Stacks 0D3X.** The stack `Spaces'_{fp, flat, proper}` of finitely presented, flat and proper
 families of algebraic spaces satisfies openness of versality over any locally Noetherian base
 scheme `S` of the site; in particular over `Spec ℤ` and over any Noetherian scheme. -/
-theorem openVersalityOf_cartesianProperFlat [IsLocallyNoetherian S] :
+theorem openVersalityOf_cartesianProperFlat [AlgebraicGeometry.IsLocallyNoetherian S] :
     OpenVersalityOf (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) :=
   openVersalityOf_cartesianProperFlat_of_hasRepresentableDiagonal B S hS
     (Space.properFlatSpacesStack_hasRepresentableDiagonal B S hS)
@@ -121,7 +123,7 @@ theorem curves_openVersalityOf_specZ :
 
 /-- **Stacks 0D59, second clause.** For a Noetherian scheme `S` of the site, the stack of
 `S`-curves (the base change of Stacks 0D54) satisfies openness of versality over `S`. -/
-theorem curves_openVersalityOf [IsNoetherian S] :
+theorem curves_openVersalityOf [AlgebraicGeometry.IsNoetherian S] :
     OpenVersalityOf
       (CostructuredArrow.pre (AlgebraicGeometry.curvesProjection B hZ)
         (𝟭 B.Schemes) (B.obj hS) ⋙ Over.post B.inclusion) :=
@@ -131,3 +133,4 @@ theorem curves_openVersalityOf [IsNoetherian S] :
 end AlgebraicGeometry
 
 end
+end Stacks

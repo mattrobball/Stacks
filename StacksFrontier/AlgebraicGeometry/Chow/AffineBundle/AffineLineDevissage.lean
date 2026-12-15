@@ -101,7 +101,7 @@ class of a prime cycle of `f^{-1}(Z)` itself. The restriction `f^{-1}(Z) ⟶ Z` 
 reached lies over the generic point of `Z`, because a closed immersion is injective on points and
 both that image and the generic point of `Z` are carried to `f x`. -/
 private theorem mem_range_primeCycle_comapRestrict (C : ChowSituation.{u}) (j : ℤ)
-    (hdom : ∀ (Y : Scheme.{u}) [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
+    (hdom : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
       schemeDeltaDimension C sY = (n : EInt) →
       (∀ (B : Scheme.{u}) (sB : B ⟶ C.S) [LocallyOfFiniteType sB],
         schemeDeltaDimension C sB < (n : EInt) →
@@ -150,7 +150,7 @@ private theorem mem_range_primeCycle_comapRestrict (C : ChowSituation.{u}) (j : 
         (relativeDimension_comapRestrict
           (integralComponentAt ((𝔸(ULift.{u} (Fin 1); B) ↘ B).base x))
           (𝔸(ULift.{u} (Fin 1); B) ↘ B) (relativeDimension_affineSpaceOver B 1)) j).range := by
-  let _ : IsIntegral
+  let _ : AlgebraicGeometry.IsIntegral
       (integralComponentAt ((𝔸(ULift.{u} (Fin 1); B) ↘ B).base x)).subscheme :=
     isIntegral_integralComponentAt _
   -- the point `x` lies in the inverse image of the closure of its image
@@ -240,7 +240,7 @@ delta-dimension `d` the problem is reduced to prime cycles
 induction hypothesis: the integral closed subscheme attached to a point of the base is a closed
 subscheme of it and so has delta-dimension at most `d`. -/
 private theorem key (C : ChowSituation.{u}) (j : ℤ)
-    (hdom : ∀ (Y : Scheme.{u}) [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
+    (hdom : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
       schemeDeltaDimension C sY = (n : EInt) →
       (∀ (B : Scheme.{u}) (sB : B ⟶ C.S) [LocallyOfFiniteType sB],
         schemeDeltaDimension C sB < (n : EInt) →
@@ -295,7 +295,7 @@ such a subscheme is irreducible, hence of finite delta-dimension
 delta-dimension has finite delta-dimension too, and `Stacks.Chow.key` supplies the surjectivity
 over it that `Stacks.Chow.mem_range_primeCycle_comapRestrict` asks for. -/
 theorem flatPullbackChow_surjective_affineLineOver_of_dominant (C : ChowSituation.{u}) (j : ℤ)
-    (hdom : ∀ (Y : Scheme.{u}) [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
+    (hdom : ∀ (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (n : ℤ),
       schemeDeltaDimension C sY = (n : EInt) →
       (∀ (B : Scheme.{u}) (sB : B ⟶ C.S) [LocallyOfFiniteType sB],
         schemeDeltaDimension C sB < (n : EInt) →

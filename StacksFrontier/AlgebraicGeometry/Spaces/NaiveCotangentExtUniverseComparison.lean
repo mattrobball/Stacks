@@ -45,6 +45,7 @@ the universe `u` is an equivalence.  Every step is `R`-linear.
   exported as a declaration of its own.
 -/
 
+namespace Stacks
 attribute [local instance high] AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 attribute [local instance high]
@@ -58,13 +59,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Global functions on the model -/
 
@@ -232,7 +234,7 @@ theorem moduleFinite_naiveCotangentExt_of_moduleFinite_modelHom
     letI : Linear R (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property))) :=
       Stacks.SheafOfModules.linearOver _ φ
-    Module.Finite R (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    Module.Finite R (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
       ((DerivedCategory.singleFunctor _ 0).obj (Stacks.SheafOfModules.uliftUnit.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))) i) := by
   let := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
@@ -301,8 +303,8 @@ theorem moduleFinite_naiveCotangentExt_of_moduleFinite_modelHom
   have : (((DerivedCategory.singleFunctor (RestrictedModelModules B S hS X) 0).obj
       Om)⟦i⟧).IsGE (-i) :=
     DerivedCategory.TStructure.t.isGE_shift _ 0 i (-i) (by omega)
-  have hU := U.mapDerivedCategory_map_bijective_of_isGE (DerivedCategory.Q.obj NLm)
-    (((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) (-i)
+  have hU := (CategoryTheory.Functor.mapDerivedCategory_map_bijective_of_isGE U (DerivedCategory.Q.obj NLm)
+    (((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) (-i))
   let e3 := LinearEquiv.ofBijective (UD.mapLinearMap R :
     (DerivedCategory.Q.obj NLm ⟶ ((DerivedCategory.singleFunctor _ 0).obj Om)⟦i⟧) →ₗ[R] _) hU
   -- step 2: the restriction of `NL_{X/Y}` and of the unit to the model
@@ -332,3 +334,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

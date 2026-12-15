@@ -33,15 +33,17 @@ This is the resolution `Y ⟶ Spec(A)` on which the proof of the second sentence
   blowup chain of [Stacks, Tag 0BGE] for such an `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A Noetherian local ring with a dualizing module isomorphic to the ring is Gorenstein.**
 The dualizing module placed in some degree `n` is a dualizing complex; replacing it by `A` and
@@ -70,8 +72,8 @@ at its maximal ideal and completing the integral closure at the extended ideal g
 rings (`Stacks.LocalCohomology.adicCompletionRingEquivCongr`), and a local normal ring is a
 domain. -/
 theorem isNormalDomain_adicCompletion_of_isResolution (A : Type u) [CommRing A]
-    [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (hf : IsResolution f) :
+    [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f) :
     IsNormalDomain (AdicCompletion (maximalIdeal A) A) := by
   have hN := isNormalRing_adicCompletion_integralClosure_of_regular_alteration A X f
     (isAlteration_of_isResolution hf) hf.2
@@ -98,14 +100,14 @@ is Gorenstein, which are the remaining hypotheses of [Stacks, Tag 0BGE]. -/
 theorem exists_singularPointBlowupChain_isRegular_of_iso_dualizingModule (A : Type u)
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hnagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
-    (hrational : DefinesRationalSingularity A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+    (hrational : DefinesRationalSingularity A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (hf : IsResolution f) (ωA : ModuleCat.{u} A)
     (hωA : Stacks.Duality.IsDualizingRingModule A ωA) (e : ωA ≅ ModuleCat.of A A) :
-    ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of A)),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       SingularPointBlowupChain (fun W => IsNormal W ∧ (singularLocus W).Finite ∧
           ∀ w ∈ singularLocus W, ∃ S : RationalDoublePointSituation.{u},
             Nonempty (S.A ≃+* W.presheaf.stalk w))
-        (Spec (.of A)) Y g ∧ IsRegular Y :=
+        (AlgebraicGeometry.Spec (.of A)) Y g ∧ IsRegular Y :=
   exists_singularPointBlowupChain_isRegular_of_definesRationalSingularity A hnagata hdim
     hrational (isNormalDomain_adicCompletion_of_isResolution A f hf)
     (isGorensteinLocalRing_of_iso_dualizingModule A ωA hωA e)
@@ -113,3 +115,4 @@ theorem exists_singularPointBlowupChain_isRegular_of_iso_dualizingModule (A : Ty
 end AlgebraicGeometry
 
 end
+end Stacks

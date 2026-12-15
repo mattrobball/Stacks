@@ -56,19 +56,21 @@ of Tag 07RN; the induction over a finite affine cover is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks Stacks.GluedStep Stacks.StageSubalgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
   Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
 
 section Pushdown
 
-variable {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ Scheme.{u}} (W : ∀ a, (Dv.obj a).Opens)
+variable {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} (W : ∀ a, (Dv.obj a).Opens)
   (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a) (k₁ : K)
 
 /-- A compatible family of opens, restricted to the stages above one of them. -/
@@ -85,12 +87,12 @@ lemma laterW_compatible ⦃a b : (↥(Set.Ici k₁))ᵒᵈ⦄ (v : a ⟶ b) :
 lemma bot_le_Ici (k : ↥(Set.Ici k₁)) : (⟨k₁, le_rfl⟩ : ↥(Set.Ici k₁)) ≤ k := k.property
 
 /-- The models of the overlap over the shrunk index. -/
-@[reducible] noncomputable def laterMdl : (↥(Set.Ici k₁))ᵒᵈ ⥤ Scheme.{u} :=
+@[reducible] noncomputable def laterMdl : (↥(Set.Ici k₁))ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} :=
   mdl (Dv := laterDiagram Dv k₁) (laterW W k₁) (laterW_compatible W hW k₁)
 
 /-- The transition morphisms of the models of the overlap over the shrunk index are affine. -/
-instance isAffineHom_laterMdl_map [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)]
-    {a b : (↥(Set.Ici k₁))ᵒᵈ} (v : a ⟶ b) : IsAffineHom ((laterMdl W hW k₁).map v) :=
+instance isAffineHom_laterMdl_map [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)]
+    {a b : (↥(Set.Ici k₁))ᵒᵈ} (v : a ⟶ b) : AlgebraicGeometry.IsAffineHom ((laterMdl W hW k₁).map v) :=
   isAffineHom_compatibleOpensDiagram_map _ (laterW_compatible W hW k₁) v
 
 variable {n : ℕ} (f₁ : Fin n → Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁), ⊤))
@@ -109,18 +111,18 @@ lemma basicOpen_laterFam (k : ↥(Set.Ici k₁)) (l : Fin n) :
       (laterMdl W hW k₁).map
           (homOfLE (OrderDual.toDual_le_toDual.mpr (bot_le_Ici k₁ k))) ⁻¹ᵁ
         ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l) :=
-  (Scheme.preimage_basicOpen_top ((laterMdl W hW k₁).map
+  (AlgebraicGeometry.Scheme.preimage_basicOpen_top ((laterMdl W hW k₁).map
     (homOfLE (OrderDual.toDual_le_toDual.mpr (bot_le_Ici k₁ k)))) (f₁ l)).symm
 
 /-- **The standard opens of the pushed charting family are affine.** -/
-lemma isAffineOpen_basicOpen_laterFam [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)]
-    (haff₁ : ∀ l, IsAffineOpen
+lemma isAffineOpen_basicOpen_laterFam [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)]
+    (haff₁ : ∀ l, AlgebraicGeometry.IsAffineOpen
       (((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l)))
     (k : ↥(Set.Ici k₁)) (l : Fin n) :
-    IsAffineOpen (((laterMdl W hW k₁).obj (OrderDual.toDual k)).basicOpen
+    AlgebraicGeometry.IsAffineOpen (((laterMdl W hW k₁).obj (OrderDual.toDual k)).basicOpen
       (laterFam W hW k₁ f₁ k l)) :=
-  Eq.mpr (congrArg IsAffineOpen (basicOpen_laterFam W hW k₁ f₁ k l))
-    (@IsAffineOpen.preimage _ _ _ (haff₁ l) ((laterMdl W hW k₁).map
+  Eq.mpr (congrArg AlgebraicGeometry.IsAffineOpen (basicOpen_laterFam W hW k₁ f₁ k l))
+    (@AlgebraicGeometry.IsAffineOpen.preimage _ _ _ (haff₁ l) ((laterMdl W hW k₁).map
       (homOfLE (OrderDual.toDual_le_toDual.mpr (bot_le_Ici k₁ k))))
       (isAffineHom_laterMdl_map W hW k₁ _))
 
@@ -143,19 +145,19 @@ end Pushdown
 section LaterCone
 
 variable {K : Type u} [Preorder K] [Nonempty K] [IsDirected K (· ≤ ·)]
-  {Dv : Kᵒᵈ ⥤ Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)]
-  {S : Scheme.{u}} {V Y : S.Opens}
-  (pv : (Functor.const Kᵒᵈ).obj (V : Scheme.{u}) ⟶ Dv)
+  {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)]
+  {S : AlgebraicGeometry.Scheme.{u}} {V Y : S.Opens}
+  (pv : (Functor.const Kᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ Dv)
   (W : ∀ a, (Dv.obj a).Opens)
   (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a)
   (hT : ∀ a, pv.app a ⁻¹ᵁ W a = V.ι ⁻¹ᵁ Y) (k₁ : K)
 
 /-- The given cone over the stages, restricted to the stages above `k₁`. -/
 @[reducible] noncomputable def laterPv :
-    (Functor.const ((↥(Set.Ici k₁))ᵒᵈ)).obj (V : Scheme.{u}) ⟶ laterDiagram Dv k₁ :=
-  ((Cone.mk (V : Scheme.{u}) pv).whisker (laterStages k₁).monotone.dual.functor).π
+    (Functor.const ((↥(Set.Ici k₁))ᵒᵈ)).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ laterDiagram Dv k₁ :=
+  ((Cone.mk (V : AlgebraicGeometry.Scheme.{u}) pv).whisker (laterStages k₁).monotone.dual.functor).π
 
-omit [Nonempty K] [IsDirected K (· ≤ ·)] [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)] in
+omit [Nonempty K] [IsDirected K (· ≤ ·)] [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)] in
 include hT in
 /-- The restricted family still cuts the overlap out of the vertex. -/
 lemma laterT (a : (↥(Set.Ici k₁))ᵒᵈ) :
@@ -176,7 +178,7 @@ filtered colimit of the sections of its models over the stages above `k₁`. -/
 noncomputable def isColimit_Γ_mapCocone_laterCw (hovl : IsLimit (cw pv W hW hT))
     (hWc : ∀ a : Kᵒᵈ, IsCompact ((W a : (Dv.obj a).Opens) : Set (Dv.obj a)))
     (hqs : ∀ a : Kᵒᵈ, QuasiSeparatedSpace (Dv.obj a)) :
-    IsColimit (Scheme.Γ.mapCocone (cw (laterPv pv k₁) (laterW W k₁)
+    IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone (cw (laterPv pv k₁) (laterW W k₁)
       (laterW_compatible W hW k₁) (laterT pv W hT k₁)).op) :=
   have : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
@@ -184,20 +186,20 @@ noncomputable def isColimit_Γ_mapCocone_laterCw (hovl : IsLimit (cw pv W hW hT)
     compactSpace_compatibleOpensDiagram_obj _ (laterW_compatible W hW k₁) fun _ ↦ hWc _
   have : ∀ a, QuasiSeparatedSpace ((laterMdl W hW k₁).obj a) :=
     quasiSeparatedSpace_compatibleOpensDiagram_obj _ (laterW_compatible W hW k₁) fun _ ↦ hqs _
-  (nonempty_isColimit_Γ_mapCocone _ _ (isLimit_laterCw pv W hW hT k₁ hovl)).some
+  (AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone _ _ (isLimit_laterCw pv W hW hT k₁ hovl)).some
 
 end LaterCone
 
 section LaterFam
 
 /-- **The pushed charting family still lifts the chosen sections of the affine open.** -/
-lemma tau_laterFam {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ Scheme.{u}}
-    {S : Scheme.{u}} {V Y : S.Opens}
-    (pv : (Functor.const Kᵒᵈ).obj (V : Scheme.{u}) ⟶ Dv)
+lemma tau_laterFam {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}}
+    {S : AlgebraicGeometry.Scheme.{u}} {V Y : S.Opens}
+    (pv : (Functor.const Kᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ Dv)
     (W : ∀ a, (Dv.obj a).Opens)
     (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a)
     (hT : ∀ a, pv.app a ⁻¹ᵁ W a = V.ι ⁻¹ᵁ Y) (k₁ : K) {n : ℕ}
-    (g : Fin n → Γ((Y : Scheme.{u}), ⊤))
+    (g : Fin n → Γ((Y : AlgebraicGeometry.Scheme.{u}), ⊤))
     (f₁ : Fin n → Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁), ⊤))
     (hf₁ : ∀ l, (tau pv W hW hT).app (op (OrderDual.toDual k₁)) (f₁ l) =
       str (V := V) (Y := Y) (g l))
@@ -211,7 +213,7 @@ lemma tau_laterFam {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ Scheme.{u}}
       (laterT pv W hT k₁)) k l).trans (hf₁ l)
 
 /-- **The pushed charting family is stagewise compatible.** -/
-lemma map_laterFam {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ Scheme.{u}}
+lemma map_laterFam {K : Type u} [Preorder K] {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}}
     (W : ∀ a, (Dv.obj a).Opens)
     (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a) (k₁ : K) {n : ℕ}
     (f₁ : Fin n → Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁), ⊤))
@@ -225,10 +227,10 @@ end LaterFam
 
 /-- An approximation over a system restricted along a cofinal map yields one over the system. -/
 private theorem exists_approximation_of_whisker {I K : Type u} [Preorder I] [Preorder K]
-    {D : Iᵒᵈ ⥤ Scheme.{u}} (E : K →o I) (hE : ∀ i, ∃ k, i ≤ E k) {S : Scheme.{u}}
-    {U : S.Opens} {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+    {D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} (E : K →o I) (hE : ∀ i, ∃ k, i ≤ E k) {S : AlgebraicGeometry.Scheme.{u}}
+    {U : S.Opens} {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (h : ∃ A : Scheme.FiniteTypeApproximation (E.monotone.dual.functor ⋙ D) S U
-      ((Cone.mk (U : Scheme.{u}) p).whisker E.monotone.dual.functor).π,
+      ((Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p).whisker E.monotone.dual.functor).π,
       ∀ k, ∃ j : A.indexType, k ≤ A.index j) :
     ∃ A : Scheme.FiniteTypeApproximation D S U p, ∀ i, ∃ j : A.indexType, i ≤ A.index j :=
   let ⟨A, hA⟩ := h
@@ -239,28 +241,28 @@ shrink of the index: restrict to the stages above `k₁`, push the charting fami
 transition morphisms, and apply `Stacks.GluedStep.exists_approximation`. -/
 theorem exists_approximation_of_lateStage {K : Type u} [Preorder K] [Nonempty K]
     [IsDirected K (· ≤ ·)]
-    {Dv : Kᵒᵈ ⥤ Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)]
-    [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))]
-    [∀ a, QuasiCompact (terminal.from (Dv.obj a))]
-    {S : Scheme.{u}} {V Y : S.Opens} [IsAffine (Y : Scheme.{u})]
-    (pv : (Functor.const Kᵒᵈ).obj (V : Scheme.{u}) ⟶ Dv)
+    {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)]
+    [∀ a, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Dv.obj a))]
+    [∀ a, AlgebraicGeometry.QuasiCompact (terminal.from (Dv.obj a))]
+    {S : AlgebraicGeometry.Scheme.{u}} {V Y : S.Opens} [AlgebraicGeometry.IsAffine (Y : AlgebraicGeometry.Scheme.{u})]
+    (pv : (Functor.const Kᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ Dv)
     (W : ∀ a, (Dv.obj a).Opens)
     (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a)
     (hT : ∀ a, pv.app a ⁻¹ᵁ W a = V.ι ⁻¹ᵁ Y)
     (hWc : ∀ a : Kᵒᵈ, IsCompact ((W a : (Dv.obj a).Opens) : Set (Dv.obj a)))
     (hqs : ∀ a : Kᵒᵈ, QuasiSeparatedSpace (Dv.obj a))
     (hS : V ⊔ Y = ⊤)
-    (hpv : IsLimit (Cone.mk (V : Scheme.{u}) pv))
+    (hpv : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) pv))
     (hovl : IsLimit (cw pv W hW hT))
-    {n : ℕ} (g : Fin n → Γ((Y : Scheme.{u}), ⊤))
-    (hin : ∀ l, (Y : Scheme.{u}).basicOpen (g l) ≤
+    {n : ℕ} (g : Fin n → Γ((Y : AlgebraicGeometry.Scheme.{u}), ⊤))
+    (hin : ∀ l, (Y : AlgebraicGeometry.Scheme.{u}).basicOpen (g l) ≤
       (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)).opensRange)
     (hgcov : (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)).opensRange ≤
-      ⨆ l, (Y : Scheme.{u}).basicOpen (g l))
+      ⨆ l, (Y : AlgebraicGeometry.Scheme.{u}).basicOpen (g l))
     (k₁ : K) (f₁ : Fin n → Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁), ⊤))
     (hf₁ : ∀ l, (tau pv W hW hT).app (op (OrderDual.toDual k₁)) (f₁ l) =
       str (V := V) (Y := Y) (g l))
-    (haff₁ : ∀ l, IsAffineOpen
+    (haff₁ : ∀ l, AlgebraicGeometry.IsAffineOpen
       (((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l)))
     (hcov₁ : ⨆ l, ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l) = ⊤) :
     ∃ A : Scheme.FiniteTypeApproximation Dv S V pv,
@@ -268,7 +270,7 @@ theorem exists_approximation_of_lateStage {K : Type u} [Preorder K] [Nonempty K]
   classical
   have hne₂ : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have hdir₂ : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
-  have hpv₂ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv pv k₁)) :=
+  have hpv₂ : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) (laterPv pv k₁)) :=
     isLimitWhiskerOfCofinal (laterStages k₁) (exists_le_laterStages k₁) hpv
   refine exists_approximation_of_whisker (laterStages k₁) (exists_le_laterStages k₁) ?_
   exact Stacks.GluedStep.exists_approximation (laterPv pv k₁)
@@ -285,17 +287,17 @@ affine transition morphisms whose limit is a quasi-compact open `V` of a quasi-s
 `S` extends to a system approximating `S`, as soon as `V` together with one affine open covers
 `S`.  The index of the extended system projects cofinally to the original one. -/
 theorem exists_finiteTypeApproximation_of_sup_affine {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-    [∀ i, QuasiCompact (terminal.from (D.obj i))]
-    {S : Scheme.{u}} [QuasiSeparatedSpace S] (V Y : S.Opens) [CompactSpace (V : Scheme.{u})]
-    (hY : IsAffineOpen Y) (hS : V ⊔ Y = ⊤)
-    (p : (Functor.const Iᵒᵈ).obj (V : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (V : Scheme.{u}) p)) :
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+    [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+    {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S] (V Y : S.Opens) [CompactSpace (V : AlgebraicGeometry.Scheme.{u})]
+    (hY : AlgebraicGeometry.IsAffineOpen Y) (hS : V ⊔ Y = ⊤)
+    (p : (Functor.const Iᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) p)) :
     ∃ A : Scheme.FiniteTypeApproximation D S V p, ∀ i : I, ∃ j : A.indexType, i ≤ A.index j := by
   classical
-  have hYaff : IsAffine (Y : Scheme.{u}) := hY
+  have hYaff : AlgebraicGeometry.IsAffine (Y : AlgebraicGeometry.Scheme.{u}) := hY
   -- the overlap descends to a compatible family of quasi-compact opens
   obtain ⟨i₀, V₀, hV₀c, hV₀⟩ := exists_stage_preimage_eq_inf D V p hp Y hY.isCompact
   have hne₁ : Nonempty ↥(Set.Ici i₀) := Stacks.Order.nonempty_Ici i₀
@@ -304,7 +306,7 @@ theorem exists_finiteTypeApproximation_of_sup_affine {I : Type u} [Preorder I] [
     fun _ ↦ quasiSeparatedSpace_of_locallyOfFiniteType_terminal _
   have hT₁ : ∀ a, (laterPv p i₀).app a ⁻¹ᵁ laterPreimage D V₀ a = V.ι ⁻¹ᵁ Y :=
     laterPreimage_preimage_eq D V p V₀ hV₀
-  have hpv₁ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv p i₀)) :=
+  have hpv₁ : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) (laterPv p i₀)) :=
     isLimitWhiskerOfCofinal (laterStages i₀) (exists_le_laterStages i₀) hp
   have hovl₁ : IsLimit (cw (laterPv p i₀) (laterPreimage D V₀)
       (laterPreimage_compatible D V₀) hT₁ (Y := Y)) :=
@@ -317,8 +319,8 @@ theorem exists_finiteTypeApproximation_of_sup_affine {I : Type u} [Preorder I] [
   have hmqs₁ : ∀ a, QuasiSeparatedSpace ((mdl (Dv := laterDiagram D i₀) (laterPreimage D V₀)
       (laterPreimage_compatible D V₀)).obj a) :=
     quasiSeparatedSpace_compatibleOpensDiagram_obj _ (laterPreimage_compatible D V₀) hqs₁
-  have hzc : CompactSpace ((V ⊓ Y : S.Opens) : Scheme.{u}) :=
-    Scheme.compactSpace_of_isLimit _ _ hovl₁
+  have hzc : CompactSpace ((V ⊓ Y : S.Opens) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.Scheme.compactSpace_of_isLimit _ _ hovl₁
   -- the finite family of sections of the affine open whose standard opens cover the overlap
   obtain ⟨n, g, hin, hgcov⟩ :=
     exists_fin_basicOpen_le_opensRange (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y))
@@ -332,3 +334,4 @@ theorem exists_finiteTypeApproximation_of_sup_affine {I : Type u} [Preorder I] [
     g hin hgcov (OrderDual.ofDual j₁) f₁ hf₁ haff₁ hcov₁
 
 end AlgebraicGeometry
+end Stacks

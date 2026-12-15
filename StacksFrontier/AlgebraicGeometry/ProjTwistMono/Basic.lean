@@ -158,10 +158,10 @@ generated in degree one: the domain of definition lies in the target's degree-on
 and the twists are invertible after restriction to any open of the ratio locus. -/
 theorem isInvertible_target (ψ : 𝒜 →+*ᵍ ℬ)
     (hgen : Algebra.adjoin (𝒜 0) (𝒜 1 : Set A) = ⊤) (n : ℤ) :
-    SheafOfModules.IsInvertible (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.presheaf
+    Stacks.SheafOfModules.IsInvertible (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.presheaf
       (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (ProjShared.mapDomain 𝒜 ℬ ψ).ι).obj
-        (twistingSheaf ℬ n)) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := by
   have h1 : ((1 : ℕ) : ℤ) * n = n := by rw [Nat.cast_one, one_mul]
   exact h1 ▸ GoodOpenClose.isInvertible_pullback_twistingSheaf_of_le_ratioLocus ℬ
     (mapDomain_le_ratioLocus_one 𝒜 ℬ ψ hgen) n
@@ -181,10 +181,10 @@ epimorphism result is stated on the same term. -/
 theorem isIso_projMapData_twistMap_of_isInvertible_source (ψ : 𝒜 →+*ᵍ ℬ)
     (hψ : ∀ᶠ d : ℕ in atTop, Function.Surjective (GradedRingHom.gradedAddHom ψ d))
     (hgen : Algebra.adjoin (𝒜 0) (𝒜 1 : Set A) = ⊤) (n : ℤ)
-    (hsrc : SheafOfModules.IsInvertible (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.presheaf
+    (hsrc : Stacks.SheafOfModules.IsInvertible (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.presheaf
       (ProjShared.mapDomain 𝒜 ℬ ψ).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (ProjTwistCompare.projMapData 𝒜 ℬ ψ).hom).obj
-        (twistingSheaf 𝒜 n))) :
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))) :
     IsIso ((ProjTwistCompare.projMapData 𝒜 ℬ ψ).twistMap n) := by
   have := hsrc
   have := isInvertible_target 𝒜 ℬ ψ hgen n

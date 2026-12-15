@@ -30,21 +30,24 @@ locality for a coarser precoverage is the weaker statement, so nothing beyond th
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reducedness of schemes is local for the étale precoverage, the étale precoverage being
 contained in the smooth one. -/
 public instance isReduced_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsReduced X)
-      Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le
-    (Scheme.precoverage_mono (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-      (Q := (@Smooth.{u} : MorphismProperty Scheme.{u})) (fun _ _ f hf => by
-      have : Etale f := hf
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) (fun _ _ f hf => by
+      have : AlgebraicGeometry.Etale f := hf
       exact inferInstance))
 
 end AlgebraicGeometry
+end Stacks

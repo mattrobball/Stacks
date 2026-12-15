@@ -64,9 +64,11 @@ divided powers vanish and lie in the range for that reason rather than by transp
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -295,3 +297,4 @@ end Lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

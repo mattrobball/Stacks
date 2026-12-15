@@ -63,9 +63,10 @@ that universal property.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' v'' u'' v₃ u₃
 
@@ -184,7 +185,7 @@ theorem restrictForkMap_transpose {Ai : Dd ⥤ T} {As : T ⥤ Dd} (adjA : Ai ⊣
   have hR : (adjm.comp adjf).homEquiv (Ai.obj G) (Rn.obj F) (ν.app (Ai.obj G) ≫ z) =
       adjn.homEquiv (Ai.obj G) (Rn.obj F) z ≫
         (conjugateEquiv adjn (adjm.comp adjf) ν).app (Rn.obj F) :=
-    Adjunction.homEquiv_comp_conjugateEquiv adjn (adjm.comp adjf) ν (Ai.obj G) (Rn.obj F) z
+    CategoryTheory.Adjunction.homEquiv_comp_conjugateEquiv adjn (adjm.comp adjf) ν (Ai.obj G) (Rn.obj F) z
   refine ((adjm.comp adjf).homEquiv (Ai.obj G) (Rn.obj F)).injective ?_
   rw [hL, hR]
   refine (adjA.homEquiv G (Gm.obj (Gf.obj (Rn.obj F)))).injective ?_
@@ -197,6 +198,7 @@ end MorphismOfTopoi
 /-! ### Limits of a cosimplicial object -/
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {A : Type u} [Category.{v} A] (X : SimplexCategory ⥤ A)
 
@@ -784,3 +786,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

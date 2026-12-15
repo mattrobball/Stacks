@@ -44,6 +44,7 @@ The statement about minimal primes is obtained from `Ideal.radical_minimalPrimes
 ideal of nilpotents does not change the radical, because `I ≤ nilradical R ≤ J.radical`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -67,7 +68,7 @@ def RingEquiv.quotientNilradical {S : Type*} [CommRing S] (e : R ≃+* S) :
 `e x`. -/
 @[simp]
 theorem RingEquiv.quotientNilradical_mk {S : Type*} [CommRing S] (e : R ≃+* S) (x : R) :
-    e.quotientNilradical (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (e x) :=
+    (quotientNilradical e (Ideal.Quotient.mk _ x)) = Ideal.Quotient.mk _ (e x) :=
   rfl
 
 /-- **Contraction along a quotient by nilpotents is an order isomorphism of spectra.** If
@@ -171,3 +172,4 @@ theorem Ideal.exists_mem_minimalPrimes_map_quotientMk_height_eq {I : Ideal R}
     rw [← Ideal.height_comap_quotientMk_of_le_nilradical hI, hcomap, hph]
 
 end
+end Stacks

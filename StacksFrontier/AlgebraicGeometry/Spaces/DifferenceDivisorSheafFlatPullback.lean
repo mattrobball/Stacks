@@ -41,13 +41,15 @@ map `j^*𝓘_D ⟶ 𝓘_{j⁻¹D}` an isomorphism (Stacks 04CQ); the inverse ima
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SheafOfModules.Invertible
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SheafOfModules.Invertible
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PullbackSheafTensor
 
@@ -146,3 +148,4 @@ theorem nonempty_modulePullback_differenceDivisorSheaf_iso {X Y : AlgebraicSpace
     tensorProductIso (structureCommRings B S hS X) (structureRingSheaf B S hS X).property eA eN⟩
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -36,7 +36,8 @@ analogous statement for ph coverings, `AlgebraicGeometry.isPHCovering_tfae`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -85,3 +86,4 @@ public theorem isHCovering_tfae {T : Scheme.{u}} {I : Type v} [Small.{u} I]
   · exact h₃.trans ((hph.out 3 1).trans h₁.symm)
 
 end AlgebraicGeometry
+end Stacks

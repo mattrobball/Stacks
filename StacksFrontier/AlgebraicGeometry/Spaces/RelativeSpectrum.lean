@@ -71,19 +71,21 @@ When `𝒜` is bounded, so that its relative spectrum already exists inside the 
 * [Stacks Project, Tag 03FP](https://stacks.math.columbia.edu/tag/03FP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A bound on the sections of a sheaf of algebras -/
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A cardinal bounding the sections of a sheaf of algebras over every étale chart.** The small
@@ -105,7 +107,7 @@ end AlgebraSheaf
 
 /-! ### The size of the extension of an algebra to an enlarged site -/
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The extension of an algebra to an enlarged site has fewer sections than the larger cutoff**,
@@ -306,3 +308,4 @@ theorem existsUnique_iso_relativeSpectrum (A : QuasicoherentAlgebra B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

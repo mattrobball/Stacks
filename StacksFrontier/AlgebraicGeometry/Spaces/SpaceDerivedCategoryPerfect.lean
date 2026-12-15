@@ -21,6 +21,7 @@ For an algebraic space `X`, this module defines perfectness of an object of
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -29,13 +30,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object `E` of `D(𝒪_X)` on the small étale site of an algebraic space `X` is perfect, at the
 standard model `spaceHasDerivedCategory X`. -/
@@ -44,3 +46,5 @@ abbrev spaceIsPerfect (X : AlgebraicSpaces B S hS) (E : spaceDerivedCategory B S
   (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E
 
 end AlgebraicGeometry.Space
+end
+end Stacks

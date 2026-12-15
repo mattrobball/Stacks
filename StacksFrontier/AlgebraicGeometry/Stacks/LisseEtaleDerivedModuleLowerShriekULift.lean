@@ -28,15 +28,17 @@ second construction (which agrees with that of the first,
   `Λ H^p(Lg_! H) ≅ H^p(Lg_!(Λ H))`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Stack.LisseEtale.hasPointwiseLeftDerivedFunctor_moduleLowerShriek_standard
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -44,10 +46,10 @@ attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
   isContinuous_inclusion_topology' isCocontinuous_inclusion_topology'
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
   preservesCoveringPullbacks_inclusion preservesCoveringPullbacks_inclusion_topology
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The raising `Λ` of the universe of the sections of sheaves of modules on the lisse-étale site,
@@ -107,17 +109,17 @@ theorem nonempty_uliftHomologyDerivedModuleLowerShriekIso
   have : EssentiallySmall.{u + 1} (LisseEtale.{u, w} B S hS 𝒳) :=
     essentiallySmall_lisseEtale.{u, w} B S hS 𝒳
   have : HasSheafify (topology.{u, w} B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : (topology.{u, w} B S hS 𝒳).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have : HasSheafify (subsiteTopology B S hS 𝒳.val.val.p (etaleTopology B)
       (smoothObject.{u, w} B S hS 𝒳)) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : (subsiteTopology B S hS 𝒳.val.val.p (etaleTopology B)
       (smoothObject.{u, w} B S hS 𝒳)).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have : HasSheafify (ambientTopology B S hS 𝒳) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have : (ambientTopology B S hS 𝒳).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   let := abelianEtaleModules B S hS 𝒳
@@ -153,3 +155,4 @@ theorem nonempty_uliftHomologyDerivedModuleLowerShriekIso
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

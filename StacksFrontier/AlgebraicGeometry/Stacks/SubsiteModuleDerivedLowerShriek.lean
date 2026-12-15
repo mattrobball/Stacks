@@ -100,12 +100,14 @@ whose hypotheses are `UnivLE` and hold here.
 * [Stacks Project, Tag 0D6X](https://stacks.math.columbia.edu/tag/0D6X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -113,9 +115,9 @@ universe u w
 
 section Subsite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : Type (u + 1)} [Category.{u} X] (p : X ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
 
 /-- The sheaf of rings on the site of **Stacks 06TP** over which the sheaves of modules are
@@ -200,7 +202,7 @@ theorem subsiteLowerShriekModulesAcyclic
   have : p.IsFibered := hp.isFibered
   have : HasPullbacks X :=
     @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _} {f g} =>
-      p.hasPullback_of_forall_isStronglyCartesian hcart f g
+      (CategoryTheory.Functor.hasPullback_of_forall_isStronglyCartesian p hcart f g)
   set J := subsiteTopology B S hS p τ P with hJ
   set ι := P.ι with hι
   set Cov : ∀ U : P.FullSubcategory,
@@ -339,7 +341,7 @@ end Subsite
 
 namespace FlatFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
@@ -465,7 +467,7 @@ end FlatFppf
 
 namespace LisseEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
@@ -594,3 +596,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

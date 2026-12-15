@@ -60,17 +60,19 @@ of the transported module are read off its finite presentation.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -126,8 +128,8 @@ def baseChangeHom' (hst : ModulePullbackStabilityOfFinitePresentation B S hS) (g
     {A A' : CoherentObject (D.baseChange g)} (m : CoherentHom A A') :
     CoherentHom (D.baseChangeObject' hst g A) (D.baseChangeObject' hst g A') where
   base := (D.overBase g).map m.base
-  fibre := Functor.conjFibre (D.baseChangeModuleSquare g m.base) m.fibre
-  isIso_fibre := Functor.isIso_conjFibre (D.baseChangeModuleSquare g m.base) m.fibre
+  fibre := CategoryTheory.Functor.conjFibre (D.baseChangeModuleSquare g m.base) m.fibre
+  isIso_fibre := CategoryTheory.Functor.isIso_conjFibre (D.baseChangeModuleSquare g m.base) m.fibre
 
 /-- The base map of the transported morphism is the given one read over `Y`. -/
 @[simp]
@@ -140,7 +142,7 @@ theorem baseChangeHom_base' (hst : ModulePullbackStabilityOfFinitePresentation B
 theorem baseChangeHom_fibre' (hst : ModulePullbackStabilityOfFinitePresentation B S hS)
     (g : Y' ⟶ D.Y) {A A' : CoherentObject (D.baseChange g)} (m : CoherentHom A A') :
     (D.baseChangeHom' hst g m).fibre =
-      Functor.conjFibre (D.baseChangeModuleSquare g m.base) m.fibre :=
+      CategoryTheory.Functor.conjFibre (D.baseChangeModuleSquare g m.base) m.fibre :=
   rfl
 
 /-- The underlying morphism of schemes of the base map of a transported morphism. -/
@@ -177,11 +179,11 @@ theorem baseChangeHom_id' (hst : ModulePullbackStabilityOfFinitePresentation B S
     rfl
   refine coherentHom_eq_of_heq (D.baseChangeHom_id_base' hc hst g A) ?_
   refine HEq.trans (heq_of_eq ((D.baseChangeHom_fibre' hst g (CoherentHom.id hc A)).trans
-    ((congrArg (fun σ => Functor.conjFibre σ (CoherentHom.id hc A).fibre)
+    ((congrArg (fun σ => CategoryTheory.Functor.conjFibre σ (CoherentHom.id hc A).fibre)
         (D.baseChangeModuleSquare_idBase hc g A)).trans
-      ((congrArg (Functor.conjFibre (D.baseChangeModuleSquare g (𝟙 A.T)))
+      ((congrArg (CategoryTheory.Functor.conjFibre (D.baseChangeModuleSquare g (𝟙 A.T)))
           (CoherentHom.id_fibre hc A)).trans
-        (Functor.conjFibre_id (D.baseChangeModuleSquare g (𝟙 A.T))
+        (CategoryTheory.Functor.conjFibre_id (D.baseChangeModuleSquare g (𝟙 A.T))
           ((D.baseChange g).idComparison hc A.T)
           (D.idComparison hc ((D.overBase g).obj A.T))
           (D.baseChangeModuleSquare_id hc g A.T) A.F)))))
@@ -212,14 +214,14 @@ theorem baseChangeHom_comp' (hst : ModulePullbackStabilityOfFinitePresentation B
       (D.baseChangeHom' hst g m).comp (D.baseChangeHom' hst g n) := by
   refine coherentHom_eq_of_heq (D.baseChangeHom_comp_base' hst g m n) (heq_of_eq ?_)
   refine (D.baseChangeHom_fibre' hst g (m.comp n)).trans ?_
-  refine (congrArg (fun σ => Functor.conjFibre σ (m.comp n).fibre)
+  refine (congrArg (fun σ => CategoryTheory.Functor.conjFibre σ (m.comp n).fibre)
     (D.baseChangeModuleSquare_compBase g m n)).trans ?_
-  refine (congrArg (Functor.conjFibre (D.baseChangeModuleSquare g (m.base ≫ n.base)))
+  refine (congrArg (CategoryTheory.Functor.conjFibre (D.baseChangeModuleSquare g (m.base ≫ n.base)))
     (CoherentHom.comp_fibre m n)).trans ?_
-  refine (congrArg (fun σ => Functor.conjFibre σ
-      (Functor.fibreComp ((D.baseChange g).compComparison m.base n.base) m.fibre n.fibre))
+  refine (congrArg (fun σ => CategoryTheory.Functor.conjFibre σ
+      (CategoryTheory.Functor.fibreComp ((D.baseChange g).compComparison m.base n.base) m.fibre n.fibre))
     (D.baseChangeModuleSquare_comp_eq g m.base n.base)).trans ?_
-  refine (Functor.conjFibre_fibreComp ((D.baseChange g).compComparison m.base n.base)
+  refine (CategoryTheory.Functor.conjFibre_fibreComp ((D.baseChange g).compComparison m.base n.base)
     (D.compComparison ((D.overBase g).map m.base) ((D.overBase g).map n.base))
     (D.baseChangeModuleSquare g m.base) (D.baseChangeModuleSquare g n.base) _
     (modulePullbackSquare_comp hc
@@ -240,7 +242,7 @@ theorem baseChangeHom_comp' (hst : ModulePullbackStabilityOfFinitePresentation B
 `AlgebraicGeometry.Space.CoherentSituation.baseChangeHom'`. -/
 def baseChangeFunctor' (hst : ModulePullbackStabilityOfFinitePresentation B S hS) (g : Y' ⟶ D.Y)
     (cd : CoherentCategoryData hc D) (cd' : CoherentCategoryData hc (D.baseChange g)) :
-    @Functor (CoherentObject (D.baseChange g)) cd'.category (CoherentObject D) cd.category :=
+    @CategoryTheory.Functor (CoherentObject (D.baseChange g)) cd'.category (CoherentObject D) cd.category :=
   letI : Category.{u + 1} (CoherentObject (D.baseChange g)) := cd'.category
   letI : Category.{u + 1} (CoherentObject D) := cd.category
   { obj := D.baseChangeObject' hst g
@@ -297,7 +299,7 @@ theorem coherentBaseChangeMap_comp_toBase' (hst : ModulePullbackStabilityOfFinit
       (BasedFunctor.comp (D.coherentBaseChangeMap' hc hst g cd cd')
           (coherentToBase cd)).obj A =
         (BasedFunctor.comp (coherentToBase cd') (baseBasedMap g)).obj A := fun _ => rfl
-  refine BasedCategory.BasedFunctor.ext'
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext'
     (CategoryTheory.Functor.hext hobj (fun A A' m => heq_of_eq ?_))
   change ULift.up (cd.homEquiv
       ((D.baseChangeFunctor' hc hst g cd cd').map m)).base =
@@ -320,7 +322,7 @@ theorem baseChangeHom_injective' (hst : ModulePullbackStabilityOfFinitePresentat
   change mb = nb at hb
   subst hb
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
-  refine Functor.conjFibre_injective (D.baseChangeModuleSquare g mb)
+  refine CategoryTheory.Functor.conjFibre_injective (D.baseChangeModuleSquare g mb)
     (D.fullyFaithful_modulePullback_baseChangeSpaceIso hc g A.T) ?_
   have hmid : (D.baseChangeHom' hst g (⟨mb, mf, mi⟩ : CoherentHom A A')).fibre =
       (D.baseChangeHom' hst g (⟨mb, nf, ni⟩ : CoherentHom A A')).fibre :=
@@ -357,11 +359,11 @@ theorem exists_baseChangeHom' (hst : ModulePullbackStabilityOfFinitePresentation
   change (D.overBase g).map β = mb at hβ
   subst hβ
   have hE := D.fullyFaithful_modulePullback_baseChangeSpaceIso hc g A.T
-  refine ⟨⟨β, Functor.conjFibreInv (D.baseChangeModuleSquare g β) hE mf,
-    Functor.isIso_conjFibreInv (D.baseChangeModuleSquare g β) hE mf mi⟩, rfl, ?_⟩
+  refine ⟨⟨β, CategoryTheory.Functor.conjFibreInv (D.baseChangeModuleSquare g β) hE mf,
+    CategoryTheory.Functor.isIso_conjFibreInv (D.baseChangeModuleSquare g β) hE mf mi⟩, rfl, ?_⟩
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
   refine (D.baseChangeHom_fibre' hst g _).trans ?_
-  exact Functor.conjFibre_conjFibreInv (D.baseChangeModuleSquare g β) hE mf
+  exact CategoryTheory.Functor.conjFibre_conjFibreInv (D.baseChangeModuleSquare g β) hE mf
 
 /-! ### Lifting an object of `Coh_{X/Y}` whose test scheme factors through `Y'` -/
 
@@ -427,7 +429,7 @@ whose top row is the base-change functor, whose two vertical arrows are the proj
 forget the module, and whose bottom row is the morphism induced by `g : Y' ⟶ Y`. -/
 def baseChangeSquare' (hst : ModulePullbackStabilityOfFinitePresentation B S hS) (g : Y' ⟶ D.Y)
     (cd : CoherentCategoryData hc D) (cd' : CoherentCategoryData hc (D.baseChange g)) :
-    @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+    @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
       (coherentBasedCategory cd) (baseBasedCategory (D.baseChange g).Y)
       (baseBasedCategory D.Y) (coherentToBase cd) (baseBasedMap g) where
   pt := coherentBasedCategory cd'
@@ -482,11 +484,11 @@ an object of `Coh_{X'/Y'}` whose transport is vertically isomorphic to `(T, ℱ)
 def baseChangeSquareLiftedObject' (hst : ModulePullbackStabilityOfFinitePresentation B S hS)
     (g : Y' ⟶ D.Y) (cd : CoherentCategoryData hc D)
     (cd' : CoherentCategoryData hc (D.baseChange g))
-    (T : @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+    (T : @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
       (coherentBasedCategory cd) (baseBasedCategory (D.baseChange g).Y)
       (baseBasedCategory D.Y) (coherentToBase cd) (baseBasedMap g))
     (x : T.pt.obj) :
-    Bicategory.SquareLiftedObject (D.baseChangeSquare' hc hst g cd cd') T x := by
+    CategoryTheory.Bicategory.SquareLiftedObject (D.baseChangeSquare' hc hst g cd cd') T x := by
   let _ : Category.{u + 1} (CoherentObject D) := cd.category
   let _ : Category.{u + 1} (CoherentObject (D.baseChange g)) := cd'.category
   have hobj : (ULiftHom.objUp.{u + 1, u + 1} ((T.fst.obj x : CoherentObject D)).T :
@@ -497,7 +499,7 @@ def baseChangeSquareLiftedObject' (hst : ModulePullbackStabilityOfFinitePresenta
   have hT : ((T.fst.obj x : CoherentObject D)).T =
       (D.overBase g).obj (ULiftHom.objDown.{u + 1, u + 1} (T.snd.obj x)) :=
     congrArg ULiftHom.objDown.{u + 1, u + 1} hobj
-  have hfib : Functor.IsFiberedInGroupoids (coherentSiteProjection cd) := by
+  have hfib : CategoryTheory.Functor.IsFiberedInGroupoids (coherentSiteProjection cd) := by
     rw [← coherentSiteProjection_eq cd]
     exact coherentProjection_isFiberedInGroupoids' hc cd
   set L := D.baseChangeLift' hc hst g (T.fst.obj x)
@@ -522,7 +524,7 @@ def baseChangeSquareLiftedObject' (hst : ModulePullbackStabilityOfFinitePresenta
     rfl
   have hiso : IsIso
       ((cd.homEquiv (A := D.baseChangeObject' hst g L.obj) (A' := T.fst.obj x)).symm L.hom) :=
-    Functor.isIso_of_isHomLift_id' (coherentSiteProjection cd) hfib _ hvert
+    CategoryTheory.Functor.isIso_of_isHomLift_id' (coherentSiteProjection cd) hfib _ hvert
   have hb' : (baseBasedCategory (D.baseChange g).Y).p.obj (T.snd.obj x) = T.pt.p.obj x :=
     T.snd.w_obj x
   have ha' : (baseBasedCategory (D.baseChange g).Y).p.obj
@@ -537,7 +539,7 @@ def baseChangeSquareLiftedObject' (hst : ModulePullbackStabilityOfFinitePresenta
       sndIso := eqToIso (congrArg ULiftHom.objUp.{u + 1, u + 1} L.objT)
       fst_vertical := hvert
       snd_vertical :=
-        Functor.isHomLift_id_eqToHom_of_obj_eq (baseBasedCategory (D.baseChange g).Y).p
+        CategoryTheory.Functor.isHomLift_id_eqToHom_of_obj_eq (baseBasedCategory (D.baseChange g).Y).p
           (congrArg ULiftHom.objUp.{u + 1, u + 1} L.objT) ha' }
 
 /-- The square `Coh_{X'/Y'} ⟶ Coh_{X/Y}`, `𝒮_{Y'} ⟶ 𝒮_Y` of Stacks 08LP is 2-cartesian:
@@ -546,11 +548,11 @@ def baseChangeSquareLiftedObject' (hst : ModulePullbackStabilityOfFinitePresenta
 def baseChangeSquare_isTwoFibreProduct' (hst : ModulePullbackStabilityOfFinitePresentation B S hS)
     (g : Y' ⟶ D.Y) (cd : CoherentCategoryData hc D)
     (cd' : CoherentCategoryData hc (D.baseChange g)) :
-    Bicategory.IsTwoFibreProduct (D.baseChangeSquare' hc hst g cd cd') :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (D.baseChangeSquare' hc hst g cd cd') :=
   have _h1 : (baseBasedCategory D.Y).p.Faithful := baseBasedCategory_faithful D.Y
   have _h2 : (D.baseChangeSquare' hc hst g cd cd').fst.toFunctor.Faithful :=
     D.baseChangeFunctor_faithful' hc hst g cd cd'
-  Bicategory.squareIsTerminal (D.baseChangeSquare' hc hst g cd cd')
+  CategoryTheory.Bicategory.squareIsTerminal (D.baseChangeSquare' hc hst g cd cd')
     (D.baseChangeSquare_hlift' hc hst g cd cd')
     (fun T x => D.baseChangeSquareLiftedObject' hc hst g cd cd' T x)
 
@@ -559,3 +561,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

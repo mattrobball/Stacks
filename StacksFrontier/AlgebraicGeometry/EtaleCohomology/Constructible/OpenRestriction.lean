@@ -55,13 +55,15 @@ as formalized.
 * [Stacks Project, Tag 095F](https://stacks.math.columbia.edu/tag/095F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v t r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -69,7 +71,7 @@ variable (B : BigEtaleSite.{u})
 open immersion. -/
 private theorem isOpenImmersion_map_preimage_ι {X : B.Scheme} (V : X.obj.Opens)
     (hV : B.Contains V.toScheme) :
-    IsOpenImmersion (B.inclusion.map (B.inclusion.preimage V.ι : B.obj V.toScheme hV ⟶ X)) := by
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (B.inclusion.preimage V.ι : B.obj V.toScheme hV ⟶ X)) := by
   rw [B.inclusion.map_preimage]
   infer_instance
 
@@ -77,13 +79,13 @@ namespace ConstructibleStratification
 
 section OpenImmersion
 
-variable {B} {X Y : B.Scheme} (f : Y ⟶ X) [IsOpenImmersion (B.inclusion.map f)]
+variable {B} {X Y : B.Scheme} (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f)]
   {V : Y.obj.Opens} (s : ConstructibleStratification B X (B.inclusion.map f ''ᵁ V))
 
 /-- The lift through the open immersion `f` of the inclusion of the `i`-th stratum of a
 stratification of `f ''ᵁ V`. -/
 private def liftInclusion (i : Fin s.n) : s.piece i ⟶ Y :=
-  B.inclusion.preimage (IsOpenImmersion.lift (B.inclusion.map f)
+  B.inclusion.preimage (AlgebraicGeometry.IsOpenImmersion.lift (B.inclusion.map f)
     (B.inclusion.map (s.inclusion i)) ((s.contained i).trans
       (show SetLike.coe (B.inclusion.map f ''ᵁ V) ⊆
         Set.range (B.inclusion.map f).base from Set.image_subset_range _ _)))
@@ -92,7 +94,7 @@ private theorem map_liftInclusion_comp (i : Fin s.n) :
     B.inclusion.map (s.liftInclusion f i) ≫ B.inclusion.map f =
       B.inclusion.map (s.inclusion i) := by
   rw [liftInclusion, Functor.map_preimage]
-  exact IsOpenImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 private theorem liftInclusion_comp (i : Fin s.n) : s.liftInclusion f i ≫ f = s.inclusion i :=
   B.inclusion.map_injective (s.map_liftInclusion_comp f i)
@@ -100,7 +102,7 @@ private theorem liftInclusion_comp (i : Fin s.n) : s.liftInclusion f i ≫ f = s
 private theorem liftInclusion_apply (i : Fin s.n) (z : (s.piece i).obj) :
     (B.inclusion.map f).base ((B.inclusion.map (s.liftInclusion f i)).base z) =
       (B.inclusion.map (s.inclusion i)).base z := by
-  simpa only [Scheme.Hom.comp_apply] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
     congrArg (fun q => q z) (s.map_liftInclusion_comp f i)
 
 private theorem range_liftInclusion_subset (i : Fin s.n) :
@@ -119,7 +121,7 @@ private def ofOpenImmersion : ConstructibleStratification B Y V where
   piece := s.piece
   inclusion := s.liftInclusion f
   isImmersion i :=
-    (IsImmersion.comp_iff (B.inclusion.map (s.liftInclusion f i)) (B.inclusion.map f)).mp (by
+    (AlgebraicGeometry.IsImmersion.comp_iff (B.inclusion.map (s.liftInclusion f i)) (B.inclusion.map f)).mp (by
       rw [s.map_liftInclusion_comp f i]
       exact s.isImmersion i)
   contained := s.range_liftInclusion_subset f
@@ -199,10 +201,10 @@ private def ofOpens : ConstructibleStratification B X V :=
     piece := s.piece
     inclusion := fun i => s.inclusion i ≫ v
     isImmersion := fun i => by
-      have h₁ : IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
-      have h₂ : IsImmersion (B.inclusion.map v) := by have := hv; infer_instance
+      have h₁ : AlgebraicGeometry.IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
+      have h₂ : AlgebraicGeometry.IsImmersion (B.inclusion.map v) := by have := hv; infer_instance
       simpa only [Functor.map_comp] using
-        (inferInstance : IsImmersion (B.inclusion.map (s.inclusion i) ≫ B.inclusion.map v))
+        (inferInstance : AlgebraicGeometry.IsImmersion (B.inclusion.map (s.inclusion i) ≫ B.inclusion.map v))
     contained := by
       rintro i x ⟨y, rfl⟩
       rw [← hrangev, hincl i y]
@@ -268,7 +270,7 @@ An affine open `V` of the source is carried by the open immersion to an affine o
 the target; a partition of the latter has all its strata inside the image, so each stratum lifts
 uniquely through the open immersion and the lifts partition `V`. -/
 public theorem isStratifiedSheaf_pullback_of_isOpenImmersion {X Y : B.Scheme} (f : Y ⟶ X)
-    (hf : IsOpenImmersion (B.inclusion.map f))
+    (hf : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f))
     (P : ∀ T : B.Scheme, Sheaf (SmallEtale.topology B T.obj T.property) D → Prop)
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
@@ -279,7 +281,7 @@ public theorem isStratifiedSheaf_pullback_of_isOpenImmersion {X Y : B.Scheme} (f
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B Y.obj Y.property)).obj F) := by
   intro V
-  have : IsOpenImmersion (B.inclusion.map f) := hf
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f) := hf
   obtain ⟨s, hs⟩ := hF ⟨B.inclusion.map f ''ᵁ V.val, V.property.image_of_isOpenImmersion _⟩
   refine ⟨s.ofOpenImmersion f (V := V.val), fun i => hPIso (s.piece i)
     ((smallEtaleSheafPullbackCompIso B (s.piece i) Y X
@@ -321,8 +323,8 @@ private theorem isStratifiedSheaf_pullback_of_range_subset {X Y Z U : B.Scheme}
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D) (v : Z ⟶ X) (g : Y ⟶ Z) (j : U ⟶ X)
-    [IsOpenImmersion (B.inclusion.map v)] [IsOpenImmersion (B.inclusion.map g)]
-    [IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map v)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (hsub : Set.range (B.inclusion.map (g ≫ v)).base ⊆ Set.range (B.inclusion.map j).base)
     (hF : IsStratifiedSheaf B U P
       (((smallEtaleBaseChange B j).sheafPullback D
@@ -336,15 +338,15 @@ private theorem isStratifiedSheaf_pullback_of_range_subset {X Y Z U : B.Scheme}
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B Z.obj Z.property)).obj F)) := by
   let q : Y ⟶ U :=
-    B.inclusion.preimage (IsOpenImmersion.lift (B.inclusion.map j) (B.inclusion.map (g ≫ v)) hsub)
+    B.inclusion.preimage (AlgebraicGeometry.IsOpenImmersion.lift (B.inclusion.map j) (B.inclusion.map (g ≫ v)) hsub)
   have hqcomp : B.inclusion.map q ≫ B.inclusion.map j = B.inclusion.map (g ≫ v) := by
     rw [B.inclusion.map_preimage]
-    exact IsOpenImmersion.lift_fac _ _ hsub
-  have hqopen : IsOpenImmersion (B.inclusion.map q) := by
-    have : IsOpenImmersion (B.inclusion.map q ≫ B.inclusion.map j) := by
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hsub
+  have hqopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map q) := by
+    have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map q ≫ B.inclusion.map j) := by
       rw [hqcomp, Functor.map_comp]
       infer_instance
-    exact IsOpenImmersion.of_comp _ (B.inclusion.map j)
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (B.inclusion.map j)
   have hqj : q ≫ j = g ≫ v := by
     apply B.inclusion.map_injective
     rw [Functor.map_comp, hqcomp]
@@ -367,16 +369,16 @@ private theorem exists_affine_cover_isStratifiedSheaf_pullback {X Z : B.Scheme}
     (hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property) D},
       (F ≅ G) → P T F → P T G)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D) (v : Z ⟶ X)
-    [IsOpenImmersion (B.inclusion.map v)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map v)]
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsStratifiedSheaf B (U k) P
       (((smallEtaleBaseChange B (j k)).sheafPullback D
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B (U k).obj (U k).property)).obj F)) :
     ∃ (J : Type (u + 1)) (Y : J → B.Scheme) (g : ∀ a, Y a ⟶ Z),
-      (∀ a, IsOpenImmersion (B.inclusion.map (g a))) ∧
+      (∀ a, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g a))) ∧
       (Set.univ = ⋃ a, Set.range (B.inclusion.map (g a)).base) ∧
       ∀ a, IsStratifiedSheaf B (Y a) P
         (((smallEtaleBaseChange B (g a)).sheafPullback D
@@ -392,7 +394,7 @@ private theorem exists_affine_cover_isStratifiedSheaf_pullback {X Z : B.Scheme}
     ⟨(W a).val.toScheme, lt_of_le_of_lt (Scheme.size_coe_opens_le Z.obj (W a).val) Z.property⟩
   let g (a : Jdom) : Y a ⟶ Z := B.inclusion.preimage (W a).val.ι
   have hgmap (a : Jdom) : B.inclusion.map (g a) = (W a).val.ι := B.inclusion.map_preimage _
-  have hg (a : Jdom) : IsOpenImmersion (B.inclusion.map (g a)) := by
+  have hg (a : Jdom) : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g a)) := by
     rw [hgmap]
     infer_instance
   refine ⟨Jdom, Y, g, hg, Set.Subset.antisymm (fun z _ => ?_) (fun z _ => Set.mem_univ z),
@@ -441,7 +443,7 @@ public theorem isStratifiedSheaf_of_openCover (X : B.Scheme)
       (G : Sheaf (SmallEtale.topology B Z.obj Z.property) D),
       IsStratifiedSheaf B Z P G ↔
         ∃ (J : Type (u + 1)) (Y : J → B.Scheme) (g : ∀ j, Y j ⟶ Z),
-          (∀ j, IsOpenImmersion (B.inclusion.map (g j))) ∧
+          (∀ j, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g j))) ∧
           (Set.univ = ⋃ j, Set.range (B.inclusion.map (g j)).base) ∧
           ∀ j, IsStratifiedSheaf B (Y j) P
             (((smallEtaleBaseChange B (g j)).sheafPullback D
@@ -457,7 +459,7 @@ public theorem isStratifiedSheaf_of_openCover (X : B.Scheme)
               (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj G))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     {I : Type*} (U : I → B.Scheme) (j : ∀ k, U k ⟶ X)
-    (hj : ∀ k, IsOpenImmersion (B.inclusion.map (j k)))
+    (hj : ∀ k, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (j k)))
     (hcover : Set.univ = ⋃ k, Set.range (B.inclusion.map (j k)).base)
     (hlocal : ∀ k, IsStratifiedSheaf B (U k) P
       (((smallEtaleBaseChange B (j k)).sheafPullback D
@@ -501,7 +503,7 @@ public theorem isConstructibleFiniteSheaf_iff_isStratifiedSheaf (X : B.Scheme)
 /-- **Stacks 095F, the easy direction, for sets and abelian groups.** The restriction of a
 constructible sheaf of sets, or of abelian groups, to an open subscheme is constructible. -/
 public theorem isConstructibleFiniteSheaf_pullback_of_isOpenImmersion {X Y : B.Scheme} (f : Y ⟶ X)
-    (hf : IsOpenImmersion (B.inclusion.map f))
+    (hf : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) D)
     (hF : IsConstructibleFiniteSheaf B X F) :
     IsConstructibleFiniteSheaf B Y
@@ -542,7 +544,7 @@ omit [IsNoetherianRing R] in
 /-- **Stacks 095F, the easy direction, for modules.** The restriction of a constructible sheaf of
 modules over a Noetherian ring to an open subscheme is constructible. -/
 public theorem isConstructibleModuleSheaf_pullback_of_isOpenImmersion {X Y : B.Scheme} (f : Y ⟶ X)
-    (hf : IsOpenImmersion (B.inclusion.map f))
+    (hf : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} R))
     (hF : IsConstructibleModuleSheaf B X R F) :
     IsConstructibleModuleSheaf B Y R
@@ -561,3 +563,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

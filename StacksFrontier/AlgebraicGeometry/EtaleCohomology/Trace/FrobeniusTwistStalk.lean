@@ -63,7 +63,7 @@ def etaleModuleStalkPullbackIso :
       (Scheme.pointSmallEtale (s ≫ g)).sheafFiber :=
   ((Scheme.pointSmallEtale s).sheafFiberComapIso (smallEtaleBaseChange g)
       (coverPreserving_smallEtaleBaseChange g) (ModuleCat.{max (u + 1) r} Λ)).symm ≪≫
-    (Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
       (Scheme.pointSmallEtale (s ≫ g))
       ((Scheme.pointSmallEtale s).comap (smallEtaleBaseChange g)
         (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g s)).symm
@@ -79,11 +79,11 @@ theorem toPresheafFiber_comp_etaleModuleStalkPullbackIso_inv (F : EtaleModules.{
         (Scheme.pointSmallEtale s).toPresheafFiber ((smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g s).hom.app W v)
           ((etaleModuleInverseImage.{u, r} Λ g).obj F).obj := by
-  have h1 := Point.toPresheafFiber_presheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
+  have h1 := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
     (Scheme.pointSmallEtale (s ≫ g))
     ((Scheme.pointSmallEtale s).comap (smallEtaleBaseChange g)
       (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g s) F.obj W v
-  have h2 := Point.toSheafFiber_sheafFiberComapIso_hom (Scheme.pointSmallEtale s)
+  have h2 := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom (Scheme.pointSmallEtale s)
     (smallEtaleBaseChange g) (coverPreserving_smallEtaleBaseChange g) F W
     ((pointSmallEtaleComapFiberIso g s).hom.app W v)
   exact (Category.assoc _ _ _).symm.trans
@@ -169,10 +169,10 @@ lemma rationalPoint_comp_geometricFrobenius :
   have hk : IsInCharacteristic (Spec (.of k)) p :=
     isInCharacteristic_of_over (CategoryTheory.Over.mk (𝟙 (Spec (.of k))))
   have hid : Spec.map (CommRingCat.ofHom (RingHom.id k)) =
-      absoluteFrobeniusPow (Spec (.of k)) p hk q :=
-    specMap_eq_absoluteFrobeniusPow (RingHom.id k) p q hk (fun a => by
+      AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hk q :=
+    AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (RingHom.id k) p q hk (fun a => by
       rw [RingHom.id_apply, ← hcard, FiniteField.pow_card])
-  have hnat := absoluteFrobeniusPow_naturality x p hk (isInCharacteristic_of_over Y) q
+  have hnat := AlgebraicGeometry.absoluteFrobeniusPow_naturality x p hk (isInCharacteristic_of_over Y) q
   rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← hnat, ← hid]
   exact (congrArg (· ≫ x) (Spec.map_id (CommRingCat.of k))).trans (Category.id_comp x)
 
@@ -328,7 +328,7 @@ def rationalPointSectionsStalkIso :
         (ModuleCat.{max (u + 1) r} Λ))) ≪≫
     etaleModuleStalkPullbackIso Λ (fieldBaseChangeProj Y kbar)
       (rationalPointBaseChangeLift Y kbar x hx) ≪≫
-    Point.sheafFiberIsoOfFiberIso _ _
+    CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso _ _
       (pointSmallEtaleFiberIsoOfEq (rationalPointBaseChangeLift_fst Y kbar x hx))
 
 /-- The morphism `ȳ ⟶ W ×_Y Y_k̄` of étale `Y_k̄`-schemes attached to a lift `w` of the geometric
@@ -364,7 +364,7 @@ lemma toPresheafFiber_comp_rationalPointSectionsStalkIso_inv (L : EtaleModules.{
           (op W) ≫
         ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).obj L).obj.map
           (rationalPointRestrictionHom Y kbar x hx W w).op := by
-  have h₁ := Point.toPresheafFiber_presheafFiberIsoOfFiberIso_inv
+  have h₁ := CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberIsoOfFiberIso_inv
     (A := ModuleCat.{max (u + 1) r} Λ)
     (Scheme.pointSmallEtale (rationalPointBaseChangeLift Y kbar x hx ≫ fieldBaseChangeProj Y kbar))
     (Scheme.pointSmallEtale (specAlgebraMap k kbar ≫ x))
@@ -380,7 +380,7 @@ lemma toPresheafFiber_comp_rationalPointSectionsStalkIso_inv (L : EtaleModules.{
       (rationalPointBaseChangeLift Y kbar x hx)).hom.app W
       ((pointSmallEtaleFiberIsoOfEq (rationalPointBaseChangeLift_fst Y kbar x hx)).inv.app W w))
   change (Scheme.pointSmallEtale (specAlgebraMap k kbar ≫ x)).toPresheafFiber W w L.obj ≫
-      ((Point.presheafFiberIsoOfFiberIso _ _
+      ((CategoryTheory.GrothendieckTopology.Point.presheafFiberIsoOfFiberIso _ _
         (pointSmallEtaleFiberIsoOfEq (rationalPointBaseChangeLift_fst Y kbar x hx))).inv.app L.obj ≫
       (etaleModuleStalkPullbackIso Λ (fieldBaseChangeProj Y kbar)
         (rationalPointBaseChangeLift Y kbar x hx)).inv.app L ≫
@@ -416,7 +416,7 @@ variable [CharP kbar p]
 abbrev frobeniusTranslatedLift (W : Y.left.Etale)
     (w : (Scheme.pointSmallEtale (specAlgebraMap k kbar ≫ x)).fiber.obj W) :
     (Scheme.pointSmallEtale (specAlgebraMap k kbar ≫ x)).fiber.obj W :=
-  (smallEtalePointHom Y.left
+  (AlgebraicGeometry.smallEtalePointHom Y.left
     (galoisPointHom kbar (arithmeticFrobenius k kbar p q hcard).symm x)).hom.app W w
 
 omit [Etale Y.hom] [CharP k p] in
@@ -489,8 +489,8 @@ lemma rationalPointFrobeniusLift_comp_restriction (W : Y.left.Etale)
   have hγf := geometricFrobeniusEtaleSiteIso_hom_app_left_fst Y p q hcard W
   have hk : IsInCharacteristic (Spec (.of kbar)) p := isInCharacteristic_specAlgebraMap k kbar p
   have hσ : Spec.map (CommRingCat.ofHom (arithmeticFrobenius k kbar p q hcard).toAlgHom.toRingHom) =
-      absoluteFrobeniusPow (Spec (.of kbar)) p hk q :=
-    specMap_eq_absoluteFrobeniusPow _ p q hk (fun a => by
+      AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of kbar)) p hk q :=
+    AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p q hk (fun a => by
       simp [arithmeticFrobenius, iterateFrobenius_def])
   have hinv : Spec.map (CommRingCat.ofHom
         (arithmeticFrobenius k kbar p q hcard).symm.toAlgHom.toRingHom) ≫
@@ -501,7 +501,7 @@ lemma rationalPointFrobeniusLift_comp_restriction (W : Y.left.Etale)
     ext a
     simp [-arithmeticFrobenius_apply]
   exact frobeniusLiftChase _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h1 h2 h3 h4 h5 h6 hγ hγf
-    (fun g => hσ ▸ absoluteFrobeniusPow_naturality g p hk _ q) hinv
+    (fun g => hσ ▸ AlgebraicGeometry.absoluteFrobeniusPow_naturality g p hk _ q) hinv
 
 /-- In an arbitrary category, the relations `hl`, `h1`, `hE`, `h2`, `hτ`, `hadj` and `hη` give
 `g ≫ π ≫ e = g ≫ e ≫ t ≫ l`. -/

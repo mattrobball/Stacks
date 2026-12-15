@@ -59,16 +59,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   {t : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj R₀) ⟶
@@ -159,7 +161,7 @@ theorem exists_ge_chartPresentationStageDescent (hX : IsAlgebraicSpace B S hS X)
     (hrel : ∀ l, eval₂ ((globalFunctionsChartRestriction B S hS (A.limitSpace hX)
         (A.limitEtaleChart (A.chartSystem U₀ f₀) (A.chartLimitBridgeOfChartsBounded U₀ f₀ hI)
           hf₀)).comp eA.toRingHom) hl (gl l) = 0)
-    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range gl)) (detJacobian gl)))
+    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range gl)) (MvPolynomial.detJacobian gl)))
     (hsurjSpec : Function.Surjective (PrimeSpectrum.comap
       ((globalFunctionsChartRestriction B S hS (A.limitSpace hX)
         (A.limitEtaleChart (A.chartSystem U₀ f₀) (A.chartLimitBridgeOfChartsBounded U₀ f₀ hI)
@@ -168,9 +170,9 @@ theorem exists_ge_chartPresentationStageDescent (hX : IsAlgebraicSpace B S hS X)
     ∃ (j : A.Stages) (_ : i₀ ≤ j) (g : Fin m → MvPolynomial (Fin m) (A.stageModel j))
       (h : Fin m → A.chartFunctionsAt (U₀ := U₀) (f₀ := f₀) j)
       (_ : ∀ l, eval₂ (A.chartRestrictionAt hf₀ j) h (g l) = 0),
-      (∀ k, map (A.modelProjection hX eA j) (g k) = gl k) ∧
+      (∀ k, MvPolynomial.map (A.modelProjection hX eA j) (g k) = gl k) ∧
         (∀ k, ((A.chartStagesConeOfChartsBounded U₀ f₀ hI).π.app (op j)).appTop.hom (h k) = hl k) ∧
-        IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+        IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g)) ∧
         Function.Surjective (PrimeSpectrum.comap
           (algebraMap (A.stageModel j) (presentationAlgebra g))) := by
   have _ : IsDirectedOrder A.Stages := inferInstance
@@ -193,3 +195,4 @@ end Compat
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

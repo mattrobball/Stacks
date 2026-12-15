@@ -91,10 +91,11 @@ Stacks 067Y, on the other hand, is about the structure sheaf only, and
 * [The Stacks Project, Lemma 15.82.9 (067E)](https://stacks.math.columbia.edu/tag/067E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -102,7 +103,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- At a compatible pair of affine opens `U ⊆ f ⁻¹ᵁ V` of a morphism locally of finite type,
 `Γ(X, U)` is `m`-pseudo-coherent as a module over itself relative to `Γ(S, V)`, the algebra
@@ -112,8 +113,8 @@ This is the right-hand side of `AlgebraicGeometry.RelativeStructureSheafComparis
 and by `AlgebraicGeometry.affinePairStructureSheafComparison` it is equivalent to the local
 condition `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair` of Stacks 09UI for
 `𝒪_X` at that pair. -/
-public abbrev SectionsRelativelyPseudoCoherentFrom [LocallyOfFiniteType f] (m : ℤ)
-    (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+public abbrev SectionsRelativelyPseudoCoherentFrom [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V) : Prop :=
   letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -125,18 +126,18 @@ The affineness hypothesis and the compatibility of the pair are propositions, so
 the two opens by an equal one changes nothing. -/
 
 /-- The condition at a pair depends on the open of the source only through the open itself. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_congr_source [LocallyOfFiniteType f] (m : ℤ)
-    {U₁ U₂ : X.Opens} (hU : U₁ = U₂) (hU₁ : IsAffineOpen U₁) (hU₂ : IsAffineOpen U₂)
-    {V : S.Opens} (hV : IsAffineOpen V) (e₁ : U₁ ≤ f ⁻¹ᵁ V) (e₂ : U₂ ≤ f ⁻¹ᵁ V)
+public theorem sectionsRelativelyPseudoCoherentFrom_congr_source [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
+    {U₁ U₂ : X.Opens} (hU : U₁ = U₂) (hU₁ : AlgebraicGeometry.IsAffineOpen U₁) (hU₂ : AlgebraicGeometry.IsAffineOpen U₂)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e₁ : U₁ ≤ f ⁻¹ᵁ V) (e₂ : U₂ ≤ f ⁻¹ᵁ V)
     (h : SectionsRelativelyPseudoCoherentFrom f m U₁ hU₁ V hV e₁) :
     SectionsRelativelyPseudoCoherentFrom f m U₂ hU₂ V hV e₂ := by
   subst hU
   exact h
 
 /-- The condition at a pair depends on the open of the target only through the open itself. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_congr_target [LocallyOfFiniteType f] (m : ℤ)
-    {U : X.Opens} (hU : IsAffineOpen U)
-    {V₁ V₂ : S.Opens} (hV : V₁ = V₂) (hV₁ : IsAffineOpen V₁) (hV₂ : IsAffineOpen V₂)
+public theorem sectionsRelativelyPseudoCoherentFrom_congr_target [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V₁ V₂ : S.Opens} (hV : V₁ = V₂) (hV₁ : AlgebraicGeometry.IsAffineOpen V₁) (hV₂ : AlgebraicGeometry.IsAffineOpen V₂)
     (e₁ : U ≤ f ⁻¹ᵁ V₁) (e₂ : U ≤ f ⁻¹ᵁ V₂)
     (h : SectionsRelativelyPseudoCoherentFrom f m U hU V₁ hV₁ e₁) :
     SectionsRelativelyPseudoCoherentFrom f m U hU V₂ hV₂ e₂ := by
@@ -164,10 +165,10 @@ from the target.** The ring of sections on `X_{f^♯c}` is a localization of `Γ
 Taking the standard open to be cut out by a section of `Γ(S, V)` rather than of `Γ(X, U)` is no
 restriction for the use made of it below, where the open in question is `U ⊓ f ⁻¹ᵁ V'` for a
 standard open `V'` of `V`. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_basicOpen_appLE [LocallyOfFiniteType f]
-    (m : ℤ) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+public theorem sectionsRelativelyPseudoCoherentFrom_basicOpen_appLE [AlgebraicGeometry.LocallyOfFiniteType f]
+    (m : ℤ) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V) (c : Γ(S, V))
-    {W : X.Opens} (hWeq : W = X.basicOpen (f.appLE V U e c)) (hW : IsAffineOpen W)
+    {W : X.Opens} (hWeq : W = X.basicOpen (f.appLE V U e c)) (hW : AlgebraicGeometry.IsAffineOpen W)
     (eW : W ≤ f ⁻¹ᵁ V)
     (h : SectionsRelativelyPseudoCoherentFrom f m U hU V hV e) :
     SectionsRelativelyPseudoCoherentFrom f m W hW V hV eW := by
@@ -192,10 +193,10 @@ public theorem sectionsRelativelyPseudoCoherentFrom_basicOpen_appLE [LocallyOfFi
 localization of `Γ(S, V)` away from `c`, and relative pseudo-coherence does not see a principal
 localization of the base; this is tag 067D in the form
 `PseudoCoherence.moduleRelativelyPseudoCoherent_iff_baseLocalizationAway`. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_basicOpen_target [LocallyOfFiniteType f]
-    (m : ℤ) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+public theorem sectionsRelativelyPseudoCoherentFrom_basicOpen_target [AlgebraicGeometry.LocallyOfFiniteType f]
+    (m : ℤ) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V) (c : Γ(S, V))
-    {V' : S.Opens} (hV'eq : V' = S.basicOpen c) (hV' : IsAffineOpen V')
+    {V' : S.Opens} (hV'eq : V' = S.basicOpen c) (hV' : AlgebraicGeometry.IsAffineOpen V')
     (e' : U ≤ f ⁻¹ᵁ V')
     (h : SectionsRelativelyPseudoCoherentFrom f m U hU V hV e) :
     SectionsRelativelyPseudoCoherentFrom f m U hU V' hV' e' := by
@@ -217,11 +218,11 @@ standard open of `V`, then it holds at `(U', V)` for every standard open `U'` of
 step that recovers the original target: `Γ(S, V')` is a localization of `Γ(S, V)` away from `b`
 and `Γ(X, U')` is a localization of `Γ(X, W)` away from `p`, which is exactly the shape of
 tag 0679. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_of_basicOpen_target [LocallyOfFiniteType f]
-    (m : ℤ) {W : X.Opens} (hW : IsAffineOpen W) {V : S.Opens} (hV : IsAffineOpen V) (b : Γ(S, V))
-    {V' : S.Opens} (hV'eq : V' = S.basicOpen b) (hV' : IsAffineOpen V')
+public theorem sectionsRelativelyPseudoCoherentFrom_of_basicOpen_target [AlgebraicGeometry.LocallyOfFiniteType f]
+    (m : ℤ) {W : X.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (b : Γ(S, V))
+    {V' : S.Opens} (hV'eq : V' = S.basicOpen b) (hV' : AlgebraicGeometry.IsAffineOpen V')
     (eW' : W ≤ f ⁻¹ᵁ V') (eW : W ≤ f ⁻¹ᵁ V) (p : Γ(X, W))
-    {U' : X.Opens} (hU'eq : U' = X.basicOpen p) (hU' : IsAffineOpen U') (e' : U' ≤ f ⁻¹ᵁ V)
+    {U' : X.Opens} (hU'eq : U' = X.basicOpen p) (hU' : AlgebraicGeometry.IsAffineOpen U') (e' : U' ≤ f ⁻¹ᵁ V)
     (h : SectionsRelativelyPseudoCoherentFrom f m W hW V' hV' eW') :
     SectionsRelativelyPseudoCoherentFrom f m U' hU' V hV e' := by
   subst hV'eq
@@ -252,20 +253,20 @@ This is the composite of the three transport lemmas above: a standard open `V'` 
 `V₀` containing `f u`, the standard open `W = U₀ ⊓ f ⁻¹ᵁ V'` of `U₀`, and a standard open of both
 `W` and `U` containing `u`. The two "standard open of both" steps are
 `AlgebraicGeometry.exists_basicOpen_le_affine_inter`. -/
-public theorem exists_basicOpen_sectionsRelativelyPseudoCoherentFrom [LocallyOfFiniteType f]
-    (m : ℤ) {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+public theorem exists_basicOpen_sectionsRelativelyPseudoCoherentFrom [AlgebraicGeometry.LocallyOfFiniteType f]
+    (m : ℤ) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V)
-    {U₀ : X.Opens} (hU₀ : IsAffineOpen U₀) {V₀ : S.Opens} (hV₀ : IsAffineOpen V₀)
+    {U₀ : X.Opens} (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) {V₀ : S.Opens} (hV₀ : AlgebraicGeometry.IsAffineOpen V₀)
     (e₀ : U₀ ≤ f ⁻¹ᵁ V₀)
     (h : SectionsRelativelyPseudoCoherentFrom f m U₀ hU₀ V₀ hV₀ e₀)
     (u : X) (huU : u ∈ U) (huU₀ : u ∈ U₀) :
     ∃ q : Γ(X, U), u ∈ X.basicOpen q ∧
       SectionsRelativelyPseudoCoherentFrom f m (X.basicOpen q) (hU.basicOpen q) V hV
         ((X.basicOpen_le q).trans e) := by
-  obtain ⟨b, c, hbc, hub⟩ := exists_basicOpen_le_affine_inter hV hV₀ (f.base u) ⟨e huU, e₀ huU₀⟩
+  obtain ⟨b, c, hbc, hub⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hV hV₀ (f.base u) ⟨e huU, e₀ huU₀⟩
   have hWeq : X.basicOpen (f.appLE V₀ U₀ e₀ c) = U₀ ⊓ f ⁻¹ᵁ (S.basicOpen c) :=
-    Scheme.basicOpen_appLE f U₀ V₀ e₀ c
-  have hW : IsAffineOpen (X.basicOpen (f.appLE V₀ U₀ e₀ c)) := hU₀.basicOpen _
+    AlgebraicGeometry.Scheme.basicOpen_appLE f U₀ V₀ e₀ c
+  have hW : AlgebraicGeometry.IsAffineOpen (X.basicOpen (f.appLE V₀ U₀ e₀ c)) := hU₀.basicOpen _
   have eWV₀ : X.basicOpen (f.appLE V₀ U₀ e₀ c) ≤ f ⁻¹ᵁ V₀ := (X.basicOpen_le _).trans e₀
   have eWc : X.basicOpen (f.appLE V₀ U₀ e₀ c) ≤ f ⁻¹ᵁ (S.basicOpen c) := hWeq ▸ inf_le_right
   have eWb : X.basicOpen (f.appLE V₀ U₀ e₀ c) ≤ f ⁻¹ᵁ (S.basicOpen b) := hbc ▸ eWc
@@ -279,7 +280,7 @@ public theorem exists_basicOpen_sectionsRelativelyPseudoCoherentFrom [LocallyOfF
   have huW : u ∈ X.basicOpen (f.appLE V₀ U₀ e₀ c) := by
     rw [hWeq]
     exact ⟨huU₀, hbc ▸ hub⟩
-  obtain ⟨p, q, hpq, hup⟩ := exists_basicOpen_le_affine_inter hW hU u ⟨huW, huU⟩
+  obtain ⟨p, q, hpq, hup⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hW hU u ⟨huW, huU⟩
   exact ⟨q, hpq ▸ hup, sectionsRelativelyPseudoCoherentFrom_of_basicOpen_target f m hW hV b rfl
     (hV.basicOpen b) eWb eWV p hpq.symm (hU.basicOpen q) ((X.basicOpen_le q).trans e) hWb⟩
 
@@ -297,8 +298,8 @@ lemma speaks about `Localization.Away a` while the sections on `X_a` are only an
 localization away from `a`; the two are identified by `IsLocalization.algEquiv` and the condition
 is carried across by
 `PseudoCoherence.isModuleRelativelyPseudoCoherentFrom_of_algEquiv`. -/
-public theorem sectionsRelativelyPseudoCoherentFrom_of_forall_mem [LocallyOfFiniteType f] (m : ℤ)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
+public theorem sectionsRelativelyPseudoCoherentFrom_of_forall_mem [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
     (h : ∀ u ∈ U, ∃ q : Γ(X, U), u ∈ X.basicOpen q ∧
       SectionsRelativelyPseudoCoherentFrom f m (X.basicOpen q) (hU.basicOpen q) V hV
         ((X.basicOpen_le q).trans e)) :
@@ -344,14 +345,14 @@ This is the implication (1) ⟹ (2) of Stacks 09UJ, read through
 `AlgebraicGeometry.affinePairStructureSheafComparison` so that both sides are conditions on rings
 of sections. -/
 public theorem forall_sectionsRelativelyPseudoCoherentFrom_of_exists_cover
-    [LocallyOfFiniteType f] (m : ℤ)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
     (hcov : ∃ (ι : Type u) (Vc : ι → S.affineOpens), (⨆ i, (Vc i : S.Opens)) = ⊤ ∧
       ∀ i, ∃ (κ : Type u) (Uc : κ → X.affineOpens),
         (⨆ j, (Uc j : X.Opens)) = f ⁻¹ᵁ (Vc i).val ∧
         ∀ j, ∃ hj : (Uc j).val ≤ f ⁻¹ᵁ (Vc i).val,
           SectionsRelativelyPseudoCoherentFrom f m (Uc j).val (Uc j).property (Vc i).val
               (Vc i).property hj) :
-    ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+    ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
       SectionsRelativelyPseudoCoherentFrom f m U hU V hV e := by
   obtain ⟨ι, Vc, hVcov, hinner⟩ := hcov
   intro U hU V hV e
@@ -385,7 +386,7 @@ every compatible pair, and the same comparison turns it back.
 
 This is only the case `E = 𝒪_X` in degree zero of the source's lemma, which is stated for an
 arbitrary object of `D(𝒪_X)`, so it carries no `stacks` attribute. -/
-public theorem affinePairComparison_structureSheaf (hft : LocallyOfFiniteType f) (m : ℤ) :
+public theorem affinePairComparison_structureSheaf (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ) :
     letI := hft
     AffinePairComparison f ((DerivedCategory.singleFunctor X.Modules 0).obj
       (SheafOfModules.unit X.ringCatSheaf)) m := by
@@ -426,7 +427,7 @@ its hypothesis discharged by `AlgebraicGeometry.relativeStructureSheafComparison
 @[sga "6 III 1.2"]
 public theorem pseudoCoherent_iff_isModulePseudoCoherent :
     PseudoCoherent f ↔
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf) :=
   pseudoCoherent_iff_isModulePseudoCoherent_of_relativeComparison f
@@ -451,16 +452,16 @@ public theorem pseudoCoherent_tfae_three :
     List.TFAE [
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i, pseudoCoherentOn (V j) (U i)
                 ((le_iSup U i).trans hU.le),
-      ∀ (U : X.Opens), IsAffineOpen U →
-        ∀ (V : S.Opens), IsAffineOpen V →
+      ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+        ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
           ∀ (h : U ≤ f ⁻¹ᵁ V), pseudoCoherentOn V U h,
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf)] :=
   pseudoCoherent_tfae_of_relativeComparison f (relativeStructureSheafComparison f)
@@ -468,3 +469,4 @@ public theorem pseudoCoherent_tfae_three :
 end AlgebraicGeometry
 
 end
+end Stacks

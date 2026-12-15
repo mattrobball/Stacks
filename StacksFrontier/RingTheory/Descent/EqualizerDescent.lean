@@ -65,6 +65,7 @@ than consequences.  Under these hypotheses the values of `ρ` span `N` over `S`,
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -73,6 +74,7 @@ variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
 variable {N : Type*} [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- **The counit axiom of a descent datum from a retraction of the comparison.**  Let `c` be a
 candidate coaction on `N`, let `e` identify `S ⊗[R] N` with a module `N₂` and let `p` be the
@@ -130,6 +132,7 @@ theorem IsBaseChange.bijective_liftBaseChange {M : Type*} [AddCommGroup M] [Modu
   exact h.equiv.bijective
 
 namespace Module.Descent.Datum
+open scoped _root_.Module
 
 variable (d : Datum R S N) {M : Type*} [AddCommGroup M] [Module R M] (ρ : M →ₗ[R] N)
 
@@ -170,7 +173,7 @@ theorem isBaseChange_of_mem_descended_iff (hinj : Function.Injective ρ)
 theorem bijective_liftBaseChange_of_mem_descended_iff (hinj : Function.Injective ρ)
     (hmem : ∀ n : N, n ∈ d.descended ↔ n ∈ LinearMap.range ρ) :
     Function.Bijective (ρ.liftBaseChange S) :=
-  (d.isBaseChange_of_mem_descended_iff ρ hinj hmem).bijective_liftBaseChange
+  (Stacks.IsBaseChange.bijective_liftBaseChange (d.isBaseChange_of_mem_descended_iff ρ hinj hmem))
 
 /-- `Module.Descent.Datum.isBaseChange_of_mem_descended_iff` as a linear equivalence carrying
 `1 ⊗ₜ m` to `ρ m`. -/
@@ -183,3 +186,4 @@ theorem exists_baseChangeEquiv_of_mem_descended_iff (hinj : Function.Injective �
 end Module.Descent.Datum
 
 end
+end Stacks

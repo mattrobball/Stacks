@@ -52,7 +52,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -85,7 +85,7 @@ public theorem completion_map_injective_of_target_annihilated (K : X.IdealSheafD
 /-- **Joint faithfulness over a map with annihilated kernel.** Let `a : M ⟶ N` be a map of
 coherent `𝒪_X`-modules whose kernel is annihilated by `𝒦 ᵉ`. Two maps `f, g : L ⟶ M` which agree
 after composition with `a` and whose `𝒦`-completions agree are equal. -/
-public theorem completion_map_injective_over_map_with_annihilated_kernel [IsNoetherian X]
+public theorem completion_map_injective_over_map_with_annihilated_kernel [AlgebraicGeometry.IsNoetherian X]
     (K : X.IdealSheafData)
     {L M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf} (a : M ⟶ N)
     (e : ℕ) (ha : idealPowerMultiple K e (kernel (C := X.Modules) a.hom) = ⊥)
@@ -103,7 +103,7 @@ public theorem completion_map_injective_over_map_with_annihilated_kernel [IsNoet
   have : (completionFunctor X K).Additive :=
     Functor.additive_of_preservesBinaryBiproducts _
   have : PreservesFiniteLimits
-      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) :=
+      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_inclusion_preservesFiniteLimits
       X.ringCatSheaf
   obtain ⟨k, hfac⟩ : ∃ k, k ≫ kernel.ι a = f - g :=
@@ -115,7 +115,7 @@ public theorem completion_map_injective_over_map_with_annihilated_kernel [IsNoet
   have hker : idealPowerMultiple K (e + 1) (kernel a).obj = ⊥ :=
     idealPowerMultiple_eq_bot_of_iso K
       (PreservesKernel.iso
-        (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) a)
+        (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) a)
       (e + 1) (idealPowerMultiple_eq_bot_of_le ha (Nat.le_succ e))
   rw [← sub_eq_zero, ← hfac, completion_map_injective_of_target_annihilated K e hker hp,
     zero_comp]
@@ -135,8 +135,8 @@ public theorem completion_map_term_annihilated (I K : X.IdealSheafData)
         (kernel (C := X.Modules) (((completionFunctor X I).map a).hom.app (op n))) = ⊥ ∧
       idealPowerMultiple K (2 * t)
         (cokernel (C := X.Modules) (((completionFunctor X I).map a).hom.app (op n))) = ⊥ := by
-  have : M.obj.IsCoherent := M.property
-  have : N.obj.IsCoherent := N.property
+  have : (Root.SheafOfModules.IsCoherent M.obj) := M.property
+  have : (Root.SheafOfModules.IsCoherent N.obj) := N.property
   have : M.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : N.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have hann := idealPowerMultiple_kernel_cokernel_idealPowerQuotientMap I K a.hom hk hc (n + 1)

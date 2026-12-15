@@ -473,11 +473,11 @@ docstring. -/
 @[stacks 0333 "`R_f` normal is `IsIntegrallyClosed (Localization.Away f)`, normality of a domain
 being integral closedness in its field of fractions; the localizations are the concrete models
 `Localization.Away f` and `Localization.AtPrime 𝔪`. See the module docstring."]
-public theorem isN1_iff_exists_isIntegrallyClosed_away_and_forall_isN1_atPrime
+public theorem _root_.Stacks.isN1_iff_exists_isIntegrallyClosed_away_and_forall_isN1_atPrime
     (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] :
-    IsN1 R ↔
+    Stacks.IsN1 R ↔
       (∃ f : R, f ≠ 0 ∧ IsIntegrallyClosed (Localization.Away f)) ∧
-        ∀ (𝔪 : Ideal R) [𝔪.IsMaximal], IsN1 (Localization.AtPrime 𝔪) :=
+        ∀ (𝔪 : Ideal R) [𝔪.IsMaximal], Stacks.IsN1 (Localization.AtPrime 𝔪) :=
           Stacks.Nagata.NormalLocusCriterion.solution R
 
 end

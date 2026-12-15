@@ -30,7 +30,8 @@ of Stacks 0CZW.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing _root_.AlgebraicGeometry
 
 universe u
 
@@ -109,12 +110,12 @@ def isLimitRingCone : IsLimit A.ringCone := by
 
 end FormalBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (A : FormalBase S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (A : FormalBase S)
   (hA : B.Contains (Spec (.of A.R))) (contains : ∀ n, B.Contains (A.truncation n))
 
 /-- The infinitesimal thickenings of a complete local base and their inclusions, as a diagram in
 the big fppf site of `S`. -/
-abbrev truncationDiagram : ℕ ⥤ BigFppfOver B S hS :=
+abbrev truncationDiagram : ℕ ⥤ AlgebraicGeometry.BigFppfOver B S hS :=
   Functor.ofSequence (truncationOverSucc B S hS A contains)
 
 /-- The maps of the infinitesimal thickenings to the complete local base, as a cocone. -/
@@ -130,19 +131,19 @@ theorem truncationCocone_ι_app (n : ℕ) :
   rfl
 
 /-- The identification of the thickenings with the spectra of the levels of the ring system. -/
-def truncationIso (n : ℕ) : (BigFppfOver.toScheme B S hS).obj
+def truncationIso (n : ℕ) : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
     ((truncationDiagram B S hS A contains).obj n) ≅ Spec (.of (A.ringSystem.obj (.op n))) :=
   Iso.refl _
 
 /-- The identification of the base with the spectrum of the limit of the ring system. -/
-def truncationLimitIso : (BigFppfOver.toScheme B S hS).obj
+def truncationLimitIso : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
     (truncationCocone B S hS A hA contains).pt ≅ Spec (.of A.ringCone.pt) :=
   Iso.refl _
 
 /-- Under `truncationIso` and `truncationLimitIso`, the map of the `n`-th thickening to the base is
 the spectrum of the quotient map `A ⟶ A / 𝔪ⁿ⁺¹`. -/
 theorem truncationLimitIso_spec (n : ℕ) :
-    (BigFppfOver.toScheme B S hS).map ((truncationCocone B S hS A hA contains).ι.app n) ≫
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((truncationCocone B S hS A hA contains).ι.app n) ≫
         (truncationLimitIso B S hS A hA contains).hom =
       (truncationIso B S hS A contains n).hom ≫
         Scheme.Spec.map (CommRingCat.ofHom (A.ringCone.π.app (.op n)).hom.toRingHom).op :=
@@ -150,16 +151,16 @@ theorem truncationLimitIso_spec (n : ℕ) :
 
 /-- The structure maps of the thickenings to `Spec A`, as a cocone of schemes. -/
 def truncationSchemeCocone :
-    Cocone (truncationDiagram B S hS A contains ⋙ BigFppfOver.toScheme B S hS) where
+    Cocone (truncationDiagram B S hS A contains ⋙ AlgebraicGeometry.BigFppfOver.toScheme B S hS) where
   pt := Spec (.of A.R)
-  ι := NatTrans.ofSequence (fun n => adicThickeningι A.R (maximalIdeal A.R) n) fun n => by
+  ι := NatTrans.ofSequence (fun n => AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n) fun n => by
     simp only [Functor.comp_map, Functor.ofSequence_map_homOfLE_succ, Functor.const_obj_map]
-    exact adicThickeningSucc_ι A.R (maximalIdeal A.R) n
+    exact AlgebraicGeometry.adicThickeningSucc_ι A.R (maximalIdeal A.R) n
 
 /-- Under `truncationIso`, the inclusion of thickenings indexed by `i ⟶ j` is the spectrum of the
 transition map `A / 𝔪ʲ⁺¹ ⟶ A / 𝔪ⁱ⁺¹` of the ring system. -/
 theorem truncationIso_spec {i j : ℕ} (f : i ⟶ j) :
-    (BigFppfOver.toScheme B S hS).map ((truncationDiagram B S hS A contains).map f) ≫
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((truncationDiagram B S hS A contains).map f) ≫
         (truncationIso B S hS A contains j).hom =
       (truncationIso B S hS A contains i).hom ≫
         Scheme.Spec.map (CommRingCat.ofHom (A.ringSystem.map f.op).hom.toRingHom).op := by
@@ -172,8 +173,8 @@ theorem truncationIso_spec {i j : ℕ} (f : i ⟶ j) :
   simp only [Functor.const_obj_map, Functor.comp_map] at h₁
   have h₂ : A.ringCone.π.app (op i) = A.ringCone.π.app (op j) ≫ A.ringSystem.map f.op := by
     simp
-  change (BigFppfOver.toScheme B S hS).map ((truncationDiagram B S hS A contains).map f) ≫
-      adicThickeningι A.R (maximalIdeal A.R) j =
+  change (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((truncationDiagram B S hS A contains).map f) ≫
+      AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) j =
     Scheme.Spec.map (CommRingCat.ofHom (A.ringSystem.map f.op).hom.toRingHom).op ≫ ι'
   refine h₁.trans ?_
   change Spec.map (CommRingCat.ofHom (A.ringCone.π.app (op i)).hom.toRingHom) = _
@@ -219,3 +220,4 @@ theorem QuotSitePresheafModel.formalEffective_of_quotients {D : QuotSituation B 
   exact ⟨ξ, fun n => (M.map_eq_iff ι _ _ _ _ _ hξ (hK n)).2 (hKl n)⟩
 
 end AlgebraicGeometry.Space
+end Stacks

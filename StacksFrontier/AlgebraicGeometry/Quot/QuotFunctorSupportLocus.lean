@@ -48,17 +48,19 @@ points of `Y_T` and of `U` over a common point of `T` by Stacks 03H4.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -144,7 +146,7 @@ theorem mem_supportLocus_iff (hπ : π ≫ D.f = bX) (hopen : IsOpenImmersion B 
           pointsMap B S hS _ (baseChangeProjection D.f (CostructuredArrow.mk y.toBase)).hom
               (pointsMap B S hS _ (D.quotFamilySupportSubspace y).ι z) ∈
             Set.range (pointsMap B S hS X.obj π.hom) := by
-    rw [Subfunctor.mem_yoneda_iff,
+    rw [CategoryTheory.Subfunctor.mem_yoneda_iff,
       factorsThrough_openSubspace_iff_points B S hS hTalg hUalg (D.supportLocus hπ y)
         (D.isOpenSubspace_supportLocus hπ hopen y)]
     constructor
@@ -157,8 +159,8 @@ theorem mem_supportLocus_iff (hπ : π ≫ D.f = bX) (hopen : IsOpenImmersion B 
       refine (D.toCoherentSituation.mem_supportFactorizationLocus_iff hπ _ hU _).2
         fun z hz => ?_
       exact (D.mem_range_baseChangeOfMap_iff hπ _ _).2 (hgood u z hz)
-  have : (D.quotientModule (CostructuredArrow.mk y.toBase)
-      y.subobject).IsFinitePresentationOnSite :=
+  have : (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule (CostructuredArrow.mk y.toBase)
+      y.subobject)) :=
     y.mem.1.2
   have hsupp : D.support (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ y.toBase))
       (D.quotientModule _ (D.quotientPullback (QuotFamilyOver.restrict g y.toBase) y.subobject)) =
@@ -214,3 +216,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

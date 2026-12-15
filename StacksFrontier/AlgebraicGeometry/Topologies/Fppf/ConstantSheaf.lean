@@ -39,16 +39,18 @@ so the open cover is realised there directly.
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The open cover of `X` indexed by `ULift X` with `i`-th member `U i.down`. -/
-private def uliftOpenCover (X : Scheme.{u}) (U : X → X.Opens)
+private def uliftOpenCover (X : AlgebraicGeometry.Scheme.{u}) (U : X → X.Opens)
     (hU : TopologicalSpace.IsOpenCover U) : X.OpenCover.{u + 1} :=
   X.openCoverOfIsOpenCover (fun i : ULift.{u + 1, u} X => U i.down) <| by
     rw [TopologicalSpace.IsOpenCover] at hU ⊢
@@ -56,7 +58,7 @@ private def uliftOpenCover (X : Scheme.{u}) (U : X → X.Opens)
 
 /-- Every open cover of the scheme underlying an object of the big fppf site of `S` is refined
 by a covering family of that site. -/
-public theorem bigFppfOver_openCoverData (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem bigFppfOver_openCoverData (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigFppfOver B S hS}
       (U : (BigFppfOver.toScheme B S hS).obj T →
@@ -89,7 +91,7 @@ public theorem bigFppfOver_openCoverData (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- Every open cover of the scheme underlying an object of the big fppf site of `S` is refined
 by a family which covers for the Zariski topology restricted from schemes. -/
-public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     ∀ {T : BigFppfOver B S hS}
       (U : (BigFppfOver.toScheme B S hS).obj T →
@@ -98,7 +100,7 @@ public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : Sche
       ∃ (I : Type (u + 1)) (W : I → BigFppfOver B S hS) (a : ∀ i, W i ⟶ T)
         (r : I → (BigFppfOver.toScheme B S hS).obj T),
         Sieve.ofArrows W a ∈
-          (BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology T ∧
+          (BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology T ∧
           ∀ i y, (BigFppfOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
   let F := BigFppfOver.toScheme B S hS
@@ -121,7 +123,7 @@ public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : Sche
     simpa using y.property
 
 /-- Locally constant `G`-valued maps form a sheaf on the big fppf site of `S`. -/
-public theorem locallyConstantMaps_isSheaf_bigFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem locallyConstantMaps_isSheaf_bigFppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       ((BigFppfOver.toScheme B S hS).op ⋙
@@ -132,9 +134,9 @@ public theorem locallyConstantMaps_isSheaf_bigFppf (B : BigFppfSite.{u}) (S : Sc
 /-- Locally constant `G`-valued maps form a sheaf on the big fppf site of `S` for the Zariski
 topology restricted from schemes. -/
 public theorem locallyConstantMaps_isSheaf_bigFppfZariski (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       ((BigFppfOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) := by
   let F := BigFppfOver.toScheme B S hS
@@ -145,7 +147,7 @@ public theorem locallyConstantMaps_isSheaf_bigFppfZariski (B : BigFppfSite.{u})
 
 /-- Constant sheaves on the chosen big fppf site have locally constant sections. -/
 @[stacks 03P5 "big fppf site"]
-public def constantSheafIsoLocallyConstantMaps_bigFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public def constantSheafIsoLocallyConstantMaps_bigFppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf (BigFppfOver.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((BigFppfOver.toScheme B S hS).op ⋙
@@ -159,24 +161,24 @@ public def constantSheafIsoLocallyConstantMaps_bigFppf (B : BigFppfSite.{u}) (S 
 /-- The Zariski sheafification on a chosen big fppf site has locally constant sections. -/
 @[stacks 03P5 "Zariski sheafification on the big fppf site"]
 public def zariskiConstantSheafIsoLocallyConstantMaps_bigFppf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ((constantSheaf
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((BigFppfOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
   constantSheafIsoLocallyConstantMapsOn.{u, v} (BigFppfOver.toScheme B S hS) G
-    ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigFppfOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigFppfOver.toScheme B S hS)
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigFppfOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigFppfZariski B S hS G)
 
 /-- The specified-topology identification on the big fppf site preserves constant sections. -/
 @[stacks 03P5 "tau unit on the big fppf site"]
 public theorem constantSheafIsoLocallyConstantMaps_bigFppf_unit (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigFppfOver.toScheme B S hS)
       (BigFppfOver.topology B S hS) G
       (constantSheafIsoLocallyConstantMaps_bigFppf B S hS G) :=
@@ -189,15 +191,15 @@ public theorem constantSheafIsoLocallyConstantMaps_bigFppf_unit (B : BigFppfSite
 /-- The Zariski-topology identification on the big fppf site preserves constant sections. -/
 @[stacks 03P5 "Zariski unit on the big fppf site"]
 public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigFppf_unit (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigFppfOver.toScheme B S hS)
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G
       (zariskiConstantSheafIsoLocallyConstantMaps_bigFppf B S hS G) :=
   constantSheafIsoLocallyConstantMapsOn_unit.{u, v} (BigFppfOver.toScheme B S hS) G
-    ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigFppfOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigFppfOver.toScheme B S hS)
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigFppfOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigFppfZariski B S hS G)
 
@@ -205,7 +207,7 @@ public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigFppf_unit (B : BigF
 group-valued functor of points of the constant group scheme. -/
 @[stacks 03P5 "group-valued representation on the big fppf site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_bigFppf (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj hS) B.inclusion)
       (BigFppfOver.topology B S hS) G := by
   let H := Over.post (X := B.obj hS) B.inclusion
@@ -221,13 +223,13 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_bigFppf (B : BigFp
 
 /-- The Zariski constant group sheaf on the chosen big fppf site is represented by `G_S`. -/
 @[stacks 03P5 "Zariski group sheaf on the big fppf site"]
-public def zariskiGroupSheafRepresented_bigFppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public def zariskiGroupSheafRepresented_bigFppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S (Over.post (X := B.obj hS) B.inclusion)
-      ((BigFppfOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G := by
+      ((BigFppfOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G := by
   let H := Over.post (X := B.obj hS) B.inclusion
   let F := BigFppfOver.toScheme B S hS
-  let J := F.restrictedTopology Scheme.zariskiTopology
+  let J := F.restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology
   have hSet : Presheaf.IsSheaf J (H.op ⋙ locallyConstantMapsOver G S ⋙ forget GrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (relativeLocallyConstantMapsIsoOnScheme S H G)).mpr
       (locallyConstantMaps_isSheaf_bigFppfZariski B S hS G)
@@ -240,3 +242,4 @@ public def zariskiGroupSheafRepresented_bigFppf (B : BigFppfSite.{u}) (S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

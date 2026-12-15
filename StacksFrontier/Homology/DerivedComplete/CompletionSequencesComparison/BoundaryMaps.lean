@@ -13,13 +13,14 @@ of the Milnor triangle, and proves their naturality and their compatibility with
 single complexes and with truncations.
 -/
 
+namespace Stacks
 section
 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v
 
@@ -770,3 +771,4 @@ end PrincipalCompletionDiagram
 end
 
 end
+end Stacks

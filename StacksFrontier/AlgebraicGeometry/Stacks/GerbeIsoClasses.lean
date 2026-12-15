@@ -60,22 +60,24 @@ bijective between two sheaves, hence an isomorphism
 * [Stacks Project, Tag 06QD](https://stacks.math.columbia.edu/tag/06QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf `U ↦ Ob(𝒳_U)/≅` of isomorphism classes of objects of the fibres of an algebraic
 stack over `S`. -/
 noncomputable abbrev isoClassPresheaf (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
     (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
-  letI : 𝒳.val.val.p.IsFibered := (CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
-  𝒳.val.val.p.isoClassPresheaf
+  letI : 𝒳.val.val.p.IsFibered := (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
+  (CategoryTheory.Functor.isoClassPresheaf 𝒳.val.val.p)
 
 /-- The fppf sheafification of the presheaf of isomorphism classes of an algebraic stack. -/
 noncomputable abbrev sheafifiedIsoClasses (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) :
@@ -106,41 +108,41 @@ sheafification on isomorphism classes. -/
 @[stacks 06QD]
 theorem exists_algebraicSpace_isGerbeOver_isoClasses (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsGerbe B S hS 𝒳) :
-    letI : 𝒳.val.val.p.IsFibered := (CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
+    letI : 𝒳.val.val.p.IsFibered := (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
     ∃ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS F ∧
       ∃ (e : F ⋙ uliftFunctor.{u + 1} ≅ sheafifiedIsoClasses B S hS 𝒳)
         (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) (g : 𝒳 ⟶ 𝒴), IsGerbeOver B S hS g ∧
           letI : 𝒴.val.val.p.IsFibered :=
-            (CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val).isFibered
-          ∃ eY : 𝒴.val.val.p.isoClassPresheaf ≅ F ⋙ uliftFunctor.{u + 1},
-            Functor.isoClassMap (Functor.isFibredOneMorphism_of_isFiberedInGroupoids
-              (CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val)
-              (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) ≫ eY.hom ≫ e.hom =
+            (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val).isFibered
+          ∃ eY : (CategoryTheory.Functor.isoClassPresheaf 𝒴.val.val.p) ≅ F ⋙ uliftFunctor.{u + 1},
+            CategoryTheory.Functor.isoClassMap (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids
+              (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) ≫ eY.hom ≫ e.hom =
               (BigFppfOver.topology B S hS).toSheafify (isoClassPresheaf B S hS 𝒳) := by
   classical
   obtain ⟨𝒴, ⟨F, hF, ⟨E⟩⟩, g, hG⟩ := h𝒳
-  let : 𝒳.val.val.p.IsFibered := (CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
-  have h𝒴 : 𝒴.val.val.p.IsFiberedInGroupoids := CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val
+  let : 𝒳.val.val.p.IsFibered := (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒳.val).isFibered
+  have h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.val.p) := CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴.val
   let : 𝒴.val.val.p.IsFibered := h𝒴.isFibered
   let J := BigFppfOver.topology B S hS
   -- the identification of the isomorphism classes of `𝒴` with `F`
-  let eY : 𝒴.val.val.p.isoClassPresheaf ≅ F ⋙ uliftFunctor.{u + 1} :=
+  let eY : (CategoryTheory.Functor.isoClassPresheaf 𝒴.val.val.p) ≅ F ⋙ uliftFunctor.{u + 1} :=
     NatIso.ofComponents
-      (fun U => ((PresheafOfCategories.elementsIsoClassEquiv F E U.unop).trans
+      (fun U => ((CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv F E U.unop).trans
         Equiv.ulift.symm).toIso)
       (fun k => by
         ext c
         exact congrArg ULift.up
-          (PresheafOfCategories.elementsIsoClassEquiv_naturality h𝒴 F E k.unop c))
+          (CategoryTheory.PresheafOfCategories.elementsIsoClassEquiv_naturality h𝒴 F E k.unop c))
   -- the map on isomorphism classes induced by the gerbe, landing in `F`
-  let hmG := Functor.isFibredOneMorphism_of_isFiberedInGroupoids h𝒴
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-  let a : isoClassPresheaf B S hS 𝒳 ⟶ F ⋙ uliftFunctor.{u + 1} := Functor.isoClassMap hmG ≫ eY.hom
+  let hmG := CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids h𝒴
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+  let a : isoClassPresheaf B S hS 𝒳 ⟶ F ⋙ uliftFunctor.{u + 1} := CategoryTheory.Functor.isoClassMap hmG ≫ eY.hom
   have : Presheaf.IsLocallyInjective J a := by
-    have := IsGerbeOver.isLocallyInjective_isoClassMap hG hmG
+    have := CategoryTheory.IsGerbeOver.isLocallyInjective_isoClassMap hG hmG
     infer_instance
   have : Presheaf.IsLocallySurjective J a := by
-    have := IsGerbeOver.isLocallySurjective_isoClassMap hG hmG
+    have := CategoryTheory.IsGerbeOver.isLocallySurjective_isoClassMap hG hmG
     infer_instance
   -- an algebraic space is a sheaf, and so is its universe lift
   have hFsheaf : Presheaf.IsSheaf J (F ⋙ uliftFunctor.{u + 1}) :=
@@ -154,3 +156,4 @@ theorem exists_algebraicSpace_isGerbeOver_isoClasses (𝒳 : Stack.AlgebraicStac
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

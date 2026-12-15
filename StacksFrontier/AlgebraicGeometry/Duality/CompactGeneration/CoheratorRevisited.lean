@@ -95,7 +95,7 @@ is pinned to the model at which Brown representability does not apply.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -153,12 +153,12 @@ quasi-separated scheme, with no compact-generation hypothesis, is
 `StacksFrontier/AlgebraicGeometry/Duality/CompactGeneration/QcqsCoherator.lean`. -/
 theorem exists_isTriangulated_rightAdjoint_derivedQuasiCoherentι (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
-    (hX : IsCompactlyGenerated.{u} (derivedQuasiCoherent.{u, u} X).FullSubcategory) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (derivedQuasiCoherent.{u, u} X).FullSubcategory) :
     ∃ (DQ : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
         (derivedQuasiCoherent.{u, u} X).FullSubcategory)
       (adj : (derivedQuasiCoherent.{u, u} X).ι ⊣ DQ) (_ : DQ.CommShift ℤ), adj.IsTriangulated := by
   obtain ⟨I, E, hcompact, hgen⟩ := hX
-  let : ∀ i : I, IsCompactObject.{u} (E i) := hcompact
+  let : ∀ i : I, CategoryTheory.IsCompactObject.{u} (E i) := hcompact
   let (J : Type u) : (derivedQuasiCoherent.{u, u} X).IsClosedUnderColimitsOfShape (Discrete J) :=
     Supported.derivedQuasiCoherent_isClosedUnderCoproducts.{u, u} X J
   let (J : Type u) :
@@ -171,8 +171,8 @@ theorem exists_isTriangulated_rightAdjoint_derivedQuasiCoherentι (X : Scheme.{u
     fun _ => inferInstance
   have : ∀ (i : I) (α : Type u),
       PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (E i))) :=
-    fun i α => preservesCoproducts_preadditiveCoyoneda_of_isCompactObject (E i) α
-  exact exists_isTriangulated_rightAdjoint_of_compactlyGenerated
+    fun i α => CategoryTheory.Pretriangulated.preservesCoproducts_preadditiveCoyoneda_of_isCompactObject (E i) α
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated
     (derivedQuasiCoherent.{u, u} X).ι E hgen
 
 /-- **[Stacks, Tag 0CR0], with compact generation of `D_QCoh(𝒪_X)` as a hypothesis.** For a
@@ -191,7 +191,7 @@ quasi-separated scheme, with no compact-generation hypothesis, is
 `StacksFrontier/AlgebraicGeometry/Duality/CompactGeneration/QcqsCoherator.lean`. -/
 theorem isLeftAdjoint_derivedQuasiCoherentι (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
-    (hX : IsCompactlyGenerated.{u} (derivedQuasiCoherent.{u, u} X).FullSubcategory) :
+    (hX : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (derivedQuasiCoherent.{u, u} X).FullSubcategory) :
     (derivedQuasiCoherent.{u, u} X).ι.IsLeftAdjoint :=
   have ⟨_, adj, _, _⟩ := exists_isTriangulated_rightAdjoint_derivedQuasiCoherentι X hX
   adj.isLeftAdjoint

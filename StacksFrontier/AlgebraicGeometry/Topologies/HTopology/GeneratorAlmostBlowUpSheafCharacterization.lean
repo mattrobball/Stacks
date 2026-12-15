@@ -33,15 +33,17 @@ the source's equalizer form is
 * [Stacks Project, Tag 0EVI](https://stacks.math.columbia.edu/tag/0EVI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 /-- **Stacks 0EVI.** A presheaf of sets on the big h category over `S` is a sheaf for the h
@@ -59,3 +61,4 @@ public theorem isSheaf_iff_generatorAlmostBlowUpConditions :
 end AlgebraicGeometry.BigHOver
 
 end
+end Stacks

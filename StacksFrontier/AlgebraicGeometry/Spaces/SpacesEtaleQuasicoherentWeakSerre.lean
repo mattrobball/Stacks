@@ -61,26 +61,28 @@ on the small étale site (`AlgebraicGeometry.Space.surjective_val_app_of_epi_suc
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
 
 /-- The transport of a quasi-coherent module to the spaces-étale site is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_smallEtaleModuleEquivalence_inverse_obj
-    {G : Modules.{u, u + 1} B S hS Y.obj Y.property} (hG : G.IsQuasicoherentOnSite) :
-    ((smallEtaleModuleEquivalence B S hS Y).inverse.obj G).IsQuasicoherentOnSite :=
+    {G : Modules.{u, u + 1} B S hS Y.obj Y.property} (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((smallEtaleModuleEquivalence B S hS Y).inverse.obj G)) :=
   (isQuasicoherentOnSite_iff_smallEtale B S hS Y _).2
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((smallEtaleModuleEquivalence B S hS Y).counitIso.app G).symm hG)
 
 /-- **Descent, Proposition 03DX (2), one implication, at module sections in `Type (u + 1)`.** -/
 theorem isCartesianOnAffineCharts_of_isQuasicoherentOnSite_succ
-    (G : Modules.{u, u + 1} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite) :
+    (G : Modules.{u, u + 1} B S hS Y.obj Y.property) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     IsCartesianOnAffineCharts G := by
   let E := smallEtaleModuleEquivalence B S hS Y
   exact IsCartesianOnAffineCharts.of_iso (E.counitIso.app G)
@@ -122,7 +124,7 @@ surjective on the sections over every affine étale chart. -/
 theorem surjective_val_app_of_epi_succ {P Q : Modules.{u, u + 1} B S hS Y.obj Y.property}
     (q : P ⟶ Q)
     (hq : Epi q) (hK : IsCartesianOnAffineCharts (kernel q)) (W : SmallEtale B S hS Y.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   let E := smallEtaleModuleEquivalence B S hS Y
   let q' := E.inverse.map q
@@ -132,7 +134,7 @@ theorem surjective_val_app_of_epi_succ {P Q : Modules.{u, u + 1} B S hS Y.obj Y.
   have hT : T.ShortExact :=
     ShortComplex.ShortExact.mk' (ShortComplex.exact_of_f_is_kernel T (kernelIsKernel q'))
       (inferInstanceAs (Mono (kernel.ι q'))) (inferInstanceAs (Epi q'))
-  have hK' : (kernel q').IsQuasicoherentOnSite :=
+  have hK' : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel q')) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (PreservesKernel.iso E.inverse q)
       (isQuasicoherentOnSite_smallEtaleModuleEquivalence_inverse_obj B S hS Y
         (isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse _ hK))
@@ -154,7 +156,7 @@ theorem surjective_val_app_of_epi_succ {P Q : Modules.{u, u + 1} B S hS Y.obj Y.
 /-- Descent, Proposition 03DX (2), at module sections in `Type (u + 1)`. -/
 theorem isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_succ
     (G : Modules.{u, u + 1} B S hS Y.obj Y.property) :
-    G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G :=
   ⟨isCartesianOnAffineCharts_of_isQuasicoherentOnSite_succ B S hS Y G,
     isQuasicoherentOnSite_of_isCartesianOnAffineCharts_anyUniverse G⟩
 
@@ -178,7 +180,7 @@ theorem surjective_val_app_factorThruImage_succ
     {M N : Modules.{u, u + 1} B S hS Y.obj Y.property} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS Y.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((Abelian.factorThruImage f).val.app (op U)) :=
   surjective_val_app_of_epi_succ B S hS Y (Abelian.factorThruImage f) inferInstance
     (isCartesianOnAffineCharts_kernel_factorThruImage_succ f hM hN) U hU
@@ -250,8 +252,8 @@ variable (B S hS Y)
 /-- **Quasi-coherence of `𝒪_Y`-modules with sections in `Type (u + 1)` on the small étale site of
 an algebraic space is a weak Serre class**: closed under kernels, cokernels and extensions. -/
 theorem quasicoherentSheaves_isWeakSerreClass_succ :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
-      (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
+      (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))) := by
   have hiff := isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_succ B S hS Y
   have := isClosedUnderKernels_quasicoherentSheaves B S hS Y.obj Y.property hiff
   have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
@@ -274,10 +276,10 @@ on the ringed spaces-étale site of an algebraic space form a weak Serre subcate
 correspond to the quasi-coherent `𝒪_Y`-modules on the small étale site under the equivalence of
 Stacks 03G1, which is exact. -/
 theorem quasicoherentSheaves_spacesEtale_isWeakSerreClass :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
-      (ringSheaf (spacesEtaleRingedSite B S hS Y).O)).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+      (ringSheaf (spacesEtaleRingedSite B S hS Y).O))) :=
   have := quasicoherentSheaves_isWeakSerreClass_succ B S hS Y
-  ObjectProperty.isWeakSerreClass_of_iff _ (smallEtaleModuleEquivalence B S hS Y).functor
+  CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff _ (smallEtaleModuleEquivalence B S hS Y).functor
     (isQuasicoherentOnSite_iff_smallEtale B S hS Y)
 
 /-- **The standing assumption of Stacks 0DC1 for the family of Stacks 0DC5**: on every slice of the
@@ -286,17 +288,18 @@ spaces-étale site of `X`, the quasi-coherent modules form a weak Serre subcateg
 quasi-coherence is invariant under that equivalence of ringed sites. -/
 theorem isWeakSerreClass_spacesEtaleQuasicoherentSlices (X : AlgebraicSpaces B S hS)
     (V : SpacesEtale B S hS X) :
-    (spacesEtaleQuasicoherentSlices B S hS X V).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (spacesEtaleQuasicoherentSlices B S hS X V)) := by
   let e := (SpacesEtale.sliceEquivSmall B S hS V).symm
   let R := (ringSheaf (spacesEtaleRingedSite B S hS X).O).over V
-  have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.reindexRing (SpacesEtale.topology B S hS V.obj.left) e
-        R)).IsWeakSerreClass :=
+        R))) :=
     quasicoherentSheaves_spacesEtale_isWeakSerreClass B S hS V.obj.left
-  exact ObjectProperty.isWeakSerreClass_of_iff _
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_of_iff _
     (Stacks.SheafOfModules.reindexEquivalence (J' := SpacesEtale.topology B S hS V.obj.left)
       e R).functor
     (fun A => (Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff
       (J' := SpacesEtale.topology B S hS V.obj.left) e R A).symm)
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -38,7 +38,7 @@ file builds these identifications and the chart data they carry.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -50,29 +50,29 @@ namespace Stacks.Duality
 
 open Stacks.Duality.TwistedInverseImageDuality (Std comparison plusCoh plusCoh_le_qcoh plusCoh_iff
   pull stdMonoidal stdSymmetric stdMonoidalClosed)
-open CategoryTheory.MonoidalClosed
+open _root_.CategoryTheory.MonoidalClosed
 
 /-- `H⁰` at the standard model commutes with restriction to an open. -/
 def homologyPullIso {X : Scheme.{u}} (V : X.Opens) (K : Std X) :
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) 0).obj ((pull V.ι).obj K) ≅
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) 0).obj ((pull V.ι).obj K) ≅
       ((@DerivedCategory.homologyFunctor X.Modules _ _
-        (PerfectApproximation.standardModel X) 0).obj K).restrict V.ι :=
-  letI := PerfectApproximation.standardModel X
-  letI := PerfectApproximation.standardModel V.toScheme
+        (AlgebraicGeometry.PerfectApproximation.standardModel X) 0).obj K).restrict V.ι :=
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+  letI := AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme
   (DerivedCategory.homologyFunctor V.toScheme.Modules 0).mapIso
-      ((Scheme.Modules.derivedRestrictIsoDerivedPullback V.ι).app K).symm ≪≫
-    ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryHomologyIso 0).app K
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback V.ι).app K).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor V.ι) 0)).app K
 
 section Independence
 
-variable {S : Scheme.{u}} [IsNoetherian S] {A B : FTS S} {g : A ⟶ B} [LocallyQuasiFinite g.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {A B : AlgebraicGeometry.FTS S} {g : A ⟶ B} [LocallyQuasiFinite g.left]
 
 /-- The affine identifications of the chart data of a factorization, read through an
 isomorphism onto `H⁰(g^!𝒪)`, do not depend on the factorization. -/
 theorem OpenFiniteFactorization.localEquiv_ofFiniteTrace_trans_eq
     (F₁ F₂ : OpenFiniteFactorization g)
-    (j : CompactificationOf (Over.mk g.left)) {N' : A.left.Modules}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) {N' : A.left.Modules}
     (α : N' ≅ upperShriekStructureSheafZeroth g j) (U : B.left.affineOpens)
     (V : A.left.affineOpens) (hVU : V.val ≤ g.left ⁻¹ᵁ U.val) :
     letI : Algebra Γ(B.left, U.val) Γ(A.left, V.val) := (g.left.appLE U V hVU).hom.toAlgebra
@@ -96,7 +96,7 @@ end Independence
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} (f : X ⟶ Y) {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -110,10 +110,10 @@ def newShriekStructureSheafZerothRestrictIso (V : X.Opens) :
       newShriekStructureSheafZeroth c (V.ι ≫ f) (𝒦X.restrict V) 𝒦Y :=
   (homologyPullIso V _).symm ≪≫
     (@DerivedCategory.homologyFunctor V.toScheme.Modules _ _
-      (PerfectApproximation.standardModel V.toScheme) 0).mapIso
+      (AlgebraicGeometry.PerfectApproximation.standardModel V.toScheme) 0).mapIso
       ((fNewShriekRestrictIso V.ι f (V.ι ≫ f) rfl (stdComplex c 𝒦X) (stdComplex c 𝒦Y)).app
           (structureStd Y) ≪≫
-        (Functor.isoWhiskerLeft ((dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
+        (Functor.isoWhiskerLeft ((CategoryTheory.MonoidalClosed.dualInto (stdComplex c 𝒦Y)).rightOp ⋙ (pull (V.ι ≫ f)).op)
           (dualIntoMapIso (stdComplexRestrictIso c 𝒦X V).symm)).app (structureStd Y))
 
 /-- An affine open of a scheme of finite type over a Noetherian base is separated and of finite

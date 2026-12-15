@@ -35,11 +35,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable]
 
 /-- The structure morphism of the group scheme `Pic⁰_{X/k}` is that of the degree-zero
@@ -69,7 +69,7 @@ theorem smooth_picardDegreeZeroSubgroup_carrier
 
 /-- **`Pic⁰_{X/k}` is connected** as soon as the degree-zero component is integral. -/
 theorem connectedSpace_picardDegreeZeroSubgroup_carrier
-    (hint : IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
+    (hint : AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
     ConnectedSpace (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X.left :=
   have := hint
   (inferInstance :
@@ -78,10 +78,10 @@ theorem connectedSpace_picardDegreeZeroSubgroup_carrier
 /-- **`Pic⁰_{X/k}` is geometrically connected** over a separably closed field as soon as the
 degree-zero component is integral. -/
 theorem geometricallyConnected_picardDegreeZeroSubgroup_carrier [IsSepClosed k]
-    (hint : IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
+    (hint : AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
     GeometricallyConnected (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom) :=
   have := connectedSpace_picardDegreeZeroSubgroup_carrier B hX hk f σ hσ hint
-  (geometricallyConnected_iff_connectedSpace k
+  (AlgebraicGeometry.geometricallyConnected_iff_connectedSpace k
     (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom)).2 ‹_›
 
 /-- **`Pic⁰_{X/k}` is an abelian variety** (Remark 0H2U) as soon as the degree-zero component is
@@ -89,9 +89,9 @@ a smooth proper integral scheme over `k`, which is clause (1) of [Stacks, Tag 0B
 theorem isAbelianVariety_picardDegreeZero
     (hproper : IsProper (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom))
     (hsmooth : Smooth (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom))
-    (hint : IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
-    IsAbelianVariety k (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X :=
-  isAbelianVariety_of_choices k (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X
+    (hint : AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left)) :
+    AlgebraicGeometry.IsAbelianVariety k (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X :=
+  AlgebraicGeometry.isAbelianVariety_of_choices k (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X
     (Or.inr hproper)
     (Or.inr (Or.inr (Or.inr (connectedSpace_picardDegreeZeroSubgroup_carrier B hX hk f σ hσ hint))))
     (Or.inl hsmooth)
@@ -104,13 +104,13 @@ consumers of [Stacks, Tag 03RQ] and [Stacks, Tag 03RR]. -/
 theorem exists_nsmul_eq_of_mem_picardDegreeZero [IsAlgClosed k]
     (hproper : IsProper (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom))
     (hsmooth : Smooth (B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom))
-    (hint : IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left))
-    (n : ℕ) (hn : IsUnit (n : k)) (x : schemePicard X)
-    (hx : x ∈ picardDegreeZero k (B.inclusion.map f)
+    (hint : AlgebraicGeometry.IsIntegral (B.inclusion.obj (picardSchemeDegreeComponent B hX hk f σ hσ 0).left))
+    (n : ℕ) (hn : IsUnit (n : k)) (x : AlgebraicGeometry.schemePicard X)
+    (hx : x ∈ AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f)
       (topologicalKrullDim_le_one_of_isCurve B hX hk f)) :
     ∃ y, n • y = x :=
   have hconn := connectedSpace_picardDegreeZeroSubgroup_carrier B hX hk f σ hσ hint
-  exists_nsmul_eq_curvePicardDegreeZero_of_jacobian k X (B.inclusion.map f) n
+  AlgebraicGeometry.exists_nsmul_eq_curvePicardDegreeZero_of_jacobian k X (B.inclusion.map f) n
     (picardDegreeZeroSubgroup B hX hk f σ hσ) hproper hsmooth hconn
     ((picardDegreeZeroSubgroup B hX hk f σ hσ).flat_zpow_carrier_of_isUnit
       hproper hsmooth hconn n hn)

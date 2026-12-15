@@ -47,15 +47,18 @@ restriction of `𝒪^h` as `colim_F H^i(S, 𝒪_S)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- **The structure sheaf of a scheme as an abelian sheaf** on its opens. -/
 def abelianStructureSheaf : Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u} :=
@@ -67,27 +70,27 @@ variable (p : ℕ) [Fact p.Prime] (hSp : Stacks.Frobenius.IsInCharacteristic S p
 /-- **The Frobenius `F : 𝒪_S ⟶ 𝒪_S`, `f ↦ f^p`,** of a scheme over `𝔽_p`, as a map of abelian
 sheaves. -/
 @[sga "7 XXI 1.0"]
-def frobeniusAbelianStructureSheaf : S.abelianStructureSheaf ⟶ S.abelianStructureSheaf :=
-  ObjectProperty.homMk (Functor.whiskerRight (Presheaf.frobeniusRingHom S.presheaf p
+def frobeniusAbelianStructureSheaf : (AlgebraicGeometry.Scheme.abelianStructureSheaf S) ⟶ (AlgebraicGeometry.Scheme.abelianStructureSheaf S) :=
+  ObjectProperty.homMk (Functor.whiskerRight (CategoryTheory.Presheaf.frobeniusRingHom S.presheaf p
     (fun U ↦ Stacks.Frobenius.cast_eq_zero_of_isInCharacteristic hSp U.unop))
     (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat))
 
 /-- The Frobenius of the abelian structure sheaf raises a section to its `p`-th power. -/
-theorem frobeniusAbelianStructureSheaf_hom_app_apply (U : (Opens S)ᵒᵖ) (a : Γ(S, U.unop)) :
-    (S.frobeniusAbelianStructureSheaf p hSp).hom.app U a = a ^ p :=
+theorem frobeniusAbelianStructureSheaf_hom_app_apply (U : (AlgebraicGeometry.Scheme.Opens S)ᵒᵖ) (a : Γ(S, U.unop)) :
+    ((AlgebraicGeometry.Scheme.frobeniusAbelianStructureSheaf S p hSp)).hom.app U a = a ^ p :=
   Stacks.Frobenius.primePowerEndomorphism_apply _ p
     (Stacks.Frobenius.cast_eq_zero_of_isInCharacteristic hSp U.unop) a
 
 /-- **The Frobenius system `𝒪_S →^F 𝒪_S →^F 𝒪_S →^F ⋯`** of abelian sheaves on a scheme over
 `𝔽_p`, all of whose transition maps are the Frobenius. -/
 def abelianFrobeniusSystem : ℕ ⥤ Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u} :=
-  Functor.ofSequence (X := fun _ ↦ S.abelianStructureSheaf)
-    (fun _ ↦ S.frobeniusAbelianStructureSheaf p hSp)
+  Functor.ofSequence (X := fun _ ↦ (AlgebraicGeometry.Scheme.abelianStructureSheaf S))
+    (fun _ ↦ (AlgebraicGeometry.Scheme.frobeniusAbelianStructureSheaf S p hSp))
 
 /-- Every transition map of the Frobenius system is the Frobenius. -/
 theorem abelianFrobeniusSystem_map_succ (n : ℕ) :
-    (S.abelianFrobeniusSystem p hSp).map (homOfLE n.le_succ) =
-      S.frobeniusAbelianStructureSheaf p hSp :=
+    ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)).map (homOfLE n.le_succ) =
+      (AlgebraicGeometry.Scheme.frobeniusAbelianStructureSheaf S p hSp) :=
   Functor.ofSequence_map_homOfLE_succ _ n
 
 attribute [local instance] Stacks.Topology.enoughInjectives_sheafOpens
@@ -96,14 +99,14 @@ attribute [local instance] Stacks.Topology.enoughInjectives_sheafOpens
 system**: the canonical map `colim_F H^i(S, 𝒪_S) ⟶ H^i(S, colim_F 𝒪_S)` is an isomorphism. -/
 theorem isIso_colimit_post_abelianFrobeniusSystem [CompactSpace S] [QuasiSeparatedSpace S]
     (i : ℕ) :
-    IsIso (colimit.post (S.abelianFrobeniusSystem p hSp)
+    IsIso (colimit.post ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp))
       (((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
         (op ⊤)).rightDerived i)) := by
   let E : AsSmall.{u} ℕ ⥤ ℕ := AsSmall.down
   have : E.IsEquivalence := (AsSmall.equiv.{0, 0, u} (C := ℕ)).isEquivalence_inverse
   let G := ((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
     (op ⊤)).rightDerived i
-  have hpost : IsIso (colimit.post (E ⋙ S.abelianFrobeniusSystem p hSp) G) :=
+  have hpost : IsIso (colimit.post (E ⋙ (AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)) G) :=
     Stacks.Cohomology.isIso_colimit_post_rightDerived_sheafSections
       (Opens.grothendieckTopology S) (Stacks.Cohomology.Basis.compactOpens S)
       Stacks.Cohomology.RingedSpaceCompact.compactHypercovers
@@ -114,8 +117,8 @@ theorem isIso_colimit_post_abelianFrobeniusSystem [CompactSpace S] [QuasiSeparat
       (fun U hU R hR ↦ Stacks.Cohomology.RingedSpaceCompact.exists_mem_compactHypercovers_sieve₀_le
         inferInstance inferInstance U hU R hR)
       i ⊤ isCompact_univ _
-  have h := colimit.pre_post E (S.abelianFrobeniusSystem p hSp) G
-  have : IsIso (colimit.post (S.abelianFrobeniusSystem p hSp) G) := by
+  have h := colimit.pre_post E ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)) G
+  have : IsIso (colimit.post ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)) G) := by
     rw [← IsIso.inv_comp_eq] at h
     rw [← h]
     infer_instance
@@ -125,7 +128,7 @@ end Scheme
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The abelian h sheaf `𝒪^h`**: the abelian sheaf underlying `X ↦ Γ(Xᵃʷⁿ, 𝒪)` on the big h
 category over `S`. -/
@@ -136,7 +139,7 @@ abbrev awnSheafAb : Sheaf (BigHOver.topology B S hS) AddCommGrpCat.{u} :=
 /-- The global functions on the open subscheme cut out by an open `V` of `S` are the sections of
 `𝒪_S` over `V`. -/
 def opensSectionsIso : (opensToBigH B S hS).op ⋙ sectionsRingPresheaf B S hS ≅ S.presheaf :=
-  Scheme.restrictFunctorΓ
+  AlgebraicGeometry.Scheme.restrictFunctorΓ
 
 variable (p : ℕ) [Fact p.Prime] (hSp : Stacks.Frobenius.IsInCharacteristic S p)
 
@@ -171,7 +174,7 @@ theorem zariskiStage_succ_apply_pow (n : ℕ) (V : (Opens S)ᵒᵖ) (a : Γ(S, V
 
 /-- The stage `n` leg of the Zariski perfection cocone, as a map of abelian sheaves on `S`. -/
 def zariskiLeg (n : ℕ) :
-    S.abelianStructureSheaf ⟶ (zariskiRestriction B S hS).obj (awnSheafAb B S hS) :=
+    (AlgebraicGeometry.Scheme.abelianStructureSheaf S) ⟶ (zariskiRestriction B S hS).obj (awnSheafAb B S hS) :=
   ObjectProperty.homMk (Functor.whiskerRight (zariskiStage B S hS p hSp n)
     (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat))
 
@@ -183,7 +186,7 @@ theorem zariskiLeg_hom_app_apply (n : ℕ) (V : (Opens S)ᵒᵖ) (a : Γ(S, V.un
 /-- **The Zariski perfection cocone**: the cocone on the Frobenius system `𝒪_S →^F 𝒪_S →^F ⋯`
 with vertex the restriction of `𝒪^h` to the opens of `S`, whose leg at stage `n` sends a function
 to the `pⁿ`-th root of its pullback to the absolute weak normalization. -/
-def zariskiPerfectionCocone : Cocone (S.abelianFrobeniusSystem p hSp) where
+def zariskiPerfectionCocone : Cocone ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)) where
   pt := (zariskiRestriction B S hS).obj (awnSheafAb B S hS)
   ι := NatTrans.ofSequence (zariskiLeg B S hS p hSp) (fun n ↦ by
     rw [Scheme.abelianFrobeniusSystem_map_succ]
@@ -191,7 +194,7 @@ def zariskiPerfectionCocone : Cocone (S.abelianFrobeniusSystem p hSp) where
     ext V a
     simp only [Functor.const_obj_map]
     change (zariskiLeg B S hS p hSp (n + 1)).hom.app V
-        ((S.frobeniusAbelianStructureSheaf p hSp).hom.app V a) =
+        (((AlgebraicGeometry.Scheme.frobeniusAbelianStructureSheaf S p hSp)).hom.app V a) =
       (zariskiLeg B S hS p hSp n).hom.app V a
     exact (congrArg ((zariskiLeg B S hS p hSp (n + 1)).hom.app V)
       (Scheme.frobeniusAbelianStructureSheaf_hom_app_apply S p hSp V a)).trans
@@ -203,12 +206,12 @@ section Colimit
 
 /-- **Over an affine open of `S`, the Zariski perfection cocone is a colimit on sections**, after
 forgetting to sets. -/
-theorem nonempty_isColimit_sections_zariskiPerfectionCocone (V : S.Opens) (hV : IsAffineOpen V) :
+theorem nonempty_isColimit_sections_zariskiPerfectionCocone (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) :
     Nonempty (IsColimit (((sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj
       (op V) ⋙ CategoryTheory.forget AddCommGrpCat).mapCocone
         (zariskiPerfectionCocone B S hS p hSp))) := by
   let X := (opensToBigH B S hS).obj V
-  have : IsAffine ((BigHOver.toScheme B S hS).obj X) := hV
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) := hV
   let ev := (evaluation (BigHOver B S hS)ᵒᵖ (Type u)).obj (op X)
   let G := frobeniusSectionsSequence B S hS p ⋙ ev
   let t : Cocone G := ev.mapCocone (awnCocone B S hS p hSp)
@@ -222,7 +225,7 @@ theorem nonempty_isColimit_sections_zariskiPerfectionCocone (V : S.Opens) (hV : 
     rw [hdesc]
     exact (isIso_iff_bijective _).2 (bijective_awnComparison_app B S hS p hSp X)
   let ht : IsColimit t := IsColimit.ofPointIso P
-  let F' := S.abelianFrobeniusSystem p hSp ⋙
+  let F' := (AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp) ⋙
     (sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj (op V) ⋙
       CategoryTheory.forget AddCommGrpCat
   let d : F' ⟶ G := NatTrans.ofSequence
@@ -271,13 +274,13 @@ theorem preservesColimitsOfShape_nat_sections_forget [QuasiSeparatedSpace S] (V 
 /-- **The canonical map `colim_F 𝒪_S ⟶ 𝒪^h|_S` is bijective over every affine open** of a
 quasi-separated scheme. -/
 theorem bijective_colimitDesc_zariskiPerfectionCocone_app [QuasiSeparatedSpace S] (V : S.Opens)
-    (hV : IsAffineOpen V) :
-    Function.Bijective ((colimit.desc (S.abelianFrobeniusSystem p hSp)
+    (hV : AlgebraicGeometry.IsAffineOpen V) :
+    Function.Bijective ((colimit.desc ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp))
       (zariskiPerfectionCocone B S hS p hSp)).hom.app (op V)) := by
   let sec := (sheafSections (Opens.grothendieckTopology S) AddCommGrpCat.{u}).obj (op V) ⋙
     CategoryTheory.forget AddCommGrpCat
   have := preservesColimitsOfShape_nat_sections_forget S V hV.isCompact
-  let P₁ := isColimitOfPreserves sec (colimit.isColimit (S.abelianFrobeniusSystem p hSp))
+  let P₁ := isColimitOfPreserves sec (colimit.isColimit ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)))
   obtain ⟨P₂⟩ := nonempty_isColimit_sections_zariskiPerfectionCocone B S hS p hSp V hV
   have heq : sec.map (colimit.desc _ (zariskiPerfectionCocone B S hS p hSp)) =
       P₁.desc (sec.mapCocone (zariskiPerfectionCocone B S hS p hSp)) :=
@@ -291,9 +294,9 @@ theorem bijective_colimitDesc_zariskiPerfectionCocone_app [QuasiSeparatedSpace S
 /-- **`colim_F 𝒪_S` is the restriction of `𝒪^h` to the opens of `S`**, for `S` quasi-separated:
 the canonical map is an isomorphism of sheaves. -/
 theorem isIso_colimitDesc_zariskiPerfectionCocone [QuasiSeparatedSpace S] :
-    IsIso (colimit.desc (S.abelianFrobeniusSystem p hSp)
+    IsIso (colimit.desc ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp))
       (zariskiPerfectionCocone B S hS p hSp)) := by
-  let φ := colimit.desc (S.abelianFrobeniusSystem p hSp) (zariskiPerfectionCocone B S hS p hSp)
+  let φ := colimit.desc ((AlgebraicGeometry.Scheme.abelianFrobeniusSystem S p hSp)) (zariskiPerfectionCocone B S hS p hSp)
   rw [← Sheaf.isLocallyBijective_iff_isIso φ]
   constructor
   · refine ⟨fun {U} x y hxy ↦ ?_⟩
@@ -324,3 +327,4 @@ end Colimit
 end BigHOver
 
 end AlgebraicGeometry
+end Stacks

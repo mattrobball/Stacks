@@ -74,7 +74,9 @@ statement here means the second.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry hiding moduleGlobalSections
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding moduleGlobalSections
+open _root_.Stacks.Root.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -93,16 +95,16 @@ theorem isFiniteType_rightDerived_of_baseChange (d : ℕ)
     (hvanFamily : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj G))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj G))
     (hBC : ∀ {X₀ Y₀ X₁ Y₁ : Scheme.{u}} (g₀ : X₀ ⟶ Y₀), IsProper g₀ → IsAffine Y₀ →
       IsLocallyNoetherian Y₀ →
       (∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus i).obj G)) →
-      ∀ G₀ : X₀.Modules, G₀.IsCoherent → IsAffine Y₁ →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) i)).obj G)) →
+      ∀ G₀ : X₀.Modules, (Root.SheafOfModules.IsCoherent G₀) → IsAffine Y₁ →
       ∀ (h : X₁ ⟶ X₀) (g : X₁ ⟶ Y₁) (u : Y₁ ⟶ Y₀), IsPullback h g g₀ u →
       ∀ G : X₁.Modules, (G ≅ (Scheme.Modules.pullback h).obj G₀) →
         Module.Finite Γ(Y₁, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₁).rightDerived d).obj G))) :
+          (((Cohomology.AffineBase.moduleGlobalSections X₁).rightDerived d).obj G))) :
     ∀ {X₁ Y₁ : Scheme.{u}} (g : X₁ ⟶ Y₁), IsProper g →
       AlgebraicGeometry.FinitePresentation g → IsAffine Y₁ →
       (∀ s : Y₁, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
@@ -129,12 +131,12 @@ theorem isFiniteType_rightDerived_of_baseChange' (d : ℕ)
     (hBC : ∀ {X₀ Y₀ X₁ Y₁ : Scheme.{u}} (g₀ : X₀ ⟶ Y₀), IsProper g₀ → IsAffine Y₀ →
       IsLocallyNoetherian Y₀ →
       (∀ i : ℤ, (d : ℤ) < i → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus i).obj G)) →
-      ∀ G₀ : X₀.Modules, G₀.IsCoherent → IsAffine Y₁ →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) i)).obj G)) →
+      ∀ G₀ : X₀.Modules, (Root.SheafOfModules.IsCoherent G₀) → IsAffine Y₁ →
       ∀ (h : X₁ ⟶ X₀) (g : X₁ ⟶ Y₁) (u : Y₁ ⟶ Y₀), IsPullback h g g₀ u →
       ∀ G : X₁.Modules, (G ≅ (Scheme.Modules.pullback h).obj G₀) →
         Module.Finite Γ(Y₁, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₁).rightDerived d).obj G)))
+          (((Cohomology.AffineBase.moduleGlobalSections X₁).rightDerived d).obj G)))
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
@@ -164,9 +166,9 @@ than what is available; it is phrased with the hypothesis because that is the sh
 @[ega "III 4.2.2" "special case"]
 theorem isZero_rightDerivedPlus_pushforward_of_forall_topologicalKrullDim_fiber_le (d : ℕ) :
     ∀ (X₀ S₀ : Scheme.{u}) (g₀ : X₀ ⟶ S₀), IsProper g₀ → IsAffine S₀ →
-      IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
+      AlgebraicGeometry.IsNoetherian S₀ → (∀ s : S₀, topologicalKrullDim (g₀.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ j : ℤ, (d : ℤ) < j → ∀ G' : X₀.Modules, G'.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g₀).rightDerivedPlus j).obj G') := by
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g₀) j)).obj G') := by
   intro X₀ S₀ g₀ hg hS _hSN hdim j hj G' hG'
   exact TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_cohomology_vanishing d
     (TopDegreeBaseChange.cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le d) g₀ hg hS

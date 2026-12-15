@@ -79,6 +79,7 @@ topoi and its adjunctions are built.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -91,7 +92,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -158,3 +159,4 @@ theorem exists_restrictSheafOfModules_iso_iff (F : SheafOfModules.{u} (structure
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

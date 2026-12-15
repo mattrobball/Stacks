@@ -72,17 +72,19 @@ that consume it, and this statement crosses between them.
 * [Stacks Project, Tag 04HU](https://stacks.math.columbia.edu/tag/04HU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering families and open images -/
 
@@ -136,7 +138,7 @@ theorem geometricPointFiber_nonempty_of_mem_siteEtaleImageOpen (s : GeometricPoi
     (U : SmallEtale B S hS) (hs : s.hom default ∈ (siteEtaleImageOpen B S hS U : Set S)) :
     Nonempty ((geometricPointFiber B S hS s).obj U) := by
   obtain ⟨y, hy⟩ := hs
-  obtain ⟨l, hl, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  obtain ⟨l, hl, -⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     (B.inclusion.map U.obj.hom) s.hom y hy
   exact ⟨⟨l, hl⟩⟩
 
@@ -150,7 +152,7 @@ theorem exists_sitePoint_fiber_nonempty (U V : SmallEtale B S hS) (z : S)
       Nonempty (p.fiber.obj U) ∧ Nonempty (p.fiber.obj V) := by
   have hz : (GeometricPoint.ofPoint S z).hom default = z :=
     GeometricPoint.ofPoint_liesOver S z
-  refine ⟨(geometricPointSitePoint B S hS (GeometricPoint.ofPoint S z)).ulift.{w}, ?_, ?_⟩ <;>
+  refine ⟨(CategoryTheory.GrothendieckTopology.Point.ulift.{w} (geometricPointSitePoint B S hS (GeometricPoint.ofPoint S z))), ?_, ?_⟩ <;>
     exact (geometricPointFiber_nonempty_of_mem_siteEtaleImageOpen B S hS _ _
       (by rwa [hz])).map ULift.up
 
@@ -177,3 +179,4 @@ theorem hasFlatRepresentative_restrictScalars {Λ : Type u} {R : Type v} [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

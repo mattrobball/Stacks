@@ -114,10 +114,11 @@ that happen to be identical, and `isIso_homologyFunctor_map_Qh_quotient_map_iff`
 * [Stacks Project, Tag 08D5](https://stacks.math.columbia.edu/tag/08D5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit isIso_derivedPushforwardUnit_app_of_isKInjective)
 
@@ -154,7 +155,7 @@ attribute [local instance]
 and the structure map of a right derived functor on `K⁺` is invertible at such a complex. -/
 public theorem rightAcyclic_modulePushforward_of_injective {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (J : SheafOfModules.{u} (structureSheafRing X)) [Injective J] :
-    (modulePushforward f).rightAcyclic J := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f) J) := by
   have hinj : ∀ n : ℤ, Injective
       (((HomotopyCategory.Plus.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X)) 0).obj J).obj.as.X n) := by
@@ -163,14 +164,14 @@ public theorem rightAcyclic_modulePushforward_of_injective {X Y : RingedSpace.{u
     · exact Injective.of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ) J).symm ‹_›
     · exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 J n hn).injective
-  dsimp only [Functor.rightAcyclic]
+  dsimp only [CategoryTheory.Functor.rightAcyclic]
   infer_instance
 
 /-- **Every module is a subobject of one acyclic for direct image**: embed it into an injective.
 This is the first hypothesis of [Stacks, Tag 05T8] for the class of `f_*`-acyclic modules. -/
 public theorem exists_mono_rightAcyclic_modulePushforward {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (M : SheafOfModules.{u} (structureSheafRing X)) :
-    ∃ (Z : SheafOfModules.{u} (structureSheafRing X)) (_ : (modulePushforward f).rightAcyclic Z)
+    ∃ (Z : SheafOfModules.{u} (structureSheafRing X)) (_ : (CategoryTheory.Functor.rightAcyclic (modulePushforward f) Z))
       (j : M ⟶ Z), Mono j :=
   ⟨Injective.under M, rightAcyclic_modulePushforward_of_injective f _, Injective.ι M,
     inferInstance⟩
@@ -193,7 +194,7 @@ public theorem isIso_derivedPushforwardUnit_app_of_plus_of_rightAcyclic
     {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ)
     (hK : CochainComplex.plus (SheafOfModules.{u} (structureSheafRing X)) K)
-    (hac : ∀ n : ℤ, (modulePushforward f).rightAcyclic (K.X n)) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f) (K.X n))) :
     IsIso ((derivedPushforwardUnit f).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X))
         (ComplexShape.up ℤ)).obj K)) := by
@@ -211,11 +212,11 @@ public theorem isIso_derivedPushforwardUnit_app_of_plus_of_rightAcyclic
   refine ((DerivedCategory.isIso_Qh_map_iff _).trans
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).trans
       (HomologicalComplex.mem_quasiIso_iff _))).2 ?_
-  exact Functor.RightAcyclicCriterion.map_quasiIso (modulePushforward f)
-    ((modulePushforward f).rightAcyclic)
+  exact CategoryTheory.Functor.RightAcyclicCriterion.map_quasiIso (modulePushforward f)
+    ((CategoryTheory.Functor.rightAcyclic (modulePushforward f)))
     (exists_mono_rightAcyclic_modulePushforward f)
     (fun S hS h₁ h₂ =>
-      (Functor.rightAcyclic_and_shortExact_map_of_shortExact (modulePushforward f) S hS).2.1 h₁ h₂)
+      (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact (modulePushforward f) S hS).2.1 h₁ h₂)
     s ⟨n, hn⟩ ⟨n, hLn⟩ hac
     (fun m => have := hLinj m; rightAcyclic_modulePushforward_of_injective f (L.X m))
 
@@ -227,8 +228,8 @@ is left exact, so acyclicity is the vanishing of `R^p f_*` in positive degrees, 
 public theorem rightAcyclic_modulePushforward_of_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsAffineHom f] (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (hM : M.IsQuasicoherent) :
-    (modulePushforward f.toLRSHom.toShHom).rightAcyclic M := by
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom) M) := by
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (modulePushforward f.toLRSHom.toShHom) M).2
     (Stacks.RelativeLeray.preservesFiniteLimits_modulePushforward
       f.toLRSHom.toShHom)).2 fun i hi => ?_
@@ -272,7 +273,7 @@ private lemma prop_stupidTruncGE_X {A : Type*} [Category* A] [Abelian A] (P : Ob
 
 /-- The homology of a complex whose terms satisfy a weak Serre class property satisfies it too. -/
 private lemma prop_homology_of_prop_X {A : Type*} [Category* A] [Abelian A] (P : ObjectProperty A)
-    [P.IsWeakSerreClass] (K : CochainComplex A ℤ) (hK : ∀ n : ℤ, P (K.X n)) (i : ℤ) :
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (K : CochainComplex A ℤ) (hK : ∀ n : ℤ, P (K.X n)) (i : ℤ) :
     P (K.homology i) :=
   P.prop_of_isColimit_cokernelCofork
     (K.homologyIsCokernel ((ComplexShape.up ℤ).prev i) i rfl) (hK _)
@@ -347,7 +348,7 @@ private theorem isIso_homologyFunctor_map_derivedPushforwardUnit_app {X Y : Sche
       (modulePushforward f.toLRSHom.toShHom) _ (derivedPushforwardUnit f.toLRSHom.toShHom)
   let PX := SheafOfModules.isQuasicoherent (structureSheafRing X.toRingedSpace)
   have hP : PX.ContainsZero := containsZero_isQuasicoherent X
-  have hW : PX.IsWeakSerreClass :=
+  have hW : (CategoryTheory.ObjectProperty.IsWeakSerreClass PX) :=
     Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass X
   let α := derivedPushforwardUnit f.toLRSHom.toShHom
   -- The stupid truncation `σ_{≥ c+1}K ⟶ K`, and the cut `σ_{≤ c}K`.
@@ -360,11 +361,11 @@ private theorem isIso_homologyFunctor_map_derivedPushforwardUnit_app {X Y : Sche
       ((DerivedCategory.Qh ⋙ derivedPushforward f.toLRSHom.toShHom).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map ι))) := by
     let T := (DerivedCategory.Qh ⋙ derivedPushforward f.toLRSHom.toShHom).mapTriangle.obj
-      (Functor.stupidTruncTriangleh K c)
+      (DerivedAcyclic.stupidTruncTriangleh K c)
     have hT : T ∈ distTriang
         (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))) :=
       (DerivedCategory.Qh ⋙ derivedPushforward f.toLRSHom.toShHom).map_distinguished _
-        (Functor.stupidTruncTriangleh_distinguished K c)
+        (DerivedAcyclic.stupidTruncTriangleh_distinguished K c)
     have hcohLE : ∀ j : ℤ, PX ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) j).obj
         (DerivedCategory.Q.obj KLE)) := fun j =>
@@ -473,7 +474,7 @@ Together with `CategoryTheory.Functor.rightAcyclic_isClosedUnderIsomorphisms` th
 acyclicity to the terms of a stupid truncation, which are the terms of the complex above the cut
 and zero below it. -/
 public theorem containsZero_rightAcyclic_modulePushforward {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    ((modulePushforward f.toLRSHom.toShHom).rightAcyclic).ContainsZero where
+    ((CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom))).ContainsZero where
   exists_zero := by
     obtain ⟨Z, hZ⟩ :=
       Limits.HasZeroObject.zero (C := SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
@@ -503,12 +504,12 @@ public theorem isIso_derivedPushforwardUnit_app_of_rightAcyclic_of_quasiCompact
     {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y]
     (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) ℤ)
     (hqc : ∀ n : ℤ, (K.X n).IsQuasicoherent)
-    (hac : ∀ n : ℤ, (modulePushforward f.toLRSHom.toShHom).rightAcyclic (K.X n)) :
+    (hac : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom) (K.X n))) :
     IsIso ((derivedPushforwardUnit f.toLRSHom.toShHom).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
         (ComplexShape.up ℤ)).obj K)) := by
   obtain ⟨N, hN⟩ := exists_isLE_derivedPushforward_obj f
-  have hPac : ((modulePushforward f.toLRSHom.toShHom).rightAcyclic).ContainsZero :=
+  have hPac : ((CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom))).ContainsZero :=
     containsZero_rightAcyclic_modulePushforward f
   rw [DerivedCategory.isIso_iff]
   intro q
@@ -522,3 +523,4 @@ public theorem isIso_derivedPushforwardUnit_app_of_rightAcyclic_of_quasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

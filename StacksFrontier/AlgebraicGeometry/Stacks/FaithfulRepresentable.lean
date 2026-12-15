@@ -44,32 +44,34 @@ applied at the choice of pullbacks `CategoryTheory.Functor.chosenPullbacks`.
 * [Stacks Project, Tag 04Y5](https://stacks.math.columbia.edu/tag/04Y5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 add_to_stacks 04Y5 "the equivalence of parts (1) and (2)"
   CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces has faithful underlying functor. -/
 @[stacks 04Y5 "the implication (3) ⟹ (2)"]
 theorem faithful_homFunctor_of_isRepresentableByAlgebraicSpaces
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
-    (CatFiberedInGroupoids.homFunctor f).Faithful := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful := by
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
-  exact (Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
-    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor f)
-    (CatFiberedInGroupoids.homFunctor_comp_p f)).mpr fun U =>
+  exact (CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber 𝒳.val.p 𝒴.val.p
+    𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)).mpr fun U =>
       ((AlgebraicGeometry.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS f
-        𝒴.val.p.chosenPullbacks).mp hf).1 U
+        (CategoryTheory.Functor.chosenPullbacks 𝒴.val.p)).mp hf).1 U
 
 namespace AlgebraicStacks
 
@@ -79,7 +81,7 @@ faithful underlying functor. -/
 theorem faithful_homFunctor_of_isRepresentableByAlgebraicSpaces
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom) :
-    (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
   Stack.faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f.hom hf
 
 end AlgebraicStacks
@@ -87,3 +89,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

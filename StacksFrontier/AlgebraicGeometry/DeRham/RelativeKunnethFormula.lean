@@ -111,7 +111,7 @@ universe u
 
 namespace Stacks.Cohomology.BoxKunneth
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -125,8 +125,8 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 section
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
 
 /-- **The relative Künneth map of the box product is invertible as soon as its two factors are.**
@@ -175,16 +175,16 @@ map of [Stacks, Tag 0G4B] carries no parameter: its step-(5) comparison is const
 def deRhamRelativeKunnethMap :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
-            (DerivedCategory.Q.obj (leftComplex a (deRhamDiffOpCochainComplex a))))).obj
+            (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))))).obj
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection b)).obj
-          (DerivedCategory.Q.obj (rightComplex b (deRhamDiffOpCochainComplex b)))) ⟶
+          (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)))) ⟶
       (derivedPushforward.{u, u + 1, u + 1}
           (inverseImageBaseProjection (pullback.fst a b ≫ a))).obj
         (DerivedCategory.Q.obj
           (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj ((deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend
+            (ComplexShape.up ℤ)).obj ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex (pullback.fst a b ≫ a)).extend
               ComplexShape.embeddingUpNat))) :=
-  relativeBoxKunnethMap a b (deRhamDiffOpCochainComplex a) (deRhamDiffOpCochainComplex b) 0 0 ≫
+  relativeBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 ≫
     (derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
       (DerivedCategory.Q.map
         (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
@@ -196,17 +196,17 @@ the summands, and those are prescribed to be the degreewise comparisons. The map
 no such parameter, being built from the constructed
 `Stacks.Cohomology.BoxKunneth.boxTotalComparison`. -/
 theorem deRhamRelativeKunnethMap_unique
-    (c : BoxTotalComparison a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0) :
+    (c : BoxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0) :
     deRhamRelativeKunnethMap a b =
-      (relativeBoxKunnethMap a b (deRhamDiffOpCochainComplex a)
-            (deRhamDiffOpCochainComplex b) 0 0 ≫
+      (relativeBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+            (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 ≫
           (derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
             (DerivedCategory.Q.map
               (((toInverseImageModules (pullback.fst a b ≫ a)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom))) :=
-  congrArg (fun _c : BoxTotalComparison a b (deRhamDiffOpCochainComplex a)
-      (deRhamDiffOpCochainComplex b) 0 0 => deRhamRelativeKunnethMap a b) (Subsingleton.elim c c)
+  congrArg (fun _c : BoxTotalComparison a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0 => deRhamRelativeKunnethMap a b) (Subsingleton.elim c c)
 
 end Stacks.Cohomology.BoxKunneth
 

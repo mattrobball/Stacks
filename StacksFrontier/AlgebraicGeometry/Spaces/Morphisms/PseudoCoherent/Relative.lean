@@ -117,17 +117,19 @@ Each implication of the equivalence is a separate declaration; elaborating them 
 * [Stacks Project, Tag 0695](https://stacks.math.columbia.edu/tag/0695)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -146,17 +148,17 @@ by taking `E` in `D_QCoh(𝒪_X)`.  Local finite type of a composite `g i ≫ f`
 rather than derived from the covering, the predicate not depending on which derivation is
 used. -/
 abbrev Scheme.Hom.RelativePseudoCoherenceFppfDescent : Prop :=
-  ∀ {X S : Scheme.{u}} {ι : Type u} (Y : ι → Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
-      [LocallyOfFiniteType f], Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage X →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
+      [AlgebraicGeometry.LocallyOfFiniteType f], Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage X →
     ∀ (E : QuasicoherentDerivedCategory X) (m : ℤ),
-      (∀ (i : ι) (_ : LocallyOfFiniteType (g i ≫ f)),
-        (g i ≫ f).IsPseudoCoherentFrom
-          ((derivedPullback (g i).toLRSHom.toShHom).obj E.obj) m) →
-      f.IsPseudoCoherentFrom E.obj m
+      (∀ (i : ι) (_ : AlgebraicGeometry.LocallyOfFiniteType (g i ≫ f)),
+        (IsPseudoCoherentFrom (g i ≫ f)
+          ((derivedPullback (g i).toLRSHom.toShHom).obj E.obj) m)) →
+      (IsPseudoCoherentFrom f E.obj m)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étale scheme charts -/
 
@@ -294,8 +296,8 @@ abbrev IsPseudoCoherentFromOnChart (h : RelativePseudoCoherenceInput B S hS)
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f) : Prop :=
-  haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
-  ((BigFppfOver.toScheme B S hS).map g).IsPseudoCoherentFrom (h.chartComplex hX E ha).obj m
+  haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+  (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom ((BigFppfOver.toScheme B S hS).map g) (h.chartComplex hX E ha).obj m)
 
 /-! ### Open subobjects of an object of the site -/
 
@@ -361,19 +363,19 @@ theorem derivedSections_of_forall_chart
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
     (hc : yoneda.map g ≫ b = a ≫ f)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
-    haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
     haveI := hU
     haveI := hV
-    ((BigFppfOver.toScheme B S hS).map g).DerivedSectionsPseudoCoherentOn'
-      (h.chartComplex hX E ha).obj m (isAffineOpen_top _) (isAffineOpen_top _) (by simp) := by
+    (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' ((BigFppfOver.toScheme B S hS).map g)
+      (h.chartComplex hX E ha).obj m (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)) := by
   have := hU
   have := hV
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
   have hiff := (derivedSectionsPseudoCoherentComparison' ((BigFppfOver.toScheme B S hS).map g)
     (h.chartComplex hX E ha).obj (h.chartComplex hX E ha).property m).out 1 3
-  exact hiff.mp (hall U V a b g ha hb hc) ⊤ (isAffineOpen_top _) ⊤ (isAffineOpen_top _) (by simp)
+  exact hiff.mp (hall U V a b g ha hb hc) ⊤ (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) (by simp)
 
 /-- **Stacks 0CSX, (2) ⟹ (1).**  Let the condition hold on one square whose chart `a` of the
 source is surjective, and let a second square be given.  The fibre product `U'' = U ×_X U'` is
@@ -418,22 +420,22 @@ theorem forall_chart_of_surjectiveChart
   have hliftRight : lift ≫ tright = right ≫ g' := hb.rep.lift'_snd _ _ _
   have hleftEq : T.map lift ≫ T.map tleft = T.map left ≫ T.map g := by
     rw [← T.map_comp, hliftLeft, T.map_comp]
-  have hliftType : LocallyOfFiniteType (T.map lift) := by
-    have : LocallyOfFiniteType (T.map lift ≫ T.map tleft) := by
+  have hliftType : AlgebraicGeometry.LocallyOfFiniteType (T.map lift) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (T.map lift ≫ T.map tleft) := by
       rw [hleftEq]
       infer_instance
-    exact locallyOfFiniteType_of_comp (T.map lift) (T.map tleft)
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp (T.map lift) (T.map tleft)
   have hga : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map left ≫ a) :=
     etale_comp_of_scheme B S hS left a hleft ha
   have hga' : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map right ≫ a') :=
     etale_comp_of_scheme B S hS right a' hright ha'
-  have hpulled : (T.map left ≫ T.map g).IsPseudoCoherentFrom
-      ((derivedPullback (T.map left).toLRSHom.toShHom).obj (h.chartComplex hX E ha).obj) m :=
+  have hpulled : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map left ≫ T.map g)
+      ((derivedPullback (T.map left).toLRSHom.toShHom).obj (h.chartComplex hX E ha).obj) m) :=
     Scheme.Hom.isPseudoCoherentFrom_comp_derivedPullback (T.map left) (T.map g) _ m hcond
   have hrightEq : T.map lift ≫ T.map tright = T.map right ≫ T.map g' := by
     rw [← T.map_comp, hliftRight, T.map_comp]
-  have hoverLeft : (T.map lift ≫ T.map tleft).IsPseudoCoherentFrom
-      ((derivedPullback (T.map left).toLRSHom.toShHom).obj (h.chartComplex hX E ha).obj) m :=
+  have hoverLeft : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map lift ≫ T.map tleft)
+      ((derivedPullback (T.map left).toLRSHom.toShHom).obj (h.chartComplex hX E ha).obj) m) :=
     (Scheme.Hom.isPseudoCoherentFrom_congr_hom hleftEq.symm _ m).mp hpulled
   have hoverRight := (Scheme.Hom.isPseudoCoherentFrom_comp_iff_of_flat (T.map lift)
       (T.map tright) _ m).mpr
@@ -446,13 +448,13 @@ theorem forall_chart_of_surjectiveChart
         (derivedPullback (T.map right).toLRSHom.toShHom).obj (h.chartComplex hX E ha').obj :=
     isoLeft.symm ≪≫
       eqToIso (chartComplex_congr B S hS hX E sq.w hga hga' (h.comparison W)) ≪≫ isoRight
-  have hoverSource : (T.map right ≫ T.map g').IsPseudoCoherentFrom
-      ((derivedPullback (T.map right).toLRSHom.toShHom).obj (h.chartComplex hX E ha').obj) m :=
+  have hoverSource : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map right ≫ T.map g')
+      ((derivedPullback (T.map right).toLRSHom.toShHom).obj (h.chartComplex hX E ha').obj) m) :=
     Scheme.Hom.IsPseudoCoherentFrom.of_iso _
       ((Scheme.Hom.isPseudoCoherentFrom_congr_hom hrightEq _ m).mp hoverRight) chartIso
   have hcover : Presieve.ofArrows (fun _ : PUnit.{u + 1} ↦ T.obj W)
-      (fun _ ↦ T.map right) ∈ Scheme.fppfPrecoverage (T.obj U') :=
-    (Scheme.ofArrows_mem_precoverage_iff _).mpr
+      (fun _ ↦ T.map right) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (T.obj U') :=
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
       ⟨fun x ↦ ⟨PUnit.unit, hrightSurjective.surj x⟩, fun _ ↦ ⟨inferInstance, inferInstance⟩⟩
   exact h.fppfDescent (fun _ : PUnit.{u + 1} ↦ T.obj W) (fun _ ↦ T.map right) (T.map g')
     hcover (h.chartComplex hX E ha') m fun _ _ ↦ hoverSource
@@ -466,13 +468,13 @@ theorem forall_chart_of_derivedSections
       (g : U ⟶ V) (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
       (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
       (hc : yoneda.map g ≫ b = a ≫ f)
-      (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-      (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
-      haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
+      (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+      (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
+      haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := hf U V a b g ha hb hc
       haveI := hU
       haveI := hV
-      ((BigFppfOver.toScheme B S hS).map g).DerivedSectionsPseudoCoherentOn'
-        (h.chartComplex hX E ha).obj m (isAffineOpen_top _) (isAffineOpen_top _) (by simp))
+      (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' ((BigFppfOver.toScheme B S hS).map g)
+        (h.chartComplex hX E ha).obj m (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) (by simp)))
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (g : U ⟶ V)
     (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
     (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
@@ -481,15 +483,15 @@ theorem forall_chart_of_derivedSections
   let T := BigFppfOver.toScheme B S hS
   have := hf U V a b g ha hb hc
   let idx := {p : (T.obj U).affineOpens × (T.obj V).affineOpens // p.1.val ≤ T.map g ⁻¹ᵁ p.2.val}
-  let srcs : idx → Scheme.{u} := fun i ↦ (i.val.1.val : Scheme.{u})
+  let srcs : idx → AlgebraicGeometry.Scheme.{u} := fun i ↦ (i.val.1.val : AlgebraicGeometry.Scheme.{u})
   let arrows : ∀ i : idx, srcs i ⟶ T.obj U := fun i ↦ i.val.1.val.ι
-  have hcover : Presieve.ofArrows srcs arrows ∈ Scheme.fppfPrecoverage (T.obj U) := by
-    refine (Scheme.ofArrows_mem_precoverage_iff _).mpr
+  have hcover : Presieve.ofArrows srcs arrows ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (T.obj U) := by
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
       ⟨?_, fun _ ↦ ⟨inferInstance, inferInstance⟩⟩
     intro x
-    obtain ⟨Vx, hVxAffine, hxVx, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨Vx, hVxAffine, hxVx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := T.obj V) (U := ⊤) (x := (T.map g).base x) (by trivial)
-    obtain ⟨Ux, hUxAffine, hxUx, hUxV⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨Ux, hUxAffine, hxUx, hUxV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := T.obj U) (U := T.map g ⁻¹ᵁ Vx) (x := x) hxVx
     exact ⟨⟨(⟨Ux, hUxAffine⟩, ⟨Vx, hVxAffine⟩), hUxV⟩, ⟨x, hxUx⟩, rfl⟩
   refine h.fppfDescent srcs arrows (T.map g) hcover (h.chartComplex hX E ha) m ?_
@@ -499,23 +501,23 @@ theorem forall_chart_of_derivedSections
   let tIncl := openChartMap B S hS V i.val.2.val
   have hsEtale : AlgebraicGeometry.Etale (T.map sIncl) := etale_openChartMap B S hS U i.val.1.val
   have htEtale : AlgebraicGeometry.Etale (T.map tIncl) := etale_openChartMap B S hS V i.val.2.val
-  have : IsAffine (T.obj (openChartObject B S hS U i.val.1.val)) := by
-    change IsAffine (i.val.1.val : Scheme.{u})
+  have : AlgebraicGeometry.IsAffine (T.obj (openChartObject B S hS U i.val.1.val)) := by
+    change AlgebraicGeometry.IsAffine (i.val.1.val : AlgebraicGeometry.Scheme.{u})
     infer_instance
-  have : IsAffine (T.obj (openChartObject B S hS V i.val.2.val)) := by
-    change IsAffine (i.val.2.val : Scheme.{u})
+  have : AlgebraicGeometry.IsAffine (T.obj (openChartObject B S hS V i.val.2.val)) := by
+    change AlgebraicGeometry.IsAffine (i.val.2.val : AlgebraicGeometry.Scheme.{u})
     infer_instance
   let rmap : openChartObject B S hS U i.val.1.val ⟶ openChartObject B S hS V i.val.2.val :=
     Over.homMk ⟨(T.map g).resLE i.val.2.val i.val.1.val i.property⟩ (by
       apply ObjectProperty.hom_ext
       change (T.map g).resLE i.val.2.val i.val.1.val i.property ≫ (i.val.2.val.ι ≫ V.hom.hom) =
         i.val.1.val.ι ≫ U.hom.hom
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
       exact congrArg (fun φ ↦ i.val.1.val.ι ≫ φ) (congrArg (fun φ ↦ φ.hom) g.w))
   have hsquare : rmap ≫ tIncl = sIncl ≫ g := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    exact Scheme.Hom.resLE_comp_ι _ _
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   have hse : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map sIncl ≫ a) :=
     etale_comp_of_scheme B S hS sIncl a hsEtale ha
   have hte : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (yoneda.map tIncl ≫ b) :=
@@ -524,11 +526,11 @@ theorem forall_chart_of_derivedSections
     rw [← Category.assoc, ← Functor.map_comp, hsquare, Functor.map_comp]
     simp only [Category.assoc, hc]
   have := hf _ _ _ _ rmap hse hte hcomm
-  have haffine : (T.map rmap).IsPseudoCoherentFrom (h.chartComplex hX E hse).obj m := by
+  have haffine : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (T.map rmap) (h.chartComplex hX E hse).obj m) := by
     refine ((derivedSectionsPseudoCoherentComparison' (T.map rmap)
       (h.chartComplex hX E hse).obj (h.chartComplex hX E hse).property m).out 2 1).mp ?_
-    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
-    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
+    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
+    refine ⟨PUnit.{u + 1}, fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, by simp, fun _ ↦ ?_⟩
     exact ⟨by simp, hall _ _ _ _ rmap hse hte hcomm inferInstance inferInstance⟩
   have hover := (Scheme.Hom.isPseudoCoherentFrom_comp_iff_of_flat (T.map rmap) (T.map tIncl)
     (h.chartComplex hX E hse).obj m).mpr haffine
@@ -536,7 +538,7 @@ theorem forall_chart_of_derivedSections
     have hT : T.map (sIncl ≫ g) = T.map (rmap ≫ tIncl) := congrArg T.map hsquare.symm
     rw [T.map_comp, T.map_comp] at hT
     exact hT
-  have honOpen : (arrows i ≫ T.map g).IsPseudoCoherentFrom (h.chartComplex hX E hse).obj m :=
+  have honOpen : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom (arrows i ≫ T.map g) (h.chartComplex hX E hse).obj m) :=
     (@Scheme.Hom.isPseudoCoherentFrom_congr_hom _ _ _ _ hmapEq.symm inferInstance hiType _ m).mp
       hover
   obtain ⟨iso⟩ := h.chartComplexPullback hX E sIncl ha hse
@@ -565,7 +567,7 @@ meaning — and is absent from the library, whose 0CSW is the first sentence onl
 `chartComplexPullback` is its compatibility with passing to a finer chart. The descent half of \
 0CSN is carried as `fppfDescent` because only the forward half is proved. 09US is not carried: \
 it is recovered from its own 0E23 input, carried through as `torIndependentBaseChange`."]
-theorem relativePseudoCoherence_chart_tfae (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem relativePseudoCoherence_chart_tfae (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (h : RelativePseudoCoherenceInput B S hS)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
@@ -585,15 +587,15 @@ theorem relativePseudoCoherence_chart_tfae (B : BigFppfSite.{u}) (S : Scheme.{u}
           (ha : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) a)
           (hb : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) b)
           (hc : yoneda.map g ≫ b = a ≫ f)
-          (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-          (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
-          haveI : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+          (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+          (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
+          haveI : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
             hf U V a b g ha hb hc
           haveI := hU
           haveI := hV
-          ((BigFppfOver.toScheme B S hS).map g).DerivedSectionsPseudoCoherentOn'
-            (h.chartComplex hX E ha).obj m (isAffineOpen_top _) (isAffineOpen_top _)
-            (by simp)] := by
+          (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' ((BigFppfOver.toScheme B S hS).map g)
+            (h.chartComplex hX E ha).obj m (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _)
+            (by simp))] := by
   tfae_have 1 → 2 := exists_surjectiveChart_of_forall_chart h hX hY f hf E m
   tfae_have 1 → 3 := derivedSections_of_forall_chart h hX f hf E m
   tfae_have 2 → 1 := by
@@ -608,3 +610,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

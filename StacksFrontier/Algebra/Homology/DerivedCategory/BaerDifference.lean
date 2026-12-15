@@ -32,11 +32,13 @@ which maps to each of them over the identity of `C`, by naturality of the connec
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w v u
 
@@ -169,3 +171,4 @@ theorem triangleOfSESδ_baerDifference :
 end CochainComplex
 
 end
+end Stacks

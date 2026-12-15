@@ -124,7 +124,7 @@ private theorem isLocalCompleteIntersectionMorphism_componentIntersectionSubsche
     (h : IsStrictNormalCrossingsDivisor D)
     (J : Finset (irreducibleComponents D.subscheme)) (m : ℕ)
     (hcard : J.card = m + 1) :
-    IsLocalCompleteIntersectionMorphism (componentIntersection D J).subschemeι :=
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (componentIntersection D J).subschemeι :=
   AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_stalk_isWeaklyRegular
     (componentIntersection D J).subschemeι (m + 1)
     (exists_finTuple_stalk_componentIntersection D h J m hcard)
@@ -136,7 +136,7 @@ private theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_componentInters
     (h : IsStrictNormalCrossingsDivisor D)
     (J : Finset (irreducibleComponents D.subscheme)) (m : ℕ)
     (hcard : J.card = m + 1) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (universalConormalSheaf (componentIntersection D J).subschemeι) (m + 1) :=
   AlgebraicGeometry.isFiniteLocallyFreeOfRank_universalConormalSheaf_of_stalk_span
     (componentIntersection D J).subschemeι (m + 1) fun z => by
@@ -152,7 +152,7 @@ private theorem isRegular_normalizationDistinct_succ_of_isStrictNormalCrossingsD
     (h : IsStrictNormalCrossingsDivisor D) (m : ℕ) :
     AlgebraicGeometry.IsRegular (normalizationDistinct D (m + 1)) := by
   obtain ⟨ι, V, hVtop, hV⟩ := exists_componentIntersection_cover_normalizationDistinct D h m
-  refine ((isRegular_tfae_cover (normalizationDistinct D (m + 1))).out 4 1 rfl rfl).mp
+  refine ((AlgebraicGeometry.isRegular_tfae_cover (normalizationDistinct D (m + 1))).out 4 1 rfl rfl).mp
     ⟨ι, V, hVtop, fun a => ?_⟩
   obtain ⟨J, hJcard, e, -⟩ := hV a
   have hreg : AlgebraicGeometry.IsRegular (componentIntersection D J).subscheme :=
@@ -168,13 +168,13 @@ such an intersection composed with an isomorphism, and the local complete inters
 is Zariski local on the source. -/
 private theorem isLocalCompleteIntersectionMorphism_normalizationDistinctToAmbient_succ
     (h : IsStrictNormalCrossingsDivisor D) (m : ℕ) :
-    IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D (m + 1)) := by
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (normalizationDistinctToAmbient D (m + 1)) := by
   obtain ⟨ι, V, hVtop, hV⟩ := exists_componentIntersection_cover_normalizationDistinct D h m
   refine IsZariskiLocalAtSource.of_iSup_eq_top
-    (P := @IsLocalCompleteIntersectionMorphism.{u}) V hVtop fun a => ?_
+    (P := @AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u}) V hVtop fun a => ?_
   obtain ⟨J, hJcard, e, he⟩ := hV a
   rw [← he, MorphismProperty.cancel_left_of_respectsIso
-    (@IsLocalCompleteIntersectionMorphism.{u})]
+    (@AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u})]
   exact isLocalCompleteIntersectionMorphism_componentIntersectionSubschemeι D h J m hJcard
 
 /-- **The conormal rank clause of condition (2) of Tag 0CBR for a strict normal crossings
@@ -183,14 +183,14 @@ divisor.** On a member `V` of the cover of `Z_{m+1}`, the restriction of the con
 pullback along an isomorphism of the conormal sheaf of the closed immersion of an intersection of
 `m + 1` irreducible components by Tag 04F9. -/
 private theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_normalizationDistinct_succ
-    [Unramified (divisorNormalization D)] (h : IsStrictNormalCrossingsDivisor D) (m : ℕ) :
+    [AlgebraicGeometry.Unramified (divisorNormalization D)] (h : IsStrictNormalCrossingsDivisor D) (m : ℕ) :
     haveI := formallyUnramified_normalizationDistinctToAmbient D (m + 1)
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (universalConormalSheaf (normalizationDistinctToAmbient D (m + 1))) (m + 1) := by
   have := formallyUnramified_normalizationDistinctToAmbient D (m + 1)
   obtain ⟨ι, V, hVtop, hV⟩ := exists_componentIntersection_cover_normalizationDistinct D h m
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top V hVtop fun a => ?_)
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mp
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top V hVtop fun a => ?_)
   obtain ⟨J, hJcard, e, he⟩ := hV a
   have hUV : V a ≤ normalizationDistinctToAmbient D (m + 1) ⁻¹ᵁ (⊤ : X.Opens) := by simp
   have : FormallyUnramified
@@ -200,20 +200,20 @@ private theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_normalizationDi
       e.hom X.topIso.hom (componentIntersection D J).subschemeι := by
     refine IsPullback.of_vert_isIso ⟨?_⟩
     rw [Scheme.topIso_hom, Scheme.Hom.resLE_comp_ι, he]
-  have hpull : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hpull : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback e.hom).obj
         (universalConormalSheaf (componentIntersection D J).subschemeι)) (m + 1) :=
-    Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj e.hom _ (m + 1)
+    AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj e.hom _ (m + 1)
       (isFiniteLocallyFreeOfRank_universalConormalSheaf_componentIntersectionSubschemeι D h J m
         hJcard)
-  have hres : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hres : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (universalConormalSheaf
         ((normalizationDistinctToAmbient D (m + 1)).resLE (⊤ : X.Opens) (V a) hUV)) (m + 1) :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (universalConormalSheafFlatBaseChangeIso hsq) hpull
-  exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (universalConormalSheafRestrictIso (normalizationDistinctToAmbient D (m + 1)) hUV).symm hres)
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      (AlgebraicGeometry.universalConormalSheafFlatBaseChangeIso hsq) hpull
+  exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      (AlgebraicGeometry.universalConormalSheafRestrictIso (normalizationDistinctToAmbient D (m + 1)) hUV).symm hres)
 
 /-- **A strict normal crossings divisor satisfies condition (2) of Tag 0CBR.** It is reduced and
 its normalization is unramified by Tag 0BIA, and for `n ≥ 1` the scheme `Z_n` is covered by opens
@@ -222,7 +222,7 @@ divisor, which makes `Z_n` regular, makes `Z_n ⟶ X` a local complete intersect
 makes the conormal sheaf of `Z_n ⟶ X` finite locally free of rank `n`. -/
 theorem isNormalizationCrossingsDivisor_of_isStrictNormalCrossingsDivisor
     (h : IsStrictNormalCrossingsDivisor D) : IsNormalizationCrossingsDivisor D := by
-  have hν : Unramified (divisorNormalization D) :=
+  have hν : AlgebraicGeometry.Unramified (divisorNormalization D) :=
     unramified_divisorNormalization_of_isStrictNormalCrossingsDivisor D h
   refine ⟨((isStrictNormalCrossingsDivisor_iff D h.1).mp h).1, hν, fun n hn => ?_⟩
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩

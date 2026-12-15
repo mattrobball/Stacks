@@ -102,15 +102,17 @@ composed here, and this is an interior step of [Stacks Project, Tag 04AM].
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation.Restriction
@@ -142,10 +144,10 @@ That is the only reason the two ascriptions are here, and removing either one re
 timeout. -/
 theorem chartSourceIso_hom_square
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (modulePullback C S hS (schemeSpaceMap ((SmallEtale.toOver C S hS
                   (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS).obj).map
@@ -181,7 +183,7 @@ theorem chartSourceIso_hom_square
                   ((SmallEtale.toOver C S hS
                   (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS).obj).map
                     (R.subEtaleChartMap (Z := Z) (a := a))))
-                ((Scheme.Modules.pullback ((BigFppfOver.toScheme C S hS).map
+                ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme C S hS).map
                       (X := (SmallEtale.toOver C S hS
                   (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS).obj).obj
                         (P.subEtaleChart (Z := Z) (a := a)))
@@ -291,3 +293,4 @@ end ChartLiftPresentation.Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

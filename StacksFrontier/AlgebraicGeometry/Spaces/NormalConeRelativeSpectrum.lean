@@ -58,15 +58,17 @@ and `AlgebraicGeometry.Space.conormalSymmetricAlgebraSheaf` of
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -120,13 +122,13 @@ theorem hasBoundedChartSections_conormalSymmetricAlgebraSheafOfImmersion
   intro V
   obtain ⟨c₁, hc₁, hc₁Ω⟩ :=
     exists_mk_conormalAlgebraOfImmersion_piece_openChart_le B S hS hX hZ i hi 1 V
-  have hV : (chartScheme V).size < B.cutoff := SmallEtale.contains_chartScheme B S hS Z₀ V
-  set c := max (max (2 ^ (chartScheme V).size) c₁) ℵ₀ with hcdef
+  have hV : (AlgebraicGeometry.Scheme.size (chartScheme V)) < B.cutoff := SmallEtale.contains_chartScheme B S hS Z₀ V
+  set c := max (max (2 ^ (AlgebraicGeometry.Scheme.size (chartScheme V))) c₁) ℵ₀ with hcdef
   have hc : c < B.cutoff :=
     max_lt (max_lt (B.cutoff_isStrongPrelimit hV) hc₁) B.aleph0_lt_cutoff
-  refine ⟨c ^ ℵ₀, power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hc
+  refine ⟨c ^ ℵ₀, Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hc
     B.aleph0_lt_cutoff, fun O => ?_⟩
-  have hO : IsAffine ((SmallEtale.toOver B S hS Z₀ ⋙ BigFppfOver.toScheme B S hS).obj
+  have hO : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z₀ ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS Z₀ V (O : (chartScheme V).Opens))) := O.property
   refine mk_gradedAlgebraSheaf_sections_le B S hS _ _ _
     (fun n hn => @PresheafOfModules.isZero_symmetricAlgebraSheafify_piece _ _
@@ -198,3 +200,4 @@ def immersionNormalBundlePushforwardIso (hX : IsAlgebraicSpace B S hS X₀)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

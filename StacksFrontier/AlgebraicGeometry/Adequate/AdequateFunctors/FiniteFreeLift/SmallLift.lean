@@ -19,6 +19,7 @@ statement that a candidate lift agreeing at the universal solution algebra is a 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u z u₁ v₁
 
@@ -676,3 +677,4 @@ lemma lift_eq_of_eq_at_universalSolution
     (by rw [hℓ]; exact hψx)
 
 end AdequateFunctor
+end Stacks

@@ -40,21 +40,23 @@ It becomes an isomorphism after applying a right adjoint `DQ_Y` of the inclusion
 * [Stacks Project, Tag 0E58](https://stacks.math.columbia.edu/tag/0E58)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- For a morphism `f` of algebraic spaces, the canonical map
 `Rf_*R𝓗om(L, M) ⟶ R𝓗om(Rf_*L, Rf_*M)`, adjoint to the relative cup product followed by `Rf_*`
@@ -66,13 +68,13 @@ def smallEtaleDerivedSheafHomPushforwardMap (f : X ⟶ Y)
       ((smallEtaleDerivedSheafHom B S hS Y).obj
         (op ((derivedModulePushforward B S hS f).obj L))).obj
           ((derivedModulePushforward B S hS f).obj M) :=
-  InternalHomTrace.pushforwardInternalHomMap (smallEtaleDerivedModuleAdjunction B S hS f)
+  CategoryTheory.InternalHomTrace.pushforwardInternalHomMap (smallEtaleDerivedModuleAdjunction B S hS f)
     (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS Y)
     (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedSheafHom B S hS X)
     (smallEtaleDerivedSheafHom B S hS Y) (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y) L M
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hXqc : IsQuasiCompactSpace B S hS X.obj)
   (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -94,7 +96,7 @@ def smallEtalePushforwardTrace (L : QuasicoherentDerivedCategory.{u, u} B S hS X
           ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj) ⟶
       ((smallEtaleDerivedSheafHom B S hS Y).obj
         (op ((derivedModulePushforward B S hS f).obj L.obj))).obj K.obj :=
-  InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
+  CategoryTheory.InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
     (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS Y)
     (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedSheafHom B S hS X)
     (smallEtaleDerivedSheafHom B S hS Y) (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
@@ -136,14 +138,14 @@ theorem isIso_coherator_map_smallEtalePushforwardTrace
     IsIso (DQ.map (smallEtalePushforwardTrace hZ f hXqc hXqs hYqs L K)) := by
   have hfqc := isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hXqc f.hom
   have hfqs := isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ X.property hXqs f.hom
-  refine InternalHomTrace.isIso_map_of_bijective_comp adjQ _ fun M => ?_
+  refine CategoryTheory.InternalHomTrace.isIso_map_of_bijective_comp adjQ _ fun M => ?_
   let adj := quasicoherentDerivedRightAdjointAdjunction hZ f hXqc hXqs hYqs hfqc hfqs
   let E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property :=
     ⟨((smallEtaleDerivedTensor B S hS X).obj
         ((smallEtaleDerivedModulePullback B S hS f).obj M.obj)).obj L.obj,
       qcohDerived_smallEtaleDerivedTensor X _ _
         (derivedQuasicoherent_smallEtaleDerivedModulePullback _ _ _ f M.obj M.property) L.property⟩
-  refine InternalHomTrace.bijective_comp_pushforwardTrace _ _ _ _ _ _ _ _ L.obj _ M.obj
+  refine CategoryTheory.InternalHomTrace.bijective_comp_pushforwardTrace _ _ _ _ _ _ _ _ L.obj _ M.obj
     (isIso_smallEtaleProjectionFormulaMapSnd B S hS f hfqc hfqs M.obj M.property L.obj
       L.property) ?_
   have key : (fun v : E.obj ⟶ ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj =>
@@ -161,3 +163,4 @@ theorem isIso_coherator_map_smallEtalePushforwardTrace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

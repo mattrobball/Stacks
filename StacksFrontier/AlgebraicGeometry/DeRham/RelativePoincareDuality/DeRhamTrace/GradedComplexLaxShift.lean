@@ -30,7 +30,8 @@ composites used to read these compatibilities in the derived category.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- An additive functor commutes with signs: `ℓ ≫ G(ε • x) = ε • (ℓ ≫ G x)`. -/
 theorem CategoryTheory.Functor.comp_map_units_smul {C D : Type*} [Category* C] [Category* D]
@@ -39,15 +40,16 @@ theorem CategoryTheory.Functor.comp_map_units_smul {C D : Type*} [Category* C] [
   rw [Units.smul_def, Units.smul_def, G.map_zsmul, Preadditive.comp_zsmul]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C₁ C₂ D C₁' C₂' D' : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [Category* C₁'] [Category* C₂'] [Category* D']
   [Preadditive C₁] [Preadditive C₂] [Preadditive D]
   [Preadditive C₁'] [Preadditive C₂'] [Preadditive D']
   (F : C₁ ⥤ C₂ ⥤ D) [F.Additive] [∀ (X₁ : C₁), (F.obj X₁).Additive]
-  [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), HasMapBifunctor K₁ K₂ F]
+  [∀ (K₁ : CochainComplex C₁ ℤ) (K₂ : CochainComplex C₂ ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F]
   (F' : C₁' ⥤ C₂' ⥤ D') [F'.Additive] [∀ (X₁ : C₁'), (F'.obj X₁).Additive]
-  [∀ (K₁ : CochainComplex C₁' ℤ) (K₂ : CochainComplex C₂' ℤ), HasMapBifunctor K₁ K₂ F']
+  [∀ (K₁ : CochainComplex C₁' ℤ) (K₂ : CochainComplex C₂' ℤ), _root_.CochainComplex.HasMapBifunctor K₁ K₂ F']
   (G₁ : C₁ ⥤ C₁') (G₂ : C₂ ⥤ C₂') (G : D ⥤ D') [G₁.Additive] [G₂.Additive] [G.Additive]
   (lax : ∀ (X₁ : C₁) (X₂ : C₂), (F'.obj (G₁.obj X₁)).obj (G₂.obj X₂) ⟶ G.obj ((F.obj X₁).obj X₂))
 
@@ -55,35 +57,35 @@ variable {C₁ C₂ D C₁' C₂' D' : Type*} [Category* C₁] [Category* C₂] 
 summands, with `h` and with its shift by `(a, b)` respectively, then `g'` is the shift of `g`
 read through `G₁(K[a]) = (G₁K)[a]` and `G₂(L[b]) = (G₂L)[b]`. -/
 theorem mapBifunctorMap_commShiftIso_shiftedPairing_eq_of_lax {K : CochainComplex C₁ ℤ}
-    {L : CochainComplex C₂ ℤ} {W : CochainComplex D ℤ} (h : mapBifunctor K L F ⟶ W) (a b : ℤ)
+    {L : CochainComplex C₂ ℤ} {W : CochainComplex D ℤ} (h : _root_.CochainComplex.mapBifunctor K L F ⟶ W) (a b : ℤ)
     (hab : a + b = 0)
-    (g : mapBifunctor ((G₁.mapHomologicalComplex _).obj K) ((G₂.mapHomologicalComplex _).obj L) F' ⟶
+    (g : _root_.CochainComplex.mapBifunctor ((G₁.mapHomologicalComplex _).obj K) ((G₂.mapHomologicalComplex _).obj L) F' ⟶
       (G.mapHomologicalComplex _).obj W)
-    (g' : mapBifunctor ((G₁.mapHomologicalComplex _).obj (K⟦a⟧))
+    (g' : _root_.CochainComplex.mapBifunctor ((G₁.mapHomologicalComplex _).obj (K⟦a⟧))
       ((G₂.mapHomologicalComplex _).obj (L⟦b⟧)) F' ⟶ (G.mapHomologicalComplex _).obj W)
-    (hg : ∀ (i j k : ℤ) (hk : i + j = k), ιMapBifunctor _ _ F' i j k hk ≫ g.f k =
-      lax (K.X i) (L.X j) ≫ G.map (ιMapBifunctor K L F i j k hk ≫ h.f k))
-    (hg' : ∀ (i j k : ℤ) (hk : i + j = k), ιMapBifunctor _ _ F' i j k hk ≫ g'.f k =
+    (hg : ∀ (i j k : ℤ) (hk : i + j = k), _root_.CochainComplex.ιMapBifunctor _ _ F' i j k hk ≫ g.f k =
+      lax (K.X i) (L.X j) ≫ G.map (_root_.CochainComplex.ιMapBifunctor K L F i j k hk ≫ h.f k))
+    (hg' : ∀ (i j k : ℤ) (hk : i + j = k), _root_.CochainComplex.ιMapBifunctor _ _ F' i j k hk ≫ g'.f k =
       lax ((K⟦a⟧).X i) ((L⟦b⟧).X j) ≫
-        G.map (ιMapBifunctor (K⟦a⟧) (L⟦b⟧) F i j k hk ≫
-          (F.map₂CochainComplex.shiftedPairing h a b hab).f k)) :
+        G.map (_root_.CochainComplex.ιMapBifunctor (K⟦a⟧) (L⟦b⟧) F i j k hk ≫
+          ((CategoryTheory.Functor.shiftedPairing F.map₂CochainComplex h a b hab)).f k)) :
     HomologicalComplex.mapBifunctorMap (((G₁.mapHomologicalComplex _).commShiftIso a).hom.app K)
         (((G₂.mapHomologicalComplex _).commShiftIso b).hom.app L) F' (ComplexShape.up ℤ) ≫
-      F'.map₂CochainComplex.shiftedPairing g a b hab = g' := by
+      (CategoryTheory.Functor.shiftedPairing F'.map₂CochainComplex g a b hab) = g' := by
   ext k : 1
   apply HomologicalComplex.mapBifunctor.hom_ext
   intro i j hk
   have hk' : i + j = k := hk
   refine (congrArg (_ ≫ ·) (HomologicalComplex.comp_f _ _ _)).trans ?_
   refine (HomologicalComplex.ι_mapBifunctorMap_assoc _ _ _ _ _ _ _ _ _).trans ?_
-  have key := Functor.ι_shiftedPairing_map₂CochainComplex_f F' g a b hab i j k hk' (i + a) (j + b)
+  have key := CategoryTheory.Functor.ι_shiftedPairing_map₂CochainComplex_f F' g a b hab i j k hk' (i + a) (j + b)
     rfl rfl
   refine (congrArg (_ ≫ _ ≫ ·) key).trans ?_
   refine Eq.trans ?_ (hg' i j k hk').symm
-  have key' := Functor.ι_shiftedPairing_map₂CochainComplex_f F h a b hab i j k hk' (i + a) (j + b)
+  have key' := CategoryTheory.Functor.ι_shiftedPairing_map₂CochainComplex_f F h a b hab i j k hk' (i + a) (j + b)
     rfl rfl
   refine Eq.trans ?_ (congrArg (_ ≫ G.map ·) key').symm
-  rw [Functor.comp_map_units_smul, Linear.comp_units_smul, Linear.comp_units_smul]
+  rw [CategoryTheory.Functor.comp_map_units_smul, Linear.comp_units_smul, Linear.comp_units_smul]
   congr 1
   simp [CochainComplex.shiftFunctorObjXIso, hg]
 
@@ -92,16 +94,16 @@ If `g` and `g'` are given by `λ` on the summands, with `h` and with its shift i
 variable and the target respectively, then `g'` is the commutation of the total complex with the
 shift followed by the shift of `g`, read through `G₂(L[m]) = (G₂L)[m]` and `G(W[m]) = (GW)[m]`. -/
 theorem mapBifunctorMap_commShiftIso_rightShift_eq_of_lax {K : CochainComplex C₁ ℤ}
-    {L : CochainComplex C₂ ℤ} {W : CochainComplex D ℤ} (h : mapBifunctor K L F ⟶ W) (m : ℤ)
-    (g : mapBifunctor ((G₁.mapHomologicalComplex _).obj K) ((G₂.mapHomologicalComplex _).obj L) F' ⟶
+    {L : CochainComplex C₂ ℤ} {W : CochainComplex D ℤ} (h : _root_.CochainComplex.mapBifunctor K L F ⟶ W) (m : ℤ)
+    (g : _root_.CochainComplex.mapBifunctor ((G₁.mapHomologicalComplex _).obj K) ((G₂.mapHomologicalComplex _).obj L) F' ⟶
       (G.mapHomologicalComplex _).obj W)
-    (g' : mapBifunctor ((G₁.mapHomologicalComplex _).obj K)
+    (g' : _root_.CochainComplex.mapBifunctor ((G₁.mapHomologicalComplex _).obj K)
       ((G₂.mapHomologicalComplex _).obj (L⟦m⟧)) F' ⟶ (G.mapHomologicalComplex _).obj (W⟦m⟧))
-    (hg : ∀ (i j k : ℤ) (hk : i + j = k), ιMapBifunctor _ _ F' i j k hk ≫ g.f k =
-      lax (K.X i) (L.X j) ≫ G.map (ιMapBifunctor K L F i j k hk ≫ h.f k))
-    (hg' : ∀ (i j k : ℤ) (hk : i + j = k), ιMapBifunctor _ _ F' i j k hk ≫ g'.f k =
+    (hg : ∀ (i j k : ℤ) (hk : i + j = k), _root_.CochainComplex.ιMapBifunctor _ _ F' i j k hk ≫ g.f k =
+      lax (K.X i) (L.X j) ≫ G.map (_root_.CochainComplex.ιMapBifunctor K L F i j k hk ≫ h.f k))
+    (hg' : ∀ (i j k : ℤ) (hk : i + j = k), _root_.CochainComplex.ιMapBifunctor _ _ F' i j k hk ≫ g'.f k =
       lax (K.X i) ((L⟦m⟧).X j) ≫
-        G.map (ιMapBifunctor K (L⟦m⟧) F i j k hk ≫
+        G.map (_root_.CochainComplex.ιMapBifunctor K (L⟦m⟧) F i j k hk ≫
           (((F.map₂CochainComplex.obj K).commShiftIso m).hom.app L ≫ h⟦m⟧').f k)) :
     HomologicalComplex.mapBifunctorMap (𝟙 _)
         (((G₂.mapHomologicalComplex _).commShiftIso m).hom.app L) F' (ComplexShape.up ℤ) ≫
@@ -115,17 +117,17 @@ theorem mapBifunctorMap_commShiftIso_rightShift_eq_of_lax {K : CochainComplex C�
   refine (congrArg (_ ≫ ·) ((HomologicalComplex.comp_f _ _ _).trans
     (congrArg (_ ≫ ·) (HomologicalComplex.comp_f _ _ _)))).trans ?_
   refine (HomologicalComplex.ι_mapBifunctorMap_assoc _ _ _ _ _ _ _ _ _).trans ?_
-  have key := ι_mapBifunctorShift₂Iso_hom_f ((G₁.mapHomologicalComplex _).obj K)
+  have key := _root_.CochainComplex.ι_mapBifunctorShift₂Iso_hom_f ((G₁.mapHomologicalComplex _).obj K)
     ((G₂.mapHomologicalComplex _).obj L) F' m i j k hk' (j + m) (k + m) rfl rfl
   refine (congrArg (_ ≫ _ ≫ ·) ((reassoc_of% key) _)).trans ?_
   refine Eq.trans ?_ ((congrArg (_ ≫ ·) (HomologicalComplex.comp_f _ _ _)).trans
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (hg' i j k hk')))).symm
-  have key' := ι_mapBifunctorShift₂Iso_hom_f K L F m i j k hk' (j + m) (k + m) rfl rfl
+  have key' := _root_.CochainComplex.ι_mapBifunctorShift₂Iso_hom_f K L F m i j k hk' (j + m) (k + m) rfl rfl
   refine Eq.trans ?_ (congrArg (fun x => (_ ≫ G.map x) ≫ _)
     ((congrArg (_ ≫ ·) (HomologicalComplex.comp_f _ _ _)).trans ((reassoc_of% key') _))).symm
-  simp only [Functor.mapHomologicalComplex_obj_X, Functor.comp_obj, shiftFunctor_obj_X',
+  simp only [Functor.mapHomologicalComplex_obj_X, Functor.comp_obj, _root_.CochainComplex.shiftFunctor_obj_X',
     HomologicalComplex.id_f, CategoryTheory.Functor.map_id, NatTrans.id_app,
-    Functor.mapHomologicalComplex_commShiftIso_hom_app_f, shiftFunctor_obj_X, shiftFunctorObjXIso,
+    Functor.mapHomologicalComplex_commShiftIso_hom_app_f, _root_.CochainComplex.shiftFunctor_obj_X, _root_.CochainComplex.shiftFunctorObjXIso,
     HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Iso.refl_inv, Category.comp_id, Category.id_comp,
     Linear.units_smul_comp, Functor.map_units_smul, Functor.map_comp, Linear.comp_units_smul]
   congr 1
@@ -134,6 +136,7 @@ theorem mapBifunctorMap_commShiftIso_rightShift_eq_of_lax {K : CochainComplex C�
 end CochainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Composites
 
@@ -143,7 +146,7 @@ variable {C₀ C₁ C₂ C : Type*} [Category* C₀] [Category* C₁] [Category*
 theorem shiftedPairing_comp [HasShift C₁ ℤ] [HasShift C₂ ℤ] [HasShift C ℤ] [Preadditive C]
     [∀ n : ℤ, (shiftFunctor C n).Additive] (T : C₁ ⥤ C₂ ⥤ C) [T.CommShift₂Int] {K : C₁} {L : C₂}
     {M M' : C} (φ : (T.obj K).obj L ⟶ M) (t : M ⟶ M') (n m : ℤ) (h : n + m = 0) :
-    T.shiftedPairing (φ ≫ t) n m h = T.shiftedPairing φ n m h ≫ t := by
+    (shiftedPairing T (φ ≫ t) n m h) = (shiftedPairing T φ n m h) ≫ t := by
   simp only [shiftedPairing, Category.assoc]
 
 /-- Precomposing a pairing with `(u₁ ≫ v₁) ⊗ (u₂ ≫ v₂)` in two stages. -/
@@ -195,15 +198,15 @@ variable {C₁ C₂ C : Type*} [Category* C₁] [Category* C₂] [Category* C] {
 theorem pairingCompatible_inv_of_eq {K K' : C₁} {L L' : C₂} {M : C} (x : K' ⟶ K) [IsIso x]
     (y : L' ⟶ L) {φ : (T.obj K).obj L ⟶ M} {φ' : (T.obj K').obj L' ⟶ M}
     (h : (T.map x).app L' ≫ (T.obj K).map y ≫ φ = φ') :
-    T.PairingCompatible φ φ' (CategoryTheory.inv x) y := by
+    (PairingCompatible T φ φ' (CategoryTheory.inv x) y) := by
   unfold PairingCompatible
-  rw [← h, ← NatTrans.comp_app_assoc, ← Functor.map_comp, IsIso.inv_hom_id, Functor.map_id,
+  rw [← h, ← NatTrans.comp_app_assoc, ← Functor.map_comp, IsIso.inv_hom_id, CategoryTheory.Functor.map_id,
     NatTrans.id_app, Category.id_comp]
 
 /-- Pairings related by precomposition with `1 ⊗ y` are compatible along `1` and `y⁻¹`. -/
 theorem pairingCompatible_id_inv_of_eq {K : C₁} {L L' : C₂} {M : C} (y : L ⟶ L') [IsIso y]
     {φ : (T.obj K).obj L ⟶ M} {φ' : (T.obj K).obj L' ⟶ M} (h : (T.obj K).map y ≫ φ' = φ) :
-    T.PairingCompatible φ φ' (𝟙 K) (CategoryTheory.inv y) := by
+    (PairingCompatible T φ φ' (𝟙 K) (CategoryTheory.inv y)) := by
   unfold PairingCompatible
   rw [← h, ← Functor.map_comp_assoc, IsIso.inv_hom_id]
   simp
@@ -211,3 +214,4 @@ theorem pairingCompatible_id_inv_of_eq {K : C₁} {L L' : C₂} {M : C} (y : L �
 end Compatible
 
 end CategoryTheory.Functor
+end Stacks

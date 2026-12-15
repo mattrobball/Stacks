@@ -50,9 +50,10 @@ the ring map `algebraMap A k` they install is the base morphism itself.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -104,9 +105,9 @@ private theorem surjective_and_hom_map_eq_zero_iff :
   let : IsScalarTower (↑X.base) (↑(specialFiber (Λ := Λ) P grading).base)
       (specialFiber (Λ := Λ) P grading).carrier :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  exact ⟨H.isBaseChange.surjective_of_surjective_algebraMap
-      (surjective_hom_residueFieldBase H.base),
-    H.isBaseChange.eq_zero_iff_mem_ker_smul_top (surjective_hom_residueFieldBase H.base)⟩
+  exact ⟨(IsBaseChange.surjective_of_surjective_algebraMap H.isBaseChange
+      (surjective_hom_residueFieldBase H.base)),
+    (IsBaseChange.eq_zero_iff_mem_ker_smul_top H.isBaseChange (surjective_hom_residueFieldBase H.base))⟩
 
 /-- **The reduction of a deformation of a graded algebra is surjective.** The base morphism
 `A → k` is surjective because `k` is the residue field, and a base change along a surjective
@@ -126,3 +127,4 @@ end ProjectiveGradedAlgebra
 end Deformation.Examples
 
 end
+end Stacks

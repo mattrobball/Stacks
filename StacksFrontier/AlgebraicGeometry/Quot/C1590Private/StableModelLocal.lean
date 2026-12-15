@@ -29,13 +29,15 @@ stable contractions.
 * [Stacks Project, Tag 0E88](https://stacks.math.columbia.edu/tag/0E88)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.AlgebraicGeometry.TopDegreeBaseChange
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -119,10 +121,10 @@ theorem hasStableFibresAt_of_isStableContraction {g : ℕ} {X Y : CurveFamily B 
 `e : W ≅ W₀` lies over `Spec K`, `W` is a proper nodal curve of dimension one with `H⁰ = K`, and
 `ω_{W₀}` is invertible and ample, then so is `ω_W`: it is the pullback of `ω_{W₀}` along `e`
 (base change of the dualizing sheaf along the identity of `K`, Stacks 0E32). -/
-theorem isAmple_dualizingSheafOverField_of_iso {K : Type u} [Field K] {W W₀ : Scheme.{u}}
-    (g : W ⟶ Spec (.of K)) (g₀ : W₀ ⟶ Spec (.of K)) [IsProper g] [IsProper g₀]
-    (hdim : topologicalKrullDim W = 1) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop)]
-    (hnodal : letI : W.Over (Spec (.of K)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities K W)
+theorem isAmple_dualizingSheafOverField_of_iso {K : Type u} [Field K] {W W₀ : AlgebraicGeometry.Scheme.{u}}
+    (g : W ⟶ AlgebraicGeometry.Spec (.of K)) (g₀ : W₀ ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsProper g₀]
+    (hdim : topologicalKrullDim W = 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop)]
+    (hnodal : letI : W.Over (AlgebraicGeometry.Spec (.of K)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities K W)
     (e : W ≅ W₀) (he : e.hom ≫ g₀ = g)
     (h₀ : ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible W₀.toRingedSpace.presheaf
         (structureSheafRing W₀.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField g₀),
@@ -131,27 +133,28 @@ theorem isAmple_dualizingSheafOverField_of_iso {K : Type u} [Field K] {W W₀ : 
         (structureSheafRing W.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField g),
       Scheme.Modules.IsAmple W (Stacks.Duality.dualizingSheafOverField g) := by
   obtain ⟨hω₀, hL₀⟩ := h₀
-  have hid : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (Spec (.of K)) := by
-    rw [show CommRingCat.ofHom (algebraMap K K) = 𝟙 _ from rfl, Spec.map_id]
-  have hsq : IsPullback e.hom g g₀ (Spec.map (CommRingCat.ofHom (algebraMap K K))) := by
+  have hid : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
+    rw [show CommRingCat.ofHom (algebraMap K K) = 𝟙 _ from rfl, AlgebraicGeometry.Spec.map_id]
+  have hsq : IsPullback e.hom g g₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K))) := by
     rw [hid]
     exact IsPullback.of_horiz_isIso ⟨by rw [he, Category.comp_id]⟩
   let eW := Stacks.Duality.dualizingSheafOverFieldBaseChangeIso g₀ e.hom g hsq
   let : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property
-      ((Scheme.Modules.pullback e.hom).obj (Stacks.Duality.dualizingSheafOverField g₀)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj (Stacks.Duality.dualizingSheafOverField g₀)) :=
     Stacks.Modules.isInvertible_pullback _ _
-  let : W.Over (Spec (.of K)) := ⟨g⟩
-  have : IsProper (W ↘ Spec (.of K)) := inferInstanceAs (IsProper g)
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (W ↘ Spec (.of K)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop))
+  let : W.Over (AlgebraicGeometry.Spec (.of K)) := ⟨g⟩
+  have : AlgebraicGeometry.IsProper (W ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper g)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (W ↘ AlgebraicGeometry.Spec (.of K)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop))
   have : ConnectedSpace W := connectedSpace_of_isIso_globalSections K g
   have hω : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField g) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K W hdim hnodal
-  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
+  have : CompactSpace W := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
   exact ⟨hω, Scheme.Modules.isAmple_of_iso eW
     (Scheme.Modules.isAmple_pullback_of_isAffineHom e.hom _ hL₀)⟩
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

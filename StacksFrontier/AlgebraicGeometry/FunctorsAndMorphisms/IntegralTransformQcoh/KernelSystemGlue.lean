@@ -38,10 +38,11 @@ chart of the triple intersection.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,7 +57,7 @@ with the kernel of `U'`, and the cocycle condition along chains of three affine 
 structure AffineChartKernels where
   /-- The kernel on the chart of an affine open. -/
   kern : ∀ {U : X.left.Opens}, IsAffineOpen U →
-    Scheme.QuasicoherentModules (pullback (openSubOver R X U).hom Y.hom)
+    Scheme.QuasicoherentModules (Limits.pullback (openSubOver R X U).hom Y.hom)
   /-- The inverse image of the kernel of `U` along the chart map of `U' ≤ U` is the kernel of
   `U'`. -/
   restrictIso : ∀ {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U')
@@ -87,7 +88,7 @@ def rho {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (h :
     (Scheme.Modules.pullback (openSubChartMap R X Y h)).obj (S.kern hU).obj ≅
       (S.kern hU').obj :=
   (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso (S.restrictIso hU hU' h)
+      (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso (S.restrictIso hU hU' h)
 
 /-- The identification of the system, read on the restriction along the chart map. -/
 def sigma {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (h : U' ≤ U) :
@@ -147,7 +148,7 @@ variable [IsAffineHom (pullback.diagonal (terminal.from X.left))]
 /-- **The comparison, over an open contained in the charts of two affine opens, of the
 restrictions of their kernels**, taken through the chart of the intersection. -/
 def middleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     Scheme.Modules.restrict (S.kern hU).obj (openLift (baseChangeOpenTargetMap R X Y U) hZU) ≅
@@ -161,7 +162,7 @@ def middleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
 
 /-- **The comparison of two charts over an open contained in both.** -/
 def chartIsoOver {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     (Scheme.Modules.restrict ((Scheme.Modules.pushforward
@@ -174,7 +175,7 @@ def chartIsoOver {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V
 
 /-- The comparison of two charts is compatible with shrinking the open. -/
 theorem restrictLocal_chartIsoOver {U V : X.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) {Z Z' : (pullback X.hom Y.hom).Opens}
+    (hV : IsAffineOpen V) {Z Z' : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) (hZ' : Z' ≤ Z) :
     restrictLocal (S.chartIsoOver hU hV hZU hZV).hom hZ' =
@@ -194,7 +195,7 @@ theorem restrictLocal_chartIsoOver {U V : X.left.Opens} (hU : IsAffineOpen U)
 /-- The comparison of two charts through the chart of their intersection is the comparison
 through the chart of any smaller affine open containing the open. -/
 theorem middleIso_refine {U V T : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hT : IsAffineOpen T) (hTU : T ≤ U) (hTV : T ≤ V) {Z : (pullback X.hom Y.hom).Opens}
+    (hT : IsAffineOpen T) (hTU : T ≤ U) (hTV : T ≤ V) {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZT : Z ≤ (baseChangeOpenTargetMap R X Y T).opensRange)
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
@@ -216,7 +217,7 @@ theorem middleIso_refine {U V T : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAf
 
 /-- **The cocycle condition of the comparisons of the charts.** -/
 theorem chartIsoOver_trans {U V W : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hW : IsAffineOpen W) {Z : (pullback X.hom Y.hom).Opens}
+    (hW : IsAffineOpen W) {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange)
     (hZW : Z ≤ (baseChangeOpenTargetMap R X Y W).opensRange) :
@@ -244,7 +245,7 @@ theorem chartIsoOver_trans {U V W : X.left.Opens} (hU : IsAffineOpen U) (hV : Is
     (S.sigma hV hT hTV) (S.sigma hW hT hTW) hZT hZU hZV hZW)
 
 /-- **The glueing datum of the system** on the charts of all affine opens of `X`. -/
-def glueData : RestrictIsoGlueData (pullback X.hom Y.hom)
+def glueData : RestrictIsoGlueData (Limits.pullback X.hom Y.hom)
     (fun U : X.left.affineOpens ↦ baseChangeOpenTargetMap R X Y (U : X.left.Opens)) where
   mod U := (S.kern U.property).obj
   iso U V {_Z} hU hV := S.chartIsoOver U.property V.property hU hV
@@ -253,7 +254,7 @@ def glueData : RestrictIsoGlueData (pullback X.hom Y.hom)
   iso_trans U V W {_Z} hU hV hW := S.chartIsoOver_trans U.property V.property W.property hU hV hW
 
 /-- **The quasi-coherent module on `X ×_R Y` glued from the system.** -/
-def glued : Scheme.QuasicoherentModules (pullback X.hom Y.hom) :=
+def glued : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom) :=
   ⟨S.glueData.glued,
     S.glueData.isQuasicoherent_glued (iSup_opensRange_baseChangeOpenTargetMap R X Y)
       fun U ↦ (S.kern U.property).property⟩
@@ -268,3 +269,4 @@ end AffineChartKernels
 end AlgebraicGeometry
 
 end
+end Stacks

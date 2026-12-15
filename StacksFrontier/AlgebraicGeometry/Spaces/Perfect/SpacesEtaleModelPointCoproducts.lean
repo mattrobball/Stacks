@@ -37,23 +37,25 @@ groups is exact, conservative and commutes with direct sums.
 * [Stacks Project, Tag 08IN](https://stacks.math.columbia.edu/tag/08IN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] hasCoproducts_derivedCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
 
 /-- The modules on the punctual ringed topos of `R` are the `R`-modules: sections at the point. -/
@@ -185,7 +187,7 @@ theorem isRightDerivedFunctor_pointTransport
       (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
     obtain ⟨Rs⟩ := Stacks.Injectives.exists_functorial_quasiIso_isKInjective.{u}
       (spacesEtaleModelRingedTopos B S hS X).Modules
-    exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((spacesEtaleModelToBaseRing B S hS X φ).pushforwardTopos.mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K ↦ ⟨Rs.functor.obj K, Rs.inclusion.app K, Rs.isKInjective K, Rs.quasiIso K⟩)).2
@@ -198,7 +200,7 @@ theorem isRightDerivedFunctor_pointTransport
 point `(pt, R)`, on the spaces-étale model.** Every right derived functor `Rf_*` of the direct
 image along `AlgebraicGeometry.Space.spacesEtaleModelToBaseRing` commutes with the direct sum of
 every family of objects whose images in `D(𝒪_X)` have quasi-coherent cohomology. -/
-theorem isIso_sigmaComparison_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isIso_sigmaComparison_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     [Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso
       (spacesEtaleModelRingedTopos B S hS X).Modules (ComplexShape.up ℤ))]
@@ -229,15 +231,15 @@ theorem isIso_sigmaComparison_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ 
   have hEd : IsIso (sigmaComparison Ed fun j ↦ E.functor.mapDerivedCategory.obj (K j)) := by
     have : PreservesColimitsOfShape (Discrete J) Ed :=
       inferInstanceAs (PreservesColimitsOfShape (Discrete J) Eder.inverse)
-    exact isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
-  rw [sigmaComparison_comp] at h₁
+    exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+  rw [CategoryTheory.Limits.sigmaComparison_comp] at h₁
   have h₂ : IsIso (sigmaComparison (Rf ⋙ Wd)
       fun j ↦ Ed.obj (E.functor.mapDerivedCategory.obj (K j))) :=
     IsIso.of_isIso_comp_right _ ((Rf ⋙ Wd).map
       (sigmaComparison Ed fun j ↦ E.functor.mapDerivedCategory.obj (K j)))
   have h₃ : IsIso (sigmaComparison (Rf ⋙ Wd) K) := by
     have := PreservesCoproduct.of_iso_comparison _ _ (i := h₂)
-    exact isIso_sigmaComparison_of_preservesColimit _ K
+    exact CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ K
       (preservesColimit_of_iso_diagram (Rf ⋙ Wd)
         (K₁ := Discrete.functor fun j ↦ Ed.obj (E.functor.mapDerivedCategory.obj (K j)))
         (Discrete.natIso fun j ↦ (Eder.unitIso.app (K j.as)).symm))
@@ -252,12 +254,13 @@ theorem isIso_sigmaComparison_spacesEtaleModelToBaseRing (hZ : B.Contains (⊤_ 
         (pointAddCommGrp (R := R)).mapDerivedCategoryFactors).2 inferInstance
     exact preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q
       (pointAddCommGrp (R := R)).mapDerivedCategory J
-  exact isIso_sigmaComparison_of_isIso_comp Rf Wd K
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_isIso_comp Rf Wd K
     (CompleteRestrictScalarsEquivalence.reflectsIsomorphisms_mapDerivedCategory _) h₃
-    (isIso_sigmaComparison_of_preservesColimit _ _ inferInstance)
+    (CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance)
 
 end Transport
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

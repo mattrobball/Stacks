@@ -92,162 +92,162 @@ end Leg
 
 namespace AlgebraicGeometry.Stack.AffineCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A module cartesian between affine objects is quasi-coherent.** A sheaf of modules on the
 fppf site of a category fibred in groupoids `p : 𝒳 ⥤ (Sch/S)_{fppf}` whose base-change maps
 `Γ(y) ⊗_{Γ(y')} M(y') ⟶ M(y)` are isomorphisms along every arrow `y ⟶ y'` between objects over
 affine schemes is quasi-coherent: its restriction to the affine subcategory is quasi-coherent by
 condition (1) of Stacks 0H0E, and quasi-coherence reflects along the dense subsite inclusion. -/
-theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange
-    (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.isQuasicoherentOnSite_of_isIso_restrictionBaseChange
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
     (h : ∀ ⦃y y' : 𝒳⦄ (f : y ⟶ y'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y')) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj y')) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
-        (R := (FibredSite.structureSheaf B S hS p hp .fppf).obj) M.val f.op)) :
-    M.IsQuasicoherentOnSite := by
-  let := isDenseSubsite_inclusion_siteKind B S hS p hp .fppf
-  refine isQuasicoherentOnSite_of_moduleRestriction B S hS p
-    (siteKindRingedSite B S hS p hp .fppf).J (BigFppfOver.associatedTopology B S hS p .fppf) hp
+        (R := (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf).obj) M.val f.op)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
+  let := Stacks.AlgebraicGeometry.Stack.AffineCategory.isDenseSubsite_inclusion_siteKind B S hS p hp .fppf
+  refine Stacks.AlgebraicGeometry.Stack.AffineCategory.isQuasicoherentOnSite_of_moduleRestriction B S hS p
+    (Stacks.AlgebraicGeometry.Stack.AffineCategory.siteKindRingedSite B S hS p hp .fppf).J (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf) hp
     _ M ?_
   exact Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso
-    (siteKindRingedSite B S hS p hp
-        .fppf) _ fun x x' f => h ((inclusion B S hS p).map f) x.property x'.property
+    (Stacks.AlgebraicGeometry.Stack.AffineCategory.siteKindRingedSite B S hS p hp
+        .fppf) _ fun x x' f => h ((Stacks.AlgebraicGeometry.Stack.AffineCategory.inclusion B S hS p).map f) x.property x'.property
 
 end AlgebraicGeometry.Stack.AffineCategory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The direct image along an affine 1-morphism of a quasi-coherent module is quasi-coherent.**
 It is cartesian between affine objects, because the arrow between the fibre products over an
 arrow of affine objects is an arrow between affine objects along which `M` is cartesian. -/
-theorem isQuasicoherentOnSite_fppfModulesPushforward_of_isAffineHom
-    {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsAffineHom B S hS f)
-    (M : quasicoherentModules B S hS 𝒳) :
-    ((fppfModulesPushforward B S hS f).obj M.obj).IsQuasicoherentOnSite :=
-  AffineCategory.isQuasicoherentOnSite_of_isIso_restrictionBaseChange B S hS 𝒴.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasicoherentOnSite_fppfModulesPushforward_of_isAffineHom
+    {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAffineHom B S hS f)
+    (M : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((Stacks.AlgebraicGeometry.Stack.fppfModulesPushforward B S hS f).obj M.obj)) :=
+  Stacks.AlgebraicGeometry.Stack.AffineCategory.isQuasicoherentOnSite_of_isIso_restrictionBaseChange B S hS 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids _ fun _ _ φ hy hy' =>
-      isIso_restrictionBaseChange_stackModuleDirectImage_of_isAffineHom B S hS ⊤ .fppf f hf M.obj
-        (fun _ _ ψ hx hx' _ => FibredSite.isIso_restrictionBaseChange_of_isQuasicoherentOnSite
+      Stacks.AlgebraicGeometry.Stack.isIso_restrictionBaseChange_stackModuleDirectImage_of_isAffineHom B S hS ⊤ .fppf f hf M.obj
+        (fun _ _ ψ hx hx' _ => Stacks.AlgebraicGeometry.FibredSite.isIso_restrictionBaseChange_of_isQuasicoherentOnSite
           M.obj M.property ψ hx hx') φ hy hy' trivial
 
-variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : IsAffineHom B S hS f)
+variable {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsAffineHom B S hS f)
 
 /-- **The sections formula `Γ(y, f_* M) ≅ Γ(x₀, M)` at a terminal arrow `f(x₀) ⟶ y` is
 semilinear** along restriction of functions along that arrow, `Γ(y, 𝒪) ⟶ Γ(x₀, 𝒪)`. -/
-theorem stackModuleDirectImageSectionsIsoOfIsTerminal_hom_app_smul (τ : SiteKind)
-    {y : 𝒴.val.val.obj} {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y}
-    (ht : IsTerminal t) (M : StackModules B S hS τ 𝒳)
-    (s : (ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.stackModuleDirectImageSectionsIsoOfIsTerminal_hom_app_smul (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {y : 𝒴.val.val.obj} {t : CostructuredArrow (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y}
+    (ht : IsTerminal t) (M : Stacks.AlgebraicGeometry.Stack.StackModules B S hS τ 𝒳)
+    (s : (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (B.baseTopology τ) (B.baseTopology_le_topology τ)).obj.obj (op y))
-    (x : ((stackModuleDirectImage B S hS f τ).obj M).val.obj (op y)) :
-    ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f τ ht).hom.app M).hom (s • x) =
-      (((ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (x : ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImage B S hS f τ).obj M).val.obj (op y)) :
+    ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f τ ht).hom.app M).hom (s • x) =
+      (((Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
           (B.baseTopology τ) (B.baseTopology_le_topology τ)).obj.map t.hom.op ≫
-        (eqToHom (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p
+        (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
           (B.baseTopology τ) (B.baseTopology_le_topology τ)).symm).app (op t.left)).hom s :
-          (ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
             (B.baseTopology τ) (B.baseTopology_le_topology τ)).obj.obj (op t.left)) •
         (show M.val.obj (op t.left) from
-          ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f τ ht).hom.app M).hom x) := by
+          ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f τ ht).hom.app M).hom x) := by
   change ((Stacks.SheafOfModules.pushforwardCocontinuousSectionsIsoOfIsTerminal
-      (moduleDirectImageStructureMap B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
-        𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (B.baseTopology τ)
+      (Stacks.AlgebraicGeometry.Stack.moduleDirectImageStructureMap B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
+        𝒴.val.isFiberedInGroupoids (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (B.baseTopology τ)
         (B.baseTopology_le_topology τ)) ht).hom.app _).hom
-      ((((stackModuleDirectImageIsoModuleDirectImage B S hS f τ).hom.app M).val.app
+      ((((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageIsoModuleDirectImage B S hS f τ).hom.app M).val.app
         (op y)).hom (s • x)) = _
   rw [LinearMap.map_smul,
     Stacks.SheafOfModules.pushforwardCocontinuousSectionsIsoOfIsTerminal_hom_app_smul,
-    Stacks.SheafOfModules.structureMapPresheaf, scalarπ_moduleDirectImageStructureMap]
+    Stacks.SheafOfModules.structureMapPresheaf, Stacks.AlgebraicGeometry.Stack.scalarπ_moduleDirectImageStructureMap]
   rfl
 
 /-- The direct image of modules along an affine 1-morphism, as a functor
 `QCoh(𝒪_𝒳) ⥤ QCoh(𝒪_𝒴)`. -/
-def affineQuasicoherentDirectImage :
-    quasicoherentModules B S hS 𝒳 ⥤ quasicoherentModules B S hS 𝒴 :=
-  ObjectProperty.lift _ (quasicoherentInclusion B S hS 𝒳 ⋙ fppfModulesPushforward B S hS f)
-    (isQuasicoherentOnSite_fppfModulesPushforward_of_isAffineHom B S hS f hf)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImage :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳 ⥤ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒴 :=
+  ObjectProperty.lift _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentInclusion B S hS 𝒳 ⋙ Stacks.AlgebraicGeometry.Stack.fppfModulesPushforward B S hS f)
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isQuasicoherentOnSite_fppfModulesPushforward_of_isAffineHom B S hS f hf)
 
 /-- **For an affine 1-morphism the quasi-coherent direct image is the direct image**: the
 coherator is the identity on the quasi-coherent module `f_* M`. -/
-def affineQuasicoherentDirectImageIso :
-    quasicoherentDirectImage B S hS f ≅ affineQuasicoherentDirectImage B S hS f hf :=
-  Functor.isoWhiskerLeft (affineQuasicoherentDirectImage B S hS f hf)
-    (asIso (coheratorAdjunction B S hS 𝒴).unit).symm
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f ≅ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImage B S hS f hf :=
+  Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImage B S hS f hf)
+    (asIso (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.coheratorAdjunction B S hS 𝒴).unit).symm
 
 variable {R : Type u} [CommRing R] {y : 𝒴.val.val.obj}
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
-  {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t)
+  (e : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
+  {t : CostructuredArrow (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t)
 
 /-- The ring map `Γ(y, 𝒪_𝒴) ⟶ Γ(x₀, 𝒪_𝒳)` of restriction of functions along an arrow
 `f(x₀) ⟶ y`. -/
-def terminalArrowRingHom (t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y) :
-    (ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.terminalArrowRingHom (t : CostructuredArrow (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y) :
+    (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)).obj.obj (op y) →+*
-    (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+    (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       .fppf).obj.obj (op t.left) :=
-  ((ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+  ((Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
           (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)).obj.map t.hom.op ≫
-        (eqToHom (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p
+        (eqToHom (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+          (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
           (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)).symm).app (op t.left)).hom
 
 /-- **The pullback of `f_{QCoh,*} M` to a point over `Spec R` is the module of sections of `M`
 over the fibre product**: for the terminal arrow `(x₀, f(x₀) ⟶ y)`, `y^*(f_{QCoh,*} M) ≃ M(x₀)`
 as abelian groups, semilinearly along `R ⟶ Γ(y, 𝒪) ⟶ Γ(x₀, 𝒪)`
 (`pointPullbackQuasicoherentDirectImageAddEquiv_smul`), naturally in `M`. -/
-def pointPullbackQuasicoherentDirectImageAddEquiv (M : quasicoherentModules B S hS 𝒳) :
-    (pointPullback B S hS 𝒴 y e).obj ((quasicoherentDirectImage B S hS f).obj M) ≃+
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv (M : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳) :
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f).obj M) ≃+
       M.obj.val.obj (op t.left) :=
-  ((pointPullback B S hS 𝒴 y e).mapIso
-      ((affineQuasicoherentDirectImageIso B S hS f hf).app M)).toLinearEquiv.toAddEquiv.trans
-    ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).app
+  ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).mapIso
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso B S hS f hf).app M)).toLinearEquiv.toAddEquiv.trans
+    ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).app
       M.obj).addCommGroupIsoToAddEquiv
 
 /-- The identification `y^*(f_{QCoh,*} M) ≃ M(x₀)` is semilinear along
 `R ⟶ Γ(y, 𝒪) ⟶ Γ(x₀, 𝒪)`. -/
-theorem pointPullbackQuasicoherentDirectImageAddEquiv_smul (M : quasicoherentModules B S hS 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv_smul (M : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳)
     (r : R)
-    (m : (pointPullback B S hS 𝒴 y e).obj ((quasicoherentDirectImage B S hS f).obj M)) :
-    pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M (r • m) =
-      terminalArrowRingHom B S hS f t (pointRingHom B S hS 𝒴 y e r) •
-        pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M m := by
-  change ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.app M.obj).hom
-      (((pointPullback B S hS 𝒴 y e).map
-        ((affineQuasicoherentDirectImageIso B S hS f hf).hom.app M)).hom (r • m)) = _
+    (m : (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f).obj M)) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M (r • m) =
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.terminalArrowRingHom B S hS f t (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointRingHom B S hS 𝒴 y e r) •
+        Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M m := by
+  change ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.app M.obj).hom
+      (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map
+        ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso B S hS f hf).hom.app M)).hom (r • m)) = _
   rw [LinearMap.map_smul]
-  exact stackModuleDirectImageSectionsIsoOfIsTerminal_hom_app_smul B S hS f .fppf ht M.obj
-    (pointRingHom B S hS 𝒴 y e r) _
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.stackModuleDirectImageSectionsIsoOfIsTerminal_hom_app_smul B S hS f .fppf ht M.obj
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointRingHom B S hS 𝒴 y e r) _
 
 /-- The identification `y^*(f_{QCoh,*} M) ≃ M(x₀)` is natural in `M`. -/
-theorem pointPullbackQuasicoherentDirectImageAddEquiv_naturality
-    {M N : quasicoherentModules B S hS 𝒳}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv_naturality
+    {M N : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳}
     (φ : M ⟶ N)
-    (m : (pointPullback B S hS 𝒴 y e).obj ((quasicoherentDirectImage B S hS f).obj M)) :
-    pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht N
-        ((pointPullback B S hS 𝒴 y e).map ((quasicoherentDirectImage B S hS f).map φ) m) =
+    (m : (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f).obj M)) :
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht N
+        ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f).map φ) m) =
       (φ.hom.val.app (op t.left)).hom
-        (pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M m) := by
-  have h1 := congrArg (fun k => ((pointPullback B S hS 𝒴 y e).map k).hom m)
-    ((affineQuasicoherentDirectImageIso B S hS f hf).hom.naturality φ)
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackQuasicoherentDirectImageAddEquiv B S hS f hf e ht M m) := by
+  have h1 := congrArg (fun k => ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map k).hom m)
+    ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso B S hS f hf).hom.naturality φ)
   simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at h1
   have h2 := ConcreteCategory.congr_hom
-    ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.naturality φ.hom)
-    (((pointPullback B S hS 𝒴 y e).map
-      ((affineQuasicoherentDirectImageIso B S hS f hf).hom.app M)).hom m)
-  change ((stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.app N.obj).hom
-      (((pointPullback B S hS 𝒴 y e).map
-        ((affineQuasicoherentDirectImageIso B S hS f hf).hom.app N)).hom
-          (((pointPullback B S hS 𝒴 y e).map
-            ((quasicoherentDirectImage B S hS f).map φ)).hom m)) = _
+    ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.naturality φ.hom)
+    (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso B S hS f hf).hom.app M)).hom m)
+  change ((Stacks.AlgebraicGeometry.Stack.stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht).hom.app N.obj).hom
+      (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map
+        ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.affineQuasicoherentDirectImageIso B S hS f hf).hom.app N)).hom
+          (((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.pointPullback B S hS 𝒴 y e).map
+            ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentDirectImage B S hS f).map φ)).hom m)) = _
   rwa [h1]
 
 end AlgebraicGeometry.Stack.AlgebraicStacks

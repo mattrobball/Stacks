@@ -24,6 +24,7 @@ below record them.
   iff it is a discrete valuation ring or a field.
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- The former @[stacks 00IB] theorem is the forward direction of the Mathlib equivalence.
@@ -66,3 +67,4 @@ theorem valuation_ring_noetherian_iff_dvr_or_field
     infer_instance
 
 end
+end Stacks

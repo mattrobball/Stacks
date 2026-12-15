@@ -297,7 +297,7 @@ theorem subsingleton_ext_extensionByZeroUnitAb_abelianInverseImage_iff (U : s.C)
     (Stacks.Cohomology.subsingleton_ext_map_of_injective _ _) n hn G
   let eU : extensionByZeroUnitAb.{max w uD vD uC} s.topology U ≅
       extensionByZeroUnitAb.{max w uD vD uC} s.topology U' :=
-    (Presheaf.freeAbelianSheaf.{max w uD vD uC vC} s.topology).mapIso
+    (CategoryTheory.Presheaf.freeAbelianSheaf.{max w uD vD uC vC} s.topology).mapIso
       (uliftYoneda.{max w uD vD uC}.mapIso (s.cartesianLiftRestrictionFunctorObjIso U).symm)
   let eG := s.cartesianLiftRestrictionInverseImageIso U G
   exact ((((Abelian.extFunctor n).mapIso eU.symm.op).app
@@ -366,8 +366,8 @@ on the underlying abelian sheaves, by
 `Ext^n(j_{p(U)!} ℤ_{p(U)}, I)`, and that vanishes because `j_{p(U)!} ℤ_{p(U)}` is sectionwise
 torsion free (Stacks 03FD). -/
 theorem extAcyclic_extensionByZeroUnit_anyUniverse (U : s.C) :
-    (adjunctionModules s.topology s.base.J s.p O).extAcyclic
-      (extensionByZeroUnit (inverseImageRing s.topology s.base.J s.p O) U) := by
+    (CategoryTheory.Adjunction.extAcyclic (adjunctionModules s.topology s.base.J s.p O)
+      (extensionByZeroUnit (inverseImageRing s.topology s.base.J s.p O) U)) := by
   intro I _ n hn
   rw [s.subsingleton_ext_extensionByZeroUnit_iff _ U _ n hn]
   change Subsingleton (Abelian.Ext _
@@ -389,12 +389,12 @@ theorem lowerShriekModules_acyclic_anyUniverse (a : ℤ)
     (hLac : L.Acyclic) :
     (((lowerShriekModules s.topology s.base.J s.p O).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj L).Acyclic := by
-  refine (adjunctionModules s.topology s.base.J s.p O).map_acyclic_of_extAcyclic L a hLac
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (adjunctionModules s.topology s.base.J s.p O) L a hLac)
     fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (adjunctionModules s.topology s.base.J s.p O).extAcyclic_of_iso e
-    ((adjunctionModules s.topology s.base.J s.p O).extAcyclic_coproduct _
-      fun i => s.extAcyclic_extensionByZeroUnit_anyUniverse O (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (adjunctionModules s.topology s.base.J s.p O) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (adjunctionModules s.topology s.base.J s.p O) _)
+      fun i => s.extAcyclic_extensionByZeroUnit_anyUniverse O (U i)))
 
 section Derived
 

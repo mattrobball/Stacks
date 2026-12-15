@@ -60,12 +60,14 @@ notes of `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleModulePushforwardCoh
 * [Stacks Project, Tag 0DP6](https://stacks.math.columbia.edu/tag/0DP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D₀ D₁ D₂ : Type*} [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
 
@@ -112,7 +114,7 @@ theorem IsPinned.eq {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} 
 with the inverse of an isomorphism `δ : L ≅ 𝟭`, the components of `δ` are pinned by any morphism
 and itself. -/
 theorem isPinned_hom_app_of_eq_rightUnitor {P : C ⥤ D₁} {L : D₁ ⥤ D₁} (δ : L ≅ 𝟭 D₁)
-    (e : P ≅ P ⋙ L) (hfac : e = (rightUnitor P).symm ≪≫ isoWhiskerLeft P δ.symm) {M : C}
+    (e : P ≅ P ⋙ L) (hfac : e = (Functor.rightUnitor P).symm ≪≫ Functor.isoWhiskerLeft P δ.symm) {M : C}
     {Q : D₁} (π : P.obj M ⟶ Q) : IsPinned e (δ.hom.app Q) π π := by
   subst hfac
   simp [IsPinned, conjMap]
@@ -125,8 +127,8 @@ pinned by `π₀` and `π₁` and `φ₂` by `π₁` and `π₂`, the composite 
 theorem isPinned_fibreComp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂}
     {c₁ : P₁ ≅ P₀ ⋙ L₁} {c₂ : P₂ ≅ P₁ ⋙ L₂} {c : P₂ ≅ P₀ ⋙ L} (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm)
+    (hfac : c = (c₂ ≪≫ Functor.isoWhiskerRight c₁ L₂ ≪≫ Functor.associator P₀ L₁ L₂) ≪≫
+      (Functor.isoWhiskerLeft P₀ τ).symm)
     {M : C} {Q₀ : D₀} {Q₁ : D₁} {Q₂ : D₂} {π₀ : P₀.obj M ⟶ Q₀} {π₁ : P₁.obj M ⟶ Q₁}
     {π₂ : P₂.obj M ⟶ Q₂} {φ₁ : L₁.obj Q₀ ⟶ Q₁} {φ₂ : L₂.obj Q₁ ⟶ Q₂}
     (h₁ : IsPinned c₁ φ₁ π₀ π₁) (h₂ : IsPinned c₂ φ₂ π₁ π₂) :
@@ -136,8 +138,8 @@ theorem isPinned_fibreComp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤
   have hn := τ.inv.naturality π₀
   simp only [Functor.comp_map] at hn
   simp only [conjMap, fibreComp, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    isoWhiskerRight_hom, whiskerRight_app, associator_hom_app, isoWhiskerLeft_inv,
-    whiskerLeft_app, Category.id_comp, Category.assoc, Functor.map_comp]
+    Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_inv,
+    Functor.whiskerLeft_app, Category.id_comp, Category.assoc, Functor.map_comp]
   rw [reassoc_of% hn.symm, Iso.inv_hom_id_app_assoc]
 
 end CategoryTheory.Functor
@@ -149,10 +151,11 @@ theorem CategoryTheory.eqToIso_symm_eq {C : Type*} [Category* C] {X Y : C} (p : 
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms of `Coh_{X/B}` pinned by presentations -/
 
@@ -180,7 +183,7 @@ theorem presentationComparison_id (T : SchemesOver D.Y) :
     modulePullbackTriangle_congr_left (baseChangeMap_id D.f T)
       (baseChangeMap_comp_projection D.f (𝟙 T)) (Category.id_comp (baseChangeProjection D.f T)),
     (modulePushforwardCoherence B S hS).modulePullbackTriangle_id, idComparison,
-    Iso.trans_symm, Functor.isoWhiskerLeft_trans, Iso.trans_assoc, eqToIso_symm_eq]
+    Iso.trans_symm, Functor.isoWhiskerLeft_trans, Iso.trans_assoc, CategoryTheory.eqToIso_symm_eq]
 
 /-- **The comparison along a composite is the associativity law of Stacks 03LU**, read through
 the comparison `(X_{h ≫ k})^* ≅ (X_k)^* ⋙ (X_h)^*` of `Coh_{X/B}`. -/
@@ -220,20 +223,20 @@ theorem mk_eq_mk_of_isPinned (F : Modules.{u, u} B S hS D.X.obj
     (hφ : IsIso φ) (hψ : IsIso ψ)
     {p : (modulePullback B S hS (baseChangeProjection D.f A.T)).obj F ⟶ A.F} (hp : Epi p)
     {p' : (modulePullback B S hS (baseChangeProjection D.f A'.T)).obj F ⟶ A'.F}
-    (hm : Functor.IsPinned (D.presentationComparison h) φ p p')
-    (hn : Functor.IsPinned (D.presentationComparison h) ψ p p') :
+    (hm : CategoryTheory.Functor.IsPinned (D.presentationComparison h) φ p p')
+    (hn : CategoryTheory.Functor.IsPinned (D.presentationComparison h) ψ p p') :
     (CoherentHom.mk h φ hφ : CoherentHom A' A) = CoherentHom.mk h ψ hψ := by
   have := modulePullback_preservesEpimorphisms (D.relativeMap h)
-  obtain rfl : φ = ψ := Functor.IsPinned.eq hm hn
+  obtain rfl : φ = ψ := CategoryTheory.Functor.IsPinned.eq hm hn
   rfl
 
 /-- **The unit law of Stacks 03LU is pinned by any presentation.** -/
 theorem isPinned_idComparison (F : Modules.{u, u} B S hS D.X.obj D.X.property) (T : SchemesOver D.Y)
     {Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property}
     (p : (modulePullback B S hS (baseChangeProjection D.f T)).obj F ⟶ Q) :
-    Functor.IsPinned (D.presentationComparison (𝟙 T))
+    CategoryTheory.Functor.IsPinned (D.presentationComparison (𝟙 T))
       ((D.idComparison (modulePushforwardCoherence B S hS) T).hom.app Q) p p :=
-  Functor.isPinned_hom_app_of_eq_rightUnitor
+  CategoryTheory.Functor.isPinned_hom_app_of_eq_rightUnitor
     (D.idComparison (modulePushforwardCoherence B S hS) T)
     (D.presentationComparison (𝟙 T)) (D.presentationComparison_id T) p
 
@@ -249,11 +252,11 @@ theorem isPinned_fibreComp {F : Modules.{u, u} B S hS D.X.obj D.X.property}
     {p : (modulePullback B S hS (baseChangeProjection D.f T)).obj F ⟶ Q}
     {p' : (modulePullback B S hS (baseChangeProjection D.f T')).obj F ⟶ Q'}
     {p'' : (modulePullback B S hS (baseChangeProjection D.f T'')).obj F ⟶ Q''}
-    (hφ : Functor.IsPinned (D.presentationComparison h) φ p' p'')
-    (hψ : Functor.IsPinned (D.presentationComparison k) ψ p p') :
-    Functor.IsPinned (D.presentationComparison (h ≫ k))
-      (Functor.fibreComp (D.compComparison h k) φ ψ) p p'' :=
-  Functor.isPinned_fibreComp (D.compComparison h k) (D.presentationComparison_comp h k) hψ hφ
+    (hφ : CategoryTheory.Functor.IsPinned (D.presentationComparison h) φ p' p'')
+    (hψ : CategoryTheory.Functor.IsPinned (D.presentationComparison k) ψ p p') :
+    CategoryTheory.Functor.IsPinned (D.presentationComparison (h ≫ k))
+      (CategoryTheory.Functor.fibreComp (D.compComparison h k) φ ψ) p p'' :=
+  CategoryTheory.Functor.isPinned_fibreComp (D.compComparison h k) (D.presentationComparison_comp h k) hψ hφ
 
 /-- The identity of `Coh_{X/B}` is the morphism whose base map is the identity and whose module
 comparison is the unit law of Stacks 03LU. -/
@@ -268,9 +271,9 @@ theorem coherentHom_id_eq_mk (A : CoherentObject D) :
 theorem coherentHom_mk_comp_mk {A'' A' A : CoherentObject D} (h : A''.T ⟶ A'.T)
     (k : A'.T ⟶ A.T) (φ : (modulePullback B S hS (D.relativeMap h)).obj A'.F ⟶ A''.F)
     (hφ : IsIso φ) (ψ : (modulePullback B S hS (D.relativeMap k)).obj A.F ⟶ A'.F)
-    (hψ : IsIso ψ) (hc : IsIso (Functor.fibreComp (D.compComparison h k) φ ψ)) :
+    (hψ : IsIso ψ) (hc : IsIso (CategoryTheory.Functor.fibreComp (D.compComparison h k) φ ψ)) :
     (CoherentHom.mk h φ hφ : CoherentHom A'' A').comp (CoherentHom.mk k ψ hψ) =
-      CoherentHom.mk (h ≫ k) (Functor.fibreComp (D.compComparison h k) φ ψ) hc :=
+      CoherentHom.mk (h ≫ k) (CategoryTheory.Functor.fibreComp (D.compComparison h k) φ ψ) hc :=
   rfl
 
 end CoherentSituation
@@ -278,3 +281,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

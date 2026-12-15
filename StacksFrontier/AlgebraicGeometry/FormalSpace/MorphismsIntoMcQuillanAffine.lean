@@ -87,22 +87,24 @@ immersion are `exists_isClosedImmersion_affineSpace_factorization`.
 * [Stacks Project, Tag 0ANT](https://stacks.math.columbia.edu/tag/0ANT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- The formal spectrum of a weakly admissible topological ring, when it is an affine formal
 algebraic space, is a McQuillan one: Stacks 0AIC, (1) ⟹ (4). -/
 theorem hasSomeSurjectivePresentation_formalSpectrum_of_isAffine
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D)) :
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D)) :
     HasSomeSurjectivePresentation B S hS (formalSpectrum D) :=
   (hasAllSurjectivePresentations_formalSpectrum hA D hX.1).hasSomeSurjectivePresentation
 
@@ -121,9 +123,9 @@ theorem exists_formalSpectrumMap_of_relative_isAffineHom
     (hA : TopologicalRing.IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) {Y : FppfSheaf B S hS}
     (hYM : HasSomeSurjectivePresentation B S hS Y) (f : Y ⟶ formalSpectrum D)
-    (hfAffine : (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (hfAffine : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
     ∃ (C : Type u) (_ : CommRing C) (_ : TopologicalSpace C) (_ : IsTopologicalRing C)
       (_ : IsLinearTopology C C) (E : QuotientSystem B S hS C),
       TopologicalRing.IsWeaklyAdmissible C ∧
@@ -144,7 +146,7 @@ theorem exists_formalSpectrumMap_of_relative_isAffineHom
     let ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.down j.down
     ⟨ULift.up k, hik, hjk⟩⟩
   let Hs := BigAffineFppf.inclusion B S hS
-  let Gs := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Gs := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let d := eI.inverse ⋙ D.diagram
   let dcol : formalSpectrum D ≅ colimit (d ⋙ Hs ⋙ Gs) := HasColimit.isoOfEquivalence eI
     (Functor.isoWhiskerRight eI.unitIso.symm (D.diagram ⋙ Hs ⋙ Gs))
@@ -162,7 +164,7 @@ theorem exists_formalSpectrumMap_of_relative_isAffineHom
   let t : ∀ ⦃w w' : W⦄, w ≤ w' → R w' →+* R w := fun {w w'} h ↦
     (((BigAffineFppf.toScheme B S hS).map
       (E.map (homOfLE (show (ULift.up w : I) ≤ ULift.up w' from h)))).appTop).hom
-  have hnil : ∀ ⦃w w' : W⦄ (h : w ≤ w'), (RingHom.ker (t h)).LocallyNilpotent :=
+  have hnil : ∀ ⦃w w' : W⦄ (h : w ≤ w'), (Ideal.LocallyNilpotent (RingHom.ker (t h))) :=
     fun {w w'} h _ ha ↦ (hEthick (homOfLE (show (ULift.up w : I) ≤ ULift.up w' from h))
       ).isNilpotent_of_mem_ker_appTop_of_compactSpace ha
   have hprojsurj : ∀ w : W,
@@ -211,7 +213,7 @@ formal algebraic space. The question the item ends with, which conditions on `A`
 its entirety and asserts nothing."]
 theorem exists_taut_formalSpectrumMap_of_isClosedImmersion
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
     {Y : FppfSheaf B S hS} (f : Y ⟶ formalSpectrum D) (hf : IsClosedImmersion B S hS f) :
     HasSomeSurjectivePresentation B S hS Y ∧
       ∃ (C : Type u) (_ : CommRing C) (_ : TopologicalSpace C) (_ : IsTopologicalRing C)
@@ -248,9 +250,9 @@ affine formal algebraic spaces with `X = Spf(A)` gives `Y = colim Spec(B_λ)` fo
 example in which `Y` is not McQuillan, is a question and is asserted nowhere."]
 theorem exists_finiteTypeAlgebraSystem_uniform_generatedBy
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
     (I : Type v) [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] (J : IdealBasis A I)
-    {Y : FppfSheaf B S hS} (hY : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
+    {Y : FppfSheaf B S hS} (hY : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
     (f : Y ⟶ formalSpectrum D) (hf : IsFiniteType B S hS f) :
     ∃ P : FiniteTypeAlgebraSystem A I J,
       Nonempty ((finiteTypeAlgebraSystemAntiEquivalence B S hS A hA (formalSpectrum D)
@@ -285,7 +287,7 @@ spaces. The item's closing remark that questions (1) and (2) are then in force f
 `Y → 𝔸ʳ_X` asserts nothing further."]
 theorem exists_taut_isTopologicallyOfFiniteType_affineSpace_factorization
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS (formalSpectrum D))
     {Y : FppfSheaf B S hS} (hYM : HasSomeSurjectivePresentation B S hS Y)
     (f : Y ⟶ formalSpectrum D) (hf : IsFiniteType B S hS f) :
     ∃ (C : Type u) (_ : CommRing C) (_ : TopologicalSpace C) (_ : IsTopologicalRing C)
@@ -320,3 +322,4 @@ theorem exists_taut_isTopologicallyOfFiniteType_affineSpace_factorization
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

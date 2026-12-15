@@ -229,20 +229,22 @@ homotopy category of complexes of any shape have the two-out-of-three property
 K-injective complex, right derived functor, derived category, homotopy category, quasi-isomorphism
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-! ### Terminal indices and locality -/
 
 /-- The coprojection, at a terminal index, of the cocone that this index induces on a diagram is
 the identity. -/
-private lemma coconeOfDiagramTerminal_ι_app_self {J : Type u₁} [Category.{v₁} J] {H : Type u₂}
-    [Category.{v₂} H] {t : J} (h : IsTerminal t) (G : J ⥤ H) :
+private lemma coconeOfDiagramTerminal_ι_app_self {J : Type u₁} [CategoryTheory.Category.{v₁} J] {H : Type u₂}
+    [CategoryTheory.Category.{v₂} H] {t : J} (h : IsTerminal t) (G : J ⥤ H) :
     (coconeOfDiagramTerminal h G).ι.app t = 𝟙 (coconeOfDiagramTerminal h G).pt := by
   simp
 
@@ -250,55 +252,55 @@ private lemma coconeOfDiagramTerminal_ι_app_self {J : Type u₁} [Category.{v�
 `𝟙 (S.obj Y)` is a terminal object of `CostructuredArrow S (S.obj Y)`. This is
 `CategoryTheory.CostructuredArrow.mkIdTerminal` with the full-and-faithful hypothesis on `S`
 weakened to bijectivity at the single object `Y`. -/
-private noncomputable def costructuredArrowMkIdTerminalOfBijective {C : Type u₁} [Category.{v₁} C]
-    {D : Type u₂} [Category.{v₂} D] (S : C ⥤ D) {Y : C}
+private noncomputable def costructuredArrowMkIdTerminalOfBijective {C : Type u₁} [CategoryTheory.Category.{v₁} C]
+    {D : Type u₂} [CategoryTheory.Category.{v₂} D] (S : C ⥤ D) {Y : C}
     (hS : ∀ X : C, Function.Bijective (S.map : (X ⟶ Y) → (S.obj X ⟶ S.obj Y))) :
-    IsTerminal (CostructuredArrow.mk (𝟙 (S.obj Y))) :=
+    IsTerminal (CategoryTheory.CostructuredArrow.mk (𝟙 (S.obj Y))) :=
   IsTerminal.ofUniqueHom
-    (fun c ↦ CostructuredArrow.homMk ((hS c.left).surjective c.hom).choose (by
+    (fun c ↦ CategoryTheory.CostructuredArrow.homMk ((hS c.left).surjective c.hom).choose (by
       simp [((hS c.left).surjective c.hom).choose_spec]))
     (fun c m ↦ by
       ext
-      simp only [CostructuredArrow.homMk_left]
+      simp only [CategoryTheory.CostructuredArrow.homMk_left]
       refine (hS c.left).injective ?_
       rw [((hS c.left).surjective c.hom).choose_spec]
-      simpa using CostructuredArrow.w m)
+      simpa using CategoryTheory.CostructuredArrow.w m)
 
 /-- A morphism `s : X ⟶ Y` of `W` whose target is `W`-local is a terminal object of the category
 `X/W` of morphisms of `W` out of `X`: for every `t : X ⟶ N` in `W` there is a unique `f : N ⟶ Y`
 with `t ≫ f = s`. -/
-private noncomputable def isTerminalUnderMk {D : Type u₁} [Category.{v₁} D]
-    {W : MorphismProperty D} {X Y : D} (hY : W.isLocal Y) {s : X ⟶ Y} (hs : W s) :
-    IsTerminal (MorphismProperty.Under.mk (⊤ : MorphismProperty D) s hs) :=
+private noncomputable def isTerminalUnderMk {D : Type u₁} [CategoryTheory.Category.{v₁} D]
+    {W : CategoryTheory.MorphismProperty D} {X Y : D} (hY : W.isLocal Y) {s : X ⟶ Y} (hs : W s) :
+    IsTerminal (CategoryTheory.MorphismProperty.Under.mk (⊤ : CategoryTheory.MorphismProperty D) s hs) :=
   IsTerminal.ofUniqueHom
-    (fun t => MorphismProperty.Under.homMk _ ((hY t.hom t.prop).2 s).choose_spec)
-    fun t m => MorphismProperty.Under.Hom.ext ((hY t.hom t.prop).1
-      ((MorphismProperty.Under.w m).trans ((hY t.hom t.prop).2 s).choose_spec.symm))
+    (fun t => CategoryTheory.MorphismProperty.Under.homMk _ ((hY t.hom t.prop).2 s).choose_spec)
+    fun t m => CategoryTheory.MorphismProperty.Under.Hom.ext ((hY t.hom t.prop).1
+      ((CategoryTheory.MorphismProperty.Under.w m).trans ((hY t.hom t.prop).2 s).choose_spec.symm))
 
 /-- A `W`-local object is reached by a morphism of `W` from every object joined to it by a
 morphism of `W` in *either* direction: a morphism `s : Y ⟶ X` of `W` out of a `W`-local `Y` has a
 left inverse `g` because precomposition with `s` hits `𝟙 Y`, and then `W g` follows from
 `s ≫ g = 𝟙 Y` by two-out-of-three. -/
-private lemma exists_mem_hom_to_of_isLocal {D : Type u₁} [Category.{v₁} D]
-    {W : MorphismProperty D} [W.ContainsIdentities] [W.HasTwoOutOfThreeProperty] {X Y : D}
+private lemma exists_mem_hom_to_of_isLocal {D : Type u₁} [CategoryTheory.Category.{v₁} D]
+    {W : CategoryTheory.MorphismProperty D} [W.ContainsIdentities] [W.HasTwoOutOfThreeProperty] {X Y : D}
     (hY : W.isLocal Y) (h : (∃ s : X ⟶ Y, W s) ∨ ∃ s : Y ⟶ X, W s) : ∃ s : X ⟶ Y, W s := by
   obtain ⟨s, hs⟩ | ⟨s, hs⟩ := h
   · exact ⟨s, hs⟩
   · obtain ⟨g, hg⟩ := (hY s hs).2 (𝟙 Y)
     have hg' : s ≫ g = 𝟙 Y := hg
-    exact ⟨g, MorphismProperty.of_precomp _ s g hs (hg' ▸ MorphismProperty.id_mem W Y)⟩
+    exact ⟨g, CategoryTheory.MorphismProperty.of_precomp _ s g hs (hg' ▸ CategoryTheory.MorphismProperty.id_mem W Y)⟩
 
 /-- **Stacks 05S9** at a terminal index. If the index category `X/W` has a terminal object `s₀`,
 the ind-object `X/W ⥤ H`, `(s : X ⟶ X') ↦ F(X')` is essentially constant with value `F(X'₀)`, a
 value cocone being the one that the terminal object induces: its coprojection at `s₀` is the
 identity, so the identity is a section of it, and the transition morphism out of `F(X')` given by
 the unique morphism `s ⟶ s₀` factors through it trivially. -/
-private lemma isRightDerivedValueAt_coconeOfDiagramTerminal {D : Type u₁} [Category.{v₁} D]
-    {H : Type u₂} [Category.{v₂} H] (F : D ⥤ H) (W : MorphismProperty D) (X : D)
+private lemma isRightDerivedValueAt_coconeOfDiagramTerminal {D : Type u₁} [CategoryTheory.Category.{v₁} D]
+    {H : Type u₂} [CategoryTheory.Category.{v₂} H] (F : D ⥤ H) (W : CategoryTheory.MorphismProperty D) (X : D)
     {s₀ : W.Under ⊤ X} (h : IsTerminal s₀) :
-    F.IsRightDerivedValueAt W X (coconeOfDiagramTerminal h
-      (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) := by
-  refine ⟨s₀, 𝟙 _, (Category.id_comp _).trans (coconeOfDiagramTerminal_ι_app_self h _),
+    (Functor.IsRightDerivedValueAt F W X (coconeOfDiagramTerminal h
+      (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))) := by
+  refine ⟨s₀, 𝟙 _, (CategoryTheory.Category.id_comp _).trans (coconeOfDiagramTerminal_ι_app_self h _),
     fun s => ⟨s₀, h.from s, h.from s₀, ?_⟩⟩
   change F.map (h.from s).right = F.map (h.from s).right ≫ 𝟙 _ ≫ F.map (h.from s₀).right
   simp
@@ -307,29 +309,29 @@ private lemma isRightDerivedValueAt_coconeOfDiagramTerminal {D : Type u₁} [Cat
 
 /-- The quasi-isomorphisms of the homotopy category of complexes of any shape have the
 two-out-of-three property, being detected by the homology functors, which have it. -/
-private lemma hasTwoOutOfThreeProperty_quasiIso (C : Type u₁) [Category.{v₁} C] [Preadditive C]
-    {ι : Type*} (c : ComplexShape ι) [CategoryWithHomology C] :
+private lemma hasTwoOutOfThreeProperty_quasiIso (C : Type u₁) [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C]
+    {ι : Type*} (c : ComplexShape ι) [CategoryTheory.CategoryWithHomology C] :
     (HomotopyCategory.quasiIso C c).HasTwoOutOfThreeProperty where
   of_postcomp f g hg hfg n := by
     have := hg n
     have h := hfg n
-    rw [Functor.map_comp] at h
-    exact IsIso.of_isIso_comp_right _ ((HomotopyCategory.homologyFunctor C c n).map g)
+    rw [CategoryTheory.Functor.map_comp] at h
+    exact CategoryTheory.IsIso.of_isIso_comp_right _ ((HomotopyCategory.homologyFunctor C c n).map g)
   of_precomp f g hf hfg n := by
     have := hf n
     have h := hfg n
-    rw [Functor.map_comp] at h
-    exact IsIso.of_isIso_comp_left ((HomotopyCategory.homologyFunctor C c n).map f) _
+    rw [CategoryTheory.Functor.map_comp] at h
+    exact CategoryTheory.IsIso.of_isIso_comp_left ((HomotopyCategory.homologyFunctor C c n).map f) _
 
 /-- A cochain complex is K-injective iff its image in the homotopy category is local for the
 quasi-isomorphisms, i.e. precomposition with a quasi-isomorphism of `K(A)` is bijective on
 morphisms into it. -/
-private lemma isKInjective_iff_isLocal_quasiIso {A : Type u₁} [Category.{v₁} A] [Abelian A]
+private lemma isKInjective_iff_isLocal_quasiIso {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A]
     (I : CochainComplex A ℤ) :
     I.IsKInjective ↔ (HomotopyCategory.quasiIso A (.up ℤ)).isLocal
       ((HomotopyCategory.quotient A (.up ℤ)).obj I) := by
   rw [CochainComplex.isKInjective_iff_rightOrthogonal,
-    HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic, ObjectProperty.isLocal_trW]
+    HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic, CategoryTheory.ObjectProperty.isLocal_trW]
 
 /-- **Stacks 070I**, condition (3), for an arbitrary localization functor. If `I` is a K-injective
 complex and `L : K(A) ⥤ D` is a localization functor for the quasi-isomorphisms of `K(A)`, then
@@ -337,8 +339,8 @@ complex and `L : K(A) ⥤ D` is a localization functor for the quasi-isomorphism
 image is right orthogonal to the acyclic complexes, and the class of morphisms attached to that
 triangulated subcategory is the quasi-isomorphisms. -/
 @[sga "4½ Etat_0 2.5.3" "(b), special case"]
-private lemma map_bijective_of_isKInjective {A : Type u₁} [Category.{v₁} A] [Abelian A]
-    {D : Type u₃} [Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
+private lemma map_bijective_of_isKInjective {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A]
+    {D : Type u₃} [CategoryTheory.Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
     [L.IsLocalization (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     {I : CochainComplex A ℤ} (hI : I.IsKInjective)
     (X : HomotopyCategory A (ComplexShape.up ℤ)) :
@@ -350,11 +352,11 @@ private lemma map_bijective_of_isKInjective {A : Type u₁} [Category.{v₁} A] 
 
 /-- For `I` K-injective, `𝟙 (L I)` is a terminal object of the index category
 `CostructuredArrow L (L I)` computing the left Kan extension along `L` at `L I`. -/
-private noncomputable def isTerminalMkIdOfIsKInjective {A : Type u₁} [Category.{v₁} A] [Abelian A]
-    {D : Type u₃} [Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
+private noncomputable def isTerminalMkIdOfIsKInjective {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A]
+    {D : Type u₃} [CategoryTheory.Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
     [L.IsLocalization (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     {I : CochainComplex A ℤ} (hI : I.IsKInjective) :
-    IsTerminal (CostructuredArrow.mk
+    IsTerminal (CategoryTheory.CostructuredArrow.mk
       (𝟙 (L.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))) :=
   costructuredArrowMkIdTerminalOfBijective L (map_bijective_of_isKInjective L hI)
 
@@ -362,7 +364,7 @@ private noncomputable def isTerminalMkIdOfIsKInjective {A : Type u₁} [Category
 colimit computing the pointwise left Kan extension there is a colimit over an index category with
 a terminal object. -/
 private lemma hasPointwiseRightDerivedFunctorAt_of_isKInjective
-    {A : Type u₁} [Category.{v₁} A] [Abelian A] {H : Type u₂} [Category.{v₂} H]
+    {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A] {H : Type u₂} [CategoryTheory.Category.{v₂} H]
     (F : HomotopyCategory A (ComplexShape.up ℤ) ⥤ H) {I : CochainComplex A ℤ}
     (hI : I.IsKInjective) :
     F.HasPointwiseRightDerivedFunctorAt (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
@@ -374,6 +376,7 @@ private lemma hasPointwiseRightDerivedFunctorAt_of_isKInjective
 /-! ### K-injective complexes compute right derived functors -/
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Stacks 070Y.** Let `A` be an abelian category and `F : K(A) ⥤ H` a functor on the homotopy
 category of `ℤ`-indexed cochain complexes. Let `I` be a K-injective complex. Then:
@@ -388,24 +391,24 @@ category of `ℤ`-indexed cochain complexes. Let `I` be a K-injective complex. T
 The source assumes `F` exact between triangulated categories; neither conclusion uses this. -/
 @[stacks 070Y]
 public theorem exists_isRightDerivedValueAt_and_isIso_of_isKInjective
-    {A : Type u₁} [Category.{v₁} A] [Abelian A] {H : Type u₂} [Category.{v₂} H]
+    {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A] {H : Type u₂} [CategoryTheory.Category.{v₂} H]
     (F : HomotopyCategory A (ComplexShape.up ℤ) ⥤ H)
     (I : CochainComplex A ℤ) [I.IsKInjective] :
-    (∃ c, F.IsRightDerivedValueAt (HomotopyCategory.quasiIso A (.up ℤ))
-        ((HomotopyCategory.quotient A (.up ℤ)).obj I) c ∧
-        IsIso (c.ι.app (MorphismProperty.Under.mk ⊤
+    (∃ c, (IsRightDerivedValueAt F (HomotopyCategory.quasiIso A (.up ℤ))
+        ((HomotopyCategory.quotient A (.up ℤ)).obj I) c) ∧
+        CategoryTheory.IsIso (c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤
           (𝟙 ((HomotopyCategory.quotient A (.up ℤ)).obj I))
-          (MorphismProperty.id_mem _ _)))) ∧
+          (CategoryTheory.MorphismProperty.id_mem _ _)))) ∧
       ∀ X : HomotopyCategory A (.up ℤ),
         ((∃ s : X ⟶ (HomotopyCategory.quotient A (.up ℤ)).obj I,
             HomotopyCategory.quasiIso A (.up ℤ) s) ∨
           (∃ s : (HomotopyCategory.quotient A (.up ℤ)).obj I ⟶ X,
             HomotopyCategory.quasiIso A (.up ℤ) s)) →
-        ∃ c, F.IsRightDerivedValueAt (HomotopyCategory.quasiIso A (.up ℤ)) X c := by
+        ∃ c, (IsRightDerivedValueAt F (HomotopyCategory.quasiIso A (.up ℤ)) X c) := by
   have hI := (isKInjective_iff_isLocal_quasiIso I).1 inferInstance
   have := hasTwoOutOfThreeProperty_quasiIso A (ComplexShape.up ℤ)
   have hone := isTerminalUnderMk hI
-    (MorphismProperty.id_mem (HomotopyCategory.quasiIso A (.up ℤ)) _)
+    (CategoryTheory.MorphismProperty.id_mem (HomotopyCategory.quasiIso A (.up ℤ)) _)
   refine ⟨⟨_, isRightDerivedValueAt_coconeOfDiagramTerminal F _ _ hone,
     (colimitOfDiagramTerminal hone _).isIso_ι_app_of_isTerminal _ hone⟩, fun X hX => ?_⟩
   obtain ⟨g, hg⟩ := exists_mem_hom_to_of_isLocal hI hX
@@ -427,17 +430,17 @@ terms (Tags 05SV and 05SX) is
 `CategoryTheory.Functor.isRightDerivable_and_computesRightDerived_of_exists_quasiIso_isKInjective`,
 which carries them as well. -/
 public theorem hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
-    {A : Type u₁} [Category.{v₁} A] [Abelian A] {H : Type u₂} [Category.{v₂} H]
+    {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A] {H : Type u₂} [CategoryTheory.Category.{v₂} H]
     (F : HomotopyCategory A (ComplexShape.up ℤ) ⥤ H)
     (hA : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f) :
     F.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ∧
-      ∀ {D : Type u₃} [Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
+      ∀ {D : Type u₃} [CategoryTheory.Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
         [L.IsLocalization (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
         (RF : D ⥤ H) (α : F ⟶ L ⋙ RF)
         [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
         (I : CochainComplex A ℤ), I.IsKInjective →
-          IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) := by
+          CategoryTheory.IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) := by
   have h₁ : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
     intro X
@@ -449,7 +452,7 @@ public theorem hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_
     exact hasPointwiseRightDerivedFunctorAt_of_isKInjective F hI
   refine ⟨h₁, ?_⟩
   intro D _ L _ RF α _ I hI
-  have hpt := Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor
+  have hpt := CategoryTheory.Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor
     (W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) (L := L) (F' := RF) (α := α)
   have hI' := hpt (L.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))
   simpa using hI'.isIso_ι_app_of_isTerminal _ (isTerminalMkIdOfIsKInjective L hI)
@@ -475,21 +478,21 @@ The source assumes `F` exact between triangulated categories; none of the conclu
 so the statement is for an arbitrary functor. -/
 @[stacks 070K]
 public theorem isRightDerivable_and_computesRightDerived_of_exists_quasiIso_isKInjective
-    {A : Type u₁} [Category.{v₁} A] [Abelian A] {H : Type u₂} [Category.{v₂} H]
+    {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A] {H : Type u₂} [CategoryTheory.Category.{v₂} H]
     (F : HomotopyCategory A (ComplexShape.up ℤ) ⥤ H)
     (hA : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f) :
-    F.IsRightDerivable (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ∧
+    (IsRightDerivable F (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) ∧
       (∀ I : CochainComplex A ℤ, I.IsKInjective →
-        F.ComputesRightDerived (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
-          ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) ∧
+        (ComputesRightDerived F (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+          ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I))) ∧
       F.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ∧
-      ∀ {D : Type u₃} [Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
+      ∀ {D : Type u₃} [CategoryTheory.Category.{v₃} D] (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
         [L.IsLocalization (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
         (RF : D ⥤ H) (α : F ⟶ L ⋙ RF)
         [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
         (I : CochainComplex A ℤ), I.IsKInjective →
-          IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) := by
+          CategoryTheory.IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) := by
   refine ⟨fun X => ?_, fun I hI => ?_,
     hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA⟩
   · obtain ⟨K, rfl⟩ := HomotopyCategory.quotient_obj_surjective X
@@ -577,7 +580,7 @@ after its objects have been destructured.
 
 universe w v u
 
-open CategoryTheory Limits Pretriangulated ZeroObject
+open CategoryTheory _root_.CategoryTheory Limits Pretriangulated ZeroObject
 
 /-- An object of a pretriangulated category satisfying an object property `P` becomes a zero object
 in any localization at the class `P.trW` of morphisms whose cone satisfies `P`. -/
@@ -591,6 +594,7 @@ private lemma isZero_obj_of_isLocalization_trW {C : Type*} [Category C] {D : Typ
   (L.map_isZero (isZero_zero C)).of_iso (asIso (L.map (0 : (0 : C) ⟶ X))).symm
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **Stacks 070I.** Let `A` be an abelian category and `I` a cochain complex in `A`. The
 following are equivalent: (1) `I` is K-injective; (2) for every quasi-isomorphism `M ⟶ N` in
@@ -607,8 +611,8 @@ public theorem isKInjective_tfae {A : Type u} [Category.{v} A] [Abelian A]
           Function.Bijective (DerivedCategory.Qh.map :
             (N ⟶ (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I) → _)] := by
   tfae_have 1 ↔ 2 := isKInjective_iff_isLocal_quasiIso I
-  tfae_have 1 → 3 := fun _ N ↦ IsKInjective.Qh_map_bijective N I
-  tfae_have 3 → 1 := fun h ↦ (isKInjective_iff_rightOrthogonal I).2 fun {_} f hM ↦
+  tfae_have 1 → 3 := fun _ N ↦ _root_.CochainComplex.IsKInjective.Qh_map_bijective N I
+  tfae_have 3 → 1 := fun h ↦ (_root_.CochainComplex.isKInjective_iff_rightOrthogonal I).2 fun {_} f hM ↦
     (h _).injective ((isZero_obj_of_isLocalization_trW _ _ hM).eq_of_src _ _)
   tfae_finish
 
@@ -629,7 +633,7 @@ public theorem isKInjective_two_out_of_three_of_distTriang
     (L.IsKInjective → M.IsKInjective → K.IsKInjective) ∧
       (K.IsKInjective → M.IsKInjective → L.IsKInjective) ∧
       (K.IsKInjective → L.IsKInjective → M.IsKInjective) := by
-  simp only [isKInjective_iff_rightOrthogonal]
+  simp only [_root_.CochainComplex.isKInjective_iff_rightOrthogonal]
   exact ⟨ObjectProperty.ext_of_isTriangulatedClosed₁ _ _ hT,
     ObjectProperty.ext_of_isTriangulatedClosed₂ _ _ hT,
     ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT⟩
@@ -637,3 +641,4 @@ public theorem isKInjective_two_out_of_three_of_distTriang
 end CochainComplex
 
 end
+end Stacks

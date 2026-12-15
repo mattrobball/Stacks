@@ -72,15 +72,17 @@ sides agree by `rfl` as above.
 * [Stacks Project, Tag 08TL](https://stacks.math.columbia.edu/tag/08TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -218,3 +220,4 @@ end AlgebraicGeometry.SheafOfModules
 end
 
 end
+end Stacks

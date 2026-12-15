@@ -63,6 +63,7 @@ and the pasting law of **Stacks 0E47**
 * [Stacks Project, Tag 0E47](https://stacks.math.columbia.edu/tag/0E47)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
@@ -74,15 +75,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_modules chartwiseLocalityHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Flatness
 
@@ -137,7 +139,7 @@ zero. -/
 theorem isIso_toposModuleDerivedBaseChangeMap_app_single_of_isFlat {f : X ⟶ Y} {g : Y' ⟶ Y}
     {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (hg : IsFlat B S hS g.hom)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     [PreservesFiniteLimits (modulePullback B S hS g)]
     [PreservesFiniteColimits (modulePullback B S hS g)] :
     IsIso ((toposModuleDerivedBaseChangeMap f g f' g' sq.w).app
@@ -159,7 +161,7 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_single_of_isFlat {f : X ⟶ Y}
   set f'' := pullback.snd f' v
   set gW := pullback.fst f w
   set fW := pullback.snd f w
-  let gA : pullback f' v ⟶ pullback f w := pullback.lift (g'' ≫ g') (f'' ≫ mA) (by
+  let gA : Limits.pullback f' v ⟶ Limits.pullback f w := pullback.lift (g'' ≫ g') (f'' ≫ mA) (by
     simp only [Category.assoc, sq.w, hmA]
     rw [← Category.assoc, sqV.w, Category.assoc])
   have hgA : gA ≫ gW = g'' ≫ g' := pullback.lift_fst _ _ _
@@ -185,15 +187,15 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_single_of_isFlat {f : X ⟶ Y}
   have : ∀ {Z T : AlgebraicSpaces B S hS} (k : Z ⟶ T),
       PreservesFiniteColimits (modulePullback B S hS k) :=
     fun k => preservesFiniteColimits_modulePullback_smallEtale B S hS k
-  refine ⟨pullback f' v, f'', g'', sqV.w, inferInstance, inferInstance, inferInstance,
+  refine ⟨Limits.pullback f' v, f'', g'', sqV.w, inferInstance, inferInstance, inferInstance,
     inferInstance, ?_, isIso_toposModuleDerivedBaseChangeMap_app_of_isEtale sqV hvet _⟩
   have hqcW : IsQuasiCompact B S hS fW.hom :=
     isQuasiCompact_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom _ _ _ sqW) hfqc
   have hqsW : IsQuasiSeparated B S hS fW.hom :=
     isQuasiSeparated_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom _ _ _ sqW) hfqs
   let DA : BaseChangeDiagram B S hS :=
-    { X' := pullback f' v
-      X := pullback f w
+    { X' := Limits.pullback f' v
+      X := Limits.pullback f w
       Y' := chartSpace B S hS Y' V
       Y := chartSpace B S hS Y W
       g' := gA
@@ -210,8 +212,8 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_single_of_isFlat {f : X ⟶ Y}
     idEtaleChart B S hS ((SmallEtale.toOver B S hS Y'.obj).obj V)
   have : IsIso V₀.obj.hom := inferInstanceAs (IsIso (𝟙 _))
   have : IsIso V₀'.obj.hom := inferInstanceAs (IsIso (𝟙 _))
-  have : IsAffine (chartScheme V₀) := hWaff
-  have : IsAffine (chartScheme V₀') := hVaff
+  have : AlgebraicGeometry.IsAffine (chartScheme V₀) := hWaff
+  have : AlgebraicGeometry.IsAffine (chartScheme V₀') := hVaff
   have hright : IsIso ((toposModuleDerivedBaseChangeMap fW mA f'' gA sqA.w).app
       ((modulePullback B S hS gW).rightDerivedFunctorPlus.obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F))) :=
@@ -255,7 +257,7 @@ against is **Stacks 04JC** for the flat `g` and, `g'` being flat by **Stacks 03M
 theorem isIso_higherDirectImageBaseChangeMap_of_isFlat {f : X ⟶ Y} {g : Y' ⟶ Y}
     {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (hg : IsFlat B S hS g.hom)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := preservesFiniteLimits_modulePullback_of_isFlat_hom B S hS g hg
     have := preservesFiniteColimits_modulePullback_smallEtale B S hS g
     have := preservesFiniteLimits_modulePullback_of_isFlat_hom B S hS g'
@@ -271,3 +273,4 @@ end Registration
 end AlgebraicGeometry.Space
 
 end
+end Stacks

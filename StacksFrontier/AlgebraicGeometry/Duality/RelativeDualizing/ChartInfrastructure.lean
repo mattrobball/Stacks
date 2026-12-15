@@ -63,19 +63,19 @@ universe u v w x y z
 namespace AlgebraicGeometry.Scheme.Modules
 
 /-- Restriction of sections of a sheaf of modules is functorial. -/
-public lemma restrictionLinearMap_comp {X : Scheme.{u}} (M : X.Modules)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap_comp {X : Scheme.{u}} (M : X.Modules)
     {U V W : X.Opens} (i : U ⟶ V) (j : V ⟶ W) (s : Γ(M, W)) :
-    restrictionLinearMap M i (restrictionLinearMap M j s) =
-      restrictionLinearMap M (i ≫ j) s := by
+    Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M i (Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M j s) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M (i ≫ j) s := by
   change ((M.presheaf.map j.op) ≫ (M.presheaf.map i.op)).hom s =
     (M.presheaf.map (i ≫ j).op).hom s
   rw [show (i ≫ j).op = j.op ≫ i.op from Subsingleton.elim _ _, ← M.presheaf.map_comp]
 
 /-- Restriction of sections of a sheaf of modules depends only on the pair of opens, so two
 restriction maps with equal sources are heterogeneously equal on every section. -/
-public lemma restrictionLinearMap_heq_of_eq {X : Scheme.{u}} (M : X.Modules)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap_heq_of_eq {X : Scheme.{u}} (M : X.Modules)
     {U V W : X.Opens} (hUV : U = V) (i : U ⟶ W) (j : V ⟶ W) (s : Γ(M, W)) :
-    HEq (restrictionLinearMap M i s) (restrictionLinearMap M j s) := by
+    HEq (Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M i s) (Stacks.AlgebraicGeometry.Scheme.Modules.restrictionLinearMap M j s) := by
   cases hUV
   obtain rfl : i = j := Subsingleton.elim _ _
   rfl

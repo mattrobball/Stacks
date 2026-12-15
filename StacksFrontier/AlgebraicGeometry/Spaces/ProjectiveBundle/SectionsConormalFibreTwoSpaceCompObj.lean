@@ -28,15 +28,17 @@ fibres over two spaces is stated.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
 
 section ModuleCoherence
@@ -94,3 +96,4 @@ end TwoSpaceCocycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

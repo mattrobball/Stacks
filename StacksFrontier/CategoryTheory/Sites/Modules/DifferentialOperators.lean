@@ -66,7 +66,8 @@ through presheaves of modules, the order condition is restated for presheaves as
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 add_to_stacks 09CR DiffOp.IsGlobalDiffOpOfOrder
 add_to_stacks 0G3Q DiffOp.IsGlobalDiffOpOfOrder
@@ -432,13 +433,13 @@ private lemma principalPresheaf_hom_ext {phi : O₁ ⟶ O₂}
 
 /-- Abelian presheaves on an essentially small site have a sheafification. -/
 private lemma hasAddSheafify : HasSheafify J AddCommGrpCat.{max u v m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v m, v, u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u v m, v, u} J
 
 /-- On an essentially small site, the maps inverted by sheafification of abelian presheaves
 are exactly the locally bijective ones. -/
 private lemma addWEqualsLocallyBijective :
     J.WEqualsLocallyBijective AddCommGrpCat.{max u v m} := by
-  let := smallSiteWEqualsLocallyBijective
+  let := CategoryTheory.smallSiteWEqualsLocallyBijective
     ((equivSmallModel.{max u v m} C).inverse.inducedTopology J)
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _, max u v m} J
 
@@ -576,3 +577,4 @@ noncomputable instance differentialOperatorsFunctor_isCorepresentable (phi : O�
   exact (principalCorepresentation.{v, u, w, m} phi F k).isCorepresentable
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

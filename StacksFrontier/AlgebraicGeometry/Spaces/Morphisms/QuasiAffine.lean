@@ -33,25 +33,28 @@ predicate is stated for morphisms of presheaves.
 * [Stacks Project, Tag 03WL](https://stacks.math.columbia.edu/tag/03WL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of algebraic spaces is quasi-affine if each of its base changes to an affine scheme
 is represented by a quasi-affine scheme. -/
 @[stacks 03WL]
-abbrev IsQuasiAffineHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsQuasiAffineHom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ (Z : BigAffineFppf B S hS)
     (g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ Y),
     ∃ W : BigFppfOver B S hS,
-      Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
         Nonempty (yoneda.obj W ≅ pullback g f)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

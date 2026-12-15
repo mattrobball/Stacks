@@ -26,24 +26,26 @@ the composite of the normalization morphism of `Z` with `q` is again flat.
 * [Stacks Project, Tag 035N](https://stacks.math.columbia.edu/tag/035N)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `A` be a Dedekind domain and `q : Z ⟶ Spec A` flat, with `Z` normalizable. The composite
 of the normalization morphism of `Z` with `q` is flat. -/
 theorem flat_normalization_comp_of_isDedekindDomain {A : Type u} [CommRing A]
-    [IsDedekindDomain A] {Z : Scheme.{u}} (q : Z ⟶ Spec (.of A)) [Flat q]
+    [IsDedekindDomain A] {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat q]
     (hZ : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite) :
-    Flat (Z.normalization hZ ≫ q) := by
-  have : IsReduced (Z.normalizationScheme hZ) := Scheme.isReduced_normalizationScheme Z hZ
+    AlgebraicGeometry.Flat ((AlgebraicGeometry.Scheme.normalization Z hZ) ≫ q) := by
+  have : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Scheme.normalizationScheme Z hZ)) := Scheme.isReduced_normalizationScheme Z hZ
   refine flat_of_forall_genericPoint_map_eq _ fun η hη ↦ ?_
-  have h : q (Z.normalization hZ η) ∈ genericPoints (Spec (.of A)) :=
-    q.mem_genericPoints_of_flat (Scheme.normalization_mem_genericPoints Z hZ hη)
+  have h : q ((AlgebraicGeometry.Scheme.normalization Z hZ η)) ∈ genericPoints (AlgebraicGeometry.Spec (.of A)) :=
+    (AlgebraicGeometry.Scheme.Hom.mem_genericPoints_of_flat q (Scheme.normalization_mem_genericPoints Z hZ hη))
   rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at h
   simpa using h
 
@@ -51,13 +53,14 @@ theorem flat_normalization_comp_of_isDedekindDomain {A : Type u} [CommRing A]
 `X ×_{Spec A} Spec B` be normalizable. The composite of its normalization morphism with the
 second projection to `Spec B` is flat. -/
 theorem flat_normalization_pullback_snd_of_isDedekindDomain {A B : Type u} [CommRing A]
-    [CommRing B] [IsDedekindDomain B] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f]
-    (g : Spec (.of B) ⟶ Spec (.of A))
-    (hZ : ∀ U : (pullback f g : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g : Scheme.{u})) → (irreducibleComponents U).Finite) :
-    Flat ((pullback f g : Scheme.{u}).normalization hZ ≫ pullback.snd f g) :=
+    [CommRing B] [IsDedekindDomain B] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f]
+    (g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A))
+    (hZ : ∀ U : (pullback f g : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (pullback f g : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite) :
+    AlgebraicGeometry.Flat ((AlgebraicGeometry.Scheme.normalization (pullback f g : AlgebraicGeometry.Scheme.{u}) hZ) ≫ pullback.snd f g) :=
   flat_normalization_comp_of_isDedekindDomain _ hZ
 
 end AlgebraicGeometry
 
 end
+end Stacks

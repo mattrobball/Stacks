@@ -42,30 +42,32 @@ So both reduce to closedness of the one point `ν̄'` in `U'`, and that is the h
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section ClosedPoint
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
   {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-  (sq : Bicategory.TwoCommSq f f)
-  (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-  (T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
+  (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+  (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+  (T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
   (R P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eR : StacksRepresentableCFG.EquivalenceOver
-    sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+    sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
   (eP : StacksRepresentableCFG.EquivalenceOver
-    Q.pt.val.val.p (presheafOfCategories (P ⋙ typeToCat)).p)
+    Q.pt.val.val.p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eW : StacksRepresentableCFG.EquivalenceOver
-    T.pt.val.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+    T.pt.val.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
 
 include eP in
 /-- **The refinement comparison of Stacks 0DS9 on the diagonal, from a closed point of the
@@ -88,14 +90,14 @@ The comparison equivalence `eP` presenting the intermediate stage `U' ×_{h, U, 
 appear in the statement — the invariant is read on the refined relation and on the relation —
 but the two base changes the proof runs through do, so it is an argument. -/
 theorem hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳)
     (hhsm : Space.IsSmooth B S hS (yoneda.map h))
-    (hQ : Bicategory.IsTwoFibreProduct Q) (hT : Bicategory.IsTwoFibreProduct T)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P)
     (hW : IsAlgebraicSpace B S hS W)
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq)
-    (δ' : Bicategory.TwoCommSq.PreHom
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq)
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (selfIntersectionDiagonalSquare B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f))
       (refinedSelfIntersectionSquare B S hS sq Q T))
     (ν : Space.GeometricPoint B S hS (yoneda.obj U'))
@@ -104,25 +106,25 @@ theorem hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed
     (d : ℤ) :
     HasRelationLocalRingDimension B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
         (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW
         (Space.pointsMap B S hS (yoneda.obj U')
           (selfIntersectionDiagonalMap B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
             (refinedSelfIntersectionSquare B S hS sq Q T) W
-            (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν.image) d ↔
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν.image) d ↔
       HasRelationLocalRingDimension B S hS U f sq R
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
         (Space.pointsMap B S hS (yoneda.obj U)
           (selfIntersectionDiagonalMap B S hS U f sq R
-            (PresheafOfCategories.sliceElementsEquivalenceOver U) eR δ)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR δ)
           (Space.pointsMap B S hS (yoneda.obj U') (yoneda.map h) ν.image)) d := by
   -- the scheme morphism underlying `h` is smooth, hence locally of finite type
-  let : Smooth ((BigFppfOver.toScheme B S hS).map h) :=
+  let : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) :=
     (Space.isSmooth_yoneda_map_iff B S hS h).1 hhsm
-  have hhft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) := inferInstance
+  have hhft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) := inferInstance
   -- the diagonal geometric point of the refined relation
   set a := Space.geometricPointMap (selfIntersectionDiagonalMap B S hS U'
     (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T) W
-    (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν with ha
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν with ha
   -- on the diagonal the source map of the refined relation returns the chart point
   have hsrcimg : (Space.geometricPointMap (relationRefinementRight B S hS sq Q T W eW)
       a).image = ν.image := by
@@ -130,7 +132,7 @@ theorem hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed
     simp only [Space.geometricPointMap_image]
     exact pointsMap_selfIntersectionSourceMap_diagonal B S hS U'
       (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T) W
-      (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ν.image
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ν.image
   -- the closedness input for the first leg
   have hcl₁ : Space.HasClosedChartFibreSquare B S hS (yoneda.map h)
       (relationRefinementFst B S hS sq Q T P W eP eW)
@@ -138,7 +140,7 @@ theorem hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed
     Space.hasClosedChartFibreSquare_of_isClosed_pointsToScheme B S hS hP hW
       (relationRefinementSnd B S hS sq Q R P eR eP ≫
         selfIntersectionSourceMap B S hS U f sq R
-          (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
       h hhft _ _
       (isPullback_representingMap_refinementSourceBaseChange.{u, w} B S hS sq Q hT R P W hP
         eR eP eW)
@@ -154,7 +156,7 @@ theorem hasRelationLocalRingDimension_refinement_diagonal_iff_of_isClosed
       (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW) a) :=
     Space.hasClosedChartFibreSquare_of_isClosed_pointsToScheme B S hS hR hP
       (selfIntersectionTargetMap B S hS U f sq R
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
       h hhft _ _
       (isPullback_representingMap_refinementTargetBaseChange.{u, w} B S hS sq hQ R P hR
         eR eP).flip
@@ -167,3 +169,4 @@ end ClosedPoint
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

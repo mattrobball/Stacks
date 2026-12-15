@@ -34,15 +34,17 @@ factorization of a separated morphism of finite type proved in
 * [Stacks Project, Tag 0873](https://stacks.math.columbia.edu/tag/0873)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 088Q.** Let `Y` be a quasi-compact and quasi-separated algebraic space over `S` and
 let `j₁ : U ⟶ X₁`, `j₂ : U ⟶ X₂` be open immersions of algebraic spaces over `Y`, with `U`,
@@ -81,3 +83,4 @@ theorem exists_isAdmissibleBlowup_isOpenImmersion_of_isOpenImmersion_uncondition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

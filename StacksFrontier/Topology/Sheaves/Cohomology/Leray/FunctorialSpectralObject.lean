@@ -95,7 +95,7 @@ restated below as local instances because the copies in
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Triangulated
+open _root_.Stacks.RingedSpaceModuleAdjunction Triangulated
 
 universe w w' v v' u u'
 
@@ -187,7 +187,7 @@ local instance isTriangulatedRightDerivedFunctorPlus {A : Type u} {D : Type u'}
     [Category.{v} A] [Category.{v'} D] [Abelian A] [Abelian D]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} D] (F : A ⥤ D) [F.Additive]
     [EnoughInjectives A] : F.rightDerivedFunctorPlus.IsTriangulated :=
-  Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
+  CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus F _
     F.rightDerivedFunctorPlusUnith
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)

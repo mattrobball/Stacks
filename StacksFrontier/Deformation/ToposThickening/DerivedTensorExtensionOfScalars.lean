@@ -20,9 +20,10 @@ sheaf of `O₀`-modules. This file shows that the comparison
 * [Stacks Project, Tag 05V4](https://stacks.math.columbia.edu/tag/05V4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.UnboundedLeftDerivedFunctor
 
 noncomputable section
@@ -484,3 +485,4 @@ end Deformation.ComplexLift
 end
 
 end
+end Stacks

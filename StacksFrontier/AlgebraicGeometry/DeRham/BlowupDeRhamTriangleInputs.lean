@@ -53,7 +53,7 @@ kernel then compares the two by unfolding.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamSmooth
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -132,7 +132,7 @@ variable {S Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S)
 /-- **The canonical map of de Rham complexes is an isomorphism as soon as its components are**:
 if every component `Ω^k_{Y/S} ⟶ g_*Ω^k_{Y'/S}` of the graded homomorphism of Section 07HX is
 invertible, so is `Ω^•_{Y/S} ⟶ g_*Ω^•_{Y'/S}`. -/
-lemma isIso_chain (h : ∀ k : ℕ, IsIso ((Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
+lemma isIso_chain (h : ∀ k : ℕ, IsIso ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S)
     (Category.comp_id _).symm).app k)) : IsIso (chain g s) := by
   suffices hc : ∀ n : ℤ, IsIso ((chain g s).f n) from
     @HomologicalComplex.Hom.isIso_of_components _ _ _ _ _ _ _ (chain g s) hc
@@ -140,7 +140,7 @@ lemma isIso_chain (h : ∀ k : ℕ, IsIso ((Scheme.Hom.deRhamFormsPushforwardHom
   rcases n with k | k
   · have hD : IsIso ((Stacks.DeRhamPullback.deRhamPushforwardChain g s).f k) :=
       @IsIso.comp_isIso _ _ _ _ _ _ _
-        (((_root_.pushforward (toInverseImageBase s)).mapIso (@asIso _ _ _ _ _ (h k))).isIso_hom)
+        (((pushforward (toInverseImageBase s)).mapIso (@asIso _ _ _ _ _ (h k))).isIso_hom)
         (((Stacks.DeRhamPullback.pushforwardSquareIso g s).app _).isIso_inv)
     have hE : IsIso ((HomologicalComplex.extendMap
         (Stacks.DeRhamPullback.deRhamPushforwardChain g s)
@@ -152,7 +152,7 @@ lemma isIso_chain (h : ∀ k : ℕ, IsIso ((Scheme.Hom.deRhamFormsPushforwardHom
         (RingedSpaceModuleAdjunction.modulePushforward (relativeBase g s))
         ComplexShape.embeddingUpNat
         (show CochainComplex (SheafOfModules.{u} (structureSheafRing (inverseImageBase (g ≫ s)))) ℕ
-          from Scheme.Hom.deRhamComplex (g ≫ s))) (k : ℤ)).isIso_hom
+          from AlgebraicGeometry.Scheme.Hom.deRhamComplex (g ≫ s))) (k : ℤ)).isIso_hom
   · exact isIso_of_deRhamCochainComplex_X_negSucc
       (RingedSpaceModuleAdjunction.modulePushforward (relativeBase g s)) k _
 
@@ -247,8 +247,8 @@ coefficients restricted to the base. -/
 lemma deRhamCochainComplex_X_eq {Y : Scheme.{u}} (s : Y ⟶ S) (a : ℕ) :
     (show ModuleSheaves (inverseImageBase s) from (deRhamCochainComplex s).X a) =
       (RingedSpaceModuleAdjunction.modulePushforward (toInverseImageBase s)).obj
-        (Scheme.Hom.relativeDifferentialForms s a) :=
-  extend_X_eq (Scheme.Hom.deRhamComplex s) ComplexShape.embeddingUpNat (k := a) rfl
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms s a) :=
+  extend_X_eq (AlgebraicGeometry.Scheme.Hom.deRhamComplex s) ComplexShape.embeddingUpNat (k := a) rfl
 
 /-- Restricting the coefficients to the base along equal structure morphisms. -/
 lemma toInverseImageBase_comp_eqToHom {E : Scheme.{u}} {e₁ e₂ : E ⟶ S} (h : e₁ = e₂) :
@@ -259,10 +259,10 @@ lemma toInverseImageBase_comp_eqToHom {E : Scheme.{u}} {e₁ e₂ : E ⟶ S} (h 
 /-- The comparison map on direct images of forms is the component of the graded homomorphism of
 Section 07HX. -/
 lemma formsDirectImageComparison_eq {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (s : Y ⟶ S) (a : ℤ) :
-    Scheme.Hom.formsDirectImageComparison g s a =
-      (Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S) (Category.comp_id _).symm).app a :=
+    AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g s a =
+      (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g s (g ≫ s) (𝟙 S) (Category.comp_id _).symm).app a :=
   ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_unit _ _ _).symm.trans
-    (Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ a)
+    (AlgebraicGeometry.Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ a)
 
 end Scalars
 
@@ -290,30 +290,30 @@ lemma arrow_mk_inclusionChain_f (a : ℕ) :
         (inclusionChain f i).f a) =
       Arrow.mk ((RingedSpaceModuleAdjunction.modulePushforward
         (toInverseImageBase (blowupMap i ≫ f))).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i)
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i)
             (blowupMap i ≫ f) a)) := by
   have hB : (((RingedSpaceModuleAdjunction.modulePushforward
           (coefficientInclusion f i)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (deRhamCochainComplex (exceptionalStructure f i))).X a =
       (RingedSpaceModuleAdjunction.modulePushforward (toInverseImageBase (blowupMap i ≫ f))).obj
         ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) a)) :=
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalInclusion i ≫ blowupMap i ≫ f) a)) :=
     (congrArg (RingedSpaceModuleAdjunction.modulePushforward (coefficientInclusion f i)).obj
       (deRhamCochainComplex_X_eq (exceptionalStructure f i) a)).trans
       ((modulePushforward_comp_obj _ _ _).trans
         ((congrArg (fun g => (RingedSpaceModuleAdjunction.modulePushforward g).obj
-          (Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (exceptionalStructure f i) a))
           (toInverseImageBase_comp_coefficientInclusion f i)).trans
           ((modulePushforward_comp_obj _ _ _).symm.trans
             (congrArg (fun π => (RingedSpaceModuleAdjunction.modulePushforward
               (toInverseImageBase (blowupMap i ≫ f))).obj
                 ((Scheme.Modules.pushforward (exceptionalInclusion i)).obj
-                  (Scheme.Hom.relativeDifferentialForms π a)))
+                  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π a)))
               (exceptionalInclusion_comp f i).symm))))
   refine arrow_mk_eq_of_val_app_heq (deRhamCochainComplex_X_eq _ a) hB
     ((inclusionChain f i).f a)
     ((RingedSpaceModuleAdjunction.modulePushforward (toInverseImageBase (blowupMap i ≫ f))).map
-      (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a))
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a))
     (fun U x x' hx => ?_)
   exact (inclusionChain_f_apply_heq f i a U x x' hx).trans (heq_of_eq (congrArg
     (fun φ => φ.val.app U x')
@@ -349,7 +349,7 @@ lemma isIso_homologyFunctor_map_derivedPushforward_formsDirectImageComparison (a
       ((derivedPushforward (blowupMap i).toLRSHom.toShHom).map (DerivedCategory.Q.map
         ((HomologicalComplex.single (ModuleSheaves (Stacks.Blowup.blowUp i.ker).toRingedSpace)
           (ComplexShape.up ℤ) 0).map
-          (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i)
+          (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i)
             (blowupMap i ≫ f) a))))) := by
   have h₁ := isIso_homologyFunctor_map_derivedPushforward_blowupFormsRestriction f i a n h
   unfold Stacks.DeRham.blowupFormsRestriction at h₁
@@ -380,7 +380,7 @@ theorem isIso_homologyFunctor_map_inclusionChain_f
     have hC := (isIso_map_Q_single_map_iff (toInverseImageBase (blowupMap i ≫ f))
       (isClosedEmbedding_toInverseImageBase_base _)
       (derivedPushforward (coefficientBlowup f i) ⋙ DerivedCategory.homologyFunctor _ q)
-      (Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a)).2 hB
+      (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (exceptionalInclusion i) (blowupMap i ≫ f) a)).2 hB
     exact (congrArg (fun g : Arrow (ModuleSheaves (inverseImageBase (blowupMap i ≫ f))) =>
       IsIso ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
         derivedPushforward (coefficientBlowup f i) ⋙
@@ -411,8 +411,8 @@ theorem exists_distTriang_of_formsDirectImage
     ∃ δ, Triangle.mk (biprod.lift (toBlowUp f i) (toCentre f i))
       (biprod.desc (blowUpToExceptional f i) (-centreToExceptional f i)) δ ∈ distTriang _ :=
   exists_distTriang_of_isIso f i
-    (isIso_chain _ _ fun k => (Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ k) ▸ h₁ k)
-    (isIso_chain _ _ fun k => (Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ k) ▸ h₂ k)
+    (isIso_chain _ _ fun k => (AlgebraicGeometry.Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ k) ▸ h₁ k)
+    (isIso_chain _ _ fun k => (AlgebraicGeometry.Scheme.Hom.homEquiv_relativeDifferentialFormsMap _ _ _ _ _ k) ▸ h₂ k)
     (isIso_homologyFunctor_map_inclusionChain_f f i h₃)
 
 end Clause3

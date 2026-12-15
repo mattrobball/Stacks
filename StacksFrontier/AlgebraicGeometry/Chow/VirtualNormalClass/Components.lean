@@ -78,33 +78,33 @@ variable [LocallyConnectedSpace Z] [LocallyConnectedSpace X]
 /-- The open `W_k = X_{a(k)} ∖ i(Z ∖ Z_k)` of `X` attached to a connected component `Z_k` of `Z`,
 where `X_{a(k)}` is the connected component of `X` containing `i(Z_k)`. -/
 def componentAmbient (k : _root_.ConnectedComponents Z) : X.Opens :=
-  X.connectedComponentOpens (i.continuous.connectedComponentsMap k) ⊓
-    clopenAmbient i (Z.connectedComponentOpens k)
+  (AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k)) ⊓
+    clopenAmbient i ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k))
 
 /-- `i⁻¹(W_k) = Z_k`. -/
 theorem preimage_componentAmbient (k : _root_.ConnectedComponents Z) :
-    i ⁻¹ᵁ componentAmbient i k = Z.connectedComponentOpens k := by
+    i ⁻¹ᵁ componentAmbient i k = (AlgebraicGeometry.Scheme.connectedComponentOpens Z k) := by
   refine le_antisymm (fun z hz => (preimage_clopenAmbient i _).le hz.2) fun z hz => ?_
-  exact ⟨i.connectedComponentOpens_le_preimage k hz, (preimage_clopenAmbient i _).ge hz⟩
+  exact ⟨(AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i k hz), (preimage_clopenAmbient i _).ge hz⟩
 
 /-- `W_k` is contained in the connected component `X_{a(k)}` of `X`. -/
 theorem componentAmbient_le (k : _root_.ConnectedComponents Z) :
-    componentAmbient i k ≤ X.connectedComponentOpens (i.continuous.connectedComponentsMap k) :=
+    componentAmbient i k ≤ (AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k)) :=
   inf_le_left
 
 /-- `Z_k ⊆ i⁻¹(W_k)`. -/
 theorem le_preimage_componentAmbient (k : _root_.ConnectedComponents Z) :
-    Z.connectedComponentOpens k ≤ i ⁻¹ᵁ componentAmbient i k :=
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z k) ≤ i ⁻¹ᵁ componentAmbient i k :=
   (preimage_componentAmbient i k).ge
 
 /-- The closed immersion `Z_k ⟶ W_k`. -/
 abbrev componentPiece (k : _root_.ConnectedComponents Z) :
-    (Z.connectedComponentOpens k : Scheme.{u}) ⟶ (componentAmbient i k : Scheme.{u}) :=
-  pieceMap i Z.connectedComponentOpens (componentAmbient i) id (le_preimage_componentAmbient i) k
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k) : Scheme.{u}) ⟶ (componentAmbient i k : Scheme.{u}) :=
+  pieceMap i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id (le_preimage_componentAmbient i) k
 
 /-- The square of `Z_k ⟶ W_k` over `i` is cartesian. -/
 theorem isPullback_componentPiece (k : _root_.ConnectedComponents Z) :
-    IsPullback (componentPiece i k) (Z.connectedComponentOpens k).ι (componentAmbient i k).ι i :=
+    IsPullback (componentPiece i k) ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι (componentAmbient i k).ι i :=
   Stacks.Thickenings.isPullback_resLE_of_preimage_eq i (preimage_componentAmbient i k)
 
 /-- `Z_k ⟶ W_k` is a closed immersion. -/
@@ -127,24 +127,24 @@ abbrev restrictComponent (k : _root_.ConnectedComponents Z) :
 
 /-- The rank `r_k` of `𝒩` on the connected component `Z_k`. -/
 abbrev componentRank (k : _root_.ConnectedComponents Z) : ℕ :=
-  Scheme.Modules.rankOnConnectedComponent 𝒩.bundle k
+  AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent 𝒩.bundle k
 
 omit [LocallyConnectedSpace X] in
 /-- The fibre rank of `𝒩` at a point of `Z_k` is `r_k`. -/
 theorem fiberRank_eq_componentRank (k : _root_.ConnectedComponents Z) (x : Z)
-    (hx : x ∈ Z.connectedComponentOpens k) :
-    Scheme.Modules.fiberRank 𝒩.bundle x = 𝒩.componentRank k := by
+    (hx : x ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Z k)) :
+    AlgebraicGeometry.Scheme.Modules.fiberRank 𝒩.bundle x = 𝒩.componentRank k := by
   rw [fiberRank_eq_moduleRank]
   obtain rfl : ConnectedComponents.mk x = k := hx
-  exact (Scheme.Modules.rankOnConnectedComponent_mk 𝒩.bundle x).symm
+  exact (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_mk 𝒩.bundle x).symm
 
 /-- `𝒩|_{Z_k}` has constant rank `r_k`. -/
 instance isFiniteLocallyFreeOfRank_restrictComponent (k : _root_.ConnectedComponents Z) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.restrictComponent k).bundle
       (𝒩.componentRank k) :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-    ((Stacks.ProjectiveBundleQuotients.pullbackIso (Z.connectedComponentOpens k).ι).app 𝒩.bundle)
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq 𝒩.bundle _ _
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    ((Stacks.ProjectiveBundleQuotients.pullbackIso ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).app 𝒩.bundle)
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq 𝒩.bundle _ _
       (𝒩.fiberRank_eq_componentRank k))
 
 end Bundle
@@ -157,21 +157,21 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (𝒩 : VirtualN
 
 /-- The class `c(Z_k ⟶ W_k, 𝒩|_{Z_k}) ∈ A^{r_k}(Z_k ⟶ W_k)` of a connected component. -/
 def componentClass (k : _root_.ConnectedComponents Z) :
-    BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens k).ι ≫ sZ)
+    BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
       ((componentAmbient i k).ι ≫ sX) (componentPiece i k)
-      (pieceMap_comp_pieceStructureMorphism C sZ sX i hZ Z.connectedComponentOpens
+      (pieceMap_comp_pieceStructureMorphism C sZ sX i hZ (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id (le_preimage_componentAmbient i) k)
       (𝒩.componentRank k) :=
   (𝒩.restrictComponent k).virtualNormalClass C ((componentAmbient i k).ι ≫ sX)
-    ((Z.connectedComponentOpens k).ι ≫ sZ)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
     (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ) (𝒩.componentRank k)
 
 /-- The family, over the connected components `Z_k`, of the classes `c(Z_k ⟶ W_k, 𝒩|_{Z_k})` in
 degree `p`: the class itself on a component where `𝒩` has rank `p`, zero elsewhere. -/
 def componentFamily (p : ℤ) (k : _root_.ConnectedComponents Z) :
-    BivariantClass C (gysinSystemOfInvertible C) ((Z.connectedComponentOpens k).ι ≫ sZ)
+    BivariantClass C (gysinSystemOfInvertible C) (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
       ((componentAmbient i k).ι ≫ sX) (componentPiece i k)
-      (pieceMap_comp_pieceStructureMorphism C sZ sX i hZ Z.connectedComponentOpens
+      (pieceMap_comp_pieceStructureMorphism C sZ sX i hZ (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id (le_preimage_componentAmbient i) k) p :=
   if h : (𝒩.componentRank k : ℤ) = p then h ▸ 𝒩.componentClass C sX sZ hZ k else 0
 
@@ -188,19 +188,19 @@ theorem componentFamily_of_ne {p : ℤ} {k : _root_.ConnectedComponents Z}
 /-- **The class `c_p ∈ A^p(Z ⟶ X)`**: the class whose restriction to `Z_k ⟶ W_k` is
 `c(Z_k ⟶ W_k, 𝒩|_{Z_k})` when `𝒩` has rank `p` on `Z_k`, and zero otherwise (Stacks 0FDZ). -/
 def degreeClass (p : ℤ) : BivariantClass C (gysinSystemOfInvertible C) sZ sX i hZ p :=
-  (bivariantPieceEquivOfInvertible C sZ sX i hZ p Z.connectedComponentOpens (componentAmbient i) id
-    (le_preimage_componentAmbient i) Z.isClopenDecomposition_connectedComponentOpens).symm
+  (bivariantPieceEquivOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id
+    (le_preimage_componentAmbient i) (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z)).symm
     (𝒩.componentFamily C sX sZ hZ p)
 
 /-- The restriction of `c_p` to `Z_k ⟶ W_k`. -/
 theorem bivariantPieceRestrictionOfInvertible_degreeClass (p : ℤ)
     (k : _root_.ConnectedComponents Z) :
-    bivariantPieceRestrictionOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+    bivariantPieceRestrictionOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
         (componentAmbient i) id (le_preimage_componentAmbient i) k (𝒩.degreeClass C sX sZ hZ p) =
       𝒩.componentFamily C sX sZ hZ p k :=
-  congrFun ((bivariantPieceEquivOfInvertible C sZ sX i hZ p Z.connectedComponentOpens
+  congrFun ((bivariantPieceEquivOfInvertible C sZ sX i hZ p (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
     (componentAmbient i) id (le_preimage_componentAmbient i)
-    Z.isClopenDecomposition_connectedComponentOpens).apply_symm_apply _) k
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens Z)).apply_symm_apply _) k
 
 /-- The cap operation of the family in degree `p` is that of the restriction of `c_p`. -/
 theorem componentFamily_cap (p : ℤ) (k : _root_.ConnectedComponents Z) {T : Scheme.{u}}
@@ -208,7 +208,7 @@ theorem componentFamily_cap (p : ℤ) (k : _root_.ConnectedComponents Z) {T : Sc
     (β : chowGroup C (t ≫ ((componentAmbient i k).ι ≫ sX)) n) :
     (𝒩.componentFamily C sX sZ hZ p k).cap t n β =
       bivariantPieceRestrictionCap C (gysinSystemOfInvertible C) sZ sX i hZ p
-        Z.connectedComponentOpens (componentAmbient i) id (le_preimage_componentAmbient i) k
+        (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (componentAmbient i) id (le_preimage_componentAmbient i) k
         (𝒩.degreeClass C sX sZ hZ p) t n β :=
   (congrArg (fun e => e.cap t n β)
     (𝒩.bivariantPieceRestrictionOfInvertible_degreeClass C sX sZ hZ p k)).symm
@@ -220,8 +220,8 @@ theorem bivariantConnectedComponentRestriction_degreeClass_of_ne {p : ℤ}
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sZ sX i hZ p
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) (𝒩.degreeClass C sX sZ hZ p) k = 0 :=
   bivariantPieceRestriction_eq_zero_of_shrink C (gysinSystemOfInvertible C) sZ sX i hZ p
-    Z.connectedComponentOpens X.connectedComponentOpens i.continuous.connectedComponentsMap
-    i.connectedComponentOpens_le_preimage (componentAmbient i) id
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) (componentAmbient i) id
     (le_preimage_componentAmbient i) k (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
     (𝒩.degreeClass C sX sZ hZ p)
     ((𝒩.bivariantPieceRestrictionOfInvertible_degreeClass C sX sZ hZ p k).trans

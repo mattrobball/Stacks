@@ -28,4 +28,4 @@ subcategory of objects whose cohomology modules are `I`-power torsion.
 
 @[expose] public section
 
-add_to_stacks 0A6S Dualizing.localCohomology_isZero_of_isIso_smul
+add_to_stacks 0A6S Stacks.Dualizing.localCohomology_isZero_of_isIso_smul

@@ -53,11 +53,13 @@ big fppf site which carries the second projection to `AlgebraicGeometry.forgetPo
 * [Stacks Project, Tag 06N7](https://stacks.math.columbia.edu/tag/06N7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor.IsFiberedInGroupoids.Factorization
+open _root_.CategoryTheory CategoryTheory.Functor.IsFiberedInGroupoids.Factorization
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,10 +79,10 @@ of algebraic spaces over the terminal scheme are fibred in groupoids over the si
 slice over the terminal scheme is fibred in groupoids over the site and composites of functors
 fibred in groupoids are fibred in groupoids (Stacks 09WW). -/
 theorem polarizedFamiliesProperFlatProjection_isFiberedInGroupoids :
-    (polarizedFamiliesProperFlatProjection B).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp _ _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedFamiliesProperFlatProjection B)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _
     (cartesianProperFlatProjection_isFiberedInGroupoids B integerBase B.contains_integerBase)
-    (Functor.IsFiberedInGroupoids.over_forget _)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _)
 
 /-- Forgetting the polarization keeps the base scheme, so `AlgebraicGeometry.forgetPolarization`
 is a 1-morphism over the big fppf site. -/
@@ -120,7 +122,7 @@ must lie over is forced by the two comparison isomorphisms, so the fill-in is th
 `AlgebraicGeometry.polarizedProjection_uniqueLift` provides over the site. -/
 @[stacks 0D3Z "fibred in groupoids over the stack of finitely presented, flat and proper families"]
 theorem polarizedSpacesForget_isFiberedInGroupoids :
-    (polarizedSpacesForget B).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedSpacesForget B)) :=
   XPrime.toRight_isFiberedInGroupoids (polarizedProjection B)
     (polarizedFamiliesProperFlatProjection B) (forgetPolarization B)
     polarizedProjection_isFiberedInGroupoids_unconditional
@@ -136,7 +138,7 @@ def polarizedSpacesEquiv : PolarizedFamily B ≌ PolarizedSpaces B :=
 strictly with the two projections to the site, and the unit and counit isomorphisms lie over
 identities. -/
 def polarizedSpaces_isEquivalenceOver :
-    Functor.IsEquivalenceOver (polarizedProjection B) (polarizedSpacesProjection B)
+    CategoryTheory.Functor.IsEquivalenceOver (polarizedProjection B) (polarizedSpacesProjection B)
       (toPolarizedSpaces B) :=
   XPrime.isEquivalenceOver (polarizedProjection B) (polarizedFamiliesProperFlatProjection B)
     (forgetPolarization B)
@@ -168,7 +170,7 @@ theorem polarizedSpacesForget_comp_polarizedFamiliesProperFlatProjection :
 the assertion of Stacks 0D3Z for the big fppf site transported along
 `AlgebraicGeometry.polarizedSpacesEquiv`. -/
 theorem polarizedSpacesProjection_isFiberedInGroupoids :
-    (polarizedSpacesProjection B).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedSpacesProjection B)) :=
   XPrime.structureFunctor_isFiberedInGroupoids (polarizedProjection B)
     (polarizedFamiliesProperFlatProjection B) (forgetPolarization B)
     polarizedProjection_isFiberedInGroupoids_unconditional
@@ -178,3 +180,4 @@ theorem polarizedSpacesProjection_isFiberedInGroupoids :
 end AlgebraicGeometry
 
 end
+end Stacks

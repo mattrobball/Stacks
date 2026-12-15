@@ -32,7 +32,9 @@ two odd homogeneous elements used for the `dpow_mul_odd` axiom. Apart from the g
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -679,3 +681,4 @@ private theorem extensionOddProduct_same_right_zero
 end Structure
 
 end DividedPowers.TateResolution
+end Stacks

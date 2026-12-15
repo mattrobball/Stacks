@@ -28,6 +28,7 @@ square `A₀ → A₀', 𝒪_{x̄} → 𝒪_{x̄'}` at `K₀ ⊗ᴸ 𝒪_{x̄}`,
   differ by multiplication by a unit of `𝒪_{x̄'}`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedStalkFunctor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -40,13 +41,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace ModuleCat.ExtendScalars
+open scoped _root_.ModuleCat _root_.ModuleCat.ExtendScalars
 
 variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
 
@@ -88,6 +90,7 @@ theorem mapHomologicalComplex_app_eq_smul {C : Type*} [Category* C] [Preadditive
 end ModuleCat.ExtendScalars
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 section Comparison
 
@@ -116,13 +119,14 @@ end Comparison
 end CochainComplex.DerivedExtensionScalars
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
 variable {P U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
   (g : P ⟶ U) (x : GeometricPoint B S hS (yoneda.obj P))
 
 /-- The square of rings `A₀ → A₀'`, `A₀ → 𝒪_{g(x̄')}`, `A₀' → 𝒪_{x̄'}`, `𝒪_{g(x̄')} → 𝒪_{x̄'}`
@@ -195,8 +199,8 @@ theorem representedAffineStalkPath_mapHomologicalComplex_eq_smul
         (ComplexShape.up ℤ)).app M :=
   ModuleCat.ExtendScalars.mapHomologicalComplex_app_eq_smul _ _ c hc M
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 /-- The counit of the derived pullback-stalk comparison at `K` is the geometric stalk at `x̄'` of
 the pullback comparison map at `K`. -/
 theorem derivedPullbackGeometricStalkCounit_app
@@ -240,8 +244,8 @@ theorem geometricDerivedStalk_map_representedAffineDerivedBaseChangeIso
         ((geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩)
           x).map_comp _ _)))))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 /-- The derived pullback-stalk comparison at an object mapping to the class of a complex. -/
 theorem derivedPullbackGeometricStalkMap_app_comp_map_comparison
     {Y : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
@@ -265,7 +269,7 @@ theorem derivedPullbackGeometricStalkMap_app_comp_map_comparison
   dsimp only [Functor.comp_map] at hn
   rw [reassoc_of% hn.symm, hf]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 /-- The class of the degreewise associated module, in the two spellings of the module category. -/
 theorem representedAffineHomotopyAssociated_obj_eq
     (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
@@ -276,7 +280,7 @@ theorem representedAffineHomotopyAssociated_obj_eq
           (ComplexShape.up ℤ)).obj M) :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 private theorem heq_derivedPullbackGeometricStalkHomotopyMap_app
     (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
     HEq ((derivedPullbackGeometricStalkHomotopyMap (representedSpaceMap B S hS g) x).app
@@ -289,7 +293,7 @@ private theorem heq_derivedPullbackGeometricStalkHomotopyMap_app
   congr_arg_heq (derivedPullbackGeometricStalkHomotopyMap (representedSpaceMap B S hS g) x).app
     (representedAffineHomotopyAssociated_obj_eq B S hS M)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 /-- The homotopy-level comparison at the class of `M^~` agrees with its value at the quotient of
 the degreewise associated complex. -/
 theorem derivedPullbackGeometricStalkHomotopyMap_app_representedAffineHomotopyAssociated
@@ -303,7 +307,7 @@ theorem derivedPullbackGeometricStalkHomotopyMap_app_representedAffineHomotopyAs
             (ComplexShape.up ℤ)).obj M)) :=
   eq_of_heq (heq_derivedPullbackGeometricStalkHomotopyMap_app B S hS g x M)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
 /-- The comparison on the homotopy category at the class of `M^~` is the comparison on
 complexes. -/
 theorem derivedPullbackGeometricStalkHomotopyMap_app_representedAffine
@@ -355,7 +359,7 @@ end Square
 
 section Factors
 
-variable {U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable {U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   (y : GeometricPoint B S hS (yoneda.obj U))
 
 /-- The inverse of `DerivedCategory.quotientCompQhIso` followed by its forward map, in the two
@@ -442,3 +446,5 @@ end Factors
 
 end AlgebraicGeometry.Space
 
+end
+end Stacks

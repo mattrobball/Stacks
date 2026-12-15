@@ -77,12 +77,13 @@ sees.
 * [Stacks Project, Tag 0A69](https://stacks.math.columbia.edu/tag/0A69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
 universe u
 
-open CategoryTheory CochainComplex MonoidalCategory
+open _root_.CategoryTheory _root_.CochainComplex MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -93,7 +94,7 @@ variable {R : Type u} [CommRing R]
 /-- A chain-level isomorphism of the evaluation morphism transfers, through the comparison
 clause of Tag 0A67, to the derived evaluation morphism at the represented objects. -/
 private theorem evaluation_isIso_of_model
-    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     [L.IsKInjective] [M.IsKInjective]
     (h : IsIso (ChainEvaluation.chainEvaluation K L M)) :
     IsIso (Classical.choose (exists_evaluationToIteratedDerivedHom (R := R))
@@ -196,7 +197,7 @@ public theorem evaluationToIteratedDerivedHom_isIso
     have : P.IsStrictlyLE b := hPb
     have : ∀ s, Module.Finite R (P.X s) := hPf
     have : ∀ s, Module.Projective R (P.X s) := hPp
-    have hP : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P b
+    have hP : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P b
     obtain ⟨J, hJ, ⟨iJ⟩⟩ := exists_kInjective_model L
     obtain ⟨I, hI, ⟨iI⟩⟩ := exists_kInjective_model M
     have : J.IsKInjective := hJ
@@ -208,7 +209,7 @@ public theorem evaluationToIteratedDerivedHom_isIso
     have : P.IsStrictlyLE b := hb
     have : ∀ s, Module.Finite R (P.X s) := fun s => (hP.finiteFree s).1
     have : ∀ s, Module.Free R (P.X s) := fun s => (hP.finiteFree s).2
-    have hPf : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P b
+    have hPf : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P b
     obtain ⟨J, a, hJa, hJ, ⟨iJ⟩⟩ := exists_boundedBelow_kInjectiveModel L hL
     have : J.IsStrictlyGE a := hJa
     have : J.IsKInjective := hJ
@@ -247,7 +248,7 @@ vanishes above `b - a`. -/
 theorem homComplexR_isStrictlyLE
     (F G : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hF : F.IsStrictlyGE a) (hG : G.IsStrictlyLE b) :
-    (HomComplexR R F G).IsStrictlyLE (b - a) := by
+    (Stacks.CochainComplex.HomComplexR R F G).IsStrictlyLE (b - a) := by
   rw [CochainComplex.isStrictlyLE_iff]
   intro i hi
   refine isZero_cochain_of_forall_isZero_or F G i fun p q hpq => ?_
@@ -262,7 +263,7 @@ private theorem exists_homComplexR_model
     (hY : StacksDraft.InjectiveDimension.HasInjectiveAmplitude Y a b)
     (F : CochainComplex (ModuleCat.{u} R) ℤ) (eF : X ≅ DerivedCategory.Q.obj F) :
     ∃ I : CochainComplex (ModuleCat.{u} R) ℤ, I.IsStrictlyGE a ∧ I.IsStrictlyLE b ∧
-      Nonempty (D.hom.obj (Opposite.op X, Y) ≅ DerivedCategory.Q.obj (HomComplexR R F I)) := by
+      Nonempty (D.hom.obj (Opposite.op X, Y) ≅ DerivedCategory.Q.obj (Stacks.CochainComplex.HomComplexR R F I)) := by
   obtain ⟨I, hIa, hIb, hIinj, ⟨eI⟩⟩ := hY
   have := hIa
   have : ∀ i : ℤ, Injective (I.X i) := hIinj
@@ -286,7 +287,7 @@ vanishes below `b - a`. -/
 theorem homComplexR_isStrictlyGE
     (F G : CochainComplex (ModuleCat.{u} R) ℤ) (a b : ℤ)
     (hF : F.IsStrictlyLE a) (hG : G.IsStrictlyGE b) :
-    (HomComplexR R F G).IsStrictlyGE (b - a) := by
+    (Stacks.CochainComplex.HomComplexR R F G).IsStrictlyGE (b - a) := by
   rw [CochainComplex.isStrictlyGE_iff]
   intro i hi
   refine isZero_cochain_of_forall_isZero_or F G i fun p q hpq => ?_
@@ -355,14 +356,14 @@ private theorem nonempty_tensorSingleIso
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N)) := by
   obtain ⟨P, p, hPlarge, -, hp, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage X)
-  have hP : P.KFlat := hPlarge
+  have hP : (Stacks.CochainComplex.KFlat P) := hPlarge
   have := hp
   let eX : X ≅ DerivedCategory.Q.obj P :=
     (DerivedCategory.Q.objObjPreimageIso X).symm ≪≫ (asIso (DerivedCategory.Q.map p)).symm
   obtain ⟨E, q, hElarge, -, hq, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N))
-  have hE : E.KFlat := hElarge
+  have hE : (Stacks.CochainComplex.KFlat E) := hElarge
   have := hq
   let eN : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N ≅
       DerivedCategory.Q.obj E :=
@@ -382,7 +383,7 @@ private theorem exists_kFlat_flat_representative_of_tensor_amplitude
       Limits.IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj
         (D.tensor.obj (X, (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N)))) :
     ∃ F : CochainComplex (ModuleCat.{u} R) ℤ,
-      F.KFlat ∧ (∀ i : ℤ, Module.Flat R (F.X i)) ∧ F.IsStrictlyGE a ∧
+      (Stacks.CochainComplex.KFlat F) ∧ (∀ i : ℤ, Module.Flat R (F.X i)) ∧ F.IsStrictlyGE a ∧
         Nonempty (X ≅ DerivedCategory.Q.obj F) :=
   (StacksDraft.TorAmplitude.hasTorAmplitudeAbove_iff_exists_kFlat_flat_representative
     (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R) X a).mp <| by
@@ -398,7 +399,7 @@ private theorem exists_kFlat_flat_representative_of_tensor_amplitude
 shifts cohomological lower bounds by `a`. -/
 private theorem tensor_isGE_of_flat_representative
     (D : DerivedHomData R) (X Y : DerivedCategory (ModuleCat.{u} R)) (a n : ℤ)
-    (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : F.KFlat) (hFa : F.IsStrictlyGE a)
+    (F : CochainComplex (ModuleCat.{u} R) ℤ) (hF : (Stacks.CochainComplex.KFlat F)) (hFa : F.IsStrictlyGE a)
     (eF : X ≅ DerivedCategory.Q.obj F) (hY : Y.IsGE n) :
     (D.tensor.obj (X, Y)).IsGE (a + n) := by
   obtain ⟨G, hG, ⟨eG⟩⟩ := Y.exists_iso_Q_obj_of_isGE n
@@ -409,7 +410,7 @@ private theorem tensor_isGE_of_flat_representative
   exact DerivedCategory.TStructure.t.isGE_of_iso e.symm (a + n)
 
 private theorem tensorIso_naturality_left (D : DerivedHomData R)
-    (K K' L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) (f : K ⟶ K') :
+    (K K' L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) (f : K ⟶ K') :
     D.tensor.map (DerivedCategory.Q.map f, 𝟙 (DerivedCategory.Q.obj L)) ≫
         (D.tensorIso K' L hL).hom =
       (D.tensorIso K L hL).hom ≫ DerivedCategory.Q.map (f ▷ L) := by
@@ -422,14 +423,14 @@ private abbrev tensorRightDerived (D : DerivedHomData R)
   (Functor.curry.obj D.tensor).flip.obj L
 
 private def tensorRightDerivedFactors (D : DerivedHomData R)
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     DerivedCategory.Q ⋙ tensorRightDerived D (DerivedCategory.Q.obj L) ≅
       tensorRight L ⋙ DerivedCategory.Q :=
   NatIso.ofComponents (fun K => D.tensorIso K L hL)
     (fun f => tensorIso_naturality_left D _ _ L hL f)
 
 private def tensorRightDerivedFactorsh (D : DerivedHomData R)
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     DerivedCategory.Qh ⋙ tensorRightDerived D (DerivedCategory.Q.obj L) ≅
       Tright L ⋙ DerivedCategory.Qh := by
   let q := HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ)
@@ -448,7 +449,7 @@ private def tensorRightDerivedFactorsh (D : DerivedHomData R)
       Functor.associator _ _ _
 
 private theorem tensorRightDerived_triangulated (D : DerivedHomData R)
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) :
     ∃ h : (tensorRightDerived D (DerivedCategory.Q.obj L)).CommShift ℤ,
       letI := h
       (tensorRightDerived D (DerivedCategory.Q.obj L)).IsTriangulated := by
@@ -486,7 +487,7 @@ private def tensorRightDerivedIsoLeft (D : DerivedHomData R)
 
 private theorem tensorLeftDerived_triangulated_of_representative
     (D : DerivedHomData R) (X : DerivedCategory (ModuleCat.{u} R))
-    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat)
+    (L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L))
     (e : X ≅ DerivedCategory.Q.obj L) :
     ∃ h : (tensorLeftDerived D X).CommShift ℤ,
       let := h
@@ -500,7 +501,7 @@ private theorem tensorLeftDerived_triangulated_of_representative
   have : NatTrans.CommShift i.hom ℤ := Functor.CommShift.ofIso_compatibility i ℤ
   exact ⟨h', Functor.isTriangulated_of_iso i⟩
 
-open CategoryTheory.Pretriangulated HomComplex
+open _root_.CategoryTheory.Pretriangulated _root_.CochainComplex.HomComplex
 
 private theorem isIso_homologyMap_mor₁_of_isZero
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
@@ -632,3 +633,4 @@ public theorem evaluationToIteratedDerivedHom_isIso_of_truncLE_pseudoCoherent
 end StacksDraft.DerivedHom
 
 end
+end Stacks

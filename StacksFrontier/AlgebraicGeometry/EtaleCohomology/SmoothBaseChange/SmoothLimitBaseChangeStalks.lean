@@ -68,21 +68,21 @@ every local section annihilated, on an étale covering, by a positive integer wh
 `S`. -/
 theorem hasTorsionOrdersInvertibleOn_of_forall_smallEtaleStalkAb {S X : Scheme.{u}}
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
-    (hF : ∀ (t : GeometricPoint X) (a : ↑((smallEtaleStalkAb t.hom).obj F)),
+    (hF : ∀ (t : AlgebraicGeometry.GeometricPoint X) (a : ↑((smallEtaleStalkAb t.hom).obj F)),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0) :
     HasTorsionOrdersInvertibleOn S F := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   let N : Set ℕ := {n | 0 < n ∧ IsUnit ((n : ℕ) : Γ(S, ⊤))}
-  refine Stacks.Torsion.isLocallyAnnihilatedBy_of_pushforward (SmallEtale.topology B X hX)
-    X.smallEtaleTopology (SmallEtale.toEtaleSite B X hX) N F ?_
-  refine SmallEtale.isLocallyAnnihilatedBy_of_forall_etaleStalk.{u, 0} B X hX N _ fun t g => ?_
-  let E := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  refine Stacks.Torsion.isLocallyAnnihilatedBy_of_pushforward (AlgebraicGeometry.SmallEtale.topology B X hX)
+    X.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX) N F ?_
+  refine AlgebraicGeometry.SmallEtale.isLocallyAnnihilatedBy_of_forall_etaleStalk.{u, 0} B X hX N _ fun t g => ?_
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   let e : (smallEtaleStalkAb t.hom).obj F ≅
-      etaleStalk B X hX t (((SmallEtale.toEtaleSite B X hX).sheafPushforwardContinuous
-        AddCommGrpCat.{u + 1} (SmallEtale.topology B X hX) X.smallEtaleTopology).obj F).obj :=
+      AlgebraicGeometry.etaleStalk B X hX t (((AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).sheafPushforwardContinuous
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B X hX) X.smallEtaleTopology).obj F).obj :=
     (smallEtaleStalkAb t.hom).mapIso (E.counitIso.app F).symm ≪≫
-      smallEtaleStalkAb_sheafEquiv_obj_iso B ⟨X, hX⟩ t (E.inverse.obj F)
+      AlgebraicGeometry.smallEtaleStalkAb_sheafEquiv_obj_iso B ⟨X, hX⟩ t (E.inverse.obj F)
   obtain ⟨n, hn, hu, hz⟩ := hF t (e.inv g)
   refine ⟨n, ⟨hn, by rwa [Int.cast_natCast] at hu⟩, ?_⟩
   have hg : e.hom (e.inv g) = g := by simp
@@ -95,7 +95,7 @@ integer. -/
 theorem hasTorsionOrdersInvertibleOn_iff_forall_smallEtaleStalkAb {S X : Scheme.{u}}
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
     HasTorsionOrdersInvertibleOn S F ↔
-      ∀ (t : GeometricPoint X) (a : ↑((smallEtaleStalkAb t.hom).obj F)),
+      ∀ (t : AlgebraicGeometry.GeometricPoint X) (a : ↑((smallEtaleStalkAb t.hom).obj F)),
         ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0 :=
   ⟨fun hF t a => hF.exists_nsmul_eq_zero_smallEtaleStalkAb t a,
     hasTorsionOrdersInvertibleOn_of_forall_smallEtaleStalkAb F⟩
@@ -118,7 +118,7 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_app_of_smoothLimit
     (g : c.pt ⟶ S) (hg : ∀ i, c.π.app i ≫ p.app i = g) {X X' : Scheme.{u}} (f : X ⟶ S)
     [QuasiCompact f] [QuasiSeparated f] (f' : X' ⟶ c.pt) (g' : X' ⟶ X)
     (sq : IsPullback f' g' g f) (E : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1}))
-    (hE : ∀ (q : ℤ) (t : GeometricPoint X)
+    (hE : ∀ (q : ℤ) (t : AlgebraicGeometry.GeometricPoint X)
       (a : ↑((smallEtaleStalkAb t.hom).obj
         ((DerivedCategory.Plus.homologyFunctor
           (Sheaf (smallEtaleTopology X) Ab.{u + 1}) q).obj E))),

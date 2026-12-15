@@ -63,13 +63,15 @@ so appears in no statement here.
 * [Stacks Project, Tag 02Z1](https://stacks.math.columbia.edu/tag/02Z1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coproducts of schemes over a base
 
@@ -79,7 +81,7 @@ corresponding map out of the coproduct of the underlying schemes. -/
 
 /-- The underlying morphism of `coprod.desc` in `CategoryTheory.Over S`, composed with the
 comparison isomorphism, is `coprod.desc` of the underlying morphisms. -/
-theorem coprodComparison_comp_left_coprod_desc {S : Scheme.{u}} {X Y Z : Over S}
+theorem coprodComparison_comp_left_coprod_desc {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S}
     (a : X ⟶ Z) (b : Y ⟶ Z) :
     coprodComparison (Over.forget S) X Y ≫ (coprod.desc a b : X ⨿ Y ⟶ Z).left
       = coprod.desc a.left b.left := by
@@ -94,8 +96,8 @@ theorem coprodComparison_comp_left_coprod_desc {S : Scheme.{u}} {X Y Z : Over S}
 /-- A morphism property which respects isomorphisms holds for the underlying morphism of
 `coprod.desc` in `CategoryTheory.Over S` as soon as it holds for `coprod.desc` of the
 underlying morphisms. -/
-theorem left_coprod_desc {S : Scheme.{u}} {X Y Z : Over S}
-    (P : MorphismProperty Scheme.{u}) (hP : P.RespectsIso) (a : X ⟶ Z) (b : Y ⟶ Z)
+theorem left_coprod_desc {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S}
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : P.RespectsIso) (a : X ⟶ Z) (b : Y ⟶ Z)
     (h : P (coprod.desc a.left b.left)) : P (coprod.desc a b : X ⨿ Y ⟶ Z).left := by
   rw [← coprodComparison_comp_left_coprod_desc a b] at h
   have : IsIso (coprodComparison (Over.forget S) X Y) :=
@@ -106,25 +108,25 @@ theorem left_coprod_desc {S : Scheme.{u}} {X Y Z : Over S}
 /-- A property local at the source and respecting isomorphisms holds for `coprod.desc` of two
 morphisms of schemes as soon as it holds for each of them.  This is the binary case of
 `AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc`. -/
-theorem property_coprod_desc {X Y Z : Scheme.{u}} (P : MorphismProperty Scheme.{u})
-    (hP : P.RespectsIso) (hloc : IsZariskiLocalAtSource P) (f : X ⟶ Z) (g : Y ⟶ Z)
+theorem property_coprod_desc {X Y Z : AlgebraicGeometry.Scheme.{u}} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : P.RespectsIso) (hloc : AlgebraicGeometry.IsZariskiLocalAtSource P) (f : X ⟶ Z) (g : Y ⟶ Z)
     (hf : P f) (hg : P g) : P (coprod.desc f g) := by
   have hd : P (Sigma.desc (fun i : ULift.{u} WalkingPair =>
-      i.down.casesOn (motive := fun j => (j.casesOn X Y : Scheme.{u}) ⟶ Z) f g)) :=
-    IsZariskiLocalAtSource.sigmaDesc (fun i => by
+      i.down.casesOn (motive := fun j => (j.casesOn X Y : AlgebraicGeometry.Scheme.{u}) ⟶ Z) f g)) :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i => by
       obtain ⟨i⟩ := i; cases i <;> assumption)
-  have he : (coprodIsoSigma X Y).hom ≫ Sigma.desc (fun i : ULift.{u} WalkingPair =>
-      i.down.casesOn (motive := fun j => (j.casesOn X Y : Scheme.{u}) ⟶ Z) f g)
+  have he : (AlgebraicGeometry.coprodIsoSigma X Y).hom ≫ Sigma.desc (fun i : ULift.{u} WalkingPair =>
+      i.down.casesOn (motive := fun j => (j.casesOn X Y : AlgebraicGeometry.Scheme.{u}) ⟶ Z) f g)
       = coprod.desc f g := by
     refine coprod.hom_ext ?_ ?_
-    · rw [coprod.inl_desc, ← ι_left_coprodIsoSigma_inv, Category.assoc,
+    · rw [coprod.inl_desc, ← AlgebraicGeometry.ι_left_coprodIsoSigma_inv, Category.assoc,
         Iso.inv_hom_id_assoc, colimit.ι_desc]
       rfl
-    · rw [coprod.inr_desc, ← ι_right_coprodIsoSigma_inv, Category.assoc,
+    · rw [coprod.inr_desc, ← AlgebraicGeometry.ι_right_coprodIsoSigma_inv, Category.assoc,
         Iso.inv_hom_id_assoc, colimit.ι_desc]
       rfl
   rw [← he]
-  exact MorphismProperty.RespectsIso.precomp _ (coprodIsoSigma X Y).hom _ hd
+  exact MorphismProperty.RespectsIso.precomp _ (AlgebraicGeometry.coprodIsoSigma X Y).hom _ hd
 
 namespace AffineLineInvolution
 
@@ -132,17 +134,17 @@ variable (k : Type u) [Field k]
 
 /-- The affine line over `Spec k`, the chart of the example. -/
 @[stacks 02Z1 "the chart 𝔸¹"]
-noncomputable abbrev affineLine : Over (Spec (.of k)) :=
-  Over.mk ((AffineSpace PUnit.{u + 1} (Spec (.of k))) ↘ Spec (.of k))
+noncomputable abbrev affineLine : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk ((AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))) ↘ AlgebraicGeometry.Spec (.of k))
 
 /-- The basic open of the standard coordinate, the punctured affine line. -/
 @[stacks 02Z1 "the punctured line, as an open"]
 noncomputable abbrev puncturedAffineLineOpen : (affineLine k).left.Opens :=
-  (affineLine k).left.basicOpen (AffineSpace.coord (Spec (.of k)) PUnit.unit)
+  (affineLine k).left.basicOpen (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit)
 
 /-- The punctured affine line as a scheme over `Spec k`. -/
 @[stacks 02Z1 "the punctured line"]
-noncomputable abbrev puncturedAffineLine : Over (Spec (.of k)) :=
+noncomputable abbrev puncturedAffineLine : Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk ((puncturedAffineLineOpen k).ι ≫ (affineLine k).hom)
 
 /-- The inclusion of the punctured affine line into the affine line. -/
@@ -159,26 +161,26 @@ theorem puncturedAffineLineInclusion_left :
 
 /-- Negation of the standard coordinate on the affine line. -/
 noncomputable def affineLineNeg : affineLine k ⟶ affineLine k :=
-  Over.homMk (AffineSpace.homOfVector (affineLine k).hom
-    (fun _ : PUnit.{u + 1} => -AffineSpace.coord (Spec (.of k)) PUnit.unit))
+  Over.homMk (AlgebraicGeometry.AffineSpace.homOfVector (affineLine k).hom
+    (fun _ : PUnit.{u + 1} => -AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit))
 
 /-- The underlying morphism of `affineLineNeg` sends the coordinate to its negative. -/
 @[simp]
 theorem affineLineNeg_left :
-    (affineLineNeg k).left = AffineSpace.homOfVector (affineLine k).hom
-      (fun _ : PUnit.{u + 1} => -AffineSpace.coord (Spec (.of k)) PUnit.unit) :=
+    (affineLineNeg k).left = AlgebraicGeometry.AffineSpace.homOfVector (affineLine k).hom
+      (fun _ : PUnit.{u + 1} => -AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit) :=
   rfl
 
 /-- Negating the coordinate twice is the identity. -/
 theorem affineLineNeg_comp_affineLineNeg :
     affineLineNeg k ≫ affineLineNeg k = 𝟙 (affineLine k) := by
   ext1
-  refine AffineSpace.hom_ext ?_ ?_
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_
   · simp
   · intro i
-    rw [Over.comp_left, Over.id_left, affineLineNeg_left, Scheme.Hom.comp_appTop,
-      CommRingCat.comp_apply, AffineSpace.homOfVector_appTop_coord, map_neg,
-      AffineSpace.homOfVector_appTop_coord, neg_neg, Scheme.Hom.id_appTop]
+    rw [Over.comp_left, Over.id_left, affineLineNeg_left, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, map_neg,
+      AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, neg_neg, AlgebraicGeometry.Scheme.Hom.id_appTop]
     rfl
 
 /-- Negation on the affine line is an isomorphism, being an involution. -/
@@ -189,7 +191,7 @@ instance isIso_affineLineNeg : IsIso (affineLineNeg k) :=
 /-- The relation scheme, the disjoint union of the affine line (carrying the diagonal) and of its
 puncture (carrying the graph of negation). -/
 @[stacks 02Z1 "the relation scheme Δ ⨿ Γ"]
-noncomputable abbrev relationScheme : Over (Spec (.of k)) :=
+noncomputable abbrev relationScheme : Over (AlgebraicGeometry.Spec (.of k)) :=
   affineLine k ⨿ puncturedAffineLine k
 
 /-- The pre-relation `j : R ⟶ U ×_k U` which is the diagonal on the first summand and the graph of
@@ -222,34 +224,34 @@ theorem involutionRelation_source :
 /-- The quotient sheaf of the involution relation on a big fppf site containing `Spec k`. -/
 @[stacks 02Z1 "the quotient X = U/R"]
 noncomputable abbrev involutionQuotient (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] :
-    Sheaf (BigFppfOver.topology B (Spec (.of k)) hS) (Type u) :=
-  Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS)
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)] :
+    Sheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u) :=
+  Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS)
     (Over.post B.inclusion) (involutionRelation k)
 
 /-! ### The geometry of the relation -/
 
 /-- The affine line is an affine scheme. -/
-instance isAffine_affineLine : IsAffine (affineLine k).left :=
-  inferInstanceAs (IsAffine (AffineSpace PUnit.{u + 1} (Spec (.of k))))
+instance isAffine_affineLine : AlgebraicGeometry.IsAffine (affineLine k).left :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))))
 
 /-- The punctured affine line is affine, being a basic open of an affine scheme. -/
-instance isAffine_puncturedAffineLine : IsAffine (puncturedAffineLine k).left :=
-  (isAffineOpen_top (affineLine k).left).basicOpen _
+instance isAffine_puncturedAffineLine : AlgebraicGeometry.IsAffine (puncturedAffineLine k).left :=
+  (AlgebraicGeometry.isAffineOpen_top (affineLine k).left).basicOpen _
 
 /-- The underlying morphism of `coprod.desc` in `CategoryTheory.Over S` is étale as soon as the
 underlying morphisms of its two components are. -/
-private theorem etale_left_coprod_desc {S : Scheme.{u}} {X Y Z : Over S} (a : X ⟶ Z) (b : Y ⟶ Z)
-    (ha : Etale a.left) (hb : Etale b.left) : Etale (coprod.desc a b : X ⨿ Y ⟶ Z).left :=
-  have hri : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+private theorem etale_left_coprod_desc {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over S} (a : X ⟶ Z) (b : Y ⟶ Z)
+    (ha : AlgebraicGeometry.Etale a.left) (hb : AlgebraicGeometry.Etale b.left) : AlgebraicGeometry.Etale (coprod.desc a b : X ⨿ Y ⟶ Z).left :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   left_coprod_desc _ hri _ _ (property_coprod_desc _ hri
-    (HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)) _ _ ha hb)
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)) _ _ ha hb)
 
 /-- The first projection `R ⟶ U` of the relation is étale: it is the identity on the diagonal
 summand and the inclusion of the puncture on the other. -/
-theorem etale_target : Etale (involutionRelation k).target.left := by
+theorem etale_target : AlgebraicGeometry.Etale (involutionRelation k).target.left := by
   rw [involutionRelation_target]
   refine etale_left_coprod_desc _ _ ?_ ?_
   · rw [Over.id_left]
@@ -259,7 +261,7 @@ theorem etale_target : Etale (involutionRelation k).target.left := by
 
 /-- The second projection `R ⟶ U` of the relation is étale: it is the identity on the diagonal
 summand and the inclusion of the puncture followed by the negation isomorphism on the other. -/
-theorem etale_source : Etale (involutionRelation k).source.left := by
+theorem etale_source : AlgebraicGeometry.Etale (involutionRelation k).source.left := by
   have : IsIso (affineLineNeg k).left := (Over.forget _).map_isIso (affineLineNeg k)
   rw [involutionRelation_source]
   refine etale_left_coprod_desc _ _ ?_ ?_
@@ -269,8 +271,8 @@ theorem etale_source : Etale (involutionRelation k).source.left := by
     infer_instance
 
 /-- The first projection `R ⟶ U` is affine. -/
-theorem isAffineHom_target : IsAffineHom (involutionRelation k).target.left := by
-  have hri : MorphismProperty.RespectsIso (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+theorem isAffineHom_target : AlgebraicGeometry.IsAffineHom (involutionRelation k).target.left := by
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [involutionRelation_target]
   refine left_coprod_desc _ hri _ _ ?_
@@ -278,8 +280,8 @@ theorem isAffineHom_target : IsAffineHom (involutionRelation k).target.left := b
   infer_instance
 
 /-- The second projection `R ⟶ U` is affine. -/
-theorem isAffineHom_source : IsAffineHom (involutionRelation k).source.left := by
-  have hri : MorphismProperty.RespectsIso (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+theorem isAffineHom_source : AlgebraicGeometry.IsAffineHom (involutionRelation k).source.left := by
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [involutionRelation_source]
   refine left_coprod_desc _ hri _ _ ?_
@@ -287,16 +289,17 @@ theorem isAffineHom_source : IsAffineHom (involutionRelation k).source.left := b
   infer_instance
 
 /-- The second projection `R ⟶ U` is quasi-compact, being affine. -/
-theorem quasiCompact_source : QuasiCompact (involutionRelation k).source.left :=
+theorem quasiCompact_source : AlgebraicGeometry.QuasiCompact (involutionRelation k).source.left :=
   have := isAffineHom_source k
   inferInstance
 
 /-- The affine line is quasi-separated over `Spec k`, being affine. -/
-theorem quasiSeparated_affineLine : QuasiSeparated (affineLine k).hom :=
-  inferInstanceAs (QuasiSeparated ((AffineSpace PUnit.{u + 1} (Spec (.of k))) ↘ Spec (.of k)))
+theorem quasiSeparated_affineLine : AlgebraicGeometry.QuasiSeparated (affineLine k).hom :=
+  inferInstanceAs (AlgebraicGeometry.QuasiSeparated ((AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))) ↘ AlgebraicGeometry.Spec (.of k)))
 
 end AffineLineInvolution
 
 end AlgebraicGeometry
 
 end
+end Stacks

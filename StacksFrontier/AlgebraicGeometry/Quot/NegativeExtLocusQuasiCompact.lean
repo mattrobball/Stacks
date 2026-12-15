@@ -71,6 +71,7 @@ registered.
 * [Stacks Project, Tag 07Z6](https://stacks.math.columbia.edu/tag/07Z6)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -82,11 +83,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Linear algebra -/
 
@@ -119,7 +121,7 @@ at most `a` exactly when the `a`-th Fitting ideal of `N` is not contained in the
 private theorem finrank_extendScalars_le_iff {A k : Type u} [CommRing A] [Field k] (g : A →+* k)
     (N : ModuleCat.{u} A) [Module.Finite A N] (a : ℕ) :
     Module.finrank k ((ModuleCat.extendScalars g).obj N) ≤ a ↔
-      ¬ _root_.fittingIdeal (R := A) (M := N) (a : ℤ) ≤ RingHom.ker g := by
+      ¬ Stacks.fittingIdeal (R := A) (M := N) (a : ℤ) ≤ RingHom.ker g := by
   let := g.toAlgebra
   change Module.finrank k ((ModuleCat.extendScalars (algebraMap A k)).obj N) ≤ a ↔ _
   rw [(ModuleCat.extendScalarsAlgebraEquiv N).finrank_eq,
@@ -178,9 +180,9 @@ private theorem isZero_homology_extendScalars_iff {A k : Type u} [CommRing A] [F
     [∀ i, Module.Finite A (P.X i)] (j : ℤ) :
     IsZero (((CochainComplex.extendScalars g).obj P).homology j) ↔
       ∃ a ≤ Module.finrank A (P.X (j + 1)),
-        ¬ _root_.fittingIdeal (R := A) (M := P.X j ⧸ LinearMap.range (P.d (j - 1) j).hom)
+        ¬ Stacks.fittingIdeal (R := A) (M := P.X j ⧸ LinearMap.range (P.d (j - 1) j).hom)
             (a : ℤ) ≤ RingHom.ker g ∧
-        ¬ _root_.fittingIdeal (R := A) (M := P.X (j + 1) ⧸ LinearMap.range (P.d j (j + 1)).hom)
+        ¬ Stacks.fittingIdeal (R := A) (M := P.X (j + 1) ⧸ LinearMap.range (P.d j (j + 1)).hom)
             ((Module.finrank A (P.X (j + 1)) - a : ℕ) : ℤ) ≤ RingHom.ker g := by
   let K := (CochainComplex.extendScalars g).obj P
   have : Module.Free A (P.X (j + 1)) := (hP.finiteFree (j + 1)).2
@@ -257,8 +259,8 @@ private theorem isCompact_isOpen_setOf_isZero_homology {A : Type u} [CommRing A]
   have : Module.Free A (P.X (j + 1)) := (hP.finiteFree (j + 1)).2
   let n := Module.finrank A (P.X (j + 1))
   let I : ℕ → Ideal A := fun a =>
-    _root_.fittingIdeal (R := A) (M := P.X j ⧸ LinearMap.range (P.d (j - 1) j).hom) (a : ℤ) *
-      _root_.fittingIdeal (R := A) (M := P.X (j + 1) ⧸ LinearMap.range (P.d j (j + 1)).hom)
+    Stacks.fittingIdeal (R := A) (M := P.X j ⧸ LinearMap.range (P.d (j - 1) j).hom) (a : ℤ) *
+      Stacks.fittingIdeal (R := A) (M := P.X (j + 1) ⧸ LinearMap.range (P.d j (j + 1)).hom)
         ((n - a : ℕ) : ℤ)
   have hI : ∀ a, (I a).FG := fun a =>
     Submodule.FG.mul
@@ -329,7 +331,7 @@ section Chart
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The locus of Stacks 0BDI on an affine scheme is quasi-compact.**  For a pseudo-coherent `L`
 on `Spec(A)`, there is a quasi-compact set of points of `Spec(A)` through which a test scheme `T`
@@ -341,7 +343,7 @@ degrees at the prime `T` passes through
 (`AlgebraicGeometry.Space.hasNoNegativeDualExt_comp_chart_iff`), and the set of those primes is
 quasi-compact (`AlgebraicGeometry.Space.isCompact_setOf_forall_fibreBetti_eq_zero`). -/
 theorem exists_isCompact_hasNoNegativeDualExt_iff {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     (L : derivedModules B S hS (schemeSpace (specFppfOver B S hS hA gA)))
     (hL : (smallEtaleRingedSite B S hS _
       (schemeSpace (specFppfOver B S hS hA gA)).property).IsPseudoCoherent L) :
@@ -393,7 +395,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
   AlgebraicGeometry.Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The locus of Stacks 0DLC, part (1), pulled back to an affine scheme, is quasi-compact.**  For
 `φ : Spec(A) ⟶ Y` and an open `W ⊆ Y` characterized as in part (1), the points of `Spec(A)`
@@ -406,13 +408,13 @@ private theorem isCompact_preimage_range_of_isNegativeExtLocus (f : X ⟶ Y)
     (hK : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K)
     (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.obj)
     (hW : IsNegativeExtLocus f K E W) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y) :
     @IsCompact _ (pointTopology B S hS _) (pointsMap B S hS _ φ.hom ⁻¹'
       Set.range (pointsMap B S hS W.val.toFunctor W.val.ι)) := by
   let U : AlgebraicSpaces B S hS := schemeSpace (specFppfOver B S hS hA gA)
-  have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+  have hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
   have hqc : IsQuasiCompactSpace B S hS U.obj :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS (specFppfOver B S hS hA gA) hU
   have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal U.obj :=
@@ -463,9 +465,9 @@ theorem isQuasiCompact_ι_of_isNegativeExtLocus (f : X ⟶ Y)
       (isOpenSubspace_preimage B S hS g W.val Y.property (isAlgebraicSpace_yoneda B S hS Z)
           W.property) ?_
     rw [range_pointsMap_preimage_ι]
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
     let e := ((BigFppfOver.toScheme B S hS).obj Z).isoSpec
-    have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
+    have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
       lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) Z.left.property
     let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk e.inv ≫ Z.hom
     let eV : specFppfOver B S hS hA gA ≅ Z :=
@@ -485,7 +487,7 @@ theorem isQuasiCompact_ι_of_isNegativeExtLocus (f : X ⟶ Y)
     rw [hφ] at hc
     rw [← h.image_preimage (pointsMap B S hS _ g ⁻¹' _)]
     exact hc.image h.continuous
-  exact IsQuasiCompactSpace.of_iso B S hS hpre (Subfunctor.isPullback_preimage g W.val).isoPullback
+  exact IsQuasiCompactSpace.of_iso B S hS hpre (CategoryTheory.Subfunctor.isPullback_preimage g W.val).isoPullback
 
 /-- The inclusion of an open of Stacks 0DLC, part (1), as a morphism of algebraic spaces, is
 quasi-compact. -/
@@ -555,3 +557,4 @@ end Locus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

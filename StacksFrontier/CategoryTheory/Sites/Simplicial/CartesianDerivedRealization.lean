@@ -67,9 +67,10 @@ with the prefix `CategoryTheory`.
 * [Stacks Project, Tag 0D9L](https://stacks.math.columbia.edu/tag/0D9L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
@@ -434,7 +435,7 @@ noncomputable def realizationTermMap (T : SimplicialDerivedSystem S)
     realizationTerm S T n ⟶ realizationTerm S T m := by
   have := hT φ
   exact ((S.componentLowerShriekDerivedAdjunction n).homEquiv _ _).symm
-    (inv (T.map φ) ≫ (derivedInverseImage S φ).map
+    (CategoryTheory.inv (T.map φ) ≫ (derivedInverseImage S φ).map
       ((S.componentLowerShriekDerivedAdjunction m).unit.app (T.obj m)) ≫
       (derivedTransition S φ).app (realizationTerm S T m))
 
@@ -442,7 +443,7 @@ noncomputable def realizationTermMap (T : SimplicialDerivedSystem S)
 theorem realizationTermMap_homEquiv (T : SimplicialDerivedSystem S)
     (hT : SimplicialDerivedSystem.Cartesian T) {m n : SimplexCategory} (φ : m ⟶ n) :
     (S.componentLowerShriekDerivedAdjunction n).homEquiv _ _ (realizationTermMap T hT φ) =
-      @inv _ _ _ _ (T.map φ) (hT φ) ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) (hT φ) ≫
         (derivedInverseImage S φ).map
           ((S.componentLowerShriekDerivedAdjunction m).unit.app (T.obj m)) ≫
         (derivedTransition S φ).app (realizationTerm S T m) := by
@@ -455,14 +456,14 @@ theorem realizationTermMap_id (T : SimplicialDerivedSystem S)
   refine ((S.componentLowerShriekDerivedAdjunction n).homEquiv _ _).injective ?_
   refine Eq.trans (realizationTermMap_homEquiv T hT (𝟙 n)) ?_
   refine Eq.trans ?_ ((S.componentLowerShriekDerivedAdjunction n).homEquiv_id (T.obj n)).symm
-  refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫
+  refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫
       (derivedInverseImage S (𝟙 n)).map
         ((S.componentLowerShriekDerivedAdjunction n).unit.app (T.obj n)) ≫ k)
     (derivedTransition_id_app S n (realizationTerm S T n))) ?_
-  refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫ k)
+  refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫ k)
     (derivedInverseImageIdIso_hom_naturality n
       ((S.componentLowerShriekDerivedAdjunction n).unit.app (T.obj n)))) ?_
-  refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫ k ≫
+  refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (𝟙 n)) (hT (𝟙 n)) ≫ k ≫
       (S.componentLowerShriekDerivedAdjunction n).unit.app (T.obj n)) (hT.map_id n).symm) ?_
   exact IsIso.inv_hom_id_assoc _ _
 
@@ -491,15 +492,15 @@ theorem realizationTermMap_comp (T : SimplicialDerivedSystem S)
     refine Eq.trans ?_ (congrArg (fun k => T.map ψ ≫ k)
       (realizationTermMap_homEquiv T hT ψ)).symm
     exact (IsIso.hom_inv_id_assoc (T.map ψ) _).symm
-  have hinv : @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
+  have hinv : @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
         (derivedInverseImageCompIso S ψ φ).hom.app (T.obj l) ≫
-        (derivedInverseImage S φ).map (T.map ψ) = @inv _ _ _ _ (T.map φ) hφ := by
+        (derivedInverseImage S φ).map (T.map ψ) = @CategoryTheory.inv _ _ _ _ (T.map φ) hφ := by
     refine (cancel_mono (T.map φ)).1 ?_
     refine Eq.trans ?_ (IsIso.inv_hom_id (T.map φ)).symm
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
       (Category.assoc _ _ _)) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
       (T.map_comp ψ φ).symm) ?_
     exact IsIso.inv_hom_id _
   have hinner : (derivedInverseImage S φ).map
@@ -524,24 +525,24 @@ theorem realizationTermMap_comp (T : SimplicialDerivedSystem S)
   refine ((S.componentLowerShriekDerivedAdjunction n).homEquiv _ _).injective ?_
   have hL : (S.componentLowerShriekDerivedAdjunction n).homEquiv _ _
         (realizationTermMap T hT (ψ ≫ φ)) =
-      @inv _ _ _ _ (T.map φ) hφ ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫
         (derivedInverseImage S φ).map
           ((S.componentLowerShriekDerivedAdjunction m).homEquiv _ _
             (realizationTermMap T hT ψ)) ≫
         (derivedTransition S φ).app (realizationTerm S T l) := by
     refine Eq.trans (realizationTermMap_homEquiv T hT (ψ ≫ φ)) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
       (derivedInverseImage S (ψ ≫ φ)).map
         ((S.componentLowerShriekDerivedAdjunction l).unit.app (T.obj l)) ≫ k)
       (derivedTransition_comp_app S ψ φ (realizationTerm S T l))) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
       (derivedInverseImageCompIso_hom_naturality_assoc S ψ φ
         ((S.componentLowerShriekDerivedAdjunction l).unit.app (T.obj l))
         ((derivedInverseImage S φ).map ((derivedTransition S ψ).app (realizationTerm S T l)) ≫
           (derivedTransition S φ).app (realizationTerm S T l))).symm) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫
       (derivedInverseImageCompIso S ψ φ).hom.app (T.obj l) ≫ k) hinner) ?_
-    refine Eq.trans (congrArg (fun k => @inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
+    refine Eq.trans (congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map (ψ ≫ φ)) hψφ ≫ k)
       (Category.assoc _ _ _).symm) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     exact congrArg (fun k => k ≫ ((derivedInverseImage S φ).map
@@ -549,7 +550,7 @@ theorem realizationTermMap_comp (T : SimplicialDerivedSystem S)
       (derivedTransition S φ).app (realizationTerm S T l))) hinv
   have hR : (S.componentLowerShriekDerivedAdjunction n).homEquiv _ _
         (realizationTermMap T hT φ ≫ realizationTermMap T hT ψ) =
-      @inv _ _ _ _ (T.map φ) hφ ≫
+      @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫
         (derivedInverseImage S φ).map
           ((S.componentLowerShriekDerivedAdjunction m).homEquiv _ _
             (realizationTermMap T hT ψ)) ≫
@@ -560,7 +561,7 @@ theorem realizationTermMap_comp (T : SimplicialDerivedSystem S)
       (derivedComponent S n).map (realizationTermMap T hT ψ))
       (realizationTermMap_homEquiv T hT φ)) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine congrArg (fun k => @inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
+    refine congrArg (fun k => @CategoryTheory.inv _ _ _ _ (T.map φ) hφ ≫ k) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (congrArg (fun k => (derivedInverseImage S φ).map
       ((S.componentLowerShriekDerivedAdjunction m).unit.app (T.obj m)) ≫ k)
@@ -750,3 +751,4 @@ theorem componentLowerShriekBiproductIso_ι' (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -38,32 +38,34 @@ All names are in the namespace `AlgebraicGeometry.AffineLineInvolution`.
 * [Stacks Project, Tag 02Z1](https://stacks.math.columbia.edu/tag/02Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-! ### The characteristic hypothesis -/
 
 /-- In characteristic two negation of the coordinate is the identity of the affine line. -/
 theorem affineLineNeg_eq_id_of_two_eq_zero (h2 : (2 : k) = 0) : affineLineNeg k = 𝟙 _ := by
   ext1
-  refine AffineSpace.hom_ext ?_ ?_
+  refine AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_
   · simp
   · intro i
     cases i
-    rw [affineLineNeg_left, AffineSpace.homOfVector_appTop_coord, Over.id_left,
-      Scheme.Hom.id_appTop]
+    rw [affineLineNeg_left, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord, Over.id_left,
+      AlgebraicGeometry.Scheme.Hom.id_appTop]
     have h2' : (2 : Γ((affineLine k).left, ⊤)) = 0 := by
-      have h := map_ofNat ((Scheme.ΓSpecIso (.of k)).inv ≫ (affineLine k).hom.appTop).hom 2
+      have h := map_ofNat ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (affineLine k).hom.appTop).hom 2
       rw [h2, map_zero] at h
       exact h.symm
     have hc : -coordinate k = coordinate k :=
@@ -86,70 +88,70 @@ theorem not_mono_involutionRelation_of_two_eq_zero (h2 : (2 : k) = 0) :
         coprod.inr_desc, coprod.inl_desc, Category.comp_id,
         affineLineNeg_eq_id_of_two_eq_zero k h2, Category.comp_id]
   have h := (cancel_mono _).1 heq
-  have hcmp : IsIso (coprodComparison (Over.forget (Spec (.of k))) (affineLine k)
+  have hcmp : IsIso (coprodComparison (Over.forget (AlgebraicGeometry.Spec (.of k))) (affineLine k)
       (puncturedAffineLine k)) :=
-    (PreservesColimitPair.iso (Over.forget (Spec (.of k))) _ _).isIso_hom
+    (PreservesColimitPair.iso (Over.forget (AlgebraicGeometry.Spec (.of k))) _ _).isIso_hom
   have hl : (coprod.inl : (affineLine k).left ⟶
         (affineLine k).left ⨿ (puncturedAffineLine k).left) ≫
-      coprodComparison (Over.forget (Spec (.of k))) (affineLine k) (puncturedAffineLine k) =
+      coprodComparison (Over.forget (AlgebraicGeometry.Spec (.of k))) (affineLine k) (puncturedAffineLine k) =
       (coprod.inl : affineLine k ⟶ relationScheme k).left :=
-    inl_coprodComparison (Over.forget (Spec (.of k))) _ _
+    inl_coprodComparison (Over.forget (AlgebraicGeometry.Spec (.of k))) _ _
   have hr : (coprod.inr : (puncturedAffineLine k).left ⟶
         (affineLine k).left ⨿ (puncturedAffineLine k).left) ≫
-      coprodComparison (Over.forget (Spec (.of k))) (affineLine k) (puncturedAffineLine k) =
+      coprodComparison (Over.forget (AlgebraicGeometry.Spec (.of k))) (affineLine k) (puncturedAffineLine k) =
       (coprod.inr : puncturedAffineLine k ⟶ relationScheme k).left :=
-    inr_coprodComparison (Over.forget (Spec (.of k))) _ _
+    inr_coprodComparison (Over.forget (AlgebraicGeometry.Spec (.of k))) _ _
   have h' := congrArg (fun f => f.left) h
   simp only [Over.comp_left, puncturedAffineLineInclusion_left] at h'
   rw [← hl, ← hr, ← Category.assoc] at h'
   have h'' := (cancel_mono _).1 h'
   obtain ⟨p⟩ := (inferInstance : Nonempty (puncturedAffineLine k).left)
-  exact inl_ne_inr _ _ _ p (congrArg (fun f => f p) h'').symm
+  exact AlgebraicGeometry.inl_ne_inr _ _ _ p (congrArg (fun f => f p) h'').symm
 
 /-! ### Integrality -/
 
 /-- The chart of the involution quotient is étale. -/
 theorem isEtale_quotientChart (hchar : (2 : k) ≠ 0) :
-    Space.IsEtale B (Spec (.of k)) hk (quotientChart k B hk) :=
-  (Space.isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk _).2
+    Space.IsEtale B (AlgebraicGeometry.Spec (.of k)) hk (quotientChart k B hk) :=
+  (Space.isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _).2
     (presheafEtale_quotientChart k B hk hchar)
 
 /-- The involution quotient is reduced, its chart being the reduced affine line. -/
 theorem hasEtaleLocalProperty_isReduced (hchar : (2 : k) ≠ 0) :
-    Space.HasEtaleLocalProperty B (Spec (.of k)) hk (involutionQuotient k B hk).obj
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   ⟨affineLineChart k B hk, quotientChart k B hk, presheafSurjective_quotientChart k B hk hchar,
     presheafEtale_quotientChart k B hk hchar,
-    inferInstanceAs (IsReduced (AffineSpace PUnit.{u + 1} (Spec (.of k))))⟩
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))))⟩
 
 /-- The involution quotient is locally Noetherian, its chart being the affine line. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian (hchar : (2 : k) ≠ 0) :
-    Space.HasEtaleLocalProperty B (Spec (.of k)) hk (involutionQuotient k B hk).obj
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) :=
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) :=
   ⟨affineLineChart k B hk, quotientChart k B hk, presheafSurjective_quotientChart k B hk hchar,
     presheafEtale_quotientChart k B hk hchar, isLocallyNoetherian_affineLine k⟩
 
 /-- The space of points of the involution quotient is irreducible, being the image of the
 irreducible affine line under the surjective chart. -/
 theorem irreducibleSpace_points (hchar : (2 : k) ≠ 0) :
-    IrreducibleSpace (Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj) := by
-  have hsurj : Function.Surjective (Space.pointsMap B (Spec (.of k)) hk _ (quotientChart k B hk)) :=
-    (Space.presheafSurjective_iff_isSurjective_yoneda B (Spec (.of k)) hk _
+    IrreducibleSpace (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj) := by
+  have hsurj : Function.Surjective (Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (quotientChart k B hk)) :=
+    (Space.presheafSurjective_iff_isSurjective_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _
       (isAlgebraicSpace_involutionQuotient k hchar B hk) _ _).1
       (presheafSurjective_quotientChart k B hk hchar)
   have : IrreducibleSpace
-      (Space.points B (Spec (.of k)) hk (yoneda.obj (affineLineChart k B hk))) :=
-    (Space.schemePointsHomeomorph B (Spec (.of k)) hk
+      (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (affineLineChart k B hk))) :=
+    (Space.schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of k)) hk
       (affineLineChart k B hk)).irreducibleSpace_iff.2 (irreducibleSpace_affineLine k)
-  exact hsurj.irreducibleSpace (Space.continuous_pointsMap B (Spec (.of k)) hk _)
+  exact hsurj.irreducibleSpace (Space.continuous_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _)
 
 /-- **Stacks 0ENT, integrality.** Away from characteristic two, the involution quotient is an
 integral algebraic space: it is reduced, decent, being Noetherian, and its space of points is
 irreducible. -/
-theorem isIntegralSpace_involutionQuotient (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsIntegralSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj :=
+theorem isIntegralSpace_involutionQuotient (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsIntegralSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj :=
   ⟨hasEtaleLocalProperty_isReduced k B hk hchar,
-    Space.isDecentSpace_of_isNoetherian B (Spec (.of k)) hk hZ
+    Space.isDecentSpace_of_isNoetherian B (AlgebraicGeometry.Spec (.of k)) hk hZ
       (isAlgebraicSpace_involutionQuotient k hchar B hk)
       (isNoetherian_involutionQuotient k hchar B hk hZ),
     irreducibleSpace_points k B hk hchar⟩
@@ -158,35 +160,35 @@ theorem isIntegralSpace_involutionQuotient (hchar : (2 : k) ≠ 0) (hZ : B.Conta
 
 /-- The point of the involution quotient lying over the origin: the image of the origin of the
 chart. -/
-def originQuotientPoint : Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj :=
-  Space.pointsMap B (Spec (.of k)) hk _ (quotientChart k B hk)
-    (Space.presheafPoint B (Spec (.of k)) hk (affineLineChart k B hk) (origin k)
+def originQuotientPoint : Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj :=
+  Space.pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ (quotientChart k B hk)
+    (Space.presheafPoint B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk) (origin k)
       (B.residueField_spec_contains (affineLineChart k B hk).left.property (origin k)))
 
 /-- The point over the origin is the generic point of a prime divisor: the origin of the chart has
 coheight one. -/
 theorem exists_primeDivisor_genericPoint_eq_originQuotientPoint (hchar : (2 : k) ≠ 0)
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    ∃ Z : Space.PrimeDivisor B (Spec (.of k)) hk (involutionQuotient k B hk).obj,
-      Z.genericPoint B (Spec (.of k)) hk _ = originQuotientPoint k B hk := by
-  have h := Space.chartPoint_pointsToScheme B (Spec (.of k)) hk (affineLineChart k B hk)
-    (quotientChart k B hk) (Space.presheafPoint B (Spec (.of k)) hk (affineLineChart k B hk)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    ∃ Z : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj,
+      Z.genericPoint B (AlgebraicGeometry.Spec (.of k)) hk _ = originQuotientPoint k B hk := by
+  have h := Space.chartPoint_pointsToScheme B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk)
+    (quotientChart k B hk) (Space.presheafPoint B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk)
       (origin k) (B.residueField_spec_contains (affineLineChart k B hk).left.property (origin k)))
-  refine Space.exists_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one B (Spec (.of k))
+  refine Space.exists_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one B (AlgebraicGeometry.Spec (.of k))
     hk (isAlgebraicSpace_involutionQuotient k hchar B hk)
     (isIntegralSpace_involutionQuotient k B hk hchar hZ).isDecentSpace (affineLineChart k B hk)
     (quotientChart k B hk) (presheafEtale_quotientChart k B hk hchar) _ _ h ?_
-  exact (Space.pointsToScheme_presheafPoint B (Spec (.of k)) hk (affineLineChart k B hk) (origin k)
+  exact (Space.pointsToScheme_presheafPoint B (AlgebraicGeometry.Spec (.of k)) hk (affineLineChart k B hk) (origin k)
     _).symm ▸ coheight_origin k
 
 /-- The prime divisor `x` of the involution quotient lying over the origin. -/
-def originDivisor (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.PrimeDivisor B (Spec (.of k)) hk (involutionQuotient k B hk).obj :=
+def originDivisor (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj :=
   (exists_primeDivisor_genericPoint_eq_originQuotientPoint k B hk hchar hZ).choose
 
 /-- The generic point of the prime divisor `originDivisor` is the point over the origin. -/
-theorem genericPoint_originDivisor (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ Scheme.{u})) :
-    (originDivisor k B hk hchar hZ).genericPoint B (Spec (.of k)) hk _ =
+theorem genericPoint_originDivisor (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    (originDivisor k B hk hchar hZ).genericPoint B (AlgebraicGeometry.Spec (.of k)) hk _ =
       originQuotientPoint k B hk :=
   (exists_primeDivisor_genericPoint_eq_originQuotientPoint k B hk hchar hZ).choose_spec
 
@@ -208,14 +210,14 @@ theorem yonedaEquiv_quotientChart_comp_squaringMap :
 theorem affineLineSquare_appTop_coordinate :
     (affineLineSquare k).left.appTop (coordinate k) = coordinate k ^ 2 := by
   rw [affineLineSquare_left]
-  exact AffineSpace.homOfVector_appTop_coord _ _ _
+  exact AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- The square of the coordinate has order of vanishing two at the origin of the affine line. -/
 theorem ord_germ_origin_coordinate_sq :
     Ring.ord ((affineLine k).left.presheaf.stalk (origin k))
       ((affineLine k).left.presheaf.germ ⊤ (origin k) trivial (coordinate k ^ 2)) = 2 := by
   have hne : (affineLine k).left.presheaf.germ ⊤ (origin k) trivial (coordinate k) ≠ 0 :=
-    fun h => coordinate_ne_zero k (germ_injective_of_isIntegral _ (U := ⊤) (origin k) trivial
+    fun h => coordinate_ne_zero k (AlgebraicGeometry.germ_injective_of_isIntegral _ (U := ⊤) (origin k) trivial
       (h.trans (map_zero _).symm))
   rw [map_pow, Ring.ord_pow (mem_nonZeroDivisors_of_ne_zero hne),
     ord_germ_eq_one_of_primeIdealOf_eq_span (Y := (affineLine k).left) (q := origin k)
@@ -227,8 +229,8 @@ involution quotient vanishes to order two along the prime divisor over the origi
 is the square of the coordinate, and the chart is an elementary étale neighbourhood of the origin,
 whose residue field is `k`. -/
 theorem ordRationalFunction_coordinatePullbackUnit_originDivisor (hchar : (2 : k) ≠ 0)
-    (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.ordRationalFunction B (Spec (.of k)) hk (isAlgebraicSpace_involutionQuotient k hchar B hk)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.ordRationalFunction B (AlgebraicGeometry.Spec (.of k)) hk (isAlgebraicSpace_involutionQuotient k hchar B hk)
         (isIntegralSpace_involutionQuotient k B hk hchar hZ)
         (hasEtaleLocalProperty_isLocallyNoetherian k B hk hchar)
         (Space.coordinatePullbackUnit (squaringMap k B hk)
@@ -236,29 +238,29 @@ theorem ordRationalFunction_coordinatePullbackUnit_originDivisor (hchar : (2 : k
           (isIntegralSpace_involutionQuotient k B hk hchar hZ)
           (isIso_squaringMap_pullback_puncturedAffineLine k hchar B hk))
         (originDivisor k B hk hchar hZ) = 2 := by
-  have : IsAffine (affineLineChart k B hk).left.obj := isAffine_affineLine k
-  have : IsReduced (affineLineChart k B hk).left.obj :=
-    inferInstanceAs (IsReduced (AffineSpace PUnit.{u + 1} (Spec (.of k))))
-  have : IsLocallyNoetherian (affineLineChart k B hk).left.obj := isLocallyNoetherian_affineLine k
+  have : AlgebraicGeometry.IsAffine (affineLineChart k B hk).left.obj := isAffine_affineLine k
+  have : AlgebraicGeometry.IsReduced (affineLineChart k B hk).left.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))))
+  have : AlgebraicGeometry.IsLocallyNoetherian (affineLineChart k B hk).left.obj := isLocallyNoetherian_affineLine k
   have hmono : Mono ((affineLineChart k B hk).left.obj.fromSpecResidueField (origin k) ≫
       (affineLineChart k B hk).hom.hom) :=
     Space.mono_fromSpecResidueField_comp_of_section (affineLine k).hom (constSection k 0)
-      (AffineSpace.homOfVector_over _ _)
-  let U := Space.elementaryEtaleNeighborhoodOfMonoStructure B (Spec (.of k)) hk
+      (AlgebraicGeometry.AffineSpace.homOfVector_over _ _)
+  let U := Space.elementaryEtaleNeighborhoodOfMonoStructure B (AlgebraicGeometry.Spec (.of k)) hk
     (affineLineChart k B hk) (isAlgebraicSpace_involutionQuotient k hchar B hk)
     (quotientChart k B hk) (isEtale_quotientChart k B hk hchar) (origin k) hmono _
     (genericPoint_originDivisor k B hk hchar hZ).symm
-  have : IsAffine U.scheme.left.obj := isAffine_affineLine k
-  have : IsReduced U.scheme.left.obj :=
-    inferInstanceAs (IsReduced (AffineSpace PUnit.{u + 1} (Spec (.of k))))
-  have : IsLocallyNoetherian U.scheme.left.obj := isLocallyNoetherian_affineLine k
-  have ha : Space.rationalFunctionsToTotalFractionRing B (Spec (.of k)) hk
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := isAffine_affineLine k
+  have : AlgebraicGeometry.IsReduced U.scheme.left.obj :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))))
+  have : AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj := isLocallyNoetherian_affineLine k
+  have ha : Space.rationalFunctionsToTotalFractionRing B (AlgebraicGeometry.Spec (.of k)) hk
       (isAlgebraicSpace_involutionQuotient k hchar B hk) U.scheme U.toSpace U.etale_toSpace
       ((Space.coordinatePullbackUnit (squaringMap k B hk)
           (isAlgebraicSpace_involutionQuotient k hchar B hk)
           (isIntegralSpace_involutionQuotient k B hk hchar hZ)
           (isIso_squaringMap_pullback_puncturedAffineLine k hchar B hk) :
-        Space.rationalFunctions B (Spec (.of k)) hk
+        Space.rationalFunctions B (AlgebraicGeometry.Spec (.of k)) hk
           (isAlgebraicSpace_involutionQuotient k hchar B hk))) =
       algebraMap Γ(U.scheme.left.obj, ⊤) (FractionRing Γ(U.scheme.left.obj, ⊤))
         ((affineLineSquare k).left.appTop (coordinate k)) := by
@@ -266,7 +268,7 @@ theorem ordRationalFunction_coordinatePullbackUnit_originDivisor (hchar : (2 : k
       (isAlgebraicSpace_involutionQuotient k hchar B hk) (affineLineChart k B hk)
       (quotientChart k B hk) (isEtale_quotientChart k B hk hchar) (coordinate k)
     rwa [yonedaEquiv_quotientChart_comp_squaringMap] at h1
-  rw [(originDivisor k B hk hchar hZ).ordRationalFunction_eq_ord_germ B (Spec (.of k)) hk _ _ _ U _
+  rw [(originDivisor k B hk hchar hZ).ordRationalFunction_eq_ord_germ B (AlgebraicGeometry.Spec (.of k)) hk _ _ _ U _
     _ ha, affineLineSquare_appTop_coordinate]
   exact (congrArg (fun n : ℕ∞ => ((n.toNat : ℕ) : ℤ)) (ord_germ_origin_coordinate_sq k)).trans rfl
 
@@ -297,31 +299,31 @@ relation `Δ ⨿ Γ ⟶ 𝔸¹_k ×_k 𝔸¹_k` is not a monomorphism and the co
 equivalence relation at all. The hypothesis `hZ` that the big fppf site contains the final scheme
 is the one under which `AlgebraicGeometry.Space.IsNoetherian` is formulated. -/
 @[stacks 0ENT]
-theorem involutionQuotient_classGroup (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ Scheme.{u})) :
-    IsAlgebraicSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
-      Space.IsSmooth B (Spec (.of k)) hk (terminal.from (involutionQuotient k B hk).obj) ∧
-      Space.UniversalHomeomorphism B (Spec (.of k)) hk (squaringMap k B hk) ∧
+theorem involutionQuotient_classGroup (hchar : (2 : k) ≠ 0) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
+      Space.IsSmooth B (AlgebraicGeometry.Spec (.of k)) hk (terminal.from (involutionQuotient k B hk).obj) ∧
+      Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) ∧
       IsIso (pullback.snd (squaringMap k B hk) (Space.puncturedLineInclusion k B hk)) ∧
-      Space.IsNoetherian B (Spec (.of k)) hk hZ (involutionQuotient k B hk).obj ∧
-      Space.IsIntegralSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
-      topologicalKrullDim (Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj) = 1 ∧
-      (∃ e : Space.PrimeDivisor B (Spec (.of k)) hk (involutionQuotient k B hk).obj ≃
-          {ξ : Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj //
+      Space.IsNoetherian B (AlgebraicGeometry.Spec (.of k)) hk hZ (involutionQuotient k B hk).obj ∧
+      Space.IsIntegralSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj ∧
+      topologicalKrullDim (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj) = 1 ∧
+      (∃ e : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj ≃
+          {ξ : Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj //
             IsClosed ({ξ} : Set _)},
-        ∀ Z, (e Z : Space.points B (Spec (.of k)) hk _) = Z.genericPoint B (Spec (.of k)) hk _) ∧
-      IsClosed ({(originDivisor k B hk hchar hZ).genericPoint B (Spec (.of k)) hk _} :
-        Set (Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj)) ∧
-      (∀ ξ : Space.points B (Spec (.of k)) hk (involutionQuotient k B hk).obj,
+        ∀ Z, (e Z : Space.points B (AlgebraicGeometry.Spec (.of k)) hk _) = Z.genericPoint B (AlgebraicGeometry.Spec (.of k)) hk _) ∧
+      IsClosed ({(originDivisor k B hk hchar hZ).genericPoint B (AlgebraicGeometry.Spec (.of k)) hk _} :
+        Set (Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj)) ∧
+      (∀ ξ : Space.points B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj,
         Space.pointsHomeomorphAffineLine (squaringMap k B hk)
             (universalHomeomorphism_squaringMap k B hk hchar) ξ = origin k ↔
-          ξ = (originDivisor k B hk hchar hZ).genericPoint B (Spec (.of k)) hk _) ∧
-      (∀ Z : Space.PrimeDivisor B (Spec (.of k)) hk (involutionQuotient k B hk).obj,
+          ξ = (originDivisor k B hk hchar hZ).genericPoint B (AlgebraicGeometry.Spec (.of k)) hk _) ∧
+      (∀ Z : Space.PrimeDivisor B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj,
         Z ≠ originDivisor k B hk hchar hZ →
-          (Space.primeDivisorClass Z : Space.weilDivisorClassGroup B (Spec (.of k)) hk
+          (Space.primeDivisorClass Z : Space.weilDivisorClassGroup B (AlgebraicGeometry.Spec (.of k)) hk
             (isAlgebraicSpace_involutionQuotient k hchar B hk)
             (isIntegralSpace_involutionQuotient k B hk hchar hZ)
             (hasEtaleLocalProperty_isLocallyNoetherian k B hk hchar)) = 0) ∧
-      Space.divRationalFunction B (Spec (.of k)) hk
+      Space.divRationalFunction B (AlgebraicGeometry.Spec (.of k)) hk
           (isAlgebraicSpace_involutionQuotient k hchar B hk)
           (isIntegralSpace_involutionQuotient k B hk hchar hZ)
           (hasEtaleLocalProperty_isLocallyNoetherian k B hk hchar)
@@ -330,7 +332,7 @@ theorem involutionQuotient_classGroup (hchar : (2 : k) ≠ 0) (hZ : B.Contains (
             (isIntegralSpace_involutionQuotient k B hk hchar hZ)
             (isIso_squaringMap_pullback_puncturedAffineLine k hchar B hk)) =
         2 • Space.primeDivisorClass (originDivisor k B hk hchar hZ) ∧
-      ∃ e : Space.weilDivisorClassGroup B (Spec (.of k)) hk
+      ∃ e : Space.weilDivisorClassGroup B (AlgebraicGeometry.Spec (.of k)) hk
           (isAlgebraicSpace_involutionQuotient k hchar B hk)
           (isIntegralSpace_involutionQuotient k B hk hchar hZ)
           (hasEtaleLocalProperty_isLocallyNoetherian k B hk hchar) ≃+ ZMod 2,
@@ -359,3 +361,4 @@ theorem involutionQuotient_classGroup (hchar : (2 : k) ≠ 0) (hZ : B.Contains (
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

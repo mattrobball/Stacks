@@ -44,23 +44,25 @@ product are produced from bilinear maps on sections by `tensorDesc`.
 * [Stacks Project, Tag 01CE](https://stacks.math.columbia.edu/tag/01CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory _root_.TopologicalSpace
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.PullbackTensorCoherence (tmul)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.AdicFiniteAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The category of `𝒪_X`-modules, at the spelling carrying the monoidal structure of Tag 01CA. -/
-public abbrev ModX (X : Scheme.{u}) :=
+public abbrev ModX (X : AlgebraicGeometry.Scheme.{u}) :=
   SheafOfModules.{u} (Stacks.RingedSpace.structureRingSheaf X.toRingedSpace)
 
 /-! ### Local pure tensors -/
@@ -428,7 +430,7 @@ end MulData
 /-! ### Lifting a compatible system of algebra structures -/
 
 /-- Coherence of an `𝒪_X`-module, at the monoidal spelling. -/
-public abbrev Coh (G : ModX X) : Prop := _root_.SheafOfModules.IsCoherent.{u} G
+public abbrev Coh (G : ModX X) : Prop := Root.SheafOfModules.IsCoherent.{u} G
 
 /-- A tensor product of coherent modules is coherent (Stacks 01CE). -/
 public theorem coh_tensor {G H : ModX X} (hG : Coh G) (hH : Coh H) : Coh (G ⊗ H) :=
@@ -436,13 +438,13 @@ public theorem coh_tensor {G H : ModX X} (hG : Coh G) (hH : Coh H) : Coh (G ⊗ 
 
 /-- The structure sheaf of a locally Noetherian scheme is coherent. -/
 @[ega "I 10.11.1" "special case"]
-public theorem coh_unit [IsLocallyNoetherian X] : Coh (𝟙_ (ModX X)) :=
+public theorem coh_unit [AlgebraicGeometry.IsLocallyNoetherian X] : Coh (𝟙_ (ModX X)) :=
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
 
 /-- The input of the lifting: a coherent module `F` with maps `pₙ` to the underlying modules of a
 compatible system of algebra sheaves `Dₙ`, through which morphisms from coherent modules into `F`
 are exactly compatible systems of morphisms into the `Dₙ`. -/
-public structure LiftData (X : Scheme.{u}) where
+public structure LiftData (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The module. -/
   F : ModX X
   hF : Coh F
@@ -533,14 +535,14 @@ public theorem m_assoc :
     (L.m ▷ L.F) ≫ L.m = (α_ L.F L.F L.F).hom ≫ (L.F ◁ L.m) ≫ L.m := by
   refine L.huniq _ (coh_tensor (coh_tensor L.hF L.hF) L.hF) _ _ fun n => ?_
   refine Stacks.PullbackTensorCoherence.tensor_hom_ext₂ fun U x y z => ?_
-  rw [SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
-    SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
-    SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
+  rw [Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
+    Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
+    Root.SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
     Stacks.PullbackTensorCoherence.associator_hom_tmul,
     Stacks.PullbackTensorCoherence.whiskerLeft_tmul, L.p_m, L.p_m, L.p_m, L.p_m]
   exact congrArg ofR (mul_assoc _ _ _)
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The unit `𝒪_X ⟶ F`. -/
 public def u : 𝟙_ (ModX X) ⟶ L.F :=
@@ -580,15 +582,15 @@ public def mulData : MulData L.F where
     have h := congrArg (fun φ : (L.F ⊗ L.F) ⊗ L.F ⟶ L.F => φ.val.app U (tm U (tm U x y) z))
       L.m_assoc
     simp only at h
-    rw [SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
-      SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
+    rw [Root.SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
+      Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
       Stacks.PullbackTensorCoherence.associator_hom_tmul,
       Stacks.PullbackTensorCoherence.whiskerLeft_tmul] at h
     exact h
   mul_comm U x y := by
     have h := congrArg (fun φ : L.F ⊗ L.F ⟶ L.F => φ.val.app U (tm U y x)) L.m_comm
     simp only at h
-    rw [SheafOfModules.comp_val_app_apply, swapTensor_tm] at h
+    rw [Root.SheafOfModules.comp_val_app_apply, swapTensor_tm] at h
     exact h
   one_mul U x := by
     have h := congrArg (fun φ : 𝟙_ (ModX X) ⊗ L.F ⟶ L.F => φ.val.app U
@@ -697,3 +699,4 @@ end LiftData
 end AlgebraicGeometry.AdicFiniteAlgebra
 
 end
+end Stacks

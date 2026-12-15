@@ -71,7 +71,7 @@ def IsLocalizedClassAtInfinity (C : ChowSituation.{u}) (G : GysinSystem C)
     (hpInf : pInf ≫ sX = sWInf) (iE : E ⟶ WInf) [LocallyOfFiniteType iE]
     (hiE : iE ≫ sWInf = sE) (p : ℤ)
     (dsc : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback iE (pullback.fst pInf t) ⟶ pullback iZ t)
+      Limits.pullback iE (pullback.fst pInf t) ⟶ Limits.pullback iZ t)
     (hdsc : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t], IsProper (dsc t))
     (hdscComp : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       dsc t ≫ (pullback.fst iZ t ≫ (iZ ≫ sX)) = pullback.fst iE (pullback.fst pInf t) ≫ sE)
@@ -113,27 +113,27 @@ theorem eq_of_isLocalizedClassAtInfinity_of_modification (C : ChowSituation.{u})
     (iE' : E' ⟶ WInf') [LocallyOfFiniteType iE'] (hiE' : iE' ≫ sWInf' = sE')
     (gInf : WInf' ⟶ WInf) [LocallyOfFiniteType gInf] (hg : gInf ≫ pInf = pInf') (p : ℤ)
     (dsc : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback iE (pullback.fst pInf t) ⟶ pullback iZ t)
+      Limits.pullback iE (pullback.fst pInf t) ⟶ Limits.pullback iZ t)
     (hdsc : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t], IsProper (dsc t))
     (hdscComp : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       dsc t ≫ (pullback.fst iZ t ≫ (iZ ≫ sX)) = pullback.fst iE (pullback.fst pInf t) ≫ sE)
     (dsc' : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback iE' (pullback.fst pInf' t) ⟶ pullback iZ t)
+      Limits.pullback iE' (pullback.fst pInf' t) ⟶ Limits.pullback iZ t)
     (hdsc' : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t], IsProper (dsc' t))
     (hdscComp' : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       dsc' t ≫ (pullback.fst iZ t ≫ (iZ ≫ sX)) = pullback.fst iE' (pullback.fst pInf' t) ≫ sE')
     (m : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback pInf' t ⟶ pullback pInf t)
+      Limits.pullback pInf' t ⟶ Limits.pullback pInf t)
     (hm : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t], IsProper (m t))
     (hmFst : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       m t ≫ pullback.fst pInf t = pullback.fst pInf' t ≫ gInf)
     (ψ : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback iE (pullback.fst pInf' t ≫ gInf) ≅ pullback iE' (pullback.fst pInf' t))
+      Limits.pullback iE (pullback.fst pInf' t ≫ gInf) ≅ Limits.pullback iE' (pullback.fst pInf' t))
     (hψ : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       (ψ t).hom ≫ (pullback.fst iE' (pullback.fst pInf' t) ≫ sE') =
         pullback.fst iE (pullback.fst pInf' t ≫ gInf) ≫ sE)
     (cmp : ∀ {T : Scheme.{u}} (t : T ⟶ X), [LocallyOfFiniteType t] →
-      pullback iE (pullback.fst pInf' t ≫ gInf) ⟶ pullback iE (pullback.fst pInf t))
+      Limits.pullback iE (pullback.fst pInf' t ≫ gInf) ⟶ Limits.pullback iE (pullback.fst pInf t))
     (hcmpSq : ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t],
       IsPullback (pullback.snd iE (pullback.fst pInf' t ≫ gInf)) (cmp t) (m t)
         (pullback.snd iE (pullback.fst pInf t)))

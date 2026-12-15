@@ -42,7 +42,7 @@ open Stacks.AlgebraicGeometry.GenericPointDecomposition
 /-- **The extension of scalars of a quasi-coherent module to the sheaf of total quotient rings is
 quasi-coherent over that sheaf of rings**, on a reduced scheme whose quasi-compact opens have
 finitely many irreducible components. -/
-theorem isQuasicoherent_meromorphicSectionSheaf_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem isQuasicoherent_meromorphicSectionSheaf_of_isReduced (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : GenericPointProduct.FiniteComponentsOnCompactOpens X)
     (F : X.Modules) [F.IsQuasicoherent] :
     (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf F).IsQuasicoherent :=

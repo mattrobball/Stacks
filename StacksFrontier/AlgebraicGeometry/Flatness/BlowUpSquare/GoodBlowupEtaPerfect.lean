@@ -55,13 +55,15 @@ off the divisor, is discharged here and in `ChartBasis.lean`: see
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -94,3 +96,4 @@ theorem isPerfect_etaDerivedPullbackObject_goodBlowupToBase
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

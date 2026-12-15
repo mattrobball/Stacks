@@ -56,7 +56,7 @@ theorem surjective_of_isFiniteLocallyFreeOfRank_succ {X Y : Scheme.{u}} (f : X �
 variable {S : Scheme.{u}}
 
 variable (X : Over S) [SmoothOfRelativeDimension 1 X.hom] [IsSeparated X.hom]
-  (hX : HasAffineFinitePointsInFibres X.hom)
+  (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom)
 
 omit [SmoothOfRelativeDimension 1 X.hom] in
 include hX in
@@ -118,7 +118,7 @@ theorem isProper_scheme [IsProper X.hom] (d : ℕ) : IsProper (scheme X hX d).ho
       infer_instance
     have := isSeparated_scheme X hX (d + 1)
     have := (smoothOfRelativeDimension_scheme X hX (d + 1)).smooth
-    exact isProper_of_isProper_of_surjective (add X hX d).left (scheme X hX (d + 1)).hom
+    exact AlgebraicGeometry.isProper_of_isProper_of_surjective (add X hX d).left (scheme X hX (d + 1)).hom
       (scheme X hX d ⨯ X).hom (Over.w (add X hX d))
 
 /-- The target of a surjective morphism from an irreducible scheme is irreducible. -/
@@ -129,8 +129,8 @@ private theorem irreducibleSpace_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) 
 /-- **The Hilbert schemes of points of a geometrically irreducible curve over a field are
 irreducible.** -/
 theorem irreducibleSpace_scheme {k : Type u} [Field k] (X : Over (Spec (.of k)))
-    [SmoothOfRelativeDimension 1 X.hom] [IsSeparated X.hom] [GeometricallyIrreducible X.hom]
-    (hX : HasAffineFinitePointsInFibres X.hom) (d : ℕ) : IrreducibleSpace (scheme X hX d).left := by
+    [SmoothOfRelativeDimension 1 X.hom] [IsSeparated X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom]
+    (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) (d : ℕ) : IrreducibleSpace (scheme X hX d).left := by
   induction d with
   | zero =>
     have := isIso_hom_of_representsHilbertFunctorOfRank_zero (represents X hX 0)
@@ -149,15 +149,15 @@ every finite set of points lies in an affine open, which holds when the curve is
 Tag 0A26. -/
 @[sga "4 XVII 6.3.8" "special case"]
 theorem exists_hilbertScheme {k : Type u} [Field k] (X : Over (Spec (.of k)))
-    [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom] [GeometricallyIrreducible X.hom]
-    (hX : HasAffineFinitePointsInFibres X.hom) (d : ℕ) :
+    [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom] [AlgebraicGeometry.GeometricallyIrreducible X.hom]
+    (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) (d : ℕ) :
     ∃ H : Over (Spec (.of k)), Nonempty (RepresentsHilbertFunctorOfRank X H d) ∧
-      SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧ IsIntegral H.left := by
+      SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧ AlgebraicGeometry.IsIntegral H.left := by
   refine ⟨scheme X hX d, ⟨represents X hX d⟩, smoothOfRelativeDimension_scheme X hX d,
     isProper_scheme X hX d, ?_⟩
   have := irreducibleSpace_scheme X hX d
   have := (smoothOfRelativeDimension_scheme X hX d).smooth
-  have : IsReduced (scheme X hX d).left := isReduced_of_smooth (scheme X hX d).hom
+  have : AlgebraicGeometry.IsReduced (scheme X hX d).left := AlgebraicGeometry.isReduced_of_smooth (scheme X hX d).hom
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 end Stacks.Hilbert.Curve

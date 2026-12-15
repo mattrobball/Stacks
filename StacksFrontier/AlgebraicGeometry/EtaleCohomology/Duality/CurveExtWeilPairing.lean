@@ -26,8 +26,8 @@ curve over a finite field acts on, as needed for
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -43,7 +43,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
 
 /-- `ℓⁿ` is a unit in `k` and nonzero in `ℕ` when `ℓ` is a prime unit in `k`. -/
 private theorem isUnit_natCast_pow_and_ne_zero {K : Type*} [Field K] {p : ℕ} [Fact p.Prime]
@@ -58,7 +58,7 @@ theorem finite_sheafH_one_rootsOfUnitySheaf {N : ℕ} (hNk : IsUnit (N : k)) :
   have hN0 : N ≠ 0 := by
     rintro rfl
     simp at hNk
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have hX : IsUnit ((N : ℕ) : Γ(X, ⊤)) := Stacks.Kummer.isUnit_globalSections f hNk
   have hsurj := Stacks.Kummer.surjective_sheafH_map_powMap_zero.{u + 1, u, u + 1} X (n := N)
     (Stacks.Kummer.exists_pow_eq_globalUnit.{u} X N f (Nat.pos_of_ne_zero hN0))
@@ -76,7 +76,7 @@ include f in
 /-- **`H¹(X, ℤ/ℓⁿ)` is finite** for a smooth proper curve over an algebraically closed field in
 which `ℓ` is invertible: it is `H¹(X, μ_{ℓⁿ})` through a primitive root of unity. -/
 theorem finite_ext_one_unitSheaf (hℓ : IsUnit (ℓ : k)) (n : ℕ) :
-    Finite (Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
+    Finite (Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
         X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n)) X.smallEtaleTopology)
       1) := by
@@ -95,13 +95,13 @@ there is a left nondegenerate pairing `e` on `H¹(X, ℤ/ℓⁿ) = Ext¹(ℤ/ℓ
 theorem exists_extPairing_of_comp_eq (hℓ : IsUnit (ℓ : k)) (g : X ⟶ X) (hg : g ≫ f = f)
     (c : ℤ)
     (hdeg : ∀ L : ofScheme X,
-      picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
-        c * picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L) (n : ℕ) :
-    ∃ e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
+      picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
+        c * picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L) (n : ℕ) :
+    ∃ e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
           X.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
           X.smallEtaleTopology) 1 →+
-        Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
+        Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
           X.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ n))
           X.smallEtaleTopology) 1 →+ ZMod (ℓ ^ n),
@@ -114,7 +114,7 @@ theorem exists_extPairing_of_comp_eq (hℓ : IsUnit (ℓ : k)) (g : X ⟶ X) (hg
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
   have hg' : g ≫ f = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id k)) := by
     rw [hg, CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
-  have htw : ∀ (y : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
+  have htw : ∀ (y : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
       X.smallEtaleTopology) (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
         X.smallEtaleTopology) 2),
       Stacks.EtaleCohomology.rootsOfUnityPullbackMap.{u, u + 1, u + 1} g N 2

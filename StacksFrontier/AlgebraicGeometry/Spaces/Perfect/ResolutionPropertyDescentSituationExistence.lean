@@ -59,19 +59,21 @@ section.
 * [Stacks Project, Tag 0610](https://stacks.math.columbia.edu/tag/0610)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -95,15 +97,15 @@ being finite over `X`, and `j(V)` is a quasi-compact open subspace, so Stacks 08
 theorem exists_eq_chart_isFinitePresentation (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (V : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ X.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (hφs : IsSurjective B S hS φ) (hφe : IsEtale B S hS φ) :
     ∃ (sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs) (e : sit.V = V),
       sit.φ = eqToHom (congrArg yoneda.obj e) ≫ φ ∧
       IsFinitePresentation B S hS sit.π ∧
-      ((smallBaseChangeModulePushforward B S hS sit.πHom
+      (SheafOfModules.IsFinitePresentationOnSite ((smallBaseChangeModulePushforward B S hS sit.πHom
           (relativelyRepresentable_hom_of_isFinite B S hS sit.πHom sit.isFinite_π)).obj
-        (SheafOfModules.unit (structureRingSheaf B S hS sit.Y))).IsFinitePresentationOnSite ∧
-      (pushforwardStructureModule B S hS sit.πHom).IsFinitePresentationOnSite := by
+        (SheafOfModules.unit (structureRingSheaf B S hS sit.Y)))) ∧
+      (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS sit.πHom)) := by
   classical
   have hVa := isAlgebraicSpace_yoneda B S hS V
   -- `φ` is quasi-finite, separated and locally of finite presentation
@@ -156,7 +158,7 @@ theorem exists_eq_chart_isFinitePresentation (X : AlgebraicSpaces B S hS)
       idealZeroLocus_I := by rw [← hIz, hrange] }
   -- Stacks 0610 for the structure sheaf
   have hunitOn :
-      (SheafOfModules.unit (structureRingSheaf B S hS sit.Y)).IsFinitePresentationOnSite :=
+      (SheafOfModules.IsFinitePresentationOnSite (SheafOfModules.unit (structureRingSheaf B S hS sit.Y))) :=
     SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
       SheafOfModules.isFiniteLocallyFreeOnSite_unit
   have hunit : SheafOfModules.IsFinitePresentation
@@ -169,7 +171,7 @@ theorem exists_eq_chart_isFinitePresentation (X : AlgebraicSpaces B S hS)
       sit.πHom hπfin hπfp _
       (@SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ _ hunitOn)).1
       hunit
-  have hfp' := SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _ (h := hfp)
+  have hfp' := Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation _ (h := hfp)
   refine ⟨sit, rfl, by simp [sit], hπfp, hfp', ?_⟩
   exact SheafOfModules.IsFinitePresentationOnSite.of_iso
     (pushforwardStructureModuleIsoSmallBaseChange B S hS sit.πHom
@@ -184,10 +186,10 @@ theorem exists_isFinitePresentation (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ∃ sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs,
       IsFinitePresentation B S hS sit.π ∧
-      ((smallBaseChangeModulePushforward B S hS sit.πHom
+      (SheafOfModules.IsFinitePresentationOnSite ((smallBaseChangeModulePushforward B S hS sit.πHom
           (relativelyRepresentable_hom_of_isFinite B S hS sit.πHom sit.isFinite_π)).obj
-        (SheafOfModules.unit (structureRingSheaf B S hS sit.Y))).IsFinitePresentationOnSite ∧
-      (pushforwardStructureModule B S hS sit.πHom).IsFinitePresentationOnSite := by
+        (SheafOfModules.unit (structureRingSheaf B S hS sit.Y)))) ∧
+      (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS sit.πHom)) := by
   obtain ⟨V, φ, hV, hφs, hφe⟩ :=
     exists_affine_isSurjective_isEtale_of_isQuasiCompactSpace B S hS X hqc
   obtain ⟨sit, -, -, h⟩ := exists_eq_chart_isFinitePresentation B S hS hZ X hqc hqs V φ hV hφs hφe
@@ -198,3 +200,4 @@ end ResolutionPropertyDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

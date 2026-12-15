@@ -42,13 +42,15 @@ and its reduction to an integral `X`, since Corollary 1.2 is available in every 
 * [Stacks Project, Tag 03QO](https://stacks.math.columbia.edu/tag/03QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -121,3 +123,4 @@ theorem isTorsionVanishingBound_opens_spec_of_fractionFieldVanishingBound
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

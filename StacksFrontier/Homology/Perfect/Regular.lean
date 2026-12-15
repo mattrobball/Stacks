@@ -56,7 +56,8 @@ requires.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -269,3 +270,4 @@ theorem isPerfectModule_iff_finite_and_isPerfect_iff_bounded_finiteCohomology
     isPerfect_of_bounded_of_cohomology_isPerfect K ⟨h.1, h.2.1⟩ fun i ↦ (hmod _).2 (h.2.2 i)⟩⟩
 
 end StacksDraft.Perfect
+end Stacks

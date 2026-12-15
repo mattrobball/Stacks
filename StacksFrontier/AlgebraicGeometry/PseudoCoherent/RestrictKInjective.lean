@@ -47,11 +47,13 @@ name.
 * [Stacks Project, Tag 08BJ](https://stacks.math.columbia.edu/tag/08BJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -59,7 +61,7 @@ universe u
 `AlgebraicGeometry.RingedSpace.restrictModules` and `ExtensionByZeroModules.jStar` are
 `CategoryTheory.SheafOfModules.pushforward` of the identity of the restricted sheaf of rings
 along the image functor of the open embedding, so the identification is definitional. -/
-public theorem restrictModules_eq_jStar (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public theorem restrictModules_eq_jStar (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     restrictModules X U =
       ExtensionByZeroModules.jStar U (StrictlyPerfect.structureSheafOfRings X) :=
   rfl
@@ -69,7 +71,7 @@ subspace `U` of `X` of a K-injective complex of `𝒪_X`-modules is K-injective.
 
 This is `ExtensionByZeroModules.isKInjective_jStar` read through
 `AlgebraicGeometry.RingedSpace.restrictModules_eq_jStar`. -/
-public theorem isKInjective_restrictComplex {X : RingedSpace.{u, u}}
+public theorem isKInjective_restrictComplex {X : AlgebraicGeometry.RingedSpace.{u, u}}
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) [E.IsKInjective]
     (U : Opens X.carrier) :
     CochainComplex.IsKInjective (restrictComplex E U) :=
@@ -78,3 +80,4 @@ public theorem isKInjective_restrictComplex {X : RingedSpace.{u, u}}
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

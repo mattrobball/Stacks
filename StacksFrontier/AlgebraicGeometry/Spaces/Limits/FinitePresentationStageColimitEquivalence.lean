@@ -35,13 +35,15 @@ All names below are in the namespace `AlgebraicGeometry.FinitePresentationSpaces
   `2`-colimit is an equivalence of categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism whose composite with the forward direction of an isomorphism is the identity is its
 inverse. -/
@@ -51,7 +53,7 @@ theorem iso_inv_eq_of_hom_comp_eq_id {C : Type*} [Category C] {P Q : C} (α : P 
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The left component of the inverse of the comparison between the comparison functors of a square
 read over two bases. -/
@@ -89,7 +91,7 @@ namespace StageColimit
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type u}
   [Category.{u} I] {Z : I ⥤ BigFppfOver B S hS}
 
 /-- The image of a morphism over a stage under base change along a cone of morphisms into the
@@ -135,7 +137,7 @@ end
 
 section Iso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {I : Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type u}
   [Category.{u} I] [IsCofiltered I] {Z : I ⥤ BigFppfOver B S hS}
 
 /-- A germ whose representing morphism is invertible, as an isomorphism of the colimit. -/
@@ -200,7 +202,7 @@ end Iso
 
 section Functor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U M N : BigFppfOver B S hS} {iU : N ⟶ U} {iM : N ⟶ M} {I : Type u} [Category.{u} I]
   [IsCofiltered I] {Z : I ⥤ BigFppfOver B S hS} {jU : (i : I) → (U ⟶ Z.obj i)}
   {jM : (i : I) → (M ⟶ Z.obj i)} (w : ∀ i, iU ≫ jU i = iM ≫ jM i)
@@ -208,7 +210,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (hjM : ∀ {i j : I} (e : j ⟶ i), jM j ≫ Z.map e = jM i)
 
 /-- Two morphisms of the `2`-fibre product with the same two components agree. -/
-theorem isoComma_hom_ext {A₁ A₂ : IsoComma (baseChange B S hS iU) (baseChange B S hS iM)}
+theorem isoComma_hom_ext {A₁ A₂ : CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iM)}
     (f g : A₁ ⟶ A₂) (hl : f.hom.left = g.hom.left) (hr : f.hom.right = g.hom.right) : f = g :=
   ObjectProperty.hom_ext _ (Comma.hom_ext _ _ hl hr)
 
@@ -269,7 +271,7 @@ finite presentation over the stages, to the `2`-fibre product `FP_U ×_{FP_N} FP
 over a stage it is the comparison functor of that stage, and on a germ it is the base change of a
 representing morphism. -/
 noncomputable def glueingColimitFunctor :
-    StageColimit B S hS Z ⥤ IsoComma (baseChange B S hS iU) (baseChange B S hS iM) where
+    StageColimit B S hS Z ⥤ CategoryTheory.IsoComma (baseChange B S hS iU) (baseChange B S hS iM) where
   obj X := (glueingFunctor B S hS (w X.idx)).obj X.obj
   map {_ _} f := Quotient.liftOn f (glueingColimitMapRep B S hS w hjU hjM)
     fun _ _ h ↦ glueingColimitMapRep_congr B S hS w hjU hjM h
@@ -448,3 +450,4 @@ end StageColimit
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

@@ -23,12 +23,13 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
   `X(φ) ≫ a_m = a_n`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
@@ -38,8 +39,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The composition isomorphism `Lg^* ⋙ Lf^* ≅ L(f ≫ g)^*` followed by the transport along
 `f ≫ g = k`, written through the 2-isomorphism `g ∘ f ≅ k`, is the composition isomorphism of the
@@ -88,3 +90,4 @@ theorem augmentationTransitionDerivedIso_eq (X : SimplicialObject (AlgebraicSpac
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

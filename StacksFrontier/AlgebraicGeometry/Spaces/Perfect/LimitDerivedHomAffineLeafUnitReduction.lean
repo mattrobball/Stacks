@@ -32,30 +32,32 @@ identifies the pullback of the `n`-th shift of `𝒪_U` with `Φ(R[-n])`, and wr
 * [Stacks Project, Lemma 75.13.6 (Tag 08H1)](https://stacks.math.columbia.edu/tag/08H1)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I}
 
 /-- The pullback of the `n`-th shift of the structure sheaf along an isomorphism onto an affine
 representable is the structure sheaf of the representable in degree `-n`. -/
 def unitShiftPullbackIso {V : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (k : (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ V)
     (n : ℤ) :
     representedAffineUnitObj B S hS T (-n) ≅
@@ -71,7 +73,7 @@ def unitShiftPullbackIso {V : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- The transition morphism of the affine models attached to `i ≤ i` is the identity. -/
 theorem affineModelSystem_map_refl {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
     (hconv : SiteContainsBaseChangeLimits B S hS D.system) (i : D.Stages) :
     (affineModelSystem hT u hconv).map (le_refl i) = 𝟙 _ := by
@@ -91,21 +93,21 @@ base-changed system of `g` holds for `(𝒪_U, L)` at every shift of `𝒪_U`. -
 theorem shiftedIsColim_baseChangeSystem_unit_of_representedAffine
     (hI : Cardinal.mk I < B.cutoff.ord.cof) {V : AlgebraicSpaces B S hS}
     (g : V ⟶ D.stage D.base) (hV : IsAffineSpace B S hS V.obj) (L : derivedModules B S hS V)
-    (hL : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
-      L).IsQuasicoherentOnSite)
-    (hcore : ∀ {V₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    (hL : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
+      L)))
+    (hcore : ∀ {V₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
       (Sys : RepresentedAffineSystem V₀ D.Stages), Sys.IsRingColimit →
         (∀ i, Sys.map (le_refl i) = 𝟙 _) → ∀ (p : ℤ)
             (N : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V₀, ⊤))),
           Sys.toLimitSystem.IsColim (canonicalPullbackData B S hS)
             (representedAffineUnitObj B S hS V₀ p)
             ((representedAffineDerivedAssociated B S hS V₀).obj N)) :
-    PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
       (smallEtaleDerivedPullbackData B S hS)
       ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) L := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   have hconv := D.siteContainsBaseChangeLimits_of_lt_cof hI
   have hP : (canonicalPullbackData B S hS).IsCoherent :=
     (DerivedPullbackComposition.canonical B S hS).isCoherent_toPullbackData
@@ -123,3 +125,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

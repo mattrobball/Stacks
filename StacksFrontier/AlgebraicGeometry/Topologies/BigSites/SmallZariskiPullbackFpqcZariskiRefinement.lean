@@ -74,13 +74,15 @@ a morphism to the terminal object is the structure morphism, which is
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Geometry
 
@@ -154,8 +156,8 @@ projection `Y ×_S Z ⟶ Z` is an open immersion, being the base change of the s
 of `Y` along the structure morphism of `Z`. -/
 public theorem BigZariskiOver.isOpenImmersion_baseProductSnd_left
     (Y Z : BigZariskiOver B S.obj S.property)
-    (hY : IsOpenImmersion (B.inclusion.map Y.hom)) :
-    IsOpenImmersion (B.inclusion.map (BigZariskiOver.baseProductSnd B S Y Z).left) :=
+    (hY : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map Y.hom)) :
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (BigZariskiOver.baseProductSnd B S Y Z).left) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     ((IsPullback.of_hasPullback Y.hom Z.hom).map B.inclusion) hY
 
@@ -163,8 +165,8 @@ public theorem BigZariskiOver.isOpenImmersion_baseProductSnd_left
 immersion. -/
 public theorem BigZariskiOver.isOpenImmersion_openObjι_left
     {X : BigZariskiOver B S.obj S.property} (V : (B.inclusion.obj X.left).Opens) :
-    IsOpenImmersion (B.inclusion.map (BigZariskiOver.openObjι B S V).left) :=
-  (inferInstance : IsOpenImmersion V.ι)
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (BigZariskiOver.openObjι B S V).left) :=
+  (inferInstance : AlgebraicGeometry.IsOpenImmersion V.ι)
 
 /-- **An fpqc covering stays an fpqc covering after base change.** The family of first
 projections of the fibre products `W ×_X Z i` is an fpqc covering of `W` as soon as
@@ -173,11 +175,11 @@ public theorem BigZariskiOver.pairProductFst_mem_fpqcPrecoverage_comap
     {X : BigZariskiOver B S.obj S.property} {I : Type*}
     (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
     {W : BigZariskiOver B S.obj S.property} (q : W ⟶ X) :
     Presieve.ofArrows (fun i => BigZariskiOver.pairProduct B S q (p i))
         (fun i => BigZariskiOver.pairProductFst B S q (p i)) ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) W := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) W := by
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hp ⊢
   exact Precoverage.mem_coverings_of_isPullback _ hp _ _
     (fun i => (BigZariskiOver.toScheme B S.obj S.property).map
@@ -198,7 +200,7 @@ variable (B : BigZariskiSite.{u}) (S : B.Schemes)
 public def zariskiUnitSection (U : SmallZariski B S.obj S.property) (t : F.obj.obj (op U)) :
     (zariskiInverseImagePresheaf B S F).obj
       (op ((SmallZariski.inclusion B S.obj S.property).obj U)) :=
-  Functor.unitSection (SmallZariski.inclusion B S.obj S.property)
+  CategoryTheory.Functor.unitSection (SmallZariski.inclusion B S.obj S.property)
     (SmallZariski.topology B S.obj S.property) (BigZariskiOver.topology B S.obj S.property)
     (smallZariskiProjection B S).adj F U t
 
@@ -281,7 +283,7 @@ public theorem map_pairProductFst_openObjι_eq_of_preimage_eq
         ((zariskiInverseImagePresheaf B S F).map
           (BigZariskiOver.pairProductFst B S q r).op t) := by
     intro y
-    rw [← hW, Scheme.Hom.mem_preimage, ← BigZariskiOver.inclusion_map_comp_apply,
+    rw [← hW, AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigZariskiOver.inclusion_map_comp_apply,
       BigZariskiOver.pairLift_fst, BigZariskiOver.inclusion_map_comp_apply,
       BigZariskiOver.openObjι_apply]
     exact (_ : (B.inclusion.obj (BigZariskiOver.openObj B S W).left)).property
@@ -306,7 +308,7 @@ public theorem mem_range_openObjι_comp_of_preimage_eq
     B.inclusion.map (k ≫ r).left w ∈
       Set.range (B.inclusion.map (BigZariskiOver.openObjι B S W ≫ q).left) := by
   have hmem := (forall_mem_eqLocus_pairLift_iff B S F q r z t a k haq).mpr hkey w
-  rw [← hW, Scheme.Hom.mem_preimage, ← BigZariskiOver.inclusion_map_comp_apply,
+  rw [← hW, AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigZariskiOver.inclusion_map_comp_apply,
     BigZariskiOver.pairLift_fst] at hmem
   refine ⟨⟨B.inclusion.map a.left w, hmem⟩,
     (BigZariskiOver.inclusion_map_comp_apply B S (BigZariskiOver.openObjι B S W) q
@@ -329,7 +331,7 @@ lies in `V` because `Y` maps to `(U ×_S X) ×_X Z i` compatibly with both secti
 public theorem exists_zariski_refinement_member {X : BigZariskiOver B S.obj S.property}
     {I : Type (u + 1)} (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (zariskiInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (zariskiInverseImagePresheaf B S F) p x)
     {Y : BigZariskiOver B S.obj S.property} {i : I} (k : Y ⟶ Z i)
@@ -339,7 +341,7 @@ public theorem exists_zariski_refinement_member {X : BigZariskiOver B S.obj S.pr
       (zariskiInverseImagePresheaf B S F).map h.op (zariskiUnitSection B S F U t)) :
     ∃ (V : BigZariskiOver B S.obj S.property) (v : V ⟶ X)
       (s : (zariskiInverseImagePresheaf B S F).obj (op V)),
-      IsOpenImmersion (B.inclusion.map v.left) ∧
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map v.left) ∧
         (∀ w : B.inclusion.obj Y.left,
           B.inclusion.map (k ≫ p i).left w ∈ Set.range (B.inclusion.map v.left)) ∧
         ∀ j, (zariskiInverseImagePresheaf B S F).map
@@ -365,7 +367,7 @@ public theorem exists_zariski_refinement_member {X : BigZariskiOver B S.obj S.pr
   -- The base change of the fpqc covering to the candidate, and the restricted family.
   have hpF : Presieve.ofArrows (fun j => BigZariskiOver.pairProduct B S qF (p j))
       (fun j => BigZariskiOver.pairProductFst B S qF (p j)) ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) VF :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) VF :=
     BigZariskiOver.pairProductFst_mem_fpqcPrecoverage_comap B S Z p hp qF
   -- Stacks 03N0 descends the equality loci to an open of the candidate.
   obtain ⟨W, hW, -⟩ := existsUnique_preimage_eq_zariskiInverseImageEqLocus B S F
@@ -377,9 +379,9 @@ public theorem exists_zariski_refinement_member {X : BigZariskiOver B S.obj S.pr
   refine ⟨BigZariskiOver.openObj B S W, BigZariskiOver.openObjι B S W ≫ qF,
     (zariskiInverseImagePresheaf B S F).map (BigZariskiOver.openObjι B S W).op tF, ?_, ?_, ?_⟩
   · -- The member is open in `X`: an open immersion followed by a base change of `U ⟶ S`.
-    have h₁ : IsOpenImmersion (B.inclusion.map (BigZariskiOver.openObjι B S W).left) :=
+    have h₁ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (BigZariskiOver.openObjι B S W).left) :=
       BigZariskiOver.isOpenImmersion_openObjι_left B S W
-    have h₂ : IsOpenImmersion (B.inclusion.map qF.left) :=
+    have h₂ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map qF.left) :=
       BigZariskiOver.isOpenImmersion_baseProductSnd_left B S _ X U.property
     rw [show (BigZariskiOver.openObjι B S W ≫ qF).left =
       (BigZariskiOver.openObjι B S W).left ≫ qF.left from rfl, B.inclusion.map_comp]
@@ -409,7 +411,7 @@ public theorem exists_locally_represented_of_mem_fpqcPrecoverage_zariski
     (X : BigZariskiOver B S.obj S.property) (I : Type (u + 1))
     (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (zariskiInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (zariskiInverseImagePresheaf B S F) p x) :
     ∃ (K : Type (u + 1)) (V : K → BigZariskiOver B S.obj S.property) (v : ∀ k, V k ⟶ X)
@@ -467,7 +469,7 @@ tag — both conclusions, at both values of `τ` — is
 public theorem smallZariskiProjection_inverseImage_isSheaf_fpqc (B : BigZariskiSite.{u})
     (S : B.Schemes) (F : Sheaf (SmallZariski.topology B S.obj S.property) (Type (u + 1))) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
         (BigZariskiOver.toScheme B S.obj S.property)).toGrothendieck)
       ((smallZariskiProjection B S).inverseImage.obj F).obj :=
   smallZariskiProjection_inverseImage_isSheaf_fpqc_of_locallyRepresentable B S F
@@ -477,3 +479,4 @@ public theorem smallZariskiProjection_inverseImage_isSheaf_fpqc (B : BigZariskiS
 end AlgebraicGeometry
 
 end
+end Stacks

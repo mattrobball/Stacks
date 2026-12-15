@@ -93,7 +93,7 @@ comparisons of the inverse images such that `βf` and `βi` are their mates (`hf
 the base change maps be compatible with `c` and `c_W` (`hc`). Then `Φ` of the glueing map of
 `(M, K', α)`, followed by `βj` and `RjW` of `βf` and of `γi`, is, on each of the two summands,
 `βj` respectively `βf'` followed by the glueing map of `(Φ₁ M, Φ₂ K', δf ≫ Φ₀ α ≫ γi)`. -/
-theorem map_glueingMap_comp_baseChange (adjF : Lf ⊣ Rf) (adjI : Li ⊣ Ri)
+theorem _root_.Stacks.MilnorPatching.map_glueingMap_comp_baseChange (adjF : Lf ⊣ Rf) (adjI : Li ⊣ Ri)
     (c : Rf ⋙ Rj ≅ Ri ⋙ Rf') (adjFW : LfW ⊣ RfW) (adjIW : LiW ⊣ RiW)
     (cW : RfW ⋙ RjW ≅ RiW ⋙ Rf'W)
     (βj : Rj ⋙ Φ ⟶ Φ₁ ⋙ RjW) (βf' : Rf' ⋙ Φ ⟶ Φ₂ ⋙ Rf'W) (βf : Rf ⋙ Φ₁ ⟶ Φ₀ ⋙ RfW)
@@ -105,26 +105,26 @@ theorem map_glueingMap_comp_baseChange (adjF : Lf ⊣ Rf) (adjI : Li ⊣ Ri)
     (hc : ∀ N, Φ.map (c.inv.app N) ≫ βj.app (Rf.obj N) ≫ RjW.map (βf.app N) =
       βf'.app (Ri.obj N) ≫ Rf'W.map (βi.app N) ≫ cW.inv.app (Φ₀.obj N))
     (M : 𝒟₁) (K' : 𝒟₂) (α : Lf.obj M ⟶ Li.obj K') :
-    (Φ.map biprod.inl ≫ Φ.map (glueingMap adjF adjI c M K' α) ≫ βj.app (Rf.obj (Li.obj K')) ≫
+    (Φ.map biprod.inl ≫ Φ.map (Stacks.MilnorPatching.glueingMap adjF adjI c M K' α) ≫ βj.app (Rf.obj (Li.obj K')) ≫
         RjW.map (βf.app (Li.obj K')) ≫ RjW.map (RfW.map (γi.hom.app K')) =
-      βj.app M ≫ biprod.inl ≫ glueingMap adjFW adjIW cW (Φ₁.obj M) (Φ₂.obj K')
+      βj.app M ≫ biprod.inl ≫ Stacks.MilnorPatching.glueingMap adjFW adjIW cW (Φ₁.obj M) (Φ₂.obj K')
           (δf.app M ≫ Φ₀.map α ≫ γi.hom.app K')) ∧
-    (Φ.map biprod.inr ≫ Φ.map (glueingMap adjF adjI c M K' α) ≫ βj.app (Rf.obj (Li.obj K')) ≫
+    (Φ.map biprod.inr ≫ Φ.map (Stacks.MilnorPatching.glueingMap adjF adjI c M K' α) ≫ βj.app (Rf.obj (Li.obj K')) ≫
         RjW.map (βf.app (Li.obj K')) ≫ RjW.map (RfW.map (γi.hom.app K')) =
-      βf'.app K' ≫ biprod.inr ≫ glueingMap adjFW adjIW cW (Φ₁.obj M) (Φ₂.obj K')
+      βf'.app K' ≫ biprod.inr ≫ Stacks.MilnorPatching.glueingMap adjFW adjIW cW (Φ₁.obj M) (Φ₂.obj K')
           (δf.app M ≫ Φ₀.map α ≫ γi.hom.app K')) := by
   constructor
   · have h1 := βj.naturality (adjF.homEquiv M (Li.obj K') α)
     have h2 := βf.naturality α
     simp only [Functor.comp_map, Functor.comp_obj] at h1 h2
-    rw [inl_glueingMap adjFW adjIW cW, ← Φ.map_comp_assoc, inl_glueingMap adjF adjI c,
+    rw [Stacks.MilnorPatching.inl_glueingMap adjFW adjIW cW, ← Φ.map_comp_assoc, Stacks.MilnorPatching.inl_glueingMap adjF adjI c,
       reassoc_of% h1, ← RjW.map_comp, ← RjW.map_comp, Adjunction.homEquiv_unit,
       Adjunction.homEquiv_unit, Φ₁.map_comp, Category.assoc, reassoc_of% h2, reassoc_of% hf,
       RfW.map_comp, RfW.map_comp]
   · have h1 := βf'.naturality (adjI.unit.app K')
     have h3 := cW.inv.naturality (γi.inv.app K')
     simp only [Functor.comp_map, Functor.comp_obj] at h1 h3
-    rw [inr_glueingMap adjFW adjIW cW, ← Φ.map_comp_assoc, inr_glueingMap adjF adjI c,
+    rw [Stacks.MilnorPatching.inr_glueingMap adjFW adjIW cW, ← Φ.map_comp_assoc, Stacks.MilnorPatching.inr_glueingMap adjF adjI c,
       Φ.map_neg, Preadditive.neg_comp, Preadditive.comp_neg, neg_inj, Φ.map_comp, Category.assoc,
       reassoc_of% hc, reassoc_of% h1, ← Rf'W.map_comp_assoc, hi, Rf'W.map_comp, Category.assoc,
       reassoc_of% h3, ← RjW.map_comp, ← RfW.map_comp, Iso.inv_hom_id_app]

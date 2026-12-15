@@ -50,13 +50,15 @@ is used for injectivity: all that the argument needs of the base is that `X_T` b
 `AlgebraicGeometry.injective_specializationMap_of_essSurj` does not assume them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Precomposition with an essentially surjective functor is faithful.** Let `H : C ⥤ C'` be
 essentially surjective. Two natural transformations between functors `C' ⥤ D` which agree after
@@ -68,7 +70,7 @@ transformation `α` against `e.hom` writes `α.app Q` as `F.map e.hom` composed 
 component at `Q` is determined by the component at `H P`. -/
 theorem faithful_whiskeringLeft_obj_of_essSurj {C : Type*} [Category C] {C' : Type*}
     [Category C'] (D : Type*) [Category D] (H : C ⥤ C') [H.EssSurj] :
-    ((whiskeringLeft C C' D).obj H).Faithful where
+    ((Functor.whiskeringLeft C C' D).obj H).Faithful where
   map_injective := by
     intro F G α β h
     ext Q
@@ -81,6 +83,7 @@ theorem faithful_whiskeringLeft_obj_of_essSurj {C : Type*} [Category C] {C' : Ty
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity of the induced homomorphism -/
 
@@ -93,14 +96,14 @@ The induced homomorphism is the action on automorphism groups of precomposition 
 change functor, followed by conjugation by the fibre projections. Precomposition with an
 essentially surjective functor is faithful, so it is injective on automorphism groups, and
 conjugation is a bijection. -/
-theorem injective_etaleFundamentalGroupMap_of_essSurj {X Y : Scheme.{u}} [ConnectedSpace X]
+theorem injective_etaleFundamentalGroupMap_of_essSurj {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X)
     (hess : (finiteEtaleBaseChange f).EssSurj) :
     Function.Injective (etaleFundamentalGroupMap f x) := by
   let W := (Functor.whiskeringLeft (FiniteEtaleOver Y) (FiniteEtaleOver X) (Type u)).obj
     (finiteEtaleBaseChange f)
   have _ : W.Faithful :=
-    Functor.faithful_whiskeringLeft_obj_of_essSurj (Type u) (finiteEtaleBaseChange f)
+    CategoryTheory.Functor.faithful_whiskeringLeft_obj_of_essSurj (Type u) (finiteEtaleBaseChange f)
   have hmap : Function.Injective (W.mapAut (finiteEtaleFiberFunctor x)) := fun a b hab =>
     Aut.ext (Iso.ext (W.map_injective (congrArg (fun e => e.asIso.hom) hab)))
   exact (finiteEtaleFiberProjectionIso f x).conjAut.injective.comp hmap
@@ -120,9 +123,9 @@ The defining equation exhibits `π₁(X_{s̄}) ⟶ π₁(X_T)` applied to `sp γ
 second map is injective by
 `AlgebraicGeometry.injective_etaleFundamentalGroupMap_of_essSurj`, so `γ` is determined by
 `sp γ`. -/
-theorem injective_of_essSurj_of_specializationMapEquation {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] {s' s : GeometricPoint S} {T : Scheme.{u}}
-    (g : T ⟶ S) [ConnectedSpace ↥(pullback f g)]
+theorem injective_of_essSurj_of_specializationMapEquation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] {s' s : GeometricPoint S} {T : AlgebraicGeometry.Scheme.{u}}
+    (g : T ⟶ S) [ConnectedSpace ↥(Limits.pullback f g)]
     (p' : s'.source ⟶ T) (hp' : p' ≫ g = s'.hom)
     (p : s.source ⟶ T) (hp : p ≫ g = s.hom)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -163,13 +166,13 @@ restricting to it.
 The argument needs nothing of the base beyond `X_A` being connected, which follows from
 properness and local-ringness of `A` alone; in particular `A` need not be a strict henselization
 and `s̄` need not land on the closed point. -/
-theorem injective_specializationMap_of_essSurj {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem injective_specializationMap_of_essSurj {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -178,7 +181,7 @@ theorem injective_specializationMap_of_essSurj {X S : Scheme.{u}} (f : X ⟶ S)
     (hess : (finiteEtaleBaseChange
       (fiberOverGeometricPointMap f s' _ p' hp')).EssSurj) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -187,7 +190,7 @@ theorem injective_specializationMap_of_essSurj {X S : Scheme.{u}} (f : X ⟶ S)
             (etaleFundamentalGroupMap (fiberOverGeometricPointMap f s' _ p' hp') x' γ)) →
         Function.Injective sp := by
   let : ConnectedSpace
-      ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+      ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
     connectedSpace_pullback_spec_of_isProper f A _
   intro t hform
   exact injective_of_essSurj_of_specializationMapEquation f _ p' hp' p hp x' x sp hess t hform
@@ -203,9 +206,9 @@ Surjectivity is `AlgebraicGeometry.surjective_specializationMap_of_isProper_of_f
 hypothesis beyond flatness, properness and geometric reducedness of `X_s`; injectivity is
 `AlgebraicGeometry.injective_specializationMap_of_essSurj` and is where the essential
 surjectivity enters. -/
-theorem bijective_specializationMap_of_essSurj_of_flat {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [GeometricallyConnected f] (s' s : GeometricPoint S)
-    (hred : GeometricallyReduced
+theorem bijective_specializationMap_of_essSurj_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
+    (hred : AlgebraicGeometry.GeometricallyReduced
       (f.fiberToSpecResidueField (s.hom (closedPoint s.residueField))))
     (A : Type u) [CommRing A] [IsLocalRing A]
     [Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A]
@@ -213,9 +216,9 @@ theorem bijective_specializationMap_of_essSurj_of_flat {X S : Scheme.{u}} (f : X
       (S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       (SeparableClosure
         (maximalIdeal (S.presheaf.stalk (s.hom (closedPoint s.residueField)))).ResidueField) A)
-    (p' : s'.source ⟶ Spec (.of A))
+    (p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp' : p' ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s'.hom)
-    (p : s.source ⟶ Spec (.of A))
+    (p : s.source ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : p ≫ specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A = s.hom)
     (hclosed : p (closedPoint s.residueField) = closedPoint A)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
@@ -225,7 +228,7 @@ theorem bijective_specializationMap_of_essSurj_of_flat {X S : Scheme.{u}} (f : X
     (hess : (finiteEtaleBaseChange
       (fiberOverGeometricPointMap f s' _ p' hp')).EssSurj) :
     letI : ConnectedSpace
-        ↥(pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
+        ↥(Limits.pullback f (specStalkAlgebraHom S (s.hom (closedPoint s.residueField)) A)) :=
       connectedSpace_pullback_spec_of_isProper f A _
     ∀ t : finiteEtaleFiberFunctor (x'.map (fiberOverGeometricPointMap f s' _ p' hp')) ≅
         finiteEtaleFiberFunctor (x.map (fiberOverGeometricPointMap f s _ p hp)),
@@ -242,3 +245,4 @@ theorem bijective_specializationMap_of_essSurj_of_flat {X S : Scheme.{u}} (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

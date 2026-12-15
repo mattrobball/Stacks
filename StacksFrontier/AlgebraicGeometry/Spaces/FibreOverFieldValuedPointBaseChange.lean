@@ -22,30 +22,32 @@ passed to a base change, for the base changes formed in the category of algebrai
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The fibre over a section of `Y` is unchanged when the source of the morphism is replaced by
 an isomorphic presheaf: the fibre of `e.hom ≫ f` is the fibre of `f`. -/
 noncomputable def restrictedFibreIsoOfIso {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (e : X' ≅ X) (f : X ⟶ Y) {T : Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+    (e : X' ≅ X) (f : X ⟶ Y) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
     (v : Y.obj (op (Over.mk g))) :
     restrictedFibre B S hS (e.hom ≫ f) hT g v ≅ restrictedFibre B S hS f hT g v :=
-  have h₁ : (OverShriek.relocalizeRestrict g).map (e.hom ≫ f) ≫ 𝟙 _ =
-      (OverShriek.relocalizeRestrict g).map e.hom ≫ (OverShriek.relocalizeRestrict g).map f := by
+  have h₁ : (CategoryTheory.OverShriek.relocalizeRestrict g).map (e.hom ≫ f) ≫ 𝟙 _ =
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map e.hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map f := by
     rw [Category.comp_id, Functor.map_comp]
   have h₂ : restrictedSection B S hS Y hT g v ≫ 𝟙 _ =
       𝟙 _ ≫ restrictedSection B S hS Y hT g v := by
     simp
-  @asIso _ _ _ _ _ (pullback.map_isIso ((OverShriek.relocalizeRestrict g).map (e.hom ≫ f))
-      (restrictedSection B S hS Y hT g v) ((OverShriek.relocalizeRestrict g).map f)
+  @asIso _ _ _ _ _ (pullback.map_isIso ((CategoryTheory.OverShriek.relocalizeRestrict g).map (e.hom ≫ f))
+      (restrictedSection B S hS Y hT g v) ((CategoryTheory.OverShriek.relocalizeRestrict g).map f)
       (restrictedSection B S hS Y hT g v)
-      ((OverShriek.relocalizeRestrict g).map e.hom) (𝟙 _) (𝟙 _) h₁ h₂)
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map e.hom) (𝟙 _) (𝟙 _) h₁ h₂)
 
 /-- **The fibre of a base change.** For morphisms `f : X ⟶ Y` and `g : Y' ⟶ Y` of algebraic
 spaces, the fibre of the base change `pullback.snd f g : X ×_Y Y' ⟶ Y'` over a field-valued
@@ -62,3 +64,4 @@ noncomputable def fibreOverFieldValuedPointPullbackSndIso {X Y Y' : AlgebraicSpa
     restrictedFibreBaseChangeIso B S hS f.hom g.hom p.contained _ p.value
 
 end AlgebraicGeometry.Space
+end Stacks

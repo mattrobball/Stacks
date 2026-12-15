@@ -31,7 +31,7 @@ and compatible with base change.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
 

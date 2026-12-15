@@ -57,9 +57,10 @@ Nakayama's lemma is not used here — this is the direct computation, not
 * [The Stacks Project, Lemma 36.31.4 (0BDL)](https://stacks.math.columbia.edu/tag/0BDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -113,3 +114,4 @@ public theorem isClosedImmersion_fittingRankStratum_unit :
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

@@ -39,11 +39,13 @@ arbitrary field is the source's "we may assume `k` is infinite", carried out the
 * [Stacks Project, Tag 08A4](https://stacks.math.columbia.edu/tag/08A4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 08A7] over an arbitrary field.** Let `k` be a field, `n ≥ 0`, and let `ℱ` be a
 coherent sheaf on `ℙⁿ_k` which is `m`-regular. Then the `k`-span of the products of global
@@ -63,7 +65,7 @@ is the source's, not a weakening of it. The field is arbitrary, as in the source
 appears only inside the proof. -/
 @[stacks 08A7, sga "6 XIII 1.3" "(ii), special case"]
 theorem span_mulSections_eq_top_of_isMRegular_field (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
     (hF : IsMRegular k n F m) :
     mulSectionsSpan k n F m = ⊤ :=
   span_mulSections_eq_top_of_isMRegular_of_infinite
@@ -75,3 +77,4 @@ theorem span_mulSections_eq_top_of_isMRegular_field (k : Type u) [Field k] (n : 
 end AlgebraicGeometry
 
 end
+end Stacks

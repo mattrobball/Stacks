@@ -68,13 +68,15 @@ surjectivity (`AlgebraicGeometry.normalProjectiveCurveToCurve_essSurj`, an insta
 * [Stacks Project, Tag 09HI](https://stacks.math.columbia.edu/tag/09HI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IntermediateField
+open _root_.CategoryTheory _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -172,50 +174,50 @@ theorem exists_antitone_chain_intermediateField
 /-- The `k`-algebra map of function fields attached to a dominant rational map of varieties is the
 extension of function fields of any dominant morphism representing it. -/
 theorem fieldHomOfRationalMap_eq_functionFieldMap (V W : Variety k)
-    (g : V.toScheme ⟶ W.toScheme) [IsDominant g] (f : V.Hom W)
+    (g : V.toScheme ⟶ W.toScheme) [AlgebraicGeometry.IsDominant g] (f : V.Hom W)
     (hf : f.toRationalMap = g.toRationalMap) :
     (fieldHomOfRationalMap V W f).toRingHom = functionFieldMap g := by
   suffices h : CommRingCat.ofHom (fieldHomOfRationalMap V W f).toRingHom =
       CommRingCat.ofHom (functionFieldMap g) from congrArg CommRingCat.Hom.hom h
-  apply Spec.map_injective
+  apply AlgebraicGeometry.Spec.map_injective
   apply (cancel_mono (W.toScheme.fromSpecStalk (genericPoint W.toScheme))).mp
   rw [fieldHomOfRationalMap_specMap, functionFieldMap_fromSpecStalk, hf]
-  simp [Scheme.PartialMap.fromFunctionField, Scheme.PartialMap.fromSpecStalkOfMem_toPartialMap]
+  simp [AlgebraicGeometry.Scheme.PartialMap.fromFunctionField, AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem_toPartialMap]
 
 /-- A dominant morphism of varieties over `k` induces a map of function fields which is a map of
 `k`-algebras. -/
 theorem functionFieldMap_algebraMap (V W : Variety k)
-    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [IsDominant g.left] (a : k) :
+    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [AlgebraicGeometry.IsDominant g.left] (a : k) :
     functionFieldMap g.left (algebraMap k W.toScheme.functionField a) =
       algebraMap k V.toScheme.functionField a := by
   let f : V.Hom W :=
     { toRationalMap := g.left.toRationalMap
-      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g.w, rfl⟩ }
+      isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap g.w, rfl⟩ }
   rw [← fieldHomOfRationalMap_eq_functionFieldMap V W g.left f rfl]
   exact (fieldHomOfRationalMap V W f).commutes a
 
 /-- The extension of function fields induced by a composition of dominant morphisms of integral
 schemes is the composition of the induced extensions. -/
-theorem functionFieldMap_comp {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
-    [IsIntegral X] [IsIntegral Y] [IsIntegral Z] [IsDominant a] [IsDominant b] :
+theorem functionFieldMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsDominant a] [AlgebraicGeometry.IsDominant b] :
     functionFieldMap (a ≫ b) = (functionFieldMap a).comp (functionFieldMap b) := by
   suffices h : CommRingCat.ofHom (functionFieldMap (a ≫ b)) =
       CommRingCat.ofHom ((functionFieldMap a).comp (functionFieldMap b)) from
     congrArg CommRingCat.Hom.hom h
-  apply Spec.map_injective
+  apply AlgebraicGeometry.Spec.map_injective
   apply (cancel_mono (Z.fromSpecStalk (genericPoint Z))).mp
   rw [functionFieldMap_fromSpecStalk (a ≫ b),
     show CommRingCat.ofHom ((functionFieldMap a).comp (functionFieldMap b)) =
       CommRingCat.ofHom (functionFieldMap b) ≫ CommRingCat.ofHom (functionFieldMap a) from rfl,
-    Spec.map_comp, Category.assoc, functionFieldMap_fromSpecStalk b,
-    ← Category.assoc (Spec.map (CommRingCat.ofHom (functionFieldMap a))),
+    AlgebraicGeometry.Spec.map_comp, Category.assoc, functionFieldMap_fromSpecStalk b,
+    ← Category.assoc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (functionFieldMap a))),
     functionFieldMap_fromSpecStalk a]
   exact (Category.assoc _ _ _).symm
 
 /-- The residue degree of a dominant morphism of integral schemes at the generic point is the
 degree of the induced extension of function fields. -/
-theorem residueDegree_genericPoint_eq_finrank_functionField {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [IsDominant g] :
+theorem residueDegree_genericPoint_eq_finrank_functionField {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant g] :
     letI : Algebra Y.functionField X.functionField := (functionFieldMap g).toAlgebra
     g.residueDegree (genericPoint X) = Module.finrank Y.functionField X.functionField := by
   let : Algebra Y.functionField X.functionField := (functionFieldMap g).toAlgebra
@@ -230,20 +232,20 @@ Both function fields are finitely generated extensions of `k` of transcendence d
 `AlgebraicGeometry.varietyFunctionField_essFiniteType`), so by additivity of the transcendence
 degree in the tower `k ⊆ k(Y) ⊆ k(X)` the extension `k(X)/k(Y)` is algebraic, and `k(X)` is
 finitely generated over `k(Y)` because it is over `k`. -/
-theorem finiteDimensional_functionField_of_isCurve {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY]
-    (f : X ⟶ Y) (hf : f ≫ pY = pX) [IsDominant f] :
+theorem finiteDimensional_functionField_of_isCurve {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [IsCurve k pY]
+    (f : X ⟶ Y) (hf : f ≫ pY = pX) [AlgebraicGeometry.IsDominant f] :
     letI := (functionFieldMap f).toAlgebra
     FiniteDimensional Y.functionField X.functionField := by
-  have : IsIntegral X := (inferInstance : IsCurve k pX).toIsVariety.toIsIntegral
-  have : IsIntegral Y := (inferInstance : IsCurve k pY).toIsVariety.toIsIntegral
+  have : AlgebraicGeometry.IsIntegral X := (inferInstance : IsCurve k pX).toIsVariety.toIsIntegral
+  have : AlgebraicGeometry.IsIntegral Y := (inferInstance : IsCurve k pY).toIsVariety.toIsIntegral
   let VX : Variety k := { toScheme := X, structureMap := pX }
   let VY : Variety k := { toScheme := Y, structureMap := pY }
   let _ : Algebra k X.functionField := varietyFunctionFieldAlgebra VX
   let _ : Algebra k Y.functionField := varietyFunctionFieldAlgebra VY
   let _ : Algebra Y.functionField X.functionField := (functionFieldMap f).toAlgebra
   let F : Over.mk pX ⟶ Over.mk pY := Over.homMk f hf
-  let _ : IsDominant F.left := inferInstanceAs (IsDominant f)
+  let _ : AlgebraicGeometry.IsDominant F.left := inferInstanceAs (AlgebraicGeometry.IsDominant f)
   let _ : IsScalarTower k Y.functionField X.functionField :=
     IsScalarTower.of_algebraMap_eq fun a => (functionFieldMap_algebraMap VX VY F a).symm
   let _ : Algebra.EssFiniteType k Y.functionField := varietyFunctionField_essFiniteType VY
@@ -265,16 +267,16 @@ theorem finiteDimensional_functionField_of_isCurve {X Y : Scheme.{u}}
 normal curve is the extension of function fields of a dominant morphism `V ⟶ W` over `k`. -/
 theorem exists_hom_functionFieldMap_eq (V W : Variety k)
     [IsCurve k V.structureMap] [IsNormal V.toScheme]
-    [IsCurve k W.structureMap] [IsProper W.structureMap]
+    [IsCurve k W.structureMap] [AlgebraicGeometry.IsProper W.structureMap]
     (φ : W.toScheme.functionField →ₐ[k] V.toScheme.functionField) :
     ∃ (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) (f : V.Hom W),
       f.toRationalMap = g.left.toRationalMap ∧ fieldHomOfRationalMap V W f = φ ∧
-      ∃ _ : IsDominant g.left, functionFieldMap g.left = φ.toRingHom := by
+      ∃ _ : AlgebraicGeometry.IsDominant g.left, functionFieldMap g.left = φ.toRingHom := by
   obtain ⟨f, hf⟩ := fieldHomOfRationalMap_surjective V W φ
   have _ : IsCurve k (Over.mk V.structureMap).hom := ‹IsCurve k V.structureMap›
   have _ : IsNormal (Over.mk V.structureMap).left := ‹IsNormal V.toScheme›
   have _ : IsVariety k (Over.mk W.structureMap).hom := W.isVariety
-  have _ : IsProper (Over.mk W.structureMap).hom := ‹IsProper W.structureMap›
+  have _ : AlgebraicGeometry.IsProper (Over.mk W.structureMap).hom := ‹AlgebraicGeometry.IsProper W.structureMap›
   have _ : IsProperVariety k (Over.mk W.structureMap).hom := IsProperVariety.mk
   obtain ⟨g, hg⟩ := (toRationalMap_bijective k (Over.mk V.structureMap)
     (Over.mk W.structureMap)).surjective ⟨f.toRationalMap, f.isOver⟩
@@ -283,27 +285,27 @@ theorem exists_hom_functionFieldMap_eq (V W : Variety k)
     change g.left.toRationalMap.IsDominant
     rw [hrat]
     exact f.isDominant
-  have hdom : IsDominant g.left := by
-    have hdomP : IsDominant g.left.toPartialMap.hom :=
-      (Scheme.PartialMap.isDominant_toRationalMap_iff _).mp hdomR
-    change IsDominant (V.toScheme.topIso.hom ≫ g.left) at hdomP
-    exact IsDominant.of_comp V.toScheme.topIso.hom g.left
+  have hdom : AlgebraicGeometry.IsDominant g.left := by
+    have hdomP : AlgebraicGeometry.IsDominant g.left.toPartialMap.hom :=
+      (AlgebraicGeometry.Scheme.PartialMap.isDominant_toRationalMap_iff _).mp hdomR
+    change AlgebraicGeometry.IsDominant (V.toScheme.topIso.hom ≫ g.left) at hdomP
+    exact AlgebraicGeometry.IsDominant.of_comp V.toScheme.topIso.hom g.left
   refine ⟨g, f, hrat.symm, hf, hdom, ?_⟩
   rw [← hf]
   exact (fieldHomOfRationalMap_eq_functionFieldMap V W g.left f hrat.symm).symm
 
 /-- The rational map of a composition of morphisms of schemes, the first of which is dominant, is
 the composition of their rational maps. -/
-private lemma toRationalMap_comp_hom {X Y Z : Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
-    (a : X ⟶ Y) [IsDominant a] (b : Y ⟶ Z) :
+private lemma toRationalMap_comp_hom {X Y Z : AlgebraicGeometry.Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
+    (a : X ⟶ Y) [AlgebraicGeometry.IsDominant a] (b : Y ⟶ Z) :
     (a ≫ b).toRationalMap = a.toRationalMap.comp b.toRationalMap := by
-  change (Scheme.Hom.toPartialMap (a ≫ b)).toRationalMap =
-    (Scheme.Hom.toPartialMap a).toRationalMap.comp (Scheme.Hom.toPartialMap b).toRationalMap
-  rw [← Scheme.Hom.toPartialMap_compHom, ← Scheme.PartialMap.comp_toPartialMap,
-    ← Scheme.RationalMap.toRationalMap_comp]
+  change (AlgebraicGeometry.Scheme.Hom.toPartialMap (a ≫ b)).toRationalMap =
+    (AlgebraicGeometry.Scheme.Hom.toPartialMap a).toRationalMap.comp (AlgebraicGeometry.Scheme.Hom.toPartialMap b).toRationalMap
+  rw [← AlgebraicGeometry.Scheme.Hom.toPartialMap_compHom, ← AlgebraicGeometry.Scheme.PartialMap.comp_toPartialMap,
+    ← AlgebraicGeometry.Scheme.RationalMap.toRationalMap_comp]
 
 /-- Composition of rational maps respects equality of the factors. -/
-private lemma rationalMap_comp_congr {X Y Z : Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
+private lemma rationalMap_comp_congr {X Y Z : AlgebraicGeometry.Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
     {a a' : X ⤏ Y} [a.IsDominant] [a'.IsDominant] {b b' : Y ⤏ Z}
     (ha : a = a') (hb : b = b') : a.comp b = a'.comp b' := by
   subst ha hb
@@ -313,7 +315,7 @@ private lemma rationalMap_comp_congr {X Y Z : Scheme.{u}} [PreirreducibleSpace X
 `k`-algebra map of function fields. -/
 theorem hom_ext_of_fieldHomOfRationalMap_eq (V W : Variety k)
     [IsCurve k V.structureMap] [IsNormal V.toScheme]
-    [IsCurve k W.structureMap] [IsProper W.structureMap]
+    [IsCurve k W.structureMap] [AlgebraicGeometry.IsProper W.structureMap]
     (g₁ g₂ : Over.mk V.structureMap ⟶ Over.mk W.structureMap)
     (f₁ f₂ : V.Hom W) (h₁ : f₁.toRationalMap = g₁.left.toRationalMap)
     (h₂ : f₂.toRationalMap = g₂.left.toRationalMap)
@@ -321,7 +323,7 @@ theorem hom_ext_of_fieldHomOfRationalMap_eq (V W : Variety k)
   have _ : IsCurve k (Over.mk V.structureMap).hom := ‹IsCurve k V.structureMap›
   have _ : IsNormal (Over.mk V.structureMap).left := ‹IsNormal V.toScheme›
   have _ : IsVariety k (Over.mk W.structureMap).hom := W.isVariety
-  have _ : IsProper (Over.mk W.structureMap).hom := ‹IsProper W.structureMap›
+  have _ : AlgebraicGeometry.IsProper (Over.mk W.structureMap).hom := ‹AlgebraicGeometry.IsProper W.structureMap›
   have _ : IsProperVariety k (Over.mk W.structureMap).hom := IsProperVariety.mk
   apply (toRationalMap_bijective k (Over.mk V.structureMap) (Over.mk W.structureMap)).injective
   apply Subtype.ext
@@ -332,16 +334,16 @@ theorem hom_ext_of_fieldHomOfRationalMap_eq (V W : Variety k)
 function fields it induces. -/
 theorem over_hom_ext_of_functionFieldMap (V W : Variety k)
     [IsCurve k V.structureMap] [IsNormal V.toScheme]
-    [IsCurve k W.structureMap] [IsProper W.structureMap]
+    [IsCurve k W.structureMap] [AlgebraicGeometry.IsProper W.structureMap]
     (g₁ g₂ : Over.mk V.structureMap ⟶ Over.mk W.structureMap)
-    [IsDominant g₁.left] [IsDominant g₂.left]
+    [AlgebraicGeometry.IsDominant g₁.left] [AlgebraicGeometry.IsDominant g₂.left]
     (h : functionFieldMap g₁.left = functionFieldMap g₂.left) : g₁ = g₂ := by
   let f₁ : V.Hom W :=
     { toRationalMap := g₁.left.toRationalMap
-      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g₁.w, rfl⟩ }
+      isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap g₁.w, rfl⟩ }
   let f₂ : V.Hom W :=
     { toRationalMap := g₂.left.toRationalMap
-      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g₂.w, rfl⟩ }
+      isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap g₂.w, rfl⟩ }
   refine hom_ext_of_fieldHomOfRationalMap_eq V W g₁ g₂ f₁ f₂ rfl rfl
     (AlgHom.toRingHom_injective ?_)
   rwa [show ((fieldHomOfRationalMap V W f₁ : _ →+* _)) =
@@ -354,11 +356,11 @@ theorem over_hom_ext_of_functionFieldMap (V W : Variety k)
 /-- A `k`-isomorphism of the function fields of two normal proper curves over `k` is induced by an
 isomorphism of the curves over `k`. -/
 theorem exists_isIso_of_algEquiv (V W : Variety k)
-    [IsCurve k V.structureMap] [IsNormal V.toScheme] [IsProper V.structureMap]
-    [IsCurve k W.structureMap] [IsNormal W.toScheme] [IsProper W.structureMap]
+    [IsCurve k V.structureMap] [IsNormal V.toScheme] [AlgebraicGeometry.IsProper V.structureMap]
+    [IsCurve k W.structureMap] [IsNormal W.toScheme] [AlgebraicGeometry.IsProper W.structureMap]
     (φ : W.toScheme.functionField ≃ₐ[k] V.toScheme.functionField) :
     ∃ g : Over.mk V.structureMap ⟶ Over.mk W.structureMap, IsIso g ∧
-      ∃ _ : IsDominant g.left, functionFieldMap g.left = φ.toAlgHom.toRingHom := by
+      ∃ _ : AlgebraicGeometry.IsDominant g.left, functionFieldMap g.left = φ.toAlgHom.toRingHom := by
   obtain ⟨g, f, hfg, hfφ, hdom, hff⟩ := exists_hom_functionFieldMap_eq V W φ.toAlgHom
   obtain ⟨h, e, heh, heφ, hdom', hee⟩ := exists_hom_functionFieldMap_eq W V φ.symm.toAlgHom
   have hgh : g ≫ h = 𝟙 (Over.mk V.structureMap) := by
@@ -386,15 +388,15 @@ theorem exists_isIso_of_algEquiv (V W : Variety k)
 /-- A morphism over `k` of proper nonsingular curves whose induced extension of function fields
 is bijective is an isomorphism. -/
 theorem isIso_of_bijective_functionFieldMap (V W : Variety k)
-    [IsCurve k V.structureMap] [IsNormal V.toScheme] [IsProper V.structureMap]
-    [IsCurve k W.structureMap] [IsNormal W.toScheme] [IsProper W.structureMap]
-    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [IsDominant g.left]
+    [IsCurve k V.structureMap] [IsNormal V.toScheme] [AlgebraicGeometry.IsProper V.structureMap]
+    [IsCurve k W.structureMap] [IsNormal W.toScheme] [AlgebraicGeometry.IsProper W.structureMap]
+    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [AlgebraicGeometry.IsDominant g.left]
     (hbij : Function.Bijective (functionFieldMap g.left)) : IsIso g := by
   let φ : W.toScheme.functionField ≃ₐ[k] V.toScheme.functionField :=
     AlgEquiv.ofCommutes (RingEquiv.ofBijective (functionFieldMap g.left) hbij)
       fun a => functionFieldMap_algebraMap V W g a
   obtain ⟨g', hiso, hdom', hff'⟩ := exists_isIso_of_algEquiv V W φ
-  let : IsDominant g'.left := hdom'
+  let : AlgebraicGeometry.IsDominant g'.left := hdom'
   have hgg' : g = g' := over_hom_ext_of_functionFieldMap V W g g' (by rw [hff']; rfl)
   rwa [hgg']
 
@@ -421,7 +423,7 @@ structure FunctionFieldModel (k : Type u) [Field k] (K : Type u) [Field K] [Alge
   /-- It is a curve over `k`. -/
   isCurve : IsCurve k variety.structureMap
   /-- It is proper over `k`. -/
-  isProper : IsProper variety.structureMap
+  isProper : AlgebraicGeometry.IsProper variety.structureMap
   /-- It is nonsingular. -/
   isRegular : IsRegular variety.toScheme
   /-- Its function field is the given extension of `k`. -/
@@ -465,11 +467,11 @@ theorem nonempty_functionFieldModel (K : Type u) [Field K] [Algebra k K] [Algebr
 /-- A proper nonsingular curve over `k`. -/
 structure ProperNonsingularCurve (k : Type u) [Field k] where
   /-- The underlying scheme over `Spec k`. -/
-  obj : Over (Spec (.of k))
+  obj : Over (AlgebraicGeometry.Spec (.of k))
   /-- It is a curve over `k`. -/
   isCurve : IsCurve k obj.hom
   /-- It is proper over `k`. -/
-  isProper : IsProper obj.hom
+  isProper : AlgebraicGeometry.IsProper obj.hom
   /-- It is nonsingular. -/
   isRegular : IsRegular obj.left
 
@@ -492,7 +494,7 @@ private theorem exists_chain_models (p : ℕ) (KY KX : Type u) [Field KY] [Field
     [Algebra.EssFiniteType k KY] [ExpChar KY p]
     [FiniteDimensional KY KX] [IsPurelyInseparable KY KX] (htrKX : Algebra.trdeg k KX = 1) :
     ∃ (n : ℕ) (V : Fin (n + 1) → Variety k)
-      (_ : ∀ i, IsCurve k (V i).structureMap ∧ IsProper (V i).structureMap ∧
+      (_ : ∀ i, IsCurve k (V i).structureMap ∧ AlgebraicGeometry.IsProper (V i).structureMap ∧
         IsRegular (V i).toScheme)
       (ψ : ∀ i : Fin n, (V i.succ).toScheme.functionField →ₐ[k]
         (V i.castSucc).toScheme.functionField)
@@ -589,11 +591,11 @@ private theorem exists_chain_models (p : ℕ) (KY KX : Type u) [Field KY] [Field
 /-- A `k`-algebra map from the function field of a proper curve to that of a nonsingular curve is
 the extension of function fields of a dominant morphism over `k`. -/
 private theorem exists_dominant_functionFieldMap_eq (V W : Variety k)
-    (hV : IsCurve k V.structureMap ∧ IsProper V.structureMap ∧ IsRegular V.toScheme)
-    (hWc : IsCurve k W.structureMap) (hWp : IsProper W.structureMap)
+    (hV : IsCurve k V.structureMap ∧ AlgebraicGeometry.IsProper V.structureMap ∧ IsRegular V.toScheme)
+    (hWc : IsCurve k W.structureMap) (hWp : AlgebraicGeometry.IsProper W.structureMap)
     (φ : W.toScheme.functionField →ₐ[k] V.toScheme.functionField) :
     ∃ g : Over.mk V.structureMap ⟶ Over.mk W.structureMap,
-      ∃ _ : IsDominant g.left, functionFieldMap g.left = φ.toRingHom := by
+      ∃ _ : AlgebraicGeometry.IsDominant g.left, functionFieldMap g.left = φ.toRingHom := by
   let := hV.1
   let : IsNormal V.toScheme := isNormal_of_isRegular _ hV.2.2
   obtain ⟨g, -, -, -, hd, hff⟩ := exists_hom_functionFieldMap_eq V W φ
@@ -602,9 +604,9 @@ private theorem exists_dominant_functionFieldMap_eq (V W : Variety k)
 /-- A morphism over `k` of proper nonsingular curves inducing a bijection of function fields is an
 isomorphism. -/
 private theorem isIso_of_bijective_functionFieldMap_of_isRegular (V W : Variety k)
-    (hV : IsCurve k V.structureMap ∧ IsProper V.structureMap ∧ IsRegular V.toScheme)
-    (hW : IsCurve k W.structureMap ∧ IsProper W.structureMap ∧ IsRegular W.toScheme)
-    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [IsDominant g.left]
+    (hV : IsCurve k V.structureMap ∧ AlgebraicGeometry.IsProper V.structureMap ∧ IsRegular V.toScheme)
+    (hW : IsCurve k W.structureMap ∧ AlgebraicGeometry.IsProper W.structureMap ∧ IsRegular W.toScheme)
+    (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [AlgebraicGeometry.IsDominant g.left]
     (hbij : Function.Bijective (functionFieldMap g.left)) : IsIso g := by
   let := hV.1
   let := hV.2.1
@@ -618,22 +620,22 @@ private theorem isIso_of_bijective_functionFieldMap_of_isRegular (V W : Variety 
 its extension of function fields is the composite of those of `a` and `b`. -/
 private theorem comp_eq_of_functionFieldMap_comp (V W Z : Variety k)
     [IsCurve k V.structureMap] [IsNormal V.toScheme]
-    [IsCurve k Z.structureMap] [IsProper Z.structureMap]
+    [IsCurve k Z.structureMap] [AlgebraicGeometry.IsProper Z.structureMap]
     (a : Over.mk V.structureMap ⟶ Over.mk W.structureMap)
     (b : Over.mk W.structureMap ⟶ Over.mk Z.structureMap)
     (c : Over.mk V.structureMap ⟶ Over.mk Z.structureMap)
-    [IsDominant a.left] [IsDominant b.left] [IsDominant c.left]
+    [AlgebraicGeometry.IsDominant a.left] [AlgebraicGeometry.IsDominant b.left] [AlgebraicGeometry.IsDominant c.left]
     (h : (functionFieldMap a.left).comp (functionFieldMap b.left) = functionFieldMap c.left) :
     a ≫ b = c := by
-  let : IsDominant (a ≫ b).left := inferInstanceAs (IsDominant (a.left ≫ b.left))
+  let : AlgebraicGeometry.IsDominant (a ≫ b).left := inferInstanceAs (AlgebraicGeometry.IsDominant (a.left ≫ b.left))
   exact over_hom_ext_of_functionFieldMap V Z (a ≫ b) c
     ((functionFieldMap_comp a.left b.left).trans h)
 
 /-- The factorization of Stacks 0CCX for curves presented as varieties over `k`. -/
 private theorem exists_chain_aux (p : ℕ) [Fact p.Prime] [CharP k p] (VX VY : Variety k)
-    [IsCurve k VX.structureMap] [IsProper VX.structureMap] (hXreg : IsRegular VX.toScheme)
-    [IsCurve k VY.structureMap] [IsProper VY.structureMap] (hYreg : IsRegular VY.toScheme)
-    (f : Over.mk VX.structureMap ⟶ Over.mk VY.structureMap) [IsDominant f.left]
+    [IsCurve k VX.structureMap] [AlgebraicGeometry.IsProper VX.structureMap] (hXreg : IsRegular VX.toScheme)
+    [IsCurve k VY.structureMap] [AlgebraicGeometry.IsProper VY.structureMap] (hYreg : IsRegular VY.toScheme)
+    (f : Over.mk VX.structureMap ⟶ Over.mk VY.structureMap) [AlgebraicGeometry.IsDominant f.left]
     (hpure : letI : Algebra VY.toScheme.functionField VX.toScheme.functionField :=
         (functionFieldMap f.left).toAlgebra
       IsPurelyInseparable VY.toScheme.functionField VX.toScheme.functionField) :
@@ -643,8 +645,8 @@ private theorem exists_chain_aux (p : ℕ) [Fact p.Prime] [CharP k p] (VX VY : V
       (e : Over.mk VX.structureMap ⟶ (Z 0).obj),
       IsIso e ∧ IsIso (w (Fin.last n)) ∧ e ≫ w 0 = f ∧
       (∀ i : Fin n, g i ≫ w i.succ = w i.castSucc) ∧
-      ∀ i : Fin n, ∃ hdom : IsDominant (g i).left,
-        letI : IsDominant (g i).left := hdom
+      ∀ i : Fin n, ∃ hdom : AlgebraicGeometry.IsDominant (g i).left,
+        letI : AlgebraicGeometry.IsDominant (g i).left := hdom
         letI : Algebra (Z i.succ).obj.left.functionField
             (Z i.castSucc).obj.left.functionField := (functionFieldMap (g i).left).toAlgebra
         Module.finrank (Z i.succ).obj.left.functionField
@@ -653,9 +655,9 @@ private theorem exists_chain_aux (p : ℕ) [Fact p.Prime] [CharP k p] (VX VY : V
             (Z i.castSucc).obj.left.functionField ∧
           (g i).left.residueDegree (genericPoint (Z i.castSucc).obj.left) = p := by
   classical
-  have : IsIntegral VX.toScheme :=
+  have : AlgebraicGeometry.IsIntegral VX.toScheme :=
     (inferInstance : IsCurve k VX.structureMap).toIsVariety.toIsIntegral
-  have : IsIntegral VY.toScheme :=
+  have : AlgebraicGeometry.IsIntegral VY.toScheme :=
     (inferInstance : IsCurve k VY.structureMap).toIsVariety.toIsIntegral
   let : IsNormal VX.toScheme := isNormal_of_isRegular _ hXreg
   let : IsNormal VY.toScheme := isNormal_of_isRegular _ hYreg
@@ -678,15 +680,15 @@ private theorem exists_chain_aux (p : ℕ) [Fact p.Prime] [CharP k p] (VX VY : V
     VY.toScheme.functionField VX.toScheme.functionField htrKX
   have hgex : ∀ i : Fin n, ∃ g : Over.mk (V i.castSucc).structureMap ⟶
       Over.mk (V i.succ).structureMap,
-      ∃ _ : IsDominant g.left, functionFieldMap g.left = (ψ i).toRingHom := fun i =>
+      ∃ _ : AlgebraicGeometry.IsDominant g.left, functionFieldMap g.left = (ψ i).toRingHom := fun i =>
     exists_dominant_functionFieldMap_eq _ _ (hV i.castSucc) (hV i.succ).1 (hV i.succ).2.1 (ψ i)
   choose g hgdom hgff using hgex
   have hwex : ∀ i : Fin (n + 1), ∃ w : Over.mk (V i).structureMap ⟶ Over.mk VY.structureMap,
-      ∃ _ : IsDominant w.left, functionFieldMap w.left = (θ i).toRingHom := fun i =>
+      ∃ _ : AlgebraicGeometry.IsDominant w.left, functionFieldMap w.left = (θ i).toRingHom := fun i =>
     exists_dominant_functionFieldMap_eq _ _ (hV i) inferInstance inferInstance (θ i)
   choose w hwdom hwff using hwex
   obtain ⟨e, hedom, heff⟩ : ∃ e : Over.mk VX.structureMap ⟶ Over.mk (V 0).structureMap,
-      ∃ _ : IsDominant e.left, functionFieldMap e.left = ε.toAlgHom.toRingHom :=
+      ∃ _ : AlgebraicGeometry.IsDominant e.left, functionFieldMap e.left = ε.toAlgHom.toRingHom :=
     exists_dominant_functionFieldMap_eq _ _ ⟨inferInstance, inferInstance, hXreg⟩ (hV 0).1
       (hV 0).2.1 ε.toAlgHom
   refine ⟨n, fun i => ⟨Over.mk (V i).structureMap, (hV i).1, (hV i).2.1, (hV i).2.2⟩,
@@ -724,11 +726,11 @@ morphism `f` of proper nonsingular curves over `k` whose extension of function f
 inseparable factors as a chain of proper nonsingular curves over `k` in which every step has
 degree `p` and induces an inseparable extension of function fields. -/
 @[stacks 0CCX "the factorization into steps of degree p"]
-theorem exists_chain_isInseparableDegreePrime (p : ℕ) [Fact p.Prime] [CharP k p] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY]
+theorem exists_chain_isInseparableDegreePrime (p : ℕ) [Fact p.Prime] [CharP k p] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
-    (f : Over.mk pX ⟶ Over.mk pY) [IsDominant f.left]
+    (f : Over.mk pX ⟶ Over.mk pY) [AlgebraicGeometry.IsDominant f.left]
     (hpure : letI : Algebra Y.functionField X.functionField :=
         (functionFieldMap f.left).toAlgebra
       IsPurelyInseparable Y.functionField X.functionField) :
@@ -738,8 +740,8 @@ theorem exists_chain_isInseparableDegreePrime (p : ℕ) [Fact p.Prime] [CharP k 
       (e : Over.mk pX ⟶ (Z 0).obj),
       IsIso e ∧ IsIso (w (Fin.last n)) ∧ e ≫ w 0 = f ∧
       (∀ i : Fin n, g i ≫ w i.succ = w i.castSucc) ∧
-      ∀ i : Fin n, ∃ hdom : IsDominant (g i).left,
-        letI : IsDominant (g i).left := hdom
+      ∀ i : Fin n, ∃ hdom : AlgebraicGeometry.IsDominant (g i).left,
+        letI : AlgebraicGeometry.IsDominant (g i).left := hdom
         letI : Algebra (Z i.succ).obj.left.functionField
             (Z i.castSucc).obj.left.functionField := (functionFieldMap (g i).left).toAlgebra
         Module.finrank (Z i.succ).obj.left.functionField
@@ -752,3 +754,4 @@ theorem exists_chain_isInseparableDegreePrime (p : ℕ) [Fact p.Prime] [CharP k 
 end AlgebraicGeometry
 
 end
+end Stacks

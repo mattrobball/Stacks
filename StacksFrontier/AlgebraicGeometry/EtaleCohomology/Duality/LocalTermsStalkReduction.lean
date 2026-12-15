@@ -40,7 +40,7 @@ groups at places at infinity govern them. The per-place bounds of the hypothesis
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Matrix
 
 universe u
@@ -70,7 +70,7 @@ variable {Λ : Type} [CommRing Λ]
 stalks at all geometric points are killed by `c` is killed by `c`: the cokernel of `c • 𝟙` is
 computed stalkwise, so its projection is invertible on every stalk, hence invertible. -/
 theorem nsmul_id_eq_zero_of_forall_sheafFiber {X : Scheme.{u}} (F : EtaleModules.{u, 0} Λ X)
-    (c : ℕ) (h : ∀ s : GeometricPoint X,
+    (c : ℕ) (h : ∀ s : AlgebraicGeometry.GeometricPoint X,
       c • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj F) = 0) :
     c • 𝟙 F = 0 := by
   have hπ : IsIso (cokernel.π (c • 𝟙 F)) := by
@@ -88,7 +88,7 @@ theorem nsmul_id_eq_zero_of_forall_sheafFiber {X : Scheme.{u}} (F : EtaleModules
 /-- If `c` kills the stalk of `G` at a geometric point, it kills the stalk there of the cokernel
 of any morphism to `G`. -/
 theorem nsmul_id_sheafFiber_cokernel_eq_zero {X : Scheme.{u}} {F G : EtaleModules.{u, 0} Λ X}
-    (ψ : F ⟶ G) (c : ℕ) (s : GeometricPoint X)
+    (ψ : F ⟶ G) (c : ℕ) (s : AlgebraicGeometry.GeometricPoint X)
     (h : c • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj G) = 0) :
     c • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj
       (cokernel ψ)) = 0 := by
@@ -106,7 +106,7 @@ in the image of an open immersion `j : U ⟶ X` is a stalk of `j⁻¹ Q`; so it 
 does. -/
 theorem isZero_sheafFiber_of_isZero_inverseImage {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (Q : EtaleModules.{u, 0} Λ X)
-    (hQ : IsZero ((etaleModuleInverseImage.{u, 0} Λ j).obj Q)) (s : GeometricPoint X)
+    (hQ : IsZero ((etaleModuleInverseImage.{u, 0} Λ j).obj Q)) (s : AlgebraicGeometry.GeometricPoint X)
     (hs : s.hom.base default ∈ Set.range j.base) :
     IsZero (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj Q) := by
   have hsub : Set.range s.hom.base ⊆ Set.range j.base := by
@@ -117,12 +117,12 @@ theorem isZero_sheafFiber_of_isZero_inverseImage {U X : Scheme.{u}} (j : U ⟶ X
   let e := (etaleModuleInverseImageSheafFiberIso.{u, 0} (Λ := Λ) j t).app Q
   refine (Functor.map_isZero ((Scheme.pointSmallEtale t).sheafFiber (A := ModuleCat.{u + 1} Λ))
     hQ).of_iso ?_
-  let i₁ : ((Scheme.pointSmallEtale (t ≫ j)).ulift.{u + 1}).sheafFiber
+  let i₁ : ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale (t ≫ j)))).sheafFiber
       (A := ModuleCat.{u + 1} Λ) ≅ (Scheme.pointSmallEtale (t ≫ j)).sheafFiber :=
-    GrothendieckTopology.Point.sheafFiberUliftNatIso _ _
-  let i₂ : ((Scheme.pointSmallEtale t).ulift.{u + 1}).sheafFiber
+    CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso _ _
+  let i₂ : ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale t))).sheafFiber
       (A := ModuleCat.{u + 1} Λ) ≅ (Scheme.pointSmallEtale t).sheafFiber :=
-    GrothendieckTopology.Point.sheafFiberUliftNatIso _ _
+    CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso _ _
   exact (i₁.app Q).symm ≪≫ e.symm ≪≫ i₂.app _
 
 /-- Over the open `U`, the cokernel of `j_! G ⟶ j_* G` vanishes. -/
@@ -144,7 +144,7 @@ end Stalks
 lying over a point of `U`, `c` kills the stalks of `j_* G` and of `R¹j_* G`. -/
 public def BoundaryStalksKilledBy {Λ : Type} [CommRing Λ] {U Y : Scheme.{u}} (j : U ⟶ Y)
     (G : EtaleModules.{u, 0} Λ U) (c : ℕ) : Prop :=
-  ∀ s : GeometricPoint Y, s.hom.base default ∉ Set.range j.base →
+  ∀ s : AlgebraicGeometry.GeometricPoint Y, s.hom.base default ∉ Set.range j.base →
     c • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj
       ((etaleModuleDirectImage.{u, 0} Λ j).obj G)) = 0 ∧
     c • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).obj
@@ -219,22 +219,22 @@ at infinity, with absolute Galois group an inertia group of that place; so they 
 the inertia groups of the places over one of them are conjugate. This proposition is not
 registered and is not a hypothesis of any registered statement. -/
 public def LAdicSheaf.LocalTermsBoundaryStalkInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Finite k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] (p : ℕ) [Fact p.Prime] [CharP k p] (_ : ℓ ≠ p)
     (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (V.obj.residueField (genericPoint V.obj)) L]
@@ -242,19 +242,19 @@ public def LAdicSheaf.LocalTermsBoundaryStalkInput : Prop :=
     [Algebra L Ω] [Algebra (V.obj.residueField (genericPoint V.obj)) Ω]
     [IsScalarTower (V.obj.residueField (genericPoint V.obj)) L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic (V.obj.residueField (genericPoint V.obj)) Ω]
-    (r : ℕ) (ρ₀ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀),
     ∃ (m : ℕ) (I : Fin m → Subgroup Gal(L / V.obj.residueField (genericPoint V.obj))),
       (∀ i, LAdicSheaf.IsBoundaryInertia V.obj ℓ L (I i)) ∧
       ∀ e : ℕ, (∀ i, InertiaLevelsKilledBy (I i)
-          (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) →
+          (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) →
         ∀ n : ℕ, BoundaryStalksKilledBy (fieldBaseChangeMap j.obj.hom kbar)
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
               (LAdicSheaf.etaleLevel B V ℓ (representationLAdicSheaf B V
-                ((algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
+                ((AlgebraicGeometry.algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
                   (V.obj.fromSpecResidueField (genericPoint V.obj)))
                 (canonicalFiniteLocallyConstantAbelianSheafEquivalence B V _) ρ₀ hρ₀) n))
           (ℓ ^ e)
@@ -272,7 +272,7 @@ theorem LAdicSheaf.localTermsStalkInput_of_localTermsBoundaryStalkInput
     L Ω i20 i21 i22 i23 i24 i25 i26 i27 i28 r ρ₀ hρ₀ hplace
   obtain ⟨m, I, hI, hbd⟩ := h B V ℓ k f j kbar p hℓp L Ω r ρ₀ hρ₀
   have hex : ∀ i, ∃ e : ℕ, InertiaLevelsKilledBy (I i)
-      (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
+      (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
     intro i
     obtain ⟨A, _, _, _, _, _, _, _, P, _, _, hℓA, hA, hIP⟩ := hI i
     obtain ⟨e, he⟩ := hplace A P hℓA hA

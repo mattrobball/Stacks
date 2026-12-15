@@ -12,24 +12,26 @@ spectrum of `(S₁ ⧸ J S₁)[1/h']` is an étale neighbourhood of `y₀` in `T
 `AlgebraicGeometry.Stack.LiftingAffinesLocal.exists_awayQuotient_open`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.LiftingAffinesLocal
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The open `Spec (S₁ ⧸ J S₁)[1/h']` of `T₀`.** For a localization `λ : Γ(T₀) → S₁ ⧸ J S₁` away
 from `d`, compatible with `T₀ ⟶ Y_w`, and `h'` outside the prime of a point `y₀` of `T₀` with
 `d ∉ 𝔭_{y₀}`, the spectrum of `(S₁ ⧸ J S₁)[1/h']` maps to `T₀` by an étale morphism through
 `y₀`, over `Y_w`. -/
 theorem exists_awayQuotient_open {V Yw T₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] (c : Yw ⟶ V)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] (c : Yw ⟶ V)
     (π : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) ⟶ Γ((BigFppfOver.toScheme B S hS).obj Yw, ⊤))
     (hπc : ((BigFppfOver.toScheme B S hS).map c).appTop = π) (hπ : Function.Surjective π.hom)
     (κ : T₀ ⟶ Yw) (S₁ : Type u) [CommRing S₁] [Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) S₁]
@@ -55,7 +57,7 @@ theorem exists_awayQuotient_open {V Yw T₀ : BigFppfOver B S hS}
   have h0 : (BigFppfOver.awayQuotientOf π S₁ h' lam).comp
       ((BigFppfOver.toScheme B S hS).map (κ ≫ c)).appTop.hom =
       algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) _ := by
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, hπc,
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, hπc,
       ← RingHom.comp_assoc]
     exact BigFppfOver.awayQuotientOf_comp_comp π hπ S₁ h' lam _ hlam
   have hex := BigFppfOver.exists_isPrime_comap_awayQuotientOf π S₁ h' lam d hloc _ hd hh'
@@ -70,3 +72,4 @@ theorem exists_awayQuotient_open {V Yw T₀ : BigFppfOver B S hS}
 end AlgebraicGeometry.Stack.LiftingAffinesLocal
 
 end
+end Stacks

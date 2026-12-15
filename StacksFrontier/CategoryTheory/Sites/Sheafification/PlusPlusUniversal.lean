@@ -32,6 +32,7 @@ not change, so they stay as they are; the registrations below are the ones that 
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00WH "the lift `γ : F^{++} ⟶ Q` of a map `η : F ⟶ Q` into a sheaf"
   CategoryTheory.GrothendieckTopology.sheafifyLift
 add_to_stacks 00WH "the lift factors `η` through the canonical map `F ⟶ F^{++}`"
@@ -40,22 +41,24 @@ add_to_stacks 00WH "the lift is the unique such factorization"
   CategoryTheory.GrothendieckTopology.sheafifyLift_unique
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 universe w' w v u
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-variable {D : Type w} [Category.{w'} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
+variable {D : Type w} [CategoryTheory.Category.{w'} D]
 variable [∀ (P : Cᵒᵖ ⥤ D) (X : C) (S : J.Cover X), HasMultiequalizer (S.index P)]
   [∀ X : C, HasColimitsOfShape (J.Cover X)ᵒᵖ D]
 
 /-- Every map `η : P ⟶ Q` from a presheaf to a sheaf factors uniquely through the canonical map
 `P ⟶ P^{++}` (`J.toSheafify P`). -/
 @[stacks 00WH]
-theorem existsUnique_toSheafify_comp {P Q : Cᵒᵖ ⥤ D} (hQ : Presheaf.IsSheaf J Q) (η : P ⟶ Q) :
+theorem existsUnique_toSheafify_comp {P Q : Cᵒᵖ ⥤ D} (hQ : CategoryTheory.Presheaf.IsSheaf J Q) (η : P ⟶ Q) :
     ∃! γ : J.sheafify P ⟶ Q, J.toSheafify P ≫ γ = η :=
   ⟨J.sheafifyLift η hQ, J.toSheafify_sheafifyLift η hQ,
     fun γ h => J.sheafifyLift_unique η hQ γ h⟩
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

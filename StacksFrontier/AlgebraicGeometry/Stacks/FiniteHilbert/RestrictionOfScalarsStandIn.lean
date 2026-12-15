@@ -24,15 +24,17 @@ over `U` as soon as the restriction of scalars is.
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
 
 /-- For every degree-`d` finite locally free cover `q : Z ⟶ U` of the big fppf site of `S`, every
 algebraic space `W` over `Z` and every presentation `w` of `W` over the site of `U`, the space of
@@ -43,13 +45,13 @@ theorem restrictionOfScalarsIsAlgebraicSpace_of_isAlgebraicSpace_restrictionOfSc
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) d →
       ∀ (W : (BigFppfOver B (B.inclusion.obj Z.left) Z.left.property)ᵒᵖ ⥤ Type u)
         (hW : IsAlgebraicSpace B (B.inclusion.obj Z.left) Z.left.property W)
-        (w : (OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
+        (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
           yoneda.obj (Over.mk q.left :
             BigFppfOver B (B.inclusion.obj U.left) U.left.property)),
         IsAlgebraicSpace B (B.inclusion.obj U.left) U.left.property
           (Space.restrictionOfScalars B (B.inclusion.obj U.left) U.left.property
             (Space.SectionSpaceRestriction.toCover B (B.inclusion.obj U.left) U.left.property
-              (Over.mk q.left) ((OverShriek.relocalizePresheafFunctor q.left).obj W)
+              (Over.mk q.left) ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W)
               (Space.isAlgebraicSpace_relocalizePresheaf B (B.inclusion.obj U.left)
                 U.left.property (Over.mk q.left) W hW) w)
             (Space.SectionSpaceRestriction.toBase B (B.inclusion.obj U.left) U.left.property
@@ -58,15 +60,15 @@ theorem restrictionOfScalarsIsAlgebraicSpace_of_isAlgebraicSpace_restrictionOfSc
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) d →
       ∀ (W : (BigFppfOver B (B.inclusion.obj Z.left) Z.left.property)ᵒᵖ ⥤ Type u),
         IsAlgebraicSpace B (B.inclusion.obj Z.left) Z.left.property W →
-        ∀ (w : (OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
+        ∀ (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
             yoneda.obj (Over.mk q.left :
               BigFppfOver B (B.inclusion.obj U.left) U.left.property)),
           IsAlgebraicSpace B (B.inclusion.obj U.left) U.left.property
             (Space.sectionSpace B (B.inclusion.obj U.left) U.left.property (Over.mk q.left)
-              ((OverShriek.relocalizePresheafFunctor q.left).obj W) w) :=
+              ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W) w) :=
   fun U Z q hq W hW w ↦ Space.isAlgebraicSpace_of_iso B (B.inclusion.obj U.left) U.left.property
     (Space.restrictionOfScalarsIsoSectionSpace B (B.inclusion.obj U.left) U.left.property
-      (Over.mk q.left) ((OverShriek.relocalizePresheafFunctor q.left).obj W)
+      (Over.mk q.left) ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W)
       (Space.isAlgebraicSpace_relocalizePresheaf B (B.inclusion.obj U.left) U.left.property
         (Over.mk q.left) W hW) w)
     (h U Z q hq W hW w)
@@ -74,3 +76,4 @@ theorem restrictionOfScalarsIsAlgebraicSpace_of_isAlgebraicSpace_restrictionOfSc
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -49,70 +49,70 @@ universe u r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  (X : B.Scheme) (U : SmallEtale B X.obj X.property)
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  (X : B.Scheme) (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
 
 /-- The inverse image of sheaves of `Λ`-modules along the structure morphism of an étale object
 `U` of the small étale site of `X`. -/
-public abbrev smallEtaleModuleInverseImage :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) ⥤
-      Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+public abbrev _root_.Stacks.AlgebraicGeometry.smallEtaleModuleInverseImage :
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) ⥤
+      Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
         (ModuleCat.{max (u + 1) r} Λ) :=
-  (smallEtaleBaseChange B U.obj.hom).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
-    (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+  (Stacks.AlgebraicGeometry.smallEtaleBaseChange B U.obj.hom).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
 
 /-- Restriction of sheaves of `Λ`-modules along `U ⟶ X` is isomorphic to the inverse image along
 the structure morphism of `U`. -/
-public def moduleRestrictionIsoSmallInverseImage :
-    smallEtaleModuleInverseImage B Λ X U ≅
-      moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ :=
-  smallInverseImageIsoPostcomposePushforward B U.obj.hom (ModuleCat.{max (u + 1) r} Λ)
+public def _root_.Stacks.AlgebraicGeometry.moduleRestrictionIsoSmallInverseImage :
+    Stacks.AlgebraicGeometry.smallEtaleModuleInverseImage B Λ X U ≅
+      Stacks.AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ :=
+  Stacks.AlgebraicGeometry.smallInverseImageIsoPostcomposePushforward B U.obj.hom (ModuleCat.{max (u + 1) r} Λ)
 
 section Exactness
 
-variable [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+variable [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- Restriction of sheaves of modules along `U ⟶ X` preserves finite colimits. -/
-public instance moduleRestriction_preservesFiniteColimits :
-    PreservesFiniteColimits (moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ) :=
-  haveI : PreservesFiniteColimits (smallEtaleModuleInverseImage B Λ X U) :=
-    preservesFiniteColimits_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
-  preservesFiniteColimits_of_natIso (moduleRestrictionIsoSmallInverseImage B Λ X U)
+public instance _root_.Stacks.AlgebraicGeometry.moduleRestriction_preservesFiniteColimits :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ) :=
+  haveI : PreservesFiniteColimits (Stacks.AlgebraicGeometry.smallEtaleModuleInverseImage B Λ X U) :=
+    Stacks.AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
+  preservesFiniteColimits_of_natIso (Stacks.AlgebraicGeometry.moduleRestrictionIsoSmallInverseImage B Λ X U)
 
 /-- Restriction of sheaves of modules along `U ⟶ X` preserves finite limits. -/
-public instance moduleRestriction_preservesFiniteLimits :
-    PreservesFiniteLimits (moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ) :=
-  haveI : PreservesFiniteLimits (smallEtaleModuleInverseImage B Λ X U) :=
-    preservesFiniteLimits_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
-  preservesFiniteLimits_of_natIso (moduleRestrictionIsoSmallInverseImage B Λ X U)
+public instance _root_.Stacks.AlgebraicGeometry.moduleRestriction_preservesFiniteLimits :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ) :=
+  haveI : PreservesFiniteLimits (Stacks.AlgebraicGeometry.smallEtaleModuleInverseImage B Λ X U) :=
+    Stacks.AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
+  preservesFiniteLimits_of_natIso (Stacks.AlgebraicGeometry.moduleRestrictionIsoSmallInverseImage B Λ X U)
 
 /-- Restriction of sheaves of modules along `U ⟶ X` is additive. -/
-public instance moduleRestriction_additive :
-    (moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ).Additive :=
-  haveI : (smallEtaleModuleInverseImage B Λ X U).Additive :=
-    additive_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
-  Functor.additive_of_iso (moduleRestrictionIsoSmallInverseImage B Λ X U)
+public instance _root_.Stacks.AlgebraicGeometry.moduleRestriction_additive :
+    (Stacks.AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U Λ).Additive :=
+  haveI : (Stacks.AlgebraicGeometry.smallEtaleModuleInverseImage B Λ X U).Additive :=
+    Stacks.AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat B U.obj.hom Λ
+  Functor.additive_of_iso (Stacks.AlgebraicGeometry.moduleRestrictionIsoSmallInverseImage B Λ X U)
 
 /-- Extension by zero of sheaves of modules preserves finite colimits. -/
-public instance moduleExtensionByZero_preservesFiniteColimits :
-    PreservesFiniteColimits (moduleExtensionByZero.{u, r} B X.obj X.property U Λ) :=
+public instance _root_.Stacks.AlgebraicGeometry.moduleExtensionByZero_preservesFiniteColimits :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U Λ) :=
   haveI : PreservesColimitsOfSize.{0, 0}
-      (moduleExtensionByZero.{u, r} B X.obj X.property U Λ) :=
-    (moduleExtensionByZeroAdjunction B X.obj X.property U Λ).leftAdjoint_preservesColimits
+      (Stacks.AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U Λ) :=
+    (Stacks.AlgebraicGeometry.moduleExtensionByZeroAdjunction B X.obj X.property U Λ).leftAdjoint_preservesColimits
   inferInstance
 
 /-- Extension by zero of sheaves of modules is additive. -/
-public instance moduleExtensionByZero_additive :
-    (moduleExtensionByZero.{u, r} B X.obj X.property U Λ).Additive :=
+public instance _root_.Stacks.AlgebraicGeometry.moduleExtensionByZero_additive :
+    (Stacks.AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U Λ).Additive :=
   haveI := preservesBinaryBiproducts_of_preservesBinaryCoproducts
-    (moduleExtensionByZero.{u, r} B X.obj X.property U Λ)
+    (Stacks.AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U Λ)
   Functor.additive_of_preservesBinaryBiproducts _
 
 end Exactness
@@ -125,20 +125,20 @@ open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 section
 
-variable (X : B.Scheme) (U : SmallEtale B X.obj X.property)
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+variable (X : B.Scheme) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (ModuleCat.{max (u + 1) r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
 
 omit [IsNoetherianRing Λ] in
@@ -147,19 +147,19 @@ site of `X`. If a complex `K` of étale sheaves of `Λ`-modules on `X` lies in `
 then its restriction `K|_U` lies in `D_c(U_étale, Λ)`. -/
 @[stacks 095X "part (1)"]
 public theorem isConstructible_derivedRestriction
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsConstructible B X Λ K) :
     IsConstructible B U.obj.left Λ
-      ((moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U
+      ((AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U
         Λ).mapDerivedCategory.obj K) := by
   intro i
-  refine isConstructibleModuleSheaf_congr B Λ U.obj.left
-    (((moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U
-      Λ).mapDerivedCategoryCompHomologyFunctorIso i).app K).symm ?_
-  exact isConstructibleModuleSheaf_congr B Λ U.obj.left
-    ((moduleRestrictionIsoSmallInverseImage B Λ X U).app _)
-    (isConstructibleModuleSheaf_pullback B Λ U.obj.hom _ (hK i))
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ U.obj.left
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (AlgebraicGeometry.moduleRestriction.{u, r, max (u + 1) r} B X.obj X.property U
+      Λ) i)).app K).symm ?_
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ U.obj.left
+    ((AlgebraicGeometry.moduleRestrictionIsoSmallInverseImage B Λ X U).app _)
+    (AlgebraicGeometry.isConstructibleModuleSheaf_pullback B Λ U.obj.hom _ (hK i))
 
 /-- Let `Λ` be a Noetherian ring, let `X` be a scheme and let `U` be an object of the small étale
 site of `X` whose structure morphism `j : U ⟶ X` is quasi-compact and quasi-separated. If a complex
@@ -169,16 +169,16 @@ site of `X` whose structure morphism `j : U ⟶ X` is quasi-compact and quasi-se
 public theorem isConstructible_derivedModuleExtensionByZero
     (hqc : QuasiCompact (B.inclusion.map U.obj.hom))
     (hqs : QuasiSeparated (B.inclusion.map U.obj.hom))
-    (M : DerivedCategory (Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (M : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hM : IsConstructible B U.obj.left Λ M) :
     IsConstructible B X Λ
-      ((moduleExtensionByZero.{u, r} B X.obj X.property U Λ).mapDerivedCategory.obj M) := by
+      ((AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U Λ).mapDerivedCategory.obj M) := by
   intro i
-  refine isConstructibleModuleSheaf_congr B Λ X
-    (((moduleExtensionByZero.{u, r} B X.obj X.property U
-      Λ).mapDerivedCategoryCompHomologyFunctorIso i).app M).symm ?_
-  exact isConstructibleModuleSheaf_moduleExtensionByZero B Λ X U hqc hqs _ (hM i)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (AlgebraicGeometry.moduleExtensionByZero.{u, r} B X.obj X.property U
+      Λ) i)).app M).symm ?_
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_moduleExtensionByZero B Λ X U hqc hqs _ (hM i)
 
 end
 

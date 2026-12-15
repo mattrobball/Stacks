@@ -109,11 +109,13 @@ instance search.
 * [Stacks Project, Tag 09PL](https://stacks.math.columbia.edu/tag/09PL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open TensorProduct CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open TensorProduct _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v w
 
@@ -753,3 +755,4 @@ end ResolutionComparison
 end DividedPowers.TateResolution
 
 end
+end Stacks

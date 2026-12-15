@@ -84,12 +84,12 @@ theorem laumonFourierFamilyLevelIsogenyInput : LaumonFourierFamilyLevelIsogenyIn
     hσO jg V' jV'
   have : ConnectedSpace (Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS).obj :=
     inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial (Polynomial k')))))
-  have := compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z
   have pK := (Stacks.ArtinSchreier.nonempty_finiteEtaleFiber_cover k'
     (Polynomial.C Polynomial.X * Polynomial.X : Polynomial (Polynomial k')) z).some
   have p₀' := (Stacks.ArtinSchreier.nonempty_finiteEtaleFiber_cover k'
     (Polynomial.X : Polynomial k') (affineLineOrigin k')).some
-  have hj := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  have hj := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (Stacks.ArtinSchreier.affineLineStructureMap k')
   have hσK := continuous_restrictScalarsRep_laumonFourierFamilyRep k' b ψ' n a z p₀ σ₁ hσ₁
   have hτO := isOpen_ker_map_laumonFourierTwistModel k' ψ' z pK σO hσO

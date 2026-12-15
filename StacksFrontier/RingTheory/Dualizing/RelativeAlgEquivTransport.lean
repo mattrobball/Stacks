@@ -39,10 +39,11 @@ adjoints from the single comparison for restriction of scalars.
 * [Stacks Project, Tag 0E2F](https://stacks.math.columbia.edu/tag/0E2F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -234,3 +235,4 @@ end RelativeExistence
 end Dualizing
 
 end
+end Stacks

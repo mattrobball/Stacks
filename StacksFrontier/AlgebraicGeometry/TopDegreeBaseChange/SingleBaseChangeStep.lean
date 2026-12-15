@@ -94,7 +94,7 @@ same wall.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 open Stacks.Cohomology.DerivedBaseChange (derivedPullbackCompIsoLeft)

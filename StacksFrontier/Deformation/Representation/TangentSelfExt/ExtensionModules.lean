@@ -20,7 +20,8 @@ along the augmentation of a square-zero extension.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Deformation
 
 attribute [local instance] HasDerivedCategory.standard
@@ -791,3 +792,4 @@ theorem squareZero_pair_kernelMap_naturality
           rw [hlg, hlg, hs, hs, map_add, map_smul, map_smul]
 
 end Deformation
+end Stacks

@@ -29,9 +29,10 @@ Its components are indexed by the lifts of the geometric point.
 * [Stacks Project, Section 59, finite pushforward](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing
 
 universe u
 
@@ -230,3 +231,4 @@ public theorem finite_baseChange_strictHenselization_decomposition
 end AlgebraicGeometry
 
 end
+end Stacks

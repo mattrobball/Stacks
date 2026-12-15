@@ -34,6 +34,7 @@ that `X` is quasi-compact (`IsClosed.isCompact`), and the second only that the o
 and the morphism affine (`AlgebraicGeometry.IsAffineOpen.preimage`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,11 +42,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A downward directed family of closed subsets whose intersection lies in an open set has a
 member lying in that open set**, in a quasi-compact space. -/
 @[ega "0 2.1.3" "partial"]
-theorem _root_.CompactSpace.exists_subset_of_directed_iInter_subset {T : Type*}
+theorem _root_.Stacks.CompactSpace.exists_subset_of_directed_iInter_subset {T : Type*}
     [TopologicalSpace T] [CompactSpace T] {ι : Type*} [Nonempty ι] (Z : ι → Set T)
     (hZ : ∀ i, IsClosed (Z i)) (hdir : Directed (· ⊇ ·) Z) {U : Set T} (hU : IsOpen U)
     (h : ⋂ i, Z i ⊆ U) : ∃ i, Z i ⊆ U := by
@@ -55,32 +57,33 @@ theorem _root_.CompactSpace.exists_subset_of_directed_iInter_subset {T : Type*}
 
 /-- **EGA I 7.2.5, the compactness step.**  For a quasi-compact scheme `X`, a downward directed
 family of closed subsets whose intersection lies in an open `U` has a member lying in `U`. -/
-theorem Scheme.exists_subset_of_directed_iInter_subset (X : Scheme.{u}) [CompactSpace X]
+theorem Scheme.exists_subset_of_directed_iInter_subset (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     {ι : Type*} [Nonempty ι] (Z : ι → Set X) (hZ : ∀ i, IsClosed (Z i))
     (hdir : Directed (· ⊇ ·) Z) (U : X.Opens) (h : ⋂ i, Z i ⊆ U) : ∃ i, Z i ⊆ U :=
   CompactSpace.exists_subset_of_directed_iInter_subset Z hZ hdir U.isOpen h
 
 /-- **A scheme with an affine morphism to `X` landing in an affine open of `X` is affine.**  In
 particular a closed subscheme of `X` whose underlying set lies in an affine open is affine. -/
-theorem isAffine_of_range_subset_isAffineOpen {Z X : Scheme.{u}} (i : Z ⟶ X) [IsAffineHom i]
-    {U : X.Opens} (hU : IsAffineOpen U) (h : Set.range i.base ⊆ U) : IsAffine Z := by
+theorem isAffine_of_range_subset_isAffineOpen {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsAffineHom i]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (h : Set.range i.base ⊆ U) : AlgebraicGeometry.IsAffine Z := by
   have hpre : i ⁻¹ᵁ U = ⊤ := eq_top_iff.mpr fun z _ ↦ h ⟨z, rfl⟩
-  have htop : IsAffineOpen (⊤ : Z.Opens) := hpre ▸ hU.preimage i
-  have : IsAffine (⊤ : Z.Opens).toScheme := htop
-  exact IsAffine.of_isIso Z.topIso.inv
+  have htop : AlgebraicGeometry.IsAffineOpen (⊤ : Z.Opens) := hpre ▸ hU.preimage i
+  have : AlgebraicGeometry.IsAffine (⊤ : Z.Opens).toScheme := htop
+  exact AlgebraicGeometry.IsAffine.of_isIso Z.topIso.inv
 
 /-- **A downward directed family of closed subschemes meeting inside an affine open has an affine
 member.**  For a quasi-compact scheme `X` and closed immersions `i a : Z a ⟶ X` whose images
 form a downward directed family with intersection inside an affine open `U`, some `Z a` is
 affine. -/
-theorem Scheme.exists_isAffine_of_directed (X : Scheme.{u}) [CompactSpace X] {ι : Type*}
-    [Nonempty ι] {Z : ι → Scheme.{u}} (i : ∀ a, Z a ⟶ X) [∀ a, IsClosedImmersion (i a)]
-    (hdir : Directed (· ⊇ ·) fun a ↦ Set.range (i a).base) {U : X.Opens} (hU : IsAffineOpen U)
-    (h : ⋂ a, Set.range (i a).base ⊆ U) : ∃ a, IsAffine (Z a) := by
-  obtain ⟨a, ha⟩ := X.exists_subset_of_directed_iInter_subset _
-    (fun a ↦ (i a).isClosedEmbedding.isClosed_range) hdir U h
+theorem Scheme.exists_isAffine_of_directed (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] {ι : Type*}
+    [Nonempty ι] {Z : ι → AlgebraicGeometry.Scheme.{u}} (i : ∀ a, Z a ⟶ X) [∀ a, AlgebraicGeometry.IsClosedImmersion (i a)]
+    (hdir : Directed (· ⊇ ·) fun a ↦ Set.range (i a).base) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (h : ⋂ a, Set.range (i a).base ⊆ U) : ∃ a, AlgebraicGeometry.IsAffine (Z a) := by
+  obtain ⟨a, ha⟩ := (exists_subset_of_directed_iInter_subset X _
+    (fun a ↦ (i a).isClosedEmbedding.isClosed_range) hdir U h)
   exact ⟨a, isAffine_of_range_subset_isAffineOpen (i a) hU ha⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

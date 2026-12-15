@@ -92,18 +92,20 @@ of vanishing on the two sides are not yet identified.
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The residue field extension of a monomorphism -/
@@ -234,8 +236,8 @@ theorem exists_genericHenselianLocalRingHom_naturality_of_isIso
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hintX : IsIntegralSpace B S hS X) (hintY : IsIntegralSpace B S hS Y) (e : X ⟶ Y)
     [IsIso e] (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (ZX : PrimeDivisor B S hS X) (ZY : PrimeDivisor B S hS Y)
     (hZ : pointsMap B S hS X e (ZX.genericPoint B S hS X) = ZY.genericPoint B S hS Y) :
     ∃ (φ : ↥(ZY.genericHenselianLocalRing B S hS hY hdecY) →+*
@@ -255,3 +257,4 @@ theorem exists_genericHenselianLocalRingHom_naturality_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

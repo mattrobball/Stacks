@@ -30,13 +30,15 @@ topologies.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+variable (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
 
 /-- The object of the chosen big smooth category represented by `S`. -/
 public abbrev BigSmoothSite.base : B.category := ⟨S, hS⟩
@@ -52,7 +54,7 @@ category. -/
 public abbrev forget : BigSmoothOver B S hS ⥤ B.category := Over.forget (B.base S hS)
 
 /-- The canonical functor from the big smooth category over `S` to schemes. -/
-public abbrev toScheme : BigSmoothOver B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigSmoothOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   forget B S hS ⋙ ObjectProperty.ι _
 
 /-- A family in the big smooth category over `S` is covering precisely when its underlying family
@@ -71,7 +73,7 @@ end BigSmoothOver
 /-- The property of an object of the big smooth category over `S` that its underlying scheme is
 affine. -/
 public abbrev BigSmoothOver.IsAffineOver : ObjectProperty (BigSmoothOver B S hS) :=
-  fun X ↦ IsAffine ((BigSmoothOver.toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigSmoothOver.toScheme B S hS).obj X)
 
 /-- The big affine smooth category over `S`: the full subcategory of the big smooth category over
 `S` consisting of the objects whose underlying scheme is affine. -/
@@ -86,12 +88,12 @@ public abbrev inclusion : BigAffineSmooth B S hS ⥤ BigSmoothOver B S hS :=
   (BigSmoothOver.IsAffineOver B S hS).ι
 
 /-- The canonical functor from the big affine smooth category over `S` to schemes. -/
-public abbrev toScheme : BigAffineSmooth B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigAffineSmooth B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigSmoothOver.toScheme B S hS
 
 /-- The underlying scheme of an object of the big affine smooth category is affine. -/
 public instance isAffine_toScheme_obj (X : BigAffineSmooth B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- A family in the big affine smooth category is standard smooth when its underlying finite family
 of scheme morphisms is a standard smooth covering. -/
@@ -124,3 +126,4 @@ public abbrev topology : GrothendieckTopology (BigAffineSmooth B S hS) :=
 end BigAffineSmooth
 
 end AlgebraicGeometry
+end Stacks

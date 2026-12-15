@@ -86,13 +86,15 @@ proper scheme of dimension at most one over a field is.
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -191,7 +193,7 @@ morphism of base schemes to a family with the property is a base change of it, s
 property. -/
 theorem curvesProjectionOver_isFiberedInGroupoids_of_prop_of_hom
     (hP : ∀ {F G : CurveFamily B hZ}, (F ⟶ G) → P G → P F) :
-    (P.ι ⋙ curvesProjectionOver B hZ).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (P.ι ⋙ curvesProjectionOver B hZ)) where
   exists_lift f x hx := by
     obtain ⟨y, φ, hφ⟩ := (curvesFiberedCategory B hZ).property.exists_lift f x.obj hx
     refine ⟨⟨y, hP φ x.property⟩, ObjectProperty.homMk φ, ?_⟩
@@ -213,8 +215,8 @@ property `P` inherited along morphisms of families, as a category fibred in grou
 big fppf site of `Spec(ℤ)`. When `P` satisfies condition (o) it is an open substack of `Curves`,
 `AlgebraicGeometry.isOpenImmersion_curvesSubstackInclusion`. -/
 def curvesSubstack (hP : ∀ {F G : CurveFamily B hZ}, (F ⟶ G) → P G → P F) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (Stack.objectPropertySubcategory B integerBase hZ (curvesFiberedCategory B hZ).val P)
     (curvesProjectionOver_isFiberedInGroupoids_of_prop_of_hom hP)
 
@@ -235,18 +237,18 @@ theorem IsOpenCurvesLocus.exists_open_over (hP : IsOpenCurvesLocus B hZ P)
     (U : BigFppfOver B integerBase hZ) (y : BigFppfOver B U.left.obj U.left.property ⥤
         CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom) :
-    ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property, Nonempty (T ⟶ V) ↔ P (y.obj T) := by
   let T₀ : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 U.left)
   let G := y.obj T₀
   obtain ⟨W, hW, hWchar⟩ := hP G
   obtain ⟨V₀, j, hj, e, he⟩ : ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ G.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       ∃ e : yoneda.obj V ≅ W.toFunctor, e.hom ≫ W.ι = yoneda.map j := by
     have key : ∀ (U' : BigFppfOver B integerBase hZ) (W' : Subfunctor (yoneda.obj U')),
         Space.IsOpenSubspace B integerBase hZ W' →
         ∃ (V : BigFppfOver B integerBase hZ) (j : V ⟶ U'),
-          IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+          AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
           ∃ e : yoneda.obj V ≅ W'.toFunctor, e.hom ≫ W'.ι = yoneda.map j := by
       intro U' W' hW'
       let h := hW'.2.rep.isPullback (𝟙 (yoneda.obj U'))
@@ -262,7 +264,7 @@ theorem IsOpenCurvesLocus.exists_open_over (hP : IsOpenCurvesLocus B hZ P)
   let β : G.base ≅ U := eqToIso ((hb T₀).trans h₂)
   let V : BigFppfOver B U.left.obj U.left.property := Over.mk (j ≫ β.hom).left
   refine ⟨V, ?_, fun T => Iff.symm ?_⟩
-  · change IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
+  · change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
     rw [Functor.map_comp]
     infer_instance
   let t : T ⟶ T₀ := Over.homMk T.hom (by simp [T₀])
@@ -308,7 +310,7 @@ theorem IsOpenCurvesLocus.exists_open_over (hP : IsOpenCurvesLocus B hZ P)
     simp
   · rintro ⟨k⟩
     let l : (y.obj T).base ⟶ V₀ := Over.homMk (eqToHom (congrArg Comma.left (hb T)) ≫ k.left)
-      (by apply ObjectProperty.hom_ext; exact specULiftZIsTerminal.hom_ext _ _)
+      (by apply ObjectProperty.hom_ext; exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
     refine ⟨l, (cancel_mono β.hom).mp (Over.OverMorphism.ext ?_)⟩
     simp only [Over.comp_left]
     rw [hc, Over.eqToHom_left]
@@ -392,3 +394,4 @@ theorem isOpenImmersion_curvesSubstackInclusion_and_factors_iff
 end AlgebraicGeometry
 
 end
+end Stacks

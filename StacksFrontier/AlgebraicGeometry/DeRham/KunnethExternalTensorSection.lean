@@ -49,7 +49,7 @@ is the image of the pure tensor of the pullback-unit images of `x` along `pr₁`
 of the objectwise tensor product. -/
 theorem externalTensorSection_eq_tensorSheafUnit {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (F : P.Modules) (G : Q.Modules) {U : P.Opens} {V : Q.Opens} (x : Γ(F, U)) (y : Γ(G, V))
-    (W : (pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
+    (W : (Limits.pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) :
     externalTensorSection p q F G x y W hW₁ hW₂ =
       (PresheafOfModules.tensorSheafUnit

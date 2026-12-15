@@ -61,6 +61,7 @@ predicate of Tag 09PJ deliberately omits.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w t
@@ -656,3 +657,4 @@ private theorem homologyGrading_eq_quotientGrading {R : Type u} {B : Type w}
   exact Submodule.span_eq (R := R) (M := cycles d) (cyclesGrading ℬ d n)
 
 end DividedPowers.TateResolution
+end Stacks

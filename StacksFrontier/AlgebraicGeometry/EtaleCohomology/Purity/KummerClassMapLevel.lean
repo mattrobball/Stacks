@@ -95,21 +95,21 @@ omit [IsOpenImmersion j] in
 theorem map_kummerDivisorPullbackSection :
     (((smallEtalePushforwardAb j).rightDerived 1).map ((smallEtalePullbackAb j).map
         (rootsOfUnityPowMapForget U ℓ N N' hN))).hom.app
-        (op ((opensToEtale U).obj ⊤)) (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov) =
+        (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov) =
       kummerDivisorPullbackSection j N hN₀ hNU i hj hcov := by
   have h1 := map_rootsOfUnityPowMap_kummerDivisorSection j hN (NeZero.ne N) (NeZero.ne N') hN₀
     hN'₀ hN'U hNU i hj hcov
   have h2 := congrArg (fun φ => (((smallEtalePushforwardAb j).rightDerived 1).map φ).hom.app
-      (op ((opensToEtale U).obj ⊤)) (kummerDivisorSection j (NeZero.ne N') hN'₀ hN'U i hj hcov))
+      (op ((AlgebraicGeometry.opensToEtale U).obj ⊤)) (kummerDivisorSection j (NeZero.ne N') hN'₀ hN'U i hj hcov))
     (pullbackRootsOfUnityIso_inv_naturality j ℓ N N' hN hNU hN'U)
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp] at h2
   have h3 : (((smallEtalePushforwardAb j).rightDerived 1).map ((smallEtalePullbackAb j).map
-        (rootsOfUnityPowMap.{u, 0} U ℓ N N' hN))).hom.app (op ((opensToEtale U).obj ⊤))
+        (rootsOfUnityPowMap.{u, 0} U ℓ N N' hN))).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
         (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov) =
       (((smallEtalePushforwardAb j).rightDerived 1).map
-          (pullbackRootsOfUnityIso j N hNU).inv).hom.app (op ((opensToEtale U).obj ⊤))
+          (pullbackRootsOfUnityIso j N hNU).inv).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
         ((((smallEtalePushforwardAb j).rightDerived 1).map
-          (rootsOfUnityPowMap.{u, 0} U₀ ℓ N N' hN)).hom.app (op ((opensToEtale U).obj ⊤))
+          (rootsOfUnityPowMap.{u, 0} U₀ ℓ N N' hN)).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
           (kummerDivisorSection j (NeZero.ne N') hN'₀ hN'U i hj hcov)) := h2
   refine h3.trans ?_
   rw [h1]
@@ -150,7 +150,7 @@ theorem kummerClassMapAb_eq_precompPow_comp :
     (higherDirectImageInverseImageSectionMap_map_comp j 1 V.unop _ _)
   have hnat := NatTrans.naturality_apply (((smallEtalePushforwardAb j).rightDerived 1).map
     ((smallEtalePullbackAb j).map (rootsOfUnityPowMapForget U ℓ N N' hN))).hom
-    ((isTerminal_opensToEtale_top U).from V.unop).op
+    ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from V.unop).op
     (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov)
   rw [map_kummerDivisorPullbackSection j ℓ N N' hN hN₀ hNU hN'₀ hN'U i hj hcov] at hnat
   refine Eq.trans ?_ (congrArg (fun φ : (((smallEtalePushforwardAb j).rightDerived 1).obj
@@ -161,7 +161,7 @@ theorem kummerClassMapAb_eq_precompPow_comp :
         (op V.unop) => ConcreteCategory.hom φ
     ((((smallEtalePushforwardAb j).rightDerived 1).obj ((smallEtalePullbackAb j).obj
       (smallEtaleModuleSheafForgetAb (ZMod N') (rootsOfUnityModule.{u, 0} U N')))).obj.map
-        ((isTerminal_opensToEtale_top U).from V.unop).op
+        ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from V.unop).op
       (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov))) h2).symm
   refine Eq.trans ?_ (ConcreteCategory.comp_apply _ _ _).symm
   exact (congrArg (ConcreteCategory.hom (higherDirectImageInverseImageSectionMap j 1 V.unop
@@ -192,7 +192,7 @@ theorem twistNegOneModuleTransition_comp_kummerClassMapAb {k : Type u} [Field k]
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ kummerClassMapAb j N' hN'₀ hN'U i hj hcov
     ((sheafCompose (smallEtaleTopology U) (zmodRestrict.{u + 1} ℓ N N' hN)).obj G)) e1).trans ?_
-  exact moduleSheafHomMap_comp_higherDirectImageClassMap j 1 (isTerminal_opensToEtale_top U)
+  exact moduleSheafHomMap_comp_higherDirectImageClassMap j 1 (AlgebraicGeometry.isTerminal_opensToEtale_top U)
     (kummerDivisorPullbackSection j N' hN'₀ hN'U i hj hcov) t
 
 end Stacks.EtaleCohomology.Purity

@@ -97,10 +97,11 @@ isomorphism relation of flat lifts into equality of classes.
 * [Stacks Project, Tag 08M7](https://stacks.math.columbia.edu/tag/08M7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap reductionTensorMap
   multiplicationMap_tmul reductionTensorMap_tmul reductionTensorMap_epi)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -144,7 +145,7 @@ precomposition with the surjective reduction comparison `I ⊗_{O'} ℱ' ⟶ I �
 are `α·u(x)`, the action map of the second extension being the identity and `u` being
 `O'`-linear and compatible with the reductions. -/
 theorem yonedaExtension_f_comp_eq_of_fixedActionIdentity
-    (E E' : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E E' : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -196,7 +197,7 @@ The compatibility with the inclusions is automatic here, by
 `Deformation.ToposThickening.yonedaExtension_f_comp_eq_of_fixedActionIdentity`, so only the
 compatibility with the reductions remains — which is the isomorphism relation of flat lifts. -/
 theorem extensionClass_eq_iff_exists_iso_of_fixedActionIdentity
-    (E E' : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E E' : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -208,7 +209,7 @@ theorem extensionClass_eq_iff_exists_iso_of_fixedActionIdentity
         extensionClass F (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).obj
             hi.I) E' ↔
       ∃ κ : E.Z.left ≅ E'.Z.left, κ.hom ≫ E'.g = E.g := by
-  have h := (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum.{e}
+  have h := (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum.{e}
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O))
     ((structureRestrict i).obj F)
     ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
@@ -256,7 +257,7 @@ theorem isIso_idealTensorComparison_iff_isIso_canonicalFirstFactor :
   have hiso : IsIso (((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
       ((SheafOfModules.restrictScalars (ringMap i.fSharp)).obj F)).map
         (pullbackIdealIso t f' ht).hom) :=
-    Functor.isIso_map_of_isIso _ _ (pullbackIdealIso t f' ht).isIso_hom
+    CategoryTheory.Functor.isIso_map_of_isIso _ _ (pullbackIdealIso t f' ht).isIso_hom
   rw [hfac, isIso_comp_left_iff]
   exact isIso_tensor_pullbackBaseIdealMap_iff_isIso_canonicalFirstFactor i t f f' hi ht comm F
 
@@ -292,10 +293,10 @@ sequence `0 ⟶ I·ℱ' ⟶ ℱ' ⟶ i_*ℱ ⟶ 0` of the lift with its kernel t
 of the second factor. Its middle term is the lifted module and its reduction is the lift's own
 map to `i_*ℱ`. -/
 noncomputable def FlatLift.fixedActionExtension (A : FlatLift i f' hi F) :
-    Abelian.YonedaExtension ((structureRestrict i).obj F)
+    CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0 :=
-  Abelian.shortExactYonedaExtension
+  CategoryTheory.Abelian.shortExactYonedaExtension
     (shortExact_canonicalSecondFactor_comp_ι i hi F A.module' A.π A.idealProduct_comp A.shortExact
       (isIso_canonicalSecondFactor_flatLift i t f f' hi ht comm F hstrict hF A))
 
@@ -349,7 +350,7 @@ noncomputable def flatLiftOfFixedActionIdentity
     (hstrict : IsStrictPullbackIdealMap i t f f' hi ht comm)
     (hF : AlgebraicGeometry.SheafOfModules.IsFlat (reducedBaseModule i t f f' comm F))
     (hcff : IsIso (canonicalFirstFactor i t f f' hi ht comm F))
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -370,7 +371,7 @@ class of that extension.** Both have the same middle term and the same reduction
 the identity. -/
 theorem fixedActionExtensionClass_flatLiftOfFixedActionIdentity
     (hcff : IsIso (canonicalFirstFactor i t f f' hi ht comm F))
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -488,3 +489,4 @@ end Statement
 end Deformation.ToposThickening
 
 end
+end Stacks

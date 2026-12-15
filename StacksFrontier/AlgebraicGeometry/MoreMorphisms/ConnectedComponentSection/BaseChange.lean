@@ -40,6 +40,7 @@ fibre squares, whose comparison maps are the base-change maps of fibres.
 * [Stacks Project, Tag 055M](https://stacks.math.columbia.edu/tag/055M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -47,6 +48,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -62,25 +64,25 @@ private theorem connectedComponent_stableUnderGeneralization
 /-- The connected component of a point of a scheme carries a flat closed subscheme
 structure. -/
 private theorem exists_flat_closed_subscheme_of_connectedComponent
-    {X : Scheme.{u}} (x : X) :
-    ∃ I : X.IdealSheafData, Flat I.subschemeι ∧
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    ∃ I : X.IdealSheafData, AlgebraicGeometry.Flat I.subschemeι ∧
       I.support = ⟨connectedComponent x, isClosed_connectedComponent⟩ :=
   (support_bijOn_flat_closedImmersions X).surjOn (connectedComponent_stableUnderGeneralization x)
 
 /-- A closed subscheme supported on a connected component is a connected scheme. -/
 private theorem connectedSpace_of_flat_connectedComponent
-    {X : Scheme.{u}} (x : X) (I : X.IdealSheafData)
-    (_hflat : Flat I.subschemeι)
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X) (I : X.IdealSheafData)
+    (_hflat : AlgebraicGeometry.Flat I.subschemeι)
     (hI : I.support = ⟨connectedComponent x, isClosed_connectedComponent⟩) :
     ConnectedSpace I.subscheme := by
   have hrange : Set.range I.subschemeι = connectedComponent x := by
-    rw [Scheme.IdealSheafData.range_subschemeι, hI]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hI]
     rfl
   have : Nonempty I.subscheme := Set.range_nonempty_iff_nonempty.mp <| by
     rw [hrange]
     exact connectedComponent_nonempty
   refine connectedSpace_iff_univ.mpr ⟨Set.univ_nonempty, ?_⟩
-  refine (IsClosedImmersion.isClosedEmbedding
+  refine (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
     I.subschemeι).isEmbedding.isInducing.isPreconnected_image.mp ?_
   rw [Set.image_univ, hrange]
   exact isConnected_connectedComponent.2
@@ -88,7 +90,7 @@ private theorem connectedSpace_of_flat_connectedComponent
 /-- The image of a point of the spectrum of a field lies in the connected component of the
 image of its unique point. -/
 private theorem range_subset_connectedComponent_of_field {k : Type u} [Field k]
-    {X : Scheme.{u}} (s : Spec (.of k) ⟶ X) (z : Spec (.of k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (s : AlgebraicGeometry.Spec (.of k) ⟶ X) (z : AlgebraicGeometry.Spec (.of k)) :
     Set.range s ⊆ connectedComponent (s z) := by
   rintro y ⟨w, rfl⟩
   obtain rfl : w = z := Subsingleton.elim _ _
@@ -101,14 +103,14 @@ carries a flat closed subscheme structure which is geometrically connected over 
   ega "IV 4.5.21" "partial",
   sga "3 VIB 3.3" "more general"]
 private theorem geometricallyConnected_flat_connectedComponent
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (s : Spec (.of k) ⟶ X)
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (s : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (hs : s ≫ p = 𝟙 _) :
-    ∃ (I : X.IdealSheafData), Flat I.subschemeι ∧
+    ∃ (I : X.IdealSheafData), AlgebraicGeometry.Flat I.subschemeι ∧
       I.support = ⟨connectedComponent (s (Classical.choice inferInstance)),
         isClosed_connectedComponent⟩ ∧
-      GeometricallyConnected (I.subschemeι ≫ p) := by
-  let z : Spec (.of k) := Classical.choice inferInstance
+      AlgebraicGeometry.GeometricallyConnected (I.subschemeι ≫ p) := by
+  let z : AlgebraicGeometry.Spec (.of k) := Classical.choice inferInstance
   let x : X := s z
   obtain ⟨I, hflat, hI⟩ := exists_flat_closed_subscheme_of_connectedComponent x
   obtain ⟨sI, hfac⟩ :=
@@ -123,21 +125,21 @@ private theorem geometricallyConnected_flat_connectedComponent
 component of the rational point upstairs is the inverse image of the one downstairs. -/
 private theorem connectedComponent_preimage_of_isPullback_over_fields
     {k K : Type u} [Field k] [Field K]
-    {X Y : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    (q : Y ⟶ Spec (.of K)) (a : Y ⟶ X) (b : Spec (.of K) ⟶ Spec (.of k))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of K)) (a : Y ⟶ X) (b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k))
     (h : IsPullback a q p b)
-    (s : Spec (.of k) ⟶ X) (hs : s ≫ p = 𝟙 _)
-    (t : Spec (.of K) ⟶ Y) (_ht : t ≫ q = 𝟙 _)
+    (s : AlgebraicGeometry.Spec (.of k) ⟶ X) (hs : s ≫ p = 𝟙 _)
+    (t : AlgebraicGeometry.Spec (.of K) ⟶ Y) (_ht : t ≫ q = 𝟙 _)
     (hcompat : t ≫ a = b ≫ s) :
     a ⁻¹' connectedComponent (s (Classical.choice inferInstance)) =
       connectedComponent (t (Classical.choice inferInstance)) := by
-  let zₖ : Spec (.of k) := Classical.choice inferInstance
-  let zK : Spec (.of K) := Classical.choice inferInstance
+  let zₖ : AlgebraicGeometry.Spec (.of k) := Classical.choice inferInstance
+  let zK : AlgebraicGeometry.Spec (.of K) := Classical.choice inferInstance
   let x : X := s zₖ
   let y : Y := t zK
   have hax : a y = x := by
-    simpa [Scheme.Hom.comp_apply, x, y, zₖ, zK, Subsingleton.elim (b zK) zₖ] using
-      congrArg (fun m : Spec (.of K) ⟶ X => m zK) hcompat
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, x, y, zₖ, zK, Subsingleton.elim (b zK) zₖ] using
+      congrArg (fun m : AlgebraicGeometry.Spec (.of K) ⟶ X => m zK) hcompat
   obtain ⟨I, hflat, hI, hgc⟩ :=
     geometricallyConnected_flat_connectedComponent p s hs
   obtain ⟨sI, hfac⟩ :=
@@ -146,18 +148,18 @@ private theorem connectedComponent_preimage_of_isPullback_over_fields
       exact range_subset_connectedComponent_of_field s zₖ)).exists
   let P := pullback I.subschemeι a
   let j : P ⟶ Y := pullback.snd I.subschemeι a
-  have : GeometricallyConnected (j ≫ q) :=
+  have : AlgebraicGeometry.GeometricallyConnected (j ≫ q) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback I.subschemeι a).paste_vert h) hgc
   have : ConnectedSpace P :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (j ≫ q)
-  let l : Spec (.of K) ⟶ P :=
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (j ≫ q)
+  let l : AlgebraicGeometry.Spec (.of K) ⟶ P :=
     pullback.lift (b ≫ sI) t (by rw [Category.assoc, hfac, hcompat])
   have hmem : y ∈ Set.range j := ⟨l zK, by
-    have h := congrArg (fun m : Spec (.of K) ⟶ Y => m zK) (pullback.lift_snd _ _ _ : l ≫ j = t)
-    simp only [Scheme.Hom.comp_apply] at h
+    have h := congrArg (fun m : AlgebraicGeometry.Spec (.of K) ⟶ Y => m zK) (pullback.lift_snd _ _ _ : l ≫ j = t)
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     exact h⟩
   have hrange : Set.range j = a ⁻¹' connectedComponent x := by
-    rw [Scheme.Pullback.range_snd, Scheme.IdealSheafData.range_subschemeι, hI]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hI]
     rfl
   refine Set.Subset.antisymm ?_ <| Set.image_subset_iff.mp <|
     (isConnected_connectedComponent.image a a.continuous.continuousOn).subset_connectedComponent
@@ -168,7 +170,7 @@ private theorem connectedComponent_preimage_of_isPullback_over_fields
 /-- The section, read as a morphism from the residue field into the fibre. -/
 private noncomputable def sectionOverFiberPoint
     (D : ConnectedAlongSection.{u}) (y : D.Y) :
-    Spec (D.Y.residueField y) ⟶ D.f.fiber y :=
+    AlgebraicGeometry.Spec (D.Y.residueField y) ⟶ D.f.fiber y :=
   pullback.lift (D.Y.fromSpecResidueField y ≫ D.s) (𝟙 _)
     (by simp [Category.assoc, D.section_fac])
 
@@ -192,10 +194,10 @@ private theorem sectionPoint_eq_sectionOverFiberPoint
   calc
     (TopCat.Hom.hom D.s.base) y =
         (D.Y.fromSpecResidueField y ≫ D.s) (Classical.choice inferInstance) := by
-      simp [Scheme.fromSpecResidueField_apply]
+      simp [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
     _ = (sectionOverFiberPoint D y ≫ D.f.fiberι y)
           (Classical.choice inferInstance) :=
-      congrArg (fun m : Spec (D.Y.residueField y) ⟶ D.X =>
+      congrArg (fun m : AlgebraicGeometry.Spec (D.Y.residueField y) ⟶ D.X =>
         m (Classical.choice inferInstance)) (sectionOverFiberPoint_fiberι D y).symm
     _ = D.f.fiberι y (sectionOverFiberPoint D y (Classical.choice inferInstance)) := by
       simp
@@ -208,9 +210,9 @@ private noncomputable def fiberBaseChangeMap
     (y' : D'.Y) : D'.f.fiber y' ⟶ D.f.fiber (g y') :=
   pullback.map D'.f (D'.Y.fromSpecResidueField y') D.f
     (D.Y.fromSpecResidueField (g y')) g'
-    (Spec.map (g.residueFieldMap y')) g
+    (AlgebraicGeometry.Spec.map (g.residueFieldMap y')) g
     (by simpa using h.w.symm)
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField g y').symm
 
 private theorem fiberBaseChangeMap_fiberι
     (D D' : ConnectedAlongSection.{u})
@@ -225,7 +227,7 @@ private theorem fiberBaseChangeMap_fiberToSpecResidueField
     (g' : D'.X ⟶ D.X) (g : D'.Y ⟶ D.Y)
     (h : IsPullback g' D'.f D.f g) (y' : D'.Y) :
     fiberBaseChangeMap D D' g' g h y' ≫ D.f.fiberToSpecResidueField (g y') =
-      D'.f.fiberToSpecResidueField y' ≫ Spec.map (g.residueFieldMap y') :=
+      D'.f.fiberToSpecResidueField y' ≫ AlgebraicGeometry.Spec.map (g.residueFieldMap y') :=
   pullback.lift_snd _ _ _
 
 private theorem sectionOverFiberPoint_comp_fiberBaseChangeMap
@@ -234,7 +236,7 @@ private theorem sectionOverFiberPoint_comp_fiberBaseChangeMap
     (h : IsPullback g' D'.f D.f g)
     (hs : D'.s ≫ g' = g ≫ D.s) (y' : D'.Y) :
     sectionOverFiberPoint D' y' ≫ fiberBaseChangeMap D D' g' g h y' =
-      Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y') := by
+      AlgebraicGeometry.Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y') := by
   apply pullback.hom_ext
   · calc
       (sectionOverFiberPoint D' y' ≫ fiberBaseChangeMap D D' g' g h y') ≫
@@ -243,20 +245,20 @@ private theorem sectionOverFiberPoint_comp_fiberBaseChangeMap
         rw [Category.assoc, fiberBaseChangeMap_fiberι, ← Category.assoc]
       _ = D'.Y.fromSpecResidueField y' ≫ (D'.s ≫ g') := by
         rw [sectionOverFiberPoint_fiberι, Category.assoc]
-      _ = (Spec.map (g.residueFieldMap y') ≫ D.Y.fromSpecResidueField (g y')) ≫ D.s := by
-        rw [hs, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, Category.assoc]
-      _ = (Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y')) ≫
+      _ = (AlgebraicGeometry.Spec.map (g.residueFieldMap y') ≫ D.Y.fromSpecResidueField (g y')) ≫ D.s := by
+        rw [hs, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, Category.assoc]
+      _ = (AlgebraicGeometry.Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y')) ≫
             D.f.fiberι (g y') := by
         rw [Category.assoc, Category.assoc, sectionOverFiberPoint_fiberι]
   · calc
       (sectionOverFiberPoint D' y' ≫ fiberBaseChangeMap D D' g' g h y') ≫
             D.f.fiberToSpecResidueField (g y')
           = (sectionOverFiberPoint D' y' ≫ D'.f.fiberToSpecResidueField y') ≫
-            Spec.map (g.residueFieldMap y') := by
+            AlgebraicGeometry.Spec.map (g.residueFieldMap y') := by
         rw [Category.assoc, fiberBaseChangeMap_fiberToSpecResidueField, ← Category.assoc]
-      _ = Spec.map (g.residueFieldMap y') := by
+      _ = AlgebraicGeometry.Spec.map (g.residueFieldMap y') := by
         rw [sectionOverFiberPoint_fac, Category.id_comp]
-      _ = (Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y')) ≫
+      _ = (AlgebraicGeometry.Spec.map (g.residueFieldMap y') ≫ sectionOverFiberPoint D (g y')) ≫
             D.f.fiberToSpecResidueField (g y') := by
         rw [Category.assoc, sectionOverFiberPoint_fac, Category.comp_id]
 
@@ -274,8 +276,8 @@ private theorem fiberComponent_preimage
     sectionPoint_eq_sectionOverFiberPoint D' y']
   exact connectedComponent_preimage_of_isPullback_over_fields
     (D.f.fiberToSpecResidueField (g y')) (D'.f.fiberToSpecResidueField y')
-    (fiberBaseChangeMap D D' g' g h y') (Spec.map (g.residueFieldMap y'))
-    (isPullback_fiberToSpecResidueField_of_isPullback h y') (sectionOverFiberPoint D (g y'))
+    (fiberBaseChangeMap D D' g' g h y') (AlgebraicGeometry.Spec.map (g.residueFieldMap y'))
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h y') (sectionOverFiberPoint D (g y'))
     (sectionOverFiberPoint_fac D (g y')) (sectionOverFiberPoint D' y')
     (sectionOverFiberPoint_fac D' y')
     (sectionOverFiberPoint_comp_fiberBaseChangeMap D D' g' g h hs y')
@@ -294,7 +296,7 @@ theorem locus_eq_preimage_of_isPullback
   let y' := D'.f x
   let a := fiberBaseChangeMap D D' g' g h y'
   have hm : D.f.fiberι (g y') (a (D'.f.asFiber x)) = g' x := by
-    simpa [a, y', Scheme.Hom.comp_apply, D'.f.fiberι_asFiber] using
+    simpa [a, y', AlgebraicGeometry.Scheme.Hom.comp_apply, D'.f.fiberι_asFiber] using
       congrArg (fun m : D'.f.fiber y' ⟶ D.X => m (D'.f.asFiber x))
         (fiberBaseChangeMap_fiberι D D' g' g h y')
   calc
@@ -313,3 +315,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

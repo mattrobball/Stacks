@@ -47,18 +47,20 @@ to be an algebraic space.
 * [Stacks Project, Tag 04PI](https://stacks.math.columbia.edu/tag/04PI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A presheaf of types whose sections over each scheme of the site are identified with the
 pairs of Stacks 04PC, whose restriction maps are base change of those pairs, and which carries
 the projection to `Y`. -/
-structure FinitePartPresheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure FinitePartPresheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) where
   /-- The small-valued contravariant functor of finite open subspaces. -/
   toFunctor : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
@@ -76,7 +78,7 @@ structure FinitePartPresheaf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Cont
 
 namespace FinitePartPresheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 /-- **Stacks 04PI.** The component rule sending a finite open pair to its morphism to `Y`
@@ -98,7 +100,7 @@ over `S`: the presheaf whose sections over a scheme `T` are the pairs consisting
 `T ⟶ Y` and an open subspace of `T ×_Y X` finite over `T`, with restriction given by base
 change. -/
 @[stacks 04PD]
-noncomputable def finiteOpenSubspacePresheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def finiteOpenSubspacePresheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     FinitePartPresheaf B S hS f := by
   classical
@@ -147,3 +149,4 @@ noncomputable def finiteOpenSubspacePresheaf (B : BigFppfSite.{u}) (S : Scheme.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

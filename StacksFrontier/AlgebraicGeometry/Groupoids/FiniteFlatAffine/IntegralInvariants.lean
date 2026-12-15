@@ -29,9 +29,10 @@ the ring of invariant functions.
 * [Stacks Project, Tag 03BJ](https://stacks.math.columbia.edu/tag/03BJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 noncomputable section
 
@@ -291,3 +292,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

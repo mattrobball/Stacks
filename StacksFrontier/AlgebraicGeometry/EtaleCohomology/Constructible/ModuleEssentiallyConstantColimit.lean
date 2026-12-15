@@ -25,13 +25,15 @@ constant with value `F`.
 * [Stacks Project, Tag 05PU](https://stacks.math.columbia.edu/tag/05PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `X` be a quasi-compact quasi-separated scheme, let `Λ` be a
 Noetherian ring, and let `F = colim_{i ∈ I} F_i` be a filtered colimit of sheaves of `Λ`-modules
@@ -53,10 +55,11 @@ public theorem exists_isEssentiallyConstantWith_of_isConstructibleModuleSheaf_co
     (hF : ∀ i, IsConstructibleModuleSheaf B X R (F.obj i))
     (hcolim : IsConstructibleModuleSheaf B X R t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r :=
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r :=
   isEssentiallyConstantWith_of_isConstructibleModuleSheaf_colimit B X R
     (fun G => (isConstructibleModuleSheaf_iff_qcqsShriekPresentation B X R G).1) F t ht hF hcolim
 
 end AlgebraicGeometry
 
 end
+end Stacks

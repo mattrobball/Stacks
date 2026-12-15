@@ -214,7 +214,7 @@ namespace CommAlgCat
 variable {A : Type u} [CommRing A]
 
 /-- The target of the tower `A → A' → B`, read as an algebra over the intermediate ring `A'`. -/
-abbrev midAlgebra (A' : Type u) [CommRing A'] (B : CommAlgCat.{u} A)
+abbrev _root_.Stacks.CommAlgCat.midAlgebra (A' : Type u) [CommRing A'] (B : CommAlgCat.{u} A)
     [Algebra A' (B : Type u)] : CommAlgCat.{u} A' :=
   CommAlgCat.of A' (B : Type u)
 
@@ -223,67 +223,67 @@ variable (A' : Type u) [CommRing A'] [Algebra A A'] (B : CommAlgCat.{u} A)
 
 /-- **Stacks 08QZ**, the functor `u : C_{B/A} ⟶ C_{B/A'}` of the proof, on augmented algebras:
 extension of scalars `(P → B) ↦ (A' ⊗_A P → B)` for the square of the tower `A → A' → B`. -/
-abbrev midBaseChangeOver : Over B ⥤ Over (midAlgebra A' B) :=
-  baseChangeOver (B' := midAlgebra A' B) (AlgHom.id A (B : Type u))
+abbrev _root_.Stacks.CommAlgCat.midBaseChangeOver : Over B ⥤ Over (Stacks.CommAlgCat.midAlgebra A' B) :=
+  Stacks.CommAlgCat.baseChangeOver (B' := Stacks.CommAlgCat.midAlgebra A' B) (AlgHom.id A (B : Type u))
 
 variable {A' B}
 
 /-- The augmentation of the base-changed algebra sends `a' ⊗ p` to `a'` times the augmentation
 of `p`. -/
-private theorem midBaseChangeOver_augmentation_tmul (X : Over B) (a' : A')
+private theorem _root_.Stacks.CommAlgCat.midBaseChangeOver_augmentation_tmul (X : Over B) (a' : A')
     (p : (X.left : Type u)) :
-    augmentationRingHom ((midBaseChangeOver A' B).obj X) (a' ⊗ₜ[A] p) =
-      algebraMap A' (B : Type u) a' * augmentationRingHom X p :=
-  baseChangeAugmentation_tmul (B' := midAlgebra A' B) (AlgHom.id A (B : Type u)) X a' p
+    Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X) (a' ⊗ₜ[A] p) =
+      algebraMap A' (B : Type u) a' * Stacks.CommAlgCat.augmentationRingHom X p :=
+  Stacks.CommAlgCat.baseChangeAugmentation_tmul (B' := Stacks.CommAlgCat.midAlgebra A' B) (AlgHom.id A (B : Type u)) X a' p
 
 /-- The augmentation of the base-changed algebra sends `1 ⊗ p` to the augmentation of `p`. -/
-theorem midBaseChangeOver_augmentation_algebraMap (X : Over B) (p : (X.left : Type u)) :
-    augmentationRingHom ((midBaseChangeOver A' B).obj X)
+theorem _root_.Stacks.CommAlgCat.midBaseChangeOver_augmentation_algebraMap (X : Over B) (p : (X.left : Type u)) :
+    Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X)
         (algebraMap (X.left : Type u) (A' ⊗[A] (X.left : Type u)) p) =
-      augmentationRingHom X p := by
-  rw [Algebra.TensorProduct.right_algebraMap_apply, midBaseChangeOver_augmentation_tmul]
+      Stacks.CommAlgCat.augmentationRingHom X p := by
+  rw [Algebra.TensorProduct.right_algebraMap_apply, Stacks.CommAlgCat.midBaseChangeOver_augmentation_tmul]
   simp
 
 /-- The augmentation of the base-changed algebra extends the structure map of `A'`. -/
-theorem midBaseChangeOver_augmentation_algebraMap_left (X : Over B) (a' : A') :
-    augmentationRingHom ((midBaseChangeOver A' B).obj X)
+theorem _root_.Stacks.CommAlgCat.midBaseChangeOver_augmentation_algebraMap_left (X : Over B) (a' : A') :
+    Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X)
         (algebraMap A' (A' ⊗[A] (X.left : Type u)) a') = algebraMap A' (B : Type u) a' := by
   rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-    midBaseChangeOver_augmentation_tmul]
+    Stacks.CommAlgCat.midBaseChangeOver_augmentation_tmul]
   simp
 
 /-- **`Ω_{P/A} ⊗_P B = Ω_{(A' ⊗_A P)/A'} ⊗_{A' ⊗_A P} B`**, for a single `A`-algebra `P`
 augmented to `B`: `Stacks.KaehlerDifferential.augmentationBaseChangeEquiv` read in
 `ModuleCat B`, with the algebra structures supplied by the augmentations. -/
-def midBaseChangeOverDifferentialsIsoApp (X : Over B) :
-    overDifferentials X ≅
-      overDifferentials (A := A') (B := midAlgebra A' B)
-        ((midBaseChangeOver A' B).obj X) := by
-  letI : Algebra (X.left : Type u) (B : Type u) := (augmentationRingHom X).toAlgebra
+def _root_.Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp (X : Over B) :
+    Stacks.CommAlgCat.overDifferentials X ≅
+      Stacks.CommAlgCat.overDifferentials (A := A') (B := Stacks.CommAlgCat.midAlgebra A' B)
+        ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X) := by
+  letI : Algebra (X.left : Type u) (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom X).toAlgebra
   letI : Algebra (A' ⊗[A] (X.left : Type u)) (B : Type u) :=
-    (augmentationRingHom ((midBaseChangeOver A' B).obj X)).toAlgebra
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X)).toAlgebra
   haveI : IsScalarTower (X.left : Type u) (A' ⊗[A] (X.left : Type u)) (B : Type u) :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun p =>
-      (midBaseChangeOver_augmentation_algebraMap (A' := A') X p).symm)
+      (Stacks.CommAlgCat.midBaseChangeOver_augmentation_algebraMap (A' := A') X p).symm)
   haveI : IsScalarTower A' (A' ⊗[A] (X.left : Type u)) (B : Type u) :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun a' =>
-      (midBaseChangeOver_augmentation_algebraMap_left (A' := A') X a').symm)
+      (Stacks.CommAlgCat.midBaseChangeOver_augmentation_algebraMap_left (A' := A') X a').symm)
   exact (Stacks.KaehlerDifferential.augmentationBaseChangeEquiv A A' (X.left : Type u)
     (B : Type u)).symm.toModuleIso
 
 /-- `CommAlgCat.midBaseChangeOverDifferentialsIsoApp` sends the pure differential `1 ⊗ d p` to
 the pure differential `1 ⊗ d(1 ⊗ p)`. -/
 @[simp]
-theorem midBaseChangeOverDifferentialsIsoApp_hom_mk (X : Over B) (p : (X.left : Type u)) :
-    (midBaseChangeOverDifferentialsIsoApp (A' := A') X).hom (overDifferentialsMk X p) =
-      overDifferentialsMk (A := A') (B := midAlgebra A' B) ((midBaseChangeOver A' B).obj X)
+theorem _root_.Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp_hom_mk (X : Over B) (p : (X.left : Type u)) :
+    (Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp (A' := A') X).hom (Stacks.CommAlgCat.overDifferentialsMk X p) =
+      Stacks.CommAlgCat.overDifferentialsMk (A := A') (B := Stacks.CommAlgCat.midAlgebra A' B) ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X)
         (algebraMap (X.left : Type u) (A' ⊗[A] (X.left : Type u)) p) := by
-  let _ : Algebra (X.left : Type u) (B : Type u) := (augmentationRingHom X).toAlgebra
+  let _ : Algebra (X.left : Type u) (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom X).toAlgebra
   let _ : Algebra (A' ⊗[A] (X.left : Type u)) (B : Type u) :=
-    (augmentationRingHom ((midBaseChangeOver A' B).obj X)).toAlgebra
+    (Stacks.CommAlgCat.augmentationRingHom ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj X)).toAlgebra
   have : IsScalarTower (X.left : Type u) (A' ⊗[A] (X.left : Type u)) (B : Type u) :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun p =>
-      (midBaseChangeOver_augmentation_algebraMap (A' := A') X p).symm)
+      (Stacks.CommAlgCat.midBaseChangeOver_augmentation_algebraMap (A' := A') X p).symm)
   exact Stacks.KaehlerDifferential.augmentationBaseChangeEquiv_symm_tmul_D A A'
     (X.left : Type u) (B : Type u) p
 
@@ -306,20 +306,20 @@ below uses that `P` is a polynomial algebra. -/
   pullback along u : (P → B) ↦ (A' ⊗_A P → B) of the sheaf (Q → B) ↦ Ω_{Q/A'} ⊗_Q B on C_{B/A'}, \
   stated on all augmented algebras rather than only the polynomial ones. The passage from here \
   to L_{B/A} = L_{B/A'} is `CommAlgCat.midCotangentComplexHomologyIso`"]
-def midBaseChangeOverDifferentialsIso :
-    overDifferentialsFunctor (B := B) ≅
-      midBaseChangeOver A' B ⋙ overDifferentialsFunctor (A := A') (B := midAlgebra A' B) :=
-  NatIso.ofComponents (fun X => midBaseChangeOverDifferentialsIsoApp X) fun {X Y} f => by
-    refine overDifferentials_hom_ext _ _ fun p => ?_
-    change (midBaseChangeOverDifferentialsIsoApp (A' := A') Y).hom
-        (overDifferentialsPush f.left (augmentationRingHom_comp f) (overDifferentialsMk X p)) =
-      overDifferentialsPush ((midBaseChangeOver A' B).map f).left
-        (augmentationRingHom_comp ((midBaseChangeOver A' B).map f))
-        ((midBaseChangeOverDifferentialsIsoApp (A' := A') X).hom (overDifferentialsMk X p))
-    rw [overDifferentialsPush_mk, midBaseChangeOverDifferentialsIsoApp_hom_mk,
-      midBaseChangeOverDifferentialsIsoApp_hom_mk]
-    refine Eq.trans ?_ (overDifferentialsPush_mk ((midBaseChangeOver A' B).map f).left
-      (augmentationRingHom_comp ((midBaseChangeOver A' B).map f))
+def _root_.Stacks.CommAlgCat.midBaseChangeOverDifferentialsIso :
+    Stacks.CommAlgCat.overDifferentialsFunctor (B := B) ≅
+      Stacks.CommAlgCat.midBaseChangeOver A' B ⋙ Stacks.CommAlgCat.overDifferentialsFunctor (A := A') (B := Stacks.CommAlgCat.midAlgebra A' B) :=
+  NatIso.ofComponents (fun X => Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp X) fun {X Y} f => by
+    refine Stacks.CommAlgCat.overDifferentials_hom_ext _ _ fun p => ?_
+    change (Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp (A' := A') Y).hom
+        (Stacks.CommAlgCat.overDifferentialsPush f.left (Stacks.CommAlgCat.augmentationRingHom_comp f) (Stacks.CommAlgCat.overDifferentialsMk X p)) =
+      Stacks.CommAlgCat.overDifferentialsPush ((Stacks.CommAlgCat.midBaseChangeOver A' B).map f).left
+        (Stacks.CommAlgCat.augmentationRingHom_comp ((Stacks.CommAlgCat.midBaseChangeOver A' B).map f))
+        ((Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp (A' := A') X).hom (Stacks.CommAlgCat.overDifferentialsMk X p))
+    rw [Stacks.CommAlgCat.overDifferentialsPush_mk, Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp_hom_mk,
+      Stacks.CommAlgCat.midBaseChangeOverDifferentialsIsoApp_hom_mk]
+    refine Eq.trans ?_ (Stacks.CommAlgCat.overDifferentialsPush_mk ((Stacks.CommAlgCat.midBaseChangeOver A' B).map f).left
+      (Stacks.CommAlgCat.augmentationRingHom_comp ((Stacks.CommAlgCat.midBaseChangeOver A' B).map f))
       (algebraMap (X.left : Type u) (A' ⊗[A] (X.left : Type u)) p)).symm
     congr 1
 
@@ -333,48 +333,48 @@ variable {P : SimplicialObject (CommAlgCat.{u} A)}
 /-- The base change `A' ⊗_A P_•` of a simplicial `A`-algebra augmented to `B`, as a simplicial
 `A'`-algebra: the composite of the augmented algebras `(P_n, ε_n)` with the base-change functor
 `CommAlgCat.midBaseChangeOver`, with the augmentations forgotten again. -/
-abbrev midSimplicialBaseChange : SimplicialObject (CommAlgCat.{u} A') :=
-  resolutionOver ε ⋙ midBaseChangeOver A' B ⋙ Over.forget _
+abbrev _root_.Stacks.CommAlgCat.midSimplicialBaseChange : SimplicialObject (CommAlgCat.{u} A') :=
+  Stacks.CommAlgCat.resolutionOver ε ⋙ Stacks.CommAlgCat.midBaseChangeOver A' B ⋙ Over.forget _
 
 /-- The augmentation `A' ⊗_A P_• ⟶ B` of the base change, `a' ⊗ p ↦ a' · ε(p)`. -/
-def midAugmentationBaseChange :
-    midSimplicialBaseChange (A' := A') ε ⟶
-      (SimplicialObject.const (CommAlgCat.{u} A')).obj (midAlgebra A' B) where
-  app n := ((midBaseChangeOver A' B).obj ((resolutionOver ε).obj n)).hom
+def _root_.Stacks.CommAlgCat.midAugmentationBaseChange :
+    Stacks.CommAlgCat.midSimplicialBaseChange (A' := A') ε ⟶
+      (SimplicialObject.const (CommAlgCat.{u} A')).obj (Stacks.CommAlgCat.midAlgebra A' B) where
+  app n := ((Stacks.CommAlgCat.midBaseChangeOver A' B).obj ((Stacks.CommAlgCat.resolutionOver ε).obj n)).hom
   naturality _ _ f :=
-    (Over.w ((midBaseChangeOver A' B).map ((resolutionOver ε).map f))).trans
+    (Over.w ((Stacks.CommAlgCat.midBaseChangeOver A' B).map ((Stacks.CommAlgCat.resolutionOver ε).map f))).trans
       (Category.comp_id _).symm
 
 /-- The terms of the base change are the base changes of the terms. -/
-theorem midSimplicialBaseChange_obj (n : SimplexCategoryᵒᵖ) :
-    (midSimplicialBaseChange (A' := A') ε).obj n = baseChangeObj (A' := A') (P.obj n) :=
+theorem _root_.Stacks.CommAlgCat.midSimplicialBaseChange_obj (n : SimplexCategoryᵒᵖ) :
+    (Stacks.CommAlgCat.midSimplicialBaseChange (A' := A') ε).obj n = Stacks.CommAlgCat.baseChangeObj (A' := A') (P.obj n) :=
   rfl
 
 /-- The augmentation of the base change is `a' ⊗ p ↦ a' · ε(p)`. -/
-theorem midAugmentationBaseChange_app_tmul (n : SimplexCategoryᵒᵖ) (a' : A')
+theorem _root_.Stacks.CommAlgCat.midAugmentationBaseChange_app_tmul (n : SimplexCategoryᵒᵖ) (a' : A')
     (p : (P.obj n : Type u)) :
-    (midAugmentationBaseChange (A' := A') ε).app n (a' ⊗ₜ[A] p) =
-      algebraMap A' (B : Type u) a' * ((resolutionOver ε).obj n).hom.hom p :=
-  baseChangeAugmentation_tmul (B' := midAlgebra A' B) (AlgHom.id A (B : Type u))
-    ((resolutionOver ε).obj n) a' p
+    (Stacks.CommAlgCat.midAugmentationBaseChange (A' := A') ε).app n (a' ⊗ₜ[A] p) =
+      algebraMap A' (B : Type u) a' * ((Stacks.CommAlgCat.resolutionOver ε).obj n).hom.hom p :=
+  Stacks.CommAlgCat.baseChangeAugmentation_tmul (B' := Stacks.CommAlgCat.midAlgebra A' B) (AlgHom.id A (B : Type u))
+    ((Stacks.CommAlgCat.resolutionOver ε).obj n) a' p
 
 /-- The augmented algebras of the base-changed augmentation are the base changes of the augmented
 algebras: `CommAlgCat.midAugmentationBaseChange` is built from them, and reading it back as a
 simplicial object of `Over B` returns them. -/
-theorem resolutionOver_midAugmentationBaseChange :
-    resolutionOver (midAugmentationBaseChange (A' := A') ε) =
-      resolutionOver ε ⋙ midBaseChangeOver A' B :=
+theorem _root_.Stacks.CommAlgCat.resolutionOver_midAugmentationBaseChange :
+    Stacks.CommAlgCat.resolutionOver (Stacks.CommAlgCat.midAugmentationBaseChange (A' := A') ε) =
+      Stacks.CommAlgCat.resolutionOver ε ⋙ Stacks.CommAlgCat.midBaseChangeOver A' B :=
   rfl
 
 /-- **The differentials of a resolution and of its base change agree.** For a simplicial
 `A`-algebra `P_•` augmented to `B`, the simplicial `B`-module `Ω_{P_•/A} ⊗_{P_•} B` is
 `Ω_{(A' ⊗_A P_•)/A'} ⊗_{A' ⊗_A P_•} B`: the comparison of
 `CommAlgCat.midBaseChangeOverDifferentialsIso` in each simplicial degree. -/
-def midBaseChangeResolutionDifferentialsIso :
-    resolutionOver ε ⋙ overDifferentialsFunctor ≅
-      resolutionOver (midAugmentationBaseChange (A' := A') ε) ⋙
-        overDifferentialsFunctor (A := A') (B := midAlgebra A' B) :=
-  Functor.isoWhiskerLeft (resolutionOver ε) (midBaseChangeOverDifferentialsIso (A' := A'))
+def _root_.Stacks.CommAlgCat.midBaseChangeResolutionDifferentialsIso :
+    Stacks.CommAlgCat.resolutionOver ε ⋙ Stacks.CommAlgCat.overDifferentialsFunctor ≅
+      Stacks.CommAlgCat.resolutionOver (Stacks.CommAlgCat.midAugmentationBaseChange (A' := A') ε) ⋙
+        Stacks.CommAlgCat.overDifferentialsFunctor (A := A') (B := Stacks.CommAlgCat.midAlgebra A' B) :=
+  Functor.isoWhiskerLeft (Stacks.CommAlgCat.resolutionOver ε) (Stacks.CommAlgCat.midBaseChangeOverDifferentialsIso (A' := A'))
 
 
 end Resolution
@@ -385,9 +385,9 @@ end Resolution
 polynomial algebra on at most `κ` variables then so is its base change to `A'`, on the *same* set
 of variables: `A' ⊗_A A[S] = A'[S]`. This refines `CommAlgCat.isPolynomialAlgebra_baseChange`,
 which forgets the bound. -/
-theorem isPolynomialAlgebraBelow_baseChangeObj {κ : Cardinal.{u}} {Q : CommAlgCat.{u} A}
-    (hQ : IsPolynomialAlgebraBelow A κ Q) :
-    IsPolynomialAlgebraBelow A' κ (baseChangeObj (A' := A') Q) := by
+theorem _root_.Stacks.CommAlgCat.isPolynomialAlgebraBelow_baseChangeObj {κ : Cardinal.{u}} {Q : CommAlgCat.{u} A}
+    (hQ : Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ Q) :
+    Stacks.CommAlgCat.IsPolynomialAlgebraBelow A' κ (Stacks.CommAlgCat.baseChangeObj (A' := A') Q) := by
   obtain ⟨ι, hι, ⟨e⟩⟩ := hQ
   refine ⟨ι, hι, ⟨?_⟩⟩
   have hf : Function.Bijective
@@ -399,9 +399,9 @@ theorem isPolynomialAlgebraBelow_baseChangeObj {κ : Cardinal.{u}} {Q : CommAlgC
     (AlgEquiv.ofBijective (Algebra.TensorProduct.map (AlgHom.id A' A') e.toAlgHom) hf)
 
 /-- The bound on the number of variables may be enlarged. -/
-theorem IsPolynomialAlgebraBelow.mono {κ κ' : Cardinal.{u}} (hκ : κ ≤ κ')
-    {Q : CommAlgCat.{u} A} (hQ : IsPolynomialAlgebraBelow A κ Q) :
-    IsPolynomialAlgebraBelow A κ' Q :=
+theorem _root_.Stacks.CommAlgCat.IsPolynomialAlgebraBelow.mono {κ κ' : Cardinal.{u}} (hκ : κ ≤ κ')
+    {Q : CommAlgCat.{u} A} (hQ : Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ Q) :
+    Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ' Q :=
   hQ.imp fun _ h => ⟨h.1.trans hκ, h.2⟩
 
 /-! ### `Lπ_!` and the complex of an arbitrary bounded resolution -/
@@ -411,7 +411,7 @@ section Bounded
 
 variable {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B) (κ : Cardinal.{u})
-  (hPκ : ∀ n, IsPolynomialAlgebraBelow A κ (P.obj n))
+  (hPκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj n))
 
 /-- **`L_nπ_!(Ω_{𝒪/A} ⊗_𝒪 B̲)` computed on an arbitrary bounded resolution, as a `B`-module.**
 For a resolution `ε : P_• ⟶ B` of `B` over `A` whose terms are polynomial algebras on at most
@@ -425,20 +425,20 @@ This is the module half of Tag 08PS
 `CommAlgCat.smallResolutionCotangentModuleIso` of its evaluation on the cosimplicial object of
 the resolution with `Ω_{P_•/A} ⊗_{P_•} B`. Because the left-hand side does not mention the
 resolution, it is what makes two resolutions of the same ring map comparable. -/
-def resolutionModuleLeftDerivedCotangentHomologyIso
-    (hε : SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
+def _root_.Stacks.CommAlgCat.resolutionModuleLeftDerivedCotangentHomologyIso
+    (hε : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
     (n : ℕ) :
     (Stacks.ChaoticSite.pointSections.{u, u + 1, u} (ModuleCat.{u} (B : Type u))).obj
         (((Stacks.ChaoticSite.ModuleValued.modulePointLowerShriek
-              (smallBoundedPolynomialSite A B κ) (B : Type u)).leftDerived n).obj
-          (smallPolynomialCotangentModuleSheaf A B κ)) ≅
+              (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ) (B : Type u)).leftDerived n).obj
+          (Stacks.CommAlgCat.smallPolynomialCotangentModuleSheaf A B κ)) ≅
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-        (resolutionOver ε ⋙ overDifferentialsFunctor)).homology n :=
-  (smallResolutionModuleLeftDerivedLowerShriekNatIso ε κ hPκ hε n).app
-      (smallPolynomialCotangentModuleSheaf A B κ) ≪≫
+        (Stacks.CommAlgCat.resolutionOver ε ⋙ Stacks.CommAlgCat.overDifferentialsFunctor)).homology n :=
+  (Stacks.CommAlgCat.smallResolutionModuleLeftDerivedLowerShriekNatIso ε κ hPκ hε n).app
+      (Stacks.CommAlgCat.smallPolynomialCotangentModuleSheaf A B κ) ≪≫
     (HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.down ℕ) n).mapIso
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).mapIso
-        (smallResolutionCotangentModuleIso ε κ hPκ))
+        (Stacks.CommAlgCat.smallResolutionCotangentModuleIso ε κ hPκ))
 
 end Bounded
 
@@ -450,17 +450,17 @@ alternating face map complex of `Ω_{P_•/A} ⊗_{P_•} B`. Nothing is proved 
 complex of Tag 08PN *is* that complex, reindexed, and `Ω_{P_•/A} ⊗_{P_•} B` for the standard
 resolution is the simplicial module of Tag 08PN on the nose
 (`CommAlgCat.standardResolutionOverDifferentialsIso`). -/
-def cotangentComplexHomologyMooreIso (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (n : ℕ) :
-    (cotangentComplex.{u, u} A B).homology (-(n : ℤ)) ≅
+def _root_.Stacks.CommAlgCat.cotangentComplexHomologyMooreIso (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (n : ℕ) :
+    (Stacks.CommAlgCat.cotangentComplex.{u, u} A B).homology (-(n : ℤ)) ≅
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-        (resolutionOver (standardResolution.{u, u} A B).hom ⋙
-          overDifferentialsFunctor)).homology n :=
+        (Stacks.CommAlgCat.resolutionOver (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom ⋙
+          Stacks.CommAlgCat.overDifferentialsFunctor)).homology n :=
   ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-        (cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
+        (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
       (ComplexShape.embeddingUpIntLE 0) (j := n) (j' := -(n : ℤ)) (by simp) ≪≫
     (HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.down ℕ) n).mapIso
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).mapIso
-        (standardResolutionOverDifferentialsIso A B).symm)
+        (Stacks.CommAlgCat.standardResolutionOverDifferentialsIso A B).symm)
 
 /-! ### `L_{B/A} = L_{B/A'}` -/
 
@@ -473,28 +473,28 @@ variable (A' : Type u) [CommRing A'] [Algebra A A'] (B : CommAlgCat.{u} A)
 of the standard resolution of `B` over `A`, and of the base change of the latter to `A'` — base
 change does not change the set of variables. Both resolutions of `B` over `A'` are read in the
 small model of `C_{B/A'}` restricted by this one cardinal, which is what makes them comparable. -/
-abbrev midResolutionVarCardinal : Cardinal.{u} :=
-  max (standardResolutionVarCardinal A B)
-    (standardResolutionVarCardinal A' (midAlgebra A' B))
+abbrev _root_.Stacks.CommAlgCat.midResolutionVarCardinal : Cardinal.{u} :=
+  max (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A' (Stacks.CommAlgCat.midAlgebra A' B))
 
 variable {A' B}
 
 /-- The base change to `A'` of the standard resolution of `B` over `A` has terms that are
 polynomial algebras on at most `CommAlgCat.midResolutionVarCardinal` variables. -/
-theorem isPolynomialAlgebraBelow_midSimplicialBaseChange (n : SimplexCategoryᵒᵖ) :
-    IsPolynomialAlgebraBelow A' (midResolutionVarCardinal A' B)
-      ((midSimplicialBaseChange (A' := A') (B := B)
-        (standardResolution.{u, u} A B).hom).obj n) :=
-  (isPolynomialAlgebraBelow_baseChangeObj (A' := A')
-    (standardResolution_isPolynomialAlgebraBelow A B n)).mono (le_max_left _ _)
+theorem _root_.Stacks.CommAlgCat.isPolynomialAlgebraBelow_midSimplicialBaseChange (n : SimplexCategoryᵒᵖ) :
+    Stacks.CommAlgCat.IsPolynomialAlgebraBelow A' (Stacks.CommAlgCat.midResolutionVarCardinal A' B)
+      ((Stacks.CommAlgCat.midSimplicialBaseChange (A' := A') (B := B)
+        (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom).obj n) :=
+  (Stacks.CommAlgCat.isPolynomialAlgebraBelow_baseChangeObj (A' := A')
+    (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B n)).mono (le_max_left _ _)
 
 omit [Algebra A A'] [IsScalarTower A A' (B : Type u)] in
 /-- The standard resolution of `B` over `A'` has terms that are polynomial algebras on at most
 `CommAlgCat.midResolutionVarCardinal` variables. -/
-theorem isPolynomialAlgebraBelow_standardResolution_mid (n : SimplexCategoryᵒᵖ) :
-    IsPolynomialAlgebraBelow A' (midResolutionVarCardinal A' B)
-      ((standardResolution.{u, u} A' (midAlgebra A' B)).left.obj n) :=
-  (standardResolution_isPolynomialAlgebraBelow A' (midAlgebra A' B) n).mono (le_max_right _ _)
+theorem _root_.Stacks.CommAlgCat.isPolynomialAlgebraBelow_standardResolution_mid (n : SimplexCategoryᵒᵖ) :
+    Stacks.CommAlgCat.IsPolynomialAlgebraBelow A' (Stacks.CommAlgCat.midResolutionVarCardinal A' B)
+      ((Stacks.CommAlgCat.standardResolution.{u, u} A' (Stacks.CommAlgCat.midAlgebra A' B)).left.obj n) :=
+  (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A' (Stacks.CommAlgCat.midAlgebra A' B) n).mono (le_max_right _ _)
 
 /-- **Stacks 08QZ: `L_{B/A} = L_{B/A'}`.** Let `A → A' → B` be ring maps such that
 `B = B ⊗_A^𝐋 A'`, which is to say that `Tor_i^A(A', B)` vanishes for `i > 0` and the canonical
@@ -531,34 +531,34 @@ hypotheses and is not deduced from this statement — degreewise isomorphisms do
   Tag 08PS, which is what compares the two resolutions of B over A', is itself a statement \
   about (Lπ_!)_n and H_n. The tag's own conclusion, an isomorphism in D(B) along the canonical \
   map of Tag 08PN, is `CommAlgCat.midCotangentComplexDerivedIso`"]
-def midCotangentComplexHomologyIso
-    (hTor : RingTheory.TorIndependence.TorIndependent A A' (B : Type u))
+def _root_.Stacks.CommAlgCat.midCotangentComplexHomologyIso
+    (hTor : Stacks.RingTheory.TorIndependence.TorIndependent A A' (B : Type u))
     (hφ : Function.Bijective
-      (baseChangeUnit (B' := midAlgebra A' B) (AlgHom.id A (B : Type u))))
+      (Stacks.CommAlgCat.baseChangeUnit (B' := Stacks.CommAlgCat.midAlgebra A' B) (AlgHom.id A (B : Type u))))
     (n : ℕ) :
-    (cotangentComplex.{u, u} A B).homology (-(n : ℤ)) ≅
-      (cotangentComplex.{u, u} A' (midAlgebra A' B)).homology (-(n : ℤ)) :=
-  have hbc : IsResolution A' (B : Type u)
-      (midSimplicialBaseChange (A' := A') (B := B) (standardResolution.{u, u} A B).hom)
-      (midAugmentationBaseChange (A' := A') (B := B) (standardResolution.{u, u} A B).hom) :=
-    isResolution_augmentationBaseChange (B' := midAlgebra A' B) (AlgHom.id A (B : Type u))
-      (standardResolution.{u, u} A B).hom (standardResolution_isResolution.{u, u} A B) hTor hφ
-  cotangentComplexHomologyMooreIso A B n ≪≫
+    (Stacks.CommAlgCat.cotangentComplex.{u, u} A B).homology (-(n : ℤ)) ≅
+      (Stacks.CommAlgCat.cotangentComplex.{u, u} A' (Stacks.CommAlgCat.midAlgebra A' B)).homology (-(n : ℤ)) :=
+  have hbc : Stacks.CommAlgCat.IsResolution A' (B : Type u)
+      (Stacks.CommAlgCat.midSimplicialBaseChange (A' := A') (B := B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom)
+      (Stacks.CommAlgCat.midAugmentationBaseChange (A' := A') (B := B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom) :=
+    Stacks.CommAlgCat.isResolution_augmentationBaseChange (B' := Stacks.CommAlgCat.midAlgebra A' B) (AlgHom.id A (B : Type u))
+      (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B) hTor hφ
+  Stacks.CommAlgCat.cotangentComplexHomologyMooreIso A B n ≪≫
     (HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.down ℕ) n).mapIso
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).mapIso
-        (midBaseChangeResolutionDifferentialsIso (A' := A') (B := B)
-          (standardResolution.{u, u} A B).hom)) ≪≫
-    (resolutionModuleLeftDerivedCotangentHomologyIso
-        (midAugmentationBaseChange (A' := A') (B := B) (standardResolution.{u, u} A B).hom)
-        (midResolutionVarCardinal A' B)
-        (isPolynomialAlgebraBelow_midSimplicialBaseChange (A' := A'))
+        (Stacks.CommAlgCat.midBaseChangeResolutionDifferentialsIso (A' := A') (B := B)
+          (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom)) ≪≫
+    (Stacks.CommAlgCat.resolutionModuleLeftDerivedCotangentHomologyIso
+        (Stacks.CommAlgCat.midAugmentationBaseChange (A' := A') (B := B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom)
+        (Stacks.CommAlgCat.midResolutionVarCardinal A' B)
+        (Stacks.CommAlgCat.isPolynomialAlgebraBelow_midSimplicialBaseChange (A' := A'))
         hbc.trivialKanFibration n).symm ≪≫
-    resolutionModuleLeftDerivedCotangentHomologyIso
-      (standardResolution.{u, u} A' (midAlgebra A' B)).hom
-      (midResolutionVarCardinal A' B)
-      (isPolynomialAlgebraBelow_standardResolution_mid (A' := A'))
-      (standardResolution_isResolution.{u, u} A' (midAlgebra A' B)).trivialKanFibration n ≪≫
-    (cotangentComplexHomologyMooreIso A' (midAlgebra A' B) n).symm
+    Stacks.CommAlgCat.resolutionModuleLeftDerivedCotangentHomologyIso
+      (Stacks.CommAlgCat.standardResolution.{u, u} A' (Stacks.CommAlgCat.midAlgebra A' B)).hom
+      (Stacks.CommAlgCat.midResolutionVarCardinal A' B)
+      (Stacks.CommAlgCat.isPolynomialAlgebraBelow_standardResolution_mid (A' := A'))
+      (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A' (Stacks.CommAlgCat.midAlgebra A' B)).trivialKanFibration n ≪≫
+    (Stacks.CommAlgCat.cotangentComplexHomologyMooreIso A' (Stacks.CommAlgCat.midAlgebra A' B) n).symm
 
 end Tower
 

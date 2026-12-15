@@ -202,7 +202,7 @@ carries the relation of Stacks 02U6 for `α` to the relation for `c ∩ α`, and
 Stacks 02U6 on `𝐏(ℰ')` identifies the two families. -/
 theorem bundleChernCapFamily_bivariantClass (E : T.Modules) (n : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
-    (E' : (pullback f g).Modules)
+    (E' : (Limits.pullback f g).Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' (n + 1)]
     (eE : E' ≅ (Scheme.Modules.pullback (pullback.snd f g)).obj E) (k : ℤ)
     (α : chowGroup C (g ≫ sX) k) :
@@ -228,7 +228,7 @@ theorem bundleChernCapFamily_bivariantClass (E : T.Modules) (n : ℕ)
   have : Flat h' := MorphismProperty.of_isPullback sq inferInstance
   have hr' : AlgebraicGeometry.RelativeDimension h' n :=
     AlgebraicGeometry.RelativeDimension.of_isPullback sq (relativeDimension_bundleProj E n)
-  set ψ : bundle E' ≅ pullback f (π ≫ g) := e ≪≫ sq.flip.isoPullback.symm with hψ
+  set ψ : bundle E' ≅ Limits.pullback f (π ≫ g) := e ≪≫ sq.flip.isoPullback.symm with hψ
   have hψh' : ψ.hom ≫ h' = π' := by
     rw [hψ, Iso.trans_hom, Iso.symm_hom, Category.assoc, IsPullback.isoPullback_inv_fst, he]
   have hψsnd : ψ.hom ≫ pullback.snd f (π ≫ g) = e.hom ≫ pullback.snd (pullback.snd f g) π := by
@@ -323,7 +323,7 @@ classes:
 the two sides being read in the equal degrees `k - j - p` and `k - p - j`. -/
 theorem genuineChernCap_bivariantClass_comm (E : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
-    (E' : (pullback f g).Modules)
+    (E' : (Limits.pullback f g).Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' r]
     (eE : E' ≅ (Scheme.Modules.pullback (pullback.snd f g)).obj E) (k : ℤ) (j : Fin (r + 1))
     (α : chowGroup C (g ≫ sX) k) :

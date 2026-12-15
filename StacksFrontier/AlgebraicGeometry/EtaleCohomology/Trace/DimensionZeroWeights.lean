@@ -41,8 +41,8 @@ Weil II ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH); Deligne, Weil II
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
-open Stacks.Frobenius Stacks.InverseSystem CategoryTheory.FilteredDerived Stacks.Trace
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
+open Stacks.Frobenius Stacks.InverseSystem _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Trace
 
 universe u
 
@@ -56,8 +56,8 @@ include f
 
 /-- **The ring of global sections of a scheme finite over a field is Artinian**, and the scheme
 is affine. -/
-theorem isArtinianRing_of_isFinite : IsAffine X ∧ IsArtinianRing Γ(X, ⊤) := by
-  have : IsAffine X := isAffine_of_isAffineHom f
+theorem isArtinianRing_of_isFinite : AlgebraicGeometry.IsAffine X ∧ IsArtinianRing Γ(X, ⊤) := by
+  have : AlgebraicGeometry.IsAffine X := isAffine_of_isAffineHom f
   refine ⟨inferInstance, ?_⟩
   let φ : k →+* Γ(X, ⊤) := (f.appTop).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
   have hφ : φ.Finite := RingHom.Finite.comp (f.finite_app ⊤ (isAffineOpen_top _))
@@ -83,21 +83,21 @@ end Geometry
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -106,7 +106,7 @@ local notation "model" F => LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBou
 /-- **The stalks of the levels of the torsion-free model are perfect** at every geometric
 point. -/
 theorem LAdicSheaf.isPerfect_stalk_levelComplex_torsionFreeModel (F : LAdicSheaf.{u, u + 1} B X ℓ)
-    (n : ℕ) (s : GeometricPoint X.obj) :
+    (n : ℕ) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).mapHomologicalComplex
@@ -114,7 +114,7 @@ theorem LAdicSheaf.isPerfect_stalk_levelComplex_torsionFreeModel (F : LAdicSheaf
   let b := LAdicSheaf.flatLevelBasis (model F) s
     (fun m => LAdicSheaf.isPowExact_finiteLevelStalk _ _ m
       (LAdicSheaf.powExact_torsionFreeModel_level F le_rfl m)) n
-  let e := (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).app
+  let e := (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).app
     ((model F).level n)
   let b' := b.map e.toLinearEquiv.symm
   have : Module.Free (ZMod (ℓ ^ (n + 1))) ((Scheme.pointSmallEtale s.hom).sheafFiber
@@ -233,10 +233,10 @@ private theorem charPowerSeries_mul_invOfUnit {K V : Type*} [Field K] [AddCommGr
     charPowerSeries g d * PowerSeries.invOfUnit (charPowerSeries g d) 1 = 1 :=
   PowerSeries.mul_invOfUnit _ _ (by simpa using constantCoeff_charPowerSeries g hd)
 
-variable [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+variable [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
-omit [CharP kbar p] [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [CharP kbar p] [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [IsSeparated f] in
 /-- **The Euler product in dimension zero.**  For `X` finite étale over `k` and an ℓ-adic sheaf
 `F`, `det(1 - π_X^* T | H⁰_c(X_k̄, F)) = ∏_{x ∈ |X|} det(1 - π_x T ^ (deg x) | F_x̄)`. -/
@@ -294,7 +294,7 @@ theorem LAdicSheaf.charPowerSeries_rationalGeometricCompactlySupportedFrobenius_
 
 namespace LAdicSheaf
 
-omit [CharP kbar p] [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+omit [CharP kbar p] [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [IsSeparated f] in
 /-- **Weights in dimension zero.**  Let `X` be finite étale over a finite field `k` with `p ^ q`
 elements and `F` an ℓ-adic sheaf on `X`, pointwise `ι`-mixed of weights `≤ w`.  Then every complex

@@ -5,6 +5,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Preadditive structure on the localization -/
 
+namespace Stacks
 add_to_stacks 05QD CategoryTheory.Localization.functor_additive
 add_to_stacks 05QD CategoryTheory.Localization.preadditive
 add_to_stacks 05QE CategoryTheory.Localization.instAdditiveLocalizationQ
@@ -12,11 +13,12 @@ add_to_stacks 05QE CategoryTheory.Localization.instAdditiveLocalizationQ
 @[expose] public section
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Localization
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C D : Type*} [Category* C] [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D]
-  (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] [L.PreservesZeroMorphisms]
+  (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W] [L.PreservesZeroMorphisms]
 
 /-- An object `X` is sent to zero by a zero-morphism-preserving localization functor for a
 morphism property `W` with left calculus of fractions if and only if the zero morphism
@@ -25,10 +27,10 @@ morphism property `W` with left calculus of fractions if and only if the zero mo
 lemma isZero_obj_iff [W.HasLeftCalculusOfFractions] (X : C) :
     IsZero (L.obj X) ↔ ∃ (Y : C), W (0 : X ⟶ Y) := by
   refine ⟨fun hX ↦ ?_, fun ⟨Y, hY⟩ ↦ ?_⟩
-  · obtain ⟨Y, s, hs, fac⟩ := (MorphismProperty.map_eq_iff_postcomp L W (𝟙 X) 0).1
+  · obtain ⟨Y, s, hs, fac⟩ := (CategoryTheory.MorphismProperty.map_eq_iff_postcomp L W (𝟙 X) 0).1
       (by rw [L.map_id, L.map_zero]; exact hX.eq_zero_of_src _)
     use Y, by simp_all
-  · have := inverts L W _ hY
+  · have := CategoryTheory.Localization.inverts L W _ hY
     exact .of_mono_eq_zero (L.map (0 : X ⟶ Y)) (L.map_zero _ _)
 
 /-- An object `X` is sent to zero by a zero-morphism-preserving localization functor for a
@@ -37,11 +39,13 @@ morphism property `W` with right calculus of fractions if and only if the zero m
 @[stacks 05QF "1 ↔ 3"]
 lemma isZero_obj_iff' [W.HasRightCalculusOfFractions] (X : C) :
     IsZero (L.obj X) ↔ ∃ (Z : C), W (0 : Z ⟶ X) := by
-  refine ⟨fun hX ↦ ?_, fun ⟨Z, hZ⟩ ↦ have := inverts L W _ hZ;
+  refine ⟨fun hX ↦ ?_, fun ⟨Z, hZ⟩ ↦ have := CategoryTheory.Localization.inverts L W _ hZ;
     .of_epi_eq_zero (L.map (0 : Z ⟶ X)) (L.map_zero _ _)⟩
-  obtain ⟨Z, s, hs, fac⟩ := (MorphismProperty.map_eq_iff_precomp L W (𝟙 X) 0).1
+  obtain ⟨Z, s, hs, fac⟩ := (CategoryTheory.MorphismProperty.map_eq_iff_precomp L W (𝟙 X) 0).1
       (by rw [L.map_id, L.map_zero]; exact hX.eq_zero_of_src _)
-  rw [Category.comp_id, comp_zero] at fac
+  rw [CategoryTheory.Category.comp_id, comp_zero] at fac
   exact ⟨Z, fac ▸ hs⟩
 
 end CategoryTheory.Localization
+end
+end Stacks

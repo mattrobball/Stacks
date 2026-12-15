@@ -27,6 +27,7 @@ everything, and the origin would lie in the punctured plane.
 * [Stacks Project, Tag 01IL](https://stacks.math.columbia.edu/tag/01IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -34,24 +35,25 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine plane with its origin removed is not affine. -/
 @[stacks 01IL "punctured_plane_not_affine"]
 theorem not_isAffine_puncturedScheme (S : PuncturedAffinePlane.{u}) :
-    ¬ IsAffine S.puncturedScheme := by
+    ¬ AlgebraicGeometry.IsAffine S.puncturedScheme := by
   intro hU
   let j : S.puncturedScheme ⟶ S.X := S.openImmersion
-  let f : AffineScheme.of S.puncturedScheme ⟶ AffineScheme.of S.X := AffineScheme.ofHom j
-  have hΓ : IsIso ((Scheme.ΓSpecIso (.of S.R)).inv ≫ j.appTop) :=
+  let f : AlgebraicGeometry.AffineScheme.of S.puncturedScheme ⟶ AlgebraicGeometry.AffineScheme.of S.X := AlgebraicGeometry.AffineScheme.ofHom j
+  have hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ j.appTop) :=
     isIso_coordinateRingToGlobalSections S
   have hf : IsIso f := (isIso_op_iff f).mp
-    ((isIso_iff_of_reflects_iso f.op AffineScheme.Γ).mp
-      (show IsIso (AffineScheme.Γ.map f.op) from
-        IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of S.R)).inv j.appTop))
+    ((isIso_iff_of_reflects_iso f.op AlgebraicGeometry.AffineScheme.Γ).mp
+      (show IsIso (AlgebraicGeometry.AffineScheme.Γ.map f.op) from
+        IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv j.appTop))
   have hUtop : S.U = ⊤ := by
-    have hj : IsIso j := Functor.map_isIso AffineScheme.forgetToScheme f
-    simpa [j, PuncturedAffinePlane.openImmersion, Scheme.Opens.opensRange_ι] using
-      Scheme.Hom.opensRange_of_isIso j
+    have hj : IsIso j := Functor.map_isIso AlgebraicGeometry.AffineScheme.forgetToScheme f
+    simpa [j, PuncturedAffinePlane.openImmersion, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
+      AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso j
   have hmem : affinePlaneOrigin S.k ∈ (S.U : Set (affinePlane S.k)) :=
     hUtop.symm ▸ Set.mem_univ _
   rw [S.carrier_U] at hmem
@@ -60,3 +62,4 @@ theorem not_isAffine_puncturedScheme (S : PuncturedAffinePlane.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

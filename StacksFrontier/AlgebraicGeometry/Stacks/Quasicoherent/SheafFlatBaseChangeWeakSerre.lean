@@ -46,13 +46,15 @@ and (4)).
 * [Stacks Project, Tag 0764](https://stacks.math.columbia.edu/tag/0764)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w j jv
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation between functors which preserve the colimit of `K` is an isomorphism
 at the point of a colimit cocone of `K` as soon as it is one at every object of the diagram. -/
@@ -97,6 +99,7 @@ theorem isIso_app_of_isLimit {C : Type*} [Category C] {D : Type*} [Category D]
 end CategoryTheory.NatTrans
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- In a morphism of short exact sequences of an abelian category whose second and third
 components are isomorphisms, the first component is an isomorphism: it is a monomorphism, and the
@@ -124,7 +127,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The comparison map of sheaves of Stacks 06WC, as a natural transformation.** For an arrow
 `φ : z ⟶ x` of `𝒳` over `a : W ⟶ U`, the map `a_{small}^*(F|_{U_ét}) ⟶ F|_{W_ét}` of étale sheaves
@@ -247,7 +250,7 @@ theorem isIso_sheafRestrictComparison_app_of_isColimit
     (h₁ : IsIso ((sheafRestrictComparison B E h S hS p hp φ).app F₁))
     (h₂ : IsIso ((sheafRestrictComparison B E h S hS p hp φ).app F₂)) :
     IsIso ((sheafRestrictComparison B E h S hS p hp φ).app k.pt) :=
-  NatTrans.isIso_app_of_isColimit (sheafRestrictComparison B E h S hS p hp φ) hk
+  CategoryTheory.NatTrans.isIso_app_of_isColimit (sheafRestrictComparison B E h S hS p hp φ) hk
     (by rintro (_ | _) <;> assumption)
 
 omit [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
@@ -264,7 +267,7 @@ theorem isIso_sheafRestrictComparison_app_of_isLimit
     (h₁ : IsIso ((sheafRestrictComparison B E h S hS p hp φ).app F₁))
     (h₂ : IsIso ((sheafRestrictComparison B E h S hS p hp φ).app F₂)) :
     IsIso ((sheafRestrictComparison B E h S hS p hp φ).app k.pt) :=
-  NatTrans.isIso_app_of_isLimit (sheafRestrictComparison B E h S hS p hp φ) hk
+  CategoryTheory.NatTrans.isIso_app_of_isLimit (sheafRestrictComparison B E h S hS p hp φ) hk
     (by rintro (_ | _) <;> assumption)
 
 /-- For a short exact sequence `T`, the source functor of the comparison map of sheaves sends it to
@@ -409,7 +412,7 @@ theorem isIso_sheafRestrictComparison_app_of_shortExact_of_isIso₂₃
     mono_map_sheafifiedPullbackComparison_restrict B E h S hS p hp φ hflat T.f hl₁ hl₂
   have : IsIso ψ.τ₂ := h₂
   have : IsIso ψ.τ₃ := h₃
-  exact ShortComplex.isIso₁_of_shortExact_of_isIso₂₃ ψ ⟨hPe⟩ hR
+  exact CategoryTheory.ShortComplex.isIso₁_of_shortExact_of_isIso₂₃ ψ ⟨hPe⟩ hR
 
 /-- **Local quasi-coherence with the flat base change property passes to the first term** of a
 short exact sequence whose first term is locally quasi-coherent and whose other two terms have
@@ -438,7 +441,7 @@ is right exact, and on monomorphisms between locally quasi-coherent modules also
 morphism being flat; its target functor is exact. The five lemma then gives each closure
 property, the kernel going through the image of the map. -/
 theorem isWeakSerreClass_isLocallyQuasicoherentWithSheafFlatBaseChange :
-    ObjectProperty.IsWeakSerreClass (fun F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B)) =>
         IsLocallyQuasicoherentWithSheafFlatBaseChange B E h S hS p hp F.val) := by
   let Q := isLocallyQuasicoherent.{u, v, w, u} B E h S hS p hp
@@ -499,7 +502,7 @@ theorem isWeakSerreClass_lqcohSheafFbcEtaleModules (𝒳 : AlgebraicStacks.{u, w
     letI := hasSheafify_etaleAssociatedTopology B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     letI := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids
-    (lqcohSheafFbcEtaleModules.{u, w, u} B E h S hS 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (lqcohSheafFbcEtaleModules.{u, w, u} B E h S hS 𝒳)) :=
   let := hasSheafify_etaleAssociatedTopology B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
   let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
@@ -509,3 +512,4 @@ theorem isWeakSerreClass_lqcohSheafFbcEtaleModules (𝒳 : AlgebraicStacks.{u, w
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

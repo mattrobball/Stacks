@@ -33,9 +33,10 @@ acts only on the source index, so it commutes with the reindexing of the target 
 * [Stacks Project, Tag 0A7C](https://stacks.math.columbia.edu/tag/0A7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 namespace StacksDraft.DerivedHom.HomShift
 
@@ -50,7 +51,7 @@ variable (R : Type*) [Ring R] {C : Type*} [Category* C] [Preadditive C] [Linear 
 degree `n + a` by `a`; the differentials match because shifting a complex multiplies its
 differential by `(-1)^a`, and `Cochain.δ_rightShift` produces exactly that sign. -/
 def homComplexTargetShiftIso (M K : CochainComplex C ℤ) (a : ℤ) :
-    (HomComplexR R M K)⟦a⟧ ≅ HomComplexR R M (K⟦a⟧) :=
+    (Stacks.CochainComplex.HomComplexR R M K)⟦a⟧ ≅ Stacks.CochainComplex.HomComplexR R M (K⟦a⟧) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n ↦ (Cochain.rightShiftLinearEquiv R M K (n + a) a n rfl).toModuleIso) (by
       intro i j hij
@@ -112,3 +113,4 @@ end Functorial
 end StacksDraft.DerivedHom.HomShift
 
 end
+end Stacks

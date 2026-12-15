@@ -125,22 +125,24 @@ rational-singularity hypothesis — the conclusion 0B4P is trying to establish.
 * [Stacks Project, Tag 0BCL](https://stacks.math.columbia.edu/tag/0BCL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Elementary closure properties of modifications -/
 
 /-- A composite of modifications is a modification. -/
-theorem IsModification.comp {X Y Z : Scheme.{u}} [IsIntegral Y] [IsIntegral Z]
+theorem IsModification.comp {X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral Z]
     {f : X ⟶ Y} {g : Y ⟶ Z} (hf : IsModification f) (hg : IsModification g) :
     IsModification (f ≫ g) := by
-  let : IsProper f := hf.isProper
-  let : IsProper g := hg.isProper
+  let : AlgebraicGeometry.IsProper f := hf.isProper
+  let : AlgebraicGeometry.IsProper g := hg.isProper
   exact ⟨hf.isBirational.comp hg.isBirational, inferInstance, hf.source_isIntegral⟩
 
 /-! ### A normal modification of maximal first-cohomology length -/
@@ -152,20 +154,20 @@ attained lengths is a finite set of natural numbers. -/
 theorem exists_maximal_length_normal_modification
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hReduction : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (_ : IsNormal X) (f : X ⟶ Spec (.of A)),
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal X) (f : X ⟶ AlgebraicGeometry.Spec (.of A)),
       IsModification f ∧
-        ∀ (Y : Scheme.{u}) (_ : IsNormal Y) (g : Y ⟶ Spec (.of A)), IsModification g →
+        ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsModification g →
           Module.length A (firstCohomologyAsBaseModule Y g) ≤
             Module.length A (firstCohomologyAsBaseModule X f) := by
   obtain ⟨bound, hBound⟩ := hReduction
-  have hlen_nat : ∀ (Y : Scheme.{u}), IsNormal Y → ∀ (g : Y ⟶ Spec (.of A)), IsModification g →
+  have hlen_nat : ∀ (Y : AlgebraicGeometry.Scheme.{u}), IsNormal Y → ∀ (g : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsModification g →
       ∃ n : ℕ, Module.length A (firstCohomologyAsBaseModule Y g) = n := by
     intro Y hY g hg
     let := hY
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp
       (ne_of_lt (lt_of_le_of_lt (hBound Y g hg) (ENat.natCast_lt_top bound)))
     exact ⟨n, hn.symm⟩
-  set lengthSet : Set ℕ := {n | ∃ (Y : Scheme.{u}) (_ : IsNormal Y) (g : Y ⟶ Spec (.of A)),
+  set lengthSet : Set ℕ := {n | ∃ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)),
     IsModification g ∧
       Module.length A (firstCohomologyAsBaseModule Y g) = (n : ℕ∞)}
   have hsub : lengthSet ⊆ Set.Iic bound := by
@@ -175,9 +177,9 @@ theorem exists_maximal_length_normal_modification
     rw [hlen] at h
     exact_mod_cast h
   have hnonempty : lengthSet.Nonempty := by
-    let : IsNormal (Spec (.of A)) :=
+    let : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
       isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-    have hid : IsModification (𝟙 (Spec (.of A))) := isModification_id _
+    have hid : IsModification (𝟙 (AlgebraicGeometry.Spec (.of A))) := isModification_id _
     obtain ⟨n, hn⟩ := hlen_nat _ inferInstance _ hid
     exact ⟨n, _, inferInstance, _, hid, hn⟩
   obtain ⟨_, ⟨X, hX, f, hf, hlen⟩, hmax⟩ :=
@@ -191,15 +193,15 @@ theorem exists_maximal_length_normal_modification
 
 /-- The reduced closed subscheme supported at a closed point of a reduced scheme with another
 point is a nonzero ideal sheaf: its support is the single point, not the whole space. -/
-theorem vanishingIdeal_singleton_ne_bot {X : Scheme.{u}} [IsReduced X] (x : X)
+theorem vanishingIdeal_singleton_ne_bot {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] (x : X)
     (hx : IsClosed ({x} : Set X)) {y : X} (hy : y ≠ x) :
-    Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ≠ ⊥ := by
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ≠ ⊥ := by
   intro hbot
-  have htop : (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).support = ⊤ :=
-    Scheme.IdealSheafData.support_eq_top_iff.mpr hbot
-  have hsupp : ((Scheme.IdealSheafData.vanishingIdeal
+  have htop : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).support = ⊤ :=
+    AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff.mpr hbot
+  have hsupp : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{x}, hx⟩ : Closeds X)).support : Set X) = {x} :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
   have hyx : y ∈ ({x} : Set X) := by
     rw [← hsupp, htop]
     trivial
@@ -207,29 +209,29 @@ theorem vanishingIdeal_singleton_ne_bot {X : Scheme.{u}} [IsReduced X] (x : X)
 
 /-- The normalized blowup of an integral scheme at a closed point which is not the whole space
 is birational: the blowup of a nonzero ideal is birational and so is a normalization. -/
-theorem isBirational_normalizedBlowUp {X : Scheme.{u}} [IsIntegral X]
+theorem isBirational_normalizedBlowUp {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) {y : X} (hy : y ≠ x) :
     IsBirational (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hI
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) with hI
   have hIne : I ≠ ⊥ := vanishingIdeal_singleton_ne_bot x hx hy
-  let : IsIntegral (blowUp I) := isIntegral_blowUp I hIne
+  let : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hIne
   exact (Scheme.isBirational_normalization (blowUp I)
     (Stacks.Blowup.finite_irreducibleComponents_blowUp I hX)).comp
     (isBirational_blowUpToBase I hIne)
 
 /-- The normalized blowup of an integral scheme at a closed point which is not its only point is
 again integral: it is normal, hence reduced, and birational over the integral base. -/
-theorem isIntegral_normalizedBlowUpScheme {X : Scheme.{u}} [IsIntegral X]
+theorem isIntegral_normalizedBlowUpScheme {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) {y : X} (hy : y ≠ x) :
-    IsIntegral (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) :=
+    AlgebraicGeometry.IsIntegral (Stacks.Blowup.normalizedBlowUpScheme X hX x hx) :=
   integral_of_reduced_birational_to_integral (Stacks.Blowup.normalizedBlowUp X hX x hx)
     (isBirational_normalizedBlowUp hX x hx hy)
 
 /-- The normalized blowup of a Nagata integral scheme at a closed point which is not its only
 point is a modification. -/
-theorem isModification_normalizedBlowUp {X : Scheme.{u}} [IsIntegral X]
+theorem isModification_normalizedBlowUp {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) {y : X} (hy : y ≠ x) :
@@ -241,8 +243,8 @@ theorem isModification_normalizedBlowUp {X : Scheme.{u}} [IsIntegral X]
 /-- A proper birational morphism onto an integral scheme is surjective: its image is closed and
 contains the generic point. -/
 @[ega "I 2.2.9" "special case"]
-theorem surjective_of_isProper_of_isBirational {X Y : Scheme.{u}} [IsIntegral Y] (f : X ⟶ Y)
-    [IsProper f] (hf : IsBirational f) : Function.Surjective f := by
+theorem surjective_of_isProper_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.IsProper f] (hf : IsBirational f) : Function.Surjective f := by
   have hη : genericPoint Y ∈ genericPoints Y := by simp [genericPoints_eq_singleton]
   obtain ⟨x, -, hmap⟩ := hf.bijOn.surjOn hη
   intro y
@@ -253,7 +255,7 @@ theorem surjective_of_isProper_of_isBirational {X Y : Scheme.{u}} [IsIntegral Y]
 
 /-- A two-dimensional scheme has at least two points: a one-point space is discrete, hence of
 dimension at most zero. -/
-theorem exists_ne_of_topologicalKrullDim_eq_two {X : Scheme.{u}}
+theorem exists_ne_of_topologicalKrullDim_eq_two {X : AlgebraicGeometry.Scheme.{u}}
     (hdim : topologicalKrullDim X = 2) (x : X) : ∃ y : X, y ≠ x := by
   by_contra h
   simp only [not_exists, ne_eq] at h
@@ -267,18 +269,18 @@ theorem exists_ne_of_topologicalKrullDim_eq_two {X : Scheme.{u}}
 /-- The structure morphism of a sequence of normalized blowups at closed points over an
 integral, normal, Nagata, two-dimensional base is a modification, and no stage of the sequence
 is a one-point space. -/
-theorem NormalizedBlowUpSeq.isModification {S X : Scheme.{u}} {f : X ⟶ S}
-    (hseq : NormalizedBlowUpSeq S X f) (hS : IsNagataScheme S) [IsLocallyNoetherian S]
-    [IsNormal S] [IsIntegral S] (hdim : topologicalKrullDim S = 2) :
+theorem NormalizedBlowUpSeq.isModification {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hseq : NormalizedBlowUpSeq S X f) (hS : IsNagataScheme S) [AlgebraicGeometry.IsLocallyNoetherian S]
+    [IsNormal S] [AlgebraicGeometry.IsIntegral S] (hdim : topologicalKrullDim S = 2) :
     IsModification f ∧ ∀ x : X, ∃ y : X, y ≠ x := by
   induction hseq with
   | refl => exact ⟨isModification_id S, exists_ne_of_topologicalKrullDim_eq_two hdim⟩
   | blowUp prev hX x hx ih =>
     obtain ⟨hmod, hmany⟩ := ih
-    let : IsIntegral _ := hmod.source_isIntegral
+    let : AlgebraicGeometry.IsIntegral _ := hmod.source_isIntegral
     obtain ⟨y, hy⟩ := hmany x
     have hstep := isModification_normalizedBlowUp (prev.properties hS).1 hX x hx hy
-    let : IsProper (Stacks.Blowup.normalizedBlowUp _ hX x hx) := hstep.isProper
+    let : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp _ hX x hx) := hstep.isProper
     have hsurj := surjective_of_isProper_of_isBirational
       (Stacks.Blowup.normalizedBlowUp _ hX x hx) hstep.isBirational
     refine ⟨hstep.comp hmod, fun w => ?_⟩
@@ -293,7 +295,7 @@ theorem NormalizedBlowUpSeq.isModification {S X : Scheme.{u}} {f : X ⟶ S}
 /-- A chain of normalized blowups at closed points over all of `X` is a sequence of normalized
 blowups in the sense of `AlgebraicGeometry.NormalizedBlowUpSeq`: the two inductive predicates
 have the same constructors. -/
-theorem normalizedBlowUpSeq_of_normalizedPointBlowupChain {X Z : Scheme.{u}} {p : Z ⟶ X}
+theorem normalizedBlowUpSeq_of_normalizedPointBlowupChain {X Z : AlgebraicGeometry.Scheme.{u}} {p : Z ⟶ X}
     (h : Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain X Set.univ Z p) :
     NormalizedBlowUpSeq X Z p := by
   induction h with
@@ -302,7 +304,7 @@ theorem normalizedBlowUpSeq_of_normalizedPointBlowupChain {X Z : Scheme.{u}} {p 
 
 /-- Over a normal base the normalization step of a chain of Tag 0BGL is an isomorphism, so such
 a chain factors as a sequence of normalized blowups at closed points of the base itself. -/
-theorem factorsAsNormalizedPointBlowups_of_normalizedBlowUpChain {Y Z : Scheme.{u}} [IsNormal Y]
+theorem factorsAsNormalizedPointBlowups_of_normalizedBlowUpChain {Y Z : AlgebraicGeometry.Scheme.{u}} [IsNormal Y]
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite} {g : Z ⟶ Y}
     (h : NormalizedBlowUpChain Y hY Z g) :
     Stacks.ResolutionOfSurfaces.FactorsAsNormalizedPointBlowups Y Set.univ Z g := by
@@ -318,10 +320,10 @@ theorem factorsAsNormalizedPointBlowups_of_normalizedBlowUpChain {Y Z : Scheme.{
 /-- **Tag 0BBT, restated for sequences of normalized blowups over the base itself.** A proper
 birational morphism onto a normal Noetherian Nagata scheme of dimension two is dominated by a
 finite sequence of normalized blowups at closed points of that scheme. -/
-theorem exists_normalizedBlowUpSeq_dominating {X Y : Scheme.{u}} [IsNoetherian X] [IsNormal X]
-    (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 2) (f : Y ⟶ X) [IsProper f]
+theorem exists_normalizedBlowUpSeq_dominating {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [IsNormal X]
+    (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X = 2) (f : Y ⟶ X) [AlgebraicGeometry.IsProper f]
     (hf : IsBirational f) :
-    ∃ (Z W : Scheme.{u}) (g : Z ⟶ X) (gW : W ⟶ X) (h : Z ⟶ Y) (e : Z ≅ W),
+    ∃ (Z W : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ X) (gW : W ⟶ X) (h : Z ⟶ Y) (e : Z ≅ W),
       NormalizedBlowUpSeq X W gW ∧ e.hom ≫ gW = g ∧ h ≫ f = g := by
   obtain ⟨Z, g, h, hchain, hcomm⟩ :=
     Stacks.ResolutionOfSurfaces.exists_normalizedBlowUpChain_dominating hNagata hdim f hf
@@ -335,17 +337,17 @@ whose structure morphism is again a modification. -/
 theorem exists_normalizedBlowUpSeq_isModification_dominating
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
     (hNagata : IsNagataRing A) (hdim : ringKrullDim A = 2)
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A)) (hf : IsModification f) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ Spec (.of A)) (h : W ⟶ Y),
-      NormalizedBlowUpSeq (Spec (.of A)) W g ∧ IsNormal W ∧ IsModification g ∧ h ≫ f = g := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsModification f) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ AlgebraicGeometry.Spec (.of A)) (h : W ⟶ Y),
+      NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of A)) W g ∧ IsNormal W ∧ IsModification g ∧ h ≫ f = g := by
   let : IsNoetherianRing A := hNagata.isNoetherianRing
-  let : IsNormal (Spec (.of A)) :=
+  let : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  have hNagataSpec : IsNagataScheme (Spec (.of A)) :=
+  have hNagataSpec : IsNagataScheme (AlgebraicGeometry.Spec (.of A)) :=
     isNagataScheme_spec_of_isNagataRing A hNagata
-  have hdimSpec : topologicalKrullDim (Spec (.of A)) = 2 :=
+  have hdimSpec : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A).trans hdim
-  let : IsProper f := hf.isProper
+  let : AlgebraicGeometry.IsProper f := hf.isProper
   obtain ⟨Z, W, g, gW, h, e, hseq, he, hcomm⟩ :=
     exists_normalizedBlowUpSeq_dominating hNagataSpec hdimSpec f hf.isBirational
   obtain ⟨hmod, -⟩ := hseq.isModification hNagataSpec hdimSpec
@@ -355,3 +357,4 @@ theorem exists_normalizedBlowUpSeq_isModification_dominating
 end AlgebraicGeometry
 
 end
+end Stacks

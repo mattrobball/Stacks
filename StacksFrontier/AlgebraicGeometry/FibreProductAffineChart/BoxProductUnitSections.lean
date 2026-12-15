@@ -88,17 +88,17 @@ theorem tensorPullbackSectionsIso_hom_toTensorSheafSection {A' B' T : CommRingCa
             ((ModuleCat.extendScalars ψ.hom).obj (moduleSpecΓFunctor.obj Q)))) := by
   have unit_inv : ∀ {A'' : CommRingCat.{u}} (χ : A'' ⟶ T) (M : (Spec A'').Modules)
       [M.IsQuasicoherent] (m : moduleSpecΓFunctor.obj M),
-      (quasicoherentPullbackSectionsIso A'' T χ M).inv (modulesPullbackUnit (Spec.map χ) M ⊤ m) =
+      (AlgebraicGeometry.quasicoherentPullbackSectionsIso A'' T χ M).inv (modulesPullbackUnit (Spec.map χ) M ⊤ m) =
         (1 : T) ⊗ₜ[A'', χ.hom] m := fun χ M _ m =>
-    (congrArg (fun z => (quasicoherentPullbackSectionsIso _ T χ M).inv z)
-      (quasicoherentPullbackSectionsIso_hom_one_tmul _ T χ M m).symm).trans
+    (congrArg (fun z => (AlgebraicGeometry.quasicoherentPullbackSectionsIso _ T χ M).inv z)
+      (AlgebraicGeometry.quasicoherentPullbackSectionsIso_hom_one_tmul _ T χ M m).symm).trans
         (Iso.hom_inv_id_apply _ _)
-  have key := (TildeTensor.gammaTensorEquiv ((Scheme.Modules.pullback (Spec.map φ)).obj P)
+  have key := (AlgebraicGeometry.TildeTensor.gammaTensorEquiv ((Scheme.Modules.pullback (Spec.map φ)).obj P)
       ((Scheme.Modules.pullback (Spec.map ψ)).obj Q)).symm_apply_apply
     (modulesPullbackUnit (Spec.map φ) P ⊤ s ⊗ₜ[T] modulesPullbackUnit (Spec.map ψ) Q ⊤ t)
   exact (congrArg (fun z => (MonoidalCategory.tensorIso
-        (quasicoherentPullbackSectionsIso A' T φ P).symm
-        (quasicoherentPullbackSectionsIso B' T ψ Q).symm).hom z) key).trans
+        (AlgebraicGeometry.quasicoherentPullbackSectionsIso A' T φ P).symm
+        (AlgebraicGeometry.quasicoherentPullbackSectionsIso B' T ψ Q).symm).hom z) key).trans
     (congrArg₂ (fun (z : (ModuleCat.extendScalars φ.hom).obj (moduleSpecΓFunctor.obj P))
         (w : (ModuleCat.extendScalars ψ.hom).obj (moduleSpecΓFunctor.obj Q)) => z ⊗ₜ[T] w)
       (unit_inv φ P s) (unit_inv ψ Q t))
@@ -117,8 +117,8 @@ of `F` and `y` of `G`: the section of `F ⊠ G` coming from the pure tensor of t
 and `y` to `X ×_S Y`, pulled back along the chart. -/
 def chartBoxSection (x : Γ(F, ⊤)) (y : Γ(G, ⊤)) :
     Γ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-        (externalTensorProduct a b F G), ⊤) :=
-  modulesPullbackUnit (affineChart a b R A B u v w hu hv) (externalTensorProduct a b F G) ⊤
+        (AlgebraicGeometry.externalTensorProduct a b F G), ⊤) :=
+  modulesPullbackUnit (affineChart a b R A B u v w hu hv) (AlgebraicGeometry.externalTensorProduct a b F G) ⊤
     (toTensorSheafSection (pullback a b).toRingedSpace
       ((Scheme.Modules.pullback (pullback.fst a b)).obj F)
       ((Scheme.Modules.pullback (pullback.snd a b)).obj G) (Opposite.op ⊤)
@@ -142,7 +142,7 @@ theorem chartPullbackExternalTensorIso_hom_chartBoxSection (x : Γ(F, ⊤)) (y :
             modulesPullbackUnit (Spec.map (chartInclRight R A B))
               ((Scheme.Modules.pullback v).obj G) ⊤ (modulesPullbackUnit v G ⊤ y)) := by
   have step1 := modulesPullbackUnit_pullbackCongr_hom_top
-    (lift_affineChart a b R A B u v w hu hv).symm (externalTensorProduct a b F G)
+    (lift_affineChart a b R A B u v w hu hv).symm (AlgebraicGeometry.externalTensorProduct a b F G)
     (toTensorSheafSection (pullback a b).toRingedSpace
       ((Scheme.Modules.pullback (pullback.fst a b)).obj F)
       ((Scheme.Modules.pullback (pullback.snd a b)).obj G) (Opposite.op ⊤)

@@ -52,16 +52,16 @@ open Stacks.RelativeSpec ExtendedEtaleFold
 finite étale cover of `U` is the pullback along `j` of a finite étale cover of `X`. -/
 public theorem essSurj_finiteEtaleBaseChange_iff_exists_isPullback {U X : Scheme.{u}}
     (j : U ⟶ X) :
-    (finiteEtaleBaseChange j).EssSurj ↔
+    (AlgebraicGeometry.finiteEtaleBaseChange j).EssSurj ↔
       ∀ (V : Scheme.{u}) (π : V ⟶ U) [IsFinite π] [Etale π],
         ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (g : V ⟶ Y),
           IsFinite f ∧ Etale f ∧ IsPullback π g j f := by
   constructor
   · intro h V π hfinite hetale
-    let cover : FiniteEtaleOver U := MorphismProperty.Over.mk ⊤ π ⟨hfinite, hetale⟩
-    obtain ⟨extension, ⟨iso⟩⟩ := Functor.EssSurj.mem_essImage (finiteEtaleBaseChange j) cover
+    let cover : AlgebraicGeometry.FiniteEtaleOver U := MorphismProperty.Over.mk ⊤ π ⟨hfinite, hetale⟩
+    obtain ⟨extension, ⟨iso⟩⟩ := Functor.EssSurj.mem_essImage (AlgebraicGeometry.finiteEtaleBaseChange j) cover
     let underlyingIso : Limits.pullback extension.hom j ≅ V :=
-      (MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).mapIso iso
+      (MorphismProperty.Over.forget _ _ _ ⋙ CategoryTheory.Over.forget _).mapIso iso
     have hcomm : underlyingIso.hom ≫ π = Limits.pullback.snd extension.hom j :=
       MorphismProperty.Over.w iso.hom
     refine ⟨extension.left, extension.hom,
@@ -111,8 +111,8 @@ public theorem essSurj_finiteEtaleBaseChange_of_flat_of_surjective
     (hdepth : ∀ x : X, x ∉ (j.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
-    (hess : (finiteEtaleBaseChange j').EssSurj) :
-    (finiteEtaleBaseChange j).EssSurj := by
+    (hess : (AlgebraicGeometry.finiteEtaleBaseChange j').EssSurj) :
+    (AlgebraicGeometry.finiteEtaleBaseChange j).EssSurj := by
   refine (essSurj_finiteEtaleBaseChange_iff_exists_isPullback j).mpr fun V π _ _ => ?_
   refine ⟨_, (gluedSpectrum (extendedEtaleSituation j π hdepth)).toBase,
     extendedEtaleCoverMap j π hdepth,

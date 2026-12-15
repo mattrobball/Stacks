@@ -85,7 +85,7 @@ irrelevant, so nothing is lost and the forward map supplies it from
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Immersion
 
 universe u
@@ -129,11 +129,11 @@ theorem immersionConormalSheafMap_congr_lift {c d : X' ⟶ Y'} (h : c = d)
 universal differentials.** -/
 theorem derivation_postcomp_congr_app_of_eq {Y₁ S₁ : Scheme.{u}} {q₁ : Y₁ ⟶ S₁}
     {M N : Y₁.Modules}
-    (Dv : SheafOfModules.SheafDerivation (inverseImageStructureMap q₁) M)
+    (Dv : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q₁) M)
     {F₁ F₂ : M ⟶ N} (h : Dv.postcomp F₁.val = Dv.postcomp F₂.val) (W : Y₁.Opens)
     (s : Γ(Y₁, W)) :
     (F₁.val.app (op W)).hom (Dv.d s) = (F₂.val.app (op W)).hom (Dv.d s) :=
-  congrArg (fun D : SheafOfModules.SheafDerivation (inverseImageStructureMap q₁) N =>
+  congrArg (fun D : AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap q₁) N =>
     D.d (X := op W) s) h
 
 /-! ### Injectivity -/
@@ -148,7 +148,7 @@ on *every* section of `𝒪_Y`, which is strictly more than the comorphisms give
 on the image of `j^♯` — and a map out of `Ω_{Y/S}` is determined by it. -/
 theorem derivationActionSheaf_injective (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S)
     (ca : i ≫ a' = a ≫ j)
-    {θ₁ θ₂ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    {θ₁ θ₂ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       Stacks.Conormal.conormalSheaf i}
     (h : derivationActionSheaf hi q ca θ₁ = derivationActionSheaf hi q ca θ₂) : θ₁ = θ₂ := by
   have hdd : derivationActionDifferenceDerivation hi q ca θ₁
@@ -156,7 +156,7 @@ theorem derivationActionSheaf_injective (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S)
     differenceDerivation_congr_of_eq q hi h _ _ _ _ _ _ _
   rw [derivationActionDifferenceDerivation_eq, derivationActionDifferenceDerivation_eq] at hdd
   refine pullback_relativeDifferentials_hom_ext a (j ≫ q) fun V s => ?_
-  exact derivation_postcomp_congr_app_of_eq (Scheme.Hom.universalRelativeDerivation (j ≫ q))
+  exact derivation_postcomp_congr_app_of_eq (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q))
     hdd V s
 
 /-- **A derivation is determined by the modified lift it produces.** The statement of

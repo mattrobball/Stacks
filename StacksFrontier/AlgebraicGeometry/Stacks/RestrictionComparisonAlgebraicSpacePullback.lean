@@ -26,22 +26,24 @@ compare the descent data of Stacks 06WT attached to different presentations.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' v'' w'' v''' w'''
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Pullback
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (r : 𝒳 ⥤ BigFppfOver B S hS) (r' : 𝒴 ⥤ BigFppfOver B S hS)
-  (hr : r.IsFiberedInGroupoids) (hr' : r'.IsFiberedInGroupoids)
-  (K : 𝒳 ⥤ 𝒴) (hK : r.IsFibredOneMorphism r' K)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) (hr' : (CategoryTheory.Functor.IsFiberedInGroupoids r'))
+  (K : 𝒳 ⥤ 𝒴) (hK : (CategoryTheory.Functor.IsFibredOneMorphism r r' K))
 
 include hr hK in
 /-- A 1-morphism of categories fibred in groupoids is continuous for the inherited étale
@@ -90,10 +92,10 @@ theorem inheritedEtalePullback_map_val_app {ℱ ℱ' : inheritedEtaleModules.{u}
       ψ.val.app (op (K.obj X)) x := rfl
 
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v''} [Category.{w''} 𝒰]
-  (p : 𝒰 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒰 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-  (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (hfK : p.IsFibredOneMorphism r' (f ⋙ K))
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+  (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (hfK : (CategoryTheory.Functor.IsFibredOneMorphism p r' (f ⋙ K)))
 
 /-- Ring maps of `f^*(K^*-)|_{U_étale}` and of `(f ⋙ K)^*-|_{U_étale}` agree. -/
 theorem etaleChartStructureHom_comp_inheritedEtaleStructureHom :
@@ -149,11 +151,11 @@ theorem etaleRestrictedModuleInverseImagePullbackIso_inv_val_app
 /-! ### The comparison maps of equation 076R and the inverse image along `K` -/
 
 variable {V : AlgebraicSpaces B S hS} {𝒱 : Type v'''} [Category.{w'''} 𝒱]
-  (q : 𝒱 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+  (q : 𝒱 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
-  (a : 𝒰 ⥤ 𝒱) (g : 𝒱 ⥤ 𝒳) (hg : q.IsFibredOneMorphism r g)
-  (hgK : q.IsFibredOneMorphism r' (g ⋙ K))
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
+  (a : 𝒰 ⥤ 𝒱) (g : 𝒱 ⥤ 𝒳) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
+  (hgK : (CategoryTheory.Functor.IsFibredOneMorphism q r' (g ⋙ K)))
   (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
   (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
     CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
@@ -225,3 +227,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

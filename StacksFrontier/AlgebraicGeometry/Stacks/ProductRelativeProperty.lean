@@ -55,33 +55,35 @@ universe than its factors, and only its `CategoryTheory.BasedFunctor` form exist
 * [Stacks Project, Tag 0459](https://stacks.math.columbia.edu/tag/0459)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (P : MorphismProperty (AlgebraicSpaces B S hS))
   [P.IsStableUnderBaseChange]
   [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, t} B S hS)]
 
 section
 
-variable {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+variable {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
   (BigFppfOver B S hS)}
 
 /-- The second projection of a product, as a 1-morphism of the 2-category of categories fibred
 in groupoids over the big fppf site of `S`. This is available at the universe pattern of
 Stacks 045C because that pattern is closed under forming products. -/
-def productSndHom (𝒵 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+def productSndHom (𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
     (BigFppfOver B S hS)) : product 𝒵 𝒴 ⟶ 𝒴 :=
   Bicategory.InducedBicategory.mkHom (productSnd B S hS 𝒵 𝒴)
 
 /-- The identity based functor of a product is an equivalence. -/
-private theorem isEquivalence_basedFunctor_id_product (𝒵 𝒴 : CatFiberedInGroupoids.{u, max u v,
+private theorem isEquivalence_basedFunctor_id_product (𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v,
     u + 1, max (max (u + 1) w) v} (BigFppfOver B S hS)) :
     Functor.IsEquivalence (BasedFunctor.id (product 𝒵 𝒴).val).toFunctor :=
   inferInstanceAs (Functor.IsEquivalence (𝟭 (product 𝒵 𝒴).val.obj))
@@ -125,7 +127,7 @@ end
 section
 
 variable [P.IsStableUnderComposition]
-  {𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+  {𝒳₁ 𝒳₂ 𝒴₁ 𝒴₂ : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
     (BigFppfOver B S hS)}
 
 /-- **Stacks 045E.** A property of morphisms of algebraic spaces over `S` which is stable under
@@ -159,16 +161,17 @@ theorem hasRelativeProperty_productMap (f₁ : 𝒳₁ ⟶ 𝒴₁) (f₂ : 𝒳
   · exact IsHomLift.id (BasedFunctor.w_obj (BasedFunctor.comp
       (BasedFunctor.comp (BasedFunctor.id (product 𝒳₁ 𝒳₂).val)
         (productMap f₁ (𝟙 𝒳₂) ≫ productMap (𝟙 𝒴₁) f₂).hom)
-      ⟨TwoFibreProductOver.fst 𝒴₁.val.p 𝒴₂.val.p (𝟭 (BigFppfOver B S hS)) 𝒴₁.val.p 𝒴₂.val.p,
-        TwoFibreProductOver.fst_comp_eq⟩) x)
+      ⟨CategoryTheory.TwoFibreProductOver.fst 𝒴₁.val.p 𝒴₂.val.p (𝟭 (BigFppfOver B S hS)) 𝒴₁.val.p 𝒴₂.val.p,
+        CategoryTheory.TwoFibreProductOver.fst_comp_eq⟩) x)
   · exact IsHomLift.id (BasedFunctor.w_obj (BasedFunctor.comp
       (BasedFunctor.comp (BasedFunctor.id (product 𝒳₁ 𝒳₂).val)
         (productMap f₁ (𝟙 𝒳₂) ≫ productMap (𝟙 𝒴₁) f₂).hom)
-      ⟨TwoFibreProductOver.snd 𝒴₁.val.p 𝒴₂.val.p (𝟭 (BigFppfOver B S hS)) 𝒴₁.val.p 𝒴₂.val.p,
-        TwoFibreProductOver.snd_comp_eq⟩) x)
+      ⟨CategoryTheory.TwoFibreProductOver.snd 𝒴₁.val.p 𝒴₂.val.p (𝟭 (BigFppfOver B S hS)) 𝒴₁.val.p 𝒴₂.val.p,
+        CategoryTheory.TwoFibreProductOver.snd_comp_eq⟩) x)
 
 end
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

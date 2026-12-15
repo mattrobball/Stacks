@@ -57,13 +57,15 @@ proved here; this file is the vocabulary they are stated in.
 * [Stacks Project, Tag 021J](https://stacks.math.columbia.edu/tag/021J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r v z t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -76,7 +78,7 @@ as `S` together with `hS : B.Contains S` mentions `SmallEtale B S hS` instead, a
 cannot match the two, since that would require solving `?T.obj ≡ S` for a metavariable `?T`. This
 restatement is what instance search finds for the second spelling, which is the one a cone over a
 diagram in the site forces: the vertex comes with a membership proof, not as an object. -/
-public instance smallEtaleBaseChange_isContinuous_of_contains {S : Scheme.{u}}
+public instance smallEtaleBaseChange_isContinuous_of_contains {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) {T : B.Scheme} (f : B.obj S hS ⟶ T) :
     Functor.IsContinuous (smallEtaleBaseChange B f)
       (SmallEtale.topology B T.obj T.property) (SmallEtale.topology B S hS) :=
@@ -216,3 +218,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,15 +48,17 @@ another, and the consumers of Stacks 0DJ8 work at a locally small model.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- In an `R`-linear category, `r • 𝟙 X` is invertible as soon as `r` is a unit: the inverse is
 `r⁻¹ • 𝟙 X`. -/
@@ -108,3 +110,4 @@ public theorem bijective_includeLeft_smul_baseChangeCohomology
 end RingTheory.TorIndependence
 
 end
+end Stacks

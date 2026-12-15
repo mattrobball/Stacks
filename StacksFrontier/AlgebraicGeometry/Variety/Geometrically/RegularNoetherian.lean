@@ -30,9 +30,11 @@ expressed by Mathlib's `Algebra.EssFiniteType` class.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -42,20 +44,20 @@ universe u
 tensor product. -/
 private noncomputable def pullback_sections_ringEquiv
     (k U k' : Type u) [Field k] [CommRing U] [Field k'] [Algebra k U] [Algebra k k'] :
-    Γ(pullback (Spec.map (ofHom (algebraMap k U)))
-      (Spec.map (ofHom (algebraMap k k'))), ⊤) ≃+* k' ⊗[k] U :=
-  (Scheme.Γ.mapIso (pullbackSpecIso k U k').symm.op).commRingCatIsoToRingEquiv.trans
-    ((Scheme.ΓSpecIso (CommRingCat.of (U ⊗[k] k'))).commRingCatIsoToRingEquiv.trans
+    Γ(pullback (AlgebraicGeometry.Spec.map (ofHom (algebraMap k U)))
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))), ⊤) ≃+* k' ⊗[k] U :=
+  (AlgebraicGeometry.Scheme.Γ.mapIso (AlgebraicGeometry.pullbackSpecIso k U k').symm.op).commRingCatIsoToRingEquiv.trans
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (U ⊗[k] k'))).commRingCatIsoToRingEquiv.trans
       (Algebra.TensorProduct.comm k U k').toRingEquiv)
 
 /-- For `Spec U` over `Spec k`, the ring `U` is Noetherian if and only if the global sections of
 its base change along a finitely generated field extension are. -/
 private theorem isNoetherianRing_iff_isNoetherianRing_sections_pullback
     (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k']
-    (U : CommRingCat.{u}) (fi : Spec U ⟶ Spec (.of k)) :
+    (U : CommRingCat.{u}) (fi : AlgebraicGeometry.Spec U ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsNoetherianRing U ↔
-      IsNoetherianRing Γ(pullback fi (Spec.map (ofHom (algebraMap k k'))), ⊤) := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective fi
+      IsNoetherianRing Γ(pullback fi (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))), ⊤) := by
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective fi
   algebraize [φ.hom]
   have e := pullback_sections_ringEquiv k U k'
   refine ⟨fun _ => ?_, fun h => ?_⟩
@@ -80,48 +82,49 @@ the property that a scheme is locally Noetherian. -/
 public theorem isLocallyNoetherian_baseChange_iff
     (k k' : Type u) [Field k] [Field k'] [Algebra k k']
     [Algebra.EssFiniteType k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
-    IsLocallyNoetherian X ↔
-      IsLocallyNoetherian
-        (pullback f (Spec.map (ofHom (algebraMap k k')))) := by
-  have hA : ∀ i, IsAffine ((X.affineOpenCover.openCover.pullbackCoverOfLeft f
-      (Spec.map (ofHom (algebraMap k k')))).X i) := fun i => by
-    change IsAffine (pullback
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.IsLocallyNoetherian X ↔
+      AlgebraicGeometry.IsLocallyNoetherian
+        (pullback f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))) := by
+  have hA : ∀ i, AlgebraicGeometry.IsAffine ((X.affineOpenCover.openCover.pullbackCoverOfLeft f
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))).X i) := fun i => by
+    change AlgebraicGeometry.IsAffine (pullback
       (X.affineOpenCover.openCover.f i ≫ f)
-      (Spec.map (ofHom (algebraMap k k'))))
-    have : IsAffine (X.affineOpenCover.openCover.X i) := Scheme.isAffine_affineCover X i
-    have : IsAffineHom (X.affineOpenCover.openCover.f i ≫ f) := isAffineHom_of_isAffine _
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))))
+    have : AlgebraicGeometry.IsAffine (X.affineOpenCover.openCover.X i) := AlgebraicGeometry.Scheme.isAffine_affineCover X i
+    have : AlgebraicGeometry.IsAffineHom (X.affineOpenCover.openCover.f i ≫ f) := AlgebraicGeometry.isAffineHom_of_isAffine _
     infer_instance
   constructor
   · intro h
-    rw [isLocallyNoetherian_iff_of_affine_openCover
+    rw [AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover
       (X.affineOpenCover.openCover.pullbackCoverOfLeft f
-        (Spec.map (ofHom (algebraMap k k'))))]
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))))]
     intro i
     change IsNoetherianRing Γ(pullback (X.affineOpenCover.openCover.f i ≫ f)
-      (Spec.map (ofHom (algebraMap k k'))), ⊤)
+      (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))), ⊤)
     refine (isNoetherianRing_iff_isNoetherianRing_sections_pullback k k'
       (X.affineOpenCover.X i) (X.affineOpenCover.openCover.f i ≫ f)).mp ?_
-    have : IsOpenImmersion (X.affineOpenCover.openCover.f i) := X.affineOpenCover.map_prop i
-    have : IsAffine (X.affineOpenCover.openCover.X i) := Scheme.isAffine_affineCover X i
+    have : AlgebraicGeometry.IsOpenImmersion (X.affineOpenCover.openCover.f i) := X.affineOpenCover.map_prop i
+    have : AlgebraicGeometry.IsAffine (X.affineOpenCover.openCover.X i) := AlgebraicGeometry.Scheme.isAffine_affineCover X i
     refine @isNoetherianRing_of_ringEquiv
       (Γ(X, (X.affineOpenCover.openCover.f i).opensRange)) _ _ _ ?_ ?_
-    · exact (IsOpenImmersion.ΓIsoTop
+    · exact (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop
         (X.affineOpenCover.openCover.f i)).commRingCatIsoToRingEquiv.symm.trans
-        (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
-    · exact h.component_noetherian ⟨_, isAffineOpen_opensRange _⟩
+        (AlgebraicGeometry.Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
+    · exact h.component_noetherian ⟨_, AlgebraicGeometry.isAffineOpen_opensRange _⟩
   · intro h
-    rw [isLocallyNoetherian_iff_openCover
+    rw [AlgebraicGeometry.isLocallyNoetherian_iff_openCover
       (X.affineOpenCover.openCover.pullbackCoverOfLeft f
-        (Spec.map (ofHom (algebraMap k k'))))] at h
-    have : ∀ i, IsAffine (X.affineOpenCover.openCover.X i) := Scheme.isAffine_affineCover X
-    rw [isLocallyNoetherian_iff_of_affine_openCover X.affineOpenCover.openCover]
+        (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k'))))] at h
+    have : ∀ i, AlgebraicGeometry.IsAffine (X.affineOpenCover.openCover.X i) := AlgebraicGeometry.Scheme.isAffine_affineCover X
+    rw [AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover X.affineOpenCover.openCover]
     intro i
     have := hA i
     have := (isNoetherianRing_iff_isNoetherianRing_sections_pullback k k'
       (X.affineOpenCover.X i) (X.affineOpenCover.openCover.f i ≫ f)).mpr
-      ((h i).component_noetherian ⟨⊤, isAffineOpen_top _⟩)
+      ((h i).component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
     exact isNoetherianRing_of_ringEquiv (X.affineOpenCover.X i)
-      (Scheme.ΓSpecIso _).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).symm.commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry
+end Stacks

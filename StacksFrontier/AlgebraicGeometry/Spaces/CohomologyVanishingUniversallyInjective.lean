@@ -91,20 +91,22 @@ first cohomology of the small étale site exists.
 * [Stacks Project, Tag 03MV](https://stacks.math.columbia.edu/tag/03MV)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.CohomologyVanishingSituation.instCommRingGlobalFunctions
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace CohomologyVanishingSituation
 
@@ -112,14 +114,14 @@ variable (T : CohomologyVanishingSituation.{u, u})
 
 /-- `X` viewed over `Spec ℤ` is quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_spaceOverIntegers :
-    IsAbsolutelyQuasiSeparated T.site (⊤_ Scheme.{u}) T.containsTerminal T.containsTerminal
+    IsAbsolutelyQuasiSeparated T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal T.containsTerminal
       T.spaceOverIntegers.obj :=
   isAbsolutelyQuasiSeparated_viewOverIntegers T.site T.base T.containsBase T.containsTerminal
     T.space.obj T.quasiSeparated
 
-variable (V : BigFppfOver T.site (⊤_ Scheme.{u}) T.containsTerminal)
-    [IsAffine ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V)]
-    (e : Γ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V, ⊤) ≃+*
+variable (V : BigFppfOver T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V)]
+    (e : Γ((BigFppfOver.toScheme T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal).obj V, ⊤) ≃+*
       T.globalFunctions)
 
 /-- **Stacks 07V4.** In the situation of Stacks 07UY, over an arbitrary base scheme `S`, the
@@ -134,7 +136,7 @@ statement is then
 `AlgebraicGeometry.Space.universallyInjective_of_surjective_pullbackToGlobalFunctions`. -/
 @[stacks 07V4]
 theorem universallyInjective_toSpecGlobalFunctionsOverIntegers :
-    _root_.AlgebraicGeometry.Space.UniversallyInjective T.site (⊤_ Scheme.{u}) T.containsTerminal
+    UniversallyInjective T.site (⊤_ AlgebraicGeometry.Scheme.{u}) T.containsTerminal
       (toSpecGlobalFunctionsOverIntegers T V e).hom :=
   universallyInjective_of_surjective_pullbackToGlobalFunctions T.containsTerminal
     T.surjective_sectionsMap_spaceOverIntegers T.isQuasiCompactSpace_spaceOverIntegers
@@ -148,3 +150,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

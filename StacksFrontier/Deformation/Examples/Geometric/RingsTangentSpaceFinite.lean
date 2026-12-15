@@ -69,9 +69,10 @@ satisfies.
 * [Stacks Project, Tag 0DY4](https://stacks.math.columbia.edu/tag/0DY4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w
 
@@ -224,7 +225,7 @@ private theorem finite_ext_one_double {R : Type w} [CommRing R] [IsNoetherianRin
     (M₁ M₀ N : ModuleCat.{w} R)
     [Module.Finite R M₁] [Module.Finite R N] [Module.Projective R M₀] (d : M₁ ⟶ M₀) :
     Module.Finite R
-      (DerivedCategory.Ext (DerivedCategory.Q.obj (HomologicalComplex.double d
+      (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (HomologicalComplex.double d
           (show (ComplexShape.up ℤ).Rel (-1) 0 from rfl)))
         ((DerivedCategory.singleFunctor (ModuleCat.{w} R) 0).obj N) 1) := by
   obtain ⟨i, p, hip, hS⟩ := shortExact_single_double d
@@ -262,7 +263,7 @@ private theorem finite_ext_one_of_twoTerm {R : Type w} [CommRing R] [IsNoetheria
     [Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) (-1)).obj K)]
     [Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) 0).obj K)]
     (N : ModuleCat.{w} R) [Module.Finite R N] :
-    Module.Finite R (DerivedCategory.Ext K
+    Module.Finite R (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{w} R) 0).obj N) 1) := by
   obtain ⟨L, hge, hle, h₁, h₀, hfree, ⟨e⟩⟩ :=
     (TwoTermComplex.exists_twoTerm_representative_free_zero_and_finite K hK).2
@@ -424,7 +425,7 @@ private theorem exists_pow_smul_ext_one_eq_zero {R : Type w} [CommRing R] [IsNoe
       ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) (-1)).obj K) (Ideal.span {f}))
     (hp : Module.Projective (Localization.Away f) (LocalizedModule.Away f
       ((DerivedCategory.homologyFunctor (ModuleCat.{w} R) 0).obj K))) :
-    ∃ n : ℕ, ∀ (N : ModuleCat.{w} R) (ξ : DerivedCategory.Ext K
+    ∃ n : ℕ, ∀ (N : ModuleCat.{w} R) (ξ : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{w} R) 0).obj N) 1), f ^ n • ξ = 0 := by
   have hall := (TwoTermComplex.exists_power_ext_one_annihilated_iff_cohomology_conditions
     (Ideal.span {f}) K hK).2 inferInstance inferInstance inferInstance
@@ -438,7 +439,7 @@ cohomology vanishes and the module of differentials is projective. -/
 private theorem exists_pow_smul_ext_one_eq_zero_of_smooth (k P : Type w) [CommRing k]
     [CommRing P] [Algebra k P] [IsNoetherianRing P] [Algebra.FinitePresentation k P] (f : P)
     (hf : Algebra.Smooth k (Localization.Away f)) :
-    ∃ n : ℕ, ∀ (N : ModuleCat.{w} P) (ξ : DerivedCategory.Ext (liftedNaiveCotangentObject k P)
+    ∃ n : ℕ, ∀ (N : ModuleCat.{w} P) (ξ : CategoryTheory.DerivedCategory.Ext (liftedNaiveCotangentObject k P)
       ((DerivedCategory.singleFunctor (ModuleCat.{w} P) 0).obj N) 1), f ^ n • ξ = 0 := by
   obtain ⟨_, _⟩ := finite_homology_liftedNaiveCotangentObject k P
   have := finite_h1Cotangent k P
@@ -486,7 +487,7 @@ private theorem subset_closedPoints_of_finite_of_isClosed {X : Type*} [Topologic
 the naive cotangent complex with coefficients in `N` is a finite `P`-module. -/
 private theorem finite_ext_one_liftedNaiveCotangentObject (k P : Type w) [Field k] [CommRing P]
     [Algebra k P] [Algebra.FiniteType k P] (N : ModuleCat.{w} P) [Module.Finite P N] :
-    Module.Finite P (DerivedCategory.Ext (liftedNaiveCotangentObject k P)
+    Module.Finite P (CategoryTheory.DerivedCategory.Ext (liftedNaiveCotangentObject k P)
       ((DerivedCategory.singleFunctor (ModuleCat.{w} P) 0).obj N) 1) := by
   have : IsNoetherianRing P := Algebra.FiniteType.isNoetherianRing k P
   have : Algebra.FinitePresentation k P :=
@@ -499,7 +500,7 @@ private theorem finite_ext_one_liftedNaiveCotangentObject (k P : Type w) [Field 
 non-smooth locus of `P` over `k`. -/
 private theorem support_ext_one_subset (k P : Type w) [Field k] [CommRing P] [Algebra k P]
     [Algebra.FiniteType k P] (N : ModuleCat.{w} P) [Module.Finite P N] :
-    Module.support P (DerivedCategory.Ext (liftedNaiveCotangentObject k P)
+    Module.support P (CategoryTheory.DerivedCategory.Ext (liftedNaiveCotangentObject k P)
         ((DerivedCategory.singleFunctor (ModuleCat.{w} P) 0).obj N) 1) ⊆
       {q : PrimeSpectrum P | ¬ Algebra.IsSmoothAt k q.asIdeal} := by
   have := finite_ext_one_liftedNaiveCotangentObject k P N
@@ -560,3 +561,4 @@ theorem finiteDimensional_naiveCotangentExtOne_compHom (k P : Type w) [Field k] 
 end Deformation.Examples
 
 end
+end Stacks

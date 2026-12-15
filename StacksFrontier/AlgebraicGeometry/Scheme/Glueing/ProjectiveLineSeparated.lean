@@ -67,15 +67,17 @@ The statement holds over an arbitrary commutative ring, not only over a field as
 * [Stacks Project, Tag 01JE](https://stacks.math.columbia.edu/tag/01JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A separatedness criterion on an open cover -/
 
@@ -86,29 +88,29 @@ private alias isPullback_iso_comp := Space.isPullback_iso_vertex
 pair of members `U a`, `U b` of an open cover of `X`, the intersection `U a ∩ U b` maps into the
 fibre product `U a ×_S U b` by a closed immersion. The intersection is presented as a pullback
 square rather than as an open subscheme, which is the shape a gluing datum supplies. -/
-lemma isSeparated_of_openCover_isPullback {X S : Scheme.{u}} (p : X ⟶ S) (𝒰 : X.OpenCover)
-    (H : ∀ a b, ∃ (W : Scheme.{u}) (wa : W ⟶ 𝒰.X a) (wb : W ⟶ 𝒰.X b)
+lemma isSeparated_of_openCover_isPullback {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (𝒰 : X.OpenCover)
+    (H : ∀ a b, ∃ (W : AlgebraicGeometry.Scheme.{u}) (wa : W ⟶ 𝒰.X a) (wb : W ⟶ 𝒰.X b)
       (hpb : IsPullback wa wb (𝒰.f a) (𝒰.f b)),
-      IsClosedImmersion (pullback.lift wa wb
+      AlgebraicGeometry.IsClosedImmersion (pullback.lift wa wb
         (show wa ≫ (𝒰.f a ≫ p) = wb ≫ (𝒰.f b ≫ p) by
           rw [← Category.assoc, ← Category.assoc, hpb.w]))) :
-    IsSeparated p := by
+    AlgebraicGeometry.IsSeparated p := by
   constructor
-  refine IsZariskiLocalAtTarget.of_openCover
-    (Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 p p) ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover
+    (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 p p) ?_
   rintro ⟨a, b⟩
   obtain ⟨W, wa, wb, hpb, hci⟩ := H a b
   have key := pullback_map_diagonal_isPullback (𝒰.f a) (𝒰.f b) p
   refine (MorphismProperty.cancel_left_of_respectsIso
-    (P := @IsClosedImmersion) key.isoPullback.hom _).mp ?_
-  have e : key.isoPullback.hom ≫ Scheme.Cover.pullbackHom
-      (Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 p p) (pullback.diagonal p) (a, b) =
+    (P := @AlgebraicGeometry.IsClosedImmersion) key.isoPullback.hom _).mp ?_
+  have e : key.isoPullback.hom ≫ AlgebraicGeometry.Scheme.Cover.pullbackHom
+      (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeftRight 𝒰 𝒰 p p) (pullback.diagonal p) (a, b) =
       pullback.map (𝒰.f a) (𝒰.f b) (𝒰.f a ≫ p) (𝒰.f b ≫ p) (𝟙 _) (𝟙 _) p
         (Category.id_comp _).symm (Category.id_comp _).symm :=
     key.isoPullback_hom_snd
   rw [e]
   refine (MorphismProperty.cancel_left_of_respectsIso
-    (P := @IsClosedImmersion) hpb.isoPullback.hom _).mp ?_
+    (P := @AlgebraicGeometry.IsClosedImmersion) hpb.isoPullback.hom _).mp ?_
   have e₂ : hpb.isoPullback.hom ≫ pullback.map (𝒰.f a) (𝒰.f b) (𝒰.f a ≫ p) (𝒰.f b ≫ p)
       (𝟙 _) (𝟙 _) p (Category.id_comp _).symm (Category.id_comp _).symm =
       pullback.lift wa wb
@@ -130,26 +132,26 @@ private lemma isClosedImmersion_lift_of_surjective
     (hFa : ∀ x : Sa, F (x ⊗ₜ[R] 1) = ψa x)
     (hFb : ∀ x : Sb, F (1 ⊗ₜ[R] x) = ψb x)
     (hsurj : Function.Surjective F)
-    (w : Spec.map (CommRingCat.ofHom ψa) ≫ Spec.map (CommRingCat.ofHom (algebraMap R Sa)) =
-         Spec.map (CommRingCat.ofHom ψb) ≫ Spec.map (CommRingCat.ofHom (algebraMap R Sb))) :
-    IsClosedImmersion (pullback.lift (Spec.map (CommRingCat.ofHom ψa))
-      (Spec.map (CommRingCat.ofHom ψb)) w) := by
-  have key : pullback.lift (Spec.map (CommRingCat.ofHom ψa))
-      (Spec.map (CommRingCat.ofHom ψb)) w
-      = Spec.map (CommRingCat.ofHom F) ≫ (pullbackSpecIso R Sa Sb).inv := by
+    (w : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψa) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Sa)) =
+         AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψb) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Sb))) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψa))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψb)) w) := by
+  have key : pullback.lift (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψa))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψb)) w
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom F) ≫ (AlgebraicGeometry.pullbackSpecIso R Sa Sb).inv := by
     apply pullback.hom_ext
-    · rw [pullback.lift_fst, Category.assoc, pullbackSpecIso_inv_fst, ← Spec.map_comp,
+    · rw [pullback.lift_fst, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst, ← AlgebraicGeometry.Spec.map_comp,
         ← CommRingCat.ofHom_comp]
       congr 1
       exact CommRingCat.hom_ext (RingHom.ext fun x ↦ (hFa x).symm)
-    · rw [pullback.lift_snd, Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp,
+    · rw [pullback.lift_snd, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp,
         ← CommRingCat.ofHom_comp]
       congr 1
       exact CommRingCat.hom_ext (RingHom.ext fun x ↦ (hFb x).symm)
   rw [key]
   exact (MorphismProperty.cancel_right_of_respectsIso
-    (P := @IsClosedImmersion) _ (pullbackSpecIso R Sa Sb).inv).mpr
-    (IsClosedImmersion.spec_of_surjective _ hsurj)
+    (P := @AlgebraicGeometry.IsClosedImmersion) _ (AlgebraicGeometry.pullbackSpecIso R Sa Sb).inv).mpr
+    (AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj)
 
 /-! ### The overlap of the two charts -/
 
@@ -206,8 +208,8 @@ theorem projectiveLineOverlapTensorLift_surjective :
 /-- The second chart's inclusion of the overlap, as a morphism of affine schemes. -/
 theorem projectiveLineInversionIso_hom_comp_puncturedChart :
     (projectiveLineInversionIso k).hom ≫ projectiveLinePuncturedChart k =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
-  rw [← Spec.map_preimage ((projectiveLineInversionIso k).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
+  rw [← AlgebraicGeometry.Spec.map_preimage ((projectiveLineInversionIso k).hom ≫
     projectiveLinePuncturedChart k)]
   congr 1
   apply CommRingCat.hom_ext
@@ -219,7 +221,7 @@ theorem projectiveLineInversionIso_hom_comp_puncturedChart :
 /-- The second chart's inclusion of the overlap, read in the other order. -/
 theorem projectiveLineInversionIso_inv_comp_puncturedChart :
     (projectiveLineInversionIso k).inv ≫ projectiveLinePuncturedChart k =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
   have : (projectiveLineInversionIso k).inv = (projectiveLineInversionIso k).hom := rfl
   rw [this, projectiveLineInversionIso_hom_comp_puncturedChart]
 
@@ -227,8 +229,8 @@ theorem projectiveLineInversionIso_inv_comp_puncturedChart :
 line, written through the algebra map so that `pullbackSpecIso` applies. -/
 theorem projectiveLineChart_comp_structureMorphism_algebraMap
     (i : (projectiveLineGluingData k).J) :
-    (projectiveLineGluingData k).ι i ≫ (projectiveLine k ↘ Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
+    (projectiveLineGluingData k).ι i ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) :=
   (projectiveLineStructureMorphism k).property i
 
 /-! ### The intersections of the two charts -/
@@ -245,7 +247,7 @@ private lemma eqToHom_eqToHom_comp_cancel {C : Type*} [Category C] {X Y Z : C}
 /-- The inclusion of the overlap of two distinct charts into the first one, read through the
 identification of the overlap with the punctured affine line, is the localization map. -/
 private theorem eqToHom_comp_projectiveLineGluingData_f_of_ne {i j : ULift.{u} Bool}
-    (hij : i ≠ j) (h : (projectiveLineGluingData k).V (i, j) = Spec (.of (LaurentPolynomial k))) :
+    (hij : i ≠ j) (h : (projectiveLineGluingData k).V (i, j) = AlgebraicGeometry.Spec (.of (LaurentPolynomial k))) :
     eqToHom h.symm ≫ (projectiveLineGluingData k).f i j = projectiveLinePuncturedChart k := by
   simp only [projectiveLineGluingData, projectiveLineGluingData', ne_eq,
     CategoryTheory.GlueData.ofGlueData', dite_eq_ite, CategoryTheory.GlueData'.f', hij,
@@ -255,7 +257,7 @@ private theorem eqToHom_comp_projectiveLineGluingData_f_of_ne {i j : ULift.{u} B
 /-- The inclusion of the overlap of two distinct charts into the second one, read through the
 same identification, is the inversion followed by the localization map. -/
 private theorem eqToHom_comp_projectiveLineGluingData_t_f_of_ne {i j : ULift.{u} Bool}
-    (hij : i ≠ j) (h : (projectiveLineGluingData k).V (i, j) = Spec (.of (LaurentPolynomial k))) :
+    (hij : i ≠ j) (h : (projectiveLineGluingData k).V (i, j) = AlgebraicGeometry.Spec (.of (LaurentPolynomial k))) :
     eqToHom h.symm ≫ ((projectiveLineGluingData k).t i j ≫ (projectiveLineGluingData k).f j i) =
       (if i.down then (projectiveLineInversionIso k).inv
         else (projectiveLineInversionIso k).hom) ≫ projectiveLinePuncturedChart k := by
@@ -268,7 +270,7 @@ private theorem eqToHom_comp_projectiveLineGluingData_t_f_of_ne {i j : ULift.{u}
 /-- The punctured affine line is the intersection of two distinct charts of the projective line,
 the second coordinate being the inversion composed with the localization map. -/
 private theorem isPullback_projectiveLineCharts_of_ne {i j : ULift.{u} Bool} (hij : i ≠ j)
-    (h : (projectiveLineGluingData k).V (i, j) = Spec (.of (LaurentPolynomial k))) :
+    (h : (projectiveLineGluingData k).V (i, j) = AlgebraicGeometry.Spec (.of (LaurentPolynomial k))) :
     IsPullback (projectiveLinePuncturedChart k)
       ((if i.down then (projectiveLineInversionIso k).inv
         else (projectiveLineInversionIso k).hom) ≫ projectiveLinePuncturedChart k)
@@ -287,14 +289,14 @@ private theorem isPullback_projectiveLineCharts_of_ne {i j : ULift.{u} Bool} (hi
 /-- The overlap of the first and second chart is the punctured affine line. -/
 theorem projectiveLineGluingData_V_xy :
     (projectiveLineGluingData k).V (projectiveLineXIndex k, projectiveLineYIndex k)
-      = Spec (.of (LaurentPolynomial k)) := by
+      = AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) := by
   simp [projectiveLineGluingData, CategoryTheory.GlueData.ofGlueData',
     projectiveLineGluingData', projectiveLineXIndex, projectiveLineYIndex]
 
 /-- The overlap of the second and first chart is the punctured affine line. -/
 theorem projectiveLineGluingData_V_yx :
     (projectiveLineGluingData k).V (projectiveLineYIndex k, projectiveLineXIndex k)
-      = Spec (.of (LaurentPolynomial k)) := by
+      = AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) := by
   simp [projectiveLineGluingData, CategoryTheory.GlueData.ofGlueData',
     projectiveLineGluingData', projectiveLineXIndex, projectiveLineYIndex]
 
@@ -312,7 +314,7 @@ theorem eqToHom_comp_projectiveLineGluingData_t_f_xy :
     eqToHom (projectiveLineGluingData_V_xy k).symm ≫
         ((projectiveLineGluingData k).t (projectiveLineXIndex k) (projectiveLineYIndex k) ≫
           (projectiveLineGluingData k).f (projectiveLineYIndex k) (projectiveLineXIndex k)) =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) := by
   rw [eqToHom_comp_projectiveLineGluingData_t_f_of_ne k (by simp)
     (projectiveLineGluingData_V_xy k)]
   exact projectiveLineInversionIso_hom_comp_puncturedChart k
@@ -321,7 +323,7 @@ theorem eqToHom_comp_projectiveLineGluingData_t_f_xy :
 first coordinate being `T` and the second `T⁻¹`. -/
 theorem isPullback_projectiveLineCharts :
     IsPullback (projectiveLinePuncturedChart k)
-      (Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom))
       (projectiveLineXChart k) (projectiveLineYChart k) := by
   rw [← projectiveLineInversionIso_hom_comp_puncturedChart]
   exact isPullback_projectiveLineCharts_of_ne k (i := projectiveLineXIndex k)
@@ -330,7 +332,7 @@ theorem isPullback_projectiveLineCharts :
 /-- The punctured affine line is the intersection of the two charts, read in the other order. -/
 theorem isPullback_projectiveLineCharts' :
     IsPullback (projectiveLinePuncturedChart k)
-      (Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom))
       (projectiveLineYChart k) (projectiveLineXChart k) := by
   rw [← projectiveLineInversionIso_inv_comp_puncturedChart]
   exact isPullback_projectiveLineCharts_of_ne k (i := projectiveLineYIndex k)
@@ -341,34 +343,34 @@ projective line exactly when they are the two readings of a single point of the 
 is the point-level form of the pullback square
 `AlgebraicGeometry.isPullback_projectiveLineCharts`. -/
 theorem projectiveLineXChart_base_eq_projectiveLineYChart_base_iff
-    (p q : Spec (.of (Polynomial k))) :
+    (p q : AlgebraicGeometry.Spec (.of (Polynomial k))) :
     (projectiveLineXChart k).base p = (projectiveLineYChart k).base q ↔
-      ∃ w : Spec (.of (LaurentPolynomial k)),
+      ∃ w : AlgebraicGeometry.Spec (.of (LaurentPolynomial k)),
         (projectiveLinePuncturedChart k).base w = p ∧
-          (Spec.map (CommRingCat.ofHom
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (projectiveLineOverlapInverseCoordinate k).toRingHom)).base w = q := by
   have hpb := isPullback_projectiveLineCharts k
   have := hpb.hasPullback
   refine ⟨fun h ↦ ?_, fun ⟨w, hwp, hwq⟩ ↦ ?_⟩
-  · obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback p q h
+  · obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback p q h
     refine ⟨hpb.isoPullback.inv.base z, ?_, ?_⟩
     · rw [← hz₁, ← hpb.isoPullback_inv_fst]
       rfl
     · rw [← hz₂, ← hpb.isoPullback_inv_snd]
       rfl
   · rw [← hwp, ← hwq]
-    exact congrArg (fun φ : Spec (.of (LaurentPolynomial k)) ⟶ projectiveLine k ↦ φ.base w) hpb.w
+    exact congrArg (fun φ : AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) ⟶ projectiveLine k ↦ φ.base w) hpb.w
 
 /-- The off-diagonal squares of the cover: the punctured affine line maps into the product of
 two affine lines over `Spec k` by a closed immersion. -/
 private lemma isClosedImmersion_overlapLift
-    {Pa Pb : Spec (.of (Polynomial k)) ⟶ Spec (.of k)}
-    (ha : Pa = Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
-    (hb : Pb = Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
+    {Pa Pb : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ AlgebraicGeometry.Spec (.of k)}
+    (ha : Pa = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
+    (hb : Pb = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))))
     (w : projectiveLinePuncturedChart k ≫ Pa =
-      Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) ≫ Pb) :
-    IsClosedImmersion (pullback.lift (projectiveLinePuncturedChart k)
-      (Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom)) w) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom) ≫ Pb) :
+    AlgebraicGeometry.IsClosedImmersion (pullback.lift (projectiveLinePuncturedChart k)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (projectiveLineOverlapInverseCoordinate k).toRingHom)) w) := by
   subst ha hb
   exact isClosedImmersion_lift_of_surjective _ _ (projectiveLineOverlapTensorLift k).toRingHom
     (fun f ↦ by
@@ -389,16 +391,16 @@ private lemma isClosedImmersion_overlapLift
 This holds over an arbitrary commutative ring, not only over a field. -/
 @[stacks 01KQ]
 theorem projectiveLine_isSeparated :
-    IsSeparated (projectiveLine k ↘ Spec (.of k)) := by
+    AlgebraicGeometry.IsSeparated (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
   refine isSeparated_of_openCover_isPullback _ (projectiveLineGluingData k).openCover ?_
   intro a b
-  have hdiag : ∀ i, IsSeparated
-      ((projectiveLineGluingData k).ι i ≫ (projectiveLine k ↘ Spec (.of k))) := fun i ↦ by
+  have hdiag : ∀ i, AlgebraicGeometry.IsSeparated
+      ((projectiveLineGluingData k).ι i ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))) := fun i ↦ by
     rw [projectiveLineChart_comp_structureMorphism_algebraMap]
-    exact inferInstanceAs (IsSeparated (projectiveLineAffineStructureMorphism k))
+    exact inferInstanceAs (AlgebraicGeometry.IsSeparated (projectiveLineAffineStructureMorphism k))
   have hmono : ∀ i, Mono ((projectiveLineGluingData k).openCover.f i) := by
     intro i
-    have : IsOpenImmersion ((projectiveLineGluingData k).openCover.f i) :=
+    have : AlgebraicGeometry.IsOpenImmersion ((projectiveLineGluingData k).openCover.f i) :=
       (projectiveLineGluingData k).ι_isOpenImmersion i
     infer_instance
   obtain ⟨a⟩ := a
@@ -420,14 +422,14 @@ theorem projectiveLine_isSeparated :
 
 /-- The projective line is separated over the terminal scheme. -/
 theorem projectiveLine_isSeparated_terminalFrom :
-    IsSeparated (terminal.from (projectiveLine k)) := by
-  rw [← terminal.comp_from (projectiveLine k ↘ Spec (.of k))]
+    AlgebraicGeometry.IsSeparated (terminal.from (projectiveLine k)) := by
+  rw [← terminal.comp_from (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))]
   have := projectiveLine_isSeparated k
-  have : IsSeparated (terminal.from (Spec (.of k))) := inferInstance
+  have : AlgebraicGeometry.IsSeparated (terminal.from (AlgebraicGeometry.Spec (.of k))) := inferInstance
   infer_instance
 
 /-- The projective line is a separated scheme. -/
-instance projectiveLine_schemeIsSeparated : Scheme.IsSeparated (projectiveLine k) :=
+instance projectiveLine_schemeIsSeparated : AlgebraicGeometry.Scheme.IsSeparated (projectiveLine k) :=
   ⟨projectiveLine_isSeparated_terminalFrom k⟩
 
 end AlgebraicGeometry
@@ -435,3 +437,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

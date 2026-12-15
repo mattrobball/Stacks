@@ -55,11 +55,11 @@ maps of relative forms are `R`-linear and compatible with wedging by a one-form,
 `dt` to `d` of the image of `t`. -/
 theorem mem_logRel_algebraMap_of_mem_logRel (t : R) (p : ℕ)
     {x : ⋀[R]^(p + 1) (Ω[R⁄A]) × ⋀[R]^p (Ω[R⁄A])} (hx : x ∈ logRel A t p) :
-    (mapExteriorPower A R R' (p + 1) x.1, mapExteriorPower A R R' p x.2) ∈
+    (KaehlerDifferential.mapExteriorPower A R R' (p + 1) x.1, KaehlerDifferential.mapExteriorPower A R R' p x.2) ∈
       logRel A (algebraMap R R' t) p := by
   have h := (mem_logRel_iff A t p).mp hx
-  have himg := congrArg (mapExteriorPower A R R' (p + 1)) h
-  rw [map_add, map_zero, map_smul, mapExteriorPower_wedgeLeft, KaehlerDifferential.map_D] at himg
+  have himg := congrArg (KaehlerDifferential.mapExteriorPower A R R' (p + 1)) h
+  rw [map_add, map_zero, map_smul, KaehlerDifferential.mapExteriorPower_wedgeLeft, KaehlerDifferential.map_D] at himg
   rw [mem_logRel_iff, algebraMap_smul]
   exact himg
 

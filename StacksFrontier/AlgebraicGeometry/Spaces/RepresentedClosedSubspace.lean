@@ -109,15 +109,17 @@ thickening of a morphism of representable spaces with the scheme-level one in th
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
     (Z : ClosedSubspaces B S hS (yoneda.obj T))
 
 /-- **The object of the big fppf category over `S` representing a closed subspace of a
@@ -153,7 +155,7 @@ theorem isClosedImmersion_map_representingHom :
 étale machinery of the big étale site carried by the same category of schemes uses. -/
 theorem isClosedImmersion_schemeHom_representingHom :
     _root_.AlgebraicGeometry.IsClosedImmersion
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T Z).left) :=
   schemeHom_associatedBigEtaleSite B S hS (representingHom B S hS T Z) ▸
     isClosedImmersion_map_representingHom B S hS T Z
@@ -163,7 +165,7 @@ immersion.  This is the hypothesis of the assembled square
 `AlgebraicGeometry.Space.representedAssociatedModule_structureProjection_square`. -/
 theorem isAffineHom_schemeHom_representingHom :
     _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T Z).left) :=
   let := isClosedImmersion_schemeHom_representingHom B S hS T Z
   inferInstance
@@ -213,3 +215,4 @@ theorem subspaceInclusion_eq_representedSpaceMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

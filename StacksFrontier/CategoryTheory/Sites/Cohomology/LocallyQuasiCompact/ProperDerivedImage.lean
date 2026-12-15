@@ -227,7 +227,7 @@ instance abelianComparisonInverseImage_rightDerivedFunctorPlusUnit_isIso
     [HasSheafify (S.zariskiTopology.over T) AddCommGrpCat.{max (u + 1) v}]
     [EnoughInjectives (Sheaf (Opens.grothendieckTopology T.obj) AddCommGrpCat.{max (u + 1) v})] :
     IsIso (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} T).rightDerivedFunctorPlusUnith :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
 
 /-- The first four factors of `properDirectImageComparisonOnHomotopy`: undo the derived unit of
 `π_Y^{-1}` (invertible, because `π_Y^{-1}` is exact), merge the two homotopy-category functors,

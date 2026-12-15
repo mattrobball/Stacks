@@ -91,15 +91,17 @@ it is what says the blowup is an isomorphism over `U`, and part (2) below uses i
 * [Stacks Project, Tag 01PH](https://stacks.math.columbia.edu/tag/01PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Two complementary opens -/
 
@@ -128,33 +130,33 @@ private theorem isClosed_coe_of_disjoint_of_sup_eq_top {A : Type*} [TopologicalS
 the blowup: the closed subscheme of `Y ×_X X'` cut out by the sections supported on the inverse
 image of the exceptional divisor, followed by the projection to the blowup. -/
 @[sga "5 VII 9.5"]
-abbrev strictTransformToBlowUp {Y : Scheme.{u}} (f : Y ⟶ X) (I : X.IdealSheafData) :
+abbrev strictTransformToBlowUp {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (I : X.IdealSheafData) :
     Stacks.StrictTransform.scheme f (blowUpToBase I) (exceptionalIdeal I) ⟶ blowUp I :=
   (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι ≫
     pullback.snd f (blowUpToBase I)
 
 /-- The strict transform of a closed subscheme of `X` is a closed subscheme of the blowup of `X`
 in `I`. -/
-instance isClosedImmersion_strictTransformToBlowUp {Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsClosedImmersion f] (I : X.IdealSheafData) :
-    IsClosedImmersion (strictTransformToBlowUp f I) :=
-  inferInstanceAs (IsClosedImmersion (_ ≫ pullback.snd f (blowUpToBase I)))
+instance isClosedImmersion_strictTransformToBlowUp {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion f] (I : X.IdealSheafData) :
+    AlgebraicGeometry.IsClosedImmersion (strictTransformToBlowUp f I) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (_ ≫ pullback.snd f (blowUpToBase I)))
 
 /-- **A point of the blowup over a point of a closed subscheme and away from the centre lies on
 the strict transform of that subscheme.** Over the complement of the centre the blowup is an
 isomorphism, and the strict transform contains every point of the base change away from the
 inverse image of the exceptional divisor. -/
-theorem preimage_subset_range_strictTransformToBlowUp {Z : Scheme.{u}} (z : Z ⟶ X)
-    [IsClosedImmersion z] (I : X.IdealSheafData) (A : Set X) (hA : A ⊆ Set.range z.base)
+theorem preimage_subset_range_strictTransformToBlowUp {Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion z] (I : X.IdealSheafData) (A : Set X) (hA : A ⊆ Set.range z.base)
     (hAI : Disjoint A (I.support : Set X)) :
     (blowUpToBase I).base ⁻¹' A ⊆ Set.range (strictTransformToBlowUp z I).base := by
   intro y hy
   have hyE : y ∉ ((exceptionalIdeal I).support : Set (blowUp I)) := by
     rw [show exceptionalIdeal I = I.comap (blowUpToBase I) from rfl,
-      Scheme.IdealSheafData.support_comap]
+      AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact fun h ↦ Set.disjoint_left.mp hAI hy h
   obtain ⟨p, hp⟩ : y ∈ Set.range (pullback.snd z (blowUpToBase I)).base := by
-    rw [Scheme.Pullback.range_snd]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
     exact hA hy
   have hpE : p ∉ Stacks.StrictTransform.exceptionalPreimage z (blowUpToBase I)
       (exceptionalIdeal I) := by
@@ -164,18 +166,18 @@ theorem preimage_subset_range_strictTransformToBlowUp {Z : Scheme.{u}} (z : Z �
     exact hyE
   obtain ⟨q, hq⟩ : p ∈ Set.range (Stacks.StrictTransform.ideal z (blowUpToBase I)
       (exceptionalIdeal I)).subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact Stacks.StrictTransform.mem_support_ideal_of_notMem_exceptionalPreimage z
       (blowUpToBase I) (exceptionalIdeal I) hpE
   exact ⟨q, by
-    simpa only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, hq] using hp⟩
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, hq] using hp⟩
 
 /-- **The strict transform is contained in any closed subset of the blowup containing the part of
 the base change away from the centre.** The strict transform is the scheme-theoretic image of the
 complement of the inverse image of the exceptional divisor
 (`Stacks.StrictTransform.support_ideal`), so its points lie in the closure of the image of that
 complement. -/
-private theorem range_strictTransformToBlowUp_subset_of_isClosed {Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem range_strictTransformToBlowUp_subset_of_isClosed {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (I : X.IdealSheafData) {C : Set (blowUp I)} (hC : IsClosed C)
     (h : ∀ p : Stacks.StrictTransform.baseChange f (blowUpToBase I),
       (blowUpToBase I).base ((pullback.snd f (blowUpToBase I)).base p) ∉ (I.support : Set X) →
@@ -186,12 +188,12 @@ private theorem range_strictTransformToBlowUp_subset_of_isClosed {Y : Scheme.{u}
     (hC.preimage (pullback.snd f (blowUpToBase I)).continuous)
     (Stacks.StrictTransform.support_ideal_subset_closure_compl_exceptionalPreimage f
       (blowUpToBase I) (exceptionalIdeal I)
-      (by rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨x, rfl⟩))
+      (by rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]; exact ⟨x, rfl⟩))
   intro p hp
   refine h p fun hmem ↦ hp ?_
   change (pullback.snd f (blowUpToBase I)).base p ∈
     ((I.comap (blowUpToBase I)).support : Set (blowUp I))
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   exact hmem
 
 /-! ### Two consequences of the universal property of the blowup -/
@@ -200,9 +202,9 @@ private theorem range_strictTransformToBlowUp_subset_of_isClosed {Y : Scheme.{u}
 the blowup of the ambient scheme in that centre.** By Stacks tag 080E the blowup of `Z` in
 `I·𝒪_Z` is the strict transform of `Z` inside `Z ×_X X'`, which is a closed subscheme of it; and
 the projection of `Z ×_X X'` to the blowup is a closed immersion because `z` is one. -/
-theorem exists_isClosedImmersion_blowUp_of_comap_eq {Z : Scheme.{u}} (z : Z ⟶ X)
-    [IsClosedImmersion z] (I : X.IdealSheafData) (T : Z.IdealSheafData) (hT : I.comap z = T) :
-    ∃ g : blowUp T ⟶ blowUp I, IsClosedImmersion g ∧
+theorem exists_isClosedImmersion_blowUp_of_comap_eq {Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion z] (I : X.IdealSheafData) (T : Z.IdealSheafData) (hT : I.comap z = T) :
+    ∃ g : blowUp T ⟶ blowUp I, AlgebraicGeometry.IsClosedImmersion g ∧
       g ≫ blowUpToBase I = blowUpToBase T ≫ z := by
   subst hT
   refine ⟨((Over.forget Z).mapIso (strictTransformBlowUpIso z I)).inv ≫
@@ -223,7 +225,7 @@ theorem exists_isClosedImmersion_blowUp_of_comap_eq {Z : Scheme.{u}} (z : Z ⟶ 
 /-- **The blowup in a product of ideals factors through the blowup in either factor.** This is
 the consequence of Stacks tag 080A used below: a scheme identified over `X` with the blowup in
 `L` receives a morphism from the blowup in `L * M` over `X`. -/
-theorem exists_hom_blowUp_mul {Y : Scheme.{u}} (L M : X.IdealSheafData) (b : Y ⟶ X)
+theorem exists_hom_blowUp_mul {Y : AlgebraicGeometry.Scheme.{u}} (L M : X.IdealSheafData) (b : Y ⟶ X)
     (e : Y ≅ blowUp L) (he : e.hom ≫ blowUpToBase L = b) :
     ∃ p : blowUp (L * M) ⟶ Y, p ≫ b = blowUpToBase (L * M) := by
   refine ⟨(blowUpMulIso L M).inv.left ≫ blowUpToBase (M.comap (blowUpToBase L)) ≫ e.inv, ?_⟩
@@ -234,11 +236,11 @@ theorem exists_hom_blowUp_mul {Y : Scheme.{u}} (L M : X.IdealSheafData) (b : Y �
 closed subscheme of finite presentation.** That image is the kernel ideal sheaf of the composite
 closed immersion, and a closed immersion of finite presentation has a kernel of finite type
 (Stacks tag 01TV). -/
-theorem finitePresentation_map_subschemeι {Z : Scheme.{u}} (z : Z ⟶ X) [IsClosedImmersion z]
+theorem finitePresentation_map_subschemeι {Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion z]
     (hz : FinitePresentation z) (K : Z.IdealSheafData) (hK : FinitePresentation K.subschemeι) :
     FinitePresentation (K.map z).subschemeι := by
-  have : LocallyOfFinitePresentation z := hz.1
-  have : LocallyOfFinitePresentation K.subschemeι := hK.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation z := hz.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation K.subschemeι := hK.1
   refine (finitePresentation_subschemeι_iff_isFiniteType (K.map z)).mpr ?_
   rw [show K.map z = (K.subschemeι ≫ z).ker from rfl]
   exact isFiniteType_ker_of_finitePresentation (K.subschemeι ≫ z)
@@ -254,10 +256,10 @@ on `Z`, and `O` is an open of `Z` over which the piece `W` of a blowup `b : Y �
 This is the geometric step of part (1) of Stacks tag 0F3V: away from `T` the blowup of `Z` is
 bijective onto `Z`, so a point of the strict transform of `V(H)` away from the centre comes from
 a point of `O`, hence lies over `W`. -/
-private theorem range_strictTransformToBlowUp_subset_image {Y : Scheme.{u}}
+private theorem range_strictTransformToBlowUp_subset_image {Y : AlgebraicGeometry.Scheme.{u}}
     (J H : X.IdealSheafData) (T : J.subscheme.IdealSheafData) (I : X.IdealSheafData)
     (hI : T.map J.subschemeι = I) (b : Y ⟶ J.subscheme) (p : blowUp T ⟶ Y)
-    (hp : p ≫ b = blowUpToBase T) (g : blowUp T ⟶ blowUp I) [IsClosedImmersion g]
+    (hp : p ≫ b = blowUpToBase T) (g : blowUp T ⟶ blowUp I) [AlgebraicGeometry.IsClosedImmersion g]
     (hg : g ≫ blowUpToBase I = blowUpToBase T ≫ J.subschemeι)
     (O : J.subscheme.Opens) (W : Y.Opens) (hW : IsClosed (W : Set Y)) (hpre : b ⁻¹ᵁ O ≤ W)
     (hHJ : (H.support : Set X) ⊆ (J.support : Set X))
@@ -284,7 +286,7 @@ private theorem range_strictTransformToBlowUp_subset_image {Y : Scheme.{u}}
   have hwT : w ∉ (T.support : Set J.subscheme) := by
     intro hwT
     refine hy ?_
-    rw [Scheme.IdealSheafData.support_map]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_map]
     exact subset_closure ⟨w, hwT, hw⟩
   obtain ⟨t, ht⟩ := exists_blowUpToBase_eq_of_notMem_support T hwT
   have hgt : g.base t =
@@ -302,15 +304,15 @@ private theorem range_strictTransformToBlowUp_subset_image {Y : Scheme.{u}}
 
 /-- The complement of the support of the pullback of a finite presentation ideal sheaf is a compact
 open. -/
-private theorem exists_isCompact_opens_compl_comap_support {Z : Scheme.{u}} [CompactSpace Z]
+private theorem exists_isCompact_opens_compl_comap_support {Z : AlgebraicGeometry.Scheme.{u}} [CompactSpace Z]
     [QuasiSeparatedSpace Z] (f : Z ⟶ X) (I : X.IdealSheafData)
     (K : Z.IdealSheafData) (hK : K = I.comap f) (hI : FinitePresentation I.subschemeι) :
-    K.IsFiniteType ∧ (K.support : Set Z) = f.base ⁻¹' (I.support : Set X) ∧
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) ∧ (K.support : Set Z) = f.base ⁻¹' (I.support : Set X) ∧
       ∃ O : Z.Opens, IsCompact (O : Set Z) ∧ ∀ w, w ∈ O ↔ w ∉ (K.support : Set Z) := by
   subst hK
   have hft := (finitePresentation_subschemeι_iff_isFiniteType _).mp
     (finitePresentation_comap_subschemeι I f hI)
-  exact ⟨hft, by rw [Scheme.IdealSheafData.support_comap]; rfl,
+  exact ⟨hft, by rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; rfl,
     ⟨_, (I.comap f).support.isClosed.isOpen_compl⟩,
     isCompact_of_isFiniteType_of_support_eq_compl _ _ hft (compl_compl _).symm, fun _ ↦ Iff.rfl⟩
 
@@ -339,13 +341,13 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
   classical
   obtain ⟨J, hJ⟩ : ∃ J : X.IdealSheafData, J = I₁ * I₂ := ⟨_, rfl⟩
   have hJsuppset : (J.support : Set X) = (I₁.support : Set X) ∪ (I₂.support : Set X) := by
-    rw [hJ, Scheme.IdealSheafData.support_mul, Closeds.coe_sup]
-  have hI₁ft : I₁.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType I₁).mp h₁
-  have hI₂ft : I₂.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType I₂).mp h₂
+    rw [hJ, AlgebraicGeometry.Scheme.IdealSheafData.support_mul, Closeds.coe_sup]
+  have hI₁ft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I₁) := (finitePresentation_subschemeι_iff_isFiniteType I₁).mp h₁
+  have hI₂ft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I₂) := (finitePresentation_subschemeι_iff_isFiniteType I₂).mp h₂
   have hJfp : FinitePresentation J.subschemeι :=
     (finitePresentation_subschemeι_iff_isFiniteType J).mpr (by rw [hJ]; exact hI₁ft.mul hI₂ft)
-  have : CompactSpace J.subscheme := QuasiCompact.compactSpace_of_compactSpace J.subschemeι
-  have : QuasiSeparatedSpace J.subscheme := quasiSeparatedSpace_of_quasiSeparated J.subschemeι
+  have : CompactSpace J.subscheme := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace J.subschemeι
+  have : QuasiSeparatedSpace J.subscheme := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated J.subschemeι
   obtain ⟨K₁, hK₁⟩ : ∃ K : J.subscheme.IdealSheafData, K = I₁.comap J.subschemeι := ⟨_, rfl⟩
   obtain ⟨K₂, hK₂⟩ : ∃ K : J.subscheme.IdealSheafData, K = I₂.comap J.subschemeι := ⟨_, rfl⟩
   obtain ⟨hK₁ft, hK₁supp, O₂, hO₂, hmemO₂⟩ :=
@@ -356,7 +358,7 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
       J.subschemeι.base w ∈ (I₂.support : Set X) := by
     intro w
     have hmem : J.subschemeι.base w ∈ (J.support : Set X) := by
-      rw [← Scheme.IdealSheafData.range_subschemeι]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact ⟨w, rfl⟩
     rwa [hJsuppset, Set.mem_union] at hmem
   have hOdisj : Disjoint O₁ O₂ := by
@@ -379,7 +381,7 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
   obtain ⟨M, hM⟩ : ∃ M : J.subscheme.IdealSheafData, M = K₁ ⊔ K₂ := ⟨_, rfl⟩
   have hMsupp : (M.support : Set J.subscheme) =
       (K₁.support : Set J.subscheme) ∩ (K₂.support : Set J.subscheme) := by
-    rw [hM, Scheme.IdealSheafData.support_sup]
+    rw [hM, AlgebraicGeometry.Scheme.IdealSheafData.support_sup]
     rfl
   obtain ⟨Z', b, W₁, W₂, hb, hWdisj, hWcover, hpreW₁, hpreW₂⟩ :=
     Stacks.Blowup.exists_admissibleBlowup_disjoint_open_cover J.subscheme O₁ O₂ hO₁ hO₂ hOdisj
@@ -394,7 +396,7 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
       exact Set.disjoint_left.mp hLdisj (mem_opens_sup.mpr (Or.inl ((hmemO₁ w).mpr hc))) hw
   obtain ⟨T, hT⟩ : ∃ T : J.subscheme.IdealSheafData, T = L * M := ⟨_, rfl⟩
   have hTsupp : (T.support : Set J.subscheme) = (M.support : Set J.subscheme) := by
-    rw [hT, Scheme.IdealSheafData.support_mul, Closeds.coe_sup]
+    rw [hT, AlgebraicGeometry.Scheme.IdealSheafData.support_mul, Closeds.coe_sup]
     exact Set.union_eq_self_of_subset_left hLsub
   have hTfp : FinitePresentation T.subschemeι :=
     (finitePresentation_subschemeι_iff_isFiniteType T).mpr (by
@@ -407,7 +409,7 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
     exact finitePresentation_map_subschemeι J.subschemeι hJfp T hTfp
   have hIsupp : (I.support : Set X) =
       J.subschemeι.base '' (M.support : Set J.subscheme) := by
-    rw [hI, Scheme.IdealSheafData.support_map]
+    rw [hI, AlgebraicGeometry.Scheme.IdealSheafData.support_map]
     change closure (J.subschemeι.base '' (T.support : Set J.subscheme)) =
       J.subschemeι.base '' (M.support : Set J.subscheme)
     rw [hTsupp]
@@ -425,11 +427,11 @@ theorem exists_isAdmissibleBlowup_disjoint_strictTransforms [CompactSpace X]
   obtain ⟨p, hp⟩ : ∃ p : blowUp T ⟶ Z', p ≫ b = blowUpToBase T := by
     rw [hT]
     exact exists_hom_blowUp_mul L M b e he
-  obtain ⟨g, hgci, hg⟩ : ∃ g : blowUp T ⟶ blowUp I, IsClosedImmersion g ∧
+  obtain ⟨g, hgci, hg⟩ : ∃ g : blowUp T ⟶ blowUp I, AlgebraicGeometry.IsClosedImmersion g ∧
       g ≫ blowUpToBase I = blowUpToBase T ≫ J.subschemeι :=
     exists_isClosedImmersion_blowUp_of_comap_eq J.subschemeι I T
       (by rw [hI]; exact Scheme.IdealSheafData.comap_map_of_isClosedImmersion T J.subschemeι)
-  have : IsClosedImmersion g := hgci
+  have : AlgebraicGeometry.IsClosedImmersion g := hgci
   have hHJ₁ : (I₁.support : Set X) ⊆ (J.support : Set X) := by
     rw [hJsuppset]; exact Set.subset_union_left
   have hHJ₂ : (I₂.support : Set X) ⊆ (J.support : Set X) := by
@@ -475,7 +477,7 @@ theorem exists_isAdmissibleBlowup_disjoint_closures [CompactSpace X] [QuasiSepar
     (U : X.Opens) (hU : IsCompact (U : Set X)) (T₁ T₂ : Set U.toScheme)
     (hT₁ : IsClosed T₁) (hT₂ : IsClosed T₂) (hc₁ : Topology.IsConstructible T₁)
     (hc₂ : Topology.IsConstructible T₂) (hdisj : Disjoint T₁ T₂) :
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U f ∧
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (f : X' ⟶ X), Stacks.Blowup.IsAdmissibleBlowup U f ∧
       Disjoint (closure (f.base ⁻¹' (U.ι.base '' T₁)))
         (closure (f.base ⁻¹' (U.ι.base '' T₂))) := by
   classical
@@ -507,7 +509,7 @@ theorem exists_isAdmissibleBlowup_disjoint_closures [CompactSpace X] [QuasiSepar
     refine closure_minimal (preimage_subset_range_strictTransformToBlowUp K.subschemeι I _
       ?_ ?_) ((strictTransformToBlowUp K.subschemeι I).isClosedEmbedding.isClosed_range)
     · rintro _ ⟨t, htT, rfl⟩
-      rw [Scheme.IdealSheafData.range_subschemeι]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       show U.ι.base t ∈ (K.support : Set X)
       rw [← Set.mem_preimage, hKT]
       exact htT
@@ -518,3 +520,4 @@ theorem exists_isAdmissibleBlowup_disjoint_closures [CompactSpace X] [QuasiSepar
 end AlgebraicGeometry
 
 end
+end Stacks

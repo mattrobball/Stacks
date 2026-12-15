@@ -29,8 +29,9 @@ becomes `u · d/ds`, where `u = Ψ_Y(a + s, β(s))`: this is the chain rule
 
 @[expose] public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.Polynomial.Bivariate
 
 namespace Polynomial.Bivariate
 
@@ -211,3 +212,4 @@ theorem branchEval_iterate_curveDeriv {Ψ : K[X][Y]} {a : K} {β : PowerSeries K
 end Branch
 
 end Polynomial.Bivariate
+end Stacks

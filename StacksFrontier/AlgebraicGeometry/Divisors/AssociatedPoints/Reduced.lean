@@ -35,24 +35,26 @@ ring by `AlgebraicGeometry.structureSheafStalkLinearEquiv`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a reduced scheme a point is generic in an irreducible component exactly when its local
 ring is a field. -/
 @[ega "IV 20.1.3.1" "partial", ega "IV 5.8.4" "special case", sga "3 VIA 2.5.4" "partial"]
-private lemma mem_genericPoints_iff_isField_stalk (X : Scheme.{u}) [IsReduced X] (x : X) :
+private lemma mem_genericPoints_iff_isField_stalk (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] (x : X) :
     x ∈ genericPoints X ↔ IsField (X.presheaf.stalk x) := by
-  refine ⟨fun hx => isField_stalk_of_closure_mem_irreducibleComponents X x hx, fun hx => ?_⟩
-  have : Subsingleton (Spec (X.presheaf.stalk x)) :=
+  refine ⟨fun hx => AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents X x hx, fun hx => ?_⟩
+  have : Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
     PrimeSpectrum.subsingleton_iff_isField_of_isReduced.mpr hx
   have hmin : ∀ y : X, y ⤳ x → y = x := by
     intro y hy
-    obtain ⟨z, rfl⟩ : y ∈ Set.range (X.fromSpecStalk x) := by rwa [Scheme.range_fromSpecStalk]
-    rw [Subsingleton.elim z (IsLocalRing.closedPoint _), Scheme.fromSpecStalk_closedPoint]
+    obtain ⟨z, rfl⟩ : y ∈ Set.range (X.fromSpecStalk x) := by rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
+    rw [Subsingleton.elim z (IsLocalRing.closedPoint _), AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   let C : irreducibleComponents X :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
   let η : genericPoints X := genericPoints.ofComponent C
@@ -63,7 +65,7 @@ private lemma mem_genericPoints_iff_isField_stalk (X : Scheme.{u}) [IsReduced X]
 /-- **Stacks Project, Tag 0EME.** The weakly associated points of a reduced scheme are exactly
 the generic points of its irreducible components. -/
 @[stacks 0EME]
-theorem weaklyAssociatedPointsOfScheme_eq_genericPoints (X : Scheme.{u}) [IsReduced X] :
+theorem weaklyAssociatedPointsOfScheme_eq_genericPoints (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] :
     Stacks.Divisors.schemeWeaklyAssociatedPoints X = genericPoints X := by
   ext x
   rw [Stacks.Divisors.mem_schemeWeaklyAssociatedPoints_iff, mem_genericPoints_iff_isField_stalk]
@@ -88,3 +90,4 @@ theorem weaklyAssociatedPointsOfScheme_eq_genericPoints (X : Scheme.{u}) [IsRedu
       (Subsingleton.elim (⟨q, hq.1⟩ : PrimeSpectrum _) (IsLocalRing.closedPoint _))).symm.le⟩
 
 end AlgebraicGeometry
+end Stacks

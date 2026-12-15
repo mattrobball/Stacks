@@ -75,18 +75,20 @@ type, are `derivedCompletion_restrict_secondMap` of `LocalizationCompletionPushf
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The conclusion of [Stacks, Tag 099F] on the slice, at the restricted sheaf of ideals
@@ -221,3 +223,4 @@ def derivedCompletionRestrictIsoOverIdeal :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

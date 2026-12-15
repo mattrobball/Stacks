@@ -122,8 +122,8 @@ theorem exp_sum_tensor {A : Type*} [Ring A] [Algebra ℚ A] {ι κ : Type*} [Fin
   have hcoe : ∑ ij : ι × κ, ((x ij.1 : A) + (y ij.2 : A)) ^ n =
       ∑ q ∈ Finset.HasAntidiagonal.antidiagonal n, ((n.choose q.1 : A)) *
         ((∑ i, (x i : A) ^ q.1) * (∑ j, (y j : A) ^ q.2)) := by
-    simpa [powerSumOfRoots] using
-      congrArg (fun z : Subring.center A => (z : A)) (powerSumOfRoots_tensorRoots x y n)
+    simpa [AlgebraicGeometry.powerSumOfRoots] using
+      congrArg (fun z : Subring.center A => (z : A)) (AlgebraicGeometry.powerSumOfRoots_tensorRoots x y n)
   rw [hcoe, Finset.mul_sum]
   refine Finset.sum_congr rfl fun q hq => ?_
   rw [← mul_assoc, algebraMap_factorial_choose (Finset.HasAntidiagonal.mem_antidiagonal.mp hq)]
@@ -135,19 +135,19 @@ theorem exp_sum_tensor {A : Type*} [Ring A] [Algebra ℚ A] {ι κ : Type*} [Fin
 
 /-- The first Chern class `c₁^A(ℒ)` of an invertible module, as a central element of `A(X)`. -/
 def centralFirstChernClass (𝔄 : SourceChernSetup.{u, v, v₁, w} C S) (X : C)
-    (L : (S.obj X).picardGroup) : Subring.center (𝔄.A X) :=
+    (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) : Subring.center (𝔄.A X) :=
   ⟨𝔄.c₁ X L, Subring.mem_center_iff.mpr fun b => (𝔄.c₁_central X L b).symm⟩
 
 /-- The underlying element of `centralFirstChernClass 𝔄 X L` is the first Chern class
 `c₁^A(L)`. -/
 @[simp] theorem coe_centralFirstChernClass (𝔄 : SourceChernSetup.{u, v, v₁, w} C S) (X : C)
-    (L : (S.obj X).picardGroup) :
+    (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) :
     (centralFirstChernClass 𝔄 X L : 𝔄.A X) = 𝔄.c₁ X L := rfl
 
 section
 
 variable {𝔄 : SourceChernSetup.{u, v, v₁, w} C S} [∀ X : C, Algebra ℚ (𝔄.A X)]
-  {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+  {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
 
 /-! ### The Chern classes of a sum of classes of invertible modules -/
 
@@ -162,7 +162,7 @@ private theorem chernClass_sum_esymm
     (x : ι → Subring.center (𝔄.A P))
     (hx : ∀ j, (x j : 𝔄.A P) = 𝔄.c₁ P (picardClassOf (S.obj P) (L j) (hL j)))
     (s : Finset ι) : ∀ n : ℕ,
-    c P (∑ j ∈ s, VectorBundleKZero.classOf (S.obj P) (L j)) n =
+    c P (∑ j ∈ s, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n =
       ((s.val.map x).esymm n : Subring.center (𝔄.A P)) := by
   classical
   induction s using Finset.induction_on with
@@ -178,7 +178,7 @@ private theorem chernClass_sum_esymm
       intro n
       have hval : ((insert a s).val.map x) = x a ::ₘ (s.val.map x) := by
         rw [Finset.insert_val_of_notMem ha, Multiset.map_cons]
-      have hexp : c P (∑ j ∈ insert a s, VectorBundleKZero.classOf (S.obj P) (L j)) n =
+      have hexp : c P (∑ j ∈ insert a s, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n =
           ∑ k ∈ Finset.range (n + 1),
             (if k = 0 then (1 : 𝔄.A P) else if k = 1 then (x a : 𝔄.A P) else 0) *
               (((s.val.map x).esymm (n - k) : Subring.center (𝔄.A P)) : 𝔄.A P) := by
@@ -211,7 +211,7 @@ private theorem chernClass_classOf_mem_center_constantRank
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) (Y : C)
     (M : (S.obj Y).Modules) (r : ℕ)
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) (n : ℕ) :
-    c Y (VectorBundleKZero.classOf (S.obj Y) M) n ∈ Subring.center (𝔄.A Y) := by
+    c Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) M) n ∈ Subring.center (𝔄.A Y) := by
   rw [Subring.mem_center_iff]
   intro b
   obtain ⟨P, p, -, hinj, hfil⟩ :=
@@ -228,7 +228,7 @@ omit [∀ X : C, Algebra ℚ (𝔄.A X)] in
 /-- The Chern classes of the class of a module are central in `A(X)`. -/
 theorem chernClass_classOf_mem_center (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) (X : C)
     (M : (S.obj X).Modules) (n : ℕ) :
-    c X (VectorBundleKZero.classOf (S.obj X) M) n ∈ Subring.center (𝔄.A X) := by
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) n ∈ Subring.center (𝔄.A X) := by
   by_cases hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M
   · rw [Subring.mem_center_iff]
     intro b
@@ -240,7 +240,7 @@ theorem chernClass_classOf_mem_center (hc : IsTotalChernClassOnLocallyFree 𝔄.
       ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp hM) n]
     exact (Subring.mem_center_iff.mp
       (chernClass_classOf_mem_center_constantRank hc (P i) _ (r i) (hr i) n)) _
-  · rw [VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM, hc.map_zero]
+  · rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM, hc.map_zero]
     split_ifs
     · exact (Subring.center (𝔄.A X)).one_mem
     · exact (Subring.center (𝔄.A X)).zero_mem
@@ -250,7 +250,7 @@ def centralChernClass
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) (X : C) (M : (S.obj X).Modules)
     (i : ℕ+) :
     Subring.center (𝔄.A X) :=
-  ⟨c X (VectorBundleKZero.classOf (S.obj X) M) (i : ℕ),
+  ⟨c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) (i : ℕ),
     chernClass_classOf_mem_center hc X M (i : ℕ)⟩
 
 omit [∀ X : C, Algebra ℚ (𝔄.A X)] in
@@ -259,7 +259,7 @@ of `M`. -/
 @[simp] theorem coe_centralChernClass (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) (X : C)
     (M : (S.obj X).Modules) (i : ℕ+) :
     (centralChernClass hc X M i : 𝔄.A X) =
-      c X (VectorBundleKZero.classOf (S.obj X) M) (i : ℕ) := rfl
+      c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) (i : ℕ) := rfl
 
 /-! ### The Chern character of a module -/
 
@@ -273,13 +273,13 @@ def chernCharacterOfModule (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetu
   PowerSeries.mk fun n =>
     if n = 0 then 𝔄.rankClass X M
     else algebraMap ℚ (𝔄.A X) ((n.factorial : ℚ)⁻¹) *
-      ((chernClassEval (centralChernClass hc X M) (powerSumPolynomial n)) : 𝔄.A X)
+      ((AlgebraicGeometry.chernClassEval (centralChernClass hc X M) (AlgebraicGeometry.powerSumPolynomial n)) : 𝔄.A X)
 
 /-- The Chern character of a module depends only on its class in `K₀(Vect(X))` and its rank
 class. -/
 theorem chernCharacterOfModule_congr (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) (X : C)
     (M N : (S.obj X).Modules)
-    (hclass : VectorBundleKZero.classOf (S.obj X) M = VectorBundleKZero.classOf (S.obj X) N)
+    (hclass : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M = AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) N)
     (hrank : 𝔄.rankClass X M = 𝔄.rankClass X N) :
     chernCharacterOfModule hc X M = chernCharacterOfModule hc X N := by
   have hcc : centralChernClass hc X M = centralChernClass hc X N := by
@@ -296,15 +296,15 @@ theorem coeff_chernCharacterOfModule_of_sum_invertible
     (L : ι → (S.obj X).Modules)
     (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property (L j))
-    (hsum : VectorBundleKZero.classOf (S.obj X) M =
-      ∑ j, VectorBundleKZero.classOf (S.obj X) (L j))
+    (hsum : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M =
+      ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) (L j))
     (hrank : 𝔄.rankClass X M = (Fintype.card ι : 𝔄.A X)) (n : ℕ) :
     PowerSeries.coeff n (chernCharacterOfModule hc X M) =
       algebraMap ℚ (𝔄.A X) ((n.factorial : ℚ)⁻¹) *
         ∑ j, 𝔄.c₁ X (picardClassOf (S.obj X) (L j) (hL j)) ^ n := by
   classical
   have hroots : centralChernClass hc X M =
-      fun i : ℕ+ => esymmOfRoots
+      fun i : ℕ+ => AlgebraicGeometry.esymmOfRoots
         (fun j => centralFirstChernClass 𝔄 X (picardClassOf (S.obj X) (L j) (hL j))) (i : ℕ) := by
     funext i
     refine Subtype.ext ?_
@@ -316,9 +316,9 @@ theorem coeff_chernCharacterOfModule_of_sum_invertible
   rw [chernCharacterOfModule, PowerSeries.coeff_mk]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [hrank]
-  · rw [ite_eq_right (by omega : ¬ n = 0), hroots, chernClassEval_powerSumPolynomial _ n hn]
+  · rw [ite_eq_right (by omega : ¬ n = 0), hroots, AlgebraicGeometry.chernClassEval_powerSumPolynomial _ n hn]
     congr 1
-    rw [powerSumOfRoots]
+    rw [AlgebraicGeometry.powerSumOfRoots]
     push_cast
     rfl
 
@@ -347,12 +347,12 @@ theorem coeff_chernCharacterOfModule_mem_grade
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simpa using 𝔄.rankClass_mem_grade X M
   · rw [ite_eq_right (by omega : ¬ n = 0)]
-    have h1 : ((chernClassEval (centralChernClass hc X M)
-        (powerSumPolynomial n)) : 𝔄.A X) ∈ 𝔄.grade X n :=
+    have h1 : ((AlgebraicGeometry.chernClassEval (centralChernClass hc X M)
+        (AlgebraicGeometry.powerSumPolynomial n)) : 𝔄.A X) ∈ 𝔄.grade X n :=
       chernClassEval_mem_of_isWeightedHomogeneous (𝔄.grade X) (𝔄.one_mem X)
         (𝔄.mul_mem X) _
         (fun i => hc.mem_grade X _ (i : ℕ)) n _
-        (isWeightedHomogeneous_powerSumPolynomial n)
+        (AlgebraicGeometry.isWeightedHomogeneous_powerSumPolynomial n)
     simpa using 𝔄.mul_mem X 0 n (hq X _) h1
 
 /-! ### The three properties of the Chern character of a module -/
@@ -366,7 +366,7 @@ theorem chernCharacterOfModule_eq_zero
   refine PowerSeries.ext fun n => ?_
   rw [coeff_chernCharacterOfModule_of_sum_invertible hc X M
     (ι := Fin 0) (fun j => j.elim0) (fun j => j.elim0)
-    (by simp [VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M h])
+    (by simp [AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M h])
     (by simp [𝔄.rankClass_eq_zero X M h]) n]
   simp
 
@@ -421,10 +421,10 @@ private theorem exists_pull_sum_invertible_pair (𝔄 : SourceChernSetup.{u, v, 
           (S.obj P).ringCatSheaf.property (L₁ j))
         (_ : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
           (S.obj P).ringCatSheaf.property (L₂ j)),
-        VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj M) =
-          ∑ j, VectorBundleKZero.classOf (S.obj P) (L₁ j) ∧
-        VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj N) =
-          ∑ j, VectorBundleKZero.classOf (S.obj P) (L₂ j) := by
+        AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj M) =
+          ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L₁ j) ∧
+        AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj N) =
+          ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L₂ j) := by
   have hfam : ∀ i : Fin 2, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (![M, N] i) (![r₁, r₂] i) := by
     intro i
@@ -449,8 +449,8 @@ private theorem pull_coeff_chernCharacterOfModule_of_sum_invertible
     {ι : Type*} [Fintype ι] (hι : Fintype.card ι = r) (L : ι → (S.obj P).Modules)
     (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
       (S.obj P).ringCatSheaf.property (L j))
-    (hsum : VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj E) =
-      ∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
+    (hsum : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) ((Scheme.Modules.pullback (S.map p)).obj E) =
+      ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
     𝔄.pull p (PowerSeries.coeff n (chernCharacterOfModule hc Y E)) =
       algebraMap ℚ (𝔄.A P) ((n.factorial : ℚ)⁻¹) *
         ∑ j, 𝔄.c₁ P (picardClassOf (S.obj P) (L j) (hL j)) ^ n := by
@@ -493,10 +493,10 @@ private theorem chernCharacterOfModule_add_constantRank
   have hw : (Scheme.Modules.pullback (S.map p)).map f ≫
       (Scheme.Modules.pullback (S.map p)).map g = 0 :=
     ((ShortComplex.mk f g w).map (Scheme.Modules.pullback (S.map p))).zero
-  have hclassP : VectorBundleKZero.classOf (S.obj P)
+  have hclassP : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj F) =
-      ∑ j : Fin r₁ ⊕ Fin r₂, VectorBundleKZero.classOf (S.obj P) (Sum.elim L₁ L₂ j) := by
-    rw [VectorBundleKZero.classOf_shortExact _ _ hw
+      ∑ j : Fin r₁ ⊕ Fin r₂, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (Sum.elim L₁ L₂ j) := by
+    rw [AlgebraicGeometry.VectorBundleKZero.classOf_shortExact _ _ hw
       (stacksIsFiniteLocallyFree_of_rank _ _ hrkE) (stacksIsFiniteLocallyFree_of_rank _ _ hrkF)
       (stacksIsFiniteLocallyFree_of_rank _ _ hrkG) hT.exact, hsum₁, hsum₂,
       Fintype.sum_sum_type]
@@ -554,23 +554,23 @@ private theorem chernCharacterOfModule_mul_constantRank
     (M N : (S.obj Y).Modules) (r₁ r₂ : ℕ)
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r₁)
     (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N r₂) :
-    chernCharacterOfModule hc Y (Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) =
+    chernCharacterOfModule hc Y (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) =
       chernCharacterOfModule hc Y M * chernCharacterOfModule hc Y N := by
   classical
   have := hM
   have := hN
   have hMN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) (r₁ * r₂) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) (r₁ * r₂) :=
     AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf (S.obj Y) M N r₁ r₂
   obtain ⟨P, p, -, hinj, L₁, L₂, hL₁, hL₂, hsum₁, hsum₂⟩ :=
     exists_pull_sum_invertible_pair 𝔄 Y M N r₁ r₂ hM hN
   have hrkM := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map p) M r₁
   have hrkN := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map p) N r₂
   have hrkMN := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map p)
-    (Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) (r₁ * r₂)
+    (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N) (r₁ * r₂)
   have hinvL : ∀ ij : Fin r₁ × Fin r₂, AlgebraicGeometry.SheafOfModules.IsInvertible
       (S.obj P).presheaf (S.obj P).ringCatSheaf.property
-      (Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) :=
     fun ij => isInvertible_tensorObjRingedSpace _ _ (hL₁ ij.1) (hL₂ ij.2)
   have hflfinv : ∀ L : (S.obj P).Modules,
       AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
@@ -579,22 +579,22 @@ private theorem chernCharacterOfModule_mul_constantRank
     intro L hLL
     have := hLL
     exact stacksIsFiniteLocallyFree_of_rank L 1 inferInstance
-  have hclassP : VectorBundleKZero.classOf (S.obj P)
+  have hclassP : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj
-          (Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N)) =
-      ∑ ij : Fin r₁ × Fin r₂, VectorBundleKZero.classOf (S.obj P)
-        (Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) := by
-    rw [VectorBundleKZero.classOf_eq_of_iso
+          (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj Y) M N)) =
+      ∑ ij : Fin r₁ × Fin r₂, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) := by
+    rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso
       (pullbackTensorObjRingedSpaceIso (S.map p) M N)
       (stacksIsFiniteLocallyFree_of_rank _ _ hrkMN),
-      ← VectorBundleKZero.classOf_mul _ _ (stacksIsFiniteLocallyFree_of_rank _ _ hrkM)
+      ← AlgebraicGeometry.VectorBundleKZero.classOf_mul _ _ (stacksIsFiniteLocallyFree_of_rank _ _ hrkM)
         (stacksIsFiniteLocallyFree_of_rank _ _ hrkN), hsum₁, hsum₂,
       Finset.sum_mul_sum, Fintype.sum_prod_type]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-      VectorBundleKZero.classOf_mul _ _ (hflfinv _ (hL₁ i)) (hflfinv _ (hL₂ j))
+      AlgebraicGeometry.VectorBundleKZero.classOf_mul _ _ (hflfinv _ (hL₁ i)) (hflfinv _ (hL₂ j))
   have hroot : ∀ ij : Fin r₁ × Fin r₂,
       𝔄.c₁ P (picardClassOf (S.obj P)
-          (Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) (hinvL ij)) =
+          (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj P) (L₁ ij.1) (L₂ ij.2)) (hinvL ij)) =
         (centralFirstChernClass 𝔄 P (picardClassOf (S.obj P) (L₁ ij.1) (hL₁ ij.1)) : 𝔄.A P) +
           (centralFirstChernClass 𝔄 P (picardClassOf (S.obj P) (L₂ ij.2) (hL₂ ij.2)) :
             𝔄.A P) :=
@@ -619,34 +619,34 @@ theorem chernCharacterOfModule_mul (hc : IsTotalChernClassOnLocallyFree 𝔄.toC
     (M N : (S.obj X).Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M)
     (hN : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} N) :
-    chernCharacterOfModule hc X (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) =
+    chernCharacterOfModule hc X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) =
       chernCharacterOfModule hc X M * chernCharacterOfModule hc X N := by
   classical
   have hM' := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp hM
   have hN' := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry N).mp hN
   obtain ⟨ι, -, P, p, rM, rN, hflat, hrM, hrN, hinj⟩ := 𝔄.exists_clopenRankPieces_pair X M N hM' hN'
   have hMN' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) :=
     @AlgebraicGeometry.isFiniteLocallyFree_tensorObj (S.obj X) M N hM hN
   refine PowerSeries.ext fun n => hinj (funext fun i => ?_)
   dsimp only
   have hiso : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map (p i))).obj
-        (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N)) (rM i * rN i) := by
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N)) (rM i * rN i) := by
     have := hrM i
     have := hrN i
     exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (pullbackTensorObjRingedSpaceIso (S.map (p i)) M N).symm
       (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf (S.obj (P i)) _ _
         (rM i) (rN i))
-  have hclassP : VectorBundleKZero.classOf (S.obj (P i))
+  have hclassP : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj (P i))
         ((Scheme.Modules.pullback (S.map (p i))).obj
-          (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N)) =
-      VectorBundleKZero.classOf (S.obj (P i))
-        (Scheme.Modules.tensorObjRingedSpace (S.obj (P i))
+          (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N)) =
+      AlgebraicGeometry.VectorBundleKZero.classOf (S.obj (P i))
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj (P i))
           ((Scheme.Modules.pullback (S.map (p i))).obj M)
           ((Scheme.Modules.pullback (S.map (p i))).obj N)) :=
-    VectorBundleKZero.classOf_eq_of_iso (pullbackTensorObjRingedSpaceIso (S.map (p i)) M N)
+    AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso (pullbackTensorObjRingedSpaceIso (S.map (p i)) M N)
       (stacksIsFiniteLocallyFree_of_rank _ _ hiso)
   rw [PowerSeries.coeff_mul, map_sum,
     pull_coeff_chernCharacterOfModule hc (p i) _ hMN' n,
@@ -669,7 +669,7 @@ restriction on the rank, which has properties (1), (2) and (3) of Stacks Tag 0FI
 theorem exists_isChernCharacter
     (hq : ∀ (X : C) (q : ℚ), algebraMap ℚ (𝔄.A X) q ∈ 𝔄.grade X 0)
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
     IsChernCharacterOnLocallyFree 𝔄.toChernSetup ch := by
   classical
   choose ch hch _huniq using fun X : C =>
@@ -689,10 +689,10 @@ theorem exists_isChernCharacter
       invertible := fun X L hL n => ?_ }⟩
   · have key : (QuotientAddGroup.mk' (𝔄.grade X n)).comp
         (((PowerSeries.coeff n).toAddMonoidHom).comp (ch X).toAddMonoidHom) = 0 :=
-      VectorBundleKZero.addHom_ext fun M hM => by
+      AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM => by
         simp only [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply,
           QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff]
-        change PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) M)) ∈
+        change PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M)) ∈
           𝔄.grade X n
         rw [hch X M hM]
         exact coeff_chernCharacterOfModule_mem_grade hq hc X M n
@@ -720,7 +720,7 @@ Here `hc` is a total Chern class on all of `K₀(Vect(X))`, and `hq` says that t
 theorem existsUnique_isChernCharacter
     (hq : ∀ (X : C) (q : ℚ), algebraMap ℚ (𝔄.A X) q ∈ 𝔄.grade X 0)
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c) :
-    ∃! ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
+    ∃! ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
     IsChernCharacterOnLocallyFree 𝔄.toChernSetup ch := by
   obtain ⟨ch, hch⟩ := exists_isChernCharacter hq hc
   refine ⟨ch, hch, fun ch' hch' => ?_⟩
@@ -739,7 +739,7 @@ of `𝒞`, there is exactly one rule assigning to every `X` a Chern character
 sends an invertible module `ℒ` to `exp(c₁^A(ℒ))`. -/
 theorem RationalChernSituation.existsUnique_isChernCharacter
     (𝔖 : RationalChernSituation.{u, v, v₁, w} C S) :
-    ∃! ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X,
+    ∃! ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔖.A X,
       IsChernCharacterOnLocallyFree 𝔖.toChernSetup ch :=
   _root_.Stacks.WeilCohomology.existsUnique_isChernCharacter 𝔖.algebraMap_mem_grade_zero
     𝔖.isTotalChernClass_totalChernClass
@@ -790,7 +790,7 @@ theorem existsUnique_isChernCharacter_of_source (𝔄 : SourceChernSetup.{u, v, 
     (hq : ∀ (X : C) (q : ℚ), algebraMap ℚ (𝔄.A X) q ∈ 𝔄.grade X 0)
     (hpull : PullbackFirstChernCondition 𝔄) (hcompare : BundleCompareClause 𝔄)
     (hdivisor : DivisorDatumClause 𝔄) :
-    ∃! ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
+    ∃! ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X,
     IsChernCharacterOnLocallyFree 𝔄.toChernSetup ch :=
   _root_.Stacks.WeilCohomology.existsUnique_isChernCharacter hq
     (chernSituationOfSource 𝔄 hpull hcompare hdivisor).isTotalChernClass_totalChernClass

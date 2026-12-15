@@ -38,6 +38,7 @@ is coherent, the derived internal Hom out of a strictly perfect complex preserve
   cohomology, then every cohomology sheaf of `N` is coherent.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -46,15 +47,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The coherence class on the slice of the model at the model object of an étale chart `V`:
@@ -70,7 +72,7 @@ abbrev modelSliceCoherent (V : (smallEtaleRingedSite B S hS F hF).C) :
 étale chart `V` is a weak Serre subcategory. -/
 theorem isWeakSerre_modelSliceCoherent (V : (smallEtaleRingedSite B S hS F hF).C) :
     WeakSerre.IsWeakSerre (modelSliceCoherent B S hS F hF V) :=
-  have := ObjectProperty.isWeakSerreClass_inverseImage_of_isEquivalence
+  have := CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_of_isEquivalence
     (modelObjSliceModulesEquiv B S hS F hF V).functor
     (SheafOfModules.isCoherentOnSite ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS F hF).O).over V))
@@ -198,3 +200,4 @@ theorem isCoherentOnSite_homology_of_modelDerivedSheafHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

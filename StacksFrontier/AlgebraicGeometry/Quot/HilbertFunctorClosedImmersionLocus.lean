@@ -57,15 +57,17 @@ canonical models, which exist for every morphism with nothing assumed.
 * [Stacks Project, Tag 083M](https://stacks.math.columbia.edu/tag/083M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Comparing the subobjects cut out by two closed subspaces -/
 
@@ -152,7 +154,7 @@ theorem preimageSubspace_rangeClosedSubspace {T T' : SchemesOverPresheaf B S hS 
       (baseChangeMap bY (structureSheafTestSchemeMap g)).hom =
     Subfunctor.range (schemeBaseChangeOfMap hπ T')
   rw [relativeMap_structureSheafTestSchemeMap bY g]
-  exact (Subfunctor.range_eq_preimage_of_isPullback
+  exact (CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback
     (isPullback_schemeBaseChangeOfMap_comm hπ g).flip).symm
 
 /-- **The locus over which a family of `Y/A` lands in `X` is a closed subspace of the test
@@ -226,7 +228,7 @@ theorem isClosedImmersion_hilbertModelMapOfClosed (hfp : IsFinitePresentation B 
     change q.app U g ∈ Set.range ((hilbertModelMapOfClosed hπ hclosed MX MY).app U) ↔
       g ∈ W.obj U
     rw [hqg, mem_range_hilbertModelMapOfClosed_iff, HilbertPresheafModel.familyEquiv_map,
-      Subfunctor.mem_yoneda_iff]
+      CategoryTheory.Subfunctor.mem_yoneda_iff]
     exact hloc U.unop g
   exact hEq ▸ hW.2
 
@@ -248,3 +250,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

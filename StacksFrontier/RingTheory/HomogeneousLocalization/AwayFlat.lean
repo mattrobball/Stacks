@@ -42,9 +42,11 @@ original index, so that the directedness, nonemptiness and decidable-equality hy
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace HomogeneousLocalization.Away
+open scoped _root_.HomogeneousLocalization _root_.HomogeneousLocalization.Away
 
 universe u v w
 
@@ -72,7 +74,7 @@ public instance tailDirectedSystem :
 `x ↦ x / a ^ (N + n)`. -/
 public def tailLift :
     Module.DirectLimit (fun n : ℕ ↦ (𝒜 ((N + n) • d) : Type _)) (tailMulPow 𝒜 ha N) →ₗ[R]
-      Away 𝒜 a :=
+      HomogeneousLocalization.Away 𝒜 a :=
   Module.DirectLimit.lift R ℕ _ _ (fun n ↦ mkLinearMap 𝒜 ha (N + n))
     fun _ _ h x ↦ mkLinearMap_mulPow 𝒜 ha _ _ (by omega) x
 
@@ -81,14 +83,14 @@ to the fraction `x / a ^ (N + n)`. -/
 @[simp]
 public theorem tailLift_of (n : ℕ) (x : 𝒜 ((N + n) • d)) :
     tailLift 𝒜 ha N (Module.DirectLimit.of R ℕ _ (tailMulPow 𝒜 ha N) n x) =
-      Away.mk 𝒜 ha (N + n) x x.property :=
+      HomogeneousLocalization.Away.mk 𝒜 ha (N + n) x x.property :=
   Module.DirectLimit.lift_of ..
 
 /-- **Every element of `Away 𝒜 a` comes from the truncated system**:
 `HomogeneousLocalization.Away.tailLift` is surjective. -/
 public theorem tailLift_surjective : Function.Surjective (tailLift 𝒜 ha N) := by
   intro z
-  obtain ⟨n, x, hx, rfl⟩ := Away.mk_surjective 𝒜 ha z
+  obtain ⟨n, x, hx, rfl⟩ := HomogeneousLocalization.Away.mk_surjective 𝒜 ha z
   have hle : n ≤ N + n := Nat.le_add_left n N
   have hmem : a ^ (N + n - n) * x ∈ 𝒜 ((N + n) • d) := by
     have := pow_mul_mem 𝒜 ha hx (N + n - n)
@@ -119,7 +121,7 @@ the truncated system. For `N = 0` this is
 `HomogeneousLocalization.Away.directLimitEquiv`. -/
 public def tailDirectLimitEquiv :
     Module.DirectLimit (fun n : ℕ ↦ (𝒜 ((N + n) • d) : Type _)) (tailMulPow 𝒜 ha N) ≃ₗ[R]
-      Away 𝒜 a :=
+      HomogeneousLocalization.Away 𝒜 a :=
   LinearEquiv.ofBijective (tailLift 𝒜 ha N)
     ⟨tailLift_injective 𝒜 ha N, tailLift_surjective 𝒜 ha N⟩
 
@@ -128,7 +130,7 @@ truncated system to the fraction `x / a ^ (N + n)`. -/
 @[simp]
 public theorem tailDirectLimitEquiv_of (n : ℕ) (x : 𝒜 ((N + n) • d)) :
     tailDirectLimitEquiv 𝒜 ha N (Module.DirectLimit.of R ℕ _ (tailMulPow 𝒜 ha N) n x) =
-      Away.mk 𝒜 ha (N + n) x x.property :=
+      HomogeneousLocalization.Away.mk 𝒜 ha (N + n) x x.property :=
   tailLift_of 𝒜 ha N n x
 
 include ha in
@@ -137,7 +139,7 @@ graded pieces of degree a large multiple of `d` are flat.** If `𝒜 (n • d)` 
 for every `n ≥ N`, then so is `HomogeneousLocalization.Away 𝒜 a`. -/
 public theorem flat_of_eventually_flat
     (hflat : ∀ n : ℕ, N ≤ n → Module.Flat R (𝒜 (n • d))) :
-    Module.Flat R (Away 𝒜 a) := by
+    Module.Flat R (HomogeneousLocalization.Away 𝒜 a) := by
   classical
   have _ : ∀ n : ℕ, Module.Flat R (𝒜 ((N + n) • d)) := fun n ↦ hflat (N + n) (by omega)
   have _ : Module.Flat R
@@ -148,3 +150,4 @@ public theorem flat_of_eventually_flat
 end HomogeneousLocalization.Away
 
 end
+end Stacks

@@ -46,14 +46,14 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [IsProper f] (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) [IsProper f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **A compactification of a proper scheme is a closed immersion**: its image is closed, the
 open immersion being universally closed as the first factor of the proper `f = f̄ ∘ j` with `f̄`
 separated. -/
 public instance isClosedImmersion_immersion_of_isProper : IsClosedImmersion j.immersion := by
   have : UniversallyClosed (j.immersion ≫ j.toBase) := by
-    rw [CompactificationOf.immersion_toBase]
+    rw [AlgebraicGeometry.CompactificationOf.immersion_toBase]
     infer_instance
   have : UniversallyClosed j.immersion := UniversallyClosed.of_comp_of_isSeparated j.immersion
     j.toBase
@@ -72,7 +72,7 @@ public def etaleModuleExtensionByZeroIsoDirectImageOfIsProper :
 
 /-- `j` as a morphism over `k`, from `X` to the ambient proper scheme of the compactification. -/
 public abbrev compactificationOverHom : Over.mk f ⟶ Over.mk j.toBase :=
-  Over.homMk j.immersion (CompactificationOf.immersion_toBase j)
+  Over.homMk j.immersion (AlgebraicGeometry.CompactificationOf.immersion_toBase j)
 
 /-- The immersion of `j`, underlying `compactificationOverHom f j`, is integral. -/
 public instance : IsIntegralHom (compactificationOverHom f j).left :=

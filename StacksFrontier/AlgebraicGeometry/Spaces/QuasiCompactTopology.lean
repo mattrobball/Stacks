@@ -45,17 +45,19 @@ instance and is made a local instance here, as in
 * [Stacks Project, Tag 03E4](https://stacks.math.columbia.edu/tag/03E4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 /-- A point of a represented presheaf lifts along a morphism `j : V ⟶ U` of the big fppf site
@@ -82,3 +84,4 @@ theorem exists_pointsMap_yonedaMap_eq_of_mem_range {U V : BigFppfOver B S hS} (j
 end AlgebraicGeometry.Space
 
 end
+end Stacks

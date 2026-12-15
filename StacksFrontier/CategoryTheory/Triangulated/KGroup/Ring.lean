@@ -104,11 +104,12 @@ would overstate what is proved.
 * [Stacks, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 namespace CategoryTheory.Pretriangulated.K0
@@ -677,3 +678,4 @@ end CategoryTheory.Pretriangulated.K0
 end
 
 end
+end Stacks

@@ -67,6 +67,7 @@ across it.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -74,16 +75,18 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting an open into a larger open -/
 
 namespace Scheme.Opens
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 
-variable {S : Scheme.{u}} (T : S.Opens)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : S.Opens)
 
 /-- The inclusion of the top open is the canonical isomorphism with the scheme. -/
-lemma topIso_hom_eq_ι (X : Scheme.{u}) : (⊤ : X.Opens).ι = X.topIso.hom := by
-  simp [Scheme.topIso]
+lemma topIso_hom_eq_ι (X : AlgebraicGeometry.Scheme.{u}) : (⊤ : X.Opens).ι = X.topIso.hom := by
+  simp [AlgebraicGeometry.Scheme.topIso]
 
 variable {U : S.Opens} (hU : U ≤ T)
 
@@ -96,45 +99,45 @@ include hU in
 /-- The two inclusions of an open of a larger open have the same image. -/
 lemma range_ι_comp_ι :
     Set.range (U.ι).base =
-      Set.range ((T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens).ι ≫ T.ι).base :=
+      Set.range ((T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens).ι ≫ T.ι).base :=
   congrArg (fun W : S.Opens ↦ (W : Set S))
-    ((opensRange_ι U).trans (((Scheme.Hom.opensRange_comp _ _).trans
-      (congrArg (fun W : (T : Scheme.{u}).Opens ↦ T.ι ''ᵁ W) (opensRange_ι _))).trans
+    ((AlgebraicGeometry.Scheme.Opens.opensRange_ι U).trans (((AlgebraicGeometry.Scheme.Hom.opensRange_comp _ _).trans
+      (congrArg (fun W : (T : AlgebraicGeometry.Scheme.{u}).Opens ↦ T.ι ''ᵁ W) (AlgebraicGeometry.Scheme.Opens.opensRange_ι _))).trans
         (image_preimage_ι T hU)).symm)
 
 /-- **An open of a larger open is isomorphic to the open it cuts out of that larger one.** -/
 noncomputable def isoPreimage :
-    (U : Scheme.{u}) ≅ ((T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens) : Scheme.{u}) :=
-  IsOpenImmersion.isoOfRangeEq U.ι ((T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens).ι ≫ T.ι)
+    (U : AlgebraicGeometry.Scheme.{u}) ≅ ((T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq U.ι ((T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens).ι ≫ T.ι)
     (range_ι_comp_ι T hU)
 
 @[reassoc]
 lemma isoPreimage_hom_ι :
-    (isoPreimage T hU).hom ≫ (T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens).ι = S.homOfLE hU := by
-  rw [← cancel_mono T.ι, Category.assoc, Scheme.homOfLE_ι]
-  exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ (range_ι_comp_ι T hU)
+    (isoPreimage T hU).hom ≫ (T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens).ι = S.homOfLE hU := by
+  rw [← cancel_mono T.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
+  exact AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ (range_ι_comp_ι T hU)
 
 include hU in
 /-- Quasi-compactness transported to the open cut out of a larger open. -/
 lemma compactSpace_preimage_ι (hUc : IsCompact ((U : S.Opens) : Set S)) :
-    CompactSpace ((T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens) : Scheme.{u}) := by
+    CompactSpace ((T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) := by
   refine isCompact_iff_compactSpace.mp ?_
   rw [T.ι.isOpenEmbedding.isEmbedding.isCompact_iff]
   exact congrArg (fun W : S.Opens ↦ IsCompact (W : Set S)) (image_preimage_ι T hU) ▸ hUc
 
 include hU in
 /-- Affineness transported to the open cut out of a larger open. -/
-lemma isAffineOpen_preimage_ι (hUa : IsAffineOpen U) :
-    IsAffineOpen (T.ι ⁻¹ᵁ U : (T : Scheme.{u}).Opens) := by
-  rw [← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion T.ι, image_preimage_ι T hU]
+lemma isAffineOpen_preimage_ι (hUa : AlgebraicGeometry.IsAffineOpen U) :
+    AlgebraicGeometry.IsAffineOpen (T.ι ⁻¹ᵁ U : (T : AlgebraicGeometry.Scheme.{u}).Opens) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion T.ι, image_preimage_ι T hU]
   exact hUa
 
 end Scheme.Opens
 
 /-- Quasi-compactness of the union of two quasi-compact opens. -/
-lemma compactSpace_sup {S : Scheme.{u}} (U V : S.Opens)
+lemma compactSpace_sup {S : AlgebraicGeometry.Scheme.{u}} (U V : S.Opens)
     (hU : IsCompact ((U : S.Opens) : Set S)) (hV : IsCompact ((V : S.Opens) : Set S)) :
-    CompactSpace ((U ⊔ V : S.Opens) : Scheme.{u}) :=
+    CompactSpace ((U ⊔ V : S.Opens) : AlgebraicGeometry.Scheme.{u}) :=
   isCompact_iff_compactSpace.mp (by simpa using hU.union hV)
 
 /-- Splitting a finite supremum off its first term. -/
@@ -149,13 +152,14 @@ lemma iSup_fin_succ_split {α : Type u} [CompleteLattice α] {m : ℕ} (f : Fin 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] indexPreorder indexNonempty indexDirected
 
 section Cofinal
 
-variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ Scheme.{u}} {S : Scheme.{u}} {U : S.Opens}
-  {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens}
+  {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
 
 /-- An approximation is cofinal when every index of the original inverse system is dominated by
 the image of some index of the approximating system.  Restricting an inverse limit along such a
@@ -166,20 +170,20 @@ def IsCofinal (Q : FiniteTypeApproximation D S U p) : Prop :=
 end Cofinal
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵈ ⥤ Scheme.{u})
-  [∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (D.map f)]
-  [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-  [∀ i, QuasiCompact (terminal.from (D.obj i))]
+  (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+  [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+  [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
 
 /-- A scheme which is the limit of a finite-type inverse system on the whole of itself is
 approximated relative to that open by the system itself, reindexed by the identity. -/
-noncomputable def ofEqTop (S : Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+noncomputable def ofEqTop (S : AlgebraicGeometry.Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     FiniteTypeApproximation D S U p :=
-  let e : (U : Scheme.{u}) ≅ S := S.isoOfEq hU ≪≫ S.topIso
+  let e : (U : AlgebraicGeometry.Scheme.{u}) ≅ S := S.isoOfEq hU ≪≫ S.topIso
   have he : e.hom = U.ι := by
-    simp [e, Scheme.isoOfEq_hom_ι]
+    simp [e, AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
   { indexType := I
     index := OrderHom.id
     ambient := D
@@ -192,13 +196,13 @@ noncomputable def ofEqTop (S : Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
         𝟙 (D.obj j) ≫ D.map ((OrderHom.id (α := I)).monotone.dual.functor.map f)
       rw [h, Category.comp_id, Category.id_comp]
       rfl)
-    ambientCone := ((Cone.mk (U : Scheme.{u}) p).extend e.inv).π
+    ambientCone := ((Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p).extend e.inv).π
     openCone := p
     transition_affine := fun f ↦ inferInstance
     locallyOfFiniteType := fun j ↦ inferInstance
     quasiCompact := fun j ↦ inferInstance
     inclusion_isOpenImmersion := fun j ↦ by
-      change IsOpenImmersion (𝟙 (D.obj j)); infer_instance
+      change AlgebraicGeometry.IsOpenImmersion (𝟙 (D.obj j)); infer_instance
     transition_isPullback := fun f ↦ by
       refine IsPullback.of_vert_isIso ⟨?_⟩
       change D.map f ≫ 𝟙 _ = 𝟙 _ ≫ D.map f
@@ -217,9 +221,9 @@ noncomputable def ofEqTop (S : Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
 
 /-- The approximation of a scheme by the inverse system on the whole of itself is cofinal: its
 reindexing map is the identity. -/
-theorem isCofinal_ofEqTop (S : Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+theorem isCofinal_ofEqTop (S : AlgebraicGeometry.Scheme.{u}) {U : S.Opens} (hU : U = ⊤)
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     IsCofinal (ofEqTop D S hU p hp) :=
   fun i ↦ ⟨i, le_rfl⟩
 
@@ -229,27 +233,27 @@ scheme `S` extends to such a system on `S`, cofinally, whenever `S` is the union
 one affine open. -/
 def IsOneAffineOpenStep : Prop :=
   ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵈ ⥤ Scheme.{u}),
-    (∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (D.map f)) →
-    (∀ i, LocallyOfFiniteType (terminal.from (D.obj i))) →
-    (∀ i, QuasiCompact (terminal.from (D.obj i))) →
-    ∀ (S : Scheme.{u}), CompactSpace S → QuasiSeparatedSpace S →
-    ∀ (U A : S.Opens), CompactSpace (U : Scheme.{u}) → IsAffineOpen A → U ⊔ A = ⊤ →
-    ∀ (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D),
-      IsLimit (Cone.mk (U : Scheme.{u}) p) →
+    (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}),
+    (∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)) →
+    (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))) →
+    (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))) →
+    ∀ (S : AlgebraicGeometry.Scheme.{u}), CompactSpace S → QuasiSeparatedSpace S →
+    ∀ (U A : S.Opens), CompactSpace (U : AlgebraicGeometry.Scheme.{u}) → AlgebraicGeometry.IsAffineOpen A → U ⊔ A = ⊤ →
+    ∀ (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D),
+      IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p) →
       ∃ Q : FiniteTypeApproximation D S U p, IsCofinal Q
 
-private theorem exists_aux (hstep : IsOneAffineOpenStep.{u}) (S : Scheme.{u})
+private theorem exists_aux (hstep : IsOneAffineOpenStep.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : CompactSpace S) (hQS : QuasiSeparatedSpace S) (n : ℕ) :
     ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : Iᵒᵈ ⥤ Scheme.{u}),
-      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (D.map f)) →
-      (∀ i, LocallyOfFiniteType (terminal.from (D.obj i))) →
-      (∀ i, QuasiCompact (terminal.from (D.obj i))) →
-      ∀ (U : S.Opens), CompactSpace (U : Scheme.{u}) →
-      ∀ (A : Fin n → S.Opens), (∀ l, IsAffineOpen (A l)) → U ⊔ ⨆ l, A l = ⊤ →
-      ∀ (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D),
-        IsLimit (Cone.mk (U : Scheme.{u}) p) →
+      (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}),
+      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)) →
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))) →
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))) →
+      ∀ (U : S.Opens), CompactSpace (U : AlgebraicGeometry.Scheme.{u}) →
+      ∀ (A : Fin n → S.Opens), (∀ l, AlgebraicGeometry.IsAffineOpen (A l)) → U ⊔ ⨆ l, A l = ⊤ →
+      ∀ (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D),
+        IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p) →
         ∃ Q : FiniteTypeApproximation D S U p, IsCofinal Q := by
   have := hS
   have := hQS
@@ -265,27 +269,27 @@ private theorem exists_aux (hstep : IsOneAffineOpenStep.{u}) (S : Scheme.{u})
     set V : S.Opens := U ⊔ A 0 with hVdef
     have hUV : U ≤ V := le_sup_left
     have hAV : A 0 ≤ V := le_sup_right
-    have hVc : CompactSpace (V : Scheme.{u}) := by
+    have hVc : CompactSpace (V : AlgebraicGeometry.Scheme.{u}) := by
       rw [hVdef]
       exact compactSpace_sup U (A 0) hUc (hA 0).isCompact
-    have hVqs : QuasiSeparatedSpace (V : Scheme.{u}) :=
+    have hVqs : QuasiSeparatedSpace (V : AlgebraicGeometry.Scheme.{u}) :=
       QuasiSeparatedSpace.of_isOpenEmbedding V.ι.isOpenEmbedding
-    have hU1c : CompactSpace ((V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) : Scheme.{u}) :=
+    have hU1c : CompactSpace ((V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) :=
       Scheme.Opens.compactSpace_preimage_ι V hUV hUc
-    have hA1 : IsAffineOpen (V.ι ⁻¹ᵁ A 0 : (V : Scheme.{u}).Opens) :=
+    have hA1 : AlgebraicGeometry.IsAffineOpen (V.ι ⁻¹ᵁ A 0 : (V : AlgebraicGeometry.Scheme.{u}).Opens) :=
       Scheme.Opens.isAffineOpen_preimage_ι V hAV (hA 0)
-    have hcovV : (V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = ⊤ := by
-      have h : (V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = V.ι ⁻¹ᵁ V := rfl
+    have hcovV : (V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = ⊤ := by
+      have h : (V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = V.ι ⁻¹ᵁ V := rfl
       rw [h]
-      exact Scheme.Opens.ι_preimage_self V
+      exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self V
     set σ := Scheme.Opens.isoPreimage V hUV with hσ
-    set p₁ := ((Cone.mk (U : Scheme.{u}) p).extend σ.inv).π with hp₁def
+    set p₁ := ((Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p).extend σ.inv).π with hp₁def
     have hp₁ : IsLimit (Cone.mk
-        ((V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) : Scheme.{u}) p₁) := by
+        ((V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) p₁) := by
       refine IsLimit.ofIsoLimit hp (Cone.ext σ ?_)
       intro j
       simp [hp₁def]
-    obtain ⟨Q₁, hQ₁⟩ := hstep D hAff hFT hQC (V : Scheme.{u}) hVc hVqs _ _ hU1c hA1 hcovV p₁ hp₁
+    obtain ⟨Q₁, hQ₁⟩ := hstep D hAff hFT hQC (V : AlgebraicGeometry.Scheme.{u}) hVc hVqs _ _ hU1c hA1 hcovV p₁ hp₁
     have hcov' : V ⊔ ⨆ l : Fin n, A l.succ = ⊤ := by
       rw [← hcov, iSup_fin_succ_split, hVdef, sup_assoc]
     obtain ⟨Q₂, hQ₂⟩ := ih Q₁.ambient (fun f ↦ Q₁.transition_affine f) Q₁.locallyOfFiniteType
@@ -306,10 +310,10 @@ Given the single-affine case `IsOneAffineOpenStep`, a finite-type inverse system
 transition morphisms on a quasi-compact open of a quasi-compact quasi-separated scheme extends
 to such a system on the whole scheme. -/
 theorem exists_of_isOneAffineOpenStep (hstep : IsOneAffineOpenStep.{u})
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (U : S.Opens) [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
+    (U : S.Opens) [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     Nonempty (FiniteTypeApproximation D S U p) := by
   obtain ⟨n, A, hA⟩ := Scheme.exists_finite_affineOpens_sup_eq_top S U
   obtain ⟨Q, -⟩ := exists_aux hstep S ‹_› ‹_› n D (fun f ↦ inferInstance)
@@ -319,13 +323,14 @@ theorem exists_of_isOneAffineOpenStep (hstep : IsOneAffineOpenStep.{u})
 
 /-- The approximation produced by `exists_of_isOneAffineOpenStep`, as data. -/
 noncomputable def ofIsOneAffineOpenStep (hstep : IsOneAffineOpenStep.{u})
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (U : S.Opens) [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
+    (U : S.Opens) [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     FiniteTypeApproximation D S U p :=
   (exists_of_isOneAffineOpenStep D hstep S U p hp).some
 
 end AlgebraicGeometry.Scheme.FiniteTypeApproximation
 
 end
+end Stacks

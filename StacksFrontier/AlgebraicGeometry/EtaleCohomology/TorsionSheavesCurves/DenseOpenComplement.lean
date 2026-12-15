@@ -22,13 +22,15 @@ This is the first sentence of the proof of Stacks Tag 0GJA.
 * `AlgebraicGeometry.isFinite_comp_of_range_eq_compl_of_dense`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The closure of a point, as an irreducible closed subset. -/
 def irreducibleClosedsOfPoint {α : Type*} [TopologicalSpace α] (x : α) : IrreducibleCloseds α :=
@@ -101,13 +103,13 @@ theorem topologicalKrullDim_nonpos_of_isClosed_singleton {α : Type*} [Topologic
 /-- **The complement of a dense open in a curve is finite over the base field.** Let `X` be of
 finite type over a field `k` with `dim X ≤ 1`, `V ⊆ X` a dense open and `i : Z ⟶ X` a closed
 immersion onto the complement of `V`. Then `Z` is finite over `k`. -/
-theorem isFinite_comp_of_range_eq_compl_of_dense (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
+theorem isFinite_comp_of_range_eq_compl_of_dense (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hdim : topologicalKrullDim X ≤ 1) (V : X.Opens) (hV : Dense (V : Set X)) (i : Z ⟶ X)
-    [IsClosedImmersion i] (hi : Set.range i.base = (V : Set X)ᶜ) : IsFinite (i ≫ f) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
+    [AlgebraicGeometry.IsClosedImmersion i] (hi : Set.range i.base = (V : Set X)ᶜ) : AlgebraicGeometry.IsFinite (i ≫ f) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have hcl : ∀ z : Z, IsClosed ({z} : Set Z) := by
     intro z
     have hz : i.base z ∉ (V : Set X) := by
@@ -131,3 +133,4 @@ theorem isFinite_comp_of_range_eq_compl_of_dense (k : Type u) [Field k] {X Z : S
 end AlgebraicGeometry
 
 end
+end Stacks

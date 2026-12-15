@@ -37,11 +37,13 @@ on which of the two rings it is read over.
 * [Stacks Project, Tag 05H0](https://stacks.math.columbia.edu/tag/05H0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,9 +51,9 @@ universe u
 of sections of `M` on `π⁻¹ U` is finitely presented relative to `Γ(S, V)` as a module over
 `Γ(Y, U)` if and only if it is as a module over `Γ(X, π⁻¹ U)`. -/
 lemma finitePresentationRel_preimage_iff
-    {X Y S : Scheme.{u}} (π : X ⟶ Y) (g : Y ⟶ S) [IsFinite π] [LocallyOfFiniteType g]
-    (M : X.Modules) (U : Y.Opens) (hU : IsAffineOpen U)
-    (V : S.Opens) (hV : IsAffineOpen V) (hUV : U ≤ g ⁻¹ᵁ V) :
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.LocallyOfFiniteType g]
+    (M : X.Modules) (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ g ⁻¹ᵁ V) :
     (letI : Algebra Γ(S, V) Γ(Y, U) := (g.appLE V U hUV).hom.toAlgebra
      letI : Algebra Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := (π.app U).hom.toAlgebra
      letI : Module Γ(Y, U) Γ(M, π ⁻¹ᵁ U) :=
@@ -64,7 +66,7 @@ lemma finitePresentationRel_preimage_iff
   let : Algebra _ _ := ((π ≫ g).appLE V (π ⁻¹ᵁ U) (π.preimage_mono hUV)).hom.toAlgebra
   have : IsScalarTower Γ(S, V) Γ(Y, U) Γ(X, π ⁻¹ᵁ U) := .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE])
+        AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE])
   let : Module Γ(Y, U) Γ(M, π ⁻¹ᵁ U) :=
     Module.compHom Γ(M, π ⁻¹ᵁ U) (algebraMap Γ(Y, U) Γ(X, π ⁻¹ᵁ U))
   have : IsScalarTower Γ(Y, U) Γ(X, π ⁻¹ᵁ U) Γ(M, π ⁻¹ᵁ U) := .of_compHom _ _ _
@@ -79,10 +81,10 @@ between schemes locally of finite type over a base is finitely presented relativ
 if and only if its pushforward is. -/
 @[stacks 09T9]
 theorem isFinitelyPresentedRelative_pushforward_iff
-    {X Y S : Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
-    (hπ : π ≫ g = f) [IsFinite π] [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] (M : X.Modules) [M.IsQuasicoherent] :
-    IsFinitelyPresentedRelative g ((Scheme.Modules.pushforward π).obj M) ↔
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    (hπ : π ≫ g = f) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] (M : X.Modules) [M.IsQuasicoherent] :
+    IsFinitelyPresentedRelative g ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj M) ↔
       IsFinitelyPresentedRelative f M := by
   subst f
   constructor
@@ -95,7 +97,7 @@ theorem isFinitelyPresentedRelative_pushforward_iff
     · exact (finitePresentationRel_preimage_iff π g M (U i) (hUaff i)
         (V j) (hVaff j) ((le_iSup U i).trans hU.le)).mp (hNU i)
   · intro hM
-    have : ((Scheme.Modules.pushforward π).obj M).IsQuasicoherent :=
+    have : ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj M).IsQuasicoherent :=
       (Stacks.AlgebraicGeometry.QcohLimits.affine_isQuasicoherent_restrictScalars_iff π
         ((Stacks.AlgebraicGeometry.AffineQcohPushforward.pushforwardModules
           π.base X.ringCatSheaf).obj M)).2
@@ -109,3 +111,4 @@ theorem isFinitelyPresentedRelative_pushforward_iff
 end AlgebraicGeometry
 
 end
+end Stacks

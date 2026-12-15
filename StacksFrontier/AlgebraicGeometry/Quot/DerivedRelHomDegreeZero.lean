@@ -40,7 +40,8 @@ is a morphism of relative Hom functors: it is natural in the test object.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -264,7 +265,7 @@ theorem singleComparison_triangle {a b d : A} {f : a ⟶ b} {g : b ⟶ d} {k : a
     rw [toHomotopy_triangle_inv_app, e5, ← n5, e6]
     exact key.symm
   rw [← Functor.map_comp_assoc (L f) ((DerivedCategory.quotientCompQhIso (M b)).hom.app _),
-    Iso.hom_inv_id_app, Functor.map_id, Category.id_comp]
+    Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
   refine (congrArg (fun t => (L f).map ((L g).map ((DerivedCategory.quotientCompQhIso (M d)).inv.app
         ((HomologicalComplex.single (M d) (ComplexShape.up ℤ) 0).obj N))) ≫
       (L f).map ((c g).app ((HomotopyCategory.quotient (M d) (ComplexShape.up ℤ)).obj
@@ -423,7 +424,7 @@ theorem relHomDegreeZero_naturality {j i : I} (g : j ⟶ i) {G : M a₀}
         (P.pull (π.map g)).map (inv (degreeZeroCompare P L c κ E α i)) := by
     rw [IsIso.inv_comp_eq, degreeZeroCompare_naturality P L c κ E α g]
     simp only [Category.assoc, Iso.inv_hom_id_app_assoc, ← Functor.map_comp, IsIso.hom_inv_id,
-      Functor.map_id, Category.comp_id]
+      CategoryTheory.Functor.map_id, Category.comp_id]
   rw [degreeZeroCompare_relHom, ← Category.assoc, ← Category.assoc, ← Category.assoc,
     Category.assoc _ _ (degreeZeroBaseChange P L c (π.map g) _), key]
   change _ = (P.triangle (κ.w g)).hom.app F ≫ (P.pull (π.map g)).map _ ≫
@@ -512,3 +513,4 @@ theorem isIso_homology_singleComparison_of_resolution [∀ {a b : A} (f : a ⟶ 
 end DegreeZero
 
 end CategoryTheory.PullbackData
+end Stacks

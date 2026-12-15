@@ -41,20 +41,20 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- Restriction of a global section of `ℱ` to the objects `G(Y)`, as a compatible family of
 sections of `G.op ⋙ ℱ`. -/
-def sectionsRestrict (s : ℱ.obj.sections) : (G.op ⋙ ℱ.obj).sections :=
+def _root_.Stacks.CategoryTheory.Functor.IsCoverDense.sectionsRestrict (s : ℱ.obj.sections) : (G.op ⋙ ℱ.obj).sections :=
   ⟨fun Y => s.val (op (G.obj Y.unop)), fun {_ _} g => s.property (G.op.map g)⟩
 
 /-- The component at `Y` of the restriction of `s` is its component at `G(Y)`. -/
 @[simp]
-theorem sectionsRestrict_val (s : ℱ.obj.sections) (Y : Cᵒᵖ) :
-    (sectionsRestrict G K ℱ s).val Y = s.val (op (G.obj Y.unop)) :=
+theorem _root_.Stacks.CategoryTheory.Functor.IsCoverDense.sectionsRestrict_val (s : ℱ.obj.sections) (Y : Cᵒᵖ) :
+    (Stacks.CategoryTheory.Functor.IsCoverDense.sectionsRestrict G K ℱ s).val Y = s.val (op (G.obj Y.unop)) :=
   rfl
 
 /-- **Global sections are compatible families on a dense subsite.** For a locally full,
 cover-dense `G`, restriction of global sections of a sheaf `ℱ` to the objects `G(Y)` is a
 bijection onto the compatible families of `G.op ⋙ ℱ`. -/
-theorem bijective_sectionsRestrict [G.IsCoverDense K] [G.IsLocallyFull K] :
-    Function.Bijective (sectionsRestrict G K ℱ) := by
+theorem _root_.Stacks.CategoryTheory.Functor.IsCoverDense.bijective_sectionsRestrict [G.IsCoverDense K] [G.IsLocallyFull K] :
+    Function.Bijective (Stacks.CategoryTheory.Functor.IsCoverDense.sectionsRestrict G K ℱ) := by
   refine ⟨fun s t h => Subtype.ext (funext fun X => IsCoverDense.ext G ℱ X.unop fun Y f => ?_),
     fun s => ?_⟩
   · rw [s.property f.op, t.property f.op]
@@ -83,7 +83,7 @@ def sheafOfModulesTypeSheaf {C : Type u₁} [Category.{u} C] {J : GrothendieckTo
     (Presieve.isSheaf_iso J (Functor.isoWhiskerLeft M.val.presheaf
       AddCommGrpCat.coyonedaObjIsoForget) (M.isSheaf (AddCommGrpCat.of (ULift.{u} ℤ))))⟩
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The restriction of a global section of a module on `[S/(ℤ/pℤ)]` to the pointwise quotient,
@@ -93,7 +93,7 @@ def cyclicPointwiseSectionsRestrict (M : SheafOfModules.{u} (cyclicStackRing p �
         (cyclicStackBaseRingHom p 𝒞 hS)).obj M →ₗ[cyclicBaseRing 𝒞 hS]
       (Stacks.CechTop.globalSectionsOverBase (cyclicPointwiseRing p 𝒞 hS)
         (cyclicPointwiseBaseRingHom p 𝒞 hS)).obj ((cyclicPointwiseRestriction p 𝒞 hS).obj M) where
-  toFun s := Functor.IsCoverDense.sectionsRestrict (cyclicPointwiseInclusion p 𝒞 hS)
+  toFun s := CategoryTheory.Functor.IsCoverDense.sectionsRestrict (cyclicPointwiseInclusion p 𝒞 hS)
     (cyclicStackTopology p 𝒞 hS) (sheafOfModulesTypeSheaf M) s
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -106,7 +106,7 @@ theorem bijective_cyclicPointwiseSectionsRestrict
     (cyclicStackTopology p 𝒞 hS) (cyclicPointwiseInclusion p 𝒞 hS)
   haveI := Functor.IsDenseSubsite.isLocallyFull (cyclicPointwiseTopology p 𝒞 hS)
     (cyclicStackTopology p 𝒞 hS) (cyclicPointwiseInclusion p 𝒞 hS)
-  Functor.IsCoverDense.bijective_sectionsRestrict (cyclicPointwiseInclusion p 𝒞 hS)
+  CategoryTheory.Functor.IsCoverDense.bijective_sectionsRestrict (cyclicPointwiseInclusion p 𝒞 hS)
     (cyclicStackTopology p 𝒞 hS) (sheafOfModulesTypeSheaf M)
 
 /-- **The global sections of a module on `[S/(ℤ/pℤ)]` are those of its restriction to the

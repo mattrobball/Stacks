@@ -20,19 +20,21 @@ This is the bound `AlgebraicGeometry.FormalSpace.DependentProduct.IsEtaleChartBo
 * `AlgebraicGeometry.FormalSpace.DependentProduct.isEtaleChartBounded_of_relative`: the bound.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace.DependentProduct
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The bound function of an étale chart out of `W`. -/
 noncomputable def chartBound (W : BigFppfOver B S hS) (κ : Cardinal.{u}) : Cardinal.{u} :=
-  (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ ((BigFppfOver.toScheme B S hS).obj W).size
+  (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max κ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W))
 
 /-- `chartBound W` is monotone in `κ`. -/
 theorem chartBound_monotone (W : BigFppfOver B S hS) : Monotone (chartBound W) :=
@@ -48,7 +50,7 @@ theorem chartBound_lt (W : BigFppfOver B S hS) {κ : Cardinal.{u}} (hκ : κ < B
 size.** -/
 theorem isEtaleChartBounded_of_relative {G : FppfSheaf B S hS} {W : BigFppfOver B S hS}
     (c : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj W ⟶ G)
-    (hc : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} c.hom) :
     IsEtaleChartBounded c (chartBound W) := by
   intro T₀ x
@@ -69,7 +71,7 @@ theorem isEtaleChartBounded_of_relative {G : FppfSheaf B S hS} {W : BigFppfOver 
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   set w₀ : L₀ ⟶ W := (J.uliftYoneda.{u + 1}).preimage r₀
   have hw₀ : J.uliftYoneda.{u + 1}.map w₀ = r₀ := (J.uliftYoneda.{u + 1}).map_preimage r₀
-  set m : L₀ ⟶ pullback (ht.from T₀) (ht.from W) :=
+  set m : L₀ ⟶ Limits.pullback (ht.from T₀) (ht.from W) :=
     pullback.lift q₀ w₀ (ht.hom_ext _ _)
   have : Mono m := by
     refine ⟨fun a b hab ↦ (J.uliftYoneda.{u + 1}).map_injective ?_⟩
@@ -80,12 +82,12 @@ theorem isEtaleChartBounded_of_relative {G : FppfSheaf B S hS} {W : BigFppfOver 
     · rw [← Functor.map_comp, ← Functor.map_comp, h1]
     · rw [← hw₀, ← Functor.map_comp, ← Functor.map_comp, h2]
   set e := PreservesPullback.iso F (ht.from T₀) (ht.from W)
-  have hsize : (F.obj (pullback (ht.from T₀) (ht.from W))).size ≤
-      max (F.obj T₀).size (F.obj W).size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (F.obj (Limits.pullback (ht.from T₀) (ht.from W)))) ≤
+      max (AlgebraicGeometry.Scheme.size (F.obj T₀)) (AlgebraicGeometry.Scheme.size (F.obj W)) := by
     rw [Scheme.size_congr e]
     exact Scheme.size_pullback_le _ _
   have hle := Scheme.size_le_of_mono (F.map m)
-  have hc₀ : max (F.obj T₀).size (F.obj W).size ≤ chartBound W (F.obj T₀).size :=
+  have hc₀ : max (AlgebraicGeometry.Scheme.size (F.obj T₀)) (AlgebraicGeometry.Scheme.size (F.obj W)) ≤ chartBound W (AlgebraicGeometry.Scheme.size (F.obj T₀)) :=
     ((cantor _).le.trans (power_le_power_left two_ne_zero (cantor _).le))
   refine hle.trans (max_le ?_ (hsize.trans hc₀))
   refine power_le_power_left two_ne_zero ?_
@@ -95,3 +97,4 @@ theorem isEtaleChartBounded_of_relative {G : FppfSheaf B S hS} {W : BigFppfOver 
 end AlgebraicGeometry.FormalSpace.DependentProduct
 
 end
+end Stacks

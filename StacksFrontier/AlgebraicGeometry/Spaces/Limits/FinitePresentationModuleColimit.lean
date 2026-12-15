@@ -138,15 +138,17 @@ comparisons is needed.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 variable (hSize : #I < B.cutoff.ord.cof)
@@ -195,11 +197,11 @@ The module documentation records why this is carried rather than deduced: the tr
 comparison with the small étale modules of an algebraic space is not available. -/
 def EventualModuleMapEqOverAffineSystem : Prop :=
   ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (E : J ⥤ BigFppfOver B S hS),
-    (∀ j : J, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j))) →
+    (∀ j : J, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j))) →
       ∀ c : Cone E, IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) → ∀ j : J,
         ∀ M N : Modules.{u, u} B S hS (schemeSpace (E.obj j)).obj
             (schemeSpace (E.obj j)).property,
-          M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
+          (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) → ∀ φ ψ : M ⟶ N,
             (modulePullback B S hS (schemeSpaceMap (c.π.app j))).map φ =
                 (modulePullback B S hS (schemeSpaceMap (c.π.app j))).map ψ →
               ∃ (k : J) (e : k ⟶ j),
@@ -298,7 +300,7 @@ private theorem eventually_eq_of_chartSystem
     (haffine : EventualModuleMapEqOverAffineSystem B S hS)
     (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i₀).obj
       (stageAlgebraicSpace B S hS D hD i₀).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) (φ ψ : M ⟶ N)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) (φ ψ : M ⟶ N)
     (h : (modulePullback B S hS
           (limitProjection B S hS D hSize hHomSize hD hAffine i₀)).map φ =
         (modulePullback B S hS
@@ -380,7 +382,7 @@ theorem eventually_eq_of_modulePullback_limitProjection_eq
     (hQc : IsQuasiCompactSpace B S hS (D.obj i))
     (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) (φ ψ : M ⟶ N)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) (φ ψ : M ⟶ N)
     (h : (modulePullback B S hS
           (limitProjection B S hS D hSize hHomSize hD hAffine i)).map φ =
         (modulePullback B S hS
@@ -399,3 +401,4 @@ theorem eventually_eq_of_modulePullback_limitProjection_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

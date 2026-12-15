@@ -55,14 +55,14 @@ variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X : Scheme.{u}}
 
 /-- The scalar extension carries the image of `c ∈ k` to the image of `c` in `k'`. -/
 theorem scalarExtensionFst_appTop_baseScalarSection (c : k) :
-    (scalarExtensionFst k k' f).appTop (baseScalarSection k f c) =
-      baseScalarSection k' (scalarExtensionSnd (k' := k') f) (algebraMap k k' c) := by
+    (scalarExtensionFst k k' f).appTop (AlgebraicGeometry.baseScalarSection k f c) =
+      AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) (algebraMap k k' c) := by
   rw [appTop_baseScalarSection, pullback.condition, Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply]
   have h := congrArg (fun φ => φ.hom c) (Scheme.ΓSpecIso_inv_naturality
     (CommRingCat.ofHom (algebraMap k k')))
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
-  rw [← h, baseScalarSection, CommRingCat.comp_apply, Scheme.Hom.appLE_top_top]
+  rw [← h, AlgebraicGeometry.baseScalarSection, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_top_top]
 
 section Main
 
@@ -73,8 +73,8 @@ variable [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
 restriction of `𝐆_a`-cohomology along `X_{k'} ⟶ X`, read on `H^q(X, 𝒪_X)` and
 `H^q(X_{k'}, 𝒪_{X_{k'}})` through the comparison of [Stacks, Tag 03P2]. -/
 noncomputable def structureSheafBaseChange (q : ℕ) :
-    cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q →+
-      cohomologyOverField k' (scalarExtensionSnd (k' := k') f)
+    AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q →+
+      AlgebraicGeometry.cohomologyOverField k' (scalarExtensionSnd (k' := k') f)
         (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf) q :=
   (additiveSheafCohomologyOverFieldEquiv.{w} k' (scalarExtensionSnd (k' := k') f)
       q).toAddMonoidHom.comp
@@ -84,16 +84,16 @@ noncomputable def structureSheafBaseChange (q : ℕ) :
 /-- Scalar multiplication on `H^q(X, 𝒪_X)` is `Sheaf.H.map` of the scalar section action,
 read through the comparison equivalence. -/
 private theorem symm_additiveSheafCohomologyOverFieldEquiv_smul (q : ℕ) (c : k)
-    (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
+    (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
     (additiveSheafCohomologyOverFieldEquiv.{w} k f q).symm (c • v) =
-      Sheaf.H.map (additiveSheafSmul X (baseScalarSection k f c)) q
+      Sheaf.H.map (additiveSheafSmul X (AlgebraicGeometry.baseScalarSection k f c)) q
         ((additiveSheafCohomologyOverFieldEquiv.{w} k f q).symm v) := by
   rw [AddEquiv.symm_apply_eq, additiveSheafCohomologyOverFieldEquiv_smul,
     AddEquiv.apply_symm_apply]
 
 /-- The base-change map is semilinear over `k ⟶ k'`. -/
 theorem structureSheafBaseChange_smul (q : ℕ) (c : k)
-    (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
+    (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
     structureSheafBaseChange.{w} k k' f q (c • v) =
       algebraMap k k' c • structureSheafBaseChange.{w} k k' f q v := by
   simp only [structureSheafBaseChange, AddMonoidHom.coe_comp, AddEquiv.coe_toAddMonoidHom,
@@ -104,7 +104,7 @@ theorem structureSheafBaseChange_smul (q : ℕ) (c : k)
 
 /-- The base-change map intertwines the Frobenius endomorphisms. -/
 theorem structureSheafBaseChange_frobenius {p : ℕ} (hp : p.Prime) [CharP k p] [CharP k' p]
-    (q : ℕ) (v : cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
+    (q : ℕ) (v : AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :
     structureSheafBaseChange.{w} k k' f q
         ((structureSheafTopDegreeFrobeniusComparison.{w} k f hp q).frobenius v) =
       (structureSheafTopDegreeFrobeniusComparison.{w} k' (scalarExtensionSnd (k' := k') f) hp
@@ -119,13 +119,13 @@ theorem structureSheafBaseChange_frobenius {p : ℕ} (hp : p.Prime) [CharP k p] 
 /-- The base-change map on the cohomology of the structure sheaf satisfies the trace criterion:
 a `k'`-linear relation among images gives `k`-linear relations after every linear form. -/
 theorem structureSheafBaseChange_trace (q : ℕ) {n : ℕ} (c : Fin n → k')
-    (v : Fin n → cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q)
+    (v : Fin n → AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q)
     (h : ∑ i, c i • structureSheafBaseChange.{w} k k' f q (v i) = 0) (ℓ : k' →ₗ[k] k) :
     ∑ i, ℓ (c i) • v i = 0 := by
   set E := additiveSheafCohomologyOverFieldEquiv.{w} k f q
   set E' := additiveSheafCohomologyOverFieldEquiv.{w} k' (scalarExtensionSnd (k' := k') f) q
   have h' : ∑ i, Sheaf.H.map (additiveSheafSmul (scalarExtension k k' f)
-      (baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))) q
+      (AlgebraicGeometry.baseScalarSection k' (scalarExtensionSnd (k' := k') f) (c i))) q
         (additiveRestriction (scalarExtensionFst k k' f) q (E.symm (v i))) = 0 := by
     apply E'.injective
     rw [map_sum, map_zero, ← h]
@@ -145,13 +145,13 @@ omit [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
 /-- The cohomology of the structure sheaf has the same dimension after extending the ground
 field ([Stacks, Tag 02KH] over a field). -/
 theorem finrank_cohomologyOverField_scalarExtension [IsProper f] (q : ℕ) :
-    Module.finrank k' (cohomologyOverField k' (scalarExtensionSnd (k' := k') f)
+    Module.finrank k' (AlgebraicGeometry.cohomologyOverField k' (scalarExtensionSnd (k' := k') f)
         (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf) q) =
-      Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
-  (finrank_cohomologyOverField_eq_of_iso k' (scalarExtensionSnd (k' := k') f)
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
+  (AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k' (scalarExtensionSnd (k' := k') f)
       (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso
         (scalarExtensionFst k k' f)).symm q).trans
-    (finrank_cohomologyOverField_baseChange_field k k' (scalarExtensionFst k k' f)
+    (AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k k' (scalarExtensionFst k k' f)
       (scalarExtensionSnd (k' := k') f) f (IsPullback.of_hasPullback f (specExt k k'))
       (SheafOfModules.unit X.ringCatSheaf) q)
 
@@ -176,11 +176,11 @@ theorem bijective_etaleCohomologyRestrictionMap_constantZMod {p : ℕ} (hp : 0 <
     (IsPullback.of_hasPullback f (specExt k k')) ‹IsProper f›
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsLocallyNoetherian (scalarExtension k k' f) := LocallyOfFiniteType.isLocallyNoetherian f'
-  have : FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
-    finiteDimensional_cohomologyOverField_of_isProper k f _ q
-  have : FiniteDimensional k' (cohomologyOverField k' f'
+  have : FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) q) :=
+    AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f _ q
+  have : FiniteDimensional k' (AlgebraicGeometry.cohomologyOverField k' f'
       (SheafOfModules.unit (scalarExtension k k' f).ringCatSheaf) q) :=
-    finiteDimensional_cohomologyOverField_of_isProper k' f' _ q
+    AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k' f' _ q
   let hX := natCast_eq_zero_of_charP k p f
   let hX' := natCast_eq_zero_of_charP k' p f'
   let AS := constantArtinSchreierSequenceDatum X Fact.out hX

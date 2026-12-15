@@ -58,7 +58,7 @@ non-negative degree.** -/
 theorem additive_rightDerivedPlus_natDegree {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     (R : C ⥤ D) [R.Additive] [EnoughInjectives C] (i : ℕ) :
-    (R.rightDerivedPlus (i : ℤ)).Additive :=
+    ((CategoryTheory.Functor.rightDerivedPlus R (i : ℤ))).Additive :=
   Functor.additive_of_iso (Stacks.DerivedIndexing.rightDerivedIso R i)
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (n : ℕ)
@@ -67,7 +67,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (n : �
 /-- **The degree-`n` right derived pushforward along a restricted morphism of schemes is
 additive.** -/
 theorem additive_rightDerivedPlus_pushforward_morphismRestrict :
-    ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).Additive :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).Additive :=
   additive_rightDerivedPlus_natDegree (Scheme.Modules.pushforward (f ∣_ U)) n
 
 /-- **Additivity of the degree-`n` right derived pushforward along `f ∣_ U`, conjugated by the
@@ -76,16 +76,16 @@ theorem conjugateRestrict_add (H : X.Modules)
     (α β : (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj F ⟶
       (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj H) :
     (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map (α + β) ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map (α + β) ≫
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n H).hom =
       ((SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n F).inv ≫
-          ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map α ≫
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map α ≫
             (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n H).hom) +
         ((SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n F).inv ≫
-          ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map β ≫
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map β ≫
             (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n H).hom) :=
   have := additive_rightDerivedPlus_pushforward_morphismRestrict f n U
-  comp_map_add_comp ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)) α β _ _
+  comp_map_add_comp ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))) α β _ _
 
 /-- **A family of morphisms over `U` which is the conjugate of an additive family of morphisms
 over `f⁻¹(U)` is additive.** -/
@@ -94,12 +94,12 @@ theorem add_of_eq_conjugateRestrict (H : X.Modules) {M : Type*} [Add M]
       (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ U).ι).obj H))
     (hψ : ∀ m m' : M, ψ (m + m') = ψ m + ψ m')
     (g : M → ((Scheme.Modules.restrictFunctor U.ι).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) ⟶
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) ⟶
       (Scheme.Modules.restrictFunctor U.ι).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj H)))
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj H)))
     (hg : ∀ m : M, g m =
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map (ψ m) ≫
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map (ψ m) ≫
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n H).hom)
     (m m' : M) : g (m + m') = g m + g m' := by
   rw [hg, hg, hg, hψ]
@@ -109,7 +109,7 @@ theorem add_of_eq_conjugateRestrict (H : X.Modules) {M : Type*} [Add M]
 theorem higherDirectImageTensorSection_eq (s : Γ(G, U)) :
     higherDirectImageTensorSection f F G n U s =
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n F).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ U)).rightDerivedPlus (n : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ U)) (n : ℤ))).map
           (tensorLocalSection X F ((Scheme.Modules.pullback f).obj G) (f ⁻¹ᵁ U)
             (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app U s)) ≫
           (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f U n
@@ -128,9 +128,9 @@ restricted modules. -/
 theorem higherDirectImageTensorSection_add (s s' : Γ(G, U)) :
     higherDirectImageTensorSection f F G n U (s + s') =
       @HAdd.hAdd ((Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) ⟶
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) ⟶
         (Scheme.Modules.restrictFunctor U.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
             (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.toRingedSpace.presheaf,
               X.toRingedSpace.IsSheaf⟩).obj F).obj ((Scheme.Modules.pullback f).obj G)))) _ _ _
         (higherDirectImageTensorSection f F G n U s)

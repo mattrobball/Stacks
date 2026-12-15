@@ -96,7 +96,7 @@ theorem chartToCompletion_appLE_chartFractionOn {U : X.Opens} (hU : IsAffineOpen
     (infinitySection_mem E U) one_pos
   set φ := CommRingCat.ofHom
     (R := Away ((completionAlgebra E).grading U) (infinitySection E U))
-    (S := ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
+    (S := ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op U) : CommRingCat))
     (chartRingEquiv hU).symm.toRingHom
   have e1 : ch.appLE (chartBasicOpen hU (sectionsSplitting E U).t₀)
         (Proj.basicOpen ((completionAlgebra E).grading U) (infinitySection E U))
@@ -138,28 +138,28 @@ theorem chartToCompletion_appLE_chartFractionOn {U : X.Opens} (hU : IsAffineOpen
 the function on `𝐕(ℰ)|_U` given by a section `m` of `ℰ` pulls back to `0` along the zero section,
 whose classifying map is `0`. -/
 theorem vectorBundleZeroSection_appLE_symGenSection (U : X.affineOpens) (m : Γ(E, U.val))
-    (hle : U.val ≤ Scheme.Modules.vectorBundleLiftZero E ⁻¹ᵁ
-      ((relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val)) :
-    ((Scheme.Modules.vectorBundleLiftZero E).appLE
-        ((relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val) U.val
+    (hle : U.val ≤ AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ⁻¹ᵁ
+      ((relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val)) :
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E).appLE
+        ((relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val) U.val
         hle).hom
-      ((pushforwardAlgebraIso (Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app
+      ((pushforwardAlgebraIso (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app
         (op U.val) (symGenSection E U.val m)) = 0 := by
   have h := congrArg (fun φ => (φ.val.app (op U.val)).hom m)
-    (Scheme.Modules.vectorBundleClassifyingMap_vectorBundleLiftZeroOver E)
-  simp only [Scheme.Modules.vectorBundleClassifyingMap] at h
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_vectorBundleLiftZeroOver E)
+  simp only [AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap] at h
   have e1 : (SymAlgSheaf.symmetricAlgebraSheafι E).val.app (op U.val) m =
       symGenSection E U.val m := rfl
-  have e2 := pushforwardAlgebraMap_app (Scheme.Modules.vectorBundleLiftZeroOver E) U.val
+  have e2 := pushforwardAlgebraMap_app (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZeroOver E) U.val
     (preimage_le_preimage_preimage _ _)
   have e3 : ((SymAlgSheaf.symmetricAlgebraSheafι E ≫
       RelativeSpec.AlgebraSheaf.underlyingModuleMap
-        ((Scheme.Modules.vectorBundlePushforwardIso X).inv ≫
-          pushforwardAlgebraMap (Scheme.Modules.vectorBundleLiftZeroOver E))).val.app
+        ((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X).inv ≫
+          pushforwardAlgebraMap (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZeroOver E))).val.app
             (op U.val)).hom m =
-      ((pushforwardAlgebraMap (Scheme.Modules.vectorBundleLiftZeroOver E)).right.hom.app
+      ((pushforwardAlgebraMap (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZeroOver E)).right.hom.app
         (op U.val)).hom
-      (((Scheme.Modules.vectorBundlePushforwardIso X (F := E)).inv.right.hom.app (op U.val)).hom
+      (((AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X (F := E)).inv.right.hom.app (op U.val)).hom
         ((SymAlgSheaf.symmetricAlgebraSheafι E).val.app (op U.val) m)) := rfl
   rwa [e3, e2, e1] at h
 
@@ -167,14 +167,14 @@ theorem vectorBundleZeroSection_appLE_symGenSection (U : X.affineOpens) (m : Γ(
 function `n / T` on the image of `D₊(T)` pulls back along `𝐕(ℰ) ⟶ P` to the function on `𝐕(ℰ)|_U`
 given by the dehomogenization of `n`. -/
 theorem toCompletion_appLE_chartFractionOn (U : X.affineOpens) (n : Γ(completionModule E, U.val))
-    (h : (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val ≤
+    (h : (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val ≤
       toCompletion E ⁻¹ᵁ chartBasicOpen U.property (sectionsSplitting E U.val).t₀) :
     ((toCompletion E).appLE (chartBasicOpen U.property (sectionsSplitting E U.val).t₀) _ h).hom
         (chartFractionOn U.property (sectionsSplitting E U.val).t₀ n) =
       (pushforwardAlgebraIso
-          (Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app (op U.val)
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app (op U.val)
         (sectionsDehomogenize U.property (completionDegreeOne E U.val n)) := by
-  set A := Scheme.Modules.symmetricAlgebraSheaf X E
+  set A := AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E
   set ι := colimit.ι (relativeSpecGluingData A).functor U
   have hι := le_ι_preimage (relativeSpecGluingData A) U
   have key := ι_appLE_pushforwardAlgebraIso_inv A U
@@ -230,7 +230,7 @@ theorem top_le_preimage_chartToCompletion_chartBasicOpen {U : X.Opens} (hU : IsA
 
 /-- `𝐕(ℰ) ⟶ P` maps the part of `𝐕(ℰ)` over an affine open `U` into the image of `D₊(T)`. -/
 theorem toBase_preimage_le_preimage_toCompletion_chartBasicOpen (U : X.affineOpens) :
-    (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val ≤
+    (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U.val ≤
       toCompletion E ⁻¹ᵁ chartBasicOpen U.property (sectionsSplitting E U.val).t₀ := by
   rw [toBase_preimage_eq_opensRange (relativeSpecGluingData _) U]
   rintro _ ⟨z, rfl⟩
@@ -239,14 +239,14 @@ theorem toBase_preimage_le_preimage_toCompletion_chartBasicOpen (U : X.affineOpe
 
 /-- The zero section of `𝐕(ℰ)` maps the open `U` of `X` into the part of `𝐕(ℰ)` over `U`. -/
 private theorem le_vectorBundleLiftZero_preimage_toBase_preimage (U : X.Opens) :
-    U ≤ Scheme.Modules.vectorBundleLiftZero E ⁻¹ᵁ
-      ((relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U) := by
+    U ≤ AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ⁻¹ᵁ
+      ((relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase ⁻¹ᵁ U) := by
   intro x hx
-  have e : Scheme.Modules.vectorBundleLiftZero E ≫
-      (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase = 𝟙 X :=
-    Scheme.Modules.vectorBundleLiftZero_toBase E
-  change (Scheme.Modules.vectorBundleLiftZero E ≫
-    (relativeSpecGluingData (Scheme.Modules.symmetricAlgebraSheaf X E)).toBase).base x ∈ U
+  have e : AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫
+      (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase = 𝟙 X :=
+    AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero_toBase E
+  change (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫
+    (relativeSpecGluingData (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).toBase).base x ∈ U
   rw [e]
   exact hx
 
@@ -254,9 +254,9 @@ private theorem le_vectorBundleLiftZero_preimage_toBase_preimage (U : X.Opens) :
 over an affine open `U`: it kills the generators of `Sym(ℰ)`. -/
 theorem vectorBundleZeroSection_comp_toCompletion_appLE_chartFractionOn (U : X.affineOpens)
     (c : Γ(E, U.val))
-    (h : U.val ≤ (Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ⁻¹ᵁ
+    (h : U.val ≤ (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ⁻¹ᵁ
       chartBasicOpen U.property (sectionsSplitting E U.val).t₀) :
-    ((Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).appLE
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).appLE
         (chartBasicOpen U.property (sectionsSplitting E U.val).t₀) U.val h).hom
       (chartFractionOn U.property (sectionsSplitting E U.val).t₀
           ((completionInl E).app U.val c)) = 0 := by
@@ -264,27 +264,27 @@ theorem vectorBundleZeroSection_comp_toCompletion_appLE_chartFractionOn (U : X.a
   refine (congrArg (fun g => g.hom (chartFractionOn U.property (sectionsSplitting E U.val).t₀
     ((completionInl E).app U.val c))) (Scheme.Hom.appLE_comp_appLE _ _ _ _ _
       (toBase_preimage_le_preimage_toCompletion_chartBasicOpen U) hle).symm).trans ?_
-  exact (congrArg ((Scheme.Modules.vectorBundleLiftZero E).appLE _ U.val hle).hom
+  exact (congrArg ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E).appLE _ U.val hle).hom
     (toCompletion_appLE_chartFractionOn U _
       (toBase_preimage_le_preimage_toCompletion_chartBasicOpen U))).trans
-    ((congrArg (fun y => ((Scheme.Modules.vectorBundleLiftZero E).appLE _ U.val hle).hom
-      ((pushforwardAlgebraIso (Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app
+    ((congrArg (fun y => ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E).appLE _ U.val hle).hom
+      ((pushforwardAlgebraIso (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)).inv.right.hom.app
         (op U.val) y)) (sectionsDehomogenize_completionDegreeOne_inl U.property c)).trans
       (vectorBundleZeroSection_appLE_symGenSection U c hle))
 
 /-- The zero section of `𝐕(ℰ) ⊆ P` is a section of `P ⟶ X`. -/
 @[sga "5 VII 9.1" "(ii)"]
 theorem vectorBundleZeroSection_comp_toCompletion_comp_projectiveCompletionProj :
-    Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E ≫ projectiveCompletionProj E =
+    AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E ≫ projectiveCompletionProj E =
       𝟙 X := by
   rw [toCompletion_comp_projectiveCompletionProj]
-  exact Scheme.Modules.vectorBundleLiftZero_toBase E
+  exact AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero_toBase E
 
 /-- The zero section of `𝐕(ℰ) ⊆ P` is a closed immersion, being a section of the separated
 morphism `P ⟶ X`. -/
 instance isClosedImmersion_vectorBundleZeroSection_comp_toCompletion :
-    IsClosedImmersion (Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) := by
-  have : IsClosedImmersion ((Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ≫
+    IsClosedImmersion (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) := by
+  have : IsClosedImmersion ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ≫
       projectiveCompletionProj E) := by
     rw [Category.assoc, vectorBundleZeroSection_comp_toCompletion_comp_projectiveCompletionProj]
     infer_instance
@@ -293,11 +293,11 @@ instance isClosedImmersion_vectorBundleZeroSection_comp_toCompletion :
 /-- The inverse image of the image of `D₊(T)` over an affine open `U` under the zero section of
 `𝐕(ℰ) ⊆ P` is `U`. -/
 theorem preimage_chartBasicOpen_vectorBundleZeroSection_comp_toCompletion (U : X.affineOpens) :
-    (Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ⁻¹ᵁ
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ⁻¹ᵁ
       chartBasicOpen U.property (sectionsSplitting E U.val).t₀ = U.val := by
   refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
   · have h1 := chartBasicOpen_le U.property (sectionsSplitting E U.val).t₀ hx
-    have h2 : ((Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ≫
+    have h2 : ((AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E) ≫
         projectiveCompletionProj E).base x ∈ U.val := h1
     rwa [Category.assoc, vectorBundleZeroSection_comp_toCompletion_comp_projectiveCompletionProj]
       at h2
@@ -312,13 +312,13 @@ section kills the variables, and the induced endomorphism of `Γ(X, U)` is surje
 section being a section of `P ⟶ X`, hence injective, `Γ(X, U)` being Noetherian. -/
 theorem ideal_ker_vectorBundleZeroSection_comp_toCompletion [IsLocallyNoetherian X]
     (U : X.affineOpens) {r : ℕ} (c : Module.Basis (Fin r) Γ(X, U.val) Γ(E, U.val)) :
-    (Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).ker.ideal
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).ker.ideal
         ⟨chartBasicOpen U.property (sectionsSplitting E U.val).t₀,
             isAffineOpen_chartBasicOpen U.property _⟩ =
       Ideal.span (Set.range fun j =>
         chartFractionOn U.property (sectionsSplitting E U.val).t₀
           ((completionInl E).app U.val (c j))) := by
-  set v := Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E
+  set v := AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E
   set W : (projectiveCompletion E).Opens := chartBasicOpen U.property (sectionsSplitting E U.val).t₀
   have hPre : v ⁻¹ᵁ W = U.val :=
     preimage_chartBasicOpen_vectorBundleZeroSection_comp_toCompletion (E := E) U
@@ -454,10 +454,10 @@ On the image of `D₊(T)` over an affine open on which `ℰ` is free on `c` both
 by the functions `c_j / T`, and both closed immersions miss the complement of `𝐕(ℰ)`. -/
 theorem ker_vectorBundleZeroSection_comp_toCompletion [IsLocallyNoetherian X] (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    (Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).ker = (zeroSection E).ker := by
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E).ker = (zeroSection E).ker := by
   have : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
-  set v := Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E
+  set v := AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero E ≫ toCompletion E
   let ι := (Σ U : X.affineOpens, Module.Basis (Fin r) Γ(X, U.val) Γ(E, U.val)) ⊕
     {W : (projectiveCompletion E).affineOpens // v ⁻¹ᵁ W.val = ⊥ ∧ zeroSection E ⁻¹ᵁ W.val = ⊥}
   let F : ι → (projectiveCompletion E).affineOpens := fun
@@ -510,14 +510,14 @@ and the vertex of `C_ZX` is the zero section of `N`
 theorem vertex_comp_exceptionalDivisorIsoProjectiveCompletion_hom :
     (normalConeZeroSection i ≫ normalConeToExceptionalDivisor i) ≫
         (exceptionalDivisorIsoProjectiveCompletion i hi).hom =
-      Scheme.Modules.vectorBundleLiftZero
+      AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero
           (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle) ≫
         Stacks.ProjectiveCompletion.toCompletion
           (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle) := by
   have h1 := normalConeToExceptionalDivisor_comp_exceptionalDivisorIsoProjectiveCompletion_hom i hi
   have h2 : normalConeZeroSection i ≫
       (VirtualNormalBundle.ofIsRegularImmersion i hi).normalConeEmbedding =
-      Scheme.Modules.vectorBundleLiftZero
+      AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero
         (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle) :=
     congrArg Over.Hom.left (normalConeZeroSectionOver_comp_normalConeEmbedding i
       (VirtualNormalBundle.ofIsRegularImmersion i hi))

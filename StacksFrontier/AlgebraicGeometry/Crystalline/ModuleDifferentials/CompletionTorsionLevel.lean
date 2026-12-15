@@ -24,7 +24,8 @@ bijectivity statement for completions, such as [Stacks, Lemma 60.20.1, Tag 07KK]
 
 @[expose] public section
 
-open DividedPowers
+namespace Stacks
+open _root_.DividedPowers
 
 namespace Crystalline
 
@@ -36,16 +37,16 @@ variable (p n : ℕ) {R : Type*} [CommRing R] {X : Type*} [AddCommGroup X] [Modu
 
 /-- **A module killed by `pⁿ` is its own `p`-adic completion.** -/
 theorem bijective_of_pow_nsmul_eq_zero (hX : ∀ x : X, (p ^ n : ℕ) • x = 0) :
-    Function.Bijective (AdicCompletion.of (pAdicIdeal (A := R) p) X) := by
+    Function.Bijective (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X) := by
   have hinj : ∀ x y : X,
-      (Submodule.Quotient.mk x : X ⧸ (pAdicIdeal (A := R) p ^ n • (⊤ : Submodule R X))) =
+      (Submodule.Quotient.mk x : X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • (⊤ : Submodule R X))) =
         Submodule.Quotient.mk y → x = y := by
     intro x y h
     rw [Submodule.Quotient.eq] at h
     obtain ⟨z, hz⟩ := (PAdicCompletion.mem_pow_smul_top_iff p R n _).mp h
     rw [← sub_eq_zero, hz, hX]
   refine ⟨fun x y hxy ↦ ?_, fun xh ↦ ?_⟩
-  · have h := congrArg (fun z : AdicCompletion (pAdicIdeal (A := R) p) X ↦ z.val n) hxy
+  · have h := congrArg (fun z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X ↦ z.val n) hxy
     exact hinj x y h
   · obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ (xh.val n)
     refine ⟨x, AdicCompletion.ext fun k ↦ ?_⟩
@@ -81,3 +82,4 @@ end Torsion
 end CompletedLevels
 
 end Crystalline
+end Stacks

@@ -44,12 +44,13 @@ assertion, and with it the tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive toDoubleDual unitModule)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules CoherentModules inclusion)
 open Stacks.SheafOfModules.TensorStalkRingedSpace
   (toTensorSheafSection tensorSheafMap_app_toTensorSheafSection)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -58,13 +59,14 @@ section Charts
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Multiplying a free generator of a module by a scalar gives a free generator exactly when the
 scalar is a unit. -/
 alias bijective_toSpanSingleton_smul_iff :=
   AlgebraicGeometry.bijective_toSpanSingleton_smul_iff_isUnit
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A local chart for an invertible module and a global section.**  Near every point there is
 an open `D`, a section `e` of `L` over `D` generating every stalk, and a function `g` with
@@ -73,7 +75,7 @@ alias exists_chart_of_isInvertible :=
   AlgebraicGeometry.exists_sectionLocusChart_of_isInvertible
 
 /-- The module map attached to a section sends `1` over `Y` to the section over `Y`. -/
-private theorem unitHomEquiv_symm_val_app_one {X : Scheme.{u}} (F : X.Modules) (s : F.sections)
+private theorem unitHomEquiv_symm_val_app_one {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (s : F.sections)
     (Y : X.Opens) :
     (((F.unitHomEquiv.symm s).val.app (op Y)).hom (1 : Γ(X, Y))) = s.eval (op Y) := by
   have h := SheafOfModules.unitHomEquiv_apply_coe F (F.unitHomEquiv.symm s) (op Y)
@@ -81,29 +83,29 @@ private theorem unitHomEquiv_symm_val_app_one {X : Scheme.{u}} (F : X.Modules) (
   exact h.symm
 
 /-- The restricted section evaluates on an open of `V` as the section on its image. -/
-theorem restrictSections_eval {X : Scheme.{u}} (V : X.Opens) (F : X.Modules) (s : F.sections)
+theorem restrictSections_eval {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (F : X.Modules) (s : F.sections)
     (D : V.toScheme.Opens) :
     (restrictSections V F s).eval (op D) = s.eval (op (V.ι ''ᵁ D)) := by
-  have hhom : ((Scheme.Modules.restrictUnitIso V.ι).hom.val.app (op D)).hom
+  have hhom : ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom.val.app (op D)).hom
       (1 : Γ(X, V.ι ''ᵁ D)) = (1 : Γ(V, D)) :=
     map_one (V.ι.appIso D).hom.hom
-  have hinv : ((Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom
+  have hinv : ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom
       (1 : Γ(V, D)) = (1 : Γ(X, V.ι ''ᵁ D)) := by
     rw [← hhom]
     exact congrArg (fun f => (f.val.app (op D)).hom (1 : Γ(X, V.ι ''ᵁ D)))
-      (Scheme.Modules.restrictUnitIso V.ι).hom_inv_id
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom_inv_id
   have h1 : (restrictSections V F s).eval (op D) =
-      (((Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)).val.app (op D)).hom
-        (((Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom (1 : Γ(V, D))) := rfl
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)).val.app (op D)).hom
+        (((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom (1 : Γ(V, D))) := rfl
   rw [h1, hinv]
   exact unitHomEquiv_symm_val_app_one F s (V.ι ''ᵁ D)
 
 /-- **An affine chart for the section on the invertible locus.** -/
-theorem exists_chart {X : Scheme.{u}} (F : X.Modules) (s : F.sections) (V : X.Opens)
+theorem exists_chart {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (s : F.sections) (V : X.Opens)
     (hV : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
       (F.restrict V.ι))
     {y : X} (hy : y ∈ V) {N : X.Opens} (hyN : y ∈ N) :
-    ∃ D : X.Opens, IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧ ∃ (e : Γ(F, D)) (g : Γ(X, D)),
+    ∃ D : X.Opens, AlgebraicGeometry.IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧ ∃ (e : Γ(F, D)) (g : Γ(X, D)),
       s.eval (op D) = g • e ∧ ∀ x ∈ D, (x ∈ sectionIsomorphismLocus F s ↔ x ∈ X.basicOpen g) := by
   have : Stacks.SheafOfModules.IsInvertible V.toScheme.toRingedSpace.presheaf
       (structureSheafRing V.toScheme.toRingedSpace).property (F.restrict V.ι) :=
@@ -116,8 +118,8 @@ theorem exists_chart {X : Scheme.{u}} (F : X.Modules) (s : F.sections) (V : X.Op
   have hDD₀ : D ≤ V.ι ''ᵁ D' := hDle.trans inf_le_left
   have hsm : (g' • e' : Γ(F.restrict V.ι, D')) =
       (@id Γ(X, V.ι ''ᵁ D') g') • (@id Γ(F, V.ι ''ᵁ D') e') := by
-    have h := Scheme.Modules.smul_restrictAppIso_hom_apply V.ι F D' g' e'
-    rwa [Scheme.Opens.ι_appIso] at h
+    have h := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply V.ι F D' g' e'
+    rwa [AlgebraicGeometry.Scheme.Opens.ι_appIso] at h
   have hs₀ : s.eval (op (V.ι ''ᵁ D')) =
       (@id Γ(X, V.ι ''ᵁ D') g') • (@id Γ(F, V.ι ''ᵁ D') e') :=
     ((restrictSections_eval V F s D').symm.trans hs').trans hsm
@@ -125,25 +127,25 @@ theorem exists_chart {X : Scheme.{u}} (F : X.Modules) (s : F.sections) (V : X.Op
     F.presheaf.map (homOfLE hDD₀).op (@id Γ(F, V.ι ''ᵁ D') e'),
     X.presheaf.map (homOfLE hDD₀).op (@id Γ(X, V.ι ''ᵁ D') g'), ?_, fun x hx => ?_⟩
   · refine Eq.trans ?_ ((congrArg (F.presheaf.map (homOfLE hDD₀).op) hs₀).trans
-      (Scheme.Modules.map_smul F (homOfLE hDD₀) _ _))
+      (AlgebraicGeometry.Scheme.Modules.map_smul F (homOfLE hDD₀) _ _))
     exact (PresheafOfModules.sections_property s (homOfLE hDD₀).op).symm
   · obtain ⟨x', hx'D', rfl⟩ := hDD₀ hx
     have hb : X.basicOpen (X.presheaf.map (homOfLE hDD₀).op (@id Γ(X, V.ι ''ᵁ D') g')) =
         D ⊓ X.basicOpen (@id Γ(X, V.ι ''ᵁ D') g') :=
-      Scheme.basicOpen_res X _ _
+      AlgebraicGeometry.Scheme.basicOpen_res X _ _
     rw [hb]
     have hres := congrArg (fun S => x' ∈ S) (sectionIsomorphismLocus_restrict V F s)
     simp only [Set.mem_preimage] at hres
     refine hres.symm.to_iff.trans ((hloc' x' hx'D').trans ?_)
-    exact Scheme.Opens.mem_basicOpen_toScheme.trans ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
+    exact AlgebraicGeometry.Scheme.Opens.mem_basicOpen_toScheme.trans ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
 
 /-- **A cocone on a sequence of `𝒪_X`-modules is a colimit** as soon as, over every affine open
 `W`, its legs are jointly surjective on sections and kill only sections that some transition map
 kills. -/
-def isColimitOfForallIsAffineOpen {X : Scheme.{u}} {D : ℕ ⥤ X.Modules} (c : Cocone D)
-    (hsurj : ∀ W : X.Opens, IsAffineOpen W → ∀ ξ : Γ(c.pt, W),
+def isColimitOfForallIsAffineOpen {X : AlgebraicGeometry.Scheme.{u}} {D : ℕ ⥤ X.Modules} (c : Cocone D)
+    (hsurj : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ ξ : Γ(c.pt, W),
       ∃ (n : ℕ) (η : Γ(D.obj n, W)), (c.ι.app n).app W η = ξ)
-    (hker : ∀ W : X.Opens, IsAffineOpen W → ∀ (n : ℕ) (η : Γ(D.obj n, W)),
+    (hker : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ (n : ℕ) (η : Γ(D.obj n, W)),
       (c.ι.app n).app W η = 0 →
         ∃ (m : ℕ) (h : n ≤ m), (D.map (homOfLE h)).app W η = 0) :
     IsColimit c :=
@@ -155,10 +157,11 @@ end AlgebraicGeometry
 end Charts
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
 section Instances
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The `𝒪_X(U)`-module structure on the sections of a coherent reflexive module. -/
 instance instModuleSectionsCoherentReflexive (P : CoherentReflexiveModules X) (U : X.Opens) :
@@ -170,15 +173,15 @@ instance instModuleSectionsCoherent (P : CoherentModules X) (U : X.Opens) :
     Module Γ(X, U) Γ(P.obj, U) :=
   (P.obj.val.obj (op U)).isModule
 
-variable [IsIntegral X] in
+variable [AlgebraicGeometry.IsIntegral X] in
 /-- A rank one coherent reflexive module is coherent. -/
 instance instIsCoherentRankOne (F : RankOneReflexiveModules X) :
-    _root_.SheafOfModules.IsCoherent F.obj.obj.obj :=
+    Root.SheafOfModules.IsCoherent F.obj.obj.obj :=
   F.isCoherent
 
 end Instances
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
   (F : CoherentReflexiveModules X) (σ : unitObj X ⟶ F)
 
 /-- The left unit constraint of the ordinary tensor product. -/
@@ -187,13 +190,13 @@ def ordLeftUnitor (P : CoherentReflexiveModules X) :
   Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor X.toRingedSpace.presheaf
     (structureSheafRing X.toRingedSpace).property P.obj.obj
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The canonical map to the double dual of `𝒪_X ⊗ 𝒫` is an isomorphism. -/
 theorem isIso_toDoubleDual_ordinaryTensor_unit (P : CoherentReflexiveModules X) :
     IsIso (toDoubleDual (ordinaryTensor (unitObj X) P).obj) :=
   Stacks.AlgebraicGeometry.ReflexiveModules.isReflexive_of_iso (ordLeftUnitor P).symm P.property
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The inverse of the left unit constraint sends a section `c` to `1 ⊗ c`. -/
 theorem ordLeftUnitor_inv_app (P : CoherentReflexiveModules X) (Y : X.Opens)
     (c : Γ(P.obj.obj, Y)) :
@@ -220,7 +223,7 @@ theorem exists_step_app_eq_smul (n : ℕ) (Y : X.Opens) (e : Γ(F.obj.obj, Y)) (
     (hσ : ((σ.hom.hom).val.app (op Y)).hom (1 : X.presheaf.obj (op Y)) = g • e)
     (b : Γ((reflexivePower F n).obj.obj, Y)) :
     ∃ b' : Γ((reflexivePower F (n + 1)).obj.obj, Y),
-      Scheme.Modules.Hom.app (reflexivePowerStep F σ n).hom.hom Y b = g • b' := by
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerStep F σ n).hom.hom Y b = g • b' := by
   let dd := @asIso _ _ _ _ _ (isIso_toDoubleDual_ordinaryTensor_unit (reflexivePower F n))
   have hT : (tensorObjMap σ (𝟙 (reflexivePower F n))).hom.hom =
       dd.inv ≫
@@ -231,7 +234,7 @@ theorem exists_step_app_eq_smul (n : ℕ) (Y : X.Opens) (e : Γ(F.obj.obj, Y)) (
               (σ.hom.hom, 𝟙 (reflexivePower F n).obj.obj)) ≫
           toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj :=
     (Iso.eq_inv_comp dd).mpr (toDoubleDual_naturality_tensorObjMap F σ (reflexivePower F n))
-  set z := Scheme.Modules.Hom.app ((unitTensorObj (reflexivePower F n)).inv.hom.hom ≫
+  set z := AlgebraicGeometry.Scheme.Modules.Hom.app ((unitTensorObj (reflexivePower F n)).inv.hom.hom ≫
     dd.inv) Y b with hz
   set c := (((ordLeftUnitor (reflexivePower F n)).hom.val.app (op Y)).hom z) with hc
   have hzc : z = toTensorSheafSection X.toRingedSpace
@@ -240,11 +243,11 @@ theorem exists_step_app_eq_smul (n : ℕ) (Y : X.Opens) (e : Γ(F.obj.obj, Y)) (
     have h2 := congrArg (fun f => (f.val.app (op Y)).hom z)
       (ordLeftUnitor (reflexivePower F n)).hom_inv_id
     exact h2.symm.trans (ordLeftUnitor_inv_app (reflexivePower F n) Y c)
-  refine ⟨Scheme.Modules.Hom.app (toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj) Y
+  refine ⟨AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj) Y
     (toTensorSheafSection X.toRingedSpace F.obj.obj (reflexivePower F n).obj.obj (op Y)
       (e ⊗ₜ c)), ?_⟩
-  have hstep : Scheme.Modules.Hom.app (reflexivePowerStep F σ n).hom.hom Y b =
-      Scheme.Modules.Hom.app (toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj) Y
+  have hstep : AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerStep F σ n).hom.hom Y b =
+      AlgebraicGeometry.Scheme.Modules.Hom.app (toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj) Y
         (((((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
               (X := ((unitObj X).obj.obj, (reflexivePower F n).obj.obj))
@@ -282,21 +285,21 @@ theorem exists_step_app_eq_smul (n : ℕ) (Y : X.Opens) (e : Γ(F.obj.obj, Y)) (
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).unit.app
         (PresheafOfModules.tensorObj (O := X.toRingedSpace.presheaf) F.obj.obj.val
           (reflexivePower F n).obj.obj.val)).app (op Y)).hom.map_smul g _
-  refine (congrArg (Scheme.Modules.Hom.app
+  refine (congrArg (AlgebraicGeometry.Scheme.Modules.Hom.app
     (toDoubleDual (ordinaryTensor F (reflexivePower F n)).obj) Y) (h1.trans h2)).trans ?_
-  exact Scheme.Modules.Hom.app_smul _ g _
+  exact AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ g _
 
 /-! ### The local claim -/
 
 /-- The image of the unit section under the transition map `𝒪_X ⟶ ℱ^{[k]}`, on `D`. -/
 def unitPower (D : X.Opens) (k : ℕ) : Γ((reflexivePower F k).obj.obj, D) :=
-  Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (Nat.zero_le k))) D
+  AlgebraicGeometry.Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (Nat.zero_le k))) D
     (1 : Γ(X, D))
 
 /-- The images of the unit section are related by the transition maps. -/
 theorem unitPower_succ (D : X.Opens) (k : ℕ) :
     unitPower F σ D (k + 1) =
-      Scheme.Modules.Hom.app (reflexivePowerStep F σ k).hom.hom D (unitPower F σ D k) := by
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerStep F σ k).hom.hom D (unitPower F σ D k) := by
   have h : (homOfLE (Nat.zero_le (k + 1)) : (0 : ℕ) ⟶ k + 1) =
       homOfLE (Nat.zero_le k) ≫ homOfLE (k.le_add_right 1) := rfl
   rw [unitPower, h, Functor.map_comp, reflexivePowerModules_map_succ]
@@ -322,71 +325,71 @@ theorem exists_unitPower_eq_pow_smul (D : X.Opens) (e : Γ(F.obj.obj, D)) (g : �
     obtain ⟨b', hb'⟩ := exists_step_app_eq_smul F σ k D e g hσ b
     refine ⟨b', ?_⟩
     rw [unitPower_succ, hb]
-    refine (Scheme.Modules.Hom.app_smul _ _ _).trans ?_
+    refine (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _).trans ?_
     rw [hb', smul_smul, pow_succ]
 
 section Legs
 
 variable (U : X.Opens)
-  (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+  (hstep : ∀ n : ℕ, IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
     (reflexivePowerStep F σ n).hom.hom))
 
 /-- The zeroth leg of the cocone is restriction to `U`. -/
 theorem reflexivePowerPushforwardLeg_zero_app (D : X.Opens) (a : Γ(X, D)) :
-    Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep 0) D a = U.ι.app D a := by
+    AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep 0) D a = U.ι.app D a := by
   refine (reflexivePowerPushforwardLeg_app U F σ hstep 0 D a).trans ?_
   change ((U.ι.appIso (U.ι ⁻¹ᵁ D)).hom) (X.presheaf.map _ a) = _
-  rw [Scheme.Opens.ι_appIso]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appIso]
   rfl
 
 /-- The image of the preimage of an open under the inclusion of `U` is the intersection. -/
-private theorem image_preimage_ι_eq_inf {X : Scheme.{u}} (U Y : X.Opens) :
+private theorem image_preimage_ι_eq_inf {X : AlgebraicGeometry.Scheme.{u}} (U Y : X.Opens) :
     U.ι ''ᵁ U.ι ⁻¹ᵁ Y = U ⊓ Y := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-- The legs are compatible with the transition maps. -/
 private theorem leg_app_map {n m : ℕ} (h : n ≤ m) (D : X.Opens)
     (t : Γ((reflexivePower F n).obj.obj, D)) :
-    Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D
-        (Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE h)) D t) =
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) D t :=
-  congrArg (fun φ => Scheme.Modules.Hom.app φ D t)
+    AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D
+        (AlgebraicGeometry.Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE h)) D t) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) D t :=
+  congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ D t)
     ((reflexivePowerCocone U F σ hstep).w (homOfLE h))
 
 /-- The legs carry `unitPower` to the restriction of `1`. -/
 theorem reflexivePowerPushforwardLeg_app_unitPower (D : X.Opens) (k : ℕ) :
-    Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep k) D (unitPower F σ D k) =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep k) D (unitPower F σ D k) =
       U.ι.app D 1 :=
   (leg_app_map F σ U hstep (Nat.zero_le k) D (1 : Γ(X, D))).trans
     (reflexivePowerPushforwardLeg_zero_app F σ U hstep D 1)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- Restricting along an equality of opens and back is the identity. -/
 theorem presheaf_map_eqToHom_map_eqToHom {A B : X.Opens} (h : A = B) (t : Γ(X, A)) :
     X.presheaf.map (eqToHom h).op (X.presheaf.map (eqToHom h.symm).op t) = t := by
   subst h
   simp
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The `𝒪_X(D)`-module structure on the sections of `j_*𝒪_U` over `D`. -/
 theorem pushforward_unit_smul (D : X.Opens) (r : Γ(X, D))
-    (ξ : Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), D)) :
+    (ξ : Γ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), D)) :
     r • ξ = (U.ι.app D r * (show Γ(U, U.ι ⁻¹ᵁ D) from ξ) :
-      Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), D)) := rfl
+      Γ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), D)) := rfl
 
 /-- **The local claim**: on an affine chart `D` on which `s = g e` and `U ∩ D = D(g)`, every
 section of `j_*𝒪_U` over `D` is in the image of some leg. -/
-theorem exists_leg_app_eq_of_chart (D : X.Opens) (hD : IsAffineOpen D) (e : Γ(F.obj.obj, D))
+theorem exists_leg_app_eq_of_chart (D : X.Opens) (hD : AlgebraicGeometry.IsAffineOpen D) (e : Γ(F.obj.obj, D))
     (g : Γ(X, D))
     (hσ : ((σ.hom.hom).val.app (op D)).hom (1 : X.presheaf.obj (op D)) = g • e)
     (hUD : U ⊓ D = X.basicOpen g)
     (ξ : Γ(U, U.ι ⁻¹ᵁ D)) :
     ∃ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, D)),
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) D η = ξ := by
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) D η = ξ := by
   have himg : U.ι ''ᵁ U.ι ⁻¹ᵁ D = X.basicOpen g := (image_preimage_ι_eq_inf U D).trans hUD
   set x : Γ(X, X.basicOpen g) :=
     X.presheaf.map (eqToHom himg.symm).op (ξ : Γ(X, U.ι ''ᵁ U.ι ⁻¹ᵁ D)) with hx
-  obtain ⟨m, y, hy⟩ := exists_eq_pow_mul_of_isAffineOpen X D hD g x
+  obtain ⟨m, y, hy⟩ := AlgebraicGeometry.exists_eq_pow_mul_of_isAffineOpen X D hD g x
   have key : U.ι.app D y = (U.ι.app D g) ^ m * ξ := by
     have h := congrArg (X.presheaf.map (eqToHom himg).op) hy
     rw [map_mul, map_pow] at h
@@ -403,12 +406,12 @@ theorem exists_leg_app_eq_of_chart (D : X.Opens) (hD : IsAffineOpen D) (e : Γ(F
   obtain ⟨b, hb⟩ := exists_unitPower_eq_pow_smul F σ D e g hσ m
   refine ⟨m, y • b, ?_⟩
   have hℓ : ∀ (r : Γ(X, D)) (t : Γ((reflexivePower F m).obj.obj, D)),
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D (r • t) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D (r • t) =
         (U.ι.app D r * @id Γ(U, U.ι ⁻¹ᵁ D)
-          (Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D t)) :=
-    fun r t => Scheme.Modules.Hom.app_smul _ r t
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D t)) :=
+    fun r t => AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ r t
   have hone : (U.ι.app D g) ^ m * @id Γ(U, U.ι ⁻¹ᵁ D)
-      (Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D b) = 1 := by
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep m) D b) = 1 := by
     rw [← map_pow, ← hℓ, ← hb, reflexivePowerPushforwardLeg_app_unitPower, map_one]
   refine (hℓ y b).trans ?_
   rw [key, mul_assoc, mul_comm ξ, ← mul_assoc, hone, one_mul]
@@ -419,7 +422,7 @@ end Legs
 
 section Assembly
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A section of a torsion free quasi-coherent module vanishing on a smaller open containing the
 generic point (whenever the larger one does) is zero. -/
 theorem eq_zero_of_presheaf_map_eq_zero (M : X.Modules) [M.IsQuasicoherent]
@@ -433,34 +436,34 @@ theorem eq_zero_of_presheaf_map_eq_zero (M : X.Modules) [M.IsQuasicoherent]
   · have := subsingleton_sections_of_notMem_genericPoint M W hg
     exact Subsingleton.elim _ _
 
-omit [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- An open containing a point of an integral scheme contains its generic point. -/
 theorem genericPoint_mem_of_mem {W : X.Opens} {x : X} (hx : x ∈ W) : genericPoint X ∈ W :=
   ((genericPoint_spec X).specializes (Set.mem_univ x)).mem_open W.isOpen hx
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A morphism of `𝒪_X`-modules commutes with restriction of sections. -/
 theorem hom_app_presheaf_map {M N : X.Modules} (φ : M ⟶ N) {W W' : X.Opens} (h : W' ≤ W)
     (t : Γ(M, W)) :
-    Scheme.Modules.Hom.app φ W' (M.presheaf.map (homOfLE h).op t) =
-      N.presheaf.map (homOfLE h).op (Scheme.Modules.Hom.app φ W t) :=
+    AlgebraicGeometry.Scheme.Modules.Hom.app φ W' (M.presheaf.map (homOfLE h).op t) =
+      N.presheaf.map (homOfLE h).op (AlgebraicGeometry.Scheme.Modules.Hom.app φ W t) :=
   PresheafOfModules.naturality_apply φ.val (homOfLE h).op t
 
 variable (U : X.Opens)
-  (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+  (hstep : ∀ n : ℕ, IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
     (reflexivePowerStep F σ n).hom.hom))
 
 /-- **The legs are injective on sections** once `U` contains the generic point. -/
 theorem reflexivePowerPushforwardLeg_app_eq_zero (hU : genericPoint X ∈ U) (n : ℕ)
     (W : X.Opens) (η : Γ((reflexivePower F n).obj.obj, W))
-    (h : Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = 0) :
+    (h : AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = 0) :
     η = 0 := by
   have h' := (reflexivePowerPushforwardLeg_app U F σ hstep n W η).symm.trans h
   have hz := (app_hom_eq_iff_eq_app_inv (reflexivePowerRestrictLegIso U F σ hstep n)
     (U.ι ⁻¹ᵁ W) _ 0).1 h'
   rw [map_zero] at hz
   have : ((reflexivePower F n).obj.obj : X.Modules).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isCoherent _
+    isQuasicoherent_of_isCoherent _
   exact eq_zero_of_presheaf_map_eq_zero (reflexivePower F n).obj.obj
     (Stacks.AlgebraicGeometry.ReflexiveModules.isTorsionFree_of_isReflexive_of_isLocallyNoetherian
       _ (isReflexive_reflexivePower F n)) (U.ι.image_preimage_le W)
@@ -471,33 +474,33 @@ of `ξ` to `D i` is the image of a section `sf i` under the `N`-th leg, then so 
 of `ξ` to `O`. -/
 private theorem exists_leg_app_eq_of_cover (hU : genericPoint X ∈ U) (N : ℕ) {ι : Type u}
     (D : ι → X.Opens) {O W : X.Opens} (hDO : ∀ i, D i ≤ O) (hcover : O ≤ iSup D) (hOW : O ≤ W)
-    (ξ : Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), W))
+    (ξ : Γ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), W))
     (sf : ∀ i, Γ((reflexivePower F N).obj.obj, D i))
-    (hsf : ∀ i, Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) (D i) (sf i) =
-      ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+    (hsf : ∀ i, AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) (D i) (sf i) =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
         (homOfLE ((hDO i).trans hOW)).op ξ) :
     ∃ η' : Γ((reflexivePower F N).obj.obj, O),
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) O η' =
-        ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) O η' =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
           (homOfLE hOW).op ξ := by
   have hPres : ∀ {A B C : X.Opens} (h₁ : A ≤ B) (h₂ : B ≤ C)
-      (z : Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), C)),
-      ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map (homOfLE h₁).op
-          (((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+      (z : Γ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), C)),
+      ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map (homOfLE h₁).op
+          (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
             (homOfLE h₂).op z) =
-        ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
           (homOfLE (h₁.trans h₂)).op z :=
       fun h₁ h₂ z => by
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
   have hlegres : ∀ (i : ι) {A : X.Opens} (hA : A ≤ D i),
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) A
-        ((Scheme.Modules.presheaf (reflexivePower F N).obj.obj).map (homOfLE hA).op (sf i)) =
-        ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep N) A
+        ((AlgebraicGeometry.Scheme.Modules.presheaf (reflexivePower F N).obj.obj).map (homOfLE hA).op (sf i)) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
           (homOfLE (hA.trans ((hDO i).trans hOW))).op ξ := fun i A hA =>
     (hom_app_presheaf_map _ hA (sf i)).trans (by rw [hsf i, hPres])
   have hcompat : TopCat.Presheaf.IsCompatible
-      (Scheme.Modules.presheaf (reflexivePower F N).obj.obj) D sf := by
+      (AlgebraicGeometry.Scheme.Modules.presheaf (reflexivePower F N).obj.obj) D sf := by
     intro i j
     apply sub_eq_zero.mp
     apply reflexivePowerPushforwardLeg_app_eq_zero F σ U hstep hU N (D i ⊓ D j)
@@ -505,11 +508,11 @@ private theorem exists_leg_app_eq_of_cover (hU : genericPoint X ∈ U) (N : ℕ)
     rw [sub_eq_zero]
     exact (hlegres i inf_le_left).trans (hlegres j inf_le_right).symm
   obtain ⟨η', hη', -⟩ := TopCat.Sheaf.existsUnique_gluing'
-    (⟨Scheme.Modules.presheaf (reflexivePower F N).obj.obj, Scheme.Modules.isSheaf _⟩ :
+    (⟨AlgebraicGeometry.Scheme.Modules.presheaf (reflexivePower F N).obj.obj, AlgebraicGeometry.Scheme.Modules.isSheaf _⟩ :
       TopCat.Sheaf Ab X) D O (fun i => homOfLE (hDO i)) hcover sf hcompat
   refine ⟨η', TopCat.Sheaf.eq_of_locally_eq'
-    (⟨((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf,
-      Scheme.Modules.isSheaf _⟩ : TopCat.Sheaf Ab X) D O (fun i => homOfLE (hDO i)) hcover _ _
+    (⟨((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf,
+      AlgebraicGeometry.Scheme.Modules.isSheaf _⟩ : TopCat.Sheaf Ab X) D O (fun i => homOfLE (hDO i)) hcover _ _
     fun i => ?_⟩
   refine (hom_app_presheaf_map _ (hDO i) η').symm.trans ?_
   refine (congrArg _ (hη' i)).trans ?_
@@ -519,9 +522,9 @@ end Assembly
 
 section Main
 
-variable [IsNormal X] [_root_.SheafOfModules.IsCoherent F.obj.obj]
+variable [IsNormal X] [Root.SheafOfModules.IsCoherent F.obj.obj]
 
-omit [IsIntegral X] [IsNormal X] [_root_.SheafOfModules.IsCoherent F.obj.obj] in
+omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [Root.SheafOfModules.IsCoherent F.obj.obj] in
 /-- The section `σ` attached to `s` evaluates, on the unit section over `Y`, to `s` over `Y`. -/
 theorem sectionObjHom_app_one (s : F.obj.obj.sections) (Y : X.Opens) :
     (((sectionObjHom F s).hom.hom).val.app (op Y)).hom (1 : X.presheaf.obj (op Y)) =
@@ -530,69 +533,69 @@ theorem sectionObjHom_app_one (s : F.obj.obj.sections) (Y : X.Opens) :
 
 /-- **If the isomorphism locus misses the generic point, the section vanishes.** -/
 theorem eval_eq_zero_of_genericPoint_notMem (s : F.obj.obj.sections) (V : X.Opens)
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hinv : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict F.obj.obj V.ι))
+      (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι))
     (hU : genericPoint X ∉ sectionIsomorphismOpen X F.obj.obj s) (Y : X.Opens) :
     s.eval (op Y) = 0 := by
   have hgV : genericPoint X ∈ V := genericPoint_mem_of_two_le_codimension_compl V hV
   obtain ⟨D, -, hgD, -, e, g, hse, hloc⟩ :=
     exists_chart F.obj.obj s V hinv hgV (N := ⊤) trivial
   have hg0 : g = 0 := by
-    rw [← basicOpen_eq_bot_iff]
+    rw [← AlgebraicGeometry.basicOpen_eq_bot_iff]
     refine eq_bot_iff.mpr fun x hx => ?_
     have hxU := (hloc x (X.basicOpen_le g hx)).2 hx
     exact (hU (genericPoint_mem_of_mem (W := sectionIsomorphismOpen X F.obj.obj s) hxU)).elim
   have hsD : s.eval (op D) = 0 := by
     rw [hse, hg0]
     exact zero_smul _ e
-  have : (F.obj.obj : X.Modules).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have : (F.obj.obj : X.Modules).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   refine eq_zero_of_presheaf_map_eq_zero F.obj.obj
     (Stacks.AlgebraicGeometry.ReflexiveModules.isTorsionFree_of_isReflexive_of_isLocallyNoetherian
       _ F.property) (inf_le_left : Y ⊓ D ≤ Y) (fun hgY => ⟨hgY, hgD⟩) _ ?_
-  have h1 : (Scheme.Modules.presheaf F.obj.obj).map (homOfLE (inf_le_left : Y ⊓ D ≤ Y)).op
+  have h1 : (AlgebraicGeometry.Scheme.Modules.presheaf F.obj.obj).map (homOfLE (inf_le_left : Y ⊓ D ≤ Y)).op
       (s.eval (op Y)) = s.eval (op (Y ⊓ D)) := PresheafOfModules.sections_property s _
-  have h2 : (Scheme.Modules.presheaf F.obj.obj).map (homOfLE (inf_le_right : Y ⊓ D ≤ D)).op
+  have h2 : (AlgebraicGeometry.Scheme.Modules.presheaf F.obj.obj).map (homOfLE (inf_le_right : Y ⊓ D ≤ D)).op
       (s.eval (op D)) = s.eval (op (Y ⊓ D)) := PresheafOfModules.sections_property s _
   exact h1.trans (h2.symm.trans (by rw [hsD]; exact map_zero _))
 
-omit [IsNormal X] [_root_.SheafOfModules.IsCoherent F.obj.obj] in
+omit [IsNormal X] [Root.SheafOfModules.IsCoherent F.obj.obj] in
 /-- **The kernel condition**: a section killed by a leg is killed by a transition map. -/
 theorem exists_map_app_eq_zero_of_leg_app_eq_zero (U : X.Opens)
-    (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+    (hstep : ∀ n : ℕ, IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (reflexivePowerStep F σ n).hom.hom))
     (hzero : genericPoint X ∉ U → ∀ Y : X.Opens,
       ((σ.hom.hom).val.app (op Y)).hom (1 : X.presheaf.obj (op Y)) =
         (0 : Γ(X, Y)) • (0 : Γ(F.obj.obj, Y)))
     (W : X.Opens) (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W))
-    (h : Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = 0) :
+    (h : AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = 0) :
     ∃ (m : ℕ) (hm : n ≤ m),
-      Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE hm)) W η = 0 := by
+      AlgebraicGeometry.Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE hm)) W η = 0 := by
   by_cases hgU : genericPoint X ∈ U
   · refine ⟨n, le_rfl, ?_⟩
     rw [reflexivePowerPushforwardLeg_app_eq_zero F σ U hstep hgU n W η h]
     exact map_zero _
   · obtain ⟨b', hb'⟩ := exists_step_app_eq_smul F σ n W 0 0 (hzero hgU W) η
-    exact ⟨n + 1, n.le_add_right 1, (congrArg (fun φ => Scheme.Modules.Hom.app φ W η)
+    exact ⟨n + 1, n.le_add_right 1, (congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ W η)
       (reflexivePowerModules_map_succ F σ n)).trans (hb'.trans (zero_smul _ _))⟩
 
-omit [_root_.SheafOfModules.IsCoherent F.obj.obj] in
+omit [Root.SheafOfModules.IsCoherent F.obj.obj] in
 /-- **The surjectivity condition** over an affine open `W`: given affine charts on which
 `σ(1) = g e` and `U ∩ D = D(g)` near every point of an open `V` whose complement has codimension at
 least two, every section of `j_*𝒪_U` over `W` is in the image of some leg. -/
 theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
-    (hstep : ∀ n : ℕ, IsIso ((Scheme.Modules.restrictFunctor U.ι).map
+    (hstep : ∀ n : ℕ, IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
       (reflexivePowerStep F σ n).hom.hom))
     (V : X.Opens)
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
-    (hchart : ∀ y ∈ V, ∀ N : X.Opens, y ∈ N → ∃ D : X.Opens, IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
+    (hchart : ∀ y ∈ V, ∀ N : X.Opens, y ∈ N → ∃ D : X.Opens, AlgebraicGeometry.IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧
       ∃ (e : Γ(F.obj.obj, D)) (g : Γ(X, D)),
         ((σ.hom.hom).val.app (op D)).hom (1 : X.presheaf.obj (op D)) = g • e ∧
           U ⊓ D = X.basicOpen g)
-    (W : X.Opens) (hW : IsAffineOpen W)
-    (ξ : Γ((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), W)) :
+    (W : X.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
+    (ξ : Γ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme), W)) :
     ∃ (n : ℕ) (η : Γ((reflexivePower F n).obj.obj, W)),
-      Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = ξ := by
+      AlgebraicGeometry.Scheme.Modules.Hom.app (reflexivePowerPushforwardLeg U F σ hstep n) W η = ξ := by
   by_cases hg : genericPoint X ∈ U.ι ''ᵁ U.ι ⁻¹ᵁ W
   swap
   · have : Subsingleton Γ(unitModule X, U.ι ''ᵁ U.ι ⁻¹ᵁ W) :=
@@ -601,8 +604,8 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
   rw [image_preimage_ι_eq_inf] at hg
   obtain ⟨hgU, hgW⟩ := hg
   have hgV : genericPoint X ∈ V := genericPoint_mem_of_two_le_codimension_compl V hV
-  have : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
-  have hN := noetherianSpace_of_isAffineOpen W hW
+  have : IsNoetherianRing Γ(X, W) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+  have hN := AlgebraicGeometry.noetherianSpace_of_isAffineOpen W hW
   have hc : IsCompact ((V ⊓ W : X.Opens) : Set X) := by
     rw [Opens.coe_inf, Set.inter_comm, ← Subtype.image_preimage_coe]
     exact (@NoetherianSpace.isCompact _ _ hN _).image continuous_subtypeVal
@@ -611,7 +614,7 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
   have hDW : ∀ y, D y ≤ W := fun y => (hDle y).trans inf_le_right
   choose nn ηη hηη using fun y => exists_leg_app_eq_of_chart F σ U hstep (D y) (hDaff y) (e y)
     (g y) (hσ y) (hUD y)
-    (((Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
+    (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (unitModule U.toScheme)).presheaf.map
       (homOfLE (hDW y)).op ξ)
   obtain ⟨t, ht⟩ := hc.elim_finite_subcover (fun y : {y : X // y ∈ V ⊓ W} => (D y : Set X))
     (fun y => (D y).isOpen) (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hyD _⟩)
@@ -622,7 +625,7 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
     exact Opens.mem_iSup.mpr ⟨⟨i, hi⟩, hxi⟩
   obtain ⟨η', hleg'⟩ := exists_leg_app_eq_of_cover F σ U hstep hgU N (fun i : t => D i.val)
     (fun i => hDle i.val) hcover inf_le_right ξ
-    (fun i => Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (hle i))) (D i.val)
+    (fun i => AlgebraicGeometry.Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (hle i))) (D i.val)
       (ηη i.val))
     fun i => (leg_app_map F σ U hstep (hle i) _ _).trans (hηη i.val)
   obtain ⟨η, hη⟩ := (bijective_resF_inf_of_two_le_codimension V hV
@@ -631,8 +634,8 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
   have : Nonempty (U.ι ''ᵁ U.ι ⁻¹ᵁ (V ⊓ W)) := ⟨⟨genericPoint X, by
     rw [image_preimage_ι_eq_inf]
     exact ⟨hgU, hgV, hgW⟩⟩⟩
-  apply map_injective_of_isIntegral (X := X)
-    (homOfLE (Scheme.Hom.image_mono _ (Scheme.Hom.preimage_mono _ inf_le_right)) :
+  apply AlgebraicGeometry.map_injective_of_isIntegral (X := X)
+    (homOfLE (AlgebraicGeometry.Scheme.Hom.image_mono _ (AlgebraicGeometry.Scheme.Hom.preimage_mono _ inf_le_right)) :
       U.ι ''ᵁ U.ι ⁻¹ᵁ (V ⊓ W) ⟶ U.ι ''ᵁ U.ι ⁻¹ᵁ W)
   refine Eq.trans ?_ (hleg'.trans ?_)
   · refine Eq.trans ?_ ((hom_app_presheaf_map (reflexivePowerPushforwardLeg U F σ hstep N)
@@ -644,11 +647,11 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
 codimension at least two and on which `ℱ` is invertible. -/
 theorem nonempty_isColimit_sectionIsomorphismOpenCocone_of_codimTwo (s : F.obj.obj.sections)
     (V : X.Opens)
-    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hV : ∀ x : X, x ∉ V → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (hinv : SheafOfModules.IsInvertible V.toScheme.sheaf.obj V.toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict F.obj.obj V.ι)) :
+      (AlgebraicGeometry.Scheme.Modules.restrict F.obj.obj V.ι)) :
     Nonempty (IsColimit (sectionIsomorphismOpenCocone F s)) := by
-  have hchart : ∀ y ∈ V, ∀ N : X.Opens, y ∈ N → ∃ D : X.Opens, IsAffineOpen D ∧ y ∈ D ∧
+  have hchart : ∀ y ∈ V, ∀ N : X.Opens, y ∈ N → ∃ D : X.Opens, AlgebraicGeometry.IsAffineOpen D ∧ y ∈ D ∧
       D ≤ N ∧ ∃ (e : Γ(F.obj.obj, D)) (g : Γ(X, D)),
         (((sectionObjHom F s).hom.hom).val.app (op D)).hom (1 : X.presheaf.obj (op D)) =
           g • e ∧ sectionIsomorphismOpen X F.obj.obj s ⊓ D = X.basicOpen g := by
@@ -699,3 +702,4 @@ theorem isOpen_sectionIsomorphismLocus_and_nonempty_isColimit (F : RankOneReflex
 end Tag
 
 end AlgebraicGeometry.CoherentReflexive
+end Stacks

@@ -45,9 +45,10 @@ solvability of the recurrence `aₙ - f aₙ₊₁ = bₙ` in
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -255,3 +256,4 @@ theorem isDerivedComplete_of_isPseudoCoherent
 end
 
 end
+end Stacks

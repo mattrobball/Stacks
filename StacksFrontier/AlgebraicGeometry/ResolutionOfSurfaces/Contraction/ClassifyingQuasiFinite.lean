@@ -37,25 +37,27 @@ is quasi-finite.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On a curve presented as the projective line, a proper specialization starts at the generic
 point and ends at a closed point.** Let `D` cut out a closed subscheme isomorphic to `𝐏¹_k`, and
 let `a ⤳ b` be distinct points of its support. Then `a` specializes to every point of the
 support, and `b` is a closed point of `X`. -/
 @[ega "II 7.4.3" "special case"]
-public theorem specializes_and_isClosed_singleton_of_iso_projectiveLineProj {X : Scheme.{u}}
+public theorem specializes_and_isClosed_singleton_of_iso_projectiveLineProj {X : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
     {a b : X} (ha : a ∈ (D.support : Set X)) (hb : b ∈ (D.support : Set X)) (hab : a ⤳ b)
     (hne : a ≠ b) :
     (∀ z ∈ (D.support : Set X), a ⤳ z) ∧ IsClosed ({b} : Set X) := by
-  have : IsIntegral D.subscheme := isIntegral_subscheme_of_iso_projectiveLineProj D k e
+  have : AlgebraicGeometry.IsIntegral D.subscheme := isIntegral_subscheme_of_iso_projectiveLineProj D k e
   have hdim : topologicalKrullDim D.subscheme ≤ 1 := by
     rw [← IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph,
       Stacks.ProjectiveSpace.topologicalKrullDim_proj_fin k (r := 2) two_pos]
@@ -88,11 +90,11 @@ public theorem specializes_and_isClosed_singleton_of_iso_projectiveLineProj {X :
 
 /-- **A chain of two proper generizations bounds the dimension of the local ring from below.**
 If `a ⤳ b ⤳ w` are three distinct points of a scheme, then `dim 𝒪_{X,w} ≥ 2`. -/
-public theorem two_le_ringKrullDim_stalk_of_specializes {X : Scheme.{u}} {a b w : X}
+public theorem two_le_ringKrullDim_stalk_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {a b w : X}
     (hab : a ⤳ b) (hbw : b ⤳ w) (hab' : a ≠ b) (hbw' : b ≠ w) :
     2 ≤ ringKrullDim (X.presheaf.stalk w) := by
   have hrange : ∀ z, z ⤳ w → ∃ q, X.fromSpecStalk w q = z := fun z hz ↦ by
-    rw [← Set.mem_range, Scheme.range_fromSpecStalk]
+    rw [← Set.mem_range, AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hz
   obtain ⟨qa, rfl⟩ := hrange a (hab.trans hbw)
   obtain ⟨qb, rfl⟩ := hrange b hbw
@@ -105,7 +107,7 @@ public theorem two_le_ringKrullDim_stalk_of_specializes {X : Scheme.{u}} {a b w 
     ((PrimeSpectrum.le_iff_specializes _ _).mpr (IsLocalRing.specializes_closedPoint _))
     fun h ↦ hbw' (by
       rw [show qb = IsLocalRing.closedPoint (X.presheaf.stalk w) from h]
-      exact Scheme.fromSpecStalk_closedPoint)
+      exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
   let p : LTSeries (PrimeSpectrum (X.presheaf.stalk w)) :=
     RelSeries.fromListIsChain [qa, qb, IsLocalRing.closedPoint _] (List.cons_ne_nil _ _)
       (List.IsChain.cons_cons hqab (List.isChain_pair.mpr hqb))
@@ -116,21 +118,21 @@ public theorem two_le_ringKrullDim_stalk_of_specializes {X : Scheme.{u}} {a b w 
 Let `y` be a closed point of a Noetherian scheme `Y` with `dim 𝒪_{Y,y} = 2`, and suppose the
 blowup morphism `b` of the reduced point `{y}` is surjective. Then for every point `w` of the
 blowup there is a point `w' ≠ w` of the blowup over `y`. -/
-public theorem exists_ne_blowUpToBase_eq_of_ringKrullDim_eq_two {Y : Scheme.{u}}
-    [IsNoetherian Y] (y : Y) (hy : IsClosed ({y} : Set Y))
+public theorem exists_ne_blowUpToBase_eq_of_ringKrullDim_eq_two {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian Y] (y : Y) (hy : IsClosed ({y} : Set Y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (hsurj : Function.Surjective (blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base)
-    (w : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :
-    ∃ w' : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w' = y ∧
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).base)
+    (w : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :
+    ∃ w' : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w' = y ∧
         w' ≠ w := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) with hI
-  have : IsNoetherian (blowUp I) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp I
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) with hI
+  have : AlgebraicGeometry.IsNoetherian (blowUp I) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp I
   have hsupp : ((exceptionalIdeal I).support : Set (blowUp I)) =
       (blowUpToBase I).base ⁻¹' {y} := by
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage, hI,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage, hI,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   obtain ⟨l, hl⟩ : ∃ l : LTSeries (PrimeSpectrum (Y.presheaf.stalk y)), l.length = 2 := by
     apply (Order.le_krullDim_iff (n := 2)).mp
@@ -150,7 +152,7 @@ public theorem exists_ne_blowUpToBase_eq_of_ringKrullDim_eq_two {Y : Scheme.{u}}
       fun h' ↦ h.ne (hinj h')⟩
   obtain ⟨hy01, hy01'⟩ := key _ _ h01
   obtain ⟨hy1, hy1'⟩ := key _ _ h1c
-  rw [Scheme.fromSpecStalk_closedPoint] at hy1 hy1'
+  rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at hy1 hy1'
   set y₀ := Y.fromSpecStalk y (l 0)
   set y₁ := Y.fromSpecStalk y (l 1)
   have hspec := (blowUpToBase I).isClosedMap.specializingMap
@@ -177,12 +179,12 @@ public theorem exists_ne_blowUpToBase_eq_of_ringKrullDim_eq_two {Y : Scheme.{u}}
 the blowup named. This is
 `AlgebraicGeometry.exists_quasiFiniteAt_blowUpClassifying_of_steinSetup` for an ideal sheaf `I`
 equal to the vanishing ideal of `{y}`. -/
-public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y : Scheme.{u}}
+public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {k : Type u} [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+    (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y))
     (hy : IsClosed ({y} : Set Y)) (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (I : Y.IdealSheafData)
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))
     (g : X ⟶ blowUp I) (hg : g ≫ blowUpToBase I = f) (w : blowUp I)
     (hw : blowUpToBase I w = y) :
     ∃ x : X, g.base x = w ∧ g.QuasiFiniteAt x := by
@@ -190,10 +192,10 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
   have := hsetup.isProper
   have := hsetup.isIso_c
   have := hsetup.geometricallyConnected
-  have : IsProper (g ≫ blowUpToBase I) := hg ▸ inferInstance
-  have : IsProper g := .of_comp g (blowUpToBase I)
+  have : AlgebraicGeometry.IsProper (g ≫ blowUpToBase I) := hg ▸ inferInstance
+  have : AlgebraicGeometry.IsProper g := .of_comp g (blowUpToBase I)
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hsetup.base_eq
   have hbg : ∀ x : X, blowUpToBase I (g x) = f x := fun x ↦ by rw [← hg]; rfl
   obtain ⟨W, hWc⟩ : ∃ W : Y.Opens, (W : Set Y) = ({y} : Set Y)ᶜ :=
     ⟨⟨{y}ᶜ, hy.isOpen_compl⟩, rfl⟩
@@ -204,9 +206,9 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
   have hrange : ((blowUpToBase I ⁻¹ᵁ W : (blowUp I).Opens) : Set (blowUp I)) ⊆
       Set.range g.base := by
     intro v hv
-    obtain ⟨x', hx'⟩ := (Scheme.homeoOfIso (asIso (g ∣_ (blowUpToBase I ⁻¹ᵁ W)))).surjective
+    obtain ⟨x', hx'⟩ := (AlgebraicGeometry.Scheme.homeoOfIso (asIso (g ∣_ (blowUpToBase I ⁻¹ᵁ W)))).surjective
       ⟨v, hv⟩
-    exact ⟨x'.val, (morphismRestrict_base_coe g _ x').symm.trans (congrArg Subtype.val hx')⟩
+    exact ⟨x'.val, (AlgebraicGeometry.morphismRestrict_base_coe g _ x').symm.trans (congrArg Subtype.val hx')⟩
   have hgenW : genericPoints (blowUp I) ⊆
       ((blowUpToBase I ⁻¹ᵁ W : (blowUp I).Opens) : Set (blowUp I)) := fun v hv ↦ by
     have hv' : blowUpToBase I v ≠ y :=
@@ -249,11 +251,11 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
   refine ⟨x, hx, ?_⟩
   have hι : ∀ p : g.fiber (g x), g (g.fiberι (g x) p) = w := fun p ↦ by
     have : g.fiberι (g x) p ∈ Set.range (g.fiberι (g x)) := ⟨p, rfl⟩
-    rw [Scheme.Hom.range_fiberι] at this
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι] at this
     exact this.trans hx
   have hinj : Function.Injective (g.fiberι (g x)) := fun p q h ↦
     (g.fiberHomeo (g x)).injective (Subtype.ext (by
-      rw [Scheme.Hom.fiberHomeo_apply, Scheme.Hom.fiberHomeo_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply]
       exact h))
   have key : ∀ p q : g.fiber (g x), p ⤳ q → p = q := fun p q hpq ↦
     hinj (hP _ _ (hι p) (hι q) (hpq.map (g.fiberι (g x)).continuous))
@@ -268,19 +270,19 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
 /-- **The classifying morphism is quasi-finite over the exceptional curve.** In the Stein case
 of [Stacks, Tag 0C2L], with `𝒪_{Y,y}` of dimension two, the morphism `g : X ⟶ Bl_y Y` over `f`
 is quasi-finite at some point over each point of the exceptional curve of the blowup. -/
-public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup {X Y : Scheme.{u}}
+public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup {X Y : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {k : Type u} [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+    (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y))
     (hy : IsClosed ({y} : Set Y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (g : X ⟶ AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
     (hg : g ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
     ∀ w : AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)),
       AlgebraicGeometry.blowUpToBase
-          (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
+          (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
         ∃ x : X, g.base x = w ∧ g.QuasiFiniteAt x :=
   fun w hw ↦ exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq e f y hsetup hy hdim _
     rfl g hg w hw
@@ -288,3 +290,4 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup {X Y : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

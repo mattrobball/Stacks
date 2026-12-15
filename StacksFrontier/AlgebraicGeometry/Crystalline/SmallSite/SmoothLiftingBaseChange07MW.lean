@@ -46,6 +46,7 @@ proved here; no tag attribute is placed.
 * [Stacks Project, Proposition 60.23.1, Tag 07LM](https://stacks.math.columbia.edu/tag/07LM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,12 +59,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers Simplicial
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
+open scoped _root_.Crystalline
 
 open AffineConnection
 
@@ -120,7 +122,7 @@ crystal in quasi-coherent modules is a quasi-isomorphism**, for `p^{N+e} = 0` in
 square of comparisons the reduction at `T(0)_e` and at `Y` are isomorphisms and the base change
 along `a` is a quasi-isomorphism ([Stacks, Lemma 60.21.4, Tag 07LH]). -/
 theorem quasiIso_affineDeRhamSectionsMap_levelAffineHom (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0) :
     QuasiIso (affineDeRhamSectionsMap Fc.property.1 (T.levelAffineHom e he)) := by
   have := isIso_levelZeroDeRhamComplexHom T.primeNilpotentX T.prime_nilpotent Fc hpe
@@ -136,7 +138,7 @@ theorem quasiIso_affineDeRhamSectionsMap_levelAffineHom (e : ℕ) (he : T.levelB
 has `p^{N+e} = 0` in `E(0)`, `p` being nilpotent there. -/
 theorem exists_levelBound_pow_eq_zero :
     ∃ e₀, ∀ e ≥ e₀, T.levelBound ≤ e ∧
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) : ℕ) :
         wsEnvelope T.primeNilpotentX 0) = 0 := by
   obtain ⟨k, hk⟩ := exists_pow_eq_zero_wsEnvelope T.primeNilpotentX T.prime_nilpotent 0
   refine ⟨max T.levelBound k, fun e he ↦ ⟨le_trans (le_max_left _ _) he, ?_⟩⟩
@@ -148,8 +150,8 @@ variable {F : SheafOfModules.{u} (structureSheaf S)}
 /-- **The restriction `K^•(T(0)_e) → K^•(Y)` of the de Rham complex `K = ℱ ⊗ Ω^•_{X/S}` of a
 crystal in quasi-coherent modules along `ψ : (X, Y, γ) ⟶ T(0)_e` is a quasi-isomorphism**, for
 every level with `p^{N+e} = 0` in `E(0)`. -/
-theorem quasiIso_levelRestriction (hF : F.IsQuasicoherentOnSite) (e : ℕ) (he : T.levelBound ≤ e)
-    (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S T.primeNilpotentX) + e) :
+theorem quasiIso_levelRestriction (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (e : ℕ) (he : T.levelBound ≤ e)
+    (hpe : ((S.p ^ (uniformLevel (affineSituation S T.primeNilpotentX) + e) :
       ℕ) : wsEnvelope T.primeNilpotentX 0) = 0) :
     QuasiIso ((NatTrans.mapHomologicalComplex (Functor.whiskerLeft
       (sheafToPresheaf (smallTopology S) AddCommGrpCat.{u + 1})
@@ -162,7 +164,7 @@ theorem quasiIso_levelRestriction (hF : F.IsQuasicoherentOnSite) (e : ℕ) (he :
 /-- **For every large `e` there is a morphism `ψ : (X, Y, γ) ⟶ T(0)_e` along which the
 restriction of the de Rham complex of a crystal in quasi-coherent modules is a
 quasi-isomorphism.** -/
-theorem exists_quasiIso_levelRestriction (hF : F.IsQuasicoherentOnSite) :
+theorem exists_quasiIso_levelRestriction (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ e₀, ∀ e ≥ e₀, ∃ ψ : T.crystallineThickening ⟶ levelObj T.primeNilpotentX 0 e,
       QuasiIso ((NatTrans.mapHomologicalComplex (Functor.whiskerLeft
         (sheafToPresheaf (smallTopology S) AddCommGrpCat.{u + 1})
@@ -175,3 +177,4 @@ theorem exists_quasiIso_levelRestriction (hF : F.IsQuasicoherentOnSite) :
 end Crystalline.GlobalCrystallineSituation.SmallSite.Situation07MW
 
 end
+end Stacks

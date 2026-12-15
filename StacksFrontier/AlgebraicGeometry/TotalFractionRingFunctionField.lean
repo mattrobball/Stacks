@@ -35,24 +35,26 @@ scheme, which is the statement that codimension is computed in any open neighbou
 * [Stacks Project, Tag 02RJ](https://stacks.math.columbia.edu/tag/02RJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order
+open _root_.CategoryTheory _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coheight of a point of an open subscheme is its coheight in the ambient scheme. -/
-theorem Scheme.coheight_opens {T : Scheme.{u}} (W : T.Opens) (w : W.toScheme) :
+theorem Scheme.coheight_opens {T : AlgebraicGeometry.Scheme.{u}} (W : T.Opens) (w : W.toScheme) :
     coheight (W.ι.base w) = coheight w :=
   Topology.IsOpenEmbedding.coheight_eq (x := w) W.ι.base W.ι.isOpenEmbedding
 
 /-- The map from the total ring of fractions of the global sections of an integral affine scheme
 to its function field: the germ at a point carries nonzerodivisors of the global sections to
 nonzerodivisors of the local ring there, which become invertible in the function field. -/
-noncomputable def Scheme.totalFractionRingToFunctionField (T : Scheme.{u}) [IsAffine T]
+noncomputable def Scheme.totalFractionRingToFunctionField (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     [AlgebraicGeometry.IsIntegral T] (t : T) :
     FractionRing Γ(T, ⊤) →+* ↥T.functionField :=
   IsLocalization.lift (M := (Γ(T, ⊤))⁰)
@@ -60,15 +62,15 @@ noncomputable def Scheme.totalFractionRingToFunctionField (T : Scheme.{u}) [IsAf
       (T.presheaf.germ ⊤ t trivial).hom)
     (fun y => IsLocalization.map_units (M := (↥(T.presheaf.stalk t))⁰) ↥T.functionField
       ⟨(T.presheaf.germ ⊤ t trivial) (y : Γ(T, ⊤)),
-        T.nonZeroDivisors_le_comap_germ_top t y.property⟩)
+        (nonZeroDivisors_le_comap_germ_top T t y.property)⟩)
 
 /-- On the image of a global section `a`, `Scheme.totalFractionRingToFunctionField` is the germ
 of `a` at `t` followed by the algebra map from the stalk at `t` to the function field. -/
 @[simp]
-theorem Scheme.totalFractionRingToFunctionField_algebraMap (T : Scheme.{u}) [IsAffine T]
+theorem Scheme.totalFractionRingToFunctionField_algebraMap (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     [AlgebraicGeometry.IsIntegral T] (t : T) (a : Γ(T, ⊤)) :
-    T.totalFractionRingToFunctionField t
-        (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)) a) =
+    (totalFractionRingToFunctionField T t
+        (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤)) a)) =
       algebraMap ↥(T.presheaf.stalk t) ↥T.functionField
         ((T.presheaf.germ ⊤ t trivial) a) :=
   IsLocalization.lift_eq _ a
@@ -76,3 +78,4 @@ theorem Scheme.totalFractionRingToFunctionField_algebraMap (T : Scheme.{u}) [IsA
 end AlgebraicGeometry
 
 end
+end Stacks

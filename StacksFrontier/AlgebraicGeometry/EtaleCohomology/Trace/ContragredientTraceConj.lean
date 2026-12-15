@@ -82,14 +82,14 @@ public theorem roots_map_charpoly_inv (ι : E →+* ℂ) {A : Matrix n n E} (hA 
   have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).1 hA
   have h0 : (A.charpoly.map ι).coeff 0 ≠ 0 := by
     rw [coeff_map]
-    refine (map_ne_zero ι).2 fun h => hdet.ne_zero ?_
+    refine (_root_.map_ne_zero ι).2 fun h => hdet.ne_zero ?_
     rw [Matrix.det_eq_sign_charpoly_coeff, h, mul_zero]
   have hdeg : (A.charpoly.map ι).natDegree = A.charpoly.natDegree :=
     natDegree_map ι
   have hrev : Polynomial.map ι A.charpoly.reverse = (A.charpoly.map ι).reverse := by
     rw [reverse, reverse, hdeg, reflect_map]
   have hc : ((-1) ^ Fintype.card n * ι (Ring.inverse A.det)) ≠ 0 := by
-    refine mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) ((map_ne_zero ι).2 ?_)
+    refine mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)) ((_root_.map_ne_zero ι).2 ?_)
     rw [Ring.inverse_of_isUnit hdet]
     exact (hdet.unit⁻¹).ne_zero
   rw [Matrix.charpoly_inv A hA, ← Matrix.reverse_charpoly, Polynomial.map_mul, Polynomial.map_mul,

@@ -104,10 +104,11 @@ transition homomorphism of the bimodules lands in a left restriction along the i
   algebras and [Tag 09JG](https://stacks.math.columbia.edu/tag/09JG) the graded opposite algebra.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -190,8 +191,8 @@ homomorphism of differential graded algebras is in particular a homomorphism of 
 def absBaseBimoduleHom {A₁ A₂ : DifferentialGradedAlgebra.{u, u} R} (σ : A₂.Hom A₁)
     {P₁ : Bimodule A₁ B} {P₂ : Bimodule A₂ B} (g : P₂ ⟶ Bimodule.restrictLeft σ P₁) :
     absBaseBimodule A₂ B P₂ ⟶
-      Bimodule.restrictLeft (Hom.id (degreeZero R R)) (absBaseBimodule A₁ B P₁) :=
-  Bimodule.restrictLeftHomOfSquare σ (Hom.id (degreeZero R R)) (baseHom A₁)
+      Bimodule.restrictLeft (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R)) (absBaseBimodule A₁ B P₁) :=
+  Bimodule.restrictLeftHomOfSquare σ (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R)) (baseHom A₁)
     (baseHom A₂) (fun s => σ.toAlgebraHom.commutes s) g
 
 /-- Reading a semilinear homomorphism over the base ring in degree zero does not change its
@@ -208,9 +209,9 @@ leaving it alone, so this homomorphism is not `𝟙`; it is
 `DifferentialGradedModule.restrictedRegularHomRestrict` for the square in which every side is an
 identity or the structure map `DifferentialGradedAlgebra.baseHom`. -/
 def absBaseIdTransitionHom :
-    absBaseSource C ⟶ restrictScalars (Hom.id (degreeZero R R)) (absBaseSource C) :=
-  restrictedRegularHomRestrict (baseHom C) (Hom.id (degreeZero R R))
-    (baseHom C) (Hom.id C) fun _ => rfl
+    absBaseSource C ⟶ restrictScalars (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R)) (absBaseSource C) :=
+  restrictedRegularHomRestrict (baseHom C) (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
+    (baseHom C) (Stacks.DifferentialGradedAlgebra.Hom.id C) fun _ => rfl
 
 /-- The transition homomorphism of the constant tower is the identity on elements. -/
 theorem absBaseIdTransitionHom_apply (c : C.A) : (absBaseIdTransitionHom C).toFun c = c := rfl
@@ -314,7 +315,7 @@ theorem oppBaseBalance_ladder (B C : DifferentialGradedAlgebra.{u, u} R)
       (oppBaseBalanceIso A₂ B C P₂).hom ≫
         ((tensorCompFunctor (absBaseBimodule (oppAlgebra A₂) B P₂)).map
               (absBaseIdTransitionHom C) ≫
-            (tensorCompNatTransOfSemilinear (Hom.id (degreeZero R R))
+            (tensorCompNatTransOfSemilinear (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
                 (absBaseBimodule (oppAlgebra A₂) B P₂) (absBaseBimodule (oppAlgebra A₁) B P₁)
                 (absBaseBimoduleHom B σ g)).app (absBaseSource C)) := by
   have key : (oppBaseBalanceIso A₂ B C P₂).inv ≫
@@ -322,7 +323,7 @@ theorem oppBaseBalance_ladder (B C : DifferentialGradedAlgebra.{u, u} R)
           (tensorCompNatTransOfSemilinear σ P₂ P₁ g).app (oppLeftSource A₁ C)) =
       ((tensorCompFunctor (absBaseBimodule (oppAlgebra A₂) B P₂)).map
             (absBaseIdTransitionHom C) ≫
-          (tensorCompNatTransOfSemilinear (Hom.id (degreeZero R R))
+          (tensorCompNatTransOfSemilinear (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
               (absBaseBimodule (oppAlgebra A₂) B P₂) (absBaseBimodule (oppAlgebra A₁) B P₁)
               (absBaseBimoduleHom B σ g)).app (absBaseSource C)) ≫
         (oppBaseBalanceIso A₁ B C P₁).inv := by
@@ -337,7 +338,7 @@ theorem oppBaseBalance_ladder (B C : DifferentialGradedAlgebra.{u, u} R)
         (((1 : (oppAlgebra A₂).A) ᵍ⊗ₜ[R] c : (oppAlgebra A₂).grading ᵍ⊗[R] C.grading)))) y
     have hRa := tensorCompFunctor_map_pure' (absBaseBimodule (oppAlgebra A₂) B P₂)
       (absBaseIdTransitionHom C) c y
-    have hRb := tensorCompNatTransOfSemilinear_app_pure (Hom.id (degreeZero R R))
+    have hRb := tensorCompNatTransOfSemilinear_app_pure (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
       (absBaseBimodule (oppAlgebra A₂) B P₂) (absBaseBimodule (oppAlgebra A₁) B P₁)
       (absBaseBimoduleHom B σ g) (absBaseSource C) c y
     have hRc := oppBaseBalanceIso_inv_pure A₁ B C P₁ c (g.rightHom.toFun y)
@@ -358,7 +359,7 @@ theorem oppBaseBalance_ladder (B C : DifferentialGradedAlgebra.{u, u} R)
             (oppLeftSource A₁ C)).toFun z) hLb) hLc)
     have hR : (((tensorCompFunctor (absBaseBimodule (oppAlgebra A₂) B P₂)).map
             (absBaseIdTransitionHom C) ≫
-          (tensorCompNatTransOfSemilinear (Hom.id (degreeZero R R))
+          (tensorCompNatTransOfSemilinear (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
               (absBaseBimodule (oppAlgebra A₂) B P₂) (absBaseBimodule (oppAlgebra A₁) B P₁)
               (absBaseBimoduleHom B σ g)).app (absBaseSource C)) ≫
           (oppBaseBalanceIso A₁ B C P₁).inv).toFun
@@ -370,7 +371,7 @@ theorem oppBaseBalance_ladder (B C : DifferentialGradedAlgebra.{u, u} R)
           (g.rightHom.toFun y) :=
       Eq.trans (congrArg (oppBaseBalanceIso A₁ B C P₁).inv.toFun
         (Eq.trans (congrArg
-          (fun z => ((tensorCompNatTransOfSemilinear (Hom.id (degreeZero R R))
+          (fun z => ((tensorCompNatTransOfSemilinear (Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
             (absBaseBimodule (oppAlgebra A₂) B P₂) (absBaseBimodule (oppAlgebra A₁) B P₁)
             (absBaseBimoduleHom B σ g)).app (absBaseSource C)).toFun z) hRa) hRb)) hRc
     refine hL.trans (Eq.trans (congrArg
@@ -426,7 +427,7 @@ This is the tower that `Koszul.powBaseTensorDerivedTensorTower` is compared to i
 plain tower is `k ↦ P_k ⊗_R K_t`, with the module `K_t` constant. -/
 def powBaseDegreeZeroDerivedTensorTower : DerivedTensorTower B :=
   DerivedTensorTower.ofSemilinear (fun _ => degreeZero R R)
-    (fun _ => Hom.id (degreeZero R R))
+    (fun _ => Stacks.DifferentialGradedAlgebra.Hom.id (degreeZero R R))
     (fun k => absBaseBimodule (oppAlgebra (powAlgebra f (b + k))) B (bimod k))
     (fun k => absBaseBimoduleHom B (powSuccTransition f hb k) (bimodTrans k))
     (fun _ => baseModule (seqDual fun i => f i ^ t))
@@ -486,3 +487,4 @@ theorem powBaseTensorBalanceObjIso_ladder (k : ℕ) :
 end Koszul
 
 end
+end Stacks

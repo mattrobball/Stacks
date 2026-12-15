@@ -160,15 +160,17 @@ does not unfold at instance transparency, so an instance about `toposHom` is not
 * [Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison as a morphism of ringed topoi -/
 
@@ -179,7 +181,7 @@ into the pushforward, and that is an isomorphism of presheaves because each of i
 
 Its underlying morphism is `AlgebraicGeometry.SmallZariski.commStructureMap` on the nose. -/
 def commStructureIsoSheaf :
-    S.zariskiRingedSite.O ≅
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).O ≅
       ((opensToSmallZariski B S hS).sheafPushforwardContinuous CommRingCat.{u}
         (Opens.grothendieckTopology ↥S) (topology B S hS)).obj
           (smallZariskiRingedSite B S hS).O :=
@@ -196,7 +198,7 @@ topoi** in the sense of Stacks 01D3 (2): the associated morphism of ringed topoi
 `AlgebraicGeometry.SmallZariski.toOpensRingedSiteHom`. -/
 abbrev toOpensRingedToposHom :
     RingedToposHom (smallZariskiRingedSite B S hS).toRingedTopos
-      S.zariskiRingedSite.toRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
   (toOpensRingedSiteHom B S hS).toRingedToposHom
 
 /-- **The direct image of Remark 03FH at `τ = Zariski` on sheaves of sets is an equivalence.**
@@ -229,7 +231,7 @@ topoi; both are isomorphisms. -/
 theorem isIso_fSharp_toOpensRingedToposHom :
     IsIso ((toOpensRingedToposHom B S hS).fSharp) :=
   ((commStructureIsoSheaf B S hS) ≪≫
-    (Stacks.Sheaves.ToposPullback.restrictionCommRingIso S.zariskiRingedSite.J
+    (Stacks.Sheaves.ToposPullback.restrictionCommRingIso (AlgebraicGeometry.Scheme.zariskiRingedSite S).J
       (smallZariskiRingedSite B S hS).J (opensToSmallZariski B S hS)
       (smallZariskiRingedSite B S hS).O).symm).isIso_hom
 
@@ -284,8 +286,8 @@ needed, the comparison being an equivalence of the whole module categories. -/
 comparison functor of 03DX itself"]
 theorem isLocallyGeneratedByOnSite_iff_associatedModule
     (F : SheafOfModules.{u} S.ringCatSheaf) (r : ℕ) :
-    F.IsLocallyGeneratedByOnSite r ↔
-      ((associatedModuleOfSheaf B S hS).obj F).IsLocallyGeneratedByOnSite r := by
+    (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite F r) ↔
+      (Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((associatedModuleOfSheaf B S hS).obj F) r) := by
   have h := (toOpensRingedToposHom B S hS).isLocallyGeneratedByOnSite_iff_pullbackModules
   exact (h F r).trans (iff_of_iso_of_forall_iso
     (fun e => Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedByOnSite_of_iso e r)
@@ -350,7 +352,7 @@ is the clause over a weaker hypothesis than the source's. -/
 @[stacks 05VG "flat (03ER (3)), small site at τ = Zariski, at the comparison functor of \
 03DX itself"]
 public theorem isFlat_iff_associatedModule (F : SheafOfModules.{u} S.ringCatSheaf) :
-    Stacks.SheafOfModules.IsFlat (O := S.zariskiRingedSite.O) F ↔
+    Stacks.SheafOfModules.IsFlat (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) F ↔
       Stacks.SheafOfModules.IsFlat (O := (smallZariskiRingedSite B S hS).O)
         ((associatedModuleOfSheaf B S hS).obj F) := by
   have h := (toOpensRingedToposHom B S hS).isFlat_iff_pullbackModules
@@ -361,3 +363,4 @@ public theorem isFlat_iff_associatedModule (F : SheafOfModules.{u} S.ringCatShea
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

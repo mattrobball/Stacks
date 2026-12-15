@@ -55,8 +55,8 @@ open scoped ModuleCat.Algebra TensorProduct
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.mono_submodule_ι
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.mono_submodule_ι
 
 namespace Stacks.Cohomology.FormalFunctions
 
@@ -102,7 +102,7 @@ compatibility laws are `cohomologyIdealPowerSystem_isTrMulCompatible`. Parts (4)
 three parts. -/
 @[stacks 02OA "all five parts, for a proper scheme over a Noetherian ring and a coherent module"]
 theorem exists_uniform_bound_cohomology_of_isProper [IsNoetherianRing A]
-    (hX : AlgebraicGeometry.IsProper X.hom) [F.IsCoherent] (p : ℕ) :
+    (hX : AlgebraicGeometry.IsProper X.hom) [(Root.SheafOfModules.IsCoherent F)] (p : ℕ) :
     ∃ c : ℕ,
       (∀ r : ℕ, c ≤ r → Function.Surjective
         ((cohomologyTr I X F p (show r ≤ r - c + c by omega)).comp
@@ -182,7 +182,7 @@ with its hypothesis, [Stacks, Tag 02O8] in general form, discharged by
 [Stacks, Tag 02OA] as inputs and carry no registration. -/
 @[stacks 02OB, sga "2 IX 1.1" "Clause (3), special case", sga "2 IX 2.1" "(iii)"]
 theorem exists_uniform_bound_cohomology_idealPowerQuotient_of_isProper [IsNoetherianRing A]
-    (hf : AlgebraicGeometry.IsProper f) [G.IsCoherent] (p : ℕ) :
+    (hf : AlgebraicGeometry.IsProper f) [(Root.SheafOfModules.IsCoherent G)] (p : ℕ) :
     ∃ c : ℕ,
       (∀ n : ℕ, c ≤ n →
           LinearMap.ker (cohomologyOverBaseMap A f p
@@ -241,7 +241,7 @@ inputs and states one component of the theorem, and this theorem, which states a
 components with the source's hypotheses, is the registered form of [Stacks, Tag 02OC]. -/
 @[stacks 02OC, ega "III 4.1.7"]
 theorem exists_formalFunctionsEquiv_of_isProper [IsNoetherianRing A]
-    (hf : AlgebraicGeometry.IsProper f) [F.IsCoherent] (p : ℕ) :
+    (hf : AlgebraicGeometry.IsProper f) [(Root.SheafOfModules.IsCoherent F)] (p : ℕ) :
     ∃ e : AdicCompletion I (cohomologyOverBase A f p F) ≃ₗ[A]
         towerLimit (adicCohomologyTower A f I F p) (adicCohomologyTowerMap A f I F p),
       (∀ (n : ℕ) (x : cohomologyOverBase A f p F),

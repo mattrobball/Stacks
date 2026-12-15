@@ -256,17 +256,17 @@ open Stacks.Cohomology.DerivedBaseChange Stacks.Cohomology.BaseChangeCover
 open Stacks.Cohomology.DerivedBaseChangeComparison
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 section
 
-attribute [local instance] hasDerivedCategory_ringedSpaceModules
+attribute [local instance] Stacks.AlgebraicGeometry.hasDerivedCategory_ringedSpaceModules
 
 /-- `AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_isIso_source` for a datum given as
 any map equal to `L(g')^*θ ≫ φ`. -/
-private theorem isIso_baseChangeCohomologyMap_iff_of_eq_map_comp (f : X ⟶ S) (g : S' ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_eq_map_comp (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
     [HasDerivedCategory.{w} X.Modules] [HasDerivedCategory.{w} X'.Modules]
     (K₁ K₂ : DerivedCategory X.Modules)
@@ -279,17 +279,17 @@ private theorem isIso_baseChangeCohomologyMap_iff_of_eq_map_comp (f : X ⟶ S) (
     [HasDerivedCategory.{w} (ModuleCat.{u} (S'.presheaf.stalk (f' x')))]
     [HasDerivedCategory.{w} (ModuleCat.{u} (X'.presheaf.stalk x'))]
     (n : ℤ) :
-    IsIso (baseChangeCohomologyMap f g f' g' w K₁ K' χ x' n) ↔
-      IsIso (baseChangeCohomologyMap f g f' g' w K₂ K' φ x' n) := by
+    IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w K₁ K' χ x' n) ↔
+      IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w K₂ K' φ x' n) := by
   subst hχ
-  exact isIso_baseChangeCohomologyMap_iff_of_isIso_source f g f' g' w K₁ K₂ K' θ hθ φ x' n
+  exact Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_isIso_source f g f' g' w K₁ K₂ K' θ hθ φ x' n
 
 end
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- **Tag 08I3 along the inclusion of an open subscheme is an isomorphism.** -/
-theorem isIso_derivedPullbackSheafHomMap_opensι (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedPullbackSheafHomMap_opensι (U : X.Opens)
     (E K : DerivedCategory X.Modules) :
     IsIso (derivedPullbackSheafHomMap U.ι.toLRSHom.toShHom E K) :=
   Stacks.Cohomology.DerivedOpenImmersion.isIso_derivedPullbackSheafHomMap_ofRestrict
@@ -302,11 +302,11 @@ square `g'⁻¹(U) → U → S ← S'`, the map of Stacks 0DJ7 at the restrictio
 one at the comparison for the restricted objects `Lj^*E`, `Lj^*K`, `L(j')^*K'` and the
 restricted datum is.  Nothing is assumed of `E`, `K`, `K'` or `φ`: the canonical maps of Tag 08I3
 along the open immersions `j` and `j'` are isomorphisms. -/
-theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison_iff
+theorem _root_.Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison_iff
     (hpb : IsPullback g' f' f g) (U : X.Opens) (E K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (y : (g' ⁻¹ᵁ U).toScheme) (n : ℤ) :
-    IsIso (baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U)
+    IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U)
       ((isPullback_morphismRestrict g' U).paste_vert hpb).w
       ((derivedPullback U.ι.toLRSHom.toShHom).obj
         (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op E)).obj K))
@@ -314,9 +314,9 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison_iff
         (((Stacks.SheafOfModules.derivedSheafHom X'.sheaf).obj
           (op ((derivedPullback g'.toLRSHom.toShHom).obj E))).obj K'))
       (pullDatum (g' ∣_ U).toLRSHom.toShHom (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom
-        U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom (comp_toShHom_of_comm (morphismRestrict_ι g' U))
+        U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (morphismRestrict_ι g' U))
         _ _ (baseChangeSheafHomComparison g'.toLRSHom.toShHom E K K' φ)) y n) ↔
-    IsIso (baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U)
+    IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U)
       ((isPullback_morphismRestrict g' U).paste_vert hpb).w
       (((Stacks.SheafOfModules.derivedSheafHom U.toScheme.sheaf).obj
         (op ((derivedPullback U.ι.toLRSHom.toShHom).obj E))).obj
@@ -331,29 +331,29 @@ theorem isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison_iff
         ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K')
         (pullDatum (g' ∣_ U).toLRSHom.toShHom (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom
           U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom
-          (comp_toShHom_of_comm (morphismRestrict_ι g' U)) K K' φ)) y n) := by
-  have hθ := isIso_derivedPullbackSheafHomMap_opensι U E K
-  have hν' := isIso_derivedPullbackSheafHomMap_opensι (g' ⁻¹ᵁ U)
+          (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (morphismRestrict_ι g' U)) K K' φ)) y n) := by
+  have hθ := Stacks.AlgebraicGeometry.isIso_derivedPullbackSheafHomMap_opensι U E K
+  have hν' := Stacks.AlgebraicGeometry.isIso_derivedPullbackSheafHomMap_opensι (g' ⁻¹ᵁ U)
     ((derivedPullback g'.toLRSHom.toShHom).obj E) K'
   have key := map_derivedPullbackSheafHomMap_comp_baseChangeSheafHomComparison_pullDatum
     (g' ∣_ U).toLRSHom.toShHom (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom
-    g'.toLRSHom.toShHom (comp_toShHom_of_comm (morphismRestrict_ι g' U)) E K K' φ
+    g'.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (morphismRestrict_ι g' U)) E K K' φ
   have hH := Iso.isIso_hom
     (((Stacks.SheafOfModules.derivedSheafHom (g' ⁻¹ᵁ U).toScheme.sheaf).mapIso
       ((derivedPullbackCompIsoCanonical (g' ∣_ U).toLRSHom.toShHom U.ι.toLRSHom.toShHom).app E ≪≫
         ((derivedPullbackCompIsoLeft (g' ∣_ U).toLRSHom.toShHom (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom
           U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom
-          (comp_toShHom_of_comm (morphismRestrict_ι g' U))).app E).symm).op).app
+          (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (morphismRestrict_ι g' U))).app E).symm).op).app
       ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K'))
   have hψ := IsIso.comp_isIso' hν' hH
-  have ht := isIso_baseChangeCohomologyMap_iff_of_isIso_target (U.ι ≫ f) g
+  have ht := Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_isIso_target (U.ι ≫ f) g
     ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) ((isPullback_morphismRestrict g' U).paste_vert hpb).w
     ((derivedPullback U.ι.toLRSHom.toShHom).obj
       (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op E)).obj K)) _ _
     (pullDatum (g' ∣_ U).toLRSHom.toShHom (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom
-        U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom (comp_toShHom_of_comm (morphismRestrict_ι g' U))
+        U.ι.toLRSHom.toShHom g'.toLRSHom.toShHom (Stacks.AlgebraicGeometry.comp_toShHom_of_comm (morphismRestrict_ι g' U))
         _ _ (baseChangeSheafHomComparison g'.toLRSHom.toShHom E K K' φ)) _ hψ y n
-  exact ht.symm.trans (isIso_baseChangeCohomologyMap_iff_of_eq_map_comp (U.ι ≫ f) g
+  exact ht.symm.trans (Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_eq_map_comp (U.ι ≫ f) g
     ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) ((isPullback_morphismRestrict g' U).paste_vert hpb).w _ _ _ _
     hθ _ _ key.symm y n)
 

@@ -92,11 +92,11 @@ theorem bijective_localFun (F : X.Modules) [F.IsQuasicoherent] (c : GoodChart L 
       localDivision_surjective L F hL c.val.deg_pos c.val.val⟩ :
       Function.Bijective (localDivision L F c.val.val le_rfl))
     (Function.Bijective.comp
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
         (Stacks.TwistedSections.moduleGrading F L)
         (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos).bijective
       (ConcreteCategory.bijective_of_isIso
-        (ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL)
           (tildeModule L F) (nvOpen L c.val.val) _ (image_nvOpen L hL c)).hom))
 
 /-- **`M̃|_X ⟶ ℱ` is an isomorphism for `ℱ` quasi-coherent**: it is bijective on the basis of
@@ -128,25 +128,25 @@ def degreeZeroElem (F : X.Modules) (t : twistSections F L 0) :
 /-- **On a chart, the global section `m / 1` of `M̃` attached to `m ∈ M_0` is sent to `m`.** -/
 theorem localFun_degreeZero (F : X.Modules) (t : twistSections F L 0) (c : GoodChart L hL)
     (z : Γ((tildeModule L F).restrict (projHomOfIsAmple L hL), nvOpen L c.val.val))
-    (hz : (ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL) (tildeModule L F)
+    (hz : (AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL) (tildeModule L F)
         (nvOpen L c.val.val) _ (image_nvOpen L hL c)).hom z =
       (tildeModule L F).presheaf.map (homOfLE le_top).op
-        (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (grading L)
+        (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) :
     localFun L hL F c z = unitSec t (nvOpen L c.val.val) := by
   have h1 := Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections_basicOpen
-    (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos (degreeZeroElem L F t)
   let t0 : twistSections F L (0 * c.val.deg) :=
     Stacks.TwistedSections.twistCongr (Nat.zero_mul c.val.deg).symm t
   have h2 := localDivision_fraction L F c.val.val (le_refl (nvOpen L c.val.val))
-    (ProjectiveSpectrum.Proj.degreeZeroFraction (grading L)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L)
       (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) 0
       (degreeZeroElem L F t).val (by simpa only [zero_smul] using (degreeZeroElem L F t).property))
     0 t0 (congrArg (fun w => LocalizedModule.mk w _) (of_twistCongr _ t).symm)
   refine (congrArg (fun w => localDivision L F c.val.val le_rfl
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L)
       (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos w)) hz).trans ?_
   refine (congrArg (localDivision L F c.val.val le_rfl) h1).trans (h2.trans ?_)
@@ -187,18 +187,18 @@ private theorem hom_comp_app_apply {Y : Scheme.{u}} {M N K : Y.Modules} (φ : M 
 /-- `ProjectiveSpectrum.Proj.imageSectionsIso` is the restriction along the equality of opens. -/
 theorem imageSectionsIso_hom_apply {Y : Scheme.{u}} (g : X ⟶ Y) [IsOpenImmersion g]
     (N : Y.Modules) (V : X.Opens) (W : Y.Opens) (h : g ''ᵁ V = W) (y : Γ(N.restrict g, V)) :
-    (ProjectiveSpectrum.Proj.imageSectionsIso g N V W h).hom y =
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso g N V W h).hom y =
       N.presheaf.map (eqToHom h.symm).op ((N.restrictAppIso g V).hom y) := rfl
 
 /-- **The comparison `M̃|_X ⟶ ℱ` on a section that is `m / 1` on every chart** is `m`. -/
 theorem gluedComparison_app_eq_of_degreeZero (F : X.Modules) (t : twistSections F L 0)
     {V : X.Opens} (y : Γ((tildeModule L F).restrict (projHomOfIsAmple L hL), V))
     (hy : ∀ (c : GoodChart L hL) (hle : nvOpen L c.val.val ≤ V),
-      (ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL) (tildeModule L F)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.imageSectionsIso (projHomOfIsAmple L hL) (tildeModule L F)
         (nvOpen L c.val.val) _ (image_nvOpen L hL c)).hom
           (((tildeModule L F).restrict (projHomOfIsAmple L hL)).presheaf.map (homOfLE hle).op y) =
       (tildeModule L F).presheaf.map (homOfLE le_top).op
-        (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (grading L)
+        (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) :
     (gluedComparison L hL F).app V y =
       F.presheaf.map (homOfLE le_top).op (globalSection X F t) := by
@@ -231,7 +231,7 @@ theorem gluedComparison_degreeZero (F : X.Modules) (t : twistSections F L 0) :
     (gluedComparison L hL F).app (projHomOfIsAmple L hL ⁻¹ᵁ ⊤)
         (((Scheme.Modules.restrictAdjunction (projHomOfIsAmple L hL)).unit.app
           (tildeModule L F)).app ⊤
-          (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (grading L)
+          (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) =
       F.presheaf.map (homOfLE le_top).op (globalSection X F t) := by
   refine gluedComparison_app_eq_of_degreeZero L hL F t _ fun c hle => ?_
@@ -306,7 +306,7 @@ theorem pullbackTildeComparison_degreeZero (F : X.Modules) (t : twistSections F 
     ((pullbackTildeComparison L hL).app F).app (projHomOfIsAmple L hL ⁻¹ᵁ ⊤)
         (Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (projHomOfIsAmple L hL)
           ((tildeFunctor L).obj F) ⊤
-          (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (grading L)
+          (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (AmpleFiniteAvoidance.grading L)
             (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) =
       F.presheaf.map (homOfLE le_top).op (globalSection X F t) := by
   have := Stacks.SectionRingProjImmersion.isOpenImmersion_projHomOfIsAmple L hL
@@ -329,7 +329,7 @@ theorem pullbackTildeComparison_degreeZero (F : X.Modules) (t : twistSections F 
       CategoryTheory.Functor.map_id]
     exact Category.comp_id _
   have h2 := ConcreteCategory.congr_hom (congrArg (fun φ => Scheme.Modules.Hom.app φ ⊤) hunit)
-    (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (grading L)
+    (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))
   refine (congrArg (fun φ => Scheme.Modules.Hom.app φ _ _)
     (pullbackTildeComparison_app L hL F)).trans ?_
@@ -355,7 +355,7 @@ theorem pullbackTildeComparison_spec :
             (Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (projHomOfIsAmple L hL)
               ((tildeFunctor L).obj F) ⊤
               (Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections
-                (grading L) (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) =
+                (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L) (degreeZeroElem L F t))) =
           F.presheaf.map (homOfLE le_top).op (globalSection X F t) :=
   ⟨fun F _ => isIso_pullbackTildeComparison_app L hL F, pullbackTildeComparison_degreeZero L hL⟩
 

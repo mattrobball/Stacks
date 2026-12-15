@@ -40,7 +40,8 @@ scalar action of the tangent modules are produced by the maps of coordinate modu
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -152,7 +153,7 @@ namespace Deformation
 
 section NaturalClass
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v₁ u₁ z
 
@@ -237,7 +238,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (pY : Y ⟶ baseSpec (residueFieldBase
 /-- **The coefficient sheaf `𝒪_X ⊗_k M` as a functor of `M`**: `M ↦ (f ≫ pY)^* M^~`. -/
 abbrev schemeMorphismCoefficientSheafFunctor :
     FGModuleCat.{u} k ⥤ SheafOfModules.{u} (structureSheafRing X.toRingedSpace) :=
-  coefficientSheafFunctor (f ≫ pY : X ⟶ Spec (CommRingCat.of k))
+  AlgebraicGeometry.coefficientSheafFunctor (f ≫ pY : X ⟶ Spec (CommRingCat.of k))
 
 /-- The shifted single complex `(𝒪_X ⊗_k M)[1]` as a functor of `M`. -/
 abbrev schemeMorphismCoefficientShiftFunctor :
@@ -250,11 +251,11 @@ abbrev schemeMorphismCoefficientShiftFunctor :
 `AlgebraicGeometry.modulesLinear` at `f ≫ pY`. -/
 theorem schemeMorphismCoefficientShiftFunctor_linear :
     letI : Linear k (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
-      modulesLinear k (Over.mk (f ≫ pY))
+      AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     (schemeMorphismCoefficientShiftFunctor f pY).Linear k := by
   let : Linear k (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
-    modulesLinear k (Over.mk (f ≫ pY))
-  have := coefficientSheafFunctor_linear (k := k) (f ≫ pY : X ⟶ Spec (CommRingCat.of k))
+    AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
+  have := AlgebraicGeometry.coefficientSheafFunctor_linear (k := k) (f ≫ pY : X ⟶ Spec (CommRingCat.of k))
   infer_instance
 
 /-- The map of twisted sixth terms induced by a map of coefficient modules: postcomposition with
@@ -264,7 +265,7 @@ def schemeMorphismObstructionExtTwistedMap {M N : FGModuleCat.{u} k} (g : M ⟶ 
     letI := schemeMorphismObstructionExtTwistedModule f pY N
     schemeMorphismObstructionExtTwisted f pY M →ₗ[k] schemeMorphismObstructionExtTwisted f pY N :=
   letI : Linear k (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
-    modulesLinear k (Over.mk (f ≫ pY))
+    AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
   Linear.rightComp k _ ((schemeMorphismCoefficientShiftFunctor f pY).map g)
 
 /-- **The twisted sixth term `Ext¹_{𝒪_X}(Lf^*NL_{Y/k}, 𝒪_X ⊗_k M)` as a functor of the coefficient
@@ -297,7 +298,7 @@ theorem schemeMorphismObstructionExtFunctor_map_apply {M N : FGModuleCat.{u} k} 
     (e : schemeMorphismObstructionExtTwisted f pY M) :
     (schemeMorphismObstructionExtFunctor f pY).map g e =
       (e : _ ⟶ _) ≫ ((DerivedCategory.singleFunctor _ 0).map
-        ((coefficientSheafFunctor (f ≫ pY : X ⟶ Spec (CommRingCat.of k))).map g))⟦(1 : ℤ)⟧' :=
+        ((AlgebraicGeometry.coefficientSheafFunctor (f ≫ pY : X ⟶ Spec (CommRingCat.of k))).map g))⟦(1 : ℤ)⟧' :=
   rfl
 
 /-- The functor of twisted sixth terms is additive. -/
@@ -318,7 +319,7 @@ instance : (schemeMorphismObstructionExtFunctor f pY).Linear k where
     let := schemeMorphismObstructionExtTwistedModule f pY M
     let := schemeMorphismObstructionExtTwistedModule f pY N
     let : Linear k (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
-      modulesLinear k (Over.mk (f ≫ pY))
+      AlgebraicGeometry.modulesLinear k (Over.mk (f ≫ pY))
     have := schemeMorphismCoefficientShiftFunctor_linear f pY
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : _ ⟶ _) ≫ (schemeMorphismCoefficientShiftFunctor f pY).map (c • g) =
@@ -327,3 +328,4 @@ instance : (schemeMorphismObstructionExtFunctor f pY).Linear k where
     exact Linear.comp_smul _ _ _ _ _ _
 
 end Deformation.Examples
+end Stacks

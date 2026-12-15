@@ -32,15 +32,17 @@ the one-element family `{φ : U ⟶ X}`, by an isomorphism carrying `t` to the f
 * [Stacks Project, Tag 03LZ](https://stacks.math.columbia.edu/tag/03LZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS} (φ : G.objects ⟶ X)
 
@@ -72,3 +74,4 @@ theorem arrowsKernelPairIso_hom_comp_pairSnd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

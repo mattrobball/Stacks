@@ -92,17 +92,17 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [A.IsWeakSerreClass] [A'.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
 
 section Exact
 
@@ -171,7 +171,7 @@ variable (hA : ∀ M, A' M → A (f.pullbackTopos.obj M))
 
 include hA in
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] [A'.IsWeakSerreClass] in
+  [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- `Lf^*` carries `D⁺_{𝒜'}(𝒪')` into `D⁺_𝒜(𝒪)`: it preserves boundedness below, and its
 cohomology objects are `f^*` of those of the source. -/
 theorem derivedCategoryBPlus_derivedPullback_obj_of_exact
@@ -190,7 +190,7 @@ variable (hEquiv : (A.lift (A'.ι ⋙ f.pullbackTopos) (fun N ↦ hA N.obj N.pro
 
 include hEquiv hUnit
 
-omit [A.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- **For `ℱ` in `𝒜` the pushforward `Rf_*ℱ` is the object of `𝒜'` whose pullback is `ℱ`.** Write
 `ℱ = f^*ℱ'` using hypothesis (2); the unit `ℱ' ⟶ Rf_*Lf^*ℱ'` is invertible by hypothesis (3), and
 `Lf^*ℱ'` is `ℱ` because derived pullback is degreewise pullback. -/
@@ -208,7 +208,7 @@ theorem derivedCategoryBPlus_derivedPushforward_singleFunctor_obj_of_exact
     (DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj A'
       (WeakSerre.isWeakSerre_of_isWeakSerreClass A') N hN')
 
-omit [A.IsWeakSerreClass] [A'.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **For `ℱ` in `𝒜` the counit `Lf^*Rf_*ℱ ⟶ ℱ` is invertible.** Write `ℱ = f^*ℱ'`, so that `ℱ`
 placed in degree zero is `Lf^*` of `ℱ'` placed in degree zero; the counit at `Lf^*ℱ'` becomes
 invertible because composing it with `Lf^*` of the unit at `ℱ'`, which is invertible by hypothesis
@@ -220,12 +220,12 @@ theorem isIso_derivedCounit_app_singleFunctor_obj_of_exact
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj M)) := by
   obtain ⟨N, hN', hN, ⟨eL⟩⟩ :=
     exists_isIso_unit_app_and_nonempty_iso_of_mem f A A' hA hEquiv hUnit M hM
-  have hcounit := Adjunction.isIso_counit_app_obj_of_isIso_unit_app
+  have hcounit := CategoryTheory.Adjunction.isIso_counit_app_obj_of_isIso_unit_app
     (derivedPullbackPushforwardAdjunctionOfExact f) _ hN
   exact (NatTrans.isIso_app_iff_of_iso
     (derivedPullbackPushforwardAdjunctionOfExact f).counit eL).mp hcounit
 
-omit [A.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- `Rf_*` carries `D⁺_𝒜(𝒪)` into `D⁺_{𝒜'}(𝒪')`: it is exact, it preserves boundedness below, and
 it carries the cohomology objects of its argument, placed in degree zero, into `D⁺_{𝒜'}(𝒪')`. -/
 theorem derivedCategoryBPlus_derivedPushforward_obj_of_exact
@@ -272,15 +272,15 @@ unit is invertible, the restricted right adjoint because `D⁺_𝒜(𝒪)` lies 
 equivalence. -/
 noncomputable def derivedPullbackEquivalenceOfExact
     (hUnitPlus : DerivedCategoryB.derivedCategoryBPlus A' ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).unitIsIso)
+      (CategoryTheory.Adjunction.unitIsIso (derivedPullbackPushforwardAdjunctionOfExact f)))
     (hCounitPlus : DerivedCategoryB.derivedCategoryBPlus A ≤
-      (derivedPullbackPushforwardAdjunctionOfExact f).counitIsIso) :
+      (CategoryTheory.Adjunction.counitIsIso (derivedPullbackPushforwardAdjunctionOfExact f))) :
     (DerivedCategoryB.derivedCategoryBPlus A').FullSubcategory ≌
       (DerivedCategoryB.derivedCategoryBPlus A).FullSubcategory :=
-  letI hL := (derivedPullbackPushforwardAdjunctionOfExact f).fullyFaithfulιCompLeftAdjointOfLE
-    hUnitPlus
-  letI hR := (derivedPullbackPushforwardAdjunctionOfExact f).fullyFaithfulιCompRightAdjointOfLE
-    hCounitPlus
+  letI hL := (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE (derivedPullbackPushforwardAdjunctionOfExact f)
+    hUnitPlus)
+  letI hR := (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE (derivedPullbackPushforwardAdjunctionOfExact f)
+    hCounitPlus)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
@@ -293,13 +293,13 @@ end Exact
 
 section Descent
 
-variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
-  (hf : SheafOfModules.IsFlatMapULift.{w, w, w} (StacksPullbackFactorization.auxHomH f).fSharp)
+variable (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+  (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{w, w, w} (StacksPullbackFactorization.auxHomH f).fSharp)
   (hA : ∀ M, A' M → A (f.pullbackTopos.obj M))
 
 include hmos hf hA
 
-omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] [A'.IsWeakSerreClass] in
+omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] [(CategoryTheory.ObjectProperty.IsWeakSerreClass A')] in
 /-- **Stacks 0D7U**, the assertion that derived pullback restricts. Let `f` be a flat morphism of
 ringed topoi and let `𝒜 ⊂ Mod(𝒪)`, `𝒜' ⊂ Mod(𝒪')` be weak Serre subcategories with
 `f^*𝒜' ⊂ 𝒜`. Then `Lf^*` carries `D⁺_{𝒜'}(𝒪')` into `D⁺_𝒜(𝒪)`. -/
@@ -320,7 +320,7 @@ variable (hEquiv : (A.lift (A'.ι ⋙ f.pullbackTopos) (fun N ↦ hA N.obj N.pro
 
 include hEquiv
 
-omit [A.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] in
 /-- **Stacks 0D7U**, the assertion that derived pushforward restricts. Under the hypotheses of the
 source — `f` flat, `f^*` inducing an equivalence `𝒜' ⟶ 𝒜`, and the unit `ℱ' ⟶ Rf_*f^*ℱ'`
 invertible on `𝒜'` — the pushforward `Rf_*` carries `D⁺_𝒜(𝒪)` into `D⁺_{𝒜'}(𝒪')`. -/

@@ -70,8 +70,8 @@ def moduleULiftSectionsEquiv (A : _root_.SheafOfModules.{m} R) (U : Cᵒᵖ) :
 
 /-- **Finite freeness survives a universe lift of the sections.** -/
 theorem isFiniteFree_moduleULift {A : _root_.SheafOfModules.{m} R}
-    (hA : _root_.SheafOfModules.IsFiniteFree R A) :
-    _root_.SheafOfModules.IsFiniteFree R ((moduleULift.{t, m} R).obj A) := by
+    (hA : IsFiniteFree R A) :
+    IsFiniteFree R ((moduleULift.{t, m} R).obj A) := by
   obtain ⟨n, P, ι, hc, e, he⟩ := hA
   exact ⟨n, P, ι, hc, fun U ↦ (e U).trans (moduleULiftSectionsEquiv.{_, _, _, _, t} A U),
     fun f x ↦ congrArg ULift.up (he f x)⟩
@@ -79,8 +79,8 @@ theorem isFiniteFree_moduleULift {A : _root_.SheafOfModules.{m} R}
 /-- **Finite freeness descends along a universe lift of the sections**, the converse of
 `Stacks.SheafOfModules.isFiniteFree_moduleULift`. -/
 theorem isFiniteFree_of_moduleULift {A : _root_.SheafOfModules.{m} R}
-    (hA : _root_.SheafOfModules.IsFiniteFree R ((moduleULift.{t, m} R).obj A)) :
-    _root_.SheafOfModules.IsFiniteFree R A := by
+    (hA : IsFiniteFree R ((moduleULift.{t, m} R).obj A)) :
+    IsFiniteFree R A := by
   obtain ⟨n, P, ι, hc, e, he⟩ := hA
   exact ⟨n, P, ι, hc, fun U ↦ (e U).trans (moduleULiftSectionsEquiv.{_, _, _, _, t} A U).symm,
     fun f x ↦ congrArg ULift.down (he f x)⟩
@@ -88,8 +88,8 @@ theorem isFiniteFree_of_moduleULift {A : _root_.SheafOfModules.{m} R}
 /-- **Finite local freeness in the sense of Stacks 03DL(2) is unchanged by a universe lift of the
 sections.** -/
 theorem isFiniteLocallyFreeOnSite_moduleULift_iff (A : _root_.SheafOfModules.{m} R) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite ((moduleULift.{t, m} R).obj A) ↔
-      _root_.SheafOfModules.IsFiniteLocallyFreeOnSite A := by
+    IsFiniteLocallyFreeOnSite ((moduleULift.{t, m} R).obj A) ↔
+      IsFiniteLocallyFreeOnSite A := by
   refine ⟨fun h U ↦ ?_, fun h U ↦ ?_⟩ <;> obtain ⟨I, V, f, hf, hV⟩ := h U
   · exact ⟨I, V, f, hf, fun i ↦ isFiniteFree_of_moduleULift.{_, _, _, _, t} (hV i)⟩
   · exact ⟨I, V, f, hf, fun i ↦ isFiniteFree_moduleULift.{_, _, _, _, t} (hV i)⟩
@@ -98,13 +98,13 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /-- **The free module on `ULift (Fin n)` over a slice of a ringed site is the product of `n`
 copies of the structure sheaf of that slice.** -/
-noncomputable def freeIsoPiUnit (W : X.C) (n : ℕ) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.freeIsoPiUnit (W : X.C) (n : ℕ) :
     _root_.SheafOfModules.free
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) (ULift.{w} (Fin n)) ≅
       ∏ᶜ (fun _ : Fin n =>
@@ -125,17 +125,17 @@ noncomputable def freeIsoPiUnit (W : X.C) (n : ℕ) :
 
 /-- **Over an object on which `M` is finite free, the restriction of the dual
 `𝓗om_{𝒪_X}(M, 𝒪_X)` is finite free.** -/
-theorem isFiniteFree_over_internalHomSheaf_unit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteFree_over_internalHomSheaf_unit
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (W : X.C)
-    (hW : _root_.SheafOfModules.IsFiniteFree
+    (hW : Stacks.SheafOfModules.IsFiniteFree
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) (M.over W)) :
-    _root_.SheafOfModules.IsFiniteFree
+    Stacks.SheafOfModules.IsFiniteFree
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
-      ((internalHomSheaf X M
+      ((Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X M
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).over W) := by
   classical
   obtain ⟨n, ι, ⟨hc⟩⟩ :=
-    (_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit
+    (Stacks.SheafOfModules.isFiniteFree_iff_exists_isColimit
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) (M.over W)).1 hW
   have : PreservesColimitsOfShape (Discrete (ULift.{w} (Fin n)))
       (Stacks.SheafOfModules.moduleULift.{max u v w, w}
@@ -152,7 +152,7 @@ theorem isFiniteFree_over_internalHomSheaf_unit
       (fun i ↦ (Stacks.SheafOfModules.moduleULift.{max u v w, w}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)).map (ι i))) :=
     Cofan.isColimitMapCoconeEquiv _ _ (Cofan.mk (M.over W) ι) (isColimitOfPreserves _ hc)
-  have eP : internalHomSheaf (X.over W)
+  have eP : Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf (X.over W)
         ((Stacks.SheafOfModules.moduleULift.{max u v w, w}
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)).obj (M.over W))
         ((Stacks.SheafOfModules.moduleULift.{max u v w, w}
@@ -164,9 +164,9 @@ theorem isFiniteFree_over_internalHomSheaf_unit
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)).obj
             (_root_.SheafOfModules.unit
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W))) :=
-    (isLimitInternalHomSheafFan.{max u v, v, w, w} (X.over W) _ _
+    (Stacks.AlgebraicGeometry.RingedSite.isLimitInternalHomSheafFan.{max u v, v, w, w} (X.over W) _ _
         hcL).conePointUniqueUpToIso (productIsProduct _) ≪≫
-      Pi.mapIso (fun _ ↦ internalHomSheafULiftUnitIso (X.over W) _)
+      Pi.mapIso (fun _ ↦ Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftUnitIso (X.over W) _)
   have : PreservesFiniteLimits
       (Stacks.SheafOfModules.moduleULift.{max u v w, w}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)) :=
@@ -184,11 +184,11 @@ theorem isFiniteFree_over_internalHomSheaf_unit
     (PreservesProduct.iso _ (fun _ : Fin n =>
       _root_.SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W))).symm ≪≫
-      Functor.mapIso _ (freeIsoPiUnit X W n).symm
+      Functor.mapIso _ (Stacks.AlgebraicGeometry.RingedSite.freeIsoPiUnit X W n).symm
   exact Stacks.SheafOfModules.Intrinsic.isFiniteFree_of_iso
-    (internalHomSheafOverIso.{u, v, w, w} X W M
+    (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafOverIso.{u, v, w, w} X W M
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ≪≫
-      (internalHomSheafULiftIso (X.over W) (M.over W)
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafULiftIso (X.over W) (M.over W)
         (_root_.SheafOfModules.unit
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W))).symm ≪≫ eP ≪≫ eL).symm
     (Stacks.SheafOfModules.isFiniteFree_moduleULift.{_, _, _, _, max u v w}
@@ -198,30 +198,30 @@ theorem isFiniteFree_over_internalHomSheaf_unit
 /-- **Stacks 0FA7 on a ringed site: the dual of a finite locally free module is finite locally
 free.** Here the dual is `AlgebraicGeometry.RingedSite.internalHomSheaf X M 𝒪_X`, whose
 sections live in `max u v w`. -/
-theorem isFiniteLocallyFreeOnSite_internalHomSheaf_unit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOnSite_internalHomSheaf_unit
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite
-      (internalHomSheaf X M
+    (hM : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X M
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
   intro U
   obtain ⟨I, V, f, hf, hV⟩ := hM U
-  exact ⟨I, V, f, hf, fun i ↦ isFiniteFree_over_internalHomSheaf_unit X M (V i) (hV i)⟩
+  exact ⟨I, V, f, hf, fun i ↦ Stacks.AlgebraicGeometry.RingedSite.isFiniteFree_over_internalHomSheaf_unit X M (V i) (hV i)⟩
 
 /-- **Stacks 0FA7 on an essentially small ringed site, at the module universe of the coefficient
 rings.** The dual `AlgebraicGeometry.RingedSite.internalHomSheafSmall X M 𝒪_X` of a finite
 locally free module is finite locally free. -/
-theorem isFiniteLocallyFreeOnSite_internalHomSheafSmall_unit [EssentiallySmall.{w} X.C]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOnSite_internalHomSheafSmall_unit [EssentiallySmall.{w} X.C]
     (M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : _root_.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    _root_.SheafOfModules.IsFiniteLocallyFreeOnSite
-      (internalHomSheafSmall X M
+    (hM : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmall X M
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
   (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_moduleULift_iff.{_, _, _, _, max u v} _).1
     (Stacks.SheafOfModules.Intrinsic.isFiniteLocallyFreeOnSite_of_iso
-      (internalHomSheafSmallIso X M
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheafSmallIso X M
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).symm
-      (isFiniteLocallyFreeOnSite_internalHomSheaf_unit X M hM))
+      (Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOnSite_internalHomSheaf_unit X M hM))
 
 end AlgebraicGeometry.RingedSite
 

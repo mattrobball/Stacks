@@ -47,14 +47,16 @@ to the pseudo-coherent `K_n ⊗^L E_n` ([Stacks, Tag 09J3] and [Stacks, Tag 09U7
 * [Stacks Project, Tag 0CSD](https://stacks.math.columbia.edu/tag/0CSD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -62,7 +64,7 @@ attribute [local instance] HasDerivedCategory.standard
 ([Stacks, Tag 09J3] part (2)), for the derived tensor product
 `Stacks.SheafOfModules.derivedTensor` of the ringed site of opens, which is identified with the one
 of [Stacks, Tag 09J3] by `AlgebraicGeometry.RingedSite.derivedTensorObjIso`. -/
-theorem isPseudoCoherent_derivedTensor (Y : Scheme.{u})
+theorem isPseudoCoherent_derivedTensor (Y : AlgebraicGeometry.Scheme.{u})
     (K E : DerivedCategory (Stacks.SheafOfModules.StructureSheafModules Y.sheaf))
     (hK : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) K)
     (hE : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) E) :
@@ -77,6 +79,7 @@ theorem isPseudoCoherent_derivedTensor (Y : Scheme.{u})
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -130,7 +133,7 @@ theorem isPseudoCoherent_levelCohomology
     StacksDraft.PseudoCoherence.IsPseudoCoherent (S.levelCohomology E n) := by
   have := S.proper
   have := S.flat
-  have : LocallyOfFinitePresentation S.X.hom := S.finitePresentation.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation S.X.hom := S.finitePresentation.1
   exact isPseudoCoherent_derivedGlobalSectionsOver_of_flat_of_isProper
     (levelStructure S.system S.X n) (S.levelTensor E n) (S.isPseudoCoherent_levelTensor E hE n)
 
@@ -139,3 +142,4 @@ end DerivedExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

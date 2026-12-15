@@ -58,20 +58,22 @@ Lipman proves the vanishing of `H¹_{X_s}(𝒪_X)`.
   factorization*, Publ. Math. IHÉS 36 (1969), §2.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite Order
-open scoped WithZero
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.Order
+open scoped _root_.WithZero
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Germs of elements of the base ring -/
 
 section BaseRingToStalk
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- On an irreducible scheme the image in the function field of the germ of an element of the
 base ring does not depend on the point. -/
@@ -89,29 +91,29 @@ theorem algebraMap_baseRingToStalk_eq_of_irreducibleSpace [IrreducibleSpace X] (
 element. -/
 theorem germ_baseSection (x : X) (a : A) :
     X.presheaf.germ ⊤ x trivial (baseSection X f a) = baseRingToStalk f x a :=
-  (Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial ((Scheme.ΓSpecIso (.of A)).inv a)).symm
+  (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)).symm
 
 /-- The germ of an element of a prime of the base, at a point lying over that prime, lies in the
 maximal ideal of the local ring. -/
 theorem baseRingToStalk_mem_maximalIdeal_of_mem {x : X} {a : A} (ha : a ∈ (f x).asIdeal) :
     baseRingToStalk f x a ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   let p : PrimeSpectrum A := f x
-  let : Algebra A ((Spec.structureSheaf A).presheaf.stalk p) := StructureSheaf.stalkAlgebra A p
-  have := StructureSheaf.IsLocalization.to_stalk A p
+  let : Algebra A ((AlgebraicGeometry.Spec.structureSheaf A).presheaf.stalk p) := AlgebraicGeometry.StructureSheaf.stalkAlgebra A p
+  have := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A p
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   exact fun hu => (IsLocalization.AtPrime.isUnit_to_map_iff
-    ((Spec.structureSheaf A).presheaf.stalk p) p.asIdeal a).mp
+    ((AlgebraicGeometry.Spec.structureSheaf A).presheaf.stalk p) p.asIdeal a).mp
     ((isUnit_map_iff (f.stalkMap x).hom _).mp hu) ha
 
 /-- On an integral scheme the image in the function field of the germ of an element of the base
 ring is the image of the corresponding global function. -/
-theorem algebraMap_baseRingToStalk_eq_germToFunctionField [IsIntegral X] (x : X) (a : A) :
+theorem algebraMap_baseRingToStalk_eq_germToFunctionField [AlgebraicGeometry.IsIntegral X] (x : X) (a : A) :
     haveI : Nonempty (⊤ : X.Opens) := ⟨⟨x, trivial⟩⟩
     algebraMap (X.presheaf.stalk x) X.functionField (baseRingToStalk f x a) =
       X.germToFunctionField ⊤ (baseSection X f a) := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨x, trivial⟩⟩
   rw [← germ_baseSection]
-  exact Scheme.algebraMap_germ_eq_germToFunctionField (X := X) (U := ⊤) (x := x) trivial
+  exact AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField (X := X) (U := ⊤) (x := x) trivial
     (baseSection X f a)
 
 end BaseRingToStalk
@@ -225,7 +227,7 @@ noncomputable def componentPoint (k : Fin V.numberOfComponents) : V.X :=
 /-- The image in `X` of the `k`-th component of the special fibre is `componentInSource V k`. -/
 theorem range_componentι (k : Fin V.numberOfComponents) :
     Set.range (componentι V k) = componentInSource V k :=
-  (Scheme.IdealSheafData.range_subschemeι _).trans (coe_support_componentIdeal V k)
+  (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι _).trans (coe_support_componentIdeal V k)
 
 /-- The generic point of the `k`-th component lies in that component. -/
 theorem componentPoint_mem (k : Fin V.numberOfComponents) :
@@ -250,7 +252,7 @@ theorem apply_eq_closedPoint_of_mem {k : Fin V.numberOfComponents} {y : V.X}
     (hy : y ∈ componentInSource V k) : V.f y = V.closedPoint := by
   obtain ⟨z, -, rfl⟩ := hy
   change V.f.fiberι V.closedPoint z ∈ V.f ⁻¹' {V.closedPoint}
-  rw [← Scheme.Hom.range_fiberι]
+  rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι]
   exact ⟨z, rfl⟩
 
 /-- The generic point of a component of the special fibre is not the generic point of `X`. -/
@@ -268,18 +270,18 @@ different, the chain through the generic point of `X` would give it codimension 
 theorem exists_eq_componentPoint {y : V.X} (hy : V.f y = V.closedPoint)
     (hy1 : coheight y = 1) : ∃ k : Fin V.numberOfComponents, y = componentPoint V k := by
   obtain ⟨k, hk⟩ := V.exists_mem_componentInSource
-    (by rwa [Scheme.Hom.range_fiberι])
+    (by rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι])
   refine ⟨k, ?_⟩
   by_contra hne
   have hs := componentPoint_specializes V hk
   have hlt1 : y < componentPoint V k :=
-    lt_iff_le_not_ge.mpr ⟨(Scheme.le_iff_specializes).mpr hs,
-      fun h' => hne (((Scheme.le_iff_specializes).mp h').antisymm hs).eq⟩
+    lt_iff_le_not_ge.mpr ⟨(AlgebraicGeometry.Scheme.le_iff_specializes).mpr hs,
+      fun h' => hne (((AlgebraicGeometry.Scheme.le_iff_specializes).mp h').antisymm hs).eq⟩
   have hη := genericPoint_specializes (componentPoint V k)
   have hlt2 : componentPoint V k < genericPoint V.X :=
-    lt_iff_le_not_ge.mpr ⟨(Scheme.le_iff_specializes).mpr hη,
+    lt_iff_le_not_ge.mpr ⟨(AlgebraicGeometry.Scheme.le_iff_specializes).mpr hη,
       fun h' => componentPoint_ne_genericPoint V k
-        (((Scheme.le_iff_specializes).mp h').antisymm hη).eq⟩
+        (((AlgebraicGeometry.Scheme.le_iff_specializes).mp h').antisymm hη).eq⟩
   have h1 := coheight_add_one_le hlt1
   have h2 := coheight_add_one_le hlt2
   rw [hy1] at h1
@@ -339,11 +341,11 @@ theorem stalkSpecializes_notMem_maximalIdeal {k : Fin V.numberOfComponents}
 of the base has codimension two. -/
 theorem coheight_ne_one_of_isIso [IsIso V.f] {y : V.X} (hy : V.f y = V.closedPoint) :
     coheight y ≠ 1 := by
-  rw [← coheight_eq_of_isOpenImmersion V.f (x := y), hy]
+  rw [← AlgebraicGeometry.coheight_eq_of_isOpenImmersion V.f (x := y), hy]
   intro h
   have hh : (IsLocalRing.maximalIdeal V.A).height = 1 := by
     rw [show IsLocalRing.maximalIdeal V.A = (V.closedPoint : V.base).asIdeal from rfl,
-      idealHeight_eq_coheight, h]
+      AlgebraicGeometry.idealHeight_eq_coheight, h]
   have h2 : ((1 : ℕ∞) : WithBot ℕ∞) = 2 := by
     rw [← hh, IsLocalRing.maximalIdeal_height_eq_ringKrullDim, V.dimension_two]
   simp at h2
@@ -602,7 +604,7 @@ theorem mem_stalkRange_of_liftClasses (T : V.X → Set V.X.functionField)
     apply IsFractionRing.injective ((componentScheme V i).presheaf.stalk y₀)
       (componentScheme V i).functionField
     rw [hφ y₀]
-    exact (Scheme.algebraMap_germ_eq_germToFunctionField (componentScheme V i)
+    exact (AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField (componentScheme V i)
       (show y₀ ∈ (⊤ : (componentScheme V i).Opens) from trivial) φt).trans hφt
   exact (IsLocalRing.mem_maximalIdeal _).mp hnon
     (hgerm ▸ hunit.map ((componentScheme V i).presheaf.germ ⊤ y₀ trivial).hom)
@@ -635,7 +637,7 @@ theorem algebraMap_germ_baseSmul (a : V.A) (W : V.X.Opens) {x : V.X} (hx : x ∈
   have e1 := V.X.presheaf.germ_res_apply (homOfLE (le_top : W ≤ ⊤)) x hx
     (show Γ(V.X, ⊤) from baseSection V.X V.f a)
   exact (congrArg (algebraMap (V.X.presheaf.stalk x) V.X.functionField) e1).trans
-    (Scheme.algebraMap_germ_eq_germToFunctionField V.X (show x ∈ (⊤ : V.X.Opens) from trivial)
+    (AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField V.X (show x ∈ (⊤ : V.X.Opens) from trivial)
       (baseSection V.X V.f a))
 
 omit [IsNormal V.X] in
@@ -739,8 +741,8 @@ theorem eq_zero_of_res_preimagePuncturedSpectrum_eq_zero (a : V.A) (ha : a ≠ 0
     rintro x t ⟨W, hx, g, hg, ht⟩
     refine ⟨W, hx, fun z hz => ⟨W, hz, g, hg, ?_⟩⟩
     have : Nonempty W := ⟨⟨x, hx⟩⟩
-    rw [ht, Scheme.algebraMap_germ_eq_germToFunctionField V.X hx,
-      Scheme.algebraMap_germ_eq_germToFunctionField V.X hz]
+    rw [ht, AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField V.X hx,
+      AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField V.X hz]
   have h4 : ∀ x, V.f x ≠ V.closedPoint → (0 : V.X.functionField) ∈ T x := by
     intro x hx
     refine ⟨V.preimagePuncturedSpectrum, hx, 0, ?_, ?_⟩
@@ -796,3 +798,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

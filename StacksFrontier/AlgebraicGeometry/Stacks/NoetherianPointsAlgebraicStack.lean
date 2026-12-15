@@ -92,17 +92,19 @@ along an open map — are `quasiSober_of_noetherianSpace_surjective` and
 * [Stacks Project, Tag 0GVX](https://stacks.math.columbia.edu/tag/0GVX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth 1-morphism of algebraic stacks over `S` is flat.** Stacks 075U and Stacks 06PW are
 the existential smooth-diagram test of Stacks 06FM at smoothness and at flatness of morphisms of
@@ -128,9 +130,9 @@ theorem isOpenMap_pointsMap_of_isSmooth
 /-- The point space of the algebraic stack of a locally Noetherian scheme `U` is locally
 Noetherian, since it is homeomorphic to the topological space of `U`. -/
 private theorem isLocallyNoetherianSpace_points_schemeStack (U : BigFppfOver B S hS)
-    (hU : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)) :
     letI := Stack.pointTopology B S hS (Stack.schemeStack.{u, w} B S hS U).val
-    IsLocallyNoetherianSpace
+    TopologicalSpace.IsLocallyNoetherianSpace
       (Stack.points B S hS (Stack.schemeStack.{u, w} B S hS U).val.val
         (Stack.schemeStack.{u, w} B S hS U).val.property) := by
   let := Stack.pointTopology B S hS (Stack.schemeStack.{u, w} B S hS U).val
@@ -150,9 +152,9 @@ by the definition of Stacks 04ZS, so Stacks 04Z8 part (2) carries local Noetheri
 theorem isLocallyNoetherianSpace_points_of_isLocallyNoetherian
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳) :
     letI := Stack.pointTopology B S hS 𝒳.val
-    IsLocallyNoetherianSpace (Stack.points B S hS 𝒳.val.val 𝒳.val.property) := by
+    TopologicalSpace.IsLocallyNoetherianSpace (Stack.points B S hS 𝒳.val.val 𝒳.val.property) := by
   let := Stack.pointTopology B S hS 𝒳.val
   obtain ⟨U, a, hsurj, hsmooth, hU⟩ := hN
   let := Stack.pointTopology B S hS (Stack.schemeStack.{u, w} B S hS U).val
@@ -171,7 +173,7 @@ theorem noetherianSpace_points_of_isQuasiCompactStack
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hqc : Stack.IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳) :
     letI := Stack.pointTopology B S hS 𝒳.val
     NoetherianSpace (Stack.points B S hS 𝒳.val.val 𝒳.val.property) := by
   let := Stack.pointTopology B S hS 𝒳.val
@@ -192,7 +194,7 @@ passes to `|𝒳|`. -/
 theorem quasiSober_points_of_isLocallyNoetherian
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳) :
     letI := Stack.pointTopology B S hS 𝒳.val
     QuasiSober (Stack.points B S hS 𝒳.val.val 𝒳.val.property) := by
   let := Stack.pointTopology B S hS 𝒳.val
@@ -210,3 +212,4 @@ theorem quasiSober_points_of_isLocallyNoetherian
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -132,11 +132,13 @@ hypothesis is imposed; in particular neither map of the square is assumed flat o
 * [Stacks Project, Tag 08QP](https://stacks.math.columbia.edu/tag/08QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 namespace ComplexShape.Embedding
+open scoped _root_.ComplexShape _root_.ComplexShape.Embedding
 
 section Extend
 
@@ -190,6 +192,7 @@ open scoped TensorProduct ChangeOfRings
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Tag 08QQ -/
 
@@ -423,3 +426,4 @@ end DerivedPushout
 end CommAlgCat
 
 end
+end Stacks

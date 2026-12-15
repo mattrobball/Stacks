@@ -56,6 +56,7 @@ product of two elements of the square-zero ideal vanishes.
 * [Stacks Project, Tag 04QY](https://stacks.math.columbia.edu/tag/04QY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open MvPolynomial
@@ -436,3 +437,4 @@ theorem not_isNoetherianRing_atPrime_origin :
 end ManyVariable
 
 end
+end Stacks

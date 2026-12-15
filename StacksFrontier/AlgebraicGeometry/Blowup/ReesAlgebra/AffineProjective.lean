@@ -45,15 +45,17 @@ at; over an affine scheme that is no weaker than `AlgebraicGeometry.Scheme.Ideal
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsAffine X] (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (I : X.IdealSheafData)
 
 /-- **The blowup of an affine scheme in a finitely generated quasi-coherent sheaf of ideals
 immerses into a projective space over that scheme.** The immersion lies over the base and the
@@ -62,19 +64,19 @@ hyperplane sheaf pulls back to `𝒪_{X'}(1)`.
 This is part (1) of [Stacks, Tag 02NS] over an affine base, with the dimension of the projective
 space given by a finite generating set of the ideal. -/
 theorem exists_isImmersion_blowUp_projectiveSpaceOver
-    (hfg : (I.ideal ⟨⊤, isAffineOpen_top X⟩).FG) :
+    (hfg : (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩).FG) :
     ∃ (n : ℕ) (r : blowUp I ⟶ AlgebraicGeometry.projectiveSpaceOver.{u} n X),
-      IsImmersion r ∧
+      AlgebraicGeometry.IsImmersion r ∧
         r ≫ pullback.fst (terminal.from X)
             (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
           blowUpToBase I ∧
-        Nonempty (blowUpTwist I 1 ≅ (Scheme.Modules.pullback r).obj
+        Nonempty (blowUpTwist I 1 ≅ (AlgebraicGeometry.Scheme.Modules.pullback r).obj
           (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n X)) := by
-  obtain ⟨g, hg⟩ := exists_finset_span_reesSituation_degreeOne I ⟨⊤, isAffineOpen_top X⟩ hfg
-  have hgen := reesSituation_isGeneratedInDegreeOne I ⟨⊤, isAffineOpen_top X⟩
+  obtain ⟨g, hg⟩ := exists_finset_span_reesSituation_degreeOne I ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ hfg
+  have hgen := reesSituation_isGeneratedInDegreeOne I ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
   have hzero : Function.Surjective
       (Stacks.RelativeProj.Situation.sectionRingZeroMap (reesSituation I) ⊤).hom :=
-    have := isIso_sectionRingZeroMap_reesSituation I ⟨⊤, isAffineOpen_top X⟩
+    have := isIso_sectionRingZeroMap_reesSituation I ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
     (ConcreteCategory.bijective_of_isIso
       (Stacks.RelativeProj.Situation.sectionRingZeroMap (reesSituation I) ⊤)).2
   refine ⟨g.card, Stacks.RelativeProj.Situation.topImmersion (reesSituation I) g hgen hg hzero,
@@ -87,3 +89,4 @@ theorem exists_isImmersion_blowUp_projectiveSpaceOver
 end AlgebraicGeometry
 
 end
+end Stacks

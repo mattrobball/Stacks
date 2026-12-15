@@ -731,9 +731,9 @@ def continuousModuleCohomologyForgetIso [IsTopologicalGroup G]
         (Stacks.DerivedIndexing.rightDerivedIso
           (continuousModuleInvariants.{u, v, max u v w} R G) i).symm
         (forget₂ (ModuleCat.{max u v w} R) AddCommGrpCat.{max u v w}) ≪≫
-      (Functor.rightDerivedCompIso (continuousModuleInvariants.{u, v, max u v w} R G)
+      (CategoryTheory.Functor.rightDerivedCompIso (continuousModuleInvariants.{u, v, max u v w} R G)
         (forget₂ (ModuleCat.{max u v w} R) AddCommGrpCat.{max u v w}) i).symm ≪≫
-      Functor.rightDerivedIsoOfNatIso (invariantsForgetIso.{u, v, w} R G) i ≪≫
+      CategoryTheory.Functor.rightDerivedIsoOfNatIso (invariantsForgetIso.{u, v, w} R G) i ≪≫
       ModuleSheafCohomology.comparisonIso
         (continuousModuleForget.{u, v, max u v w} R G)
         (continuousGModuleInvariants.{v, max u v w} G)

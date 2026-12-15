@@ -63,21 +63,21 @@ universe u
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 section SheafificationComparison
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The comparison of `Stacks.SheafOfModules.Tensor.sheafification` with Mathlib's
 `PresheafOfModules.sheafification` given by the defining equation
 `Stacks.SheafOfModules.Tensor.sheafification_def` carries the sealed sheafification unit to
 Mathlib's. -/
-private lemma unit_comp_map_eqToIso_sheafification_def_hom_app
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.unit_comp_map_eqToIso_sheafification_def_hom_app
     (M : PresheafOfModules.{u} (ringSheaf X.O).obj) :
-    (sheafificationAdjunction X.O).unit.app M ≫
+    (Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.O).unit.app M ≫
         (SheafOfModules.forget (ringSheaf X.O) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map
           ((eqToIso (sheafification_def X.O)).hom.app M) =
       (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf X.O).obj)).unit.app M := by
@@ -88,16 +88,16 @@ private lemma unit_comp_map_eqToIso_sheafification_def_hom_app
   exact Category.comp_id _
 
 /-- `unit_comp_map_eqToIso_sheafification_def_hom_app` on sections. -/
-private lemma eqToIso_sheafification_def_hom_app_unit_apply
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.eqToIso_sheafification_def_hom_app_unit_apply
     (M : PresheafOfModules.{u} (ringSheaf X.O).obj) (U : X.Cᵒᵖ) (x : M.obj U) :
     ((eqToIso (sheafification_def X.O)).hom.app M).val.app U
-        (((sheafificationAdjunction X.O).unit.app M).app U x) =
+        (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.O).unit.app M).app U x) =
       ((PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf X.O).obj)).unit.app M).app U x :=
-  PresheafOfModules.hom_congr_apply' (unit_comp_map_eqToIso_sheafification_def_hom_app X M) U x
+  Stacks.PresheafOfModules.hom_congr_apply' (Stacks.AlgebraicGeometry.RingedSite.unit_comp_map_eqToIso_sheafification_def_hom_app X M) U x
 
 end SheafificationComparison
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u} X.O).Additive] [∀ M, ((sheafTensor.{u, u, u} X.O).obj M).Additive]
   [∀ (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ),
@@ -114,21 +114,21 @@ summand at the level of presheaves followed by the sheafification unit.
 The two are the same section for the same reason the two complexes are the same complex: the
 comparison is induced out of a coproduct by the sheafifications of the summand inclusions, and
 the unit is natural. -/
-lemma tensorTotalIsoTensorComplex_inv_tensorComplexSection
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex_inv_tensorComplexSection
     (W : X.C) (t r c : ℤ) (h : t + r = c)
     (a : (A.X t).val.obj (op W)) (b : (B.X r).val.obj (op W)) :
-    ((tensorTotalIsoTensorComplex X A B).inv.f c).val.app (op W)
-        (tensorComplexSection X t r c h a b) =
-      tensorTotalSectionAt X A B W t r c h a b := by
-  have e := HomologicalComplex₂.TotalMap.ι_totalMapf
-    (Stacks.SheafOfModules.Tensor.sheafification X.O) (presheafTensorBicomplex X A B) c t r
+    ((Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X A B).inv.f c).val.app (op W)
+        (Stacks.AlgebraicGeometry.RingedSite.tensorComplexSection X t r c h a b) =
+      Stacks.AlgebraicGeometry.RingedSite.tensorTotalSectionAt X A B W t r c h a b := by
+  have e := Stacks.HomologicalComplex₂.TotalMap.ι_totalMapf
+    (Stacks.SheafOfModules.Tensor.sheafification X.O) (Stacks.AlgebraicGeometry.RingedSite.presheafTensorBicomplex X A B) c t r
     (show ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (t, r) = c
       by simpa using h)
   exact (congrArg (fun z ↦ ((eqToIso (sheafification_def X.O)).hom.app _).val.app (op W)
-      (z.val.app (op W) (((sheafificationAdjunction X.O).unit.app _).app (op W)
+      (z.val.app (op W) (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.O).unit.app _).app (op W)
         (a ⊗ₜ[(ringSheaf X.O).obj.obj (op W)] b)))) e).trans <|
     (congrArg _ (unit_naturality_apply _ (op W) _)).trans
-      (eqToIso_sheafification_def_hom_app_unit_apply X _ (op W) _)
+      (Stacks.AlgebraicGeometry.RingedSite.eqToIso_sheafification_def_hom_app_unit_apply X _ (op W) _)
 
 end AlgebraicGeometry.RingedSite
 

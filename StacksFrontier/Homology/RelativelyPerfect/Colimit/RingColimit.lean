@@ -12,16 +12,17 @@ along the stages of a filtered colimit of `R₀`-algebras and of their base chan
 This is part 2 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -69,7 +70,7 @@ private theorem exists_directed_final (I : Type uI) [Category.{uJ} I] [IsFiltere
 /-- Forgetting the algebra structure preserves a connected colimit, without any relation
 between the universe of the base ring and the universe of its algebras. -/
 private def isColimit_forget₂_commAlgCat
-    {R : Type*} [CommRing R] {J : Type*} [Category* J] [IsConnected J]
+    {R : Type*} [CommRing R] {J : Type*} [Category* J] [CategoryTheory.IsConnected J]
     {F : J ⥤ CommAlgCat.{uR} R} {c : Cocone F} (hc : IsColimit c) :
     IsColimit ((forget₂ (CommAlgCat.{uR} R) CommRingCat).mapCocone c) := by
   classical
@@ -121,7 +122,7 @@ private def isColimit_underlying_ulift {R₀ : Type uR} [CommRing R₀]
     (hc : IsColimit ((CommAlgCat.uliftFunctor.{max uI uJ, uR, uR} R₀).mapCocone c)) :
     IsColimit ((forget (CommAlgCat.{max uI uJ uR} R₀)).mapCocone
       ((CommAlgCat.uliftFunctor.{max uI uJ, uR, uR} R₀).mapCocone c)) := by
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   have : PreservesFilteredColimitsOfSize.{uJ, uI}
       (forget CommRingCat.{max uI uJ uR}) :=
     preservesFilteredColimitsOfSize_of_univLE.{max uI uJ uR, max uI uJ uR} _
@@ -791,3 +792,4 @@ private theorem stage_above_finitePresentation_baseChange.{uM', uN'} {R₀ : Typ
 end PseudoCoherence
 
 end
+end Stacks

@@ -84,10 +84,11 @@ quasi-isomorphisms and is therefore itself a right derived functor of the compos
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward pushforwardOnHomotopy
   LeftDerivedPullback derivedPullbackPushforwardAdjunction)
 
@@ -238,7 +239,7 @@ The class is the connecting class of the sequence `0 ⟶ I·G' ⟶ G' ⟶ i_*i^*
 transpose of `φ`, read across `Li^* ⊣ Ri_*`. -/
 @[stacks 08MS]
 noncomputable def moduleMapObstruction :
-    { o : DerivedCategory.Ext
+    { o : CategoryTheory.DerivedCategory.Ext
         (d.functor.obj ((DerivedCategory.singleFunctor
           (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj F'))
         ((DerivedCategory.singleFunctor
@@ -271,7 +272,7 @@ noncomputable def moduleMapObstruction :
 /-- **Stacks 08MS.** The obstruction class `o(φ) ∈ Ext¹_O(Li^*F', I·G')` itself. -/
 @[stacks 08MS]
 noncomputable abbrev moduleMapObstructionClass :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       (d.functor.obj ((DerivedCategory.singleFunctor
         (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj F'))
       ((DerivedCategory.singleFunctor
@@ -290,3 +291,4 @@ end Thickening
 end Deformation.ToposThickening
 
 end
+end Stacks

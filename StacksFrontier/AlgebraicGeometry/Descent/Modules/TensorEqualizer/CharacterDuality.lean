@@ -20,11 +20,13 @@ with a fixed module, and a split coequalizer of character-module duals makes a f
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open CategoryTheory TensorProduct
 open scoped ModuleCat.Algebra
@@ -340,19 +342,19 @@ public theorem functorialCharacterModuleSection_comp
     (g : CharacterModule M →ₗ[R] CharacterModule N)
     (h : CharacterModule N →ₗ[R] CharacterModule P)
     (A : Type*) [AddCommGroup A] [Module R A] :
-    _root_.functorialCharacterModuleSection (h.comp g) A =
-      (_root_.functorialCharacterModuleSection h A).comp
-        (_root_.functorialCharacterModuleSection g A) :=
+    functorialCharacterModuleSection (h.comp g) A =
+      (functorialCharacterModuleSection h A).comp
+        (functorialCharacterModuleSection g A) :=
   rfl
 
 /-- The functorial character-module section of the identity is the identity. -/
 public theorem functorialCharacterModuleSection_id
     {R : Type u} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     (A : Type*) [AddCommGroup A] [Module R A] :
-    _root_.functorialCharacterModuleSection (LinearMap.id : CharacterModule M →ₗ[R]
+    functorialCharacterModuleSection (LinearMap.id : CharacterModule M →ₗ[R]
       CharacterModule M) A = LinearMap.id := by
   ext χ
-  simp [_root_.functorialCharacterModuleSection]
+  simp [functorialCharacterModuleSection]
 
 /-- The functorial section attached to a dual map is the dual of the map tensored with `A`. The
 modules may live in a universe independent of `A`. -/
@@ -360,14 +362,14 @@ theorem functorialCharacterModuleSection_dual_lTensor_any
     {R : Type u} [CommRing R] {A : Type v} [AddCommGroup A] [Module R A]
     {P Q : Type w} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
     (f : P →ₗ[R] Q) :
-    _root_.functorialCharacterModuleSection (CharacterModule.dual f) A =
+    functorialCharacterModuleSection (CharacterModule.dual f) A =
       CharacterModule.dual (LinearMap.lTensor A f) := by
   refine LinearMap.ext fun χ => ?_
   apply CharacterModule.ext
   intro z
   induction z using TensorProduct.inductionOn with
   | add z z' hz hz' =>
-      change ((_root_.functorialCharacterModuleSection
+      change ((functorialCharacterModuleSection
         (CharacterModule.dual f) A) χ) (z + z') =
         χ ((LinearMap.lTensor A f) (z + z'))
       rw [map_add, hz, hz', map_add, map_add]
@@ -392,9 +394,9 @@ noncomputable def characterDual_splitCoequalizer_tensor_any
       (ModuleCat.ofHom (CharacterModule.dual (LinearMap.lTensor A π))) := by
   refine {
     rightSection := ModuleCat.ofHom
-      (_root_.functorialCharacterModuleSection q.rightSection.hom A)
+      (functorialCharacterModuleSection q.rightSection.hom A)
     leftSection := ModuleCat.ofHom
-      (_root_.functorialCharacterModuleSection q.leftSection.hom A)
+      (functorialCharacterModuleSection q.leftSection.hom A)
     condition := ?_
     rightSection_π := ?_
     leftSection_bottom := ?_
@@ -406,7 +408,7 @@ noncomputable def characterDual_splitCoequalizer_tensor_any
       congrArg ModuleCat.Hom.hom q.condition
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_dual_lTensor_any] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h : (CharacterModule.dual π).comp q.rightSection.hom = LinearMap.id :=
@@ -414,7 +416,7 @@ noncomputable def characterDual_splitCoequalizer_tensor_any
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_id,
       functorialCharacterModuleSection_dual_lTensor_any] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h : (CharacterModule.dual g).comp q.leftSection.hom = LinearMap.id :=
@@ -422,7 +424,7 @@ noncomputable def characterDual_splitCoequalizer_tensor_any
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_id,
       functorialCharacterModuleSection_dual_lTensor_any] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom]
     have h : (CharacterModule.dual f).comp q.leftSection.hom =
@@ -430,7 +432,7 @@ noncomputable def characterDual_splitCoequalizer_tensor_any
       congrArg ModuleCat.Hom.hom q.leftSection_top
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_dual_lTensor_any] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
 
 /-- Tensoring with `A` carries a split coequalizer of character-module duals to a split
 coequalizer of the duals of the tensored maps. -/
@@ -443,14 +445,14 @@ public noncomputable def characterDual_splitCoequalizer_tensor
     {π : ModuleCat.of R (CharacterModule M) ⟶ ModuleCat.of R (CharacterModule P)}
     (q : IsSplitCoequalizer f g π) :
     IsSplitCoequalizer
-      (ModuleCat.ofHom (_root_.functorialCharacterModuleSection f.hom A))
-      (ModuleCat.ofHom (_root_.functorialCharacterModuleSection g.hom A))
-      (ModuleCat.ofHom (_root_.functorialCharacterModuleSection π.hom A)) := by
+      (ModuleCat.ofHom (functorialCharacterModuleSection f.hom A))
+      (ModuleCat.ofHom (functorialCharacterModuleSection g.hom A))
+      (ModuleCat.ofHom (functorialCharacterModuleSection π.hom A)) := by
   refine {
     rightSection := ModuleCat.ofHom
-      (_root_.functorialCharacterModuleSection q.rightSection.hom A)
+      (functorialCharacterModuleSection q.rightSection.hom A)
     leftSection := ModuleCat.ofHom
-      (_root_.functorialCharacterModuleSection q.leftSection.hom A)
+      (functorialCharacterModuleSection q.leftSection.hom A)
     condition := ?_
     rightSection_π := ?_
     leftSection_bottom := ?_
@@ -460,34 +462,34 @@ public noncomputable def characterDual_splitCoequalizer_tensor
     have h : π.hom.comp f.hom = π.hom.comp g.hom :=
       congrArg ModuleCat.Hom.hom q.condition
     simpa only [functorialCharacterModuleSection_comp] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h : π.hom.comp q.rightSection.hom = LinearMap.id :=
       congrArg ModuleCat.Hom.hom q.rightSection_π
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_id] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h : g.hom.comp q.leftSection.hom = LinearMap.id :=
       congrArg ModuleCat.Hom.hom q.leftSection_bottom
     simpa only [functorialCharacterModuleSection_comp,
       functorialCharacterModuleSection_id] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom]
     have h : f.hom.comp q.leftSection.hom = q.rightSection.hom.comp π.hom :=
       congrArg ModuleCat.Hom.hom q.leftSection_top
     simpa only [functorialCharacterModuleSection_comp] using
-      congrArg (fun k => _root_.functorialCharacterModuleSection k A) h
+      congrArg (fun k => functorialCharacterModuleSection k A) h
 
 /-- The functorial section attached to a dual map is the dual of the map tensored with `A`. -/
 public theorem functorialCharacterModuleSection_dual_lTensor
     {R : Type u} [CommRing R] {A : Type v} [AddCommGroup A] [Module R A]
     {P Q : Type v} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
     (f : P →ₗ[R] Q) :
-    _root_.functorialCharacterModuleSection (CharacterModule.dual f) A =
+    functorialCharacterModuleSection (CharacterModule.dual f) A =
       CharacterModule.dual (LinearMap.lTensor A f) :=
   functorialCharacterModuleSection_dual_lTensor_any f
 
@@ -549,3 +551,4 @@ public noncomputable def characterDual_splitCoequalizer_of_splitEqualizer
 end ModuleCat
 
 end
+end Stacks

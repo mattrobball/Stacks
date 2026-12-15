@@ -37,22 +37,24 @@ the residue field, taken as data.
 * [Stacks Project, Tag 0BL7](https://stacks.math.columbia.edu/tag/0BL7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section descends across an effective epimorphism once its pullbacks agree. -/
 private theorem descend_section_of_effectiveEpi
-    {X Y Z : Scheme.{u}} (π : X ⟶ Y) [EffectiveEpi π]
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) [EffectiveEpi π]
     (p : Z ⟶ Y) (s : X ⟶ Z) (hs : s ≫ p = π)
-    (hcompat : ∀ {W : Scheme.{u}} (g₁ g₂ : W ⟶ X),
+    (hcompat : ∀ {W : AlgebraicGeometry.Scheme.{u}} (g₁ g₂ : W ⟶ X),
       g₁ ≫ π = g₂ ≫ π → g₁ ≫ s = g₂ ≫ s) :
     ∃ t : Y ⟶ Z, t ≫ p = 𝟙 Y ∧ π ≫ t = s := by
   let t := EffectiveEpi.desc π s hcompat
@@ -76,15 +78,15 @@ private theorem dense_compl_closedPoint (R : Type u) [CommRing R] [IsLocalRing R
 /-- The preimage of a nonempty punctured local spectrum under a flat morphism is dense. -/
 private theorem isDominant_preimage_puncturedSpectrum_of_flat
     (R : Type u) [CommRing R] [IsLocalRing R]
-    {T : Scheme.{u}} (f : T ⟶ Spec (.of R)) [Flat f]
+    {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f]
     (hne : Set.Nonempty ({closedPoint R}ᶜ : Set (PrimeSpectrum R))) :
-    IsDominant ((f ⁻¹ᵁ puncturedSpectrum R).ι) := by
-  apply Opens.isDominant_ι
+    AlgebraicGeometry.IsDominant ((f ⁻¹ᵁ puncturedSpectrum R).ι) := by
+  apply AlgebraicGeometry.Opens.isDominant_ι
   obtain ⟨p, hp⟩ := hne
   rw [dense_iff_closure_eq]
   refine Set.eq_univ_of_forall fun q ↦ ?_
   by_cases hq : f q = closedPoint R
-  · obtain ⟨q', hspec, hmap⟩ := Flat.generalizingMap f (hq ▸ specializes_closedPoint p)
+  · obtain ⟨q', hspec, hmap⟩ := AlgebraicGeometry.Flat.generalizingMap f (hq ▸ specializes_closedPoint p)
     have hmem : q' ∈ (f ⁻¹ᵁ puncturedSpectrum R : Set T) := by
       change f q' ≠ closedPoint R
       rw [hmap]
@@ -134,7 +136,7 @@ private theorem preimage_puncturedSpectrum
     {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
     (f : A →+* B) [IsLocalHom f]
     (hmax : Ideal.map f (maximalIdeal A) = maximalIdeal B) :
-    (Spec.map (CommRingCat.ofHom f)) ⁻¹ᵁ (puncturedSpectrum A) = puncturedSpectrum B := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) ⁻¹ᵁ (puncturedSpectrum A) = puncturedSpectrum B := by
   ext p
   change PrimeSpectrum.comap f p ≠ closedPoint A ↔ p ≠ closedPoint B
   exact comap_ne_closedPoint_iff f hmax p
@@ -145,10 +147,10 @@ connected scheme is the restriction of a section of `p`. -/
 @[sga "3 VIB 5.6.1" "special case"]
 private theorem exists_section_of_henselian_hom
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsSepClosed (ResidueField R)]
-    {Y : Scheme.{u}} (p : Y ⟶ Spec (.of R)) [IsFinite p] [Etale p]
-    (U : Scheme.{u}) [ConnectedSpace U] (j : U ⟶ Spec (.of R)) (s : U ⟶ Y)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p]
+    (U : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace U] (j : U ⟶ AlgebraicGeometry.Spec (.of R)) (s : U ⟶ Y)
     (hs : s ≫ p = j) :
-    ∃ t : Spec (.of R) ⟶ Y, t ≫ p = 𝟙 _ ∧ j ≫ t = s :=
+    ∃ t : AlgebraicGeometry.Spec (.of R) ⟶ Y, t ≫ p = 𝟙 _ ∧ j ≫ t = s :=
   exists_section_of_henselian_of_isSepClosed R
     (MorphismProperty.Over.mk ⊤ p ⟨inferInstance, inferInstance⟩) U j s hs
 
@@ -162,14 +164,14 @@ private theorem extend_section_after_strictHenselization
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    (Y : FiniteEtaleOver (Spec (.of A)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of A)))
     (s : (puncturedSpectrum A).toScheme ⟶ Y.left)
     (hs : s ≫ Y.hom = (puncturedSpectrum A).ι) :
-    ∃ t : Spec (.of Ash) ⟶ Y.left,
-      t ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∧
-      ((Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ (puncturedSpectrum A)).ι ≫ t =
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ (puncturedSpectrum A)) ≫ s := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))
+    ∃ t : AlgebraicGeometry.Spec (.of Ash) ⟶ Y.left,
+      t ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∧
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ (puncturedSpectrum A)).ι ≫ t =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ (puncturedSpectrum A)) ≫ s := by
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))
   let U := puncturedSpectrum A
   let V := f ⁻¹ᵁ U
   have : IsLocalHom (algebraMap A Ash) := hAsh.isLocalHom
@@ -182,11 +184,11 @@ private theorem extend_section_after_strictHenselization
   have : IsSepClosed (maximalIdeal Ash).ResidueField := hAsh.sepClosed
   have : IsSepClosed (ResidueField Ash) := isSepClosed_residueField_of_maximalIdeal Ash
   have hpb : finiteEtale (pullback.snd Y.hom f) := MorphismProperty.pullback_snd Y.hom f Y.prop
-  have : IsFinite (pullback.snd Y.hom f) := hpb.1
-  have : Etale (pullback.snd Y.hom f) := hpb.2
+  have : AlgebraicGeometry.IsFinite (pullback.snd Y.hom f) := hpb.1
+  have : AlgebraicGeometry.Etale (pullback.snd Y.hom f) := hpb.2
   let ss : V.toScheme ⟶ pullback Y.hom f := pullback.lift ((f ∣_ U) ≫ s) V.ι (by
     rw [Category.assoc, hs]
-    exact morphismRestrict_ι f U)
+    exact AlgebraicGeometry.morphismRestrict_ι f U)
   have hss : ss ≫ pullback.snd Y.hom f = V.ι := pullback.lift_snd _ _ _
   obtain ⟨tz, htz, hvz⟩ :=
     exists_section_of_henselian_hom Ash (pullback.snd Y.hom f) V.toScheme V.ι ss hss
@@ -198,23 +200,23 @@ private theorem extend_section_after_strictHenselization
 /-- Two extensions of one section agree on the kernel pair of a morphism when the open they
 extend across pulls back to something dominant there. -/
 private theorem compatible_extension_on_kernelPair
-    {S T Y : Scheme.{u}} (f : T ⟶ S) (p : Y ⟶ S)
-    [IsFinite p] [Etale p] (U : S.Opens)
+    {S T Y : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (p : Y ⟶ S)
+    [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (U : S.Opens)
     (s : U.toScheme ⟶ Y) (t : T ⟶ Y)
     (ht : t ≫ p = f)
     (hext : (f ⁻¹ᵁ U).ι ≫ t = (f ∣_ U) ≫ s)
-    [IsDominant (((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι)] :
+    [AlgebraicGeometry.IsDominant (((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι)] :
     pullback.fst f f ≫ t = pullback.snd f f ≫ t := by
   let q₁ := pullback.fst f f
   let q₂ := pullback.snd f f
   let r := q₁ ≫ f
   let V := r ⁻¹ᵁ U
   let V₀ := f ⁻¹ᵁ U
-  let H := isPullback_morphismRestrict f U
+  let H := AlgebraicGeometry.isPullback_morphismRestrict f U
   have key : ∀ q : pullback f f ⟶ T, q ≫ f = r → V.ι ≫ q ≫ t = (r ∣_ U) ≫ s := by
     intro q hq
     let a : V.toScheme ⟶ V₀.toScheme :=
-      H.lift (r ∣_ U) (V.ι ≫ q) (by rw [morphismRestrict_ι, Category.assoc, hq])
+      H.lift (r ∣_ U) (V.ι ≫ q) (by rw [AlgebraicGeometry.morphismRestrict_ι, Category.assoc, hq])
     calc
       V.ι ≫ q ≫ t = (a ≫ V₀.ι) ≫ t := by rw [H.lift_snd, Category.assoc]
       _ = (r ∣_ U) ≫ s := by rw [Category.assoc, hext, ← Category.assoc, H.lift_fst]
@@ -236,15 +238,15 @@ private theorem extend_section_from_puncturedSpectrum
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra A Ash]
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    (Y : FiniteEtaleOver (Spec (.of A)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of A)))
     (s : (puncturedSpectrum A).toScheme ⟶ Y.left)
     (hs : s ≫ Y.hom = (puncturedSpectrum A).ι) :
-    ∃ t : Spec (.of A) ⟶ Y.left,
+    ∃ t : AlgebraicGeometry.Spec (.of A) ⟶ Y.left,
       t ≫ Y.hom = 𝟙 _ ∧ (puncturedSpectrum A).ι ≫ t = s := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))
+  let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))
   let U := puncturedSpectrum A
-  have : IsFinite Y.hom := Y.prop.1
-  have : Etale Y.hom := Y.prop.2
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   obtain ⟨tsh, htsh, hUsh⟩ :=
     extend_section_after_strictHenselization A κsep Ash hAsh hconnected Y s hs
   have : Module.Flat A Ash := hAsh.flat
@@ -252,17 +254,17 @@ private theorem extend_section_from_puncturedSpectrum
   have : Module.FaithfullyFlat A Ash := Module.FaithfullyFlat.of_flat_of_isLocalHom
   have hff : (algebraMap A Ash).FaithfullyFlat :=
     RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance
-  have hcover : Flat f ∧ Surjective f := (flat_and_surjective_SpecMap_iff _).mpr hff
-  have : Flat f := hcover.1
-  have : Surjective f := hcover.2
-  have : IsRegularEpi f := isRegularEpi_of_flat_of_surjective_of_isAffine f
+  have hcover : AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.Surjective f := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr hff
+  have : AlgebraicGeometry.Flat f := hcover.1
+  have : AlgebraicGeometry.Surjective f := hcover.2
+  have : IsRegularEpi f := AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine f
   have : EffectiveEpi f := inferInstance
   have hne := nonempty_compl_closedPoint_of_isConnected hAsh.maximalIdeal_map hconnected
   let q₁ := pullback.fst f f
-  have : Flat q₁ :=
+  have : AlgebraicGeometry.Flat q₁ :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f f).flip inferInstance
-  have : Flat (q₁ ≫ f) := inferInstance
-  have : IsDominant (((q₁ ≫ f) ⁻¹ᵁ U).ι) :=
+  have : AlgebraicGeometry.Flat (q₁ ≫ f) := inferInstance
+  have : AlgebraicGeometry.IsDominant (((q₁ ≫ f) ⁻¹ᵁ U).ι) :=
     isDominant_preimage_puncturedSpectrum_of_flat A (q₁ ≫ f) hne
   have hpair : q₁ ≫ tsh = pullback.snd f f ≫ tsh :=
     compatible_extension_on_kernelPair f Y.hom U s tsh htsh hUsh
@@ -273,16 +275,16 @@ private theorem extend_section_from_puncturedSpectrum
       g₁ ≫ tsh = (w ≫ q₁) ≫ tsh := by rw [pullback.lift_fst]
       _ = w ≫ (pullback.snd f f ≫ tsh) := by rw [Category.assoc, hpair]
       _ = g₂ ≫ tsh := by rw [← Category.assoc, pullback.lift_snd])
-  have : Flat (f ∣_ U) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f U).flip inferInstance
-  have : Surjective (f ∣_ U) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f U).flip inferInstance
-  have : Epi (f ∣_ U) := Flat.epi_of_flat_of_surjective _
+  have : AlgebraicGeometry.Flat (f ∣_ U) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip inferInstance
+  have : AlgebraicGeometry.Surjective (f ∣_ U) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip inferInstance
+  have : Epi (f ∣_ U) := AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
   refine ⟨t, ht, ?_⟩
   apply (cancel_epi (f ∣_ U)).mp
   calc
     (f ∣_ U) ≫ (U.ι ≫ t) = ((f ∣_ U) ≫ U.ι) ≫ t := (Category.assoc ..).symm
-    _ = ((f ⁻¹ᵁ U).ι ≫ f) ≫ t := by rw [morphismRestrict_ι]
+    _ = ((f ⁻¹ᵁ U).ι ≫ f) ≫ t := by rw [AlgebraicGeometry.morphismRestrict_ι]
     _ = (f ⁻¹ᵁ U).ι ≫ tsh := by rw [Category.assoc, hft]
     _ = (f ∣_ U) ≫ s := hUsh
 
@@ -300,22 +302,22 @@ theorem fullyFaithful_finiteEtaleBaseChange_to_puncturedSpectrum
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash))) :
     Nonempty (finiteEtaleBaseChange (puncturedSpectrum A).ι).FullyFaithful := by
   let F := finiteEtaleBaseChange (puncturedSpectrum A).ι
-  have : IsDominant (puncturedSpectrum A).ι := by
-    apply Opens.isDominant_ι
+  have : AlgebraicGeometry.IsDominant (puncturedSpectrum A).ι := by
+    apply AlgebraicGeometry.Opens.isDominant_ι
     exact dense_compl_closedPoint A
       (nonempty_compl_closedPoint_of_isConnected hAsh.maximalIdeal_map hconnected)
   have : F.Faithful := faithful_finiteEtaleBaseChange_of_isDominant _
   have hfull : F.Full := by
     refine ⟨?_⟩
     intro Y Z h
-    let X := Spec (.of A)
+    let X := AlgebraicGeometry.Spec (.of A)
     let U := puncturedSpectrum A
     let Yo : Over X := Over.mk Y.hom
     let Zo : Over X := Over.mk Z.hom
-    have : IsFinite Yo.hom := Y.prop.1
-    have : Etale Yo.hom := Y.prop.2
-    have : IsFinite Zo.hom := Z.prop.1
-    have : Etale Zo.hom := Z.prop.2
+    have : AlgebraicGeometry.IsFinite Yo.hom := Y.prop.1
+    have : AlgebraicGeometry.Etale Yo.hom := Y.prop.2
+    have : AlgebraicGeometry.IsFinite Zo.hom := Z.prop.1
+    have : AlgebraicGeometry.Etale Zo.hom := Z.prop.2
     obtain ⟨W, hWfin, hWet, ⟨e⟩⟩ := Stacks.FundamentalGroup.exists_finiteEtale_internalHom X Yo Zo
     let Wfe : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ W.hom ⟨hWfin, hWet⟩
     let B : Over X := Over.mk U.ι
@@ -399,3 +401,4 @@ theorem fullyFaithful_finiteEtaleBaseChange_to_puncturedSpectrum
 end AlgebraicGeometry
 
 end
+end Stacks

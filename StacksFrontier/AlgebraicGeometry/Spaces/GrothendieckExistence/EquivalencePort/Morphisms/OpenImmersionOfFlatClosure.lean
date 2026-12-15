@@ -20,7 +20,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.FiniteTypeTfae
 public import StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionProper
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.Thickenings.SchemeChartLift
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -50,14 +52,15 @@ the chart, and an isomorphism over the scheme-theoretically dense open `D` by St
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The chart `V ×_S Z ⟶ X ×_S Z` of the product, induced by a chart `a : V ⟶ X`, is a base
 change of `a`. -/
@@ -79,21 +82,21 @@ of `(u, j)` along `β`. Then `k` is the inverse image of the closure `T`, and th
 theorem C1573.exists_chart_schemeTheoreticImage (X : AlgebraicSpaces B S hS)
     (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     {D Z V VZ T₀ : BigFppfOver B S hS} (gZ : yoneda.obj Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
-    (s : yoneda.obj D ⟶ pullback f gZ) (hs : IsQuasiCompact B S hS s)
+    (s : yoneda.obj D ⟶ Limits.pullback f gZ) (hs : IsQuasiCompact B S hS s)
     (a : yoneda.obj V ⟶ X.obj)
-    (hasurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hasurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (β : yoneda.obj VZ ⟶ pullback f gZ) (prV : VZ ⟶ V)
+    (β : yoneda.obj VZ ⟶ Limits.pullback f gZ) (prV : VZ ⟶ V)
     (hβ : IsPullback β (yoneda.map prV) (pullback.fst f gZ) a)
     (k : T₀ ⟶ VZ) [Mono k]
     (hk : Subfunctor.range (yoneda.map k) =
       schemeTheoreticImageSubfunctor B S hS (pullback.snd s β)) :
     ∃ χ : yoneda.obj T₀ ⟶ (schemeTheoreticImageSubfunctor B S hS s).toFunctor,
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf χ ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf χ ∧
       χ ≫ (schemeTheoreticImageSubfunctor B S hS s).ι = yoneda.map k ≫ β ∧
       IsPullback χ (yoneda.map (k ≫ prV))
@@ -101,11 +104,11 @@ theorem C1573.exists_chart_schemeTheoreticImage (X : AlgebraicSpaces B S hS)
   set T := schemeTheoreticImageSubfunctor B S hS s with hTdef
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
   have hZa := isAlgebraicSpace_yoneda B S hS Z
-  have hXZ : IsAlgebraicSpace B S hS (pullback f gZ) :=
+  have hXZ : IsAlgebraicSpace B S hS (Limits.pullback f gZ) :=
     isAlgebraicSpace_pullback B S hS f gZ X.property hZa hY
-  set QE := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  set QE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hQE
-  set QS := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  set QS := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hQS
   have hQEbc : QE.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
@@ -119,7 +122,7 @@ theorem C1573.exists_chart_schemeTheoreticImage (X : AlgebraicSpaces B S hS)
     rw [hk, hTdef]
     exact (schemeTheoreticImageSubfunctor_pullback_snd_of_isEtale_of_isQuasiCompact' B S hS s β
       (isAlgebraicSpace_yoneda B S hS D) hXZ (isAlgebraicSpace_yoneda B S hS VZ) hs hβet).symm
-  have hsqT := Subfunctor.isPullback_preimage β T
+  have hsqT := CategoryTheory.Subfunctor.isPullback_preimage β T
   have hfpE : QE.presheaf (T.fromPreimage β) := hQEbc.of_isPullback hsqT.flip hβE
   have hfpS : QS.presheaf (T.fromPreimage β) := hQSbc.of_isPullback hsqT.flip hβS
   have : Mono (yoneda.map k) := inferInstance
@@ -148,34 +151,34 @@ theorem C1573.isOpenImmersion_schemeTheoreticImage_of_flat_chart (X : AlgebraicS
     {D Z V VZ T₀ : BigFppfOver B S hS} (gZ : yoneda.obj Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (u : yoneda.obj D ⟶ X.obj) (j : D ⟶ Z)
     (hj : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j))
-    (hjqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map j))
-    (hjdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map j))
+    (hjqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map j))
+    (hjdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map j))
     (hs : IsQuasiCompact B S hS (pullback.lift u (yoneda.map j)
       ((isTerminal_yoneda_obj_base B S hS).hom_ext _ _) :
-        yoneda.obj D ⟶ pullback f gZ))
+        yoneda.obj D ⟶ Limits.pullback f gZ))
     (a : yoneda.obj V ⟶ X.obj)
-    (hasurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hasurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (β : yoneda.obj VZ ⟶ pullback f gZ) (prV : VZ ⟶ V) (prZ : VZ ⟶ Z)
+    (β : yoneda.obj VZ ⟶ Limits.pullback f gZ) (prV : VZ ⟶ V) (prZ : VZ ⟶ Z)
     (hβ : IsPullback β (yoneda.map prV) (pullback.fst f gZ) a)
     (hβZ : β ≫ pullback.snd f gZ = yoneda.map prZ)
     (k : T₀ ⟶ VZ) [Mono k]
     (hk : Subfunctor.range (yoneda.map k) = schemeTheoreticImageSubfunctor B S hS
       (pullback.snd (pullback.lift u (yoneda.map j)
           ((isTerminal_yoneda_obj_base B S hS).hom_ext _ _) :
-            yoneda.obj D ⟶ pullback f gZ) β))
+            yoneda.obj D ⟶ Limits.pullback f gZ) β))
     (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (k ≫ prZ))) :
     IsOpenImmersion B S hS ((schemeTheoreticImageSubfunctor B S hS (pullback.lift u (yoneda.map j)
       ((isTerminal_yoneda_obj_base B S hS).hom_ext _ _) :
-        yoneda.obj D ⟶ pullback f gZ)).ι ≫ pullback.snd f gZ) := by
-  set s : yoneda.obj D ⟶ pullback f gZ :=
+        yoneda.obj D ⟶ Limits.pullback f gZ)).ι ≫ pullback.snd f gZ) := by
+  set s : yoneda.obj D ⟶ Limits.pullback f gZ :=
     pullback.lift u (yoneda.map j) ((isTerminal_yoneda_obj_base B S hS).hom_ext _ _) with hsdef
   set T := schemeTheoreticImageSubfunctor B S hS s with hTdef
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
   have hZa := isAlgebraicSpace_yoneda B S hS Z
-  have hXZ : IsAlgebraicSpace B S hS (pullback f gZ) :=
+  have hXZ : IsAlgebraicSpace B S hS (Limits.pullback f gZ) :=
     isAlgebraicSpace_pullback B S hS f gZ X.property hZa hY
   have hTc : IsClosedSubspace B S hS T :=
     isClosedSubspace_schemeTheoreticImageSubfunctor B S hS s hXZ
@@ -185,7 +188,7 @@ theorem C1573.isOpenImmersion_schemeTheoreticImage_of_flat_chart (X : AlgebraicS
   have hW : IsOpenSubspace B S hS W := isOpenSubspace_range_of_isOpenImmersion D (yoneda.map j) hjo
   set eW := rangeIsoOfIsOpenImmersion D (yoneda.map j) hjo with heW
   have heWι : eW.hom ≫ W.ι = yoneda.map j := Subfunctor.toRange_ι _
-  set s' : W.toFunctor ⟶ pullback f gZ := eW.inv ≫ s with hs'def
+  set s' : W.toFunctor ⟶ Limits.pullback f gZ := eW.inv ≫ s with hs'def
   have hs' : s' ≫ pullback.snd f gZ = W.ι := by
     rw [hs'def, Category.assoc, pullback.lift_snd]
     exact (Iso.inv_comp_eq _).2 heWι.symm
@@ -225,20 +228,20 @@ theorem C1573.isOpenImmersion_schemeTheoreticImage_of_flat_chart (X : AlgebraicS
       (isLocallyOfFiniteType_of_isClosedImmersion B S hS _ hTc.2) hlftZ
   -- flatness, on the chart
   have hTflat : IsFlat B S hS (T.ι ≫ pullback.snd f gZ) := by
-    set QE := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    set QE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) with hQE
-    set QS := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    set QS := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) with hQS
     obtain ⟨χ, hχE, hχS, hχι, -⟩ := exists_chart_schemeTheoreticImage X f gZ s hs a hasurj
       haet β prV hβ k hk
     have hidE : QE.presheaf (𝟙 (yoneda.obj Z)) := by
-      have _ : MorphismProperty.ContainsIdentities (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      have _ : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
         MorphismProperty.IsMultiplicative.toContainsIdentities
       have _ : MorphismProperty.ContainsIdentities QE :=
         MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
       have _ : MorphismProperty.RespectsIso QE :=
         MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-      exact MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj Z))
+      exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj Z))
     have hcomm : yoneda.map (k ≫ prZ) ≫ 𝟙 _ = χ ≫ (T.ι ≫ pullback.snd f gZ) := by
       rw [Category.comp_id, ← Category.assoc, hχι, Category.assoc, hβZ, yoneda.map_comp]
     exact holdsOnEveryEtaleChart_of_surjectiveChart B S hS _
@@ -250,3 +253,4 @@ theorem C1573.isOpenImmersion_schemeTheoreticImage_of_flat_chart (X : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

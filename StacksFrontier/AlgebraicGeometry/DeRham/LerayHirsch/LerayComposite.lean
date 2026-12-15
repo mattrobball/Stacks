@@ -34,7 +34,7 @@ with composition and with commutative squares of ringed spaces.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.LerayCupPairing
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces

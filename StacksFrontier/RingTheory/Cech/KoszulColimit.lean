@@ -43,6 +43,7 @@ sequence entries whose indices do not occur in that vector.
 * [The Stacks Project, Tag 0913](https://stacks.math.columbia.edu/tag/0913)
 -/
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.Limits
 open scoped ExteriorAlgebra
@@ -305,12 +306,12 @@ private abbrev complementIndex {r p q : ℕ} (h : p + q = r)
 
 /-- The generator of the `t`-th summand of the Čech term given by `x / (∏ i ∈ t, f i) ^ (n + 1)`. -/
 private abbrev cechFraction {R : Type u} [CommRing R] {r p : ℕ} (f : Fin r → R) (n : ℕ)
-    (t : {t : Finset (Fin r) // t.card = p}) (x : R) : Cech.cechTerm f R p :=
+    (t : {t : Finset (Fin r) // t.card = p}) (x : R) : Root.Cech.cechTerm f R p :=
   DirectSum.lof R _ (fun t ↦ Cech.cechMod f R t.val) t (fraction (∏ i ∈ t.val, f i) x (n + 1))
 
 private def localizeExterior {R : Type u} [CommRing R] {r : ℕ}
     (f : Fin r → R) (n p q : ℕ) (h : p + q = r) :
-    (⋀[R]^q (Fin r → R)) →ₗ[R] Cech.cechTerm f R p :=
+    (⋀[R]^q (Fin r → R)) →ₗ[R] Root.Cech.cechTerm f R p :=
   (exteriorBasis R r
       q).constr R (fun s ↦ cechFraction f n (complementIndex h s) (orientation s.valᶜ))
 
@@ -396,7 +397,7 @@ private lemma localizeExterior_transition {R : Type u} [CommRing R] {r : ℕ}
 
 private def cechLegComponent {R : Type u} [CommRing R] {r : ℕ}
     (f : Fin r → R) (n p : ℕ) :
-    (koszulPowerCochainComplex f n).X p ⟶ (Cech.cechComplex f R).X p :=
+    (koszulPowerCochainComplex f n).X p ⟶ (Root.Cech.cechComplex f R).X p :=
   if h : p ≤ r then
     (degreeIso f n p (r - p) (by omega)).inv ≫
       ModuleCat.ofHom (localizeExterior f n p (r - p) (by omega))
@@ -412,16 +413,16 @@ private lemma cechLegComponent_degreeIso {R : Type u} [CommRing R] {r : ℕ}
   simp only [cechLegComponent, dite_eq_left hp, Iso.hom_inv_id_assoc]
 
 private lemma isZero_cechTerm {R : Type u} [CommRing R] {r : ℕ}
-    (f : Fin r → R) (p : ℕ) (hp : r < p) : IsZero ((Cech.cechComplex f R).X p) := by
+    (f : Fin r → R) (p : ℕ) (hp : r < p) : IsZero ((Root.Cech.cechComplex f R).X p) := by
   have : IsEmpty {s : Finset (Fin r) // s.card = p} := ⟨fun s ↦ by
     have := Finset.card_le_univ s.val
     simp only [Fintype.card_fin, s.property] at this
     omega⟩
-  change IsZero (ModuleCat.of R (Cech.cechTerm f R p))
+  change IsZero (ModuleCat.of R (Root.Cech.cechTerm f R p))
   exact ModuleCat.isZero_of_subsingleton _
 
 private def cechLeg {R : Type u} [CommRing R] {r : ℕ}
-    (f : Fin r → R) (n : ℕ) : koszulPowerCochainComplex f n ⟶ Cech.cechComplex f R where
+    (f : Fin r → R) (n : ℕ) : koszulPowerCochainComplex f n ⟶ Root.Cech.cechComplex f R where
   f p := cechLegComponent f n p
   comm' p j hpj := by
     obtain rfl : p + 1 = j := hpj
@@ -433,7 +434,7 @@ private def cechLeg {R : Type u} [CommRing R] {r : ℕ}
         ← Category.assoc (degreeIso f n p (q + 1) h).hom, degreeIso_d f n p q h,
         Preadditive.zsmul_comp, Category.assoc, cechLegComponent_degreeIso]
       apply ModuleCat.hom_ext
-      simp only [Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_comp,
+      simp only [Root.Cech.cechComplex, CochainComplex.of_d, ModuleCat.hom_comp,
         ModuleCat.hom_zsmul, ModuleCat.hom_ofHom]
       change (Cech.cechD f R p).comp (localizeExterior f n p (q + 1) h) =
         ((-1 : ℤ) ^ r) • ((localizeExterior f n (p + 1) q (by omega)).comp
@@ -623,7 +624,7 @@ private lemma cechLeg_naturality {R : Type u} [CommRing R] {r : ℕ}
 
 private def cechCocone {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) :
     Cocone (koszulPowerDiagram f (powerTransition f)) where
-  pt := Cech.cechComplex f R
+  pt := Root.Cech.cechComplex f R
   ι := NatTrans.ofSequence (cechLeg f)
     (fun n ↦ (cechLeg_naturality f n).trans (Category.comp_id _).symm)
 
@@ -682,7 +683,7 @@ public theorem cechComplex_isColimit_koszulPowerComplexes
             ⟨ExteriorAlgebra.ιMulti R q
                 (fun k ↦ Pi.single (s.orderEmbOfFin hs k) 1),
               Koszul.ιMulti_mem q _⟩) ∧
-      ∃ ι : ∀ n : ℕ, koszulPowerCochainComplex f n ⟶ Cech.cechComplex f R,
+      ∃ ι : ∀ n : ℕ, koszulPowerCochainComplex f n ⟶ Root.Cech.cechComplex f R,
         ∃ hι : ∀ n : ℕ,
             (koszulPowerDiagram f σ).map (homOfLE (Nat.le_succ n)) ≫
               ι (n + 1) = ι n,
@@ -699,10 +700,10 @@ public theorem cechComplex_isColimit_koszulPowerComplexes
                   ((-1 : R) ^ ((∑ i ∈ t, (i.val + 1)) + p + r * p))
                   ⟨(∏ i ∈ t, f i) ^ (n + 1), n + 1, rfl⟩)) ∧
           Nonempty (IsColimit
-            ({ pt := Cech.cechComplex f R
+            ({ pt := Root.Cech.cechComplex f R
                ι := NatTrans.ofSequence
                  (F := koszulPowerDiagram f σ)
-                 (G := (Functor.const ℕ).obj (Cech.cechComplex f R)) ι
+                 (G := (Functor.const ℕ).obj (Root.Cech.cechComplex f R)) ι
                  (fun n ↦ (hι n).trans (Category.comp_id _).symm) } :
               Cocone (koszulPowerDiagram f σ))) := by
   refine ⟨powerTransition f, ?_, cechLeg f, cechLeg_naturality f, ?_, ⟨cechCoconeIsColimit f⟩⟩
@@ -719,3 +720,4 @@ public theorem cechComplex_isColimit_koszulPowerComplexes
     exact he.trans (by rw [orientation_eq t ht])
 
 end Cech
+end Stacks

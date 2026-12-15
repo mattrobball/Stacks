@@ -196,7 +196,7 @@ theorem chowCohomologyRestriction_res_eq_zero
 /-- **Assumption (A2) for `Q|_T = 0` on every scheme over `T`**: the power sums of `Q` restrict to
 zero on every scheme over `T`. -/
 theorem res_perfectPowerSumTotal_apply_eq_zero_of_isZero
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ) (hzero : IsZero (restrictToInfinity C f b Q iT))
     {Y : Scheme.{u}} (h : Y ⟶ T) [LocallyOfFiniteType h] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (hs : (h ≫ iT ≫ modificationInclusionAtInfinity f b) ≫ (modificationProjection f b ≫ f) = sY) :
@@ -280,7 +280,7 @@ private theorem res_modification_apply_eq_zero_of_preimage
       (hs : (h ≫ iT ≫ modificationInclusionAtInfinity f b) ≫ (modificationProjection f b ≫ f) = sY),
       TotalChowClass.res (h ≫ iT ≫ modificationInclusionAtInfinity f b) hs K p = 0)
     {W' : Scheme.{u}} (g : W' ⟶ W) [IsProper g] {Y : Scheme.{u}}
-    (h : Y ⟶ pullback iT (infinityMap f b g)) [LocallyOfFiniteType h] (sY : Y ⟶ C.S)
+    (h : Y ⟶ Limits.pullback iT (infinityMap f b g)) [LocallyOfFiniteType h] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY]
     (hs : (h ≫ pullback.snd iT (infinityMap f b g) ≫ modificationInclusionAtInfinity f (g ≫ b)) ≫
       (modificationProjection f (g ≫ b) ≫ f) = sY) :
@@ -406,7 +406,7 @@ theorem chernClassOnPreimage_eq_res (hQ : HasDefinedChernClasses Q) (p : ℕ) :
 
 /-- `P_p(Q|_E)` is the restriction of `P(Q)` to `E`, in degree `p`. -/
 theorem powerSumOnPreimage_eq_res
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ) :
     powerSumOnPreimage C f b iZ hQ p =
       TotalChowClass.res (preimageInclusion f b iZ ≫ modificationInclusionAtInfinity f b)
@@ -425,7 +425,7 @@ theorem powerSumOnPreimage_eq_res
 /-- **The class `P'_p(Q)` of Stacks 0F9K is `(E ⟶ Z)_* ∘ P'_p(Q|_E) ∘ C`** in the form of
 `Stacks.Chow.GysinAtInfinity.localizedClassAtInfinityOf`. -/
 theorem localizedPowerSumClassAtInfinity_eq
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ)
     (hT : ∀ w : modificationFibreAtInfinity f b,
       (modificationProjectionAtInfinity f b).base w ∉ Set.range iZ.base → w ∈ Set.range iT.base)
@@ -512,7 +512,7 @@ theorem localizedChernClassAtInfinity_eq_of_closed (hQ : HasDefinedChernClasses 
 
 /-- **Stacks 0FAU, independence of `T`, for `P'_p(Q)`.** -/
 theorem localizedPowerSumAtInfinity_eq_of_closed
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ)
     {T₁ : Scheme.{u}} (iT₁ : T₁ ⟶ modificationFibreAtInfinity f b) [IsClosedImmersion iT₁]
     (hT₁ : ∀ w : modificationFibreAtInfinity f b,
@@ -634,7 +634,7 @@ proper and an isomorphism over `𝐀¹_X`, and `Q' = g^*Q`. For every closed sub
 `T' ⊆ W'_∞` satisfying (A2) for `b ∘ g` and `Q'`, the class `P'_p(Q')` built from `b ∘ g`, `Q'`
 and `T'` is `P'_p(Q)`. -/
 theorem localizedPowerSumAtInfinity_modification
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ)
     {T : Scheme.{u}} (iT : T ⟶ modificationFibreAtInfinity f b) [IsClosedImmersion iT]
     (hT : ∀ w : modificationFibreAtInfinity f b,
@@ -652,14 +652,14 @@ theorem localizedPowerSumAtInfinity_modification
     haveI := hg
     localizedPowerSumClassAtInfinity (p := p) C (isIso_pullbackSnd_comp f b g) iZ
         (hasDefinedChernClasses_derivedPullback g hQ)
-        (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q perfect)
+        (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q perfect)
         hT' hzero' =
       localizedPowerSumClassAtInfinity (p := p) C hA iZ hQ perfect hT hzero := by
   have := hA
   have := hg
   have hQ' := hasDefinedChernClasses_derivedPullback g hQ
   have perfect' :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q perfect
+    AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q perfect
   have hW := res_perfectPowerSumTotal_derivedPullback C (modificationProjection f b ≫ f) g
     (modificationProjection_comp_structure C f b g) perfect hQ perfect' hQ'
   have hK := fun {Y : Scheme.{u}} (h : Y ⟶ T) [LocallyOfFiniteType h] (sY : Y ⟶ C.S)
@@ -705,7 +705,7 @@ perfect with Chern classes defined (A0) — the class `P'_p(Q) ∈ A^p(Z ⟶ X)`
 @[stacks 0FAU "the P'_p(Q) half: independence of the choice of the closed subscheme T, and \
 P'_p(Q) = P'_p(Q') for a proper g : W' ⟶ W which is an isomorphism over 𝐀¹_X and Q' = g^*Q"]
 theorem localizedPowerSumAtInfinity_invariance
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ) :
     (∀ {T₁ : Scheme.{u}} (iT₁ : T₁ ⟶ modificationFibreAtInfinity f b) [IsClosedImmersion iT₁]
       (hT₁ : ∀ w : modificationFibreAtInfinity f b,
@@ -743,7 +743,7 @@ theorem localizedPowerSumAtInfinity_invariance
         haveI := hg
         localizedPowerSumClassAtInfinity (p := p) C (isIso_pullbackSnd_comp f b g) iZ
             (hasDefinedChernClasses_derivedPullback g hQ)
-            (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q
+            (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom Q
               perfect)
             hT' hzero' =
           localizedPowerSumClassAtInfinity (p := p) C hA iZ hQ perfect hT hzero) :=
@@ -770,7 +770,7 @@ Perfectness of `Q` is a hypothesis of the source; the construction of `c'_p(Q)` 
 @[stacks 0FAU "the c'_p(Q) half: independence of the choice of the closed subscheme T, and \
 c'_p(Q) = c'_p(Q') for a proper g : W' ⟶ W which is an isomorphism over 𝐀¹_X and Q' = g^*Q"]
 theorem localizedChernClassAtInfinity_invariance
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ) :
     (∀ {T₁ : Scheme.{u}} (iT₁ : T₁ ⟶ modificationFibreAtInfinity f b) [IsClosedImmersion iT₁]
       (hT₁ : ∀ w : modificationFibreAtInfinity f b,

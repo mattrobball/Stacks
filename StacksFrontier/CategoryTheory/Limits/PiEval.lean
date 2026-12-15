@@ -45,11 +45,13 @@ limits *is* a limit, and its image under `Pi.eval B i` is, by definition, the li
 `i`-th component, so `preservesLimit_of_preserves_limit_cone` applies with nothing to check.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Pi
+open scoped _root_.CategoryTheory.Pi
 
 universe w v u v' u' j₁ j₂
 
@@ -277,6 +279,7 @@ end LeftAdjoint
 end CategoryTheory.Pi
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v u v' u'
 
@@ -303,3 +306,4 @@ def piAdjunction {L : ∀ i, A i ⥤ B i} {R : ∀ i, B i ⥤ A i} (adj : ∀ i,
 end CategoryTheory.Functor
 
 end
+end Stacks

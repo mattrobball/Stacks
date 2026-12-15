@@ -113,9 +113,10 @@ with the base.
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (SDerivation moduleOfDifferentials)
 open Stacks.Thickenings (deformationHomSections immersionConormalSheaf moduleHomSections
@@ -180,7 +181,7 @@ def schemeMorphismModuleHomLinearEquiv
   letI : Linear k (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) :=
     AlgebraicGeometry.modulesLinear k (Over.mk pY)
   letI := schemeMorphismPushforward_linear f pY
-  Adjunction.homLinearEquiv k (modulePullbackPushforwardAdjunction f.toLRSHom.toShHom) M N
+  CategoryTheory.Adjunction.homLinearEquiv k (modulePullbackPushforwardAdjunction f.toLRSHom.toShHom) M N
 
 /-- `Deformation.Examples.schemeMorphismModuleHomLinearEquiv` is the bijection of the adjunction
 of [Stacks Project, Tag 0096], so it is not an arbitrary reparametrisation. -/
@@ -394,3 +395,4 @@ end Lifts
 end Deformation.Examples
 
 end
+end Stacks

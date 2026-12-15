@@ -48,7 +48,7 @@ of `Stacks.ClosedImmersion.conormalSheafIsoOfSquare`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -59,8 +59,8 @@ variable {Z X : RingedSpace.{u, u}}
 
 /-- **The unit of `p^* ⊣ p_*` along an equality of morphisms of ringed spaces.** For `p = q` the
 unit of `q^* ⊣ q_*` is the unit of `p^* ⊣ p_*` followed by the transport of its target. -/
-theorem unit_app_eq_comp_eqToHom {p q : Z ⟶ X} (h : p = q)
-    (M : SheafOfModules.{u} (structureSheafRing X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_app_eq_comp_eqToHom {p q : Z ⟶ X} (h : p = q)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing X)) :
     (modulePullbackPushforwardAdjunction q).unit.app M =
       (modulePullbackPushforwardAdjunction p).unit.app M ≫
         eqToHom (congrArg (fun r : Z ⟶ X =>
@@ -70,8 +70,8 @@ theorem unit_app_eq_comp_eqToHom {p q : Z ⟶ X} (h : p = q)
 
 /-- The components of `RingedSpaceModuleAdjunction.modulePullbackCongr` are the transports
 of the objects along the equality of morphisms. -/
-theorem modulePullbackCongr_hom_app {p q : Z ⟶ X} (h : p = q)
-    (M : SheafOfModules.{u} (structureSheafRing X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackCongr_hom_app {p q : Z ⟶ X} (h : p = q)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing X)) :
     (modulePullbackCongr h).hom.app M =
       eqToHom (congrArg (fun r : Z ⟶ X => (modulePullback r).obj M) h) := by
   subst h
@@ -81,8 +81,8 @@ theorem modulePullbackCongr_hom_app {p q : Z ⟶ X} (h : p = q)
 a morphism `ψ` from a sheaf of modules on `Z` to `p^* M`, pushing `ψ` forward along `p` and then
 transporting is the same as transporting first and pushing forward along `q` the composite of `ψ`
 with the transport of `p^* M`. -/
-theorem eqToHom_comp_modulePushforward_map {p q : Z ⟶ X} (h : p = q)
-    (M : SheafOfModules.{u} (structureSheafRing X)) (N : SheafOfModules.{u} (structureSheafRing Z))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.eqToHom_comp_modulePushforward_map {p q : Z ⟶ X} (h : p = q)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing X)) (N : SheafOfModules.{u} (Stacks.structureSheafRing Z))
     (ψ : N ⟶ (modulePullback p).obj M) :
     eqToHom (congrArg (fun r : Z ⟶ X => (modulePushforward r).obj N) h) ≫
         (modulePushforward q).map (ψ ≫

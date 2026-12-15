@@ -50,15 +50,17 @@ The diagonal is the absolute diagonal `CategoryTheory.Limits.diag`, as in the
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
 
 /-- **The space of sections of an étale `w : W ⟶ h_Z` over a finite `Z ⟶ U` is an fppf
@@ -67,7 +69,7 @@ theorem isSheaf_sectionSpace (hW : IsAlgebraicSpace B U hU W) {w : W ⟶ yoneda.
     (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     Presheaf.IsSheaf (BigFppfOver.topology B U hU) (sectionSpace B U hU Z W w) :=
-  _root_.AlgebraicGeometry.Space.isSheaf_of_relativelyRepresentable B U hU
+  isSheaf_of_relativelyRepresentable B U hU
     (sectionSpaceToFinitePart hW hw hZfin)
     (isOpenImmersion_sectionSpaceToFinitePart hW hw hZfin).1
     (isSheaf_finiteOpenSubspacePresheaf B U hU (toTerminalPresheaf B U hU hW))
@@ -79,10 +81,11 @@ theorem relativelyRepresentable_diag_sectionSpace (hW : IsAlgebraicSpace B U hU 
     yoneda.relativelyRepresentable (diag (sectionSpace B U hU Z W w)) := by
   have := mono_sectionSpaceToFinitePart hW hw hZfin
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (isPullback_diag_of_mono (sectionSpaceToFinitePart hW hw hZfin))
+    (CategoryTheory.Limits.isPullback_diag_of_mono (sectionSpaceToFinitePart hW hw hZfin))
     (relativelyRepresentable_diag_finiteOpenSubspacePresheaf B U hU
       (toTerminalPresheaf B U hU hW))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

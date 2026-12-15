@@ -63,11 +63,12 @@ restated here because the statement of the tangent space needs it.
 * [Stacks Project, Tag 06JV](https://stacks.math.columbia.edu/tag/06JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w u₁ v₁
 
@@ -85,7 +86,7 @@ public abbrev infinitesimalAutomorphismKernel
 public theorem categoryOfElements_projection_isCofibered
     {C : Type u} [Category.{v} C] (F : C ⥤ Type w) :
     IsCofiberedInGroupoids (Functor.Elements.π F) := by
-  change Functor.IsFiberedInGroupoids (Functor.Elements.π F).op
+  change CategoryTheory.Functor.IsFiberedInGroupoids (Functor.Elements.π F).op
   constructor
   · intro V U f y hy
     rcases V with ⟨V⟩
@@ -222,7 +223,7 @@ end OverBase
 
 section EqToHom
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- If two values of a set-valued functor agree after transport to a common object, then one
 is the transport of the other along the composite identification. -/
@@ -458,7 +459,7 @@ private theorem exists_localizedAutomorphismFiber
 reduction, pinned on representatives. -/
 public theorem exists_localizedAutomorphismQuotientEquiv :
     letI := residueAlgebra (p.obj x)
-    ∃ e : Quotient (isIsomorphicSetoid
+    ∃ e : _root_.Quotient (isIsomorphicSetoid
         ((localizedAutomorphismCategory P).p.Fiber
           (artinianDualNumbers.{max v w, w, v} (p.obj x) k))) ≃
         infinitesimalAutomorphismKernel P (tangentReduction (p := p) (x := x)),
@@ -472,7 +473,7 @@ public theorem exists_localizedAutomorphismQuotientEquiv :
               infinitesimalAutomorphismKernel P (tangentReduction (p := p) (x := x))))
           (fun z z' h => Subtype.ext
             (localizedAutomorphism_map_eqToHom_eq_of_iso P z z'
-              ((Functor.isIsomorphicSetoid_r_iff z z').1 h).some)),
+              ((CategoryTheory.Functor.isIsomorphicSetoid_r_iff z z').1 h).some)),
       invFun := fun α => Quotient.mk _
         (Classical.choose (exists_localizedAutomorphismFiber P α.val α.property)),
       left_inv := ?_,
@@ -481,7 +482,7 @@ public theorem exists_localizedAutomorphismQuotientEquiv :
   · intro c
     induction c using Quotient.ind with
     | _ z =>
-      exact Quotient.sound ((Functor.isIsomorphicSetoid_r_iff _ _).2
+      exact Quotient.sound ((CategoryTheory.Functor.isIsomorphicSetoid_r_iff _ _).2
         (localizedAutomorphismFiber_nonempty_iso P _ _ (Classical.choose_spec
           (exists_localizedAutomorphismFiber P _ (localizedAutomorphism_mem_ker P z)))))
 
@@ -560,3 +561,4 @@ end Tangent
 end Deformation
 
 end
+end Stacks

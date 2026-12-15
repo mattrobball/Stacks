@@ -79,12 +79,12 @@ theorem exists_iso_of_constantModels_of_point
     (eU : (constantSheaf (J.over U) A).obj M ≅ (J.overPullback A U).obj F)
     (eV : (constantSheaf (J.over V) A).obj N ≅ (J.overPullback A V).obj F) :
     Nonempty (M ≅ N) :=
-  ⟨(GrothendieckTopology.Point.constantFiberIso (J.over U) A (p.over x) M).symm ≪≫
+  ⟨(CategoryTheory.GrothendieckTopology.Point.constantFiberIso (J.over U) A (p.over x) M).symm ≪≫
     ((p.over x).sheafFiber (A := A)).mapIso eU ≪≫
-      (GrothendieckTopology.Point.sheafFiberOverIso p x A).app F ≪≫
-        ((GrothendieckTopology.Point.sheafFiberOverIso p y A).app F).symm ≪≫
+      (CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso p x A).app F ≪≫
+        ((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso p y A).app F).symm ≪≫
           ((p.over y).sheafFiber (A := A)).mapIso eV.symm ≪≫
-            GrothendieckTopology.Point.constantFiberIso (J.over V) A (p.over y) N⟩
+            CategoryTheory.GrothendieckTopology.Point.constantFiberIso (J.over V) A (p.over y) N⟩
 
 /-! ### Vanishing over a covering family -/
 
@@ -96,8 +96,8 @@ theorem isZero_of_isZero_overPullback_of_coversTop
     {I : Type*} (U : I → C) (hU : J.CoversTop U)
     (hF : ∀ i, IsZero ((J.overPullback A (U i)).obj F)) :
     IsZero F := by
-  refine F.isZero_of_isCoveringFamily (P := fun W => ∃ i, Nonempty (W ⟶ U i))
-    (fun W => ⟨(Sieve.ofObjects U W).arrows, by simpa using hU W, fun _ _ hf => hf⟩) ?_
+  refine (CategoryTheory.Sheaf.isZero_of_isCoveringFamily F (P := fun W => ∃ i, Nonempty (W ⟶ U i))
+    (fun W => ⟨(Sieve.ofObjects U W).arrows, by simpa using hU W, fun _ _ hf => hf⟩)) ?_
   rintro W ⟨i, ⟨f⟩⟩
   exact (sheafToPresheaf (J.over (U i)) A ⋙
     (evaluation (Over (U i))ᵒᵖ A).obj (op (Over.mk f))).map_isZero (hF i)
@@ -163,28 +163,28 @@ namespace AlgebraicGeometry
 
 /-- **A locally constant sheaf of `Λ`-modules on the small étale site of a connected scheme which
 vanishes over one object with nonempty source is zero.** -/
-theorem isZero_of_isZero_overPullback_of_connectedSpace
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [ConnectedSpace S]
+theorem _root_.Stacks.AlgebraicGeometry.isZero_of_isZero_overPullback_of_connectedSpace
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [ConnectedSpace S]
     (Λ : Type r) [Ring Λ]
-    [HasSheafify (SmallEtale.topology B S hS) (ModuleCat.{m} Λ)]
-    [∀ U : SmallEtale B S hS,
-      HasSheafify ((SmallEtale.topology B S hS).over U) (ModuleCat.{m} Λ)]
+    [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{m} Λ)]
+    [∀ U : Stacks.AlgebraicGeometry.SmallEtale B S hS,
+      HasSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over U) (ModuleCat.{m} Λ)]
     [HasProducts.{max u w} (ModuleCat.{m} Λ)]
     [HasColimitsOfSize.{max u w, max u w} (ModuleCat.{m} Λ)]
-    (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{m} Λ))
-    (hF : Stacks.ConstantSheaf.IsLocallyConstant (SmallEtale.topology B S hS) F)
-    (V : SmallEtale B S hS) (z : S) (hz : z ∈ (siteEtaleImageOpen B S hS V : Set S))
-    (hV : IsZero (((SmallEtale.topology B S hS).overPullback (ModuleCat.{m} Λ) V).obj F)) :
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{m} Λ))
+    (hF : Stacks.ConstantSheaf.IsLocallyConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) F)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B S hS) (z : S) (hz : z ∈ (Stacks.AlgebraicGeometry.siteEtaleImageOpen B S hS V : Set S))
+    (hV : IsZero (((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).overPullback (ModuleCat.{m} Λ) V).obj F)) :
     IsZero F :=
-  have : LocallySmall.{max u w} (SmallEtale B S hS) :=
+  have : LocallySmall.{max u w} (Stacks.AlgebraicGeometry.SmallEtale B S hS) :=
     CategoryTheory.locallySmall_max.{w, u, u + 1}
   Stacks.ConstantSheaf.isZero_of_isZero_overPullback_of_connected
-    (SmallEtale.topology B S hS) Λ (SmallEtale.final B S hS)
-    (SmallEtale.finalIsTerminal B S hS)
-    (fun U => (siteEtaleImageOpen B S hS U : Set S))
-    (fun U => (siteEtaleImageOpen B S hS U).is_open')
-    (fun U g => SmallEtale.ofArrows_mem_topology_final_iff B S hS U g)
-    (exists_sitePoint_fiber_nonempty B S hS) F hF V z hz hV
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) Λ (Stacks.AlgebraicGeometry.SmallEtale.final B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S hS)
+    (fun U => (Stacks.AlgebraicGeometry.siteEtaleImageOpen B S hS U : Set S))
+    (fun U => (Stacks.AlgebraicGeometry.siteEtaleImageOpen B S hS U).is_open')
+    (fun U g => Stacks.AlgebraicGeometry.SmallEtale.ofArrows_mem_topology_final_iff B S hS U g)
+    (Stacks.AlgebraicGeometry.exists_sitePoint_fiber_nonempty B S hS) F hF V z hz hV
 
 end AlgebraicGeometry
 

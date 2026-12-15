@@ -81,7 +81,8 @@ has to be collapsed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -93,8 +94,8 @@ public theorem IsPHCovering.reindex {T : Scheme.{u}} {I : Type v} {X : I → Sch
     IsPHCovering (fun j ↦ X (e j)) (fun j ↦ f (e j)) := by
   refine ⟨fun j ↦ ((isPHCovering_iff X f).1 h).1 (e j), fun U hU ↦ ?_⟩
   obtain ⟨𝒰, h𝒰, ⟨φ⟩⟩ := ((isPHCovering_iff X f).1 h).2 U hU
-  exact ⟨𝒰, h𝒰, ⟨φ.comp ((PreZeroHypercover.Hom.toReindex
-    ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T) e).pullback₂ U.ι)⟩⟩
+  exact ⟨𝒰, h𝒰, ⟨φ.comp ((CategoryTheory.PreZeroHypercover.Hom.pullback₂ (φ := (CategoryTheory.PreZeroHypercover.Hom.toReindex
+    ({ I₀ := I, X := X, f := f } : PreZeroHypercover.{v} T) e)) U.ι))⟩⟩
 
 /-- Reindexing an h covering along an equivalence of index types gives an h covering. -/
 public theorem IsHCovering.reindex {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
@@ -131,8 +132,8 @@ public theorem isHCovering_iff_isPHCovering {T : Scheme.{u}} [IsLocallyNoetheria
 presentation is stable under base change. -/
 private theorem isHCovering_pullback_of_isPHCovering {T T' : Scheme.{u}} {I : Type v}
     {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : IsHCovering X f) (g : T' ⟶ T)
-    (h : IsPHCovering (fun i ↦ pullback (f i) g) (fun i ↦ pullback.snd (f i) g)) :
-    IsHCovering (fun i ↦ pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
+    (h : IsPHCovering (fun i ↦ Limits.pullback (f i) g) (fun i ↦ pullback.snd (f i) g)) :
+    IsHCovering (fun i ↦ Limits.pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
   ⟨fun i ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback (f i) g) (hf.1 i), h⟩
 
@@ -147,7 +148,7 @@ public theorem isHCovering_pullback_of_forall_exists_isAffineOpen {T T' : Scheme
     {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : IsHCovering X f) (g : T' ⟶ T)
     (hg : ∀ U' : T'.Opens, IsAffineOpen U' →
       ∃ U : T.Opens, IsAffineOpen U ∧ Set.range (U'.ι ≫ g).base ⊆ (U : Set T)) :
-    IsHCovering (fun i ↦ pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
+    IsHCovering (fun i ↦ Limits.pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
   isHCovering_pullback_of_isPHCovering hf g
     (isPHCovering_pullback_of_forall_exists_isAffineOpen hf.2 g hg)
 
@@ -159,7 +160,7 @@ case `U = ⊤` of `AlgebraicGeometry.isHCovering_pullback_of_forall_exists_isAff
 not tagged, since Stacks 0ETY part (3) makes no affineness assumption on the base. -/
 public theorem isHCovering_pullback_of_isAffine {T T' : Scheme.{u}} [IsAffine T] {I : Type v}
     {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : IsHCovering X f) (g : T' ⟶ T) :
-    IsHCovering (fun i ↦ pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
+    IsHCovering (fun i ↦ Limits.pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
   isHCovering_pullback_of_isPHCovering hf g (isPHCovering_pullback_of_isAffine hf.2 g)
 
 /-- Granted `AlgebraicGeometry.StandardVCoveringHasPHRefinement`, an h covering is the same
@@ -201,7 +202,8 @@ Local finite presentation is stable under base change, and the ph-covering condi
 @[stacks 0ETY "part (3)"]
 public theorem isHCovering_pullback {T T' : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
     {f : ∀ i, X i ⟶ T} (hf : IsHCovering X f) (g : T' ⟶ T) :
-    IsHCovering (fun i ↦ pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
+    IsHCovering (fun i ↦ Limits.pullback (f i) g) (fun i ↦ pullback.snd (f i) g) :=
   isHCovering_pullback_of_isPHCovering hf g (isPHCovering_pullback hf.2 g)
 
 end AlgebraicGeometry
+end Stacks

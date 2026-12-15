@@ -105,7 +105,7 @@ open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.SheafOfModules (inverseImageBaseRing inverseImageFirstRingMap
   inverseImageMiddleRing ringedSpaceStructureMap)
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 
 universe u
 
@@ -239,12 +239,12 @@ theorem conormalTranspose_comp :
           ((towerSequence i g).f ≫
             (Stacks.NaiveCotangentTower.tensorDifferentialsCrossing i g).hom)).val.app
             (op V))) s =
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g)).val.map
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).val.map
         (eqToHom hpre).op
         (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-            (Scheme.Hom.relativeDifferentials g)).val.app
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).val.app
           (op (i.coborderRange.ι ''ᵁ V))
-          ((Scheme.Hom.universalRelativeDerivation g).d s.val)) := by
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d s.val)) := by
     refine hL1.trans ?_
     refine Eq.trans (congrArg
       ((Stacks.NaiveCotangentTower.tensorDifferentialsCrossing i g).hom.val.app
@@ -258,7 +258,7 @@ theorem conormalTranspose_comp :
         (op (i.liftCoborder ⁻¹ᵁ V))) htd) ?_
     refine hnat.trans ?_
     exact congrArg
-      (((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g)).val.map
+      (((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).val.map
         (eqToHom hpre).op) hcross
   -- the right-hand side, on sections
   have hR : ∀ (V' : Opens i.coborderRange.toScheme)
@@ -267,8 +267,8 @@ theorem conormalTranspose_comp :
       (Stacks.ConormalSequenceRight.coborderPullbackDifferentialsIso i g).hom.val.app
         (op (i.liftCoborder ⁻¹ᵁ V'))
         (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ g))).val.app (op V')
-          ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ g)).d s'.val)) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ g))).val.app (op V')
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ g)).d s'.val)) :=
     fun _ _ => rfl
   have hRnat := PresheafOfModules.naturality_apply
     (Stacks.ConormalSequenceRight.conormalDifferentialTranspose i g).val (eqToHom hpi).op s
@@ -283,7 +283,7 @@ theorem conormalTranspose_comp :
   refine hL.trans (Eq.trans ?_ (hR V s).symm)
   refine TopCat.Presheaf.section_ext
     ((SheafOfModules.toSheaf _).obj
-      ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g)))
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)))
     (i.liftCoborder ⁻¹ᵁ V) _ _ ?_
   intro z hz
   have hzV : z ∈ i.liftCoborder ⁻¹ᵁ (i.coborderRange.ι ⁻¹ᵁ (i.coborderRange.ι ''ᵁ V)) :=
@@ -295,18 +295,18 @@ theorem conormalTranspose_comp :
   refine Eq.trans ?_ (TopCat.Presheaf.germ_res_apply _
     ((Opens.map i.liftCoborder.base).map (eqToHom hpi)) z hzV _)
   refine congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g)).val.presheaf
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).val.presheaf
     (i.liftCoborder ⁻¹ᵁ (i.coborderRange.ι ⁻¹ᵁ (i.coborderRange.ι ''ᵁ V))) z hzV) ?_
   refine Eq.trans (congrArg (fun y =>
     (Stacks.ConormalSequenceRight.coborderPullbackDifferentialsIso i g).hom.val.app
       (op (i.liftCoborder ⁻¹ᵁ (i.coborderRange.ι ⁻¹ᵁ (i.coborderRange.ι ''ᵁ V))))
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-          (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ g))).val.app
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ g))).val.app
         (op (i.coborderRange.ι ⁻¹ᵁ (i.coborderRange.ι ''ᵁ V)))
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ g)).d y)))
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ g)).d y)))
     (hval.trans hιapp).symm) ?_
   exact (hR _ _).symm.trans (hRnat.trans (congrArg
-    (((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g)).val.map
+    (((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).val.map
       ((Opens.map i.liftCoborder.base).map (eqToHom hpi)).op) (hR V s)))
 
 end Stacks.NaiveCotangentConormalTranspose

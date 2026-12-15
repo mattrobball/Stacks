@@ -50,15 +50,17 @@ base-change map is formed with.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -273,7 +275,7 @@ def derivedUnitHomologyMap (Y : DerivedCategory (ModuleCat.{u} S)) (n : ℤ) :
   (DerivedCategory.homologyFunctor (ModuleCat.{u} S) n).map
       ((@CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
         S T _ _ (algebraMap S T) _ _ D.functor D.comparison D.isLeftDerived).unit.app Y) ≫
-    ((ModuleCat.restrictScalars (algebraMap S T)).mapDerivedCategoryHomologyIso n).hom.app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap S T)) n)).hom.app
       (D.functor.obj Y)
 
 /-- A natural transformation at `X` is its component at an isomorphic `Y`, conjugated by the
@@ -304,7 +306,7 @@ theorem derivedUnitHomologyMap_comp_homologyIso (hf : Module.Flat S T)
   let HT := DerivedCategory.homologyFunctor (ModuleCat.{u} T) n
   let eH := CochainComplex.DerivedTensor.derivedExtensionScalarsHomologyIso.{u, u, u} f
     (RingHom.flat_algebraMap_iff.mpr hf) n
-  let mH := res.mapDerivedCategoryHomologyIso n
+  let mH := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso res n)
   -- both sides are components of natural transformations `HS ⟶ HS ⋙ ext ⋙ res`
   let α : HS ⟶ HS ⋙ ext ⋙ res :=
     Functor.whiskerRight adjD.unit HS ≫
@@ -341,7 +343,7 @@ theorem derivedUnitHomologyMap_comp_homologyIso (hf : Module.Flat S T)
     (NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app K
   -- the four ingredients
   have hA : eH.hom.app (Q.obj K) = HT.map (cmp.app K) ≫ hT.hom.app eK ≫
-      (ext.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso ext (ComplexShape.up ℤ) n)).hom.app K ≫
         ext.map (hS.inv.app K) :=
     CochainComplex.DerivedExtensionScalars.homologyNatIso_hom_app_Q.{u, u, u} f hf' K n
   have hB : mH.hom.app (D.functor.obj (Q.obj K)) ≫ res.map (HT.map (cmp.app K)) =
@@ -354,9 +356,9 @@ theorem derivedUnitHomologyMap_comp_homologyIso (hf : Module.Flat S T)
       (StacksDraft.DerivedHom.HomModuleBaseChange.unit_app_Q_comp_map_comparison D.functor cmp K)
   have hD : HS.map (res.mapDerivedCategoryFactors.inv.app eK) ≫ mH.hom.app (QT.obj eK) =
       hS.hom.app ((res.mapHomologicalComplex (ComplexShape.up ℤ)).obj eK) ≫
-        (res.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app eK ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso res (ComplexShape.up ℤ) n)).hom.app eK ≫
         res.map (hT.inv.app eK) := by
-    rw [Functor.mapDerivedCategoryHomologyIso_hom_app_Q res n eK,
+    rw [CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q res n eK,
       ← Category.assoc, ← HS.map_comp, Iso.inv_hom_id_app, HS.map_id, Category.id_comp]
   have hE : HS.map (Q.map uK) ≫
       hS.hom.app ((res.mapHomologicalComplex (ComplexShape.up ℤ)).obj eK) =
@@ -364,8 +366,8 @@ theorem derivedUnitHomologyMap_comp_homologyIso (hf : Module.Flat S T)
         (HomologicalComplex.homologyFunctor (ModuleCat.{u} S) (ComplexShape.up ℤ) n).map uK :=
     hS.hom.naturality uK
   have hF : (HomologicalComplex.homologyFunctor (ModuleCat.{u} S) (ComplexShape.up ℤ) n).map uK ≫
-      (res.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app eK ≫
-        res.map ((ext.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K) =
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso res (ComplexShape.up ℤ) n)).hom.app eK ≫
+        res.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso ext (ComplexShape.up ℤ) n)).hom.app K) =
       adj.unit.app
         ((HomologicalComplex.homologyFunctor (ModuleCat.{u} S) (ComplexShape.up ℤ) n).obj K) := by
     refine
@@ -387,8 +389,8 @@ theorem derivedUnitHomologyMap_comp_homologyIso (hf : Module.Flat S T)
   rw [← res.map_comp_assoc, Iso.inv_hom_id_app, res.map_id, Category.id_comp,
     reassoc_of% hE]
   have hF' : (HomologicalComplex.homologyFunctor (ModuleCat.{u} S) (ComplexShape.up ℤ) n).map uK ≫
-      (res.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app eK ≫
-        res.map ((ext.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso res (ComplexShape.up ℤ) n)).hom.app eK ≫
+        res.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso ext (ComplexShape.up ℤ) n)).hom.app K ≫
           ext.map (hS.inv.app K)) =
       adj.unit.app
           ((HomologicalComplex.homologyFunctor (ModuleCat.{u} S) (ComplexShape.up ℤ) n).obj K) ≫
@@ -557,7 +559,7 @@ theorem ringHomSquareComparison_paste (f : R →+* A) (g : R →+* R') (h₀ : A
     -- the unit along `σ` at the image of a complex
     have h4 : adj.unit.app (QP.obj eL) ≫ Dσ.map (Tσ.comparison.app eL) =
         DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{u} σ).mapHomologicalComplex c).unit.app eL) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} σ) c)).unit.app eL) ≫
           (ModuleCat.restrictScalars.{u} σ).mapDerivedCategoryFactors.inv.app
             (((ModuleCat.extendScalars.{u, u, u} σ).mapHomologicalComplex c).obj eL) :=
       @CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app.{u, u, u}
@@ -590,7 +592,7 @@ theorem ringHomSquareComparison_paste (f : R →+* A) (g : R →+* R') (h₀ : A
     let t := (@derivedBaseChangeComparison.{u, u, u, u, u, u + 1, u + 1, u + 1, u + 1}
       R A R' A' _ _ _ _ _ _ _ _ f g (σ.comp h₀) (σ.comp i₀) sq Tg.functor Th.functor
       Tg.comparison Th.comparison Tg.isLeftDerived Th.isLeftDerived).1
-    let uσ := ((ModuleCat.extendRestrictScalarsAdj.{u} σ).mapHomologicalComplex c).unit.app eL
+    let uσ := ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u} σ) c)).unit.app eL
     have h8 : (NatTrans.mapHomologicalComplex t₀ c).app L ≫
         ((ModuleCat.restrictScalars.{u} i₀).mapHomologicalComplex c).map uσ ≫
         ((ModuleCat.restrictScalars.{u} i₀).mapHomologicalComplex c).map
@@ -727,20 +729,20 @@ theorem homology_derivedRestrictScalarsComp (ρ : X →+* Y) (σ : Y →+* W)
     (Z : DerivedCategory (ModuleCat.{u} W)) (n : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} X) n).map
           ((StacksDraft.Perfect.derivedRestrictScalarsComp.{u, u} ρ σ).hom.app Z) ≫
-        ((ModuleCat.restrictScalars.{u} (σ.comp ρ)).mapDerivedCategoryHomologyIso n).hom.app Z =
-      ((ModuleCat.restrictScalars.{u} ρ).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (σ.comp ρ)) n)).hom.app Z =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} ρ) n)).hom.app
           ((ModuleCat.restrictScalars.{u} σ).mapDerivedCategory.obj Z) ≫
         (ModuleCat.restrictScalars.{u} ρ).map
-          (((ModuleCat.restrictScalars.{u} σ).mapDerivedCategoryHomologyIso n).hom.app Z) := by
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} σ) n)).hom.app Z) := by
   let c := ComplexShape.up ℤ
   let rρ := ModuleCat.restrictScalars.{u} ρ
   let rσ := ModuleCat.restrictScalars.{u} σ
   let rc := ModuleCat.restrictScalars.{u} (σ.comp ρ)
   let HX := DerivedCategory.homologyFunctor (ModuleCat.{u} X) n
   let E := StacksDraft.Perfect.derivedRestrictScalarsComp.{u, u} ρ σ
-  let ιρ := (rρ.mapDerivedCategoryHomologyIso n).hom
-  let ισ := (rσ.mapDerivedCategoryHomologyIso n).hom
-  let ιc := (rc.mapDerivedCategoryHomologyIso n).hom
+  let ιρ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rρ n)).hom
+  let ισ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rσ n)).hom
+  let ιc := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rc n)).hom
   -- the identity at the image of a complex
   have hQ : ∀ L : CochainComplex (ModuleCat.{u} W) ℤ,
       HX.map (E.hom.app (DerivedCategory.Q.obj L)) ≫ ιc.app (DerivedCategory.Q.obj L) =
@@ -765,11 +767,11 @@ theorem homology_derivedRestrictScalarsComp (ρ : X →+* Y) (σ : Y →+* W)
           |>.trans ?_
         simp only [Category.assoc]
         rfl
-    have hc := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hc := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rc n L
-    have hρ := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hρ := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rρ n Lσ
-    have hσ := Functor.mapDerivedCategoryHomologyIso_hom_app_Q
+    have hσ := CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q
       rσ n L
     have hρn : ιρ.app (rσ.mapDerivedCategory.obj (DerivedCategory.Q.obj L)) =
         HX.map (rρ.mapDerivedCategory.map (fσ.hom.app L)) ≫ ιρ.app (DerivedCategory.Q.obj Lσ) ≫
@@ -789,9 +791,9 @@ theorem homology_derivedRestrictScalarsComp (ρ : X →+* Y) (σ : Y →+* W)
     have hτ' := congrArg (fun t => (HomologicalComplex.homologyFunctor (ModuleCat.{u} X) c n).map
       ((NatTrans.mapHomologicalComplex (ModuleCat.restrictScalarsComp ρ σ).inv c).app L) ≫ t) hτ
     simp only [reassoc_of% hinv, hτid] at hτ'
-    change HX.map (E.hom.app _) ≫ (rc.mapDerivedCategoryHomologyIso n).hom.app _ =
-      (rρ.mapDerivedCategoryHomologyIso n).hom.app _ ≫
-        rρ.map ((rσ.mapDerivedCategoryHomologyIso n).hom.app _)
+    change HX.map (E.hom.app _) ≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rc n)).hom.app _ =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rρ n)).hom.app _ ≫
+        rρ.map (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso rσ n)).hom.app _)
     rw [hE, hc, hρn, hρ, hσ]
     simp only [Functor.map_comp, Category.assoc]
     have c1 : HX.map (fc.inv.app L) ≫
@@ -849,3 +851,4 @@ end RestrictComp
 end RingTheory.TorIndependence
 
 end
+end Stacks

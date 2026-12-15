@@ -65,7 +65,7 @@ universe u w r
 
 namespace Stacks.EtaleCohomology.TorsionModules
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- On the small étale site of Stacks 021B, sheafification of presheaves of `Λ`-modules with
 values in `ModuleCat.{max (u + 1) w r} Λ` inverts exactly the locally bijective morphisms;
@@ -73,16 +73,16 @@ equivalently, a morphism of sheaves of `Λ`-modules is an epimorphism exactly wh
 surjective. Transported from a small model of the site, where it is
 `Stacks.EtaleCohomology.wEqualsLocallyBijective_moduleCat_smallSite`. -/
 instance wEqualsLocallyBijective_smallEtaleModuleCat (Z : B.Scheme) :
-    (SmallEtale.topology B Z.obj Z.property).WEqualsLocallyBijective
+    (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property).WEqualsLocallyBijective
       (ModuleCat.{max (u + 1) w r} Λ) := by
   have : ((equivSmallModel.{max (u + 1) w r}
-      (SmallEtale B Z.obj Z.property)).inverse.inducedTopology
-        (SmallEtale.topology B Z.obj Z.property)).WEqualsLocallyBijective
+      (AlgebraicGeometry.SmallEtale B Z.obj Z.property)).inverse.inducedTopology
+        (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)).WEqualsLocallyBijective
       (ModuleCat.{max (u + 1) w r} Λ) :=
     Stacks.EtaleCohomology.wEqualsLocallyBijective_moduleCat_smallSite Λ
-      (D := SmallModel.{max (u + 1) w r} (SmallEtale B Z.obj Z.property)) _
+      (D := SmallModel.{max (u + 1) w r} (AlgebraicGeometry.SmallEtale B Z.obj Z.property)) _
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, _, u + 1, _,
-    max (u + 1) w r} (SmallEtale.topology B Z.obj Z.property)
+    max (u + 1) w r} (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
 
 variable {X Y : B.Scheme} (f : X ⟶ Y)
 
@@ -99,30 +99,30 @@ theorem modulePushforward_preservesEpimorphisms_of_isIntegralHom
     (modulePushforward.{u, max w r} B Λ f).PreservesEpimorphisms := by
   have hset :
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-        (Type (max (u + 1) w r)) (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)).PreservesEpimorphisms :=
-    SmallEtale.smallEtaleBaseChange_pushforward_preservesEpimorphisms_of_univLE.{u,
+        (Type (max (u + 1) w r)) (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).PreservesEpimorphisms :=
+    AlgebraicGeometry.SmallEtale.smallEtaleBaseChange_pushforward_preservesEpimorphisms_of_univLE.{u,
       max (u + 1) w r} B f
   constructor
   intro F G φ hφ
   have hloc : Sheaf.IsLocallySurjective φ :=
     (Sheaf.isLocallySurjective_iff_epi' (ModuleCat.{max (u + 1) w r} Λ) φ).2 hφ
   have hset' : Epi (((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-      (Type (max (u + 1) w r)) (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).map
-      ((sheafCompose (SmallEtale.topology B X.obj X.property)
+      (Type (max (u + 1) w r)) (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).map
+      ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (CategoryTheory.forget (ModuleCat.{max (u + 1) w r} Λ))).map φ)) := hset.preserves _
-  have hforget : Epi ((sheafCompose (SmallEtale.topology B Y.obj Y.property)
+  have hforget : Epi ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       (CategoryTheory.forget (ModuleCat.{max (u + 1) w r} Λ))).map
       ((modulePushforward.{u, max w r} B Λ f).map φ)) := hset'
   have hlocforget : Sheaf.IsLocallySurjective
-      ((sheafCompose (SmallEtale.topology B Y.obj Y.property)
+      ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
         (CategoryTheory.forget (ModuleCat.{max (u + 1) w r} Λ))).map
         ((modulePushforward.{u, max w r} B Λ f).map φ)) :=
     (Sheaf.isLocallySurjective_iff_epi _).2 hforget
   have : Sheaf.IsLocallySurjective ((modulePushforward.{u, max w r} B Λ f).map φ) :=
     (Presheaf.isLocallySurjective_iff_whisker_forget
-      (SmallEtale.topology B Y.obj Y.property) _).2 hlocforget
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) _).2 hlocforget
   exact Sheaf.epi_of_isLocallySurjective _
 
 /-- **Stacks 04C2, for sheaves of `Λ`-modules on the small étale sites of Stacks 021B.** For `f`
@@ -133,8 +133,8 @@ abelian categories preserving kernels and epimorphisms preserves homology, hence
 as well. -/
 theorem modulePushforward_exact_of_isIntegralHom [IsIntegralHom (B.inclusion.map f)] :
     exactFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
-      (Sheaf (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w r} Λ))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w r} Λ))
       (modulePushforward.{u, max w r} B Λ f) := by
   have hepi := modulePushforward_preservesEpimorphisms_of_isIntegralHom.{u, w, r} B Λ f
   have hhom := Functor.preservesHomology_of_preservesEpis_and_kernels
@@ -155,10 +155,10 @@ right derived functors of an exact functor vanish. -/
   sga "4½ Arcata 2.3.6" "more general"]
 theorem isZero_rightDerived_modulePushforward_of_isIntegralHom
     [IsIntegralHom (B.inclusion.map f)]
-    (ℱ : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
+    (ℱ : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
     (q : ℕ) (hq : 0 < q) :
     IsZero (((modulePushforward.{u, max w r} B Λ f).rightDerived q).obj ℱ) :=
-  Functor.isZero_rightDerived_of_exactFunctor _
+  CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _
     (modulePushforward_exact_of_isIntegralHom.{u, w, r} B Λ f) ℱ q hq
 
 /-- **Stacks Project, Tag 0GJD.** Let `Λ` be a ring, let `f : X ⟶ Y` be a morphism of a big étale
@@ -178,7 +178,7 @@ Leray spectral sequence collapses to `H^q_étale(X, ℱ) ≅ H^q_étale(Y, f_*�
   hypotheses (Λ Noetherian, k algebraically closed, X and Y separated of finite type over k of \
   dimension at most one) are unused by its proof and dropped"]
 theorem module_finite_cohomology_pushforward_of_isFinite [IsFinite (B.inclusion.map f)]
-    (ℱ : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
+    (ℱ : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w r} Λ))
     (q : ℕ)
     (hfin : Module.Finite Λ
       (((moduleGlobalSections.{u, max w r} B Λ X).rightDerived q).obj ℱ)) :

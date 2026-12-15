@@ -31,17 +31,19 @@ section of `𝐏(g^*ℰ) ⟶ X'` lying over `σ` along `𝐏(g^*ℰ) ⟶ 𝐏(�
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
   {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
   (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
   {T T' : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj) (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T)
@@ -257,7 +259,7 @@ theorem modulePullback_map_conormalAlgebraPieceSquareMapOfIsos_comp
 
 /-- Bookkeeping for pasting two descriptions of a map through a common outer map `O`, in a bare
 category. -/
-theorem _root_.CategoryTheory.conormalTargetPaste_right {𝒟 : Type*} [Category 𝒟]
+theorem _root_.Stacks.CategoryTheory.conormalTargetPaste_right {𝒟 : Type*} [Category 𝒟]
     {A B B' D Z : 𝒟} (L : A ⟶ Z) (a : A ⟶ B) (e₁ : B ⟶ B') (e₂ : B' ⟶ B) (i : B' ⟶ D)
     (j : D ⟶ B') (O : B ⟶ Z) (R : D ⟶ Z) (hA : L = a ≫ O) (hB : j ≫ e₂ ≫ O = R)
     (hij : i ≫ j = 𝟙 _) (he : e₁ ≫ e₂ = 𝟙 _) :
@@ -503,7 +505,7 @@ change data of `AlgebraicGeometry.Space` style (`cK`, the base changes `pK`, `pC
 reading, the comparisons `mK`, `mC`), the combined source square `hpt`, the naturality `hnat`, the
 paste `hpaste` of the target maps and the naturality `hz` of the reading of conormal modules,
 `R'` reads `φx ≫ tB` as `sB ≫ φv`. -/
-theorem _root_.CategoryTheory.Functor.conormalGlue_baseChange {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.Functor.conormalGlue_baseChange {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜]
     [Category ℬ] [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ 𝒟) (R : ℬ ⥤ 𝒞) (R' : 𝒜 ⥤ 𝒟)
     (Φ : ℬ ⥤ 𝒜) {Ku Cu Nk : ℬ} {Kx Cx Cv Nk' Kv : 𝒜} {a₁ a₂ a₃ : 𝒞} {b₁ b₂ b₃ : 𝒟}
     (φu : Ku ⟶ Cu) (φx : Kx ⟶ Cx) (Ch : Cu ≅ Nk) (tB : Cx ⟶ Cv) (Ch' : Cv ≅ Nk')
@@ -541,3 +543,4 @@ theorem _root_.CategoryTheory.Functor.conormalGlue_baseChange {𝒜 ℬ 𝒞 �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,17 +33,19 @@ bound of Weil II ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)).
 
 public section
 
-open CategoryTheory Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An étale divisor on an affine chart of a family of smooth curves.** -/
-theorem exists_etale_divisor_of_smoothOfRelativeDimension_one {U W : Scheme.{u}} (g : U ⟶ W)
-    [SmoothOfRelativeDimension 1 g] [IsAffineHom g] [LocallyOfFiniteType g]
-    [IsLocallyNoetherian W] [IsIntegral W] (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
-    [CharP k p] (fW : W ⟶ Spec (.of k)) (u : U) :
+theorem exists_etale_divisor_of_smoothOfRelativeDimension_one {U W : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ W)
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 g] [AlgebraicGeometry.IsAffineHom g] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.IsLocallyNoetherian W] [AlgebraicGeometry.IsIntegral W] (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
+    [CharP k p] (fW : W ⟶ AlgebraicGeometry.Spec (.of k)) (u : U) :
     ∃ W₀ : W.affineOpens, g.base u ∈ W₀.val ∧
       letI : Algebra Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) := (g.appLE W₀ (g ⁻¹ᵁ W₀) le_rfl).hom.toAlgebra
       ∃ (a : Γ(W, W₀)) (t : Γ(U, g ⁻¹ᵁ W₀)) (h : Γ(W, W₀)[X]), a ≠ 0 ∧ h.Monic ∧
@@ -58,24 +60,24 @@ theorem exists_etale_divisor_of_smoothOfRelativeDimension_one {U W : Scheme.{u}}
             Γ(U, g ⁻¹ᵁ W₀) (Submonoid.powers a)) B'],
           Algebra.Etale A' (B' ⧸ Ideal.span {algebraMap Γ(U, g ⁻¹ᵁ W₀) B' (aeval t h)}) ∧
           Module.Finite A' (B' ⧸ Ideal.span {algebraMap Γ(U, g ⁻¹ᵁ W₀) B' (aeval t h)}) := by
-  obtain ⟨W₀, hW₀, hmem, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W₀, hW₀, hmem, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show g.base u ∈ (⊤ : W.Opens) from trivial)
   refine ⟨⟨W₀, hW₀⟩, hmem, ?_⟩
   let : Algebra Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) := (g.appLE W₀ (g ⁻¹ᵁ W₀) le_rfl).hom.toAlgebra
   have : Nonempty W₀ := ⟨⟨_, hmem⟩⟩
   have : Nonempty (g ⁻¹ᵁ W₀) := ⟨⟨u, hmem⟩⟩
-  have : IsNoetherianRing Γ(W, W₀) := IsLocallyNoetherian.component_noetherian ⟨W₀, hW₀⟩
+  have : IsNoetherianRing Γ(W, W₀) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W₀, hW₀⟩
   -- the characteristic
   let φ : k →+* Γ(W, W₀) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ fW.appLE ⊤ W₀ (by simp)).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fW.appLE ⊤ W₀ (by simp)).hom
   have : CharP Γ(W, W₀) p := charP_of_injective_ringHom φ.injective p
   -- smoothness and finite type of the chart
   have hsm : RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)
       (algebraMap Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀)) :=
-    HasRingHomProperty.appLE (P := @SmoothOfRelativeDimension 1) g inferInstance ⟨W₀, hW₀⟩
+    AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.SmoothOfRelativeDimension 1) g inferInstance ⟨W₀, hW₀⟩
       ⟨g ⁻¹ᵁ W₀, hW₀.preimage g⟩ le_rfl
   have : Algebra.FiniteType Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) :=
-    HasRingHomProperty.appLE (P := @LocallyOfFiniteType) g inferInstance ⟨W₀, hW₀⟩
+    AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.LocallyOfFiniteType) g inferInstance ⟨W₀, hW₀⟩
       ⟨g ⁻¹ᵁ W₀, hW₀.preimage g⟩ le_rfl
   have : Algebra.Smooth Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) :=
     Algebra.smooth_of_locally_isStandardSmoothOfRelativeDimension hsm
@@ -103,3 +105,4 @@ theorem exists_etale_divisor_of_smoothOfRelativeDimension_one {U W : Scheme.{u}}
     (by exact_mod_cast Algebra.ringKrullDim_eq_of_locally_isStandardSmoothOfRelativeDimension hsmK)
 
 end AlgebraicGeometry
+end Stacks

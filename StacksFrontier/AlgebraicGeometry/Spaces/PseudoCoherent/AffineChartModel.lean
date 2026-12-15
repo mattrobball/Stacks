@@ -43,6 +43,7 @@ restriction `E|_U = φ^*E` is `ε^*(P~)` for a bounded above complex `P` of fini
 * [Stacks Project, Tag 08E7](https://stacks.math.columbia.edu/tag/08E7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -57,45 +58,46 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The object of the big fppf site over `S` given by `Spec A` with a structure morphism to `S`. -/
-abbrev specFppfOver {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+abbrev specFppfOver {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (g : B.obj hA ⟶ B.obj hS) : BigFppfOver B S hS :=
   Over.mk g
 
 /-- The morphism `Spec A ⟶ Spec R` of the structure map of an `R`-algebra `A`, as a morphism of
 the big fppf site over `S` between the two spectra, given that it commutes with the structure
 morphisms to `S`. -/
-abbrev specFppfOverMap {R : Type u} [CommRing R] (hR : B.Contains (Spec (CommRingCat.of R)))
+abbrev specFppfOverMap {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
     (gR : B.obj hR ⟶ B.obj hS) {A : Type u} [CommRing A] [Algebra R A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
-    (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+    (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA) :
     specFppfOver B S hS hA gA ⟶ specFppfOver B S hS hR gR :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) w
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) w
 
 /-- An object `ω` of `D(𝒪_{Spec A})` with quasi-coherent cohomology, represented by a complex
 which is `m`-pseudo-coherent on `Spec A` for every `m`, is `P~` for a bounded above complex `P`
 of finite free `A`-modules. -/
 theorem exists_isBoundedAboveFiniteFree_tilde_iso {A : Type u} [CommRing A]
-    (ω : DerivedCategory (Spec (CommRingCat.of A)).Modules)
-    (hω : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules n).obj
+    (ω : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
+    (hω : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules n).obj
       ω).IsQuasicoherent)
-    (L : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ) (eL : DerivedCategory.Q.obj L ≅ ω)
+    (L : CochainComplex (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ℤ) (eL : DerivedCategory.Q.obj L ≅ ω)
     (hL : ∀ m : ℤ, RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom
-      (X := (Spec (CommRingCat.of A)).toRingedSpace) L m) :
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) L m) :
     ∃ P : CochainComplex (ModuleCat.{u} A) ℤ,
       StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree P ∧
-      Nonempty ((tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj
+      Nonempty ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.obj
         (DerivedCategory.Q.obj P) ≅ ω) := by
   obtain ⟨M, ⟨eM⟩⟩ := StandardModel.exists_iso_mapDerivedCategory (CommRingCat.of A) ω hω
   let M' := DerivedCategory.Q.objPreimage M
@@ -104,10 +106,10 @@ theorem exists_isBoundedAboveFiniteFree_tilde_iso {A : Type u} [CommRing A]
     refine (StacksDraft.PseudoCoherence.pseudoCoherent_iff_all _).2 fun m => ?_
     refine (RingedSpace.isPseudoCoherentFrom_tilde_iff M' m).1 ?_
     exact ⟨L, hL m, ⟨eL ≪≫ eM.symm ≪≫
-      (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM'.symm ≪≫
-      (tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M'⟩⟩
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM'.symm ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M'⟩⟩
   obtain ⟨P, hP, ⟨eP⟩⟩ := hpc
-  exact ⟨P, hP, ⟨(tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso (eP ≪≫ eM') ≪≫ eM⟩⟩
+  exact ⟨P, hP, ⟨(AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso (eP ≪≫ eM') ≪≫ eM⟩⟩
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -115,7 +117,7 @@ variable {X : AlgebraicSpaces B S hS}
 pseudo-coherent object of `D(𝒪_X)`. Then `φ^*E` is `ε^*(P~)` for a bounded above complex `P` of
 finite free `A`-modules. -/
 theorem exists_isBoundedAboveFiniteFree_etaleModulePullback_iso {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
     (φ : (⟨yoneda.obj (specFppfOver B S hS hA g), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ X) (hφ : IsEtale B S hS φ.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -127,8 +129,8 @@ theorem exists_isBoundedAboveFiniteFree_etaleModulePullback_iso {A : Type u} [Co
       StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree P ∧
       Nonempty ((etaleModulePullback.{u, u} B S hS φ hφ).mapDerivedCategory.obj E ≅
         (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)).obj
-          ((tilde.functor (CommRingCat.of A) ⋙
-            Scheme.Modules.restrictFunctor
+          ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙
+            AlgebraicGeometry.Scheme.Modules.restrictFunctor
               (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom
             ).mapDerivedCategory.obj (DerivedCategory.Q.obj P))) := by
   let := etaleModulePullback_additive.{u, u} B S hS φ hφ
@@ -159,7 +161,7 @@ theorem exists_isBoundedAboveFiniteFree_etaleModulePullback_iso {A : Type u} [Co
       (isAlgebraicSpace_yoneda B S hS V)).mapDerivedCategoryFactors.app L).symm ≪≫
       (representedDerivedAssociatedModule B S hS V).mapIso eL ≪≫ eω
   have hL : ∀ m : ℤ, RingedSpace.PseudoCoherence.IsPseudoCoherentComplexFrom
-      (X := (Spec (CommRingCat.of A)).toRingedSpace) L m := fun m =>
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) L m := fun m =>
     (isPseudoCoherentComplexFrom_representedAssociatedModule_iff B S hS V L m).1
       ((smallEtaleRingedSite B S hS (yoneda.obj V)
         (isAlgebraicSpace_yoneda B S hS V)).isPseudoCoherentComplexFrom_of_iso_general E' m
@@ -167,10 +169,11 @@ theorem exists_isBoundedAboveFiniteFree_etaleModulePullback_iso {A : Type u} [Co
   obtain ⟨P, hP, ⟨eP⟩⟩ := exists_isBoundedAboveFiniteFree_tilde_iso ω hω L eL hL
   exact ⟨P, hP, ⟨eω.symm ≪≫ (representedDerivedAssociatedModule B S hS V).mapIso
     (eP.symm ≪≫ (Stacks.DerivedGlueing.mapDerivedCategoryCongr
-      ((Functor.rightUnitor (tilde.functor (CommRingCat.of A))).symm ≪≫
-        Functor.isoWhiskerLeft (tilde.functor (CommRingCat.of A))
-          Scheme.Modules.restrictFunctorId.symm)).app _)⟩⟩
+      ((Functor.rightUnitor (AlgebraicGeometry.tilde.functor (CommRingCat.of A))).symm ≪≫
+        Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor (CommRingCat.of A))
+          AlgebraicGeometry.Scheme.Modules.restrictFunctorId.symm)).app _)⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

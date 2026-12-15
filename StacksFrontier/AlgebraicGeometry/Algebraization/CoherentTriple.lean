@@ -119,9 +119,9 @@ public structure CoherentTriple (A : Type u) [CommRing A] [IsLocalRing A] (f : A
   /-- The coherent module on the closed fibre. -/
   F₀ : (closedFibre A f).Modules
   /-- `F` is coherent. -/
-  coherent_F : _root_.SheafOfModules.IsCoherent F
+  coherent_F : Root.SheafOfModules.IsCoherent F
   /-- `F₀` is coherent. -/
-  coherent_F₀ : _root_.SheafOfModules.IsCoherent F₀
+  coherent_F₀ : Root.SheafOfModules.IsCoherent F₀
   /-- Multiplication by `f` is injective on the sections of `F`. -/
   torsionFree : IsFTorsionFree A f F
   /-- The identification of `F` and `F₀` over the punctured closed fibre. -/

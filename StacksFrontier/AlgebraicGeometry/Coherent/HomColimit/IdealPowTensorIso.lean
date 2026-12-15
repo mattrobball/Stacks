@@ -116,8 +116,8 @@ public instance isQuasicoherent_tensorModules (A B : X.Modules) [A.IsQuasicohere
 /-- **`Iⁿ ⊗_{𝒪_X} G` is coherent** for a coherent `G` on a locally Noetherian scheme: both
 factors are coherent, so [Stacks, Tag 01CE] (6) applies. -/
 public theorem isCoherent_tensorModules_idealPow [IsLocallyNoetherian X] (I : X.IdealSheafData)
-    (n : ℕ) (G : X.Modules) (hG : G.IsCoherent) :
-    (tensorModules (idealPow I n) G).IsCoherent :=
+    (n : ℕ) (G : X.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) :
+    (Root.SheafOfModules.IsCoherent (tensorModules (idealPow I n) G)) :=
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace (idealPow I n) G
     (isCoherent_idealPow I n) hG
 
@@ -284,12 +284,12 @@ public theorem mem_tensorKer_of_app_eq_zero (I : X.IdealSheafData) (n m : ℕ) (
 over the affine opens.**  A section killed by it lies in `Iᵐ(Iⁿ ⊗_{𝒪_X} G) ∩ 𝒦`, which
 Artin-Rees identifies with `I^{m-c}(Iᶜ(Iⁿ ⊗_{𝒪_X} G) ∩ 𝒦)`; for `m ≥ c + n` that is contained
 in `Iⁿ 𝒦`, which is zero. -/
-public theorem exists_eq_zero_of_app_eq_zero_affine [IsNoetherian X] (I : X.IdealSheafData)
-    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : G.IsCoherent) :
+public theorem exists_eq_zero_of_app_eq_zero_affine [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : (Root.SheafOfModules.IsCoherent G)) :
     ∃ c : ℕ, ∀ m : ℕ, c ≤ m → ∀ (V : X.affineOpens)
       (z : Γ(idealPowSmul I m (tensorModules (idealPow I n) G), V.val)),
       (idealPowSmulTensorToSmul I n m G).app V.val z = 0 → z = 0 := by
-  let : (tensorModules (idealPow I n) G).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent (tensorModules (idealPow I n) G)) :=
     isCoherent_tensorModules_idealPow I n G hG
   obtain ⟨c, hc⟩ := exists_ideal_pow_smul_inf_eq_ideal (tensorModules (idealPow I n) G)
     (tensorKer I n G) I
@@ -306,8 +306,8 @@ public theorem exists_eq_zero_of_app_eq_zero_affine [IsNoetherian X] (I : X.Idea
 /-- **For all large `m` the morphism `Iᵐ(Iⁿ ⊗_{𝒪_X} G) ⟶ I^{n+m} G` is injective on sections
 over every open.**  A section killed by it is killed on an affine neighbourhood of each point of
 its domain, hence vanishes. -/
-public theorem exists_eq_zero_of_app_eq_zero [IsNoetherian X] (I : X.IdealSheafData) (n : ℕ)
-    (G : X.Modules) [G.IsQuasicoherent] (hG : G.IsCoherent) :
+public theorem exists_eq_zero_of_app_eq_zero [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (n : ℕ)
+    (G : X.Modules) [G.IsQuasicoherent] (hG : (Root.SheafOfModules.IsCoherent G)) :
     ∃ c : ℕ, ∀ m : ℕ, c ≤ m → ∀ (W : X.Opens)
       (z : Γ(idealPowSmul I m (tensorModules (idealPow I n) G), W)),
       (idealPowSmulTensorToSmul I n m G).app W z = 0 → z = 0 := by
@@ -320,8 +320,8 @@ public theorem exists_eq_zero_of_app_eq_zero [IsNoetherian X] (I : X.IdealSheafD
   exact map_zero _
 
 /-- **For all large `m` the morphism `Iᵐ(Iⁿ ⊗_{𝒪_X} G) ⟶ I^{n+m} G` is a monomorphism.** -/
-public theorem exists_mono_idealPowSmulTensorToSmul [IsNoetherian X] (I : X.IdealSheafData)
-    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : G.IsCoherent) :
+public theorem exists_mono_idealPowSmulTensorToSmul [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : (Root.SheafOfModules.IsCoherent G)) :
     ∃ c : ℕ, ∀ m : ℕ, c ≤ m → Mono (idealPowSmulTensorToSmul I n m G) := by
   obtain ⟨c, hc⟩ := exists_eq_zero_of_app_eq_zero I n G hG
   refine ⟨c, fun m hm ↦ ?_⟩
@@ -347,8 +347,8 @@ Artin-Rees constant, and `X.Modules` is balanced.
 
 This is the step of the proof of the first display of [Stacks, Tag 01YB] that replaces the tensor
 product `Iⁿ ⊗_{𝒪_X} G` by the subsheaf `Iⁿ G` of `G`. -/
-public theorem exists_isIso_idealPowSmulTensorToSmul [IsNoetherian X] (I : X.IdealSheafData)
-    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : G.IsCoherent) :
+public theorem exists_isIso_idealPowSmulTensorToSmul [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
+    (n : ℕ) (G : X.Modules) [G.IsQuasicoherent] (hG : (Root.SheafOfModules.IsCoherent G)) :
     ∃ c : ℕ, ∀ m : ℕ, c ≤ m → IsIso (idealPowSmulTensorToSmul I n m G) := by
   obtain ⟨c, hc⟩ := exists_mono_idealPowSmulTensorToSmul I n G hG
   refine ⟨c, fun m hm ↦ ?_⟩

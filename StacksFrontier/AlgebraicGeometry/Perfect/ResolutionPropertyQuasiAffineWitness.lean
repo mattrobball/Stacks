@@ -65,17 +65,17 @@ morphism to an affine scheme is affine, and the punctured plane is not
 ([Stacks, Tag 01IL]). -/
 theorem not_isAffineHom_puncturedPlaneStructure :
     ¬ IsAffineHom (puncturedPlaneStructure k) := fun h =>
-  not_isAffine_puncturedScheme (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.not_isAffine_puncturedScheme (AlgebraicGeometry.puncturedAffinePlaneOf k)
     (@isAffine_of_isAffineHom _ _ (puncturedPlaneStructure k) h inferInstance)
 
 /-- **The punctured plane has the resolution property.** This is [Stacks, Tag 0F88] at a morphism
 that is quasi-affine and not affine, so the quasi-affine branch of that lemma is the only one
 that reaches it. -/
-theorem hasResolutionProperty_puncturedPlane : HasResolutionProperty (puncturedPlane k) :=
-  have : HasResolutionProperty (Spec (.of k)) :=
-    hasResolutionProperty_of_isAmple (Stacks.Ample.unitModule _)
+theorem hasResolutionProperty_puncturedPlane : AlgebraicGeometry.HasResolutionProperty (puncturedPlane k) :=
+  have : AlgebraicGeometry.HasResolutionProperty (Spec (.of k)) :=
+    AlgebraicGeometry.hasResolutionProperty_of_isAmple (Stacks.Ample.unitModule _)
       (Stacks.Ample.isAmple_unitModule_of_isAffine _)
-  hasResolutionProperty_of_isAffineHom_or_isQuasiAffineHom (puncturedPlaneStructure k)
+  AlgebraicGeometry.hasResolutionProperty_of_isAffineHom_or_isQuasiAffineHom (puncturedPlaneStructure k)
     (Or.inr inferInstance)
 
 end Stacks.Examples.PinchedPlane

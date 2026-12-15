@@ -176,7 +176,7 @@ noncomputable def cechAugmentationCochains (P : PresheafModules.{u} C R) :
 terminal object to `inter W t`. -/
 @[reassoc (attr := simp)]
 theorem cechAugmentationCochains_comp_π (P : PresheafModules.{u} C R) (t : Fin 1 → ι) :
-    cechAugmentationCochains W R hZ P ≫ π W P 0 t = P.map (hZ.from (inter W t)).op :=
+    cechAugmentationCochains W R hZ P ≫ CategoryTheory.CechComplex.π W P 0 t = P.map (hZ.from (inter W t)).op :=
   lift_comp_π W P _ t
 
 /-- The augmentation followed by any face restriction is the restriction from the terminal

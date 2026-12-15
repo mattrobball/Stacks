@@ -76,13 +76,14 @@ localization survives in the hypothesis that is left.
 * [Stacks Project, Tag 08DH](https://stacks.math.columbia.edu/tag/08DH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -534,3 +535,4 @@ def commShift_derivedSheafHomFlipOfCochainCoherence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

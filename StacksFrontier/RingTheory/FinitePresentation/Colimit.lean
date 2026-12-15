@@ -45,6 +45,7 @@ All rings are commutative with unit; all ring maps are unital.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- A system of rings indexed by a directed set `(Λ, ≤)`. It
@@ -956,3 +957,4 @@ theorem exists_ringMapSystem_of_finitePresentation {R S : Type u} [CommRing R] [
   obtain ⟨c, 𝓟, eR, eS, h1, h2, h3, h4⟩ := exists_ringMapSystem_colimit_of_finitePresentation f hf
   exact ⟨FGSubalg R c, inferInstance, inferInstance, inferInstance,
     𝓟, eR, eS, h1, h2, h3, h4⟩
+end Stacks

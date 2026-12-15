@@ -114,7 +114,7 @@ public theorem basePoint_eq_comapFun (y : (mapDomain 𝒜 ℬ ψ).toScheme) :
 /-- The fibre comparison of Tag 01MY at a point equal to `comapFun z` is the fibre comparison of
 `Stacks.ProjModuleComparison` for the ring itself, evaluated on a family of fibres. -/
 public theorem fibreMap_eq_moduleFibreMap {U : TopologicalSpace.Opens (ProjectiveSpectrum.top 𝒜)}
-    (a : ∀ x : U, ModuleFiber (M := A) 𝒜 x.val)
+    (a : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val)
     (x : ProjectiveSpectrum 𝒜) (z : ProjectiveSpectrum ℬ)
     (hx : x = ProjectiveSpectrum.comapFun ψ hψ z)
     (h : x.asHomogeneousIdeal = z.asHomogeneousIdeal.comap ψ) (h₁ : x ∈ U)
@@ -140,7 +140,7 @@ public theorem twistPushforwardMap_comp_eq (n : ℤ) :
         (fun i _ hm => map_mem_twistGrading 𝒜 ℬ ψ n i hm) ≫
       (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map ψ hψ)).map
         ((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-          (twistingSheaf ℬ n)) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := by
   ext U x
   refine Subtype.ext (funext fun z => ?_)
   have hz : (z.val : AlgebraicGeometry.Proj ℬ) ∈ mapDomain 𝒜 ℬ ψ := by
@@ -169,7 +169,7 @@ public theorem isIso_twistMap_of_isIso_moduleMap (n : ℤ)
         (Scheme.Modules.pushforwardComp _ _).symm)
       (twistPushforwardMap 𝒜 ℬ ψ n) _ (twistPushforwardMap_comp_eq 𝒜 ℬ ψ hψ hdom n) hθ
   have h3 : IsIso ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ n)) :=
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
     inferInstanceAs (IsIso ((Scheme.Modules.restrictFunctorIsoPullback
       (mapDomain 𝒜 ℬ ψ).ι).app _).hom)
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hT h3
@@ -186,17 +186,17 @@ attribute [local instance] instVAddNatIntModuleChart
 ring. -/
 public theorem mem_twistGrading_iff_of_nonneg {R : Type u} [CommRing R] (ℛ : ℕ → AddSubgroup R)
     [GradedRing ℛ] {n i : ℤ} (hk : 0 ≤ i + n) (x : R) :
-    x ∈ twistGrading (S := R) ℛ n i ↔ x ∈ ℛ (i + n).toNat := by
-  simp [integerGrading, hk, mem_homogeneousSubmodule]
+    x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) ℛ n i ↔ x ∈ ℛ (i + n).toNat := by
+  simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hk, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
 
 /-- In a negative twisted degree, the twisted homogeneous piece is zero. -/
 public theorem subsingleton_twistGrading_of_neg {R : Type u} [CommRing R]
     (ℛ : ℕ → AddSubgroup R) [GradedRing ℛ] {n i : ℤ} (hk : i + n < 0) :
-    Subsingleton ↥(twistGrading (S := R) ℛ n i) := by
+    Subsingleton ↥(AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) ℛ n i) := by
   refine ⟨fun x y => Subtype.ext ?_⟩
   have hx := x.property
   have hy := y.property
-  simp only [twistGrading_apply, integerGrading_neg _ _ hk, Submodule.mem_bot] at hx hy
+  simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ hk, Submodule.mem_bot] at hx hy
   rw [hx, hy]
 
 variable {A B : Type u} [CommRing A] [CommRing B]
@@ -215,7 +215,7 @@ public theorem isBaseChange_modulePieceMap_twistGrading (n i : ℤ) :
   · have hA := mem_twistGrading_iff_of_nonneg 𝒜 hk
     have hB := mem_twistGrading_iff_of_nonneg ℬ hk
     let eM : ↥(gradePieceSubmodule 𝒜 (i + n).toNat) ≃ₗ[↥(𝒜 0)]
-        ↥(twistGrading (S := A) 𝒜 n i) :=
+        ↥(AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n i) :=
       { toFun := fun x => ⟨x.val, (hA _).2 x.property⟩
         invFun := fun x => ⟨x.val, (hA _).1 x.property⟩
         map_add' := fun _ _ => rfl
@@ -223,7 +223,7 @@ public theorem isBaseChange_modulePieceMap_twistGrading (n i : ℤ) :
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
     let eN : ↥(gradePieceSubmodule ℬ (i + n).toNat) ≃ₗ[↥(ℬ 0)]
-        TargetPiece ℬ (twistGrading (S := B) ℬ n) i :=
+        TargetPiece ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) i :=
       { toFun := fun x => TargetPiece.ofPiece ⟨x.val, (hB _).2 x.property⟩
         invFun := fun x => ⟨(TargetPiece.toPiece x).val, (hB _).1 (TargetPiece.toPiece x).property⟩
         map_add' := fun _ _ => rfl
@@ -235,7 +235,7 @@ public theorem isBaseChange_modulePieceMap_twistGrading (n i : ℤ) :
     rfl
   · have hk' : i + n < 0 := lt_of_not_ge hk
     have := subsingleton_twistGrading_of_neg 𝒜 hk'
-    have : Subsingleton (TargetPiece ℬ (twistGrading (S := B) ℬ n) i) :=
+    have : Subsingleton (TargetPiece ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) i) :=
       subsingleton_twistGrading_of_neg ℬ hk'
     exact IsBaseChange.of_equiv (LinearEquiv.ofSubsingleton _ _) fun _ => Subsingleton.elim _ _
 

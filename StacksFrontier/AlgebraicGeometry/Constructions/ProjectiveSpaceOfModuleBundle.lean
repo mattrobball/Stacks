@@ -124,9 +124,10 @@ of this file*, which no clause of the tag asks for; it would need the third asse
 Tag 01MZ.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.SymGraded Stacks.SymGraded.AffinePieces
@@ -543,3 +544,4 @@ theorem exists_iso_projectiveBundle_tildeOfModule :
 end AlgebraicGeometry
 
 end
+end Stacks

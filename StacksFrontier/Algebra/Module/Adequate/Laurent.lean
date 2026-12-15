@@ -27,6 +27,7 @@ units.
 * [Stacks Project, Tag 06V5](https://stacks.math.columbia.edu/tag/06V5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor.Laurent
@@ -1225,3 +1226,4 @@ end
 end AdequateFunctor.Laurent
 
 end
+end Stacks

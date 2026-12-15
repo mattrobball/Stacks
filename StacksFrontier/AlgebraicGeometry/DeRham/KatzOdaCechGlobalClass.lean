@@ -21,9 +21,10 @@ augmentation of [Stacks, Tag 07M9] applied to `s`.
   augmentation.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex
 open Stacks.Cohomology.CechSheaf (SectionRing coverObject sectionsPresheafFunctor)
 open Stacks.Cech.Hypercohomology (cocycleClass toMor)
@@ -32,8 +33,9 @@ open Stacks.Cohomology.Leray (sectionsFunctor)
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- The Čech `0`-cochain `t ↦ s|_{U_t}` of a section `s` over `X` of a presheaf on the opens. -/
 def restrictCochain {R : Type u} [Ring R] (F : (X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) (s : F.obj (op ⊤)) :
@@ -42,17 +44,17 @@ def restrictCochain {R : Type u} [Ring R] (F : (X.Opens)ᵒᵖ ⥤ ModuleCat.{u}
 
 /-- **The elementwise total Čech cochain of a global form** `s` of degree `n`: the cochain
 `t ↦ s|_{U_t}` placed in Čech degree `0`. -/
-def restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
-    TotX U p.sectionsDeRhamComplex (n : ℤ) :=
-  totSingle U p.sectionsDeRhamComplex (n : ℤ) 0 n (by simp)
-    (restrictCochain U (p.sectionsDeRhamComplex.X n) s)
+def restrictTot (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
+    TotX U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) (n : ℤ) :=
+  totSingle U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) (n : ℤ) 0 n (by simp)
+    (restrictCochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n) s)
 
 /-- A global form, read as a global section of the term of degree `n` of the `ℤ`-indexed de Rham
 complex. -/
-def globalExtend (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
-    (SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p))
+def globalExtend (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
+    (_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p))
       (op ⊤)).obj ((deRhamPlus p).obj.X (n : ℤ)) :=
-  ((SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) (op ⊤)).map
+  ((_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) (op ⊤)).map
     ((SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras p)
       (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).extendXIso
         ComplexShape.embeddingUpNat rfl).inv).hom s
@@ -61,7 +63,7 @@ attribute [local instance high] baseSectionCommRing in
 /-- **The elementwise cochain of a global form is the augmentation** ([Stacks, Tag 07M9]): under
 the comparison `cechIso` of the elementwise total Čech complex with the library's, the cochain
 `t ↦ s|_{U_t}` is the image of `s` under `Γ(X, Ω^•_{X/S}) ⟶ Tot(Č(U, Ω^•_{X/S}))`. -/
-theorem cechIso_hom_restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
+theorem cechIso_hom_restrictTot (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
     ((cechIso p U hU).hom.f n).hom (restrictTot p U n s) =
       (((Stacks.Cech.Linear.sectionsToTotalCech X.carrier
         (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) ⊤ U hU).app
@@ -72,7 +74,7 @@ theorem cechIso_hom_restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj
       (SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) ⊤)
       (sliceExtendXIso p n).inv 0).hom
       ((cochainsIso (coverObject U hU) ((sliceDeRhamComplex p).X n) 0).inv.hom
-        (sliceCochain p U hU n 0 (restrictCochain U (p.sectionsDeRhamComplex.X n) s))) =
+        (sliceCochain p U hU n 0 (restrictCochain U ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n) s))) =
       (Stacks.Cohomology.CechDerived.cechDegreeZeroRestriction
         (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) ⊤ U hU
         ((deRhamPlus p).obj.X n)).hom (globalExtend p n s) := by
@@ -97,7 +99,7 @@ theorem cechIso_hom_restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj
           ComplexShape.embeddingUpNat (rfl : ((n : ℕ) : ℤ) = n)).inv.val.naturality
         (Over.mkIdTerminal.from (inter (coverObject U hU) t)).left.op) s
     refine Eq.trans (congrArg _ ?_) hn
-    exact (ConcreteCategory.congr_hom ((p.sectionsDeRhamComplex.X n).map_comp
+    exact (ConcreteCategory.congr_hom (((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).map_comp
       (homOfLE (le_top : inter U t ≤ ⊤)).op
       (homOfLE (le_of_eq (interOver_left_eq U (fun _ => le_top) t))).op).symm s).trans rfl
   rw [key]
@@ -117,9 +119,9 @@ abbrev augmentation :=
 
 include hU in
 /-- **The elementwise cochain of a closed global form is a cocycle.** -/
-theorem restrictTot_cocycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem restrictTot_cocycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
-    ((cechTot U p.sectionsDeRhamComplex).d n (n + 1)).hom (restrictTot p U n s) = 0 := by
+    ((cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).d n (n + 1)).hom (restrictTot p U n s) = 0 := by
   have hinj : Function.Injective ((cechIso p U hU).hom.f (n + 1)).hom :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
   refine hinj ((Θ_d p U hU n _).symm.trans ?_)
@@ -134,7 +136,7 @@ theorem restrictTot_cocycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op
 
 /-- The cocycle of global sections of the `ℤ`-indexed de Rham complex given by a closed global
 form. -/
-def globalCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+def globalCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     (globalSectionsComplex p).cycles n :=
   ((globalSectionsComplex p).liftCycles (toMor (globalExtend p n s)) (n + 1) (by simp)
@@ -142,7 +144,7 @@ def globalCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
 
 /-- The inclusion of cycles sends `globalCycle p n s hs` to the global form
 `globalExtend p n s`. -/
-theorem iCycles_globalCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem iCycles_globalCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     ((globalSectionsComplex p).iCycles n).hom (globalCycle p n s hs) = globalExtend p n s :=
   (ConcreteCategory.congr_hom ((globalSectionsComplex p).liftCycles_i _ _ _ _) 1).trans
@@ -151,7 +153,7 @@ theorem iCycles_globalCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op
 /-- **The class of the elementwise cochain of a closed global form**: in `H^n_{dR}(X/S)` it is,
 through the comparison of the two realizations ([Stacks, Tag 01F1]), the class of the form in the
 hypercohomology of the underlying complex of abelian sheaves. -/
-theorem classMap_restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem classMap_restrictTot (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0)
     (sA : ((sectionsFunctor X.carrier ⊤).mapCochainComplexPlus.obj
       ((_root_.SheafOfModules.toSheaf (structureSheafRing
@@ -189,7 +191,7 @@ theorem classMap_restrictTot (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (o
 `classMap` of the cochain `t ↦ s|_{U_t}` is the comparison of the two realizations
 ([Stacks, Tag 01F1]) applied to the class of the global cocycle `s` of the de Rham complex of
 abelian sheaves. -/
-theorem classMap_restrictTot_eq (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem classMap_restrictTot_eq (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0)
     (sA : ((sectionsFunctor X.carrier ⊤).mapCochainComplexPlus.obj
       (SheafOfModules.deRhamAbelianComplexPlus (Scheme.Hom.deRhamAlgebras p)
@@ -213,3 +215,4 @@ theorem classMap_restrictTot_eq (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

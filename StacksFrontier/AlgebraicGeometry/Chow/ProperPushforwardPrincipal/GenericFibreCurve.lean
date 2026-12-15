@@ -71,7 +71,7 @@ namespace Stacks.Chow
 
 section Topology
 
-variable {X Y : Scheme.{u}} (p : X ⟶ Y) [IsIntegral X]
+variable {X Y : Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
 
 /-- The image of the generic point of `X` in the fibre of `p` over `p(η)` is a generic point of
 that fibre: the inclusion of the fibre is an embedding, and `η` specializes to every point of
@@ -100,7 +100,7 @@ end Topology
 
 section Curve
 
-variable {X Y : Scheme.{u}} (p : X ⟶ Y) [IsIntegral X]
+variable {X Y : Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
 
 /-- The structure morphism `p.fiber (p η) ⟶ Spec κ(p η)` of the generic fibre, typed over the
 base of `Stacks.Chow.fieldChowSituation` at that residue field rather than over `Spec` of it.
@@ -163,7 +163,7 @@ theorem genericFibreCurve_def :
   rfl
 
 /-- The generic fibre curve is an integral scheme. -/
-instance isIntegral_genericFibreCurve : IsIntegral (genericFibreCurve p).subscheme :=
+instance isIntegral_genericFibreCurve : AlgebraicGeometry.IsIntegral (genericFibreCurve p).subscheme :=
   isIntegral_integralComponentAt _
 
 /-- The generic point of the generic fibre curve is the image of the generic point of `X`. -/
@@ -247,7 +247,7 @@ end Curve
 
 section Dimension
 
-variable {X Y : Scheme.{u}} (p : X ⟶ Y) [IsIntegral X]
+variable {X Y : Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
 
 /-- **The residue transcendence degree of the fibre is that of `p`.** The defining square of the
 fibre has `p.fiber b ⟶ X` and `Spec κ(b) ⟶ Y` as its horizontal sides and both are
@@ -284,13 +284,13 @@ has delta-dimension `n` and `Y` has delta-dimension `n - 1`. The residue transce
 exactly that degree and the generic point of `X` lies over the generic point of `Y`. -/
 theorem schemeDeltaDimension_genericFibreCurve_eq_one (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    [IsIntegral Y] [LocallyOfFiniteType p] [IsDominant p] (hp : p ≫ sY = sX) {n : ℤ}
+    [AlgebraicGeometry.IsIntegral Y] [LocallyOfFiniteType p] [IsDominant p] (hp : p ≫ sY = sX) {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = ((n - 1 : ℤ) : EInt)) :
     schemeDeltaDimension (fieldChowSituation ↥(Y.residueField (p.base (genericPoint X))))
       (genericFibreCurveToSpec p) = (1 : EInt) := by
   have hgen : p.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have hXrel : relativeDimension C.dimensionFunction sX (genericPoint X) = n :=
     WithBotTop.coe_injective ((schemeDeltaDimension_eq_genericPoint C sX).symm.trans hnX)
   have hYrel : relativeDimension C.dimensionFunction sY (genericPoint Y) = n - 1 :=

@@ -34,15 +34,17 @@ second morphism is separated, which is part (2).
 * [Stacks Project, Tag 0F79](https://stacks.math.columbia.edu/tag/0F79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section SheafIso
 
@@ -77,7 +79,7 @@ end SheafIso
 section Arrow
 
 variable (B : BigEtaleSite.{u}) {Y Z : B.Scheme} (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
 
 /-- A section of the proper-support direct image `g_!G` over `W`, as a section of `G` over
 `W ×_Z Y`. -/
@@ -103,8 +105,8 @@ end Arrow
 section Germ
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The identification of Stacks 0F6N restricts, along the sheafification unit, to the
@@ -141,7 +143,7 @@ public theorem fShriekFunctorIsoProperSupport_inv_app_apply (W : SmallEtale B Y.
   rw [Iso.hom_inv_id_app]
   rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- For a separated morphism every point of the geometric fibre lifts into the canonical open of
 a support, which is everything; the germ of a supported section there is the germ of its
 extension by zero. -/
@@ -220,7 +222,7 @@ public theorem smallEtaleBaseChange_compIso_hom_app_left_fst (W : SmallEtale B Z
       ((Over.pullbackComp f g).inv.app W.obj).left :=
     congrArg Over.Hom.left (smallEtaleBaseChange_compIso_app B X Y Z f g W)
   rw [hl]
-  exact Over.pullbackComp_inv_app_left_fst f g W.obj
+  exact CategoryTheory.Over.pullbackComp_inv_app_left_fst f g W.obj
 
 /-- The lift of a point of the geometric fibre of `f ≫ g` to `W ×_Z X`, read through the
 identification `(W ×_Z Y) ×_Y X = W ×_Z X` of Stacks 021J, is the lift of the point through the
@@ -259,8 +261,8 @@ end Lift
 section Composition
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
 
 /-- **Stacks 0F50 on sections.** The identification `g_!f_!F = (g ∘ f)_!F` of proper-support
 direct images carries a section to the same section of `F`, read on `W ×_Z X` through the
@@ -313,9 +315,9 @@ end Composition
 section Separated
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
 
 /-- The comparison `(g ∘ f)_! ⟶ g_! ∘ f_!` read off the identification of Stacks 0F50 of the
 proper-support direct images, through the identifications of Stacks 0F6N of the two models. -/
@@ -407,7 +409,7 @@ public theorem separatedCompShriekMap_component
     (y.toGeometricPoint B g s) (baseChange B g W) (fiberPointElement B g s W w y)
     (properSupportSection.{u, max (u + 1) v} B g _ W ρ₂) x
 
-omit [LocallyQuasiFinite (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map g)] in
+omit [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The two germs of the stalk computation of the comparison read off Stacks 0F50 agree. -/
 public theorem separatedCompShriekMap_germ_eq
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
@@ -483,7 +485,7 @@ end Separated
 
 section SectionExt
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Sections of an abelian étale sheaf are determined by their germs** at the geometric
 points: two sections with the same germ at every lift of every geometric point agree, because
@@ -564,7 +566,7 @@ public theorem sepCompMap_fst (W : SmallEtale B Z.obj Z.property) :
         B.inclusion.map (pullback.fst W.obj.hom g) :=
   functor_map_comp_eq_map_comp B.inclusion (smallEtaleBaseChange_compIso_hom_app_left_fst B f g W)
 
-variable [IsSeparated (B.inclusion.map g)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
 
 /-- The support of `X_{W ×_Z Y}` corresponding to a support of `X_W` finite over `W` is finite
 over `W ×_Z Y`: it is finite over `W`, and `W ×_Z Y ⟶ W` is separated. -/
@@ -572,12 +574,12 @@ public theorem isFiniteSupport_sepCompSupport (W : SmallEtale B Z.obj Z.property
     (E : FiniteSupport B (f ≫ g) W) :
     IsFiniteSupport B f (baseChange B g W) ((sepCompMap B f g W).base ⁻¹' E.val) := by
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := E.property
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   have : IsIso (sepCompInv B f g W) :=
     ((SmallEtale.toScheme B X.obj X.property).mapIso
       ((smallEtaleBaseChange_compIso B X Y Z f g).val.app W).symm).isIso_hom
   refine ⟨Zs, i ≫ sepCompInv B f g W, inferInstance, ?_, ?_⟩
-  · have hsep : IsSeparated (B.inclusion.map (pullback.fst W.obj.hom g)) :=
+  · have hsep : AlgebraicGeometry.IsSeparated (B.inclusion.map (pullback.fst W.obj.hom g)) :=
       MorphismProperty.of_isPullback
         ((IsPullback.of_hasPullback W.obj.hom g).map B.inclusion).flip inferInstance
     have hc : ((i ≫ sepCompInv B f g W) ≫
@@ -589,22 +591,22 @@ public theorem isFiniteSupport_sepCompSupport (W : SmallEtale B Z.obj Z.property
       refine (congrArg (sepCompInv B f g W ≫ ·) (sepCompMap_fst B f g W).symm).trans ?_
       refine (Category.assoc _ _ _).symm.trans ?_
       exact (congrArg (· ≫ _) (sepCompInv_sepCompMap B f g W)).trans (Category.id_comp _)
-    have hfin' : IsFinite (((i ≫ sepCompInv B f g W) ≫
+    have hfin' : AlgebraicGeometry.IsFinite (((i ≫ sepCompInv B f g W) ≫
         B.inclusion.map (pullback.fst (baseChange B g W).obj.hom f)) ≫
           B.inclusion.map (pullback.fst W.obj.hom g)) := by
       rwa [hc]
-    exact @IsFinite.of_comp _ _ _ _ (B.inclusion.map (pullback.fst W.obj.hom g)) hfin' hsep
-  · rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    exact @AlgebraicGeometry.IsFinite.of_comp _ _ _ _ (B.inclusion.map (pullback.fst W.obj.hom g)) hfin' hsep
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       change (sepCompMap B f g W).base ((sepCompInv B f g W).base y) ∈ E.val
-      rw [← Scheme.Hom.comp_apply, sepCompInv_sepCompMap]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sepCompInv_sepCompMap]
       exact hy
     · intro hx
       refine ⟨_, hx, ?_⟩
       change (sepCompInv B f g W).base ((sepCompMap B f g W).base x) = x
-      rw [← Scheme.Hom.comp_apply, sepCompMap_sepCompInv]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sepCompMap_sepCompInv]
       rfl
 
 /-- The support of `X_{W ×_Z Y}` finite over `W ×_Z Y` corresponding to a support of `X_W` finite
@@ -723,8 +725,8 @@ public theorem etaleSection_ext_baseChange
   rw [hℓ] at hy
   exact hy
 
-variable [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyQuasiFinite (B.inclusion.map g)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
 
 /-- The germ at a point of a geometric fibre of a section of `g_!G`, read in the proper-support
 model through Stacks 0F6N, is the component of the stalk decomposition of Stacks 0F5F. -/
@@ -751,8 +753,8 @@ end SeparatedOuterGerm
 section SeparatedOuterMain
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The components of the stalk decomposition of the image of a section under the composition
@@ -782,7 +784,7 @@ public theorem fShriekStalkIso_germ_fShriekCompIso (s : GeometricPoint Z.obj)
     h2).trans ?_
   exact compFiberStalksMap_apply B f g s F _ y x
 
-variable [IsSeparated (B.inclusion.map g)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
 
 /-- **Stacks 0F6T, part (2).** If `g` is separated, the isomorphism `(g ∘ f)_! ≅ g_! ∘ f_!`
 agrees with the isomorphism of Stacks 0F79: read in the proper-support model of `g_!` through
@@ -836,3 +838,4 @@ end SeparatedOuterMain
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

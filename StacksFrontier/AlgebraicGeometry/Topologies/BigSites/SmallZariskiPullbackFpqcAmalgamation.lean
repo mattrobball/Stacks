@@ -88,13 +88,15 @@ for the fibre product of schemes, and the two are compared by
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Relative
 
@@ -119,7 +121,7 @@ public def zariskiInverseImageSectionHom (X : BigZariskiOver B S.obj S.property)
     (t : (zariskiInverseImagePresheaf B S F).obj (op X)) :
     (⊤_ (Sheaf (SmallZariski.topology B X.left.obj X.left.property) (Type (u + 1)))) ⟶
       zariskiSmallPullbackSheaf B S F X :=
-  Sheaf.ΓEquivHomTerminal (SmallZariski.topology B X.left.obj X.left.property) _
+  CategoryTheory.Sheaf.ΓEquivHomTerminal (SmallZariski.topology B X.left.obj X.left.property) _
     ((zariskiInverseImageSectionsIso B S X).hom.app F t)
 
 /-- **The equality locus of two sections of `π_S⁻¹F`.** The largest open subscheme of `X` on
@@ -175,7 +177,7 @@ public theorem forall_mem_zariskiInverseImageEqLocus_iff
         ((zariskiInverseImageSectionsIso B S X).hom.app F t₂) ↔
       (smallZariskiSitePullback B h.left).map (zariskiInverseImageSectionHom B S F X t₁) =
         (smallZariskiSitePullback B h.left).map (zariskiInverseImageSectionHom B S F X t₂) :=
-    sheafPullbackSectionsRestriction_eq_iff
+    CategoryTheory.sheafPullbackSectionsRestriction_eq_iff
       (SmallZariski.topology B S.obj S.property)
       (SmallZariski.topology B X.left.obj X.left.property)
       (SmallZariski.topology B Y.left.obj Y.left.property)
@@ -199,13 +201,13 @@ public theorem BigZariskiSite.exists_factor_iff_forall_mem {X Y : B.Schemes} (f 
       ∀ y, (B.inclusion.map f) y ∈ V := by
   constructor
   · rintro ⟨q, hq⟩ y
-    rw [← hq, Scheme.Hom.comp_apply]
+    rw [← hq, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (q y).property
   · intro hy
     refine ⟨(B.inclusion.obj Y).topIso.inv ≫
       (B.inclusion.map f).resLE V ⊤
-        (fun y _ => (Scheme.Hom.mem_preimage _).mpr (hy y)), ?_⟩
-    rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc,
+        (fun y _ => (AlgebraicGeometry.Scheme.Hom.mem_preimage _).mpr (hy y)), ?_⟩
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc,
       (B.inclusion.obj Y).toIso_inv_ι, Category.id_comp]
 
 /-- An open subscheme of an object of a big Zariski site, as an object of that site: a big
@@ -249,7 +251,7 @@ public theorem BigZariskiOver.openObjι_comp_apply {X Y : BigZariskiOver B S.obj
     (y : B.inclusion.obj (BigZariskiOver.openObj B S V).left) :
     (B.inclusion.map (BigZariskiOver.openObjι B S V ≫ h).left) y =
       (B.inclusion.map h.left) ((B.inclusion.map (BigZariskiOver.openObjι B S V).left) y) := by
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- On points, a composite of morphisms of the big Zariski site over `S` acts as the composite
@@ -258,7 +260,7 @@ public theorem BigZariskiOver.inclusion_map_comp_apply
     {X Y Z : BigZariskiOver B S.obj S.property} (f : X ⟶ Y) (g : Y ⟶ Z)
     (w : B.inclusion.obj X.left) :
     B.inclusion.map (f ≫ g).left w = B.inclusion.map g.left (B.inclusion.map f.left w) := by
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- **The equality locus is compatible with restriction.** The equality locus of the
@@ -285,7 +287,7 @@ public theorem zariskiInverseImageEqLocus_preimage
     rw [BigZariskiOver.openObjι_comp_apply, BigZariskiOver.openObjι_apply]
     exact y.property
   · intro y
-    rw [Scheme.Hom.mem_preimage, ← BigZariskiOver.openObjι_comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigZariskiOver.openObjι_comp_apply]
     refine (forall_mem_zariskiInverseImageEqLocus_iff B S F t₁ t₂ _).mpr ?_ y
     rw [op_comp, Functor.map_comp_apply, Functor.map_comp_apply]
     exact (forall_mem_zariskiInverseImageEqLocus_iff B S F _ _
@@ -335,7 +337,7 @@ members of an fpqc covering presieve of `X` are equal, because an fpqc covering 
 jointly surjective. -/
 public theorem smallZariskiProjection_inverseImage_isSeparatedFor_fpqc
     {X : BigZariskiOver B S.obj S.property} (R : Presieve X)
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X) :
     Presieve.IsSeparatedFor (zariskiInverseImagePresheaf B S F) R := by
   obtain ⟨ι, Z, p, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
@@ -412,13 +414,13 @@ private theorem BigZariskiOver.exists_pairProduct_point
     ∃ w : B.inclusion.obj (BigZariskiOver.pairProduct B S f g).left,
       B.inclusion.map (BigZariskiOver.pairProductFst B S f g).left w = y ∧
         B.inclusion.map (BigZariskiOver.pairProductSnd B S f g).left w = z := by
-  obtain ⟨w, hy, hz⟩ := Scheme.Pullback.exists_preimage_pullback y z h
+  obtain ⟨w, hy, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y z h
   refine ⟨(PreservesPullback.iso B.inclusion f.left g.left).inv w, ?_, ?_⟩
   · rw [← hy, ← PreservesPullback.iso_inv_fst B.inclusion f.left g.left,
-      Scheme.Hom.comp_apply]
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
   · rw [← hz, ← PreservesPullback.iso_inv_snd B.inclusion f.left g.left,
-      Scheme.Hom.comp_apply]
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
 
 /-- A jointly surjective family stays jointly surjective after base change: first projections
@@ -460,7 +462,7 @@ public theorem existsUnique_preimage_eq_zariskiInverseImageEqLocus
     {X : BigZariskiOver B S.obj S.property} {I : Type v}
     (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (zariskiInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (zariskiInverseImagePresheaf B S F) p x)
     (t : (zariskiInverseImagePresheaf B S F).obj (op X)) :
@@ -494,7 +496,7 @@ public theorem existsUnique_preimage_eq_zariskiInverseImageEqLocus
     exact h1.trans h2.symm
   rw [← PreservesPullback.iso_inv_fst B.inclusion (p i).left (p j).left,
     ← PreservesPullback.iso_inv_snd B.inclusion (p i).left (p j).left,
-    Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, hkey]
+    AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, hkey]
 
 /-! ### The existence half, reduced to local representability -/
 
@@ -534,7 +536,7 @@ public theorem exists_isAmalgamation_of_locallyRepresentable_zariski
     (hrep : ∀ (X : BigZariskiOver B S.obj S.property) (I : Type (u + 1))
       (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X),
       Presieve.ofArrows Z p ∈
-        Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X →
+        AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X →
       ∀ x : ∀ i, (zariskiInverseImagePresheaf B S F).obj (op (Z i)),
       Presieve.Arrows.Compatible (zariskiInverseImagePresheaf B S F) p x →
       ∃ (K : Type (u + 1)) (V : K → BigZariskiOver B S.obj S.property) (v : ∀ k, V k ⟶ X)
@@ -547,7 +549,7 @@ public theorem exists_isAmalgamation_of_locallyRepresentable_zariski
             (zariskiInverseImagePresheaf B S F).map
               (BigZariskiOver.pairProductSnd B S (v k) (p i)).op (x i))
     {X : BigZariskiOver B S.obj S.property} (R : Presieve X)
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X)
     (y : Presieve.FamilyOfElements (zariskiInverseImagePresheaf B S F) R) (hy : y.Compatible) :
     ∃ t, y.IsAmalgamation t := by
   obtain ⟨I, Z, p, rfl⟩ := R.exists_eq_ofArrows
@@ -599,12 +601,12 @@ end Relative
 /-- A presheaf on the big Zariski category over `S` is a sheaf for the fpqc topology as soon as
 it satisfies the sheaf condition for every fpqc covering presieve. -/
 public theorem bigZariskiOver_isSheaf_fpqc_of_isSheafFor (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P : (BigZariskiOver B S hS)ᵒᵖ ⥤ Type w}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {P : (BigZariskiOver B S hS)ᵒᵖ ⥤ Type w}
     (h : ∀ ⦃X : BigZariskiOver B S hS⦄ (R : Presieve X),
-      R ∈ Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S hS) X →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S hS) X →
       Presieve.IsSheafFor P R) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S hS)).toGrothendieck) P := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S hS)).toGrothendieck) P := by
   have : PreservesLimitsOfShape WalkingCospan (BigZariskiOver.toScheme B S hS) := by
     infer_instance
   rw [isSheaf_iff_isSheaf_of_type,
@@ -629,7 +631,7 @@ public theorem smallZariskiProjection_inverseImage_isSheaf_fpqc_of_locallyRepres
     (hrep : ∀ (X : BigZariskiOver B S.obj S.property) (I : Type (u + 1))
       (Z : I → BigZariskiOver B S.obj S.property) (p : ∀ i, Z i ⟶ X),
       Presieve.ofArrows Z p ∈
-        Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X →
+        AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigZariskiOver.toScheme B S.obj S.property) X →
       ∀ x : ∀ i, (zariskiInverseImagePresheaf B S F).obj (op (Z i)),
       Presieve.Arrows.Compatible (zariskiInverseImagePresheaf B S F) p x →
       ∃ (K : Type (u + 1)) (V : K → BigZariskiOver B S.obj S.property) (v : ∀ k, V k ⟶ X)
@@ -642,7 +644,7 @@ public theorem smallZariskiProjection_inverseImage_isSheaf_fpqc_of_locallyRepres
             (zariskiInverseImagePresheaf B S F).map
               (BigZariskiOver.pairProductSnd B S (v k) (p i)).op (x i)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
         (BigZariskiOver.toScheme B S.obj S.property)).toGrothendieck)
       ((smallZariskiProjection B S).inverseImage.obj F).obj := by
   refine bigZariskiOver_isSheaf_fpqc_of_isSheafFor B S.obj S.property ?_
@@ -653,3 +655,4 @@ public theorem smallZariskiProjection_inverseImage_isSheaf_fpqc_of_locallyRepres
 end AlgebraicGeometry
 
 end
+end Stacks

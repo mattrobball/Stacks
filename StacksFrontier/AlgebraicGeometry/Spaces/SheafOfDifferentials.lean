@@ -81,15 +81,17 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/ModulesAbelian.lean`, which this mod
   étale ringed topoi of a morphism of algebraic spaces.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ u₁ w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Presheaf
 
@@ -112,7 +114,7 @@ private noncomputable def presheafDifferentialsEquiv
 
 end Presheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Presheaves of abelian groups on the small étale site of an algebraic space admit
 sheafification, stated for the topology of
@@ -247,3 +249,4 @@ theorem eq_of_isSheafOfDifferentialsMap (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

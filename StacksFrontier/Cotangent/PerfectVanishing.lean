@@ -31,15 +31,17 @@ are perfect, that is, their Frobenius endomorphisms are bijective. Then `L_{B/A}
 * [Stacks Project, Tag 0G5Z](https://stacks.math.columbia.edu/tag/0G5Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Invertibility of the functoriality map of a bijective square -/
 
@@ -123,3 +125,4 @@ theorem isZero_cotangentComplexDerived_of_perfect [PerfectRing A p]
 end CommAlgCat
 
 end
+end Stacks

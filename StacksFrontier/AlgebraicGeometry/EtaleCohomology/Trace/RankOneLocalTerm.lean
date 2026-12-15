@@ -22,7 +22,7 @@ lemma of [Stacks, Tag 03UZ].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
 
 universe u
 

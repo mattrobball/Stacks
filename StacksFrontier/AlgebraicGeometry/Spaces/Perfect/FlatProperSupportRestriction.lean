@@ -47,6 +47,7 @@ reduction.
 * [Stacks Project, Tag 08IK](https://stacks.math.columbia.edu/tag/08IK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -57,15 +58,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The quasi-compact open neighbourhood -/
 
@@ -78,7 +80,7 @@ over `Y` containing the supports of the terms of `𝒢^•` is compact (`Y` is q
 lies in a quasi-compact open subspace `V`; with the open complement of `Z` it forms an elementary
 distinguished square, whose closed complement is `Z`. -/
 theorem exists_isElementaryDistinguishedSquare_of_flatProperSupportComplex
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (G : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hG : FlatProperSupportComplex B S hS f hf G) :
@@ -111,7 +113,7 @@ algebraic space a module is coherent if and only if it is quasi-coherent of fini
 (Stacks 07UB). -/
 theorem isCoherent_etaleModulePullback_of_hasEtaleLocalProperty {X Y : AlgebraicSpaces B S hS}
     (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (M : Modules.{u, u} B S hS X.obj X.property) (hM : IsCoherent B S hS X.obj X.property M) :
     IsCoherent B S hS Y.obj Y.property ((etaleModulePullback.{u, u} B S hS g hg).obj M) := by
   have := Fact.mk hY
@@ -170,7 +172,7 @@ theorem isQuasiSeparated_edsEtaleHom_comp [Mono fV] (f : X ⟶ Y)
 it is quasi-separated, being quasi-separated over the quasi-separated `Y` (Stacks 04ZH); and it is
 locally Noetherian, being locally of finite type over the locally Noetherian `Y` (Stacks 04ZK). -/
 theorem isNoetherian_edsEtale_of_isQuasiCompactSpace [Mono fV]
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsNoetherian B S hS hTop Y.obj)
     (hVqc : IsQuasiCompactSpace B S hS V) :
     IsNoetherian B S hS hTop (edsEtale B S hS hsq).obj :=
@@ -199,10 +201,10 @@ theorem isProperOver_preimage_edsComplementPoints [Mono fV] (f : X ⟶ Y)
   have hDcl : IsClosedSubspace B S hS D :=
     isClosedSubspace_reducedClosedSubspace' B S hS X.property _ hsq.isClosedComplement
   set Q := D.preimage fV with hQ
-  have hsqQ : D.fromPreimage fV ≫ D.ι = Q.ι ≫ fV := (Subfunctor.isPullback_preimage fV D).w
+  have hsqQ : D.fromPreimage fV ≫ D.ι = Q.ι ≫ fV := (CategoryTheory.Subfunctor.isPullback_preimage fV D).w
   have hQalg : IsAlgebraicSpace B S hS Q.toFunctor :=
     isAlgebraicSpace_of_isPullback hDcl.1 hsq.isAlgebraicSpace X.property.isSheaf
-      X.property.diagonal_representable (Subfunctor.isPullback_preimage fV D)
+      X.property.diagonal_representable (CategoryTheory.Subfunctor.isPullback_preimage fV D)
   have hiso : IsIso (D.fromPreimage fV) := hsq.isIsoOverComplement
   have hQproper : IsProper B S hS (Q.ι ≫ (edsEtaleHom B S hS hsq ≫ f).hom) := by
     change IsProper B S hS (Q.ι ≫ fV ≫ f.hom)
@@ -241,7 +243,7 @@ proper over `Y`. -/
 theorem flatProperSupportComplex_edsEtaleRestrict [Mono fV] (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hN : HasEtaleLocalProperty B S hS (edsEtale B S hS hsq).obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (G : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hG : FlatProperSupportComplex B S hS f hf G)
     (hGT : ∀ q : ℤ, supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj (G.X q)) ⊆
@@ -323,7 +325,7 @@ restrictions of those of `E`, coherent by
 `AlgebraicGeometry.Space.isCoherent_etaleModulePullback_of_hasEtaleLocalProperty`, and it is
 bounded above. -/
 theorem isPseudoCoherent_edsEtaleRestrict_of_isCoherent_homology
-    (hTop : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hTop (edsEtale B S hS hsq).obj)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hTop (edsEtale B S hS hsq).obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hEcoh : ∀ q : ℤ,
         IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ q).obj E))
@@ -343,3 +345,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,13 +39,15 @@ then descended along the localization of the K-flat complexes at the quasi-isomo
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.SiteEquivalenceDerivedTensor
 
@@ -240,3 +242,4 @@ def reindexDerivedDualIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -215,7 +215,7 @@ theorem unboundedHigher_eq_boundedHigher (hbc : UnboundedFac F F' G G' τ RF uF 
     (q : ℕ) (X : A) :
     G.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F RF uF hresA
         q).inv.app X) ≫
-      (G.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (q : ℤ))).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) ≫
       (DerivedCategory.homologyFunctor D (q : ℤ)).map
         (bc.app ((DerivedCategory.singleFunctor A 0).obj X)) ≫
@@ -235,8 +235,8 @@ theorem unboundedHigher_eq_boundedHigher (hbc : UnboundedFac F F' G G' τ RF uF 
       (Stacks.DerivedIndexing.rightDerivedIso F' q).inv.app (G'.obj X) := by
   let H := DerivedCategory.homologyFunctor D (q : ℤ)
   let X0 := (DerivedCategory.Plus.singleFunctor A 0).obj X
-  let bdF := F.boundedDerivedIso RF uF hresA
-  let bdF' := F'.boundedDerivedIso RF' uF' hresC
+  let bdF := (CategoryTheory.Functor.boundedDerivedIso F RF uF hresA)
+  let bdF' := (CategoryTheory.Functor.boundedDerivedIso F' RF' uF' hresC)
   let y := (Stacks.DerivedFunctor.exactSingleFunctorRightDerivedPlusIso G' 0).inv.app X
   have e2 : (Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso G (q : ℤ)).inv.app
         (F.rightDerivedFunctorPlus.obj X0) =
@@ -277,10 +277,10 @@ theorem unboundedHigher_eq_boundedHigher (hbc : UnboundedFac F F' G G' τ RF uF 
       (Iso.inv_hom_id_map (bdF.app X0) (DerivedCategory.homologyFunctor B (q : ℤ))))
   have e3 : (Stacks.DerivedFunctor.derivedHomologyIso G (q : ℤ)).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) =
-      (G.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (q : ℤ))).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) := by
-    rw [Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso,
-      Functor.mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso]
+    rw [CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso,
+      CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso]
   exact homology_chase e2 e7 e8 e6 e5 e4 e1 e3
 
 end Same
@@ -411,7 +411,7 @@ theorem unboundedHigher_conj (q : ℕ) (X : A) :
     ιs.hom.app ((F.rightDerived q).obj X) ≫
       P.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F RF uF hresA
         q).inv.app X) ≫
-      (P.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P (q : ℤ))).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) ≫
       (DerivedCategory.homologyFunctor D (q : ℤ)).map
         (bcP.app ((DerivedCategory.singleFunctor A 0).obj X)) ≫
@@ -421,7 +421,7 @@ theorem unboundedHigher_conj (q : ℕ) (X : A) :
         q).hom.app (P'.obj X) =
     (G.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F RF uF hresA
         q).inv.app X) ≫
-      (G.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (q : ℤ))).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) ≫
       (DerivedCategory.homologyFunctor D (q : ℤ)).map
         ((conjBaseChange G G' P P' ιs ιx RF RF' bcP).app
@@ -438,14 +438,14 @@ theorem unboundedHigher_conj (q : ℕ) (X : A) :
   have f1 := ιs.hom.naturality
     ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F RF uF hresA
       q).inv.app X)
-  have f2 : (G.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app (RF.obj X0) ≫
+  have f2 : ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G (q : ℤ))).inv.app (RF.obj X0) ≫
       H.map (mIs.hom.app (RF.obj X0)) =
       ιs.hom.app ((DerivedCategory.homologyFunctor B (q : ℤ)).obj (RF.obj X0)) ≫
-        (P.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app (RF.obj X0) := by
-    rw [Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso,
-      Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P (q : ℤ))).inv.app (RF.obj X0) := by
+    rw [CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso,
+      CategoryTheory.Functor.mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso]
     exact inv_comp_eq_comp_inv
-      (Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app G P ιs (q : ℤ) (RF.obj X0))
+      (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app G P ιs (q : ℤ) (RF.obj X0))
       (Iso.hom_inv_id_app _ _) (Iso.inv_hom_id_app _ _)
   have f3 : H.map (RF'.map (mIx.inv.app X0)) ≫
       H.map (RF'.map ((G'.mapDerivedCategorySingleFunctor 0).hom.app X)) =
@@ -453,7 +453,7 @@ theorem unboundedHigher_conj (q : ℕ) (X : A) :
         H.map (RF'.map ((DerivedCategory.singleFunctor C 0).map (ιx.inv.app X))) := by
     refine map_square H (map_square RF' ?_)
     exact inv_comp_eq_comp_inv
-      (Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app G' P' ιx 0 X).symm
+      (CategoryTheory.Functor.mapDerivedCategorySingleFunctor_isoOfNatIso_app G' P' ιx 0 X).symm
       (Iso.hom_inv_id_map (ιx.app X) (DerivedCategory.singleFunctor C 0))
       (Iso.inv_hom_id_app _ _)
   have f4 := (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F' RF' uF' hresC
@@ -475,7 +475,7 @@ theorem unboundedHigher_conj_eq_boundedHigher [EnoughInjectives B] (τ : F ⋙ G
     ιs.hom.app ((F.rightDerived q).obj X) ≫
       P.map ((Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived F RF uF hresA
         q).inv.app X) ≫
-      (P.mapDerivedCategoryHomologyIso (q : ℤ)).inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P (q : ℤ))).inv.app
         (RF.obj ((DerivedCategory.singleFunctor A 0).obj X)) ≫
       (DerivedCategory.homologyFunctor D (q : ℤ)).map
         (bcP.app ((DerivedCategory.singleFunctor A 0).obj X)) ≫

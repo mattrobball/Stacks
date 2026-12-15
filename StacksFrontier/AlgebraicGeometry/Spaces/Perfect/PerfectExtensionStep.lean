@@ -23,6 +23,7 @@ which the source performs with Stacks 08EK on the affine `V` and then Stacks 08H
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -33,13 +34,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -89,3 +91,5 @@ theorem exists_isPerfect_restrict_iso_biprod_shift_of_eds
 end Square
 
 end AlgebraicGeometry.Space
+end
+end Stacks

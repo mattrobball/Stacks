@@ -64,7 +64,7 @@ namespace Stacks.Chow
 /-- Relative dimension over the base adds the transcendence degree of the residue field
 extension of the first morphism: additivity of transcendence degree in a tower. -/
 theorem relativeDimension_comp_add_of_trdeg
-    {P Z S : Scheme.{u}} (δ : DimensionFunction S)
+    {P Z S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (p : P ⟶ Z) (q : Z ⟶ S)
     [LocallyOfFiniteType p] [LocallyOfFiniteType q] (x : P) (r : ℕ)
     (htrdeg : letI : Algebra (Z.residueField (p x)) (P.residueField x) :=

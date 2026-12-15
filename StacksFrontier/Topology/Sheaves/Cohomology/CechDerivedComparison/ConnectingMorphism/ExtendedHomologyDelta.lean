@@ -78,7 +78,7 @@ theorem shortExact_mapExtend {R : ShortComplex (CochainComplex A ℕ)}
     ((R.map (ComplexShape.embeddingUpNat.extendFunctor A)).map
       (F.mapHomologicalComplex (ComplexShape.up ℤ))).ShortExact :=
   ShortComplex.shortExact_of_iso (mapExtendShortComplexIso F R).symm
-    (ComplexShape.embeddingUpNat.shortExact_map_extendFunctor hFR)
+    ((ComplexShape.Embedding.shortExact_map_extendFunctor ComplexShape.embeddingUpNat hFR))
 
 /-- The snake-lemma connecting morphism of `shortExact_mapExtend`, with its source and target
 spelled through the complexes themselves rather than through the projections of the short
@@ -123,7 +123,7 @@ theorem extendedHomologyTailIso_hom_δ {R : ShortComplex (CochainComplex A ℕ)}
       mapExtendδ F hFR n ≫ (extendedHomologyTailIso F R.X₁ (n + 1)).hom := by
   have p2 := HomologicalComplex.HomologySequence.δ_naturality
     (mapExtendShortComplexIso F R).hom (shortExact_mapExtend F hFR)
-    (ComplexShape.embeddingUpNat.shortExact_map_extendFunctor hFR)
+    ((ComplexShape.Embedding.shortExact_map_extendFunctor ComplexShape.embeddingUpNat hFR))
     (n : ℤ) ((n + 1 : ℕ) : ℤ) (up_rel_natCast_succ n)
   have p3 := HomologicalComplex.HomologySequence.δ_extendFunctor
     (C := B) ComplexShape.embeddingUpNat hFR (i := n) (j := n + 1) rfl

@@ -31,12 +31,14 @@ function `b^{j+1}` (`Stacks.TensorPowerTrivialize.resTop_sectionPow`). Reading s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.TensorPowerTrivialize Stacks.GradedSections Stacks.SectionProduct
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -45,7 +47,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.braidedCategory Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
 
 /-- Multiplication by a section of an invertible module is injective over any open inside its
 nonvanishing locus. -/
@@ -77,7 +79,7 @@ theorem trivEquiv_symm_resTop_smul (M : X.Modules) [Stacks.Ample.IsInvertibleMod
     (trivEquiv M s hW).symm (resTop M (c • m) W) =
       X.presheaf.map (homOfLE le_top : W ⟶ ⊤).op c * (trivEquiv M s hW).symm (resTop M m W) := by
   dsimp only [resTop]
-  rw [Scheme.Modules.map_smul, LinearEquiv.map_smul, smul_eq_mul]
+  rw [AlgebraicGeometry.Scheme.Modules.map_smul, LinearEquiv.map_smul, smul_eq_mul]
 
 /-- Sections over `U` and `V` agreeing on `U ⊓ V`, where `U ⊔ V = ⊤`, glue to a global
 section. -/
@@ -152,8 +154,8 @@ theorem resTop_sectionPow_eq_ratioOn (j : ℕ) {W : X.Opens}
   exact resTop_sectionPow L σ τ _ (resTop_eq_ratioOn_smul_of_le L σ τ hW) j
 
 variable {L σ τ}
-variable (hσ : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ))
-  (hτ : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ))
+variable (hσ : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ))
+  (hτ : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ))
   (hcov : Stacks.AmpleFiniteAvoidance.nvOpen L σ ⊔ Stacks.AmpleFiniteAvoidance.nvOpen L τ = ⊤)
 
 include hσ hτ hcov in
@@ -187,7 +189,7 @@ def twoChartDatumOfSections : TwoChartDatum X where
 /-- `AlgebraicGeometry.C1590Private.exists_sub_eq_of_isZero_Hgroup_one` in the spelling of the
 sections of an `𝒪_X`-module. -/
 theorem exists_sub_eq_of_isZero_Hgroup_one' (F : X.Modules) [F.IsQuasicoherent]
-    {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : IsAffineOpen (U ⊓ V))
+    {U V : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : AlgebraicGeometry.IsAffineOpen (U ⊓ V))
     (hH : IsZero (Hgroup X.ringCatSheaf (U ⊔ V) 1 F)) (c : Γ(F, U ⊓ V)) :
     ∃ (x : Γ(F, U)) (y : Γ(F, V)),
       c = F.presheaf.map (homOfLE inf_le_right : U ⊓ V ⟶ V).op y -
@@ -218,7 +220,7 @@ theorem surjective_cechDiff_of_isZero_Hgroup (j : ℕ)
   set sj := globalSection X F (sectionPow L σ j)
   set tj := globalSection X F (sectionPow L τ j)
   have : F.IsQuasicoherent := Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible _ F
-  have hUV : IsAffineOpen (U ⊓ V) := basicOpen_ratioOn L σ τ ▸ hσ.basicOpen (ratioOn L σ τ)
+  have hUV : AlgebraicGeometry.IsAffineOpen (U ⊓ V) := basicOpen_ratioOn L σ τ ▸ hσ.basicOpen (ratioOn L σ τ)
   have hF : F = Stacks.Ample.tensorPowModule X L ((powDeg n j : ℕ) : ℤ) :=
     Stacks.SectionRingGeometric.natTensorPow_eq_tensorPow _ L _
   have hH' : IsZero (Hgroup X.ringCatSheaf (U ⊔ V) 1 F) := by rwa [hcov, hF]
@@ -300,3 +302,4 @@ theorem finite_sections_of_finite {R : Type u} [CommRing R] (σR : R →+* Γ(X,
 end Powers
 
 end AlgebraicGeometry.C1590Private
+end Stacks

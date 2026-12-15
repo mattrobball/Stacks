@@ -34,7 +34,7 @@ where `β` is an isomorphism and `(h_k̄)_*` is exact).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,7 +53,7 @@ injectives, `RΓ(Y_k̄, (h_* M)|_{Y_k̄})` and `RΓ(Z_k̄, M|_{Z_k̄})` are perf
 traces of their canonical Frobenius endomorphisms agree. -/
 theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage_of_quasiIso
     (M : CochainComplex.Plus (EtaleModules.{u, r} Λ Z.left))
-    (hq : Functor.BaseChangeQuasiIsoAt
+    (hq : CategoryTheory.Functor.BaseChangeQuasiIsoAt
       (etaleModuleDirectImage.{u, r} Λ (fieldBaseChangeMap i kbar))
       (etaleModuleDirectImage.{u, r} Λ i.left)
       (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar))
@@ -75,7 +75,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage_of_qu
             ((etaleModuleDirectImage.{u, r} Λ i.left).mapCochainComplexPlus.obj M))) =
         perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map
           (frobeniusRestrictionCohomologyEndo.{u, r} Λ Z kbar p q hcard M)) := by
-  obtain ⟨hiff, htr⟩ := Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_baseChangeTrans
+  obtain ⟨hiff, htr⟩ := CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_eq_of_baseChangeTrans
     (R := Λ) _ _ _ _ (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar))) _
     (etaleModuleDirectImageComp.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard)
       (pullback.snd Y.hom (specAlgebraMap k kbar)) (pullback.snd Y.hom (specAlgebraMap k kbar))

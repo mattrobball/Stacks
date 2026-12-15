@@ -18,6 +18,7 @@ below every file that uses it.
   nonzerodivisor.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
@@ -35,3 +36,4 @@ theorem isRegular_map_of_flat {R A : Type*} [CommRing R] [CommRing A]
 end AlgebraicGeometry
 
 end
+end Stacks

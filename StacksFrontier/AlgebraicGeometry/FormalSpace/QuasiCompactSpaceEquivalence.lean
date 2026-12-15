@@ -90,15 +90,17 @@ hypothesis.
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The étale conjunct of the assertion about reductions -/
 
@@ -133,9 +135,9 @@ theorem IsReduction.isEtaleULift_map {Y Z Yred Zred : FppfSheaf B S hS}
     IsPullback.of_hasPullback c iZ
   have sqh : IsPullback (pullback.fst c iZ).hom (pullback.snd c iZ).hom c.hom iZ.hom :=
     sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-  have hP : IsReduction B S hS Y (pullback c iZ) (pullback.fst c iZ) :=
+  have hP : IsReduction B S hS Y (Limits.pullback c iZ) (pullback.fst c iZ) :=
     IsReduction.pullback_of_smooth B S hS hcrep hsmooth hiZ sq
-  set k : Yred ⟶ pullback c iZ := sq.lift iY g hcomm.symm with hk
+  set k : Yred ⟶ Limits.pullback c iZ := sq.lift iY g hcomm.symm with hk
   have hkfst : k ≫ pullback.fst c iZ = iY := sq.lift_fst _ _ _
   have hksnd : k ≫ pullback.snd c iZ = g := sq.lift_snd _ _ _
   have _ : IsIso k := IsReduction.isIso_of_comp_eq B S hS hiY hP hkfst
@@ -153,3 +155,4 @@ theorem IsReduction.isEtaleULift_map {Y Z Yred Zred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

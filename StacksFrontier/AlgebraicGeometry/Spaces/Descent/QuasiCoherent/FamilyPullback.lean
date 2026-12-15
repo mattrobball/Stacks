@@ -117,15 +117,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v'
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Naturality
 
@@ -181,7 +183,7 @@ variable {U V : AlgebraicSpaces B S hS} {𝒰 : PreZeroHypercover.{v} U}
 
 /-- The two legs `U i ×_U U i' ⟶ V (s₀ i)` and `U i ×_U U i' ⟶ V (s₀' i')` built from two
 morphisms of families have equal composites to `V`. -/
-theorem familyPairMap_condition (Φ Ψ : 𝒰.HomOver 𝒱 g) (i j : 𝒰.I₀) :
+theorem familyPairMap_condition (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i j : 𝒰.I₀) :
     (pairFst B S hS 𝒰.X 𝒰.f i j ≫ Φ.h₀ i) ≫ 𝒱.f (Φ.s₀ i) =
       (pairSnd B S hS 𝒰.X 𝒰.f i j ≫ Ψ.h₀ j) ≫ 𝒱.f (Ψ.s₀ j) := by
   rw [Category.assoc, Category.assoc, Φ.w₀, Ψ.w₀, ← Category.assoc, ← Category.assoc,
@@ -189,45 +191,45 @@ theorem familyPairMap_condition (Φ Ψ : 𝒰.HomOver 𝒱 g) (i j : 𝒰.I₀) 
 
 /-- The morphism `U i ×_U U i' ⟶ V (s₀ i) ×_V V (s₀' i')` of pairwise fibre products whose two
 projections are the two projections of the source followed by `h₀ i` and `h₀' i'`. -/
-def familyPairMap (Φ Ψ : 𝒰.HomOver 𝒱 g) (i j : 𝒰.I₀) :
+def familyPairMap (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i j : 𝒰.I₀) :
     pair B S hS 𝒰.X 𝒰.f i j ⟶ pair B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ j) :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ j))).lift
     (pairFst B S hS 𝒰.X 𝒰.f i j ≫ Φ.h₀ i) (pairSnd B S hS 𝒰.X 𝒰.f i j ≫ Ψ.h₀ j)
     (familyPairMap_condition B S hS Φ Ψ i j)
 
 @[simp]
-theorem familyPairMap_fst (Φ Ψ : 𝒰.HomOver 𝒱 g) (i j : 𝒰.I₀) :
+theorem familyPairMap_fst (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i j : 𝒰.I₀) :
     familyPairMap B S hS Φ Ψ i j ≫ pairFst B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ j) =
       pairFst B S hS 𝒰.X 𝒰.f i j ≫ Φ.h₀ i :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ j))).lift_fst _ _ _
 
 @[simp]
-theorem familyPairMap_snd (Φ Ψ : 𝒰.HomOver 𝒱 g) (i j : 𝒰.I₀) :
+theorem familyPairMap_snd (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i j : 𝒰.I₀) :
     familyPairMap B S hS Φ Ψ i j ≫ pairSnd B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ j) =
       pairSnd B S hS 𝒰.X 𝒰.f i j ≫ Ψ.h₀ j :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ j))).lift_snd _ _ _
 
 /-- The morphism `U i ⟶ V (s₀ i) ×_V V (s₀' i)` determined by two morphisms of families over
 the same morphism of targets. -/
-def comparisonPairMap (Φ Ψ : 𝒰.HomOver 𝒱 g) (i : 𝒰.I₀) :
+def comparisonPairMap (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i : 𝒰.I₀) :
     𝒰.X i ⟶ pair B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ i) :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ i))).lift
     (Φ.h₀ i) (Ψ.h₀ i) (by rw [Φ.w₀, Ψ.w₀])
 
 @[simp]
-theorem comparisonPairMap_fst (Φ Ψ : 𝒰.HomOver 𝒱 g) (i : 𝒰.I₀) :
+theorem comparisonPairMap_fst (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i : 𝒰.I₀) :
     comparisonPairMap B S hS Φ Ψ i ≫ pairFst B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ i) = Φ.h₀ i :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ i))).lift_fst _ _ _
 
 @[simp]
-theorem comparisonPairMap_snd (Φ Ψ : 𝒰.HomOver 𝒱 g) (i : 𝒰.I₀) :
+theorem comparisonPairMap_snd (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (i : 𝒰.I₀) :
     comparisonPairMap B S hS Φ Ψ i ≫ pairSnd B S hS 𝒱.X 𝒱.f (Φ.s₀ i) (Ψ.s₀ i) = Ψ.h₀ i :=
   (AlgebraicSpaces.isPullback_fiberProduct B S hS (𝒱.f (Φ.s₀ i)) (𝒱.f (Ψ.s₀ i))).lift_snd _ _ _
 
 /-- The pairwise isomorphism of the pulled-back descent datum: the pairwise isomorphism of the
 given datum, pulled back along the induced morphism of pairwise fibre products and read through
 the comparisons of iterated inverse images on either side. -/
-def pullbackTransition (Φ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
+def pullbackTransition (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).obj
         ((modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i))) ≅
       (modulePullback B S hS (pairSnd B S hS 𝒰.X 𝒰.f i j)).obj
@@ -244,7 +246,7 @@ def pullbackTransition (Φ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.
 to `U i` and `U i'`, the pairwise isomorphism of the pulled-back datum is the pairwise
 isomorphism of the original datum read on `T` along the two composites with the `h₀`. -/
 theorem transitionOn_pullbackTransition
-    (Φ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) {T : AlgebraicSpaces B S hS}
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) {T : AlgebraicSpaces B S hS}
     (i j : 𝒰.I₀) (v : T ⟶ pair B S hS 𝒰.X 𝒰.f i j) (vi : T ⟶ 𝒰.X i) (vj : T ⟶ 𝒰.X j)
     (hi : v ≫ pairFst B S hS 𝒰.X 𝒰.f i j = vi)
     (hj : v ≫ pairSnd B S hS 𝒰.X 𝒰.f i j = vj) :
@@ -268,7 +270,7 @@ theorem transitionOn_pullbackTransition
   rfl
 
 /-- The pulled-back pairwise isomorphisms are natural in the descent datum. -/
-theorem pullbackTransition_naturality (Φ : 𝒰.HomOver 𝒱 g)
+theorem pullbackTransition_naturality (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     {D E : DescentDatum B S hS 𝒱.X 𝒱.f} (a : D ⟶ E) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).map
           ((modulePullback B S hS (Φ.h₀ i)).map (a.app (Φ.s₀ i))) ≫
@@ -288,16 +290,16 @@ theorem pullbackTransition_naturality (Φ : 𝒰.HomOver 𝒱 g)
     reassoc_of% h1, reassoc_of% h2, h3]
 
 /-- The component modules of the pulled-back datum are quasi-coherent. -/
-theorem isQuasicoherentOnSite_pullbackModule (Φ : 𝒰.HomOver 𝒱 g)
+theorem isQuasicoherentOnSite_pullbackModule (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i : 𝒰.I₀) :
-    ((modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i))).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i)))) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (Φ.h₀ i)
     (D.F (Φ.s₀ i)) (D.quasicoherent (Φ.s₀ i))
 
 /-- The cocycle condition for the pulled-back pairwise isomorphisms, deduced from the cocycle
 condition of the given datum read on the same test space along the `h₀`. -/
 theorem pullbackTransition_cocycle
-    (Φ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j k : 𝒰.I₀)
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j k : 𝒰.I₀)
     (T : AlgebraicSpaces B S hS) (vi : T ⟶ 𝒰.X i) (vj : T ⟶ 𝒰.X j) (vk : T ⟶ 𝒰.X k)
     (vij : T ⟶ pair B S hS 𝒰.X 𝒰.f i j) (vjk : T ⟶ pair B S hS 𝒰.X 𝒰.f j k)
     (vik : T ⟶ pair B S hS 𝒰.X 𝒰.f i k)
@@ -320,7 +322,7 @@ theorem pullbackTransition_cocycle
     transitionOn_pullbackTransition B S hS Φ D j k vjk vj vk hjk₀ hjk₁,
     transitionOn_pullbackTransition B S hS Φ D i k vik vi vk hik₀ hik₁]
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc]
-  rw [Iso.subst_trans₂ (D.cocycle (Φ.s₀ i) (Φ.s₀ j) (Φ.s₀ k) T (vi ≫ Φ.h₀ i) (vj ≫ Φ.h₀ j)
+  rw [CategoryTheory.Iso.subst_trans₂ (D.cocycle (Φ.s₀ i) (Φ.s₀ j) (Φ.s₀ k) T (vi ≫ Φ.h₀ i) (vj ≫ Φ.h₀ j)
     (vk ≫ Φ.h₀ k) (vij ≫ familyPairMap B S hS Φ Φ i j) (vjk ≫ familyPairMap B S hS Φ Φ j k)
     (vik ≫ familyPairMap B S hS Φ Φ i k) _ _ _ _ _ _)]
 
@@ -329,7 +331,7 @@ a morphism of families of morphisms with fixed target: the inverse images `(h₀
 with the pairwise isomorphisms of the given datum pulled back to the pairwise fibre products of
 the source family. -/
 @[stacks 04W4 "part (1)"]
-def pullbackDatum (Φ : 𝒰.HomOver 𝒱 g)
+def pullbackDatum (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) : DescentDatum B S hS 𝒰.X 𝒰.f where
   F i := (modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i))
   quasicoherent i := isQuasicoherentOnSite_pullbackModule B S hS Φ D i
@@ -337,28 +339,28 @@ def pullbackDatum (Φ : 𝒰.HomOver 𝒱 g)
   cocycle := pullbackTransition_cocycle B S hS Φ D
 
 @[simp]
-theorem pullbackDatum_F (Φ : 𝒰.HomOver 𝒱 g)
+theorem pullbackDatum_F (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i : 𝒰.I₀) :
     (pullbackDatum B S hS Φ D).F i =
       (modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i)) :=
   rfl
 
 @[simp]
-theorem pullbackDatum_transition (Φ : 𝒰.HomOver 𝒱 g)
+theorem pullbackDatum_transition (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
     (pullbackDatum B S hS Φ D).transition i j = pullbackTransition B S hS Φ D i j :=
   rfl
 
 /-- **Stacks 04W4, part (2).**  The action of pullback on a morphism of descent data: the
 inverse images of its components. -/
-def pullbackHom (Φ : 𝒰.HomOver 𝒱 g)
+def pullbackHom (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     {D E : DescentDatum B S hS 𝒱.X 𝒱.f} (a : D ⟶ E) :
     pullbackDatum B S hS Φ D ⟶ pullbackDatum B S hS Φ E where
   app i := (modulePullback B S hS (Φ.h₀ i)).map (a.app (Φ.s₀ i))
   naturality i j := pullbackTransition_naturality B S hS Φ a i j
 
 @[simp]
-theorem pullbackHom_app (Φ : 𝒰.HomOver 𝒱 g)
+theorem pullbackHom_app (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     {D E : DescentDatum B S hS 𝒱.X 𝒱.f} (a : D ⟶ E) (i : 𝒰.I₀) :
     (pullbackHom B S hS Φ a).app i =
       (modulePullback B S hS (Φ.h₀ i)).map (a.app (Φ.s₀ i)) :=
@@ -367,7 +369,7 @@ theorem pullbackHom_app (Φ : 𝒰.HomOver 𝒱 g)
 /-- **Stacks 04W4, part (2).**  Pullback of descent data along a morphism of families of
 morphisms with fixed target is a functor on the categories of descent data of Stacks 04W3. -/
 @[stacks 04W4 "part (2)"]
-def pullbackFunctor (Φ : 𝒰.HomOver 𝒱 g) :
+def pullbackFunctor (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) :
     DescentDatum B S hS 𝒱.X 𝒱.f ⥤ DescentDatum B S hS 𝒰.X 𝒰.f where
   obj D := pullbackDatum B S hS Φ D
   map a := pullbackHom B S hS Φ a
@@ -380,7 +382,7 @@ def pullbackFunctor (Φ : 𝒰.HomOver 𝒱 g) :
 targets, the pairwise isomorphism of the given datum read on `U i` along `h₀ i` and `h₀' i` is
 an isomorphism of the `i`-th components of the two pulled-back data. -/
 @[stacks 04W4 "part (3), the comparison isomorphism"]
-def pullbackCompare (Φ Ψ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i : 𝒰.I₀) :
+def pullbackCompare (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i : 𝒰.I₀) :
     (modulePullback B S hS (Φ.h₀ i)).obj (D.F (Φ.s₀ i)) ≅
       (modulePullback B S hS (Ψ.h₀ i)).obj (D.F (Ψ.s₀ i)) :=
   transitionOn B S hS 𝒱.X 𝒱.f D.F D.transition (Φ.s₀ i) (Ψ.s₀ i)
@@ -393,7 +395,7 @@ two applications of the cocycle condition of the given datum on the test space `
 which carries four morphisms to members of `𝒱`. -/
 @[stacks 04W4 "part (3), compatibility of the comparison with the pairwise isomorphisms"]
 theorem pullbackCompare_naturality
-    (Φ Ψ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
+    (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
           (pullbackCompare B S hS Φ Ψ D i) ≪≫ pullbackTransition B S hS Ψ D i j =
       pullbackTransition B S hS Φ D i j ≪≫
@@ -421,11 +423,11 @@ theorem pullbackCompare_naturality
     transitionOn_comp B S hS, transitionOn_comp B S hS, pullbackComparison_rfl,
     pullbackComparison_rfl, pullbackComparison_rfl, pullbackComparison_rfl]
   simp only [Iso.symm_symm_eq, Iso.trans_assoc, Iso.symm_self_id_assoc]
-  rw [Iso.subst_trans₂ hmid, Iso.subst_trans₂ hmid']
+  rw [CategoryTheory.Iso.subst_trans₂ hmid, CategoryTheory.Iso.subst_trans₂ hmid']
 
 /-- `pullbackCompare_naturality` on underlying morphisms. -/
 theorem pullbackCompare_hom_naturality
-    (Φ Ψ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
+    (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
     (modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).map
           (pullbackCompare B S hS Φ Ψ D i).hom ≫ (pullbackTransition B S hS Ψ D i j).hom =
       (pullbackTransition B S hS Φ D i j).hom ≫
@@ -437,7 +439,7 @@ theorem pullbackCompare_hom_naturality
 /-- The inverse components of `pullbackCompare` commute with the pairwise isomorphisms of the
 two pulled-back data. -/
 theorem pullbackCompare_inv_naturality
-    (Φ Ψ : 𝒰.HomOver 𝒱 g) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
+    (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g)) (D : DescentDatum B S hS 𝒱.X 𝒱.f) (i j : 𝒰.I₀) :
     ((modulePullback B S hS (pairFst B S hS 𝒰.X 𝒰.f i j)).mapIso
           (pullbackCompare B S hS Φ Ψ D i)).inv ≫
         (pullbackTransition B S hS Φ D i j).hom =
@@ -452,7 +454,7 @@ theorem pullbackCompare_inv_naturality
 with the components of the pulled-back morphisms, which are the components of
 `AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackHom`. -/
 @[stacks 04W4 "part (3), naturality of the comparison in the descent datum"]
-theorem pullbackCompare_datum_naturality (Φ Ψ : 𝒰.HomOver 𝒱 g)
+theorem pullbackCompare_datum_naturality (Φ Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 g))
     {D E : DescentDatum B S hS 𝒱.X 𝒱.f} (a : D ⟶ E) (i : 𝒰.I₀) :
     (modulePullback B S hS (Φ.h₀ i)).map (a.app (Φ.s₀ i)) ≫
         (pullbackCompare B S hS Φ Ψ E i).hom =
@@ -467,3 +469,4 @@ end Family
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

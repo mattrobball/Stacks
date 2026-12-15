@@ -50,7 +50,8 @@ the cocycle condition for those squares.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+namespace Stacks
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
   (hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom)
 
 attribute [local instance]
@@ -62,7 +63,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedPushforward (targetQuasiIso pullbackMapHomotopy)
@@ -101,7 +102,7 @@ isomorphism of `ρ`. -/
 theorem pullbackModulesCompIso_four_symm_eq (φ : RingedToposHom X Y) (ψ : RingedToposHom Y Z)
     {χ : RingedToposHom X Z} (ρ : TwoIso (ψ.comp φ) χ)
     (hρ : Stacks.Sheaves.RingedToposModules.fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫
-      ρ.e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+      ρ.e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
         Stacks.Sheaves.RingedToposModules.fSharpSet χ.toModulesHom) :
     (Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso φ.toModulesHom ψ.toModulesHom
         χ.toModulesHom ρ.e hρ).symm =
@@ -166,10 +167,10 @@ composite followed by the pullback isomorphism of
 theorem transitionPullbackModulesCompIso_symm_eq {l m n : SimplexCategory} (ψ : l ⟶ m)
     (φ : m ⟶ n) :
     (S.transitionPullbackModulesCompIso O ψ φ).symm =
-      (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
           (S.transitionRingedToposHom O ψ)).symm ≪≫
         (S.transitionRingedToposHomCompTwoIso O ψ φ).pullbackModulesIso :=
-  RingedToposHom.TwoIso.pullbackModulesCompIso_four_symm_eq _ _
+  AlgebraicGeometry.RingedToposHom.TwoIso.pullbackModulesCompIso_four_symm_eq _ _
     (S.transitionRingedToposHomCompTwoIso O ψ φ) (S.transitionFSharpSetComp O ψ φ)
 
 /-- **The comparison of Stacks 0D6D for transition morphisms is the one for morphisms of ringed
@@ -250,7 +251,7 @@ theorem eq_id_comp_map_id_comp {C D : Type*} [Category* C] [Category* D] (F : C 
 
 /-- For a simplicial object `Y` in any category, `Y(φ) ∘ Y(ψ) = Y(ψ ≫ φ)`, in the order of
 composition of morphisms of the category. -/
-theorem _root_.CategoryTheory.SimplicialObject.map_op_comp_map_op {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.map_op_comp_map_op {C : Type*} [Category* C]
     (Y : SimplicialObject C) {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
     Y.map φ.op ≫ Y.map ψ.op = Y.map (ψ ≫ φ).op := by
   rw [op_comp, Y.map_comp]
@@ -299,7 +300,7 @@ Stacks 03G2. -/
 theorem StrictObj.transitionRealizeIso_comp_inv {l m n : SimplexCategory} (ψ : l ⟶ m)
     (φ : m ⟶ n) (x : StrictObj X l) :
     eqToHom (congrArg (fun t => (spacesBaseChange B S hS t).functor.obj x.realize)
-        (SimplicialObject.map_op_comp_map_op X ψ φ).symm) ≫
+        (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ).symm) ≫
       (spacesBaseChange_comp B S hS (X.map φ.op) (X.map ψ.op)).inv.app x.realize ≫
         (spacesBaseChange B S hS (X.map φ.op)).functor.map
             (StrictObj.transitionRealizeIso ψ x).inv ≫
@@ -318,7 +319,7 @@ theorem StrictObj.transitionRealizeIso_comp_inv {l m n : SimplexCategory} (ψ : 
           pullback.fst _ _ ≫ pullback.fst _ _ := StrictObj.transitionRealizeInv_fst (ψ ≫ φ) x
     exact (comp_four_chase _ _ _ _ _ _ _ _ _ _ _ _ _ h₂ h₃ h₃'
       (spacesBaseChange_comp_inv_app_hom_left_fst_fst (X.map φ.op) (X.map ψ.op) x.realize)
-      (spacesBaseChange_eqToHom_hom_left_fst (SimplicialObject.map_op_comp_map_op X ψ φ).symm
+      (spacesBaseChange_eqToHom_hom_left_fst (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ).symm
         x.realize)).trans
         hL.symm
   · exact (Over.w _).trans (Over.w (StrictObj.transitionRealizeIso (ψ ≫ φ) x).inv.hom).symm
@@ -351,7 +352,7 @@ theorem strictTransitionRingedToposHomCompTwoIso_e_inv_app_hom_app {l m n : Simp
         ψ φ).e.inv.app M).hom.app V = 𝟙 _ := by
   have h : (((strictSituation X).transitionRingedToposHomCompTwoIso (strictStructureSheaf X)
       ψ φ).e.hom.app M).hom.app V = 𝟙 _ := by
-    refine (SimplicialSiteSituation.pushforwardCompSymm_inl_hom_app_hom_app
+    refine (CategoryTheory.SimplicialSiteSituation.pushforwardCompSymm_inl_hom_app_hom_app
       (strictSimplicialSite X) ψ φ M V).trans ?_
     rw [eqToIso.inv]
     exact (map_op_eqToHom_app M.obj _ _).trans (eqToHom_refl _ _)
@@ -430,7 +431,7 @@ theorem strictComponentTransitionTwoIso_comp {l m n : SimplexCategory} (ψ : l �
             (X.map ψ.op)).symm.trans
           (RingedToposHom.TwoIso.ofEq.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
             (congrArg spacesEtaleRingedToposHom
-              (SimplicialObject.map_op_comp_map_op X ψ φ)))).whiskerRight
+              (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ)))).whiskerRight
           (strictComponentRingedToposHom X l))) := by
   apply RingedToposHom.TwoIso.ext
   refine Iso.ext (NatTrans.ext (funext fun G => ?_))
@@ -449,7 +450,7 @@ theorem strictComponentTransitionTwoIso_comp {l m n : SimplexCategory} (ψ : l �
   have h4 := strictComponentTransitionTwoIso_e_hom_app_pushforward_hom_app X ψ φ G V
   have h6 := strictComponentRingedToposHom_pushforward_map_spacesEtaleCompTwoIso_inv_app X ψ φ G V
   have h7 := strictComponentRingedToposHom_pushforward_map_ofEq_hom_app X
-    (SimplicialObject.map_op_comp_map_op X ψ φ) G V
+    (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ) G V
   have hg := congrArg (fun k => G.obj.map (Quiver.Hom.op k))
     (StrictObj.transitionRealizeIso_comp_inv X ψ φ V.unop)
   simp only [h1, h2, h3, h4, Functor.map_comp, ObjectProperty.FullSubcategory.comp_hom,
@@ -486,7 +487,7 @@ theorem strictComponentDerivedTransitionIso_comp {l m n : SimplexCategory} (ψ :
           (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) l)
           (strictComponentRingedToposHom X l)).obj K) ≫
       (Stacks.Cohomology.DerivedBaseChangeOfToposHom.derivedPullbackCongr
-          (congrArg spacesEtaleRingedToposHom (SimplicialObject.map_op_comp_map_op X ψ φ))).hom.app
+          (congrArg spacesEtaleRingedToposHom (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ))).hom.app
         ((derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op l)))
           (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) l)
           (strictComponentRingedToposHom X l)).obj K) :=
@@ -509,9 +510,9 @@ theorem strictComponentDerivedTransitionIso_comp {l m n : SimplexCategory} (ψ :
     (strictComponentTransitionTwoIso X (ψ ≫ φ))
     ((strictSituation X).transitionRingedToposHomCompTwoIso (strictStructureSheaf X) ψ φ)
     (spacesEtaleRingedToposHomCompTwoIsoSpacesEtaleRingedToposHomComp (X.map φ.op) (X.map ψ.op))
-    (congrArg spacesEtaleRingedToposHom (SimplicialObject.map_op_comp_map_op X ψ φ))
+    (congrArg spacesEtaleRingedToposHom (CategoryTheory.SimplicialObject.map_op_comp_map_op X ψ φ))
     (fun K' => by
-      open SimplicialSiteSituation in
+      open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
       simp only [derivedTransitionPullbackIsoDerivedPullbackSimplicialSmallEtaleStrictBridge,
         Iso.refl_hom, NatTrans.id_app]
       refine (Category.comp_id _).trans (((strictSituation X).derivedTransitionCompComparison_app_eq
@@ -525,3 +526,4 @@ theorem strictComponentDerivedTransitionIso_comp {l m n : SimplexCategory} (ψ :
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

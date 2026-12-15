@@ -45,14 +45,16 @@ comparison equivalences attach to an object `Z` of the small étale site of the 
 * [Stacks Project, Tag 08FI](https://stacks.math.columbia.edu/tag/08FI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -78,7 +80,7 @@ attribute [local instance] additive_chartSliceReindex isEquivalence_chartSliceRe
   preservesFiniteLimits_chartSliceReindex preservesFiniteColimits_chartSliceReindex
   additive_chartSchemeSections additive_chartTransportSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 section Chart
@@ -102,7 +104,7 @@ abbrev chartSectionsCrossed (Z : (representedSchemeRingedSite B S hS
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) ⥤
       ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
         ((SmallEtale.toOver B S hS X.obj).obj U)).O).obj.obj (op Z)) :=
-  SheafOfModules.evaluation.{u}
+  _root_.SheafOfModules.evaluation.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
     (op (chartOfComparison B S hS X U Z))
 
@@ -174,7 +176,7 @@ abbrev chartTransportDerived (Z : (representedSchemeRingedSite B S hS
       ((representedSchemeReindex B S hS
           ((SmallEtale.toOver B S hS X.obj).obj U)).mapDerivedCategory ⋙
         Stacks.DerivedFunctor.totalRightDerived
-          (SheafOfModules.evaluation.{u}
+          (_root_.SheafOfModules.evaluation.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf (representedSchemeRingedSite B S hS
               ((SmallEtale.toOver B S hS X.obj).obj U)).O) (op Z))))
 
@@ -208,3 +210,4 @@ end ChartTransport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -17,17 +17,19 @@ The comparison map `ψ : (ε^* Hom^•_A(P, I)~)^lift ⟶ SheafHom^•(ε^* P̃,
   `P` and in `(I, J, ι)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (Spec A)}
+variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (AlgebraicGeometry.Spec A)}
 
 /-- The morphism of `A`-module Hom complexes `Hom^•_A(P, I) ⟶ Hom^•_A(P', I')` induced by
 `f : P' ⟶ P` and `g : I ⟶ I'`. -/
@@ -51,15 +53,15 @@ lemma quasiIso_dcMap {P' P I I' : CochainComplex (ModuleCat.{u} A) ℤ} (f : P' 
     [QuasiIso f] [QuasiIso g] [I.IsKInjective] [I'.IsKInjective] : QuasiIso (dcMap f g) := by
   rw [← HomologicalComplex.quasiIso_map_iff_of_preservesHomology _
     (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u})]
-  have : QuasiIso (homComplexMap f g) := homComplexMap_quasiIso f g
-  refine (quasiIso_iff_of_arrow_mk_iso _ (homComplexMap f g)
+  have : QuasiIso (Stacks.CochainComplex.HomComplex.homComplexMap f g) := Stacks.CochainComplex.HomComplex.homComplexMap_quasiIso f g
+  refine (quasiIso_iff_of_arrow_mk_iso _ (Stacks.CochainComplex.HomComplex.homComplexMap f g)
     (Arrow.isoMk (Stacks.FlatBaseChangeHom.homComplexRForgetIso P I)
       (Stacks.FlatBaseChangeHom.homComplexRForgetIso P' I') ?_)).2 this
   ext n : 1
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun z => ?_)
   change Cochain P I n at z
   refine Cochain.ext _ _ (fun p q hpq => ?_)
-  exact (homComplexMap_f_apply f g n z ▸ cochainMap_v f g n p q hpq z).trans
+  exact (Stacks.CochainComplex.HomComplex.homComplexMap_f_apply f g n z ▸ Stacks.CochainComplex.HomComplex.cochainMap_v f g n p q hpq z).trans
     (dcMap_v f g n z p q hpq).symm
 
 /-- **The comparison map is natural** in the source complex and in the target triple. -/
@@ -119,3 +121,4 @@ theorem compMap_naturality {P' P I I' : CochainComplex (ModuleCat.{u} A) ℤ}
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

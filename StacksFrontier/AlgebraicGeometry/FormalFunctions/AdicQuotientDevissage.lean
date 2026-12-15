@@ -112,7 +112,7 @@ private theorem shortExact_kernel_idealPowerQuotientDrop (n : ℕ) :
       (idealPowerQuotientDrop J (Nat.le_succ n) M) (kernel.condition _)).ShortExact := by
   have : Epi (idealPowerQuotientDrop J (Nat.le_succ n) M) := by
     rw [idealPowerQuotientDrop]; infer_instance
-  exact ShortComplex.shortExact_mk_kernel_ι _
+  exact CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _
 
 /-- **The adic dévissage for vanishing.** If the `p`-th cohomology of every layer
 `𝓘 ⁿ ℱ / 𝓘 ⁿ⁺¹ ℱ = Ker(ℱ / 𝓘 ⁿ⁺¹ ℱ ⟶ ℱ / 𝓘 ⁿ ℱ)` of the adic filtration vanishes, then so does

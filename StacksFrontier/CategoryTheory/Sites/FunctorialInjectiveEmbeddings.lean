@@ -81,37 +81,40 @@ neither.
 * [Stacks Project, Tag 0139](https://stacks.math.columbia.edu/tag/0139)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MorphismProperty
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MorphismProperty
 open scoped ZeroObject
 
 universe w v₁ v u₁ u
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
 
 /-- Sheaves on an essentially small site with values in a Grothendieck abelian category have
 functorial injective embeddings in the sense of [Stacks, Tag 0139]. -/
-theorem hasFunctorialInjectiveEmbeddings (A : Type u₁) [Category.{v₁} A] [Abelian A]
-    [IsGrothendieckAbelian.{w} A] [EssentiallySmall.{w} C]
-    [∀ X : Cᵒᵖ, HasLimitsOfShape (StructuredArrow X (equivSmallModel C).inverse.op) A]
-    [HasSheafify ((equivSmallModel C).inverse.inducedTopology J) A] [HasSheafify J A] :
-    HasFunctorialInjectiveEmbeddings (Sheaf J A) :=
-  let _ := Sheaf.isGrothendieckAbelian_of_essentiallySmall J A
-  Stacks.Injectives.FunctorialEmbedding.hasFunctorialInjectiveEmbeddings (Sheaf J A)
+theorem hasFunctorialInjectiveEmbeddings (A : Type u₁) [CategoryTheory.Category.{v₁} A] [CategoryTheory.Abelian A]
+    [CategoryTheory.IsGrothendieckAbelian.{w} A] [CategoryTheory.EssentiallySmall.{w} C]
+    [∀ X : Cᵒᵖ, HasLimitsOfShape (CategoryTheory.StructuredArrow X (CategoryTheory.equivSmallModel C).inverse.op) A]
+    [CategoryTheory.HasSheafify ((CategoryTheory.equivSmallModel C).inverse.inducedTopology J) A] [CategoryTheory.HasSheafify J A] :
+    HasFunctorialInjectiveEmbeddings (CategoryTheory.Sheaf J A) :=
+  let _ := CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall J A
+  Stacks.Injectives.FunctorialEmbedding.hasFunctorialInjectiveEmbeddings (CategoryTheory.Sheaf J A)
 
 /-- **Stacks Project, Tag 01DP.** The category of sheaves of abelian groups on a site has
 functorial injective embeddings in the sense of [Stacks, Tag 0139]. -/
 @[stacks 01DP "functorial injective embeddings",
   sga "4½ Arcata 1.6.3" "enough injectives",
   sga "4 V 0.1.1" "sheaves on a site"]
-theorem hasFunctorialInjectiveEmbeddings_addCommGrpCat [HasSheafify J AddCommGrpCat.{w}]
-    [EssentiallySmall.{w} C] :
-    HasFunctorialInjectiveEmbeddings (Sheaf J AddCommGrpCat.{w}) :=
+theorem hasFunctorialInjectiveEmbeddings_addCommGrpCat [CategoryTheory.HasSheafify J AddCommGrpCat.{w}]
+    [CategoryTheory.EssentiallySmall.{w} C] :
+    HasFunctorialInjectiveEmbeddings (CategoryTheory.Sheaf J AddCommGrpCat.{w}) :=
   hasFunctorialInjectiveEmbeddings J AddCommGrpCat.{w}
 
 /-- **Stacks Project, Tag 01DP.** The category of sheaves of abelian groups on a site has
@@ -124,9 +127,9 @@ enough injectives. This is deduced from the functorial statement
   sga "4 I 7.13" "special case",
   sga "4 V 0.2.1" "special case",
   sga "4 V 2.5.2" "special case"]
-theorem enoughInjectives_addCommGrpCat [HasSheafify J AddCommGrpCat.{w}]
-    [EssentiallySmall.{w} C] :
-    EnoughInjectives (Sheaf J AddCommGrpCat.{w}) :=
+theorem enoughInjectives_addCommGrpCat [CategoryTheory.HasSheafify J AddCommGrpCat.{w}]
+    [CategoryTheory.EssentiallySmall.{w} C] :
+    CategoryTheory.EnoughInjectives (CategoryTheory.Sheaf J AddCommGrpCat.{w}) :=
   enoughInjectives_of_hasFunctorialInjectiveEmbeddings _
     (hasFunctorialInjectiveEmbeddings_addCommGrpCat J)
 
@@ -135,3 +138,4 @@ end Sheaf
 end CategoryTheory
 
 end
+end Stacks

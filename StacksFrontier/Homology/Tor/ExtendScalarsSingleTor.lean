@@ -30,13 +30,15 @@ All declarations are in the namespace `CochainComplex.DerivedExtensionScalars`.
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A)
 
@@ -176,3 +178,4 @@ public theorem quasiIso_extendScalars_map_single_of_isZero_tor
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

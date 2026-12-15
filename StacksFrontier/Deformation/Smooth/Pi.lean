@@ -50,7 +50,8 @@ isomorphisms of the factors in `Deformation.piFiber_nonempty_iso_of_components`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe uι u w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -240,3 +241,4 @@ public theorem bijective_differential_piMap_of_components
 end
 
 end Deformation
+end Stacks

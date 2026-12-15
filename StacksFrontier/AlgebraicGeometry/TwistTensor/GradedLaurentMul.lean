@@ -197,7 +197,7 @@ and `m` on the two factors, followed by the coherent multiplication of the Laure
 [Stacks, Tag 01CU]. -/
 abbrev MulCompat (n m : ℤ) : Prop :=
   SheafOfModules.GradedAlgebra.mulSheaf R n m ≫ (pieceIso R L β hmul hinv (n + m)).hom =
-    ((pieceIso R L β hmul hinv n).hom ⊗ₘ (pieceIso R L β hmul hinv m).hom) ≫ (mulIso L n m).hom
+    ((pieceIso R L β hmul hinv n).hom ⊗ₘ (pieceIso R L β hmul hinv m).hom) ≫ (LaurentPullback.mulIso L n m).hom
 
 /-- **The multiplicativity square transported along equalities of the two degrees.** -/
 theorem mulCompat_of_eq {n m n' m' : ℤ} (hn : n = n') (hm : m = m')
@@ -207,8 +207,8 @@ theorem mulCompat_of_eq {n m n' m' : ℤ} (hn : n = n') (hm : m = m')
 /-- **Multiplicativity in the bidegree `(n, 1)`, for every integer `n`.** -/
 theorem mulCompat_one (n : ℤ) : MulCompat R L β hmul hinv n 1 := by
   change SheafOfModules.GradedAlgebra.mulSheaf R n 1 ≫ (pieceIso R L β hmul hinv (n + 1)).hom =
-    ((pieceIso R L β hmul hinv n).hom ⊗ₘ (pieceIso R L β hmul hinv 1).hom) ≫ (mulIso L n 1).hom
-  rw [mulIso_one_right L n, ← Category.assoc, ← MonoidalCategory.id_tensorHom,
+    ((pieceIso R L β hmul hinv n).hom ⊗ₘ (pieceIso R L β hmul hinv 1).hom) ≫ (LaurentPullback.mulIso L n 1).hom
+  rw [LaurentPullback.mulIso_one_right L n, ← Category.assoc, ← MonoidalCategory.id_tensorHom,
     MonoidalCategory.tensorHom_comp_tensorHom, Category.comp_id,
     pieceIso_one_comp_oneIsoL R L β hmul hinv]
   exact mulSheaf_comp_pieceIso_succ R L β hmul hinv n
@@ -223,7 +223,7 @@ theorem mulCompat_corner_iff (n m : ℤ) :
             eqToHom (congrArg R.piece (add_assoc n m 1).symm)) ≫
           (pieceIso R L β hmul hinv (n + m + 1)).hom =
         ((pieceIso R L β hmul hinv n).hom ⊗ₘ (pieceIso R L β hmul hinv (m + 1)).hom) ≫
-          (mulIso L n (m + 1)).hom ≫ (reindexIso L (add_assoc n m 1).symm).hom) :=
+          (LaurentPullback.mulIso L n (m + 1)).hom ≫ (reindexIso L (add_assoc n m 1).symm).hom) :=
   corner_free _ _ _ _ (reindexIso L (add_assoc n m 1).symm) _ _
     (pieceIso_reindex R L β hmul hinv (add_assoc n m 1).symm)
 
@@ -232,16 +232,16 @@ the Laurent algebra. -/
 def oneTensorInv : R.piece 1 ⊗ (laurent L).piece (-1) ≅
     𝟙_ (SheafOfModules.{u} (structureRingSheaf T.toRingedSpace)) :=
   MonoidalCategory.whiskerRightIso (pieceIso R L β hmul hinv 1) ((laurent L).piece (-1)) ≪≫
-    mulIso L 1 (-1) ≪≫ reindexIso L (show (1 : ℤ) + -1 = 0 from by ring)
+    LaurentPullback.mulIso L 1 (-1) ≪≫ reindexIso L (show (1 : ℤ) + -1 = 0 from by ring)
 
 /-- Multiplicativity in the bidegree `(n, m + 1)` gives it in the bidegree `(n, m)`. -/
 theorem mulCompat_of_succ (n m : ℤ) (H : MulCompat R L β hmul hinv n (m + 1)) :
     MulCompat R L β hmul hinv n m :=
   Stacks.Monoidal.square_step_left_of_mono
-    (Stacks.Monoidal.mono_iso_hom (mulIso L (n + m) 1))
+    (Stacks.Monoidal.mono_iso_hom (LaurentPullback.mulIso L (n + m) 1))
     (oneTensorInv R L β hmul hinv)
     (mulSheaf_assoc_mulIsoR R hmul n m 1)
-    (mulIso_assoc L n m 1)
+    (LaurentPullback.mulIso_assoc L n m 1)
     (mulCompat_one R L β hmul hinv (n + m))
     (mulCompat_one R L β hmul hinv m)
     ((mulCompat_corner_iff R L β hmul hinv n m).mp H)
@@ -257,7 +257,7 @@ theorem mulCompat_succ (n m : ℤ) (H : MulCompat R L β hmul hinv n m) :
   (mulCompat_corner_iff R L β hmul hinv n m).mpr
     (Stacks.AlgebraicGeometry.ThetaMul.square_step
       (mulSheaf_assoc_mulIsoR R hmul n m 1)
-      (mulIso_assoc L n m 1)
+      (LaurentPullback.mulIso_assoc L n m 1)
       H
       (mulCompat_one R L β hmul hinv (n + m))
       (mulCompat_one R L β hmul hinv m))

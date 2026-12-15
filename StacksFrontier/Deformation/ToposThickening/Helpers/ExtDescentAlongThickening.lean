@@ -31,10 +31,11 @@ ringed topoi, which is developed on the thickened topos with modules over `i_*O`
 * [Stacks Project, Tag 08M3](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 
 universe v u v' u' w w' w''
@@ -269,3 +270,4 @@ end Ext
 end Deformation.ToposThickening
 
 end
+end Stacks

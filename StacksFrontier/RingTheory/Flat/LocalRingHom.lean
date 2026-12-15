@@ -38,7 +38,9 @@ statement applies verbatim when the localization is presented as a localized mod
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 /-- **Flatness of the induced map of local rings is flatness of the localized target over the
 base.** For a prime `q` of `B` lying over a prime `p` of `A`, the induced local homomorphism
@@ -56,3 +58,4 @@ theorem flat_localizationAtPrime_iff_flat_localRingHom {A B : Type*} [CommRing A
   rw [RingHom.Flat, Module.flat_iff_of_isLocalization (Localization.AtPrime p) p.primeCompl]
 
 end Module
+end Stacks

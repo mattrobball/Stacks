@@ -30,10 +30,12 @@ acquire it.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-variable {R : Type*} [CommRing R] {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞] [Linear R 𝒞]
-  [MonoidalCategory 𝒞]
+variable {R : Type*} [CommRing R] {𝒞 : Type*} [CategoryTheory.Category 𝒞] [CategoryTheory.Preadditive 𝒞] [CategoryTheory.Linear R 𝒞]
+  [CategoryTheory.MonoidalCategory 𝒞]
 
 /-- The action of a scalar through the unit object is compatible with isomorphisms: if
 multiplication by `a` on `X` is the action through the unit, so is multiplication by `a` on any
@@ -43,8 +45,8 @@ theorem smul_id_eq_leftUnitor_of_iso {X Y : 𝒞} (e : X ≅ Y) (a : R)
     a • 𝟙 Y = (λ_ Y).inv ≫ ((a • 𝟙 (𝟙_ 𝒞)) ▷ Y) ≫ (λ_ Y).hom := by
   have h' : a • 𝟙 Y = e.inv ≫ (a • 𝟙 X) ≫ e.hom := by simp
   rw [h', h]
-  simp only [Category.assoc]
-  rw [← leftUnitor_naturality, ← whisker_exchange_assoc, leftUnitor_inv_naturality_assoc]
+  simp only [CategoryTheory.Category.assoc]
+  rw [← CategoryTheory.MonoidalCategory.leftUnitor_naturality, ← CategoryTheory.MonoidalCategory.whisker_exchange_assoc, CategoryTheory.MonoidalCategory.leftUnitor_inv_naturality_assoc]
   simp
 
 variable (R) in
@@ -53,20 +55,20 @@ every object through the unit object. -/
 theorem smul_id_whiskerRight_of_forall
     (h : ∀ (a : R) (X : 𝒞), a • 𝟙 X = (λ_ X).inv ≫ ((a • 𝟙 (𝟙_ 𝒞)) ▷ X) ≫ (λ_ X).hom)
     (a : R) (X Y : 𝒞) : (a • 𝟙 X) ▷ Y = a • 𝟙 (X ⊗ Y) := by
-  rw [h a X, h a (X ⊗ Y), whiskerRight_tensor]
-  simp only [comp_whiskerRight, leftUnitor_inv_whiskerRight, leftUnitor_whiskerRight,
-    Category.assoc]
+  rw [h a X, h a (X ⊗ Y), CategoryTheory.MonoidalCategory.whiskerRight_tensor]
+  simp only [CategoryTheory.MonoidalCategory.comp_whiskerRight, CategoryTheory.MonoidalCategory.leftUnitor_inv_whiskerRight, CategoryTheory.MonoidalCategory.leftUnitor_whiskerRight,
+    CategoryTheory.Category.assoc]
 
 /-- **Scalars act on a tensor product through the right factor**, in a braided category in
 which every scalar acts on every object through the unit object. -/
-theorem whiskerLeft_smul_id_of_forall [BraidedCategory 𝒞]
+theorem whiskerLeft_smul_id_of_forall [CategoryTheory.BraidedCategory 𝒞]
     (h : ∀ (a : R) (X : 𝒞), a • 𝟙 X = (λ_ X).inv ≫ ((a • 𝟙 (𝟙_ 𝒞)) ▷ X) ≫ (λ_ X).hom)
     (a : R) (X Y : 𝒞) : X ◁ (a • 𝟙 Y) = a • 𝟙 (X ⊗ Y) := by
-  rw [← cancel_mono (β_ X Y).hom, BraidedCategory.braiding_naturality_right,
+  rw [← CategoryTheory.cancel_mono (β_ X Y).hom, CategoryTheory.BraidedCategory.braiding_naturality_right,
     smul_id_whiskerRight_of_forall R h]
   simp
 
-variable {𝒟 : Type*} [Category 𝒟] [Preadditive 𝒟] [Linear R 𝒟] [MonoidalCategory 𝒟]
+variable {𝒟 : Type*} [CategoryTheory.Category 𝒟] [CategoryTheory.Preadditive 𝒟] [CategoryTheory.Linear R 𝒟] [CategoryTheory.MonoidalCategory 𝒟]
 
 /-- A monoidal `R`-linear functor carries the action of a scalar through the unit object to the
 action through the unit object. -/
@@ -74,10 +76,11 @@ theorem smul_id_eq_leftUnitor_map (L : 𝒞 ⥤ 𝒟) [L.Monoidal] [L.Linear R] 
     (h : a • 𝟙 X = (λ_ X).inv ≫ ((a • 𝟙 (𝟙_ 𝒞)) ▷ X) ≫ (λ_ X).hom) :
     a • 𝟙 (L.obj X) = (λ_ (L.obj X)).inv ≫ ((a • 𝟙 (𝟙_ 𝒟)) ▷ L.obj X) ≫ (λ_ (L.obj X)).hom := by
   have hL : a • 𝟙 (L.obj X) = L.map (a • 𝟙 X) := by simp
-  rw [hL, h, L.map_comp, L.map_comp, Functor.Monoidal.map_leftUnitor_inv,
-    Functor.Monoidal.map_whiskerRight, Functor.Monoidal.map_leftUnitor]
-  simp only [Category.assoc, Functor.Monoidal.μ_δ_assoc, L.map_smul, L.map_id]
-  rw [← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc]
-  simp [Functor.Monoidal.ε_η]
+  rw [hL, h, L.map_comp, L.map_comp, CategoryTheory.Functor.Monoidal.map_leftUnitor_inv,
+    CategoryTheory.Functor.Monoidal.map_whiskerRight, CategoryTheory.Functor.Monoidal.map_leftUnitor]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Functor.Monoidal.μ_δ_assoc, L.map_smul, L.map_id]
+  rw [← CategoryTheory.MonoidalCategory.comp_whiskerRight_assoc, ← CategoryTheory.MonoidalCategory.comp_whiskerRight_assoc]
+  simp [CategoryTheory.Functor.Monoidal.ε_η]
 
 end CategoryTheory.MonoidalCategory
+end Stacks

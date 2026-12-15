@@ -93,8 +93,8 @@ Tag 01CG's symmetric algebra and Tag 01CU's tensor powers are registered where t
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite
-open AlgebraicGeometry.Scheme.Modules (symmetricAlgebra symmetricAlgebraGen symmetricAlgebraMap)
-open SheafOfModules.GradedAlgebra (UnitalHom)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (symmetricAlgebra symmetricAlgebraGen symmetricAlgebraMap)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (UnitalHom)
 
 universe u
 
@@ -148,7 +148,7 @@ comparison `Stacks.LineBundle.Situation.symmetricToLaurent`. -/
 @[ega "II 4.2.1" "partial"]
 def quotientGradedMap (q : F ⟶ L) :
     UnitalHom (symmetricAlgebra X F) (quotientLaurentAlgebra L) :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc
     (quotientLaurentAlgebra L) (q ≫ (invertibleSituation L).laurentGen)
     (pairwiseCommutes_comp_laurentGen L q)
 
@@ -157,14 +157,14 @@ def quotientGradedMap (q : F ⟶ L) :
 theorem symmetricAlgebraGen_comp_quotientGradedMap (q : F ⟶ L) :
     symmetricAlgebraGen X F ≫ (quotientGradedMap L q).app 1
       = q ≫ (invertibleSituation L).laurentGen :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc_extends _ _ _
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc_extends _ _ _
 
 /-- **`ψ` is the only unital homomorphism with that degree-one part**, so it is canonical. -/
 theorem quotientGradedMap_unique (q : F ⟶ L)
     {g : UnitalHom (symmetricAlgebra X F) (quotientLaurentAlgebra L)}
     (hg : symmetricAlgebraGen X F ≫ g.app 1 = q ≫ (invertibleSituation L).laurentGen) :
     g = quotientGradedMap L q :=
-  (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc_unique _ _ _ hg
+  (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F).isUniversal.desc_unique _ _ _ hg
 
 /-- **At `q = 𝟙 L` the graded map is the comparison of `Sym(L)` with its Laurent
 algebra**, so this construction extends `Stacks.LineBundle.Situation.symmetricToLaurent` rather
@@ -180,7 +180,7 @@ theorem quotientGradedMap_id :
 not. -/
 theorem quotientGradedMap_app_eq_zero (q : F ⟶ L) (n : ℤ) (hn : n < 0) :
     (quotientGradedMap L q).app n = 0 :=
-  (Scheme.Modules.isZero_symmetricAlgebra_piece X F n hn).eq_of_src _ _
+  (AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece X F n hn).eq_of_src _ _
 
 /-- **Functoriality in `q`.** Precomposing the quotient map with a map of modules precomposes the
 graded map with `Sym` of it. -/
@@ -193,7 +193,7 @@ theorem quotientGradedMap_comp {E : X.Modules} (p : E ⟶ F) (q : F ⟶ L) :
       ((Category.assoc (symmetricAlgebraGen X E) ((symmetricAlgebraMap p).app 1)
             ((quotientGradedMap L q).app 1)).symm.trans
         ((congrArg (fun z => z ≫ (quotientGradedMap L q).app 1)
-            (Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraMap p)).trans
+            (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraMap p)).trans
           ((Category.assoc p (symmetricAlgebraGen X F)
               ((quotientGradedMap L q).app 1)).trans
             ((congrArg (fun z => p ≫ z)

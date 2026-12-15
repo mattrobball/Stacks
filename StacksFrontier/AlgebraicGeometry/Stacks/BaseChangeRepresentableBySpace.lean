@@ -62,26 +62,28 @@ universes too.
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The projection of the 2-fibre product `𝒯₁ ×_𝒳 𝒯₂` of two 1-morphisms of categories fibred
 in groupoids over the big fppf site of `S` onto its first factor. -/
 def twoFibreProductFst
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (𝒯₁ : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-    (𝒯₂ : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒯₁ : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+    (𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
     (x : 𝒯₁.val ⥤ᵇ 𝒳.val) (y : 𝒯₂.val ⥤ᵇ 𝒳.val) :
     (twoFibreProduct B S hS 𝒳 𝒯₁ 𝒯₂ x y).val ⥤ᵇ 𝒯₁.val where
-  toFunctor := TwoFibreProductOver.fst 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor
-  w := TwoFibreProductOver.fst_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.fst 𝒯₁.val.p 𝒯₂.val.p 𝒳.val.p x.toFunctor y.toFunctor
+  w := CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- If `f : 𝒳 ⟶ 𝒴` is a 1-morphism of categories fibred in groupoids over the big fppf site of
 `S` which is representable by algebraic spaces and `g : 𝒵 ⟶ 𝒴` is any 1-morphism, then the base
@@ -89,9 +91,9 @@ change `𝒵 ×_{g, 𝒴, f} 𝒳 ⟶ 𝒵` is representable by algebraic spaces
 between the universes of the three categories. -/
 @[stacks 0302]
 theorem isRepresentableByAlgebraicSpaces_twoFibreProductFst
-    (𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (𝒵 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-    (𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
     (g : 𝒵.val ⥤ᵇ 𝒴.val) (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f) :
     IsRepresentableByAlgebraicSpaces B S hS (twoFibreProductFst B S hS 𝒴 𝒵 𝒳 g f) := by
@@ -99,7 +101,7 @@ theorem isRepresentableByAlgebraicSpaces_twoFibreProductFst
   dsimp only
   intro z hz
   obtain ⟨F, hF, ⟨e⟩⟩ := hf U (z ⋙ g.toFunctor) (by rw [Functor.assoc, g.w, hz])
-  exact ⟨F, hF, ⟨(TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p
+  exact ⟨F, hF, ⟨(CategoryTheory.TwoFibreProductOver.cancelMiddleEquivalenceOver (Over.map U.hom) 𝒳.val.p
     𝒴.val.p 𝒵.val.p z f.toFunctor g.toFunctor hz g.w).trans e⟩⟩
 
 /-- Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of categories fibred in groupoids over the big fppf site of
@@ -108,9 +110,9 @@ theorem isRepresentableByAlgebraicSpaces_twoFibreProductFst
 represented by an algebraic space over `S`. -/
 @[stacks 0300]
 theorem isRepresentableByAlgebraicSpace_twoFibreProduct
-    (𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (𝒵 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
-    (𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS))
     (g : 𝒵.val ⥤ᵇ 𝒴.val) (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
     (h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵) :
@@ -125,15 +127,15 @@ theorem isRepresentableByAlgebraicSpace_twoFibreProduct
   have hfunctor : e.functor ⋙ (e.inverse ⋙ 𝒵.val.p) = 𝒵.val.p := rfl
   let 𝒵base : BasedCategory.{max (max u v₁) v₂, max (max (max (u + 1) w₁) w₂) v}
       (BigFppfOver B S hS) := BasedCategory.ofFunctor (e.inverse ⋙ 𝒵.val.p)
-  have h𝒵fib : 𝒵base.p.IsFiberedInGroupoids :=
-    Functor.IsFiberedInGroupoids.of_isEquivalenceOver hfunctor
+  have h𝒵fib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵base.p) :=
+    CategoryTheory.Functor.IsFiberedInGroupoids.of_isEquivalenceOver hfunctor
       { inv := e.inverse
         inv_over := rfl
         unitIso := Iso.refl _
         counitIso := Iso.refl _
         unit_vertical := fun _ => IsHomLift.id rfl
         counit_vertical := fun _ => IsHomLift.id rfl } 𝒵.property
-  let 𝒵' : CatFiberedInGroupoids.{u, max (max u v₁) v₂, u + 1,
+  let 𝒵' : CategoryTheory.CatFiberedInGroupoids.{u, max (max u v₁) v₂, u + 1,
       max (max (max (u + 1) w₁) w₂) v} (BigFppfOver B S hS) := ⟨𝒵base, h𝒵fib⟩
   let up : 𝒵.val ⥤ᵇ 𝒵'.val := { toFunctor := e.functor, w := hfunctor }
   let down : 𝒵'.val ⥤ᵇ 𝒵.val := { toFunctor := e.inverse, w := rfl }
@@ -170,11 +172,11 @@ at which the 2-category is closed under forming the 2-fibre product of a cospan.
 product itself, with no relation between the universes, see
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_twoFibreProduct`. -/
 theorem isRepresentableByAlgebraicSpace_of_isTwoFibreProduct
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵) :
     IsRepresentableByAlgebraicSpace B S hS P.pt :=
@@ -189,3 +191,4 @@ add_to_stacks 04ZP "the implication (1) ⟹ (2)"
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

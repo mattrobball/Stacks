@@ -41,9 +41,10 @@ immersion is always locally of finite type, which is a Mathlib instance.
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,3 +82,4 @@ theorem finitePresentation_iff_fg_ker (f : X ⟶ Y) [IsClosedImmersion f] :
 end AlgebraicGeometry
 
 end
+end Stacks

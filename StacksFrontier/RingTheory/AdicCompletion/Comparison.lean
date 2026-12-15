@@ -29,9 +29,11 @@ ideal defining it.
   maps are compatible with the canonical maps from `P`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 universe u v
 
@@ -55,12 +57,12 @@ completion modulo `K₁ ^ (a * n)` and push it into `P / K₂ ^ n`. -/
 public def compareComponent (ha : K₁ ^ a ≤ K₂) (n : ℕ) :
     AdicCompletion K₁ P →ₐ[A] P ⧸ K₂ ^ n :=
   (Ideal.Quotient.factorₐ A (pow_mul_le_pow_of_pow_le ha n)).comp
-    ((evalₐ K₁ (a * n)).restrictScalars A)
+    ((_root_.AdicCompletion.evalₐ K₁ (a * n)).restrictScalars A)
 
 /-- The level-`n` component of the comparison map, evaluated on an element. -/
 public theorem compareComponent_apply (ha : K₁ ^ a ≤ K₂) (n : ℕ) (x : AdicCompletion K₁ P) :
     compareComponent A ha n x =
-      Ideal.Quotient.factor (pow_mul_le_pow_of_pow_le ha n) (evalₐ K₁ (a * n) x) :=
+      Ideal.Quotient.factor (pow_mul_le_pow_of_pow_le ha n) (_root_.AdicCompletion.evalₐ K₁ (a * n) x) :=
   rfl
 
 /-- The level-`n` components of the comparison map are compatible with the reductions of the
@@ -76,21 +78,21 @@ public theorem factorₐ_comp_compareComponent (ha : K₁ ^ a ≤ K₂) {m n : �
 an inclusion `K₁ ^ a ≤ K₂`. -/
 public def compareAlgHom (ha : K₁ ^ a ≤ K₂) :
     AdicCompletion K₁ P →ₐ[A] AdicCompletion K₂ P :=
-  liftAlgHom K₂ (compareComponent A ha) (factorₐ_comp_compareComponent A ha)
+  _root_.AdicCompletion.liftAlgHom K₂ (compareComponent A ha) (factorₐ_comp_compareComponent A ha)
 
 /-- The reduction modulo `K₂ ^ n` of the comparison map is induced by the reduction modulo
 `K₁ ^ (a * n)`. -/
 @[simp]
 public theorem evalₐ_compareAlgHom (ha : K₁ ^ a ≤ K₂) (n : ℕ) (x : AdicCompletion K₁ P) :
-    evalₐ K₂ n (compareAlgHom A ha x) =
-      Ideal.Quotient.factor (pow_mul_le_pow_of_pow_le ha n) (evalₐ K₁ (a * n) x) :=
-  evalₐ_liftAlgHom _ _ _ _ _
+    _root_.AdicCompletion.evalₐ K₂ n (compareAlgHom A ha x) =
+      Ideal.Quotient.factor (pow_mul_le_pow_of_pow_le ha n) (_root_.AdicCompletion.evalₐ K₁ (a * n) x) :=
+  _root_.AdicCompletion.evalₐ_liftAlgHom _ _ _ _ _
 
 /-- The comparison map commutes with the canonical maps from `P`. -/
 @[simp]
 public theorem compareAlgHom_of (ha : K₁ ^ a ≤ K₂) (x : P) :
-    compareAlgHom A ha (of K₁ P x) = of K₂ P x :=
-  ext_evalₐ fun _ ↦ by simp
+    compareAlgHom A ha (_root_.AdicCompletion.of K₁ P x) = _root_.AdicCompletion.of K₂ P x :=
+  _root_.AdicCompletion.ext_evalₐ fun _ ↦ by simp
 
 end
 
@@ -103,7 +105,7 @@ compose to the identity. -/
 public theorem compareAlgHom_compareAlgHom (ha : K₁ ^ a ≤ K₂) (hb : K₂ ^ b ≤ K₁)
     (hapos : 0 < a) (hbpos : 0 < b) (x : AdicCompletion K₁ P) :
     compareAlgHom A hb (compareAlgHom A ha x) = x := by
-  refine ext_evalₐ fun n ↦ ?_
+  refine _root_.AdicCompletion.ext_evalₐ fun n ↦ ?_
   have hn : n ≤ a * (b * n) :=
     (Nat.le_mul_of_pos_left n hbpos).trans (Nat.le_mul_of_pos_left (b * n) hapos)
   simp only [evalₐ_compareAlgHom, Ideal.Quotient.factor_comp_apply, factor_evalₐ K₁ hn x]
@@ -120,15 +122,15 @@ public def compareAlgEquiv (ha : K₁ ^ a ≤ K₂) (hb : K₂ ^ b ≤ K₁) :
 /-- The level-`n` components of the comparison isomorphism. -/
 public theorem evalₐ_compareAlgEquiv (ha : K₁ ^ a ≤ K₂) (hb : K₂ ^ b ≤ K₁) (n : ℕ)
     (x : AdicCompletion K₁ P) :
-    evalₐ K₂ n (compareAlgEquiv A ha hb x) =
+    _root_.AdicCompletion.evalₐ K₂ n (compareAlgEquiv A ha hb x) =
       Ideal.Quotient.factor (pow_mul_le_pow_of_pow_le
-        ((Ideal.pow_le_pow_right (Nat.le_succ a)).trans ha) n) (evalₐ K₁ ((a + 1) * n) x) :=
+        ((Ideal.pow_le_pow_right (Nat.le_succ a)).trans ha) n) (_root_.AdicCompletion.evalₐ K₁ ((a + 1) * n) x) :=
   evalₐ_compareAlgHom A _ n x
 
 /-- The comparison isomorphism commutes with the canonical maps from `P`. -/
 @[simp]
 public theorem compareAlgEquiv_of (ha : K₁ ^ a ≤ K₂) (hb : K₂ ^ b ≤ K₁) (x : P) :
-    compareAlgEquiv A ha hb (of K₁ P x) = of K₂ P x :=
+    compareAlgEquiv A ha hb (_root_.AdicCompletion.of K₁ P x) = _root_.AdicCompletion.of K₂ P x :=
   compareAlgHom_of A _ x
 
 /-- The comparison isomorphism commutes with the algebra maps from `P`. -/
@@ -143,3 +145,4 @@ end
 end AdicCompletion
 
 end
+end Stacks

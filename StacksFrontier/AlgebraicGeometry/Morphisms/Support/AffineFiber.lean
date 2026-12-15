@@ -65,24 +65,26 @@ points of the scheme and a set of primes are not interchangeable under the trans
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace TensorProduct
+open CategoryTheory _root_.TopologicalSpace TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} [IsAffine X] [IsAffine S]
+variable {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S]
 
 /-! ### Points of an affine scheme as primes -/
 
 /-- The prime of `Γ(X, ⊤)` attached to a point of an affine scheme by the affine dictionary is
 the prime read off the canonical isomorphism `X ≅ Spec Γ(X, ⊤)`. -/
 public theorem primeIdealOf_top (x : X) :
-    (isAffineOpen_top X).primeIdealOf ⟨x, by simp⟩ = X.isoSpec.hom x := by
+    (AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨x, by simp⟩ = X.isoSpec.hom x := by
   change (⊤ : X.Opens).toSpecΓ ⟨x, by simp⟩ = X.isoSpec.hom x
-  rw [Scheme.Opens.toSpecΓ_top, Scheme.isoSpec_hom]
+  rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ_top, AlgebraicGeometry.Scheme.isoSpec_hom]
   rfl
 
 /-- The prime attached to a point of the source of a morphism of affine schemes contracts to
@@ -92,8 +94,8 @@ public theorem comap_algebraMap_isoSpec_hom (f : X ⟶ S) [Algebra Γ(S, ⊤) Γ
     PrimeSpectrum.comap (algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)))
         (X.isoSpec.hom x) = S.isoSpec.hom (f x) := by
   rw [halg]
-  change Spec.map f.appTop (X.isoSpec.hom x) = _
-  rw [← Scheme.Hom.comp_apply, Scheme.isoSpec_hom_naturality f, Scheme.Hom.comp_apply]
+  change AlgebraicGeometry.Spec.map f.appTop (X.isoSpec.hom x) = _
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.isoSpec_hom_naturality f, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-! ### The fibre of a morphism of affine schemes as a set of primes -/
 
@@ -103,26 +105,26 @@ public def Scheme.Hom.fiberToSpecΓ (f : X ⟶ S) (s : S) (w : f.fiber s) :
     PrimeSpectrum Γ(X, (⊤ : X.Opens)) :=
   X.isoSpec.hom (f.fiberι s w)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- Reading a point of a fibre as a prime of the functions on the source is a topological
 embedding: it is the fibre inclusion followed by a homeomorphism. -/
 public theorem Scheme.Hom.isEmbedding_fiberToSpecΓ (f : X ⟶ S) (s : S) :
-    Topology.IsEmbedding (f.fiberToSpecΓ s) :=
-  (Scheme.homeoOfIso X.isoSpec).isEmbedding.comp (f.fiberι s).isEmbedding
+    Topology.IsEmbedding ((fiberToSpecΓ f s)) :=
+  (AlgebraicGeometry.Scheme.homeoOfIso X.isoSpec).isEmbedding.comp (f.fiberι s).isEmbedding
 
 /-- **The primes of `Γ(X, ⊤)` coming from the fibre of `f` over `s` are exactly those lying
 over the prime of `s`.** -/
 public theorem Scheme.Hom.range_fiberToSpecΓ (f : X ⟶ S) [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) = f.appTop.hom) (s : S)
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r) :
-    Set.range (f.fiberToSpecΓ s) =
+    Set.range ((fiberToSpecΓ f s)) =
       PrimeSpectrum.comap (algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens))) ⁻¹'
         {(⟨r, ‹_›⟩ : PrimeSpectrum Γ(S, (⊤ : S.Opens)))} := by
   have hs : S.isoSpec.hom s = (⟨r, ‹_›⟩ : PrimeSpectrum Γ(S, (⊤ : S.Opens))) :=
     PrimeSpectrum.ext hr
   ext p
   have hinv : X.isoSpec.hom (X.isoSpec.inv p) = p :=
-    (Scheme.homeoOfIso X.isoSpec).apply_symm_apply p
+    (AlgebraicGeometry.Scheme.homeoOfIso X.isoSpec).apply_symm_apply p
   have hrange (y : X) : y ∈ Set.range (f.fiberι s) ↔ f y = s := by
     rw [f.range_fiberι s]
     rfl
@@ -134,7 +136,7 @@ public theorem Scheme.Hom.range_fiberToSpecΓ (f : X ⟶ S) [Algebra Γ(S, ⊤) 
     rw [comap_algebraMap_isoSpec_hom f halg, hfw, hs]
   · intro hp
     have hy : f (X.isoSpec.inv p) = s := by
-      refine (Scheme.homeoOfIso S.isoSpec).injective ?_
+      refine (AlgebraicGeometry.Scheme.homeoOfIso S.isoSpec).injective ?_
       change S.isoSpec.hom _ = S.isoSpec.hom s
       rw [← comap_algebraMap_isoSpec_hom f halg, hinv, hs]
       exact hp
@@ -153,8 +155,8 @@ public theorem Scheme.Hom.topologicalKrullDim_fiber_eq (g : X ⟶ S) [Algebra Γ
         (algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens))) ⁻¹'
           {(⟨r, ‹_›⟩ : PrimeSpectrum Γ(S, (⊤ : S.Opens)))}) :=
   IsHomeomorph.topologicalKrullDim_eq _
-    (((g.isEmbedding_fiberToSpecΓ s).toHomeomorph).trans
-      (Homeomorph.setCongr (g.range_fiberToSpecΓ halg s r hr))).isHomeomorph
+    ((((isEmbedding_fiberToSpecΓ g s)).toHomeomorph).trans
+      (Homeomorph.setCongr ((range_fiberToSpecΓ g halg s r hr)))).isHomeomorph
 
 /-! ### The support of the fibre module -/
 
@@ -168,14 +170,14 @@ public theorem mem_support_sections_iff_mem_supp_top (x : X) :
     X.isoSpec.hom x ∈ Module.support Γ(X, (⊤ : X.Opens)) Γ(F, (⊤ : X.Opens)) ↔
       x ∈ SheafOfModules.supp F := by
   rw [← primeIdealOf_top x]
-  exact Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨⊤, isAffineOpen_top X⟩ x (by simp)
+  exact Scheme.Modules.mem_support_sections_iff_mem_supp F ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ x (by simp)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- The support of the fibre module is the inverse image of the support of the module of
 sections under the reading of the fibre as a set of primes. -/
 public theorem supp_pullback_fiberι_eq_preimage (s : S) :
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F) =
-      f.fiberToSpecΓ s ⁻¹' Module.support Γ(X, (⊤ : X.Opens)) Γ(F, (⊤ : X.Opens)) := by
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) =
+      (Scheme.Hom.fiberToSpecΓ f s) ⁻¹' Module.support Γ(X, (⊤ : X.Opens)) Γ(F, (⊤ : X.Opens)) := by
   rw [Stacks.Modules.supp_pullback (f.fiberι s) F]
   ext w
   exact (mem_support_sections_iff_mem_supp_top F (f.fiberι s w)).symm
@@ -185,11 +187,11 @@ support of the module of sections lying over the prime of the base point.** -/
 public theorem image_supp_pullback_fiberι [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) = f.appTop.hom) (s : S)
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r) :
-    f.fiberToSpecΓ s '' SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F) =
+    (Scheme.Hom.fiberToSpecΓ f s) '' SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) =
       Module.fiberSupport Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens))
         Γ(F, (⊤ : X.Opens)) r := by
   rw [supp_pullback_fiberι_eq_preimage f F s, Set.image_preimage_eq_inter_range,
-    f.range_fiberToSpecΓ halg s r hr]
+    (Scheme.Hom.range_fiberToSpecΓ f halg s r hr)]
   rfl
 
 /-- **The support of the fibre module of a quasi-coherent module on an affine scheme is the part
@@ -197,10 +199,10 @@ of the support of its module of sections lying over the prime of the base point.
 public def suppFiberHomeomorph [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) = f.appTop.hom) (s : S)
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r) :
-    ↥(SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F)) ≃ₜ
+    ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) ≃ₜ
       ↥(Module.fiberSupport Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) Γ(F, (⊤ : X.Opens)) r) :=
-  ((f.isEmbedding_fiberToSpecΓ s).homeomorphImage
-      (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj F))).trans
+  (((Scheme.Hom.isEmbedding_fiberToSpecΓ f s)).homeomorphImage
+      (SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F))).trans
     (Homeomorph.setCongr (image_supp_pullback_fiberι f F halg s r hr))
 
 /-- The dimension of the support of the fibre module, read on rings. -/
@@ -208,7 +210,7 @@ public theorem topologicalKrullDim_supp_fiber [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) = f.appTop.hom) (s : S)
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom s).asIdeal = r) :
     topologicalKrullDim ↥(SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι s)).obj F)) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) =
       topologicalKrullDim ↥(Module.fiberSupport Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens))
         Γ(F, (⊤ : X.Opens)) r) :=
   IsHomeomorph.topologicalKrullDim_eq _ (suppFiberHomeomorph f F halg s r hr).isHomeomorph
@@ -218,13 +220,13 @@ rings. -/
 public theorem topologicalKrullDimAt_supp_fiber [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (halg : algebraMap Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) = f.appTop.hom) (x : X)
     (hx : f.asFiber x ∈
-      SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F))
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F))
     (r : Ideal Γ(S, (⊤ : S.Opens))) [r.IsPrime] (hr : (S.isoSpec.hom (f x)).asIdeal = r)
     (p : Ideal Γ(X, (⊤ : X.Opens))) [p.IsPrime] (hp : (X.isoSpec.hom x).asIdeal = p)
     (hmem : (⟨p, ‹_›⟩ : PrimeSpectrum Γ(X, (⊤ : X.Opens))) ∈
       Module.fiberSupport Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens)) Γ(F, (⊤ : X.Opens)) r) :
     topologicalKrullDimAt ↥(SheafOfModules.supp
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) ⟨f.asFiber x, hx⟩ =
       topologicalKrullDimAt ↥(Module.fiberSupport Γ(S, (⊤ : S.Opens)) Γ(X, (⊤ : X.Opens))
         Γ(F, (⊤ : X.Opens)) r) ⟨⟨p, ‹_›⟩, hmem⟩ := by
   refine (topologicalKrullDimAt_eq_of_homeomorph
@@ -232,9 +234,10 @@ public theorem topologicalKrullDimAt_supp_fiber [Algebra Γ(S, ⊤) Γ(X, ⊤)]
   refine congrArg _ (Subtype.ext ?_)
   change X.isoSpec.hom (f.fiberι (f x) (f.asFiber x)) =
     (⟨p, ‹_›⟩ : PrimeSpectrum Γ(X, (⊤ : X.Opens)))
-  rw [Scheme.Hom.fiberι_asFiber]
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   exact PrimeSpectrum.ext hp
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -116,10 +116,10 @@ section Homeomorph
 
 variable (B : FlatBaseChangeSituation.{u}) (p : ℕ) (hc : B.c = 0)
   (hhom : ∀ {W : Scheme.{u}} (w : W ⟶ B.base.S), IsHomeomorph (pullback.fst w B.g).base)
-  (hmul : ∀ {W : Scheme.{u}} (w : W ⟶ B.base.S), IsIntegral W → LocallyOfFiniteType w →
-    ∀ ζ : genericPoints (pullback w B.g : Scheme.{u}),
-      componentMultiplicity (𝟙 (pullback w B.g : Scheme.{u})) ζ ≠ 0 ∧
-        ∃ n : ℕ, componentMultiplicity (𝟙 (pullback w B.g : Scheme.{u})) ζ = (p : ℤ) ^ n)
+  (hmul : ∀ {W : Scheme.{u}} (w : W ⟶ B.base.S), AlgebraicGeometry.IsIntegral W → LocallyOfFiniteType w →
+    ∀ ζ : genericPoints (Limits.pullback w B.g : Scheme.{u}),
+      componentMultiplicity (𝟙 (Limits.pullback w B.g : Scheme.{u})) ζ ≠ 0 ∧
+        ∃ n : ℕ, componentMultiplicity (𝟙 (Limits.pullback w B.g : Scheme.{u})) ζ = (p : ℤ) ^ n)
 
 include hc hhom hmul
 
@@ -129,7 +129,7 @@ image, and the weight with which it enters a base-changed cycle is the nonzero m
 the single component above the reduced closure of that image, concentrated in that relative
 dimension. -/
 private theorem exists_flatPullbackWeight_eq {X : Scheme.{u}} (f : X ⟶ B.base.S)
-    [LocallyOfFiniteType f] (y : (pullback f B.g : Scheme.{u})) :
+    [LocallyOfFiniteType f] (y : (Limits.pullback f B.g : Scheme.{u})) :
     relativeDimension B.baseChange.dimensionFunction (pullback.snd f B.g) y =
         relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g).base y) ∧
       ∃ m : ℤ, m ≠ 0 ∧ (∃ n : ℕ, m = (p : ℤ) ^ n) ∧
@@ -137,15 +137,15 @@ private theorem exists_flatPullbackWeight_eq {X : Scheme.{u}} (f : X ⟶ B.base.
           if relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g).base y) = r
             then m else 0 := by
   classical
-  set q : (pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g with hq
+  set q : (Limits.pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g with hq
   set x : X := q.base y with hx
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  have hXint : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
-  set Z : Scheme.{u} := pullback (I.subschemeι ≫ f) B.g with hZ
+  have hXint : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  set Z : Scheme.{u} := Limits.pullback (I.subschemeι ≫ f) B.g with hZ
   set e : (I.comap q).subscheme ≅ Z := I.comapIso q ≪≫ pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso f B.g I.subschemeι with he
-  set j : Z ⟶ (pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
+  set j : Z ⟶ (Limits.pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
   have hZirr : IrreducibleSpace Z :=
     ((hhom (I.subschemeι ≫ f)).homeomorph).irreducibleSpace_iff.mpr inferInstance
   have hjsnd : j ≫ pullback.snd f B.g = pullback.snd (I.subschemeι ≫ f) B.g := by
@@ -157,13 +157,13 @@ private theorem exists_flatPullbackWeight_eq {X : Scheme.{u}} (f : X ⟶ B.base.
       Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   have hrangeJ : Set.range (I.comap q).subschemeι.base =
-      closure ({y} : Set (pullback f B.g : Scheme.{u})) := by
+      closure ({y} : Set (Limits.pullback f B.g : Scheme.{u})) := by
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_comap,
       Closeds.coe_preimage, hI, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     change q.base ⁻¹' closure ({x} : Set X) = _
     rw [hx, ← Set.image_singleton, ← (hhom f).image_closure,
       Set.preimage_image_eq _ (hhom f).injective]
-  have hrangej : Set.range j.base = closure ({y} : Set (pullback f B.g : Scheme.{u})) := by
+  have hrangej : Set.range j.base = closure ({y} : Set (Limits.pullback f B.g : Scheme.{u})) := by
     have hcomp : ⇑j.base = ⇑(I.comap q).subschemeι.base ∘ ⇑e.inv.base := rfl
     have hsurj : Function.Surjective ⇑e.inv.base := fun t ↦ ⟨e.hom.base t, by simp⟩
     rw [hcomp, Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ, hrangeJ]
@@ -228,12 +228,12 @@ private theorem exists_pow_smul_mem_range [CompactSpace B.baseChange.S] {X : Sch
     ∃ N : ℕ, 0 < N ∧ ∃ a : CycleGroup B.base f r,
       baseChangeCyclePullback B f r a = (p : ℤ) ^ N • z := by
   classical
-  set eh : (pullback f B.g : Scheme.{u}) ≃ₜ X := (hhom f).homeomorph with heh
-  have hdim (y : (pullback f B.g : Scheme.{u})) :
+  set eh : (Limits.pullback f B.g : Scheme.{u}) ≃ₜ X := (hhom f).homeomorph with heh
+  have hdim (y : (Limits.pullback f B.g : Scheme.{u})) :
       relativeDimension B.baseChange.dimensionFunction (pullback.snd f B.g) y =
         relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g).base y) :=
     (exists_flatPullbackWeight_eq B p hc hhom hmul f y).1
-  have hweight : ∀ y : (pullback f B.g : Scheme.{u}), ∃ n : ℕ,
+  have hweight : ∀ y : (Limits.pullback f B.g : Scheme.{u}), ∃ n : ℕ,
       flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g) (r + B.c) y =
         if relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g).base y) = r + B.c
           then (p : ℤ) ^ n else 0 := by
@@ -246,7 +246,7 @@ private theorem exists_pow_smul_mem_range [CompactSpace B.baseChange.S] {X : Sch
   obtain ⟨N, hN⟩ := (hzfin.image n).bddAbove
   set aFun : X → ℤ := fun w ↦ z.val (eh.symm w) * (p : ℤ) ^ (N + 1 - n (eh.symm w)) with haFun
   have haz (w : X) (hw : aFun w ≠ 0) : z.val (eh.symm w) ≠ 0 := left_ne_zero_of_mul hw
-  have hzdim (y : (pullback f B.g : Scheme.{u})) (hy : z.val y ≠ 0) :
+  have hzdim (y : (Limits.pullback f B.g : Scheme.{u})) (hy : z.val y ≠ 0) :
       relativeDimension B.base.dimensionFunction f ((pullback.fst f B.g).base y) = r := by
     have := (mem_cyclesOfDimension_iff_forall_point B.baseChange (pullback.snd f B.g)
       (r + B.c) z.val).mp z.property y hy
@@ -280,13 +280,13 @@ end Homeomorph
 component above an integral scheme locally of finite type over `k` is a nonzero power of the
 characteristic of `k`; this is Stacks 0H4F. -/
 private theorem componentMultiplicity_perfectClosure (k : Type u) [Field k] {W : Scheme.{u}}
-    (w : W ⟶ (perfectClosureBaseChangeSituation k).base.S) (hW : IsIntegral W)
+    (w : W ⟶ (perfectClosureBaseChangeSituation k).base.S) (hW : AlgebraicGeometry.IsIntegral W)
     (hwft : LocallyOfFiniteType w)
-    (ζ : genericPoints (pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) :
+    (ζ : genericPoints (Limits.pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) :
     componentMultiplicity
-        (𝟙 (pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) ζ ≠ 0 ∧
+        (𝟙 (Limits.pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) ζ ≠ 0 ∧
       ∃ n : ℕ, componentMultiplicity
-        (𝟙 (pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) ζ =
+        (𝟙 (Limits.pullback w (perfectClosureBaseChangeSituation k).g : Scheme.{u})) ζ =
           (ringChar k : ℤ) ^ n := by
   have := hW
   have := hwft
@@ -301,7 +301,7 @@ private theorem componentMultiplicity_perfectClosure (k : Type u) [Field k] {W :
 private theorem isHomeomorph_pullbackFst_perfectClosure (k : Type u) [Field k] {W : Scheme.{u}}
     (w : W ⟶ (perfectClosureBaseChangeSituation k).base.S) :
     IsHomeomorph (pullback.fst w (perfectClosureBaseChangeSituation k).g).base :=
-  isHomeomorph_pullbackFst_specMap_algebraMap k ↥(perfectClosure k (AlgebraicClosure k)) w
+  AlgebraicGeometry.isHomeomorph_pullbackFst_specMap_algebraMap k ↥(perfectClosure k (AlgebraicClosure k)) w
 
 /-- For an algebraic scheme `X` over a field `k`, the base-change homomorphism
 `Z_r(X) ⟶ Z_r(X_{k^perf})` to the perfect closure of `k` is injective. -/

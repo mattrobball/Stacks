@@ -74,13 +74,15 @@ below.
 * [Stacks Project, Tag 052B](https://stacks.math.columbia.edu/tag/052B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The conclusion of Stacks 0H3Z for one morphism `f : X ⟶ S`.** There is a finite descending
 chain of closed subschemes `S ⊇ S₀ ⊇ S₁ ⊇ ⋯ ⊇ S_t = ∅` of the base, recorded by the ascending
@@ -92,16 +94,16 @@ chain `I` of their ideal sheaves, such that
 
 where `S_i ∖ S_{i+1}` is the open subscheme of `S_i` on the complement of the support of
 `I (i+1)`. -/
-def HasFlatStratification {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+def HasFlatStratification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
   ∃ (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData),
     Stacks.Thickenings.IsThickening (I 0).subschemeι ∧
-    (∀ i, (I i).IsFiniteType) ∧
+    (∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i))) ∧
     (∀ i : Fin t, I i.castSucc ≤ I i.succ) ∧
     I (Fin.last t) = ⊤ ∧
     ∀ i : Fin t,
       let Z := I i.castSucc
       let U : Z.subscheme.Opens := Z.subschemeι ⁻¹ᵁ (I i.succ).support.compl
-      Flat (pullback.snd f (U.ι ≫ Z.subschemeι))
+      AlgebraicGeometry.Flat (pullback.snd f (U.ι ≫ Z.subschemeι))
 
 /-- **The statement of Stacks 0H3Z.** Every morphism of finite presentation between quasi-compact
 and quasi-separated schemes has a flat stratification of its base.
@@ -111,7 +113,7 @@ in the import graph; it is stated here as a `Prop` so that it can be carried as 
 hypothesis instead, as is done with `AlgebraicGeometry.StandardVCoveringHasPHRefinement` for
 Stacks 0ETR. -/
 def FinitePresentationHasFlatStratification : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace X] [QuasiSeparatedSpace X]
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace X] [QuasiSeparatedSpace X]
     [CompactSpace S] [QuasiSeparatedSpace S], FinitePresentation f → HasFlatStratification f
 
 /-- A flat morphism has a flat stratification: take `t = 1`, so that `S₀ = S` is cut out by the
@@ -120,11 +122,11 @@ flatness of the base change is flatness of `f` together with stability of flatne
 change.
 
 No finite presentation and no quasi-compactness is needed for this case. -/
-theorem HasFlatStratification.of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] :
+theorem HasFlatStratification.of_flat {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] :
     HasFlatStratification f := by
   refine ⟨1, ![⊥, ⊤],
     (Scheme.IdealSheafData.isThickening_subschemeι_iff (⊥ : S.IdealSheafData)).mpr
-      Scheme.IdealSheafData.support_bot, ?_, ?_, rfl, ?_⟩
+      AlgebraicGeometry.Scheme.IdealSheafData.support_bot, ?_, ?_, rfl, ?_⟩
   · intro i
     fin_cases i
     · exact fun _ ↦ Submodule.fg_bot
@@ -133,8 +135,9 @@ theorem HasFlatStratification.of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] 
     fin_cases i
     simp
   · intro i
-    exact MorphismProperty.of_isPullback (P := @Flat) (IsPullback.of_hasPullback f _) ‹Flat f›
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) (IsPullback.of_hasPullback f _) ‹AlgebraicGeometry.Flat f›
 
 end AlgebraicGeometry
 
 end
+end Stacks

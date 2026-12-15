@@ -84,7 +84,7 @@ homomorphism of graded rings.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.SheafOfModules (dgaCohomology hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (dgaCohomology hodgeCohomologyComponent)
 open scoped Stacks.StandardDerivedModel
 
 universe u
@@ -247,7 +247,7 @@ section DGA
 /-- `hodgeDgaEquiv` commutes with reading a class in an equal degree. -/
 theorem hodgeDgaEquiv_eqToHom {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
     {φ : A ⟶ X.sheaf}
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (B : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
       (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
     {n n' : ℤ} (h : n = n') (x : dgaCohomology (hodgeDGA B) n) :
@@ -261,7 +261,7 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 /-- `hodgeDgaEquiv` carries the pullback `f^*` on the cohomology of the Hodge complexes to the
 pullback on `H^m_{Hodge}`. -/
 theorem hodgeDgaEquiv_hodgeDgaPullback (m : ℤ)
-    (a : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) m) :
+    (a : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) m) :
     hodgeDgaEquiv (formsAlgebras (f ≫ g)) m (hodgeDgaPullback f g m a) =
       hodgePiecePullback f (f ≫ g) g (𝟙 S) (Category.comp_id _).symm m
         (hodgeDgaEquiv (formsAlgebras g) m a) :=
@@ -270,12 +270,12 @@ theorem hodgeDgaEquiv_hodgeDgaPullback (m : ℤ)
 /-- **`hodgeDgaEquiv` carries `(a_i) ↦ ∑ ξ_i ∪ f^*a_i` on the cohomology of the Hodge complexes
 to the same map on `H^*_{Hodge}`.** -/
 theorem hodgeDgaEquiv_sum_dgaCohomologyCup {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
-    (a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
+    (ξ : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ)
+    (a : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i)) :
     hodgeDgaEquiv (formsAlgebras (f ≫ g)) k
-        (∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+        (∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
+          (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
             (ξ i) (hodgeDgaPullback f g (k - n i) (a i)))) =
       hodgeLerayHirschSum f g (f ≫ g) (Category.comp_id _).symm n
         (fun i => hodgeDgaEquiv (formsAlgebras (f ≫ g)) (n i) (ξ i)) k
@@ -291,12 +291,12 @@ theorem hodgeDgaEquiv_sum_dgaCohomologyCup {N : ℕ} (n : Fin N → ℕ)
 /-- **`(a_i) ↦ ∑ ξ_i ∪ f^*a_i` is bijective on the cohomology of the Hodge complexes if and only
 if it is so on `H^*_{Hodge}`**, for the classes `ξ_i` read through `hodgeDgaEquiv`. -/
 theorem bijective_sum_dgaCohomologyCup_iff {N : ℕ} (n : Fin N → ℕ)
-    (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
+    (ξ : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ)) (k : ℤ) :
     Function.Bijective
-        (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+        (fun a : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
           ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA
-              (Scheme.Hom.deRhamAlgebras (f ≫ g)))) (add_sub_cancel (n i : ℤ) k))).hom
-            (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))) (add_sub_cancel (n i : ℤ) k))).hom
+            (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
               (ξ i) (hodgeDgaPullback f g (k - n i) (a i)))) ↔
       Function.Bijective (hodgeLerayHirschSum f g (f ≫ g) (Category.comp_id _).symm n
         (fun i => hodgeDgaEquiv (formsAlgebras (f ≫ g)) (n i) (ξ i)) k) := by
@@ -312,7 +312,7 @@ end DGA
 section Grade
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier)
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
   {K : Type*} [CommRing K]
@@ -410,7 +410,7 @@ open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 open Stacks.ProjectiveBundleDeRham (projectiveTwistOne isInvertible_projectiveTwistOne)
 open Stacks.SheafOfModules (pullbackPicardHom pullbackPicardHom_comp_apply)
 open Stacks.WeilCohomology (picardClassOf)
-open AlgebraicGeometry.DeRhamLerayHirsch (restrictBase_w restrict_w)
+open _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch (restrictBase_w restrict_w)
 
 variable {k : Type u} [Field k]
 
@@ -602,7 +602,7 @@ theorem bijective_degreewiseMap_hodgeBundleClass_of_trivial
     (Category.comp_id _).symm (specScalars k) (hodgeBundleClass s E) (hodgeBundleClass_mem s E)
     (r + 1) n).2 ?_
   let ξd : ∀ i : Fin (r + 1), dgaCohomology
-      (hodgeDGA (Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ s)))
+      (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (Stacks.Chow.bundleProj E ≫ s)))
       ((2 * (i : ℕ) : ℕ) : ℤ) := fun i =>
     (hodgeDgaEquiv (formsAlgebras (Stacks.Chow.bundleProj E ≫ s)) _).symm
       ((hodgeBundleClass s E ^ (i : ℕ)) ((2 * (i : ℕ) : ℕ) : ℤ))

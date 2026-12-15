@@ -46,15 +46,17 @@ coefficients of Tag 0DV5, so the invariants appear lifted by `ModuleCat.uliftFun
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.GroupCohomology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.GroupCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type*} [Category* A] {A' : Type*} [Category* A'] (U : A ⥤ A')
   [HasLimitsOfSize.{u, u} A] [HasLimitsOfSize.{u, u} A']
   [(topology B S hS).HasSheafCompose U] [S.smallEtaleTopology.HasSheafCompose U]
@@ -66,7 +68,7 @@ gives the square for their functors. -/
 def sheafEquivSheafComposeIso :
     (sheafEquiv B S hS A).functor ⋙ sheafCompose S.smallEtaleTopology U ≅
       sheafCompose (topology B S hS) U ⋙ (sheafEquiv B S hS A').functor :=
-  Equivalence.conjugateSquare (sheafEquiv B S hS A).symm (sheafEquiv B S hS A').symm
+  CategoryTheory.Equivalence.conjugateSquare (sheafEquiv B S hS A).symm (sheafEquiv B S hS A').symm
     (Iso.refl _)
 
 end SmallEtale
@@ -139,7 +141,7 @@ def etaleModuleInverseImageUliftIso :
       (CostructuredArrow (Stacks.EtaleCohomology.smallEtaleBaseChange g.hom).op Z)
       (ModuleCat.uliftFunctor.{r, u + 1} Λ) :=
     preservesColimitsOfShape_costructuredArrow_moduleUliftFunctor.{r} g.hom Λ
-  (Stacks.EtaleCohomology.smallEtaleBaseChange g.hom).sheafPullbackSheafComposeNatIso
+  (CategoryTheory.Functor.sheafPullbackSheafComposeNatIso (Stacks.EtaleCohomology.smallEtaleBaseChange g.hom))
     (ModuleCat.{u + 1} Λ) X.obj.smallEtaleTopology Y.obj.smallEtaleTopology
     (ModuleCat.uliftFunctor.{r, u + 1} Λ)
 
@@ -157,7 +159,7 @@ def representationSheafPullbackIso :
         (y.map g.hom) Λ).inverse ⋙ ObjectProperty.ι _)
       (etaleModuleInverseImageUliftIso B g Λ ≪≫
         Functor.isoWhiskerRight (etaleSiteSheafPullbackModuleIsoSheafPullback B g Λ).symm _) ≪≫
-    Functor.isoWhiskerRight (Equivalence.conjugateSquare
+    Functor.isoWhiskerRight (CategoryTheory.Equivalence.conjugateSquare
         (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X (y.map g.hom) Λ)
         (finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ)
         (Classical.choice
@@ -188,7 +190,7 @@ end Pullback
 section Geometric
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Λ : Type r) [Ring Λ]
-  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K]
+  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K]
   [Algebra k K] (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
@@ -225,3 +227,4 @@ def geometricGlobalSectionsIsoInvariants :
 end Geometric
 
 end AlgebraicGeometry
+end Stacks

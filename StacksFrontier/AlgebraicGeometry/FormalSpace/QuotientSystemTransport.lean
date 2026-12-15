@@ -48,15 +48,17 @@ and this is bookkeeping around it rather than a numbered statement of the source
 * [Stacks Project, Tag 0AN9](https://stacks.math.columbia.edu/tag/0AN9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A A' : Type u} [CommRing A] [TopologicalSpace A] [CommRing A'] [TopologicalSpace A']
 
 section Transport
@@ -97,13 +99,13 @@ weak ideals of definition correspond under preimage, and the quotient stages are
 rings, so their spectra are isomorphic schemes carrying the same structure morphism to `S`. -/
 def quotientSystemOfRingEquiv (D : QuotientSystem B S hS A) : QuotientSystem B S hS A' where
   inSite J := by
-    have hiso : Spec (.of (A' ⧸ J.val)) ≅
-        Spec (.of (A ⧸ (weakIdealComapOfRingEquiv e he he' J).val)) :=
-      Scheme.Spec.mapIso (quotientEquivOfRingEquiv e he he' J).toCommRingCatIso.op
-    have hsize : (Spec (.of (A ⧸ (weakIdealComapOfRingEquiv e he he' J).val))).size < B.cutoff :=
+    have hiso : AlgebraicGeometry.Spec (.of (A' ⧸ J.val)) ≅
+        AlgebraicGeometry.Spec (.of (A ⧸ (weakIdealComapOfRingEquiv e he he' J).val)) :=
+      AlgebraicGeometry.Scheme.Spec.mapIso (quotientEquivOfRingEquiv e he he' J).toCommRingCatIso.op
+    have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A ⧸ (weakIdealComapOfRingEquiv e he he' J).val)))) < B.cutoff :=
       D.inSite _
     rwa [← Scheme.size_congr hiso] at hsize
-  overS J := Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
+  overS J := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
     D.overS (weakIdealComapOfRingEquiv e he he' J)
   compatible J L h := by
     have hc : (weakIdealComapOfRingEquiv e he he' J).val ≤
@@ -119,29 +121,29 @@ def quotientSystemOfRingEquiv (D : QuotientSystem B S hS A) : QuotientSystem B S
         CommRingCat.ofHom (Ideal.Quotient.factor hc) ≫
           CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom :=
       CommRingCat.hom_ext hring
-    have hfac : Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
-          Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) =
-        Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc)) := by
-      have e1 := Spec.map_comp
+    have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc)) := by
+      have e1 := AlgebraicGeometry.Spec.map_comp
         (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom)
         (CommRingCat.ofHom (Ideal.Quotient.factor h))
-      have e2 := Spec.map_comp (CommRingCat.ofHom (Ideal.Quotient.factor hc))
+      have e2 := AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (Ideal.Quotient.factor hc))
         (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom)
-      exact e1.symm.trans ((congrArg (fun f ↦ Spec.map f) hcr).trans e2)
-    calc Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
-            Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
+      exact e1.symm.trans ((congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr).trans e2)
+    calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
             D.overS (weakIdealComapOfRingEquiv e he he' J)
-        = (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
-            Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom)) ≫
+        = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom)) ≫
             D.overS (weakIdealComapOfRingEquiv e he he' J) := (Category.assoc _ _ _).symm
-      _ = (Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc))) ≫
+      _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc))) ≫
             D.overS (weakIdealComapOfRingEquiv e he he' J) := by rw [hfac]
-      _ = Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc)) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hc)) ≫
             D.overS (weakIdealComapOfRingEquiv e he he' J) := Category.assoc _ _ _
-      _ = Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' L).toRingHom) ≫
             D.overS (weakIdealComapOfRingEquiv e he he' L) := by
           rw [D.compatible _ _ hc]
 
@@ -152,7 +154,7 @@ def quotientSystemOfRingEquiv (D : QuotientSystem B S hS A) : QuotientSystem B S
 theorem overS_quotientSystemOfRingEquiv (D : QuotientSystem B S hS A)
     (J : { I : Ideal A' // TopologicalRing.IsWeakIdealOfDefinition I }) :
     (quotientSystemOfRingEquiv B S hS e he he' D).overS J =
-      Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) ≫
         D.overS (weakIdealComapOfRingEquiv e he he' J) := rfl
 
 /-- The isomorphism itself, as a continuous homomorphism over `S` to the transported system. -/
@@ -170,10 +172,10 @@ def continuousHomOfRingEquiv (D : QuotientSystem B S hS A) :
         CommRingCat.ofHom (Ideal.Quotient.factor h) ≫
           CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' K).toRingHom :=
       CommRingCat.hom_ext hring
-    have h2 : Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (e : A →+* A') h)) =
-        Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' K).toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) :=
-      (congrArg (fun f ↦ Spec.map f) hcr).trans (Spec.map_comp _ _)
+    have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (e : A →+* A') h)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' K).toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) :=
+      (congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr).trans (AlgebraicGeometry.Spec.map_comp _ _)
     rw [overS_quotientSystemOfRingEquiv, h2, Category.assoc, D.compatible J _ h]
 
 /-- The ring homomorphism underlying `continuousHomOfRingEquiv` is `e`. -/
@@ -203,10 +205,10 @@ def continuousHomOfRingEquivSymm (D : QuotientSystem B S hS A) :
           CommRingCat.ofHom (Ideal.quotientMap K.val (e.symm : A' →+* A) h) =
         CommRingCat.ofHom (Ideal.Quotient.factor hle) :=
       CommRingCat.hom_ext hring
-    have h2 : Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (e.symm : A' →+* A) h)) ≫
-          Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) :=
-      (Spec.map_comp _ _).symm.trans (congrArg (fun f ↦ Spec.map f) hcr)
+    have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (e.symm : A' →+* A) h)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientEquivOfRingEquiv e he he' J).toRingHom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) :=
+      (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr)
     rw [overS_quotientSystemOfRingEquiv, ← Category.assoc, h2, D.compatible _ K hle]
 
 /-- The ring homomorphism underlying `continuousHomOfRingEquivSymm` is `e.symm`. -/
@@ -219,3 +221,4 @@ end Transport
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -88,13 +88,15 @@ idempotent with a right inverse is the identity.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Descent data for schemes relative to a single morphism `f : X ⟶ S`: a scheme `V` over
 `X` together with an isomorphism `V ×_S X ≅ X ×_S V` of schemes over `X ×_S X` satisfying the
@@ -131,8 +133,8 @@ abbrev transitionPullbackIso (D : DescentDatum f) :
 
 /-- The cocycle condition on `X ×_S X ×_S X`. -/
 lemma cocycle_triangle (D : DescentDatum f) :
-    prod.map D.transition.hom.left (𝟙 (Over.mk f)) ≫ prodMapLastTwo D.transition.hom.left =
-      prodMapFirstThird D.transition.hom.left :=
+    prod.map D.transition.hom.left (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo D.transition.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird D.transition.hom.left :=
   D.cocycle () () ()
 
 /-- A descent datum relative to `f : X ⟶ S` from the data the definition asks for: a scheme
@@ -140,8 +142,8 @@ lemma cocycle_triangle (D : DescentDatum f) :
 abbrev mk' (V : Over X)
     (φ : Over.mk (prod.map (structureMap f V) (𝟙 (Over.mk f))) ≅
       Over.mk (prod.map (𝟙 (Over.mk f)) (structureMap f V)))
-    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ.hom.left =
-      prodMapFirstThird φ.hom.left) : DescentDatum f where
+    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird φ.hom.left) : DescentDatum f where
   obj _ := V
   gluing _ _ := φ
   cocycle _ _ _ := cocycle
@@ -151,16 +153,16 @@ abbrev mk' (V : Over X)
 lemma mk'_over (V : Over X)
     (φ : Over.mk (prod.map (structureMap f V) (𝟙 (Over.mk f))) ≅
       Over.mk (prod.map (𝟙 (Over.mk f)) (structureMap f V)))
-    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ.hom.left =
-      prodMapFirstThird φ.hom.left) : (mk' V φ cocycle).over = V := rfl
+    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird φ.hom.left) : (mk' V φ cocycle).over = V := rfl
 
 /-- The gluing isomorphism of a descent datum assembled by `mk'` is the given one. -/
 @[simp]
 lemma mk'_transition (V : Over X)
     (φ : Over.mk (prod.map (structureMap f V) (𝟙 (Over.mk f))) ≅
       Over.mk (prod.map (𝟙 (Over.mk f)) (structureMap f V)))
-    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ.hom.left =
-      prodMapFirstThird φ.hom.left) : (mk' V φ cocycle).transition = φ := rfl
+    (cocycle : prod.map φ.hom.left (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird φ.hom.left) : (mk' V φ cocycle).transition = φ := rfl
 
 /-- The underlying `X`-scheme of a descent datum, as a functor. -/
 abbrev forget (f : X ⟶ S) : DescentDatum f ⥤ Over X :=
@@ -225,7 +227,7 @@ lemma diagHom_idem (D : DescentDatum f) : D.diagHom ≫ D.diagHom = D.diagHom :=
       D.diagHom := by
     have h := congrArg (fun g ↦ prod.lift (diagLeft f D.over) (structureMap f D.over) ≫ g ≫
       (prod.snd : _ ⟶ (Over.map f).obj D.over)) (D.cocycle () () ())
-    simp only [prodMapLastTwo, prodMapFirstThird, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom] at h
     simpa [prod.comp_lift, prod.comp_lift_assoc] using h
   calc D.diagHom ≫ D.diagHom
@@ -286,3 +288,4 @@ theorem diagonalTransition_eq_id (D : DescentDatum f) :
 end DescentDatum
 
 end AlgebraicGeometry
+end Stacks

@@ -65,22 +65,24 @@ there, by `AlgebraicGeometry.SheafOfModules.ofComorphism`.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S), part (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Sites
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- The structure morphism of an object of the small étale site is étale.  This is
 `AlgebraicGeometry.SmallEtale.etale_structureMorphism` at the spelling
 `AlgebraicGeometry.SmallEtale.objHom` of that morphism, which is the spelling the
 pullback-sections presheaf of Stacks 03DS is indexed by. -/
-public instance etale_objHom (V : SmallEtale B X hX) : Etale (objHom B X hX V) := V.property
+public instance etale_objHom (V : SmallEtale B X hX) : AlgebraicGeometry.Etale (objHom B X hX V) := V.property
 
 /-- The constant presheaf of commutative rings `ℤ` on the small étale site of `X`. -/
 public noncomputable def siteConstIntPresheaf : (SmallEtale B X hX)ᵒᵖ ⥤ CommRingCat.{u} :=
@@ -147,12 +149,12 @@ This is the hypothesis `hD` of
 public theorem associatedSectionsDerivation_pullbackSection_eq_zero (W : Y.Opens) (b : Γ(Y, W)) :
     (associatedSectionsDerivation B hX f).d (pullbackSection B hX f W b) = 0 := by
   have hι : (⊤ : (f ⁻¹ᵁ W).toScheme.Opens) ≤ (f ⁻¹ᵁ W).ι ⁻¹ᵁ (f ⁻¹ᵁ W) := by
-    simp [Scheme.Opens.ι_preimage_self]
+    simp [AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
   refine Eq.trans ?_ (etaleAssociatedDerivation_appLE_eq_zero f (f ⁻¹ᵁ W).ι W hι b)
   refine congrArg (etaleAssociatedDerivation f (f ⁻¹ᵁ W).ι) ?_
-  change ((Scheme.Opens.topIso (f ⁻¹ᵁ W)).inv).hom ((Scheme.Hom.app f W).hom b) = _
+  change ((AlgebraicGeometry.Scheme.Opens.topIso (f ⁻¹ᵁ W)).inv).hom ((AlgebraicGeometry.Scheme.Hom.app f W).hom b) = _
   rw [← Scheme.Opens.ι_appLE_top (f ⁻¹ᵁ W) hι, ← ConcreteCategory.comp_apply,
-    ← Scheme.Hom.appLE_eq_app, Scheme.Hom.appLE_comp_appLE]
+    ← AlgebraicGeometry.Scheme.Hom.appLE_eq_app, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
 
 /-- **The derivation `d^a : 𝒪_{X_étale} ⟶ (Ω_{X/Y})^a` of Stacks 04CS.**  The derivation data
 of `AlgebraicGeometry.SmallEtale.associatedSectionsDerivation`, carried from the sections form
@@ -175,3 +177,4 @@ public theorem associatedDerivation_pullbackSection_eq_zero (W : Y.Opens) (b : �
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

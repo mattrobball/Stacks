@@ -133,12 +133,14 @@ written out explicitly below.
 * [Stacks Project, Tag 0AYS](https://stacks.math.columbia.edu/tag/0AYS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -164,8 +166,8 @@ sequence is elaborated against the locally small derived categories, while the w
 the front of instance search. Consumers that can see both discharge the hypothesis by
 `exact`, as `AlgebraicGeometry.eulerCharacteristic_eq_finsum_higherDirectImage` does. -/
 public def CohomologyFiniteDimensionalOverField : Prop :=
-  ∀ (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)), IsProper f →
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → ∀ n : ℕ,
+  ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.IsProper f →
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → ∀ n : ℕ,
       FiniteDimensional k (cohomologyOverField k f F n)
 
 /-- **[Stacks, Tag 02O6] over a field base has to be checked in only finitely many degrees.**
@@ -175,10 +177,10 @@ degree: from `t(X)` on the cohomology vanishes, by
 `AlgebraicGeometry.isZero_cohomologyOverField_of_affineCoverNum_le`, and a subsingleton module
 is finite-dimensional. -/
 public theorem finiteDimensional_cohomologyOverField_of_forall_lt (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [F.IsQuasicoherent]
-    (h : ∀ n < X.affineCoverNum ⊤, FiniteDimensional k (cohomologyOverField k f F n)) (n : ℕ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) [F.IsQuasicoherent]
+    (h : ∀ n < (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤, FiniteDimensional k (cohomologyOverField k f F n)) (n : ℕ) :
     FiniteDimensional k (cohomologyOverField k f F n) := by
-  rcases lt_or_ge n (X.affineCoverNum ⊤) with hn | hn
+  rcases lt_or_ge n ((AlgebraicGeometry.Scheme.affineCoverNum X) ⊤) with hn | hn
   · exact h n hn
   · have : Subsingleton (cohomologyOverField k f F n) := ModuleCat.subsingleton_of_isZero
       (isZero_cohomologyOverField_of_affineCoverNum_le k f F n hn)
@@ -203,8 +205,8 @@ hypothesis is that tag for the single scheme at hand and which is therefore the 
 statement of the two; `AlgebraicGeometry.CohomologyFiniteDimensionalOverField.on` derives this
 form from it. -/
 public theorem curveDegree_add_of_shortExact
-    (hfin : CohomologyFiniteDimensionalOverField.{u}) (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+    (hfin : CohomologyFiniteDimensionalOverField.{u}) (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (r₁ r₂ r₃ : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ r₂]
@@ -223,16 +225,16 @@ degree.
 
 This is the content of `AlgebraicGeometry.CohomologyFiniteDimensionalOverField` for the one
 morphism `f` instead of for every proper scheme over every field at once. -/
-public def CohomologyFiniteDimensionalOverFieldOn (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] : Prop :=
-  ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → ∀ n : ℕ,
+public def CohomologyFiniteDimensionalOverFieldOn (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] : Prop :=
+  ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → ∀ n : ℕ,
     FiniteDimensional k (cohomologyOverField k f F n)
 
 /-- [Stacks, Tag 02O6] over a field base, in the form quantified over all fields and all proper
 schemes, gives its form at each individual scheme proper over a field. -/
 public theorem CohomologyFiniteDimensionalOverField.on
-    (hfin : CohomologyFiniteDimensionalOverField.{u}) (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] : CohomologyFiniteDimensionalOverFieldOn k f :=
+    (hfin : CohomologyFiniteDimensionalOverField.{u}) (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] : CohomologyFiniteDimensionalOverFieldOn k f :=
   fun F hF n => hfin k X f inferInstance F hF n
 
 /-- **Additivity of the degree along a short exact sequence.** For a short exact sequence
@@ -250,7 +252,7 @@ this theorem to
 `AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper`. -/
 @[stacks 0AYS "deg(ℰ₂) = deg(ℰ₁) + deg(ℰ₃); `hfin` is [Stacks, Tag 02O6] for `X`"]
 public theorem curveDegree_add_of_shortExact_of_cohomologyFiniteDimensional (k : Type u)
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hfin : CohomologyFiniteDimensionalOverFieldOn k f) (hdim : topologicalKrullDim X ≤ 1)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (r₁ r₂ r₃ : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
@@ -265,3 +267,4 @@ public theorem curveDegree_add_of_shortExact_of_cohomologyFiniteDimensional (k :
 end AlgebraicGeometry
 
 end
+end Stacks

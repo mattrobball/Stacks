@@ -31,6 +31,7 @@ thickenings of schemes, compatible with a morphism of the reductions, is a morph
   schemes; its underlying morphism of sheafed spaces is `φ` by `rfl`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -38,6 +39,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of a commutative ring whose image along `eqToHom` is a unit is a unit. -/
 theorem isUnit_of_isUnit_eqToHom_hom {R S : CommRingCat.{u}} (e : R = S) (a : R)
@@ -46,8 +48,9 @@ theorem isUnit_of_isUnit_eqToHom_hom {R S : CommRingCat.{u}} (e : R = S) (a : R)
   simpa using ha
 
 namespace LocallyRingedSpace
+open scoped _root_.AlgebraicGeometry.LocallyRingedSpace
 
-variable {X X' Y Y' : LocallyRingedSpace.{u}} (iX : X ⟶ X') (iY : Y ⟶ Y') (g : X ⟶ Y)
+variable {X X' Y Y' : AlgebraicGeometry.LocallyRingedSpace.{u}} (iX : X ⟶ X') (iY : Y ⟶ Y') (g : X ⟶ Y)
   (φ : X'.toSheafedSpace ⟶ Y'.toSheafedSpace)
 
 /-- **A morphism of sheafed spaces lying over a morphism of locally ringed spaces through a map
@@ -59,8 +62,8 @@ theorem isLocalHom_stalkMap_of_comp_eq
     (hsurj : Function.Surjective iX.base) (x' : X') :
     IsLocalHom (φ.hom.stalkMap x').hom := by
   obtain ⟨x, rfl⟩ := hsurj x'
-  have hcomp := PresheafedSpace.stalkMap.congr_hom _ _ h x
-  rw [PresheafedSpace.stalkMap.comp, PresheafedSpace.stalkMap.comp] at hcomp
+  have hcomp := AlgebraicGeometry.PresheafedSpace.stalkMap.congr_hom _ _ h x
+  rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp, AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at hcomp
   refine ⟨fun a ha => ?_⟩
   have h1 : IsUnit ((φ.hom.stalkMap (iX.base x) ≫ iX.toHom.stalkMap x).hom a) :=
     ha.map (iX.toHom.stalkMap x).hom
@@ -74,7 +77,7 @@ theorem isLocalHom_stalkMap_of_comp_eq
 /-- `φ` as a morphism of locally ringed spaces. -/
 def homOfCompEq (h : iX.toHom ≫ φ.hom = g.toHom ≫ iY.toHom)
     (hsurj : Function.Surjective iX.base) : X' ⟶ Y' :=
-  homMk φ (isLocalHom_stalkMap_of_comp_eq iX iY g φ h hsurj)
+  AlgebraicGeometry.LocallyRingedSpace.homMk φ (isLocalHom_stalkMap_of_comp_eq iX iY g φ h hsurj)
 
 /-- The underlying morphism of sheafed spaces of `homOfCompEq` is `φ`. -/
 @[simp]
@@ -85,8 +88,9 @@ theorem homOfCompEq_toHom (h : iX.toHom ≫ φ.hom = g.toHom ≫ iY.toHom)
 end LocallyRingedSpace
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X X' Y Y' : Scheme.{u}} (iX : X ⟶ X') (iY : Y ⟶ Y') (g : X ⟶ Y)
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (iX : X ⟶ X') (iY : Y ⟶ Y') (g : X ⟶ Y)
   (φ : X'.toSheafedSpace ⟶ Y'.toSheafedSpace)
 
 /-- **A morphism of ringed spaces between schemes, lying over a morphism of schemes through a
@@ -110,3 +114,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

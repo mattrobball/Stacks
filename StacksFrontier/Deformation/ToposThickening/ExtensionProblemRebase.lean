@@ -34,10 +34,11 @@ base ring `f⁻¹𝒪_{Spec A}` is the same for every thickening (the `07YZ` rou
 * [Stacks Project, Tag 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂
@@ -381,3 +382,4 @@ theorem nonempty_rebase_iff :
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

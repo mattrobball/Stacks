@@ -68,17 +68,19 @@ and exceed the heartbeat limit there.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-! ### Functoriality of the geometric stalk -/
@@ -259,3 +261,4 @@ end Stalkwise
 end AlgebraicGeometry.Space
 
 end
+end Stacks

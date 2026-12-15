@@ -42,9 +42,10 @@ sections of `F` over the pro-étale objects of `S` receiving a map from `W` over
 * [Stacks Project, Tag 0F64](https://stacks.math.columbia.edu/tag/0F64)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -87,7 +88,7 @@ private lemma lan_preservesFiniteProducts
 private lemma finite_coproduct_size (B : BigProetaleSite.{u})
     {ι : Type} [Finite ι] (X : ι → Scheme.{u}) (hX : ∀ i, B.Contains (X i)) :
     B.Contains (∐ X) := by
-  change (∐ X).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (∐ X)) < B.cutoff
   rw [← Scheme.size_congr (Sigma.reindex (Equiv.ulift : ULift.{u} ι ≃ ι) X)]
   exact Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
     Cardinal.mk_le_aleph0 _ (fun i ↦ hX i.down)
@@ -181,7 +182,7 @@ private lemma small_sheaf_bijective_restriction (B : BigProetaleSite.{u})
     (ho : ∀ i, IsOpenImmersion ((SmallProetale.toScheme B T.obj T.property).map (a i)))
     (hc : ∀ x : (SmallProetale.toScheme B T.obj T.property).obj W,
       ∃ i, x ∈ Set.range ((SmallProetale.toScheme B T.obj T.property).map (a i)))
-    (hd : Pairwise fun i j ↦ Disjoint
+    (hd : _root_.Pairwise fun i j ↦ Disjoint
       (Set.range ((SmallProetale.toScheme B T.obj T.property).map (a i)))
       (Set.range ((SmallProetale.toScheme B T.obj T.property).map (a j)))) :
     Function.Bijective (fun t : F.obj.obj (op W) ↦ fun i ↦ F.obj.map (a i).op t) := by
@@ -273,7 +274,7 @@ private def small_isColimit_of_disjoint_cover (B : BigProetaleSite.{u})
     (ho : ∀ i, IsOpenImmersion ((SmallProetale.toScheme B T.obj T.property).map (a i)))
     (hc : ∀ x : (SmallProetale.toScheme B T.obj T.property).obj W,
       ∃ i, x ∈ Set.range ((SmallProetale.toScheme B T.obj T.property).map (a i)))
-    (hd : Pairwise fun i j ↦ Disjoint
+    (hd : _root_.Pairwise fun i j ↦ Disjoint
       (Set.range ((SmallProetale.toScheme B T.obj T.property).map (a i)))
       (Set.range ((SmallProetale.toScheme B T.obj T.property).map (a j)))) :
     IsColimit (Cofan.mk W a) := by
@@ -284,7 +285,7 @@ private def small_isColimit_of_disjoint_cover (B : BigProetaleSite.{u})
     ext x
     simpa only [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion,
       TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true, Scheme.Hom.coe_opensRange] using hc x
-  have hdisj : Pairwise fun i j ↦ Disjoint (H.map (a i)).opensRange (H.map (a j)).opensRange :=
+  have hdisj : _root_.Pairwise fun i j ↦ Disjoint (H.map (a i)).opensRange (H.map (a j)).opensRange :=
     fun _ _ hij ↦ TopologicalSpace.Opens.coe_disjoint.mp (hd hij)
   exact isColimitOfReflects H ((Cofan.isColimitMapCoconeEquiv H X (Cofan.mk W a)).symm
     (nonempty_isColimit_cofanMk_of (fun i ↦ H.map (a i)) hcov hdisj).some)
@@ -309,10 +310,10 @@ private lemma bijective_restriction_of_preservesProduct
 
 private lemma weaklyContractible_of_smallProetale
     (W : SmallProetale B T.obj T.property)
-    (hW : (SmallProetale.topology B T.obj T.property).IsWeaklyContractible W) :
-    B.topology.IsWeaklyContractible
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B T.obj T.property) W)) :
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology
       ((BigProetaleOver.forget B T.obj T.property).obj
-        ((SmallProetale.inclusion B T.obj T.property).obj W)) := by
+        ((SmallProetale.inclusion B T.obj T.property).obj W))) := by
   let C := SmallProetale B T.obj T.property
   let D := BigProetaleOver B T.obj T.property
   let J := SmallProetale.topology B T.obj T.property
@@ -354,7 +355,7 @@ private lemma weaklyContractible_of_smallProetale
 private lemma clopenRefinements_of_smallProetale
     (W : SmallProetale B T.obj T.property)
     [IsAffine ((SmallProetale.toScheme B T.obj T.property).obj W)]
-    (hW : (SmallProetale.topology B T.obj T.property).IsWeaklyContractible W) :
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B T.obj T.property) W)) :
     ∀ (R : Sieve ((BigProetaleOver.forget B T.obj T.property).obj
       ((SmallProetale.inclusion B T.obj T.property).obj W))),
       R ∈ B.topology _ →
@@ -377,7 +378,7 @@ private lemma clopenRefinements_of_smallProetale
 private lemma smallSite_cover_has_clopen_refinement
     (W : SmallProetale B T.obj T.property)
     [IsAffine ((SmallProetale.toScheme B T.obj T.property).obj W)]
-    (hW : (SmallProetale.topology B T.obj T.property).IsWeaklyContractible W)
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B T.obj T.property) W))
     {R : Sieve W} (hR : R ∈ SmallProetale.topology B T.obj T.property W) :
     ∃ (n : ℕ) (U : Fin n → SmallProetale B T.obj T.property)
       (a : ∀ i, U i ⟶ W),
@@ -446,7 +447,7 @@ private lemma bijective_toSheafify_small_of_affine_weaklyContractible
     [PreservesFiniteProducts P]
     (W : SmallProetale B T.obj T.property)
     [IsAffine ((SmallProetale.toScheme B T.obj T.property).obj W)]
-    (hW : (SmallProetale.topology B T.obj T.property).IsWeaklyContractible W) :
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B T.obj T.property) W)) :
     Function.Bijective ((toSheafify (SmallProetale.topology B T.obj T.property) P).app
       (op W)) := by
   let J := SmallProetale.topology B T.obj T.property
@@ -516,7 +517,7 @@ public theorem bijective_smallInverseImageColimitMap
     (F : Sheaf (SmallProetale.topology B S.obj S.property) (Type (u + 1)))
     (W : SmallProetale B T.obj T.property)
     [IsAffine ((SmallProetale.toScheme B T.obj T.property).obj W)]
-    (hW : (SmallProetale.topology B T.obj T.property).IsWeaklyContractible W) :
+    (hW : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B T.obj T.property) W)) :
     Function.Bijective (smallInverseImageColimitMap B T S f F W) := by
   let G := smallProetaleBaseChange B T S f
   have : HasFiniteCoproducts (SmallProetale B S.obj S.property) :=
@@ -546,3 +547,4 @@ public theorem bijective_smallInverseImageColimitMap
 end AlgebraicGeometry.ProEtale.ProetaleComparison
 
 end
+end Stacks

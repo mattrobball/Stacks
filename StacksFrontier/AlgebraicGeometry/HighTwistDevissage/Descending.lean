@@ -82,7 +82,7 @@ universe v v' u u'
 
 namespace Stacks.HighTwistDevissage
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} B]
   [Preadditive B]
@@ -91,7 +91,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} 
 `0 → X₁ → X₂ → X₃ → 0`, if `Dⁿ(X₂)` and `Dⁿ⁺¹(X₁)` both vanish then so does `Dⁿ(X₃)`: the
 connecting morphism `δ : Dⁿ(X₃) ⟶ Dⁿ⁺¹(X₁)` is a monomorphism because the map it follows is
 zero, and it is itself zero because its target is. -/
-theorem isZero_obj_of_shortExact_of_isZero (D : DeltaFunctor A B) {S : ShortComplex A}
+theorem isZero_obj_of_shortExact_of_isZero (D : CategoryTheory.DeltaFunctor A B) {S : ShortComplex A}
     (hS : S.ShortExact) (n : ℕ) (h₂ : IsZero ((D.functor n).obj S.X₂))
     (h₁ : IsZero ((D.functor (n + 1)).obj S.X₁)) :
     IsZero ((D.functor n).obj S.X₃) :=
@@ -105,7 +105,7 @@ vanishes in every degree `p ≥ 1` with `e < p + k`, by induction on `k`.
 For `k = 0` this is the hypothesis `hbound`. The induction step uses the short exact sequence
 supplied by `step` together with `isZero_obj_of_shortExact_of_isZero`, applying the inductive
 hypothesis one degree higher, where the budget `k` suffices. -/
-theorem isZero_obj_of_descending_devissage_of_lt (D : DeltaFunctor A B) (P : A → Prop) (e : ℕ)
+theorem isZero_obj_of_descending_devissage_of_lt (D : CategoryTheory.DeltaFunctor A B) (P : A → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ X : A, P X → IsZero ((D.functor p).obj X))
     (step : ∀ X : A, P X → ∃ S : ShortComplex A, S.ShortExact ∧ S.X₃ = X ∧ P S.X₁ ∧
       ∀ m : ℕ, 0 < m → IsZero ((D.functor m).obj S.X₂)) :
@@ -128,7 +128,7 @@ theorem isZero_obj_of_descending_devissage_of_lt (D : DeltaFunctor A B) (P : A �
 above the degree `e`, and every object of `P` is the quotient term of a short exact sequence
 whose middle term is `D`-acyclic in positive degrees and whose first term is again in `P`, then
 `D` vanishes on `P` in every positive degree. -/
-theorem isZero_obj_of_descending_devissage (D : DeltaFunctor A B) (P : A → Prop) (e : ℕ)
+theorem isZero_obj_of_descending_devissage (D : CategoryTheory.DeltaFunctor A B) (P : A → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ X : A, P X → IsZero ((D.functor p).obj X))
     (step : ∀ X : A, P X → ∃ S : ShortComplex A, S.ShortExact ∧ S.X₃ = X ∧ P S.X₁ ∧
       ∀ m : ℕ, 0 < m → IsZero ((D.functor m).obj S.X₂))
@@ -137,7 +137,7 @@ theorem isZero_obj_of_descending_devissage (D : DeltaFunctor A B) (P : A → Pro
 
 section Twisted
 
-variable (D : DeltaFunctor A B) (T : ℤ → A ⥤ A) [∀ d : ℤ, (T d).PreservesZeroMorphisms]
+variable (D : CategoryTheory.DeltaFunctor A B) (T : ℤ → A ⥤ A) [∀ d : ℤ, (T d).PreservesZeroMorphisms]
   (P : A → Prop) (e : ℕ)
 
 /-- **The twisted descending dévissage induction**, with the parameter `k` that drives it

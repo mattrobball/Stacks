@@ -36,8 +36,9 @@ They satisfy `ev τ ∘ β = id`, `ev τ (Tᵢ) = τᵢ`, `ker s ⊆ (T₁, …,
 
 @[expose] public noncomputable section
 
-open MvPolynomial
-open scoped Matrix
+namespace Stacks
+open _root_.MvPolynomial
+open scoped _root_.Matrix
 
 universe u v
 
@@ -361,7 +362,7 @@ theorem evAmb_eq_zero (τ : Fin Pres.variableCount → B0 Pres)
       have e := map_sum_one_mul_sub (D.evAmb τ : Amb a Pres.variableCount →+* B0 Pres)
         (algebraMap A (Amb a Pres.variableCount) (a ^ D.c)) D.ambE (tv a Pres.variableCount) i
       have hτ : (fun j ↦ (D.evAmb τ : Amb a Pres.variableCount →+* B0 Pres)
-          (tv a Pres.variableCount j)) = τ := funext fun j ↦ D.evAmb_tv τ j
+          (tv a Pres.variableCount j)) = τ := _root_.funext fun j ↦ D.evAmb_tv τ j
       rw [hτ, RingHom.coe_coe, AlgHom.commutes] at e
       rw [lGen]
       refine e.trans ?_
@@ -486,3 +487,4 @@ end Data
 end NormalBundle
 end Rig
 
+end Stacks

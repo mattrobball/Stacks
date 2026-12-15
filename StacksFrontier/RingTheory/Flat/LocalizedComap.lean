@@ -18,11 +18,13 @@ flatness over `R` of the localization of `N` at the contraction `q ∩ A` with t
   `N` at a contracted prime is the flatness of the localization of the base change.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- Along a localization `A → B`, flatness over `R` of `N` at the prime of `A` under a prime `q`
 of `B` is flatness over `R` of the extension of scalars `B ⊗[A] N` at `q`. -/
@@ -47,3 +49,4 @@ public theorem flat_localizedModule_atPrime_comap_iff {R A B N : Type*} [CommRin
 end Module
 
 end
+end Stacks

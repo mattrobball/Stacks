@@ -89,18 +89,20 @@ faithfulness, which is not proved here.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The composition law of chart base change, over the base -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The component of the composition law of chart base change commutes with the cartesian
@@ -288,10 +290,10 @@ private theorem pushforwardRingMap_app_eq_aux {Xx Yl Zl : AlgebraicSpaces B S hS
             ((smallBaseChangeComp B S hS fl zh hfl hZ hY).hom.app V).op =
         ((BigFppfOver.toScheme B S hS).map
           (hfl.snd ((smallBaseChange B S hS zh hZ).obj V).obj.hom)).appTop :=
-    (Scheme.Hom.comp_appTop ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Hom.comp_appTop ((BigFppfOver.toScheme B S hS).map
           ((smallBaseChangeComp B S hS fl zh hfl hZ hY).hom.app V).hom.left)
         ((BigFppfOver.toScheme B S hS).map m)).symm.trans
-      (congrArg (fun h => Scheme.Hom.appTop h)
+      (congrArg (fun h => AlgebraicGeometry.Scheme.Hom.appTop h)
         (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
           (congrArg (fun k => (BigFppfOver.toScheme B S hS).map k) hfact)))
   have hretr : ((smallEtaleRingedTopos B S hS Yl).O).obj.map
@@ -359,3 +361,4 @@ theorem pushforwardRingMap_app_eq {Xx : AlgebraicSpaces B S hS} {Yy Zz : Over Xx
 end AlgebraicGeometry.Space
 
 end
+end Stacks

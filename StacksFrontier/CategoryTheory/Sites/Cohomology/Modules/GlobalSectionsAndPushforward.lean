@@ -81,7 +81,7 @@ independent in both.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Functor Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -254,11 +254,11 @@ omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- The underlying morphism of sheaves of sets of a sum of two morphisms of sheaves of modules is
 the pair of underlying morphisms followed by the addition morphism of the target. -/
 lemma moduleSheafFunctor_map_add_eq {G G' : SheafOfModules.{w'} O} (φ φ' : G ⟶ G') :
-    (moduleSheafFunctor O).map (φ + φ') =
-      Limits.prod.lift ((moduleSheafFunctor O).map φ) ((moduleSheafFunctor O).map φ') ≫
-        moduleAddHom O G' := by
-  refine hom_ext_sections (fun Z s ↦ ?_)
-  rw [Functor.map_comp_apply, Functor.map_lift_apply, sectionsFunctor_map_moduleAddHom]
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map (φ + φ') =
+      Limits.prod.lift ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ') ≫
+        CategoryTheory.Sheaf.moduleAddHom O G' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun Z s ↦ ?_)
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom]
   rfl
 
 omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w'})]
@@ -266,13 +266,13 @@ omit [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat
 /-- The image of a sum of morphisms of sheaves of modules under a finite-product-preserving
 functor of sheaves of sets is the sum of the images, for the transported addition. -/
 lemma map_moduleSheafFunctor_map_add_apply {G G' : SheafOfModules.{w'} O} (φ φ' : G ⟶ G')
-    (Z : Cᵒᵖ) (x : (Φ ⋙ sectionsFunctor J Z).obj (moduleSheaf O G)) :
-    (Φ ⋙ sectionsFunctor J Z).map ((moduleSheafFunctor O).map (φ + φ')) x =
-      moduleAddObj O G' (Φ ⋙ sectionsFunctor J Z)
-        ((Φ ⋙ sectionsFunctor J Z).map ((moduleSheafFunctor O).map φ) x)
-        ((Φ ⋙ sectionsFunctor J Z).map ((moduleSheafFunctor O).map φ') x) := by
+    (Z : Cᵒᵖ) (x : (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
+    (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (φ + φ')) x =
+      CategoryTheory.Sheaf.moduleAddObj O G' (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z)
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ) x)
+        ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J Z).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map φ') x) := by
   rw [SiteModules.moduleSheafFunctor_map_add_eq (O := O) φ φ', Functor.map_comp_apply,
-    Functor.map_lift_apply]
+    CategoryTheory.Functor.map_lift_apply]
   rfl
 
 end Additive

@@ -47,17 +47,19 @@ The module universe is that of the structure rings, since Stacks 0CUU is availab
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Weak association ascends along the base change of a flat surjective morphism of the
 site.** In a cartesian square exhibiting `Z'` as the base change of `Z` along `κ : T' ⟶ T`,
@@ -68,9 +70,9 @@ theorem exists_isWeaklyAssociatedPoint_modulePullback_of_isPullback_yoneda
     {Z Z' : AlgebraicSpaces B S hS} {T T' : BigFppfOver B S hS}
     (c : Z.obj ⟶ yoneda.obj T) (c' : Z'.obj ⟶ yoneda.obj T') (π : Z' ⟶ Z) (κ : T' ⟶ T)
     (sq : IsPullback π.hom c' c (yoneda.map κ))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map κ))
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map κ))
-    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : G.IsQuasicoherentOnSite)
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map κ))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map κ))
+    (G : Modules.{u, u} B S hS Z.obj Z.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     {θ : points B S hS Z.obj} (hθ : IsWeaklyAssociatedPoint B S hS Z G θ) :
     ∃ θ' : points B S hS Z'.obj,
       pointsMap B S hS Z'.obj π.hom θ' = θ ∧
@@ -81,9 +83,9 @@ theorem exists_isWeaklyAssociatedPoint_modulePullback_of_isPullback_yoneda
   have hφ : IsEtale B S hS
       (ObjectProperty.homMk (X := (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ :
         AlgebraicSpaces B S hS)) (Y := Z) a).hom := ha
-  have hNqc : ((modulePullback B S hS
+  have hNqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS
       (ObjectProperty.homMk (X := (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ :
-        AlgebraicSpaces B S hS)) (Y := Z) a)).obj G).IsQuasicoherentOnSite :=
+        AlgebraicSpaces B S hS)) (Y := Z) a)).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isEtale B S hS _ hφ G hG
   have hw : IsWeaklyAssociatedPoint B S hS
       ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
@@ -150,3 +152,4 @@ theorem exists_isWeaklyAssociatedPoint_modulePullback_of_isPullback_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

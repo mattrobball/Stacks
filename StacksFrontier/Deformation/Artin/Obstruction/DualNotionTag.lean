@@ -61,9 +61,10 @@ The site-size condition on `A[Ω_{A/Λ}]` needed to speak of the canonical eleme
 * [Stacks Project, Tag 07VI](https://stacks.math.columbia.edu/tag/07VI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin.DualNotion
 
@@ -72,9 +73,9 @@ universe u v w
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
 variable (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable (X : Type v) [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (X : Type v) [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 variable (sit : DualDeformationSituation A Λ B S hS toS hA X p)
 
 /-- **The source's reduction of Stacks 07YZ.** Perfectness of `K` and clause (iv) of
@@ -160,7 +161,7 @@ public theorem exists_isOpen_isVersalAt_of_isPerfect
     (hversal : IsVersalAt (Over.mk toS) (p ⋙ Over.post B.inclusion) u₀ sit.x
       (versalityBase Λ A B S hS toS hA X p sit)) :
     ∃ V : Set (Spec (.of A)), IsOpen V ∧ u₀ ∈ V ∧
-      ∀ u ∈ V, IsFiniteTypePoint u →
+      ∀ u ∈ V, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt (Over.mk toS) (p ⋙ Over.post B.inclusion) u sit.x
           (versalityBase Λ A B S hS toS hA X p sit) := by
   have := isNoetherianRing_of_dualDeformationSituation Λ A B S hS toS hA X p sit
@@ -173,3 +174,4 @@ public theorem exists_isOpen_isVersalAt_of_isPerfect
 end Deformation.Artin.DualNotion
 
 end
+end Stacks

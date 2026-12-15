@@ -104,16 +104,18 @@ statement mentions it.
 * [Stacks Project, Tag 0CYI](https://stacks.math.columbia.edu/tag/0CYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ComponentDegrees
-open AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal)
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData (vanishingIdeal)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent of ampleness along a finite closed cover -/
 
@@ -131,29 +133,29 @@ The restriction of `g^*𝓛` to the `j`th summand is `𝓛|_{C j}` by
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` and `CategoryTheory.Limits.Sigma.ι_comp_desc`, so
 `AlgebraicGeometry.isAmple_sigma_of_forall_isAmple_pullback_sigmaι` finishes. -/
 public theorem isAmple_of_forall_isAmple_pullback_of_iUnion_range_eq_univ
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {ι : Type u} [Finite ι] {C : ι → Scheme.{u}}
-    (i : ∀ j, C j ⟶ X) [∀ j, IsClosedImmersion (i j)] (L : X.Modules)
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {ι : Type u} [Finite ι] {C : ι → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, C j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)] (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L]
     (hcover : (⋃ j, Set.range (i j).base) = Set.univ)
-    (hample : ∀ j, @Scheme.Modules.IsAmple (C j) ((Scheme.Modules.pullback (i j)).obj L)
+    (hample : ∀ j, @Scheme.Modules.IsAmple (C j) ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj L)
       (SheafOfModules.isInvertible_pullback (i j) L)) :
     Scheme.Modules.IsAmple X L := by
-  have _ : Surjective (Sigma.desc i) := Surjective.sigmaDesc_of_union_range_eq_univ hcover
-  have hiso (j : ι) : (Scheme.Modules.pullback (Sigma.ι C j)).obj
-        ((Scheme.Modules.pullback (Sigma.desc i)).obj L)
-      ≅ (Scheme.Modules.pullback (i j)).obj L :=
-    (Scheme.Modules.pullbackComp (Sigma.ι C j) (Sigma.desc i)).app L ≪≫
-      (Scheme.Modules.pullbackCongr (Sigma.ι_comp_desc i j)).app L
+  have _ : AlgebraicGeometry.Surjective (Limits.Sigma.desc i) := AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hcover
+  have hiso (j : ι) : (AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι C j)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.Sigma.desc i)).obj L)
+      ≅ (AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj L :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (Sigma.ι C j) (Limits.Sigma.desc i)).app L ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Sigma.ι_comp_desc i j)).app L
   refine (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mpr
-    (Stacks.AmpleFiniteSurjective.isAmple_of_isAmple_modulePullback (Sigma.desc i) L k f ?_)
+    (Stacks.AmpleFiniteSurjective.isAmple_of_isAmple_modulePullback (Limits.Sigma.desc i) L k f ?_)
   refine (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple (∐ C)
-    ((Scheme.Modules.pullback (Sigma.desc i)).obj L)).mp ?_
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.Sigma.desc i)).obj L)).mp ?_
   refine isAmple_sigma_of_forall_isAmple_pullback_sigmaι C _
-    (SheafOfModules.isInvertible_pullback (Sigma.desc i) L) fun j => ?_
-  exact @Scheme.Modules.isAmple_of_iso (C j) ((Scheme.Modules.pullback (i j)).obj L)
-    ((Scheme.Modules.pullback (Sigma.ι C j)).obj ((Scheme.Modules.pullback (Sigma.desc i)).obj L))
+    (SheafOfModules.isInvertible_pullback (Limits.Sigma.desc i) L) fun j => ?_
+  exact @Scheme.Modules.isAmple_of_iso (C j) ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (Sigma.ι C j)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.Sigma.desc i)).obj L))
     (SheafOfModules.isInvertible_pullback (i j) L)
     (SheafOfModules.isInvertible_pullback (Sigma.ι C j) _)
     (hiso j).symm (hample j)
@@ -165,25 +167,25 @@ subscheme structure.** For a generic point of a one-dimensional component this i
 `Stacks.AlgebraicGeometry.ComponentDegrees.reducedComponent`, whose index set
 `Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne` is the subset of generic points whose
 component has dimension one. -/
-public abbrev genericComponent (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) : Scheme.{u} :=
+public abbrev genericComponent (X : AlgebraicGeometry.Scheme.{u}) (ξ : genericPoints (X : Type u)) : AlgebraicGeometry.Scheme.{u} :=
   (vanishingIdeal ⟨closure ({ξ.val} : Set X), isClosed_closure⟩).subscheme
 
 /-- The closed immersion of the irreducible component through a generic point. -/
-public abbrev genericComponentι (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
+public abbrev genericComponentι (X : AlgebraicGeometry.Scheme.{u}) (ξ : genericPoints (X : Type u)) :
     genericComponent X ξ ⟶ X :=
   (vanishingIdeal ⟨closure ({ξ.val} : Set X), isClosed_closure⟩).subschemeι
 
 /-- **The image of a component is the component.** The range of the closed immersion cut out by
 the vanishing ideal sheaf of a closed set is that closed set. -/
-public theorem range_genericComponentι (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
+public theorem range_genericComponentι (X : AlgebraicGeometry.Scheme.{u}) (ξ : genericPoints (X : Type u)) :
     Set.range (genericComponentι X ξ).base = closure ({ξ.val} : Set X) := by
-  rw [Scheme.IdealSheafData.range_subschemeι]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   rfl
 
 /-- **The irreducible components cover `X`.** Every point lies in its own irreducible component,
 and that component is the closure of a generic point. This is the covering hypothesis that
 `AlgebraicGeometry.isAmple_of_forall_isAmple_pullback_of_iUnion_range_eq_univ` asks for. -/
-public theorem iUnion_range_genericComponentι (X : Scheme.{u}) :
+public theorem iUnion_range_genericComponentι (X : AlgebraicGeometry.Scheme.{u}) :
     (⋃ ξ : genericPoints (X : Type u), Set.range (genericComponentι X ξ).base) = Set.univ := by
   refine Set.eq_univ_of_forall fun x => Set.mem_iUnion.mpr ?_
   refine ⟨genericPoints.ofComponent ⟨_, irreducibleComponent_mem_irreducibleComponents x⟩, ?_⟩
@@ -193,18 +195,18 @@ public theorem iUnion_range_genericComponentι (X : Scheme.{u}) :
 
 /-- **A component with its reduced induced structure is integral.** It is reduced by construction
 and irreducible because an irreducible component is. -/
-public theorem isIntegral_genericComponent (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
-    IsIntegral (genericComponent X ξ) :=
+public theorem isIntegral_genericComponent (X : AlgebraicGeometry.Scheme.{u}) (ξ : genericPoints (X : Type u)) :
+    AlgebraicGeometry.IsIntegral (genericComponent X ξ) :=
   StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible
     ⟨closure ({ξ.val} : Set X), isClosed_closure⟩ (genericPoints.component ξ).property.1
 
 /-- **The dimension of a component is the dimension of the closed set it sits on.** The closed
 immersion is an embedding onto that set, and the topological Krull dimension is a homeomorphism
 invariant. -/
-public theorem topologicalKrullDim_genericComponent (X : Scheme.{u})
+public theorem topologicalKrullDim_genericComponent (X : AlgebraicGeometry.Scheme.{u})
     (ξ : genericPoints (X : Type u)) :
     topologicalKrullDim (genericComponent X ξ) = topologicalKrullDim (closure ({ξ.val} : Set X)) :=
-  ((IsPreimmersion.isEmbedding (genericComponentι X ξ)).toHomeomorph.isHomeomorph
+  ((AlgebraicGeometry.IsPreimmersion.isEmbedding (genericComponentι X ξ)).toHomeomorph.isHomeomorph
       ).topologicalKrullDim_eq.trans
     (IsHomeomorph.topologicalKrullDim_eq _
       (Homeomorph.setCongr (range_genericComponentι X ξ)).isHomeomorph)
@@ -222,21 +224,21 @@ These are the isolated closed points `x₁, …, x_r` of the proof of [Stacks, T
 why the tag's degree condition ranges over the one-dimensional components only. **No
 hypothesis.** -/
 public theorem isAmple_pullback_genericComponent_of_topologicalKrullDim_le_zero
-    (X : Scheme.{u}) [CompactSpace X] (ξ : genericPoints (X : Type u))
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] (ξ : genericPoints (X : Type u))
     (h0 : topologicalKrullDim (genericComponent X ξ) ≤ 0) (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L] :
     @Scheme.Modules.IsAmple (genericComponent X ξ)
-      ((Scheme.Modules.pullback (genericComponentι X ξ)).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (genericComponentι X ξ)).obj L)
       (SheafOfModules.isInvertible_pullback (genericComponentι X ξ) L) := by
-  have : IsIntegral (genericComponent X ξ) := isIntegral_genericComponent X ξ
+  have : AlgebraicGeometry.IsIntegral (genericComponent X ξ) := isIntegral_genericComponent X ξ
   have : CompactSpace (genericComponent X ξ) :=
     StacksTag09NX.compactSpace_of_isClosedImmersion (genericComponentι X ξ)
   have : Subsingleton (genericComponent X ξ) :=
     StacksTag09NX.subsingleton_of_topologicalKrullDim_le_zero _ h0
-  have : IsAffine (genericComponent X ξ) := StacksTag09NX.isAffine_of_subsingleton _
+  have : AlgebraicGeometry.IsAffine (genericComponent X ξ) := StacksTag09NX.isAffine_of_subsingleton _
   exact @Scheme.Modules.isAmple_of_isAffine_of_isInvertible _ _ _
-    ((Scheme.Modules.pullback (genericComponentι X ξ)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (genericComponentι X ξ)).obj L)
     (SheafOfModules.isInvertible_pullback (genericComponentι X ξ) L)
 
 /-! ### Ampleness on a one-dimensional component -/
@@ -252,7 +254,7 @@ That the component is a proper curve over `k` is
 `Stacks.AlgebraicGeometry.ComponentDegrees.isProper_reducedComponentι_comp`, both proved with no
 hypothesis. **No hypothesis beyond the tag's own.** -/
 public theorem isAmple_pullback_reducedComponent_of_invertibleCurveDegree_pos (k : Type u)
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L]
@@ -260,16 +262,16 @@ public theorem isAmple_pullback_reducedComponent_of_invertibleCurveDegree_pos (k
     (hpos : 0 < @invertibleCurveDegree k _ (reducedComponent X ζ) (reducedComponentι X ζ ≫ f)
       (isProper_reducedComponentι_comp k f ζ)
       (topologicalKrullDim_reducedComponent_le X hdim ζ)
-      ((Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
       (SheafOfModules.isInvertible_pullback (reducedComponentι X ζ) L)) :
     @Scheme.Modules.IsAmple (reducedComponent X ζ)
-      ((Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
       (SheafOfModules.isInvertible_pullback (reducedComponentι X ζ) L) :=
   @isAmple_of_invertibleCurveDegree_pos_of_isCurve k _ (reducedComponent X ζ)
     (reducedComponentι X ζ ≫ f) (isCurve_reducedComponentι_comp k f ζ)
     (isProper_reducedComponentι_comp k f ζ)
     (topologicalKrullDim_reducedComponent_le X hdim ζ)
-    ((Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
     (SheafOfModules.isInvertible_pullback (reducedComponentι X ζ) L) hpos
 
 /-! ### [Stacks, Tag 0B5Y] -/
@@ -300,8 +302,8 @@ union, by [Stacks, Tag 0B5V] together with
 @[stacks 0B5Y "both directions, at the tag's own indexing by the one-dimensional irreducible \
   components with their reduced induced closed subscheme structure"]
 public theorem isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L] :
@@ -310,10 +312,10 @@ public theorem isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos
         0 < @invertibleCurveDegree k _ (reducedComponent X ζ) (reducedComponentι X ζ ≫ f)
           (isProper_reducedComponentι_comp k f ζ)
           (topologicalKrullDim_reducedComponent_le X hdim ζ)
-          ((Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
+          ((AlgebraicGeometry.Scheme.Modules.pullback (reducedComponentι X ζ)).obj L)
           (SheafOfModules.isInvertible_pullback (reducedComponentι X ζ) L) := by
-  have : IsNoetherian X := isNoetherian_of_isProper_over_field k f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_over_field k f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   have : Finite (genericPoints (X : Type u)) :=
     (genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
   refine ⟨fun hL ζ => invertibleCurveDegree_reducedComponent_pos_of_isAmple k f hdim L hL ζ,
@@ -330,3 +332,4 @@ public theorem isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos
 end AlgebraicGeometry
 
 end
+end Stacks

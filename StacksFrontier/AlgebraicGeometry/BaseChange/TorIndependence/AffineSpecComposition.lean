@@ -29,7 +29,7 @@ quasi-isomorphism.
 
 open CategoryTheory AlgebraicGeometry TensorProduct
 open scoped ChangeOfRings
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -66,7 +66,7 @@ theorem tilde_baseChange_comp_complex (w : Spec.map c ≫ Spec.map a = Spec.map 
       (κ₀.f n).hom ((1 : R') ⊗ₜ[R,b.hom] x) = (ψ₀.f n).hom ((1 : A') ⊗ₜ[A,c.hom] (π.f n).hom x)) :
     ((Scheme.Modules.pullback (Spec.map b)).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map π ≫
-          (NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R A a)
+          (NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R A a)
             (ComplexShape.up ℤ)).app M) ≫
       (NatTrans.mapHomologicalComplex
         (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w) (ComplexShape.up ℤ)).app
@@ -76,12 +76,12 @@ theorem tilde_baseChange_comp_complex (w : Spec.map c ≫ Spec.map a = Spec.map 
           ((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀) =
     (AlgebraicGeometry.tildePullbackComplexIso R R' b).hom.app P ≫
       ((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).map κ₀ ≫
-      (NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R' A' d)
+      (NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R' A' d)
         (ComplexShape.up ℤ)).app N := by
   ext n : 1
   have key := AlgebraicGeometry.tilde_baseChange_comp w (P.X n) (M.X n) (N.X n) (π.f n) (ψ₀.f n)
     (κ₀.f n) (hκ n)
-  rw [← Iso.cancel_iso_inv_left ((pullbackTildeIso R R' b).app (P.X n))]
+  rw [← Iso.cancel_iso_inv_left ((AlgebraicGeometry.pullbackTildeIso R R' b).app (P.X n))]
   simp only [Iso.app_inv, HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
     NatTrans.mapHomologicalComplex_app_f,
     AlgebraicGeometry.StandardModel.tildePullbackComplexIso_hom_app_f, Functor.map_comp,
@@ -146,7 +146,7 @@ theorem isIso_pullbackOnHomotopy_comp_underived_comp {X X' S S' : Scheme.{u}} {f
     IsIso ((pullbackOnHomotopy g.toLRSHom.toShHom).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e) ≫
       DerivedCategory.Qh.map ((underivedBaseChangeSquare g'.toLRSHom.toShHom
-        f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w)).app
+        f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm w)).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) ≫
       (pushforwardToDerivedCategory f'.toLRSHom.toShHom).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map θ)) := by
@@ -178,10 +178,10 @@ theorem isIso_of_chase {𝒞 : Type*} [Category 𝒞] {o₀ o₁ o₂ o₃ o₄ 
 /-- The comparison `pushforwardTildeNatTrans` is an isomorphism on every complex of modules. -/
 private theorem isIso_mapHomologicalComplex_pushforwardTildeNatTrans_app {R S : CommRingCat.{u}}
     (φ : R ⟶ S) (M : CochainComplex (ModuleCat.{u} S) ℤ) :
-    IsIso ((NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R S φ)
+    IsIso ((NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R S φ)
       (ComplexShape.up ℤ)).app M) :=
-  have : ∀ n, IsIso (((NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R S φ)
-    (ComplexShape.up ℤ)).app M).f n) := fun n => isIso_pushforwardTildeNatTrans_app R S φ (M.X n)
+  have : ∀ n, IsIso (((NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R S φ)
+    (ComplexShape.up ℤ)).app M).f n) := fun n => AlgebraicGeometry.isIso_pushforwardTildeNatTrans_app R S φ (M.X n)
   HomologicalComplex.Hom.isIso_of_components _
 
 /-- **The composition over a pushout square of rings, from a quasi-isomorphism of complexes.** -/
@@ -198,7 +198,7 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
     (hq : QuasiIso κ₀) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w)
+        (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_specMap h).w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map (specPullbackDatum c M N ψ₀)) := by
@@ -210,16 +210,16 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
   let θ := (AlgebraicGeometry.tildePullbackComplexIso A A' c).hom.app M ≫
     ((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀
   let e := ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map π ≫
-    (NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R A a) (ComplexShape.up ℤ)).app M
+    (NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R A a) (ComplexShape.up ℤ)).app M
   have hA : IsIso ((derivedPushforwardUnit (Spec.map a).toLRSHom.toShHom).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) :=
-    isIso_derivedPushforwardUnit_app_of_isAffineHom (Spec.map a) _
+    AlgebraicGeometry.isIso_derivedPushforwardUnit_app_of_isAffineHom (Spec.map a) _
       (fun n => (inferInstance : ((tilde.functor A).obj (M.X n)).IsQuasicoherent))
   have hE' : IsIso ((derivedPushforwardUnit (Spec.map d).toLRSHom.toShHom).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N))) :=
-    isIso_derivedPushforwardUnit_app_of_isAffineHom (Spec.map d) _
+    AlgebraicGeometry.isIso_derivedPushforwardUnit_app_of_isAffineHom (Spec.map d) _
       (fun n => (inferInstance : ((tilde.functor A').obj (N.X n)).IsQuasicoherent))
   have hC' : IsIso ((derivedPullbackComparison (Spec.map b).toLRSHom.toShHom).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
@@ -237,7 +237,7 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
     (DerivedCategory.isIso_Qh_map_iff _).2 ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 he)
   have hX : QuasiIso ((AlgebraicGeometry.tildePullbackComplexIso R R' b).hom.app P ≫
       ((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).map κ₀ ≫
-      (NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R' A' d)
+      (NatTrans.mapHomologicalComplex (AlgebraicGeometry.pushforwardTildeNatTrans R' A' d)
         (ComplexShape.up ℤ)).app N) := by
     have := hq
     have := isIso_mapHomologicalComplex_pushforwardTildeNatTrans_app d N
@@ -253,7 +253,7 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e)
   have hG := derivedBaseChangeMap_Qh_comparison (Spec.map c).toLRSHom.toShHom
     (Spec.map d).toLRSHom.toShHom (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-    (comp_toShHom_of_comm sq.w) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
+    (AlgebraicGeometry.comp_toShHom_of_comm sq.w) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
   have hLe' : IsIso ((derivedPullback (Spec.map b).toLRSHom.toShHom).map
       (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e))) :=

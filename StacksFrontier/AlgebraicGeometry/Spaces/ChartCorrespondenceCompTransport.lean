@@ -33,16 +33,18 @@ law then is the chart formula `AlgebraicGeometry.Space.FMap.comp_app`, and the b
 formula is the description of the comparison as a chart projection.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
@@ -311,3 +313,4 @@ end Representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

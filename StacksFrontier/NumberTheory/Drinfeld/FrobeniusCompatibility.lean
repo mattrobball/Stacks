@@ -113,12 +113,12 @@ theorem continuous_conj [TopologicalSpace G] [TopologicalSpace E] [IsTopological
 
 section Frobenius
 
-variable {X : Scheme} [IsIntegral X] (base : GeometricPoint X)
+variable {X : Scheme} [AlgebraicGeometry.IsIntegral X] (base : AlgebraicGeometry.GeometricPoint X)
   {Ω : Type*} [Field Ω]
 
 /-- **Frobenius compatibility is invariant under conjugation.** -/
 theorem isFrobeniusCompatible_conj_iff (P : Matrix.GeneralLinearGroup (Fin 2) E)
-    (ρ : EtaleFundamentalGroup X base →* Matrix.GeneralLinearGroup (Fin 2) E) (j : E →+* Ω)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →* Matrix.GeneralLinearGroup (Fin 2) E) (j : E →+* Ω)
     (t u : Place X.functionField → Ω) :
     IsFrobeniusCompatible base (conjRep P ρ) j t u ↔ IsFrobeniusCompatible base ρ j t u := by
   unfold IsFrobeniusCompatible

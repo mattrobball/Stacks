@@ -34,22 +34,24 @@ the chart twists. That datum is constructed, with no hypothesis, as
 * [Stacks Project, Tag 01NO](https://stacks.math.columbia.edu/tag/01NO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The blowup in a quasi-coherent ideal sheaf of finite type is quasi-projective.** The
 blowup morphism is proper, hence of finite type, and `𝒪_{X'}(1)` is an invertible module which is
 ample relative to it ([Stacks, Tag 02NS], part (2)), for the transition datum of the chart twists
 constructed in `Stacks.RelativeProj.Situation.twistTransition`. -/
 @[ega "II 4.6.18" "special case"]
-theorem isQuasiProjective_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem isQuasiProjective_blowUpToBase {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hI : Scheme.IdealSheafData.IsFiniteType I) : IsQuasiProjective (blowUpToBase I) := by
-  have : IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I fun U => hI U
+  have : AlgebraicGeometry.IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I fun U => hI U
   exact ⟨⟨inferInstance, inferInstance⟩,
     Stacks.RelativeProj.Situation.twist
       (Stacks.RelativeProj.Situation.twistTransition (reesSituation I) 1),
@@ -67,3 +69,4 @@ theorem blowUpIsQuasiProjective : BlowUpIsQuasiProjective.{u} := by
 end AlgebraicGeometry
 
 end
+end Stacks

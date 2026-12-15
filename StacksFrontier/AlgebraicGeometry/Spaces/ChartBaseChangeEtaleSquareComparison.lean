@@ -206,19 +206,21 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Postcomposing a chart diagram with the étale verticals of a square -/
@@ -466,10 +468,10 @@ charts postcompose back to `d.U` and `d.V`
 (`AlgebraicGeometry.Space.ChartDiagram.postcomp_chartSpaceIdChartDiagram`), so the conclusion is
 about the comparison at `(f, d)` itself and nothing is transported. -/
 theorem bijective_modulePullbackChartBaseChange_of_bijective_comparison (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hcomp : Function.Bijective
       ((modulePullbackEtaleSquareComparison B S hS f (chartSpaceMapOver B S hS d.g)
         (chartToSpace B S hS X d.U) (chartToSpace B S hS Y d.V)
@@ -495,3 +497,4 @@ theorem bijective_modulePullbackChartBaseChange_of_bijective_comparison (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

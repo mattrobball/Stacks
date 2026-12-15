@@ -148,7 +148,7 @@ end
 /-- **An injective object is right acyclic for every additive functor.** -/
 theorem rightAcyclic_of_injective {A B : Type*} [Category* A] [Category* B] [Abelian A]
     [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] (F : A ⥤ B) [F.Additive]
-    [EnoughInjectives A] (I : A) (hI : Injective I) : F.rightAcyclic I := by
+    [EnoughInjectives A] (I : A) (hI : Injective I) : (CategoryTheory.Functor.rightAcyclic F I) := by
   have : ∀ m : ℤ, Injective (((HomotopyCategory.Plus.singleFunctor A 0).obj I).obj.as.X m) := by
     intro m
     exact inferInstanceAs
@@ -163,7 +163,7 @@ variable {X Y : TopCat.{u}} (f : X ⟶ Y)
 /-- The direct image of an injective sheaf of abelian groups on `X` is right acyclic for
 `Γ(Y, -)`. -/
 theorem rightAcyclic_pushforward_obj_of_injective (I : AbelianSheaf X) (hI : Injective I) :
-    (sectionsFunctor Y ⊤).rightAcyclic ((pushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor Y ⊤) ((pushforward f).obj I)) :=
   rightAcyclic_of_injective _ _ ((pushforward f).injective_obj_of_injective hI)
 
 /-- **The Leray spectral sequence for sheaves of abelian groups.** Let `f : X ⟶ Y` be a
@@ -193,7 +193,7 @@ theorem exists_spectralSequence_sectionsFunctor_comp_pushforward
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          ((sectionsFunctor Y ⊤).rightDerivedPlus p).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor Y ⊤) p)).obj
             ((DerivedCategory.Plus.homologyFunctor (AbelianSheaf Y) q).obj
               ((pushforward f).rightDerivedFunctorPlus.obj K)))) ∧
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 0).X (p, n - p))}.Finite) ∧
@@ -242,7 +242,7 @@ structure FirstQuadrantAbutment (E : CohomologicalSpectralSequenceNat C 2) (H : 
   /-- The filtration of `H^n` has reached zero at the step `n + 1`. -/
   isZero_bot (n : ℕ) : IsZero (obj n (n + 1))
   /-- The graded pieces of the filtration are the terms of the infinity page. -/
-  gradedIso (p q : ℕ) : E.pageInfinity (p, q) ≅ cokernel (ι (p + q) p)
+  gradedIso (p q : ℕ) : (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅ cokernel (ι (p + q) p)
 
 namespace FirstQuadrantAbutment
 
@@ -250,7 +250,7 @@ variable {E : CohomologicalSpectralSequenceNat C 2} {H : ℕ → C} (D : FirstQu
 
 /-- The last nonzero step `F^nH^n` of the filtration of `H^n` is the term `E_∞^{n,0}` of the
 infinity page. -/
-noncomputable def topGradedIso (n : ℕ) : E.pageInfinity (n, 0) ≅ D.obj n n :=
+noncomputable def topGradedIso (n : ℕ) : (CategoryTheory.SpectralSequence.pageInfinity E (n, 0)) ≅ D.obj n n :=
   D.gradedIso n 0 ≪≫ cokernelIsoTargetOfIsZeroSrc _ (D.isZero_bot n)
 
 section
@@ -259,58 +259,58 @@ variable (E)
 
 /-- In a first quadrant `E₂` spectral sequence every differential into `(0, 1)` vanishes on the
 second page. -/
-instance hasEdgeMonoAt_zero_one : E.HasEdgeMonoAt (0, 1) 2 :=
-  CohomologicalSpectralSequenceNat.hasEdgeMonoAt _ _ _
+instance hasEdgeMonoAt_zero_one : (CategoryTheory.SpectralSequence.HasEdgeMonoAt E (0, 1) 2) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAt _ _ _
 
 /-- In a first quadrant `E₂` spectral sequence every differential out of `(2, 0)` vanishes on
 the second page. -/
-instance hasEdgeEpiAt_two_zero : E.HasEdgeEpiAt (2, 0) 2 :=
-  CohomologicalSpectralSequenceNat.hasEdgeEpiAt _ _ _
+instance hasEdgeEpiAt_two_zero : (CategoryTheory.SpectralSequence.HasEdgeEpiAt E (2, 0) 2) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAt _ _ _
 
 /-- In a first quadrant `E₂` spectral sequence every differential into `(0, 1)` vanishes from
 the third page on. -/
-instance hasEdgeMonoAtFrom_zero_one : E.HasEdgeMonoAtFrom (0, 1) 3 :=
-  CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ _ _
+instance hasEdgeMonoAtFrom_zero_one : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (0, 1) 3) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ _ _
 
 /-- In a first quadrant `E₂` spectral sequence every differential out of `(2, 0)` vanishes from
 the third page on. -/
-instance hasEdgeEpiAtFrom_two_zero : E.HasEdgeEpiAtFrom (2, 0) 3 :=
-  CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ _ _
+instance hasEdgeEpiAtFrom_two_zero : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (2, 0) 3) :=
+  CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ _ _
 
 /-- The edge monomorphism `E_∞^{0,1} ⟶ E_2^{0,1}` is killed by the differential out of
 `(0, 1)`. -/
-theorem edgeMono_comp_d : E.edgeMono (0, 1) 2 ≫ (E.page 2).d (0, 1) (2, 0) = 0 := by
-  rw [← E.pageInfinityIso_hom_edgeMonoStep' (0, 1) 2 3, Category.assoc,
-    E.edgeMonoStep_comp_d (0, 1) (2, 0) 2 3, comp_zero]
+theorem edgeMono_comp_d : (CategoryTheory.SpectralSequence.edgeMono E (0, 1) 2) ≫ (E.page 2).d (0, 1) (2, 0) = 0 := by
+  rw [← (CategoryTheory.SpectralSequence.pageInfinityIso_hom_edgeMonoStep' E (0, 1) 2 3), Category.assoc,
+    (CategoryTheory.SpectralSequence.edgeMonoStep_comp_d E (0, 1) (2, 0) 2 3), comp_zero]
 
 /-- The edge epimorphism `E_2^{2,0} ⟶ E_∞^{2,0}` kills the differential into `(2, 0)`. -/
-theorem d_comp_edgeEpi : (E.page 2).d (0, 1) (2, 0) ≫ E.edgeEpi (2, 0) 2 = 0 := by
-  rw [← E.edgeEpiStep_pageInfinityIso_inv' (2, 0) 2 3 (by lia), ← Category.assoc,
-    E.d_comp_edgeEpiStep (0, 1) (2, 0) 2 3, zero_comp]
+theorem d_comp_edgeEpi : (E.page 2).d (0, 1) (2, 0) ≫ (CategoryTheory.SpectralSequence.edgeEpi E (2, 0) 2) = 0 := by
+  rw [← (CategoryTheory.SpectralSequence.edgeEpiStep_pageInfinityIso_inv' E (2, 0) 2 3 (by lia)), ← Category.assoc,
+    (CategoryTheory.SpectralSequence.d_comp_edgeEpiStep E (0, 1) (2, 0) 2 3), zero_comp]
 
 end
 
 /-- The **inflation** `E_2^{1,0} ⟶ H^1`: the identification of `E_2^{1,0}` with the graded
 piece `gr^1H^1 = F^1H^1` followed by the inclusion `F^1H^1 ⊆ H^1`. -/
 noncomputable def inflation : (E.page 2).X (1, 0) ⟶ H 1 :=
-  E.edgeEpi (1, 0) 2 ≫ (D.topGradedIso 1).hom ≫ D.ι 1 0 ≫ (D.topIso 1).hom
+  (CategoryTheory.SpectralSequence.edgeEpi E (1, 0) 2) ≫ (D.topGradedIso 1).hom ≫ D.ι 1 0 ≫ (D.topIso 1).hom
 
 /-- The **restriction** `H^1 ⟶ E_2^{0,1}`: the projection onto the graded piece
 `gr^0H^1 = H^1/F^1H^1 = E_∞^{0,1}` followed by the edge monomorphism into `E_2^{0,1}`. -/
 noncomputable def restriction : H 1 ⟶ (E.page 2).X (0, 1) :=
-  (D.topIso 1).inv ≫ cokernel.π (D.ι 1 0) ≫ (D.gradedIso 0 1).inv ≫ E.edgeMono (0, 1) 2
+  (D.topIso 1).inv ≫ cokernel.π (D.ι 1 0) ≫ (D.gradedIso 0 1).inv ≫ (CategoryTheory.SpectralSequence.edgeMono E (0, 1) 2)
 
 /-- The **transgression** `E_2^{2,0} ⟶ H^2`: the edge epimorphism onto `E_∞^{2,0}`, which is
 the graded piece `gr^2H^2 = F^2H^2`, followed by the inclusion `F^2H^2 ⊆ H^2`. -/
 noncomputable def transgression : (E.page 2).X (2, 0) ⟶ H 2 :=
-  E.edgeEpi (2, 0) 2 ≫ (D.topGradedIso 2).hom ≫ D.ι 2 1 ≫ D.ι 2 0 ≫ (D.topIso 2).hom
+  (CategoryTheory.SpectralSequence.edgeEpi E (2, 0) 2) ≫ (D.topGradedIso 2).hom ≫ D.ι 2 1 ≫ D.ι 2 0 ≫ (D.topIso 2).hom
 
 /-- The inflation is a monomorphism. -/
 theorem mono_inflation : Mono D.inflation := by
-  have : IsIso (E.edgeMono (1, 0) 2) := by
-    rw [E.edgeMono_eq_pageInfinityIso_hom]; infer_instance
-  have : IsIso (E.edgeEpi (1, 0) 2) := by
-    rw [E.edgeEpi_eq_pageInfinityIso_inv]; infer_instance
+  have : IsIso ((CategoryTheory.SpectralSequence.edgeMono E (1, 0) 2)) := by
+    rw [(CategoryTheory.SpectralSequence.edgeMono_eq_pageInfinityIso_hom E)]; infer_instance
+  have : IsIso ((CategoryTheory.SpectralSequence.edgeEpi E (1, 0) 2)) := by
+    rw [(CategoryTheory.SpectralSequence.edgeEpi_eq_pageInfinityIso_inv E)]; infer_instance
   have := D.mono_ι 1 0
   rw [inflation]
   infer_instance
@@ -331,18 +331,18 @@ theorem d_transgression : (E.page 2).d (0, 1) (2, 0) ≫ D.transgression = 0 := 
 theorem exact_inflation_restriction :
     (ShortComplex.mk D.inflation D.restriction D.inflation_restriction).Exact := by
   have := D.mono_ι 1 0
-  have hiso : IsIso (E.edgeMono (1, 0) 2) := by
-    rw [E.edgeMono_eq_pageInfinityIso_hom]; infer_instance
-  have hid : ∀ {Z : C} (g : E.pageInfinity (1, 0) ⟶ Z),
-      E.edgeMono (1, 0) 2 ≫ E.edgeEpi (1, 0) 2 ≫ g = g := fun g => by
-    rw [← Category.assoc, E.edgeMono_eq_pageInfinityIso_hom,
-      E.edgeEpi_eq_pageInfinityIso_inv, Iso.hom_inv_id, Category.id_comp]
+  have hiso : IsIso ((CategoryTheory.SpectralSequence.edgeMono E (1, 0) 2)) := by
+    rw [(CategoryTheory.SpectralSequence.edgeMono_eq_pageInfinityIso_hom E)]; infer_instance
+  have hid : ∀ {Z : C} (g : (CategoryTheory.SpectralSequence.pageInfinity E (1, 0)) ⟶ Z),
+      (CategoryTheory.SpectralSequence.edgeMono E (1, 0) 2) ≫ (CategoryTheory.SpectralSequence.edgeEpi E (1, 0) 2) ≫ g = g := fun g => by
+    rw [← Category.assoc, (CategoryTheory.SpectralSequence.edgeMono_eq_pageInfinityIso_hom E),
+      (CategoryTheory.SpectralSequence.edgeEpi_eq_pageInfinityIso_inv E), Iso.hom_inv_id, Category.id_comp]
   have hS : (ShortComplex.mk (D.ι 1 0) (cokernel.π (D.ι 1 0)) (cokernel.condition _)).Exact :=
     ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
   let φ : ShortComplex.mk (D.ι 1 0) (cokernel.π (D.ι 1 0)) (cokernel.condition _) ⟶
       ShortComplex.mk D.inflation D.restriction D.inflation_restriction :=
-    ShortComplex.homMk ((D.topGradedIso 1).inv ≫ E.edgeMono (1, 0) 2) (D.topIso 1).hom
-      ((D.gradedIso 0 1).inv ≫ E.edgeMono (0, 1) 2)
+    ShortComplex.homMk ((D.topGradedIso 1).inv ≫ (CategoryTheory.SpectralSequence.edgeMono E (1, 0) 2)) (D.topIso 1).hom
+      ((D.gradedIso 0 1).inv ≫ (CategoryTheory.SpectralSequence.edgeMono E (0, 1) 2))
       (by simp only [inflation, Category.assoc, hid, Iso.inv_hom_id_assoc])
       (by simp only [restriction, Iso.hom_inv_id_assoc])
   have : Epi φ.τ₁ := by dsimp [φ, ShortComplex.homMk]; infer_instance
@@ -354,15 +354,15 @@ theorem exact_inflation_restriction :
 theorem exact_restriction_d :
     (ShortComplex.mk D.restriction ((E.page 2).d (0, 1) (2, 0)) D.restriction_d).Exact := by
   have := D.mono_ι 1 0
-  have hS := E.edgeMonoStepShortComplex_exact (0, 1) (2, 0) 2 3
-    (ComplexShape.next_eq' _ ⟨by lia, by lia⟩)
+  have hS := (CategoryTheory.SpectralSequence.edgeMonoStepShortComplex_exact E (0, 1) (2, 0) 2 3
+    (ComplexShape.next_eq' _ ⟨by lia, by lia⟩))
   let φ : ShortComplex.mk D.restriction ((E.page 2).d (0, 1) (2, 0)) D.restriction_d ⟶
-      E.edgeMonoStepShortComplex (0, 1) (2, 0) 2 3 :=
+      (CategoryTheory.SpectralSequence.edgeMonoStepShortComplex E (0, 1) (2, 0) 2 3) :=
     ShortComplex.homMk ((D.topIso 1).inv ≫ cokernel.π (D.ι 1 0) ≫
-        (D.gradedIso 0 1).inv ≫ (E.pageInfinityIso (0, 1) 3).hom) (𝟙 _) (𝟙 _)
+        (D.gradedIso 0 1).inv ≫ ((CategoryTheory.SpectralSequence.pageInfinityIso E (0, 1) 3)).hom) (𝟙 _) (𝟙 _)
       (by
-        simp only [SpectralSequence.edgeMonoStepShortComplex_f, Category.assoc,
-          E.pageInfinityIso_hom_edgeMonoStep' (0, 1) 2 3, restriction, Category.comp_id])
+        simp only [CategoryTheory.SpectralSequence.edgeMonoStepShortComplex_f, Category.assoc,
+          (CategoryTheory.SpectralSequence.pageInfinityIso_hom_edgeMonoStep' E (0, 1) 2 3), restriction, Category.comp_id])
       (by simp)
   have : Epi φ.τ₁ := by dsimp [φ, ShortComplex.homMk]; infer_instance
   have : IsIso φ.τ₂ := by dsimp [φ, ShortComplex.homMk]; infer_instance
@@ -374,17 +374,17 @@ theorem exact_d_transgression :
     (ShortComplex.mk ((E.page 2).d (0, 1) (2, 0)) D.transgression D.d_transgression).Exact := by
   have := D.mono_ι 2 0
   have := D.mono_ι 2 1
-  have hS := E.edgeEpiStepShortComplex_exact (0, 1) (2, 0) 2 3
-    (ComplexShape.prev_eq' _ ⟨by lia, by lia⟩)
-  let φ : E.edgeEpiStepShortComplex (0, 1) (2, 0) 2 3 ⟶
+  have hS := (CategoryTheory.SpectralSequence.edgeEpiStepShortComplex_exact E (0, 1) (2, 0) 2 3
+    (ComplexShape.prev_eq' _ ⟨by lia, by lia⟩))
+  let φ : (CategoryTheory.SpectralSequence.edgeEpiStepShortComplex E (0, 1) (2, 0) 2 3) ⟶
       ShortComplex.mk ((E.page 2).d (0, 1) (2, 0)) D.transgression D.d_transgression :=
     ShortComplex.homMk (𝟙 _) (𝟙 _)
-      ((E.pageInfinityIso (2, 0) 3).inv ≫ (D.topGradedIso 2).hom ≫
+      (((CategoryTheory.SpectralSequence.pageInfinityIso E (2, 0) 3)).inv ≫ (D.topGradedIso 2).hom ≫
         D.ι 2 1 ≫ D.ι 2 0 ≫ (D.topIso 2).hom)
       (by simp)
       (by
-        simp only [SpectralSequence.edgeEpiStepShortComplex_g, Category.id_comp,
-          transgression, ← E.edgeEpiStep_pageInfinityIso_inv' (2, 0) 2 3 (by lia),
+        simp only [CategoryTheory.SpectralSequence.edgeEpiStepShortComplex_g, Category.id_comp,
+          transgression, ← (CategoryTheory.SpectralSequence.edgeEpiStep_pageInfinityIso_inv' E (2, 0) 2 3 (by lia)),
           Category.assoc])
   have : Epi φ.τ₁ := by dsimp [φ, ShortComplex.homMk]; infer_instance
   have : IsIso φ.τ₂ := by dsimp [φ, ShortComplex.homMk]; infer_instance

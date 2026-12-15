@@ -45,6 +45,7 @@ All in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 06BZ](https://stacks.math.columbia.edu/tag/06BZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -59,11 +60,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -72,7 +74,7 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image of modules along a morphism of algebraic spaces is additive, at the instance
 spelling of this file. -/
@@ -96,7 +98,7 @@ term of a complex `K` in degrees `≥ n` is right acyclic for the direct image `
 `Rg_*(K) ≅ g_*K`, for every right derived functor `Rg_*` of the direct image (Stacks 015E). -/
 theorem nonempty_rightDerived_obj_iso_of_rightAcyclic
     (K : CochainComplex (Modules.{u, u} B S hS W.obj W.property) ℤ) (n : ℤ) [K.IsStrictlyGE n]
-    (hK : ∀ i, (modulePushforward B S hS g).rightAcyclic (K.X i)) :
+    (hK : ∀ i, (CategoryTheory.Functor.rightAcyclic (modulePushforward B S hS g) (K.X i))) :
     Nonempty (RF.obj (DerivedCategory.Q.obj K) ≅
       DerivedCategory.Q.obj (((modulePushforward B S hS g).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K)) := by
@@ -106,9 +108,9 @@ theorem nonempty_rightDerived_obj_iso_of_rightAcyclic
     (CochainComplex.isKInjective_of_injective L n)
   have hq : QuasiIso (((modulePushforward B S hS g).mapHomologicalComplex
       (ComplexShape.up ℤ)).map i) :=
-    Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic (modulePushforward B S hS g) i
+    CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic (modulePushforward B S hS g) i
       ⟨n, inferInstance⟩ ⟨n, hLn⟩ hK
-      (fun j => Functor.rightAcyclic_of_injective (modulePushforward B S hS g) (L.X j))
+      (fun j => CategoryTheory.Functor.rightAcyclic_of_injective (modulePushforward B S hS g) (L.X j))
   exact ⟨RF.mapIso (asIso (DerivedCategory.Q.map i)) ≪≫ e ≪≫
     (asIso (DerivedCategory.Q.map (((modulePushforward B S hS g).mapHomologicalComplex
       (ComplexShape.up ℤ)).map i))).symm⟩
@@ -117,13 +119,13 @@ end RightDerived
 
 section Affine
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- The ring map `Γ(U) ⟶ Γ(U')` of a morphism of affine representables. -/
 abbrev representedAffineRingHom :
     Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+* Γ((BigFppfOver.toScheme B S hS).obj U', ⊤) :=
-  (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)).hom
+  (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map g)).hom
 
 /-- **Sections of a direct image along a morphism of affine representables**: `Γ(U, g_* F)` is
 `Γ(U', F)` with scalars restricted to `Γ(U)`, naturally in `F`.  It is the conjugate of the
@@ -142,7 +144,7 @@ def modulePushforwardCompRepresentedAffineSectionsIso :
 /-- The counit of the associated module and sections is invertible at a quasi-coherent module. -/
 theorem isIso_representedAffineAssociatedAdjunction_counit_app
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     IsIso ((representedAffineAssociatedAdjunction B S hS U).counit.app N) := by
   have := (representedAffineAssociatedFullyFaithful B S hS U).full
   have := (representedAffineAssociatedFullyFaithful B S hS U).faithful
@@ -158,12 +160,12 @@ def representedAffineAssociatedModulePushforwardIso :
         modulePushforward B S hS (representedSpaceMap B S hS g) ≅
       ModuleCat.restrictScalars.{u, u, u} (representedAffineRingHom B S hS g) ⋙
         representedAffineAssociated B S hS U :=
-  have : _root_.AlgebraicGeometry.IsAffineHom (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+  have : _root_.AlgebraicGeometry.IsAffineHom (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left) := by
     rw [schemeHom_associatedBigEtaleSite]
     exact @AlgebraicGeometry.isAffineHom_of_isAffine _ _ _
-      ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U')›
-      ‹IsAffine ((BigFppfOver.toScheme B S hS).obj U)›
+      ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')›
+      ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)›
   have hc' := fun M => isIso_representedAffineAssociatedAdjunction_counit_app B S hS
     ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
       ((representedAffineAssociated B S hS U').obj M))
@@ -194,8 +196,8 @@ end Affine
 
 section Base
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- **The derived sections of the derived direct image of a perfect object along a morphism of
 affine representables.**  If `F` is perfect on `yoneda.obj U'`, then `RΓ(U, Rg_*F)` is
@@ -243,8 +245,8 @@ theorem exists_iso_representedAffineDerivedSections_derivedPushforward
   have : PreservesFiniteLimits tp :=
     have := (modulePullbackAdjunction B S hS t).rightAdjoint_preservesLimits
     PreservesLimitsOfSize.preservesFiniteLimits.{0, 0} tp
-  have hac : ∀ i, tp.rightAcyclic (C.X i) := fun i => by
-    rw [rightAcyclic_iff_isZero_rightDerived]
+  have hac : ∀ i, (CategoryTheory.Functor.rightAcyclic tp (C.X i)) := fun i => by
+    rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
     intro n hn
     exact isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherentOnSite B S hS t
       (isAffineHom_of_isAffineSpace B S hS _ (isAffineSpace_yoneda B S hS U' inferInstance)
@@ -272,26 +274,26 @@ theorem exists_iso_representedAffineDerivedSections_derivedPushforward
         DerivedCategory.Q.mapIso e₃ ≪≫ (Φ.mapDerivedCategoryFactors.app _).symm) ≪≫
     (asIso ((representedAffineDerivedAdjunction B S hS U).unit.app _)).symm⟩
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- A perfect morphism of representable algebraic spaces has perfect underlying morphism of
 schemes: the identity charts of the two representables form a commuting square of étale charts. -/
 theorem perfect_toScheme_map_of_isPerfect
     (hg : IsPerfect B S hS (representedSpaceMap B S hS g).hom) :
-    _root_.AlgebraicGeometry.Perfect ((BigFppfOver.toScheme B S hS).map g) := by
+    Perfect ((BigFppfOver.toScheme B S hS).map g) := by
   have : MorphismProperty.ContainsIdentities
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have := MorphismProperty.ContainsIdentities.inverseImage
-    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (BigFppfOver.toScheme B S hS)
   have := MorphismProperty.RespectsIso.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
-  exact hg U' U (𝟙 _) (𝟙 _) g (MorphismProperty.presheaf_of_isIso _ _)
-    (MorphismProperty.presheaf_of_isIso _ _)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
+  exact hg U' U (𝟙 _) (𝟙 _) g (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
     (by simp [schemeSpaceMap_hom])
 
 /-- **The affine case of the Tor-dimension estimate.**  If `g : U' ⟶ U` is a morphism of affine
@@ -322,7 +324,7 @@ theorem exists_hasTorAmplitudeCanonical_representedAffineDerivedSections_derived
   have := perfect_toScheme_map_of_isPerfect B S hS g hg
   let f := (BigFppfOver.toScheme B S hS).map g
   obtain ⟨c, d, hcd⟩ := hasFiniteTorDimensionCanonical_restrictScalars_appLE f ⊤
-    (isAffineOpen_top _) ⊤ (isAffineOpen_top _) le_top P ⟨a, b, hP⟩
+    (AlgebraicGeometry.isAffineOpen_top _) ⊤ (AlgebraicGeometry.isAffineOpen_top _) le_top P ⟨a, b, hP⟩
   have hφ : (f.appLE ⊤ ⊤ le_top).hom = representedAffineRingHom B S hS g :=
     congrArg CommRingCat.Hom.hom (Stacks.Descent.appLE_top_top f le_top)
   refine ⟨c, d, BaseChangeTorAmplitude.hasTorAmplitudeCanonical_of_iso ?_ c d hcd⟩
@@ -338,3 +340,4 @@ end Base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

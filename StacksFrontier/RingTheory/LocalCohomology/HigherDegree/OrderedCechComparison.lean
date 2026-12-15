@@ -102,7 +102,7 @@ theorem card_erase_of_card_succ {p : ℕ} (T : {t : Finset (Fin r) // t.card = p
 /-- The component at a `(p+1)`-element set `T` of the differential of `x` in the extended
 alternating Čech complex is the sum, over the elements `k` of `T`, of the transition map applied
 to the component of `x` at `T \ {k}`, with the Čech sign of `k` in `T`. -/
-theorem cechComponent_cechD (p : ℕ) (x : Cech.cechTerm f (M : Type _) p)
+theorem cechComponent_cechD (p : ℕ) (x : Root.Cech.cechTerm f (M : Type _) p)
     (T : {t : Finset (Fin r) // t.card = p + 1}) :
     cechComponent f M (p + 1) T (Cech.cechD f (M : Type _) p x) =
       ∑ k ∈ T.val.attach, Cech.cechSign T.val k.val •
@@ -240,7 +240,7 @@ agree. -/
 theorem cechι_cechComponent_congr (q : ℕ)
     {t t' : {t : Finset (Fin r) // t.card = q}} (h : t.val = t'.val)
     {w : Finset (Fin r)} (hw : t.val ⊆ w) (hw' : t'.val ⊆ w)
-    (x : Cech.cechTerm f (M : Type _) q) :
+    (x : Root.Cech.cechTerm f (M : Type _) q) :
     Cech.cechι f (M : Type _) hw (cechComponent f M q t x) =
       Cech.cechι f (M : Type _) hw' (cechComponent f M q t' x) := by
   obtain rfl : t = t' := Subtype.ext h
@@ -257,7 +257,7 @@ theorem ordIndexEquiv_omit_subset {p : ℕ}
 /-- The component of the differential of the extended alternating Čech complex at the set of
 indices of a strictly increasing tuple `σ` is the alternating sum, over the positions `j`, of the
 transition maps applied to the components at the faces of `σ`. -/
-theorem cechComponent_cechD_ordIndexEquiv (p : ℕ) (x : Cech.cechTerm f (M : Type _) (p + 1))
+theorem cechComponent_cechD_ordIndexEquiv (p : ℕ) (x : Root.Cech.cechTerm f (M : Type _) (p + 1))
     (σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) (p + 1)) :
     cechComponent f M (p + 2) (ordIndexEquiv (p + 1) σ) (Cech.cechD f (M : Type _) (p + 1) x) =
       ∑ j : Fin (p + 2), ((-1 : ℤ) ^ (j : ℕ)) •
@@ -293,7 +293,7 @@ abbrev orderedCechStandard : CochainComplex AddCommGrpCat.{max u v} ℕ :=
 sent to the sum of its values, each placed in the summand of `C^{p+1}(f₁, …, f_r; M)` indexed by
 the set of indices of the corresponding strictly increasing tuple. -/
 def ordCochainToCechTerm (p : ℕ) (s : (orderedCechStandard f M).X p) :
-    Cech.cechTerm f (M : Type _) (p + 1) :=
+    Root.Cech.cechTerm f (M : Type _) (p + 1) :=
   ∑ σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) p,
     DirectSum.lof A {t : Finset (Fin r) // t.card = p + 1}
         (fun t => Cech.cechMod f (M : Type _) t.val) (ordIndexEquiv p σ)
@@ -315,7 +315,7 @@ theorem cechComponent_ordCochainToCechTerm (p : ℕ) (s : (orderedCechStandard f
 cochains of the standard covering in degree `p` are the degree-`p+1` term of the extended
 alternating Čech complex. -/
 def ordCochainEquivCechTerm (p : ℕ) :
-    ((orderedCechStandard f M).X p) ≃+ Cech.cechTerm f (M : Type _) (p + 1) :=
+    ((orderedCechStandard f M).X p) ≃+ Root.Cech.cechTerm f (M : Type _) (p + 1) :=
   AddEquiv.mk'
     { toFun := ordCochainToCechTerm f M p
       invFun := fun x σ => (cechStandardTupleSectionsEquiv f M σ.val).symm
@@ -390,7 +390,7 @@ of the extended alternating Čech complex, the latter read as an abelian group. 
 def ordCechXIso (p : ℕ) :
     (orderedCechStandard f M).X p ≅
       (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}).obj
-        ((_root_.Cech.cechComplex f (M : Type _)).X (p + 1)) :=
+        ((Root.Cech.cechComplex f (M : Type _)).X (p + 1)) :=
   (ordCochainEquivCechTerm f M p).toAddCommGrpIso
 
 /-- The degreewise comparison `Stacks.LocalCohomology.ordCechXIso` commutes with the
@@ -398,9 +398,9 @@ differentials, as a square of morphisms of abelian groups. -/
 theorem ordCechXIso_comm (p : ℕ) :
     (ordCechXIso f M p).hom ≫
         (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}).map
-          ((_root_.Cech.cechComplex f (M : Type _)).d (p + 1) (p + 2)) =
+          ((Root.Cech.cechComplex f (M : Type _)).d (p + 1) (p + 2)) =
       (orderedCechStandard f M).d p (p + 1) ≫ (ordCechXIso f M (p + 1)).hom := by
-  rw [_root_.Cech.cechComplex_d f (M : Type _) (p + 1),
+  rw [Root.Cech.cechComplex_d f (M : Type _) (p + 1),
     Stacks.Cech.orderedCechComplex_d (cechStandardOpen f) (associatedAbPresheaf M) p]
   exact AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => (ordCochainToCechTerm_ordD f M p s).symm)
 
@@ -409,7 +409,7 @@ theorem ordCechXIso_comm (p : ℕ) :
 `q + 2`. -/
 def ordCechShortComplexIso (q : ℕ) :
     (orderedCechStandard f M).sc' q (q + 1) (q + 2) ≅
-      ((_root_.Cech.cechComplex f (M : Type _)).sc' (q + 1) (q + 2) (q + 3)).map
+      ((Root.Cech.cechComplex f (M : Type _)).sc' (q + 1) (q + 2) (q + 3)).map
         (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}) :=
   ShortComplex.isoMk (ordCechXIso f M q) (ordCechXIso f M (q + 1)) (ordCechXIso f M (q + 2))
     (ordCechXIso_comm f M q) (ordCechXIso_comm f M (q + 1))
@@ -420,12 +420,12 @@ covering of `U = Spec A \ V(f₁, …, f_r)` by the standard opens is the degree
 def orderedCechHomologyIsoCechComplexHomology (q : ℕ) :
     (orderedCechStandard f M).homology (q + 1) ≅
       (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}).obj
-        ((_root_.Cech.cechComplex f (M : Type _)).homology (q + 2)) :=
+        ((Root.Cech.cechComplex f (M : Type _)).homology (q + 2)) :=
   (orderedCechStandard f M).homologyIsoSc' q (q + 1) (q + 2) (by simp) (by simp) ≪≫
     ShortComplex.homologyMapIso (ordCechShortComplexIso f M q) ≪≫
     ShortComplex.mapHomologyIso _ _ ≪≫
     (forget₂ (ModuleCat.{max u v} A) AddCommGrpCat.{max u v}).mapIso
-      (((_root_.Cech.cechComplex f (M : Type _)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
+      (((Root.Cech.cechComplex f (M : Type _)).homologyIsoSc' (q + 1) (q + 2) (q + 3)
         (by simp) (by simp)).symm)
 
 end Stacks.LocalCohomology

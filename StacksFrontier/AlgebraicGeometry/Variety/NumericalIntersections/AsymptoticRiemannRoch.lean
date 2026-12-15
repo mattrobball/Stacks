@@ -77,9 +77,10 @@ hold for every `n` because the higher cohomology need not vanish in small degree
 * [Stacks Project, Tag 0B5U](https://stacks.math.columbia.edu/tag/0B5U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Opposite Filter
 open Stacks.SheafOfModules.Invertible
   (tensorPower tensorPower_zero tensorPower_isInvertible tensorProductIso
     tensorPowerCoherence)
@@ -87,6 +88,7 @@ open Stacks.SheafOfModules.Invertible
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -97,27 +99,27 @@ The sections over the whole space are a module over `Γ(X, 𝒪_X)`; restricting
 structure morphism makes them a `k`-vector space.  This is the degree-zero companion of
 `AlgebraicGeometry.cohomologyOverField`, which derives the same functor. -/
 @[ega "I 2.2.5" "field base"]
-public noncomputable def globalSectionsOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) : ModuleCat.{u} k :=
+public noncomputable def globalSectionsOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
-    ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj F)
 
 /-- **Degree-zero cohomology is the global sections.**  Sections over the whole space is a left
 exact functor, so the canonical map to its zeroth right derived functor is an isomorphism
 (`CategoryTheory.Functor.rightDerivedZeroIsoSelf`); restricting scalars to the ground field
 preserves it. -/
-public noncomputable def cohomologyOverFieldZeroIso (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) :
+public noncomputable def cohomologyOverFieldZeroIso (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) :
     cohomologyOverField k f F 0 ≅ globalSectionsOverField k f F :=
   (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
-    ((SheafOfModules.evaluation X.ringCatSheaf
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).mapIso
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf
       (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.app F)
 
 /-- The dimension of the global sections is the dimension of degree-zero cohomology. -/
-public theorem finrank_globalSectionsOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) :
+public theorem finrank_globalSectionsOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) :
     Module.finrank k (globalSectionsOverField k f F) =
       Module.finrank k (cohomologyOverField k f F 0) :=
   ((cohomologyOverFieldZeroIso k f F).toLinearEquiv.finrank_eq).symm
@@ -179,7 +181,7 @@ private theorem sumSubst_coeff (d : ℕ) (p : Polynomial ℚ) :
 An isomorphism `M ≅ N` makes the two tensoring autoequivalences `- ⊗ M` and `- ⊗ N` objectwise
 isomorphic, and `Stacks.Equivalence.powIntertwineObj` carries that to every integer iterate,
 the negative ones through the quasi-inverses. -/
-private noncomputable def tensorPowerIsoOfIso {X : Scheme.{u}} (M N : X.Modules)
+private noncomputable def tensorPowerIsoOfIso {X : AlgebraicGeometry.Scheme.{u}} (M N : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N] (e : M ≅ N) (m : ℤ) :
     tensorPower X.presheaf X.ringCatSheaf.property M m ≅
@@ -198,7 +200,7 @@ private noncomputable def tensorPowerIsoOfIso {X : Scheme.{u}} (M N : X.Modules)
 
 /-- The fold over a list of indices of a constant family of invertible modules, started at a
 tensor power, is the tensor power with the exponents added on. -/
-private noncomputable def twistListTensorPowerIso {X : Scheme.{u}} {r : ℕ}
+private noncomputable def twistListTensorPowerIso {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ}
     (M : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M i)]
     (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
@@ -229,7 +231,7 @@ private theorem finRange_foldl_add {r : ℕ} (n : Fin r → ℤ) (z : ℤ) :
 /-- **A twist of the structure sheaf by a constant family is a single tensor power.**
 `𝒪_X ⊗ M_1^{⊗ n_1} ⊗ ⋯ ⊗ M_r^{⊗ n_r} ≅ N^{⊗ (n_1 + ⋯ + n_r)}` whenever every `M_i` is
 isomorphic to `N`. -/
-private noncomputable def twistedSheafUnitIsoTensorPower {X : Scheme.{u}} {r : ℕ}
+private noncomputable def twistedSheafUnitIsoTensorPower {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ}
     (M : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M i)]
     (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
@@ -246,12 +248,12 @@ private noncomputable def twistedSheafUnitIsoTensorPower {X : Scheme.{u}} {r : �
 
 /-- The Euler characteristic of a twist of the structure sheaf by a constant family is that of the
 corresponding tensor power. -/
-private theorem eulerCharacteristic_twistedSheaf_unit {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (M : Fin r → X.Modules)
+private theorem eulerCharacteristic_twistedSheaf_unit {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {r : ℕ} (M : Fin r → X.Modules)
     [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M i)]
     (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
     (e : ∀ i, M i ≅ N) (n : Fin r → ℤ)
-    [(twistedSheaf (SheafOfModules.unit X.ringCatSheaf) M n).IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) M n))] :
     eulerCharacteristic k f (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) M n) =
       @eulerCharacteristic k _ X f _ (tensorPower X.presheaf X.ringCatSheaf.property N (∑ i, n i))
         (SheafOfModules.isCoherent_of_isInvertible k f _) :=
@@ -263,7 +265,7 @@ private theorem eulerCharacteristic_twistedSheaf_unit {k : Type u} [Field k] {X 
 
 section
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (d : ℕ) (hdim : topologicalKrullDim X = (d : WithBot ℕ∞)) (L : X.Modules)
   [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
   (hL : Scheme.Modules.IsAmple X L)
@@ -295,7 +297,7 @@ private theorem exists_eulerPolynomial_tensorPower :
           (SheafOfModules.isCoherent_of_isInvertible k f
             (tensorPower X.presheaf X.ringCatSheaf.property L m)) : ℤ) : ℚ) := by
   classical
-  have hunit : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   have : ∀ _ : Fin 1, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     fun _ => inferInstance
@@ -328,8 +330,8 @@ private theorem exists_eulerPolynomial_tensorPower :
     have hcast : (fun j : Fin 1 => ((m : ℤ) : ℚ)) = fun _ : Fin 1 => (m : ℚ) := rfl
     rw [hcast] at hval
     rw [hval]
-    have : (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 => L)
-        (fun _ => m)).IsCoherent := twistedSheaf_isCoherent _ _ _
+    have : (Root.SheafOfModules.IsCoherent (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 => L)
+        (fun _ => m))) := twistedSheaf_isCoherent _ _ _
     have := SheafOfModules.isCoherent_of_isInvertible k f
       (tensorPower X.presheaf X.ringCatSheaf.property L m)
     have h := eulerCharacteristic_twistedSheaf_unit (k := k) f (fun _ : Fin 1 => L) L
@@ -362,12 +364,12 @@ private theorem selfIntersectionNumber_eq_factorial_mul_coeff (p : Polynomial �
     rw [sumSubst_eval d p hnat]
     have hcast : (∑ j, ((n j : ℤ) : ℚ)) = (((∑ j, n j : ℤ)) : ℚ) := by push_cast; ring
     rw [hcast, hpeval (∑ j, n j)]
-    have : (twistedSheaf (SheafOfModules.unit X.ringCatSheaf)
-        (fun j : Fin d => (Scheme.Modules.pullback (𝟙 X)).obj L) n).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (twistedSheaf (SheafOfModules.unit X.ringCatSheaf)
+        (fun j : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj L) n)) :=
       isCoherent_twistedSheafUnitPullback k f (𝟙 X) (fun _ : Fin d => L) n
     have h := eulerCharacteristic_twistedSheaf_unit (k := k) (𝟙 X ≫ f)
-      (fun _ : Fin d => (Scheme.Modules.pullback (𝟙 X)).obj L) L
-      (fun _ => (Scheme.Modules.pullbackId X).app L) n
+      (fun _ : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj L) L
+      (fun _ => (AlgebraicGeometry.Scheme.Modules.pullbackId X).app L) n
     simp only [Category.id_comp] at h
     exact (congrArg _ h).symm
 
@@ -406,7 +408,7 @@ public theorem exists_degree_lt_eventually_finrank_globalSections_eq :
       have hne : s ≠ d := Nat.ne_of_gt hsd
       simp [hzero, hne]
   · -- the vanishing of higher cohomology for large `n`
-    have hunit : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+    have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules)) :=
       Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
     have hinvRS : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
         (structureSheafRing X.toRingedSpace).property L := ‹_›
@@ -428,13 +430,13 @@ public theorem exists_degree_lt_eventually_finrank_globalSections_eq :
           tensorPower X.presheaf X.ringCatSheaf.property L (n : ℤ) :=
         Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor X.presheaf
           X.ringCatSheaf.property _
-      have h2 : IsZero (((SheafOfModules.evaluation X.ringCatSheaf
+      have h2 : IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived r).obj
             (tensorPower X.presheaf X.ringCatSheaf.property L (n : ℤ))) :=
-        IsZero.of_iso h (((SheafOfModules.evaluation X.ringCatSheaf
+        IsZero.of_iso h (((_root_.SheafOfModules.evaluation X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived r).mapIso hiso.symm)
       exact (ModuleCat.restrictScalars
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map_isZero h2
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).map_isZero h2
     have := SheafOfModules.isCoherent_of_isInvertible k f
       (tensorPower X.presheaf X.ringCatSheaf.property L (n : ℤ))
     have hchi : (@eulerCharacteristic k _ X f _
@@ -480,3 +482,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

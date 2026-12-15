@@ -54,19 +54,21 @@ property are the two instances of it used here.
 * [Stacks Project, Tag 01J7](https://stacks.math.columbia.edu/tag/01J7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace CodimensionZeroPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : CodimensionZeroPresentation B S hS X)
 
 /-! ### The presenting chart is an open immersion -/
@@ -93,7 +95,7 @@ theorem isEtale_chart : IsEtale B S hS P.chart := by
     ((MorphismProperty.relative_monotone (F := yoneda) ?_) _ P.presheaf_isOpenImmersion_chart)
   intro A C f hf
   change @AlgebraicGeometry.IsOpenImmersion.{u} _ _ ((BigFppfOver.toScheme B S hS).map f) at hf
-  change Etale ((BigFppfOver.toScheme B S hS).map f)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)
   let := hf
   infer_instance
 
@@ -128,7 +130,7 @@ theorem ringKrullDim_stalk_eq_zero (hX : IsAlgebraicSpace B S hS X) :
 is stable under base change and composition, respects isomorphisms and holds for the canonical
 morphism `Spec 𝒪_{X, η} ⟶ X'` of the presenting scheme, then every scheme morphism obtained
 from `j_η : Spec(𝒪_{X, η}) ⟶ X` by base change has `Q`. -/
-theorem relative_fromSpecStalk (Q : MorphismProperty Scheme.{u}) [Q.IsStableUnderBaseChange]
+theorem relative_fromSpecStalk (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsStableUnderBaseChange]
     [Q.IsStableUnderComposition] [Q.RespectsIso]
     (hopen : @AlgebraicGeometry.IsOpenImmersion.{u} ≤ Q)
     (hstalk : Q (P.schemeObj.fromSpecStalk (P.schemePointAt hx))) :
@@ -194,7 +196,7 @@ theorem pointsMap_fromSpecStalk (hX : IsAlgebraicSpace B S hS X)
     rw [pointsToScheme_pointsMap_yoneda, P.toScheme_map_specStalkToScheme hx]
     rw [Subsingleton.elim (pointsToScheme B S hS (P.specStalk hx) z)
       (IsLocalRing.closedPoint (P.stalk hx))]
-    exact Scheme.fromSpecStalk_closedPoint
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   rw [show P.fromSpecStalk hx = yoneda.map (P.specStalkToScheme hx) ≫ P.chart from rfl,
     pointsMap_comp_apply, h1]
   exact P.pointsMap_chart_chartPointAt hx
@@ -215,7 +217,7 @@ theorem ringKrullDim_stalk_specStalkChart (hX : IsAlgebraicSpace B S hS X)
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS @AlgebraicGeometry.Etale.{u}
   have hg : Q (yoneda.preimage W.obj.hom) :=
     (MorphismProperty.relative_map_iff (F := yoneda) (P := Q)).mp (by simpa using W.property)
-  let : Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.obj.hom)) := hg
+  let : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.obj.hom)) := hg
   refine (ringKrullDim_stalk_eq_of_etale
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.obj.hom)) z).trans ?_
   refine (ringKrullDim_stalk_eq_zero_iff_mem_genericPoints _ _).mpr ?_
@@ -227,3 +229,4 @@ end CodimensionZeroPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -74,7 +74,7 @@ theorem isZero_of_isZero_restrictScalars {R S : Type u} [Ring R] [Ring S] (φ : 
 namespace GradedQcohAlgebra
 
 variable {X : Scheme.{u}} (D : GradedQcohAlgebra X)
-  (M : _root_.SheafOfModules.GradedModule.{u, u, u} D.alg)
+  (M : SheafOfModules.GradedModule.{u, u, u} D.alg)
   (hqc : ∀ n : ℤ, (pieceModule M n).IsQuasicoherent)
   (L : X.Modules) [IsInvertibleModule X L]
 
@@ -94,7 +94,7 @@ theorem isZero_pieceTwist_of_isZero_baseChangeTwist {Y : Scheme.{u}}
     (f' : D.relSpec.left ⟶ Y) (p d : ℕ)
     (hz : IsZero ((ModuleCat.restrictScalars f'.appTop.hom).obj
         (cohomologyOf D.relSpec.left p
-          (tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+          (RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
             (tensorPowModule D.relSpec.left
               (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ)))))) :
     ∀ n : ℤ, IsZero (cohomologyOf X p (pieceTwist M L n (d : ℤ))) := by
@@ -111,29 +111,29 @@ theorem isZero_pieceTwist_of_isZero_baseChangeTwist {Y : Scheme.{u}}
   have hpowqc : (tensorPowModule D.relSpec.left
       (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ)).IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
-  have hTqc : (tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+  have hTqc : (RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
       (tensorPowModule D.relSpec.left
         (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ))).IsQuasicoherent :=
     Stacks.AmpleFiniteSurjective.isQuasicoherent_tensorModules _ _
   -- (1) drop the restriction of scalars
   have h1 : IsZero (cohomologyOf D.relSpec.left p
-      (tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+      (RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
         (tensorPowModule D.relSpec.left
           (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ)))) :=
     isZero_of_isZero_restrictScalars f'.appTop.hom _ hz
   -- (2) [Stacks, Tag 089W] along the affine `π`
   have h2 : IsZero (cohomologyOf X p
       ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).obj
-        (tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+        (RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
           (tensorPowModule D.relSpec.left
             (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ))))) :=
     ((ModuleCat.restrictScalars D.relSpec.hom.appTop.hom).map_isZero h1).of_iso
       (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward D.relSpec.hom _ p).symm
   -- (3) the projection formula, and `(π^*L)^{⊗d} ≅ π^*(L^{⊗d})`
-  have e2 : tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+  have e2 : RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
         ((_root_.AlgebraicGeometry.Scheme.Modules.pullback D.relSpec.hom).obj
           (tensorPowModule X L (d : ℤ))) ≅
-      tensorModules D.relSpec.left (D.baseChangeModule M hqc)
+      RelativeVeryAmple.tensorModules D.relSpec.left (D.baseChangeModule M hqc)
         (tensorPowModule D.relSpec.left
           (Stacks.AmpleLocallyClosed.pullbackModule D.relSpec.hom L) (d : ℤ)) :=
     tensorModulesMapIso D.relSpec.left (Iso.refl _)
@@ -141,13 +141,13 @@ theorem isZero_pieceTwist_of_isZero_baseChangeTwist {Y : Scheme.{u}}
   have e1 := (Stacks.ProjectionFormula.pushforwardTensorRightNatIso D.relSpec.hom
     (tensorPowModule X L (d : ℤ))).app (D.baseChangeModule M hqc)
   -- (4) `π_* F' ≅ ∐ₙ Fₙ`
-  have e3 : tensorModules X
+  have e3 : RelativeVeryAmple.tensorModules X
         ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).obj
           (D.baseChangeModule M hqc)) (tensorPowModule X L (d : ℤ)) ≅
-      tensorModules X (∐ fun n : ℤ => M.piece n) (tensorPowModule X L (d : ℤ)) :=
+      RelativeVeryAmple.tensorModules X (∐ fun n : ℤ => M.piece n) (tensorPowModule X L (d : ℤ)) :=
     tensorModulesMapIso X (D.coprodPushforwardIso M hqc).symm (Iso.refl _)
   have h3 : IsZero (cohomologyOf X p
-      (tensorModules X (∐ fun n : ℤ => M.piece n) (tensorPowModule X L (d : ℤ)))) :=
+      (RelativeVeryAmple.tensorModules X (∐ fun n : ℤ => M.piece n) (tensorPowModule X L (d : ℤ)))) :=
     h2.of_iso ((((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).mapIso
       ((_root_.AlgebraicGeometry.Scheme.Modules.pushforward D.relSpec.hom).mapIso e2.symm ≪≫
         e1 ≪≫ e3))).symm

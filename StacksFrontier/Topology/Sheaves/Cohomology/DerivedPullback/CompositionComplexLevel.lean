@@ -61,7 +61,7 @@ comparisons.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPullbackComparison)
 open Stacks.Cohomology.DerivedPushforwardComposition
   (derivedPullbackCompIsoCanonical_hom_app_comp_comparison)
@@ -209,20 +209,20 @@ namespace AlgebraicGeometry.StandardModel
 written out as a composite of four maps: the comparison of [Stacks Project, Tag 06YJ] conjugated
 by the identification of the two presentations of the derived category and by the factorisation
 of degreewise pullback through the homotopy category. -/
-theorem derivedPullbackComplexComparison_app {X Y : RingedSpace.{u, u}} (a : X ⟶ Y)
-    (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ) :
-    (derivedPullbackComplexComparison a).app K =
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app {X Y : RingedSpace.{u, u}} (a : X ⟶ Y)
+    (K : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing Y)) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison a).app K =
       (derivedPullback a).map
           ((DerivedCategory.quotientCompQhIso
-            (SheafOfModules.{u} (structureSheafRing Y))).inv.app K) ≫
+            (SheafOfModules.{u} (Stacks.structureSheafRing Y))).inv.app K) ≫
         (derivedPullbackComparison a).app
-          ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Y))
+          ((HomotopyCategory.quotient (SheafOfModules.{u} (Stacks.structureSheafRing Y))
             (ComplexShape.up ℤ)).obj K) ≫
         DerivedCategory.Qh.map
           (((modulePullback a).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app K) ≫
-        (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (structureSheafRing X))).hom.app
+        (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (Stacks.structureSheafRing X))).hom.app
           (((modulePullback a).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
-  dsimp only [derivedPullbackComplexComparison]
+  dsimp only [Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison]
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp]
 
@@ -233,22 +233,22 @@ pullbacks followed by the iterated comparison.
 
 This is `derivedPullbackCompIsoCanonical_hom_app_comp_comparison` transported along
 `CategoryTheory.DerivedCategory.quotientCompQhIso`. -/
-theorem derivedPullbackComplexComparison_comp_compIsoCanonical {X Y Z : RingedSpace.{u, u}}
-    (a : X ⟶ Y) (b : Y ⟶ Z) (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ) :
-    (derivedPullbackComplexComparison (a ≫ b)).app K ≫
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_comp_compIsoCanonical {X Y Z : RingedSpace.{u, u}}
+    (a : X ⟶ Y) (b : Y ⟶ Z) (K : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing Z)) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (a ≫ b)).app K ≫
         DerivedCategory.Q.map
           ((Functor.mapHomologicalComplexCompIso
             (Stacks.DerivedPullback.Composition.modulePullbackComp a b)
             (ComplexShape.up ℤ)).inv.app K) =
       (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical a b).inv.app
           (DerivedCategory.Q.obj K) ≫
-        (derivedPullback a).map ((derivedPullbackComplexComparison b).app K) ≫
-          (derivedPullbackComplexComparison a).app
+        (derivedPullback a).map ((Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison b).app K) ≫
+          (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison a).app
             (((modulePullback b).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) :=
   Stacks.DerivedPullback.ComplexLevel.comparison_comp_of_homotopyPinning
-    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (structureSheafRing X)))
-    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (structureSheafRing Y)))
-    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (structureSheafRing Z)))
+    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (Stacks.structureSheafRing X)))
+    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (Stacks.structureSheafRing Y)))
+    (DerivedCategory.quotientCompQhIso (SheafOfModules.{u} (Stacks.structureSheafRing Z)))
     ((modulePullback a).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
     ((modulePullback b).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
     ((modulePullback (a ≫ b)).mapHomotopyCategoryFactors (ComplexShape.up ℤ))
@@ -258,12 +258,12 @@ theorem derivedPullbackComplexComparison_comp_compIsoCanonical {X Y Z : RingedSp
     (Stacks.DerivedPullback.Composition.pullbackOnHomotopyCompIso a b)
     (Functor.mapHomologicalComplexCompIso
       (Stacks.DerivedPullback.Composition.modulePullbackComp a b) (ComplexShape.up ℤ))
-    (derivedPullbackComplexComparison a) (derivedPullbackComplexComparison b)
-    (derivedPullbackComplexComparison (a ≫ b))
-    (derivedPullbackComplexComparison_app a) (derivedPullbackComplexComparison_app b)
-    (derivedPullbackComplexComparison_app (a ≫ b))
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison a) (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison b)
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (a ≫ b))
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app a) (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app b)
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app (a ≫ b))
     (derivedPullbackCompIsoCanonical_hom_app_comp_comparison a b)
-    (fun M => StacksDraft.MapHomotopyCategory.mapHomotopyCategoryCompIso_hom_app_comp_factors
+    (fun M => Stacks.StacksDraft.MapHomotopyCategory.mapHomotopyCategoryCompIso_hom_app_comp_factors
       (Stacks.DerivedPullback.Composition.modulePullbackComp a b) (ComplexShape.up ℤ) M)
     K
 
@@ -271,17 +271,17 @@ theorem derivedPullbackComplexComparison_comp_compIsoCanonical {X Y Z : RingedSp
 statement as `derivedPullbackComplexComparison_comp_compIsoCanonical`, for a factorisation
 `p ≫ q = k` of morphisms of schemes and the composition isomorphisms of
 `AlgebraicGeometry.Scheme.Modules` and `Stacks.DerivedPullback.schemeFactorIso`. -/
-theorem derivedPullbackComplexComparison_comp_schemeFactorIso {X Y Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_comp_schemeFactorIso {X Y Z : Scheme.{u}}
     (p : X ⟶ Y) (q : Y ⟶ Z) (k : X ⟶ Z) (hk : p ≫ q = k)
-    (K : CochainComplex (SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) ℤ) :
-    (derivedPullbackComplexComparison k.toLRSHom.toShHom).app K ≫
+    (K : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing Z.toRingedSpace)) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison k.toLRSHom.toShHom).app K ≫
         DerivedCategory.Q.map
           ((NatIso.mapHomologicalComplex (Scheme.Modules.pullbackComp p q ≪≫
             Scheme.Modules.pullbackCongr hk).symm (ComplexShape.up ℤ)).hom.app K) =
       (Stacks.DerivedPullback.schemeFactorIso p q k hk).inv.app (DerivedCategory.Q.obj K) ≫
         (derivedPullback p.toLRSHom.toShHom).map
-            ((derivedPullbackComplexComparison q.toLRSHom.toShHom).app K) ≫
-          (derivedPullbackComplexComparison p.toLRSHom.toShHom).app
+            ((Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison q.toLRSHom.toShHom).app K) ≫
+          (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison p.toLRSHom.toShHom).app
             (((Scheme.Modules.pullback q).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) := by
   subst hk
   have hpc : (Scheme.Modules.pullbackComp p q ≪≫
@@ -293,7 +293,7 @@ theorem derivedPullbackComplexComparison_comp_schemeFactorIso {X Y Z : Scheme.{u
           Iso.refl (Scheme.Modules.pullback (p ≫ q)) from rfl)).trans
       ((Iso.trans_refl _).trans (Stacks.Scheme.Modules.pullbackComp_eq_modulePullbackComp p q))
   rw [hpc]
-  exact derivedPullbackComplexComparison_comp_compIsoCanonical p.toLRSHom.toShHom
+  exact Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_comp_compIsoCanonical p.toLRSHom.toShHom
     q.toLRSHom.toShHom K
 
 /-! ### The cocycle for a pair of ring maps -/
@@ -302,14 +302,14 @@ variable (R S T : CommRingCat.{u}) (f : R ⟶ S) (g : S ⟶ T)
 
 /-- The composition isomorphism `Lf^* ⋙ Lg^* ≅ L(f ≫ g)^*` of [Stacks Project, Tag 0D5S] for the
 morphisms of affine schemes induced by `f : R ⟶ S` and `g : S ⟶ T`. -/
-def specDerivedPullbackComp :
-    specDerivedPullback f ⋙ specDerivedPullback g ≅ specDerivedPullback (f ≫ g) :=
+def _root_.Stacks.AlgebraicGeometry.StandardModel.specDerivedPullbackComp :
+    Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback f ⋙ Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g ≅ Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback (f ≫ g) :=
   Stacks.DerivedPullback.schemeFactorIso (Spec.map g) (Spec.map f) (Spec.map (f ≫ g))
     (Spec.map_comp f g).symm
 
 /-- The degreewise composition isomorphism `f^* ⋙ g^* ≅ (f ≫ g)^*` on sheaves of modules over
 the affine schemes induced by `f : R ⟶ S` and `g : S ⟶ T`. -/
-def specPullbackComp :
+def _root_.Stacks.AlgebraicGeometry.StandardModel.specPullbackComp :
     Scheme.Modules.pullback (Spec.map f) ⋙ Scheme.Modules.pullback (Spec.map g) ≅
       Scheme.Modules.pullback (Spec.map (f ≫ g)) :=
   Scheme.Modules.pullbackComp (Spec.map g) (Spec.map f) ≪≫
@@ -317,27 +317,27 @@ def specPullbackComp :
 
 /-- The comparison from `Q ⋙ (Lf^* ⋙ Lg^*)` to the iterated degreewise pullback: the comparison
 for `Lf^*` pushed along `Lg^*`, then the comparison for `Lg^*`. -/
-def iteratedDerivedPullbackComplexComparison :
-    DerivedCategory.Q ⋙ (specDerivedPullback f ⋙ specDerivedPullback g) ⟶
+def _root_.Stacks.AlgebraicGeometry.StandardModel.iteratedDerivedPullbackComplexComparison :
+    DerivedCategory.Q ⋙ (Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback f ⋙ Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g) ⟶
       (Scheme.Modules.pullback (Spec.map f)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         ((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           DerivedCategory.Q) :=
   (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom)
-      (specDerivedPullback g) ≫
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom)
+      (Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g) ≫
     (Functor.associator _ _ _).hom ≫
-    Functor.whiskerLeft _ (derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom)
+    Functor.whiskerLeft _ (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom)
 
 /-- `AlgebraicGeometry.StandardModel.specPullbackComp` on complexes, after localisation: the
 degreewise pullback along `Spec (f ≫ g)` is the iterated degreewise pullback. -/
-def iteratedPullbackComplexIso :
+def _root_.Stacks.AlgebraicGeometry.StandardModel.iteratedPullbackComplexIso :
     (Scheme.Modules.pullback (Spec.map (f ≫ g))).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q ≅
       (Scheme.Modules.pullback (Spec.map f)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         ((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           DerivedCategory.Q) :=
   Functor.isoWhiskerRight
-      (NatIso.mapHomologicalComplex (specPullbackComp R S T f g).symm (ComplexShape.up ℤ) ≪≫
+      (NatIso.mapHomologicalComplex (Stacks.AlgebraicGeometry.StandardModel.specPullbackComp R S T f g).symm (ComplexShape.up ℤ) ≪≫
         (Functor.mapHomologicalComplexCompIso
           (Iso.refl (Scheme.Modules.pullback (Spec.map f) ⋙
             Scheme.Modules.pullback (Spec.map g))) (ComplexShape.up ℤ)).symm)
@@ -346,17 +346,17 @@ def iteratedPullbackComplexIso :
 
 /-- The value of `AlgebraicGeometry.StandardModel.iteratedDerivedPullbackComplexComparison` at a
 complex: the comparison for `Lf^*` pushed along `Lg^*`, then the comparison for `Lg^*`. -/
-theorem iteratedDerivedPullbackComplexComparison_app
-    (K : CochainComplex (SheafOfModules.{u} (structureSheafRing (Spec R).toRingedSpace)) ℤ) :
-    (iteratedDerivedPullbackComplexComparison R S T f g).app K =
-      (specDerivedPullback g).map
-          ((derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom).app K) ≫
-        (derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom).app
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.iteratedDerivedPullbackComplexComparison_app
+    (K : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing (Spec R).toRingedSpace)) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.iteratedDerivedPullbackComplexComparison R S T f g).app K =
+      (Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g).map
+          ((Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom).app K) ≫
+        (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom).app
           (((Scheme.Modules.pullback (Spec.map f)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) :=
   Stacks.DerivedPullback.ComplexLevel.whiskerComp_app
-    (derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom)
-    (derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom) K
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map f).toLRSHom.toShHom)
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom) K
 
 end AlgebraicGeometry.StandardModel
 

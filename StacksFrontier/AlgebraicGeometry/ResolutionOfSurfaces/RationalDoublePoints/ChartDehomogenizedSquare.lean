@@ -25,13 +25,15 @@ is needed beyond `q(1, y₂, y₃)` mapping to zero in `A'/x₁A'`.
   the chart at an arbitrary spelling of `x₁` and of the maximal ideal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {x : Fin 3 → A}
   (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away (x 0) S]
@@ -41,9 +43,9 @@ quotient. -/
 theorem chartPresentation_dehomogenized_eq_zero (hx : ∀ i, x i ∈ maximalIdeal A)
     (a : Fin 3 → Fin 3 → A) (hupper : ∀ p r, r < p → a p r = 0)
     (hrel : ∑ p, ∑ r, a p r * (x p * x r) ∈ maximalIdeal A ^ 3) :
-    chartPresentation S hx (C (residue A (a 0 0)) + C (residue A (a 0 1)) * X 0 +
-      C (residue A (a 0 2)) * X 1 + C (residue A (a 1 1)) * X 0 ^ 2 +
-      C (residue A (a 1 2)) * X 0 * X 1 + C (residue A (a 2 2)) * X 1 ^ 2) = 0 := by
+    chartPresentation S hx (C (residue A (a 0 0)) + C (residue A (a 0 1)) * MvPolynomial.X 0 +
+      C (residue A (a 0 2)) * MvPolynomial.X 1 + C (residue A (a 1 1)) * MvPolynomial.X 0 ^ 2 +
+      C (residue A (a 1 2)) * MvPolynomial.X 0 * MvPolynomial.X 1 + C (residue A (a 2 2)) * MvPolynomial.X 1 ^ 2) = 0 := by
   rw [← dehomogenizeFirst_quadraticFormPoly_fin_three (fun p r => residue A (a p r))
     (fun p r h => by simp [hupper p r h]),
     chartPresentation_dehomogenizeFirst_eq_mk_fraction S hx
@@ -68,9 +70,9 @@ theorem dehomogenized_mem_sq_of_not_isRegularLocalRing [IsNoetherianRing A]
       (Ideal.map (Ideal.Quotient.mk (Ideal.span
         {algebraMap A (affineBlowupAlgebra (maximalIdeal A) (x 0) S) (x 0)})) z)
     M.IsMaximal ∧
-      (C (residue A (a 0 0)) + C (residue A (a 0 1)) * X 0 +
-        C (residue A (a 0 2)) * X 1 + C (residue A (a 1 1)) * X 0 ^ 2 +
-        C (residue A (a 1 2)) * X 0 * X 1 + C (residue A (a 2 2)) * X 1 ^ 2 :
+      (C (residue A (a 0 0)) + C (residue A (a 0 1)) * MvPolynomial.X 0 +
+        C (residue A (a 0 2)) * MvPolynomial.X 1 + C (residue A (a 1 1)) * MvPolynomial.X 0 ^ 2 +
+        C (residue A (a 1 2)) * MvPolynomial.X 0 * MvPolynomial.X 1 + C (residue A (a 2 2)) * MvPolynomial.X 1 ^ 2 :
           MvPolynomial (Fin 2) (ResidueField A)) ∈ M ^ 2 := by
   intro M
   let A' := affineBlowupAlgebra (maximalIdeal A) (x 0) S
@@ -88,8 +90,8 @@ theorem dehomogenized_mem_sq_of_not_isRegularLocalRing [IsNoetherianRing A]
   have hM : M.IsMaximal := Ideal.comap_isMaximal_of_surjective _ hπ
   refine ⟨hM, ?_⟩
   set f : MvPolynomial (Fin 2) (ResidueField A) := C (residue A (a 0 0)) +
-    C (residue A (a 0 1)) * X 0 + C (residue A (a 0 2)) * X 1 + C (residue A (a 1 1)) * X 0 ^ 2 +
-    C (residue A (a 1 2)) * X 0 * X 1 + C (residue A (a 2 2)) * X 1 ^ 2 with hfdef
+    C (residue A (a 0 1)) * MvPolynomial.X 0 + C (residue A (a 0 2)) * MvPolynomial.X 1 + C (residue A (a 1 1)) * MvPolynomial.X 0 ^ 2 +
+    C (residue A (a 1 2)) * MvPolynomial.X 0 * MvPolynomial.X 1 + C (residue A (a 2 2)) * MvPolynomial.X 1 ^ 2 with hfdef
   have hf0 : chartPresentation S hx f = 0 :=
     chartPresentation_dehomogenized_eq_zero S hx a hupper hrel
   have hfM : f ∈ M := by
@@ -157,9 +159,9 @@ theorem exists_ne_top_dehomogenized_mem_sq_of_not_isRegularLocalRing [IsNoetheri
     (hdim : 2 ≤ ringKrullDim (Localization.AtPrime z))
     (hsing : ¬ IsRegularLocalRing (Localization.AtPrime z)) :
     ∃ I : Ideal (MvPolynomial (Fin 2) (ResidueField A)), I ≠ ⊤ ∧
-      (C (residue A (a 0 0)) + C (residue A (a 0 1)) * X 0 +
-        C (residue A (a 0 2)) * X 1 + C (residue A (a 1 1)) * X 0 ^ 2 +
-        C (residue A (a 1 2)) * X 0 * X 1 + C (residue A (a 2 2)) * X 1 ^ 2 :
+      (C (residue A (a 0 0)) + C (residue A (a 0 1)) * MvPolynomial.X 0 +
+        C (residue A (a 0 2)) * MvPolynomial.X 1 + C (residue A (a 1 1)) * MvPolynomial.X 0 ^ 2 +
+        C (residue A (a 1 2)) * MvPolynomial.X 0 * MvPolynomial.X 1 + C (residue A (a 2 2)) * MvPolynomial.X 1 ^ 2 :
           MvPolynomial (Fin 2) (ResidueField A)) ∈ I ^ 2 := by
   subst hM ha₀
   have hx : ∀ i, x i ∈ maximalIdeal A := fun i => hspan ▸ Ideal.subset_span ⟨i, rfl⟩
@@ -170,3 +172,4 @@ theorem exists_ne_top_dehomogenized_mem_sq_of_not_isRegularLocalRing [IsNoetheri
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -145,15 +145,17 @@ instance search does not see through the mismatch.
 * [Stacks Project, Tag 06P6](https://stacks.math.columbia.edu/tag/06P6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A section of a separated 1-morphism is a closed immersion -/
 
@@ -300,10 +302,10 @@ private theorem relativeProperty_twoFibreProductFst_of_relativeDiagonal
       𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom) h
 
@@ -467,3 +469,4 @@ end Inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

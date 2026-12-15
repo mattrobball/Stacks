@@ -28,13 +28,15 @@ change result Stacks 0GD1; the statement itself is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite `f ≫ g` whose second factor is a monomorphism exhibits the source of `f` as
 the fibre product of `f ≫ g` and `g`: the square with sides `𝟙 X` and `f` over `f ≫ g` and
@@ -66,7 +68,7 @@ The hypothesis `hcond` can never be supplied (see
 the source's hypotheses, is
 `AlgebraicGeometry.FormalSpace.isRigEtale_of_comp_of_isAdicMorphism_of_mono_of_isLocallyNoetherian`.
 -/
-theorem isRigEtale_of_comp_of_isAdicMorphism_of_mono (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigEtale_of_comp_of_isAdicMorphism_of_mono (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
@@ -96,3 +98,4 @@ theorem isRigEtale_of_comp_of_isAdicMorphism_of_mono (B : BigFppfSite.{u}) (S : 
   rwa [hpb.isoPullback_hom_snd] at hmain
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

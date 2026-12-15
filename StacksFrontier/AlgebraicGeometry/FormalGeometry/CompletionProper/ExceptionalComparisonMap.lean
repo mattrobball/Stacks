@@ -73,14 +73,14 @@ there exists a map
 in `Coh(Y, 𝒥)` whose kernel and cokernel are annihilated by a power of `𝒦`. -/
 @[stacks 088B]
 public theorem exists_isKernelCokernelAnnihilatedByPower_comparisonMap
-    {X Y : Scheme.{u}} [IsNoetherian Y] (J K : Y.IdealSheafData)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (J K : Y.IdealSheafData)
     (f : X ⟶ Y) [IsProper f] (hf : IsIso (f ∣_ K.support.compl))
-    (G : CoherentAdicSystems J) (F : X.Modules) [F.IsCoherent] :
+    (G : CoherentAdicSystems J) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ _β : (coherentAdicPullback f J).obj G ≅
         (completionFunctor X (J.comap f)).obj ⟨F, inferInstance⟩,
@@ -89,10 +89,10 @@ public theorem exists_isKernelCokernelAnnihilatedByPower_comparisonMap
         IsKernelCokernelAnnihilatedByPower K α.hom := by
   intro β
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X :=
+  let : AlgebraicGeometry.IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   have : IsIso (limMap (pushforwardCompletionComparison f J F)) :=
     isIso_limMap_pushforwardCompletionComparison f J F

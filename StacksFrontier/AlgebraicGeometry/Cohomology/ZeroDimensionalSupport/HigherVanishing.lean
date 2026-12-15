@@ -49,19 +49,21 @@ states.
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The higher cohomology of a coherent module with zero-dimensional support vanishes on every
 open subset.** Such a module is flasque, and a flasque sheaf of modules is acyclic for sections
 over any open. -/
 theorem isZero_hgroup_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (U : X.Opens) (i : ℕ) (hi : 0 < i) :
     IsZero (Hgroup X.ringCatSheaf U i F) :=
@@ -78,7 +80,7 @@ The global generation clause of the same tag is
 `AlgebraicGeometry.nonempty_generatingSections_of_support_dim_le_zero`. -/
 @[stacks 0B3J "vanishing"]
 theorem isZero_hgroup_top_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     (i : ℕ) (hi : 0 < i) :
     IsZero (Hgroup X.ringCatSheaf ⊤ i F) :=
@@ -87,3 +89,4 @@ theorem isZero_hgroup_top_of_support_dim_le_zero
 end AlgebraicGeometry
 
 end
+end Stacks

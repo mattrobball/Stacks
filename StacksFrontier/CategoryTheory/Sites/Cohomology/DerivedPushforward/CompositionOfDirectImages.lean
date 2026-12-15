@@ -76,9 +76,10 @@ a clause of neither.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedToposSiteHom
 
@@ -146,3 +147,4 @@ lemma pushforwardToposCompIso_inv_app_val_app
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

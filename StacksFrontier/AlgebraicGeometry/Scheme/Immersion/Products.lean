@@ -35,29 +35,31 @@ that product is an immersion by Mathlib's instance for `prod.lift (𝟙 U) (𝟙
 * [Stacks Project, Tag 01KJ](https://stacks.math.columbia.edu/tag/01KJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A binary product of open immersions of schemes is an open immersion.** Open immersions
 are stable under composition and under base change, and `prod.map f g` is a composite of base
 changes of `f` and of `g`. -/
 @[ega "I 4.3.1" "special case"]
-theorem isOpenImmersion_prod_map {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ W)
-    [IsOpenImmersion f] [IsOpenImmersion g] : IsOpenImmersion (prod.map f g) :=
-  MorphismProperty.prod_map (@IsOpenImmersion.{u}) f g inferInstance inferInstance
+theorem isOpenImmersion_prod_map {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ W)
+    [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] : AlgebraicGeometry.IsOpenImmersion (prod.map f g) :=
+  CategoryTheory.MorphismProperty.prod_map (@AlgebraicGeometry.IsOpenImmersion.{u}) f g inferInstance inferInstance
 
 /-- **A kernel pair gives an immersion into the self-product.** If `t, s : R ⟶ U` is a kernel
 pair of `g : U ⟶ V`, then `prod.lift t s : R ⟶ U ⨯ U` is an immersion, being a base change
 of the diagonal of `V` along `prod.map g g`. -/
-theorem isImmersion_prod_lift_of_isPullback {R U V : Scheme.{u}} (t s : R ⟶ U) (g : U ⟶ V)
-    (h : IsPullback t s g g) : IsImmersion (prod.lift t s) :=
-  MorphismProperty.of_isPullback (P := @IsImmersion.{u})
-    (isPullback_diagonal_prod_of_kernelPair t s g h) inferInstance
+theorem isImmersion_prod_lift_of_isPullback {R U V : AlgebraicGeometry.Scheme.{u}} (t s : R ⟶ U) (g : U ⟶ V)
+    (h : IsPullback t s g g) : AlgebraicGeometry.IsImmersion (prod.lift t s) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsImmersion.{u})
+    (CategoryTheory.Limits.isPullback_diagonal_prod_of_kernelPair t s g h) inferInstance
 
 /-- **The restriction of a relation along an open immersion is an immersion into the
 self-product.** Let `t, s : R ⟶ U` be a pair of morphisms, let `i : W ⟶ U` be an open
@@ -69,11 +71,11 @@ by the open immersion `prod.map i i`.
 
 This is the shape in which the relation of a presentation of an algebraic space, restricted
 over an open subscheme of its chart, is tested for being an immersion. -/
-theorem isImmersion_comp_prod_lift_of_isPullback {R U W W' L : Scheme.{u}}
-    (t s : R ⟶ U) {i : W ⟶ U} (hi : IsOpenImmersion i) {g : W ⟶ W'}
+theorem isImmersion_comp_prod_lift_of_isPullback {R U W W' L : AlgebraicGeometry.Scheme.{u}}
+    (t s : R ⟶ U) {i : W ⟶ U} (hi : AlgebraicGeometry.IsOpenImmersion i) {g : W ⟶ W'}
     {e : L ⟶ R} {p j : L ⟶ W} (hjg : IsPullback j p g g)
     (hji : j ≫ i = e ≫ s) (hcond : e ≫ t = p ≫ i) :
-    IsImmersion (e ≫ prod.lift s t) := by
+    AlgebraicGeometry.IsImmersion (e ≫ prod.lift s t) := by
   have := hi
   have := isImmersion_prod_lift_of_isPullback j p g hjg
   have := isOpenImmersion_prod_map i i
@@ -87,3 +89,4 @@ theorem isImmersion_comp_prod_lift_of_isPullback {R U W W' L : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

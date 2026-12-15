@@ -111,10 +111,11 @@ following the encoding of Tag 09JJ used throughout this chapter.
   homomorphism is [Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -576,3 +577,4 @@ def restrictBaseChangeAbsoluteTensorIso :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

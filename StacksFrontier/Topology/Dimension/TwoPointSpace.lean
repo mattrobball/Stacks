@@ -28,6 +28,7 @@ dimension is one. This is the shape of the space of points of `[𝔸¹/𝔾ₘ]`
 * [Stacks Project, Tag 0DRK](https://stacks.math.columbia.edu/tag/0DRK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -115,3 +116,4 @@ theorem topologicalKrullDimAt_eq_topologicalKrullDim_of_forall_specializes {X : 
   exact (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph).ge
 
 end
+end Stacks

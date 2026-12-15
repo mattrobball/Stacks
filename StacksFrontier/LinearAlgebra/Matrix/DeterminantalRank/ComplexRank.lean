@@ -79,6 +79,7 @@ rank under left and right multiplication by invertible matrices, and invariance 
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksComplex
 
 variable {R : Type*} [CommRing R] [Nontrivial R] {e : ℕ}
@@ -599,3 +600,4 @@ theorem minorIdeal_eq_of_iso {C D : Complex R e} (φ : ComplexIso C D) (k : ℕ)
 end Reduction
 
 end StacksComplex
+end Stacks

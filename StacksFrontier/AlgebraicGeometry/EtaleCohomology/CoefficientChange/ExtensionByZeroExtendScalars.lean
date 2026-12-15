@@ -97,7 +97,7 @@ theorem rightDerivedExactChangeIso_inv_eq_of_exact (e : F ⋙ cB ≅ cA ⋙ F')
     (rightDerivedExactChangeIso.{w} F F' cA cB RF α RF' α' e hα').inv =
       Functor.whiskerLeft cA.mapDerivedCategory
           (isoMapDerivedCategoryOfIsRightDerivedFunctor F' RF' α').hom ≫
-        (TwoSquare.mk _ _ _ _ e.inv : TwoSquare cA F F' cB).mapDerivedCategory ≫
+        (CategoryTheory.TwoSquare.mapDerivedCategory (TwoSquare.mk _ _ _ _ e.inv : TwoSquare cA F F' cB)) ≫
         Functor.whiskerRight (isoMapDerivedCategoryOfIsRightDerivedFunctor F RF α).inv
           cB.mapDerivedCategory := by
   have := isRightDerivedFunctor_exactChangeUnitDerivedFirst.{w} F cB RF α
@@ -116,7 +116,7 @@ theorem rightDerivedExactChangeIso_inv_eq_of_exact (e : F ⋙ cB ≅ cA ⋙ F')
       α.app K := by
     simp [isoMapDerivedCategoryOfIsRightDerivedFunctor]
   have f₃ :=
-    TwoSquare.mapDerivedCategory_app_Q (TwoSquare.mk _ _ _ _ e.inv : TwoSquare cA F F' cB) K
+    CategoryTheory.TwoSquare.mapDerivedCategory_app_Q (TwoSquare.mk _ _ _ _ e.inv : TwoSquare cA F F' cB) K
   have f₄ := (isoMapDerivedCategoryOfIsRightDerivedFunctor F' RF' α').hom.naturality
     (cA.mapDerivedCategoryFactors.inv.app K)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
@@ -148,20 +148,20 @@ attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
 
 /-- The derived 2-square of an invertible 2-square of exact additive functors is invertible:
 its transformation is the derived form of an isomorphism, read through two isomorphisms. -/
-theorem TwoSquare.isIso_mapDerivedCategory_natTrans {T : A ⥤ B} {L : A ⥤ C} {R : B ⥤ D}
+theorem _root_.Stacks.CategoryTheory.TwoSquare.isIso_mapDerivedCategory_natTrans {T : A ⥤ B} {L : A ⥤ C} {R : B ⥤ D}
     {Bo : C ⥤ D}
     [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T]
     [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
     [Bo.Additive] [PreservesFiniteLimits Bo] [PreservesFiniteColimits Bo]
     (α : TwoSquare T L R Bo) [IsIso α] :
-    IsIso α.mapDerivedCategory := by
+    IsIso (Stacks.CategoryTheory.TwoSquare.mapDerivedCategory α) := by
   have : IsIso (NatTrans.mapDerivedCategory α) :=
     ⟨NatTrans.mapDerivedCategory (inv α), by
-      rw [← NatTrans.mapDerivedCategory_comp, IsIso.hom_inv_id, NatTrans.mapDerivedCategory_id],
-      by rw [← NatTrans.mapDerivedCategory_comp, IsIso.inv_hom_id,
-        NatTrans.mapDerivedCategory_id]⟩
-  dsimp only [TwoSquare.mapDerivedCategory]
+      rw [← Stacks.CategoryTheory.NatTrans.mapDerivedCategory_comp, IsIso.hom_inv_id, Stacks.CategoryTheory.NatTrans.mapDerivedCategory_id],
+      by rw [← Stacks.CategoryTheory.NatTrans.mapDerivedCategory_comp, IsIso.inv_hom_id,
+        Stacks.CategoryTheory.NatTrans.mapDerivedCategory_id]⟩
+  dsimp only [Stacks.CategoryTheory.TwoSquare.mapDerivedCategory]
   infer_instance
 
 end CategoryTheory
@@ -197,17 +197,17 @@ instance isIso_derivedExtensionByZeroUnboundedExtendScalarsMap :
   let adj₂ := etaleModuleDerivedExtendRestrictAdj.{u, r} φ X
   let ι₁ := etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ₁ j
   let ι₂ := etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ₂ j
-  let b₁ := (etaleModuleExtensionByZeroAdj.{u, r} Λ₁ j).mapDerivedCategory
-  let b₂ := (etaleModuleExtensionByZeroAdj.{u, r} Λ₂ j).mapDerivedCategory
+  let b₁ := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroAdj.{u, r} Λ₁ j))
+  let b₂ := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleExtensionByZeroAdj.{u, r} Λ₂ j))
   let a₁ := b₁.ofNatIsoLeft ι₁.symm
   let a₂ := b₂.ofNatIsoLeft ι₂.symm
-  let δ := (coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j)
+  let δ := (CategoryTheory.TwoSquare.mapDerivedCategory (coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     U.smallEtaleTopology X.smallEtaleTopology
-    (ModuleCat.restrictScalars.{max (u + 1) r} φ)).mapDerivedCategory
+    (ModuleCat.restrictScalars.{max (u + 1) r} φ)))
   have hβ : mateEquiv a₂ a₁ (TwoSquare.mk _ _ _ _
       (etaleModuleDerivedExtensionByZeroUnboundedRestrictScalarsIso.{u, r} φ j).inv) =
       mateEquiv b₂ b₁ δ :=
-    mateEquiv_ofNatIsoLeft b₂ b₁ ι₂.symm ι₁.symm δ _ fun Y => by
+    CategoryTheory.mateEquiv_ofNatIsoLeft b₂ b₁ ι₂.symm ι₁.symm δ _ fun Y => by
       have h := congrArg (fun t => NatTrans.app t Y)
         (Stacks.DerivedSquare.rightDerivedExactChangeIso_inv_eq_of_exact
           (etaleModuleExtensionByZero.{u, r} Λ₂ j) (etaleModuleExtensionByZero.{u, r} Λ₁ j)
@@ -222,23 +222,23 @@ instance isIso_derivedExtensionByZeroUnboundedExtendScalarsMap :
             (etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ₁ j)
             (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ₁ j) _))
       exact h
-  have hδ : mateEquiv b₂ b₁ δ = (coefficientPushforwardTwoSquare
-      (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
-      (ModuleCat.restrictScalars.{max (u + 1) r} φ)).mapDerivedCategory := by
-    refine (mateEquiv_mapDerivedCategory _ _ _).trans ?_
-    exact congrArg (fun t => TwoSquare.mapDerivedCategory t)
-      (mateEquiv_coefficientPullbackTwoSquare (Scheme.Etale.smallEtaleCompose j)
+  have hδ : mateEquiv b₂ b₁ δ = (CategoryTheory.TwoSquare.mapDerivedCategory (coefficientPushforwardTwoSquare
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
+      (ModuleCat.restrictScalars.{max (u + 1) r} φ))) := by
+    refine (CategoryTheory.mateEquiv_mapDerivedCategory _ _ _).trans ?_
+    exact congrArg (fun t => CategoryTheory.TwoSquare.mapDerivedCategory t)
+      (mateEquiv_coefficientPullbackTwoSquare (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
         U.smallEtaleTopology X.smallEtaleTopology (ModuleCat.restrictScalars.{max (u + 1) r} φ))
   have key := iterated_mateEquiv_conjugateEquiv adj₁ adj₂ a₁ a₂
     ((mateEquiv adj₁ adj₂).symm (TwoSquare.mk _ _ _ _
       (etaleModuleDerivedExtensionByZeroUnboundedRestrictScalarsIso.{u, r} φ j).inv))
   rw [Equiv.apply_symm_apply, hβ, hδ] at key
   have hid : IsIso (coefficientPushforwardTwoSquare
-      (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
       (ModuleCat.restrictScalars.{max (u + 1) r} φ)) :=
     IsIso.id _
-  have hiso := TwoSquare.isIso_mapDerivedCategory_natTrans (coefficientPushforwardTwoSquare
-      (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
+  have hiso := CategoryTheory.TwoSquare.isIso_mapDerivedCategory_natTrans (coefficientPushforwardTwoSquare
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology X.smallEtaleTopology
       (ModuleCat.restrictScalars.{max (u + 1) r} φ))
   rw [key] at hiso
   have : IsIso (conjugateEquiv (adj₁.comp a₂) (a₁.comp adj₂)

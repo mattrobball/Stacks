@@ -34,33 +34,36 @@ can directly use the APIs for modifications and regular schemes.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism to a Noetherian integral scheme is a **resolution of singularities** if it is a
 modification and its source is regular. -/
-@[stacks 0BGK] abbrev IsResolution {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y]
+@[stacks 0BGK] abbrev IsResolution {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (f : X ⟶ Y) : Prop := IsModification f ∧ IsRegular X
 
 /-- The defining characterization of a resolution of singularities. -/
-theorem isResolution_iff {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y] (f : X ⟶ Y) :
+theorem isResolution_iff {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) :
     IsResolution f ↔ IsModification f ∧ IsRegular X := Iff.rfl
 
 namespace IsResolution
 
 /-- A resolution of singularities is a modification. -/
-theorem isModification {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y] {f : X ⟶ Y}
+theorem isModification {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] {f : X ⟶ Y}
     (hf : IsResolution f) : IsModification f := hf.1
 
 /-- The source of a resolution of singularities is regular. -/
-theorem source_isRegular {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y] {f : X ⟶ Y}
+theorem source_isRegular {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] {f : X ⟶ Y}
     (hf : IsResolution f) : IsRegular X := hf.2
 
 end IsResolution
 
 /-- A modification with regular source is a resolution of singularities. -/
-theorem isResolution_of {X Y : Scheme.{u}} [IsIntegral Y] [IsNoetherian Y] (f : X ⟶ Y)
+theorem isResolution_of {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y)
     (hmod : IsModification f) (hreg : IsRegular X) : IsResolution f := ⟨hmod, hreg⟩
 
 end AlgebraicGeometry
+end Stacks

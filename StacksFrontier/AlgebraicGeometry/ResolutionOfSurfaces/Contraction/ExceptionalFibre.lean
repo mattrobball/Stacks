@@ -45,7 +45,7 @@ and Nakayama's lemma gives `D_x ≤ (ℐ_y · 𝒪_X)_x`. Off `E` both stalks ar
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullbackPushforwardAdjunction)
 open scoped Stacks.ModuleStalk
 
 universe u
@@ -53,14 +53,14 @@ universe u
 namespace AlgebraicGeometry
 
 /-- Two successive restrictions of a section of an `𝒪_X`-module are one restriction. -/
-public theorem Scheme.Modules.presheaf_map_map_apply {Y : Scheme.{u}} (M : Y.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_map_apply {Y : Scheme.{u}} (M : Y.Modules)
     {A B C : Y.Opens} (f₁ : op A ⟶ op B) (f₂ : op B ⟶ op C) (f₃ : op A ⟶ op C)
     (x : Γ(M, A)) : M.presheaf.map f₂ (M.presheaf.map f₁ x) = M.presheaf.map f₃ x := by
   rw [Subsingleton.elim f₃ (f₁ ≫ f₂), Functor.map_comp, ConcreteCategory.comp_apply]
 
 /-- A scalar section times the germ of a global section is the germ of the scalar multiple of
 its restriction. -/
-private theorem germ_smul_Γgerm_eq_germ_smul_res {Y : Scheme.{u}} (M : Y.Modules) (y : Y)
+private theorem _root_.Stacks.AlgebraicGeometry.germ_smul_Γgerm_eq_germ_smul_res {Y : Scheme.{u}} (M : Y.Modules) (y : Y)
     {W : Y.Opens} (hW : y ∈ W) (g : Γ(Y, W)) (b : Γ(M, ⊤)) :
     Y.presheaf.germ W y hW g • (M.presheaf.Γgerm y).hom b =
       (M.presheaf.germ W y hW).hom (g • M.presheaf.map (homOfLE le_top).op b) := by
@@ -70,7 +70,7 @@ private theorem germ_smul_Γgerm_eq_germ_smul_res {Y : Scheme.{u}} (M : Y.Module
 
 /-- Germs of functions read in the direct image of the structure sheaf: an equation between
 germs at `ι t` of sections of `ι_* 𝒪_T` becomes an equation between germs at `t`. -/
-public theorem germ_eq_stalkMap_mul_of_germ_pushforward_unit {T X : Scheme.{u}} (ι : T ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.germ_eq_stalkMap_mul_of_germ_pushforward_unit {T X : Scheme.{u}} (ι : T ⟶ X)
     (t : T) {x : X} (hx : ι.base t = x) {U : X.Opens} (hU : x ∈ U) (a : Γ(T, ι ⁻¹ᵁ U))
     (b : Γ(T, ⊤)) (r : X.presheaf.stalk x)
     (h : (((Scheme.Modules.pushforward ι).obj
@@ -85,7 +85,7 @@ public theorem germ_eq_stalkMap_mul_of_germ_pushforward_unit {T X : Scheme.{u}} 
   set O := (Scheme.Modules.pushforward ι).obj (SheafOfModules.unit T.ringCatSheaf)
   have h' : (O.presheaf.germ U (ι.base t) hU).hom a =
       (O.presheaf.germ W (ι.base t) hW).hom (g • O.presheaf.map (homOfLE le_top).op b) := by
-    exact h.trans (germ_smul_Γgerm_eq_germ_smul_res O _ hW g b)
+    exact h.trans (Stacks.AlgebraicGeometry.germ_smul_Γgerm_eq_germ_smul_res O _ hW g b)
   obtain ⟨V, hV, iU, iW, he⟩ := TopCat.Presheaf.germ_eq _ _ _ _ _ _ h'
   refine ⟨ι.stalkMap t (X.presheaf.germ W (ι.base t) hW g), ?_⟩
   have he' : T.presheaf.germ (ι ⁻¹ᵁ V) t hV
@@ -110,7 +110,7 @@ public theorem germ_eq_stalkMap_mul_of_germ_pushforward_unit {T X : Scheme.{u}} 
   exact congrArg₂ (· * ·) e4.symm e3
 
 /-- **Generation of a stalk survives the direct image along a closed immersion.** -/
-public theorem exists_smul_Γgerm_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_smul_Γgerm_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (L : Z.Modules) (τ : Γ(L, ⊤)) (z : Z)
     (hz : ∀ m : TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf z,
       ∃ r : Z.presheaf.stalk z, m = r • (L.presheaf.Γgerm z).hom τ)
@@ -128,7 +128,7 @@ public theorem exists_smul_Γgerm_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [
       (L.presheaf.germ (i ⁻¹ᵁ W) z hW').hom
         (i.app W g • L.presheaf.map (homOfLE le_top).op τ) := by
     rw [hr', Scheme.Hom.germ_stalkMap_apply]
-    exact germ_smul_Γgerm_eq_germ_smul_res L z hW' (i.app W g) τ
+    exact Stacks.AlgebraicGeometry.germ_smul_Γgerm_eq_germ_smul_res L z hW' (i.app W g) τ
   obtain ⟨W', hW'', iU, iW, he⟩ := TopCat.Presheaf.germ_eq _ _ _ _ _ _ hr''
   obtain ⟨V, hVo, hVeq⟩ := i.isClosedEmbedding.isInducing.isOpen_iff.mp W'.isOpen
   let V' : X.Opens := (⟨V, hVo⟩ ⊓ U) ⊓ W
@@ -154,18 +154,18 @@ public theorem exists_smul_Γgerm_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [
         L.presheaf.map (homOfLE (le_top : i ⁻¹ᵁ V' ≤ ⊤)).op τ := by
     calc L.presheaf.map (homOfLE hVU').op s
         = L.presheaf.map (homOfLE hle).op (L.presheaf.map iU.op s) :=
-          (Scheme.Modules.presheaf_map_map_apply L iU.op (homOfLE hle).op _ s).symm
+          (Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_map_apply L iU.op (homOfLE hle).op _ s).symm
       _ = L.presheaf.map (homOfLE hle).op (L.presheaf.map iW.op
             (i.app W g • L.presheaf.map (homOfLE le_top).op τ)) := by rw [he]
       _ = L.presheaf.map (homOfLE hVW').op
             (i.app W g • L.presheaf.map (homOfLE le_top).op τ) :=
-          Scheme.Modules.presheaf_map_map_apply L iW.op (homOfLE hle).op _ _
+          Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_map_apply L iW.op (homOfLE hle).op _ _
       _ = Z.presheaf.map (homOfLE hVW').op (i.app W g) •
             L.presheaf.map (homOfLE hVW').op (L.presheaf.map (homOfLE le_top).op τ) :=
           Scheme.Modules.map_smul L (homOfLE hVW') _ _
       _ = i.app V' (X.presheaf.map (homOfLE hV'W).op g) •
             L.presheaf.map (homOfLE (le_top : i ⁻¹ᵁ V' ≤ ⊤)).op τ := by
-          rw [hnat, Scheme.Modules.presheaf_map_map_apply]
+          rw [hnat, Stacks.AlgebraicGeometry.Scheme.Modules.presheaf_map_map_apply]
   have key : P.presheaf.map (homOfLE hV'U).op s =
       X.presheaf.map (homOfLE hV'W).op g • P.presheaf.map (homOfLE le_top).op τ := keyL
   refine ⟨X.presheaf.germ W (i.base z) hW g, ?_⟩
@@ -178,7 +178,7 @@ public theorem exists_smul_Γgerm_pushforward {Z X : Scheme.{u}} (i : Z ⟶ X) [
         rw [key]
     _ = X.presheaf.germ V' (i.base z) hzV (X.presheaf.map (homOfLE hV'W).op g) •
           P.presheaf.Γgerm (i.base z) τ' :=
-        (germ_smul_Γgerm_eq_germ_smul_res P _ hzV _ τ').symm
+        (Stacks.AlgebraicGeometry.germ_smul_Γgerm_eq_germ_smul_res P _ hzV _ τ').symm
     _ = X.presheaf.germ W (i.base z) hW g • P.presheaf.Γgerm (i.base z) τ' := by
         rw [TopCat.Presheaf.germ_res_apply]
 
@@ -220,10 +220,10 @@ public theorem exists_germ_subschemeι_app_eq_mul (D : X.IdealSheafData)
     (modulePullbackPushforwardAdjunction D.subschemeι.toLRSHom.toShHom).unit.app
       (negativeTwist (D ^ (n + 1)))
   let ψ : (negativeTwist (D ^ (n + 1)) : X.Modules) ⟶
-      Scheme.IdealSheafData.closedSubschemeStructureSheaf (D ^ (n + 2)) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (D ^ (n + 2)) :=
     idealInclusion (D ^ (n + 1)) ≫ Stacks.IdealSheafSequence.divisorQuotientMap (D ^ (n + 2))
   have hφ : u ≫ thickeningKernelMap D n = ψ := unit_comp_thickeningKernelMap D n
-  obtain ⟨c, hc⟩ := exists_smul_Γgerm_pushforward D.subschemeι _ τ z
+  obtain ⟨c, hc⟩ := AlgebraicGeometry.exists_smul_Γgerm_pushforward D.subschemeι _ τ z
     (Stacks.SectionProduct.exists_smul_Γgerm _ τ hz)
     ((((Scheme.Modules.pushforward D.subschemeι).obj
       ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))))).presheaf.germ
@@ -238,7 +238,7 @@ public theorem exists_germ_subschemeι_app_eq_mul (D : X.IdealSheafData)
         ((Stacks.ModuleStalk.mapFun_germ u _ U hU y).trans hc)).trans
         ((Stacks.ModuleStalk.mapFun_smul (thickeningKernelMap D n) _ c _).trans
           (congrArg (c • ·) (Stacks.ModuleStalk.mapFun_Γgerm (thickeningKernelMap D n) _ τ))))))
-  exact germ_eq_stalkMap_mul_of_germ_pushforward_unit _ z' hz' hU _ _ c h3
+  exact AlgebraicGeometry.germ_eq_stalkMap_mul_of_germ_pushforward_unit _ z' hz' hU _ _ c h3
 
 end Stacks.Divisors
 
@@ -246,11 +246,11 @@ namespace AlgebraicGeometry
 
 /-- The germ at a point `t` of the pullback of a germ at `h t`, for a morphism `h` all of whose
 points go to `h t`, is the image of the germ under the map of local rings. -/
-public theorem Scheme.Hom.Γgerm_stalkToΓ {T Y : Scheme.{u}} (h : T ⟶ Y) (t : T)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.Γgerm_stalkToΓ {T Y : Scheme.{u}} (h : T ⟶ Y) (t : T)
     (hy : ∀ t' : T, h.base t' = h.base t) (s : Y.presheaf.stalk (h.base t)) :
-    T.presheaf.Γgerm t ((Scheme.Hom.stalkToΓ h (h.base t) hy).hom s) = h.stalkMap t s := by
+    T.presheaf.Γgerm t ((Stacks.AlgebraicGeometry.Scheme.Hom.stalkToΓ h (h.base t) hy).hom s) = h.stalkMap t s := by
   obtain ⟨U, hU, s, rfl⟩ := Y.presheaf.exists_germ_eq s
-  rw [Scheme.Hom.stalkToΓ_germ, Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE,
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.stalkToΓ_germ, Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appLE,
     ConcreteCategory.comp_apply]
   exact TopCat.Presheaf.germ_res_apply T.presheaf _ t (TopologicalSpace.Opens.mem_top t) _
 
@@ -258,16 +258,16 @@ open Scheme.IdealSheafData Stacks.Divisors in
 /-- **At a point of the curve, the stalk of `D` lies in that of `ℐ_y · 𝒪_X`.** A conormal
 section not vanishing at the point lies in `I₁`, hence in `𝔪_y A`, so the stalk of `D` lies in
 the stalk of `ℐ_y · 𝒪_X` plus the square of itself, and Nakayama's lemma concludes. -/
-public theorem stalk_le_stalk_comap_vanishingIdeal_of_mem_support {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.stalk_le_stalk_comap_vanishingIdeal_of_mem_support {X Y : Scheme.{u}}
     [IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : Stacks.AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (f : X ⟶ Y) (y : Y) (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
-    (hgen : D.formalNeighborhoodFiltration 1 ≤
-      Ideal.map (D.stalkToFormalNeighborhood f y hmaps)
+    (hgen : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) ≤
+      Ideal.map ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkToFormalNeighborhood D f y hmaps))
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y)))
     {x : X} (hx : x ∈ D.support) :
-    IdealSheafData.stalk D x ≤ IdealSheafData.stalk
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk D x ≤ Stacks.AlgebraicGeometry.IdealSheafData.stalk
       ((Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y)).comap f)
         x := by
   have : IsEffectiveCartierDivisor D := hE.isEffectiveCartierDivisor
@@ -285,47 +285,47 @@ public theorem stalk_le_stalk_comap_vanishingIdeal_of_mem_support {X Y : Scheme.
   rw [hJ]
   -- the image of `J` in the local ring of the second thickening contains the germ of every
   -- compatible function in `I₁`
-  have hΦ : ∀ a ∈ D.formalNeighborhoodFiltration 1,
-      (D ^ (0 + 2)).subscheme.presheaf.Γgerm z' (formalNeighborhoodProjection D 1 a) ∈
+  have hΦ : ∀ a ∈ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1),
+      (D ^ (0 + 2)).subscheme.presheaf.Γgerm z' (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D 1 a) ∈
         Ideal.map ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
-          (IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z')) := by
-    let Φ : formalNeighborhoodRing D →+* (D ^ (0 + 2)).subscheme.presheaf.stalk z' :=
-      ((D ^ (0 + 2)).subscheme.presheaf.Γgerm z').hom.comp (formalNeighborhoodProjection D 1)
+          (Stacks.AlgebraicGeometry.IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z')) := by
+    let Φ : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodRing D →+* (D ^ (0 + 2)).subscheme.presheaf.stalk z' :=
+      ((D ^ (0 + 2)).subscheme.presheaf.Γgerm z').hom.comp (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodProjection D 1)
     have hle : Ideal.map
-        (D.stalkToFormalNeighborhood f (f.base ((D ^ (0 + 2)).subschemeι.base z')) hmaps)
+        ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkToFormalNeighborhood D f (f.base ((D ^ (0 + 2)).subschemeι.base z')) hmaps))
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f.base ((D ^ (0 + 2)).subschemeι.base z')))) ≤
         Ideal.comap Φ (Ideal.map ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
-          (IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) := by
+          (Stacks.AlgebraicGeometry.IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) := by
       rw [Ideal.map_le_iff_le_comap]
       intro s hs
       have hΦs :
-          Φ (D.stalkToFormalNeighborhood f (f.base ((D ^ (0 + 2)).subschemeι.base z')) hmaps s) =
+          Φ ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkToFormalNeighborhood D f (f.base ((D ^ (0 + 2)).subschemeι.base z')) hmaps s)) =
             (D ^ (0 + 2)).subschemeι.stalkMap z'
               (f.stalkMap ((D ^ (0 + 2)).subschemeι.base z') s) := by
-        refine (Scheme.Hom.Γgerm_stalkToΓ ((D ^ (0 + 2)).subschemeι ≫ f) z' _ s).trans ?_
+        refine (Stacks.AlgebraicGeometry.Scheme.Hom.Γgerm_stalkToΓ ((D ^ (0 + 2)).subschemeι ≫ f) z' _ s).trans ?_
         rw [Scheme.Hom.stalkMap_comp]
         rfl
       have hmem : (D ^ (0 + 2)).subschemeι.stalkMap z'
           (f.stalkMap ((D ^ (0 + 2)).subschemeι.base z') s) ∈
           Ideal.map ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
-            (IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z')) := by
+            (Stacks.AlgebraicGeometry.IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z')) := by
         refine Ideal.mem_map_of_mem _ ?_
-        rw [← hJ, IdealSheafData.stalk_comap, IdealSheafData.stalk_vanishingIdeal_singleton]
+        rw [← hJ, Stacks.AlgebraicGeometry.IdealSheafData.stalk_comap, Stacks.AlgebraicGeometry.IdealSheafData.stalk_vanishingIdeal_singleton]
         exact Ideal.mem_map_of_mem _ hs
       exact Ideal.mem_comap.mpr ((congrArg (fun w => w ∈ Ideal.map
         ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
-            (IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) hΦs).mpr
+            (Stacks.AlgebraicGeometry.IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) hΦs).mpr
         hmem)
     exact fun a ha => Ideal.mem_comap.mp (hle (hgen ha))
   -- the germ at `z'` of the image of `D` on the second thickening lies in the image of `J`
-  have hloc : IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') ≤
+  have hloc : Stacks.AlgebraicGeometry.IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') ≤
       Ideal.comap ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
         (Ideal.map ((D ^ (0 + 2)).subschemeι.stalkMap z').hom
-          (IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) := by
+          (Stacks.AlgebraicGeometry.IdealSheafData.stalk J ((D ^ (0 + 2)).subschemeι.base z'))) := by
     obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ ((D ^ (0 + 2)).subschemeι.base z')) isOpen_univ
     let U : X.affineOpens := ⟨U₀, hU₀⟩
-    rw [IdealSheafData.stalk_eq_map_germ D _ U hxU, Ideal.map_le_iff_le_comap]
+    rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ D _ U hxU, Ideal.map_le_iff_le_comap]
     intro r hr
     have hr' : r ∈ (D ^ (0 + 1)).ideal U := by
       rwa [zero_add, pow_one]
@@ -335,9 +335,9 @@ public theorem stalk_le_stalk_comap_vanishingIdeal_of_mem_support {X Y : Scheme.
       (hz ▸ hxU) y'
     obtain ⟨a, ha⟩ := hE.surjective_formalNeighborhoodProjection 1
       ((thickeningKernelMap D 0).app ⊤ σ)
-    have ha1 : a ∈ D.formalNeighborhoodFiltration 1 := by
-      refine (mem_formalNeighborhoodFiltration_succ_iff D 0 a).mpr ?_
-      refine (thickeningRestriction_formalNeighborhoodProjection D 0 a).symm.trans ?_
+    have ha1 : a ∈ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) := by
+      refine (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.mem_formalNeighborhoodFiltration_succ_iff D 0 a).mpr ?_
+      refine (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.thickeningRestriction_formalNeighborhoodProjection D 0 a).symm.trans ?_
       rw [ha]
       exact thickeningRestriction_curveAppTop_thickeningKernelMap D 0 σ
     refine Ideal.mem_comap.mpr (Ideal.mem_comap.mpr ?_)
@@ -347,16 +347,16 @@ public theorem stalk_le_stalk_comap_vanishingIdeal_of_mem_support {X Y : Scheme.
     rwa [ha] at this
   have hsurj := (D ^ (0 + 2)).subschemeι.stalkMap_surjective z'
   have hker : RingHom.ker ((D ^ (0 + 2)).subschemeι.stalkMap z').hom =
-      IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') •
-        IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') := by
-    rw [← IdealSheafData.stalk_ker_of_isClosedImmersion, Scheme.IdealSheafData.ker_subschemeι,
-      Ideal.smul_eq_mul, ← IdealSheafData.stalk_mul]
-    exact congrArg (fun I => IdealSheafData.stalk I ((D ^ (0 + 2)).subschemeι.base z')) (sq D)
-  have hfg : (IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z')).FG :=
+      Stacks.AlgebraicGeometry.IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') •
+        Stacks.AlgebraicGeometry.IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') := by
+    rw [← Stacks.AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion, Scheme.IdealSheafData.ker_subschemeι,
+      Ideal.smul_eq_mul, ← Stacks.AlgebraicGeometry.IdealSheafData.stalk_mul]
+    exact congrArg (fun I => Stacks.AlgebraicGeometry.IdealSheafData.stalk I ((D ^ (0 + 2)).subschemeι.base z')) (sq D)
+  have hfg : (Stacks.AlgebraicGeometry.IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z')).FG :=
     IsNoetherian.noetherian _
-  have hjac : IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') ≤ Ring.jacobson _ :=
+  have hjac : Stacks.AlgebraicGeometry.IdealSheafData.stalk D ((D ^ (0 + 2)).subschemeι.base z') ≤ Ring.jacobson _ :=
     (IsLocalRing.le_maximalIdeal fun h =>
-      ((IdealSheafData.stalk_eq_top_iff_not_mem_support D _).mp h) hx).trans
+      ((Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support D _).mp h) hx).trans
       (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge
   refine Submodule.le_of_le_smul_of_le_jacobson hfg hjac ?_
   rw [← hker]
@@ -375,28 +375,28 @@ point `x ∈ E` choose a global section of the conormal sheaf `𝒪_X(-E)|_E ≅
 `x`; its image on the second thickening lies in `I₁`, hence in `𝔪_y A`, so near `x` the ideal
 `D` lies in `ℐ_y · 𝒪_X + D²`, and Nakayama's lemma gives `D ≤ ℐ_y · 𝒪_X` there. Away from `E`
 both stalks are the unit ideal, since `D^N ≤ ℐ_y · 𝒪_X` for some `N`. -/
-public theorem eq_comap_vanishingIdeal_singleton_of_le_map_maximalIdeal {X Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.eq_comap_vanishingIdeal_singleton_of_le_map_maximalIdeal {X Y : Scheme.{u}}
     [IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : Stacks.AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (f : X ⟶ Y) (y : Y) (hy : IsClosed ({y} : Set Y))
     (hmaps : ∀ x ∈ (D.support : Set X), f.base x = y)
     (hfib : f.base ⁻¹' {y} ⊆ (D.support : Set X))
-    (hgen : D.formalNeighborhoodFiltration 1 ≤
-      Ideal.map (D.stalkToFormalNeighborhood f y hmaps)
+    (hgen : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodFiltration D 1) ≤
+      Ideal.map ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkToFormalNeighborhood D f y hmaps))
         (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))) :
     D = (Scheme.IdealSheafData.vanishingIdeal
       (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y)).comap f := by
-  have : IsReduced D.subscheme := isReduced_subscheme_of_projectiveLineProj_iso k e
-  obtain ⟨N, hN⟩ := exists_pow_le_comap_vanishingIdeal_singleton D f y hy hfib
-  refine le_antisymm ?_ (comap_vanishingIdeal_singleton_le_of_isReduced_subscheme D f y hy
-    ((D.forall_subschemeι_base_eq_iff_forall_mem_support f y).2 hmaps))
-  refine IdealSheafData.le_of_stalk_le _ _ fun x => ?_
+  have : IsReduced D.subscheme := Stacks.AlgebraicGeometry.isReduced_subscheme_of_projectiveLineProj_iso k e
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.exists_pow_le_comap_vanishingIdeal_singleton D f y hy hfib
+  refine le_antisymm ?_ (Stacks.AlgebraicGeometry.comap_vanishingIdeal_singleton_le_of_isReduced_subscheme D f y hy
+    (((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).2 hmaps))
+  refine Stacks.AlgebraicGeometry.IdealSheafData.le_of_stalk_le _ _ fun x => ?_
   by_cases hx : x ∈ D.support
-  · exact stalk_le_stalk_comap_vanishingIdeal_of_mem_support hE f y hy hmaps hgen hx
-  · have h1 : IdealSheafData.stalk D x = ⊤ :=
-      (IdealSheafData.stalk_eq_top_iff_not_mem_support D x).2 hx
-    have h2 := IdealSheafData.stalk_mono hN x
-    rw [IdealSheafData.stalk_pow, h1, Ideal.top_pow] at h2
+  · exact Stacks.AlgebraicGeometry.stalk_le_stalk_comap_vanishingIdeal_of_mem_support hE f y hy hmaps hgen hx
+  · have h1 : Stacks.AlgebraicGeometry.IdealSheafData.stalk D x = ⊤ :=
+      (Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support D x).2 hx
+    have h2 := Stacks.AlgebraicGeometry.IdealSheafData.stalk_mono hN x
+    rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_pow, h1, Ideal.top_pow] at h2
     rwa [h1]
 
 end AlgebraicGeometry

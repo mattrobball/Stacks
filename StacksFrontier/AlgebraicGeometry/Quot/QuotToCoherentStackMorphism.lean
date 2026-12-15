@@ -120,15 +120,17 @@ the 1-morphism has to live.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local implicit_reducible] QuotSituation.toCoherentSituation
 
@@ -277,14 +279,14 @@ theorem quotientFibreIso_inv_comp_of_factorization {T'' T' T : SchemesOver D.Y}
             (modulePullback B S hS (D.relativeMap h))) ≪≫
         (Functor.isoWhiskerLeft (modulePullback B S hS (D.sourceProjection T)) τ).symm) :
     (D.quotientFibreIso (h ≫ k) K K'' hKm).inv =
-      Functor.fibreComp τ (D.quotientFibreIso h K' K'' hK'').inv
+      CategoryTheory.Functor.fibreComp τ (D.quotientFibreIso h K' K'' hK'').inv
         (D.quotientFibreIso k K K' hK').inv := by
   refine (iso_inv_eq_of_hom_eq (e' := (D.quotientFibreIso h K' K'' hK'' ≪≫
           (modulePullback B S hS (D.relativeMap h)).mapIso
             (D.quotientFibreIso k K K' hK')) ≪≫
         (τ.app (D.quotientModule T K)).symm)
     (D.quotientFibreIso_hom_comp_of_factorization h k K K' K'' hK' hK'' hKm τ hτ)).trans ?_
-  simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Functor.fibreComp]
+  simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, CategoryTheory.Functor.fibreComp]
   rfl
 
 /-! ### The two functor laws at the comparisons of `Coh_{X/B}` -/
@@ -312,7 +314,7 @@ theorem quotientFibreIso_inv_comp (hc : ModulePushforwardCoherence B S hS)
     (hK' : D.quotientPullback k K = K') (hK'' : D.quotientPullback h K' = K'')
     (hKm : D.quotientPullback (h ≫ k) K = K'') :
     (D.quotientFibreIso (h ≫ k) K K'' hKm).inv =
-      Functor.fibreComp (D.toCoherentSituation.compComparison h k)
+      CategoryTheory.Functor.fibreComp (D.toCoherentSituation.compComparison h k)
         (D.quotientFibreIso h K' K'' hK'').inv (D.quotientFibreIso k K K' hK').inv :=
   D.quotientFibreIso_inv_comp_of_factorization h k K K' K'' hK' hK'' hKm
     (D.toCoherentSituation.compComparison h k)
@@ -412,12 +414,13 @@ category of elements of the Quot presheaf of Stacks 09TR, read through Stacks 00
 over the site, which is fibred in groupoids with discrete fibres. Its hom-sets lie in the
 universe of those of `Coh_{X/B}`. -/
 def quotCatFiberedInGroupoids :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (presheafOfGroupoids (D.quotSitePresheaf ⋙ typeToGrpd))
-    (isFiberedInGroupoids_presheafOfGroupoids _)
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.presheafOfGroupoids (D.quotSitePresheaf ⋙ CategoryTheory.typeToGrpd))
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
 
 end QuotSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

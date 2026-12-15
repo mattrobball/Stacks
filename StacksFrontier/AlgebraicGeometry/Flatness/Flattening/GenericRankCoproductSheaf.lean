@@ -25,13 +25,15 @@ sheaf by Stacks 05MV, hence a Zariski sheaf, so it is isomorphic to its own shea
 * [Stacks Project, Tag 05MV](https://stacks.math.columbia.edu/tag/05MV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -55,19 +57,19 @@ union of the subterminal presheaves `H_p` is not a sheaf (it has `c + 1` element
 misses the sections over a disconnected `T` with different generic ranks on its pieces), and
 its sheafification is the coproduct of sheaves. -/
 @[stacks 05UE]
-theorem exists_isSheaf_flatDimensionFunctor_and_iso_coproduct [IsAffine D.X] [IsAffine D.S]
+theorem exists_isSheaf_flatDimensionFunctor_and_iso_coproduct [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S]
     [D.F.IsFinitePresentation] {d : ℕ} (hd : RelativeDimension D.f d) :
-    ∃ (c : ℕ) (h : Presheaf.IsSheaf (Scheme.zariskiTopology.over D.S)
+    ∃ (c : ℕ) (h : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
         ((D.toFlatDimensionSituation d).flatDimensionFunctor ⋙ uliftFunctor.{u + 1})),
-      Nonempty ((⟨_, h⟩ : Sheaf (Scheme.zariskiTopology.over D.S) (Type (u + 1))) ≅
+      Nonempty ((⟨_, h⟩ : Sheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S) (Type (u + 1))) ≅
         ∐ fun p : Fin (c + 1) ↦
-          (presheafToSheaf (Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
+          (presheafToSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S) (Type (u + 1))).obj
             (D.freeAtGenericPointsFunctor p.val ⋙ uliftFunctor.{u + 1})) := by
   have hfpqc := (D.toFlatDimensionSituation d).flatDimensionFunctor_isSheaf_fpqc
-  have hzar : Presheaf.IsSheaf (Scheme.zariskiTopology.over D.S)
+  have hzar : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       (D.toFlatDimensionSituation d).flatDimensionFunctor :=
-    hfpqc.of_le (fun _ _ hR ↦ Scheme.zariskiTopology_le_fpqcTopology _ hR)
-  have h : Presheaf.IsSheaf (Scheme.zariskiTopology.over D.S)
+    hfpqc.of_le (fun _ _ hR ↦ AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology _ hR)
+  have h : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over D.S)
       ((D.toFlatDimensionSituation d).flatDimensionFunctor ⋙ uliftFunctor.{u + 1}) :=
     (isSheaf_iff_isSheaf_of_type _ _).2
       (Presieve.isSheaf_comp_uliftFunctor _ ((isSheaf_iff_isSheaf_of_type _ _).1 hzar))
@@ -79,3 +81,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

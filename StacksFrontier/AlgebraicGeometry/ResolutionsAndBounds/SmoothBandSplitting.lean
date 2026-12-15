@@ -100,11 +100,13 @@ isomorphisms are chosen independently for each `n`.
 * [Stacks Project, Tag 056S](https://stacks.math.columbia.edu/tag/056S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -131,21 +133,21 @@ public theorem eq_biprod_map_of_offDiag_eq_zero {C : Type*} [Category C] [Preadd
 
 
 /-- A zero sheaf of modules is coherent. -/
-public theorem isCoherent_of_isZero_modules {W : Scheme.{u}} {M : W.Modules}
-    (hM : Limits.IsZero M) : M.IsCoherent :=
+public theorem isCoherent_of_isZero_modules {W : AlgebraicGeometry.Scheme.{u}} {M : W.Modules}
+    (hM : Limits.IsZero M) : (Root.SheafOfModules.IsCoherent M) :=
   have := CoherentAbelian.coherentModules_containsZero (R := W.ringCatSheaf)
   have := CoherentAbelian.coherentModules_isClosedUnderIsomorphisms (R := W.ringCatSheaf)
-  ObjectProperty.prop_of_isZero (P := fun M : SheafOfModules W.ringCatSheaf => M.IsCoherent) hM
+  ObjectProperty.prop_of_isZero (P := fun M : SheafOfModules W.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) hM
 
 /-- Truncating from below preserves coherence of the cohomology: at and above the truncation
 degree the cohomology is that of the object, and below it the cohomology vanishes. -/
-public theorem isCoherent_homology_obj_truncGE {W : Scheme.{u}}
+public theorem isCoherent_homology_obj_truncGE {W : AlgebraicGeometry.Scheme.{u}}
     (K : DerivedCategory W.Modules)
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor W.Modules i).obj K).IsCoherent) (c i : ℤ) :
-    ((DerivedCategory.homologyFunctor W.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncGE c).obj K)).IsCoherent := by
+    (hK : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj K))) (c i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncGE c).obj K))) := by
   by_cases hic : c ≤ i
-  · have := DerivedCategory.isIso_homologyMap_truncGEπ_app c i hic K
+  · have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app c i hic K
     exact AlgebraicGeometry.isCoherent_of_moduleIso
       (asIso ((DerivedCategory.homologyFunctor W.Modules i).map
         ((DerivedCategory.TStructure.t.truncGEπ c).app K))) (hK i)
@@ -153,11 +155,11 @@ public theorem isCoherent_homology_obj_truncGE {W : Scheme.{u}}
 
 /-- Truncating from above preserves coherence of the cohomology: below the truncation degree the
 cohomology is that of the object, and above it the cohomology vanishes. -/
-public theorem isCoherent_homology_obj_truncLE {W : Scheme.{u}}
+public theorem isCoherent_homology_obj_truncLE {W : AlgebraicGeometry.Scheme.{u}}
     (K : DerivedCategory W.Modules)
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor W.Modules i).obj K).IsCoherent) (c i : ℤ) :
-    ((DerivedCategory.homologyFunctor W.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncLE c).obj K)).IsCoherent := by
+    (hK : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj K))) (c i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncLE c).obj K))) := by
   by_cases hic : i ≤ c
   · have : IsIso ((DerivedCategory.homologyFunctor W.Modules i).map
         ((DerivedCategory.TStructure.t.truncLEι c).app K)) := by
@@ -174,7 +176,7 @@ public theorem isCoherent_homology_obj_truncLE {W : Scheme.{u}}
 /-- **The stable truncation is concentrated in the stable band.** If the cohomology of `K` lives
 in the two bands, that of `τ^{≥ -m} K` lives in `[-m, m]`: below `-m` the truncation has no
 cohomology at all, and above `m` its cohomology is that of `K`, in degrees outside both bands. -/
-public theorem isZero_homology_truncGE_of_band_vanishing {W : Scheme.{u}} (m n : ℕ)
+public theorem isZero_homology_truncGE_of_band_vanishing {W : AlgebraicGeometry.Scheme.{u}} (m n : ℕ)
     (K : DerivedCategory W.Modules)
     (hK : ∀ i : ℤ, ¬ InBands m n i →
       Limits.IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj K))
@@ -183,7 +185,7 @@ public theorem isZero_homology_truncGE_of_band_vanishing {W : Scheme.{u}} (m n :
       ((DerivedCategory.TStructure.t.truncGE (-(m : ℤ))).obj K)) := by
   rcases hi with hi | hi
   · exact DerivedCategory.isZero_of_isGE _ (-(m : ℤ)) i hi
-  · have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i (by omega) K
+  · have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i (by omega) K
     refine (hK i ?_).of_iso (asIso ((DerivedCategory.homologyFunctor W.Modules i).map
       ((DerivedCategory.TStructure.t.truncGEπ (-(m : ℤ))).app K))).symm
     rintro (⟨-, h⟩ | ⟨-, h⟩) <;> omega
@@ -192,7 +194,7 @@ public theorem isZero_homology_truncGE_of_band_vanishing {W : Scheme.{u}} (m n :
 lives in the two bands, that of `τ^{≤ -m-1} K` lives in `[-m-n, m-n]`: in the degrees it retains
 its cohomology is that of `K`, and the degrees outside the receding band that it retains are
 outside both bands. -/
-public theorem isZero_homology_truncLE_of_band_vanishing {W : Scheme.{u}} (m n : ℕ)
+public theorem isZero_homology_truncLE_of_band_vanishing {W : AlgebraicGeometry.Scheme.{u}} (m n : ℕ)
     (K : DerivedCategory W.Modules)
     (hK : ∀ i : ℤ, ¬ InBands m n i →
       Limits.IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj K))
@@ -217,7 +219,7 @@ maps.** A morphism which is an isomorphism on cohomology throughout the stable b
 objects whose cohomology lives in the two bands, has an isomorphism for its stable truncation:
 outside `[-m, m]` both stable truncations have vanishing cohomology, and inside it the stable
 truncations have the cohomology of the objects themselves. -/
-public theorem isIso_truncGE_map_of_band_vanishing {W : Scheme.{u}} (m n : ℕ)
+public theorem isIso_truncGE_map_of_band_vanishing {W : AlgebraicGeometry.Scheme.{u}} (m n : ℕ)
     (K L : DerivedCategory W.Modules) (φ : K ⟶ L)
     (hK : ∀ i : ℤ, ¬ InBands m n i →
       Limits.IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj K))
@@ -234,8 +236,8 @@ public theorem isIso_truncGE_map_of_band_vanishing {W : Scheme.{u}} (m n : ℕ)
       (isZero_homology_truncGE_of_band_vanishing m (n + 1) L hL i hi) _
   · push Not at hi
     obtain ⟨hi₁, hi₂⟩ := hi
-    have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i hi₁ K
-    have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i hi₁ L
+    have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i hi₁ K
+    have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(m : ℤ)) i hi₁ L
     have := hφ i hi₁ hi₂
     have hnat : (DerivedCategory.homologyFunctor W.Modules i).map
           ((DerivedCategory.TStructure.t.truncGEπ (-(m : ℤ))).app K) ≫
@@ -260,14 +262,14 @@ of [Stacks, Tag 0FZ3] part (2), which is the hypothesis `hvan`. The stable compo
 isomorphism because it is one on cohomology: outside `[-m, m]` the stable part has no cohomology,
 and inside it the receding parts have none, so the cohomology of the stable component is that of
 the morphism itself. -/
-public theorem exists_iso_biprod_map_of_separated_bands {W : Scheme.{u}} [IsNoetherian W]
+public theorem exists_iso_biprod_map_of_separated_bands {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian W]
     (hW : IsRegular W) (d : ℕ) (hd : topologicalKrullDim ↥W = (d : WithBot ℕ∞))
     (hvan : SeparatedCohomologyHomVanishing W d) (m n : ℕ) (hn : 2 * m + d < n)
     (A C₁ C₂ : DerivedCategory W.Modules)
     (hAbdd : DerivedCategory.TStructure.t.bounded A)
     (hC₂bdd : DerivedCategory.TStructure.t.bounded C₂)
-    (hAcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor W.Modules i).obj A).IsCoherent)
-    (hC₂coh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor W.Modules i).obj C₂).IsCoherent)
+    (hAcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj A)))
+    (hC₂coh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj C₂)))
     (hAGE : DerivedCategory.TStructure.t.IsGE A (-(m : ℤ)))
     (hAzero : ∀ i : ℤ, (i < -(m : ℤ) ∨ (m : ℤ) < i) →
       Limits.IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj A))
@@ -299,9 +301,9 @@ public theorem exists_iso_biprod_map_of_separated_bands {W : Scheme.{u}} [IsNoet
     · exact isIso_of_isZero_of_isZero (hAzero i hi) (hAzero i hi) _
     · push Not at hi
       obtain ⟨hi₁, hi₂⟩ := hi
-      have := isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor W.Modules i)
+      have := CategoryTheory.isIso_map_biprod_inl_of_isZero (DerivedCategory.homologyFunctor W.Modules i)
         (A := A) (B := C₁) (hC₁zero i (by omega))
-      have := isIso_map_biprod_fst_of_isZero (DerivedCategory.homologyFunctor W.Modules i)
+      have := CategoryTheory.isIso_map_biprod_fst_of_isZero (DerivedCategory.homologyFunctor W.Modules i)
         (A := A) (B := C₂) (hC₂zero i (by omega))
       have := hφ i hi₁ hi₂
       have : IsIso ((DerivedCategory.homologyFunctor W.Modules i).map ψ) := by
@@ -319,7 +321,7 @@ number.** The dimension is not `⊤` because the scheme is quasi-compact and loc
 over a field, and not `⊥` because it is nonempty, so the closure of a point is an irreducible
 closed subset. -/
 public theorem exists_topologicalKrullDim_eq_natCast_of_locallyOfFiniteType (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [CompactSpace ↥X]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [CompactSpace ↥X]
     (hX : Nonempty ↥X) :
     ∃ n : ℕ, topologicalKrullDim ↥X = (n : WithBot ℕ∞) := by
   have hne : topologicalKrullDim ↥X ≠ ⊤ :=
@@ -343,13 +345,13 @@ public theorem exists_topologicalKrullDim_eq_natCast_of_locallyOfFiniteType (k :
 /-- **The product of two schemes smooth, quasi-compact and locally of finite type over a field is
 a Noetherian scheme.** It is regular by [Stacks, Tag 056S], hence locally Noetherian, and it is
 quasi-compact over the quasi-compact base. -/
-public theorem isNoetherian_pullback_of_smooth (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g]
-    [Smooth f] [Smooth g] :
-    IsNoetherian (pullback f g) :=
-  have : CompactSpace ↥(pullback f g) :=
-    QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g ≫ f)
+public theorem isNoetherian_pullback_of_smooth (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] :
+    AlgebraicGeometry.IsNoetherian (Limits.pullback f g) :=
+  have : CompactSpace ↥(Limits.pullback f g) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst f g ≫ f)
   isNoetherian_of_isRegular (isRegular_of_smooth_over_field (pullback.fst f g ≫ f))
 
 /-! ### The splitting -/
@@ -364,7 +366,7 @@ perfect object `Cₙ` concentrated in `[-m-n, m-n]`, and each transition map is 
 an automorphism of `A` and a morphism `Cₙ ⟶ Cₙ₊₁`.
 
 The witnesses are `A = τ^{≥ -m} K_N` for `N = 2m + d + 1` and `Cₙ = τ^{≤ -m-1} Kₙ`. -/
-public theorem exists_stable_biprod_of_isRegular {W : Scheme.{u}} [IsNoetherian W]
+public theorem exists_stable_biprod_of_isRegular {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian W]
     (hW : IsRegular W) (d : ℕ) (hd : topologicalKrullDim ↥W = (d : WithBot ℕ∞))
     (hvan : SeparatedCohomologyHomVanishing W d)
     (K : ℕ → DerivedCategory W.Modules) (t : ∀ n, K n ⟶ K (n + 1)) (m : ℕ)
@@ -388,11 +390,11 @@ public theorem exists_stable_biprod_of_isRegular {W : Scheme.{u}} [IsNoetherian 
     HasDerivedCategory.standard W.Modules
   -- Boundedness and coherence of each term of the sequence, from perfectness through Tag 0FDC.
   have hbc : ∀ n, DerivedCategoryB.derivedCategoryBBounded
-      (fun M : W.Modules => M.IsCoherent) (K n) := fun n =>
+      (fun M : W.Modules => (Root.SheafOfModules.IsCoherent M)) (K n) := fun n =>
     Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect_of_isRegular
       W hW (K n) (hperf n)
   have hKcoh : ∀ (n : ℕ) (i : ℤ),
-      ((DerivedCategory.homologyFunctor W.Modules i).obj (K n)).IsCoherent := fun n => (hbc n).2
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj (K n))) := fun n => (hbc n).2
   have hKbdd : ∀ n, DerivedCategory.TStructure.t.bounded (K n) := by
     intro n
     obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, -⟩ := hbc n
@@ -409,12 +411,12 @@ public theorem exists_stable_biprod_of_isRegular {W : Scheme.{u}} [IsNoetherian 
         ((DerivedCategory.TStructure.t.truncLE (-(m : ℤ) - 1)).obj (K n))) :=
     fun n i hi => isZero_homology_truncLE_of_band_vanishing m n (K n) (hband n) i hi
   -- Coherence of the cohomology of the two families of truncations.
-  have hAcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor W.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncGE (-(m : ℤ))).obj (K (2 * m + d + 1)))).IsCoherent :=
+  have hAcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncGE (-(m : ℤ))).obj (K (2 * m + d + 1))))) :=
     fun i => isCoherent_homology_obj_truncGE (K (2 * m + d + 1)) (hKcoh (2 * m + d + 1))
       (-(m : ℤ)) i
-  have hCcoh : ∀ (n : ℕ) (i : ℤ), ((DerivedCategory.homologyFunctor W.Modules i).obj
-      ((DerivedCategory.TStructure.t.truncLE (-(m : ℤ) - 1)).obj (K n))).IsCoherent :=
+  have hCcoh : ∀ (n : ℕ) (i : ℤ), (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.Modules i).obj
+      ((DerivedCategory.TStructure.t.truncLE (-(m : ℤ) - 1)).obj (K n)))) :=
     fun n i => isCoherent_homology_obj_truncLE (K n) (hKcoh n) (-(m : ℤ) - 1) i
   -- Boundedness of the two families of truncations.
   have hAbdd : DerivedCategory.TStructure.t.bounded
@@ -496,33 +498,33 @@ module docstring. -/
 ARE proved, in PerfectFibreBands and FibreStableTransitions, and are discharged in \
 exists_stable_biprod_of_smooth_of_fibreTransforms. Carries 0FZ3(2) as hvan and non-emptiness \
 of the product as hne, neither of which the source has"]
-public theorem exists_stable_biprod_of_smooth (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g]
-    [Smooth f] [Smooth g] [IsNoetherian (pullback f g)] (hne : Nonempty ↥(pullback f g))
-    (hvan : ∀ d : ℕ, SeparatedCohomologyHomVanishing (pullback f g) d)
-    (K : ℕ → DerivedCategory (pullback f g).Modules) (t : ∀ n, K n ⟶ K (n + 1)) (m : ℕ)
+public theorem exists_stable_biprod_of_smooth (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)] (hne : Nonempty ↥(Limits.pullback f g))
+    (hvan : ∀ d : ℕ, SeparatedCohomologyHomVanishing (Limits.pullback f g) d)
+    (K : ℕ → DerivedCategory (Limits.pullback f g).Modules) (t : ∀ n, K n ⟶ K (n + 1)) (m : ℕ)
     (hperf : ∀ n, RingedSpace.IsPerfect.{u, u + 1}
-      (X := (pullback f g).toRingedSpace) (K n))
+      (X := (Limits.pullback f g).toRingedSpace) (K n))
     (hband : ∀ (n : ℕ) (i : ℤ), ¬ InBands m n i →
       Limits.IsZero
-        ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj (K n)))
+        ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj (K n)))
     (hstable : ∀ (n : ℕ) (i : ℤ), 2 * m < n → -(m : ℤ) ≤ i → i ≤ (m : ℤ) →
-      IsIso ((DerivedCategory.homologyFunctor (pullback f g).Modules i).map (t n))) :
-    ∃ (N : ℕ) (A : DerivedCategory (pullback f g).Modules)
-      (C : ℕ → DerivedCategory (pullback f g).Modules),
-      RingedSpace.IsPerfect.{u, u + 1} (X := (pullback f g).toRingedSpace) A ∧
+      IsIso ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).map (t n))) :
+    ∃ (N : ℕ) (A : DerivedCategory (Limits.pullback f g).Modules)
+      (C : ℕ → DerivedCategory (Limits.pullback f g).Modules),
+      RingedSpace.IsPerfect.{u, u + 1} (X := (Limits.pullback f g).toRingedSpace) A ∧
       (∀ n, N ≤ n →
-        RingedSpace.IsPerfect.{u, u + 1} (X := (pullback f g).toRingedSpace) (C n)) ∧
+        RingedSpace.IsPerfect.{u, u + 1} (X := (Limits.pullback f g).toRingedSpace) (C n)) ∧
       (∀ i : ℤ, (i < -(m : ℤ) ∨ (m : ℤ) < i) →
-        Limits.IsZero ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj A)) ∧
+        Limits.IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj A)) ∧
       (∀ n, N ≤ n → ∀ i : ℤ, (i < -(m : ℤ) - (n : ℤ) ∨ (m : ℤ) - (n : ℤ) < i) →
-        Limits.IsZero ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj (C n))) ∧
+        Limits.IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj (C n))) ∧
       ∃ e : (∀ n : ℕ, N ≤ n → (K n ≅ A ⊞ C n)),
         ∀ (n : ℕ) (hn : N ≤ n),
           ∃ (a : A ≅ A) (c : C n ⟶ C (n + 1)),
             t n ≫ (e (n + 1) (by omega)).hom = (e n hn).hom ≫ biprod.map a.hom c := by
-  have hreg : IsRegular (pullback f g) :=
+  have hreg : IsRegular (Limits.pullback f g) :=
     isRegular_of_smooth_over_field (pullback.fst f g ≫ f)
   obtain ⟨d, hd⟩ := exists_topologicalKrullDim_eq_natCast_of_locallyOfFiniteType k
     (pullback.fst f g ≫ f) hne
@@ -531,3 +533,4 @@ public theorem exists_stable_biprod_of_smooth (k : Type u) [Field k] {X Y : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

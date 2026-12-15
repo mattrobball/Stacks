@@ -69,9 +69,10 @@ closure is unrelated to this one.
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -249,3 +250,4 @@ end OverMap
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

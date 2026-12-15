@@ -48,46 +48,48 @@ which is nonzero, gives `n = d`.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 02G2.** A morphism of schemes `f : X ⟶ S` is smooth of relative dimension `d` if it
 is smooth and its sheaf of relative differentials `Ω_{X/S}` is finite locally free of constant
 rank `d`. -/
 @[stacks 02G2]
 def IsSmoothOfRelativeDimension (d : ℕ) (f : X ⟶ S) : Prop :=
-  Smooth f ∧ SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  AlgebraicGeometry.Smooth f ∧ SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f) d
 
 /-- If `f` is smooth of relative dimension `d` in the chart-wise sense, its sheaf of relative
 differentials is finite locally free of rank `d`. -/
 theorem isFiniteLocallyFreeOfRank_relativeDifferentials (d : ℕ) (f : X ⟶ S)
-    [SmoothOfRelativeDimension d f] :
+    [AlgebraicGeometry.SmoothOfRelativeDimension d f] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f) d := by
   rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
   intro x
   obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ :=
-    SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := d) (f := f) x
+    AlgebraicGeometry.SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := d) (f := f) x
   obtain ⟨ρ, _, hcard, ⟨e⟩⟩ := exists_restrict_relativeDifferentials_iso_free f hU hV hUV hstd
-  exact ⟨U, hxU, ⟨e ≪≫ (SheafOfModules.freeFunctor (R := (U : Scheme.{u}).ringCatSheaf)).mapIso
+  exact ⟨U, hxU, ⟨e ≪≫ (SheafOfModules.freeFunctor (R := (U : AlgebraicGeometry.Scheme.{u}).ringCatSheaf)).mapIso
     ((Finite.equivFinOfCardEq hcard).trans Equiv.ulift.symm).toIso⟩⟩
 
 /-- A smooth morphism whose sheaf of relative differentials is finite locally free of rank `d` is
 smooth of relative dimension `d` in the chart-wise sense. -/
-theorem SmoothOfRelativeDimension.of_isFiniteLocallyFreeOfRank (d : ℕ) (f : X ⟶ S) [Smooth f]
+theorem SmoothOfRelativeDimension.of_isFiniteLocallyFreeOfRank (d : ℕ) (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f) d) :
-    SmoothOfRelativeDimension d f := by
+    AlgebraicGeometry.SmoothOfRelativeDimension d f := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ := Smooth.exists_isStandardSmooth f x
+  obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ := AlgebraicGeometry.Smooth.exists_isStandardSmooth f x
   refine ⟨V, hV, U, hU, hxU, hUV, ?_⟩
   let _ : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have hsm : Algebra.IsStandardSmooth Γ(S, V) Γ(X, U) := hstd
@@ -115,19 +117,20 @@ in the chart-wise sense of `AlgebraicGeometry.SmoothOfRelativeDimension` exactly
 smooth and its sheaf of relative differentials is finite locally free of rank `d`. -/
 @[stacks 02G2 "Mathlib's chart-wise definition agrees with Stacks'"]
 theorem smoothOfRelativeDimension_iff_smooth_and_isFiniteLocallyFreeOfRank (d : ℕ) (f : X ⟶ S) :
-    SmoothOfRelativeDimension d f ↔
-      Smooth f ∧ SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    AlgebraicGeometry.SmoothOfRelativeDimension d f ↔
+      AlgebraicGeometry.Smooth f ∧ SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (R := X.ringCatSheaf) (Scheme.Hom.relativeDifferentials f) d :=
-  ⟨fun _ => ⟨SmoothOfRelativeDimension.smooth d f,
+  ⟨fun _ => ⟨AlgebraicGeometry.SmoothOfRelativeDimension.smooth d f,
       isFiniteLocallyFreeOfRank_relativeDifferentials d f⟩,
     fun ⟨_, h⟩ => SmoothOfRelativeDimension.of_isFiniteLocallyFreeOfRank d f h⟩
 
 /-- Mathlib's chart-wise `AlgebraicGeometry.SmoothOfRelativeDimension` is Stacks' notion of a
 smooth morphism of relative dimension `d`. -/
 theorem smoothOfRelativeDimension_iff_isSmoothOfRelativeDimension (d : ℕ) (f : X ⟶ S) :
-    SmoothOfRelativeDimension d f ↔ IsSmoothOfRelativeDimension d f :=
+    AlgebraicGeometry.SmoothOfRelativeDimension d f ↔ IsSmoothOfRelativeDimension d f :=
   smoothOfRelativeDimension_iff_smooth_and_isFiniteLocallyFreeOfRank d f
 
 end AlgebraicGeometry
 
 end
+end Stacks

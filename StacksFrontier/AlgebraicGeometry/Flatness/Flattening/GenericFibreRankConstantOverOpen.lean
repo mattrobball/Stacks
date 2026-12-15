@@ -74,15 +74,17 @@ quasi-compactness because `U.ι` is an injective continuous open map.
 * [Stacks Project, Tag 080Q](https://stacks.math.columbia.edu/tag/080Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 open Stacks.FiniteLocallyFree.Reduced
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
@@ -91,7 +93,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 `Scheme.Modules.pullback` spelling of the restriction; the two spellings are identified by
 `Scheme.Modules.restrictFunctorIsoPullback`, and the fibre rank is an isomorphism invariant. -/
 theorem fiberRank_pullback_ι {X : Scheme.{u}} (U : X.Opens) (F : X.Modules) (x : U.toScheme) :
-    ((Scheme.Modules.pullback U.ι).obj F).fiberRank x = F.fiberRank x.val := by
+    (fiberRank ((Scheme.Modules.pullback U.ι).obj F) x) = (fiberRank F x.val) := by
   rw [← Scheme.Modules.fiberRank_eq_of_iso
     ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F) x]
   exact fiberRank_restrict U.ι F x
@@ -174,16 +176,16 @@ where the restricted module is of finite presentation by hypothesis, and pushes 
 opens of `U` forward along `U.ι`. -/
 theorem exists_finite_opens_constant_fiberRank_of_finitePresentation_preimage
     {X S : Scheme.{u}} [QuasiSeparatedSpace S] (g : X ⟶ S)
-    (hg : AlgebraicGeometry.FinitePresentation g) [Flat g] [GeometricallyIntegral g]
+    (hg : AlgebraicGeometry.FinitePresentation g) [Flat g] [AlgebraicGeometry.GeometricallyIntegral g]
     (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens) (hU : IsCompact (U : Set S))
     (hFU : ((Scheme.Modules.pullback (g ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
     (hflat : ∀ b : X, g.base b ∈ U → g.base ⁻¹' {g.base b} ⊆ closure {b} →
       IsFlatOverAt g.toLRSHom.toShHom F b) :
     ∃ (ι : Type) (_ : Finite ι) (V : ι → S.Opens) (n : ι → ℕ),
-      (Pairwise fun i j => Disjoint (V i) (V j)) ∧ (⨆ i, V i) = U ∧
+      (_root_.Pairwise fun i j => Disjoint (V i) (V j)) ∧ (⨆ i, V i) = U ∧
         (∀ i, IsCompact (V i : Set S)) ∧
           ∀ i, ∀ b : X, g.base b ∈ V i → g.base ⁻¹' {g.base b} ⊆ closure {b} →
-            F.fiberRank b = n i := by
+            (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = n i := by
   have : LocallyOfFinitePresentation g := hg.locallyOfFinitePresentation
   have : QuasiCompact g := hg.quasiCompact
   have : QuasiSeparated g := hg.quasiSeparated
@@ -224,7 +226,7 @@ from its own predecessor: by
 [Stacks, Tag 080P]. -/
 theorem exists_admissibleBlowup_constant_fiberRank_of_finitePresentation_preimage
     {X S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] (g : X ⟶ S)
-    (hg : AlgebraicGeometry.FinitePresentation g) [Flat g] [GeometricallyIntegral g]
+    (hg : AlgebraicGeometry.FinitePresentation g) [Flat g] [AlgebraicGeometry.GeometricallyIntegral g]
     (F : X.Modules) [F.IsQuasicoherent] (U : S.Opens) (hU : IsCompact (U : Set S))
     (hFU : ((Scheme.Modules.pullback (g ⁻¹ᵁ U).ι).obj F).IsFinitePresentation)
     (hflat : ∀ b : X, g.base b ∈ U → g.base ⁻¹' {g.base b} ⊆ closure {b} →
@@ -232,10 +234,10 @@ theorem exists_admissibleBlowup_constant_fiberRank_of_finitePresentation_preimag
     ∃ (ι : Type) (_ : Finite ι) (V : ι → S.Opens) (n : ι → ℕ),
       (⨆ i, V i) = U ∧
         (∀ i, ∀ b : X, g.base b ∈ V i → g.base ⁻¹' {g.base b} ⊆ closure {b} →
-          F.fiberRank b = n i) ∧
+          (AlgebraicGeometry.Scheme.Modules.fiberRank F b) = n i) ∧
           ∃ (S' : Scheme.{u}) (p : S' ⟶ S) (W : ι → S'.Opens),
             Stacks.Blowup.IsAdmissibleBlowup U p ∧
-              (Pairwise fun i j => Disjoint (W i) (W j)) ∧ (⨆ i, W i) = ⊤ ∧
+              (_root_.Pairwise fun i j => Disjoint (W i) (W j)) ∧ (⨆ i, W i) = ⊤ ∧
                 ∀ i, p ⁻¹ᵁ V i ≤ W i := by
   obtain ⟨ι, hιfin, V, n, hdisj, hsup, hcomp, hrank⟩ :=
     exists_finite_opens_constant_fiberRank_of_finitePresentation_preimage g hg F U hU hFU hflat
@@ -246,3 +248,4 @@ theorem exists_admissibleBlowup_constant_fiberRank_of_finitePresentation_preimag
 end AlgebraicGeometry
 
 end
+end Stacks

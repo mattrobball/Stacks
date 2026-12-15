@@ -282,15 +282,15 @@ theorem testInfinityIso_comp_test :
     modificationInfinityBaseChange_comp_fst, Category.assoc]
 
 /-- The test morphism `W ×_X T ⟶ X`. -/
-abbrev wTest : pullback (modificationProjection f b) t ⟶ X :=
+abbrev wTest : Limits.pullback (modificationProjection f b) t ⟶ X :=
   pullback.fst (modificationProjection f b) t ≫ modificationProjection f b
 
 /-- The test morphism `W_∞ ×_X T ⟶ X`. -/
-abbrev wInfTest : pullback (modificationProjectionAtInfinity f b) t ⟶ X :=
+abbrev wInfTest : Limits.pullback (modificationProjectionAtInfinity f b) t ⟶ X :=
   pullback.fst (modificationProjectionAtInfinity f b) t ≫ modificationProjectionAtInfinity f b
 
 /-- The invertible module of the divisor at infinity, pulled back to `Y ×_X (W ×_X T)`. -/
-abbrev capModule : (pullback fY (wTest C f b t)).Modules :=
+abbrev capModule : (Limits.pullback fY (wTest C f b t)).Modules :=
   (Scheme.Modules.pullback (pullback.snd fY (wTest C f b t))).obj
     (gysinTripleModule (infinityModule f b) (pullback.fst (modificationProjection f b) t))
 
@@ -302,14 +302,14 @@ abbrev capSection : Γ(capModule C f b fY t, ⊤) :=
       (pullback.fst (modificationProjection f b) t))
 
 /-- The divisor at infinity of `Y ×_X (W ×_X T)`. -/
-abbrev capDivisor : (pullback fY (wTest C f b t)).IdealSheafData :=
-  Stacks.Divisors.zeroScheme (pullback fY (wTest C f b t)) (capModule C f b fY t)
+abbrev capDivisor : (Limits.pullback fY (wTest C f b t)).IdealSheafData :=
+  Stacks.Divisors.zeroScheme (Limits.pullback fY (wTest C f b t)) (capModule C f b fY t)
     (capSection C f b fY t)
 
 /-- The identification `(Y ×_X W_T)_∞ ≅ Y ×_X (W_∞ ×_X T)` of the divisor at infinity of
 `Y ×_X (W ×_X T)` with the base change of `W_∞ ×_X T`. -/
 def capInfinityIso :
-    (capDivisor C f b fY t).subscheme ⟶ pullback fY (wInfTest C f b t) :=
+    (capDivisor C f b fY t).subscheme ⟶ Limits.pullback fY (wInfTest C f b t) :=
   (bivariantDivisorBaseChangeIso fY (wTest C f b t)
       (gysinTripleModule (infinityModule f b) (pullback.fst (modificationProjection f b) t))
       (gysinTripleSection (infinityModule f b) (infinitySectionOnW f b)
@@ -421,7 +421,7 @@ theorem testInfinityIso_snd :
 
 omit [LocallyOfFiniteType f] [IsProper b] [LocallyOfFiniteType fY] [LocallyOfFiniteType t] in
 /-- Two morphisms into `Y ×_X (W_∞ ×_X T)` agree when their points of `Y`, `W` and `T` do. -/
-theorem capTarget_hom_ext {Z : Scheme.{u}} {a a' : Z ⟶ pullback fY (wInfTest C f b t)}
+theorem capTarget_hom_ext {Z : Scheme.{u}} {a a' : Z ⟶ Limits.pullback fY (wInfTest C f b t)}
     (hY : a ≫ pullback.fst fY (wInfTest C f b t) = a' ≫ pullback.fst fY (wInfTest C f b t))
     (hW : a ≫ pullback.snd fY (wInfTest C f b t) ≫
         pullback.fst (modificationProjectionAtInfinity f b) t ≫
@@ -446,7 +446,7 @@ theorem bivariantDivisorBaseChangeIso_inv_comp {Z T' : Scheme.{u}} (g : T' ⟶ X
     (σ : Γ(M, ⊤)) (fZ : Z ⟶ X) :
     (bivariantDivisorBaseChangeIso fZ g M σ).inv ≫
         bivariantBaseChangeMap fZ g (Stacks.Divisors.zeroScheme T' M σ).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback fZ g)
+      (Stacks.Divisors.zeroScheme (Limits.pullback fZ g)
         ((Scheme.Modules.pullback (pullback.snd fZ g)).obj M)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd fZ g) M σ)).subschemeι := by
   rw [Iso.inv_comp_eq, bivariantDivisorBaseChangeIso_hom_subschemeι]
@@ -484,7 +484,7 @@ theorem capInfinityIso_snd_snd :
   simp [bivariantBaseChangeMap]
 
 /-- The test morphism `Y ×_X T ⟶ X`. -/
-abbrev yTest : pullback fY t ⟶ X := pullback.fst fY t ≫ fY
+abbrev yTest : Limits.pullback fY t ⟶ X := pullback.fst fY t ≫ fY
 
 omit [LocallyOfFiniteType f] [IsProper b] [LocallyOfFiniteType fY] [LocallyOfFiniteType t] in
 /-- The divisor at infinity of `Y ×_X (W ×_X T)` is the pullback of the divisor at infinity of

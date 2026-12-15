@@ -123,16 +123,18 @@ at which `AlgebraicGeometry.Space.smallEtaleDirectImage` and hence
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of sheaves of sets as a conjugate, on sections -/
 
@@ -338,7 +340,7 @@ theorem spacesEtaleBaseChangeSquare_inclusion (sq : IsPullback i f' f g)
     (hg : IsEtale B S hS g.hom) (W : SpacesEtale B S hS Y') :
     (SpacesEtale.inclusion B S hS X).map
         ((spacesEtaleBaseChangeSquare B S hS i f' f g sq hg).hom.app W) =
-      (Over.beckChevalleyIso sq).hom.app ((SpacesEtale.inclusion B S hS Y').obj W) :=
+      (CategoryTheory.Over.beckChevalleyIso sq).hom.app ((SpacesEtale.inclusion B S hS Y').obj W) :=
   (SpacesEtale.inclusion B S hS X).map_preimage _
 
 /-- **The square of Stacks 03LR is compatible with the cartesian projections.**  Going along
@@ -358,7 +360,7 @@ theorem spacesEtaleBaseChangeSquare_projection (sq : IsPullback i f' f g)
       (spacesBaseChange B S hS f').projection.app W := by
   have h2 := congrArg (fun m ↦ m.left)
     (spacesEtaleBaseChangeSquare_inclusion B S hS i f' f g sq hg W)
-  simp only [Over.beckChevalleyIso, NatIso.ofComponents_hom_app, Over.beckChevalleyObjIso,
+  simp only [CategoryTheory.Over.beckChevalleyIso, NatIso.ofComponents_hom_app, CategoryTheory.Over.beckChevalleyObjIso,
     Over.isoMk_hom_left] at h2
   refine Eq.trans (congrArg (fun m ↦ m ≫ (spacesBaseChange B S hS f).projection.app
     ((spacesEtalePostcomp B S hS g hg).obj W)) h2) ?_
@@ -420,7 +422,7 @@ theorem chartPullback_baseChangeSquare (sq : IsPullback i f' f g)
               ((comparisonFunctor B S hS Y').obj V)).op) x =
       chartPullback B S hS f' V k x :=
   congrArg (fun m ↦ ((forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) x)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) x)
     (chartBaseChangeMap_baseChangeSquare B S hS i f' f g sq hg hi V k)
 
 end Square
@@ -564,7 +566,7 @@ theorem structureSharpSet_comp_smallEtaleSetPushforwardBaseChangeIso (sq : IsPul
         (smallEtaleSetPushforwardBaseChangeIso B S hS i f' f g sq hg).hom.app
           (structureSetSheaf B S hS X) =
       (smallEtaleSetRestriction B S hS g hg).map (structureSharpSet B S hS f) := by
-  refine Sheaf.hom_ext_sections (fun V x ↦ ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun V x ↦ ?_)
   have hkey : (smallEtaleSetRestrictionConjMate B S hS i hi
           (structureSetSheaf B S hS X)).hom.app
         (op (chartBaseChange B S hS f' V.unop))
@@ -710,7 +712,7 @@ theorem ringSheafMap_etaleBaseChangeRingCompIso_hom (hi : IsEtale B S hS i.hom) 
     (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
         (etaleBaseChangeRingCompIso B S hS i f' hi).hom =
       𝟙 ((smallEtaleDirectImage B S hS f').obj (structureSetSheaf B S hS X')) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **`AlgebraicGeometry.Space.baseChangeStructureSharp` is the structure map of `f'`.**  On
 underlying sheaves of sets the two ring comparisons it is composed of are identities, so it is
@@ -836,3 +838,4 @@ end Ring
 end AlgebraicGeometry.Space
 
 end
+end Stacks

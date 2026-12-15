@@ -22,13 +22,15 @@ quasi-coherent sheaves of ideals form a sheaf for the Zariski topology.
   the members of such a family which agree on the overlaps glue.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- Pulling an ideal back along the inverse of an isomorphism of commutative rings is pushing it
 forward along the isomorphism. -/
@@ -38,7 +40,7 @@ private lemma comap_inv_eq_map {R S : CommRingCat.{u}} (e : R ≅ S) (K : Ideal 
 
 /-- For an open immersion `p` and an open `A` of the target contained in the range of `p`, the map
 `p.app A` is bijective. -/
-private lemma bijective_app_of_le_opensRange {X Y : Scheme.{u}} (p : X ⟶ Y) [IsOpenImmersion p]
+private lemma bijective_app_of_le_opensRange {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion p]
     (A : Y.Opens) (hA : A ≤ p.opensRange) : Function.Bijective (p.app A).hom := by
   have := p.isIso_app A hA
   exact ConcreteCategory.bijective_of_isIso _
@@ -46,33 +48,33 @@ private lemma bijective_app_of_le_opensRange {X Y : Scheme.{u}} (p : X ⟶ Y) [I
 /-- For an open immersion `p` and an affine open `A` of the target contained in the range of `p`,
 the ideal of the pullback `I.comap p` over `p ⁻¹ A` is the image of the ideal of `I` over `A`
 under the isomorphism `p.app A`. -/
-theorem ideal_comap_preimage_of_le_opensRange {X Y : Scheme.{u}} (I : Y.IdealSheafData)
-    (p : X ⟶ Y) [IsOpenImmersion p] (A : Y.affineOpens) (hA : A.val ≤ p.opensRange)
-    (hA' : IsAffineOpen (p ⁻¹ᵁ A.val) := A.property.preimage_of_isOpenImmersion p hA) :
+theorem ideal_comap_preimage_of_le_opensRange {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
+    (p : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion p] (A : Y.affineOpens) (hA : A.val ≤ p.opensRange)
+    (hA' : AlgebraicGeometry.IsAffineOpen (p ⁻¹ᵁ A.val) := A.property.preimage_of_isOpenImmersion p hA) :
     (I.comap p).ideal ⟨p ⁻¹ᵁ A.val, hA'⟩ =
       (I.ideal A).map (p.app A.val).hom := by
   have h : p ''ᵁ p ⁻¹ᵁ A.val = A.val := by
     rw [p.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hA]
-  rw [ideal_comap_of_isOpenImmersion, comap_inv_eq_map]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, comap_inv_eq_map]
   have e := I.map_ideal' (U := ⟨p ''ᵁ p ⁻¹ᵁ A.val, hA'.image_of_isOpenImmersion p⟩) (V := A)
     (homOfLE h.le).op
   refine (congrArg (Ideal.map (p.appIso (p ⁻¹ᵁ A.val)).hom.hom) e.symm).trans ?_
-  rw [Ideal.map_map, ← CommRingCat.hom_comp, Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE,
-    Scheme.Hom.app_eq_appLE]
+  rw [Ideal.map_map, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.map_appLE,
+    AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
 
 /-- The ideal of `I.comap p` over `p ⁻¹ A` determines the ideal of `I` over `A`, for an open
 immersion `p` and an affine open `A` inside its range: it is its preimage under `p.app A`. -/
-theorem ideal_eq_comap_ideal_comap {X Y : Scheme.{u}} (I : Y.IdealSheafData)
-    (p : X ⟶ Y) [IsOpenImmersion p] (A : Y.affineOpens) (hA : A.val ≤ p.opensRange)
-    (hA' : IsAffineOpen (p ⁻¹ᵁ A.val) := A.property.preimage_of_isOpenImmersion p hA) :
+theorem ideal_eq_comap_ideal_comap {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
+    (p : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion p] (A : Y.affineOpens) (hA : A.val ≤ p.opensRange)
+    (hA' : AlgebraicGeometry.IsAffineOpen (p ⁻¹ᵁ A.val) := A.property.preimage_of_isOpenImmersion p hA) :
     I.ideal A = ((I.comap p).ideal ⟨p ⁻¹ᵁ A.val, hA'⟩).comap (p.app A.val).hom := by
   rw [ideal_comap_preimage_of_le_opensRange I p A hA hA',
     Ideal.comap_map_of_bijective _ (bijective_app_of_le_opensRange p A.val hA)]
 
 /-- Every point of `W` lying in the range of an open immersion `q` lies in an affine open of `W`
 contained in that range. -/
-private lemma exists_affineOpens_le_opensRange {W V : Scheme.{u}} (q : V ⟶ W)
-    [IsOpenImmersion q] (v : V) :
+private lemma exists_affineOpens_le_opensRange {W V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ W)
+    [AlgebraicGeometry.IsOpenImmersion q] (v : V) :
     ∃ U : W.affineOpens, U.val ≤ q.opensRange ∧ q v ∈ U.val := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hle⟩ := W.isBasis_affineOpens.exists_subset_of_mem_open
     (a := q v) (Set.mem_range_self v) q.opensRange.is_open'
@@ -80,11 +82,11 @@ private lemma exists_affineOpens_le_opensRange {W V : Scheme.{u}} (q : V ⟶ W)
 
 /-- **Ideal sheaves are determined by their pullbacks to an open cover.** Two ideal sheaves on
 `W` whose pullbacks along a jointly surjective family of open immersions agree are equal. -/
-theorem ext_of_comap_eq_of_isOpenImmersion {W : Scheme.{u}} {ι : Type*} {V : ι → Scheme.{u}}
-    (q : ∀ i, V i ⟶ W) [∀ i, IsOpenImmersion (q i)]
+theorem ext_of_comap_eq_of_isOpenImmersion {W : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {V : ι → AlgebraicGeometry.Scheme.{u}}
+    (q : ∀ i, V i ⟶ W) [∀ i, AlgebraicGeometry.IsOpenImmersion (q i)]
     (hq : ∀ w : W, ∃ i, ∃ v : V i, q i v = w) {J J' : W.IdealSheafData}
     (h : ∀ i, J.comap (q i) = J'.comap (q i)) : J = J' := by
-  refine ext_of_iSup_eq_top (ι := {U : W.affineOpens // ∃ i, U.val ≤ (q i).opensRange})
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top (ι := {U : W.affineOpens // ∃ i, U.val ≤ (q i).opensRange})
     (fun U ↦ U.val) ?_ fun ⟨U, i, hU⟩ ↦ ?_
   · refine eq_top_iff.mpr fun w _ ↦ ?_
     obtain ⟨i, v, rfl⟩ := hq w
@@ -94,8 +96,8 @@ theorem ext_of_comap_eq_of_isOpenImmersion {W : Scheme.{u}} {ι : Type*} {V : ι
 
 section Gluing
 
-variable {W : Scheme.{u}} {ι : Type*} {V : ι → Scheme.{u}} (q : ∀ i, V i ⟶ W)
-  [∀ i, IsOpenImmersion (q i)] (I : ∀ i, (V i).IdealSheafData)
+variable {W : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {V : ι → AlgebraicGeometry.Scheme.{u}} (q : ∀ i, V i ⟶ W)
+  [∀ i, AlgebraicGeometry.IsOpenImmersion (q i)] (I : ∀ i, (V i).IdealSheafData)
 
 /-- The candidate ideal over an affine open `U` of `W` contained in the range of `q i`: the
 preimage of the ideal of `I i` over `q i ⁻¹ U` under the isomorphism `(q i).app U`. -/
@@ -112,8 +114,8 @@ private lemma map_localIdeal (i : ι) (U : W.affineOpens) (hU : U.val ≤ (q i).
 
 /-- The candidate ideal computed through a composite open immersion `r = p ≫ q'` and the pullback
 of the ideal sheaf along `p` agrees with the one computed through `q'`. -/
-private lemma comap_ideal_comap_eq {P X : Scheme.{u}} (p : P ⟶ X) (q' : X ⟶ W) (r : P ⟶ W)
-    [IsOpenImmersion p] [IsOpenImmersion q'] [IsOpenImmersion r] (hr : p ≫ q' = r)
+private lemma comap_ideal_comap_eq {P X : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ X) (q' : X ⟶ W) (r : P ⟶ W)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q'] [AlgebraicGeometry.IsOpenImmersion r] (hr : p ≫ q' = r)
     (K : X.IdealSheafData) (U : W.affineOpens) (hU : U.val ≤ r.opensRange)
     (hU' : U.val ≤ q'.opensRange) :
     ((K.comap p).ideal ⟨r ⁻¹ᵁ U.val, U.property.preimage_of_isOpenImmersion r hU⟩).comap
@@ -145,7 +147,7 @@ private lemma localIdeal_eq
     intro w hw
     obtain ⟨a, ha⟩ := hi hw
     obtain ⟨b, hb⟩ := hj hw
-    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback a b (ha.trans hb.symm)
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a b (ha.trans hb.symm)
     exact ⟨z, by simpa [hz] using ha⟩
   rw [localIdeal, localIdeal,
     ← comap_ideal_comap_eq (pullback.fst (q i) (q j)) (q i) _ rfl (I i) U hr hi,
@@ -179,7 +181,7 @@ private lemma map_localIdeal_restrict (i : ι) (U U' : W.affineOpens) (hU'U : U'
   have hinj : Function.Injective (Ideal.map ((q i).app U'.val).hom) := fun K L e ↦ by
     rw [← Ideal.comap_map_of_bijective _ hb (I := K), e, Ideal.comap_map_of_bijective _ hb]
   refine hinj ?_
-  rw [map_localIdeal, Ideal.map_map, ← CommRingCat.hom_comp, Scheme.Hom.naturality,
+  rw [map_localIdeal, Ideal.map_map, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.naturality,
     CommRingCat.hom_comp, ← Ideal.map_map, map_localIdeal]
   exact (I i).map_ideal' (U := ⟨q i ⁻¹ᵁ U'.val, U'.property.preimage_of_isOpenImmersion (q i) hU'⟩)
     (V := ⟨q i ⁻¹ᵁ U.val, U.property.preimage_of_isOpenImmersion (q i) hU⟩) _
@@ -194,8 +196,8 @@ end Gluing
 family of open immersions and `I i` an ideal sheaf on `V i` for each `i`, such that the pullbacks
 of `I i` and `I j` to `V i ×_W V j` agree. Then there is an ideal sheaf on `W` whose pullback to
 each `V i` is `I i`. -/
-theorem exists_comap_eq_of_isOpenImmersion {W : Scheme.{u}} {ι : Type*} {V : ι → Scheme.{u}}
-    (q : ∀ i, V i ⟶ W) [∀ i, IsOpenImmersion (q i)]
+theorem exists_comap_eq_of_isOpenImmersion {W : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {V : ι → AlgebraicGeometry.Scheme.{u}}
+    (q : ∀ i, V i ⟶ W) [∀ i, AlgebraicGeometry.IsOpenImmersion (q i)]
     (hq : ∀ w : W, ∃ i, ∃ v : V i, q i v = w)
     (I : ∀ i, (V i).IdealSheafData)
     (h : ∀ i j, (I i).comap (pullback.fst (q i) (q j)) =
@@ -216,7 +218,7 @@ theorem exists_comap_eq_of_isOpenImmersion {W : Scheme.{u}} {ι : Type*} {V : ι
     rw [gluedIdeal_eq h i U hU, gluedIdeal_eq h i U' (le_trans hle hU),
       map_localIdeal_restrict]
   refine ⟨ofAffineFamily IsSmall (gluedIdeal q I) hcover hbasic hcompat, fun k ↦ ?_⟩
-  refine ext_of_iSup_eq_top
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (ι := {U : W.affineOpens // U.val ≤ (q k).opensRange})
     (fun U ↦
         ⟨q k ⁻¹ᵁ U.val.val,
@@ -231,3 +233,4 @@ theorem exists_comap_eq_of_isOpenImmersion {W : Scheme.{u}} {ι : Type*} {V : ι
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

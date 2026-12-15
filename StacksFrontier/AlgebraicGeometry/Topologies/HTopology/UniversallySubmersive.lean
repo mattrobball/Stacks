@@ -83,29 +83,31 @@ effect, and it is needed to form the coproduct `∐ X i` at all.
 * [Stacks Project, Tag 0H45](https://stacks.math.columbia.edu/tag/0H45)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of a coproduct of schemes lies in the image of one of the canonical morphisms
 from its summands. -/
-private theorem exists_sigmaι_base_eq {I : Type v} [Small.{u} I] (Y : I → Scheme.{u})
-    (p : (∐ Y : Scheme.{u})) : ∃ (i : I) (y : Y i), (Sigma.ι Y i).base y = p :=
-  (sigmaOpenCover Y).exists_eq p
+private theorem exists_sigmaι_base_eq {I : Type v} [Small.{u} I] (Y : I → AlgebraicGeometry.Scheme.{u})
+    (p : (∐ Y : AlgebraicGeometry.Scheme.{u})) : ∃ (i : I) (y : Y i), (Sigma.ι Y i).base y = p :=
+  (AlgebraicGeometry.sigmaOpenCover Y).exists_eq p
 
 /-- A family of morphisms of schemes whose disjoint-union morphism is surjective is jointly
 surjective: a preimage of a point of the target lies in the image of one of the canonical
 morphisms from the sources into the coproduct. -/
-theorem exists_mem_range_of_surjective_sigmaDesc {X : Scheme.{u}} {I : Type v} [Small.{u} I]
-    {Y : I → Scheme.{u}} {f : ∀ i, Y i ⟶ X} (h : Function.Surjective (Sigma.desc f).base)
+theorem exists_mem_range_of_surjective_sigmaDesc {X : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Small.{u} I]
+    {Y : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Y i ⟶ X} (h : Function.Surjective (Sigma.desc f).base)
     (x : X) : ∃ i, x ∈ Set.range (f i).base := by
   obtain ⟨p, hp⟩ := h x
   obtain ⟨i, y, hy⟩ := exists_sigmaι_base_eq Y p
-  exact ⟨i, y, by rw [← hp, ← hy, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
+  exact ⟨i, y, by rw [← hp, ← hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
 
 /-- **Stacks 0ETT, (2) implies (1).** The morphism from the disjoint union of the sources of an
 h covering to its target is universally submersive.
@@ -113,8 +115,8 @@ h covering to its target is universally submersive.
 An h covering is a ph covering, hence a V covering, and the disjoint-union morphism of a V
 covering is universally submersive. No Noetherian or finiteness hypothesis is involved. -/
 @[stacks 0ETT "(2) implies (1)"]
-theorem universallySubmersive_sigmaDesc_of_isHCovering {X : Scheme.{u}} {I : Type v}
-    [Small.{u} I] {Y : I → Scheme.{u}} {f : ∀ i, Y i ⟶ X} (hf : IsHCovering Y f) :
+theorem universallySubmersive_sigmaDesc_of_isHCovering {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Y i ⟶ X} (hf : IsHCovering Y f) :
     UniversallySubmersive (Sigma.desc f) :=
   isVCovering_universallySubmersive Y f (isVCovering_of_isPHCovering Y f hf.2)
 
@@ -127,15 +129,15 @@ submersiveness enters only through surjectivity of the disjoint-union morphism, 
 jointly surjective, flat and locally of finite presentation, that is an fppf covering, and
 Stacks 0DBT identifies it as a ph covering. -/
 theorem isHCovering_of_universallySubmersive_of_flat (H : FppfHasFiniteDomination.{u, v})
-    {X : Scheme.{u}} [IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I]
-    {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X) [∀ i, LocallyOfFiniteType (f i)]
-    [∀ i, QuasiCompact (f i)] [∀ i, Flat (f i)]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I]
+    {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X) [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)]
+    [∀ i, AlgebraicGeometry.QuasiCompact (f i)] [∀ i, AlgebraicGeometry.Flat (f i)]
     (hsub : UniversallySubmersive (Sigma.desc f)) : IsHCovering Y f := by
-  have hfp : ∀ i, LocallyOfFinitePresentation (f i) := fun i ↦
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  have hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i) := fun i ↦
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
   refine ⟨hfp, isPHCovering_of_mem_fppfPrecoverage H Y f ?_⟩
-  refine (Scheme.ofArrows_mem_precoverage_iff
-    (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr ⟨?_, fun i ↦ ⟨inferInstance, hfp i⟩⟩
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr ⟨?_, fun i ↦ ⟨inferInstance, hfp i⟩⟩
   exact exists_mem_range_of_surjective_sigmaDesc
     ((submersive_iff _).1 (submersive_of_universallySubmersive hsub)).surjective
 
@@ -153,10 +155,10 @@ flattening machinery, in the style of
 `AlgebraicGeometry.FinitePresentationHasFlatteningBlowup` and
 `AlgebraicGeometry.StandardVCoveringHasPHRefinement`, both of which are now theorems. -/
 def UniversallySubmersiveHasPHRefinement : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X] (I : Type v) [Finite I] [Small.{u} I]
-    (Y : I → Scheme.{u}) (f : ∀ i, Y i ⟶ X), (∀ i, LocallyOfFiniteType (f i)) →
-    (∀ i, QuasiCompact (f i)) → UniversallySubmersive (Sigma.desc f) →
-    ∃ (K : Type v) (Z : K → Scheme.{u}) (g : ∀ k, Z k ⟶ X), IsPHCovering Z g ∧
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (I : Type v) [Finite I] [Small.{u} I]
+    (Y : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, Y i ⟶ X), (∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)) →
+    (∀ i, AlgebraicGeometry.QuasiCompact (f i)) → UniversallySubmersive (Sigma.desc f) →
+    ∃ (K : Type v) (Z : K → AlgebraicGeometry.Scheme.{u}) (g : ∀ k, Z k ⟶ X), IsPHCovering Z g ∧
       Nonempty (({ I₀ := K, X := Z, f := g } : PreZeroHypercover.{v} X).Hom
         ({ I₀ := I, X := Y, f := f } : PreZeroHypercover.{v} X))
 
@@ -170,9 +172,9 @@ finite type refined by a ph covering is a ph covering (Stacks 0ET9), and over a 
 Noetherian base the ph coverings are exactly the h coverings (Stacks 0H45). The predicate is
 discharged in `AlgebraicGeometry.isHCovering_of_universallySubmersive_of_isNoetherian`. -/
 theorem isHCovering_of_universallySubmersive (H : UniversallySubmersiveHasPHRefinement.{u, v})
-    {X : Scheme.{u}} [IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I]
-    {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X) [∀ i, LocallyOfFiniteType (f i)]
-    [∀ i, QuasiCompact (f i)] (hsub : UniversallySubmersive (Sigma.desc f)) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : Type v} [Finite I] [Small.{u} I]
+    {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X) [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)]
+    [∀ i, AlgebraicGeometry.QuasiCompact (f i)] (hsub : UniversallySubmersive (Sigma.desc f)) :
     IsHCovering Y f :=
   (isHCovering_iff_isPHCovering Y f).2
     (((isPHCovering_tfae Y f fun i ↦ inferInstance).out 2 1).1
@@ -187,12 +189,13 @@ The implication from the h covering condition is unconditional; the hypothesis i
 the converse. The predicate is discharged in
 `AlgebraicGeometry.universallySubmersive_sigmaDesc_iff_isHCovering_of_isNoetherian`. -/
 theorem universallySubmersive_sigmaDesc_iff_isHCovering
-    (H : UniversallySubmersiveHasPHRefinement.{u, v}) {X : Scheme.{u}} [IsNoetherian X]
-    {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)] :
+    (H : UniversallySubmersiveHasPHRefinement.{u, v}) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)] :
     UniversallySubmersive (Sigma.desc f) ↔ IsHCovering Y f :=
   ⟨isHCovering_of_universallySubmersive H f, universallySubmersive_sigmaDesc_of_isHCovering⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

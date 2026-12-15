@@ -50,6 +50,7 @@ Everything stated is proved; nothing here is specific to a crystal or to Tag 07M
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,7 +63,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -217,3 +218,5 @@ theorem quasiIso_sections_zariskiDirectImageToAmbient_of_restrict
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

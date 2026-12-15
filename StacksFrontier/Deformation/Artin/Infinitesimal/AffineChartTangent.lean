@@ -48,9 +48,10 @@ Stacks 0DNN) and the reduction of an algebraic space to its affine étale charts
 reductions is in this file, so no `@[stacks 0DNT]` is attached here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StacksDraft.ChartDerivation
+open _root_.AlgebraicGeometry _root_.CategoryTheory StacksDraft.ChartDerivation
 
 namespace Deformation.Artin
 
@@ -58,13 +59,13 @@ universe u
 
 section AffineChart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (Λ P : Type u) [CommRing Λ] [CommRing P] [Algebra Λ P] (hP : B.Contains (Spec (.of P)))
   (j : Spec (.of Λ) ⟶ S)
 
 /-- The affine scheme `Spec P`, over `S` through `Spec P → Spec Λ → S`, as an object of the big
 fppf site over `S`. -/
-public def affineChart : BigFppfOver B S hS :=
+public def affineChart : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap Λ P)) ≫ j) :
     B.obj hP ⟶ B.obj hS)
 
@@ -75,12 +76,12 @@ variable {Λ P hP j} {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S}
 /-- The ring map `P → A` of a point `x : Spec A → Spec P`. -/
 public def chartPoint : P →+* A :=
   (Spec.preimage (R := .of P) (S := .of A)
-    ((BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom))).hom
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom))).hom
 
 /-- `Spec` of the ring map `chartPoint hx : P → A` recovers the point `x`. -/
 public theorem specMap_chartPoint :
     Spec.map (CommRingCat.ofHom (chartPoint hx)) =
-      (BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom) :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom) :=
   Spec.map_preimage _
 
 /-- A point of the chart lies over `S`. -/
@@ -88,7 +89,7 @@ public theorem specMap_chartPoint_comp :
     Spec.map (CommRingCat.ofHom (chartPoint hx)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap Λ P)) ≫ j = toS := by
   rw [specMap_chartPoint]
-  exact congrArg (BigFppfSite.inclusion B).map (Over.w (eqToHom hx.symm ≫ x.hom))
+  exact congrArg (AlgebraicGeometry.BigFppfSite.inclusion B).map (Over.w (eqToHom hx.symm ≫ x.hom))
 
 variable (M : SiteModule A B)
 
@@ -96,11 +97,11 @@ variable (M : SiteModule A B)
 public def chartLiftRing (g : squareZeroOver A B S hS toS M ⟶ affineChart Λ P hP j) :
     P →+* TrivSqZeroExt A M.obj :=
   (Spec.preimage (R := .of P) (S := squareZeroRing A M.obj)
-    ((BigFppfOver.toScheme B S hS).map g)).hom
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)).hom
 
 /-- `Spec` of the ring map `chartLiftRing M g : P → A[M]` recovers the arrow `g`. -/
 public theorem specMap_chartLiftRing (g : squareZeroOver A B S hS toS M ⟶ affineChart Λ P hP j) :
-    Spec.map (CommRingCat.ofHom (chartLiftRing M g)) = (BigFppfOver.toScheme B S hS).map g :=
+    Spec.map (CommRingCat.ofHom (chartLiftRing M g)) = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g :=
   Spec.map_preimage _
 
 /-- A ring map whose `Spec` is the composite of the `Spec`s of two ring maps is their composite. -/
@@ -133,7 +134,7 @@ public theorem chartLiftRing_algebraMap [Mono j]
     rw [← cancel_mono j]
     simp only [Spec.map_comp, Category.assoc]
     rw [specMap_chartLiftRing, specMap_chartPoint_comp hx]
-    exact congrArg (BigFppfSite.inclusion B).map (Over.w g)
+    exact congrArg (AlgebraicGeometry.BigFppfSite.inclusion B).map (Over.w g)
   exact congrArg (fun r : CommRingCat.of Λ ⟶ squareZeroRing A M.obj => r.hom c) h
 
 include hx in
@@ -220,7 +221,7 @@ public theorem squareZeroArrow_comp_chartHomOfDer (D : chartDer Λ (chartPoint h
   apply ObjectProperty.hom_ext
   change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom) ≫
       Spec.map (CommRingCat.ofHom (chartRingOfDer hx M D)) =
-    (BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom)
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ x.hom)
   rw [← specMap_chartPoint hx, ← Spec.map_comp]
   rfl
 
@@ -238,7 +239,7 @@ public def chartLiftEquiv [Mono j] :
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     change Spec.map (CommRingCat.ofHom (chartRingOfDer hx M (chartLiftDer hx M g.property))) =
-      (BigFppfOver.toScheme B S hS).map g.val
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g.val
     rw [← specMap_chartLiftRing]
     congr 2
     ext a
@@ -273,7 +274,7 @@ end AffineChart
 
 section Naturality
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {Λ P : Type u} [CommRing Λ] [CommRing P] [Algebra Λ P] {hP : B.Contains (Spec (.of P))}
   {j : Spec (.of Λ) ⟶ S}
 
@@ -283,7 +284,7 @@ public theorem chartLiftRing_comp {A C : Type u} [CommRing A] [CommRing C]
     {toS : Spec (.of A) ⟶ S} {toSC : Spec (.of C) ⟶ S} {M : SiteModule A B}
     {N : SiteModule C B} (D : squareZeroOver C B S hS toSC N ⟶ squareZeroOver A B S hS toS M)
     (ρ : TrivSqZeroExt A M.obj →+* TrivSqZeroExt C N.obj)
-    (hD : (BigFppfOver.toScheme B S hS).map D = Spec.map (CommRingCat.ofHom ρ))
+    (hD : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map D = Spec.map (CommRingCat.ofHom ρ))
     (g : squareZeroOver A B S hS toS M ⟶ affineChart Λ P hP j) :
     chartLiftRing N (D ≫ g) = ρ.comp (chartLiftRing M g) := by
   refine eq_comp_of_specMap_eq_comp _ _ _ ?_
@@ -391,7 +392,7 @@ end Naturality
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {Λ P : Type u} [CommRing Λ] [CommRing P] [Algebra Λ P] {hP : B.Contains (Spec (.of P))}
   {j : Spec (.of Λ) ⟶ S} [Mono j]
   {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
@@ -425,14 +426,14 @@ public theorem chartLiftClassEquiv_liftClassPullback {M : SiteModule A B} {N : S
     (a : squareZeroLiftClasses A B S hS toS hA (Over.forget (affineChart Λ P hP j)) x hx M)
     (c : P) :
     ((chartLiftClassEquiv hy N
-        (liftClassPullback f hf (Functor.IsFiberedInGroupoids.over_forget _) φ hφ ψ a) :
+        (liftClassPullback f hf (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) φ hφ ψ a) :
         chartDer Λ (chartPoint hy) N.obj) : P →+ N.obj) c =
       ψ (((chartLiftClassEquiv hx M a : chartDer Λ (chartPoint hx) M.obj) : P →+ M.obj) c) := by
   obtain ⟨u', v', rfl, hv, ρ, hρ, -⟩ := exists_cartesian_underFiberClassPullback
-    (Over.forget _) (Functor.IsFiberedInGroupoids.over_forget _) (tangentPullbackBase f hf ψ)
+    (Over.forget _) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) (tangentPullbackBase f hf ψ)
     (tangentPullbackBase_square f hf ψ) φ hφ (hy := hy) a
   change ((chartLiftClassEquiv hy N (underFiberClassPullback (Over.forget _)
-    (Functor.IsFiberedInGroupoids.over_forget _) (tangentPullbackBase f hf ψ)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) (tangentPullbackBase f hf ψ)
     (tangentPullbackBase_square f hf ψ) φ hφ (Quotient.mk _ u')) :
       chartDer Λ (chartPoint hy) N.obj) : P →+ N.obj) c = _
   rw [← hv]
@@ -449,7 +450,7 @@ end BaseChange
 
 section FlatBaseChange
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The map `M → N`, `m ↦ 1 ⊗ m`, of coefficients attached to an identification of `N` with
 `C ⊗_A M`, as a morphism of `A`-modules into the restriction of scalars of `N`. -/
@@ -471,7 +472,7 @@ public theorem baseChangeCoeff_apply {A C : Type u} [CommRing A] [CommRing C] [A
     {M : ModuleCat.{u} A} {N : ModuleCat.{u} C} (hMN : (C ⊗[A] M) ≃ₗ[C] N) (m : M) :
     (baseChangeCoeff hMN).hom m = (hMN (1 ⊗ₜ m) : N) := rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {Λ P : Type u} [CommRing Λ] [CommRing P] [Algebra Λ P] {hP : B.Contains (Spec (.of P))}
   {j : Spec (.of Λ) ⟶ S} [Mono j]
   {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
@@ -498,7 +499,7 @@ public theorem exists_chartTangent_flatBaseChange [Module.Flat A C]
     (hMN : (C ⊗[A] M.obj) ≃ₗ[C] N.obj) :
     ∃ e : (C ⊗[A] ↥(F.functor.obj M)) ≃ₗ[C] ↥(G.functor.obj N),
       ∀ t, e (1 ⊗ₜ t) = tangentPullbackHom (algebraMap A C) hf
-        (Functor.IsFiberedInGroupoids.over_forget _) φ hφ F G (baseChangeCoeff hMN) t := by
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) φ hφ F G (baseChangeCoeff hMN) t := by
   have hyx := chartPoint_of_isHomLift (algebraMap A C) hf hx hy φ hφ
   let : Algebra P A := (chartPoint hx).toAlgebra
   let : Module P M.obj := Module.compHom M.obj (chartPoint hx)
@@ -534,7 +535,7 @@ public theorem exists_chartTangent_flatBaseChange [Module.Flat A C]
     TensorProduct.AlgebraTensorModule.congr_tmul _ _ 1 t
   rw [h₁, he₂]
   change _ = ((chartLiftClassEquiv hy N (G.liftEquiv N
-    (tangentPullbackFun (algebraMap A C) hf (Functor.IsFiberedInGroupoids.over_forget _) φ hφ
+    (tangentPullbackFun (algebraMap A C) hf (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) φ hφ
       F G (baseChangeCoeff hMN) t)) : chartDer Λ (chartPoint hy) N.obj) : P →+ N.obj) c
   rw [liftEquiv_tangentPullbackFun, chartLiftClassEquiv_liftClassPullback]
   rfl
@@ -565,7 +566,7 @@ public theorem chartDerMap_apply {Λ P A : Type*} [CommRing Λ] [CommRing P] [Co
     [Module A N] (f : M →ₗ[A] N) (D : chartDer Λ u M) (a : P) :
     ((chartDerMap f D : chartDer Λ u N) : P →+ N) a = f ((D : P →+ M) a) := rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {Λ P : Type u} [CommRing Λ] [CommRing P] [Algebra Λ P] {hP : B.Contains (Spec (.of P))}
   {j : Spec (.of Λ) ⟶ S} [Mono j]
   {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
@@ -605,7 +606,7 @@ public def chartTangentFunctorData :
   liftEquiv M := Equiv.ulift.trans (chartLiftClassEquiv hx M).symm
   naturality {M N} f z := by
     obtain ⟨b, hb, hb'⟩ := exists_isCanonicalLiftTransition_isPullbackOfSquareZeroLift A B S hS
-      toS hA (Over.forget _) x hx (Functor.IsFiberedInGroupoids.over_forget _) f
+      toS hA (Over.forget _) x hx (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) f
       ((Equiv.ulift.trans (chartLiftClassEquiv hx M).symm) z)
     have hbz : b = (Equiv.ulift.trans (chartLiftClassEquiv hx N).symm)
         ((chartDerFunctor hx).map f z) := by
@@ -620,7 +621,7 @@ public def chartTangentFunctorData :
     exact hbz ▸ hb
   liftEquiv_natural {M N} f z := by
     obtain ⟨b, -, hb'⟩ := exists_isCanonicalLiftTransition_isPullbackOfSquareZeroLift A B S hS
-      toS hA (Over.forget _) x hx (Functor.IsFiberedInGroupoids.over_forget _) f
+      toS hA (Over.forget _) x hx (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) f
       ((Equiv.ulift.trans (chartLiftClassEquiv hx M).symm) z)
     have hbz : b = (Equiv.ulift.trans (chartLiftClassEquiv hx N).symm)
         ((chartDerFunctor hx).map f z) := by
@@ -644,3 +645,4 @@ end ChartTangentFunctor
 end Deformation.Artin
 
 end
+end Stacks

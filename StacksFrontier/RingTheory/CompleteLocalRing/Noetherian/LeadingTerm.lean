@@ -33,6 +33,7 @@ isomorphism; in Mathlib this is `IsAdicComplete I M`, the conjunction of `IsHaus
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-- The single-step approximation property for an ideal `J` with respect to a finite family
@@ -468,3 +469,4 @@ theorem leadingMem_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t : �
         · rfl
       · rfl
     simpa [hzero] using leadingMem_zero R ω J n
+end Stacks

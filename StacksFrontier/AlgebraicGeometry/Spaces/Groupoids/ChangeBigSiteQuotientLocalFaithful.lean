@@ -55,17 +55,19 @@ description of sections of an inverse image applied to the locus where they agre
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section SmallSite
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- **The presenting isomorphism followed by the chosen cartesian lift of `d` is strongly
@@ -75,8 +77,8 @@ theorem isStronglyCartesian_presentedComparison
     (G : GroupoidInAlgebraicSpaces C S hS Bs) {U W : BigFppfOver C S hS}
     {A : (quotientStack G).p.Fiber U} (d : W ⟶ U)
     {a : G.toGroupoidInFunctors.Evaluation (op W)}
-    (e : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p A d)) :
+    (e : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d)) :
     (quotientStack G).p.IsStronglyCartesian d
       (Functor.Fiber.fiberInclusion.map e.iso.hom ≫
         Functor.IsPreFibered.pullbackMap A.property d) := by
@@ -87,7 +89,7 @@ theorem isStronglyCartesian_presentedComparison
   have hlift : (quotientStack G).p.IsHomLift (𝟙 W)
       (Functor.Fiber.fiberInclusion.map e.iso.hom) := e.iso.hom.property
   have hiso : IsIso (Functor.Fiber.fiberInclusion.map e.iso.hom) := inferInstance
-  exact PullbackAdjunction.isStronglyCartesian_id_comp
+  exact CategoryTheory.PullbackAdjunction.isStronglyCartesian_id_comp
     (Functor.IsStronglyCartesian.of_isIso _ (𝟙 W) _) hA
 
 /-- **The arrow of the groupoid of points presenting a morphism of a fibre computes that morphism
@@ -98,13 +100,13 @@ theorem presentedComparison_comp_fiberInclusion
     (G : GroupoidInAlgebraicSpaces C S hS Bs) {U W : BigFppfOver C S hS}
     {A Bo : (quotientStack G).p.Fiber U} (n : A ⟶ Bo) (d : W ⟶ U)
     {a a' : G.toGroupoidInFunctors.Evaluation (op W)}
-    (e : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p A d))
-    (e' : Functor.FiberIso (presentedFiber G W a')
-      (Functor.pullbackFiber (quotientStack G).p Bo d))
+    (e : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d))
+    (e' : CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p Bo d))
     (δ : a ⟶ a')
     (hδ : (pointwiseToQuotientStackFiber G W).map δ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n d ≫ e'.iso.inv) :
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n d ≫ e'.iso.inv) :
     (Functor.Fiber.fiberInclusion.map e.iso.hom ≫
           Functor.IsPreFibered.pullbackMap A.property d) ≫ Functor.Fiber.fiberInclusion.map n =
       (pointwiseToQuotientStack G).map
@@ -112,13 +114,13 @@ theorem presentedComparison_comp_fiberInclusion
             Grpd.forgetToCat).toPseudofunctor' W).map δ) ≫
         (Functor.Fiber.fiberInclusion.map e'.iso.hom ≫
           Functor.IsPreFibered.pullbackMap Bo.property d) := by
-  have hfib : e.iso.hom ≫ Functor.pullbackFiberHom n d =
+  have hfib : e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n d =
       (pointwiseToQuotientStackFiber G W).map δ ≫ e'.iso.hom := by
     refine Eq.trans ?_ (congrArg (fun t => t ≫ e'.iso.hom) hδ.symm)
     refine Eq.trans ?_ (Category.assoc e.iso.hom _ e'.iso.hom).symm
     refine congrArg (fun t => e.iso.hom ≫ t) ?_
-    refine Eq.trans ?_ (Category.assoc (Functor.pullbackFiberHom n d) _ _).symm
-    exact ((congrArg (fun t => Functor.pullbackFiberHom n d ≫ t)
+    refine Eq.trans ?_ (Category.assoc (CategoryTheory.Functor.pullbackFiberHom n d) _ _).symm
+    exact ((congrArg (fun t => CategoryTheory.Functor.pullbackFiberHom n d ≫ t)
       e'.iso.inv_hom_id).trans (Category.comp_id _)).symm
   have hincl : Functor.Fiber.fiberInclusion.map
         ((pointwiseToQuotientStackFiber G W).map δ) =
@@ -127,11 +129,11 @@ theorem presentedComparison_comp_fiberInclusion
           Grpd.forgetToCat).toPseudofunctor' W).map δ) := rfl
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (fun t => Functor.Fiber.fiberInclusion.map e.iso.hom ≫ t)
-    (Functor.pullbackFiberHom_fac n d).symm) ?_
+    (CategoryTheory.Functor.pullbackFiberHom_fac n d).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun t => t ≫ Functor.IsPreFibered.pullbackMap Bo.property d)
     (Functor.map_comp Functor.Fiber.fiberInclusion e.iso.hom
-      (Functor.pullbackFiberHom n d)).symm) ?_
+      (CategoryTheory.Functor.pullbackFiberHom n d)).symm) ?_
   refine Eq.trans (congrArg (fun t => Functor.Fiber.fiberInclusion.map t ≫
     Functor.IsPreFibered.pullbackMap Bo.property d) hfib) ?_
   refine Eq.trans (congrArg (fun t => t ≫ Functor.IsPreFibered.pullbackMap Bo.property d)
@@ -153,21 +155,21 @@ theorem pullbackFiberHom_eq_of_presented_arrow_restrict
     (G : GroupoidInAlgebraicSpaces C S hS Bs) {U W W₂ : BigFppfOver C S hS}
     {A Bo : (quotientStack G).p.Fiber U} (n₁ n₂ : A ⟶ Bo) (d : W ⟶ U)
     {a a' : G.toGroupoidInFunctors.Evaluation (op W)}
-    (e : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p A d))
-    (e' : Functor.FiberIso (presentedFiber G W a')
-      (Functor.pullbackFiber (quotientStack G).p Bo d))
+    (e : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d))
+    (e' : CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p Bo d))
     (δ₁ δ₂ : a ⟶ a')
     (hδ₁ : (pointwiseToQuotientStackFiber G W).map δ₁ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n₁ d ≫ e'.iso.inv)
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n₁ d ≫ e'.iso.inv)
     (hδ₂ : (pointwiseToQuotientStackFiber G W).map δ₂ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n₂ d ≫ e'.iso.inv)
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n₂ d ≫ e'.iso.inv)
     (d₂ : W₂ ⟶ W)
     (harr : G.arrows.obj.map d₂.op
           (G.toGroupoidInFunctors.evaluationArrowEquiv (op W) a a' δ₁).val =
         G.arrows.obj.map d₂.op
           (G.toGroupoidInFunctors.evaluationArrowEquiv (op W) a a' δ₂).val) :
-    Functor.pullbackFiberHom n₁ (d₂ ≫ d) = Functor.pullbackFiberHom n₂ (d₂ ≫ d) := by
+    CategoryTheory.Functor.pullbackFiberHom n₁ (d₂ ≫ d) = CategoryTheory.Functor.pullbackFiberHom n₂ (d₂ ≫ d) := by
   have hcL : (quotientStack G).p.IsStronglyCartesian d₂
       ((pointwiseToQuotientStack G).map (CoGrothendieck.cartesianLift
         (F := (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
@@ -191,7 +193,7 @@ theorem pullbackFiberHom_eq_of_presented_arrow_restrict
         (Functor.Fiber.fiberInclusion.map e.iso.hom ≫
           Functor.IsPreFibered.pullbackMap A.property d)) :=
     @Functor.IsStronglyCartesian.comp _ _ _ _ (quotientStack G).p _ _ _ _ _ _ d₂ d _ _ hcL htail
-  refine Functor.pullbackFiberHom_eq_of_comp_eq n₁ n₂ (d₂ ≫ d) _ hΛ ?_
+  refine CategoryTheory.Functor.pullbackFiberHom_eq_of_comp_eq n₁ n₂ (d₂ ≫ d) _ hΛ ?_
   erw [Category.assoc, presentedComparison_comp_fiberInclusion G n₁ d e e' δ₁ hδ₁,
     Category.assoc, presentedComparison_comp_fiberInclusion G n₂ d e e' δ₂ hδ₂,
     ← Category.assoc, ← Category.assoc, hkey]
@@ -203,21 +205,21 @@ presenting isomorphisms. This is part (2) of Stacks 044X. -/
 theorem exists_presentedArrow (G : GroupoidInAlgebraicSpaces C S hS Bs)
     {U W : BigFppfOver C S hS} {A Bo : (quotientStack G).p.Fiber U} (n : A ⟶ Bo) (d : W ⟶ U)
     {a a' : G.toGroupoidInFunctors.Evaluation (op W)}
-    (e : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p A d))
-    (e' : Functor.FiberIso (presentedFiber G W a')
-      (Functor.pullbackFiber (quotientStack G).p Bo d)) :
+    (e : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d))
+    (e' : CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p Bo d)) :
     ∃ δ : a ⟶ a', (pointwiseToQuotientStackFiber G W).map δ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n d ≫ e'.iso.inv :=
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n d ≫ e'.iso.inv :=
   ⟨(fullyFaithful_pointwiseToQuotientStackFiber G W).some.preimage
-      (e.iso.hom ≫ Functor.pullbackFiberHom n d ≫ e'.iso.inv),
+      (e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n d ≫ e'.iso.inv),
     (fullyFaithful_pointwiseToQuotientStackFiber G W).some.map_preimage _⟩
 
 end SmallSite
 
 section Change
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -236,21 +238,21 @@ theorem exists_covering_presented_fiberPair (U : BigFppfOver B S hS)
         ∃ (W : BigFppfOver B S hS) (d : W ⟶ U) (χ : V₁ ⟶ (inclusionOver h S hS).obj W)
           (a a' : G.toGroupoidInFunctors.Evaluation (op W)),
           β ≫ φ = χ ≫ (inclusionOver h S hS).map d ∧
-          Nonempty (Functor.FiberIso (presentedFiber G W a)
-            (Functor.pullbackFiber (quotientStack G).p A d)) ∧
-          Nonempty (Functor.FiberIso (presentedFiber G W a')
-            (Functor.pullbackFiber (quotientStack G).p Bo d)) := by
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d)) ∧
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p Bo d)) := by
   have hcont : (inclusionOver h S hS).IsContinuous (BigFppfOver.topology B S hS)
       (BigFppfOver.topology B' S (largerContains h hS)) :=
     (inclusionOver_isMorphismOfSites (τ := .fppf) B B' h S hS).toIsContinuous
   obtain ⟨R₁, hR₁, hspec₁⟩ := exists_covering_presented G U A
   obtain ⟨R₂, hR₂, hspec₂⟩ := exists_covering_presented G U Bo
-  refine ⟨_, mem_pullback_functorPushforward (inclusionOver h S hS)
+  refine ⟨_, CategoryTheory.mem_pullback_functorPushforward (inclusionOver h S hS)
     (BigFppfOver.topology B S hS) (BigFppfOver.topology B' S (largerContains h hS))
     ((BigFppfOver.topology B S hS).intersection_covering hR₁ hR₂) φ, ?_⟩
   intro V₁ β hβ
   obtain ⟨W, d, χ, hd, hfac⟩ :=
-    exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) φ hβ
+    CategoryTheory.exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) φ hβ
   obtain ⟨a, ha⟩ := hspec₁ hd.1
   obtain ⟨a', ha'⟩ := hspec₂ hd.2
   exact ⟨W, d, χ, a, a', hfac, ha, ha'⟩
@@ -280,15 +282,15 @@ sections of the arrow space do. -/
 theorem changeBigSite_arrow_restrict_eq
     {U W : BigFppfOver B S hS} {A Bo : (quotientStack G).p.Fiber U} (n₁ n₂ : A ⟶ Bo)
     (d : W ⟶ U) {a a' : G.toGroupoidInFunctors.Evaluation (op W)}
-    (e : Functor.FiberIso (presentedFiber G W a)
-      (Functor.pullbackFiber (quotientStack G).p A d))
-    (e' : Functor.FiberIso (presentedFiber G W a')
-      (Functor.pullbackFiber (quotientStack G).p Bo d))
+    (e : CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p A d))
+    (e' : CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+      (CategoryTheory.Functor.pullbackFiber (quotientStack G).p Bo d))
     (δ₁ δ₂ : a ⟶ a')
     (hδ₁ : (pointwiseToQuotientStackFiber G W).map δ₁ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n₁ d ≫ e'.iso.inv)
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n₁ d ≫ e'.iso.inv)
     (hδ₂ : (pointwiseToQuotientStackFiber G W).map δ₂ =
-      e.iso.hom ≫ Functor.pullbackFiberHom n₂ d ≫ e'.iso.inv)
+      e.iso.hom ≫ CategoryTheory.Functor.pullbackFiberHom n₂ d ≫ e'.iso.inv)
     {V₁ : BigFppfOver B' S (largerContains h hS)} (χ : V₁ ⟶ (inclusionOver h S hS).obj W)
     {z : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).obj}
     (M : z ⟶ (changeBigSiteQuotientMap B B' h S hS G).obj A.val)
@@ -309,7 +311,7 @@ theorem changeBigSite_arrow_restrict_eq
         ((CoGrothendieck.ι (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
           Grpd.forgetToCat).toPseudofunctor' W).map δ)) :=
     fun δ => ((pointwiseToQuotientStackFiber G W).map δ).property
-  obtain ⟨κ, hκcart, hκeq⟩ := Functor.exists_isStronglyCartesian_factor_of_comp_eq
+  obtain ⟨κ, hκcart, hκeq⟩ := CategoryTheory.Functor.exists_isStronglyCartesian_factor_of_comp_eq
     (changeBigSiteQuotientMap_comp B B' h S hS G)
     (fun α => isStronglyCartesian_changeBigSiteQuotientMap_map B B' h S hS G α)
     (isStronglyCartesian_presentedComparison G d e)
@@ -322,7 +324,7 @@ theorem changeBigSite_arrow_restrict_eq
         ((quotientPrestackEquivalence G).functor.obj
           ((CoGrothendieck.ι (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
             Grpd.forgetToCat).toPseudofunctor' W).obj a))) :=
-    Functor.isStronglyCartesian_comp_isoOverId hκcart _
+    CategoryTheory.Functor.isStronglyCartesian_comp_isoOverId hκcart _
       (isHomLift_changeBigSiteQuotientMapUnit_hom_app B B' h S hS G
         ((quotientPrestackEquivalence G).functor.obj
           ((CoGrothendieck.ι (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
@@ -387,20 +389,20 @@ theorem hfib_changeBigSiteQuotientMap (U : BigFppfOver B S hS)
       ∀ ⦃V₁ : BigFppfOver B' S (largerContains h hS)⦄ ⦃β : V₁ ⟶ V⦄, T.arrows β →
         ∃ (W : BigFppfOver B S hS) (d : W ⟶ U) (φ₁ : V₁ ⟶ (inclusionOver h S hS).obj W),
           φ₁ ≫ (inclusionOver h S hS).map d = β ≫ φ ∧
-          Functor.pullbackFiberHom n₁ d = Functor.pullbackFiberHom n₂ d := by
+          CategoryTheory.Functor.pullbackFiberHom n₁ d = CategoryTheory.Functor.pullbackFiberHom n₂ d := by
   obtain ⟨T₁, hT₁, hspec₁⟩ := exists_covering_presented_fiberPair B B' h S hS G U A Bo V φ
   have key : ∀ ⦃V₁ : BigFppfOver B' S (largerContains h hS)⦄ ⦃β : V₁ ⟶ V⦄, T₁.arrows β →
       ∃ R ∈ BigFppfOver.topology B' S (largerContains h hS) V₁,
         ∀ ⦃V' : BigFppfOver B' S (largerContains h hS)⦄ ⦃β' : V' ⟶ V₁⦄, R.arrows β' →
           ∃ (W : BigFppfOver B S hS) (d : W ⟶ U) (φ₁ : V' ⟶ (inclusionOver h S hS).obj W),
             φ₁ ≫ (inclusionOver h S hS).map d = (β' ≫ β) ≫ φ ∧
-            Functor.pullbackFiberHom n₁ d = Functor.pullbackFiberHom n₂ d := by
+            CategoryTheory.Functor.pullbackFiberHom n₁ d = CategoryTheory.Functor.pullbackFiberHom n₂ d := by
     intro V₁ β hβ
     obtain ⟨W, d, χ, a, a', hfac, ⟨e⟩, ⟨e'⟩⟩ := hspec₁ hβ
     obtain ⟨δ₁, hδ₁⟩ := exists_presentedArrow G n₁ d e e'
     obtain ⟨δ₂, hδ₂⟩ := exists_presentedArrow G n₂ d e e'
     -- restrict the strongly cartesian morphism along `β`
-    obtain ⟨z₁, ν, hν, hM⟩ := Functor.exists_isStronglyCartesian_restrict
+    obtain ⟨z₁, ν, hν, hM⟩ := CategoryTheory.Functor.exists_isStronglyCartesian_restrict
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p β φ μ hμ
     have hM' : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsStronglyCartesian
         (χ ≫ (inclusionOver h S hS).map d) (ν ≫ μ) := by
@@ -444,13 +446,13 @@ supplied by `AlgebraicGeometry.Stack.hfib_changeBigSiteQuotientMap` through
 `CategoryTheory.PullbackAdjunction.hcore_of_fibrePair` and
 `CategoryTheory.PullbackAdjunction.hfaith_of_equalBase`. -/
 theorem locallyEqual_changeBigSiteQuotientComparison
-    {A Bo : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
+    {A Bo : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
     (v v' : A ⟶ Bo)
     (hv : (changeBigSiteQuotientComparison B B' h S hS G).map v =
       (changeBigSiteQuotientComparison B B' h S hS G).map v') :
-    (pullbackQuotientStackProj h S hS G).LocallyEqual
-      (BigFppfOver.topology B' S (largerContains h hS)) v v' := by
-  have hcore := PullbackAdjunction.hcore_of_fibrePair
+    (CategoryTheory.Functor.LocallyEqual (pullbackQuotientStackProj h S hS G)
+      (BigFppfOver.topology B' S (largerContains h hS)) v v') := by
+  have hcore := CategoryTheory.PullbackAdjunction.hcore_of_fibrePair
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (changeBigSiteQuotientMap B B' h S hS G)
@@ -458,7 +460,7 @@ theorem locallyEqual_changeBigSiteQuotientComparison
     (fun α _ => isStronglyCartesian_changeBigSiteQuotientMap_map B B' h S hS G α)
     (BigFppfOver.topology B' S (largerContains h hS))
     (hfib_changeBigSiteQuotientMap B B' h S hS G)
-  have hfaith := @PullbackAdjunction.hfaith_of_equalBase _ _ _ _ _ _ _ _
+  have hfaith := @CategoryTheory.PullbackAdjunction.hfaith_of_equalBase _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -469,7 +471,7 @@ theorem locallyEqual_changeBigSiteQuotientComparison
     (BigFppfOver.topology B' S (largerContains h hS))
     ((hasNonemptyFiniteLimits_bigFppfOver S hS).out Limits.WalkingParallelPair)
     (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS Limits.WalkingParallelPair) hcore
-  exact @PullbackAdjunction.locallyEqual_of_leftToRight_map_eq _ _ _ _ _ _ _ _
+  exact @CategoryTheory.PullbackAdjunction.locallyEqual_of_leftToRight_map_eq _ _ _ _ _ _ _ _
     (quotientStack G).p (inclusionOver h S hS)
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
     (isFibered_quotientStack (changeBigSiteGroupoid B B' h S hS G))
@@ -485,3 +487,4 @@ end Change
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

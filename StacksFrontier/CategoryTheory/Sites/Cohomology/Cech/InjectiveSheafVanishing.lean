@@ -45,7 +45,7 @@ open CategoryTheory.Limits
 /-- The inclusion of sheaves into presheaves preserves injective objects. -/
 @[stacks 03OV "the forgetful functor from sheaves to presheaves preserves injectives",
   sga "4 V 3.1" "special case"]
-theorem sheafToPresheaf_preservesInjectiveObjects {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.sheafToPresheaf_preservesInjectiveObjects {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) (A : Type u') [Category.{v'} A] [HasSheafify J A] :
     (sheafToPresheaf J A).PreservesInjectiveObjects :=
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
@@ -53,17 +53,17 @@ theorem sheafToPresheaf_preservesInjectiveObjects {C : Type u} [Category.{v} C]
 
 /-- An injective sheaf is injective as a presheaf. -/
 @[stacks 03F6]
-theorem Sheaf.injective_obj {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.injective_obj {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {A : Type u'} [Category.{v'} A] [HasSheafify J A]
     (I : Sheaf J A) [Injective I] : Injective I.obj :=
-  have := sheafToPresheaf_preservesInjectiveObjects J A
+  have := Stacks.CategoryTheory.sheafToPresheaf_preservesInjectiveObjects J A
   (sheafToPresheaf J A).injective_obj_of_injective (X := I) inferInstance
 
 end CategoryTheory
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 /-- **Stacks 03AW (positive degrees).** The positive-degree Čech cohomology of an injective
 abelian sheaf, with respect to a family of morphisms with fixed target whose finite nonempty
@@ -86,7 +86,7 @@ theorem injective_sheaf_cechCohomology_isZero {C : Type u} [Category.{v} C]
   let : HasSheafify J AddCommGrpCat.{max u v a w} :=
     hasSheafifyEssentiallySmallSite.{v, max u v a w, u, (max u v a w) + 1, max u v a w}
       J AddCommGrpCat
-  let : Injective I.obj := I.injective_obj
+  let : Injective I.obj := (CategoryTheory.Sheaf.injective_obj I)
   exact injective_presheaf_cechCohomology_isZero.{w, v, u, a} (I := I.obj) E p hp
 
 end Stacks.CechSite

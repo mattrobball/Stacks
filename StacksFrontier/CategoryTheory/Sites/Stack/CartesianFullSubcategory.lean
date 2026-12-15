@@ -54,15 +54,17 @@ member of a covering family, it receives a strongly cartesian morphism from an o
 morphism is a cartesian square (Stacks 04U9).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 
@@ -86,8 +88,8 @@ the sense of Stacks 026F: the reverse stack bridge
 theorem BasedCategory.Equivalence.isStack_of_isStackInGroupoids
     {𝒞 : Type u₁} [Category.{v₁} 𝒞] [HasPullbacks 𝒞] {𝒳 : BasedCategory.{v₂, u₂} 𝒞}
     {𝒴 : BasedCategory.{v₃, u₃} 𝒞} (e : BasedCategory.Equivalence 𝒳 𝒴)
-    {J : GrothendieckTopology 𝒞} (h : 𝒳.p.IsStackInGroupoids.{max u₁ v₁} J) :
-    𝒴.p.IsStack J :=
+    {J : GrothendieckTopology 𝒞} (h : (Functor.IsStackInGroupoids.{max u₁ v₁} 𝒳.p J)) :
+    (Functor.IsStack 𝒴.p J) :=
   have : 𝒳.p.IsFibered := h.isFiberedInGroupoids.isFibered
   e.isStack J (Functor.isStack_of_isStackInGroupoids h)
 
@@ -96,12 +98,13 @@ transports along an equivalence over the base to a stack in groupoids at every i
 theorem BasedCategory.Equivalence.isStackInGroupoids
     {𝒞 : Type u₁} [Category.{v₁} 𝒞] [HasPullbacks 𝒞] {𝒳 : BasedCategory.{v₂, u₂} 𝒞}
     {𝒴 : BasedCategory.{v₃, u₃} 𝒞} (e : BasedCategory.Equivalence 𝒳 𝒴)
-    {J : GrothendieckTopology 𝒞} (h : 𝒳.p.IsStackInGroupoids.{max u₁ v₁} J) :
-    𝒴.p.IsStackInGroupoids.{w} J :=
+    {J : GrothendieckTopology 𝒞} (h : (Functor.IsStackInGroupoids.{max u₁ v₁} 𝒳.p J)) :
+    (Functor.IsStackInGroupoids.{w} 𝒴.p J) :=
   (e.isStack_of_isStackInGroupoids h).isStackInGroupoids
     (e.isFiberedInGroupoids h.isFiberedInGroupoids)
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 
@@ -141,7 +144,7 @@ theorem locallyClosed_restrictedProperty (J : GrothendieckTopology 𝒞)
   refine isoOverId_of_prop (hP3 Uᵢ fᵢ hgen x.val.obj x.property x.val.property fun i => ?_)
   obtain ⟨y', hy', e, he⟩ := hx i
   let π : (pullbackFiber (restrict p Q) x (fᵢ i)).val ⟶ x.val :=
-    IsPreFibered.pullbackMap x.property (fᵢ i)
+    Functor.IsPreFibered.pullbackMap x.property (fᵢ i)
   have hinv : (restrict p Q).IsHomLift (𝟙 (Uᵢ i)) e.inv := by
     have := IsHomLift.lift_id_inv (restrict p Q)
       ((restrict p Q).obj (pullbackFiber (restrict p Q) x (fᵢ i)).val) e
@@ -204,7 +207,7 @@ The full subcategory on `P` inside the stack on `Q` is a stack by Stacks 04TU; i
 cartesian morphisms form a stack in groupoids by Stacks 03YI; and that category is the one of the
 statement, up to the identification `CategoryTheory.Functor.wideRestrictedToWide`. -/
 theorem isStackInGroupoids_wideSubcategory_of_isStack_restrict [HasPullbacks 𝒞]
-    (J : GrothendieckTopology 𝒞) (hQs : (restrict p Q).IsStack J)
+    (J : GrothendieckTopology 𝒞) (hQs : (IsStack (restrict p Q) J))
     (hP1 : ∀ {V U : 𝒞} {y x : 𝒳} (f : V ⟶ U) (φ : y ⟶ x), p.IsStronglyCartesian f φ →
       Q y → P x → P y)
     (hP3 : ∀ {U : 𝒞} {ι : Type (max u₁ v₁)} (Uᵢ : ι → 𝒞) (fᵢ : (i : ι) → Uᵢ i ⟶ U),
@@ -217,7 +220,7 @@ theorem isStackInGroupoids_wideSubcategory_of_isStack_restrict [HasPullbacks �
   have h1 : ClosedUnderStronglyCartesian (restrict p Q) (restrictedProperty Q P) :=
     closedUnderStronglyCartesian_restrictedProperty p Q hQ P
     (@fun _ _ _ _ f φ => hP1 f φ)
-  have hst : (restrict (restrict p Q) (restrictedProperty Q P)).IsStack J :=
+  have hst : (IsStack (restrict (restrict p Q) (restrictedProperty Q P)) J) :=
     IsStack.fullSubcategory _ J hQs _ h1 (locallyClosed_restrictedProperty p Q hQ P J
       (@fun _ _ => hP3))
   have hsg := hst.isStackInGroupoids_stronglyCartesianOver.{max u₁ v₁}
@@ -242,3 +245,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

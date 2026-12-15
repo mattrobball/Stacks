@@ -69,11 +69,13 @@ does not itself include local finite type whereas the source's notion does.
 * [Stacks Project, Tag 0AN2](https://stacks.math.columbia.edu/tag/0AN2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -103,7 +105,7 @@ private theorem relativeDiagonal_isPullback {X Y : C} (f : X ⟶ Y) :
 
 end Categorical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If the absolute diagonal of an fppf sheaf `X` on the big fppf site of `S` is representable by
 objects of the site, then so is the relative diagonal of every morphism out of `X`. -/
@@ -112,12 +114,12 @@ objects of the site, then so is the relative diagonal of every morphism out of `
 algebraic space in StacksFrontier.AlgebraicGeometry.FormalSpace.DiagonalRepresentable, where this \
 reduction is fed it"]
 theorem relativelyRepresentable_pullback_diagonal {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (hX : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hX : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (diag X)) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (pullback.diagonal f) :=
   (Functor.relativelyRepresentable.isStableUnderBaseChange
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).of_isPullback
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).of_isPullback
     (relativeDiagonal_isPullback f) hX
 
 /-- If every represented base change of the absolute diagonal of an fppf sheaf `X` on the big
@@ -131,8 +133,8 @@ StacksFrontier.AlgebraicGeometry.FormalSpace.DiagonalRepresentable, where this r
 them"]
 theorem relative_pullback_diagonal (Q : MorphismProperty (BigFppfOver B S hS))
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (hX : Q.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X)) :
-    Q.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (hX : Q.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X)) :
+    Q.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (pullback.diagonal f) :=
   (MorphismProperty.relative_isStableUnderBaseChange Q).of_isPullback
     (relativeDiagonal_isPullback f) hX
@@ -140,15 +142,15 @@ theorem relative_pullback_diagonal (Q : MorphismProperty (BigFppfOver B S hS))
 /-- A morphism property of schemes implied by closed immersions is implied for every represented
 base change of a morphism whose represented base changes are closed immersions. -/
 private theorem relative_inverseImage_of_isClosedImmersion
-    {P : MorphismProperty Scheme.{u}}
-    (hP : ∀ {X Y : Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion g], P g)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion g], P g)
     {X Y : FppfSheaf B S hS} (g : X ⟶ Y)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g :=
   MorphismProperty.relative_monotone (fun _ _ t ht ↦ by
     have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map t) := ht
     exact hP _) g h
@@ -159,9 +161,9 @@ of objects of the site. -/
 theorem relative_isClosedImmersion_diag_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) := by
   obtain ⟨-, I, pre, hI, hdir, D, hD, ⟨e⟩⟩ := hX
   let _ : Preorder I := pre
   let _ : Nonempty I := hI
@@ -174,23 +176,23 @@ objects `A`, `C` of the site, the fibre product `h_A^# ×_X h_C^#` is represente
 `W` of the site whose canonical morphism to `A ⨯ C` is a closed immersion of schemes. -/
 theorem exists_isPullback_isClosedImmersion_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) (A C : BigFppfOver B S hS)
-    (α : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj A ⟶ X)
-    (β : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C ⟶ X) :
+    (α : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj A ⟶ X)
+    (β : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj C ⟶ X) :
     ∃ (W : BigFppfOver B S hS)
-      (i : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
+      (i : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ≅ pullback α β)
       (f : W ⟶ A ⨯ C),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.fst) =
           i.hom ≫ pullback.fst α β ∧
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (f ≫ Limits.prod.snd) =
           i.hom ≫ pullback.snd α β ∧
         AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map f) := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : HasBinaryProducts (BigFppfOver B S hS) :=
     Over.ConstructProducts.over_binaryProduct_of_pullback
-  let _ : PreservesLimitsOfShape (Discrete WalkingPair) (Sheaf.sheafifiedYoneda J) :=
-    preservesLimitsOfShape_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
-  exact MorphismProperty.exists_isPullback_of_relative_diag _ _
+  let _ : PreservesLimitsOfShape (Discrete WalkingPair) (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
+    preservesLimitsOfShape_of_natIso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+  exact CategoryTheory.MorphismProperty.exists_isPullback_of_relative_diag _ _
     (relative_isClosedImmersion_diag_of_isAffineFormal B S hS hX) A C α β
 
 /-- The absolute diagonal of an affine formal algebraic space is representable by objects of the
@@ -198,7 +200,7 @@ site. -/
 @[stacks 0AIP "representable by schemes, for an affine formal algebraic space"]
 theorem relativelyRepresentable_diag_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable (diag X) :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable (diag X) :=
   (relative_isClosedImmersion_diag_of_isAffineFormal B S hS hX).rep
 
 /-- Every represented base change of the absolute diagonal of an affine formal algebraic space is
@@ -207,10 +209,10 @@ a locally quasi-finite, locally of finite type morphism of schemes. -/
 theorem relative_locallyQuasiFinite_diag_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
   relative_inverseImage_of_isClosedImmersion B S hS
     (by intros; exact ⟨inferInstance, inferInstance⟩)
     (diag X)
@@ -222,9 +224,9 @@ a locally of finite type morphism of schemes. -/
 theorem relative_locallyOfFiniteType_diag_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
   relative_inverseImage_of_isClosedImmersion B S hS (by intros; infer_instance) (diag X)
     (relative_isClosedImmersion_diag_of_isAffineFormal B S hS hX)
 
@@ -234,9 +236,9 @@ a separated morphism of schemes. -/
 theorem relative_isSeparated_diag_of_isAffineFormal {X : FppfSheaf B S hS}
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (diag X) :=
   relative_inverseImage_of_isClosedImmersion B S hS (by intros; infer_instance) (diag X)
     (relative_isClosedImmersion_diag_of_isAffineFormal B S hS hX)
 
@@ -253,9 +255,9 @@ formal algebraic space is a closed immersion of objects of the site. -/
 theorem relative_isClosedImmersion_pullback_diagonal_of_isAffineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
   relative_pullback_diagonal B S hS _ f
     (relative_isClosedImmersion_diag_of_isAffineFormal B S hS hX)
 
@@ -265,7 +267,7 @@ by objects of the site. -/
 algebraic space"]
 theorem relativelyRepresentable_pullback_diagonal_of_isAffineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (pullback.diagonal f) :=
   (relative_isClosedImmersion_pullback_diagonal_of_isAffineFormal B S hS f hX).rep
 
@@ -276,10 +278,10 @@ space"]
 theorem relative_locallyQuasiFinite_pullback_diagonal_of_isAffineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
   relative_inverseImage_of_isClosedImmersion B S hS
     (by intros; exact ⟨inferInstance, inferInstance⟩)
     (pullback.diagonal f)
@@ -292,9 +294,9 @@ algebraic space"]
 theorem relative_locallyOfFiniteType_pullback_diagonal_of_isAffineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
   relative_inverseImage_of_isClosedImmersion B S hS (by intros; infer_instance)
     (pullback.diagonal f)
     (relative_isClosedImmersion_pullback_diagonal_of_isAffineFormal B S hS f hX)
@@ -305,9 +307,9 @@ algebraic space is a separated morphism of schemes. -/
 theorem relative_isSeparated_pullback_diagonal_of_isAffineFormal
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (pullback.diagonal f) :=
   relative_inverseImage_of_isClosedImmersion B S hS (by intros; infer_instance)
     (pullback.diagonal f)
     (relative_isClosedImmersion_pullback_diagonal_of_isAffineFormal B S hS f hX)
@@ -328,3 +330,4 @@ add_to_stacks 0AN2 "monomorphism" CategoryTheory.Limits.pullback.instIsSplitMono
 add_to_stacks 0AIP "monomorphism" CategoryTheory.Limits.instIsSplitMonoDiag
 
 end
+end Stacks

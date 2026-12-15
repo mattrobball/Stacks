@@ -25,19 +25,22 @@ hom presheaf.
 * [Stacks Project, Tag 04TQ](https://stacks.math.columbia.edu/tag/04TQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v u' v'
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 /-- **Maps of sheaves glue (Stacks 04TQ).** The pseudofunctor of sheaves on the slice sites is a
 prestack, for any coefficient category. -/
-public theorem isPrestack_pseudofunctorOver {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) (A : Type u') [Category.{v'} A] :
+public theorem isPrestack_pseudofunctorOver {C : Type u} [CategoryTheory.Category.{v} C]
+    (J : CategoryTheory.GrothendieckTopology C) (A : Type u') [CategoryTheory.Category.{v'} A] :
     (J.pseudofunctorOver A).IsPrestack J :=
   Stacks.SheafGluing.DescentEquivalence.isPrestack J A
 
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

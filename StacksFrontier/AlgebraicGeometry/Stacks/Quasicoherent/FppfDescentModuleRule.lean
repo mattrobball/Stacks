@@ -63,9 +63,11 @@ map of sheaves which is bijective on the objects of a covering family is locally
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -96,11 +98,11 @@ equalizers, the fork `X ⟶ R L X ⇉ R L R L X` of the unit is an equalizer: it
 split, hence a limit, and `L` reflects that limit. -/
 noncomputable def isLimitForkUnit [HasEqualizers D] [L.ReflectsIsomorphisms]
     [PreservesLimitsOfShape WalkingParallelPair L] (F : D) :
-    IsLimit (Fork.ofι (adj.unit.app F) (adj.unit_comp_map_map_unit F)) :=
+    IsLimit (Fork.ofι (adj.unit.app F) ((Adjunction.unit_comp_map_map_unit adj F))) :=
   haveI : ReflectsLimitsOfShape WalkingParallelPair L :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   isLimitOfReflects L ((isLimitMapConeForkEquiv L _).symm
-    (adj.isSplitEqualizerMapUnit F).isEqualizer)
+    ((Adjunction.isSplitEqualizerMapUnit adj F)).isEqualizer)
 
 end CategoryTheory.Adjunction
 
@@ -111,7 +113,7 @@ universe u v w m v' w'
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -207,11 +209,11 @@ noncomputable def isLimitForkModuleSheafAdjunctionUnit
       Sieve.generate R ∈ associatedTopology B S hS q τ y ∧
         ∀ ⦃z : 𝒴⦄ (g : z ⟶ y), R g → ∃ x : 𝒳, Nonempty (z ≅ f.obj x))
     (F : SheafOfModules.{max u v w m v' w'} (ringStructureSheafCore B S hS q hq τ hτ)) :
-    IsLimit (Fork.ofι _ (Adjunction.unit_comp_map_map_unit
+    IsLimit (Fork.ofι _ (CategoryTheory.Adjunction.unit_comp_map_map_unit
       (moduleSheafAdjunction.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ) F)) :=
   haveI := reflectsIsomorphisms_modulePullback.{u, v, w, max u v w m v' w', v', w'}
     B S hS q hp hq hf τ hτ hcover
-  (moduleSheafAdjunction.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ).isLimitForkUnit F
+  (CategoryTheory.Adjunction.isLimitForkUnit (moduleSheafAdjunction.{u, v, w, m, v', w'} B S hS p q hp hq f hf τ hτ)) F
 
 section AlgebraicStacks
 
@@ -230,19 +232,19 @@ theorem exists_presieve_of_isSurjective_isFlat_isLocallyOfFinitePresentation
     ∃ R : Presieve y,
       Sieve.generate R ∈ associatedTopology B S hS 𝒳.val.val.p B.topology y ∧
         ∀ ⦃z : 𝒳.val.val.obj⦄ (g : z ⟶ y), R g →
-          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CatFiberedInGroupoids.homFunctor a.hom).obj x) := by
+          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj x) := by
   have hX := 𝒳.val.isFiberedInGroupoids
   have : 𝒳.val.val.p.IsFibered := hX.isFibered
   obtain ⟨R₀, hR₀, hlift⟩ := exists_fppfCovering_fibre_lift B S hS a hsurj hflat hlfp
     (𝒳.val.val.p.obj y) ⟨y, rfl⟩
   refine ⟨fun z _ => ∃ x : 𝒰.val.val.obj,
-    Nonempty (z ≅ (CatFiberedInGroupoids.homFunctor a.hom).obj x), ?_, fun _ _ h => h⟩
+    Nonempty (z ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj x), ?_, fun _ _ h => h⟩
   refine (associatedTopology B S hS 𝒳.val.val.p B.topology).superset_covering ?_
-    (𝒳.val.val.p.functorPullback_mem_inheritedTopology _ y hR₀)
+    ((CategoryTheory.Functor.functorPullback_mem_inheritedTopology 𝒳.val.val.p _ y hR₀))
   intro z g hg
   obtain ⟨x, α, hα⟩ := hlift (k := 𝒳.val.val.p.map g) hg
   have : 𝒳.val.val.p.IsStronglyCartesian (𝒳.val.val.p.map g) α :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hX _ α
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hX _ α
   exact ⟨_, Functor.IsStronglyCartesian.map 𝒳.val.val.p (𝒳.val.val.p.map g) α
       (g := 𝟙 _) (Category.id_comp _).symm g, α, ⟨x, ⟨Iso.refl _⟩⟩,
     Functor.IsStronglyCartesian.fac 𝒳.val.val.p (𝒳.val.val.p.map g) α _ g⟩
@@ -258,11 +260,11 @@ theorem AlgebraicStacks.ModuleRule.mem_of_mem_fppfModulePullback
     (hcover : ∀ y : 𝒳.val.val.obj, ∃ R : Presieve y,
       Sieve.generate R ∈ associatedTopology B S hS 𝒳.val.val.p B.topology y ∧
         ∀ ⦃z : 𝒳.val.val.obj⦄ (g : z ⟶ y), R g →
-          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CatFiberedInGroupoids.homFunctor a.hom).obj x))
+          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj x))
     (hpull : ∀ G, M 𝒳 G → M 𝒰 ((AlgebraicStacks.fppfModulePullback B S hS a).obj G))
     (hpush : ∀ G, M 𝒰 G → M 𝒳 ((moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS
       𝒰.val.val.p 𝒳.val.val.p 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor a.hom) (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
       B.topology le_rfl).obj G))
     (heq : ∀ {G₁ G₂ K : AlgebraicStacks.fppfModules B S hS 𝒳} (g h : G₁ ⟶ G₂) (ι : K ⟶ G₁)
       (w : ι ≫ g = ι ≫ h), IsLimit (Fork.ofι ι w) → M 𝒳 G₁ → M 𝒳 G₂ → M 𝒳 K)
@@ -270,7 +272,7 @@ theorem AlgebraicStacks.ModuleRule.mem_of_mem_fppfModulePullback
     (hF : M 𝒰 ((AlgebraicStacks.fppfModulePullback B S hS a).obj F)) : M 𝒳 F :=
   heq _ _ _ _ (isLimitForkModuleSheafAdjunctionUnit.{u, u + 1, u, u, u + 1, u} B S hS
       𝒳.val.val.p 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p a.hom) B.topology le_rfl hcover F)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom) B.topology le_rfl hcover F)
     (hpush _ hF) (hpush _ (hpull _ (hpush _ hF)))
 
 /-- **The descent step of Stacks 07AP and Stacks 07AQ part (2), at module universe `u`.** Let
@@ -285,7 +287,7 @@ theorem mem_of_mem_fppfModulesPullback
     (hcover : ∀ y : 𝒳.val.val.obj, ∃ R : Presieve y,
       Sieve.generate R ∈ associatedTopology B S hS 𝒳.val.val.p B.topology y ∧
         ∀ ⦃z : 𝒳.val.val.obj⦄ (g : z ⟶ y), R g →
-          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CatFiberedInGroupoids.homFunctor a.hom).obj x))
+          ∃ x : 𝒰.val.val.obj, Nonempty (z ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj x))
     (hpull : ∀ G, M 𝒳 G → M 𝒰 ((fppfModulesPullback B S hS a).obj G))
     (hpush : ∀ G, M 𝒰 G → M 𝒳 ((fppfModulesPushforward B S hS a).obj G))
     (heq : ∀ {G₁ G₂ K : fppfModules B S hS 𝒳} (g h : G₁ ⟶ G₂) (ι : K ⟶ G₁)
@@ -294,15 +296,16 @@ theorem mem_of_mem_fppfModulesPullback
   have : (fppfModulesPullback B S hS a).ReflectsIsomorphisms :=
     reflectsIsomorphisms_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p
       𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p a.hom) B.topology le_rfl hcover
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom) B.topology le_rfl hcover
   have : PreservesLimitsOfShape WalkingParallelPair (fppfModulesPullback B S hS a) :=
     preservesLimitsOfShape_walkingParallelPair_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
       𝒰.val.val.p 𝒳.val.val.p 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor a.hom) (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
       B.topology le_rfl
-  heq _ _ _ _ ((fppfModulesPullbackPushforwardAdjunction B S hS a).isLimitForkUnit F)
+  heq _ _ _ _ ((CategoryTheory.Adjunction.isLimitForkUnit (fppfModulesPullbackPushforwardAdjunction B S hS a) F))
     (hpush _ hF) (hpush _ (hpull _ (hpush _ hF)))
 
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

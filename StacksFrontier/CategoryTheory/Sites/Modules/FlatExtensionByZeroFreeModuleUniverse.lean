@@ -129,7 +129,7 @@ namespace Stacks.Sites.OverModules
 
 universe a w v u
 
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (sectionTensorRight tensorRight)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (sectionTensorRight tensorRight)
 
 section TensorRightMap
 
@@ -264,9 +264,9 @@ namespace Stacks.Sites.ExtensionByZero.FreeModuleUniverse
 universe a w v u
 
 open Stacks.Sites.OverModules
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafification sheafificationIso)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 open Stacks.SheafOfModules.TensorColimits (tensorCommIso
   tensorSheafificationIsoGeneral)
 open Stacks.Sites.ExtensionByZero.OfEssentiallySmall (natIso_inv_square
@@ -287,7 +287,7 @@ presheaf-level `tensorRightMap`. -/
 noncomputable def sheafTensorRightMap (A : SheafOfModules.{a} (ringSheaf O)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).flip.obj F).obj A ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).flip.obj F').obj A :=
-  (sheafification O).map (tensorRightMap O.obj A.val α.val)
+  (Stacks.SheafOfModules.Tensor.sheafification O).map (tensorRightMap O.obj A.val α.val)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- The same morphism, read as the action of `α` on the functor of tensoring on the left with
@@ -307,7 +307,7 @@ lemma sheafTensorRightMap_naturality
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).flip.obj F').map h =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).flip.obj F).map h ≫
         sheafTensorRightMap J O α B := by
-  exact (map_comp_eq_map_comp_of_eq (sheafification O)
+  exact (map_comp_eq_map_comp_of_eq (Stacks.SheafOfModules.Tensor.sheafification O)
     (tensorRightMap_naturality O.obj A.val α.val h.val)).symm
 
 /-- The morphism `F ⊗ A ⟶ F' ⊗ A` induced in the *first* tensor slot by `α : F ⟶ F'`, read as
@@ -316,7 +316,7 @@ natural transformation `(sheafTensor O).obj F ⟶ (sheafTensor O).obj F'` that `
 noncomputable def tensorLeftMapApp (A : SheafOfModules.{a} (ringSheaf O)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).obj F).obj A ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, a, a} O).obj F').obj A :=
-  (sheafification O).map ((tensorRight (O := O.obj) A.val).map α.val)
+  (Stacks.SheafOfModules.Tensor.sheafification O).map ((tensorRight (O := O.obj) A.val).map α.val)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
@@ -357,7 +357,7 @@ lemma tensorLeftIsoSheafTensorRight_naturality
     (A : SheafOfModules.{a} (ringSheaf O)) :
     tensorLeftMapApp J O α A ≫ (tensorLeftIsoSheafTensorRight J O F').hom.app A =
       (tensorLeftIsoSheafTensorRight J O F).hom.app A ≫ sheafTensorRightMap J O α A := by
-  exact map_comp_eq_map_comp_of_eq (sheafification O)
+  exact map_comp_eq_map_comp_of_eq (Stacks.SheafOfModules.Tensor.sheafification O)
     (tensorCommIso_naturality J O α.val A.val)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -527,7 +527,7 @@ lemma restrictionTensorIso_hom_app
             (𝟙 ((ringSheaf X.O).over U))).inv.app
           (sliceTensorObj X U F G.val) ≫
         (extendByZero.{a} X U).map
-          ((sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F G.val)) :=
+          ((Stacks.SheafOfModules.Tensor.sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F G.val)) :=
   rfl
 
 variable {F F' : SheafOfModules.{a} (ringSheaf X.O)} (α : F ⟶ F')
@@ -558,7 +558,7 @@ target of `restrictionTensorIso` is natural along. -/
 noncomputable def sliceTensorRightMap
     (G : SheafOfModules.{a} ((ringSheaf X.O).over U)) :
     (sliceSheafTensorRight X U (F.over U)).obj G ⟶ (sliceSheafTensorRight X U (F'.over U)).obj G :=
-  (sheafification (X.O.over U)).map (slicePresheafTensorMapRight X U α G.val)
+  (Stacks.SheafOfModules.Tensor.sheafification (X.O.over U)).map (slicePresheafTensorMapRight X U α G.val)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat RingCat)]
@@ -634,12 +634,12 @@ lemma sheafificationIso_naturality_right
     (extendByZero.{a} X U).map
           ((sliceSheafifyModules X U).map (slicePresheafTensorMapRight X U α G.val)) ≫
         (extendByZero.{a} X U).map
-          ((sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F' G.val)) =
+          ((Stacks.SheafOfModules.Tensor.sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F' G.val)) =
       (extendByZero.{a} X U).map
-          ((sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F G.val)) ≫
+          ((Stacks.SheafOfModules.Tensor.sheafificationIso (X.O.over U)).hom.app (sliceTensorObj X U F G.val)) ≫
         (extendByZero.{a} X U).map (sliceTensorRightMap X U α G) :=
   map_comp_eq_map_comp_of_eq (extendByZero.{a} X U)
-    ((sheafificationIso (X.O.over U)).hom.naturality (slicePresheafTensorMapRight X U α G.val))
+    ((Stacks.SheafOfModules.Tensor.sheafificationIso (X.O.over U)).hom.naturality (slicePresheafTensorMapRight X U α G.val))
 
 /-! ### Stacks 0E8I is natural in the module on the big site, at a free module universe -/
 

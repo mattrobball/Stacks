@@ -54,9 +54,10 @@ compatible isomorphism.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -184,7 +185,7 @@ def ofRepresentable (X₀ Y₀ : BigFppfOver B S hS) (f₀ : X₀ ⟶ Y₀)
             (((Scheme.Hom.toNormalization_fromNormalization _).symm.trans
               (congrArg (fun x ↦ ((BigFppfOver.toScheme B S hS).map pq).toNormalization ≫ x)
                 hesnd.symm)).trans (Category.assoc _ _ _).symm))
-      refine ⟨pullback hν.choose w₀, pullback.snd hν.choose w₀,
+      refine ⟨Limits.pullback hν.choose w₀, pullback.snd hν.choose w₀,
         yoneda.map (pullback.fst hν.choose w₀),
         pullback.lift (a₀ ≫ ht.choose) pq hlift,
         (hnorm.isoIsPullback _ _ hpbs).symm, hpb.map yoneda, ?_, ?_, ?_⟩
@@ -439,3 +440,4 @@ theorem zariskiMainTheorem_ofRepresentableTarget (Y₀ : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

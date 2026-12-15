@@ -88,14 +88,14 @@ a base change of the affine `g'` along a morphism with affine source. -/
 public noncomputable def inverseImageAffineOpenCover (g' : X' ⟶ X) [IsAffineHom g']
     (T : X.AffineOpenCover.{u, u}) : X'.AffineOpenCover.{u, u} where
   I₀ := T.I₀
-  X i := Γ(pullback (T.f i) g', ⊤)
-  f i := (pullback (T.f i) g').isoSpec.inv ≫ pullback.snd (T.f i) g'
+  X i := Γ(Limits.pullback (T.f i) g', ⊤)
+  f i := (Limits.pullback (T.f i) g').isoSpec.inv ≫ pullback.snd (T.f i) g'
   idx x := T.idx (g'.base x)
   covers x := by
     have hsurj : Function.Surjective
-        ((pullback (T.f (T.idx (g'.base x))) g').isoSpec.inv.base) :=
+        ((Limits.pullback (T.f (T.idx (g'.base x))) g').isoSpec.inv.base) :=
       (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-        (pullback (T.f (T.idx (g'.base x))) g').isoSpec.symm)).surjective
+        (Limits.pullback (T.f (T.idx (g'.base x))) g').isoSpec.symm)).surjective
     have h := AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd
       (T.f (T.idx (g'.base x))) g'
     simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq,
@@ -125,12 +125,12 @@ original covering**:  `U'ᵢ = (g')^{-1}(Uᵢ)` as opens of `X'`. -/
 public theorem opensRange_inverseImageAffineOpenCover_f (g' : X' ⟶ X) [IsAffineHom g']
     (T : X.AffineOpenCover.{u, u}) (i : T.I₀) :
     ((inverseImageAffineOpenCover g' T).f i).opensRange = g' ⁻¹ᵁ (T.f i).opensRange := by
-  have hsurj : Function.Surjective ((pullback (T.f i) g').isoSpec.inv.base) :=
+  have hsurj : Function.Surjective ((Limits.pullback (T.f i) g').isoSpec.inv.base) :=
     (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
-      (pullback (T.f i) g').isoSpec.symm)).surjective
+      (Limits.pullback (T.f i) g').isoSpec.symm)).surjective
   refine TopologicalSpace.Opens.ext ?_
   have h := AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd (T.f i) g'
-  change Set.range ((pullback (T.f i) g').isoSpec.inv ≫ pullback.snd (T.f i) g').base = _
+  change Set.range ((Limits.pullback (T.f i) g').isoSpec.inv ≫ pullback.snd (T.f i) g').base = _
   rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
   exact h
 

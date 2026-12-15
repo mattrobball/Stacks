@@ -80,7 +80,7 @@ elaborated here are no longer the ones that file's statement was elaborated agai
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -534,7 +534,7 @@ def derivedJShriekCounit (U : Opens X.carrier) :
         (jShriek U (underlyingRingSheaf X)).mapDerivedCategory ⟶
       𝟭 (DerivedCategory (SheafOfModules.{u} (underlyingRingSheaf X))) :=
   derivedCompToId (jStar U (underlyingRingSheaf X)) (jShriek U (underlyingRingSheaf X))
-    (jShriekAdjunction U (underlyingRingSheaf X)).counit
+    (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X)).counit
 
 /-- **The displayed restriction read as extension by zero followed by the degreewise
 restriction.**  This is the first two of the three steps of
@@ -585,7 +585,7 @@ theorem derivedRestrictJShriekIso_hom_app (U : Opens X.carrier)
 /-- The inverse of the inverted unit isomorphism is the unit of the adjunction. -/
 theorem jShriekUnitIso_symm_inv (U : Opens X.carrier) :
     ((jShriekUnitIso (X := X) U).symm).inv =
-      (jShriekAdjunction U (underlyingRingSheaf X)).unit :=
+      (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X)).unit :=
   rfl
 
 /-- **The dictionary at one open, read as derived restriction of a single morphism.** -/
@@ -605,7 +605,7 @@ theorem dictionary_at_one_open (S : LocallyGiven X) (O U : Opens X.carrier) (hUO
         (jStar U (underlyingRingSheaf X)).mapDerivedCategory.map
           ((derivedJShriekCounit U).app N) := fun N =>
     derivedCompToIdOfIso_hom_app_map (jShriek U (underlyingRingSheaf X))
-      (jStar U (underlyingRingSheaf X)) (jShriekAdjunction U (underlyingRingSheaf X))
+      (jStar U (underlyingRingSheaf X)) (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X))
       (jShriekUnitIso U).symm rfl N
   exact dictionaryStep_pure (derivedPullbackOpenRestrictionIso X U) hα
     ((S.restrictionIsoJStar O U hUO).hom.app K)
@@ -646,7 +646,7 @@ theorem LocallyGiven.restrictionIsoJStar_hom_app_trans (S : LocallyGiven X)
   have hc := NatTrans.congr_app (restrictionComp_eq_mapDerivedCategoryComp S W U O hWU hUO) K
   have hs := NatTrans.congr_app (compIso_comp_coherence (jShriek O (underlyingRingSheaf X))
       (jStar U (underlyingRingSheaf X)) (jShriek U (underlyingRingSheaf X))
-      (jStar W (underlyingRingSheaf X)) (jShriekAdjunction U (underlyingRingSheaf X)).counit
+      (jStar W (underlyingRingSheaf X)) (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X)).counit
       (asIso (openModuleRestrictionComparison X W U O hWU hUO) :
         openModuleRestriction X U O hUO ⋙ openModuleRestriction X W U hWU ≅
           openModuleRestriction X W O (hWU.trans hUO)) rfl) K

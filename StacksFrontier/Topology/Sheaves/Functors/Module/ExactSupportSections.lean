@@ -103,6 +103,7 @@ coefficient category for `X : TopCat.{u}`, and `AddCommGrpCat.{w}` has those lim
 * [Stacks Project, Modules on Sites, Situation 17.6.1](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite Topology TopologicalSpace
@@ -710,3 +711,4 @@ end ClosedQuotientMorphismOfRingedSpaces
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

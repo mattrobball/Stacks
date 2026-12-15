@@ -48,6 +48,7 @@ Nothing is registered.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceDerivedPushforward
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -55,7 +56,7 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -79,28 +80,29 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 
 /-! ### Precomposition commutes with the restriction maps of a relative Hom functor -/
 
 /-- Precomposition with the inverse image of a morphism commutes with the restriction maps of a
 relative Hom functor. -/
-theorem _root_.CategoryTheory.PullbackData.relHomMap_map_comp {A : Type*} [Category* A]
-    {D : A → Type*} [∀ a, Category* (D a)] (P : PullbackData A D) {I : Type*} [Category* I]
-    {π : I ⥤ A} {a₀ : A} (κ : PullbackData.ConeTo π a₀) {M' M N : D a₀} (φ : M' ⟶ M)
+theorem _root_.Stacks.CategoryTheory.PullbackData.relHomMap_map_comp {A : Type*} [Category* A]
+    {D : A → Type*} [∀ a, Category* (D a)] (P : CategoryTheory.PullbackData A D) {I : Type*} [Category* I]
+    {π : I ⥤ A} {a₀ : A} (κ : CategoryTheory.PullbackData.ConeTo π a₀) {M' M N : D a₀} (φ : M' ⟶ M)
     {j i : I} (g : j ⟶ i) (β : P.relHomObj κ M N i) :
     P.relHomMap κ M' N g ((P.pull (κ.leg i)).map φ ≫ β) =
       (P.pull (κ.leg j)).map φ ≫ P.relHomMap κ M N g β := by
-  simp only [PullbackData.relHomMap, Functor.conjHom, Functor.map_comp, ← Category.assoc]
+  simp only [CategoryTheory.PullbackData.relHomMap, CategoryTheory.Functor.conjHom, Functor.map_comp, ← Category.assoc]
   congr 2
   exact ((P.triangle (κ.w g)).hom.naturality φ).symm
 
 /-- The restriction map of a relative Hom functor, written out. -/
-theorem _root_.CategoryTheory.PullbackData.relHomMap_eq {A : Type*} [Category* A]
-    {D : A → Type*} [∀ a, Category* (D a)] (P : PullbackData A D) {I : Type*} [Category* I]
-    {π : I ⥤ A} {a₀ : A} (κ : PullbackData.ConeTo π a₀) (M N : D a₀) {j i : I} (g : j ⟶ i)
+theorem _root_.Stacks.CategoryTheory.PullbackData.relHomMap_eq {A : Type*} [Category* A]
+    {D : A → Type*} [∀ a, Category* (D a)] (P : CategoryTheory.PullbackData A D) {I : Type*} [Category* I]
+    {π : I ⥤ A} {a₀ : A} (κ : CategoryTheory.PullbackData.ConeTo π a₀) (M N : D a₀) {j i : I} (g : j ⟶ i)
     (α : P.relHomObj κ M N i) :
     P.relHomMap κ M N g α =
       (P.triangle (κ.w g)).hom.app M ≫ (P.pull (π.map g)).map α ≫ (P.triangle (κ.w g)).inv.app N :=
@@ -108,7 +110,7 @@ theorem _root_.CategoryTheory.PullbackData.relHomMap_eq {A : Type*} [Category* A
 
 /-- A family of equivalences between the values of two functors to types, compatible with the
 actions of the morphisms on elements, is a natural isomorphism. -/
-def _root_.CategoryTheory.NatIso.ofEquivOfApply.{w'} {C : Type*} [Category* C] {F G : C ⥤ Type w'}
+def _root_.Stacks.CategoryTheory.NatIso.ofEquivOfApply.{w'} {C : Type*} [Category* C] {F G : C ⥤ Type w'}
     (e : ∀ X, F.obj X ≃ G.obj X)
     (h : ∀ {X Y : C} (f : X ⟶ Y) (x : F.obj X), e Y (F.map f x) = G.map f (e X x)) : F ≅ G :=
   NatIso.ofComponents (fun X => (e X).toIso) fun f => by
@@ -443,7 +445,7 @@ theorem testStructureEndEquiv_relHomMap {T T' : SchemesOver ((schemeSpaceFunctor
       ((BigFppfOver.toScheme B S hS).map g.left).appTop (testStructureEndEquiv V T β) := by
   have h := pullStructureEndEquiv_triangle
     ((schemesOverCone ((schemeSpaceFunctor B S hS).obj V)).w g) β
-  rw [PullbackData.relHomMap_eq, testStructureEndEquiv_apply, testStructureEndEquiv_apply]
+  rw [CategoryTheory.PullbackData.relHomMap_eq, testStructureEndEquiv_apply, testStructureEndEquiv_apply]
   exact (congrArg (testGlobalSectionsEquiv T') h).trans (testGlobalSectionsEquiv_naturality g _)
 
 /-- **The pullback to a test scheme of an endomorphism of `𝒪_V`** is, as a regular function, the
@@ -573,7 +575,7 @@ theorem presentationValues_relHomMap {T T' : SchemesOver ((schemeSpaceFunctor B 
       fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop (presentationValues e T β j) := by
   funext j
   change testStructureEndEquiv V T' (_ ≫ _) = _
-  rw [← PullbackData.relHomMap_map_comp, testStructureEndEquiv_relHomMap]
+  rw [← CategoryTheory.PullbackData.relHomMap_map_comp, testStructureEndEquiv_relHomMap]
   rfl
 
 /-- The pointwise naturality behind `AlgebraicGeometry.Space.presentationPointsIso`. -/
@@ -620,7 +622,7 @@ def presentationPointsIso (hpres : IsDegreeZeroPresentation B S hS L e c)
         (smallEtaleDerivedPullbackData_isCoherent B S hS)
         (schemesOverCone ((schemeSpaceFunctor B S hS).obj V)) L
         (structureObject B S hS ((schemeSpaceFunctor B S hS).obj V)) :=
-  NatIso.ofEquivOfApply (fun T =>
+  CategoryTheory.NatIso.ofEquivOfApply (fun T =>
     ({ toFun := fun x => (presentationEquiv e c hpres T.unop).symm (φ T.unop x.down)
        invFun := fun y => ULift.up ((φ T.unop).symm (presentationEquiv e c hpres T.unop y))
        left_inv := fun x => by
@@ -635,7 +637,7 @@ def presentationPointsIso (hpres : IsDegreeZeroPresentation B S hS L e c)
         (schemesOverCone ((schemeSpaceFunctor B S hS).obj V)) L
         (structureObject B S hS ((schemeSpaceFunctor B S hS).obj V))).obj T)) fun g x =>
     (presentationEquiv_symm_naturality hpres p φ hφ g.unop x.down).trans
-      (PullbackData.relHomFunctor_map _ _ _ _ _ g.unop _).symm
+      (CategoryTheory.PullbackData.relHomFunctor_map _ _ _ _ _ g.unop _).symm
 
 end Assembly
 
@@ -675,3 +677,4 @@ theorem relativeDerivedHomRepresentableOfFibres_of_sheafOfDescent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

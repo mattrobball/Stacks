@@ -51,28 +51,30 @@ appears.
 * [Stacks Project, Tag 0AG9](https://stacks.math.columbia.edu/tag/0AG9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The support of an integral effective Cartier divisor -/
 
 /-- An effective Cartier divisor on an integral scheme is not the zero ideal sheaf: it is cut
 out locally by a regular, hence nonzero, element of a domain. -/
-theorem ne_bot_of_isEffectiveCartierDivisor [IsIntegral X] {D : X.IdealSheafData}
+theorem ne_bot_of_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral X] {D : X.IdealSheafData}
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) : D ≠ ⊥ := by
   intro hbot
   obtain ⟨U, hU, hxU, f, hf, hlocal⟩ :=
     Stacks.Divisors.exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor D hD
       (genericPoint X)
   have : Nonempty U := ⟨⟨genericPoint X, hxU⟩⟩
-  have : IsDomain Γ(X, U) := IsIntegral.component_integral U
+  have : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
   have hspan : Ideal.span ({f} : Set Γ(X, U)) = ⊥ := by
     rw [← hlocal, hbot]
     simp
@@ -81,41 +83,41 @@ theorem ne_bot_of_isEffectiveCartierDivisor [IsIntegral X] {D : X.IdealSheafData
 /-- **The generic point of an integral scheme lies off every effective Cartier divisor.**  The
 support is closed, so a generic point lying on it would make it all of `X`, and the only ideal
 sheaf with full support on a reduced scheme is the zero one. -/
-theorem genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor [IsIntegral X]
+theorem genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor [AlgebraicGeometry.IsIntegral X]
     {D : X.IdealSheafData} (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
     genericPoint X ∉ D.supportSet := fun hη =>
   ne_bot_of_isEffectiveCartierDivisor hD
-    (Scheme.IdealSheafData.support_eq_top_iff.mp (Closeds.ext (by
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff.mp (Closeds.ext (by
       rw [Closeds.coe_top, ← Set.univ_subset_iff, ← genericPoint_closure X]
       exact closure_minimal (Set.singleton_subset_iff.mpr hη) D.support.isClosed)))
 
 /-- The underlying closed subset of an effective Cartier divisor with integral subscheme is the
 underlying closed subset of any prime divisor whose generic point lies on it. -/
-theorem supportSet_eq_support_of_genericPoint_mem [IsIntegral X] {D : X.IdealSheafData}
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [IsIntegral D.subscheme]
+theorem supportSet_eq_support_of_genericPoint_mem [AlgebraicGeometry.IsIntegral X] {D : X.IdealSheafData}
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [AlgebraicGeometry.IsIntegral D.subscheme]
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X)) :
     ((D.support : Closeds X) : Set X) = Z.support := by
   have hrange : ((D.support : Closeds X) : Set X) = Set.range D.subschemeι :=
-    (Scheme.IdealSheafData.range_subschemeι D).symm
+    (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι D).symm
   have hirred : IsIrreducible ((D.support : Closeds X) : Set X) := by
     rw [hrange, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ D.subscheme).image _
       D.subschemeι.isClosedEmbedding.continuous.continuousOn
   have hproper : ((D.support : Closeds X) : Set X) ≠ Set.univ := fun h =>
     ne_bot_of_isEffectiveCartierDivisor hD
-      (Scheme.IdealSheafData.support_eq_top_iff.mp (SetLike.coe_injective h))
+      (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff.mp (SetLike.coe_injective h))
   exact Z.support_eq_of_isIrreducible (D.support : Closeds X).isClosed' hirred subset_rfl hZ hproper
 
 /-- The generic point of the closed subscheme of an effective Cartier divisor with integral
 subscheme is the generic point of any prime divisor whose generic point lies on it. -/
-theorem subschemeι_genericPoint_eq_genericPoint [IsIntegral X] {D : X.IdealSheafData}
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [IsIntegral D.subscheme]
+theorem subschemeι_genericPoint_eq_genericPoint [AlgebraicGeometry.IsIntegral X] {D : X.IdealSheafData}
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) [AlgebraicGeometry.IsIntegral D.subscheme]
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X)) :
     D.subschemeι (_root_.genericPoint D.subscheme) = Z.genericPoint := by
   have hsupp := supportSet_eq_support_of_genericPoint_mem hD Z hZ
   have h1 : IsGenericPoint (D.subschemeι (_root_.genericPoint D.subscheme))
       ((D.support : Closeds X) : Set X) := by
-    rw [← Scheme.IdealSheafData.range_subschemeι D]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι D]
     calc closure ({D.subschemeι (_root_.genericPoint D.subscheme)} : Set X)
         = closure (D.subschemeι '' ({_root_.genericPoint D.subscheme} : Set _)) := by
           rw [Set.image_singleton]
@@ -132,7 +134,7 @@ theorem subschemeι_genericPoint_eq_genericPoint [IsIntegral X] {D : X.IdealShea
 generic point of its integral subscheme, is a field: it is the local ring of that subscheme at
 its generic point, which is the function field. -/
 theorem isField_quotient_stalk_subschemeι_genericPoint {D : X.IdealSheafData}
-    [IsIntegral D.subscheme] :
+    [AlgebraicGeometry.IsIntegral D.subscheme] :
     IsField (X.presheaf.stalk (D.subschemeι (_root_.genericPoint D.subscheme)) ⧸
       IdealSheafData.stalk D (D.subschemeι (_root_.genericPoint D.subscheme))) :=
   (IdealSheafData.subschemeStalkQuotEquiv D
@@ -140,9 +142,9 @@ theorem isField_quotient_stalk_subschemeι_genericPoint {D : X.IdealSheafData}
 
 /-- **The stalk of an integral effective Cartier divisor at the generic point of a prime
 divisor supported on it is the maximal ideal.** -/
-theorem IdealSheafData.stalk_eq_maximalIdeal_genericPoint [IsIntegral X]
+theorem IdealSheafData.stalk_eq_maximalIdeal_genericPoint [AlgebraicGeometry.IsIntegral X]
     {D : X.IdealSheafData} (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
-    [IsIntegral D.subscheme] (Z : PrimeDivisor X)
+    [AlgebraicGeometry.IsIntegral D.subscheme] (Z : PrimeDivisor X)
     (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X)) :
     IdealSheafData.stalk D Z.genericPoint
       = IsLocalRing.maximalIdeal (X.presheaf.stalk Z.genericPoint) :=
@@ -153,9 +155,9 @@ theorem IdealSheafData.stalk_eq_maximalIdeal_genericPoint [IsIntegral X]
 /-- **The multiplicity of a power of an integral effective Cartier divisor** at a prime divisor
 supported on it is the exponent: the local ring there is a discrete valuation ring by
 [Stacks, Tag 0AG9], and the stalk of `D ^ k` is the `k`-th power of its maximal ideal. -/
-theorem effectiveCartierMultiplicity_pow [IsLocallyNoetherian X] [IsIntegral X]
+theorem effectiveCartierMultiplicity_pow [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
     {D : X.IdealSheafData} (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
-    [IsIntegral D.subscheme] (Z : PrimeDivisor X)
+    [AlgebraicGeometry.IsIntegral D.subscheme] (Z : PrimeDivisor X)
     (hZ : Z.genericPoint ∈ ((D.support : Closeds X) : Set X)) (k : ℕ) :
     effectiveCartierMultiplicity (D ^ k) Z = k := by
   obtain ⟨hdom, hdvr⟩ := isDiscreteValuationRing_stalk_genericPoint D hD
@@ -170,3 +172,4 @@ theorem effectiveCartierMultiplicity_pow [IsLocallyNoetherian X] [IsIntegral X]
 end AlgebraicGeometry
 
 end
+end Stacks

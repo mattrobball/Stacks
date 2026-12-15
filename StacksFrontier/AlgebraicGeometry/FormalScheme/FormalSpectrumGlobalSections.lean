@@ -41,6 +41,7 @@ needs no hypothesis beyond `A` being a topological ring.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
@@ -65,6 +66,7 @@ theorem continuous_quotientMk_of_isOpen (A : Type u) [CommRing A] [TopologicalSp
 end TopologicalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -74,15 +76,15 @@ variable {P : Ideal A → Prop} [IsWeakIdealSystem A P]
 /-- The component of the canonical map at a member `I` of the family: the quotient map `A → A/I`
 followed by the identification of `A/I` with the global sections of `Spec (A/I)`. -/
 noncomputable def spfGammaComponentHomOn (I : SpfIndex A P) :
-    CommRingCat.of A ⟶ Γ(Spec (spfQuotientOn A I), ⊤) :=
-  CommRingCat.ofHom (Ideal.Quotient.mk I.val) ≫ (Scheme.ΓSpecIso (spfQuotientOn A I)).inv
+    CommRingCat.of A ⟶ Γ(AlgebraicGeometry.Spec (spfQuotientOn A I), ⊤) :=
+  CommRingCat.ofHom (Ideal.Quotient.mk I.val) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).inv
 
 /-- The component of the canonical map at an ideal of definition `I`: the quotient map `A → A/I`
 followed by the identification of `A/I` with the global sections of `Spec (A/I)`.
 
 The ideals-of-definition case of `spfGammaComponentHomOn`. -/
 @[reducible] noncomputable def spfGammaComponentHom (I : IdealsOfDefinition A) :
-    CommRingCat.of A ⟶ Γ(Spec (spfQuotient A I), ⊤) :=
+    CommRingCat.of A ⟶ Γ(AlgebraicGeometry.Spec (spfQuotient A I), ⊤) :=
   spfGammaComponentHomOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- The component of the canonical map at an ideal of definition, as a morphism of topological
@@ -96,7 +98,7 @@ noncomputable def spfGammaComponentOn (I : SpfIndex A P) :
     continuous_pseudoDiscreteTopology_of_factorsThrough (spfComponentOn A I) ⊤
       (Ideal.Quotient.mk I.val)
           (continuous_quotientMk_of_isOpen A I.val I.isWeakIdealOfDefinition.1)
-      (spfGammaComponentHomOn A I).hom (Scheme.ΓSpecIso (spfQuotientOn A I)).inv.hom fun _ => rfl⟩
+      (spfGammaComponentHomOn A I).hom (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).inv.hom fun _ => rfl⟩
 
 /-- The component of the canonical map at an ideal of definition, as a morphism of topological
 rings: the global sections of `𝒪_I` carry the pseudo-discrete topology, and the component map
@@ -113,13 +115,13 @@ system: `A → A/I → A/J` is `A → A/J`, and the identifications of the quoti
 global sections are natural. -/
 theorem spfGammaComponentHomOn_comp {I J : SpfIndex A P} (h : I.val ≤ J.val) :
     spfGammaComponentHomOn A I
-        ≫ Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+        ≫ AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
       = spfGammaComponentHomOn A J := by
-  have key : (Scheme.ΓSpecIso (spfQuotientOn A I)).inv
-        ≫ Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+  have key : (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A I)).inv
+        ≫ AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
       = CommRingCat.ofHom (Ideal.Quotient.factor h)
-        ≫ (Scheme.ΓSpecIso (spfQuotientOn A J)).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, ← Scheme.ΓSpecIso_naturality, Category.assoc,
+        ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).inv := by
+    rw [Iso.inv_comp_eq, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   have hmk : CommRingCat.ofHom (Ideal.Quotient.mk I.val)
         ≫ CommRingCat.ofHom (Ideal.Quotient.factor h)
@@ -136,7 +138,7 @@ global sections are natural.
 The ideals-of-definition case of `spfGammaComponentHomOn_comp`. -/
 theorem spfGammaComponentHom_comp {I J : IdealsOfDefinition A} (h : I.val ≤ J.val) :
     spfGammaComponentHom A I
-        ≫ Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
+        ≫ AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)))
       = spfGammaComponentHom A J :=
   spfGammaComponentHomOn_comp (A := A) (P := IsIdealOfDefinition) (I := I) (J := J) (h := h)
 
@@ -178,3 +180,4 @@ taken along the ideals of definition of `A`. -/
   spfGammaHomOn A IsIdealOfDefinition
 
 end AlgebraicGeometry
+end Stacks

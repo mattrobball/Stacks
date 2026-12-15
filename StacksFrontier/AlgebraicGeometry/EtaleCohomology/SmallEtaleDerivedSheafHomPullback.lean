@@ -117,19 +117,21 @@ Stacks 08JF/08I3, is
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two ringed sites that `ε` connects have the expected sheaves of rings -/
 
@@ -197,3 +199,4 @@ public theorem derivedAssociatedModuleDerivedSheafHom_eq
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

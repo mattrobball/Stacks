@@ -50,13 +50,14 @@ statement about formal fibres of the same name.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Dualizing.Coreflection
 
 section Triangulated
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 -- A map from an object killed by `F` into an object in the image of `F` vanishes.  This is an
 -- alias spelling of `Stacks.LocalCohomology.hom_eq_zero_of_localization`, not a second copy.
@@ -245,3 +246,4 @@ lemma isZero_iff_homology
 end Vanishing
 
 end Dualizing.Coreflection
+end Stacks

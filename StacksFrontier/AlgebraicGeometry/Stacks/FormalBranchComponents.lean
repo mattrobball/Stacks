@@ -77,9 +77,10 @@ compatibility with those comparisons.
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -528,7 +529,7 @@ variable {B S hS} in
 object `ξ` and any arrow `b : z ⟶ ξ_0`, every point of the scheme `z` lies over maps, along
 `b` followed by the arrow `ξ_0 ⟶ y`, to the closed point of `Spec A`: that arrow lies over
 `Spec(A/𝔪) ⟶ Spec A`. -/
-theorem _root_.Deformation.Artin.FormalObject.Realization.toScheme_map_eq_closedPoint
+theorem _root_.Stacks.Deformation.Artin.FormalObject.Realization.toScheme_map_eq_closedPoint
     {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
     {ξ : Deformation.Artin.FormalObject B S hS p} {hA : B.Contains (Spec (.of ξ.base.R))}
     {y : F} {hy : p.obj y = Deformation.Artin.baseOver B S hS ξ.base hA}
@@ -1113,3 +1114,4 @@ end Branches
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

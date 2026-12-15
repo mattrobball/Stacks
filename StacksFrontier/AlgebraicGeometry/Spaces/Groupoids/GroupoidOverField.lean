@@ -38,11 +38,13 @@ results apply to the fields of this structure directly.
 * [Stacks Project, Tag 06DY](https://stacks.math.columbia.edu/tag/06DY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,16 +52,16 @@ universe u
 `S`, whose space of objects is the spectrum of a field `k` regarded as an algebraic space over
 `S` through Yoneda. -/
 @[stacks_fixed 06DY "groupoid in algebraic spaces over a field"]
-structure GroupoidOverField (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+structure GroupoidOverField (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (B : AlgebraicSpaces C S hS) where
   /-- The field whose spectrum is the space of objects. -/
   carrier : Type u
   /-- Its field structure. -/
   [field : Field carrier]
   /-- The spectrum of the field lies in the chosen big fppf site. -/
-  containsSpec : C.Contains (Spec (.of carrier))
+  containsSpec : C.Contains (AlgebraicGeometry.Spec (.of carrier))
   /-- The structure morphism of the spectrum of the field over the base scheme. -/
-  structureMap : Spec (.of carrier) ⟶ S
+  structureMap : AlgebraicGeometry.Spec (.of carrier) ⟶ S
   /-- The underlying groupoid in algebraic spaces over `B`. -/
   groupoid : GroupoidInAlgebraicSpaces C S hS B
   /-- Its space of objects is the spectrum of the field. -/
@@ -70,7 +72,7 @@ attribute [instance] GroupoidOverField.field
 
 namespace GroupoidOverField
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidOverField C S hS B)
 
 /-- The spectrum of the field, as an object of the big fppf site over `S`. -/
@@ -99,3 +101,4 @@ end GroupoidOverField
 end AlgebraicGeometry
 
 end
+end Stacks

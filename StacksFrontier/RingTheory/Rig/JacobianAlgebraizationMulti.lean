@@ -91,9 +91,10 @@ that lemma's proof and its set-power reformulation of a power of a span.
 * [Stacks Project, Tag 0GAW](https://stacks.math.columbia.edu/tag/0GAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory MvPolynomial
 
 namespace Rig
 
@@ -291,7 +292,7 @@ public theorem pow_smul_ext_one_multiJacobianAlgebra_eq_zero
     (A : Type u) [CommRing A] {r m t : ℕ} (hm : m ≤ r) (f : Fin m → MvPolynomial (Fin r) A)
     (a : Fin t → A) (c : ℕ) (k : Fin t)
     (N : ModuleCat.{max u v} (MultiJacobianAlgebra hm f a c))
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       (Rig.derivedNaiveCotangentComplex.{u, v} A (MultiJacobianAlgebra hm f a c))
       ((DerivedCategory.singleFunctor
         (ModuleCat.{max u v} (MultiJacobianAlgebra hm f a c)) 0).obj N) 1) :
@@ -324,7 +325,7 @@ public theorem span_pow_smul_ext_one_multiJacobianAlgebra_eq_zero
     (A : Type u) [CommRing A] {r m t : ℕ} (hm : m ≤ r) (f : Fin m → MvPolynomial (Fin r) A)
     (a : Fin t → A) (c : ℕ)
     (N : ModuleCat.{max u v} (MultiJacobianAlgebra hm f a c))
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       (Rig.derivedNaiveCotangentComplex.{u, v} A (MultiJacobianAlgebra hm f a c))
       ((DerivedCategory.singleFunctor
         (ModuleCat.{max u v} (MultiJacobianAlgebra hm f a c)) 0).obj N) 1)
@@ -341,3 +342,4 @@ end ExtAnnihilation
 end Rig
 
 end
+end Stacks

@@ -30,6 +30,7 @@ This is part of the split of `StacksFrontier.RingTheory.Tor.Balancing`.
 
 @[expose] public section
 
+namespace Stacks
 open LinearMap Submodule
 
 universe u
@@ -892,3 +893,4 @@ noncomputable def Tor_iso_Tor'.oneIso_torKer (M : ModuleCat.{u} R) :
     (fun g => Tor_iso_Tor'.oneIsoTK_comp_naturality R M g)
 
 end oneIsoTorKerAux
+end Stacks

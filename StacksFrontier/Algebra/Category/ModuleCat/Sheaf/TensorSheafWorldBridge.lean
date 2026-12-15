@@ -179,23 +179,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The sheaf of rings of Tag 05NA is the sheaf of rings underlying a sheaf of commutative
 rings.** -/
 theorem structureSheaf_eq : Stacks.SheafOfModules.TensorSheafification.structureSheaf Osharp.obj hO
-  = toRingCat J Osharp := rfl
+  = CategoryTheory.Sheaf.toRingCat J Osharp := rfl
 
 omit hO in
 /-- **The objectwise tensor product of presheaves of modules is Mathlib's monoidal product**, on
 morphisms. On objects this is `Stacks.TensorSheafDedup.presheafTensor_eq_monoidalTensorObj`
 read through `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorBifunctorStalk`. -/
 theorem tensorHom_eq_monoidalTensorHom
-    {P P' Q Q' : PresheafOfModules.{w} (toRingCat J Osharp).obj} (u : P ⟶ P') (v : Q ⟶ Q') :
+    {P P' Q Q' : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj} (u : P ⟶ P') (v : Q ⟶ Q') :
     PresheafOfModules.tensorHom u v = u ⊗ₘ v := rfl
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F G : SheafOfModules.{w} (toRingCat J Osharp))
+  (F G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The tensor product sheaf of Tag 05NA is the value of the tensor product bifunctor.** -/
 theorem tensorSheafBifunctor_obj_eq [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-    (F G : SheafOfModules.{w} (toRingCat J Osharp)) :
+    (F G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G =
       (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G) := rfl
 
@@ -205,7 +205,7 @@ product bifunctor as a sheafification, the unit of the sealed
 underlying presheaves of modules followed by the comparison
 `Stacks.SheafOfModules.Tensor.sheafificationIso` of the two sheafifications. -/
 theorem tensorSheafUnit_eq :
-    tensorSheafUnit F G =
+    Stacks.PresheafOfModules.tensorSheafUnit F G =
       Stacks.SheafOfModules.TensorSheafification.toSheafify Osharp.obj hO (F.val ⊗ G.val) ≫
         (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf Osharp) ⋙
             restrictScalars (𝟙 _)).map
@@ -213,7 +213,7 @@ theorem tensorSheafUnit_eq :
             (tensorObj F.val G.val)) :=
   (Stacks.SheafOfModules.Tensor.unit_comp_sheafificationIso_hom_app Osharp _).symm
 
-variable {F' G' : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F' G' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit hO in
 /-- **The tensor product bifunctor on morphisms, computed on a local pure tensor.** -/
@@ -221,16 +221,16 @@ theorem tensorSheafBifunctor_map_val_app_tensorSheafUnit (f : F ⟶ F') (g : G �
     (x : F.val.obj V) (y : G.val.obj V) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map f).app _ ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj _).map g)).val.app V
-        ((tensorSheafUnit F G).app V (x ⊗ₜ y)) =
-      (tensorSheafUnit F' G').app V (f.val.app V x ⊗ₜ g.val.app V y) := by
+        ((Stacks.PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y)) =
+      (Stacks.PresheafOfModules.tensorSheafUnit F' G').app V (f.val.app V x ⊗ₜ g.val.app V y) := by
   refine (PresheafOfModules.hom_congr_apply'
     (congrArg (SheafOfModules.forget
       (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)).map
       (Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map Osharp f g)) V
-    ((tensorSheafUnit F G).app V (x ⊗ₜ y))).trans ?_
+    ((Stacks.PresheafOfModules.tensorSheafUnit F G).app V (x ⊗ₜ y))).trans ?_
   exact (Stacks.SheafOfModules.Tensor.unit_naturality_apply
       (PresheafOfModules.tensorHom f.val g.val) V (x ⊗ₜ y)).trans
-    (congrArg ((tensorSheafUnit F' G').app V)
+    (congrArg ((Stacks.PresheafOfModules.tensorSheafUnit F' G').app V)
       (PresheafOfModules.tensorHom_tmul f.val g.val V x y))
 
 end Bridge
@@ -248,14 +248,14 @@ as an instance; `Stacks.SheafOfModules.Strict.monoidalCategory` cannot be, at th
 because the sheaf condition it takes is not recoverable from `toRingCat J Osharp`. -/
 @[instance_reducible]
 noncomputable def monoidalCategory :
-    MonoidalCategory (SheafOfModules.{w} (toRingCat J Osharp)) :=
-  Stacks.SheafOfModules.Strict.monoidalCategory Osharp.obj (toRingCat J Osharp).property
+    MonoidalCategory (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  Stacks.SheafOfModules.Strict.monoidalCategory Osharp.obj (CategoryTheory.Sheaf.toRingCat J Osharp).property
 
 attribute [local instance] monoidalCategory
 
 variable (hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
   Osharp.obj))
-  (M N P : SheafOfModules.{w} (toRingCat J Osharp)) (V : Cᵒᵖ)
+  (M N P : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (V : Cᵒᵖ)
 
 include hO
 
@@ -263,8 +263,8 @@ include hO
 theorem associator_hom_val_app_tensorSheafUnit
     (m : M.val.obj V) (n : N.val.obj V) (p : P.val.obj V) :
     (α_ M N P).hom.val.app V
-        ((tensorSheafUnit (M ⊗ N) P).app V ((tensorSheafUnit M N).app V (m ⊗ₜ n) ⊗ₜ p)) =
-      (tensorSheafUnit M (N ⊗ P)).app V (m ⊗ₜ (tensorSheafUnit N P).app V (n ⊗ₜ p)) :=
+        ((Stacks.PresheafOfModules.tensorSheafUnit (M ⊗ N) P).app V ((Stacks.PresheafOfModules.tensorSheafUnit M N).app V (m ⊗ₜ n) ⊗ₜ p)) =
+      (Stacks.PresheafOfModules.tensorSheafUnit M (N ⊗ P)).app V (m ⊗ₜ (Stacks.PresheafOfModules.tensorSheafUnit N P).app V (n ⊗ₜ p)) :=
   Stacks.SheafOfModules.associator_hom_val_app_tmul Osharp.obj hO M N P V m n p
 
 /-- **The inverse associator of Tag 01CA on local pure tensors**, in the tensor-bifunctor
@@ -272,23 +272,23 @@ spelling. -/
 theorem associator_inv_val_app_tensorSheafUnit
     (m : M.val.obj V) (n : N.val.obj V) (p : P.val.obj V) :
     (α_ M N P).inv.val.app V
-        ((tensorSheafUnit M (N ⊗ P)).app V (m ⊗ₜ (tensorSheafUnit N P).app V (n ⊗ₜ p))) =
-      (tensorSheafUnit (M ⊗ N) P).app V ((tensorSheafUnit M N).app V (m ⊗ₜ n) ⊗ₜ p) :=
+        ((Stacks.PresheafOfModules.tensorSheafUnit M (N ⊗ P)).app V (m ⊗ₜ (Stacks.PresheafOfModules.tensorSheafUnit N P).app V (n ⊗ₜ p))) =
+      (Stacks.PresheafOfModules.tensorSheafUnit (M ⊗ N) P).app V ((Stacks.PresheafOfModules.tensorSheafUnit M N).app V (m ⊗ₜ n) ⊗ₜ p) :=
   Stacks.SheafOfModules.associator_inv_val_app_tmul Osharp.obj hO M N P V m n p
 
 /-- **The left unitor of Tag 01CA on local pure tensors**, in the tensor-bifunctor spelling. -/
-theorem leftUnitor_hom_val_app_tensorSheafUnit (r : (toRingCat J Osharp).obj.obj V)
+theorem leftUnitor_hom_val_app_tensorSheafUnit (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V)
     (m : M.val.obj V) :
     (λ_ M).hom.val.app V
-        ((tensorSheafUnit (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp))) M).app V (r ⊗ₜ m)) =
+        ((Stacks.PresheafOfModules.tensorSheafUnit (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))) M).app V (r ⊗ₜ m)) =
       r • m :=
   Stacks.SheafOfModules.leftUnitor_hom_val_app_tmul Osharp.obj hO M V r m
 
 /-- **The right unitor of Tag 01CA on local pure tensors**, in the tensor-bifunctor spelling. -/
 theorem rightUnitor_hom_val_app_tensorSheafUnit (m : M.val.obj V)
-    (r : (toRingCat J Osharp).obj.obj V) :
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj V) :
     (ρ_ M).hom.val.app V
-        ((tensorSheafUnit M (𝟙_ (SheafOfModules.{w} (toRingCat J Osharp)))).app V (m ⊗ₜ r)) =
+        ((Stacks.PresheafOfModules.tensorSheafUnit M (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)))).app V (m ⊗ₜ r)) =
       r • m :=
   Stacks.SheafOfModules.rightUnitor_hom_val_app_tmul Osharp.obj hO M V m r
 
@@ -296,29 +296,29 @@ omit hO in
 /-- A morphism of sheaves of modules which is the sheafification of a morphism `ψ` of presheaves
 acts on the image of a local section `a` under the sheafification unit by acting as `ψ` on `a`. -/
 private theorem val_app_unit_of_eq_sheafify_map
-    {M₁ M₂ N₁ N₂ : SheafOfModules.{w} (toRingCat J Osharp)} (φ : M₁ ⊗ N₁ ⟶ M₂ ⊗ N₂)
+    {M₁ M₂ N₁ N₂ : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : M₁ ⊗ N₁ ⟶ M₂ ⊗ N₂)
     (ψ : M₁.val ⊗ N₁.val ⟶ M₂.val ⊗ N₂.val)
     (h : φ = (Stacks.SheafOfModules.Tensor.sheafification Osharp).map ψ)
     (a : (M₁.val ⊗ N₁.val).obj V) :
-    φ.val.app V ((tensorSheafUnit M₁ N₁).app V a) = (tensorSheafUnit M₂ N₂).app V (ψ.app V a) :=
-  (congrArg (fun φ : M₁ ⊗ N₁ ⟶ M₂ ⊗ N₂ ↦ φ.val.app V ((tensorSheafUnit M₁ N₁).app V a)) h).trans
+    φ.val.app V ((Stacks.PresheafOfModules.tensorSheafUnit M₁ N₁).app V a) = (Stacks.PresheafOfModules.tensorSheafUnit M₂ N₂).app V (ψ.app V a) :=
+  (congrArg (fun φ : M₁ ⊗ N₁ ⟶ M₂ ⊗ N₂ ↦ φ.val.app V ((Stacks.PresheafOfModules.tensorSheafUnit M₁ N₁).app V a)) h).trans
     (Stacks.SheafOfModules.Tensor.unit_naturality_apply ψ V a)
 
 /-- **Right whiskering of Tag 01CA on local pure tensors**, in the tensor-bifunctor spelling. -/
-theorem whiskerRight_val_app_tensorSheafUnit {M M' : SheafOfModules.{w} (toRingCat J Osharp)}
-    (f : M ⟶ M') (Z : SheafOfModules.{w} (toRingCat J Osharp)) (m : M.val.obj V)
+theorem whiskerRight_val_app_tensorSheafUnit {M M' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (f : M ⟶ M') (Z : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (m : M.val.obj V)
     (z : Z.val.obj V) :
-    (f ▷ Z).val.app V ((tensorSheafUnit M Z).app V (m ⊗ₜ z)) =
-      (tensorSheafUnit M' Z).app V (f.val.app V m ⊗ₜ z) :=
+    (f ▷ Z).val.app V ((Stacks.PresheafOfModules.tensorSheafUnit M Z).app V (m ⊗ₜ z)) =
+      (Stacks.PresheafOfModules.tensorSheafUnit M' Z).app V (f.val.app V m ⊗ₜ z) :=
   val_app_unit_of_eq_sheafify_map Osharp V _ _
     (Stacks.SheafOfModules.whiskerRight_eq_sheafify_map Osharp.obj hO f Z) _
 
 /-- **Left whiskering of Tag 01CA on local pure tensors**, in the tensor-bifunctor spelling. -/
-theorem whiskerLeft_val_app_tensorSheafUnit (Z : SheafOfModules.{w} (toRingCat J Osharp))
-    {M M' : SheafOfModules.{w} (toRingCat J Osharp)} (f : M ⟶ M') (z : Z.val.obj V)
+theorem whiskerLeft_val_app_tensorSheafUnit (Z : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {M M' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (f : M ⟶ M') (z : Z.val.obj V)
     (m : M.val.obj V) :
-    (Z ◁ f).val.app V ((tensorSheafUnit Z M).app V (z ⊗ₜ m)) =
-      (tensorSheafUnit Z M').app V (z ⊗ₜ f.val.app V m) :=
+    (Z ◁ f).val.app V ((Stacks.PresheafOfModules.tensorSheafUnit Z M).app V (z ⊗ₜ m)) =
+      (Stacks.PresheafOfModules.tensorSheafUnit Z M').app V (z ⊗ₜ f.val.app V m) :=
   val_app_unit_of_eq_sheafify_map Osharp V _ _
     (Stacks.SheafOfModules.whiskerLeft_eq_sheafify_map Osharp.obj hO Z f) _
 
@@ -339,7 +339,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Two morphisms out of a twice-iterated objectwise tensor product of presheaves of modules
 which agree on the triple pure tensors `(x ⊗ₜ y) ⊗ₜ z` of local sections are equal. This is the
 two-level form of `PresheafOfModules.tensorObj_hom_ext`. -/
-theorem tensorObj_hom_ext₂ {φ ψ : tensorObj (tensorObj F G) H ⟶ Q}
+theorem _root_.Stacks.PresheafOfModules.tensorObj_hom_ext₂ {φ ψ : Stacks.PresheafOfModules.tensorObj (Stacks.PresheafOfModules.tensorObj F G) H ⟶ Q}
     (h : ∀ (U : Cᵒᵖ) (x : F.obj U) (y : G.obj U) (z : H.obj U),
       Hom.app φ U ((x ⊗ₜ y) ⊗ₜ z) = Hom.app ψ U ((x ⊗ₜ y) ⊗ₜ z)) :
     φ = ψ :=
@@ -350,19 +350,19 @@ equal, provided the target is separated and `η : tensorObj F G ⟶ T` is locall
 first variable is handled by `Stacks.BilinearMap.app_eq_of_isLocallySurjective`, which lifts the
 agreement from the image of `η` to all of `T`, and the agreement on that image is
 `tensorObj_hom_ext₂`. -/
-theorem tensorObj_hom_ext_of_isLocallySurjective (hQ : Presheaf.IsSeparated J Q.presheaf)
-    (η : tensorObj F G ⟶ T) [IsLocallySurjective J η] {φ ψ : tensorObj T H ⟶ Q}
+theorem _root_.Stacks.PresheafOfModules.tensorObj_hom_ext_of_isLocallySurjective (hQ : Presheaf.IsSeparated J Q.presheaf)
+    (η : Stacks.PresheafOfModules.tensorObj F G ⟶ T) [IsLocallySurjective J η] {φ ψ : Stacks.PresheafOfModules.tensorObj T H ⟶ Q}
     (h : ∀ (U : Cᵒᵖ) (x : F.obj U) (y : G.obj U) (z : H.obj U),
       Hom.app φ U (Hom.app η U (x ⊗ₜ y) ⊗ₜ z) = Hom.app ψ U (Hom.app η U (x ⊗ₜ y) ⊗ₜ z)) :
     φ = ψ := by
-  have key : ofBilinear ((toBilinear φ).compLeft η) = ofBilinear ((toBilinear ψ).compLeft η) :=
-    tensorObj_hom_ext₂ fun U x y z ↦
-      (ofBilinear_tmul ((toBilinear φ).compLeft η) U (x ⊗ₜ y) z).trans
-        ((h U x y z).trans (ofBilinear_tmul ((toBilinear ψ).compLeft η) U (x ⊗ₜ y) z).symm)
-  refine tensorObj_hom_ext fun U t z ↦ ?_
-  exact Stacks.BilinearMap.app_eq_of_isLocallySurjective hQ η (toBilinear φ) (toBilinear ψ)
-    (fun X x y ↦ (ofBilinear_tmul _ X x y).symm.trans
-      ((congrArg (fun ϑ ↦ Hom.app ϑ X (x ⊗ₜ y)) key).trans (ofBilinear_tmul _ X x y))) U t z
+  have key : Stacks.PresheafOfModules.ofBilinear ((Stacks.PresheafOfModules.toBilinear φ).compLeft η) = Stacks.PresheafOfModules.ofBilinear ((Stacks.PresheafOfModules.toBilinear ψ).compLeft η) :=
+    Stacks.PresheafOfModules.tensorObj_hom_ext₂ fun U x y z ↦
+      (Stacks.PresheafOfModules.ofBilinear_tmul ((Stacks.PresheafOfModules.toBilinear φ).compLeft η) U (x ⊗ₜ y) z).trans
+        ((h U x y z).trans (Stacks.PresheafOfModules.ofBilinear_tmul ((Stacks.PresheafOfModules.toBilinear ψ).compLeft η) U (x ⊗ₜ y) z).symm)
+  refine Stacks.PresheafOfModules.tensorObj_hom_ext fun U t z ↦ ?_
+  exact Stacks.BilinearMap.app_eq_of_isLocallySurjective hQ η (Stacks.PresheafOfModules.toBilinear φ) (Stacks.PresheafOfModules.toBilinear ψ)
+    (fun X x y ↦ (Stacks.PresheafOfModules.ofBilinear_tmul _ X x y).symm.trans
+      ((congrArg (fun ϑ ↦ Hom.app ϑ X (x ⊗ₜ y)) key).trans (Stacks.PresheafOfModules.ofBilinear_tmul _ X x y))) U t z
 
 end IteratedHomExt
 
@@ -372,7 +372,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{a}] [HasWeakSheafify J AddCommGrpCat.{a}]
-  {F G H Q : SheafOfModules.{a} (toRingCat J Osharp)}
+  {F G H Q : SheafOfModules.{a} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **Two morphisms out of a twice-iterated tensor product of sheaves of modules which agree on
 the images of the triple pure tensors of local sections are equal.** This is the two-level form
@@ -382,26 +382,26 @@ The sections of the shape `η (η (x ⊗ₜ y) ⊗ₜ z)` do not exhaust `((F �
 two levels are handled differently. The outer one is sheafification, which
 `tensorSheaf_hom_ext` already reduces away; the inner one is local surjectivity of
 `tensorSheafUnit F G`, which is `tensorObj_hom_ext_of_isLocallySurjective`. -/
-theorem tensorSheaf_hom_ext₂
+theorem _root_.Stacks.PresheafOfModules.tensorSheaf_hom_ext₂
     {φ ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G)).obj H ⟶ Q}
     (h : ∀ (U : Cᵒᵖ) (x : F.val.obj U) (y : G.val.obj U) (z : H.val.obj U),
-      φ.val.app U ((tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj
+      φ.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj
           G)
-          H).app U ((tensorSheafUnit F G).app U (x ⊗ₜ y) ⊗ₜ z)) =
-        ψ.val.app U ((tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj
+          H).app U ((Stacks.PresheafOfModules.tensorSheafUnit F G).app U (x ⊗ₜ y) ⊗ₜ z)) =
+        ψ.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj
             G)
-          H).app U ((tensorSheafUnit F G).app U (x ⊗ₜ y) ⊗ₜ z))) :
+          H).app U ((Stacks.PresheafOfModules.tensorSheafUnit F G).app U (x ⊗ₜ y) ⊗ₜ z))) :
     φ = ψ := by
-  have : IsLocallySurjective J (tensorSheafUnit F G) :=
+  have : IsLocallySurjective J (Stacks.PresheafOfModules.tensorSheafUnit F G) :=
     Stacks.SheafOfModules.Tensor.isLocallySurjective_sheafificationAdjunction_unit_app Osharp
-      (tensorObj F.val G.val)
-  refine tensorSheaf_hom_ext fun U t z ↦ ?_
-  exact hom_congr_apply' (tensorObj_hom_ext_of_isLocallySurjective Q.isSheaf.isSeparated
-    (tensorSheafUnit F G)
-    (φ := tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G) H ≫
+      (Stacks.PresheafOfModules.tensorObj F.val G.val)
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext fun U t z ↦ ?_
+  exact Stacks.PresheafOfModules.hom_congr_apply' (Stacks.PresheafOfModules.tensorObj_hom_ext_of_isLocallySurjective Q.isSheaf.isSeparated
+    (Stacks.PresheafOfModules.tensorSheafUnit F G)
+    (φ := Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G) H ≫
         φ.val)
-    (ψ := tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G) H ≫
+    (ψ := Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj G) H ≫
         ψ.val)
     h) U (t ⊗ₜ z)
 
@@ -418,21 +418,21 @@ section Mul
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
-  (A : GradedAlgebra.{w, a} (toRingCat J Osharp))
+  (A : Stacks.SheafOfModules.GradedAlgebra.{w, a} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- Multiplication in degrees `i` and `j`, `A_i ⊗ A_j ⟶ A_{i+j}`, as a morphism out of the
 objectwise tensor product of the underlying presheaves of modules. -/
-noncomputable def mulPresheaf (i j : ℤ) :
-    tensorObj (A.piece i).val (A.piece j).val ⟶ (A.piece (i + j)).val :=
-  PresheafOfModules.ofBilinear (A.mul i j)
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.mulPresheaf (i j : ℤ) :
+    Stacks.PresheafOfModules.tensorObj (A.piece i).val (A.piece j).val ⟶ (A.piece (i + j)).val :=
+  Stacks.PresheafOfModules.ofBilinear (A.mul i j)
 
 /-- On local sections, `mulPresheaf A i j` sends `x ⊗ₜ y` to the product
 `(A.mul i j).app U x y`. -/
 @[simp]
-theorem mulPresheaf_tmul (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulPresheaf_tmul (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
     (y : (A.piece j).val.obj U) :
-    PresheafOfModules.Hom.app (mulPresheaf A i j) U (x ⊗ₜ y) = (A.mul i j).app U x y :=
-  PresheafOfModules.ofBilinear_tmul (A.mul i j) U x y
+    PresheafOfModules.Hom.app (Stacks.SheafOfModules.GradedAlgebra.mulPresheaf A i j) U (x ⊗ₜ y) = (A.mul i j).app U x y :=
+  Stacks.PresheafOfModules.ofBilinear_tmul (A.mul i j) U x y
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{a}] [HasWeakSheafify J AddCommGrpCat.{a}]
 
@@ -442,19 +442,19 @@ given on local sections, as a bilinear map; this is the morphism out of the tens
 sheaf that it descends to. `SheafOfModules.GradedAlgebra.generatorMul` is the special case in
 which the first degree is `1` and the first factor is pulled back along a degree-one
 generator. -/
-noncomputable def mulSheaf (i j : ℤ) :
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf (i j : ℤ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece i)).obj (A.piece j) ⟶ A.piece (i
         + j) :=
-  tensorSheafDesc (mulPresheaf A i j)
+  Stacks.PresheafOfModules.tensorSheafDesc (Stacks.SheafOfModules.GradedAlgebra.mulPresheaf A i j)
 
 /-- On the image of a local section `x ⊗ₜ y` under the sheafification unit, `mulSheaf A i j` is
 the product `(A.mul i j).app U x y`. -/
 @[simp]
-theorem mulSheaf_unit (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit (i j : ℤ) (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
     (y : (A.piece j).val.obj U) :
-    (mulSheaf A i j).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) = (A.mul i j).app U x y :=
-  (tensorSheafDesc_unit (mulPresheaf A i j) U x y).trans (mulPresheaf_tmul A i j U x y)
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) = (A.mul i j).app U x y :=
+  (Stacks.PresheafOfModules.tensorSheafDesc_unit (Stacks.SheafOfModules.GradedAlgebra.mulPresheaf A i j) U x y).trans (Stacks.SheafOfModules.GradedAlgebra.mulPresheaf_tmul A i j U x y)
 
 end Mul
 
@@ -467,7 +467,7 @@ namespace Stacks.TensorSheafWorld
 
 section Assoc
 
-open SheafOfModules.GradedAlgebra
+open _root_.SheafOfModules.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{w}}
@@ -487,7 +487,7 @@ attribute [local instance] monoidalCategory
 
 variable (hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
   Osharp.obj))
-  (A : SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp)) (i j k : ℤ)
+  (A : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (i j k : ℤ)
 
 include hO
 
@@ -498,46 +498,46 @@ sections, which is weaker-looking than an equality of morphisms only because a m
 a tensor product sheaf is not determined by its values on local pure tensors alone; the two are
 equivalent, and `PresheafOfModules.tensorSheaf_hom_ext₂` is what makes them so. -/
 theorem mulSheaf_assoc :
-    MonoidalCategoryStruct.whiskerRight (C := SheafOfModules.{w} (toRingCat J Osharp))
-        (mulSheaf A i j) (A.piece k) ≫ mulSheaf A (i + j) k =
-      (α_ (A.piece i) (A.piece j) (A.piece k)).hom ≫ A.piece i ◁ mulSheaf A j k ≫
-        mulSheaf A i (j + k) ≫ eqToHom (congrArg A.piece (add_assoc i j k).symm) := by
+    MonoidalCategoryStruct.whiskerRight (C := SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+        (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) (A.piece k) ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + j) k =
+      (α_ (A.piece i) (A.piece j) (A.piece k)).hom ≫ A.piece i ◁ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A j k ≫
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + k) ≫ eqToHom (congrArg A.piece (add_assoc i j k).symm) := by
   refine PresheafOfModules.tensorSheaf_hom_ext₂ (Osharp := Osharp) (F := A.piece i)
     (G := A.piece j) (H := A.piece k) (Q := A.piece (i + j + k)) fun U x y z ↦ ?_
-  have hL : (MonoidalCategoryStruct.whiskerRight (C := SheafOfModules.{w} (toRingCat J Osharp))
-        (mulSheaf A i j) (A.piece k) ≫ mulSheaf A (i + j) k).val.app U
-        ((tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece i)).obj
+  have hL : (MonoidalCategoryStruct.whiskerRight (C := SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+        (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) (A.piece k) ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + j) k).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece i)).obj
             (A.piece j)) (A.piece k)).app U
-          ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+          ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
       (A.mul (i + j) k).app U ((A.mul i j).app U x y) z :=
-    (congrArg ((mulSheaf A (i + j) k).val.app U)
-        ((whiskerRight_val_app_tensorSheafUnit Osharp hO U (mulSheaf A i j) (A.piece k)
-            ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) z).trans
-          (congrArg (fun t ↦ (tensorSheafUnit (A.piece (i + j)) (A.piece k)).app U (t ⊗ₜ z))
-            (mulSheaf_unit A i j U x y)))).trans
-      (mulSheaf_unit A (i + j) k U ((A.mul i j).app U x y) z)
+    (congrArg ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + j) k).val.app U)
+        ((whiskerRight_val_app_tensorSheafUnit Osharp hO U (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) (A.piece k)
+            ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) z).trans
+          (congrArg (fun t ↦ (Stacks.PresheafOfModules.tensorSheafUnit (A.piece (i + j)) (A.piece k)).app U (t ⊗ₜ z))
+            (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A i j U x y)))).trans
+      (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A (i + j) k U ((A.mul i j).app U x y) z)
   have h1 : (α_ (A.piece i) (A.piece j) (A.piece k)).hom.val.app U
-        ((tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece i)).obj
+        ((Stacks.PresheafOfModules.tensorSheafUnit (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece i)).obj
             (A.piece j)) (A.piece k)).app U
-          ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
-      (tensorSheafUnit (A.piece i) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece
+          ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y) ⊗ₜ z)) =
+      (Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A.piece
           j)).obj (A.piece k))).app U
-        (x ⊗ₜ (tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z)) :=
+        (x ⊗ₜ (Stacks.PresheafOfModules.tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z)) :=
     associator_hom_val_app_tensorSheafUnit Osharp hO (A.piece i) (A.piece j) (A.piece k) U x y z
-  have h2 : (A.piece i ◁ mulSheaf A j k).val.app U
-        ((tensorSheafUnit (A.piece i) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
+  have h2 : (A.piece i ◁ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A j k).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
             (A.piece j)).obj (A.piece k))).app U
-          (x ⊗ₜ (tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z))) =
-      (tensorSheafUnit (A.piece i) (A.piece (j + k))).app U (x ⊗ₜ (A.mul j k).app U y z) :=
-    (whiskerLeft_val_app_tensorSheafUnit Osharp hO U (A.piece i) (mulSheaf A j k) x
-        ((tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z))).trans
-      (congrArg (fun t ↦ (tensorSheafUnit (A.piece i) (A.piece (j + k))).app U (x ⊗ₜ t))
-        (mulSheaf_unit A j k U y z))
-  have h3 : (mulSheaf A i (j + k)).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece (j + k))).app U
+          (x ⊗ₜ (Stacks.PresheafOfModules.tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z))) =
+      (Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece (j + k))).app U (x ⊗ₜ (A.mul j k).app U y z) :=
+    (whiskerLeft_val_app_tensorSheafUnit Osharp hO U (A.piece i) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A j k) x
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece j) (A.piece k)).app U (y ⊗ₜ z))).trans
+      (congrArg (fun t ↦ (Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece (j + k))).app U (x ⊗ₜ t))
+        (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A j k U y z))
+  have h3 : (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + k)).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece (j + k))).app U
           (x ⊗ₜ (A.mul j k).app U y z)) =
       (A.mul i (j + k)).app U x ((A.mul j k).app U y z) :=
-    mulSheaf_unit A i (j + k) U x ((A.mul j k).app U y z)
+    Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A i (j + k) U x ((A.mul j k).app U y z)
   have h4 : (A.mul (i + j) k).app U ((A.mul i j).app U x y) z =
       (eqToHom (congrArg A.piece (add_assoc i j k).symm)).val.app U
         ((A.mul i (j + k)).app U x ((A.mul j k).app U y z)) :=
@@ -546,9 +546,9 @@ theorem mulSheaf_assoc :
         ((A.mul i (j + k)).app U x ((A.mul j k).app U y z))).symm)
   refine hL.trans (h4.trans ?_)
   refine congrArg ((eqToHom (congrArg A.piece (add_assoc i j k).symm)).val.app U) ?_
-  exact (h3.symm.trans (congrArg ((mulSheaf A i (j + k)).val.app U) h2.symm)).trans
-    (congrArg (fun w ↦ (mulSheaf A i (j + k)).val.app U
-      ((A.piece i ◁ mulSheaf A j k).val.app U w)) h1.symm)
+  exact (h3.symm.trans (congrArg ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + k)).val.app U) h2.symm)).trans
+    (congrArg (fun w ↦ (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + k)).val.app U
+      ((A.piece i ◁ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A j k).val.app U w)) h1.symm)
 
 end Assoc
 

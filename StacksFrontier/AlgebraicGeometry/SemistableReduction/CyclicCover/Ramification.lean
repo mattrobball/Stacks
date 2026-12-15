@@ -152,10 +152,10 @@ theorem exists_addVal_eq_mul_of_nodal_model [IsProper f] [Nonempty Z] (hn : n �
     [IsFractionRing R' K'] (j : PowerSeries k →+* R') (hj : j PowerSeries.X ≠ 0)
     (j' : PowerSeries k →+* K') (hj' : (algebraMap R' K').comp j = j')
     {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R'))
-    (e : pullback (coverSnd f φ (PowerSeries k) PowerSeries.X) (Spec.map (CommRingCat.ofHom j')) ≅
-      pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))))
+    (e : Limits.pullback (coverSnd f φ (PowerSeries k) PowerSeries.X) (Spec.map (CommRingCat.ofHom j')) ≅
+      Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))))
     (he : e.hom ≫ pullback.snd _ _ = pullback.snd _ _) [Flat q] [IsProper q]
-    (hq : IsAtWorstNodalOfRelativeDimensionOne q) :
+    (hq : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) :
     ∃ m : ℕ, IsDiscreteValuationRing.addVal R' (j PowerSeries.X) = (n * m : ℕ) := by
   subst hj'
   -- the generic fibre is nonempty
@@ -166,8 +166,8 @@ theorem exists_addVal_eq_mul_of_nodal_model [IsProper f] [Nonempty Z] (hn : n �
   let x := (coverBaseChangeIso f φ PowerSeries.X σ).inv
     (Classical.arbitrary (cover f φ K' (σ PowerSeries.X)))
   have : Nonempty Y := ⟨pullback.fst q _ (e.hom x)⟩
-  obtain ⟨s, hs⟩ := exists_section_of_nodal q hq
-  let pt : Spec (.of K') ⟶ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))) :=
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_section_of_nodal q hq
+  let pt : Spec (.of K') ⟶ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))) :=
     pullback.lift (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫ s) (𝟙 _) (by
       rw [Category.assoc, hs, Category.comp_id, Category.id_comp])
   have he' : e.inv ≫ pullback.snd (coverSnd f φ (PowerSeries k) PowerSeries.X)
@@ -212,10 +212,10 @@ theorem exists_ramificationIdx_eq_mul_of_semistable [IsSepClosed k] [IsProper f]
     (hint : j.IsIntegral) (hinj : Function.Injective j)
     (j' : PowerSeries k →+* K') (hj' : (algebraMap R' K').comp j = j')
     {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R'))
-    (e : pullback (coverSnd f φ (PowerSeries k) PowerSeries.X) (Spec.map (CommRingCat.ofHom j')) ≅
-      pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))))
+    (e : Limits.pullback (coverSnd f φ (PowerSeries k) PowerSeries.X) (Spec.map (CommRingCat.ofHom j')) ≅
+      Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R' K'))))
     (he : e.hom ≫ pullback.snd _ _ = pullback.snd _ _) [Flat q] [IsProper q]
-    (hq : IsAtWorstNodalOfRelativeDimensionOne q) :
+    (hq : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) :
     ∃ m : ℕ, 0 < m ∧ IsDiscreteValuationRing.addVal R' (j PowerSeries.X) = (n * m : ℕ) := by
   obtain ⟨hB, hloc, hsep⟩ := RingHom.exists_henselianLocalRing_of_isIntegral_of_isDomain j hint
   have := hB
@@ -246,19 +246,19 @@ theorem exists_ramificationIdx_eq_mul_of_hasSemistableReduction [IsSepClosed k] 
     [FiniteDimensional (LaurentSeries k) K'] [Algebra (PowerSeries k) K']
     [IsScalarTower (PowerSeries k) (LaurentSeries k) K'] :
     haveI := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-    haveI := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+    haveI := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
     (∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of (integralClosure (PowerSeries k) K')))
-      (e : pullback (coverSnd f φ (PowerSeries k) PowerSeries.X)
+      (e : Limits.pullback (coverSnd f φ (PowerSeries k) PowerSeries.X)
           (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) K'))) ≅
-        pullback q (Spec.map (CommRingCat.ofHom
+        Limits.pullback q (Spec.map (CommRingCat.ofHom
           (algebraMap (integralClosure (PowerSeries k) K') K')))),
       Stacks.Models.IsModel (pullback.snd _ _) q e ∧ IsProper q ∧
-        IsAtWorstNodalOfRelativeDimensionOne q) →
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) →
     ∃ m : ℕ, 0 < m ∧ IsDiscreteValuationRing.addVal (integralClosure (PowerSeries k) K')
       (algebraMap (PowerSeries k) (integralClosure (PowerSeries k) K') PowerSeries.X) =
         (n * m : ℕ) := by
   have := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-  have := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+  have := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
   have := faithfulSMul_integralClosure (PowerSeries k) (LaurentSeries k) K'
   rintro ⟨Y, q, e, ⟨hflat, -, -, he⟩, hprop, hq⟩
   have := hflat

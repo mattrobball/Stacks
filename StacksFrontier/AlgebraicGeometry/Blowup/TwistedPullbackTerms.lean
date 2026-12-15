@@ -58,7 +58,7 @@ of this total complex computes `RΓ(X, Lp^*(M̃) ⊗^𝐋 𝒪_X(q))` in `D(A)`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPullbackOfATilde
 
 universe u
@@ -167,7 +167,7 @@ theorem isIso_derivedGlobalSectionsOverUnit_tensorComplexTwist
     (P : CochainComplex (ModuleCat.{u} (CommRingCat.of A)) ℤ) {J : ℤ → Type u}
     (b : ∀ i, Module.Basis (J i) (CommRingCat.of A) (P.X i)) (q : ℤ)
     (hvanish : ∀ j : ℤ, 0 < j →
-      IsZero (((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus j).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j)).obj
         (blowUpTwist I q))) :
     IsIso ((AlgebraicGeometry.derivedGlobalSectionsOverUnit (toSpec I)).app
       ((HomotopyCategory.quotient (blowUpSpec I).Modules (ComplexShape.up ℤ)).obj
@@ -215,7 +215,7 @@ def derivedGlobalSectionsTwistedPullbackIso (M : ModuleCat.{u} (CommRingCat.of A
     (hg : QuasiIso g) {J : ℤ → Type u}
     (b : ∀ i, Module.Basis (J i) (CommRingCat.of A) (P.X i)) (q : ℤ)
     (hvanish : ∀ j : ℤ, 0 < j →
-      IsZero (((Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤).rightDerivedPlus j).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.sectionsFunctor (blowUpSpec I) ⊤) j)).obj
         (blowUpTwist I q))) :
     (AlgebraicGeometry.derivedGlobalSectionsOver (toSpec I)).obj
         (((Stacks.Cohomology.TorAmplitude.derTensor (blowUpRingedSpace I)).tensor.obj

@@ -47,15 +47,17 @@ on `U`.
 * [Stacks Project, Tag 05JV](https://stacks.math.columbia.edu/tag/05JV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **Stacks 07U0.** Let `F` be a finite type quasi-coherent `𝒪_X`-module on an algebraic
@@ -71,13 +73,13 @@ which `F` is a direct image. Moreover:
 @[stacks 07U0]
 theorem schemeTheoreticSupport_isSmallest_and_properties (F : Modules.{u, u} B S hS X.obj
     X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ hZ : IsClosedSubspace B S hS (schemeTheoreticSupport B S hS X F),
       -- existence of a quasi-coherent module on `Z` whose direct image is `F`
       (∃ G : Modules.{u, u} B S hS
           (closedSubspaceToSpace B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩).obj
           (closedSubspaceToSpace B S hS X ⟨schemeTheoreticSupport B S hS X F, hZ⟩).property,
-        G.IsQuasicoherentOnSite ∧ Nonempty ((modulePushforward B S hS
+        (SheafOfModules.IsQuasicoherentOnSite G) ∧ Nonempty ((modulePushforward B S hS
           (closedSubspaceInclusion B S hS X
             ⟨schemeTheoreticSupport B S hS X F, hZ⟩)).obj G ≅ F)) ∧
       -- minimality
@@ -141,3 +143,4 @@ theorem schemeTheoreticSupport_isSmallest_and_properties (F : Modules.{u, u} B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

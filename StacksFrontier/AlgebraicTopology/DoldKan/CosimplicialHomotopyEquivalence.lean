@@ -28,11 +28,13 @@ the statement holds for every such `Q`; one exists by [Stacks, Tag 019I].
 * [Stacks, Tag 01A0](https://stacks.math.columbia.edu/tag/01A0)
 -/
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 section
 
@@ -42,7 +44,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 isomorphism in degree `0` and a cokernel of the cofaces `δ i`, `i ≤ n`, in degree `n + 1`, has
 each `π.app U` a homotopy equivalence of cochain complexes. -/
 private theorem homotopyEquivalences_app_of_isCokernel
-    (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : alternatingCofaceMapComplex A ⟶ Q)
+    (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : AlgebraicTopology.alternatingCofaceMapComplex A ⟶ Q)
     (h₀ : ∀ U : CosimplicialObject A, IsIso ((π.app U).f 0))
     (hc : ∀ (U : CosimplicialObject A) (n : ℕ),
       ∃ e : cokernel (Sigma.desc (f := fun _ : Fin (n + 1) => U.obj ⦋n⦌)
@@ -74,8 +76,8 @@ private theorem homotopyEquivalences_app_of_isCokernel
     rw [← cancel_epi ((π₀.app U).f i)]
     calc (π₀.app U).f i ≫ (e i).hom ≫ (Q.obj U).d i j = (π.app U).f i ≫ (Q.obj U).d i j := by
           rw [← Category.assoc, he i]
-      _ = ((alternatingCofaceMapComplex A).obj U).d i j ≫ (π.app U).f j := (π.app U).comm i j
-      _ = ((alternatingCofaceMapComplex A).obj U).d i j ≫ (π₀.app U).f j ≫ (e j).hom := by
+      _ = ((AlgebraicTopology.alternatingCofaceMapComplex A).obj U).d i j ≫ (π.app U).f j := (π.app U).comm i j
+      _ = ((AlgebraicTopology.alternatingCofaceMapComplex A).obj U).d i j ≫ (π₀.app U).f j ≫ (e j).hom := by
           rw [he j]
       _ = ((π₀.app U).f i ≫ (Q₀.obj U).d i j) ≫ (e j).hom := by
           rw [← Category.assoc, ← (π₀.app U).comm i j]
@@ -133,9 +135,9 @@ public theorem homotopyEquivalences_moore_and_normalizedCochainComplex_map :
             (∀ n : SimplexCategory, h n (stdSimplex.const 1 1 (op n)) = f₂.app n))
           (b ≫ a) (𝟙 V)) →
       HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℕ)
-        ((alternatingCofaceMapComplex A).map a)) ∧
+        ((AlgebraicTopology.alternatingCofaceMapComplex A).map a)) ∧
     (∀ (A : Type u) [Category.{v} A] [Abelian A]
-      (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : alternatingCofaceMapComplex A ⟶ Q),
+      (Q : CosimplicialObject A ⥤ CochainComplex A ℕ) (π : AlgebraicTopology.alternatingCofaceMapComplex A ⟶ Q),
       (∀ U : CosimplicialObject A, IsIso ((π.app U).f 0)) →
       (∀ (U : CosimplicialObject A) (n : ℕ),
         ∃ e : cokernel (Sigma.desc (f := fun _ : Fin (n + 1) => U.obj ⦋n⦌)
@@ -167,3 +169,4 @@ public theorem homotopyEquivalences_moore_and_normalizedCochainComplex_map :
     (homotopyEquivalences_app_of_isCokernel Q π h₀ hc V)
 
 end AlgebraicTopology
+end Stacks

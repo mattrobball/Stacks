@@ -56,18 +56,20 @@ only in those proofs.  Statements in which every such term is elaborated afresh 
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Splitting
 
@@ -117,7 +119,7 @@ theorem clopenSplitting_hom_naturality {N N' : Modules.{u, u} B S hS V.obj V.pro
       (clopenSplitting B S hS a a' ha ha' hca hca' hcov hdisj N).hom ≫
         biprod.map ((modulePushforward B S hS a).map ((modulePullback B S hS a).map f))
           ((modulePushforward B S hS a').map ((modulePullback B S hS a').map f)) := by
-  rw [clopenSplitting_hom, clopenSplitting_hom, biprod.lift_map, biprod.comp_lift]
+  rw [clopenSplitting_hom, clopenSplitting_hom, CategoryTheory.Limits.biprod.lift_map, CategoryTheory.Limits.biprod.comp_lift]
   congr 1
   · exact (modulePullbackAdjunction B S hS a).unit.naturality f
   · exact (modulePullbackAdjunction B S hS a').unit.naturality f
@@ -348,3 +350,5 @@ theorem isIso_modulePullback_map_etaleModulePullback_map {W V Y : AlgebraicSpace
       (modulePullback B S hS a)) φ).1 e2
 
 end AlgebraicGeometry.Space
+end
+end Stacks

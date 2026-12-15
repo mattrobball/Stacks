@@ -31,15 +31,17 @@ alone.
 * [Stacks Project, Tag 081X](https://stacks.math.columbia.edu/tag/081X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The direct image of the structure sheaf along a quasi-compact, quasi-separated morphism of
@@ -65,3 +67,4 @@ theorem isQuasicoherent_integralClosureSheaf_pushforwardAlgebra (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

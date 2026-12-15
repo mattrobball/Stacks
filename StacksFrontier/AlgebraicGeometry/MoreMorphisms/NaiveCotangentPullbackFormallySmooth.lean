@@ -218,23 +218,23 @@ an affine chart; the chartwise form is
 `Stacks.Smooth.isLocallyProjective_homology_zero_naiveCotangentComplex_of_formallySmooth`. -/
 theorem projective_stalk_relativeDifferentials
     (hg : Stacks.Smooth.FormallySmoothScheme g) (p : P) :
-    Projective ((modulesStalkFunctor P p).obj (Scheme.Hom.relativeDifferentials g)) := by
+    Projective ((modulesStalkFunctor P p).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)) := by
   let _ : DecidableEq (OrderDual (TopologicalSpace.OpenNhds p)) := Classical.decEq _
   let := Stacks.RelativeDifferentialStalkMap.algebraStalkMap g p
   have : Algebra.FormallySmooth (ToType (Y.presheaf.stalk (g.base p)))
       (ToType (P.sheaf.presheaf.stalk p)) :=
-    (Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hg p).toAlgebra
+    (AlgebraicGeometry.Scheme.Hom.formallySmooth_stalkMap_of_formallySmooth hg p).toAlgebra
   have : Module.Projective (ToType (P.sheaf.presheaf.stalk p))
       (KaehlerDifferential (ToType (Y.presheaf.stalk (g.base p)))
         (ToType (P.sheaf.presheaf.stalk p))) :=
     Algebra.FormallySmooth.projective_kaehlerDifferential
   have hO : Module.Projective (ToType (P.sheaf.presheaf.stalk p))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials g).val.presheaf p)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g).val.presheaf p)) :=
     Module.Projective.of_equiv'
       (Stacks.RelativeDifferentialStalkMap.relativeDifferentialsStalkKaehlerEquiv g p).symm
   exact @ModuleCat.projective_of_categoryTheory_projective _ _
-    ((modulesStalkFunctor P p).obj (Scheme.Hom.relativeDifferentials g)) hO
+    ((modulesStalkFunctor P p).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)) hO
 
 /-- **The stalk of the differential of `NL_{P/Y}` is a split monomorphism for `g` formally
 smooth.** At every point `p` of `P` the stalk of the one nonzero differential
@@ -247,25 +247,25 @@ of `H^0(NL_{P/Y}) = Ω_{P/Y}`, which is projective by
 theorem isSplitMono_modulesStalkFunctor_map_naiveCotangentComplex_d
     (hg : Stacks.Smooth.FormallySmoothScheme g) (p : P) :
     IsSplitMono ((modulesStalkFunctor P p).map
-      ((Scheme.naiveCotangentComplex g).d (-1) 0)) := by
-  have : Mono ((modulesStalkFunctor P p).map ((Scheme.naiveCotangentComplex g).d (-1) 0)) :=
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0)) := by
+  have : Mono ((modulesStalkFunctor P p).map ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0)) :=
     (ModuleCat.mono_iff_injective _).mpr
       (Stacks.Smooth.injective_stalkFunctor_map_naiveCotangentComplex_d g hg p)
   have := (modulesStalkSkyAdjunction P p).leftAdjoint_preservesColimits
   have : (modulesStalkFunctor P p).Additive := by
     have := preservesBinaryBiproducts_of_preservesBinaryCoproducts (modulesStalkFunctor P p)
     exact Functor.additive_of_preservesBinaryBiproducts _
-  have h1 := Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide)
+  have h1 := AlgebraicGeometry.Scheme.naiveCotangentComplex_isZero_X g 1 (by decide) (by decide)
   have : Projective (cokernel ((modulesStalkFunctor P p).map
-      ((Scheme.naiveCotangentComplex g).d (-1) 0))) :=
+      ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0))) :=
     Projective.of_iso
       ((modulesStalkFunctor P p).mapIso
-            (Scheme.naiveCotangentComplexHomologyZeroIso g).symm ≪≫
+            (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso g).symm ≪≫
           (mapHomologyZeroIso (modulesStalkFunctor P p)
-            (Scheme.naiveCotangentComplex g) h1).symm ≪≫
+            (AlgebraicGeometry.Scheme.naiveCotangentComplex g) h1).symm ≪≫
           homologyZeroIsoCokernelOfIsZeroXOne
             (((modulesStalkFunctor P p).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-              (Scheme.naiveCotangentComplex g))
+              (AlgebraicGeometry.Scheme.naiveCotangentComplex g))
             (Functor.map_isZero (modulesStalkFunctor P p) h1))
       (projective_stalk_relativeDifferentials g hg p)
   exact isSplitMono_of_projective_cokernel _
@@ -281,25 +281,25 @@ monomorphisms to split monomorphisms, and the naturality square transports the c
 theorem mono_modulesStalkFunctor_map_pullback_naiveCotangentComplex_d
     (hg : Stacks.Smooth.FormallySmoothScheme g) (x : X) :
     Mono ((modulesStalkFunctor X x).map
-      ((Scheme.Modules.pullback i).map ((Scheme.naiveCotangentComplex g).d (-1) 0))) := by
+      ((Scheme.Modules.pullback i).map ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0))) := by
   have := isSplitMono_modulesStalkFunctor_map_naiveCotangentComplex_d g hg (i.base x)
   have : IsSplitMono ((ModuleCat.extendScalars (i.stalkMap x).hom).map
       ((modulesStalkFunctor P (i.base x)).map
-        ((Scheme.naiveCotangentComplex g).d (-1) 0))) :=
+        ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0))) :=
     IsSplitMono.mk' ⟨(ModuleCat.extendScalars (i.stalkMap x).hom).map
         (retraction ((modulesStalkFunctor P (i.base x)).map
-          ((Scheme.naiveCotangentComplex g).d (-1) 0))),
+          ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0))),
       by rw [← CategoryTheory.Functor.map_comp, IsSplitMono.id,
         CategoryTheory.Functor.map_id]⟩
   have hnat : ((ModuleCat.extendScalars (i.stalkMap x).hom).map
         ((modulesStalkFunctor P (i.base x)).map
-          ((Scheme.naiveCotangentComplex g).d (-1) 0))) ≫
-      ((pullbackStalkIso i x).app ((Scheme.naiveCotangentComplex g).X 0)).hom =
-      ((pullbackStalkIso i x).app ((Scheme.naiveCotangentComplex g).X (-1))).hom ≫
+          ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0))) ≫
+      ((pullbackStalkIso i x).app ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).X 0)).hom =
+      ((pullbackStalkIso i x).app ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).X (-1))).hom ≫
       (modulesStalkFunctor X x).map
-        ((Scheme.Modules.pullback i).map ((Scheme.naiveCotangentComplex g).d (-1) 0)) :=
+        ((Scheme.Modules.pullback i).map ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0)) :=
     (pullbackStalkIso i x).hom.naturality _
-  rw [← Iso.inv_hom_id_assoc ((pullbackStalkIso i x).app ((Scheme.naiveCotangentComplex g).X (-1)))
+  rw [← Iso.inv_hom_id_assoc ((pullbackStalkIso i x).app ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).X (-1)))
     ((modulesStalkFunctor X x).map _), ← hnat]
   infer_instance
 
@@ -320,7 +320,7 @@ theorem exactAt_negOne_modulePullbackNaiveCotangentComplex
       ((ModuleCat.mono_iff_injective
         ((modulesStalkFunctor X x).map
           ((Scheme.Modules.pullback i).map
-            ((Scheme.naiveCotangentComplex g).d (-1) 0)))).mp
+            ((AlgebraicGeometry.Scheme.naiveCotangentComplex g).d (-1) 0)))).mp
         (mono_modulesStalkFunctor_map_pullback_naiveCotangentComplex_d i g hg x))
 
 /-- **The pullback step of [Stacks Project, Tag 0FV4]: the vanishing `H^{-1}(i^*NL_{P/Y}) = 0`.**
@@ -347,7 +347,7 @@ theorem isZero_homology_negOne_modulePullbackNaiveCotangentComplex
 `g`, placed in degree `0`. -/
 noncomputable abbrev pullbackDifferentialsSingle : CochainComplex X.Modules ℤ :=
   (HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials g))
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
 
 /-- The canonical chain map `i^*NL_{P/Y} ⟶ i^*Ω_{P/Y}[0]`.  In degree `0` it is the canonical
 surjection of `(i^*NL_{P/Y})^0` onto `H^0(i^*NL_{P/Y})`, read in `i^*Ω_{P/Y}` through the clause

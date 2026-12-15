@@ -102,25 +102,25 @@ variable {R : Type t} [CommRing R] {E : Type s} [AddCommGroup E] [Module R E]
 
 /-- **The iterate of the ring-level contractions** by the entries of a tuple of linear forms, from
 the `n`-th exterior power to the zeroth, contracting by the first entry first. -/
-def tupleD : (n : ℕ) → (Fin n → Module.Dual R E) → ((⋀[R]^n E) →ₗ[R] ⋀[R]^0 E)
+def _root_.Stacks.Koszul.tupleD : (n : ℕ) → (Fin n → Module.Dual R E) → ((⋀[R]^n E) →ₗ[R] ⋀[R]^0 E)
   | 0 => fun _ => LinearMap.id
-  | n + 1 => fun f => (tupleD n fun k => f k.succ).comp (Koszul.d (f 0) n)
+  | n + 1 => fun f => (Stacks.Koszul.tupleD n fun k => f k.succ).comp (Stacks.Koszul.d (f 0) n)
 
 /-- The iterate of the contractions by the empty tuple is the identity of `⋀⁰ E`. -/
 @[simp]
-theorem tupleD_zero (f : Fin 0 → Module.Dual R E) :
-    tupleD 0 f = (LinearMap.id : (⋀[R]^0 E) →ₗ[R] ⋀[R]^0 E) := rfl
+theorem _root_.Stacks.Koszul.tupleD_zero (f : Fin 0 → Module.Dual R E) :
+    Stacks.Koszul.tupleD 0 f = (LinearMap.id : (⋀[R]^0 E) →ₗ[R] ⋀[R]^0 E) := rfl
 
 /-- The iterate of the contractions by a tuple of length `n + 1` is contraction by its first entry
 followed by the iterate of the contractions by the remaining entries. -/
 @[simp]
-theorem tupleD_succ (n : ℕ) (f : Fin (n + 1) → Module.Dual R E) :
-    tupleD (n + 1) f = (tupleD n fun k => f k.succ).comp (Koszul.d (f 0) n) := rfl
+theorem _root_.Stacks.Koszul.tupleD_succ (n : ℕ) (f : Fin (n + 1) → Module.Dual R E) :
+    Stacks.Koszul.tupleD (n + 1) f = (Stacks.Koszul.tupleD n fun k => f k.succ).comp (Stacks.Koszul.d (f 0) n) := rfl
 
 /-- Evaluated at `y`, the iterate of the contractions by a tuple of length `n + 1` is the iterate
 by the remaining entries applied to the contraction of `y` by the first entry. -/
-theorem tupleD_succ_apply (n : ℕ) (f : Fin (n + 1) → Module.Dual R E) (y : ⋀[R]^(n + 1) E) :
-    tupleD (n + 1) f y = tupleD n (fun k => f k.succ) (Koszul.d (f 0) n y) := rfl
+theorem _root_.Stacks.Koszul.tupleD_succ_apply (n : ℕ) (f : Fin (n + 1) → Module.Dual R E) (y : ⋀[R]^(n + 1) E) :
+    Stacks.Koszul.tupleD (n + 1) f y = Stacks.Koszul.tupleD n (fun k => f k.succ) (Stacks.Koszul.d (f 0) n y) := rfl
 
 /-- **The iterate of the ring-level contractions computes the duality pairing.** Its degree-zero
 coefficient, read off by the augmentation of the exterior algebra, is the linear form
@@ -129,15 +129,15 @@ coefficient, read off by the augmentation of the exterior algebra, is the linear
 The induction is on the arity: for the empty tuple both sides are the degree-zero coefficient of
 the argument, and one more contraction on the left is one more entry at the head of the list on the
 right. -/
-theorem listContractionDual_eq_tupleD (n : ℕ) (f : Fin n → Module.Dual R E) (y : ⋀[R]^n E) :
-    listContractionDual n (List.ofFn f) y =
-      ExteriorAlgebra.algebraMapInv ((tupleD n f y : ⋀[R]^0 E) : ExteriorAlgebra R E) := by
+theorem _root_.Stacks.Koszul.listContractionDual_eq_tupleD (n : ℕ) (f : Fin n → Module.Dual R E) (y : ⋀[R]^n E) :
+    Stacks.Koszul.listContractionDual n (List.ofFn f) y =
+      ExteriorAlgebra.algebraMapInv ((Stacks.Koszul.tupleD n f y : ⋀[R]^0 E) : ExteriorAlgebra R E) := by
   induction n with
-  | zero => rw [List.ofFn_zero, listContractionDual_apply, listContraction_nil]; rfl
+  | zero => rw [List.ofFn_zero, Stacks.Koszul.listContractionDual_apply, Stacks.Koszul.listContraction_nil]; rfl
   | succ n ih =>
-    rw [List.ofFn_succ, listContractionDual_apply, listContraction_cons_apply,
-      tupleD_succ_apply, ← ih (fun k => f k.succ) (Koszul.d (f 0) n y),
-      listContractionDual_apply, d_apply_coe]
+    rw [List.ofFn_succ, Stacks.Koszul.listContractionDual_apply, Stacks.Koszul.listContraction_cons_apply,
+      Stacks.Koszul.tupleD_succ_apply, ← ih (fun k => f k.succ) (Stacks.Koszul.d (f 0) n y),
+      Stacks.Koszul.listContractionDual_apply, Stacks.Koszul.d_apply_coe]
 
 end Tuple
 
@@ -187,23 +187,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
-  (A : TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := toRingCat J Osharp) ι))
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι))
 
 /-- **The `i`-fold composite of coordinate contractions**, `⋀ⁱ(F) ⟶ ⋀⁰(F)`, contracting by the
 first entry of the tuple first. -/
-def tupleCoordKoszulD : (i : ℕ) → (Fin i → ι) → (A.exteriorPower i ⟶ A.exteriorPower 0)
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tupleCoordKoszulD : (i : ℕ) → (Fin i → ι) → (A.exteriorPower i ⟶ A.exteriorPower 0)
   | 0 => fun _ => 𝟙 (A.exteriorPower 0)
-  | i + 1 => fun f => A.coordKoszulDNat (f 0) i ≫ tupleCoordKoszulD i fun k => f k.succ
+  | i + 1 => fun f => A.coordKoszulDNat (f 0) i ≫ Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tupleCoordKoszulD i fun k => f k.succ
 
 /-- The composite of coordinate contractions by the empty tuple is the identity of `⋀⁰(F)`. -/
 @[simp]
-theorem tupleCoordKoszulD_zero (f : Fin 0 → ι) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tupleCoordKoszulD_zero (f : Fin 0 → ι) :
     A.tupleCoordKoszulD 0 f = 𝟙 (A.exteriorPower 0) := rfl
 
 /-- The composite of coordinate contractions by a tuple of length `i + 1` is the contraction by its
 first entry followed by the composite of the contractions by the remaining entries. -/
 @[simp]
-theorem tupleCoordKoszulD_succ (i : ℕ) (f : Fin (i + 1) → ι) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tupleCoordKoszulD_succ (i : ℕ) (f : Fin (i + 1) → ι) :
     A.tupleCoordKoszulD (i + 1) f =
       A.coordKoszulDNat (f 0) i ≫ A.tupleCoordKoszulD i fun k => f k.succ := rfl
 
@@ -219,7 +219,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
   [HasSheafify (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology ↥X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {r : ℕ}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (Stacks.RegularSequence.koszulFreeSheaf Osharp r))
 
 /-- **The `i`-fold composite of coordinate contractions at a stalk is the iterate of the
@@ -230,12 +230,12 @@ with `⋀ⁿ_{O_x}((O_x)ʳ)`, the map that `δ_{j₀} ∘ ⋯ ∘ δ_{j_{i-1}}` 
 The induction is on `i`: the empty composite is the identity on both sides, and a composite of
 length `i + 1` is the single contraction `δ_{j₀}`, which at a stalk is contraction by `pr_{j₀}` by
 `exteriorKoszulStalkEquiv_stalkLin_coordKoszulD`, followed by the composite of length `i`. -/
-theorem exteriorKoszulStalkEquiv_stalkLin_tupleCoordKoszulD (i : ℕ) (f : Fin i → Fin r)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorKoszulStalkEquiv_stalkLin_tupleCoordKoszulD (i : ℕ) (f : Fin i → Fin r)
     (x : ↥X) (m : ↑(TopCat.Presheaf.stalk (A.exteriorPower i).val.presheaf x)) :
     Stacks.SheafOfModules.exteriorKoszulStalkEquiv A 0 x
         (Stacks.RegularSequence.stalkLin
           (A.tupleCoordKoszulD i fun k => ULift.up (f k)).val x m) =
-      Koszul.tupleD i
+      Stacks.Koszul.tupleD i
         (fun k => (LinearMap.proj (f k) :
           Module.Dual ↑(TopCat.Presheaf.stalk Osharp.obj x)
             (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x))))
@@ -243,7 +243,7 @@ theorem exteriorKoszulStalkEquiv_stalkLin_tupleCoordKoszulD (i : ℕ) (f : Fin i
   induction i with
   | zero =>
     rw [A.tupleCoordKoszulD_zero, SheafOfModules.id_val,
-      Stacks.RegularSequence.stalkLin_id, Koszul.tupleD_zero, LinearMap.id_apply]
+      Stacks.RegularSequence.stalkLin_id, Stacks.Koszul.tupleD_zero, LinearMap.id_apply]
   | succ i ih =>
     have hone := A.exteriorKoszulStalkEquiv_stalkLin_coordKoszulD (f 0) i x m
     refine Eq.trans (congrArg
@@ -262,7 +262,7 @@ theorem exteriorKoszulStalkEquiv_stalkLin_tupleCoordKoszulD (i : ℕ) (f : Fin i
     exact congrArg
       (fun z : ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^i
           (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x)) =>
-        Koszul.tupleD i
+        Stacks.Koszul.tupleD i
           (fun k => (LinearMap.proj (f k.succ) :
             Module.Dual ↑(TopCat.Presheaf.stalk Osharp.obj x)
               (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x)))) z)
@@ -276,9 +276,9 @@ identifies with `exteriorPower.pairingDual` on the wedge of those projections.
 
 `Koszul.bijective_of_listContractionDual` therefore applies to any linear map out of
 `⋀ⁱ(((O_x)ʳ)^∨)` agreeing with this form on wedges, and gives its bijectivity. -/
-theorem listContractionDual_exteriorKoszulStalkEquiv (i : ℕ) (f : Fin i → Fin r) (x : ↥X)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.listContractionDual_exteriorKoszulStalkEquiv (i : ℕ) (f : Fin i → Fin r) (x : ↥X)
     (m : ↑(TopCat.Presheaf.stalk (A.exteriorPower i).val.presheaf x)) :
-    Koszul.listContractionDual i
+    Stacks.Koszul.listContractionDual i
         (List.ofFn fun k => (LinearMap.proj (f k) :
           Module.Dual ↑(TopCat.Presheaf.stalk Osharp.obj x)
             (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x))))
@@ -291,7 +291,7 @@ theorem listContractionDual_exteriorKoszulStalkEquiv (i : ℕ) (f : Fin i → Fi
             (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x))) :
           ExteriorAlgebra ↑(TopCat.Presheaf.stalk Osharp.obj x)
             (Fin r → ↑(TopCat.Presheaf.stalk Osharp.obj x))) := by
-  rw [Koszul.listContractionDual_eq_tupleD,
+  rw [Stacks.Koszul.listContractionDual_eq_tupleD,
     A.exteriorKoszulStalkEquiv_stalkLin_tupleCoordKoszulD i f x m]
 
 end Stalk
@@ -312,9 +312,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J
-    (SheafOfModules.free (R := toRingCat J Osharp) ι)}
-  {g : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶
-    SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A g)
+    (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)}
+  {g : SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A g)
 
 /-- **The coordinate contraction between the terms of adjacent nonnegative degrees** of the Koszul
 chain complex, `δⱼ : K_{n+1} ⟶ K_n`. -/

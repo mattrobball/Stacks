@@ -93,7 +93,7 @@ theorem relativeDimension_pullback_fst_projectiveCompletionProj :
 
 /-- The open `V' = q⁻¹(V)` of `E' = X' ×_X E`, the base change of the complement `V` of the
 divisor at infinity. -/
-abbrev complementOpenBaseChange : (pullback g (projectiveCompletionProj 𝒞)).Opens :=
+abbrev complementOpenBaseChange : (Limits.pullback g (projectiveCompletionProj 𝒞)).Opens :=
   pullback.snd g (projectiveCompletionProj 𝒞) ⁻¹ᵁ complementOpen 𝒞
 
 omit [LocallyOfFiniteType g] [Flat (projectiveCompletionProj 𝒞)] in
@@ -114,7 +114,7 @@ def pullbackKoszulModuleIso :
     (Scheme.Modules.pullback (pullback.snd g (projectiveCompletionProj 𝒞))).obj
         (koszulModule 𝒞) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor
-          (pullback g (projectiveCompletionProj 𝒞)).sheaf).obj
+          (Limits.pullback g (projectiveCompletionProj 𝒞)).sheaf).obj
         ((Scheme.Modules.pullback (pullback.fst g (projectiveCompletionProj 𝒞))).obj
           ((Scheme.Modules.pullback g).obj 𝒞))).obj
         (dualSheaf ((Scheme.Modules.pullback (pullback.snd g (projectiveCompletionProj 𝒞))).obj
@@ -143,13 +143,13 @@ omit [LocallyOfFiniteType g] [Flat (projectiveCompletionProj 𝒞)]
 /-- **The base change of the divisor at infinity is the complement of `V'`**: the zero scheme of
 the pulled-back section `q^*s` of `q^*𝒪_E(1)` is `q⁻¹(Z(s))` (Stacks 0B6Y). -/
 theorem range_zeroScheme_pullback_infinityTwistSection :
-    Set.range (Stacks.Divisors.zeroScheme (pullback g (projectiveCompletionProj 𝒞))
+    Set.range (Stacks.Divisors.zeroScheme (Limits.pullback g (projectiveCompletionProj 𝒞))
       ((Scheme.Modules.pullback (pullback.snd g (projectiveCompletionProj 𝒞))).obj
         (bundleTwist (completionModule 𝒞)))
-      (pullbackGlobalSections (pullback.snd g (projectiveCompletionProj 𝒞))
+      (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g (projectiveCompletionProj 𝒞))
         (bundleTwist (completionModule 𝒞)) (infinityTwistSection 𝒞))).subschemeι.base =
       (Set.range (complementOpenBaseChange g 𝒞).ι.base)ᶜ :=
-  (congrArg (fun I : (pullback g (projectiveCompletionProj 𝒞)).IdealSheafData ↦
+  (congrArg (fun I : (Limits.pullback g (projectiveCompletionProj 𝒞)).IdealSheafData ↦
     Set.range I.subschemeι.base) (Stacks.Divisors.zeroScheme_pullback _
       (bundleTwist (completionModule 𝒞)) (infinityTwistSection 𝒞))).trans
     (range_comap_subschemeι_eq_compl _ _ _ (range_infinityDivisor_eq_compl 𝒞))
@@ -160,13 +160,13 @@ omit [LocallyOfFiniteType g] [Flat (projectiveCompletionProj 𝒞)]
 forward from the zero scheme of `q^*s` (Stacks 02T9), which is the complement of `V'`
 (Stacks 02RX). -/
 theorem restrict_complementOpenBaseChange_capOnChow
-    (sP : pullback g (projectiveCompletionProj 𝒞) ⟶ C.S) [LocallyOfFiniteType sP] (d : ℤ)
+    (sP : Limits.pullback g (projectiveCompletionProj 𝒞) ⟶ C.S) [LocallyOfFiniteType sP] (d : ℤ)
     (y : chowGroup C sP (d + 1)) :
     chowGroupOpensRestrictOfIsOpenImmersion C sP (complementOpenBaseChange g 𝒞) d
       ((invCap C sP ((Scheme.Modules.pullback (pullback.snd g (projectiveCompletionProj 𝒞))).obj
         (bundleTwist (completionModule 𝒞)))).capOnChow C sP d y) = 0 :=
   restrict_capOnChow_eq_zero_of_range_zeroScheme C sP _
-    (pullbackGlobalSections (pullback.snd g (projectiveCompletionProj 𝒞))
+    (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g (projectiveCompletionProj 𝒞))
       (bundleTwist (completionModule 𝒞)) (infinityTwistSection 𝒞)) _
     (range_zeroScheme_pullback_infinityTwistSection g 𝒞) d y
 

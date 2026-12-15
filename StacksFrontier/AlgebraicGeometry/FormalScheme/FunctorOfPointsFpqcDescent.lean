@@ -52,6 +52,7 @@ leaves to the reader.
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalRing
@@ -59,6 +60,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalR
 universe u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {C : Type*} [Category* C] {P : Cᵒᵖ ⥤ Type*}
 
@@ -67,21 +69,21 @@ a topology `K`. A compatible family of elements of `P` on a `K`-covering sieve `
 amalgamation as soon as it has one locally for `J`: when there is a `J`-covering sieve `R` such
 that for every `h ∈ R` the family pulled back along `h` has an amalgamation. -/
 theorem exists_isAmalgamation_of_locally {J K : GrothendieckTopology C}
-    (hJ : IsSheaf J P) (hK : IsSeparated K P) {X : C} {S : Sieve X} (hS : S ∈ K X)
-    {x : FamilyOfElements P S.arrows} (hx : x.Compatible) {R : Sieve X} (hR : R ∈ J X)
+    (hJ : Presieve.IsSheaf J P) (hK : Presieve.IsSeparated K P) {X : C} {S : Sieve X} (hS : S ∈ K X)
+    {x : Presieve.FamilyOfElements P S.arrows} (hx : x.Compatible) {R : Sieve X} (hR : R ∈ J X)
     (hloc : ∀ ⦃Y : C⦄ ⦃h : Y ⟶ X⦄, R h → ∃ t, (x.pullback h).IsAmalgamation t) :
     ∃ t, x.IsAmalgamation t := by
   choose t ht using hloc
-  let y : FamilyOfElements P R.arrows := fun _ _ hh => t hh
+  let y : Presieve.FamilyOfElements P R.arrows := fun _ _ hh => t hh
   have hy : y.Compatible := by
-    rw [compatible_iff_sieveCompatible]
+    rw [Presieve.compatible_iff_sieveCompatible]
     intro Y Z h k hh
     refine hK _ (K.pullback_stable (k ≫ h) hS) (x.pullback (k ≫ h)) _ _
       (ht (R.downward_closed hh k)) ?_
     intro W g hg
     rw [← Functor.map_comp_apply, ← op_comp]
     exact (ht hh (g ≫ k) (by simpa using hg)).trans
-      (by dsimp only [FamilyOfElements.pullback]; congr 1; simp)
+      (by dsimp only [Presieve.FamilyOfElements.pullback]; congr 1; simp)
   obtain ⟨u, hu, -⟩ := hJ R hR y hy
   refine ⟨u, fun Z s hs => ?_⟩
   refine (hJ _ (J.pullback_stable s hR)).isSeparatedFor.ext fun W k hk => ?_
@@ -89,11 +91,12 @@ theorem exists_isAmalgamation_of_locally {J K : GrothendieckTopology C}
     ← hx.to_sieveCompatible s k hs]
   have h1 := ht hk (𝟙 W) (by simpa using S.downward_closed hs k)
   rw [op_id, Functor.map_id_apply] at h1
-  exact h1.trans (by dsimp only [FamilyOfElements.pullback]; congr 1; simp)
+  exact h1.trans (by dsimp only [Presieve.FamilyOfElements.pullback]; congr 1; simp)
 
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Points of a formal spectrum descend along faithfully flat morphisms -/
 
@@ -106,7 +109,7 @@ variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 after the surjection `A → A/I`. -/
 theorem schemeToFormalScheme_map_comp_spfQuotientPointOn_injective {P : Ideal A → Prop}
     [IsWeakIdealSystem A P] (I₀ : SpfIndex A P)
-    (I : SpfIndex A P) {T : Scheme.{u}} {a b : T ⟶ Spec (spfQuotientOn A I)}
+    (I : SpfIndex A P) {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A I)}
     (h : (schemeToFormalScheme.map a).hom ≫ spfQuotientPointOn A I₀ I =
       (schemeToFormalScheme.map b).hom ≫ spfQuotientPointOn A I₀ I) : a = b := by
   have hgamma :
@@ -119,7 +122,7 @@ theorem schemeToFormalScheme_map_comp_spfQuotientPointOn_injective {P : Ideal A 
     have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk I.val)) :=
       ConcreteCategory.epi_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
-  exact ext_of_isAffine ((cancel_epi _).1 hgamma)
+  exact AlgebraicGeometry.ext_of_isAffine ((cancel_epi _).1 hgamma)
 
 /-- Two morphisms from a scheme to `Spec (A/I)` agree as soon as they induce the same point of
 `Spf A`: both are determined by the ring map they induce on global sections, and these agree
@@ -127,7 +130,7 @@ after the surjection `A → A/I`.
 
 The ideals-of-definition case of `schemeToFormalScheme_map_comp_spfQuotientPointOn_injective`. -/
 theorem schemeToFormalScheme_map_comp_spfQuotientPoint_injective (hA : IsPreAdmissible A)
-    (I : IdealsOfDefinition A) {T : Scheme.{u}} {a b : T ⟶ Spec (spfQuotient A I)}
+    (I : IdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}} {a b : T ⟶ AlgebraicGeometry.Spec (spfQuotient A I)}
     (h : (schemeToFormalScheme.map a).hom ≫ spfQuotientPoint A hA I =
       (schemeToFormalScheme.map b).hom ≫ spfQuotientPoint A hA I) : a = b :=
   schemeToFormalScheme_map_comp_spfQuotientPointOn_injective A (P := IsIdealOfDefinition)
@@ -136,7 +139,7 @@ theorem schemeToFormalScheme_map_comp_spfQuotientPoint_injective (hA : IsPreAdmi
 /-- The underlying morphism of `schemeToFormalScheme.map (f ≫ g)` is the composite of those of
 `schemeToFormalScheme.map f` and `schemeToFormalScheme.map g`. -/
 @[reassoc]
-theorem schemeToFormalScheme_map_comp_hom {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem schemeToFormalScheme_map_comp_hom {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (schemeToFormalScheme.map (f ≫ g)).hom =
       (schemeToFormalScheme.map f).hom ≫ (schemeToFormalScheme.map g).hom :=
   (congrArg (fun m : schemeToFormalScheme.obj X ⟶ schemeToFormalScheme.obj Z => m.hom)
@@ -154,13 +157,13 @@ of schemes descend along fpqc coverings, the fpqc topology being subcanonical. T
 and the reduction to this one are
 `AlgebraicGeometry.isSheaf_fpqcTopology_formalSchemePoints_of_affine`. -/
 theorem isSheaf_fpqcTopology_formalSchemePoints_spfFormalScheme (hA : IsAdmissible A) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints (spfFormalScheme A hA)) := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints (spfFormalScheme A hA)) := by
   refine isSheaf_fpqcTopology_formalSchemePoints_of_exists_affine _
     fun {R S} φ hflat hsurj x hx => ?_
   rw [Presieve.FamilyOfElements.compatible_singleton_iff] at hx
   obtain ⟨I, a, ha⟩ := exists_factor_spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1)
-    (isIso_spfGammaHom A hA) (Spec S) (x _ ⟨⟩).hom
-  have hdesc : ∀ {Z : Scheme.{u}} (p₁ p₂ : Z ⟶ Spec S), p₁ ≫ Spec.map φ = p₂ ≫ Spec.map φ →
+    (isIso_spfGammaHom A hA) (AlgebraicGeometry.Spec S) (x _ ⟨⟩).hom
+  have hdesc : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (p₁ p₂ : Z ⟶ AlgebraicGeometry.Spec S), p₁ ≫ AlgebraicGeometry.Spec.map φ = p₂ ≫ AlgebraicGeometry.Spec.map φ →
       p₁ ≫ a = p₂ ≫ a := by
     intro Z p₁ p₂ hp
     refine schemeToFormalScheme_map_comp_spfQuotientPointOn_injective A
@@ -168,7 +171,7 @@ theorem isSheaf_fpqcTopology_formalSchemePoints_spfFormalScheme (hA : IsAdmissib
     have hxp : (schemeToFormalScheme.map p₁).hom ≫ (x _ ⟨⟩).hom =
         (schemeToFormalScheme.map p₂).hom ≫ (x _ ⟨⟩).hom :=
       congrArg InducedCategory.Hom.hom (hx p₁ p₂ hp)
-    have e : ∀ p : Z ⟶ Spec S, (schemeToFormalScheme.map (p ≫ a)).hom ≫
+    have e : ∀ p : Z ⟶ AlgebraicGeometry.Spec S, (schemeToFormalScheme.map (p ≫ a)).hom ≫
         spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) I =
           (schemeToFormalScheme.map p).hom ≫ (x _ ⟨⟩).hom := fun p =>
       (schemeToFormalScheme_map_comp_hom_assoc p a _).trans
@@ -176,16 +179,16 @@ theorem isSheaf_fpqcTopology_formalSchemePoints_spfFormalScheme (hA : IsAdmissib
     exact (e p₁).trans (hxp.trans (e p₂).symm)
   have := hsurj
   have hsheaf := ((GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-      (J := Scheme.fpqcTopology.{u}) (yoneda.obj (Spec (spfQuotientOn A I))))
-      _ (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) (Spec.map φ) hflat))
+      (J := AlgebraicGeometry.Scheme.fpqcTopology.{u}) (yoneda.obj (AlgebraicGeometry.Spec (spfQuotientOn A I))))
+      _ (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) (AlgebraicGeometry.Spec.map φ) hflat))
   rw [← Presieve.isSheafFor_iff_generate, Presieve.isSheafFor_singleton] at hsheaf
   obtain ⟨t, ht, -⟩ := hsheaf a hdesc
   refine ⟨ObjectProperty.homMk ((schemeToFormalScheme.map t).hom ≫
     spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) I), ?_⟩
-  have ht' : Spec.map φ ≫ t = a := ht
+  have ht' : AlgebraicGeometry.Spec.map φ ≫ t = a := ht
   refine (Presieve.FamilyOfElements.isAmalgamation_singleton_iff _ _ _).2 ?_
   refine InducedCategory.hom_ext ?_
-  exact (schemeToFormalScheme_map_comp_hom_assoc (Spec.map φ) t
+  exact (schemeToFormalScheme_map_comp_hom_assoc (AlgebraicGeometry.Spec.map φ) t
     (spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) I)).symm.trans (by rw [ht', ha])
 
 end Spf
@@ -200,20 +203,20 @@ is an fpqc sheaf by `AlgebraicGeometry.isSheaf_fpqcTopology_formalSchemePoints_s
 theorem exists_isAmalgamation_of_range_subset_chart {X : FormalScheme.{u}} (U : Opens X.obj)
     (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : IsAdmissible A) (χ : X.obj.restrict U ≅ spfLTRS A hA.1)
-    {T : Scheme.{u}} {S : Sieve T} (hS : S ∈ Scheme.fpqcTopology.{u} T)
+    {T : AlgebraicGeometry.Scheme.{u}} {S : Sieve T} (hS : S ∈ AlgebraicGeometry.Scheme.fpqcTopology.{u} T)
     {x : Presieve.FamilyOfElements (formalSchemePoints X) S.arrows} (hx : x.Compatible)
-    (hrange : ∀ ⦃Z : Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f),
+    (hrange : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f),
       Set.range (x f hf).hom.toHom.base ⊆ Set.range (X.obj.ofRestrict U).toHom.base) :
     ∃ t, x.IsAmalgamation t := by
   let ι : spfFormalScheme A hA ⟶ X := ObjectProperty.homMk (χ.inv ≫ X.obj.ofRestrict U)
   let y : Presieve.FamilyOfElements (formalSchemePoints (spfFormalScheme A hA)) S.arrows :=
     fun _ f hf => ObjectProperty.homMk (liftToRestrict U (x f hf).hom (hrange f hf) ≫ χ.hom)
-  have hyι : ∀ ⦃Z : Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f), y f hf ≫ ι = x f hf := fun Z f hf =>
+  have hyι : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (f : Z ⟶ T) (hf : S f), y f hf ≫ ι = x f hf := fun Z f hf =>
     InducedCategory.hom_ext (by
       change (liftToRestrict U (x f hf).hom (hrange f hf) ≫ χ.hom) ≫ χ.inv ≫ X.obj.ofRestrict U
         = (x f hf).hom
       rw [Category.assoc, Iso.hom_inv_id_assoc, liftToRestrict_comp_ofRestrict])
-  have hcancel : ∀ {W : Scheme.{u}} (a b : schemeToFormalScheme.obj W ⟶ spfFormalScheme A hA),
+  have hcancel : ∀ {W : AlgebraicGeometry.Scheme.{u}} (a b : schemeToFormalScheme.obj W ⟶ spfFormalScheme A hA),
       a ≫ ι = b ≫ ι → a = b := by
     intro W a b h
     have h' := congrArg (fun m : schemeToFormalScheme.obj W ⟶ X => m.hom) h
@@ -221,7 +224,7 @@ theorem exists_isAmalgamation_of_range_subset_chart {X : FormalScheme.{u}} (U : 
     have h'' : (a.hom ≫ χ.inv) ≫ X.obj.ofRestrict U = (b.hom ≫ χ.inv) ≫ X.obj.ofRestrict U :=
       (Category.assoc _ _ _).trans (h'.trans (Category.assoc _ _ _).symm)
     have hmono : Mono (X.obj.toPresheafedSpace.ofRestrict U.isOpenEmbedding) :=
-      PresheafedSpace.ofRestrict_mono _ _ _
+      AlgebraicGeometry.PresheafedSpace.ofRestrict_mono _ _ _
     have h2 : (a.hom ≫ χ.inv).toHom = (b.hom ≫ χ.inv).toHom :=
       (cancel_mono (X.obj.toPresheafedSpace.ofRestrict U.isOpenEmbedding)).1
         (congrArg LocallyTopologicallyRingedSpace.Hom.toHom h'')
@@ -244,16 +247,16 @@ theorem exists_isAmalgamation_of_range_subset_chart {X : FormalScheme.{u}} (U : 
 /-- The functor of points of a formal scheme `𝔛`, on the category of all schemes, satisfies the
 sheaf condition for fpqc coverings. -/
 theorem isSheaf_fpqcTopology_formalSchemePoints (X : FormalScheme.{u}) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) := by
   intro T S hS
   refine (isSeparated_fpqcTopology_formalSchemePoints X S hS).isSheafFor fun x hx => ?_
-  let z : Presieve.FamilyOfElements (continuousMapPresheaf (T := X.obj)) S.arrows :=
+  let z : Presieve.FamilyOfElements (AlgebraicGeometry.continuousMapPresheaf (T := X.obj)) S.arrows :=
     fun _ f hf => (x f hf).hom.toHom.base.hom
   have hz : z.Compatible := fun Y₁ Y₂ Z g₁ g₂ f₁ f₂ h₁ h₂ comm =>
     congrArg (fun m : schemeToFormalScheme.obj Z ⟶ X => m.hom.toHom.base.hom)
       (hx g₁ g₂ h₁ h₂ comm)
-  have hC : Presieve.IsSheaf Scheme.fpqcTopology.{u} (continuousMapPresheaf (T := X.obj)) :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_fpqcTopology_continuousMapPresheaf _)
+  have hC : Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (AlgebraicGeometry.continuousMapPresheaf (T := X.obj)) :=
+    (isSheaf_iff_isSheaf_of_type _ _).1 (AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf _)
   obtain ⟨(g : C(T, X.obj)), hg, -⟩ := hC S hS z hz
   choose U hxU A hlin hdata using X.property
   let V : T → T.Opens := fun p =>
@@ -262,14 +265,14 @@ theorem isSheaf_fpqcTopology_formalSchemePoints (X : FormalScheme.{u}) :
     Opens.ext (Set.eq_univ_iff_forall.2 fun p => by
       rw [Opens.coe_iSup]
       exact Set.mem_iUnion.2 ⟨p, hxU (g p)⟩)
-  refine Presieve.exists_isAmalgamation_of_locally (isSheaf_zariskiTopology_formalSchemePoints X)
+  refine CategoryTheory.Presieve.exists_isAmalgamation_of_locally (isSheaf_zariskiTopology_formalSchemePoints X)
     (isSeparated_fpqcTopology_formalSchemePoints X) hS hx
     (Precoverage.generate_mem_toGrothendieck (T.openCoverOfIsOpenCover V hV).mem₀) ?_
   rintro Y h ⟨W, k, _, ⟨p⟩, rfl⟩
   have := hlin (g p)
   refine exists_isAmalgamation_of_range_subset_chart (U (g p)) (A (g p)).α (hdata (g p)).1
     (ltrsIsoOfPresheafedSpaceIso (hdata (g p)).2.some)
-    (Scheme.fpqcTopology.pullback_stable _ hS) (hx.pullback _) ?_
+    (AlgebraicGeometry.Scheme.fpqcTopology.pullback_stable _ hS) (hx.pullback _) ?_
   rintro Z f hf _ ⟨w, rfl⟩
   refine ⟨⟨_, ?_⟩, rfl⟩
   have hw' : (x _ hf).hom.toHom.base w = g ((f ≫ k ≫ (T.openCoverOfIsOpenCover V hV).f p) w) :=
@@ -289,7 +292,7 @@ applies. -/
 @[stacks 0AI2]
 theorem isSheafFor_formalSchemeFunctorOfPoints {κ : Cardinal.{u}} (X : FormalScheme.{u})
     {T : (schemeCutoff κ).FullSubcategory} {R : Presieve T}
-    (covering : R ∈ Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
+    (covering : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}.comap (schemeCutoff κ).ι T) :
     Presieve.IsSheafFor ((formalSchemeFunctorOfPoints κ).obj X) R := by
   obtain ⟨J, S, u, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at covering
@@ -318,3 +321,4 @@ theorem isSheafFor_formalSchemeFunctorOfPoints {κ : Cardinal.{u}} (X : FormalSc
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,9 +60,10 @@ which is the same idiom as
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe u
 
@@ -134,3 +135,4 @@ local instance curriedTensorObjAdditive
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

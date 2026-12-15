@@ -28,9 +28,11 @@ finite sum `∑ aₙ γₙ (T j)` of divided powers of the new variable.
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -192,3 +194,4 @@ public theorem stage_insert_even_decomposition
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -85,17 +85,19 @@ unconditional form of 03GA supplying the instance from quasi-coherence of `F` al
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness of a ring homomorphism is unchanged by transporting its source along an equality of
 rings. -/
@@ -309,8 +311,8 @@ the base change at each geometric point of `X'`. -/
   is flat over the new target"]
 theorem isFlatOver_modulePullback {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X}
     {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y} (hpb : IsPullback g' f' f g)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
-    [((modulePullback B S hS g').obj F).IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
+    [(SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F))]
     (hF : IsFlatOver B S hS X.property f.hom F) :
     IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F) :=
   (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS f'
@@ -325,7 +327,7 @@ over `Y'`. -/
 theorem isFlatOver_modulePullback_of_hasLocalInverseImagePresentations
     {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (hpb : IsPullback g' f' f g) (hg' : HasLocalInverseImagePresentations B S hS g')
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hF : IsFlatOver B S hS X.property f.hom F) :
     IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F) :=
   have := hqc
@@ -335,3 +337,4 @@ theorem isFlatOver_modulePullback_of_hasLocalInverseImagePresentations
 end AlgebraicGeometry.Space
 
 end
+end Stacks

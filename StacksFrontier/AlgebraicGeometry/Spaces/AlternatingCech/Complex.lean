@@ -37,15 +37,17 @@ membership in the site, and surjectivity is not used by the definition: it is wh
 complex compute the cohomology of `F`, which is the content of Stacks 0725.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The differential `Hom(K^p, F) ⟶ Hom(K^{p+1}, F)` of the alternating Čech complex:
@@ -99,3 +101,4 @@ theorem alternatingCechComplex_d_apply (U : SpacesEtale B S hS X)
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

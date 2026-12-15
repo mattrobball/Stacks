@@ -44,13 +44,15 @@ of [Stacks Project, Tag 05ZS], for thickenings of finite order.
 * [Stacks Project, Tag 05ZS](https://stacks.math.columbia.edu/tag/05ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- In a cartesian square of presheaves of types, the range of the projection `P ⟶ Y` is the
 inverse image along `g : Y ⟶ Z` of the range of `f : X ⟶ Z`. -/
@@ -61,7 +63,7 @@ theorem range_snd_eq_preimage_range_of_isPullback {C : Type u} [Category.{v} C]
   ext U y
   exact Set.ext_iff.1 (Types.range_snd_of_isPullback (h.map ((evaluation _ _).obj U))) y
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base change of a finite-order thickening has range of finite order.** In a cartesian
 square of algebraic spaces over `S`, if the range of `f : F ⟶ H` is a thickening of finite order
@@ -108,8 +110,8 @@ theorem isRepresentable_of_isRepresentable_of_isFiniteOrderThickening
     isFiniteOrderThickening_preimage B S hS G (ObjectProperty.homMk W'.ι : W'sp ⟶ X') hG
   have e : (G.preimage W'.ι).toFunctor ≅ W.toFunctor := by
     rw [← hWW']
-    exact IsPullback.isoIsPullback _ _ (Subfunctor.isPullback_preimage W'.ι G)
-      (Subfunctor.isPullback_preimage G.ι W').flip
+    exact IsPullback.isoIsPullback _ _ (CategoryTheory.Subfunctor.isPullback_preimage W'.ι G)
+      (CategoryTheory.Subfunctor.isPullback_preimage G.ι W').flip
   have hWaff : IsAffineSpace B S hS W.toFunctor :=
     (isAffineSpace_yoneda B S hS V (isAffine_affineChart B S hS _ i)).of_iso
       (asIso (Subfunctor.toRange α))
@@ -147,17 +149,17 @@ theorem exists_etaleChart_lift_of_isFiniteOrderThickening {X X' : AlgebraicSpace
     (hn : IsFiniteOrderThickening B S hS X' (Subfunctor.range i.hom))
     {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj)
     (hpsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hpet : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p) :
     ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U'),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p' ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p' ∧
       IsPullback (yoneda.map k) p p' i.hom ∧
       Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k) := by
@@ -190,7 +192,7 @@ theorem exists_etaleChart_lift_of_isFiniteOrderThickening {X X' : AlgebraicSpace
     IsPullback.of_iso (AlgebraicSpaces.isPullback_hom B S hS sq) (Iso.refl _) eU.symm
       (Iso.refl _) (Iso.refl _) (by simp [hk0, top]) (by simp) (by simp [p']) (by simp)
   have hp'et : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p' :=
     V'.property _ eU.hom (presheaf_etale_of_iso B S hS eU)
   refine ⟨Functor.reprX V'.obj.left.obj, p', k, ?_, hp'et, sqP, ?_⟩
@@ -212,10 +214,11 @@ theorem exists_etaleChart_lift_of_isFiniteOrderThickening {X X' : AlgebraicSpace
       rw [Functor.map_preimage]
       infer_instance
     have : IsIso (yoneda.preimage φ.hom) := Yoneda.fullyFaithful.isIso_of_isIso_map _
-    have : Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hjsurj⟩
+    have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hjsurj⟩
     rw [hk, Functor.map_comp]
-    exact ⟨inferInstance, (inferInstance : Surjective (_ ≫ _)).surj⟩
+    exact ⟨inferInstance, (inferInstance : AlgebraicGeometry.Surjective (_ ≫ _)).surj⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

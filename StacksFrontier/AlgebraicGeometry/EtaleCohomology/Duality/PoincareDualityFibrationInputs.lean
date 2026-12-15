@@ -68,7 +68,7 @@ def CohomologicalDimensionInput : Prop :=
     [CompactSpace X] (n : ℕ), topologicalKrullDim X ≤ n →
     ∀ (F G : EtaleModules.{u, 0} (ZMod ℓ) X),
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) X.smallEtaleTopology F →
-      ∀ q : ℕ, 2 * n < q → Subsingleton (Ext F G q)
+      ∀ q : ℕ, 2 * n < q → Subsingleton (Abelian.Ext F G q)
 
 section Fibration
 
@@ -84,14 +84,14 @@ of `f` whose fibres have dimension at most one and `ν : R²f_!(f⁻¹ -) ≅ �
 (`Rf_* Λ ≅ R𝓗om(Rf_! Λ, Λ)[-2]` on global sections). -/
 def RelativeCurveDualityInput : Prop :=
   IsUnit (ℓ : k) → ∀ (U S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U ⟶ S) (e : ℕ)
-    [SmoothOfRelativeDimension e q] [IsAffine S], IsElementaryFibration f →
-    ∀ (jf : CompactificationOf (Over.mk f))
+    [SmoothOfRelativeDimension e q] [IsAffine S], AlgebraicGeometry.IsElementaryFibration f →
+    ∀ (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
       (hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ 1)
       (ν : etaleModuleInverseImage.{u, 0} (ZMod ℓ) f ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
         derivedLowerShriek.{u, 0} f jf (ZMod ℓ) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
           𝟭 (EtaleModules.{u, 0} (ZMod ℓ) S))
       (m : ℕ) (c : ℤ) (h₁ : -2 + (m : ℤ) = c),
-      Function.Bijective (fun y : Ext ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj
+      Function.Bijective (fun y : Abelian.Ext ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj
           (unitSheaf (X := S) ℓ)) ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj
             (unitSheaf (X := S) ℓ)) m =>
         ((Stacks.TopTruncationExt.extPlus y).map
@@ -104,8 +104,8 @@ any compactification `j_f` of `f`, `R⁰f_! Λ = 0` (the fibres are affine curve
 locally constant of finite type. -/
 def LowerShriekLowDegreeInput : Prop :=
   IsUnit (ℓ : k) → ∀ (U S : Scheme.{u}) (q : S ⟶ Spec (.of k)) (f : U ⟶ S) (e : ℕ)
-    [SmoothOfRelativeDimension e q] [IsAffine S], IsElementaryFibration f →
-    ∀ jf : CompactificationOf (Over.mk f),
+    [SmoothOfRelativeDimension e q] [IsAffine S], AlgebraicGeometry.IsElementaryFibration f →
+    ∀ jf : AlgebraicGeometry.CompactificationOf (Over.mk f),
       IsZero ((DerivedCategory.Plus.homologyFunctor _ 0).obj
         ((derivedLowerShriek.{u, 0} f jf (ZMod ℓ)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).obj (unitSheaf (X := S) ℓ))))) ∧
@@ -128,13 +128,13 @@ def LisseDualityOfUnitInput : Prop :=
   IsUnit (ℓ : k) → ∀ d : ℕ, UnitPoincareDualityUpTo ℓ k d →
     ∀ (S : Scheme.{u}) (q : S ⟶ Spec (.of k)) [SmoothOfRelativeDimension d q]
       [TopologicalSpace.NoetherianSpace S] [IrreducibleSpace S]
-      (jS : CompactificationOf (Over.mk q)), topologicalKrullDim jS.space ≤ d →
-      ∀ (τ : Ext (unitSheaf (X := jS.space) ℓ)
+      (jS : AlgebraicGeometry.CompactificationOf (Over.mk q)), topologicalKrullDim jS.space ≤ d →
+      ∀ (τ : Abelian.Ext (unitSheaf (X := jS.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj (unitSheaf (X := S) ℓ))
           (2 * d) →+ ZMod ℓ), Function.Injective τ →
       ∀ F : EtaleModules.{u, 0} (ZMod ℓ) S,
         Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod ℓ) S.smallEtaleTopology F →
-        Ext.IsDualityPerfect (unitSheaf (X := jS.space) ℓ)
+        CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jS.space) ℓ)
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj (unitSheaf (X := S) ℓ))
           (2 * d) τ ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jS.immersion).obj F)
 

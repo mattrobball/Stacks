@@ -121,9 +121,10 @@ carries naturality in both module variables and no composition law at all.
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
@@ -333,3 +334,4 @@ theorem isIso_moduleProjection_of_isCartesianDerivedModule
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

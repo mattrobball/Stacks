@@ -83,7 +83,7 @@ That is the datum the affine criterion consumes, and the generators are transpor
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction RingTheory.Sequence
+open _root_.Stacks.RingedSpaceModuleAdjunction RingTheory.Sequence
 open Stacks.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
@@ -199,7 +199,7 @@ private theorem isRegular_ker_of_isPerfectModule_of_free
     [Module.Free B M] [Module.Finite B M]
     (hsmul : ∀ (a : A) (m : M), a • m = f a • m)
     (c : M ≃ₗ[A] (RingHom.ker f).Cotangent) :
-    (RingHom.ker f).IsRegular := by
+    (Stacks.Ideal.IsRegular (RingHom.ker f)) := by
   let _ := f.toAlgebra
   have _ : Module.Finite A B :=
     Module.Finite.of_surjective (Algebra.linearMap A B) hf
@@ -218,7 +218,7 @@ private theorem isRegular_of_isPerfectModule_of_free
     {I : Ideal A} (hI : RingHom.ker f = I)
     (N : ModuleCat.{u} B) [Module.Free B N] [Module.Finite B N]
     (c : (ModuleCat.restrictScalars f).obj N ≅ ModuleCat.of A I.Cotangent) :
-    I.IsRegular := by
+    (Stacks.Ideal.IsRegular I) := by
   subst hI
   let _ : Module A N := ((ModuleCat.restrictScalars f).obj N).isModule
   exact isRegular_ker_of_isPerfectModule_of_free f hf hperf (M := N) (fun _ _ => rfl)
@@ -288,7 +288,7 @@ private theorem isRegular_ker_app_liftCoborder (i : X ⟶ Y) [IsImmersion i]
     (V : i.coborderRange.toScheme.Opens) (hV : IsAffineOpen V)
     (hfree : Module.Free Γ(X, i.liftCoborder ⁻¹ᵁ V) Γ(C, i.liftCoborder ⁻¹ᵁ V))
     (hfinite : Module.Finite Γ(X, i.liftCoborder ⁻¹ᵁ V) Γ(C, i.liftCoborder ⁻¹ᵁ V)) :
-    (RingHom.ker (i.liftCoborder.app V).hom).IsRegular := by
+    (Stacks.Ideal.IsRegular (RingHom.ker (i.liftCoborder.app V).hom)) := by
   have _ : IsNoetherianRing Γ(i.coborderRange.toScheme, V) :=
     IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   obtain ⟨I, e, he⟩ := Stacks.Conormal.exists_affineModel i.liftCoborder V hV
@@ -320,7 +320,7 @@ closed immersion takes basic opens to extended ideals by
 private theorem exists_generators_basicOpen {W Z : Scheme.{u}} (j : W ⟶ Z) [IsClosedImmersion j]
     (V : Z.Opens) (hV : IsAffineOpen V) (g : Γ(Z, V)) {r : ℕ}
     (fl : Fin r → Localization.Away g)
-    (hreg : IsRegular (Localization.Away g) (List.ofFn fl))
+    (hreg : RingTheory.Sequence.IsRegular (Localization.Away g) (List.ofFn fl))
     (hspan : (RingHom.ker (j.app V).hom).map (algebraMap Γ(Z, V) (Localization.Away g)) =
       Ideal.span (Set.range fl)) :
     ∃ gen : Fin r → Γ(Z, Z.basicOpen g),

@@ -66,7 +66,7 @@ private lemma map_id_comp_comp_id {C D : Type*} [Category C] [Category D] (G : C
 
 section Monoidal
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -81,17 +81,17 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **The site-presented pullback of sheaves of modules is monoidal for `sheafTensor`**:
 `pullbackModulesMonoidalSheafTensor` transported along the identification
 `pullbackModulesSiteIso` of the two pullbacks. -/
 @[instance_reducible]
 def pullbackToposMonoidal :
-    @Functor.Monoidal _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.O) f.pullbackTopos :=
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor Y.O
-  letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.O
+    @Functor.Monoidal _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O) f.pullbackTopos :=
+  letI := Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O
+  letI := Stacks.SheafOfModules.monoidalCategorySheafTensor X.O
   letI := pullbackModulesMonoidalSheafTensor (modulesHomOfSiteHom f hmos)
   Functor.Monoidal.transport (pullbackModulesSiteIso f hmos)
 
@@ -108,8 +108,8 @@ private theorem δ_idMonoidalStrictToSheafTensor
     (P Q : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     @Functor.OplaxMonoidal.δ _ _ (Stacks.SheafOfModules.Strict.monoidalCategory X.O.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O)) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _)
-      (_root_.SheafOfModules.idMonoidalStrictToSheafTensor X.O).toOplaxMonoidal P Q = 𝟙 _ :=
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _)
+      (Stacks.SheafOfModules.idMonoidalStrictToSheafTensor X.O).toOplaxMonoidal P Q = 𝟙 _ :=
   rfl
 
 end Monoidal
@@ -121,33 +121,33 @@ never declares them (with the same remaining binders as before), so instance sea
 global `Stacks.SheafOfModules.coefficientSheafification`, as the omitted variables did before. -/
 section MonoidalDelta
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **The tensorator of the site-presented pullback is the comparison of Stacks 03EL**: the oplax
 tensorator of `pullbackToposMonoidal` is `pullbackToposTensorMap`, the comparison out of which
 the identification of total tensor complexes behind Stacks 07A4 is built. -/
 theorem pullbackToposMonoidal_δ
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor Y.O
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor X.O
+    letI := Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O
+    letI := Stacks.SheafOfModules.monoidalCategorySheafTensor X.O
     letI := pullbackToposMonoidal f hmos
     Functor.OplaxMonoidal.δ f.pullbackTopos A B = pullbackToposTensorMap f hmos A B := by
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor Y.O
-  let := _root_.SheafOfModules.monoidalCategorySheafTensor X.O
+  let := Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O
+  let := Stacks.SheafOfModules.monoidalCategorySheafTensor X.O
   let := pullbackModulesMonoidalSheafTensor (modulesHomOfSiteHom f hmos)
   rw [pullbackToposMonoidal, Functor.Monoidal.transport_δ, pullbackToposTensorMap]
   refine congrArg (_ ≫ ·) (congrArg₂ (· ≫ ·) ?_ ?_)
   · change (modulesHomOfSiteHom f hmos).pullbackModules.map
-          (@Functor.OplaxMonoidal.δ _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+          (@Functor.OplaxMonoidal.δ _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
             (Stacks.SheafOfModules.Strict.monoidalCategory Y.O.obj
               (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf Y.O)) (𝟭 _)
             (@Functor.CoreMonoidal.toMonoidal _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory Y.O.obj
           (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf Y.O)) _
         (idCoreMonoidalSheafTensorToStrict Y.O)).toOplaxMonoidal A B) ≫
@@ -160,8 +160,8 @@ theorem pullbackToposMonoidal_δ
               (modulesHomOfSiteHom f hmos)).toOplaxMonoidal A B ≫
           @Functor.OplaxMonoidal.δ _ _ (Stacks.SheafOfModules.Strict.monoidalCategory X.O.obj
               (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O)) _ _
-            (_root_.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _)
-            (_root_.SheafOfModules.idMonoidalStrictToSheafTensor X.O).toOplaxMonoidal _ _) = _
+            (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _)
+            (Stacks.SheafOfModules.idMonoidalStrictToSheafTensor X.O).toOplaxMonoidal _ _) = _
     rw [δ_idMonoidalStrictToSheafTensor]
     exact map_id_comp_comp_id _ _ _
   · rfl

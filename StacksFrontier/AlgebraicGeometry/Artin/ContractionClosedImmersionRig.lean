@@ -41,15 +41,17 @@ quasi-compact morphisms commute with étale base change, Stacks 082Z).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Presheaves of types on the big fppf site have fibre products. -/
 theorem presheafHasPullback
@@ -194,3 +196,4 @@ theorem imageY_inf_compl
 end Image
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

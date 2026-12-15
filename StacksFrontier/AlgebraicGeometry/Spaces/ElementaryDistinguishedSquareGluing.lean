@@ -82,9 +82,10 @@ by `AlgebraicGeometry.Space.isOpenImmersion_of_isEtale_of_mono` (the open immers
 * [Stacks Project, Tag 08GM](https://stacks.math.columbia.edu/tag/08GM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -462,7 +463,7 @@ private def isColimit_of_disjoint_etaleCovering
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y) (hm : ∀ i, Mono (f i).hom)
     (hc : IsEtaleCovering B S hS (fun i => (X i).obj) (fun i => (f i).hom))
-    (hd : Pairwise fun i j => Disjoint
+    (hd : _root_.Pairwise fun i j => Disjoint
       (Set.range (pointsMap B S hS (X i).obj (f i).hom))
       (Set.range (pointsMap B S hS (X j).obj (f j).hom))) :
     IsColimit (Cofan.mk Y f) := by
@@ -481,7 +482,7 @@ private def isColimit_of_disjoint_etaleCovering
       rw [hp]
     · apply hom_ext_of_isEmpty_points B S hS
       refine ⟨fun x => ?_⟩
-      have hp := congrArg (fun k => pointsMap B S hS (pullback (f i).hom (f j).hom) k x)
+      have hp := congrArg (fun k => pointsMap B S hS (Limits.pullback (f i).hom (f j).hom) k x)
           (pullback.condition (f := (f i).hom) (g := (f j).hom))
       have e₁ := pointsMap_comp_apply B S hS (pullback.fst (f i).hom (f j).hom) (f i).hom x
       have e₂ := pointsMap_comp_apply B S hS (pullback.snd (f i).hom (f j).hom) (f j).hom x
@@ -547,7 +548,7 @@ private def isColimit_diagonal_openComplement
       by_cases hx : x ∈ Set.range (pointsMap B S hS A.obj δ.hom)
       · exact Set.mem_iUnion.mpr ⟨WalkingPair.left, hx⟩
       · exact Set.mem_iUnion.mpr ⟨WalkingPair.right, hpoints.symm ▸ hx⟩
-  have hdisj : Pairwise fun i j => Disjoint
+  have hdisj : _root_.Pairwise fun i j => Disjoint
       (Set.range (pointsMap B S hS (X i).obj (f i).hom))
       (Set.range (pointsMap B S hS (X j).obj (f j).hom)) := by
     intro i j hij
@@ -655,8 +656,8 @@ private theorem isEtale_of_open_coproduct {I : Type u}
     AlgebraicGeometry.Space.isOpenSubspace_range_of_isAlgebraicSpace B S hS (hA i) (ι i).hom (hι i)
   have hloc := coproduct_locallySurjective J A ι hc
   let k : (∐ fun i => (A i).obj) ⟶ (∐ fun i => (O i).toFunctor) :=
-    Sigma.desc fun i => Subfunctor.toRange (ι i).hom ≫ Sigma.ι (fun i => (O i).toFunctor) i
-  have hfac : k ≫ Sigma.desc (fun i => (O i).ι) = Sigma.desc (fun i => (ι i).hom) := by
+    Limits.Sigma.desc fun i => Subfunctor.toRange (ι i).hom ≫ Sigma.ι (fun i => (O i).toFunctor) i
+  have hfac : k ≫ Limits.Sigma.desc (fun i => (O i).ι) = Limits.Sigma.desc (fun i => (ι i).hom) := by
     apply Sigma.hom_ext
     intro i
     simp [k, O, Subfunctor.toRange_ι]
@@ -969,8 +970,8 @@ private theorem exists_sheafPushout_isAlgebraicSpace
     isAlgebraicSpace_finiteCoproduct B S hS (fun k => (RParts k).obj) hRParts
       R (Sigma.ι RParts) (coproductIsCoproduct RParts)
   let xs : ∀ a, XParts a ⟶ X := fun a => WalkingPair.casesOn a coprod.inl coprod.inr
-  let s : R ⟶ X := Sigma.desc (fun k => r₁ k.1 k.2 ≫ xs k.1)
-  let t : R ⟶ X := Sigma.desc (fun k => r₂ k.1 k.2 ≫ xs k.2)
+  let s : R ⟶ X := Limits.Sigma.desc (fun k => r₁ k.1 k.2 ≫ xs k.1)
+  let t : R ⟶ X := Limits.Sigma.desc (fun k => r₂ k.1 k.2 ≫ xs k.2)
   have hXc : IsColimit (Cofan.mk X xs) := by
     refine (coprodIsCoprod (E.obj U) (E.obj V)).ofIsoColimit (Cocone.ext (Iso.refl _) ?_)
     rintro ⟨a⟩
@@ -1275,3 +1276,4 @@ theorem isPullback_of_isPushout_of_isEtale_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

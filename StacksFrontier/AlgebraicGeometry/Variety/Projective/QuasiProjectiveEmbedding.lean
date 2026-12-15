@@ -27,11 +27,13 @@ This file records the embedding in the form the intersection chapter uses, with 
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-projective variety is an open subscheme of a closed subvariety of `𝐏(kᴺ⁺¹)`.** The
 structure morphism of a quasi-projective variety is H-quasi-projective (Tag 087S part (2), over
@@ -43,19 +45,19 @@ standard basis of `kᴺ⁺¹` identifies `ℙᴺ_k` with `𝐏(kᴺ⁺¹)` over 
 (`AlgebraicGeometry.basisProjectiveSpaceIso`). -/
 @[ega "II 5.3.3" "special case"]
 public theorem exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjectiveVariety
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IsQuasiProjectiveVariety k p] :
-    ∃ (N : ℕ) (Xb : Scheme.{u}) (iX : Xb ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k))
+    ∃ (N : ℕ) (Xb : AlgebraicGeometry.Scheme.{u}) (iX : Xb ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k))
       (j : X ⟶ Xb),
-      IsClosedImmersion iX ∧ IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) ∧
-        IsOpenImmersion j ∧
+      AlgebraicGeometry.IsClosedImmersion iX ∧ IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) ∧
+        AlgebraicGeometry.IsOpenImmersion j ∧
         j ≫ iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p ∧
         topologicalKrullDim Xb = topologicalKrullDim X ∧
         Module.finrank k (Fin (N + 1) → k) = N + 1 := by
   have hqp : IsQuasiProjective p := IsQuasiProjectiveVariety.isQuasiProjective
   obtain ⟨N, i, hi, hiqc, hip⟩ := isHQuasiProjective_of_isQuasiProjective p
-    (Stacks.Ample.unitModule (Spec (.of k)))
-    (Stacks.Ample.isAmple_unitModule_of_isAffine (Spec (.of k))) hqp
+    (Stacks.Ample.unitModule (AlgebraicGeometry.Spec (.of k)))
+    (Stacks.Ample.isAmple_unitModule_of_isAffine (AlgebraicGeometry.Spec (.of k))) hqp
   have := hi
   have := hiqc
   set g : X ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k) :=
@@ -64,16 +66,16 @@ public theorem exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjecti
     rw [hg, Category.assoc, basisProjectiveSpaceIso_hom_comp_toSpec, ← hip]
     rfl
   have : IsVariety k p := inferInstance
-  have : IsIntegral g.image := Stacks.Chow.isIntegral_image g
-  have : IsProper (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) :=
+  have : AlgebraicGeometry.IsIntegral g.image := Stacks.Chow.isIntegral_image g
+  have : AlgebraicGeometry.IsProper (projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) :=
     ProjectiveSpaceOfModule.isProper_projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)
   have hcomp : g.toImage ≫ g.imageι ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p := by
-    rw [← Category.assoc, Scheme.Hom.toImage_imageι, hgp]
-  have : IsLocallyNoetherian g.image := LocallyOfFiniteType.isLocallyNoetherian
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hgp]
+  have : AlgebraicGeometry.IsLocallyNoetherian g.image := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     (g.imageι ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
-  have : CompactSpace g.image := QuasiCompact.compactSpace_of_compactSpace
+  have : CompactSpace g.image := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     (g.imageι ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))
-  have : IsNoetherian g.image := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian g.image := ⟨⟩
   refine ⟨N, g.image, g.imageι, g.toImage, inferInstance, IsVariety.mk, inferInstance, hcomp,
     le_antisymm ?_ g.toImage.isOpenEmbedding.isInducing.topologicalKrullDim_le,
     Module.finrank_fin_fun k⟩
@@ -82,3 +84,4 @@ public theorem exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjecti
     g.toImage.denseRange
 
 end AlgebraicGeometry
+end Stacks

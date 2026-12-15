@@ -36,9 +36,10 @@ split the universes, which is what a base change of a scheme over `Spec A` needs
 forces `A` and `B` to share a universe while the fraction field is unconstrained.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -66,19 +67,20 @@ theorem isNagataRing_integralClosure {A : Type u} [CommRing A] [IsDomain A]
   exact IsNagataRing.of_finiteType hA
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a Nagata ring is a Nagata scheme.** Its whole space is an affine open whose
 ring of sections is isomorphic to the ring, and being Nagata is a local property of commutative
 rings, hence invariant under ring isomorphism. -/
 theorem isNagataScheme_spec_of_isNagataRing (R : Type u) [CommRing R] (hR : IsNagataRing R) :
-    IsNagataScheme (Spec (.of R)) := fun _ ↦
-  ⟨⟨⊤, isAffineOpen_top _⟩, Set.mem_univ _,
+    IsNagataScheme (AlgebraicGeometry.Spec (.of R)) := fun _ ↦
+  ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, Set.mem_univ _,
     CommRing.isNagataRing_propertyIsLocal.of_ringEquiv
-      (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv hR⟩
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv hR⟩
 
 /-- **A scheme locally of finite type over a Nagata ring is a Nagata scheme**, by Tag 035A. -/
-theorem isNagataScheme_of_isNagataRing {R : Type u} [CommRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (hR : IsNagataRing R) : IsNagataScheme X :=
+theorem isNagataScheme_of_isNagataRing {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (hR : IsNagataRing R) : IsNagataScheme X :=
   isNagataScheme_of_locallyOfFiniteType f (isNagataScheme_spec_of_isNagataRing R hR)
 
 /-- **The base change along an integral closure of a scheme locally of finite type over a Nagata
@@ -89,12 +91,13 @@ theorem isNagataScheme_pullback_integralClosure {A : Type u} [CommRing A] [IsDom
     (K : Type v) [Field K] [Algebra A K] [IsFractionRing A K]
     (L : Type u) [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
     [FiniteDimensional K L] (hA : IsNagataRing A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsNagataScheme (Limits.pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A L))))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (integralClosure A L))))) :=
   isNagataScheme_of_isNagataRing (Limits.pullback.snd f _)
     (isNagataRing_integralClosure K L hA)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -111,12 +111,12 @@ theorem preservesFiniteLimits_lan_op_smallEtaleBaseChange_module :
   have : PreservesColimitsOfSize.{u, u + 1}
       (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r, u, u + 1} Λ
-  have : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{max (u + 1) r}) :=
+  have : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{max (u + 1) r}) :=
     preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) r, max (u + 1) r, u, u + 1} _
   exact inferInstanceAs (PreservesColimitsOfShape
     (CostructuredArrow (smallEtaleBaseChange f).op Z)
     (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r} ⋙
-      forget AddCommGrpCat.{max (u + 1) r}))
+      CategoryTheory.forget AddCommGrpCat.{max (u + 1) r}))
 
 attribute [local instance] preservesFiniteLimits_lan_op_smallEtaleBaseChange_module
 

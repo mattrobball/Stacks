@@ -25,15 +25,17 @@ is isomorphic to `𝒪_E(-1)`.
 * [Stacks Project, Tag 0B5H](https://stacks.math.columbia.edu/tag/0B5H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-- In Situation [Stacks, Tag 0B4W] with `A` not regular and Gorenstein, so `ω_A ≅ A`, and with
 generating sections `G` of the pullback of `ω_X` to the exceptional curve `E` of the blowup of
@@ -42,20 +44,20 @@ theorem nonempty_exceptionalDualizingModule_iso_curveTwistSheaf
     (S : RationalSingularitySituation.{u}) (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : ωA ≅ ModuleCat.of S.A S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :
     Nonempty (exceptionalDualizingModule S.A ωX ≅ curveTwistSheaf S.A (-1)) := by
   obtain ⟨hG⟩ := nonempty_iso_structureModule_of_iso_self S hnot ωA hωA e ωX N G
   obtain ⟨h1⟩ := nonempty_exceptionalDualizingModule_iso_curveTwist S.A ωX
-  have hpull : (Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX ≅
+  have hpull : (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX ≅
       Scheme.unitModule (exceptionalCurve S.A) :=
-    (Scheme.Modules.pullback (exceptionalImmersion S.A)).mapIso hG ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).mapIso hG ≪≫
       Scheme.Modules.pullbackUnitIso (exceptionalImmersion S.A)
   have hm : Stacks.RelativeVeryAmple.tensorModules (exceptionalCurve S.A)
-        ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)
         (curveTwistSheaf S.A (-1)) ≅
       Stacks.RelativeVeryAmple.tensorModules (exceptionalCurve S.A)
         (Scheme.unitModule (exceptionalCurve S.A)) (curveTwistSheaf S.A (-1)) :=
@@ -76,3 +78,4 @@ theorem nonempty_exceptionalDualizingModule_iso_curveTwistSheaf
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

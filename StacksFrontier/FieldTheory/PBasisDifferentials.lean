@@ -118,11 +118,11 @@ section
 
 /- **Stacks 07P1.** A family is `p`-independent when its bounded monomials are linearly
 independent over the compositum of the base field and the `p`-th powers. -/
-add_to_stacks 07P1 "p-independent families" _root_.PIndependent
+add_to_stacks 07P1 "p-independent families" Stacks.PIndependent
 
 /- **Stacks 07P1.** A family is a `p`-basis when its bounded monomials form a basis over
 the compositum of the base field and the `p`-th powers. -/
-add_to_stacks 07P1 "p-bases" _root_.PBasis
+add_to_stacks 07P1 "p-bases" Stacks.PBasis
 
 end
 
@@ -134,9 +134,9 @@ section
 
 @[expose] public section
 
-private lemma compositumFrobenius_zmod
+private lemma _root_.Stacks.compositumFrobenius_zmod
     {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p] [Algebra (ZMod p) k] :
-    compositumFrobenius (ZMod p) k p = (frobenius k p).fieldRange := by
+    Stacks.compositumFrobenius (ZMod p) k p = (frobenius k p).fieldRange := by
   apply le_antisymm
   · apply Subfield.closure_le.mpr
     rintro a (⟨b, rfl⟩ | ⟨b, rfl⟩)
@@ -146,11 +146,11 @@ private lemma compositumFrobenius_zmod
   · rintro a ⟨b, rfl⟩
     exact Subfield.subset_closure (Or.inr ⟨b, rfl⟩)
 
-private theorem compositumFrobenius_eq_intermediateField
+private theorem _root_.Stacks.compositumFrobenius_eq_intermediateField
     {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [CharP K p]
     [Algebra (ZMod p) K] (S : IntermediateField (ZMod p) K)
     (hpow : (frobenius K p).fieldRange ≤ S.toSubfield) :
-    _root_.compositumFrobenius (↥S) K p = S.toSubfield := by
+    Stacks.compositumFrobenius (↥S) K p = S.toSubfield := by
   apply le_antisymm
   · change Subfield.closure
       (((algebraMap (↥S) K).range : Set K) ∪ {a : K | ∃ b : K, a = b ^ p}) ≤ _
@@ -162,7 +162,7 @@ private theorem compositumFrobenius_eq_intermediateField
 
 /-- A linear combination that is independent over a larger subfield has no nonzero
 coefficients over a smaller subfield. -/
-private theorem coefficients_eq_zero_of_linearIndependent
+private theorem _root_.Stacks.coefficients_eq_zero_of_linearIndependent
     {K : Type*} [Field K] {S T : Subfield K} (hST : S ≤ T)
     {n : ℕ} (m : Fin n → K) (hli : LinearIndependent T m)
     (c : Fin n → S)
@@ -177,23 +177,23 @@ private theorem coefficients_eq_zero_of_linearIndependent
   simpa using congrArg Subtype.val (hzero j)
 
 /-- The basis of differentials associated to a `p`-basis. -/
-private noncomputable def differentialBasis
+private noncomputable def _root_.Stacks.differentialBasis
     {p : ℕ} [Fact p.Prime] {k K : Type*} [Field k] [Field K] [Algebra k K]
-    [CharP K p] {I : Type*} (x : I → K) (hx : _root_.PBasis k x p) :
+    [CharP K p] {I : Type*} (x : I → K) (hx : Stacks.PBasis k x p) :
     Module.Basis I K (KaehlerDifferential k K) :=
-  let h := _root_.pBasis_differentials_basis x p hx
+  let h := Stacks.pBasis_differentials_basis x p hx
   Module.Basis.mk h.1 h.2
 
-private theorem differentialBasis_apply
+private theorem _root_.Stacks.differentialBasis_apply
     {p : ℕ} [Fact p.Prime] {k K : Type*} [Field k] [Field K] [Algebra k K]
-    [CharP K p] {I : Type*} (x : I → K) (hx : _root_.PBasis k x p) (i : I) :
-    differentialBasis x hx i = KaehlerDifferential.D k K (x i) := by
-  unfold differentialBasis
+    [CharP K p] {I : Type*} (x : I → K) (hx : Stacks.PBasis k x p) (i : I) :
+    Stacks.differentialBasis x hx i = KaehlerDifferential.D k K (x i) := by
+  unfold Stacks.differentialBasis
   exact Module.Basis.mk_apply _ _ _
 
 /-- Over the `p`-th powers, a directed family of subfields containing them with intersection the
 `p`-th powers becomes a directed family of intermediate fields with trivial intersection. -/
-private theorem exists_intermediateField_frobenius_bot
+private theorem _root_.Stacks.exists_intermediateField_frobenius_bot
     {p : ℕ} [Fact p.Prime] {K : Type*} [Field K] [CharP K p] [Algebra (ZMod p) K]
     {A : Type*} (Kα : A → IntermediateField (ZMod p) K)
     (hpow : ∀ a, (frobenius K p).fieldRange ≤ (Kα a).toSubfield)
@@ -218,25 +218,25 @@ private theorem exists_intermediateField_frobenius_bot
     exact ⟨c, fun z hz => ⟨(hc hz).1, (hc hz).2⟩⟩
 
 /-- Extend a bounded exponent along an embedding of index types by zero. -/
-private noncomputable def embDomainExp {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J)
-    (e : _root_.BoundedExp I p) : _root_.BoundedExp J p :=
+private noncomputable def _root_.Stacks.embDomainExp {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J)
+    (e : Stacks.BoundedExp I p) : Stacks.BoundedExp J p :=
   ⟨Finsupp.embDomain emb e.val, fun j => by
     rw [Finsupp.embDomain_apply]
     split
     · exact e.property _
     · exact hp⟩
 
-private theorem embDomainExp_injective {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J) :
-    Function.Injective (embDomainExp hp emb) := fun _ _ he =>
+private theorem _root_.Stacks.embDomainExp_injective {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J) :
+    Function.Injective (Stacks.embDomainExp hp emb) := fun _ _ he =>
   Subtype.ext (Finsupp.embDomain_injective emb (congrArg Subtype.val he))
 
-private theorem monomialFamily_embDomainExp {I J M : Type*} [CommMonoid M] {p : ℕ}
-    (x : J → M) (hp : 0 < p) (emb : I ↪ J) (e : _root_.BoundedExp I p) :
-    _root_.monomialFamily x p (embDomainExp hp emb e) =
-      _root_.monomialFamily (fun i => x (emb i)) p e := by
-  simp [_root_.monomialFamily, _root_.monomialPow, embDomainExp, Finsupp.prod_embDomain]
+private theorem _root_.Stacks.monomialFamily_embDomainExp {I J M : Type*} [CommMonoid M] {p : ℕ}
+    (x : J → M) (hp : 0 < p) (emb : I ↪ J) (e : Stacks.BoundedExp I p) :
+    Stacks.Root.monomialFamily x p (Stacks.embDomainExp hp emb e) =
+      Stacks.Root.monomialFamily (fun i => x (emb i)) p e := by
+  simp [Stacks.Root.monomialFamily, Stacks.monomialPow, Stacks.embDomainExp, Finsupp.prod_embDomain]
 
-private theorem differential_intersection
+private theorem _root_.Stacks.differential_intersection
     {p : ℕ} [hp : Fact p.Prime] {K : Type*} [Field K] [CharP K p]
     [Algebra (ZMod p) K] {A : Type*} [Nonempty A]
     (Kα : A → IntermediateField (ZMod p) K)
@@ -248,12 +248,12 @@ private theorem differential_intersection
   let F : Type _ := ↥((frobenius K p).fieldRange)
   let : Field F := inferInstance
   let : Algebra F K := inferInstance
-  obtain ⟨G, hGeq, hinfG, hdirG⟩ := exists_intermediateField_frobenius_bot Kα hpow hiInf hdir
-  obtain ⟨S, hPB⟩ := _root_.exists_pBasis (k := ZMod p) (K := K) p
+  obtain ⟨G, hGeq, hinfG, hdirG⟩ := Stacks.exists_intermediateField_frobenius_bot Kα hpow hiInf hdir
+  obtain ⟨S, hPB⟩ := Stacks.exists_pBasis (k := ZMod p) (K := K) p
   let x : S → K := fun i => i.val
   let d : S → KaehlerDifferential (ZMod p) K :=
     fun i => KaehlerDifferential.D (ZMod p) K (x i)
-  let b : Module.Basis S K (KaehlerDifferential (ZMod p) K) := differentialBasis x hPB
+  let b : Module.Basis S K (KaehlerDifferential (ZMod p) K) := Stacks.differentialBasis x hPB
   apply le_antisymm
   · intro η hη
     by_contra hηne
@@ -268,19 +268,19 @@ private theorem differential_intersection
     have hrepr : Finsupp.linearCombination K d coeff = η := by
       have hd : d = b := by
         funext i
-        exact (differentialBasis_apply x hPB i).symm
+        exact (Stacks.differentialBasis_apply x hPB i).symm
       rw [hd]
       exact b.linearCombination_repr η
     let emb : I ↪ S := ⟨Subtype.val, Subtype.val_injective⟩
-    have hmonoI : LinearIndependent (_root_.compositumFrobenius (ZMod p) K p)
-        (_root_.monomialFamily xI p) := by
-      rw [show _root_.monomialFamily xI p =
-          _root_.monomialFamily x p ∘ embDomainExp hp.out.pos emb from
-        funext fun e => (monomialFamily_embDomainExp x hp.out.pos emb e).symm]
-      exact hPB.1.comp _ (embDomainExp_injective hp.out.pos emb)
-    have hFle : (frobenius K p).fieldRange ≤ _root_.compositumFrobenius (ZMod p) K p :=
-      compositumFrobenius_zmod.ge
-    let E := _root_.BoundedExp I p
+    have hmonoI : LinearIndependent (Stacks.compositumFrobenius (ZMod p) K p)
+        (Stacks.Root.monomialFamily xI p) := by
+      rw [show Stacks.Root.monomialFamily xI p =
+          Stacks.Root.monomialFamily x p ∘ Stacks.embDomainExp hp.out.pos emb from
+        funext fun e => (Stacks.monomialFamily_embDomainExp x hp.out.pos emb e).symm]
+      exact hPB.1.comp _ (Stacks.embDomainExp_injective hp.out.pos emb)
+    have hFle : (frobenius K p).fieldRange ≤ Stacks.compositumFrobenius (ZMod p) K p :=
+      Stacks.compositumFrobenius_zmod.ge
+    let E := Stacks.BoundedExp I p
     let expAsFun : E → (I → Fin p) := fun e i => ⟨e.val i, e.property i⟩
     have hexpAsFun : Function.Injective expAsFun := by
       intro e e' he
@@ -290,20 +290,20 @@ private theorem differential_intersection
     let : Finite E := Finite.of_injective expAsFun hexpAsFun
     let : Fintype E := Fintype.ofFinite E
     let n := Fintype.card E
-    let e : Fin n ≃ _root_.BoundedExp I p := (Fintype.equivFin _).symm
-    let m : Fin n → K := fun j => _root_.monomialFamily xI p (e j)
+    let e : Fin n ≃ Stacks.BoundedExp I p := (Fintype.equivFin _).symm
+    let m : Fin n → K := fun j => Stacks.Root.monomialFamily xI p (e j)
     let φ : (Fin n → K) →ₗ[K] K :=
       ∑ j : Fin n, (LinearMap.proj j).smulRight (m j)
     have hker : ∀ c : Fin n → F, φ (fun j => algebraMap F K (c j)) = 0 → c = 0 := by
       intro c hc
-      have hli : LinearIndependent (_root_.compositumFrobenius (ZMod p) K p) m :=
+      have hli : LinearIndependent (Stacks.compositumFrobenius (ZMod p) K p) m :=
         hmonoI.comp e (fun _ _ h => e.injective h)
-      apply coefficients_eq_zero_of_linearIndependent hFle m hli c
+      apply Stacks.coefficients_eq_zero_of_linearIndependent hFle m hli c
       simpa [φ, LinearMap.sum_apply, LinearMap.smulRight_apply,
         LinearMap.proj_apply] using hc
-    have hmeet : ∀ a, _root_.NonzeroSubset
+    have hmeet : ∀ a, Stacks.NonzeroSubset
         ((LinearMap.ker φ : Set (Fin n → K)) ∩
-          _root_.coordSubset n (G a)) := by
+          Stacks.coordSubset n (G a)) := by
       intro a
       have hdepDiff : ¬ LinearIndependent K
           (fun i : I => KaehlerDifferential.D (Kα a) K (xI i)) := by
@@ -332,21 +332,21 @@ private theorem differential_intersection
         by_cases hi : i ∈ coeff.support
         · exact hz ⟨i, hi⟩
         · exact Finsupp.notMem_support_iff.mp hi
-      have hpdep : ¬ _root_.PIndependent (↥(Kα a)) xI p := fun h =>
-        hdepDiff ((_root_.pIndependent_iff_linearIndependent_differentials
+      have hpdep : ¬ Stacks.PIndependent (↥(Kα a)) xI p := fun h =>
+        hdepDiff ((Stacks.pIndependent_iff_linearIndependent_differentials
           (k := ↥(Kα a)) (K := K) xI p).mp h)
-      have hcomp := compositumFrobenius_eq_intermediateField (Kα a) (hpow a)
-      have hnotli : ¬ LinearIndependent (_root_.compositumFrobenius (↥(Kα a)) K p)
-          (_root_.monomialFamily xI p) := by
-        simpa [_root_.PIndependent, hcomp] using hpdep
+      have hcomp := Stacks.compositumFrobenius_eq_intermediateField (Kα a) (hpow a)
+      have hnotli : ¬ LinearIndependent (Stacks.compositumFrobenius (↥(Kα a)) K p)
+          (Stacks.Root.monomialFamily xI p) := by
+        simpa [Stacks.PIndependent, hcomp] using hpdep
       obtain ⟨g, hsum, j₀, hj₀⟩ := Fintype.not_linearIndependent_iff.mp hnotli
       refine ⟨fun j => (g (e j) : K), ⟨LinearMap.mem_ker.mpr ?_, ?_⟩,
         fun hz => hj₀ (Subtype.ext ?_)⟩
       · simp only [φ, LinearMap.sum_apply, LinearMap.smulRight_apply,
           LinearMap.proj_apply]
         change (∑ j : Fin n, (g (e j) : K) *
-          _root_.monomialFamily xI p (e j)) = 0
-        change (∑ i : E, (g i : K) • _root_.monomialFamily xI p i) = 0 at hsum
+          Stacks.Root.monomialFamily xI p (e j)) = 0
+        change (∑ i : E, (g i : K) • Stacks.Root.monomialFamily xI p i) = 0 at hsum
         exact (Equiv.sum_comp e _).trans hsum
       · intro j
         change (g (e j) : K) ∈ (G a).toSubfield
@@ -354,7 +354,7 @@ private theorem differential_intersection
         exact (g (e j)).property
       · rw [← e.apply_symm_apply j₀]
         exact congrFun hz (e.symm j₀)
-    obtain ⟨q, ⟨hqker, hqcoord⟩, hqne⟩ := (_root_.intersection_subfields_07P3 G hinfG hdirG n
+    obtain ⟨q, ⟨hqker, hqcoord⟩, hqne⟩ := (Stacks.intersection_subfields_07P3 G hinfG hdirG n
       (LinearMap.ker φ)).mpr hmeet
     choose cF hcF using fun j => IntermediateField.mem_bot.mp (hqcoord j)
     have hcFzero := hker cF (by rw [funext hcF]; exact LinearMap.mem_ker.mp hqker)
@@ -364,10 +364,10 @@ private theorem differential_intersection
     simp
   · exact bot_le
 
-private def snocFin {K : Type*} [Field K] {n : ℕ} (c : Fin n → K) (t : K) :
+private def _root_.Stacks.snocFin {K : Type*} [Field K] {n : ℕ} (c : Fin n → K) (t : K) :
     Fin (n + 1) → K := fun i => Fin.lastCases t c i
 
-private theorem affine_solution_over_intersection
+private theorem _root_.Stacks.affine_solution_over_intersection
     {F K A W : Type*} [Field F] [Field K] [Algebra F K] [Nonempty A]
     (G : A → IntermediateField F K)
     (hinf : ⨅ a, G a = ⊥)
@@ -386,33 +386,33 @@ private theorem affine_solution_over_intersection
   let ψ : (Fin (n + 1) → K) →ₗ[K] W :=
     φ.comp proj - (LinearMap.proj (Fin.last n)).smulRight y
   let V : Submodule K (Fin (n + 1) → K) := LinearMap.ker ψ
-  have hmeet : ∀ a, _root_.NonzeroSubset
+  have hmeet : ∀ a, Stacks.NonzeroSubset
       ((V : Set (Fin (n + 1) → K)) ∩
-        _root_.coordSubset (n + 1) (G a)) := by
+        Stacks.coordSubset (n + 1) (G a)) := by
     intro a
     obtain ⟨c, hc⟩ := hsol a
-    refine ⟨snocFin (fun i => algebraMap (G a) K (c i)) 1, ?_, ?_⟩
+    refine ⟨Stacks.snocFin (fun i => algebraMap (G a) K (c i)) 1, ?_, ?_⟩
     · constructor
-      · change ψ (snocFin (fun i => algebraMap (G a) K (c i)) 1) = 0
+      · change ψ (Stacks.snocFin (fun i => algebraMap (G a) K (c i)) 1) = 0
         have hproj :
-            proj (snocFin (fun i => algebraMap (G a) K (c i)) 1) =
+            proj (Stacks.snocFin (fun i => algebraMap (G a) K (c i)) 1) =
               fun i => algebraMap (G a) K (c i) := by
           funext i
-          simp [proj, snocFin]
+          simp [proj, Stacks.snocFin]
         simp only [ψ, LinearMap.sub_apply, LinearMap.comp_apply,
           LinearMap.smulRight_apply, LinearMap.proj_apply]
         rw [hproj, hc]
-        simp [snocFin]
+        simp [Stacks.snocFin]
       · intro i
         refine Fin.lastCases ?_ ?_ i
-        · simp [snocFin]
+        · simp [Stacks.snocFin]
         · intro j
-          simp [snocFin]
+          simp [Stacks.snocFin]
     · intro hzero
       have hlast := congrFun hzero (Fin.last n)
-      simp [snocFin] at hlast
+      simp [Stacks.snocFin] at hlast
   obtain ⟨q, hqmem, hqne⟩ :=
-    (_root_.intersection_subfields_07P3 G hinf hdir
+    (Stacks.intersection_subfields_07P3 G hinf hdir
       (n + 1) V).mpr hmeet
   rcases hqmem with ⟨hqV, hqcoord⟩
   have hψq : ψ q = 0 := hqV
@@ -460,7 +460,7 @@ private theorem affine_solution_over_intersection
   simp [smul_smul, hlast_ne]
 
 /-- A finite subextension commutes with a directed intersection of coefficient fields. -/
-private theorem finite_compositum_intersection
+private theorem _root_.Stacks.finite_compositum_intersection
     {F K L A : Type*} [Field F] [Field K] [Field L]
     [Algebra F K] [Algebra K L] [Algebra F L] [IsScalarTower F K L]
     [Nonempty A] (G : A → IntermediateField F K)
@@ -527,7 +527,7 @@ private theorem finite_compositum_intersection
       simpa [φ, LinearMap.sum_apply, LinearMap.smulRight_apply,
         LinearMap.proj_apply, Algebra.smul_def,
         IsScalarTower.algebraMap_eq (G a) K L] using hc
-    obtain ⟨c, hc⟩ := affine_solution_over_intersection G hinf hdir φ hker x hsol
+    obtain ⟨c, hc⟩ := Stacks.affine_solution_over_intersection G hinf hdir φ hker x hsol
     change x ∈ E
     rw [← hc, ← heq]
     exact (∑ i : Fin n, c i • b i).property
@@ -535,7 +535,7 @@ private theorem finite_compositum_intersection
 universe u v w
 
 /-- Frobenius carries a finite field extension to a finite extension of its field range. -/
-private theorem finiteDimensional_frobeniusFieldRange
+private theorem _root_.Stacks.finiteDimensional_frobeniusFieldRange
     {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] [CharP K p]
     {L : Type w} [Field L] [Algebra K L] [FiniteDimensional K L] [CharP L p]
     (hr : ∀ x : ↥((frobenius K p).fieldRange),
@@ -569,7 +569,7 @@ private theorem finiteDimensional_frobeniusFieldRange
   exact Module.Finite.of_surjective f hf
 
 /-- The Frobenius field range commutes with a directed intersection after a finite extension. -/
-private theorem frobenius_fieldRange_iInf_of_nonempty
+private theorem _root_.Stacks.frobenius_fieldRange_iInf_of_nonempty
     {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] [CharP K p] [Algebra (ZMod p) K]
     {A : Type v} [Nonempty A] (Kα : A → IntermediateField (ZMod p) K)
     (hpow : ∀ α, (frobenius K p).fieldRange ≤ (Kα α).toSubfield)
@@ -584,7 +584,7 @@ private theorem frobenius_fieldRange_iInf_of_nonempty
   let : CharP L p :=
     charP_of_injective_algebraMap (algebraMap K L).injective p
   let F : Type u := ↥((frobenius K p).fieldRange)
-  obtain ⟨G, hGeq, hinfG, hdirG⟩ := exists_intermediateField_frobenius_bot Kα hpow hiInf hdir
+  obtain ⟨G, hGeq, hinfG, hdirG⟩ := Stacks.exists_intermediateField_frobenius_bot Kα hpow hiInf hdir
   let : Algebra F L := inferInstance
   let S := (frobenius L p).fieldRange
   have hr : ∀ x : F, algebraMap F L x ∈ S := by
@@ -597,12 +597,12 @@ private theorem frobenius_fieldRange_iInf_of_nonempty
     rw [h]
     exact ⟨algebraMap K L a, by simp [frobenius_def]⟩
   let E := S.toIntermediateField hr
-  let : FiniteDimensional F E := finiteDimensional_frobeniusFieldRange hr
-  have hres := finite_compositum_intersection G hinfG hdirG E
+  let : FiniteDimensional F E := Stacks.finiteDimensional_frobeniusFieldRange hr
+  have hres := Stacks.finite_compositum_intersection G hinfG hdirG E
   simpa only [E, S, hGeq, Subfield.toIntermediateField_toSubfield] using hres
 
 /-- If every element is a `p`-th power, the Kähler differential module vanishes. -/
-private theorem kaehlerDifferential_eq_zero_of_frobeniusFieldRange_eq_top
+private theorem _root_.Stacks.kaehlerDifferential_eq_zero_of_frobeniusFieldRange_eq_top
     {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] [CharP K p]
     [Algebra (ZMod p) K] (htop : (frobenius K p).fieldRange = ⊤) :
     (⊤ : Submodule K (KaehlerDifferential (ZMod p) K)) = ⊥ := by
@@ -611,8 +611,8 @@ private theorem kaehlerDifferential_eq_zero_of_frobeniusFieldRange_eq_top
     obtain ⟨y, hy⟩ := (RingHom.mem_fieldRange.mp (htop.symm ▸ Subfield.mem_top x))
     have hx : x = y ^ p := by simpa [frobenius_def] using hy.symm
     subst x
-    apply _root_.derivation_eq_zero_of_mem_compositumFrobenius
-    rw [compositumFrobenius_zmod]
+    apply Stacks.derivation_eq_zero_of_mem_compositumFrobenius
+    rw [Stacks.compositumFrobenius_zmod]
     exact ⟨y, rfl⟩
   apply le_antisymm _ bot_le
   rw [← KaehlerDifferential.span_range_derivation]
@@ -626,7 +626,7 @@ of `p`-th powers. Then the kernels of the canonical maps from `Ω[K/(ZMod p)]` t
 `Ω[K/(Kα α)]` have trivial intersection. Moreover, after any finite extension `L / K`,
 the intersection of the composita `L^p Kα` is `L^p`. -/
 @[stacks 07P4, ega "0 21.8.5" "k₀=K^p, L/K finite", ega "0 21.8.3" "a) => c), k₀=F_p"]
-public theorem iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf
+public theorem _root_.Stacks.iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq_iInf
     {p : ℕ} [Fact p.Prime] {K : Type u} [Field K] [CharP K p] [Algebra (ZMod p) K]
     {A : Type v} (Kα : A → IntermediateField (ZMod p) K)
     (hpow : ∀ α, (frobenius K p).fieldRange ≤ (Kα α).toSubfield)
@@ -641,15 +641,15 @@ public theorem iInf_ker_kaehlerDifferentialMap_eq_bot_and_frobeniusFieldRange_eq
   classical
   by_cases hne : Nonempty A
   · let : Nonempty A := hne
-    exact ⟨differential_intersection Kα hpow hiInf hdir,
-      frobenius_fieldRange_iInf_of_nonempty Kα hpow hiInf hdir⟩
+    exact ⟨Stacks.differential_intersection Kα hpow hiInf hdir,
+      Stacks.frobenius_fieldRange_iInf_of_nonempty Kα hpow hiInf hdir⟩
   · let : IsEmpty A := not_nonempty_iff.mp hne
     have htop : (frobenius K p).fieldRange = ⊤ := by
       simpa using hiInf
     have : PerfectRing K p := PerfectRing.ofSurjective K p
       (RingHom.fieldRange_eq_top_iff.mp htop)
     have : PerfectField K := PerfectRing.toPerfectField K p
-    refine ⟨by simpa using kaehlerDifferential_eq_zero_of_frobeniusFieldRange_eq_top htop,
+    refine ⟨by simpa using Stacks.kaehlerDifferential_eq_zero_of_frobeniusFieldRange_eq_top htop,
       fun L _ _ _ => ?_⟩
     let : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
     let : PerfectField L := Algebra.IsAlgebraic.perfectField K
@@ -671,14 +671,14 @@ section
 
 universe u v
 
-private lemma fieldRange_mono_closure_compl
+private lemma _root_.Stacks.fieldRange_mono_closure_compl
     {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
     {I : Type v} (x : I → k) {J J' : Finset I} (h : J ⊆ J') :
     (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J'}) ≤
       (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J}) := by
   gcongr
 
-private lemma toA_range_antitone
+private lemma _root_.Stacks.toA_range_antitone
     {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
     {I : Type v} (n m : ℕ)
     (kJ : Finset I → Subfield k) (hkJ : ∀ {J J'}, J ⊆ J' → kJ J' ≤ kJ J)
@@ -701,7 +701,7 @@ private lemma toA_range_antitone
   rw [MvPolynomial.eval₂Hom_map_hom]
   congr 1
 
-private lemma pow_mem_expand_map_range
+private lemma _root_.Stacks.pow_mem_expand_map_range
     {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p]
     {σ τ : Type*} (S : Subfield k) (hS : (frobenius k p).fieldRange ≤ S)
     (f : MvPolynomial τ (MvPowerSeries σ k)) :
@@ -730,7 +730,7 @@ private lemma pow_mem_expand_map_range
   | mul_X a i ha =>
     simp only [map_mul, MvPolynomial.map_X, MvPolynomial.eval₂Hom_X', ha, mul_pow]
 
-private lemma frobeniusFieldRange_le_of_pow_mem
+private lemma _root_.Stacks.frobeniusFieldRange_le_of_pow_mem
     {p : ℕ} [Fact p.Prime] {A K : Type*} [CommRing A] [IsDomain A]
     [Field K] [Algebra A K] [IsFractionRing A K] [CharP K p]
     (S : Subfield K) (hS : ∀ a : A, algebraMap A K (a ^ p) ∈ S) :
@@ -740,14 +740,14 @@ private lemma frobeniusFieldRange_le_of_pow_mem
   simpa only [frobenius_def, div_pow, ← map_pow] using S.div_mem (hS a) (hS b)
 
 /-- A ring homomorphism is finite when its target is a finite module over its range. -/
-private lemma ringHom_finite_of_finite_range {R S : Type*} [CommRing R] [CommRing S]
+private lemma _root_.Stacks.ringHom_finite_of_finite_range {R S : Type*} [CommRing R] [CommRing S]
     (h : R →+* S) (hfin : Module.Finite h.range S) : h.Finite := by
   have hh : h.range.subtype.comp h.rangeRestrict = h := rfl
   rw [← hh]
   exact (RingHom.finite_algebraMap.mpr hfin).comp
     (RingHom.Finite.of_surjective _ h.rangeRestrict_surjective)
 
-private lemma mvPowerSeries_map_finite
+private lemma _root_.Stacks.mvPowerSeries_map_finite
     {R S σ : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : f.Finite) : (MvPowerSeries.map (σ := σ) f).Finite := by
   classical
@@ -776,9 +776,9 @@ private lemma mvPowerSeries_map_finite
     rw [hg]
     exact Submodule.sum_mem _ fun i _ =>
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  exact ringHom_finite_of_finite_range h hfin
+  exact Stacks.ringHom_finite_of_finite_range h hfin
 
-private lemma mvPowerSeries_expand_finite
+private lemma _root_.Stacks.mvPowerSeries_expand_finite
     {R σ : Type*} [CommRing R] [Finite σ] (p : ℕ) (hp : p ≠ 0) :
     (MvPowerSeries.expand (σ := σ) (R := R) p hp).toRingHom.Finite := by
   classical
@@ -831,9 +831,9 @@ private lemma mvPowerSeries_expand_finite
     rw [hf]
     exact Submodule.sum_mem _ fun r _ =>
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨r, rfl⟩)
-  exact ringHom_finite_of_finite_range h hfin
+  exact Stacks.ringHom_finite_of_finite_range h hfin
 
-private lemma mvPolynomial_map_finite
+private lemma _root_.Stacks.mvPolynomial_map_finite
     {R S σ : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : f.Finite) : (MvPolynomial.map (σ := σ) f).Finite := by
   classical
@@ -870,7 +870,7 @@ private lemma mvPolynomial_map_finite
       simpa only [MvPolynomial.map_X, mul_comm] using h
   exact Module.finite_def.mpr (Submodule.fg_def.mpr ⟨_, G.finite_toSet.image _, htop⟩)
 
-private lemma mvPolynomial_expand_finite
+private lemma _root_.Stacks.mvPolynomial_expand_finite
     {R σ : Type*} [CommRing R] [Finite σ] (p : ℕ) (hp : p ≠ 0) :
     (MvPolynomial.expand (σ := σ) (R := R) p).toRingHom.Finite := by
   classical
@@ -897,18 +897,18 @@ private lemma mvPolynomial_expand_finite
     apply Module.finite_def.mpr
     change T.toSubmodule.FG at hfg
     simpa only [htop, Algebra.top_toSubmodule] using hfg
-  exact ringHom_finite_of_finite_range h hfin
+  exact Stacks.ringHom_finite_of_finite_range h hfin
 
-private lemma finite_field_of_pbasis_complement
+private lemma _root_.Stacks.finite_field_of_pbasis_complement
     {p : ℕ} [Fact p.Prime] {k I : Type*} [Field k] [CharP k p]
-    [Algebra (ZMod p) k] (x : I → k) (hx : _root_.PBasis (ZMod p) x p)
+    [Algebra (ZMod p) k] (x : I → k) (hx : Stacks.PBasis (ZMod p) x p)
     (J : Finset I) :
     Module.Finite ↥((frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J})) k := by
   classical
   let S : Subfield k := (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J})
   let T := Algebra.adjoin S (x '' (J : Set I))
-  have hbase : compositumFrobenius (ZMod p) k p ≤ S := by
-    rw [compositumFrobenius_zmod]
+  have hbase : Stacks.compositumFrobenius (ZMod p) k p ≤ S := by
+    rw [Stacks.compositumFrobenius_zmod]
     exact le_sup_left
   have hxT : ∀ i, x i ∈ T := by
     intro i
@@ -921,7 +921,7 @@ private lemma finite_field_of_pbasis_complement
     apply top_unique
     intro a hatop
     clear hatop
-    have ha := hx.2 (show a ∈ (⊤ : Submodule (compositumFrobenius (ZMod p) k p) k) from trivial)
+    have ha := hx.2 (show a ∈ (⊤ : Submodule (Stacks.compositumFrobenius (ZMod p) k p) k) from trivial)
     induction ha using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨e, rfl⟩ := hy
@@ -941,27 +941,27 @@ private lemma finite_field_of_pbasis_complement
   change T.toSubmodule.FG at hfg
   simpa only [hT, Algebra.top_toSubmodule] using hfg
 
-private lemma mem_span_monomials_complement
+private lemma _root_.Stacks.mem_span_monomials_complement
     {p : ℕ} [Fact p.Prime] {k I : Type*} [Field k] [CharP k p]
     [Algebra (ZMod p) k] (x : I → k) (J : Finset I) {a : k}
     (ha : a ∈ (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J})) :
-    a ∈ Submodule.span (compositumFrobenius (ZMod p) k p)
-      (monomialFamily x p '' {E | ∀ i ∈ J, E.val i = 0}) := by
+    a ∈ Submodule.span (Stacks.compositumFrobenius (ZMod p) k p)
+      (Stacks.Root.monomialFamily x p '' {E | ∀ i ∈ J, E.val i = 0}) := by
   classical
   let U := {i : I // i ∉ J}
   let y : U → k := fun i => x i.val
-  let R := compositumFrobenius (ZMod p) k p
-  obtain ⟨M, hM⟩ := exists_subfield_eq_span_monomials (k := ZMod p) y p
+  let R := Stacks.compositumFrobenius (ZMod p) k p
+  obtain ⟨M, hM⟩ := Stacks.exists_subfield_eq_span_monomials (k := ZMod p) y p
   have h1 : (1 : k) ∈ M := by
     rw [hM]
     apply Submodule.subset_span
     refine ⟨⟨0, fun _ => Nat.Prime.pos Fact.out⟩, ?_⟩
-    simp [monomialFamily, monomialPow]
+    simp [Stacks.Root.monomialFamily, Stacks.monomialPow]
   have hR : R ≤ M := by
     intro r hr
     rw [hM] at h1 ⊢
     have h := Submodule.smul_mem
-      (Submodule.span R (Set.range (monomialFamily y p))) (⟨r, hr⟩ : R) h1
+      (Submodule.span R (Set.range (Stacks.Root.monomialFamily y p))) (⟨r, hr⟩ : R) h1
     simpa only [Algebra.smul_def, Subfield.algebraMap_ofSubfield, Subfield.coe_subtype,
       mul_one] using h
   have hy : ∀ i : U, y i ∈ M := by
@@ -973,54 +973,54 @@ private lemma mem_span_monomials_complement
       by_cases hij : i = j
       · simpa [hij] using (Nat.Prime.one_lt Fact.out)
       · simpa [Finsupp.single_apply, hij, Ne.symm hij] using (Nat.Prime.pos Fact.out)
-    · simp [monomialFamily, monomialPow, Finsupp.prod_single_index]
+    · simp [Stacks.Root.monomialFamily, Stacks.monomialPow, Finsupp.prod_single_index]
   have hle : (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J}) ≤ M := by
     refine sup_le ?_ (Subfield.closure_le.mpr ?_)
-    · simpa only [R, compositumFrobenius_zmod] using hR
+    · simpa only [R, Stacks.compositumFrobenius_zmod] using hR
     · rintro _ ⟨i, hi, rfl⟩
       exact hy ⟨i, hi⟩
   have ham := (hM a).mp (hle ha)
   apply Submodule.span_mono (t :=
-    monomialFamily x p '' {E | ∀ i ∈ J, E.val i = 0}) ?_ ham
+    Stacks.Root.monomialFamily x p '' {E | ∀ i ∈ J, E.val i = 0}) ?_ ham
   rintro _ ⟨E, rfl⟩
   let emb : U ↪ I := ⟨Subtype.val, Subtype.val_injective⟩
-  refine ⟨embDomainExp (Nat.Prime.pos Fact.out) emb E, ?_,
-    monomialFamily_embDomainExp x (Nat.Prime.pos Fact.out) emb E⟩
+  refine ⟨Stacks.embDomainExp (Nat.Prime.pos Fact.out) emb E, ?_,
+    Stacks.monomialFamily_embDomainExp x (Nat.Prime.pos Fact.out) emb E⟩
   intro i hi
   change Finsupp.embDomain emb E.val i = 0
   rw [Finsupp.embDomain_of_notMem_range]
   rintro ⟨j, rfl⟩
   exact j.property hi
 
-private lemma frobeniusFieldRange_eq_iInf_pbasis_complement
+private lemma _root_.Stacks.frobeniusFieldRange_eq_iInf_pbasis_complement
     {p : ℕ} [Fact p.Prime] {k I : Type*} [Field k] [CharP k p]
-    [Algebra (ZMod p) k] (x : I → k) (hx : _root_.PBasis (ZMod p) x p) :
+    [Algebra (ZMod p) k] (x : I → k) (hx : Stacks.PBasis (ZMod p) x p) :
     (frobenius k p).fieldRange = ⨅ J : Finset I,
       (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J}) := by
   classical
   apply le_antisymm (le_iInf fun J => le_sup_left)
   intro a ha
-  let b : Module.Basis (BoundedExp I p) (compositumFrobenius (ZMod p) k p) k :=
+  let b : Module.Basis (Stacks.BoundedExp I p) (Stacks.compositumFrobenius (ZMod p) k p) k :=
     Module.Basis.mk hx.1 hx.2
-  have hb : ∀ E, b E = monomialFamily x p E := fun E => Module.Basis.mk_apply _ _ _
+  have hb : ∀ E, b E = Stacks.Root.monomialFamily x p E := fun E => Module.Basis.mk_apply _ _ _
   have hrepr : ∀ E ∈ (b.repr a).support, E.val = 0 := by
     intro E hE
     ext i
-    have haJ := mem_span_monomials_complement x {i} (a := a)
+    have haJ := Stacks.mem_span_monomials_complement x {i} (a := a)
       ((Subfield.mem_iInf.mp ha) {i})
-    have haJ' : a ∈ Submodule.span (compositumFrobenius (ZMod p) k p)
+    have haJ' : a ∈ Submodule.span (Stacks.compositumFrobenius (ZMod p) k p)
       (b '' {E | ∀ j ∈ ({i} : Finset I), E.val j = 0}) := by
-      simpa only [show (b : BoundedExp I p → k) = monomialFamily x p from funext hb] using haJ
+      simpa only [show (b : Stacks.BoundedExp I p → k) = Stacks.Root.monomialFamily x p from funext hb] using haJ
     exact b.repr_support_subset_of_mem_span _ haJ' hE i (Finset.mem_singleton_self i)
-  rw [← compositumFrobenius_zmod]
+  rw [← Stacks.compositumFrobenius_zmod]
   rw [← b.linearCombination_repr a]
   change ∑ E ∈ (b.repr a).support, (b.repr a E) • b E ∈
-    compositumFrobenius (ZMod p) k p
+    Stacks.compositumFrobenius (ZMod p) k p
   apply Subfield.sum_mem
   intro E hE
   have hbE : b E = 1 := by
     rw [hb]
-    simp [monomialFamily, monomialPow, hrepr E hE]
+    simp [Stacks.Root.monomialFamily, Stacks.monomialPow, hrepr E hE]
   simpa only [hbE, Algebra.smul_def, Subfield.algebraMap_ofSubfield,
     Subfield.coe_subtype, mul_one] using (b.repr a E).property
 
@@ -1058,7 +1058,7 @@ public theorem isIntegrallyClosed_mvPowerSeries
 
 end Stacks.FieldTheory.PBasisDifferentials
 
-private lemma mem_range_of_pow_mem_of_mem_fractionField
+private lemma _root_.Stacks.mem_range_of_pow_mem_of_mem_fractionField
     {R A K : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K]
     (f : R →+* A) (hf : Function.Injective f) {a : A} {p : ℕ} (hp : 0 < p)
@@ -1084,7 +1084,7 @@ private lemma mem_range_of_pow_mem_of_mem_fractionField
   have hg' := congrArg g hc
   rwa [IsFractionRing.lift_algebraMap hj, hz] at hg'
 
-private lemma adjoin_image_range_toSubfield
+private lemma _root_.Stacks.adjoin_image_range_toSubfield
     {p : ℕ} [Fact p.Prime] {R A K : Type*} [CommRing R] [CommRing A] [Field K]
     [CharP K p] [Algebra (ZMod p) K] (f : R →+* A) (j : A →+* K) :
     (IntermediateField.adjoin (ZMod p) (j '' (f.range : Set A))).toSubfield =
@@ -1102,7 +1102,7 @@ private lemma adjoin_image_range_toSubfield
     rintro _ ⟨c, rfl⟩
     exact IntermediateField.subset_adjoin _ _ ⟨f c, ⟨c, rfl⟩, rfl⟩
 
-private noncomputable abbrev expandMap
+private noncomputable abbrev _root_.Stacks.expandMap
     {R S σ τ : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
     (f : R →+* S) : MvPolynomial τ (MvPowerSeries σ R) →+*
       MvPolynomial τ (MvPowerSeries σ S) :=
@@ -1110,18 +1110,18 @@ private noncomputable abbrev expandMap
     (MvPolynomial.C.comp ((MvPowerSeries.expand p hp).toRingHom.comp (MvPowerSeries.map f)))
     (fun i => MvPolynomial.X i ^ p)
 
-private lemma expandMap_eq
+private lemma _root_.Stacks.expandMap_eq
     {R S σ τ : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
-    (f : R →+* S) : expandMap (σ := σ) (τ := τ) p hp f =
+    (f : R →+* S) : Stacks.expandMap (σ := σ) (τ := τ) p hp f =
       (MvPolynomial.expand p).toRingHom.comp
         (MvPolynomial.map ((MvPowerSeries.expand p hp).toRingHom.comp (MvPowerSeries.map f))) := by
-  apply MvPolynomial.ringHom_ext <;> intro <;> simp [expandMap]
+  apply MvPolynomial.ringHom_ext <;> intro <;> simp [Stacks.expandMap]
 
-private lemma expandMap_injective
+private lemma _root_.Stacks.expandMap_injective
     {R S σ τ : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
     (f : R →+* S) (hf : Function.Injective f) :
-    Function.Injective (expandMap (σ := σ) (τ := τ) p hp f) := by
-  rw [expandMap_eq]
+    Function.Injective (Stacks.expandMap (σ := σ) (τ := τ) p hp f) := by
+  rw [Stacks.expandMap_eq]
   apply (MvPolynomial.expand_injective (Nat.pos_of_ne_zero hp)).comp
   apply MvPolynomial.map_injective
   intro a b hab
@@ -1132,18 +1132,18 @@ private lemma expandMap_injective
   simpa only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
     MvPowerSeries.coeff_expand_smul, MvPowerSeries.coeff_map] using hd
 
-private lemma expandMap_eq_comp_map
+private lemma _root_.Stacks.expandMap_eq_comp_map
     {R S σ τ : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
-    (f : R →+* S) : expandMap (σ := σ) (τ := τ) p hp f =
-      (expandMap p hp (RingHom.id S)).comp (MvPolynomial.map (MvPowerSeries.map f)) := by
-  simp only [expandMap_eq, MvPowerSeries.map_id, RingHom.comp_id]
+    (f : R →+* S) : Stacks.expandMap (σ := σ) (τ := τ) p hp f =
+      (Stacks.expandMap p hp (RingHom.id S)).comp (MvPolynomial.map (MvPowerSeries.map f)) := by
+  simp only [Stacks.expandMap_eq, MvPowerSeries.map_id, RingHom.comp_id]
   rw [RingHom.comp_assoc]
   congr 1
   apply RingHom.ext
   intro g
   simp only [RingHom.comp_apply, MvPolynomial.map_map]
 
-private lemma mem_range_mapMap_iff
+private lemma _root_.Stacks.mem_range_mapMap_iff
     {R S σ τ : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (g : MvPolynomial τ (MvPowerSeries σ S)) :
     g ∈ (MvPolynomial.map (MvPowerSeries.map f)).range ↔
@@ -1160,19 +1160,19 @@ private lemma mem_range_mapMap_iff
     choose c hc using hg d
     exact ⟨(fun e => c e : MvPowerSeries σ R), MvPowerSeries.ext hc⟩
 
-private lemma expandMap_finite
+private lemma _root_.Stacks.expandMap_finite
     {R S σ τ : Type*} [CommRing R] [CommRing S] [Finite σ] [Finite τ]
     (p : ℕ) (hp : p ≠ 0) (f : R →+* S) (hf : f.Finite) :
-    (expandMap (σ := σ) (τ := τ) p hp f).Finite := by
-  rw [expandMap_eq]
-  exact (mvPolynomial_expand_finite p hp).comp
-    (mvPolynomial_map_finite _ ((mvPowerSeries_expand_finite p hp).comp
-      (mvPowerSeries_map_finite f hf)))
+    (Stacks.expandMap (σ := σ) (τ := τ) p hp f).Finite := by
+  rw [Stacks.expandMap_eq]
+  exact (Stacks.mvPolynomial_expand_finite p hp).comp
+    (Stacks.mvPolynomial_map_finite _ ((Stacks.mvPowerSeries_expand_finite p hp).comp
+      (Stacks.mvPowerSeries_map_finite f hf)))
 
-private lemma expandMap_frobenius
+private lemma _root_.Stacks.expandMap_frobenius
     {k σ τ : Type*} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (f : MvPolynomial τ (MvPowerSeries σ k)) :
-    expandMap p (Nat.Prime.ne_zero Fact.out) (frobenius k p) f = f ^ p := by
+    Stacks.expandMap p (Nat.Prime.ne_zero Fact.out) (frobenius k p) f = f ^ p := by
   let : CharP (MvPowerSeries σ k) p :=
     charP_of_injective_algebraMap (algebraMap k _).injective p
   have h : (MvPowerSeries.expand p (Nat.Prime.ne_zero Fact.out)).toRingHom.comp
@@ -1181,25 +1181,25 @@ private lemma expandMap_frobenius
     change MvPowerSeries.expand p (Nat.Prime.ne_zero Fact.out)
       (MvPowerSeries.map (frobenius k p) g) = g ^ p
     rw [← MvPowerSeries.map_expand, MvPowerSeries.map_frobenius_expand]
-  rw [expandMap_eq, RingHom.comp_apply, h]
+  rw [Stacks.expandMap_eq, RingHom.comp_apply, h]
   change MvPolynomial.expand p (MvPolynomial.map (frobenius (MvPowerSeries σ k) p) f) = _
   rw [← MvPolynomial.map_expand, MvPolynomial.map_frobenius_expand]
 
-private lemma mem_frobenius_range_of_mem_expandMap_ranges
+private lemma _root_.Stacks.mem_frobenius_range_of_mem_expandMap_ranges
     {k σ τ T : Type*} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (S : T → Subfield k) (hS : (frobenius k p).fieldRange = ⨅ t, S t)
     [Nonempty T] (f : MvPolynomial τ (MvPowerSeries σ k))
-    (hf : ∀ t, f ∈ (expandMap p (Nat.Prime.ne_zero Fact.out) (S t).subtype).range) :
+    (hf : ∀ t, f ∈ (Stacks.expandMap p (Nat.Prime.ne_zero Fact.out) (S t).subtype).range) :
     ∃ g, g ^ p = f := by
   classical
   let hp := Nat.Prime.ne_zero (Fact.out : p.Prime)
-  let H := expandMap (σ := σ) (τ := τ) p hp (RingHom.id k)
-  have hH : Function.Injective H := expandMap_injective p hp _ Function.injective_id
+  let H := Stacks.expandMap (σ := σ) (τ := τ) p hp (RingHom.id k)
+  have hH : Function.Injective H := Stacks.expandMap_injective p hp _ Function.injective_id
   obtain ⟨t⟩ := ‹Nonempty T›
   obtain ⟨q, hq⟩ := hf t
   let g := MvPolynomial.map (MvPowerSeries.map (S t).subtype) q
   have hg : H g = f := by
-    rw [expandMap_eq_comp_map, RingHom.comp_apply] at hq
+    rw [Stacks.expandMap_eq_comp_map, RingHom.comp_apply] at hq
     exact hq
   have hc : ∀ d e, MvPowerSeries.coeff e (g.coeff d) ∈
       (frobenius k p).fieldRange := by
@@ -1210,13 +1210,13 @@ private lemma mem_frobenius_range_of_mem_expandMap_ranges
     obtain ⟨q', hq'⟩ := hf t'
     have heq : MvPolynomial.map (MvPowerSeries.map (S t').subtype) q' = g := by
       apply hH
-      rw [expandMap_eq_comp_map, RingHom.comp_apply] at hq'
+      rw [Stacks.expandMap_eq_comp_map, RingHom.comp_apply] at hq'
       exact hq'.trans hg.symm
     rw [← heq, MvPolynomial.coeff_map, MvPowerSeries.coeff_map]
     exact (MvPowerSeries.coeff e (q'.coeff d)).property
-  obtain ⟨a, ha⟩ := (mem_range_mapMap_iff (frobenius k p) g).mpr hc
+  obtain ⟨a, ha⟩ := (Stacks.mem_range_mapMap_iff (frobenius k p) g).mpr hc
   refine ⟨a, ?_⟩
-  rw [← expandMap_frobenius p a, expandMap_eq_comp_map, RingHom.comp_apply, ha]
+  rw [← Stacks.expandMap_frobenius p a, Stacks.expandMap_eq_comp_map, RingHom.comp_apply, ha]
   exact hg
 
 /-- Let `x` be a p-basis of a field `k` of characteristic `p`. Inside
@@ -1225,10 +1225,10 @@ subfield generated by `k^p` and the `x i` for `i ∉ J`, and replacing every `X`
 its p-th power. The fraction fields of the `AJ` form a downward-directed family whose
 intersection is the p-th-power subfield and each `AJ ⊆ A` is finite. -/
 @[stacks 07P5, ega "0 21.8.8" "∩K_J=K^p, A_J⊂A finite"]
-public theorem fractionFields_powerSeries_polynomial_subrings
+public theorem _root_.Stacks.fractionFields_powerSeries_polynomial_subrings
     {p : ℕ} [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
     [Algebra (ZMod p) k] {I : Type v} (x : I → k)
-    (hx : _root_.PBasis (ZMod p) x p) (n m : ℕ) :
+    (hx : Stacks.PBasis (ZMod p) x p) (n m : ℕ) :
     let kJ : Finset I → Subfield k := fun J =>
       (frobenius k p).fieldRange ⊔ Subfield.closure (x '' {i | i ∉ J})
     let A := MvPolynomial (Fin m) (MvPowerSeries (Fin n) k)
@@ -1261,7 +1261,7 @@ public theorem fractionFields_powerSeries_polynomial_subrings
   let : CharP A p := charP_of_injective_algebraMap (algebraMap k A).injective p
   let K := FractionRing A
   let : CharP K p := charP_of_injective_algebraMap (IsFractionRing.injective A K) p
-  let toA := fun J => expandMap (σ := Fin n) (τ := Fin m) p
+  let toA := fun J => Stacks.expandMap (σ := Fin n) (τ := Fin m) p
     (Nat.Prime.ne_zero Fact.out) (kJ J).subtype
   let AJ := fun J => (toA J).range
   let KJ := fun J => IntermediateField.adjoin (ZMod p) ((algebraMap A K) '' (AJ J : Set A))
@@ -1270,10 +1270,10 @@ public theorem fractionFields_powerSeries_polynomial_subrings
     (∀ J J', ∃ J'', KJ J'' ≤ KJ J ⊓ KJ J') ∧
     ∀ J, Module.Finite (AJ J) A
   have hpow : ∀ J (a : A), a ^ p ∈ AJ J := fun J a =>
-    pow_mem_expand_map_range (kJ J) le_sup_left a
+    Stacks.pow_mem_expand_map_range (kJ J) le_sup_left a
   have hKpow : ∀ J, (frobenius K p).fieldRange ≤ (KJ J).toSubfield := by
     intro J
-    apply frobeniusFieldRange_le_of_pow_mem (A := A)
+    apply Stacks.frobeniusFieldRange_le_of_pow_mem (A := A)
     intro a
     exact IntermediateField.subset_adjoin _ _ ⟨a ^ p, hpow J a, rfl⟩
   refine ⟨hKpow, le_antisymm (le_iInf hKpow) ?_, ?_, ?_⟩
@@ -1307,13 +1307,13 @@ public theorem fractionFields_powerSeries_polynomial_subrings
         exact (KJ J).mul_mem ((Subfield.mem_iInf.mp hz) J) (hKpow J ⟨algebraMap A K b, rfl⟩)
       have hclos : algebraMap A K c ∈ Subfield.closure
           (Set.range ((algebraMap A K).comp (toA J))) := by
-        rw [← adjoin_image_range_toSubfield (p := p) (toA J) (algebraMap A K)]
+        rw [← Stacks.adjoin_image_range_toSubfield (p := p) (toA J) (algebraMap A K)]
         exact hcin
-      exact mem_range_of_pow_mem_of_mem_fractionField (toA J)
-        (expandMap_injective _ _ _ (kJ J).subtype_injective)
+      exact Stacks.mem_range_of_pow_mem_of_mem_fractionField (toA J)
+        (Stacks.expandMap_injective _ _ _ (kJ J).subtype_injective)
         (Nat.Prime.pos Fact.out) (hpow J c) hclos
-    obtain ⟨d, hd⟩ := mem_frobenius_range_of_mem_expandMap_ranges p kJ
-      (frobeniusFieldRange_eq_iInf_pbasis_complement x hx) c hc
+    obtain ⟨d, hd⟩ := Stacks.mem_frobenius_range_of_mem_expandMap_ranges p kJ
+      (Stacks.frobeniusFieldRange_eq_iInf_pbasis_complement x hx) c hc
     refine ⟨algebraMap A K d / algebraMap A K b, ?_⟩
     change (algebraMap A K d / algebraMap A K b) ^ p = z
     rw [div_pow, ← map_pow, hd, hcp,
@@ -1321,12 +1321,12 @@ public theorem fractionFields_powerSeries_polynomial_subrings
   · intro J J'
     refine ⟨J ∪ J', le_inf ?_ ?_⟩ <;> refine IntermediateField.adjoin_le_iff.mpr ?_ <;>
       rintro z ⟨a, ha, rfl⟩ <;> refine IntermediateField.subset_adjoin _ _ ⟨a, ?_, rfl⟩ <;>
-      exact toA_range_antitone n m _ (fun h => fieldRange_mono_closure_compl x h) _
+      exact Stacks.toA_range_antitone n m _ (fun h => Stacks.fieldRange_mono_closure_compl x h) _
         (fun _ => rfl)
         (by first | exact Finset.subset_union_left | exact Finset.subset_union_right) ha
   · intro J
-    have hfield : Module.Finite (kJ J) k := finite_field_of_pbasis_complement x hx J
-    have hto : (toA J).Finite := expandMap_finite _ _ _ (RingHom.finite_algebraMap.mpr hfield)
+    have hfield : Module.Finite (kJ J) k := Stacks.finite_field_of_pbasis_complement x hx J
+    have hto : (toA J).Finite := Stacks.expandMap_finite _ _ _ (RingHom.finite_algebraMap.mpr hfield)
     apply RingHom.finite_algebraMap.mp
     apply RingHom.Finite.of_comp_finite (f := (toA J).rangeRestrict)
     exact hto

@@ -52,53 +52,55 @@ stays below it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Bounding the sections of a quotient of a quasi-coherent module -/
 
 section Cutoff
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The coproduct of all the affine opens of the scheme of an object of the big fppf site, as an
 object of the site over `S` through the canonical morphism to that scheme. -/
 noncomputable def affineOpensCoverObj (A : BigFppfOver B S hS) : BigFppfOver B S hS :=
   Over.mk (B.inclusion.preimage
     (show B.inclusion.obj ⟨∐ fun V : ((BigFppfOver.toScheme B S hS).obj A).affineOpens =>
-          (V.val : Scheme.{u}), B.contains_sigma_affineOpens A.left.property⟩ ⟶
-        B.inclusion.obj A.left from Sigma.desc fun V => V.val.ι) ≫ A.hom)
+          (V.val : AlgebraicGeometry.Scheme.{u}), B.contains_sigma_affineOpens A.left.property⟩ ⟶
+        B.inclusion.obj A.left from Limits.Sigma.desc fun V => V.val.ι) ≫ A.hom)
 
 /-- The canonical morphism from the coproduct of the affine opens. -/
 noncomputable def affineOpensCoverHom (A : BigFppfOver B S hS) : affineOpensCoverObj A ⟶ A :=
   Over.homMk (B.inclusion.preimage
     (show B.inclusion.obj ⟨∐ fun V : ((BigFppfOver.toScheme B S hS).obj A).affineOpens =>
-          (V.val : Scheme.{u}), B.contains_sigma_affineOpens A.left.property⟩ ⟶
-        B.inclusion.obj A.left from Sigma.desc fun V => V.val.ι)) rfl
+          (V.val : AlgebraicGeometry.Scheme.{u}), B.contains_sigma_affineOpens A.left.property⟩ ⟶
+        B.inclusion.obj A.left from Limits.Sigma.desc fun V => V.val.ι)) rfl
 
 /-- The morphism of schemes underlying `affineOpensCoverHom A` is the morphism `∐ V ⟶ T`
 induced by the inclusions of the affine opens `V` of the scheme `T` of `A`. -/
 theorem toScheme_map_affineOpensCoverHom (A : BigFppfOver B S hS) :
     (BigFppfOver.toScheme B S hS).map (affineOpensCoverHom A) =
-      Sigma.desc fun V : ((BigFppfOver.toScheme B S hS).obj A).affineOpens => V.val.ι :=
+      Limits.Sigma.desc fun V : ((BigFppfOver.toScheme B S hS).obj A).affineOpens => V.val.ι :=
   B.inclusion.map_preimage _
 
 /-- The morphism of schemes underlying `affineOpensCoverHom A` is étale. -/
 theorem etale_toScheme_map_affineOpensCoverHom (A : BigFppfOver B S hS) :
-    Etale ((BigFppfOver.toScheme B S hS).map (affineOpensCoverHom A)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (affineOpensCoverHom A)) := by
   rw [toScheme_map_affineOpensCoverHom]
-  have : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-  exact IsZariskiLocalAtSource.sigmaDesc fun V => inferInstanceAs (Etale V.val.ι)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun V => inferInstanceAs (AlgebraicGeometry.Etale V.val.ι)
 
 /-- The morphism of schemes underlying `affineOpensCoverHom A` is surjective. -/
 theorem surjective_toScheme_map_affineOpensCoverHom (A : BigFppfOver B S hS) :
-    Surjective ((BigFppfOver.toScheme B S hS).map (affineOpensCoverHom A)) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (affineOpensCoverHom A)) := by
   rw [toScheme_map_affineOpensCoverHom]
-  refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_forall fun x => ?_)
+  refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_of_forall fun x => ?_)
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     ((BigFppfOver.toScheme B S hS).obj A).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ x) isOpen_univ
@@ -125,7 +127,7 @@ opens, and those are bounded all at once by the sections over the coproduct of t
 which is an object of the site. -/
 theorem hasCardinalLT_sections_of_epi {M N : Modules.{u, u} B S hS X.obj X.property} (q : M ⟶ N)
     (hq : Epi q)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (hbound : ∀ U : (SmallEtale B S hS X.obj)ᵒᵖ, HasCardinalLT (M.val.obj U) B.cutoff)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) : HasCardinalLT (N.val.obj U) B.cutoff := by
   let V := U.unop
@@ -144,17 +146,17 @@ theorem hasCardinalLT_sections_of_epi {M N : Modules.{u, u} B S hS X.obj X.prope
   let PN : (chartScheme W).Modules := restrictToChart B S hS X.property N W
   let PM : (chartScheme W).Modules := restrictToChart B S hS X.property M W
   have : PM.IsQuasicoherent := isQuasicoherent_restrictToChart_viaIdEtaleChart B S hS X M hM W
-  let j : ∀ Z : T.affineOpens, (Z.val : Scheme.{u}) ⟶ chartScheme W :=
-    fun Z => Sigma.ι (fun V : T.affineOpens => (V.val : Scheme.{u})) Z
-  have hje : ∀ Z, Sigma.ι (fun V : T.affineOpens => (V.val : Scheme.{u})) Z ≫
+  let j : ∀ Z : T.affineOpens, (Z.val : AlgebraicGeometry.Scheme.{u}) ⟶ chartScheme W :=
+    fun Z => Sigma.ι (fun V : T.affineOpens => (V.val : AlgebraicGeometry.Scheme.{u})) Z
+  have hje : ∀ Z, Sigma.ι (fun V : T.affineOpens => (V.val : AlgebraicGeometry.Scheme.{u})) Z ≫
       (Iso.refl (chartScheme W)).hom = j Z := fun Z => Category.comp_id _
   have : ∀ Z, _root_.AlgebraicGeometry.IsOpenImmersion (j Z) := fun Z => inferInstanceAs
     (_root_.AlgebraicGeometry.IsOpenImmersion
-      (Sigma.ι (fun V : T.affineOpens => (V.val : Scheme.{u})) Z))
+      (Sigma.ι (fun V : T.affineOpens => (V.val : AlgebraicGeometry.Scheme.{u})) Z))
   let O : T.affineOpens → (chartScheme W).Opens := fun Z => (j Z).opensRange
-  have hOaff : ∀ Z, IsAffineOpen (O Z) := fun Z => by
-    have : IsAffine (Z.val : Scheme.{u}) := Z.property
-    exact isAffineOpen_opensRange _
+  have hOaff : ∀ Z, AlgebraicGeometry.IsAffineOpen (O Z) := fun Z => by
+    have : AlgebraicGeometry.IsAffine (Z.val : AlgebraicGeometry.Scheme.{u}) := Z.property
+    exact AlgebraicGeometry.isAffineOpen_opensRange _
   have hcov : ⨆ Z, O Z = ⊤ := iSup_opensRange_eq_top_of_sigma_iso j (Iso.refl _) hje
   set c := #Γ(PM, ⊤) with hc
   have hclt : c < B.cutoff := by
@@ -188,7 +190,7 @@ theorem hasCardinalLT_sections_of_epi {M N : Modules.{u, u} B S hS X.obj X.prope
     intro a b hab
     exact TopCat.Sheaf.eq_of_locally_eq' F O ⊤ (fun Z => homOfLE le_top) hcov.ge a b
       (fun Z => congrFun hab Z)
-  have hT : T.size < B.cutoff := A.left.property
+  have hT : (AlgebraicGeometry.Scheme.size T) < B.cutoff := A.left.property
   have hc0 : c ≠ 0 := Cardinal.mk_ne_zero _
   have hWtop : #(N.val.obj (op W)) = #Γ(PN, ⊤) := by
     rw [mk_restrictToChart_sections]
@@ -201,22 +203,23 @@ theorem hasCardinalLT_sections_of_epi {M N : Modules.{u, u} B S hS X.obj X.prope
     _ = Cardinal.prod fun Z : T.affineOpens => #Γ(PN, O Z) := Cardinal.mk_pi _
     _ ≤ Cardinal.prod fun _ : T.affineOpens => c := Cardinal.prod_le_prod _ _ hNO
     _ = c ^ #T.affineOpens := by rw [Cardinal.prod_const, lift_id, lift_id]
-    _ ≤ c ^ T.size := Cardinal.power_le_power_left hc0 T.mk_affineOpens_le_size
+    _ ≤ c ^ (AlgebraicGeometry.Scheme.size T) := Cardinal.power_le_power_left hc0 (AlgebraicGeometry.Scheme.mk_affineOpens_le_size T)
     _ < B.cutoff :=
-        power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hclt hT
+        Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hclt hT
 
 end Cutoff
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
 
 /-- A quasi-coherent graded ideal of the graded algebra of Situation 0849. -/
 structure GradedIdeal extends SheafOfModules.GradedAlgebra.Ideal s.algebra where
   /-- Every homogeneous piece of the ideal is a quasi-coherent `𝒪_X`-module. -/
-  isQuasicoherent (n : ℤ) : (piece n).toSheafOfModules.IsQuasicoherentOnSite
+  isQuasicoherent (n : ℤ) : (SheafOfModules.IsQuasicoherentOnSite (piece n).toSheafOfModules)
 
 namespace GradedIdeal
 
@@ -241,9 +244,9 @@ def isColimitQuotientMap (n : ℤ) :
 /-- **The homogeneous pieces of `𝒜 ⧸ ℐ` are quasi-coherent**: each is the cokernel of a map of
 quasi-coherent modules (Stacks 03M1). -/
 theorem isQuasicoherent_quotientAlgebra_piece (n : ℤ) :
-    (I.quotientAlgebra.piece n).IsQuasicoherentOnSite := by
-  have hI : (Stacks.SheafOfModules.kerSubmodule
-      (I.toIdeal.quotientMapApp n)).toSheafOfModules.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (I.quotientAlgebra.piece n)) := by
+  have hI : (SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.kerSubmodule
+      (I.toIdeal.quotientMapApp n)).toSheafOfModules) := by
     rw [I.toIdeal.kerSubmodule_quotientMapApp n]
     exact I.isQuasicoherent n
   let : ObjectProperty.IsClosedUnderCokernels
@@ -286,3 +289,4 @@ theorem quotientSituation_algebra : I.quotientSituation.algebra = I.quotientAlge
 end GradedIdeal
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

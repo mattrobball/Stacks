@@ -230,14 +230,14 @@ sheaves.** On such an object the transport is the iterated restriction along two
 and coherence of all cohomology sheaves survives each of them
 (`Stacks.Duality.isCoherent_homology_restrictFunctor`). -/
 theorem isCoherent_homology_sliceSpecFunctor_restrict (E : DerivedCategory X.Modules)
-    (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsCoherent) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
+    (hE : ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules n).obj E))) (n : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
       ((sliceSpecFunctor W hW).obj
         ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj
-          E))).IsCoherent := by
+          E)))) := by
   have hR : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have _ : IsLocallyNoetherian (Spec Γ(X, W)) := isLocallyNoetherian_Spec.mpr hR
-  refine isCoherent_of_modulesIso
+  refine AlgebraicGeometry.isCoherent_of_modulesIso
     ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).mapIso
       (sliceSpecFunctorRestrictIso W hW E)).symm ?_
   exact isCoherent_homology_restrictFunctor hW.isoSpec.inv _
@@ -288,18 +288,18 @@ coherence hypothesis of the other. -/
 theorem isCoherent_homology_sliceSpecFunctor_derivedSheafHom
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W)))
-    (hA : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj A)).IsCoherent) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
+    (hA : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj A)))) (n : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
       ((sliceSpecFunctor W hW).obj ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
         W).derivedSheafHomBifunctor.obj (op A)).obj
           ((SheafOfModules.overFunctor.{u} X.ringCatSheaf W).mapDerivedCategory.obj
-            K)))).IsCoherent := by
+            K))))) := by
   let : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   obtain ⟨ω, hω, ⟨eK⟩⟩ := exists_isDualizingComplex_iso_sliceSpecFunctor_restrict W hW hK
   obtain ⟨M, hM, ⟨eA⟩⟩ :=
     exists_iso_tilde_of_isCoherent_homology Γ(X, W) ((sliceSpecFunctor W hW).obj A) hA
-  refine isCoherent_of_modulesIso
+  refine AlgebraicGeometry.isCoherent_of_modulesIso
     ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).mapIso
       (((Stacks.SheafOfModules.derivedSheafHom (Spec Γ(X, W)).sheaf).mapIso
             (Iso.op eA.symm)).app _ ≪≫
@@ -321,8 +321,8 @@ read back on the slice site by `Stacks.Duality.isLE_of_isLE_sliceSpecFunctor_obj
 theorem exists_forall_isLE_derivedSheafHomSlice {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) :
     ∃ b : ℤ, ∀ (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W))) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-        ((sliceSpecFunctor W hW).obj A)).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+        ((sliceSpecFunctor W hW).obj A)))) →
       A.IsGE q →
       ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
         W).derivedSheafHomBifunctor.obj (op A)).obj
@@ -349,8 +349,8 @@ read back on the slice site by `Stacks.Duality.isGE_of_isGE_sliceSpecFunctor_obj
 theorem exists_forall_isGE_derivedSheafHomSlice {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) :
     ∃ a : ℤ, ∀ (A : DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W))) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-        ((sliceSpecFunctor W hW).obj A)).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+        ((sliceSpecFunctor W hW).obj A)))) →
       A.IsLE q →
       ((((Stacks.SheafOfModules.ringedSite X.sheaf).over
         W).derivedSheafHomBifunctor.obj (op A)).obj

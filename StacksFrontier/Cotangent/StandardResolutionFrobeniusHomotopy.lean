@@ -67,13 +67,15 @@ built from one extra variable.
 * [Stacks Project, Tag 0G5Y](https://stacks.math.columbia.edu/tag/0G5Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The Frobenius endomorphism `x ↦ x ^ p` of a commutative semiring in which the prime `p`
 vanishes. -/
@@ -179,7 +181,7 @@ private theorem standardResolution_δ_zero_X (A : Type u) [CommRing A]
     (q : (standardResolution A B).left.obj (op ⦋n⦌)) :
     (standardResolution A B).left.δ (0 : Fin (n + 2))
       (standardResolutionX A B n q) = q := by
-  rw [standardResolution_face, Godement.Prep.face_zero]
+  rw [standardResolution_face, CategoryTheory.Godement.Prep.face_zero]
   exact polynomial_evaluation_X_of_eq A _ _ _
     (standardResolution_obj_succ A B n)
     (standardResolution_obj A B n)
@@ -194,7 +196,7 @@ private theorem standardResolution_δ_succ (A : Type u) [CommRing A]
         (polynomialComonad A).toFunctor.map
           ((standardResolution A B).left.δ i) ≫
         eqToHom (standardResolution_obj_succ_comonad A B n).symm := by
-  rw [standardResolution_face, Godement.Prep.face_succ,
+  rw [standardResolution_face, CategoryTheory.Godement.Prep.face_succ,
     standardResolution_face, Functor.map_comp, Functor.map_comp,
     eqToHom_map, eqToHom_map]
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
@@ -237,7 +239,7 @@ private theorem standardResolution_σ_succ (A : Type u) [CommRing A]
         (polynomialComonad A).toFunctor.map
           ((standardResolution A B).left.σ i) ≫
         eqToHom (standardResolution_obj_succ_comonad A B (n + 1)).symm := by
-  rw [standardResolution_degeneracy, Godement.Prep.degeneracy_succ,
+  rw [standardResolution_degeneracy, CategoryTheory.Godement.Prep.degeneracy_succ,
     standardResolution_degeneracy, Functor.map_comp, Functor.map_comp,
     eqToHom_map, eqToHom_map]
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
@@ -267,8 +269,8 @@ private theorem standardResolution_δ_one (A : Type u) [CommRing A]
         eqToHom (standardResolution_zero_comonad A B).symm := by
   rw [show (1 : Fin 2) = (0 : Fin 1).succ from rfl,
     standardResolution_face]
-  rw [Godement.Prep.face_succ,
-    Godement.Prep.face_zero, standardResolution_augmentation,
+  rw [CategoryTheory.Godement.Prep.face_succ,
+    CategoryTheory.Godement.Prep.face_zero, standardResolution_augmentation,
     Functor.map_comp, eqToHom_map]
   simp only [Category.assoc, eqToHom_trans_assoc]
   rfl
@@ -335,7 +337,7 @@ private theorem standardResolution_cycle_filler (A : Type u) [CommRing A]
     rw [map_sub, standardResolution_δ_succ_X, standardResolution_δ_succ_X, hq i,
       map_zero, sub_self]
 
-open SSet.modelCategoryQuillen in
+open _root_.SSet.modelCategoryQuillen in
 /-- Horn filling in a simplicial commutative ring: a family of `(n + 1)`-simplices indexed by the
 vertices other than the zeroth, compatible under the faces, extends over the missing face. The
 underlying simplicial abelian group is a Kan complex because the map to the point is surjective in
@@ -359,25 +361,25 @@ private theorem exists_horn_filler_commRing (P : SimplicialObject CommRingCat.{v
     change (PUnit.unit : PUnit) = _
     exact Subsingleton.elim _ _
   have hfib : HomotopicalAlgebra.Fibration (Functor.whiskerRight f (forget AddGrpCat)) :=
-    SimplicialObject.fibration_whiskerRight_forget_of_surjective f hf
+    CategoryTheory.SimplicialObject.fibration_whiskerRight_forget_of_surjective f hf
   have hc : SSet.horn.IsCompatible (i := (0 : Fin (n + 3)))
-      (fun j _ => (SimplicialObject.yonedaEquivObj Z (n + 1)).symm (x j)) := by
+      (fun j _ => (CategoryTheory.SimplicialObject.yonedaEquivObj Z (n + 1)).symm (x j)) := by
     rw [SSet.horn.isCompatible_iff]
     intro j k _ _ hjk
-    apply (SimplicialObject.yonedaEquivObj Z n).injective
-    simp only [← SimplicialObject.δ_yonedaEquivObj, Equiv.apply_symm_apply]
+    apply (CategoryTheory.SimplicialObject.yonedaEquivObj Z n).injective
+    simp only [← CategoryTheory.SimplicialObject.δ_yonedaEquivObj, Equiv.apply_symm_apply]
     change (P.δ (k.pred (Fin.ne_zero_of_lt hjk))).hom (x j) =
       (P.δ (j.castPred (Fin.ne_last_of_lt hjk))).hom (x k)
     exact hx j k hjk
   obtain ⟨g, hg, _⟩ := hc.exists_lift (Functor.whiskerRight f (forget AddGrpCat))
-    ((SimplicialObject.yonedaEquivObj Y (n + 2)).symm 0) (by
+    ((CategoryTheory.SimplicialObject.yonedaEquivObj Y (n + 2)).symm 0) (by
       intro j hj
       ext k y
       change (PUnit.unit : PUnit) = _
       exact Subsingleton.elim _ _)
-  refine ⟨SimplicialObject.yonedaEquivObj Z (n + 2) g, fun i => ?_⟩
-  change (Z.δ i.succ).hom (SimplicialObject.yonedaEquivObj Z (n + 2) g) = _
-  rw [SimplicialObject.δ_yonedaEquivObj, hg i.succ (Fin.succ_ne_zero i),
+  refine ⟨CategoryTheory.SimplicialObject.yonedaEquivObj Z (n + 2) g, fun i => ?_⟩
+  change (Z.δ i.succ).hom (CategoryTheory.SimplicialObject.yonedaEquivObj Z (n + 2) g) = _
+  rw [CategoryTheory.SimplicialObject.δ_yonedaEquivObj, hg i.succ (Fin.succ_ne_zero i),
     Equiv.apply_symm_apply]
 
 /-- Boundary filling in the standard resolution: a compatible family of all `n + 3` faces is the
@@ -422,7 +424,7 @@ private theorem standardResolution_boundary_filler (A : Type u) [CommRing A]
 applied to `B`. -/
 private noncomputable abbrev resolutionVariables (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) :=
-  ((polynomialComonad.{u, max u v} A).toFunctor.iterate n).obj B
+  ((CategoryTheory.Functor.iterate (polynomialComonad.{u, max u v} A).toFunctor n)).obj B
 
 /-- The presentation of `P_n` as the polynomial algebra on `resolutionVariables A B n`. -/
 private noncomputable abbrev resolutionPolynomialEquiv (A : Type u) [CommRing A]
@@ -441,20 +443,20 @@ private noncomputable def resolutionVariable (A : Type u) [CommRing A]
 private theorem polynomial_degeneracy_mem_range_X (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) (i : Fin (n + 1))
     (x : resolutionVariables A B n) :
-    ((Godement.degeneracy (polynomialComonad A).δ n i).app B).hom
+    ((CategoryTheory.Godement.degeneracy (polynomialComonad A).δ n i).app B).hom
       (MvPolynomial.X x) ∈ Set.range
         (MvPolynomial.X : resolutionVariables A B (n + 1) →
           MvPolynomial (resolutionVariables A B (n + 1)) A) := by
   cases i using Fin.cases with
   | zero =>
-      rw [Godement.Prep.degeneracy_zero]
+      rw [CategoryTheory.Godement.Prep.degeneracy_zero]
       exact ⟨MvPolynomial.X x, (MvPolynomial.rename_X _ _).symm⟩
   | succ i =>
       cases n with
       | zero => exact i.elim0
       | succ n =>
-          rw [Godement.Prep.degeneracy_succ]
-          exact ⟨((Godement.degeneracy (polynomialComonad A).δ n i).app B).hom x,
+          rw [CategoryTheory.Godement.Prep.degeneracy_succ]
+          exact ⟨((CategoryTheory.Godement.degeneracy (polynomialComonad A).δ n i).app B).hom x,
             (MvPolynomial.rename_X _ _).symm⟩
 
 /-- Every degeneracy of the standard resolution takes a variable of `P_n` to a variable of
@@ -470,7 +472,7 @@ private theorem resolutionVariable_degeneracy (A : Type u) [CommRing A]
   rw [standardResolution_degeneracy]
   change ((CommAlgCat.algEquivOfIso
       (eqToIso (standardResolution_obj A B (n + 1)))).symm)
-      (((Godement.degeneracy (polynomialComonad A).δ n i).app B).hom
+      (((CategoryTheory.Godement.degeneracy (polynomialComonad A).δ n i).app B).hom
         ((resolutionPolynomialEquiv A B n) (resolutionVariable A B n x))) = _
   simp only [resolutionVariable, AlgEquiv.apply_symm_apply, ← hy]
   rfl
@@ -952,7 +954,7 @@ private noncomputable def initialPolynomialHomotopyStage (hp : p.Prime)
   ringMap_base n hn := False.elim ((Nat.not_lt_zero n) hn)
   ringMap_apply n hn := False.elim ((Nat.not_lt_zero n) hn)
 
-open SSet.relativeCellComplexOfMono CategoryTheory.Limits in
+open SSet.relativeCellComplexOfMono _root_.CategoryTheory.Limits in
 /-- Extension over one round of relative cell attachment: a map out of the `d`-th relative skeleton
 and a prescription on the `d`-simplices of the ambient complex, agreeing on the skeleton and
 compatible on the boundaries of the attached cells, extend to the `(d + 1)`-st skeleton. -/
@@ -1241,7 +1243,7 @@ public theorem nonempty_homotopy_frobeniusEndo_squareEndo (hp : p.Prime) (A : Ty
       (resolutionRing.{u, v} A B).obj (op ⦋n⦌) ⟶
         (resolutionRing.{u, v} A B).obj (op ⦋n⦌) :=
     CommRingCat.ofHom (comparisonRingMap p hp A B hA n (SimplexCategory.toMk₁ i))
-  refine ⟨Godement.Prep.homotopyOfRel _ _ H ?_ ?_ ?_ ?_ ?_ ?_⟩
+  refine ⟨CategoryTheory.Godement.Prep.homotopyOfRel _ _ H ?_ ?_ ?_ ?_ ?_ ?_⟩
   · intro n
     apply CommRingCat.hom_ext
     ext x
@@ -1344,3 +1346,4 @@ public theorem exists_frobeniusHomotopyCylinder (hp : p.Prime) (A : Type u) [Com
 end CommAlgCat
 
 end
+end Stacks

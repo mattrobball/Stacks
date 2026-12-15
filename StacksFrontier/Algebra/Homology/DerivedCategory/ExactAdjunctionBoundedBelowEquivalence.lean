@@ -53,9 +53,11 @@ and of `RR` on the nose.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
   Stacks.DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
@@ -79,17 +81,17 @@ theorem derivedCategoryB_rightDerivedFunctorPlus_obj [P.IsClosedUnderIsomorphism
 /-- **The counit of `RL ⊣ RR` is invertible on `D⁺_𝒜(𝒟)`**, granted that the unit is invertible
 on `D⁺(𝒞)` and that every object of `𝒜` is isomorphic to `L(X)` for some `X`. -/
 theorem isIso_rightDerivedFunctorPlus_counit_app
-    (hunit : ∀ K, IsIso (adj.rightDerivedFunctorPlus.unit.app K))
+    (hunit : ∀ K, IsIso ((rightDerivedFunctorPlus adj).unit.app K))
     (hP : ∀ F, P F → L.essImage F) (M : DerivedCategory.Plus D)
     (hM : (DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι M) :
-    IsIso (adj.rightDerivedFunctorPlus.counit.app M) := by
-  set adj' := adj.rightDerivedFunctorPlus
+    IsIso ((rightDerivedFunctorPlus adj).counit.app M) := by
+  set adj' := (rightDerivedFunctorPlus adj)
   have : IsIso adj'.unit := NatIso.isIso_of_isIso_app _
   have : L.rightDerivedFunctorPlus.Full := adj'.fullyFaithfulLOfIsIsoUnit.full
   have hQ : ∀ N, L.rightDerivedFunctorPlus.essImage N → IsIso (adj'.counit.app N) := by
     rintro N ⟨K, ⟨e⟩⟩
     exact (NatTrans.isIso_app_iff_of_iso adj'.counit e).mp
-      (adj'.isIso_counit_app_obj_of_isIso_unit_app K (hunit K))
+      ((isIso_counit_app_obj_of_isIso_unit_app adj' K (hunit K)))
   have hsingle : ∀ F, L.essImage F →
       L.rightDerivedFunctorPlus.essImage ((DerivedCategory.Plus.singleFunctor D 0).obj F) := by
     rintro F ⟨X, ⟨e⟩⟩
@@ -149,7 +151,7 @@ theorem isIso_rightDerivedFunctorPlus_counit_app
       (DerivedCategory.Plus.isZero_homology_of_isGE' M a q (by omega)) _
 
 variable [P.IsClosedUnderIsomorphisms] (hLP : ∀ X, P (L.obj X))
-  (hunit : ∀ K, IsIso (adj.rightDerivedFunctorPlus.unit.app K))
+  (hunit : ∀ K, IsIso ((rightDerivedFunctorPlus adj).unit.app K))
   (hP : ∀ F, P F → L.essImage F)
 
 /-- The restriction of `RL ⊣ RR` to `D⁺(𝒞)` and `D⁺_𝒜(𝒟)`. -/
@@ -158,7 +160,7 @@ def rightDerivedFunctorPlusRestrictedAdjunction :
         L.rightDerivedFunctorPlus (derivedCategoryB_rightDerivedFunctorPlus_obj P hLP) ⊣
       ((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).ι ⋙
         R.rightDerivedFunctorPlus :=
-  adj.rightDerivedFunctorPlus.restrictFullyFaithful (Functor.FullyFaithful.id _)
+  (rightDerivedFunctorPlus adj).restrictFullyFaithful (Functor.FullyFaithful.id _)
     ((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).fullyFaithfulι
     (Iso.refl _) (Iso.refl _)
 
@@ -171,16 +173,16 @@ def rightDerivedFunctorPlusEquivalence :
     DerivedCategory.Plus C ≌
       ((DerivedCategoryB.derivedCategoryB P).inverseImage
         DerivedCategory.Plus.ι).FullSubcategory :=
-  letI : IsIso adj.rightDerivedFunctorPlus.unit := NatIso.isIso_of_isIso_app _
+  letI : IsIso (rightDerivedFunctorPlus adj).unit := NatIso.isIso_of_isIso_app _
   letI hL : (((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).lift
       L.rightDerivedFunctorPlus
       (derivedCategoryB_rightDerivedFunctorPlus_obj P hLP)).FullyFaithful :=
     Functor.FullyFaithful.ofCompFaithful
       (G := ((DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι).ι)
-      adj.rightDerivedFunctorPlus.fullyFaithfulLOfIsIsoUnit
-  letI hR := adj.rightDerivedFunctorPlus.fullyFaithfulιCompRightAdjointOfLE
+      (rightDerivedFunctorPlus adj).fullyFaithfulLOfIsIsoUnit
+  letI hR := (fullyFaithfulιCompRightAdjointOfLE (rightDerivedFunctorPlus adj)
     (Q := (DerivedCategoryB.derivedCategoryB P).inverseImage DerivedCategory.Plus.ι)
-    (fun M hM ↦ isIso_rightDerivedFunctorPlus_counit_app adj P hunit hP M hM)
+    (fun M hM ↦ isIso_rightDerivedFunctorPlus_counit_app adj P hunit hP M hM))
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
@@ -202,3 +204,4 @@ theorem rightDerivedFunctorPlusEquivalence_inverse :
   rfl
 
 end CategoryTheory.Adjunction
+end Stacks

@@ -83,7 +83,7 @@ categories of cochain complexes: it is the localization of the degreewise adjunc
 quotient functors, which are the localizations at the homotopy equivalences. -/
 def homotopyAdjunction :
     F.mapHomotopyCategory (ComplexShape.up ℤ) ⊣ G.mapHomotopyCategory (ComplexShape.up ℤ) :=
-  (adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+  ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
     (HomotopyCategory.quotient C₁ (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences C₁ (ComplexShape.up ℤ))
     (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ))
@@ -96,7 +96,7 @@ lemma homotopyAdjunction_unit_app_quotient (M : CochainComplex C₁ ℤ) :
     (homotopyAdjunction adj).unit.app
         ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj M) =
       (HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).map
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M) ≫
         ((G.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) ≫
         (G.mapHomotopyCategory (ComplexShape.up ℤ)).map
@@ -240,7 +240,7 @@ omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] [PreservesFiniteLimits 
 `F` moved to the other side. -/
 lemma homotopyAdjunction_unit_app_quotient' (M : CochainComplex C₁ ℤ) :
     (HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).map
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M) ≫
         (G.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) =
       (homotopyAdjunction adj).unit.app
@@ -259,7 +259,7 @@ counit. -/
 lemma derivedAdjunction_unit_app_Q (M : CochainComplex C₁ ℤ) :
     (derivedAdjunction adj e β hC₂).unit.app (DerivedCategory.Q.obj M) ≫
         RG.map ((leftDerivedFactorsQ e).hom.app M) =
-      DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M) ≫
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M) ≫
         (rightDerivedComparisonQ β).app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M) := by
   have hnat := (derivedAdjunction adj e β hC₂).unit.naturality
@@ -278,13 +278,13 @@ lemma derivedAdjunction_unit_app_Q (M : CochainComplex C₁ ℤ) :
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) :=
     (β.naturality _).symm
   have hq : DerivedCategory.Q.map
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M) ≫
         (DerivedCategory.quotientCompQhIso C₁).inv.app
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) =
       (DerivedCategory.quotientCompQhIso C₁).inv.app M ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).map
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M)) :=
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app M)) :=
     DerivedCategory.quotientCompQhIso_inv_naturality _
   rw [reassoc_of% hq, Iso.hom_inv_id_app_assoc,
     Functor.map_comp, Functor.map_comp]

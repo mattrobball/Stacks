@@ -59,11 +59,12 @@ the two comparisons.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open TensorProduct.AlgebraTensorModule (cancelBaseChange)
+open _root_.TensorProduct.AlgebraTensorModule (cancelBaseChange)
 
 namespace ProjectiveDeterminant
 
@@ -266,3 +267,4 @@ theorem determinantLineBaseChange_comp (f : K₁ →ₗ[R] K₀) (φ : determina
 end TwoTermComplex
 
 end
+end Stacks

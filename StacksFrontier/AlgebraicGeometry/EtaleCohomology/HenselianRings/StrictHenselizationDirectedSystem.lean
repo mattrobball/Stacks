@@ -33,13 +33,15 @@ strict henselization.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- There is a final functor from a nonempty directed set to the opposite of the category of
 affine étale neighbourhoods of `s`. -/
@@ -98,7 +100,7 @@ def nbhdSystem : (nbhdIndex a₀)ᵒᵖ ⥤ S.Etale :=
 
 /-- The strict henselization as a cone over the system of neighbourhoods; its apex is
 `strictHenselization B S hS s` itself. -/
-abbrev nbhdCone : Cone (nbhdSystem B S hS s G a₀ ⋙ Scheme.Etale.forget S ⋙ Over.forget S) where
+abbrev nbhdCone : Cone (nbhdSystem B S hS s G a₀ ⋙ AlgebraicGeometry.Scheme.Etale.forget S ⋙ Over.forget S) where
   pt := strictHenselization B S hS s
   π := ((strictHenselizationAffineCone B S hS s).whisker (nbhdIndexFunctor B S hS s G a₀)).π
 
@@ -120,7 +122,8 @@ theorem nbhdCone_π_comp_hom (i : (nbhdIndex a₀)ᵒᵖ) :
   strictHenselizationAffineCone_π_comp_hom_eq B S hS s _
 
 /-- Each neighbourhood in `nbhdSystem` is an affine scheme. -/
-instance (i : (nbhdIndex a₀)ᵒᵖ) : IsAffine ((nbhdSystem B S hS s G a₀).obj i).left :=
+instance (i : (nbhdIndex a₀)ᵒᵖ) : AlgebraicGeometry.IsAffine ((nbhdSystem B S hS s G a₀).obj i).left :=
   isAffine_etaleNeighborhoodAffineDiagram_obj B S hS s _
 
 end AlgebraicGeometry
+end Stacks

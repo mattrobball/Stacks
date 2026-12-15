@@ -101,16 +101,18 @@ are stated, and affineness of such an open is read at `X`.
 * [The Stacks Project, Definition 20.48.1 (08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 universe d d' u
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ W : TopologicalSpace.Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
@@ -173,7 +175,7 @@ public theorem locallyHasFiniteTorDimension_of_forall_chart
         ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict W.isOpenEmbedding))
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (h : ∀ (U : TopologicalSpace.Opens (RingedSpace.inverseImage S.toRingedSpace f.base).carrier),
-      IsAffineOpen (X := X) U → ∀ (V : S.Opens), IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
+      AlgebraicGeometry.IsAffineOpen (X := X) U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
         ChartHasFiniteTorDimension f D E U) :
     RingedSpace.LocallyHasFiniteTorDimension
       (RingedSpace.inverseImage S.toRingedSpace f.base) D
@@ -183,7 +185,7 @@ public theorem locallyHasFiniteTorDimension_of_forall_chart
     (fun p => (p.2.val.val : X.Opens)) ?_ fun p => h _ p.2.val.property _ p.1.property p.2.property
   refine le_antisymm le_top fun x _ => ?_
   have hx : f.base x ∈ (⨆ V : S.affineOpens, (V : S.Opens)) := by
-    rw [iSup_affineOpens_eq_top S]; trivial
+    rw [AlgebraicGeometry.iSup_affineOpens_eq_top S]; trivial
   obtain ⟨V, hV⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   have hx' : x ∈ (⨆ U : {U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.Opens)},
       (U.val.val : X.Opens)) := by
@@ -230,3 +232,4 @@ public theorem locallyHasFiniteTorDimension_of_exists_affineCovering
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -43,7 +43,7 @@ model only. No instance is declared in this file. The conclusion, about the de R
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
@@ -73,7 +73,7 @@ theorem deRhamCohomologyPullback_injective_of_isSplitMono
           (deRhamPushforwardInt g' f' f g w) ≫
         pushforwardComparisonQ (inverseImageBaseMap g' f' f g w) (deRhamComplexInt f')))
     (m : ℤ) :
-    Function.Injective (Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom := by
+    Function.Injective (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom := by
   intro ξ η h
   have hξ := deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback g' f' f g w m ξ
   have hη := deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback g' f' f g w m η
@@ -86,8 +86,8 @@ theorem deRhamCohomologyPullback_injective_of_isSplitMono
     (@DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase f))) _ _
       (HasDerivedCategory.standard _) m) _ hc
   have h2 := congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-    (Scheme.Hom.deRhamAlgebras f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) m).inv
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) m).inv
     (hH h1)
   simp only [Iso.hom_inv_id_apply] at h2
   exact h2.symm

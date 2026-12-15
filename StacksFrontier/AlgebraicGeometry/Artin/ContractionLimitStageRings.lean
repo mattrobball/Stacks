@@ -43,17 +43,19 @@ by its values on a surjective atlas.
 * [Stacks Project, Tag 00L6](https://stacks.math.columbia.edu/tag/00L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.StageRings
+open scoped _root_.AlgebraicGeometry
 
 open Space Stacks.Cohomology.SiteModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The value of a global function of `X` along a morphism `h : T ⟶ X` from an object of the
 site: the pullback along `h`, read on `T` itself. -/
@@ -77,7 +79,7 @@ theorem evalAt_pullbackRingHom {T V : BigFppfOver B S hS} {X : AlgebraicSpaces B
   change (globalSectionsRingHomSite B S hS h (pullbackRingHom B V f a)).val
     (op (idEtaleChart B S hS T)) = _
   rw [h1, hρ]
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (𝟙 _ ≫ yoneda.map ρ))).op).hom a = _
   rw [Category.id_comp, Functor.preimage_map]
   rfl
@@ -115,7 +117,7 @@ theorem evalAt_chart {X : AlgebraicSpaces B S hS} (U : Space.SmallEtale B S hS X
       change 𝟙 _ ≫ U.obj.hom = yoneda.map (𝟙 _) ≫ U.obj.hom
       rw [Category.id_comp, CategoryTheory.Functor.map_id, Category.id_comp]⟩
   refine (globalSectionsRingHomSite_val_chartDiagram B S hS _ e d).trans ?_
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 U.obj.left)).op).hom (e.val (op U)) =
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 U.obj.left)).op).hom (e.val (op U)) =
     e.val (op U)
   rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
   rfl
@@ -131,27 +133,27 @@ theorem evalAt_eq_zero_of_eq_comp {T T' : BigFppfOver B S hS} {X : AlgebraicSpac
   rw [evalAt_comp, he, map_zero]
 
 /-- The inclusion of an open subscheme lands in the open. -/
-theorem ι_mem (Y : Scheme.{u}) (O : Y.Opens) (z : O.toScheme) : O.ι z ∈ O := by
+theorem ι_mem (Y : AlgebraicGeometry.Scheme.{u}) (O : Y.Opens) (z : O.toScheme) : O.ι z ∈ O := by
   change O.ι z ∈ (O : Set Y)
-  rw [← Scheme.Opens.range_ι O]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
   exact ⟨z, rfl⟩
 
 /-- A point of an open lies in the image of its inclusion. -/
-theorem mem_range_ι_of_mem (Y : Scheme.{u}) (O : Y.Opens) (x : Y) (hx : x ∈ O) :
+theorem mem_range_ι_of_mem (Y : AlgebraicGeometry.Scheme.{u}) (O : Y.Opens) (x : Y) (hx : x ∈ O) :
     x ∈ Set.range O.ι := by
-  rwa [Scheme.Opens.range_ι]
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-! ### Localization on an affine scheme -/
 
 /-- On an affine scheme, a function vanishing on `D(r)` is killed by a power of `r`. -/
-theorem exists_pow_mul_eq_zero_of_appTop_ι_eq_zero (Y : Scheme.{u}) [IsAffine Y] (r : Γ(Y, ⊤))
+theorem exists_pow_mul_eq_zero_of_appTop_ι_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (r : Γ(Y, ⊤))
     (a : Γ(Y, ⊤)) (h : (Y.basicOpen r).ι.appTop a = 0) : ∃ n : ℕ, r ^ n * a = 0 := by
   obtain ⟨⟨_, n, rfl⟩, hn⟩ :=
     (IsLocalization.map_eq_zero_iff (Submonoid.powers r) Γ(Y.basicOpen r, ⊤) a).1 h
   exact ⟨n, hn⟩
 
 /-- On an affine scheme, every function on `D(r)` is a restriction divided by a power of `r`. -/
-theorem exists_mul_eq_appTop_ι (Y : Scheme.{u}) [IsAffine Y] (r : Γ(Y, ⊤))
+theorem exists_mul_eq_appTop_ι (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (r : Γ(Y, ⊤))
     (y : Γ(Y.basicOpen r, ⊤)) :
     ∃ (n : ℕ) (a : Γ(Y, ⊤)), y * (Y.basicOpen r).ι.appTop (r ^ n) = (Y.basicOpen r).ι.appTop a := by
   obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj (Submonoid.powers r) y
@@ -159,7 +161,7 @@ theorem exists_mul_eq_appTop_ι (Y : Scheme.{u}) [IsAffine Y] (r : Γ(Y, ⊤))
 
 /-- `exists_pow_mul_eq_zero_of_appTop_ι_eq_zero` for `D(r)` read as an object of the site. -/
 theorem exists_pow_mul_eq_zero_of_appTop_openSubHom_eq_zero (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (r a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (h : ((BigFppfOver.toScheme B S hS).map
       (openSubHom V (((BigFppfOver.toScheme B S hS).obj V).basicOpen r))).appTop a = 0) :
@@ -169,7 +171,7 @@ theorem exists_pow_mul_eq_zero_of_appTop_openSubHom_eq_zero (V : BigFppfOver B S
 
 /-- `exists_mul_eq_appTop_ι` for `D(r)` read as an object of the site. -/
 theorem exists_mul_eq_appTop_openSubHom (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (r : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (r : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
     (y : Γ((BigFppfOver.toScheme B S hS).obj
       (openSub V (((BigFppfOver.toScheme B S hS).obj V).basicOpen r)), ⊤)) :
     ∃ (n : ℕ) (a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
@@ -241,7 +243,7 @@ theorem exists_pow_mul_mem_range_of_finite {A C : Type*} [CommRing A] [IsNoether
 kernel pair. -/
 theorem exists_atlasKernelPairData_isAffine {X : AlgebraicSpaces B S hS}
     (hX : IsQuasiCompactSpace B S hS X.obj) :
-    ∃ D : AtlasKernelPairData B S hS X, IsAffine ((BigFppfOver.toScheme B S hS).obj D.U) := by
+    ∃ D : AtlasKernelPairData B S hS X, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D.U) := by
   obtain ⟨U, p, hU, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
   have hetale := presheaf_etale_of_isEtale (B := B) (S := S) (hS := hS) het
@@ -266,7 +268,7 @@ private theorem existsUnique_lift_of_mem_compl {V T : BigFppfOver B S hS}
 
 section Torsion
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   {X : AlgebraicSpaces B S hS} {f : X ⟶ schemeSpace V}
   {Z : Set (Space.points B S hS (yoneda.obj V))}
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
@@ -276,7 +278,7 @@ variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V
   (hiso : IsIso (pullback.snd f.hom (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι))
 
 include hZI in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- A morphism into the basic open `D(g) ⊆ V` of an element `g ∈ I` misses `Z = V(I)`. -/
 theorem pointsMap_comp_openSubHom_mem_compl {g : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
     (hg : g ∈ I) {T : BigFppfOver B S hS}
@@ -286,11 +288,11 @@ theorem pointsMap_comp_openSubHom_mem_compl {g : Γ((BigFppfOver.toScheme B S hS
       (((BigFppfOver.toScheme B S hS).obj V).basicOpen g))) y ∈ Zᶜ := by
   intro hy
   rw [Functor.map_comp, pointsMap_comp_apply, hZI, pointsToScheme_pointsMap_yoneda,
-    toScheme_map_openSubHom, Scheme.mem_zeroLocus_iff] at hy
+    toScheme_map_openSubHom, AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hy
   exact hy g hg (ι_mem _ _ _)
 
 include hiso in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- Two morphisms into `X` over a morphism into `V ∖ Z` agree. -/
 theorem eq_of_comp_eq {T : BigFppfOver B S hS} {y₁ y₂ : yoneda.obj T ⟶ X.obj}
     (h : y₁ ≫ f.hom = y₂ ≫ f.hom) (hZ : ∀ p, pointsMap B S hS _ (y₁ ≫ f.hom) p ∈ Zᶜ) :
@@ -299,7 +301,7 @@ theorem eq_of_comp_eq {T : BigFppfOver B S hS} {y₁ y₂ : yoneda.obj T ⟶ X.o
   exact (hu y₁ rfl).trans (hu y₂ h.symm).symm
 
 include hZI hiso in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- Over the basic open `D(g)` of an element `g ∈ I`, the morphism `f` has a section. -/
 theorem exists_section_basicOpen {g : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)} (hg : g ∈ I) :
     ∃ σ : schemeSpace (openSub V (((BigFppfOver.toScheme B S hS).obj V).basicOpen g)) ⟶ X,
@@ -311,7 +313,7 @@ theorem exists_section_basicOpen {g : Γ((BigFppfOver.toScheme B S hS).obj V, �
   exact ⟨ObjectProperty.homMk y, ObjectProperty.hom_ext _ hy⟩
 
 include hZI hiso in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- A global function of `X` vanishing on the section over `D(g)`, `g ∈ I`, is killed by a power
 of `g`. -/
 theorem exists_pow_mul_eq_zero_of_evalAt_eq_zero (hX : IsQuasiCompactSpace B S hS X.obj)
@@ -331,18 +333,18 @@ theorem exists_pow_mul_eq_zero_of_evalAt_eq_zero (hX : IsQuasiCompactSpace B S h
     ((BigFppfOver.toScheme B S hS).map ρ).appTop g
   let O := ((BigFppfOver.toScheme B S hS).obj D.U).basicOpen r
   let ιg := openSubHom V (((BigFppfOver.toScheme B S hS).obj V).basicOpen g)
-  have hιg : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ιg) := by
+  have hιg : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ιg) := by
     rw [toScheme_map_openSubHom]
-    exact inferInstanceAs (IsOpenImmersion (((BigFppfOver.toScheme B S hS).obj V).basicOpen g).ι)
+    exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (((BigFppfOver.toScheme B S hS).obj V).basicOpen g).ι)
   obtain ⟨τ, hτ⟩ := BigFppfOver.exists_comp_eq_of_isOpenImmersion ιg hιg
     (openSubHom D.U O ≫ ρ) (by
       rintro _ ⟨z, rfl⟩
       have hz : (BigFppfOver.toScheme B S hS).map (openSubHom D.U O) z ∈
           (BigFppfOver.toScheme B S hS).map ρ ⁻¹ᵁ
             ((BigFppfOver.toScheme B S hS).obj V).basicOpen g := by
-        rw [Scheme.preimage_basicOpen_top, toScheme_map_openSubHom]
+        rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, toScheme_map_openSubHom]
         exact ι_mem _ _ _
-      rw [Functor.map_comp, Scheme.Hom.comp_apply, toScheme_map_openSubHom]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, toScheme_map_openSubHom]
       exact mem_range_ι_of_mem _ _ _ hz)
   let Ug := openChart B S hS X.obj Uc O
   have hcomp : Ug.obj.hom ≫ f.hom = yoneda.map (τ ≫ ιg) := by
@@ -418,7 +420,7 @@ theorem exists_pow_smul_ker_coker
       ∀ x ∈ I ^ N,
         pullbackRingHom B V f x * c ∈ (pullbackRingHom B V f).range := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-    _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hX : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V inferInstance X.property
       (isAlgebraicSpace_yoneda B S hS V) f.hom hf.2.2
@@ -437,3 +439,4 @@ end Torsion
 end AlgebraicGeometry.Artin.StageRings
 
 end
+end Stacks

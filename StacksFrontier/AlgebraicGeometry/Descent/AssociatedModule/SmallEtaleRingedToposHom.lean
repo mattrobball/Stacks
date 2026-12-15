@@ -98,15 +98,17 @@ nontrivial Galois group the two already differ. So no argument may quote 070S (2
 * [Stacks Project, Tag 08H7](https://stacks.math.columbia.edu/tag/08H7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure sheaf of commutative rings and its underlying sheaf of rings -/
 
@@ -134,18 +136,18 @@ public theorem sheafCompose_forget₂_commRingStructureSheaf :
 Zariski site of `S` into the small étale site of `S`: over an open `U` it is the identification
 of the sections of `𝒪_S` over `U` with the global functions of the open subscheme `U`. -/
 public noncomputable def commRingStructureMap :
-    S.zariskiRingedTopos.O ⟶
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O ⟶
       ((opensToSmallEtale B S hS).sheafPushforwardContinuous CommRingCat.{u}
         (Opens.grothendieckTopology ↥S) (topology B S hS)).obj (ringedTopos B S hS).O where
   hom :=
-    { app := fun U => (Scheme.Opens.topIso U.unop).inv
+    { app := fun U => (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv
       naturality := fun _ _ h =>
         (Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm }
 
 /-- Over an open `U`, `commRingStructureMap` is the inverse of `Scheme.Opens.topIso U`. -/
 @[simp]
 public theorem commRingStructureMap_hom_app (U : (S.Opens)ᵒᵖ) :
-    (commRingStructureMap B S hS).hom.app U = (Scheme.Opens.topIso U.unop).inv := rfl
+    (commRingStructureMap B S hS).hom.app U = (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv := rfl
 
 /-- **Stacks 070R.** The morphism of ringed sites
 `id_{small, étale, Zar} : (S_étale, 𝒪) ⟶ (S_Zar, 𝒪_S)`: the continuous inclusion of the small
@@ -154,7 +156,7 @@ the sections of `𝒪_S` over an open with the functions on it. -/
 @[stacks 070R "the morphism of ringed sites `id_{small, étale, Zar} : (S_étale, 𝒪) → (S_Zar,
   𝒪_S)`, item (26) of the list of Topologies, Section 03FE at `f = id`"]
 public noncomputable def toZariskiRingedToposHom :
-    RingedToposSiteHom (ringedTopos B S hS) S.zariskiRingedTopos where
+    RingedToposSiteHom (ringedTopos B S hS) (AlgebraicGeometry.Scheme.zariskiRingedTopos S) where
   u := opensToSmallEtale B S hS
   isContinuous := isContinuous_opensToSmallEtale B S hS
   fSharp := commRingStructureMap B S hS
@@ -191,3 +193,4 @@ public theorem toZariskiRingedToposHom_pushforwardTopos :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

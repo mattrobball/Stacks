@@ -50,29 +50,32 @@ this hypothesis; lifts are given by base change of polarized families.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of relative ampleness -/
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Relative ampleness of an invertible sheaf of modules is stable under base change: if `L` is
 ample relative to `f : X ⟶ S` and `f' : X' ⟶ S'` is the base change of `f` along `S' ⟶ S`, then
 the pullback of `L` to `X'` is ample relative to `f'`. -/
 def RelativelyAmpleBaseChange : Prop :=
-  ∀ {X S X' S' : Scheme.{u}} {p : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S},
+  ∀ {X S X' S' : AlgebraicGeometry.Scheme.{u}} {p : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S},
     IsPullback p f' f g → ∀ (L : X.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
       [AlgebraicGeometry.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-        ((Scheme.Modules.pullback p).obj L)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L)],
       Stacks.RelativeAmple.IsRelativelyAmple f L →
-        Stacks.RelativeAmple.IsRelativelyAmple f' ((Scheme.Modules.pullback p).obj L)
+        Stacks.RelativeAmple.IsRelativelyAmple f' ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L)
 
 end Scheme.Modules
 
@@ -91,8 +94,8 @@ theorem heq_lineBundleIso {X Y : PolarizedFamily B} {f g : X ⟶ Y} (h : f = g) 
 /-- The comparison of polarizations of a composite of morphisms of polarized families. -/
 private theorem lineBundleIso_comp {x y z : PolarizedFamily B} (φ : y ⟶ x) (ψ : z ⟶ y) :
     Hom.lineBundleIso (ψ ≫ φ) =
-      (Scheme.Modules.pullbackComp ψ.totalMap φ.totalMap).symm.app x.lineBundle ≪≫
-        (Scheme.Modules.pullback ψ.totalMap).mapIso φ.lineBundleIso ≪≫ ψ.lineBundleIso := rfl
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ψ.totalMap φ.totalMap).symm.app x.lineBundle ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ψ.totalMap).mapIso φ.lineBundleIso ≪≫ ψ.lineBundleIso := rfl
 
 /-- A morphism of polarized families is determined by its base map together with its composite
 with a fixed morphism `φ`. -/
@@ -153,10 +156,10 @@ def fillIn {x y z : PolarizedFamily B} (φ : y ⟶ x) (ψ : z ⟶ x) (f : z.base
   totalMap := fillInTotalMap φ ψ f hcomm
   cartesian := isPullback_fillInTotalMap φ ψ f hcomm
   lineBundleIso :=
-    ((Scheme.Modules.pullback (fillInTotalMap φ ψ f hcomm)).mapIso φ.lineBundleIso).symm ≪≫
-      ((Scheme.Modules.pullbackComp (fillInTotalMap φ ψ f hcomm) φ.totalMap).symm.app
+    ((AlgebraicGeometry.Scheme.Modules.pullback (fillInTotalMap φ ψ f hcomm)).mapIso φ.lineBundleIso).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (fillInTotalMap φ ψ f hcomm) φ.totalMap).symm.app
         x.lineBundle).symm ≪≫
-        eqToIso (congrArg (fun k => (Scheme.Modules.pullback k).obj x.lineBundle)
+        eqToIso (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback k).obj x.lineBundle)
           (fillInTotalMap_comp_totalMap φ ψ f hcomm)) ≪≫ ψ.lineBundleIso
 
 /-- The base map of the fill-in is the given morphism of base schemes. -/
@@ -170,7 +173,7 @@ theorem fillIn_comp {x y z : PolarizedFamily B} (φ : y ⟶ x) (ψ : z ⟶ x) (f
     (hcomm : f ≫ φ.baseMap = ψ.baseMap) : fillIn φ ψ f hcomm ≫ φ = ψ := by
   refine Hom.ext hcomm (fillInTotalMap_comp_totalMap φ ψ f hcomm) ?_
   refine HEq.trans (heq_of_eq ?_)
-    (eqToIso_trans_heq (congrArg (fun k => (Scheme.Modules.pullback k).obj x.lineBundle)
+    (eqToIso_trans_heq (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback k).obj x.lineBundle)
       (fillInTotalMap_comp_totalMap φ ψ f hcomm)) ψ.lineBundleIso)
   rw [lineBundleIso_comp]
   exact Iso.ext (by simp [fillIn])
@@ -204,7 +207,7 @@ theorem isInvertible_pullback_lineBundle (x : PolarizedFamily B) {V : B.Schemes}
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (Limits.pullback x.toBase (B.inclusion.map g)).presheaf
       (Limits.pullback x.toBase (B.inclusion.map g)).ringCatSheaf.property
-      ((Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
         x.lineBundle) :=
   have := x.invertible
   Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
@@ -217,24 +220,24 @@ def baseChange (x : PolarizedFamily B) {V : B.Schemes} (g : V ⟶ x.base)
     (hample :
       letI := x.isInvertible_pullback_lineBundle g
       Stacks.RelativeAmple.IsRelativelyAmple (Limits.pullback.snd x.toBase (B.inclusion.map g))
-        ((Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
           x.lineBundle)) : PolarizedFamily B where
   base := V
   total := Limits.pullback x.toBase (B.inclusion.map g)
   toBase := Limits.pullback.snd x.toBase (B.inclusion.map g)
-  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+  proper := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback x.toBase (B.inclusion.map g)) x.proper
-  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat)
+  flat := MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Flat)
     (IsPullback.of_hasPullback x.toBase (B.inclusion.map g)) x.flat
   finitePresentation :=
-    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @LocallyOfFinitePresentation)
+    ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
         (IsPullback.of_hasPullback x.toBase (B.inclusion.map g)) x.finitePresentation.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
         (IsPullback.of_hasPullback x.toBase (B.inclusion.map g)) x.finitePresentation.2.1,
-      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiSeparated)
+      MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated)
         (IsPullback.of_hasPullback x.toBase (B.inclusion.map g)) x.finitePresentation.2.2⟩
   lineBundle :=
-    (Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj x.lineBundle
+    (AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj x.lineBundle
   invertible := x.isInvertible_pullback_lineBundle g
   relativelyAmple := hample
 
@@ -244,7 +247,7 @@ def baseChangeHom (x : PolarizedFamily B) {V : B.Schemes} (g : V ⟶ x.base)
     (hample :
       letI := x.isInvertible_pullback_lineBundle g
       Stacks.RelativeAmple.IsRelativelyAmple (Limits.pullback.snd x.toBase (B.inclusion.map g))
-        ((Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map g))).obj
           x.lineBundle)) : x.baseChange g hample ⟶ x where
   baseMap := g
   totalMap := Limits.pullback.fst x.toBase (B.inclusion.map g)
@@ -275,7 +278,7 @@ theorem polarizedProjection_existsLift {B : BigFppfSite.{u}}
   have := x.isInvertible_pullback_lineBundle f
   have hample :
       Stacks.RelativeAmple.IsRelativelyAmple (Limits.pullback.snd x.toBase (B.inclusion.map f))
-        ((Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map f))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst x.toBase (B.inclusion.map f))).obj
           x.lineBundle) :=
     hbc (IsPullback.of_hasPullback x.toBase (B.inclusion.map f)) x.lineBundle x.relativelyAmple
   exact ⟨x.baseChange f hample, x.baseChangeHom f hample,
@@ -287,10 +290,11 @@ theorem polarizedProjection_existsLift {B : BigFppfSite.{u}}
 category fibred in groupoids over the big fppf site. -/
 theorem polarizedProjection_isFiberedInGroupoids {B : BigFppfSite.{u}}
     (hbc : Scheme.Modules.RelativelyAmpleBaseChange.{u}) :
-    (polarizedProjection B).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B)) where
   exists_lift f x hx := polarizedProjection_existsLift hbc f x hx
   unique_lift φ ψ f hcomm := polarizedProjection_uniqueLift φ ψ f hcomm
 
 end AlgebraicGeometry
 
 end
+end Stacks

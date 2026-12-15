@@ -70,15 +70,17 @@ morphisms of the site can recover those morphisms through fullness of `CategoryT
 * [Stacks Project, Tag 0CFV](https://stacks.math.columbia.edu/tag/0CFV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale morphism of the site through a prescribed point, factoring through a given smooth
 morphism.** Let `m : T ⟶ U` be a morphism of the big fppf category over `S` which is smooth on
@@ -91,17 +93,17 @@ satisfy the size cutoff of `B`. Restricting to an affine open neighbourhood of t
 point keeps all three conclusions and makes the source affine, hence quasi-compact and of size
 bounded by that of `U`. -/
 theorem exists_etale_site_factorisation_of_smooth {U T : BigFppfOver B S hS} (m : T ⟶ U)
-    (hm : Smooth ((BigFppfOver.toScheme B S hS).map m))
+    (hm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map m))
     (x : (BigFppfOver.toScheme B S hS).obj U)
     (hx : x ∈ Set.range ((BigFppfOver.toScheme B S hS).map m)) :
     ∃ (R : BigFppfOver B S hS) (c : R ⟶ T),
-      Etale ((BigFppfOver.toScheme B S hS).map (c ≫ m)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (c ≫ m)) ∧
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (c ≫ m)) := by
   obtain ⟨N, g, hg⟩ :=
     exists_etaleNeighborhood_lift_of_smooth ((BigFppfOver.toScheme B S hS).map m) x hx
   obtain ⟨V, hV, hpV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := N.scheme) (x := N.point) (U := ⊤) trivial
-  have : IsAffine V.toScheme := hV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := N.scheme) (x := N.point) (U := ⊤) trivial
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   have hcontains : B.Contains V.toScheme :=
     (Scheme.size_le_of_locallyOfFiniteType (V.ι ≫ N.toBase)).trans_lt U.left.property
   let cs : B.obj hcontains ⟶ T.left := B.inclusion.preimage
@@ -122,7 +124,7 @@ private theorem exists_etale_site_factorisation_of_isSmoothCovering {I : Type v}
     (hq : IsSmoothCovering B S hS (fun i => yoneda.obj (Z i)) (fun i => yoneda.map (q i)))
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     ∃ (i : I) (R : BigFppfOver B S hS) (e : R ⟶ Z i),
-      Etale ((BigFppfOver.toScheme B S hS).map (e ≫ q i)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (e ≫ q i)) ∧
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (e ≫ q i)) := by
   obtain ⟨y, rfl⟩ := (bijective_pointsToScheme B S hS U).surjective x
   obtain ⟨i, t, ht⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hq.jointly_surjective y)
@@ -182,7 +184,7 @@ theorem exists_isEtaleCovering_representable_refining_isSmoothCovering
     fun i => ⟨yoneda.obj (W i), isAlgebraicSpace_yoneda B S hS (W i)⟩
   let asp : Us ⟶ Xs := ObjectProperty.homMk a
   let bsp : ∀ i, Ws i ⟶ Xs := fun i => ObjectProperty.homMk (b i ≫ f i)
-  have hPcov : IsSmoothCovering B S hS (fun i => pullback a (b i ≫ f i))
+  have hPcov : IsSmoothCovering B S hS (fun i => Limits.pullback a (b i ≫ f i))
       (fun i => pullback.fst a (b i ≫ f i)) :=
     isSmoothCovering_fiberProduct B S hS Ws bsp asp (hsm.comp_etale_atlas B S hS hb hbpts)
   choose Z d hdet hdpts using fun i =>
@@ -218,3 +220,4 @@ theorem exists_isEtaleCovering_representable_refining_isSmoothCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

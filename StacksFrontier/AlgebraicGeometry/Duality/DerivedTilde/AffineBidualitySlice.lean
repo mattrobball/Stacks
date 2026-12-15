@@ -27,8 +27,8 @@ isomorphism exactly when the biduality morphism of `ω̃`, `M̃` on `Spec Γ(X, 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -146,27 +146,27 @@ theorem isIso_derivedBiduality_overEquiv_iff (X : Scheme.{u}) (V : X.Opens)
     {A' B' : DerivedCategory (StructureSheafModules V.toScheme.sheaf)}
     (a : (OverEquivTensor.overEquivMod X V).functor.mapDerivedCategory.obj A ≅ A')
     (b : (OverEquivTensor.overEquivMod X V).functor.mapDerivedCategory.obj B ≅ B') :
-    IsIso (RingedSite.derivedBiduality ((Stacks.SheafOfModules.ringedSite X.sheaf).over V) A B) ↔
+    IsIso (AlgebraicGeometry.RingedSite.derivedBiduality ((Stacks.SheafOfModules.ringedSite X.sheaf).over V) A B) ↔
       IsIso (derivedBiduality V.toScheme.sheaf A' B') :=
   CategoryTheory.BidualityTransfer.isIso_iff_of_equivalence
     (Stacks.SheafOfModules.derivedTensorProductFunctor
       ((Stacks.SheafOfModules.ringedSite X.sheaf).over V))
     (derivedTensor V.toScheme.sheaf)
-    (RingedSite.derivedTensorBraiding ((Stacks.SheafOfModules.ringedSite X.sheaf).over V))
+    (AlgebraicGeometry.RingedSite.derivedTensorBraiding ((Stacks.SheafOfModules.ringedSite X.sheaf).over V))
     (derivedTensorBraiding V.toScheme.sheaf)
     (OverEquivTensor.overEquivDerivedEquivalence X V)
     (fun A B => ((OverEquivTensor.overEquivDerivedTensorNatIso X V).app A).app B)
     (fun g B => NatTrans.congr_app
       ((OverEquivTensor.overEquivDerivedTensorNatIso X V).hom.naturality g) B)
     (fun A _ _ g => ((OverEquivTensor.overEquivDerivedTensorNatIso X V).hom.app A).naturality g)
-    (fun L _ _ g => RingedSite.derivedTensorBraiding_naturality_right _ L g)
+    (fun L _ _ g => AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_right _ L g)
     (fun L _ _ g => derivedTensorBraiding_naturality_right _ L g)
     (fun g L => derivedTensorBraiding_naturality_left _ g L)
-    (RingedSite.derivedSheafHomCounit _ B A)
-    (fun Z => RingedSite.tensorHomBijective_derivedSheafHomCounit _ B A Z)
-    (RingedSite.derivedSheafHomCounit _ _ A)
-    (fun Z => RingedSite.tensorHomBijective_derivedSheafHomCounit _ _ A Z)
-    (RingedSite.derivedBiduality _ A B) (RingedSite.derivedBiduality_spec _ A B)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit _ B A)
+    (fun Z => AlgebraicGeometry.RingedSite.tensorHomBijective_derivedSheafHomCounit _ B A Z)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit _ _ A)
+    (fun Z => AlgebraicGeometry.RingedSite.tensorHomBijective_derivedSheafHomCounit _ _ A Z)
+    (AlgebraicGeometry.RingedSite.derivedBiduality _ A B) (AlgebraicGeometry.RingedSite.derivedBiduality_spec _ A B)
     b a
     (derivedSheafHomCounit _ B' A')
     (fun Z => tensorHomBijective_derivedSheafHomCounit' _ B' A' Z)
@@ -190,7 +190,7 @@ theorem isIso_derivedBiduality_restrictD_iff_of_models {X : Scheme.{u}} (V : X.O
         ((SheafOfModules.overFunctor.{u} X.ringCatSheaf V).mapDerivedCategory.obj L) ≅
       (tilde.functor Γ(X, V) ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj M) :
-    IsIso (RingedSite.derivedBiduality ((ringedSite X.sheaf).over V)
+    IsIso (AlgebraicGeometry.RingedSite.derivedBiduality ((ringedSite X.sheaf).over V)
         ((restrictD (ringedSite X.sheaf) V).obj K) ((restrictD (ringedSite X.sheaf) V).obj L)) ↔
       IsIso (derivedBiduality (Spec Γ(X, V)).sheaf
         ((derivedTildeStructureSheafModules Γ(X, V)).obj ω)
@@ -221,7 +221,7 @@ theorem isIso_derivedBiduality_of_affineModels {X : Scheme.{u}} (K L : DerivedCa
       IsIso (derivedBiduality (Spec Γ(X, V)).sheaf
         ((derivedTildeStructureSheafModules Γ(X, V)).obj ω)
         ((derivedTildeStructureSheafModules Γ(X, V)).obj M))) :
-    IsIso (RingedSite.derivedBiduality (ringedSite X.sheaf) K L) := by
+    IsIso (AlgebraicGeometry.RingedSite.derivedBiduality (ringedSite X.sheaf) K L) := by
   have hY : (Stacks.SheafOfModules.ringedSite X.sheaf).J.CoversTop
       (fun V : X.affineOpens => (V : X.Opens)) :=
     (Opens.coversTop_iff _ _).2 (TopologicalSpace.IsOpenCover.mk (iSup_affineOpens_eq_top X))

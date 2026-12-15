@@ -52,18 +52,20 @@ and points between the two.
 * [Stacks Project, Tag 01WM](https://stacks.math.columbia.edu/tag/01WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Transporting a point along an equality of schemes and back returns the point. -/
-private lemma eqToHom_base_cast_symm {X Y : Scheme.{u}} (e : X = Y) (y : Y) :
+private lemma eqToHom_base_cast_symm {X Y : AlgebraicGeometry.Scheme.{u}} (e : X = Y) (y : Y) :
     (eqToHom e) (e.symm ▸ y) = y := by
   cases e
   rfl
@@ -148,34 +150,34 @@ private lemma surjective_pullback_snd_comp_source (G : Stacks.Groupoids.Groupoid
     {U' : Over S} (g : U' ⟶ G.objects)
     (horbit : ∀ u : G.objects.left, ∃ u' : U'.left, ∃ r : G.arrows.left,
       G.source.left r = u ∧ G.target.left r = g.left u') :
-    Surjective (pullback.snd g.left G.target.left ≫ G.source.left) := by
+    AlgebraicGeometry.Surjective (pullback.snd g.left G.target.left ≫ G.source.left) := by
   refine ⟨fun x => ?_⟩
   obtain ⟨y, r, hsrc, htgt⟩ := horbit x
-  obtain ⟨p, _, hp₁⟩ := Scheme.Pullback.exists_preimage_pullback y r htgt.symm
+  obtain ⟨p, _, hp₁⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y r htgt.symm
   exact ⟨p, (congrArg G.source.left hp₁).trans hsrc⟩
 
 /-- A set whose preimage under an integral surjective morphism is an affine open is itself an
 affine open. -/
-private lemma exists_isOpen_isAffineOpen_of_preimage_eq {P X : Scheme.{u}} (h : P ⟶ X)
-    [IsIntegralHom h] [Surjective h] {T : Set X} {V : P.Opens} (hV : IsAffineOpen V)
-    (hT : h.base ⁻¹' T = V) : ∃ hTo : IsOpen T, IsAffineOpen (⟨T, hTo⟩ : X.Opens) := by
+private lemma exists_isOpen_isAffineOpen_of_preimage_eq {P X : AlgebraicGeometry.Scheme.{u}} (h : P ⟶ X)
+    [AlgebraicGeometry.IsIntegralHom h] [AlgebraicGeometry.Surjective h] {T : Set X} {V : P.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hT : h.base ⁻¹' T = V) : ∃ hTo : IsOpen T, AlgebraicGeometry.IsAffineOpen (⟨T, hTo⟩ : X.Opens) := by
   have hTo : IsOpen T := by
-    refine ((IsClosedMap.isQuotientMap (Scheme.Hom.isClosedMap h) h.continuous
+    refine ((IsClosedMap.isQuotientMap (AlgebraicGeometry.Scheme.Hom.isClosedMap h) h.continuous
       h.surjective).isCoinducing.isOpen_preimage).mp ?_
     rw [hT]
     exact V.is_open'
   refine ⟨hTo, ?_⟩
   let W : X.Opens := ⟨T, hTo⟩
-  have : IsAffine (h ⁻¹ᵁ W) := show IsAffineOpen (h ⁻¹ᵁ W) by
+  have : AlgebraicGeometry.IsAffine (h ⁻¹ᵁ W) := show AlgebraicGeometry.IsAffineOpen (h ⁻¹ᵁ W) by
     convert hV using 1
     exact TopologicalSpace.Opens.ext hT
-  have : Surjective (h ∣_ W) := ⟨fun y => by
+  have : AlgebraicGeometry.Surjective (h ∣_ W) := ⟨fun y => by
     obtain ⟨x, hx⟩ := h.surjective y.val
     have hmem : x ∈ h ⁻¹ᵁ W := by
       change h.base x ∈ W
       rw [hx]
       exact y.property
-    exact ⟨⟨x, hmem⟩, Subtype.ext ((morphismRestrict_base_coe h W ⟨x, hmem⟩).trans hx)⟩⟩
+    exact ⟨⟨x, hmem⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe h W ⟨x, hmem⟩).trans hx)⟩⟩
   exact Stacks.AffineFromUniversallyClosed.isAffine_of_surjective_universallyClosed (h ∣_ W)
 
 /-- **[Stacks, Tag 0ABE]**.  Let `G` be a groupoid scheme over `S` whose source and target maps
@@ -184,15 +186,15 @@ let `R` be the restriction of `G` along `g`.  A point of the object scheme of `R
 an invariant affine open has its image in `G.objects` contained in an invariant affine open. -/
 @[stacks 0ABE]
 theorem exists_invariant_affine_open_of_restriction_integral
-    (G : Stacks.Groupoids.GroupoidScheme S) [IsIntegralHom G.source.left]
-    [IsIntegralHom G.target.left] {U' : Over S} {g : U' ⟶ G.objects} [IsIntegralHom g.left]
+    (G : Stacks.Groupoids.GroupoidScheme S) [AlgebraicGeometry.IsIntegralHom G.source.left]
+    [AlgebraicGeometry.IsIntegralHom G.target.left] {U' : Over S} {g : U' ⟶ G.objects} [AlgebraicGeometry.IsIntegralHom g.left]
     (R : GroupoidScheme.Restriction G g)
     (horbit : ∀ u : G.objects.left, ∃ u' : U'.left, ∃ r : G.arrows.left,
       G.source.left r = u ∧ G.target.left r = g.left u')
     (u' : R.groupoid.objects.left) (W' : R.groupoid.objects.left.Opens)
-    (hW'inv : Stacks.Groupoids.IsInvariantOpen R.groupoid W') (hW'aff : IsAffineOpen W')
+    (hW'inv : Stacks.Groupoids.IsInvariantOpen R.groupoid W') (hW'aff : AlgebraicGeometry.IsAffineOpen W')
     (hu' : u' ∈ W') :
-    ∃ W : G.objects.left.Opens, Stacks.Groupoids.IsInvariantOpen G W ∧ IsAffineOpen W ∧
+    ∃ W : G.objects.left.Opens, Stacks.Groupoids.IsInvariantOpen G W ∧ AlgebraicGeometry.IsAffineOpen W ∧
       R.hom.mapObjects.left u' ∈ W := by
   classical
   let fromU : U'.left ⟶ R.groupoid.objects.left := (eqToHom R.objects_eq.symm).left
@@ -205,9 +207,9 @@ theorem exists_invariant_affine_open_of_restriction_integral
   let x' : U'.left := (eqToHom R.objects_eq).left u'
   have hfromU : fromU x' = u' := over_eqToHom_symm_base_apply R.objects_eq u'
   let V' : U'.left.Opens := fromU ⁻¹ᵁ W'
-  have hV'aff : IsAffineOpen V' := hW'aff.preimage_of_isIso fromU
+  have hV'aff : AlgebraicGeometry.IsAffineOpen V' := hW'aff.preimage_of_isIso fromU
   have hx'V' : x' ∈ V' := show fromU x' ∈ W' from hfromU ▸ hu'
-  let P : Scheme.{u} := pullback g.left G.target.left
+  let P : AlgebraicGeometry.Scheme.{u} := Limits.pullback g.left G.target.left
   let pr₀ : P ⟶ U'.left := pullback.fst g.left G.target.left
   let pr₁ : P ⟶ G.arrows.left := pullback.snd g.left G.target.left
   let h : P ⟶ G.objects.left := pr₁ ≫ G.source.left
@@ -228,7 +230,7 @@ theorem exists_invariant_affine_open_of_restriction_integral
       ((hct.trans (hpr p)).trans (hmap (pr₀ p)).symm)
     change fromU (pr₀ p) ∈ W'
     exact hbt ▸ hW'inv b (hbs ▸ hzV)
-  have : Surjective h := surjective_pullback_snd_comp_source G g horbit
+  have : AlgebraicGeometry.Surjective h := surjective_pullback_snd_comp_source G g horbit
   obtain ⟨hWo, hWaff⟩ :=
     exists_isOpen_isAffineOpen_of_preimage_eq h (hV'aff.preimage pr₀) hpreSet
   refine ⟨⟨Wset, hWo⟩, ?_, hWaff, ?_⟩
@@ -244,3 +246,4 @@ theorem exists_invariant_affine_open_of_restriction_integral
 end AlgebraicGeometry
 
 end
+end Stacks

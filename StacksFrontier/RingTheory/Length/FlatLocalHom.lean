@@ -36,6 +36,7 @@ over `A` if and only if `B ⊗[A] M` has finite length over `B`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- The extension `𝔪_A B` of the maximal ideal of `A` along `algebraMap A B`, that is, the
@@ -153,3 +154,5 @@ theorem length_quotient_maximalIdeal_map_mul_eq
   have key := length_baseChange B C (B ⧸ Ideal.map f (maximalIdeal A))
   rw [halg, length_baseChange_quotient_eq g, Ideal.map_map] at key
   exact key.symm
+end
+end Stacks

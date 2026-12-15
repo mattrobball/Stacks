@@ -155,7 +155,7 @@ effective Cartier divisor on `W` and `D₁ ∩ p^{-1}W` is one on `p^{-1}W` — 
 `i₁^*p^*[W]` and `p₁^*i^*[W]` are **equal**, both being the fundamental cycle of the
 scheme-theoretic inverse image of `W` in `D₁`. -/
 theorem leftRule_cycle_eq_rightRule_cycle_of_cartier
-    (W : Y.IdealSheafData) (hWint : IsIntegral W.subscheme)
+    (W : Y.IdealSheafData) (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor
       ((zeroIdeal Y L₁ L₂ s).comap W.subschemeι))

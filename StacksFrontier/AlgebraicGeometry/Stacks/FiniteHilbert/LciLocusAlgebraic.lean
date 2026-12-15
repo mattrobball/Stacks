@@ -38,16 +38,18 @@ is an algebraic stack, and that `𝒴` is an algebraic stack as soon as the 1-mo
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -57,7 +59,7 @@ of `S` with `𝒳` representable by an algebraic space and `F` representable by 
 surjective, flat and locally of finite presentation, the locus `ℋ_{d,lci}(𝒳/𝒴)` of Stacks 06CJ
 is an algebraic stack. -/
 theorem isAlgebraicStack_lciFiniteHilbertCategory (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -67,8 +69,8 @@ theorem isAlgebraicStack_lciFiniteHilbertCategory (hd : 0 < d)
   have : NeZero d := ⟨hd.ne'⟩
   have hflat := fun U y hy P hP he => (hFprops U y hy P hP he).2.1
   have hlfp := fun U y hy P hP he => (hFprops U y hy P hP he).2.2
-  have h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids :=
+  have h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p) :=
     isFiberedInGroupoids_lciFiniteHilbertCategory
       (FiniteHilbert.hasOpenLciLocus hF hflat hlfp)
   exact isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces.{u, w} B S hS
@@ -85,12 +87,12 @@ hypotheses on `F` of `isAlgebraicStack_lciFiniteHilbertCategory`, if the 1-morph
 representable by algebraic spaces and relatively surjective and smooth, then `𝒴` is an algebraic
 stack. -/
 theorem isAlgebraicStack_of_lciFiniteHilbertCoveringMorphism (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids)
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p))
     (hq : IsRepresentableByAlgebraicSpaces B S hS (lciFiniteHilbertToTargetFibered h).hom)
     (hqP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS ⊓ Space.smoothMorphismProperty B S hS)
@@ -103,3 +105,4 @@ theorem isAlgebraicStack_of_lciFiniteHilbertCoveringMorphism (hd : 0 < d)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

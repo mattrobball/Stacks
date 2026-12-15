@@ -64,7 +64,7 @@ A smooth curve over `k` satisfies the hypotheses, by
 `AlgebraicGeometry.trdeg_functionField_eq_one`, so this is more general than the tag. -/
 @[stacks 03RJ, sga "4½ Arcata 3.3.2" "more general"]
 theorem isZero_rightDerived_genericPointDirectImage_multiplicativeSheaf_of_trdeg_eq_one
-    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} [IsIntegral X]
+    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [Algebra k X.functionField] (hK : Algebra.trdeg k X.functionField = 1)
     (q : ℕ) (hq : 1 ≤ q) :
     IsZero (((etaleAbelianDirectImage.{u, u + 1} (genericPointInclusion X)).rightDerived q).obj

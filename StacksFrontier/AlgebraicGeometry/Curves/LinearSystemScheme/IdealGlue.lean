@@ -41,7 +41,7 @@ under `Uᵢ ×_Y Uₗ ⟶ Uₗ` of the restriction of `Zᵢ` to `Uᵢ ×_Y Uₗ`
 theorem comap_map_eq_map_comap {Y Ui Ul : Scheme.{u}} (ji : Ui ⟶ Y) (jl : Ul ⟶ Y)
     [Flat jl] [QuasiCompact ji] (Zi : Ui.IdealSheafData) :
     (Zi.map ji).comap jl = (Zi.comap (pullback.fst ji jl)).map (pullback.snd ji jl) := by
-  rw [Scheme.IdealSheafData.map, ← ker_pullback_snd_eq_comap,
+  rw [Scheme.IdealSheafData.map, ← AlgebraicGeometry.ker_pullback_snd_eq_comap,
     ← Scheme.Hom.ker_comp_of_isIso (pullbackRightPullbackFstIso ji jl Zi.subschemeι).hom,
     pullbackRightPullbackFstIso_hom_snd, ← Scheme.IdealSheafData.map_ker]
   congr 1

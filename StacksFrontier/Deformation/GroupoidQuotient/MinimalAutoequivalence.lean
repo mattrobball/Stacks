@@ -73,10 +73,11 @@ Yoneda for `𝒞_Λ` (Stacks 06HD).
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -184,7 +185,7 @@ public theorem quotientMap_map_ι {C : Type u} [Category.{v} C]
     {x y : G.Evaluation T} (a : x ⟶ y) :
     (quotientMap F).map ((Grothendieck.ι (evaluationFunctor G) T).map a) =
       (Grothendieck.ι (evaluationFunctor H) T).map ((F.evaluation T).map a) :=
-  (Functor.congr_hom (Grothendieck.ι_comp_map
+  (Functor.congr_hom (CategoryTheory.Grothendieck.ι_comp_map
       (Functor.whiskerRight (evaluationNatTrans F) Grpd.forgetToCat) T) a).trans
     (transport_absorb _ _ _)
 
@@ -329,7 +330,7 @@ end
 /-! ### Autoequivalences of the quotient of a minimal groupoid in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -494,3 +495,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

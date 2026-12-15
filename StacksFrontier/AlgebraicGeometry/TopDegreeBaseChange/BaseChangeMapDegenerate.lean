@@ -82,7 +82,7 @@ clause (c)).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open DerivedCategory
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -110,14 +110,14 @@ theorem isZero_rightDerivedPlus_of_isZero_homologyFunctor_obj (F : A ⥤ B) [F.A
     (hβ : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (M : A) (i : ℤ)
-    (h : IsZero ((homologyFunctor B i).obj (R.obj ((singleFunctor A 0).obj M)))) :
-    IsZero ((F.rightDerivedPlus i).obj M) := by
+    (h : IsZero ((DerivedCategory.homologyFunctor B i).obj (R.obj ((singleFunctor A 0).obj M)))) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus F i)).obj M) := by
   have hE : ((DerivedCategory.Plus.singleFunctor A 0).obj M).obj.IsGE 0 := by
     change ((singleFunctor A 0).obj M).IsGE 0
     infer_instance
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus F R β hβ
     ((DerivedCategory.Plus.singleFunctor A 0).obj M) 0 hE
-  exact IsZero.of_iso h ((homologyFunctor B i).mapIso e).symm
+  exact IsZero.of_iso h ((DerivedCategory.homologyFunctor B i).mapIso e).symm
 
 end Generic
 
@@ -131,8 +131,8 @@ variable {X Y : Scheme.{u}}
 invertible at the K-injective complexes. -/
 theorem isZero_homologyFunctor_derivedPushforward_of_isZero_rightDerivedPlus (f : X ⟶ Y)
     (F : X.Modules) (i : ℤ)
-    (h : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
-    IsZero ((homologyFunctor Y.Modules i).obj
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
+    IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f.toLRSHom.toShHom).obj
         ((singleFunctor X.Modules 0).obj F))) :=
   isZero_homologyFunctor_obj_of_isZero_rightDerivedPlus
@@ -149,10 +149,10 @@ the canonical base-change map are stated at the unbounded model while the availa
 is stated at the bounded below one. -/
 theorem isZero_rightDerivedPlus_of_isZero_homologyFunctor_derivedPushforward (f : X ⟶ Y)
     (F : X.Modules) (i : ℤ)
-    (h : IsZero ((homologyFunctor Y.Modules i).obj
+    (h : IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f.toLRSHom.toShHom).obj
         ((singleFunctor X.Modules 0).obj F)))) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F) :=
   isZero_rightDerivedPlus_of_isZero_homologyFunctor_obj
     (modulePushforward f.toLRSHom.toShHom)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f.toLRSHom.toShHom)
@@ -179,8 +179,8 @@ theorem isIso_topDirectImageBaseChangeMap_of_isZero
     (h' : X'' ⟶ S.X') (f'' : X'' ⟶ Y'') (h : Y'' ⟶ S.Y')
     (sq : h'.toLRSHom.toShHom ≫ S.f'.toLRSHom.toShHom
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom)
-    (hsrc : IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F'))
-    (htgt : IsZero (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+    (hsrc : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F'))
+    (htgt : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
       ((Scheme.Modules.pullback h').obj F'))) :
     IsIso (topDirectImageBaseChangeMap S F' h' f'' h sq) :=
   IsZero.isIso
@@ -277,11 +277,11 @@ def topDirectImageBaseChangeMapSelf
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
     (F' : S.X'.Modules) [F'.IsQuasicoherent] :
     (Scheme.Modules.pullback (𝟙 S.Y')).obj
-      ((homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
+      ((DerivedCategory.homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           S.f'.toLRSHom.toShHom).obj
           ((singleFunctor S.X'.Modules 0).obj F'))) ⟶
-    (homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
+    (DerivedCategory.homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         S.f'.toLRSHom.toShHom).obj
         ((singleFunctor S.X'.Modules 0).obj
@@ -294,9 +294,9 @@ def topDirectImageBaseChangeMapSelf
 `Rf'_*(F'[0])` would force the vanishing of `R^d f'_* F'`. -/
 theorem not_isZero_source_topDirectImageBaseChangeMapSelf
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u}) (F' : S.X'.Modules)
-    (hne : ¬ IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')) :
+    (hne : ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')) :
     ¬ IsZero ((Scheme.Modules.pullback (𝟙 S.Y')).obj
-      ((homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
+      ((DerivedCategory.homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           S.f'.toLRSHom.toShHom).obj
           ((singleFunctor S.X'.Modules 0).obj F')))) := by
@@ -309,8 +309,8 @@ theorem not_isZero_source_topDirectImageBaseChangeMapSelf
 `R^d f'_* F'` is.** -/
 theorem not_isZero_target_topDirectImageBaseChangeMapSelf
     (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u}) (F' : S.X'.Modules)
-    (hne : ¬ IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')) :
-    ¬ IsZero ((homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
+    (hne : ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')) :
+    ¬ IsZero ((DerivedCategory.homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         S.f'.toLRSHom.toShHom).obj
         ((singleFunctor S.X'.Modules 0).obj
@@ -318,7 +318,7 @@ theorem not_isZero_target_topDirectImageBaseChangeMapSelf
   intro hz
   exact hne (IsZero.of_iso
     (isZero_rightDerivedPlus_of_isZero_homologyFunctor_derivedPushforward S.f' _ (S.d : ℤ) hz)
-    (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).mapIso
       ((Scheme.Modules.pullbackId S.X').app F').symm))
 
 /-- **The source of the canonical map is nonzero at the structure sheaf of the base case, at
@@ -329,7 +329,7 @@ theorem not_isZero_source_topDirectImageBaseChangeMapSelf_unit {X Y : Scheme.{u}
     [QuasiSeparatedSpace Y] [Nontrivial Γ(X, (⊤ : X.Opens))] :
     ¬ IsZero ((Scheme.Modules.pullback
       (𝟙 (Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.ofIsAffineHomSelf f 0).Y')).obj
-      ((homologyFunctor
+      ((DerivedCategory.homologyFunctor
           (Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.ofIsAffineHomSelf f 0).Y'.Modules
           (((Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.ofIsAffineHomSelf
             f 0).d : ℕ) : ℤ)).obj
@@ -349,7 +349,7 @@ theorem not_isZero_source_topDirectImageBaseChangeMapSelf_unit {X Y : Scheme.{u}
 theorem not_isZero_target_topDirectImageBaseChangeMapSelf_unit {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsAffineHom f] [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] [Nontrivial Γ(X, (⊤ : X.Opens))] :
-    ¬ IsZero ((homologyFunctor
+    ¬ IsZero ((DerivedCategory.homologyFunctor
         (Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.ofIsAffineHomSelf f 0).Y'.Modules
         (((Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.ofIsAffineHomSelf
           f 0).d : ℕ) : ℤ)).obj

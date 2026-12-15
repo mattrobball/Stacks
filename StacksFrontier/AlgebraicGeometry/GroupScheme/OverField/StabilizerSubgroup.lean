@@ -35,17 +35,19 @@ of `h h'` by Perrin's content lemma (`AlgebraicGeometry.injective_res_of_forall_
 * D. Perrin, *Schémas en groupes quasi-compacts sur un corps*, thèse, I §2 and IV §1.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pulling back an equality of two pullbacks of a section along a morphism. -/
-theorem Scheme.Hom.appLE_eq_appLE_of_comp {X Y Z : Scheme.{u}} (s : X ⟶ Y) {a c : Y ⟶ Z}
+theorem Scheme.Hom.appLE_eq_appLE_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (s : X ⟶ Y) {a c : Y ⟶ Z}
     {a' c' : X ⟶ Z} (ha : s ≫ a = a') (hc : s ≫ c = c') {U : Z.Opens} {O : Y.Opens}
     {O' : X.Opens} (ea : O ≤ a ⁻¹ᵁ U) (ec : O ≤ c ⁻¹ᵁ U) (e : O' ≤ s ⁻¹ᵁ O)
     (ea' : O' ≤ a' ⁻¹ᵁ U) (ec' : O' ≤ c' ⁻¹ᵁ U) (x : Γ(Z, U))
@@ -54,14 +56,14 @@ theorem Scheme.Hom.appLE_eq_appLE_of_comp {X Y Z : Scheme.{u}} (s : X ⟶ Y) {a 
     ← Scheme.Hom.appLE_appLE_of_comp_eq hc ec e ec', h]
 
 /-- Restricting an equality of two pullbacks of a section to a smaller open. -/
-theorem Scheme.Hom.appLE_eq_appLE_of_le {X Y : Scheme.{u}} {a c : X ⟶ Y} {U : Y.Opens}
+theorem Scheme.Hom.appLE_eq_appLE_of_le {X Y : AlgebraicGeometry.Scheme.{u}} {a c : X ⟶ Y} {U : Y.Opens}
     {O O' : X.Opens} (hO : O' ≤ O) (ea : O ≤ a ⁻¹ᵁ U) (ec : O ≤ c ⁻¹ᵁ U)
     (ea' : O' ≤ a ⁻¹ᵁ U) (ec' : O' ≤ c ⁻¹ᵁ U) (x : Γ(Y, U))
     (h : a.appLE U O ea x = c.appLE U O ec x) : a.appLE U O' ea' x = c.appLE U O' ec' x := by
   have := congrArg (X.presheaf.map (homOfLE hO).op).hom h
-  simpa only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map] using this
+  simpa only [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map] using this
 
-variable {k : Type u} [Field k] {G T : Over (Spec (.of k))} [GrpObj G]
+variable {k : Type u} [Field k] {G T : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G]
 
 /-! ### Fibres of `G ×_k T ⟶ T` -/
 
@@ -70,7 +72,7 @@ theorem exists_rightTranslate_mem_of_snd_eq (g : T ⟶ G) {U : G.left.Opens}
     (hne : (U : Set G.left).Nonempty) (t : T.left) :
     ∃ b ∈ (rightTranslate g).left ⁻¹ᵁ U, (snd G T).left b = t := by
   obtain ⟨u, hu⟩ := hne
-  obtain ⟨a, ha₁, ha₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := G.hom) (g := T.hom)
+  obtain ⟨a, ha₁, ha₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := G.hom) (g := T.hom)
     u t (Subsingleton.elim _ _)
   have hfa : (fst G T).left a = u := ha₁
   have hsa : (snd G T).left a = t := ha₂
@@ -81,7 +83,7 @@ theorem exists_rightTranslate_mem_of_snd_eq (g : T ⟶ G) {U : G.left.Opens}
     rfl
   refine ⟨b, ?_, ?_⟩
   · change (rightTranslate g).left b ∈ U
-    rw [← rightShear_hom_fst, Over.comp_left, Scheme.Hom.comp_apply, hb, hfa]
+    rw [← rightShear_hom_fst, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply, hb, hfa]
     exact hu
   · change ((rightShear g).inv ≫ snd G T).left a = t
     rw [rightShear_inv_snd, hsa]
@@ -89,12 +91,12 @@ theorem exists_rightTranslate_mem_of_snd_eq (g : T ⟶ G) {U : G.left.Opens}
 omit [GrpObj G] in
 /-- Over a geometrically irreducible `G`, two opens of `G ×_k T` which meet the fibre over `t`
 meet it in a common point. -/
-theorem exists_mem_inf_of_snd_eq [GeometricallyIrreducible G.hom] (t : T.left)
+theorem exists_mem_inf_of_snd_eq [AlgebraicGeometry.GeometricallyIrreducible G.hom] (t : T.left)
     {A B : (G ⊗ T).left.Opens} (hA : ∃ a ∈ A, (snd G T).left a = t)
     (hB : ∃ b ∈ B, (snd G T).left b = t) : ∃ w ∈ A ⊓ B, (snd G T).left w = t := by
   have hopen : IsOpenMap (pullback.snd G.hom T.hom).base :=
     (pullback.snd G.hom T.hom).isOpenMap
-  have hirr := Scheme.Hom.isIrreducible_preimage (pullback.snd G.hom T.hom) hopen
+  have hirr := AlgebraicGeometry.Scheme.Hom.isIrreducible_preimage (pullback.snd G.hom T.hom) hopen
     (isIrreducible_singleton (x := t))
   obtain ⟨a, haA, hat⟩ := hA
   obtain ⟨b, hbB, hbt⟩ := hB
@@ -137,8 +139,8 @@ theorem RightStabilises.inv {h : T ⟶ G} {U : G.left.Opens} {f : Γ(G.left, U)}
 /-- **The right stabiliser is stable under products** (Perrin, thesis I §2): if `h` and `h'`
 right-stabilise `f`, so does `h * h'`, provided the open `U` is affine and satisfies Perrin's
 content hypothesis (automatic in characteristic zero). -/
-theorem RightStabilises.mul [GeometricallyIrreducible G.hom]
-    {U : G.left.Opens} (hU : IsAffineOpen U)
+theorem RightStabilises.mul [AlgebraicGeometry.GeometricallyIrreducible G.hom]
+    {U : G.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hC : letI := sectionsAlgebra G.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
@@ -180,12 +182,12 @@ theorem RightStabilises.mul [GeometricallyIrreducible G.hom]
     exact exists_mem_inf_of_snd_eq t ⟨_, a.property,
         ha⟩ (exists_rightTranslate_mem_of_snd_eq h hne t)
   refine injective_res_of_forall_exists_mem hU hC hL'L (rightStabilizerLocus_le_fst _ U) hfib ?_
-  simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
+  simp only [← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map]
   exact e₁.trans e₂
 
 /-- A family of functions stabilised by `h` and `h'` is stabilised by `h * h'`. -/
-theorem rightStabilises_mul_of_forall [GeometricallyIrreducible G.hom]
-    {U : G.left.Opens} (hU : IsAffineOpen U)
+theorem rightStabilises_mul_of_forall [AlgebraicGeometry.GeometricallyIrreducible G.hom]
+    {U : G.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hC : letI := sectionsAlgebra G.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
@@ -200,39 +202,39 @@ satisfying Perrin's content hypothesis (automatic in characteristic zero), `f` a
 of functions on `U`, and `K` an ideal sheaf on `G` such that a `T`-point `h` right-stabilises
 every `f i` if and only if `K ≤ ker h`.  Then the closed subscheme `V(K)` is (the carrier of) a
 closed subgroup scheme of `G`. -/
-theorem exists_closedSubgroupScheme_of_rightStabilises (G : Grp (Over (Spec (.of k))))
-    [GeometricallyIrreducible G.X.hom]
-    {U : G.X.left.Opens} (hU : IsAffineOpen U)
+theorem exists_closedSubgroupScheme_of_rightStabilises (G : Grp (Over (AlgebraicGeometry.Spec (.of k))))
+    [AlgebraicGeometry.GeometricallyIrreducible G.X.hom]
+    {U : G.X.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hC : letI := sectionsAlgebra G.X.hom U
       ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.X.left, U) ⊗[k] κ),
         z ∉ nonZeroDivisors (Γ(G.X.left, U) ⊗[k] κ) → IsNilpotent z)
     (hne : (U : Set G.X.left).Nonempty) {n : Type*}
     (f : n → Γ(G.X.left, U)) (K : G.X.left.IdealSheafData)
-    (hK : ∀ (T : Over (Spec (.of k))) (h : T ⟶ G.X),
+    (hK : ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G.X),
       (∀ i, RightStabilises h U (f i)) ↔ K ≤ h.left.ker) :
     ∃ H : ClosedSubgroupScheme G,
       ∃ e : Over.mk (K.subschemeι ≫ G.X.hom) ≅ H.carrier.X,
         Over.homMk K.subschemeι = e.hom ≫ H.ι.hom.hom := by
-  let Z : Over (Spec (.of k)) := Over.mk (K.subschemeι ≫ G.X.hom)
+  let Z : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (K.subschemeι ≫ G.X.hom)
   let j : Z ⟶ G.X := Over.homMk K.subschemeι rfl
-  have : IsClosedImmersion j.left := by
-    change IsClosedImmersion K.subschemeι
+  have : AlgebraicGeometry.IsClosedImmersion j.left := by
+    change AlgebraicGeometry.IsClosedImmersion K.subschemeι
     infer_instance
   have hj : ∀ i, RightStabilises j U (f i) := by
     refine (hK Z j).mpr ?_
     change K ≤ K.subschemeι.ker
-    rw [Scheme.IdealSheafData.ker_subschemeι]
-  have hlift : ∀ {Y : Over (Spec (.of k))} (g : Y ⟶ G.X), (∀ i, RightStabilises g U (f i)) →
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
+  have hlift : ∀ {Y : Over (AlgebraicGeometry.Spec (.of k))} (g : Y ⟶ G.X), (∀ i, RightStabilises g U (f i)) →
       ∃ g' : Y ⟶ Z, g' ≫ j = g := by
     intro Y g hg
     have hle : K.subschemeι.ker ≤ g.left.ker := by
-      rw [Scheme.IdealSheafData.ker_subschemeι]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
       exact (hK Y g).mp hg
-    refine ⟨Over.homMk (IsClosedImmersion.lift K.subschemeι g.left hle) ?_, ?_⟩
-    · change IsClosedImmersion.lift K.subschemeι g.left hle ≫ K.subschemeι ≫ G.X.hom = Y.hom
-      rw [IsClosedImmersion.lift_fac_assoc]
+    refine ⟨Over.homMk (AlgebraicGeometry.IsClosedImmersion.lift K.subschemeι g.left hle) ?_, ?_⟩
+    · change AlgebraicGeometry.IsClosedImmersion.lift K.subschemeι g.left hle ≫ K.subschemeι ≫ G.X.hom = Y.hom
+      rw [AlgebraicGeometry.IsClosedImmersion.lift_fac_assoc]
       exact Over.w g
-    · exact Over.OverMorphism.ext (IsClosedImmersion.lift_fac _ _ _)
+    · exact Over.OverMorphism.ext (AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _)
   have hmul : (j ⊗ₘ j) ≫ μ[G.X] = (fst Z Z ≫ j) * (snd Z Z ≫ j) := by
     rw [MonObj.mul_eq_mul, MonObj.comp_mul, tensorHom_fst, tensorHom_snd]
   exact (isClosedSubgroupScheme_iff_factor G j).2
@@ -250,3 +252,4 @@ theorem exists_closedSubgroupScheme_of_rightStabilises (G : Grp (Over (Spec (.of
 end AlgebraicGeometry
 
 end
+end Stacks

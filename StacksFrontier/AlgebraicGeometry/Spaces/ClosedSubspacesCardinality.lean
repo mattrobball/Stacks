@@ -39,22 +39,24 @@ No new definitions are introduced.
 * [Stacks Project, Tag 0CYZ](https://stacks.math.columbia.edu/tag/0CYZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed subspace is determined by the sheaf of ideals it cuts out on a surjective étale
 chart.** Two closed subspaces with the same chart ideal are contained in one another, by
 `AlgebraicGeometry.Space.le_of_etaleChartKer_le_of_chart` applied in both directions. -/
 theorem etaleChartKer_injective (Y : AlgebraicSpaces B S hS) (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom) :
     Function.Injective fun Z : ClosedSubspaces B S hS Y.obj => etaleChartKer B S hS Y Z U :=
   fun Z W h => Subtype.ext (le_antisymm
@@ -73,7 +75,7 @@ index in hand anyway — a chain re-indexed along `equivShrink`, for instance. -
 theorem mk_lt_cutoff_of_injective_closedSubspaces (Y : AlgebraicSpaces B S hS)
     (U : SmallEtale B S hS Y.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) U.obj.hom)
     {α : Type u} (f : α → ClosedSubspaces B S hS Y.obj) (hf : Function.Injective f) :
     #α < B.cutoff :=
@@ -85,3 +87,4 @@ theorem mk_lt_cutoff_of_injective_closedSubspaces (Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

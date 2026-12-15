@@ -166,7 +166,7 @@ theorem heq_extendChow {D₁ D₂ : X.IdealSheafData} (hD : D₁ = D₂)
     [LocallyOfFiniteType (D₁.subschemeι ≫ p)] [LocallyOfFiniteType (D₂.subschemeι ≫ p)]
     (R₁ : IntegralComponentRule C p (D₁.subschemeι ≫ p) D₁.subschemeι k)
     (R₂ : IntegralComponentRule C p (D₂.subschemeι ≫ p) D₂.subschemeι k)
-    (hR : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hR : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
       HEq (R₁.cycle W hW hDim) (R₂.cycle W hW hDim)) :
     HEq R₁.extendChow R₂.extendChow := by
@@ -239,7 +239,7 @@ the component rule when the component is contained in the zero scheme, and the f
 of the intersection when it is not — are functions of the zero scheme alone. -/
 theorem heq_gysinComponentCycle (chern : FirstChernComponentClassRule C p k)
     (hZ : Stacks.Divisors.zeroScheme X L s = Stacks.Divisors.zeroScheme X N t)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)) :
     HEq (gysinComponentCycle C p k L s chern W hW hDim)
       (gysinComponentCycle C p k N t chern W hW hDim) := by

@@ -67,20 +67,22 @@ The two base rings are unrelated, so they live in independent universes.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The `n`-fold iterated polynomial algebra `A[A[⋯[B]⋯]]`, with `n` pairs of brackets: the value
 at `B` of the `n`-fold iterate of the polynomial-algebra comonad. The degree-`n` term of the
 standard resolution is the value at `n + 1`. -/
 noncomputable def standardTower (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ) :
     CommAlgCat.{max u v} A :=
-  ((polynomialComonad.{u, v} A).toFunctor.iterate n).obj B
+  ((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n)).obj B
 
 /-- The zeroth stage of the tower is `B` itself. -/
 theorem standardTower_zero (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) :
@@ -169,27 +171,27 @@ theorem polynomialComonad_map_standardTowerX (A : Type u) [CommRing A]
 the tower of iterated polynomial algebras. -/
 noncomputable def standardTowerFace (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ)
     (j : Fin (n + 1)) : standardTower.{u, v} A B (n + 1) ⟶ standardTower.{u, v} A B n :=
-  (Godement.face (polynomialComonad.{u, v} A).ε n j).app B
+  (CategoryTheory.Godement.face (polynomialComonad.{u, v} A).ε n j).app B
 
 /-- The `j`-th degeneracy of Godement's standard resolution of the polynomial-algebra comonad,
 read on the tower of iterated polynomial algebras. -/
 noncomputable def standardTowerDegeneracy (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : ℕ) (j : Fin (n + 1)) :
     standardTower.{u, v} A B (n + 1) ⟶ standardTower.{u, v} A B (n + 2) :=
-  (Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B
+  (CategoryTheory.Godement.degeneracy (polynomialComonad.{u, v} A).δ n j).app B
 
 /-- The zeroth face is the counit of the polynomial-algebra comonad at the previous stage. -/
 theorem standardTowerFace_zero (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ) :
     standardTowerFace.{u, v} A B n 0 =
       (polynomialComonad.{u, v} A).ε.app (standardTower.{u, v} A B n) :=
-  NatTrans.congr_app (Godement.Prep.face_zero (polynomialComonad.{u, v} A).ε n) B
+  NatTrans.congr_app (CategoryTheory.Godement.Prep.face_zero (polynomialComonad.{u, v} A).ε n) B
 
 /-- Every higher face is the previous one renamed into the outermost layer of variables. -/
 theorem standardTowerFace_succ (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ)
     (j : Fin (n + 1)) :
     standardTowerFace.{u, v} A B (n + 1) j.succ =
       (polynomialComonad.{u, v} A).toFunctor.map (standardTowerFace.{u, v} A B n j) :=
-  NatTrans.congr_app (Godement.Prep.face_succ (polynomialComonad.{u, v} A).ε n j) B
+  NatTrans.congr_app (CategoryTheory.Godement.Prep.face_succ (polynomialComonad.{u, v} A).ε n j) B
 
 /-- The zeroth degeneracy is the comultiplication of the polynomial-algebra comonad at the
 previous stage. -/
@@ -197,14 +199,14 @@ theorem standardTowerDegeneracy_zero (A : Type u) [CommRing A] (B : CommAlgCat.{
     (n : ℕ) :
     standardTowerDegeneracy.{u, v} A B n 0 =
       (polynomialComonad.{u, v} A).δ.app (standardTower.{u, v} A B n) :=
-  NatTrans.congr_app (Godement.Prep.degeneracy_zero (polynomialComonad.{u, v} A).δ n) B
+  NatTrans.congr_app (CategoryTheory.Godement.Prep.degeneracy_zero (polynomialComonad.{u, v} A).δ n) B
 
 /-- Every higher degeneracy is the previous one renamed into the outermost layer of variables. -/
 theorem standardTowerDegeneracy_succ (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A) (n : ℕ)
     (j : Fin (n + 1)) :
     standardTowerDegeneracy.{u, v} A B (n + 1) j.succ =
       (polynomialComonad.{u, v} A).toFunctor.map (standardTowerDegeneracy.{u, v} A B n j) :=
-  NatTrans.congr_app (Godement.Prep.degeneracy_succ (polynomialComonad.{u, v} A).δ n j) B
+  NatTrans.congr_app (CategoryTheory.Godement.Prep.degeneracy_succ (polynomialComonad.{u, v} A).δ n j) B
 
 /-- The zeroth face deletes the outermost layer of brackets: it sends the variable `[q]` to `q`. -/
 @[simp]
@@ -738,3 +740,4 @@ theorem standardResolutionSquareMap_comp {A A' A'' : Type u} [CommRing A] [CommR
 end CommAlgCat
 
 end
+end Stacks

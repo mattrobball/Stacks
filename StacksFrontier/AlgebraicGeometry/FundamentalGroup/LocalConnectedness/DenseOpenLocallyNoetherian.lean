@@ -43,13 +43,15 @@ preimage of `U` there, which is dense since `Y ⟶ X` is open
 * [Stacks Project, Tag 0BQF](https://stacks.math.columbia.edu/tag/0BQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Extending a morphism of restricted covers over one member of a cover -/
 
@@ -57,13 +59,13 @@ namespace AlgebraicGeometry
 of finite étale covers along `T ⟶ V` is full. Then a morphism `φ : Y ×_X U ⟶ Z ×_X U` over `U`,
 for two finite étale covers `Y` and `Z` of `X`, induces a morphism `t : Y ×_X V ⟶ Z` over `X`
 which agrees with `φ` on every part of `Y ×_X V` lying over `U`. -/
-private lemma exists_hom_of_full_finiteEtaleBaseChange {X U V T : Scheme.{u}} {i : U ⟶ X}
+private lemma exists_hom_of_full_finiteEtaleBaseChange {X U V T : AlgebraicGeometry.Scheme.{u}} {i : U ⟶ X}
     {ιV : V ⟶ X} {k : T ⟶ U} {j : T ⟶ V} (hsq : IsPullback k j i ιV)
     [(finiteEtaleBaseChange j).Full] (Y Z : FiniteEtaleOver X)
     (φ : pullback Y.hom i ⟶ pullback Z.hom i)
     (hφ : φ ≫ pullback.snd Z.hom i = pullback.snd Y.hom i) :
     ∃ t : pullback Y.hom ιV ⟶ Z.left, t ≫ Z.hom = pullback.snd Y.hom ιV ≫ ιV ∧
-      ∀ {W : Scheme.{u}} (a : W ⟶ pullback Y.hom ιV) (b : W ⟶ U)
+      ∀ {W : AlgebraicGeometry.Scheme.{u}} (a : W ⟶ pullback Y.hom ιV) (b : W ⟶ U)
         (h : (a ≫ pullback.fst Y.hom ιV) ≫ Y.hom = b ≫ i),
         a ≫ t = pullback.lift (a ≫ pullback.fst Y.hom ιV) b h ≫ φ ≫ pullback.fst Z.hom i := by
   let a₀ : pullback (pullback.snd Y.hom ιV) j ⟶ pullback Y.hom ιV := pullback.fst _ _
@@ -115,10 +117,10 @@ private lemma exists_hom_of_full_finiteEtaleBaseChange {X U V T : Scheme.{u}} {i
 
 /-- The preimage of a dense open under an open map is dense: base change of a dense open
 immersion along an open morphism is dominant. -/
-private lemma isDominant_pullback_fst_opens_ι_of_isOpenMap {X T : Scheme.{u}} (q : T ⟶ X)
+private lemma isDominant_pullback_fst_opens_ι_of_isOpenMap {X T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : IsOpenMap q) (U : X.Opens) (hU : Dense (U : Set X)) :
-    IsDominant (pullback.fst q U.ι) := by
-  rw [isDominant_iff, DenseRange, Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+    AlgebraicGeometry.IsDominant (pullback.fst q U.ι) := by
+  rw [AlgebraicGeometry.isDominant_iff, DenseRange, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
   exact hU.preimage hq
 
 /-- Glueing the extensions over the members of an open cover. Let `U ⊆ X` be a dense open, `𝒱`
@@ -126,11 +128,11 @@ an open cover of `X`, `pY : Y ⟶ X` étale and `pZ : Z ⟶ X` finite étale, an
 `φ : Y ×_X U ⟶ Z ×_X U`. If for every member `V` of `𝒱` there is a morphism `Y ×_X V ⟶ Z` over
 `X` agreeing with `φ` on every part of `Y ×_X V` lying over `U`, then there is a morphism
 `Y ⟶ Z` over `X` agreeing with `φ` on `Y ×_X U`. -/
-private lemma exists_hom_of_forall_openCover {X Y Z : Scheme.{u}} (U : X.Opens)
-    (hU : Dense (U : Set X)) (𝒱 : X.OpenCover) (pY : Y ⟶ X) [Etale pY] (pZ : Z ⟶ X)
-    [IsFinite pZ] [Etale pZ] (φ : pullback pY U.ι ⟶ pullback pZ U.ι)
+private lemma exists_hom_of_forall_openCover {X Y Z : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : Dense (U : Set X)) (𝒱 : X.OpenCover) (pY : Y ⟶ X) [AlgebraicGeometry.Etale pY] (pZ : Z ⟶ X)
+    [AlgebraicGeometry.IsFinite pZ] [AlgebraicGeometry.Etale pZ] (φ : pullback pY U.ι ⟶ pullback pZ U.ι)
     (t : ∀ i, pullback pY (𝒱.f i) ⟶ Z) (ht : ∀ i, t i ≫ pZ = pullback.snd pY (𝒱.f i) ≫ 𝒱.f i)
-    (hext : ∀ (i) {W : Scheme.{u}} (a : W ⟶ pullback pY (𝒱.f i)) (b : W ⟶ U)
+    (hext : ∀ (i) {W : AlgebraicGeometry.Scheme.{u}} (a : W ⟶ pullback pY (𝒱.f i)) (b : W ⟶ U)
       (h : (a ≫ pullback.fst pY (𝒱.f i)) ≫ pY = b ≫ U.ι),
       a ≫ t i = pullback.lift (a ≫ pullback.fst pY (𝒱.f i)) b h ≫ φ ≫ pullback.fst pZ U.ι) :
     ∃ g : Y ⟶ Z, g ≫ pZ = pY ∧ pullback.fst pY U.ι ≫ g = φ ≫ pullback.fst pZ U.ι := by
@@ -190,21 +192,21 @@ from `V` to the preimage of `U` in `V` is full, then base change of finite étal
 On each member the morphism of restricted covers extends; the extensions agree on overlaps
 because they agree over the preimage of `U`, which is dense there (Stacks 0BQE), and so they glue
 along the cover of the source by its parts over the members of `𝒱`. -/
-theorem full_finiteEtaleBaseChange_of_openCover {X : Scheme.{u}} (U : X.Opens)
+theorem full_finiteEtaleBaseChange_of_openCover {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : Dense (U : Set X)) (𝒱 : X.OpenCover)
     (H : ∀ i, (finiteEtaleBaseChange ((𝒱.f i) ⁻¹ᵁ U).ι).Full) :
     (finiteEtaleBaseChange U.ι).Full := by
   constructor
   intro Y Z φ
-  have : IsFinite Y.hom := Y.prop.1
-  have : Etale Y.hom := Y.prop.2
-  have : IsFinite Z.hom := Z.prop.1
-  have : Etale Z.hom := Z.prop.2
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
+  have : AlgebraicGeometry.Etale Z.hom := Z.prop.2
   let φl : pullback Y.hom U.ι ⟶ pullback Z.hom U.ι := φ.left
   have hφ : φl ≫ pullback.snd Z.hom U.ι = pullback.snd Y.hom U.ι := MorphismProperty.Over.w φ
   choose t ht hext using fun i =>
     have := H i
-    exists_hom_of_full_finiteEtaleBaseChange (isPullback_morphismRestrict (𝒱.f i) U) Y Z φl hφ
+    exists_hom_of_full_finiteEtaleBaseChange (AlgebraicGeometry.isPullback_morphismRestrict (𝒱.f i) U) Y Z φl hφ
   obtain ⟨g, hg, hgU⟩ := exists_hom_of_forall_openCover U hU 𝒱 Y.hom Z.hom φl t ht hext
   refine ⟨MorphismProperty.Over.homMk g hg, ?_⟩
   apply MorphismProperty.Over.Hom.ext
@@ -219,11 +221,11 @@ open and `𝒱` an open cover of `X`. If for every member `V ⟶ X` of `𝒱` ba
 covers from `V` to the preimage of `U` in `V` is fully faithful, then so is base change of finite
 étale covers along `U ⟶ X`. Faithfulness holds because `U` is dense (Stacks 0BQE); fullness is
 `AlgebraicGeometry.full_finiteEtaleBaseChange_of_openCover`. -/
-theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_openCover {X : Scheme.{u}}
+theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_openCover {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens) (hU : Dense (U : Set X)) (𝒱 : X.OpenCover)
     (H : ∀ i, Nonempty (finiteEtaleBaseChange ((𝒱.f i) ⁻¹ᵁ U).ι).FullyFaithful) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
-  have : IsDominant U.ι := Opens.isDominant_ι hU
+  have : AlgebraicGeometry.IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι hU
   have : (finiteEtaleBaseChange U.ι).Faithful := faithful_finiteEtaleBaseChange_of_isDominant U.ι
   have : (finiteEtaleBaseChange U.ι).Full :=
     full_finiteEtaleBaseChange_of_openCover U hU 𝒱 fun i => (Classical.choice (H i)).full
@@ -260,14 +262,14 @@ and the conclusions glue by `AlgebraicGeometry.nonempty_fullyFaithful_finiteEtal
 `openCover`. -/
 @[sga "7 II 2.3.1" "partial"]
 theorem fullyFaithful_finiteEtaleBaseChange_of_dense_of_isLocallyNoetherian
-    (X : Scheme.{u}) (U : X.Opens) [IsLocallyNoetherian X] (hU : Dense (U : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) [AlgebraicGeometry.IsLocallyNoetherian X] (hU : Dense (U : Set X))
     (hconn : ∀ x : X, x ∉ U →
       IsConnectedPuncturedStrictHenselization (X.presheaf.stalk x)) :
     Nonempty (finiteEtaleBaseChange U.ι).FullyFaithful := by
   refine nonempty_fullyFaithful_finiteEtaleBaseChange_of_openCover U hU X.affineCover fun i => ?_
   let f := X.affineCover.f i
-  have : IsLocallyNoetherian (X.affineCover.X i) := isLocallyNoetherian_of_isOpenImmersion f
-  have : IsNoetherian (X.affineCover.X i) := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian (X.affineCover.X i) := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion f
+  have : AlgebraicGeometry.IsNoetherian (X.affineCover.X i) := {}
   refine fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace _ (f ⁻¹ᵁ U)
     (hU.preimage f.isOpenEmbedding.isOpenMap) fun y hy => ?_
   exact (hconn (f y) hy).of_ringEquiv (asIso (f.stalkMap y)).commRingCatIsoToRingEquiv
@@ -275,3 +277,4 @@ theorem fullyFaithful_finiteEtaleBaseChange_of_dense_of_isLocallyNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

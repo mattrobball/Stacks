@@ -62,17 +62,19 @@ moves between them with `SheafOfModules.IsCoherent.stacksIsCoherent` and
 * [Stacks Project, Tag 08CD](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe d u
 
 /-- **A finite free module placed in degree zero is `m`-pseudo-coherent for every `m`.** The
 complex with `𝒪_Y^{⊕n}` in degree zero is strictly perfect, and it is its own approximation. -/
-public theorem isPseudoCoherentFrom_singleFunctor_zero_finiteFree {Y : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_singleFunctor_zero_finiteFree {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] (n : ℕ) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom
       ((DerivedCategory.singleFunctor (OXMod.{u, u} Y) 0).obj (finiteFree Y n)) m :=
@@ -89,7 +91,7 @@ attribute [local instance] HasDerivedCategory.standard
 syzygy steps as the induction variable and the scheme quantified inside, since the step replaces
 the scheme by an open subscheme. -/
 private theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent_aux :
-    ∀ (k : ℕ) (X : Scheme.{u}) (_ : IsLocallyNoetherian X)
+    ∀ (k : ℕ) (X : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsLocallyNoetherian X)
       (F : OXMod.{u, u} X.toRingedSpace), Stacks.SheafOfModules.IsCoherent F →
       RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace)
         ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F)
@@ -110,8 +112,8 @@ private theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent_aux :
       RingedSpace.exists_epi_finiteFree_of_isFiniteType (X := X.toRingedSpace) F
         hFr.isFiniteType x
     refine ⟨W, hxW, ?_⟩
-    have hNW : IsLocallyNoetherian (Scheme.Opens.toScheme (X := X) W) :=
-      isLocallyNoetherian_of_isOpenImmersion (Scheme.Opens.ι (X := X) W)
+    have hNW : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) W) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := X) W)
     have hGc : Stacks.SheafOfModules.IsCoherent
         ((RingedSpace.restrictModules X.toRingedSpace W).obj F) :=
       Stacks.AlgebraicGeometry.PerfectCohomology.isCoherentStacks_of_iso
@@ -120,7 +122,7 @@ private theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent_aux :
     have hff : Stacks.SheafOfModules.IsCoherent
         (finiteFree (X.toRingedSpace.restrict W.isOpenEmbedding) n) :=
       Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_finiteFree
-        (Scheme.Opens.toScheme (X := X) W) n
+        (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) W) n
     have hSE : (ShortComplex.kernelSequence q).ShortExact :=
       { exact := ShortComplex.kernelSequence_exact q
         mono_f := inferInstance
@@ -135,7 +137,7 @@ private theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent_aux :
         (by
           have harith : -(k : ℤ) - 1 + 1 = -(k : ℤ) := by ring
           rw [harith]
-          exact ih (Scheme.Opens.toScheme (X := X) W) hNW (kernel q)
+          exact ih (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) W) hNW (kernel q)
             (Stacks.SheafOfModules.isCoherent_kernel q))
         (isPseudoCoherentFrom_singleFunctor_zero_finiteFree
           (Y := X.toRingedSpace.restrict W.isOpenEmbedding) n (-(k : ℤ) - 1))
@@ -148,8 +150,8 @@ private theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent_aux :
 `m`-pseudo-coherent for every `m`.** Over a Noetherian ring a finite module has an infinite
 resolution by finite free modules, and this is the sheaf-theoretic form of that statement: the
 syzygies of a coherent module are coherent, so the resolution can be continued indefinitely. -/
-public theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent (X : Scheme.{u})
-    [IsLocallyNoetherian X] (F : OXMod.{u, u} X.toRingedSpace)
+public theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (F : OXMod.{u, u} X.toRingedSpace)
     (hF : Stacks.SheafOfModules.IsCoherent F) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F) m :=
@@ -159,3 +161,4 @@ public theorem isPseudoCoherentFrom_singleFunctor_zero_of_isCoherent (X : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

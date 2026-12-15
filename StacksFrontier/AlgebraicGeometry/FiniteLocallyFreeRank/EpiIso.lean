@@ -19,13 +19,15 @@ module over a commutative ring is injective (Vasconcelos).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Stacks.SheafOfModules.FlatShortExact
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An epimorphism between finite locally free sheaves of modules of the same rank is an
 isomorphism.** -/
@@ -50,3 +52,4 @@ theorem isIso_of_epi_of_isFiniteLocallyFreeOfRank {M N : X.Modules} (φ : M ⟶ 
   exact eM.injective (hinj (by simpa using congrArg eN hab))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

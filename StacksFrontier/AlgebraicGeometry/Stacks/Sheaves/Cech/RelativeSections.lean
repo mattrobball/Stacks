@@ -75,9 +75,9 @@ open scoped Simplicial
 
 namespace Stacks.RelativeCech
 
-attribute [local implicit_reducible] Functor.Fiber TwoFibreProductOver.fst
-  TwoFibreProductOver.snd Cech.nerveMap Cech.cosimplicial Functor.ran Functor.ranCounit
-  Functor.ChoiceOfPullbacks.sliceFunctor
+attribute [local implicit_reducible] Functor.Fiber CategoryTheory.TwoFibreProductOver.fst
+  CategoryTheory.TwoFibreProductOver.snd Cech.nerveMap Cech.cosimplicial Functor.ran Functor.ranCounit
+  CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor
 
 section Psi
 
@@ -89,12 +89,12 @@ an identity of the base, written at the object `p𝒮 (G y)` of the base. -/
 public lemma isHomLift_psi_inv {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
     {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
-    (P : TwoFibreProductOver p𝒳 (G ⋙ p𝒮) p𝒮 F G) :
+    (P : CategoryTheory.TwoFibreProductOver p𝒳 (G ⋙ p𝒮) p𝒮 F G) :
     p𝒮.IsHomLift (𝟙 (p𝒮.obj (G.obj P.y)))
-      ((TwoFibreProductOver.psiIso p𝒳 (G ⋙ p𝒮) p𝒮 F G).symm.hom.app P) := by
+      ((CategoryTheory.TwoFibreProductOver.psiIso p𝒳 (G ⋙ p𝒮) p𝒮 F G).symm.hom.app P) := by
   have hb : p𝒮.obj (G.obj P.y) = P.base := P.hy
   rw [hb]
-  exact TwoFibreProductOver.psiIso_inv_vertical P
+  exact CategoryTheory.TwoFibreProductOver.psiIso_inv_vertical P
 
 end Psi
 
@@ -108,16 +108,16 @@ variable {C : Type uC} [Category.{vC} C]
 slice over `p(x)` to the base change of the degree `n` Čech nerve of `f`. On objects it keeps the
 target of the tuple and sends the tuple to its image under `Stacks.Cech.nerveMap`, with the
 identity comparison isomorphism. -/
-@[reducible] public def nerveBaseChange (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceOfPullbacks)
+@[reducible] public def nerveBaseChange (p : X ⥤ C) (f : U ⥤ X) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {V : C} (x : p.Fiber V) (n : ℕ) :
     Tuple (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n ⥤
-      TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n ⥤
+      CategoryTheory.TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p
         (c.sliceFunctor x) (Tuple.projection p f n) := by
   let e := c.sliceFunctor x
-  let g := TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p e f
-  let h := TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p e f
-  let α := (TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p e f).symm
+  let g := CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p e f
+  let h := CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p e f
+  let α := (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p e f).symm
   let φ : Tuple (Over.forget V) g n ⥤ Tuple p f n :=
     Cech.nerveMap p (Over.forget V) f g h e α (c.sliceFunctor_comp x)
       (isHomLift_psi_inv (Over.forget V) p e f) n
@@ -149,25 +149,25 @@ identity comparison isomorphism. -/
           w := by
             dsimp only [Tuple.projection, Functor.comp_obj]
             simp [e, φ, Cech.nerveMap] }
-      map_id z := TwoFibreProductOver.Hom.ext' rfl (φ.map_id z)
-      map_comp k l := TwoFibreProductOver.Hom.ext' rfl (φ.map_comp k l) }
+      map_id z := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl (φ.map_id z)
+      map_comp k l := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl (φ.map_comp k l) }
 
 /-- The comparison `1`-morphism of Čech nerves is an equivalence: a base-changed Čech tuple is
 the same data as a Čech tuple of `f` together with a vertical comparison of its target with the
 chosen pullback of `x`. -/
 public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V) (n : ℕ) :
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V) (n : ℕ) :
     (nerveBaseChange p f c x n).IsEquivalence := by
   classical
   let e := c.sliceFunctor x
-  let g := TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p e f
-  let h := TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p e f
-  let α := (TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p e f).symm
+  let g := CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p e f
+  let h := CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p e f
+  let α := (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p e f).symm
   let φ : Tuple (Over.forget V) g n ⥤ Tuple p f n :=
     Cech.nerveMap p (Over.forget V) f g h e α (c.sliceFunctor_comp x)
       (isHomLift_psi_inv (Over.forget V) p e f) n
   let A := Tuple (Over.forget V) g n
-  let W := TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p e
+  let W := CategoryTheory.TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p e
     (Tuple.projection p f n)
   let F := nerveBaseChange p f c x n
   let G : W ⥤ A :=
@@ -216,7 +216,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
                   rw [← Q.hy]; exact hQi
                 have hnat := k.b.comparison_naturality i
                 have htarget : p.IsHomLift k.hbase k.b.target :=
-                  (Functor.isHomLift_comp_iff (Tuple.projection p f n) p
+                  (CategoryTheory.Functor.isHomLift_comp_iff (Tuple.projection p f n) p
                     k.hbase k.b).1 k.hb
                 have := hP
                 have := htarget
@@ -236,7 +236,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
                         congrArg (fun t => t ≫ (Q.y.comparison i).inv) hnat
                 have hsource : p.IsHomLift k.hbase (f.map (k.b.source i)) := by
                   rw [heq]; exact hlift
-                exact (Functor.isHomLift_comp_iff f p k.hbase (k.b.source i)).2 hsource
+                exact (CategoryTheory.Functor.isHomLift_comp_iff f p k.hbase (k.b.source i)).2 hsource
               w := by
                 have hnat := k.b.comparison_naturality i
                 change e.map k.a ≫ Q.iso.hom ≫ (Q.y.comparison i).symm.hom =
@@ -278,12 +278,12 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
         apply Cech.tupleHom_ext
         · rfl
         · funext i
-          exact TwoFibreProductOver.Hom.ext' rfl rfl
+          exact CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
       map_comp k l := by
         apply Cech.tupleHom_ext
         · rfl
         · funext i
-          exact TwoFibreProductOver.Hom.ext' rfl rfl }
+          exact CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl }
   have sourceBaseEq : ∀ (z : A) (i : Fin (n + 1)),
       (f ⋙ p).obj (z.source i).y = (Over.forget V).obj z.target := by
     intro z i
@@ -301,7 +301,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
     let a : z.target ⟶ (z.source i).x := (z.comparison i).inv
     let b : h.obj (z.source i) ⟶ (z.source i).y :=
       eqToHom (show h.obj (z.source i) = (z.source i).y from rfl)
-    refine TwoFibreProductOver.Hom.mk' a b ?_ ?_
+    refine CategoryTheory.TwoFibreProductOver.Hom.mk' a b ?_ ?_
     · have : (Over.forget V).IsHomLift
           (𝟙 ((Over.forget V).obj z.target)) (z.comparison i).hom :=
         z.comparison_lift i
@@ -319,13 +319,13 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
               (𝟙 ((Over.forget V).obj z.target)) (z.comparison i).inv).symm := by
         simpa using hc
       simp only [Tuple.projection, nerveBaseChange,
-        Functor.ChoiceOfPullbacks.sliceFunctor_obj, TwoFibreProductOver.psiIso, Cech.nerveMap,
+        CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_obj, CategoryTheory.TwoFibreProductOver.psiIso, Cech.nerveMap,
         Functor.comp_obj, Iso.trans_symm, eqToHom_refl, Functor.comp_map, Over.forget_obj,
         Over.forget_map, hc', Category.id_comp, eqToHom_trans, F, G, b, h, a]
       rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
       simp
     · simp [F, nerveBaseChange, G, Cech.nerveMap, a, g,
-        b, h, TwoFibreProductOver.psiIso, Category.assoc]
+        b, h, CategoryTheory.TwoFibreProductOver.psiIso, Category.assoc]
       simp [e]
   let unitApp : ∀ z : A, z ≅ (F ⋙ G).obj z := fun z => by
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -336,7 +336,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
           z.comparison_lift i
         let b : (z.source i).y ⟶ h.obj (z.source i) :=
           eqToHom (show (z.source i).y = h.obj (z.source i) from rfl)
-        refine TwoFibreProductOver.Hom.mk' a b ?_ ?_
+        refine CategoryTheory.TwoFibreProductOver.Hom.mk' a b ?_ ?_
         · have : (Over.forget V).IsHomLift
               (𝟙 ((Over.forget V).obj z.target)) a := by
             simpa [a] using z.comparison_lift i
@@ -352,7 +352,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
           simp [a, b, h, F, nerveBaseChange, G, Cech.nerveMap, Tuple.projection,
             hc', eqToHom_refl]
         · simp [F, nerveBaseChange, G, Cech.nerveMap, a, b, h, g,
-            TwoFibreProductOver.psiIso]
+            CategoryTheory.TwoFibreProductOver.psiIso]
           simp [e]
       · intro i
         change (z.comparison i).hom ≫ 𝟙 z.target = (z.comparison i).hom ≫ 𝟙 z.target
@@ -360,14 +360,14 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
     · exact ⟨𝟙 _, unitInvSrc z, by
         intro i
         simp [unitInvSrc, g, F, nerveBaseChange, G, Cech.nerveMap,
-          TwoFibreProductOver.fst_map, TwoFibreProductOver.Hom.mk'_a,
+          CategoryTheory.TwoFibreProductOver.fst_map, CategoryTheory.TwoFibreProductOver.Hom.mk'_a,
           Iso.inv_hom_id, h]
         rfl⟩
     · apply Cech.tupleHom_ext
       · change 𝟙 z.target ≫ 𝟙 z.target = 𝟙 z.target
         simp
       · funext i
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · change (z.comparison i).hom ≫ (z.comparison i).inv = 𝟙 _
           exact Iso.hom_inv_id _
         · change 𝟙 _ ≫ 𝟙 _ = 𝟙 _
@@ -376,7 +376,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
       · change 𝟙 z.target ≫ 𝟙 z.target = 𝟙 z.target
         simp
       · funext i
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · change (z.comparison i).inv ≫ (z.comparison i).hom = 𝟙 _
           exact Iso.inv_hom_id _
         · change 𝟙 _ ≫ 𝟙 _ = 𝟙 _
@@ -398,7 +398,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
     have : p.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
     have : p.IsHomLift (𝟙 P.base) P.iso.inv := IsHomLift.lift_id_inv p P.base P.iso
     refine ⟨?_, ?_, ?_, ?_⟩
-    · refine TwoFibreProductOver.Hom.mk' (𝟙 P.x) yHom ?_ ?_
+    · refine CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 P.x) yHom ?_ ?_
       · change eqToHom P.hy.symm ≫ p.map P.iso.inv ≫ _ = _
         rw [IsHomLift.fac' p (𝟙 P.base) P.iso.inv]
         simp only [Functor.comp_obj, Category.id_comp, eqToHom_trans, eqToHom_refl,
@@ -406,13 +406,13 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
         exact Category.comp_id _
       · change e.map (𝟙 P.x) ≫ 𝟙 _ = P.iso.hom ≫ P.iso.inv
         simp
-    · refine TwoFibreProductOver.Hom.mk' (𝟙 P.x) yInv ?_ ?_
+    · refine CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 P.x) yInv ?_ ?_
       · change _ ≫ p.map P.iso.hom ≫ eqToHom P.hy = _
         rw [IsHomLift.fac' p (𝟙 P.base) P.iso.hom]
         simp [F, nerveBaseChange, G, Tuple.projection, e]
       · change e.map (𝟙 P.x) ≫ P.iso.hom = 𝟙 _ ≫ P.iso.hom
         simp
-    · apply TwoFibreProductOver.Hom.ext'
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext'
       · change 𝟙 P.x ≫ 𝟙 P.x = 𝟙 P.x
         simp
       · apply Cech.tupleHom_ext
@@ -421,7 +421,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
         · funext i
           change 𝟙 (P.y.source i) ≫ 𝟙 _ = 𝟙 _
           simp
-    · apply TwoFibreProductOver.Hom.ext'
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext'
       · change 𝟙 P.x ≫ 𝟙 P.x = 𝟙 P.x
         simp
       · apply Cech.tupleHom_ext
@@ -440,18 +440,18 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
         · change k.target ≫ 𝟙 z'.target = 𝟙 z.target ≫ k.target
           simp
         · funext i
-          apply TwoFibreProductOver.Hom.ext'
+          apply CategoryTheory.TwoFibreProductOver.Hom.ext'
           · change (k.source i).a ≫ (z'.comparison i).hom =
               (z.comparison i).hom ≫ k.target
             exact k.comparison_naturality i
           · dsimp [CategoryTheory.CategoryStruct.comp, Tuple.instCategory, Tuple.homComp,
-              TwoFibreProductOver.instCategory, TwoFibreProductOver.Hom.comp,
+              CategoryTheory.TwoFibreProductOver.instCategory, CategoryTheory.TwoFibreProductOver.Hom.comp,
               F, G, φ, Cech.nerveMap, h]
             change (k.source i).b ≫ 𝟙 _ = 𝟙 _ ≫ (k.source i).b
             simp)
       counitIso := NatIso.ofComponents (fun P => (counitApp P).symm) (by
         intro P Q k
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · change k.a ≫ 𝟙 Q.x = 𝟙 P.x ≫ k.a
           simp
         · apply Cech.tupleHom_ext
@@ -462,7 +462,7 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
             simp)
       functor_unitIso_comp := by
         intro z
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · change 𝟙 z.target ≫ 𝟙 z.target = 𝟙 z.target
           simp
         · apply Cech.tupleHom_ext
@@ -476,11 +476,11 @@ public instance isEquivalence_nerveBaseChange (p : X ⥤ C) (f : U ⥤ X)
 /-- The Čech nerve of the base change of `f` to the slice over `p(x)` is, in each degree, the base
 change of the Čech nerve of `f`. -/
 @[stacks 06XB "equivalence of Čech nerves"]
-public def nerveBaseChangeEquivalence (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceOfPullbacks)
+public def nerveBaseChangeEquivalence (p : X ⥤ C) (f : U ⥤ X) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {V : C} (x : p.Fiber V) (n : ℕ) :
     Tuple (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n ≌
-      TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n ≌
+      CategoryTheory.TwoFibreProductOver (Over.forget V) (Tuple.projection p f n ⋙ p) p
         (c.sliceFunctor x) (Tuple.projection p f n) :=
   (nerveBaseChange p f c x n).asEquivalence
 
@@ -488,27 +488,27 @@ public def nerveBaseChangeEquivalence (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceO
 to the projection of the Čech nerve of the base change. -/
 @[stacks 06XB "equivalence of Čech nerves"]
 public theorem nerveBaseChangeEquivalence_functor_comp_fst (p : X ⥤ C) (f : U ⥤ X)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V) (n : ℕ) :
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V) (n : ℕ) :
     (nerveBaseChangeEquivalence p f c x n).functor ⋙
-        TwoFibreProductOver.fst (Over.forget V) (Tuple.projection p f n ⋙ p) p
+        CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (Tuple.projection p f n ⋙ p) p
           (c.sliceFunctor x) (Tuple.projection p f n) =
       Tuple.projection (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n :=
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n :=
   rfl
 
 /-- The second projection of the base change of the Čech nerve corresponds, under the equivalence,
 to the `1`-morphism of Čech nerves of `Stacks.Cech.nerveMap`. -/
 @[stacks 06XB "equivalence of Čech nerves"]
 public theorem nerveBaseChangeEquivalence_functor_comp_snd (p : X ⥤ C) (f : U ⥤ X)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V) (n : ℕ) :
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V) (n : ℕ) :
     (nerveBaseChangeEquivalence p f c x n).functor ⋙
-        TwoFibreProductOver.snd (Over.forget V) (Tuple.projection p f n ⋙ p) p
+        CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (Tuple.projection p f n ⋙ p) p
           (c.sliceFunctor x) (Tuple.projection p f n) =
       Cech.nerveMap p (Over.forget V) f
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
-        (TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+        (CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
         (c.sliceFunctor x)
-        (TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).symm
+        (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).symm
         (c.sliceFunctor_comp x)
         (isHomLift_psi_inv (Over.forget V) p (c.sliceFunctor x) f) n :=
   rfl
@@ -516,9 +516,9 @@ public theorem nerveBaseChangeEquivalence_functor_comp_snd (p : X ⥤ C) (f : U 
 /-- The cone, indexed by the 2-fibre product `(𝒞/p(x)) ×_{x, 𝒳} 𝒰`, whose apex is the value at
 `x` of the pushforward `f_*ℱ` and whose leg at an object of the 2-fibre product restricts along
 the comparison arrow and applies the right-Kan-extension counit. -/
-public def pushforwardCone (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceOfPullbacks)
+public def pushforwardCone (p : X ⥤ C) (f : U ⥤ X) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {V : C} (x : p.Fiber V) (F : Uᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) :
-    Cone ((TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).op ⋙ F) where
+    Cone ((CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).op ⋙ F) where
   pt := (f.op.ran.obj F).obj (op x.val)
   π :=
     { app := fun P => (f.op.ran.obj F).map (P.unop.iso.inv ≫ c.map P.unop.x.hom x).op ≫
@@ -533,14 +533,14 @@ public def pushforwardCone (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceOfPullbacks)
             rw [← Category.assoc, ← k.unop.w]
             simp
           rw [← Category.assoc, hw, Category.assoc,
-            Functor.ChoiceOfPullbacks.sliceFunctor_map_fac]
+            CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac]
         have hn := (f.op.ranCounit.app F).naturality k.unop.b.op
         change (f.op.ran.obj F).map (f.map k.unop.b).op ≫
           (f.op.ranCounit.app F).app (op Q.unop.y) =
           (f.op.ranCounit.app F).app (op P.unop.y) ≫ F.map k.unop.b.op at hn
         dsimp
         rw [Category.id_comp, Category.assoc,
-          show (TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).map
+          show (CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).map
               k.unop = k.unop.b from rfl,
           ← hn, ← Category.assoc, ← Functor.map_comp]
         congr 2
@@ -549,15 +549,15 @@ public def pushforwardCone (p : X ⥤ C) (f : U ⥤ X) (c : p.ChoiceOfPullbacks)
 /-- The cone of `Stacks.RelativeCech.pushforwardCone` is a limit cone, so the value at `x` of the
 pushforward of an abelian presheaf `ℱ` is the group of global sections of `ℱ` over the 2-fibre
 product. -/
-public def isLimitPushforwardCone (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupoids)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+public def isLimitPushforwardCone (p : X ⥤ C) (f : U ⥤ X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Uᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) :
     IsLimit (pushforwardCone p f c x F) := by
   let H := forget AddCommGrpCat.{max uU uX uC vU vX vC w}
   let α := H.rightKanExtensionCompIsoOfPreserves F f.op
   let E := ((Iso.toEquiv (α.app (op x.val))).trans
-    (Presheaf.pushforwardSectionsEquiv (f ⋙ p) p f hp rfl c x (F ⋙ H))).trans
-      (Presheaf.globalSectionsEquivSections _)
+    (CategoryTheory.Presheaf.pushforwardSectionsEquiv (f ⋙ p) p f hp rfl c x (F ⋙ H))).trans
+      (CategoryTheory.Presheaf.globalSectionsEquivSections _)
   apply isLimitOfReflects H
   apply Classical.choice
   apply (Types.isLimit_iff_bijective_sectionOfCone _).2
@@ -565,10 +565,10 @@ public def isLimitPushforwardCone (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedI
     funext s
     apply Subtype.ext
     funext P
-    have h := Presheaf.pushforwardSectionsEquiv_apply
+    have h := CategoryTheory.Presheaf.pushforwardSectionsEquiv_apply
       (f ⋙ p) p f hp rfl c x (F ⋙ H) ((α.hom.app (op x.val)) s) P.unop
-    change _ = ((Presheaf.globalSectionsEquivSections _)
-      (Presheaf.pushforwardSectionsEquiv (f ⋙ p) p f hp rfl c x (F ⋙ H)
+    change _ = ((CategoryTheory.Presheaf.globalSectionsEquivSections _)
+      (CategoryTheory.Presheaf.pushforwardSectionsEquiv (f ⋙ p) p f hp rfl c x (F ⋙ H)
         ((α.hom.app (op x.val)) s))).val P
     rw [h]
     have hn := α.hom.naturality (P.unop.iso.inv ≫ c.map P.unop.x.hom x).op
@@ -589,12 +589,12 @@ public def isLimitPushforwardCone (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedI
 
 /-- The value at `x` of the degree `n` term of the relative Čech complex is the degree `n` term
 of the Čech complex of the base-changed covering. -/
-public def termSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupoids)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+public def termSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) (n : ℕ) :
     (term.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F n).obj (op x.val) ≅
       Cech.term (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
         ((c.sliceFunctor x).op ⋙ F) n :=
   ((Functor.Initial.isLimitWhiskerEquiv (nerveBaseChange p f c x n).op
       (pushforwardCone p (Tuple.projection p f n) c x
@@ -602,19 +602,19 @@ public def termSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupo
     (isLimitPushforwardCone p (Tuple.projection p f n) hp c x
       ((Tuple.projection p f n).op ⋙ F))).conePointUniqueUpToIso
     (limit.isLimit ((Tuple.projection (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
         (c.sliceFunctor x).op ⋙ F))
 
 /-- The degreewise identification restricts a relative section along the chosen pullback
 comparison of the tuple's target and then applies the right-Kan-extension counit. -/
-public theorem termSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupoids)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+public theorem termSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) (n : ℕ)
     (a : Tuple (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) :
     (termSectionsIso p f hp c x F n).hom ≫
         limit.π ((Tuple.projection (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
             (c.sliceFunctor x).op ⋙ F) (op a) =
       (term.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F n).map
           (c.map a.target.hom x).op ≫
@@ -626,26 +626,26 @@ public theorem termSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedI
     (isLimitPushforwardCone p (Tuple.projection p f n) hp c x
       ((Tuple.projection p f n).op ⋙ F))).conePointUniqueUpToIso_hom_comp
         (limit.isLimit ((Tuple.projection (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
             (c.sliceFunctor x).op ⋙ F)) (op a)
   change (termSectionsIso p f hp c x F n).hom ≫ _ =
     (term.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F n).map
       ((𝟙 _) ≫ c.map a.target.hom x).op ≫ _ at hh
   change (termSectionsIso p f hp c x F n).hom ≫
     limit.π ((Tuple.projection (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
         (c.sliceFunctor x).op ⋙ F) (op a) = _ at hh
   simpa only [Category.id_comp, Functor.op_obj, unop_op] using hh
 
 /-- The degreewise identifications are compatible with the coface pullback maps. -/
 public theorem termSectionsIso_comp_reindexMap (p : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) {m n : ℕ} (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     (reindexMap.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F φ).app (op x.val) ≫
         (termSectionsIso p f hp c x F n).hom =
       (termSectionsIso p f hp c x F m).hom ≫
         Cech.reindexMap (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
           ((c.sliceFunctor x).op ⋙ F) φ := by
   apply limit.hom_ext
   intro a
@@ -660,14 +660,14 @@ public theorem termSectionsIso_comp_reindexMap (p : X ⥤ C) (f : U ⥤ X)
 complex of the base change of `f` to the slice `𝒞/p(x)`, which represents `x`. This is an
 isomorphism of complexes: it is compatible with the Čech differentials. -/
 @[stacks 06XB "isomorphism of complexes"]
-public def complexSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupoids)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+public def complexSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) :
     (((evaluation Xᵒᵖ AddCommGrpCat.{max uU uX uC vU vX vC w}).obj
           (op x.val)).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (complex.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F) ≅
       Cech.complex (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
         ((c.sliceFunctor x).op ⋙ F) :=
   HomologicalComplex.Hom.isoOfComponents (termSectionsIso p f hp c x F) (by
     intro i j hij
@@ -676,7 +676,7 @@ public def complexSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGro
     simp only [Cech.complex_X]
     change (termSectionsIso p f hp c x F i).hom ≫
         (Cech.complex (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
           ((c.sliceFunctor x).op ⋙ F)).d i (i + 1) =
       ((evaluation Xᵒᵖ AddCommGrpCat.{max uU uX uC vU vX vC w}).obj (op x.val)).map
         ((complex.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F).d i (i + 1)) ≫
@@ -692,22 +692,22 @@ public def complexSectionsIso (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGro
 relative section along the chosen pullback comparison of the tuple's target and then applies the
 right-Kan-extension counit. -/
 @[stacks 06XB "componentwise identification"]
-public theorem complexSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiberedInGroupoids)
-    (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+public theorem complexSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) (n : ℕ)
     (a : Tuple (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n)
     (s : (term.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F n).obj (op x.val)) :
     ((complexSectionsIso p f hp c x F).hom.f n ≫
         limit.π ((Tuple.projection (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
             (c.sliceFunctor x).op ⋙ F) (op a)) s =
       ((Tuple.projection p f n).op.ranCounit.app ((Tuple.projection p f n).op ⋙ F)).app
           (op ((Cech.nerveMap p (Over.forget V) f
-            (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
-            (TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+            (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
+            (CategoryTheory.TwoFibreProductOver.snd (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f)
             (c.sliceFunctor x)
-            (TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).symm
+            (CategoryTheory.TwoFibreProductOver.psiIso (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f).symm
             (c.sliceFunctor_comp x)
             (isHomLift_psi_inv (Over.forget V) p (c.sliceFunctor x) f) n).obj a))
         ((term.{vU, vX, vC, uU, uX, uC, max uC vC vU w} p f F n).map
@@ -718,14 +718,14 @@ public theorem complexSectionsIso_π (p : X ⥤ C) (f : U ⥤ X) (hp : p.IsFiber
 particular it is natural in the abelian presheaf. -/
 @[stacks 06XB "naturality in the coefficient presheaf"]
 public theorem complexSectionsIso_naturality (p : X ⥤ C) (f : U ⥤ X)
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks) {V : C} (x : p.Fiber V)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) {V : C} (x : p.Fiber V)
     (F G : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX uC vU vX vC w}) (η : F ⟶ G) (n : ℕ) :
     ((Tuple.projection p f n).op.ran.map
           (Functor.whiskerLeft (Tuple.projection p f n).op η)).app (op x.val) ≫
         (complexSectionsIso p f hp c x G).hom.f n =
       (complexSectionsIso p f hp c x F).hom.f n ≫
         limMap (Functor.whiskerLeft ((Tuple.projection (Over.forget V)
-          (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
+          (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
             c.sliceFunctor x).op η) := by
   change ((Tuple.projection p f n).op.ran.map
       (Functor.whiskerLeft (Tuple.projection p f n).op η)).app (op x.val) ≫
@@ -734,16 +734,16 @@ public theorem complexSectionsIso_naturality (p : X ⥤ C) (f : U ⥤ X)
   apply limit.hom_ext
   intro a
   have hl := limMap_π (Functor.whiskerLeft ((Tuple.projection (Over.forget V)
-    (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
+    (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
       c.sliceFunctor x).op η) a
   change limMap (Functor.whiskerLeft ((Tuple.projection (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n) ⋙
         c.sliceFunctor x).op η) ≫
       limit.π ((Tuple.projection (Over.forget V)
-        (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+        (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
           (c.sliceFunctor x).op ⋙ G) a =
     limit.π ((Tuple.projection (Over.forget V)
-      (TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
+      (CategoryTheory.TwoFibreProductOver.fst (Over.forget V) (f ⋙ p) p (c.sliceFunctor x) f) n).op ⋙
         (c.sliceFunctor x).op ⋙ F) a ≫
       η.app (op ((c.sliceFunctor x).obj a.unop.target)) at hl
   rw [Category.assoc, termSectionsIso_π, Category.assoc, hl,

@@ -60,6 +60,7 @@ module importing this one.
   associated graded ring itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AssociatedGraded
@@ -195,3 +196,4 @@ theorem subsingleton_gradeZero_of_eq_top (h : I = ⊤) : Subsingleton (grading I
 end AssociatedGraded
 
 end
+end Stacks

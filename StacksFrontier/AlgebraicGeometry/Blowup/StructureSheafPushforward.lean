@@ -54,19 +54,21 @@ sheaf of ideals through a chosen Rees datum, and for its structure morphism
 * [Stacks Project, Tag 0B4T](https://stacks.math.columbia.edu/tag/0B4T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### From sheaves of rings to sheaves of modules -/
 
 /-- A morphism of schemes whose structure map of sheaves of rings is invertible has invertible
 structure map of sheaves of rings on the site of the target. -/
-theorem isIso_toRingCatSheafHom_of_isIso_c {X Y : Scheme.{u}} (f : X ⟶ Y) (hc : IsIso f.c) :
+theorem isIso_toRingCatSheafHom_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hc : IsIso f.c) :
     IsIso f.toRingCatSheafHom := by
   have hval : IsIso ((sheafToPresheaf _ RingCat.{u}).map f.toRingCatSheafHom) := by
     rw [NatTrans.isIso_iff_isIso_app]
@@ -77,7 +79,7 @@ theorem isIso_toRingCatSheafHom_of_isIso_c {X Y : Scheme.{u}} (f : X ⟶ Y) (hc 
 
 /-- `𝒪_Y ⟶ f_*𝒪_X` is an isomorphism of `𝒪_Y`-modules as soon as `f^♯ : 𝒪_Y ⟶ f_*𝒪_X` is an
 isomorphism of sheaves of rings. -/
-theorem isIso_unitToPushforwardObjUnit_of_isIso_c {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isIso_unitToPushforwardObjUnit_of_isIso_c {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hc : IsIso f.c) :
     IsIso (C := Y.Modules)
       (_root_.SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) := by
@@ -87,7 +89,7 @@ theorem isIso_unitToPushforwardObjUnit_of_isIso_c {X Y : Scheme.{u}} (f : X ⟶ 
 
 /-! ### The blowing up of a normal integral Noetherian scheme -/
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsNormal X] [IsNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsNoetherian X]
 
 /-- `b_*𝒪_{X'} = 𝒪_X` for the blowing up `b : X' ⟶ X` of a normal integral Noetherian scheme in a
 nonzero quasi-coherent sheaf of ideals ([Stacks, Tag 0AY8]). -/
@@ -112,23 +114,23 @@ theorem isIso_unitToPushforwardObjUnit_blowUpToBase_of_isNormal (I : X.IdealShea
 /-- `b_*𝒪_{X'} = 𝒪_X` for the blowing up `b : X' ⟶ X` of an integral regular Noetherian surface at
 a closed point. -/
 @[ega "III 4.3.12" "special case"]
-theorem isIso_c_blowUpToBase_vanishingIdeal_singleton {X : Scheme.{u}} [IsIntegral X]
-    [IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2) (x : X)
+theorem isIso_c_blowUpToBase_vanishingIdeal_singleton {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2) (x : X)
     (hx : IsClosed ({x} : Set X)) :
     IsIso (blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).c :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).c :=
   have := isNormal_of_isRegular X hreg
   isIso_c_blowUpToBase_of_isNormal _
     (Stacks.ResolutionOfSurfaces.vanishingIdeal_singleton_ne_bot hdim x hx)
 
 /-- `𝒪_X ⟶ b_*𝒪_{X'}` is an isomorphism of `𝒪_X`-modules for the blowing up of an integral regular
 Noetherian surface at a closed point. -/
-theorem isIso_unitToPushforwardObjUnit_blowUpToBase_vanishingIdeal_singleton {X : Scheme.{u}}
-    [IsIntegral X] [IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2)
+theorem isIso_unitToPushforwardObjUnit_blowUpToBase_vanishingIdeal_singleton {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2)
     (x : X) (hx : IsClosed ({x} : Set X)) :
     IsIso (C := X.Modules) (_root_.SheafOfModules.unitToPushforwardObjUnit
       (blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).toRingCatSheafHom) :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X))).toRingCatSheafHom) :=
   isIso_unitToPushforwardObjUnit_of_isIso_c _
     (isIso_c_blowUpToBase_vanishingIdeal_singleton hreg hdim x hx)
 
@@ -142,8 +144,8 @@ of `Spec A` in `𝔪`,
 as sheaves of rings. -/
 theorem isIso_c_blowUpToBase_maximalIdeal (A : Type u) [CommRing A] [IsRegularLocalRing A]
     (hdim : ringKrullDim A = 2) :
-    IsIso (blowUpToBase (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+    IsIso (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (IsLocalRing.maximalIdeal A)))).c :=
   have := isNormalDomain_of_isRegularLocalRing A
   (isModification_blowUpToBase_maximalIdeal A hdim).isIso_c
@@ -152,13 +154,14 @@ theorem isIso_c_blowUpToBase_maximalIdeal (A : Type u) [CommRing A] [IsRegularLo
 spectrum of a regular local ring of dimension two in its maximal ideal. -/
 theorem isIso_unitToPushforwardObjUnit_blowUpToBase_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IsIso (C := (Spec (CommRingCat.of A)).Modules)
+    IsIso (C := (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
       (_root_.SheafOfModules.unitToPushforwardObjUnit
-        (blowUpToBase (Scheme.IdealSheafData.ofIdealTop
-          (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+          (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
             (IsLocalRing.maximalIdeal A)))).toRingCatSheafHom) :=
   isIso_unitToPushforwardObjUnit_of_isIso_c _ (isIso_c_blowUpToBase_maximalIdeal A hdim)
 
 end AlgebraicGeometry
 
 end
+end Stacks

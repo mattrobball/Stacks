@@ -46,7 +46,7 @@ chain of subobjects of `Ker(φₙ)`, whose intersection is the wide pullback of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u u₁ u₂ v₁
 
@@ -59,18 +59,18 @@ public theorem widePullback_base_mono {C : Type u₁} [Category.{v₁} C] {J : T
   refine ⟨fun g h w => WidePullback.hom_ext i g h (fun j => (cancel_mono (i j)).1 ?_) w⟩
   simpa only [Category.assoc, WidePullback.π_arrow] using w
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 namespace FiniteLevelSheaf
@@ -82,12 +82,12 @@ public def iteratedReduction (n : ℕ) :
   | k + 1 => scalarReductionFunctor B X ℓ (n + k) ⋙ iteratedReduction n k
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- Iterated scalar reduction is a left adjoint. -/
 public theorem iteratedReduction_isLeftAdjoint (n k : ℕ) :
@@ -102,7 +102,7 @@ public theorem iteratedReduction_isLeftAdjoint (n k : ℕ) :
 
 end FiniteLevelSheaf
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -224,7 +224,7 @@ public theorem stableKernel_comp_eq_zero {F G : LAdicSheaf.{u, u + 1} B X ℓ} (
 kernels inside a levelwise kernel"]
 public theorem isConstructible_stableKernelLevel {F G : LAdicSheaf.{u, u + 1} B X ℓ} (f : F ⟶ G)
     (n : ℕ) :
-    IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (stableKernelLevel f n) :=
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod (ℓ ^ (n + 1))) (stableKernelLevel f n) :=
   FiniteLevelSheaf.isConstructible_of_mono B X ℓ n (stableKernelι f n)
     (isConstructible_kernel_app f n)
 

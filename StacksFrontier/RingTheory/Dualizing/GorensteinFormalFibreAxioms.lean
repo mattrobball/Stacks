@@ -59,11 +59,12 @@ This file proves (B), (C), (D) and (E) for Gorensteinness and conjoins them with
 * [Stacks Project, Tag 0DW4](https://stacks.math.columbia.edu/tag/0DW4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -406,3 +407,4 @@ public theorem gorensteinTarget_satisfies_formalFiberAxioms :
 end Dualizing
 
 end
+end Stacks

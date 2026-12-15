@@ -22,13 +22,15 @@ Serre class, where closure under subobjects already forces it.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits ZeroObject
+open _root_.CategoryTheory.Limits ZeroObject
 
-variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] (P : CategoryTheory.ObjectProperty C)
 
 /-- **Stacks 0754**, conditions (1)–(4): a *weak Serre subcategory* is a strictly full subcategory
 which contains `0` and is closed under kernels, cokernels and extensions.
@@ -40,19 +42,19 @@ class IsWeakSerreClass : Prop extends P.ContainsZero, P.IsClosedUnderIsomorphism
 
 /-- A Serre subcategory is a weak Serre subcategory: subobjects give kernels and quotients give
 cokernels, so every condition is already available. -/
-instance (priority := 100) [P.IsSerreClass] : P.IsWeakSerreClass where
+instance (priority := 100) [P.IsSerreClass] : (ObjectProperty.IsWeakSerreClass P) where
 
-lemma exists_prop_of_isWeakSerreClass [P.IsWeakSerreClass] : ∃ X, P X :=
+lemma exists_prop_of_isWeakSerreClass [(ObjectProperty.IsWeakSerreClass P)] : ∃ X, P X :=
   have ⟨Z, _, hZ⟩ := P.exists_prop_of_containsZero
   ⟨Z, hZ⟩
 
 section Moreover
 
-variable [P.IsWeakSerreClass]
+variable [(ObjectProperty.IsWeakSerreClass P)]
 
 /-- **Stacks 0754**, "moreover": a weak Serre subcategory is an abelian category. -/
 @[stacks 0754 "moreover: a weak Serre subcategory is abelian"]
-lemma abelian_of_isWeakSerreClass : Nonempty (Abelian P.FullSubcategory) := ⟨inferInstance⟩
+lemma abelian_of_isWeakSerreClass : Nonempty (CategoryTheory.Abelian P.FullSubcategory) := ⟨inferInstance⟩
 
 /-- **Stacks 0754**, "moreover": the inclusion functor is exact, here its left exactness. -/
 @[stacks 0754 "moreover: the inclusion functor preserves finite limits"]
@@ -76,48 +78,48 @@ The middle term is an extension of `ker (A₃ ⟶ A₄)` by `coker (A₀ ⟶ A�
 epimorphism, and the resulting short complex is exact because it differs from `A₁ ⟶ A₂ ⟶ A₃` by
 an epimorphism on the left and a monomorphism on the right. -/
 @[stacks 02MO "part 2"]
-theorem prop_obj₂_of_exact [P.IsWeakSerreClass] (S : ComposableArrows C 4) (hS : S.Exact)
+theorem prop_obj₂_of_exact [(ObjectProperty.IsWeakSerreClass P)] (S : CategoryTheory.ComposableArrows C 4) (hS : S.Exact)
     (h₀ : P (S.obj' 0)) (h₁ : P (S.obj' 1)) (h₃ : P (S.obj' 3)) (h₄ : P (S.obj' 4)) :
     P (S.obj' 2) := by
   have w₀ : S.map' 0 1 ≫ S.map' 1 2 = 0 := hS.toIsComplex.zero' 0 1 2
   have w₁ : S.map' 1 2 ≫ S.map' 2 3 = 0 := hS.toIsComplex.zero' 1 2 3
   have w₃ : S.map' 2 3 ≫ S.map' 3 4 = 0 := hS.toIsComplex.zero' 2 3 4
   -- `coker (A₀ ⟶ A₁) ⟶ A₂` is mono by exactness at `A₁`, `A₂ ⟶ ker (A₃ ⟶ A₄)` epi at `A₃`
-  have hmono : Mono (cokernel.desc _ _ w₀) := (hS.exact' 0 1 2).mono_cokernelDesc
-  have hepi : Epi (kernel.lift _ _ w₃) := (hS.exact' 2 3 4).epi_kernelLift
+  have hmono : CategoryTheory.Mono (cokernel.desc _ _ w₀) := (hS.exact' 0 1 2).mono_cokernelDesc
+  have hepi : CategoryTheory.Epi (kernel.lift _ _ w₃) := (hS.exact' 2 3 4).epi_kernelLift
   -- `coker (A₀ ⟶ A₁) ⟶ A₂ ⟶ A₃` is exact: it differs from `A₁ ⟶ A₂ ⟶ A₃` by an epi on the left
   have wM : cokernel.desc _ _ w₀ ≫ S.map' 2 3 = 0 := by
-    rw [← cancel_epi (cokernel.π (S.map' 0 1)), cokernel.π_desc_assoc, comp_zero, w₁]
-  have hM : (ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM).Exact :=
-    (ShortComplex.exact_iff_of_epi_of_isIso_of_mono
+    rw [← CategoryTheory.cancel_epi (cokernel.π (S.map' 0 1)), cokernel.π_desc_assoc, comp_zero, w₁]
+  have hM : (CategoryTheory.ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM).Exact :=
+    (CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono
       (S₁ := S.sc' hS.toIsComplex 1 2 3)
-      (S₂ := ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM)
+      (S₂ := CategoryTheory.ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM)
       ⟨cokernel.π _, 𝟙 _, 𝟙 _, by simp, by simp⟩).1 (hS.exact' 1 2 3)
   -- replacing `A₃` by `ker (A₃ ⟶ A₄)` is a mono on the right, so exactness survives
   have hz : cokernel.desc _ _ w₀ ≫ kernel.lift _ _ w₃ = 0 := by
-    rw [← cancel_mono (kernel.ι (S.map' 3 4))]; simp [wM]
-  exact P.prop_X₂_of_shortExact (S := ShortComplex.mk _ _ hz)
-    (ShortComplex.ShortExact.mk'
-      ((ShortComplex.exact_iff_of_epi_of_isIso_of_mono
-        (S₁ := ShortComplex.mk (cokernel.desc _ _ w₀) (kernel.lift _ _ w₃) hz)
-        (S₂ := ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM)
+    rw [← CategoryTheory.cancel_mono (kernel.ι (S.map' 3 4))]; simp [wM]
+  exact P.prop_X₂_of_shortExact (S := CategoryTheory.ShortComplex.mk _ _ hz)
+    (CategoryTheory.ShortComplex.ShortExact.mk'
+      ((CategoryTheory.ShortComplex.exact_iff_of_epi_of_isIso_of_mono
+        (S₁ := CategoryTheory.ShortComplex.mk (cokernel.desc _ _ w₀) (kernel.lift _ _ w₃) hz)
+        (S₂ := CategoryTheory.ShortComplex.mk (cokernel.desc _ _ w₀) (S.map' 2 3) wM)
         ⟨𝟙 _, 𝟙 _, kernel.ι _, by simp, by simp⟩).2 hM) hmono hepi)
     (P.prop_cokernel _ h₀ h₁) (P.prop_kernel _ h₃ h₄)
 
 /-- A short complex with zero first map and monomorphic second map is exact. -/
-private lemma exact_of_mono_of_eq_zero (S : ShortComplex C) (hf : S.f = 0) [Mono S.g] :
+private lemma exact_of_mono_of_eq_zero (S : CategoryTheory.ShortComplex C) (hf : S.f = 0) [CategoryTheory.Mono S.g] :
     S.Exact :=
-  (ShortComplex.exact_iff_mono S hf).2 inferInstance
+  (CategoryTheory.ShortComplex.exact_iff_mono S hf).2 inferInstance
 
 /-- A short complex with zero second map and epimorphic first map is exact. -/
-private lemma exact_of_epi_of_eq_zero (S : ShortComplex C) (hg : S.g = 0) [Epi S.f] :
+private lemma exact_of_epi_of_eq_zero (S : CategoryTheory.ShortComplex C) (hg : S.g = 0) [CategoryTheory.Epi S.f] :
     S.Exact :=
-  (ShortComplex.exact_iff_epi S hg).2 inferInstance
+  (CategoryTheory.ShortComplex.exact_iff_epi S hg).2 inferInstance
 
 section Converse
 
 variable {P}
-variable (hP : ∀ S : ComposableArrows C 4, S.Exact → P (S.obj' 0) → P (S.obj' 1) →
+variable (hP : ∀ S : CategoryTheory.ComposableArrows C 4, S.Exact → P (S.obj' 0) → P (S.obj' 1) →
   P (S.obj' 3) → P (S.obj' 4) → P (S.obj' 2))
 
 include hP
@@ -126,13 +128,13 @@ include hP
 three exact short complexes rather than as a `ComposableArrows`. -/
 lemma prop_mid_of_exact₄ {A₀ A₁ A₂ A₃ A₄ : C} {f₀ : A₀ ⟶ A₁} {f₁ : A₁ ⟶ A₂} {f₂ : A₂ ⟶ A₃}
     {f₃ : A₃ ⟶ A₄} (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
-    (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
-    (e₂ : (ShortComplex.mk f₂ f₃ w₂).Exact)
+    (e₀ : (CategoryTheory.ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (CategoryTheory.ShortComplex.mk f₁ f₂ w₁).Exact)
+    (e₂ : (CategoryTheory.ShortComplex.mk f₂ f₃ w₂).Exact)
     (h₀ : P A₀) (h₁ : P A₁) (h₃ : P A₃) (h₄ : P A₄) : P A₂ :=
-  hP (ComposableArrows.mk₄ f₀ f₁ f₂ f₃)
-    (ComposableArrows.exact_of_δ₀ (ComposableArrows.exact₂_mk _ w₀ e₀)
-      (ComposableArrows.exact_of_δ₀ (ComposableArrows.exact₂_mk _ w₁ e₁)
-        (ComposableArrows.exact₂_mk _ w₂ e₂)))
+  hP (CategoryTheory.ComposableArrows.mk₄ f₀ f₁ f₂ f₃)
+    (CategoryTheory.ComposableArrows.exact_of_δ₀ (CategoryTheory.ComposableArrows.exact₂_mk _ w₀ e₀)
+      (CategoryTheory.ComposableArrows.exact_of_δ₀ (CategoryTheory.ComposableArrows.exact₂_mk _ w₁ e₁)
+        (CategoryTheory.ComposableArrows.exact₂_mk _ w₂ e₂)))
     h₀ h₁ h₃ h₄
 
 /-- Condition (1): apply the five term condition to `X ⟶ X ⟶ 0 ⟶ X ⟶ X`. -/
@@ -140,7 +142,7 @@ lemma prop_zero_of_prop_obj₂ {X : C} (hX : P X) : P (0 : C) :=
   prop_mid_of_exact₄ hP (f₀ := 𝟙 X) (f₁ := (0 : X ⟶ 0)) (f₂ := (0 : (0 : C) ⟶ X)) (f₃ := 𝟙 X)
     (by simp) (by simp) (by simp)
     (exact_of_epi_of_eq_zero _ rfl)
-    (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
+    (CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
     (exact_of_mono_of_eq_zero _ rfl) hX hX hX hX
 
 omit hP in
@@ -153,7 +155,7 @@ lemma isClosedUnderIsomorphisms_of_prop_obj₂ (h₀ : P (0 : C)) : P.IsClosedUn
   of_iso {X Y} e hX :=
     prop_mid_of_exact₄ hP (f₀ := (0 : (0 : C) ⟶ 0)) (f₁ := (0 : (0 : C) ⟶ Y)) (f₂ := e.inv)
       (f₃ := (0 : X ⟶ 0)) (by simp) (by simp) (by simp)
-      (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
+      (CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
       (exact_of_mono_of_eq_zero _ rfl)
       (exact_of_epi_of_eq_zero _ rfl) h₀ h₀ hX h₀
 
@@ -165,9 +167,9 @@ lemma isClosedUnderKernels_of_prop_obj₂ [P.IsClosedUnderIsomorphisms] (h₀ : 
     refine P.prop_of_iso (IsLimit.conePointUniqueUpToIso (kernelIsKernel f) hk) ?_
     exact prop_mid_of_exact₄ hP (f₀ := (0 : (0 : C) ⟶ 0)) (f₁ := (0 : (0 : C) ⟶ kernel f))
       (f₂ := kernel.ι f) (f₃ := f) (by simp) (by simp) (by simp)
-      (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
+      (CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
       (exact_of_mono_of_eq_zero _ rfl)
-      (ShortComplex.kernelSequence_exact f) h₀ h₀ hf.1 hf.2
+      (CategoryTheory.ShortComplex.kernelSequence_exact f) h₀ h₀ hf.1 hf.2
 
 /-- Condition (3) for cokernels: apply the condition to `X ⟶ Y ⟶ coker f ⟶ 0 ⟶ 0`. -/
 lemma isClosedUnderCokernels_of_prop_obj₂ [P.IsClosedUnderIsomorphisms] (h₀ : P (0 : C)) :
@@ -177,9 +179,9 @@ lemma isClosedUnderCokernels_of_prop_obj₂ [P.IsClosedUnderIsomorphisms] (h₀ 
     refine P.prop_of_iso (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk) ?_
     exact prop_mid_of_exact₄ hP (f₀ := f) (f₁ := cokernel.π f) (f₂ := (0 : cokernel f ⟶ 0))
       (f₃ := (0 : (0 : C) ⟶ 0)) (by simp) (by simp) (by simp)
-      (ShortComplex.cokernelSequence_exact f)
+      (CategoryTheory.ShortComplex.cokernelSequence_exact f)
       (exact_of_epi_of_eq_zero _ rfl)
-      (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C)) hf.1 hf.2 h₀ h₀
+      (CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C)) hf.1 hf.2 h₀ h₀
 
 /-- Condition (4): a short exact sequence padded with zeros is a five term exact sequence. -/
 lemma isClosedUnderExtensions_of_prop_obj₂ (h₀ : P (0 : C)) : P.IsClosedUnderExtensions where
@@ -198,11 +200,11 @@ definition of a weak Serre subcategory in 02MO (2): being nonempty and containin
 of every five term exact sequence whose other four terms belong to it. -/
 @[stacks 0754]
 theorem isWeakSerreClass_iff_prop_obj₂_of_exact :
-    P.IsWeakSerreClass ↔ (∃ X, P X) ∧
-      ∀ S : ComposableArrows C 4, S.Exact → P (S.obj' 0) → P (S.obj' 1) →
+    (ObjectProperty.IsWeakSerreClass P) ↔ (∃ X, P X) ∧
+      ∀ S : CategoryTheory.ComposableArrows C 4, S.Exact → P (S.obj' 0) → P (S.obj' 1) →
         P (S.obj' 3) → P (S.obj' 4) → P (S.obj' 2) := by
-  refine ⟨fun _ ↦ ⟨P.exists_prop_of_isWeakSerreClass, fun S hS h₀ h₁ h₃ h₄ ↦
-    P.prop_obj₂_of_exact S hS h₀ h₁ h₃ h₄⟩, fun ⟨⟨X, hX⟩, hP⟩ ↦ ?_⟩
+  refine ⟨fun _ ↦ ⟨(ObjectProperty.exists_prop_of_isWeakSerreClass P), fun S hS h₀ h₁ h₃ h₄ ↦
+    (ObjectProperty.prop_obj₂_of_exact P S hS h₀ h₁ h₃ h₄)⟩, fun ⟨⟨X, hX⟩, hP⟩ ↦ ?_⟩
   have h₀ := prop_zero_of_prop_obj₂ hP hX
   have := containsZero_of_prop_obj₂ h₀
   have := isClosedUnderIsomorphisms_of_prop_obj₂ hP h₀
@@ -212,3 +214,4 @@ theorem isWeakSerreClass_iff_prop_obj₂_of_exact :
   exact { }
 
 end CategoryTheory.ObjectProperty
+end Stacks

@@ -44,31 +44,34 @@ The two index categories are free in their object and morphism universes; the sc
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {J : Type w₁} [Category.{v₁} J] {K : Type w₂} [Category.{v₂} K] (E : J ⥤ K)
-  (D : K ⥤ Scheme.{u})
+  (D : K ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- **Affine transition morphisms survive precomposition.**  The ambient hypothesis is about
 `D.map`, and instance search will not unfold `CategoryTheory.Functor.comp` to reach it. -/
-instance isAffineHom_comp_map [∀ {a b : K} (f : a ⟶ b), IsAffineHom (D.map f)] {a b : J}
-    (f : a ⟶ b) : IsAffineHom ((E ⋙ D).map f) :=
-  inferInstanceAs (IsAffineHom (D.map (E.map f)))
+instance isAffineHom_comp_map [∀ {a b : K} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map f)] {a b : J}
+    (f : a ⟶ b) : AlgebraicGeometry.IsAffineHom ((E ⋙ D).map f) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map (E.map f)))
 
 /-- **Local finite type over the terminal scheme survives precomposition.** -/
 instance locallyOfFiniteType_terminal_from_comp_obj
-    [∀ a, LocallyOfFiniteType (terminal.from (D.obj a))] (a : J) :
-    LocallyOfFiniteType (terminal.from ((E ⋙ D).obj a)) :=
-  inferInstanceAs (LocallyOfFiniteType (terminal.from (D.obj (E.obj a))))
+    [∀ a, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj a))] (a : J) :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((E ⋙ D).obj a)) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj (E.obj a))))
 
 /-- **Quasi-compactness over the terminal scheme survives precomposition.** -/
 instance quasiCompact_terminal_from_comp_obj
-    [∀ a, QuasiCompact (terminal.from (D.obj a))] (a : J) :
-    QuasiCompact (terminal.from ((E ⋙ D).obj a)) :=
-  inferInstanceAs (QuasiCompact (terminal.from (D.obj (E.obj a))))
+    [∀ a, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj a))] (a : J) :
+    AlgebraicGeometry.QuasiCompact (terminal.from ((E ⋙ D).obj a)) :=
+  inferInstanceAs (AlgebraicGeometry.QuasiCompact (terminal.from (D.obj (E.obj a))))
 
 end AlgebraicGeometry
+end Stacks

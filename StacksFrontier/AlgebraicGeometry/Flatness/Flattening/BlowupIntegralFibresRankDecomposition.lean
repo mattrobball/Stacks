@@ -54,18 +54,20 @@ transported.
 * [Stacks Project, Tag 080Y](https://stacks.math.columbia.edu/tag/080Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Freeness of a fixed rank at a point of a fibre is freeness of that rank at any point of the
 fibre which is generic in it.** The witness neighbourhood is open and contains a point of the
 closure of the generic point, hence contains the generic point. -/
-theorem freeAtPointOfRank_of_fibre {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+theorem freeAtPointOfRank_of_fibre {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (x x' : X) (hx' : f.base x' = f.base x) (hgen : f.base ⁻¹' {f.base x} ⊆ closure {x})
     (a : ℕ) (h : FreeAtPointOfRank F x' a) : FreeAtPointOfRank F x a := by
   obtain ⟨W, hx'W, hdata⟩ := h
@@ -88,7 +90,7 @@ def rankLocus (a : ℕ) : D.X.Opens :=
 flat and locally of finite presentation, is universally open. -/
 def rankBase (a : ℕ) : D.S.Opens :=
   have := D.finitePresentation.locallyOfFinitePresentation
-  have : UniversallyOpen D.f := UniversallyOpen.of_flat D.f
+  have : AlgebraicGeometry.UniversallyOpen D.f := AlgebraicGeometry.UniversallyOpen.of_flat D.f
   ⟨D.f.base '' (D.rankLocus a : Set D.X), D.f.isOpenMap _ (D.rankLocus a).is_open'⟩
 
 /-- **A point of the base lies in the rank-`a` image exactly when the module is finite locally
@@ -243,9 +245,9 @@ theorem isSolvable_of_hasRankIn : ∀ (n : ℕ) (E : FlatteningSituation.{u}) (A
     have hclosed : ∀ (P Q : (blowUp K).Opens), Disjoint (P : Set (blowUp K)) (Q : Set (blowUp K)) →
         (∀ w : blowUp K, w ∈ P ∨ w ∈ Q) → IsCompact (P : Set (blowUp K)) := by
       intro P Q hpq hpqtop
-      have : IsProper (blowUpToBase K) :=
+      have : AlgebraicGeometry.IsProper (blowUpToBase K) :=
         isProper_blowUpToBase_of_fg K ((finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp)
-      have : CompactSpace (blowUp K) := QuasiCompact.compactSpace_of_compactSpace (blowUpToBase K)
+      have : CompactSpace (blowUp K) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase K)
       have hP : (P : Set (blowUp K)) = (Q : Set (blowUp K))ᶜ := by
         refine Set.Subset.antisymm (fun w hw hwq ↦ (Set.disjoint_left.mp hpq) hw hwq) fun w hw ↦ ?_
         exact (hpqtop w).resolve_right hw
@@ -298,3 +300,4 @@ end FlatteningSituation
 end AlgebraicGeometry
 
 end
+end Stacks

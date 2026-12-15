@@ -36,7 +36,9 @@ canonical contraction map, expressed as a bijection onto the maximal members of 
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type*} [CommRing A]
 
@@ -151,3 +153,4 @@ public theorem bijOn_under_maximalSpectrum_localization_primeFamilyCompl
         (hmax r hr ((Ideal.map_le_iff_le_comap.mp hJM).trans hMr)).symm⟩
 
 end Ideal
+end Stacks

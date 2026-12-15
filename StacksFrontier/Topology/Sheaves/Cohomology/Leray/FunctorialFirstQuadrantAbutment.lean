@@ -99,25 +99,25 @@ structure FunctorialFirstQuadrantAbutsTo {r₀ : ℤ}
   /-- The underlying object of the filtration is naturally the asserted abutment. -/
   abutmentIso (n : ℕ) : filtration n ⋙ FilteredObject.forget ≅ H n
   /-- The filtration of every abutment object is finite. -/
-  isFinite (K : D) (n : ℕ) : Filtration.IsFinite ((filtration n).obj K).filtration
+  isFinite (K : D) (n : ℕ) : CategoryTheory.Filtration.IsFinite ((filtration n).obj K).filtration
   /-- In total degree `n`, the zeroth filtration step is the whole abutment. -/
   isTop (K : D) (n : ℕ) :
-    ((filtration n).obj K).filtration.subobject (op (0 : ℤ)) = ⊤
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op (0 : ℤ))) = ⊤
   /-- In total degree `n`, the `(n + 1)`-st filtration step is zero. -/
   isBot (K : D) (n : ℕ) :
-    ((filtration n).obj K).filtration.subobject (op ((n : ℤ) + 1)) = ⊥
+    (CategoryTheory.Filtration.subobject ((filtration n).obj K).filtration (op ((n : ℤ) + 1))) = ⊥
   /-- The infinity term is the corresponding associated graded object. -/
   gradedIso (K : D) (p q : ℕ) :
-    (E.obj K).pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj ((filtration (p + q)).obj K)
+    (CategoryTheory.SpectralSequence.pageInfinity (E.obj K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj ((filtration (p + q)).obj K)
   /-- The graded identifications are compatible with the maps a morphism of `D` induces on the
   infinity page and on the graded pieces.  This is the field that makes the abutment
   functorial. -/
   gradedIso_naturality {K L : D} (φ : K ⟶ L) (p q : ℕ) :
-    SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (E.map φ) (p, q) ≫
         (gradedIso L p q).hom =
       (gradedIso K p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map ((filtration (p + q)).map φ)
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map ((filtration (p + q)).map φ)
 
 namespace FunctorialFirstQuadrantAbutsTo
 
@@ -139,14 +139,14 @@ objectwise. -/
 def toFirstQuadrantAbutment (h : FunctorialFirstQuadrantAbutsTo E H) (K : D) :
     FirstQuadrantAbutment (E.obj K) (fun n => (H n).obj K) where
   obj n p := ((h.filtration n).obj K).filtration.obj (op (p : ℤ))
-  ι n p := ((h.filtration n).obj K).filtration.step (FilteredObject.succHom (p : ℤ))
+  ι n p := (CategoryTheory.Filtration.step ((h.filtration n).obj K).filtration (CategoryTheory.FilteredObject.succHom (p : ℤ)))
   mono_ι _ _ := inferInstance
   topIso n :=
     have : IsIso (((h.filtration n).obj K).filtration.ι.app (op (0 : ℤ))) :=
-      (Filtration.subobject_eq_top_iff _ _).1 (h.isTop K n)
+      (CategoryTheory.Filtration.subobject_eq_top_iff _ _).1 (h.isTop K n)
     asIso (((h.filtration n).obj K).filtration.ι.app (op (0 : ℤ))) ≪≫
       (h.abutmentIso n).app K
-  isZero_bot n := ((Filtration.subobject_eq_bot_iff _ _).1 (h.isBot K n)).some.isZero
+  isZero_bot n := ((CategoryTheory.Filtration.subobject_eq_bot_iff _ _).1 (h.isBot K n)).some.isZero
   gradedIso p q := h.gradedIso K p q
 
 end E₂

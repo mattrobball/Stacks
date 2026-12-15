@@ -100,7 +100,7 @@ reading of [Stacks, Tag 08G5] that the two dual statements are stated at.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open Stacks.SheafOfModules (derivedSheafHom derivedDual)
-open AlgebraicGeometry.TorFormula (derivedTensor)
+open _root_.Stacks.AlgebraicGeometry.TorFormula (derivedTensor)
 
 universe u
 
@@ -185,7 +185,7 @@ abbrev derivedSheafHomObj
 
 /-- Coherence of an `𝒪_X`-module transfers along an isomorphism. -/
 private theorem isCoherent_of_iso_stacks {M N : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace}
-    (e : M ≅ N) (h : M.IsCoherent) : N.IsCoherent :=
+    (e : M ≅ N) (h : (Root.SheafOfModules.IsCoherent M)) : (Root.SheafOfModules.IsCoherent N) :=
   (isCoherentStacks_of_iso e h.stacksIsCoherent).rootIsCoherent
 
 /-- A one-sided vanishing range of the cohomology objects pulls back along an isomorphism. -/
@@ -209,13 +209,13 @@ bound for the degrees of `E^∨`: that truncation lies in `D^-_Coh(𝒪_X)`, so 
 product with `E` does too by [Stacks, Tag 0AZS] part (2), while the complementary vertex
 `τ_{≥ n+d+1}L` tensors into degrees `≥ n + 1` because `E ⊗^𝐋 - ≅ R𝓗om(E^∨, -)` and the derived
 internal Hom out of a complex in degrees `≤ d` shifts a bound below by at most `d`. -/
-theorem derivedCategoryB_derivedTensor_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryB_derivedTensor_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryB
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryB
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
       (derivedTensorObj X E L) := by
   classical
   obtain ⟨d, hd⟩ := (isBoundedCoherent_of_isPerfect X (derivedDual X.sheaf E)
@@ -244,8 +244,8 @@ theorem derivedCategoryB_derivedTensor_of_isPerfect [IsNoetherian X]
     (DerivedCategory.isZero_of_isGE (derivedTensorObj X E T.obj₃) (n + 1) n (by omega))
     (DerivedCategory.isZero_of_isGE (derivedTensorObj X E T.obj₃) (n + 1) (n - 1) (by omega))
   -- The first vertex has coherent cohomology, so its tensor product with `E` is in `D^-_Coh`.
-  have hcoh₁ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) i).obj T.obj₁).IsCoherent := by
+  have hcoh₁ : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+      (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) i).obj T.obj₁)) := by
     intro i
     by_cases hi : i ≤ n + d
     · have := Stacks.SmallDerivedCategory.isIso_homologyFunctor_map_truncLEι L (n + d) i hi
@@ -255,7 +255,7 @@ theorem derivedCategoryB_derivedTensor_of_isPerfect [IsNoetherian X]
           ((DerivedCategory.TStructure.t.truncLEι (n + d)).app L))).symm (hL i)
     · exact (Stacks.SheafOfModules.isCoherent_of_isZero
         (DerivedCategory.isZero_of_isLE T.obj₁ (n + d) i (by omega))).rootIsCoherent
-  have h₁ := _root_.AlgebraicGeometry.TorFormula.derivedCategoryBMinus_derivedTensor X E T.obj₁
+  have h₁ := TorFormula.derivedCategoryBMinus_derivedTensor X E T.obj₁
     ⟨hEb.1.2, hEb.2⟩
     ⟨⟨n + d, fun m hm => DerivedCategory.isZero_of_isLE T.obj₁ (n + d) m hm⟩, hcoh₁⟩
   exact isCoherent_of_iso_stacks X (@asIso _ _ _ _ _ hiso) (h₁.2 n)
@@ -263,13 +263,13 @@ theorem derivedCategoryB_derivedTensor_of_isPerfect [IsNoetherian X]
 /-- **Every cohomology sheaf of `R𝓗om_{𝒪_X}(E, L)` is coherent** for a perfect `E` and an `L`
 all of whose cohomology sheaves are coherent: the internal Hom is the derived tensor product
 with the perfect object `E^∨`. -/
-theorem derivedCategoryB_derivedSheafHom_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryB_derivedSheafHom_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryB
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryB
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
       (derivedSheafHomObj X E L) :=
   fun n => isCoherent_of_iso_stacks X
     ((DerivedCategory.homologyFunctor (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) n).mapIso
@@ -281,7 +281,7 @@ theorem derivedCategoryB_derivedSheafHom_of_isPerfect [IsNoetherian X]
 
 /-- **A bound above on `L` gives one on `E ⊗^𝐋_{𝒪_X} L`** for a perfect `E`: the derived tensor
 product of [Stacks, Tag 06YU] is right t-exact, and `E` is bounded above by part (1). -/
-theorem isBoundedAbove_derivedTensor_of_isPerfect [IsNoetherian X]
+theorem isBoundedAbove_derivedTensor_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.IsBoundedAbove L) :
@@ -296,7 +296,7 @@ theorem isBoundedAbove_derivedTensor_of_isPerfect [IsNoetherian X]
 /-- **A bound below on `L` gives one on `E ⊗^𝐋_{𝒪_X} L`** for a perfect `E`: the tensor product
 is `R𝓗om(E^∨, L)`, and the derived internal Hom out of a bounded-above object into a
 bounded-below one is bounded below, the boundedness clause of [Stacks, Tag 0D0C]. -/
-theorem isBoundedBelow_derivedTensor_of_isPerfect [IsNoetherian X]
+theorem isBoundedBelow_derivedTensor_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.IsBoundedBelow L) :
@@ -309,7 +309,7 @@ theorem isBoundedBelow_derivedTensor_of_isPerfect [IsNoetherian X]
 
 /-- **A bound above on `L` gives one on `R𝓗om_{𝒪_X}(E, L)`** for a perfect `E`: the internal
 Hom is the derived tensor product with the perfect object `E^∨`. -/
-theorem isBoundedAbove_derivedSheafHom_of_isPerfect [IsNoetherian X]
+theorem isBoundedAbove_derivedSheafHom_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.IsBoundedAbove L) :
@@ -320,7 +320,7 @@ theorem isBoundedAbove_derivedSheafHom_of_isPerfect [IsNoetherian X]
 
 /-- **A bound below on `L` gives one on `R𝓗om_{𝒪_X}(E, L)`** for a perfect `E`: this is the
 boundedness clause of [Stacks, Tag 0D0C], `E` being bounded above by part (1). -/
-theorem isBoundedBelow_derivedSheafHom_of_isPerfect [IsNoetherian X]
+theorem isBoundedBelow_derivedSheafHom_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.IsBoundedBelow L) :
@@ -334,16 +334,16 @@ theorem isBoundedBelow_derivedSheafHom_of_isPerfect [IsNoetherian X]
 perfect. If `L` is in `D_Coh(𝒪_X)` then `E ⊗^𝐋_{𝒪_X} L` and `R𝓗om_{𝒪_X}(E, L)` are in
 `D_Coh(𝒪_X)`. -/
 @[stacks 0FXU "part (2): for L in D_Coh(𝒪_X) both E ⊗^𝐋 L and R𝓗om(E, L) are in D_Coh(𝒪_X)"]
-theorem derivedCategoryB_coherent_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryB_coherent_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryB
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryB
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedTensorObj X E L) ∧
       DerivedCategoryB.derivedCategoryB
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedSheafHomObj X E L) :=
   ⟨derivedCategoryB_derivedTensor_of_isPerfect X E L hE hL,
     derivedCategoryB_derivedSheafHom_of_isPerfect X E L hE hL⟩
@@ -353,16 +353,16 @@ perfect. If `L` is in `D^b_Coh(𝒪_X)` then `E ⊗^𝐋_{𝒪_X} L` and `R𝓗o
 `D^b_Coh(𝒪_X)`. -/
 @[stacks 0FXU "part (3): for L in D^b_Coh(𝒪_X) both E ⊗^𝐋 L and R𝓗om(E, L) are in \
 D^b_Coh(𝒪_X)"]
-theorem derivedCategoryBBounded_coherent_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryBBounded_coherent_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryBBounded
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedTensorObj X E L) ∧
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedSheafHomObj X E L) :=
   ⟨⟨⟨isBoundedBelow_derivedTensor_of_isPerfect X E L hE hL.1.1,
       isBoundedAbove_derivedTensor_of_isPerfect X E L hE hL.1.2⟩,
@@ -376,16 +376,16 @@ perfect. If `L` is in `D^+_Coh(𝒪_X)` then `E ⊗^𝐋_{𝒪_X} L` and `R𝓗o
 `D^+_Coh(𝒪_X)`. -/
 @[stacks 0FXU "part (4): for L in D^+_Coh(𝒪_X) both E ⊗^𝐋 L and R𝓗om(E, L) are in \
 D^+_Coh(𝒪_X)"]
-theorem derivedCategoryBPlus_coherent_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryBPlus_coherent_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryBPlus
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedTensorObj X E L) ∧
       DerivedCategoryB.derivedCategoryBPlus
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedSheafHomObj X E L) :=
   ⟨⟨isBoundedBelow_derivedTensor_of_isPerfect X E L hE hL.1,
       derivedCategoryB_derivedTensor_of_isPerfect X E L hE hL.2⟩,
@@ -397,16 +397,16 @@ perfect. If `L` is in `D^-_Coh(𝒪_X)` then `E ⊗^𝐋_{𝒪_X} L` and `R𝓗o
 `D^-_Coh(𝒪_X)`. -/
 @[stacks 0FXU "part (5): for L in D^-_Coh(𝒪_X) both E ⊗^𝐋 L and R𝓗om(E, L) are in \
 D^-_Coh(𝒪_X)"]
-theorem derivedCategoryBMinus_coherent_of_isPerfect [IsNoetherian X]
+theorem derivedCategoryBMinus_coherent_of_isPerfect [AlgebraicGeometry.IsNoetherian X]
     (E L : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hL : DerivedCategoryB.derivedCategoryBMinus
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent) L) :
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) L) :
     DerivedCategoryB.derivedCategoryBMinus
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedTensorObj X E L) ∧
       DerivedCategoryB.derivedCategoryBMinus
-        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+        (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
         (derivedSheafHomObj X E L) :=
   ⟨⟨isBoundedAbove_derivedTensor_of_isPerfect X E L hE hL.1,
       derivedCategoryB_derivedTensor_of_isPerfect X E L hE hL.2⟩,

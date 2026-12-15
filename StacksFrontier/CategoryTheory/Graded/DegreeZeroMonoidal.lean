@@ -30,7 +30,8 @@ functors of Stacks 0FGH are defined.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category
 
 namespace CategoryTheory.GradedCategory.DegreeZero
 
@@ -265,3 +266,4 @@ instance symmetricCategory : SymmetricCategory (DegreeZero R C) :=
 end Symmetric
 
 end CategoryTheory.GradedCategory.DegreeZero
+end Stacks

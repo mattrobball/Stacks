@@ -63,17 +63,19 @@ terminate within the default budget.
 * [Stacks Project, Tag 0CKE](https://stacks.math.columbia.edu/tag/0CKE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (pushforwardModules)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The direct image of modules over the inverse-image structure sheaf -/
@@ -330,3 +332,4 @@ theorem mul_app_conormalInverseImageι_eq_zero (hZ : IsFirstOrderThickening B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

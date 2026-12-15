@@ -89,8 +89,8 @@ theorem isIso_tensorBaseChangeMap_of_finiteType (K : Type u) [Field K] (n : ℕ)
     (F : DerivedModules (ULift.{u + 1} (ZMod n)) T) :
     IsIso (tensorBaseChangeMap (ULift.{u + 1} (ZMod n)) f' g h e hY.w
       ((pullback (ULift.{u + 1} (ZMod n)) p).obj E) F) := by
-  have : QuasiCompact g := quasiCompact_of_finiteType K (g ≫ πS) πS g
-  have : QuasiSeparated g := quasiSeparated_of_finiteType K (g ≫ πS) g
+  have : QuasiCompact g := AlgebraicGeometry.Scheme.quasiCompact_of_finiteType K (g ≫ πS) πS g
+  have : QuasiSeparated g := AlgebraicGeometry.Scheme.quasiSeparated_of_finiteType K (g ≫ πS) g
   exact isIso_tensorBaseChangeMap_of_finiteType_of_isGE K n πX πS p f' h e g hX' hY
     (fun E F a b _ hE hEa hF =>
       isIso_tensorBaseChangeMap_of_isUnit K n hn πX πS p f' hX' g h e hY E ⟨b, hE⟩ a hEa F

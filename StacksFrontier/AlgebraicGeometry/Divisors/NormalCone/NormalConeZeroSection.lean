@@ -181,11 +181,11 @@ isomorphism, of the ideal of `o(D)` on the total space. -/
 theorem ker_normalConeZeroSection_eq_comap :
     (normalConeZeroSection D).ker =
       (conormalSituation D).zeroSection.ker.comap (inv (totalSpaceIsoNormalCone D).hom) :=
-  Scheme.IdealSheafData.comap_injective (totalSpaceIsoNormalCone D).hom
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_injective (totalSpaceIsoNormalCone D).hom
     (((congrArg (fun I : (normalCone D.subschemeι).IdealSheafData =>
             I.comap (totalSpaceIsoNormalCone D).hom) (ker_normalConeZeroSection D)).trans
-          (Scheme.IdealSheafData.comap_map_of_isIso (totalSpaceIsoNormalCone D).hom _)).trans
-      (Scheme.IdealSheafData.comap_inv_comap (totalSpaceIsoNormalCone D).hom _).symm)
+          (AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isIso (totalSpaceIsoNormalCone D).hom _)).trans
+      (AlgebraicGeometry.Scheme.IdealSheafData.comap_inv_comap (totalSpaceIsoNormalCone D).hom _).symm)
 
 /-- **The image `o(D)` of the zero section is an effective Cartier divisor on the normal cone**
 ([Stacks, Tag 01WR]). This is what makes the bivariant Gysin class

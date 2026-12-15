@@ -44,17 +44,19 @@ Noetherian affine base) to an arbitrary quasi-compact quasi-separated scheme:
 * [Stacks Project, Tag 081R](https://stacks.math.columbia.edu/tag/081R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Yoneda image of the inclusion of an open of the underlying scheme is a monomorphism. -/
 private theorem mono_yoneda_map_openSubHom (Q : BigFppfOver B S hS)
@@ -72,7 +74,7 @@ theorem etale_morphismRestrict_of_isEtale {Q : BigFppfOver B S hS}
       (pointsToScheme B S hS Q ⁻¹' (U₀ : Set _))).ι)]
     {V : BigFppfOver B S hS} (u : yoneda.obj V ⟶ X) (hu : IsEtale B S hS u) (g : V ⟶ Q)
     (hg : u ≫ f = yoneda.map g) :
-    Etale ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) := by
   set U := openSubspaceOfPoints B S hS (yoneda.obj Q) (pointsToScheme B S hS Q ⁻¹' (U₀ : Set _))
     with hUdef
   have hUr : U = Subfunctor.range (yoneda.map (openSubHom Q U₀)) :=
@@ -141,15 +143,15 @@ theorem exists_isAdmissibleBlowup_dominating_of_qcqs_scheme (W : BigFppfOver B S
   obtain ⟨g, hg⟩ : ∃ g : V ⟶ W, u ≫ X.hom = yoneda.map g :=
     ⟨yoneda.preimage (u ≫ X.hom), (yoneda.map_preimage _).symm⟩
   -- the scheme-level input: the chart is of finite type and quasi-separated, étale over `U₀`
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
     refine (isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 ?_
     rw [← hg]
     exact isLocallyOfFiniteType_comp' B S hS u X.hom hX hQ
       (isLocallyOfFiniteType_of_isEtale' B S hS u hue) hf.2.1.1
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj V) := inferInstance
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := quasiCompact_of_compactSpace _
-  have : QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
-  have : Etale ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) :=
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g ∣_ U₀) :=
     etale_morphismRestrict_of_isEtale U₀ X.hom u hue g hg
   obtain ⟨K, hKfp, hKsupp, hKflat⟩ :=
     exists_supportSet_eq_compl_flat_strictTransformToBlowUp_of_finiteType
@@ -178,9 +180,9 @@ theorem exists_isAdmissibleBlowup_dominating_of_qcqs_scheme (W : BigFppfOver B S
       (Space.isQuasiCompact_yoneda_map_of_quasiCompact B S hS _ ?_)
     have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (openSub W U₀)) :=
       isCompact_iff_compactSpace.mp hU₀
-    exact quasiCompact_of_compactSpace _
+    exact AlgebraicGeometry.quasiCompact_of_compactSpace _
   have hqc : IsQuasiCompact B S hS (U.preimage (yoneda.map (blowUpObjHom W K))).ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage _ _) hUqc
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage _ _) hUqc
   refine ⟨schemeSpace (blowUpObj W K), schemeSpaceMap (blowUpObjHom W K),
     ⟨closedSubspaceOfIdeal W K, isFinitePresentation_closedSubspaceOfIdeal W K hKfp,
       by
@@ -195,3 +197,4 @@ theorem exists_isAdmissibleBlowup_dominating_of_qcqs_scheme (W : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

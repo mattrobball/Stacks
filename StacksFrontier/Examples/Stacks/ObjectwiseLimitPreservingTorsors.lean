@@ -38,9 +38,10 @@ and counit, and being a stack in groupoids transports along such an equivalence
 * [Stacks Project, Tag 04UM](https://stacks.math.columbia.edu/tag/04UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ObjectwiseLimitPreserving
 
@@ -53,7 +54,7 @@ variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contai
 Stacks 04UL in `AlgebraicGeometry.Space.SheafTorsors` have the same objects and morphisms, so
 they are equivalent as categories over the big fppf site of `S`. -/
 def sheafTorsorsEquivalence (𝒢 : Grp (Over ℬ)) :
-    BasedCategory.Equivalence (BasedCategory.ofFunctor (Space.SheafTorsors.projection 𝒢))
+    CategoryTheory.BasedCategory.Equivalence (BasedCategory.ofFunctor (Space.SheafTorsors.projection 𝒢))
       (BasedCategory.ofFunctor (ClassifyingTorsors.torsorsProjection 𝒢)) where
   functor :=
     { obj T := ClassifyingTorsors.Torsor.mk (Space.SheafTorsors.base T)
@@ -81,7 +82,7 @@ carried along `sheafTorsorsEquivalence`. -/
 theorem torsorsProjection_isStackInGroupoids (𝒢 : Grp (Over ℬ))
     (hℬ : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) ℬ)
     (h𝒢 : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) 𝒢.X.left) :
-    Functor.IsStackInGroupoids.{u + 1} (ClassifyingTorsors.torsorsProjection 𝒢)
+    CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (ClassifyingTorsors.torsorsProjection 𝒢)
       (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
   (sheafTorsorsEquivalence 𝒢).isStackInGroupoids
     (Space.SheafTorsors.projection_isStackInGroupoids 𝒢 hℬ h𝒢)
@@ -96,10 +97,10 @@ product of copies of a nonzero injective abelian sheaf, a stack in groupoids by 
 theorem exists_isStackInGroupoids_isLimitPreservingOnObjects_not_isLimitPreserving
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [Nonempty S] :
-    ∃ 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    ∃ 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
         (AlgebraicGeometry.BigFppfOver B S hS),
-      𝒳.val.p.IsStackInGroupoids.{u + 1}
-          (AlgebraicGeometry.BigFppfOver.topology B S hS) ∧
+      (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p
+          (AlgebraicGeometry.BigFppfOver.topology B S hS)) ∧
         AlgebraicGeometry.BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, u, u + 1} B S hS 𝒳
           (AlgebraicGeometry.Stack.terminalCFG B S hS)
           (Bicategory.InducedBicategory.mkHom
@@ -111,3 +112,4 @@ theorem exists_isStackInGroupoids_isLimitPreservingOnObjects_not_isLimitPreservi
 end AlgebraicGeometry.Stack.ObjectwiseLimitPreserving
 
 end
+end Stacks

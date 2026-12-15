@@ -22,15 +22,17 @@ neighbourhood filters at the images of `x` in the stages are downward directed.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -56,3 +58,4 @@ theorem directedGE_comap_nhds_limitπ (x : points B S hS (limit D)) :
     key (IsCofiltered.minToRight i j)⟩
 
 end AlgebraicGeometry.Space
+end Stacks

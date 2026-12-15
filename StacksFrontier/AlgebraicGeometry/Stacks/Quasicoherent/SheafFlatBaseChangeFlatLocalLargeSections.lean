@@ -53,7 +53,8 @@ universes:
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -91,7 +92,7 @@ theorem sheafFlatBaseChangeModuleRule_of_fppfLocal_image
     (hcov : ∀ x : 𝒳.val.val.obj, ∃ R : Sieve x,
       R ∈ BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf x ∧
         ∀ ⦃z : 𝒳.val.val.obj⦄ (g : z ⟶ x), R g → ∃ (j : J) (w₀ : (𝒵 j).val.val.obj),
-          Nonempty (z ⟶ (CatFiberedInGroupoids.homFunctor (f j).hom).obj w₀)) :
+          Nonempty (z ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj w₀)) :
     sheafFlatBaseChangeModuleRule B S hS E h 𝒳 F := by
   classical
   set p := 𝒳.val.val.p with hpdef
@@ -102,7 +103,7 @@ theorem sheafFlatBaseChangeModuleRule_of_fppfLocal_image
   have hFet : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.val.presheaf :=
     F.isSheaf.of_le (BigFppfOver.associatedTopology_le_fppf B S hS _ .etale)
   let good : 𝒳.val.val.obj → Prop := fun x => ∃ (j : J) (z : (𝒵 j).val.val.obj),
-    Nonempty (x ⟶ (CatFiberedInGroupoids.homFunctor (f j).hom).obj z)
+    Nonempty (x ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom).obj z)
   have hgood : ∀ ⦃z y : 𝒳.val.val.obj⦄ (_ : z ⟶ y), good y → good z :=
     fun _ _ a ⟨j, w₀, ⟨b⟩⟩ => ⟨j, w₀, ⟨a ≫ b⟩⟩
   have hcart : ∀ ⦃x₁ x₂ : 𝒳.val.val.obj⦄ (e : x₁ ⟶ x₂), good x₂ →
@@ -113,7 +114,7 @@ theorem sheafFlatBaseChangeModuleRule_of_fppfLocal_image
         (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
         F.val e.op) := by
     rintro x₁ x₂ e ⟨j, z, ⟨α⟩⟩ h₁ h₂ he
-    let G := CatFiberedInGroupoids.homFunctor (f j).hom
+    let G := CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom
     obtain ⟨w₂, -, ι₂, -⟩ := exists_iso_homFunctor_obj_comp_map B S hS (f j) α
     obtain ⟨w₁, δ, ι₁, hδ⟩ := exists_iso_homFunctor_obj_comp_map B S hS (f j) (e ≫ ι₂.hom)
     have hGδ : G.map δ = ι₁.inv ≫ e ≫ ι₂.hom := by
@@ -137,7 +138,7 @@ theorem sheafFlatBaseChangeModuleRule_of_fppfLocal_image
       have : IsAffine (B.inclusion.obj (p.obj x₂).left) := h₂
       exact IsAffine.of_isIso (B.inclusion.map (p.map ι₂.inv).left)
     have hpull := (isLocallyQuasicoherentWithSheafFlatBaseChangeUnivLE_modulePullback_iff B E h S
-      hS _ (𝒵 j).val.isFiberedInGroupoids p hp G (CatFiberedInGroupoids.homFunctor_comp_p (f j).hom)
+      hS _ (𝒵 j).val.isFiberedInGroupoids p hp G (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f j).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) F).1 (hlqc j)
     have hGb : Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u,
         u + 1}
@@ -187,7 +188,7 @@ theorem sheafFlatBaseChangeModuleRule_of_isFlat_isLfp_jointlySurjective
   obtain ⟨I, W, m, a, hflat', hlfp', hcov, hl⟩ :=
     exists_fppfCovering_family_fibre_lift B S hS f hflat hlfp hjs (p.obj x)
       (Functor.Fiber.mk rfl)
-  refine ⟨_, Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
+  refine ⟨_, CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
     (mem_topology_of_family B S hS W m hflat' hlfp' hcov), ?_⟩
   intro y g hg
   obtain ⟨i, v, hv⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
@@ -240,7 +241,7 @@ theorem sheafFlatBaseChangeModuleRule_of_flatLfp_cover_of_atlas
         ∀ ⦃d : 𝒳.val.val.obj⦄ (k : d ⟶ c), R k → ∃ j, Nonempty (d ⟶ y j) := by
     intro c β
     refine ⟨_, GrothendieckTopology.pullback_stable _ β
-      (Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x₀ hdown),
+      (CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x₀ hdown),
       fun d k hk => ?_⟩
     obtain ⟨j, v, hv⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hk
     exact ⟨j, nonempty_hom_of_map_eq_comp B S hS (g j) (p.map (g j)) inferInstance (k ≫ β) v hv⟩
@@ -259,12 +260,12 @@ theorem sheafFlatBaseChangeModuleRule_of_flatLfp_cover_of_atlas
   let R : Sieve x :=
     { arrows := fun z _ => ∃ (j : J) (w₀ : (schemeStack.{u, w} B S hS
           (p.obj (y j))).val.val.obj),
-        Nonempty (z ⟶ (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom).obj
+        Nonempty (z ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 (y j)).hom).obj
           w₀)
       downward_closed := fun {_ _ _} ⟨j, w₀, ⟨b⟩⟩ k => ⟨j, w₀, ⟨k ≫ b⟩⟩ }
   refine ⟨R, ?_, fun _ _ hg => hg⟩
   refine (BigFppfOver.associatedTopology B S hS p .fppf).transitive
-    (Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
+    (CategoryTheory.Functor.functorPullback_mem_inheritedTopology p (B.topology.over (B.obj hS)) x
       (mem_topology_of_family B S hS W e (fun i => by have := hetale i; infer_instance)
         (fun i => by have := hetale i; infer_instance) hcovW)) _ ?_
   intro c gc hgc
@@ -281,3 +282,4 @@ theorem sheafFlatBaseChangeModuleRule_of_flatLfp_cover_of_atlas
 end Atlas
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

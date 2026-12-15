@@ -54,11 +54,13 @@ and `T ↦ Hom(Lq^*P, Lq^*M)` at every cone.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 variable {CZ Cb Ca : Type*} [Category* CZ] [Category* Cb] [Category* Ca]
 
@@ -67,7 +69,7 @@ variable {CZ Cb Ca : Type*} [Category* CZ] [Category* Cb] [Category* Ca]
 `F P ⟶ F(O ⊗ P) ≅ F O ⊗ F P ⟶ F R ⊗ F P ≅ F(R ⊗ P) ⟶ F M`. -/
 abbrev tensorEvalTransport {C' : Type*} [Category* C'] {TZ : CZ ⥤ CZ ⥤ CZ}
     {T' : C' ⥤ C' ⥤ C'} (F : CZ ⥤ C')
-    (μ : Functor.uncurry.obj TZ ⋙ F ≅ F.prod F ⋙ Functor.uncurry.obj T')
+    (μ : CategoryTheory.Functor.uncurry.obj TZ ⋙ F ≅ F.prod F ⋙ CategoryTheory.Functor.uncurry.obj T')
     {O P R M : CZ} (l : P ⟶ (TZ.obj O).obj P) (ev : (TZ.obj R).obj P ⟶ M)
     (γ : F.obj O ⟶ F.obj R) : F.obj P ⟶ F.obj M :=
   F.map l ≫ μ.hom.app (O, P) ≫ (T'.map γ).app (F.obj P) ≫ μ.inv.app (R, P) ≫ F.map ev
@@ -78,12 +80,12 @@ construction for `K` at the conjugate of `γ` by `c` is the conjugate by `c` of 
 for `Q` at `γ`. -/
 theorem tensorEvalTransport_comp {TZ : CZ ⥤ CZ ⥤ CZ} {Tb : Cb ⥤ Cb ⥤ Cb} {Ta : Ca ⥤ Ca ⥤ Ca}
     {Q : CZ ⥤ Cb} {H : Cb ⥤ Ca} {Kf : CZ ⥤ Ca} (c : Q ⋙ H ≅ Kf)
-    (μQ : Functor.uncurry.obj TZ ⋙ Q ≅ Q.prod Q ⋙ Functor.uncurry.obj Tb)
-    (μH : Functor.uncurry.obj Tb ⋙ H ≅ H.prod H ⋙ Functor.uncurry.obj Ta)
-    (μK : Functor.uncurry.obj TZ ⋙ Kf ≅ Kf.prod Kf ⋙ Functor.uncurry.obj Ta)
-    (hμ : Functor.whiskerLeft (Functor.uncurry.obj TZ) c.hom ≫ μK.hom =
-      Functor.whiskerRight μQ.hom H ≫ Functor.whiskerLeft (Q.prod Q) μH.hom ≫
-        Functor.whiskerRight (NatTrans.prod c.hom c.hom) (Functor.uncurry.obj Ta))
+    (μQ : CategoryTheory.Functor.uncurry.obj TZ ⋙ Q ≅ Q.prod Q ⋙ CategoryTheory.Functor.uncurry.obj Tb)
+    (μH : CategoryTheory.Functor.uncurry.obj Tb ⋙ H ≅ H.prod H ⋙ CategoryTheory.Functor.uncurry.obj Ta)
+    (μK : CategoryTheory.Functor.uncurry.obj TZ ⋙ Kf ≅ Kf.prod Kf ⋙ CategoryTheory.Functor.uncurry.obj Ta)
+    (hμ : CategoryTheory.Functor.whiskerLeft (CategoryTheory.Functor.uncurry.obj TZ) c.hom ≫ μK.hom =
+      CategoryTheory.Functor.whiskerRight μQ.hom H ≫ CategoryTheory.Functor.whiskerLeft (Q.prod Q) μH.hom ≫
+        CategoryTheory.Functor.whiskerRight (CategoryTheory.NatTrans.prod c.hom c.hom) (CategoryTheory.Functor.uncurry.obj Ta))
     {O P R M : CZ} (l : P ⟶ (TZ.obj O).obj P) (ev : (TZ.obj R).obj P ⟶ M)
     (γ : Q.obj O ⟶ Q.obj R) :
     tensorEvalTransport Kf μK l ev (c.inv.app O ≫ H.map γ ≫ c.hom.app R) =
@@ -92,57 +94,58 @@ theorem tensorEvalTransport_comp {TZ : CZ ⥤ CZ ⥤ CZ} {Tb : Cb ⥤ Cb ⥤ Cb}
       μH.hom.app (Q.obj A, Q.obj B) ≫ (Ta.map (c.hom.app A)).app _ ≫
         (Ta.obj _).map (c.hom.app B) := by
     intro A B
-    have := NatTrans.congr_app hμ (A, B)
-    simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-      Functor.comp_obj] at this
-    rw [← cancel_epi (c.hom.app ((Functor.uncurry.obj TZ).obj (A, B))), this,
-      Iso.hom_inv_id_app_assoc]
+    have := CategoryTheory.NatTrans.congr_app hμ (A, B)
+    simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.whiskerRight_app,
+      CategoryTheory.Functor.comp_obj] at this
+    rw [← CategoryTheory.cancel_epi (c.hom.app ((CategoryTheory.Functor.uncurry.obj TZ).obj (A, B))), this,
+      CategoryTheory.Iso.hom_inv_id_app_assoc]
     rfl
   have hc' : ∀ (A B : CZ), μK.inv.app (A, B) =
       (Ta.obj _).map (c.inv.app B) ≫ (Ta.map (c.inv.app A)).app _ ≫
         μH.inv.app (Q.obj A, Q.obj B) ≫ H.map (μQ.inv.app (A, B)) ≫ c.hom.app _ := by
     intro A B
-    rw [← cancel_epi (μK.hom.app (A, B)), Iso.hom_inv_id_app, hc]
-    simp only [Category.assoc]
-    simp [← Functor.map_comp_assoc, ← NatTrans.comp_app_assoc, ← Functor.map_comp]
+    rw [← CategoryTheory.cancel_epi (μK.hom.app (A, B)), CategoryTheory.Iso.hom_inv_id_app, hc]
+    simp only [CategoryTheory.Category.assoc]
+    simp [← CategoryTheory.Functor.map_comp_assoc, ← CategoryTheory.NatTrans.comp_app_assoc, ← CategoryTheory.Functor.map_comp]
   have hn := μH.hom.naturality (X := (Q.obj O, Q.obj P)) (Y := (Q.obj R, Q.obj P)) (γ, 𝟙 _)
-  simp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id,
-    Category.comp_id, Functor.prod_obj, Functor.comp_obj, Functor.uncurry_obj_obj] at hn
+  simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.prod_map, CategoryTheory.Functor.map_id,
+    CategoryTheory.Category.comp_id, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.uncurry_obj_obj] at hn
   have hmid : (Ta.map (c.hom.app O)).app (H.obj (Q.obj P)) ≫
       (Ta.obj (Kf.obj O)).map (c.hom.app P) ≫
       (Ta.map (c.inv.app O) ≫ Ta.map (H.map γ) ≫ Ta.map (c.hom.app R)).app (Kf.obj P) ≫
       (Ta.obj (Kf.obj R)).map (c.inv.app P) ≫ (Ta.map (c.inv.app R)).app (H.obj (Q.obj P)) =
       (Ta.map (H.map γ)).app (H.obj (Q.obj P)) := by
-    rw [← Functor.map_comp, ← Functor.map_comp, ← NatTrans.naturality_assoc]
-    simp only [Functor.map_comp, NatTrans.comp_app, Category.assoc, ← NatTrans.naturality_assoc]
-    simp [← NatTrans.comp_app_assoc, ← Functor.map_comp]
+    rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, ← CategoryTheory.NatTrans.naturality_assoc]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.NatTrans.comp_app, CategoryTheory.Category.assoc, ← CategoryTheory.NatTrans.naturality_assoc]
+    simp [← CategoryTheory.NatTrans.comp_app_assoc, ← CategoryTheory.Functor.map_comp]
   have hnl := c.inv.naturality l
   have hne := c.hom.naturality ev
-  simp only [Functor.comp_map, Functor.comp_obj] at hnl hne
-  simp only [tensorEvalTransport, hc, hc', Functor.map_comp, Category.assoc, Functor.prod_obj,
-    Functor.comp_obj, Functor.uncurry_obj_obj]
-  rw [reassoc_of% hnl, reassoc_of% hmid, ← reassoc_of% hn, Iso.hom_inv_id_app_assoc, hne]
+  simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.comp_obj] at hnl hne
+  simp only [tensorEvalTransport, hc, hc', CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Functor.prod_obj,
+    CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.uncurry_obj_obj]
+  rw [reassoc_of% hnl, reassoc_of% hmid, ← reassoc_of% hn, CategoryTheory.Iso.hom_inv_id_app_assoc, hne]
 
 /-- Composing with an isomorphism on the left is bijective. -/
 theorem bijective_iso_hom_comp {C : Type*} [Category* C] {X Y : C} (i : X ≅ Y) (Z : C) :
     Function.Bijective (fun γ : Y ⟶ Z => i.hom ≫ γ) :=
-  ⟨fun a b h => (cancel_epi i.hom).1 h, fun b => ⟨i.inv ≫ b, by simp⟩⟩
+  ⟨fun a b h => (CategoryTheory.cancel_epi i.hom).1 h, fun b => ⟨i.inv ≫ b, by simp⟩⟩
 
 /-- Composing with an isomorphism on the right is bijective. -/
 theorem bijective_comp_isIso {C : Type*} [Category* C] {Y Z : C} (X : C) (i : Y ⟶ Z)
-    [hi : IsIso i] :
+    [hi : CategoryTheory.IsIso i] :
     Function.Bijective (fun γ : X ⟶ Y => γ ≫ i) :=
-  ⟨fun a b h => (cancel_mono i).1 h, fun b => ⟨b ≫ CategoryTheory.inv i, by simp⟩⟩
+  ⟨fun a b h => (CategoryTheory.cancel_mono i).1 h, fun b => ⟨b ≫ CategoryTheory.inv i, by simp⟩⟩
 
 end CategoryTheory.Functor
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The composition comparison of the derived pullback pseudofunctor datum is the inverse of
 the composition isomorphism of Stacks 0D6D** (internal; proved as
@@ -231,3 +234,4 @@ theorem isTriangleNatural_pullHomOfSections (hc : SmallEtaleDerivedPullbackDataC
 end AlgebraicGeometry.Space
 
 end
+end Stacks

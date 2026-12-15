@@ -78,16 +78,18 @@ is syntactically the same on both sides and does not terminate when it is not.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.pullbackModules_representedSpaceMap_preservesZeroMorphisms
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -97,12 +99,12 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 attribute [local instance] additive_extendScalars_ofRingHom
   additive_pullbackModules_ofRepresentedSpaceMap additive_associated_ofAffineRepresentable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section OneMorphism
 
-variable {V' V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (k : V' ⟶ V)
+variable {V' V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (k : V' ⟶ V)
 
 /-- **The base change isomorphism on homotopy categories, at a complex, is the image of the
 ascribed degreewise one.**  `AlgebraicGeometry.Space.representedAffineHomotopyPullbackIso_hom_app`
@@ -140,11 +142,11 @@ theorem representedAffineHomotopyPullbackIso_hom_app_ascribed
 
 end OneMorphism
 
-variable {U'' U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (h : U'' ⟶ U') (g : U' ⟶ U)
+variable {U'' U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] (h : U'' ⟶ U') (g : U' ⟶ U)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'')] in
 /-- **The pullback along `h` of the base change isomorphism of `g`, in the ascribed spelling.**
 `AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy_map_representedAffineHomotopyPullbackIso`
 read through `AlgebraicGeometry.Space.representedAffineComplexPullbackIso_eq`.  This is the second
@@ -183,8 +185,8 @@ theorem smallEtalePullbackMapHomotopy_map_representedAffineHomotopyPullbackIso_a
         (StacksDraft.ComparisonSquare.hom_app_congr
           (representedAffineComplexPullbackIso_eq B S hS g) M)))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- **The associated module of the degreewise contraction of the two extensions of scalars, in the
 ascribed spelling.**  `AlgebraicGeometry.Space.representedAffineHomotopyAssociated_map` read
 through `AlgebraicGeometry.Space.representedAffineExtendScalarsComplexCompIso_eq`.  This is the
@@ -218,3 +220,4 @@ theorem representedAffineHomotopyAssociated_map_extendScalarsCompIso_ascribed
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,8 +72,8 @@ theorem costructuredArrow_isFilteredOrEmpty
 /-- A filtered-or-empty category is almost directed: each of its connected components is
 filtered. -/
 theorem isAlmostDirected_of_isFilteredOrEmpty
-    (C : Type uC) [Category.{vC} C] [IsFilteredOrEmpty C] : IsAlmostDirected C :=
-  ⟨isFiltered_component_of_cocone_and_coequaliser (fun {_ Y Z} f g => by
+    (C : Type uC) [Category.{vC} C] [IsFilteredOrEmpty C] : CategoryTheory.Limits.IsAlmostDirected C :=
+  ⟨CategoryTheory.isFiltered_component_of_cocone_and_coequaliser (fun {_ Y Z} f g => by
       obtain ⟨W, a, b, _⟩ := IsFilteredOrEmpty.cocone_objs Y Z
       obtain ⟨T, c, hc⟩ := IsFilteredOrEmpty.cocone_maps (f ≫ a) (g ≫ b)
       exact ⟨T, a ≫ c, b ≫ c, by simpa only [Category.assoc] using hc⟩)
@@ -88,7 +88,7 @@ theorem colim_preservesPullbacks_of_essentiallySmall
   let e := equivSmallModel.{u} C
   let _ : IsFilteredOrEmpty (SmallModel.{u} C) := IsFilteredOrEmpty.of_equivalence e
   let _ := isAlmostDirected_of_isFilteredOrEmpty (SmallModel.{u} C)
-  let _ := preservesLimitsOfShape_colim_of_isConnected (SmallModel.{u} C) WalkingCospan
+  let _ := CategoryTheory.Limits.preservesLimitsOfShape_colim_of_isConnected (SmallModel.{u} C) WalkingCospan
   exact preservesLimitsOfShape_of_natIso (Functor.Final.colimIso e.inverse)
 
 /-- A filtered-or-empty colimit of subsingletons is a subsingleton. -/

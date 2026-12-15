@@ -67,9 +67,10 @@ comparison against `(bundle f).commShift`, which is an opaque constant carrying 
 * [The Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -198,3 +199,4 @@ theorem card_of_chainLevelIso
 end Stacks0BZE
 
 end
+end Stacks

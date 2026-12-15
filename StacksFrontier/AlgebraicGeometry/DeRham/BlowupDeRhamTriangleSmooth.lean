@@ -43,7 +43,7 @@ proof, are given their standard models.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage
 
 universe u
 

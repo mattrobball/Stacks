@@ -41,15 +41,17 @@ jointly surjective, so representability by algebraic spaces descends along them.
 * [Stacks Project, Tag 0GI0](https://stacks.math.columbia.edu/tag/0GI0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Completions along a covering family -/
 
@@ -124,7 +126,7 @@ theorem isLocallySurjective_sigmaDesc_completionSheafRestrict
     Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   let G := (completionSubfunctor B S hS P T).toFunctor
-  refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
+  refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
   refine ⟨Sieve.bind (Presheaf.imageSieve (J.toSheafify G) s) fun V g hg ↦
       (familyImage fun i ↦ completionSubfunctorRestrict B S hS (p i) (Ti i) T
         (hTi i).subset).sieveOfSection (Presheaf.localPreimage (J.toSheafify G) s g hg),
@@ -161,7 +163,7 @@ is `x̂`. -/
 theorem isRepresentableByAlgebraicSpacesULift_of_etale_completionSheafRestrict
     {V : BigFppfOver B S hS} {I : Type (u + 1)} (Vi : I → BigFppfOver B S hS)
     (f : ∀ i, Vi i ⟶ V) (hf : Sieve.ofArrows Vi f ∈ BigFppfOver.topology B S hS V)
-    (het : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (f i)))
+    (het : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (f i)))
     (Z : Set (points B S hS (yoneda.obj V)))
     (hZ : @IsClosed _ (pointTopology B S hS (yoneda.obj V)) Z)
     {W : FormalSpace.FppfSheaf B S hS} (hW : FormalSpace.IsFormalAlgebraicSpace B S hS W)
@@ -192,3 +194,4 @@ theorem isRepresentableByAlgebraicSpacesULift_of_etale_completionSheafRestrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

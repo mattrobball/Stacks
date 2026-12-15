@@ -65,6 +65,7 @@ the residue field at that point.
 * [Stacks Project, Tag 05HZ](https://stacks.math.columbia.edu/tag/05HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -76,9 +77,9 @@ algebra to the prime of the base it lies over. -/
 public theorem AlgebraicGeometry.specMap_algebraMap_apply {R B : Type u} [CommRing R]
     [CommRing B] [Algebra R B] (lp : Ideal B) [lp.IsPrime] (r : Ideal R) [r.IsPrime]
     (hover : lp.LiesOver r) :
-    (Spec.map (CommRingCat.ofHom (algebraMap R B)))
-        (show Spec (CommRingCat.of B) from ⟨lp, ‹_›⟩) =
-      show Spec (CommRingCat.of R) from ⟨r, ‹_›⟩ :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))
+        (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, ‹_›⟩) =
+      show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, ‹_›⟩ :=
   PrimeSpectrum.ext hover.over.symm
 
 /-- **Stacks 05HZ (1), read on spectra.** Let `B` be an `R`-algebra, `lp` a prime of `B` and `r`
@@ -92,34 +93,34 @@ of spectra after transport along the equality of its value at `lp` with `r`. -/
 public theorem AlgebraicGeometry.purelyTranscendental_residueField_specMap {R B : Type u}
     [CommRing R] [CommRing B] [Algebra R B] (r : Ideal R) [hr : r.IsPrime] (lp : Ideal B)
     [hlp : lp.IsPrime] (hover : lp.LiesOver r)
-    (hg : (Spec.map (CommRingCat.ofHom (algebraMap R B)))
-        (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
-      show Spec (CommRingCat.of R) from ⟨r, hr⟩)
+    (hg : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))
+        (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
+      show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩)
     (h : letI : Algebra r.ResidueField lp.ResidueField :=
         (Ideal.ResidueField.mapₐ r lp (Algebra.ofId R B) hover.over).toRingHom.toAlgebra
       PurelyTranscendental r.ResidueField lp.ResidueField) :
     letI : Algebra
-        ((Spec (CommRingCat.of R)).residueField (show Spec (CommRingCat.of R) from ⟨r, hr⟩))
-        ((Spec (CommRingCat.of B)).residueField (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) :=
-      (((Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
-          (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).hom.toAlgebra
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩))
+        ((AlgebraicGeometry.Spec (CommRingCat.of B)).residueField (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) :=
+      (((AlgebraicGeometry.Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
+          (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).hom.toAlgebra
     PurelyTranscendental
-      ((Spec (CommRingCat.of R)).residueField (show Spec (CommRingCat.of R) from ⟨r, hr⟩))
-      ((Spec (CommRingCat.of B)).residueField
-        (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) := by
+      ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩))
+      ((AlgebraicGeometry.Spec (CommRingCat.of B)).residueField
+        (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) := by
   let : Algebra r.ResidueField lp.ResidueField :=
     (Ideal.ResidueField.mapₐ r lp (Algebra.ofId R B) hover.over).toRingHom.toAlgebra
   let : Algebra
-      ((Spec (CommRingCat.of R)).residueField (show Spec (CommRingCat.of R) from ⟨r, hr⟩))
-      ((Spec (CommRingCat.of B)).residueField (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) :=
-    (((Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
-      (Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
-        (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).hom.toAlgebra
+      ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩))
+      ((AlgebraicGeometry.Spec (CommRingCat.of B)).residueField (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) :=
+    (((AlgebraicGeometry.Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
+        (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).hom.toAlgebra
   have := h
   -- The transport of evaluation along an equality of points, which is all that the factor
   -- `Scheme.residueFieldCongr` of the geometric algebra structure contributes.
-  have haux : ∀ {X : Scheme.{u}} {a b : X} (hab : a = b) {W : CommRingCat.{u}}
+  have haux : ∀ {X : AlgebraicGeometry.Scheme.{u}} {a b : X} (hab : a = b) {W : CommRingCat.{u}}
       (k : X.residueField a ⟶ W),
       X.evaluation ⊤ b trivial ≫ (X.residueFieldCongr hab).inv ≫ k =
         X.evaluation ⊤ a trivial ≫ k := by
@@ -127,56 +128,57 @@ public theorem AlgebraicGeometry.purelyTranscendental_residueField_specMap {R B 
     subst hab
     simp
   have hiso : ∀ {W : CommRingCat.{u}}
-      (k : (Spec (CommRingCat.of R)).residueField
-        (show Spec (CommRingCat.of R) from ⟨r, hr⟩) ⟶ W),
+      (k : (AlgebraicGeometry.Spec (CommRingCat.of R)).residueField
+        (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩) ⟶ W),
       CommRingCat.ofHom (algebraMap R r.ResidueField) ≫
-          (Scheme.Spec.residueFieldIso (CommRingCat.of R)
-            (show Spec (CommRingCat.of R) from ⟨r, hr⟩)).inv ≫ k =
-        (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-          (Spec (CommRingCat.of R)).evaluation ⊤
-            (show Spec (CommRingCat.of R) from ⟨r, hr⟩) trivial ≫ k :=
-    fun k ↦ Scheme.Spec.algebraMap_residueFieldIso_inv_assoc (CommRingCat.of R) _ k
-  have hisoB : (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
-        (Spec (CommRingCat.of B)).evaluation ⊤
-          (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) trivial =
+          (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R)
+            (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩)).inv ≫ k =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
+          (AlgebraicGeometry.Spec (CommRingCat.of R)).evaluation ⊤
+            (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩) trivial ≫ k :=
+    fun k ↦ AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv_assoc (CommRingCat.of R) _ k
+  have hisoB : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of B)).evaluation ⊤
+          (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) trivial =
       CommRingCat.ofHom (algebraMap B lp.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (CommRingCat.of B)
-          (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).inv :=
-    (Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of B) _).symm
-  have hnat : (Spec (CommRingCat.of R)).evaluation ⊤
-          ((Spec.map (CommRingCat.ofHom (algebraMap R B)))
-            (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) trivial ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
-          (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
-      (Spec.map (CommRingCat.ofHom (algebraMap R B))).appTop ≫
-        (Spec (CommRingCat.of B)).evaluation ⊤
-          (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) trivial :=
-    Scheme.Γevaluation_naturality (Spec.map (CommRingCat.ofHom (algebraMap R B))) _
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of B)
+          (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).inv :=
+    (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of B) _).symm
+  have hnat : (AlgebraicGeometry.Spec (CommRingCat.of R)).evaluation ⊤
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))
+            (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)) trivial ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
+          (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).appTop ≫
+        (AlgebraicGeometry.Spec (CommRingCat.of B)).evaluation ⊤
+          (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) trivial :=
+    AlgebraicGeometry.Scheme.Γevaluation_naturality (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))) _
   -- The square of structure maps: both composites `R → κ(lp)` are evaluation at `lp` of the
   -- image of a function on `Spec R`.
   have key : CommRingCat.ofHom (algebraMap R r.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso (CommRingCat.of R)
-          (show Spec (CommRingCat.of R) from ⟨r, hr⟩)).inv ≫
-        ((Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
-            (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R)
+          (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩)).inv ≫
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueFieldCongr hg).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).residueFieldMap
+            (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) =
       CommRingCat.ofHom (algebraMap R B) ≫
         CommRingCat.ofHom (algebraMap B lp.ResidueField) ≫
-          (Scheme.Spec.residueFieldIso (CommRingCat.of B)
-            (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).inv := by
-    rw [hiso, haux hg, hnat, ← Scheme.ΓSpecIso_inv_naturality_assoc, hisoB]
+          (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of B)
+            (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).inv := by
+    rw [hiso, haux hg, hnat, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, hisoB]
   refine PurelyTranscendental.of_ringEquiv_square (k := r.ResidueField)
     (K := lp.ResidueField)
-    (Scheme.Spec.residueFieldIso (CommRingCat.of R)
-      (show Spec (CommRingCat.of R) from ⟨r, hr⟩)).symm.commRingCatIsoToRingEquiv
-    (Scheme.Spec.residueFieldIso (CommRingCat.of B)
-      (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).symm.commRingCatIsoToRingEquiv ?_
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R)
+      (show AlgebraicGeometry.Spec (CommRingCat.of R) from ⟨r, hr⟩)).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of B)
+      (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩)).symm.commRingCatIsoToRingEquiv ?_
   apply Ideal.ResidueField.ringHom_ext
   ext a
-  have h2 := congrArg (fun m : CommRingCat.of R ⟶ (Spec (CommRingCat.of B)).residueField
-    (show Spec (CommRingCat.of B) from ⟨lp, hlp⟩) ↦ m.hom a) key
+  have h2 := congrArg (fun m : CommRingCat.of R ⟶ (AlgebraicGeometry.Spec (CommRingCat.of B)).residueField
+    (show AlgebraicGeometry.Spec (CommRingCat.of B) from ⟨lp, hlp⟩) ↦ m.hom a) key
   simpa [RingHom.algebraMap_toAlgebra, Ideal.ResidueField.map_algebraMap,
     IsScalarTower.algebraMap_apply R B lp.ResidueField, Iso.commRingCatIsoToRingEquiv,
     RingEquiv.ofRingHom] using h2
 
 end
+end Stacks

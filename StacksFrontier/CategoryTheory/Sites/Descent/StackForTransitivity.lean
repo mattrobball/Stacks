@@ -32,15 +32,17 @@ as a base change `pullHom`, and every identity between them is checked after bas
 a covering family, which is where the prestack hypothesis is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t t' v' u' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-open LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
   [HasPullbacks C]
@@ -112,7 +114,7 @@ variable {X : C} {ι : Type t} {Xi : ι → C} (f : ∀ i, Xi i ⟶ X)
 change of `f` along `g`. -/
 abbrev res (D : F.DescentData f) {Y : C} (g : Y ⟶ X) :
     F.DescentData (fun i ↦ pullback.snd (f i) g) :=
-  (DescentData.pullFunctor F (p := g) (α := fun i ↦ i) (p' := fun i ↦ pullback.fst (f i) g)
+  (Pseudofunctor.DescentData.pullFunctor F (p := g) (α := fun i ↦ i) (p' := fun i ↦ pullback.fst (f i) g)
     (fun _ ↦ pullback.condition)).obj D
 
 /-- The gluing morphisms of the restricted descent datum. -/
@@ -129,14 +131,14 @@ lemma res_hom (D : F.DescentData f) {Y : C} (g : Y ⟶ X) {W : C} (v : W ⟶ Y) 
         (F.mapComp' (pullback.fst (f i₂) g).op.toLoc y.op.toLoc yf.op.toLoc
           (by rw [← hyf]; rfl)).hom.toNatTrans.app _ := by
   subst hx
-  exact DescentData.pullFunctorObjHom_eq (p := g) (α := fun i ↦ i)
+  exact Pseudofunctor.DescentData.pullFunctorObjHom_eq (p := g) (α := fun i ↦ i)
     (p' := fun i ↦ pullback.fst (f i) g) (fun i ↦ pullback.condition) D
     (x ≫ pullback.snd _ _) (j₁ := i₁) (j₂ := i₂) x y ((x ≫ pullback.snd _ _) ≫ g) xf yf rfl hy
     rfl hxf hyf
 
 /-- The pullback of a descent datum along the identity. -/
 abbrev resId (D : F.DescentData f) : F.DescentData f :=
-  (DescentData.pullFunctor F (p := 𝟙 X) (α := fun i ↦ i) (p' := fun i ↦ 𝟙 (Xi i))
+  (Pseudofunctor.DescentData.pullFunctor F (p := 𝟙 X) (α := fun i ↦ i) (p' := fun i ↦ 𝟙 (Xi i))
     (fun i ↦ by simp)).obj D
 
 omit [HasPullbacks C] in
@@ -150,7 +152,7 @@ lemma resId_hom (D : F.DescentData f) {W : C} (q : W ⟶ X) {i₁ i₂ : ι} (x�
         (F.mapComp' (𝟙 (Xi i₂)).op.toLoc x₂.op.toLoc x₂.op.toLoc
           (by simp)).hom.toNatTrans.app (D.obj i₂) := by
   subst hx₁
-  exact DescentData.pullFunctorObjHom_eq (p := 𝟙 X) (α := fun i ↦ i)
+  exact Pseudofunctor.DescentData.pullFunctorObjHom_eq (p := 𝟙 X) (α := fun i ↦ i)
     (p' := fun i ↦ 𝟙 (Xi i)) (fun i ↦ by simp) D (x₁ ≫ f i₁) (j₁ := i₁) (j₂ := i₂) x₁ x₂
     (x₁ ≫ f i₁) x₁ x₂ rfl hx₂ (Category.comp_id _) (Category.comp_id _) (Category.comp_id _)
 
@@ -182,26 +184,26 @@ def eI (i : ι) : (F.map (pullback.fst (f i) g).op.toLoc).toFunctor.obj (D.obj i
 /-- The component `eI i` is a right inverse of `eH i`. -/
 @[reassoc (attr := simp)]
 lemma eH_eI (i : ι) : s.eH i ≫ s.eI i = 𝟙 _ :=
-  congrArg (fun φ ↦ DescentData.Hom.hom φ i) s.iso.hom_inv_id
+  congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ i) s.iso.hom_inv_id
 
 /-- The component `eI i` is a left inverse of `eH i`. -/
 @[reassoc (attr := simp)]
 lemma eI_eH (i : ι) : s.eI i ≫ s.eH i = 𝟙 _ :=
-  congrArg (fun φ ↦ DescentData.Hom.hom φ i) s.iso.inv_hom_id
+  congrArg (fun φ ↦ Pseudofunctor.DescentData.Hom.hom φ i) s.iso.inv_hom_id
 
 /-- The base change of `eI i` is a right inverse of the base change of `eH i`. -/
 @[reassoc (attr := simp)]
 lemma pullHom_eH_eI (i : ι) {W : C} (x : W ⟶ pullback (f i) g) (v : W ⟶ Y) (xf : W ⟶ Xi i)
     (hx : x ≫ pullback.snd _ _ = v) (hxf : x ≫ pullback.fst _ _ = xf) :
     pullHom (s.eH i) x v xf hx hxf ≫ pullHom (s.eI i) x xf v hxf hx = 𝟙 _ := by
-  rw [pullHom_comp, eH_eI, pullHom_id_self]
+  rw [LocallyDiscreteOpToCat.pullHom_comp, eH_eI, LocallyDiscreteOpToCat.pullHom_id_self]
 
 /-- The base change of `eI i` is a left inverse of the base change of `eH i`. -/
 @[reassoc (attr := simp)]
 lemma pullHom_eI_eH (i : ι) {W : C} (x : W ⟶ pullback (f i) g) (v : W ⟶ Y) (xf : W ⟶ Xi i)
     (hx : x ≫ pullback.snd _ _ = v) (hxf : x ≫ pullback.fst _ _ = xf) :
     pullHom (s.eI i) x xf v hxf hx ≫ pullHom (s.eH i) x v xf hx hxf = 𝟙 _ := by
-  rw [pullHom_comp, eI_eH, pullHom_id_self]
+  rw [LocallyDiscreteOpToCat.pullHom_comp, eI_eH, LocallyDiscreteOpToCat.pullHom_id_self]
 
 /-- The base change of the component `eH i` of a solution is an isomorphism. -/
 instance isIso_pullHom_eH (i : ι) {W : C} (x : W ⟶ pullback (f i) g) (v : W ⟶ Y)
@@ -306,7 +308,7 @@ lemma pullHom_σ {W : C} {i : ι} (x : W ⟶ pullback (f i) g₁)
       σ s₁ s₂ (w ≫ x) (w ≫ y) wa wb (w ≫ e) (by rw [Category.assoc, hxa, hwa])
         (by rw [Category.assoc, hxe]) (by rw [Category.assoc, hyb, hwb])
         (by rw [Category.assoc, hye]) := by
-  rw [σ, ← pullHom_comp _ _ w wa (w ≫ e) wb hwa rfl hwb, pullHom_pullHom,
+  rw [σ, ← LocallyDiscreteOpToCat.pullHom_comp _ _ w wa (w ≫ e) wb hwa rfl hwb, pullHom_pullHom,
     pullHom_pullHom]
   rfl
 
@@ -426,7 +428,7 @@ lemma cmp_comp_cmp {Z : C} (a : Z ⟶ Y₁) (b : Z ⟶ Y₂) (c : Z ⟶ Y₃) (h
     (hbc : b ≫ g₂ = c ≫ g₃) :
     cmp s₁ s₂ hf a b hab ≫ cmp s₂ s₃ hf b c hbc = cmp s₁ s₃ hf a c (hab.trans hbc) := by
   refine eq_of_pullHom_snd_eq hf (a ≫ g₁) _ _ (fun i ↦ ?_)
-  rw [← pullHom_comp _ _ _ _ (pullback.snd _ _ ≫ b) _ rfl rfl rfl,
+  rw [← LocallyDiscreteOpToCat.pullHom_comp _ _ _ _ (pullback.snd _ _ ≫ b) _ rfl rfl rfl,
     pullHom_cmp s₁ s₂ hf a b hab _ _ _ _ _ (legA a i) (legB a b hab i)
       (pullback.fst _ _) (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _)
       (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _),
@@ -443,7 +445,7 @@ lemma cmp_self {Z : C} (a : Z ⟶ Y₁) : cmp s₁ s₁ hf a a rfl = 𝟙 _ := b
   refine eq_of_pullHom_snd_eq hf (a ≫ g₁) _ _ (fun i ↦ ?_)
   rw [pullHom_cmp s₁ s₁ hf a a rfl _ _ _ _ _ (legA a i) (legA a i)
       (pullback.fst _ _) (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _)
-      (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _), σ_self, pullHom_id_self]
+      (pullback.lift_snd _ _ _) (pullback.lift_fst _ _ _), σ_self, LocallyDiscreteOpToCat.pullHom_id_self]
 
 include hf in
 /-- The comparison of `s₂` with `s₁` is a right inverse of the comparison of `s₁` with `s₂`. -/
@@ -521,7 +523,7 @@ lemma can_comm (i : ι) {W : C} (v : W ⟶ Xi i) {i₁ i₂ : ι} (x : W ⟶ pul
 the gluing isomorphisms of `D`. -/
 abbrev can (i : ι) : Sol f D (f i) where
   obj := D.obj i
-  iso := DescentData.isoMk (fun i' ↦ D.iso (pullback.snd (f i') (f i) ≫ f i)
+  iso := Pseudofunctor.DescentData.isoMk (fun i' ↦ D.iso (pullback.snd (f i') (f i) ≫ f i)
       (pullback.snd _ _) (pullback.fst _ _) rfl pullback.condition)
     (fun _ v _ _ x y hx hy ↦ can_comm i v x y hx hy)
 
@@ -638,7 +640,7 @@ lemma exists_glue [(F.toDescentData r).IsEquivalence] :
   have h₁ := congrArg (fun φ ↦ pullHom φ (pullback.lift a b hw) c b
     (by rw [← Category.assoc, pullback.lift_fst, ha])
     (pullback.lift_snd _ _ _)) h₀
-  rw [← pullHom_comp _ _ _ _ a _ _ (pullback.lift_fst _ _ _), pullHom_θ, pullHom_cmp_eq,
+  rw [← LocallyDiscreteOpToCat.pullHom_comp _ _ _ _ a _ _ (pullback.lift_fst _ _ _), pullHom_θ, pullHom_cmp_eq,
     pullHom_θ] at h₁
   exact h₁
 
@@ -668,7 +670,7 @@ def locPiece (i : ι) (j : κ) :
       (F.map (pullback.snd (r j) (f i) ≫ 𝟙 (Xi i)).op.toLoc).toFunctor.obj (D.obj i) :=
   θ (gε (D := D) hf r hloc j).hom (pullback.fst _ _) (pullback.snd _ _ ≫ f i) pullback.condition ≫
     cmp (locSol D r hloc j) (can i) hf (pullback.fst _ _) (pullback.snd _ _) pullback.condition ≫
-    eqHom (D.obj i) (Category.comp_id _).symm
+    LocallyDiscreteOpToCat.eqHom (D.obj i) (Category.comp_id _).symm
 
 /-- The base change of `locPiece i j` along `n` is the composite of `θ`, the comparison with the
 canonical solution over `f i`, and `eqHom`, at the composites with `n`. -/
@@ -681,9 +683,9 @@ lemma pullHom_locPiece (i : ι) (j : κ) {W : C} (n : W ⟶ pullback (r j) (f i)
           (by rw [← hna, Category.assoc, pullback.condition]; exact hc) ≫
         cmp (locSol D r hloc j) (can i) hf a u (by rw [← hna, ← hnu, Category.assoc,
           Category.assoc, pullback.condition]) ≫
-        eqHom (D.obj i) (show u = u' by rw [← hu', Category.comp_id, hnu]) := by
-  rw [locPiece, ← pullHom_comp _ _ n c a u' hc hna hu',
-    ← pullHom_comp _ _ n a u u' hna hnu hu', pullHom_θ, pullHom_cmp_eq, pullHom_eqHom]
+        LocallyDiscreteOpToCat.eqHom (D.obj i) (show u = u' by rw [← hu', Category.comp_id, hnu]) := by
+  rw [locPiece, ← LocallyDiscreteOpToCat.pullHom_comp _ _ n c a u' hc hna hu',
+    ← LocallyDiscreteOpToCat.pullHom_comp _ _ n a u u' hna hnu hu', pullHom_θ, pullHom_cmp_eq, LocallyDiscreteOpToCat.pullHom_eqHom]
 
 variable (hr : Sieve.ofArrows Y r ∈ J X)
 
@@ -734,7 +736,7 @@ lemma pullHom_ψ (i : ι) {W : C} (u : W ⟶ Xi i) (c : W ⟶ X) (hc : u ≫ f i
   rw [pullHom_eq_pullHom_of_snd _ (pullHom_ψ_snd hf r hloc hr (D := D) i j)
     (pullback.lift a u hn) u (pullback.lift_snd _ _ _) c u hc (Category.comp_id u),
     pullHom_locPiece hf r hloc i j _ a u c u (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)]
-  simp only [eqHom_rfl, Category.comp_id]
+  simp only [LocallyDiscreteOpToCat.eqHom_rfl, Category.comp_id]
 
 include hr in
 /-- **The comparison maps intertwine the descent datum**, written through base changes. -/
@@ -744,7 +746,7 @@ lemma pullHom_ψ_comp_hom {W : C} (q : W ⟶ X) {i₁ i₂ : ι} (x₁ : W ⟶ X
         D.hom q x₁ x₂ hx₁ hx₂ =
       pullHom (ψ hf r hloc hr (D := D) i₂) x₂ q x₂ hx₂ (Category.comp_id x₂) := by
   refine eq_of_pullHom_snd_eq hr q _ _ (fun j ↦ ?_)
-  rw [← pullHom_comp _ _ _ _ (pullback.snd _ _ ≫ x₁) _ rfl rfl rfl, pullHom_pullHom,
+  rw [← LocallyDiscreteOpToCat.pullHom_comp _ _ _ _ (pullback.snd _ _ ≫ x₁) _ rfl rfl rfl, pullHom_pullHom,
     D.pullHom_hom _ _ (pullback.snd (r j) q ≫ q) rfl x₁ x₂ hx₁ hx₂ _ _ rfl rfl,
     pullHom_pullHom,
     pullHom_ψ hf r hloc hr i₁ _ _ (by rw [Category.assoc, hx₁]) j (pullback.fst _ _)
@@ -774,8 +776,8 @@ instance isIso_θ {X' Y' : C} {h : Y' ⟶ X'} {M : F.obj (.mk (op X'))} {N : F.o
 
 /-- The morphism `eqHom M₁ h` is an isomorphism, with inverse `eqHom M₁ h.symm`. -/
 instance isIso_eqHom {X₁ : C} (M₁ : F.obj (.mk (op X₁))) {Y₁ : C} {u u' : Y₁ ⟶ X₁}
-    (h : u = u') : IsIso (eqHom M₁ h) :=
-  ⟨eqHom M₁ h.symm, by rw [eqHom_trans, eqHom_rfl], by rw [eqHom_trans, eqHom_rfl]⟩
+    (h : u = u') : IsIso (LocallyDiscreteOpToCat.eqHom M₁ h) :=
+  ⟨LocallyDiscreteOpToCat.eqHom M₁ h.symm, by rw [LocallyDiscreteOpToCat.eqHom_trans, LocallyDiscreteOpToCat.eqHom_rfl], by rw [LocallyDiscreteOpToCat.eqHom_trans, LocallyDiscreteOpToCat.eqHom_rfl]⟩
 
 /-- The base change of an isomorphism is an isomorphism. -/
 instance isIso_pullHom {X₁ X₂ : C} {M₁ : F.obj (.mk (op X₁))} {M₂ : F.obj (.mk (op X₂))}
@@ -783,8 +785,8 @@ instance isIso_pullHom {X₁ X₂ : C} {M₁ : F.obj (.mk (op X₁))} {M₂ : F.
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂) [IsIso φ]
     {Y' : C} (g : Y' ⟶ Y₁) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (hgf₁ : g ≫ f₁ = gf₁)
     (hgf₂ : g ≫ f₂ = gf₂) : IsIso (pullHom φ g gf₁ gf₂ hgf₁ hgf₂) :=
-  ⟨pullHom (inv φ) g gf₂ gf₁ hgf₂ hgf₁, by rw [pullHom_comp, IsIso.hom_inv_id, pullHom_id_self],
-    by rw [pullHom_comp, IsIso.inv_hom_id, pullHom_id_self]⟩
+  ⟨pullHom (inv φ) g gf₂ gf₁ hgf₂ hgf₁, by rw [LocallyDiscreteOpToCat.pullHom_comp, IsIso.hom_inv_id, LocallyDiscreteOpToCat.pullHom_id_self],
+    by rw [LocallyDiscreteOpToCat.pullHom_comp, IsIso.inv_hom_id, LocallyDiscreteOpToCat.pullHom_id_self]⟩
 
 include hr in
 /-- The comparison `ψ i` of the glued object with `D` over `X i` is an isomorphism. -/
@@ -827,12 +829,12 @@ lemma ψ_comm {W : C} (q : W ⟶ X) {i₁ i₂ : ι} (x₁ : W ⟶ Xi i₁) (x�
 include hr in
 /-- The glued object is a preimage of `D`. -/
 lemma nonempty_iso : Nonempty ((F.toDescentData f).obj (gM (D := D) hf r hloc) ≅ D) :=
-  ⟨DescentData.isoMk (D₂ := resId f D)
+  ⟨Pseudofunctor.DescentData.isoMk (D₂ := resId f D)
     (fun i ↦ @asIso _ _ _ _ (ψ hf r hloc hr (D := D) i) (isIso_ψ hf r hloc hr (D := D) i))
     (fun W q i₁ i₂ x₁ x₂ hx₁ hx₂ ↦ by
       rw [resId_hom f D q x₁ x₂ hx₁ hx₂, toDescentData_obj_hom (F := F) f _ q x₁ x₂ hx₁ hx₂]
       exact ψ_comm hf r hloc hr q x₁ x₂ hx₁ hx₂) ≪≫
-    (DescentData.pullFunctorIdIso F X).app D⟩
+    (Pseudofunctor.DescentData.pullFunctorIdIso F X).app D⟩
 
 end Main
 
@@ -859,3 +861,4 @@ public theorem isEquivalence_toDescentData_of_isEquivalence_pullback
 end CategoryTheory.Pseudofunctor
 
 end
+end Stacks

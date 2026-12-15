@@ -78,15 +78,17 @@ one index being chosen for each point.
 * [Stacks Project, Tag 0GVL](https://stacks.math.columbia.edu/tag/0GVL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A jointly surjective representable étale family is a surjection of sheaves -/
 
@@ -110,10 +112,10 @@ theorem isLocallySurjective_sigmaDesc_of_isRepresentableEtale
       ∃ (k : I) (z : Space.pointsULift.{u + 1} B S hS (Xi k).obj),
         Space.pointsMapULift.{u + 1} B S hS (Xi k).obj (f k).hom z = p) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc f) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   classical
-  rw [Sheaf.isLocallySurjective_sigmaDesc_iff]
+  rw [CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff]
   intro T s
   set ξ : (uliftYoneda.{u + 1}).obj T ⟶ X.obj := uliftYonedaEquiv.{u + 1}.symm s
   have hs : uliftYonedaEquiv.{u + 1} ξ = s := uliftYonedaEquiv.{u + 1}.apply_symm_apply s
@@ -125,10 +127,10 @@ theorem isLocallySurjective_sigmaDesc_of_isRepresentableEtale
     (b k ≫ pullback.fst ξ (f k).hom)
   have hc : ∀ k, (uliftYoneda.{u + 1}).map (c k) = b k ≫ pullback.fst ξ (f k).hom := fun k ↦
     (ULiftYoneda.fullyFaithful (BigFppfOver B S hS)).map_preimage _
-  have hcetale : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (c k)) := by
+  have hcetale : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (c k)) := by
     intro k
     have hrel : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
         ((uliftYoneda.{u + 1}).map (c k)) := by
       rw [hc k]
@@ -168,8 +170,8 @@ theorem isLocallySurjective_sigmaDesc_of_isRepresentableEtale
   choose κ hκ using hpt
   refine ⟨Sieve.ofArrows (fun x ↦ V (κ x)) (fun x ↦ c (κ x)),
     ofArrows_mem_topology_of_flat_lfp' B S hS _ _ (fun x ↦ ⟨x, hκ x⟩)
-      (fun x ↦ ((Etale.iff_flat_and_formallyUnramified).1 (hcetale (κ x))).1)
-      (fun x ↦ ((Etale.iff_flat_and_formallyUnramified).1 (hcetale (κ x))).2.2), ?_⟩
+      (fun x ↦ ((AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified).1 (hcetale (κ x))).1)
+      (fun x ↦ ((AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified).1 (hcetale (κ x))).2.2), ?_⟩
   rintro Z g ⟨Z', e, d, ⟨x⟩, rfl⟩
   refine ⟨κ x, uliftYonedaEquiv.{u + 1}
     (((uliftYoneda.{u + 1}).map e ≫ b (κ x)) ≫ pullback.snd ξ (f (κ x)).hom), ?_⟩
@@ -210,9 +212,9 @@ theorem isLocallySurjective_sigmaDesc_of_isRepresentableThickening
     (hetale : ∀ k, IsRepresentableEtale B S hS (f k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc f) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine isLocallySurjective_sigmaDesc_of_isRepresentableEtale B S hS f hetale fun p ↦ ?_
   obtain ⟨p₀, hp₀⟩ :=
@@ -225,3 +227,4 @@ theorem isLocallySurjective_sigmaDesc_of_isRepresentableThickening
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

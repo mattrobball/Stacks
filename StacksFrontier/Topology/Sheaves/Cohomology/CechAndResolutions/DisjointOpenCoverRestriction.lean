@@ -41,7 +41,7 @@ soon as all its restrictions to the `D(𝒪_{U r})` do: in the words of the proo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -180,7 +180,7 @@ end Restriction
 section Cover
 
 variable {X : RingedSpace.{u, u}} {ι : Type u} (U : ι → Opens (X : TopCat))
-  (hdisj : Pairwise (fun r s => Disjoint (U r) (U s))) (hcov : ⨆ r, U r = ⊤)
+  (hdisj : _root_.Pairwise (fun r s => Disjoint (U r) (U s))) (hcov : ⨆ r, U r = ⊤)
 
 include hcov in
 /-- **Joint faithfulness of the restrictions to a cover.** A morphism of sheaves of modules all of
@@ -366,7 +366,7 @@ theorem mem_rangeOpen_iff (r : ι) (x : (X : TopCat)) :
   rw [← SetLike.mem_coe, IsOpenMap.coe_functor_obj]
   simp
 
-variable (hdisj : Pairwise fun r s =>
+variable (hdisj : _root_.Pairwise fun r s =>
     Disjoint (Set.range (k r).hom.base) (Set.range (k s).hom.base))
   (hcov : ∀ x : (X : TopCat), ∃ r, x ∈ Set.range (k r).hom.base)
   [HasDerivedCategory (SheafOfModules.{u} (structureSheafRing X))]
@@ -376,7 +376,7 @@ omit [HasDerivedCategory (SheafOfModules.{u} (structureSheafRing X))]
   [∀ r, HasDerivedCategory (SheafOfModules.{u} (structureSheafRing (Y r)))] in
 include hdisj in
 /-- If the images of the `k r` are pairwise disjoint, so are the opens `rangeOpen k r`. -/
-theorem disjoint_rangeOpen : Pairwise fun r s => Disjoint (rangeOpen k r) (rangeOpen k s) :=
+theorem disjoint_rangeOpen : _root_.Pairwise fun r s => Disjoint (rangeOpen k r) (rangeOpen k s) :=
   fun r s hrs => disjoint_iff.mpr (eq_bot_iff.mpr fun x hx =>
     (Set.disjoint_left.mp (hdisj hrs) ((mem_rangeOpen_iff k r x).mp hx.1)
       ((mem_rangeOpen_iff k s x).mp hx.2)).elim)

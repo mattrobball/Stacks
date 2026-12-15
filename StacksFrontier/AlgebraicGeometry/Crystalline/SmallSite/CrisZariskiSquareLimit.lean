@@ -101,6 +101,7 @@ be in Mathlib, for a sheaf at an arbitrary object rather than only at the final 
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -113,7 +114,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -226,15 +227,15 @@ def crisZariskiLeftRanIso :
       dominationRan S S' fS fX hf E :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.ranCompIsoOfAdjunctions E (CrystallineThickening.ι S).op
+      (CategoryTheory.Functor.ranCompIsoOfAdjunctions E (CrystallineThickening.ι S).op
         (changeBase S S' fS fX hf).op).symm _ ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (TwoSquare.ranCommaIso (H := E) (CrystallineThickening.ι S').op
+      (CategoryTheory.TwoSquare.ranCommaIso (H := E) (CrystallineThickening.ι S').op
         (crisToBigOp S S' fS fX hf)) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (Functor.ranCompIsoOfAdjunctions E
+      (CategoryTheory.Functor.ranCompIsoOfAdjunctions E
         (Comma.fst (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf))
         (forgetToOpens S').op).symm
 
@@ -417,3 +418,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

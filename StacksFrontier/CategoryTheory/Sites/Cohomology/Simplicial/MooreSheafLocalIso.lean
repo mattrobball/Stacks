@@ -118,9 +118,9 @@ lemma simplicialSheafify_map_app {F G : (SimplexCategory × C)ᵒᵖ ⥤ AddComm
 the alternating-face-map complex. -/
 def mooreAbSheafCochainIsoSimplicialSheafify :
     mooreAbSheafCochain J ≅
-      simplicialSheafify J ⋙ alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u}) :=
+      simplicialSheafify J ⋙ AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u}) :=
   Functor.isoWhiskerLeft (simplicialCurry AddCommGrpCat.{u})
-    (alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+    (AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
       (presheafToSheaf J AddCommGrpCat.{u}))
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -163,14 +163,14 @@ theorem isIso_mooreAbSheafCochain_map_of_W
     IsIso ((mooreAbSheafCochain J).map f) := by
   have := isIso_simplicialSheafify_map_of_W J f hf
   have : IsIso ((simplicialSheafify J ⋙
-      alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map f) :=
-    inferInstanceAs (IsIso ((alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map
+      AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map f) :=
+    inferInstanceAs (IsIso ((AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map
       ((simplicialSheafify J).map f)))
   set e := mooreAbSheafCochainIsoSimplicialSheafify J with he
   have key : (mooreAbSheafCochain J).map f =
       (e.app F).hom ≫
         (simplicialSheafify J ⋙
-          alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map f ≫
+          AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{u})).map f ≫
         (e.app G).inv := by
     rw [← Category.assoc]
     exact (Iso.eq_comp_inv (e.app G)).2 (e.hom.naturality f)

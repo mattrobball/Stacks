@@ -274,7 +274,7 @@ theorem exists_projective_tensor_of_isColimit (hd : IsColimit d)
     (M : Type u) [AddCommGroup M] [Module A M] [Module.FinitePresentation A M]
     [Module.Projective d.pt (d.pt ⊗[A] M)] :
     ∃ l : K, Module.Projective (G.obj l) (G.obj l ⊗[A] M) := by
-  obtain ⟨J, _, _, _, GJ, _⟩ := IsFiltered.exists_directed_final K
+  obtain ⟨J, _, _, _, GJ, _⟩ := CategoryTheory.IsFiltered.exists_directed_final K
   let _ : ∀ j : J, Algebra (G.obj (GJ.obj j)) d.pt :=
     fun j => (d.ι.app (GJ.obj j)).hom.toAlgebra
   let _ : ∀ j : J, IsScalarTower A (G.obj (GJ.obj j)) d.pt := fun j =>

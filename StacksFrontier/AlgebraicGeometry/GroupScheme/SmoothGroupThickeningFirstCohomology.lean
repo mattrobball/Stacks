@@ -97,65 +97,65 @@ namespace AlgebraicGeometry
 
 section Assembly
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
   {Z : Scheme.{u}} (hZ : B.Contains Z) (z : B.obj hZ ⟶ B.obj hS) [Mono z]
-  [HasSheafify (BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
-  [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+  [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
 
 /-- **First cohomology of a smooth commutative group scheme lifts along a first-order
 thickening of curves.** Let `z : Z ⟶ S` be a monomorphism of the big fppf site, `G` a smooth
 commutative group scheme over the affine local scheme `S`, and `U` an object over `S` that is
 Noetherian of dimension at most one and such that `U ×_S Z ⟶ U` is a first-order thickening. Then
 restriction `H¹_fppf(U, G) ⟶ H¹_fppf(U ×_S Z, G)` is surjective. -/
-public theorem surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf
     [IsAffine S] [IsLocalRing Γ(S, ⊤)] (G : Over S) [GrpObj G] [IsCommMonObj G]
-    [Smooth G.hom] (hG : B.Contains G.left) (U : BigFppfOver B S hS)
+    [Smooth G.hom] (hG : B.Contains G.left) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left))
+      (B.inclusion.map (Stacks.CategoryTheory.Sheaf.baseChangeFst z U).left))
     [IsNoetherian (B.inclusion.obj U.left)]
     (hdim : topologicalKrullDim (B.inclusion.obj U.left : Type u) ≤ 1) :
     Function.Surjective
-      (((pointsSheaf B S hS G hG).cohomologyPresheaf 1).map (Sheaf.baseChangeFst z U).op) := by
-  set F := pointsSheaf B S hS G hG
-  have : EssentiallySmall.{u} B.Schemes := AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
-  have : EssentiallySmall.{u} (BigFppfOver B S hS) :=
-    CategoryTheory.essentiallySmall_over (B.obj hS)
-  have : EnoughInjectives (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :=
+      (((Stacks.AlgebraicGeometry.pointsSheaf B S hS G hG).cohomologyPresheaf 1).map (Stacks.CategoryTheory.Sheaf.baseChangeFst z U).op) := by
+  set F := Stacks.AlgebraicGeometry.pointsSheaf B S hS G hG
+  have : EssentiallySmall.{u} B.Schemes := Stacks.AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
+  have : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.BigFppfOver B S hS) :=
+    Stacks.CategoryTheory.essentiallySmall_over (B.obj hS)
+  have : EnoughInjectives (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) :=
     Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite.{u} _
-  have hloc := exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq B hS hZ z G hG U hU
-  have hker : Subsingleton (Sheaf.H' (kernel (F.toBaseChangePushforward z)) 2 U) := 
-    subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsSheaf B hS hZ z G hG U hU
-      hdim _ (kernel.ι (F.toBaseChangePushforward z)) (kernel.condition _) (kernelIsKernel _)
-  have hleray : ∀ c : Sheaf.H' (F.baseChangePushforward z) 1
+  have hloc := Stacks.AlgebraicGeometry.exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq B hS hZ z G hG U hU
+  have hker : Subsingleton (Sheaf.H' (kernel ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := F) z))) 2 U) := 
+    Stacks.AlgebraicGeometry.subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsSheaf B hS hZ z G hG U hU
+      hdim _ (kernel.ι ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := F) z))) (kernel.condition _) (kernelIsKernel _)
+  have hleray : ∀ c : Sheaf.H' ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) z)) 1
         ((Over.map z).obj ((Over.pullback z).obj U)),
-      (∃ R ∈ BigFppfOver.topology B S hS U, ∀ ⦃T : BigFppfOver B S hS⦄ (t : T ⟶ U), R t →
-        ((F.baseChangePushforward z).cohomologyPresheaf 1).map
+      (∃ R ∈ Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS U, ∀ ⦃T : Stacks.AlgebraicGeometry.BigFppfOver B S hS⦄ (t : T ⟶ U), R t →
+        (((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) z)).cohomologyPresheaf 1).map
           ((Over.map z).map ((Over.pullback z).map t)).op c = 0) →
-      ∃ d : Sheaf.H' (F.baseChangePushforward z) 1 U,
-        ((F.baseChangePushforward z).cohomologyPresheaf 1).map
-          (Sheaf.baseChangeFst z U).op d = c := fun c hc ↦
-    Sheaf.exists_baseChangeFst_cohomologyPresheaf_map_eq (C := B.Schemes) (J := B.topology)
+      ∃ d : Sheaf.H' ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) z)) 1 U,
+        (((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) z)).cohomologyPresheaf 1).map
+          (Stacks.CategoryTheory.Sheaf.baseChangeFst z U).op d = c := fun c hc ↦
+    Stacks.CategoryTheory.Sheaf.exists_baseChangeFst_cohomologyPresheaf_map_eq (C := B.Schemes) (J := B.topology)
       (X := B.obj hZ) (Y := B.obj hS) z F U c hc
-  have hkill := exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero B hS hZ z G hG U
+  have hkill := Stacks.AlgebraicGeometry.exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero B hS hZ z G hG U
     hU.isThickening
-  set φ := F.toBaseChangePushforward z
+  set φ := (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := F) z)
   set V := (Over.map z).obj ((Over.pullback z).obj U)
   -- (c): `φ` is bijective on the cohomology over `V`, since `V` lies over `Z`
-  have hV : Function.Bijective (map.{w} φ 1 V) :=
-    BigFppfOver.bijective_map_of_bijective_app_of_hom B S hS φ V (fun T g ↦ by
-      have := Sheaf.isIso_toBaseChangePushforward_hom_app z F (g.left ≫ pullback.snd _ _) (by
+  have hV : Function.Bijective (Stacks.Cohomology.LongExactSequence.map.{w} φ 1 V) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.bijective_map_of_bijective_app_of_hom B S hS φ V (fun T g ↦ by
+      have := Stacks.CategoryTheory.Sheaf.isIso_toBaseChangePushforward_hom_app z F (g.left ≫ pullback.snd _ _) (by
         rw [Category.assoc]
         exact Over.w g)
       exact ConcreteCategory.bijective_of_isIso _) 1
   -- (a): `φ` is surjective on the cohomology over `U`
-  have hU : Function.Surjective (map.{w} φ 1 U) := by
-    have h₁ : Function.Surjective (map.{w} (Abelian.coimage.π φ) 1 U) := fun y ↦
+  have hU : Function.Surjective (Stacks.Cohomology.LongExactSequence.map.{w} φ 1 U) := by
+    have h₁ : Function.Surjective (Stacks.Cohomology.LongExactSequence.map.{w} (Abelian.coimage.π φ) 1 U) := fun y ↦
       (exact_map_δ _ (shortExact_kernel_coimage φ) 1 2 rfl U y).mp (hker.elim _ _)
-    have h₂ : Function.Surjective (map.{w} (Abelian.factorThruCoimage φ) 1 U) :=
+    have h₂ : Function.Surjective (Stacks.Cohomology.LongExactSequence.map.{w} (Abelian.factorThruCoimage φ) 1 U) :=
       (bijective_map_f_of_subsingleton (shortExact_coimage_cokernel φ) U (fun q ↦
         AddCommGrpCat.subsingleton_of_isZero
-          (BigFppfOver.isZero_H'_of_subsingleton_of_hom B S hS _ U (fun T g ↦
-            BigFppfOver.subsingleton_cokernel_obj B S hS φ T (fun Y f s ↦ hloc (f ≫ g) s)) q))
+          (Stacks.AlgebraicGeometry.BigFppfOver.isZero_H'_of_subsingleton_of_hom B S hS _ U (fun T g ↦
+            Stacks.AlgebraicGeometry.BigFppfOver.subsingleton_cokernel_obj B S hS φ T (fun Y f s ↦ hloc (f ≫ g) s)) q))
         1).2
     have hfac : Abelian.coimage.π φ ≫ Abelian.factorThruCoimage φ = φ := Abelian.coimage.fac φ
     intro y
@@ -165,7 +165,7 @@ public theorem surjective_cohomologyPresheaf_map_baseChangeFst_pointsSheaf
   -- (b) and the diagram chase
   intro c₀
   obtain ⟨R, hR, hkill'⟩ := hkill c₀
-  obtain ⟨d, hd⟩ := hleray (map.{w} φ 1 V c₀) ⟨R, hR, fun T t ht ↦ by
+  obtain ⟨d, hd⟩ := hleray (Stacks.Cohomology.LongExactSequence.map.{w} φ 1 V c₀) ⟨R, hR, fun T t ht ↦ by
     rw [← map_cohomologyPresheaf_map, hkill' t ht, map_zero]⟩
   obtain ⟨e, rfl⟩ := hU d
   refine ⟨e, hV.1 ?_⟩

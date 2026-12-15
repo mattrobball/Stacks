@@ -39,10 +39,11 @@ exactness follows from `AlgebraicGeometry.kummerSequence_shortExact_of_isLocally
 * [Stacks Project, Tag 03PL](https://stacks.math.columbia.edu/tag/03PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Polynomial
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Polynomial
 
 namespace AlgebraicGeometry
 
@@ -560,3 +561,4 @@ public theorem kummerSequence_shortExact_smallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

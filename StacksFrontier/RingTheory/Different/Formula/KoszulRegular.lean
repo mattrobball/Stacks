@@ -75,7 +75,7 @@ private theorem isKoszulRegular_of_presentation_relation_eq {R S : Type*} [CommR
     (P : Algebra.Presentation R S ι (Fin c)) (hcard : c = Nat.card ι)
     {g : Fin c → MvPolynomial ι R} (hg : P.relation = g) : Koszul.IsKoszulRegular g :=
   hg ▸ RingHom.isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection P
-    (P.isRelativeGlobalCompleteIntersection_of_card_eq (by simp [hcard]))
+    ((Stacks.Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_card_eq P (by simp [hcard])))
 
 /-- The relation `r T - 1` presenting the localization `R_r` is a Koszul-regular element of the
 polynomial ring `R[T]`: the localization is quasi-finite over `R` and its standard presentation
@@ -166,7 +166,7 @@ private theorem appendedRelations_isKoszulRegular :
   have : IsLocalization.Away
       (algebraMap P.Ring (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range f)) h)
       (localizedQuotient A n h f) := hloc
-  let Q := (P.localizationAwayComp h (localizedQuotient A n h f)).reindex (Equiv.refl _)
+  let Q := ((Stacks.Algebra.Presentation.localizationAwayComp P h (localizedQuotient A n h f))).reindex (Equiv.refl _)
     (finSumFinEquiv.symm.trans (Equiv.sumCongr finOneEquiv (Equiv.refl (Fin n))))
   refine isKoszulRegular_of_presentation_relation_eq Q (by simp) ?_
   funext k

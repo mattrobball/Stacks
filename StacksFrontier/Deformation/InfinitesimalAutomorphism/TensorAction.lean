@@ -54,6 +54,7 @@ automorphisms, relative to `x₀`, of a pushforward `x₀[I]` of the square to `
 * [Stacks Project, Tag 06JY](https://stacks.math.columbia.edu/tag/06JY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -61,7 +62,7 @@ namespace Deformation
 /-! ### Elementary facts about `𝒞_Λ` -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -118,7 +119,7 @@ end
 /-! ### The trivial extension by the kernel as a fibre square coordinate -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -216,7 +217,7 @@ end
 /-! ### The action of the infinitesimal automorphisms of the trivial extension -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w u₁ v₁
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -345,3 +346,4 @@ end
 end Deformation
 
 end
+end Stacks

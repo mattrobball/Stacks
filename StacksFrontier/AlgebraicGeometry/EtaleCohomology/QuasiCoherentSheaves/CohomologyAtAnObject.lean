@@ -126,11 +126,11 @@ This is `Stacks.Sites.quasiCoherentPresheafBaseChangeIso` at the object `Over.mk
 transported along `e`. -/
 def restrictedAssociatedPresheafIso (f : Y ⟶ S) (F : S.Modules) [F.IsQuasicoherent]
     (πC : C ⥤ Over S) (πD : D ⥤ Over Y) (u : D ⥤ C) (e : u ⋙ πC ≅ πD ⋙ Over.map f) :
-    u.op ⋙ (πC.op ⋙ quasiCoherentPresheafFunctor S F) ≅
-      πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F) :=
-  (Functor.associator u.op πC.op (quasiCoherentPresheafFunctor S F)).symm ≪≫
-    Functor.isoWhiskerRight (NatIso.op e).symm (quasiCoherentPresheafFunctor S F) ≪≫
-      Functor.associator πD.op (Over.map f).op (quasiCoherentPresheafFunctor S F) ≪≫
+    u.op ⋙ (πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F) ≅
+      πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F) :=
+  (Functor.associator u.op πC.op (AlgebraicGeometry.quasiCoherentPresheafFunctor S F)).symm ≪≫
+    Functor.isoWhiskerRight (NatIso.op e).symm (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) ≪≫
+      Functor.associator πD.op (Over.map f).op (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) ≪≫
         Functor.isoWhiskerLeft πD.op
           (Stacks.Sites.quasiCoherentPresheafBaseChangeIso F (Over.mk f))
 
@@ -153,26 +153,26 @@ variable (f : Y ⟶ S) (F : S.Modules) [F.IsQuasicoherent]
 /-- **The associated sheaf `F^a` of Proposition 03OG** on the site `(C, K)` of schemes over `S`:
 the sheaf whose sections over an object `g : T ⟶ S` are the global sections of `g^*F`.  The
 sheaf condition is the hypothesis `hFa`; no sheafification occurs. -/
-def associatedSheaf (hFa : Presheaf.IsSheaf K (πC.op ⋙ quasiCoherentPresheafFunctor S F)) :
+def associatedSheaf (hFa : Presheaf.IsSheaf K (πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F)) :
     Sheaf K AddCommGrpCat.{u} :=
-  ⟨πC.op ⋙ quasiCoherentPresheafFunctor S F, hFa⟩
+  ⟨πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F, hFa⟩
 
 /-- **The associated sheaf `(f^*F)^a`** on the site `(D, J)` of schemes over `Y`. -/
 def associatedSheafPullback (hFaPullback : Presheaf.IsSheaf J
-    (πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F))) :
+    (πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F))) :
     Sheaf J AddCommGrpCat.{u} :=
-  ⟨πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F), hFaPullback⟩
+  ⟨πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F), hFaPullback⟩
 
 @[simp]
 theorem associatedSheaf_obj
-    (hFa : Presheaf.IsSheaf K (πC.op ⋙ quasiCoherentPresheafFunctor S F)) :
-    (associatedSheaf F πC K hFa).obj = πC.op ⋙ quasiCoherentPresheafFunctor S F := rfl
+    (hFa : Presheaf.IsSheaf K (πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F)) :
+    (associatedSheaf F πC K hFa).obj = πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F := rfl
 
 @[simp]
 theorem associatedSheafPullback_obj (hFaPullback : Presheaf.IsSheaf J
-    (πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F))) :
+    (πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F))) :
     (associatedSheafPullback f F πD J hFaPullback).obj =
-      πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F) := rfl
+      πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F) := rfl
 
 section Comparison
 
@@ -181,18 +181,18 @@ variable [u.IsContinuous J K] [u.IsCocontinuous J K]
   [∀ P : Dᵒᵖ ⥤ AddCommGrpCat.{u}, u.op.HasPointwiseRightKanExtension P]
   [(u.sheafPullback AddCommGrpCat.{u} J K).PreservesMonomorphisms]
   [HasSheafify J AddCommGrpCat.{u}] [HasSheafify K AddCommGrpCat.{u}]
-  (hFa : Presheaf.IsSheaf K (πC.op ⋙ quasiCoherentPresheafFunctor S F))
+  (hFa : Presheaf.IsSheaf K (πC.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F))
   (hFaPullback : Presheaf.IsSheaf J
-    (πD.op ⋙ quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F)))
+    (πD.op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback f).obj F)))
 
 /-- **`restrictedAssociatedPresheafIso` between the sheaves.**  The restriction of `F^a` to the
 site of schemes over `Y` is `(f^*F)^a`.  Restriction is written as the sheaf pullback along the
 cocontinuous `u`, which is the functor
 `Stacks.Cohomology.BiggerSite.cohomologyObjIso` compares cohomology along. -/
 def restrictedAssociatedSheafIso (e : u ⋙ πC ≅ πD ⋙ Over.map f) :
-    (u.sheafPullbackCocontinuous AddCommGrpCat.{u} J K).obj (associatedSheaf F πC K hFa) ≅
+    ((CategoryTheory.Functor.sheafPullbackCocontinuous u AddCommGrpCat.{u}) J K).obj (associatedSheaf F πC K hFa) ≅
       associatedSheafPullback f F πD J hFaPullback :=
-  (u.sheafPullbackCocontinuousIsoSheafPushforwardContinuous AddCommGrpCat.{u} J K).app
+  ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous u AddCommGrpCat.{u}) J K).app
       (associatedSheaf F πC K hFa) ≪≫
     (sheafToPresheaf J AddCommGrpCat.{u}).preimageIso
       (restrictedAssociatedPresheafIso f F πC πD u e)

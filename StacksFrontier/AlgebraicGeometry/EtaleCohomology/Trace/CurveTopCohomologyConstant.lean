@@ -38,7 +38,7 @@ variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.o
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  [IsAlgClosed kbar] [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
 
@@ -48,13 +48,13 @@ include hcard in
 with `X_k̄` a smooth proper curve and `m` invertible in `k̄`. -/
 theorem exists_addEquiv_compactSupportSheafCohomology_two_constant (m : ℕ) [NeZero m]
     (hm : IsUnit (m : kbar)) :
-    ∃ Φ : (compactSupportSheafCohomology (ZMod m) f (CompactificationOf.ofProper f) kbar 2).obj
+    ∃ Φ : (compactSupportSheafCohomology (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar 2).obj
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod m) X.smallEtaleTopology) ≃+
           ZMod m,
-      ∀ x, Φ (((compactSupportSheafFrobenius (ZMod m) f (CompactificationOf.ofProper f) kbar p q
+      ∀ x, Φ (((compactSupportSheafFrobenius (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q
           hcard 2).app (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod m)
             X.smallEtaleTopology)).hom x) = ((p ^ q : ℕ) : ZMod m) * Φ x := by
-  let j := CompactificationOf.ofProper f
+  let j := AlgebraicGeometry.CompactificationOf.ofProper f
   let Λ := ZMod m
   let K := Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology
   let γ : (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K ≅
@@ -66,27 +66,27 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_constant (m : ℕ) [Ne
     inverseImageEtaleModuleConstantSheafIso.{u, 0} Λ (ModuleCat.of Λ (ULift.{u + 1} Λ))
       (fieldBaseChangeProj (Over.mk j.toBase) kbar)
   let e₃ : (compactSupportSheafCohomology Λ f j kbar 2).obj K ≃+
-      Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+      Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) 2 :=
     (compactSupportFrobeniusSingleIsoExt Λ f j kbar K 2).addCommGroupIsoToAddEquiv
-  let e₄ : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+  let e₄ : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj K)) 2 ≃+
-      Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+      Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
           (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 :=
-    SmallEtale.extPostcompIsoAddEquiv.{u + 1}
+    AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv.{u + 1}
       (X := Stacks.Cohomology.GlobalSections.constantModuleSheaf
         Λ (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) δ 2
   have hN0 : m ≠ 0 := NeZero.ne m
   have : NeZero (m : kbar) := ⟨hm.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot kbar m
   let fY := pullback.snd (Over.mk f).hom (specAlgebraMap k kbar)
-  let e₅ : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+  let e₅ : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
           (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 ≃+ _ :=
@@ -102,7 +102,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_constant (m : ℕ) [Ne
     (geometricFrobeniusBaseChange_comp_snd (Over.mk f) kbar p q hcard) _
     (picardDegree_schemePullbackClassHom_geometricFrobeniusBaseChange (Over.mk f) kbar p q hcard)
     (e₄ (e₃ x))
-  have hx : e₄ (e₃ (((compactSupportSheafFrobenius (ZMod m) f (CompactificationOf.ofProper f) kbar
+  have hx : e₄ (e₃ (((compactSupportSheafFrobenius (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar
       p q hcard 2).app K).hom x)) = (Fintype.card k : ℤ) • e₄ (e₃ x) := by
     refine Eq.trans ?_ (h₃.trans hrestr)
     erw [h4]

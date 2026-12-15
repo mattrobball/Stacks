@@ -46,12 +46,12 @@ variable {T T' : Scheme.{u}} (Φ : Scheme.{u}ᵒᵖ ⥤ Type v)
 `QcExtension.equivObj Φ` between the quasi-compact extension of `Φ` and `Φ` is natural along `g`:
 reindexing a compatible family along `g` and taking its value at `𝟙 T'` gives the image under
 `Φ.map g.op` of its value at `𝟙 T`. -/
-theorem QcExtension.equivObj_naturality (g : T' ⟶ T)
-    (hT : CompactSpace T) (hT' : CompactSpace T') (s : QcExtension Φ T) :
-    QcExtension.equivObj Φ T' hT' (QcExtension.pullback Φ g s)
-      = Φ.map g.op (QcExtension.equivObj Φ T hT s) := by
-  change (QcExtension.pullback Φ g s).val T' hT' (𝟙 T') = Φ.map g.op (s.val T hT (𝟙 T))
-  rw [s.compat T T' hT hT' g (𝟙 T), QcExtension.pullback_val, Category.id_comp,
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.QcExtension.equivObj_naturality (g : T' ⟶ T)
+    (hT : CompactSpace T) (hT' : CompactSpace T') (s : Stacks.AlgebraicGeometry.Scheme.QcExtension Φ T) :
+    Stacks.AlgebraicGeometry.Scheme.QcExtension.equivObj Φ T' hT' (Stacks.AlgebraicGeometry.Scheme.QcExtension.pullback Φ g s)
+      = Φ.map g.op (Stacks.AlgebraicGeometry.Scheme.QcExtension.equivObj Φ T hT s) := by
+  change (Stacks.AlgebraicGeometry.Scheme.QcExtension.pullback Φ g s).val T' hT' (𝟙 T') = Φ.map g.op (s.val T hT (𝟙 T))
+  rw [s.compat T T' hT hT' g (𝟙 T), Stacks.AlgebraicGeometry.Scheme.QcExtension.pullback_val, Category.id_comp,
     Category.comp_id]
 
 end AlgebraicGeometry.Scheme

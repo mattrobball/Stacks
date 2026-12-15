@@ -81,6 +81,7 @@ maps and by the image of a horizontal map of pairs.
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -90,8 +91,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w uI
 
@@ -524,3 +525,4 @@ end TwoPointings
 end Crystalline
 
 end
+end Stacks

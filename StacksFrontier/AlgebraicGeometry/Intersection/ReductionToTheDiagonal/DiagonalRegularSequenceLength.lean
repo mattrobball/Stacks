@@ -95,15 +95,15 @@ only that `X` is a variety, so that the two local rings are Noetherian and the d
 is finite, and that the diagonal is a closed immersion, so that the local ring map is
 surjective. -/
 theorem length_eq_topologicalKrullDim_of_ker_stalkMap_diagonal {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (ξ : X)
-    {rs : List ((pullback f f).presheaf.stalk (pullback.diagonal f ξ))}
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (ξ : X)
+    {rs : List ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ))}
     (hrs : RingTheory.Sequence.IsRegular
-      ((pullback f f).presheaf.stalk (pullback.diagonal f ξ)) rs)
+      ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ)) rs)
     (hgen : Ideal.ofList rs = RingHom.ker ((pullback.diagonal f).stalkMap ξ).hom) :
     (rs.length : WithBot ℕ∞) = topologicalKrullDim X := by
   have hlnX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hftP : LocallyOfFiniteType (pullback.fst f f ≫ f) := inferInstance
-  have hlnP : IsLocallyNoetherian (pullback f f) :=
+  have hlnP : IsLocallyNoetherian (Limits.pullback f f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst f f ≫ f)
   -- the dimension drop along the regular sequence
   have hdrop := ringKrullDim_add_length_eq_ringKrullDim_of_isRegular rs hrs
@@ -111,7 +111,7 @@ theorem length_eq_topologicalKrullDim_of_ker_stalkMap_diagonal {k : Type u} [Fie
   have hsurj : Function.Surjective ((pullback.diagonal f).stalkMap ξ).hom :=
     (pullback.diagonal f).stalkMap_surjective ξ
   have hquot : ringKrullDim
-      ((pullback f f).presheaf.stalk (pullback.diagonal f ξ) ⧸ Ideal.ofList rs) =
+      ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ) ⧸ Ideal.ofList rs) =
       ringKrullDim (X.presheaf.stalk ξ) := by
     rw [hgen]
     exact ringKrullDim_eq_of_ringEquiv
@@ -140,11 +140,11 @@ This is the form the reduction to the diagonal consumes: the ideal of the diagon
 by the range of a regular family of `c = dim X` elements, so the multiplicity formula for a
 regular sequence applies on the product with that `c`. -/
 theorem exists_isRegular_fin_generating_ker_stalkMap_diagonal {k : Type u} [Field k]
-    [PerfectField k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f]
-    (hX : IsRegular X) (ξ : X) {c : ℕ} (hc : topologicalKrullDim X = (c : WithBot ℕ∞)) :
-    ∃ g : Fin c → (pullback f f).presheaf.stalk (pullback.diagonal f ξ),
+    [PerfectField k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f]
+    (hX : AlgebraicGeometry.IsRegular X) (ξ : X) {c : ℕ} (hc : topologicalKrullDim X = (c : WithBot ℕ∞)) :
+    ∃ g : Fin c → (Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ),
       RingTheory.Sequence.IsRegular
-        ((pullback f f).presheaf.stalk (pullback.diagonal f ξ)) (List.ofFn g) ∧
+        ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ)) (List.ofFn g) ∧
         Ideal.span (Set.range g) = RingHom.ker ((pullback.diagonal f).stalkMap ξ).hom := by
   obtain ⟨rs, hrs, hgen⟩ :=
     exists_isRegular_generating_ker_stalkMap_diagonal f hX ξ

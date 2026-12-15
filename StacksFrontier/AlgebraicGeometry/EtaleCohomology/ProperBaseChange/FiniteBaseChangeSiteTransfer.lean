@@ -112,14 +112,16 @@ two.
 * [Stacks Project, Tag 0A4E](https://stacks.math.columbia.edu/tag/0A4E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 open Opposite
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reassociation and cancellation, done where `rw` works -/
 
@@ -233,7 +235,7 @@ private lemma pushObj_map (Fs : C ⥤ D) (J : GrothendieckTopology C) (K : Groth
 private lemma push_map_hom_app (F : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [F.IsContinuous J K] {M N : Sheaf K A} (η : M ⟶ N) (U : Cᵒᵖ) :
     ((F.sheafPushforwardContinuous A J K).map η).hom.app U =
-      η.hom.app (op (F.obj U.unop)) := rfl
+      η.hom.app (Opposite.op (F.obj U.unop)) := rfl
 
 /-- The comparison of a direct image along a composite with the composite of the direct images
 acts on sections by restriction along the comparison of the two functors of sites: the
@@ -281,10 +283,10 @@ variable (A : Type u') [Category.{v'} A] (B : BigEtaleSite.{u})
 /-- The comparison of the two presentations acts on sections, and its inverse acts, by restriction
 along the comparison of the two base changes of sites. -/
 private lemma pushforwardBaseChangeIso_app_hom_app {S T : B.Scheme} (f : T ⟶ S)
-    (M : Sheaf (Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
-    ((toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (op U) =
+    (M : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
+    ((toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (Opposite.op U) =
       M.obj.map ((toEtaleSiteBaseChangeIso B f).hom.app U).op ∧
-    ((toEtaleSitePushforwardBaseChangeIso B f A).inv.app M).hom.app (op U) =
+    ((toEtaleSitePushforwardBaseChangeIso B f A).inv.app M).hom.app (Opposite.op U) =
       M.obj.map ((toEtaleSiteBaseChangeIso B f).inv.app U).op := by
   have hc : (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).IsContinuous
       S.obj.smallEtaleTopology T.obj.smallEtaleTopology :=
@@ -323,16 +325,16 @@ restrictions with the restriction along the composite that
 `AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso` is built from are identities,
 so only the comparison of the sites survives. -/
 public theorem pushforwardBaseChangeIso_hom_app_hom_app {S T : B.Scheme} (f : T ⟶ S)
-    (M : Sheaf (Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
-    ((toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (op U) =
+    (M : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
+    ((toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (Opposite.op U) =
       M.obj.map ((toEtaleSiteBaseChangeIso B f).hom.app U).op :=
   (pushforwardBaseChangeIso_app_hom_app A B f M U).1
 
 /-- The inverse form of
 `AlgebraicGeometry.SmallEtale.pushforwardBaseChangeIso_hom_app_hom_app`. -/
 public theorem pushforwardBaseChangeIso_inv_app_hom_app {S T : B.Scheme} (f : T ⟶ S)
-    (M : Sheaf (Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
-    ((toEtaleSitePushforwardBaseChangeIso B f A).inv.app M).hom.app (op U) =
+    (M : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology T.obj) A) (U : SmallEtale B S.obj S.property) :
+    ((toEtaleSitePushforwardBaseChangeIso B f A).inv.app M).hom.app (Opposite.op U) =
       M.obj.map ((toEtaleSiteBaseChangeIso B f).inv.app U).op :=
   (pushforwardBaseChangeIso_app_hom_app A B f M U).2
 
@@ -352,7 +354,7 @@ this spelling names the topologies on the small étale sites of `S.obj` and `T.o
 of `B.inclusion.obj S` and `B.inclusion.obj T`, which is the spelling the comparisons of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.BoundedSiteBaseChangeComparison` use. -/
 public abbrev unboundedPushforward {S T : B.Scheme} (k : T ⟶ S) :
-    Sheaf (Scheme.smallEtaleTopology T.obj) A ⥤ Sheaf (Scheme.smallEtaleTopology S.obj) A :=
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology T.obj) A ⥤ Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S.obj) A :=
   (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map k)).sheafPushforwardContinuous A
     S.obj.smallEtaleTopology T.obj.smallEtaleTopology
 
@@ -401,8 +403,8 @@ public def boundedBaseChangeMate :
 /-- Sections of `AlgebraicGeometry.SmallEtale.unboundedBaseChangeMate`: restriction along the
 two comparisons of base change along the diagonal with the composite of the base changes. -/
 public theorem unboundedBaseChangeMate_app_hom_app
-    (F : Sheaf (Scheme.smallEtaleTopology X'.obj) A) (U : Y.obj.Etale) :
-    ((unboundedBaseChangeMate B A f g g' f' P hP₁ hP₂).app F).hom.app (op U) =
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) A) (U : Y.obj.Etale) :
+    ((unboundedBaseChangeMate B A f g g' f' P hP₁ hP₂).app F).hom.app (Opposite.op U) =
       F.obj.map
         ((Stacks.EtaleCohomology.smallEtaleBaseChangeComp' (B.inclusion.map f')
               (B.inclusion.map g) (B.inclusion.map P)
@@ -420,7 +422,7 @@ public theorem unboundedBaseChangeMate_app_hom_app
 comparisons of base change along the diagonal with the composite of the base changes. -/
 public theorem boundedBaseChangeMate_app_hom_app
     (N : Sheaf (topology B X'.obj X'.property) A) (U : SmallEtale B Y.obj Y.property) :
-    ((boundedBaseChangeMate B A f g g' f' P hP₁ hP₂).app N).hom.app (op U) =
+    ((boundedBaseChangeMate B A f g g' f' P hP₁ hP₂).app N).hom.app (Opposite.op U) =
       N.obj.map
         ((smallEtaleBaseChange_factoredCompIso B X' Y' Y f' g P hP₂).hom.app U ≫
           (smallEtaleBaseChange_factoredCompIso B X' X Y g' f P hP₁).inv.app U).op := by
@@ -440,9 +442,9 @@ variable (B : BigEtaleSite.{u}) (A : Type u') [Category.{v'} A] [HasLimitsOfSize
 variable {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
   (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
 variable
-  {LUg : Sheaf (Scheme.smallEtaleTopology Y.obj) A ⥤ Sheaf (Scheme.smallEtaleTopology Y'.obj) A}
+  {LUg : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y.obj) A ⥤ Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y'.obj) A}
   {LBg : Sheaf (topology B Y.obj Y.property) A ⥤ Sheaf (topology B Y'.obj Y'.property) A}
-  {LUg' : Sheaf (Scheme.smallEtaleTopology X.obj) A ⥤ Sheaf (Scheme.smallEtaleTopology X'.obj) A}
+  {LUg' : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) A ⥤ Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) A}
   {LBg' : Sheaf (topology B X.obj X.property) A ⥤ Sheaf (topology B X'.obj X'.property) A}
   (adjUg : LUg ⊣ unboundedPushforward B A g) (adjBg : LBg ⊣ B.smallPushforward g A)
   (adjUg' : LUg' ⊣ unboundedPushforward B A g') (adjBg' : LBg' ⊣ B.smallPushforward g' A)
@@ -539,10 +541,10 @@ one half of the equivalence `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 public theorem isIso_mateEquiv_symm_unboundedBaseChangeMate_of_isIso (h : g' ≫ f = f' ≫ g)
     (hall : ∀ F, IsIso ((smallEtaleBaseChangeNatTrans B g' f' f g h).app F))
     (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
-    {LUg : Sheaf (Scheme.smallEtaleTopology Y.obj) (Type (u + 1)) ⥤
-      Sheaf (Scheme.smallEtaleTopology Y'.obj) (Type (u + 1))}
-    {LUg' : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (u + 1)) ⥤
-      Sheaf (Scheme.smallEtaleTopology X'.obj) (Type (u + 1))}
+    {LUg : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y.obj) (Type (u + 1)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y'.obj) (Type (u + 1))}
+    {LUg' : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) (Type (u + 1)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) (Type (u + 1))}
     (adjUg : LUg ⊣ unboundedPushforward B (Type (u + 1)) g)
     (adjUg' : LUg' ⊣ unboundedPushforward B (Type (u + 1)) g') :
     IsIso ((mateEquiv adjUg' adjUg).symm
@@ -576,12 +578,12 @@ Stacks 0959 itself. -/
 public theorem isIso_mateEquiv_symm_unboundedBaseChangeMate
     (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
       (B.inclusion.map g))
-    [IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] (h : g' ≫ f = f' ≫ g)
     (P : X' ⟶ Y) (hP₁ : g' ≫ f = P) (hP₂ : f' ≫ g = P)
-    {LUg : Sheaf (Scheme.smallEtaleTopology Y.obj) (Type (u + 1)) ⥤
-      Sheaf (Scheme.smallEtaleTopology Y'.obj) (Type (u + 1))}
-    {LUg' : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (u + 1)) ⥤
-      Sheaf (Scheme.smallEtaleTopology X'.obj) (Type (u + 1))}
+    {LUg : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y.obj) (Type (u + 1)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology Y'.obj) (Type (u + 1))}
+    {LUg' : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X.obj) (Type (u + 1)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X'.obj) (Type (u + 1))}
     (adjUg : LUg ⊣ unboundedPushforward B (Type (u + 1)) g)
     (adjUg' : LUg' ⊣ unboundedPushforward B (Type (u + 1)) g') :
     IsIso ((mateEquiv adjUg' adjUg).symm
@@ -594,3 +596,4 @@ end Transfer
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

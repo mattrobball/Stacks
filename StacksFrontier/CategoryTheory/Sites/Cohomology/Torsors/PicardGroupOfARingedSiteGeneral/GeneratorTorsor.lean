@@ -36,7 +36,7 @@ sections over `U` by which multiplication is bijective over every arrow into `U`
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.GeneratorSections`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-abbrev GeneratorSections' (X : RingedSite.{u, v, w})
+abbrev GeneratorSections' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C) :=
   {s : L.val.obj (op U) //
     ∀ (V : X.C) (f : V ⟶ U),
@@ -48,7 +48,7 @@ abbrev GeneratorSections' (X : RingedSite.{u, v, w})
 This generalizes `Stacks.Cohomology.Torsors.Generators.existsUnique_unit_smul_generatorSections`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem existsUnique_unit_smul_generatorSections'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) (s t : GeneratorSections' X L U) :
     ∃! a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U) : Type w)ˣ,
       a.val • s.val = t.val := by
@@ -86,7 +86,7 @@ generator over `U`.
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_of_isIso_unitHom`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_of_isIso_unitHom'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C)
     (f : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) ⟶ L.over U)
     (hf : IsIso f) : GeneratorSections' X L U := by
@@ -139,7 +139,7 @@ generator over each member of a covering of every object; this is Stacks 0B8Q.
 This generalizes `Stacks.Cohomology.Torsors.Generators.exists_cover_generatorSections`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 theorem exists_cover_generatorSections'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -164,7 +164,7 @@ theorem exists_cover_generatorSections'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_restrict`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_restrict'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {U V : X.C} (f : V ⟶ U) (s : GeneratorSections' X L U) :
     GeneratorSections' X L V := by
   refine ⟨L.val.restrictₛₗ f.op s.val, ?_⟩
@@ -187,7 +187,7 @@ relocalized module.
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_overSections`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_overSections'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) (s : L.val.obj (op U)) : (L.over U).val.sections := by
   refine PresheafOfModules.sectionsMk (fun Y => L.val.restrictₛₗ Y.unop.hom.op s) ?_
   intro Y Z f
@@ -214,7 +214,7 @@ restriction along the members of a covering of `U`, it is a local generator over
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_of_locally_generator`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_of_locally_generator'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) (s : L.val.obj (op U))
     (S : Sieve U) (hS : S ∈ X.J U)
     (hlocal : ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f →
@@ -322,7 +322,7 @@ def generatorSections_of_locally_generator'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSectionsSubfunctor`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSectionsSubfunctor'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     Subfunctor (L.val.presheaf ⋙ forget AddCommGrpCat) where
   obj U := {s | ∀ (V : X.C) (f : V ⟶ U.unop), Function.Bijective
@@ -350,7 +350,7 @@ statement that a section which generates locally generates.
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSectionsSheaf`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSectionsSheaf'
-    (X : RingedSite.{u, v, w})
+    (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     Sheaf X.J (Type w) := by
   let G := generatorSectionsSubfunctor' X L
@@ -386,7 +386,7 @@ def generatorSectionsSheaf'
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSections_smul_unit`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
 def generatorSections_smul_unit'
-    (X : RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+    (X : AlgebraicGeometry.RingedSite.{u, v, w}) (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) (a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U) : Type w)ˣ)
     (s : GeneratorSections' X L U) : GeneratorSections' X L U := by
   letI : CommRing ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U) : Type w) :=
@@ -434,7 +434,7 @@ statement that a unit acts by multiplication.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.GeneratorTorsor`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-structure GeneratorTorsor' (X : RingedSite.{u, v, w})
+structure GeneratorTorsor' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) where
   /-- The torsor under the additive notation for the units sheaf. -/
   torsor : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)
@@ -455,7 +455,7 @@ generators of an invertible module form a torsor under the sheaf of units.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorTorsor`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def generatorTorsor' (X : RingedSite.{u, v, w})
+def generatorTorsor' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -567,7 +567,7 @@ acts by multiplication by that section.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.unitHomEquiv_symm_app_smul`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem unitHomEquiv_symm_app_smul' (X : RingedSite.{u, v, w})
+theorem unitHomEquiv_symm_app_smul' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (sec : (L.over U).val.sections)
     (V : (Over U)ᵒᵖ) (r : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U).obj.obj V) :
@@ -580,7 +580,7 @@ local generator over `U`.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorUnitHom`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def generatorUnitHom' (X : RingedSite.{u, v, w})
+def generatorUnitHom' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (s : GeneratorSections' X L U) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) ⟶ L.over U :=
@@ -591,7 +591,7 @@ slice site, because the generator generates over every arrow.
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorUnitHom_isIso_app`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem generatorUnitHom_isIso_app' (X : RingedSite.{u, v, w})
+theorem generatorUnitHom_isIso_app' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (s : GeneratorSections' X L U)
     (V : (Over U)ᵒᵖ) : IsIso ((generatorUnitHom' X L U s).val.app V) := by
@@ -608,7 +608,7 @@ theorem generatorUnitHom_isIso_app' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.generatorSectionTrivialization`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def generatorSectionTrivialization' (X : RingedSite.{u, v, w})
+def generatorSectionTrivialization' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (s : GeneratorSections' X L U) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) ≅ L.over U :=

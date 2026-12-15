@@ -49,13 +49,14 @@ sum of copies of `R` into the product is universally injective.
 * `AdicCompletion.universallyInjective_directSumToPi`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 section DirectSumToPi
 
-open scoped DirectSum TensorProduct
+open scoped DirectSum _root_.TensorProduct
 
 /-- The `I`-adic completion `(⊕_{α ∈ A} R)^∧` of a direct sum of copies of `R`. -/
 abbrev completedDirectSum (R : Type u) [CommRing R] (I : Ideal R) (A : Type v) :=
@@ -435,3 +436,4 @@ theorem AdicCompletion.universallyInjective_directSumToPi
 end DirectSumToPi
 
 end
+end Stacks

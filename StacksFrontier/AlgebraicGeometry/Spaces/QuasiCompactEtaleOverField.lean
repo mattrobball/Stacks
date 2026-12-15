@@ -37,38 +37,40 @@ field-valued point of its target.
 * [Stacks Project, Tag 03PC](https://stacks.math.columbia.edu/tag/03PC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is étale after every
 representable base change. -/
 private theorem presheaf_etale_of_isIso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     [IsIso f] :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
     ⟨fun T ↦ by
       change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 T))
       rw [CategoryTheory.Functor.map_id]
       infer_instance⟩
-  exact MorphismProperty.presheaf_of_isIso _ f
+  exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ f
 
 /-- If `a : yoneda.obj A ⟶ Z` is étale and `p : Z ⟶ yoneda.obj V` is étale, then any `m : A ⟶ V`
 with `yoneda.map m = a ≫ p` has étale underlying scheme morphism. -/
@@ -76,7 +78,7 @@ private theorem etale_map_of_yoneda_map_eq_comp {Z : (BigFppfOver B S hS)ᵒᵖ 
     {A V : BigFppfOver B S hS} (a : yoneda.obj A ⟶ Z) (p : Z ⟶ yoneda.obj V)
     (hp : IsEtale B S hS p)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (m : A ⟶ V) (hm : yoneda.map m = a ≫ p) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map m) :=
@@ -93,7 +95,7 @@ This is the quasi-compact case of Stacks 03KX. -/
 theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (k : Type u) [Field k] {V : BigFppfOver B S hS}
-    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (p : Z ⟶ yoneda.obj V)
     (hp : IsEtale B S hS p)
     (hqc : IsQuasiCompactSpace B S hS Z) :
@@ -102,10 +104,10 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
   classical
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ := isMultiplicative_presheaf_etale B S hS
   obtain ⟨A, a, hAcpt, hasurj, haet⟩ := hqc
@@ -113,24 +115,24 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
   obtain ⟨m, hm⟩ : ∃ m : A ⟶ V, yoneda.map m = a ≫ p :=
     ⟨yoneda.preimage (a ≫ p), yoneda.map_preimage _⟩
   have hmEt := etale_map_of_yoneda_map_eq_comp B S hS a p hp haet' m hm
-  set w : (BigFppfOver.toScheme B S hS).obj A ⟶ Spec (CommRingCat.of k) :=
+  set w : (BigFppfOver.toScheme B S hS).obj A ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
     (BigFppfOver.toScheme B S hS).map m ≫ eV.hom with hwdef
   have hwEt : AlgebraicGeometry.Etale w :=
     MorphismProperty.RespectsIso.postcomp
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) eV.hom _ hmEt
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) eV.hom _ hmEt
   have hwQC : AlgebraicGeometry.QuasiCompact w :=
     quasiCompact_of_compactSpace_of_isAffine w inferInstance hAcpt
   have hmQC : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map m) :=
     (MorphismProperty.cancel_right_of_respectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) _ eV.hom).1 hwQC
-  have hAff : ∀ {X : Scheme.{u}} (w : X ⟶ Spec (.of k)), AlgebraicGeometry.Etale w →
-      CompactSpace X → IsAffine X := fun {X} w hw hX ↦ by
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ eV.hom).1 hwQC
+  have hAff : ∀ {X : AlgebraicGeometry.Scheme.{u}} (w : X ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.Etale w →
+      CompactSpace X → AlgebraicGeometry.IsAffine X := fun {X} w hw hX ↦ by
     have _ := quasiCompact_of_compactSpace_of_isAffine w inferInstance hX
     obtain ⟨hft, hur⟩ := (etale_iff_unramified_over_field k w).mp hw
     have _ := hft
     have _ : StalkwiseUnramified w := hur
     exact isAffine_of_unramified_quasiCompact k w
-  have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAff w hwEt hAcpt
+  have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAff w hwEt hAcpt
   have _ := hAaff
   have hrep : yoneda.relativelyRepresentable a := hasurj.rep
   set R : BigFppfOver B S hS := hrep.pullback a with hRdef
@@ -169,7 +171,7 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
     have _ := hAcpt
     exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst m m))
-  set wQ : (BigFppfOver.toScheme B S hS).obj Q ⟶ Spec (CommRingCat.of k) :=
+  set wQ : (BigFppfOver.toScheme B S hS).obj Q ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
     (BigFppfOver.toScheme B S hS).map (Limits.pullback.fst m m) ≫ w with hwQdef
   have hwQEt : AlgebraicGeometry.Etale wQ := by
     have _ := hQfstEt
@@ -189,14 +191,14 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
   obtain ⟨J, eR, -⟩ := AlgebraicGeometry.exists_iso_coproduct_spec_of_mono K
     ((BigFppfOver.toScheme B S hS).map c ≫ eQ.hom)
   have hRcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj R) := by
-    have _ : CompactSpace ↥(∐ fun j : J ↦ Spec (CommRingCat.of (K j.val))) :=
-      (AlgebraicGeometry.sigmaMk fun j : J ↦ Spec (CommRingCat.of (K j.val))).compactSpace
-    exact (Scheme.homeoOfIso eR.symm).compactSpace
+    have _ : CompactSpace ↥(∐ fun j : J ↦ AlgebraicGeometry.Spec (CommRingCat.of (K j.val))) :=
+      (AlgebraicGeometry.sigmaMk fun j : J ↦ AlgebraicGeometry.Spec (CommRingCat.of (K j.val))).compactSpace
+    exact (AlgebraicGeometry.Scheme.homeoOfIso eR.symm).compactSpace
   have hsE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
     haet'.property a (yoneda.map t) s hR
   have htE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) :=
     haet'.property a (yoneda.map s) t hR.flip
-  have hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
     have _ := hsE
     have _ := hwEt
     exact hAff ((BigFppfOver.toScheme B S hS).map s ≫ w) inferInstance hRcpt
@@ -216,8 +218,8 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
     rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation]
     exact ⟨AlgebraicGeometry.IsFinite.of_comp ((BigFppfOver.toScheme B S hS).map r) w,
       inferInstance, inferInstance⟩
-  have _ : IsAffine ((Over.post B.inclusion).obj A).left := hAaff
-  have _ : IsAffine ((Over.post B.inclusion).obj R).left := hRaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj A).left := hAaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj R).left := hRaff
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map s).left :=
     hflf s hsE
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map t).left :=
@@ -228,7 +230,7 @@ theorem exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec
   obtain ⟨A₀, _, g, π, hsize, hflfπ, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hA₀ : B.Contains (Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.property
+  have hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.property
   have _ := hflfπ
   obtain ⟨-, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hZ a t s hR hasurj haet'
@@ -242,7 +244,7 @@ union of spectra of finite separable extensions of that field.** -/
 theorem exists_iso_finite_coproduct_spectra_of_isQuasiCompactSpace_etale
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (k : Type u) [Field k] {V : BigFppfOver B S hS}
-    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (p : Z ⟶ yoneda.obj V)
     (hp : IsEtale B S hS p)
     (hqc : IsQuasiCompactSpace B S hS Z) :
@@ -250,13 +252,13 @@ theorem exists_iso_finite_coproduct_spectra_of_isQuasiCompactSpace_etale
       (I : Type u) (_ : Finite I) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
       (_ : ∀ i, Algebra.IsSeparable k (K i))
-      (eU : (BigFppfOver.toScheme B S hS).obj U ≅ ∐ fun i ↦ Spec (.of (K i))),
+      (eU : (BigFppfOver.toScheme B S hS).obj U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
       e.inv ≫ p = yoneda.map n ∧
-        eU.hom ≫ Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
+        eU.hom ≫ Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
           (BigFppfOver.toScheme B S hS).map n ≫ eV.hom := by
   classical
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨U, e, n, hn⟩ :=
     exists_iso_yoneda_of_isQuasiCompactSpace_etale_over_fieldSpec B S hS hZ k eV p hp hqc
@@ -265,7 +267,7 @@ theorem exists_iso_finite_coproduct_spectra_of_isQuasiCompactSpace_etale
   have hwEt : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map n ≫ eV.hom) :=
     MorphismProperty.RespectsIso.postcomp
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) eV.hom _ hnEt
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) eV.hom _ hnEt
   have hUcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       (IsQuasiCompactSpace.of_iso B S hS hqc e)
@@ -286,14 +288,14 @@ theorem exists_finite_coproduct_spectra_fibre_of_isEtale_isQuasiCompact
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsEtale B S hS f)
     (hfc : IsQuasiCompact B S hS f) (k : Type u) [Field k] (V : BigFppfOver B S hS)
-    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) (g : yoneda.obj V ⟶ G) :
+    (eV : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) (g : yoneda.obj V ⟶ G) :
     ∃ (U : BigFppfOver B S hS) (eU₀ : Limits.pullback g f ≅ yoneda.obj U) (v : U ⟶ V)
       (I : Type u) (_ : Finite I) (K : I → Type u) (_ : ∀ i, Field (K i))
       (_ : ∀ i, Algebra k (K i)) (_ : ∀ i, Module.Finite k (K i))
       (_ : ∀ i, Algebra.IsSeparable k (K i))
-      (eU : (BigFppfOver.toScheme B S hS).obj U ≅ ∐ fun i ↦ Spec (.of (K i))),
+      (eU : (BigFppfOver.toScheme B S hS).obj U ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
       eU₀.hom ≫ yoneda.map v = Limits.pullback.fst g f ∧
-        eU.hom ≫ Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
+        eU.hom ≫ Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
           (BigFppfOver.toScheme B S hS).map v ≫ eV.hom := by
   classical
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
@@ -324,3 +326,4 @@ theorem exists_finite_coproduct_spectra_fibre_of_isEtale_isQuasiCompact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

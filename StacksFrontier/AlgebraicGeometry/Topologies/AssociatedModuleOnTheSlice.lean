@@ -45,7 +45,7 @@ universe u
 
 namespace Stacks.Sites
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] (U : Over S)
 
@@ -76,8 +76,8 @@ public theorem sliceAssociatedPresheaf_map_smul {Z W : (Over U)ᵒᵖ} (f : Z �
       W.unop.hom.left.appTop r := by
     rw [← hw, Scheme.Hom.comp_appTop]
     rfl
-  exact Eq.trans (pullbackSectionsMap_smul F f.unop.left (Z.unop.hom.left.appTop r) m)
-    (congrArg (fun s => s • pullbackSectionsMap F f.unop.left m) hr)
+  exact Eq.trans (AlgebraicGeometry.pullbackSectionsMap_smul F f.unop.left (Z.unop.hom.left.appTop r) m)
+    (congrArg (fun s => s • AlgebraicGeometry.pullbackSectionsMap F f.unop.left m) hr)
 
 /-- The sections of `Fᵃ` over an object of the slice at `U`, as a `Γ(U.left, 𝒪)`-module. -/
 public def sliceAssociatedModuleCatObj (Z : (Over U)ᵒᵖ) :
@@ -106,7 +106,7 @@ public def sliceAssociatedModuleCat :
 `Stacks.Sites.sliceAssociatedModuleCat` returns the restriction along
 `CategoryTheory.Over.forget U` of the presheaf of Tag 03DS. -/
 public def sliceAssociatedModuleCatForget₂Iso :
-    (Over.forget U).op ⋙ quasiCoherentPresheafFunctor S F ≅
+    (Over.forget U).op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F ≅
       sliceAssociatedModuleCat F U ⋙
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} :=
   Iso.refl _

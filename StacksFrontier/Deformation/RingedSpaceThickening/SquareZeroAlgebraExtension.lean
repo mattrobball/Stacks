@@ -44,9 +44,10 @@ five lemma, so the isomorphism classes of **Stacks 0GPZ** are the classes of
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 
 universe u
@@ -301,10 +302,11 @@ variable (f G) in
 /-- **The isomorphism classes of extensions** `0 ⟶ 𝒢 ⟶ 𝒪_{X'} ⟶ 𝒪_X ⟶ 0` of
 `f⁻¹𝒪_S`-algebras with `𝒢` an ideal of square zero. -/
 abbrev IsomorphismClasses : Type (u + 1) :=
-  Quotient (isIsomorphicSetoid (SquareZeroAlgebraExtension f G))
+  _root_.Quotient (isIsomorphicSetoid (SquareZeroAlgebraExtension f G))
 
 end SquareZeroAlgebraExtension
 
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

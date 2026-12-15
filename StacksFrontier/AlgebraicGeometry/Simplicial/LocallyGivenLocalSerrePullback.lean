@@ -36,12 +36,13 @@ Stacks 0DC7 applies.
 * [Stacks Project, Tag 0DC7](https://stacks.math.columbia.edu/tag/0DC7)
 -/
 
+namespace Stacks
 open CategoryTheory.SimplicialSemiRepresentable in
 attribute [local instance] isIso_structureAugmentation_fSharpInverseImage_pretopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable
 
 universe u uB vB
@@ -123,7 +124,7 @@ theorem exists_derivedPullback_iso_of_cartesian_homology
           ((Y.toSimplicialObject.obj (op (SimplexCategory.mk 0))).obj j)).obj N)) :
     ∃ F : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf B.OD)),
       DerivedCategoryB.derivedCategoryB (LocalSerreFamily.globalProperty _ T) F ∧
-        Nonempty ((RingedToposHom.leftDerivedPullbackOfIsIsoFSharp B.totalRingedHom).functor.obj F
+        Nonempty ((AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp B.totalRingedHom).functor.obj F
           ≅ E) := by
   refine @exists_derivedPullback_iso_of_localSerreFamily _ _ _ _ P Y B hB T E fun q ↦ ?_
   obtain ⟨N, ⟨e⟩⟩ :=
@@ -153,7 +154,7 @@ theorem exists_structurePullback_iso_of_cartesian_homology
           ((Y.toSimplicialObject.obj (op (SimplexCategory.mk 0))).obj j)).obj N)) :
     ∃ F : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)),
       DerivedCategoryB.derivedCategoryB (LocalSerreFamily.globalProperty _ T) F ∧
-        Nonempty ((RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+        Nonempty ((AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
           (structureAugmentation (pretopologyRingedSite P O)
             Y.toSimplicialObject).totalRingedHom).functor.obj F ≅ E) := by
   refine exists_derivedPullback_iso_of_cartesian_homology P Y
@@ -169,3 +170,4 @@ theorem exists_structurePullback_iso_of_cartesian_homology
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

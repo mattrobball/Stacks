@@ -95,7 +95,7 @@ top open). -/
 theorem isIso_appTop_tensorObj_hom [AlgebraicGeometry.IsAbelianVariety k A] :
     IsIso (A ⊗ A).hom.appTop := by
   have hA : IsIso A.hom.appTop := by
-    have h := isIso_globalSections_of_geometricallyIntegral k A.hom
+    have h := AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k A.hom
     exact IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv A.hom.appTop
   have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
   have : QuasiSeparatedSpace A.left := quasiSeparatedSpace_of_quasiSeparated A.hom

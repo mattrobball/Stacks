@@ -143,10 +143,10 @@ include hL in
 quasi-coherent `M` once `fᵏ = 0`. -/
 theorem idealPowerMultiple_eq_bot_of_pow_eq_zero {k : ℕ} (hk : sectionElt L s ^ k = 0)
     (M : X.Modules) [M.IsQuasicoherent] :
-    Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k M = ⊥ := by
+    Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k M = ⊥ := by
   refine submodule_eq_of_isBasis (isBasis_consecutiveChart L hL) fun ch => ?_
-  rw [show (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k M).obj (op ch.nv) =
-      (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k M).toSubmodule.obj
+  rw [show (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k M).obj (op ch.nv) =
+      (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k M).toSubmodule.obj
         (op (ch.affineOpen hL).val) from rfl,
     Stacks.Algebraization.idealPowerMultiple_toSubmodule_obj_affine,
     zeroScheme_ideal_consecutiveChart L hL s ch, Ideal.span_singleton_pow, ← map_pow]
@@ -161,10 +161,10 @@ include hL in
 ([Stacks, Tag 0EHP]: it is the completion of one of its own terms). -/
 public theorem isCompletionOfCoherent_of_isNilpotent [IsLocallyNoetherian X]
     (hnil : IsNilpotent (sectionElt L s))
-    (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s)) :
-    Stacks.Algebraization.IsCompletionOfCoherent (zeroScheme X L s) F := by
+    (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s)) :
+    Stacks.Algebraization.IsCompletionOfCoherent (AlgebraicGeometry.zeroScheme X L s) F := by
   obtain ⟨k, hk⟩ := hnil
-  have hann : Stacks.Algebraization.IsSystemPowerAnnihilated (zeroScheme X L s) F.obj :=
+  have hann : Stacks.Algebraization.IsSystemPowerAnnihilated (AlgebraicGeometry.zeroScheme X L s) F.obj :=
     ⟨k, fun n => by
       have := F.property.isQuasicoherent n
       exact idealPowerMultiple_eq_bot_of_pow_eq_zero L hL s hk _⟩

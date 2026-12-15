@@ -133,9 +133,10 @@ produced at each member of the covering lie over that member and not merely over
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -162,10 +163,11 @@ local instance {C : Type u₀} [Category.{v₀} C]
   inferInstance
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section Graph
@@ -196,9 +198,9 @@ def graphBasedFunctor (a : x ⟶ x') :
       (twoFibreProductAlgebraicStack B S hS (objectMorphismAlgebraicStacks B S hS 𝒳 x)
         (objectMorphismAlgebraicStacks B S hS 𝒳 x')).val.val where
   toFunctor :=
-    TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
+    CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
       (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a
-  w := TwoFibreProductOver.TwoYonedaGraph.graphFunctor_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor_comp_structureFunctor ..
 
 /-- **The graph of a morphism of the fppf site, as a 1-morphism of algebraic stacks**
 `U ⟶ U ×_{x, 𝒳, x'} U'`. The 1-morphisms of the 2-category of algebraic stacks are those of the
@@ -221,7 +223,7 @@ abbrev equalizerTwoFibreProduct (a b : x ⟶ x') : AlgebraicStacks.{u, w} B S hS
 /-- The objects of the 2-fibre product of the two graphs: the type
 `CategoryTheory.TwoFibreProductOver.twoYonedaGraph` the dictionary is stated for. -/
 abbrev equalizerObjects (a b : x ⟶ x') : Type (u + 1) :=
-  TwoFibreProductOver.twoYonedaGraph 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
+  CategoryTheory.TwoFibreProductOver.twoYonedaGraph 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
     (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b
 
 /-- **The total category of the 2-fibre product of the two graphs is the type the dictionary is
@@ -237,20 +239,20 @@ variable (a b : x ⟶ x')
 
 /-- The object of the fppf site an object of the 2-fibre product of the two graphs classifies. -/
 abbrev equalizerObj (P : equalizerObjects B S hS 𝒳 a b) : 𝒳.val.val.obj :=
-  TwoFibreProductOver.TwoYonedaGraph.objOf 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.objOf 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
     (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b P
 
 /-- The equalizing morphism of the fppf site an object of the 2-fibre product of the two graphs
 classifies. -/
 abbrev equalizerHom (P : equalizerObjects B S hS 𝒳 a b) : equalizerObj B S hS 𝒳 a b P ⟶ x :=
-  TwoFibreProductOver.TwoYonedaGraph.fstHom 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.fstHom 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
     (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b P
 
 /-- The morphism of the fppf site a morphism of the 2-fibre product of the two graphs induces
 between the objects its source and target classify. -/
 abbrev equalizerMap {P P' : equalizerObjects B S hS 𝒳 a b} (ψ : P ⟶ P') :
     equalizerObj B S hS 𝒳 a b P ⟶ equalizerObj B S hS 𝒳 a b P' :=
-  TwoFibreProductOver.TwoYonedaGraph.map 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
+  CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.map 𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x)
     (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b ψ
 
 /-- **The object of the fppf site an object of the 2-fibre product of the two graphs classifies
@@ -265,7 +267,7 @@ and `b`.** This is
 `CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.fstHom_comp_eq` at the fppf site. -/
 theorem equalizerHom_comp_eq (P : equalizerObjects B S hS 𝒳 a b) :
     equalizerHom B S hS 𝒳 a b P ≫ a = equalizerHom B S hS 𝒳 a b P ≫ b :=
-  TwoFibreProductOver.TwoYonedaGraph.fstHom_comp_eq 𝒳.val.isFiberedInGroupoids
+  CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.fstHom_comp_eq 𝒳.val.isFiberedInGroupoids
     (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a
     (𝒳.val.val.p.map b) b P
 
@@ -275,7 +277,7 @@ source to the classified morphism of its target.** This is
 theorem equalizerMap_comp_equalizerHom {P P' : equalizerObjects B S hS 𝒳 a b} (ψ : P ⟶ P') :
     equalizerMap B S hS 𝒳 a b ψ ≫ equalizerHom B S hS 𝒳 a b P' =
       equalizerHom B S hS 𝒳 a b P :=
-  TwoFibreProductOver.TwoYonedaGraph.map_comp_fstHom 𝒳.val.isFiberedInGroupoids
+  CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.map_comp_fstHom 𝒳.val.isFiberedInGroupoids
     (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a
     (𝒳.val.val.p.map b) b ψ
 
@@ -289,37 +291,37 @@ over the base, so it carries that lift to a lift of `k` in the fppf site. Both s
 `AlgebraicGeometry.Stack.isHomLift_quadMap`. -/
 theorem isHomLift_equalizerMap {P P' : equalizerObjects B S hS 𝒳 a b} (ψ : P ⟶ P')
     {T T' : BigFppfOver B S hS} (k : T ⟶ T')
-    (h : (TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
+    (h : (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
       (Over.forget (𝒳.val.val.p.obj x))
-      (TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
         (Over.forget (𝒳.val.val.p.obj x')) 𝒳.val.val.p
-        (Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           (𝒳.val.val.p.obj x) (fibreObj B S hS 𝒳.val x))
-        (Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           (𝒳.val.val.p.obj x') (fibreObj B S hS 𝒳.val x')))
-      (TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
         (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a)
-      (TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
         (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x')
         (𝒳.val.val.p.map b) b)).IsHomLift k ψ) :
     𝒳.val.val.p.IsHomLift k (equalizerMap B S hS 𝒳 a b ψ) := by
   have := h
   have hfst : (Over.forget (𝒳.val.val.p.obj x)).IsHomLift k ψ.a :=
-    Functor.isHomLift_map_of_comp_eq
-      (TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget (𝒳.val.val.p.obj x))
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
+      (CategoryTheory.TwoFibreProductOver.fst_comp_eq (p𝒳 := Over.forget (𝒳.val.val.p.obj x))
         (p𝒴 := Over.forget (𝒳.val.val.p.obj x))
-        (p𝒮 := TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
+        (p𝒮 := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget (𝒳.val.val.p.obj x))
           (Over.forget (𝒳.val.val.p.obj x')) 𝒳.val.val.p
-          (Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
             (𝒳.val.val.p.obj x) (fibreObj B S hS 𝒳.val x))
-          (Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+          (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
             (𝒳.val.val.p.obj x') (fibreObj B S hS 𝒳.val x')))
-        (F := TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
+        (F := CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
           (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map a) a)
-        (G := TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
+        (G := CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.graphFunctor 𝒳.val.isFiberedInGroupoids
           (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x') (𝒳.val.val.p.map b) b)) k ψ
   have := hfst
-  exact Functor.isHomLift_map_of_comp_eq (twoYonedaLiftFunctor_comp_p B S hS 𝒳.val x) k ψ.a
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq (twoYonedaLiftFunctor_comp_p B S hS 𝒳.val x) k ψ.a
 
 end Graph
 
@@ -393,7 +395,7 @@ theorem exists_graph_dominating_associatedTopology (τ : GrothendieckTopology B.
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (c : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∃ Q : equalizerObjects B S hS 𝒳 a b,
       IsAffineObject B S hS 𝒳.val.val.p (equalizerObj B S hS 𝒳 a b Q) ∧
@@ -410,13 +412,13 @@ theorem exists_graph_dominating_associatedTopology (τ : GrothendieckTopology B.
   have hsm : AlgebraicStacks.IsSmooth B S hS f :=
     hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty.{u, w, u} B S hS
       (fun _ _ h => Space.IsSmooth B S hS h) ℰ.property f.hom hfrep hrel
-  set F := CatFiberedInGroupoids.homFunctor f.hom with hF
+  set F := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom with hF
   have hw : F ⋙ ℰ.val.val.p = (schemeFibredCategory B S hS U₀).val.p := f.hom.hom.w
   refine ⟨F.obj (Over.mk (𝟙 U₀)), ?_, ?_⟩
   · have hproj : 𝒳.val.val.p.obj (equalizerObj B S hS 𝒳 a b (F.obj (Over.mk (𝟙 U₀)))) = U₀ :=
       (obj_equalizerObj B S hS 𝒳 a b (F.obj (Over.mk (𝟙 U₀)))).trans
         (Functor.congr_obj hw (Over.mk (𝟙 U₀)))
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj (equalizerObj B S hS 𝒳 a b (F.obj (Over.mk (𝟙 U₀))))))
     rw [hproj]
     exact hU₀
@@ -496,7 +498,7 @@ theorem exists_affine_dominating (τ : GrothendieckTopology B.Schemes)
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (c : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ {x x' : 𝒳.val.val.obj} (a b : x ⟶ x'),
       x ∈ affineObjects B S hS 𝒳.val → x' ∈ affineObjects B S hS 𝒳.val →
@@ -514,7 +516,7 @@ theorem exists_affine_dominating (τ : GrothendieckTopology B.Schemes)
     equalizerHom_comp_eq B S hS 𝒳 a b Q, ?_⟩
   intro y α hα
   obtain ⟨P, e, hbase, hvert, hfac⟩ :=
-    TwoFibreProductOver.TwoYonedaGraph.exists_objOf_of_equalizing_hom
+    CategoryTheory.TwoFibreProductOver.TwoYonedaGraph.exists_objOf_of_equalizing_hom
       𝒳.val.isFiberedInGroupoids (fibreObj B S hS 𝒳.val x) (fibreObj B S hS 𝒳.val x')
       (𝒳.val.val.p.map a) a (𝒳.val.val.p.map b) b α hα
   rw [← hbase] at hvert ⊢
@@ -556,7 +558,7 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTop
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (c : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
+              (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj c ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ {x x' : 𝒳.val.val.obj} (a b : x ⟶ x'),
       x ∈ affineObjects B S hS 𝒳.val → x' ∈ affineObjects B S hS 𝒳.val →
@@ -565,14 +567,14 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTop
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒳.val.val.p τ)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒳.val.val.p τ)).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_of_dominating_of_topology.{u, w}
     B S hS 𝒳 τ (exists_affine_dominating.{u, w} B S hS 𝒳 hqsS h𝒳 τ h_lift)
@@ -603,11 +605,11 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift :
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))) :=
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳.val)).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_associatedTopology.{u, w}
     B S hS 𝒳 hqsS h𝒳 B.topology
     fun _ _ f hsurj hsm => exists_fppfCovering_fibre_lift B S hS f hsurj
@@ -647,3 +649,4 @@ end Condition
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

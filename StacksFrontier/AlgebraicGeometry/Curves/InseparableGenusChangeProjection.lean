@@ -97,7 +97,7 @@ calls `x` the coordinate `T₁/T₀` takes three further things, all elsewhere:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory HomogeneousLocalization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading X_mem_one projToSpecCoeff)
 open Stacks.AlgebraicGeometry.ProjShared (mapDomain)
 open Stacks.AlgebraicGeometry.ProjTwistChain (mapHom mapAwayHom mapDomain_hom_ext mem_of_mem
@@ -225,10 +225,10 @@ here is the second conjunct, the compatibility with the two structure morphisms.
 the substitution `Sⱼ ↦ Tⱼ` fixes the constants, so `mapHom_comp_projToSpecCoeff` applies, and
 restricting along the lift of the curve into the domain of definition changes neither side. -/
 theorem exists_coordProj_hom_over_specCoeff {k : Type u} [Field k] (a : k) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
-    ∃ f : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
+    ∃ f : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
       (∀ (G : MvPolynomial (Fin 2) k) (d : ℕ),
         G ∈ MvPolynomial.homogeneousSubmodule (Fin 2) k d → 0 < d →
         f ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
@@ -288,7 +288,7 @@ def lineChartIso (R : Type u) [CommRing R] :
 /-- **The standard chart of `𝐏¹_k`**: the open immersion `Spec k[T] ⟶ 𝐏¹_k` onto `D₊(S₀)`, whose
 coordinate `T` is the ratio `S₁ / S₀`. -/
 def lineChart (k : Type u) [Field k] :
-    Stacks.Chow.specPolynomial k ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k) :=
+    Stacks.Chow.specPolynomial k ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k) :=
   (lineChartIso k).hom ≫
     AlgebraicGeometry.Proj.awayι (polyGrading k 1) (MvPolynomial.X 0) (X_mem_one k 1 0) Nat.one_pos
 
@@ -306,7 +306,7 @@ instance isDominant_lineChart (k : Type u) [Field k] : IsDominant (lineChart k) 
 /-- **`Proj R[T₀, …, Tₙ]` is locally Noetherian when `R` is.** The standard opens cover it and
 each has a polynomial ring as its ring of sections. -/
 theorem isLocallyNoetherian_proj (R : Type u) [CommRing R] [IsNoetherianRing R] (n : ℕ) :
-    IsLocallyNoetherian (Proj (polyGrading R n)) := by
+    IsLocallyNoetherian (AlgebraicGeometry.Proj (polyGrading R n)) := by
   refine isLocallyNoetherian_of_affine_cover
     (S := fun i : Fin (n + 1) =>
       ⟨AlgebraicGeometry.Proj.basicOpen (polyGrading R n) (MvPolynomial.X i),

@@ -32,9 +32,10 @@ sheaves.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.TensorPowerTransport (isInvertible_obj powerTransportIso)
 open Stacks.Cohomology.Torsors.Generators (tpow)
@@ -42,8 +43,9 @@ open Stacks.Cohomology.Torsors.Generators (tpow)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
 
 /-- The invertible `𝒪_τ`-module attached to a pair on `S`: the associated module of its
 invertible sheaf. -/
@@ -87,3 +89,4 @@ def basePairTriv (P : TrivializedPower S n) :
 end AlgebraicGeometry
 
 end
+end Stacks

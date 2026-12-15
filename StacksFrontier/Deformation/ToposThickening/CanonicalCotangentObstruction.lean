@@ -40,15 +40,16 @@ the boundary condition of [Stacks Project, Tag 07YY] (iv) needs: `o = −(δ ≫
 * [Stacks Project, Tag 08SZ](https://stacks.math.columbia.edu/tag/08SZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe t u v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -58,27 +59,27 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   (S : RingedToposExtensionProblem X B)
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 /-- **The connecting morphism of the fundamental triangle of `f⁻¹O_{B'} ⟶ f⁻¹O_B ⟶ O`**, the one
 constructed in the proof of Tag 08SZ (`CategoryTheory.Sheaf.towerConnecting`). -/
 abbrev canonicalTowerConnecting :
-    Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
-      (DerivedCategory.Q.obj (Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
+    CategoryTheory.Sheaf.cotangentComplexDerived.{u, u, u, t} X.J S.f.fSharpInverseImage ⟶
+      (DerivedCategory.Q.obj (CategoryTheory.Sheaf.baseChangedCotangentComplex.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage))⟦(1 : ℤ)⟧ :=
-  Sheaf.towerConnecting.{t, u, u, u} X.J S.baseReductionInverseImage S.f.fSharpInverseImage
+  CategoryTheory.Sheaf.towerConnecting.{t, u, u, u} X.J S.baseReductionInverseImage S.f.fSharpInverseImage
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- The fundamental triangle of `f⁻¹O_{B'} ⟶ f⁻¹O_B ⟶ O` on `canonicalTowerConnecting` is
 distinguished. -/
 theorem canonicalTowerConnecting_distinguished :
-    Triangle.mk (DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+    Triangle.mk (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage))
-        (DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
+        (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage))
         S.canonicalTowerConnecting ∈
-      distTriang (DerivedCategory (Sheaf.targetModules.{u, u, u} X.J X.O)) :=
-  Sheaf.towerConnecting_distinguished.{t, u, u, u} X.J _ _
+      distTriang (DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)) :=
+  CategoryTheory.Sheaf.towerConnecting_distinguished.{t, u, u, u} X.J _ _
 
 /-- **The obstruction class of Tag 08V5 (1), on the named connecting morphism**:
 `o = −(δ.comp γ)` in `Ext²_O(L_f, G)`, where `δ = canonicalTowerConnecting` and
@@ -94,8 +95,8 @@ omit [X.J.HasSheafCompose (forget RingCat.{u})]
 /-- A composite with the shift composition isomorphism vanishes exactly when the composite before
 it does. -/
 private theorem comp_shiftFunctorAdd_inv_eq_zero_iff {P : DerivedCategory
-    (Sheaf.targetModules.{u, u, u} X.J X.O)} {Q : DerivedCategory
-      (Sheaf.targetModules.{u, u, u} X.J X.O)} (k : P ⟶ Q⟦(1 : ℤ)⟧⟦(1 : ℤ)⟧) :
+    (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)} {Q : DerivedCategory
+      (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)} (k : P ⟶ Q⟦(1 : ℤ)⟧⟦(1 : ℤ)⟧) :
     k ≫ (shiftFunctorAdd' _ (1 : ℤ) 1 2 (by norm_num)).inv.app Q = 0 ↔ k = 0 :=
   ⟨fun h0 => (cancel_mono ((shiftFunctorAdd' _ (1 : ℤ) 1 2 (by norm_num)).inv.app Q)).1
       (h0.trans zero_comp.symm),
@@ -105,7 +106,7 @@ private theorem comp_shiftFunctorAdd_inv_eq_zero_iff {P : DerivedCategory
 extension problem exists if and only if `canonicalObstructionClass` vanishes. -/
 theorem nonempty_iff_canonicalObstructionClass_eq_zero :
     Nonempty S.CompatibleFirstOrderThickening ↔ S.canonicalObstructionClass = 0 := by
-  have hT := (Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
+  have hT := (CategoryTheory.Sheaf.exists_distTriang_towerCotangent X.J S.baseReductionInverseImage
     S.f.fSharpInverseImage).choose_spec
   have key := fun δ hδ => (Iff.of_eq (congrArg (· = 0) (Category.assoc _ _ _).symm)).trans
     ((comp_shiftFunctorAdd_inv_eq_zero_iff _).trans
@@ -150,12 +151,12 @@ theorem idealRestrictionOfExt_solutionNaiveClass (P : S.CompatibleFirstOrderThic
 /-- **The class of a solution in `Ext¹_O(L_{O/f⁻¹O_{B'}}, G)`**: `solutionNaiveClass` read on the
 cotangent complex through the canonical map `L ⟶ NL` of Tag 08US. -/
 def solutionCotangentClass (P : S.CompatibleFirstOrderThickening) :
-    DerivedCategory.Q.obj (Sheaf.cotangentComplex.{u, u, u} X.J
+    DerivedCategory.Q.obj (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J
         (S.baseReductionInverseImage ≫ S.f.fSharpInverseImage)) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj (targetG.{u, u, u} S))⟦(1 : ℤ)⟧ :=
-  DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} X.J)
+  DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} X.J)
       S.toThickenedBase_fSharpInverseImage.symm)) ≫
-    DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
       S.toThickenedBase.fSharpInverseImage) ≫ S.solutionNaiveClass P
 
 /-- The class of a solution, restricted to the first vertex `L_{f⁻¹O_B/f⁻¹O_{B'}} ⊗ O` of the
@@ -163,9 +164,9 @@ fundamental triangle, is the map attached to `c`, read through `baseExtEquiv`. -
 theorem baseExtEquiv_solutionCotangentClass (P : S.CompatibleFirstOrderThickening) :
     CotangentObstruction.baseExtEquiv.{u, u, u} X.J S.baseReductionInverseImage
         S.f.fSharpInverseImage (targetG.{u, u, u} S)
-      (DerivedCategory.Q.map (Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} X.J
+      (DerivedCategory.Q.map (CategoryTheory.Sheaf.towerExtendScalarsCotangentComplexIso.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage).hom ≫
-        DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
           S.baseReductionInverseImage S.f.fSharpInverseImage) ≫ S.solutionCotangentClass P) =
       S.baseConormalMap := by
   let ξ := S.solutionNaiveClass P
@@ -193,7 +194,7 @@ theorem baseExtEquiv_solutionCotangentClass (P : S.CompatibleFirstOrderThickenin
 `a ≫ solutionCotangentClass P = obstructionBaseClass` (the class `γ` of `c`). -/
 theorem towerCotangentBaseChange_comp_solutionCotangentClass
     (P : S.CompatibleFirstOrderThickening) :
-    DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage) ≫ S.solutionCotangentClass P =
       S.obstructionBaseClass := by
   rw [obstructionBaseClass, CotangentObstruction.towerBaseClass,
@@ -205,3 +206,4 @@ end SolutionClass
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

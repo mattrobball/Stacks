@@ -50,15 +50,17 @@ Stacks 03JT asks for.
 * [Stacks Project, Tag 0ABT](https://stacks.math.columbia.edu/tag/0ABT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03KF, the case `(δ)`, and the reasonable half of Stacks 0ABT.** Property `(δ)`
 of Stacks 03JX — reasonableness — passes from the target of a representable morphism of
@@ -82,7 +84,7 @@ theorem isReasonableSpace_of_relativelyRepresentable
   refine (isReasonableSpace_iff_exists_boundedEtaleCover B S hS X hX).2
     ⟨I, U, p, isLocallySurjective_sigmaDesc_of_isPullback B S hS hpb hcover, fun i => ⟨?_, hbnd i⟩⟩
   exact (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback (hpb i) (hψ i).1
 
 end AlgebraicGeometry.Space
@@ -91,3 +93,4 @@ add_to_stacks 0ABT "reasonable"
   AlgebraicGeometry.Space.isReasonableSpace_of_relativelyRepresentable
 
 end
+end Stacks

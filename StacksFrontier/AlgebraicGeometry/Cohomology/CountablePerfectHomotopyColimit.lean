@@ -58,8 +58,8 @@ with the shift, cohomology and perfectness.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -259,11 +259,11 @@ theorem countable_sections_homology_of_isHomotopyColimit {X : Scheme.{u}}
     (hO : ∀ V : X.Opens, IsAffineOpen V → Countable Γ(X, V))
     (F : ℕ ⥤ DerivedCategory X.Modules) [HasCoproduct F.obj]
     (hF : ∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n))
-    {K : DerivedCategory X.Modules} (hK : IsHomotopyColimit F K)
+    {K : DerivedCategory X.Modules} (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K)
     (V : X.Opens) (hV : IsAffineOpen V) (i : ℤ) :
     Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj K, V) := by
   obtain ⟨p, q, hT⟩ := hK
-  obtain ⟨e, -⟩ := exists_iso_colimit_of_isHomotopyColimit F
+  obtain ⟨e, -⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F
     (DerivedCategory.homologyFunctor X.Modules i) p q hT
   refine countable_sections_of_iso e V
     (countable_sections_colimit_of_isQuasicoherent _ (fun n => ?_) hV
@@ -273,7 +273,7 @@ theorem countable_sections_homology_of_isHomotopyColimit {X : Scheme.{u}}
   exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     ((StacksDraft.DerivedModel.modelHomologyFunctorIso h
       (HasDerivedCategory.standard X.Modules) i).app (F.obj n))
-    (PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _ hp i)
+    (AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _ hp i)
 
 /-! ### The implication (2) ⇒ (1) -/
 
@@ -290,11 +290,11 @@ theorem exists_isHomotopyColimit_isPerfect_of_countable_hom_locallySmall {X : Sc
         ∀ m : ℤ, Countable (G⟦m⟧ ⟶ K)) :
     ∃ F : ℕ ⥤ DerivedCategory X.Modules,
       (∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (F.obj n)) ∧
-        IsHomotopyColimit F K := by
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F K := by
   obtain ⟨ι, hι, E, hEc, hEgen⟩ := Stacks.Duality.QcqsGeneration.exists_finite_compact_generators X
   have : Countable ι := Finite.to_countable
   have := Stacks.Duality.DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
-  have : ∀ i, IsCompactObject.{u} (E i) := hEc
+  have : ∀ i, CategoryTheory.IsCompactObject.{u} (E i) := hEc
   let ιQ := ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf))
   have hEp : ∀ i, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (E i).obj :=
@@ -307,9 +307,9 @@ theorem exists_isHomotopyColimit_isPerfect_of_countable_hom_locallySmall {X : Sc
       (fun k => (E j).property k)
       (fun V hV k => countable_sections_homology_of_isPerfect hO _ (hEp j) V hV k) m)
   let K' : Stacks.Duality.quasiCoherentDerivedCategory X := ⟨K, hK⟩
-  have hK' : HasCountableCells E K' := fun i m => hcount _ K' m (hKG _ (hEp i) m)
+  have hK' : CategoryTheory.Pretriangulated.HasCountableCells E K' := fun i m => hcount _ K' m (hKG _ (hEp i) m)
   obtain ⟨F, hFc, hF⟩ :=
-    exists_isHomotopyColimit_isCompactObject_of_hasCountableCells hEgen hEE K' hK'
+    CategoryTheory.Pretriangulated.exists_isHomotopyColimit_isCompactObject_of_hasCountableCells hEgen hEE K' hK'
   refine ⟨F ⋙ ιQ, fun n => Stacks.Duality.QcqsPerfect.isPerfect_of_isCompactObject_of_qcqs X
     (F.obj n) (hFc n), ?_⟩
   have : PreservesColimitsOfShape (Discrete (ULift.{u} ℕ)) ιQ :=
@@ -335,31 +335,31 @@ theorem exists_isHomotopyColimit_isPerfect_of_countable_hom {X : Scheme.{u}} [Co
         ∀ m : ℤ, Countable (G⟦m⟧ ⟶ K)) :
     ∃ F : ℕ ⥤ DerivedCategory X.Modules,
       (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
-        IsHomotopyColimit F K := by
-  let e := StacksDraft.DerivedModel.modelEquiv (Scheme.Modules.hasDerivedCategory X) h
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F K := by
+  let e := StacksDraft.DerivedModel.modelEquiv (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h
   let : e.functor.CommShift ℤ :=
-    StacksDraft.Perfect.derivedEquivalenceCommShift (Scheme.Modules.hasDerivedCategory X) h
+    StacksDraft.Perfect.derivedEquivalenceCommShift (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h
   let : ∀ n : ℤ, (shiftFunctor (@DerivedCategory X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X)) n).Additive := by
-    let := Scheme.Modules.hasDerivedCategory X; infer_instance
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)) n).Additive := by
+    let := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X; infer_instance
   let : ∀ n : ℤ, (shiftFunctor (DerivedCategory X.Modules) n).Additive := inferInstance
   have : e.functor.IsTriangulated := StacksDraft.Perfect.derivedEquivalence_isTriangulated
-    (Scheme.Modules.hasDerivedCategory X) h
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h
   let K₀ := e.inverse.obj K
   let φ : ∀ i : ℤ, (@DerivedCategory.homologyFunctor X.Modules _ _
-        (Scheme.Modules.hasDerivedCategory X) i).obj K₀ ≅
+        (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) i).obj K₀ ≅
       (DerivedCategory.homologyFunctor X.Modules i).obj K := fun i =>
-    ((StacksDraft.DerivedModel.modelHomologyFunctorIso (Scheme.Modules.hasDerivedCategory X) h
+    ((StacksDraft.DerivedModel.modelHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h
       i).app K₀).symm ≪≫ (DerivedCategory.homologyFunctor X.Modules i).mapIso (e.counitIso.app K)
   obtain ⟨F, hFp, hF⟩ := exists_isHomotopyColimit_isPerfect_of_countable_hom_locallySmall hO K₀
     (fun i => (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso (φ i).symm (hK i))
     (fun G hG m => by
       have hc := hKG (e.functor.obj G)
-        ((isPerfect_modelEquiv_functor_obj_iff (Scheme.Modules.hasDerivedCategory X) h G).2 hG) m
+        ((isPerfect_modelEquiv_functor_obj_iff (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h G).2 hG) m
       exact @Countable.of_equiv _ _ hc ((Iso.homCongr ((e.functor.commShiftIso m).app G).symm
         (Iso.refl _)).trans (e.toAdjunction.homEquiv _ _)))
   refine ⟨F ⋙ e.functor, fun n => (isPerfect_modelEquiv_functor_obj_iff
-    (Scheme.Modules.hasDerivedCategory X) h _).2 (hFp n), ?_⟩
+    (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) h _).2 (hFp n), ?_⟩
   obtain ⟨c, hc⟩ := (hF.map e.functor).exists_isHomotopyColimitWith
   exact (hc.of_iso (e.counitIso.app K)).isHomotopyColimit
 
@@ -376,7 +376,7 @@ theorem exists_isHomotopyColimit_isPerfect_of_countable {X : Scheme.{u}} [Compac
       Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj K, V)) :
     ∃ F : ℕ ⥤ DerivedCategory X.Modules,
       (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
-        IsHomotopyColimit F K :=
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F K :=
   exists_isHomotopyColimit_isPerfect_of_countable_hom hO K hK
     fun G hG m => countable_hom_shift_of_isPerfect G K hG hK hKc m
 
@@ -399,7 +399,7 @@ theorem exists_isHomotopyColimit_isPerfect_iff_countable {X : Scheme.{u}} [Compa
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) :
     (∃ F : ℕ ⥤ DerivedCategory X.Modules,
       (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
-        IsHomotopyColimit F K) ↔
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F K) ↔
       ∀ V : X.Opens, IsAffineOpen V → ∀ i : ℤ,
         Countable Γ((DerivedCategory.homologyFunctor X.Modules i).obj K, V) :=
   ⟨fun ⟨F, hFp, hF⟩ V hV i => countable_sections_homology_of_isHomotopyColimit hO F hFp hF V hV i,

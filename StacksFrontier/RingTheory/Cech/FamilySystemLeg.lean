@@ -109,7 +109,7 @@ theorem exists_dvd_fam_single {V : Cᵒᵖ} (x : F.Gen V) (k : Fin (famCard (sin
 /-- **The reindexing `Č(x) ⟶ Č(fam {x})`** of the Čech complex of a distinguished family onto the
 Čech complex of the product family of its singleton index. -/
 def singleLeg {V : Cᵒᵖ} (x : F.Gen V) :
-    Cech.cechComplex x.elts (R.obj V) ⟶ Cech.cechComplex (fam (single x)) (R.obj V) :=
+    Root.Cech.cechComplex x.elts (R.obj V) ⟶ Root.Cech.cechComplex (fam (single x)) (R.obj V) :=
   Cech.cechGenMap x.elts (fam (single x)) (singleIdx x) (exists_dvd_fam_single x) (R.obj V)
 
 /-- The degree-`n` component of `Stacks.CechFamilySystem.singleLeg x` is the map `Cech.genTerm`
@@ -145,13 +145,13 @@ variable {F : FamilySystem R}
 /-- **The leg of the colimit at one distinguished family**, degreewise: the reindexing onto the
 product family of its singleton index, followed by the leg of the colimit at that index. -/
 def legAt (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) :
-    (Cech.cechComplex x.elts (R.obj V)).X n ⟶
+    (Root.Cech.cechComplex x.elts (R.obj V)).X n ⟶
       (colimit (cechTermDiagram F V n) : ModuleCat.{u} (R.obj V)) :=
   (singleLeg x).f n ≫ colimit.ι (cechTermDiagram F V n) (single x)
 
 /-- The leg at `x` applied to a cochain is the leg of the colimit at `{x}` applied to its
 reindexing along `Stacks.CechFamilySystem.singleIdx x`. -/
-theorem legAt_hom_apply (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Cech.cechTerm x.elts (R.obj V) n) :
+theorem legAt_hom_apply (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Root.Cech.cechTerm x.elts (R.obj V) n) :
     (legAt n x).hom z =
       (colimit.ι (cechTermDiagram F V n) (single x)).hom
         (Cech.genTerm x.elts (fam (single x)) (singleIdx x) (exists_dvd_fam_single x)
@@ -189,7 +189,7 @@ Both sides are a single `Cech.genRingTerm` along `R.map a`, by
 `Cech.genRingTerm_comp_genTerm`, and the two index maps agree by
 `Stacks.CechFamilySystem.singleIdx_comp_idxLe`. -/
 theorem singleLeg_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) (x : F.Gen V)
-    (z : Cech.cechTerm x.elts (R.obj V) n) :
+    (z : Root.Cech.cechTerm x.elts (R.obj V) n) :
     (((cechDiagram F W).map (homOfLE (map_single a x).ge)).f n).hom
         (((singleLeg (Gen.map a x)).f n).hom
           (CechSemilinear.termMap (R.map a).hom x.elts (Gen.map a x).elts (fun _ => rfl) n z)) =
@@ -235,7 +235,7 @@ The two sides are legs of the colimit at the indices `{x|_W}` and `GenSet.map a 
 equal (`Stacks.CechFamilySystem.FamilySystem.map_single`), so they differ by a transition of the
 diagram, and the stage-level identity is `Stacks.CechFamilySystem.singleLeg_naturality`. -/
 theorem legAt_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) (x : F.Gen V)
-    (z : Cech.cechTerm x.elts (R.obj V) n) :
+    (z : Root.Cech.cechTerm x.elts (R.obj V) n) :
     (legAt n (Gen.map a x)).hom
         (CechSemilinear.termMap (R.map a).hom x.elts (Gen.map a x).elts (fun _ => rfl) n z) =
       (transportDesc F a n).hom ((legAt n x).hom z) :=
@@ -248,7 +248,7 @@ theorem legAt_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) (x : F.Gen V)
 map.** -/
 theorem legAt_mk_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) {r : ℕ} (f : Fin r → R.obj V)
     (f' : Fin r → R.obj W) (hf : ∀ i, (R.map a).hom (f i) = f' i) (mf : F.Mem f)
-    (mf' : F.Mem f') (z : Cech.cechTerm f (R.obj V) n) :
+    (mf' : F.Mem f') (z : Root.Cech.cechTerm f (R.obj V) n) :
     (legAt n (⟨r, f', mf'⟩ : F.Gen W)).hom (CechSemilinear.termMap (R.map a).hom f f' hf n z) =
       (transportDesc F a n).hom ((legAt n (⟨r, f, mf⟩ : F.Gen V)).hom z) := by
   obtain rfl : f' = fun i => (R.map a).hom (f i) := funext fun i => (hf i).symm
@@ -259,7 +259,7 @@ the restriction map.** -/
 theorem singleLeg_mk_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) {r : ℕ} (f : Fin r → R.obj V)
     (f' : Fin r → R.obj W) (hf : ∀ i, (R.map a).hom (f i) = f' i) (mf : F.Mem f)
     (mf' : F.Mem f') (h : single (⟨r, f', mf'⟩ : F.Gen W) ≤ GenSet.map a (single ⟨r, f, mf⟩))
-    (z : Cech.cechTerm f (R.obj V) n) :
+    (z : Root.Cech.cechTerm f (R.obj V) n) :
     (((cechDiagram F W).map (homOfLE h)).f n).hom
         (((singleLeg (⟨r, f', mf'⟩ : F.Gen W)).f n).hom
           (CechSemilinear.termMap (R.map a).hom f f' hf n z)) =
@@ -272,11 +272,11 @@ theorem singleLeg_mk_naturality (n : ℕ) {V W : Cᵒᵖ} (a : V ⟶ W) {r : ℕ
 theorem cechDiffTerm_hom (V : Cᵒᵖ) (n : ℕ) (S : F.GenSet V) :
     (cechDiffTerm F V n S).hom = Cech.cechD (fam S) (R.obj V) n :=
   congrArg ModuleCat.Hom.hom
-    (CochainComplex.of_d (fun p => ModuleCat.of (R.obj V) (Cech.cechTerm (fam S) (R.obj V) p))
+    (CochainComplex.of_d (fun p => ModuleCat.of (R.obj V) (Root.Cech.cechTerm (fam S) (R.obj V) p))
       (fun p => ModuleCat.ofHom (Cech.cechD (fam S) (R.obj V) p)) n)
 
 /-- **The leg commutes with the Čech differentials.** -/
-theorem legAt_comm (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Cech.cechTerm x.elts (R.obj V) n) :
+theorem legAt_comm (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Root.Cech.cechTerm x.elts (R.obj V) n) :
     (legAt (n + 1) x).hom (Cech.cechD x.elts (R.obj V) n z) =
       (diffDesc F V n).hom ((legAt n x).hom z) := by
   refine Eq.trans (congrArg
@@ -284,8 +284,8 @@ theorem legAt_comm (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Cech.cechTerm x.el
     (Cech.genTerm_comm x.elts (fam (single x)) (singleIdx x)
       (exists_dvd_fam_single x) (R.obj V) n z)) ?_
   refine Eq.trans (congrArg
-    (fun m : Cech.cechTerm (fam (single x)) (R.obj V) n →
-        Cech.cechTerm (fam (single x)) (R.obj V) (n + 1) =>
+    (fun m : Root.Cech.cechTerm (fam (single x)) (R.obj V) n →
+        Root.Cech.cechTerm (fam (single x)) (R.obj V) (n + 1) =>
       (colimit.ι (cechTermDiagram F V (n + 1)) (single x)).hom
         (m (Cech.genTerm x.elts (fam (single x)) (singleIdx x)
           (exists_dvd_fam_single x) (R.obj V) n z)))
@@ -297,14 +297,14 @@ theorem legAt_comm (n : ℕ) {V : Cᵒᵖ} (x : F.Gen V) (z : Cech.cechTerm x.el
       (exists_dvd_fam_single x) (R.obj V) n z)).symm
 
 /-- **The leg respects the degree-zero identification with the ring of sections.** -/
-theorem legAt_comp_augDesc {V : Cᵒᵖ} (x : F.Gen V) (z : Cech.cechTerm x.elts (R.obj V) 0) :
+theorem legAt_comp_augDesc {V : Cᵒᵖ} (x : F.Gen V) (z : Root.Cech.cechTerm x.elts (R.obj V) 0) :
     (augDesc F V).hom ((legAt 0 x).hom z) =
       LocalCohomology.cechTermZeroEquiv x.elts (ModuleCat.of (R.obj V) (R.obj V)) z :=
   (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (ι_augDesc F V (single x)))
       (Cech.genTerm x.elts (fam (single x)) (singleIdx x)
         (exists_dvd_fam_single x) (R.obj V) 0 z)).trans
     (congrArg
-      (fun m : (Cech.cechComplex x.elts (R.obj V)).X 0 ⟶
+      (fun m : (Root.Cech.cechComplex x.elts (R.obj V)).X 0 ⟶
           ModuleCat.of (R.obj V) (R.obj V) => m.hom z)
       (PairSite.cechZeroIso_cechGenMap x.elts (fam (single x))
         (singleIdx x) (exists_dvd_fam_single x)
@@ -344,14 +344,14 @@ theorem genOf_elts (V : Dᵒᵖ) : (genOf G F f hmem V).elts = f V := rfl
 /-- **The comparison over one object, degreewise**: the leg of the colimit over `G V` at the
 family `f|_V`. -/
 abbrev legApp (n : ℕ) (V : Dᵒᵖ) :
-    (Cech.cechComplex (f V) ((G.op ⋙ R).obj V)).X n ⟶
+    (Root.Cech.cechComplex (f V) ((G.op ⋙ R).obj V)).X n ⟶
       (colimit (cechTermDiagram F (G.op.obj V) n) : ModuleCat.{u} (R.obj (G.op.obj V))) :=
   legAt n (genOf G F f hmem V)
 
 include hf in
 /-- **The naturality of the comparison**, on elements. -/
 theorem legApp_naturality (n : ℕ) {V W : Dᵒᵖ} (a : V ⟶ W)
-    (x : Cech.cechTerm (f V) ((G.op ⋙ R).obj V) n) :
+    (x : Root.Cech.cechTerm (f V) ((G.op ⋙ R).obj V) n) :
     (legApp G F f hmem n W).hom
         (CechSemilinear.termMap ((G.op ⋙ R).map a).hom (f V) (f W) (hf a) n x) =
       (transportDesc F (G.op.map a) n).hom ((legApp G F f hmem n V).hom x) :=

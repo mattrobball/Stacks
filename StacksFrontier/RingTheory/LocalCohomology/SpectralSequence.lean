@@ -204,7 +204,7 @@ theorem exists_localCohomologySpectralSequence
     (HomotopyCategory.Plus.localizerMorphism_derives Gplus).hasPointwiseRightDerivedFunctor
   let : Gplus.HasRightDerivedFunctor W :=
     Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor Gplus W
-  have hFG : ∀ I : ModuleCat.{max u v} A, Injective I → G.rightAcyclic (F.obj I) := by
+  have hFG : ∀ I : ModuleCat.{max u v} A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)) := by
     intro I _
     let J : InjectiveObject (ModuleCat.{max u v} A) :=
       ⟨F.obj I, (Module.injective_iff_injective_object A _).1

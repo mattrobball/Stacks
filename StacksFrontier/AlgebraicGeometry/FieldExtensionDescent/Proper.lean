@@ -55,6 +55,7 @@ indexed by.
 * [Stacks Project, Tag 081F](https://stacks.math.columbia.edu/tag/081F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,29 +63,30 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FaithfullyFlat
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- Properness of a morphism to an affine scheme descends along the base change by a faithfully
 flat algebra: the spectrum of such an algebra is a surjective flat quasi-compact morphism, and
 properness descends along those. -/
 public theorem isProper_of_faithfullyFlat_baseChange
-    (h : IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
-    IsProper f :=
+    (h : AlgebraicGeometry.IsProper (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))))) :
+    AlgebraicGeometry.IsProper f :=
   have := isProper_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   MorphismProperty.of_pullback_snd_of_descendsAlong
-    (P := @IsProper) (Q := (@Surjective ⊓ @Flat) ⊓ @QuasiCompact)
+    (P := @AlgebraicGeometry.IsProper) (Q := (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat) ⊓ @AlgebraicGeometry.QuasiCompact)
     surjective_inf_flat_inf_quasiCompact_SpecMap_algebraMap h
 
 end FaithfullyFlat
 
 section FieldExtension
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **[Stacks Project, Tag 0BDF].** Let `k` be a field and `X` a scheme over `k`. If `X_K` is
 proper over `K` for some field extension `K/k`, then `X` is proper over `k`.
@@ -94,8 +96,8 @@ morphism and the statement is the descent of properness along one; that descent 
 [Stacks Project, Tag 02L1], of which the source says this lemma is a special case. -/
 @[stacks 0BDF]
 public theorem isProper_of_fieldExtension
-    (h : IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
-    IsProper f :=
+    (h : AlgebraicGeometry.IsProper (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    AlgebraicGeometry.IsProper f :=
   isProper_of_faithfullyFlat_baseChange f h
 
 end FieldExtension
@@ -103,3 +105,4 @@ end FieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

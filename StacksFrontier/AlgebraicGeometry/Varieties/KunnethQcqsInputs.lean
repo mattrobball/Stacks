@@ -41,7 +41,8 @@ an isomorphism:
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Deformation.Artin.SectionsSheaf Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
@@ -49,8 +50,9 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.KunnethQcqs
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Y.Modules)
+variable {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Y.Modules)
 
 /-- The functor `G ⊗_k - : Mod(k) ⥤ Mod(𝒪_Y)` is additive. -/
 instance : (tensorSheafFunctor g G).Additive := additive_tensorSheafFunctor g G
@@ -69,10 +71,10 @@ instance : PreservesFiniteColimits (tensorSheafFunctor g G) :=
 /-- **`Hᵇ(Y, G ⊗_k -)` is `k`-linear on scalars**: multiplication by `c ∈ k` on `V` induces
 multiplication by `c` on `Hᵇ(Y, G ⊗_k V)`. -/
 theorem rightDerivedPlus_map_smul (b : ℤ) (c : k) :
-    ((sectionsOverBase g).rightDerivedPlus b).map
+    ((CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase g) b)).map
       ((tensorSheafFunctor g G).map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _ := by
   rcases lt_or_ge b 0 with hb | hb
-  · exact (Functor.isZero_rightDerivedPlus_of_neg _ _ b hb).eq_of_src _ _
+  · exact (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg _ _ b hb).eq_of_src _ _
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hb
   let := AlgebraicGeometry.Scheme.linearOfRingHom Y ↑(CommRingCat.of k) (baseHom g)
   have := linear_tensorSheafFunctor g G
@@ -88,8 +90,8 @@ theorem rightDerivedPlus_map_smul (b : ℤ) (c : k) :
 /-- `G ⊗_k - : Mod(k) ⥤ Mod(𝒪_Y)` commutes with all colimits: it is `M ↦ g^*M̃ ⊗ G`, a composite
 of three left adjoints. -/
 instance (J : Type u) [SmallCategory J] : PreservesColimitsOfShape J (tensorSheafFunctor g G) := by
-  have h₁ : PreservesColimitsOfShape J (tilde.functor (CommRingCat.of k)) :=
-    (tilde.adjunction (R := CommRingCat.of k)).leftAdjoint_preservesColimits
+  have h₁ : PreservesColimitsOfShape J (AlgebraicGeometry.tilde.functor (CommRingCat.of k)) :=
+    (AlgebraicGeometry.tilde.adjunction (R := CommRingCat.of k)).leftAdjoint_preservesColimits
       |>.preservesColimitsOfShape
   have h₂ : PreservesColimitsOfShape J
       (RingedSpaceModuleAdjunction.modulePullback g.toLRSHom.toShHom) :=
@@ -103,7 +105,7 @@ instance (J : Type u) [SmallCategory J] : PreservesColimitsOfShape J (tensorShea
 
 /-- The ring map `k → Γ(Y, 𝒪_Y)` along which `Γ(Y, -)` is made `k`-linear. -/
 private noncomputable abbrev baseRingHom :=
-  ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ g.appTop).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ g.appTop).hom
 
 private instance : (ModuleCat.restrictScalars.{u} (baseRingHom g)).PreservesHomology :=
   Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars _
@@ -114,14 +116,14 @@ variable [CompactSpace Y] [QuasiSeparatedSpace Y]
 [Stacks, Tag 01FF], for the `k`-linear spelling `RᵇE` of cohomology. -/
 theorem preservesColimitsOfShape_rightDerivedPlus_sectionsOverBase (b : ℕ) (I : Type u)
     [SmallCategory I] [IsFiltered I] :
-    PreservesColimitsOfShape I ((sectionsOverBase g).rightDerivedPlus (b : ℤ)) := by
+    PreservesColimitsOfShape I ((CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase g) (b : ℤ))) := by
   have : (ModuleCat.restrictScalars.{u} (baseRingHom g)).IsLeftAdjoint :=
     (ModuleCat.restrictCoextendScalarsAdj.{u, u, u} (baseRingHom g)).isLeftAdjoint
   have := preservesColimitsOfShape_rightDerived_moduleGlobalSections_of_isFiltered Y b I
   have h₃ : PreservesColimitsOfShape I
       ((moduleGlobalSections Y ⋙ ModuleCat.restrictScalars.{u} (baseRingHom g)).rightDerived b) :=
     preservesColimitsOfShape_of_natIso
-      (Functor.rightDerivedCompIso (moduleGlobalSections Y)
+      (CategoryTheory.Functor.rightDerivedCompIso (moduleGlobalSections Y)
         (ModuleCat.restrictScalars.{u} (baseRingHom g)) b).symm
   have h₄ : PreservesColimitsOfShape I ((sectionsOverBase g).rightDerived b) := h₃
   exact preservesColimitsOfShape_of_natIso (Stacks.DerivedIndexing.rightDerivedIso _ b)
@@ -130,7 +132,7 @@ theorem preservesColimitsOfShape_rightDerivedPlus_sectionsOverBase (b : ℕ) (I 
 theorem preservesColimitsOfShape_rightDerivedPlus (b : ℕ) (I : Type u) [SmallCategory I]
     [IsFiltered I] :
     PreservesColimitsOfShape I
-      (tensorSheafFunctor g G ⋙ (sectionsOverBase g).rightDerivedPlus (b : ℤ)) :=
+      (tensorSheafFunctor g G ⋙ (CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase g) (b : ℤ))) :=
   have := preservesColimitsOfShape_rightDerivedPlus_sectionsOverBase g b I
   inferInstance
 
@@ -139,13 +141,13 @@ omit [CompactSpace Y] [QuasiSeparatedSpace Y] in
 does, for the `k`-linear spelling `RᵇE` of cohomology. -/
 theorem isZero_rightDerivedPlus_of_isZero_hgroup (M : Y.Modules) (p : ℕ)
     (h : IsZero (Hgroup Y.ringCatSheaf ⊤ p M)) :
-    IsZero (((sectionsOverBase g).rightDerivedPlus (p : ℤ)).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase g) (p : ℤ))).obj M) := by
   have h₂ : IsZero
       (((moduleGlobalSections Y ⋙ ModuleCat.restrictScalars.{u} (baseRingHom g)).rightDerived p).obj
         M) :=
     ((ModuleCat.restrictScalars.{u} (baseRingHom g)).map_isZero
       (Stacks.Cohomology.Cech.isZero_rightDerived_evaluation_of_isZero_hgroup Y ⊤ M p h)).of_iso
-      ((Functor.rightDerivedCompIso (moduleGlobalSections Y)
+      ((CategoryTheory.Functor.rightDerivedCompIso (moduleGlobalSections Y)
         (ModuleCat.restrictScalars.{u} (baseRingHom g)) p).app M)
   exact h₂.of_iso ((Stacks.DerivedIndexing.rightDerivedIso (sectionsOverBase g) p).app M).symm
 
@@ -154,26 +156,26 @@ bounded**: it vanishes in negative degrees, and in all degrees beyond a bound de
 the scheme, [Stacks, Tag 071L]. -/
 theorem exists_isZero_rightDerivedPlus :
     ∃ I : Finset ℤ, ∀ (M : Y.Modules) [M.IsQuasicoherent] (q : ℤ), q ∉ I →
-      IsZero (((sectionsOverBase g).rightDerivedPlus q).obj M) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase g) q)).obj M) := by
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
     (fun U : Y.affineOpens => ((U : Y.Opens) : Set Y)) (fun U => (U : Y.Opens).is_open')
     (fun x _ => by
       obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.mp
         (show x ∈ ⨆ U : Y.affineOpens, (U : Y.Opens) by
-          rw [iSup_affineOpens_eq_top Y]
+          rw [AlgebraicGeometry.iSup_affineOpens_eq_top Y]
           trivial)
       exact Set.mem_iUnion.mpr ⟨U, hU⟩)
   let U : Fin t.card → Y.Opens := fun i ↦ ((t.equivFin.symm i : t) : Y.affineOpens)
-  have hU : ∀ i, IsAffineOpen (U i) := fun i ↦ ((t.equivFin.symm i : t) : Y.affineOpens).property
+  have hU : ∀ i, AlgebraicGeometry.IsAffineOpen (U i) := fun i ↦ ((t.equivFin.symm i : t) : Y.affineOpens).property
   have hcov : ⨆ i, U i = ⊤ := by
     refine top_unique fun x _ ↦ ?_
     obtain ⟨V, hVt, hxV⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ x))
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨t.equivFin ⟨V, hVt⟩, by simpa [U] using hxV⟩
-  refine ⟨Finset.Ico 0 (Y.coverDegreeBound U), fun M _ q hq ↦ ?_⟩
+  refine ⟨Finset.Ico 0 ((AlgebraicGeometry.Scheme.coverDegreeBound Y U)), fun M _ q hq ↦ ?_⟩
   rcases lt_or_ge q 0 with hneg | hnn
-  · exact Functor.isZero_rightDerivedPlus_of_neg _ _ q hneg
+  · exact CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg _ _ q hneg
   obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hnn
-  have hp : Y.coverDegreeBound U ≤ p := by
+  have hp : (AlgebraicGeometry.Scheme.coverDegreeBound Y U) ≤ p := by
     simp only [Finset.mem_Ico, not_and, not_lt] at hq
     exact_mod_cast hq hnn
   exact isZero_rightDerivedPlus_of_isZero_hgroup g M p
@@ -181,3 +183,4 @@ theorem exists_isZero_rightDerivedPlus :
       (fun i ↦ (hU i).isCompact) (fun i ↦ by have := hU i; infer_instance) p hp)
 
 end AlgebraicGeometry.KunnethQcqs
+end Stacks

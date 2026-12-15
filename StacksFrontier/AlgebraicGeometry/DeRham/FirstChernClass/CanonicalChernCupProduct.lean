@@ -96,25 +96,27 @@ source. Its filtration index and degree are `AlgebraicGeometry.SheafOfModules.cu
 * [Stacks Project, Tag 0FM4](https://stacks.math.columbia.edu/tag/0FM4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 attribute [local instance] abelianModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -521,3 +523,4 @@ end Classes
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

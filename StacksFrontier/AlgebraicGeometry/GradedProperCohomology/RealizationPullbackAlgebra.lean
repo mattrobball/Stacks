@@ -303,7 +303,7 @@ theorem algebraPullback_square :
     (TopCat.Sheaf.pullback CommRingCat.{u} g.base).map
         (Stacks.RelativeSpec.gradedAlgebraSheaf X A hc).hom ≫
       inverseImageToRealization g A hc =
-    inverseImageStructureMap g ≫ (pullbackRealization g A hc).hom :=
+    AlgebraicGeometry.inverseImageStructureMap g ≫ (pullbackRealization g A hc).hom :=
   Eq.trans ((Adjunction.homEquiv_naturality_left_symm _ _ _).symm.trans
       (congrArg ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.base).homEquiv
         X.sheaf (pullbackRealization g A hc).right).symm (structureMap_square g A hc)))

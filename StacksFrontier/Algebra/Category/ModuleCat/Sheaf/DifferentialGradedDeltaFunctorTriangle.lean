@@ -49,13 +49,15 @@ connecting morphism `δ = - p ∘ q⁻¹` of [Stacks, Tag 0FTB] is a morphism `F
 * [Stacks Project, Tag 0FT4](https://stacks.math.columbia.edu/tag/0FT4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -218,8 +220,8 @@ theorem shortExactδTranslate_naturality
 @[stacks 0FTB "the canonical delta-functor: the localization Mod(A, d) to D(A, d) carries the \
 natural structure of a delta-functor, with delta equal to -p after q inverse, unconditionally"]
 def deltaFunctorStructure :
-    (moduleToDerivedCategory.{u, v, w} A).DeltaFunctorStructure
-      (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A) where
+    (CategoryTheory.Functor.DeltaFunctorStructure (G := (moduleToDerivedCategory.{u, v, w} A))
+      (DifferentialGradedModule.{u, v, w} A) (derivedCategory.{u, v, w} A)) where
   δ hS := shortExactδTranslate hS
   distinguished hS := shortExactδTranslate_distinguished hS
   δ_naturality h₁ h₂ φ := shortExactδTranslate_naturality h₁ h₂ φ
@@ -227,3 +229,4 @@ def deltaFunctorStructure :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

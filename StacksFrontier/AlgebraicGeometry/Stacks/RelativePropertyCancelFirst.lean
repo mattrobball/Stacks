@@ -73,15 +73,17 @@ categories enter.
 * [Stacks Project, Tag 04XC](https://stacks.math.columbia.edu/tag/04XC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A condition of Stacks 04XB cancels the first factor of a composite.** Let `P`, `R₁` and
 `R₂` be properties of morphisms of algebraic spaces over `S` and suppose that `P` cancels against
@@ -104,7 +106,7 @@ theorem hasRelativeProperty_of_comp_of_spaceCancelFirst
     [R₂.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
     (hcancel : ∀ {A C D : AlgebraicSpaces B S hS} (a : A ⟶ C) (b : C ⟶ D),
       P (a ≫ b) → R₁ a → R₂ a → P b)
-    {𝒳 𝒳' 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒳' 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (i : 𝒳 ⟶ 𝒳') (q : 𝒳' ⟶ 𝒴)
     (hi : IsRepresentableByAlgebraicSpaces B S hS i.hom)
     (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom)
@@ -118,8 +120,8 @@ theorem hasRelativeProperty_of_comp_of_spaceCancelFirst
   -- the base change of `i` along the second projection of `Q`
   obtain ⟨E, hE, ⟨eE⟩⟩ :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS 𝒳 𝒳' Q.pt i Q.snd
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.snd i)
       hi ⟨F, hF, ⟨eF⟩⟩
   -- Stacks 04XC at `i`: the comparison of the two base changes has `R₁` and `R₂`
@@ -127,24 +129,25 @@ theorem hasRelativeProperty_of_comp_of_spaceCancelFirst
       [R.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
       (hR : HasRelativeProperty B S hS R i hi) =>
     prop_representingMap_of_hasRelativeProperty.{u, v} B S hS R i hi hR Q.pt Q.snd
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.snd i)
       E F hE hF eE eF
   -- Stacks 04XC at `i ≫ q`, read on the pasted rectangle
   have hPm := prop_representingMap_of_hasRelativeProperty.{u, v} B S hS P (i ≫ q) hiq hP 𝒵 g
-    (Q.pasteSnd (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i))
-    (Bicategory.isTwoFibreProduct_pasteSnd Q hQ
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (Q.pasteSnd (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd Q hQ
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.snd i))
     E G hE hG eE eG
-  rw [show (Q.pasteSnd (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  rw [show (Q.pasteSnd (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.snd i)).fst =
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i).fst ≫ Q.fst from
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd i).fst ≫ Q.fst from
     rfl, representingMap_comp B S hS E F G eE eF eG _ Q.fst] at hPm
   exact hcancel _ _ hPm (hRm R₁ hR₁) (hRm R₂ hR₂)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -31,8 +31,8 @@ left-hand horizontal arrow of the diagram of [Stacks, Tag 01M4] part (1)(f).
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.HomogeneousLocalization
 
 universe u v
 
@@ -43,8 +43,8 @@ variable (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜] {f : A} {d : ℕ}
 public theorem algebraMap_mem_twistAway (hf : f ∈ 𝒜 d) {i : ℕ} {a : A} (ha : a ∈ 𝒜 i) :
     algebraMap A (Localization.Away f) a ∈ twistAway 𝒜 f d (i : ℤ) := by
   refine (mem_twistAway_iff_exists 𝒜 hf (i : ℤ) _).mpr ⟨0, a, ?_, ?_⟩
-  · rw [Nat.zero_mul, Nat.cast_zero, zero_add, integerGrading_natCast]
-    exact (mem_homogeneousSubmodule (S := A) 𝒜 i a).mpr ha
+  · rw [Nat.zero_mul, Nat.cast_zero, zero_add, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
+    exact (AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule (S := A) 𝒜 i a).mpr ha
   · rw [← Localization.mk_one_eq_algebraMap]
     congr 1
     exact Subtype.ext (pow_zero f).symm

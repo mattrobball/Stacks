@@ -61,15 +61,17 @@ isomorphisms is stated as the existence statement
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -166,13 +168,13 @@ theorem memberPerMemberIso_hom_val_app (i : I)
 include β hmap in
 /-- The étale restriction of `M` to each member is quasi-coherent. -/
 theorem isQuasicoherentOnSite_etaleModulePullback_of_memberPerMemberIso (i : I) :
-    ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS (f i) (hf i)).obj M)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (memberPerMemberIso B S hS Yi f hf D N hobj M β hmap i).symm (D.quasicoherent i)
 
 include β hmap in
 /-- The `𝒪_X`-module `M` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_of_memberPerMemberIso : M.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_of_memberPerMemberIso : (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_forall_etaleModulePullback B S hS Yi f hf M fun i =>
     isQuasicoherentOnSite_etaleModulePullback_of_memberPerMemberIso
       B S hS Yi f hf D N hobj M β hmap i
@@ -280,7 +282,7 @@ theorem exists_memberPerMemberIso :
 include β in
 /-- An `𝒪_X`-module whose restriction to the site of the charts of the members is isomorphic to
 the sheaf of modules of a descent datum is quasi-coherent. -/
-theorem isQuasicoherentOnSite_of_memberDatumSheaf_iso : M.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_of_memberDatumSheaf_iso : (SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_memberPerMemberIso B S hS Yi f hf D
     (memberSheafOfLaws B S hS Yi f hf hL hM hsh)
     (memberDatumSheaf_obj B S hS Yi f hf D hL hM hsh) M β
@@ -291,3 +293,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

@@ -83,6 +83,7 @@ general `X` needs, beyond that, the gluing over an affine cover.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -90,6 +91,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
@@ -141,3 +143,4 @@ def uniqueHomToSeminormalization_of_ind
 end AlgebraicGeometry
 
 end
+end Stacks

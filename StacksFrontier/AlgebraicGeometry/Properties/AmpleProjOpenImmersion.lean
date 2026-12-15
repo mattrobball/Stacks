@@ -69,7 +69,7 @@ and the ampleness theory uses the other one.
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.CommonDegreeTwist
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -158,8 +158,8 @@ private theorem nonempty_tensorPowModule_iso_aux : ∀ k : ℕ,
             ((k + 1 : ℕ) : ℤ) 1).symm ≪≫
           tensorModulesMapIso Y.toScheme e one ≪≫
           (pullbackTensorModulesIso Y.ι
-            (twistingSheaf 𝒮 ((C.degree : ℤ) * ((k + 1 : ℕ) : ℤ)))
-            (twistingSheaf 𝒮 ((C.degree : ℤ) * 1))).symm ≪≫
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((C.degree : ℤ) * ((k + 1 : ℕ) : ℤ)))
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((C.degree : ℤ) * 1))).symm ≪≫
           @asIso _ _ _ _ _ hmul ≪≫ tw (by push_cast; ring)⟩
 
 /-- The `n`-th tensor power of `𝒪_Y(d)` is `𝒪_Y(nd)`, for `n ≥ 1`. -/
@@ -196,10 +196,10 @@ noncomputable def opensRangeTwistIso {X : Scheme.{u}} (j : X ⟶ AlgebraicGeomet
     [IsOpenImmersion j] (c : ℤ) :
     (modulePullback (Scheme.Hom.isoOpensRange j).hom.toLRSHom.toShHom).obj
         (restrictedTwist 𝒮 j.opensRange c) ≅
-      (modulePullback j.toLRSHom.toShHom).obj (twistingSheaf 𝒮 c) :=
+      (modulePullback j.toLRSHom.toShHom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c) :=
   (Scheme.Modules.pullbackComp (Scheme.Hom.isoOpensRange j).hom j.opensRange.ι).app
-      (twistingSheaf 𝒮 c) ≪≫
-    (Scheme.Modules.pullbackCongr (Scheme.Hom.isoOpensRange_hom_ι j)).app (twistingSheaf 𝒮 c)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c) ≪≫
+    (Scheme.Modules.pullbackCongr (Scheme.Hom.isoOpensRange_hom_ι j)).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c)
 
 /-- **Stacks Project, Tag 01Q2.** Let `X` be a quasi-compact scheme and `S` a graded ring, and
 assume there is an open immersion `j : X ⟶ Proj(S)`. Then `j^* 𝒪(d)` is an invertible ample
@@ -208,8 +208,8 @@ assume there is an open immersion `j : X ⟶ Proj(S)`. Then `j^* 𝒪(d)` is an 
 theorem exists_isAmple_pullback_twistingSheaf {X : Scheme.{u}} [CompactSpace X]
     (j : X ⟶ AlgebraicGeometry.Proj 𝒮) [IsOpenImmersion j] :
     ∃ d : ℕ, 0 < d ∧ ∃ h : IsInvertibleModule X
-        ((modulePullback j.toLRSHom.toShHom).obj (twistingSheaf 𝒮 (d : ℤ))),
-      @IsAmple X ((modulePullback j.toLRSHom.toShHom).obj (twistingSheaf 𝒮 (d : ℤ))) h := by
+        ((modulePullback j.toLRSHom.toShHom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ))),
+      @IsAmple X ((modulePullback j.toLRSHom.toShHom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (d : ℤ))) h := by
   classical
   have hcompact : IsCompact (j.opensRange : Set (AlgebraicGeometry.Proj 𝒮)) := by
     rw [← Scheme.Hom.image_top_eq_opensRange j]
@@ -232,7 +232,7 @@ theorem exists_isAmple_pullback_twistingSheaf {X : Scheme.{u}} [CompactSpace X]
       (restrictedTwist 𝒮 j.opensRange (C.degree : ℤ)) hAmpleY
       (Or.inr (Or.inl ⟨‹CompactSpace X›, inferInstance⟩))
   have hinvX : IsInvertibleModule X
-      ((modulePullback j.toLRSHom.toShHom).obj (twistingSheaf 𝒮 (C.degree : ℤ))) :=
+      ((modulePullback j.toLRSHom.toShHom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (C.degree : ℤ))) :=
     isInvertibleModule_of_iso (opensRangeTwistIso 𝒮 j (C.degree : ℤ))
   exact ⟨C.degree, C.degree_pos, hinvX,
     (isAmple_congr _ _ (opensRangeTwistIso 𝒮 j (C.degree : ℤ))).mp hAmpleX⟩

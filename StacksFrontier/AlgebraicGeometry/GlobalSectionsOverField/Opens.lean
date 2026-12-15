@@ -53,26 +53,28 @@ factorisation of `⊤ ⊓ W i ⟶ ⊤` through `W i`, which is
 `Stacks.Tag01VSPullbackTensor.presheaf_map_map`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Tag01VSPullbackTensor
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules)
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules)
 
 /-- The ring map making `Γ(X, U)` an algebra over the ground field. -/
 abbrev sectionsScalars (U : X.Opens) : CommRingCat.of k ⟶ Γ(X, U) :=
-  (Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top
 
 /-- **The sections of `F` over `U`, as a vector space over the ground field.** -/
 def sectionsOverField (U : X.Opens) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).obj
-    ((SheafOfModules.evaluation X.ringCatSheaf (op U)).obj F)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U le_top).hom).obj
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U)).obj F)
 
 /-- Over `⊤` the sections as a `k`-vector space are
 `AlgebraicGeometry.globalSectionsOverField`. -/
@@ -83,7 +85,7 @@ followed by restriction is `k ⟶ Γ(X, V)`. -/
 theorem sectionsScalars_restrict {U V : X.Opens} (hVU : V ≤ U) (c : k) :
     X.presheaf.map (homOfLE hVU).op (sectionsScalars k f U c) = sectionsScalars k f V c := by
   have h2 : f.appLE ⊤ U le_top ≫ X.presheaf.map (homOfLE hVU).op = f.appLE ⊤ V le_top :=
-    Scheme.Hom.appLE_map f le_top (homOfLE hVU).op
+    AlgebraicGeometry.Scheme.Hom.appLE_map f le_top (homOfLE hVU).op
   have key : sectionsScalars k f U ≫ X.presheaf.map (homOfLE hVU).op = sectionsScalars k f V := by
     rw [sectionsScalars, Category.assoc, h2]
   exact (ConcreteCategory.comp_apply (sectionsScalars k f U)
@@ -95,7 +97,7 @@ def sectionsOverFieldRestrict {U V : X.Opens} (hVU : V ≤ U) :
   toFun s := F.presheaf.map (homOfLE hVU).op s
   map_add' s s' := map_add _ s s'
   map_smul' c s :=
-    (Scheme.Modules.map_smul (M := F) (homOfLE hVU) (sectionsScalars k f U c) s).trans
+    (AlgebraicGeometry.Scheme.Modules.map_smul (M := F) (homOfLE hVU) (sectionsScalars k f U c) s).trans
       (congrArg (fun r => r • F.presheaf.map (homOfLE hVU).op s)
         (sectionsScalars_restrict k f hVU c))
 
@@ -119,3 +121,4 @@ theorem eq_zero_of_sectionsOverFieldRestrict_eq_zero {ι : Type*} {W : ι → X.
 end AlgebraicGeometry
 
 end
+end Stacks

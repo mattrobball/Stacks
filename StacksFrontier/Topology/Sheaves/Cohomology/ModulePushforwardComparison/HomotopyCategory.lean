@@ -55,13 +55,13 @@ expensive definitional check happens once per declaration rather than once per c
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -83,21 +83,21 @@ cochain complex: the inverse of the composite of
 `CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q`, factor by factor in the opposite
 order.  This is the companion over `DerivedCategory.Q` of
 `CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh`. -/
-theorem mapDerivedCategoryCompIso_inv_app_Q (e : F ⋙ G ≅ H) (K : CochainComplex C₁ ℤ) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.app (DerivedCategory.Q.obj K) =
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Q (e : F ⋙ G ≅ H) (K : CochainComplex C₁ ℤ) :
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.app (DerivedCategory.Q.obj K) =
       H.mapDerivedCategoryFactors.hom.app K ≫
         DerivedCategory.Q.map
             ((Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)).inv.app K) ≫
           G.mapDerivedCategoryFactors.inv.app
               ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
             G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.inv.app K) := by
-  have hiso : (Functor.mapDerivedCategoryCompIsoOfCompIso e).app (DerivedCategory.Q.obj K) =
+  have hiso : (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).app (DerivedCategory.Q.obj K) =
       G.mapDerivedCategory.mapIso (F.mapDerivedCategoryFactors.app K) ≪≫
         G.mapDerivedCategoryFactors.app ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≪≫
           DerivedCategory.Q.mapIso
               ((Functor.mapHomologicalComplexCompIso e (ComplexShape.up ℤ)).app K) ≪≫
             (H.mapDerivedCategoryFactors.app K).symm :=
-    Iso.ext (Functor.mapDerivedCategoryCompIso_hom_app_Q e K)
+    Iso.ext (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q e K)
   refine (congrArg Iso.inv hiso).trans ?_
   exact (Category.assoc _ _ _).trans (Category.assoc _ _ _)
 
@@ -153,9 +153,9 @@ private def compIsoBuild :
         (_root_.SheafOfModules.toSheaf (structureSheafRing Y)).mapDerivedCategory ≅
       (_root_.SheafOfModules.toSheaf (structureSheafRing X)).mapDerivedCategory ⋙
         (abelianPushforward f).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (modulePushforward f ⋙ _root_.SheafOfModules.toSheaf (structureSheafRing Y))) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (modulePushforwardCompToSheafIso f).symm).symm
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (modulePushforwardCompToSheafIso f).symm).symm
 
 omit [PreservesFiniteLimits (modulePushforward f)] [PreservesFiniteColimits (modulePushforward f)]
   [PreservesFiniteColimits (abelianPushforward f)] in
@@ -208,7 +208,7 @@ private lemma compIsoBuild_fac
           (_root_.SheafOfModules.toSheaf (structureSheafRing Y)).mapDerivedCategoryFactors.hom.app
             (((modulePushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) := by
   simp only [compIsoBuild, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc,
-    Functor.mapDerivedCategoryCompIso_hom_app_Q, Functor.mapDerivedCategoryCompIso_inv_app_Q]
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q, CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Q]
   refine chain_cancel _ _ _ _ _ ?_ _ _ _ _ ?_ _ ?_ _ ?_
   · exact Iso.inv_hom_id_app _ _
   · exact ((abelianPushforward f).mapDerivedCategory.mapIso
@@ -255,8 +255,8 @@ private lemma compIsoBuild_fach
             (structureSheafRing Y)).mapDerivedCategoryFactorsh.hom.app
             (((modulePushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj J)) := by
   simp only [compIsoBuild, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc,
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh,
-    Functor.mapDerivedCategoryCompIso_inv_app_Qh]
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh,
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh]
   refine chain_cancel _ _ _ _ _ ?_ _ _ _ _ ?_ _ ?_ _ ?_
   · exact Iso.inv_hom_id_app _ _
   · exact ((abelianPushforward f).mapDerivedCategory.mapIso

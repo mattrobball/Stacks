@@ -46,17 +46,19 @@ so the condition is flatness over `X'`, as in the scheme case Stacks 08KU.
 * `AlgebraicGeometry.Space.PushoutModules.isEquivalence_flatRestrictionFunctor`: **Stacks 08KV.**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base changes of the source charts of affine chart diagrams cover -/
 
@@ -64,14 +66,14 @@ namespace AlgebraicGeometry.Space
 representable `v : Z ⟶ X` and any `g : X ⟶ Y`, the charts `W ×_X Z`, `W` running over the affine
 source charts of affine chart diagrams over `g`, cover the final object of the small étale site
 of `Z`. -/
-theorem coversTop_smallBaseChange_affineChartDiagram {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem coversTop_smallBaseChange_affineChartDiagram {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS} (g : X ⟶ Y) (v : Z ⟶ X)
     (hv : yoneda.relativelyRepresentable v.hom) :
     (SmallEtale.topology B S hS Z.obj).CoversTop
-      (fun W : {W : SmallEtale B S hS X.obj // IsAffine (chartScheme W) ∧
-          ∃ d : ChartDiagram B S hS X.obj Y.obj g.hom, d.U = W ∧ IsAffine (chartScheme d.V)} =>
+      (fun W : {W : SmallEtale B S hS X.obj // AlgebraicGeometry.IsAffine (chartScheme W) ∧
+          ∃ d : ChartDiagram B S hS X.obj Y.obj g.hom, d.U = W ∧ AlgebraicGeometry.IsAffine (chartScheme d.V)} =>
         (smallBaseChange B S hS v hv).obj W.val) :=
-  GrothendieckTopology.coversTop_obj_subtype (smallBaseChange B S hS v hv)
+  CategoryTheory.GrothendieckTopology.coversTop_obj_subtype (smallBaseChange B S hS v hv)
     (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Z.obj)
     (coversTop_smallBaseChange_obj B S hS v hv) _ fun U =>
       ⟨_, generate_affineChartDiagram_mem_topology B S hS g (fun _ => True) (fun _ _ => trivial) U,
@@ -82,12 +84,12 @@ theorem coversTop_smallBaseChange_affineChartDiagram {B : BigFppfSite.{u}} {S : 
 namespace PushoutModules
 
 /-- The quasi-coherent `𝒪_{V'}`-modules flat over `Y'`, for a morphism `g : V' ⟶ Y'`. -/
-def FlatQuasicoherentOver {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def FlatQuasicoherentOver {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {V' Y' : AlgebraicSpaces B S hS} (g : V' ⟶ Y') :
     ObjectProperty (Modules.{u, u} B S hS V'.obj V'.property) :=
-  fun M => M.IsQuasicoherentOnSite ∧ IsFlatOver B S hS V'.property g.hom M
+  fun M => (SheafOfModules.IsQuasicoherentOnSite M) ∧ IsFlatOver B S hS V'.property g.hom M
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
     {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f)
     (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
@@ -97,18 +99,18 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The triples of Stacks 08KV: a quasi-coherent `𝒪_V`-module flat over `Y`, a quasi-coherent
 `𝒪_{U'}`-module flat over `X'` and an isomorphism of their pullbacks to `U`. -/
-def FlatQuasicoherentTriple : ObjectProperty (TripleGluing.Triple
+def FlatQuasicoherentTriple : ObjectProperty (CategoryTheory.TripleGluing.Triple
     (modulePullback B S hS (commonToTarget i f g))
     (modulePullback B S hS (commonToAmbient i f g))) :=
-  fun T => T.target.IsQuasicoherentOnSite ∧
+  fun T => (SheafOfModules.IsQuasicoherentOnSite T.target) ∧
     IsFlatOver B S hS (targetSpace i f g).property (pullback.fst (pushout.inr i f) g).hom T.target ∧
-    T.ambient.IsQuasicoherentOnSite ∧
+    (SheafOfModules.IsQuasicoherentOnSite T.ambient) ∧
     IsFlatOver B S hS (ambientSpace i f g).property (pullback.fst (pushout.inl i f) g).hom T.ambient
 
 /-- The restriction of a quasi-coherent module flat over `Y'` is a triple of the tag. -/
 theorem flatQuasicoherentTriple_restrict (M : Modules.{u, u} B S hS V'.obj V'.property)
     (hM : FlatQuasicoherentOver g M) :
-    FlatQuasicoherentTriple i f g ((TripleGluing.restrictFunctor
+    FlatQuasicoherentTriple i f g ((CategoryTheory.TripleGluing.restrictFunctor
       (squareOverlap (commonToTarget i f g) (targetRestriction i f g) (commonToAmbient i f g)
       (ambientRestriction i f g) (commonToAmbient_comp_eq i f g))).obj M) := by
   have hq := hM.1
@@ -132,12 +134,12 @@ theorem isAffineHom_commonTargetComp :
 /-- The base changes of an affine chart `d.U` along the three affine maps to `V'` are affine. -/
 private theorem isAffine_smallBaseChange_obj_triple (d : ChartDiagram B S hS V'.obj
     (pushout i f).obj
-    g.hom) (hU : IsAffine (chartScheme d.U)) :
-    IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_targetRestriction i f g hi hf)).obj
+    g.hom) (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) :
+    AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_targetRestriction i f g hi hf)).obj
       d.U)) ∧
-    IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_ambientRestriction i f g hi hf)).obj
+    AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_ambientRestriction i f g hi hf)).obj
       d.U)) ∧
-    IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_commonTargetComp i f g hi hf)).obj
+    AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS _ (rep_commonTargetComp i f g hi hf)).obj
       d.U)) :=
   ⟨isAffine_smallBaseChange_obj B S hS _ _ (isAffineHom_targetRestriction i f g hi hf) d.U hU,
     isAffine_smallBaseChange_obj B S hS _ _ (isAffineHom_ambientRestriction i f g hi hf) d.U hU,
@@ -147,10 +149,10 @@ private theorem isAffine_smallBaseChange_obj_triple (d : ChartDiagram B S hS V'.
 
 include hi hf in
 /-- **The glued module of a triple of the tag is quasi-coherent and flat over `Y'`.** -/
-theorem flatQuasicoherentOver_glue (T : TripleGluing.Triple
+theorem flatQuasicoherentOver_glue (T : CategoryTheory.TripleGluing.Triple
     (modulePullback B S hS (commonToTarget i f g)) (modulePullback B S hS (commonToAmbient i f g)))
     (hT : FlatQuasicoherentTriple i f g T) :
-    FlatQuasicoherentOver g ((TripleGluing.glueFunctor
+    FlatQuasicoherentOver g ((CategoryTheory.TripleGluing.glueFunctor
       (qV := modulePushforward B S hS (targetRestriction i f g))
       (qA := modulePushforward B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
@@ -189,7 +191,7 @@ include hi hf in
 /-- **The unit of the gluing adjunction is an isomorphism at a quasi-coherent module flat over
 `Y'`.** -/
 theorem isIso_unit_app (M : (FlatQuasicoherentOver g).FullSubcategory) :
-    IsIso ((TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
+    IsIso ((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
       (modulePullbackAdjunction B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
       (modulePullbackAdjunction B S hS (commonToAmbient i f g))
@@ -215,7 +217,7 @@ theorem isIso_unit_app (M : (FlatQuasicoherentOver g).FullSubcategory) :
 include hi hf in
 /-- **The counit of the gluing adjunction is an isomorphism at a triple of the tag.** -/
 theorem isIso_counit_app (T : (FlatQuasicoherentTriple i f g).FullSubcategory) :
-    IsIso ((TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
+    IsIso ((CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
       (modulePullbackAdjunction B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
       (modulePullbackAdjunction B S hS (commonToAmbient i f g))
@@ -228,7 +230,7 @@ theorem isIso_counit_app (T : (FlatQuasicoherentTriple i f g).FullSubcategory) :
   have hT : FlatQuasicoherentTriple i f g ((FlatQuasicoherentTriple i f g).ι.obj T) := T.property
   have hglue := (flatQuasicoherentOver_glue i f g hi hf
     ((FlatQuasicoherentTriple i f g).ι.obj T) hT).1
-  have : IsIso ((TripleGluing.adjunction
+  have : IsIso ((CategoryTheory.TripleGluing.adjunction
       (modulePullbackAdjunction B S hS (targetRestriction i f g))
       (modulePullbackAdjunction B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
@@ -259,7 +261,7 @@ theorem isIso_counit_app (T : (FlatQuasicoherentTriple i f g).FullSubcategory) :
       (rep_commonAmbientComp i f g hi hf) d.U ((FlatQuasicoherentTriple i f g).ι.obj T) hT.1
       hT.2.2.1 hWV hWU'
       hWU hglue hW (isMilnorCube_chart i f g hi hf d hW hV)
-  have : IsIso ((TripleGluing.adjunction
+  have : IsIso ((CategoryTheory.TripleGluing.adjunction
       (modulePullbackAdjunction B S hS (targetRestriction i f g))
       (modulePullbackAdjunction B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
@@ -290,7 +292,7 @@ theorem isIso_counit_app (T : (FlatQuasicoherentTriple i f g).FullSubcategory) :
       (rep_commonAmbientComp i f g hi hf) d.U ((FlatQuasicoherentTriple i f g).ι.obj T) hT.1
       hT.2.2.1 hWV hWU'
       hWU hglue hW (isMilnorCube_chart i f g hi hf d hW hV)
-  exact TripleGluing.isIso_of_isIso_components _
+  exact CategoryTheory.TripleGluing.isIso_of_isIso_components _
 
 /-! ### The equivalence -/
 
@@ -305,12 +307,12 @@ The functor is written out in the statement, as the lift to the two full subcate
 `AlgebraicGeometry.Space.PushoutModules.squareOverlap` of the two pullbacks to `U`. -/
 theorem isEquivalence_flatRestrictionFunctor_of_hasPushout :
     ((((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-    (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g) (targetRestriction i f g)
+    (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g) (targetRestriction i f g)
     (commonToAmbient i f g) (ambientRestriction i f g) (commonToAmbient_comp_eq i f g))))
       fun M => flatQuasicoherentTriple_restrict i f g M.obj M.property) :
       (FlatQuasicoherentOver g).FullSubcategory ⥤
         (FlatQuasicoherentTriple i f g).FullSubcategory)).IsEquivalence := by
-  refine (TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
+  refine (CategoryTheory.Adjunction.isEquivalence_of_restrictFullyFaithful (CategoryTheory.TripleGluing.adjunction (modulePullbackAdjunction B S hS (targetRestriction i f g))
       (modulePullbackAdjunction B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
       (modulePullbackAdjunction B S hS (commonToAmbient i f g))
@@ -319,10 +321,10 @@ theorem isEquivalence_flatRestrictionFunctor_of_hasPushout :
       (modulePushforwardCompIso B S hS (commonToTarget i f g) (targetRestriction i f g))
       (compTransport_eq_rightComparison (commonToTarget i f g) (targetRestriction i f g)
       (commonToAmbient i f g) (ambientRestriction i f g)
-      (commonToAmbient_comp_eq i f g))).isEquivalence_of_restrictFullyFaithful
+      (commonToAmbient_comp_eq i f g))))
     (FlatQuasicoherentOver g).fullyFaithfulι (FlatQuasicoherentTriple i f g).fullyFaithfulι
     (R := ((FlatQuasicoherentOver g).lift ((FlatQuasicoherentTriple i f g).ι ⋙
-    (TripleGluing.glueFunctor (qV := modulePushforward B S hS (targetRestriction i f g))
+    (CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS (targetRestriction i f g))
       (qA := modulePushforward B S hS (ambientRestriction i f g))
       (modulePullbackAdjunction B S hS (commonToTarget i f g))
       (modulePullbackAdjunction B S hS (commonToAmbient i f g))
@@ -362,7 +364,7 @@ theorem isEquivalence_flatRestrictionFunctor :
     letI := hasPushout_of_isThickeningHom_of_isAffineHom B S hS i f hi hf
     ∀ {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f),
       ((((FlatQuasicoherentTriple i f g).lift ((FlatQuasicoherentOver g).ι ⋙
-      (TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g) (targetRestriction i f g)
+      (CategoryTheory.TripleGluing.restrictFunctor (squareOverlap (commonToTarget i f g) (targetRestriction i f g)
       (commonToAmbient i f g) (ambientRestriction i f g) (commonToAmbient_comp_eq i f g))))
         fun M => flatQuasicoherentTriple_restrict i f g M.obj M.property) :
         (FlatQuasicoherentOver g).FullSubcategory ⥤
@@ -376,3 +378,4 @@ end PushoutModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

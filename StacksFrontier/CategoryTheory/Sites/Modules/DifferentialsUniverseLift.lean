@@ -40,7 +40,8 @@ the lifted presheaf of Kähler differentials, which corepresents derivations at 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v v₁ u u₁
 
@@ -62,7 +63,7 @@ abbrev sheafifiedDifferentials :
 module of differentials. -/
 abbrev uliftDifferentials :
     _root_.SheafOfModules.{max u u₁ v₁ v} (Stacks.SheafOfModules.Tensor.ringSheaf O₂) :=
-  _root_.SheafOfModules.uliftForPresentation.{u₁, v₁, u, u, max u₁ v₁ v}
+  SheafOfModules.uliftForPresentation.{u₁, v₁, u, u, max u₁ v₁ v}
     (sheafifiedDifferentials φ)
 
 /-- The sheafification map of the presheaf of Kähler differentials. -/
@@ -176,3 +177,4 @@ def moduleOfDifferentialsOfSiteIsoUlift :
     (uliftDifferentialsCorepresentableBy.{v} φ)
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

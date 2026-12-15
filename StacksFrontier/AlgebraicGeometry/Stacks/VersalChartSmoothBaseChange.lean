@@ -85,9 +85,10 @@ algebraic stack, and it is obtained from smoothness in the sense of Stacks 075U 
 * [Stacks Project, Tag 0DQZ](https://stacks.math.columbia.edu/tag/0DQZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
 
@@ -125,28 +126,28 @@ theorem locallyOfFiniteType_of_isSmooth_schemeStack (𝒳 : AlgebraicStacks.{u, 
 isomorphism presheaf of `𝒳` is locally of finite type over its base; this is **Stacks 04XR**
 transported along the isomorphism. -/
 theorem isLocallyOfFiniteType_of_iso_isomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
     ∀ (T : BigFppfOver B S hS) (a b : 𝒳.val.p.Fiber T)
       (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
       IsAlgebraicSpace B T.left.obj T.left.property G →
       Nonempty (G ⋙ uliftFunctor.{u, u} ≅
-        ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+        ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
           uliftFunctor.{u, u}) →
       Space.IsLocallyOfFiniteType B T.left.obj T.left.property
         (terminal.from G : G ⟶
           ⊤_ ((BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)) := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro T a b G _ ⟨e⟩
-  have hiso : G ≅ (Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b :=
+  have hiso : G ≅ (Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b) :=
     ((Functor.whiskeringRight _ _ _).obj uliftFunctor.{u, u}).preimageIso e
   exact (Space.isLocallyOfFiniteType_terminal_iff_of_iso B T.left.obj T.left.property hiso).mpr
     (isLocallyOfFiniteType_isomPresheaf.{u, w} B S hS 𝒳 h𝒳 T a b)
 
 /-- The inverse functor of an equivalence over the site transported along an equality of
 projections is the original one. -/
-theorem _root_.StacksRepresentableCFG.EquivalenceOver.ofEq_inv_functor {C : Type*} [Category C]
+theorem _root_.Stacks.StacksRepresentableCFG.EquivalenceOver.ofEq_inv_functor {C : Type*} [Category C]
     {D₁ D₂ : Type*} [Category D₁] [Category D₂] {p p' : D₁ ⥤ C} {q : D₂ ⥤ C} (h : p = p')
     (e : StacksRepresentableCFG.EquivalenceOver p q) : (e.ofEq h).inv.functor = e.inv.functor := by
   subst h
@@ -156,7 +157,7 @@ theorem _root_.StacksRepresentableCFG.EquivalenceOver.ofEq_inv_functor {C : Type
 structure morphism, read over the prescribed base. -/
 theorem sectionOfObj_sliceElementsEquivalenceOver {C : Type*} [Category C] {T : C}
     (o : Over T) {W : C} (h : o.left = W) :
-    PresheafOfCategories.sectionOfObj (PresheafOfCategories.sliceElementsEquivalenceOver T) o h =
+    CategoryTheory.PresheafOfCategories.sectionOfObj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T) o h =
       eqToHom h.symm ≫ o.hom := by
   subst h
   simp only [eqToHom_refl, Category.id_comp]
@@ -187,11 +188,11 @@ variable {P : BigFppfOver B S hS} {G : (BigFppfOver B P.left.obj P.left.property
 /-- A field-valued point of a presheaf on the big fppf site of `P`, read as a field-valued point of
 its lower-shriek extension to the big fppf site of `S`. -/
 def liftFieldValuedPoint (p : Space.FieldValuedPoint B P.left.obj P.left.property G) :
-    Space.FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G) where
+    Space.FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G) where
   carrier := p.carrier
   contained := p.contained
   toBase := p.toBase ≫ P.hom.hom
-  value := OverShriek.relocalizeMk P.hom G
+  value := CategoryTheory.OverShriek.relocalizeMk P.hom G
     (W := Opposite.op (Over.mk (⟨p.toBase ≫ P.hom.hom⟩ : B.obj p.contained ⟶ B.obj hS)))
     (⟨p.toBase⟩ : B.obj p.contained ⟶ P.left) p.value rfl
 
@@ -210,12 +211,12 @@ theorem dominates_liftFieldValuedPoint {p q : Space.FieldValuedPoint B P.left.ob
         q.value⟩ : Σ χ : B.obj p.contained ⟶ P.left, G.obj (Opposite.op (Over.mk χ))) =
     ⟨⟨p.toBase⟩, p.value⟩
   rw [← hf]
-  exact OverShriek.sigmaMk_eq G q.value _ f rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq G q.value _ f rfl
 
 /-- The lift of field-valued points, on points. -/
 noncomputable def liftPoints :
     Space.points B P.left.obj P.left.property G →
-      Space.points B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G) :=
+      Space.points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G) :=
   Quot.map (liftFieldValuedPoint B S hS) (fun _ _ ⟨r, h₁, h₂⟩ =>
     ⟨liftFieldValuedPoint B S hS r, dominates_liftFieldValuedPoint B S hS h₁,
       dominates_liftFieldValuedPoint B S hS h₂⟩)
@@ -228,7 +229,7 @@ theorem liftPoints_class (p : Space.FieldValuedPoint B P.left.obj P.left.propert
 /-- The lift of points is natural in the presheaf. -/
 theorem pointsMap_liftPoints {F : (BigFppfOver B P.left.obj P.left.property)ᵒᵖ ⥤ Type u} (ι : G ⟶ F)
     (g : Space.points B P.left.obj P.left.property G) :
-    Space.pointsMap B S hS _ ((OverShriek.relocalizePresheafFunctor P.hom).map ι)
+    Space.pointsMap B S hS _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι)
         (liftPoints B S hS g) =
       liftPoints B S hS (Space.pointsMap B P.left.obj P.left.property G ι g) := by
   induction g using Quot.inductionOn with
@@ -236,7 +237,7 @@ theorem pointsMap_liftPoints {F : (BigFppfOver B P.left.obj P.left.property)ᵒ�
 
 /-- A field-valued point of the lower-shriek extension, read over `P`. -/
 def descendFieldValuedPoint
-    (q : Space.FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
+    (q : Space.FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
     Space.FieldValuedPoint B P.left.obj P.left.property G where
   carrier := q.carrier
   contained := q.contained
@@ -246,7 +247,7 @@ def descendFieldValuedPoint
 /-- Descending a field-valued point of the lower-shriek extension and lifting it back gives the
 same point. -/
 theorem liftPoints_descend
-    (q : Space.FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
+    (q : Space.FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
     liftPoints B S hS ((descendFieldValuedPoint B S hS q).class B P.left.obj P.left.property G) =
       q.class B S hS _ := by
   rw [liftPoints_class]
@@ -261,7 +262,7 @@ theorem liftPoints_descend
           (𝟙 _ ≫ (⟨q.value.val.1.hom⟩ : B.obj q.contained ⟶ P.left))
         ⟶ Over.mk (⟨q.value.val.1.hom⟩ : B.obj q.contained ⟶ P.left)).op q.value.val.2⟩ :
       Σ χ : B.obj q.contained ⟶ P.left, G.obj (Opposite.op (Over.mk χ))) = q.value.val
-  exact OverShriek.sigmaMk_eq_self G q.value.val.2 _ rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq_self G q.value.val.2 _ rfl
 
 end LiftPoint
 
@@ -292,7 +293,7 @@ abbrev sliceToSchemeStack (P : BigFppfOver B S hS) :
 /-- `sliceToSchemeStack` is an equivalence. -/
 theorem isEquivalence_sliceToSchemeStack (P : BigFppfOver B S hS) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (sliceToSchemeStack.{u, w} B S hS P).hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (sliceToSchemeStack.{u, w} B S hS P).hom) :=
   (Over.iteratedSliceEquiv P).isEquivalence_inverse
 
 /-- The point `versalChartPoint` of `a`, as a 1-morphism of algebraic stacks out of the big fppf
@@ -331,7 +332,7 @@ abbrev objectStackMap : schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x) ⟶ �
   Bicategory.InducedBicategory.mkHom (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl))
 
 /-- The canonical 2-fibre product square of the chart and of `x`. -/
-abbrev versalChartSquare : Bicategory.TwoCommSq (versalChartSliceMap B S hS 𝒳 a) (objectStackMap B
+abbrev versalChartSquare : CategoryTheory.Bicategory.TwoCommSq (versalChartSliceMap B S hS 𝒳 a) (objectStackMap B
     S hS 𝒳 x) :=
   twoFibreProductSquareAlgebraicStacks B S hS (versalChartSliceMap B S hS 𝒳 a) (objectStackMap B S
       hS 𝒳 x)
@@ -342,7 +343,7 @@ variable (F : (BigFppfOver B P.left.obj P.left.property)ᵒᵖ ⥤ Type u)
 
 /-- The base change of `x` along the chart, read over `S`. -/
 abbrev versalChartBaseChange : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  (OverShriek.relocalizePresheafFunctor P.hom).obj F
+  (CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj F
 
 /-- The equivalence of the 2-fibre product with the category of elements of the base change. -/
 abbrev versalChartBaseChangeEquivalence :=
@@ -366,7 +367,7 @@ abbrev versalChartEquivMap : versalChartSpaceStack.{u, w} B S hS F hF ⟶ (versa
 /-- `versalChartEquivMap` is an equivalence. -/
 theorem isEquivalence_versalChartEquivMap :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.homFunctor (versalChartEquivMap B S hS 𝒳 a x F e hF).hom) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (versalChartEquivMap B S hS 𝒳 a x F e hF).hom) :=
   (versalChartBaseChangeEquivalence B S hS 𝒳 a x F e).isEquivalence_inv_functor
 
 /-- The projection of the base change of `x` along the chart to `(Sch/U)`. -/
@@ -382,7 +383,7 @@ theorem isSmooth_versalChartProj (ha : AlgebraicStacks.IsSmooth B S hS a) :
     (AlgebraicStacks.isSmooth_of_isEquivalence B S hS _
       (isEquivalence_versalChartEquivMap B S hS 𝒳 a x F e hF))
     (AlgebraicStacks.isSmooth_baseChange B S hS _ _ (versalChartSquare B S hS 𝒳 a x).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _))
       (isSmooth_versalChartSliceMap B S hS 𝒳 a ha))
 
@@ -401,7 +402,7 @@ abbrev versalChartProjMap : versalChartBaseChange B S hS F ⟶ yoneda.obj (𝒳.
   representingMap B S hS (versalChartSpaceStack.{u, w} B S hS F hF).val
     (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x)).val (versalChartBaseChange B S hS F)
     (yoneda.obj (𝒳.val.val.p.obj x)) (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x))
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x))
     (versalChartProj B S hS 𝒳 a x F e hF).hom
 
 /-- The projection of the base change to `U` is a smooth morphism of algebraic spaces. -/
@@ -428,13 +429,13 @@ theorem representingMap_versalChartEquivMap_fst :
         (StacksRepresentableCFG.EquivalenceOver.refl _) (schemeSliceEquivalenceOver B S hS P)
         (equivalenceOverInvMap B S hS (versalChartBaseChange B S hS F)
             (versalChartBaseChangeEquivalence B S hS 𝒳 a x F e) ≫
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
             (schemeSliceMap B S hS P (versalChartPoint B S hS 𝒳 a) (versalChartPoint_comp B S hS 𝒳
                 a))
             (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl))).fst) =
-      OverShriek.relocalizeToYoneda P.hom F := by
+      CategoryTheory.OverShriek.relocalizeToYoneda P.hom F := by
   refine (representingMap_comp B S hS (𝒜 := fibredCategory B S hS (versalChartBaseChange B S hS F))
-    (ℬ := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (ℬ := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
             (schemeSliceMap B S hS P (versalChartPoint B S hS 𝒳 a) (versalChartPoint_comp B S hS 𝒳
                 a))
             (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl))).pt)
@@ -443,7 +444,7 @@ theorem representingMap_versalChartEquivMap_fst :
     (versalChartBaseChangeEquivalence B S hS 𝒳 a x F e) (schemeSliceEquivalenceOver B S hS P) _
         _).trans ?_
   have h0 := representingMap_equivalenceOverInvMap B S hS
-    (𝒳 := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (𝒳 := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
             (schemeSliceMap B S hS P (versalChartPoint B S hS 𝒳 a) (versalChartPoint_comp B S hS 𝒳
                 a))
             (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl))).pt)
@@ -459,19 +460,19 @@ variable {G : (BigFppfOver B P.left.obj P.left.property)ᵒᵖ ⥤ Type u}
 /-- The 1-morphism to `(Sch/U)` from the algebraic stack of a space `G` over the chart mapping to
 the base change `F`. -/
 abbrev versalChartSubMap :
-    algebraicSpaceStack.{u, w} B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G)
+    algebraicSpaceStack.{u, w} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G)
         (Space.isAlgebraicSpace_relocalizePresheaf B S hS P G hG) ⟶
       schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x) :=
   algebraicSpaceStackMap.{u, w} B S hS (Space.isAlgebraicSpace_relocalizePresheaf B S hS P G hG)
       (Space.isAlgebraicSpace_relocalizePresheaf B S hS P F hF)
-      ((OverShriek.relocalizePresheafFunctor P.hom).map ι) ≫
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι) ≫
     versalChartProj B S hS 𝒳 a x F e hF
 
 /-- The lower-shriek extension of a smooth morphism of presheaves over `P` is smooth over `S`. -/
 theorem isSmooth_relocalizeMap_of_isSmooth {X Y : (BigFppfOver B P.left.obj
     P.left.property)ᵒᵖ ⥤ Type u}
     (k : X ⟶ Y) (hk : Space.IsSmooth B P.left.obj P.left.property k) :
-    Space.IsSmooth B S hS ((OverShriek.relocalizePresheafFunctor P.hom).map k) :=
+    Space.IsSmooth B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map k) :=
   (Space.holdsOnEveryEtaleChart_relocalizeMap_iff B P.left.obj S P.left.property hS P.hom _ k).2 hk
 
 /-- `versalChartSubMap` is smooth when `ι` is. -/
@@ -491,10 +492,10 @@ theorem isSmooth_versalChartSubMap_fst
       (algebraicSpaceStackMap.{u, w} B S hS (Space.isAlgebraicSpace_relocalizePresheaf B S hS P G
           hG)
           (Space.isAlgebraicSpace_relocalizePresheaf B S hS P F hF)
-          ((OverShriek.relocalizePresheafFunctor P.hom).map ι) ≫
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι) ≫
         versalChartEquivMap B S hS 𝒳 a x F e hF ≫ (versalChartSquare B S hS 𝒳 a x).fst) := by
   have hGs := Space.isAlgebraicSpace_relocalizePresheaf B S hS P G hG
-  have hh₀ : Space.IsSmooth B S hS (OverShriek.relocalizeToYoneda P.hom G) := by
+  have hh₀ : Space.IsSmooth B S hS (CategoryTheory.OverShriek.relocalizeToYoneda P.hom G) := by
     refine (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B P.left.obj S
         P.left.property hS P.hom
       _ G).2 ?_
@@ -507,15 +508,15 @@ theorem isSmooth_versalChartSubMap_fst
     (isAlgebraicSpace_yoneda B S hS P) (StacksRepresentableCFG.EquivalenceOver.refl _)
     (schemeSliceEquivalenceOver B S hS P) _).2 ?_
   have h1 := representingMap_comp B S hS
-    (𝒜 := fibredCategory B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G))
+    (𝒜 := fibredCategory B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G))
     (ℬ := fibredCategory B S hS (versalChartBaseChange B S hS F)) (𝒞 := schemeSlice B S hS P)
     _ (versalChartBaseChange B S hS F) (yoneda.obj P)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) (schemeSliceEquivalenceOver B S hS P)
-    (associatedMap B S hS ((OverShriek.relocalizePresheafFunctor P.hom).map ι)).val
+    (associatedMap B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι)).val
     (equivalenceOverInvMap B S hS (versalChartBaseChange B S hS F)
           (versalChartBaseChangeEquivalence B S hS 𝒳 a x F e) ≫
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (schemeSliceMap B S hS P (versalChartPoint B S hS 𝒳 a) (versalChartPoint_comp B S hS 𝒳 a))
           (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl))).fst)
   rw [representingMap_versalChartEquivMap_fst, representingMap_associatedMap,
@@ -576,7 +577,7 @@ set on which `x` is smooth, and it contains the image of every point of `G`. -/
 theorem exists_isOpen_isSmooth_versalChartSub (ha : AlgebraicStacks.IsSmooth B S hS a)
     (hι : Space.IsSmooth B P.left.obj P.left.property ι)
     (hιF : Space.IsSmooth B P.left.obj P.left.property (ι ≫ terminal.from F))
-    (g : Space.points B S hS ((OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
+    (g : Space.points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G)) :
     ∃ (Ω : Set (points B S hS (schemeFibredCategory B S hS (𝒳.val.val.p.obj x)).val
         (schemeFibredCategory B S hS (𝒳.val.val.p.obj x)).property))
       (hΩ : @IsOpen _ (pointTopology B S hS (schemeFibredCategory B S hS (𝒳.val.val.p.obj x))) Ω),
@@ -587,14 +588,14 @@ theorem exists_isOpen_isSmooth_versalChartSub (ha : AlgebraicStacks.IsSmooth B S
       (pointsHomeomorphScheme B S hS (𝒳.val.val.p.obj x)).symm
         (Space.pointsToScheme B S hS _ (Space.pointsMap B S hS _
           (versalChartProjMap B S hS 𝒳 a x F e hF)
-          (Space.pointsMap B S hS _ ((OverShriek.relocalizePresheafFunctor P.hom).map ι) g))) ∈ Ω
+          (Space.pointsMap B S hS _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι) g))) ∈ Ω
               := by
   have hc := isSmooth_versalChartSubMap B S hS 𝒳 a x F e hF hG ι ha hι
   refine ⟨_, isOpen_range_pointsMap_of_isSmooth B S hS _ hc,
     isSmooth_openImage_inclusion_comp B S hS _ _ hc
       (isSmooth_versalChartSubMap_comp B S hS 𝒳 a x F e hF hG ι ha hιF), ?_⟩
   let := pointTopology B S hS (schemeFibredCategory B S hS (𝒳.val.val.p.obj x))
-  let Gs := (OverShriek.relocalizePresheafFunctor P.hom).obj G
+  let Gs := (CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).obj G
   let Fs := versalChartBaseChange B S hS F
   refine ⟨spacePointMap B S hS Gs (fibredCategory B S hS Gs)
     (representingEquivalence B S hS Gs (fibredCategory B S hS Gs)
@@ -603,17 +604,17 @@ theorem exists_isOpen_isSmooth_versalChartSub (ha : AlgebraicStacks.IsSmooth B S
   have h1 := spacePointMap_representing_naturality B S hS Gs Fs (fibredCategory B S hS Gs)
     (fibredCategory B S hS Fs) (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (associatedMap B S hS ((OverShriek.relocalizePresheafFunctor P.hom).map ι)).val g
+    (associatedMap B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι)).val g
   rw [representingMap_associatedMap] at h1
   have h2 := spacePointMap_representing_naturality B S hS Fs
     (yoneda.obj (𝒳.val.val.p.obj x)) (fibredCategory B S hS Fs)
     (schemeFibredCategory B S hS (𝒳.val.val.p.obj x))
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (representedChart B S hS (𝒳.val.val.p.obj x)) (versalChartProj B S hS 𝒳 a x F e hF).hom
-    (Space.pointsMap B S hS Gs ((OverShriek.relocalizePresheafFunctor P.hom).map ι) g)
+    (Space.pointsMap B S hS Gs ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι) g)
   have h3 := pointsHomeomorphScheme_representedChartPointMap B S hS (𝒳.val.val.p.obj x)
     (Space.pointsMap B S hS Fs (versalChartProjMap B S hS 𝒳 a x F e hF)
-      (Space.pointsMap B S hS Gs ((OverShriek.relocalizePresheafFunctor P.hom).map ι) g))
+      (Space.pointsMap B S hS Gs ((CategoryTheory.OverShriek.relocalizePresheafFunctor P.hom).map ι) g))
   refine Eq.trans ?_ h3
   congr 1
   refine Eq.trans ?_ h2.symm
@@ -677,11 +678,11 @@ theorem descendFieldValuedPoint_lies_over
     (u₀ : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))
     (hq : Space.pointsToScheme B S hS _ (Space.pointsMap B S hS _
         (versalChartProjMap B S hS 𝒳 a x F e hF) (q.class B S hS _)) = u₀) :
-    letI : Category (TwoFibreProductOver (Over.map P.hom)
+    letI : Category (CategoryTheory.TwoFibreProductOver (Over.map P.hom)
       (Over.forget (𝒳.val.val.p.obj x)) 𝒳.val.val.p (versalChartPoint B S hS 𝒳 a)
-      (Functor.TwoYoneda.liftBased 𝒳.val.val.p
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x) ⟨x, rfl⟩).toFunctor) :=
-          TwoFibreProductOver.instCategory
+          CategoryTheory.TwoFibreProductOver.instCategory
     let Pz := e.inv.functor.obj ⟨(descendFieldValuedPoint B S hS q).siteObject,
       Discrete.mk (descendFieldValuedPoint B S hS q).value⟩
     ∃ hP : Pz.x = (descendFieldValuedPoint B S hS q).siteObject,
@@ -689,11 +690,11 @@ theorem descendFieldValuedPoint_lies_over
         ((B.inclusion.map (eqToHom (congrArg Over.left hP).symm))
           (IsLocalRing.closedPoint (descendFieldValuedPoint B S hS q).carrier)) = u₀ := by
   intro Pz
-  let : Category (TwoFibreProductOver (Over.map P.hom)
+  let : Category (CategoryTheory.TwoFibreProductOver (Over.map P.hom)
       (Over.forget (𝒳.val.val.p.obj x)) 𝒳.val.val.p (versalChartPoint B S hS 𝒳 a)
-      (Functor.TwoYoneda.liftBased 𝒳.val.val.p
+      (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (𝒳.val.val.p.obj x) ⟨x, rfl⟩).toFunctor) :=
-    TwoFibreProductOver.instCategory
+    CategoryTheory.TwoFibreProductOver.instCategory
   have hP : Pz.x = (descendFieldValuedPoint B S hS q).siteObject :=
     congrArg (fun G => G.obj ⟨(descendFieldValuedPoint B S hS q).siteObject,
       Discrete.mk (descendFieldValuedPoint B S hS q).value⟩) e.inv.w
@@ -707,10 +708,10 @@ theorem descendFieldValuedPoint_lies_over
     (fibredCategory B S hS (versalChartBaseChange B S hS F))
     (schemeFibredCategory B S hS (𝒳.val.val.p.obj x)) (versalChartBaseChange B S hS F)
     (yoneda.obj (𝒳.val.val.p.obj x)) (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x))
-    ⟨CatFiberedInGroupoids.homFunctor (versalChartProj B S hS 𝒳 a x F e hF).hom,
-      CatFiberedInGroupoids.homFunctor_comp_p (versalChartProj B S hS 𝒳 a x F e hF).hom⟩
-    (⟨q.siteObject, Discrete.mk q.value⟩ : (presheafOfCategories
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (𝒳.val.val.p.obj x))
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor (versalChartProj B S hS 𝒳 a x F e hF).hom,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (versalChartProj B S hS 𝒳 a x F e hF).hom⟩
+    (⟨q.siteObject, Discrete.mk q.value⟩ : (CategoryTheory.presheafOfCategories
       (versalChartBaseChange B S hS F ⋙ typeToCat)).obj) rfl
   have hm2 := hm.trans (sectionOfObj_sliceElementsEquivalenceOver _ _)
   have hq2 := (congrArg (fun (m : q.siteObject B S hS _ ⟶ 𝒳.val.val.p.obj x) =>
@@ -721,9 +722,9 @@ theorem descendFieldValuedPoint_lies_over
     fun a b => Deformation.Artin.subsingleton_spec_of_isArtinianRing q.carrier a b
   exact toScheme_map_apply_eq_of_eq B S hS (T := 𝒳.val.val.p.obj x) (W := q.siteObject B S hS _)
     (A := (Over.map P.hom).obj Pz.x) hOy
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p (versalChartProj B S hS 𝒳 a x F e
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (versalChartProj B S hS 𝒳 a x F e
         hF).hom)
-      (⟨q.siteObject, Discrete.mk q.value⟩ : (presheafOfCategories
+      (⟨q.siteObject, Discrete.mk q.value⟩ : (CategoryTheory.presheafOfCategories
         (versalChartBaseChange B S hS F ⋙ typeToCat)).obj))
     (Pz.hx.trans Pz.hy.symm) hsub _ _ hq2
 
@@ -909,3 +910,4 @@ theorem isVersalAt_iff_exists_isRelativelySmooth_restrict (D : VersalSituation.{
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

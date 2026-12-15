@@ -25,11 +25,13 @@ of `F`.
 * [Stacks Project, Tag 01PF](https://stacks.math.columbia.edu/tag/01PF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -37,7 +39,7 @@ universe u
 quasi-coherent module `F` is a colimit cocone, provided those submodules cover `F`, that is,
 provided their supremum in `Subobject F` is the top subobject. -/
 def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_iSup_eq_top
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (hiSup : (⨆ G : FiniteTypeQuasicoherentSubobject F, G.obj) = ⊤) :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone F) := by
   classical
@@ -80,3 +82,4 @@ def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_iSup_eq_top
 end AlgebraicGeometry
 
 end
+end Stacks

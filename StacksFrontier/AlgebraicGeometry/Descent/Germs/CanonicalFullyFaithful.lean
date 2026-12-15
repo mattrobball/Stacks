@@ -49,22 +49,24 @@ Full faithfulness is produced as `Nonempty _` rather than as data, matching
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- If the single morphism `f : X ⟶ S` is an fpqc covering of `S`, then the canonical descent
 datum functor `Over S ⥤ DescentDatum f` is fully faithful, so schemes over `S` form a full
 subcategory of the descent data relative to `f`. -/
 @[stacks 02W0 "in particular, for a covering by a single morphism", sga "1 VIII 5.2" "more general"]
 theorem canonicalFunctor_fullyFaithful_of_fpqc (f : X ⟶ S)
-    (hcover : Presieve.singleton f ∈ Scheme.fpqcPrecoverage.coverings S) :
+    (hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.coverings S) :
     Nonempty (canonicalFunctor f).FullyFaithful := by
   obtain ⟨hP⟩ := pullbackFunctor_fullyFaithful_of_fpqc
     (pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)) hcover
@@ -73,16 +75,16 @@ theorem canonicalFunctor_fullyFaithful_of_fpqc (f : X ⟶ S)
 /-- The canonical descent datum functor along a surjective flat quasi-compact morphism is fully
 faithful, such a morphism being an fpqc covering on its own. -/
 @[sga "3 IV 3.4"]
-theorem canonicalFunctor_fullyFaithful_of_flat_surjective_quasiCompact (f : X ⟶ S) [Flat f]
-    [Surjective f] [QuasiCompact f] :
+theorem canonicalFunctor_fullyFaithful_of_flat_surjective_quasiCompact (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] :
     Nonempty (canonicalFunctor f).FullyFaithful :=
-  canonicalFunctor_fullyFaithful_of_fpqc f (Scheme.Hom.singleton_mem_fpqcPrecoverage f)
+  canonicalFunctor_fullyFaithful_of_fpqc f (AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage f)
 
 /-- A morphism between the canonical descent data of two schemes over `S`, along a surjective
 flat quasi-compact morphism, is the canonical datum of exactly one morphism of schemes
 over `S`. -/
 theorem existsUnique_canonicalFunctor_map_eq (f : X ⟶ S)
-    [Flat f] [Surjective f] [QuasiCompact f] {W W' : Over S}
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (g : (canonicalFunctor f).obj W ⟶ (canonicalFunctor f).obj W') :
     ∃! h : W ⟶ W', (canonicalFunctor f).map h = g := by
   obtain ⟨hff⟩ := canonicalFunctor_fullyFaithful_of_flat_surjective_quasiCompact f
@@ -92,7 +94,7 @@ theorem existsUnique_canonicalFunctor_map_eq (f : X ⟶ S)
 /-- Two schemes over `S` whose canonical descent data along a surjective flat quasi-compact
 morphism are isomorphic are themselves isomorphic over `S`. -/
 theorem nonempty_iso_of_canonicalFunctor_iso (f : X ⟶ S)
-    [Flat f] [Surjective f] [QuasiCompact f] {W W' : Over S}
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] {W W' : Over S}
     (e : (canonicalFunctor f).obj W ≅ (canonicalFunctor f).obj W') : Nonempty (W ≅ W') :=
   (canonicalFunctor_fullyFaithful_of_flat_surjective_quasiCompact f).elim fun hff ↦
     ⟨hff.preimageIso e⟩
@@ -100,3 +102,4 @@ theorem nonempty_iso_of_canonicalFunctor_iso (f : X ⟶ S)
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

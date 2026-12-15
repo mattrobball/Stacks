@@ -44,6 +44,7 @@ shift being forced by `I ^ 0 = ⊤`, which is not a weak ideal of definition.
 * [Stacks Project, Tag 0AN6](https://stacks.math.columbia.edu/tag/0AN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -425,3 +426,4 @@ end CompletionOver
 end TopologicalRing
 
 end
+end Stacks

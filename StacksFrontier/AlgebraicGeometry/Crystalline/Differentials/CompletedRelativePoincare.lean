@@ -106,6 +106,7 @@ in the uncompleted identity.
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -115,7 +116,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe uA uB uW
 
@@ -145,12 +146,12 @@ are definitionally equal but reconciling their instance arguments runs past the 
 whereas here the equations are consumed by `subst` and the rewriting happens where every ring and
 every module is a variable and nothing can unfold. -/
 theorem mapAddHom_contraction_zero (d : X →+ Y) (h : Y →+ X) (q : X →+ X)
-    (D : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := R) p) Y)
-    (H : AdicCompletion (pAdicIdeal (A := R) p) Y →+ AdicCompletion (pAdicIdeal (A := R) p) X)
-    (Q : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := R) p) X)
+    (D : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y)
+    (H : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (Q : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
     (hD : D = mapAddHom p R R d) (hH : H = mapAddHom p R R h) (hQ : Q = mapAddHom p R R q)
     (hid : h.comp d + q = AddMonoidHom.id X) :
-    H.comp D + Q = AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := R) p) X) := by
+    H.comp D + Q = AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) := by
   subst hD hH hQ
   rw [← mapAddHom_comp p R R R d h, ← mapAddHom_add, hid, mapAddHom_id]
 
@@ -161,17 +162,17 @@ becomes the same identity between the completed maps.  See
 with an equation rather than a spelled-out completion. -/
 theorem mapAddHom_contraction (d₁ : X →+ Y) (h₁ : Y →+ X) (d₂ : Y →+ V) (h₂ : V →+ Y)
     (q : Y →+ Y)
-    (D₁ : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := R) p) Y)
-    (H₁ : AdicCompletion (pAdicIdeal (A := R) p) Y →+ AdicCompletion (pAdicIdeal (A := R) p) X)
-    (D₂ : AdicCompletion (pAdicIdeal (A := R) p) Y →+ AdicCompletion (pAdicIdeal (A := R) p) V)
-    (H₂ : AdicCompletion (pAdicIdeal (A := R) p) V →+ AdicCompletion (pAdicIdeal (A := R) p) Y)
-    (Q : AdicCompletion (pAdicIdeal (A := R) p) Y →+ AdicCompletion (pAdicIdeal (A := R) p) Y)
+    (D₁ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y)
+    (H₁ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (D₂ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) V)
+    (H₂ : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) V →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y)
+    (Q : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y)
     (hD₁ : D₁ = mapAddHom p R R d₁) (hH₁ : H₁ = mapAddHom p R R h₁)
     (hD₂ : D₂ = mapAddHom p R R d₂) (hH₂ : H₂ = mapAddHom p R R h₂)
     (hQ : Q = mapAddHom p R R q)
     (hid : d₁.comp h₁ + h₂.comp d₂ + q = AddMonoidHom.id Y) :
     D₁.comp H₁ + H₂.comp D₂ + Q =
-      AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := R) p) Y) := by
+      AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) := by
   subst hD₁ hH₁ hD₂ hH₂ hQ
   rw [← mapAddHom_comp p R R R h₁ d₁, ← mapAddHom_comp p R R R d₂ h₂,
     ← mapAddHom_add, ← mapAddHom_add, hid, mapAddHom_id]
@@ -188,11 +189,11 @@ target modules over two *different* base rings: `g ∘ f = id` becomes `G ∘ F 
 `Crystalline.PAdicCompletion.mapAddHom_contraction_zero`, the completed maps are variables
 with equations so that nothing has to unfold at the application site. -/
 theorem mapAddHom_retraction (f : U →+ X) (g : X →+ U)
-    (F : AdicCompletion (pAdicIdeal (A := S) p) U →+ AdicCompletion (pAdicIdeal (A := R) p) X)
-    (G : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) U)
+    (F : AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) U →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (G : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) U)
     (hF : F = mapAddHom p S R f) (hG : G = mapAddHom p R S g)
     (hid : g.comp f = AddMonoidHom.id U) :
-    G.comp F = AddMonoidHom.id (AdicCompletion (pAdicIdeal (A := S) p) U) := by
+    G.comp F = AddMonoidHom.id (AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) U) := by
   subst hF hG
   rw [← mapAddHom_comp p S R S f g, hid, mapAddHom_id]
 
@@ -209,10 +210,10 @@ columns being modules over two different base rings: `e' ∘ d = d' ∘ e` becom
 As in `Crystalline.PAdicCompletion.mapAddHom_contraction_zero`, the completed maps are variables
 with equations so that nothing has to unfold at the application site. -/
 theorem mapAddHom_comm_square (d : X →+ Y) (e : X →+ U) (e' : Y →+ V) (d' : U →+ V)
-    (D : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := R) p) Y)
-    (E : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) U)
-    (E' : AdicCompletion (pAdicIdeal (A := R) p) Y →+ AdicCompletion (pAdicIdeal (A := S) p) V)
-    (D' : AdicCompletion (pAdicIdeal (A := S) p) U →+ AdicCompletion (pAdicIdeal (A := S) p) V)
+    (D : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y)
+    (E : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) U)
+    (E' : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) V)
+    (D' : AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) U →+ AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) V)
     (hD : D = mapAddHom p R R d) (hE : E = mapAddHom p R S e)
     (hE' : E' = mapAddHom p R S e') (hD' : D' = mapAddHom p S S d')
     (hsq : e'.comp d = d'.comp e) :
@@ -228,19 +229,19 @@ variable (p : ℕ) (R : Type*) [CommRing R] (S : Type*) [CommRing S] (T : Type*)
   {X Y : Type*} [AddCommGroup X] [Module S X] [AddCommGroup Y] [Module T Y]
 
 /-- The `p`-adic completion of the identity ring map is the identity. -/
-theorem mapRingHom_id_apply (c : AdicCompletion (pAdicIdeal (A := R) p) R) :
+theorem mapRingHom_id_apply (c : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R) :
     mapRingHom p R R (RingHom.id R) c = c := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨r, hr⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (c.val n)
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (c.val n)
   rw [mapRingHom_val, ← hr, levelMap_mk]
   rfl
 
 /-- Scaling the class of an element of a module by the class of a scalar is the class of the
 scaled element, at one level of a `p`-adic filtration. -/
 theorem mk_smul_mk (n : ℕ) (s : S) (x : X) :
-    (Submodule.Quotient.mk s : S ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) •
-        (Submodule.Quotient.mk x : X ⧸ (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X)) =
+    (Submodule.Quotient.mk s : S ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S S)) •
+        (Submodule.Quotient.mk x : X ⧸ (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X)) =
       Submodule.Quotient.mk (s • x) :=
   rfl
 
@@ -261,15 +262,15 @@ structures Mathlib's `AdicCompletion` already carries and no restriction of scal
 installed before it can be stated. -/
 theorem mapAddHom_smul (f : R →+* S) (g : R →+* T) (u : X →+ Y)
     (hu : ∀ (r : R) (x : X), u (f r • x) = g r • u x)
-    (c : AdicCompletion (pAdicIdeal (A := R) p) R)
-    (z : AdicCompletion (pAdicIdeal (A := S) p) X) :
+    (c : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R)
+    (z : AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) X) :
     mapAddHom p S T u (mapRingHom p R S f c • z) =
       mapRingHom p R T g c • mapAddHom p S T u z := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨r, hr⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (c.val n)
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R R) (c.val n)
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X) (z.val n)
+    (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S X) (z.val n)
   have hcS : (mapRingHom p R S f c).val n = Submodule.Quotient.mk (f r) := by
     rw [mapRingHom_val, ← hr, levelMap_mk]; rfl
   have hcT : (mapRingHom p R T g c).val n = Submodule.Quotient.mk (g r) := by
@@ -291,14 +292,14 @@ theorem mapBilinear_comp_eq_zero {X Y Z V : Type*} [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module R Y] [AddCommGroup Z] [Module R Z] [AddCommGroup V] [Module R V]
     (bil : X →ₗ[R] Y →ₗ[R] Z) (f : X →+ X) (g : Y →+ Y) (h : Z →+ V)
     (hzero : ∀ (u : X) (v : Y), h (bil (f u) (g v)) = 0)
-    (x : AdicCompletion (pAdicIdeal (A := R) p) X)
-    (y : AdicCompletion (pAdicIdeal (A := R) p) Y) :
+    (x : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)
+    (y : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y) :
     mapAddHom p R R h (mapBilinear p R bil (mapAddHom p R R f x) (mapAddHom p R R g y)) = 0 := by
   refine AdicCompletion.ext fun k ↦ ?_
   obtain ⟨u, hu⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ k • ⊤ : Submodule R X) (x.val k)
+    (DividedPowers.pAdicIdeal (A := R) p ^ k • ⊤ : Submodule R X) (x.val k)
   obtain ⟨v, hv⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ k • ⊤ : Submodule R Y) (y.val k)
+    (DividedPowers.pAdicIdeal (A := R) p ^ k • ⊤ : Submodule R Y) (y.val k)
   rw [mapAddHom_val, mapBilinear_val, mapAddHom_val, mapAddHom_val, ← hu, ← hv, levelMap_mk,
     levelMap_mk, levelMapBilinear_mk_mk, levelMap_mk, hzero u v,
     AdicCompletion.val_zero_apply]
@@ -385,7 +386,7 @@ private theorem add_eq_id_iff {M : Type*} [AddCommGroup M] (a b : M →+ M) :
 moved to the left, which is what the completion functor can be applied to. -/
 theorem relativeFormsContraction_addHom_zero :
     (relativeFormsHomotopy A B W 0).toAddMonoidHom.comp
-          (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) 0) +
+          (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0) +
         (coefficientFormsMap A B W 0).toAddMonoidHom.comp
           (relativeFormsRetraction A B W 0).toAddMonoidHom =
       AddMonoidHom.id (dividedPowerPolynomialForms A B W 0) :=
@@ -396,11 +397,11 @@ theorem relativeFormsContraction_addHom_zero :
 `Crystalline.DividedPowerPolynomial.relativeFormsHomotopy_identity` with the subtraction moved to
 the left, which is what the completion functor can be applied to. -/
 theorem relativeFormsContraction_addHom (n : ℕ) :
-    (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
+    (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
             (relativeFormsHomotopy A B W n).toAddMonoidHom +
           (relativeFormsHomotopy A B W (n + 1)).toAddMonoidHom.comp
             (dividedPowerDeRhamHom
-              (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) +
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) +
         (coefficientFormsMap A B W (n + 1)).toAddMonoidHom.comp
           (relativeFormsRetraction A B W (n + 1)).toAddMonoidHom =
       AddMonoidHom.id (dividedPowerPolynomialForms A B W (n + 1)) :=
@@ -413,13 +414,13 @@ contraction identity at `d y`, where the second homotopy term dies because `d �
 theorem relativeFormsProjection_dividedPowerDeRham (m : ℕ)
     (y : dividedPowerPolynomialForms A B W m) :
     relativeFormsProjection A B W (m + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y -
-        dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y) =
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y -
+        dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m
           (relativeFormsHomotopy A B W m
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y)) := by
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y)) := by
   have H := relativeFormsHomotopy_identity A B W m
-    (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y)
+    (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y)
   rw [dividedPowerDeRham_dividedPowerDeRham, map_zero, add_zero] at H
   exact eq_sub_of_add_eq' (eq_sub_iff_add_eq.1 H)
 
@@ -427,15 +428,15 @@ theorem relativeFormsProjection_dividedPowerDeRham (m : ℕ)
 the degree-zero contraction identity. -/
 theorem dividedPowerDeRham_relativeFormsProjection_zero
     (y : dividedPowerPolynomialForms A B W 0) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0
         (relativeFormsProjection A B W 0 y) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0 y -
-        dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0 y -
+        dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0
           (relativeFormsHomotopy A B W 0
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0 y)) := by
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0 y)) := by
   have hP : relativeFormsProjection A B W 0 y =
       y - relativeFormsHomotopy A B W 0
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0 y) := by
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0 y) := by
     exact eq_sub_of_add_eq' (eq_sub_iff_add_eq.1 (relativeFormsHomotopy_identity_zero A B W y))
   rw [hP, dividedPowerDeRham_sub]
 
@@ -443,19 +444,19 @@ theorem dividedPowerDeRham_relativeFormsProjection_zero
 from the contraction identity at `y`, the term `d (d (h y))` dying because `d ∘ d = 0`. -/
 theorem dividedPowerDeRham_relativeFormsProjection_succ (k : ℕ)
     (y : dividedPowerPolynomialForms A B W (k + 1)) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1)
         (relativeFormsProjection A B W (k + 1) y) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y -
-        dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1)
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y -
+        dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1)
           (relativeFormsHomotopy A B W (k + 1)
             (dividedPowerDeRham
-              (setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y)) := by
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y)) := by
   have hP : relativeFormsProjection A B W (k + 1) y =
-      y - (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) k
+      y - (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) k
           (relativeFormsHomotopy A B W k y) +
         relativeFormsHomotopy A B W (k + 1)
           (dividedPowerDeRham
-            (setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y)) := by
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (k + 1) y)) := by
     exact eq_sub_of_add_eq' (eq_sub_iff_add_eq.1 (relativeFormsHomotopy_identity A B W k y))
   rw [hP, dividedPowerDeRham_sub, dividedPowerDeRham_add,
     dividedPowerDeRham_dividedPowerDeRham, zero_add]
@@ -464,12 +465,12 @@ theorem dividedPowerDeRham_relativeFormsProjection_succ (k : ℕ)
 computations have the same right-hand side. -/
 theorem dividedPowerDeRham_relativeFormsProjection (m : ℕ)
     (y : dividedPowerPolynomialForms A B W m) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m
         (relativeFormsProjection A B W m y) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y -
-        dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y -
+        dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m
           (relativeFormsHomotopy A B W m
-            (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y)) := by
+            (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y)) := by
   cases m with
   | zero => exact dividedPowerDeRham_relativeFormsProjection_zero A B W y
   | succ k => exact dividedPowerDeRham_relativeFormsProjection_succ A B W k y
@@ -485,7 +486,7 @@ maps of complexes, so the contraction identity is a homotopy equivalence in the 
 theorem relativeFormsRetraction_dividedPowerDeRham (m : ℕ)
     (y : dividedPowerPolynomialForms A B W m) :
     relativeFormsRetraction A B W (m + 1)
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) m y) =
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m y) =
       dividedPowerDeRham B.dividedPowers m (relativeFormsRetraction A B W m y) := by
   refine coefficientFormsMap_injective A B W (m + 1) ?_
   rw [← relativeFormsProjection_apply, coefficientFormsMap_dividedPowerDeRham,
@@ -496,7 +497,7 @@ theorem relativeFormsRetraction_dividedPowerDeRham (m : ℕ)
 the shape the completion consumes. -/
 theorem relativeFormsRetraction_comp_dividedPowerDeRhamHom (m : ℕ) :
     (relativeFormsRetraction A B W (m + 1)).toAddMonoidHom.comp
-        (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) m) =
+        (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m) =
       (dividedPowerDeRhamHom B.dividedPowers m).comp
         (relativeFormsRetraction A B W m).toAddMonoidHom :=
   AddMonoidHom.ext fun y ↦ relativeFormsRetraction_dividedPowerDeRham A B W m y
@@ -511,8 +512,8 @@ homotopy is `A`-linear and not `P`-linear, exactly as the de Rham differential i
 not. -/
 def completedRelativeFormsHomotopy (n : ℕ) :
     completedPolynomialForms A B W p (n + 1) →+ completedPolynomialForms A B W p n :=
-  PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (relativeFormsHomotopy A B W n).toAddMonoidHom
 
 /-- The completed homotopy, unfolded.  Stated as a lemma with every argument explicit so that it
@@ -520,8 +521,8 @@ can be rewritten with at no unification cost: `rw` against the definition itself
 the implicit ring and instance arguments and runs past the heartbeat limit. -/
 theorem completedRelativeFormsHomotopy_eq (n : ℕ) :
     completedRelativeFormsHomotopy A B W p n =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (relativeFormsHomotopy A B W n).toAddMonoidHom :=
   rfl
 
@@ -541,14 +542,14 @@ Source and target are modules over the two *different* rings `P` and `B`, which 
 completion along `(p)` is functorial for additive maps across different base rings. -/
 def completedRelativeFormsRetraction (n : ℕ) :
     completedPolynomialForms A B W p n →+ completedDividedPowerForms p A B.dividedPowers n :=
-  PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
+  PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
     (relativeFormsRetraction A B W n).toAddMonoidHom
 
 /-- The completed retraction, unfolded, with every argument explicit; see
 `Crystalline.DividedPowerPolynomial.completedRelativeFormsHomotopy_eq` for why this is a lemma. -/
 theorem completedRelativeFormsRetraction_eq (n : ℕ) :
     completedRelativeFormsRetraction A B W p n =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
         (relativeFormsRetraction A B W n).toAddMonoidHom :=
   rfl
 
@@ -571,7 +572,7 @@ abbrev completedCoefficientFormsMap (n : ℕ) :
     completedDividedPowerForms p A B.dividedPowers n →ₛₗ[(coefficientAlgHom A B W).toRingHom]
       completedPolynomialForms A B W p n :=
   completedMapDifferentialForms p A B.dividedPowers
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) n
 
 omit [LinearOrder W] in
@@ -583,14 +584,14 @@ because both are determined by their values at the levels. -/
 theorem completedCoefficientFormsMap_toAddMonoidHom (n : ℕ) :
     (completedCoefficientFormsMap A B W p n).toAddMonoidHom =
       PAdicCompletion.mapAddHom p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (coefficientFormsMap A B W n).toAddMonoidHom :=
   PAdicCompletion.mapAddHom_eq_of_val p (B : Type uB)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (coefficientFormsMap A B W n).toAddMonoidHom _
     fun m z omega hz ↦
       completedMapDifferentialForms_val p A B.dividedPowers
-        (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
         (coefficientAlgHom_isDPMorphism A B W) n m z omega hz
 
 /-- **The projection `ψ̂ ∘ ε̂` of the completed forms onto the completed coefficient forms.** -/
@@ -610,8 +611,8 @@ theorem completedRelativeFormsProjection_apply (n : ℕ)
 along `(p) ⊆ P` and one along `(p) ⊆ B`, compose to the completion of the composite. -/
 theorem completedRelativeFormsProjection_eq (n : ℕ) :
     completedRelativeFormsProjection A B W p n =
-      PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
+      PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         ((coefficientFormsMap A B W n).toAddMonoidHom.comp
           (relativeFormsRetraction A B W n).toAddMonoidHom) :=
   Eq.trans
@@ -619,8 +620,8 @@ theorem completedRelativeFormsProjection_eq (n : ℕ) :
           completedPolynomialForms A B W p n ↦
         g.comp (completedRelativeFormsRetraction A B W p n))
       (completedCoefficientFormsMap_toAddMonoidHom A B W p n))
-    (PAdicCompletion.mapAddHom_comp p (setIndexedDividedPowerPolynomialAlgebra B W)
-      (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+    (PAdicCompletion.mapAddHom_comp p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (relativeFormsRetraction A B W n).toAddMonoidHom
       (coefficientFormsMap A B W n).toAddMonoidHom).symm
 
@@ -634,7 +635,7 @@ theorem completedRelativeFormsRetraction_comp_completedCoefficient (n : ℕ) :
     (completedRelativeFormsRetraction A B W p n).comp
         (completedCoefficientFormsMap A B W p n).toAddMonoidHom =
       AddMonoidHom.id (completedDividedPowerForms p A B.dividedPowers n) :=
-  PAdicCompletion.mapAddHom_retraction p (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom_retraction p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (B : Type uB) (coefficientFormsMap A B W n).toAddMonoidHom
     (relativeFormsRetraction A B W n).toAddMonoidHom
     (completedCoefficientFormsMap A B W p n).toAddMonoidHom
@@ -658,21 +659,21 @@ columns of the square being modules over the different rings `P` and `B`. -/
 theorem completedRelativeFormsRetraction_comp_completedDeRham (m : ℕ) :
     (completedRelativeFormsRetraction A B W p (m + 1)).comp
         (completedDividedPowerDeRham p A
-          (setIndexedDividedPowerPolynomialDividedPowers B W) m) =
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m) =
       (completedDividedPowerDeRham p A B.dividedPowers m).comp
         (completedRelativeFormsRetraction A B W p m) :=
-  PAdicCompletion.mapAddHom_comm_square p (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom_comm_square p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (B : Type uB)
-    (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) m)
+    (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m)
     (relativeFormsRetraction A B W m).toAddMonoidHom
     (relativeFormsRetraction A B W (m + 1)).toAddMonoidHom
     (dividedPowerDeRhamHom B.dividedPowers m)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) m)
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m)
     (completedRelativeFormsRetraction A B W p m)
     (completedRelativeFormsRetraction A B W p (m + 1))
     (completedDividedPowerDeRham p A B.dividedPowers m)
     (completedDividedPowerDeRham_eq_mapAddHom p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W) m)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m)
     (completedRelativeFormsRetraction_eq A B W p m)
     (completedRelativeFormsRetraction_eq A B W p (m + 1))
     (completedDividedPowerDeRham_eq_mapAddHom p A B.dividedPowers m)
@@ -687,7 +688,7 @@ theorem completedRelativeFormsRetraction_completedDividedPowerDeRham (m : ℕ)
     (x : completedPolynomialForms A B W p m) :
     completedRelativeFormsRetraction A B W p (m + 1)
         (completedDividedPowerDeRham p A
-          (setIndexedDividedPowerPolynomialDividedPowers B W) m x) =
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) m x) =
       completedDividedPowerDeRham p A B.dividedPowers m
         (completedRelativeFormsRetraction A B W p m x) :=
   DFunLike.congr_fun
@@ -700,20 +701,20 @@ theorem completedRelativeFormsRetraction_completedDividedPowerDeRham (m : ℕ)
 theorem completedRelativeFormsContraction_addHom_zero :
     (completedRelativeFormsHomotopy A B W p 0).comp
           (completedDividedPowerDeRham p A
-            (setIndexedDividedPowerPolynomialDividedPowers B W) 0) +
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0) +
         completedRelativeFormsProjection A B W p 0 =
       AddMonoidHom.id (completedPolynomialForms A B W p 0) :=
   PAdicCompletion.mapAddHom_contraction_zero p
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) 0)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0)
     (relativeFormsHomotopy A B W 0).toAddMonoidHom
     ((coefficientFormsMap A B W 0).toAddMonoidHom.comp
       (relativeFormsRetraction A B W 0).toAddMonoidHom)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) 0)
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0)
     (completedRelativeFormsHomotopy A B W p 0)
     (completedRelativeFormsProjection A B W p 0)
     (completedDividedPowerDeRham_eq_mapAddHom p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W) 0)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0)
     (completedRelativeFormsHomotopy_eq A B W p 0)
     (completedRelativeFormsProjection_eq A B W p 0)
     (relativeFormsContraction_addHom_zero A B W)
@@ -726,32 +727,32 @@ Every term is the `p`-adic completion of the corresponding uncompleted term, and
 identity `Crystalline.DividedPowerPolynomial.relativeFormsContraction_addHom`. -/
 theorem completedRelativeFormsContraction_addHom (n : ℕ) :
     (completedDividedPowerDeRham p A
-              (setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
             (completedRelativeFormsHomotopy A B W p n) +
           (completedRelativeFormsHomotopy A B W p (n + 1)).comp
             (completedDividedPowerDeRham p A
-              (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) +
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) +
         completedRelativeFormsProjection A B W p (n + 1) =
       AddMonoidHom.id (completedPolynomialForms A B W p (n + 1)) :=
   PAdicCompletion.mapAddHom_contraction p
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
     (relativeFormsHomotopy A B W n).toAddMonoidHom
-    (dividedPowerDeRhamHom (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
+    (dividedPowerDeRhamHom (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
     (relativeFormsHomotopy A B W (n + 1)).toAddMonoidHom
     ((coefficientFormsMap A B W (n + 1)).toAddMonoidHom.comp
       (relativeFormsRetraction A B W (n + 1)).toAddMonoidHom)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
     (completedRelativeFormsHomotopy A B W p n)
     (completedDividedPowerDeRham p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
     (completedRelativeFormsHomotopy A B W p (n + 1))
     (completedRelativeFormsProjection A B W p (n + 1))
     (completedDividedPowerDeRham_eq_mapAddHom p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
     (completedRelativeFormsHomotopy_eq A B W p n)
     (completedDividedPowerDeRham_eq_mapAddHom p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1))
     (completedRelativeFormsHomotopy_eq A B W p (n + 1))
     (completedRelativeFormsProjection_eq A B W p (n + 1))
     (relativeFormsContraction_addHom A B W n)
@@ -761,7 +762,7 @@ theorem completedRelativeFormsHomotopy_identity_zero
     (x : completedPolynomialForms A B W p 0) :
     completedRelativeFormsHomotopy A B W p 0
         (completedDividedPowerDeRham p A
-          (setIndexedDividedPowerPolynomialDividedPowers B W) 0 x) =
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0 x) =
       x - completedRelativeFormsProjection A B W p 0 x :=
   (add_eq_id_iff _ _).1 (completedRelativeFormsContraction_addHom_zero A B W p) x
 
@@ -789,11 +790,11 @@ conditions by
 and its two companions. -/
 theorem completedRelativeFormsHomotopy_identity (n : ℕ)
     (x : completedPolynomialForms A B W p (n + 1)) :
-    completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (completedRelativeFormsHomotopy A B W p n x) +
         completedRelativeFormsHomotopy A B W p (n + 1)
           (completedDividedPowerDeRham p A
-            (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1) x) =
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1) x) =
       x - completedRelativeFormsProjection A B W p (n + 1) x :=
   eq_sub_of_add_eq (DFunLike.congr_fun (completedRelativeFormsContraction_addHom A B W p n) x)
 
@@ -804,3 +805,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

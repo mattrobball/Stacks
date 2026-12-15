@@ -167,7 +167,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 section ExactPullback
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -176,10 +176,10 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [HasSheafify Y.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
 
-attribute [local instance] pullbackModules_preservesFiniteLimits_of_isIso_fSharp
-  pullbackModules_preservesFiniteColimits_of_adjunction
+attribute [local instance] Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+  Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction
 
 attribute [local instance] LeftDerivedPullback.isLeftDerivedFunctor
 
@@ -187,72 +187,72 @@ attribute [local instance] LeftDerivedPullback.isLeftDerivedFunctor
 
 /-- **`La^*` commutes with the shift.** It is a total left derived functor, and every total left
 derived functor does. -/
-instance commShift_derivedPullback :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor.CommShift ℤ :=
-  StacksDraft.PseudoCoherence.leftDerivedCommShift (leftDerivedPullbackOfIsIsoFSharp f).functor
-    (leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y) ℤ
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.commShift_derivedPullback :
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.CommShift ℤ :=
+  Stacks.StacksDraft.PseudoCoherence.leftDerivedCommShift (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y) ℤ
 
 /-- The canonical comparison from `La^*` to the degreewise pullback is compatible with
 `commShift_derivedPullback`. -/
-instance natTransCommShift_derivedPullbackComparison :
-    NatTrans.CommShift (leftDerivedPullbackOfIsIsoFSharp f).comparison ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift
-    (leftDerivedPullbackOfIsIsoFSharp f).functor
-    (leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y) ℤ
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.natTransCommShift_derivedPullbackComparison :
+    NatTrans.CommShift (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison ℤ :=
+  Stacks.CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y) ℤ
 
 /-- **`La^*` is a triangulated functor.** The degreewise pullback is exact, so it inverts the
 quasi-isomorphisms, and a total left derived functor of a triangulated functor which inverts the
 localizing class is triangulated. -/
-instance isTriangulated_derivedPullback :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor.IsTriangulated :=
-  Functor.isTriangulated_of_isLeftDerivedFunctor_of_inverts
-    (leftDerivedPullbackOfIsIsoFSharp f).functor
-    (leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y)
-    (fun _ _ s hs => pullbackOnHomotopy_inverts_quasiIso f s hs)
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTriangulated_derivedPullback :
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.IsTriangulated :=
+  Stacks.CategoryTheory.Functor.isTriangulated_of_isLeftDerivedFunctor_of_inverts
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison (targetQuasiIso Y)
+    (fun _ _ s hs => Stacks.AlgebraicGeometry.RingedToposHom.pullbackOnHomotopy_inverts_quasiIso f s hs)
 
 /-- `R a_*` commutes with the shift, being the right adjoint of a functor which does. -/
-instance commShift_derivedPushforward :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.commShift_derivedPushforward :
     (derivedPushforward (X := X) (Y := Y) f).CommShift ℤ :=
-  (derivedAdjunctionOfIsIsoFSharp f).rightAdjointCommShift ℤ
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).rightAdjointCommShift ℤ
 
 /-- The derived adjunction is compatible with the shift. -/
-instance commShift_derivedAdjunction :
-    (derivedAdjunctionOfIsIsoFSharp f).CommShift ℤ :=
-  (derivedAdjunctionOfIsIsoFSharp f).commShift_of_leftAdjoint ℤ
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.commShift_derivedAdjunction :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).CommShift ℤ :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).commShift_of_leftAdjoint ℤ
 
 /-- The derived adjunction is an adjunction of triangulated functors, its left adjoint being
 triangulated. -/
-instance isTriangulated_derivedAdjunction :
-    (derivedAdjunctionOfIsIsoFSharp f).IsTriangulated :=
-  Adjunction.IsTriangulated.mk' (derivedAdjunctionOfIsIsoFSharp f)
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTriangulated_derivedAdjunction :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).IsTriangulated :=
+  Adjunction.IsTriangulated.mk' (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f)
 
 /-- `R a_*` is a triangulated functor, being the right adjoint of one. -/
-instance isTriangulated_derivedPushforward :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTriangulated_derivedPushforward :
     (derivedPushforward (X := X) (Y := Y) f).IsTriangulated :=
-  (derivedAdjunctionOfIsIsoFSharp f).isTriangulated_rightAdjoint
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).isTriangulated_rightAdjoint
 
 /-! ### The derived pullback is the degreewise pullback -/
 
 /-- The canonical comparison from the derived pullback to the degreewise one is invertible: `a^*`
 is exact, so the degreewise functor already inverts the quasi-isomorphisms. -/
-theorem isIso_derivedPullbackComparison :
-    IsIso (leftDerivedPullbackOfIsIsoFSharp f).comparison :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackComparison :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison :=
   Functor.isIso_of_isLeftDerivedFunctor_of_inverts
-    (leftDerivedPullbackOfIsIsoFSharp f).functor
-    (leftDerivedPullbackOfIsIsoFSharp f).comparison
-    (fun _ _ s hs => pullbackOnHomotopy_inverts_quasiIso f s hs)
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison
+    (fun _ _ s hs => Stacks.AlgebraicGeometry.RingedToposHom.pullbackOnHomotopy_inverts_quasiIso f s hs)
 
 /-- **`La^*E` is computed degreewise.** The derived pullback agrees with the functor induced on
 derived categories by the exact functor `a^*` of sheaves of modules. -/
-def derivedPullbackObjIso
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackObjIso
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor.obj M ≅
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj M ≅
       (f.toModulesHom.pullbackModules).mapDerivedCategory.obj M :=
-  have := isIso_derivedPullbackComparison f
-  (leftDerivedPullbackOfIsIsoFSharp f).functor.mapIso
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackComparison f
+  (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.mapIso
       (DerivedCategory.Qh.objObjPreimageIso M).symm ≪≫
-    asIso ((leftDerivedPullbackOfIsIsoFSharp f).comparison.app
+    asIso ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).comparison.app
       (DerivedCategory.Qh.objPreimage M)) ≪≫
     ((f.toModulesHom.pullbackModules).mapDerivedCategoryFactorsh.app
       (DerivedCategory.Qh.objPreimage M)).symm ≪≫
@@ -261,79 +261,79 @@ def derivedPullbackObjIso
 
 /-- **`H^q(La^*E) = a^*H^q(E)`**: the derived pullback is degreewise, and an exact functor
 commutes with the cohomology functors. -/
-def derivedPullbackHomologyObjIso
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackHomologyObjIso
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) (q : ℤ) :
     (DerivedCategory.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) q).obj
-        ((leftDerivedPullbackOfIsIsoFSharp f).functor.obj M) ≅
+        ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj M) ≅
       (f.toModulesHom.pullbackModules).obj
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) q).obj
             M) :=
   (DerivedCategory.homologyFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) q).mapIso
-      (derivedPullbackObjIso f M) ≪≫
-    (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+      (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackObjIso f M) ≪≫
+    (Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (f.toModulesHom.pullbackModules) q).app M
 
 /-- **`La^*` of a sheaf of modules placed in degree zero is `a^*` of it, placed in degree
 zero.** -/
-def derivedPullbackSingleFunctorObjIso
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackSingleFunctorObjIso
     (N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    (leftDerivedPullbackOfIsIsoFSharp f).functor.obj
+    (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) 0).obj N) ≅
       (DerivedCategory.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         ((f.toModulesHom.pullbackModules).obj N) :=
-  derivedPullbackObjIso f _ ≪≫
+  Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackObjIso f _ ≪≫
     ((f.toModulesHom.pullbackModules).mapDerivedCategorySingleFunctor 0).app N
 
 /-! ### Boundedness -/
 
 /-- The cohomology of the degreewise pullback of `M` vanishes where that of `M` does. -/
-private theorem isZero_homologyFunctor_obj_mapDerivedCategory_pullback
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isZero_homologyFunctor_obj_mapDerivedCategory_pullback
     (M : DerivedCategory
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor _ i).obj M)) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((f.toModulesHom.pullbackModules).mapDerivedCategory.obj M)) :=
   ((f.toModulesHom.pullbackModules).map_isZero h).of_iso
-    ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+    ((Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (f.toModulesHom.pullbackModules) i).app M)
 
 /-- **The derived pullback preserves boundedness below.** It is degreewise, and an exact functor
 commutes with the cohomology functors. -/
-theorem isGE_derivedPullback_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPullback_obj
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) (n : ℤ)
     (hM : M.IsGE n) :
-    ((leftDerivedPullbackOfIsIsoFSharp f).functor.obj M).IsGE n := by
+    ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj M).IsGE n := by
   have := hM
   have hmap : ((f.toModulesHom.pullbackModules).mapDerivedCategory.obj M).IsGE n := by
     rw [DerivedCategory.isGE_iff]
-    exact fun i hi ↦ isZero_homologyFunctor_obj_mapDerivedCategory_pullback f M i
+    exact fun i hi ↦ Stacks.AlgebraicGeometry.RingedToposHom.isZero_homologyFunctor_obj_mapDerivedCategory_pullback f M i
       (DerivedCategory.isZero_of_isGE M n i hi)
-  exact DerivedCategory.TStructure.t.isGE_of_iso (derivedPullbackObjIso f M).symm n
+  exact DerivedCategory.TStructure.t.isGE_of_iso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackObjIso f M).symm n
 
 /-- **The derived pullback preserves boundedness above**, by the same argument. -/
-theorem isLE_derivedPullback_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isLE_derivedPullback_obj
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) (n : ℤ)
     (hM : M.IsLE n) :
-    ((leftDerivedPullbackOfIsIsoFSharp f).functor.obj M).IsLE n := by
+    ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj M).IsLE n := by
   have := hM
   have hmap : ((f.toModulesHom.pullbackModules).mapDerivedCategory.obj M).IsLE n := by
     rw [DerivedCategory.isLE_iff]
-    exact fun i hi ↦ isZero_homologyFunctor_obj_mapDerivedCategory_pullback f M i
+    exact fun i hi ↦ Stacks.AlgebraicGeometry.RingedToposHom.isZero_homologyFunctor_obj_mapDerivedCategory_pullback f M i
       (DerivedCategory.isZero_of_isLE M n i hi)
-  exact DerivedCategory.TStructure.t.isLE_of_iso (derivedPullbackObjIso f M).symm n
+  exact DerivedCategory.TStructure.t.isLE_of_iso (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackObjIso f M).symm n
 
 /-- **The derived direct image preserves boundedness below.** `D^{≥n}` is the right orthogonal of
 `D^{≤n-1}`, and a morphism from an object `L` of `D^{≤n-1}` into `R a_*E` is adjoint to a morphism
 `La^*L ⟶ E` with `La^*L` again in `D^{≤n-1}`, hence zero. -/
-theorem isGE_derivedPushforward_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPushforward_obj
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) (n : ℤ)
     (hM : M.IsGE n) :
@@ -343,12 +343,12 @@ theorem isGE_derivedPushforward_obj
     ((derivedPushforward (X := X) (Y := Y) f).obj M) n
   rw [DerivedCategory.TStructure.t.isGE_iff_orthogonal (n - 1) n (by omega)]
   intro L g hL
-  have := isLE_derivedPullback_obj f L (n - 1) hL
+  have := Stacks.AlgebraicGeometry.RingedToposHom.isLE_derivedPullback_obj f L (n - 1) hL
   have hzero := DerivedCategory.TStructure.t.zero
-    (((derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm g) (n - 1) n (by omega)
-  have hz0 : ((derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm 0 = 0 := by
+    (((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm g) (n - 1) n (by omega)
+  have hz0 : ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm 0 = 0 := by
     rw [Adjunction.homEquiv_counit, Functor.map_zero, zero_comp]
-  exact ((derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm.injective
+  exact ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).homEquiv L M).symm.injective
     (hzero.trans hz0.symm)
 
 /-! ### The two functors restrict to the bounded below subcategories -/
@@ -362,42 +362,42 @@ variable (P : ObjectProperty (SheafOfModules.{u}
 modules, which is how the source reads it. The condition on the cohomology modules is vacuous:
 `CategoryTheory.SimplicialSiteSituation.Augmentation.derivedCategoryBPlus_top_iff`. -/
 @[sga "4 Vbis 1.3.8", sga "4½ Rapport 4.1" "D⁺(X"]
-abbrev derivedPlusTarget :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget :
     ObjectProperty (DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))) :=
-  DerivedCategoryB.derivedCategoryBPlus ⊤
+  Stacks.DerivedCategoryB.derivedCategoryBPlus ⊤
 
 /-- `D⁺_𝒫(O_C)`: the bounded below objects of the derived category of sheaves of modules on the
 source all of whose cohomology modules lie in `𝒫`. -/
 @[sga "4 Vbis 1.3.8" "more general"]
-abbrev derivedPlusProperty :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty :
     ObjectProperty (DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) :=
-  DerivedCategoryB.derivedCategoryBPlus P
+  Stacks.DerivedCategoryB.derivedCategoryBPlus P
 
 /-- **`R a_*` carries `D⁺_𝒫(O_C)` into `D⁺(O_D)`.** Only boundedness below is at stake, the class
 downstairs being all of `Mod(O_D)`. -/
-theorem derivedCategoryBPlus_derivedPushforward_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedCategoryBPlus_derivedPushforward_obj
     (M : DerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
-    (hM : DerivedCategoryB.IsBoundedBelow M) :
-    derivedPlusTarget (Y := Y) ((derivedPushforward (X := X) (Y := Y) f).obj M) := by
-  obtain ⟨n, hGE⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE M).1 hM
-  exact (CategoryTheory.SimplicialSiteSituation.Augmentation.derivedCategoryBPlus_top_iff _).2
-    ((DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
-      ⟨n, isGE_derivedPushforward_obj f M n hGE⟩)
+    (hM : Stacks.DerivedCategoryB.IsBoundedBelow M) :
+    Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y) ((derivedPushforward (X := X) (Y := Y) f).obj M) := by
+  obtain ⟨n, hGE⟩ := (Stacks.DerivedCategoryB.isBoundedBelow_iff_exists_isGE M).1 hM
+  exact (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedCategoryBPlus_top_iff _).2
+    ((Stacks.DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
+      ⟨n, Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPushforward_obj f M n hGE⟩)
 
 /-- **`La^*` carries `D⁺(O_D)` into `D⁺_𝒫(O_C)`.** It preserves boundedness below, and its
 cohomology modules are `a^*` of those of its argument, which lie in `𝒫` by hypothesis. -/
-theorem derivedCategoryBPlus_derivedPullback_obj
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedCategoryBPlus_derivedPullback_obj
     (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N))
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (hM : DerivedCategoryB.IsBoundedBelow M) :
-    derivedPlusProperty P ((leftDerivedPullbackOfIsIsoFSharp f).functor.obj M) := by
-  obtain ⟨n, hGE⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE M).1 hM
-  refine ⟨(DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
-    ⟨n, isGE_derivedPullback_obj f M n hGE⟩, fun q ↦ ?_⟩
-  exact ObjectProperty.prop_of_iso (P := P) (derivedPullbackHomologyObjIso f M q).symm (hP _)
+    (hM : Stacks.DerivedCategoryB.IsBoundedBelow M) :
+    Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P ((Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor.obj M) := by
+  obtain ⟨n, hGE⟩ := (Stacks.DerivedCategoryB.isBoundedBelow_iff_exists_isGE M).1 hM
+  refine ⟨(Stacks.DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
+    ⟨n, Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPullback_obj f M n hGE⟩, fun q ↦ ?_⟩
+  exact ObjectProperty.prop_of_iso (P := P) (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackHomologyObjIso f M q).symm (hP _)
 
 /-! ### The counit on the bounded below derived category of `𝒫` -/
 
@@ -406,23 +406,23 @@ omit [P.IsClosedUnderIsomorphisms] in
 derived unit is invertible and that every object of `𝒫` is `a^*` of a sheaf of modules on the
 target. Writing `M = a^*N`, the module `M` in degree zero is `La^*` of `N` in degree zero, and the
 counit at `La^*` of an object at which the unit is invertible is invertible. -/
-theorem isIso_derivedCounit_app_singleFunctor_obj
-    (hunit : ∀ M, IsIso ((derivedAdjunctionOfIsIsoFSharp f).unit.app M))
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedCounit_app_singleFunctor_obj
+    (hunit : ∀ M, IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).unit.app M))
     (hsurj : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), P M →
       (f.toModulesHom.pullbackModules).essImage M)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (hM : P M) :
-    IsIso ((derivedAdjunctionOfIsIsoFSharp f).counit.app
+    IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).counit.app
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) 0).obj
           M)) := by
   obtain ⟨N, ⟨e⟩⟩ := hsurj M hM
-  have eL := derivedPullbackSingleFunctorObjIso f N ≪≫
+  have eL := Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackSingleFunctorObjIso f N ≪≫
     (DerivedCategory.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) 0).mapIso e
   exact (NatTrans.isIso_app_iff_of_iso
-    (derivedAdjunctionOfIsIsoFSharp f).counit eL).mp
-      (Adjunction.isIso_counit_app_obj_of_isIso_unit_app
-        (derivedAdjunctionOfIsIsoFSharp f) _ (hunit _))
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).counit eL).mp
+      (Stacks.CategoryTheory.Adjunction.isIso_counit_app_obj_of_isIso_unit_app
+        (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f) _ (hunit _))
 
 omit [P.IsClosedUnderIsomorphisms] in
 /-- **The module form of Stacks 0D7S for the derived augmentation adjunction.** The counit
@@ -431,44 +431,44 @@ the cohomology modules of `E` lie in `𝒫`, so the counit is invertible on each
 degree zero, and the dévissage along the truncation triangles propagates that to `E` itself. Both
 `La^* ⋙ R a_*` and the identity are exact, commute with the shift and preserve boundedness
 below. -/
-theorem isIso_derivedCounit_app_of_property
-    (hunit : ∀ M, IsIso ((derivedAdjunctionOfIsIsoFSharp f).unit.app M))
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedCounit_app_of_property
+    (hunit : ∀ M, IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).unit.app M))
     (hsurj : ∀ M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), P M →
       (f.toModulesHom.pullbackModules).essImage M)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hE : derivedPlusProperty P E) :
-    IsIso ((derivedAdjunctionOfIsIsoFSharp f).counit.app E) := by
-  obtain ⟨n, hGE⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE E).1 hE.1
-  exact NatTrans.isIso_app_of_isGE (derivedAdjunctionOfIsIsoFSharp f).counit
-    (fun L m h ↦ isGE_derivedPullback_obj f _ m (isGE_derivedPushforward_obj f L m h))
+    (hE : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P E) :
+    IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).counit.app E) := by
+  obtain ⟨n, hGE⟩ := (Stacks.DerivedCategoryB.isBoundedBelow_iff_exists_isGE E).1 hE.1
+  exact Stacks.CategoryTheory.NatTrans.isIso_app_of_isGE (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).counit
+    (fun L m h ↦ Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPullback_obj f _ m (Stacks.AlgebraicGeometry.RingedToposHom.isGE_derivedPushforward_obj f L m h))
     (fun _ _ h ↦ h) E n hGE
-    (fun q ↦ isIso_derivedCounit_app_singleFunctor_obj f P hunit hsurj _ (hE.2 q))
+    (fun q ↦ Stacks.AlgebraicGeometry.RingedToposHom.isIso_derivedCounit_app_singleFunctor_obj f P hunit hsurj _ (hE.2 q))
 
 /-! ### The equivalence -/
 
 /-- **`La^*` restricted to `D⁺(O_D) ⥤ D⁺_𝒫(O_C)`**, the forward functor of the equivalence. -/
-abbrev derivedPullbackPlus (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N)) :
-    (derivedPlusTarget (Y := Y)).FullSubcategory ⥤ (derivedPlusProperty P).FullSubcategory :=
-  (derivedPlusProperty P).lift
-    ((derivedPlusTarget (Y := Y)).ι ⋙ (leftDerivedPullbackOfIsIsoFSharp f).functor)
-    (fun M ↦ derivedCategoryBPlus_derivedPullback_obj f P hP M.obj
-      ((CategoryTheory.SimplicialSiteSituation.Augmentation.derivedCategoryBPlus_top_iff
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPlus (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N)) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).FullSubcategory ⥤ (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).lift
+    ((Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).ι ⋙ (Stacks.AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp f).functor)
+    (fun M ↦ Stacks.AlgebraicGeometry.RingedToposHom.derivedCategoryBPlus_derivedPullback_obj f P hP M.obj
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.derivedCategoryBPlus_top_iff
         M.obj).1 M.property))
 
 /-- **`R a_*` restricted to `D⁺_𝒫(O_C) ⥤ D⁺(O_D)`**, the quasi-inverse of the equivalence. -/
-abbrev derivedPushforwardPlus :
-    (derivedPlusProperty P).FullSubcategory ⥤ (derivedPlusTarget (Y := Y)).FullSubcategory :=
-  (derivedPlusTarget (Y := Y)).lift
-    ((derivedPlusProperty P).ι ⋙ derivedPushforward (X := X) (Y := Y) f)
-    (fun M ↦ derivedCategoryBPlus_derivedPushforward_obj f M.obj M.property.1)
+abbrev _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardPlus :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).FullSubcategory ⥤ (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).lift
+    ((Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).ι ⋙ derivedPushforward (X := X) (Y := Y) f)
+    (fun M ↦ Stacks.AlgebraicGeometry.RingedToposHom.derivedCategoryBPlus_derivedPushforward_obj f M.obj M.property.1)
 
 /-- The restriction of the derived adjunction `La^* ⊣ R a_*` to the bounded below
 subcategories. -/
-def derivedAdjunctionBoundedBelow (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N)) :
-    derivedPullbackPlus f P hP ⊣ derivedPushforwardPlus f P :=
-  (derivedAdjunctionOfIsIsoFSharp f).restrictFullyFaithful
-    (derivedPlusTarget (Y := Y)).fullyFaithfulι
-    (derivedPlusProperty P).fullyFaithfulι (Iso.refl _) (Iso.refl _)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionBoundedBelow (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N)) :
+    Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPlus f P hP ⊣ Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardPlus f P :=
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f).restrictFullyFaithful
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).fullyFaithfulι
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).fullyFaithfulι (Iso.refl _) (Iso.refl _)
 
 /-- **`La^*` is an equivalence `D⁺(O_D) ≌ D⁺_𝒫(O_C)` with quasi-inverse `R a_*`**, for a morphism
 of ringed topoi with invertible structure map, granted that the unit is invertible on `D⁺(O_D)`
@@ -478,35 +478,35 @@ The restricted left adjoint is fully faithful because `D⁺(O_D)` lies in the su
 Stacks 0D7Q where the unit is invertible, the restricted right adjoint because `D⁺_𝒫(O_C)` lies
 in the subcategory of Stacks 0D7R where the counit is invertible; an adjunction whose two adjoints
 are fully faithful is an equivalence. -/
-def derivedPullbackEquivalenceOfProperty (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N))
-    (hunitPlus : derivedPlusTarget (Y := Y) ≤ (derivedAdjunctionOfIsIsoFSharp f).unitIsIso)
-    (hcounitPlus : derivedPlusProperty P ≤ (derivedAdjunctionOfIsIsoFSharp f).counitIsIso) :
-    (derivedPlusTarget (Y := Y)).FullSubcategory ≌
-      (derivedPlusProperty P).FullSubcategory :=
-  letI hL := (derivedAdjunctionOfIsIsoFSharp f).fullyFaithfulιCompLeftAdjointOfLE hunitPlus
-  letI hR := (derivedAdjunctionOfIsIsoFSharp f).fullyFaithfulιCompRightAdjointOfLE hcounitPlus
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackEquivalenceOfProperty (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N))
+    (hunitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y) ≤ (Stacks.CategoryTheory.Adjunction.unitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f)))
+    (hcounitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P ≤ (Stacks.CategoryTheory.Adjunction.counitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f))) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y)).FullSubcategory ≌
+      (Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P).FullSubcategory :=
+  letI hL := (Stacks.CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjointOfLE (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f) hunitPlus)
+  letI hR := (Stacks.CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjointOfLE (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f) hcounitPlus)
   letI := hL.full
   letI := hL.faithful
   letI := hR.full
   letI := hR.faithful
-  (derivedAdjunctionBoundedBelow f P hP).toEquivalence
+  (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionBoundedBelow f P hP).toEquivalence
 
 /-- **The forward functor of the equivalence is `La^*`.** -/
-theorem derivedPullbackEquivalenceOfProperty_functor
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackEquivalenceOfProperty_functor
     (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N))
-    (hunitPlus : derivedPlusTarget (Y := Y) ≤ (derivedAdjunctionOfIsIsoFSharp f).unitIsIso)
-    (hcounitPlus : derivedPlusProperty P ≤ (derivedAdjunctionOfIsIsoFSharp f).counitIsIso) :
-    (derivedPullbackEquivalenceOfProperty f P hP hunitPlus hcounitPlus).functor =
-      derivedPullbackPlus f P hP :=
+    (hunitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y) ≤ (Stacks.CategoryTheory.Adjunction.unitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f)))
+    (hcounitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P ≤ (Stacks.CategoryTheory.Adjunction.counitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f))) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackEquivalenceOfProperty f P hP hunitPlus hcounitPlus).functor =
+      Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackPlus f P hP :=
   rfl
 
 /-- **The quasi-inverse of the equivalence is `R a_*`.** -/
-theorem derivedPullbackEquivalenceOfProperty_inverse
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackEquivalenceOfProperty_inverse
     (hP : ∀ N, P ((f.toModulesHom.pullbackModules).obj N))
-    (hunitPlus : derivedPlusTarget (Y := Y) ≤ (derivedAdjunctionOfIsIsoFSharp f).unitIsIso)
-    (hcounitPlus : derivedPlusProperty P ≤ (derivedAdjunctionOfIsIsoFSharp f).counitIsIso) :
-    (derivedPullbackEquivalenceOfProperty f P hP hunitPlus hcounitPlus).inverse =
-      derivedPushforwardPlus f P :=
+    (hunitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := Y) ≤ (Stacks.CategoryTheory.Adjunction.unitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f)))
+    (hcounitPlus : Stacks.AlgebraicGeometry.RingedToposHom.derivedPlusProperty P ≤ (Stacks.CategoryTheory.Adjunction.counitIsIso (Stacks.AlgebraicGeometry.RingedToposHom.derivedAdjunctionOfIsIsoFSharp f))) :
+    (Stacks.AlgebraicGeometry.RingedToposHom.derivedPullbackEquivalenceOfProperty f P hP hunitPlus hcounitPlus).inverse =
+      Stacks.AlgebraicGeometry.RingedToposHom.derivedPushforwardPlus f P :=
   rfl
 
 end ExactPullback
@@ -516,30 +516,30 @@ end AlgebraicGeometry.RingedToposHom
 namespace CategoryTheory.SimplicialSiteSituation
 
 /-- Abelian sheaves on the total site are sheafifiable at the site universe. -/
-local instance hasWeakSheafifyTotalBoundedBelow (S : SimplicialSiteSituation.{u}) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyTotalBoundedBelow (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) :
     HasWeakSheafify S.totalTopology AddCommGrpCat.{u} :=
-  objectModuleDescentHasWeakSheafifyTotal S
+  Stacks.CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyTotal S
 
 /-- On the total site at the site universe, the maps inverted by sheafification of abelian sheaves
 are exactly the locally bijective ones. -/
-local instance wEqualsLocallyBijectiveTotalBoundedBelow (S : SimplicialSiteSituation.{u}) :
+local instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.wEqualsLocallyBijectiveTotalBoundedBelow (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) :
     S.totalTopology.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  objectModuleDescentWEqualsLocallyBijectiveTotal S
+  Stacks.CategoryTheory.SimplicialSiteSituation.objectModuleDescentWEqualsLocallyBijectiveTotal S
 
 /-- **The cartesian `O`-modules are closed under isomorphism**, which is
 `CategoryTheory.SimplicialSiteSituation.isCartesianModule_of_iso` read as an instance. It is all
 that the equivalence of Stacks 0DA2 uses of the class `𝒜`; the weak Serre property of
 Stacks 0D7J (2) is not needed. -/
-instance isClosedUnderIsomorphisms_isModuleFiberTransitionIso (S : SimplicialSiteSituation.{u})
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.isClosedUnderIsomorphisms_isModuleFiberTransitionIso (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u})
     (O : Sheaf S.totalTopology CommRingCat.{u}) :
     ObjectProperty.IsClosedUnderIsomorphisms (S.IsModuleFiberTransitionIso O) where
-  of_iso e h := isCartesianModule_of_iso S O e h
+  of_iso e h := Stacks.CategoryTheory.SimplicialSiteSituation.isCartesianModule_of_iso S O e h
 
 end CategoryTheory.SimplicialSiteSituation
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialSiteSituation
+open _root_.CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyTotal
@@ -583,7 +583,7 @@ theorem isCartesianModule_pullbackModules_hypercovering
           (hypercoveringRingedAugmentation J H OC).O)
         (Y := (hypercoveringRingedAugmentation J H OC).augmentationRingedTopos)
         (hypercoveringRingedAugmentation J H OC).totalRingedHom.toModulesHom).obj N) :=
-  RingedAugmentation.isCartesianModule_pullbackModules
+  CategoryTheory.SimplicialSiteSituation.RingedAugmentation.isCartesianModule_pullbackModules
     (hypercoveringRingedAugmentation J H OC) N
 
 /-- **The equivalence `La^* : D⁺(O_C) ≌ D⁺_𝒜(O)` of Stacks 0DA2, from its three inputs.** For a

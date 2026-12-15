@@ -96,17 +96,19 @@ statement true; the counterexample without it is recorded in
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -126,9 +128,9 @@ The composite is a monomorphism out of the spectrum of a field, so
 is used in the proof of Stacks 0AC8: `L ⟶ V` itself need not be a preimmersion. -/
 theorem isPreimmersion_toScheme_map_residueFieldMap_comp (L V : BigFppfOver B S hS)
     (ell : (BigFppfOver.toScheme B S hS).obj L)
-    (hkap : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj L).residueField ell))))
+    (hkap : B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj L).residueField ell))))
     (f : L ⟶ V) (hf : Mono f) :
-    IsPreimmersion ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map
       (residueFieldMap B S hS L ell hkap ≫ f)) := by
   have : Mono (residueFieldMap B S hS L ell hkap) :=
     (BigFppfOver.toScheme B S hS).mono_of_mono_map
@@ -145,7 +147,7 @@ theorem exists_etale_chart_fibre_subsingleton {Y : (BigFppfOver B S hS)ᵒᵖ �
     (hY : IsAlgebraicSpace B S hS Y) (p : FieldValuedPoint B S hS Y)
     (hqc : IsQuasiCompact B S hS (fieldMorphism B S hS Y p)) :
     ∃ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
       (∃ w, pointsMap B S hS _ b w = p.class B S hS Y) ∧
       ∀ w₁ w₂ : points B S hS (yoneda.obj V), pointsMap B S hS _ b w₁ = p.class B S hS Y →
@@ -166,7 +168,7 @@ theorem exists_etale_chart_fibre_subsingleton {Y : (BigFppfOver B S hS)ᵒᵖ �
   set ι : V' ⟶ V := openSubHom V O
   have hinj : Function.Injective ((BigFppfOver.toScheme B S hS).map ι) := by
     rw [toScheme_map_openSubHom B S hS V O]
-    exact (Scheme.Hom.isEmbedding (O.ι)).injective
+    exact (AlgebraicGeometry.Scheme.Hom.isEmbedding (O.ι)).injective
   have key : ∀ w : points B S hS (yoneda.obj V'),
       pointsMap B S hS _ (yoneda.map ι ≫ b) w = p.class B S hS Y →
       (BigFppfOver.toScheme B S hS).map ι (pointsToScheme B S hS V' w) = v := by
@@ -178,7 +180,7 @@ theorem exists_etale_chart_fibre_subsingleton {Y : (BigFppfOver B S hS)ᵒᵖ �
       exact hw
     have hmemO : (BigFppfOver.toScheme B S hS).map ι (pointsToScheme B S hS V' w) ∈
         (O : Set _) := by
-      rw [← Scheme.Opens.range_ι O, toScheme_map_openSubHom B S hS V O]
+      rw [← AlgebraicGeometry.Scheme.Opens.range_ι O, toScheme_map_openSubHom B S hS V O]
       exact Set.mem_range_self _
     exact Set.eq_of_mem_singleton
       (hOF.subset ⟨hmemO, ⟨_, hmemF, pointsToScheme_pointsMap_yoneda B S hS ι w⟩⟩)
@@ -211,7 +213,7 @@ theorem isInducing_pointsMap_yoneda_of_isPullback_of_isPreimmersion
     {fP : P ⟶ V} {fL : L ⟶ V} {c : A₀ ⟶ L}
     (htop : IsPullback (yoneda.map b₀) (yoneda.map c) (yoneda.map fP) (yoneda.map fL))
     {r : L' ⟶ L} (hr : Function.Surjective (pointsMap B S hS (yoneda.obj L') (yoneda.map r)))
-    (hpre : IsPreimmersion ((BigFppfOver.toScheme B S hS).map (r ≫ fL))) :
+    (hpre : AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map (r ≫ fL))) :
     Topology.IsInducing (pointsMap B S hS (yoneda.obj W) (yoneda.map j)) := by
   set A : BigFppfOver B S hS := Limits.pullback r c
   set cA : A ⟶ L' := Limits.pullback.fst r c
@@ -224,20 +226,20 @@ theorem isInducing_pointsMap_yoneda_of_isPullback_of_isPreimmersion
       (yoneda.map (r ≫ fL)) (yoneda.map fP) := by
     rw [Functor.map_comp, Functor.map_comp]
     exact (hAsq.flip.paste_horiz htop).flip
-  have hrespects : MorphismProperty.RespectsIso (@IsPreimmersion) :=
+  have hrespects : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsPreimmersion) :=
     { precomp := fun i hi f hf ↦ by
         have : IsIso i := hi
-        have : IsPreimmersion f := hf
+        have : AlgebraicGeometry.IsPreimmersion f := hf
         infer_instance
       postcomp := fun i hi f hf ↦ by
         have : IsIso i := hi
-        have : IsPreimmersion f := hf
+        have : AlgebraicGeometry.IsPreimmersion f := hf
         infer_instance }
-  have hbase : IsPreimmersion ((BigFppfOver.toScheme B S hS).map
+  have hbase : AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map
       (Limits.pullback.snd (r ≫ fL) fP)) :=
-    MorphismProperty.of_isPullback (P := @IsPreimmersion)
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsPreimmersion)
       ((BigFppfOver.toScheme B S hS).map_isPullback (IsPullback.of_hasPullback (r ≫ fL) fP)) hpre
-  have hβ : IsPreimmersion ((BigFppfOver.toScheme B S hS).map (bA ≫ b₀)) :=
+  have hβ : AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map (bA ≫ b₀)) :=
     property_of_isPullback_of_isPullback B S hS hβsq
       (yoneda.map_isPullback (IsPullback.of_hasPullback (r ≫ fL) fP)) hbase
   have hcomp : ∀ (X : BigFppfOver B S hS) (k : A₀ ⟶ X) (w : points B S hS (yoneda.obj A)),
@@ -262,18 +264,18 @@ theorem isInducing_pointsMap_yoneda_of_isPullback_of_isPreimmersion
     simp only [Functor.map_comp, Category.assoc, hA₀.w]
   exact isInducing_pointsMap_of_exists_points B S hS hcomm hu
     (isEmbedding_pointsMap_yoneda B S hS (bA ≫ b₀)
-      (Scheme.Hom.isEmbedding ((BigFppfOver.toScheme B S hS).map (bA ≫ b₀)))).isInducing
+      (AlgebraicGeometry.Scheme.Hom.isEmbedding ((BigFppfOver.toScheme B S hS).map (bA ≫ b₀)))).isInducing
     hα hlift
 
 /-- The base change of an étale chart `b : h_V ⟶ Y` along `g : h_T ⟶ Y` is a square of the site
 whose side `P ⟶ T` is étale. -/
 private theorem exists_isPullback_yoneda_map_of_presheaf_etale
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V T : BigFppfOver B S hS} {b : yoneda.obj V ⟶ Y}
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) (g : yoneda.obj T ⟶ Y) :
     ∃ (P : BigFppfOver B S hS) (fP : P ⟶ V) (u : P ⟶ T),
       IsPullback (yoneda.map fP) (yoneda.map u) b g ∧
-        Etale ((BigFppfOver.toScheme B S hS).map u) :=
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map u) :=
   ⟨hb.rep.pullback g, yoneda.preimage (hb.rep.fst g), hb.rep.snd g, by
     rw [yoneda.map_preimage]
     exact hb.rep.isPullback g, hb.property_snd g⟩
@@ -284,13 +286,13 @@ points, then `|W| → |U|` is topologically inducing. -/
 theorem isInducing_pointsMap_yoneda_of_isPullback_of_etale
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V T U W L L' : BigFppfOver B S hS}
     {b : yoneda.obj V ⟶ Y}
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     {m : yoneda.obj T ⟶ Y} {g : yoneda.obj U ⟶ Y} {j : W ⟶ U} {s : W ⟶ T}
     (hsq : IsPullback (yoneda.map j) (yoneda.map s) g m)
     {fL : L ⟶ V} {sL : L ⟶ T} (hLsq : IsPullback (yoneda.map fL) (yoneda.map sL) b m)
     {r : L' ⟶ L} (hr : Function.Surjective (pointsMap B S hS (yoneda.obj L') (yoneda.map r)))
-    (hpre : IsPreimmersion ((BigFppfOver.toScheme B S hS).map (r ≫ fL)))
+    (hpre : AlgebraicGeometry.IsPreimmersion ((BigFppfOver.toScheme B S hS).map (r ≫ fL)))
     (hpts : ∀ z : points B S hS (yoneda.obj W), ∃ w : points B S hS (yoneda.obj V),
       pointsMap B S hS _ b w = pointsMap B S hS _ g (pointsMap B S hS _ (yoneda.map j) z)) :
     Topology.IsInducing (pointsMap B S hS (yoneda.obj W) (yoneda.map j)) := by
@@ -364,7 +366,7 @@ theorem isInducing_pointsMap_yoneda_of_isPullback_fieldMorphism
     ((p.tautologicalPoint B S hS Y).class B S hS (yoneda.obj p.siteObject))
     (hwv.trans (hpall _).symm)
   obtain ⟨ell⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj L) := ⟨pointsToScheme B S hS L w⟩
-  have hkap : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj L).residueField ell))) :=
+  have hkap : B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj L).residueField ell))) :=
     B.residueField_spec_contains L.left.property ell
   set L' : BigFppfOver B S hS := residueFieldObject B S hS L ell hkap
   set r : L' ⟶ L := residueFieldMap B S hS L ell hkap
@@ -445,3 +447,4 @@ noncomputable def homeomorphSetFibre {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -60,18 +60,20 @@ local attribute is file-scoped there, so it is repeated here.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf of rings over which the sheaves of modules of the small étale *ringed topos* of an
 algebraic space are taken: the structure sheaf of the small étale site with the commutativity of
@@ -139,3 +141,4 @@ abbrev smallEtaleDerivedModulePullbackComparison (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

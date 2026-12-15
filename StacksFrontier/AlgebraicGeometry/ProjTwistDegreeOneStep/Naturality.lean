@@ -83,37 +83,37 @@ multiplication by `a` and then multiplying is multiplying and then multiplying b
 theorem mul_comp_twistMultiplicationMap
     (e : ℤ) (i : ℕ) (d k : ℤ) (hk : (i : ℤ) + d = k) (hek : (i : ℤ) + (e + d) = e + k)
     (a : 𝒮 i) :
-    twistSheafScalarMap 𝒮 (twistingSheaf 𝒮 e) i d k hk a ≫ twistMultiplicationMap 𝒮 e k =
+    twistSheafScalarMap 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) i d k hk a ≫ twistMultiplicationMap 𝒮 e k =
       twistMultiplicationMap 𝒮 e d ≫ twistScalarSheafMap 𝒮 i (e + d) (e + k) hek a := by
   refine Stacks.AlgebraicGeometry.ProjTwistTheta.tensorSheaf_hom_ext
-    (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace) (F := twistingSheaf 𝒮 e)
-    (G := twistingSheaf 𝒮 d) (N := twistingSheaf 𝒮 (e + k))
-    (twistSheafScalarMap 𝒮 (twistingSheaf 𝒮 e) i d k hk a ≫ twistMultiplicationMap 𝒮 e k)
+    (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace) (F := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e)
+    (G := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) (N := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (e + k))
+    (twistSheafScalarMap 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) i d k hk a ≫ twistMultiplicationMap 𝒮 e k)
     (twistMultiplicationMap 𝒮 e d ≫ twistScalarSheafMap 𝒮 i (e + d) (e + k) hek a) ?_
   intro U x y
   obtain ⟨W⟩ := U
   apply Subtype.ext
   funext p
-  have hL : (((twistSheafScalarMap 𝒮 (twistingSheaf 𝒮 e) i d k hk a ≫
+  have hL : (((twistSheafScalarMap 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) i d k hk a ≫
           twistMultiplicationMap 𝒮 e k).val.app (op W)).hom
       (toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-        (twistingSheaf 𝒮 e) (twistingSheaf 𝒮 d) (op W) (x ⊗ₜ[_] y))).val p =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) (op W) (x ⊗ₜ[_] y))).val p =
       x.val p * (((twistScalarSheafMap 𝒮 i d k hk a).val.app (op W)).hom y).val p := by
     refine Eq.trans (congrArg
-      (fun s : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 (e + k)) W =>
+      (fun s : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (e + k)) W =>
         s.val p) ?_)
       (twistMultiplicationMap_tmul 𝒮 e k W x
         (((twistScalarSheafMap 𝒮 i d k hk a).val.app (op W)).hom y) p)
     exact congrArg ((twistMultiplicationMap 𝒮 e k).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheafMap_app_toTensorSheafSection
-        (AlgebraicGeometry.Proj 𝒮).toRingedSpace (twistingSheaf 𝒮 e) (twistingSheaf 𝒮 d)
-        (twistingSheaf 𝒮 e) (twistingSheaf 𝒮 k) (𝟙 (twistingSheaf 𝒮 e))
+        (AlgebraicGeometry.Proj 𝒮).toRingedSpace (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k) (𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e))
         (twistScalarSheafMap 𝒮 i d k hk a) W x y)
-  have hmap : ∀ (c c' : ℤ) (h : (i : ℤ) + c = c') (s : (twistingSheaf 𝒮 c).val.obj (op W)),
+  have hmap : ∀ (c c' : ℤ) (h : (i : ℤ) + c = c') (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val.obj (op W)),
       (((twistScalarSheafMap 𝒮 i c c' h a).val.app (op W)).hom s).val p = (a : S) • s.val p := by
     intro c c' h s
     refine (ProjStalkGlobalSections.associatedModuleSheafMap_app_apply 𝒮
-      (twistGrading (S := S) 𝒮 c) (twistGrading (S := S) 𝒮 c') (LinearMap.mul S S (a : S))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c) (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 c') (LinearMap.mul S S (a : S))
       (homogeneousMul_mem_twistGrading 𝒮 i c c' h a) W s p).trans ?_
     induction s.val p using LocalizedModule.induction_on with
     | _ n t =>
@@ -122,7 +122,7 @@ theorem mul_comp_twistMultiplicationMap
   have hR : (((twistMultiplicationMap 𝒮 e d ≫
         twistScalarSheafMap 𝒮 i (e + d) (e + k) hek a).val.app (op W)).hom
       (toTensorSheafSection (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-        (twistingSheaf 𝒮 e) (twistingSheaf 𝒮 d) (op W) (x ⊗ₜ[_] y))).val p =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 e) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) (op W) (x ⊗ₜ[_] y))).val p =
       (a : S) • (x.val p * y.val p) :=
     (hmap _ _ hek _).trans (congrArg _ (twistMultiplicationMap_tmul 𝒮 e d W x y p))
   refine hL.trans (Eq.trans ?_ hR.symm)

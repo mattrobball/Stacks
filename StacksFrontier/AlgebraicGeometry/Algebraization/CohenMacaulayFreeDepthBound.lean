@@ -118,7 +118,7 @@ public theorem depthAddDimAddDistance_gt_of_isCohenMacaulay_of_free
     (S : AlgebraizationSituation.{u}) [HasDerivedCategory.{w} (ModuleCat.{u} S.A)]
     [IsLocalRing S.A] (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S))
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} S.A), Dualizing.IsDualizingComplex K)
-    (hequi : Equidimensional (PrimeSpectrum S.A))
+    (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S.A))
     (hCM : ∀ q : PrimeSpectrum S.A, ¬ S.I ≤ q.asIdeal →
       IsCohenMacaulayLocalRing (Localization.AtPrime q.asIdeal))
     (d : ℕ)
@@ -173,9 +173,9 @@ public theorem depthAddDimAddDistance_gt_of_isCohenMacaulay_of_free
     Ring.IsUniversallyCatenary.of_surjective Ideal.Quotient.mk_surjective hcatA
   have hcatB : Ring.IsCatenary (S.A ⧸ S.I) := hcatUQ (S.A ⧸ S.I)
   have hdimfun := (catenary_iff_isDimensionFunction (S.A ⧸ S.I)).mp
-    (_root_.isCatenaryRingSaturated_of_isCatenary hcatB)
+    (isCatenaryRingSaturated_of_isCatenary hcatB)
   -- `δ(x) = dim(A/𝔮ₓ)` is a dimension function on `Y`.
-  let δ : DimensionFunction S.Y :=
+  let δ : TopologicalSpace.DimensionFunction S.Y :=
     ⟨fun x => deltaDim (x : PrimeSpectrum (S.A ⧸ S.I)),
       fun x x' hxx' hne => hdimfun.1 x x' hxx' hne,
       fun x x' h => hdimfun.2 x x' h⟩
@@ -254,7 +254,7 @@ public theorem free_localizedModule_completedStalk_of_isFiniteLocallyFreeAdic
   have : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
   have hy : y ∈ (idealOnOpen S).support := by
     by_contra h
-    have htop := (IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr h
+    have htop := (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr h
     exact (maximalIdeal.isMaximal _).ne_top
       (top_le_iff.mp (htop ▸ stalk_idealOnOpen_le_maximalIdeal S y z hyz))
   have : Module.Free (completedLocalRing (idealOnOpen S) y)

@@ -56,13 +56,15 @@ made locally `implicit_reducible`, as in
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Functor.Fiber
 
@@ -86,18 +88,18 @@ omit [F.Full] in
 /-- **Descent of equalities passes to a full subcategory.** Let `F : X ⥤ Y` be fully faithful and
 `F ⋙ q` fibred. If `q` is fibred in groupoids and equalities of vertical morphisms descend for
 `q`, they descend for `F ⋙ q`. -/
-theorem descentEq_of_comp (hq : q.IsFiberedInGroupoids) (h : DescentEq q D c) :
+theorem descentEq_of_comp (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (h : DescentEq q D c) :
     DescentEq (F ⋙ q) D c := by
   intro i xi yi x δ hδ ψ ψ' hψ hψ' hδψ
-  have hδ' := (isHomLift_comp_iff F q _ δ).1 hδ
-  have hψF := (isHomLift_comp_iff F q _ ψ).1 hψ
-  have hψ'F := (isHomLift_comp_iff F q _ ψ').1 hψ'
+  have hδ' := (CategoryTheory.Functor.isHomLift_comp_iff F q _ δ).1 hδ
+  have hψF := (CategoryTheory.Functor.isHomLift_comp_iff F q _ ψ).1 hψ
+  have hψ'F := (CategoryTheory.Functor.isHomLift_comp_iff F q _ ψ').1 hψ'
   obtain ⟨k, s, xk, dx, hdx, heq⟩ := h i (fiberImage F q xi) (fiberImage F q yi)
     (fiberImage F q x) (F.map δ) hδ' (F.map ψ) (F.map ψ') hψF hψ'F
     (by rw [← F.map_comp, ← F.map_comp, hδψ])
   let a := IsPreFibered.pullbackObj (p := F ⋙ q) xi.property (D.map s)
   let da : a ⟶ xi.val := IsPreFibered.pullbackMap (p := F ⋙ q) xi.property (D.map s)
-  have hda : q.IsHomLift (D.map s) (F.map da) := (isHomLift_comp_iff F q _ da).1 inferInstance
+  have hda : q.IsHomLift (D.map s) (F.map da) := (CategoryTheory.Functor.isHomLift_comp_iff F q _ da).1 inferInstance
   have := hq.isStronglyCartesian_homLift (D.map s) dx
   refine ⟨k, s, ⟨a, IsPreFibered.pullbackObj_proj xi.property (D.map s)⟩, da,
     inferInstance, F.map_injective ?_⟩
@@ -107,12 +109,12 @@ theorem descentEq_of_comp (hq : q.IsFiberedInGroupoids) (h : DescentEq q D c) :
 /-- **Descent of morphisms passes to a full subcategory.** Let `F : X ⥤ Y` be fully faithful and
 `F ⋙ q` fibred. If `q` is fibred in groupoids and vertical morphisms descend for `q`, they descend
 for `F ⋙ q`. -/
-theorem descentHom_of_comp (hq : q.IsFiberedInGroupoids) (h : DescentHom q D c) :
+theorem descentHom_of_comp (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (h : DescentHom q D c) :
     DescentHom (F ⋙ q) D c := by
   intro i xi yi x y δ ε hδ hε φ hφ
-  have hδ' := (isHomLift_comp_iff F q _ δ).1 hδ
-  have hε' := (isHomLift_comp_iff F q _ ε).1 hε
-  have hφ' := (isHomLift_comp_iff F q _ φ).1 hφ
+  have hδ' := (CategoryTheory.Functor.isHomLift_comp_iff F q _ δ).1 hδ
+  have hε' := (CategoryTheory.Functor.isHomLift_comp_iff F q _ ε).1 hε
+  have hφ' := (CategoryTheory.Functor.isHomLift_comp_iff F q _ φ).1 hφ
   obtain ⟨k, s, xk, yk, dx, dy, δk, ψ, hdx, hdy, hδk, hψ, h₁, h₂⟩ :=
     h i (fiberImage F q xi) (fiberImage F q yi) (fiberImage F q x) (fiberImage F q y)
       (F.map δ) (F.map ε) hδ' hε' (F.map φ) hφ'
@@ -120,8 +122,8 @@ theorem descentHom_of_comp (hq : q.IsFiberedInGroupoids) (h : DescentHom q D c) 
   let dax : ax ⟶ xi.val := IsPreFibered.pullbackMap (p := F ⋙ q) xi.property (D.map s)
   let ay := IsPreFibered.pullbackObj (p := F ⋙ q) yi.property (D.map s)
   let day : ay ⟶ yi.val := IsPreFibered.pullbackMap (p := F ⋙ q) yi.property (D.map s)
-  have : q.IsHomLift (D.map s) (F.map dax) := (isHomLift_comp_iff F q _ dax).1 inferInstance
-  have : q.IsHomLift (D.map s) (F.map day) := (isHomLift_comp_iff F q _ day).1 inferInstance
+  have : q.IsHomLift (D.map s) (F.map dax) := (CategoryTheory.Functor.isHomLift_comp_iff F q _ dax).1 inferInstance
+  have : q.IsHomLift (D.map s) (F.map day) := (CategoryTheory.Functor.isHomLift_comp_iff F q _ day).1 inferInstance
   have := hq.isStronglyCartesian_homLift (D.map s) dx
   have := hq.isStronglyCartesian_homLift (D.map s) (F.map dax)
   have := hq.isStronglyCartesian_homLift (D.map s) (F.map day)
@@ -137,8 +139,8 @@ theorem descentHom_of_comp (hq : q.IsFiberedInGroupoids) (h : DescentHom q D c) 
   refine ⟨k, s, ⟨ax, IsPreFibered.pullbackObj_proj xi.property (D.map s)⟩,
     ⟨ay, IsPreFibered.pullbackObj_proj yi.property (D.map s)⟩, dax, day,
     F.preimage (δk ≫ nx), F.preimage (mx ≫ ψ ≫ ny), inferInstance, inferInstance,
-    (isHomLift_comp_iff F q _ _).2 (by rw [F.map_preimage]; infer_instance),
-    (isHomLift_comp_iff F q _ _).2 (by rw [F.map_preimage]; infer_instance),
+    (CategoryTheory.Functor.isHomLift_comp_iff F q _ _).2 (by rw [F.map_preimage]; infer_instance),
+    (CategoryTheory.Functor.isHomLift_comp_iff F q _ _).2 (by rw [F.map_preimage]; infer_instance),
     F.map_injective ?_, F.map_injective ?_⟩
   · rw [F.map_comp, F.map_preimage, Category.assoc, hnx, h₁]
   · simp only [F.map_comp, F.map_preimage, Category.assoc]
@@ -150,7 +152,7 @@ end Transfer
 
 section RelativeDimension
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Being locally of finite type with relative dimension at most `d` is stable under base change
 between algebraic spaces (part (1) of Stacks 04NS). -/
@@ -169,7 +171,7 @@ theorem baseChangeStable_relativeDimensionLE (d : ℕ) :
 `AlgebraicGeometry.Space.PropertyDescendsUnderConvention`: for a morphism `f₀ : X₀ ⟶ B_{i₀}`
 locally of finite type whose base change to the limit has relative dimension at most `d`, the
 base change to some stage is locally of finite type with relative dimension at most `d`. -/
-theorem propertyDescendsUnderConvention_relativeDimensionLE (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem propertyDescendsUnderConvention_relativeDimensionLE (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (d : ℕ) :
     Space.PropertyDescendsUnderConvention B S hS hZ
       (fun f => Space.IsLocallyOfFiniteType B S hS f ∧ Space.HasRelativeDimensionLE d B S hS f)
@@ -319,7 +321,7 @@ theorem descentObj_curvesProjectionOver :
   refine ⟨j, ⟨Cj, rfl⟩, F.preimage δj, ?_⟩
   change (F ⋙ cartesianProperFlatProjection B integerBase hZ).IsHomLift (ι.map (c.π.app j))
     (F.preimage δj)
-  exact (isHomLift_comp_iff F (cartesianProperFlatProjection B integerBase hZ) _ _).2
+  exact (CategoryTheory.Functor.isHomLift_comp_iff F (cartesianProperFlatProjection B integerBase hZ) _ _).2
     (by rwa [F.map_preimage])
 
 include hc in
@@ -380,3 +382,4 @@ end Curves
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

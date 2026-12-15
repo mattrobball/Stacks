@@ -152,7 +152,7 @@ is the supremum of the local dimensions, and every point has a chart for a neigh
 theorem topologicalKrullDim_le (K : Type u) [Field K] (σ : Type v) [Finite σ] :
     topologicalKrullDim (Proj (homogeneousSubmodule σ K))
       ≤ ((Nat.card σ - 1 : ℕ) : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
   obtain ⟨i, hi⟩ := exists_mem_basicOpen_X (R := K) x
   refine le_trans ?_ (topologicalKrullDim_basicOpen (K := K) i).le

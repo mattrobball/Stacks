@@ -26,18 +26,20 @@ isomorphism.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
-  AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
+  _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -53,9 +55,9 @@ theorem diagonalActionRetraction_smul {K : DerivedCategory (OXMod.{u, u} X.toRin
     (ψ : D.diagonalObject ⟶
       ((Stacks.SheafOfModules.derivedSheafHom D.W.sheaf).obj (op D.diagonalObject)).obj
         (D.derivedPullbackProj K)) :
-    letI := D.proj.linearStructureSheafModules
+    letI := (linearStructureSheafModules D.proj)
     D.diagonalActionRetraction (a • ψ) = a • D.diagonalActionRetraction ψ := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   rw [D.smul_eq_smul_id_comp a ψ, D.smul_eq_smul_id_comp a (D.diagonalActionRetraction ψ)]
   unfold diagonalActionRetraction
   have e₂ := congrArg (· ≫ Stacks.SheafOfModules.derivedSheafHomTensorEquiv D.W.sheaf
@@ -78,11 +80,12 @@ theorem isIso_diagonalAction_of_iso_of_generator
       ∃ x : D.diagonalObject ⟶ D.diagonalObject, ζ = x ≫ ξ)
     (huniq : ∀ x y : D.diagonalObject ⟶ D.diagonalObject, x ≫ ξ = y ≫ ξ → x = y) :
     IsIso (D.diagonalAction K ξ) := by
-  let := D.proj.linearStructureSheafModules
-  exact isIso_of_leftInverse_of_generator τ (D.diagonalAction K) D.diagonalActionRetraction
+  let := (linearStructureSheafModules D.proj)
+  exact CategoryTheory.isIso_of_leftInverse_of_generator τ (D.diagonalAction K) D.diagonalActionRetraction
     D.diagonalActionRetraction_diagonalAction D.diagonalActionRetraction_smul
     D.exists_eq_smul_id_diagonalObject ξ hgen huniq
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

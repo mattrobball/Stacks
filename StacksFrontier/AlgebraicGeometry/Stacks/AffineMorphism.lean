@@ -59,18 +59,20 @@ so it is untagged.
 * [Stacks Project, Tag 0CHQ](https://stacks.math.columbia.edu/tag/0CHQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces *is affine* when every algebraic space representing its base
@@ -85,9 +87,9 @@ abbrev IsAffineHom (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsAffineHom B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -96,7 +98,7 @@ end FiberedInGroupoids
 
 namespace AlgebraicStacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0CHQ.** A 1-morphism of algebraic stacks over `S` is *affine* when it is
@@ -110,3 +112,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

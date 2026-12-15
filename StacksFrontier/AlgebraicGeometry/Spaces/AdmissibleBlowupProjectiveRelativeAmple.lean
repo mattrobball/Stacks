@@ -45,17 +45,19 @@ are not needed. Representability of the blowup, and hence of `g`, is part of the
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 088T.** Let `Y` be a quasi-compact algebraic space, `i : Z ⟶ ℙⁿ_Y` a closed
 immersion, `U ⊆ Z` an open subspace and `b : Z' ⟶ Z` a `U`-admissible blowup, as in Lemmas 088R
@@ -107,3 +109,4 @@ theorem exists_isRelativelyAmple_of_isAdmissibleBlowup_of_projectiveSpaceImmersi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

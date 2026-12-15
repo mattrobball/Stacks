@@ -38,17 +38,19 @@ is empty, since the image point is not weakly associated to `𝒪_Y`.
 * [Stacks Project, Tag 05DB](https://stacks.math.columbia.edu/tag/05DB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y : AlgebraicSpaces B S hS}
 
 /-- The left-hand condition of Bourbaki's formula is invariant under an étale morphism of the
@@ -104,3 +106,4 @@ theorem weaklyAssociatedPoints_tensor_modulePullback_eq_of_chart (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -103,24 +103,24 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Any two parallel arrows of an inverse sequence have the same image: the index category
 `ℕᵒᵖ` is a preorder, so its hom types are subsingletons. -/
-private theorem map_eq_map (X : Functor ℕᵒᵖ C) {m n : ℕᵒᵖ} (f g : m ⟶ n) :
+private theorem map_eq_map (X : CategoryTheory.Functor ℕᵒᵖ C) {m n : ℕᵒᵖ} (f g : m ⟶ n) :
     X.map f = X.map g := by
   congr 1
   apply Subsingleton.elim
 
 /-- An inverse sequence, read as an object of the strict pro-category. -/
-public def proObj (X : Functor ℕᵒᵖ C) : StrictProCategory C :=
+public def proObj (X : CategoryTheory.Functor ℕᵒᵖ C) : StrictProCategory C :=
   (CategoryTheory.Quotient.functor (strictProRelations (C := C))).obj
     (show Paths (strictProQuiver C) from X)
 
 /-- The strict pro-morphism represented by a uniform shift together with a compatible family
 of component maps. -/
-public def proHom {X Y : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) : proObj X ⟶ proObj Y :=
+public def proHom {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y) : proObj X ⟶ proObj Y :=
   (CategoryTheory.Quotient.functor (strictProRelations (C := C))).map
     ((Paths.of (strictProQuiver C)).map f)
 
 /-- Representatives compose to the composite representative. -/
-public theorem proHom_comp {X Y Z : Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
+public theorem proHom_comp {X Y Z : CategoryTheory.Functor ℕᵒᵖ C} (f : StrictProHomRep X Y)
     (g : StrictProHomRep Y Z) : proHom f ≫ proHom g = proHom (StrictProHomRep.comp f g) :=
   ((CategoryTheory.Quotient.functor (strictProRelations (C := C))).map_comp
       ((Paths.of (strictProQuiver C)).map f)
@@ -128,13 +128,13 @@ public theorem proHom_comp {X Y Z : Functor ℕᵒᵖ C} (f : StrictProHomRep X 
     (CategoryTheory.Quotient.sound _ (strictProRelations.comp f g))
 
 /-- The identity representative represents the identity. -/
-public theorem proHom_id (X : Functor ℕᵒᵖ C) :
+public theorem proHom_id (X : CategoryTheory.Functor ℕᵒᵖ C) :
     proHom (StrictProHomRep.id X) = 𝟙 (proObj X) :=
   (CategoryTheory.Quotient.sound _ (strictProRelations.id X)).symm.trans
     ((CategoryTheory.Quotient.functor (strictProRelations (C := C))).map_id _)
 
 /-- Equivalent representatives represent the same strict pro-morphism. -/
-public theorem proHom_eq_of_equivalent {X Y : Functor ℕᵒᵖ C} {f g : StrictProHomRep X Y}
+public theorem proHom_eq_of_equivalent {X Y : CategoryTheory.Functor ℕᵒᵖ C} {f g : StrictProHomRep X Y}
     (h : f.Equivalent g) : proHom f = proHom g :=
   CategoryTheory.Quotient.sound _ (strictProRelations.equivalent f g h)
 
@@ -142,7 +142,7 @@ public theorem proHom_eq_of_equivalent {X Y : Functor ℕᵒᵖ C} {f g : Strict
 are isomorphic in the strict pro-category as soon as there is a uniform shift `c` together with
 natural families `φₙ : Xₙ ⟶ Yₙ` and `ψₙ : Y_{n+c} ⟶ Xₙ` whose two composites
 `X_{n+c} ⟶ Y_{n+c} ⟶ Xₙ` and `Y_{n+c} ⟶ Xₙ ⟶ Yₙ` are the transition maps of `X` and of `Y`. -/
-public theorem nonempty_iso_of_interleaved {X Y : Functor ℕᵒᵖ C} (c : ℕ)
+public theorem nonempty_iso_of_interleaved {X Y : CategoryTheory.Functor ℕᵒᵖ C} (c : ℕ)
     (φ : NatTrans X Y) (ψ : NatTrans (shiftedInverseSequence Y c) X)
     (hXY : ∀ n : ℕ, φ.app (op (n + c)) ≫ ψ.app (op n) =
       X.map (opHomOfLE (Nat.le_add_right n c)))
@@ -177,11 +177,11 @@ open CategoryTheory Opposite Stacks.LocalCohomology
 universe u v w
 
 /-- Two-term complexes of `S`-modules and chain maps between them form a category. -/
-public instance instCategoryTwoTerm (S : Type u) [CommRing S] :
-    Category.{max v w} (TwoTerm.{u, v, w} S) where
-  Hom A B := ChainMap A B
-  id A := ChainMap.id A
-  comp f g := ChainMap.comp g f
+public instance _root_.Stacks.NaiveCotangent.instCategoryTwoTerm (S : Type u) [CommRing S] :
+    Category.{max v w} (Stacks.NaiveCotangent.TwoTerm.{u, v, w} S) where
+  Hom A B := Stacks.NaiveCotangent.ChainMap A B
+  id A := Stacks.NaiveCotangent.ChainMap.id A
+  comp f g := Stacks.NaiveCotangent.ChainMap.comp g f
   id_comp f := by ext <;> rfl
   comp_id f := by ext <;> rfl
   assoc f g h := by ext <;> rfl
@@ -191,28 +191,28 @@ namespace TwoTerm
 variable {S : Type u} [CommRing S]
 
 /-- Composition in the category of two-term complexes is composition of chain maps. -/
-public theorem comp_eq {X Y Z : TwoTerm.{u, v, w} S} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    f ≫ g = ChainMap.comp g f := rfl
+public theorem _root_.Stacks.NaiveCotangent.TwoTerm.comp_eq {X Y Z : Stacks.NaiveCotangent.TwoTerm.{u, v, w} S} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    f ≫ g = Stacks.NaiveCotangent.ChainMap.comp g f := rfl
 
-variable (X : TwoTerm.{u, v, w} S)
+variable (X : Stacks.NaiveCotangent.TwoTerm.{u, v, w} S)
 
 /-- The inverse system `{X ⊗_S S/𝔞ⁿ}` of reductions of a two-term complex along the powers of
 an ideal, with the canonical surjections as transition maps. -/
-public def modIdealTower (𝔞 : Ideal S) : Functor ℕᵒᵖ (TwoTerm.{u, v, w} S) where
+public def _root_.Stacks.NaiveCotangent.TwoTerm.modIdealTower (𝔞 : Ideal S) : CategoryTheory.Functor ℕᵒᵖ (Stacks.NaiveCotangent.TwoTerm.{u, v, w} S) where
   obj n := X.modIdeal (𝔞 ^ n.unop)
   map f := X.modIdealMap (Ideal.pow_le_pow_right (leOfHom f.unop))
   map_id _ := X.modIdealMap_self _
   map_comp _ _ := (X.modIdealMap_comp _ _).symm
 
 /-- The `n`-th term of `X.modIdealTower 𝔞` is the reduction `X ⊗_S S/𝔞ⁿ`. -/
-@[simp] public theorem modIdealTower_obj (𝔞 : Ideal S) (n : ℕ) :
+@[simp] public theorem _root_.Stacks.NaiveCotangent.TwoTerm.modIdealTower_obj (𝔞 : Ideal S) (n : ℕ) :
     (X.modIdealTower 𝔞).obj (op n) = X.modIdeal (𝔞 ^ n) := rfl
 
 /-- The inverse system of quotients of `X` by a decreasing family `U` of submodules of `X₁`
 and by `𝔞ⁿ X₀` in degree `0`, with the canonical surjections as transition maps. -/
-public def quotTower (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
+public def _root_.Stacks.NaiveCotangent.TwoTerm.quotTower (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
     (hd : ∀ n, U n ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₀).comap X.d) :
-    Functor ℕᵒᵖ (TwoTerm.{u, v, w} S) where
+    CategoryTheory.Functor ℕᵒᵖ (Stacks.NaiveCotangent.TwoTerm.{u, v, w} S) where
   obj n := X.quotBy (U n.unop) (𝔞 ^ n.unop • ⊤) (hd n.unop)
   map f := X.quotByMap _ _ (hU (leOfHom f.unop))
     (Submodule.smul_mono_left (Ideal.pow_le_pow_right (leOfHom f.unop)))
@@ -220,18 +220,18 @@ public def quotTower (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Ant
   map_comp _ _ := (X.quotByMap_comp _ _ _ _ _ _ _).symm
 
 /-- The `n`-th term of `X.quotTower 𝔞 U hU hd` is the quotient `X / (Uₙ, 𝔞ⁿ X₀)`. -/
-@[simp] public theorem quotTower_obj (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
+@[simp] public theorem _root_.Stacks.NaiveCotangent.TwoTerm.quotTower_obj (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
     (hd : ∀ n, U n ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₀).comap X.d) (n : ℕ) :
     (X.quotTower 𝔞 U hU hd).obj (op n) = X.quotBy (U n) (𝔞 ^ n • ⊤) (hd n) := rfl
 
 /-- The comparison `X ⊗_S S/𝔞ⁿ ⟶ X / (Uₙ, 𝔞ⁿ X₀)`, for a family `U` containing `𝔞ⁿ X₁`. -/
-public def modIdealToQuot (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
+public def _root_.Stacks.NaiveCotangent.TwoTerm.modIdealToQuot (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU : Antitone U)
     (hd : ∀ n, U n ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₀).comap X.d)
     (hlo : ∀ n, (𝔞 ^ n • ⊤ : Submodule S X.X₁) ≤ U n) :
     NatTrans (X.modIdealTower 𝔞) (X.quotTower 𝔞 U hU hd) where
   app n := X.quotByMap _ _ (hlo n.unop) le_rfl
   naturality _ _ _ := by
-    refine ChainMap.ext ?_ ?_
+    refine Stacks.NaiveCotangent.ChainMap.ext ?_ ?_
     all_goals
       refine LinearMap.ext fun z => ?_
       obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ z
@@ -240,14 +240,14 @@ public def modIdealToQuot (𝔞 : Ideal S) (U : ℕ → Submodule S X.X₁) (hU 
 /-- The comparison `X / (U_{n+c}, 𝔞^{n+c} X₀) ⟶ X ⊗_S S/𝔞ⁿ`, for a family `U` with
 `U_{n+c}` inside `𝔞ⁿ X₁`.  This is the backwards half of the interleaving, and the shift `c`
 is where the Artin–Rees constant enters. -/
-public def quotShiftToModIdeal (𝔞 : Ideal S) (c : ℕ) (U : ℕ → Submodule S X.X₁)
+public def _root_.Stacks.NaiveCotangent.TwoTerm.quotShiftToModIdeal (𝔞 : Ideal S) (c : ℕ) (U : ℕ → Submodule S X.X₁)
     (hU : Antitone U) (hd : ∀ n, U n ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₀).comap X.d)
     (hhi : ∀ n, U (n + c) ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₁)) :
     NatTrans (shiftedInverseSequence (X.quotTower 𝔞 U hU hd) c) (X.modIdealTower 𝔞) where
   app n := X.quotByMap _ _ (hhi n.unop)
     (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_add_right n.unop c)))
   naturality _ _ _ := by
-    refine ChainMap.ext ?_ ?_
+    refine Stacks.NaiveCotangent.ChainMap.ext ?_ ?_
     all_goals
       refine LinearMap.ext fun z => ?_
       obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ z
@@ -259,14 +259,14 @@ carried into `𝔞ⁿ X₀` by the differential and sandwiched as
 `𝔞ⁿ X₁ ⊆ Uₙ` and `U_{n+c} ⊆ 𝔞ⁿ X₁` for a uniform `c`.  Then the inverse system of quotients
 `{X / (Uₙ, 𝔞ⁿ X₀)}` is isomorphic, in the strict pro-category, to the system of reductions
 `{X ⊗_S S/𝔞ⁿ}`. -/
-public theorem nonempty_iso_proObj_quotTower (𝔞 : Ideal S) (c : ℕ) (U : ℕ → Submodule S X.X₁)
+public theorem _root_.Stacks.NaiveCotangent.TwoTerm.nonempty_iso_proObj_quotTower (𝔞 : Ideal S) (c : ℕ) (U : ℕ → Submodule S X.X₁)
     (hU : Antitone U) (hd : ∀ n, U n ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₀).comap X.d)
     (hlo : ∀ n, (𝔞 ^ n • ⊤ : Submodule S X.X₁) ≤ U n)
     (hhi : ∀ n, U (n + c) ≤ (𝔞 ^ n • ⊤ : Submodule S X.X₁)) :
     Nonempty (proObj (X.modIdealTower 𝔞) ≅ proObj (X.quotTower 𝔞 U hU hd)) := by
   refine nonempty_iso_of_interleaved c (X.modIdealToQuot 𝔞 U hU hd hlo)
     (X.quotShiftToModIdeal 𝔞 c U hU hd hhi) (fun n => ?_) (fun n => ?_) <;>
-    refine ChainMap.ext ?_ ?_ <;>
+    refine Stacks.NaiveCotangent.ChainMap.ext ?_ ?_ <;>
     exact LinearMap.ext fun z => by
       obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ z; rfl
 
@@ -284,11 +284,11 @@ namespace CompletedPolynomialPresentation
 
 universe u v
 
-variable {A : Type u} [CommRing A] {I : Ideal A} {B : AdicFiniteTypeAlgebra.{u, v} A I}
-  (P : CompletedPolynomialPresentation I B)
+variable {A : Type u} [CommRing A] {I : Ideal A} {B : Stacks.Rig.AdicFiniteTypeAlgebra.{u, v} A I}
+  (P : Stacks.Rig.CompletedPolynomialPresentation I B)
 
 /-- The conormal submodules cut out by the ideals `J ∩ Iⁿ A⟨x⟩` decrease with `n`. -/
-public theorem conormalSub_antitone : Antitone P.conormalSub := by
+public theorem _root_.Stacks.Rig.CompletedPolynomialPresentation.conormalSub_antitone : Antitone P.conormalSub := by
   intro m n hmn
   refine Submodule.span_le.mpr ?_
   rintro _ ⟨g, hg, rfl⟩
@@ -300,30 +300,30 @@ namespace CompletedNaiveCotangentComplex
 
 universe u v
 
-variable {A : Type u} [CommRing A] {I : Ideal A} {B : AdicFiniteTypeAlgebra.{u, v} A I}
-  {P : CompletedPolynomialPresentation I B}
+variable {A : Type u} [CommRing A] {I : Ideal A} {B : Stacks.Rig.AdicFiniteTypeAlgebra.{u, v} A I}
+  {P : Stacks.Rig.CompletedPolynomialPresentation I B}
 
 /-- The inverse system `{NL^∧_{B/A} ⊗_B Bₙ}` of reductions of the completed naive cotangent
 complex modulo the powers of `I`. -/
-public noncomputable def completedReductionTower (K : CompletedNaiveCotangentComplex P) :
-    Functor ℕᵒᵖ (TwoTerm.{v, u, v} B.carrier) :=
+public noncomputable def _root_.Stacks.Rig.CompletedNaiveCotangentComplex.completedReductionTower (K : Stacks.Rig.CompletedNaiveCotangentComplex P) :
+    CategoryTheory.Functor ℕᵒᵖ (Stacks.NaiveCotangent.TwoTerm.{v, u, v} B.carrier) :=
   K.twoTerm.modIdealTower B.adicIdeal
 
 /-- The inverse system `{NL_{Bₙ/Aₙ}}`, with `NL_{Bₙ/Aₙ} = (Jₙ / Jₙ² ⟶ ⨁ᵢ Bₙ dxᵢ)` realised as
 the quotient of `NL^∧_{B/A}` by the image of `J ∩ Iⁿ A⟨x⟩` in degree `-1` and by `IⁿB` in
 degree `0`. -/
-public noncomputable def reductionTower (K : CompletedNaiveCotangentComplex P) :
-    Functor ℕᵒᵖ (TwoTerm.{v, u, v} B.carrier) :=
+public noncomputable def _root_.Stacks.Rig.CompletedNaiveCotangentComplex.reductionTower (K : Stacks.Rig.CompletedNaiveCotangentComplex P) :
+    CategoryTheory.Functor ℕᵒᵖ (Stacks.NaiveCotangent.TwoTerm.{v, u, v} B.carrier) :=
   K.twoTerm.quotTower B.adicIdeal P.conormalSub P.conormalSub_antitone
     K.conormalSub_le_comap_differential
 
 /-- Level `n` of `{NL^∧_{B/A} ⊗_B Bₙ}` is the reduction of `NL^∧_{B/A}` modulo `IⁿB`. -/
-public theorem completedReductionTower_obj (K : CompletedNaiveCotangentComplex P)
+public theorem _root_.Stacks.Rig.CompletedNaiveCotangentComplex.completedReductionTower_obj (K : Stacks.Rig.CompletedNaiveCotangentComplex P)
     (n : ℕ) :
     K.completedReductionTower.obj (op n) = K.twoTerm.modIdeal (B.adicIdeal ^ n) := rfl
 
 /-- Level `n` of `{NL_{Bₙ/Aₙ}}` is the complex `Jₙ / Jₙ² ⟶ ⨁ᵢ Bₙ dxᵢ`. -/
-public theorem reductionTower_obj (K : CompletedNaiveCotangentComplex P) (n : ℕ) :
+public theorem _root_.Stacks.Rig.CompletedNaiveCotangentComplex.reductionTower_obj (K : Stacks.Rig.CompletedNaiveCotangentComplex P) (n : ℕ) :
     K.reductionTower.obj (op n) = K.reducedComplex n := rfl
 
 /-- **Stacks 0AJS (1).**  Let `A` be a Noetherian ring, `I ⊆ A` an ideal and `B` an object of
@@ -333,8 +333,8 @@ the two systems isomorphic in the strict pro-category, and at every level the se
 the naive cotangent complex of the induced presentation `Bₙ = Aₙ[x₁, …, x_r] / Jₙ` — the
 conormal modules and the degree-`0` terms agree and the two differentials correspond. -/
 @[stacks 0AJS "part (1)"]
-public theorem nonempty_iso_reductionTower [IsNoetherianRing A]
-    (K : CompletedNaiveCotangentComplex P) :
+public theorem _root_.Stacks.Rig.CompletedNaiveCotangentComplex.nonempty_iso_reductionTower [IsNoetherianRing A]
+    (K : Stacks.Rig.CompletedNaiveCotangentComplex P) :
     Nonempty (proObj K.completedReductionTower ≅ proObj K.reductionTower) ∧
       ∀ n : ℕ, ∃ (e₁ : (K.reductionTower.obj (op n)).X₁ ≃ₗ[B.carrier]
             (P.reductionGenerators n).toExtension.Cotangent)

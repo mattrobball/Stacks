@@ -59,15 +59,17 @@ Flatness and local finite presentation of `f` are instance arguments of
 * [Stacks Project, Definition 20.48.1 (08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ U : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
 
@@ -110,8 +112,9 @@ public theorem locallyHasFiniteTorDimension_firstProjectionFamily_iff
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -127,11 +130,11 @@ outside an interval on each member of some open covering.
 
 So a statement whose hypothesis is relative perfectness for an arbitrary family of certificates is
 a statement whose hypothesis is this. -/
-public theorem isPerfectRelativeTo_firstProjectionFamily_iff [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo
+public theorem isPerfectRelativeTo_firstProjectionFamily_iff [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+    (IsPerfectRelativeTo f
         (RingedSpace.firstProjectionFamily.{d', u}
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
       RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E ∧
         RingedSpace.LocallyBoundedCohomology
           (RingedSpace.inverseImage S.toRingedSpace f.base)
@@ -144,17 +147,18 @@ degenerate family.** The direction of
 `isPerfectRelativeTo_firstProjectionFamily_iff` that reads a hypothesis: no Tor-amplitude
 information at all is needed to satisfy relative perfectness once the family of certificates is
 left free. -/
-public theorem isPerfectRelativeTo_firstProjectionFamily_of_locallyBounded [Flat f]
-    [LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+public theorem isPerfectRelativeTo_firstProjectionFamily_of_locallyBounded [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
     (hbdd : RingedSpace.LocallyBoundedCohomology
       (RingedSpace.inverseImage S.toRingedSpace f.base)
       ((derivedScalarRestriction f).obj E)) :
-    f.IsPerfectRelativeTo
+    (IsPerfectRelativeTo f
       (RingedSpace.firstProjectionFamily.{d', u}
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E :=
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) E) :=
   (isPerfectRelativeTo_firstProjectionFamily_iff f E).mpr ⟨hE, hbdd⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

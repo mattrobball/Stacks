@@ -44,7 +44,7 @@ need imports beyond its own.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -60,7 +60,7 @@ open Stacks.Cohomology.AffineBase
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (S : RationalSingularitySituation.{u})
+variable (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
 
 end RationalSingularitySituation
 

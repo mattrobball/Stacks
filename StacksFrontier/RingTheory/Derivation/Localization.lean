@@ -178,7 +178,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (D : Derivation R
 `A` extends to an `R`-derivation of any localization `L` of `A` at a submonoid `P`; on fractions
 it is given by the quotient rule `D (a / s) = (s * D a - a * D s) / s²`. Taking
 `L = Localization P` gives a derivation of `Localization P`. -/
-noncomputable def localization : Derivation R L L :=
+noncomputable def _root_.Stacks.Derivation.localization : Derivation R L L :=
   Derivation.mk'
     { toFun := locDeriv (D.restrictScalars ℤ) P L
       map_add' := fun x y => map_add _ x y
@@ -188,54 +188,54 @@ noncomputable def localization : Derivation R L L :=
 /-- As a function, `Derivation.localization` is the extension
 `Stacks.DerivationExtension.locDeriv` of `D` viewed as an additive derivation; the `R`-derivation
 structure adds only the `R`-linearity. -/
-lemma coe_localization :
-    ⇑(D.localization P L) = locDeriv (D.restrictScalars ℤ) P L := rfl
+lemma _root_.Stacks.Derivation.coe_localization :
+    ⇑((Stacks.Derivation.localization D P L)) = locDeriv (D.restrictScalars ℤ) P L := rfl
 
 /-- **`Derivation.localization` extends `D`**: it agrees with `D` on the image of `A` in the
 localization. -/
-@[simp] theorem localization_algebraMap (a : A) :
-    D.localization P L (algebraMap A L a) = algebraMap A L (D a) :=
+@[simp] theorem _root_.Stacks.Derivation.localization_algebraMap (a : A) :
+    (Stacks.Derivation.localization D P L (algebraMap A L a)) = algebraMap A L (D a) :=
   locDeriv_algebraMap (D.restrictScalars ℤ) P L a
 
 /-- **The quotient rule.** `Derivation.localization` sends the fraction `a / s` to
 `(s * D a - a * D s) / s²`. -/
-theorem localization_mk' (a : A) (s : P) :
-    D.localization P L (IsLocalization.mk' L a s) =
+theorem _root_.Stacks.Derivation.localization_mk' (a : A) (s : P) :
+    (Stacks.Derivation.localization D P L (IsLocalization.mk' L a s)) =
       IsLocalization.mk' L ((s : A) * D a - a * D (s : A)) (s * s) :=
   locDeriv_mk' (D.restrictScalars ℤ) L a s
 
 /-- **The quotient rule** in `Localization.mk` form: the extension of `D` to `Localization P`
 sends `Localization.mk a s` to `Localization.mk ((s : A) * D a - a * D s) (s * s)`. -/
-theorem localization_mk (a : A) (s : P) :
-    D.localization P (Localization P) (Localization.mk a s) =
+theorem _root_.Stacks.Derivation.localization_mk (a : A) (s : P) :
+    (Stacks.Derivation.localization D P (Localization P) (Localization.mk a s)) =
       Localization.mk ((s : A) * D a - a * D (s : A)) (s * s) := by
   rw [Localization.mk_eq_mk']
-  exact localization_mk' D P (Localization P) a s
+  exact Stacks.Derivation.localization_mk' D P (Localization P) a s
 
 omit [Algebra R A] [IsScalarTower R A L] in
 include P in
 /-- **A derivation of a localization is determined on the base ring.** Two `R`-derivations of a
 localization `L` of `A` that agree on the image of `A` are equal, because every element of `L` is
 a fraction and the denominators are units. -/
-theorem ext_of_isLocalization (D₁ D₂ : Derivation R L L)
+theorem _root_.Stacks.Derivation.ext_of_isLocalization (D₁ D₂ : Derivation R L L)
     (h : ∀ a : A, D₁ (algebraMap A L a) = D₂ (algebraMap A L a)) : D₁ = D₂ :=
   Derivation.ext fun x => DFunLike.congr_fun
     (derivation_ext_of_algebraMap P L (D₁.restrictScalars ℤ) (D₂.restrictScalars ℤ) h) x
 
 /-- **Uniqueness of the extension.** `Derivation.localization` is the only `R`-derivation of the
 localization agreeing with `D` on the image of `A`. -/
-theorem eq_localization (D' : Derivation R L L)
-    (h : ∀ a : A, D' (algebraMap A L a) = algebraMap A L (D a)) : D' = D.localization P L :=
-  ext_of_isLocalization P L D' (D.localization P L) fun a => by
-    rw [h a, localization_algebraMap]
+theorem _root_.Stacks.Derivation.eq_localization (D' : Derivation R L L)
+    (h : ∀ a : A, D' (algebraMap A L a) = algebraMap A L (D a)) : D' = (Stacks.Derivation.localization D P L) :=
+  Stacks.Derivation.ext_of_isLocalization P L D' ((Stacks.Derivation.localization D P L)) fun a => by
+    rw [h a, Stacks.Derivation.localization_algebraMap]
 
 omit [Algebra R A] [IsScalarTower R A L] in
 include P in
 /-- An `R`-derivation of a localization of `A` vanishing on the image of `A` is zero; this is
 `Derivation.ext_of_isLocalization` for the zero derivation. -/
-theorem eq_zero_of_isLocalization (D' : Derivation R L L)
+theorem _root_.Stacks.Derivation.eq_zero_of_isLocalization (D' : Derivation R L L)
     (h : ∀ a : A, D' (algebraMap A L a) = 0) : D' = 0 :=
-  ext_of_isLocalization P L D' 0 fun a => by simp [h a]
+  Stacks.Derivation.ext_of_isLocalization P L D' 0 fun a => by simp [h a]
 
 end Derivation
 

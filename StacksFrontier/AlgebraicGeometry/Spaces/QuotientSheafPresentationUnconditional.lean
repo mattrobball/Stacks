@@ -88,9 +88,10 @@ presheaf is sheafified. The `ulift…` statements have no such assumption: sheaf
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -196,3 +197,4 @@ end Lifted
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,7 +35,7 @@ from compact to perfect objects is [Stacks, Tag 09M1].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -127,7 +127,7 @@ theorem isIso_unit_of_isZero_restrict_two (N : Stacks.Duality.quasiCoherentDeriv
   rw [isIso_restrictedDerivedRestrictAdjunction_unit_app_iff]
   have hNB : IsZero ((derivedRestrict jB).obj N.obj) := isZero_derivedRestrict_obj_of_isZero jB hN
   refine isIso_of_isIso_derivedRestrict_two jA jB _ ?_ ?_ hcov
-  · exact isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jA) N.obj
+  · exact CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jA) N.obj
       inferInstance
   · refine isIso_of_source_target_iso_zero _ hNB.isoZero ?_
     exact baseChangeIso jA iA jB iB hsq _ ≪≫
@@ -143,7 +143,7 @@ hypothesis `hloc` of `CategoryTheory.Pretriangulated.exists_roof`. -/
 def KernelDetected {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     [AlgebraicGeometry.QuasiCompact j] [CompactSpace X] : Prop :=
   ∃ (ι : Type u) (K : ι → Stacks.Duality.quasiCoherentDerivedCategory X),
-    (∀ i, IsCompactObject.{u} (K i)) ∧ (∀ i, IsZero ((restrictedDerivedRestrict j).obj (K i))) ∧
+    (∀ i, CategoryTheory.IsCompactObject.{u} (K i)) ∧ (∀ i, IsZero ((restrictedDerivedRestrict j).obj (K i))) ∧
     ∀ E : Stacks.Duality.quasiCoherentDerivedCategory X,
       (∀ (i : ι) (n : ℤ) (g : (K i)⟦n⟧ ⟶ E), g = 0) →
         IsIso ((restrictedDerivedRestrictAdjunction j).unit.app E)
@@ -158,7 +158,7 @@ theorem eq_zero_of_isZero_restrict {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmer
     (g : K⟦n⟧ ⟶ (Stacks.Duality.quasiCoherentDerivedPushforward j
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j)).obj M) : g = 0 :=
   (Stacks.DerivedTruncation.subsingleton_hom_rightAdjoint_obj_of_isZero
-    (restrictedDerivedRestrictAdjunction j) (isZero_map_shift_of_isZero_map hK n) M).allEq g 0
+    (restrictedDerivedRestrictAdjunction j) (CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map hK n) M).allEq g 0
 
 /-- Restriction along a composite of open immersions kills an object exactly when restriction
 along the two in turn does. -/
@@ -171,11 +171,11 @@ theorem isZero_derivedRestrict_comp_iff {W₀ U₀ Y : Scheme.{u}} (a : W₀ ⟶
   have e : (DerivedCategory.homologyFunctor W₀.Modules n).obj ((derivedRestrict (a ≫ p)).obj E) ≅
       (DerivedCategory.homologyFunctor W₀.Modules n).obj
         ((derivedRestrict a).obj ((derivedRestrict p).obj E)) :=
-    ((Scheme.Modules.restrictFunctor (a ≫ p)).mapDerivedCategoryHomologyIso n).app E ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor (a ≫ p)) n)).app E ≪≫
       (Scheme.Modules.restrictFunctorComp a p).app _ ≪≫
       (Scheme.Modules.restrictFunctor a).mapIso
-        (((Scheme.Modules.restrictFunctor p).mapDerivedCategoryHomologyIso n).app E).symm ≪≫
-      (((Scheme.Modules.restrictFunctor a).mapDerivedCategoryHomologyIso n).app _).symm
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor p) n)).app E).symm ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor a) n)).app _).symm
   exact ⟨fun h => h.of_iso e.symm, fun h => h.of_iso e⟩
 
 /-- `restrictedDerivedRestrict` along a composite of open immersions kills an object exactly when
@@ -185,9 +185,9 @@ theorem isZero_restrictedDerivedRestrict_comp_iff {W₀ U₀ Y : Scheme.{u}} (a 
     (E : Stacks.Duality.quasiCoherentDerivedCategory Y) :
     IsZero ((restrictedDerivedRestrict (a ≫ p)).obj E) ↔
       IsZero ((restrictedDerivedRestrict a).obj ((restrictedDerivedRestrict p).obj E)) :=
-  ⟨fun h => isZero_fullSubcategory_of_isZero_obj ((isZero_derivedRestrict_comp_iff a p E.obj).1
+  ⟨fun h => CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj ((isZero_derivedRestrict_comp_iff a p E.obj).1
       (isZero_derivedRestrict_obj_of_isZero _ h)),
-    fun h => isZero_fullSubcategory_of_isZero_obj ((isZero_derivedRestrict_comp_iff a p E.obj).2
+    fun h => CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj ((isZero_derivedRestrict_comp_iff a p E.obj).2
       (isZero_derivedRestrict_obj_of_isZero _ h))⟩
 
 end TwoCover
@@ -260,33 +260,33 @@ theorem kernelDetected_of_excision (h : KernelDetected iA) : KernelDetected jB :
   have hker : ∀ N : Stacks.Duality.quasiCoherentDerivedCategory Y,
       IsZero ((restrictedDerivedRestrict jB).obj N) → IsIso (adjA.unit.app N) :=
     fun N hN => isIso_unit_of_isZero_restrict_two jA jB iA iB hsq hcov N hN
-  choose R hRA hRB using fun i => exists_glue adjA adjB adjB' βBA βAB (P i) 0
+  choose R hRA hRB using fun i => CategoryTheory.Pretriangulated.exists_glue adjA adjB adjB' βBA βAB (P i) 0
     ((hP0 i).iso ((restrictedDerivedRestrict iB).map_isZero (isZero_zero _)))
   have hR0 : ∀ i, IsZero ((restrictedDerivedRestrict jB).obj (R i)) := fun i =>
     (isZero_zero _).of_iso (hRB i).some
   refine ⟨ι, R, fun i => ?_, hR0, fun E hE => ?_⟩
-  · exact isCompactObject_of_isCompactObject_restrict adjA adjB hker (R i)
-      (isCompactObject_of_iso (hRA i).some (hPc i))
-      (isCompactObject_of_iso (hRB i).some
-        (isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory B)))
+  · exact CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjA adjB hker (R i)
+      (CategoryTheory.isCompactObject_of_iso (hRA i).some (hPc i))
+      (CategoryTheory.isCompactObject_of_iso (hRB i).some
+        (CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory B)))
   · obtain ⟨Cn, π, δ, hT⟩ := distinguished_cocone_triangle (adjB.unit.app E)
     have hCB : IsZero ((restrictedDerivedRestrict jB).obj Cn) :=
       Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict jB).map_distinguished _ hT)
-        (isIso_map_unit_of_isIso_counit adjB E inferInstance)
+        (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjB E inferInstance)
     have hCA : IsIso (adjA.unit.app Cn) := hker Cn hCB
     -- `Cn` is right orthogonal to the shifts of the `R i`
     have hEo : ((ofObj R).shiftClosure ℤ).rightOrthogonal E := by
-      rwa [rightOrthogonal_shiftClosure_ofObj_iff]
+      rwa [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
     have hMo : ((ofObj R).shiftClosure ℤ).rightOrthogonal
         ((Stacks.Duality.quasiCoherentDerivedPushforward jB
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs jB)).obj
             ((restrictedDerivedRestrict jB).obj E)) := by
-      rw [rightOrthogonal_shiftClosure_ofObj_iff]
+      rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
       intro i n g
       exact eq_zero_of_isZero_restrict jB (hR0 i) n _ g
     have hCo : ((ofObj R).shiftClosure ℤ).rightOrthogonal Cn :=
       ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT hEo hMo
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hCo
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hCo
     -- so `Cn|_A` is right orthogonal to the shifts of the `P i`
     have hCAo : ∀ (i : ι) (n : ℤ) (g : (P i)⟦n⟧ ⟶ (restrictedDerivedRestrict jA).obj Cn),
         g = 0 := by
@@ -297,7 +297,7 @@ theorem kernelDetected_of_excision (h : KernelDetected iA) : KernelDetected jB :
     have hCA' : IsIso (adjA'.unit.app ((restrictedDerivedRestrict jA).obj Cn)) := hPdet _ hCAo
     have hCC : IsZero
         ((restrictedDerivedRestrict iA).obj ((restrictedDerivedRestrict jA).obj Cn)) :=
-      isZero_fullSubcategory_of_isZero_obj
+      CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
         (isZero_derivedRestrict_comp_of_isZero iA iB jA jB hsq.w
           (isZero_derivedRestrict_obj_of_isZero jB hCB))
     have hCA0 : IsZero ((restrictedDerivedRestrict jA).obj Cn) :=
@@ -341,16 +341,16 @@ theorem kernelDetected_comp (hj : KernelDetected j) (hi : KernelDetected i) :
   obtain ⟨ι₀, G, hGc, hGgen⟩ :=
     Stacks.Duality.QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
   let G' : Option ι₀ → Stacks.Duality.quasiCoherentDerivedCategory Y := fun o => o.elim 0 G
-  have hG'c : ∀ o, IsCompactObject.{u} (G' o) := fun o => by
+  have hG'c : ∀ o, CategoryTheory.IsCompactObject.{u} (G' o) := fun o => by
     cases o with
-    | none => exact isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory Y)
+    | none => exact CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory Y)
     | some k => exact hGc k
-  have hG'gen : (ofObj G').IsWeakTriangulatedGenerator := by
+  have hG'gen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj G')) := by
     intro E hE
     refine hGgen E ?_
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hE ⊢
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hE ⊢
     exact fun k n g => hE (some k) n g
-  choose c hcc hcP using fun k => exists_isCompactObject_iso_biprod_shift adjj K hKc hK0
+  choose c hcc hcP using fun k => CategoryTheory.Pretriangulated.exists_isCompactObject_iso_biprod_shift adjj K hKc hK0
     hKdet G' hG'c hG'gen (P k) (hPc k)
   have hc0 : ∀ k, IsZero ((restrictedDerivedRestrict (i ≫ j)).obj (c k)) := fun k => by
     rw [isZero_restrictedDerivedRestrict_comp_iff]
@@ -359,7 +359,7 @@ theorem kernelDetected_comp (hj : KernelDetected j) (hi : KernelDetected i) :
       have := adji.leftAdjoint_preservesColimits
       preservesBinaryBiproducts_of_preservesBinaryCoproducts _
     refine IsZero.of_iso ?_ ((restrictedDerivedRestrict i).mapBiprod _ _)
-    exact (biprod_isZero_iff _ _).2 ⟨hP0 k, isZero_map_shift_of_isZero_map (hP0 k) 1⟩
+    exact (biprod_isZero_iff _ _).2 ⟨hP0 k, CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map (hP0 k) 1⟩
   have hK0' : ∀ k, IsZero ((restrictedDerivedRestrict (i ≫ j)).obj (K k)) := fun k => by
     rw [isZero_restrictedDerivedRestrict_comp_iff]
     exact (restrictedDerivedRestrict i).map_isZero (hK0 k)
@@ -374,21 +374,21 @@ theorem kernelDetected_comp (hj : KernelDetected j) (hi : KernelDetected i) :
   · obtain ⟨Cn, π, δ, hT⟩ := distinguished_cocone_triangle (adjc.unit.app E)
     have hCc : IsZero ((restrictedDerivedRestrict (i ≫ j)).obj Cn) :=
       Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict (i ≫ j)).map_distinguished _ hT)
-        (isIso_map_unit_of_isIso_counit adjc E inferInstance)
+        (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjc E inferInstance)
     have hEo : ((ofObj F).shiftClosure ℤ).rightOrthogonal E := by
-      rwa [rightOrthogonal_shiftClosure_ofObj_iff]
+      rwa [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
     have hMo : ((ofObj F).shiftClosure ℤ).rightOrthogonal
         ((Stacks.Duality.quasiCoherentDerivedPushforward (i ≫ j)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs (i ≫ j))).obj
             ((restrictedDerivedRestrict (i ≫ j)).obj E)) := by
-      rw [rightOrthogonal_shiftClosure_ofObj_iff]
+      rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
       intro k n g
       cases k with
       | inl k => exact eq_zero_of_isZero_restrict (i ≫ j) (hK0' k) n _ g
       | inr k => exact eq_zero_of_isZero_restrict (i ≫ j) (hc0 k) n _ g
     have hCo : ((ofObj F).shiftClosure ℤ).rightOrthogonal Cn :=
       ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT hEo hMo
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hCo
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hCo
     have hCj : IsIso (adjj.unit.app Cn) := hKdet Cn fun k n g => hCo (Sum.inl k) n g
     have hCPo : ∀ (k : ι₂) (n : ℤ) (g : (P k)⟦n⟧ ⟶ (restrictedDerivedRestrict j).obj Cn),
         g = 0 := by
@@ -462,7 +462,7 @@ theorem kernelDetected_of_surjective {X U : Scheme.{u}} (j : U ⟶ X) [IsOpenImm
   rw [isIso_restrictedDerivedRestrictAdjunction_unit_app_iff]
   exact isIso_of_isIso_derivedRestrict _ (fun _ : PUnit.{u + 1} => j)
     (fun x => ⟨PUnit.unit, hj x⟩) fun _ =>
-      isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction j) E.obj inferInstance
+      CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction j) E.obj inferInstance
 
 end Base
 
@@ -568,31 +568,31 @@ there is a distinguished triangle `I ⟶ c ⟶ Z ⟶ I[1]` with `Z` compact, `Z|
 `CategoryTheory.Pretriangulated.exists_fac_triangEnvelope_of_localizingClosure`), because `K` lies
 in the localizing subcategory generated by such objects. -/
 theorem exists_distTriang_comp_eq_zero {c K : Stacks.Duality.quasiCoherentDerivedCategory X}
-    [IsCompactObject.{u} c] (hK : IsZero ((restrictedDerivedRestrict j).obj K)) (α : c ⟶ K) :
+    [CategoryTheory.IsCompactObject.{u} c] (hK : IsZero ((restrictedDerivedRestrict j).obj K)) (α : c ⟶ K) :
     ∃ (I Z : Stacks.Duality.quasiCoherentDerivedCategory X) (u : I ⟶ c) (v : c ⟶ Z)
-      (w : Z ⟶ I⟦(1 : ℤ)⟧), Triangle.mk u v w ∈ distTriang _ ∧ IsCompactObject.{u} Z ∧
+      (w : Z ⟶ I⟦(1 : ℤ)⟧), Triangle.mk u v w ∈ distTriang _ ∧ CategoryTheory.IsCompactObject.{u} Z ∧
         IsZero ((restrictedDerivedRestrict j).obj Z) ∧ u ≫ α = 0 := by
   obtain ⟨ι, K₀, hKc, hK0, hKdet⟩ := kernelDetected j
   let adj := restrictedDerivedRestrictAdjunction j
   have := hKc
-  have hN := localizingClosure_of_isZero adj K₀ hKc hK0 hKdet hK
-  obtain ⟨σ, Z, hZ, a, b, hab⟩ := exists_fac_triangEnvelope_of_localizingClosure K₀ hN α
+  have hN := CategoryTheory.Pretriangulated.localizingClosure_of_isZero adj K₀ hKc hK0 hKdet hK
+  obtain ⟨σ, Z, hZ, a, b, hab⟩ := CategoryTheory.Pretriangulated.exists_fac_triangEnvelope_of_localizingClosure K₀ hN α
   obtain ⟨hiso, htri, -, -⟩ :=
-   isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject.{u}
+   CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject.{u}
       (D := Stacks.Duality.quasiCoherentDerivedCategory X)
-  have hZc : IsCompactObject.{u} Z := by
+  have hZc : CategoryTheory.IsCompactObject.{u} Z := by
     have hret : ObjectProperty.IsStableUnderRetracts
-        (IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X)) :=
-      ⟨fun r hB => isCompactObject_of_retract hB r.i r.r r.retract⟩
+        (CategoryTheory.IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X)) :=
+      ⟨fun r hB => CategoryTheory.isCompactObject_of_retract hB r.i r.r r.retract⟩
     have hle : (ObjectProperty.singleton (∐ fun i : σ ↦ K₀ i)).triangEnvelope ≤
-        IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X) := by
+        CategoryTheory.IsCompactObject.{u, _, _} (C := Stacks.Duality.quasiCoherentDerivedCategory X) := by
       rw [triangEnvelope_le_iff, singleton_le_iff]
-      exact isCompactObject_sigma (fun i : σ ↦ K₀ i) (fun _ => inferInstance)
+      exact CategoryTheory.isCompactObject_sigma (fun i : σ ↦ K₀ i) (fun _ => inferInstance)
     exact hle _ hZ
-  obtain ⟨hk₁, hk₂, hk₃⟩ := kerProp_isTriangulated (L := restrictedDerivedRestrict j)
+  obtain ⟨hk₁, hk₂, hk₃⟩ := CategoryTheory.Pretriangulated.kerProp_isTriangulated (L := restrictedDerivedRestrict j)
   have hZj : IsZero ((restrictedDerivedRestrict j).obj Z) := by
     have hle : (ObjectProperty.singleton (∐ fun i : σ ↦ K₀ i)).triangEnvelope ≤
-        kerProp (restrictedDerivedRestrict j) := by
+        CategoryTheory.Pretriangulated.kerProp (restrictedDerivedRestrict j) := by
       rw [triangEnvelope_le_iff, singleton_le_iff]
       have := adj.leftAdjoint_preservesColimits
       change IsZero ((restrictedDerivedRestrict j).obj _)
@@ -612,7 +612,7 @@ conservative, and every morphism `j^* c ⟶ j^* E` with `c` compact is `j^* g �
 morphism `g : c' ⟶ E` out of a compact object (`CategoryTheory.Pretriangulated.exists_roof`). -/
 theorem isZero_restrict_of_forall_isCompactObject
     (E : Stacks.Duality.quasiCoherentDerivedCategory X)
-    (h : ∀ c : Stacks.Duality.quasiCoherentDerivedCategory X, IsCompactObject.{u} c →
+    (h : ∀ c : Stacks.Duality.quasiCoherentDerivedCategory X, CategoryTheory.IsCompactObject.{u} c →
       ∀ g : c ⟶ E, (restrictedDerivedRestrict j).map g = 0) :
     IsZero ((restrictedDerivedRestrict j).obj E) := by
   obtain ⟨ι, K₀, hKc, hK0, hKdet⟩ := kernelDetected j
@@ -621,10 +621,10 @@ theorem isZero_restrict_of_forall_isCompactObject
   let adj := restrictedDerivedRestrictAdjunction j
   refine Stacks.Duality.OpenImmersion.isZero_of_isZero_quasiCoherentDerivedPushforward j
     (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j) _ (hGgen _ ?_)
-  rw [rightOrthogonal_shiftClosure_ofObj_iff]
+  rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
   intro k n g'
-  have : IsCompactObject.{u} ((G k)⟦n⟧) := isCompactObject_shift (hGc k) n
-  obtain ⟨c, s, g'', hc, hs, hfac⟩ := exists_roof adj K₀ hKc hK0 hKdet
+  have : CategoryTheory.IsCompactObject.{u} ((G k)⟦n⟧) := CategoryTheory.isCompactObject_shift (hGc k) n
+  obtain ⟨c, s, g'', hc, hs, hfac⟩ := CategoryTheory.Pretriangulated.exists_roof adj K₀ hKc hK0 hKdet
     ((adj.homEquiv _ _).symm g')
   have h0 : (adj.homEquiv _ _).symm g' = 0 := by
     rw [h c hc g''] at hfac

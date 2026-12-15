@@ -116,10 +116,11 @@ composing with them.
 * [Stacks Project, Tag 0DHX](https://stacks.math.columbia.edu/tag/0DHX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe v u
 
@@ -775,3 +776,4 @@ def limitAlgebraIsoSections (hW₀ : IsAffineOpen W₀) :
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

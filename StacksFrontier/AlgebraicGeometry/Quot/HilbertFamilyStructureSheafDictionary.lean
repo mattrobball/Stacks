@@ -67,15 +67,17 @@ proper-support and flatness entries of that dictionary, in both directions, the 
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.RingedSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,16 +87,16 @@ attribute [local instance] pointTopology
 v4.35.0; supply the functor-category instance. (Not `private`: the exposed definitions below
 cannot use private instances.) -/
 local instance (priority := high) hasPullbacks_presheaf_hilbertFamilyStructureSheafDictionary
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_hilbertFamilyStructureSheafDictionary
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two spellings of the direct image of the structure sheaf -/
 
@@ -113,8 +115,8 @@ def pushforwardStructureSheafIsoChartDirectImage :
 /-- The direct image of the structure sheaf of a closed subspace, in its chart spelling, is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_chartDirectImage_structureSheafModule :
-    (chartDirectImage.{u, u} B S hS (subspaceInclusion B S hS X Z) Z.property.2
-      (structureSheafModule B S hS ⟨Z.val.toFunctor, Z.property.1⟩)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (chartDirectImage.{u, u} B S hS (subspaceInclusion B S hS X Z) Z.property.2
+      (structureSheafModule B S hS ⟨Z.val.toFunctor, Z.property.1⟩))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (pushforwardStructureSheafIsoChartDirectImage B S hS X Z)
     (isQuasicoherentOnSite_pushforwardStructureSheaf B S hS X Z)
@@ -297,10 +299,10 @@ def hilbertFamilyOfClosedSubspace (f : X ⟶ Y) (hf : IsFinitePresentation B S h
       (definingIdealSheaf B S hS (schemeBaseChangeSpace f T) W).toSheafOfModules)
     (hchart : ∀ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ schemeBaseChange f T),
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS
             (subspaceInclusion B S hS (schemeBaseChangeSpace f T) W)).toSheafOfModules ↔
@@ -349,17 +351,17 @@ theorem exists_hilbertFamily_definingIdealSheaf_eq (f : X ⟶ Y)
     (hf : IsFinitePresentation B S hS f.hom) (T : SchemesOverPresheaf B S hS Y)
     (I : (SheafOfModules.unit
       (structureRingSheaf B S hS (schemeBaseChangeSpace f T))).Submodule)
-    (hqc : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (hft : ∀ W : ClosedSubspaces B S hS (schemeBaseChange f T),
       SheafOfModules.IsFiniteTypeOnSite
         (definingIdealSheaf B S hS (schemeBaseChangeSpace f T) W).toSheafOfModules)
     (hchart : ∀ (W : ClosedSubspaces B S hS (schemeBaseChange f T))
       (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ schemeBaseChange f T),
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS
             (subspaceInclusion B S hS (schemeBaseChangeSpace f T) W)).toSheafOfModules ↔
@@ -396,8 +398,8 @@ is a family classified by the Hilbert functor of `f` over `T`. -/
 def hilbertFamilyOfQuotConditions (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
     (T : SchemesOverPresheaf B S hS Y)
     (W : ClosedSubspaces B S hS (schemeBaseChange f T))
-    (hfpq : (pushforwardStructureSheaf B S hS
-      (schemeBaseChangeSpace f T) W).IsFinitePresentationOnSite)
+    (hfpq : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureSheaf B S hS
+      (schemeBaseChangeSpace f T) W)))
     (hflat : IsFlatOver B S hS (schemeBaseChangeSpace f T).property
       (schemeBaseChangeProjectionHom B S hS f T).hom
       (pushforwardStructureSheaf B S hS (schemeBaseChangeSpace f T) W))
@@ -442,8 +444,8 @@ theorem exists_hilbertFamily_definingIdealSheaf_eq_of_quotConditions (f : X ⟶ 
     (hf : IsFinitePresentation B S hS f.hom) (T : SchemesOverPresheaf B S hS Y)
     (I : (SheafOfModules.unit
       (structureRingSheaf B S hS (schemeBaseChangeSpace f T))).Submodule)
-    (hfpq : (cokernel I.ι : Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
-      (schemeBaseChangeSpace f T).property).IsFinitePresentationOnSite)
+    (hfpq : (SheafOfModules.IsFinitePresentationOnSite (cokernel I.ι : Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
+      (schemeBaseChangeSpace f T).property)))
     (hflat : IsFlatOver B S hS (schemeBaseChangeSpace f T).property
       (schemeBaseChangeProjectionHom B S hS f T).hom
       (cokernel I.ι : Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
@@ -457,17 +459,17 @@ theorem exists_hilbertFamily_definingIdealSheaf_eq_of_quotConditions (f : X ⟶ 
           (schemeBaseChangeSpace f T).property))) :
     ∃ z : HilbertFamily f T,
       definingIdealSheaf B S hS (schemeBaseChangeSpace f T) ⟨z.Z, z.closed⟩ = I := by
-  have hcok : (cokernel I.ι : Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
-      (schemeBaseChangeSpace f T).property).IsQuasicoherentOnSite := inferInstance
-  have hunit : (SheafOfModules.unit
+  have hcok : (SheafOfModules.IsQuasicoherentOnSite (cokernel I.ι : Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
+      (schemeBaseChangeSpace f T).property)) := inferInstance
+  have hunit : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit
       (structureRingSheaf B S hS (schemeBaseChangeSpace f T)) :
         Modules.{u, u} B S hS (schemeBaseChangeSpace f T).obj
-          (schemeBaseChangeSpace f T).property).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
-  have hqc : I.toSheafOfModules.IsQuasicoherentOnSite :=
+          (schemeBaseChangeSpace f T).property)) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) :=
     @isQuasicoherent_left_of_shortExact _ _ _ _ _
       (ShortComplex.mk I.ι (cokernel.π I.ι) (cokernel.condition I.ι))
-      (ShortComplex.shortExact_mk_cokernel_π I.ι)
+      (CategoryTheory.ShortComplex.shortExact_mk_cokernel_π I.ι)
       (fun G => (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS _ _ G).1)
       hunit hcok
   obtain ⟨W, hW⟩ := exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B S hS
@@ -496,3 +498,4 @@ end Converse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,15 +57,17 @@ constructed has an affine target.
 * [Stacks Project, Tag 0CK6](https://stacks.math.columbia.edu/tag/0CK6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {X' Y Bs : AlgebraicSpaces C S hS} {Z : ClosedSubspaces C S hS X'.obj}
   (hZ : IsFirstOrderThickening C S hS X' Z.val) {q : Y ⟶ Bs}
   {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y} {p : X' ⟶ Bs}
@@ -249,7 +251,7 @@ private theorem appTop_map_twistHom (hZ : IsFirstOrderThickening C S hS X' Z.val
     (f : (structureRingSheaf C S hS Y).obj.obj (op c.Q)) :
     ((BigFppfOver.toScheme C S hS).map (c.twistHom hZ hα θ hQ)).appTop.hom f =
       c.twist hZ hα θ f :=
-  haveI : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   (congrArg (fun φ ↦ φ.appTop.hom f) (c.toScheme_map_twistHom hZ hα θ hQ)).trans
     (c.twistScheme_appTop hZ hα θ f)
@@ -487,3 +489,4 @@ end Remark
 end AlgebraicGeometry.Space
 
 end
+end Stacks

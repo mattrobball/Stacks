@@ -59,17 +59,19 @@ set is dense and consists of codimension-zero points.
 * [Stacks Project, Tag 0BAR](https://stacks.math.columbia.edu/tag/0BAR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0BAQ, conditions (1) and (2).** A point of an algebraic space has a local ring of
@@ -124,8 +126,8 @@ theorem localRingDimension_eq_zero_iff_genericPoint_of_iso (hF : IsAlgebraicSpac
   have hgen : pointsMap B S hS (yoneda.obj U) e.hom p ∈ genericPoints (points B S hS F) ↔
       pointsToScheme B S hS U p ∈
         genericPoints ((BigFppfOver.toScheme B S hS).obj U) :=
-    ((pointsHomeomorphOfIso B S hS e).mem_genericPoints_iff p).trans
-      ((schemePointsHomeomorph B S hS U).mem_genericPoints_iff p).symm
+    ((Homeomorph.mem_genericPoints_iff (pointsHomeomorphOfIso B S hS e) p)).trans
+      ((Homeomorph.mem_genericPoints_iff (schemePointsHomeomorph B S hS U) p)).symm
   exact ⟨fun hdim => hgen.mpr
       ((localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS hF _).mp hdim
         U e.hom _ (isEtale_of_isIso B S hS e.hom) hchart),
@@ -166,3 +168,4 @@ theorem codimensionZeroPoints_dense (hF : IsAlgebraicSpace B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

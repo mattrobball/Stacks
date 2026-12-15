@@ -78,7 +78,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 /-- A sheaf of commutative rings on a topological space, read as a ringed site: the site is the
 site of opens of the space with the open-cover topology, and the structure sheaf is the given
 sheaf. Its `ringSheaf` is `structureSheaf Rc`. -/
-abbrev ringedSite : RingedSite.{u, u, u} where
+abbrev ringedSite : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Opens X
   J := Opens.grothendieckTopology X
   O := Rc
@@ -89,7 +89,7 @@ compatibility with scalars are the same data; the compatibility with restriction
 site-level one along the inclusions, using that composing two inclusions of opens gives the
 transitive inclusion. -/
 def ofSite (K I : CochainComplex (StructureSheafModules Rc) ℤ)
-    (H : RingedSite.SheafHomComplex (ringedSite Rc) K I) : SheafHomComplex Rc K I where
+    (H : AlgebraicGeometry.RingedSite.SheafHomComplex (ringedSite Rc) K I) : SheafHomComplex Rc K I where
   obj := H.obj
   sectionsIso := H.sectionsIso
   restrict_natural := by
@@ -103,7 +103,7 @@ def ofSite (K I : CochainComplex (StructureSheafModules Rc) ℤ)
 ringed space: the site-level construction of [Stacks, Tag 0A8Z], with its bifunctorial action,
 read on the ringed site of the space. -/
 def sheafHomComplexConstruction : SheafHomComplexConstruction Rc where
-  complex K I := ofSite Rc K I (RingedSite.sheafHomComplex (ringedSite Rc) K I)
+  complex K I := ofSite Rc K I (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K I)
   map {_ _ _ _} g f := Cohomology.InternalHom.sheafHomComplexMap (ringedSite Rc) g f
   map_isInduced g f :=
     (Cohomology.InternalHom.sheafHomComplexConstruction (ringedSite Rc)).map_isInduced g f

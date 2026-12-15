@@ -32,34 +32,36 @@ of [Stacks, Tag 0G8J].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Affine étale local sections of a smooth morphism** ([Stacks, Tag 055U]): through every
 point `s` of the image of a smooth `f : X ⟶ S` there is an affine scheme `Spec R` étale over `S`,
 with `s` in its image, over which `f` has a section. -/
-theorem exists_affine_etale_section_of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] (s : S)
+theorem exists_affine_etale_section_of_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f] (s : S)
     (hs : s ∈ Set.range f.base) :
-    ∃ (R : CommRingCat.{u}) (e : Spec R ⟶ S) (_ : Etale e) (σ : Spec R ⟶ X),
+    ∃ (R : CommRingCat.{u}) (e : AlgebraicGeometry.Spec R ⟶ S) (_ : AlgebraicGeometry.Etale e) (σ : AlgebraicGeometry.Spec R ⟶ X),
       σ ≫ f = e ∧ s ∈ Set.range e.base := by
   obtain ⟨W, σ, hσ⟩ := exists_etaleNeighborhood_lift_of_smooth f s hs
   obtain ⟨V, hV, hpV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := W.scheme) (x := W.point) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := W.scheme) (x := W.point) (U := ⊤) trivial
   refine ⟨Γ(W.scheme, V), hV.fromSpec ≫ W.toBase, inferInstance, hV.fromSpec ≫ σ,
     by rw [Category.assoc, hσ], ?_⟩
   obtain ⟨y, hy⟩ : W.point ∈ Set.range hV.fromSpec.base := by rwa [hV.range_fromSpec]
-  exact ⟨y, by rw [Scheme.Hom.comp_apply, hy, W.map_point]⟩
+  exact ⟨y, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hy, W.map_point]⟩
 
 /-- **Finitely many affine étale local sections cover the base** of a smooth surjective morphism
 to a quasi-compact scheme. -/
 @[sga "7 XII 1.2" "more general"]
-theorem exists_finite_affine_etale_sections_of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
-    [Surjective f] [CompactSpace S] :
-    ∃ (ι : Type u) (_ : Finite ι) (R : ι → CommRingCat.{u}) (e : ∀ i, Spec (R i) ⟶ S)
-      (_ : ∀ i, Etale (e i)) (σ : ∀ i, Spec (R i) ⟶ X),
+theorem exists_finite_affine_etale_sections_of_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.Surjective f] [CompactSpace S] :
+    ∃ (ι : Type u) (_ : Finite ι) (R : ι → CommRingCat.{u}) (e : ∀ i, AlgebraicGeometry.Spec (R i) ⟶ S)
+      (_ : ∀ i, AlgebraicGeometry.Etale (e i)) (σ : ∀ i, AlgebraicGeometry.Spec (R i) ⟶ X),
       (∀ i, σ i ≫ f = e i) ∧ ⋃ i, Set.range (e i).base = Set.univ := by
   choose R e he σ hσ hs using
     fun s : S => exists_affine_etale_section_of_smooth f s (f.surjective s)
@@ -79,28 +81,28 @@ namespace TopDegreeDifferential
 of relative dimension `m + 1` with a section and with `B' ⟶ Γ(Y', 𝒪_{Y'})` bijective, then it
 vanishes for `g`. -/
 private theorem topDifferentialVanishes_succ_of_faithfullyFlat_of_lift
-    {B B' : CommRingCat.{u}} (φ : B ⟶ B') (hφ : φ.hom.FaithfullyFlat) (m : ℕ) {Y : Scheme.{u}}
-    (g : Y ⟶ Spec B) [IsProper g] [SmoothOfRelativeDimension (m + 1) g] [IsIso g.appTop]
-    (σ₀ : Spec B' ⟶ Y) (hσ₀ : σ₀ ≫ g = Spec.map φ)
-    (h : ∀ (Y' : Scheme.{u}) (f' : Y' ⟶ Spec B') [IsProper f']
-      [SmoothOfRelativeDimension (m + 1) f'] [IsIso f'.appTop] (σ : Spec B' ⟶ Y'),
+    {B B' : CommRingCat.{u}} (φ : B ⟶ B') (hφ : φ.hom.FaithfullyFlat) (m : ℕ) {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec B) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) g] [IsIso g.appTop]
+    (σ₀ : AlgebraicGeometry.Spec B' ⟶ Y) (hσ₀ : σ₀ ≫ g = AlgebraicGeometry.Spec.map φ)
+    (h : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : Y' ⟶ AlgebraicGeometry.Spec B') [AlgebraicGeometry.IsProper f']
+      [AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) f'] [IsIso f'.appTop] (σ : AlgebraicGeometry.Spec B' ⟶ Y'),
       σ ≫ f' = 𝟙 _ → TopDifferentialVanishes f' (m + 1)) :
     TopDifferentialVanishes g (m + 1) := by
-  have : CompactSpace Y := (quasiCompact_iff_compactSpace g).1 inferInstance
-  have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated g
-  have : Flat (Spec.map φ) := (HasRingHomProperty.Spec_iff (P := @Flat)).2
+  have : CompactSpace Y := (AlgebraicGeometry.quasiCompact_iff_compactSpace g).1 inferInstance
+  have : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).2
     (RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.1 hφ).1
-  let f' := pullback.snd g (Spec.map φ)
-  have hsq := IsPullback.of_hasPullback g (Spec.map φ)
-  have := smoothOfRelativeDimension_isStableUnderBaseChange (n := m + 1)
-  have : IsProper f' :=
-    MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
-  have : SmoothOfRelativeDimension (m + 1) f' :=
-    MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension (m + 1)) hsq inferInstance
+  let f' := pullback.snd g (AlgebraicGeometry.Spec.map φ)
+  have hsq := IsPullback.of_hasPullback g (AlgebraicGeometry.Spec.map φ)
+  have := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := m + 1)
+  have : AlgebraicGeometry.IsProper f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (m + 1) f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.SmoothOfRelativeDimension (m + 1)) hsq inferInstance
   have : IsIso f'.appTop := by
     have hΓ := Stacks.Descent.isPullback_SpecMap_appTop_of_isPullback_of_flat hsq
-    have : IsIso (Spec.map f'.appTop) := hΓ.isIso_fst_of_isIso
-    exact (ConcreteCategory.isIso_iff_bijective _).2 (isIso_SpecMap_iff.1 inferInstance)
+    have : IsIso (AlgebraicGeometry.Spec.map f'.appTop) := hΓ.isIso_fst_of_isIso
+    exact (ConcreteCategory.isIso_iff_bijective _).2 (AlgebraicGeometry.isIso_SpecMap_iff.1 inferInstance)
   exact rightDerived_map_deRham_d_eq_zero_of_faithfullyFlat φ.hom hφ g f' _ hsq m m
     (h _ f' (pullback.lift σ₀ (𝟙 _) (by rw [hσ₀, Category.id_comp])) (pullback.lift_snd _ _ _))
 
@@ -111,46 +113,46 @@ of relative dimension `n` with `B` in `P`, with a section and with `B ⟶ Γ(Y, 
 it vanishes for every such morphism which is surjective, with or without a section. -/
 theorem topDifferentialVanishes_of_section_of_mem (P : CommRingCat.{u} → Prop)
     (hP : ∀ {A B : CommRingCat.{u}} (φ : A ⟶ B), P A → φ.hom.FiniteType → P B) (n : ℕ)
-    (h : ∀ (B : CommRingCat.{u}), P B → ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec B) [IsProper g]
-      [SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : Spec B ⟶ Y), σ ≫ g = 𝟙 _ →
+    (h : ∀ (B : CommRingCat.{u}), P B → ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec B) [AlgebraicGeometry.IsProper g]
+      [AlgebraicGeometry.SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : AlgebraicGeometry.Spec B ⟶ Y), σ ≫ g = 𝟙 _ →
       TopDifferentialVanishes g n)
-    {B : CommRingCat.{u}} (hB : P B) {Y : Scheme.{u}} (g : Y ⟶ Spec B) [IsProper g]
-    [SmoothOfRelativeDimension n g] [Surjective g] [IsIso g.appTop] :
+    {B : CommRingCat.{u}} (hB : P B) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec B) [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.SmoothOfRelativeDimension n g] [AlgebraicGeometry.Surjective g] [IsIso g.appTop] :
     TopDifferentialVanishes g n := by
   cases n with
   | zero => exact topDifferentialVanishes_zero g
   | succ m =>
-  have : Smooth g := SmoothOfRelativeDimension.smooth (m + 1) g
+  have : AlgebraicGeometry.Smooth g := AlgebraicGeometry.SmoothOfRelativeDimension.smooth (m + 1) g
   obtain ⟨ι, _, R, e, he, σ, hσ, hcov⟩ := exists_finite_affine_etale_sections_of_smooth g
-  let ψ : ∀ i, B ⟶ R i := fun i => Spec.preimage (e i)
-  have hψ : ∀ i, Spec.map (ψ i) = e i := fun i => Spec.map_preimage (e i)
+  let ψ : ∀ i, B ⟶ R i := fun i => AlgebraicGeometry.Spec.preimage (e i)
+  have hψ : ∀ i, AlgebraicGeometry.Spec.map (ψ i) = e i := fun i => AlgebraicGeometry.Spec.map_preimage (e i)
   let B' : CommRingCat.{u} := .of (Π i, R i)
   let φ : B ⟶ B' := CommRingCat.ofHom (RingHom.pi fun i => (ψ i).hom)
-  have hev : ∀ i, Sigma.ι (fun i => Spec (R i)) i ≫ sigmaSpec R ≫ Spec.map φ = e i := by
+  have hev : ∀ i, Sigma.ι (fun i => AlgebraicGeometry.Spec (R i)) i ≫ AlgebraicGeometry.sigmaSpec R ≫ AlgebraicGeometry.Spec.map φ = e i := by
     intro i
-    rw [ι_sigmaSpec_assoc, ← Spec.map_comp, ← hψ i]
+    rw [AlgebraicGeometry.ι_sigmaSpec_assoc, ← AlgebraicGeometry.Spec.map_comp, ← hψ i]
     rfl
-  have hdesc : Spec.map φ = inv (sigmaSpec R) ≫ Sigma.desc e := by
+  have hdesc : AlgebraicGeometry.Spec.map φ = inv (AlgebraicGeometry.sigmaSpec R) ≫ Limits.Sigma.desc e := by
     rw [IsIso.eq_inv_comp]
     exact Sigma.hom_ext _ _ fun i => (hev i).trans (Sigma.ι_comp_desc _ _).symm
   have hψet : ∀ i, RingHom.Etale (ψ i).hom := fun i =>
-    (HasRingHomProperty.Spec_iff (P := @Etale)).1 (by rw [hψ i]; exact he i)
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).1 (by rw [hψ i]; exact he i)
   have hφet : φ.hom.Etale := by
     let : ∀ i, Algebra B (R i) := fun i => (ψ i).hom.toAlgebra
     have : ∀ i, Algebra.Etale B (R i) := hψet
     exact (inferInstance : Algebra.Etale B (Π i, R i))
-  have : Etale (Spec.map φ) := (HasRingHomProperty.Spec_iff (P := @Etale)).2 hφet
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map φ) := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).2 hφet
   have hB' : P B' := by
     refine hP φ hB ?_
     algebraize [φ.hom]
     exact (inferInstance : Algebra.FiniteType B B')
-  have : Surjective (Sigma.desc e) := Surjective.sigmaDesc_of_union_range_eq_univ hcov
-  have : Surjective (Spec.map φ) := hdesc ▸ inferInstance
+  have : AlgebraicGeometry.Surjective (Limits.Sigma.desc e) := AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hcov
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) := hdesc ▸ inferInstance
   have hφ : φ.hom.FaithfullyFlat :=
     RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.2
-      ⟨HasRingHomProperty.Spec_iff (P := @Flat).1 inferInstance, (Spec.map φ).surjective⟩
+      ⟨AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat).1 inferInstance, (AlgebraicGeometry.Spec.map φ).surjective⟩
   refine topDifferentialVanishes_succ_of_faithfullyFlat_of_lift φ hφ m g
-    (inv (sigmaSpec R) ≫ Sigma.desc σ) ?_ (h B' hB')
+    (inv (AlgebraicGeometry.sigmaSpec R) ≫ Limits.Sigma.desc σ) ?_ (h B' hB')
   rw [hdesc, Category.assoc]
   congr 1
   exact Sigma.hom_ext _ _ fun i => by rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, hσ i]
@@ -162,14 +164,15 @@ relative dimension `n` with `B` in `P`, with a section and with `B ⟶ Γ(Y, �
 vanishes for every proper `Y ⟶ Spec A` smooth of relative dimension `n` with `A` in `P`. -/
 theorem topDifferentialVanishes_of_section_of_affine_of_mem (P : CommRingCat.{u} → Prop)
     (hP : ∀ {A B : CommRingCat.{u}} (φ : A ⟶ B), P A → φ.hom.FiniteType → P B) (n : ℕ)
-    (h : ∀ (B : CommRingCat.{u}), P B → ∀ (Y : Scheme.{u}) (g : Y ⟶ Spec B) [IsProper g]
-      [SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : Spec B ⟶ Y), σ ≫ g = 𝟙 _ →
+    (h : ∀ (B : CommRingCat.{u}), P B → ∀ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec B) [AlgebraicGeometry.IsProper g]
+      [AlgebraicGeometry.SmoothOfRelativeDimension n g] [IsIso g.appTop] (σ : AlgebraicGeometry.Spec B ⟶ Y), σ ≫ g = 𝟙 _ →
       TopDifferentialVanishes g n)
-    {A : CommRingCat.{u}} (hA : P A) {Y : Scheme.{u}} (g : Y ⟶ Spec A) [IsProper g]
-    [SmoothOfRelativeDimension n g] : TopDifferentialVanishes g n :=
+    {A : CommRingCat.{u}} (hA : P A) {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec A) [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.SmoothOfRelativeDimension n g] : TopDifferentialVanishes g n :=
   topDifferentialVanishes_of_isIso_appTop_of_mem P hP n
     (fun _ hB _ g _ _ _ _ => topDifferentialVanishes_of_section_of_mem P hP n h hB g) hA g
 
 end TopDegreeDifferential
 
 end AlgebraicGeometry
+end Stacks

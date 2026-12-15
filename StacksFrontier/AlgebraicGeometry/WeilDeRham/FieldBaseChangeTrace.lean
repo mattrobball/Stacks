@@ -70,7 +70,7 @@ read through the Künneth isomorphism `H^*(X) ⊗ H^*(X) ≅ H^*(P)` of (A5)
 def traceContractOfIsPullback
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F) :
     tateTwist F 𝔇.tate (𝔇.H P) d →ₗ[F] 𝔇.H X :=
-  contractRight (𝔇.untwistTrace X d lam) ∘ₗ
+  DiagonalExpansion.contractRight (𝔇.untwistTrace X d lam) ∘ₗ
     (kunnethEquivOfIsPullback p q hP hA5).symm.toLinearMap ∘ₗ 𝔇.κ P d
 
 /-- For the product `X × X` with its projections, the contraction is that of the base. -/
@@ -100,10 +100,10 @@ on `c`. -/
 theorem contractRight_traceCoordWith_tmul
     (t : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F) (s : 𝔇.H X ⊗[F] 𝔇.H X)
     (l : tateLine F 𝔇.tate (d : ℤ)) :
-    contractRight (traceCoordWith c d t) ((kunnethEquivOfIsPullback p q hP hA5).symm
+    DiagonalExpansion.contractRight (traceCoordWith c d t) ((kunnethEquivOfIsPullback p q hP hA5).symm
         (tateTwistCoordinates c (d : ℤ)
           ((kunnethEquivOfIsPullback p q hP hA5 s) ⊗ₜ[F] l))) =
-      contractRight (t ∘ₗ (TensorProduct.mk F _ (tateLine F 𝔇.tate (d : ℤ))).flip l ∘ₗ
+      DiagonalExpansion.contractRight (t ∘ₗ (TensorProduct.mk F _ (tateLine F 𝔇.tate (d : ℤ))).flip l ∘ₗ
         𝔇.projGrade X (2 * (d : ℤ))) s := by
   rw [tateTwistCoordinates_tmul, map_smul, LinearEquiv.symm_apply_apply, map_smul]
   induction s using TensorProduct.inductionOn with
@@ -118,10 +118,10 @@ theorem diagonalContract_eq_of_coordinate
     (t : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) (d : ℤ) →ₗ[F] F)
     (v : tateTwist F 𝔇.tate (𝔇.H P) (d : ℤ)) :
     traceContractOfIsPullback hA5 p q hP d t v =
-      contractRight (traceCoordWith c d t)
+      DiagonalExpansion.contractRight (traceCoordWith c d t)
         ((kunnethEquivOfIsPullback p q hP hA5).symm (tateTwistCoordinates c (d : ℤ) v)) := by
   set κ := kunnethEquivOfIsPullback p q hP hA5
-  change contractRight (traceCoordWith 𝔇.coord d t) (κ.symm (tateTwistCoordinates 𝔇.coord
+  change DiagonalExpansion.contractRight (traceCoordWith 𝔇.coord d t) (κ.symm (tateTwistCoordinates 𝔇.coord
     (d : ℤ) v)) = _
   induction v using TensorProduct.inductionOn with
   | add v v' hv hv' => simp only [map_add, hv, hv']
@@ -156,8 +156,8 @@ theorem traceContractOfIsPullback_pullTw {Q : (SmoothProjectiveScheme k).FullSub
 Künneth preimage of a class of degree `N`. -/
 theorem contractRight_comp_gradedProj {z : 𝔇.H X ⊗[F] 𝔇.H X} {N m : ℤ}
     (hz : kunnethEquivOfIsPullback p q hP hA5 z ∈ 𝔇.grade P N) (μ : 𝔇.H X →ₗ[F] F) :
-    contractRight (μ ∘ₗ (𝔇.grade X m).subtype ∘ₗ 𝔇.projGrade X m) z =
-      (𝔇.projGrade X (N - m) (contractRight μ z) : 𝔇.H X) := by
+    DiagonalExpansion.contractRight (μ ∘ₗ (𝔇.grade X m).subtype ∘ₗ 𝔇.projGrade X m) z =
+      (𝔇.projGrade X (N - m) (DiagonalExpansion.contractRight μ z) : 𝔇.H X) := by
   classical
   have hproj : ∀ {n : ℤ} {a : 𝔇.H X} (ha : a ∈ 𝔇.grade X n), 𝔇.projGrade X n a = ⟨a, ha⟩ :=
     fun ha => Subtype.ext (by
@@ -248,7 +248,7 @@ theorem exists_isDiagonalNormalized_of_fieldBaseChange (B : FieldBaseChangeData 
     exact this.symm
   have hn' := hl'
   rw [diagonalContract_eq_of_coordinate _ _ _ _ c'] at hn'
-  change contractRight (traceCoordWith c' d l') (κ'.symm (tateTwistCoordinates c' (d : ℤ)
+  change DiagonalExpansion.contractRight (traceCoordWith c' d l') (κ'.symm (tateTwistCoordinates c' (d : ℤ)
     (B.twistHom P d g))) = 1 at hn'
   rw [hξ'] at hn'
   -- the base-changed contraction problem has a solution
@@ -256,7 +256,7 @@ theorem exists_isDiagonalNormalized_of_fieldBaseChange (B : FieldBaseChangeData 
   have hL : baseChangeContract L ξ = (1 : F') ⊗ₜ[F] (1 : 𝔇.H X) := by
     apply (B.cohEquiv X).injective
     have hc : ∀ z : 𝔇.H X ⊗[F] 𝔇.H X, B.cohEquiv X (baseChangeContract L z) =
-        contractRight (traceCoordWith c' d l') (E (1 ⊗ₜ z)) := by
+        DiagonalExpansion.contractRight (traceCoordWith c' d l') (E (1 ⊗ₜ z)) := by
       intro z
       induction z using TensorProduct.inductionOn with
       | add z z' hz hz' => simp only [map_add, TensorProduct.tmul_add, hz, hz']
@@ -277,8 +277,8 @@ theorem exists_isDiagonalNormalized_of_fieldBaseChange (B : FieldBaseChangeData 
     simp [traceCoordWith]
   rw [htc, contractRight_comp_gradedProj hA5 p q hP (N := 2 * (d : ℤ))
     (by rw [LinearEquiv.apply_symm_apply]; exact hg) μ]
-  change ((𝔇.projGrade X _ (contractRight μ ξ) : 𝔇.H X)) = 1
-  rw [show contractRight μ ξ = 1 from hμ, sub_self, FirstChernClassData.coe_projGrade,
+  change ((𝔇.projGrade X _ (DiagonalExpansion.contractRight μ ξ) : 𝔇.H X)) = 1
+  rw [show DiagonalExpansion.contractRight μ ξ = 1 from hμ, sub_self, FirstChernClassData.coe_projGrade,
     DirectSum.decompose_of_mem_same _ SetLike.GradedOne.one_mem]
 
 end Stacks.WeilDeRham

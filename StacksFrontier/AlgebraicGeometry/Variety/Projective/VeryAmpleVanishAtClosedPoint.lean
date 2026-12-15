@@ -48,14 +48,16 @@ component exactly when `{x}` is an irreducible component of the space.
 * [Stacks Project, Tag 0B5H](https://stacks.math.columbia.edu/tag/0B5H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.Ample
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B58] at a closed point over an algebraically closed field.** Let `k` be an
 algebraically closed field, `X` a scheme of finite type over `k`, `L` a very ample invertible
@@ -73,8 +75,8 @@ a closed point over an algebraically closed field, where the rationality of the 
 infinitude of the field are both automatic
 -/
 theorem exists_globalSection_vanishing_at_isClosed {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) [IsInvertibleModule X L]
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (L : X.Modules) [IsInvertibleModule X L]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L)
     {ι : Type w} [Finite ι] (x : X) (hx : IsClosed ({x} : Set X)) (xs : ι → X)
     (hne : ∀ j, x ≠ xs j) :
@@ -91,9 +93,9 @@ This is the choice the proof of [Stacks, Tag 0B5H] makes. The avoided points are
 because a Noetherian space has finitely many irreducible components, and each component has a
 generic point because a scheme is sober. -/
 theorem exists_globalSection_vanishing_at_isClosed_nonvanishing_genericPoint
-    {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (L : X.Modules) [IsInvertibleModule X L]
-    [LocallyOfFiniteType f] [QuasiCompact f] [NoetherianSpace X]
+    {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (L : X.Modules) [IsInvertibleModule X L]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [NoetherianSpace X]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L)
     (x : X) (hx : IsClosed ({x} : Set X)) :
     ∃ s : Γ(L, ⊤), x ∉ nonvanishingLocus L s ∧
@@ -113,3 +115,4 @@ theorem exists_globalSection_vanishing_at_isClosed_nonvanishing_genericPoint
 end AlgebraicGeometry
 
 end
+end Stacks

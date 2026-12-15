@@ -38,29 +38,31 @@ function space, whose associated basis is reindexed to `Fin r`.
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite local freeness of rank `r` of a pullback along an open immersion gives it for the
 restriction. -/
-private theorem isFiniteLocallyFreeOfRank_restrict_of_invertible {X : Scheme.{u}}
+private theorem isFiniteLocallyFreeOfRank_restrict_of_invertible {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) (r : ℕ) (U : X.Opens)
     (h : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     Scheme.Modules.IsFiniteLocallyFreeOfRank (F.restrict U.ι) r :=
   Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm
     ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ r).mpr
       { exists_isFiniteLocallyFreeOfRankData := h.exists_isFiniteLocallyFreeOfRankData })
 
 /-- **A module finite locally free of rank `r` near a point is free of rank `r` on an open
 neighbourhood inside any prescribed open containing the point.** -/
-theorem exists_restrict_iso_free_le_of_freeAtPointOfRank {X : Scheme.{u}} (F : X.Modules)
+theorem exists_restrict_iso_free_le_of_freeAtPointOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (x : X) (r : ℕ) (V : X.Opens) (hxV : x ∈ V) (h : FreeAtPointOfRank F x r) :
     ∃ W : X.Opens, x ∈ W ∧ W ≤ V ∧
       Nonempty (F.restrict W.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) := by
@@ -71,12 +73,12 @@ theorem exists_restrict_iso_free_le_of_freeAtPointOfRank {X : Scheme.{u}} (F : X
     (U ⊓ V).ι F r ⟨x, ⟨hxU, hxV⟩⟩ hres
   refine ⟨W, hxW, ?_, hiso⟩
   refine hWle.trans ?_
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact inf_le_right
 
 /-- **The stalk of a module which is finite locally free of rank `r` near a point has a basis
 indexed by `Fin r`.** -/
-theorem nonempty_basis_stalk_of_freeAtPointOfRank {X : Scheme.{u}} (F : X.Modules) (x : X)
+theorem nonempty_basis_stalk_of_freeAtPointOfRank {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X)
     (r : ℕ) (h : FreeAtPointOfRank F x r) :
     letI := Stacks.ModuleStalkSpecialization.stalkModule F x
     Nonempty (Module.Basis (Fin r) (X.presheaf.stalk x) (F.presheaf.stalk x)) := by
@@ -93,3 +95,4 @@ theorem nonempty_basis_stalk_of_freeAtPointOfRank {X : Scheme.{u}} (F : X.Module
 end AlgebraicGeometry
 
 end
+end Stacks

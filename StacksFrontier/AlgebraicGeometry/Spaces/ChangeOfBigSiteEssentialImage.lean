@@ -53,9 +53,10 @@ has no such hypothesis.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -125,7 +126,7 @@ theorem changeBigSiteOfDescent_fullyFaithful
       hasLimitsOfShape_of_essentiallySmall.{u} _ _
     change HasLimit (StructuredArrow.proj Y i.op ⋙ F)
     infer_instance
-  have hpullff := Functor.full_and_faithful_sheafPullback i (Type u) J K
+  have hpullff := CategoryTheory.Functor.full_and_faithful_sheafPullback i (Type u) J K
   let : (i.sheafPullback (Type u) J K).Full := hpullff.1
   let : (i.sheafPullback (Type u) J K).Faithful := hpullff.2
   unfold changeBigSiteOfDescent
@@ -188,8 +189,8 @@ theorem exists_small_atlas_and_relation
   let eD := hD.isoPullback
   let g' : i.obj R ⟶ D := yoneda.preimage (g ≫ eD.symm.hom)
   have hg' : Presheaf.IsLocallySurjective J (yoneda.map g') :=
-    Presheaf.isLocallySurjective_yoneda_map_preimage_comp_iso J g hg eD.symm
-  have hDsize : D.left.obj.size < B.cutoff :=
+    CategoryTheory.Presheaf.isLocallySurjective_yoneda_map_preimage_comp_iso J g hg eD.symm
+  have hDsize : (AlgebraicGeometry.Scheme.size D.left.obj) < B.cutoff :=
     (size_le_of_isLocallySurjective B' S hS' g' hg').trans_lt R.left.property
   obtain ⟨V, q, hV, hqs, hqe⟩ := exists_atlas_size_le B' S hS' hF f hf
   let W := hfr.pullback q
@@ -197,15 +198,15 @@ theorem exists_small_atlas_and_relation
   let wV : W ⟶ V := hfr.snd q
   have hW : IsPullback (yoneda.map wU) (yoneda.map wV) f q := hfr.isPullback' q
   have hwV : Presheaf.IsLocallySurjective J (yoneda.map wV) :=
-    Presheaf.isLocallySurjective_of_isPullback J hW.flip (hf := hf)
+    CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J hW.flip (hf := hf)
   obtain ⟨T, t, w, hwt, hT, ht⟩ := exists_bounded_fppf_lift B' S hS' wV hwV
   let Q := hqe.rep.pullback q
   let r := hqe.rep.fst' q
   let s := hqe.rep.snd q
   have hQ : IsPullback (yoneda.map r) (yoneda.map s) q q := hqe.rep.isPullback' q
   have hfac : yoneda.map (w ≫ wU) ≫ f = yoneda.map t ≫ q :=
-    yoneda_map_comp_fac hW.w hwt
-  have hQsize : Q.left.obj.size < B.cutoff :=
+    CategoryTheory.yoneda_map_comp_fac hW.w hwt
+  have hQsize : (AlgebraicGeometry.Scheme.size Q.left.obj) < B.cutoff :=
     (size_kernelPair_le B' S hS' hD hQ (w ≫ wU) t hfac ht).trans_lt
       (max_lt hDsize (hT.trans_lt (hV.trans_lt U.left.property)))
   let V₀ : BigFppfOver B S hS :=
@@ -290,8 +291,8 @@ private theorem nonempty_iso_sheafPullback_of_isPullback
   let : PreservesColimits (i.sheafPullback (Type u) J K) :=
     (i.sheafAdjunctionContinuous (Type u) J K).leftAdjoint_preservesColimits
   let q'Sheaf : K.yoneda.obj (i.obj U) ⟶ (⟨G, hG.isSheaf⟩ : Sheaf K (Type u)) := ⟨q'⟩
-  exact ⟨⟨coequalizerIsoOfNatIso J.yoneda (i ⋙ K.yoneda) (i.sheafPullback (Type u) J K)
-    (pullbackYonedaIso i J K) s t
+  exact ⟨⟨CategoryTheory.coequalizerIsoOfNatIso J.yoneda (i ⋙ K.yoneda) (i.sheafPullback (Type u) J K)
+    (CategoryTheory.pullbackYonedaIso i J K) s t
     (show J.yoneda.obj U ⟶ (⟨F, hF.isSheaf⟩ : Sheaf J (Type u)) from ⟨q⟩)
     (by apply Sheaf.hom_ext; exact hR.w) q'Sheaf
     (by apply Sheaf.hom_ext; exact hR'.w) hq hq'⟩,
@@ -417,3 +418,4 @@ theorem mem_essentialImage_changeBigSiteOfDescent_iff
 end AlgebraicGeometry
 
 end
+end Stacks

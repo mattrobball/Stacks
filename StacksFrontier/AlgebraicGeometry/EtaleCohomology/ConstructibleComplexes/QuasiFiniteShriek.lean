@@ -89,17 +89,17 @@ universe u v r
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open _root_.AlgebraicGeometry AlgebraicGeometry.SmallEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v r} Λ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) v r} Λ)]
 
 /-- The sheaf-level form of Stacks 0GK3, the statement to which the source's proof reduces the
@@ -113,8 +113,8 @@ public def ModuleFShriekConstructibleOnSheaves : Prop :=
     (gShriekMod : ModuleSheaf.{u, v, r} B X Λ ⥤ ModuleSheaf.{u, v, r} B Y Λ),
     (gShriekMod ⋙ forgetModuleSheaf.{u, v, r} B Y Λ ≅
       forgetModuleSheaf.{u, v, r} B X Λ ⋙ fShriekFunctor.{u, max v r} B g) →
-    ∀ G : ModuleSheaf.{u, v, r} B X Λ, IsConstructibleModuleSheaf B X Λ G →
-      IsConstructibleModuleSheaf B Y Λ (gShriekMod.obj G)
+    ∀ G : ModuleSheaf.{u, v, r} B X Λ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G →
+      AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ (gShriekMod.obj G)
 
 section
 
@@ -137,7 +137,7 @@ public def moduleFShriekDerivedCompHomologyFunctorIso (i : ℤ) :
   letI := preservesFiniteLimits_of_forgetModuleSheafIso B Λ f fShriekMod hlift
   letI := isLeftAdjoint_of_forgetModuleSheafIso B Λ f fShriekMod hlift
   letI : PreservesFiniteColimits fShriekMod := ⟨fun _ _ _ => inferInstance⟩
-  fShriekMod.mapDerivedCategoryCompHomologyFunctorIso i
+  (CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso fShriekMod i)
 
 variable [QuasiCompact (B.inclusion.map f)] [QuasiSeparated (B.inclusion.map f)]
 
@@ -158,7 +158,7 @@ public theorem isConstructible_moduleFShriekDerivedFunctor
     (K : DerivedCategory (ModuleSheaf.{u, v, r} B X Λ)) (hK : IsConstructible B X Λ K) :
     IsConstructible B Y Λ ((moduleFShriekDerivedFunctor B Λ f fShriekMod hlift).obj K) := by
   intro i
-  refine isConstructibleModuleSheaf_congr B Λ Y
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ Y
     ((moduleFShriekDerivedCompHomologyFunctorIso B Λ f fShriekMod hlift i).app K).symm ?_
   exact hShriekSheaf X Y f fShriekMod hlift _ (hK i)
 

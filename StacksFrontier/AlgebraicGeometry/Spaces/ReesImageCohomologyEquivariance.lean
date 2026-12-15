@@ -28,12 +28,13 @@ only then instantiated at `AlgebraicGeometry.Space.algebraImageModuleι`: elabor
 the image inclusion does not finish.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -61,14 +62,15 @@ theorem ModuleCat.map_comp_iso_smul_of_comm {C C' : Type*} [Category C] [Categor
   exact map_apply_eq_of_comp_eq H hι _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0D2U carries multiplication by a global function to the induced endomorphism**: for
 `ι : π_*G ⟶ V` with `π_*(c ·) ≫ ι = ι ≫ ρ`, `H^p(ι)(c · z) = H^p(ρ)(H^p(ι) z)`. -/
 theorem cohomologyPushforwardLinearIso_globalSmul_comm {X X' : AlgebraicSpaces B S hS}
     (π : X' ⟶ X) (hπ : IsAffineHom B S hS π.hom) (G : Modules.{u, u} B S hS X'.obj X'.property)
-    (hG : G.IsQuasicoherentOnSite) {V : Modules.{u, u} B S hS X.obj X.property}
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) {V : Modules.{u, u} B S hS X.obj X.property}
     (ι : (modulePushforward B S hS π).obj G ⟶ V) (ρ : V ⟶ V)
     (c : RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS X'.obj X'.property).O).obj)
     (hι : (modulePushforward B S hS π).map (globalSmul _ c G) ≫ ι = ι ≫ ρ) (p : ℕ)
@@ -89,7 +91,7 @@ theorem cohomologyPushforwardLinearIso_globalSmul_comm {X X' : AlgebraicSpaces B
 
 /-- Abstract form of the degree-`k` membership: a factorization `w ≫ ι = incl ≫ u ≫ ρ` read on
 cohomology, through an isomorphism `c` onto the cohomology of the source of `ι`. -/
-theorem _root_.ModuleCat.map_comp_inv_eq_of_fac {C : Type*} [Category C] {Γ : Type*} [Ring Γ]
+theorem _root_.Stacks.ModuleCat.map_comp_inv_eq_of_fac {C : Type*} [Category C] {Γ : Type*} [Ring Γ]
     (H : C ⥤ ModuleCat.{v} Γ) {N₁ N V W : C} (incl : N₁ ⟶ N) (u : N ⟶ V) (ρ : V ⟶ V)
     (w : N₁ ⟶ W) (ι : W ⟶ V) (hw : w ≫ ι = incl ≫ u ≫ ρ) {M' : ModuleCat.{v} Γ}
     (c : M' ≅ H.obj W) (z : H.obj N₁) :
@@ -135,7 +137,7 @@ theorem Ideal.Filtration.stable_of_reesAction_moduleCat {A Γ Γ' : Type*} [Comm
 
 section Stable
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
@@ -168,8 +170,8 @@ theorem globalSectionsRingHomSite_algebraBaseChangeMap_reesGenerator
 /-- **`Φ : H^p(X_R, G) ⟶ H^p(X, V)` is `R`-equivariant**, `R = A[Jt]` acting on `H^p(X, V)`
 through `A[t]`. -/
 theorem reesImageCohomology_smul (N : Modules.{u, u} B S hS X.obj X.property)
-    (hG : (algebraImageModule B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
-      (reesAlgebra J).val N).IsQuasicoherentOnSite) (p : ℕ) (r : reesAlgebra J)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (algebraImageModule B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
+      (reesAlgebra J).val N))) (p : ℕ) (r : reesAlgebra J)
     (z : (modulesCohomologyFunctor B S hS (algebraBaseChange B S hS T f (reesAlgebra J)) p).obj
       (algebraImageModule B S hS T f (reesAlgebra J) (basePolynomialRing B S hS T)
         (reesAlgebra J).val N)) :
@@ -214,3 +216,4 @@ end Stable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

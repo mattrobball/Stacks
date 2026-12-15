@@ -29,6 +29,7 @@ the seminormality one for its first component.
 * [Stacks Project, Tag 0EUM](https://stacks.math.columbia.edu/tag/0EUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -449,3 +450,4 @@ theorem isAbsolutelyWeaklyNormalRing_propertyIsLocal :
     of_localization_span_absoluteWeakNormality⟩
 
 end
+end Stacks

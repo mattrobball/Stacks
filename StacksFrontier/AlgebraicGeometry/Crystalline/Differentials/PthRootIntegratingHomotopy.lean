@@ -38,7 +38,8 @@ the `p`-adic completions consumes.
 
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+namespace Stacks
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -121,7 +122,7 @@ theorem injective_pthRootComparison [Nontrivial (XiAlg B)] (M : Type w) [AddComm
 `Crystalline.exists_homotopyInverse_baseChangeDeRhamMap_integrating` at `a = p`, with the
 operator `θ` and all of the computations of the proof of [Stacks, Tag 07N1] supplied. -/
 theorem exists_reverse_pthRootExtension [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)] (M : Type w) [AddCommGroup M]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (M : Type w) [AddCommGroup M]
     [Module (B : Type u) M]
     (S : SourceDeRham A (B : Type u)) (S' : SourceDeRham A (primeRing B p lam))
     (nabla : Connection A (B : Type u) (baseFormsProjection A B) M)
@@ -194,3 +195,4 @@ theorem exists_reverse_pthRootExtension [Nontrivial (XiAlg B)] [Fact p.Prime]
 end PthRootExtension
 
 end Crystalline
+end Stacks

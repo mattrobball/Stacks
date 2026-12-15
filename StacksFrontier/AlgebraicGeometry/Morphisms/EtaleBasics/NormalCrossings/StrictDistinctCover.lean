@@ -65,7 +65,7 @@ namespace AlgebraicGeometry
 
 /-- An open immersion `f : X ⟶ Y` restricts to an isomorphism from the preimage of an open `U` of
 `Y` onto `U`, provided `U` is contained in the range of `f`. -/
-public noncomputable def openImmersionPreimageIsoOfSubsetRange {X Y : Scheme.{u}} (f : X ⟶ Y)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (U : Y.Opens) (hU : (U : Set Y) ⊆ Set.range f.base) :
     (f ⁻¹ᵁ U).toScheme ≅ U.toScheme :=
   IsOpenImmersion.isoOfRangeEq ((f ⁻¹ᵁ U).ι ≫ f) U.ι (by
@@ -76,9 +76,9 @@ public noncomputable def openImmersionPreimageIsoOfSubsetRange {X Y : Scheme.{u}
 /-- The restriction of an open immersion to the preimage of an open contained in its range is
 compatible with the two inclusions. -/
 @[reassoc]
-public theorem openImmersionPreimageIsoOfSubsetRange_hom_ι {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange_hom_ι {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (U : Y.Opens) (hU : (U : Set Y) ⊆ Set.range f.base) :
-    (openImmersionPreimageIsoOfSubsetRange f U hU).hom ≫ U.ι = (f ⁻¹ᵁ U).ι ≫ f :=
+    (Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange f U hU).hom ≫ U.ι = (f ⁻¹ᵁ U).ι ≫ f :=
   IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 section TupleCover
@@ -93,67 +93,67 @@ being isomorphic, compatibly with the morphisms to `T`, to the closed subscheme 
 
 Here `m : S ⟶ T` is a monomorphism, the family `ε` is an open cover of `Y` with pairwise disjoint
 ranges, and `A i` is isomorphic over `T` to the closed subscheme cut out by `I i`. -/
-public theorem exists_tupleOpens_cover_fibrePowerDistinctOpens
+public theorem _root_.Stacks.AlgebraicGeometry.exists_tupleOpens_cover_fibrePowerDistinctOpens
     [∀ i, IsClosedImmersion (ε i ≫ ν₀ ≫ m)]
     (hcover : ∀ y : Y, ∃ i, y ∈ Set.range (ε i).base)
     (hdisj : ∀ i j, i ≠ j → Disjoint (Set.range (ε i).base) (Set.range (ε j).base))
     (I : ι → T.IdealSheafData)
     (hI : ∀ i, ∃ e : A i ≅ (I i).subscheme, e.hom ≫ (I i).subschemeι = ε i ≫ ν₀ ≫ m)
-    (n : ℕ) (U : (fibrePower ν₀ (n + 1)).Opens)
-    (hU : (U : Set (fibrePower ν₀ (n + 1))) = fibrePowerDistinctLocus ν₀ (n + 1)) :
+    (n : ℕ) (U : (Stacks.AlgebraicGeometry.fibrePower ν₀ (n + 1)).Opens)
+    (hU : (U : Set (Stacks.AlgebraicGeometry.fibrePower ν₀ (n + 1))) = Stacks.AlgebraicGeometry.fibrePowerDistinctLocus ν₀ (n + 1)) :
     ∃ V : {t : Fin (n + 1) → ι // Function.Injective t} → U.toScheme.Opens,
       iSup V = ⊤ ∧
       ∀ a, ∃ e : (V a).toScheme ≅ (⨆ k, I (a.val k)).subscheme,
         e.hom ≫ (⨆ k, I (a.val k)).subschemeι =
-          (V a).ι ≫ U.ι ≫ fibrePowerProj ν₀ (n + 1) ≫ m := by
+          (V a).ι ≫ U.ι ≫ Stacks.AlgebraicGeometry.fibrePowerProj ν₀ (n + 1) ≫ m := by
   -- the identification of the fibre power of `ν₀ ≫ m` with that of `ν₀`
-  set E := fibrePowerMonoIso ν₀ m n with hE
+  set E := Stacks.AlgebraicGeometry.fibrePowerMonoIso ν₀ m n with hE
   -- the fat diagonal complement, pulled back to the fibre power of `ν₀ ≫ m`
-  set W : (fibrePower (ν₀ ≫ m) (n + 1)).Opens := E.hom ⁻¹ᵁ U with hW
-  have hWset : (W : Set (fibrePower (ν₀ ≫ m) (n + 1)))
-      = fibrePowerDistinctLocus (ν₀ ≫ m) (n + 1) := by
-    rw [fibrePowerDistinctLocus_mono ν₀ m n, ← hU]
+  set W : (Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1)).Opens := E.hom ⁻¹ᵁ U with hW
+  have hWset : (W : Set (Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1)))
+      = Stacks.AlgebraicGeometry.fibrePowerDistinctLocus (ν₀ ≫ m) (n + 1) := by
+    rw [Stacks.AlgebraicGeometry.fibrePowerDistinctLocus_mono ν₀ m n, ← hU]
     rfl
-  have hsub : (U : Set (fibrePower ν₀ (n + 1))) ⊆ Set.range E.hom.base := by
+  have hsub : (U : Set (Stacks.AlgebraicGeometry.fibrePower ν₀ (n + 1))) ⊆ Set.range E.hom.base := by
     exact fun x _ => E.hom.surjective x
-  set F := openImmersionPreimageIsoOfSubsetRange E.hom U hsub with hF
+  set F := Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange E.hom U hsub with hF
   have hFι : F.hom ≫ U.ι = W.ι ≫ E.hom :=
-    openImmersionPreimageIsoOfSubsetRange_hom_ι E.hom U hsub
-  set G : U.toScheme ⟶ fibrePower (ν₀ ≫ m) (n + 1) := F.inv ≫ W.ι with hG
+    Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange_hom_ι E.hom U hsub
+  set G : U.toScheme ⟶ Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1) := F.inv ≫ W.ι with hG
   have hFinv : Set.range F.inv.base = Set.univ := by
     exact Set.range_eq_univ.2 F.inv.surjective
-  have hGrange : Set.range G.base = (W : Set (fibrePower (ν₀ ≫ m) (n + 1))) := by
+  have hGrange : Set.range G.base = (W : Set (Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1))) := by
     rw [hG, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hFinv, Set.image_univ,
       Scheme.Opens.range_ι]
-  have hGproj : G ≫ fibrePowerProj (ν₀ ≫ m) (n + 1)
-      = U.ι ≫ fibrePowerProj ν₀ (n + 1) ≫ m := by
-    rw [hG, ← fibrePowerMonoIso_hom_proj ν₀ m n, ← hE, Category.assoc, ← reassoc_of% hFι]
+  have hGproj : G ≫ Stacks.AlgebraicGeometry.fibrePowerProj (ν₀ ≫ m) (n + 1)
+      = U.ι ≫ Stacks.AlgebraicGeometry.fibrePowerProj ν₀ (n + 1) ≫ m := by
+    rw [hG, ← Stacks.AlgebraicGeometry.fibrePowerMonoIso_hom_proj ν₀ m n, ← hE, Category.assoc, ← reassoc_of% hFι]
     simp
   -- the opens of the cover
   have hPsub : ∀ a : {t : Fin (n + 1) → ι // Function.Injective t},
-      (fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val :
-        Set (fibrePower (ν₀ ≫ m) (n + 1))) ⊆ Set.range G.base := by
+      (Stacks.AlgebraicGeometry.fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val :
+        Set (Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1))) ⊆ Set.range G.base := by
     intro a
     rw [hGrange, hWset]
-    exact fibrePowerTupleOpens_subset_distinctLocus (ν₀ ≫ m) ε hdisj (n + 1) a.val a.property
-  refine ⟨fun a => G ⁻¹ᵁ fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val, ?_, ?_⟩
+    exact Stacks.AlgebraicGeometry.fibrePowerTupleOpens_subset_distinctLocus (ν₀ ≫ m) ε hdisj (n + 1) a.val a.property
+  refine ⟨fun a => G ⁻¹ᵁ Stacks.AlgebraicGeometry.fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val, ?_, ?_⟩
   · refine TopologicalSpace.Opens.ext ?_
     rw [TopologicalSpace.Opens.coe_top, TopologicalSpace.Opens.coe_iSup, Set.eq_univ_iff_forall]
     intro z
     rw [Set.mem_iUnion]
-    have hzW : G.base z ∈ (W : Set (fibrePower (ν₀ ≫ m) (n + 1))) := by
+    have hzW : G.base z ∈ (W : Set (Stacks.AlgebraicGeometry.fibrePower (ν₀ ≫ m) (n + 1))) := by
       rw [← hGrange]; exact ⟨z, rfl⟩
-    have hzd : G.base z ∈ fibrePowerDistinctLocus (ν₀ ≫ m) (n + 1) := hWset ▸ hzW
-    obtain ⟨t, ht⟩ := exists_mem_fibrePowerTupleOpens (ν₀ ≫ m) ε hcover (n + 1) (G.base z)
-    exact ⟨⟨t, injective_of_mem_fibrePowerDistinctLocus (ν₀ ≫ m) ε (n + 1) t _ ht hzd⟩, ht⟩
+    have hzd : G.base z ∈ Stacks.AlgebraicGeometry.fibrePowerDistinctLocus (ν₀ ≫ m) (n + 1) := hWset ▸ hzW
+    obtain ⟨t, ht⟩ := Stacks.AlgebraicGeometry.exists_mem_fibrePowerTupleOpens (ν₀ ≫ m) ε hcover (n + 1) (G.base z)
+    exact ⟨⟨t, Stacks.AlgebraicGeometry.injective_of_mem_fibrePowerDistinctLocus (ν₀ ≫ m) ε (n + 1) t _ ht hzd⟩, ht⟩
   · intro a
-    obtain ⟨e₂, h₂⟩ := exists_iso_fibrePowerTupleOpens (ν₀ ≫ m) ε I hI (n + 1) a.val
-    refine ⟨(openImmersionPreimageIsoOfSubsetRange G
-      (fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val) (hPsub a)).trans e₂, ?_⟩
+    obtain ⟨e₂, h₂⟩ := Stacks.AlgebraicGeometry.exists_iso_fibrePowerTupleOpens (ν₀ ≫ m) ε I hI (n + 1) a.val
+    refine ⟨(Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange G
+      (Stacks.AlgebraicGeometry.fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val) (hPsub a)).trans e₂, ?_⟩
     rw [Iso.trans_hom, Category.assoc, h₂, ← hGproj,
-      ← openImmersionPreimageIsoOfSubsetRange_hom_ι_assoc G
-        (fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val) (hPsub a)
-        (fibrePowerProj (ν₀ ≫ m) (n + 1))]
+      ← Stacks.AlgebraicGeometry.openImmersionPreimageIsoOfSubsetRange_hom_ι_assoc G
+        (Stacks.AlgebraicGeometry.fibrePowerTupleOpens (ν₀ ≫ m) ε (n + 1) a.val) (hPsub a)
+        (Stacks.AlgebraicGeometry.fibrePowerProj (ν₀ ≫ m) (n + 1))]
 
 end TupleCover
 

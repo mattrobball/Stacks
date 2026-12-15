@@ -65,8 +65,8 @@ private theorem unboundedCompIso_baseChange_chain {C C' D : Type*} [Category* C]
     ← Functor.map_comp, hc, Functor.map_comp, reassoc_of% he, hg, Category.assoc,
     reassoc_of% hf, hΦ', reassoc_of% hh]
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
@@ -79,7 +79,7 @@ variable (Λ : Type) [CommRing Λ] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
   [CompactSpace Y'] [QuasiSeparatedSpace Y'] [CompactSpace Z'] [QuasiSeparatedSpace Z']
   [IsSeparated f] [LocallyOfFiniteType f] [IsSeparated g] [LocallyOfFiniteType g]
 
-open CompactificationOf in
+open CompactificationOf _root_.Stacks.AlgebraicGeometry.CompactificationOf in
 /-- **Stacks Project, Tag 0F7L, the compatibility with Tag 0F7J, on `D(X_étale, Λ)`.** For
 cartesian squares of quasi-compact and quasi-separated schemes
 ```
@@ -101,8 +101,8 @@ derived category `D(X_étale, Λ)`, for arbitrary compactifications `jf`, `jg`, 
 `Stacks.EtaleCohomology.derivedLowerShriekBaseChange_compIso`. -/
 @[stacks 0F7L "compatibility with the isomorphisms of 0F7J, on unbounded D(X_étale, Λ), Λ torsion"]
 theorem derivedLowerShriekUnboundedBaseChange_compIso (sqg : IsPullback hY g' g h)
-    (sqf : IsPullback hX f' f hY) (jf : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (j : CompactificationOf (Over.mk (f ≫ g)))
+    (sqf : IsPullback hX f' f hY) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     haveI : IsSeparated f' := MorphismProperty.of_isPullback sqf inferInstance
     haveI : LocallyOfFiniteType f' := MorphismProperty.of_isPullback sqf inferInstance

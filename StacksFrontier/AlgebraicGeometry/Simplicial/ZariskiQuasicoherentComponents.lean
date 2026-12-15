@@ -72,16 +72,18 @@ they are stated in.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u}) (n : SimplexCategoryᵒᵖ)
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) (n : SimplexCategoryᵒᵖ)
 
 /-- The inclusion of one simplicial degree into the total Zariski site is cocontinuous, by
 Stacks 09W0; this is the spelling of the two topologies that the component functor uses. -/
@@ -108,8 +110,8 @@ This is the quasi-coherence of the components in the forward implication of Stac
 other half of that implication, that `F` is cartesian, is not proved, so this carries no
 attribute for 0D7M. -/
 public theorem isQuasicoherentOnSite_componentModule (F : Modules X)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((componentModule X n).obj F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((componentModule X n).obj F)) :=
   Stacks.SheafOfModules.SiteTransport.isQuasicoherentOnSite_pushforward_ofUniv.{u, 0, u, u, u, u}
     (J := zariskiTopology X) (K := Opens.grothendieckTopology ((zariskiSpace X).obj n))
     (R := Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O)
@@ -119,3 +121,4 @@ public theorem isQuasicoherentOnSite_componentModule (F : Modules X)
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

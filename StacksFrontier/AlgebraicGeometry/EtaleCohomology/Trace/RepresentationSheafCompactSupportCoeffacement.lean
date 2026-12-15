@@ -21,18 +21,20 @@ is that `T₁(Coind_H M)` have at most as many elements as the kernel of `T₀(K
   `T₁(Σ_{H'}) = 0` under that count.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
   (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+  [AlgebraicGeometry.GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
   {H' H : OpenSubgroup (EtaleFundamentalGroup X.obj x)} (h : H' ≤ H)
 
@@ -77,3 +79,4 @@ theorem compactSupportRepresentationHomology_map_coindSum_eq_zero_of_natCard_le
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,9 +59,10 @@ defined, is the first conclusion.
 * [Stacks Project, Tag 035E](https://stacks.math.columbia.edu/tag/035E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -165,3 +166,4 @@ theorem isIso_pullbackLift_normalization_of_isEtale_or_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

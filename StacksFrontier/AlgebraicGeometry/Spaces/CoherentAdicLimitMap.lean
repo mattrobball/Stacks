@@ -42,18 +42,20 @@ formal functions.
 * [Stacks Project, Tag 087X](https://stacks.math.columbia.edu/tag/087X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Morphisms vanishing on the affine charts -/
@@ -62,7 +64,7 @@ include hF in
 /-- **A morphism of `𝒪_F`-modules which vanishes on the sections over every affine chart
 vanishes.**  Its kernel is bijective on the sections over the affine charts, hence invertible. -/
 theorem eq_zero_of_app_eq_zero_of_isAffineChart {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
-    (h : ∀ (Z : SmallEtale B S hS F), IsAffine (chartScheme Z) →
+    (h : ∀ (Z : SmallEtale B S hS F), AlgebraicGeometry.IsAffine (chartScheme Z) →
       ∀ x : M.val.obj (op Z), φ.val.app (op Z) x = 0) :
     φ = 0 := by
   have hiso : IsIso (SheafOfModules.Submodule.ker φ).ι :=
@@ -78,17 +80,17 @@ theorem eq_zero_of_app_eq_zero_of_isAffineChart {M N : Modules.{u, u} B S hS F h
 /-- **The sections over a chart of the limit of an inverse system of `𝒪_F`-modules are the limit
 of the sections**: evaluation at a chart preserves limits. -/
 def limitSectionsIso (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF) (V : SmallEtale B S hS F) :
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) (op V)).obj
           (limit E) ≅ chartSectionsLimit B S hS F hF E V :=
-  preservesLimitIso (SheafOfModules.evaluation
+  preservesLimitIso (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) (op V)) E
 
 /-- The identification of the sections of the limit is compatible with the projections. -/
 theorem limitSectionsIso_hom_chartSectionsLevel (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF)
     (V : SmallEtale B S hS F) (n : ℕ) :
     (limitSectionsIso B S hS F hF E V).hom ≫ chartSectionsLevel B S hS F hF E V n =
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) (op V)).map
           (limit.π E (op n)) :=
   preservesLimitIso_hom_π _ _ _
@@ -108,7 +110,7 @@ private theorem limit_π_app_hom_eq (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F h
 an affine chart.** -/
 theorem surjective_limit_π_app {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
     (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E) {V : SmallEtale B S hS F}
-    (hV : IsAffine (chartScheme V)) (n : ℕ) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) :
     Function.Surjective ((limit.π E (op n)).val.app (op V)) := by
   change Function.Surjective ((limit.π E (op n)).val.app (op V)).hom
   rw [limit_π_app_hom_eq]
@@ -166,11 +168,11 @@ theorem mem_pow_smul_top_of_limit_π_app_eq_zero {E : ℕᵒᵖ ⥤ Modules.{u, 
 
 section SystemMap
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
-    (hN : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) → IsNoetherianAffineChart B S hS F Z)
+    (hN : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) → IsNoetherianAffineChart B S hS F Z)
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 include hIcart hN in
 /-- A morphism `a : lim E ⟶ lim H` of the limits of two coherent adic systems, followed by the
 projection of `lim H` onto level `n`, kills every morphism into `lim E` killed by the projection
@@ -193,7 +195,7 @@ theorem comp_limit_π_eq_zero_of_comp_limit_π_eq_zero {E H : CoherentAdicSystem
     exact hann r hr _
   · rw [map_add, hm, hm', add_zero]
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 include hIcart hN in
 /-- For a morphism `a : lim E ⟶ lim H` of the limits of two coherent adic systems, the kernel of
 the projection `lim E ⟶ E_n` is killed by `a` followed by the projection `lim H ⟶ H_n`. -/
@@ -211,7 +213,7 @@ def limitMapComponent {E H : CoherentAdicSystems B S hS F hF 𝓘}
   Abelian.epiDesc (limit.π E.obj (op n)) (a ≫ limit.π H.obj (op n))
     (kernel_ι_limit_π_comp_eq_zero B S hS F hF 𝓘 hIcart hN a n)
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 /-- The components of the induced morphism are compatible with the limit projections. -/
 theorem limit_π_comp_limitMapComponent {E H : CoherentAdicSystems B S hS F hF 𝓘}
     (a : limit E.obj ⟶ limit H.obj) (n : ℕ) :
@@ -231,7 +233,7 @@ def coherentAdicSystemMapOfLimitMap {E H : CoherentAdicSystems B S hS F hF 𝓘}
         rw [← Category.assoc, limit.w, limit_π_comp_limitMapComponent, ← Category.assoc,
           limit_π_comp_limitMapComponent, Category.assoc, limit.w] }
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 /-- The levelwise components of the induced morphism. -/
 theorem coherentAdicSystemMapOfLimitMap_hom_app {E H : CoherentAdicSystems B S hS F hF 𝓘}
     (a : limit E.obj ⟶ limit H.obj) (n : ℕ) :
@@ -247,7 +249,7 @@ def systemMapOfComparisonIso {E H : CoherentAdicSystems B S hS F hF 𝓘}
     (γ : E.obj ⟶ D) : E ⟶ H :=
   coherentAdicSystemMapOfLimitMap B S hS F hF 𝓘 hIcart hN (limMap γ ≫ inv (limMap c))
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 /-- **The factorization through a comparison morphism does factor the given morphism.** -/
 theorem systemMapOfComparisonIso_comp {E H : CoherentAdicSystems B S hS F hF 𝓘}
     {D : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (c : H.obj ⟶ D) [IsIso (limMap c)]
@@ -269,3 +271,4 @@ end SystemMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

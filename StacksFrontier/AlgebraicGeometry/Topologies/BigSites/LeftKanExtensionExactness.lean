@@ -25,40 +25,43 @@ in independent universes; instead the categories of costructured arrows are assu
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Evaluating a left Kan extension at an object is the colimit over the costructured arrows
 above that object. -/
 public noncomputable def lanEvaluationIsoColimit.{s₁, s₂, s₃, x₁, x₂, x₃}
-    {A : Type x₁} [Category.{s₁} A] {D : Type x₂} [Category.{s₂} D]
-    (E : Type x₃) [Category.{s₃} E] (F : A ⥤ D) (X : D)
-    [∀ X : D, HasColimitsOfShape (CostructuredArrow F X) E] :
-    F.lan ⋙ (evaluation D E).obj X ≅
-      (Functor.whiskeringLeft _ _ E).obj (CostructuredArrow.proj F X) ⋙ colim :=
-  NatIso.ofComponents
+    {A : Type x₁} [CategoryTheory.Category.{s₁} A] {D : Type x₂} [CategoryTheory.Category.{s₂} D]
+    (E : Type x₃) [CategoryTheory.Category.{s₃} E] (F : A ⥤ D) (X : D)
+    [∀ X : D, HasColimitsOfShape (CategoryTheory.CostructuredArrow F X) E] :
+    F.lan ⋙ (CategoryTheory.evaluation D E).obj X ≅
+      (CategoryTheory.Functor.whiskeringLeft _ _ E).obj (CategoryTheory.CostructuredArrow.proj F X) ⋙ colim :=
+  CategoryTheory.NatIso.ofComponents
     (fun G => F.leftKanExtensionObjIsoColimit G X)
     (fun {G₁ G₂} φ => by
       apply (F.isPointwiseLeftKanExtensionLeftKanExtensionUnit G₁ X).hom_ext
       intro T
-      simp [Functor.lan])
+      simp [CategoryTheory.Functor.lan])
 
 /-- Left Kan extension of set-valued presheaves along a representably flat functor preserves
 finite limits. -/
 public theorem lan_preservesFiniteLimits_of_representablyFlat.{s₁, s₂, w, x₁, x₂}
-    {A : Type x₁} [Category.{s₁} A] {D : Type x₂} [Category.{s₂} D]
-    (F : A ⥤ D) [RepresentablyFlat F]
-    [∀ Y : Dᵒᵖ, Small.{w} (CostructuredArrow F.op Y)]
-    [∀ Y : Dᵒᵖ, Small.{w + 1} (CostructuredArrow F.op Y)] :
+    {A : Type x₁} [CategoryTheory.Category.{s₁} A] {D : Type x₂} [CategoryTheory.Category.{s₂} D]
+    (F : A ⥤ D) [CategoryTheory.RepresentablyFlat F]
+    [∀ Y : Dᵒᵖ, Small.{w} (CategoryTheory.CostructuredArrow F.op Y)]
+    [∀ Y : Dᵒᵖ, Small.{w + 1} (CategoryTheory.CostructuredArrow F.op Y)] :
     PreservesFiniteLimits (F.op.lan : (Aᵒᵖ ⥤ Type w) ⥤ Dᵒᵖ ⥤ Type w) := by
   apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize.{w}
   intro I _ _
   apply preservesLimitsOfShape_of_evaluation _ I
   intro Y
-  have : IsFiltered (CostructuredArrow F.op Y) :=
-    IsFiltered.of_equivalence (structuredArrowOpEquivalence F Y.unop)
+  have : CategoryTheory.IsFiltered (CategoryTheory.CostructuredArrow F.op Y) :=
+    CategoryTheory.IsFiltered.of_equivalence (CategoryTheory.structuredArrowOpEquivalence F Y.unop)
   exact preservesLimitsOfShape_of_natIso
     (lanEvaluationIsoColimit (Type w) F.op Y).symm
 
 end CategoryTheory
+end Stacks

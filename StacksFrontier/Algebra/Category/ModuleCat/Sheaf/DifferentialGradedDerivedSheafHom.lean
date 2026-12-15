@@ -59,13 +59,15 @@ tensor product is constructed.
 * [Stacks Project, Tag 0FND](https://stacks.math.columbia.edu/tag/0FND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -145,7 +147,7 @@ instance isLeftDerivedFunctor_derivedTensorProduct_comp_derivedSheafHom :
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (derivedTensorProductCounit N) (derivedSheafHom N))
       (quasiIsomorphisms.{u, u, u} A) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (quasiIsomorphisms.{u, u, u} A) (tensorGood (A := A)).objectProperty
     (tensorGood (A := A)).exists_objectProperty _
     (fun s hs hX hY => isIso_pullbackTensor_map_of_objectProperty idPullbackDataHomotopyExtension
@@ -161,7 +163,7 @@ instance isRightDerivedFunctor_derivedSheafHom_comp_derivedTensorProduct :
       (Functor.whiskerRight (derivedSheafHomUnit N) (derivedTensorProduct N) ≫
         (Functor.associator _ _ _).hom)
       (quasiIsomorphisms.{u, u, u} B) :=
-  Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms.{u, u, u} B)
+  CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions (quasiIsomorphisms.{u, u, u} B)
     (derivedSheafHomUnit N) (derivedTensorProduct N)
     (exists_quasiIso_bijective_toDerivedCategory_map B)
 
@@ -180,3 +182,4 @@ def derivedTensorProductSheafHomAdjunction : derivedTensorProduct N ⊣ derivedS
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

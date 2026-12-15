@@ -54,27 +54,28 @@ six-term sequence.
 * [Stacks Project, Tag 0DNN](https://stacks.math.columbia.edu/tag/0DNN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
 /-! ### A 1-morphism followed by a vertical isomorphism -/
 
 section OneMorphismTransport
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v₁ w₁ v₂ w₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
+  (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : X ⥤ Y) (hF : F ⋙ q = p)
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
   (y : Y) (hy : q.obj y = algebraOver A B S hS toS hA)
   (ι : y ≅ F.obj x) (hι : q.IsHomLift (𝟙 (algebraOver A B S hS toS hA)) ι.hom)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- **The map on lift classes induced by a `1`-morphism followed by a vertical
 isomorphism**: the class of a lift of `x` over `Spec A[M]` is carried to the class of its
@@ -262,3 +263,4 @@ end OneMorphismTransport
 end Deformation.Artin
 
 end
+end Stacks

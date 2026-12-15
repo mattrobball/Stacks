@@ -46,6 +46,7 @@ Artin–Schreier map `t ↦ t ^ p - t`, each of which has exactly `p` elements.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace AlgebraicGeometry
@@ -374,7 +375,7 @@ private lemma natCard_fiber_of_fixed_basis
       {c : ι → k // ∀ i, c i ^ p - c i = b.equivFun y i} :=
     b.equivFun.toEquiv.subtypeEquiv (fun x => by
       change F x - x = y ↔ ∀ i, b.equivFun x i ^ p - b.equivFun x i = b.equivFun y i
-      refine ⟨fun h i => ?_, fun h => b.equivFun.injective (funext fun i => ?_)⟩
+      refine ⟨fun h i => ?_, fun h => b.equivFun.injective (_root_.funext fun i => ?_)⟩
       · simpa only [map_sub, heF, Pi.sub_apply] using congrFun (congrArg b.equivFun h) i
       · simpa only [map_sub, heF, Pi.sub_apply] using h i)
   calc
@@ -408,3 +409,4 @@ public theorem natCard_fiber_sub_id_eq
     (fun i => Module.Basis.ofSpan_subset hs.ge (Set.mem_range_self i)) y
 
 end AlgebraicGeometry
+end Stacks

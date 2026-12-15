@@ -95,7 +95,7 @@ def pullbackTensorSection (A B : Y.Modules)
         (((Scheme.Modules.pullback f).obj A))).obj (((Scheme.Modules.pullback f).obj B))), ⊤) :=
   PresheafOfModules.Hom.app
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f A B).hom.val (op ⊤)
-    (pullbackGlobalSections f ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
+    (AlgebraicGeometry.pullbackGlobalSections f ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
         Presheaf.isSheaf_of_isSheaf_comp _ (Y.sheaf.obj) (forget₂ CommRingCat RingCat)
         (Y.ringCatSheaf.property)⟩).obj (A)).obj (B))) w)
 
@@ -103,17 +103,17 @@ def pullbackTensorSection (A B : Y.Modules)
 the top open, at the ringed-space spelling the composition law is stated at. -/
 private theorem pullbackGlobalSections_eq_pullbackUnit {W V : Scheme.{u}} (h : W ⟶ V)
     (N : V.Modules) (x : Γ(N, ⊤)) :
-    pullbackGlobalSections h N x = pullbackUnit h.toLRSHom.toShHom N (op ⊤) x :=
+    AlgebraicGeometry.pullbackGlobalSections h N x = pullbackUnit h.toLRSHom.toShHom N (op ⊤) x :=
   congrArg (fun φ : Γ(N, ⊤) ⟶ Γ((Scheme.Modules.pullback h).obj N, ⊤) => φ x)
-    (pullbackGlobalSections_eq_unit h N)
+    (AlgebraicGeometry.pullbackGlobalSections_eq_unit h N)
 
 /-- **The composition law for the pullback map on global sections**, at the spelling of the
 contraction of an iterated pullback that Tag 01CD's composition law is stated at. -/
 theorem pullbackCompHom_pullbackGlobalSections (M : Z.Modules) (s : Γ(M, ⊤)) :
     PresheafOfModules.Hom.app (pullbackCompHom f g M).val (op ⊤)
-        (pullbackGlobalSections f ((Scheme.Modules.pullback g).obj M)
-          (pullbackGlobalSections g M s)) =
-      pullbackGlobalSections (f ≫ g) M s := by
+        (AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback g).obj M)
+          (AlgebraicGeometry.pullbackGlobalSections g M s)) =
+      AlgebraicGeometry.pullbackGlobalSections (f ≫ g) M s := by
   rw [pullbackGlobalSections_eq_pullbackUnit, pullbackGlobalSections_eq_pullbackUnit,
     pullbackGlobalSections_eq_pullbackUnit]
   exact Stacks.PullbackTensorComposition.modulePullbackComp_hom_app_pullbackUnit
@@ -141,12 +141,12 @@ theorem pullbackTensorSection_comp (A B : Z.Modules)
   have hnat : ∀ x, PresheafOfModules.Hom.app
       ((Scheme.Modules.pullback f).map
         (Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso g A B).hom).val (op ⊤)
-        (pullbackGlobalSections f
+        (AlgebraicGeometry.pullbackGlobalSections f
           ((Scheme.Modules.pullback g).obj
             ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.sheaf.obj,
                 Presheaf.isSheaf_of_isSheaf_comp _ (Z.sheaf.obj) (forget₂ CommRingCat RingCat)
                 (Z.ringCatSheaf.property)⟩).obj (A)).obj (B)))) x) =
-      pullbackGlobalSections f
+      AlgebraicGeometry.pullbackGlobalSections f
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.sheaf.obj,
             Presheaf.isSheaf_of_isSheaf_comp _ (Y.sheaf.obj) (forget₂ CommRingCat RingCat)
             (Y.ringCatSheaf.property)⟩).obj (((Scheme.Modules.pullback g).obj A))).obj
@@ -170,12 +170,12 @@ theorem pullbackTensorSection_comp (A B : Z.Modules)
               (X.ringCatSheaf.property)⟩).obj (((Scheme.Modules.pullback (f ≫ g)).obj A))).obj
               (((Scheme.Modules.pullback (f ≫ g)).obj B))) =>
         PresheafOfModules.Hom.app (SheafOfModules.Hom.val φ) (op ⊤)
-          (pullbackGlobalSections f
+          (AlgebraicGeometry.pullbackGlobalSections f
             ((Scheme.Modules.pullback g).obj
               ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.sheaf.obj,
                   Presheaf.isSheaf_of_isSheaf_comp _ (Z.sheaf.obj) (forget₂ CommRingCat RingCat)
                   (Z.ringCatSheaf.property)⟩).obj (A)).obj (B))))
-            (pullbackGlobalSections g
+            (AlgebraicGeometry.pullbackGlobalSections g
               ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.sheaf.obj,
                   Presheaf.isSheaf_of_isSheaf_comp _ (Z.sheaf.obj) (forget₂ CommRingCat RingCat)
                   (Z.ringCatSheaf.property)⟩).obj (A)).obj (B))) w)))

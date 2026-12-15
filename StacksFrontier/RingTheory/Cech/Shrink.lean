@@ -47,6 +47,7 @@ conclusions of Stacks 0G6K.
 * [Stacks Project, Tag 0G6K](https://stacks.math.columbia.edu/tag/0G6K)
 -/
 
+namespace Stacks
 universe v w u
 
 namespace Cech
@@ -116,7 +117,7 @@ abbrev cechTermShrink (p : ℕ) : Type v :=
 /-- The `R`-linear equivalence between the `v`-small model of the degree-`p` term and
 `Cech.cechTerm f M p`. -/
 noncomputable def cechTermShrinkEquiv (p : ℕ) :
-    cechTermShrink.{v} f M p ≃ₗ[R] cechTerm f M p :=
+    cechTermShrink.{v} f M p ≃ₗ[R] Root.Cech.cechTerm f M p :=
   DFinsupp.mapRange.linearEquiv fun s => Shrink.linearEquiv R (cechMod f M s.val)
 
 /-- The differential of the small model: the Čech differential, conjugated by
@@ -158,17 +159,17 @@ theorem cechComplexShrink_d (p : ℕ) :
 /-- The degree-`p` linear equivalence between the terms of `Cech.cechComplexShrink f M` and of
 `Cech.cechComplex f M`. -/
 noncomputable def cechComplexShrinkXEquiv (p : ℕ) :
-    ((cechComplexShrink.{v} f M).X p) ≃ₗ[R] ((cechComplex f M).X p) :=
+    ((cechComplexShrink.{v} f M).X p) ≃ₗ[R] ((Root.Cech.cechComplex f M).X p) :=
   cechTermShrinkEquiv.{v} f M p
 
 /-- `Cech.cechComplexShrinkXEquiv` commutes with the differentials `d n m` of both complexes, for
 all `n m`. -/
 theorem cechComplexShrinkXEquiv_d (n m : ℕ) (x : (cechComplexShrink.{v} f M).X n) :
     cechComplexShrinkXEquiv.{v} f M m (((cechComplexShrink.{v} f M).d n m).hom x) =
-      ((cechComplex f M).d n m).hom (cechComplexShrinkXEquiv.{v} f M n x) := by
+      ((Root.Cech.cechComplex f M).d n m).hom (cechComplexShrinkXEquiv.{v} f M n x) := by
   by_cases h : n + 1 = m
   · subst h
-    rw [cechComplexShrink_d, cechComplex_d]
+    rw [cechComplexShrink_d, Root.Cech.cechComplex_d]
     exact cechTermShrinkEquiv_cechDShrink.{v} f M n x
   · rw [HomologicalComplex.shape _ _ _ h, HomologicalComplex.shape _ _ _ h]
     simp
@@ -176,7 +177,7 @@ theorem cechComplexShrinkXEquiv_d (n m : ℕ) (x : (cechComplexShrink.{v} f M).X
 /-- In every natural degree, the cohomology of `Cech.cechComplexShrink f M` is linearly
 equivalent to that of `Cech.cechComplex f M`. -/
 theorem nonempty_homology_cechComplexShrink_linearEquiv (p : ℕ) :
-    Nonempty ((cechComplexShrink.{v} f M).homology p ≃ₗ[R] (cechComplex f M).homology p) :=
+    Nonempty ((cechComplexShrink.{v} f M).homology p ≃ₗ[R] (Root.Cech.cechComplex f M).homology p) :=
   KoszulC.homologyTransport_of_degreewiseEquiv (fun n => cechComplexShrinkXEquiv.{v} f M n)
     (fun n m x => cechComplexShrinkXEquiv_d.{v} f M n m x) p
 
@@ -230,19 +231,19 @@ theorem isZero_extendedCechComplexShrink_X_of_neg {q : ℤ} (hq : q < 0) :
 equivalent to that of the integer-indexed `Cech.cechComplex f M`. -/
 theorem nonempty_homology_extendedCechComplexShrink_linearEquiv (q : ℤ) :
     Nonempty ((extendedCechComplexShrink.{v} f M).homology q ≃ₗ[R]
-      ((cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) := by
+      ((Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) := by
   by_cases hq : 0 ≤ q
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = (n : ℤ) := ⟨q.toNat, by omega⟩
     obtain ⟨e⟩ := nonempty_homology_cechComplexShrink_linearEquiv.{v} f M n
     exact ⟨((HomologicalComplex.extendHomologyIso (cechComplexShrink.{v} f M)
         ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)).toLinearEquiv.trans
-      (e.trans (HomologicalComplex.extendHomologyIso (cechComplex f M)
+      (e.trans (HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex f M)
         ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp)).toLinearEquiv.symm))⟩
   · have h₁ : Subsingleton ((extendedCechComplexShrink.{v} f M).homology q) :=
       subsingleton_homology_of_isZero_X _ q
         (isZero_extendedCechComplexShrink_X_of_neg.{v} f M (lt_of_not_ge hq))
     have h₂ : Subsingleton
-        (((cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) :=
+        (((Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) :=
       subsingleton_homology_of_isZero_X _ q
         (isZero_extend_X_of_neg _ (lt_of_not_ge hq))
     exact ⟨linearEquivOfSubsingleton⟩
@@ -270,3 +271,4 @@ theorem cechComplexShrink_homology_torsion_support_vanishes (q : ℤ) :
   exact ⟨n, hn, e.injective (by rw [map_smul, hkill, map_zero])⟩
 
 end Cech
+end Stacks

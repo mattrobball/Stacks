@@ -62,15 +62,17 @@ the zero locus is flat and locally of finite presentation over `𝒳`.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descent of local finite presentation along a base change -/
 
@@ -80,7 +82,7 @@ cospan `(g, f)`. If the base change `P.fst` of `f` along `g` is locally of finit
 then so is `f`. -/
 theorem isLocallyOfFinitePresentation_twoFibreProduct_fst_descent
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hgsurj : IsSurjective B S hS g)
     (hgflat : AlgebraicStacks.IsFlat B S hS g)
     (hglfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
@@ -90,10 +92,10 @@ theorem isLocallyOfFinitePresentation_twoFibreProduct_fst_descent
     isSurjective_of_isTwoFibreProduct B S hS P hP hgsurj
   have hsndflat : AlgebraicStacks.IsFlat B S hS P.snd :=
     AlgebraicStacks.isFlat_baseChange B S hS g f P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hgflat
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hgflat
   have hsndlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS P.snd :=
     AlgebraicStacks.isLocallyOfFinitePresentation_baseChange B S hS g f P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hglfp
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hglfp
   have hiff := hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
     (fun _ _ h => Space.IsLocallyOfFinitePresentation B S hS h)
     (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S hS)
@@ -102,7 +104,7 @@ theorem isLocallyOfFinitePresentation_twoFibreProduct_fst_descent
     (hiff (P.snd ≫ f).hom).2
       (hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS
         (fun _ _ h => Space.IsLocallyOfFinitePresentation B S hS h)
-        (Bicategory.InducedBicategory.isoHom P.iso)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom P.iso)
         ((hiff (P.fst ≫ g).hom).1
           (AlgebraicStacks.isLocallyOfFinitePresentation_comp B S hS P.fst g hfst hglfp)))
   exact AlgebraicStacks.isLocallyOfFinitePresentation_of_comp_of_fppf B S hS P.snd f
@@ -112,7 +114,7 @@ theorem isLocallyOfFinitePresentation_twoFibreProduct_fst_descent
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 variable (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
@@ -151,7 +153,7 @@ abbrev zeroLocusOnOpenToStack (V : Subfunctor U) (hV : Space.IsOpenSubspace B S 
 variable (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
 
 /-- The projection `p : F ⟶ U`, as a morphism of algebraic spaces through an algebraic space
 `Fsp` representing the 2-fibre product `F = U ×_𝒳 Spec k`. -/
@@ -193,9 +195,9 @@ abbrev ZeroLocusIsFlatOverSmoothChart (z : Space.GeometricPoint B S hS Fsp) : Pr
       Space.pointsMap B S hS Fsp
           (fibreSpaceProjection B S hS 𝒳 U hU k hk toBase f g Fsp eF) z.image ∈
         Set.range (Space.pointsMap B S hS V.toFunctor V.ι) ∧
-      ∀ P : Bicategory.TwoCommSq c
+      ∀ P : CategoryTheory.Bicategory.TwoCommSq c
           (zeroLocusOnOpenToStack.{u, w} B S hS 𝒳 U hU f a V hV),
-        Bicategory.IsTwoFibreProduct P →
+        CategoryTheory.Bicategory.IsTwoFibreProduct P →
           AlgebraicStacks.IsFlat B S hS P.fst ∧
             AlgebraicStacks.IsLocallyOfFinitePresentation B S hS P.fst
 
@@ -245,3 +247,4 @@ theorem fibreIsRegularSequenceAt_iff_space (z : Space.GeometricPoint B S hS Fsp)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

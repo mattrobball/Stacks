@@ -43,7 +43,7 @@ over `Y`, where `d` is the locally constant relative dimension of `X` over `Y`
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -177,7 +177,7 @@ inside any neighbourhood `G` of `x` and over any affine `V ∋ f(x)` there is an
 flat over `Γ(Y, V)`, zero outside degree `-n`. -/
 theorem exists_chart_homology_of_isCohenMacaulayAt (hchart : UpperShriekStructureSheafCharts f j)
     [Flat f.left] (x : X.left)
-    (hx : f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x) (n : ℕ)
+    (hx : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x)) (n : ℕ)
     (hn : topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (n : WithBot ℕ∞))
     (G : X.left.Opens) (hxG : x ∈ G) (V : Y.left.Opens) (hV : IsAffineOpen V)
     (hxV : f.left x ∈ V) :
@@ -193,7 +193,7 @@ theorem exists_chart_homology_of_isCohenMacaulayAt (hchart : UpperShriekStructur
           (Scheme.Modules.pullback hU.isoSpec.hom).obj (tilde (N i))) := by
   have := locallyOfFinitePresentation_left f
   obtain ⟨U, hU, hUV, hxU, hUG, θ, hθ, hqf, hfl⟩ :=
-    exists_affine_flat_quasiFinite_mvPolynomial f.left (isLocallyNoetherian_fiber_left f) x hx n
+    AlgebraicGeometry.exists_affine_flat_quasiFinite_mvPolynomial f.left (isLocallyNoetherian_fiber_left f) x hx n
       hn G hxG V hV hxV
   let e := (MvPolynomial.renameEquiv Γ(Y.left, V)
     (Equiv.ulift.{u, 0} (α := Fin n)).symm).toRingEquiv
@@ -209,8 +209,8 @@ theorem exists_chart_homology_of_isCohenMacaulayAt (hchart : UpperShriekStructur
 
 /-- **The cohomology sheaves of `f^!𝒪_Y` are flat over `Y` when `f` is Cohen–Macaulay.** -/
 theorem isFlatOver_homology_of_isCohenMacaulay (hchart : UpperShriekStructureSheafCharts f j)
-    [Flat f.left] (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) (i : ℤ) :
-    IsFlatOver f.left.toLRSHom.toShHom
+    [Flat f.left] (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) (i : ℤ) :
+    AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom
       ((DerivedCategory.homologyFunctor X.left.Modules i).obj
         (relativeDualizingComplexObj f j)) := by
   have := locallyOfFinitePresentation_left f
@@ -223,13 +223,13 @@ theorem isFlatOver_homology_of_isCohenMacaulay (hchart : UpperShriekStructureShe
             Module.compHom Γ(F, U) (f.left.appLE V.val U hUV).hom
         Module.Flat Γ(Y.left, V.val) Γ(F, U)) := by
     intro V z
-    obtain ⟨n, hn⟩ := exists_nat_topologicalKrullDimAt_fiber f.left z.val
+    obtain ⟨n, hn⟩ := AlgebraicGeometry.exists_nat_topologicalKrullDimAt_fiber f.left z.val
     obtain ⟨U, hU, hUV, hzU, -, N, -, hNfl, -, -, he⟩ :=
       exists_chart_homology_of_isCohenMacaulayAt hchart z.val (hCM
           z.val) n hn ⊤ trivial V.val V.property z.property
     exact ⟨U, hU, hUV, hzU, flat_sections_of_iso_tilde f.left F hU hUV (N i) (hNfl i) (he i).some⟩
   choose U hU hUV hzU hflat using key
-  have h41 := ((isFlatOver_tfae f.left F).out 1 4).2
+  have h41 := ((AlgebraicGeometry.isFlatOver_tfae f.left F).out 1 4).2
   refine h41 ⟨Y.left.affineOpens, fun V => V.val,
     iSup_affineOpens_eq_top Y.left, fun V => V.property, fun V => ⟨_, U V,
       le_antisymm (iSup_le fun z => hUV V z)
@@ -241,39 +241,39 @@ degree `-d`.** -/
 theorem isZero_restrict_homology_relativeDimensionOpen
     (hchart : UpperShriekStructureSheafCharts f j) [Flat f.left]
     [LocallyOfFinitePresentation f.left]
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f))
-    (hfib : ∀ y : Y.left, IsCohenMacaulay (f.left.fiber y)) (d : ℕ) (i : ℤ) (hi : i ≠ -(d : ℤ)) :
-    IsZero ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι).obj
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f)))
+    (hfib : ∀ y : Y.left, AlgebraicGeometry.IsCohenMacaulay (f.left.fiber y)) (d : ℕ) (i : ℤ) (hi : i ≠ -(d : ℤ)) :
+    IsZero ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι).obj
       ((DerivedCategory.homologyFunctor X.left.Modules i).obj
         (relativeDualizingComplexObj f j))) := by
   refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y => ?_
-  let x : X.left := (relativeDimensionOpen f.left hfib d).ι y
+  let x : X.left := (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι y
   have hn : topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) =
       (d : WithBot ℕ∞) := by
-    rw [relativeDimensionFunction_apply f.left hfib x,
-      (mem_relativeDimensionOpen f.left hfib d x).1 y.property]
+    rw [AlgebraicGeometry.relativeDimensionFunction_apply f.left hfib x,
+      (AlgebraicGeometry.mem_relativeDimensionOpen f.left hfib d x).1 y.property]
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := f.left x) (U := ⊤) trivial
   obtain ⟨U, hU, hUV, hxU, -, N, -, -, hNz, -, he⟩ :=
     exists_chart_homology_of_isCohenMacaulayAt hchart x (hCM x) d hn ⊤ trivial V hV hxV
   have hzU := (isZero_restrict_iff_of_iso_tilde hU (he i).some).2 (hNz i hi)
   exact (Stacks.AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict U _ x hxU
     hzU).of_iso
-    ((Scheme.Modules.restrictStalkNatIso (relativeDimensionOpen f.left hfib d).ι y).app _)
+    ((Scheme.Modules.restrictStalkNatIso (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι y).app _)
 
 /-- **On the locus of relative dimension `d`, `f^!𝒪_Y` is its cohomology sheaf in degree `-d`
 shifted by `d`.** -/
 theorem nonempty_restrict_relativeDualizingComplexObj_iso_shift
     (hchart : UpperShriekStructureSheafCharts f j) [Flat f.left]
     [LocallyOfFinitePresentation f.left]
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f))
-    (hfib : ∀ y : Y.left, IsCohenMacaulay (f.left.fiber y)) (d : ℕ) :
-    Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f)))
+    (hfib : ∀ y : Y.left, AlgebraicGeometry.IsCohenMacaulay (f.left.fiber y)) (d : ℕ) :
+    Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι
         ).mapDerivedCategory.obj (relativeDualizingComplexObj f j) ≅
       ((DerivedCategory.singleFunctor _ 0).obj
-        ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι).obj
+        ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι).obj
           ((DerivedCategory.homologyFunctor X.left.Modules (-(d : ℤ))).obj
             (relativeDualizingComplexObj f j))))⟦(d : ℤ)⟧) := by
-  let W := relativeDimensionOpen f.left hfib d
+  let W := AlgebraicGeometry.relativeDimensionOpen f.left hfib d
   let R := Scheme.Modules.restrictFunctor W.ι
   let ω := relativeDualizingComplexObj f j
   let E := R.mapDerivedCategory.obj ω
@@ -304,19 +304,19 @@ of `f^!𝒪_Y` in degrees `0, -1, …, -N` is the one in degree `-d`. -/
 private theorem nonempty_restrict_biproduct_homology_iso
     (hchart : UpperShriekStructureSheafCharts f j) [Flat f.left]
     [LocallyOfFinitePresentation f.left]
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f))
-    (hfib : ∀ y : Y.left, IsCohenMacaulay (f.left.fiber y)) (N : ℕ)
-    (hN : N ∈ upperBounds (Set.range (relativeDimensionFunction f.left hfib))) (d : ℕ) :
-    Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι).obj
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f)))
+    (hfib : ∀ y : Y.left, AlgebraicGeometry.IsCohenMacaulay (f.left.fiber y)) (N : ℕ)
+    (hN : N ∈ upperBounds (Set.range (AlgebraicGeometry.relativeDimensionFunction f.left hfib))) (d : ℕ) :
+    Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι).obj
         (⨁ fun k : Fin (N + 1) => (DerivedCategory.homologyFunctor X.left.Modules
           (-((k : ℕ) : ℤ))).obj (relativeDualizingComplexObj f j)) ≅
-      (Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι).obj
+      (Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι).obj
         ((DerivedCategory.homologyFunctor X.left.Modules (-(d : ℤ))).obj
           (relativeDualizingComplexObj f j))) := by
   let G : ℕ → X.left.Modules := fun k =>
     (DerivedCategory.homologyFunctor X.left.Modules (-(k : ℤ))).obj
       (relativeDualizingComplexObj f j)
-  let R := Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left hfib d).ι
+  let R := Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).ι
   by_cases hd : d ≤ N
   · let k₀ : Fin (N + 1) := ⟨d, Nat.lt_succ_of_le hd⟩
     have hz : ∀ k : Fin (N + 1), k ≠ k₀ → IsZero (R.obj (G k)) := fun k hk =>
@@ -330,17 +330,17 @@ private theorem nonempty_restrict_biproduct_homology_iso
         simp
       · exact (hz k hk).eq_of_src _ _
     exact ⟨R.mapBiproduct _ ≪≫ asIso (biproduct.π (fun k : Fin (N + 1) => R.obj (G k)) k₀)⟩
-  · have hempty : ∀ M : (relativeDimensionOpen f.left hfib d).toScheme.Modules, IsZero M :=
+  · have hempty : ∀ M : (AlgebraicGeometry.relativeDimensionOpen f.left hfib d).toScheme.Modules, IsZero M :=
       fun M => AlgebraicGeometry.isZero_of_forall_isZero_stalk M fun y => by
-        have hy := (mem_relativeDimensionOpen f.left hfib d _).1 y.property
+        have hy := (AlgebraicGeometry.mem_relativeDimensionOpen f.left hfib d _).1 y.property
         exact absurd (hy ▸ hN ⟨_, rfl⟩) hd
     exact ⟨(hempty _).iso (hempty _)⟩
 
 /-- **The cohomology sheaves of `f^!𝒪_Y` are coherent**, given its chart description. -/
 private theorem isCoherent_homology_of_charts (hchart : UpperShriekStructureSheafCharts f j)
     [Flat f.left] [LocallyOfFinitePresentation f.left] (i : ℤ) :
-    ((DerivedCategory.homologyFunctor X.left.Modules i).obj
-      (relativeDualizingComplexObj f j)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.left.Modules i).obj
+      (relativeDualizingComplexObj f j))) :=
   (derivedCategoryBBounded_upperShriek_derivedStructureSheaf_of_charts f j (fun x => by
     obtain ⟨V, hV, U, hU, hUV, hxU, -⟩ := exists_affine_chart_le f.left x ⊤ trivial
     let p := (nonempty_polynomialPresentation_appLE (locallyOfFiniteType_left f) hV hU hUV).some
@@ -352,36 +352,36 @@ with `f^!𝒪_Y ≅ ω[d]` on the open and closed locus where the relative dimen
 is `d`, for every `d`. -/
 theorem exists_isCoherent_isFlatOver_iso_shift_of_charts
     (hchart : UpperShriekStructureSheafCharts f j)
-    (hCM : f.left.IsCohenMacaulay (isLocallyNoetherian_fiber_left f)) :
-    letI h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f.left (isLocallyNoetherian_fiber_left f))) :
+    letI h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
     letI : Flat f.left := h.1
     letI := locallyOfFinitePresentation_left f
-    ∃ ω : X.left.Modules, ω.IsCoherent ∧ IsFlatOver f.left.toLRSHom.toShHom ω ∧
-      ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left h.2 d).ι
+    ∃ ω : X.left.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.left.toLRSHom.toShHom ω ∧
+      ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left h.2 d).ι
           ).mapDerivedCategory.obj (relativeDualizingComplexObj f j) ≅
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f.left h.2 d).ι).obj ω))⟦
+          ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f.left h.2 d).ι).obj ω))⟦
             (d : ℤ)⟧) := by
-  let h := (isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
+  let h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f.left (isLocallyNoetherian_fiber_left f)).mp hCM
   let : Flat f.left := h.1
   let := locallyOfFinitePresentation_left f
   have hXc : CompactSpace X.left := by
     have : CompactSpace ((Functor.fromPUnit S).obj X.right) :=
       inferInstanceAs (CompactSpace S)
     exact QuasiCompact.compactSpace_of_compactSpace X.hom
-  let rd := relativeDimensionFunction f.left h.2
+  let rd := AlgebraicGeometry.relativeDimensionFunction f.left h.2
   obtain ⟨N, hN⟩ := rd.range_finite.bddAbove
   let G : ℕ → X.left.Modules := fun k =>
     (DerivedCategory.homologyFunctor X.left.Modules (-(k : ℤ))).obj
       (relativeDualizingComplexObj f j)
   let G' : Fin (N + 1) → X.left.Modules := fun k => G k
   let ω : X.left.Modules := ⨁ G'
-  let Ud := fun d : ℕ => relativeDimensionOpen f.left h.2 d
+  let Ud := fun d : ℕ => AlgebraicGeometry.relativeDimensionOpen f.left h.2 d
   have hres : ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (Ud d).ι).obj ω ≅
       (Scheme.Modules.restrictFunctor (Ud d).ι).obj (G d)) :=
     nonempty_restrict_biproduct_homology_iso hchart hCM h.2 N hN
   refine ⟨ω, ?_, ?_, fun d => ?_⟩
-  · have hG : ∀ k : ℕ, (G k).IsCoherent := fun k => isCoherent_homology_of_charts hchart _
+  · have hG : ∀ k : ℕ, (Root.SheafOfModules.IsCoherent (G k)) := fun k => isCoherent_homology_of_charts hchart _
     exact AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent
       ((Stacks.SheafOfModules.coherentModules X.left.ringCatSheaf).prop_of_iso
         (Limits.biproduct.isoCoproduct G').symm
@@ -389,14 +389,14 @@ theorem exists_isCoherent_isFlatOver_iso_shift_of_charts
           AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent (hG k)))
   · intro x
     let d := rd x
-    have hx : x ∈ Ud d := (mem_relativeDimensionOpen f.left h.2 d x).2 rfl
+    have hx : x ∈ Ud d := (AlgebraicGeometry.mem_relativeDimensionOpen f.left h.2 d x).2 rfl
     let e : (Scheme.Modules.pullback (Ud d).ι).obj ω ≅
         (Scheme.Modules.pullback (Ud d).ι).obj (G d) :=
       (Scheme.Modules.restrictFunctorIsoPullback (Ud d).ι).symm.app _ ≪≫ (hres d).some ≪≫
         (Scheme.Modules.restrictFunctorIsoPullback (Ud d).ι).app _
-    refine (isFlatOverAt_pullback_ι_iff f.left (Ud d) ω ⟨x, hx⟩).1 ?_
-    refine (flatOverAt_iff_of_iso ((Ud d).ι ≫ f.left) e ⟨x, hx⟩).2 ?_
-    exact (isFlatOverAt_pullback_ι_iff f.left (Ud d) (G d) ⟨x, hx⟩).2
+    refine (AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f.left (Ud d) ω ⟨x, hx⟩).1 ?_
+    refine (AlgebraicGeometry.flatOverAt_iff_of_iso ((Ud d).ι ≫ f.left) e ⟨x, hx⟩).2 ?_
+    exact (AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f.left (Ud d) (G d) ⟨x, hx⟩).2
       (isFlatOver_homology_of_isCohenMacaulay hchart hCM _ x)
   · obtain ⟨e⟩ := nonempty_restrict_relativeDualizingComplexObj_iso_shift hchart hCM h.2 d
     exact ⟨e ≪≫ (shiftFunctor _ (d : ℤ)).mapIso
@@ -407,7 +407,7 @@ If the flat morphism `f` of `AlgebraicGeometry.FTS S` is Cohen–Macaulay at `x`
 a unique nonzero cohomology sheaf on a neighbourhood of `x`. -/
 theorem exists_unique_nonzero_homology_of_isCohenMacaulayAt_of_charts
     (hchart : UpperShriekStructureSheafCharts f j) [Flat f.left] (x : X.left)
-    (hx : f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x) :
+    (hx : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x)) :
     ∃ W : X.left.Opens, x ∈ W ∧ ∃ n : ℤ,
       ¬ IsZero ((Scheme.Modules.restrictFunctor W.ι).obj
         ((DerivedCategory.homologyFunctor X.left.Modules n).obj
@@ -416,7 +416,7 @@ theorem exists_unique_nonzero_homology_of_isCohenMacaulayAt_of_charts
         ((DerivedCategory.homologyFunctor X.left.Modules i).obj
           (relativeDualizingComplexObj f j))) := by
   have := locallyOfFinitePresentation_left f
-  obtain ⟨d, hd⟩ := exists_nat_topologicalKrullDimAt_fiber f.left x
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_nat_topologicalKrullDimAt_fiber f.left x
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (x := f.left x) (U := ⊤) trivial
   obtain ⟨U, hU, hUV, hxU, -, N, -, -, hNz, hNnt, he⟩ :=
     exists_chart_homology_of_isCohenMacaulayAt hchart x hx d hd ⊤ trivial V hV hxV
@@ -467,7 +467,7 @@ dimension is at least that of `x`. -/
 private theorem exists_isCohenMacaulayAt_le_topologicalKrullDimAt [Flat f.left] (x : X.left) (d : ℕ)
     (hd : topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (W : X.left.Opens) (hxW : x ∈ W) :
-    ∃ ξ ∈ W, f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) ξ ∧ ∃ e : ℕ, d ≤ e ∧
+    ∃ ξ ∈ W, (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) ξ) ∧ ∃ e : ℕ, d ≤ e ∧
       topologicalKrullDimAt (f.left.fiber (f.left ξ)) (f.left.asFiber ξ) = (e : WithBot ℕ∞) := by
   have := locallyOfFinitePresentation_left f
   obtain ⟨V, hV, U, hU, hUV, hxU, hUW⟩ := exists_affine_chart_le f.left x W hxW
@@ -500,10 +500,10 @@ private theorem exists_isCohenMacaulayAt_le_topologicalKrullDimAt [Flat f.left] 
     Dualizing.isNoetherianRing_baseChange _ p
   let : IsNoetherianRing (Localization.AtPrime Q₀) :=
     IsLocalization.isNoetherianRing Q₀.primeCompl _ inferInstance
-  have hCMξ : f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) ξ :=
-    isCohenMacaulayAt_fromSpec_of_isCohenMacaulayLocalRing f.left _ ⟨V, hV⟩ ⟨U, hU⟩ hUV z₀
+  have hCMξ : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) ξ) :=
+    AlgebraicGeometry.isCohenMacaulayAt_fromSpec_of_isCohenMacaulayLocalRing f.left _ ⟨V, hV⟩ ⟨U, hU⟩ hUV z₀
       Q₀ hQ₀ (Dualizing.isCohenMacaulayLocalRing_fiber_of_minimal q₀ hq₀min Q₀ hQ₀)
-  obtain ⟨e, he⟩ := exists_nat_topologicalKrullDimAt_fiber f.left ξ
+  obtain ⟨e, he⟩ := AlgebraicGeometry.exists_nat_topologicalKrullDimAt_fiber f.left ξ
   have h1 := Stacks.Flatness.topologicalKrullDimAt_fiber_eq_relativeDimensionAt f.left
     ⟨V, hV⟩ ⟨U, hU⟩ hUV ξ hξU
   rw [he, hξz₀] at h1
@@ -518,7 +518,7 @@ private theorem eq_neg_of_isZero_restrict_homology_of_isCohenMacaulayAt
     (hz : ∀ i : ℤ, i ≠ n → IsZero ((Scheme.Modules.restrictFunctor W.ι).obj
       ((DerivedCategory.homologyFunctor X.left.Modules i).obj (relativeDualizingComplexObj f j))))
     (ξ : X.left) (hξW : ξ ∈ W)
-    (hCMξ : f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) ξ) (e : ℕ)
+    (hCMξ : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) ξ)) (e : ℕ)
     (he : topologicalKrullDimAt (f.left.fiber (f.left ξ)) (f.left.asFiber ξ) = (e : WithBot ℕ∞)) :
     n = -(e : ℤ) := by
   have := locallyOfFinitePresentation_left f
@@ -553,7 +553,7 @@ private theorem isCohenMacaulayAt_of_isZero_restrict_homology_of_le
     (d : ℕ)
     (hd : topologicalKrullDimAt (f.left.fiber (f.left x)) (f.left.asFiber x) = (d : WithBot ℕ∞))
     (hnd : n ≤ -(d : ℤ)) :
-    f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x := by
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x) := by
   have := locallyOfFinitePresentation_left f
   obtain ⟨V, hV, U, hU, hUV, hxU, hUW⟩ := exists_affine_chart_le f.left x W hxW
   let : Algebra Γ(Y.left, V) Γ(X.left, U) := (f.left.appLE V U hUV).hom.toAlgebra
@@ -587,7 +587,7 @@ private theorem isCohenMacaulayAt_of_isZero_restrict_homology_of_le
     IsLocalization.isNoetherianRing Q.primeCompl _ inferInstance
   have hCMQ := Dualizing.isCohenMacaulayLocalRing_fiber_of_isZero_homology_gt p n
     (fun i hi => hzK i (ne_of_gt hi)) z.asIdeal Q hQ d hdz hnd
-  have h := isCohenMacaulayAt_fromSpec_of_isCohenMacaulayLocalRing f.left
+  have h := AlgebraicGeometry.isCohenMacaulayAt_fromSpec_of_isCohenMacaulayLocalRing f.left
     (isLocallyNoetherian_fiber_left f) ⟨V, hV⟩ ⟨U, hU⟩ hUV z Q hQ hCMQ
   rwa [hU.fromSpec_primeIdealOf] at h
 
@@ -599,9 +599,9 @@ theorem isCohenMacaulayAt_of_isZero_restrict_homology_of_charts
     (hxW : x ∈ W) (n : ℤ)
     (hz : ∀ i : ℤ, i ≠ n → IsZero ((Scheme.Modules.restrictFunctor W.ι).obj
       ((DerivedCategory.homologyFunctor X.left.Modules i).obj (relativeDualizingComplexObj f j)))) :
-    f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x := by
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x) := by
   have := locallyOfFinitePresentation_left f
-  obtain ⟨d, hd⟩ := exists_nat_topologicalKrullDimAt_fiber f.left x
+  obtain ⟨d, hd⟩ := AlgebraicGeometry.exists_nat_topologicalKrullDimAt_fiber f.left x
   obtain ⟨ξ, hξW, hCMξ, e, hde, he⟩ :=
     exists_isCohenMacaulayAt_le_topologicalKrullDimAt x d hd W hxW
   have hne :=
@@ -613,7 +613,7 @@ theorem isCohenMacaulayAt_of_isZero_restrict_homology_of_charts
 unique nonzero cohomology sheaf on some neighbourhood of `x`. -/
 theorem isCohenMacaulayAt_iff_exists_unique_nonzero_homology_of_charts
     (hchart : UpperShriekStructureSheafCharts f j) [Flat f.left] (x : X.left) :
-    f.left.IsCohenMacaulayAt (isLocallyNoetherian_fiber_left f) x ↔
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f.left (isLocallyNoetherian_fiber_left f) x) ↔
       ∃ W : X.left.Opens, x ∈ W ∧ ∃ n : ℤ,
         ¬ IsZero ((Scheme.Modules.restrictFunctor W.ι).obj
           ((DerivedCategory.homologyFunctor X.left.Modules n).obj

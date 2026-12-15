@@ -14,9 +14,10 @@ identifications of the tangent modules with the modules of the groupoid of the c
 map of thickenings `X[M] → Y[N]` (`Deformation.Artin.ChartLift.tangentToMod_tangentPullbackFun`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart
 
@@ -68,10 +69,10 @@ end BaseHom
 
 section Pullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-  {U₀ : BigFppfOver B S hS} {a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
+  {U₀ : AlgebraicGeometry.BigFppfOver B S hS} {a : AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
   {X Y : SmallAlg (ringOf B S hS T') B.cutoff} {w : P.obj →ₐ[ringOf B S hS T'] X.obj}
 
@@ -81,8 +82,8 @@ theorem liftArrow_trans_square {X' Y' : SmallAlg (ringOf B S hS T') B.cutoff} {e
     {eY : SqZero Y' Y} (g : X ⟶ Y) (top : X' ⟶ Y') (hw : top ≫ eY.q = eX.q ≫ g)
     (ℓ : P.obj →ₐ[ringOf B S hS T'] X'.obj) (hℓ : eX.q.hom.hom.comp ℓ = w)
     (hℓ' : eY.q.hom.hom.comp (top.hom.hom.comp ℓ) = g.hom.hom.comp w) :
-    liftArrow (a := a) (ι := ι) (e := eY) (top.hom.hom.comp ℓ) hℓ' ≫ trans a ι top ℓ =
-      trans a ι g w ≫ liftArrow (a := a) (ι := ι) (e := eX) ℓ hℓ := by
+    liftArrow (a := a) (ι := ι) (e := eY) (top.hom.hom.comp ℓ) hℓ' ≫ StackChart.trans a ι top ℓ =
+      StackChart.trans a ι g w ≫ liftArrow (a := a) (ι := ι) (e := eX) ℓ hℓ := by
   subst hℓ
   simp only [liftArrow, Category.assoc, eqToHom_refl, Category.id_comp]
   rw [← trans_comp, ← trans_comp, trans_congr a ι hw]
@@ -113,7 +114,7 @@ abbrev sqzBaseHomOf : SqZero.Hom (sqzEOf X M) (sqzEOf Y N) :=
 theorem tangentPullbackBase_heq :
     HEq (tangentPullbackBase (hS := hS) (g.hom.hom : X.obj →+* Y.obj) (toSOf_comp g) ψ)
       (specOverMap (sqzBaseHomOf g ψ).top) := by
-  have h₁ : ((BigFppfOver.toScheme B S hS).map
+  have h₁ : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (tangentPullbackBase (hS := hS) (g.hom.hom : X.obj →+* Y.obj) (toSOf_comp g) ψ) :
         Spec (squareZeroRing Y.obj N.obj) ⟶ Spec (squareZeroRing X.obj M.obj)) =
       Spec.map (CommRingCat.ofHom (squareZeroRingBaseMap (g.hom.hom : X.obj →+* Y.obj)
@@ -122,27 +123,27 @@ theorem tangentPullbackBase_heq :
   have h₂ : Spec.map (CommRingCat.ofHom (squareZeroRingBaseMap (g.hom.hom : X.obj →+* Y.obj)
         (restrictScalarsAddHom (g.hom.hom : X.obj →+* Y.obj) ψ)
         (restrictScalarsAddHom_smul (g.hom.hom : X.obj →+* Y.obj) ψ))) =
-      ((BigFppfOver.toScheme B S hS).map (specOverMap (sqzBaseHomOf g ψ).top) :
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (specOverMap (sqzBaseHomOf g ψ).top) :
         Spec (squareZeroRing Y.obj N.obj) ⟶ Spec (squareZeroRing X.obj M.obj)) := rfl
   exact hom_heq_of_toScheme (squareZeroOver_eq_specOver Y N) (squareZeroOver_eq_specOver X M)
     ((heq_of_eq h₁).trans (heq_of_eq h₂))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The map of thickenings `X[M] → Y[N]` is `g` on the bases. -/
 theorem sqzBaseHom_bot_comp : (sqzBaseHomOf g ψ).bot.hom.hom.comp w = g.hom.hom.comp w := rfl
 
 variable (hrel : ∀ (M : SiteModule X.obj B) {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf X M).obj},
     (sqzEOf X M).q.hom.hom.comp ℓ₁ = w → (sqzEOf X M).q.hom.hom.comp ℓ₂ = w →
-      (Rel (stackGroupoid a ι) (sqzEOf X M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
+      (AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) (sqzEOf X M) w ℓ₁ ℓ₂ ↔ ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
         AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) (sqzEOf X M) w))
   (hrel' : ∀ (N : SiteModule Y.obj B) {ℓ₁ ℓ₂ : P.obj →ₐ[ringOf B S hS T'] (sqzAlgOf Y N).obj},
     (sqzEOf Y N).q.hom.hom.comp ℓ₁ = g.hom.hom.comp w →
       (sqzEOf Y N).q.hom.hom.comp ℓ₂ = g.hom.hom.comp w →
-      (Rel (stackGroupoid a ι) (sqzEOf Y N) (g.hom.hom.comp w) ℓ₁ ℓ₂ ↔
+      (AlgebraicGeometry.Stack.GroupoidLift.Rel (stackGroupoid a ι) (sqzEOf Y N) (g.hom.hom.comp w) ℓ₁ ℓ₂ ↔
         ℓ₂.toLinearMap - ℓ₁.toLinearMap ∈
           AlgebraicGeometry.Stack.GroupoidLift.S (stackGroupoid a ι) (sqzEOf Y N)
             (g.hom.hom.comp w)))
-  (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+  (ha : AlgebraicGeometry.Stack.IsFormallySmoothOnObjects B S hS (AlgebraicGeometry.Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
   (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
       (m' : specOver C' ⟶ U₀) (u : P.obj →ₐ[ringOf B S hS T'] C.obj),
       specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u) ≫ ι →
@@ -175,12 +176,12 @@ include hrel hrel' ha hι in
 by the map of thickenings `X[M] → Y[N]`. -/
 theorem tangentToMod_tangentPullbackFun (z : (F.functor.obj M : Type _)) :
     tangentToMod N hrel' ha hι G (tangentPullbackFun (g.hom.hom : X.obj →+* Y.obj)
-        (toSOf_comp g) 𝒳.property (trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
+        (toSOf_comp g) 𝒳.property (StackChart.trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
       modMap (G := stackGroupoid a ι) (sqzBaseHomOf g ψ) (sqzBaseHom_bot_comp g ψ)
         (tangentToMod M hrel ha hι F z) := by
   suffices key : ∀ m, tangentToMod M hrel ha hι F z = m →
       tangentToMod N hrel' ha hι G (tangentPullbackFun (g.hom.hom : X.obj →+* Y.obj)
-        (toSOf_comp g) 𝒳.property (trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
+        (toSOf_comp g) 𝒳.property (StackChart.trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
       modMap (G := stackGroupoid a ι) (sqzBaseHomOf g ψ) (sqzBaseHom_bot_comp g ψ) m from
     key _ rfl
   intro m hm
@@ -192,12 +193,12 @@ theorem tangentToMod_tangentPullbackFun (z : (F.functor.obj M : Type _)) :
       (addLift D hD (ℓ₀ w M) (ℓ₀_reduce w M))) = g.hom.hom.comp w := by
     rw [SqZero.Hom.w_comp, addLift_reduce]; rfl
   have hu : G.liftEquiv N (tangentPullbackFun (g.hom.hom : X.obj →+* Y.obj)
-      (toSOf_comp g) 𝒳.property (trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
+      (toSOf_comp g) 𝒳.property (StackChart.trans a ι g w) (trans_isHomLift a ι g w) F G ψ z) =
       Quotient.mk _ (sqzLift a ι (g.hom.hom.comp w) N _ hℓ') := by
     refine (liftEquiv_tangentPullbackFun _ _ _ _ _ F G ψ z).trans ?_
     rw [hL]
     exact (eq_underFiberClassPullback_of_cartesian _ _ _ _ _ _ _ _ rfl rfl
-      (trans a ι (sqzBaseHomOf g ψ).top (addLift D hD (ℓ₀ w M) (ℓ₀_reduce w M)))
+      (StackChart.trans a ι (sqzBaseHomOf g ψ).top (addLift D hD (ℓ₀ w M) (ℓ₀_reduce w M)))
       (isStronglyCartesian_of_heq 𝒳.val.p (squareZeroOver_eq_specOver Y N).symm
         (squareZeroOver_eq_specOver X M).symm (tangentPullbackBase_heq g ψ).symm
         (trans_isStronglyCartesian a ι _ _))
@@ -211,3 +212,4 @@ end Pullback
 end Deformation.Artin.ChartLift
 
 end
+end Stacks

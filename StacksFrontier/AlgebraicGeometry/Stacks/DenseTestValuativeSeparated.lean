@@ -85,17 +85,19 @@ passes from `f` to `Δ_f` by Stacks 0E8L.
 * [Stacks Project, Tag 0CLC](https://stacks.math.columbia.edu/tag/0CLC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack.AlgebraicStacks
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace ValuativeCriterion
 
@@ -108,7 +110,7 @@ abbrev DenseTestUniqueness (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : ValuativeSquare B S hS f, IsDiscreteValuationRing q.R →
     (∃ u : schemeFibredCategory B S hS
         (siteObject B S hS q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
       q.x = u ≫ h.hom) →
       IsSetoidCategory (CategoryTheory.DottedArrow q.x q.j f.hom q.y q.γ) ∧
         ∀ a b : CategoryTheory.DottedArrow q.x q.j f.hom q.y q.γ, Nonempty (a ≅ b)
@@ -121,7 +123,7 @@ private theorem subsingleton_and_nonempty_iso_diagonalDottedArrow {h : 𝒰 ⟶ 
     (hq : IsDiscreteValuationRing Q.R)
     (hx : ∃ u : schemeFibredCategory B S hS
         (siteObject B S hS Q.field_mem
-          (Spec.map (CommRingCat.ofHom (algebraMap Q.R Q.K)) ≫ Q.base)) ⟶ 𝒰.val,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Q.R Q.K)) ≫ Q.base)) ⟶ 𝒰.val,
       Q.x = u ≫ h.hom) :
     Subsingleton (diagonalDottedArrowFst B S hS (ValuativeSquare.toValuativeDiagram B S hS Q) ⟶
       diagonalDottedArrowSnd B S hS (ValuativeSquare.toValuativeDiagram B S hS Q)) ∧
@@ -235,10 +237,10 @@ theorem isSeparated_of_isProper_relativeDiagonal (f : 𝒳 ⟶ 𝒴)
 /-- The 2-fibre product `𝒳 ×_𝒴 𝒳` is locally Noetherian when `𝒴` is and `f` is locally of
 finite type (Stacks 06R6, twice). -/
 theorem isLocallyNoetherian_twoFibreProduct_of_isLocallyOfFiniteType (f : 𝒳 ⟶ 𝒴)
-    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hft : IsLocallyOfFiniteType B S hS f) :
     HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (twoFibreProduct B S hS f f) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (twoFibreProduct B S hS f f) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (twoFibreProductSquare B S hS f f).fst
     (isLocallyOfFiniteType_baseChange B S hS f f (twoFibreProductSquare B S hS f f)
       (isTwoFibreProduct_twoFibreProductSquare B S hS f f) hft)
@@ -254,7 +256,7 @@ holds outright by Stacks 0E8L
 So `Δ_f` is proper, which is separatedness of `f`. -/
 theorem isSeparated_of_denseTest_of_isSeparated_relativeDiagonal
     (f : 𝒳 ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
-    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hft : IsLocallyOfFiniteType B S hS f)
     (hΔft : IsFiniteType B S hS (AlgebraicStacks.relativeDiagonal B S hS f))
     (hh : IsFiniteType B S hS h)
@@ -287,7 +289,7 @@ quasi-separated (Stacks 04YZ part (2) and Stacks 050T), and the hypothesis passe
 @[stacks 0E95]
 theorem isSeparated_of_denseTestUniqueness
     (f : 𝒳 ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
-    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (hY : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hft : IsLocallyOfFiniteType B S hS f)
     (hqs : IsQuasiSeparated B S hS f)
     (hh : IsFiniteType B S hS h)
@@ -329,3 +331,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

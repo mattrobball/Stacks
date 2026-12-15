@@ -141,7 +141,7 @@ traded for quasi-compactness of `Proj 𝒮`, which is Tag 0801's own hypothesis 
 base. -/
 theorem saturationIdentification_of_compactSpace [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     SaturationIdentification 𝒮 i :=
   Stacks.ProjQuotientFiniteCover.saturationIdentification_of_cover 𝒮 hgen
     (fun j : {x : 𝒮 1 // x ∈ degreeOneCover 𝒮 hgen} => ((j : 𝒮 1) : S))
@@ -150,7 +150,7 @@ theorem saturationIdentification_of_compactSpace [CompactSpace (AlgebraicGeometr
 /-- `Z` and `Proj (𝒮 / I(Z))` cut out the same ideal sheaf of `Proj 𝒮`. -/
 theorem ker_eq_ker_ambientHom_of_compactSpace [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     i.ker = (ambientHom 𝒮 i).ker :=
   Stacks.ProjQuotientFiniteCover.ker_eq_ker_ambientHom_of_cover 𝒮 hgen
     (fun j : {x : 𝒮 1 // x ∈ degreeOneCover 𝒮 hgen} => ((j : 𝒮 1) : S))
@@ -163,7 +163,7 @@ subschemes have the same ideal sheaf. -/
 @[ega "II 2.9.2" "more general"]
 def projQuotientIso [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     Z ≅ projQuotient 𝒮 i :=
   Stacks.ProjQuotientFiniteCover.projQuotientIso_of_cover 𝒮 hgen
     (fun j : {x : 𝒮 1 // x ∈ degreeOneCover 𝒮 hgen} => ((j : 𝒮 1) : S))
@@ -174,7 +174,7 @@ is an equality of closed subschemes of `Proj 𝒮` and not merely an abstract is
 @[simp]
 theorem projQuotientIso_hom_comp_ambientHom [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     (projQuotientIso 𝒮 hgen i).hom ≫ ambientHom 𝒮 i = i :=
   Stacks.ProjQuotientFiniteCover.projQuotientIso_of_cover_hom_comp_ambientHom 𝒮 hgen
     (fun j : {x : 𝒮 1 // x ∈ degreeOneCover 𝒮 hgen} => ((j : 𝒮 1) : S))
@@ -184,7 +184,7 @@ theorem projQuotientIso_hom_comp_ambientHom [CompactSpace (AlgebraicGeometry.Pro
 quasi-compact `Proj 𝒮` over a graded ring generated in degree one. -/
 def projQuotientPresentation [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     ProjQuotientPresentation 𝒮 i where
   quotient_epi := surjective_quotientMk 𝒮 i
   quotient_kernel := quotientMk_coe_eq_zero_iff 𝒮 i

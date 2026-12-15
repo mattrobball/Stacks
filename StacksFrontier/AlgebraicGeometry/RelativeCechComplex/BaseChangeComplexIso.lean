@@ -215,7 +215,7 @@ noncomputable def cechIsoOfComponents {P Q : Cᵒᵖ ⥤ A}
     (cechComplexFunctor U).obj P ≅ (cechComplexFunctor U).obj Q :=
   HomologicalComplex.Hom.isoOfComponents (cechXIsoOfComponents U e) (by
     rintro n _ rfl
-    refine hom_ext U Q fun y ↦ ?_
+    refine CategoryTheory.CechComplex.hom_ext U Q fun y ↦ ?_
     rw [Category.assoc, Category.assoc, cechXIsoOfComponents_hom_π, d_comp_π,
       ← Category.assoc, d_comp_π, Preadditive.comp_sum, Preadditive.sum_comp]
     refine Finset.sum_congr rfl fun i _ ↦ ?_

@@ -97,7 +97,7 @@ universe u v w x
 
 /-- An isomorphism-invariant property of homomorphisms of commutative rings, with independent
 universes for the source and target. -/
-public structure RingMapProperty where
+public structure _root_.Stacks.RingMapProperty where
   property : ∀ {A : Type u} {B : Type v} [CommRing A] [CommRing B], (A →+* B) → Prop
   respectsIso :
     (∀ {A : Type u} {B C : Type v} [CommRing A] [CommRing B] [CommRing C]
@@ -106,22 +106,22 @@ public structure RingMapProperty where
       (f : B →+* C) (e : A ≃+* B), property f → property (f.comp e.toRingHom))
 
 /-- A `RingMapProperty` coerces to its underlying predicate on ring homomorphisms. -/
-public instance : CoeFun (RingMapProperty.{u, v}) fun _ =>
+public instance _root_.Stacks.instCoeFunRingMapPropertyForallForallForallForallForallRingHomProp : CoeFun (Stacks.RingMapProperty.{u, v}) fun _ =>
     ∀ {A : Type u} {B : Type v} [CommRing A] [CommRing B], (A →+* B) → Prop :=
-  ⟨RingMapProperty.property⟩
+  ⟨Stacks.RingMapProperty.property⟩
 
 /-- Interpret a property on a map whose rings lie in arbitrary universes. The canonical
 `ULift` ring equivalences preserve the chosen presentation up to isomorphism. For field sources,
 `ULift.field` extends the canonical lifted ring structure; see `geometricallyRegular_holds_iff`
 for the geometric-regularity specialization across independent universes. -/
-public def RingMapProperty.Holds
-    (P : RingMapProperty.{max u v w, max u v w x})
+public def _root_.Stacks.RingMapProperty.Holds
+    (P : Stacks.RingMapProperty.{max u v w, max u v w x})
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) : Prop :=
   P (RingHom.ulift.{max u v w, max u v w x} f)
 
 /-- At the original universe level, interpreting a property through `ULift` does not change it. -/
-public theorem RingMapProperty.ulift_iff
-    (P : RingMapProperty.{u, v})
+public theorem _root_.Stacks.RingMapProperty.ulift_iff
+    (P : Stacks.RingMapProperty.{u, v})
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) :
     P (RingHom.ulift.{u, v} f) ↔ P f := by
   constructor
@@ -163,11 +163,11 @@ public lemma geometricallyRegular_tensorProduct
 
 end Stacks.FormalFibres
 
-private lemma geometricallyRegular_comp_ringEquiv
+private lemma _root_.Stacks.geometricallyRegular_comp_ringEquiv
     {R : Type u} {S : Type v} {A : Type w} [Field R] [Field S] [CommRing A]
     (f : S →+* A) (e : R ≃+* S)
-    (h : @Algebra.IsGeometricallyRegular S A _ _ f.toAlgebra) :
-    @Algebra.IsGeometricallyRegular R A _ _ (f.comp e.toRingHom).toAlgebra := by
+    (h : @Stacks.Algebra.IsGeometricallyRegular S A _ _ f.toAlgebra) :
+    @Stacks.Algebra.IsGeometricallyRegular R A _ _ (f.comp e.toRingHom).toAlgebra := by
   let _ : Algebra R A := (f.comp e.toRingHom).toAlgebra
   refine { isRegularRing_tensorProduct := ?_ }
   intro K _ _ _
@@ -197,11 +197,11 @@ private lemma geometricallyRegular_comp_ringEquiv
     Stacks.FormalFibres.geometricallyRegular_tensorProduct h K (Field.toIsField K)
   exact IsRegularRing.of_ringEquiv E.toRingEquiv
 
-private lemma geometricallyRegular_comp_ringEquiv_target
+private lemma _root_.Stacks.geometricallyRegular_comp_ringEquiv_target
     {R : Type u} {S : Type v} {T : Type w} [Field R] [CommRing S] [CommRing T]
     (f : R →+* S) (e : S ≃+* T)
-    (h : @Algebra.IsGeometricallyRegular R S _ _ f.toAlgebra) :
-    @Algebra.IsGeometricallyRegular R T _ _ (e.toRingHom.comp f).toAlgebra := by
+    (h : @Stacks.Algebra.IsGeometricallyRegular R S _ _ f.toAlgebra) :
+    @Stacks.Algebra.IsGeometricallyRegular R T _ _ (e.toRingHom.comp f).toAlgebra := by
   let _ : Algebra R T := (e.toRingHom.comp f).toAlgebra
   refine { isRegularRing_tensorProduct := ?_ }
   intro K _ _ _
@@ -214,63 +214,63 @@ private lemma geometricallyRegular_comp_ringEquiv_target
 
 /-- Geometric regularity as a property of ring maps. Quantifying over field presentations of the
 source avoids choosing any field structure on an arbitrary commutative ring. -/
-public def RingMapProperty.geometricallyRegular : RingMapProperty.{u, v} where
+public def _root_.Stacks.RingMapProperty.geometricallyRegular : Stacks.RingMapProperty.{u, v} where
   property := fun {R A} _ _ f =>
     ∀ (k : Type u) [Field k] (e : k ≃+* R),
-      @Algebra.IsGeometricallyRegular k A _ _ (f.comp e.toRingHom).toAlgebra
+      @Stacks.Algebra.IsGeometricallyRegular k A _ _ (f.comp e.toRingHom).toAlgebra
   respectsIso := by
     constructor
     · intro R S T _ _ _ f e h k _ ek
-      exact geometricallyRegular_comp_ringEquiv_target (f.comp ek.toRingHom) e (h k ek)
+      exact Stacks.geometricallyRegular_comp_ringEquiv_target (f.comp ek.toRingHom) e (h k ek)
     · intro R S T _ _ _ f e h k _ ek
       convert h k (ek.trans e) using 1
       exact Algebra.algebra_ext _ _ fun _ => rfl
 
 /-- On a field map, the geometric-regularity property uses the original field structure. -/
-public theorem RingMapProperty.geometricallyRegular_iff
+public theorem _root_.Stacks.RingMapProperty.geometricallyRegular_iff
     {k : Type u} {A : Type v} [Field k] [CommRing A] (f : k →+* A) :
-    RingMapProperty.geometricallyRegular f ↔
-      @Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra := by
+    Stacks.RingMapProperty.geometricallyRegular f ↔
+      @Stacks.Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra := by
   constructor
   · intro h
     convert h k (RingEquiv.refl k) using 1
     exact Algebra.algebra_ext _ _ fun _ => rfl
   · intro h K _ e
-    exact geometricallyRegular_comp_ringEquiv f e h
+    exact Stacks.geometricallyRegular_comp_ringEquiv f e h
 
 /-- Lifting a field map to the universes of the property preserves geometric regularity.
 The field structure and finitely generated test extensions are transported by equivalences. -/
-public theorem RingMapProperty.geometricallyRegular_holds_iff
+public theorem _root_.Stacks.RingMapProperty.geometricallyRegular_holds_iff
     {k : Type u} {A : Type v} [Field k] [CommRing A] (f : k →+* A) :
-    RingMapProperty.geometricallyRegular.Holds.{u, v, w, x} f ↔
-      @Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra := by
-  rw [RingMapProperty.Holds, RingMapProperty.geometricallyRegular_iff]
+    Stacks.RingMapProperty.geometricallyRegular.Holds.{u, v, w, x} f ↔
+      @Stacks.Algebra.IsGeometricallyRegular k A _ _ f.toAlgebra := by
+  rw [Stacks.RingMapProperty.Holds, Stacks.RingMapProperty.geometricallyRegular_iff]
   constructor
   · intro h
-    have h' := geometricallyRegular_comp_ringEquiv (RingHom.ulift f)
+    have h' := Stacks.geometricallyRegular_comp_ringEquiv (RingHom.ulift f)
       ULift.ringEquiv.symm h
-    have h'' := geometricallyRegular_comp_ringEquiv_target _ ULift.ringEquiv h'
+    have h'' := Stacks.geometricallyRegular_comp_ringEquiv_target _ ULift.ringEquiv h'
     convert h'' using 1
     exact Algebra.algebra_ext _ _ fun _ => rfl
   · intro h
-    exact geometricallyRegular_comp_ringEquiv_target _ ULift.ringEquiv.symm
-      (geometricallyRegular_comp_ringEquiv f ULift.ringEquiv h)
+    exact Stacks.geometricallyRegular_comp_ringEquiv_target _ ULift.ringEquiv.symm
+      (Stacks.geometricallyRegular_comp_ringEquiv f ULift.ringEquiv h)
 
 /-- Formal fibres with a property interpreted at an independent universe level. -/
-public def FormalFibersHaveAt (P : RingMapProperty.{max u w, max u w x}) (A : Type u)
+public def _root_.Stacks.FormalFibersHaveAt (P : Stacks.RingMapProperty.{max u w, max u w x}) (A : Type u)
     [CommRing A] [IsLocalRing A] : Prop :=
   ∀ q : PrimeSpectrum A,
     P.Holds (Algebra.TensorProduct.includeRight (R := A)
       (A := AdicCompletion (maximalIdeal A) A) (B := q.asIdeal.ResidueField)).toRingHom
 
 /-- A `P`-ring with its property interpreted at an independent universe level. -/
-public def IsPRingAt (P : RingMapProperty.{max u w, max u w x}) (R : Type u)
+public def _root_.Stacks.IsPRingAt (P : Stacks.RingMapProperty.{max u w, max u w x}) (R : Type u)
     [CommRing R] : Prop :=
   IsNoetherianRing R ∧
-    ∀ p : PrimeSpectrum R, FormalFibersHaveAt P (Localization.AtPrime p.asIdeal)
+    ∀ p : PrimeSpectrum R, Stacks.FormalFibersHaveAt P (Localization.AtPrime p.asIdeal)
 
 /-- Every fiber of the completion map of the local ring `A` has property `P`. -/
-public def FormalFibersHave (P : RingMapProperty.{u, u}) (A : Type u)
+public def _root_.Stacks.FormalFibersHave (P : Stacks.RingMapProperty.{u, u}) (A : Type u)
     [CommRing A] [IsLocalRing A] : Prop :=
   ∀ q : PrimeSpectrum A,
     P (Algebra.TensorProduct.includeRight (R := A)
@@ -278,23 +278,23 @@ public def FormalFibersHave (P : RingMapProperty.{u, u}) (A : Type u)
 
 /-- The defining pointwise characterization of `FormalFibersHave`. -/
 @[simp]
-public theorem formalFibersHave_iff (P : RingMapProperty.{u, u}) (A : Type u)
+public theorem _root_.Stacks.formalFibersHave_iff (P : Stacks.RingMapProperty.{u, u}) (A : Type u)
     [CommRing A] [IsLocalRing A] :
-    FormalFibersHave P A ↔ ∀ q : PrimeSpectrum A,
+    Stacks.FormalFibersHave P A ↔ ∀ q : PrimeSpectrum A,
       P (Algebra.TensorProduct.includeRight (R := A)
         (A := AdicCompletion (maximalIdeal A) A) (B := q.asIdeal.ResidueField)).toRingHom :=
   Iff.rfl
 
 /-- A `P`-ring is a Noetherian ring whose local rings have property `P` on all formal fibers. -/
-public def IsPRing (P : RingMapProperty.{u, u}) (R : Type u) [CommRing R] : Prop :=
+public def _root_.Stacks.IsPRing (P : Stacks.RingMapProperty.{u, u}) (R : Type u) [CommRing R] : Prop :=
   IsNoetherianRing R ∧
-    ∀ p : PrimeSpectrum R, FormalFibersHave P (Localization.AtPrime p.asIdeal)
+    ∀ p : PrimeSpectrum R, Stacks.FormalFibersHave P (Localization.AtPrime p.asIdeal)
 
 /-- The defining characterization of a `P`-ring. -/
 @[simp]
-public theorem isPRing_iff (P : RingMapProperty.{u, u}) (R : Type u) [CommRing R] :
-    IsPRing P R ↔ IsNoetherianRing R ∧
-      ∀ p : PrimeSpectrum R, FormalFibersHave P (Localization.AtPrime p.asIdeal) :=
+public theorem _root_.Stacks.isPRing_iff (P : Stacks.RingMapProperty.{u, u}) (R : Type u) [CommRing R] :
+    Stacks.IsPRing P R ↔ IsNoetherianRing R ∧
+      ∀ p : PrimeSpectrum R, Stacks.FormalFibersHave P (Localization.AtPrime p.asIdeal) :=
   Iff.rfl
 
 end
@@ -308,8 +308,8 @@ open scoped TensorProduct
 
 universe u v w x a b c d
 
-private lemma holds_of_equiv
-    (P : RingMapProperty.{max a b c d w, max a b c d w x})
+private lemma _root_.Stacks.holds_of_equiv
+    (P : Stacks.RingMapProperty.{max a b c d w, max a b c d w x})
     {A : Type a} {B : Type b} {C : Type c} {D : Type d}
     [CommRing A] [CommRing B] [CommRing C] [CommRing D]
     (f : A →+* B) (g : C →+* D) (e : A ≃+* C) (E : B ≃+* D)
@@ -333,26 +333,26 @@ private lemma holds_of_equiv
 
 /-- Commuting a tensor product turns `includeRight` into `algebraMap` without changing whether
 the property holds. -/
-private lemma holds_includeRight_iff_algebraMap
-    (P : RingMapProperty.{max b c w, max b c w x})
+private lemma _root_.Stacks.holds_includeRight_iff_algebraMap
+    (P : Stacks.RingMapProperty.{max b c w, max b c w x})
     (R : Type a) (A : Type b) (B : Type c) [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] :
     P.Holds.{c, max b c, w, x}
         (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)).toRingHom ↔
       P.Holds.{c, max b c, w, x} (algebraMap B (B ⊗[R] A)) :=
-  ⟨holds_of_equiv.{w, x, c, max b c, c, max b c} P _ _ (RingEquiv.refl _)
+  ⟨Stacks.holds_of_equiv.{w, x, c, max b c, c, max b c} P _ _ (RingEquiv.refl _)
       (Algebra.TensorProduct.comm R A B).toRingEquiv (RingHom.ext fun _ => rfl),
-    holds_of_equiv.{w, x, c, max b c, c, max b c} P _ _ (RingEquiv.refl _)
+    Stacks.holds_of_equiv.{w, x, c, max b c, c, max b c} P _ _ (RingEquiv.refl _)
       (Algebra.TensorProduct.comm R B A).toRingEquiv (RingHom.ext fun _ => rfl)⟩
 
 /-- The property holds on the structure map of an algebra and of any algebra isomorphic to it. -/
-private lemma holds_of_algEquiv
-    (P : RingMapProperty.{max a b d w, max a b d w x})
+private lemma _root_.Stacks.holds_of_algEquiv
+    (P : Stacks.RingMapProperty.{max a b d w, max a b d w x})
     {K : Type a} {B : Type b} {D : Type d} [CommRing K] [CommRing B] [CommRing D]
     [Algebra K B] [Algebra K D] (E : B ≃ₐ[K] D)
     (h : P.Holds.{a, b, max d w, x} (algebraMap K B)) :
     P.Holds.{a, d, max b w, x} (algebraMap K D) :=
-  holds_of_equiv.{w, x, a, b, a, d} P _ _ (RingEquiv.refl _) E.toRingEquiv
+  Stacks.holds_of_equiv.{w, x, a, b, a, d} P _ _ (RingEquiv.refl _) E.toRingEquiv
     E.toAlgHom.comp_algebraMap h
 
 namespace Stacks.FormalFibres
@@ -387,8 +387,8 @@ end Stacks.FormalFibres
 
 attribute [local instance] ULift.algebra'
 
-private lemma holds_prod_fst
-    (P : RingMapProperty.{max u v w a, max u v w a x})
+private lemma _root_.Stacks.holds_prod_fst
+    (P : Stacks.RingMapProperty.{max u v w a, max u v w a x})
     (hlocal : ∀ (k : Type (max u v w a)) (A : Type (max u v w a x))
       [Field k] [CommRing A] [Algebra k A] [IsNoetherianRing A],
       (∀ q : PrimeSpectrum A, P (algebraMap k (Localization.AtPrime q.asIdeal))) ↔
@@ -413,8 +413,8 @@ private lemma holds_prod_fst
   exact Stacks.FormalFibres.property_of_isLocalization P hlocal k' (A' × B') A'
     (Submonoid.powers (1, 0)) hh
 
-private lemma holds_baseChange
-    (P : RingMapProperty.{max u v w, max u v w x})
+private lemma _root_.Stacks.holds_baseChange
+    (P : Stacks.RingMapProperty.{max u v w, max u v w x})
     (hbaseChange : ∀ (k K : Type (max u v w)) (A : Type (max u v w x))
       [Field k] [Field K] [CommRing A] [Algebra k K] [Algebra k A]
       [IsNoetherianRing A] [Algebra.EssFiniteType k K]
@@ -461,8 +461,8 @@ public lemma isNoetherianRing_tensorProduct_right
 
 end Stacks.FormalFibres
 
-private lemma holds_fiber_localization_iff
-    (P : RingMapProperty.{max u w, max u w x})
+private lemma _root_.Stacks.holds_fiber_localization_iff
+    (P : Stacks.RingMapProperty.{max u w, max u w x})
     (R L C : Type u) [CommRing R] [CommRing L] [CommRing C]
     [Algebra R L] [Algebra R C] [Algebra L C] [IsScalarTower R L C]
     (M : Submonoid R) [IsLocalization M L] (q : PrimeSpectrum L) :
@@ -486,8 +486,8 @@ private lemma holds_fiber_localization_iff
       algebraMap q.asIdeal.ResidueField (q.asIdeal.ResidueField ⊗[L] C) (e z) :=
     fun _ => rfl
   constructor
-  · exact holds_of_equiv.{w, x, u, u, u, u} P _ _ e.toRingEquiv E (RingHom.ext hE)
-  · apply holds_of_equiv.{w, x, u, u, u, u} P _ _ e.symm.toRingEquiv E.symm
+  · exact Stacks.holds_of_equiv.{w, x, u, u, u, u} P _ _ e.toRingEquiv E (RingHom.ext hE)
+  · apply Stacks.holds_of_equiv.{w, x, u, u, u, u} P _ _ e.symm.toRingEquiv E.symm
     apply RingHom.ext
     intro z
     apply E.injective
@@ -495,10 +495,10 @@ private lemma holds_fiber_localization_iff
       RingEquiv.apply_symm_apply, AlgEquiv.coe_toRingEquiv,
       AlgEquiv.apply_symm_apply] using (hE (e.symm z)).symm
 
-private lemma formalFibersHaveAt_localization_iff
-    (P : RingMapProperty.{max u w, max u w x})
+private lemma _root_.Stacks.formalFibersHaveAt_localization_iff
+    (P : Stacks.RingMapProperty.{max u w, max u w x})
     (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime] :
-    FormalFibersHaveAt.{u, w, x} P (Localization.AtPrime p) ↔
+    Stacks.FormalFibersHaveAt.{u, w, x} P (Localization.AtPrime p) ↔
       ∀ q : PrimeSpectrum R, q.asIdeal ≤ p →
         P.Holds.{u, u, w, x} (algebraMap q.asIdeal.ResidueField
           (q.asIdeal.ResidueField ⊗[R]
@@ -513,21 +513,21 @@ private lemma formalFibersHaveAt_localization_iff
       congrArg (fun z => z.val.asIdeal) (e.apply_symm_apply ⟨q, hq⟩)
     have hl : P.Holds.{u, u, w, x}
         (algebraMap ql.asIdeal.ResidueField (ql.asIdeal.ResidueField ⊗[L] C)) :=
-      (holds_includeRight_iff_algebraMap.{w, x, u, u, u} P L C _).mp (h ql)
-    have hr := (holds_fiber_localization_iff P R L C p.primeCompl ql).mpr hl
+      (Stacks.holds_includeRight_iff_algebraMap.{w, x, u, u, u} P L C _).mp (h ql)
+    have hr := (Stacks.holds_fiber_localization_iff P R L C p.primeCompl ql).mpr hl
     let E := Ideal.residueFieldAlgEquiv (ql.asIdeal.under R) q.asIdeal
       (AlgEquiv.refl : R ≃ₐ[R] R) (heq.trans (by ext; rfl))
-    exact holds_of_equiv.{w, x, u, u, u, u} P _ _ E.toRingEquiv
+    exact Stacks.holds_of_equiv.{w, x, u, u, u, u} P _ _ E.toRingEquiv
       (Algebra.TensorProduct.congr E (AlgEquiv.refl : C ≃ₐ[R] C)).toRingEquiv
       (RingHom.ext fun _ => rfl) hr
   · intro h ql
     have hr := h ⟨ql.asIdeal.under R, inferInstance⟩ (e ql).property
-    have hl := (holds_fiber_localization_iff P R L C p.primeCompl ql).mp hr
-    exact (holds_includeRight_iff_algebraMap.{w, x, u, u, u} P L C _).mpr hl
+    have hl := (Stacks.holds_fiber_localization_iff P R L C p.primeCompl ql).mp hr
+    exact (Stacks.holds_includeRight_iff_algebraMap.{w, x, u, u, u} P L C _).mpr hl
 
 section
 
-variable (P : RingMapProperty.{max u v w, max u v w x})
+variable (P : Stacks.RingMapProperty.{max u v w, max u v w x})
     (hbaseChange : ∀ (k K : Type (max u v w)) (A : Type (max u v w x))
       [Field k] [Field K] [CommRing A]
       [Algebra k K] [Algebra k A] [IsNoetherianRing A] [Algebra.EssFiniteType k K]
@@ -541,7 +541,7 @@ variable (P : RingMapProperty.{max u v w, max u v w x})
 
 include hbaseChange hlocal
 
-private lemma holds_fiber_of_quasiFiniteAt
+private lemma _root_.Stacks.holds_fiber_of_quasiFiniteAt
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [Algebra.FiniteType R S]
     (q' p' : Ideal S) [q'.IsPrime] [p'.IsPrime] [Algebra.QuasiFiniteAt R p']
@@ -564,13 +564,13 @@ private lemma holds_fiber_of_quasiFiniteAt
     Stacks.FormalFibres.isNoetherianRing_tensorProduct_right R k C
   let : IsNoetherianRing (K ⊗[k] (k ⊗[R] C)) :=
     Stacks.FormalFibres.isNoetherianRing_tensorProduct_right k K (k ⊗[R] C)
-  have hb := holds_baseChange P hbaseChange k (k ⊗[R] C) K h
+  have hb := Stacks.holds_baseChange P hbaseChange k (k ⊗[R] C) K h
   let E₁ : K ⊗[k] (k ⊗[R] C) ≃ₐ[K] K ⊗[R] C :=
     Algebra.TensorProduct.cancelBaseChange R k K K C
   have h₁ : P.Holds.{v, max u v, w, x} (algebraMap K (K ⊗[R] C)) :=
-    holds_of_algEquiv.{w, x, v, max u v, max u v} P E₁ hb
+    Stacks.holds_of_algEquiv.{w, x, v, max u v, max u v} P E₁ hb
   obtain ⟨e, _, ⟨E₂⟩⟩ :=
-    AdicCompletion.exists_isIdempotentElem_nonempty_algEquiv_prod_quotient p p'
+    Stacks.AdicCompletion.exists_isIdempotentElem_nonempty_algEquiv_prod_quotient p p'
       (Localization.AtPrime p) (Localization.AtPrime p')
   let B := (S ⊗[R] C) ⧸ Ideal.span {e}
   let : CommRing B := inferInstance
@@ -585,20 +585,20 @@ private lemma holds_fiber_of_quasiFiniteAt
   let : IsNoetherianRing ((K ⊗[S] D) × (K ⊗[S] B)) :=
     isNoetherianRing_of_ringEquiv (K ⊗[R] C) E₃.toRingEquiv
   have h₃ : P.Holds.{v, max u v, w, x} (algebraMap K ((K ⊗[S] D) × (K ⊗[S] B))) :=
-    holds_of_algEquiv.{w, x, v, max u v, max u v} P E₃ h₁
-  exact holds_prod_fst.{v, v, max u v, x, w} P hlocal K (K ⊗[S] D) (K ⊗[S] B) h₃
+    Stacks.holds_of_algEquiv.{w, x, v, max u v, max u v} P E₃ h₁
+  exact Stacks.holds_prod_fst.{v, v, max u v, x, w} P hlocal K (K ⊗[S] D) (K ⊗[S] B) h₃
 
-private lemma formalFibersHaveAt_of_quasiFiniteAt
+private lemma _root_.Stacks.formalFibersHaveAt_of_quasiFiniteAt
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [Algebra.FiniteType R S]
     (p' : Ideal S) [p'.IsPrime] [Algebra.QuasiFiniteAt R p']
-    (h : FormalFibersHaveAt.{u, max v w, x} P
+    (h : Stacks.FormalFibersHaveAt.{u, max v w, x} P
       (Localization.AtPrime (p'.under R))) :
-    FormalFibersHaveAt.{v, max u w, x} P (Localization.AtPrime p') := by
-  apply (formalFibersHaveAt_localization_iff.{v, max u w, x} P S p').mpr
+    Stacks.FormalFibersHaveAt.{v, max u w, x} P (Localization.AtPrime p') := by
+  apply (Stacks.formalFibersHaveAt_localization_iff.{v, max u w, x} P S p').mpr
   intro q' hq'
-  apply holds_fiber_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) q'.asIdeal p'
-  exact (formalFibersHaveAt_localization_iff.{u, max v w, x} P R (p'.under R)).mp h
+  apply Stacks.holds_fiber_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) q'.asIdeal p'
+  exact (Stacks.formalFibersHaveAt_localization_iff.{u, max v w, x} P R (p'.under R)).mp h
     ⟨q'.asIdeal.under R, inferInstance⟩ (Ideal.comap_mono hq')
 
 end
@@ -610,8 +610,8 @@ and detection on localizations passes from the relevant formal fiber over `R` to
 Consequently it passes between the formal fibers of the two local rings, and a quasi-finite
 `R`-algebra over a `P`-ring is a `P`-ring. -/
 @[stacks 0BIT]
-public theorem quasiFinite_preserves_formalFiberProperty
-    (P : RingMapProperty.{max u v w, max u v w x})
+public theorem _root_.Stacks.quasiFinite_preserves_formalFiberProperty
+    (P : Stacks.RingMapProperty.{max u v w, max u v w x})
     (hbaseChange : ∀ (k K : Type (max u v w)) (A : Type (max u v w x))
       [Field k] [Field K] [CommRing A]
       [Algebra k K] [Algebra k A] [IsNoetherianRing A] [Algebra.EssFiniteType k K]
@@ -634,22 +634,22 @@ public theorem quasiFinite_preserves_formalFiberProperty
       P.Holds.{v, v, max u w, x} (Algebra.TensorProduct.includeRight (R := S)
         (A := AdicCompletion (maximalIdeal (Localization.AtPrime p'))
           (Localization.AtPrime p')) (B := q'.ResidueField)).toRingHom) ∧
-    (FormalFibersHaveAt.{u, max v w, x} P
+    (Stacks.FormalFibersHaveAt.{u, max v w, x} P
         (Localization.AtPrime (Ideal.under R p')) →
-      FormalFibersHaveAt.{v, max u w, x} P (Localization.AtPrime p')) ∧
-    (Algebra.QuasiFinite R S → IsPRingAt.{u, max v w, x} P R →
-      IsPRingAt.{v, max u w, x} P S) := by
+      Stacks.FormalFibersHaveAt.{v, max u w, x} P (Localization.AtPrime p')) ∧
+    (Algebra.QuasiFinite R S → Stacks.IsPRingAt.{u, max v w, x} P R →
+      Stacks.IsPRingAt.{v, max u w, x} P S) := by
   refine ⟨?_,
-    formalFibersHaveAt_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) p', ?_⟩
+    Stacks.formalFibersHaveAt_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) p', ?_⟩
   · intro h
-    have h₂ := holds_fiber_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) q' p'
-      ((holds_includeRight_iff_algebraMap.{max v w, x, u, u, u} P R _ _).mp h)
-    exact (holds_includeRight_iff_algebraMap.{max u w, x, v, v, v} P S _ _).mpr h₂
+    have h₂ := Stacks.holds_fiber_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) q' p'
+      ((Stacks.holds_includeRight_iff_algebraMap.{max v w, x, u, u, u} P R _ _).mp h)
+    exact (Stacks.holds_includeRight_iff_algebraMap.{max u w, x, v, v, v} P S _ _).mpr h₂
   · intro hQ hR
     let := hQ
     refine ⟨inferInstance, ?_⟩
     intro p
-    exact formalFibersHaveAt_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) p.asIdeal
+    exact Stacks.formalFibersHaveAt_of_quasiFiniteAt.{u, v, w, x} P hbaseChange hlocal (R := R) p.asIdeal
       (hR.2 ⟨p.asIdeal.under R, inferInstance⟩)
 
 end

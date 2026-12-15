@@ -50,10 +50,11 @@ coefficients `AdicCompletion J (P ⊗[k] V)` postcomposed with another such bije
 * [Stacks Project, Tag 0GPV](https://stacks.math.columbia.edu/tag/0GPV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Stacks.Deformation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w
 
@@ -203,3 +204,4 @@ end Bijectivity
 end Deformation.Examples
 
 end
+end Stacks

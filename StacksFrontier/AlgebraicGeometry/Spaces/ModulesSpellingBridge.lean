@@ -29,21 +29,23 @@ isomorphisms identifying `M[0]` and `Rf_*` in the two spellings.
   `derivedPushforwardSpaceToToposIso` are identities.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The identity functor from the site spelling `Modules X.1 X.2` to the topos spelling. -/
 def spaceToToposModules (X : AlgebraicSpaces B S hS) :
@@ -107,3 +109,5 @@ theorem derivedPushforwardSpaceToToposIso_inv_app (f : X ⟶ Y) (K : spaceDerive
   rfl
 
 end AlgebraicGeometry.Space
+end
+end Stacks

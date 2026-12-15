@@ -58,17 +58,19 @@ Nothing here is registered: the statement carries Stacks 0DLC, held pending Stac
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Open subspaces and the spectra of fields -/
 
@@ -250,10 +252,10 @@ def complexesRestrictFiberIso [(complexesFunctor D).IsFibered] {U : BigFppfOver 
     (x : (complexesFunctor D).Fiber U) {T : SchemesOver D.Y} (h : T ⟶ x.val.T) (j : T.left ⟶ U)
     (hh : h.left = j ≫ eqToHom x.property.symm) :
     complexesRestrictFiber x.val h ≅
-      (complexesFunctor D).pullbackFiber x j :=
-  Functor.fiberIsoPullbackFiber (complexesFunctor D) x j _
+      (CategoryTheory.Functor.pullbackFiber (complexesFunctor D) x j) :=
+  CategoryTheory.Functor.fiberIsoPullbackFiber (complexesFunctor D) x j _
     (complexesRestrictHom x.val h : complexesRestrict x.val h ⟶ x.val)
-    (Functor.isStronglyCartesian_of_isFiberedInGroupoids (complexesFunctor_isFiberedInGroupoids D)
+    (CategoryTheory.Functor.isStronglyCartesian_of_isFiberedInGroupoids (complexesFunctor_isFiberedInGroupoids D)
       j _ (IsHomLift.of_fac' (complexesFunctor D) j
         (complexesRestrictHom x.val h : complexesRestrict x.val h ⟶ x.val) rfl x.property
         (hh.trans (Category.id_comp _).symm)))
@@ -285,11 +287,11 @@ The two hypotheses are Stacks 0DLC, parts (1) and (3) (the latter in the case `W
 the source reduces it), which rest on Stacks 0DKY (not yet proved here). -/
 theorem complexes_hasRepresentableDiagonal (h0DLC1 : ExistsNegativeExtLocus B S hS)
     (h0DLC3 : RelativeDerivedHomRepresentableOfFibres B S hS)
-    (hp : (complexesFunctor D).IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D))) :
     Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) hp) := by
-  let 𝒳 : CatFiberedInGroupoids (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (complexesBasedCategory D) hp
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hp) := by
+  let 𝒳 : CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) hp
   refine (Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳).2 ?_
   let : (complexesFunctor D).IsFibered := hp.isFibered
   intro U x y
@@ -344,7 +346,7 @@ theorem complexes_hasRepresentableDiagonal (h0DLC1 : ExistsNegativeExtLocus B S 
   obtain ⟨G₂, hG₂, ⟨e₂⟩⟩ := h₂
   -- replacing `Z₂` by `Z₁`
   have hsupp₂ : ∀ g : Over T₁.left,
-      Nonempty (((complexesFunctor D).isomPresheaf x₁ y₁).obj (op g)) →
+      Nonempty (((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) x₁ y₁)).obj (op g)) →
         ∃ k : g.left ⟶ Z₂, k ≫ i = g.hom := by
     rintro g ⟨s⟩
     let α := (isomPresheafIsoRelIso T₁ E hE hX E' hE' hX').hom.app (op g) s
@@ -356,7 +358,7 @@ theorem complexes_hasRepresentableDiagonal (h0DLC1 : ExistsNegativeExtLocus B S 
     (complexesRestrictFiberIso y₁ (sliceTestHom D T₁ (Over.mk i)) i (Category.comp_id i).symm)
     hsupp₂ G₂ hG₂ (e₂ ≪≫ uliftIsoSelf _)
   -- replacing `Z₁` by `U`
-  have hsupp₁ : ∀ g : Over U, Nonempty (((complexesFunctor D).isomPresheaf x y).obj (op g)) →
+  have hsupp₁ : ∀ g : Over U, Nonempty (((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) x y)).obj (op g)) →
       ∃ k : g.left ⟶ Z₁, k ≫ j₁ = g.hom := by
     rintro g ⟨s⟩
     exact (hZ₁ g.hom).2 (fiberBaseMap_eq_of_hom x y g.hom s.val)
@@ -370,3 +372,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

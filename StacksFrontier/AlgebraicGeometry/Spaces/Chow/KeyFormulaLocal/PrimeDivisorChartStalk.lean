@@ -45,11 +45,12 @@ zero exactly at the generic point of the irreducible space `|Z|`.
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 universe u
 
@@ -78,10 +79,11 @@ theorem codimension_closureSingleton_eq_zero_iff {A : Type*} [TopologicalSpace A
 end TopologicalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X)
 
@@ -109,7 +111,7 @@ theorem PrimeDivisor.coheight_eq_zero_iff_baseChangeChart (W : SmallEtale B S hS
   have : T0Space (points B S hS Z.subspace.toFunctor) :=
     (Z.toIntegralClosedSubspace B S hS).t0Space_points B S hS
   rw [coheight_eq_codimension_chartSchemeToPoints B S hS Z.closed.1 Z.integral.2.1]
-  exact codimension_closureSingleton_eq_zero_iff _
+  exact TopologicalSpace.codimension_closureSingleton_eq_zero_iff _
 
 /-- A point of `W ×_X Z` has coheight zero exactly when its image in `W` lies over the generic
 point of `Z`. -/
@@ -235,3 +237,4 @@ theorem PrimeDivisor.height_eq_one_of_fromSpecStalk_eq_genericPoint (W : SmallEt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

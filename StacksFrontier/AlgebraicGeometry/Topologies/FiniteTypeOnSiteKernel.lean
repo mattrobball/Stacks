@@ -114,7 +114,7 @@ on the site.
 
 This is the converse of `Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite`. -/
 theorem isFiniteTypeOnSite_of_isFiniteType (M : SheafOfModules.{w} R) (h : M.IsFiniteType) :
-    M.IsFiniteTypeOnSite := by
+    (IsFiniteTypeOnSite M) := by
   obtain ⟨σ, hσ⟩ := h.exists_localGeneratorsData
   refine isFiniteTypeOnSite_of_locally_finite_generators M fun U => ?_
   refine ⟨⟨Sieve.ofObjects σ.X U, σ.coversTop U⟩, fun V g hg => ?_⟩
@@ -135,7 +135,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `SheafOfModules.uliftForPresentation` are read. -/
 private theorem hasSheafify_over_lift (X : C) :
     HasSheafify (J.over X) AddCommGrpCat.{max u v w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
 
 /-- Local bijectivity on a slice of the site at the universe `max u v w`. -/
 private theorem wEqualsLocallyBijective_over_lift (X : C) :
@@ -166,8 +166,8 @@ algebraic space, where `SheafOfModules.IsFiniteTypeOnSite` is the finite-type co
 use. -/
 theorem isFiniteTypeOnSite_kernel_of_isFinitePresentationOnSite_of_small
     {F G : SheafOfModules.{w} R} (θ : G ⟶ F) [Epi θ]
-    (hF : F.IsFinitePresentationOnSite) (hG : G.IsFiniteTypeOnSite) :
-    (kernel θ).IsFiniteTypeOnSite := by
+    (hF : (IsFinitePresentationOnSite F)) (hG : (IsFiniteTypeOnSite G)) :
+    (IsFiniteTypeOnSite (kernel θ)) := by
   have h1 : ∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{max u v w} := hasSheafify_over_lift
   have h1' : ∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{max u v w} :=
     fun X => (h1 X).isRightAdjoint
@@ -186,8 +186,8 @@ Exactness identifies `X₁` with the kernel of `X₂ ⟶ X₃`, and being of fin
 invariant under isomorphism because an isomorphism is an epimorphism. -/
 theorem isFiniteTypeOnSite_X₁_of_shortExact_of_small
     {S : ShortComplex (SheafOfModules.{w} R)} (hS : S.ShortExact)
-    (h₂ : S.X₂.IsFiniteTypeOnSite) (h₃ : S.X₃.IsFinitePresentationOnSite) :
-    S.X₁.IsFiniteTypeOnSite := by
+    (h₂ : (IsFiniteTypeOnSite S.X₂)) (h₃ : (IsFinitePresentationOnSite S.X₃)) :
+    (IsFiniteTypeOnSite S.X₁) := by
   have h1 : ∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{max u v w} := hasSheafify_over_lift
   have h1' : ∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{max u v w} :=
     fun X => (h1 X).isRightAdjoint
@@ -195,7 +195,7 @@ theorem isFiniteTypeOnSite_X₁_of_shortExact_of_small
     wEqualsLocallyBijective_over_lift
   have hmono : Mono S.f := hS.mono_f
   have hepi : Epi S.g := hS.epi_g
-  have hker : (kernel S.g).IsFiniteTypeOnSite :=
+  have hker : (IsFiniteTypeOnSite (kernel S.g)) :=
     isFiniteTypeOnSite_kernel_of_isFinitePresentationOnSite_of_small S.g h₃ h₂
   exact isFiniteTypeOnSite_of_epi
     (IsLimit.conePointUniqueUpToIso (kernelIsKernel S.g) hS.fIsKernel).hom hker
@@ -228,8 +228,8 @@ same statement at an arbitrary module universe, with smallness of the global sec
 that restriction. -/
 theorem isFiniteTypeOnSite_kernel_of_isFinitePresentationOnSite
     {F G : SheafOfModules.{max u v} R} (θ : G ⟶ F) [Epi θ]
-    (hF : F.IsFinitePresentationOnSite) (hG : G.IsFiniteTypeOnSite) :
-    (kernel θ).IsFiniteTypeOnSite := by
+    (hF : (IsFinitePresentationOnSite F)) (hG : (IsFiniteTypeOnSite G)) :
+    (IsFiniteTypeOnSite (kernel θ)) := by
   have := hF
   have : F.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite F
@@ -240,11 +240,11 @@ theorem isFiniteTypeOnSite_kernel_of_isFinitePresentationOnSite
 exact sequence `0 → X₁ → X₂ → X₃ → 0` of sheaves of modules on a ringed site with `X₂` of finite
 type and `X₃` of finite presentation, the subsheaf `X₁` is of finite type. -/
 theorem isFiniteTypeOnSite_X₁_of_shortExact {S : ShortComplex (SheafOfModules.{max u v} R)}
-    (hS : S.ShortExact) (h₂ : S.X₂.IsFiniteTypeOnSite)
-    (h₃ : S.X₃.IsFinitePresentationOnSite) : S.X₁.IsFiniteTypeOnSite := by
+    (hS : S.ShortExact) (h₂ : (IsFiniteTypeOnSite S.X₂))
+    (h₃ : (IsFinitePresentationOnSite S.X₃)) : (IsFiniteTypeOnSite S.X₁) := by
   have hmono : Mono S.f := hS.mono_f
   have hepi : Epi S.g := hS.epi_g
-  have hker : (kernel S.g).IsFiniteTypeOnSite :=
+  have hker : (IsFiniteTypeOnSite (kernel S.g)) :=
     isFiniteTypeOnSite_kernel_of_isFinitePresentationOnSite S.g h₃ h₂
   exact isFiniteTypeOnSite_of_epi
     (IsLimit.conePointUniqueUpToIso (kernelIsKernel S.g) hS.fIsKernel).hom hker

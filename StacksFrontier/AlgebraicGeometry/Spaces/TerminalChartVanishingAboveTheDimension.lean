@@ -45,12 +45,13 @@ groups), and the forgetful functors are exact.
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -58,8 +59,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
@@ -68,9 +70,9 @@ algebraic space `X` whose scheme has Noetherian underlying space of dimension at
 `𝓜` be a quasi-coherent `𝒪_X`-module. Then `H^q(A, 𝓜) = 0` for every `q > d`. -/
 theorem isZero_rightDerived_evaluation_of_noetherianSpace_of_dim_le
     (X : AlgebraicSpaces B S hS) (A : SmallEtale B S hS X.obj) [NoetherianSpace (chartScheme A)]
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) {d q : ℕ}
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {d q : ℕ}
     (hdim : topologicalKrullDim (chartScheme A) ≤ (d : WithBot ℕ∞)) (hq : d < q) :
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         (Opposite.op A)).rightDerived q).obj M) :=
   isZero_rightDerived_evaluation_of_isZero_hgroup B S hS X A M hM q (by omega)
@@ -83,7 +85,7 @@ has Noetherian underlying space of dimension at most `d`, and let `𝓜` be a qu
 theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_dim_le
     (X : AlgebraicSpaces B S hS) {A : SmallEtale B S hS X.obj} (hA : IsTerminal A)
     [NoetherianSpace (chartScheme A)]
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) {d q : ℕ}
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {d q : ℕ}
     (hdim : topologicalKrullDim (chartScheme A) ≤ (d : WithBot ℕ∞)) (hq : d < q) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -92,18 +94,18 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_dim_le
   let O := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O
   let W : (SmallEtale B S hS X.obj)ᵒᵖ := Opposite.op A
   let e := globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O W hA.op
-  have : (SheafOfModules.evaluation O W).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  have h0 : IsZero (((SheafOfModules.evaluation O W).rightDerived q).obj M) :=
+  have : (_root_.SheafOfModules.evaluation O W).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have h0 : IsZero (((_root_.SheafOfModules.evaluation O W).rightDerived q).obj M) :=
     isZero_rightDerived_evaluation_of_noetherianSpace_of_dim_le B S hS X A M hM hdim hq
   have h1 : IsZero ((forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1}).obj
       (((globalSectionsFunctor.{u + 1, u, u, u} O).rightDerived q).obj M)) :=
     IsZero.of_iso (Functor.map_isZero (forget₂ (ModuleCat.{u} (O.obj.obj W)) AddCommGrpCat.{u} ⋙
         AddCommGrpCat.uliftFunctor.{u + 1, u}) h0)
-      (((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
+      (((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
           (forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1}) q).app M).symm
               ≪≫
         (ModuleSheafCohomology.rightDerivedIso e q).app M ≪≫
-          (Functor.rightDerivedCompIso (SheafOfModules.evaluation O W)
+          (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation O W)
             (forget₂ (ModuleCat.{u} (O.obj.obj W)) AddCommGrpCat.{u} ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u}) q).app M)
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -112,3 +114,5 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_dim_le
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

@@ -77,27 +77,29 @@ and (3).
 * [Stacks Project, Tag 0CKV](https://stacks.math.columbia.edu/tag/0CKV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A presheaf on the big fppf site of `S` is represented by an object of the site whose
 underlying scheme is separated and all of whose quasi-compact opens are affine. -/
 def IsSeparatedSchemeWithAffineQuasiCompactOpens
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ A : BigFppfOver B S hS, Nonempty (yoneda.obj A ≅ X) ∧
-    Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj A) ∧
+    AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj A) ∧
     ∀ U : ((BigFppfOver.toScheme B S hS).obj A).Opens,
-      IsCompact (U : Set ((BigFppfOver.toScheme B S hS).obj A)) → IsAffineOpen U
+      IsCompact (U : Set ((BigFppfOver.toScheme B S hS).obj A)) → AlgebraicGeometry.IsAffineOpen U
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -169,7 +171,7 @@ theorem quasiSeparatedSpace_and_topologicalKrullDim_eq_zero_of_yoneda_iso
     quasiSeparatedSpace_points_of_isAbsolutelyQuasiSeparated B S hS X hX hqs
   refine ⟨h.symm.isOpenEmbedding.quasiSeparatedSpace, ?_⟩
   have hehom : IsEtale B S hS e.hom :=
-    isEtale_of_isOpenImmersion B S hS (MorphismProperty.presheaf_of_isIso _ e.hom)
+    isEtale_of_isOpenImmersion B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.hom)
   have hat : ∀ pt : (BigFppfOver.toScheme B S hS).obj A,
       topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj A) pt = 0 := by
     intro pt
@@ -233,7 +235,7 @@ theorem isRepresentable_of_isNoetherian_of_dimension_eq_zero
 /-- An étale scheme chart of an algebraic space of dimension zero has Krull dimension zero. -/
 theorem topologicalKrullDim_chart_le_zero (hX : IsAlgebraicSpace B S hS X)
     (hdim : dimension B S hS X hX = 0) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj U) ≤ 0 := by
   rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
@@ -251,14 +253,14 @@ theorem topologicalKrullDim_chart_le_zero (hX : IsAlgebraicSpace B S hS X)
 /-- An étale chart of an algebraic space locally of finite type over a field is itself, as a
 scheme, locally of finite type over that field, compatibly with every kernel pair of the chart. -/
 private theorem exists_locallyOfFiniteType_of_chart {k : Type u} [Field k]
-    {K : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (eK : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (eK : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {f : viewOverIntegers B S hS hZ X ⟶ yoneda.obj K}
-    (hf : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
+    (hf : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    ∃ q : (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (.of k), LocallyOfFiniteType q ∧
+    ∃ q : (BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec (.of k), AlgebraicGeometry.LocallyOfFiniteType q ∧
       ∀ (R : BigFppfOver B S hS) (s t : R ⟶ U),
         IsPullback (yoneda.map s) (yoneda.map t) a a →
         (BigFppfOver.toScheme B S hS).map s ≫ q =
@@ -266,37 +268,37 @@ private theorem exists_locallyOfFiniteType_of_chart {k : Type u} [Field k]
   set g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   set b : yoneda.obj ((Over.map g).obj U) ⟶ viewOverIntegers B S hS hZ X :=
     ((relocalizeYonedaIso g).app U).inv ≫ (relocalizePresheafFunctor g).map a with hb
-  have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hbEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf b := by
+  have hbEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf b := by
     rw [hb]
     exact MorphismProperty.RespectsIso.precomp _ _ _
       (@presheaf_map_relocalize _ _ _ _ g _ _
         (MorphismProperty.RespectsIso.inverseImage _ _) (fun _ hk => hk) _ _ _ ha)
-  have _ := isMultiplicative_presheaf_etale B (⊤_ Scheme.{u}) hZ
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf (𝟙 (yoneda.obj K)) :=
+  have _ := isMultiplicative_presheaf_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf (𝟙 (yoneda.obj K)) :=
     MorphismProperty.id_mem _ _
   set c : (Over.map g).obj U ⟶ K := yoneda.preimage (b ≫ f)
   have hcmap : yoneda.map c = b ≫ f := yoneda.map_preimage _
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map c) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map c) :=
     hf _ K b (𝟙 _) c hbEtale hid (by rw [Category.comp_id, hcmap])
-  refine ⟨(BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map c ≫ eK.hom, inferInstance,
+  refine ⟨(BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map c ≫ eK.hom, inferInstance,
     fun R s t hpb ↦ ?_⟩
   have hreloc := isPullback_relocalize_atlas B (B.obj hS) (B.obj hZ) g hpb
   have hw : (Over.map g).map s ≫ c = (Over.map g).map t ≫ c := by
     apply yoneda.map_injective
     rw [Functor.map_comp, Functor.map_comp, hcmap, ← Category.assoc, ← Category.assoc]
     exact congrArg (fun z ↦ z ≫ f) hreloc.w
-  have hmap := congrArg ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map) hw
+  have hmap := congrArg ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map) hw
   rw [Functor.map_comp, Functor.map_comp] at hmap
   exact congrArg (fun z ↦ z ≫ eK.hom) hmap
 
 /-- A quasi-compact scheme locally of finite type over a field and of Krull dimension at most
 zero is finite over that field. -/
-private theorem isFinite_of_topologicalKrullDim_le_zero (k : Type u) [Field k] {U : Scheme.{u}}
-    [CompactSpace U] (q : U ⟶ Spec (.of k)) [LocallyOfFiniteType q]
+private theorem isFinite_of_topologicalKrullDim_le_zero (k : Type u) [Field k] {U : AlgebraicGeometry.Scheme.{u}}
+    [CompactSpace U] (q : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q]
     (hdim : topologicalKrullDim U ≤ 0) : _root_.AlgebraicGeometry.IsFinite q := by
   rcases isEmpty_or_nonempty U with _ | hne
   · infer_instance
@@ -308,7 +310,7 @@ private theorem isFinite_of_topologicalKrullDim_le_zero (k : Type u) [Field k] {
 /-- The two projections of a kernel pair of a chart are jointly monic against an arbitrary
 scheme. -/
 private theorem eq_of_kernelPair_comp_eq {U R : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X)
-    (s t : R ⟶ U) (hpb : IsPullback (yoneda.map s) (yoneda.map t) a a) {W : Scheme.{u}}
+    (s t : R ⟶ U) (hpb : IsPullback (yoneda.map s) (yoneda.map t) a a) {W : AlgebraicGeometry.Scheme.{u}}
     (x y : W ⟶ (BigFppfOver.toScheme B S hS).obj R)
     (hs : x ≫ (BigFppfOver.toScheme B S hS).map s =
       y ≫ (BigFppfOver.toScheme B S hS).map s)
@@ -337,15 +339,15 @@ finite type over a field has finitely many points. -/
 private theorem finite_relation_of_chart {k : Type u} [Field k] {U R : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (s t : R ⟶ U)
     (hpb : IsPullback (yoneda.map s) (yoneda.map t) a a)
-    (q : (BigFppfOver.toScheme B S hS).obj U ⟶ Spec (.of k))
+    (q : (BigFppfOver.toScheme B S hS).obj U ⟶ AlgebraicGeometry.Spec (.of k))
     [_root_.AlgebraicGeometry.IsFinite q]
     (hcomm : (BigFppfOver.toScheme B S hS).map s ≫ q =
       (BigFppfOver.toScheme B S hS).map t ≫ q) :
     Finite ((BigFppfOver.toScheme B S hS).obj R) := by
   have _ : _root_.AlgebraicGeometry.IsFinite (pullback.fst q q) := inferInstance
   have _ : _root_.AlgebraicGeometry.IsFinite (pullback.fst q q ≫ q) := inferInstance
-  have _ : Finite ↥(pullback q q) := finite_of_isFinite_over_field k (pullback.fst q q ≫ q)
-  set m : (BigFppfOver.toScheme B S hS).obj R ⟶ pullback q q :=
+  have _ : Finite ↥(Limits.pullback q q) := finite_of_isFinite_over_field k (pullback.fst q q ≫ q)
+  set m : (BigFppfOver.toScheme B S hS).obj R ⟶ Limits.pullback q q :=
     pullback.lift ((BigFppfOver.toScheme B S hS).map s)
       ((BigFppfOver.toScheme B S hS).map t) hcomm with hm
   have _ : Mono m := by
@@ -363,10 +365,10 @@ private theorem finite_relation_of_chart {k : Type u} [Field k] {U R : BigFppfOv
 locally of finite type over a field is decent. -/
 theorem isDecentSpace_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpace B S hS X)
     (hdim : dimension B S hS X hX = 0) {k : Type u} [Field k]
-    {K : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (eK : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (eK : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {f : viewOverIntegers B S hS hZ X ⟶ yoneda.obj K}
-    (hf : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f) :
+    (hf : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) :
     IsDecentSpace B S hS X := by
   rw [isDecentSpace_iff_hasFiniteChartAndRelationFibersAtEveryPoint B S hS X hX]
   intro x U hU φ hφ
@@ -387,7 +389,7 @@ theorem isDecentSpace_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpace
     finite_relation_of_chart B S hS φ s t hpb q (hrel R s t hpb)
   have _ : Finite (points B S hS (yoneda.obj R)) :=
     Finite.of_equiv _ (schemePointsHomeomorph B S hS R).toEquiv.symm
-  have _ : Finite (points B S hS (pullback φ φ)) :=
+  have _ : Finite (points B S hS (Limits.pullback φ φ)) :=
     Finite.of_equiv _ (pointsHomeomorphOfIso B S hS hpb.isoPullback).toEquiv
   exact ⟨Set.toFinite _, Set.toFinite _⟩
 
@@ -395,26 +397,26 @@ theorem isDecentSpace_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpace
 zero locally of finite type over a field is quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_of_isLocallyOfFiniteType_over_field
     (hX : IsAlgebraicSpace B S hS X) (hdim : dimension B S hS X hX = 0) {k : Type u} [Field k]
-    {K : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (eK : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (eK : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {f : viewOverIntegers B S hS hZ X ⟶ yoneda.obj K}
-    (hf : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f) :
+    (hf : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) :
     IsAbsolutelyQuasiSeparated B S hS hZ X := by
   refine isAbsolutelyQuasiSeparated_of_isLocallyNoetherian_of_isDecentSpace B S hS hZ X hX
     ?_ (isDecentSpace_of_isLocallyOfFiniteType_over_field B S hS hZ hX hdim eK hf)
   obtain ⟨U, a, hsurj, ha⟩ := hX.exists_atlas
   obtain ⟨q, hq, -⟩ := exists_locallyOfFiniteType_of_chart B S hS hZ eK hf U a ha
-  exact ⟨U, a, hsurj, ha, LocallyOfFiniteType.isLocallyNoetherian q⟩
+  exact ⟨U, a, hsurj, ha, AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q⟩
 
 /-- An algebraic space over `S` of dimension zero which is locally of finite type over a field `k`
 is a separated scheme, and every quasi-compact open of it is affine. -/
 @[stacks 06LZ "case (2)"]
 theorem isSeparatedSchemeWithAffineQuasiCompactOpens_of_isLocallyOfFiniteType_over_field
     (hX : IsAlgebraicSpace B S hS X) {k : Type u} [Field k]
-    {K : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (eK : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj K ≅ Spec (.of k))
+    {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (eK : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {f : viewOverIntegers B S hS hZ X ⟶ yoneda.obj K}
-    (hf : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
+    (hf : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
     (hdim : dimension B S hS X hX = 0) :
     IsSeparatedSchemeWithAffineQuasiCompactOpens B S hS X :=
   isSeparatedSchemeWithAffineQuasiCompactOpens_of_isAbsolutelyQuasiSeparated_of_dimension_eq_zero
@@ -425,10 +427,10 @@ theorem isSeparatedSchemeWithAffineQuasiCompactOpens_of_isLocallyOfFiniteType_ov
 representable. -/
 @[stacks 06LZ "case (2): X is a scheme"]
 theorem isRepresentable_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpace B S hS X)
-    {k : Type u} [Field k] {K : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (eK : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj K ≅ Spec (.of k))
+    {k : Type u} [Field k] {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (eK : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj K ≅ AlgebraicGeometry.Spec (.of k))
     {f : viewOverIntegers B S hS hZ X ⟶ yoneda.obj K}
-    (hf : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
+    (hf : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
     (hdim : dimension B S hS X hX = 0) : X.IsRepresentable :=
   isRepresentable_of_isAbsolutelyQuasiSeparated_of_dimension_eq_zero B S hS hZ hX
     (isAbsolutelyQuasiSeparated_of_isLocallyOfFiniteType_over_field B S hS hZ hX hdim eK hf) hdim
@@ -436,3 +438,4 @@ theorem isRepresentable_of_isLocallyOfFiniteType_over_field (hX : IsAlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

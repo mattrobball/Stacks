@@ -51,6 +51,7 @@ are available to the general derived-category modules without pulling in the who
 * [Stacks Project, Tag 090X](https://stacks.math.columbia.edu/tag/090X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -58,6 +59,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe v u
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 variable (A : Type u) [Category.{v} A] [Abelian A]
 
@@ -66,7 +68,7 @@ an abelian category `A`, as an object property. By
 `CochainComplex.isKInjective_iff_rightOrthogonal` these are exactly the objects right orthogonal
 to the acyclic complexes. -/
 def subcategoryKInjective : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ)) :=
-  (subcategoryAcyclic A).rightOrthogonal
+  (_root_.HomotopyCategory.subcategoryAcyclic A).rightOrthogonal
 
 /-- The K-injective objects form a triangulated subcategory of `K(A)`: the acyclic complexes form
 a triangulated subcategory, and the right orthogonal of one is again one. -/
@@ -87,7 +89,7 @@ variable {A}
 /-- A cochain complex is K-injective exactly when its image in `K(A)` lies in the triangulated
 subcategory `HomotopyCategory.subcategoryKInjective`. -/
 lemma quotient_obj_mem_subcategoryKInjective_iff (K : CochainComplex A ℤ) :
-    subcategoryKInjective A ((quotient _ _).obj K) ↔ K.IsKInjective :=
+    subcategoryKInjective A ((_root_.HomotopyCategory.quotient _ _).obj K) ↔ K.IsKInjective :=
   (CochainComplex.isKInjective_iff_rightOrthogonal K).symm
 
 /-- An object of `K(A)` lies in `HomotopyCategory.subcategoryKInjective` exactly when the cochain
@@ -99,6 +101,7 @@ lemma mem_subcategoryKInjective_iff (X : HomotopyCategory A (ComplexShape.up ℤ
 end HomotopyCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -107,7 +110,7 @@ mapping cone is the third vertex of a distinguished triangle of `K(A)` whose fir
 are the given complexes, and the K-injective objects form a triangulated subcategory of `K(A)`. -/
 theorem isKInjective_mappingCone {K L : CochainComplex A ℤ} (φ : K ⟶ L)
     [K.IsKInjective] [L.IsKInjective] :
-    (mappingCone φ).IsKInjective := by
+    (_root_.CochainComplex.mappingCone φ).IsKInjective := by
   rw [← HomotopyCategory.quotient_obj_mem_subcategoryKInjective_iff]
   exact ObjectProperty.ext_of_isTriangulatedClosed₃ _ _
     (HomotopyCategory.mappingCone_triangleh_distinguished φ)
@@ -117,3 +120,4 @@ theorem isKInjective_mappingCone {K L : CochainComplex A ℤ} (φ : K ⟶ L)
 end CochainComplex
 
 end
+end Stacks

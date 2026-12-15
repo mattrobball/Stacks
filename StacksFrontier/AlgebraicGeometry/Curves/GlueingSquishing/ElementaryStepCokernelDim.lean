@@ -155,7 +155,7 @@ theorem bijective_germ_of_supp_subset_singleton {X : Scheme.{u}} (F : X.Modules)
 theorem constHom_res {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     {U V : X.Opens} (hVU : V ≤ U) (hU : U ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤)
     (hV : V ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
-    (X.presheaf.map (homOfLE hVU).op).hom (constHom X U hU c) = constHom X V hV c := by
+    (X.presheaf.map (homOfLE hVU).op).hom (AlgebraicGeometry.constHom X U hU c) = AlgebraicGeometry.constHom X V hV c := by
   have h2 : ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appLE ⊤ U hU) ≫
       X.presheaf.map (homOfLE hVU).op =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appLE ⊤ V hV := by
@@ -166,7 +166,7 @@ theorem constHom_res {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of 
 morphism on global sections. -/
 theorem constHom_top {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     (hU : (⊤ : X.Opens) ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
-    constHom X ⊤ hU c = ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop).hom c := by
+    AlgebraicGeometry.constHom X ⊤ hU c = ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop).hom c := by
   have h : (X ↘ Spec (.of k)).appLE ⊤ ⊤ hU = (X ↘ Spec (.of k)).appTop :=
     Scheme.Hom.appLE_eq_app (f := X ↘ Spec (.of k)) (U := ⊤)
   exact congrArg (fun m : CommRingCat.of k ⟶ Γ(X, ⊤) => m.hom c)
@@ -178,7 +178,7 @@ theorem app_constHom {k : Type u} [Field k] {X' X : Scheme.{u}} [X.Over (Spec (.
     [X'.Over (Spec (.of k))] (f : X' ⟶ X) (hf : f.IsOver (Spec (.of k))) (U : X.Opens)
     (hU : U ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤)
     (hU' : f ⁻¹ᵁ U ≤ (X' ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
-    (f.app U).hom (constHom X U hU c) = constHom X' (f ⁻¹ᵁ U) hU' c := by
+    (f.app U).hom (AlgebraicGeometry.constHom X U hU c) = AlgebraicGeometry.constHom X' (f ⁻¹ᵁ U) hU' c := by
   have hover : f ≫ (X ↘ Spec (.of k)) = X' ↘ Spec (.of k) := by
     simpa only [Scheme.Hom.isOver_iff] using hf
   have h : (X ↘ Spec (.of k)).appLE ⊤ U hU ≫ f.app U =
@@ -220,7 +220,7 @@ private theorem germ_pushforwardModule_res {X' X : Scheme.{u}} (f : X' ⟶ X) {U
 germ of its pullback. -/
 theorem stalkLinearMap_structureUnitHom_germ {X' X : Scheme.{u}} (f : X' ⟶ X) (U : X.Opens)
     (x : X) (hx : x ∈ U) (t : (unitModule X).presheaf.obj (op U)) :
-    AlgebraicGeometry.stalkLinearMap (unitModule X)
+    Root.AlgebraicGeometry.stalkLinearMap (unitModule X)
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules)
         (structureUnitHom f) x ((unitModule X).presheaf.germ U x hx t)
       = (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ U x hx
@@ -240,52 +240,52 @@ theorem finrank_eq_one_of_span_singleton {k : Type u} [Field k] (M : ModuleCat.{
 projection onto the cokernel of the stalk map. -/
 theorem stalkLinearMap_cokernel_π_apply {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) (x : X)
     (z : N.presheaf.stalk x) :
-    (PreservesCokernel.iso (Scheme.Modules.stalkFunctor X x) φ).hom
-        (AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x z) =
-      cokernel.π ((Scheme.Modules.stalkFunctor X x).map φ) z := by
-  change ConcreteCategory.hom ((Scheme.Modules.stalkFunctor X x).map (cokernel.π φ) ≫
-    (PreservesCokernel.iso (Scheme.Modules.stalkFunctor X x) φ).hom) z = _
-  exact congrArg (fun m : (Scheme.Modules.stalkFunctor X x).obj N ⟶
-      cokernel ((Scheme.Modules.stalkFunctor X x).map φ) => ConcreteCategory.hom m z)
-    (PreservesCokernel.π_iso_hom (Scheme.Modules.stalkFunctor X x) φ)
+    (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ).hom
+        (Root.AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x z) =
+      cokernel.π ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ) z := by
+  change ConcreteCategory.hom ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map (cokernel.π φ) ≫
+    (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ).hom) z = _
+  exact congrArg (fun m : (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).obj N ⟶
+      cokernel ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ) => ConcreteCategory.hom m z)
+    (PreservesCokernel.π_iso_hom (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ)
 
 /-- The stalk of the projection onto a cokernel is surjective. -/
 theorem surjective_stalkLinearMap_cokernel_π {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
     (x : X) :
-    Function.Surjective (AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x) := by
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x) := by
   intro q
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective
-    (cokernel.π ((Scheme.Modules.stalkFunctor X x).map φ))).mp inferInstance
-    ((PreservesCokernel.iso (Scheme.Modules.stalkFunctor X x) φ).hom q)
+    (cokernel.π ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ))).mp inferInstance
+    ((PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ).hom q)
   exact ⟨z, (ConcreteCategory.bijective_of_isIso
-    (PreservesCokernel.iso (Scheme.Modules.stalkFunctor X x) φ).hom).1
+    (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ).hom).1
     ((stalkLinearMap_cokernel_π_apply φ x z).trans hz)⟩
 
 /-- An element of the stalk killed by the projection onto the cokernel comes from the source. -/
 theorem exists_stalkLinearMap_eq_of_stalkLinearMap_cokernel_π_eq_zero {X : Scheme.{u}}
     {M N : X.Modules} (φ : M ⟶ N) (x : X) (z : N.presheaf.stalk x)
-    (hz : AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x z = 0) :
-    ∃ w, AlgebraicGeometry.stalkLinearMap M N φ x w = z := by
-  have h0 : cokernel.π ((Scheme.Modules.stalkFunctor X x).map φ) z = 0 := by
+    (hz : Root.AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x z = 0) :
+    ∃ w, Root.AlgebraicGeometry.stalkLinearMap M N φ x w = z := by
+  have h0 : cokernel.π ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ) z = 0 := by
     rw [← stalkLinearMap_cokernel_π_apply φ x z, hz]
     exact map_zero _
-  have hce := ShortComplex.cokernelSequence_exact ((Scheme.Modules.stalkFunctor X x).map φ)
+  have hce := ShortComplex.cokernelSequence_exact ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ)
   rw [ShortComplex.moduleCat_exact_iff] at hce
   exact hce z h0
 
 /-- The stalk of the projection onto a cokernel kills the image of the stalk map. -/
 theorem stalkLinearMap_cokernel_π_stalkLinearMap {X : Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) (x : X) (w : M.presheaf.stalk x) :
-    AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x
-      (AlgebraicGeometry.stalkLinearMap M N φ x w) = 0 := by
-  have h : cokernel.π ((Scheme.Modules.stalkFunctor X x).map φ)
-      (AlgebraicGeometry.stalkLinearMap M N φ x w) = 0 := by
-    change ConcreteCategory.hom ((Scheme.Modules.stalkFunctor X x).map φ ≫
-      cokernel.π ((Scheme.Modules.stalkFunctor X x).map φ)) w = 0
+    Root.AlgebraicGeometry.stalkLinearMap N (cokernel φ) (cokernel.π φ) x
+      (Root.AlgebraicGeometry.stalkLinearMap M N φ x w) = 0 := by
+  have h : cokernel.π ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ)
+      (Root.AlgebraicGeometry.stalkLinearMap M N φ x w) = 0 := by
+    change ConcreteCategory.hom ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ ≫
+      cokernel.π ((AlgebraicGeometry.Scheme.Modules.stalkFunctor X x).map φ)) w = 0
     rw [cokernel.condition]
     rfl
   refine (ConcreteCategory.bijective_of_isIso
-    (PreservesCokernel.iso (Scheme.Modules.stalkFunctor X x) φ).hom).1 ?_
+    (PreservesCokernel.iso (AlgebraicGeometry.Scheme.Modules.stalkFunctor X x) φ).hom).1 ?_
   rw [stalkLinearMap_cokernel_π_apply, h]
   exact (map_zero _).symm
 
@@ -296,7 +296,7 @@ theorem stalkLinearMap_cokernel_π_germ_eq_zero_of_map_eq_app {X' X : Scheme.{u}
     {x : X} {U V : X.Opens} (hU : x ∈ U) (hVU : V ≤ U) (hxV : x ∈ V) (s : Γ(X', f ⁻¹ᵁ U))
     (t : Γ(X, V))
     (hst : (X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op).hom s = (f.app V).hom t) :
-    AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+    Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
         (cokernel.π (structureUnitHom f)) x
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
           U x hU s) = 0 := by
@@ -312,7 +312,7 @@ theorem stalkLinearMap_cokernel_π_germ_eq_zero_of_map_eq_app {X' X : Scheme.{u}
 /-- A section of `f_*𝒪_{X'}` whose germ is killed in the quotient comes from `X` near `x`. -/
 theorem exists_map_eq_app_of_stalkLinearMap_cokernel_π_germ_eq_zero {X' X : Scheme.{u}}
     (f : X' ⟶ X) {x : X} {U : X.Opens} (hU : x ∈ U) (s : Γ(X', f ⁻¹ᵁ U))
-    (hs : AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+    (hs : Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
       (cokernel.π (structureUnitHom f)) x
       ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
         U x hU s) = 0) :
@@ -343,37 +343,37 @@ germ of `b`. -/
 theorem stalkLinearMap_cokernel_π_germ_sub_constHom_mul {k : Type u} [Field k]
     {X' X : Scheme.{u}} [X.Over (Spec (.of k))] (f : X' ⟶ X) {x : X} {V : X.Opens}
     (hxV : x ∈ V) (c : k) (a b : Γ(X', f ⁻¹ᵁ V)) :
-    AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+    Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
         (cokernel.π (structureUnitHom f)) x
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ V x hxV
-          (a - (f.app V).hom (constHom X V (by simp) c) * b)) =
-      AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+          (a - (f.app V).hom (AlgebraicGeometry.constHom X V (by simp) c) * b)) =
+      Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
           (cokernel.π (structureUnitHom f)) x
           ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ V x
             hxV a) -
-        X.presheaf.germ ⊤ x (Opens.mem_top x) (constHom X ⊤ (by simp) c) •
-          AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+        X.presheaf.germ ⊤ x (Opens.mem_top x) (AlgebraicGeometry.constHom X ⊤ (by simp) c) •
+          Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
             (cokernel.π (structureUnitHom f)) x
             ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ V x
               hxV b) := by
   have hsmul : (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
-      V x hxV ((f.app V).hom (constHom X V (by simp) c) * b) =
-      X.presheaf.germ V x hxV (constHom X V (by simp) c) •
+      V x hxV ((f.app V).hom (AlgebraicGeometry.constHom X V (by simp) c) * b) =
+      X.presheaf.germ V x hxV (AlgebraicGeometry.constHom X V (by simp) c) •
         (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
           V x hxV b :=
     PresheafOfModules.germ_smul
       (M := (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).val) x V hxV
-      (constHom X V (by simp) c) b
+      (AlgebraicGeometry.constHom X V (by simp) c) b
   have hdiff : (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
-      V x hxV (a - (f.app V).hom (constHom X V (by simp) c) * b) =
+      V x hxV (a - (f.app V).hom (AlgebraicGeometry.constHom X V (by simp) c) * b) =
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ V x hxV a -
-        X.presheaf.germ V x hxV (constHom X V (by simp) c) •
+        X.presheaf.germ V x hxV (AlgebraicGeometry.constHom X V (by simp) c) •
           (AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
             V x hxV b := by
     rw [← hsmul]
     exact map_sub _ _ _
-  have hconst : X.presheaf.germ V x hxV (constHom X V (by simp) c) =
-      X.presheaf.germ ⊤ x (Opens.mem_top x) (constHom X ⊤ (by simp) c) := by
+  have hconst : X.presheaf.germ V x hxV (AlgebraicGeometry.constHom X V (by simp) c) =
+      X.presheaf.germ ⊤ x (Opens.mem_top x) (AlgebraicGeometry.constHom X ⊤ (by simp) c) := by
     rw [← constHom_res (le_top : V ≤ ⊤) (by simp) (by simp) c]
     exact TopCat.Presheaf.germ_res_apply _ (homOfLE (le_top : V ≤ ⊤)) x hxV _
   rw [hdiff, map_sub, map_smul, hconst]
@@ -388,14 +388,14 @@ theorem exists_constHom_smul_eq_of_stalk_cokernel {k : Type u} [Field k]
     (hDres : ∀ (U V : X.Opens) (hVU : V ≤ U) (hV : x ∈ V) (s : Γ(X', f ⁻¹ᵁ U)),
       D V hV ((X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op).hom s) = D U (hVU hV) s)
     (hDconst : ∀ (U : X.Opens) (hU : x ∈ U) (c : k) (s : Γ(X', f ⁻¹ᵁ U)),
-      D U hU ((f.app U).hom (constHom X U (by simp) c) * s) = c * D U hU s)
+      D U hU ((f.app U).hom (AlgebraicGeometry.constHom X U (by simp) c) * s) = c * D U hU s)
     (hDker : ∀ (U : X.Opens) (hU : x ∈ U) (s : Γ(X', f ⁻¹ᵁ U)), D U hU s = 0 →
       ∃ (V : X.Opens) (hVU : V ≤ U) (_ : x ∈ V) (t : Γ(X, V)),
         (X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op).hom s = (f.app V).hom t)
     {U₀ : X.Opens} (hxU₀ : x ∈ U₀) (s₀ : Γ(X', f ⁻¹ᵁ U₀)) (hs₀ : D U₀ hxU₀ s₀ ≠ 0)
     (q : (cokernel (structureUnitHom f)).presheaf.stalk x) :
-    ∃ c : k, X.presheaf.germ ⊤ x (Opens.mem_top x) (constHom X ⊤ (by simp) c) •
-      AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+    ∃ c : k, X.presheaf.germ ⊤ x (Opens.mem_top x) (AlgebraicGeometry.constHom X ⊤ (by simp) c) •
+      Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
         (cokernel.π (structureUnitHom f)) x
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
           U₀ x hxU₀ s₀) = q := by
@@ -415,7 +415,7 @@ theorem exists_constHom_smul_eq_of_stalk_cokernel {k : Type u} [Field k]
     (X'.presheaf.map (homOfLE (f.preimage_mono (inf_le_right : U₁ ⊓ U₀ ≤ U₀))).op).hom s₀
     with hs₀'
   have hDd : D (U₁ ⊓ U₀) hxU (s₁' - (f.app (U₁ ⊓ U₀)).hom
-      (constHom X (U₁ ⊓ U₀) (by simp) c) * s₀') = 0 := by
+      (AlgebraicGeometry.constHom X (U₁ ⊓ U₀) (by simp) c) * s₀') = 0 := by
     rw [hDsub, hDconst, hs₁', hs₀', hDres U₁ (U₁ ⊓ U₀) inf_le_left hxU s₁,
       hDres U₀ (U₁ ⊓ U₀) inf_le_right hxU s₀, hc, div_mul_cancel₀ _ hs₀, sub_self]
   obtain ⟨V, hVU, hxV, t, hst⟩ := hDker _ hxU _ hDd
@@ -451,27 +451,27 @@ theorem finrank_cohomologyOverField_zero_cokernel_eq_one {k : Type u} [Field k]
     (hDres : ∀ (U V : X.Opens) (hVU : V ≤ U) (hV : x ∈ V) (s : Γ(X', f ⁻¹ᵁ U)),
       D V hV ((X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op).hom s) = D U (hVU hV) s)
     (hDconst : ∀ (U : X.Opens) (hU : x ∈ U) (c : k) (s : Γ(X', f ⁻¹ᵁ U)),
-      D U hU ((f.app U).hom (constHom X U (by simp) c) * s) = c * D U hU s)
+      D U hU ((f.app U).hom (AlgebraicGeometry.constHom X U (by simp) c) * s) = c * D U hU s)
     (hDapp : ∀ (U : X.Opens) (hU : x ∈ U) (t : Γ(X, U)), D U hU ((f.app U).hom t) = 0)
     (hDne : ∃ (U : X.Opens) (hU : x ∈ U) (s : Γ(X', f ⁻¹ᵁ U)), D U hU s ≠ 0)
     (hDker : ∀ (U : X.Opens) (hU : x ∈ U) (s : Γ(X', f ⁻¹ᵁ U)), D U hU s = 0 →
       ∃ (V : X.Opens) (hVU : V ≤ U) (_ : x ∈ V) (t : Γ(X, V)),
         (X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op).hom s = (f.app V).hom t) :
-    Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k (X ↘ Spec (.of k))
       (cokernel (structureUnitHom f)) 0) = 1 := by
   classical
-  rw [← finrank_globalSectionsOverField]
+  rw [← AlgebraicGeometry.finrank_globalSectionsOverField]
   have hsupp : SheafOfModules.supp (cokernel (structureUnitHom f)) ⊆ ({x} : Set X) := by
     have h := supp_subset_compl_cokernel_structureUnitHom f W
     rwa [hW, compl_compl] at h
   have hbij := bijective_germ_of_supp_subset_singleton (cokernel (structureUnitHom f)) hW hsupp
   obtain ⟨U₀, hxU₀, s₀, hs₀⟩ := hDne
-  obtain ⟨v, hv⟩ := hbij.2 (AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+  obtain ⟨v, hv⟩ := hbij.2 (Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
     (cokernel.π (structureUnitHom f)) x
     ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
       U₀ x hxU₀ s₀))
   have hv' : (cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x) v =
-      AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
+      Root.AlgebraicGeometry.stalkLinearMap _ (cokernel (structureUnitHom f))
         (cokernel.π (structureUnitHom f)) x
         ((AlgebraSheaf.underlyingModule (pushforwardAlgebra f) : X.Modules).presheaf.germ
           U₀ x hxU₀ s₀) := hv
@@ -480,18 +480,18 @@ theorem finrank_cohomologyOverField_zero_cokernel_eq_one {k : Type u} [Field k]
     obtain ⟨V, hVU, hxV, t, hst⟩ := exists_map_eq_app_of_stalkLinearMap_cokernel_π_germ_eq_zero
       f hxU₀ s₀ (hv'.symm.trans (map_zero _))
     exact hs₀ (by rw [← hDres U₀ V hVU hxV s₀, hst, hDapp V hxV])
-  refine finrank_eq_one_of_span_singleton (globalSectionsOverField k (X ↘ Spec (.of k))
+  refine finrank_eq_one_of_span_singleton (AlgebraicGeometry.globalSectionsOverField k (X ↘ Spec (.of k))
     (cokernel (structureUnitHom f))) v hvne fun w => ?_
   obtain ⟨c, hc⟩ := exists_constHom_smul_eq_of_stalk_cokernel f D hDadd hDres hDconst hDker
     hxU₀ s₀ hs₀ ((cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x) w)
   have hsm : (cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x)
-      (constHom X ⊤ (by simp) c • v) =
-      X.presheaf.germ ⊤ x (Opens.mem_top x) (constHom X ⊤ (by simp) c) •
+      (AlgebraicGeometry.constHom X ⊤ (by simp) c • v) =
+      X.presheaf.germ ⊤ x (Opens.mem_top x) (AlgebraicGeometry.constHom X ⊤ (by simp) c) •
         (cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x) v :=
     PresheafOfModules.germ_smul (M := (cokernel (structureUnitHom f)).val) x ⊤
-      (Opens.mem_top x) (constHom X ⊤ (by simp) c) v
+      (Opens.mem_top x) (AlgebraicGeometry.constHom X ⊤ (by simp) c) v
   have hfin : (cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x)
-      (constHom X ⊤ (by simp) c • v) =
+      (AlgebraicGeometry.constHom X ⊤ (by simp) c • v) =
       (cokernel (structureUnitHom f)).presheaf.germ ⊤ x (Opens.mem_top x) w := by
     rw [hsm, hv']
     exact hc

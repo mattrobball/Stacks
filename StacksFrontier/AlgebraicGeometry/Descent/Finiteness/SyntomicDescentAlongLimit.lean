@@ -47,11 +47,13 @@ genuinely fails there.
 * [Stacks Project, Tag 0C3L](https://stacks.math.columbia.edu/tag/0C3L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -59,13 +61,13 @@ universe u
 
 /-- Over affine base changes, syntomicity of the base change of a morphism is syntomicity of the
 map of global section rings of the comparison morphism `baseChangeMap`. -/
-private lemma syntomic_overPullback_iff_appTop_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S)
-    (X Y : Over S) (f : X ⟶ Y) [IsAffine (pullback g X.hom)] [IsAffine (pullback g Y.hom)] :
-    Syntomic ((Over.pullback g).map f).left ↔ (baseChangeMap g X Y f).appTop.hom.Syntomic := by
-  have : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty Scheme.{u}) :=
+private lemma syntomic_overPullback_iff_appTop_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
+    (X Y : Over S) (f : X ⟶ Y) [AlgebraicGeometry.IsAffine (pullback g X.hom)] [AlgebraicGeometry.IsAffine (pullback g Y.hom)] :
+    Syntomic ((Over.pullback g).map f).left ↔ (RingHom.Syntomic (baseChangeMap g X Y f).appTop.hom) := by
+  have : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← baseChangeMap_prop_iff (@Syntomic) g X Y f,
-    HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
+    AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @Syntomic)]
 
 /-! ### Filtered systems of rings -/
 
@@ -92,11 +94,11 @@ private lemma exists_stage_syntomic_of_cocones {α : Type*} [PartialOrder α]
     (hBs : ∀ r : cB.pt, ∃ (i : α) (x : B.obj i), (cB.ι.app i).hom x = r)
     (hBz : ∀ (i : α) (x : B.obj i), (cB.ι.app i).hom x = 0 →
       ∃ (j : α) (h : i ≤ j), (B.map (homOfLE h)).hom x = 0)
-    (hfp : φ.hom.FinitePresentation) (hsyn : φ.hom.Syntomic)
+    (hfp : φ.hom.FinitePresentation) (hsyn : (RingHom.Syntomic φ.hom))
     (hfpStage : ∀ i, (τ.app i).hom.FinitePresentation)
     (hpush : ∀ (i j : α) (h : i ≤ j),
       IsPushout (A.map (homOfLE h)) (τ.app i) (τ.app j) (B.map (homOfLE h))) :
-    ∃ i, (τ.app i).hom.Syntomic := by
+    ∃ i, (RingHom.Syntomic (τ.app i).hom) := by
   let _ : Algebra cA.pt cB.pt := φ.hom.toAlgebra
   let _ (i : α) : Algebra (A.obj i) (B.obj i) := (τ.app i).hom.toAlgebra
   have : Algebra.FinitePresentation cA.pt cB.pt := hfp
@@ -128,10 +130,10 @@ private lemma exists_stage_syntomic_of_cocones {α : Type*} [PartialOrder α]
 
 /-- Over affine base changes, the base change of a locally finitely presented morphism induces a
 finitely presented map of global sections. -/
-lemma finitePresentation_appTop_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S) (X Y : Over S)
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f.left] [IsAffine (pullback g X.hom)]
-    [IsAffine (pullback g Y.hom)] : (baseChangeMap g X Y f).appTop.hom.FinitePresentation := by
-  have : LocallyOfFinitePresentation (baseChangeMap g X Y f) :=
+lemma finitePresentation_appTop_baseChangeMap {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (X Y : Over S)
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f.left] [AlgebraicGeometry.IsAffine (pullback g X.hom)]
+    [AlgebraicGeometry.IsAffine (pullback g Y.hom)] : (baseChangeMap g X Y f).appTop.hom.FinitePresentation := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (baseChangeMap g X Y f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (baseChangeMap_isPullback g X Y f).flip inferInstance
   exact finitePresentation_appTop_of_affine _
@@ -139,9 +141,9 @@ lemma finitePresentation_appTop_baseChangeMap {S T : Scheme.{u}} (g : T ⟶ S) (
 /-- At every stage, the base change of a locally finitely presented morphism between affine
 schemes induces a finitely presented map of global sections. -/
 lemma finitePresentation_appTop_baseChangeDiagramMap_app {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (i : I) [∀ {a b : I} (g : a ⟶ b), IsAffineHom (D.map g)]
-    {X Y : Over (D.obj i)} [IsAffine X.left] [IsAffine Y.left] (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f.left] (j : Over i) :
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) [∀ {a b : I} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g)]
+    {X Y : Over (D.obj i)} [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f.left] (j : Over i) :
     ((baseChangeDiagramMap D i f).app j).appTop.hom.FinitePresentation := by
   have := isAffine_baseChangeDiagram_obj D i X j
   have := isAffine_baseChangeDiagram_obj D i Y j
@@ -150,8 +152,8 @@ lemma finitePresentation_appTop_baseChangeDiagramMap_app {I : Type u} [Category.
 /-- Between affine schemes, the global sections of the base-change diagrams and of the map
 between them form pushout squares of rings. -/
 lemma isPushout_appTop_baseChangeDiagramMap {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (i : I) [∀ {a b : I} (g : a ⟶ b), IsAffineHom (D.map g)]
-    {X Y : Over (D.obj i)} [IsAffine X.left] [IsAffine Y.left] (f : X ⟶ Y) {j k : Over i}
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) [∀ {a b : I} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map g)]
+    {X Y : Over (D.obj i)} [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.IsAffine Y.left] (f : X ⟶ Y) {j k : Over i}
     (g : j ⟶ k) :
     IsPushout ((baseChangeDiagram D i Y).map g).appTop ((baseChangeDiagramMap D i f).app k).appTop
       ((baseChangeDiagramMap D i f).app j).appTop ((baseChangeDiagram D i X).map g).appTop := by
@@ -159,14 +161,14 @@ lemma isPushout_appTop_baseChangeDiagramMap {I : Type u} [Category.{u} I]
   have := isAffine_baseChangeDiagram_obj D i X k
   have := isAffine_baseChangeDiagram_obj D i Y j
   have := isAffine_baseChangeDiagram_obj D i Y k
-  exact isPushout_appTop_of_isPullback (baseChangeDiagramMap_isPullback D i f g).flip
+  exact AlgebraicGeometry.isPushout_appTop_of_isPullback (baseChangeDiagramMap_isPullback D i f g).flip
 
 /-- Affine source and target suffice for the algebraic descent of syntomicity; the ambient base
 scheme itself can be arbitrary. -/
 private lemma exists_syntomic_baseChange_of_affine_source_target {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (X Y : Over (D.obj i₀)) [IsAffine X.left]
-    [IsAffine Y.left] (f : X ⟶ Y) [LocallyOfFinitePresentation f.left]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) (i₀ : I)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (X Y : Over (D.obj i₀)) [AlgebraicGeometry.IsAffine X.left]
+    [AlgebraicGeometry.IsAffine Y.left] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f.left]
     (h : Syntomic ((Over.pullback (c.π.app i₀)).map f).left) :
     ∃ j : Over i₀, Syntomic ((Over.pullback (D.map j.hom)).map f).left := by
   classical
@@ -184,9 +186,9 @@ private lemma exists_syntomic_baseChange_of_affine_source_target {I : Type u} [C
     (Functor.Initial.isLimitWhiskerEquiv e.leftOp cX).symm (baseChangeConeIsLimit D hc i₀ X)
   have hcYd : IsLimit cYd :=
     (Functor.Initial.isLimitWhiskerEquiv e.leftOp cY).symm (baseChangeConeIsLimit D hc i₀ Y)
-  have hAX : ∀ a : αᵒᵖ, IsAffine ((e.leftOp ⋙ FX).obj a) := fun a =>
+  have hAX : ∀ a : αᵒᵖ, AlgebraicGeometry.IsAffine ((e.leftOp ⋙ FX).obj a) := fun a =>
     isAffine_baseChangeDiagram_obj D i₀ X (e.leftOp.obj a)
-  have hAY : ∀ a : αᵒᵖ, IsAffine ((e.leftOp ⋙ FY).obj a) := fun a =>
+  have hAY : ∀ a : αᵒᵖ, AlgebraicGeometry.IsAffine ((e.leftOp ⋙ FY).obj a) := fun a =>
     isAffine_baseChangeDiagram_obj D i₀ Y (e.leftOp.obj a)
   have hXs := exists_appTop_eq_of_isAffine_of_isLimit_of_directed (e.leftOp ⋙ FX) cXd hcXd
   have hXz := exists_ge_appTop_map_eq_zero_of_isAffine_of_isLimit_of_directed
@@ -194,22 +196,22 @@ private lemma exists_syntomic_baseChange_of_affine_source_target {I : Type u} [C
   have hYs := exists_appTop_eq_of_isAffine_of_isLimit_of_directed (e.leftOp ⋙ FY) cYd hcYd
   have hYz := exists_ge_appTop_map_eq_zero_of_isAffine_of_isLimit_of_directed
     (e.leftOp ⋙ FY) cYd hcYd
-  have _ : IsAffine (pullback (c.π.app i₀) X.hom) := Scheme.isAffine_of_isLimit cXd hcXd
-  have _ : IsAffine (pullback (c.π.app i₀) Y.hom) := Scheme.isAffine_of_isLimit cYd hcYd
+  have _ : AlgebraicGeometry.IsAffine (pullback (c.π.app i₀) X.hom) := AlgebraicGeometry.Scheme.isAffine_of_isLimit cXd hcXd
+  have _ : AlgebraicGeometry.IsAffine (pullback (c.π.app i₀) Y.hom) := AlgebraicGeometry.Scheme.isAffine_of_isLimit cYd hcYd
   let tLimit := baseChangeMap (c.π.app i₀) X Y f
-  let GX : α ⥤ CommRingCat.{u} := e ⋙ FX.op ⋙ Scheme.Γ
-  let GY : α ⥤ CommRingCat.{u} := e ⋙ FY.op ⋙ Scheme.Γ
-  let rX := (Scheme.Γ.mapCocone cX.op).whisker e
-  let rY := (Scheme.Γ.mapCocone cY.op).whisker e
+  let GX : α ⥤ CommRingCat.{u} := e ⋙ FX.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let GY : α ⥤ CommRingCat.{u} := e ⋙ FY.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let rX := (AlgebraicGeometry.Scheme.Γ.mapCocone cX.op).whisker e
+  let rY := (AlgebraicGeometry.Scheme.Γ.mapCocone cY.op).whisker e
   let τ : GY ⟶ GX := Functor.whiskerLeft e
-    (Functor.whiskerRight (NatTrans.op (baseChangeDiagramMap D i₀ f)) Scheme.Γ)
+    (Functor.whiskerRight (NatTrans.op (baseChangeDiagramMap D i₀ f)) AlgebraicGeometry.Scheme.Γ)
   let φ : rY.pt ⟶ rX.pt := tLimit.appTop
   have hφ : ∀ a, τ.app a ≫ rX.ι.app a = rY.ι.app a ≫ φ := fun a =>
     congrArg (fun q : cX.pt ⟶ FY.obj (e.obj a).unop ↦ q.appTop)
       (baseChangeCone_π_isPullback D i₀ f c (e.obj a).unop).w
   have hfp : φ.hom.FinitePresentation :=
     finitePresentation_appTop_baseChangeMap (c.π.app i₀) X Y f
-  have hsyn : φ.hom.Syntomic :=
+  have hsyn : (RingHom.Syntomic φ.hom) :=
     (syntomic_overPullback_iff_appTop_baseChangeMap (c.π.app i₀) X Y f).mp h
   have hfpStage : ∀ a, (τ.app a).hom.FinitePresentation := fun a =>
     finitePresentation_appTop_baseChangeDiagramMap_app D i₀ f (e.obj a).unop
@@ -219,9 +221,9 @@ private lemma exists_syntomic_baseChange_of_affine_source_target {I : Type u} [C
   obtain ⟨a, ha⟩ := exists_stage_syntomic_of_cocones GY GX τ rY rX φ hφ hYs hYz hXs hXz
     hfp hsyn hfpStage hpush
   refine ⟨(e.obj a).unop, ?_⟩
-  have _ : IsAffine (pullback (D.map (e.obj a).unop.hom) X.hom) :=
+  have _ : AlgebraicGeometry.IsAffine (pullback (D.map (e.obj a).unop.hom) X.hom) :=
     isAffine_baseChangeDiagram_obj D i₀ X (e.obj a).unop
-  have _ : IsAffine (pullback (D.map (e.obj a).unop.hom) Y.hom) :=
+  have _ : AlgebraicGeometry.IsAffine (pullback (D.map (e.obj a).unop.hom) Y.hom) :=
     isAffine_baseChangeDiagram_obj D i₀ Y (e.obj a).unop
   exact (syntomic_overPullback_iff_appTop_baseChangeMap _ X Y f).mpr ha
 
@@ -232,37 +234,37 @@ cofiltered inverse system with affine transition morphisms becomes syntomic over
 becomes syntomic at some later stage. -/
 @[stacks 0C3L]
 theorem exists_syntomic_baseChange_of_syntomic_limitBaseChange {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (i₀ : I) (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
-    [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i₀ : I) (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
+    [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFinitePresentation f₀.left] (hc : IsLimit c)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀.left] (hc : IsLimit c)
     (hf₀ : Syntomic ((Over.pullback (c.π.app i₀)).map f₀).left) :
     ∃ (i : I) (g : i ⟶ i₀), Syntomic ((Over.pullback (D.map g)).map f₀).left := by
   classical
-  have _ : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hopP : MorphismProperty.HasOfPostcompProperty
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) @IsOpenImmersion := by
-    apply hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion := by
+    apply AlgebraicGeometry.hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
     intro A B q W hq
-    have : LocallyOfFinitePresentation q := hq
+    have : AlgebraicGeometry.LocallyOfFinitePresentation q := hq
     infer_instance
   have hopS : MorphismProperty.HasOfPostcompProperty
-      (@Syntomic : MorphismProperty Scheme.{u}) @IsOpenImmersion := by
-    apply hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
+      (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion := by
+    apply AlgebraicGeometry.hasOfPostcompProperty_isOpenImmersion_of_morphismRestrict
     intro _ _ q W hq
-    exact IsZariskiLocalAtTarget.restrict hq W
+    exact AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hq W
   obtain ⟨C, hCfinite, hCaffine, V, b, p, hVaffine, hb, hp⟩ :=
     exists_finite_affine_charts f₀.left
   have : Finite C.I₀ := hCfinite
-  have (j : C.I₀) : IsAffine (C.X j) := hCaffine j
-  have (j : C.I₀) : IsAffine (V j) := hVaffine j
-  have (j : C.I₀) : IsOpenImmersion (b j) := hb j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (C.X j) := hCaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (V j) := hVaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b j) := hb j
   let UX (j : C.I₀) : Over (D.obj i₀) := Over.mk (C.f j ≫ X₀.hom)
   let VY (j : C.I₀) : Over (D.obj i₀) := Over.mk (b j ≫ Y₀.hom)
   let a (j : C.I₀) : UX j ⟶ X₀ := Over.homMk (C.f j)
@@ -270,15 +272,15 @@ theorem exists_syntomic_baseChange_of_syntomic_limitBaseChange {I : Type u} [Cat
   let p₀ (j : C.I₀) : UX j ⟶ VY j := Over.homMk (p j) (by
     change p j ≫ (b j ≫ Y₀.hom) = C.f j ≫ X₀.hom
     rw [← Category.assoc, hp, Category.assoc, Over.w])
-  have (j : C.I₀) : IsAffine (UX j).left := hCaffine j
-  have (j : C.I₀) : IsAffine (VY j).left := hVaffine j
-  have hoa (j : C.I₀) : IsOpenImmersion (a j).left := C.map_prop j
-  have hob (j : C.I₀) : IsOpenImmersion (b₀ j).left := hb j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (UX j).left := hCaffine j
+  have (j : C.I₀) : AlgebraicGeometry.IsAffine (VY j).left := hVaffine j
+  have hoa (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (a j).left := C.map_prop j
+  have hob (j : C.I₀) : AlgebraicGeometry.IsOpenImmersion (b₀ j).left := hb j
   have hp₀ (j : C.I₀) : p₀ j ≫ b₀ j = a j ≫ f₀ := by
     ext
     exact hp j
-  have hfp (j : C.I₀) : LocallyOfFinitePresentation (p₀ j).left := by
-    have hcomp : LocallyOfFinitePresentation ((a j).left ≫ f₀.left) := by
+  have hfp (j : C.I₀) : AlgebraicGeometry.LocallyOfFinitePresentation (p₀ j).left := by
+    have hcomp : AlgebraicGeometry.LocallyOfFinitePresentation ((a j).left ≫ f₀.left) := by
       have := hoa j
       infer_instance
     have heq : (p₀ j).left ≫ (b₀ j).left = (a j).left ≫ f₀.left :=
@@ -310,3 +312,4 @@ theorem exists_syntomic_baseChange_of_syntomic_limitBaseChange {I : Type u} [Cat
 end AlgebraicGeometry
 
 end
+end Stacks

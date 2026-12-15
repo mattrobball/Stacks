@@ -41,17 +41,17 @@ and `α = γ|_U ∘ (β|_U)⁻¹`.  This is [Stacks, Tag 08EH].
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open Koszul.DerivedSystem Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.Koszul.DerivedSystem Stacks.Cohomology.OpenSubspace
 open Stacks.SheafOfModules (ringedSite derivedRestrict derivedTensorProductFunctor
   derivedRestrictSpellingMap)
 open Stacks.SheafOfModules.DerivedMonoidal (interfaceLeftUnitIso)
-open AlgebraicGeometry.RingedSite (derivedSheafHomBifunctor derivedCurrySectionsEquiv
+open _root_.Stacks.AlgebraicGeometry.RingedSite (derivedSheafHomBifunctor derivedCurrySectionsEquiv
   derivedCurryHomEquiv derivedCurrySectionsEquiv_naturality_source
   derivedCurrySectionsEquiv_restriction)
 
@@ -326,7 +326,7 @@ theorem exists_isPerfect_lift_of_isPerfect_slice (U : (Spec A).Opens)
       (((derivedSheafHomBifunctor (ringedSite (Spec A).sheaf)).obj (op E)).obj E')
       (fun n ↦ isQuasicoherent_homology_derivedSheafHom_of_isPerfect A E E' hE hE' n) g
   refine ⟨I, hI,
-    RingedSpace.isPerfect_interfaceDerivedTensorProduct (Spec A).toRingedSpace I E hI hE,
+    AlgebraicGeometry.RingedSpace.isPerfect_interfaceDerivedTensorProduct (Spec A).toRingedSpace I E hI hE,
     ((derivedTensorProductFunctor (ringedSite (Spec A).sheaf)).map β).app E ≫
       (interfaceLeftUnitIso (ringedSite (Spec A).sheaf) E).hom,
     derivedCurryHomEquiv (ringedSite (Spec A).sheaf) I E E' γ,

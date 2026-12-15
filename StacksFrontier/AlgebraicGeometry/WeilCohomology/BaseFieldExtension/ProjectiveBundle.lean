@@ -96,7 +96,7 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 
 /-- `v ↦ ψ(1 ⊗ v)`, the comparison `H^*(X) → (H')^*(X_{k'})` as a ring map. -/
 def ρ (X : (SmoothProjectiveScheme k).FullSubcategory) :
-    𝔇.H X →+* 𝔇'.H ((baseChange k k').obj X) :=
+    𝔇.H X →+* 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) :=
   (Φ.iso X).toRingEquiv.toRingHom.comp
     (Algebra.TensorProduct.includeRight (R := F) (A := F') (B := 𝔇.H X)).toRingHom
 
@@ -110,7 +110,7 @@ variable (X : (SmoothProjectiveScheme k).FullSubcategory) (E : ((toScheme k).obj
 /-- The class `c₁^H(𝒪_P(1))`, carried to `𝐏(ℰ_{k'})`, is `u⁻¹` times `c₁^{H'}(𝒪(1))`. -/
 theorem pull_ρ_bundleClassU (hA2' : 𝔇'.PullbackAxiom) :
     𝔇'.pull (bundleBaseChangeIso (k' := k') X E r).hom (Φ.ρ _ (𝔇.bundleClassU X E r)) =
-      Φ.tateUnit⁻¹ • 𝔇'.bundleClassU ((baseChange k k').obj X) (baseChangeModule X E) r := by
+      Φ.tateUnit⁻¹ • 𝔇'.bundleClassU ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) (baseChangeModule X E) r := by
   let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (r + 1)
   let := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (baseChangeModule (k' := k') X E) (r + 1)
@@ -135,11 +135,11 @@ theorem projectiveBundleAxiom (hA2' : 𝔇'.PullbackAxiom) (hA3' : 𝔇'.Project
   apply 𝔇.bijective_bundleFormula_of_bijective_bundleFormulaU
   refine (LinearMap.baseChange_bijective_iff _ _ (A := F')).1 ?_
   set e := bundleBaseChangeIso (k' := k') X E r
-  set X' := (baseChange k k').obj X
+  set X' := (WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X
   -- the formula for `𝐏(ℰ)_{k'}`, with the carried class
-  let U' : (Fin (r + 1) → 𝔇'.H X') →ₗ[F'] 𝔇'.H ((baseChange k k').obj (bundle X E r)) :=
+  let U' : (Fin (r + 1) → 𝔇'.H X') →ₗ[F'] 𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj (bundle X E r)) :=
     ∑ i : Fin (r + 1), LinearMap.mulLeft F' (Φ.ρ _ (𝔇.bundleClassU X E r) ^ (i : ℕ)) ∘ₗ
-      (𝔇'.pull ((baseChange k k').map (bundleProj X E r))).toLinearMap ∘ₗ LinearMap.proj i
+      (𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map (bundleProj X E r))).toLinearMap ∘ₗ LinearMap.proj i
   have hU' : 𝔇'.pull e.hom ∘ U' = fun b : Fin (r + 1) → 𝔇'.H X' =>
       ∑ i : Fin (r + 1), (Φ.tateUnit⁻¹ • 𝔇'.bundleClassU X' (baseChangeModule X E) r) ^ (i : ℕ) *
         𝔇'.pull (bundleProj X' (baseChangeModule X E) r) (b i) := by

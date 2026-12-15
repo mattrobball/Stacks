@@ -75,25 +75,28 @@ universal properties need in order to be read over either presentation.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe v u w t a
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of rings underlying the structure sheaf of a ringed site is
 `CategoryTheory.Sheaf.toRingCat` of that structure sheaf: a sheaf of modules on a ringed site is
 a sheaf of modules over `toRingCat X.J X.O`, on the nose. -/
 theorem ringSheaf_eq_toRingCat (X : RingedSite.{u, v, w}) :
     letI := X.hasSheafCompose_forget₂_ringCat
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.O) = toRingCat X.J X.O :=
+    (Stacks.SheafOfModules.Tensor.ringSheaf X.O) = CategoryTheory.Sheaf.toRingCat X.J X.O :=
   rfl
 
 end AlgebraicGeometry.RingedSite
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **The tensor, exterior and symmetric algebras of a sheaf of modules on a ringed site.**
 This is `SheafOfModules.algebras` at the topology and the structure sheaf of `X`, which is the
@@ -153,3 +156,4 @@ end GradedAlgebra
 end SheafOfModules
 
 end
+end Stacks

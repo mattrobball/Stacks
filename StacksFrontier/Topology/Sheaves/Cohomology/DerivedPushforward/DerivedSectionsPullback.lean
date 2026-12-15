@@ -71,7 +71,7 @@ complexes of Cohomology, Section 0B6A is defined.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedSectionsPullback
@@ -144,7 +144,7 @@ instance isRightDerivedFunctor_restrictComparison :
   apply isRightDerivedFunctor_of_isIso_app_isKInjective _ (exists_quasiIso_isKInjective Z)
   intro I hI
   apply isIso_restrictComparison_app
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopySectionsOverOpen Z U) (exists_quasiIso_isKInjective Z)).2
       DerivedCategory.Qh (derivedSectionsOverOpen Z U) (derivedSectionsOverOpenUnit Z U) I hI
 
@@ -160,7 +160,7 @@ private theorem isIso_app_of_isKInjective {Z : RingedSpace.{u, u}} {H : Type (u 
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Z)) (ComplexShape.up ℤ))]
     {I : CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ} (hI : I.IsKInjective) :
     IsIso (α.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} F (exists_quasiIso_isKInjective Z)).2
     DerivedCategory.Qh G α I hI
 

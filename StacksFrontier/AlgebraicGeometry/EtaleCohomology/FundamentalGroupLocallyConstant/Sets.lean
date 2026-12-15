@@ -30,14 +30,16 @@ finite sets with a continuous action of `π₁(X, x)`.
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -84,7 +86,7 @@ public noncomputable def finiteLocallyConstantSetsEquivalence :
       ContAction FintypeCat.{u + 1} (EtaleFundamentalGroup X.obj x) :=
   (finiteLocallyConstantFiniteEtaleEquivalence B X).trans
     ((finiteEtaleEquivalenceOfIsGaloisCategory X.obj x).trans
-      (contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)))
+      (CategoryTheory.contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x)))
 
 /-- For a connected scheme with a geometric point there is an equivalence between the finite
 locally constant sheaves of sets on its small étale site and the finite sets with a continuous
@@ -97,3 +99,4 @@ public theorem nonempty_finiteLocallyConstantSetsEquivalence :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,13 +51,14 @@ carries the sum of the two extended divided power ideals onto the distinguished 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DividedPowerRing
 
 section ImageSubring
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {B B' C : DividedPowerRing.{u}}
 
@@ -354,7 +355,7 @@ end ImageSubring
 
 section PushoutTensor
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 /-- The canonical map from the tensor product of the underlying rings to the vertex of a
@@ -456,7 +457,7 @@ end PushoutTensor
 
 section PushoutIdeal
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 /-- The canonical map from the tensor product of the underlying rings of a commuting span of
@@ -538,3 +539,4 @@ public theorem dividedPowerIdeal_surjective_of_isPushout
 end PushoutIdeal
 
 end DividedPowerRing
+end Stacks

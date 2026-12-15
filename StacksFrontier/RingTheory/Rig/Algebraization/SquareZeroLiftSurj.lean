@@ -18,11 +18,12 @@ proves that the projection `T → S` is surjective. Given `s ∈ S`, choose lift
 * `Rig.SquareZeroLift.prS_surjective`: the projection `T → S` is surjective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -267,3 +268,4 @@ theorem prS_surjective [IsNoetherianRing S]
 end Rig.SquareZeroLift
 
 end
+end Stacks

@@ -20,21 +20,23 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperCohomologyFiniteAlge
   `CompletionBijectiveOnHoms (baseObject A B hA) J f`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section IdealKernel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- If every function `φ₁ a`, `a ∈ J₁`, is a function `φ₂ b` with `b ∈ J₂`, then
 `J₁ 𝒪_X ⊆ J₂ 𝒪_X`. -/
@@ -79,16 +81,16 @@ end IdealKernel
 
 section Completion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- Completion functors along equal sheaves of ideals are bijective on the same morphisms. -/
 theorem bijective_completionFunctor_map_congr
     [Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
     {𝓘 𝓙 : (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule} (h : 𝓘 = 𝓙)
-    (h𝓘 : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
-    (h𝓙 : 𝓙.toSheafOfModules.IsQuasicoherentOnSite) (M N : CoherentModules.{u, u} B S hS X.obj
+    (h𝓘 : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
+    (h𝓙 : (SheafOfModules.IsQuasicoherentOnSite 𝓙.toSheafOfModules)) (M N : CoherentModules.{u, u} B S hS X.obj
         X.property) :
     Function.Bijective ((completionFunctor B S hS X.obj X.property 𝓘 h𝓘).map (X := M) (Y := N)) ↔
       Function.Bijective ((completionFunctor B S hS X.obj X.property 𝓙 h𝓙).map (X := M)
@@ -109,16 +111,16 @@ complete, `f` is separated of finite type, and `M`, `N` are coherent `𝒪_X`-mo
 `Supp M ∩ Supp N` closed and proper over `Spec A`, then completion along `J 𝒪_X` is a bijection
 `Hom(M, N) ≃ Hom(M^∧, N^∧)`. -/
 theorem completionBijectiveOnHoms_baseObject (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (hA : B.Contains (Spec (.of A)))
-    [IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA))]
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA))]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA))]
-    (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA), ⊤))
-    {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA)) :
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA))]
+    (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA), ⊤))
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA)) :
     CompletionBijectiveOnHoms (baseObject A B hA) J f := by
   intro hJ _ hft M N hT hP
-  let e : A ≃+* Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA), ⊤) :=
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+  let e : A ≃+* Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
   have : IsAdicComplete (J.comap e.toRingHom) A := by
     refine (IsAdicComplete.congr_ringEquiv (J.comap e.toRingHom) e).1 ?_
     convert hJ using 1
@@ -142,3 +144,4 @@ end BaseObject
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

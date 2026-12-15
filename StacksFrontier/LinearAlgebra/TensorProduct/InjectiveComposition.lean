@@ -74,7 +74,7 @@ end
 If `(g ∘ₗ f) ⊗ id_Q` is injective, then so is `f ⊗ id_Q`. Quantifying over `Q`: if the
 composition `g ∘ₗ f` is universally injective, then `f` is universally injective. -/
 @[stacks 05CJ "Stated for one test module `Q`; the source's form is its closure over `Q`."]
-public theorem Function.Injective.of_rTensor_comp {R : Type*} [CommSemiring R] {M M' M'' Q : Type*}
+public theorem _root_.Stacks.Function.Injective.of_rTensor_comp {R : Type*} [CommSemiring R] {M M' M'' Q : Type*}
     [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M'] [AddCommMonoid M'']
     [Module R M''] [AddCommMonoid Q] [Module R Q] {f : M →ₗ[R] M'} {g : M' →ₗ[R] M''}
     (h : Function.Injective ((g ∘ₗ f).rTensor Q)) : Function.Injective (f.rTensor Q) :=

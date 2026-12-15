@@ -105,13 +105,15 @@ declared.
 * [The Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,21 +129,21 @@ of scalars is exact and both are computed by the termwise functor on a K-injecti
 
 The isomorphism is produced for a fixed object only, which is all that transporting a `Prop`
 needs; it is not claimed to be natural in the object. -/
-public lemma nonempty_derivedPreimageSectionsIso {X Y : Scheme.{u}} (π : X ⟶ Y) (U : Y.Opens)
+public lemma nonempty_derivedPreimageSectionsIso {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (U : Y.Opens)
     (E : DerivedCategory X.Modules) :
     Nonempty ((derivedPreimageSections π.toLRSHom.toShHom U).obj E ≅
       (ModuleCat.restrictScalars.{u} (π.app U).hom).mapDerivedCategory.obj
         ((derivedSectionsUnbounded X (π ⁻¹ᵁ U)).obj E)) := by
   have hres := Stacks.Cohomology.Localization.enoughKInjectives (C := X.Modules)
-  obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_representative hres E
+  obtain ⟨I, hI, ⟨e⟩⟩ := CategoryTheory.exists_isKInjective_representative hres E
   let F := Stacks.Cohomology.sectionsFunctor X (π ⁻¹ᵁ U)
   let R := ModuleCat.restrictScalars.{u} (π.app U).hom
   let D := derivedSectionsUnbounded X (π ⁻¹ᵁ U)
   let G := (F ⋙ R).mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh
   let D' := G.totalRightDerived DerivedCategory.Qh (HomotopyCategory.quasiIso X.Modules (.up ℤ))
-  let eD := rightDerivedObjIso hres F inferInstance D
+  let eD := CategoryTheory.rightDerivedObjIso hres F inferInstance D
     (derivedSectionsUnboundedUnit X (π ⁻¹ᵁ U)) inferInstance I hI
-  let eD' := rightDerivedObjIso hres (F ⋙ R) inferInstance D'
+  let eD' := CategoryTheory.rightDerivedObjIso hres (F ⋙ R) inferInstance D'
     (G.totalRightDerivedUnit DerivedCategory.Qh (HomotopyCategory.quasiIso X.Modules (.up ℤ)))
     inferInstance I hI
   exact ⟨D'.mapIso e.symm ≪≫ eD'.symm ≪≫
@@ -156,7 +158,7 @@ public lemma nonempty_derivedPreimageSectionsIso {X Y : Scheme.{u}} (π : X ⟶ 
 This is `Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsPushforwardIso` followed by
 `AlgebraicGeometry.nonempty_derivedPreimageSectionsIso`, which moves the restriction of scalars
 out of the derived functor. -/
-public lemma nonempty_derivedSectionsPushforwardIso {X Y : Scheme.{u}} (π : X ⟶ Y)
+public lemma nonempty_derivedSectionsPushforwardIso {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y)
     (U : Y.Opens) (E : DerivedCategory X.Modules) :
     Nonempty ((ModuleCat.restrictScalars.{u} (π.app U).hom).mapDerivedCategory.obj
         ((derivedSectionsUnbounded X (π ⁻¹ᵁ U)).obj E) ≅
@@ -169,7 +171,7 @@ public lemma nonempty_derivedSectionsPushforwardIso {X Y : Scheme.{u}} (π : X �
 
 /-- The inverse image of an open over which `g` lands in `V` is an open over which `f` lands in
 `V`, for `π` a morphism over `S`. -/
-public lemma preimage_le_of_comp {X Y S : Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+public lemma preimage_le_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
     (hπ : π ≫ g = f) (U : Y.Opens) (V : S.Opens) (hUV : U ≤ g ⁻¹ᵁ V) :
     π ⁻¹ᵁ U ≤ f ⁻¹ᵁ V := by
   subst f
@@ -185,15 +187,15 @@ This is Stacks 0673 for the module-finite algebra `Γ(Y, U) ⟶ Γ(X, π ⁻¹�
 transported along the identification of `RΓ(π ⁻¹ᵁ U, E)` with `RΓ(U, Rπ_* E)` of Stacks 0D5W. No
 hypothesis on the cohomology sheaves of `E` is needed: Stacks 09VF enters only in the main theorem
 below, to turn the per-pair conditions into relative `m`-pseudo-coherence. -/
-public theorem derivedSectionsPseudoCoherentOn'_preimage_iff {X Y S : Scheme.{u}} (π : X ⟶ Y)
-    (f : X ⟶ S) (g : Y ⟶ S) (hπ : π ≫ g = f) [IsFinite π] [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] (E : DerivedCategory X.Modules) (m : ℤ)
-    {U : Y.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+public theorem derivedSectionsPseudoCoherentOn'_preimage_iff {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y)
+    (f : X ⟶ S) (g : Y ⟶ S) (hπ : π ≫ g = f) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] (E : DerivedCategory X.Modules) (m : ℤ)
+    {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ g ⁻¹ᵁ V) :
-    f.DerivedSectionsPseudoCoherentOn' E m (hU.preimage π) hV
-        (preimage_le_of_comp π f g hπ U V hUV) ↔
-      g.DerivedSectionsPseudoCoherentOn'
-        ((RingedSpace.derivedPushforward π.toLRSHom.toShHom).obj E) m hU hV hUV := by
+    (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' f E m (hU.preimage π) hV
+        (preimage_le_of_comp π f g hπ U V hUV)) ↔
+      (AlgebraicGeometry.Scheme.Hom.DerivedSectionsPseudoCoherentOn' g
+        ((RingedSpace.derivedPushforward π.toLRSHom.toShHom).obj E) m hU hV hUV) := by
   have hXV := preimage_le_of_comp π f g hπ U V hUV
   let : Algebra Γ(S, V) Γ(Y, U) := (g.appLE V U hUV).hom.toAlgebra
   let : Algebra Γ(S, V) Γ(X, π ⁻¹ᵁ U) := (f.appLE V (π ⁻¹ᵁ U) hXV).hom.toAlgebra
@@ -206,7 +208,7 @@ public theorem derivedSectionsPseudoCoherentOn'_preimage_iff {X Y S : Scheme.{u}
     subst f
     exact .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE])
+        AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE])
   refine (isRelativelyPseudoCoherentFrom_and_isRelativelyPseudoCoherent_iff_restrictScalars
     (R := Γ(S, V)) (A := Γ(Y, U)) ((derivedSectionsUnbounded X (π ⁻¹ᵁ U)).obj E) m).1.trans ?_
   obtain ⟨e⟩ := nonempty_derivedSectionsPushforwardIso π U E
@@ -235,8 +237,8 @@ clause (1) of Stacks 08D5 by way of
   sga "6 III 2.2" "special case",
   sga "6 IV 3.3.2" "3.3.2.3"]
 public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward
-    {X Y S : Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
-    (hπ : π ≫ g = f) [IsFinite π] [LocallyOfFiniteType f] [LocallyOfFiniteType g]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
+    (hπ : π ≫ g = f) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (m : ℤ) :
@@ -270,3 +272,4 @@ public theorem Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforward
 end AlgebraicGeometry
 
 end
+end Stacks

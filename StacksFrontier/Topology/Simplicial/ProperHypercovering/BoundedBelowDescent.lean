@@ -53,12 +53,12 @@ variable (Y : SimplicialObject LocallyQuasiCompactHausdorff.{u})
 /-- `a⁻¹` on abelian sheaves is left exact (Stacks 04JC). -/
 instance abelianInverseImage_preservesFiniteLimits :
     PreservesFiniteLimits (abelianInverseImage Y X a) :=
-  Sites.abelianInverseImage_preservesFiniteLimits (augmentationTopoi Y X a)
+  CategoryTheory.Sites.abelianInverseImage_preservesFiniteLimits (augmentationTopoi Y X a)
 
 /-- `a⁻¹` on abelian sheaves is right exact (Stacks 04JC). -/
 instance abelianInverseImage_preservesFiniteColimits :
     PreservesFiniteColimits (abelianInverseImage Y X a) :=
-  Sites.abelianInverseImage_preservesFiniteColimits (augmentationTopoi Y X a)
+  CategoryTheory.Sites.abelianInverseImage_preservesFiniteColimits (augmentationTopoi Y X a)
 
 /-- `a⁻¹` on abelian sheaves is additive. -/
 instance abelianInverseImage_additive : (abelianInverseImage Y X a).Additive := by
@@ -84,7 +84,7 @@ abbrev cartesianPlus :
 /-- The adjunction `a⁻¹ ⊣ R a_*` on bounded below derived categories: `a⁻¹` is exact and acts
 degreewise, `R a_*` is the total right derived functor of `a_*`. -/
 abbrev derivedAdjunction :
-    (abelianInverseImage Y X a).mapDerivedCategoryPlus ⊣
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianInverseImage Y X a)) ⊣
       (abelianDirectImage Y X a).rightDerivedFunctorPlus :=
   Stacks.ComparingTopologies.derivedPlusAdjunction (abelianAdjunction Y X a)
 
@@ -92,14 +92,14 @@ abbrev derivedAdjunction :
 theorem cartesianPlus_mapDerivedCategoryPlus_obj
     (K : DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology
       (locallyQuasiCompactHausdorffToTop.obj X)) AddCommGrpCat.{u})) :
-    cartesianPlus Y ((abelianInverseImage Y X a).mapDerivedCategoryPlus.obj K) :=
+    cartesianPlus Y ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianInverseImage Y X a)).obj K) :=
   CategoryTheory.Adjunction.homologyIn_mapDerivedCategoryPlus_obj _
     (isCartesianAb_abelianInverseImage Y X a) K
 
 /-- **The derived unit `K ⟶ R a_*(a⁻¹K)` is invertible on `D⁺(X)`** for a proper hypercovering,
 as soon as `R^q a_*(a⁻¹F) = 0` for every abelian sheaf `F` on `X` and every `q > 0`. -/
 theorem isIso_derivedAdjunction_unit_app_of_isZero_rightDerived
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (hvan : ∀ (F : Sheaf (Opens.grothendieckTopology (locallyQuasiCompactHausdorffToTop.obj X))
       AddCommGrpCat.{u}) (q : ℕ), 0 < q →
         IsZero (((abelianDirectImage Y X a).rightDerived q).obj
@@ -113,7 +113,7 @@ theorem isIso_derivedAdjunction_unit_app_of_isZero_rightDerived
 /-- **`a⁻¹ : D⁺(X) ≌ D⁺_𝒜(U_Zar)` with quasi-inverse `R a_*`**, for a proper hypercovering, given
 that the unit `K ⟶ R a_*(a⁻¹K)` is invertible for every `K` of `D⁺(X)`. -/
 def derivedEquivalenceOfIsIsoUnit
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (hunit : ∀ K, IsIso ((derivedAdjunction Y X a).unit.app K)) :
     DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology
         (locallyQuasiCompactHausdorffToTop.obj X)) AddCommGrpCat.{u}) ≌
@@ -124,16 +124,16 @@ def derivedEquivalenceOfIsIsoUnit
 
 /-- The forward functor of `derivedEquivalenceOfIsIsoUnit` is `a⁻¹`. -/
 theorem derivedEquivalenceOfIsIsoUnit_functor
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (hunit : ∀ K, IsIso ((derivedAdjunction Y X a).unit.app K)) :
     (derivedEquivalenceOfIsIsoUnit Y X a hyp hunit).functor =
-      (cartesianPlus Y).lift (abelianInverseImage Y X a).mapDerivedCategoryPlus
+      (cartesianPlus Y).lift (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianInverseImage Y X a))
         (cartesianPlus_mapDerivedCategoryPlus_obj Y X a) :=
   rfl
 
 /-- The quasi-inverse of `derivedEquivalenceOfIsIsoUnit` is `R a_*`. -/
 theorem derivedEquivalenceOfIsIsoUnit_inverse
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩)
     (hunit : ∀ K, IsIso ((derivedAdjunction Y X a).unit.app K)) :
     (derivedEquivalenceOfIsIsoUnit Y X a hyp hunit).inverse =
       (cartesianPlus Y).ι ⋙ (abelianDirectImage Y X a).rightDerivedFunctorPlus :=

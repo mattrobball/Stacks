@@ -77,9 +77,10 @@ and `StacksDraft.ArtinApproximation.exists_elementaryEtaleNeighborhood_relativeA
 * [Stacks Project, Tag 0CAU](https://stacks.math.columbia.edu/tag/0CAU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing AdicCompletion
+open _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -172,3 +173,4 @@ theorem exists_etaleApproximation_mem_maximalIdeal_pow {R E : Type u} [CommRing 
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

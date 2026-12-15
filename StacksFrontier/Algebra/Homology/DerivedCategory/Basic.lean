@@ -185,18 +185,18 @@ variable {C : Type u} {A : Type u'} [Category.{v} C] [Category.{v'} A]
 subcategory ([Stacks, Tag 05RB]): this is the clause of [Stacks, Tag 05RM] applied to the
 canonical localization of `C` at `Ker(H).trW`, which the statement of 05RM asks for but this
 conclusion does not mention. -/
-private lemma isSaturated_homologicalKernel (H : C ⥤ A) [H.IsHomological] :
-    H.homologicalKernel.IsSaturated :=
-  (Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift H
+private lemma _root_.Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel (H : C ⥤ A) [H.IsHomological] :
+    (Stacks.CategoryTheory.ObjectProperty.IsSaturated H.homologicalKernel) :=
+  (Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift H
     H.homologicalKernel.trW.Q).1.2.2
 
 /-- The morphisms of a triangulated category whose cone lies in the kernel of a homological
 functor `H` form a saturated multiplicative system ([Stacks, Tag 05Q8]): again the clause of
 [Stacks, Tag 05RM] for the canonical localization of `C` at `Ker(H).trW`. -/
 @[sga "4½ Etat_0 2.4.1" "partial"]
-private lemma isSaturated_trW_homologicalKernel (H : C ⥤ A) [H.IsHomological] :
-    H.homologicalKernel.trW.IsSaturated :=
-  (Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift H
+private lemma _root_.Stacks.CategoryTheory.Functor.isSaturated_trW_homologicalKernel (H : C ⥤ A) [H.IsHomological] :
+    (Stacks.CategoryTheory.MorphismProperty.IsSaturated H.homologicalKernel.trW) :=
+  (Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift H
     H.homologicalKernel.trW.Q).2.1.1
 
 end
@@ -211,22 +211,22 @@ variable {A : Type u} {D : Type u'} [Category.{v} A] [Category.{v'} D] [Abelian 
 
 /-- The acyclic complexes form a saturated (thick) subcategory of `K(A)`: `Ac(A)` is the kernel
 of the homological functor `H⁰`. -/
-private lemma isSaturated_subcategoryAcyclic :
-    (subcategoryAcyclic A).IsSaturated :=
-  CategoryTheory.Functor.isSaturated_homologicalKernel
+private lemma _root_.Stacks.HomotopyCategory.isSaturated_subcategoryAcyclic :
+    (Stacks.CategoryTheory.ObjectProperty.IsSaturated (subcategoryAcyclic A)) :=
+  Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel
     (homologyFunctor A (ComplexShape.up ℤ) 0)
 
 /-- The quasi-isomorphisms form a saturated multiplicative system on `K(A)`: they are the
 morphisms whose cone lies in `Ac(A) = Ker(H⁰)`. -/
-private lemma isSaturated_quasiIso :
-    (quasiIso A (ComplexShape.up ℤ)).IsSaturated := by
+private lemma _root_.Stacks.HomotopyCategory.isSaturated_quasiIso :
+    (Stacks.CategoryTheory.MorphismProperty.IsSaturated (quasiIso A (ComplexShape.up ℤ))) := by
   rw [quasiIso_eq_trW_subcategoryAcyclic]
-  exact CategoryTheory.Functor.isSaturated_trW_homologicalKernel
+  exact Stacks.CategoryTheory.Functor.isSaturated_trW_homologicalKernel
     (homologyFunctor A (ComplexShape.up ℤ) 0)
 
 /-- A localization of `K(A)` at the quasi-isomorphisms is a localization at `Ac(A).trW`, the
 class of morphisms with acyclic cone, the two classes being equal. -/
-private lemma isLocalization_trW_subcategoryAcyclic
+private lemma _root_.Stacks.HomotopyCategory.isLocalization_trW_subcategoryAcyclic
     (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
     [L.IsLocalization (quasiIso A (ComplexShape.up ℤ))] :
     L.IsLocalization (subcategoryAcyclic A).trW := by
@@ -237,15 +237,15 @@ private lemma isLocalization_trW_subcategoryAcyclic
 quasi-isomorphisms: `H⁰(-⟦n⟧)` does so by [Stacks, Tag 05RM], and `H⁰(-⟦n⟧) ≅ Hⁿ` because the
 shift sequence of `H⁰` on `K(A)` is `n ↦ Hⁿ`. -/
 @[sga "4½ Etat_0 3.1.6" "partial"]
-private lemma exists_lift_homologyFunctor
+private lemma _root_.Stacks.HomotopyCategory.exists_lift_homologyFunctor
     (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
     [L.IsLocalization (quasiIso A (ComplexShape.up ℤ))] (n : ℤ) :
     ∃ H : D ⥤ A, Nonempty (L ⋙ H ≅ homologyFunctor A (ComplexShape.up ℤ) n) := by
   have : L.IsLocalization
       (homologyFunctor A (ComplexShape.up ℤ) 0).homologicalKernel.trW :=
-    isLocalization_trW_subcategoryAcyclic L
+    Stacks.HomotopyCategory.isLocalization_trW_subcategoryAcyclic L
   obtain ⟨H, ⟨e⟩⟩ :=
-    (Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
+    (Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
       (homologyFunctor A (ComplexShape.up ℤ) 0) L).2.2.2 n
   exact ⟨H, ⟨e ≪≫ (homologyFunctor A (ComplexShape.up ℤ) 0).isoShift n⟩⟩
 
@@ -264,24 +264,24 @@ quasi-isomorphisms. Then:
   sga "4½ Etat_0 3.1.6" "H^i factors via D(A)",
   sga "4½ Etat_0 1.2.3" "(A)",
   sga "4½ Etat_0 4.2.3" "partial"]
-public theorem isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
+public theorem _root_.Stacks.HomotopyCategory.isSaturated_subcategoryAcyclic_and_quasiIso_and_kernel_eq
     (L : HomotopyCategory A (ComplexShape.up ℤ) ⥤ D)
     [L.IsLocalization (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))] :
     ((HomotopyCategory.subcategoryAcyclic A).IsClosedUnderIsomorphisms ∧
         (HomotopyCategory.subcategoryAcyclic A).IsTriangulated ∧
-        (HomotopyCategory.subcategoryAcyclic A).IsSaturated) ∧
-      ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).IsSaturated ∧
+        (Stacks.CategoryTheory.ObjectProperty.IsSaturated (HomotopyCategory.subcategoryAcyclic A))) ∧
+      ((Stacks.CategoryTheory.MorphismProperty.IsSaturated (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) ∧
         (HomotopyCategory.subcategoryAcyclic A).trW =
           HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ∧
       L.kernel = HomotopyCategory.subcategoryAcyclic A ∧
       ∀ n : ℤ, ∃ H : D ⥤ A,
         Nonempty (L ⋙ H ≅ HomotopyCategory.homologyFunctor A (ComplexShape.up ℤ) n) := by
-  have := isSaturated_subcategoryAcyclic (A := A)
-  have := isLocalization_trW_subcategoryAcyclic L
+  have := Stacks.HomotopyCategory.isSaturated_subcategoryAcyclic (A := A)
+  have := Stacks.HomotopyCategory.isLocalization_trW_subcategoryAcyclic L
   exact ⟨⟨inferInstance, inferInstance, inferInstance⟩,
-    ⟨isSaturated_quasiIso, (quasiIso_eq_trW_subcategoryAcyclic A).symm⟩,
-    ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 (subcategoryAcyclic A) L,
-    exists_lift_homologyFunctor L⟩
+    ⟨Stacks.HomotopyCategory.isSaturated_quasiIso, (quasiIso_eq_trW_subcategoryAcyclic A).symm⟩,
+    Stacks.CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 (subcategoryAcyclic A) L,
+    Stacks.HomotopyCategory.exists_lift_homologyFunctor L⟩
 
 end
 
@@ -300,12 +300,12 @@ omit [HasZeroObject C] in
 /-- The degrees in which the cohomology of a cochain complex vanishes are unchanged by a
 quasi-isomorphism: this is `HomologicalComplex.isSupported_iff_of_quasiIso` at the embedding
 of `[a, ∞)`, of which `CochainComplex.IsGE a` is the `IsSupported` condition. -/
-private lemma isGE_iff_of_quasiIso' (φ : K ⟶ L) [QuasiIso φ] (a : ℤ) :
+private lemma _root_.Stacks.CochainComplex.isGE_iff_of_quasiIso' (φ : K ⟶ L) [QuasiIso φ] (a : ℤ) :
     K.IsGE a ↔ L.IsGE a :=
   HomologicalComplex.isSupported_iff_of_quasiIso φ (ComplexShape.embeddingUpIntGE a)
 
 /-- The canonical truncation above `a` of a quasi-isomorphism is a quasi-isomorphism. -/
-private lemma quasiIso_truncGEMap' (φ : K ⟶ L) [QuasiIso φ] (a : ℤ) :
+private lemma _root_.Stacks.CochainComplex.quasiIso_truncGEMap' (φ : K ⟶ L) [QuasiIso φ] (a : ℤ) :
     QuasiIso (CochainComplex.truncGEMap φ a) :=
   (CochainComplex.quasiIso_truncGEMap_iff φ a).2 fun i _ ↦ (quasiIso_iff φ).1 ‹_› i
 
@@ -314,7 +314,7 @@ here, in any category with zero morphisms, a zero object and homology — with `
 `n ≪ 0`. Then there is a quasi-isomorphism `K ⟶ L` with `L` bounded below. The witness is the
 canonical truncation `K.πTruncGE a : K ⟶ τ_{≥ a}K`, for `a` below which the cohomology vanishes. -/
 @[stacks 05RV "(1)"]
-public theorem exists_quasiIso_isStrictlyGE_of_isZero_homology (K : CochainComplex C ℤ)
+public theorem _root_.Stacks.CochainComplex.exists_quasiIso_isStrictlyGE_of_isZero_homology (K : CochainComplex C ℤ)
     (hK : ∃ a : ℤ, ∀ n < a, IsZero (K.homology n)) :
     ∃ (L : CochainComplex C ℤ) (f : K ⟶ L) (_ : QuasiIso f), ∃ a : ℤ, L.IsStrictlyGE a := by
   obtain ⟨a, ha⟩ := hK
@@ -328,7 +328,7 @@ here, in any category with zero morphisms, a zero object and homology — with `
 canonical truncation `K.ιTruncLE b : τ_{≤ b}K ⟶ K`, for `b` above which the cohomology
 vanishes. -/
 @[stacks 05RV "(2)"]
-public theorem exists_quasiIso_isStrictlyLE_of_isZero_homology (K : CochainComplex C ℤ)
+public theorem _root_.Stacks.CochainComplex.exists_quasiIso_isStrictlyLE_of_isZero_homology (K : CochainComplex C ℤ)
     (hK : ∃ b : ℤ, ∀ n > b, IsZero (K.homology n)) :
     ∃ (M : CochainComplex C ℤ) (g : M ⟶ K) (_ : QuasiIso g), ∃ b : ℤ, M.IsStrictlyLE b := by
   obtain ⟨b, hb⟩ := hK
@@ -350,16 +350,16 @@ i.e. `N` bounded. Parts (1) and (2) of the source are
 `CochainComplex.exists_quasiIso_isStrictlyGE_of_isZero_homology` and
 `CochainComplex.exists_quasiIso_isStrictlyLE_of_isZero_homology`. -/
 @[stacks 05RV "(3)"]
-public theorem exists_quasiIso_square_of_isGE_of_isLE
+public theorem _root_.Stacks.CochainComplex.exists_quasiIso_square_of_isGE_of_isLE
     (K : CochainComplex C ℤ) (a b : ℤ) [K.IsGE a] [K.IsLE b] :
     ∃ (L M N : CochainComplex C ℤ) (f : K ⟶ L) (g : M ⟶ K) (u : M ⟶ N) (v : N ⟶ L)
       (_ : QuasiIso f) (_ : QuasiIso g) (_ : QuasiIso u) (_ : QuasiIso v)
       (_ : L.IsStrictlyGE a) (_ : M.IsStrictlyLE b) (_ : N.IsStrictlyGE a)
       (_ : N.IsStrictlyLE b), g ≫ f = u ≫ v := by
-  have : (K.truncLE b).IsGE a := (isGE_iff_of_quasiIso' (K.ιTruncLE b) a).2 inferInstance
+  have : (K.truncLE b).IsGE a := (Stacks.CochainComplex.isGE_iff_of_quasiIso' (K.ιTruncLE b) a).2 inferInstance
   exact ⟨K.truncGE a, K.truncLE b, (K.truncLE b).truncGE a, K.πTruncGE a, K.ιTruncLE b,
     (K.truncLE b).πTruncGE a, CochainComplex.truncGEMap (K.ιTruncLE b) a, inferInstance,
-    inferInstance, inferInstance, quasiIso_truncGEMap' _ a, inferInstance, inferInstance,
+    inferInstance, inferInstance, Stacks.CochainComplex.quasiIso_truncGEMap' _ a, inferInstance, inferInstance,
     inferInstance, inferInstance,
     (HomologicalComplex.πTruncGE_naturality (K.ιTruncLE b) _).symm⟩
 
@@ -373,7 +373,7 @@ namespace CategoryTheory.ObjectProperty
 
 /-- The shift on the full subcategory attached to `P : ObjectProperty C` is computed strictly:
 `P.ι.obj (X⟦n⟧)` is `(P.ι.obj X)⟦n⟧`, not merely isomorphic to it. -/
-private lemma ι_obj_shift {C : Type*} [Category C] [HasShift C ℤ] (P : ObjectProperty C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.ι_obj_shift {C : Type*} [Category C] [HasShift C ℤ] (P : ObjectProperty C)
     [P.IsStableUnderShift ℤ] (X : P.FullSubcategory) (n : ℤ) :
     P.ι.obj (X⟦n⟧) = (P.ι.obj X)⟦n⟧ := by
   with_unfolding_all rfl
@@ -385,7 +385,7 @@ triangulated subcategory of `P.FullSubcategory`. This is Mathlib's
 `Q` be closed under isomorphisms traded for `Q ≤ P`: what that hypothesis is used for is to
 correct the object produced by `Q.ext_of_isTriangulatedClosed₂'` up to isomorphism, and `Q ≤ P`
 makes that object an object of `P.FullSubcategory`, where the correcting isomorphism lives. -/
-private lemma isTriangulated_inverseImage_ι {C : Type*} [Category C] [Preadditive C]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isTriangulated_inverseImage_ι {C : Type*} [Category C] [Preadditive C]
     [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
     (P Q : ObjectProperty C) [P.IsTriangulated] [Q.IsTriangulated] (hQP : Q ≤ P) :
     (Q.inverseImage P.ι).IsTriangulated := by
@@ -394,7 +394,7 @@ private lemma isTriangulated_inverseImage_ι {C : Type*} [Category C] [Preadditi
     ⟨⟨Z, hQP _ hZQ⟩, IsZero.of_full_of_faithful_of_isZero P.ι _ hZ, hZQ⟩
   have : (Q.inverseImage P.ι).IsStableUnderShift ℤ :=
     ⟨fun n ↦ ⟨fun X hX ↦ by
-      rw [ObjectProperty.prop_shift_iff, ObjectProperty.prop_inverseImage_iff, ι_obj_shift]
+      rw [ObjectProperty.prop_shift_iff, ObjectProperty.prop_inverseImage_iff, Stacks.CategoryTheory.ObjectProperty.ι_obj_shift]
       exact Q.le_shift n _ hX⟩⟩
   have : (Q.inverseImage P.ι).IsTriangulatedClosed₂ :=
     ⟨fun T hT h₁ h₃ ↦ by
@@ -414,7 +414,7 @@ variable {A : Type u} {D : Type u'} [Category.{v} A] [Category.{v'} D] [Abelian 
 /-- The quasi-isomorphisms of a triangulated subcategory `P` of `K(A)` are the morphisms whose
 cone is acyclic. This is `HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic` for `P`, and
 generalizes `HomotopyCategory.Plus.quasiIso_eq_subcategoryAcyclic_trW`. -/
-private lemma quasiIso_inverseImage_eq_trW
+private lemma _root_.Stacks.HomotopyCategory.quasiIso_inverseImage_eq_trW
     (P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))) [P.IsTriangulated] :
     (quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι
       = ((subcategoryAcyclic A).inverseImage P.ι).trW := by
@@ -426,7 +426,7 @@ private lemma quasiIso_inverseImage_eq_trW
 
 /-- The acyclic objects of a triangulated subcategory `P` of `K(A)` are the kernel of the
 homological functor `H⁰` restricted to `P`. -/
-private lemma homologicalKernel_eq
+private lemma _root_.Stacks.HomotopyCategory.homologicalKernel_eq
     (P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))) [P.IsTriangulated] :
     (P.ι ⋙ homologyFunctor A (ComplexShape.up ℤ) 0).homologicalKernel
       = (subcategoryAcyclic A).inverseImage P.ι := by
@@ -436,12 +436,12 @@ private lemma homologicalKernel_eq
 
 /-- A localization of a triangulated subcategory `P` of `K(A)` at the quasi-isomorphisms is a
 localization at the class of morphisms with acyclic cone. -/
-private lemma isLocalization_trW_inverseImage
+private lemma _root_.Stacks.HomotopyCategory.isLocalization_trW_inverseImage
     (P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))) [P.IsTriangulated]
     (L : P.FullSubcategory ⥤ D)
     [L.IsLocalization ((quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι)] :
     L.IsLocalization ((subcategoryAcyclic A).inverseImage P.ι).trW := by
-  rw [← quasiIso_inverseImage_eq_trW]
+  rw [← Stacks.HomotopyCategory.quasiIso_inverseImage_eq_trW]
   infer_instance
 
 /-- **Clause 1 of Stacks 05RW.** For a triangulated subcategory `P` of `K(A)`, the acyclic
@@ -449,26 +449,26 @@ objects of `P` form a strictly full saturated triangulated subcategory, the quas
 of `P` are the saturated multiplicative system it defines, and the kernel of a localization of
 `P` at them is the subcategory of acyclic objects. This is [Stacks, Tag 05RM] for the
 restriction to `P` of the homological functor `H⁰`, followed by [Stacks, Tag 05RL]. -/
-private lemma isSaturated_and_kernel_eq
+private lemma _root_.Stacks.HomotopyCategory.isSaturated_and_kernel_eq
     (P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))) [P.IsTriangulated]
     (L : P.FullSubcategory ⥤ D)
     [L.IsLocalization ((quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι)] :
     (((subcategoryAcyclic A).inverseImage P.ι).IsClosedUnderIsomorphisms ∧
         ((subcategoryAcyclic A).inverseImage P.ι).IsTriangulated ∧
-        ((subcategoryAcyclic A).inverseImage P.ι).IsSaturated) ∧
-      (((quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι).IsSaturated ∧
+        (Stacks.CategoryTheory.ObjectProperty.IsSaturated ((subcategoryAcyclic A).inverseImage P.ι))) ∧
+      ((Stacks.CategoryTheory.MorphismProperty.IsSaturated ((quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι)) ∧
         ((quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι).IsCompatibleWithTriangulation ∧
         ((subcategoryAcyclic A).inverseImage P.ι).trW =
           (quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι) ∧
       L.kernel = (subcategoryAcyclic A).inverseImage P.ι := by
-  have hQis := quasiIso_inverseImage_eq_trW P
-  have hker := homologicalKernel_eq P
-  have hAc := isLocalization_trW_inverseImage P L
+  have hQis := Stacks.HomotopyCategory.quasiIso_inverseImage_eq_trW P
+  have hker := Stacks.HomotopyCategory.homologicalKernel_eq P
+  have hAc := Stacks.HomotopyCategory.isLocalization_trW_inverseImage P L
   have hH : L.IsLocalization
       (P.ι ⋙ homologyFunctor A (ComplexShape.up ℤ) 0).homologicalKernel.trW := by
     rwa [hker]
   obtain ⟨⟨h1, h2, h3⟩, ⟨h4, h5, -⟩, -, -⟩ :=
-    CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
+    Stacks.CategoryTheory.Functor.isSaturated_homologicalKernel_and_mem_trW_iff_and_exists_lift
       (P.ι ⋙ homologyFunctor A (ComplexShape.up ℤ) 0) L
   rw [hker] at h1 h2 h3 h4 h5
   rw [hQis]
@@ -476,12 +476,12 @@ private lemma isSaturated_and_kernel_eq
   have := h1
   have := h2
   have := h3
-  exact CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L
+  exact Stacks.CategoryTheory.ObjectProperty.isLeast_trW_kernel_and_kernel_eq_self.2 _ L
 
 /-- The strict image of a property `P` of complexes contains the class of a complex `K` if and
 only if `K` itself satisfies `P`, a class in the homotopy category having at most one
 representative. This is `HomotopyCategory.plus_quotient_obj_iff` for an arbitrary `P`. -/
-private lemma strictMap_quotient_obj_iff' {C : Type*} [Category* C] [Preadditive C] {ι : Type*}
+private lemma _root_.Stacks.HomotopyCategory.strictMap_quotient_obj_iff' {C : Type*} [Category* C] [Preadditive C] {ι : Type*}
     {c : ComplexShape ι} (P : ObjectProperty (HomologicalComplex C c))
     (K : HomologicalComplex C c) :
     P.strictMap (quotient C c) ((quotient C c).obj K) ↔ P K := by
@@ -494,34 +494,34 @@ private lemma strictMap_quotient_obj_iff' {C : Type*} [Category* C] [Preadditive
 variable (A) in
 /-- `K⁻(A)`, the objects of `K(A)` represented by a bounded above complex; the mirror of
 `HomotopyCategory.plus`. -/
-private abbrev Kminus : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ)) :=
+private abbrev _root_.Stacks.HomotopyCategory.Kminus : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ)) :=
   (CochainComplex.minus A).strictMap (quotient A (ComplexShape.up ℤ))
 
 variable (A) in
 /-- `Kᵇ(A)`, the objects of `K(A)` represented by a bounded complex. -/
-private abbrev Kbounded : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ)) :=
+private abbrev _root_.Stacks.HomotopyCategory.Kbounded : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ)) :=
   (CochainComplex.plus A ⊓ CochainComplex.minus A).strictMap (quotient A (ComplexShape.up ℤ))
 
 /-- The bounded objects of `K(A)` are those that are both bounded below and bounded above. -/
-private lemma Kbounded_iff (X : HomotopyCategory A (ComplexShape.up ℤ)) :
-    Kbounded A X ↔ plus A X ∧ Kminus A X := by
+private lemma _root_.Stacks.HomotopyCategory.Kbounded_iff (X : HomotopyCategory A (ComplexShape.up ℤ)) :
+    Stacks.HomotopyCategory.Kbounded A X ↔ plus A X ∧ Stacks.HomotopyCategory.Kminus A X := by
   obtain ⟨K : CochainComplex _ _, rfl⟩ := quotient_obj_surjective X
   constructor
   · intro hX
-    obtain ⟨h₁, h₂⟩ := (strictMap_quotient_obj_iff' _ K).1 hX
-    exact ⟨(plus_quotient_obj_iff K).2 h₁, (strictMap_quotient_obj_iff' _ K).2 h₂⟩
+    obtain ⟨h₁, h₂⟩ := (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).1 hX
+    exact ⟨(plus_quotient_obj_iff K).2 h₁, (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).2 h₂⟩
   · intro ⟨h₁, h₂⟩
-    exact (strictMap_quotient_obj_iff' _ K).2
-      ⟨(plus_quotient_obj_iff K).1 h₁, (strictMap_quotient_obj_iff' _ K).1 h₂⟩
+    exact (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).2
+      ⟨(plus_quotient_obj_iff K).1 h₁, (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).1 h₂⟩
 
 /-- The bounded complexes are bounded above. -/
-private lemma Kbounded_le_Kminus : Kbounded A ≤ Kminus A :=
-  fun X hX ↦ ((Kbounded_iff X).1 hX).2
+private lemma _root_.Stacks.HomotopyCategory.Kbounded_le_Kminus : Stacks.HomotopyCategory.Kbounded A ≤ Stacks.HomotopyCategory.Kminus A :=
+  fun X hX ↦ ((Stacks.HomotopyCategory.Kbounded_iff X).1 hX).2
 
 /-- A morphism out of a complex that is strictly `≤ n` factors through the canonical truncation
 `τ_{≤ n}` of its target ([Stacks, Tag 05RV]), the complex level analogue of
 `CategoryTheory.Triangulated.TStructure.liftTruncLE`. -/
-private lemma exists_comp_ιTruncLE {K L : CochainComplex A ℤ} (n : ℤ) [K.IsStrictlyLE n]
+private lemma _root_.Stacks.HomotopyCategory.exists_comp_ιTruncLE {K L : CochainComplex A ℤ} (n : ℤ) [K.IsStrictlyLE n]
     (φ : K ⟶ L) : ∃ ψ : K ⟶ L.truncLE n, ψ ≫ L.ιTruncLE n = φ :=
   ⟨inv (K.ιTruncLE n) ≫ CochainComplex.truncLEMap φ n, by
     rw [Category.assoc, CochainComplex.ιTruncLE_naturality, IsIso.inv_hom_id_assoc]⟩
@@ -529,7 +529,7 @@ private lemma exists_comp_ιTruncLE {K L : CochainComplex A ℤ} (n : ℤ) [K.Is
 /-- A morphism into a complex that is strictly `≥ n` factors through the canonical truncation
 `τ_{≥ n}` of its source ([Stacks, Tag 05RV]), the complex level analogue of
 `CategoryTheory.Triangulated.TStructure.descTruncGE`. -/
-private lemma exists_πTruncGE_comp {K L : CochainComplex A ℤ} (n : ℤ) [L.IsStrictlyGE n]
+private lemma _root_.Stacks.HomotopyCategory.exists_πTruncGE_comp {K L : CochainComplex A ℤ} (n : ℤ) [L.IsStrictlyGE n]
     (φ : K ⟶ L) : ∃ ψ : K.truncGE n ⟶ L, K.πTruncGE n ≫ ψ = φ :=
   ⟨CochainComplex.truncGEMap φ n ≫ inv (L.πTruncGE n), by
     rw [← Category.assoc, CochainComplex.πTruncGE_naturality, Category.assoc, IsIso.hom_inv_id,
@@ -539,18 +539,18 @@ private lemma exists_πTruncGE_comp {K L : CochainComplex A ℤ} (n : ℤ) [L.Is
 complex to an acyclic complex factors through an acyclic bounded above complex, namely through
 the canonical truncation `τ_{≤ n}` of the target. This is the mirror of Mathlib's
 `(HomotopyCategory.plus A).IsVerdierRightLocalizing (subcategoryAcyclic A)`. -/
-private lemma isVerdierLeftLocalizing_Kminus :
-    (Kminus A).IsVerdierLeftLocalizing (subcategoryAcyclic A) where
+private lemma _root_.Stacks.HomotopyCategory.isVerdierLeftLocalizing_Kminus :
+    (Stacks.HomotopyCategory.Kminus A).IsVerdierLeftLocalizing (subcategoryAcyclic A) where
   fac {K L} φ hK hL := by
     obtain ⟨K : CochainComplex _ _, rfl⟩ := quotient_obj_surjective K
     obtain ⟨L : CochainComplex _ _, rfl⟩ := quotient_obj_surjective L
-    obtain ⟨n, _⟩ := (strictMap_quotient_obj_iff' _ K).1 hK
+    obtain ⟨n, _⟩ := (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).1 hK
     obtain ⟨φ, rfl⟩ := (quotient _ _).map_surjective φ
     rw [quotient_obj_mem_subcategoryAcyclic_iff_acyclic] at hL
-    obtain ⟨ψ, hψ⟩ := exists_comp_ιTruncLE n φ
+    obtain ⟨ψ, hψ⟩ := Stacks.HomotopyCategory.exists_comp_ιTruncLE n φ
     exact ⟨(quotient _ _).obj (L.truncLE n), (quotient _ _).map ψ,
       (quotient _ _).map (L.ιTruncLE n),
-      (strictMap_quotient_obj_iff' _ _).2 ⟨n, inferInstance⟩,
+      (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ _).2 ⟨n, inferInstance⟩,
       (quotient_obj_mem_subcategoryAcyclic_iff_acyclic _).2 (hL.truncLE _),
       by rw [← Functor.map_comp, hψ]⟩
 
@@ -558,22 +558,22 @@ private lemma isVerdierLeftLocalizing_Kminus :
 morphism from an acyclic bounded above complex `K` to a bounded complex `L` which is strictly
 `≥ n` factors through the canonical truncation `τ_{≥ n}K`, which is acyclic, strictly `≥ n`, and
 still bounded above. -/
-private lemma isVerdierRightLocalizing_plus_inverseImage_Kminus :
-    ((plus A).inverseImage (Kminus A).ι).IsVerdierRightLocalizing
-      ((subcategoryAcyclic A).inverseImage (Kminus A).ι) where
+private lemma _root_.Stacks.HomotopyCategory.isVerdierRightLocalizing_plus_inverseImage_Kminus :
+    ((plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).IsVerdierRightLocalizing
+      ((subcategoryAcyclic A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι) where
   fac {X Y} f hX hY := by
     obtain ⟨X, hXm⟩ := X
     obtain ⟨Y, hYm⟩ := Y
     obtain ⟨K : CochainComplex _ _, rfl⟩ := quotient_obj_surjective X
     obtain ⟨L : CochainComplex _ _, rfl⟩ := quotient_obj_surjective Y
-    obtain ⟨m, _⟩ := (strictMap_quotient_obj_iff' _ K).1 hXm
+    obtain ⟨m, _⟩ := (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).1 hXm
     obtain ⟨n, _⟩ := (plus_quotient_obj_iff L).1 hY
     replace hX : subcategoryAcyclic A ((quotient A (ComplexShape.up ℤ)).obj K) := hX
     rw [quotient_obj_mem_subcategoryAcyclic_iff_acyclic] at hX
     obtain ⟨φ, hφ⟩ := (quotient A (ComplexShape.up ℤ)).map_surjective f.hom
-    obtain ⟨ψ, hψ⟩ := exists_πTruncGE_comp n φ
+    obtain ⟨ψ, hψ⟩ := Stacks.HomotopyCategory.exists_πTruncGE_comp n φ
     refine ⟨⟨(quotient _ _).obj (K.truncGE n),
-        (strictMap_quotient_obj_iff' _ _).2 ⟨m, inferInstance⟩⟩,
+        (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ _).2 ⟨m, inferInstance⟩⟩,
       ObjectProperty.homMk ((quotient _ _).map (K.πTruncGE n)),
       ObjectProperty.homMk ((quotient _ _).map ψ),
       (plus_quotient_obj_iff _).2 ⟨n, inferInstance⟩,
@@ -584,23 +584,23 @@ private lemma isVerdierRightLocalizing_plus_inverseImage_Kminus :
 
 /-- `Kᵇ(A)` is a triangulated subcategory of `K⁻(A)`: it is `Kᵇ(A) ≤ K⁻(A)`
 ([Stacks, Tag 05RQ]) seen inside `K⁻(A)`. -/
-private lemma isTriangulated_plus_inverseImage_Kminus [(Kminus A).IsTriangulated] :
-    ((plus A).inverseImage (Kminus A).ι).IsTriangulated := by
-  have := (isTriangulated_minus_bounded A).2
-  have h : (plus A).inverseImage (Kminus A).ι = (Kbounded A).inverseImage (Kminus A).ι := by
+private lemma _root_.Stacks.HomotopyCategory.isTriangulated_plus_inverseImage_Kminus [(Stacks.HomotopyCategory.Kminus A).IsTriangulated] :
+    ((plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).IsTriangulated := by
+  have := (Stacks.HomotopyCategory.isTriangulated_minus_bounded A).2
+  have h : (plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι = (Stacks.HomotopyCategory.Kbounded A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι := by
     ext X
-    exact ⟨fun hX ↦ (Kbounded_iff _).2 ⟨hX, X.property⟩, fun hX ↦ ((Kbounded_iff _).1 hX).1⟩
+    exact ⟨fun hX ↦ (Stacks.HomotopyCategory.Kbounded_iff _).2 ⟨hX, X.property⟩, fun hX ↦ ((Stacks.HomotopyCategory.Kbounded_iff _).1 hX).1⟩
   rw [h]
-  exact CategoryTheory.ObjectProperty.isTriangulated_inverseImage_ι _ _ Kbounded_le_Kminus
+  exact Stacks.CategoryTheory.ObjectProperty.isTriangulated_inverseImage_ι _ _ Stacks.HomotopyCategory.Kbounded_le_Kminus
 
 /-- `Kᵇ(A)` is the full subcategory of `K⁻(A)` on the bounded below objects. -/
-private def KboundedInKminusEquiv :
-    ((plus A).inverseImage (Kminus A).ι).FullSubcategory ≌ (Kbounded A).FullSubcategory where
+private def _root_.Stacks.HomotopyCategory.KboundedInKminusEquiv :
+    ((plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).FullSubcategory ≌ (Stacks.HomotopyCategory.Kbounded A).FullSubcategory where
   functor := ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ ObjectProperty.ι _)
-    (fun X ↦ (Kbounded_iff _).2 ⟨X.property, X.obj.property⟩)
+    (fun X ↦ (Stacks.HomotopyCategory.Kbounded_iff _).2 ⟨X.property, X.obj.property⟩)
   inverse := ObjectProperty.lift _
-    (ObjectProperty.lift _ (ObjectProperty.ι _) (fun Y ↦ ((Kbounded_iff _).1 Y.property).2))
-    (fun Y ↦ ((Kbounded_iff _).1 Y.property).1)
+    (ObjectProperty.lift _ (ObjectProperty.ι _) (fun Y ↦ ((Stacks.HomotopyCategory.Kbounded_iff _).1 Y.property).2))
+    (fun Y ↦ ((Stacks.HomotopyCategory.Kbounded_iff _).1 Y.property).1)
   unitIso := Iso.refl _
   counitIso := Iso.refl _
   functor_unitIso_comp := by cat_disch
@@ -612,7 +612,7 @@ variable [HasDerivedCategory.{w} A]
 /-- A lift of `DerivedCategory.Qh` to a full subcategory `Q` of `D(A)` is essentially surjective
 as soon as every object of `Q` is isomorphic to the image of a complex whose class in `K(A)`
 satisfies `P`. -/
-private lemma essSurj_lift {P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))}
+private lemma _root_.Stacks.HomotopyCategory.essSurj_lift {P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))}
     {Q : ObjectProperty (DerivedCategory A)} (hPQ : ∀ ⦃X⦄, P X → Q (DerivedCategory.Qh.obj X))
     (h : ∀ Y : Q.FullSubcategory, ∃ K : CochainComplex A ℤ,
       P ((quotient A (ComplexShape.up ℤ)).obj K) ∧
@@ -623,15 +623,15 @@ private lemma essSurj_lift {P : ObjectProperty (HomotopyCategory A (ComplexShape
     exact ⟨⟨_, hK⟩, ⟨Q.ι.preimageIso ((DerivedCategory.quotientCompQhIso A).app K ≪≫ e.symm)⟩⟩
 
 /-- The image under `Qh` of a bounded above complex lies in `D⁻(A)`. -/
-private lemma mem_minus_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)} (hX : Kminus A X) :
+private lemma _root_.Stacks.HomotopyCategory.mem_minus_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)} (hX : Stacks.HomotopyCategory.Kminus A X) :
     DerivedCategory.TStructure.t.minus (DerivedCategory.Qh.obj X) := by
   obtain ⟨K : CochainComplex _ _, rfl⟩ := quotient_obj_surjective X
-  obtain ⟨n, _⟩ := (strictMap_quotient_obj_iff' _ K).1 hX
+  obtain ⟨n, _⟩ := (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).1 hX
   exact ⟨n, DerivedCategory.TStructure.t.isLE_of_iso
     ((DerivedCategory.quotientCompQhIso A).symm.app K) n⟩
 
 /-- The image under `Qh` of a bounded below complex lies in `D⁺(A)`. -/
-private lemma mem_plus_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)} (hX : plus A X) :
+private lemma _root_.Stacks.HomotopyCategory.mem_plus_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)} (hX : plus A X) :
     DerivedCategory.TStructure.t.plus (DerivedCategory.Qh.obj X) := by
   obtain ⟨K : CochainComplex _ _, rfl⟩ := quotient_obj_surjective X
   obtain ⟨n, _⟩ := (plus_quotient_obj_iff K).1 hX
@@ -639,60 +639,60 @@ private lemma mem_plus_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)} (hX
     ((DerivedCategory.quotientCompQhIso A).symm.app K) n⟩
 
 /-- The image under `Qh` of a bounded complex lies in `Dᵇ(A)`. -/
-private lemma mem_bounded_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)}
-    (hX : Kbounded A X) :
+private lemma _root_.Stacks.HomotopyCategory.mem_bounded_Qh_obj {X : HomotopyCategory A (ComplexShape.up ℤ)}
+    (hX : Stacks.HomotopyCategory.Kbounded A X) :
     DerivedCategory.TStructure.t.bounded (DerivedCategory.Qh.obj X) :=
-  ⟨mem_plus_Qh_obj ((Kbounded_iff X).1 hX).1, mem_minus_Qh_obj ((Kbounded_iff X).1 hX).2⟩
+  ⟨Stacks.HomotopyCategory.mem_plus_Qh_obj ((Stacks.HomotopyCategory.Kbounded_iff X).1 hX).1, Stacks.HomotopyCategory.mem_minus_Qh_obj ((Stacks.HomotopyCategory.Kbounded_iff X).1 hX).2⟩
 
 /-- The functor `K⁻(A) ⥤ D⁻(A)` induced by `DerivedCategory.Qh`, the mirror of
 `DerivedCategory.Plus.Qh`. -/
-private noncomputable def QhMinus : (Kminus A).FullSubcategory ⥤ DerivedCategory.Minus A :=
-  DerivedCategory.TStructure.t.minus.lift ((Kminus A).ι ⋙ DerivedCategory.Qh)
-    (fun X ↦ mem_minus_Qh_obj X.property)
+private noncomputable def _root_.Stacks.HomotopyCategory.QhMinus : (Stacks.HomotopyCategory.Kminus A).FullSubcategory ⥤ DerivedCategory.Minus A :=
+  DerivedCategory.TStructure.t.minus.lift ((Stacks.HomotopyCategory.Kminus A).ι ⋙ DerivedCategory.Qh)
+    (fun X ↦ Stacks.HomotopyCategory.mem_minus_Qh_obj X.property)
 
 /-- The functor `K⁻(A) ⥤ D⁻(A)` is induced by `DerivedCategory.Qh`, the mirror of
 `DerivedCategory.Plus.QhCompιIsoιCompQh`. -/
-private noncomputable def QhMinusCompιIso :
-    QhMinus (A := A) ⋙ DerivedCategory.Minus.ι ≅ (Kminus A).ι ⋙ DerivedCategory.Qh := Iso.refl _
+private noncomputable def _root_.Stacks.HomotopyCategory.QhMinusCompιIso :
+    Stacks.HomotopyCategory.QhMinus (A := A) ⋙ DerivedCategory.Minus.ι ≅ (Stacks.HomotopyCategory.Kminus A).ι ⋙ DerivedCategory.Qh := Iso.refl _
 
-private instance essSurj_QhMinus : (QhMinus (A := A)).EssSurj :=
-  essSurj_lift (P := Kminus A) (Q := DerivedCategory.TStructure.t.minus)
-    (fun _ hX ↦ mem_minus_Qh_obj hX) (fun Y ↦ by
+private instance _root_.Stacks.HomotopyCategory.essSurj_QhMinus : (Stacks.HomotopyCategory.QhMinus (A := A)).EssSurj :=
+  Stacks.HomotopyCategory.essSurj_lift (P := Stacks.HomotopyCategory.Kminus A) (Q := DerivedCategory.TStructure.t.minus)
+    (fun _ hX ↦ Stacks.HomotopyCategory.mem_minus_Qh_obj hX) (fun Y ↦ by
       obtain ⟨n, hn⟩ := Y.property
       have : DerivedCategory.TStructure.t.IsLE Y.obj n := hn
       obtain ⟨K, _, ⟨e⟩⟩ := Y.obj.exists_iso_Q_obj_of_isLE n
-      exact ⟨K, (strictMap_quotient_obj_iff' _ K).2 ⟨n, inferInstance⟩, ⟨e⟩⟩)
+      exact ⟨K, (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).2 ⟨n, inferInstance⟩, ⟨e⟩⟩)
 
 /-- **Clause 2 of Stacks 05RW.** The functor `K⁻(A) ⥤ D⁻(A)` induced by `Qh` is a localization
 at the quasi-isomorphisms. -/
-private lemma isLocalization_QhMinus :
-    (QhMinus (A := A)).IsLocalization
-      ((quasiIso A (ComplexShape.up ℤ)).inverseImage (Kminus A).ι) := by
-  have := (isTriangulated_minus_bounded A).1
-  have := isVerdierLeftLocalizing_Kminus (A := A)
-  rw [quasiIso_inverseImage_eq_trW]
-  exact ((Kminus A).triangulatedLocalizerMorphism
-    (subcategoryAcyclic A)).isLocalization_of_isLocalizedFullyFaithful QhMinusCompιIso.symm
+private lemma _root_.Stacks.HomotopyCategory.isLocalization_QhMinus :
+    (Stacks.HomotopyCategory.QhMinus (A := A)).IsLocalization
+      ((quasiIso A (ComplexShape.up ℤ)).inverseImage (Stacks.HomotopyCategory.Kminus A).ι) := by
+  have := (Stacks.HomotopyCategory.isTriangulated_minus_bounded A).1
+  have := Stacks.HomotopyCategory.isVerdierLeftLocalizing_Kminus (A := A)
+  rw [Stacks.HomotopyCategory.quasiIso_inverseImage_eq_trW]
+  exact ((Stacks.HomotopyCategory.Kminus A).triangulatedLocalizerMorphism
+    (subcategoryAcyclic A)).isLocalization_of_isLocalizedFullyFaithful Stacks.HomotopyCategory.QhMinusCompιIso.symm
 
 /-- The functor `Kᵇ(A) ⥤ Dᵇ(A)` induced by `DerivedCategory.Qh`, the mirror of
 `DerivedCategory.Plus.Qh`. -/
-private noncomputable def QhBounded : (Kbounded A).FullSubcategory ⥤ DerivedCategory.Bounded A :=
-  DerivedCategory.TStructure.t.bounded.lift ((Kbounded A).ι ⋙ DerivedCategory.Qh)
-    (fun X ↦ mem_bounded_Qh_obj X.property)
+private noncomputable def _root_.Stacks.HomotopyCategory.QhBounded : (Stacks.HomotopyCategory.Kbounded A).FullSubcategory ⥤ DerivedCategory.Bounded A :=
+  DerivedCategory.TStructure.t.bounded.lift ((Stacks.HomotopyCategory.Kbounded A).ι ⋙ DerivedCategory.Qh)
+    (fun X ↦ Stacks.HomotopyCategory.mem_bounded_Qh_obj X.property)
 
 /-- The functor `Kᵇ(A) ⥤ Dᵇ(A)` is induced by `DerivedCategory.Qh`. -/
-private noncomputable def QhBoundedCompιIso :
-    QhBounded (A := A) ⋙ DerivedCategory.Bounded.ι ≅ (Kbounded A).ι ⋙ DerivedCategory.Qh :=
+private noncomputable def _root_.Stacks.HomotopyCategory.QhBoundedCompιIso :
+    Stacks.HomotopyCategory.QhBounded (A := A) ⋙ DerivedCategory.Bounded.ι ≅ (Stacks.HomotopyCategory.Kbounded A).ι ⋙ DerivedCategory.Qh :=
   Iso.refl _
 
-private instance essSurj_QhBounded : (QhBounded (A := A)).EssSurj :=
-  essSurj_lift (P := Kbounded A) (Q := DerivedCategory.TStructure.t.bounded)
-    (fun _ hX ↦ mem_bounded_Qh_obj hX) (fun Y ↦ by
+private instance _root_.Stacks.HomotopyCategory.essSurj_QhBounded : (Stacks.HomotopyCategory.QhBounded (A := A)).EssSurj :=
+  Stacks.HomotopyCategory.essSurj_lift (P := Stacks.HomotopyCategory.Kbounded A) (Q := DerivedCategory.TStructure.t.bounded)
+    (fun _ hX ↦ Stacks.HomotopyCategory.mem_bounded_Qh_obj hX) (fun Y ↦ by
       obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := Y.property
       have : DerivedCategory.TStructure.t.IsGE Y.obj a := ha
       have : DerivedCategory.TStructure.t.IsLE Y.obj b := hb
       obtain ⟨K, _, _, ⟨e⟩⟩ := Y.obj.exists_iso_Q_obj_of_isGE_of_isLE a b
-      exact ⟨K, (strictMap_quotient_obj_iff' _ K).2 ⟨⟨a, inferInstance⟩, ⟨b, inferInstance⟩⟩, ⟨e⟩⟩)
+      exact ⟨K, (Stacks.HomotopyCategory.strictMap_quotient_obj_iff' _ K).2 ⟨⟨a, inferInstance⟩, ⟨b, inferInstance⟩⟩, ⟨e⟩⟩)
 
 /-- **Clause 3 of Stacks 05RW.** The functor `Kᵇ(A) ⥤ Dᵇ(A)` induced by `Qh` is a localization
 at the quasi-isomorphisms.
@@ -701,31 +701,31 @@ The source deduces this from the bounded above case: it suffices that
 `Qisᵇ(A)⁻¹Kᵇ(A) ⥤ Qis⁻(A)⁻¹K⁻(A)` be fully faithful, and the argument given for `K⁺(A)` applies
 to complexes that are already bounded above. That argument is Verdier's criterion for the
 bounded objects inside the ambient category `K⁻(A)`. -/
-private lemma isLocalization_QhBounded :
-    (QhBounded (A := A)).IsLocalization
-      ((quasiIso A (ComplexShape.up ℤ)).inverseImage (Kbounded A).ι) := by
-  have := (isTriangulated_minus_bounded A).1
-  have := isTriangulated_plus_inverseImage_Kminus (A := A)
-  have := isVerdierRightLocalizing_plus_inverseImage_Kminus (A := A)
-  have := isLocalization_QhMinus (A := A)
-  have h₂ := isLocalization_trW_inverseImage (Kminus A) (QhMinus (A := A))
-  have h₁ : (KboundedInKminusEquiv.functor ⋙ QhBounded (A := A)).IsLocalization
-      (((subcategoryAcyclic A).inverseImage (Kminus A).ι).inverseImage
-        ((plus A).inverseImage (Kminus A).ι).ι).trW :=
+private lemma _root_.Stacks.HomotopyCategory.isLocalization_QhBounded :
+    (Stacks.HomotopyCategory.QhBounded (A := A)).IsLocalization
+      ((quasiIso A (ComplexShape.up ℤ)).inverseImage (Stacks.HomotopyCategory.Kbounded A).ι) := by
+  have := (Stacks.HomotopyCategory.isTriangulated_minus_bounded A).1
+  have := Stacks.HomotopyCategory.isTriangulated_plus_inverseImage_Kminus (A := A)
+  have := Stacks.HomotopyCategory.isVerdierRightLocalizing_plus_inverseImage_Kminus (A := A)
+  have := Stacks.HomotopyCategory.isLocalization_QhMinus (A := A)
+  have h₂ := Stacks.HomotopyCategory.isLocalization_trW_inverseImage (Stacks.HomotopyCategory.Kminus A) (Stacks.HomotopyCategory.QhMinus (A := A))
+  have h₁ : (Stacks.HomotopyCategory.KboundedInKminusEquiv.functor ⋙ Stacks.HomotopyCategory.QhBounded (A := A)).IsLocalization
+      (((subcategoryAcyclic A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).inverseImage
+        ((plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).ι).trW :=
     (ObjectProperty.triangulatedLocalizerMorphism _ _).isLocalization_of_isLocalizedFullyFaithful
-      (L₂ := QhMinus) (F := ObjectProperty.ιOfLE (fun _ hX ↦ hX.2)) (Iso.refl _)
+      (L₂ := Stacks.HomotopyCategory.QhMinus) (F := ObjectProperty.ιOfLE (fun _ hX ↦ hX.2)) (Iso.refl _)
   refine Functor.IsLocalization.of_equivalence_source
-    (KboundedInKminusEquiv.functor ⋙ QhBounded (A := A))
-    (((subcategoryAcyclic A).inverseImage (Kminus A).ι).inverseImage
-      ((plus A).inverseImage (Kminus A).ι).ι).trW
-    _ _ KboundedInKminusEquiv ?_ ?_ (Iso.refl _)
+    (Stacks.HomotopyCategory.KboundedInKminusEquiv.functor ⋙ Stacks.HomotopyCategory.QhBounded (A := A))
+    (((subcategoryAcyclic A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).inverseImage
+      ((plus A).inverseImage (Stacks.HomotopyCategory.Kminus A).ι).ι).trW
+    _ _ Stacks.HomotopyCategory.KboundedInKminusEquiv ?_ ?_ (Iso.refl _)
   · intro X Y f hf
     rw [ObjectProperty.inverseImage_trW_iff, ObjectProperty.inverseImage_trW_iff,
       ← quasiIso_eq_trW_subcategoryAcyclic] at hf
     exact MorphismProperty.le_isoClosure _ _ hf
   · intro X Y f hf
     rw [MorphismProperty.inverseImage_iff] at hf
-    have h : IsIso (DerivedCategory.Bounded.ι.map ((QhBounded (A := A)).map f)) :=
+    have h : IsIso (DerivedCategory.Bounded.ι.map ((Stacks.HomotopyCategory.QhBounded (A := A)).map f)) :=
       Localization.inverts DerivedCategory.Qh
         (quasiIso A (ComplexShape.up ℤ)) _ hf
     exact isIso_of_reflects_iso _ DerivedCategory.Bounded.ι
@@ -742,14 +742,14 @@ and the kernel of any localization `L` of `P` at `Qis_P` is `Ac_P`. Moreover:
 2. the functor `K⁻(A) ⥤ D⁻(A)` induced by `Qh` is a localization at `Qis⁻(A)`;
 3. the functor `Kᵇ(A) ⥤ Dᵇ(A)` induced by `Qh` is a localization at `Qisᵇ(A)`. -/
 @[stacks 05RW]
-public theorem isSaturated_subcategoryAcyclic_inverseImage_and_quasiIso_and_isLocalization :
+public theorem _root_.Stacks.HomotopyCategory.isSaturated_subcategoryAcyclic_inverseImage_and_quasiIso_and_isLocalization :
     (∀ (P : ObjectProperty (HomotopyCategory A (ComplexShape.up ℤ))) [P.IsTriangulated]
         (L : P.FullSubcategory ⥤ D)
         [L.IsLocalization ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι)],
       (((HomotopyCategory.subcategoryAcyclic A).inverseImage P.ι).IsClosedUnderIsomorphisms ∧
           ((HomotopyCategory.subcategoryAcyclic A).inverseImage P.ι).IsTriangulated ∧
-          ((HomotopyCategory.subcategoryAcyclic A).inverseImage P.ι).IsSaturated) ∧
-        (((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι).IsSaturated ∧
+          (Stacks.CategoryTheory.ObjectProperty.IsSaturated ((HomotopyCategory.subcategoryAcyclic A).inverseImage P.ι))) ∧
+        ((Stacks.CategoryTheory.MorphismProperty.IsSaturated ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).inverseImage P.ι)) ∧
           ((HomotopyCategory.quasiIso A
             (ComplexShape.up ℤ)).inverseImage P.ι).IsCompatibleWithTriangulation ∧
           ((HomotopyCategory.subcategoryAcyclic A).inverseImage P.ι).trW =
@@ -774,9 +774,9 @@ public theorem isSaturated_subcategoryAcyclic_inverseImage_and_quasiIso_and_isLo
         F.IsLocalization ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).inverseImage
           ((CochainComplex.plus A ⊓ CochainComplex.minus A).strictMap
             (HomotopyCategory.quotient A (ComplexShape.up ℤ))).ι)) :=
-  ⟨fun P _ L _ ↦ isSaturated_and_kernel_eq P L, inferInstance,
-    ⟨QhMinus, ⟨QhMinusCompιIso⟩, isLocalization_QhMinus⟩,
-    ⟨QhBounded, ⟨QhBoundedCompιIso⟩, isLocalization_QhBounded⟩⟩
+  ⟨fun P _ L _ ↦ Stacks.HomotopyCategory.isSaturated_and_kernel_eq P L, inferInstance,
+    ⟨Stacks.HomotopyCategory.QhMinus, ⟨Stacks.HomotopyCategory.QhMinusCompιIso⟩, Stacks.HomotopyCategory.isLocalization_QhMinus⟩,
+    ⟨Stacks.HomotopyCategory.QhBounded, ⟨Stacks.HomotopyCategory.QhBoundedCompιIso⟩, Stacks.HomotopyCategory.isLocalization_QhBounded⟩⟩
 
 end
 
@@ -798,7 +798,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 subcategory `DerivedCategory.Plus C` of `D(A)` on the object property `plus` of the canonical
 t-structure, are exactly the `X` with `H^n(X) = 0` for all `n ≪ 0`. -/
 @[stacks 05RU "Ob(D^+(A)) = {X | H^n(X) = 0 for all n ≪ 0}", sga "6 I 1.1.5" "D^+ degree condition"]
-public theorem plus_iff (X : DerivedCategory C) :
+public theorem _root_.Stacks.DerivedCategory.plus_iff (X : DerivedCategory C) :
     (TStructure.t (C := C)).plus X ↔
       ∃ N : ℤ, ∀ n ≤ N, IsZero ((homologyFunctor C n).obj X) :=
   ⟨fun ⟨m, hm⟩ => ⟨m - 1, fun n hn => (isGE_iff X m).1 hm n (by omega)⟩,
@@ -808,7 +808,7 @@ public theorem plus_iff (X : DerivedCategory C) :
 subcategory `DerivedCategory.Minus C` of `D(A)` on the object property `minus` of the canonical
 t-structure, are exactly the `X` with `H^n(X) = 0` for all `n ≫ 0`. -/
 @[stacks 05RU "Ob(D^-(A)) = {X | H^n(X) = 0 for all n ≫ 0}", sga "6 I 1.1.5" "D^- degree condition"]
-public theorem minus_iff (X : DerivedCategory C) :
+public theorem _root_.Stacks.DerivedCategory.minus_iff (X : DerivedCategory C) :
     (TStructure.t (C := C)).minus X ↔
       ∃ N : ℤ, ∀ n, N ≤ n → IsZero ((homologyFunctor C n).obj X) :=
   ⟨fun ⟨m, hm⟩ => ⟨m + 1, fun n hn => (isLE_iff X m).1 hm n (by omega)⟩,
@@ -820,10 +820,10 @@ t-structure, are exactly the `X` with `H^n(X) = 0` for all `|n| ≫ 0`: a single
 source's condition, against the two unrelated bounds of `bounded = plus ⊓ minus`. -/
 @[stacks 05RU "Ob(D^b(A)) = {X | H^n(X) = 0 for all |n| ≫ 0}",
   sga "6 I 1.1.5" "D^b degree condition"]
-public theorem bounded_iff (X : DerivedCategory C) :
+public theorem _root_.Stacks.DerivedCategory.bounded_iff (X : DerivedCategory C) :
     (TStructure.t (C := C)).bounded X ↔
       ∃ N : ℤ, ∀ n, N ≤ |n| → IsZero ((homologyFunctor C n).obj X) := by
-  rw [TStructure.bounded, ObjectProperty.prop_inf_iff, plus_iff, minus_iff]
+  rw [TStructure.bounded, ObjectProperty.prop_inf_iff, Stacks.DerivedCategory.plus_iff, Stacks.DerivedCategory.minus_iff]
   constructor
   · rintro ⟨⟨N₁, h₁⟩, ⟨N₂, h₂⟩⟩
     refine ⟨max (-N₁) N₂, fun n hn => ?_⟩

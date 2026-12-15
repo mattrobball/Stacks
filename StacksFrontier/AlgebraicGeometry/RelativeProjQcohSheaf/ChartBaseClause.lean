@@ -50,7 +50,7 @@ values, where no `GradedRing` instance occurs.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj)
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -62,7 +62,7 @@ namespace AlgebraicGeometry.Proj
 /-- The structure morphism `Proj A ⟶ Spec A_0`, followed by the spectrum of a ring map out of a
 fixed ring, transported along an identification of the graded ring; the two degree-zero ring
 maps `p`, `q` are compared through their values. -/
-theorem toSpecZero_comp_specMap_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.toSpecZero_comp_specMap_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
     [cr₁ : CommRing R₁] [cr₂ : CommRing R₂] [sl₁ : SetLike σ₁ R₁] [sl₂ : SetLike σ₂ R₂]
     [AddSubgroupClass σ₁ R₁] [AddSubgroupClass σ₂ R₂]
     (𝒜 : ℕ → σ₁) (ℬ : ℕ → σ₂) [i : GradedRing 𝒜] [j : GradedRing ℬ]
@@ -78,7 +78,7 @@ theorem toSpecZero_comp_specMap_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u
   obtain rfl := eq_of_heq hcr
   obtain rfl := eq_of_heq hsl
   obtain rfl := eq_of_heq h𝒜
-  obtain rfl := AlgebraicGeometry.Proj.gradedRing_eq i j
+  obtain rfl := Stacks.AlgebraicGeometry.Proj.gradedRing_eq i j
   obtain rfl : p = q :=
     CommRingCat.hom_ext (RingHom.ext fun w => Subtype.ext (eq_of_heq (hpq w)))
   simp

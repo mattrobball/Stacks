@@ -53,13 +53,15 @@ of such sheaves a finite amount of geometric data, which can be moved along a li
 * [Stacks Project, Tag 093C](https://stacks.math.columbia.edu/tag/093C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Smul
 
@@ -106,7 +108,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (R : Type ma
 /-- The free module sheaf `Λ_U` on the sheafified representable `h_U^#`, as a functor of `U`. -/
 @[sga "4 II 6.8" "special case"]
 abbrev freeModuleSheaf : C ⥤ Sheaf J (ModuleCat.{max u v} R) :=
-  sheafifiedYoneda J ⋙ composeAndSheafify J (ModuleCat.free R)
+  sheafifiedYoneda J ⋙ CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)
 
 /-- The tautological section of `Λ_U` over `U`: the section that the identity of `Λ_U` is under
 `CategoryTheory.Sheaf.freeSectionEquiv`. -/
@@ -119,8 +121,8 @@ lemma freeSectionEquiv_eq_app (U : C) (F : Sheaf J (ModuleCat.{max u v} R))
     (h : (freeModuleSheaf J R).obj U ⟶ F) :
     freeSectionEquiv J R U F h = h.hom.app (op U) (freeTautologicalSection J R U) := by
   conv_lhs => rw [← Category.id_comp h]
-  change sectionEquiv J ((adjunction J (ModuleCat.adj R)).homEquiv _ F (𝟙 _ ≫ h)) = _
-  rw [(adjunction J (ModuleCat.adj R)).homEquiv_naturality_right, sectionEquiv_comp]
+  change sectionEquiv J ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv _ F (𝟙 _ ≫ h)) = _
+  rw [(CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv_naturality_right, sectionEquiv_comp]
   rfl
 
 /-- `CategoryTheory.Sheaf.freeSectionEquiv` is natural in the object of the site: precomposing with
@@ -129,9 +131,9 @@ lemma freeSectionEquiv_map_comp {U V : C} (g : V ⟶ U) (F : Sheaf J (ModuleCat.
     (h : (freeModuleSheaf J R).obj U ⟶ F) :
     freeSectionEquiv J R V F ((freeModuleSheaf J R).map g ≫ h) =
       F.obj.map g.op (freeSectionEquiv J R U F h) := by
-  change sectionEquiv J ((adjunction J (ModuleCat.adj R)).homEquiv _ F
-    ((composeAndSheafify J (ModuleCat.free R)).map ((sheafifiedYoneda J).map g) ≫ h)) = _
-  rw [(adjunction J (ModuleCat.adj R)).homEquiv_naturality_left, sectionEquiv_map_comp]
+  change sectionEquiv J ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv _ F
+    ((CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).map ((sheafifiedYoneda J).map g) ≫ h)) = _
+  rw [(CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv_naturality_left, sectionEquiv_map_comp]
   rfl
 
 /-- The tautological section of `Λ_U` is the image under sheafification of the generator
@@ -140,9 +142,9 @@ lemma freeSectionEquiv_id (U : C) :
     freeTautologicalSection J R U =
       (toSheafify J (((sheafifiedYoneda J).obj U).obj ⋙ ModuleCat.free R)).app (op U)
         (ModuleCat.freeMk (tautologicalSection J U)) := by
-  change sectionEquiv J ((adjunction J (ModuleCat.adj R)).homEquiv _ _ (𝟙 _)) = _
-  rw [Adjunction.homEquiv_id, ← Category.id_comp ((adjunction J (ModuleCat.adj R)).unit.app _),
-    sectionEquiv_comp, adjunction_unit_app_hom]
+  change sectionEquiv J ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv _ _ (𝟙 _)) = _
+  rw [Adjunction.homEquiv_id, ← Category.id_comp ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).unit.app _),
+    sectionEquiv_comp, CategoryTheory.Sheaf.adjunction_unit_app_hom]
   rfl
 
 /-- The sieve of the morphisms `g : W ⟶ V` along which a section `x` of `Λ_U` over `V` restricts
@@ -353,7 +355,7 @@ def freeModuleSheafCompSheafPullbackIso :
       (composeAndSheafifyFreeSheafPullbackIso J R K π) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (sheafifiedYonedaCompSheafPullbackIso π J K)
-      (composeAndSheafify K (ModuleCat.free R)) ≪≫
+      (CategoryTheory.Sheaf.composeAndSheafify K (ModuleCat.free R)) ≪≫
     Functor.associator _ _ _
 
 omit [HasWeakSheafify J (ModuleCat.{max u v} R)] [HasWeakSheafify K (ModuleCat.{max u v} R)]
@@ -402,3 +404,4 @@ end Pullback
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -145,7 +145,7 @@ from the morphisms out of `Pt` to the families of morphisms out of the `E i`.
 Injectivity is `CategoryTheory.Limits.Cofan.IsColimit.hom_ext` and surjectivity is
 `CategoryTheory.Limits.Cofan.IsColimit.desc`; Mathlib states both but not the bijection. -/
 @[sga "4 Vbis 1.2.10.1" "special case"]
-theorem bijective_cofanInj_comp {D : Type u} [Category.{v} D] {I : Type w} {E : I → D} {Pt : D}
+theorem _root_.Stacks.CategoryTheory.Limits.bijective_cofanInj_comp {D : Type u} [Category.{v} D] {I : Type w} {E : I → D} {Pt : D}
     (ιs : ∀ i, E i ⟶ Pt) (hPt : IsColimit (Cofan.mk Pt ιs)) (W : D) :
     Function.Bijective (fun α : Pt ⟶ W => fun i => ιs i ≫ α) :=
   ⟨fun _ _ h => Cofan.IsColimit.hom_ext hPt _ _ (fun i => congrFun h i),
@@ -155,7 +155,7 @@ end CategoryTheory.Limits
 
 namespace Stacks.SheafOfModules
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 section UliftUnit
 
@@ -279,8 +279,8 @@ namespace AlgebraicGeometry.Space
 
 section Product
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- **Being cartesian on affine charts passes to a finite product.**  Let `G : I → Modules` be a
 family of `𝒪_F`-modules on an algebraic space, indexed by a *finite* type, let `H` be an
@@ -315,46 +315,46 @@ where Mathlib's `SheafOfModules.free` lives, and both for an *arbitrary* index t
 coproduct of copies of `𝒪_F` needs no finiteness, it is the Hom *out of* one that does).  A
 finite direct sum is a finite product, so the lemma below also covers the finite case of
 clause (1) of Stacks 03M1: the family `G` is not required to be constant. -/
-theorem isCartesianOnAffineCharts_of_bijective_pi {I : Type w} [Finite I]
-    {G : I → Modules.{u, m} B S hS F hF} {H : Modules.{u, m} B S hS F hF} (π : ∀ i, H ⟶ G i)
-    (hπ : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_bijective_pi {I : Type w} [Finite I]
+    {G : I → Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} {H : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (π : ∀ i, H ⟶ G i)
+    (hπ : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
         Function.Bijective
           (fun x : H.val.obj (op U) => fun i => (π i).val.app (op U) x))
-    (hG : ∀ i, IsCartesianOnAffineCharts (G i)) :
-    IsCartesianOnAffineCharts H := by
+    (hG : ∀ i, Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (G i)) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts H := by
   classical
   intro U V hU hV f
   let _ := Fintype.ofFinite I
-  let _ := chartAlgebra (hF := hF) f
-  let θ : (H.val.obj (op U) : Type m) →ₗ[chartRing B S hS F hF U]
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) f
+  let θ : (H.val.obj (op U) : Type m) →ₗ[Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U]
       (∀ i, (G i).val.obj (op U)) :=
     LinearMap.pi fun i => ((π i).val.app (op U)).hom
-  have hpi : Function.Bijective (fun (ww : ∀ i, TensorProduct (chartRing B S hS F hF U)
-      (chartRing B S hS F hF V) ((G i).val.obj (op U))) =>
-      fun i => sectionsBaseChange (G i) f (ww i)) :=
+  have hpi : Function.Bijective (fun (ww : ∀ i, TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) ((G i).val.obj (op U))) =>
+      fun i => Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f (ww i)) :=
     (Equiv.piCongrRight fun i : I => Equiv.ofBijective _ (hG i U V hU hV f)).bijective
-  have hlt : Function.Bijective (LinearMap.lTensor (chartRing B S hS F hF V) θ) :=
-    bijective_lTensor_of_bijective _ θ (hπ U hU)
-  have hpr : Function.Bijective (TensorProduct.piRight (chartRing B S hS F hF U)
-      (chartRing B S hS F hF V) (chartRing B S hS F hF V)
+  have hlt : Function.Bijective (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) θ) :=
+    Stacks.AlgebraicGeometry.Space.bijective_lTensor_of_bijective _ θ (hπ U hU)
+  have hpr : Function.Bijective (TensorProduct.piRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
       (fun i : I => ((G i).val.obj (op U) : Type m))) :=
     (TensorProduct.piRight _ _ _ _).toEquiv.bijective
-  have key : ∀ z : TensorProduct (chartRing B S hS F hF U) (chartRing B S hS F hF V)
+  have key : ∀ z : TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
       (H.val.obj (op U)),
-      (fun i => (π i).val.app (op V) (sectionsBaseChange H f z)) =
-        (fun i => sectionsBaseChange (G i) f
-          (TensorProduct.piRight (chartRing B S hS F hF U) (chartRing B S hS F hF V)
-            (chartRing B S hS F hF V) (fun i : I => ((G i).val.obj (op U) : Type m))
-            (LinearMap.lTensor (chartRing B S hS F hF V) θ z) i)) := by
+      (fun i => (π i).val.app (op V) (Stacks.AlgebraicGeometry.Space.sectionsBaseChange H f z)) =
+        (fun i => Stacks.AlgebraicGeometry.Space.sectionsBaseChange (G i) f
+          (TensorProduct.piRight (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V)
+            (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) (fun i : I => ((G i).val.obj (op U) : Type m))
+            (LinearMap.lTensor (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V) θ z) i)) := by
     intro z
     funext i
-    rw [app_sectionsBaseChange (π i) f z]
+    rw [Stacks.AlgebraicGeometry.Space.app_sectionsBaseChange (π i) f z]
     congr 1
     induction z using TensorProduct.inductionOn with
     | tmul b x => rfl
     | add z z' hz hz' => rw [map_add, map_add, map_add, Pi.add_apply, hz, hz']
-  refine ((hπ V hV).of_comp_iff' (sectionsBaseChange H f)).1 ?_
+  refine ((hπ V hV).of_comp_iff' (Stacks.AlgebraicGeometry.Space.sectionsBaseChange H f)).1 ?_
   convert hpi.comp (hpr.comp hlt) using 1
   exact funext key
 
@@ -362,8 +362,8 @@ end Product
 
 section FreeBaseCase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **The structure sheaf of an algebraic space as an `𝒪_F`-module in the module universe in
 which presentations are taken.**  A global presentation in the sense of
@@ -376,10 +376,10 @@ It is an `abbrev`, hence reducible, deliberately: the statements below must be i
 with the spelled-out `SheafOfModules.uliftForPresentation (SheafOfModules.unit …)` that
 `SheafOfModules.HasGlobalPresentation` uses, and the `rfl` of
 `Stacks.SheafOfModules.uliftUnitOverHomEquiv_symm_app` is checked through it. -/
-noncomputable abbrev smallEtaleUliftUnit : Modules.{u, max (u + 1) m} B S hS F hF :=
-  SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) m}
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF :=
+  Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) m}
     (SheafOfModules.unit
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
 
 variable {B S hS F hF}
 
@@ -394,11 +394,11 @@ morphism for easy reasons.  Linearity over `𝒪_F(U)` is the commutativity of t
 since scalar multiplication on the internal Hom is postcomposition with multiplication on the
 target (Stacks 03EM).  Naturality is the restriction law of `N`, and no transport appears because
 `CategoryTheory.Over.map` leaves the left leg of a slice object unchanged. -/
-noncomputable def smallEtaleUnitCoeval (N : Modules.{u, max (u + 1) m} B S hS F hF) :
-    N ⟶ smallEtaleInternalHom B S hS F hF (smallEtaleUliftUnit.{u, m} B S hS F hF) N where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoeval (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) :
+    N ⟶ Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N where
   val := PresheafOfModules.Hom.mk
     (fun X => ConcreteCategory.ofHom (C := ModuleCat
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.obj X))
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj.obj X))
       { toFun := fun x =>
           (Stacks.SheafOfModules.uliftUnitOverHomEquiv.{u + 1, u, u, max (u + 1) m}
             N X.unop).symm x
@@ -412,7 +412,7 @@ noncomputable def smallEtaleUnitCoeval (N : Modules.{u, max (u + 1) m} B S hS F 
           refine PresheafOfModules.hom_ext fun Z => ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
           rw [Stacks.SheafOfModules.uliftUnitOverHomEquiv_symm_app,
             PresheafOfModules.map_smul]
-          exact (multEndo_smul_comm (smallEtaleRingedSite B S hS F hF).O.obj N.val X.unop a Z
+          exact (Stacks.multEndo_smul_comm (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O.obj N.val X.unop a Z
             (ULift.down y) (N.val.map Z.unop.hom.op x)).symm })
     (by
       intro X Y g
@@ -421,7 +421,7 @@ noncomputable def smallEtaleUnitCoeval (N : Modules.{u, max (u + 1) m} B S hS F 
       intro x
       change (Stacks.SheafOfModules.uliftUnitOverHomEquiv.{u + 1, u, u, max (u + 1) m}
           N Y.unop).symm (N.val.map g x) =
-        (smallEtaleInternalHom B S hS F hF (smallEtaleUliftUnit.{u, m} B S hS F hF) N).val.map g
+        (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N).val.map g
           ((Stacks.SheafOfModules.uliftUnitOverHomEquiv.{u + 1, u, u, max (u + 1) m}
             N X.unop).symm x)
       apply PresheafOfModules.hom_ext
@@ -440,16 +440,16 @@ noncomputable def smallEtaleUnitCoeval (N : Modules.{u, max (u + 1) m} B S hS F 
           (N.val.map g x) Z y).trans
         ((congrArg (fun z : (N.val.obj (op Z.unop.left) : Type (max (u + 1) m)) =>
             (ULift.down y :
-              ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.obj
+              ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).obj.obj
                 (op Z.unop.left) : Type u)) • z) H).trans
           (Stacks.SheafOfModules.uliftUnitOverHomEquiv_symm_app N X.unop x
             ((Over.map g.unop).op.obj Z) y).symm))
 
 /-- `AlgebraicGeometry.Space.smallEtaleUnitCoeval` is an isomorphism on the sections over every
 étale chart, being the inverse of `Stacks.SheafOfModules.uliftUnitOverHomEquiv` there. -/
-theorem isIso_smallEtaleUnitCoeval_val_app (N : Modules.{u, max (u + 1) m} B S hS F hF)
-    (X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ) :
-    IsIso ((smallEtaleUnitCoeval N).val.app X) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleUnitCoeval_val_app (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF)
+    (X : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).Cᵒᵖ) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoeval N).val.app X) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   exact (Stacks.SheafOfModules.uliftUnitOverHomEquiv.{u + 1, u, u, max (u + 1) m}
     N X.unop).symm.bijective
@@ -459,22 +459,22 @@ algebraic space is the module itself, by
 `AlgebraicGeometry.Space.smallEtaleUnitCoeval`, which is an isomorphism because it is one on the
 sections over every étale chart and the forgetful functor to presheaves of modules is fully
 faithful. -/
-noncomputable def smallEtaleUnitCoevalIso (N : Modules.{u, max (u + 1) m} B S hS F hF) :
-    N ≅ smallEtaleInternalHom B S hS F hF (smallEtaleUliftUnit.{u, m} B S hS F hF) N :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoevalIso (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) :
+    N ≅ Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk
-      (fun X => @asIso _ _ _ _ ((smallEtaleUnitCoeval N).val.app X)
-        (isIso_smallEtaleUnitCoeval_val_app N X))
-      (fun {_X _Y} g => (smallEtaleUnitCoeval N).val.naturality g))
+      (fun X => @asIso _ _ _ _ ((Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoeval N).val.app X)
+        (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleUnitCoeval_val_app N X))
+      (fun {_X _Y} g => (Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoeval N).val.naturality g))
 
 /-- **The base case of Stacks 03M1(6) for one copy of the structure sheaf.**  If an `𝒪_F`-module
 `N` is cartesian on affine charts then so is `𝓗om_{𝒪_F}(𝒪_F, N)`, the two being isomorphic by
 `AlgebraicGeometry.Space.smallEtaleUnitCoevalIso`. -/
-theorem isCartesianOnAffineCharts_smallEtaleInternalHom_unit
-    (N : Modules.{u, max (u + 1) m} B S hS F hF) (hN : IsCartesianOnAffineCharts N) :
-    IsCartesianOnAffineCharts
-      (smallEtaleInternalHom B S hS F hF (smallEtaleUliftUnit.{u, m} B S hS F hF) N) :=
-  IsCartesianOnAffineCharts.of_iso (smallEtaleUnitCoevalIso N) hN
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_unit
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N) :=
+  Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts.of_iso (Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoevalIso N) hN
 
 /-- **Over every étale chart, the sections of the internal Hom out of a coproduct of copies of
 the structure sheaf are the product of the sections of the internal Homs out of the summands.**
@@ -493,32 +493,32 @@ written `Fin n` rather than an arbitrary type, because the colimit has to be pre
 *shape* universe of `Discrete (Fin n)`, which is where
 `CategoryTheory.Limits.preservesColimitsOfSize_shrink` applies below. -/
 @[sga "4 IV 12.2" "Hom_A(−, special case"]
-theorem bijective_smallEtaleInternalHomMapLeft_pi_app {n : ℕ}
-    {P : Modules.{u, max (u + 1) m} B S hS F hF}
-    (ι : ∀ _ : Fin n, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
-    (hP : IsColimit (Cofan.mk P ι)) (N : Modules.{u, max (u + 1) m} B S hS F hF)
-    (U : (smallEtaleRingedSite B S hS F hF).C) :
-    Function.Bijective (fun α : (smallEtaleInternalHom B S hS F hF P N).val.obj (op U) =>
-      fun i => (smallEtaleInternalHomMapLeft B S hS F hF (ι i) N).val.app (op U) α) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_smallEtaleInternalHomMapLeft_pi_app {n : ℕ}
+    {P : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (ι : ∀ _ : Fin n, Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
+    (hP : IsColimit (Cofan.mk P ι)) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF)
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    Function.Bijective (fun α : (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF P N).val.obj (op U) =>
+      fun i => (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomMapLeft B S hS F hF (ι i) N).val.app (op U) α) := by
   have hpc : PreservesColimitsOfSize.{max (u + 1) m, max (u + 1) m}
       (SheafOfModules.overFunctor.{max (u + 1) m}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) U) :=
     Stacks.SheafOfModules.overFunctor_preservesColimits _ U
   have _ : PreservesColimitsOfSize.{0, 0}
       (SheafOfModules.overFunctor.{max (u + 1) m}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U) :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) U) :=
     preservesColimitsOfSize_shrink _
   have hcol : IsColimit (Cofan.mk ((SheafOfModules.overFunctor.{max (u + 1) m}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U).obj P)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) U).obj P)
       (fun i => (SheafOfModules.overFunctor.{max (u + 1) m}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)
         U).map (ι i))) :=
     Cofan.isColimitMapCoconeEquiv _ _ (Cofan.mk P ι) (isColimitOfPreserves _ hP)
-  have hcofan := bijective_cofanInj_comp
+  have hcofan := Stacks.CategoryTheory.Limits.bijective_cofanInj_comp
     (fun i => (SheafOfModules.overFunctor.{max (u + 1) m}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) U).map (ι i))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) U).map (ι i))
     hcol (N.over U)
-  have hv : ∀ A : Modules.{u, max (u + 1) m} B S hS F hF,
+  have hv : ∀ A : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF,
       Function.Bijective (fun β : A.over U ⟶ N.over U => β.val) := fun _ =>
     ⟨fun _ _ h => SheafOfModules.Hom.ext h, fun γ => ⟨⟨γ⟩, rfl⟩⟩
   exact (Function.Bijective.of_comp_iff _ (hv P)).1
@@ -540,15 +540,15 @@ This is where the finite-presentation hypothesis of Stacks 03M1(6) enters, and i
 here: the index `Fin n` is finite, and
 `AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_bijective_pi` is false for an infinite
 index type. -/
-theorem isCartesianOnAffineCharts_smallEtaleInternalHom_free {n : ℕ}
-    {P N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (ι : ∀ _ : Fin n, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
-    (hP : IsColimit (Cofan.mk P ι)) (hN : IsCartesianOnAffineCharts N) :
-    IsCartesianOnAffineCharts (smallEtaleInternalHom B S hS F hF P N) :=
-  isCartesianOnAffineCharts_of_bijective_pi
-    (fun i => smallEtaleInternalHomMapLeft B S hS F hF (ι i) N)
-    (fun U _ => bijective_smallEtaleInternalHomMapLeft_pi_app ι hP N U)
-    (fun _ => isCartesianOnAffineCharts_smallEtaleInternalHom_unit N hN)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_free {n : ℕ}
+    {P N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (ι : ∀ _ : Fin n, Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
+    (hP : IsColimit (Cofan.mk P ι)) (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N) :
+    Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF P N) :=
+  Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_bijective_pi
+    (fun i => Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomMapLeft B S hS F hF (ι i) N)
+    (fun U _ => Stacks.AlgebraicGeometry.Space.bijective_smallEtaleInternalHomMapLeft_pi_app ι hP N U)
+    (fun _ => Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_smallEtaleInternalHom_unit N hN)
 
 end FreeBaseCase
 

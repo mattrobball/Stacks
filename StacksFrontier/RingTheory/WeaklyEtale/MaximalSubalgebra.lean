@@ -90,6 +90,7 @@ is kept in its own section: `GreatestSubalgebra`, `MaximalSubalgebraFunctor` and
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v w
 
 /-- A quotient of a weakly étale algebra over a field is weakly étale. -/
@@ -129,7 +130,7 @@ private lemma weaklyEtale_comap
 
 section GreatestSubalgebra
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- An algebra over a field has a greatest weakly étale subalgebra. -/
 @[stacks 0CKS]
@@ -217,7 +218,7 @@ end GreatestSubalgebra
 
 section MaximalSubalgebraFunctor
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 private noncomputable def maxSubalgebra (K : Type u) [Field K]
     (A : CommAlgCat.{v} K) : Subalgebra K A :=
@@ -764,7 +765,7 @@ end MaximalSubalgebraFunctor
 
 section BaseChange
 
-open TensorProduct
+open _root_.TensorProduct
 
 private lemma tensorProduct_map_subalgebra_injective
     (K : Type u) (L : Type v) (A : Type w)
@@ -1103,3 +1104,4 @@ theorem maximalWeaklyEtaleSubalgebra_baseChange
   exact cancelBaseChange_one_tmul (x : L ⊗[K] A)
 
 end BaseChange
+end Stacks

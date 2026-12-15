@@ -42,16 +42,18 @@ Nothing here carries a `stacks` attribute: [Stacks, Tag 0GKF] asserts that `can`
 * [Stacks Project, Tag 0F6R](https://stacks.math.columbia.edu/tag/0F6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
-  (f : X ⟶ Y) [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 attribute [local instance] moduleSheafMonoidal
 attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
@@ -88,3 +90,4 @@ public def modFShriekProjectionMap (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -92,30 +92,32 @@ statement cover every choice.  Nothing is assumed of the field, of `n`, or of th
   identification of étale with Galois cohomology used by both chains.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K))) (n : ℕ)
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K))) (n : ℕ)
 
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_objectUniverse_spec :
-    HasSheafify (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1} :=
+    HasSheafify (AlgebraicGeometry.Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1} :=
   etaleSheaves_hasSheafify_of_univLE.{u, u + 1} _
 
 /-- `Ext` of abelian sheaves at the object universe of the small étale site lives in that
 universe. -/
 local instance hasExt_objectUniverse_spec :
-    HasExt.{u + 1} (Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+    HasExt.{u + 1} (Sheaf (AlgebraicGeometry.Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
   haveI : IsGrothendieckAbelian.{u + 1}
-      (Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+      (Sheaf (AlgebraicGeometry.Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse _
   CategoryTheory.IsGrothendieckAbelian.hasExt _
 
@@ -146,26 +148,26 @@ public def stacks03QV :
     ((etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj
         (rootsOfUnitySheafRestriction B K hK n) ≅ sepClosureRootsOfUnityGModule K sbar n) ×
     (Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 1 ≃+
+        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 1 ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) 1
         (sepClosureUnitsGModule K sbar)) ×
-    (∀ i : ℕ, Hgroup (Spec (CommRingCat.of K)).ringCatSheaf ⊤ (i + 1)
-          (Scheme.unitModule (Spec (CommRingCat.of K))) ≃+
+    (∀ i : ℕ, Hgroup (AlgebraicGeometry.Spec (CommRingCat.of K)).ringCatSheaf ⊤ (i + 1)
+          (Scheme.unitModule (AlgebraicGeometry.Spec (CommRingCat.of K))) ≃+
         Sheaf.H.{u + 1, u + 1}
-          (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) (i + 1)) ×
+          (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) (i + 1)) ×
     (∀ q : ℕ, Sheaf.H.{u + 1, u + 1}
-          (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q ≃+
+          (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q ≃+
         continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
           (sepClosureAddGModule K sbar)) ×
-    PLift (Subsingleton (Spec (CommRingCat.of K)).picardGroup ∧
+    PLift (Subsingleton (Scheme.picardGroup (AlgebraicGeometry.Spec (CommRingCat.of K))) ∧
       Subsingleton (Sheaf.H.{u + 1, u + 1}
-        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) 1) ∧
+        (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) 1) ∧
       IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) 1 (sepClosureUnitsGModule K sbar)) ∧
-      (∀ i : ℕ, 0 < i → IsZero (Hgroup (Spec (CommRingCat.of K)).ringCatSheaf ⊤ i
-        (Scheme.unitModule (Spec (CommRingCat.of K))))) ∧
+      (∀ i : ℕ, 0 < i → IsZero (Hgroup (AlgebraicGeometry.Spec (CommRingCat.of K)).ringCatSheaf ⊤ i
+        (Scheme.unitModule (AlgebraicGeometry.Spec (CommRingCat.of K))))) ∧
       (∀ i : ℕ, 0 < i → Subsingleton (Sheaf.H.{u + 1, u + 1}
-        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) i)) ∧
+        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) i)) ∧
       (∀ i : ℕ, 0 < i → IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) i (sepClosureAddGModule K sbar)))) :=
   ⟨constantContinuousGModuleIso B K hK sbar (ULift.{u + 1} (ZMod n)),
@@ -173,15 +175,16 @@ public def stacks03QV :
     additiveContinuousGModuleIso B K hK sbar,
     rootsOfUnityContinuousGModuleIso B K hK sbar n,
     multiplicativeSheafHAddEquivContinuousGroupCohomology B K hK sbar 1,
-    fun i => hgroupStructureSheafAddEquivSheafHAdditiveSheaf (Spec (CommRingCat.of K)) i,
+    fun i => hgroupStructureSheafAddEquivSheafHAdditiveSheaf (AlgebraicGeometry.Spec (CommRingCat.of K)) i,
     fun q => additiveSheafHAddEquivContinuousGroupCohomology B K hK sbar q,
     PLift.up ⟨subsingleton_picardGroup_spec_field K,
       subsingleton_multiplicativeSheafH_one B K hK sbar,
       Stacks.GaloisCohomology.isZero_continuousGroupCohomology_unitsLift_one.{u, u + 1} _ _,
       fun i hi => isZero_hgroup_structureSheaf_spec_field K i hi,
-      fun i hi => subsingleton_sheafH_additiveSheaf_of_isAffine (Spec (CommRingCat.of K)) i hi,
+      fun i hi => subsingleton_sheafH_additiveSheaf_of_isAffine (AlgebraicGeometry.Spec (CommRingCat.of K)) i hi,
       fun i hi => isZero_continuousGroupCohomology_sepClosureAdd B K hK sbar i hi⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

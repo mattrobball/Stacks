@@ -33,15 +33,17 @@ of its restriction to the open subschemes of `S`.
 * [Stacks Project, Tag 09AX](https://stacks.math.columbia.edu/tag/09AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Finite limits of open subschemes inside the small étale site -/
 
@@ -108,7 +110,7 @@ public instance opensToEtale_preservesLimitsOfShape_walkingParallelPair :
     exact preservesLimit_of_iso_diagram _ (diagramIsoParallelPair K).symm
 
 /-- The whole scheme, read as an open subscheme, is a final object of the small étale site. -/
-public def isTerminal_opensToEtale_top (S : Scheme.{u}) :
+public def isTerminal_opensToEtale_top (S : AlgebraicGeometry.Scheme.{u}) :
     IsTerminal ((opensToEtale S).obj ⊤) :=
   IsTerminal.ofUnique (h := fun W =>
     ⟨⟨homToOpensToEtale W ⊤ (by simp)⟩, fun _ => Subsingleton.elim _ _⟩)
@@ -120,10 +122,10 @@ variable (S)
 /-- The direct image `ε_*` for the morphism of sites `ε : S_étale ⟶ S_Zariski`, as the sheaf
 pushforward along the continuous functor `AlgebraicGeometry.opensToEtale`. -/
 public abbrev zariskiPushforward :
-    Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1} ⥤
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1} :=
   (opensToEtale S).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S)
+    (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S)
 
 /-- The direct image `ε_*` preserves finite colimits when every local ring of `S` is strictly
 henselian. -/
@@ -133,25 +135,25 @@ public theorem zariskiPushforward_preservesFiniteColimits
     PreservesFiniteColimits (zariskiPushforward S) := by
   have := isCocontinuous_opensToEtale S hlocal
   exact Stacks.Cohomology.BiggerSite.preservesFiniteColimits_sheafPushforwardContinuous
-    (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S) (opensToEtale S)
+    (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S) (opensToEtale S)
     AddCommGrpCat.{u + 1}
 
 /-- The direct image `ε_*` preserves injective abelian sheaves. -/
 public theorem zariskiPushforward_preservesInjectiveObjects
     [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1}]
-    [HasSheafify (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}] :
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}] :
     (zariskiPushforward S).PreservesInjectiveObjects :=
   Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous
-    (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S) (opensToEtale S)
+    (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S) (opensToEtale S)
 
 /-! ### The comparison of cohomology -/
 
 variable [HasSheafify (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1}]
-  [HasSheafify (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}]
+  [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}]
   [HasExt.{u + 1} (Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1})]
-  [HasExt.{u + 1} (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
+  [HasExt.{u + 1} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
   [HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1})]
-  [HasInjectiveResolutions (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
+  [HasInjectiveResolutions (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
 
 /-- For a scheme all of whose local rings are strictly henselian, étale cohomology in degree `p`
 agrees with Zariski cohomology of the restriction to the open subschemes, naturally in the
@@ -159,7 +161,7 @@ abelian sheaf, with `Ext` groups in the morphism universe `u + 1` of the two she
 public def etaleZariskiCohomologyIso
     (hlocal : ∀ x : S, StrictlyHenselianLocalRing ↥(S.presheaf.stalk x)) (p : ℕ) :
     zariskiPushforward S ⋙ Sheaf.functorH (Opens.grothendieckTopology S) p ≅
-      Sheaf.functorH (Scheme.smallEtaleTopology S) p :=
+      Sheaf.functorH (AlgebraicGeometry.Scheme.smallEtaleTopology S) p :=
   have : PreservesFiniteColimits (zariskiPushforward S) :=
     zariskiPushforward_preservesFiniteColimits S hlocal
   have : (zariskiPushforward S).PreservesInjectiveObjects :=
@@ -167,24 +169,24 @@ public def etaleZariskiCohomologyIso
   have : (zariskiPushforward S).IsRightAdjoint :=
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (opensToEtale S)
       AddCommGrpCat.{u + 1} (Opens.grothendieckTopology S)
-      (Scheme.smallEtaleTopology S)).isRightAdjoint
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S)).isRightAdjoint
   have : (zariskiPushforward S).Additive := Functor.additive_of_preserves_binary_products _
   have : (Functor.sheafPullbackConstruction.sheafPullback (opensToEtale S)
       AddCommGrpCat.{u + 1} (Opens.grothendieckTopology S)
-      (Scheme.smallEtaleTopology S)).Additive :=
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S)).Additive :=
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (opensToEtale S)
       AddCommGrpCat.{u + 1} (Opens.grothendieckTopology S)
-      (Scheme.smallEtaleTopology S)).left_adjoint_additive
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S)).left_adjoint_additive
   (Stacks.Cohomology.ExtComparison.extFunctorObjIsoCompOfIso
       (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (opensToEtale S)
-        AddCommGrpCat.{u + 1} (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S))
+        AddCommGrpCat.{u + 1} (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S))
       ((Stacks.Cohomology.BiggerSite.constantSheafCompSheafPullbackIso
-        (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S) (opensToEtale S)
+        (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S) (opensToEtale S)
         AddCommGrpCat.{u + 1} isTerminalTop (isTerminal_opensToEtale_top S) rfl).app
         (AddCommGrpCat.of (ULift.{u + 1} ℤ))) p).symm
 
 variable [HasExt.{w} (Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u + 1})]
-  [HasExt.{w} (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
+  [HasExt.{w} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1})]
 
 /-- Let `S` be a scheme all of whose local rings are strictly henselian. Then
 for every abelian sheaf `F` on the small étale site of `S` and every degree `p`, étale cohomology
@@ -193,7 +195,7 @@ the open subschemes of `S`. -/
 @[stacks 09AX]
 public def etaleZariskiSheafHAddEquiv
     (hlocal : ∀ x : S, StrictlyHenselianLocalRing ↥(S.presheaf.stalk x))
-    (F : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) (p : ℕ) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u + 1}) (p : ℕ) :
     Sheaf.H.{w, u + 1} F p ≃+ Sheaf.H.{w, u + 1} ((zariskiPushforward S).obj F) p :=
   (Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv.{w, u + 1}).trans
     ((((etaleZariskiCohomologyIso S hlocal p).symm.app F).addCommGroupIsoToAddEquiv).trans
@@ -202,3 +204,4 @@ public def etaleZariskiSheafHAddEquiv
 end AlgebraicGeometry
 
 end
+end Stacks

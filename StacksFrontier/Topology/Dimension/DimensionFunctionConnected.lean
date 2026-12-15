@@ -33,9 +33,11 @@ rather than a class, so it is an explicit argument, exactly as in [Stacks, Tag 0
 * [Stacks Project, Tag 02I8](https://stacks.math.columbia.edu/tag/02I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X] [QuasiSober X] [T0Space X] [PreconnectedSpace X]
 
@@ -65,3 +67,4 @@ theorem DimensionFunction.maximalComponents_eq (hX : IsLocallyNoetherianSpace X)
 end TopologicalSpace
 
 end
+end Stacks

@@ -76,20 +76,22 @@ kept as instance binders on the statement even though openness does not use them
 * [Stacks Project, Tag 01Y3](https://stacks.math.columbia.edu/tag/01Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.Tag01Y3LocalIso
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The open locus of a stalkwise isomorphism -/
 
 section RingedSpace
 
-variable {Y : RingedSpace.{v, u}}
+variable {Y : AlgebraicGeometry.RingedSpace.{v, u}}
   {R : Sheaf (Opens.grothendieckTopology ↑↑Y.toPresheafedSpace) RingCat.{u}}
 
 /-- The locus on which a morphism from a finite-type module to a coherent module induces an
@@ -102,11 +104,11 @@ Surjectivity propagates by [Stacks, Tag 01B8], which concludes stalkwise surject
 point of a neighbourhood.  The intersection of the two neighbourhoods is an open subset of the
 locus containing the point. -/
 theorem isOpen_isIso_stalkFunctor_map {F G : SheafOfModules.{u} R} [G.IsFiniteType]
-    [F.IsCoherent] (φ : G ⟶ F) :
+    [(Root.SheafOfModules.IsCoherent F)] (φ : G ⟶ F) :
     IsOpen {x : ↑↑Y.toPresheafedSpace | IsIso
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val))} := by
-  have hFft : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hFft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hKft : (kernel φ).IsFiniteType :=
     AlgebraicGeometry.CoherentAbelian.isFiniteType_kernel_of_isCoherent φ
   rw [isOpen_iff_forall_mem_open]
@@ -149,7 +151,7 @@ end RingedSpace
 
 /-! ### The locus where a global section trivializes a module on a scheme -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The set of points at which a global section `s` of an `𝒪_X`-module `ℱ` induces an
 isomorphism `𝒪_{X, x} ⟶ ℱ_x`, i.e. the set `U` of [Stacks, Tag 0EBN].  The morphism
@@ -175,24 +177,25 @@ The hypotheses that `ℱ` be reflexive of rank one are not needed and are not as
 integrality, local Noetherianity and normality of `X` are the standing hypotheses of the
 source's section.  The whole tag, including the colimit assertion, is
 `AlgebraicGeometry.CoherentReflexive.isOpen_sectionIsomorphismLocus_and_nonempty_isColimit`. -/
-theorem isOpen_sectionIsomorphismLocus (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    [IsNormal X] (F : X.Modules) [F.IsCoherent] (s : F.sections) :
+theorem isOpen_sectionIsomorphismLocus (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : F.sections) :
     IsOpen (sectionIsomorphismLocus F s) :=
   isOpen_isIso_stalkFunctor_map (Y := X.toRingedSpace) (F.unitHomEquiv.symm s)
 
 /-- The open subscheme `U` of [Stacks, Tag 0EBN], whose inclusion
 `(sectionIsomorphismOpen X F s).ι` is the morphism `j : U → X` of the source. -/
-def sectionIsomorphismOpen (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (F : X.Modules) [F.IsCoherent] (s : F.sections) : X.Opens :=
+def sectionIsomorphismOpen (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : F.sections) : X.Opens :=
   ⟨sectionIsomorphismLocus F s, isOpen_sectionIsomorphismLocus X F s⟩
 
 /-- The open subscheme of [Stacks, Tag 0EBN] has the isomorphism locus as its underlying set. -/
 @[simp]
-theorem coe_sectionIsomorphismOpen (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
-    [IsNormal X] (F : X.Modules) [F.IsCoherent] (s : F.sections) :
+theorem coe_sectionIsomorphismOpen (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : F.sections) :
     (sectionIsomorphismOpen X F s : Set X) = sectionIsomorphismLocus F s :=
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

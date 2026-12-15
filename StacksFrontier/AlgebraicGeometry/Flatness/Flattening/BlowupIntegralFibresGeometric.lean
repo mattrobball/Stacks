@@ -72,10 +72,11 @@ the base change are domains
 * [Stacks Project, Tag 0804](https://stacks.math.columbia.edu/tag/0804)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -315,7 +316,7 @@ by `AlgebraicGeometry.exists_free_open_of_chart_at`. -/
 @[stacks 0810 "the scheme-level form"]
 public theorem exists_idealSheafData_forall_blowUp_exists_free_of_rank
     {S X : Scheme.{u}} [IsAffine S] (f : X ⟶ S) [IsAffineHom f] [Flat f]
-    [GeometricallyIntegral f] (hf : AlgebraicGeometry.FinitePresentation f)
+    [AlgebraicGeometry.GeometricallyIntegral f] (hf : AlgebraicGeometry.FinitePresentation f)
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : Γ(S, ⊤)) (r : ℕ)
     (hFU : (F.restrict (f ⁻¹ᵁ S.basicOpen s).ι).IsFinitePresentation)
     (hrank : ∀ x : X, f.base x ∈ S.basicOpen s → f.base ⁻¹' {f.base x} ⊆ closure {x} →
@@ -349,10 +350,10 @@ public theorem exists_idealSheafData_forall_blowUp_exists_free_of_rank
     have := hp
     have harrow : Arrow.mk f ≅ Arrow.mk (Spec.map f.appTop) :=
       Arrow.isoMk X.isoSpec S.isoSpec (by simpa using Scheme.isoSpec_hom_naturality f)
-    have : MorphismProperty.RespectsIso (@GeometricallyIntegral) :=
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIntegral) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have h3 : GeometricallyIntegral (Spec.map f.appTop) :=
-      (MorphismProperty.arrow_mk_iso_iff (P := @GeometricallyIntegral) harrow).mp ‹_›
+    have h3 : AlgebraicGeometry.GeometricallyIntegral (Spec.map f.appTop) :=
+      (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.GeometricallyIntegral) harrow).mp ‹_›
     refine (geometricallyIntegral_fiberToSpecResidueField_iff Γ(S, ⊤) Γ(X, ⊤) ⟨p, hp⟩).mp ?_
     rw [hmap, CommRingCat.ofHom_hom]
     exact (GeometricallyIntegral.iff_geometricallyIntegral_fiber
@@ -431,3 +432,4 @@ public theorem exists_idealSheafData_forall_blowUp_exists_free_of_rank
 end AlgebraicGeometry
 
 end
+end Stacks

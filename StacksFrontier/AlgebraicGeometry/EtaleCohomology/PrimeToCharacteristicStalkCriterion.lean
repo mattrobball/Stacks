@@ -37,14 +37,16 @@ of orders invertible in `K`" of [Stacks, Tag 0F1C] as torsion prime to `ringExpC
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Torsion Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A positive integer is invertible in a field `K` exactly when it is prime to the exponential
 characteristic of `K`. -/
@@ -59,7 +61,7 @@ theorem isUnit_natCast_iff_coprime_ringExpChar (K : Type*) [Field K] {n : ℕ} (
     simp only [ringExpChar.eq_one, Nat.coprime_one_right_eq_true, iff_true]
     exact isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hn.ne')
 
-variable {X : Scheme.{u}} (p : ℕ) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
+variable {X : AlgebraicGeometry.Scheme.{u}} (p : ℕ) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
 
 /-- The stalk of an abelian sheaf on the small étale site of `X` at a geometric point is the stalk
 of its restriction to the size-bounded small étale site of the big étale site containing `X`. -/
@@ -123,3 +125,4 @@ theorem isPrimeToCharacteristicTorsion_ringExpChar_iff_forall_smallEtaleStalkAb
 end AlgebraicGeometry
 
 end
+end Stacks

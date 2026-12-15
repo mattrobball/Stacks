@@ -35,40 +35,40 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
   [ConnectedSpace Y.obj]
 
 /-- The canonical equivalence of Tag 0DV5 (2) has the functor of the chosen one. -/
 public theorem canonicalFiniteLocallyConstantAbelianSheafEquivalence_functor
-    (x : GeometricPoint X.obj) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) :
     (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x).functor =
-      (finiteLocallyConstantAbelianSheafEquivalence B X x).functor :=
+      (AlgebraicGeometry.finiteLocallyConstantAbelianSheafEquivalence B X x).functor :=
   rfl
 
 /-- The canonical equivalence of Tag 0DV5 (2) has the inverse functor of the chosen one. -/
 public theorem canonicalFiniteLocallyConstantAbelianSheafEquivalence_inverse
-    (x : GeometricPoint X.obj) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) :
     (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x).inverse =
-      (finiteLocallyConstantAbelianSheafEquivalence B X x).inverse :=
+      (AlgebraicGeometry.finiteLocallyConstantAbelianSheafEquivalence B X x).inverse :=
   rfl
 
 /-- **Tag 0DV6 for the canonical equivalence**: on finite locally constant abelian sheaves, the
 canonical equivalence commutes with inverse image, the action being restricted along
 `π₁(Y, ȳ) → π₁(X, f(ȳ))`. -/
 public theorem nonempty_canonicalFiniteLocallyConstantAbelianSheafEquivalence_pullbackIso
-    (y : GeometricPoint Y.obj) :
+    (y : AlgebraicGeometry.GeometricPoint Y.obj) :
     Nonempty ((canonicalFiniteLocallyConstantAbelianSheafEquivalence B X (y.map f.hom)).functor ⋙
-        ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupMap f.hom y) ≅
-      finiteLocallyConstantAbelianSheafPullback B f ⋙
+        CategoryTheory.ContinuousGAddCommGrp.resIsFinite (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y) ≅
+      AlgebraicGeometry.finiteLocallyConstantAbelianSheafPullback B f ⋙
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B Y y).functor) :=
-  nonempty_finiteLocallyConstantAbelianSheafEquivalence_pullbackIso B f y
+  AlgebraicGeometry.nonempty_finiteLocallyConstantAbelianSheafEquivalence_pullbackIso B f y
 
 /-- **The conjugate of Tag 0DV6 on inverse functors**: `f⁻¹ (E_X⁻¹ M) ≅ E_Y⁻¹ (res M)`, naturally
 in the finite `π₁(X, f(ȳ))`-module `M`. -/
-public theorem nonempty_pullback_inverse_iso (y : GeometricPoint Y.obj) :
+public theorem nonempty_pullback_inverse_iso (y : AlgebraicGeometry.GeometricPoint Y.obj) :
     Nonempty ((canonicalFiniteLocallyConstantAbelianSheafEquivalence B X (y.map f.hom)).inverse ⋙
-        finiteLocallyConstantAbelianSheafPullback B f ≅
-      ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupMap f.hom y) ⋙
+        AlgebraicGeometry.finiteLocallyConstantAbelianSheafPullback B f ≅
+      CategoryTheory.ContinuousGAddCommGrp.resIsFinite (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y) ⋙
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B Y y).inverse) := by
   obtain ⟨α⟩ := nonempty_canonicalFiniteLocallyConstantAbelianSheafEquivalence_pullbackIso B f y
   set EX := canonicalFiniteLocallyConstantAbelianSheafEquivalence B X (y.map f.hom)
@@ -83,36 +83,36 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
   [ConnectedSpace Y.obj] {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
 
 /-- Restricting the level module of `ρ` along `φ` gives the level module of `ρ ∘ φ`. -/
-public theorem resIsFinite_levelAbelian (y : GeometricPoint Y.obj)
-    (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+public theorem resIsFinite_levelAbelian (y : AlgebraicGeometry.GeometricPoint Y.obj)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (k : ℕ) :
-    (ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupMap f.hom y)).obj
+    (CategoryTheory.ContinuousGAddCommGrp.resIsFinite (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y)).obj
         (levelAbelian ρ hρ k) =
-      levelAbelian (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-        (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) k :=
+      levelAbelian (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+        (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) k :=
   rfl
 
 /-- **The levels of `f⁻¹ℱ_ρ` are those of `ℱ_{ρ ∘ f_*}`, compatibly with reduction**: on the
 underlying finite locally constant abelian sheaves, there are isomorphisms
 `f⁻¹ E_X⁻¹((ℤ/ℓ^k)^r_ρ) ≅ E_Y⁻¹((ℤ/ℓ^k)^r_{ρ ∘ f_*})` intertwining the reduction maps. -/
-public theorem exists_pullback_representationLevelAbelian_iso (y : GeometricPoint Y.obj)
-    (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) :
-    ∃ γ : ∀ k, (finiteLocallyConstantAbelianSheafPullback B f).obj
+public theorem exists_pullback_representationLevelAbelian_iso (y : AlgebraicGeometry.GeometricPoint Y.obj)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) :
+    ∃ γ : ∀ k, (AlgebraicGeometry.finiteLocallyConstantAbelianSheafPullback B f).obj
         ((canonicalFiniteLocallyConstantAbelianSheafEquivalence B X (y.map f.hom)).inverse.obj
           (levelAbelian ρ hρ k)) ≅
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B Y y).inverse.obj
-          (levelAbelian (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-            (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) k),
-      ∀ k, (finiteLocallyConstantAbelianSheafPullback B f).map
+          (levelAbelian (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+            (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) k),
+      ∀ k, (AlgebraicGeometry.finiteLocallyConstantAbelianSheafPullback B f).map
           ((canonicalFiniteLocallyConstantAbelianSheafEquivalence B X (y.map f.hom)).inverse.map
             (levelAbelianReduction ρ hρ k)) ≫ (γ k).hom =
         (γ (k + 1)).hom ≫ (canonicalFiniteLocallyConstantAbelianSheafEquivalence B Y y).inverse.map
-          (levelAbelianReduction (ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom)
-            (hρ.comp (etaleFundamentalGroupMap f.hom y).continuous) k) := by
+          (levelAbelianReduction (ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).toMonoidHom)
+            (hρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y).continuous) k) := by
   obtain ⟨β⟩ := nonempty_pullback_inverse_iso B f y
   exact ⟨fun k => β.app (levelAbelian ρ hρ k), fun k => β.hom.naturality _⟩
 

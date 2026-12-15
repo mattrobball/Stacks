@@ -55,7 +55,7 @@ theorem exists_specializes_ne_of_mem_maximalIdeal {X : Scheme.{u}} {ξ : X}
   by_contra h
   push Not at h
   have hgen : ξ ∈ genericPoints X :=
-    (mem_genericPoints_iff_forall_specializes_eq ξ).2 fun η hη => h η hη
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq ξ).2 fun η hη => h η hη
   rw [← Stacks.ClosedFibreGenericPoint.radical_bot_stalk_eq_maximalIdeal hgen] at hm
   obtain ⟨k, hk⟩ := hm
   have hk' : a ^ k ∈ nonZeroDivisors (X.presheaf.stalk ξ) := pow_mem ha k
@@ -75,7 +75,7 @@ theorem mem_genericPoints_of_relativeDimension_eq {X : Scheme.{u}} (q : X ⟶ C.
     (hI : schemeDeltaDimension C (I.subschemeι ≫ q) ≤ (k : EInt)) (z : I.subscheme)
     (hz : relativeDimension C.dimensionFunction q (I.subschemeι z) = k) :
     z ∈ genericPoints I.subscheme := by
-  refine (mem_genericPoints_iff_forall_specializes_eq z).2 fun w hw => ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq z).2 fun w hw => ?_
   by_contra hne
   have hlt := relativeDimension_le_sub_one_of_specializes C (I.subschemeι ≫ q) hI hw hne
   rw [relativeDimension_comp_closedImmersion C.dimensionFunction I.subschemeι q z, hz] at hlt

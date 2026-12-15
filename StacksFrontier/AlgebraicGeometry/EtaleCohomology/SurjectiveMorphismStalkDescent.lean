@@ -61,13 +61,15 @@ proof are Stacks 03SA and Stacks 095P; Stacks 095Q itself is stated and proved e
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Surjectivity of the map a set-valued functor induces on a morphism depends on the functor
 only through its isomorphism class. -/
@@ -91,7 +93,7 @@ given geometric point and take the algebraic closure of its residue field.
 The image geometric point itself need not be the given one — the two residue fields are
 unrelated — which is why the conclusion is an equality of image points and not of geometric
 points. -/
-public theorem exists_geometricPoint_map_hom_base_eq_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem exists_geometricPoint_map_hom_base_eq_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : Function.Surjective f.base) (s : GeometricPoint Y) :
     ∃ x : GeometricPoint X, (x.map f).hom default = s.hom default := by
   obtain ⟨z, hz⟩ := hf (s.hom default)
@@ -110,7 +112,7 @@ Every geometric point of `Y` has the same image point as one of the form `f ∘ 
 stalk functors at two geometric points with the same image are isomorphic, naturally in the
 presheaf; so the two induced maps differ by a bijection on each side. -/
 public theorem surjective_etaleStalkPresheafFunctor_map_of_surjective (B : BigEtaleSite.{u})
-    {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
     {P Q : (SmallEtale B Y hY)ᵒᵖ ⥤ Type (u + 1)} (α : P ⟶ Q)
     (h : ∀ x : GeometricPoint X, Function.Surjective
       ((etaleStalkPresheafFunctor B Y hY (x.map f) (Type (u + 1))).map α))
@@ -127,7 +129,7 @@ of `X`, then `α` is locally surjective.
 This combines the previous lemma with Stacks 03PU on `Y`, in the form
 `AlgebraicGeometry.isLocallySurjective_of_surjective_etaleStalkMap_type`. -/
 public theorem isLocallySurjective_of_surjective_pullback_etaleStalkMap_type
-    (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
+    (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y)
     (hf : Function.Surjective f.base)
     {F G : Sheaf (SmallEtale.topology B Y hY) (Type (u + 1))} (α : F ⟶ G)
     (h : ∀ x : GeometricPoint X, Function.Surjective
@@ -197,7 +199,7 @@ morphism.** If `α` induces a surjection on the stalk at `f ∘ x̄` for every g
 `X`, then `α` is locally surjective. The abelian form of
 `AlgebraicGeometry.isLocallySurjective_of_surjective_pullback_etaleStalkMap_type`. -/
 public theorem isLocallySurjective_of_surjective_pullback_etaleStalkMap_abelian
-    {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) (hf : Function.Surjective f.base)
     {F G : Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}} (α : F ⟶ G)
     (h : ∀ x : GeometricPoint X, Function.Surjective
       ((etaleStalkPresheafFunctor B Y hY (x.map f) AddCommGrpCat.{u + 1}).map α.hom)) :
@@ -241,3 +243,4 @@ end Abelian
 end AlgebraicGeometry
 
 end
+end Stacks

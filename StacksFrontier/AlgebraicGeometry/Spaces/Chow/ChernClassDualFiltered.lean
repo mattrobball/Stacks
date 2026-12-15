@@ -44,16 +44,18 @@ along the filtration.
 * [Stacks Project, Tag 0EQZ](https://stacks.math.columbia.edu/tag/0EQZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -114,7 +116,7 @@ theorem chernCap_dual_of_hasFiltrationOfLength {P : D.Ambient} {sP : P ⟶ D.spa
     (hcomm : ∀ (L M : Modules.{u, u} D.site D.base D.base_mem P hP.1) hL hM,
       Commute (chernCap.{u, v} (hX := hP) L 1 hL 1) (chernCap.{u, v} (hX := hP) M 1 hM 1))
     {r : ℕ} {G : Modules.{u, u} D.site D.base D.base_mem P hP.1}
-    (hG : (invertibleModules D.site D.base D.base_mem (goodSpace hP)).HasFiltrationOfLength r G)
+    (hG : (CategoryTheory.ObjectProperty.HasFiltrationOfLength (invertibleModules D.site D.base D.base_mem (goodSpace hP)) r G))
     (i : ℕ) :
     chernCap.{u, v} (hX := hP) ((ihom G).obj (𝟙_ _)) r
         (isFiniteLocallyFreeOfRank_dual D.site D.base D.base_mem P hP.1 G
@@ -166,3 +168,4 @@ theorem chernCap_dual_of_hasFiltrationOfLength {P : D.Ambient} {sP : P ⟶ D.spa
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

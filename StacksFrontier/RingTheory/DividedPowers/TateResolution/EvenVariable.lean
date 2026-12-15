@@ -51,6 +51,7 @@ is supplied as `Fact (Even d)`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v
@@ -621,3 +622,4 @@ end
 end EvenVariableAlgebra
 
 end DividedPowers.TateResolution
+end Stacks

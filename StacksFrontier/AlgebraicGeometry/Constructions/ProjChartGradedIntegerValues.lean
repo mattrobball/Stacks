@@ -52,7 +52,7 @@ of the comparison `θ` of [Stacks, Tag 01NK], with values in the tensor powers
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading integerGrading_natCast
   mem_homogeneousSubmodule)
 open Stacks.GradedLocalization (gradedPiece mem_gradedPiece_iff)
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare hStruct mulBilinear_mulSections)

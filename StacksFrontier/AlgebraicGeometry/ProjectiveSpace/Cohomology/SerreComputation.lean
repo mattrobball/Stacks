@@ -97,18 +97,18 @@ def coeffScalar (R : Type u) [CommRing R] (n : ℕ) : R →+* SectionRing (projR
 coefficients**, for the action of `Γ(ℙⁿ_R, 𝒪)` on the sections over that open. -/
 theorem chartSectionsAddEquivTwistChart_coeffScalar_smul (R : Type u) [CommRing R] (n : ℕ)
     (d : ℤ) (s : Finset (Fin (n + 1))) (hs : s.Nonempty) (r : R)
-    (x : ToType ((abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).obj
+    (x : ToType ((abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)).obj
       (op (ProjectiveSpectrum.basicOpen (polyGrading R n) (chartDenom R n s))))) :
     chartSectionsAddEquivTwistChart R n d s hs
         (letI := sectionsModuleOfLE
           (⊤ : Opens ↑(ProjectiveSpectrum.top (polyGrading R n)))
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
           (W := ProjectiveSpectrum.basicOpen (polyGrading R n) (chartDenom R n s)) le_top
          coeffScalar R n r • x)
       = r • chartSectionsAddEquivTwistChart R n d s hs x :=
   (congrArg (chartSectionsAddEquivTwistChart R n d s hs)
       (smul_sectionsModuleOfLE (⊤ : Opens ↑(ProjectiveSpectrum.top (polyGrading R n)))
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
         (W := ProjectiveSpectrum.basicOpen (polyGrading R n) (chartDenom R n s)) le_top
         (coeffScalar R n r) x)).trans
     (chartSectionsAddEquivTwistChart_smul R n d s hs r x)
@@ -120,25 +120,25 @@ structure morphism `ℙⁿ_R ⟶ Spec R`. -/
 abbrev twistCohomology (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (q : ℕ) : ModuleCat.{u} R :=
   (ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
     (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
-        ⊤).rightDerived q).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
+        ⊤).rightDerived q).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d))
 
 /-- The ordered Čech complex of the standard cover of `ℙⁿ_R` for `𝒪(d)`. -/
 abbrev twistOrderedComplex (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) :=
   orderedModuleComplex (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
 
 /-- **The cohomology of `𝒪(d)` is the homology of the ordered Čech complex of the standard
 cover**, as modules over the global sections of `𝒪`. This is [Stacks, Tag 01XD] composed with the
 `R(V)`-linear comparisons of [Stacks, Tags 01FJ and 01FM]. -/
 def sheafCohomologyIsoOrderedHomology (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (q : ℕ) :
     (((Stacks.Cohomology.sectionsFunctor (AlgebraicGeometry.Proj (polyGrading R n))
-          ⊤).rightDerived q).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) ≅
+          ⊤).rightDerived q).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) ≅
       (twistOrderedComplex R n d).homology q :=
   (Stacks.ProjectiveCohomology.cechHomologyIsoRightDerivedTwistingSheaf R n d q).trans
     (orderedCechHomologyModuleIso (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
       (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).symm
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) q).symm
 
 /-- **The cohomology of `𝒪(d)` is the homology of the ordered Čech complex of the standard
 cover, `R`-linearly**: restriction of scalars along
@@ -162,13 +162,13 @@ theorem ordInterChartAddEquiv_coeffScalar_smul (R : Type u) [CommRing R] (n : �
     (i : CechCochains.OrdIndex (I := ULift.{u} (Fin (n + 1))) p) (r : R)
     (u : twistInterSections R n d i.val) :
     letI := sectionsModuleOfLE (⊤ : Opens ↑(ProjectiveSpectrum.top (polyGrading R n)))
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
       (W := CechCochains.inter (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
         (basicOpenXAtUniverse R n) i.val) le_top
     ordInterChartAddEquiv R n d p i (coeffScalar R n r • u)
       = r • ordInterChartAddEquiv R n d p i u := by
   have hres := res_smul (⊤ : Opens ↑(ProjectiveSpectrum.top (polyGrading R n)))
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
     (W := ProjectiveSpectrum.basicOpen (polyGrading R n)
       (chartDenom R n (Finset.image (chartIndices i.val) Finset.univ)))
     (W' := CechCochains.inter (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
@@ -231,14 +231,14 @@ def twistOrderedComplexIsoLaurent (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) 
     have hd : (twistOrderedComplex R n d).d i (i + 1)
         = ordModuleDiff (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
           (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) i :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) i :=
       orderedModuleComplex_d _ _ _ _ i
     have hD : ConcreteCategory.hom
           ((((ModuleCat.restrictScalars.{u} (coeffScalar R n)).mapHomologicalComplex
             (ComplexShape.up ℕ)).obj (twistOrderedComplex R n d)).d i (i + 1)) s
         = CechCochains.ordD (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
           (basicOpenXAtUniverse R n)
-          (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) i s :=
+          (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) i s :=
       congrArg (fun m => ConcreteCategory.hom
         ((ModuleCat.restrictScalars.{u} (coeffScalar R n)).map m) s) hd
     exact (twistOrdCochainEquiv_ordD R n d i s).symm.trans

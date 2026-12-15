@@ -54,6 +54,7 @@ Here `κ(I) = Ideal.ResidueField I` is the residue field, and "nonzero" is
 -/
 
 
+namespace Stacks
 open Module TensorProduct
 
 universe u v
@@ -233,3 +234,4 @@ theorem faithfullyFlat_of_flat_of_isLocalHom {A B : Type*} [CommRing A] [CommRin
   have : Module.Flat A B := hφ
   have : IsLocalHom (algebraMap A B) := by rwa [RingHom.algebraMap_toAlgebra]
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
+end Stacks

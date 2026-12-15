@@ -207,7 +207,7 @@ theorem quadruple_twisting [IsAffine S] (hd : 0 < d) :
 
 section OfHom
 
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenRepresents (universalTwist)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenUniversalTriple (universalVeroneseSections
   iSup_nonvanishingOpen_psiSection_universalVeroneseSections_eq_top)

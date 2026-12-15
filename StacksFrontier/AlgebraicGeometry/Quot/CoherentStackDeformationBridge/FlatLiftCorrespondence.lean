@@ -39,6 +39,7 @@ notions of lift and their isomorphism classes.
 * [Stacks Project, Tag 08W7](https://stacks.math.columbia.edu/tag/08W7)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseBottom_hasSheafCompose_forget
 attribute [local instance 10000]
@@ -48,7 +49,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -59,10 +60,11 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' : SchemesOver D.Y} (h : ξ.T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -216,13 +218,13 @@ theorem isFinitePresentation_flatLiftModule (M : ThickeningFlatLift ξ h hh) :
 
 /-- The lifted module of a flat lift is of finite presentation on the site. -/
 theorem isFinitePresentationOnSite_flatLiftModule (M : ThickeningFlatLift ξ h hh) :
-    (flatLiftModule h hh M).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (flatLiftModule h hh M)) :=
   (SheafOfModules.isFinitePresentationOnSite_iff_isFinitePresentation _).2
     (isFinitePresentation_flatLiftModule h hh M)
 
 /-- The lifted module of a flat lift is quasi-coherent. -/
 theorem isQuasicoherentOnSite_flatLiftModule (M : ThickeningFlatLift ξ h hh) :
-    (flatLiftModule h hh M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (flatLiftModule h hh M)) :=
   isQuasicoherentOnSite_of_isFinitePresentation _ (isFinitePresentation_flatLiftModule h hh M)
 
 /-- The lifted module of a flat lift is flat over `T'`: flatness over the base
@@ -410,3 +412,4 @@ theorem nonempty_thickeningLift_iff :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

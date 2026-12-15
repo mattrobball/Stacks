@@ -62,11 +62,13 @@ the sheafification adjunction, for any site with set-valued sheafification.
 * [Stacks Project, Tag 044M](https://stacks.math.columbia.edu/tag/044M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w z
 
@@ -95,7 +97,7 @@ theorem isLocallySurjective_toSheafify_of_hasSheafify
     rw [Category.comp_id, ← Category.assoc, toSheafify_sheafifyLift, hfac]
   exact isIso_of_mono_of_isSplitEpi G.ι
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
 
@@ -194,12 +196,13 @@ theorem isIso_quotientSheafDesc_of_isLocallySurjective (j : PreRelation R U)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
   [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
 
@@ -220,3 +223,4 @@ noncomputable abbrev HasRepresentableQuotient (G : GroupoidInAlgebraicSpaces sit
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -94,15 +94,17 @@ underlying object — rather than through
   sites `(S_étale, 𝒪) ⟶ (S_Zar, 𝒪_S)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
 
 /-- The sheaf of `𝒪_T`-modules attached to a sheaf of `𝒪_{X_étale}`-modules `𝓕` and an object
 `V` of the small étale site of `X` with scheme `T`: over an open `W` of `T` its sections are the
@@ -212,13 +214,13 @@ public theorem objStructureSection_eq_appLE (W : X.Opens) (a : Γ(X, W)) :
       ((objHom B X hX V ⁻¹ᵁ W).ι ≫ objHom B X hX V).appLE W ⊤
         (Scheme.Opens.top_le_ι_preimage
           (U := objHom B X hX V ⁻¹ᵁ W) le_rfl) a := by
-  change ((Scheme.Opens.topIso (objHom B X hX V ⁻¹ᵁ W)).inv).hom
-    ((Scheme.Hom.app (objHom B X hX V) W).hom a) = _
+  change ((AlgebraicGeometry.Scheme.Opens.topIso (objHom B X hX V ⁻¹ᵁ W)).inv).hom
+    ((AlgebraicGeometry.Scheme.Hom.app (objHom B X hX V) W).hom a) = _
   rw [← Scheme.Opens.ι_appLE_top (objHom B X hX V ⁻¹ᵁ W)
     (Scheme.Opens.top_le_ι_preimage
       (U := objHom B X hX V ⁻¹ᵁ W) le_rfl),
-    ← ConcreteCategory.comp_apply, ← Scheme.Hom.appLE_eq_app,
-    Scheme.Hom.appLE_comp_appLE]
+    ← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Hom.appLE_eq_app,
+    AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
 
 /-- **A section of `𝒪_{X_étale}` over an open of `X` restricts, along the factorization
 `AlgebraicGeometry.SmallEtale.objOpenHom`, to its pullback along `h`.**  Both are the image of the
@@ -239,7 +241,7 @@ public theorem map_structureSection (W : X.Opens) (a : Γ(X, W)) :
         (((objHom B X hX V).app W).hom a) := by
   have hΓ : (commRingStructureSheaf B X hX).obj.map (objOpenHom B hX V W).op =
       ((toScheme B X hX).map (objOpenHom B hX V W)).appLE ⊤ ⊤ le_rfl :=
-    (Scheme.Hom.appLE_eq_app ((toScheme B X hX).map (objOpenHom B hX V W))).symm
+    (AlgebraicGeometry.Scheme.Hom.appLE_eq_app ((toScheme B X hX).map (objOpenHom B hX V W))).symm
   have hk : (toScheme B X hX).map (objOpenHom B hX V W) ≫ W.ι =
       (objHom B X hX V ⁻¹ᵁ W).ι ≫ objHom B X hX V :=
     Eq.trans (toScheme_map_comp_ι B hX W (objOpenHom B hX V W))
@@ -262,9 +264,9 @@ public theorem map_structureSection (W : X.Opens) (a : Γ(X, W)) :
     (((toScheme B X hX).map (objOpenHom B hX V W)).appLE ⊤ ⊤ le_rfl) a).symm ?_
   exact congrArg (fun m : Γ(X, W) ⟶ Γ((objHom B X hX V ⁻¹ᵁ W).toScheme, ⊤) =>
     ConcreteCategory.hom m a)
-    (Eq.trans (Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _) (key _ _ hk _ _))
+    (Eq.trans (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _) (key _ _ hk _ _))
 
-variable {Y : Scheme.{u}} (f : X ⟶ Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The function pulled back from `Y` restricts to the function pulled back from `Y`.**
 `AlgebraicGeometry.SmallEtale.pullbackSection` is the function on `f⁻¹W ⊆ X` pulled back from
@@ -330,14 +332,14 @@ end Vanishing
 
 section Transport
 
-variable {Y : Scheme.{u}} (f : X ⟶ Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks 04BX at the spelling of an object of the small étale site.**  The structure
 morphism `h : T ⟶ X` of an object is étale, so the canonical map `h^*Ω_{X/Y} ⟶ Ω_{T/Y}` of
 Stacks 01UV is an isomorphism; this is that isomorphism, taken at the composite `h ≫ f` as the
 object presents it. -/
 public noncomputable abbrev objDifferentialsIso :
-    (Scheme.Modules.pullback (objHom B X hX V)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (objHom B X hX V)).obj
         (Scheme.Hom.relativeDifferentials f) ≅
       Scheme.Hom.relativeDifferentials (objHom B X hX V ≫ f) :=
   Scheme.Hom.etaleRelativeDifferentialsIso (objHom B X hX V) f
@@ -372,9 +374,9 @@ where the universal property of `Ω_{X/Y}` can be applied to them. -/
 public noncomputable def objTransport
     (hD : ∀ (W : Y.Opens) (b : Γ(Y, W)), D.d (pullbackSection B hX f W b) = 0) :
     Scheme.Hom.relativeDifferentials f ⟶
-      (Scheme.Modules.pushforward (objHom B X hX V)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B X hX V)).obj
         (objZariskiModule B hX F V) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
       (Scheme.Hom.relativeDifferentials f) (objZariskiModule B hX F V))
     ((objDifferentialsIso B hX V f).hom ≫ objDesc B hX D V f hD)
 
@@ -400,21 +402,21 @@ public theorem objTransport_universalRelativeDerivation
     (hD : ∀ (W : Y.Opens) (b : Γ(Y, W)), D.d (pullbackSection B hX f W b) = 0)
     (W : X.Opens) (a : Γ(X, W)) :
     (objTransport B hX D V f hD).val.app (op W)
-        ((f.universalRelativeDerivation).d a) =
+        (((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).d a) =
       F.val.map (objOpenHom B hX V W).op
         ((zariskiRestrictionData B hX D).d (X := op W) a) := by
   have hsplit : objTransport B hX D V f hD =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
           (Scheme.Hom.relativeDifferentials f)
           (Scheme.Hom.relativeDifferentials (objHom B X hX V ≫ f)))
             (objDifferentialsIso B hX V f).hom ≫
-        (Scheme.Modules.pushforward (objHom B X hX V)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B X hX V)).map
           (objDesc B hX D V f hD) :=
     Adjunction.homEquiv_naturality_right _ _ _
   refine Eq.trans (congrArg (fun m : Scheme.Hom.relativeDifferentials f ⟶
-      (Scheme.Modules.pushforward (objHom B X hX V)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B X hX V)).obj
         (objZariskiModule B hX F V) =>
-      m.val.app (op W) ((f.universalRelativeDerivation).d a)) hsplit) ?_
+      m.val.app (op W) (((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).d a)) hsplit) ?_
   refine Eq.trans (congrArg
     ((objDesc B hX D V f hD).val.app (op (objHom B X hX V ⁻¹ᵁ W)))
     (Scheme.Hom.isRelativeDifferentialsMap_etaleRelativeDifferentialsIso
@@ -453,9 +455,9 @@ public theorem objZariskiRestriction_congr
       (inverseImageStructureMap f)).hom_ext ?_
     refine PresheafOfModulesOfCommRing.Derivation.ext (funext fun W => AddMonoidHom.ext fun a => ?_)
     refine Eq.trans (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply
-      (f.universalRelativeDerivation) (objTransport B hX D₁ V f hD₁).val a) ?_
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)) (objTransport B hX D₁ V f hD₁).val a) ?_
     refine Eq.trans ?_ (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply
-      (f.universalRelativeDerivation) (objTransport B hX D₂ V f hD₂).val a).symm
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)) (objTransport B hX D₂ V f hD₂).val a).symm
     refine Eq.trans
       (objTransport_universalRelativeDerivation B hX D₁ V f hD₁ W.unop a) ?_
     refine Eq.trans ?_
@@ -464,7 +466,7 @@ public theorem objZariskiRestriction_congr
       (PresheafOfModulesOfCommRing.Derivation.congr_d hz a)
   have hcomp : (objDifferentialsIso B hX V f).hom ≫ objDesc B hX D₁ V f hD₁ =
       (objDifferentialsIso B hX V f).hom ≫ objDesc B hX D₂ V f hD₂ :=
-    ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX V)).homEquiv
       (Scheme.Hom.relativeDifferentials f) (objZariskiModule B hX F V)).injective htr
   have hdesc : objDesc B hX D₁ V f hD₁ = objDesc B hX D₂ V f hD₂ :=
     (Iso.cancel_iso_hom_left (objDifferentialsIso B hX V f) _ _).mp hcomp
@@ -524,7 +526,7 @@ end Transport
 
 section Determined
 
-variable {Y : Scheme.{u}} (f : X ⟶ Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **The existence half of the universal property of `d^a`, and so the other composite of the
 invertibility clause of Stacks 04CS.**  The comparison map `c''` of a derivation `D` of
@@ -553,7 +555,7 @@ public theorem associatedDerivation_postcomp_differentialsComparison
     (associatedDerivation B hX f).postcomp
         (differentialsComparison B hX f D hD).val = D := by
   -- the adjunct of the identity carries `d_{X/Y}` to the small Zariski restriction of `d^a`
-  have hunit : (f.universalRelativeDerivation).postcomp
+  have hunit : ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         (((associatedModuleAdjunction B X hX).homEquiv
           (Scheme.Hom.relativeDifferentials f)
           (associatedRelativeDifferentials B hX f))
@@ -565,7 +567,7 @@ public theorem associatedDerivation_postcomp_differentialsComparison
       (associatedDerivation_pullbackSection_eq_zero B hX f))
     exact congrArg (fun m : associatedRelativeDifferentials B hX f ⟶
         associatedRelativeDifferentials B hX f =>
-      (f.universalRelativeDerivation).postcomp
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         (((associatedModuleAdjunction B X hX).homEquiv
           (Scheme.Hom.relativeDifferentials f)
           (associatedRelativeDifferentials B hX f)) m).val)
@@ -588,7 +590,7 @@ public theorem associatedDerivation_postcomp_differentialsComparison
     refine Eq.trans ?_ (differentialsComparison_adjunct B hX f D hD)
     exact congrArg (fun m : Scheme.Hom.relativeDifferentials f ⟶
         (restrictModule B X hX).obj F =>
-      (f.universalRelativeDerivation).postcomp m.val)
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp m.val)
       (Eq.trans ((associatedModuleAdjunction B X hX).homEquiv_naturality_right
         (𝟙 (associatedRelativeDifferentials B hX f))
         (differentialsComparison B hX f D hD)).symm
@@ -622,3 +624,4 @@ end Determined
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

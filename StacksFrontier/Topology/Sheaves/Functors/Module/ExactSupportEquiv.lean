@@ -49,6 +49,7 @@ the sheaf `i_* 𝒪_Z` vanishes, so there `ψ` has nothing to say.
 * [Stacks Project, Tag 0932](https://stacks.math.columbia.edu/tag/0932)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
@@ -469,3 +470,4 @@ end ClosedQuotientMorphismOfRingedSpaces
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

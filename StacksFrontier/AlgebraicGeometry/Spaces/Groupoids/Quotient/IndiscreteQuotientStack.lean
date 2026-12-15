@@ -44,7 +44,8 @@ objects of it is effective in the sense of Stacks 0CXT, over every base cocone w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u u₁ u₂ v₁ v₂
 
@@ -100,8 +101,9 @@ end FullyFaithful
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hobj : ∀ T, Subsingleton (G.objects.obj.obj T))
   (harr : ∀ T, Subsingleton (G.arrows.obj.obj T))
@@ -126,32 +128,32 @@ include hobj harr in
 /-- The pointwise groupoid fibration of `G` has a full and faithful projection. -/
 private theorem full_faithful_quotientPrestack_p :
     (quotientPrestack G).p.Full ∧ (quotientPrestack G).p.Faithful := by
-  have : (ULiftHom.down : ULiftHom.{u + 1} (presheafOfGroupoids
+  have : (ULiftHom.down : ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤ _).Full :=
-    Functor.full_uliftHomDown
-  have : (ULiftHom.down : ULiftHom.{u + 1} (presheafOfGroupoids
+    CategoryTheory.Functor.full_uliftHomDown
+  have : (ULiftHom.down : ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj ⥤ _).Faithful :=
-    Functor.faithful_uliftHomDown
-  have := full_presheafOfGroupoids_p (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+    CategoryTheory.Functor.faithful_uliftHomDown
+  have := CategoryTheory.full_presheafOfGroupoids_p (evaluationGroupoidFunctor G.toGroupoidInFunctors)
     (fun T => nonempty_evaluation_hom G hobj (op T))
-  have := faithful_presheafOfGroupoids_p (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+  have := CategoryTheory.faithful_presheafOfGroupoids_p (evaluationGroupoidFunctor G.toGroupoidInFunctors)
     (fun T => subsingleton_evaluation_hom G harr (op T))
   exact ⟨show Functor.Full (ULiftHom.down ⋙
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) from
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) from
       inferInstance,
     show Functor.Faithful (ULiftHom.down ⋙
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) from
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) from
       inferInstance⟩
 
 include hobj harr in
 /-- **The projection of the quotient stack of an indiscrete groupoid is full.** -/
 theorem full_quotientStack_p : (quotientStack G).p.Full := by
   have : (ULiftHom.down : ULiftHom.{u + 1} (BigFppfOver C S hS) ⥤ _).Full :=
-    Functor.full_uliftHomDown
+    CategoryTheory.Functor.full_uliftHomDown
   have : (ULiftHom.down : ULiftHom.{u + 1} (BigFppfOver C S hS) ⥤ _).Faithful :=
-    Functor.faithful_uliftHomDown
+    CategoryTheory.Functor.faithful_uliftHomDown
   obtain ⟨_, _⟩ := full_faithful_quotientPrestack_p G hobj harr
-  exact Functor.Stackification.full_of_full_of_faithful
+  exact CategoryTheory.Functor.Stackification.full_of_full_of_faithful
     (isFibredOneMorphism_toQuotientStack G) (BigFppfOver.topology C S hS)
     (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G)
     (isStack_quotientStack G).isMorSheaf
@@ -161,11 +163,11 @@ include hobj harr in
 /-- **The projection of the quotient stack of an indiscrete groupoid is faithful.** -/
 theorem faithful_quotientStack_p : (quotientStack G).p.Faithful := by
   have : (ULiftHom.down : ULiftHom.{u + 1} (BigFppfOver C S hS) ⥤ _).Full :=
-    Functor.full_uliftHomDown
+    CategoryTheory.Functor.full_uliftHomDown
   have : (ULiftHom.down : ULiftHom.{u + 1} (BigFppfOver C S hS) ⥤ _).Faithful :=
-    Functor.faithful_uliftHomDown
+    CategoryTheory.Functor.faithful_uliftHomDown
   obtain ⟨_, _⟩ := full_faithful_quotientPrestack_p G hobj harr
-  exact Functor.Stackification.faithful_of_full_of_faithful
+  exact CategoryTheory.Functor.Stackification.faithful_of_full_of_faithful
     (isFibredOneMorphism_toQuotientStack G) (BigFppfOver.topology C S hS)
     (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G)
     (isStack_quotientStack G).isMorSheaf
@@ -175,7 +177,7 @@ theorem faithful_quotientStack_p : (quotientStack G).p.Faithful := by
 the quotient stack: the image of that point. -/
 theorem exists_quotientStack_p_obj_eq (T : BigFppfOver C S hS)
     (x : G.objects.obj.obj (op T)) : ∃ ξ : (quotientStack G).obj, (quotientStack G).p.obj ξ = T :=
-  let a₀ : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj := ⟨T, x⟩
+  let a₀ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj := ⟨T, x⟩
   let a : (quotientPrestack G).obj := ULiftHom.objUp.{u + 1, u + 1} a₀
   ⟨(toQuotientStack G).obj a, Functor.congr_obj (isFibredOneMorphism_toQuotientStack G).comp_eq a⟩
 
@@ -219,3 +221,4 @@ theorem isEffectiveSystem_quotientStack_trivialGroup
   exact isEffectiveSystem_quotientStack_of_subsingleton Q.groupoid hobj harr hne ξ c
 
 end AlgebraicGeometry.Stack
+end Stacks

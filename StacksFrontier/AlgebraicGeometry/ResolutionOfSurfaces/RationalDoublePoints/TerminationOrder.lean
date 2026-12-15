@@ -49,17 +49,19 @@ completion, contradicting `AlgebraicGeometry.exists_isRegularLocalRing_of_pointB
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The isomorphism class of the completion of a local ring along its maximal ideal. -/
 def completionClass (R : Type u) [CommRing R] [IsLocalRing R] :
-    Quotient (isIsomorphicSetoid CommRingCat.{u}) :=
+    _root_.Quotient (isIsomorphicSetoid CommRingCat.{u}) :=
   Quotient.mk _ (CommRingCat.of (AdicCompletion (maximalIdeal R) R))
 
 /-- Isomorphic local rings have the same completion class. -/
@@ -108,8 +110,8 @@ namespace RationalDoublePointSituation
 
 /-- The blowup of `Spec(A)` in the maximal ideal is locally Noetherian. -/
 theorem isLocallyNoetherian_blowUp (S : RationalDoublePointSituation.{u}) :
-    IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
-  LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
+    AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
 
 /-- **A singular point of the blowup of a Situation 0BGC is closed.** -/
 theorem isClosed_of_mem_singularLocus_blowUp (S : RationalDoublePointSituation.{u})
@@ -148,7 +150,7 @@ end RationalDoublePointSituation
 /-- **The termination relation.** `blowUpSingularRel a' a` says that `a` is the completion class
 of the ring of a Situation [Stacks, Tag 0BGC] and `a'` the completion class of the local ring at
 a singular point of the blowup of its spectrum in the maximal ideal. -/
-def blowUpSingularRel (a' a : Quotient (isIsomorphicSetoid CommRingCat.{u})) : Prop :=
+def blowUpSingularRel (a' a : _root_.Quotient (isIsomorphicSetoid CommRingCat.{u})) : Prop :=
   ∃ (S : RationalDoublePointSituation.{u}) (q : blowUp (maximalIdealSheaf S.A)),
     completionClass S.A = a ∧ q ∈ singularLocus (blowUp (maximalIdealSheaf S.A)) ∧
       completionClass ((blowUp (maximalIdealSheaf S.A)).presheaf.stalk q) = a'
@@ -156,7 +158,7 @@ def blowUpSingularRel (a' a : Quotient (isIsomorphicSetoid CommRingCat.{u})) : P
 /-- **The predecessors of the class of a Situation 0BGC are the classes of the singular points of
 its own blowup.** -/
 theorem exists_mem_singularLocus_of_blowUpSingularRel (S : RationalDoublePointSituation.{u})
-    {a' : Quotient (isIsomorphicSetoid CommRingCat.{u})}
+    {a' : _root_.Quotient (isIsomorphicSetoid CommRingCat.{u})}
     (h : blowUpSingularRel a' (completionClass S.A)) :
     ∃ z ∈ singularLocus (blowUp (maximalIdealSheaf S.A)),
       completionClass ((blowUp (maximalIdealSheaf S.A)).presheaf.stalk z) = a' := by
@@ -212,7 +214,7 @@ theorem map_maximalIdeal_eq_span_of_ringEquiv {R O O' : Type*} [CommRing R]
   rfl
 
 /-- Transport of the maximal ideal of a local ring along an equality of points. -/
-private theorem eqRec_maximalIdeal_stalk {X : Scheme.{u}} {x x' : X} (h : x = x') :
+private theorem eqRec_maximalIdeal_stalk {X : AlgebraicGeometry.Scheme.{u}} {x x' : X} (h : x = x') :
     (h ▸ maximalIdeal (X.presheaf.stalk x) : Ideal (X.presheaf.stalk x')) =
       maximalIdeal (X.presheaf.stalk x') := by
   subst h
@@ -222,7 +224,7 @@ private theorem eqRec_maximalIdeal_stalk {X : Scheme.{u}} {x x' : X} (h : x = x'
 the ring of a Situation [Stacks, Tag 0BGC], the element satisfies `Inv`, and the class of the ring
 is not accessible. -/
 abbrev descentStagePred (Inv : ∀ (R : Type u) [CommRing R] [IsLocalRing R], R → Prop) :
-    (Y : Scheme.{u}) → (q : Y) → Y.presheaf.stalk q → Prop := fun Y q e =>
+    (Y : AlgebraicGeometry.Scheme.{u}) → (q : Y) → Y.presheaf.stalk q → Prop := fun Y q e =>
   (∃ S' : RationalDoublePointSituation.{u}, Nonempty (S'.A ≃+* Y.presheaf.stalk q)) ∧
     Inv (Y.presheaf.stalk q) e ∧
     ¬ Acc blowUpSingularRel (completionClass (Y.presheaf.stalk q))
@@ -332,7 +334,7 @@ theorem acc_completionClass_of_descent
   by_contra hacc
   let C := S.completion
   let eC : C.A ≃+* C.base.presheaf.stalk C.closedPoint :=
-    (stalkClosedPointIso (.of C.A)).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.stalkClosedPointIso (.of C.A)).commRingCatIsoToRingEquiv.symm
   let xC : C.A := algebraMap S.A (AdicCompletion (maximalIdeal S.A) S.A) x
   have hxC : Inv C.A xC := hcompl S.A x hx
   have hcls : completionClass (C.base.presheaf.stalk C.closedPoint) = completionClass S.A :=
@@ -407,3 +409,4 @@ theorem acc_completionClass_of_levels
 end AlgebraicGeometry
 
 end
+end Stacks

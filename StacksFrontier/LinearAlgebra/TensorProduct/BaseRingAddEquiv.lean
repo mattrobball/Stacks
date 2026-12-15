@@ -28,11 +28,13 @@ different rings.
   inverse on pure tensors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
-open scoped TensorProduct
+open scoped TensorProduct _root_.TensorProduct
 
 variable {R₁ R₂ N₁ N₂ M₁ M₂ : Type*} [CommRing R₁] [CommRing R₂]
   [AddCommGroup N₁] [AddCommGroup N₂] [AddCommGroup M₁] [AddCommGroup M₂]
@@ -42,16 +44,16 @@ variable {R₁ R₂ N₁ N₂ M₁ M₂ : Type*} [CommRing R₁] [CommRing R₂]
 def tmulAddHomOfAddEquiv (eN : N₁ ≃+ N₂) (eM : M₁ ≃+ M₂) : N₁ →+ M₁ →+ N₂ ⊗[R₂] M₂ where
   toFun n :=
     { toFun := fun m => eN n ⊗ₜ[R₂] eM m
-      map_zero' := by rw [map_zero, tmul_zero]
-      map_add' := fun m m' => by rw [map_add, tmul_add] }
+      map_zero' := by rw [map_zero, TensorProduct.tmul_zero]
+      map_add' := fun m m' => by rw [map_add, TensorProduct.tmul_add] }
   map_zero' := by
     refine AddMonoidHom.ext fun m => ?_
     change eN 0 ⊗ₜ[R₂] eM m = 0
-    rw [map_zero, zero_tmul]
+    rw [map_zero, TensorProduct.zero_tmul]
   map_add' n n' := by
     refine AddMonoidHom.ext fun m => ?_
     change eN (n + n') ⊗ₜ[R₂] eM m = eN n ⊗ₜ[R₂] eM m + eN n' ⊗ₜ[R₂] eM m
-    rw [map_add, add_tmul]
+    rw [map_add, TensorProduct.add_tmul]
 
 /-- `TensorProduct.tmulAddHomOfAddEquiv eN eM` sends `(n, m)` to `eN n ⊗ eM m`. -/
 theorem tmulAddHomOfAddEquiv_apply (eN : N₁ ≃+ N₂) (eM : M₁ ≃+ M₂) (n : N₁) (m : M₁) :
@@ -65,14 +67,14 @@ theorem tmulAddHomOfAddEquiv_balanced (ρ : R₁ ≃+* R₂) (eN : N₁ ≃+ N�
     tmulAddHomOfAddEquiv (R₂ := R₂) eN eM (r • n) m =
       tmulAddHomOfAddEquiv (R₂ := R₂) eN eM n (r • m) := by
   change eN (r • n) ⊗ₜ[R₂] eM m = eN n ⊗ₜ[R₂] eM (r • m)
-  rw [hN, hM, smul_tmul]
+  rw [hN, hM, TensorProduct.smul_tmul]
 
 /-- The additive map `N₁ ⊗_{R₁} M₁ →+ N₂ ⊗_{R₂} M₂` carrying `n ⊗ m` to `eN n ⊗ eM m`. -/
 def addMonoidHomOfRingEquiv (ρ : R₁ ≃+* R₂) (eN : N₁ ≃+ N₂) (eM : M₁ ≃+ M₂)
     (hN : ∀ (r : R₁) (n : N₁), eN (r • n) = ρ r • eN n)
     (hM : ∀ (r : R₁) (m : M₁), eM (r • m) = ρ r • eM m) :
     N₁ ⊗[R₁] M₁ →+ N₂ ⊗[R₂] M₂ :=
-  liftAddHom (tmulAddHomOfAddEquiv eN eM) (tmulAddHomOfAddEquiv_balanced ρ eN eM hN hM)
+  TensorProduct.liftAddHom (tmulAddHomOfAddEquiv eN eM) (tmulAddHomOfAddEquiv_balanced ρ eN eM hN hM)
 
 /-- `TensorProduct.addMonoidHomOfRingEquiv` sends `n ⊗ m` to `eN n ⊗ eM m`. -/
 @[simp]
@@ -130,3 +132,4 @@ theorem addEquivOfRingEquiv_symm_tmul (ρ : R₁ ≃+* R₂) (eN : N₁ ≃+ N�
 end TensorProduct
 
 end
+end Stacks

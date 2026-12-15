@@ -36,25 +36,27 @@ the covering number assume `U` quasi-compact.
 * [Stacks Project, Tag 01XI](https://stacks.math.columbia.edu/tag/01XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The least number of affine opens in a finite affine open cover of an open subscheme `U`,
 and zero if `U` has no finite affine open cover. -/
-noncomputable def minimalAffineCoverCardinality {X : Scheme.{u}} (U : X.Opens) : ℕ :=
-  sInf {n : ℕ | ∃ V : Fin n → X.Opens, (∀ i, IsAffineOpen (V i)) ∧ iSup V = U}
+noncomputable def minimalAffineCoverCardinality {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) : ℕ :=
+  sInf {n : ℕ | ∃ V : Fin n → X.Opens, (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧ iSup V = U}
 
 add_to_stacks 01XI "affine covering number" AlgebraicGeometry.minimalAffineCoverCardinality
 
 /-- A quasi-compact open subscheme has a finite affine open cover indexed by a `Fin`. -/
-theorem exists_fin_affine_cover_of_isCompact {X : Scheme.{u}} (U : X.Opens)
+theorem exists_fin_affine_cover_of_isCompact {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : IsCompact (U : Set X)) :
-    ∃ n, ∃ V : Fin n → X.Opens, (∀ i, IsAffineOpen (V i)) ∧ iSup V = U := by
+    ∃ n, ∃ V : Fin n → X.Opens, (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧ iSup V = U := by
   classical
   obtain ⟨Us, hUs, hUs_finite, hUs_sup⟩ :=
     X.isBasis_affineOpens.exists_finite_of_isCompact hU
@@ -71,36 +73,37 @@ theorem exists_fin_affine_cover_of_isCompact {X : Scheme.{u}} (U : X.Opens)
 
 /-- The infimum defining the affine covering number of a quasi-compact open subscheme is
 attained: there is an affine open cover indexed by `Fin (t U)`. -/
-theorem exists_affine_cover_card_eq {X : Scheme.{u}} (U : X.Opens)
+theorem exists_affine_cover_card_eq {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : IsCompact (U : Set X)) :
     ∃ V : Fin (minimalAffineCoverCardinality U) → X.Opens,
-      (∀ i, IsAffineOpen (V i)) ∧ iSup V = U :=
-  Nat.sInf_mem (s := {n : ℕ | ∃ V : Fin n → X.Opens, (∀ i, IsAffineOpen (V i)) ∧ iSup V = U})
+      (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧ iSup V = U :=
+  Nat.sInf_mem (s := {n : ℕ | ∃ V : Fin n → X.Opens, (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧ iSup V = U})
     (exists_fin_affine_cover_of_isCompact U hU)
 
 /-- The affine covering number of the empty open subscheme is zero. -/
 @[simp]
-theorem minimalAffineCoverCardinality_bot (X : Scheme.{u}) :
+theorem minimalAffineCoverCardinality_bot (X : AlgebraicGeometry.Scheme.{u}) :
     minimalAffineCoverCardinality (⊥ : X.Opens) = 0 :=
   Nat.eq_zero_of_le_zero
     (Nat.sInf_le ⟨Fin.elim0, fun i ↦ Fin.elim0 i, by simp⟩)
 
 /-- The affine covering number of an open subscheme `U`, computed in `U` regarded as a scheme in
 its own right, is at most the affine covering number of `U` in the ambient scheme. -/
-theorem minimalAffineCoverCardinality_top_le {X : Scheme.{u}} (U : X.Opens)
+theorem minimalAffineCoverCardinality_top_le {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : IsCompact (U : Set X)) :
-    minimalAffineCoverCardinality (⊤ : (U : Scheme).Opens) ≤
+    minimalAffineCoverCardinality (⊤ : (U : AlgebraicGeometry.Scheme).Opens) ≤
       minimalAffineCoverCardinality U := by
   classical
   obtain ⟨V, hV, hVcover⟩ := exists_affine_cover_card_eq U hU
   have hVle (i : _) : V i ≤ (U.ι).opensRange := by
-    rw [Scheme.Opens.opensRange_ι, ← hVcover]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, ← hVcover]
     exact le_iSup V i
   refine Nat.sInf_le ⟨fun i ↦ U.ι ⁻¹ᵁ V i, fun i ↦ (hV i).preimage_of_isOpenImmersion _ (hVle i),
     ?_⟩
-  rw [← Scheme.Hom.preimage_iSup, hVcover]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcover]
   simp
 
 end AlgebraicGeometry
 
 end
+end Stacks

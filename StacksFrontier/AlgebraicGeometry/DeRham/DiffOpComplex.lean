@@ -55,15 +55,17 @@ of a morphism of schemes is a cochain complex concentrated in non-negative degre
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (a : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
 
 /-- **The sheaf `Ω^p_{X/S}` of relative differential `p`-forms, as an object of the category of
 finite-order differential operators on `X/S`.** It is quasi-coherent, being an exterior power of
@@ -120,3 +122,4 @@ noncomputable def deRhamDiffOpComplex :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

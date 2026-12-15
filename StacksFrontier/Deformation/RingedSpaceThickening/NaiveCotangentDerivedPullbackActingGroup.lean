@@ -120,11 +120,11 @@ within the heartbeat budget, while the same composite formed at the generic site
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.SheafOfModules (inverseImageBaseRingOnMiddle ringedSpaceStructureMap
   canonicalConormalSequence canonicalConormalCokernelIsoDifferentials naiveCotangentComplex)
-open AlgebraicGeometry.SheafOfModules ( moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 universe v u w z t
 
@@ -157,7 +157,7 @@ theorem nonempty_extZeroDerivedPullbackAddEquiv
     {W : SheafOfModules.{u} (structureSheafRing X₁)}
     (e : (DerivedCategory.homologyFunctor _ 0).obj (DerivedCategory.Q.obj K) ≅ W)
     (G : SheafOfModules.{u} (structureSheafRing X₂)) :
-    Nonempty (DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
+    Nonempty (CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
         ((DerivedCategory.singleFunctor _ 0).obj G) 0 ≃+
       (W ⟶ (modulePushforward g).obj G)) := by
   obtain ⟨L, l, hl, hLE, hKF⟩ := exists_boundedAbove_kFlatResolution X₁ 0 K
@@ -183,7 +183,7 @@ theorem nonempty_extZeroDerivedPullbackAddEquiv
       StacksDraft.ExtZero.derivedHomologyZeroIsoCokernel L
         (L.isZero_of_isStrictlyLE 0 1 (by omega))
   exact ⟨((StacksDraft.ExtZero.extZeroAddEquiv _ ePulled G).trans
-    (Adjunction.cokernelHomAddEquiv (modulePullbackPushforwardAdjunction g)
+    (CategoryTheory.Adjunction.cokernelHomAddEquiv (modulePullbackPushforwardAdjunction g)
       (L.d (-1) 0) G)).trans
     (StacksDraft.TwoTermExt.precompAddEquiv eW ((modulePushforward g).obj G))⟩
 
@@ -194,7 +194,7 @@ def extZeroDerivedPullbackAddEquiv
     {W : SheafOfModules.{u} (structureSheafRing X₁)}
     (e : (DerivedCategory.homologyFunctor _ 0).obj (DerivedCategory.Q.obj K) ≅ W)
     (G : SheafOfModules.{u} (structureSheafRing X₂)) :
-    DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
         ((DerivedCategory.singleFunctor _ 0).obj G) 0 ≃+
       (W ⟶ (modulePushforward g).obj G) :=
   (nonempty_extZeroDerivedPullbackAddEquiv g K e G).some
@@ -205,7 +205,7 @@ end ExtZero
 living in cohomological degrees `≤ 0`: so does `Lg^*K`, and `𝒢[0]` lives in degrees `≥ 0`. -/
 theorem extDerivedPullback_eq_zero_of_neg
     (G : SheafOfModules.{u} (structureSheafRing X₂)) {i : ℤ} (hi : i < 0)
-    (ξ : DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
+    (ξ : CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj K))
       ((DerivedCategory.singleFunctor _ 0).obj G) i) : ξ = 0 :=
   have : ((derivedPullback g).obj (DerivedCategory.Q.obj K)).IsLE 0 :=
     isLE_derivedPullback_Q_obj g 0 K
@@ -248,27 +248,27 @@ namespace AlgebraicGeometry.RingedSpaceThickening
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X₁ X₂ S₁ : RingedSpace.{u, u}} (g : X₂ ⟶ X₁) (f₁ : X₁ ⟶ S₁)
-  (G : SheafOfModules.{u} (structureSheafRing X₂))
+  (G : SheafOfModules.{u} (Stacks.structureSheafRing X₂))
 
 /-- `𝖭𝖫_{X₁/S₁}` has no terms outside degrees `-1` and `0`, so in particular none above
 degree `0`: it is `HomologicalComplex.double` of the conormal map of the canonical
 presentation. -/
-instance isStrictlyLE_naiveCotangentComplex :
+instance _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.isStrictlyLE_naiveCotangentComplex :
     CochainComplex.IsStrictlyLE
-      (show CochainComplex (SheafOfModules.{u} (structureSheafRing X₁)) ℤ from
-        AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁) 0 := by
+      (show CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X₁)) ℤ from
+        Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁) 0 := by
   rw [CochainComplex.isStrictlyLE_iff]
   intro i hi
-  exact AlgebraicGeometry.RingedSpace.naiveCotangentComplex_isZero_X f₁ i (by omega) (by omega)
+  exact Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex_isZero_X f₁ i (by omega) (by omega)
 
 /-- **`H⁰(𝖭𝖫_{X₁/S₁}) = Ω_{X₁/S₁}`**, the degree `0` half of **Stacks 08TY** at a morphism of
 ringed spaces, read in the derived category of `𝒪_{X₁}`-modules. -/
-def homologyZeroNaiveCotangentIsoDifferentials :
-    (DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X₁)) 0).obj
-        ((DerivedCategory.Q (C := SheafOfModules.{u} (structureSheafRing X₁))).obj
-          (show CochainComplex (SheafOfModules.{u} (structureSheafRing X₁)) ℤ from
-            AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁)) ≅
-      (show SheafOfModules.{u} (structureSheafRing X₁) from relativeDifferentials f₁) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homologyZeroNaiveCotangentIsoDifferentials :
+    (DerivedCategory.homologyFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X₁)) 0).obj
+        ((DerivedCategory.Q (C := SheafOfModules.{u} (Stacks.structureSheafRing X₁))).obj
+          (show CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X₁)) ℤ from
+            Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁)) ≅
+      (show SheafOfModules.{u} (Stacks.structureSheafRing X₁) from Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁) :=
   Stacks.SheafOfModules.naiveCotangentHomologyZeroIsoDifferentials.{u, u, u, u, u + 1}
     (Opens.grothendieckTopology X₁.carrier) (inverseImageBaseRingOnMiddle f₁) X₁.sheaf
     (ringedSpaceStructureMap f₁)
@@ -283,32 +283,32 @@ the outer two groups of the source's display.  Nothing is assumed beyond the two
 ringed spaces: the flatness of the degree `0` term of `𝖭𝖫_{X₁/S₁}` that the source's reduction
 step invokes is not needed, because `Ext⁰` out of `Lg^*𝖭𝖫_{X₁/S₁}` is computed here directly
 rather than through the comparison with the degreewise pullback. -/
-def extZeroDerivedPullbackNaiveCotangentAddEquiv :
-    DerivedCategory.Ext (derivedPullbackNaiveCotangent g f₁)
-        ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X₂)) 0).obj G)
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.extZeroDerivedPullbackNaiveCotangentAddEquiv :
+    Stacks.CategoryTheory.DerivedCategory.Ext (Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangent g f₁)
+        ((DerivedCategory.singleFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X₂)) 0).obj G)
         0 ≃+
-      ((show SheafOfModules.{u} (structureSheafRing X₁) from relativeDifferentials f₁) ⟶
+      ((show SheafOfModules.{u} (Stacks.structureSheafRing X₁) from Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁) ⟶
         (modulePushforward g).obj G) :=
   Stacks.Cohomology.KFlatDerivedPullback.extZeroDerivedPullbackAddEquiv g
-    (show CochainComplex (SheafOfModules.{u} (structureSheafRing X₁)) ℤ from
-      AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁)
-    (homologyZeroNaiveCotangentIsoDifferentials f₁) G
+    (show CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X₁)) ℤ from
+      Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.homologyZeroNaiveCotangentIsoDifferentials f₁) G
 
 /-- `Ext^i_{𝒪_{X₂}}(Lg^*𝖭𝖫_{X₁/S₁}, 𝒢₂)` vanishes for `i < 0`: the naive cotangent complex lives
 in cohomological degrees `≤ 0`, hence so does its derived pullback. -/
-theorem extDerivedPullbackNaiveCotangent_eq_zero_of_neg {i : ℤ} (hi : i < 0)
-    (ξ : DerivedCategory.Ext (derivedPullbackNaiveCotangent g f₁)
-      ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X₂)) 0).obj G) i) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.extDerivedPullbackNaiveCotangent_eq_zero_of_neg {i : ℤ} (hi : i < 0)
+    (ξ : Stacks.CategoryTheory.DerivedCategory.Ext (Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangent g f₁)
+      ((DerivedCategory.singleFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X₂)) 0).obj G) i) :
     ξ = 0 :=
   Stacks.Cohomology.KFlatDerivedPullback.extDerivedPullback_eq_zero_of_neg g
-    (show CochainComplex (SheafOfModules.{u} (structureSheafRing X₁)) ℤ from
-      AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁) G hi ξ
+    (show CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing X₁)) ℤ from
+      Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex f₁) G hi ξ
 
 /-! ### The passage from `𝖭𝖫(α)` to `Lg^*𝖭𝖫_{X₁/S₁}` -/
 
 section Presentation
 
-variable (E : Functor (Opens X₁.carrier)ᵒᵖ (Type u))
+variable (E : CategoryTheory.Functor (Opens X₁.carrier)ᵒᵖ (Type u))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf (Opens.grothendieckTopology X₁.carrier)
     X₁.sheaf)
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X₁.carrier)
@@ -318,11 +318,11 @@ variable (E : Functor (Opens X₁.carrier)ᵒᵖ (Type u))
 /-- `Ext⁰_{𝒪_{X₁}}(𝖭𝖫(α), g_*𝒢₂) = Hom_{𝒪_{X₁}}(Ω_{X₁/S₁}, g_*𝒢₂)`, the degree `0` half of
 **Stacks 08TY** at the presentation `α`, with the ambient category of `𝒪_{X₁}`-modules written
 in the spelling the derived pullback uses. -/
-def presentationExtZeroAddEquivRelativeDifferentials :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtZeroAddEquivRelativeDifferentials :
     Stacks.SheafOfModules.presentationNaiveCotangentExt.{u, u, u, u, u + 1}
         (Opens.grothendieckTopology X₁.carrier) (inverseImageBaseRingOnMiddle f₁) X₁.sheaf
         (ringedSpaceStructureMap f₁) E α ((modulePushforward g).obj G) 0 ≃+
-      ((show SheafOfModules.{u} (structureSheafRing X₁) from relativeDifferentials f₁) ⟶
+      ((show SheafOfModules.{u} (Stacks.structureSheafRing X₁) from Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeDifferentials f₁) ⟶
         (modulePushforward g).obj G) :=
   Stacks.SheafOfModules.presentationNaiveCotangentExtZeroAddEquiv.{u, u, u, u, u + 1}
     (Opens.grothendieckTopology X₁.carrier) (inverseImageBaseRingOnMiddle f₁) X₁.sheaf
@@ -338,15 +338,15 @@ Both sides are `Hom_{𝒪_{X₁}}(Ω_{X₁/S₁}, g_*𝒢₂)`: on the left beca
 right by `extZeroDerivedPullbackNaiveCotangentAddEquiv`.  This is the identification the
 source's proof makes between the group of its display and the group of its reduced situation;
 the only hypothesis is that `α` is a presentation. -/
-def presentationExtZeroDerivedPullbackAddEquiv :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtZeroDerivedPullbackAddEquiv :
     Stacks.SheafOfModules.presentationNaiveCotangentExt.{u, u, u, u, u + 1}
         (Opens.grothendieckTopology X₁.carrier) (inverseImageBaseRingOnMiddle f₁) X₁.sheaf
         (ringedSpaceStructureMap f₁) E α ((modulePushforward g).obj G) 0 ≃+
-      DerivedCategory.Ext (derivedPullbackNaiveCotangent g f₁)
-        ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X₂)) 0).obj G)
+      Stacks.CategoryTheory.DerivedCategory.Ext (Stacks.AlgebraicGeometry.RingedSpaceThickening.derivedPullbackNaiveCotangent g f₁)
+        ((DerivedCategory.singleFunctor (SheafOfModules.{u} (Stacks.structureSheafRing X₂)) 0).obj G)
         0 :=
-  (presentationExtZeroAddEquivRelativeDifferentials g f₁ G E α).trans
-    (extZeroDerivedPullbackNaiveCotangentAddEquiv g f₁ G).symm
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtZeroAddEquivRelativeDifferentials g f₁ G E α).trans
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.extZeroDerivedPullbackNaiveCotangentAddEquiv g f₁ G).symm
 
 end Presentation
 

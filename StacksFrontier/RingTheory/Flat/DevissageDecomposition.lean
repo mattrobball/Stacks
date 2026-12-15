@@ -83,14 +83,16 @@ formalized here, so stagewise flatness appears as the hypothesis `hflat`.
 * [Stacks Project, Tag 055B](https://stacks.math.columbia.edu/tag/055B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
-open scoped DirectSum
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
+open scoped _root_.DirectSum
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 namespace CompleteDevissage
 
@@ -114,9 +116,9 @@ public theorem projective_lowerAlgebra
     Module.Projective R (D.B i) := by
   have hsmooth : Smooth (Spec.map (ofHom (algebraMap R (D.B i)))) :=
     (HasRingHomProperty.Spec_iff (P := @Smooth)).2 (RingHom.smooth_algebraMap.2 inferInstance)
-  have : GeometricallyReduced (Spec.map (ofHom (algebraMap R (D.B i)))) :=
-    geometricallyReduced_of_smooth _
-  have : GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B i)))) :=
+  have : AlgebraicGeometry.GeometricallyReduced (Spec.map (ofHom (algebraMap R (D.B i)))) :=
+    AlgebraicGeometry.geometricallyReduced_of_smooth _
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap R (D.B i)))) :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
   exact Algebra.projective_of_flat_of_geometricallyIntegral_of_isConstructible
     (fun R₀ S₀ _ _ _ _ _ _ =>
@@ -280,3 +282,4 @@ end CompleteDevissageAt
 end Module
 
 end
+end Stacks

@@ -75,9 +75,10 @@ refining a covering on each of its members and a rule for intersecting finitely 
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
@@ -860,3 +861,4 @@ end Core
 end Deformation.ToposThickening.ReductionPresentation
 
 end
+end Stacks

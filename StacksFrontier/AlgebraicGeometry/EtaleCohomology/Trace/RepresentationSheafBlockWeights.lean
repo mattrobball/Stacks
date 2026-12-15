@@ -23,12 +23,12 @@ weights of `π_X^*` on `Hⁱ_c(X_k̄, ℱ_T ⊗ ℚ_ℓ)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
   Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology Matrix
 
@@ -36,13 +36,13 @@ namespace Stacks.EtaleCohomology
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 omit [ConnectedSpace X.obj] in
 /-- The level components of the zero morphism are zero. -/
@@ -50,13 +50,13 @@ public theorem LAdicSheaf.padicLevelMap_zero (F G : LAdicSheaf B X ℓ) (n : ℕ
     LAdicSheaf.padicLevelMap (0 : F ⟶ G) n = 0 := by
   simpa using LAdicSheaf.padicLevelMap_add (0 : F ⟶ G) 0 n
 
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n)
 
 /-- Let `T`, `α`, `γ` be continuous `ℚ_ℓ`-representations of `π₁(X, x̄)` with `T J = J α` and
@@ -68,9 +68,9 @@ public theorem isCharpolyNormMixedOfWeightLE_representationSheaf_of_isSplitting 
     {J : Matrix (Fin r) (Fin a) ℤ_[ℓ]} {J' : Matrix (Fin a) (Fin r) ℤ_[ℓ]}
     {K : Matrix (Fin c) (Fin r) ℤ_[ℓ]} {K' : Matrix (Fin r) (Fin c) ℤ_[ℓ]}
     (hs : IsSplitting J J' K K')
-    {T : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]} (hT : Continuous T)
-    {α : EtaleFundamentalGroup X.obj x →* GL (Fin a) ℚ_[ℓ]} (hα : Continuous α)
-    {γ : EtaleFundamentalGroup X.obj x →* GL (Fin c) ℚ_[ℓ]} (hγ : Continuous γ)
+    {T : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]} (hT : Continuous T)
+    {α : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin a) ℚ_[ℓ]} (hα : Continuous α)
+    {γ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin c) ℚ_[ℓ]} (hγ : Continuous γ)
     (hJ : ∀ g, (T g).val * J.map (PadicInt.Coe.ringHom (p := ℓ)) =
       J.map (PadicInt.Coe.ringHom (p := ℓ)) * (α g).val)
     (hK : ∀ g, K.map (PadicInt.Coe.ringHom (p := ℓ)) * (T g).val =
@@ -93,7 +93,7 @@ public theorem isCharpolyNormMixedOfWeightLE_representationSheaf_of_isSplitting 
     IsCharpolyNormMixedOfWeightLE q ι b
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p n hcard
         (LAdicSheaf.representationSheaf B X x T hT) i).hom := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   obtain ⟨P, T₁, hT₁, hT₁map, hT₁J, hT₁K⟩ := hs.exists_integral_conj T hT α hα γ hγ hJ hK
   set e := canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
   have hmodel : ∀ g, (integralModel T hT g).val.map (PadicInt.Coe.ringHom (p := ℓ)) =

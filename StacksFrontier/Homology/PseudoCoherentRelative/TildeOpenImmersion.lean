@@ -48,7 +48,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 universe u
 
 /-- Restriction of `𝒪_Y`-modules along an open immersion is an additive functor. -/
-public instance AlgebraicGeometry.Scheme.Modules.additive_restrictFunctor {X Y : Scheme.{u}}
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.additive_restrictFunctor {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsOpenImmersion f] : (Scheme.Modules.restrictFunctor f).Additive :=
   have := Limits.preservesBinaryBiproducts_of_preservesBinaryCoproducts
     (Scheme.Modules.restrictFunctor f)
@@ -129,8 +129,8 @@ namespace AlgebraicGeometry.RingedSpace
 
 /-- Restriction of `𝒪_X`-modules to an open subspace `U` of a scheme, as a pushforward along the
 inclusion of opens, is restriction along the open immersion `U.ι`. -/
-public def restrictModulesIsoRestrictFunctor (X : Scheme.{u}) (U : X.Opens) :
-    restrictModules X.toRingedSpace U ≅ Scheme.Modules.restrictFunctor U.ι :=
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor (X : Scheme.{u}) (U : X.Opens) :
+    Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U ≅ Scheme.Modules.restrictFunctor U.ι :=
   letI : (U.isOpenEmbedding.functor).IsContinuous
       (Opens.grothendieckTopology (X.toRingedSpace.restrict U.isOpenEmbedding).carrier)
       (Opens.grothendieckTopology X.toRingedSpace.carrier) :=
@@ -142,29 +142,29 @@ public def restrictModulesIsoRestrictFunctor (X : Scheme.{u}) (U : X.Opens) :
 
 /-- Restricting `𝒪_X`-modules to an open subspace `U` of a scheme `X` and then along a morphism
 `f : Y ⟶ U.toScheme` is restricting along the composite `f ≫ U.ι`. -/
-public def restrictModulesIsoRestrictFunctorComp {X Y : Scheme.{u}} (U : X.Opens)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctorComp {X Y : Scheme.{u}} (U : X.Opens)
     (f : Y ⟶ U.toScheme) [IsOpenImmersion f] :
-    restrictModules X.toRingedSpace U ⋙ Scheme.Modules.restrictFunctor f ≅
+    Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U ⋙ Scheme.Modules.restrictFunctor f ≅
       Scheme.Modules.restrictFunctor (f ≫ U.ι) :=
-  Functor.isoWhiskerRight (restrictModulesIsoRestrictFunctor X U)
+  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U)
       (Scheme.Modules.restrictFunctor f) ≪≫
     (Scheme.Modules.restrictFunctorComp f U.ι).symm
 
 /-- The same on cochain complexes: restricting a complex of `𝒪_X`-modules to an open subspace
 `U` and then along `f : Y ⟶ U.toScheme` is restricting along `f ≫ U.ι`. -/
-public def restrictComplexIsoRestrictFunctor {X Y : Scheme.{u}} (U : X.Opens)
+public def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictComplexIsoRestrictFunctor {X Y : Scheme.{u}} (U : X.Opens)
     (f : Y ⟶ U.toScheme) [IsOpenImmersion f]
-    (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) ℤ) :
+    (E : CochainComplex (Stacks.StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) ℤ) :
     ((Scheme.Modules.restrictFunctor f).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (restrictComplex E U) ≅
+        (Stacks.AlgebraicGeometry.RingedSpace.restrictComplex E U) ≅
       ((Scheme.Modules.restrictFunctor (f ≫ U.ι)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E :=
-  letI : (restrictModules X.toRingedSpace U ⋙
+  letI : (Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U ⋙
       Scheme.Modules.restrictFunctor f).PreservesZeroMorphisms := ⟨fun _ _ ↦ by ext _ _; rfl⟩
-  letI : (show StrictlyPerfect.OXMod.{u, u} X.toRingedSpace ⥤ Y.Modules from
+  letI : (show Stacks.StrictlyPerfect.OXMod.{u, u} X.toRingedSpace ⥤ Y.Modules from
       Scheme.Modules.restrictFunctor (f ≫ U.ι)).PreservesZeroMorphisms :=
     ⟨fun _ _ ↦ by ext _ _; rfl⟩
-  (NatIso.mapHomologicalComplex (restrictModulesIsoRestrictFunctorComp U f)
+  (NatIso.mapHomologicalComplex (Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctorComp U f)
     (ComplexShape.up ℤ)).app E
 
 end AlgebraicGeometry.RingedSpace

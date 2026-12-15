@@ -66,8 +66,8 @@ component is again finite locally free of rank `r`. This is the third data oblig
 the conclusion of Stacks Tag 0AYW. -/
 theorem isFiniteLocallyFreeOfRank_pullback_reducedComponentι {X : Scheme.{u}}
     (ξ : genericPointsOne X) (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] :
+    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) rank := by
   have : (SheafOfModules.pushforward.{u}
       (reducedComponentι X ξ).toRingCatSheafHom).IsRightAdjoint :=
@@ -94,7 +94,7 @@ Stacks Tag 0AYW. -/
 noncomputable def componentDegree (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     (ξ : genericPointsOne X) : ℤ :=
   @curveDegree k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f)
     (isProper_reducedComponentι_comp k f ξ) (topologicalKrullDim_reducedComponent_le X hX ξ)
@@ -106,10 +106,10 @@ the component, once the coherence instances are supplied. -/
 theorem componentDegree_eq_eulerCharacteristic_sub (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     (ξ : genericPointsOne X)
-    (hE : ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E).IsCoherent)
-    (hO : (SheafOfModules.unit (reducedComponent X ξ).ringCatSheaf).IsCoherent) :
+    (hE : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E)))
+    (hO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (reducedComponent X ξ).ringCatSheaf))) :
     componentDegree k f hX E rank ξ =
       @eulerCharacteristic k _ (reducedComponent X ξ) (reducedComponentι X ξ ≫ f)
           (isProper_reducedComponentι_comp k f ξ)

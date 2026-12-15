@@ -94,9 +94,10 @@ ring — and the ones on `Y` and `Z` are consumed only by `h0AQ2`, exactly as fo
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -150,6 +151,7 @@ theorem adicAndFiniteType_propertyIsLocalNoetherian :
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section BaseChangeHypothesis
 
@@ -210,7 +212,7 @@ end BaseChangeHypothesis
 **Section 0AQ2**: a morphism of locally Noetherian formal algebraic spaces over `S` which is
 locally of finite type satisfies condition (1) of Stacks 0ANG for the property "adic and
 topologically of finite type" of arrows of `WAdm^{Noeth}`. -/
-abbrev LocalFiniteTypeReadsOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev LocalFiniteTypeReadsOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ {X Y : FppfSheaf B S hS} (h : X ⟶ Y), IsLocallyNoetherian B S hS X →
     IsLocallyNoetherian B S hS Y → IsLocallyOfFiniteType B S hS h →
@@ -223,3 +225,4 @@ abbrev LocalFiniteTypeReadsOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

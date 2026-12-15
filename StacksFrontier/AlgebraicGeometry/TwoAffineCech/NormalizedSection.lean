@@ -46,7 +46,7 @@ of `XT` to `K` is nonzero. -/
 def NonzeroAtFieldPoint (s : Γ(L, ⊤)) (p : PrimeSpectrum A) : Prop :=
   ∃ (K : Type u) (_ : Field K) (φ : A →+* K) (_ : RingHom.ker φ = p.asIdeal) (X' : Scheme.{u})
     (f' : X' ⟶ Spec (.of K)) (g' : X' ⟶ XT),
-    IsPullback g' f' fT (Spec.map (CommRingCat.ofHom φ)) ∧ pullbackGlobalSections g' L s ≠ 0
+    IsPullback g' f' fT (Spec.map (CommRingCat.ofHom φ)) ∧ AlgebraicGeometry.pullbackGlobalSections g' L s ≠ 0
 
 include hU hUaff hT h1 h0 in
 /-- The fibres of `H⁰(X_A, L)` are one-dimensional. -/
@@ -154,7 +154,7 @@ theorem exists_section_ne_zero_on_fieldPoints (y : PrimeSpectrum A) :
       ∀ (K : Type u) [Field K] (φ : A →+* K) (p : PrimeSpectrum A), p ∈ O →
         RingHom.ker φ = p.asIdeal → ∀ {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of K)) (g' : X' ⟶ XT),
           IsPullback g' f' fT (Spec.map (CommRingCat.ofHom φ)) →
-            pullbackGlobalSections g' L s ≠ 0 := by
+            AlgebraicGeometry.pullbackGlobalSections g' L s ≠ 0 := by
   have hL : L.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L
   have : IsSeparated fT := isSeparated_of_isPullback' fX gT fT hT

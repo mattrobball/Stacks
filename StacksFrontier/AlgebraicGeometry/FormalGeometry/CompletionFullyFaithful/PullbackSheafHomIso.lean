@@ -67,7 +67,7 @@ the algebra lemma positionally for the same reason.
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.SheafHomStalk
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open scoped TensorProduct

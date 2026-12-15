@@ -35,14 +35,16 @@ Standard model: uses `Stacks.EtaleCohomology.etaleAbelianDerivedBaseChange`, whi
 there.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -60,8 +62,8 @@ private theorem nsmul_id_obj_eq_zero {C D : Type*} [Category C] [Category D] [Pr
 
 /-- A pro-étale sheaf of `Λ`-modules coming from `X_étale` and killed by a positive integer has
 underlying abelian sheaf `ε⁻¹` of a torsion abelian sheaf on `X_étale`. -/
-theorem exists_epsilonInverseImage_iso_proetaleForget {X : Scheme.{u}}
-    (H : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
+theorem exists_epsilonInverseImage_iso_proetaleForget {X : AlgebraicGeometry.Scheme.{u}}
+    (H : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
     (hH : (Scheme.etaleInverseImage.{u, 0, u + 1} X Λ).essImage H) (m : ℕ) (hm : 0 < m)
     (hmH : m • 𝟙 H = 0) :
     ∃ G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
@@ -85,8 +87,8 @@ site.** For a cartesian square with `f` proper and a pro-étale sheaf of `Λ`-mo
 in the essential image of `ε⁻¹` and killed by a positive integer, the base change map
 `g⁻¹ Rf_* ℋ ⟶ Rf'_* (g')⁻¹ ℋ` is an isomorphism. -/
 theorem isIso_proetaleModuleDerivedBaseChange_app_singleFunctor
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) (H : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (sq : IsPullback g' f' f g) (H : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))
     (hH : (Scheme.etaleInverseImage.{u, 0, u + 1} X Λ).essImage H) (m : ℕ) (hm : 0 < m)
     (hmH : m • 𝟙 H = 0) :
     IsIso ((proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' sq.w.symm).app
@@ -98,7 +100,7 @@ theorem isIso_proetaleModuleDerivedBaseChange_app_singleFunctor
       (isIso_proetaleAbelianDerivedBaseChange_app_singleFunctor_epsilon f g g' f' sq G hG)
   obtain ⟨I, i, hi, hinj, hge⟩ :=
     CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective
-      ((CochainComplex.singleFunctor (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) 0).obj
+      ((CochainComplex.singleFunctor (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ)) 0).obj
         H) 0
   have : IsIso (DerivedCategory.Q.map i) := (DerivedCategory.isIso_Q_map_iff_quasiIso _ i).2 hi
   let e₁ : (DerivedCategory.singleFunctor _ 0).obj H ≅
@@ -121,7 +123,7 @@ theorem isIso_proetaleModuleDerivedBaseChange_app_singleFunctor
 /-- The base change map of pro-étale sheaves of `Λ`-modules commutes with the shift: it is the
 derived transformation of the underived base change map
 (`Stacks.Homology.DerivedSquare.derivedSquare_eq_derivedBaseChangeMap`). -/
-instance natTransCommShift_proetaleModuleDerivedBaseChange {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
+instance natTransCommShift_proetaleModuleDerivedBaseChange {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X) (w : f' ≫ g = g' ≫ f) :
     NatTrans.CommShift (proetaleModuleDerivedBaseChange.{u, u + 1, 0} (Λ := Λ) f g f' g' w) ℤ := by
   have := Stacks.Homology.DerivedSquare.natTransCommShift_derivedSquare
@@ -134,21 +136,21 @@ coming from the étale site.** For a cartesian square with `f` proper and an obj
 sheaves come from `X_étale`, the base change map `g⁻¹ Rf_* E ⟶ Rf'_* (g')⁻¹ E` is an
 isomorphism. -/
 theorem isIso_proetaleModuleDerivedBaseChange_app_of_isGE
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (sq : IsPullback g' f' f g)
-    (E : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))) (a : ℤ)
+    (E : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{u + 1} Λ))) (a : ℤ)
     (hE : E.IsGE a)
     (hH : ∀ q : ℤ, (Scheme.etaleInverseImage.{u, 0, u + 1} X Λ).essImage
       ((DerivedCategory.homologyFunctor _ q).obj E)) (m : ℕ) (hm : 0 < m) (hmE : m • 𝟙 E = 0) :
     IsIso ((proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' sq.w.symm).app E) := by
-  refine NatTrans.isIso_app_of_isGE
+  refine CategoryTheory.NatTrans.isIso_app_of_isGE
     (proetaleModuleDerivedBaseChange.{u, u + 1, 0} f g f' g' sq.w.symm)
     (fun L k hL ↦ ?_) (fun L k hL ↦ ?_) E a hE (fun q ↦ ?_)
   · have := hL
-    exact Functor.isGE_obj_mapDerivedCategory _ _ k
+    exact CategoryTheory.Functor.isGE_obj_mapDerivedCategory _ _ k
       (Stacks.DerivedFunctor.isGE_totalRightDerived_obj
         (proetaleModuleDirectImage.{u, u + 1, 0} (Λ := Λ) f) L k)
-  · have := Functor.isGE_obj_mapDerivedCategory (proetaleModuleInverseImage.{u, u + 1, 0} g' Λ)
+  · have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (proetaleModuleInverseImage.{u, u + 1, 0} g' Λ)
       L k hL
     exact Stacks.DerivedFunctor.isGE_totalRightDerived_obj
       (proetaleModuleDirectImage.{u, u + 1, 0} (Λ := Λ) f') _ k
@@ -158,3 +160,4 @@ theorem isIso_proetaleModuleDerivedBaseChange_app_of_isGE
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

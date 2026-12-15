@@ -59,15 +59,17 @@ cartesian square of the inverse image gives a base change of the inclusion to `T
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves all of whose scheme base changes are `n`th-order thickenings is a
 closed immersion. -/
@@ -79,7 +81,7 @@ private theorem isClosedImmersion_of_presheaf_thickOrder {F G : (BigFppfOver B S
   MorphismProperty.relative_monotone
     (P := MorphismProperty.inverseImage (thickOrder.{u} n) (BigFppfOver.toScheme B S hS))
     (P' := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     (fun _ _ _ hg => hg.1) _ h
 
@@ -104,7 +106,7 @@ theorem isNthOrderThickening_of_presheaf_thickOrder_ι {X' : AlgebraicSpaces B S
   have hn : Stacks.Thickenings.IsNthOrderThickening n
       ((BigFppfOver.toScheme B S hS).map (hci.rep.snd U.obj.hom)) :=
     h.property_snd _
-  rw [definingIdealAt_eq_ker B S hS X' ⟨G, ⟨hG, hci⟩⟩ U, Scheme.Γ_map_op]
+  rw [definingIdealAt_eq_ker B S hS X' ⟨G, ⟨hG, hci⟩⟩ U, AlgebraicGeometry.Scheme.Γ_map_op]
   exact Scheme.ker_appTop_pow_eq_bot _ (by have := hn.1; infer_instance) hn.2
 
 /-- **The inclusion of an `n`th-order thickening has `n`th-order thickenings as scheme base
@@ -122,11 +124,11 @@ theorem presheaf_thickOrder_ι_of_isNthOrderThickening {X' : AlgebraicSpaces B S
   let T' : AlgebraicSpaces B S hS := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
   have hpre := isNthOrderThickening_preimage B S hS G (ObjectProperty.homMk g : T' ⟶ X') hG
   have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) :=
     (isMultiplicative_presheaf_etale B S hS).id_mem _
   obtain ⟨T₀, j, p, hpb, hj⟩ := exists_nthOrderThickening_chart_pullback B S hS hpre T (𝟙 _) hid
   refine ⟨T₀, p ≫ G.fromPreimage g, j, ?_, hj⟩
-  simpa using hpb.paste_horiz (Subfunctor.isPullback_preimage g G)
+  simpa using hpb.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g G)
 
 /-- **Two conventions for an `n`th-order thickening of algebraic spaces agree.** A morphism
 `i : X ⟶ X'` of algebraic spaces has `n`th-order thickenings of schemes as all its base changes
@@ -186,3 +188,4 @@ theorem exists_presheaf_thickOrder_of_isFiniteOrderThickening {X X' : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

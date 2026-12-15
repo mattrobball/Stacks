@@ -48,13 +48,15 @@ The results on `relCone` are the hypotheses `hR`, `hs` and `ht` of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace KernelPairSystem
 
@@ -123,7 +125,7 @@ structure LimitData where
   /-- The étale morphism `f : V ⟶ X`. -/
   atlas : yoneda.obj coneV.pt ⟶ space
   /-- `f` is étale. -/
-  etale_atlas : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale_atlas : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf atlas
   /-- The open immersion `U ⟶ X`. -/
   baseIncl : baseL ⟶ space
@@ -182,11 +184,11 @@ lemma hβ : ∀ ⦃i j : J⦄ (u : i ⟶ j),
         G.isPullback_toBase u)).flip
 
 /-- The second projection `K ⟶ V` is étale. -/
-lemma etale_kernelSnd : Etale ((BigFppfOver.toScheme B S hS).map L.kernelSnd) :=
+lemma etale_kernelSnd : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map L.kernelSnd) :=
   L.etale_atlas.property L.atlas _ _ L.isPullback_kernel
 
 /-- The first projection `K ⟶ V` is étale. -/
-lemma etale_kernelFst : Etale ((BigFppfOver.toScheme B S hS).map L.kernelFst) :=
+lemma etale_kernelFst : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map L.kernelFst) :=
   L.etale_atlas.property L.atlas _ _ L.isPullback_kernel.flip
 
 /-- The diagonal is a section of the second projection, in schemes. -/
@@ -221,8 +223,8 @@ noncomputable abbrev overW : ((BigFppfOver.toScheme B S hS).obj L.kernel).Opens 
 
 /-- The second projection `W ×_X W ⟶ W`, of schemes. -/
 noncomputable def overWSndS :
-    (L.overW : Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj L.coneW.pt :=
-  IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map L.inclL)
+    (L.overW : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj L.coneW.pt :=
+  AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map L.inclL)
     (L.overW.ι ≫ (BigFppfOver.toScheme B S hS).map L.kernelSnd) (by
     rintro _ ⟨x, rfl⟩
     exact x.property)
@@ -233,7 +235,7 @@ restricted to `W ×_X W`. -/
 lemma overWSndS_inclL :
     L.overWSndS ≫ (BigFppfOver.toScheme B S hS).map L.inclL = L.overW.ι ≫
         (BigFppfOver.toScheme B S hS).map L.kernelSnd :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- A morphism over `S` commutes with the structure morphisms to `S`, in schemes. -/
 private lemma inclusion_map_hom_eq {X Y : BigFppfOver B S hS} (f : X ⟶ Y) :
@@ -248,7 +250,7 @@ lemma hom_overWSndS : L.overWSndS ≫ B.inclusion.map L.coneW.pt.hom =
     inclusion_map_hom_eq L.kernelSnd]
 
 /-- The scheme `W ×_X W` lies in the big fppf site. -/
-lemma contains_overW : B.Contains (L.overW : Scheme.{u}) :=
+lemma contains_overW : B.Contains (L.overW : AlgebraicGeometry.Scheme.{u}) :=
   Scheme.size_lt_of_isOpenImmersion L.overW.ι L.kernel.left.property
 
 /-- `W ×_X W`, as an object of the site. -/
@@ -314,8 +316,8 @@ theorem isPullback_overW :
   have hA : IsPullback (yoneda.map L.overWSnd) (yoneda.map L.overWι) (yoneda.map L.inclL)
       (yoneda.map L.kernelSnd) := by
     refine Functor.map_isPullback yoneda (isPullback_of_isPullback_toScheme ?_)
-    refine IsOpenImmersion.isPullback _ _ _ _ L.overWSndS_inclL.symm ?_
-    exact (Scheme.Opens.opensRange_ι L.overW).symm
+    refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ L.overWSndS_inclL.symm ?_
+    exact (AlgebraicGeometry.Scheme.Opens.opensRange_ι L.overW).symm
   have hcomp := hA.paste_vert L.isPullback_kernel.flip
   have e₁ : yoneda.map L.overWι ≫ yoneda.map L.kernelFst =
       yoneda.map L.overWFst ≫ yoneda.map L.inclL := by
@@ -358,7 +360,7 @@ lemma kernelPairLeg_map {j k : J} (u : j ⟶ k) :
 
 /-- The cone from `W ×_X W` to the kernel pairs `W_j ×_{U_j} W_j`, in schemes. -/
 noncomputable abbrev kernelPairCone : Cone G.kernelPairScheme where
-  pt := (L.overW : Scheme.{u})
+  pt := (L.overW : AlgebraicGeometry.Scheme.{u})
   π :=
     { app j := (BigFppfOver.toScheme B S hS).map (L.kernelPairLeg j)
       naturality {j k} u := by
@@ -386,7 +388,7 @@ theorem isPullback_kernelPairLeg (j : J) :
 
 /-- **`lim W_i ×_{U_i} W_i = W ×_X W`**, in schemes. -/
 noncomputable def isLimit_kernelPairCone : IsLimit L.kernelPairCone := by
-  have : IsConnected J := IsCofiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   refine isLimitOfIsPullbackOfIsConnected G.sndScheme L.kernelPairCone
       ((BigFppfOver.toScheme B S hS).mapCone L.coneW)
     { hom := (BigFppfOver.toScheme B S hS).map L.overWSnd
@@ -402,10 +404,10 @@ noncomputable def isLimit_kernelPairCone : IsLimit L.kernelPairCone := by
 
 /-- The diagonal `W ⟶ W ×_X W`, of schemes. -/
 noncomputable def overWDiagS :
-    (BigFppfOver.toScheme B S hS).obj L.coneW.pt ⟶ (L.overW : Scheme.{u}) :=
-  IsOpenImmersion.lift L.overW.ι ((BigFppfOver.toScheme B S hS).map (L.inclL ≫ L.kernelDiag)) (by
+    (BigFppfOver.toScheme B S hS).obj L.coneW.pt ⟶ (L.overW : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.IsOpenImmersion.lift L.overW.ι ((BigFppfOver.toScheme B S hS).map (L.inclL ≫ L.kernelDiag)) (by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change ((BigFppfOver.toScheme B S hS).map (L.inclL ≫ L.kernelDiag) ≫
       (BigFppfOver.toScheme B S hS).map L.kernelSnd) x ∈
       Set.range ((BigFppfOver.toScheme B S hS).map L.inclL)
@@ -418,7 +420,7 @@ noncomputable def overWDiagS :
 lemma overWDiagS_ι :
     L.overWDiagS ≫ L.overW.ι =
       (BigFppfOver.toScheme B S hS).map L.inclL ≫ (BigFppfOver.toScheme B S hS).map L.kernelDiag :=
-  (IsOpenImmersion.lift_fac _ _ _).trans
+  (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).trans
     (CategoryTheory.Functor.map_comp _ _ _)
 
 /-- The diagonal `W ⟶ W ×_X W` is a morphism over `S`. -/
@@ -484,14 +486,14 @@ instance isOpenImmersion_overWDiag :
 /-- The diagonal `W ⟶ W ×_X W` is an open immersion, with source and target given explicitly. -/
 instance isOpenImmersion_overWDiag' :
     _root_.AlgebraicGeometry.IsOpenImmersion (X := (BigFppfOver.toScheme B S hS).obj L.coneW.pt)
-      (Y := (L.overW : Scheme.{u})) ((BigFppfOver.toScheme B S hS).map L.overWDiag) :=
+      (Y := (L.overW : AlgebraicGeometry.Scheme.{u})) ((BigFppfOver.toScheme B S hS).map L.overWDiag) :=
   L.isOpenImmersion_overWDiag
 
 /-- `K` is the union of the open images of the diagonal and of `W ×_X W`. -/
 lemma cover_eq_top : ((BigFppfOver.toScheme B S hS).map L.kernelDiag).opensRange ⊔
     L.overW.ι.opensRange = ⊤ := by
   refine top_unique fun k _ ↦ ?_
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   rcases L.cover k with h | h
   · exact Or.inl h
   · exact Or.inr h
@@ -534,7 +536,7 @@ noncomputable def relLeg (j : J) : (BigFppfOver.toScheme B S hS).obj L.kernel �
 
 /-- The projections of `K` are compatible with the projections of the glued relations. -/
 lemma relLeg_proj (p : G.kernelPairScheme ⟶ G.nbhdScheme) (hp : G.diagScheme ≫ p = 𝟙 _)
-    (pL : (L.overW : Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj L.coneW.pt)
+    (pL : (L.overW : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj L.coneW.pt)
     (hpL : ∀ j, pL ≫ ((BigFppfOver.toScheme B S hS).mapCone L.coneW).π.app j =
         L.kernelPairCone.π.app j ≫ p.app j)
     (pK : (BigFppfOver.toScheme B S hS).obj L.kernel ⟶ (BigFppfOver.toScheme B S hS).obj
@@ -626,8 +628,8 @@ end LimitData
 
 section Assembly
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
 
 /-- **The conclusion of Stacks 07SU from the glueing data.** Over `Spec ℤ`, if the `V_i` are
 quasi-compact and locally of finite type with affine transition morphisms, the kernel pairs
@@ -635,18 +637,18 @@ quasi-compact and locally of finite type with affine transition morphisms, the k
 `X` has a Noetherian approximation: it is the limit of the quotients `V_i / R_i` of the glued
 relations. -/
 theorem LimitData.hasNoetherianApproximation {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] {G : GluedNeighbourhoodRelationData B (⊤_ Scheme.{u}) hZ Iᵒᵖ}
+    [IsDirected I (· ≤ ·)] {G : GluedNeighbourhoodRelationData B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ}
     (L : G.LimitData)
     (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (G.ambient.map g)))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (G.ambient.map g)))
     (hcpt : ∀ j, CompactSpace (G.ambientScheme.obj j))
-    (hlft : ∀ j, LocallyOfFiniteType (terminal.from (G.ambientScheme.obj j)))
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (G.ambientScheme.obj j)))
     (hkp : ∀ j, CompactSpace (G.kernelPairScheme.obj j))
-    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) L.space)
+    (hX : Presheaf.IsSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) L.space)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))) L.atlas) :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ L.space :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) L.atlas) :
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ L.space :=
   G.etaleRelationSystem.hasNoetherianApproximation B hZ hobj hcpt hlft
     (fun j ↦ by have := hcpt j; have := hkp j; exact G.compactSpace_rel j) L.coneV L.isLimitV
         L.relCone
@@ -658,3 +660,4 @@ end Assembly
 end GluedNeighbourhoodRelationData
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -41,7 +41,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -72,7 +72,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_map_eq_of_rightAc
     {Z : Scheme.{u}} {Y : Over (Spec (.of k))} [EnoughInjectives (EtaleModules.{u, 0} Λ Z)]
     {F : EtaleModules.{u, 0} Λ Z ⥤ EtaleModules.{u, 0} Λ Y.left} [F.Additive]
     {M T : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z)} (ψ : M ⟶ T) (hψ : QuasiIso ψ.hom)
-    (hT : ∀ n, F.rightAcyclic (T.obj.X n)) (hM : ∀ n, F.rightAcyclic (M.obj.X n))
+    (hT : ∀ n, (CategoryTheory.Functor.rightAcyclic F (T.obj.X n))) (hM : ∀ n, (CategoryTheory.Functor.rightAcyclic F (M.obj.X n)))
     (hp : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2} (DerivedCategory.Plus.ι.obj
       ((etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
@@ -88,7 +88,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_map_eq_of_rightAc
           (frobeniusRestrictionCohomologyEndo.{u, 0} Λ Y kbar p q hcard
             (F.mapCochainComplexPlus.obj T))) := by
   have hq : QuasiIso ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map ψ.hom) :=
-    Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic F ψ.hom M.property T.property hM hT
+    CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic F ψ.hom M.property T.property hM hT
   have hp' := isPerfect_frobeniusRestriction_of_quasiIso Λ kbar
     (C := F.mapCochainComplexPlus.obj M) (C' := F.mapCochainComplexPlus.obj T) _ hq hp
   obtain ⟨_, ht⟩ := perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_of_quasiIso Λ kbar p
@@ -97,7 +97,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_map_eq_of_rightAc
 
 section CompactificationHom
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {j l : CompactificationOf (Over.mk f)}
+variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {j l : AlgebraicGeometry.CompactificationOf (Over.mk f)}
 
 /-- **The trace formula does not depend on the compactification.** For a morphism `g : j ⟶ l` of
 compactifications of `X` over `k` and a bounded below complex `K` on `X_étale` with perfect
@@ -116,7 +116,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_compactificationHom (g : j 
   let M := (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus.obj K
   obtain ⟨hpM, htM⟩ := h
   obtain ⟨T, ψ, hψ, hT, -, -⟩ :=
-    Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) M (𝟙 _)
+    CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) M (𝟙 _)
   have : ∀ n, Injective (T.obj.X n) := hT
   obtain ⟨hpT, htT⟩ := perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_of_quasiIso Λ kbar
     p q hcard (Y := Over.mk j.toBase) ψ.hom hψ hpM
@@ -124,18 +124,18 @@ theorem cohomologicalTraceFormula_extensionByZero_of_compactificationHom (g : j 
     (compactificationHomOver f g) T).2 hpT
   have hL := perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage_of_isProper Λ kbar
     p q hcard (compactificationHomOver f g) T hpπT
-  have hac (n : ℤ) : (etaleModuleDirectImage.{u, 0} Λ
-      (compactificationHomOver f g).left).rightAcyclic (M.obj.X n) := by
+  have hac (n : ℤ) : (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} Λ
+      (compactificationHomOver f g).left) (M.obj.X n)) := by
     rw [Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived]
     intro r hr
     exact isZero_rightDerived_etaleModuleDirectImage_extensionByZero Λ
-      (CompactificationOf.immersion_comp_map g) (K.obj.X n) (isTorsionEtaleModule_of_finite Λ X _)
+      (AlgebraicGeometry.CompactificationOf.immersion_comp_map g) (K.obj.X n) (isTorsionEtaleModule_of_finite Λ X _)
       r hr
   obtain ⟨hpπM, htπ⟩ :=
     perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_map_eq_of_rightAcyclic Λ kbar p q hcard
       (Y := Over.mk l.toBase)
       (F := etaleModuleDirectImage.{u, 0} Λ (compactificationHomOver f g).left) ψ hψ
-      (fun n => Functor.rightAcyclic_of_injective _ _) hac hpπT
+      (fun n => CategoryTheory.Functor.rightAcyclic_of_injective _ _) hac hpπT
   let e : (etaleModuleExtensionByZero.{u, 0} Λ l.immersion).mapCochainComplexPlus.obj K ≅
       (etaleModuleDirectImage.{u, 0} Λ (compactificationHomOver f g).left).mapCochainComplexPlus.obj
         M :=

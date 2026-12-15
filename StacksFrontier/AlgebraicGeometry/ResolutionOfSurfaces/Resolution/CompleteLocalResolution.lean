@@ -24,13 +24,15 @@ This file registers [Stacks, Tag 0BGM] and [Stacks, Tag 0BGN]. Both are the asse
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0BGM.** Let `(A, 𝔪, κ)` be a Noetherian local ring which is normal of
 dimension two. If `Spec(A)` has a resolution of singularities, then `Spec(A)` has a resolution by
@@ -39,8 +41,8 @@ normalized blowups. -/
 theorem hasResolutionByNormalizedBlowUps_of_exists_isResolution
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2)
-    (hres : ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    (hres : ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_of_exists_isResolution_of_gorensteinChain
     (fun B _ _ _ _ hN hd hr hc => exists_singularPointBlowupChain_isGorenstein B hN hd hr hc)
     A hdim hres
@@ -51,7 +53,7 @@ normal domain of dimension two. Then `Spec(A)` has a resolution of singularities
 theorem exists_isResolution_of_isAdicComplete
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f :=
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f :=
   exists_isResolution_of_isAdicComplete_of_gorensteinChain
     (fun B _ _ _ _ hN hd hr hc => exists_singularPointBlowupChain_isGorenstein B hN hd hr hc)
     A hdim
@@ -59,3 +61,4 @@ theorem exists_isResolution_of_isAdicComplete
 end AlgebraicGeometry
 
 end
+end Stacks

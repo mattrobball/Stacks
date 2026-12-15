@@ -31,17 +31,19 @@ isomorphism of presheaves of modules over the lifted structure sheaf of `X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-! ### Naturality of the comparison -/
 
@@ -81,7 +83,7 @@ private theorem comp_inv_apply_of_comp_hom_eq {A B C D : CommRingCat.{u}} (e₁ 
 /-- The inverse of `chartResolutionIso` is natural in the open. -/
 theorem chartResolutionIso_inv_restriction {U V : X.Opens} (h : V ⟶ U) (n : SimplexCategory)
     (q : resolutionTermAlgebra Λ X structureMap U n) :
-    Scheme.Γ.map (((standardResolutionChart Λ X structureMap).map h).app n).affine.op
+    AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ X structureMap).map h).app n).affine.op
         ((chartResolutionIso Λ X structureMap U n).inv q) =
       (chartResolutionIso Λ X structureMap V n).inv
         ((((CommAlgCat.standardResolutionFunctor.{u, u} Λ).map
@@ -91,7 +93,7 @@ theorem chartResolutionIso_inv_restriction {U V : X.Opens} (h : V ⟶ U) (n : Si
 /-- The inverse of `chartResolutionIso` is compatible with the simplicial structure. -/
 theorem chartResolutionIso_inv_naturality (U : X.Opens) {m n : SimplexCategory} (θ : m ⟶ n)
     (q : resolutionTermAlgebra Λ X structureMap U n) :
-    Scheme.Γ.map (((standardResolutionChart Λ X structureMap).obj U).map θ).affine.op
+    AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ X structureMap).obj U).map θ).affine.op
         ((chartResolutionIso Λ X structureMap U n).inv q) =
       (chartResolutionIso Λ X structureMap U m).inv
         ((CommAlgCat.standardResolution.{u, u} Λ
@@ -105,7 +107,7 @@ private theorem cotangentToChart_differential_map {U V : X.Opens} {m n : Simplex
     (p : resolutionTermAlgebra Λ X structureMap U n)
     (q : resolutionTermAlgebra Λ X structureMap V m)
     (hq : (chartResolutionIso Λ X structureMap V m).inv q =
-      Scheme.Γ.map f.affine.op ((chartResolutionIso Λ X structureMap U n).inv p)) :
+      AlgebraicGeometry.Scheme.Γ.map f.affine.op ((chartResolutionIso Λ X structureMap U n).inv p)) :
     cotangentToChart Λ X structureMap V m (CommAlgCat.cotangentTermDifferential.{u, u} Λ
         (sectionCotangentAlgebra Λ X structureMap V) (op m) q) =
       (chartBaseChangePresheaf Λ X structureMap).map f.op (cotangentToChart Λ X structureMap U n
@@ -380,3 +382,4 @@ def cotangentChartComponentIso (V : X.Opens) (n : ℕ) :
 
 
 end AlgebraicGeometry.PolynomialChart
+end Stacks

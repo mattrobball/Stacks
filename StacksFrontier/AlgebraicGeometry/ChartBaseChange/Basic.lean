@@ -86,7 +86,7 @@ pullback applied to the section, and that comparison is an isomorphism. -/
 theorem pullbackSection_top_eq_zero_iff_of_isOpenImmersion {Y X : Scheme.{u}} (j : Y ⟶ X)
     [IsOpenImmersion j] (N : X.Modules) (U : X.Opens) (hU : j ''ᵁ (⊤ : Y.Opens) = U)
     (h : (⊤ : Y.Opens) ≤ j ⁻¹ᵁ U) (y : N.val.obj (op U)) :
-    pullbackSection j N U ⊤ h y = 0 ↔ y = 0 := by
+    AlgebraicGeometry.Scheme.Modules.pullbackSection j N U ⊤ h y = 0 ↔ y = 0 := by
   subst hU
   rw [← ModuleLimits.restrictFunctorIsoPullback_hom_val_app j N ⊤ h y]
   exact val_app_eq_zero_iff ((restrictFunctorIsoPullback j).hom.app N) ⊤ y
@@ -96,14 +96,14 @@ theorem pullbackSection_top_eq_zero_iff_of_isOpenImmersion {Y X : Scheme.{u}} (j
 morphism `⊤ ⟶ f ⁻¹ᵁ ⊤`. -/
 theorem pullbackSection_top_eq_pullbackGlobalSections {X Y : Scheme.{u}} (f : Y ⟶ X)
     (F : X.Modules) (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ (⊤ : X.Opens)) (a : F.val.obj (op ⊤)) :
-    pullbackSection f F ⊤ ⊤ h a = pullbackGlobalSections f F a := by
-  unfold pullbackSection pullbackGlobalSections
+    AlgebraicGeometry.Scheme.Modules.pullbackSection f F ⊤ ⊤ h a = pullbackGlobalSections f F a := by
+  unfold AlgebraicGeometry.Scheme.Modules.pullbackSection pullbackGlobalSections
   congr 1
 
 /-- A pulled-back global section vanishes iff its pullback to the whole source does. -/
 private theorem pullbackGlobalSections_eq_zero_iff_pullbackSection {X Y : Scheme.{u}}
     (f : Y ⟶ X) (F : X.Modules) (a : F.val.obj (op ⊤)) :
-    pullbackGlobalSections f F a = 0 ↔ pullbackSection f F ⊤ ⊤ le_top a = 0 :=
+    pullbackGlobalSections f F a = 0 ↔ AlgebraicGeometry.Scheme.Modules.pullbackSection f F ⊤ ⊤ le_top a = 0 :=
   (Iff.of_eq (congrArg (· = 0) (pullbackSection_top_eq_pullbackGlobalSections f F le_top a))).symm
 
 /-- **An isomorphism of modules detects the vanishing of a pulled-back global section.** -/
@@ -113,15 +113,15 @@ theorem pullbackGlobalSections_hom_eq_zero_iff {X Y : Scheme.{u}} (f : Y ⟶ X)
       pullbackGlobalSections f M x = 0 := by
   rw [pullbackGlobalSections_eq_zero_iff_pullbackSection,
     pullbackGlobalSections_eq_zero_iff_pullbackSection,
-    ← pullbackSection_naturality f θ ⊤ ⊤ le_top x]
+    ← AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality f θ ⊤ ⊤ le_top x]
   exact val_app_eq_zero_iff (((Scheme.Modules.pullback f).map θ)) ⊤ _
 
 /-- **Transporting a vanishing condition along an equality of opens.** -/
 theorem pullbackSection_eq_zero_iff_congr {X Z : Scheme.{u}} (i : Z ⟶ X) (F : X.Modules)
     {W W' : X.Opens} (hW : W = W') {t : F.val.obj (op W)} {t' : F.val.obj (op W')}
     (ht : hW ▸ t = t') :
-    pullbackSection i F W (i ⁻¹ᵁ W) le_rfl t = 0 ↔
-      pullbackSection i F W' (i ⁻¹ᵁ W') le_rfl t' = 0 := by
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i F W (i ⁻¹ᵁ W) le_rfl t = 0 ↔
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i F W' (i ⁻¹ᵁ W') le_rfl t' = 0 := by
   subst hW
   rw [← ht]
 
@@ -169,19 +169,19 @@ theorem pullbackSection_chartRestrict_eq_zero_iff (F : X.Modules)
     (t : (Scheme.Modules.restrict F c).val.obj (op ⊤))
     (h : (⊤ : (i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))).toScheme.Opens) ≤
       ((i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))).ι ≫ i) ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))) :
-    pullbackSection (chartRestrict c i) (Scheme.Modules.restrict F c) ⊤ ⊤ le_top t = 0 ↔
-      pullbackSection ((i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))).ι ≫ i) F
+    AlgebraicGeometry.Scheme.Modules.pullbackSection (chartRestrict c i) (Scheme.Modules.restrict F c) ⊤ ⊤ le_top t = 0 ↔
+      AlgebraicGeometry.Scheme.Modules.pullbackSection ((i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))).ι ≫ i) F
         (c ''ᵁ (⊤ : V.Opens)) ⊤ h t = 0 := by
   have hg : (⊤ : V.Opens) ≤ c ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens)) := (c.preimage_image_eq ⊤).ge
   have hsq := chartRestrict_comp c i
   have hcomp : (⊤ : (i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))).toScheme.Opens) ≤
       (chartRestrict c i ≫ c) ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens)) := by rw [hsq]; exact h
-  rw [← pullbackSection_congr hsq F (c ''ᵁ (⊤ : V.Opens)) ⊤ hcomp h t,
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_congr hsq F (c ''ᵁ (⊤ : V.Opens)) ⊤ hcomp h t,
     val_app_eq_zero_iff,
-    ← pullbackSection_comp (chartRestrict c i) c F (c ''ᵁ (⊤ : V.Opens)) ⊤ ⊤ hg le_top hcomp t,
+    ← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (chartRestrict c i) c F (c ''ᵁ (⊤ : V.Opens)) ⊤ ⊤ hg le_top hcomp t,
     val_app_eq_zero_iff,
     ← ModuleLimits.restrictFunctorIsoPullback_hom_val_app c F ⊤ hg t,
-    ← pullbackSection_naturality (chartRestrict c i)
+    ← AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (chartRestrict c i)
       ((restrictFunctorIsoPullback c).hom.app F) ⊤ ⊤ le_top t,
     val_app_eq_zero_iff]
 
@@ -190,10 +190,10 @@ composed with `i` detects exactly what pulling it back along `i` does. -/
 theorem pullbackSection_comp_ι_eq_zero_iff (F : X.Modules) (W : X.Opens)
     (t : F.val.obj (op W))
     (h : (⊤ : (i ⁻¹ᵁ W).toScheme.Opens) ≤ ((i ⁻¹ᵁ W).ι ≫ i) ⁻¹ᵁ W) :
-    pullbackSection ((i ⁻¹ᵁ W).ι ≫ i) F W ⊤ h t = 0 ↔
-      pullbackSection i F W (i ⁻¹ᵁ W) le_rfl t = 0 := by
+    AlgebraicGeometry.Scheme.Modules.pullbackSection ((i ⁻¹ᵁ W).ι ≫ i) F W ⊤ h t = 0 ↔
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i F W (i ⁻¹ᵁ W) le_rfl t = 0 := by
   have hf2 : (⊤ : (i ⁻¹ᵁ W).toScheme.Opens) ≤ (i ⁻¹ᵁ W).ι ⁻¹ᵁ (i ⁻¹ᵁ W) := by simp
-  rw [← pullbackSection_comp (i ⁻¹ᵁ W).ι i F W (i ⁻¹ᵁ W) ⊤ le_rfl hf2 h t,
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (i ⁻¹ᵁ W).ι i F W (i ⁻¹ᵁ W) ⊤ le_rfl hf2 h t,
     val_app_eq_zero_iff,
     pullbackSection_top_eq_zero_iff_of_isOpenImmersion (i ⁻¹ᵁ W).ι
       ((Scheme.Modules.pullback i).obj F) (i ⁻¹ᵁ W) (by simp) hf2]
@@ -204,7 +204,7 @@ back to zero along the base change of `i` exactly when it pulls back to zero alo
 theorem pullbackGlobalSections_chartRestrict_eq_zero_iff (F : X.Modules)
     (t : (Scheme.Modules.restrict F c).val.obj (op ⊤)) :
     pullbackGlobalSections (chartRestrict c i) (Scheme.Modules.restrict F c) t = 0 ↔
-      pullbackSection i F (c ''ᵁ (⊤ : V.Opens))
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i F (c ''ᵁ (⊤ : V.Opens))
         (i ⁻¹ᵁ (c ''ᵁ (⊤ : V.Opens))) le_rfl t = 0 := by
   have hgen : ∀ W : X.Opens, (⊤ : (i ⁻¹ᵁ W).toScheme.Opens) ≤ ((i ⁻¹ᵁ W).ι ≫ i) ⁻¹ᵁ W :=
     fun W => by simp

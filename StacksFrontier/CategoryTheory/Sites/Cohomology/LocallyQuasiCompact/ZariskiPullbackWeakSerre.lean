@@ -72,7 +72,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C]
 
 /-- A five term sequence is exact as a `CategoryTheory.ComposableArrows` as soon as it is exact
 at each of its three inner objects. -/
-private theorem exact_mk₄ {X₀ X₁ X₂ X₃ X₄ : D}
+private theorem _root_.Stacks.CategoryTheory.ObjectProperty.exact_mk₄ {X₀ X₁ X₂ X₃ X₄ : D}
     {f₀ : X₀ ⟶ X₁} {f₁ : X₁ ⟶ X₂} {f₂ : X₂ ⟶ X₃} {f₃ : X₃ ⟶ X₄}
     (w₀ : f₀ ≫ f₁ = 0) (w₁ : f₁ ≫ f₂ = 0) (w₂ : f₂ ≫ f₃ = 0)
     (e₀ : (ShortComplex.mk f₀ f₁ w₀).Exact) (e₁ : (ShortComplex.mk f₁ f₂ w₁).Exact)
@@ -84,17 +84,17 @@ private theorem exact_mk₄ {X₀ X₁ X₂ X₃ X₄ : D}
 
 /-- A five term exact sequence is exact when reassembled from its maps by
 `CategoryTheory.ComposableArrows.mk₄`. -/
-private theorem exact_mk₄_self {S : ComposableArrows D 4} (hS : S.Exact) :
+private theorem _root_.Stacks.CategoryTheory.ObjectProperty.exact_mk₄_self {S : ComposableArrows D 4} (hS : S.Exact) :
     (ComposableArrows.mk₄ (S.map' 0 1) (S.map' 1 2) (S.map' 2 3) (S.map' 3 4)).Exact :=
-  exact_mk₄ (hS.toIsComplex.zero' 0 1 2) (hS.toIsComplex.zero' 1 2 3)
+  Stacks.CategoryTheory.ObjectProperty.exact_mk₄ (hS.toIsComplex.zero' 0 1 2) (hS.toIsComplex.zero' 1 2 3)
     (hS.toIsComplex.zero' 2 3 4) (hS.exact' 0 1 2) (hS.exact' 1 2 3) (hS.exact' 2 3 4)
 
 /-- The image of a five term exact sequence under an exact additive functor is exact. -/
-private theorem exact_mk₄_map {S : ComposableArrows C 4} (hS : S.Exact) (T : C ⥤ D)
+private theorem _root_.Stacks.CategoryTheory.ObjectProperty.exact_mk₄_map {S : ComposableArrows C 4} (hS : S.Exact) (T : C ⥤ D)
     [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] :
     (ComposableArrows.mk₄ (T.map (S.map' 0 1)) (T.map (S.map' 1 2)) (T.map (S.map' 2 3))
       (T.map (S.map' 3 4))).Exact :=
-  exact_mk₄ (by rw [← T.map_comp, hS.toIsComplex.zero' 0 1 2, T.map_zero])
+  Stacks.CategoryTheory.ObjectProperty.exact_mk₄ (by rw [← T.map_comp, hS.toIsComplex.zero' 0 1 2, T.map_zero])
     (by rw [← T.map_comp, hS.toIsComplex.zero' 1 2 3, T.map_zero])
     (by rw [← T.map_comp, hS.toIsComplex.zero' 2 3 4, T.map_zero])
     ((hS.exact' 0 1 2).map T) ((hS.exact' 1 2 3).map T) ((hS.exact' 2 3 4).map T)
@@ -107,15 +107,15 @@ of Stacks 0754 beyond closure under isomorphism all reduce to one application of
 a five term exact sequence whose four outer terms lie in the image is compared along the counit
 with its image under `L ∘ R`, which is again exact because both functors are, and the counit is
 invertible at the four outer terms. -/
-theorem isWeakSerreClass_map_top {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_map_top {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.Full] [L.Faithful] [L.Additive] [R.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     [PreservesFiniteLimits R] [PreservesFiniteColimits R] :
-    ((⊤ : ObjectProperty C).map L).IsWeakSerreClass := by
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass ((⊤ : ObjectProperty C).map L)) := by
   have hmem (Y : D) : ((⊤ : ObjectProperty C).map L) Y ↔ IsIso (adj.counit.app Y) := by
     rw [prop_map_iff, adj.isIso_counit_app_iff_mem_essImage]
     exact ⟨fun ⟨A, _, h⟩ => ⟨A, h⟩, fun ⟨A, h⟩ => ⟨A, trivial, h⟩⟩
-  refine (isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+  refine (Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
     ⟨⟨L.obj 0, ⟨0, trivial, ⟨Iso.refl _⟩⟩⟩, ?_⟩
   intro S hS h₀ h₁ h₃ h₄
   rw [hmem] at h₀ h₁ h₃ h₄ ⊢
@@ -130,7 +130,7 @@ theorem isWeakSerreClass_map_top {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
   have hepi : Epi (adj.counit.app (S.obj' 0)) := have := h₀; inferInstance
   have hmono : Mono (adj.counit.app (S.obj' 4)) := have := h₄; inferInstance
   exact Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono
-    (exact_mk₄_map hS T) (exact_mk₄_self hS) φ hepi h₁ h₃ hmono
+    (Stacks.CategoryTheory.ObjectProperty.exact_mk₄_map hS T) (Stacks.CategoryTheory.ObjectProperty.exact_mk₄_self hS) φ hepi h₁ h₃ hmono
 
 end CategoryTheory.ObjectProperty
 
@@ -149,7 +149,7 @@ faithful and `π_{X,*}` is exact, all three being parts of Stacks 0DCU. -/
 theorem zariskiPullbackClass_isWeakSerreClass
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) (X : S.category) :
     haveI := hasSheafify_zariskiSlice.{u, w, v} S X
-    (S.zariskiPullbackClass.{u, w, v} X).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.zariskiPullbackClass.{u, w, v} X)) := by
   have := hasSheafify_zariskiSlice.{u, w, v} S X
   have := hasSheafify_opensSite.{u, w, v} S X
   obtain ⟨_, _⟩ := (exactFunctor_iff _).1 (S.abelianComparisonDirectImage_exact.{u, w, v} X)
@@ -160,7 +160,7 @@ theorem zariskiPullbackClass_isWeakSerreClass
   have _ : (S.abelianComparisonInverseImage.{u, w, max (u + 1) v} X).Faithful := hff.faithful
   have _ : (S.comparisonDirectImage X AddCommGrpCat.{max (u + 1) v}).Additive :=
     Functor.additive_of_preserves_binary_products _
-  exact ObjectProperty.isWeakSerreClass_map_top
+  exact CategoryTheory.ObjectProperty.isWeakSerreClass_map_top
     (S.abelianComparisonAdjunction.{u, w, max (u + 1) v} X)
 
 end Stacks.Topology.LocallyQuasiCompactZariskiSituation

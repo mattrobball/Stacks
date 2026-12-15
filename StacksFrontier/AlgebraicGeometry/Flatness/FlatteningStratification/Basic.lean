@@ -35,12 +35,14 @@ stratification of `S`. A scheme over `S` admits either when its structure sheaf 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-coherent module admits a universal flattening when its flatness functor is
 represented by a scheme over the base. -/
@@ -50,7 +52,7 @@ public noncomputable abbrev FlatnessSituation.HasUniversalFlattening
   D.flatFunctor.IsRepresentable
 
 /-- The flatness situation for the structure sheaf of a scheme over `S`. -/
-public noncomputable abbrev structureSheafFlatnessSituation {X S : Scheme.{u}} (f : X ⟶ S) :
+public noncomputable abbrev structureSheafFlatnessSituation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     FlatnessSituation.{u} where
   S := S
   X := X
@@ -60,7 +62,7 @@ public noncomputable abbrev structureSheafFlatnessSituation {X S : Scheme.{u}} (
 
 /-- A scheme over `S` admits a universal flattening when its structure sheaf does. -/
 @[stacks 05P6 "the universal flattening of a scheme"]
-public noncomputable abbrev HasUniversalFlattening {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+public noncomputable abbrev HasUniversalFlattening {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
   FlatnessSituation.HasUniversalFlattening (structureSheafFlatnessSituation f)
 
 /-- A quasi-coherent module has a flattening stratification if its flatness functor is
@@ -80,7 +82,7 @@ public def FlatnessSituation.HasFlatteningStratification (D : FlatnessSituation.
       ∃ (U : ∀ i, (J i).subscheme.Opens),
         (∀ i, Set.range ((U i).ι ≫ (J i).subschemeι) =
           ((J i).support : Set D.S) \ (⋃ j ∈ {j | j < i}, ((J j).support : Set D.S))) ∧
-        let Y : I → Scheme.{u} := fun i => (U i).toScheme;
+        let Y : I → AlgebraicGeometry.Scheme.{u} := fun i => (U i).toScheme;
         let g : ∀ i, Y i ⟶ D.S := fun i => (U i).ι ≫ (J i).subschemeι;
         ∃ (W : Over D.S) (e : W.left ≅ ∐ Y),
           Mono W.hom ∧ W.hom = e.hom ≫ Sigma.desc g ∧
@@ -88,10 +90,11 @@ public def FlatnessSituation.HasFlatteningStratification (D : FlatnessSituation.
 
 /-- A scheme over `S` has a flattening stratification when its structure sheaf does. -/
 @[stacks 05P7 "the scheme"]
-public abbrev HasFlatteningStratification {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
+public abbrev HasFlatteningStratification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
   letI : (SheafOfModules.unit (structureSheafRing X.toRingedSpace)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
   FlatnessSituation.HasFlatteningStratification
     { S := S, X := X, f := f, F := SheafOfModules.unit (structureSheafRing X.toRingedSpace) }
 
 end AlgebraicGeometry
+end Stacks

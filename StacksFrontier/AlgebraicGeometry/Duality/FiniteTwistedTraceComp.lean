@@ -30,9 +30,9 @@ are (`Stacks.Duality.derivedPushforwardUnit_comp_derivedPushforwardCompIso_hom`)
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -214,7 +214,7 @@ end Zero
 
 end Stacks.DerivedFunctor
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -389,14 +389,14 @@ theorem trace_comp :
       (homologyFunctor T₁.Modules 0).map ψ := by
     have hlift :
         liftSingle ((twisted π).obj E) ((homologyFunctor T₃.Modules 0).map c) = ℓ₃ ≫ c := by
-      apply (bijective_homologyFunctor_map_of_isLE_of_isGE ((singleFunctor T₃.Modules 0).obj M₃)
+      apply (DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE ((singleFunctor T₃.Modules 0).obj M₃)
         ((twisted h).obj ((twisted π).obj E)).obj 0).1
       dsimp only
       rw [homology_map_liftSingle, Functor.map_comp, homology_map_liftSingle]
       exact congrArg (· ≫ _) (Category.comp_id _).symm
     rw [compTrace, ← dualityMap_eq, dualityMap, hlift]
   have hD : liftSingle (g := π) E (compTrace h π E) = ι ≫ ψ := by
-    apply (bijective_homologyFunctor_map_of_isLE_of_isGE
+    apply (DerivedCategory.bijective_homologyFunctor_map_of_isLE_of_isGE
       ((singleFunctor T₁.Modules 0).obj ((Scheme.Modules.pushforward h).obj M₃))
         ((twisted π).obj E).obj 0).1
     dsimp only

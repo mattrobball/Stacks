@@ -43,10 +43,11 @@ images along `g`, as soon as the identifications are related by the identificati
 * [Stacks Project, Tag 0FZD](https://stacks.math.columbia.edu/tag/0FZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,18 +71,18 @@ variable (R : Type u) [CommRing R] (Z W : Over (Spec (.of R))) [CompactSpace Z.l
 
 /-- **The morphism of integral transforms induced by a morphism of kernels**, typed by
 `AlgebraicGeometry.quasicoherentIntegralTransform`: the functor of Tag 0FZD on morphisms. -/
-def itMap {K L : Scheme.QuasicoherentModules (pullback Z.hom W.hom)} (φ : K ⟶ L) :
+def itMap {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)} (φ : K ⟶ L) :
     quasicoherentIntegralTransform R Z W K ⟶ quasicoherentIntegralTransform R Z W L :=
   (integralTransformQcohFunctor R Z W).map φ
 
 /-- `AlgebraicGeometry.itMap` preserves composition. -/
-theorem itMap_comp {K L N : Scheme.QuasicoherentModules (pullback Z.hom W.hom)} (φ : K ⟶ L)
+theorem itMap_comp {K L N : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)} (φ : K ⟶ L)
     (ψ : L ⟶ N) : itMap R Z W (φ ≫ ψ) = itMap R Z W φ ≫ itMap R Z W ψ :=
   (integralTransformQcohFunctor R Z W).map_comp φ ψ
 
 /-- A commutative square of morphisms of kernels gives, under `AlgebraicGeometry.itMap`, a
 commutative square of components at a quasi-coherent module. -/
-theorem itMap_app_comp_eq {k₁ k₂ k₃ k₄ : Scheme.QuasicoherentModules (pullback Z.hom W.hom)}
+theorem itMap_app_comp_eq {k₁ k₂ k₃ k₄ : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)}
     {a : k₁ ⟶ k₂} {b : k₂ ⟶ k₃} {m : k₁ ⟶ k₄} {c : k₄ ⟶ k₃} (h : a ≫ b = m ≫ c)
     (H : Scheme.QuasicoherentModules Z.left) :
     (itMap R Z W a).app H ≫ (itMap R Z W b).app H =
@@ -92,7 +93,7 @@ theorem itMap_app_comp_eq {k₁ k₂ k₃ k₄ : Scheme.QuasicoherentModules (pu
 of integral transforms spelled by `AlgebraicGeometry.itMap`. -/
 theorem itMap_sourceChangeKernelMap_app {Z' : Over (Spec (.of R))} [IsAffine Z.left]
     [IsAffine Z'.left] (h : Z' ⟶ Z) [IsAffineHom h.left]
-    {K L : Scheme.QuasicoherentModules (pullback Z.hom W.hom)} (φ : K ⟶ L)
+    {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)} (φ : K ⟶ L)
     (H : Scheme.QuasicoherentModules Z'.left) :
     (itMap R Z' W (sourceChangeKernelMap R Z Z' W h φ)).app H =
       (quasicoherentIntegralTransformSourceChangeIso R Z Z' W h K).inv.app H ≫
@@ -116,7 +117,7 @@ attribute [local instance] isAffineHom_left_of_isAffine_left
 variable (R : Type u) [CommRing R] (X X₁ X₂ Y : Over (Spec (.of R))) [CompactSpace X.left]
   [QuasiSeparatedSpace X.left] [IsAffineHom (pullback.diagonal (terminal.from X.left))]
   [IsAffine X₁.left] [IsAffine X₂.left] (f : X₁ ⟶ X) (g : X₂ ⟶ X₁)
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 /-- **Affine change of source for a non-affine `X`, after forgetting quasi-coherence of the
 values**, is affine change of source for the formula of Tag 0FZB, conjugated by the two
@@ -266,20 +267,20 @@ section SourceChangeKernelMap
 variable (R : Type u) [CommRing R] (Z Z' W : Over (Spec (.of R))) (a : Z' ⟶ Z)
 
 /-- `AlgebraicGeometry.sourceChangeKernelMap` preserves composition. -/
-theorem sourceChangeKernelMap_comp {K L N : Scheme.QuasicoherentModules (pullback Z.hom W.hom)}
+theorem sourceChangeKernelMap_comp {K L N : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)}
     (φ : K ⟶ L) (ψ : L ⟶ N) :
     sourceChangeKernelMap R Z Z' W a φ ≫ sourceChangeKernelMap R Z Z' W a ψ =
       sourceChangeKernelMap R Z Z' W a (φ ≫ ψ) :=
   ((sourceChangeKernelFunctor R Z Z' W a).map_comp φ ψ).symm
 
 /-- `AlgebraicGeometry.sourceChangeKernelMap` preserves identities. -/
-theorem sourceChangeKernelMap_id (K : Scheme.QuasicoherentModules (pullback Z.hom W.hom)) :
+theorem sourceChangeKernelMap_id (K : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)) :
     sourceChangeKernelMap R Z Z' W a (𝟙 K) = 𝟙 _ :=
   (sourceChangeKernelFunctor R Z Z' W a).map_id K
 
 /-- `AlgebraicGeometry.sourceChangeKernelMap` of `e.inv` followed by that of `e.hom` is the
 identity, for an isomorphism of kernels `e`. -/
-theorem sourceChangeKernelMap_inv_hom {K L : Scheme.QuasicoherentModules (pullback Z.hom W.hom)}
+theorem sourceChangeKernelMap_inv_hom {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)}
     (e : K ≅ L) :
     sourceChangeKernelMap R Z Z' W a e.inv ≫ sourceChangeKernelMap R Z Z' W a e.hom = 𝟙 _ := by
   rw [sourceChangeKernelMap_comp, e.inv_hom_id, sourceChangeKernelMap_id]
@@ -299,7 +300,7 @@ variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
   (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left)
   [CompactSpace X.left] [QuasiSeparatedSpace X.left]
   [IsAffineHom (pullback.diagonal (terminal.from X.left))]
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 /-- **The comparison of `F` with the integral transform of `K` on direct images from an affine,
 through a kernel.**  For `f : X₁ ⟶ X` with `X₁` affine, an identification `A` of `F ∘ f_*` with
@@ -307,7 +308,7 @@ the integral transform of a kernel `K₁` on `X₁ ×_R Y`, and an identificatio
 `(f × id_Y)^*K` with `K₁`, the composite of `A`, of `β` and of affine change of source
 `F_K ∘ f_* ≅ F_{(f × id_Y)^*K}` of Tag 0FZF. -/
 def kernelComparison {X₁ : Over (Spec (.of R))} [IsAffine X₁.left] (f : X₁ ⟶ X)
-    {K₁ : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom)}
+    {K₁ : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom)}
     (A : quasicoherentPushforward f.left ⋙ F ≅ quasicoherentIntegralTransform R X₁ Y K₁)
     (β : sourceChangeKernel R X X₁ Y f K ≅ K₁) :
     quasicoherentPushforward f.left ⋙ F ≅
@@ -319,7 +320,7 @@ def kernelComparison {X₁ : Over (Spec (.of R))} [IsAffine X₁.left] (f : X₁
 composite of the components of `A`, of `AlgebraicGeometry.itMap` of `β.inv` and of the inverse of
 affine change of source. -/
 theorem kernelComparison_hom_app {X₁ : Over (Spec (.of R))} [IsAffine X₁.left] (f : X₁ ⟶ X)
-    {K₁ : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom)}
+    {K₁ : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom)}
     (A : quasicoherentPushforward f.left ⋙ F ≅ quasicoherentIntegralTransform R X₁ Y K₁)
     (β : sourceChangeKernel R X X₁ Y f K ≅ K₁) (H : Scheme.QuasicoherentModules X₁.left) :
     (kernelComparison R X Y F K f A β).hom.app H =
@@ -334,8 +335,8 @@ of kernels are related by `a`, then the comparison at `f'` is the comparison at 
 on direct images along `g`. -/
 theorem kernelComparison_comp_app' {X₁ X₂ : Over (Spec (.of R))} [IsAffine X₁.left]
     [IsAffine X₂.left] (f : X₁ ⟶ X) (g : X₂ ⟶ X₁) {f' : X₂ ⟶ X} (hk : g ≫ f = f')
-    {K₁ : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom)}
-    {K₂ : Scheme.QuasicoherentModules (pullback X₂.hom Y.hom)}
+    {K₁ : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom)}
+    {K₂ : Scheme.QuasicoherentModules (Limits.pullback X₂.hom Y.hom)}
     (A₁ : quasicoherentPushforward f.left ⋙ F ≅ quasicoherentIntegralTransform R X₁ Y K₁)
     (A₂ : quasicoherentPushforward f'.left ⋙ F ≅ quasicoherentIntegralTransform R X₂ Y K₂)
     (a : sourceChangeKernel R X₁ X₂ Y g K₁ ≅ K₂)
@@ -419,3 +420,4 @@ end AffineSourceTriangle
 end AlgebraicGeometry
 
 end
+end Stacks

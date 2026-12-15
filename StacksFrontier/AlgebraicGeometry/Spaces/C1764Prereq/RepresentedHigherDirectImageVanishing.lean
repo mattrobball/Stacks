@@ -26,6 +26,7 @@ space represented by `T'`. If the Zariski cohomology `Hⁿ(T', 𝓜|_{T'})` of t
 * [Stacks Project, Tag 01XK](https://stacks.math.columbia.edu/tag/01XK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -33,15 +34,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] hasInjectiveResolutions_modules in
 /-- **Higher direct images to an affine scheme of a quasi-coherent module on a represented space
@@ -51,12 +53,12 @@ fppf site over `S` whose underlying morphism of schemes is quasi-compact and qua
 space `h_{T'}`. If `Hⁿ(T', 𝓜|_{T'}) = 0` for the restriction of `𝓜` to the Zariski site of `T'`,
 then `Rⁿg_*𝓜 = 0`. -/
 theorem isZero_rightDerived_modulePushforward_representedSpaceMap_of_isZero
-    {T' T : BigFppfOver B S hS} (g : T' ⟶ T) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)]
+    {T' T : BigFppfOver B S hS} (g : T' ⟶ T) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)]
     (M : Space.Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T'))
-    (hM : M.IsQuasicoherentOnSite) (n : ℕ)
-    (h : IsZero (((SheafOfModules.evaluation ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (n : ℕ)
+    (h : IsZero (((_root_.SheafOfModules.evaluation ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf
       (Opposite.op ⊤)).rightDerived n).obj
         (restrictToChartScheme B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T') M
           (idEtaleChart B S hS T')))) :
@@ -68,9 +70,9 @@ theorem isZero_rightDerived_modulePushforward_representedSpaceMap_of_isZero
   have := hG
   obtain ⟨eG⟩ := nonempty_restrictToChartScheme_idEtaleChart_representedAssociatedModule
     (B := B) (S := S) (hS := hS) T' G hG
-  have hG0 : IsZero (((SheafOfModules.evaluation ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf
+  have hG0 : IsZero (((_root_.SheafOfModules.evaluation ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf
       (Opposite.op ⊤)).rightDerived n).obj G) :=
-    h.of_iso (((SheafOfModules.evaluation _ _).rightDerived n).mapIso
+    h.of_iso (((_root_.SheafOfModules.evaluation _ _).rightDerived n).mapIso
       (eG.symm ≪≫ (restrictToChartSchemeFunctor B S hS (yoneda.obj T')
         (isAlgebraicSpace_yoneda B S hS T') (idEtaleChart B S hS T')).mapIso e))
   obtain ⟨e'⟩ := nonempty_rightDerived_modulePushforward_representedAssociatedModule B S hS g
@@ -87,3 +89,4 @@ theorem isZero_rightDerived_modulePushforward_representedSpaceMap_of_isZero
 end AlgebraicGeometry.C1764Prereq
 
 end
+end Stacks

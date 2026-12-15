@@ -41,13 +41,15 @@ the localization at `S` of every big `τ`-site.
 * [Stacks Project, Tag 03WV](https://stacks.math.columbia.edu/tag/03WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `AlgebraicGeometry.SiteKind` naming a covering topology. -/
 public def CoveringTopology.toSiteKind : CoveringTopology → SiteKind
@@ -67,13 +69,13 @@ combinatorially equivalent representative; it has the same presieve, so it is ag
 public theorem BigFppfSite.generate_mem_baseTopology_of_mem_precoverage (P : BigFppfSite.{u})
     (τ : CoveringTopology) {X : P.Schemes} (E : PreZeroHypercover.{u + 1} X)
     (hE : (E.map P.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X)) :
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X)) :
     Sieve.generate E.presieve₀ ∈ P.baseTopology τ.toSiteKind X := by
-  have hEs := (Scheme.presieve₀_mem_precoverage_iff _).1 hE
+  have hEs := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hE
   have hfppf : IsFppfCovering (κ := P.cutoff) ⟨X, E⟩ := by
-    change Presieve.map P.inclusion E.presieve₀ ∈ Scheme.fppfPrecoverage.coverings _
+    change Presieve.map P.inclusion E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
     rw [← PreZeroHypercover.presieve₀_map]
-    exact (Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).2 ⟨hEs.1, fun i =>
       coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _ (hEs.2 i)⟩
   obtain ⟨E', hE', hcomb⟩ := P.fppf_has_representative ⟨X, E⟩ hfppf
   obtain ⟨W, F⟩ := E'
@@ -81,9 +83,9 @@ public theorem BigFppfSite.generate_mem_baseTopology_of_mem_precoverage (P : Big
   cases hobj
   dsimp only at hce
   have hpre : F.presieve₀ = E.presieve₀ :=
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce).symm
   have hF : (F.map P.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X) := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X) := by
     rw [PreZeroHypercover.presieve₀_map, hpre, ← PreZeroHypercover.presieve₀_map]
     exact hE
   rw [← hpre]
@@ -94,7 +96,7 @@ public theorem BigFppfSite.generate_mem_baseTopology_of_mem_precoverage (P : Big
   | smooth => exact Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hE', hF⟩
   | syntomic =>
       refine Precoverage.generate_mem_toGrothendieck ⟨F, rfl, hE', ?_⟩
-      have h := (Scheme.presieve₀_mem_precoverage_iff (F.map P.inclusion)).1 hF
+      have h := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (F.map P.inclusion)).1 hF
       exact ⟨h.2, Set.eq_univ_iff_forall.2 fun x => Set.mem_iUnion.2 (h.1 x)⟩
 
 /-- A chosen covering family of the topology of `τ` on a chosen big fppf site is a `τ`-covering
@@ -108,17 +110,17 @@ public theorem BigFppfSite.mem_precoverage_of_mem_baseTopology_precoverage (P : 
       | .smooth => P.smoothCovering ⟨X, E⟩
       | .syntomic => P.syntomicCovering ⟨X, E⟩) :
     (E.map P.inclusion).presieve₀ ∈
-      Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X) := by
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) (P.inclusion.obj X) := by
   cases τ with
   | fppf =>
-      have h : E.presieve₀.map P.inclusion ∈ Scheme.fppfPrecoverage (P.inclusion.obj X) := hE.1
+      have h : E.presieve₀.map P.inclusion ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (P.inclusion.obj X) := hE.1
       rw [PreZeroHypercover.presieve₀_map]
       exact h
   | zariski => exact hE.2
   | etale => exact hE.2
   | smooth => exact hE.2
   | syntomic =>
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       exact ⟨fun x => Set.mem_iUnion.1 (Set.eq_univ_iff_forall.1 hE.2.2 x), hE.2.1⟩
 
 /-! ### The big fppf site with the cutoff of a big `τ`-site -/
@@ -151,7 +153,7 @@ public theorem siteTopology_eq_baseTopology (τ : CoveringTopology) (B : BigSite
       (mem_precoverage_of_isCovering τ B E hE)
   · have key : ∀ {X : siteCategory B} (E : PreZeroHypercover.{u + 1} X),
         (E.map (schemeBelowInclusion (cutoff τ B))).presieve₀ ∈
-          Scheme.precoverage (coveringMorphismProperty τ) X.obj →
+          AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) X.obj →
         Sieve.generate E.presieve₀ ∈ siteTopology τ B X := by
       intro X E hE
       obtain ⟨F, hF, hEF⟩ := exists_isCovering_presieve₀_eq_aux τ B E hE
@@ -165,7 +167,7 @@ public theorem siteTopology_eq_baseTopology (τ : CoveringTopology) (B : BigSite
 /-- **The localization at `S` of a big `τ`-site is the big fppf category over `S` of the big fppf
 site with the same cutoff, with its topology of `τ`.** -/
 public theorem overTopology_eq_baseOverTopology (τ : CoveringTopology) (B : BigSite.{u} τ)
-    (S : Scheme.{u}) (hS : S.size < cutoff τ B) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) :
     overTopology τ B S hS =
       BigFppfOver.baseOverTopology (bigFppfSiteOfCutoff τ B) S hS τ.toSiteKind := by
   rw [overTopology_eq_siteTopology_over, siteTopology_eq_baseTopology]
@@ -174,3 +176,4 @@ public theorem overTopology_eq_baseOverTopology (τ : CoveringTopology) (B : Big
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,7 +96,7 @@ theorem projectionCosimplicial_pointResolution (V : C)
     ∃ f : (Functor.Fiber.inducedFunctor
           (Functor.congr_obj (projectionCosimplicial_comp J) V)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f := by
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f := by
   obtain ⟨⟨m, V'⟩, hW⟩ := W
   change V' = V at hW
   subst hW

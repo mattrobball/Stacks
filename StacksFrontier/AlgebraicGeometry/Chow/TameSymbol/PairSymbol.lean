@@ -98,7 +98,7 @@ associated-prime hypothesis appears in any of them.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v w
 
@@ -133,7 +133,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Al
 /-! ### The formula on two units of the prepared family -/
 
 /-- **A unit member of a prepared family contributes a unit power of the local parameter.** -/
-theorem isUnit_parameter_pow (P : TameSymbolPreparation a B) {i : Fin r} (hi : IsUnit (a i))
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.isUnit_parameter_pow (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) {i : Fin r} (hi : IsUnit (a i))
     (q : Ideal B) [q.IsMaximal] : IsUnit (P.parameter q ^ P.exponent q i) := by
   have h : IsUnit (algebraMap B (Localization.AtPrime q) (algebraMap A B (a i))) :=
     (hi.map (algebraMap A B)).map (algebraMap B (Localization.AtPrime q))
@@ -144,7 +144,7 @@ theorem isUnit_parameter_pow (P : TameSymbolPreparation a B) {i : Fin r} (hi : I
 `Stacks.Chow.factorizationValue_eq_one_of_isUnit_pow`. This is the case Stacks 0EAR leaves out —
 it assumes the family has a nonunit member — and it is what Stacks 0EAN demands of a pair of
 units, since `length_A(A/bA) = 0` for `b` a unit. -/
-theorem symbolValue_eq_one_of_isUnit (P : TameSymbolPreparation a B)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_one_of_isUnit (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
     {i j : Fin r} (hi : IsUnit (a i)) (hj : IsUnit (a j)) : P.symbolValue i j = 1 := by
@@ -157,8 +157,8 @@ theorem symbolValue_eq_one_of_isUnit (P : TameSymbolPreparation a B)
 /-- **A preparation of a family, read along a reindexing of the family.** The modification, the
 local parameters and the local lengths are untouched; only the units and exponents are permuted,
 dropped or repeated along `σ`. -/
-def reindex (P : TameSymbolPreparation a B) {s : ℕ} (σ : Fin s → Fin r) {b : Fin s → A}
-    (hb : ∀ k, b k = a (σ k)) : TameSymbolPreparation b B where
+def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.reindex (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) {s : ℕ} (σ : Fin s → Fin r) {b : Fin s → A}
+    (hb : ∀ k, b k = a (σ k)) : Stacks.AlgebraicGeometry.TameSymbolPreparation b B where
   finite := P.finite
   algebraMap_injective := P.algebraMap_injective
   quotient_annihilated_by_maximalIdeal_power := P.quotient_annihilated_by_maximalIdeal_power
@@ -170,9 +170,9 @@ def reindex (P : TameSymbolPreparation a B) {s : ℕ} (σ : Fin s → Fin r) {b 
 
 /-- The formula Stacks 0EAQ is unchanged by reindexing: it reads the data at the reindexed
 positions. -/
-theorem symbolValue_reindex [Fintype (MaximalSpectrum B)]
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_reindex [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
-    (P : TameSymbolPreparation a B) {s : ℕ} (σ : Fin s → Fin r) {b : Fin s → A}
+    (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) {s : ℕ} (σ : Fin s → Fin r) {b : Fin s → A}
     (hb : ∀ k, b k = a (σ k)) (i j : Fin s) :
     (P.reindex σ hb).symbolValue i j = P.symbolValue (σ i) (σ j) := rfl
 
@@ -183,7 +183,7 @@ the modification.** The nonunit member lies in `𝔪` and stays a nonzerodivisor
 (`AlgebraicGeometry.TameSymbolPreparation.algebraMap_mem_nonZeroDivisors`), so it kills nothing,
 and `𝔪` annihilates no nonzero element. This is the one hypothesis of Stacks 0EAT that a
 preparation does not carry as a field. -/
-theorem not_isAssociatedPrime_maximalIdeal [IsNoetherianRing A] (P : TameSymbolPreparation a B)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.not_isAssociatedPrime_maximalIdeal [IsNoetherianRing A] (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B)
     (hunit : ¬ ∀ i, IsUnit (a i)) : ¬ IsAssociatedPrime (maximalIdeal A) B := by
   obtain ⟨i₀, hi₀⟩ := not_forall.mp hunit
   exact not_isAssociatedPrime_maximalIdeal_of_mem_nonZeroDivisors ((mem_maximalIdeal _).2 hi₀)
@@ -199,9 +199,9 @@ read along the reindexings of the two families onto the shared pair, with the pa
 case Stacks 0EAR's `hunit` excludes — settled separately by
 `AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_one_of_isUnit`. Nothing is assumed: the
 `Fintype` and locality instances are installed from the preparations, as in Stacks 0EAR. -/
-theorem symbolValue_eq_of_apply_eq [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_apply_eq [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     {B' : Type w} [CommRing B'] [Algebra A B'] {r' : ℕ} {a' : Fin r' → A}
-    (P : TameSymbolPreparation a B) (P' : TameSymbolPreparation a' B')
+    (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (P' : Stacks.AlgebraicGeometry.TameSymbolPreparation a' B')
     (i j : Fin r) (i' j' : Fin r') (hi : a i = a' i') (hj : a j = a' j') :
     letI : Fintype (MaximalSpectrum B) := @Fintype.ofFinite _ P.finite_maximalSpectrum
     letI : ∀ q : MaximalSpectrum B,
@@ -221,17 +221,17 @@ theorem symbolValue_eq_of_apply_eq [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
       P'.symbolValue_eq_one_of_isUnit (hi ▸ hu.1) (hj ▸ hu.2)]
   · have hc : ¬ ∀ k, IsUnit (![a i, a j] k) := fun h =>
       hu ⟨by simpa using h 0, by simpa using h 1⟩
-    have key := symbolValue_eq_of_preparations hc
+    have key := Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_preparations hc
       (P.reindex ![i, j] (fun k => by fin_cases k <;> simp))
       (P'.reindex ![i', j'] (fun k => by fin_cases k <;> simp [hi, hj])) 0 1
-    rw [symbolValue_reindex, symbolValue_reindex] at key
+    rw [Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_reindex, Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_reindex] at key
     simpa using key
 
 end AlgebraicGeometry.TameSymbolPreparation
 
 namespace Stacks.Chow
 
-open AlgebraicGeometry.TameSymbolPreparation
+open _root_.AlgebraicGeometry.TameSymbolPreparation
 
 /-! ### The formula as a function of a pair -/
 
@@ -248,7 +248,7 @@ By `AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_apply_eq` there is
 nonzerodivisors not both units. The `Fintype` and locality instances the formula needs are the
 preparation's own, as in Stacks 0EAR. -/
 def IsTameSymbolValue (x y : A) (v : (ResidueField A)ˣ) : Prop :=
-  ∃ (B : Type u) (_ : CommRing B) (_ : Algebra A B) (P : TameSymbolPreparation ![x, y] B),
+  ∃ (B : Type u) (_ : CommRing B) (_ : Algebra A B) (P : AlgebraicGeometry.TameSymbolPreparation ![x, y] B),
     letI : Fintype (MaximalSpectrum B) := @Fintype.ofFinite _ P.finite_maximalSpectrum
     letI : ∀ q : MaximalSpectrum B,
       IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal)) := P.isLocalHom
@@ -321,7 +321,7 @@ is the tame symbol of Stacks 0EAQ: it is the product formula of Stacks 0EAQ at e
 of every family, over an arbitrary one-dimensional Noetherian local ring"]
 theorem tameSymbolValue_eq_symbolValue (hdim : ringKrullDim A = 1)
     {B : Type v} [CommRing B] [Algebra A B] {r : ℕ} {a : Fin r → A}
-    (P : TameSymbolPreparation a B) (i j : Fin r) (x y : nonZeroDivisors A)
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r) (x y : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) :
     letI : Fintype (MaximalSpectrum B) := @Fintype.ofFinite _ P.finite_maximalSpectrum
     letI : ∀ q : MaximalSpectrum B,
@@ -334,10 +334,10 @@ theorem tameSymbolValue_eq_symbolValue (hdim : ringKrullDim A = 1)
   by_cases h : ∃ v, IsTameSymbolValue (x : A) (y : A) v
   · obtain ⟨B₀, _, _, P₀, hP₀⟩ := isTameSymbolValue_tameSymbolValue h
     rw [← hP₀]
-    exact symbolValue_eq_of_apply_eq P₀ P 0 1 i j (by simpa using hx) (by simpa using hy)
+    exact AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_apply_eq P₀ P 0 1 i j (by simpa using hx) (by simpa using hy)
   · have hunits : IsUnit (x : A) ∧ IsUnit (y : A) := by
       by_contra hc
-      obtain ⟨B₀, _, _, ⟨P₀⟩⟩ := exists_tameSymbolPreparation_of_ringKrullDim_eq_one
+      obtain ⟨B₀, _, _, ⟨P₀⟩⟩ := AlgebraicGeometry.exists_tameSymbolPreparation_of_ringKrullDim_eq_one
         (le_refl 2) ![(x : A), (y : A)]
         (fun k => by
           fin_cases k <;> simpa using isRegular_iff_mem_nonZeroDivisors.mpr (by simp))
@@ -360,7 +360,7 @@ theorem exists_regularTameSymbol_apply_eq (hdim : ringKrullDim A = 1) {r : ℕ} 
     ∃ symb : RegularTameSymbol A, ∀ (i j : Fin r) (x y : nonZeroDivisors A),
       (x : A) = a i → (y : A) = a j → symb x y = tameSymbolValue x y := by
   let : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr (by simpa using hdim.le)
-  obtain ⟨B, _, _, ⟨P⟩⟩ := exists_tameSymbolPreparation_of_ringKrullDim_eq_one hr a
+  obtain ⟨B, _, _, ⟨P⟩⟩ := AlgebraicGeometry.exists_tameSymbolPreparation_of_ringKrullDim_eq_one hr a
     (fun i => isRegular_iff_mem_nonZeroDivisors.mpr (ha i)) hunit hdim
   let := P.finite
   let : Fintype (MaximalSpectrum B) := @Fintype.ofFinite _ P.finite_maximalSpectrum

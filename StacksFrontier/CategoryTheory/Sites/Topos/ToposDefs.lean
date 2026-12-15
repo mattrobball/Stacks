@@ -24,7 +24,8 @@ Tags covered: 00XA.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -76,3 +77,4 @@ def LeftAdjointsPreserveFiniteLimits (C : Type*) [Category C] (J : GrothendieckT
     (A : Type*) [Category A] : Prop :=
   ∀ (f_star : Sheaf K A ⥤ Sheaf J A) (f_inv : Sheaf J A ⥤ Sheaf K A),
     (f_inv ⊣ f_star) → Limits.PreservesFiniteLimits f_inv
+end Stacks

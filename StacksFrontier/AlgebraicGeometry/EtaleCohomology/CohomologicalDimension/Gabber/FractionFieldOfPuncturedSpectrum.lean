@@ -65,13 +65,15 @@ this makes the two bounds equivalent.
 * [Stacks Project, Tag 03QO](https://stacks.math.columbia.edu/tag/03QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -172,7 +174,7 @@ theorem isTorsionVanishingBound_residueField_spec_of_upTo {D : ℕ} (hn0 : 0 < n
   let eq : y.asIdeal.ResidueField ≃ₐ[B ⧸ y.asIdeal] FractionRing (B ⧸ y.asIdeal) :=
     IsLocalization.algEquiv (nonZeroDivisors (B ⧸ y.asIdeal)) _ _
   let c : CommRingCat.of (FractionRing (B ⧸ y.asIdeal)) ≅ (Spec (.of B)).residueField x :=
-    eq.toRingEquiv.symm.toCommRingCatIso ≪≫ (Spec.residueFieldIso (.of B) y).symm
+    eq.toRingEquiv.symm.toCommRingCatIso ≪≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) y).symm
   exact IsTorsionVanishingBound.of_iso (Scheme.Spec.mapIso c.op) hfrac
 
 /-- **The function field of the spectrum of a domain is its fraction field**, as an isomorphism
@@ -310,3 +312,4 @@ theorem fractionFieldVanishingBound_of_puncturedSpectrumVanishingBound
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

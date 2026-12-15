@@ -71,33 +71,33 @@ private lemma mk_one_smul (P : Submonoid S) (a : S) (z : LocalizedModule P M) :
 section of `𝒪(i)` given by a homogeneous element `a` of degree `i`, has value `a • s(x)` at every
 point `x`. -/
 theorem moduleTwistMap_tmul_degreeSection (i : ℕ) (n : ℤ) (a : 𝒮 i)
-    (s : moduleSections 𝒮 (shiftedGrading 𝒨 n) ⊤)
+    (s : ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒨 n) ⊤)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
     (((moduleTwistMap 𝒮 (shiftedGrading 𝒨 n) (i : ℤ)).val.app (op ⊤)).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
-          (s ⊗ₜ[_] degreeSection 𝒮 i a))).val x =
+          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
+          (s ⊗ₜ[_] ProjectiveSpectrum.Proj.degreeSection 𝒮 i a))).val x =
       (a : S) • s.val x := by
-  have hvalue : (degreeSection 𝒮 i a).val x =
+  have hvalue : (ProjectiveSpectrum.Proj.degreeSection 𝒮 i a).val x =
       LocalizedModule.mk (a : S) (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
     Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply 𝒮 i a x
   refine (moduleTwistMap_tmul 𝒮 (shiftedGrading 𝒨 n) (i : ℤ) ⊤ s
-    (degreeSection 𝒮 i a) x).trans ?_
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 i a) x).trans ?_
   exact (congrArg (fun r => r • s.val x) hvalue).trans (mk_one_smul (M := M) _ _ _)
 
 /-- At every point of `Proj 𝒮`, the comparison `M(n)~ ⊗ 𝒪(i) ⟶ M(n)(i)~` evaluated on `s ⊗ t`,
 where `t` is the global section of `𝒪(i)` given by a homogeneous element `a` of degree `i`, has
 the same value in the module fibre as the homogeneous scalar action of `a` on `s`. -/
 theorem moduleTwistMap_tmul_eq_homogeneousScalar (i : ℕ) (n : ℤ) (a : 𝒮 i)
-    (s : moduleSections 𝒮 (shiftedGrading 𝒨 n) ⊤)
+    (s : ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒨 n) ⊤)
     (x : (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) :
     (((moduleTwistMap 𝒮 (shiftedGrading 𝒨 n) (i : ℤ)).val.app (op ⊤)).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
-          (s ⊗ₜ[_] degreeSection 𝒮 i a))).val x =
-      ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 ((i : ℤ) + n)) ⊤).toFun
+          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
+          (s ⊗ₜ[_] ProjectiveSpectrum.Proj.degreeSection 𝒮 i a))).val x =
+      ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 ((i : ℤ) + n)) ⊤).toFun
         (homogeneousScalarGlobalSections 𝒮 𝒨 i n a s)).val x :=
   (moduleTwistMap_tmul_degreeSection 𝒮 𝒨 i n a s x).trans
     (homogeneousScalarGlobalSections_apply 𝒮 𝒨 i n a s x).symm
@@ -112,9 +112,9 @@ theorem moduleTwistMap_tmul_degreeNToGlobalSections (i : ℕ) (n : ℤ) (a : �
     (((moduleTwistMap 𝒮 (shiftedGrading 𝒨 n) (i : ℤ)).val.app (op ⊤)).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
-          (degreeNToGlobalSections 𝒮 𝒨 n m ⊗ₜ[_] degreeSection 𝒮 i a))).val x =
-      ((associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 ((i : ℤ) + n)) ⊤).toFun
+          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (shiftedGrading 𝒨 n)) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (i : ℤ)) (op ⊤)
+          (degreeNToGlobalSections 𝒮 𝒨 n m ⊗ₜ[_] ProjectiveSpectrum.Proj.degreeSection 𝒮 i a))).val x =
+      ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 (shiftedGrading 𝒨 ((i : ℤ) + n)) ⊤).toFun
         (degreeNToGlobalSections 𝒮 𝒨 ((i : ℤ) + n) am)).val x := by
   refine (moduleTwistMap_tmul_degreeSection 𝒮 𝒨 i n a
     (degreeNToGlobalSections 𝒮 𝒨 n m) x).trans ?_

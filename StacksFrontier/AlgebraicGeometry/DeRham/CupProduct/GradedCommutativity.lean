@@ -67,18 +67,20 @@ argument out of this file.
 * [Stacks Project, Tag 0FKM](https://stacks.math.columbia.edu/tag/0FKM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing
@@ -456,3 +458,4 @@ theorem wedgeProduct_summand_comm (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

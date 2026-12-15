@@ -90,13 +90,15 @@ Every binder is written at the `StrictlyPerfect.OXMod` spelling of the category 
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Continuity of the functors on opens that appear -/
 
@@ -107,7 +109,7 @@ This is `Topology.IsOpenEmbedding.functor_isContinuous`, which Mathlib states as
 into an instance at the spelling in which it arises here: the source site is the site of opens of
 `X.restrict U.isOpenEmbedding`. -/
 @[sga "4 III 1.9.2" "special case"]
-public instance isContinuous_isOpenEmbedding_functor (X : RingedSpace.{u, u})
+public instance isContinuous_isOpenEmbedding_functor (X : AlgebraicGeometry.RingedSpace.{u, u})
     (U : Opens X.carrier) :
     (U.isOpenEmbedding.functor).IsContinuous
       (Opens.grothendieckTopology (X.restrict U.isOpenEmbedding).carrier)
@@ -126,7 +128,7 @@ functors on opens, and the two derived categories — can be stated for it. The 
 the pair arises are `AlgebraicGeometry.RingedSpace.CorrespondingOpens.ofSub`, which starts from
 an open of the subspace, and `AlgebraicGeometry.RingedSpace.CorrespondingOpens.ofBase`, which
 starts from an open of `X` contained in `U`. -/
-public structure CorrespondingOpens (X : RingedSpace.{u, u}) (U : Opens X.carrier) where
+public structure CorrespondingOpens (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) where
   /-- The open of `X`. -/
   base : Opens X.carrier
   /-- The corresponding open of the subspace `X|U`. -/
@@ -138,7 +140,7 @@ public structure CorrespondingOpens (X : RingedSpace.{u, u}) (U : Opens X.carrie
 
 namespace CorrespondingOpens
 
-variable {X : RingedSpace.{u, u}} {U : Opens X.carrier}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {U : Opens X.carrier}
 
 /-- The pair determined by an open `V` of the subspace `X|U`: the open of `X` is the image of `V`
 under the inclusion of `U`. -/
@@ -175,11 +177,11 @@ public def ofBase {W : Opens X.carrier} (hWU : W ≤ U) : CorrespondingOpens X U
 variable (D : CorrespondingOpens X U)
 
 /-- The doubly restricted ringed space `(X|U)|V`. -/
-public abbrev subspace : RingedSpace.{u, u} :=
+public abbrev subspace : AlgebraicGeometry.RingedSpace.{u, u} :=
   (X.restrict U.isOpenEmbedding).restrict D.sub.isOpenEmbedding
 
 /-- The singly restricted ringed space `X|W`. -/
-public abbrev basespace : RingedSpace.{u, u} := X.restrict D.base.isOpenEmbedding
+public abbrev basespace : AlgebraicGeometry.RingedSpace.{u, u} := X.restrict D.base.isOpenEmbedding
 
 /-! ### The homeomorphism of carriers -/
 
@@ -455,3 +457,4 @@ end CorrespondingOpens
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

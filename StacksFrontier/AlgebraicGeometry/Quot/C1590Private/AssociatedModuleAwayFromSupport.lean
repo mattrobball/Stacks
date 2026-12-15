@@ -41,11 +41,13 @@ multiple of `Φ ι` by the pullback of `f`, on every étale chart of `h_V` which
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,18 +55,18 @@ universe u
 
 section Opens
 
-variable {T Z : Scheme.{u}} (W : T.Opens)
+variable {T Z : AlgebraicGeometry.Scheme.{u}} (W : T.Opens)
 
 /-- The inverse of `W.topIso` is the restriction map `Γ(T, W) ⟶ Γ(W, ⊤)`. -/
 private theorem topIso_inv_eq_appLE : W.topIso.inv = W.ι.appLE W ⊤ (by simp) := by
-  rw [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   exact congrArg (fun i => T.presheaf.map i) (Subsingleton.elim _ _)
 
 /-- `Scheme.Hom.appLE` into the top open, composed with the global sections of a map. -/
-private theorem appLE_comp_appTop {X : Scheme.{u}} (g : X ⟶ T) (U : T.Opens) (hg : ⊤ ≤ g ⁻¹ᵁ U)
+private theorem appLE_comp_appTop {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ T) (U : T.Opens) (hg : ⊤ ≤ g ⁻¹ᵁ U)
     (p : Z ⟶ X) (hp : ⊤ ≤ (p ≫ g) ⁻¹ᵁ U) : g.appLE U ⊤ hg ≫ p.appTop = (p ≫ g).appLE U ⊤ hp := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
-  exact Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+  exact AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
 
 /-- `Scheme.Hom.appLE` along equal morphisms. -/
 private theorem appLE_congr_hom {h₁ h₂ : Z ⟶ T} (e : h₁ = h₂) (U : T.Opens) (V : Z.Opens)
@@ -76,7 +78,7 @@ private theorem appLE_congr_hom {h₁ h₂ : Z ⟶ T} (e : h₁ = h₂) (U : T.O
 `U₀`: if `p₁ : Z ⟶ W` and `p₂ : Z ⟶ X` form a commutative square with `g : X ⟶ T`, and `g`
 lands in `U₀`, then `s|_{W ∩ U₀} = f|_{W ∩ U₀} · t|_{W ∩ U₀}` gives
 `p₁^♯ s = p₁^♯ t · p₂^♯ (g^♯ f)`. -/
-theorem appTop_topIso_inv_eq_mul {X : Scheme.{u}} (p₁ : Z ⟶ W.toScheme) (p₂ : Z ⟶ X)
+theorem appTop_topIso_inv_eq_mul {X : AlgebraicGeometry.Scheme.{u}} (p₁ : Z ⟶ W.toScheme) (p₂ : Z ⟶ X)
     (g : X ⟶ T) (hc : p₁ ≫ W.ι = p₂ ≫ g) (U₀ : T.Opens) (f : Γ(T, U₀))
     (hg : ⊤ ≤ g ⁻¹ᵁ U₀) (s t : Γ(T, W))
     (hst : T.presheaf.map (homOfLE (inf_le_left : W ⊓ U₀ ≤ W)).op s =
@@ -89,14 +91,14 @@ theorem appTop_topIso_inv_eq_mul {X : Scheme.{u}} (p₁ : Z ⟶ W.toScheme) (p�
     change (p₁ ≫ W.ι) x ∈ U₀
     rw [hc]
     exact hg (Set.mem_univ (p₂ x))
-  have e {Y : Scheme.{u}} (g' : Y ⟶ T) (q : Z ⟶ Y) (U : T.Opens) (hg' : ⊤ ≤ g' ⁻¹ᵁ U)
+  have e {Y : AlgebraicGeometry.Scheme.{u}} (g' : Y ⟶ T) (q : Z ⟶ Y) (U : T.Opens) (hg' : ⊤ ≤ g' ⁻¹ᵁ U)
       (hq : q ≫ g' = p₁ ≫ W.ι) (hU : W ⊓ U₀ ≤ U) (r : Γ(T, U)) :
       q.appTop (g'.appLE U ⊤ hg' r) =
         (p₁ ≫ W.ι).appLE (W ⊓ U₀) ⊤ hle (T.presheaf.map (homOfLE hU).op r) := by
     have e1 := appLE_comp_appTop g' U hg' q (fun x _ => hg' (Set.mem_univ (q x)))
     refine (congrArg (fun φ => φ.hom r) (e1.trans (appLE_congr_hom hq _ _ _
       (fun x _ => hU (hle (Set.mem_univ x)))))).trans ?_
-    exact (congrArg (fun φ => φ.hom r) (Scheme.Hom.map_appLE (p₁ ≫ W.ι) hle (homOfLE hU).op)).symm
+    exact (congrArg (fun φ => φ.hom r) (AlgebraicGeometry.Scheme.Hom.map_appLE (p₁ ≫ W.ι) hle (homOfLE hU).op)).symm
   have eA (r : Γ(T, W)) : p₁.appTop (W.topIso.inv r) =
       (p₁ ≫ W.ι).appLE (W ⊓ U₀) ⊤ hle (T.presheaf.map (homOfLE inf_le_left).op r) := by
     rw [topIso_inv_eq_appLE]
@@ -123,10 +125,10 @@ def unitSectionOfGlobal (X : B.Scheme) (a : Γ(X.obj, ⊤)) :
       change (B.inclusion.map h.unop.hom.left).appTop
           ((B.inclusion.map W.unop.obj.hom).appTop a) =
         (B.inclusion.map W'.unop.obj.hom).appTop a
-      rw [← Over.w h.unop.hom, Functor.map_comp, Scheme.Hom.comp_appTop]
+      rw [← Over.w h.unop.hom, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl)
 
-variable (T : Scheme.{u}) (hT : B.Contains T)
+variable (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- The comparison `(𝒪_T)^a ⟶ 𝒪` of the associated module of the structure sheaf of `T` with the
 structure sheaf of the small étale site of `T`, with its source written through
@@ -229,10 +231,10 @@ theorem associatedModule_map_app_eq_smul_of_eq_mul (M : T.Modules)
   rw [LinearMap.map_smul]
   change (show Γ(W₀.obj.left.obj, ⊤) from y) = a * (show Γ(W₀.obj.left.obj, ⊤) from y')
   let d := pullback.lift (f := W₀.obj.hom) (g := W₀.obj.hom) (𝟙 W₀.obj.left) (𝟙 W₀.obj.left) rfl
-  have hd (π : pullback W₀.obj.hom W₀.obj.hom ⟶ W₀.obj.left) (hπ : d ≫ π = 𝟙 _)
+  have hd (π : Limits.pullback W₀.obj.hom W₀.obj.hom ⟶ W₀.obj.left) (hπ : d ≫ π = 𝟙 _)
       (r : Γ(W₀.obj.left.obj, ⊤)) : (B.inclusion.map d).appTop.hom
       ((B.inclusion.map π).appTop.hom r) = r := by
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, hπ]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, hπ]
     simp
   have hfst := hd _ (pullback.lift_fst _ _ _)
   have hsnd := hd _ (pullback.lift_snd _ _ _)
@@ -243,18 +245,18 @@ end SmallEtale
 
 /-! ### The statement for a represented algebraic space -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Φ` of a morphism out of a sheaf of ideals, away from the ideal: if a morphism `t̃ : I ⟶ 𝒪_V`
 is multiplication by `f` on `U₀ = V ∖ V(I)`, then `Φ t̃` is multiplication by the pullback of `f`
 against `Φ` of the inclusion, on every étale chart of `h_V` landing in `U₀`. -/
 def AssociatedModuleMapAwayFromSupport : Prop :=
   ∀ (V : BigFppfOver B S hS) (E : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData)
-    (tt : E.unitSubmodule.toSheafOfModules ⟶
+    (tt : (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules ⟶
       SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj V).ringCatSheaf)
     (f : Γ((BigFppfOver.toScheme B S hS).obj V, E.support.compl)),
     (∀ (W : ((BigFppfOver.toScheme B S hS).obj V).Opens) (hW : W ≤ E.support.compl)
-      (x : E.unitSubmodule.toSheafOfModules.val.obj (op W)),
+      (x : (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules.val.obj (op W)),
       (show Γ((BigFppfOver.toScheme B S hS).obj V, W) from tt.val.app (op W) x) =
         ((BigFppfOver.toScheme B S hS).obj V).presheaf.map (homOfLE hW).op f *
         (show Γ((BigFppfOver.toScheme B S hS).obj V, W) from
@@ -262,7 +264,7 @@ def AssociatedModuleMapAwayFromSupport : Prop :=
     ∀ (U : Space.SmallEtale B S hS (yoneda.obj V))
       (hU : ⊤ ≤ (BigFppfOver.toScheme B S hS).map (yoneda.preimage U.obj.hom) ⁻¹ᵁ E.support.compl)
       (z : ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).obj
-        E.unitSubmodule.toSheafOfModules).val.obj (op U)),
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules).val.obj (op U)),
       ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).map
           tt).val.app (op U) z =
         (show Space.chartRing B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V) U from
@@ -291,7 +293,7 @@ theorem associatedModuleMapAwayFromSupport : AssociatedModuleMapAwayFromSupport 
       ((Space.representedSmallEtaleEquivalence B S hS V).functor.obj U).obj.hom ⁻¹ᵁ
         E.support.compl := hg ▸ hU
   refine (associatedModule_map_app_eq_smul_of_eq_mul (associatedBigEtaleSite B) _
-    V.left.property E.unitSubmodule.toSheafOfModules tt
+    V.left.property (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule E).toSheafOfModules tt
     (Stacks.ClosedSubscheme.idealIota E) E.support.compl f h
     ((Space.representedSmallEtaleEquivalence B S hS V).functor.obj U) hU' z).trans ?_
   rw [appLE_congr_hom hg _ _ hU' hU]
@@ -300,3 +302,4 @@ theorem associatedModuleMapAwayFromSupport : AssociatedModuleMapAwayFromSupport 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

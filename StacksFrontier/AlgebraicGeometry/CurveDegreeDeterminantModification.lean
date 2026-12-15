@@ -50,21 +50,23 @@ epimorphism from a module of rank `m + 1` onto an invertible one has rank `m`
 * [Stacks Project, Tag 0B38](https://stacks.math.columbia.edu/tag/0B38)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.WeilCohomology (HasInvertibleFiltration)
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The determinant comparison of a short exact sequence on a scheme.** For
 `0 ⟶ ℱ ⟶ ℰ ⟶ ℒ ⟶ 0` short exact with `ℱ` finite locally free of rank `m + 1` and `ℒ` of rank
 one, `⋀^{m+1} ℱ ⊗ ⋀¹ ℒ ≅ ⋀^{m+2} ℰ`. This is the isomorphism clause of [Stacks, Tag 0B38] on a
 scheme. -/
-theorem nonempty_tensorSheaf_exteriorPower_iso {X : Scheme.{u}} {F E L : X.Modules}
+theorem nonempty_tensorSheaf_exteriorPower_iso {X : AlgebraicGeometry.Scheme.{u}} {F E L : X.Modules}
     (i : F ⟶ E) (q : E ⟶ L) (w : i ≫ q = 0) (hS : (ShortComplex.mk i q w).ShortExact) (m : ℕ)
     [hF : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (m + 1)]
     [hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
@@ -74,8 +76,8 @@ theorem nonempty_tensorSheaf_exteriorPower_iso {X : Scheme.{u}} {F E L : X.Modul
             ((Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ)))) ≅
       Scheme.Modules.exteriorPower E ((m + 2 : ℕ) : ℤ)) :=
   ⟨@asIso _ _ _ _ _ (@Stacks.SheafOfModules.TopWedge.isIso_detComparison _ X.sheaf F E L
-    (_root_.SheafOfModules.algebras _ F) (_root_.SheafOfModules.algebras _ E)
-    (_root_.SheafOfModules.algebras _ L) i q w hS.exact hS.mono_f hS.epi_g (m + 1) 0 hF hL)⟩
+    (SheafOfModules.algebras _ F) (SheafOfModules.algebras _ E)
+    (SheafOfModules.algebras _ L) i q w hS.exact hS.mono_f hS.epi_g (m + 1) 0 hF hL)⟩
 
 
 /-- **The first equality of [Stacks, Tag 0DJ5] along a filtration with invertible quotients.**
@@ -83,7 +85,7 @@ On a proper curve over a field, a finite locally free module of rank `n + 1` wit
 of length `n + 1` whose successive quotients are invertible has the degree of its top exterior
 power. -/
 theorem curveDegree_eq_curveDegree_exteriorPower_of_hasInvertibleFiltration (k : Type u)
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (n : ℕ) (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
     (h : HasInvertibleFiltration X E (n + 1)) :
@@ -133,7 +135,7 @@ power,
 
 with no further hypothesis. -/
 theorem curveDegree_eq_curveDegree_exteriorPower_of_isCurve (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (n : ℕ) (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] :
     curveDegree k f hdim E (n + 1) =
@@ -142,8 +144,8 @@ theorem curveDegree_eq_curveDegree_exteriorPower_of_isCurve (k : Type u) [Field 
   obtain ⟨X', g, hg, hfilt⟩ :=
     Stacks.ProjectiveBundleSplitting.exists_modification_hasInvertibleFiltration' (n + 1) X E
       inferInstance
-  have : IsProper g := hg.2.1
-  have : IsIntegral X' := hg.2.2
+  have : AlgebraicGeometry.IsProper g := hg.2.1
+  have : AlgebraicGeometry.IsIntegral X' := hg.2.2
   have hc : IsCurve k (g ≫ f) := isCurve_comp_of_isModification k f g hg
   have hdimX' : topologicalKrullDim X' ≤ 1 := hc.topologicalKrullDim_eq_one.le
   have hdimX : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
@@ -159,13 +161,13 @@ theorem curveDegree_eq_curveDegree_exteriorPower_of_isCurve (k : Type u) [Field 
     subst hz
     exact IsBirational.isIso_stalkMap hg.1 _ (by rw [genericPoints_eq_singleton]; rfl)
   have hE' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback g).obj E) (n + 1) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) (n + 1) :=
     isFiniteLocallyFreeOfRank_pullback g E (n + 1)
   have hdetE := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self E (n + 1)
   have hdetE' := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self
-    ((Scheme.Modules.pullback g).obj E) (n + 1)
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj E) (n + 1)
   have hpdetE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback g).obj (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))) 1 :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))) 1 :=
     isFiniteLocallyFreeOfRank_pullback g _ 1
   rw [← curveDegree_pullback_eq_of_bijOn_genericPointsOne_of_isProper k (g ≫ f) f hdimX' hdim g
       rfl hbij E (n + 1) hstalk,
@@ -179,3 +181,4 @@ theorem curveDegree_eq_curveDegree_exteriorPower_of_isCurve (k : Type u) [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -102,8 +102,8 @@ theorem BivariantClass.cap_chowPushforwardOfIso_gysin
     (c : BivariantClass C G (fY ≫ sX) sX fY rfl p) (g : A ⟶ X) [LocallyOfFiniteType g]
     (L : A.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible A.sheaf.obj A.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback fY g).sheaf.obj
-      (pullback fY g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd fY g)).obj L)]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback fY g).sheaf.obj
+      (Limits.pullback fY g).ringCatSheaf.property ((Scheme.Modules.pullback (pullback.snd fY g)).obj L)]
     (s : Γ(L, ⊤)) (gV : V ⟶ X) [LocallyOfFiniteType gV]
     (u : (Stacks.Divisors.zeroScheme A L s).subscheme ⟶ V) [IsIso u]
     (hu : u ≫ gV = (Stacks.Divisors.zeroScheme A L s).subschemeι ≫ g)
@@ -115,7 +115,7 @@ theorem BivariantClass.cap_chowPushforwardOfIso_gysin
         (chowPushforwardOfIso C ((Stacks.Divisors.zeroScheme A L s).subschemeι ≫ qA) qV u huq k
           (G.onChow qA L s k γ))) =
       chowPushforwardOfIso C
-        ((Stacks.Divisors.zeroScheme (pullback fY g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback fY g)
           ((Scheme.Modules.pullback (pullback.snd fY g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd fY g) L s)).subschemeι ≫
             (pullback.fst fY g ≫ (fY ≫ sX)))
@@ -134,7 +134,7 @@ theorem BivariantClass.cap_chowPushforwardOfIso_gysin
             (c.cap g (k + 1) (chowGroupCongr C hqA (k + 1) γ)))) := by
   subst hqA hqV
   have hb : (bivariantDivisorBaseChangeIso fY g L s).hom ≫
-      ((Stacks.Divisors.zeroScheme (pullback fY g)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback fY g)
         ((Scheme.Modules.pullback (pullback.snd fY g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd fY g) L s)).subschemeι ≫
           pullback.fst fY g ≫ (fY ≫ sX)) =
@@ -213,13 +213,13 @@ theorem BivariantClass.restrict_chowPushforwardOfIso_cap_heq
     (hβ : chowGroupRestrict C (w ≫ sX) ((ι ≫ w) ≫ sX) ι (Category.assoc _ _ _).symm (k + r) β =
       flatPullbackChow C ((ι ≫ w) ≫ sX) (t ≫ sX) π (by rw [← Category.assoc, hπ]) r hr k
         (flatPullbackDescends C _ _ _ _ _ _ _) α)
-    (sU' : U' ⟶ C.S) [LocallyOfFiniteType sU'] (cmp : pullback fY w ⟶ U') [IsIso cmp]
+    (sU' : U' ⟶ C.S) [LocallyOfFiniteType sU'] (cmp : Limits.pullback fY w ⟶ U') [IsIso cmp]
     (hcmp : cmp ≫ sU' = pullback.fst fY w ≫ (fY ≫ sX))
     (sV' : V' ⟶ C.S) [LocallyOfFiniteType sV'] (ι' : V' ⟶ U') [IsOpenImmersion ι']
-    (hι' : ι' ≫ sU' = sV') (π' : V' ⟶ pullback fY t) [LocallyOfFiniteType π'] [Flat π']
+    (hι' : ι' ≫ sU' = sV') (π' : V' ⟶ Limits.pullback fY t) [LocallyOfFiniteType π'] [Flat π']
     (hr' : AlgebraicGeometry.RelativeDimension π' r)
     (hπ' : π' ≫ (pullback.fst fY t ≫ (fY ≫ sX)) = sV')
-    (ψ : pullback fY (ι ≫ w) ⟶ V') [IsIso ψ]
+    (ψ : Limits.pullback fY (ι ≫ w) ⟶ V') [IsIso ψ]
     (hψι : ψ ≫ ι' = bivariantBaseChangeMap fY w ι ≫ cmp)
     (hψπ : ψ ≫ π' = baseChangeMapOfEq fY t π (ι ≫ w) hπ) :
     chowGroupRestrict C sU' sV' ι' hι' (k + r - p)
@@ -240,7 +240,7 @@ theorem BivariantClass.restrict_chowPushforwardOfIso_cap_heq
       (properPushforwardDescends C _ _ _ _ _),
     properChowPushforward_eq_chowPushforwardOfIso]
   have h1 := BivariantClass.cap_restrict_heq_flatPullback c t w ι π r hr hπ k α β hβ
-  have h2 := flatPullbackChow_chowPushforwardOfIso C _ _ _ _ (𝟙 (pullback fY t))
+  have h2 := flatPullbackChow_chowPushforwardOfIso C _ _ _ _ (𝟙 (Limits.pullback fY t))
     (Category.id_comp _) ψ hψS (baseChangeMapOfEq fY t π (ι ≫ w) hπ)
     (baseChangeMapOfEq_comp_structure (fY ≫ sX) fY t π (ι ≫ w) hπ) π' hπ'
     (by rw [Category.comp_id, hψπ]) r
@@ -260,7 +260,7 @@ theorem bivariantDivisorBaseChangeIso_inv_fst {Y Z T : Scheme.{u}} (g : Y ⟶ Z)
     (s : Γ(L, ⊤)) :
     (bivariantDivisorBaseChangeIso g t L s).inv ≫
         pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) =
-      (Stacks.Divisors.zeroScheme (pullback g t)
+      (Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t := by
@@ -470,7 +470,7 @@ theorem commuteCapTransport_modificationInfinityGysin {T : Scheme.{u}} (t : T �
     (β : chowGroup C (modificationBaseChangeOver f b t) (k + 1)) :
     commuteCapTransport C (gysinSystemOfInvertible C) f fY (modificationProjectionAtInfinity f b)
         p c t k (modificationInfinityGysin C f b t k β) =
-      chowPushforwardOfIso C ((Stacks.Divisors.zeroScheme (pullback fY (pullback.fst
+      chowPushforwardOfIso C ((Stacks.Divisors.zeroScheme (Limits.pullback fY (pullback.fst
           (modificationProjection f b) t ≫ modificationProjection f b))
           ((Scheme.Modules.pullback (pullback.snd fY (pullback.fst (modificationProjection f b) t ≫
               modificationProjection f b))).obj (modificationInfinityModule f b t))
@@ -530,7 +530,7 @@ theorem modificationInfinityGysin_commuteCapTransport_eq {T : Scheme.{u}} (t : T
           (by ring : k + 1 - p = k - p + 1)
           (commuteCapTransport C (gysinSystemOfInvertible C) f fY (modificationProjection f b) p
             c t (k + 1) β)) =
-      chowPushforwardOfIso C ((Stacks.Divisors.zeroScheme (pullback fY (pullback.fst
+      chowPushforwardOfIso C ((Stacks.Divisors.zeroScheme (Limits.pullback fY (pullback.fst
           (modificationProjection f b) t ≫ modificationProjection f b))
           ((Scheme.Modules.pullback (pullback.snd fY (pullback.fst (modificationProjection f b) t ≫
               modificationProjection f b))).obj (modificationInfinityModule f b t))
@@ -610,12 +610,12 @@ theorem modificationInfinityGysin_commuteCapTransport_eq {T : Scheme.{u}} (t : T
     · simp only [bivariantBaseChangeMap]
       simp only [Category.assoc, modificationInfinityBaseChange_comp_fst,
         commuteComparisonHom_fst_assoc, testBaseChangeIso_hom_snd_assoc, commuteComparisonHom_fst,
-        pullback.map_snd_assoc]
+        CategoryTheory.Limits.pullback.map_snd_assoc]
       rw [hZ]
     · simp [bivariantBaseChangeMap]
     · simp only [bivariantBaseChangeMap]
       simp only [Category.assoc, modificationInfinityBaseChange_comp_snd,
-        commuteComparisonHom_snd_snd, testBaseChangeIso_hom_snd_assoc, pullback.map_snd_assoc]
+        commuteComparisonHom_snd_snd, testBaseChangeIso_hom_snd_assoc, CategoryTheory.Limits.pullback.map_snd_assoc]
       rw [hZ']
   have hMz : (((bivariantDivisorBaseChangeIso fY
         (pullback.fst (modificationProjection f b) t ≫ modificationProjection f b)
@@ -635,7 +635,7 @@ theorem modificationInfinityGysin_commuteCapTransport_eq {T : Scheme.{u}} (t : T
         (modificationInfinityModule f b (pullback.fst fY t ≫ fY))
         (modificationInfinitySection f b (pullback.fst fY t ≫ fY))).subschemeι =
       (Stacks.Divisors.zeroScheme
-        (pullback fY (pullback.fst (modificationProjection f b) t ≫ modificationProjection f b))
+        (Limits.pullback fY (pullback.fst (modificationProjection f b) t ≫ modificationProjection f b))
         ((Scheme.Modules.pullback (pullback.snd fY
           (pullback.fst (modificationProjection f b) t ≫ modificationProjection f b))).obj
             (modificationInfinityModule f b t))

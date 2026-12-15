@@ -26,6 +26,7 @@ is a quasi-isomorphism (`...SmallSite.crystalPairDeRhamCohomologyIsoOfQuasiIso`)
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,11 +36,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -96,7 +98,7 @@ theorem crystalCosimplicialPair_nabla_zero :
       (crystalCoprojectionBeta_of_tmul hp Fc) y
 
 /-- Completed de Rham complexes of equal connections are equal. -/
-theorem _root_.Crystalline.CompletedDeRham.complex_congr_nabla {p : ℕ} {D : Type*} [CommRing D]
+theorem _root_.Stacks.Crystalline.CompletedDeRham.complex_congr_nabla {p : ℕ} {D : Type*} [CommRing D]
     {Om : ℕ → Type*} [∀ i, AddCommGroup (Om i)] [∀ i, Module D (Om i)]
     {wedge : ∀ i, Om i →ₗ[D] Om 1 →ₗ[D] Om (i + 1)} {deRham : ∀ i, Om i →+ Om (i + 1)}
     {dmap : D → Om 1} {M : Type*} [AddCommGroup M] [Module D M]
@@ -134,3 +136,4 @@ def crystalPairDeRhamCohomologyIsoOfQuasiIso
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

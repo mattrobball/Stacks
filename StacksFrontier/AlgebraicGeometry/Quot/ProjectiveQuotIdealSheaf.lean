@@ -66,15 +66,17 @@ structure sheaf. The comparison of the two ambient modules is
 * [Stacks Project, Tag 09TR](https://stacks.math.columbia.edu/tag/09TR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
-variable {n : ℕ} {T : Scheme.{u}}
+variable {n : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- Quasi-coherence transfers along an isomorphism of modules on `ℙⁿ_T`. -/
 private theorem isQuasicoherent_of_iso {M N : (projectiveSpaceOver n T).Modules} (e : M ≅ N)
@@ -84,7 +86,7 @@ private theorem isQuasicoherent_of_iso {M N : (projectiveSpaceOver n T).Modules}
 
 /-- **The rank-one free module on `ℙⁿ_T` is its structure sheaf.** The coproduct over `Fin 1` is
 its single summand. -/
-def freeModuleOneIso (n : ℕ) (T : Scheme.{u}) :
+def freeModuleOneIso (n : ℕ) (T : AlgebraicGeometry.Scheme.{u}) :
     freeModule n 1 T ≅ Scheme.unitModule (projectiveSpaceOver n T) :=
   coproductUniqueIso fun _ : Fin 1 => Scheme.unitModule (projectiveSpaceOver n T)
 
@@ -104,7 +106,7 @@ quotient. -/
 def underlyingIsoKernelQuotientπ (K : Subobject (freeModule n 1 T)) :
     (K : (projectiveSpaceOver n T).Modules) ≅ kernel (quotientπ K) :=
   eqToIso (congrArg (fun L : Subobject (freeModule n 1 T) =>
-    (L : (projectiveSpaceOver n T).Modules)) (kernelSubobject_cokernel_π K).symm) ≪≫
+    (L : (projectiveSpaceOver n T).Modules)) (CategoryTheory.Limits.kernelSubobject_cokernel_π K).symm) ≪≫
     kernelSubobjectIso (quotientπ K)
 
 /-- **The underlying module of a subobject of `𝒪^{⊕ 1}` with quotient of finite presentation is
@@ -114,7 +116,7 @@ theorem isQuasicoherent_underlying (K : Subobject (freeModule n 1 T))
     (hK : (quotient K).IsFinitePresentation) :
     (K : (projectiveSpaceOver n T).Modules).IsQuasicoherent := by
   have := hK
-  have : (quotient K).IsQuasicoherent := _root_.isQuasicoherent_of_isFinitePresentation _
+  have : (quotient K).IsQuasicoherent := isQuasicoherent_of_isFinitePresentation _
   have : (freeModule n 1 T).IsQuasicoherent := isQuasicoherent_of_iso (freeModuleOneIso n T)
   exact isQuasicoherent_of_iso (underlyingIsoKernelQuotientπ K)
 
@@ -141,7 +143,7 @@ subobject. This is Stacks 01QQ applied to
 `AlgebraicGeometry.ProjectiveQuot.idealOfFamily`. -/
 theorem exists_isClosedImmersion_ker_eq_idealOfFamily (K : Subobject (freeModule n 1 T))
     (hK : (quotient K).IsFinitePresentation) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n T), IsClosedImmersion i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n T), AlgebraicGeometry.IsClosedImmersion i ∧
       ∀ U : (projectiveSpaceOver n T).affineOpens,
         RingHom.ker (i.app U.val).hom = (idealOfFamily K).obj (op U.val) :=
   @Stacks.Divisors.exists_isClosedImmersion_ker_eq _ (idealOfFamily K)
@@ -150,7 +152,7 @@ theorem exists_isClosedImmersion_ker_eq_idealOfFamily (K : Subobject (freeModule
 /-- **A member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` cuts out a closed subscheme of `ℙⁿ_T`.** -/
 theorem exists_isClosedImmersion_ker_eq_idealOfFamily_of_mem {K : Subobject (freeModule n 1 T)}
     (hK : K ∈ families n 1 T) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n T), IsClosedImmersion i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ projectiveSpaceOver n T), AlgebraicGeometry.IsClosedImmersion i ∧
       ∀ U : (projectiveSpaceOver n T).affineOpens,
         RingHom.ker (i.app U.val).hom = (idealOfFamily K).obj (op U.val) :=
   exists_isClosedImmersion_ker_eq_idealOfFamily K hK.1
@@ -158,3 +160,4 @@ theorem exists_isClosedImmersion_ker_eq_idealOfFamily_of_mem {K : Subobject (fre
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

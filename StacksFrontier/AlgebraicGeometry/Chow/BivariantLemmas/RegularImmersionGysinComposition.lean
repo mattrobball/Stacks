@@ -102,7 +102,7 @@ immersions.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.InternalHom
@@ -119,11 +119,11 @@ locally free; the rank of `ℰ` is not assumed constant. Every point has a neigh
 local free presentation trivialises `ℰ` on a finite index set, and there `ℰ^∨` is free on the
 same index set. -/
 theorem isFiniteLocallyFree_dualSheaf_of_schemeOpens {X : Scheme.{u}} (E : X.Modules)
-    (hE : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) E) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) (dualSheaf E) := by
-  apply _root_.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_forall_exists_iso_free_over
+  apply AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_of_forall_exists_iso_free_over
   intro x
   obtain ⟨q, hq, hqf⟩ := hE.exists_isFiniteLocallyFreeData
   obtain ⟨idx, hxi⟩ := ((Opens.coversTop_iff _ q.X).1 q.coversTop).exists_mem x
@@ -152,7 +152,7 @@ abbrev conormalModule {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] : Z.Modul
 /-- The conormal sheaf of a regular immersion is finite locally free, by Stacks 063N. -/
 theorem isFiniteLocallyFree_conormalModule {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (hi : IsRegularImmersion i) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := Z.ringCatSheaf) (conormalModule i) :=
   isFiniteLocallyFree_conormalSheaf_of_isH1RegularImmersion i
     (isH1RegularImmersion_of_isKoszulRegularImmersion i
@@ -165,11 +165,11 @@ theorem isIso_toDoubleDual_conormalModule {Z X : Scheme.{u}} [IsLocallyNoetheria
     (i : Z ⟶ X) [IsImmersion i] (hi : IsRegularImmersion i) :
     IsIso (toDoubleDual (conormalModule i)) := by
   have hflf := isFiniteLocallyFree_conormalModule i hi
-  have hcoh : (conormalModule i).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (conormalModule i)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree Z
       (conormalModule i)
   exact Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree
-    (conormalModule i) ((Scheme.Modules.isFiniteLocallyFree_iff (conormalModule i)).2 hflf)
+    (conormalModule i) ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff (conormalModule i)).2 hflf)
 
 /-- The reflexivity isomorphism `𝒞_{Z/X} ≅ 𝒞_{Z/X}^∨∨` of the conormal sheaf of a regular
 immersion of locally Noetherian schemes. -/

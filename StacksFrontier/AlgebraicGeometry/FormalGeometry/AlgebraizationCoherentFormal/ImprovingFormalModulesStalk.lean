@@ -55,7 +55,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] {I : X.IdealSheafData}
 /-- The inverse system of modules of sections over an open `U` of a coherent adic system. -/
 def sectionsTower (U : X.Opens) : ℕᵒᵖ ⥤ ModuleCat.{u} Γ(X, U) where
   obj n := ModuleCat.of Γ(X, U) Γ(F.obj.obj n, U)
-  map f := ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap (F.obj.map f) U)
+  map f := ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (F.obj.map f) U)
   map_id n := by
     ext x
     change (F.obj.map (𝟙 n)).app U x = x
@@ -94,9 +94,9 @@ theorem completedStalkProj_surjective (y : X) (n : ℕ) :
 `ℐ_y^{n+1}` times the completed stalk. -/
 theorem completedStalkProj_ker (y : X) (n : ℕ) :
     LinearMap.ker (completedStalkProj F y n) =
-      IdealSheafData.stalk I y ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) (completedStalk I F y)) := by
-  have h₁ := Stacks.Coherent.moduleLimit_projection_ker (I := IdealSheafData.stalk I y)
+  have h₁ := Stacks.Coherent.moduleLimit_projection_ker (I := AlgebraicGeometry.IdealSheafData.stalk I y)
     (F.obj ⋙ modulesStalkFunctor X y) (fun k => surjective_stalk_coherentAdicTransition F y k)
     (fun k => ker_stalk_coherentAdicTransition F y k) (Ideal.fg_of_isNoetherianRing _) n
   have h₂ := Stacks.Coherent.ker_comp_linearEquiv_pow_smul_top _
@@ -118,7 +118,7 @@ theorem completedStalkProj_transition (y : X) {m n : ℕ} (h : m ≤ n) (z : com
 `ℐ_y^{n+1}` times the completed stalk. -/
 private theorem completedStalkProj_eq_zero_iff (y : X) (n : ℕ) (p : completedStalk I F y) :
     completedStalkProj F y n p = 0 ↔
-      p ∈ IdealSheafData.stalk I y ^ (n + 1) •
+      p ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) (completedStalk I F y)) := by
   rw [← completedStalkProj_ker F y n, LinearMap.mem_ker]
 
@@ -128,15 +128,15 @@ private theorem notMem_associatedPrimes_completedStalk {y : X} (hyY : y ∈ I.su
     (h6 : ∀ p : PrimeSpectrum (completedLocalRing I y), p.asIdeal ≠ completedMaximalIdeal I y →
       adicClosedFibreThrough I y p = {completedMaximalIdeal I y} →
       0 < completedStalkDepth I F y p)
-    (𝔓 : Ideal (AdicCompletion (IdealSheafData.stalk I y) (X.presheaf.stalk y))) (h𝔓 : 𝔓.IsPrime)
+    (𝔓 : Ideal (AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk I y) (X.presheaf.stalk y))) (h𝔓 : 𝔓.IsPrime)
     (hne : 𝔓 ≠ (maximalIdeal (X.presheaf.stalk y)).map (algebraMap _ _))
-    (hfib : ∀ Q : Ideal (AdicCompletion (IdealSheafData.stalk I y) (X.presheaf.stalk y)),
-      Q.IsPrime → 𝔓 ≤ Q → (IdealSheafData.stalk I y).map (algebraMap _ _) ≤ Q →
+    (hfib : ∀ Q : Ideal (AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk I y) (X.presheaf.stalk y)),
+      Q.IsPrime → 𝔓 ≤ Q → (AlgebraicGeometry.IdealSheafData.stalk I y).map (algebraMap _ _) ≤ Q →
         Q = (maximalIdeal (X.presheaf.stalk y)).map (algebraMap _ _)) :
-    𝔓 ∉ associatedPrimes (AdicCompletion (IdealSheafData.stalk I y) (X.presheaf.stalk y))
+    𝔓 ∉ associatedPrimes (AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk I y) (X.presheaf.stalk y))
       (completedStalk I F y) := by
   intro hass
-  have hJ : IdealSheafData.stalk I y ≤ maximalIdeal (X.presheaf.stalk y) :=
+  have hJ : AlgebraicGeometry.IdealSheafData.stalk I y ≤ maximalIdeal (X.presheaf.stalk y) :=
     (Stacks.Divisors.stalk_le_maximalIdeal_iff_mem_support I y).mpr hyY
   have : Module.Finite (completedLocalRing I y) (completedStalk I F y) :=
     finite_completedStalk I F y
@@ -355,8 +355,8 @@ the completed stalk. -/
 private theorem formalFiltration_germSpanFiltration
     {Λ : ∀ n, Submodule Γ(X, U) ((sectionsTower F U).obj (op n))}
     (hΛmap : ∀ n, (Λ (n + 1)).map (towerMap (sectionsTower F U) (Nat.le_succ n)) = Λ n) :
-    FormalFiltration (IdealSheafData.stalk I y) (germSpanFiltration F hy Λ) := by
-  have h0 : ∀ k, IdealSheafData.stalk I y ^ (k + 1) •
+    FormalFiltration (AlgebraicGeometry.IdealSheafData.stalk I y) (germSpanFiltration F hy Λ) := by
+  have h0 : ∀ k, AlgebraicGeometry.IdealSheafData.stalk I y ^ (k + 1) •
       (⊤ : Submodule (X.presheaf.stalk y) (completedStalk I F y)) ≤ germSpanFiltration F hy Λ k :=
     fun k p hp => by
       rw [mem_germSpanFiltration, (completedStalkProj_eq_zero_iff F y k p).mpr hp]
@@ -389,8 +389,8 @@ takes its germ span filtration at level `k` into `ℐ_y^{k+1}` times the complet
 private theorem exists_pow_smul_mem_of_germSpanFiltration
     {Λ : ∀ n, Submodule Γ(X, U) ((sectionsTower F U).obj (op n))}
     (hΛann : ∃ c, ∀ n, ∀ a ∈ I.ideal ⟨U, hU⟩ ^ c, ∀ x ∈ Λ n, a • x = 0) :
-    ∃ c, ∀ k, ∀ p ∈ germSpanFiltration F hy Λ k, ∀ a ∈ IdealSheafData.stalk I y ^ c,
-      a • p ∈ IdealSheafData.stalk I y ^ (k + 1) •
+    ∃ c, ∀ k, ∀ p ∈ germSpanFiltration F hy Λ k, ∀ a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c,
+      a • p ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ (k + 1) •
         (⊤ : Submodule (X.presheaf.stalk y) (completedStalk I F y)) := by
   obtain ⟨c, hcΛ⟩ := hΛann
   refine ⟨c, fun k p hp a ha => (completedStalkProj_eq_zero_iff F y k _).mp ?_⟩
@@ -407,10 +407,10 @@ private theorem exists_pow_smul_mem_of_germSpanFiltration
       exact map_zero _
     rw [smul_comm] at h0
     exact (isUnit_germ_of_notMem hU hy hc₀).smul_eq_zero.mp h0
-  have hJc : IdealSheafData.stalk I y ^ c ≤
+  have hJc : AlgebraicGeometry.IdealSheafData.stalk I y ^ c ≤
       Ideal.torsionOf (X.presheaf.stalk y) _ (completedStalkProj F y k p) := by
     refine (le_of_eq ?_).trans (Ideal.map_le_iff_le_comap.mpr hle)
-    rw [Ideal.map_pow, ← IdealSheafData.stalk_eq_map_germ I y ⟨U, hU⟩ hy]
+    rw [Ideal.map_pow, ← AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I y ⟨U, hU⟩ hy]
   exact (Ideal.mem_torsionOf_iff _ a).mp (hJc ha)
 
 /-- The depth hypothesis of the essential constancy theorem on a system of submodules of sections
@@ -456,7 +456,7 @@ theorem localTorsionProZeroAt_sectionsTower (hyY : y ∈ I.support)
   classical
   have : Module.Finite (completedLocalRing I y) (completedStalk I F y) :=
     finite_completedStalk I F y
-  have : IsAdicComplete (IdealSheafData.stalk I y) (completedStalk I F y) :=
+  have : IsAdicComplete (AlgebraicGeometry.IdealSheafData.stalk I y) (completedStalk I F y) :=
     AdicCompletion.isAdicComplete (Ideal.fg_of_isNoetherianRing _)
   obtain ⟨m₂, hm₂, hmain⟩ :=
     (formalFiltration_germSpanFiltration F hU hy hΛmap).exists_forall_pow_smul_mem_imp_mem

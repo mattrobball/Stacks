@@ -86,9 +86,10 @@ independent from everything over `X ×_S Z`, so [Stacks, Tag 08IB] applies with 
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
@@ -96,6 +97,7 @@ open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -103,12 +105,12 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Object
 
-variable {S S₁ X : Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S)
+variable {S S₁ X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S)
 
 /-- **The base change of a smooth morphism is smooth**, so the object rule of
 [Stacks, Tag 0G0G] carries a smooth scheme over `S` to a smooth scheme over `S₁`. -/
-theorem smooth_baseChangeObj [Smooth f] : Smooth (pullback.snd f s) :=
-  MorphismProperty.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback f s) inferInstance
+theorem smooth_baseChangeObj [AlgebraicGeometry.Smooth f] : AlgebraicGeometry.Smooth (pullback.snd f s) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) (IsPullback.of_hasPullback f s) inferInstance
 
 end Object
 
@@ -116,7 +118,7 @@ end Object
 
 section Morphism
 
-variable {S S₁ X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
+variable {S S₁ X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
 
 /-- **The comparison `X₁ ×_{S₁} Y₁ ⟶ X ×_S Y` is a base change of `s`.** This is the square
 whose derived pullback the morphism rule of [Stacks, Tag 0G0G] is. -/
@@ -129,22 +131,22 @@ theorem isPullback_fourierMukaiBaseChangeMap :
 
 /-- **The rule on morphisms of [Stacks, Tag 0G0G]**: the derived pullback
 `L(X₁ ×_{S₁} Y₁ ⟶ X ×_S Y)^*K` of a kernel on `X ×_S Y` to a kernel on `X₁ ×_{S₁} Y₁`. -/
-abbrev fourierMukaiBaseChangeKernel (K : DerivedCategory (pullback f g).Modules) :
-    DerivedCategory (pullback (pullback.snd f s) (pullback.snd g s)).Modules :=
+abbrev fourierMukaiBaseChangeKernel (K : DerivedCategory (Limits.pullback f g).Modules) :
+    DerivedCategory (Limits.pullback (pullback.snd f s) (pullback.snd g s)).Modules :=
   (dpull (fourierMukaiBaseChangeMap f g s)).obj K
 
 /-- **The base change of a perfect kernel is perfect**, so the rule on morphisms lands in
 `D_perf(𝒪_{X₁ ×_{S₁} Y₁})` as [Stacks, Tag 0G0G] clause (2) asserts. This is
 [Stacks, Tag 09UA]. -/
-theorem isPerfect_fourierMukaiBaseChangeKernel (K : DerivedCategory (pullback f g).Modules)
-    (hK : IsPerfect (X := (pullback f g).toRingedSpace) K) :
-    IsPerfect (X := (pullback (pullback.snd f s) (pullback.snd g s)).toRingedSpace)
+theorem isPerfect_fourierMukaiBaseChangeKernel (K : DerivedCategory (Limits.pullback f g).Modules)
+    (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K) :
+    IsPerfect (X := (Limits.pullback (pullback.snd f s) (pullback.snd g s)).toRingedSpace)
       (fourierMukaiBaseChangeKernel f g s K) :=
   RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ K hK
 
 /-- The base change of a kernel with quasi-coherent cohomology has quasi-coherent cohomology,
 by [Stacks, Tag 08DW] part (1). -/
-theorem isQCohAll_fourierMukaiBaseChangeKernel {K : DerivedCategory (pullback f g).Modules}
+theorem isQCohAll_fourierMukaiBaseChangeKernel {K : DerivedCategory (Limits.pullback f g).Modules}
     (hK : IsQCohAll K) : IsQCohAll (fourierMukaiBaseChangeKernel f g s K) :=
   isQCohAll_dpull _ hK
 
@@ -152,7 +154,7 @@ theorem isQCohAll_fourierMukaiBaseChangeKernel {K : DerivedCategory (pullback f 
 [Stacks, Tag 0G0F] are isomorphism classes of perfect complexes, so this is what makes the rule
 of [Stacks, Tag 0G0G] clause (2) well defined. -/
 theorem isIsomorphic_fourierMukaiBaseChangeKernel
-    (K L : DerivedCategory (pullback f g).Modules) (h : IsIsomorphic K L) :
+    (K L : DerivedCategory (Limits.pullback f g).Modules) (h : IsIsomorphic K L) :
     IsIsomorphic (fourierMukaiBaseChangeKernel f g s K)
       (fourierMukaiBaseChangeKernel f g s L) :=
   h.elim fun e => ⟨(dpull (fourierMukaiBaseChangeMap f g s)).mapIso e⟩
@@ -163,11 +165,11 @@ end Morphism
 
 section Identity
 
-variable {S S₁ X : Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S)
+variable {S S₁ X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S₁ ⟶ S)
 
 /-- **[Stacks, Tag 0CTA] at the diagonal square**: for `f` flat, `X` and `X₁ ×_{S₁} X₁` are Tor
 independent over `X ×_S X`. -/
-theorem torIndependent_diagonal_fourierMukaiBaseChangeMap [Flat f] :
+theorem torIndependent_diagonal_fourierMukaiBaseChangeMap [AlgebraicGeometry.Flat f] :
     TorIndependent (pullback.diagonal f) (fourierMukaiBaseChangeMap f f s) :=
   TorIndependent.symm (torIndependent_pullback_product_of_flat s f f (𝟙 X) (𝟙 X) rfl)
 
@@ -180,7 +182,7 @@ identity morphism of the category of [Stacks, Tag 0G0F].
 The isomorphism is `AlgebraicGeometry.diagonalKernelBaseChangeIsoOfIsPullback` at the square
 `X ×_S S₁ ⟶ X`, with the Tor independence from [Stacks, Tag 0CTA] and [Stacks, Tag 08IB] from
 `AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent`. -/
-theorem isIsomorphic_fourierMukaiBaseChangeKernel_diagonalKernel [IsSeparated f] [Flat f] :
+theorem isIsomorphic_fourierMukaiBaseChangeKernel_diagonalKernel [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat f] :
     IsIsomorphic (fourierMukaiBaseChangeKernel f f s (diagonalKernel f))
       (diagonalKernel (pullback.snd f s)) :=
   ⟨diagonalKernelBaseChangeIsoOfIsPullback
@@ -192,7 +194,7 @@ end Identity
 
 section Composition
 
-variable {S S₁ X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (s : S₁ ⟶ S)
+variable {S S₁ X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (s : S₁ ⟶ S)
 
 /-- **The base-change rule preserves composition.** For `g : Y ⟶ S` flat, quasi-compact and
 quasi-separated, any `f : X ⟶ S`, `h : Z ⟶ S`, any `s : S₁ ⟶ S`, and kernels `K` on `X ×_S Y`
@@ -210,9 +212,9 @@ flat, being a base change of `pr_X : X ×_S Y ⟶ X`, so that [Stacks, Tag 08IB]
 properness. Of the source's smooth proper hypotheses only flatness, quasi-compactness and
 quasi-separatedness of `g` are used. -/
 theorem isIsomorphic_fourierMukaiBaseChangeKernel_convolution
-    [QuasiCompact g] [QuasiSeparated g] [Flat g]
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {M : DerivedCategory (pullback g h).Modules} (hM : IsQCohAll M) :
+    [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] [AlgebraicGeometry.Flat g]
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {M : DerivedCategory (Limits.pullback g h).Modules} (hM : IsQCohAll M) :
     IsIsomorphic (fourierMukaiBaseChangeKernel f h s (fourierMukaiConvolution f g h K M))
       (fourierMukaiConvolution (pullback.snd f s) (pullback.snd g s) (pullback.snd h s)
         (fourierMukaiBaseChangeKernel f g s K) (fourierMukaiBaseChangeKernel g h s M)) :=
@@ -227,12 +229,12 @@ end Composition
 
 namespace FourierMukaiKernelObj
 
-variable {S S₁ : Scheme.{u}}
+variable {S S₁ : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Clause (1) of [Stacks, Tag 0G0G]**: the base change `X ×_S S₁ ⟶ S₁` of an object
 `X ⟶ S` of the category of Fourier-Mukai kernels over `S`, which is again smooth and proper. -/
 def baseChange (s : S₁ ⟶ S) (X : FourierMukaiKernelObj S) : FourierMukaiKernelObj S₁ where
-  X := pullback X.f s
+  X := Limits.pullback X.f s
   f := pullback.snd X.f s
   smooth := smooth_baseChangeObj X.f s
   proper := inferInstance
@@ -268,11 +270,11 @@ of two perfect kernels is perfect (over every base, so over `S` and over `S₁`)
 `isIsomorphic_fourierMukaiBaseChangeKernel_convolution`; neither uses `hconv`, which only enters
 through the construction of the two categories. -/
 def baseChangeFunctorOf
-    (hconv : ∀ {T : Scheme.{u}} {X Y Z : FourierMukaiKernelObj T} (K : PerfectKernel X Y)
-      (K' : PerfectKernel Y Z), IsPerfect (X := (pullback X.f Z.f).toRingedSpace)
+    (hconv : ∀ {T : AlgebraicGeometry.Scheme.{u}} {X Y Z : FourierMukaiKernelObj T} (K : PerfectKernel X Y)
+      (K' : PerfectKernel Y Z), IsPerfect (X := (Limits.pullback X.f Z.f).toRingedSpace)
         (fourierMukaiConvolution X.f Y.f Z.f K.obj K'.obj))
     (s : S₁ ⟶ S) :
-    @Functor (FourierMukaiKernelObj S) (categoryOf hconv)
+    @CategoryTheory.Functor (FourierMukaiKernelObj S) (categoryOf hconv)
       (FourierMukaiKernelObj S₁) (categoryOf hconv) :=
   letI := categoryOf (S := S) hconv
   letI := categoryOf (S := S₁) hconv
@@ -292,3 +294,4 @@ end FourierMukaiKernelObj
 end AlgebraicGeometry
 
 end
+end Stacks

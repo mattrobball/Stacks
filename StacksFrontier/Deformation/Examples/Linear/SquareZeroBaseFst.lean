@@ -39,9 +39,10 @@ built in their presence.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -77,3 +78,4 @@ theorem squareZeroBase_hom_eq_fst (V : FGModuleCat.{w} k)
 end Deformation.Examples
 
 end
+end Stacks

@@ -88,7 +88,7 @@ theorem Fd.exists_representableBy_functor_of_charts'
     {ι : Type u} {X : ι → Scheme.{u}}
     (c : (i : ι) → yoneda.obj (X i) ⟶ Fd.smallPresheaf A d)
     (hc : ∀ i, IsOpenImmersion.presheaf (c i))
-    (hcover : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc c)) :
+    (hcover : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Limits.Sigma.desc c)) :
     ∃ (Y : Scheme.{u}) (p : Y ⟶ S) (e : (Fd.functor A d).RepresentableBy Y),
       ∀ (T : Scheme.{u}) (ξ : Fd A d T), e.homEquiv.symm ξ ≫ p = ξ.1 :=
   Fd.exists_representableBy_functor_of_charts A d (Fd.isSheaf_functor A d) c hc hcover
@@ -100,7 +100,7 @@ theorem Fd.isRepresentable_functor_of_charts'
     {ι : Type u} {X : ι → Scheme.{u}}
     (c : (i : ι) → yoneda.obj (X i) ⟶ Fd.smallPresheaf A d)
     (hc : ∀ i, IsOpenImmersion.presheaf (c i))
-    (hcover : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc c)) :
+    (hcover : Presheaf.IsLocallySurjective Scheme.zariskiTopology (Limits.Sigma.desc c)) :
     (Fd.functor A d).IsRepresentable :=
   Fd.isRepresentable_functor_of_charts A d (Fd.isSheaf_functor A d) c hc hcover
 

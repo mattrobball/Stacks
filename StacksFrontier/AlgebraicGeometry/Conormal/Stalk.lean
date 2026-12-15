@@ -58,7 +58,7 @@ instances rather than left to instance search.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped TensorProduct
 
 universe u
@@ -144,16 +144,16 @@ private def tensorKerEquivCotangent :
   refine
     { __ := ((TensorProduct.congr (targetQuotLinearEquiv φ hφ)
         (LinearEquiv.refl R (RingHom.ker φ))).trans
-          ((RingHom.ker φ).quotTensorEquivCotangent.restrictScalars R)).toAddEquiv
+          ((Ideal.quotTensorEquivCotangent (RingHom.ker φ)).restrictScalars R)).toAddEquiv
       map_smul' := ?_ }
   intro s t
   obtain ⟨r, rfl⟩ := hφ s
   change ((TensorProduct.congr (targetQuotLinearEquiv φ hφ)
       (LinearEquiv.refl R (RingHom.ker φ))).trans
-        ((RingHom.ker φ).quotTensorEquivCotangent.restrictScalars R)) (φ r • t) =
+        ((Ideal.quotTensorEquivCotangent (RingHom.ker φ)).restrictScalars R)) (φ r • t) =
     φ r • ((TensorProduct.congr (targetQuotLinearEquiv φ hφ)
       (LinearEquiv.refl R (RingHom.ker φ))).trans
-        ((RingHom.ker φ).quotTensorEquivCotangent.restrictScalars R)) t
+        ((Ideal.quotTensorEquivCotangent (RingHom.ker φ)).restrictScalars R)) t
   rw [hsmulT, hsmulC, LinearEquiv.map_smul]
 
 /-- The base change identification carries `1 ⊗ a` to the class of `a` modulo `I²`. -/
@@ -164,9 +164,9 @@ private theorem tensorKerEquivCotangent_one_tmul (a : RingHom.ker φ) :
         (RingHom.quotientKerEquivOfSurjective hφ).symm.toRingHom
     tensorKerEquivCotangent φ hφ ((1 : S) ⊗ₜ[R] a) = (RingHom.ker φ).toCotangent a :=
   (congrArg (fun y : R ⧸ RingHom.ker φ =>
-      (RingHom.ker φ).quotTensorEquivCotangent (y ⊗ₜ[R] a))
+      (Ideal.quotTensorEquivCotangent (RingHom.ker φ) (y ⊗ₜ[R] a)))
     (map_one (RingHom.quotientKerEquivOfSurjective hφ).symm)).trans
-    ((RingHom.ker φ).quotTensorEquivCotangent_one_tmul a)
+    ((Ideal.quotTensorEquivCotangent_one_tmul (RingHom.ker φ) a))
 
 end Algebra
 

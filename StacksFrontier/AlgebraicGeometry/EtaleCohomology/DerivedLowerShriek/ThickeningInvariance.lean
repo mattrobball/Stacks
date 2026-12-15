@@ -60,7 +60,7 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 
 /-- The identity functor induces the identity functor on the bounded below derived category:
 `Stacks.Homology.mapDerivedCategoryIdIso` restricted along the fully faithful inclusion. -/
-def mapDerivedCategoryPlusIdIso : (𝟭 A).mapDerivedCategoryPlus ≅ 𝟭 (DerivedCategory.Plus A) :=
+def _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryPlusIdIso : (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus (𝟭 A)) ≅ 𝟭 (DerivedCategory.Plus A) :=
   (DerivedCategory.TStructure.t.plus.fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.isoWhiskerLeft DerivedCategory.Plus.ι Stacks.Homology.mapDerivedCategoryIdIso ≪≫
       Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm)
@@ -96,23 +96,23 @@ def etaleModuleInverseImageCompDirectImageIsoOfThickening :
 end Sheaves
 
 variable {X X' Y : Scheme.{u}} {f' : X' ⟶ Y} [QuasiCompact f']
-  (j' : CompactificationOf (Over.mk f')) (i : X ⟶ X') [IsClosedImmersion i] [Surjective i]
+  (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (i : X ⟶ X') [IsClosedImmersion i] [Surjective i]
 
 /-- **`Rf_! ∘ i⁻¹ ≅ Rf'_!` for a thickening, on bounded below derived categories.** With `Rf_!`
 computed through the compactification `j'` induces on `X`, `Rf_! = Rf'_! ∘ i_*`, and
 `i_* ∘ i⁻¹ ≅ 𝟭` since `i⁻¹` and `i_*` are inverse equivalences. -/
 def derivedLowerShriekInverseImageIsoOfThickening :
-    (etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)) ⋙
         derivedLowerShriek.{u, r} (i ≫ f') (j'.restrictClosed i) Λ ≅
       derivedLowerShriek.{u, r} f' j' Λ :=
   Functor.isoWhiskerLeft _ (derivedLowerShriekRestrictClosedIso.{u, r} Λ j' i) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft _
-          (etaleModuleDirectImage.{u, r} Λ i).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus ≪≫
-        Functor.mapDerivedCategoryPlusCompIsoh
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleDirectImage.{u, r} Λ i)) ≪≫
+        CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
           (etaleModuleInverseImageCompDirectImageIsoOfThickening.{u, r} Λ i) ≪≫
-        Functor.mapDerivedCategoryPlusIdIso)
+        CategoryTheory.Functor.mapDerivedCategoryPlusIdIso)
       (derivedLowerShriek.{u, r} f' j' Λ) ≪≫
     Functor.leftUnitor _
 
@@ -124,7 +124,7 @@ def derivedLowerShriekUnboundedInverseImageIsoOfThickening :
   Functor.isoWhiskerLeft _ (derivedLowerShriekUnboundedRestrictClosedIso.{u, r} Λ j' i) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.mapDerivedCategoryCompIsoh
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoh
           (etaleModuleInverseImageCompDirectImageIsoOfThickening.{u, r} Λ i) ≪≫
         Stacks.Homology.mapDerivedCategoryIdIso)
       (derivedLowerShriekUnbounded.{u, r} f' j' Λ) ≪≫
@@ -145,7 +145,7 @@ Here `Rf'_! = R f̄'_* ∘ j'_!` is computed through `j'` and `Rf_!` through the
 theorem nonempty_derivedLowerShriek_inverseImage_iso_of_thickening :
     (∀ K' : DerivedCategory.Plus (EtaleModules.{u, r} Λ X'),
       Nonempty ((derivedLowerShriek.{u, r} (i ≫ f') (j'.restrictClosed i) Λ).obj
-          ((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K') ≅
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K') ≅
         (derivedLowerShriek.{u, r} f' j' Λ).obj K')) ∧
     (∀ K' : DerivedCategory (EtaleModules.{u, r} Λ X'),
       Nonempty ((derivedLowerShriekUnbounded.{u, r} (i ≫ f') (j'.restrictClosed i) Λ).obj

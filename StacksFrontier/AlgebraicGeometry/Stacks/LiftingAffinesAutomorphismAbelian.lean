@@ -59,9 +59,10 @@ Smoothness of `x'` is not used: it enters the source's part (2), through finite 
 * [Stacks Project, Tag 0BPR](https://stacks.math.columbia.edu/tag/0BPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory Opposite
 
 namespace CategoryTheory
 
@@ -88,12 +89,13 @@ theorem AddAction.eq_of_translation {T L M : Type*} [AddCommGroup T] [AddAction 
   rw [hmul, hmul, hφ, hφ, ← hθ m, ← hθ n, vadd_vadd, vadd_vadd, add_comm]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u₀
 
 /-- **The action `θ · c` depends only on its data**, with the edge `e₀` allowed to change along an
 equality, the datum `θ` along a heterogeneous equality. -/
-theorem derivationMove_congr_edge (B : BigFppfSite.{u₀}) (S : Scheme.{u₀}) (hS : B.Contains S)
+theorem derivationMove_congr_edge (B : BigFppfSite.{u₀}) (S : AlgebraicGeometry.Scheme.{u₀}) (hS : B.Contains S)
     {X W T : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
     (W₀ : ClosedSubspaces B S hS W.obj)
     {e₀ e₀' : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -117,10 +119,11 @@ theorem derivationMove_congr_edge (B : BigFppfSite.{u₀}) (S : Scheme.{u₀}) (
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -135,7 +138,7 @@ theorem isFirstOrderThickening_range_inclusion
   isFirstOrderThickening_range_of_isFirstOrderThickening_algebraicSpaceStackFunctor_map.{u, w}
     ξ.inclusion (isThickening_inclusion.{u, w, u} ξ)
     (AlgebraicStacks.isFirstOrderThickening_fst_of_isTwoFibreProduct B S hS hι₁ _
-      (Bicategory.isTwoFibreProduct_swap ξ.isTwoFibreProduct))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap ξ.isTwoFibreProduct))
 
 section Setup
 
@@ -493,3 +496,4 @@ theorem fiber_endomorphisms_comm (hι₁ : AlgebraicStacks.IsFirstOrderThickenin
 end AlgebraicGeometry.Stack.EtaleSmoothLift
 
 end
+end Stacks

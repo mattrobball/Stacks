@@ -103,25 +103,25 @@ opens of `X` contained in `U`: the module of sections over `V ≤ U` is the modu
 the presheaf over `V`, and the restriction maps are its own, bundled as semilinear maps by
 `PresheafOfModules.resLE`. -/
 @[ega "0 3.1.5"]
-public def OModuleLocalPresheaf.ofPresheafOfModules (N : PresheafOfModules.{u} 𝒪)
-    (U : Opens X) : OModuleLocalPresheaf 𝒪 U where
+public def _root_.Stacks.TopCat.Sheaf.OModuleLocalPresheaf.ofPresheafOfModules (N : PresheafOfModules.{u} 𝒪)
+    (U : Opens X) : Stacks.TopCat.Sheaf.OModuleLocalPresheaf 𝒪 U where
   obj V _ := N.obj (op V)
-  map hWV := N.resLE hWV
+  map hWV := (Stacks.PresheafOfModules.resLE N hWV)
   map_id s := by
-    rw [PresheafOfModules.resLE_apply, show (homOfLE (le_refl _)).op = 𝟙 _ from
+    rw [Stacks.PresheafOfModules.resLE_apply, show (homOfLE (le_refl _)).op = 𝟙 _ from
       Subsingleton.elim _ _]
     simp
-  map_map hWV hZW s := N.resLE_resLE hWV hZW s
+  map_map hWV hZW s := (Stacks.PresheafOfModules.resLE_resLE N hWV hZW s)
 
 /-- **A sheaf of `𝒪`-modules, read as chart-local data on the opens contained in `U`, satisfies
 the local sheaf condition.** No hypothesis on `U` is needed: the local sheaf condition quantifies
 over the opens contained in `U` and their coverings by opens of `X`, and each instance of it is an
 instance of the sheaf condition for the presheaf itself. -/
-public theorem isSheaf_ofPresheafOfModules {N : PresheafOfModules.{u} 𝒪}
+public theorem _root_.Stacks.TopCat.Sheaf.isSheaf_ofPresheafOfModules {N : PresheafOfModules.{u} 𝒪}
     (hN : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) N.presheaf)
-    (U : Opens X) : (OModuleLocalPresheaf.ofPresheafOfModules N U).IsSheaf := by
+    (U : Opens X) : (Stacks.TopCat.Sheaf.OModuleLocalPresheaf.ofPresheafOfModules N U).IsSheaf := by
   intro _ι _V _hV W hWV hcov s hs
-  exact existsUnique_gluing_of_isSheafPresheaf hN W hWV hcov s hs
+  exact Stacks.TopCat.Sheaf.existsUnique_gluing_of_isSheafPresheaf hN W hWV hcov s hs
 
 end TopCat.Sheaf
 

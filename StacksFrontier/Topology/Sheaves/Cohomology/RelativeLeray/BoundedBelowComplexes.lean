@@ -61,7 +61,7 @@ the nose (`Stacks.RelativeLeray.pushforward_eq_modulePushforward`), and
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.LerayTruncation
 
 universe u
@@ -102,7 +102,7 @@ def spectralSequencePlus :
       E₂CohomologicalSpectralSequence (ModuleSheaves Z) :=
   (modulePushforward f).rightDerivedFunctorPlus ⋙
     cohomologySpectralObjectFunctor (modulePushforward g).rightDerivedFunctorPlus ⋙
-      Abelian.SpectralObject.E₂SpectralSequenceFunctor (ModuleSheaves Z)
+      CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor (ModuleSheaves Z)
 
 /-- **The second page of the relative Leray spectral sequence of a bounded below complex** is
 `R ᵖ g_*(H^q(R f_* -))`, naturally in the complex.
@@ -137,7 +137,7 @@ with abutment `H ⁿ(R g_*(R f_* K))`; the identification of that with `H ⁿ(R 
   ega "0 12.2.4" "abutment, complexes",
   sga "4 V 5.4" "convergence, ringed sp"]
 theorem abutsTo_spectralSequencePlus (K : DerivedCategory.Plus (ModuleSheaves X)) :
-    SpectralSequence.AbutsTo ((spectralSequencePlus f g).obj K)
+    CategoryTheory.SpectralSequence.AbutsTo ((spectralSequencePlus f g).obj K)
       (fun n ↦ (DerivedCategory.Plus.homologyFunctor (ModuleSheaves Z) n).obj
         ((modulePushforward (f ≫ g)).rightDerivedFunctorPlus.obj K)) :=
   (abutsTo_spectralSequence_cohomologySpectralObjectFunctor_obj (modulePushforward g)

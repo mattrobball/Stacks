@@ -96,7 +96,7 @@ the composite (Stacks 0B75) of flat pullback along `U ⟶ X` (Stacks 0B78) with 
 written `r`. -/
 def virtualNormalGysinClassOfOpen (U : X.Opens) (i' : Z ⟶ U.toScheme) [IsClosedImmersion i']
     (hU : i' ≫ U.ι = i) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi (r : ℤ) :=
   BivariantClass.copy C (gysinSystemOfInvertible C) sZ sX hU
     (comp_comp_structureMorphism_eq (openFactor_comp_structureMorphism C sZ sX i hi hU) rfl) hi
@@ -112,7 +112,7 @@ of `𝒩` for `i' : Z ⟶ U`, and pushes the result forward along the associativ
 `Z ×_U (U ×_X T) ≅ Z ×_X T`, read through `i' ≫ ι_U = i`. -/
 theorem virtualNormalGysinClassOfOpen_cap_heq (U : X.Opens) (i' : Z ⟶ U.toScheme)
     [IsClosedImmersion i'] (hU : i' ≫ U.ι = i) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] {T : Scheme.{u}}
     (t : T ⟶ X) [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k) :
     (virtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩 r).cap t k α ≍
       chowPushforwardOfIso C (pullback.fst i' (pullback.fst U.ι t) ≫ sZ)
@@ -132,7 +132,7 @@ an immersion**, Stacks 0FBQ (3) at the canonical choice of `U`: the largest open
 `AlgebraicGeometry.Scheme.Hom.coborderRange` of `X` in which `Z` is closed, with the closed
 immersion `AlgebraicGeometry.Scheme.Hom.liftCoborder`. -/
 def immersionVirtualNormalGysinClass (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi (r : ℤ) :=
   virtualNormalGysinClassOfOpen C sZ sX i hi i.coborderRange i.liftCoborder i.liftCoborder_ι 𝒩 r
 
@@ -185,7 +185,7 @@ theorem openFactor_comp_homOfLE : iV ≫ X.homOfLE hVU = iU := by
 restriction of `c(Z → U, 𝒩)` to `V`.** The provision is the base-change clause of Stacks 0FBK
 along the open immersion `V ⟶ U`. -/
 theorem virtualNormalGysinClassOfOpen_eq_of_isOpenRestriction (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
     (H : IsOpenRestriction C sZ (U.ι ≫ sX) (V.ι ≫ sX) iU iV (X.homOfLE hVU)
       (openFactor_comp_structureMorphism C sZ sX i hi hU)
       (openFactor_comp_structureMorphism C sZ sX i hi hV)
@@ -223,7 +223,7 @@ theorem isOpenRestriction_of_bivariantTransport_bivariantRestriction_heq [Mono i
     (hι : ι ≫ sU = sV) (hιi : iV ≫ ι = i)
     (cU : BivariantClass C (gysinSystemOfInvertible C) sZ sU i hi p)
     (cV : BivariantClass C (gysinSystemOfInvertible C) sZ sV iV hiV p)
-    (θ : pullback i ι ≅ Z) (hθ : θ.hom ≫ iV = pullback.snd i ι) (hiV' : iV ≫ (ι ≫ sU) = sZ)
+    (θ : Limits.pullback i ι ≅ Z) (hθ : θ.hom ≫ iV = pullback.snd i ι) (hiV' : iV ≫ (ι ≫ sU) = sZ)
     (h : bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst i ι ≫ sZ) sZ (ι ≫ sU)
         (pullback.snd i ι) (pullbackSnd_comp_structureMorphism_eq C sZ sU i hi ι) iV hiV' θ hθ p
         (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
@@ -253,7 +253,7 @@ end OpenRestriction
 section IndependenceFinal
 
 variable (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **Shrinking `U` does not change `c(Z → U, 𝒩) ∘ (U → X)^*`.** For opens `V ⊆ U` of `X` through
 both of which the immersion `i` factors as a closed immersion, the two classes of Stacks 0FBQ (3)
@@ -317,23 +317,23 @@ theorem isPullback_componentNeighbourhoodShrink_componentInclusion :
   have H : IsPullback (X.homOfLE hVU) (𝟙 V.toScheme) (𝟙 U.toScheme) (X.homOfLE hVU) :=
     IsPullback.of_vert_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
   have h := Scheme.Hom.isPullback_resLE H
-    (UT := V.toScheme.connectedComponentOpens (iV.continuous.connectedComponentsMap z))
-    (US := U.toScheme.connectedComponentOpens (iU.continuous.connectedComponentsMap z))
+    (UT := (AlgebraicGeometry.Scheme.connectedComponentOpens V.toScheme (iV.continuous.connectedComponentsMap z)))
+    (US := (AlgebraicGeometry.Scheme.connectedComponentOpens U.toScheme (iU.continuous.connectedComponentsMap z)))
     (UX := componentNeighbourhood iU z)
     (connectedComponentOpens_le_preimage_of_comp_eq iU iV (X.homOfLE hVU) hιi z)
     (by simpa using componentNeighbourhood_le iU z)
     (componentNeighbourhood_eq_preimage_inf hVU hιi z)
   have e₁ : ∀ e, Scheme.Hom.resLE (𝟙 V.toScheme)
-      (V.toScheme.connectedComponentOpens (iV.continuous.connectedComponentsMap z))
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens V.toScheme (iV.continuous.connectedComponentsMap z)))
       (componentNeighbourhood iV z) e = componentInclusion iV z := by
     intro e
-    rw [← cancel_mono (V.toScheme.connectedComponentOpens _).ι, Scheme.Hom.resLE_comp_ι,
+    rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens V.toScheme _)).ι, Scheme.Hom.resLE_comp_ι,
       Scheme.homOfLE_ι, Category.comp_id]
   have e₂ : ∀ e, Scheme.Hom.resLE (𝟙 U.toScheme)
-      (U.toScheme.connectedComponentOpens (iU.continuous.connectedComponentsMap z))
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens U.toScheme (iU.continuous.connectedComponentsMap z)))
       (componentNeighbourhood iU z) e = componentInclusion iU z := by
     intro e
-    rw [← cancel_mono (U.toScheme.connectedComponentOpens _).ι, Scheme.Hom.resLE_comp_ι,
+    rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens U.toScheme _)).ι, Scheme.Hom.resLE_comp_ι,
       Scheme.homOfLE_ι, Category.comp_id]
   rw [e₁, e₂] at h
   exact h
@@ -419,9 +419,9 @@ theorem isCompletedOpenRestriction_completedVirtualNormalGysinClass {U V : X.Ope
       (bivariantTransport_bivariantRestriction_virtualNormalGysinClass_componentShrink C sZ sX
         hVU hιi z hi hU hV 𝒩)
     have hcomp := isOpenRestriction_openImmersionComposite C _ _ _
-      (((U.toScheme).connectedComponentOpens (iU.continuous.connectedComponentsMap z)).ι ≫
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens (U.toScheme) (iU.continuous.connectedComponentsMap z))).ι ≫
         (U.ι ≫ sX))
-      (((V.toScheme).connectedComponentOpens (iV.continuous.connectedComponentsMap z)).ι ≫
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens (V.toScheme) (iV.continuous.connectedComponentsMap z))).ι ≫
         (V.ι ≫ sX))
       (componentRestriction iU z) (componentRestriction iV z) (componentInclusion iU z)
       (componentInclusion iV z) (componentShrinkMap iU iV (X.homOfLE hVU) hιi z)

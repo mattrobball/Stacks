@@ -69,17 +69,19 @@ formal smoothness on objects together with limit preservation on objects.
 * [Stacks Project, Tag 06D0](https://stacks.math.columbia.edu/tag/06D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
 
 /-- The underlying scheme morphism of a morphism of the site into the scheme of structure
 constants over `S`, followed by the projection to `S`, is the structure morphism of its
@@ -139,7 +141,7 @@ private theorem exists_iso_pullback_structureConstantsPoint {V Z : BigFppfOver B
     (q : (BigFppfOver.toScheme B S hS).obj V ⟶ structureConstantsSpec.{u} d)
     {g : (BigFppfOver.toScheme B S hS).obj Z ⟶ (specCover (universalStructure.{u} d)).left}
     (hg : IsPullback g ((BigFppfOver.toScheme B S hS).map p) (universalFiniteCoverMap.{u} d) q) :
-    ∃ ε : pullback (universalFiniteCoverMapOver B S hS d)
+    ∃ ε : Limits.pullback (universalFiniteCoverMapOver B S hS d)
         (structureConstantsPoint B S hS d V q) ≅ Z,
       ε.hom ≫ p = pullback.snd (universalFiniteCoverMapOver B S hS d)
           (structureConstantsPoint B S hS d V q) ∧
@@ -165,11 +167,11 @@ private theorem finiteCoverPointMap_g_comp_iso_hom {A : Over (structureConstants
     {g' : (BigFppfOver.toScheme B S hS).obj Y.Z ⟶ (specCover (universalStructure.{u} d)).left}
     (hg' : IsPullback g' ((BigFppfOver.toScheme B S hS).map Y.q) (universalFiniteCoverMap.{u} d)
       q')
-    (ε : pullback (universalFiniteCoverMapOver B S hS d)
+    (ε : Limits.pullback (universalFiniteCoverMapOver B S hS d)
       (structureConstantsPoint B S hS d Y.U q') ≅ Y.Z)
     (hεmap : (BigFppfOver.toScheme B S hS).map ε.hom = (hg'.isoIsPullback _ _
       (isPullback_toScheme_map_pullback_snd_structureConstantsPoint B S hS d Y.U q')).inv)
-    {k : pullback (universalFiniteCoverMapOver B S hS d) A.hom ⟶ Y.Z}
+    {k : Limits.pullback (universalFiniteCoverMapOver B S hS d) A.hom ⟶ Y.Z}
     (hw : k ≫ Y.q = pullback.snd (universalFiniteCoverMapOver B S hS d) A.hom ≫ i)
     (hk : (BigFppfOver.toScheme B S hS).map k ≫ g' =
       (BigFppfOver.toScheme B S hS).map (pullback.fst (universalFiniteCoverMapOver B S hS d)
@@ -218,7 +220,7 @@ theorem hasFirstOrderObjectLifts_finiteCoverUniversalAtlas :
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   rintro U U' i hU hU' hi ⟨A, rfl⟩ ⟨P, rfl⟩ a ha
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) := hU'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) := hU'
   have haf : a.f = i := by
     have h : (finiteCoverFibered B S hS d).val.p.map a = 𝟙 _ ≫ i ≫ 𝟙 _ :=
       IsHomLift.fac' (finiteCoverFibered B S hS d).val.p i a
@@ -264,3 +266,4 @@ theorem isFormallySmoothOnObjects_finiteCoverUniversalAtlas :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

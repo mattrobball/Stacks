@@ -41,16 +41,18 @@ are equal as soon as they agree chart by chart.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Joint injectivity of the chart projections -/
@@ -61,7 +63,7 @@ theorem chartProjection_app_eq_ranChartCone_π (f : X ⟶ Y) (V : SmallEtale B S
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (a : (smallEtaleDirectImageRan B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F) :
     (chartProjection B S hS f V j).app F a =
       (ranChartCone B S hS X F.obj (chartBaseChange B S hS f V)).π.app j a := by
   have h : (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
@@ -80,7 +82,7 @@ as soon as all their chart projections agree**, at an arbitrary sheaf of sets. -
 theorem chartProjection_sheaf_ext (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     {a b : (smallEtaleDirectImageRan B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F}
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F}
     (h : ∀ j, (chartProjection B S hS f V j).app F a =
       (chartProjection B S hS f V j).app F b) :
     a = b :=
@@ -94,7 +96,7 @@ theorem directImageChartProjection_app_apply (f : X ⟶ Y) (V : SmallEtale B S h
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (a : (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F) :
     (directImageChartProjection B S hS f V j).app F a =
       (chartProjection B S hS f V j).app F
         (((smallEtaleDirectImageRanIso B S hS f).hom.app F).hom.app (op V) a) := rfl
@@ -104,15 +106,15 @@ projections agree.** -/
 theorem directImageChartProjection_ext (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     {a b : (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F}
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F}
     (h : ∀ j, (directImageChartProjection B S hS f V j).app F a =
       (directImageChartProjection B S hS f V j).app F b) :
     a = b := by
   have hcancel : ∀ z : (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F,
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F,
       ((smallEtaleDirectImageRanIso B S hS f).inv.app F).hom.app (op V)
         (((smallEtaleDirectImageRanIso B S hS f).hom.app F).hom.app (op V) z) = z := fun z ↦
-    Sheaf.hom_congr_app_apply (((smallEtaleDirectImageRanIso B S hS f).app F).hom_inv_id)
+    CategoryTheory.Sheaf.hom_congr_app_apply (((smallEtaleDirectImageRanIso B S hS f).app F).hom_inv_id)
       (op V) z
   exact Function.LeftInverse.injective hcancel
     (chartProjection_sheaf_ext B S hS f V F h)
@@ -168,3 +170,4 @@ theorem app_chartPullback_eq_directImageChartProjection (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

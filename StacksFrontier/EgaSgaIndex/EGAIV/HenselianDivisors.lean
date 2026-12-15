@@ -144,9 +144,9 @@ meromorphic functions and pseudo-morphisms, divisors. Part of `StacksFrontier.Eg
 whose module docstring describes the index.
 -/
 
-add_to_ega "IV 18.2.1" "special case" Algebra.det_traceMatrix_ne_zero
+add_to_ega "IV 18.2.1" "special case" Stacks.Algebra.det_traceMatrix_ne_zero
 add_to_ega "IV 18.2.1" Algebra.trace
-add_to_ega "IV 18.2.1" Algebra.trace'
+add_to_ega "IV 18.2.1" Stacks.Algebra.trace'
 add_to_ega "IV 18.2.1" Algebra.traceForm
 add_to_ega "IV 18.2.1" "special case" Algebra.trace_localization
 add_to_ega "IV 18.2.1" "more general" IsBaseChange.basis_apply
@@ -343,10 +343,10 @@ add_to_ega "IV 19.5.3" "a) ⇒ c), special case"
   QuotSMulTop.map_first_exact_on_four_term_exact_of_isSMulRegular_last
 add_to_ega "IV 19.5.5" "more general" IsHausdorff.of_le_jacobson
 add_to_ega "IV 19.6.1" "more general"
-  CategoryTheory.FilteredObject.shortExact_subQuotShortComplex_cokernel_map_grMap
+  Stacks.CategoryTheory.FilteredObject.shortExact_subQuotShortComplex_cokernel_map_grMap
 add_to_ega "IV 19.6.1" "more general"
-  CategoryTheory.FilteredObject.shortExact_subQuotShortComplex_map_grMap
-add_to_ega "IV 19.6.1" CategoryTheory.FilteredObject.subQuotShortComplex
+  Stacks.CategoryTheory.FilteredObject.shortExact_subQuotShortComplex_map_grMap
+add_to_ega "IV 19.6.1" Stacks.CategoryTheory.FilteredObject.subQuotShortComplex
 add_to_ega "IV 19.6.1" Submodule.comap
 add_to_ega "IV 19.6.1" Submodule.map
 add_to_ega "IV 19.7.2" "(i), special case" IsSMulRegular.of_flat

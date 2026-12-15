@@ -62,13 +62,15 @@ stronger statement that the fibred category of sheaves itself is a stack is
 `AlgebraicGeometry.BigHOver.etaleSheafProjection_isStack`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The direct image of sheaves of sets along a small étale base change is a right adjoint. -/
 public instance smallEtaleSheafPushforward_isRightAdjoint (E : BigEtaleSite.{u}) (S T : E.Scheme)
@@ -84,7 +86,7 @@ images. -/
 public theorem smallEtaleSheafInverseImagePseudofunctor_eq_gluing (E : BigEtaleSite.{u}) :
     smallEtaleSheafInverseImagePseudofunctor E =
       SmallEtaleGluing.pseudofunctor E (Type (u + 1)) := by
-  refine Pseudofunctor.ext_of_locallyDiscrete _ _ (fun _ ↦ rfl) (fun f ↦ ?_) (fun f g ↦ ?_)
+  refine CategoryTheory.Pseudofunctor.ext_of_locallyDiscrete _ _ (fun _ ↦ rfl) (fun f ↦ ?_) (fun f g ↦ ?_)
   · rfl
   · apply heq_of_eq
     rfl
@@ -92,7 +94,7 @@ public theorem smallEtaleSheafInverseImagePseudofunctor_eq_gluing (E : BigEtaleS
 namespace BigHOver
 
 variable (B : BigHSite.{u}) (E : BigEtaleSite.{u}) (hBE : B.cutoff ≤ E.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor from the big h category over `S` to the category of schemes of a big étale site
 with a larger cutoff: forget the structure morphism to `S`. -/
@@ -104,7 +106,7 @@ the category of sheaves of sets on the small étale site of the underlying schem
 transition functors are the inverse images along small étale base change. -/
 public abbrev etaleSheafPseudofunctor :
     Pseudofunctor (LocallyDiscrete (BigHOver B S hS)ᵒᵖ) Cat :=
-  (smallEtaleSheafInverseImagePseudofunctor E).restrict (toBigEtaleSite B E hBE S hS)
+  (CategoryTheory.Pseudofunctor.restrict (smallEtaleSheafInverseImagePseudofunctor E) (toBigEtaleSite B E hBE S hS))
 
 /-- The fibre of `AlgebraicGeometry.BigHOver.etaleSheafPseudofunctor` over `U` is the category of
 sheaves on the small étale site of the underlying scheme of `U`. -/
@@ -164,12 +166,12 @@ public instance preservesPullbacks_toBigEtaleSite :
 /-- **Stacks 0GF0 on the big h site.** Descent of small étale sheaves along a proper
 surjection of the site is effective. -/
 public theorem etaleSheafPseudofunctor_isEquivalence_of_properFP {X Y : BigHOver B S hS}
-    (g : Y ⟶ X) (hproper : IsProper ((BigHOver.toScheme B S hS).map g))
-    (hsurj : Surjective ((BigHOver.toScheme B S hS).map g)) :
+    (g : Y ⟶ X) (hproper : AlgebraicGeometry.IsProper ((BigHOver.toScheme B S hS).map g))
+    (hsurj : AlgebraicGeometry.Surjective ((BigHOver.toScheme B S hS).map g)) :
     ((etaleSheafPseudofunctor B E hBE S hS).toDescentData (fun _ : Unit ↦ g)).IsEquivalence := by
-  rw [Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves]
-  have : Surjective (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map g)) := hsurj
-  have : IsProper (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map g)) := hproper
+  rw [CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves]
+  have : AlgebraicGeometry.Surjective (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map g)) := hsurj
+  have : AlgebraicGeometry.IsProper (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map g)) := hproper
   exact
     smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
     E _ (fun f g g' f' sq _ ↦
@@ -179,18 +181,18 @@ public theorem etaleSheafPseudofunctor_isEquivalence_of_properFP {X Y : BigHOver
 public theorem etaleSheafPseudofunctor_isEquivalence_of_zariski {X : BigHOver B S hS}
     (Ez : PreZeroHypercover.{u + 1} X)
     (hEz : (Ez.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) :
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigHOver.toScheme B S hS).obj X)) :
     ((etaleSheafPseudofunctor B E hBE S hS).toDescentData Ez.f).IsEquivalence := by
-  rw [Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves,
+  rw [CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_restrict_iff_of_preserves,
     smallEtaleSheafInverseImagePseudofunctor_eq_gluing]
-  rw [Scheme.presieve₀_mem_precoverage_iff] at hEz
+  rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff] at hEz
   obtain ⟨hsurj, hopen⟩ := hEz
   let X' := (toBigEtaleSite B E hBE S hS).obj X
   let V : Ez.I₀ → SmallEtale E X'.obj X'.property := fun k ↦
     ⟨Over.mk ((toBigEtaleSite B E hBE S hS).map (Ez.f k)), by
-      have : IsOpenImmersion (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map (Ez.f k))) :=
+      have : AlgebraicGeometry.IsOpenImmersion (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map (Ez.f k))) :=
         hopen k
-      change Etale (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map (Ez.f k)))
+      change AlgebraicGeometry.Etale (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map (Ez.f k)))
       infer_instance⟩
   have hV : Sieve.ofArrows V (fun k ↦ (SmallEtale.finalIsTerminal E X'.obj X'.property).from
       (V k)) ∈
@@ -218,16 +220,16 @@ public theorem etaleSheafPseudofunctor_isStack :
 
 /-- **The fibred category of small étale sheaves is a stack for the h topology** (Stacks 026F). -/
 public theorem etaleSheafProjection_isStack :
-    (etaleSheafProjection B E hBE S hS).IsStack (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack (etaleSheafProjection B E hBE S hS) (BigHOver.topology B S hS)) :=
   have := etaleSheafPseudofunctor_isStack B E hBE S hS
-  Pseudofunctor.CoGrothendieck.isStack_forget_of_isStack.{u, u + 1, u + 1, u + 2} _
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isStack_forget_of_isStack.{u, u + 1, u + 1, u + 2} _
 
 /-- **Stacks 0GF5.** The category fibred in groupoids over the big h site `(Sch/S)_h` whose fibre
 over `U` is the category of sheaves on the small étale site of `U` is a stack in groupoids. -/
 @[stacks 0GF5]
 public theorem isStackInGroupoids_etaleSheafGroupoid :
-    (etaleSheafGroupoidProjection B E hBE S hS).IsStackInGroupoids.{w}
-      (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (etaleSheafGroupoidProjection B E hBE S hS)
+      (BigHOver.topology B S hS)) :=
   (etaleSheafProjection_isStack B E hBE S hS).isStackInGroupoids_stronglyCartesianOver
 
 end BigHOver
@@ -235,3 +237,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,19 +33,21 @@ rather than by conversion.
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- `SymAlgSheaf.algebraLift_ungradedIncl_gen` at a chart `V`, with the two sides indexed as
 `chartEval_compPushforwardAlgebraMap_pointOverOfPoint_of_homEquiv` indexes them. -/
-theorem algebraLift_right_app_ungradedIncl_gen (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem algebraLift_right_app_ungradedIncl_gen (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (W : AlgebraicSpaces B S hS) (𝒜 : AlgebraSheaf.{u, u} B S hS W.obj
         W.property)
     (F : Modules.{u, u} B S hS W.obj W.property) (φ : F ⟶ AlgebraSheaf.underlyingModule 𝒜)
@@ -56,7 +58,7 @@ theorem algebraLift_right_app_ungradedIncl_gen (B : BigFppfSite.{u}) (S : Scheme
       φ.val.app (op V) s :=
   SymAlgSheaf.algebraLift_ungradedIncl_gen B S hS W 𝒜 F φ (op V) s
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     (hs : IsIso ((modulePullback B S hS (projectiveCompletionAffinePartHom E hr)).map
@@ -121,3 +123,4 @@ theorem relativeSpecPointsEquiv_projectiveCompletionAffinePartToVectorBundle_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

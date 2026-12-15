@@ -29,44 +29,44 @@ universe u
 namespace Stacks.Zeta
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] [IsProper g] (hdim : topologicalKrullDim X ≤ 1)
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g] (hdim : topologicalKrullDim X ≤ 1)
 
 /-- **The jacobian of a smooth proper curve over an algebraically closed field**: an abelian
 variety `J` with `J(k) ≅ Pic⁰(X)` and `dim J = genus X`. -/
 theorem exists_jacobian_data_abelianVarietyDimension_eq_genus :
-    ∃ (A : Over (Spec (.of k))) (_ : GrpObj A) (_ : IsAbelianVariety k A)
-      (_ : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A) ≃+ picardDegreeZero k g hdim),
-      Stacks.Groupoids.abelianVarietyDimension A = genus g := by
+    ∃ (A : Over (Spec (.of k))) (_ : GrpObj A) (_ : AlgebraicGeometry.IsAbelianVariety k A)
+      (_ : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A) ≃+ AlgebraicGeometry.picardDegreeZero k g hdim),
+      Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus g := by
   let S₀ : Set Scheme.{u} := {X, Spec (.of k)}
   have : Small.{u} S₀ := by dsimp [S₀]; infer_instance
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing S₀
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing S₀
   have hX : B.Contains X := hB X (by simp [S₀])
   have hk : B.Contains (Spec (.of k)) := hB _ (by simp [S₀])
   let f : B.obj hX ⟶ B.obj hk := ObjectProperty.homMk g
-  have : IsCurve k (B.inclusion.map f) := ‹IsCurve k g›
+  have : AlgebraicGeometry.IsCurve k (B.inclusion.map f) := ‹AlgebraicGeometry.IsCurve k g›
   have : Smooth (B.inclusion.map f) := ‹Smooth g›
   have : IsProper (B.inclusion.map f) := ‹IsProper g›
   have : IrreducibleSpace X := inferInstance
-  have : GeometricallyIrreducible (B.inclusion.map f) :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
-  have hproj : IsProjective (B.inclusion.map f) :=
-    (isProjectiveVariety_iff_isProjective k g).1
-      ((isProjectiveVariety_iff_isProjectiveMorphism k g).2
-        (isProjectiveMorphism_of_isProper_of_isCurve k g))
-  have : IsProjectiveVariety k (B.inclusion.map f) :=
-    (isProjectiveVariety_iff_isProjective k g).2 hproj
+  have : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
+  have hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f) :=
+    (AlgebraicGeometry.isProjectiveVariety_iff_isProjective k g).1
+      ((AlgebraicGeometry.isProjectiveVariety_iff_isProjectiveMorphism k g).2
+        (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k g))
+  have : AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f) :=
+    (AlgebraicGeometry.isProjectiveVariety_iff_isProjective k g).2 hproj
   have : Nonempty X := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.RigidifiedPicard.exists_section_of_smooth_of_isSepClosed k g
   have := Stacks.RigidifiedPicard.isRepresentable_picardFunctor_of_isSepClosed k B hX hk f
-    (isProjectiveMorphism_of_isProper_of_isCurve k g)
+    (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k g)
   have := Stacks.PicardFunctor.isAbelianVariety_jacobian B hX hk f σ hσ
   set A := (Stacks.PicardFunctor.jacobianGrp B hX hk f σ hσ).X
-  have : SmoothOfRelativeDimension (genus (B.inclusion.map f)) A.hom :=
+  have : SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom :=
     Stacks.PicardFunctor.smoothOfRelativeDimension_picardSchemeDegreeComponent B hX hk f σ hσ 0
   have : Nonempty A.left := ⟨(η[A]).left (IsLocalRing.closedPoint k)⟩
-  have hdimA : Stacks.Groupoids.abelianVarietyDimension A = genus g := by
-    have h1 := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
-      (genus (B.inclusion.map f)) A.hom
+  have hdimA : Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus g := by
+    have h1 := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
+      (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom
     have h2 := Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension A
     rw [h1] at h2
     exact_mod_cast h2.symm

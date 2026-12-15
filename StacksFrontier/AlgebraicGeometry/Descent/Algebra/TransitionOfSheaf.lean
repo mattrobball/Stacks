@@ -99,31 +99,31 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The isomorphisms of representing objects compose.**  This is the two-object form of
 `CategoryTheory.Sheaf.transition_trans`: the isomorphism of objects underlying a composite of
 isomorphisms of sheafified representables is the composite of the underlying isomorphisms. -/
-theorem representingIso_trans {X Y Z : C}
-    (e : (sheafifiedYoneda J).obj X ≅ (sheafifiedYoneda J).obj Y)
-    (f : (sheafifiedYoneda J).obj Y ≅ (sheafifiedYoneda J).obj Z) :
-    representingIso e ≪≫ representingIso f = representingIso (e ≪≫ f) :=
-  Iso.ext ((fullyFaithfulSheafifiedYoneda J).map_injective (by
-    rw [Iso.trans_hom, Functor.map_comp, map_representingIso_hom, map_representingIso_hom,
-      map_representingIso_hom, Iso.trans_hom]))
+theorem _root_.Stacks.CategoryTheory.Sheaf.representingIso_trans {X Y Z : C}
+    (e : (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj X ≅ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y)
+    (f : (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y ≅ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z) :
+    Stacks.CategoryTheory.Sheaf.representingIso e ≪≫ Stacks.CategoryTheory.Sheaf.representingIso f = Stacks.CategoryTheory.Sheaf.representingIso (e ≪≫ f) :=
+  Iso.ext ((Stacks.CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).map_injective (by
+    rw [Iso.trans_hom, Functor.map_comp, Stacks.CategoryTheory.Sheaf.map_representingIso_hom, Stacks.CategoryTheory.Sheaf.map_representingIso_hom,
+      Stacks.CategoryTheory.Sheaf.map_representingIso_hom, Iso.trans_hom]))
 
 /-- The isomorphism of objects underlying the identity isomorphism of a sheafified representable
 is the identity of the representing object. -/
-theorem representingIso_refl (X : C) :
-    representingIso (Iso.refl ((sheafifiedYoneda J).obj X)) = Iso.refl X :=
-  (representingIso_unique (by rw [Iso.refl_hom, Iso.refl_hom, Functor.map_id])).symm
+theorem _root_.Stacks.CategoryTheory.Sheaf.representingIso_refl (X : C) :
+    Stacks.CategoryTheory.Sheaf.representingIso (Iso.refl ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj X)) = Iso.refl X :=
+  (Stacks.CategoryTheory.Sheaf.representingIso_unique (by rw [Iso.refl_hom, Iso.refl_hom, Functor.map_id])).symm
 
 /-- The isomorphism of objects underlying the image of an isomorphism under the sheafified
 Yoneda embedding is that isomorphism. -/
-theorem representingIso_mapIso {X Y : C} (χ : X ≅ Y) :
-    representingIso ((sheafifiedYoneda J).mapIso χ) = χ :=
-  (representingIso_unique rfl).symm
+theorem _root_.Stacks.CategoryTheory.Sheaf.representingIso_mapIso {X Y : C} (χ : X ≅ Y) :
+    Stacks.CategoryTheory.Sheaf.representingIso ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso χ) = χ :=
+  (Stacks.CategoryTheory.Sheaf.representingIso_unique rfl).symm
 
 end CategoryTheory.Sheaf
 
 namespace Stacks.AlgebraDescent
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 /-! ### The algebra transition forced by two affine presentations of one sheaf -/
 
@@ -139,26 +139,26 @@ subcanonical site representing the same sheaf, both affine over `Spec R`, are th
 `R`-algebras that are canonically isomorphic — no choice enters. -/
 def pairTransitionAlgEquiv {X Y : C} {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
     [Algebra R A₁] [Algebra R A₂]
-    (wX : ι.obj X ≅ specOver R A₁) (wY : ι.obj Y ≅ specOver R A₂)
-    (eX : (sheafifiedYoneda J).obj X ≅ F) (eY : (sheafifiedYoneda J).obj Y ≅ F) :
+    (wX : ι.obj X ≅ AlgebraicGeometry.specOver R A₁) (wY : ι.obj Y ≅ AlgebraicGeometry.specOver R A₂)
+    (eX : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X ≅ F) (eY : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y ≅ F) :
     A₂ ≃ₐ[R] A₁ :=
-  algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso (representingIso (eX ≪≫ eY.symm)) ≪≫ wY)
+  AlgebraicGeometry.algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso (CategoryTheory.Sheaf.representingIso (eX ≪≫ eY.symm)) ≪≫ wY)
 
 variable {X Y Z : C} {A₁ A₂ A₃ : Type u} [CommRing A₁] [CommRing A₂] [CommRing A₃]
   [Algebra R A₁] [Algebra R A₂] [Algebra R A₃]
-  (wX : ι.obj X ≅ specOver R A₁) (wY : ι.obj Y ≅ specOver R A₂)
-  (wZ : ι.obj Z ≅ specOver R A₃)
-  (eX : (sheafifiedYoneda J).obj X ≅ F) (eY : (sheafifiedYoneda J).obj Y ≅ F)
-  (eZ : (sheafifiedYoneda J).obj Z ≅ F)
+  (wX : ι.obj X ≅ AlgebraicGeometry.specOver R A₁) (wY : ι.obj Y ≅ AlgebraicGeometry.specOver R A₂)
+  (wZ : ι.obj Z ≅ AlgebraicGeometry.specOver R A₃)
+  (eX : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X ≅ F) (eY : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y ≅ F)
+  (eZ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Z ≅ F)
 
 /-- The crossing of a composite of isomorphisms of the site, read through realizations of the
 three objects as spectra, is the composite of the crossings. -/
 theorem algEquivOfSpecOverIso_mapIso_comp (χ₁ : X ≅ Y) (χ₂ : Y ≅ Z) :
-    (algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso χ₁ ≪≫ wY)).toAlgHom.comp
-        (algEquivOfSpecOverIso (wY.symm ≪≫ ι.mapIso χ₂ ≪≫ wZ)).toAlgHom =
-      (algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso (χ₁ ≪≫ χ₂) ≪≫ wZ)).toAlgHom := by
-  rw [algEquivOfSpecOverIso_toAlgHom, algEquivOfSpecOverIso_toAlgHom,
-    algEquivOfSpecOverIso_toAlgHom, ← algHomOfSpecOverMap_comp]
+    (AlgebraicGeometry.algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso χ₁ ≪≫ wY)).toAlgHom.comp
+        (AlgebraicGeometry.algEquivOfSpecOverIso (wY.symm ≪≫ ι.mapIso χ₂ ≪≫ wZ)).toAlgHom =
+      (AlgebraicGeometry.algEquivOfSpecOverIso (wX.symm ≪≫ ι.mapIso (χ₁ ≪≫ χ₂) ≪≫ wZ)).toAlgHom := by
+  rw [AlgebraicGeometry.algEquivOfSpecOverIso_toAlgHom, AlgebraicGeometry.algEquivOfSpecOverIso_toAlgHom,
+    AlgebraicGeometry.algEquivOfSpecOverIso_toAlgHom, ← AlgebraicGeometry.algHomOfSpecOverMap_comp]
   congr 1
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc,
     Iso.hom_inv_id_assoc]
@@ -175,16 +175,16 @@ theorem pairTransitionAlgEquiv_comp :
   have hiso : (eX ≪≫ eY.symm) ≪≫ eY ≪≫ eZ.symm = eX ≪≫ eZ.symm := by
     rw [Iso.trans_assoc, Iso.symm_self_id_assoc]
   have h := algEquivOfSpecOverIso_mapIso_comp ι wX wY wZ
-    (representingIso (eX ≪≫ eY.symm)) (representingIso (eY ≪≫ eZ.symm))
-  rw [representingIso_trans, hiso] at h
+    (CategoryTheory.Sheaf.representingIso (eX ≪≫ eY.symm)) (CategoryTheory.Sheaf.representingIso (eY ≪≫ eZ.symm))
+  rw [CategoryTheory.Sheaf.representingIso_trans, hiso] at h
   exact h
 
 /-- The transition from a presentation to itself is the identity. -/
 @[simp]
 theorem pairTransitionAlgEquiv_self :
     pairTransitionAlgEquiv ι wX wX eX eX = AlgEquiv.refl := by
-  rw [pairTransitionAlgEquiv, Iso.self_symm_id, representingIso_refl, Functor.mapIso_refl,
-    Iso.refl_trans, Iso.symm_self_id, algEquivOfSpecOverIso_refl]
+  rw [pairTransitionAlgEquiv, Iso.self_symm_id, CategoryTheory.Sheaf.representingIso_refl, Functor.mapIso_refl,
+    Iso.refl_trans, Iso.symm_self_id, AlgebraicGeometry.algEquivOfSpecOverIso_refl]
 
 /-- The transitions of two presentations of one sheaf are inverse to each other. -/
 theorem pairTransitionAlgEquiv_symm :
@@ -209,8 +209,8 @@ variable {R : Type u} [CommRing R] (A B : Type u) [CommRing A] [CommRing B]
   {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type max u₁ v)] [J.Subcanonical]
   (ι : C ⥤ Over (Spec (.of R))) {F : Sheaf J (Type max u₁ v)} {X₀ X₁ : C}
-  (w₀ : ι.obj X₀ ≅ specOver R (B ⊗[R] A)) (w₁ : ι.obj X₁ ≅ specOver R (A ⊗[R] B))
-  (e₀ : (sheafifiedYoneda J).obj X₀ ≅ F) (e₁ : (sheafifiedYoneda J).obj X₁ ≅ F)
+  (w₀ : ι.obj X₀ ≅ AlgebraicGeometry.specOver R (B ⊗[R] A)) (w₁ : ι.obj X₁ ≅ AlgebraicGeometry.specOver R (A ⊗[R] B))
+  (e₀ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X₀ ≅ F) (e₁ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X₁ ≅ F)
 
 /-- **The algebra transition of a sheaf.**  A sheaf presented both by `Spec (B ⊗[R] A)` and by
 `Spec (A ⊗[R] B)` forces a transition isomorphism `B ⊗[R] A ≃ₐ[R] A ⊗[R] B`, which is the datum
@@ -222,22 +222,22 @@ def transitionOfSheaf : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B) :=
 This is the hypothesis `hleft` of effective descent for algebras, obtained from the
 corresponding equation at the level of schemes. -/
 theorem left_of_specOverMap (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B))
-    (h : specOverMap (θ.toAlgHom.comp
+    (h : AlgebraicGeometry.specOverMap (θ.toAlgHom.comp
           ((Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := A)).comp
             (IsScalarTower.toAlgHom R A B))) =
-        specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B))) :
+        AlgebraicGeometry.specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B))) :
     ∀ a : A, θ (algebraMap A B a ⊗ₜ[R] (1 : A)) = a ⊗ₜ[R] (1 : B) :=
-  fun a ↦ congrArg (fun k ↦ (k : A →ₐ[R] A ⊗[R] B) a) (specOverMap_injective h)
+  fun a ↦ congrArg (fun k ↦ (k : A →ₐ[R] A ⊗[R] B) a) (AlgebraicGeometry.specOverMap_injective h)
 
 /-- **The second base component of a transition, from an equation between morphisms of spectra.**
 This is the hypothesis `hright` of effective descent for algebras. -/
 theorem right_of_specOverMap (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B))
-    (h : specOverMap (θ.toAlgHom.comp
+    (h : AlgebraicGeometry.specOverMap (θ.toAlgHom.comp
           (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := A))) =
-        specOverMap ((Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)).comp
+        AlgebraicGeometry.specOverMap ((Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)).comp
           (IsScalarTower.toAlgHom R A B))) :
     ∀ a : A, θ ((1 : B) ⊗ₜ[R] a) = (1 : A) ⊗ₜ[R] algebraMap A B a :=
-  fun a ↦ congrArg (fun k ↦ (k : A →ₐ[R] A ⊗[R] B) a) (specOverMap_injective h)
+  fun a ↦ congrArg (fun k ↦ (k : A →ₐ[R] A ⊗[R] B) a) (AlgebraicGeometry.specOverMap_injective h)
 
 end Transition
 
@@ -258,11 +258,11 @@ the cocycle condition on a transition `θ` as soon as the three transitions they
 three cocycle maps of `θ`. -/
 theorem cocycle_of_sheafTransition (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B))
     {G : Sheaf J (Type max u₁ v)} {Y₀ Y₁ Y₂ : C}
-    (v₀ : ι.obj Y₀ ≅ specOver R ((B ⊗[R] A) ⊗[R] A))
-    (v₁ : ι.obj Y₁ ≅ specOver R ((A ⊗[R] B) ⊗[R] A))
-    (v₂ : ι.obj Y₂ ≅ specOver R ((A ⊗[R] A) ⊗[R] B))
-    (f₀ : (sheafifiedYoneda J).obj Y₀ ≅ G) (f₁ : (sheafifiedYoneda J).obj Y₁ ≅ G)
-    (f₂ : (sheafifiedYoneda J).obj Y₂ ≅ G)
+    (v₀ : ι.obj Y₀ ≅ AlgebraicGeometry.specOver R ((B ⊗[R] A) ⊗[R] A))
+    (v₁ : ι.obj Y₁ ≅ AlgebraicGeometry.specOver R ((A ⊗[R] B) ⊗[R] A))
+    (v₂ : ι.obj Y₂ ≅ AlgebraicGeometry.specOver R ((A ⊗[R] A) ⊗[R] B))
+    (f₀ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₀ ≅ G) (f₁ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₁ ≅ G)
+    (f₂ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₂ ≅ G)
     (h₀₁ : (pairTransitionAlgEquiv ι v₁ v₀ f₁ f₀).toAlgHom = cocycleAlg01 R A B θ)
     (h₁₂ : (pairTransitionAlgEquiv ι v₂ v₁ f₂ f₁).toAlgHom = cocycleAlg12 R A B θ)
     (h₀₂ : (pairTransitionAlgEquiv ι v₂ v₀ f₂ f₀).toAlgHom = cocycleAlg02 R A B θ) :
@@ -283,18 +283,18 @@ descends: there is an `R`-subalgebra `C ⊆ B` with `Spec C ⟶ Spec R` finite a
 theorem exists_finiteEtale_spec_of_sheafTransition
     [Module.FaithfullyFlat R A] [Module.Finite A B] [Algebra.Etale A B]
     {F : Sheaf J (Type max u₁ v)} {X₀ X₁ : C}
-    (w₀ : ι.obj X₀ ≅ specOver R (B ⊗[R] A)) (w₁ : ι.obj X₁ ≅ specOver R (A ⊗[R] B))
-    (e₀ : (sheafifiedYoneda J).obj X₀ ≅ F) (e₁ : (sheafifiedYoneda J).obj X₁ ≅ F)
+    (w₀ : ι.obj X₀ ≅ AlgebraicGeometry.specOver R (B ⊗[R] A)) (w₁ : ι.obj X₁ ≅ AlgebraicGeometry.specOver R (A ⊗[R] B))
+    (e₀ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X₀ ≅ F) (e₁ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj X₁ ≅ F)
     (hleft : ∀ a : A, transitionOfSheaf A B ι w₀ w₁ e₀ e₁
       (algebraMap A B a ⊗ₜ[R] (1 : A)) = a ⊗ₜ[R] (1 : B))
     (hright : ∀ a : A, transitionOfSheaf A B ι w₀ w₁ e₀ e₁
       ((1 : B) ⊗ₜ[R] a) = (1 : A) ⊗ₜ[R] algebraMap A B a)
     {G : Sheaf J (Type max u₁ v)} {Y₀ Y₁ Y₂ : C}
-    (v₀ : ι.obj Y₀ ≅ specOver R ((B ⊗[R] A) ⊗[R] A))
-    (v₁ : ι.obj Y₁ ≅ specOver R ((A ⊗[R] B) ⊗[R] A))
-    (v₂ : ι.obj Y₂ ≅ specOver R ((A ⊗[R] A) ⊗[R] B))
-    (f₀ : (sheafifiedYoneda J).obj Y₀ ≅ G) (f₁ : (sheafifiedYoneda J).obj Y₁ ≅ G)
-    (f₂ : (sheafifiedYoneda J).obj Y₂ ≅ G)
+    (v₀ : ι.obj Y₀ ≅ AlgebraicGeometry.specOver R ((B ⊗[R] A) ⊗[R] A))
+    (v₁ : ι.obj Y₁ ≅ AlgebraicGeometry.specOver R ((A ⊗[R] B) ⊗[R] A))
+    (v₂ : ι.obj Y₂ ≅ AlgebraicGeometry.specOver R ((A ⊗[R] A) ⊗[R] B))
+    (f₀ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₀ ≅ G) (f₁ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₁ ≅ G)
+    (f₂ : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj Y₂ ≅ G)
     (h₀₁ : (pairTransitionAlgEquiv ι v₁ v₀ f₁ f₀).toAlgHom =
       cocycleAlg01 R A B (transitionOfSheaf A B ι w₀ w₁ e₀ e₁))
     (h₁₂ : (pairTransitionAlgEquiv ι v₂ v₁ f₂ f₁).toAlgHom =
@@ -325,24 +325,24 @@ variable {R : Type u} [CommRing R]
 /-- The transition forced by two presentations of one sheaf that are themselves induced by
 isomorphisms of spectra is the evident comparison of those isomorphisms. -/
 theorem pairTransitionAlgEquiv_id_mapIso
-    (ψ₁ : specOver R A₁ ≅ specOver R A₀) (ψ₂ : specOver R A₂ ≅ specOver R A₀) :
+    (ψ₁ : AlgebraicGeometry.specOver R A₁ ≅ AlgebraicGeometry.specOver R A₀) (ψ₂ : AlgebraicGeometry.specOver R A₂ ≅ AlgebraicGeometry.specOver R A₀) :
     pairTransitionAlgEquiv (J := J) (𝟭 (Over (Spec (.of R))))
-        (Iso.refl (specOver R A₁)) (Iso.refl (specOver R A₂))
-        ((sheafifiedYoneda J).mapIso ψ₁) ((sheafifiedYoneda J).mapIso ψ₂) =
-      algEquivOfSpecOverIso (ψ₁ ≪≫ ψ₂.symm) := by
+        (Iso.refl (AlgebraicGeometry.specOver R A₁)) (Iso.refl (AlgebraicGeometry.specOver R A₂))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso ψ₁) ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso ψ₂) =
+      AlgebraicGeometry.algEquivOfSpecOverIso (ψ₁ ≪≫ ψ₂.symm) := by
   rw [pairTransitionAlgEquiv, ← Functor.mapIso_symm, ← Functor.mapIso_trans,
-    representingIso_mapIso, show (𝟭 (Over (Spec (.of R)))).mapIso (ψ₁ ≪≫ ψ₂.symm) = ψ₁ ≪≫ ψ₂.symm
+    CategoryTheory.Sheaf.representingIso_mapIso, show (𝟭 (Over (Spec (.of R)))).mapIso (ψ₁ ≪≫ ψ₂.symm) = ψ₁ ≪≫ ψ₂.symm
       from Iso.ext rfl]
   congr 1
 
 /-- The special case of `Stacks.AlgebraDescent.pairTransitionAlgEquiv_id_mapIso` in which the
 second presentation is the sheaf itself. -/
-theorem pairTransitionAlgEquiv_id_mapIso_refl (ψ : specOver R A₁ ≅ specOver R A₀) :
+theorem pairTransitionAlgEquiv_id_mapIso_refl (ψ : AlgebraicGeometry.specOver R A₁ ≅ AlgebraicGeometry.specOver R A₀) :
     pairTransitionAlgEquiv (J := J) (𝟭 (Over (Spec (.of R))))
-        (Iso.refl (specOver R A₁)) (Iso.refl (specOver R A₀))
-        ((sheafifiedYoneda J).mapIso ψ) (Iso.refl ((sheafifiedYoneda J).obj (specOver R A₀))) =
-      algEquivOfSpecOverIso ψ := by
-  rw [← Functor.mapIso_refl (sheafifiedYoneda J), pairTransitionAlgEquiv_id_mapIso]
+        (Iso.refl (AlgebraicGeometry.specOver R A₁)) (Iso.refl (AlgebraicGeometry.specOver R A₀))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso ψ) (Iso.refl ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (AlgebraicGeometry.specOver R A₀))) =
+      AlgebraicGeometry.algEquivOfSpecOverIso ψ := by
+  rw [← Functor.mapIso_refl (CategoryTheory.Sheaf.sheafifiedYoneda J), pairTransitionAlgEquiv_id_mapIso]
   congr 1
 
 end Induced
@@ -360,11 +360,11 @@ variable {R : Type u} [CommRing R] (A B : Type u) [CommRing A] [CommRing B]
 isomorphism and whose first presentation is the sheaf itself is that isomorphism. -/
 theorem transitionOfSheaf_id_mapIso (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B)) :
     transitionOfSheaf A B (𝟭 (Over (Spec (.of R))))
-        (Iso.refl (specOver R (B ⊗[R] A))) (Iso.refl (specOver R (A ⊗[R] B)))
-        (Iso.refl ((sheafifiedYoneda J).obj (specOver R (B ⊗[R] A))))
-        ((sheafifiedYoneda J).mapIso (specOverMapIso θ)) = θ := by
+        (Iso.refl (AlgebraicGeometry.specOver R (B ⊗[R] A))) (Iso.refl (AlgebraicGeometry.specOver R (A ⊗[R] B)))
+        (Iso.refl ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (AlgebraicGeometry.specOver R (B ⊗[R] A))))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso (AlgebraicGeometry.specOverMapIso θ)) = θ := by
   rw [transitionOfSheaf, pairTransitionAlgEquiv_id_mapIso_refl,
-    algEquivOfSpecOverIso_specOverMapIso]
+    AlgebraicGeometry.algEquivOfSpecOverIso_specOverMapIso]
 
 end InducedTransition
 
@@ -390,29 +390,29 @@ theorem exists_finiteEtale_spec_of_sheafTransition_trivial :
   set J := Sheaf.canonicalTopology (Over (Spec (.of R)))
   set θ₀ := Stacks.SchemeDescent.trivialTransition R B
   refine exists_finiteEtale_spec_of_sheafTransition R B (J := J) (𝟭 _)
-    (Iso.refl (specOver R (B ⊗[R] R))) (Iso.refl (specOver R (R ⊗[R] B)))
-    (Iso.refl ((sheafifiedYoneda J).obj (specOver R (B ⊗[R] R))))
-    ((sheafifiedYoneda J).mapIso (specOverMapIso θ₀)) ?_ ?_
-    (Iso.refl (specOver R ((B ⊗[R] R) ⊗[R] R))) (Iso.refl (specOver R ((R ⊗[R] B) ⊗[R] R)))
-    (Iso.refl (specOver R ((R ⊗[R] R) ⊗[R] B)))
-    ((sheafifiedYoneda J).mapIso (specOverMapIso (cocycleAlgEquiv01 R R B θ₀).symm))
-    (Iso.refl ((sheafifiedYoneda J).obj (specOver R ((R ⊗[R] B) ⊗[R] R))))
-    ((sheafifiedYoneda J).mapIso (specOverMapIso (cocycleAlgEquiv12 R R B θ₀)))
+    (Iso.refl (AlgebraicGeometry.specOver R (B ⊗[R] R))) (Iso.refl (AlgebraicGeometry.specOver R (R ⊗[R] B)))
+    (Iso.refl ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (AlgebraicGeometry.specOver R (B ⊗[R] R))))
+    ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso (AlgebraicGeometry.specOverMapIso θ₀)) ?_ ?_
+    (Iso.refl (AlgebraicGeometry.specOver R ((B ⊗[R] R) ⊗[R] R))) (Iso.refl (AlgebraicGeometry.specOver R ((R ⊗[R] B) ⊗[R] R)))
+    (Iso.refl (AlgebraicGeometry.specOver R ((R ⊗[R] R) ⊗[R] B)))
+    ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso (AlgebraicGeometry.specOverMapIso (cocycleAlgEquiv01 R R B θ₀).symm))
+    (Iso.refl ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj (AlgebraicGeometry.specOver R ((R ⊗[R] B) ⊗[R] R))))
+    ((CategoryTheory.Sheaf.sheafifiedYoneda J).mapIso (AlgebraicGeometry.specOverMapIso (cocycleAlgEquiv12 R R B θ₀)))
     ?_ ?_ ?_
   · rw [transitionOfSheaf_id_mapIso]
     exact Stacks.SchemeDescent.trivialTransition_left R B
   · rw [transitionOfSheaf_id_mapIso]
     exact Stacks.SchemeDescent.trivialTransition_right R B
   · rw [transitionOfSheaf_id_mapIso,
-      ← Functor.mapIso_refl (sheafifiedYoneda J), pairTransitionAlgEquiv_id_mapIso,
-      specOverMapIso_symm, AlgEquiv.symm_symm, Iso.refl_trans,
-      algEquivOfSpecOverIso_specOverMapIso]
+      ← Functor.mapIso_refl (CategoryTheory.Sheaf.sheafifiedYoneda J), pairTransitionAlgEquiv_id_mapIso,
+      AlgebraicGeometry.specOverMapIso_symm, AlgEquiv.symm_symm, Iso.refl_trans,
+      AlgebraicGeometry.algEquivOfSpecOverIso_specOverMapIso]
     exact cocycleAlgEquiv01_toAlgHom R R B θ₀
   · rw [transitionOfSheaf_id_mapIso, pairTransitionAlgEquiv_id_mapIso_refl,
-      algEquivOfSpecOverIso_specOverMapIso]
+      AlgebraicGeometry.algEquivOfSpecOverIso_specOverMapIso]
     exact cocycleAlgEquiv12_toAlgHom R R B θ₀
-  · rw [transitionOfSheaf_id_mapIso, pairTransitionAlgEquiv_id_mapIso, specOverMapIso_symm,
-      AlgEquiv.symm_symm, ← specOverMapIso_trans, algEquivOfSpecOverIso_specOverMapIso]
+  · rw [transitionOfSheaf_id_mapIso, pairTransitionAlgEquiv_id_mapIso, AlgebraicGeometry.specOverMapIso_symm,
+      AlgEquiv.symm_symm, ← AlgebraicGeometry.specOverMapIso_trans, AlgebraicGeometry.algEquivOfSpecOverIso_specOverMapIso]
     exact cocycleAlg_comp_of_cocycle R R B θ₀
       (Stacks.SchemeDescent.trivialTransition_cocycle R B)
 

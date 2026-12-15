@@ -109,7 +109,7 @@ public theorem pieceSectionModuleHom_apply (n : ℤ) (W : s.base.Opens) (W' : s'
     (h : W' ≤ g ⁻¹ᵁ W) (x : sectionModulePieces ℳ W n) :
     pieceSectionModuleHom g Ψ n W W' h x =
       (Ψ n).val.app (op W')
-        (Scheme.Modules.pullbackSection g (ℳ.piece n) W W' h x) := rfl
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (ℳ.piece n) W W' h x) := rfl
 
 /-- **The degreewise components are functorial in the open of `S`.** Restricting a homogeneous
 section of `ℳ` from `W₂` to `W₁` and then base-changing to `W'` is base-changing from `W₂`
@@ -137,7 +137,7 @@ public theorem pieceSectionModuleHom_source_le (n : ℤ) (W : s.base.Opens)
   refine Eq.trans (congrArg ((ℳ'.piece n).val.map (homOfLE h').op)
     (pieceSectionModuleHom_apply g Ψ n W W₂' h₂ x)) ?_
   refine ((PresheafOfModules.naturality_apply (Ψ n).val (homOfLE h').op
-    (Scheme.Modules.pullbackSection g (ℳ.piece n) W W₂' h₂ x)).symm).trans ?_
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection g (ℳ.piece n) W W₂' h₂ x)).symm).trans ?_
   exact congrArg (fun z => (Ψ n).val.app (op W₁') z)
     (Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g
       (ℳ.piece n) W W₂' W₁' h₂ h' h₁ x)

@@ -24,13 +24,15 @@ section over `U₁` minus the restriction of a section over `U₀`. This is the 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.Cohomology.CechSheaf Stacks.Cohomology.Basis
 open Stacks.Cohomology.TwoCover
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- The sign of the alternating `1`-cochain of a two-member cover: `1` at `(U₀, U₁)`, `-1` at
 `(U₁, U₀)`, `0` on the diagonal. -/
@@ -56,7 +58,7 @@ theorem sum_pairSign (x : Fin 3 → ULift.{u} (Fin 2)) :
     rcases eq_i₀_or_eq_i₁ (x 2) with h2 | h2 <;>
     simp [Fin.succAbove, h0, h1, h2, pairSign, Fin.lt_def]
 
-variable {Y : Scheme.{u}} {U₀ U₁ : Y.Opens}
+variable {Y : AlgebraicGeometry.Scheme.{u}} {U₀ U₁ : Y.Opens}
 
 /-- The intersection of the members of the two-member cover indexed by a `1`-simplex `x` at which
 `pairSign` is nonzero is contained in `U₀ ∩ U₁`. -/
@@ -73,8 +75,8 @@ variable (F : Y.Modules) [F.IsQuasicoherent]
 affine and `H¹(U₀ ∪ U₁, ℱ) = 0` for the quasi-coherent module `ℱ`, every section of `ℱ` over
 `U₀ ∩ U₁` is the restriction of a section over `U₁` minus the restriction of a section over
 `U₀`. -/
-theorem exists_sub_eq_of_isZero_Hgroup_one (h₀ : IsAffineOpen U₀) (h₁ : IsAffineOpen U₁)
-    (h₀₁ : IsAffineOpen (U₀ ⊓ U₁)) (hH : IsZero (Hgroup Y.ringCatSheaf (U₀ ⊔ U₁) 1 F))
+theorem exists_sub_eq_of_isZero_Hgroup_one (h₀ : AlgebraicGeometry.IsAffineOpen U₀) (h₁ : AlgebraicGeometry.IsAffineOpen U₁)
+    (h₀₁ : AlgebraicGeometry.IsAffineOpen (U₀ ⊓ U₁)) (hH : IsZero (Hgroup Y.ringCatSheaf (U₀ ⊔ U₁) 1 F))
     (c : ToType ((abSections F).obj (op (U₀ ⊓ U₁)))) :
     ∃ (a : ToType ((abSections F).obj (op U₀))) (b : ToType ((abSections F).obj (op U₁))),
       c = res (abSections F) inf_le_right b - res (abSections F) inf_le_left a := by
@@ -141,3 +143,4 @@ theorem exists_sub_eq_of_isZero_Hgroup_one (h₀ : IsAffineOpen U₀) (h₁ : Is
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, ← sub_eq_add_neg]
 
 end AlgebraicGeometry.C1590Private
+end Stacks

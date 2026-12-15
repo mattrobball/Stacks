@@ -65,9 +65,10 @@ there.
 * [Stacks Project, Tag 09CC](https://stacks.math.columbia.edu/tag/09CC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -137,10 +138,10 @@ private def localizedExtLinearEquiv
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A))
     (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ) :
-    LocalizedModule T (DerivedCategory.Ext
+    LocalizedModule T (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i)
       ≃ₗ[Localization T]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
           ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))
         ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj K) i :=
@@ -154,7 +155,7 @@ private def derivedHomHomologyEquivExt
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (q : ℤ)).obj
           ((Dualizing.derivedHom.{u, u} (algebraMap R A)).obj
             (Stacks0BZE.unitObject.{u, u} R)))) : Type u) ≃ₗ[R]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
           (ModuleCat.of R (ULift.{u} A)))
         (Stacks0BZE.unitObject.{u, u} R) (q : ℤ) :=
@@ -251,7 +252,7 @@ theorem exists_away_regular_generators_of_isKoszulRegular
     have hl : rs.map (D * ·) = List.ofFn (fun i : Fin n => D * x i) := by
       rw [← hxlist]
       simp [Function.comp_def]
-    exact hl ▸ hrs.map_mul_unit hD
+    exact hl ▸ (RingTheory.Sequence.IsRegular.map_mul_unit hrs hD)
   let xs : List R := List.ofFn F
   have hregAt : RingTheory.Sequence.IsRegular (Localization.AtPrime p)
       (xs.map (algebraMap R (Localization.AtPrime p))) := by
@@ -594,3 +595,4 @@ end Away
 end Dualizing.LocalCompleteIntersection
 
 end
+end Stacks

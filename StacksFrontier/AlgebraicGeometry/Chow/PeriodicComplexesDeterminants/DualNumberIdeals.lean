@@ -31,7 +31,9 @@ universally quantified unit `u` covers both of the maps denoted `φ` and `ψ` in
 
 @[expose] public section
 
+namespace Stacks
 namespace DualNumber
+open scoped _root_.DualNumber
 
 universe u
 
@@ -69,3 +71,4 @@ theorem ker_unitMulT (k : Type u) [Field k] (u : kˣ) :
     unitMulT_apply, TrivSqZeroExt.ext_iff, u.ne_zero]
 
 end DualNumber
+end Stacks

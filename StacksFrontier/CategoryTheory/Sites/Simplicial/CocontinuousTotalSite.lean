@@ -36,9 +36,10 @@ generated from those families by `CategoryTheory.topologyOfCoverings`.
 * [Stacks Project, Tag 09W7](https://stacks.math.columbia.edu/tag/09W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v a b w
 
@@ -74,3 +75,4 @@ end SimplicialCoverings
 end CategoryTheory
 
 end
+end Stacks

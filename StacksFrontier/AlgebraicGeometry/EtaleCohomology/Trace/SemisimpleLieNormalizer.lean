@@ -62,7 +62,7 @@ private theorem pow_apply_self_of_isUpperTriangular {n : ℕ} {A : Matrix (Fin n
 /-- **Trace criterion for nilpotence.** In characteristic zero, an endomorphism `f` of a
 finite-dimensional vector space with `tr(fᵏ) = 0` for every `k ≥ 1` is nilpotent. -/
 theorem isNilpotent_of_forall_trace_pow_eq_zero {f : Module.End K V}
-    (h : ∀ k, 0 < k → LinearMap.trace K V (f ^ k) = 0) : IsNilpotent f := by
+    (h : ∀ k, 0 < k → LinearMap.trace K V (f ^ k) = 0) : _root_.IsNilpotent f := by
   classical
   obtain ⟨b, hb⟩ := exists_basis_isUpperTriangular_toMatrix f
   set A := LinearMap.toMatrix b b f
@@ -147,7 +147,7 @@ theorem commute_of_mem_traceRadical (hss : sSup {W : LieSubmodule K g V | IsAtom
 /-- A nilpotent element of the radical of the trace form is zero, when `V` is semisimple. -/
 theorem eq_zero_of_mem_traceRadical_of_isNilpotent
     (hss : sSup {W : LieSubmodule K g V | IsAtom W} = ⊤) (a : traceRadical g)
-    (ha : IsNilpotent ((a : g) : Module.End K V)) : ((a : g) : Module.End K V) = 0 := by
+    (ha : _root_.IsNilpotent ((a : g) : Module.End K V)) : ((a : g) : Module.End K V) = 0 := by
   obtain ⟨k, hk⟩ := ha
   suffices h : (⊤ : Submodule K V) ≤ LinearMap.ker ((a : g) : Module.End K V) by
     exact LinearMap.ker_eq_top.mp (top_le_iff.mp h)
@@ -210,7 +210,7 @@ theorem exists_mem_centralizer_sub_mem_of_mem_normalizer
       (commute_of_mem_traceRadical hss a hy).symm.eq
   obtain ⟨z₀, hz₀⟩ := mem_range_of_forall_eq_zero (P.compl₁₂ Z.toSubmodule.subtype ιR)
     (P n ∘ₗ ιR) (fun h hh => by
-      have hnil : IsNilpotent (ιR h) := isNilpotent_of_forall_trace_pow_eq_zero fun k hk => by
+      have hnil : _root_.IsNilpotent (ιR h) := isNilpotent_of_forall_trace_pow_eq_zero fun k hk => by
         obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
         have := hh ⟨ιR h ^ j, Z.pow_mem (hRZ h) j⟩
         change LinearMap.trace K V (ιR h ^ j * ιR h) = 0 at this
@@ -248,7 +248,7 @@ theorem exists_mem_centralizer_sub_mem_of_mem_normalizer
     set c : R := ⟨_, hcR⟩
     have hcx : Commute (ιR c) x := commute_of_mem_traceRadical hss c hx
     have hc : ιR c = b * x - x * b := rfl
-    have hnil : IsNilpotent (ιR c) := isNilpotent_of_forall_trace_pow_eq_zero fun k hk => by
+    have hnil : _root_.IsNilpotent (ιR c) := isNilpotent_of_forall_trace_pow_eq_zero fun k hk => by
       obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
       rw [pow_succ']
       nth_rewrite 1 [hc]

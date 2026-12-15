@@ -77,7 +77,8 @@ unfolding `OXModule.tor1IsZero_iff_stalk`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopCat
 
 universe u
 
@@ -1000,3 +1001,4 @@ theorem tor1IsZero_iff_stalk (F G : OXModule X) :
       (F.stalk x)).obj (G.stalk x)) := Iff.rfl
 
 end OXModule
+end Stacks

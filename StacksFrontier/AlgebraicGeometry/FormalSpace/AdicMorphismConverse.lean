@@ -67,15 +67,17 @@ affine étale covering of `X`; joint surjectivity is checked one level at a time
 * [Stacks Project, Tag 0GBS](https://stacks.math.columbia.edu/tag/0GBS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A topological ring of `WAdm^{adic*}` in the sense of `TopologicalRing.IsAdicStar` is one in the
 sense of `AlgebraicGeometry.FormalSpace.IsCountablyAdicStar`: its finitely generated ideal of
@@ -93,17 +95,17 @@ composes to a jointly surjective family. -/
 theorem isLocallySurjective_sigmaDesc_comp_sigma {Z : FppfSheaf B S hS} {J : Type (u + 1)}
     {P : J → FppfSheaf B S hS} (p : ∀ j, P j ⟶ Z)
     (hp : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
-      Sheaf.instHasColimitsOfSize; Sheaf.IsLocallySurjective (Sigma.desc p))
+      Sheaf.instHasColimitsOfSize; Sheaf.IsLocallySurjective (Limits.Sigma.desc p))
     {K : J → Type (u + 1)} {R : (x : Σ j, K j) → FppfSheaf B S hS} (q : ∀ x, R x ⟶ P x.1)
     (hq : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
       Sheaf.instHasColimitsOfSize;
-      ∀ j, Sheaf.IsLocallySurjective (Sigma.desc fun k : K j ↦ q ⟨j, k⟩)) :
+      ∀ j, Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k : K j ↦ q ⟨j, k⟩)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc fun x : Σ j, K j ↦ q x ≫ p x.1) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun x : Σ j, K j ↦ q x ≫ p x.1) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have h1 := Sheaf.isLocallySurjective_sigmaDesc_sigma q hq
-  have hfac : (Sigma.desc fun x : Σ j, K j ↦ q x ≫ Sigma.ι P x.1) ≫ Sigma.desc p =
-      Sigma.desc fun x : Σ j, K j ↦ q x ≫ p x.1 :=
+  have h1 := CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma q hq
+  have hfac : (Limits.Sigma.desc fun x : Σ j, K j ↦ q x ≫ Sigma.ι P x.1) ≫ Limits.Sigma.desc p =
+      Limits.Sigma.desc fun x : Σ j, K j ↦ q x ≫ p x.1 :=
     Sigma.hom_ext _ _ fun x ↦ by simp
   rw [← hfac]
   have := (Sheaf.isLocallySurjective_iff_epi _).1 h1
@@ -125,12 +127,12 @@ theorem exists_cover_pullback_of_isAdicOnEveryAffineEtaleDiagram {X Y U V : Fppf
     {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsLinearTopology R R]
     (hR : IsCountablyAdicStar R) (D' : QuotientSystem B S hS R) (eV : V ≅ formalSpectrum D') :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS) (w : ∀ k, W k ⟶ pullback v (u ≫ f)),
+    ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS) (w : ∀ k, W k ⟶ Limits.pullback v (u ≫ f)),
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (W k)) ∧
       (∀ k, IsRepresentableEtale B S hS (w k ≫ pullback.snd v (u ≫ f) ≫ u)) ∧
       (∀ k, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         ((w k ≫ pullback.snd v (u ≫ f) ≫ u) ≫ f).hom) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have hAw : TopologicalRing.IsWeaklyAdmissible A := hA.1.1
   have hRw : TopologicalRing.IsWeaklyAdmissible R := hR.1.1
@@ -200,12 +202,12 @@ theorem isAdicMorphism_of_isAdicOnEveryAffineEtaleDiagram {X Y : FppfSheaf B S h
   obtain ⟨hXf, I, U, a, hUaff, hUet, hUsurj, hUstar⟩ := hX
   obtain ⟨hYf, J, V, b, hVaff, hVet, hVsurj, hVstar⟩ := hY
   have hcharts : ∀ (i : I) (j : J), ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS)
-      (w : ∀ k, W k ⟶ pullback (b j) (a i ≫ f)),
+      (w : ∀ k, W k ⟶ Limits.pullback (b j) (a i ≫ f)),
       (∀ k, IsAffineFormalAlgebraicSpace B S hS (W k)) ∧
       (∀ k, IsRepresentableEtale B S hS (w k ≫ pullback.snd (b j) (a i ≫ f) ≫ a i)) ∧
       (∀ k, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         ((w k ≫ pullback.snd (b j) (a i ≫ f) ≫ a i) ≫ f).hom) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc w) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc w) := by
     intro i j
     obtain ⟨-, A, _, _, _, _, hApres, hAadic, hAfg⟩ := hUstar i
     obtain ⟨-, R, _, _, _, _, hRpres, hRadic, hRfg⟩ := hVstar j
@@ -220,10 +222,10 @@ theorem isAdicMorphism_of_isAdicOnEveryAffineEtaleDiagram {X Y : FppfSheaf B S h
     (fun x ↦ w x.1 x.2.1 x.2.2 ≫ pullback.snd (b x.2.1) (a x.1 ≫ f) ≫ a x.1)
     ⟨fun x ↦ hWaff _ _ _, fun x ↦ hWet _ _ _, ?_⟩ fun x ↦ hWrep _ _ _
   -- joint surjectivity: two flattenings
-  have hstage : ∀ i, Sheaf.IsLocallySurjective (Sigma.desc fun y : Σ j, K i j ↦
+  have hstage : ∀ i, Sheaf.IsLocallySurjective (Limits.Sigma.desc fun y : Σ j, K i j ↦
       w i y.1 y.2 ≫ pullback.snd (b y.1) (a i ≫ f)) := fun i ↦
     isLocallySurjective_sigmaDesc_comp_sigma B S hS (fun j ↦ pullback.snd (b j) (a i ≫ f))
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (a i ≫ f) b hVsurj)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (a i ≫ f) b hVsurj)
       (fun y : Σ j, K i j ↦ w i y.1 y.2) (fun j ↦ hWsurj i j)
   have h := isLocallySurjective_sigmaDesc_comp_sigma B S hS a hUsurj
     (K := fun i ↦ Σ j, K i j) (R := fun x ↦ W x.1 x.2.1 x.2.2)
@@ -261,3 +263,4 @@ theorem isAdicMorphism_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

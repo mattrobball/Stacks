@@ -47,9 +47,10 @@ of Stacks Tag 0EXH.
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v₁ u₁ v₂ u₂ u
@@ -62,9 +63,9 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- The iterate of a commutation isomorphism `e : F ⋙ G ≅ G ⋙ F'`: the isomorphism
 `G (F^a E) ≅ F'^a (G E)`. -/
 def endoIterCommIso : ∀ (a : ℕ) (E : C),
-    G.obj ((F.endoIter a).obj E) ≅ (F'.endoIter a).obj (G.obj E)
+    G.obj (((Functor.endoIter F a)).obj E) ≅ ((Functor.endoIter F' a)).obj (G.obj E)
   | 0, _ => Iso.refl _
-  | a + 1, E => e.app ((F.endoIter a).obj E) ≪≫ F'.mapIso (endoIterCommIso a E)
+  | a + 1, E => e.app (((Functor.endoIter F a)).obj E) ≪≫ F'.mapIso (endoIterCommIso a E)
 
 /-- The iterated commutation isomorphism at level `0` is the identity. -/
 @[simp]
@@ -74,13 +75,13 @@ lemma endoIterCommIso_zero (E : C) : endoIterCommIso G e 0 E = Iso.refl _ := rfl
 `F'` of the one at level `a`. -/
 lemma endoIterCommIso_succ (a : ℕ) (E : C) :
     endoIterCommIso G e (a + 1) E =
-      e.app ((F.endoIter a).obj E) ≪≫ F'.mapIso (endoIterCommIso G e a E) := rfl
+      e.app (((Functor.endoIter F a)).obj E) ≪≫ F'.mapIso (endoIterCommIso G e a E) := rfl
 
 /-- A morphism between images under `G` of iterates of `F`, conjugated by the iterated
 commutation isomorphisms into a morphism between iterates of `F'`. -/
 def endoConj {E E' : C} {a b : ℕ}
-    (φ : G.obj ((F.endoIter a).obj E) ⟶ G.obj ((F.endoIter b).obj E')) :
-    (F'.endoIter a).obj (G.obj E) ⟶ (F'.endoIter b).obj (G.obj E') :=
+    (φ : G.obj (((Functor.endoIter F a)).obj E) ⟶ G.obj (((Functor.endoIter F b)).obj E')) :
+    ((Functor.endoIter F' a)).obj (G.obj E) ⟶ ((Functor.endoIter F' b)).obj (G.obj E') :=
   (endoIterCommIso G e a E).inv ≫ φ ≫ (endoIterCommIso G e b E').hom
 
 variable {G e}
@@ -97,34 +98,34 @@ lemma endoConj_surjective {E E' : C} {a b : ℕ} :
 
 /-- **Conjugation is compatible with composition.** -/
 lemma endoConj_comp {E E' E'' : C} {a b c : ℕ}
-    (φ : G.obj ((F.endoIter a).obj E) ⟶ G.obj ((F.endoIter b).obj E'))
-    (ψ : G.obj ((F.endoIter b).obj E') ⟶ G.obj ((F.endoIter c).obj E'')) :
+    (φ : G.obj (((Functor.endoIter F a)).obj E) ⟶ G.obj (((Functor.endoIter F b)).obj E'))
+    (ψ : G.obj (((Functor.endoIter F b)).obj E') ⟶ G.obj (((Functor.endoIter F c)).obj E'')) :
     endoConj G e (φ ≫ ψ) = endoConj G e φ ≫ endoConj G e ψ := by
   simp [endoConj]
 
 /-- **Conjugation takes an identity to an identity.** -/
 @[simp]
 lemma endoConj_id {E : C} {a : ℕ} :
-    endoConj G e (𝟙 (G.obj ((F.endoIter a).obj E))) = 𝟙 _ := by
+    endoConj G e (𝟙 (G.obj (((Functor.endoIter F a)).obj E))) = 𝟙 _ := by
   simp [endoConj]
 
 /-- One step of `CategoryTheory.endoConj_map_endoRaise`: conjugating the image of `F.map φ` is
 applying `F'` to the conjugate of the image of `φ`. -/
 lemma endoConj_map_map {E E' : C} {a b : ℕ}
-    (φ : (F.endoIter a).obj E ⟶ (F.endoIter b).obj E') :
+    (φ : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F b)).obj E') :
     endoConj G e (a := a + 1) (b := b + 1) (G.map (F.map φ)) =
       F'.map (endoConj G e (G.map φ)) := by
-  have h : G.map (F.map φ) ≫ e.hom.app ((F.endoIter b).obj E') =
-      e.hom.app ((F.endoIter a).obj E) ≫ F'.map (G.map φ) := e.hom.naturality φ
-  change (F'.map (endoIterCommIso G e a E).inv ≫ e.inv.app ((F.endoIter a).obj E)) ≫
-      G.map (F.map φ) ≫ e.hom.app ((F.endoIter b).obj E') ≫
+  have h : G.map (F.map φ) ≫ e.hom.app (((Functor.endoIter F b)).obj E') =
+      e.hom.app (((Functor.endoIter F a)).obj E) ≫ F'.map (G.map φ) := e.hom.naturality φ
+  change (F'.map (endoIterCommIso G e a E).inv ≫ e.inv.app (((Functor.endoIter F a)).obj E)) ≫
+      G.map (F.map φ) ≫ e.hom.app (((Functor.endoIter F b)).obj E') ≫
         F'.map (endoIterCommIso G e b E').hom = _
   rw [Category.assoc, reassoc_of% h, Iso.inv_hom_id_app_assoc]
   simp only [endoConj, Functor.map_comp]
 
 /-- **Conjugation is compatible with raising.** -/
 lemma endoConj_map_endoRaise {E E' : C} {a b : ℕ}
-    (φ : (F.endoIter a).obj E ⟶ (F.endoIter b).obj E') (j : ℕ) :
+    (φ : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F b)).obj E') (j : ℕ) :
     endoConj G e (G.map (endoRaise φ j)) = endoRaise (endoConj G e (G.map φ)) j := by
   induction j with
   | zero => rfl
@@ -134,7 +135,7 @@ lemma endoConj_map_endoRaise {E E' : C} {a b : ℕ}
 
 /-- **Conjugation is compatible with transport of exponents.** -/
 lemma endoConj_map_endoHomCast {E E' : C} {a b a' b' : ℕ} (ha : a = a') (hb : b = b')
-    (φ : (F.endoIter a).obj E ⟶ (F.endoIter b).obj E') :
+    (φ : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F b)).obj E') :
     endoConj G e (G.map (endoHomCast ha hb φ)) = endoHomCast ha hb (endoConj G e (G.map φ)) := by
   subst ha; subst hb; rfl
 
@@ -161,8 +162,8 @@ lemma HomRep.mapOfComm_rel {A B : EndoColim F} {x y : HomRep A B} (h : HomRep.Re
 /-- Conjugating the image under `G` of a composite presentation `compHom k f l g` gives the
 composite presentation of the conjugated images of `f` and `g`. -/
 lemma HomRep.mapOfComm_compHom {A B W : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (W.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj W.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (W.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj W.obj) :
     endoConj G e (G.map (compHom k f l g)) =
       compHom (A := ⟨G.obj A.obj, A.stage⟩) (B := ⟨G.obj B.obj, B.stage⟩)
         (D := ⟨G.obj W.obj, W.stage⟩) k (endoConj G e (G.map f)) l
@@ -201,7 +202,7 @@ lemma mapOfComm_obj (A : EndoColim F) : (mapOfComm G e).obj A = ⟨G.obj A.obj, 
 /-- **The induced functor acts on a morphism presented at level `k` by conjugating its image under
 `G`, at the same level.** -/
 lemma mapOfComm_map_of {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     (mapOfComm G e).map (Hom.of k f : A ⟶ B) =
       (Hom.of (A := ⟨G.obj A.obj, A.stage⟩) (B := ⟨G.obj B.obj, B.stage⟩) k
         (endoConj G e (G.map f))) := rfl
@@ -211,23 +212,24 @@ end EndoColim
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullback of finite locally free modules along a morphism of schemes. -/
-noncomputable def Scheme.Vect.pullback {X Y : Scheme.{u}} (f : X ⟶ Y) : Y.Vect ⥤ X.Vect :=
-  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f)
+noncomputable def Scheme.Vect.pullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : (Vect Y) ⥤ (Vect X) :=
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ AlgebraicGeometry.Scheme.Modules.pullback f)
     (fun M ↦ SheafOfModules.IsFiniteLocallyFree.pullback_scheme f M.obj M.property)
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
 
 /-- The isomorphism `f^* F_Y^* ≅ F_X^* f^*` of functors on all modules, from the naturality of
 the absolute Frobenius (Stacks Tag 0CC7). -/
 noncomputable def frobeniusModulesPullbackIso :
-    Scheme.Modules.pullback (absoluteFrobenius Y p hY) ⋙ Scheme.Modules.pullback f ≅
-      Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback (absoluteFrobenius X p hX) :=
-  Scheme.Modules.pullbackComp f (absoluteFrobenius Y p hY) ≪≫
-    Scheme.Modules.pullbackCongr (absoluteFrobenius_naturality f p hX hY).symm ≪≫
-      (Scheme.Modules.pullbackComp (absoluteFrobenius X p hX) f).symm
+    AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius Y p hY) ⋙ AlgebraicGeometry.Scheme.Modules.pullback f ≅
+      AlgebraicGeometry.Scheme.Modules.pullback f ⋙ AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX) :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp f (absoluteFrobenius Y p hY) ≪≫
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr (absoluteFrobenius_naturality f p hX hY).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (absoluteFrobenius X p hX) f).symm
 
 /-- **Pullback of finite locally free modules commutes with Frobenius pullback**: the
 isomorphism `f^* F_Y^* ≅ F_X^* f^*` of functors `Vect(Y) ⥤ Vect(X)`. -/
@@ -245,8 +247,9 @@ noncomputable def frobeniusVectPullbackIso :
 morphism `F^{a,*}f^*ℰ ⟶ F^{b,*}f^*𝒢` through the commutation of `f^*` with Frobenius pullback. -/
 noncomputable def frobeniusColimitVectModelPullback :
     frobeniusColimitVectModel Y p hY ⥤ frobeniusColimitVectModel X p hX :=
-  EndoColim.mapOfComm (Scheme.Vect.pullback f) (frobeniusVectPullbackIso f p hX hY)
+  CategoryTheory.EndoColim.mapOfComm (Scheme.Vect.pullback f) (frobeniusVectPullbackIso f p hX hY)
 
 end AlgebraicGeometry
 
 end
+end Stacks

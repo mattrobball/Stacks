@@ -10,6 +10,7 @@ complex has — `units_negOnePow_neg_natCast_smul` states the action of `Int.neg
 `(-1 : ℤ) ^ k`, which is the spelling a graded Leibniz rule carries.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **The `Int.negOnePow (-k)` action of a negated natural number is multiplication by
@@ -25,3 +26,4 @@ public theorem units_negOnePow_neg_natCast_smul {M : Type*} [AddCommGroup M] (k 
   simp
 
 end
+end Stacks

@@ -30,15 +30,17 @@ duality turns that into the cohomology of `K ⊗ᴸ -`
 * `AlgebraicGeometry.Space.CoherentSituation.exists_perfect_derivedCohomology_addEquiv_extGroup`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,26 +51,26 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 section Chart
 
-variable {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **The ring of an object of `Coh_{X/Y}` over a chart.** For an object `x` whose test scheme is
 `Spec A` (as the object `Deformation.Artin.algebraOver` of the site), the identification of `A`
 with the ring of global functions of the test scheme. -/
 def chartRingEquiv (x : CoherentObject D)
     (hx : x.T.left = Deformation.Artin.algebraOver A B S hS toS hA) : A ≃+* D.baseRing x :=
-  ((Scheme.ΓSpecIso (CommRingCat.of A)).symm ≪≫
-    Scheme.Γ.mapIso
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm ≪≫
+    AlgebraicGeometry.Scheme.Γ.mapIso
       (eqToIso (congrArg (BigFppfOver.toScheme B S hS).obj hx)).op).commRingCatIsoToRingEquiv
 
 /-- The test scheme of an object of `Coh_{X/Y}` over a chart is affine. -/
 theorem isAffine_of_chart (x : CoherentObject D)
     (hx : x.T.left = Deformation.Artin.algebraOver A B S hS toS hA) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left) := by
   rw [hx]
-  exact inferInstanceAs (IsAffine (Spec (.of A)))
+  exact inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
 
 /-- The ring of global functions of the test scheme of an object of `Coh_{X/Y}` over a chart with
 Noetherian ring is Noetherian. -/
@@ -79,7 +81,7 @@ theorem isNoetherianRing_of_chart [IsNoetherianRing A] (x : CoherentObject D)
 
 end Chart
 
-variable (x : CoherentObject D) [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+variable (x : CoherentObject D) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
 variable {A : Type u} [CommRing A] (e : A ≃+* D.baseRing x)
 
 /-- An `A`-module, read as a module over the ring of global functions of the test scheme. -/
@@ -308,3 +310,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

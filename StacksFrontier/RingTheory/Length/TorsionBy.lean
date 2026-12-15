@@ -32,11 +32,13 @@ hypothesis: lengths are valued in `ℕ∞`, as in `Module.length_eq_add_of_exact
 * [Stacks Project, Tag 0AXJ](https://stacks.math.columbia.edu/tag/0AXJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M] [Module R M]
 
@@ -114,3 +116,4 @@ theorem length_torsionBy_le_of_dvd_pow {a c : R} {n : ℕ} (h : a ∣ c ^ n) :
 end Module
 
 end
+end Stacks

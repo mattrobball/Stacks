@@ -55,17 +55,19 @@ is carried by `MvPolynomial.exists_away_irreducible_map`.
 * [Stacks Project, Tag 0557](https://stacks.math.columbia.edu/tag/0557)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 open scoped TensorProduct
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An ideal spanned by the image of `P` in `K[xᵢ]` is also spanned by its image through `A'`. -/
 private theorem eq_span_map_map_of_eq_span_map {A K : Type*} [CommRing A] [CommRing K]
@@ -86,12 +88,12 @@ and `MvPolynomial (Fin n) R` still lies in the universe of `R`. -/
 theorem geometricallyIrreducible_specMap_mvPolynomialQuotient_fin {R : Type u} [CommRing R]
     {ι : Type} (P : MvPolynomial ι R)
     (hP : ∀ (κ : Type u) [Field κ] (φ : R →+* κ), Irreducible (P.map φ)) :
-    GeometricallyIrreducible (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R (MvPolynomial ι R ⧸ Ideal.span {P})))) := by
-  refine ⟨geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun κ _ _ ↦ ?_⟩
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms.mpr fun κ _ _ ↦ ?_⟩
   have : IsDomain ((MvPolynomial ι R ⧸ Ideal.span {P}) ⊗[R] κ) :=
     MvPolynomial.isDomain_quotientSpan_tensor R ι P (hP κ (algebraMap R κ))
-  exact (pullbackSpecIso R (MvPolynomial ι R ⧸ Ideal.span {P}) κ).hom.homeomorph
+  exact (AlgebraicGeometry.pullbackSpecIso R (MvPolynomial ι R ⧸ Ideal.span {P}) κ).hom.homeomorph
     |>.irreducibleSpace_iff.mpr inferInstance
 
 /-- **The affine model of Stacks Tag 0559 over a domain base.** Let `A'` be a domain with
@@ -110,7 +112,7 @@ theorem specModel_of_monic {A : Type u} [CommRing A] [IsDomain A] {K : Type u} [
     [CommRing A'] [IsDomain A'] [Algebra A A'] [Algebra A' K] [IsScalarTower A A' K]
     [IsFractionRing A' K] {n : ℕ} (v : Fin (n + 1) → L)
     (hv : IntermediateField.adjoin K (Set.range v) = ⊤)
-    {P : MvPolynomial (Fin (n + 1)) A} (hmonic : (finLastEquiv A n P).Monic)
+    {P : MvPolynomial (Fin (n + 1)) A} (hmonic : (Stacks.MvPolynomial.finLastEquiv A n P).Monic)
     (hker : RingHom.ker (aeval v : MvPolynomial (Fin (n + 1)) K →ₐ[K] L).toRingHom =
       Ideal.span {P.map (algebraMap A K)})
     (hirr : ∀ (κ : Type u) [Field κ] (φ : A' →+* κ),
@@ -118,9 +120,9 @@ theorem specModel_of_monic {A : Type u} [CommRing A] [IsDomain A] {K : Type u} [
     IsDomain (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')}) ∧
       Function.Injective (algebraMap A'
         (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')})) ∧
-      LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap A'
+      AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A'
         (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')})))) ∧
-      GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap A'
+      AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A'
         (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')})))) ∧
       ∀ ψ : (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')}) →+* L,
         ψ.comp (Ideal.Quotient.mk (Ideal.span {P.map (algebraMap A A')})) =
@@ -130,7 +132,7 @@ theorem specModel_of_monic {A : Type u} [CommRing A] [IsDomain A] {K : Type u} [
           IsFractionRing
             (MvPolynomial (Fin (n + 1)) A' ⧸ Ideal.span {P.map (algebraMap A A')}) L := by
   -- Monicity and the kernel over `K` survive the base change to `A'`.
-  have hmonic' : (finLastEquiv A' n (P.map (algebraMap A A'))).Monic := by
+  have hmonic' : (Stacks.MvPolynomial.finLastEquiv A' n (P.map (algebraMap A A'))).Monic := by
     rw [MvPolynomial.map_finLastEquiv]
     exact hmonic.map _
   have hker' := eq_span_map_map_of_eq_span_map A' hker
@@ -164,6 +166,7 @@ theorem specModel_of_monic {A : Type u} [CommRing A] [IsDomain A] {K : Type u} [
 end AlgebraicGeometry
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The monic integral model of Stacks Tag 0559, with the shrinking element.** Let `A` be a
 domain with fraction field `K`, let `L` be a finitely generated field extension of `K` which is
@@ -183,7 +186,7 @@ theorem exists_away_monic_model_of_isDomain_tensor (A : Type u) [CommRing A] [Is
     ∃ (a : A) (n : ℕ) (v : Fin (n + 1) → L) (P : MvPolynomial (Fin (n + 1)) A),
       a ≠ 0 ∧
       IntermediateField.adjoin K (Set.range v) = ⊤ ∧
-      (finLastEquiv A n P).Monic ∧
+      (Stacks.MvPolynomial.finLastEquiv A n P).Monic ∧
       RingHom.ker (aeval v : MvPolynomial (Fin (n + 1)) K →ₐ[K] L).toRingHom =
           Ideal.span {P.map (algebraMap A K)} ∧
       ∀ (κ : Type u) [Field κ] (φ : Localization.Away a →+* κ),
@@ -198,6 +201,7 @@ theorem exists_away_monic_model_of_isDomain_tensor (A : Type u) [CommRing A] [Is
 end Algebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine model of Stacks Tag 0559 over a principal open of the base.** Let `A` be a
 domain with fraction field `K`, let `L` be a finitely generated field extension of `K` which is
@@ -226,9 +230,9 @@ theorem exists_away_specModel (A : Type u) [CommRing A] [IsDomain A] (K : Type u
       IsDomain (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P}) ∧
       Function.Injective (algebraMap (Localization.Away a)
         (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P})) ∧
-      LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away a)
+      AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away a)
         (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P})))) ∧
-      GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away a)
+      AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away a)
         (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P})))) ∧
       ∀ ψ : (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P}) →+* L,
         ψ.comp (Ideal.Quotient.mk (Ideal.span {P})) =
@@ -259,3 +263,4 @@ theorem exists_away_specModel (A : Type u) [CommRing A] [IsDomain A] (K : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

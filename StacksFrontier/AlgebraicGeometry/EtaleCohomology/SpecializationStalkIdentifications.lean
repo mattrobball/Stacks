@@ -84,7 +84,7 @@ variable {X T : Scheme.{u}} (g : T ⟶ X) {Ω : Type u} [Field Ω] [IsSepClosed 
 neighbourhood `(W₀, v₀)` of a geometric point `σ` of `T` is initial among the étale
 neighbourhoods of `σ`, then the filtered colimit computing the stalk at `σ` is attained at
 `(W₀, v₀)`, so the germ map there is invertible. -/
-theorem isIso_toPresheafFiber_of_isInitial (W₀ : T.Etale)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_toPresheafFiber_of_isInitial (W₀ : T.Etale)
     (v₀ : (Scheme.pointSmallEtale σ).fiber.obj W₀)
     (hinit : IsInitial (show (Scheme.pointSmallEtale σ).fiber.Elements from
       (Scheme.pointSmallEtale σ).fiber.elementsMk W₀ v₀))
@@ -97,7 +97,7 @@ theorem isIso_toPresheafFiber_of_isInitial (W₀ : T.Etale)
 étale site of `T` to its stalk at a geometric point `σ` of `T`: read a global section as a
 section over the identity object of the small étale site, which is terminal, and take its germ at
 `σ` along a chosen lift `eσ` of `σ` to that object. -/
-def smallEtaleGlobalSectionsToStalkAb
+def _root_.Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb
     (eσ : (Scheme.pointSmallEtale σ).fiber.obj (Scheme.Etale.mk (𝟙 T))) :
     Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1} ⟶ smallEtaleStalkAb σ :=
   (Sheaf.ΓNatIsoSheafSections (smallEtaleTopology T) Ab.{u + 1} (isTerminalEtaleMkId T)).hom ≫
@@ -106,10 +106,10 @@ def smallEtaleGlobalSectionsToStalkAb
 
 /-- On each sheaf, the comparison from global sections to the stalk at `σ` is the identification
 of global sections with sections over the identity object, followed by the germ map there. -/
-theorem smallEtaleGlobalSectionsToStalkAb_app
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb_app
     (eσ : (Scheme.pointSmallEtale σ).fiber.obj (Scheme.Etale.mk (𝟙 T)))
     (G : Sheaf (smallEtaleTopology T) Ab.{u + 1}) :
-    (smallEtaleGlobalSectionsToStalkAb σ eσ).app G =
+    (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ).app G =
       (Sheaf.ΓNatIsoSheafSections (smallEtaleTopology T) Ab.{u + 1}
           (isTerminalEtaleMkId T)).hom.app G ≫
         (Scheme.pointSmallEtale σ).toPresheafFiber (Scheme.Etale.mk (𝟙 T)) eσ G.obj :=
@@ -119,15 +119,15 @@ theorem smallEtaleGlobalSectionsToStalkAb_app
 identity object.** If the identity object of the small étale site of `T`, with a chosen lift `eσ`
 of a geometric point `σ`, is an initial étale neighbourhood of `σ`, then the comparison
 `Γ(T, G) ⟶ G_σ` is an isomorphism, naturally in the abelian sheaf `G`. -/
-theorem isIso_smallEtaleGlobalSectionsToStalkAb
+theorem _root_.Stacks.AlgebraicGeometry.isIso_smallEtaleGlobalSectionsToStalkAb
     (eσ : (Scheme.pointSmallEtale σ).fiber.obj (Scheme.Etale.mk (𝟙 T)))
     (hinit : IsInitial (show (Scheme.pointSmallEtale σ).fiber.Elements from
       (Scheme.pointSmallEtale σ).fiber.elementsMk (Scheme.Etale.mk (𝟙 T)) eσ)) :
-    IsIso (smallEtaleGlobalSectionsToStalkAb σ eσ) := by
+    IsIso (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ) := by
   have happ : ∀ G : Sheaf (smallEtaleTopology T) Ab.{u + 1},
-      IsIso ((smallEtaleGlobalSectionsToStalkAb σ eσ).app G) := by
+      IsIso ((Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ).app G) := by
     intro G
-    have := isIso_toPresheafFiber_of_isInitial σ (Scheme.Etale.mk (𝟙 T)) eσ hinit G.obj
+    have := Stacks.AlgebraicGeometry.isIso_toPresheafFiber_of_isInitial σ (Scheme.Etale.mk (𝟙 T)) eσ hinit G.obj
     change IsIso ((Sheaf.ΓNatIsoSheafSections (smallEtaleTopology T) Ab.{u + 1}
         (isTerminalEtaleMkId T)).hom.app G ≫
       (Scheme.pointSmallEtale σ).toPresheafFiber (Scheme.Etale.mk (𝟙 T)) eσ G.obj)
@@ -137,7 +137,7 @@ theorem isIso_smallEtaleGlobalSectionsToStalkAb
 /-- Two lifts of a geometric point `σ` of `T` to the base change along `g : T ⟶ X` of an étale
 object `W` of `X` agree as soon as their projections to `W` agree: the other projection is the
 structure morphism of the base change, which every lift respects. -/
-theorem pointSmallEtaleBaseChangeFiber_ext (W : X.Etale)
+theorem _root_.Stacks.AlgebraicGeometry.pointSmallEtaleBaseChangeFiber_ext (W : X.Etale)
     {a b : (Scheme.pointSmallEtale σ).fiber.obj
       ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)}
     (h : a.left ≫ pullback.fst W.hom g = b.left ≫ pullback.fst W.hom g) : a = b := by
@@ -149,7 +149,7 @@ theorem pointSmallEtaleBaseChangeFiber_ext (W : X.Etale)
 the inverse image on `T`, followed by the germ at `σ` of that global section, is the unit of the
 inverse-image/direct-image adjunction followed by the germ at the lift of `σ` to the base change
 `W ×_X T` determined by the chosen lift of `σ ≫ g`. -/
-theorem smallEtaleSectionsPullbackAb_comp_toPresheafFiber
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSectionsPullbackAb_comp_toPresheafFiber
     (eσ : (Scheme.pointSmallEtale σ).fiber.obj (Scheme.Etale.mk (𝟙 T))) (heσ : eσ.left = σ)
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
     (v : (Scheme.pointSmallEtale (σ ≫ g)).fiber.obj W)
@@ -178,7 +178,7 @@ theorem smallEtaleSectionsPullbackAb_comp_toPresheafFiber
       (Stacks.EtaleCohomology.smallEtaleBaseChangeLift g W r hr) eσ
       ((smallEtalePullbackAb g).obj F).obj) ?_
     congr 1
-    refine pointSmallEtaleBaseChangeFiber_ext g σ W ?_
+    refine Stacks.AlgebraicGeometry.pointSmallEtaleBaseChangeFiber_ext g σ W ?_
     have hleft : ((Scheme.pointSmallEtale σ).fiber.map
         (Stacks.EtaleCohomology.smallEtaleBaseChangeLift g W r hr) eσ).left =
         eσ.left ≫ (Stacks.EtaleCohomology.smallEtaleBaseChangeLift g W r hr).left := rfl
@@ -206,7 +206,7 @@ Suppose moreover that each étale neighbourhood `(W, v)` of `x` receives a morph
 `A : F_x ⟶ Γ(T, g⁻¹F)`
 
 which restricts the germ at `x` of a section over `(W, v)` along `ρ W v` is an isomorphism. -/
-theorem isIso_stalkToSectionsAb_of_isInitial
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stalkToSectionsAb_of_isInitial
     (eσ : (Scheme.pointSmallEtale σ).fiber.obj (Scheme.Etale.mk (𝟙 T))) (heσ : eσ.left = σ)
     (hinit : IsInitial (show (Scheme.pointSmallEtale σ).fiber.Elements from
       (Scheme.pointSmallEtale σ).fiber.elementsMk (Scheme.Etale.mk (𝟙 T)) eσ))
@@ -224,26 +224,26 @@ theorem isIso_stalkToSectionsAb_of_isInitial
     IsIso A := by
   subst hx
   have key : A ≫ Functor.whiskerLeft (smallEtalePullbackAb g)
-      (smallEtaleGlobalSectionsToStalkAb σ eσ) =
+      (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ) =
       (Stacks.EtaleCohomology.smallEtaleStalkPullbackAbIso g σ).inv := by
     ext F : 2
-    refine smallEtaleStalkAb_hom_ext (σ ≫ g) F fun W v => ?_
+    refine Stacks.AlgebraicGeometry.smallEtaleStalkAb_hom_ext (σ ≫ g) F fun W v => ?_
     exact (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun z => z ≫ (smallEtaleGlobalSectionsToStalkAb σ eσ).app
+      ((congrArg (fun z => z ≫ (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ).app
             ((smallEtalePullbackAb g).obj F)) (hA F W v)).trans
-        ((smallEtaleSectionsPullbackAb_comp_toPresheafFiber g σ eσ heσ F W v (ρ W v)
+        ((Stacks.AlgebraicGeometry.smallEtaleSectionsPullbackAb_comp_toPresheafFiber g σ eσ heσ F W v (ρ W v)
               (hρ W v) (hσρ W v)).trans
           (Stacks.EtaleCohomology.toPresheafFiber_comp_smallEtaleStalkPullbackAbIso_inv
             g σ F W v).symm))
-  have := isIso_smallEtaleGlobalSectionsToStalkAb σ eσ hinit
+  have := Stacks.AlgebraicGeometry.isIso_smallEtaleGlobalSectionsToStalkAb σ eσ hinit
   have : IsIso (Functor.whiskerLeft (smallEtalePullbackAb g)
-      (smallEtaleGlobalSectionsToStalkAb σ eσ)) :=
+      (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ)) :=
     NatIso.isIso_of_isIso_app _
   have : IsIso (A ≫ Functor.whiskerLeft (smallEtalePullbackAb g)
-      (smallEtaleGlobalSectionsToStalkAb σ eσ)) := by
+      (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ)) := by
     rw [key]; infer_instance
   exact IsIso.of_isIso_comp_right A (Functor.whiskerLeft (smallEtalePullbackAb g)
-    (smallEtaleGlobalSectionsToStalkAb σ eσ))
+    (Stacks.AlgebraicGeometry.smallEtaleGlobalSectionsToStalkAb σ eσ))
 
 end InitialNeighborhood
 
@@ -256,29 +256,29 @@ variable {X : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.
 /-- **Stacks 03Q1: the stalk at a geometric point is the sections of the inverse image there.**
 The canonical map `F_x ⟶ Γ(x, x⁻¹F)` of `AlgebraicGeometry.geometricStalkToPullbackSectionsAb`
 is an isomorphism. -/
-theorem isIso_geometricStalkToPullbackSectionsAb :
-    IsIso (geometricStalkToPullbackSectionsAb x) :=
-  isIso_stalkToSectionsAb_of_isInitial x (𝟙 (Spec (.of Ω)))
+theorem _root_.Stacks.AlgebraicGeometry.isIso_geometricStalkToPullbackSectionsAb :
+    IsIso (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x) :=
+  Stacks.AlgebraicGeometry.isIso_stalkToSectionsAb_of_isInitial x (𝟙 (Spec (.of Ω)))
     (Stacks.EtaleCohomology.pointSmallEtaleIdElement Ω) rfl
     (Stacks.EtaleCohomology.isInitialPointSmallEtaleIdElement Ω) (Category.id_comp x)
-    (geometricStalkToPullbackSectionsAb x) (fun _ v => v.left)
+    (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x) (fun _ v => v.left)
     (fun _ v => CategoryTheory.Over.w v) (fun _ v => Category.id_comp v.left)
-    (fun F W v => geometricStalkToPullbackSectionsAb_toPresheafFiber x F W v)
+    (fun F W v => Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb_toPresheafFiber x F W v)
 
 /-- **The second identification displayed in Stacks 0GJ3**, `F_x = Γ(x, x⁻¹F)`: the stalk of an
 abelian étale sheaf at a geometric point `x` of `X` is the group of global sections of its inverse
 image on the spectrum of the residue field of `x`, naturally in the sheaf. The isomorphism is the
 canonical map `AlgebraicGeometry.geometricStalkToPullbackSectionsAb`, which Stacks 03Q1 asserts
 to be invertible. -/
-def geometricStalkPullbackSectionsAbIso :
+def _root_.Stacks.AlgebraicGeometry.geometricStalkPullbackSectionsAbIso :
     smallEtaleStalkAb x ≅
       smallEtalePullbackAb x ⋙ Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) Ab.{u + 1} :=
-  letI := isIso_geometricStalkToPullbackSectionsAb x
-  asIso (geometricStalkToPullbackSectionsAb x)
+  letI := Stacks.AlgebraicGeometry.isIso_geometricStalkToPullbackSectionsAb x
+  asIso (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x)
 
 /-- The identification `F_x = Γ(x, x⁻¹F)` is the canonical map, on the nose. -/
-theorem geometricStalkPullbackSectionsAbIso_hom :
-    (geometricStalkPullbackSectionsAbIso x).hom = geometricStalkToPullbackSectionsAb x :=
+theorem _root_.Stacks.AlgebraicGeometry.geometricStalkPullbackSectionsAbIso_hom :
+    (Stacks.AlgebraicGeometry.geometricStalkPullbackSectionsAbIso x).hom = Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x :=
   rfl
 
 end PullbackSectionsIso
@@ -287,33 +287,33 @@ end PullbackSectionsIso
 
 section SpecializationIso
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : Stacks.AlgebraicGeometry.GeometricPoint S)
+  (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- **Stacks 03Q9 at the identity morphism of `S`.** The canonical map
 `F_s ⟶ Γ(Spec(𝒪^{sh}_{S,s}), p⁻¹F)` of `AlgebraicGeometry.etaleStalkToSectionsAb`, taken at the
 identity morphism of the strict henselization, is an isomorphism. -/
 @[sga "4 VIII 4.8" "special case"]
-theorem isIso_etaleStalkToSectionsAb_id :
-    IsIso (etaleStalkToSectionsAb B S hS s (𝟙 (strictHenselization B S hS s))) :=
-  isIso_stalkToSectionsAb_of_isInitial
-    (𝟙 (strictHenselization B S hS s) ≫ strictHenselizationToBase B S hS s)
-    (geometricPointToStrictHenselization B S hS s)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_etaleStalkToSectionsAb_id :
+    IsIso (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B S hS s (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s))) :=
+  Stacks.AlgebraicGeometry.isIso_stalkToSectionsAb_of_isInitial
+    (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)
+    (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
     (Stacks.EtaleCohomology.pointSmallEtaleClosedPointElement
-      (geometricPointToStrictHenselization B S hS s)) rfl
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)) rfl
     (Stacks.EtaleCohomology.isInitialPointSmallEtaleClosedPointElement
-      (geometricPointToStrictHenselization B S hS s)
-      (geometricPointToStrictHenselization_base_default B S hS s))
-    (by rw [Category.id_comp]; exact geometricPointToStrictHenselization_comp B S hS s)
-    (etaleStalkToSectionsAb B S hS s (𝟙 (strictHenselization B S hS s)))
-    (fun W v => 𝟙 (strictHenselization B S hS s) ≫
-      strictHenselizationNeighborhoodLift B S hS s W v)
-    (fun W v => by rw [Category.assoc, strictHenselizationNeighborhoodLift_comp])
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
+      (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s))
+    (by rw [Category.id_comp]; exact Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS s)
+    (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B S hS s (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s)))
+    (fun W v => 𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s) ≫
+      Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s W v)
+    (fun W v => by rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp])
     (fun W v => by
       rw [Category.id_comp]
-      exact geometricPointToStrictHenselization_comp_neighborhoodLift B S hS s W v)
-    (fun F W v => etaleStalkToSectionsAb_toPresheafFiber B S hS s
-      (𝟙 (strictHenselization B S hS s)) F W v)
+      exact Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift B S hS s W v)
+    (fun F W v => Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B S hS s
+      (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s)) F W v)
 
 /-- **The first identification displayed in Stacks 0GJ3**, `F_s = Γ(Spec(𝒪^{sh}_{S,s}), p⁻¹F)`:
 the stalk of an abelian étale sheaf at a geometric point `s` of `S` is the group of global
@@ -321,18 +321,18 @@ sections of its inverse image on the strict henselization at `s`, naturally in t
 isomorphism is the canonical map `AlgebraicGeometry.etaleStalkToSectionsAb` at the identity
 morphism of the strict henselization, which is Stacks 03Q9 applied to `id_S : S ⟶ S` in degree
 zero. -/
-def etaleStalkSectionsAbIso :
+def _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsAbIso :
     smallEtaleStalkAb s.hom ≅
       smallEtalePullbackAb
-          (𝟙 (strictHenselization B S hS s) ≫ strictHenselizationToBase B S hS s) ⋙
-        Sheaf.Γ (smallEtaleTopology (strictHenselization B S hS s)) Ab.{u + 1} :=
-  letI := isIso_etaleStalkToSectionsAb_id B S hS s
-  asIso (etaleStalkToSectionsAb B S hS s (𝟙 (strictHenselization B S hS s)))
+          (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s) ⋙
+        Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.strictHenselization B S hS s)) Ab.{u + 1} :=
+  letI := Stacks.AlgebraicGeometry.isIso_etaleStalkToSectionsAb_id B S hS s
+  asIso (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B S hS s (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s)))
 
 /-- The identification `F_s = Γ(Spec(𝒪^{sh}_{S,s}), p⁻¹F)` is the canonical map, on the nose. -/
-theorem etaleStalkSectionsAbIso_hom :
-    (etaleStalkSectionsAbIso B S hS s).hom =
-      etaleStalkToSectionsAb B S hS s (𝟙 (strictHenselization B S hS s)) :=
+theorem _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsAbIso_hom :
+    (Stacks.AlgebraicGeometry.etaleStalkSectionsAbIso B S hS s).hom =
+      Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B S hS s (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s)) :=
   rfl
 
 /-- Let `S` be a scheme, `s` a geometric point of `S`, `p : Spec(𝒪^{sh}_{S,s}) ⟶ S` the
@@ -353,20 +353,20 @@ Here `F` is an abelian sheaf, the first identification is
 `Stacks.EtaleCohomology.smallEtaleSectionsRestrictionAb`. The same statement for every sheaf of
 sets on the small étale site of `S`, which is the setting of Section 0GJ2 and of Tag 0GJ3, is
 `AlgebraicGeometry.smallEtaleSpecializationStalkSet_eq_sectionsRestrictionSet`. -/
-theorem smallEtaleSpecializationStalkAb_eq_sectionsRestrictionAb :
-    smallEtaleSpecializationStalkAb B S hS s t =
-      (etaleStalkSectionsAbIso B S hS s).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb_eq_sectionsRestrictionAb :
+    Stacks.AlgebraicGeometry.smallEtaleSpecializationStalkAb B S hS s t =
+      (Stacks.AlgebraicGeometry.etaleStalkSectionsAbIso B S hS s).hom ≫
         smallEtaleSectionsRestrictionAb
-            (𝟙 (strictHenselization B S hS s) ≫ strictHenselizationToBase B S hS s) t.hom
-            (t.hom ≫ strictHenselizationToBase B S hS s)
-            ((Category.assoc t.hom (𝟙 (strictHenselization B S hS s))
-                (strictHenselizationToBase B S hS s)).symm.trans
-              (congrArg (fun y : t.source ⟶ strictHenselization B S hS s =>
-                y ≫ strictHenselizationToBase B S hS s) (Category.comp_id t.hom))) ≫
-          (geometricStalkPullbackSectionsAbIso
-            (t.hom ≫ strictHenselizationToBase B S hS s)).inv :=
+            (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s) t.hom
+            (t.hom ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)
+            ((Category.assoc t.hom (𝟙 (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
+                (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)).symm.trans
+              (congrArg (fun y : t.source ⟶ Stacks.AlgebraicGeometry.strictHenselization B S hS s =>
+                y ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s) (Category.comp_id t.hom))) ≫
+          (Stacks.AlgebraicGeometry.geometricStalkPullbackSectionsAbIso
+            (t.hom ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)).inv :=
   ((Iso.eq_comp_inv _).mpr
-      (etaleStalkToSectionsAb_id_comp_sectionsRestrictionAb B S hS s t).symm).trans
+      (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_id_comp_sectionsRestrictionAb B S hS s t).symm).trans
     (Category.assoc _ _ _)
 
 end SpecializationIso

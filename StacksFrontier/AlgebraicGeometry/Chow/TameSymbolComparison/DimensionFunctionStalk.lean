@@ -37,7 +37,7 @@ namespace Stacks.Chow
 
 attribute [local instance] isIntegral_integralComponentAt
 
-variable {X : Scheme.{u}} (δ : DimensionFunction X) (x : X)
+variable {X : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction X) (x : X)
 
 /-- The generic point of `closure {x}`, read in `X`, is `x`. -/
 theorem subschemeι_genericPoint_integralComponentAt :
@@ -52,7 +52,7 @@ theorem specializes_pointClosure_iff (a b : (integralComponentAt x).subscheme) :
 /-- A cover in the specialization order of `closure {x}` is an immediate specialization in `X`. -/
 theorem isImmediateSpecialization_of_covBy {a b : (integralComponentAt x).subscheme}
     (h : a ⋖ b) :
-    IsImmediateSpecialization ((integralComponentAt x).subschemeι b)
+    TopologicalSpace.IsImmediateSpecialization ((integralComponentAt x).subschemeι b)
       ((integralComponentAt x).subschemeι a) := by
   set ι := (integralComponentAt x).subschemeι
   refine ⟨(specializes_pointClosure_iff x b a).mp (Scheme.le_iff_specializes.mp h.1.le),

@@ -98,19 +98,21 @@ big fppf site contain a terminal scheme.
 * [Stacks Project, Tag 03KL](https://stacks.math.columbia.edu/tag/03KL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y Y' : AlgebraicSpaces B S hS}
 
 /-! ### The source `g^*R^if_*𝓕` -/
@@ -122,9 +124,9 @@ theorem isQuasicoherentOnSite_modulePullback_obj_rightDerived_modulePushforward_
     [HasInjectiveResolutions (Modules.{u, u} B S hS X.obj X.property)]
     (f : X ⟶ Y) (g : Y' ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (i : ℕ)
-    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : 𝓕.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS g).obj
-      (((modulePushforward B S hS f).rightDerived i).obj 𝓕)).IsQuasicoherentOnSite := by
+    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj
+      (((modulePushforward B S hS f).rightDerived i).obj 𝓕))) := by
   have := h𝓕
   exact isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g _
     (isQuasicoherentOnSite_rightDerived_modulePushforward' B S hS f hfqc hfqs 𝓕 i)
@@ -137,9 +139,9 @@ theorem isQuasicoherentOnSite_higherDirectImageBaseChangeSource_obj
     [HasInjectiveResolutions (Modules.{u, u} B S hS X.obj X.property)]
     (f : X ⟶ Y) (g : Y' ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (i : ℕ)
-    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : 𝓕.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived i ⋙ modulePullback B S hS g).obj
-      𝓕).IsQuasicoherentOnSite :=
+    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived i ⋙ modulePullback B S hS g).obj
+      𝓕)) :=
   isQuasicoherentOnSite_modulePullback_obj_rightDerived_modulePushforward_obj f g hfqc hfqs i 𝓕 h𝓕
 
 /-! ### The target `R^if'_*((g')^*𝓕)` -/
@@ -151,9 +153,9 @@ theorem isQuasicoherentOnSite_rightDerived_modulePushforward_obj_modulePullback_
     [HasInjectiveResolutions (Modules.{u, u} B S hS X'.obj X'.property)]
     (f' : X' ⟶ Y') (g' : X' ⟶ X) (hf'qc : IsQuasiCompact B S hS f'.hom)
     (hf'qs : IsQuasiSeparated B S hS f'.hom) (i : ℕ)
-    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : 𝓕.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f').rightDerived i).obj
-      ((modulePullback B S hS g').obj 𝓕)).IsQuasicoherentOnSite := by
+    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f').rightDerived i).obj
+      ((modulePullback B S hS g').obj 𝓕))) := by
   have := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' 𝓕 h𝓕
   exact isQuasicoherentOnSite_rightDerived_modulePushforward' B S hS f' hf'qc hf'qs _ i
 
@@ -165,9 +167,9 @@ theorem isQuasicoherentOnSite_higherDirectImageBaseChangeTarget_obj
     [HasInjectiveResolutions (Modules.{u, u} B S hS X'.obj X'.property)]
     (f' : X' ⟶ Y') (g' : X' ⟶ X) (hf'qc : IsQuasiCompact B S hS f'.hom)
     (hf'qs : IsQuasiSeparated B S hS f'.hom) (i : ℕ)
-    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : 𝓕.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS g' ⋙ (modulePushforward B S hS f').rightDerived i).obj
-      𝓕).IsQuasicoherentOnSite :=
+    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g' ⋙ (modulePushforward B S hS f').rightDerived i).obj
+      𝓕)) :=
   isQuasicoherentOnSite_rightDerived_modulePushforward_obj_modulePullback_obj f' g' hf'qc hf'qs i 𝓕
     h𝓕
 
@@ -180,9 +182,9 @@ theorem isQuasicoherentOnSite_higherDirectImageBaseChangeTarget_obj_of_isPullbac
     [HasInjectiveResolutions (Modules.{u, u} B S hS X'.obj X'.property)]
     {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom) (i : ℕ)
-    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : 𝓕.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS g' ⋙ (modulePushforward B S hS f').rightDerived i).obj
-      𝓕).IsQuasicoherentOnSite :=
+    (𝓕 : Modules.{u, u} B S hS X.obj X.property) (h𝓕 : (SheafOfModules.IsQuasicoherentOnSite 𝓕)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g' ⋙ (modulePushforward B S hS f').rightDerived i).obj
+      𝓕)) :=
   isQuasicoherentOnSite_higherDirectImageBaseChangeTarget_obj f' g'
     (isQuasiCompact_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hfqc)
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -193,3 +195,4 @@ theorem isQuasicoherentOnSite_higherDirectImageBaseChangeTarget_obj_of_isPullbac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

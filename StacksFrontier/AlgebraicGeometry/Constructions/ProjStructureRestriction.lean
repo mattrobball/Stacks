@@ -49,9 +49,11 @@ the open immersions of `D₊(f)` into `Proj 𝒜`. The middle column of the sour
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace ProjectiveSpectrum
+open scoped _root_.ProjectiveSpectrum
 
 variable {S σ : Type*} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒰 : ℕ → σ) [GradedRing 𝒰]
@@ -194,3 +196,4 @@ public theorem opensRange_awayι_le (f g : S) (d e : ℕ)
   rwa [AlgebraicGeometry.Proj.opensRange_awayι, AlgebraicGeometry.Proj.opensRange_awayι]
 
 end ProjectiveSpectrum
+end Stacks

@@ -236,7 +236,7 @@ The proof is the source's diagram chase
 (`rTensor_subtype_injective_of_injective_lTensor_mapQ`) feeding the square-zero case of
 Algebra 10.99.8 (`flat_of_sq_zero_local_criterion`). Only the value of the universal injectivity
 hypothesis at the test module `↥J` is used, which is the source's `N/JN ⊗ J → M/JM ⊗ J`. -/
-theorem flat_of_sqZero_of_universallyInjective_mapQ
+theorem _root_.Stacks.AlgebraicGeometry.flat_of_sqZero_of_universallyInjective_mapQ
     {S : Type u} [CommRing S] {M : Type v} [AddCommGroup M] [Module S M] [Module.Flat S M]
     {N : Type w} [AddCommGroup N] [Module S N]
     (J : Ideal S) (hJ : J ^ 2 = ⊥) (u : N →ₗ[S] M)
@@ -245,7 +245,7 @@ theorem flat_of_sqZero_of_universallyInjective_mapQ
       (LinearMap.rTensor Q (Submodule.mapQ (J • (⊤ : Submodule S N))
         (J • (⊤ : Submodule S M)) u (Submodule.smul_top_le_comap_smul_top J u)))) :
     Module.Flat S N := by
-  refine flat_of_sq_zero_local_criterion J hJ hquot ?_
+  refine Stacks.flat_of_sq_zero_local_criterion J hJ hquot ?_
   have hgoal : (TensorProduct.lift ((LinearMap.lsmul S N).comp J.subtype))
       = (TensorProduct.lid S N).toLinearMap.comp (LinearMap.rTensor N J.subtype) := by
     apply TensorProduct.ext'
@@ -260,16 +260,16 @@ theorem flat_of_sqZero_of_universallyInjective_mapQ
 of the proof of Stacks 0AT3 produces.** The predicate is `UniversallyInjectivePoly`, which is
 what `AlgebraicGeometry.universallyInjective_of_colimit_free` concludes; here its test modules
 range over the universe of `S`, which is where the module `↥J` the proof uses lives. -/
-theorem flat_of_sqZero_of_universallyInjectivePoly
+theorem _root_.Stacks.AlgebraicGeometry.flat_of_sqZero_of_universallyInjectivePoly
     {S : Type u} [CommRing S] {M : Type v} [AddCommGroup M] [Module S M] [Module.Flat S M]
     {N : Type w} [AddCommGroup N] [Module S N]
     (J : Ideal S) (hJ : J ^ 2 = ⊥) (u : N →ₗ[S] M)
     (hquot : Module.Flat (S ⧸ J) (N ⧸ J • (⊤ : Submodule S N)))
-    (hui : UniversallyInjectivePoly.{u, u}
+    (hui : Stacks.UniversallyInjectivePoly.{u, u}
       (Submodule.mapQ (J • (⊤ : Submodule S N)) (J • (⊤ : Submodule S M)) u
         (Submodule.smul_top_le_comap_smul_top J u))) :
     Module.Flat S N :=
-  flat_of_sqZero_of_universallyInjective_mapQ J hJ u hquot hui
+  Stacks.AlgebraicGeometry.flat_of_sqZero_of_universallyInjective_mapQ J hJ u hquot hui
 
 end AlgebraicGeometry
 

@@ -52,7 +52,7 @@ identifies the restriction of `a⁻¹𝓕` to the component `C/U_p` with `a_p⁻
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.SimplicialSiteSituation
 
 namespace Stacks.DerivedFunctor
 
@@ -106,64 +106,64 @@ variable {C : Type u} [SmallCategory C] [HasPullbacks C] (P : Pretopology C) {X 
 
 /-- The inverse image `a⁻¹ : Ab(C/X) ⥤ Ab((C/U)_total)` along the augmentation of Stacks 09X8
 of an augmented simplicial object `a : U ⟶ X` of the site. -/
-abbrev hypercoveringInverseImage :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage :
     Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u} ⥤
-      Sheaf (totalSituation P U a).totalTopology AddCommGrpCat.{u} :=
-  Augmentation.totalInverseImageAb (totalSituation P U a) (Cat.of (Over X))
-    (P.toGrothendieck.over X) (augmentationAugmented P U a)
+      Sheaf (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).totalTopology AddCommGrpCat.{u} :=
+  Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a) (Cat.of (Over X))
+    (P.toGrothendieck.over X) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAugmented P U a)
 
 /-- The inverse image `a_p⁻¹ : Ab(C/X) ⥤ Ab(C/U_p)` along the augmentation in simplicial
 degree `p`. -/
-abbrev hypercoveringComponentInverseImage (p : ℕ) :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringComponentInverseImage (p : ℕ) :
     Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u} ⥤
-      Sheaf ((totalSituation P U a).componentTopology (SimplexCategory.mk p)) AddCommGrpCat.{u} :=
-  Augmentation.componentInverseImageAb (totalSituation P U a) (Cat.of (Over X))
-    (P.toGrothendieck.over X) (augmentationAugmented P U a) (SimplexCategory.mk p)
+      Sheaf ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).componentTopology (SimplexCategory.mk p)) AddCommGrpCat.{u} :=
+  Augmentation.componentInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a) (Cat.of (Over X))
+    (P.toGrothendieck.over X) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAugmented P U a) (SimplexCategory.mk p)
 
 /-- **The cohomology spectral sequence of a hypercovering**, as a functor of the abelian sheaf
 `𝓕` on `C/X`: the spectral sequence of Stacks 09WJ of the total site `(C/U)_total` at the
 inverse image `a⁻¹𝓕`. -/
-def hypercoveringSpectralSequence :
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence :
     Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u} ⥤
       CohomologicalSpectralSequence AddCommGrpCat.{u} 1 :=
-  hypercoveringInverseImage P U a ⋙ (totalSituation P U a).cohomologySpectralSequence
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage P U a ⋙ (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).cohomologySpectralSequence
 
 /-- **`E₁^{p,q} = H^q(C/U_p, a_p⁻¹𝓕)`**, naturally in the abelian sheaf `𝓕` on `C/X`: the first
 page of Stacks 09WJ at `a⁻¹𝓕`, with the restriction of `a⁻¹𝓕` to the component `C/U_p`
 identified with `a_p⁻¹𝓕` by Stacks 0D70 (b). -/
-def hypercoveringSpectralSequence_pageOneIso (p q : ℕ) :
-    hypercoveringSpectralSequence P U a ⋙
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence_pageOneIso (p q : ℕ) :
+    Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence P U a ⋙
         CategoryTheory.SpectralSequence.pageFunctor AddCommGrpCat.{u} _ 1 1 le_rfl ⋙
           HomologicalComplex.eval AddCommGrpCat.{u} _ ((p : ℤ), (q : ℤ)) ≅
-      hypercoveringComponentInverseImage P U a p ⋙
-        (Sheaf.Γ ((totalSituation P U a).componentTopology (SimplexCategory.mk p))
+      Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringComponentInverseImage P U a p ⋙
+        (Sheaf.Γ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).componentTopology (SimplexCategory.mk p))
           AddCommGrpCat.{u}).rightDerived q :=
-  Functor.isoWhiskerLeft (hypercoveringInverseImage P U a)
-      ((totalSituation P U a).cohomologySpectralSequence_pageOneIso p q) ≪≫
+  Functor.isoWhiskerLeft (Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage P U a)
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).cohomologySpectralSequence_pageOneIso p q) ≪≫
     Functor.isoWhiskerRight
-      (componentRestrictionAbInverseImageNatIso' (totalSituation P U a) (Cat.of (Over X))
-        (P.toGrothendieck.over X) (augmentationAugmented P U a) (SimplexCategory.mk p))
-      ((Sheaf.Γ ((totalSituation P U a).componentTopology (SimplexCategory.mk p))
+      (componentRestrictionAbInverseImageNatIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a) (Cat.of (Over X))
+        (P.toGrothendieck.over X) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAugmented P U a) (SimplexCategory.mk p))
+      ((Sheaf.Γ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).componentTopology (SimplexCategory.mk p))
         AddCommGrpCat.{u}).rightDerived q)
 
 /-- The integer-graded cohomology `H^n(C/X, 𝓕)`: the degree-`n` cohomology of the derived global
 sections `RΓ(C/X, 𝓕)` of the abelian sheaf `𝓕` placed in degree zero. -/
-abbrev baseCohomology (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u}) (n : ℤ) :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.baseCohomology (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u}) (n : ℤ) :
     AddCommGrpCat.{u} :=
   (DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
     ((Augmentation.derivedGlobalSectionsBase (Cat.of (Over X)) (P.toGrothendieck.over X)).obj
       ((DerivedCategory.singleFunctor _ 0).obj F))
 
 /-- Global sections of abelian sheaves on `C/X` are additive, being a right adjoint. -/
-instance additive_globalSectionsOver :
+instance _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.additive_globalSectionsOver :
     (Sheaf.Γ (P.toGrothendieck.over X) AddCommGrpCat.{u}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- In the degrees `n ≥ 0` the integer-graded cohomology `H^n(C/X, 𝓕)` is the classical right
 derived functor `R^nΓ(C/X, 𝓕)`. -/
-def baseCohomologyIsoRightDerived (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u})
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.baseCohomologyIsoRightDerived (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u})
     (n : ℕ) :
-    baseCohomology P F (n : ℤ) ≅
+    Stacks.CategoryTheory.SimplicialSemiRepresentable.baseCohomology P F (n : ℤ) ≅
       ((Sheaf.Γ (P.toGrothendieck.over X) AddCommGrpCat.{u}).rightDerived n).obj F :=
   Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso _
     (Stacks.DerivedFunctor.totalRightDerived
@@ -178,31 +178,31 @@ def baseCohomologyIsoRightDerived (F : Sheaf (P.toGrothendieck.over X) AddCommGr
 /-- **Descent of cohomology along a hypercovering, degree by degree.** For a hypercovering
 `a : U ⟶ X` and an abelian sheaf `𝓕` on `C/X`, the cohomology `H^n((C/U)_total, a⁻¹𝓕)` in
 which the spectral sequence of Stacks 09WJ converges is `H^n(C/X, 𝓕)`, by Stacks 09X9. -/
-def totalCohomologyZIsoBaseCohomology (h : IsHypercoveringAugmentation P U a)
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.totalCohomologyZIsoBaseCohomology (h : IsHypercoveringAugmentation P U a)
     (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u}) (n : ℤ) :
-    (totalSituation P U a).totalCohomologyZ ((hypercoveringInverseImage P U a).obj F) n ≅
-      baseCohomology P F n :=
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).totalCohomologyZ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage P U a).obj F) n ≅
+      Stacks.CategoryTheory.SimplicialSemiRepresentable.baseCohomology P F n :=
   (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIsoResolution
-      (Sheaf.Γ (totalSituation P U a).totalTopology AddCommGrpCat.{u})
-      ((hypercoveringInverseImage P U a).obj F) n).symm ≪≫
+      (Sheaf.Γ (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).totalTopology AddCommGrpCat.{u})
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage P U a).obj F) n).symm ≪≫
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).mapIso
-      ((Augmentation.derivedGlobalSectionsTotal (totalSituation P U a)).mapIso
-        (Augmentation.derivedTotalInverseImageSingleFunctorObjIso (totalSituation P U a)
-          (Cat.of (Over X)) (P.toGrothendieck.over X) (augmentationAugmented P U a) F).symm) ≪≫
+      ((Augmentation.derivedGlobalSectionsTotal (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a)).mapIso
+        (Augmentation.derivedTotalInverseImageSingleFunctorObjIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a)
+          (Cat.of (Over X)) (P.toGrothendieck.over X) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAugmented P U a) F).symm) ≪≫
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).mapIso
-      ((derivedGlobalSectionsInverseImageIsoAugmented' P U a h).app
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.derivedGlobalSectionsInverseImageIsoAugmented' P U a h).app
         ((DerivedCategory.singleFunctor _ 0).obj F)).symm
 
 /-- **The cohomology spectral sequence of a hypercovering abuts to `H^{p+q}(C/X, 𝓕)`.** Its
 infinity page at `(p, q)` is the `p`-th graded piece of a finite filtration of `H^{p+q}(C/X, 𝓕)`:
 the abutment `H^{p+q}((C/U)_total, a⁻¹𝓕)` of Stacks 09WJ, transported along Stacks 09X9. -/
-theorem hypercoveringSpectralSequence_abutsTo (h : IsHypercoveringAugmentation P U a)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence_abutsTo (h : IsHypercoveringAugmentation P U a)
     (F : Sheaf (P.toGrothendieck.over X) AddCommGrpCat.{u}) :
-    CategoryTheory.SpectralSequence.AbutsTo ((hypercoveringSpectralSequence P U a).obj F)
-      (baseCohomology P F) :=
-  ((totalSituation P U a).cohomologySpectralSequence_abutsTo
-    ((hypercoveringInverseImage P U a).obj F)).of_iso
-      (totalCohomologyZIsoBaseCohomology P U a h F)
+    Stacks.CategoryTheory.SpectralSequence.AbutsTo ((Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringSpectralSequence P U a).obj F)
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.baseCohomology P F) :=
+  ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalSituation P U a).cohomologySpectralSequence_abutsTo
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.hypercoveringInverseImage P U a).obj F)).of_iso
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalCohomologyZIsoBaseCohomology P U a h F)
 
 end CategoryTheory.SimplicialSemiRepresentable
 

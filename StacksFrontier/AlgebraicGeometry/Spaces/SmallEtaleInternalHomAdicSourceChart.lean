@@ -62,15 +62,17 @@ projections compose and the module one because a class is fixed.
 * [Stacks Project, Tag 09BB](https://stacks.math.columbia.edu/tag/09BB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -84,9 +86,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 The map is `AlgebraicGeometry.Space.smallEtaleInternalHomChartEvaluation`, which is linear by
 `AlgebraicGeometry.Space.smallEtaleInternalHomChartEvaluationLinear` and bijective over an affine
 chart by `AlgebraicGeometry.Space.bijective_smallEtaleInternalHomChartEvaluation`. -/
-def smallEtaleInternalHomChartEvaluationLinearEquiv (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine (chartScheme V)) :
+def smallEtaleInternalHomChartEvaluationLinearEquiv (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ≃ₗ[chartRing B S hS X.obj
         X.property V]
       (M.val.obj (op V) →ₗ[chartRing B S hS X.obj X.property V] N.val.obj (op V)) :=
@@ -95,16 +97,16 @@ def smallEtaleInternalHomChartEvaluationLinearEquiv (hM : M.IsQuasicoherentOnSit
     (bijective_smallEtaleInternalHomChartEvaluation B S hS X M N hM hN V hV)
 
 /-- The reading is `AlgebraicGeometry.Space.smallEtaleInternalHomChartEvaluation`. -/
-theorem smallEtaleInternalHomChartEvaluationLinearEquiv_apply (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+theorem smallEtaleInternalHomChartEvaluationLinearEquiv_apply (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (α : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V)) :
     smallEtaleInternalHomChartEvaluationLinearEquiv B S hS X M N hM hN V hV α =
       smallEtaleInternalHomChartEvaluation B S hS X.obj X.property M N V α := rfl
 
 /-- A linear equivalence of the sections carries `𝓘(V) ^ k` times the whole module to `𝓘(V) ^ k`
 times the whole module. -/
-theorem map_pow_chartSectionIdeal_smul_top (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+theorem map_pow_chartSectionIdeal_smul_top (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (k : ℕ) :
     Submodule.map
         (smallEtaleInternalHomChartEvaluationLinearEquiv B S hS X M N hM hN V hV :
@@ -122,8 +124,8 @@ theorem map_pow_chartSectionIdeal_smul_top (hM : M.IsQuasicoherentOnSite)
 
 /-- **The affine-chart reading of a section of `𝓗om_{𝒪_X}(M, N)`, on the quotients by
 `𝓘(V) ^ k`.** -/
-def smallEtaleInternalHomChartEvaluationQuotientEquiv (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+def smallEtaleInternalHomChartEvaluationQuotientEquiv (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (k : ℕ) :
     ((smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ⧸
           chartSectionIdeal B S hS X.obj X.property 𝓘 V ^ k •
@@ -139,8 +141,8 @@ def smallEtaleInternalHomChartEvaluationQuotientEquiv (hM : M.IsQuasicoherentOnS
     (map_pow_chartSectionIdeal_smul_top B S hS X 𝓘 M N hM hN V hV k)
 
 /-- The reading on the quotients, on the class of a section.  By `rfl`. -/
-theorem smallEtaleInternalHomChartEvaluationQuotientEquiv_mk (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V))
+theorem smallEtaleInternalHomChartEvaluationQuotientEquiv_mk (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (k : ℕ) (α : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V)) :
     smallEtaleInternalHomChartEvaluationQuotientEquiv B S hS X 𝓘 M N hM hN V hV k
         (Submodule.Quotient.mk α) =
@@ -150,8 +152,8 @@ theorem smallEtaleInternalHomChartEvaluationQuotientEquiv_mk (hM : M.IsQuasicohe
 /-- The reading on the quotients intertwines the transition maps of the two module towers.  Both
 fix a class, so this is `rfl` on one. -/
 theorem transition_smallEtaleInternalHomChartEvaluationQuotientEquiv
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine (chartScheme V)) (k : ℕ)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (V : SmallEtale B S hS X.obj)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ)
     (w : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ⧸
       chartSectionIdeal B S hS X.obj X.property 𝓘 V ^ (k + 1) •
         (⊤ : Submodule (chartRing B S hS X.obj X.property V)
@@ -178,9 +180,9 @@ of `𝓗` by `AlgebraicGeometry.Space.smallEtaleAdicQuotientChartSectionsEquiv`,
 `𝓗` are the linear maps of the sections by
 `AlgebraicGeometry.Space.smallEtaleInternalHomChartEvaluationQuotientEquiv`. -/
 def smallEtaleInternalHomAdicSourceChartEquiv
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N) (k : ℕ)
-    {V : SmallEtale B S hS X.obj} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS X.obj} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleAdicQuotient B S hS X.obj X.property 𝓘 k
           (smallEtaleInternalHom B S hS X.obj X.property M N)).val.obj (op V)
         ≃ₗ[chartRing B S hS X.obj X.property V]
@@ -200,9 +202,9 @@ def smallEtaleInternalHomAdicSourceChartEquiv
 /-- The source-side reading of a section of the adic quotient is the reading on the quotients of
 any class of sections of `𝓗` that the identification sends to it. -/
 private theorem smallEtaleInternalHomAdicSourceChartEquiv_eq_of_chartSectionsEquiv_eq
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N) (k : ℕ)
-    {V : SmallEtale B S hS X.obj} (hV : IsAffine (chartScheme V))
+    {V : SmallEtale B S hS X.obj} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (w : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V) ⧸
       chartSectionIdeal B S hS X.obj X.property 𝓘 V ^ k •
         (⊤ : Submodule (chartRing B S hS X.obj X.property V)
@@ -225,9 +227,9 @@ private theorem smallEtaleInternalHomAdicSourceChartEquiv_eq_of_chartSectionsEqu
 /-- **The source-side reading sends the image of a section of `𝓗` under the projection to the
 class of its reading.** -/
 theorem smallEtaleInternalHomAdicSourceChartEquiv_π
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N) (k : ℕ)
-    {V : SmallEtale B S hS X.obj} (hV : IsAffine (chartScheme V))
+    {V : SmallEtale B S hS X.obj} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (α : (smallEtaleInternalHom B S hS X.obj X.property M N).val.obj (op V)) :
     smallEtaleInternalHomAdicSourceChartEquiv B S hS X 𝓘 M N hI hM hN k hV
         ((smallEtaleAdicQuotientProjection B S hS X.obj X.property 𝓘 k
@@ -247,9 +249,9 @@ theorem smallEtaleInternalHomAdicSourceChartEquiv_π
 `(𝓗 / 𝓘 ^ (k + 1) 𝓗)(V) ⟶ (𝓗 / 𝓘 ^ k 𝓗)(V)` of the sheaf tower corresponds to Mathlib's
 `AdicCompletion.transitionMap` on the quotients of `Hom_{𝒪_X(V)}(M(V), N(V))`. -/
 theorem transition_smallEtaleInternalHomAdicSourceChartEquiv
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N) (k : ℕ)
-    {V : SmallEtale B S hS X.obj} (hV : IsAffine (chartScheme V))
+    {V : SmallEtale B S hS X.obj} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (y : (smallEtaleAdicQuotient B S hS X.obj X.property 𝓘 (k + 1)
       (smallEtaleInternalHom B S hS X.obj X.property M N)).val.obj (op V)) :
     smallEtaleInternalHomAdicSourceChartEquiv B S hS X 𝓘 M N hI hM hN k hV
@@ -281,3 +283,4 @@ theorem transition_smallEtaleInternalHomAdicSourceChartEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

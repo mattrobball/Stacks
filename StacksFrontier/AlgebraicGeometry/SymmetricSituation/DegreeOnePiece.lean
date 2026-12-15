@@ -52,9 +52,10 @@ identification is `PresheafOfModules.symmetricAlgebraGenIso`.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.PresheafOfModules TopologicalSpace
 
 universe v u w a
 
@@ -89,8 +90,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **Degree one of `Sym(F)` is the sheafification of `F`.** The degree-one generator of `Sym(F)`
 is the sheafification of the sectionwise degree-one generator, which is an isomorphism. -/
 noncomputable def symmetricAlgebraSheafifyPieceOneIso :
-    (sheafification α).obj F ≅ (symmetricAlgebraSheafify α F).piece 1 :=
-  (sheafification α).mapIso (symmetricAlgebraGenIso F)
+    (PresheafOfModules.sheafification α).obj F ≅ (symmetricAlgebraSheafify α F).piece 1 :=
+  (PresheafOfModules.sheafification α).mapIso (symmetricAlgebraGenIso F)
 
 /-- `PresheafOfModules.symmetricAlgebraSheafifyPieceOneIso` is the degree-one generator. -/
 @[simp]
@@ -106,8 +107,9 @@ end Sheafify
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable (X : Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : SheafOfModules.{u} X.ringCatSheaf)
 
 /-- **`F ≅ Sym¹(F)` for a module sheaf on a scheme**, the degree-one generator of its symmetric
 algebra: the counit identifying the sheafification of `F` with `F`, followed by the sheafification
@@ -135,3 +137,4 @@ noncomputable def symmetricAlgebraPieceOneIso : (symmetricAlgebra X F).piece 1 �
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

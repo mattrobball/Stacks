@@ -32,15 +32,17 @@ along which Grothendieck's existence theorem completes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v t u'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.ImageSubsheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The ideal sheaf `I 𝒪_X` -/
 
@@ -69,11 +71,12 @@ noncomputable def baseIdealMapImage :
 /-- The ideal sheaf `I 𝒪_X` is quasi-coherent: it is the image of a map from the quasi-coherent
 module `𝒪_X ⊗_R I` to `𝒪_X`. -/
 theorem isQuasicoherentOnSite_baseIdealMapImage :
-    (baseIdealMapImage X f I).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (baseIdealMapImage X f I).toSheafOfModules) :=
   isQuasicoherentOnSite_imageSubmodule _
     (isQuasicoherentOnSite_baseRingTensorModule B S hS X _ _)
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
 
 end BaseIdeal
 
 end AlgebraicGeometry.Space
+end Stacks

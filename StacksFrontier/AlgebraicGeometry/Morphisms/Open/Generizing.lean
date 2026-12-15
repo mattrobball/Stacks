@@ -37,34 +37,36 @@ once at the target and once at the source, since both `topologically Generalizin
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open morphism of schemes lifts generalizations of points. -/
 @[stacks 040F "open morphisms", ega "IV 1.10.3" "a) ⇒ b)", ega "IV 2.3.5" "partial"]
-public lemma generalizingMap_of_isOpenMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma generalizingMap_of_isOpenMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsOpenMap f) : GeneralizingMap f := by
-  wlog hY : ∃ R, Y = Spec R
-  · change (topologically GeneralizingMap) f
-    rw [IsZariskiLocalAtTarget.iff_of_openCover (P := topologically GeneralizingMap)
+  wlog hY : ∃ R, Y = AlgebraicGeometry.Spec R
+  · change (AlgebraicGeometry.topologically GeneralizingMap) f
+    rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover (P := AlgebraicGeometry.topologically GeneralizingMap)
       Y.affineCover]
     intro i
-    dsimp only [Scheme.Cover.pullbackHom]
-    exact this _ (IsZariskiLocalAtTarget.of_isPullback (P := topologically IsOpenMap)
+    dsimp only [AlgebraicGeometry.Scheme.Cover.pullbackHom]
+    exact this _ (AlgebraicGeometry.IsZariskiLocalAtTarget.of_isPullback (P := AlgebraicGeometry.topologically IsOpenMap)
       (iY := Y.affineCover.f i) (IsPullback.of_hasPullback ..) hf) ⟨_, rfl⟩
   obtain ⟨R, rfl⟩ := hY
-  wlog hX : ∃ S, X = Spec S
-  · change (topologically GeneralizingMap) f
-    rw [IsZariskiLocalAtSource.iff_of_openCover (P := topologically GeneralizingMap)
+  wlog hX : ∃ S, X = AlgebraicGeometry.Spec S
+  · change (AlgebraicGeometry.topologically GeneralizingMap) f
+    rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := AlgebraicGeometry.topologically GeneralizingMap)
       X.affineCover]
     intro i
     refine this R (X.affineCover.f i ≫ f) ?_ ⟨_, rfl⟩
-    exact IsZariskiLocalAtSource.comp (P := topologically IsOpenMap) hf _
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.comp (P := AlgebraicGeometry.topologically IsOpenMap) hf _
   obtain ⟨S, rfl⟩ := hX
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   intro x y hyx
   obtain ⟨q, hqle, hover⟩ := exists_le_comap_eq_of_isOpenMap φ.hom hf
     (p' := PrimeSpectrum.comap φ.hom x) ((PrimeSpectrum.le_iff_specializes _ _).mpr hyx) rfl
@@ -72,10 +74,11 @@ public lemma generalizingMap_of_isOpenMap {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A universally open morphism of schemes lifts generalizations after every base change. -/
 @[stacks 040F "universally open morphisms", ega "IV 2.3.5" "special case"]
-public lemma universally_generalizingMap_of_universallyOpen {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversallyOpen f] : universally (topologically @GeneralizingMap) f := by
+public lemma universally_generalizingMap_of_universallyOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.UniversallyOpen f] : universally (AlgebraicGeometry.topologically @GeneralizingMap) f := by
   intro X' Y' i₁ i₂ f' hpb
   exact generalizingMap_of_isOpenMap f'
-    (UniversallyOpen.universally_isOpenMap (f := f) i₁ i₂ f' hpb)
+    (AlgebraicGeometry.UniversallyOpen.universally_isOpenMap (f := f) i₁ i₂ f' hpb)
 
 end AlgebraicGeometry
+end Stacks

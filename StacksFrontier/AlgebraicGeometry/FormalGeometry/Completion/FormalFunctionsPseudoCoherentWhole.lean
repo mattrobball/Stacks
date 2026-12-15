@@ -88,7 +88,7 @@ attribute [local instance]
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.SheafOfModules (opensRingedSite)
 open Stacks.Cohomology.HypercohomologyEdge (derivedSections)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -104,7 +104,7 @@ theorem globalSectionOfSection_eq_globalSectionOfTerminalSection
     AlgebraicGeometry.RingedSite.globalSectionOfSection Y V a =
       AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection
         (X := Y.over V) Over.mkIdTerminal a := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun W => ?_))
+  refine (CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun W => ?_))
   refine (AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSection Y V a W).trans ?_
   refine Eq.trans ?_
     (AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfTerminalSection
@@ -178,12 +178,12 @@ theorem nonempty_iso_derivedSections_derivedCompletion_affine :
   -- The named completion along `g` is a reflection onto the objects derived complete along
   -- `ℐ(U) = (g_1, …, g_n)`, so it is identified with the arbitrary reflector `C`.
   refine ⟨(Φ.app _).symm ≪≫ e₀ ≪≫
-    (ObjectProperty.isoOfReflection
+    (CategoryTheory.ObjectProperty.isoOfReflection
       (fun L ↦ IsDerivedComplete (Ideal.span (Set.range g)) L)
       adj.unit (DerivedCompletion.derivedCompletionUnit Γ(X, U.val) g)
       (fun Z ↦ (C.obj Z).property)
       (DerivedCompletion.derivedCompletion_isReflection Γ(X, U.val) g).1
-      (fun Z E' hE' ↦ ObjectProperty.bijective_precomp_adjunction_unit _ adj Z E' hE')
+      (fun Z E' hE' ↦ CategoryTheory.ObjectProperty.bijective_precomp_adjunction_unit _ adj Z E' hE')
       (DerivedCompletion.derivedCompletion_isReflection Γ(X, U.val) g).2 _).symm ≪≫
     (C ⋙ P.ι).mapIso (Φ.app K)⟩
 
@@ -225,7 +225,7 @@ open, where the chosen generating family spans `𝓘(U)` itself. The reflector o
 derived-complete objects of D(A) is produced out of [Stacks, Tag 0920] and the conclusion \
 quantifies over it"]
 theorem exists_iso_homology_derivedSections_derivedCompletion_whole
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (p : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K) (p : ℤ) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} Γ(X, U.val))) :=
       fun L ↦ IsDerivedComplete (𝓘.ideal U) L
     let Hp := fun (L : DerivedCategory X.Modules) ↦

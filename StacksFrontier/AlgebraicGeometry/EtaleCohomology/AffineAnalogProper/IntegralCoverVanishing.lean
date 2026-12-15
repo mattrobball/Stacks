@@ -53,15 +53,15 @@ namespace Stacks.EtaleCohomology
 with separably closed function field and `Z ⟶ X` a closed immersion. For every finite abelian
 group `M` and `q ≥ 1`, `H^q_ét(Z, M) = 0`. -/
 theorem subsingleton_H_constantSheaf_of_isNormal
-    (X : Scheme.{u}) [IsAffine X] [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [IsAffine X] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField]
     (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
     (M : AddCommGrpCat.{u + 1}) [Finite M] (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1}
       ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) q) := by
-  obtain ⟨B, hZ⟩ := BigEtaleSite.exists_contains Z
-  have : HasExt.{u + 1} (Sheaf (SmallEtale.topology B Z hZ) AddCommGrpCat.{u + 1}) :=
-    smallEtaleSheaf_hasExt B Z hZ
+  obtain ⟨B, hZ⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains Z
+  have : HasExt.{u + 1} (Sheaf (AlgebraicGeometry.SmallEtale.topology B Z hZ) AddCommGrpCat.{u + 1}) :=
+    AlgebraicGeometry.smallEtaleSheaf_hasExt B Z hZ
   exact ConstantTransport.subsingleton_H_smallEtale_of_boundedSmallEtale B Z hZ M q
     (AlgebraicGeometry.subsingleton_smallEtaleH_constantSheaf' B X Z i hZ M q hq)
 
@@ -114,7 +114,7 @@ theorem exists_isIntegralHom_surjective_forall_subsingleton_H (X : Scheme.{u}) [
     integralClosure.isFractionRing_of_algebraic (fun x hx => hPL (hx.trans (map_zero _).symm))
   have : IsIntegrallyClosed R := (isIntegrallyClosed_iff_isIntegrallyClosedIn L).mpr inferInstance
   let Y := Spec (.of R)
-  have : IsNormal Y := isNormal_spec_iff.mpr (IsNormalRing.of_isIntegrallyClosed R)
+  have : AlgebraicGeometry.IsNormal Y := AlgebraicGeometry.isNormal_spec_iff.mpr (IsNormalRing.of_isIntegrallyClosed R)
   have : IsAlgClosed Y.functionField := isAlgClosed_functionField_spec (.of R) L
   let s : X ⟶ Spec (.of P) := X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ)
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) :=

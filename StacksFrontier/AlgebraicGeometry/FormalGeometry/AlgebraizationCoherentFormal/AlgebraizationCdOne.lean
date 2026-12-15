@@ -88,7 +88,7 @@ theorem extendsToX_of_annihilated_of_proIso_depthThree
       (IsNoetherian.noetherian S.I) = 1)
     (F H : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S)) (α : F.obj ⟶ H.obj)
     (hα : IsKernelCokernelAnnihilatedByPower (idealOnOpen S) α)
-    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (G.obj n).IsCoherent]
+    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (G.obj n))]
     (e : InverseSequence.ProIso G H.obj)
     (hdepth : ∀ n : ℕ, ∀ (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
       3 ≤ depthOfStalkOnOpen S (G.obj (op n)) y + S.distanceToZ z) :

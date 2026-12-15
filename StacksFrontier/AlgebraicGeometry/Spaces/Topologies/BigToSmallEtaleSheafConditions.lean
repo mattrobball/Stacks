@@ -55,15 +55,17 @@ spaces, so the clause is stated there, for any such site sharing the big fppf si
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
   (F : Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) (Type (u + 1)))
 
 /-- **Stacks 0DG7, the sheaf conditions for smooth, syntomic, fppf and fpqc coverings.** Let `F`
@@ -106,3 +108,4 @@ add_to_stacks 0DG7 "Moreover: the sheaf condition for ph coverings"
   AlgebraicGeometry.BigPHSpaceSite.isSheaf_bigToSmallEtale_inverseImage
 
 end
+end Stacks

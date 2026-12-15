@@ -79,9 +79,10 @@ which is the spelling
 * [Stacks Project, Tag 06YQ](https://stacks.math.columbia.edu/tag/06YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
@@ -90,21 +91,22 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 universe u
 
 namespace AlgebraicGeometry.FlatBaseChangeVanishing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Vanishing of the higher direct images survives an arbitrary base change, for a flat
 morphism and a flat quasi-coherent module.** -/
 theorem isZero_rightDerivedPlus_pushforward_modulePullback
-    (sq : IsPullback g' f' f g) [QuasiCompact f] [QuasiSeparated f] [Flat f]
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
     (F : X.Modules) (hFqc : F.IsQuasicoherent)
     (hFflat : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := X.toRingedSpace.sheaf) F)
-    (hvan : ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+    (hvan : ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) i)).obj F))
     (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f') i)).obj
       ((modulePullback g'.toLRSHom.toShHom).obj F)) := by
   -- `ℱ[0]` has quasi-coherent cohomology sheaves.
   have hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj
@@ -146,16 +148,17 @@ theorem isZero_rightDerivedPlus_pushforward_modulePullback
 pullback spelled `AlgebraicGeometry.Scheme.Modules.pullback`.  The two spellings of the pullback
 of modules are the same term. -/
 theorem isZero_rightDerivedPlus_pushforward_pullback
-    (sq : IsPullback g' f' f g) [QuasiCompact f] [QuasiSeparated f] [Flat f]
+    (sq : IsPullback g' f' f g) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Flat f]
     (F : X.Modules) (hFqc : F.IsQuasicoherent)
     (hFflat : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := X.toRingedSpace.sheaf) F)
-    (hvan : ∀ i : ℤ, 0 < i → IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+    (hvan : ∀ i : ℤ, 0 < i → IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) i)).obj F))
     (i : ℤ) (hi : 0 < i) :
-    IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj
-      ((Scheme.Modules.pullback g').obj F)) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f') i)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)) :=
   isZero_rightDerivedPlus_pushforward_modulePullback sq F hFqc hFflat hvan i hi
 
 end AlgebraicGeometry.FlatBaseChangeVanishing
 
 end
+end Stacks

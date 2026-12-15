@@ -40,28 +40,30 @@ it only for inverse images of quasi-compact opens of `X`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-private theorem exists_compact_affineOpen_mem (X : Scheme.{u}) (x : X) :
+private theorem exists_compact_affineOpen_mem (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ IsCompact (U : Set X) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨U, hxU, hU.isCompact⟩
 
 private theorem isBirational_resLE_of_locally_birational
-    {X X' : Scheme.{u}} (α : X' ⟶ X)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) →
       IsBirational (α ∣_ U))
     (U : X.Opens) (hU : IsCompact (U : Set X)) :
     IsBirational (α.resLE U (α ⁻¹ᵁ U) le_rfl) := by
-  simpa [Scheme.Hom.resLE_eq_morphismRestrict] using hbirational U hU
+  simpa [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using hbirational U hU
 
 private theorem bijOn_genericPoints_of_locally_birational
-    {X X' : Scheme.{u}} (α : X' ⟶ X)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) →
       IsBirational (α ∣_ U)) :
     Set.BijOn α (genericPoints X') (genericPoints X) := by
@@ -81,7 +83,7 @@ private theorem bijOn_genericPoints_of_locally_birational
     have hξ : ξ.val.val = α x := by
       rw [Scheme.genericPointsInOpenEquiv_symm_val X U ⟨restricted U ηU.val, hηU⟩]
       change (restricted U ηU.val).val = α ηU.val.val
-      simp [restricted, Scheme.Hom.coe_resLE_apply]
+      simp [restricted, AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
     simpa [hξ] using ξ.val.property
   · intro x hx y hy hxy
     obtain ⟨U, hxyU, hU⟩ := exists_compact_affineOpen_mem X (α x)
@@ -94,7 +96,7 @@ private theorem bijOn_genericPoints_of_locally_birational
     let ζU := Es ⟨ζ, by simpa using hyU⟩
     have hrEq : restricted U ηU.val = restricted U ζU.val := by
       apply Subtype.ext
-      simp only [restricted, Scheme.Hom.coe_resLE_apply]
+      simp only [restricted, AlgebraicGeometry.Scheme.Hom.coe_resLE_apply]
       exact hxy
     have hηζ : ηU = ζU :=
       Subtype.ext ((IsBirational.bijOn hr).2.1 ηU.property ζU.property hrEq)
@@ -111,10 +113,10 @@ private theorem bijOn_genericPoints_of_locally_birational
     rw [show ξ.val.val = ξU.val from Scheme.genericPointsInOpenEquiv_symm_val X' (α ⁻¹ᵁ U) _]
     change α ξU.val = ηU.val.val
     rw [← hξU]
-    exact (Scheme.Hom.coe_resLE_apply (f := α) (U := U) (V := α ⁻¹ᵁ U) (e := le_rfl) ξU).symm
+    exact (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply (f := α) (U := U) (V := α ⁻¹ᵁ U) (e := le_rfl) ξU).symm
 
 private theorem isBirational_of_locally_birational
-    {X X' : Scheme.{u}} (α : X' ⟶ X)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) →
       IsBirational (α ∣_ U)) :
     IsBirational α := by
@@ -147,7 +149,7 @@ private theorem finite_irreducibleComponents_of_isOpenEmbedding
   exact Set.finite_coe_iff.mp (Finite.of_injective _ hinj)
 
 private theorem finite_irreducibleComponents_of_locally_finite_preimages
-    {X X' : Scheme.{u}} (α : X' ⟶ X)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X)
     (hcomponents : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents (α ⁻¹ᵁ U)).Finite)
     (V : X'.Opens) (hV : IsCompact (V : Set X')) :
@@ -172,13 +174,13 @@ private theorem finite_irreducibleComponents_of_locally_finite_preimages
   exact finite_irreducibleComponents_of_isOpenEmbedding f hf (hcomponents U hUc)
 
 private theorem isIso_residueFieldMap_of_isIso_stalkMap
-    {X X' : Scheme.{u}} (α : X' ⟶ X) (x : X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X) (x : X')
     (h : IsIso (α.stalkMap x)) : IsIso (α.residueFieldMap x) :=
   (IsLocalRing.ResidueField.mapEquiv
     (asIso (α.stalkMap x)).commRingCatIsoToRingEquiv).toCommRingCatIso.isIso_hom
 
 private theorem genericPointResidueSpectrum_iso
-    {X X' : Scheme.{u}} (α : X' ⟶ X)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (α : X' ⟶ X)
     (hα : IsBirational α) :
     ∃ e : Scheme.genericPointResidueSpectrum X' ≅
         Scheme.genericPointResidueSpectrum X,
@@ -192,9 +194,9 @@ private theorem genericPointResidueSpectrum_iso
   let pointsEquiv : genericPoints X' ≃ genericPoints X :=
     Equiv.ofBijective pointMap pointMap_bijective
   let sourceFamily := fun ξ : genericPoints X' =>
-    Spec (.of (X'.residueField ξ.val))
+    AlgebraicGeometry.Spec (.of (X'.residueField ξ.val))
   let targetFamily := fun η : genericPoints X =>
-    Spec (.of (X.residueField η.val))
+    AlgebraicGeometry.Spec (.of (X.residueField η.val))
   let reindex : Discrete (genericPoints X') ⥤ Discrete (genericPoints X) :=
     (Discrete.equivalence pointsEquiv).functor
   let reindexPointVal (ξ : genericPoints X') : genericPoints X :=
@@ -226,15 +228,15 @@ private theorem genericPointResidueSpectrum_iso
         X.fromSpecResidueField (α ξ.val) := by
     dsimp only [residueIso]
     rw [Iso.trans_hom, Iso.symm_hom, asIso_hom, AlgebraicGeometry.Spec.map_comp, Category.assoc,
-      Scheme.residueFieldCongr_inv, Scheme.residueFieldCongr_fromSpecResidueField]
+      AlgebraicGeometry.Scheme.residueFieldCongr_inv, AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField]
   have hcomm : e.hom ≫ Scheme.fromGenericPointResidueFields X =
       Scheme.fromGenericPointResidueFields X' ≫ α := by
     let cover : (∐ sourceFamily).OpenCover :=
-      Scheme.Cover.copy
-        (Scheme.IsLocallyDirected.openCover (Discrete.functor sourceFamily))
+      AlgebraicGeometry.Scheme.Cover.copy
+        (AlgebraicGeometry.Scheme.IsLocallyDirected.openCover (Discrete.functor sourceFamily))
         (genericPoints X') sourceFamily (Limits.Sigma.ι sourceFamily)
         discreteEquiv.symm (fun _ => Iso.refl _) (by intro ξ; rfl)
-    apply Scheme.Cover.hom_ext cover
+    apply AlgebraicGeometry.Scheme.Cover.hom_ext cover
     intro ξ
     dsimp only [cover] at ξ
     change genericPoints X' at ξ
@@ -252,13 +254,13 @@ private theorem genericPointResidueSpectrum_iso
       AlgebraicGeometry.Scheme.Spec_map, Iso.op_hom, Opposite.unop_op]
     dsimp [targetDiagram]
     rw [Limits.Sigma.ι_comp_desc, residueIso_fromSpec]
-    exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α ξ.val
+    exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α ξ.val
   exact ⟨e, hcomm⟩
 
 /-- An integral birational morphism does not change the normalization. -/
 theorem exists_normalizationFactorization_of_isIntegralHom_of_isBirational
-    {X X' : Scheme.{u}} (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
-      (irreducibleComponents U).Finite) (α : X' ⟶ X) [IsIntegralHom α]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
+      (irreducibleComponents U).Finite) (α : X' ⟶ X) [AlgebraicGeometry.IsIntegralHom α]
     (hcomponents : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents (α ⁻¹ᵁ U)).Finite)
     (hbirational : IsBirational α) :
@@ -287,8 +289,8 @@ theorem exists_normalizationFactorization_of_isIntegralHom_of_isBirational
   have hi : (E.hom ≫ f.toNormalization) ≫ g = f' := by
     rw [Category.assoc, f.toNormalization_normalizationDesc g₀ α hfactor]
     simp [g₀]
-  have hUP : ∀ (T : Scheme.{u}) (j : Scheme.genericPointResidueSpectrum X' ⟶ T)
-      (q : T ⟶ X'), IsIntegralHom q → j ≫ q = f' →
+  have hUP : ∀ (T : AlgebraicGeometry.Scheme.{u}) (j : Scheme.genericPointResidueSpectrum X' ⟶ T)
+      (q : T ⟶ X'), AlgebraicGeometry.IsIntegralHom q → j ≫ q = f' →
         ∃! k : Scheme.normalizationScheme X hX ⟶ T,
           (E.hom ≫ f.toNormalization) ≫ k = j ∧ k ≫ q = g := by
     intro T j q hq hj
@@ -314,8 +316,8 @@ theorem exists_normalizationFactorization_of_isIntegralHom_of_isBirational
 quasi-compact open does not change the normalization. -/
 @[stacks 035Q "normalization_integral_birational"]
 theorem exists_normalizationFactorization_of_integral_of_birational
-    {X X' : Scheme.{u}} (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
-      (irreducibleComponents U).Finite) (α : X' ⟶ X) [IsIntegralHom α]
+    {X X' : AlgebraicGeometry.Scheme.{u}} (hX : ∀ U : X.Opens, IsCompact (U : Set X) →
+      (irreducibleComponents U).Finite) (α : X' ⟶ X) [AlgebraicGeometry.IsIntegralHom α]
     (hcomponents : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents (α ⁻¹ᵁ U)).Finite)
     (hbirational : ∀ U : X.Opens, IsCompact (U : Set X) →
@@ -331,3 +333,4 @@ theorem exists_normalizationFactorization_of_integral_of_birational
     (isBirational_of_locally_birational α hbirational)
 
 end AlgebraicGeometry
+end Stacks

@@ -247,19 +247,19 @@ theorem pairLocal_toBase (U : s.base.affineOpens) :
 
 /-- The morphism to the relative spectrum attached to a pair `(f, φ)`. -/
 noncomputable def pairToHom : T ⟶ (gluedSpectrum s).scheme :=
-  Scheme.glueOverAffinePreimages p.1 (pairLocal p) (pairLocal_naturality p)
+  AlgebraicGeometry.Scheme.glueOverAffinePreimages p.1 (pairLocal p) (pairLocal_naturality p)
 
 /-- The morphism attached to a pair restricts, on the inverse image of an affine open `U` of the
 base, to the local morphism attached to the pair over `U`. -/
 @[reassoc]
 theorem ι_pairToHom (U : s.base.affineOpens) :
     (p.1 ⁻¹ᵁ U.val).ι ≫ pairToHom p = pairLocal p U :=
-  Scheme.ι_glueOverAffinePreimages p.1 (pairLocal p) (pairLocal_naturality p) U
+  AlgebraicGeometry.Scheme.ι_glueOverAffinePreimages p.1 (pairLocal p) (pairLocal_naturality p) U
 
 /-- The morphism attached to a pair `(f, φ)`, followed by the structure morphism of the relative
 spectrum, is `f`. -/
 theorem pairToHom_toBase : pairToHom p ≫ (gluedSpectrum s).toBase = p.1 := by
-  refine Scheme.hom_ext_of_affinePreimages p.1 fun U => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_affinePreimages p.1 fun U => ?_
   rw [← Category.assoc, ι_pairToHom, pairLocal_toBase]
 
 /-! ### The representing data -/
@@ -330,7 +330,7 @@ theorem pairLocal_pullback_universalRelativeSpecPair (f : T ⟶ (gluedSpectrum s
 /-- The morphism attached to the pullback of the universal element along `f` is `f`. -/
 theorem pairToHom_pullback_universalRelativeSpecPair (f : T ⟶ (gluedSpectrum s).scheme) :
     pairToHom (RelativeSpecPair.pullback f (universalRelativeSpecPair s)) = f := by
-  refine Scheme.hom_ext_of_affinePreimages (f ≫ (gluedSpectrum s).toBase) fun U => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_affinePreimages (f ≫ (gluedSpectrum s).toBase) fun U => ?_
   exact (ι_pairToHom (RelativeSpecPair.pullback f (universalRelativeSpecPair s)) U).trans
     (pairLocal_pullback_universalRelativeSpecPair f U)
 

@@ -44,19 +44,19 @@ are a generalized point over `u`, which is
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space Opposite
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry.Space Opposite
 open CategoryTheory.Pseudofunctor
 
 universe u
 
 namespace Stacks.Groupoids.GroupoidScheme.Hom
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   {G H : GroupoidScheme S} (φ : Hom G H)
   (hGU : C.Contains G.objects.left) (hGR : C.Contains G.arrows.left)
-  (hGP : C.Contains (pullback G.source G.target).left)
+  (hGP : C.Contains (Limits.pullback G.source G.target).left)
   (hHU : C.Contains H.objects.left) (hHR : C.Contains H.arrows.left)
-  (hHP : C.Contains (pullback H.source H.target).left)
+  (hHP : C.Contains (Limits.pullback H.source H.target).left)
 
 /-- **Arrows over a point at which the subgroupoid contains the stabilizer lift.** Let
 `φ : G ⟶ H` be a morphism of groupoid schemes which is an open immersion on arrows and an
@@ -65,13 +65,13 @@ equality on objects, and let `u` be a point of the object scheme of `H` such tha
 realization of `H` over a test object whose source and target are both the image of one
 generalized point of `G` lying over `u` is the image of an arrow of the realization of `G` with
 that source and target. -/
-theorem realization_arrow_lift_of_stabilizer [IsOpenImmersion φ.mapArrows.left]
+theorem realization_arrow_lift_of_stabilizer [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (e : G.objects = H.objects) (hφ : φ.mapObjects = eqToHom e) (u : H.objects.left)
     (hstab : ∀ y : (AlgebraicGeometry.stabilizer H).left,
       (AlgebraicGeometry.stabilizer H).hom.base y = u →
         ∃ p : G.arrows.left,
           φ.mapArrows.left.base p = (AlgebraicGeometry.stabilizerArrow H).base y)
-    (T : BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
+    (T : AlgebraicGeometry.BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
     (hx : IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) T x)
     (b : (H.realization C hS hHU hHR hHP).arrows.obj.obj (op T))
     (hbs : (H.realization C hS hHU hHR hHP).toGroupoidInFunctors.source.app (op T) b =
@@ -120,39 +120,39 @@ theorem realization_arrow_lift_of_stabilizer [IsOpenImmersion φ.mapArrows.left]
 identity of the image under `[φ]` of the object of `[U/G]` presented by a generalized point over
 `u` is the image of an automorphism over an identity. -/
 private theorem surjective_verticalAutMap_quotientStackMap_realization
-    [IsOpenImmersion φ.mapArrows.left]
+    [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (e : G.objects = H.objects) (hφ : φ.mapObjects = eqToHom e) (u : H.objects.left)
     (hstab : ∀ y : (AlgebraicGeometry.stabilizer H).left,
       (AlgebraicGeometry.stabilizer H).hom.base y = u →
         ∃ p : G.arrows.left,
           φ.mapArrows.left.base p = (AlgebraicGeometry.stabilizerArrow H).base y)
-    (T : BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
+    (T : AlgebraicGeometry.BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
     (hx : IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) T x) :
-    Function.Surjective (Functor.verticalAutMap
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w
-      ((Stack.pointwiseToQuotientStackFiber (G.realization C hS hGU hGR hGP) T).obj x).val) := by
+    Function.Surjective (CategoryTheory.Functor.verticalAutMap
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w
+      ((AlgebraicGeometry.Stack.pointwiseToQuotientStackFiber (G.realization C hS hGU hGR hGP) T).obj x).val) := by
   let G' := G.realization C hS hGU hGR hGP
   let H' := H.realization C hS hHU hHR hHP
   let Φ := realization C hS φ hGU hGR hGP hHU hHR hHP
-  have hFH := (Stack.fullyFaithful_pointwiseToQuotientStackFiber H' T).some
+  have hFH := (AlgebraicGeometry.Stack.fullyFaithful_pointwiseToQuotientStackFiber H' T).some
   intro β
-  let A := (Stack.pointwiseToQuotientStackFiber G' T).obj x
+  let A := (AlgebraicGeometry.Stack.pointwiseToQuotientStackFiber G' T).obj x
   let x' := (Φ.toGroupoidHom.evaluation (op T)).obj x
-  let B' := (Stack.pointwiseToQuotientStackFiber H' T).obj x'
-  let α := Stack.quotientStackMapCommutesIso Φ
-  let X := (CoGrothendieck.ι (Stack.evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
+  let B' := (AlgebraicGeometry.Stack.pointwiseToQuotientStackFiber H' T).obj x'
+  let α := AlgebraicGeometry.Stack.quotientStackMapCommutesIso Φ
+  let X := (CoGrothendieck.ι (AlgebraicGeometry.Stack.evaluationGroupoidFunctor G'.toGroupoidInFunctors ⋙
     Grpd.forgetToCat).toPseudofunctor' T).obj x
-  have hαh : (Stack.quotientStack H').p.IsHomLift (𝟙 T) (α.hom.app X) :=
-    (Stack.quotientStackMap_commutes Φ).hom.isHomLift' X
-  have hαi : (Stack.quotientStack H').p.IsHomLift (𝟙 T) (α.inv.app X) :=
-    (Stack.quotientStackMap_commutes Φ).inv.isHomLift' X
-  have hT : (Stack.quotientStack H').p.obj ((Stack.quotientStackMap Φ).obj A.val) = T := by
-    rw [← Functor.comp_obj, (Stack.quotientStackMap Φ).w]
+  have hαh : (AlgebraicGeometry.Stack.quotientStack H').p.IsHomLift (𝟙 T) (α.hom.app X) :=
+    (AlgebraicGeometry.Stack.quotientStackMap_commutes Φ).hom.isHomLift' X
+  have hαi : (AlgebraicGeometry.Stack.quotientStack H').p.IsHomLift (𝟙 T) (α.inv.app X) :=
+    (AlgebraicGeometry.Stack.quotientStackMap_commutes Φ).inv.isHomLift' X
+  have hT : (AlgebraicGeometry.Stack.quotientStack H').p.obj ((AlgebraicGeometry.Stack.quotientStackMap Φ).obj A.val) = T := by
+    rw [← Functor.comp_obj, (AlgebraicGeometry.Stack.quotientStackMap Φ).w]
     exact A.property
-  have hβ : (Stack.quotientStack H').p.IsHomLift (𝟙 T) β.val.asIso.hom :=
+  have hβ : (AlgebraicGeometry.Stack.quotientStack H').p.IsHomLift (𝟙 T) β.val.asIso.hom :=
     IsHomLift.of_fac' _ _ _ hT hT (by
-      rw [Functor.verticalAut.cond β, Category.id_comp, eqToHom_trans]
+      rw [CategoryTheory.Functor.verticalAut.cond β, Category.id_comp, eqToHom_trans]
       rfl)
   let n : B' ⟶ B' := Functor.Fiber.homMk _ T (α.hom.app X) ≫
     Functor.Fiber.homMk _ T β.val.asIso.hom ≫ Functor.Fiber.homMk _ T (α.inv.app X)
@@ -170,14 +170,14 @@ private theorem surjective_verticalAutMap_quotientStackMap_realization
       r).trans ?_
     rw [Equiv.apply_symm_apply]
     exact hab
-  let m := (Stack.pointwiseToQuotientStackFiber G' T).map r
+  let m := (AlgebraicGeometry.Stack.pointwiseToQuotientStackFiber G' T).map r
   refine ⟨⟨Aut.of (Functor.Fiber.fiberInclusion.mapIso (asIso m)),
-    (Functor.mem_verticalAut_iff _ _).mpr (Functor.map_fiberInclusion_map_eq_id _ m)⟩, ?_⟩
+    (CategoryTheory.Functor.mem_verticalAut_iff _ _).mpr (CategoryTheory.Functor.map_fiberInclusion_map_eq_id _ m)⟩, ?_⟩
   apply Subtype.ext
   apply Aut.ext
   apply Iso.ext
-  change (Stack.quotientStackMap Φ).toFunctor.map m.val = β.val.asIso.hom
-  rw [Stack.quotientStackMap_map_pointwiseToQuotientStackFiber, hr,
+  change (AlgebraicGeometry.Stack.quotientStackMap Φ).toFunctor.map m.val = β.val.asIso.hom
+  rw [AlgebraicGeometry.Stack.quotientStackMap_map_pointwiseToQuotientStackFiber, hr,
     congrArg Subtype.val (hFH.map_preimage n)]
   change α.inv.app X ≫ (α.hom.app X ≫ β.val.asIso.hom ≫ α.inv.app X) ≫ α.hom.app X = _
   have aux : ∀ {𝒞 : Type (u + 1)} [Category.{u + 1} 𝒞] {P Q : 𝒞} (i : P ≅ Q) (c : Q ⟶ Q),
@@ -190,25 +190,25 @@ equality on objects, and let `u` be a point of the object scheme of `H` such tha
 `φ` contains the arrow of every stabilizer point of `H` over `u`. Then at the object of `[U/G]`
 presented by a generalized point of the object scheme lying over `u`, the 1-morphism
 `[φ] : [U/G] ⟶ [U/H]` is bijective on the automorphisms lying over an identity of the site. -/
-theorem bijective_verticalAutMap_quotientStackMap_realization [IsOpenImmersion φ.mapArrows.left]
+theorem bijective_verticalAutMap_quotientStackMap_realization [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (e : G.objects = H.objects) (hφ : φ.mapObjects = eqToHom e) (u : H.objects.left)
     (hstab : ∀ y : (AlgebraicGeometry.stabilizer H).left,
       (AlgebraicGeometry.stabilizer H).hom.base y = u →
         ∃ p : G.arrows.left,
           φ.mapArrows.left.base p = (AlgebraicGeometry.stabilizerArrow H).base y)
-    (T : BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
+    (T : AlgebraicGeometry.BigFppfOver C S hS) (x : (G.realization C hS hGU hGR hGP).objects.obj.obj (op T))
     (hx : IsOverPoint C hS hGU hGR hGP ((eqToHom e.symm).left.base u) T x) :
-    Function.Bijective (Functor.verticalAutMap
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
-      (Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w
-      ((Stack.pointwiseToQuotientStackFiber (G.realization C hS hGU hGR hGP) T).obj x).val) := by
+    Function.Bijective (CategoryTheory.Functor.verticalAutMap
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).toFunctor
+      (AlgebraicGeometry.Stack.quotientStackMap (realization C hS φ hGU hGR hGP hHU hHR hHP)).w
+      ((AlgebraicGeometry.Stack.pointwiseToQuotientStackFiber (G.realization C hS hGU hGR hGP) T).obj x).val) := by
   have : Mono φ.mapArrows :=
     (Over.forget S).mono_of_mono_map (inferInstance : Mono φ.mapArrows.left)
-  have := Stack.faithful_quotientStackMap_of_mono (realization C hS φ hGU hGR hGP hHU hHR hHP)
+  have := AlgebraicGeometry.Stack.faithful_quotientStackMap_of_mono (realization C hS φ hGU hGR hGP hHU hHR hHP)
     (mono_realization_mapArrows C hS φ hGU hGR hGP hHU hHR hHP)
   refine ⟨fun α β h => ?_, surjective_verticalAutMap_quotientStackMap_realization C hS φ hGU hGR
     hGP hHU hHR hHP e hφ u hstab T x hx⟩
-  exact Subtype.ext <| Aut.ext <| Iso.ext <| (Stack.quotientStackMap _).toFunctor.map_injective
+  exact Subtype.ext <| Aut.ext <| Iso.ext <| (AlgebraicGeometry.Stack.quotientStackMap _).toFunctor.map_injective
     (congrArg (fun z => (z : Aut _).asIso.hom) (congrArg Subtype.val h))
 
 end Stacks.Groupoids.GroupoidScheme.Hom

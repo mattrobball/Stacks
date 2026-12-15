@@ -166,6 +166,7 @@ derived from it in `SmallSite/DifferentialFormsSheaf.lean`.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -176,7 +177,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite
 
 universe w w' u
@@ -425,9 +426,9 @@ theorem rightAcyclic_zariskiDirectImage_of_isZero
     {G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}}
     (h : IsZero ((derivedZariskiDirectImage S).obj G)) :
     haveI := instHasSheafifyOpensAddCommGrpCat S
-    (zariskiDirectImage S).rightAcyclic G :=
+    (CategoryTheory.Functor.rightAcyclic (zariskiDirectImage S) G) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (zariskiDirectImage S) G).2
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (zariskiDirectImage S) G).2
     inferInstance).2 fun i _ ↦
       Functor.map_isZero (DerivedCategory.Plus.homologyFunctor _ i) h
 
@@ -459,7 +460,7 @@ theorem isZero_derivedZariskiDirectImageFunctor_obj_of_termwise
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj K))) := by
   have hunit : IsIso ((zariskiDirectImage S).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient _).obj K)) := by
-    have hβ := Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic (zariskiDirectImage S)
+    have hβ := CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic (zariskiDirectImage S)
       K.obj K.property fun n ↦ rightAcyclic_zariskiDirectImage_of_isZero S (hzero n)
     have hd := (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc
       (zariskiDirectImage S).rightDerivedFunctorPlus
@@ -866,7 +867,7 @@ needs.
 `crysDifferentialForms_satisfiesVanishingHypotheses` read on the big crystalline category, and it
 is kept because the two clauses of [Stacks, Tag 07KM] are tagged there. -/
 theorem crysDifferentials_satisfiesVanishingHypotheses :
-    (∀ A : Thickening S, (crysDifferentialsRestrictionSheaf S A).IsQuasicoherentOnSite) ∧
+    (∀ A : Thickening S, (SheafOfModules.IsQuasicoherentOnSite (crysDifferentialsRestrictionSheaf S A))) ∧
       ∀ {A B : Thickening S} (g : A ⟶ B), IsClosedImmersion g.targetHom.hom →
         Presheaf.IsLocallySurjective
           (Opens.grothendieckTopology A.thickening.target.scheme)
@@ -899,7 +900,7 @@ of `SmallSite/Remark07LN.lean`, which carries the tag.  The sheaf is built from 
 `SmallSite/DifferentialFormsSheaf.lean`, and its two conditions are derived from the two proved
 here. -/
 theorem crysDifferentialForms_satisfiesVanishingHypotheses (i : ℕ) :
-    (∀ A : Thickening S, (crysDifferentialFormsRestrictionSheaf S A i).IsQuasicoherentOnSite) ∧
+    (∀ A : Thickening S, (SheafOfModules.IsQuasicoherentOnSite (crysDifferentialFormsRestrictionSheaf S A i))) ∧
       SmallSite.CohomologyRestriction.IsSurjectiveComparison
         (SmallSite.crysDifferentialForms S i) :=
   ⟨fun A ↦ crysDifferentialForms_isLocallyQuasiCoherent S A i,
@@ -910,3 +911,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

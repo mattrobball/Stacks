@@ -107,10 +107,10 @@ relative dimension one is Zariski-local on the target. -/
 theorem relativeDimension_of_isLocalModelBundle {X Y : Scheme.{u}} (f : X ⟶ Y)
     (h : IsLocalModelBundle f) [LocallyOfFiniteType f] :
     AlgebraicGeometry.RelativeDimension f 1 := by
-  have _ : IsZariskiLocalAtTarget (locallyOfFiniteTypeRelativeDimension.{u} 1) :=
+  have _ : IsZariskiLocalAtTarget (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} 1) :=
     MorphismProperty.IsLocalAtTarget.of_le Scheme.zariskiPrecoverage_le_fpqcPrecoverage
-  have hP : locallyOfFiniteTypeRelativeDimension.{u} 1 f :=
-    morphismProperty_of_isLocalModelBundle (locallyOfFiniteTypeRelativeDimension.{u} 1) f
+  have hP : AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} 1 f :=
+    morphismProperty_of_isLocalModelBundle (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} 1) f
       (fun B hB b ↦ ⟨locallyOfFiniteType_localModelSpecMap B b,
         relativeDimension_localModelSpecMap B b⟩) h
   exact hP.choose_spec

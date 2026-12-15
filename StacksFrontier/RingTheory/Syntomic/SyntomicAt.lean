@@ -55,11 +55,12 @@ and Lemma 00ST (3) finishes.
 * [Stacks, Tag 00SY](https://stacks.math.columbia.edu/tag/00SY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Algebra.TensorProduct
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### Transport along isomorphisms -/
 
@@ -178,6 +179,7 @@ theorem Algebra.Generators.algebraMap_baseChange_map {R S : Type*} [CommRing R] 
 /-! ### The closed fibre of a localized presentation -/
 
 namespace MvPolynomial.FiberAtPrime
+open scoped _root_.MvPolynomial
 
 variable {R₀ : Type*} [CommRing R₀] {ι : Type*} (Q : Ideal (MvPolynomial ι R₀)) [Q.IsPrime]
 
@@ -215,12 +217,13 @@ theorem exists_isRegular_mk {m : ℕ} (g : Fin m → MvPolynomial ι R₀) {rs :
   refine ⟨fun j ↦ ∑ i, a (j, i) * g i, fun j ↦ Ideal.sum_mem _ fun i _ ↦
     Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩), ?_, ?_⟩
   · rw [hlist]
-    exact hrs.map_mul_unit hu
+    exact (RingTheory.Sequence.IsRegular.map_mul_unit hrs hu)
   · rw [hlist, Ideal.ofList_map_mul_unit hu, hspan]
 
 end MvPolynomial.FiberAtPrime
 
 namespace Algebra.Generators
+open scoped _root_.Algebra _root_.Algebra.Generators
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι : Type*}
   (P : Algebra.Generators R S ι) (q : Ideal S) [q.IsPrime]
@@ -266,7 +269,7 @@ theorem isLocalization_fiberAtPrime
         (P.baseChange ((q.comap (algebraMap P.Ring S)).under R).ResidueField).Ring
         (((q.comap (algebraMap P.Ring S)).under R).Fiber S))).primeCompl := by
     ext x
-    rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, P.basePrime_eq_comap q Q hQ]
+    rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, (basePrime_eq_comap P q Q hQ)]
   unfold IsLocalization.AtPrime
   rw [← hsub]
   exact MvPolynomial.FiberAtPrime.isLocalization _
@@ -295,7 +298,7 @@ theorem Algebra.Presentation.exists_notMem_mul_relation_mem {R S : Type*} [CommR
   set F := (Ideal.span (Set.range f)).map (algebraMap P.Ring (Localization.AtPrime Q'))
   set pA := (Q'.under R).map (algebraMap R (Localization.AtPrime Q'))
   have : Module.Flat R (Localization.AtPrime Q' ⧸ I) :=
-    Module.Flat.of_linearEquiv (P.localizationAtPrimeAlgEquiv q).symm.toLinearEquiv
+    Module.Flat.of_linearEquiv ((Generators.localizationAtPrimeAlgEquiv P.toGenerators q)).symm.toLinearEquiv
   have hFI : F ≤ I := Ideal.map_mono (Ideal.span_le.2 (by rintro _ ⟨j, rfl⟩; exact hf j))
   have hmap : ∀ s : Set P.Ring, ((Ideal.span s).map
       (algebraMap P.Ring (Localization.AtPrime Q'))).map (Ideal.Quotient.mk pA) =
@@ -477,7 +480,7 @@ theorem Algebra.exists_notMem_isRelativeGlobalCompleteIntersection_of_flat {R S 
       (Q.comap (algebraMap
         (P.baseChange ((q.comap (algebraMap P.Ring S)).under R).ResidueField).toGenerators.Ring
         (((q.comap (algebraMap P.Ring S)).under R).Fiber S))) :=
-    P.toGenerators.isLocalization_fiberAtPrime q Q hQ
+    (Generators.isLocalization_fiberAtPrime P.toGenerators q Q hQ)
   obtain ⟨rs, hrs, hrsker⟩ := h00SG.1 hci' (Fin n)
     (P.baseChange ((q.comap (algebraMap P.Ring S)).under R).ResidueField).toGenerators
     (MvPolynomial.FiberAtPrime (q.comap (algebraMap P.Ring S)))
@@ -495,15 +498,15 @@ theorem Algebra.exists_notMem_isRelativeGlobalCompleteIntersection_of_flat {R S 
   obtain ⟨f, hf, hfreg, hfspan⟩ :=
     MvPolynomial.FiberAtPrime.exists_isRegular_mk _ P.relation hrs (hrsker.trans hkerspan)
   have hfker : ∀ j, f j ∈ P.ker := fun j ↦ P.span_range_relation_eq_ker ▸ hf j
-  obtain ⟨G, hG, hGf⟩ := P.exists_notMem_mul_relation_mem q f hfker (by
-    rw [← hfspan, Ideal.ofList_ofFn])
+  obtain ⟨G, hG, hGf⟩ := (Presentation.exists_notMem_mul_relation_mem P q f hfker (by
+    rw [← hfspan, Ideal.ofList_ofFn]))
   have : IsLocalization.AtPrime (MvPolynomial.FiberAtPrime (q.comap (algebraMap P.Ring S)))
       (Q.comap (algebraMap
         (P.toGenerators.baseChange ((q.comap (algebraMap P.Ring S)).under R).ResidueField).Ring
         (((q.comap (algebraMap P.Ring S)).under R).Fiber S))) :=
-    P.toGenerators.isLocalization_fiberAtPrime q Q hQ
-  have hdim := P.toGenerators.relativeDimensionAt_add_length_eq q Q hQ _ hfreg
-    (hfspan.trans hkerspan.symm)
+    (Generators.isLocalization_fiberAtPrime P.toGenerators q Q hQ)
+  have hdim := (Generators.relativeDimensionAt_add_length_eq P.toGenerators q Q hQ _ hfreg
+    (hfspan.trans hkerspan.symm))
   rw [List.length_ofFn] at hdim
   have hGq : algebraMap P.Ring S G ∉ q := hG
   have := isPrime_map_away_of_notMem q hGq
@@ -519,9 +522,9 @@ theorem Algebra.exists_notMem_isRelativeGlobalCompleteIntersection_of_flat {R S 
     rw [Nat.card_eq_fintype_card, Fintype.card_fin] at hdim
     push_cast
     rw [add_left_comm, hdim, add_comm]
-  obtain ⟨h, hh, hrgci⟩ := (P.localizationAwayCompOfMulMem G
+  obtain ⟨h, hh, hrgci⟩ := (Presentation.exists_notMem_isRelativeGlobalCompleteIntersection ((Presentation.localizationAwayCompOfMulMem P G
     (Localization.Away (algebraMap P.Ring S G)) f hfker
-    hGf).exists_notMem_isRelativeGlobalCompleteIntersection _ hdimG
+    hGf)) _ hdimG)
   have := Algebra.IsRelativeGlobalCompleteIntersection.of_presentation _ (hP := hrgci)
   exact Algebra.IsRelativeGlobalCompleteIntersection.exists_notMem_of_localizationAway q hGq hh
 
@@ -607,3 +610,4 @@ theorem Algebra.exists_notMem_syntomic_tfae {R S : Type*} [CommRing R] [CommRing
   tfae_finish
 
 end
+end Stacks

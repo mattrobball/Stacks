@@ -29,9 +29,10 @@ before the extension.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped ChangeOfRings
 
@@ -40,14 +41,15 @@ universe u m
 /-! ### Scalar extension along a ring isomorphism -/
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- The maximal ideal of a local ring is the contraction of the maximal ideal of an isomorphic
 local ring. -/
 theorem comap_ringEquiv_maximalIdeal {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R]
     [IsLocalRing S] (e : R ≃+* S) :
-    Ideal.comap (e : R →+* S) (maximalIdeal S) = maximalIdeal R := by
+    Ideal.comap (e : R →+* S) (_root_.IsLocalRing.maximalIdeal S) = _root_.IsLocalRing.maximalIdeal R := by
   ext r
-  simp only [Ideal.mem_comap, mem_maximalIdeal, mem_nonunits_iff]
+  simp only [Ideal.mem_comap, _root_.IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   refine not_congr ⟨fun h => ?_, fun h => h.map (e : R →+* S)⟩
   simpa only [RingHom.coe_coe, RingEquiv.symm_apply_apply] using h.map (e.symm : S →+* R)
 
@@ -120,13 +122,14 @@ theorem isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv {R S : Type*}
     isWeaklyAssociatedPrime_maximalIdeal_of_semilinearEquiv e φ hφ⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0CTX**, weak association read before the extension of scalars: a point of an
 algebraic space is weakly associated to an `𝒪_X`-module exactly when, at some geometric point
 above it, the maximal ideal of the stalk of the structure sheaf at the corresponding point of
 the small étale site is weakly associated to the stalk of the module there. -/
 @[stacks 0CTX "weak association on the stalk at the point of the small étale site"]
-theorem isWeaklyAssociatedPoint_iff_moduleStalkLarge (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isWeaklyAssociatedPoint_iff_moduleStalkLarge (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property)
     (x : points B S hS X.obj) :
     IsWeaklyAssociatedPoint B S hS X F x ↔
@@ -159,3 +162,4 @@ theorem isWeaklyAssociatedPoint_iff_moduleStalkLarge (B : BigFppfSite.{u}) (S : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

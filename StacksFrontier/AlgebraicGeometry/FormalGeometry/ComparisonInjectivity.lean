@@ -168,22 +168,22 @@ The sections of `Iⁿ F` over an affine open `W` are `I(W)ⁿ Γ(F, W)`, so the 
 `r ∈ I(W)`, hence killed by `1 - r`; and `r` lies in the prime of the point, so `1 - r` does
 not, which for a quasi-coherent module is exactly the vanishing of the germ. -/
 theorem germ_eq_zero_of_forall_mem_idealPowerMultiple {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] (W : X.affineOpens) {y : X}
+    (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (W : X.affineOpens) {y : X}
     (hy : y ∈ W.val) (hyI : y ∈ I.support) (s : Γ(F, W.val))
     (hs : ∀ n : ℕ, s ∈ (idealPowerMultiple I n F).toSubmodule.obj (op W.val)) :
     F.presheaf.germ W.val y hy s = 0 := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hft : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hnoeth : IsNoetherianRing Γ(X, W.val) := IsLocallyNoetherian.component_noetherian W
   have hfin : Module.Finite Γ(X, W.val) Γ(F,
-      W.val) := moduleFinite_sections_on_affine F W.val W.property
+      W.val) := AlgebraicGeometry.moduleFinite_sections_on_affine F W.val W.property
   have hmem : s ∈ ⨅ i : ℕ, I.ideal W ^ i • (⊤ : Submodule Γ(X, W.val) Γ(F, W.val)) :=
     Submodule.mem_iInf _ |>.2 fun n =>
       (idealPowerMultiple_toSubmodule_obj_affine I n F W) ▸ hs n
   obtain ⟨r, hr⟩ := (Ideal.mem_iInf_smul_pow_eq_bot_iff (I.ideal W) s).1 hmem
   have hrp : (r : Γ(X, W.val)) ∈ (W.property.primeIdealOf ⟨y, hy⟩).asIdeal :=
     ideal_le_primeIdealOf_of_mem_support I W hy hyI r.property
-  refine (germ_eq_zero_iff_exists_smul_eq_zero_affine F W.val W.property y hy s).2
+  refine (AlgebraicGeometry.germ_eq_zero_iff_exists_smul_eq_zero_affine F W.val W.property y hy s).2
     ⟨1 - (r : Γ(X, W.val)), fun hc => ?_, ?_⟩
   · exact (W.property.primeIdealOf ⟨y, hy⟩).isPrime.ne_top
       ((Ideal.eq_top_iff_one _).2 (by simpa using add_mem hc hrp))
@@ -250,7 +250,7 @@ theorem mono_comparisonMap_of_forall
 /-- A section of `F` near the formal locus which the comparison kills has vanishing germ at
 every point of the support of `I · 𝒪_U`: the comparison kills it modulo `Iⁿ` for every `n`, and
 Krull's intersection theorem does the rest on an affine neighbourhood of the point. -/
-theorem germ_eq_zero_of_comparisonAt_apply_eq_zero [IsNoetherianRing A] [F.IsCoherent]
+theorem germ_eq_zero_of_comparisonAt_apply_eq_zero [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (V : OpensNearVanishing A I a) (s : ToType ((sectionsNearVanishing A I a F).obj V))
     (hsz : ConcreteCategory.hom (comparisonAt A I a F V) s = 0)
     {y : (complementZeroLocus A a : Scheme)}
@@ -283,7 +283,7 @@ along the formal locus by Krull's intersection theorem, which is
 `Stacks.Algebraization.germ_eq_zero_of_comparisonAt_apply_eq_zero`, and the support of `F` is
 the closure of its associated points, each of which specializes into the formal locus after the
 depth-one reduction of Tag 0DX3. -/
-theorem mono_comparisonMap_of_forall_germ_eq_zero [IsNoetherianRing A] [F.IsCoherent]
+theorem mono_comparisonMap_of_forall_germ_eq_zero [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)]
     (h : ∀ (V : OpensNearVanishing A I a) (s : ToType ((sectionsNearVanishing A I a F).obj V)),
       (∀ (y : (complementZeroLocus A a : Scheme))
         (hy : y ∈ (idealSheafNearVanishing A I a).support),

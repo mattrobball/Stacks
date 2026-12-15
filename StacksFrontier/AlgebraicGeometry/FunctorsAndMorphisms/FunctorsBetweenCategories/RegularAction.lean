@@ -38,11 +38,13 @@ statement one actually wants, with `A` itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable (A B : Type u) [CommRing A] [CommRing B]
 
@@ -314,3 +316,4 @@ public lemma isoOfRegularAction_hom_app
   exact ((cancel_epi (F.map r.hom)).mp hreg').symm
 
 end ModuleCat
+end Stacks

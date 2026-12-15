@@ -91,9 +91,10 @@ comparison at a module orthogonal on the right to the acyclic ones.
 * [Stacks Project, Tag 0BYW](https://stacks.math.columbia.edu/tag/0BYW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -237,7 +238,7 @@ instance homModuleFunctorCommShift : (homModuleFunctor A B N L).CommShift ℤ wh
   commShiftIso k := (homModuleFunctorShiftIso A B N L k).symm
   commShiftIso_zero := by
     ext P
-    refine Iso.inv_eq_hom_of_hom_eq_inv
+    refine CategoryTheory.Iso.inv_eq_hom_of_hom_eq_inv
       (z := (Functor.CommShift.isoZero (homModuleFunctor A B N L) ℤ).app P) ?_
     refine HomModuleData.shiftComparison_unique (homPresentationShiftIso_apply A B N L P 0) ?_
     rw [show ((Functor.CommShift.isoZero (homModuleFunctor A B N L) ℤ).app P).inv =
@@ -245,7 +246,7 @@ instance homModuleFunctorCommShift : (homModuleFunctor A B N L).CommShift ℤ wh
     exact isShiftComparison_shiftZeroCompare A B N L P
   commShiftIso_add a b := by
     ext P
-    refine Iso.inv_eq_hom_of_hom_eq_inv
+    refine CategoryTheory.Iso.inv_eq_hom_of_hom_eq_inv
       (z := (Functor.CommShift.isoAdd (homModuleFunctorShiftIso A B N L a).symm
         (homModuleFunctorShiftIso A B N L b).symm).app P) ?_
     refine HomModuleData.shiftComparison_unique
@@ -643,3 +644,4 @@ instance derivedHomFunctor_isTriangulated :
 end DifferentialGradedModule
 
 end
+end Stacks

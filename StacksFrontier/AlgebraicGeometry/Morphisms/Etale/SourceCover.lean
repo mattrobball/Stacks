@@ -34,39 +34,42 @@ finite presentation.
 * [Stacks Project, Tag 036W](https://stacks.math.columbia.edu/tag/036W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of schemes with an étale covering of its source along which it becomes étale is
 étale.** No finite presentation hypothesis is needed: unlike descent along a flat base change,
 descent along an étale covering of the source supplies local finite presentation itself. -/
-theorem etale_of_forall_comp_etale {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
-    {W : ι → Scheme.{u}} (g : ∀ i, W i ⟶ X)
+theorem etale_of_forall_comp_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
+    {W : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, W i ⟶ X)
     (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (g i).base)
-    (hg : ∀ i, Etale (g i)) (hgf : ∀ i, Etale (g i ≫ f)) :
-    Etale f := by
-  refine MorphismProperty.IsLocalAtSource.of_forall_comp (P := @Etale.{u})
-    (K := Scheme.etalePrecoverage) (R := Presieve.ofArrows W g)
-    ((Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).mpr ⟨hsurj, hg⟩) ?_
+    (hg : ∀ i, AlgebraicGeometry.Etale (g i)) (hgf : ∀ i, AlgebraicGeometry.Etale (g i ≫ f)) :
+    AlgebraicGeometry.Etale f := by
+  refine MorphismProperty.IsLocalAtSource.of_forall_comp (P := @AlgebraicGeometry.Etale.{u})
+    (K := AlgebraicGeometry.Scheme.etalePrecoverage) (R := Presieve.ofArrows W g)
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mpr ⟨hsurj, hg⟩) ?_
   rintro U k ⟨i⟩
   exact hgf i
 
 /-- **A morphism of schemes is étale as soon as every point of its source is in the range of an
 étale morphism whose composite with it is étale.** The covering family is indexed by the points
 of the source. -/
-theorem etale_of_forall_exists_etale_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (H : ∀ x : X, ∃ (W : Scheme.{u}) (g : W ⟶ X), Etale g ∧ Etale (g ≫ f) ∧
+theorem etale_of_forall_exists_etale_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (H : ∀ x : X, ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ X), AlgebraicGeometry.Etale g ∧ AlgebraicGeometry.Etale (g ≫ f) ∧
       x ∈ Set.range g.base) :
-    Etale f := by
+    AlgebraicGeometry.Etale f := by
   choose W g hg hgf hmem using H
   exact etale_of_forall_comp_etale f g (fun x => ⟨x, hmem x⟩) hg hgf
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -100,15 +100,17 @@ proof; Stacks 01CU, which the tensor powers and their addition law realise, is r
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (L : Modules.{u, u} B S hS X.obj X.property) [IsInvertibleModule X L]
 
 section Pairing
@@ -158,7 +160,7 @@ def sheafTensorIntTensorPowPairingIso (a b : ℤ) (hab : a + b = 0) :
 invertibility of `L` — a statement about the tensor product of Stacks 01CS — does not give
 directly. -/
 def hasInverseIntTensorPowModule (n : ℤ) :
-    MonoidalCategory.HasInverse (intTensorPowModule B S hS X L n) where
+    CategoryTheory.MonoidalCategory.HasInverse (intTensorPowModule B S hS X L n) where
   inv := intTensorPowModule B S hS X L (-n)
   isoLeft := tensorObjIntTensorPowPairingIso B S hS X L n (-n) (by ring)
   isoRight := tensorObjIntTensorPowPairingIso B S hS X L (-n) n (by ring)
@@ -255,14 +257,14 @@ attribute [local instance] modulesMonoidalCategory
 `AlgebraicGeometry.Space.modulesMonoidalCategory`.  This is (3) ⇒ (2) of Stacks 0FFM applied to
 the two-sided tensor inverse `AlgebraicGeometry.Space.hasInverseIntTensorPowModule`. -/
 instance isEquivalence_tensorRight_intTensorPowModule (n : ℤ) :
-    (tensorRight (intTensorPowModule B S hS X L n)).IsEquivalence :=
+    (MonoidalCategory.tensorRight (intTensorPowModule B S hS X L n)).IsEquivalence :=
   CategoryTheory.Equivalence.isEquivalence_functor
     (hasInverseIntTensorPowModule B S hS X L n).tensorRightEquivalence
 
 /-- **`- ⊗ L^{⊗ n}` reflects epimorphisms**, for the tensor product of
 `AlgebraicGeometry.Space.modulesMonoidalCategory`: it is an equivalence, hence faithful. -/
 theorem reflectsEpimorphisms_tensorRight_intTensorPowModule (n : ℤ) :
-    (tensorRight (intTensorPowModule B S hS X L n)).ReflectsEpimorphisms :=
+    (MonoidalCategory.tensorRight (intTensorPowModule B S hS X L n)).ReflectsEpimorphisms :=
   Functor.reflectsEpimorphisms_of_faithful _
 
 attribute [local instance]
@@ -273,7 +275,7 @@ product of `AlgebraicGeometry.Space.modulesMonoidalCategory`. -/
 theorem epi_whiskerRight_intTensorPowModule_iff (n : ℤ)
     {F G : Modules.{u, u} B S hS X.obj X.property} (f : F ⟶ G) :
     Epi (f ▷ intTensorPowModule B S hS X L n) ↔ Epi f :=
-  Functor.epi_map_iff_epi (tensorRight (intTensorPowModule B S hS X L n)) f
+  Functor.epi_map_iff_epi (MonoidalCategory.tensorRight (intTensorPowModule B S hS X L n)) f
 
 end Monoidal
 
@@ -282,3 +284,4 @@ end Epi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

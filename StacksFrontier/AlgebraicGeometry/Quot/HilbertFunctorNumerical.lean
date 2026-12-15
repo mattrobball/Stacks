@@ -107,15 +107,17 @@ Not proved, and therefore not claimed by the tag:
 * [Stacks Project, Tag 0D01](https://stacks.math.columbia.edu/tag/0D01)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The fibrewise numerical invariants of the families classified by the Hilbert functor of
 `f : X ⟶ Y`, indexed by a set `I`.
@@ -230,3 +232,4 @@ end HilbertEulerData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,8 +43,8 @@ The affine case, at the standard model and with a perfect *complex* on `X`, is
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -74,7 +74,7 @@ theorem exists_isPerfect_retract_derivedRestrict (X : Scheme.{u}) [CompactSpace 
       ((DerivedCategory.homologyFunctor X.Modules i).obj 0).IsQuasicoherent := fun i =>
     ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       ((DerivedCategory.homologyFunctor X.Modules i).map_isZero (isZero_zero _)).isoZero.symm
-      (isQuasicoherent_zero X)
+      (AlgebraicGeometry.isQuasicoherent_zero X)
   obtain ⟨R, e, -, hR, -⟩ := exists_isPerfect_lift U.ι P hP 0 h0 0
   exact ⟨R, hR, ⟨{ i := biprod.inl ≫ e.inv, r := e.hom ≫ biprod.fst, retract := by simp }⟩⟩
 

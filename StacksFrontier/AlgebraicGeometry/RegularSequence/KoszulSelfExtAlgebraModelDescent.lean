@@ -113,12 +113,12 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ) [QuasiIso K.augmentation]
   (I : CochainComplex (StructureSheafModules Rc) ℤ) [I.IsKInjective]
   (κ : cochain Rc K ⟶ I) [QuasiIso κ]
   (hbdd : {i : ℤ | ¬ IsZero ((cochain Rc K).X i)}.Finite)
-  (hterm : ∀ i, RingedSite.IsFiniteFreeSummand (ringedSite Rc) ((cochain Rc K).X i))
+  (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) ((cochain Rc K).X i))
   (D : DerivedCategory (StructureSheafModules Rc)) (ε : DerivedCategory.Q.obj I ≅ D)
 
 include K κ hbdd hterm in

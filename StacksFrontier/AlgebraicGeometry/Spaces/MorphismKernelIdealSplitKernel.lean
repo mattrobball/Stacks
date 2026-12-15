@@ -46,17 +46,19 @@ two through that common spelling is what makes the comparison `rfl` at a variabl
 * [Stacks Project, Tag 02HP](https://stacks.math.columbia.edu/tag/02HP), the consumer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The sections over `U` of the direct image along `f` of the inverse image along `f` of a
@@ -64,7 +66,7 @@ sheaf of sets on the small étale site of `Y`. -/
 noncomputable abbrev directInverseSectionsOfHom (f : X ⟶ Y)
     (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) : Type u :=
-  (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
+  (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).obj
     ((smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.obj
       ((smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.obj G))
 
@@ -75,8 +77,8 @@ noncomputable def ringDirectInverseSectionOfHom (f : X ⟶ Y)
     (t : structureRingSheaf B S hS Y ⟶ Rt)
     (U : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (z : ToType ((directImageInverseImageStructureSheaf B S hS f).obj.obj U)) :
-    directInverseSectionsOfHom B S hS f U (Sheaf.ringSheaf Rt) :=
-  (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
+    directInverseSectionsOfHom B S hS f U (CategoryTheory.Sheaf.ringSheaf Rt) :=
+  (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map
     ((smallEtaleRingedToposHom B S hS f).toToposHom.pushforward.map
       ((smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage.map
         ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map t))) z
@@ -143,7 +145,7 @@ theorem pushforwardInverseImageCommRingOfHom_val_app (f : X ⟶ Y)
         (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage
         ((Stacks.forgetCommRingSheaf.{u, u + 1, u} (SmallEtale.topology B S hS Y.obj)).map h))
   exact congrArg
-    (fun m ↦ (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map m z) key
+    (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) U).map m z) key
 
 /-! ### The counit, and the inverse-image form of the structure map on sections -/
 
@@ -357,3 +359,4 @@ theorem exists_directImageInverseImageKernelIdealIota (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

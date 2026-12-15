@@ -28,7 +28,7 @@ in `D(𝒪_Z)`, where `𝒩` is the normal sheaf of `i`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -83,10 +83,10 @@ def twistedInverseImageIsoOfIsKoszulRegularImmersion [CompactSpace X] [QuasiSepa
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := Z.ringCatSheaf)
       (Stacks.Conormal.conormalSheaf i) r] :
     (DerivedCategory.singleFunctor Z.Modules r).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) r) ≅
       ((twistedInverseImage i hpush).obj
         (DerivedPushforward.derivedStructureSheaf X)).obj :=
-  haveI := perfect_of_isKoszulRegularImmersion i hi
+  haveI := AlgebraicGeometry.perfect_of_isKoszulRegularImmersion i hi
   twistedInverseImageIso i inferInstance
     (exists_koszulPresentation_of_isKoszulRegularImmersion i hi r)
 

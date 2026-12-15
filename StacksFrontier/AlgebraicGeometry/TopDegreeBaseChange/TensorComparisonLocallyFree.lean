@@ -168,11 +168,11 @@ def higherDirectImageTensorIsoZero_of_cover_restrict_free
     {I : Type*} (U : I → Y.Opens) (hU : IsOpenCover U) (J : I → Type) [∀ i, Finite (J i)]
     (e : ∀ i, openRestrictModule (U i) (freeStructureModule Y.toRingedSpace (J i)) ≅
       openRestrictModule (U i) G) :
-    { iso : ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    { iso : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G //
       iso.inv = higherDirectImageTensorMapZero f F G } :=
   higherDirectImageTensorIsoZero f F G
     (isIso_projectionFormulaMap_of_cover_restrict_free f F G U hU J e)
@@ -193,11 +193,11 @@ def topDirectImageTensorComparisonZeroLocallyFree
     {I : Type*} (U : I → Y.Opens) (hU : IsOpenCover U) (J : I → Type) [∀ i, Finite (J i)]
     (e : ∀ i, openRestrictModule (U i) (freeStructureModule Y.toRingedSpace (J i)) ≅
       openRestrictModule (U i) G) :
-    { iso : ((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    { iso : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj F)).obj G //
       IsHigherDirectImageTensorMap f F G 0 iso.inv } :=
   topDirectImageTensorComparisonZero f F G hc
     (isIso_projectionFormulaMap_of_cover_restrict_free f F G U hU J e)
@@ -217,11 +217,11 @@ def topDirectImageTensorComparisonAffineLocallyFree (n : ℕ)
     {I : Type*} (U : I → Y.Opens) (hU : IsOpenCover U) (J : I → Type) [∀ i, Finite (J i)]
     (e : ∀ i, openRestrictModule (U i) (freeStructureModule Y.toRingedSpace (J i)) ≅
       openRestrictModule (U i) G) :
-    { iso : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { iso : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj F).obj
             ((Scheme.Modules.pullback f).obj G)) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).obj G //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).obj G //
       IsHigherDirectImageTensorMap f F G n iso.inv } :=
   match n with
   | 0 => topDirectImageTensorComparisonZeroLocallyFree f F G (hc rfl) U hU J e
@@ -245,13 +245,13 @@ def topDirectImageTensorComparisonSituationLocallyFree {X Y X' Y' : Scheme.{u}} 
     {I : Type*} (U : I → Y'.Opens) (hU : IsOpenCover U) (J : I → Type) [∀ i, Finite (J i)]
     (e : ∀ i, openRestrictModule (U i) (freeStructureModule Y'.toRingedSpace (J i)) ≅
       openRestrictModule (U i) G') :
-    { iso : ((Scheme.Modules.pushforward f').rightDerivedPlus
-            ((TopDegreeBaseChangeSituation.ofIsAffineHom f 0 g' f' g sq).d : ℤ)).obj
+    { iso : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f')
+            ((TopDegreeBaseChangeSituation.ofIsAffineHom f 0 g' f' g sq).d : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X'.sheaf).obj F').obj
             ((Scheme.Modules.pullback f').obj G')) ≅
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y'.sheaf).obj
-          (((Scheme.Modules.pushforward f').rightDerivedPlus
-            ((TopDegreeBaseChangeSituation.ofIsAffineHom f 0 g' f' g sq).d : ℤ)).obj F')).obj G' //
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f')
+            ((TopDegreeBaseChangeSituation.ofIsAffineHom f 0 g' f' g sq).d : ℤ))).obj F')).obj G' //
       IsHigherDirectImageTensorMap f' F' G'
         (TopDegreeBaseChangeSituation.ofIsAffineHom f 0 g' f' g sq).d iso.inv } :=
   topDirectImageTensorComparisonZeroLocallyFree f' F' G' hc U hU J e
@@ -267,7 +267,7 @@ nonzero because its sections over the whole target are the functions on the whol
 This is what keeps the statements of this file away from the degenerate reading in which both
 sheaves of conclusion (b) vanish and the isomorphism between them says nothing. -/
 theorem not_isZero_rightDerivedPlusZero_unit [Nontrivial Γ(X, (⊤ : X.Opens))] :
-    ¬ IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus ((0 : ℕ) : ℤ)).obj
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((0 : ℕ) : ℤ))).obj
       (show X.Modules from structureModule X.toRingedSpace)) := by
   intro h
   exact TopDegreeBaseChangeSituation.not_isZero_pushforward_unit f

@@ -90,13 +90,15 @@ which `AlgebraicGeometry.DescentData.isFamilyEffective_of_forall_reindex` reduce
 * [Stacks Project, Tag 023W](https://stacks.math.columbia.edu/tag/023W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
 /-- **Effective descent along a single quasi-compact fpqc covering reduces to the case of an
 affine base.** Let `P` be a property of morphisms of schemes stable under base change. If every
@@ -106,23 +108,23 @@ morphism onto an *affine* base, is effective, then so is every such datum over a
 This is `AlgebraicGeometry.DescentDatum.isEffective_of_isAffineHom_of_affineBaseCase` with
 affineness of the structure morphism replaced by `P`: the only property of affine morphisms used
 there is that the base change of the datum along an open immersion of the base keeps it. -/
-theorem isEffective_of_affineBaseCase {P : MorphismProperty Scheme.{u}}
-    [P.IsStableUnderBaseChange] {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f]
-    (H : ∀ (S' X' : Scheme.{u}) (f' : X' ⟶ S') [IsAffine S'] [Surjective f'] [Flat f']
-      [QuasiCompact f'] (D' : DescentDatum f'), P D'.over.hom → DescentData.IsEffective D')
+theorem isEffective_of_affineBaseCase {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsStableUnderBaseChange] {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f]
+    (H : ∀ (S' X' : AlgebraicGeometry.Scheme.{u}) (f' : X' ⟶ S') [AlgebraicGeometry.IsAffine S'] [AlgebraicGeometry.Surjective f'] [AlgebraicGeometry.Flat f']
+      [AlgebraicGeometry.QuasiCompact f'] (D' : DescentDatum f'), P D'.over.hom → DescentData.IsEffective D')
     (D : DescentDatum f) (hP : P D.over.hom) : DescentData.IsEffective D := by
   refine isEffective_of_forall_exists_restrictOpen D fun v ↦ ?_
   obtain ⟨U, hU, hvU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := S) (x := (D.over.hom ≫ f).base v) (U := ⊤) trivial
   refine ⟨(D.over.hom ≫ f) ⁻¹ᵁ U, D.isTransitionInvariant_preimage_base U, hvU, ?_⟩
-  have : IsAffine U.toScheme := hU
-  have : Surjective (f ∣_ U) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f U).flip inferInstance
-  have : Flat (f ∣_ U) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f U).flip inferInstance
-  have : QuasiCompact (f ∣_ U) :=
-    MorphismProperty.of_isPullback (isPullback_morphismRestrict f U).flip inferInstance
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.Surjective (f ∣_ U) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip inferInstance
+  have : AlgebraicGeometry.Flat (f ∣_ U) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip inferInstance
+  have : AlgebraicGeometry.QuasiCompact (f ∣_ U) :=
+    MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U).flip inferInstance
   obtain ⟨Q⟩ := nonempty_descended_of_isEffective
     (H U.toScheme (f ⁻¹ᵁ U).toScheme (f ∣_ U) (D.restrictBaseOpen U)
       (MorphismProperty.of_isPullback (D.isPullback_restrictBaseOpenProj U) hP))
@@ -143,11 +145,11 @@ finite presentation, by `AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecover
   sga "3 VIII 1.7.2" "(ii), special case",
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "partial"]
-theorem isEffective_of_isIndQuasiAffineHom_of_affineBase {S X : Scheme.{u}} [IsAffine S]
-    {f : X ⟶ S} (hcov : Presieve.singleton f ∈ Scheme.fpqcPrecoverage S) (D : DescentDatum f)
+theorem isEffective_of_isIndQuasiAffineHom_of_affineBase {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    {f : X ⟶ S} (hcov : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentDatum f)
     (hiqa : IsIndQuasiAffineHom D.over.hom) : DescentData.IsEffective D := by
   have hfam : Presieve.ofArrows (fun _ : ULift.{u} Unit ↦ X) (fun _ ↦ f) ∈
-      Scheme.fpqcPrecoverage S := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage S := by
     rw [DescentData.ofArrows_const_eq_singleton]
     exact hcov
   exact DescentData.isEffective_of_isFamilyEffective
@@ -167,8 +169,8 @@ morphism, over an arbitrary base",
   sga "1 VIII 7.9" "partial",
   sga "3 X 5.4" "special case",
   sga "3 XI 4.2" "more general"]
-theorem isEffective_of_isIndQuasiAffineHom_of_quasiCompact {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
+theorem isEffective_of_isIndQuasiAffineHom_of_quasiCompact {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
     (hiqa : IsIndQuasiAffineHom D.over.hom) : DescentData.IsEffective D :=
   isEffective_of_affineBaseCase (P := @IsIndQuasiAffineHom)
     (fun _ _ f' _ _ _ _ D' h' ↦
@@ -185,10 +187,10 @@ Such a structure morphism is ind-quasi-affine by Stacks 0AP9, so this is Gabber'
 `AlgebraicGeometry.DescentDatum.isEffective_of_isIndQuasiAffineHom_of_quasiCompact`. -/
 @[stacks 02W8 "the scheme-descent-datum form, for a single quasi-compact chart",
   sga "3 X 5.4" "special case"]
-theorem isEffective_of_isSeparated_of_locallyQuasiFinite {S X : Scheme.{u}} {f : X ⟶ S}
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
-    (hsep : IsSeparated D.over.hom) (hqf : LocallyQuasiFinite D.over.hom)
-    (hft : LocallyOfFiniteType D.over.hom) : DescentData.IsEffective D :=
+theorem isEffective_of_isSeparated_of_locallyQuasiFinite {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
+    (hsep : AlgebraicGeometry.IsSeparated D.over.hom) (hqf : AlgebraicGeometry.LocallyQuasiFinite D.over.hom)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType D.over.hom) : DescentData.IsEffective D :=
   have := hsep
   have := hqf
   have := hft
@@ -198,6 +200,7 @@ theorem isEffective_of_isSeparated_of_locallyQuasiFinite {S X : Scheme.{u}} {f :
 end AlgebraicGeometry.DescentDatum
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
 /-! Gabber's theorem in full, [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK), is
 `AlgebraicGeometry.DescentData.isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex` in
@@ -222,14 +225,14 @@ covering family is an fpqc covering family, so this is Gabber's effectivity
 `AlgebraicGeometry.DescentData.isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex`. -/
 @[stacks 02W8, sga "3 X 5.4" "more general"]
 theorem isFamilyEffective_of_forall_isSeparated_of_locallyQuasiFinite {ι : Type v}
-    {S : Scheme.{u}} {X : ι → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) (D : DescentData f)
-    (hsep : ∀ i, IsSeparated (D.obj i).hom)
-    (hqf : ∀ i, LocallyQuasiFinite (D.obj i).hom)
-    (hft : ∀ i, LocallyOfFiniteType (D.obj i).hom) :
+    {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) (D : DescentData f)
+    (hsep : ∀ i, AlgebraicGeometry.IsSeparated (D.obj i).hom)
+    (hqf : ∀ i, AlgebraicGeometry.LocallyQuasiFinite (D.obj i).hom)
+    (hft : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (D.obj i).hom) :
     D.IsFamilyEffective :=
   isFamilyEffective_of_forall_isIndQuasiAffineHom_of_anyIndex f
-    (Scheme.fppfPrecoverage_le_fpqcPrecoverage S hf) D fun i ↦
+    (AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage S hf) D fun i ↦
       have := hsep i
       have := hqf i
       have := hft i
@@ -238,3 +241,4 @@ theorem isFamilyEffective_of_forall_isSeparated_of_locallyQuasiFinite {ι : Type
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

@@ -49,15 +49,17 @@ properties of composition with `j` are instances, full faithfulness through the 
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Direct image of abelian étale sheaves along the étale morphism `U ⟶ X`: the right adjoint
@@ -79,7 +81,7 @@ public def abelianDirectImageAdjunction :
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X hX)
 
-variable [IsOpenImmersion (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
 
 /-- **Stacks 0F70.** Along an open immersion `U ⟶ X` the counit of the adjunction between
 restriction and direct image is an isomorphism: an abelian étale sheaf on `U` is recovered from
@@ -90,7 +92,7 @@ which is exactly the situation of Stacks 00XT. -/
 public theorem abelianDirectImageAdjunction_counit_isIso :
     IsIso (abelianDirectImageAdjunction B X hX U).counit := by
   have : Mono U.obj.hom := B.inclusion.mono_of_mono_map inferInstance
-  exact Functor.isIso_sheafAdjunctionCocontinuous_counit (smallEtalePostcompose B X hX U)
+  exact CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit (smallEtalePostcompose B X hX U)
     AddCommGrpCat.{u + 1} (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X hX)
 
@@ -104,3 +106,4 @@ public def abelianDirectImage_fullyFaithful :
 end AlgebraicGeometry
 
 end
+end Stacks

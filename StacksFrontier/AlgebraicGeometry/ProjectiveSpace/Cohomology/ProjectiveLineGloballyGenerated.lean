@@ -98,8 +98,8 @@ arbitrary commutative ring `R`. -/
 public theorem isZero_cohomology_one_of_generatingSections_line
     (F : (AlgebraicGeometry.Proj (polyGrading R 1)).Modules) [F.IsQuasicoherent]
     (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-      (AlgebraicGeometry.Proj (polyGrading R 1))).rightDerivedPlus 1).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+      (AlgebraicGeometry.Proj (polyGrading R 1))) 1)).obj F) := by
   have : CompactSpace (AlgebraicGeometry.Proj (polyGrading R 1)) := compactSpace_proj R 1
   have : QuasiSeparatedSpace (AlgebraicGeometry.Proj (polyGrading R 1)) :=
     Stacks.ProjAmple.quasiSeparatedSpace_proj_polyGrading R 1

@@ -96,7 +96,7 @@ universe u v w r t
 
 namespace Stacks.MayerVietoris.CanonicalMapOfComplexes
 
-open CochainComplex.FilteredInjective.Hom (biprod_map_id)
+open _root_.Stacks.CochainComplex.FilteredInjective.Hom (biprod_map_id)
 
 
 open MappingCoconeAux
@@ -223,7 +223,7 @@ noncomputable def secondMapNatTrans : biprodComplexFunctor S sq ⟶ complexFunct
 /-- The induced map of mapping cocones of an identity is the identity. -/
 theorem mappingCoconeMap_id (I : CochainComplex A ℤ) :
     mappingCoconeMap S sq (𝟙 I) = 𝟙 (CochainComplex.mappingCocone (secondMap S sq I)) := by
-  refine hom_ext _ (fun p => ?_) (fun p => ?_)
+  refine Stacks.MappingCoconeAux.hom_ext _ (fun p => ?_) (fun p => ?_)
   · rw [mappingCoconeMap_f_fst_f, CategoryTheory.Functor.map_id,
       CategoryTheory.Functor.map_id, biprod_map_id]
     simp
@@ -233,7 +233,7 @@ theorem mappingCoconeMap_id (I : CochainComplex A ℤ) :
 /-- The induced maps of mapping cocones compose. -/
 theorem mappingCoconeMap_comp {I I' I'' : CochainComplex A ℤ} (f : I ⟶ I') (g : I' ⟶ I'') :
     mappingCoconeMap S sq (f ≫ g) = mappingCoconeMap S sq f ≫ mappingCoconeMap S sq g := by
-  refine hom_ext _ (fun p => ?_) (fun p => ?_)
+  refine Stacks.MappingCoconeAux.hom_ext _ (fun p => ?_) (fun p => ?_)
   · rw [mappingCoconeMap_f_fst_f, HomologicalComplex.comp_f, Category.assoc,
       mappingCoconeMap_f_fst_f, ← Category.assoc, mappingCoconeMap_f_fst_f, Category.assoc,
       Functor.map_comp, Functor.map_comp, biprod_map_comp, HomologicalComplex.comp_f]
@@ -321,7 +321,7 @@ theorem mappingCoconeMap_eq_shift_coneMap {I I' : CochainComplex A ℤ} (f : I �
           (biprod.map ((complexFunctor S sq.X₃).map f) ((complexFunctor S sq.X₂).map f))
           ((complexFunctor S sq.X₁).map f) (secondMap_square S sq f)) :=
   congrArg (shiftFunctor (CochainComplex B ℤ) (-1 : ℤ)).map
-    (mapArrowHom_eq_coneMap _ _ _ (secondMapArrowMap S sq f))
+    (Stacks.MappingCoconeAux.mapArrowHom_eq_coneMap _ _ _ (secondMapArrowMap S sq f))
 
 /-- Naturality of the mapping-cone right inclusion followed by the shift comparison, in the
 spelling in which both sides are compositions of maps of mapping cones. -/

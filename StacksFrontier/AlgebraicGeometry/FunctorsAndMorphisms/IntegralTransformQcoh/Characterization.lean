@@ -62,10 +62,11 @@ splitting asked for is a splitting of `𝒪_{X,x}`-modules.
 * [Stacks Project, Tag 0GPA](https://stacks.math.columbia.edu/tag/0GPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -672,7 +673,7 @@ theorem exists_iso_quasicoherentIntegralTransform_of_isStalkwiseSplitLeftExact
       F.Linear R)
     (hsum : ∀ I : Type u, PreservesColimitsOfShape (Discrete I) F)
     (h₂ : PreservesFiniteColimitsAfterAffineOpens R X F) (h₃ : IsStalkwiseSplitLeftExact F) :
-    ∃ K : Scheme.QuasicoherentModules (pullback X.hom Y.hom),
+    ∃ K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom),
       Nonempty (F ≅ quasicoherentIntegralTransform R X Y K) := by
   classical
   have hF : affineOpenRightExactLinearCoproductFunctor R X Y F :=
@@ -740,7 +741,7 @@ variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
 monomorphism.**  It is `pr_1^*(−) ⊗ K`, and on the stalk at a point `z` of `X ×_R Y` it is
 `K_z ⊗_{𝒪_{X, pr_1 z}} (−)_{pr_1 z}`. -/
 theorem mono_integralTransformIntegrand_map
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
     {A B : Scheme.QuasicoherentModules X.left} (φ : A ⟶ B)
     (hφ : ∀ x : X.left, IsSplitMono
       ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.left.ringCatSheaf x).map φ.hom)) :
@@ -751,14 +752,14 @@ theorem mono_integralTransformIntegrand_map
       exists_comp_stalkMapL_eq_id φ.hom _ (hφ _)
   let e := Functor.isoWhiskerLeft (Scheme.Modules.pullback (pullback.fst X.hom Y.hom))
     ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-      ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property (K.obj)))
+      ((Limits.pullback X.hom Y.hom)).presheaf ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property (K.obj)))
   have hn := e.hom.naturality φ.hom
   have : Mono (e.hom.app A.obj) := inferInstanceAs (Mono (e.app A.obj).hom)
   have : Mono ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-        ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
-          ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))).map φ.hom ≫
+        ⟨(Limits.pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+          ((Limits.pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
+          ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))).map φ.hom ≫
         e.hom.app B.obj) := by
     rw [hn]
     exact @mono_comp _ _ _ _ _ _ _ _ h
@@ -768,21 +769,21 @@ theorem mono_integralTransformIntegrand_map
 /-- The integrand `pr_1^*(−) ⊗ K` of an integral transform is right exact, with no hypothesis on
 the kernel: inverse image is a left adjoint and tensor product commutes with colimits. -/
 theorem preservesFiniteColimits_integralTransformIntegrand
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     PreservesFiniteColimits (integralTransformIntegrand R X Y K) := by
-  let J := Opens.grothendieckTopology (pullback X.hom Y.hom).carrier
-  let R' : Sheaf J CommRingCat := ⟨(pullback X.hom Y.hom).presheaf, (pullback X.hom Y.hom).IsSheaf⟩
+  let J := Opens.grothendieckTopology (Limits.pullback X.hom Y.hom).carrier
+  let R' : Sheaf J CommRingCat := ⟨(Limits.pullback X.hom Y.hom).presheaf, (Limits.pullback X.hom Y.hom).IsSheaf⟩
   have hten : PreservesColimitsOfSize.{u, u}
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-        ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
-          ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
+        ⟨(Limits.pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+          ((Limits.pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
+          ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
     Stacks.SheafOfModules.TensorColimits.tensorLeft_preservesColimits J R' K.obj
   have h₁ : PreservesFiniteColimits
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-        ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
-          ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
+        ⟨(Limits.pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
+          ((Limits.pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
+          ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have h₂ : PreservesFiniteColimits (Scheme.Modules.pullback (pullback.fst X.hom Y.hom)) :=
     inferInstance
@@ -796,7 +797,7 @@ theorem preservesFiniteColimits_integralTransformIntegrand
 integrand `pr_1^*(−) ⊗ K` keeps it short exact (it is right exact, and keeps the first map
 injective on stalks), and direct image along the second projection is left exact. -/
 theorem isStalkwiseSplitLeftExact_quasicoherentIntegralTransform [CompactSpace X.left]
-    [QuasiSeparatedSpace X.left] (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    [QuasiSeparatedSpace X.left] (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     letI := quasicoherentIntegralTransform_additive R X Y K
     IsStalkwiseSplitLeftExact (quasicoherentIntegralTransform R X Y K) := by
   let := quasicoherentIntegralTransform_additive R X Y K
@@ -816,7 +817,7 @@ theorem isStalkwiseSplitLeftExact_quasicoherentIntegralTransform [CompactSpace X
   let P := Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)
   have hPz : P.PreservesZeroMorphisms := inferInstanceAs
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).PreservesZeroMorphisms
-  have htf' : PreservesFiniteLimits P ↔ ∀ S : ShortComplex (pullback X.hom Y.hom).Modules,
+  have htf' : PreservesFiniteLimits P ↔ ∀ S : ShortComplex (Limits.pullback X.hom Y.hom).Modules,
       S.ShortExact → (S.map P).Exact ∧ Mono (P.map S.f) :=
     (Functor.preservesFiniteLimits_tfae P).out 4 1
   obtain ⟨hPex, hPmono⟩ := htf'.mp inferInstance (S.map I) hSI
@@ -854,7 +855,7 @@ theorem nonempty_iso_quasicoherentIntegralTransform_iff
     (F : Scheme.QuasicoherentModules X.left ⥤ Scheme.QuasicoherentModules Y.left) :
     letI : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear R X
     letI : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := modulesLinear R Y
-    (∃ K : Scheme.QuasicoherentModules (pullback X.hom Y.hom),
+    (∃ K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom),
         Nonempty (F ≅ quasicoherentIntegralTransform R X Y K)) ↔
       ∃ _ : F.Additive, F.Linear R ∧ (∀ I : Type u, PreservesColimitsOfShape (Discrete I) F) ∧
         PreservesFiniteColimitsAfterAffineOpens R X F ∧ IsStalkwiseSplitLeftExact F := by
@@ -883,3 +884,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

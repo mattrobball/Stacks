@@ -47,27 +47,29 @@ with `[⊕_n H^{2n}(E)] - [⊕_n H^{2n+1}(E)]` is not proved here.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsNoetherian X]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsNoetherian X]
   (hX : IsRegular X)
 
 /-- The inclusion of a weak Serre subcategory reflects exactness of a short complex. -/
 theorem exact_of_exact_map_ι {A : Type*} [Category A] [Abelian A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] {S : ShortComplex P.FullSubcategory}
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {S : ShortComplex P.FullSubcategory}
     (hS : (S.map P.ι).Exact) : S.Exact := by
-  have : PreservesFiniteLimits P.ι := P.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have : PreservesFiniteColimits P.ι := P.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : PreservesFiniteLimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P)
+  have : PreservesFiniteColimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P)
   have : P.ι.PreservesHomology := ⟨P.preservesKernels_ι, P.preservesCokernels_ι⟩
   exact (S.exact_map_iff_of_faithful P.ι).mp hS
 
@@ -142,9 +144,9 @@ theorem finite_nonzero_supportedPerfectHomology (E : supportedPerfectDerivedCate
 /-- There is a homomorphism `K_0(D_{Z, perf}(𝒪_X)) → K_0(Coh_Z(X))` sending the class of `E` to
 the alternating sum of the classes of its cohomology sheaves. -/
 theorem exists_supportedPerfectEulerHom :
-    ∃ φ : Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
+    ∃ φ : CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+
       KZero (SupportedCoherentModules i),
-      ∀ E : supportedPerfectDerivedCategory i, φ (Pretriangulated.K0.cls E) =
+      ∀ E : supportedPerfectDerivedCategory i, φ (CategoryTheory.Pretriangulated.K0.cls E) =
         eulerClass (supportedPerfectDerivedCategory i) (SupportedCoherentModules i)
           (supportedPerfectHomology i hX) E :=
   K0_homomorphism_of_homological (supportedPerfectDerivedCategory i)
@@ -164,7 +166,7 @@ global coherence and boundedness of the cohomology sheaves used here come from t
 half of Stacks 0FDC. The identification K_0(Coh_Z(X)) = K'_0(Z) is Stacks 0FDT and is NOT \
 covered"]
 def supportedPerfectEulerHom :
-    Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+ KZero (SupportedCoherentModules i) :=
+    CategoryTheory.Pretriangulated.K0 (supportedPerfectDerivedCategory i) →+ KZero (SupportedCoherentModules i) :=
   Classical.choose (exists_supportedPerfectEulerHom i hX)
 
 /-- The homomorphism `K_0(D_{Z, perf}(𝒪_X)) → K_0(Coh_Z(X))` sends the
@@ -172,7 +174,7 @@ class of a perfect complex `E` supported on `Z` to the alternating sum `∑_n (-
 the classes of its cohomology sheaves. -/
 @[stacks 0FEP "the defining property of the homomorphism, in the alternating-sum form"]
 theorem supportedPerfectEulerHom_cls (E : supportedPerfectDerivedCategory i) :
-    supportedPerfectEulerHom i hX (Pretriangulated.K0.cls E) =
+    supportedPerfectEulerHom i hX (CategoryTheory.Pretriangulated.K0.cls E) =
       eulerClass (supportedPerfectDerivedCategory i) (SupportedCoherentModules i)
         (supportedPerfectHomology i hX) E :=
   Classical.choose_spec (exists_supportedPerfectEulerHom i hX) E
@@ -188,7 +190,7 @@ def supportedPerfectHomology_obj_singlePushforward
   refine (ObjectProperty.fullyFaithfulι
     (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)).preimageIso ?_
   refine ?_ ≪≫ (DerivedCategory.singleFunctorCompHomologyFunctorIso
-    (OXMod.{u, u} X.toRingedSpace) 0).app ((Scheme.Modules.pushforward i).obj F.obj)
+    (OXMod.{u, u} X.toRingedSpace) 0).app ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj)
   refine (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) 0).mapIso
     ((Functor.commShiftIso (ObjectProperty.ι _) (0 : ℤ)).app
       (singlePushforwardSupportedPerfect i hX F)) ≪≫ ?_
@@ -221,7 +223,7 @@ theorem supportedPerfectEulerHom_comp_coherentToSupportedPerfectHom :
     rw [KZero.mk_eq_zero_of_isZero (isZero_supportedPerfectHomology_of_isZero i hX
       (singlePushforwardSupportedPerfect i hX F) n
       (DerivedCategory.isZero_homology_singleFunctor_obj
-        (C := OXMod.{u, u} X.toRingedSpace) ((Scheme.Modules.pushforward i).obj F.obj) hn)),
+        (C := OXMod.{u, u} X.toRingedSpace) ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F.obj) hn)),
       smul_zero]
   rw [eulerClass, finsum_eq_single _ (0 : ℤ) hvanish]
   simpa using KZero.mk_eq_of_iso (supportedPerfectHomology_obj_singlePushforward i hX F)
@@ -229,3 +231,4 @@ theorem supportedPerfectEulerHom_comp_coherentToSupportedPerfectHom :
 end AlgebraicGeometry
 
 end
+end Stacks

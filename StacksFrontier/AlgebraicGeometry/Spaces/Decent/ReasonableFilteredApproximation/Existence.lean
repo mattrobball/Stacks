@@ -14,9 +14,10 @@ local isomorphisms and representability of the stages, and the main theorem
 `AlgebraicGeometry.Space.exists_correctedDirectedApproximation`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -39,7 +40,7 @@ private theorem compactSpace_pullback_of_compact_of_quasiSeparated
     {W T : AlgebraicGeometry.BigFppfOver B S hS} (v : W ⟶ T)
     [CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)]
     [QuasiSeparatedSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)] :
-    CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (pullback v v)) := by
+    CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Limits.pullback v v)) := by
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let e := ((IsPullback.of_hasPullback v v).map G).isoPullback
   exact e.inv.homeomorph.compactSpace
@@ -181,7 +182,7 @@ private theorem isRepresentable_of_open_atlas
     (a : ∀ i, yoneda.obj (W i) ⟶ Z) (ha : ∀ i, Mono (a i))
     (hoa : ∀ i, IsOpenImmersion B S hS (a i))
     (hcov : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS)
-      (Sigma.desc a)) : Z.IsRepresentable := by
+      (Limits.Sigma.desc a)) : Z.IsRepresentable := by
   let := ha
   let V (i : I) := Subfunctor.range (a i)
   apply isRepresentable_of_isZariskiCover B S hS Z hZ I V
@@ -191,13 +192,13 @@ private theorem isRepresentable_of_open_atlas
     · apply (MorphismProperty.cancel_left_of_respectsIso _
         (Subfunctor.toRange (a i)) (V i).ι).mp
       simpa only [V, Subfunctor.toRange_ι] using hoa i
-    · let b := Sigma.desc (fun i => Subfunctor.toRange (a i) ≫ Sigma.ι (fun i => (V i).toFunctor) i)
-      have hb : b ≫ Sigma.desc (fun i => (V i).ι) = Sigma.desc a := by
+    · let b := Limits.Sigma.desc (fun i => Subfunctor.toRange (a i) ≫ Sigma.ι (fun i => (V i).toFunctor) i)
+      have hb : b ≫ Limits.Sigma.desc (fun i => (V i).ι) = Limits.Sigma.desc a := by
         apply Sigma.hom_ext
         intro i
         simp [b, V]
       have : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS)
-          (b ≫ Sigma.desc (fun i => (V i).ι)) := hb.symm ▸ hcov
+          (b ≫ Limits.Sigma.desc (fun i => (V i).ι)) := hb.symm ▸ hcov
       exact Presheaf.isLocallySurjective_of_isLocallySurjective _ b _
   · intro i
     exact Functor.IsRepresentable.mk' (asIso (Subfunctor.toRange (a i)))
@@ -257,10 +258,10 @@ private theorem isRepresentable_of_localIso_composite
     obtain ⟨x, k, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
     exact (Sieve.mem_ofArrows_iff _ _ _).mpr ⟨x.down, k, rfl⟩
   let : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS)
-      (Sigma.desc (fun x => yoneda.map (v x))) :=
+      (Limits.Sigma.desc (fun x => yoneda.map (v x))) :=
     presheaf_isLocallySurjective_sigma_of_cover _ W v hcover
   let := hqs
-  have he : Sigma.desc a = Sigma.desc (fun x => yoneda.map (v x)) ≫ q := by
+  have he : Limits.Sigma.desc a = Limits.Sigma.desc (fun x => yoneda.map (v x)) ≫ q := by
     apply Sigma.hom_ext
     intro x
     simp [a]
@@ -280,7 +281,7 @@ private theorem property_of_yoneda_preimage_comp_iso
     P ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (yoneda.preimage (p ≫ e.inv))) := by
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let : (P.inverseImage G).IsStableUnderBaseChange :=
-    MorphismProperty.inverseImage_isStableUnderBaseChange G P
+    CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange G P
   refine (MorphismProperty.relative_map_iff (F := yoneda) (P := P.inverseImage G)).mp ?_
   rw [yoneda.map_preimage]
   exact MorphismProperty.RespectsIso.postcomp _ e.inv _ hp
@@ -375,10 +376,10 @@ private theorem exists_affine_surjective_localIso_cover
       Cardinal.mk_le_aleph0 V.X (fun i =>
         Scheme.size_lt_of_isOpenImmersion (V.f i) T.left.property)
   let U : AlgebraicGeometry.BigFppfOver B S hS :=
-    Over.mk (Y := B.obj hsize) (ObjectProperty.homMk (Sigma.desc V.f ≫ T.hom.hom))
-  let v : U ⟶ T := Over.homMk (ObjectProperty.homMk (Sigma.desc V.f)) rfl
+    Over.mk (Y := B.obj hsize) (ObjectProperty.homMk (Limits.Sigma.desc V.f ≫ T.hom.hom))
+  let v : U ⟶ T := Over.homMk (ObjectProperty.homMk (Limits.Sigma.desc V.f)) rfl
   refine ⟨U, v, inferInstanceAs (IsAffine (∐ V.X)), ?_, ?_⟩
-  · exact inferInstanceAs (Surjective (Sigma.desc V.f))
+  · exact inferInstanceAs (Surjective (Limits.Sigma.desc V.f))
   · exact IsZariskiLocalAtSource.sigmaDesc (P := @IsLocalIso) (fun i =>
       ⟨fun x => ⟨⊤, trivial, inferInstance⟩⟩)
 
@@ -473,43 +474,43 @@ theorem exists_correctedDirectedApproximation
     Nonempty (CorrectedDirectedApproximation B S hS hZ ⟨X, hX.isSheaf⟩) := by
   classical
   obtain ⟨U, φ, hU, hsurj, het, hφlocal⟩ :=
-    exists_affine_chart_localIso_of_representable B S hS X hX hqc
-  have hbounded := affine_etale_chart_has_bounded_fibers B S hS X hr U φ hU het
+    ReasonableApproximation.exists_affine_chart_localIso_of_representable B S hS X hX hqc
+  have hbounded := ReasonableApproximation.affine_etale_chart_has_bounded_fibers B S hS X hr U φ hU het
   obtain ⟨R, s, t, hR, heq, hs, ht, hRs, hRt⟩ :=
-    exists_chart_etale_equivalence_relation B S hS X hX U φ het hbounded
+    ReasonableApproximation.exists_chart_etale_equivalence_relation B S hS X hX U φ het hbounded
   let : HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) :=
     BigFppfOver.hasSheafify_type B S hS
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let : IsAffine (G.obj U) := hU
   let : CompactSpace (G.obj U) := Scheme.compactSpace_of_isAffine _
-  let : Etale (G.map s) := scheme_etale_of_isEtale_yoneda B S hS s hs
-  let : Etale (G.map t) := scheme_etale_of_isEtale_yoneda B S hS t ht
+  let : Etale (G.map s) := ReasonableApproximation.scheme_etale_of_isEtale_yoneda B S hS s hs
+  let : Etale (G.map t) := ReasonableApproximation.scheme_etale_of_isEtale_yoneda B S hS t ht
   let EOver : EquivalenceRelation ((Over.post B.inclusion).map t)
       ((Over.post B.inclusion).map s) := heq.nonempty_equivalenceRelation.some
-  let E : EquivalenceRelation (G.map t) (G.map s) := equivalenceRelation_forget EOver
+  let E : EquivalenceRelation (G.map t) (G.map s) := ReasonableApproximation.equivalenceRelation_forget EOver
   let P : (G.obj R).Opens → Prop := fun A => IsCompact (A : Set (G.obj R)) ∧
     IsEquivalenceRelation (A.ι ≫ G.map t) (A.ι ≫ G.map s)
   have hP (A : (G.obj R).Opens) (hA : IsCompact (A : Set (G.obj R))) :
       ∃ A', P A' ∧ A ≤ A' := by
     obtain ⟨A', hA', hAA', hEq⟩ :=
-      exists_compact_open_subrelation_of_hasUniversallyBoundedFibers B S hS R U s t E hRs A hA
+      ReasonableApproximation.exists_compact_open_subrelation_of_hasUniversallyBoundedFibers B S hS R U s t E hRs A hA
     exact ⟨A', ⟨hA', hEq⟩, hAA'⟩
   let I := {A : (G.obj R).Opens // P A}
   have hnonempty : Nonempty I := by
     obtain ⟨A, hA, _⟩ := hP ⊥ isCompact_empty
     exact ⟨⟨A, hA⟩⟩
   let : Nonempty I := hnonempty
-  let : Category.{0} I := smallPreorderCategory I
-  let : IsFiltered I := smallPreorderCategory_isFiltered I (by
+  let : Category.{0} I := ReasonableApproximation.smallPreorderCategory I
+  let : IsFiltered I := ReasonableApproximation.smallPreorderCategory_isFiltered I (by
     intro A A'
-    obtain ⟨A'', hA, hA'⟩ := open_envelopes_directed P (fun A h => h.1) hP A A'
+    obtain ⟨A'', hA, hA'⟩ := ReasonableApproximation.open_envelopes_directed P (fun A h => h.1) hP A A'
     exact ⟨A'', hA, hA'⟩)
-  have hcover : (⨆ A : I, A.val) = ⊤ := open_envelopes_iSup_eq_top P hP
+  have hcover : (⨆ A : I, A.val) = ⊤ := ReasonableApproximation.open_envelopes_iSup_eq_top P hP
   let Y : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) := ⟨X, hX.isSheaf⟩
-  let H := sheafOfSchemeFunctor B S hS
+  let H := ReasonableApproximation.sheafOfSchemeFunctor B S hS
   let Ro : I ⥤ AlgebraicGeometry.BigFppfOver B S hS := {
-    obj A := openObject B S hS R A.val
-    map {A A'} f := openObjectMap B S hS R f.down
+    obj A := ReasonableApproximation.openObject B S hS R A.val
+    map {A A'} f := ReasonableApproximation.openObjectMap B S hS R f.down
     map_id A := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
@@ -518,9 +519,9 @@ theorem exists_correctedDirectedApproximation
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       exact (Scheme.homOfLE_homOfLE R.left.obj f.down g.down).symm }
-  let ι (A : I) := openObjectι B S hS R A.val
+  let ι (A : I) := ReasonableApproximation.openObjectι B S hS R A.val
   have hι {A A' : I} (f : A ⟶ A') : Ro.map f ≫ ι A' = ι A :=
-    openObjectMap_ι B S hS R f.down
+    ReasonableApproximation.openObjectMap_ι B S hS R f.down
   let RR := Ro ⋙ H
   let tt : RR ⟶ (Functor.const I).obj (H.obj U) := {
     app A := H.map (ι A ≫ t)
@@ -534,7 +535,7 @@ theorem exists_correctedDirectedApproximation
       rw [← H.map_comp, ← Category.assoc, hι, Category.comp_id] }
   let (A : I) : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (relation B S hS (ι A ≫ s) (ι A ≫ t)) :=
-    openObject_isEtaleEquivalenceRelation B S hS s t A.val A.property.2
+    ReasonableApproximation.openObject_isEtaleEquivalenceRelation B S hS s t A.val A.property.2
   let Q (A : I) := Stacks.Groupoids.quotientSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Over.post B.inclusion) (relation B S hS (ι A ≫ s) (ι A ≫ t))
   let q (A : I) : H.obj U ⟶ Q A :=
@@ -555,32 +556,32 @@ theorem exists_correctedDirectedApproximation
     rw [Category.assoc, Category.assoc, H.map_comp, H.map_comp, Category.assoc, Category.assoc]
     exact congrArg (H.map a ≫ ·) (hqw k)
   let hqcol (A : I) : IsColimit (Cofork.ofπ (q A) (hqw A)) :=
-    sheafKernelPairIsColimit _ _ _ _ (hqpb A)
-      (atlas_isLocallySurjective B S hS (Y := Q A) (q A).hom (hqsurj A) (hqet A))
+    ReasonableApproximation.sheafKernelPairIsColimit _ _ _ _ (hqpb A)
+      (ReasonableApproximation.atlas_isLocallySurjective B S hS (Y := Q A) (q A).hom (hqsurj A) (hqet A))
   let p : H.obj U ⟶ Y := ⟨φ⟩
   have het' : (MorphismProperty.inverseImage (@Etale.{u}) G).presheaf φ := by
-    apply het U (𝟙 _) (presheafProperty_id _ (fun {_ _} f hf => by
+    apply het U (𝟙 _) (ReasonableApproximation.presheafProperty_id _ (fun {_ _} f hf => by
       let := hf
       change Etale (G.map f)
       infer_instance) _)
   have hpw : H.map t ≫ p = H.map s ≫ p := Sheaf.hom_ext hR.w
   let hpcol : IsColimit (Cofork.ofπ p hpw) :=
-    sheafKernelPairIsColimit _ _ _ _ hR
-      (atlas_isLocallySurjective B S hS (Y := Y) φ hsurj het')
+    ReasonableApproximation.sheafKernelPairIsColimit _ _ _ _ hR
+      (ReasonableApproximation.atlas_isLocallySurjective B S hS (Y := Y) φ hsurj het')
   have hpi (A : I) : tt.app A ≫ p = ss.app A ≫ p := by
     change H.map (ι A ≫ t) ≫ p = H.map (ι A ≫ s) ≫ p
     rw [H.map_comp, H.map_comp, Category.assoc, Category.assoc, hpw]
-  let D := quotientDiagram RR (H.obj U) tt ss Q q hqw hqcol
-  let c := quotientCocone RR (H.obj U) tt ss Q q hqw hqcol p hpi
+  let D := ReasonableApproximation.quotientDiagram RR (H.obj U) tt ss Q q hqw hqcol
+  let c := ReasonableApproximation.quotientCocone RR (H.obj U) tt ss Q q hqw hqcol p hpi
   have hqmap {A A' : I} (f : A ⟶ A') : q A ≫ D.map f = q A' :=
-    quotientDiagram_map RR (H.obj U) tt ss Q q hqw hqcol f
+    ReasonableApproximation.quotientDiagram_map RR (H.obj U) tt ss Q q hqw hqcol f
   have hqι (A : I) : q A ≫ c.ι.app A = p :=
-    quotientCocone_ι RR (H.obj U) tt ss Q q hqw hqcol p hpi A
-  let hc : IsColimit c := quotientCoconeIsColimit RR (H.obj U) tt ss Q q hqw hqcol
+    ReasonableApproximation.quotientCocone_ι RR (H.obj U) tt ss Q q hqw hqcol p hpi A
+  let hc : IsColimit c := ReasonableApproximation.quotientCoconeIsColimit RR (H.obj U) tt ss Q q hqw hqcol
     p (H.map t) (H.map s) hpw hpcol hpi (by
       intro Z a ha
       apply Sheaf.hom_ext
-      apply sheaf_hom_ext_of_open_cover B S hS R (fun A : I => A.val) hcover Z
+      apply ReasonableApproximation.sheaf_hom_ext_of_open_cover B S hS R (fun A : I => A.val) hcover Z
       intro A
       have h := congrArg (fun f => f.hom) (ha A)
       change yoneda.map (ι A ≫ t) ≫ a.hom = yoneda.map (ι A ≫ s) ≫ a.hom at h
@@ -593,7 +594,7 @@ theorem exists_correctedDirectedApproximation
   have hqet' (A : I) : AlgebraicGeometry.Space.IsEtale B S hS (q A).hom :=
     AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS (hqet A)
   have hqsurj' (A : I) : IsSurjective B S hS (q A).hom :=
-    atlas_isSurjective B S hS (hQ A) _ (hqsurj A)
+    ReasonableApproximation.atlas_isSurjective B S hS (hQ A) _ (hqsurj A)
   have hpet (A : I) : AlgebraicGeometry.Space.IsEtale B S hS (c.ι.app A).hom :=
     AlgebraicGeometry.Space.isEtale_of_comp_surjective_isEtale B S hS
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) (hQ A) hX
@@ -612,17 +613,17 @@ theorem exists_correctedDirectedApproximation
   have hdSurj (A A' : I) (f : A ⟶ A') : IsSurjective B S hS (D.map f).hom :=
     hsurj_of_comp A _ (by rw [hqmap]; exact hqsurj' A')
   have hpSurj (A : I) : IsSurjective B S hS (c.ι.app A).hom :=
-    hsurj_of_comp A _ (by rw [hqι]; exact atlas_isSurjective B S hS hX φ hsurj)
+    hsurj_of_comp A _ (by rw [hqι]; exact ReasonableApproximation.atlas_isSurjective B S hS hX φ hsurj)
   have hqcqs (A : I) : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS (Q A).obj ∧
       AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B S hS hZ (Q A).obj := by
     let : CompactSpace (G.obj (Ro.obj A)) := isCompact_iff_compactSpace.mp A.property.1
     let : Etale (G.map (ι A ≫ t)) := inferInstanceAs (Etale (A.val.ι ≫ G.map t))
     let : Etale (G.map (ι A ≫ s)) := inferInstanceAs (Etale (A.val.ι ≫ G.map s))
-    apply quotient_is_quasiCompact_quasiSeparated B S hS hZ U (Ro.obj A)
+    apply ReasonableApproximation.quotient_is_quasiCompact_quasiSeparated B S hS hZ U (Ro.obj A)
       (ι A ≫ t) (ι A ≫ s) hU inferInstance
-    · exact ⟨⟨equivalenceRelation_over A.property.2.nonempty_equivalenceRelation.some⟩⟩
-    · exact isEtale_yoneda_of_scheme_etale B S hS _
-    · exact isEtale_yoneda_of_scheme_etale B S hS _
+    · exact ⟨⟨ReasonableApproximation.equivalenceRelation_over A.property.2.nonempty_equivalenceRelation.some⟩⟩
+    · exact ReasonableApproximation.isEtale_yoneda_of_scheme_etale B S hS _
+    · exact ReasonableApproximation.isEtale_yoneda_of_scheme_etale B S hS _
   have hsectionsSurj (T : AlgebraicGeometry.BigFppfOver B S hS)
       (hTc : CompactSpace (G.obj T)) (hTqs : QuasiSeparatedSpace (G.obj T))
       (ξ : X.obj (op T)) : ∃ (A : I) (η : (Q A).obj.obj (op T)),
@@ -631,26 +632,26 @@ theorem exists_correctedDirectedApproximation
     let := hTqs
     let ξ' : yoneda.obj T ⟶ X := yonedaEquiv.symm ξ
     obtain ⟨W, v, w, hW, hvSurj, hvEt, hw⟩ :=
-      exists_compact_etale_lift B S hS φ hsurj het' ξ'
+      ReasonableApproximation.exists_compact_etale_lift B S hS φ hsurj het' ξ'
     let := hW
     let := hvSurj
     let := hvEt
-    let : CompactSpace (G.obj (pullback v v)) :=
-      compactSpace_pullback_of_compact_of_quasiSeparated B S hS v
+    let : CompactSpace (G.obj (Limits.pullback v v)) :=
+      ReasonableApproximation.compactSpace_pullback_of_compact_of_quasiSeparated B S hS v
     have hwrel : yoneda.map (pullback.fst v v ≫ w) ≫ φ =
         yoneda.map (pullback.snd v v ≫ w) ≫ φ := by
       simp only [Functor.map_comp, Category.assoc, hw]
       rw [← Category.assoc, ← Category.assoc, ← Functor.map_comp,
         ← Functor.map_comp, pullback.condition]
-    obtain ⟨r, hr⟩ := exists_lift_of_isPullback_yoneda φ t s hR (pullback.fst v v ≫ w)
+    obtain ⟨r, hr⟩ := ReasonableApproximation.exists_lift_of_isPullback_yoneda φ t s hR (pullback.fst v v ≫ w)
       (pullback.snd v v ≫ w) hwrel
-    obtain ⟨A, hA, g, hg⟩ := exists_factorization_through_site_open_envelope B S hS r P hP
+    obtain ⟨A, hA, g, hg⟩ := ReasonableApproximation.exists_factorization_through_site_open_envelope B S hS r P hP
     let k : I := ⟨A, hA⟩
     have hwq : H.map (pullback.fst v v) ≫ (H.map w ≫ q k) =
         H.map (pullback.snd v v) ≫ (H.map w ≫ q k) := by
       rw [← Category.assoc, ← Category.assoc, ← H.map_comp, ← H.map_comp]
       exact hqt k g r hg _ _ hr.1 hr.2
-    let hvcol := sheafIsColimitOfSurjectiveEtale B S hS v
+    let hvcol := ReasonableApproximation.sheafIsColimitOfSurjectiveEtale B S hS v
     let d : H.obj T ⟶ Q k := Cofork.IsColimit.desc hvcol (H.map w ≫ q k) hwq
     have hd : H.map v ≫ d = H.map w ≫ q k := Cofork.IsColimit.π_desc' hvcol _ _
     have hdp : d ≫ c.ι.app k = (⟨ξ'⟩ : H.obj T ⟶ Y) := by
@@ -677,12 +678,12 @@ theorem exists_correctedDirectedApproximation
         yonedaEquiv (yonedaEquiv.symm θ ≫ (c.ι.app j).hom)
       rwa [yonedaEquiv_comp, yonedaEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     obtain ⟨W₁, v₁, w₁, hW₁, hv₁s, hv₁e, hw₁⟩ :=
-      exists_compact_etale_lift B S hS (q i).hom (hqsurj i) (hqet i) η'.hom
+      ReasonableApproximation.exists_compact_etale_lift B S hS (q i).hom (hqsurj i) (hqet i) η'.hom
     let := hW₁
     let := hv₁s
     let := hv₁e
     obtain ⟨W₂, v₂, w₂, hW₂, hv₂s, hv₂e, hw₂⟩ :=
-      exists_compact_etale_lift B S hS (q j).hom (hqsurj j) (hqet j)
+      ReasonableApproximation.exists_compact_etale_lift B S hS (q j).hom (hqsurj j) (hqet j)
         (yoneda.map v₁ ≫ θ'.hom)
     let := hW₂
     let := hv₂s
@@ -705,8 +706,8 @@ theorem exists_correctedDirectedApproximation
         _ = (H.map v ≫ η') ≫ c.ι.app i := by rw [← Category.assoc, hy]
         _ = (H.map v ≫ θ') ≫ c.ι.app j := by rw [Category.assoc, heq', ← Category.assoc]
         _ = H.map w₂ ≫ p := by rw [← hz, Category.assoc, hqι]
-    obtain ⟨r, hr⟩ := exists_lift_of_isPullback_yoneda φ t s hR y w₂ hyz
-    obtain ⟨A, hA, a, ha⟩ := exists_factorization_through_site_open_envelope B S hS r P hP
+    obtain ⟨r, hr⟩ := ReasonableApproximation.exists_lift_of_isPullback_yoneda φ t s hR y w₂ hyz
+    obtain ⟨A, hA, a, ha⟩ := ReasonableApproximation.exists_factorization_through_site_open_envelope B S hS r P hP
     obtain ⟨k₀, fi, fj, _⟩ := IsFilteredOrEmpty.cocone_objs i j
     obtain ⟨k, fa, fk, _⟩ := IsFilteredOrEmpty.cocone_objs (⟨A, hA⟩ : I) k₀
     let a' := a ≫ Ro.map fa
@@ -717,7 +718,7 @@ theorem exists_correctedDirectedApproximation
     have hresult : η' ≫ D.map (fi ≫ fk) = θ' ≫ D.map (fj ≫ fk) := by
       let : Surjective (G.map v) := inferInstanceAs (Surjective (G.map v₂ ≫ G.map v₁))
       let : Etale (G.map v) := inferInstanceAs (Etale (G.map v₂ ≫ G.map v₁))
-      apply Cofork.IsColimit.hom_ext (sheafIsColimitOfSurjectiveEtale B S hS v)
+      apply Cofork.IsColimit.hom_ext (ReasonableApproximation.sheafIsColimitOfSurjectiveEtale B S hS v)
       change H.map v ≫ (η' ≫ D.map (fi ≫ fk)) = H.map v ≫ (θ' ≫ D.map (fj ≫ fk))
       rwa [← Category.assoc, ← Category.assoc, ← hy, ← hz, Category.assoc, Category.assoc,
         hqmap, hqmap]
@@ -729,12 +730,12 @@ theorem exists_correctedDirectedApproximation
   have hscheme (hrep : X.IsRepresentable) (A : I) : (Q A).obj.IsRepresentable ∧
       (MorphismProperty.inverseImage (@IsLocalIso.{u}) G).presheaf (c.ι.app A).hom ∧
       (MorphismProperty.inverseImage (@IsLocalIso.{u}) G).presheaf (q A).hom :=
-    isRepresentable_and_localIso_of_localIso_atlas B S hS (hQ A) φ (q A).hom
+    ReasonableApproximation.isRepresentable_and_localIso_of_localIso_atlas B S hS (hQ A) φ (q A).hom
       (c.ι.app A).hom (congrArg (fun f => f.hom) (hqι A))
       (hφlocal hrep) (hqet A) (hqsurj A) hrep
   have hschemeTransition (hrep : X.IsRepresentable) (i j : I) (f : i ⟶ j) :
       (MorphismProperty.inverseImage (@IsLocalIso.{u}) G).presheaf (D.map f).hom :=
-    (isRepresentable_and_localIso_of_localIso_atlas B S hS (hQ i)
+    (ReasonableApproximation.isRepresentable_and_localIso_of_localIso_atlas B S hS (hQ i)
       (q j).hom (q i).hom (D.map f).hom (congrArg (fun f => f.hom) (hqmap f))
       (hscheme hrep j).2.2 (hqet i) (hqsurj i) (hscheme hrep j).1).2.1
   have hιid (A : I) : c.ι.app A ≫ 𝟙 Y = c.ι.app A := Category.comp_id _
@@ -776,3 +777,4 @@ theorem exists_correctedDirectedApproximation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

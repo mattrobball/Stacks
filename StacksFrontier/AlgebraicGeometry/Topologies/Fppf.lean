@@ -63,11 +63,13 @@ by precisely these families.
 
 @[expose] public section
 
-open Cardinal CategoryTheory
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Standard fppf coverings -/
 
@@ -75,16 +77,16 @@ namespace AlgebraicGeometry
 source and target schemes are affine, every `fᵢ` is flat and of finite presentation,
 and the images of the `fᵢ` cover `T`. -/
 @[stacks 021Q]
-public structure IsStandardFppfCovering {T : Scheme.{u}} {I : Type v}
-    (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
+public structure IsStandardFppfCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) : Prop where
   /-- The family has finitely many members. -/
   finite_index : Finite I
   /-- The target of the covering is affine. -/
-  affine_target : IsAffine T
+  affine_target : AlgebraicGeometry.IsAffine T
   /-- Every source scheme in the covering is affine. -/
-  affine_source : ∀ i, IsAffine (U i)
+  affine_source : ∀ i, AlgebraicGeometry.IsAffine (U i)
   /-- Every morphism in the covering is flat. -/
-  flat : ∀ i, Flat (f i)
+  flat : ∀ i, AlgebraicGeometry.Flat (f i)
   /-- Every morphism in the covering is of finite presentation. -/
   finite_presentation : ∀ i, FinitePresentation (f i)
   /-- The images of the morphisms cover the target. -/
@@ -95,11 +97,11 @@ public structure IsStandardFppfCovering {T : Scheme.{u}} {I : Type v}
 /-- An indexed family in `Sch_κ` is fppf covering when its image in schemes belongs to
 Mathlib's fppf precoverage. -/
 def IsFppfCovering {κ : Cardinal.{u}} (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) : Prop :=
-  E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap (schemeBelowInclusion κ) E.1
+  E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap (schemeBelowInclusion κ) E.1
 
 /-- A covering of `Sch_κ` is supported on `S₀` when its target and all its source schemes
 belong to `S₀`. -/
-def CoveringSupportedOn {κ : Cardinal.{u}} (S₀ : Set Scheme.{u})
+def CoveringSupportedOn {κ : Cardinal.{u}} (S₀ : Set AlgebraicGeometry.Scheme.{u})
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) : Prop :=
   E.1.obj ∈ S₀ ∧ ∀ i, (E.2.X i).obj ∈ S₀
 
@@ -109,7 +111,7 @@ of fppf coverings of Stacks 000X. -/
 @[stacks 021R]
 structure BigFppfSite where
   /-- The initially prescribed set of schemes. -/
-  initialSchemes : Set Scheme.{u}
+  initialSchemes : Set AlgebraicGeometry.Scheme.{u}
   /-- The initial collection of schemes is set-sized in the working universe. -/
   initialSchemes_small : Small.{u} initialSchemes
   /-- The cardinal defining the full subcategory `Sch_κ`. -/
@@ -122,7 +124,7 @@ structure BigFppfSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : ℵ₀ < cutoff.ord.cof
   /-- Every initially prescribed scheme belongs to `Sch_κ`. -/
-  initialSchemes_mem : ∀ X ∈ initialSchemes, X.size < cutoff
+  initialSchemes_mem : ∀ X ∈ initialSchemes, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The initially prescribed fppf covering families, regarded in `Sch_κ`. -/
   initialCoverings : Set (Covering (SchemeBelow cutoff))
   /-- The initial collection of coverings is set-sized. -/
@@ -153,7 +155,7 @@ namespace BigFppfSite
 abbrev Schemes (B : BigFppfSite.{u}) := SchemeBelow B.cutoff
 
 /-- The canonical functor from a big fppf site's underlying category to all schemes. -/
-abbrev inclusion (B : BigFppfSite.{u}) : B.Schemes ⥤ Scheme.{u} :=
+abbrev inclusion (B : BigFppfSite.{u}) : B.Schemes ⥤ AlgebraicGeometry.Scheme.{u} :=
   schemeBelowInclusion B.cutoff
 
 /-- The canonical inclusion of a big fppf site is full. -/
@@ -191,20 +193,20 @@ abbrev topology (B : BigFppfSite.{u}) : GrothendieckTopology B.Schemes :=
 
 /-- A scheme is contained in a big fppf site precisely when it satisfies the site's size
 cutoff. -/
-abbrev Contains (B : BigFppfSite.{u}) (X : Scheme.{u}) : Prop := X.size < B.cutoff
+abbrev Contains (B : BigFppfSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) : Prop := (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- The spectrum of a residue field of a scheme contained in a big fppf site is contained in
 it. -/
 theorem residueField_spec_contains (B : BigFppfSite.{u})
-    {X : Scheme.{u}} (hX : B.Contains X) (x : X) :
-    B.Contains (Spec (.of (X.residueField x))) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : X) :
+    B.Contains (AlgebraicGeometry.Spec (.of (X.residueField x))) :=
   lt_of_le_of_lt
     (Scheme.size_le_of_mono_quasiCompact (X.fromSpecResidueField x)) hX
 
 /-- Regard a scheme contained in a big fppf site as an object of its underlying
 category. -/
 @[implicit_reducible]
-def obj (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) : B.Schemes := ⟨X, hX⟩
+def obj (B : BigFppfSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) : B.Schemes := ⟨X, hX⟩
 
 /-- An initial covering is fppf. -/
 lemma initialCoverings_fppf (B : BigFppfSite.{u}) (E : Covering B.Schemes)
@@ -224,7 +226,7 @@ add_to_stacks 021R AlgebraicGeometry.schemeBelowInclusion
 
 section Over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf category over `S`: the slice of the chosen big fppf category over its
 object `S`. -/
@@ -238,7 +240,7 @@ public abbrev forget : BigFppfOver B S hS ⥤ B.Schemes :=
   Over.forget (B.obj hS)
 
 /-- The canonical functor from the big fppf category over `S` to schemes. -/
-public abbrev toScheme : BigFppfOver B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigFppfOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   forget B S hS ⋙ B.inclusion
 
 /-- A family in the slice covers when its underlying family covers in the chosen big fppf
@@ -255,14 +257,14 @@ end BigFppfOver
 
 /-- A scheme over `S` that belongs to the big fppf site, viewed as an object of the big fppf
 category over `S`. -/
-public abbrev siteObject {T : Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S) :
+public abbrev siteObject {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S) :
     BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk b : B.obj hT ⟶ B.obj hS)
 
 /-- The property of an object of the big fppf category over `S` that its underlying
 scheme is affine. -/
 public abbrev IsAffineOver : ObjectProperty (BigFppfOver B S hS) :=
-  fun X ↦ IsAffine ((BigFppfOver.toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X)
 
 /-- The big affine fppf category over `S`: the full subcategory of the big fppf category over
 `S` on objects with affine underlying scheme. -/
@@ -276,17 +278,17 @@ public abbrev inclusion : BigAffineFppf B S hS ⥤ BigFppfOver B S hS :=
   (IsAffineOver B S hS).ι
 
 /-- The canonical functor from the big affine fppf category over `S` to schemes. -/
-public abbrev toScheme : BigAffineFppf B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigAffineFppf B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigFppfOver.toScheme B S hS
 
 /-- The underlying scheme of an object of the big affine fppf category is affine. -/
 public instance isAffine_toScheme_obj (X : BigAffineFppf B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- An indexed family in the big affine fppf category is standard fppf when its
 underlying family of scheme morphisms is standard fppf. -/
 public abbrev IsStandardFppfCovering (E : Covering (BigAffineFppf B S hS)) : Prop :=
-  _root_.AlgebraicGeometry.IsStandardFppfCovering
+  AlgebraicGeometry.IsStandardFppfCovering
     (fun i ↦ (toScheme B S hS).obj (E.2.X i))
     (fun i ↦ (toScheme B S hS).map (E.2.f i))
 
@@ -321,3 +323,4 @@ end BigAffineFppf
 end Over
 
 end AlgebraicGeometry
+end Stacks

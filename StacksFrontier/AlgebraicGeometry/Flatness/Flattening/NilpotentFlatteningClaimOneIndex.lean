@@ -61,13 +61,15 @@ becomes available at index `i > 0` and for the powers of the stratum ideal at in
 * [Stacks Project, Tag 0AT2](https://stacks.math.columbia.edu/tag/0AT2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generic index of Claim 1 of the proof of Stacks 05U9.** In Situation 0AT0 with a
 presentation of `B` as a localization at a prime of a polynomial algebra over `A` and `N` of
@@ -290,3 +292,4 @@ theorem conclusion_of_injectiveModuloMaximalIdeal
 end AlgebraicGeometry
 
 end
+end Stacks

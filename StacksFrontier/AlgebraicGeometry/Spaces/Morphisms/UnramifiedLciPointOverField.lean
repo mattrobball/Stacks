@@ -54,27 +54,29 @@ intersection morphism as a regular immersion followed by an étale morphism (Sta
 * [Stacks Project, Tag 06DA](https://stacks.math.columbia.edu/tag/06DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Stacks.AlgebraicGeometry.RegularIdealSheaf
+open _root_.CategoryTheory Opposite Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigFppfSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- **An unramified local complete intersection point of an algebraic space over a field.** An
 algebraic space `X` over a scheme `T ≅ Spec k`, flat and locally of finite presentation over `T`
 and with a section over a nonempty scheme, receives an unramified local complete intersection
 morphism from a scheme `Z` over `T` which is finite locally free of positive degree over `T`. -/
 theorem exists_isUnramified_isLocalCompleteIntersection_of_field {k : Type u} [Field k]
-    (eT : T ≅ Spec (.of k)) {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
+    (eT : T ≅ AlgebraicGeometry.Spec (.of k)) {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B T hT X)
-    (hflat : HoldsOnEveryEtaleChart B T hT (@Flat : MorphismProperty Scheme.{u})
+    (hflat : HoldsOnEveryEtaleChart B T hT (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (toYonedaId B T hT X))
     (hlfp : HoldsOnEveryEtaleChart B T hT
-      (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) (toYonedaId B T hT X))
+      (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) (toYonedaId B T hT X))
     (V : BigFppfOver B T hT) [Nonempty ((BigFppfOver.toScheme B T hT).obj V)]
     (s : X.obj (op V)) :
     ∃ (Z : BigFppfOver B T hT) (d : ℕ), 0 < d ∧
@@ -85,21 +87,21 @@ theorem exists_isUnramified_isLocalCompleteIntersection_of_field {k : Type u} [F
   -- the atlas is nonempty, since `X` has a section over a nonempty scheme
   have hWne : Nonempty (τ.obj W) := by
     let t : yoneda.obj V ⟶ X := yonedaEquiv.symm s
-    have hsnd : Surjective (τ.map (ha_surj.rep.snd t)) := ha_surj.property_snd t
+    have hsnd : AlgebraicGeometry.Surjective (τ.map (ha_surj.rep.snd t)) := ha_surj.property_snd t
     obtain ⟨v⟩ := ‹Nonempty (τ.obj V)›
     obtain ⟨p, -⟩ := (τ.map (ha_surj.rep.snd t)).surjective v
     exact ⟨τ.map (ha_surj.rep.fst' t) p⟩
   -- the atlas is flat and locally of finite presentation over `T`
   let hW : W ⟶ Over.mk (𝟙 (B.obj hT)) := Over.homMk W.hom (by simp)
-  have hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) τ).presheaf
+  have hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) τ).presheaf
       (𝟙 (yoneda.obj (Over.mk (𝟙 (B.obj hT))))) :=
-    presheaf_id_of_iso B T hT _ (fun _ _ f _ => inferInstanceAs (Etale (τ.map f))) _
+    presheaf_id_of_iso B T hT _ (fun _ _ f _ => inferInstanceAs (AlgebraicGeometry.Etale (τ.map f))) _
   have hsq : yoneda.map hW ≫ 𝟙 _ = a ≫ toYonedaId B T hT X := by
     ext _ x
     exact Over.OverMorphism.ext (Over.w x)
-  have hlfpW : LocallyOfFinitePresentation (τ.map hW) := hlfp W _ a (𝟙 _) hW ha_et hb hsq
-  have hflatW : Flat (τ.map hW) := hflat W _ a (𝟙 _) hW ha_et hb hsq
-  let g : τ.obj W ⟶ Spec (.of k) := τ.map hW ≫ eT.hom
+  have hlfpW : AlgebraicGeometry.LocallyOfFinitePresentation (τ.map hW) := hlfp W _ a (𝟙 _) hW ha_et hb hsq
+  have hflatW : AlgebraicGeometry.Flat (τ.map hW) := hflat W _ a (𝟙 _) hW ha_et hb hsq
+  let g : τ.obj W ⟶ AlgebraicGeometry.Spec (.of k) := τ.map hW ≫ eT.hom
   obtain ⟨Z, i, hi, hreg, d, hd, hfl⟩ :=
     exists_regularImmersion_isFiniteLocallyFreeOfRank_of_field g
   have hZ : B.Contains Z := BigFppfSite.contains_of_mono B i W.left.property
@@ -131,3 +133,4 @@ theorem exists_isUnramified_isLocalCompleteIntersection_of_field {k : Type u} [F
 end AlgebraicGeometry.Space
 
 end
+end Stacks

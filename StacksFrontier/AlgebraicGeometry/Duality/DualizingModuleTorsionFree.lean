@@ -59,7 +59,7 @@ namespace Dualizing
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 
 /-- The only associated prime of a domain is the zero ideal. -/
-private theorem eq_bot_of_mem_associatedPrimes_self {B : Type u} [CommRing B] [IsDomain B]
+private theorem _root_.Stacks.Dualizing.eq_bot_of_mem_associatedPrimes_self {B : Type u} [CommRing B] [IsDomain B]
     {q : Ideal B} (hq : q ∈ associatedPrimes B B) : q = ⊥ := by
   obtain ⟨hprime, x, hx⟩ := hq
   have hx0 : x ≠ 0 := by
@@ -74,8 +74,8 @@ private theorem eq_bot_of_mem_associatedPrimes_self {B : Type u} [CommRing B] [I
   exact (Submodule.mem_bot B).mpr (IsNilpotent.eq_zero ⟨k, (mul_eq_zero.mp hk).resolve_right hx0⟩)
 
 /-- **A dualizing module over a Noetherian domain, in degree zero, is torsion free.** -/
-theorem isTorsionFree_of_isDualizingComplex_singleZero [IsDomain A] (M : ModuleCat.{u} A)
-    (hM : IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)) :
+theorem _root_.Stacks.Dualizing.isTorsionFree_of_isDualizingComplex_singleZero [IsDomain A] (M : ModuleCat.{u} A)
+    (hM : Stacks.Dualizing.IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)) :
     Module.IsTorsionFree A M := by
   rw [Module.isTorsionFree_iff_smul_eq_zero]
   intro r m hrm
@@ -96,23 +96,23 @@ theorem isTorsionFree_of_isDualizingComplex_singleZero [IsDomain A] (M : ModuleC
   have hflat : (algebraMap A B).Flat :=
     RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat B p.primeCompl)
   let : (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).Additive :=
-    extendScalars_additive.{u, u} _
+    Stacks.extendScalars_additive.{u, u} _
   let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)) :=
-    extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ hflat
+    Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _ hflat
   let : PreservesColimitsOfSize.{u, u} (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)) :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} _).leftAdjoint_preservesColimits
   let : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u} (algebraMap A B)) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
-  have hext := isDualizingComplex_extendScalars_of_isLocalization (B := B) p.primeCompl _ hM
-  have hMp : IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj
+  have hext := Stacks.Dualizing.isDualizingComplex_extendScalars_of_isLocalization (B := B) p.primeCompl _ hM
+  have hMp : Stacks.Dualizing.IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj
       (ModuleCat.of B (LocalizedModule.AtPrime p M))) :=
-    isDualizingComplex_of_iso
+    Stacks.Dualizing.isDualizingComplex_of_iso
       (Stacks.Duality.mapDerivedCategorySingleZeroIso _ M ≪≫
         (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).mapIso
-          (extensionLocalizationIso.{u, u} p.primeCompl M)) hext
+          (Stacks.Dualizing.extensionLocalizationIso.{u, u} p.primeCompl M)) hext
   -- Hence `p A_p` is associated to the domain `A_p`, so it is zero.
-  have hbot : maximalIdeal B = ⊥ := eq_bot_of_mem_associatedPrimes_self
-    (mem_associatedPrimes_self_of_mem_associatedPrimes_maximalIdeal
+  have hbot : maximalIdeal B = ⊥ := Stacks.Dualizing.eq_bot_of_mem_associatedPrimes_self
+    (Stacks.Dualizing.mem_associatedPrimes_self_of_mem_associatedPrimes_maximalIdeal
       (ModuleCat.of B (LocalizedModule.AtPrime p M)) hMp hass)
   have hr : algebraMap A B r ∈ maximalIdeal B := by
     rw [← Localization.AtPrime.under_maximalIdeal (I := p)] at hrp
@@ -122,13 +122,13 @@ theorem isTorsionFree_of_isDualizingComplex_singleZero [IsDomain A] (M : ModuleC
 
 /-- **A dualizing module over a Noetherian domain is torsion free.** If `M[n]` is a dualizing
 complex over the Noetherian domain `A` for some `n`, then `M` is a torsion free `A`-module. -/
-theorem isTorsionFree_of_isDualizingComplex_single [IsDomain A] (M : ModuleCat.{u} A) (n : ℤ)
-    (hM : IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} A) n).obj M)) :
+theorem _root_.Stacks.Dualizing.isTorsionFree_of_isDualizingComplex_single [IsDomain A] (M : ModuleCat.{u} A) (n : ℤ)
+    (hM : Stacks.Dualizing.IsDualizingComplex ((DerivedCategory.singleFunctor (ModuleCat.{u} A) n).obj M)) :
     Module.IsTorsionFree A M :=
-  isTorsionFree_of_isDualizingComplex_singleZero M
-    (isDualizingComplex_of_iso
+  Stacks.Dualizing.isTorsionFree_of_isDualizingComplex_singleZero M
+    (Stacks.Dualizing.isDualizingComplex_of_iso
       (((DerivedCategory.singleFunctors (ModuleCat.{u} A)).shiftIso n 0 n (add_zero n)).app M)
-      (isDualizingComplex_shift _ hM n))
+      (Stacks.Dualizing.isDualizingComplex_shift _ hM n))
 
 end Dualizing
 
@@ -150,7 +150,7 @@ theorem IsDualizingModule.isTorsionFree_stalk {X : AlgebraicGeometry.Scheme.{u}}
     letI := Stacks.ModuleStalkSpecialization.stalkModule ω x
     Module.IsTorsionFree (X.presheaf.stalk x) (ω.presheaf.stalk x) := by
   let := Stacks.ModuleStalkSpecialization.stalkModule ω x
-  have : ω.IsCoherent := hω.1
+  have : (Root.SheafOfModules.IsCoherent ω) := hω.1
   have : ω.IsQuasicoherent := isQuasicoherent_of_isCoherent ω
   obtain ⟨n, hn⟩ := hω.2
   exact Dualizing.isTorsionFree_of_isDualizingComplex_singleZero _

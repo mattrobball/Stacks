@@ -27,15 +27,17 @@ with a 2-isomorphism `x ≫ π ≅ 𝟙 𝒴`. Then `x` is surjective in the sen
 * [Stacks Project, Tag 04XI](https://stacks.math.columbia.edu/tag/04XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- A section of a gerbe is surjective on objects: every object of `𝒳` over the spectrum of a
@@ -52,7 +54,7 @@ theorem isSurjectiveOnObjects_of_section_of_isGerbeOver
   obtain ⟨R, hR, hcov⟩ := hπ.locally_full _ hb
   obtain ⟨V, g, hV, hgR⟩ := exists_isFieldObject_arrow_of_mem_topology B S hS hT hR
   obtain ⟨a₁, a₁', e₁, e₁', a, h₁, h₂, h₃, -⟩ := hcov g hgR
-  rw [CatFiberedInGroupoids.homFunctor_comp_p π.hom] at h₁ h₂ h₃
+  rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π.hom] at h₁ h₂ h₃
   obtain ⟨u, φ, hφ⟩ :=
     𝒴.val.isFiberedInGroupoids.exists_lift g (π.hom.hom.toFunctor.obj ξ) rfl
   have := 𝒳.val.isFiberedInGroupoids.isStronglyCartesian_homLift g e₁
@@ -74,3 +76,4 @@ theorem isSurjective_of_section_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

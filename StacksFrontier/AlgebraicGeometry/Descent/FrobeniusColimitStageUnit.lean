@@ -95,9 +95,10 @@ itself still needs.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v v₂ u u₂
@@ -117,7 +118,7 @@ lemma Functor.comp_map_comp_map_cancel (U : C ⥤ D) {Z : D} {P Q R : C} (η : Z
 /-- **An identity inside the image of a functor may be dropped.** -/
 lemma Functor.comp_map_id_cancel (U : C ⥤ D) {Z : D} {P : C} (η : Z ⟶ U.obj P) :
     η ≫ U.map (𝟙 P) = η := by
-  rw [Functor.map_id, Category.comp_id]
+  rw [CategoryTheory.Functor.map_id, Category.comp_id]
 
 /-- **Two factorisations of one morphism give the same composite inside the image of a
 functor.** -/
@@ -132,6 +133,7 @@ lemma NatTrans.app_comp_eqToHom {F G : C ⥤ D} (α : F ⟶ G) {A B : C} (h : A 
   subst h; simp
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A morphism between two left adjoints of one and the same functor is the component of
 `CategoryTheory.Adjunction.leftAdjointUniq` as soon as it carries the one unit to the other.**
@@ -140,7 +142,7 @@ holds because the unit determines a morphism out of a left adjoint. -/
 lemma leftAdjointUniq_hom_app_eq {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
     (x : C) {u : F.obj x ⟶ F'.obj x}
     (h : adj1.unit.app x ≫ G.map u = adj2.unit.app x) :
-    u = (leftAdjointUniq adj1 adj2).hom.app x := by
+    u = (Adjunction.leftAdjointUniq adj1 adj2).hom.app x := by
   refine (adj1.homEquiv x (F'.obj x)).injective ?_
   rw [Adjunction.homEquiv_leftAdjointUniq_hom_app adj1 adj2, Adjunction.homEquiv_unit]
   exact h
@@ -149,19 +151,19 @@ lemma leftAdjointUniq_hom_app_eq {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G)
 `CategoryTheory.Adjunction.leftAdjointUniq` by that isomorphism.** -/
 lemma leftAdjointUniq_ofNatIsoLeft_hom_app {F F' F'' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G)
     (adj2 : F' ⊣ G) (i : F ≅ F'') (x : C) :
-    (leftAdjointUniq (adj1.ofNatIsoLeft i) adj2).hom.app x =
-      i.inv.app x ≫ (leftAdjointUniq adj1 adj2).hom.app x :=
+    (Adjunction.leftAdjointUniq (adj1.ofNatIsoLeft i) adj2).hom.app x =
+      i.inv.app x ≫ (Adjunction.leftAdjointUniq adj1 adj2).hom.app x :=
   (leftAdjointUniq_hom_app_eq (adj1.ofNatIsoLeft i) adj2 x (by
-    simp only [ofNatIsoLeft_unit, NatTrans.comp_app, Functor.whiskerRight_app, Category.assoc,
+    simp only [Adjunction.ofNatIsoLeft_unit, NatTrans.comp_app, Functor.whiskerRight_app, Category.assoc,
       ← Functor.map_comp, Iso.hom_inv_id_app_assoc]
-    exact unit_leftAdjointUniq_hom_app adj1 adj2 x)).symm
+    exact Adjunction.unit_leftAdjointUniq_hom_app adj1 adj2 x)).symm
 
 /-- `CategoryTheory.Adjunction.leftAdjointUniq_hom_app_eq` for a morphism whose source has been
 transported along an isomorphism. -/
 lemma leftAdjointUniq_hom_app_eq_comp {F F' : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) (adj2 : F' ⊣ G)
     (x : C) {Z : D} (c : Z ≅ F.obj x) {u : Z ⟶ F'.obj x}
     (h : adj1.unit.app x ≫ G.map (c.inv ≫ u) = adj2.unit.app x) :
-    u = c.hom ≫ (leftAdjointUniq adj1 adj2).hom.app x := by
+    u = c.hom ≫ (Adjunction.leftAdjointUniq adj1 adj2).hom.app x := by
   rw [← leftAdjointUniq_hom_app_eq adj1 adj2 x h, Iso.hom_inv_id_assoc]
 
 end Adjunction
@@ -169,8 +171,9 @@ end Adjunction
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### The stage adjunctions -/
 
@@ -193,7 +196,7 @@ one-step cocone comparison. -/
 lemma frobeniusStageExtendScalarsAdjunctionIter_succ (n j : ℕ) :
     frobeniusStageExtendScalarsAdjunctionIter X p hX n (j + 1) =
       Adjunction.ofNatIsoLeft (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
-        (Functor.isoWhiskerLeft ((frobeniusExtendScalars X p hX).endoIter j)
+        (Functor.isoWhiskerLeft ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j))
           (frobeniusExtendScalarsStageIso X p hX (n + j))).symm :=
   rfl
 
@@ -201,30 +204,30 @@ lemma frobeniusStageExtendScalarsAdjunctionIter_succ (n j : ℕ) :
 extension of scalars along the stage-`n` coprojection is the comparison for `j` of them,
 preceded by the one-step cocone comparison.** -/
 lemma leftAdjointUniq_frobeniusStageExtendScalarsAdjunctionIter_succ (n j : ℕ)
-    (M : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (M : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n (j + 1))
           (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app M =
       (frobeniusExtendScalarsStageIso X p hX (n + j)).hom.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj M) ≫
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj M) ≫
         (Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
           (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app M :=
-  Adjunction.leftAdjointUniq_ofNatIsoLeft_hom_app _ _ _ M
+  CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoLeft_hom_app _ _ _ M
 
 /-! ### The two transports between the `Vect(X)`-level and the module-level iterates -/
 
 /-- Pullback along the absolute Frobenius agrees on objects with extension of scalars along the
 `p`-th power endomorphism. -/
 private lemma pullback_absoluteFrobenius_obj_eq (A : X.Modules) :
-    (Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj A =
+    (AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj A =
       (frobeniusExtendScalars X p hX).obj A :=
   congrArg (fun T : X.Modules ⥤ X.Modules ↦ T.obj A) (pullback_absoluteFrobenius_eq X p hX)
 
 /-- **The `j`-fold Frobenius pullback of a finite locally free module is the `j`-fold extension
 of scalars along the `p`-th power endomorphism of its underlying module.** The two are equal and
 not definitionally equal, since `AlgebraicGeometry.pullback_absoluteFrobenius_eq` is. -/
-lemma ι_frobeniusPullbackIter_obj (j : ℕ) (E : X.Vect) :
+lemma ι_frobeniusPullbackIter_obj (j : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     (ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) =
-      ((frobeniusExtendScalars X p hX).endoIter j).obj
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj
         ((ObjectProperty.ι _).obj E : X.Modules) := by
   induction j with
   | zero => rfl
@@ -240,7 +243,7 @@ lemma frobeniusPullbackStageIso_inv_app (m : ℕ) (A : X.Modules)
     (e : (frobeniusStageExtendScalars X p hX (m + 1)).obj
         ((frobeniusExtendScalars X p hX).obj A) =
       (frobeniusStageExtendScalars X p hX (m + 1)).obj
-        ((Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj A)) :
+        ((AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj A)) :
     (frobeniusPullbackStageIso X p hX m).inv.app A =
       (frobeniusExtendScalarsStageIso X p hX m).inv.app A ≫ eqToHom e :=
   congrArg (fun t ↦ (frobeniusExtendScalarsStageIso X p hX m).inv.app A ≫ t)
@@ -251,7 +254,7 @@ lemma frobeniusPullbackStageIso_inv_app (m : ℕ) (A : X.Modules)
 
 /-- The comparison of the stage functors along `j + 1` Frobenius pullbacks is the comparison
 along `j` of them, preceded by the one-step comparison. -/
-lemma frobeniusStageFunctorIterIso_hom_app_succ (n j : ℕ) (E : X.Vect) :
+lemma frobeniusStageFunctorIterIso_hom_app_succ (n j : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     (frobeniusStageFunctorIterIso X p hX n (j + 1)).hom.app E =
       (frobeniusStageFunctorIso X p hX (n + j)).hom.app
           ((frobeniusPullbackIter X p hX j).obj E) ≫
@@ -265,8 +268,8 @@ adjunction by inserting, `j` times, the inverse of the cocone comparison
 `ℰ ⟶ F^{j}_*F^{j,*}ℰ` followed by the stage-`n + j` unit; see
 `AlgebraicGeometry.frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso` for the
 characterisation which makes that precise. -/
-noncomputable def frobeniusStageUnitIter (n : ℕ) (E : X.Vect) : ∀ j : ℕ,
-    (E.obj : _root_.SheafOfModules.{u} X.ringSheafOnOpens) ⟶
+noncomputable def frobeniusStageUnitIter (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) : ∀ j : ℕ,
+    (E.obj : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) ⟶
       (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).obj
         ((frobeniusStageFunctor X p hX (n + j)).obj
           ((frobeniusPullbackIter X p hX j).obj E)).obj
@@ -278,13 +281,13 @@ noncomputable def frobeniusStageUnitIter (n : ℕ) (E : X.Vect) : ∀ j : ℕ,
             ((frobeniusPullbackIter X p hX j).obj E)).hom
 
 /-- No Frobenius unit at all is the unit of the stage-`n` adjunction. -/
-lemma frobeniusStageUnitIter_zero (n : ℕ) (E : X.Vect) :
+lemma frobeniusStageUnitIter_zero (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     frobeniusStageUnitIter X p hX n E 0 =
       (frobeniusStageExtendScalarsAdjunction X p hX n).unit.app E.obj :=
   rfl
 
 /-- One more Frobenius unit than `j` inserts one more inverse cocone comparison. -/
-lemma frobeniusStageUnitIter_succ (n : ℕ) (E : X.Vect) (j : ℕ) :
+lemma frobeniusStageUnitIter_succ (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) (j : ℕ) :
     frobeniusStageUnitIter X p hX n E (j + 1) =
       frobeniusStageUnitIter X p hX n E j ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).map
@@ -296,17 +299,17 @@ lemma frobeniusStageUnitIter_succ (n : ℕ) (E : X.Vect) (j : ℕ) :
 the stage functors along `j` Frobenius pullbacks, is the unit of the stage-`n` adjunction.**
 Equivalently: `AlgebraicGeometry.frobeniusStageFunctorIterIso` is the comparison of two left
 adjoints of one and the same restriction of scalars, read at an object. -/
-theorem frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso (n : ℕ) (E : X.Vect) (j : ℕ) :
+theorem frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) (j : ℕ) :
     frobeniusStageUnitIter X p hX n E j ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).map
           ((frobeniusStageFunctorIterIso X p hX n j).hom.app E).hom =
       (frobeniusStageExtendScalarsAdjunction X p hX n).unit.app E.obj := by
   induction j with
-  | zero => exact Functor.comp_map_id_cancel _ _
+  | zero => exact CategoryTheory.Functor.comp_map_id_cancel _ _
   | succ j ih =>
       refine Eq.trans ?_ ih
       rw [frobeniusStageUnitIter_succ, frobeniusStageFunctorIterIso_hom_app_succ]
-      exact Functor.comp_map_comp_map_cancel _ _ _ _ _ (ObjectProperty.isoInv_hom_id_hom
+      exact CategoryTheory.Functor.comp_map_comp_map_cancel _ _ _ _ _ (ObjectProperty.isoInv_hom_id_hom
         ((frobeniusStageFunctorIso X p hX (n + j)).app ((frobeniusPullbackIter X p hX j).obj E)))
 
 /-! ### The `j`-fold Frobenius unit is the unit of the `j`-fold adjunction -/
@@ -314,22 +317,22 @@ theorem frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso (n : ℕ) (E : 
 /-- The unit of the `j + 1`-fold adjunction is the unit of the `j`-fold one, followed by the
 restriction of scalars of the inverse one-step cocone comparison. -/
 lemma frobeniusStageExtendScalarsAdjunctionIter_unit_app_succ (n j : ℕ)
-    (M : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (M : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (frobeniusStageExtendScalarsAdjunctionIter X p hX n (j + 1)).unit.app M =
       (frobeniusStageExtendScalarsAdjunctionIter X p hX n j).unit.app M ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).map
           ((frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
-            (((frobeniusExtendScalars X p hX).endoIter j).obj M)) :=
+            (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj M)) :=
   rfl
 
 /-- **The inverse one-step cocone comparison of Tag 0EXA, read through `ObjectProperty.ι`, is
 the one on all sheaves of modules conjugated by the transport
 `AlgebraicGeometry.ι_frobeniusPullbackIter_obj`.** -/
-lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : X.Vect) :
+lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     eqToHom (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
           (ι_frobeniusPullbackIter_obj X p hX j E)) ≫
         (frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj
             ((ObjectProperty.ι _).obj E : X.Modules)) =
       ((frobeniusStageFunctorIso X p hX (n + j)).inv.app
             ((frobeniusPullbackIter X p hX j).obj E)).hom ≫
@@ -339,7 +342,7 @@ lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : X.Vect)
         ((frobeniusExtendScalars X p hX).obj
           ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) : X.Modules)) =
       (frobeniusStageExtendScalars X p hX (n + j + 1)).obj
-        ((Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj
           ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E))) :=
     congrArg _ (pullback_absoluteFrobenius_obj_eq X p hX _).symm
   have h1 : ((frobeniusStageFunctorIso X p hX (n + j)).inv.app
@@ -353,14 +356,14 @@ lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : X.Vect)
   refine Eq.trans ?_ (congrArg (fun t ↦ (frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
       ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) : X.Modules) ≫ t)
     (eqToHom_trans e _)).symm
-  exact (NatTrans.app_comp_eqToHom (frobeniusExtendScalarsStageIso X p hX (n + j)).inv
+  exact (CategoryTheory.NatTrans.app_comp_eqToHom (frobeniusExtendScalarsStageIso X p hX (n + j)).inv
     (ι_frobeniusPullbackIter_obj X p hX j E)).symm
 
 /-- **The `j`-fold Frobenius unit is the unit of the `j`-fold adjunction**, transported along
 `AlgebraicGeometry.ι_frobeniusPullbackIter_obj`. This is what identifies
 `AlgebraicGeometry.frobeniusStageUnitIter` as an honest adjunction unit, and so as the `j`-fold
 Frobenius unit followed by the stage-`n + j` unit. -/
-theorem frobeniusStageExtendScalarsAdjunctionIter_unit_app (n : ℕ) (E : X.Vect) (j : ℕ) :
+theorem frobeniusStageExtendScalarsAdjunctionIter_unit_app (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) (j : ℕ) :
     (frobeniusStageExtendScalarsAdjunctionIter X p hX n j).unit.app E.obj =
       frobeniusStageUnitIter X p hX n E j ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).map
@@ -368,12 +371,12 @@ theorem frobeniusStageExtendScalarsAdjunctionIter_unit_app (n : ℕ) (E : X.Vect
             (ι_frobeniusPullbackIter_obj X p hX j E))) := by
   induction j with
   | zero =>
-      exact (Functor.comp_map_id_cancel
+      exact (CategoryTheory.Functor.comp_map_id_cancel
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)) _).symm
   | succ j ih =>
       rw [frobeniusStageExtendScalarsAdjunctionIter_unit_app_succ X p hX n j E.obj, ih,
         frobeniusStageUnitIter_succ]
-      exact Functor.comp_map_comp_map_congr _ _
+      exact CategoryTheory.Functor.comp_map_comp_map_congr _ _
         (frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom X p hX n j E)
 
 /-- **The comparison of the stage functors along `j` Frobenius pullbacks, read through
@@ -382,20 +385,20 @@ the stage-`n` one** — the two being adjunctions with one and the same right ad
 transport `AlgebraicGeometry.ι_frobeniusPullbackIter_obj` enters because the `Vect(X)`-level
 iterate of Frobenius pullback and the iterate of extension of scalars along `φ` are equal and not
 definitionally equal. -/
-theorem ι_map_frobeniusStageFunctorIterIso_hom_app (n j : ℕ) (E : X.Vect) :
+theorem ι_map_frobeniusStageFunctorIterIso_hom_app (n j : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     ((frobeniusStageFunctorIterIso X p hX n j).hom.app E).hom =
       eqToHom (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
           (ι_frobeniusPullbackIter_obj X p hX j E)) ≫
         (Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
           (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app E.obj :=
-  Adjunction.leftAdjointUniq_hom_app_eq_comp
+  CategoryTheory.Adjunction.leftAdjointUniq_hom_app_eq_comp
     (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
     (frobeniusStageExtendScalarsAdjunction X p hX n) E.obj
     (eqToIso (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
       (ι_frobeniusPullbackIter_obj X p hX j E))) (by
     rw [frobeniusStageExtendScalarsAdjunctionIter_unit_app X p hX n E j]
     refine Eq.trans ?_ (frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso X p hX n E j)
-    exact Functor.comp_map_comp_map_cancel
+    exact CategoryTheory.Functor.comp_map_comp_map_cancel
       (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)) _ _ _ _
       (Iso.hom_inv_id (eqToIso (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
         (ι_frobeniusPullbackIter_obj X p hX j E)))))
@@ -407,7 +410,7 @@ theorem ι_map_frobeniusStageFunctorIterIso_hom_app (n j : ℕ) (E : X.Vect) :
 functors at `𝒢`.** The two conjugating isomorphisms of
 `AlgebraicGeometry.frobeniusStageHomMap` have become the `j`-fold Frobenius unit at the source
 and the comparison at the target. -/
-theorem unit_comp_frobeniusStageHomMap (n j : ℕ) {E G : X.Vect}
+theorem unit_comp_frobeniusStageHomMap (n j : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX j).obj E ⟶ (frobeniusPullbackIter X p hX j).obj G) :
     (frobeniusStageExtendScalarsAdjunction X p hX n).unit.app E.obj ≫
         (_root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)).map
@@ -418,9 +421,10 @@ theorem unit_comp_frobeniusStageHomMap (n j : ℕ) {E G : X.Vect}
             ((frobeniusStageFunctorIterIso X p hX n j).hom.app G).hom) := by
   rw [← frobeniusStageUnitIter_comp_frobeniusStageFunctorIterIso X p hX n E j]
   simp only [frobeniusStageHomMap, ObjectProperty.FullSubcategory.comp_hom]
-  exact Functor.comp_map_comp_map_cancel _ _ _ _ _ (ObjectProperty.isoHom_inv_id_hom
+  exact CategoryTheory.Functor.comp_map_comp_map_cancel _ _ _ _ _ (ObjectProperty.isoHom_inv_id_hom
     ((frobeniusStageFunctorIterIso X p hX n j).app E))
 
 end AlgebraicGeometry
 
 end
+end Stacks

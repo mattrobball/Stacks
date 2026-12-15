@@ -100,7 +100,7 @@ theorem flatSingleTensorIso_naturality (ψ : M ⟶ N) :
           ((CochainComplex.singleFunctor (Modules R) 0).map ψ)) ≫
         (flatSingleTensorIso R T N hN).hom =
       (flatSingleTensorIso R T M hM).hom ≫
-        derivedNatTrans ((sheafTensor R).obj M) ((sheafTensor R).obj N)
+        CategoryTheory.derivedNatTrans ((sheafTensor R).obj M) ((sheafTensor R).obj N)
           ((sheafTensor R).map ψ) := by
   let := preservesFiniteLimits_sheafTensorObj R M hM
   let := preservesFiniteColimits_sheafTensorObj R M hM
@@ -122,10 +122,10 @@ theorem flatSingleTensorIso_naturality (ψ : M ⟶ N) :
         (NatTrans.mapHomologicalComplex ((sheafTensor R).map ψ) (ComplexShape.up ℤ)).app L := by
     refine (Iso.comp_inv_eq _).2 ?_
     rw [Category.assoc, ← hslm, Iso.inv_hom_id_assoc]
-  have hdnt := derivedNatTrans_app_Q ((sheafTensor R).obj M) ((sheafTensor R).obj N)
+  have hdnt := CategoryTheory.derivedNatTrans_app_Q ((sheafTensor R).obj M) ((sheafTensor R).obj N)
     ((sheafTensor R).map ψ) L
   have hfac : ((sheafTensor R).obj M).mapDerivedCategoryFactors.inv.app L ≫
-        (derivedNatTrans ((sheafTensor R).obj M) ((sheafTensor R).obj N)
+        (CategoryTheory.derivedNatTrans ((sheafTensor R).obj M) ((sheafTensor R).obj N)
           ((sheafTensor R).map ψ)).app (DerivedCategory.Q.obj L) =
       DerivedCategory.Q.map
           ((NatTrans.mapHomologicalComplex ((sheafTensor R).map ψ)

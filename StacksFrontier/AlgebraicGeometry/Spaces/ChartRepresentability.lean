@@ -26,15 +26,17 @@ charts of Stacks 03LP, which exists only along a relatively representable morphi
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The structure morphism of an étale scheme chart is relatively representable.**  It is a
@@ -55,3 +57,4 @@ theorem relativelyRepresentable_chartMap {V U : SmallEtale B S hS X.obj} (f : V 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

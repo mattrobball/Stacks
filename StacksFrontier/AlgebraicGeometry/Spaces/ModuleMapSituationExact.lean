@@ -58,18 +58,20 @@ instances attached to equal properties agree, which the other locus files share.
 * [Stacks Project, Tag 083F](https://stacks.math.columbia.edu/tag/083F)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The pullback of modules as a system -/
 
@@ -134,7 +136,7 @@ variable {B S hS}
 as a situation of Stacks 083F for the same morphism `X ⟶ Y`: its source module is the target
 module of the given situation. -/
 def secondMap (D : ModuleMapSituation.{u, m} B S hS)
-    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite) (v : D.G ⟶ H) :
+    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (v : D.G ⟶ H) :
     ModuleMapSituation.{u, m} B S hS where
   X := D.X
   Y := D.Y
@@ -159,7 +161,7 @@ functor, so the pointwise comparison of the two conditions is literally a compar
 pulled-back maps. -/
 private lemma isIsoAt_secondMap_iff_isZeroAt_of (D : ModuleMapSituation.{u, m} B S hS)
     (P : ModulePullbackSystem.{u, m} B S hS)
-    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite) (v : D.G ⟶ H)
+    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (v : D.G ⟶ H)
     (T : D.SchemesOver)
     (h : IsIso ((P.functor (D.baseChangeProjection T)).map v) ↔
       (P.functor (D.baseChangeProjection T)).map D.u = 0) :
@@ -170,7 +172,7 @@ private lemma isIsoAt_secondMap_iff_isZeroAt_of (D : ModuleMapSituation.{u, m} B
 subterminal functors. -/
 private lemma isoFunctor_secondMap_eq_zeroFunctor_of (D : ModuleMapSituation.{u, m} B S hS)
     (P : ModulePullbackSystem.{u, m} B S hS)
-    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite) (v : D.G ⟶ H)
+    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (v : D.G ⟶ H)
     (h : ∀ T : D.SchemesOver, (D.secondMap H hH v).IsIsoAt P T ↔ D.IsZeroAt P T) :
     (D.secondMap H hH v).isoFunctor P = D.zeroFunctor P :=
   subterminalFunctor_congr D (fun g hT => (D.secondMap H hH v).isIsoAt_of_hom P g hT)
@@ -183,7 +185,7 @@ private lemma isoFunctor_secondMap_eq_zeroFunctor_of (D : ModuleMapSituation.{u,
 isomorphism exactly when the base change of `u : F ⟶ G` is zero. -/
 @[stacks 0CVM "pointwise"]
 theorem isIsoAt_secondMap_iff_isZeroAt (D : ModuleMapSituation.{u, u} B S hS)
-    (H : Modules.{u, u} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite)
+    (H : Modules.{u, u} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (v : D.G ⟶ H) (hcomp : D.u ≫ v = 0)
     (hexact : (ShortComplex.mk D.u v hcomp).Exact) [Epi v] (T : D.SchemesOver) :
     (D.secondMap H hH v).IsIsoAt (modulePullbackSystem B S hS) T ↔
@@ -203,7 +205,7 @@ the locus of schemes over `Y` where the base change of `v : G ⟶ H` is an isomo
 with the locus where the base change of `u : F ⟶ G` vanishes. -/
 @[stacks 0CVM]
 theorem isoFunctor_secondMap_eq_zeroFunctor (D : ModuleMapSituation.{u, u} B S hS)
-    (H : Modules.{u, u} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite)
+    (H : Modules.{u, u} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (v : D.G ⟶ H) (hcomp : D.u ≫ v = 0)
     (hexact : (ShortComplex.mk D.u v hcomp).Exact) [Epi v] :
     (D.secondMap H hH v).isoFunctor (modulePullbackSystem B S hS) =
@@ -216,3 +218,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,7 +35,7 @@ complex `K` of `𝒪_Y`-modules with `H^i(K) = 0` for `i > a`, the derived pullb
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

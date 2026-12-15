@@ -57,6 +57,7 @@ the definition forces them to agree.
 * [Stacks Project, Tag 02LE](https://stacks.math.columbia.edu/tag/02LE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x
@@ -107,6 +108,7 @@ public structure Algebra.ElementaryEtaleLocalization (R : Type u) (S : Type v)
     Function.Bijective (Ideal.ResidueField.map q q' (algebraMap S S') q'_liesOver_q)
 
 namespace Algebra.ElementaryEtaleLocalization
+open scoped _root_.Algebra
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] {p : Ideal R}
   {q : Ideal S} [p.IsPrime] [q.IsPrime] [q.LiesOver p]
@@ -181,3 +183,4 @@ public instance (R : Type u) (S : Type u) [CommRing R] [CommRing S] [Algebra R S
 end Algebra.ElementaryEtaleLocalization
 
 end
+end Stacks

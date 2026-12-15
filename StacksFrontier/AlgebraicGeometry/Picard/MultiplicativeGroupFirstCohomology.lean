@@ -104,13 +104,13 @@ namespace Stacks.Picard.AllTopologies
 
 open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
-open _root_.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 open Stacks.Cohomology.Torsors.Generators (unitsAddSheaf generatorTorsor')
 
-attribute [local instance] _root_.AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
+attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
   Stacks.Picard.ZariskiSite.zariskiPicardGroupAddCommGroup
 
-variable (B : BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
 
 /-- `Pic(X)`, the Picard group of Tag 01CX of the scheme `X`. -/
 @[sga "4 IX 3.3"]
@@ -122,13 +122,13 @@ opens of `X`. -/
 public abbrev spaceH1Units : Type u :=
   Sheaf.H (unitsAddSheaf (schemeRingedSite X)) 1
 
-variable [∀ τ : SiteKind,
-  HasExt.{t} (Sheaf (BigFppfOver.baseOverTopology B X hX τ) AddCommGrpCat.{u})]
+variable [∀ τ : AlgebraicGeometry.SiteKind,
+  HasExt.{t} (Sheaf (AlgebraicGeometry.BigFppfOver.baseOverTopology B X hX τ) AddCommGrpCat.{u})]
 
 /-- `H¹_τ(X, 𝐆_m)`, the first cohomology of the sheaf of units on the big `τ`-site of `X`. -/
 @[sga "4 XII 8.6"]
-public abbrev bigH1Units (τ : SiteKind) : Type t :=
-  Sheaf.H (unitsAddSheaf (BigFppfOver.baseRingedSite B X hX τ)) 1
+public abbrev bigH1Units (τ : AlgebraicGeometry.SiteKind) : Type t :=
+  Sheaf.H (unitsAddSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B X hX τ)) 1
 
 /-- **`H¹_τ(X, 𝐆_m) = Pic(X)`, at every one of the five topologies and for any scheme `X`.**
 
@@ -137,10 +137,10 @@ followed by the inverse of the Picard isomorphism of the associated-module funct
 `AlgebraicGeometry.BigFppfOver.basePicardAddEquiv`, which is Descent, Proposition 03DX clause
 (1) at `τ` read on Picard groups. -/
 @[sga "4 XII 8.6" "more general", sga "4½ Arcata 3.3.1" "more general"]
-public def baseH1UnitsAddEquivSchemePicardGroup (τ : SiteKind) :
+public def baseH1UnitsAddEquivSchemePicardGroup (τ : AlgebraicGeometry.SiteKind) :
     bigH1Units B X hX τ ≃+ schemePicardGroup X :=
   (Stacks.Picard.BaseSites.baseH1UnitsAddEquivPicardGroup B X hX τ).trans
-    (BigFppfOver.basePicardAddEquiv B X hX τ).symm
+    (AlgebraicGeometry.BigFppfOver.basePicardAddEquiv B X hX τ).symm
 
 /-- The class in `Pic(X)` of an invertible `𝒪_X`-module is carried, by the inverse of the
 identification at `τ`, to the first cohomology class of the torsor of local generators of its
@@ -148,26 +148,26 @@ associated module.  This fixes
 `Stacks.Picard.AllTopologies.baseH1UnitsAddEquivSchemePicardGroup` rather than only asserting
 that an isomorphism exists. -/
 @[sga "3 VIII 4.4" "partial", sga "7 VIII 6.3" "partial"]
-public theorem baseH1UnitsAddEquivSchemePicardGroup_symm_classOf (τ : SiteKind)
+public theorem baseH1UnitsAddEquivSchemePicardGroup_symm_classOf (τ : AlgebraicGeometry.SiteKind)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       X.presheaf (zariskiStructureIsSheaf X)))
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (zariskiStructureIsSheaf X) L) :
     (baseH1UnitsAddEquivSchemePicardGroup B X hX τ).symm
         (Stacks.SheafOfModules.Picard.classOf X.presheaf (zariskiStructureIsSheaf X) L hL) =
       Stacks.Cohomology.Torsors.torsorIsoClassesEquivH1
-        (unitsAddSheaf (BigFppfOver.baseRingedSite B X hX τ))
+        (unitsAddSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B X hX τ))
         (Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid
-            (unitsAddSheaf (BigFppfOver.baseRingedSite B X hX τ)))
-          (generatorTorsor' (BigFppfOver.baseRingedSite B X hX τ)
-            (baseRingedSite_isLocallyRinged B X hX τ)
-            ((BigFppfOver.baseAssociatedModule B X hX τ).obj L)
-            (BigFppfOver.isInvertible_baseAssociatedModule B X hX τ L hL)).torsor) := by
+            (unitsAddSheaf (AlgebraicGeometry.BigFppfOver.baseRingedSite B X hX τ)))
+          (generatorTorsor' (AlgebraicGeometry.BigFppfOver.baseRingedSite B X hX τ)
+            (AlgebraicGeometry.baseRingedSite_isLocallyRinged B X hX τ)
+            ((AlgebraicGeometry.BigFppfOver.baseAssociatedModule B X hX τ).obj L)
+            (AlgebraicGeometry.BigFppfOver.isInvertible_baseAssociatedModule B X hX τ L hL)).torsor) := by
   rw [← Stacks.Picard.BaseSites.baseH1UnitsAddEquivPicardGroup_symm_classOf B X hX τ
-    ((BigFppfOver.baseAssociatedModule B X hX τ).obj L)
-    (BigFppfOver.isInvertible_baseAssociatedModule B X hX τ L hL)]
+    ((AlgebraicGeometry.BigFppfOver.baseAssociatedModule B X hX τ).obj L)
+    (AlgebraicGeometry.BigFppfOver.isInvertible_baseAssociatedModule B X hX τ L hL)]
   change (Stacks.Picard.BaseSites.baseH1UnitsAddEquivPicardGroup B X hX τ).symm
-      ((BigFppfOver.basePicardAddEquiv B X hX τ) _) = _
-  rw [BigFppfOver.basePicardAddEquiv_classOf B X hX τ L hL]
+      ((AlgebraicGeometry.BigFppfOver.basePicardAddEquiv B X hX τ) _) = _
+  rw [AlgebraicGeometry.BigFppfOver.basePicardAddEquiv_classOf B X hX τ L hL]
 
 /-! ### The six identifications of Tag 03P8 -/
 
@@ -284,10 +284,10 @@ public theorem identifications_picardSpace :
 site of `X`.**  So the fourth identification of Tag 03P8 holds under either reading of
 `H¹_étale(X, 𝐆_m)`: both are `Pic(X)`, the small-site one by
 `Stacks.Picard.SmallEtaleSite.etaleH1UnitsAddEquivZariskiPicardGroup`. -/
-public def bigEtaleH1UnitsAddEquivSmallEtaleH1Units (BE : BigEtaleSite.{u}) (hE : BE.Contains X)
-    [HasExt.{t} (Sheaf (smallEtaleRingedSite BE X hE).J AddCommGrpCat.{u})] :
+public def bigEtaleH1UnitsAddEquivSmallEtaleH1Units (BE : AlgebraicGeometry.BigEtaleSite.{u}) (hE : BE.Contains X)
+    [HasExt.{t} (Sheaf (AlgebraicGeometry.smallEtaleRingedSite BE X hE).J AddCommGrpCat.{u})] :
     bigH1Units B X hX .etale ≃+
-      Sheaf.H (unitsAddSheaf (smallEtaleRingedSite BE X hE)) 1 :=
+      Sheaf.H (unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite BE X hE)) 1 :=
   (baseH1UnitsAddEquivSchemePicardGroup B X hX .etale).trans
     (Stacks.Picard.SmallEtaleSite.etaleH1UnitsAddEquivZariskiPicardGroup BE X hE).symm
 

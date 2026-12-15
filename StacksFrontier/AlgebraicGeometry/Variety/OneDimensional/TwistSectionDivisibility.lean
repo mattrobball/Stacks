@@ -739,9 +739,9 @@ that the statement is the one the inner claim of Tag 0A27 consumes.
 
 * [Stacks Project, Tag 0A27](https://stacks.math.columbia.edu/tag/0A27)
 -/
-theorem mem_range_invertibleSheafMap_of_notMem_nonvanishingChart
+theorem _root_.Stacks.AlgebraicGeometry.mem_range_invertibleSheafMap_of_notMem_nonvanishingChart
     {k : Type u} [Field k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-    [IsLocallyNoetherian Y] [IsIntegral Y] (_hq : IsProper q) (_hc : IsCurve k q)
+    [IsLocallyNoetherian Y] [IsIntegral Y] (_hq : IsProper q) (_hc : Stacks.AlgebraicGeometry.IsCurve k q)
     {y : Y} (hy : IsClosed ({y} : Set Y))
     [IsDiscreteValuationRing (Y.presheaf.stalk y)] (p : ℕ)
     (t : (Stacks.Divisors.invertibleSheaf
@@ -755,7 +755,7 @@ theorem mem_range_invertibleSheafMap_of_notMem_nonvanishingChart
         (Scheme.IdealSheafData.vanishingIdeal
           (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y)) p)))) :=
   Stacks.Divisors.mem_range_sectionsMap_invertibleSheafMap_of_notMem_nonvanishingLocus _
-    (isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hy) p t
+    (Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hy) p t
     (Scheme.IdealSheafData.coe_support_vanishingIdeal (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y))
     (Stacks.Divisors.stalk_vanishingIdeal_singleton_of_isClosed y hy) ht
 

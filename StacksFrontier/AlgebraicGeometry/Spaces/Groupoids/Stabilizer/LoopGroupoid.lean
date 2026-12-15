@@ -55,17 +55,19 @@ semireducible definition that separates them, and each such statement would need
 transparency override.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] toGroupoidInFunctors
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The arrow underlying a generalized point of the stabilizer -/
@@ -265,3 +267,4 @@ noncomputable def pointwiseInertiaGroupoid (G : GroupoidInAlgebraicSpaces C S hS
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

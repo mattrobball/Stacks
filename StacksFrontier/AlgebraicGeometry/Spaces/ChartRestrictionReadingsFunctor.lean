@@ -61,15 +61,17 @@ same reason.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The two readings of a Zariski open of an étale scheme chart as an étale chart of `X` agree:
@@ -86,7 +88,7 @@ theorem chartOpens_obj_eq_openChart (U : SmallEtale B S hS X)
       (homMk_opens_ι_eq_preimage B S hS ((SmallEtale.toOver B S hS X).obj U) O))
 
 /-- The scheme underlying an étale chart of `X`, functorially in the chart. -/
-noncomputable abbrev chartSchemeForget : SmallEtale B S hS X ⥤ Scheme.{u} :=
+noncomputable abbrev chartSchemeForget : SmallEtale B S hS X ⥤ AlgebraicGeometry.Scheme.{u} :=
   SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS
 
 /-- `AlgebraicGeometry.Space.chartOpens_obj_eq_openChart` with the right-hand side read through
@@ -180,3 +182,4 @@ theorem isQuasicoherent_restrictToChart_iff (G : Modules.{u, u} B S hS X hX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

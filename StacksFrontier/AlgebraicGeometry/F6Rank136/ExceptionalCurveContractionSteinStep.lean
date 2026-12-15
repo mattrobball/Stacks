@@ -95,20 +95,22 @@ curves non-constant and hence quasi-finite.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The support of a presented copy of `𝐏¹_k` is connected and nonempty.** If the closed
 subscheme cut out by `D` is isomorphic to the projective line over a field, then the closed set
 `D.support` carrying it is connected: it is the range of a continuous map out of the projective
 line, which is integral, hence irreducible, hence connected and nonempty. -/
 public theorem Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLineProj
-    {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+    {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
     (e : projectiveLineProj k ≅ D.subscheme) :
     _root_.IsConnected (D.support : Set X) := by
   have hsurj : Function.Surjective e.hom.base := e.hom.homeomorph.surjective
@@ -121,7 +123,7 @@ public theorem Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLinePr
 `y`: pointwise on the subscheme, as [Stacks, Tag 0C5J] asks for it, and as a condition on the
 support of `D`. -/
 public theorem Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support
-    {X Y : Scheme.{u}} (D : X.IdealSheafData) (f : X ⟶ Y) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (f : X ⟶ Y) (y : Y) :
     (∀ z : D.subscheme, f.base (D.subschemeι.base z) = y) ↔
       ∀ x ∈ (D.support : Set X), f.base x = y := by
   constructor
@@ -135,7 +137,7 @@ public theorem Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_s
 nonempty closed set `Z ⊆ X` is sent to `y` by a proper morphism `f : X ⟶ Y`, then `{y}` is
 closed in `Y`, because `f` is a closed map and `f '' Z = {y}`. -/
 public theorem isClosed_singleton_of_isProper_of_forall_base_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (Z : Closeds X) (hne : (Z : Set X).Nonempty)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (Z : Closeds X) (hne : (Z : Set X).Nonempty)
     (y : Y) (hmaps : ∀ x ∈ (Z : Set X), f.base x = y) :
     IsClosed ({y} : Set Y) := by
   obtain ⟨x₀, hx₀⟩ := hne
@@ -155,13 +157,13 @@ hypotheses [Stacks, Tag 0C2L] actually grants: the subscheme cut out by `D` is a
 hence nonempty, and its support is closed, so its image under a proper morphism is a closed
 point. -/
 public theorem isClosed_singleton_of_isProper_of_forall_subschemeι_base_eq
-    {X Y : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
-    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y) :
     IsClosed ({y} : Set Y) :=
   isClosed_singleton_of_isProper_of_forall_base_eq f D.support
-    (D.isConnected_support_of_iso_projectiveLineProj k e).1 y
-    ((D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hmaps)
+    ((AlgebraicGeometry.Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLineProj D k e)).1 y
+    (((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hmaps)
 
 /-- **A contraction of an exceptional curve of the first kind exists**, under the hypotheses of
 [Stacks, Tag 0C2L] on `f` together with the three steps of that proof which this development
@@ -173,19 +175,19 @@ that `𝒪_{Y, y}` is regular of dimension two, `hfibre`, that the scheme-theore
 is `E`, and `hclassify`, that the classifying morphism to the blowup at `y` is an
 isomorphism. -/
 public theorem exists_isContractionOfExceptionalCurve_of_isProper_of_isIso_blowUpClassifying
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
     (hfibre : ∀ hy : IsClosed ({y} : Set Y),
-      D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+      D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (hclassify : ∀ (hy : IsClosed ({y} : Set Y)) (g : X ⟶ AlgebraicGeometry.blowUp
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))),
       g ≫ AlgebraicGeometry.blowUpToBase
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b :=
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f → IsIso g) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b :=
   have hy : IsClosed ({y} : Set Y) :=
     isClosed_singleton_of_isProper_of_forall_subschemeι_base_eq e f y hmaps
   exists_isContractionOfExceptionalCurve_of_isIso_blowUpClassifying hE y hy hreg hdim f
@@ -195,7 +197,7 @@ public theorem exists_isContractionOfExceptionalCurve_of_isProper_of_isIso_blowU
 fibre of `π = f.fromNormalization` over a point is finite ([Stacks, Tag 0E0M]) and T1, `π` being
 integral, so it carries no connected subset with more than one point. -/
 public theorem isTotallyDisconnected_preimage_fromNormalization
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y) :
     IsTotallyDisconnected (f.fromNormalization.base ⁻¹' {y}) := by
   have : T1Space (f.fromNormalization.fiber y) :=
     Stacks.SteinFactorization.t1Space_fiber_of_isIntegralHom f.fromNormalization y
@@ -210,11 +212,11 @@ public theorem isTotallyDisconnected_preimage_fromNormalization
 second factor `π = f.fromNormalization` of the Stein factorization is finite, so it is locally of
 finite type and quasi-compact, and both halves of Noetherianness descend along it. -/
 public theorem isNoetherian_normalization
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian Y] [IsProper f] :
-    IsNoetherian f.normalization := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsProper f] :
+    AlgebraicGeometry.IsNoetherian f.normalization := by
   have := Stacks.SteinFactorization.isFinite_fromNormalization f
-  have := LocallyOfFiniteType.isLocallyNoetherian f.fromNormalization
-  have := QuasiCompact.compactSpace_of_compactSpace f.fromNormalization
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f.fromNormalization
+  have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f.fromNormalization
   exact ⟨⟩
 
 /-- **The first factor of a Stein factorization still contracts a connected set to a point.**
@@ -226,12 +228,12 @@ The image `f' '' Z` is connected and nonempty and lies inside the fibre of
 `π = f.fromNormalization` over `y`, which is totally disconnected
 (`AlgebraicGeometry.isTotallyDisconnected_preimage_fromNormalization`). -/
 public theorem exists_forall_toNormalization_base_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (Z : Set X) (hZ : _root_.IsConnected Z)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (Z : Set X) (hZ : _root_.IsConnected Z)
     (y : Y) (hmaps : ∀ x ∈ Z, f.base x = y) :
     ∃ y' : f.normalization, (∀ x ∈ Z, f.toNormalization.base x = y') ∧
       f.fromNormalization.base y' = y := by
   have hcomp : f.toNormalization ≫ f.fromNormalization = f :=
-    Scheme.Hom.toNormalization_fromNormalization f
+    AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f
   have hbase : ∀ x : X, f.fromNormalization.base (f.toNormalization.base x) = f.base x := fun x ↦
     congrFun (congrArg (fun g : X ⟶ Y ↦ (g.base : X → Y)) hcomp) x
   have hsub : f.toNormalization.base '' Z ⊆ f.fromNormalization.base ⁻¹' {y} := by
@@ -248,10 +250,10 @@ public theorem exists_forall_toNormalization_base_eq
 /-- **Quasi-finiteness at a point passes to the first factor of a Stein factorization.** This is
 [Stacks, Tag 03WR] applied to the factorization `f = f.toNormalization ≫ f.fromNormalization`. -/
 public theorem quasiFiniteAt_toNormalization
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (x : X) (h : quasiFiniteAt f x) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (x : X) (h : quasiFiniteAt f x) :
     quasiFiniteAt f.toNormalization x := by
   refine quasiFiniteAt_of_comp f.toNormalization f.fromNormalization x ?_
-  rwa [Scheme.Hom.toNormalization_fromNormalization f]
+  rwa [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f]
 
 /-- **The Stein reduction for [Stacks, Tag 0C2L].** To produce a contraction of an exceptional
 curve of the first kind `E ⊆ X` from a proper morphism `f : X ⟶ Y` to a Noetherian scheme which
@@ -263,20 +265,20 @@ The hypothesis `H` is the tag's statement for that special case, with the extra 
 factorization provides: the fibres of `f'` are geometrically connected, the canonical map
 `𝒪_{Y'} ⟶ f'_* 𝒪_X` is an isomorphism, and the point `y'` that `E` is carried to is closed. -/
 public theorem exists_isContractionOfExceptionalCurve_of_steinCase
-    {X Y : Scheme.{u}} [IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
-    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [IsProper f] (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] {D : X.IdealSheafData} {k : Type u} [Field k]
+    (e : projectiveLineProj k ≅ D.subscheme) (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (y : Y)
     (hmaps : ∀ z : D.subscheme, f.base (D.subschemeι.base z) = y)
     (hqf : ∀ x ∉ (D.support : Set X), quasiFiniteAt f x)
-    (H : ∀ (Y' : Scheme.{u}) (_ : IsNoetherian Y') (f' : X ⟶ Y') (_ : IsProper f')
-      (_ : GeometricallyConnected f') (_ : IsIso f'.c) (y' : Y') (_ : IsClosed ({y'} : Set Y'))
+    (H : ∀ (Y' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsNoetherian Y') (f' : X ⟶ Y') (_ : AlgebraicGeometry.IsProper f')
+      (_ : AlgebraicGeometry.GeometricallyConnected f') (_ : IsIso f'.c) (y' : Y') (_ : IsClosed ({y'} : Set Y'))
       (_ : ∀ z : D.subscheme, f'.base (D.subschemeι.base z) = y')
       (_ : ∀ x ∉ (D.support : Set X), quasiFiniteAt f' x),
-      ∃ (Z : Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b) :
-    ∃ (Z : Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b := by
+      ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ Z), IsContractionOfExceptionalCurve D b := by
   have hconn : _root_.IsConnected (D.support : Set X) :=
-    D.isConnected_support_of_iso_projectiveLineProj k e
+    (AlgebraicGeometry.Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLineProj D k e)
   have hmaps' : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hmaps
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hmaps
   obtain ⟨y', hy'maps, -⟩ :=
     exists_forall_toNormalization_base_eq f (D.support : Set X) hconn y hmaps'
   have := Stacks.SteinFactorization.isProper_toNormalization f
@@ -285,9 +287,10 @@ public theorem exists_isContractionOfExceptionalCurve_of_steinCase
     (Stacks.SteinFactorization.isIso_c_toNormalization_of_isProper f) y'
     (isClosed_singleton_of_isProper_of_forall_base_eq f.toNormalization D.support hconn.1 y'
       hy'maps)
-    ((D.forall_subschemeι_base_eq_iff_forall_mem_support f.toNormalization y').2 hy'maps)
+    (((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f.toNormalization y')).2 hy'maps)
     fun x hx ↦ quasiFiniteAt_toNormalization f x (hqf x hx)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,8 +83,8 @@ theorem isLocalRing_presheafFiber_structurePresheaf (X : Scheme.{u}) (x : ↥X) 
 /-- **The ringed site of opens of a scheme is locally ringed.** Every point of the site is
 attached to a point of the space, where the stalk of the structure sheaf is a local ring. -/
 theorem schemeRingedSite_isLocallyRinged (X : Scheme.{u}) :
-    RingedSite.IsLocallyRinged (schemeRingedSite X) := by
-  refine RingedSite.isLocallyRinged_of_local_stalks (schemeRingedSite X)
+    AlgebraicGeometry.RingedSite.IsLocallyRinged (schemeRingedSite X) := by
+  refine AlgebraicGeometry.RingedSite.isLocallyRinged_of_local_stalks (schemeRingedSite X)
     (Opens.pointsGrothendieckTopology ↥X)
     (Opens.isConservativeFamilyOfPoints_pointsGrothendieckTopology ↥X) ?_
   intro p hp

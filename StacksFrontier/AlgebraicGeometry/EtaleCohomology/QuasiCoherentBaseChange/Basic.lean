@@ -33,31 +33,33 @@ the connecting maps of short exact sequences.
 * `AlgebraicGeometry.QcohEtale.restriction`: the induced map on étale cohomology.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.EtaleCohomology
 
 universe w u
 
 namespace AlgebraicGeometry.QcohEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
 
 section Sheaf
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism `ℱᵃ ⟶ 𝒢ᵃ` induced by a morphism of quasi-coherent modules. -/
 def assocMap {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     smallEtaleAssociatedSheaf X F ⟶ smallEtaleAssociatedSheaf X G :=
-  ⟨Functor.whiskerLeft (Scheme.Etale.forget X).op ((pullbackSectionsFunctor X).map φ)⟩
+  ⟨Functor.whiskerLeft (AlgebraicGeometry.Scheme.Etale.forget X).op ((pullbackSectionsFunctor X).map φ)⟩
 
 /-- Over an étale `T ⟶ X`, `assocMap φ` is the map `Γ(T, T^* ℱ) ⟶ Γ(T, T^* 𝒢)` induced by `φ`. -/
 @[simp]
 theorem assocMap_app {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G)
     (T : X.Etale) :
-    (assocMap φ).hom.app (op T) = ((Scheme.Modules.pullback T.hom).map φ).app ⊤ := rfl
+    (assocMap φ).hom.app (op T) = ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map φ).app ⊤ := rfl
 
 /-- `assocMap` preserves composition. -/
 theorem assocMap_comp {F G H : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
@@ -89,9 +91,9 @@ def etaleMap {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F �
 /-- Over an étale `T ⟶ X`, `etaleMap φ` applies the map `Γ(T, T^* ℱ) ⟶ Γ(T, T^* 𝒢)` induced by
 `φ` to the underlying section. -/
 theorem etaleMap_app {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G)
-    (T : X.Etale) (x : ULift.{u + 1} Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (T : X.Etale) (x : ULift.{u + 1} Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     (etaleMap φ).hom.app (op T) x =
-      ULift.up (((Scheme.Modules.pullback T.hom).map φ).app ⊤ x.down) :=
+      ULift.up (((AlgebraicGeometry.Scheme.Modules.pullback T.hom).map φ).app ⊤ x.down) :=
   rfl
 
 /-- `etaleMap` preserves composition. -/
@@ -109,7 +111,7 @@ theorem etaleMap_id (F : X.Modules) [F.IsQuasicoherent] : etaleMap (𝟙 F) = �
 theorem etaleMap_zero (F G : X.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] :
     etaleMap (0 : F ⟶ G) = 0 := by
   ext T x
-  change ULift.up (((Scheme.Modules.pullback T.unop.hom).map (0 : F ⟶ G)).app ⊤ x.down) = 0
+  change ULift.up (((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).map (0 : F ⟶ G)).app ⊤ x.down) = 0
   rw [Functor.map_zero]
   rfl
 
@@ -117,10 +119,10 @@ end Sheaf
 
 section Scalar
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Multiplication by `c` on the global sections of a module, as an additive map. -/
-def smulHom {T : Scheme.{u}} (M : T.Modules) (c : Γ(T, ⊤)) : Γ(M, ⊤) →+ Γ(M, ⊤) where
+def smulHom {T : AlgebraicGeometry.Scheme.{u}} (M : T.Modules) (c : Γ(T, ⊤)) : Γ(M, ⊤) →+ Γ(M, ⊤) where
   toFun x := c • x
   map_zero' := smul_zero c
   map_add' := smul_add c
@@ -128,33 +130,33 @@ def smulHom {T : Scheme.{u}} (M : T.Modules) (c : Γ(T, ⊤)) : Γ(M, ⊤) →+ 
 /-- The pullback of sections along a morphism of étale `X`-schemes is semilinear for the global
 functions of `X`. -/
 theorem pullbackSectionsMap_smulHom (F : X.Modules) (r : Γ(X, ⊤)) {T T' : X.Etale} (m : T' ⟶ T)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
-    pullbackSectionsMap F ((Scheme.Etale.forget X).map m)
-        (smulHom ((Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x) =
-      smulHom ((Scheme.Modules.pullback T'.hom).obj F) (T'.hom.appTop r)
-        (pullbackSectionsMap F ((Scheme.Etale.forget X).map m) x) := by
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    pullbackSectionsMap F ((AlgebraicGeometry.Scheme.Etale.forget X).map m)
+        (smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x) =
+      smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T'.hom).obj F) (T'.hom.appTop r)
+        (pullbackSectionsMap F ((AlgebraicGeometry.Scheme.Etale.forget X).map m) x) := by
   have hw : m.left ≫ T.hom = T'.hom := MorphismProperty.Over.w m
   have h : T'.hom.appTop r = m.left.appTop (T.hom.appTop r) := by
     rw [← hw]
     rfl
-  refine (pullbackSectionsMap_smul F ((Scheme.Etale.forget X).map m) (T.hom.appTop r) x).trans ?_
-  exact congrArg (fun c => c • pullbackSectionsMap F ((Scheme.Etale.forget X).map m) x) h.symm
+  refine (pullbackSectionsMap_smul F ((AlgebraicGeometry.Scheme.Etale.forget X).map m) (T.hom.appTop r) x).trans ?_
+  exact congrArg (fun c => c • pullbackSectionsMap F ((AlgebraicGeometry.Scheme.Etale.forget X).map m) x) h.symm
 
 /-- Multiplication by a global function `r` of `X` on `ℱᵃ`: over an étale `T ⟶ X` it multiplies a
 section of `T^* ℱ` by the pullback of `r` to `T`. -/
 def assocScalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
     smallEtaleAssociatedSheaf X F ⟶ smallEtaleAssociatedSheaf X F :=
   ⟨{ app := fun T => AddCommGrpCat.ofHom
-        (smulHom ((Scheme.Modules.pullback T.unop.hom).obj F) (T.unop.hom.appTop r))
+        (smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj F) (T.unop.hom.appTop r))
      naturality := fun _ _ m => by
         ext x
         exact (pullbackSectionsMap_smulHom F r m.unop x).symm }⟩
 
 /-- Over an étale `T ⟶ X`, `assocScalar F r` multiplies a section by the pullback of `r` to `T`. -/
 theorem assocScalar_app (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) (T : X.Etale)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     (assocScalar F r).hom.app (op T) x =
-      smulHom ((Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x := rfl
+      smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x := rfl
 
 /-- Multiplication by a global function on `ℱᵉ`. -/
 def etaleScalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
@@ -164,42 +166,42 @@ def etaleScalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
 /-- Over an étale `T ⟶ X`, `etaleScalar F r` multiplies the underlying section by the pullback of
 `r` to `T`. -/
 theorem etaleScalar_app (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) (T : X.Etale)
-    (x : ULift.{u + 1} Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (x : ULift.{u + 1} Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     (etaleScalar F r).hom.app (op T) x =
-      ULift.up (smulHom ((Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x.down) := rfl
+      ULift.up (smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F) (T.hom.appTop r) x.down) := rfl
 
 /-- Multiplication by a global function commutes with morphisms of modules. -/
 theorem etaleScalar_comp_etaleMap {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G) (r : Γ(X, ⊤)) :
     etaleScalar F r ≫ etaleMap φ = etaleMap φ ≫ etaleScalar G r := by
   ext T x
-  change ULift.up (((Scheme.Modules.pullback T.unop.hom).map φ).app ⊤
-      (smulHom ((Scheme.Modules.pullback T.unop.hom).obj F) (T.unop.hom.appTop r) x.down)) =
-    ULift.up (smulHom ((Scheme.Modules.pullback T.unop.hom).obj G) (T.unop.hom.appTop r)
-      (((Scheme.Modules.pullback T.unop.hom).map φ).app ⊤ x.down))
-  exact congrArg ULift.up (Scheme.Modules.Hom.app_smul _ _ _)
+  change ULift.up (((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).map φ).app ⊤
+      (smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj F) (T.unop.hom.appTop r) x.down)) =
+    ULift.up (smulHom ((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).obj G) (T.unop.hom.appTop r)
+      (((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).map φ).app ⊤ x.down))
+  exact congrArg ULift.up (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _)
 
 end Scalar
 
 section Comparison
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
 
 /-- The counit `T ×_X Y ⟶ T` of base change, as a natural transformation of functors from the
 small étale site of `X` to schemes over `X`. -/
 abbrev baseChangeCounit :
-    smallEtaleBaseChange g ⋙ Scheme.Etale.forget Y ⋙ Over.map g ⟶ Scheme.Etale.forget X :=
-  Functor.whiskerLeft (Scheme.Etale.forget X) (Over.mapPullbackAdj g).counit
+    smallEtaleBaseChange g ⋙ AlgebraicGeometry.Scheme.Etale.forget Y ⋙ Over.map g ⟶ AlgebraicGeometry.Scheme.Etale.forget X :=
+  Functor.whiskerLeft (AlgebraicGeometry.Scheme.Etale.forget X) (Over.mapPullbackAdj g).counit
 
 /-- The base change functor followed by the forgetful functor to schemes over `Y`. -/
-abbrev baseChangeOver : X.Etale ⥤ Over Y := smallEtaleBaseChange g ⋙ Scheme.Etale.forget Y
+abbrev baseChangeOver : X.Etale ⥤ Over Y := smallEtaleBaseChange g ⋙ AlgebraicGeometry.Scheme.Etale.forget Y
 
 /-- The pullback of sections `Γ(T, T^* ℱ) ⟶ Γ(T ×_X Y, (T ×_X Y ⟶ Y)^* g^* ℱ)`, as a morphism of
 abelian presheaves on the small étale site of `X`. -/
 def unitPresheaf' (F : X.Modules) [F.IsQuasicoherent] :
-    (Scheme.Etale.forget X).op ⋙ quasiCoherentPresheafFunctor X F ⟶
+    (AlgebraicGeometry.Scheme.Etale.forget X).op ⋙ quasiCoherentPresheafFunctor X F ⟶
       (baseChangeOver g).op ⋙
-        quasiCoherentPresheafFunctor Y ((Scheme.Modules.pullback g).obj F) :=
+        quasiCoherentPresheafFunctor Y ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) :=
   Functor.whiskerRight (NatTrans.op (baseChangeCounit g)) (quasiCoherentPresheafFunctor X F) ≫
     (Functor.associator (baseChangeOver g).op (Over.map g).op
       (quasiCoherentPresheafFunctor X F)).hom ≫
@@ -210,7 +212,7 @@ def unitPresheaf' (F : X.Modules) [F.IsQuasicoherent] :
 def unitPresheaf (F : X.Modules) [F.IsQuasicoherent] :
     (smallEtaleAssociatedSheaf X F).obj ⟶
       (smallEtaleBaseChange g).op ⋙
-        (smallEtaleAssociatedSheaf Y ((Scheme.Modules.pullback g).obj F)).obj :=
+        (smallEtaleAssociatedSheaf Y ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)).obj :=
   unitPresheaf' g F
 
 /-- The pullback of sections, as a morphism of sheaves `ℱᵃ ⟶ g_* (g^* ℱ)ᵃ`. -/
@@ -218,7 +220,7 @@ def unitSheaf (F : X.Modules) [F.IsQuasicoherent] :
     smallEtaleAssociatedSheaf X F ⟶
       ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u}
         X.smallEtaleTopology Y.smallEtaleTopology).obj
-        (smallEtaleAssociatedSheaf Y ((Scheme.Modules.pullback g).obj F)) :=
+        (smallEtaleAssociatedSheaf Y ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) :=
   ⟨unitPresheaf g F⟩
 
 /-- The pullback of sections, as a morphism of sheaves `ℱᵉ ⟶ g_* (g^* ℱ)ᵉ`. -/
@@ -226,13 +228,13 @@ def unit (F : X.Modules) [F.IsQuasicoherent] :
     etaleSheaf F ⟶
       ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         X.smallEtaleTopology Y.smallEtaleTopology).obj
-        (etaleSheaf ((Scheme.Modules.pullback g).obj F)) :=
+        (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) :=
   (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).map (unitSheaf g F)
 
 /-- **The comparison `g⁻¹ ℱᵉ ⟶ (g^* ℱ)ᵉ`**, adjoint to the pullback of sections. -/
 def comparison (F : X.Modules) [F.IsQuasicoherent] :
     (etaleAbelianInverseImage.{u, u + 1} g).obj (etaleSheaf F) ⟶
-      etaleSheaf ((Scheme.Modules.pullback g).obj F) :=
+      etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) :=
   ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (smallEtaleBaseChange g)
     AddCommGrpCat.{u + 1} X.smallEtaleTopology Y.smallEtaleTopology).homEquiv _ _).symm
       (unit g F)
@@ -240,17 +242,17 @@ def comparison (F : X.Modules) [F.IsQuasicoherent] :
 /-- Over an étale `T ⟶ X`, `unitPresheaf' g F` pulls a section back along `T ×_X Y ⟶ T` and
 identifies the result through `Scheme.Modules.pullbackComp`. -/
 theorem unitPresheaf'_app_apply (F : X.Modules) [F.IsQuasicoherent] (T : X.Etale)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     (unitPresheaf' g F).app (op T) x =
-      ((Scheme.Modules.pullbackComp ((baseChangeOver g).obj T).hom g).inv.app F).app ⊤
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((baseChangeOver g).obj T).hom g).inv.app F).app ⊤
         (pullbackSectionsMap F ((baseChangeCounit g).app T) x) := rfl
 
 /-- Over an étale `T ⟶ X`, `unitSheaf g F` pulls a section back along `T ×_X Y ⟶ T` and
 identifies the result through `Scheme.Modules.pullbackComp`. -/
 theorem unitSheaf_app_apply (F : X.Modules) [F.IsQuasicoherent] (T : X.Etale)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     (unitSheaf g F).hom.app (op T) x =
-      ((Scheme.Modules.pullbackComp ((baseChangeOver g).obj T).hom g).inv.app F).app ⊤
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp ((baseChangeOver g).obj T).hom g).inv.app F).app ⊤
         (pullbackSectionsMap F ((baseChangeCounit g).app T) x) := rfl
 
 /-- The pullback of sections is natural in the module. -/
@@ -259,19 +261,19 @@ theorem unitSheaf_naturality {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoh
     assocMap φ ≫ unitSheaf g G =
       unitSheaf g F ≫ ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u}
         X.smallEtaleTopology Y.smallEtaleTopology).map
-          (assocMap ((Scheme.Modules.pullback g).map φ)) := by
+          (assocMap ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ)) := by
   ext T x
   let A := (baseChangeOver g).obj T.unop
   let c := (baseChangeCounit g).app T.unop
   have h1 := ConcreteCategory.congr_hom (pullbackSectionsMap_naturality φ c) x
-  have h2 := ConcreteCategory.congr_hom (congrArg (fun ψ => Scheme.Modules.Hom.app ψ ⊤)
-    ((Scheme.Modules.pullbackComp A.hom g).inv.naturality φ)) (pullbackSectionsMap F c x)
-  simp only [Scheme.Modules.Hom.comp_app, Functor.comp_map, ConcreteCategory.comp_apply] at h1 h2
-  change ((Scheme.Modules.pullbackComp A.hom g).inv.app G).app ⊤
-      (pullbackSectionsMap G c (((Scheme.Modules.pullback T.unop.hom).map φ).app ⊤ x)) =
-    ((Scheme.Modules.pullback A.hom).map ((Scheme.Modules.pullback g).map φ)).app ⊤
-      (((Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤ (pullbackSectionsMap F c x))
-  exact (congrArg (ConcreteCategory.hom (((Scheme.Modules.pullbackComp A.hom g).inv.app G).app ⊤))
+  have h2 := ConcreteCategory.congr_hom (congrArg (fun ψ => AlgebraicGeometry.Scheme.Modules.Hom.app ψ ⊤)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.naturality φ)) (pullbackSectionsMap F c x)
+  simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Functor.comp_map, ConcreteCategory.comp_apply] at h1 h2
+  change ((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app G).app ⊤
+      (pullbackSectionsMap G c (((AlgebraicGeometry.Scheme.Modules.pullback T.unop.hom).map φ).app ⊤ x)) =
+    ((AlgebraicGeometry.Scheme.Modules.pullback A.hom).map ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ)).app ⊤
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤ (pullbackSectionsMap F c x))
+  exact (congrArg (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app G).app ⊤))
     h1.symm).trans h2
 
 /-- The pullback of sections `ℱᵉ ⟶ g_* (g^* ℱ)ᵉ` is natural in the module. -/
@@ -280,7 +282,7 @@ theorem unit_naturality {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
     etaleMap φ ≫ unit g G =
       unit g F ≫ ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         X.smallEtaleTopology Y.smallEtaleTopology).map
-          (etaleMap ((Scheme.Modules.pullback g).map φ)) := by
+          (etaleMap ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ)) := by
   have h := congrArg
     (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).map
     (unitSheaf_naturality g φ)
@@ -290,8 +292,8 @@ theorem unit_naturality {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
 /-- The comparison intertwines `a` and `b` when `unit g` does. -/
 private theorem inverseImage_map_comp_comparison {F F' : X.Modules} [F.IsQuasicoherent]
     [F'.IsQuasicoherent] (a : etaleSheaf F ⟶ etaleSheaf F')
-    (b : etaleSheaf ((Scheme.Modules.pullback g).obj F) ⟶
-      etaleSheaf ((Scheme.Modules.pullback g).obj F'))
+    (b : etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) ⟶
+      etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F'))
     (h : a ≫ unit g F' = unit g F ≫ ((smallEtaleBaseChange g).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} X.smallEtaleTopology Y.smallEtaleTopology).map b) :
     (etaleAbelianInverseImage.{u, u + 1} g).map a ≫ comparison g F' = comparison g F ≫ b := by
@@ -307,7 +309,7 @@ private theorem inverseImage_map_comp_comparison {F F' : X.Modules} [F.IsQuasico
 theorem comparison_naturality {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G) :
     (etaleAbelianInverseImage.{u, u + 1} g).map (etaleMap φ) ≫ comparison g G =
-      comparison g F ≫ etaleMap ((Scheme.Modules.pullback g).map φ) :=
+      comparison g F ≫ etaleMap ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ) :=
   inverseImage_map_comp_comparison g _ _ (unit_naturality g φ)
 
 /-- The pullback of a global function to `T ×_X Y`, computed through `T` or through `Y`. -/
@@ -325,18 +327,18 @@ theorem unitSheaf_scalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
     assocScalar F r ≫ unitSheaf g F =
       unitSheaf g F ≫ ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u}
         X.smallEtaleTopology Y.smallEtaleTopology).map
-          (assocScalar ((Scheme.Modules.pullback g).obj F) (g.appTop r)) := by
+          (assocScalar ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (g.appTop r)) := by
   ext T x
   let A := (baseChangeOver g).obj T.unop
   let c := (baseChangeCounit g).app T.unop
-  change ((Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤
+  change ((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤
       (pullbackSectionsMap F c (smulHom _ (T.unop.hom.appTop r) x)) =
     smulHom _ (A.hom.appTop (g.appTop r))
-      (((Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤ (pullbackSectionsMap F c x))
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤ (pullbackSectionsMap F c x))
   simp only [smulHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
-  refine (congrArg (ConcreteCategory.hom (((Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤))
+  refine (congrArg (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pullbackComp A.hom g).inv.app F).app ⊤))
     (pullbackSectionsMap_smul F c (T.unop.hom.appTop r) x)).trans ?_
-  refine (Scheme.Modules.Hom.app_smul _ _ _).trans ?_
+  refine (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ _ _).trans ?_
   exact congrArg (· • _) (baseChangeCounit_appTop g r T.unop)
 
 /-- The pullback of sections `ℱᵉ ⟶ g_* (g^* ℱ)ᵉ` is semilinear. -/
@@ -344,7 +346,7 @@ theorem unit_scalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
     etaleScalar F r ≫ unit g F =
       unit g F ≫ ((smallEtaleBaseChange g).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         X.smallEtaleTopology Y.smallEtaleTopology).map
-          (etaleScalar ((Scheme.Modules.pullback g).obj F) (g.appTop r)) := by
+          (etaleScalar ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (g.appTop r)) := by
   have h := congrArg
     (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).map
     (unitSheaf_scalar g F r)
@@ -354,14 +356,14 @@ theorem unit_scalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
 /-- **The comparison `g⁻¹ ℱᵉ ⟶ (g^* ℱ)ᵉ` is semilinear.** -/
 theorem comparison_scalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, ⊤)) :
     (etaleAbelianInverseImage.{u, u + 1} g).map (etaleScalar F r) ≫ comparison g F =
-      comparison g F ≫ etaleScalar ((Scheme.Modules.pullback g).obj F) (g.appTop r) :=
+      comparison g F ≫ etaleScalar ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (g.appTop r) :=
   inverseImage_map_comp_comparison g _ _ (unit_scalar g F r)
 
 end Comparison
 
 section ShortComplexes
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
 
 /-- A short complex of quasi-coherent modules, carried to abelian étale sheaves by `ℱ ↦ ℱᵉ`. -/
 def etaleShortComplex (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent]
@@ -370,26 +372,26 @@ def etaleShortComplex (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent] [S.X
 
 /-- The pullback of a short complex of modules along `g`. -/
 def pullbackShortComplex (S : ShortComplex X.Modules) : ShortComplex Y.Modules :=
-  ShortComplex.mk ((Scheme.Modules.pullback g).map S.f) ((Scheme.Modules.pullback g).map S.g)
+  ShortComplex.mk ((AlgebraicGeometry.Scheme.Modules.pullback g).map S.f) ((AlgebraicGeometry.Scheme.Modules.pullback g).map S.g)
     (by rw [← Functor.map_comp, S.zero, Functor.map_zero])
 
 /-- The first object of the pullback of a short complex is quasi-coherent when that of the
 original is. -/
 instance (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent] :
     (pullbackShortComplex g S).X₁.IsQuasicoherent :=
-  inferInstanceAs ((Scheme.Modules.pullback g).obj S.X₁).IsQuasicoherent
+  inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₁).IsQuasicoherent
 
 /-- The second object of the pullback of a short complex is quasi-coherent when that of the
 original is. -/
 instance (S : ShortComplex X.Modules) [S.X₂.IsQuasicoherent] :
     (pullbackShortComplex g S).X₂.IsQuasicoherent :=
-  inferInstanceAs ((Scheme.Modules.pullback g).obj S.X₂).IsQuasicoherent
+  inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₂).IsQuasicoherent
 
 /-- The third object of the pullback of a short complex is quasi-coherent when that of the
 original is. -/
 instance (S : ShortComplex X.Modules) [S.X₃.IsQuasicoherent] :
     (pullbackShortComplex g S).X₃.IsQuasicoherent :=
-  inferInstanceAs ((Scheme.Modules.pullback g).obj S.X₃).IsQuasicoherent
+  inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₃).IsQuasicoherent
 
 /-- The comparison of `g⁻¹` of `etaleShortComplex S` with `etaleShortComplex` of the pullback. -/
 def comparisonShortComplex (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent]
@@ -406,7 +408,7 @@ end ShortComplexes
 
 section Restriction
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
   [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 
@@ -414,7 +416,7 @@ variable {X Y : Scheme.{u}} (g : Y ⟶ X)
 followed by the comparison `g⁻¹ ℱᵉ ⟶ (g^* ℱ)ᵉ`. -/
 def restriction (F : X.Modules) [F.IsQuasicoherent] (q : ℕ) :
     Sheaf.H.{w} (etaleSheaf F) q →+
-      Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj F)) q :=
+      Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) q :=
   ((Ext.mk₀ (comparison g F)).postcomp _ (add_zero q)).comp
     (etaleCohomologyRestrictionMap.{u, u + 1, w} g (etaleSheaf F) q)
 
@@ -429,8 +431,8 @@ theorem restriction_apply (F : X.Modules) [F.IsQuasicoherent] (q : ℕ)
 /-- The base change map intertwines `a` and `b` when the comparison does. -/
 private theorem restriction_comp_mk₀_of_comparison {F F' : X.Modules} [F.IsQuasicoherent]
     [F'.IsQuasicoherent] (a : etaleSheaf F ⟶ etaleSheaf F')
-    (b : etaleSheaf ((Scheme.Modules.pullback g).obj F) ⟶
-      etaleSheaf ((Scheme.Modules.pullback g).obj F'))
+    (b : etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) ⟶
+      etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F'))
     (h : (etaleAbelianInverseImage.{u, u + 1} g).map a ≫ comparison g F' = comparison g F ≫ b)
     (q : ℕ) (x : Sheaf.H.{w} (etaleSheaf F) q) :
     restriction g F' q (x.comp (Ext.mk₀ a) (add_zero q)) =
@@ -443,7 +445,7 @@ private theorem restriction_comp_mk₀_of_comparison {F F' : X.Modules} [F.IsQua
 theorem restriction_comp_mk₀ {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
     (φ : F ⟶ G) (q : ℕ) (x : Sheaf.H.{w} (etaleSheaf F) q) :
     restriction g G q (x.comp (Ext.mk₀ (etaleMap φ)) (add_zero q)) =
-      (restriction g F q x).comp (Ext.mk₀ (etaleMap ((Scheme.Modules.pullback g).map φ)))
+      (restriction g F q x).comp (Ext.mk₀ (etaleMap ((AlgebraicGeometry.Scheme.Modules.pullback g).map φ)))
         (add_zero q) :=
   restriction_comp_mk₀_of_comparison g _ _ (comparison_naturality g φ) q x
 
@@ -452,7 +454,7 @@ theorem restriction_comp_scalar (F : X.Modules) [F.IsQuasicoherent] (r : Γ(X, �
     (x : Sheaf.H.{w} (etaleSheaf F) q) :
     restriction g F q (x.comp (Ext.mk₀ (etaleScalar F r)) (add_zero q)) =
       (restriction g F q x).comp
-        (Ext.mk₀ (etaleScalar ((Scheme.Modules.pullback g).obj F) (g.appTop r))) (add_zero q) :=
+        (Ext.mk₀ (etaleScalar ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (g.appTop r))) (add_zero q) :=
   restriction_comp_mk₀_of_comparison g _ _ (comparison_scalar g F r) q x
 
 /-- **The base change map commutes with the connecting maps.** -/
@@ -476,3 +478,4 @@ end Restriction
 end AlgebraicGeometry.QcohEtale
 
 end
+end Stacks

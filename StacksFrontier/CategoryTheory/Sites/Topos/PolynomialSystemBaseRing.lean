@@ -72,7 +72,7 @@ variable (O : Sheaf J CommRingCat.{w}) (R₀ : CommRingCat.{w})
 image of that element under the structure map.  This is a *global* section, i.e. a generalized
 element of shape `𝟙`, because the structure maps are compatible with restriction. -/
 def baseSection (r : R₀) : 𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O :=
-  Sheaf.constHom (fun X => (sec X).hom r) (fun {_X X'} g =>
+  CategoryTheory.Sheaf.constHom (fun X => (sec X).hom r) (fun {_X X'} g =>
     congrArg (fun φ : R₀ ⟶ O.obj.obj X' => φ.hom r) (hsec g))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -80,8 +80,8 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 /-- Over an object `X`, the section `baseSection O R₀ sec hsec r` is `sec X r`. -/
 @[simp]
 theorem sections_map_baseSection (r : R₀) (X : Cᵒᵖ)
-    (p : (Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w)))) :
-    (Sheaf.sectionsFunctor J X).map (baseSection O R₀ sec hsec r) p = (sec X).hom r :=
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (⊤_ (Sheaf J (Type w)))) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (baseSection O R₀ sec hsec r) p = (sec X).hom r :=
   rfl
 
 /-- **The coefficients of a polynomial system over the base ring, as global sections of `𝒪`.**
@@ -90,17 +90,17 @@ structure map `sec X` is one and the ring operations on generalized elements of 
 sectionwise operations. -/
 def baseCoefficients : R₀ →+* (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O) where
   toFun := baseSection O R₀ sec hsec
-  map_one' := Sheaf.hom_ext_sections fun X p =>
+  map_one' := CategoryTheory.Sheaf.hom_ext_sections fun X p =>
     (sections_map_baseSection O R₀ sec hsec 1 X p).trans
       ((map_one (sec X).hom).trans (sections_map_one X p).symm)
-  map_mul' r s := Sheaf.hom_ext_sections fun X p =>
+  map_mul' r s := CategoryTheory.Sheaf.hom_ext_sections fun X p =>
     (sections_map_baseSection O R₀ sec hsec (r * s) X p).trans
       ((map_mul (sec X).hom r s).trans (sections_map_mul X (baseSection O R₀ sec hsec r)
         (baseSection O R₀ sec hsec s) p).symm)
-  map_zero' := Sheaf.hom_ext_sections fun X p =>
+  map_zero' := CategoryTheory.Sheaf.hom_ext_sections fun X p =>
     (sections_map_baseSection O R₀ sec hsec 0 X p).trans
       ((map_zero (sec X).hom).trans (sections_map_zero X p).symm)
-  map_add' r s := Sheaf.hom_ext_sections fun X p =>
+  map_add' r s := CategoryTheory.Sheaf.hom_ext_sections fun X p =>
     (sections_map_baseSection O R₀ sec hsec (r + s) X p).trans
       ((map_add (sec X).hom r s).trans (sections_map_add X (baseSection O R₀ sec hsec r)
         (baseSection O R₀ sec hsec s) p).symm)
@@ -118,22 +118,22 @@ end Coefficients
 section Coordinates
 
 variable (O : Sheaf J CommRingCat.{w}) {H : Sheaf J (Type w)} {n : ℕ}
-  (a : ∀ X : Cᵒᵖ, (Sheaf.sectionsFunctor J X).obj H → Fin n → O.obj.obj X)
-  (ha : ∀ {X X' : Cᵒᵖ} (g : X ⟶ X') (t : (Sheaf.sectionsFunctor J X).obj H) (i : Fin n),
+  (a : ∀ X : Cᵒᵖ, (CategoryTheory.Sheaf.sectionsFunctor J X).obj H → Fin n → O.obj.obj X)
+  (ha : ∀ {X X' : Cᵒᵖ} (g : X ⟶ X') (t : (CategoryTheory.Sheaf.sectionsFunctor J X).obj H) (i : Fin n),
     (O.obj.map g).hom (a X t i) = a X' (H.obj.map g t) i)
 
 /-- The morphism `H ⟶ ∏ⁿ 𝒪` assembled from a natural family of `n`-tuples of sections. -/
 def coordinates : H ⟶ ∏ᶜ fun _ : Fin n => Stacks.underlyingRingSheaf J O :=
-  Pi.lift fun i => Sheaf.unaryOpHom (fun X t => a X t i) (fun {_X _X'} g t => ha g t i)
+  Pi.lift fun i => CategoryTheory.Sheaf.unaryOpHom (fun X t => a X t i) (fun {_X _X'} g t => ha g t i)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The `i`-th coordinate of `coordinates O a ha` over `X` sends a section `t` to `a X t i`. -/
 @[simp]
 theorem sections_map_coordinates_comp_π (X : Cᵒᵖ) (i : Fin n)
-    (t : (Sheaf.sectionsFunctor J X).obj H) :
-    (Sheaf.sectionsFunctor J X).map (coordinates O a ha ≫ Pi.π _ i) t = a X t i :=
-  congrArg (fun m => (Sheaf.sectionsFunctor J X).map m t) (Pi.lift_comp_π _ i)
+    (t : (CategoryTheory.Sheaf.sectionsFunctor J X).obj H) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (coordinates O a ha ≫ Pi.π _ i) t = a X t i :=
+  congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m t) (Pi.lift_comp_π _ i)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [J.HasSheafCompose (forget RingCat.{w})] in
@@ -141,10 +141,10 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 `a X t i`. -/
 @[simp]
 theorem sections_map_π_coordinates (X : Cᵒᵖ) (i : Fin n)
-    (t : (Sheaf.sectionsFunctor.{w} J X).obj H) :
-    (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)
-        ((Sheaf.sectionsFunctor.{w} J X).map (coordinates O a ha) t) = a X t i :=
-  ((Sheaf.sectionsFunctor.{w} J X).map_comp_apply _ _ t).symm.trans
+    (t : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj H) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)
+        ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (coordinates O a ha) t) = a X t i :=
+  ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map_comp_apply _ _ t).symm.trans
     (sections_map_coordinates_comp_π O a ha X i t)
 
 end Coordinates
@@ -157,9 +157,9 @@ variable (O : Sheaf J CommRingCat.{w}) (R₀ : CommRingCat.{w})
   (sec : ∀ X : Cᵒᵖ, R₀ ⟶ O.obj.obj X)
   (hsec : ∀ {X X' : Cᵒᵖ} (g : X ⟶ X'), sec X ≫ O.obj.map g = sec X')
   {H : Sheaf J (Type w)} {n : ℕ} (P : Fin n → MvPolynomial (Fin n) R₀)
-  (e : ∀ X : Cᵒᵖ, (Sheaf.sectionsFunctor J X).obj H ≃
+  (e : ∀ X : Cᵒᵖ, (CategoryTheory.Sheaf.sectionsFunctor J X).obj H ≃
     {b : Fin n → O.obj.obj X // MvPolynomial.IsSolution P (sec X).hom b})
-  (he : ∀ {X X' : Cᵒᵖ} (g : X ⟶ X') (t : (Sheaf.sectionsFunctor J X).obj H) (i : Fin n),
+  (he : ∀ {X X' : Cᵒᵖ} (g : X ⟶ X') (t : (CategoryTheory.Sheaf.sectionsFunctor J X).obj H) (i : Fin n),
     (O.obj.map g).hom ((e X t).val i) = (e X' (H.obj.map g t)).val i)
 
 /-- The morphism `H ⟶ ∏ⁿ 𝒪` reading a section of `H` as the solution it names. -/
@@ -171,9 +171,9 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 /-- The `i`-th coordinate of the image of a section `t` under `solutionCoordinates` is the `i`-th
 coordinate of the solution `e X t`. -/
 theorem sections_map_π_solutionCoordinates (X : Cᵒᵖ) (i : Fin n)
-    (t : (Sheaf.sectionsFunctor.{w} J X).obj H) :
-    (Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)
-        ((Sheaf.sectionsFunctor.{w} J X).map (solutionCoordinates O R₀ sec P e he) t) =
+    (t : (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).obj H) :
+    (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)
+        ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (solutionCoordinates O R₀ sec P e he) t) =
       (e X t).val i :=
   sections_map_π_coordinates O _ _ X i t
 
@@ -181,12 +181,12 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The coordinates of a section of `H` solve the system: that is the content of `e`. -/
 theorem solutionCoordinates_comp_evalSystemHom :
     solutionCoordinates O R₀ sec P e he ≫
-        CommRingObj.evalSystemHom _ (baseCoefficients O R₀ sec hsec) (Fin n) P =
+        CategoryTheory.CommRingObj.evalSystemHom _ (baseCoefficients O R₀ sec hsec) (Fin n) P =
       solutionCoordinates O R₀ sec P e he ≫
-        CommRingObj.zeroSystemHom _ (Fin n) (Fin n) := by
+        CategoryTheory.CommRingObj.zeroSystemHom _ (Fin n) (Fin n) := by
   refine comp_evalSystemHom_eq_comp_zeroSystemHom O (baseCoefficients O R₀ sec hsec) P
     (solutionCoordinates O R₀ sec P e he) (fun X t => ?_)
-  have hfun : (fun i => (Sheaf.sectionsFunctor J X).map
+  have hfun : (fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (solutionCoordinates O R₀ sec P e he ≫
           Pi.π (fun _ : Fin n => Stacks.underlyingRingSheaf J O) i) t) =
       fun i => (e X t).val i :=
@@ -208,12 +208,12 @@ def isLimitForkOfSolutionEquiv :
     have h1 := sections_map_π_solutionCoordinates O R₀ sec P e he X i t
     have h2 := sections_map_π_solutionCoordinates O R₀ sec P e he X i t'
     rw [← h1, ← h2]
-    exact congrArg ((Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)) h
+    exact congrArg ((CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (Pi.π _ i)) h
   · rw [globalSectionRingHom_comp_baseCoefficients] at hl
     refine ⟨(e X).symm ⟨_, hl⟩, ?_⟩
-    change (Sheaf.sectionsFunctor.{w} J X).map (solutionCoordinates O R₀ sec P e he)
+    change (CategoryTheory.Sheaf.sectionsFunctor.{w} J X).map (solutionCoordinates O R₀ sec P e he)
         ((e X).symm ⟨_, hl⟩) = l
-    refine Functor.piObjMk_ext (fun i => ?_)
+    refine CategoryTheory.Functor.piObjMk_ext (fun i => ?_)
     rw [sections_map_π_solutionCoordinates O R₀ sec P e he X i, Equiv.apply_symm_apply]
 
 end Main

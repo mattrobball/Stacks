@@ -42,6 +42,7 @@ modules over `𝒪_S` (sections raised to the universe `u + 1` of the topoi,
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,7 +62,7 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedPushforward Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
@@ -142,3 +143,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

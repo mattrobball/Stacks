@@ -75,10 +75,10 @@ universe u
 namespace Dualizing
 
 /-- The `i`-th cohomology of a complex is nontrivial exactly when `Ext^i(A, K)` is. -/
-private theorem nontrivial_homology_iff_nontrivial_moduleExtInto {A : Type u} [CommRing A]
+private theorem _root_.Stacks.Dualizing.nontrivial_homology_iff_nontrivial_moduleExtInto {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{u} A)) (i : ℤ) :
     Nontrivial ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) ↔
-      Nontrivial (moduleExtInto A K i) :=
+      Nontrivial (Stacks.Dualizing.moduleExtInto A K i) :=
   (Equiv.nontrivial_congr
     (Stacks.LocalCohomology.extSingleRegularLinearEquivHomology A K i).toEquiv).symm
 
@@ -86,17 +86,17 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
 
 /-- Over a Noetherian local ring of Krull dimension at most one, a normalized dualizing complex
 has vanishing cohomology outside the degrees `-1` and `0`. -/
-theorem isZero_homology_of_isNormalizedDualizingComplex_of_ringKrullDim_le_one
-    (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsNormalizedDualizingComplex.{u, 0} K)
+theorem _root_.Stacks.Dualizing.isZero_homology_of_isNormalizedDualizingComplex_of_ringKrullDim_le_one
+    (K : DerivedCategory (ModuleCat.{u} A)) (hK : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, 0} K)
     (hdim : ringKrullDim A ≤ 1) {i : ℤ} (hi : i ≠ -1) (hi0 : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) := by
   rw [ModuleCat.isZero_iff_subsingleton]
   by_contra hcon
-  have hext : Nontrivial (moduleExtInto A K (-(-i))) := by
+  have hext : Nontrivial (Stacks.Dualizing.moduleExtInto A K (-(-i))) := by
     rw [neg_neg]
-    exact (nontrivial_homology_iff_nontrivial_moduleExtInto K i).mp
+    exact (Stacks.Dualizing.nontrivial_homology_iff_nontrivial_moduleExtInto K i).mp
       (not_subsingleton_iff_nontrivial.mp hcon)
-  obtain ⟨d, hd, hmem⟩ := moduleExtInto_degree_range K hK (-i) hext
+  obtain ⟨d, hd, hmem⟩ := Stacks.Dualizing.moduleExtInto_degree_range K hK (-i) hext
   rw [Module.supportDim_self_eq_ringKrullDim] at hd
   have hd1 : d ≤ 1 := by
     rw [hd] at hdim
@@ -106,36 +106,36 @@ theorem isZero_homology_of_isNormalizedDualizingComplex_of_ringKrullDim_le_one
 
 /-- The degree-zero cohomology of a normalized dualizing complex over a Noetherian local ring is
 nonzero exactly when the ring has depth zero. -/
-theorem nontrivial_homology_zero_iff_depth_eq_zero
-    (K : DerivedCategory (ModuleCat.{u} A)) (hK : IsNormalizedDualizingComplex.{u, 0} K) :
+theorem _root_.Stacks.Dualizing.nontrivial_homology_zero_iff_depth_eq_zero
+    (K : DerivedCategory (ModuleCat.{u} A)) (hK : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, 0} K) :
     Nontrivial ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj K) ↔
-      Module.depth A (IsLocalRing.maximalIdeal A) A = 0 := by
+      Stacks.Module.depth A (IsLocalRing.maximalIdeal A) A = 0 := by
   obtain ⟨delta, hleast, hdepth⟩ :=
-    depth_eq_least_nonzero_negative_ext (M := A) K hK inferInstance
-  rw [nontrivial_homology_iff_nontrivial_moduleExtInto, hdepth]
+    Stacks.Dualizing.depth_eq_least_nonzero_negative_ext (M := A) K hK inferInstance
+  rw [Stacks.Dualizing.nontrivial_homology_iff_nontrivial_moduleExtInto, hdepth]
   refine ⟨fun h0 => by simp [Nat.le_zero.mp (hleast.2 h0)], fun h0 => ?_⟩
   obtain rfl : delta = 0 := by exact_mod_cast h0
   exact hleast.1
 
 /-- A Noetherian local ring of Krull dimension at most one has depth zero exactly when its
 dimension is zero, or its dimension is one and it is not Cohen--Macaulay. -/
-theorem depth_eq_zero_iff_of_ringKrullDim_le_one (hdim : ringKrullDim A ≤ 1) :
-    Module.depth A (IsLocalRing.maximalIdeal A) A = 0 ↔
-      ringKrullDim A = 0 ∨ ringKrullDim A = 1 ∧ ¬ IsCohenMacaulayLocalRing A := by
+theorem _root_.Stacks.Dualizing.depth_eq_zero_iff_of_ringKrullDim_le_one (hdim : ringKrullDim A ≤ 1) :
+    Stacks.Module.depth A (IsLocalRing.maximalIdeal A) A = 0 ↔
+      ringKrullDim A = 0 ∨ ringKrullDim A = 1 ∧ ¬ Stacks.IsCohenMacaulayLocalRing A := by
   have hI : IsLocalRing.maximalIdeal A • (⊤ : Submodule A A) ≠ ⊤ := by
     rw [smul_eq_mul, Ideal.mul_top]
     exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top
-  have hcm : IsCohenMacaulayLocalRing A ↔
-      ((Module.depth A (IsLocalRing.maximalIdeal A) A : ℕ∞) : WithBot ℕ∞) = ringKrullDim A :=
-    isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay A
+  have hcm : Stacks.IsCohenMacaulayLocalRing A ↔
+      ((Stacks.Module.depth A (IsLocalRing.maximalIdeal A) A : ℕ∞) : WithBot ℕ∞) = ringKrullDim A :=
+    Stacks.isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay A
   obtain ⟨d, hd⟩ : ∃ d : ℕ, ringKrullDim A = ((d : ℕ∞) : WithBot ℕ∞) := by
     rw [← Module.supportDim_self_eq_ringKrullDim]
-    exact exists_supportDim_eq_natCast A A
-  have hledep : Module.depth A (IsLocalRing.maximalIdeal A) A ≤ (d : ℕ∞) := by
-    have h := Module.depth_le_supportDim A (IsLocalRing.maximalIdeal A) A hI
+    exact Stacks.exists_supportDim_eq_natCast A A
+  have hledep : Stacks.Module.depth A (IsLocalRing.maximalIdeal A) A ≤ (d : ℕ∞) := by
+    have h := Stacks.Module.depth_le_supportDim A (IsLocalRing.maximalIdeal A) A hI
     rw [Module.supportDim_self_eq_ringKrullDim, hd] at h
     exact_mod_cast h
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, Module.depth A (IsLocalRing.maximalIdeal A) A = (n : ℕ∞) :=
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, Stacks.Module.depth A (IsLocalRing.maximalIdeal A) A = (n : ℕ∞) :=
     (ENat.ne_top_iff_exists.mp (ne_top_of_le_ne_top (by simp) hledep)).imp fun _ h => h.symm
   have hnd : n ≤ d := by
     rw [hn] at hledep
@@ -155,7 +155,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 /-- The Krull dimension of a local ring of a scheme is bounded by the dimension of the scheme. -/
 private theorem ringKrullDim_stalk_le_topologicalKrullDim (Y : Scheme.{u}) (y : Y) :
     ringKrullDim (Y.presheaf.stalk y) ≤ topologicalKrullDim Y := by
-  rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk Y]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk Y]
   exact le_iSup (fun z : Y => ringKrullDim (Y.presheaf.stalk z)) y
 
 /-- **Stacks Project, Tag 0BS2, clause (1), at a point.** On a proper scheme of dimension at most
@@ -163,14 +163,14 @@ one over a field, a dualizing complex whose stalk at `x` is normalized has vanis
 there outside the degrees `-1` and `0`. -/
 theorem isZero_homology_derivedStalk_of_ne (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (ω : DerivedCategory X.Modules) (x : X)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-      _root_.Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω))
+    (hω : letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor x).obj ω))
     {i : ℤ} (hi : i ≠ -1) (hi0 : i ≠ 0) :
-    letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (X.presheaf.stalk x)) i).obj
-      ((derivedStalkFunctor x).obj ω)) :=
-  let : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  _root_.Dualizing.isZero_homology_of_isNormalizedDualizingComplex_of_ringKrullDim_le_one _ hω
+      ((AlgebraicGeometry.derivedStalkFunctor x).obj ω)) :=
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+  Dualizing.isZero_homology_of_isNormalizedDualizingComplex_of_ringKrullDim_le_one _ hω
     ((ringKrullDim_stalk_le_topologicalKrullDim X x).trans hdim) hi hi0
 
 /-- **Stacks Project, Tag 0BS2, clause (1).** On a proper scheme of dimension at most one over a
@@ -178,15 +178,15 @@ field, a dualizing complex whose stalk at every closed point is normalized has v
 cohomology sheaves outside the degrees `-1` and `0`. -/
 theorem isZero_homology_of_ne (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (ω : DerivedCategory X.Modules)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hω : letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       IsDualizingComplex ω)
-    (hnorm : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hnorm : letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       ∀ x : X, IsClosed ({x} : Set X) →
-        _root_.Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω))
+        Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor x).obj ω))
     {i : ℤ} (hi : i ≠ -1) (hi0 : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj ω) := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have hcoh : _root_.SheafOfModules.IsCoherent
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+  have hcoh : Root.SheafOfModules.IsCoherent
       ((DerivedCategory.homologyFunctor X.Modules i).obj ω) :=
     isCoherent_homology_of_isDualizingComplex hω i
   refine Stacks.AlgebraicGeometry.DevissageNoetherian.isZero_of_supp_eq_empty _ ?_
@@ -197,12 +197,12 @@ theorem isZero_homology_of_ne (f : X ⟶ Spec (.of k)) [IsProper f]
   have hstalk : IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor X z).obj
       ((DerivedCategory.homologyFunctor X.Modules i).obj ω)) :=
     (isZero_homology_derivedStalk_of_ne f hdim ω z (hnorm z hzcl) hi hi0).of_iso
-      (((Stacks.ModuleSkyscraper.modulesStalkFunctor X z).mapDerivedCategoryHomologyIso
-        i).app ω).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor X z)
+        i)).app ω).symm
   have hmod : IsZero ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf z).obj
       ((DerivedCategory.homologyFunctor X.Modules i).obj ω)) := by
     have h := ModuleCat.isZero_iff_subsingleton.mp (hstalk.of_iso
-      (restrictScalarsStalkObjIso z ((DerivedCategory.homologyFunctor X.Modules i).obj ω)))
+      (AlgebraicGeometry.restrictScalarsStalkObjIso z ((DerivedCategory.homologyFunctor X.Modules i).obj ω)))
     rw [ModuleCat.isZero_iff_subsingleton]
     exact h
   obtain ⟨a, ha⟩ := hz
@@ -215,11 +215,11 @@ theorem isZero_homology_of_ne (f : X ⟶ Spec (.of k)) [IsProper f]
 `𝒪_X`-module. -/
 theorem isCoherent_homology_neg_one (f : X ⟶ Spec (.of k)) [IsProper f]
     (ω : DerivedCategory X.Modules)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hω : letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       IsDualizingComplex ω) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj ω) :=
-  let : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   isCoherent_homology_of_isDualizingComplex hω (-1)
 
 /-- **Stacks Project, Tag 0BS2, clause (3).** On a proper scheme of dimension at most one over a
@@ -228,17 +228,17 @@ nonzero exactly when `𝒪_{X,x}` has dimension zero, or has dimension one and i
 Cohen--Macaulay. -/
 theorem nontrivial_homology_zero_derivedStalk_iff (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (ω : DerivedCategory X.Modules) (x : X)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-      _root_.Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω)) :
-    letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hω : letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor x).obj ω)) :
+    letI : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
     (Nontrivial ((DerivedCategory.homologyFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj
-        ((derivedStalkFunctor x).obj ω)) ↔
+        ((AlgebraicGeometry.derivedStalkFunctor x).obj ω)) ↔
       ringKrullDim (X.presheaf.stalk x) = 0 ∨
         ringKrullDim (X.presheaf.stalk x) = 1 ∧
           ¬ IsCohenMacaulayLocalRing (X.presheaf.stalk x)) :=
-  let : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  (_root_.Dualizing.nontrivial_homology_zero_iff_depth_eq_zero _ hω).trans
-    (_root_.Dualizing.depth_eq_zero_iff_of_ringKrullDim_le_one
+  let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+  (Dualizing.nontrivial_homology_zero_iff_depth_eq_zero _ hω).trans
+    (Dualizing.depth_eq_zero_iff_of_ringKrullDim_le_one
       ((ringKrullDim_stalk_le_topologicalKrullDim X x).trans hdim))
 
 end Stacks.Duality

@@ -71,6 +71,7 @@ structure sheaf.
 * [Stacks Project, Tag 09V8](https://stacks.math.columbia.edu/tag/09V8)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -81,15 +82,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The implication (1) ⇒ (2) of Stacks 08IK.** Let `F` be a locally Noetherian algebraic
@@ -101,7 +103,7 @@ Each `Hⁱ(E)` with `i ≥ m`, placed in degree zero, is pseudo-coherent by the 
 the small étale site, whose structure sheaf is coherent (Stacks 07UB); the truncation induction
 (the bounded above case of Stacks 09V8) assembles them. -/
 theorem isPseudoCoherentFrom_of_isCoherentOnSite_homology_of_isBoundedAbove
-    (hN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (m : ℤ)
     (hcoh : ∀ i : ℤ, m ≤ i → SheafOfModules.IsCoherentOnSite
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS F hF) i).obj E))
@@ -123,7 +125,7 @@ The hypothesis `E ∈ D_QCoh(𝒪_F)` is the condition, `DerivedCategoryB.derive
 quasi-coherence predicate, whose full subcategory is
 `AlgebraicGeometry.Space.QuasicoherentDerivedCategory` (Stacks 071X). -/
 theorem isPseudoCoherentFrom_iff_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
     (hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -147,7 +149,7 @@ Pseudo-coherence is `m`-pseudo-coherence for every `m` witnessed by one represen
 that one complex serves for all `m` once some does for each is Stacks 08FU (2),
 `AlgebraicGeometry.RingedSite.isPseudoCoherentComplexFrom_of_iso_general`. -/
 theorem isPseudoCoherent_iff_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
     (_hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -180,7 +182,7 @@ condition whose full subcategory is `AlgebraicGeometry.Space.QuasicoherentDerive
 (Stacks 071X). -/
 @[stacks 08IK]
 theorem isPseudoCoherentFrom_iff_and_isPseudoCoherent_iff_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ F)
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
     (hE : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -200,3 +202,4 @@ theorem isPseudoCoherentFrom_iff_and_isPseudoCoherent_iff_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

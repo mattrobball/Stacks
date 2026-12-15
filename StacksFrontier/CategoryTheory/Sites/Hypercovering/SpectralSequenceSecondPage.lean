@@ -94,7 +94,7 @@ possible: the middle object of each composite is written through one uncurried b
 side and through another on the other, so the composites are type-correct only up to unfolding
 those definitions and no keyed rewrite finds even `Category.assoc`. Here every term is a
 variable. -/
-lemma comp_paste₂ {D : Type*} [Category* D] {a b c d e g : D} {M : a ⟶ b} {N : b ⟶ c}
+lemma _root_.Stacks.CategoryTheory.comp_paste₂ {D : Type*} [Category* D] {a b c d e g : D} {M : a ⟶ b} {N : b ⟶ c}
     {N' : a ⟶ d} {P : d ⟶ c} {Q : c ⟶ e} {Q' : d ⟶ g} {R : g ⟶ e}
     (h₁ : M ≫ N = N' ≫ P) (h₂ : P ≫ Q = Q' ≫ R) : M ≫ N ≫ Q = (N' ≫ Q') ≫ R := by
   rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
@@ -108,7 +108,7 @@ variable {B : Type*} [Category* B] [Abelian B] {B' : Type*} [Category* B'] [Abel
 /-- **The comparison `H(E(S)) ⟶ E(H(S))` of an exact functor with the homology of a short complex
 is natural in the functor.** This is `CategoryTheory.ShortComplex.homologyMap_mapNatTrans` read as
 a commuting square rather than as a formula for `homologyMap`. -/
-lemma _root_.CategoryTheory.ShortComplex.mapHomologyIso_hom_natTrans
+lemma _root_.Stacks.CategoryTheory.ShortComplex.mapHomologyIso_hom_natTrans
     (S : ShortComplex B) [S.HasHomology] (E E' : B ⥤ B')
     [E.PreservesZeroMorphisms] [E'.PreservesZeroMorphisms]
     [E.PreservesHomology] [E'.PreservesHomology] (τ : E ⟶ E') :
@@ -126,14 +126,14 @@ This is `CategoryTheory.ShortComplex.homologyMap_mapNatTrans`, read through the 
 short-complex functor of a homological complex. It is what makes the Čech half of the
 second-page comparison of [Stacks, Tag 01GY] natural in the simplicial semi-representable
 object, whose Čech complex functor is the varying `E`. -/
-lemma mapHomologicalComplexHomologyIso_app_natTrans
+lemma _root_.Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso_app_natTrans
     (E E' : B ⥤ B') [E.Additive] [E'.Additive] [E.PreservesHomology] [E'.PreservesHomology]
     (α : E ⟶ E') {ι : Type*} (c : ComplexShape ι) (i : ι) (Y : HomologicalComplex B c) :
     (HomologicalComplex.homologyFunctor B' c i).map
           ((NatTrans.mapHomologicalComplex α c).app Y) ≫
-        (mapHomologicalComplexHomologyIso E' c i).hom.app Y =
-      (mapHomologicalComplexHomologyIso E c i).hom.app Y ≫ α.app (Y.homology i) :=
-  ShortComplex.mapHomologyIso_hom_natTrans
+        (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i).hom.app Y =
+      (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E c i).hom.app Y ≫ α.app (Y.homology i) :=
+  Stacks.CategoryTheory.ShortComplex.mapHomologyIso_hom_natTrans
     ((HomologicalComplex.shortComplexFunctor B c i).obj Y) E E' α
 
 /-- **The comparison of an exact functor with homology is natural in the functor and in the
@@ -146,25 +146,25 @@ This is the form the Čech half of the second-page comparison of [Stacks, Tag 01
 is stated generically on purpose: at the Čech spelling the two sides of each reassociation are
 typed through different uncurryings of the same data, so nothing matches syntactically there,
 whereas here every term is a variable. -/
-lemma mapHomologicalComplexHomologyIso_naturality₂
+lemma _root_.Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso_naturality₂
     (E E' : B ⥤ B') [E.Additive] [E'.Additive] [E.PreservesHomology] [E'.PreservesHomology]
     (α : E ⟶ E') {ι : Type*} (c : ComplexShape ι) (i : ι)
     {Y Z : HomologicalComplex B c} (φ : Y ⟶ Z) :
     (HomologicalComplex.homologyFunctor B' c i).map
           ((NatTrans.mapHomologicalComplex α c).app Y ≫
             (E'.mapHomologicalComplex c).map φ) ≫
-        (mapHomologicalComplexHomologyIso E' c i).hom.app Z =
-      (mapHomologicalComplexHomologyIso E c i).hom.app Y ≫
+        (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i).hom.app Z =
+      (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E c i).hom.app Y ≫
         α.app (Y.homology i) ≫
           E'.map ((HomologicalComplex.homologyFunctor B c i).map φ) := by
   have hn : (HomologicalComplex.homologyFunctor B' c i).map
         ((E'.mapHomologicalComplex c).map φ) ≫
-        (mapHomologicalComplexHomologyIso E' c i).hom.app Z =
-      (mapHomologicalComplexHomologyIso E' c i).hom.app Y ≫
+        (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i).hom.app Z =
+      (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i).hom.app Y ≫
         E'.map ((HomologicalComplex.homologyFunctor B c i).map φ) :=
-    (mapHomologicalComplexHomologyIso E' c i).hom.naturality φ
+    (Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i).hom.naturality φ
   rw [CategoryTheory.Functor.map_comp, Category.assoc, hn, ← Category.assoc,
-    mapHomologicalComplexHomologyIso_app_natTrans E E' α c i Y]
+    Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso_app_natTrans E E' α c i Y]
   exact Category.assoc _ _ _
 
 variable {A₀ : Type*} [Category* A₀] {B₀ : Type*} [Category* B₀] {D₀ : Type*} [Category* D₀]
@@ -173,7 +173,7 @@ variable {A₀ : Type*} [Category* A₀] {B₀ : Type*} [Category* B₀] {D₀ :
 /-- **Uncurrying commutes with right whiskering.** The two functors agree on objects; on a
 morphism `(f, g)` of the product the two differ by `H.map_comp`, which is why this is an
 isomorphism rather than an equality. -/
-def uncurryWhiskeringRightIso (F : A₀ ⥤ B₀ ⥤ D₀) (H : D₀ ⥤ E₀) :
+def _root_.Stacks.CategoryTheory.Functor.uncurryWhiskeringRightIso (F : A₀ ⥤ B₀ ⥤ D₀) (H : D₀ ⥤ E₀) :
     uncurry.obj (F ⋙ (whiskeringRight B₀ D₀ E₀).obj H) ≅ uncurry.obj F ⋙ H :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => by
     dsimp
@@ -230,11 +230,11 @@ def extendHomologyIIIso (p q : ℕ) :
         Functor.isoWhiskerLeft
           (HomologicalComplex.homologyFunctor (CochainComplex AddCommGrpCat.{v} ℕ)
             (ComplexShape.up ℤ) (q : ℤ))
-          (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-            AddCommGrpCat.{v} p (p : ℤ) rfl)) ≪≫
+          ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+            AddCommGrpCat.{v}) p (p : ℤ) rfl)) ≪≫
     Functor.isoWhiskerRight
-      (ComplexShape.embeddingUpNat.extendFunctorHomologyIso
-        (CochainComplex AddCommGrpCat.{v} ℕ) q (q : ℤ) rfl)
+      ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat
+        (CochainComplex AddCommGrpCat.{v} ℕ) q (q : ℤ) rfl))
       (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (ComplexShape.up ℕ) p)
 
 /-- **The Čech double complex of a simplicial semi-representable object and a complex of sheaves,
@@ -539,7 +539,7 @@ lemma hypercoverCoefficientIso_naturality (p q : ℕ)
     rw [pageTwoSmallSite_map_eq.{v} X J p q fg]
     rfl
   rw [hypercoverCoefficientIso_hom, hypercoverCoefficientIso_hom]
-  exact _root_.CategoryTheory.comp_paste₂ hnat hinner
+  exact CategoryTheory.comp_paste₂ hnat hinner
 
 /-- **[Stacks, Tag 0130] (6) for the hypercovering spectral sequence.** The second page of
 `hypercoverE₂Functor` at `((p : ℤ), (q : ℤ))` is `H^p_{II}(H^q_I(A^{•,•}(K, F)))`. -/
@@ -584,7 +584,7 @@ def hypercoverPageTwoIsoInt (p q : ℕ) :
   NatIso.ofComponents
     (fun KF => hypercoverPageTwoAppIso.{v} X J p q KF ≪≫
       hypercoverCoefficientIso.{v} X J p q KF)
-    (fun fg => _root_.CategoryTheory.comp_paste₂
+    (fun fg => CategoryTheory.comp_paste₂
       (hypercoverPageTwoAppIso_naturality.{v} X J p q fg)
       (hypercoverCoefficientIso_naturality.{v} X J p q fg))
 

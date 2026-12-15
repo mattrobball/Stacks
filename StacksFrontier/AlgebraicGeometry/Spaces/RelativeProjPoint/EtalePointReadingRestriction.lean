@@ -40,10 +40,11 @@ the étale restriction, and its coherence with the composition comparison of Sta
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush)
 
 universe u
@@ -63,8 +64,8 @@ theorem val_app_moduleChartProjection_index (f : X ⟶ Y)
     ψ.val.app j.right ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X N) x) =
       (moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X N')
         (((modulePushforward B S hS f).map ψ).val.app (op V) x) :=
-  (Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) x).symm
+  (CategoryTheory.Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V j)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map ψ) x).symm
 
 /-- **Stacks 03LW on the chart projection of the unit of Stacks 03LU.**  For an étale morphism
 `h : X ⟶ Y`, a chart `V` of `Y`, an index `j` above `X ×_Y V` and the morphism of charts
@@ -676,3 +677,4 @@ end AlgebraicGeometry.Space.RelativeProjSituation
 
 
 end
+end Stacks

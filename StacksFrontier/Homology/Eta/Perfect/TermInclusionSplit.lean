@@ -22,9 +22,10 @@ whose determinantal ideal `I_n(C^•, f)` is principal, then the term is finite 
 * `EtaComplex.exists_retraction_termInclusion_of_iso`: the graph inclusion has a retraction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace EtaComplex
 
@@ -144,3 +145,4 @@ theorem exists_retraction_termInclusion_of_iso :
 end EtaComplex
 
 end
+end Stacks

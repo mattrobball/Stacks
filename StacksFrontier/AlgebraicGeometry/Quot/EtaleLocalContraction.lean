@@ -63,20 +63,20 @@ namespace AlgebraicGeometry
 
 namespace EtaleLocalContraction
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains Stacks.AlgebraicGeometry.integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase hZ
 
 /-- **The conclusion of [Stacks, Tag 0E7C] pushes forward along an étale morphism of bases.** If it
 holds for `f' : X' ⟶ T'` at `k'`, and `X'` is the base change of `f : X ⟶ T` along an étale
 `j : T' ⟶ T`, it holds for `f` at `k' ≫ j`. -/
-theorem HasEtaleLocalExtension.comp_etale {T T' K F : BigFppfOver B integerBase hZ}
-    {X X' : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {f' : X' ⟶ yoneda.obj T'} {k' : K ⟶ T'}
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension.comp_etale {T T' K F : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    {X X' : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u} {f' : X' ⟶ yoneda.obj T'} {k' : K ⟶ T'}
     {tX : F ⟶ K} {iX' : yoneda.obj F ⟶ X'} {Y₀ : Scheme.{u}} {pY₀ : Y₀ ⟶ (𝒯).obj K}
-    {h₀ : (𝒯).obj F ⟶ Y₀} (H : HasEtaleLocalExtension f' k' tX iX' pY₀ h₀) (j : T' ⟶ T)
+    {h₀ : (𝒯).obj F ⟶ Y₀} (H : Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension f' k' tX iX' pY₀ h₀) (j : T' ⟶ T)
     (hj : Etale ((𝒯).map j)) (f : X ⟶ yoneda.obj T) (q : X' ⟶ X)
     (sq : IsPullback q f' f (yoneda.map j)) :
-    HasEtaleLocalExtension f (k' ≫ j) tX (iX' ≫ q) pY₀ h₀ := by
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension f (k' ≫ j) tX (iX' ≫ q) pY₀ h₀ := by
   obtain ⟨U, e, ū, he, hū, Y, XU, g, pXU, fXU, h, hY, hXU, hflg, hprg, hfpg, hdg, sqXU, hhg,
     iXU, G, tG, iG, φ, a, hiXU, hiXUp, hiG, hφ, hat, hcomp, ha⟩ := H
   have hej : Etale ((𝒯).map (e ≫ j)) := by
@@ -93,39 +93,39 @@ theorem HasEtaleLocalExtension.comp_etale {T T' K F : BigFppfOver B integerBase 
 residue field map**: if the residue field map of `f ≫ g` at `x` is invertible, so is that of `g`
 at `f x` (the residue field map of `f` at `x`, a homomorphism of fields, is then surjective and
 injective). -/
-alias isIso_residueFieldMap_of_isIso_comp := AlgebraicGeometry.residueFieldMap_isIso_of_comp
+alias _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.isIso_residueFieldMap_of_isIso_comp := Stacks.AlgebraicGeometry.residueFieldMap_isIso_of_comp
 
 /-- **A morphism with `𝒪_Y ≅ h_*𝒪_X` which is closed does not raise the dimension.** Such a
 morphism is scheme-theoretically dominant, hence surjective. -/
-theorem topologicalKrullDim_le_of_isIso_unitToPushforwardUnit {X Y : Scheme.{u}} (h : X ⟶ Y)
-    [QuasiCompact h] (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h))
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_of_isIso_unitToPushforwardUnit {X Y : Scheme.{u}} (h : X ⟶ Y)
+    [QuasiCompact h] (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h))
     (hclosed : IsClosedMap h) : topologicalKrullDim Y ≤ topologicalKrullDim X := by
-  have := isSchemeTheoreticallyDominant_of_isIso_unitToPushforwardUnit h
+  have := Stacks.AlgebraicGeometry.isSchemeTheoreticallyDominant_of_isIso_unitToPushforwardUnit h
   have hsurj : Function.Surjective h := by
     rw [← Set.range_eq_univ, ← (hclosed.isClosed_range).closure_eq]
     exact h.denseRange.closure_range
-  exact Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap h
+  exact Stacks.Topology.topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap h
     h.continuous hsurj (Or.inl hclosed.specializingMap)
 
 /-- **A fibre of a family of curves over a field has dimension at most one.** If a morphism
 `t : V ⟶ Spec K` of the site (for a field `K`) is flat, proper, of finite presentation and of
 relative dimension at most one as a morphism of algebraic spaces, the scheme `V` has dimension at
 most one. -/
-theorem topologicalKrullDim_le_one_of_field {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
-    {V : BigFppfOver B integerBase hZ} (t : V ⟶ integerSiteObject B hZ hK)
-    (hfl : Space.IsFlat B integerBase hZ (yoneda.map t))
-    (hpr : Space.IsProper B integerBase hZ (yoneda.map t))
-    (hfp : Space.IsFinitePresentation B integerBase hZ (yoneda.map t))
-    (hd : Space.HasRelativeDimensionLE 1 B integerBase hZ (yoneda.map t)) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_one_of_field {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
+    {V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (t : V ⟶ Stacks.AlgebraicGeometry.integerSiteObject B hZ hK)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t))
+    (hpr : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t))
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t))
+    (hd : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t)) :
     topologicalKrullDim ((𝒯).obj V) ≤ 1 := by
-  obtain ⟨F', t', e, -, hdim⟩ := Space.exists_presentation_of_curveFamilyConditions_of_field hK
-    (isAlgebraicSpace_yoneda B integerBase hZ V) (yoneda.map t) hfl hpr hfp hd
+  obtain ⟨F', t', e, -, hdim⟩ := Stacks.AlgebraicGeometry.Space.exists_presentation_of_curveFamilyConditions_of_field hK
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ V) (yoneda.map t) hfl hpr hfp hd
   let ε : F' ≅ V := Yoneda.fullyFaithful.preimageIso e
   rwa [← ((𝒯).mapIso ε).hom.homeomorph.isHomeomorph.topologicalKrullDim_eq]
 
 /-- **The point `Spec κ(s) ⟶ S` factors through an affine open neighbourhood of `s`** as the
 point of `Spec A` given by a prime `𝔭` and an isomorphism `κ(𝔭) ≅ κ(s)`. -/
-theorem exists_affineOpen_fromSpecResidueField (S : Scheme.{u}) (s : S) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_affineOpen_fromSpecResidueField (S : Scheme.{u}) (s : S) :
     ∃ (W : S.Opens) (hW : IsAffineOpen W) (𝔭 : Ideal Γ(S, W)) (_ : 𝔭.IsPrime)
       (ψ : 𝔭.ResidueField ≃+* S.residueField s),
       s ∈ W ∧ S.fromSpecResidueField s =
@@ -149,35 +149,35 @@ theorem exists_affineOpen_fromSpecResidueField (S : Scheme.{u}) (s : S) :
 
 /-- A morphism of schemes between objects of the site is a morphism of the site: it automatically
 lies over the terminal base. -/
-private def siteHomMk {F G : BigFppfOver B integerBase hZ} (f : F.left.obj ⟶ G.left.obj) : F ⟶ G :=
+private def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.siteHomMk {F G : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (f : F.left.obj ⟶ G.left.obj) : F ⟶ G :=
   Over.homMk (ObjectProperty.homMk f) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
 
 /-- The object of the site given by a field-valued point is the spectrum of its field over the
 integers. -/
-private def fieldValuedPointSiteObjectIso {G : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
-    (p : Space.FieldValuedPoint B integerBase hZ G) :
-    p.siteObject ≅ integerSiteObject B hZ p.contained where
-  hom := siteHomMk (𝟙 _)
-  inv := siteHomMk (𝟙 _)
+private def _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.fieldValuedPointSiteObjectIso {G : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u}
+    (p : Stacks.AlgebraicGeometry.Space.FieldValuedPoint B Stacks.AlgebraicGeometry.integerBase hZ G) :
+    p.siteObject ≅ Stacks.AlgebraicGeometry.integerSiteObject B hZ p.contained where
+  hom := Stacks.AlgebraicGeometry.EtaleLocalContraction.siteHomMk (𝟙 _)
+  inv := Stacks.AlgebraicGeometry.EtaleLocalContraction.siteHomMk (𝟙 _)
   hom_inv_id := Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Category.id_comp _))
   inv_hom_id := Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Category.id_comp _))
 
 /-- A morphism of the site which is proper as a morphism of algebraic spaces is proper as a
 morphism of schemes. -/
-private theorem isProper_map_of_isProper_yoneda_map {F G : BigFppfOver B integerBase hZ} (t : F ⟶ G)
-    (ht : Space.IsProper B integerBase hZ (yoneda.map t)) : IsProper ((𝒯).map t) :=
-  ((Space.presheaf_isProper_iff B integerBase hZ (yoneda.map t)
-    (isAlgebraicSpace_yoneda B integerBase hZ F) (isAlgebraicSpace_yoneda B integerBase hZ G)
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.isProper_map_of_isProper_yoneda_map {F G : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (t : F ⟶ G)
+    (ht : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t)) : IsProper ((𝒯).map t) :=
+  ((Stacks.AlgebraicGeometry.Space.presheaf_isProper_iff B Stacks.AlgebraicGeometry.integerBase hZ (yoneda.map t)
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ F) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ G)
     (Functor.relativelyRepresentable.map _ _)).1 ht).property (𝟙 _) (𝟙 _) t
     (IsPullback.of_horiz_isIso ⟨by simp⟩)
 
 /-- **A proper morphism over a proper base with `𝒪_Y ≅ h_*𝒪_X` does not raise the dimension.** -/
-private theorem topologicalKrullDim_le_of_isIso_unitToPushforwardUnit_of_comp {X Y Z : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_of_isIso_unitToPushforwardUnit_of_comp {X Y Z : Scheme.{u}}
     (h : X ⟶ Y) (q : Y ⟶ Z) [IsProper q] [IsProper (h ≫ q)]
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h)) :
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h)) :
     topologicalKrullDim Y ≤ topologicalKrullDim X :=
   have : IsProper h := IsProper.of_comp h q
-  topologicalKrullDim_le_of_isIso_unitToPushforwardUnit h h0 h.isClosedMap
+  Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_of_isIso_unitToPushforwardUnit h h0 h.isClosedMap
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
 /-- **[Stacks, Tag 0E7C] over an arbitrary base**, at the point `Spec κ(s) ⟶ T` of a point `s` of
@@ -189,43 +189,43 @@ point. The question is local on `T`: the point factors through an affine open ne
 along the open immersion. The bounds `dim F ≤ 1` and `dim Y₀ ≤ 1` of the affine case come from the
 family (`topologicalKrullDim_le_one_of_field`) and from `𝒪_{Y₀} ≅ h₀,*𝒪_F`
 (`topologicalKrullDim_le_of_isIso_unitToPushforwardUnit`). -/
-theorem hasEtaleLocalExtension_of_residueFieldValuedPoint (T : BigFppfOver B integerBase hZ)
-    (s : T.left.obj) {X : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B integerBase hZ X) (f : X ⟶ yoneda.obj T)
-    (hfl : Space.IsFlat B integerBase hZ f) (hpr : Space.IsProper B integerBase hZ f)
-    (hfp : Space.IsFinitePresentation B integerBase hZ f)
-    (hd : Space.HasRelativeDimensionLE 1 B integerBase hZ f) {F : BigFppfOver B integerBase hZ}
-    (tX : F ⟶ (CurveFamily.residueFieldValuedPoint B hZ T s).siteObject)
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.hasEtaleLocalExtension_of_residueFieldValuedPoint (T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
+    (s : T.left.obj) {X : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ X) (f : X ⟶ yoneda.obj T)
+    (hfl : Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ f) (hpr : Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hfp : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ f)
+    (hd : Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ f) {F : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (tX : F ⟶ (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).siteObject)
     (iX : yoneda.obj F ⟶ X)
     (hiX : IsPullback iX (yoneda.map tX) f
-      (yoneda.map (CurveFamily.residueFieldValuedPoint B hZ T s).value))
+      (yoneda.map (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).value))
     {Y₀ : Scheme.{u}}
-    (pY₀ : Y₀ ⟶ (𝒯).obj (CurveFamily.residueFieldValuedPoint B hZ T s).siteObject)
+    (pY₀ : Y₀ ⟶ (𝒯).obj (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).siteObject)
     [IsProper pY₀] (h₀ : (𝒯).obj F ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = (𝒯).map tX)
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h₀))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h₀))
     (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit ((𝒯).obj F).ringCatSheaf))) :
-    HasEtaleLocalExtension f (CurveFamily.residueFieldValuedPoint B hZ T s).value tX iX pY₀
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.HasEtaleLocalExtension f (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).value tX iX pY₀
       h₀ := by
   classical
-  let p := CurveFamily.residueFieldValuedPoint B hZ T s
-  obtain ⟨W, hW, 𝔭, h𝔭, ψ, -, hpt⟩ := exists_affineOpen_fromSpecResidueField ((𝒯).obj T) s
+  let p := Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s
+  obtain ⟨W, hW, 𝔭, h𝔭, ψ, -, hpt⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_affineOpen_fromSpecResidueField ((𝒯).obj T) s
   -- the affine open neighbourhood as an object of the site, and the point over it
   have hA : B.Contains (Spec (.of Γ((𝒯).obj T, W))) :=
     B.contains_of_isOpenImmersion hW.fromSpec T.left.property
-  let j : integerSiteObject B hZ hA ⟶ T := siteHomMk hW.fromSpec
-  let mIso := fieldValuedPointSiteObjectIso p
-  let kA := integerSiteMap B hZ p.contained hA
+  let j : Stacks.AlgebraicGeometry.integerSiteObject B hZ hA ⟶ T := Stacks.AlgebraicGeometry.EtaleLocalContraction.siteHomMk hW.fromSpec
+  let mIso := Stacks.AlgebraicGeometry.EtaleLocalContraction.fieldValuedPointSiteObjectIso p
+  let kA := Stacks.AlgebraicGeometry.integerSiteMap B hZ p.contained hA
     (Spec.map (CommRingCat.ofHom (ψ.toRingHom.comp (algebraMap _ 𝔭.ResidueField))))
-  have hkm : (CurveFamily.residueFieldValuedPoint B hZ T s).value = mIso.hom ≫ kA ≫ j :=
+  have hkm : (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).value = mIso.hom ≫ kA ≫ j :=
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ (hpt.trans (Category.id_comp _).symm))
   -- the base change of the family to the affine open
-  have hFa := isAlgebraicSpace_yoneda B integerBase hZ F
-  have hX' := isAlgebraicSpace_pullback B integerBase hZ f (yoneda.map j) hX
-    (isAlgebraicSpace_yoneda B integerBase hZ _) (isAlgebraicSpace_yoneda B integerBase hZ T)
+  have hFa := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ F
+  have hX' := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B Stacks.AlgebraicGeometry.integerBase hZ f (yoneda.map j) hX
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ _) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase hZ T)
   have sq := IsPullback.of_hasPullback f (yoneda.map j)
   obtain ⟨hfl', hpr', hfp', hd'⟩ :=
-    Space.curveFamilyConditions_of_isPullback B integerBase hZ sq hX hX' hfl hpr hfp hd
+    Stacks.AlgebraicGeometry.Space.curveFamilyConditions_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ sq hX hX' hfl hpr hfp hd
   -- the fibre of the base change over the point of the affine open
   have hiX₂ : IsPullback iX (yoneda.map (tX ≫ mIso.hom)) f (yoneda.map (kA ≫ j)) :=
     IsPullback.of_iso hiX (Iso.refl _) (Iso.refl _) (yoneda.mapIso mIso) (Iso.refl _)
@@ -239,20 +239,20 @@ theorem hasEtaleLocalExtension_of_residueFieldValuedPoint (T : BigFppfOver B int
       (by rw [pullback.lift_snd, ← Functor.map_comp, Category.assoc]) sq
   -- the dimensions of `F` and `Y₀`
   obtain ⟨hflF, hprF, hfpF, hdF⟩ :=
-    Space.curveFamilyConditions_of_isPullback B integerBase hZ hiX' hX' hFa hfl' hpr' hfp' hd'
+    Stacks.AlgebraicGeometry.Space.curveFamilyConditions_of_isPullback B Stacks.AlgebraicGeometry.integerBase hZ hiX' hX' hFa hfl' hpr' hfp' hd'
   have hdimF : topologicalKrullDim ((𝒯).obj F) ≤ 1 :=
-    topologicalKrullDim_le_one_of_field p.contained (tX ≫ mIso.hom) hflF hprF hfpF hdF
+    Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_one_of_field p.contained (tX ≫ mIso.hom) hflF hprF hfpF hdF
   have h𝒯t : (𝒯).map (tX ≫ mIso.hom) = (𝒯).map tX :=
     (Functor.map_comp _ _ _).trans (Category.comp_id _)
   have : IsProper (h₀ ≫ pY₀) := by
     rw [hh₀, ← h𝒯t]
-    exact isProper_map_of_isProper_yoneda_map _ hprF
+    exact Stacks.AlgebraicGeometry.EtaleLocalContraction.isProper_map_of_isProper_yoneda_map _ hprF
   have hdimY : topologicalKrullDim Y₀ ≤ 1 :=
-    (topologicalKrullDim_le_of_isIso_unitToPushforwardUnit_of_comp h₀ pY₀ h0).trans hdimF
+    (Stacks.AlgebraicGeometry.EtaleLocalContraction.topologicalKrullDim_le_of_isIso_unitToPushforwardUnit_of_comp h₀ pY₀ h0).trans hdimF
   -- the affine case, pushed forward along the open immersion
   have : IsProper (pY₀ : Y₀ ⟶ Spec (.of p.carrier)) := ‹IsProper pY₀›
   have hj : Etale ((𝒯).map j) := inferInstanceAs (Etale hW.fromSpec)
-  have H' := (hasEtaleLocalExtension_of_affine (B := B) (hZ := hZ) Γ((𝒯).obj T, W) hA 𝔭
+  have H' := (Stacks.AlgebraicGeometry.EtaleLocalContraction.hasEtaleLocalExtension_of_affine (B := B) (hZ := hZ) Γ((𝒯).obj T, W) hA 𝔭
     p.carrier p.contained ψ hX' (pullback.snd f (yoneda.map j)) hfl' hpr' hfp' (tX ≫ mIso.hom)
     iX' hiX' hdimF pY₀ hdimY h₀ (by rwa [h𝒯t]) h0 hR1).comp_etale j hj f (pullback.fst _ _) sq
   rw [show iX' ≫ pullback.fst _ _ = iX from pullback.lift_fst _ _ _] at H'
@@ -265,10 +265,10 @@ theorem hasEtaleLocalExtension_of_residueFieldValuedPoint (T : BigFppfOver B int
 /-- **A factorisation of the point `Spec κ(s) ⟶ T` through a morphism is an elementary
 neighbourhood**: if `ū ≫ e` is the point `Spec κ(s) ⟶ T` of `s`, the image `u` of the point of
 `Spec κ(s)` in `U` lies over `s`, and `κ(s) ⟶ κ(u)` is an isomorphism. -/
-theorem exists_isIso_residueFieldMap_of_comp_eq (T : BigFppfOver B integerBase hZ)
-    (s : T.left.obj) {U : BigFppfOver B integerBase hZ} (e : U ⟶ T)
-    (ū : (CurveFamily.residueFieldValuedPoint B hZ T s).siteObject ⟶ U)
-    (hū : ū ≫ e = (CurveFamily.residueFieldValuedPoint B hZ T s).value) :
+theorem _root_.Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isIso_residueFieldMap_of_comp_eq (T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
+    (s : T.left.obj) {U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ} (e : U ⟶ T)
+    (ū : (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).siteObject ⟶ U)
+    (hū : ū ≫ e = (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ T s).value) :
     ∃ u : U.left.obj, (𝒯).map e u = s ∧ IsIso (((𝒯).map e).residueFieldMap u) := by
   let pt : Spec (T.left.obj.residueField s) := IsLocalRing.closedPoint (T.left.obj.residueField s)
   have h𝒯 : (𝒯).map ū ≫ (𝒯).map e = T.left.obj.fromSpecResidueField s := by
@@ -278,9 +278,9 @@ theorem exists_isIso_residueFieldMap_of_comp_eq (T : BigFppfOver B integerBase h
   · change ((𝒯).map ū ≫ (𝒯).map e) pt = s
     rw [h𝒯]
     exact Scheme.fromSpecResidueField_apply _ _
-  · refine isIso_residueFieldMap_of_isIso_comp ((𝒯).map ū) ((𝒯).map e) pt ?_
+  · refine Stacks.AlgebraicGeometry.EtaleLocalContraction.isIso_residueFieldMap_of_isIso_comp ((𝒯).map ū) ((𝒯).map e) pt ?_
     rw [h𝒯]
-    exact isIso_residueFieldMap_fromSpecResidueField _ s pt
+    exact Stacks.AlgebraicGeometry.isIso_residueFieldMap_fromSpecResidueField _ s pt
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
 /-- **[Stacks, Tag 0E7C].** Let `X` be a family of curves over a scheme `S` of the site, `s ∈ S`,
@@ -292,45 +292,45 @@ to `ū : Spec κ(s) ⟶ U`), a family of curves `g : Y ⟶ U` (flat, proper, of 
 of relative dimension at most one) and a morphism `h : X_U ⟶ Y` over `U` from the base change
 `X_U` of `X`, such that the fibre `tG : G ⟶ Spec κ(s)` of `Y` over `ū` is isomorphic to `Y₀` over
 `κ(s)` and the fibre `a : V ⟶ G` of `h` over `ū` is `h₀` through this isomorphism. -/
-theorem _root_.AlgebraicGeometry.CurveFamily.exists_elementaryEtale_extension_of_fibre
-    (X : CurveFamily B hZ)
-    (s : X.base.left.obj) {V : BigFppfOver B integerBase hZ}
-    (v : V ⟶ (CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
-    (q : schemeSpace V ⟶ X.total)
-    (hq : IsPullback q (schemeSpaceMap v) X.toBase
-      (schemeSpaceMap (CurveFamily.residueFieldValuedPoint B hZ X.base s).value))
+theorem _root_.Stacks.AlgebraicGeometry.CurveFamily.exists_elementaryEtale_extension_of_fibre
+    (X : Stacks.AlgebraicGeometry.CurveFamily B hZ)
+    (s : X.base.left.obj) {V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ}
+    (v : V ⟶ (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
+    (q : Stacks.AlgebraicGeometry.schemeSpace V ⟶ X.total)
+    (hq : IsPullback q (Stacks.AlgebraicGeometry.schemeSpaceMap v) X.toBase
+      (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).value))
     {Y₀ : Scheme.{u}}
-    (pY₀ : Y₀ ⟶ (𝒯).obj (CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
+    (pY₀ : Y₀ ⟶ (𝒯).obj (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
     [IsProper pY₀] (h₀ : (𝒯).obj V ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = (𝒯).map v)
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h₀))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h₀))
     (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit ((𝒯).obj V).ringCatSheaf))) :
-    ∃ (U : BigFppfOver B integerBase hZ) (e : U ⟶ X.base)
-      (ū : (CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject ⟶ U),
-      Etale ((𝒯).map e) ∧ ū ≫ e = (CurveFamily.residueFieldValuedPoint B hZ X.base s).value ∧
+    ∃ (U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ) (e : U ⟶ X.base)
+      (ū : (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject ⟶ U),
+      Etale ((𝒯).map e) ∧ ū ≫ e = (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).value ∧
       (∃ u : U.left.obj, (𝒯).map e u = s ∧ IsIso (((𝒯).map e).residueFieldMap u)) ∧
-      ∃ (Y XU : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u) (g : Y ⟶ yoneda.obj U)
+      ∃ (Y XU : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)ᵒᵖ ⥤ Type u) (g : Y ⟶ yoneda.obj U)
         (pXU : XU ⟶ X.total.obj) (fXU : XU ⟶ yoneda.obj U) (h : XU ⟶ Y),
-        IsAlgebraicSpace B integerBase hZ Y ∧ IsAlgebraicSpace B integerBase hZ XU ∧
-        Space.IsFlat B integerBase hZ g ∧ Space.IsProper B integerBase hZ g ∧
-        Space.IsFinitePresentation B integerBase hZ g ∧
-        Space.HasRelativeDimensionLE 1 B integerBase hZ g ∧
+        Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ Y ∧ Stacks.AlgebraicGeometry.IsAlgebraicSpace B Stacks.AlgebraicGeometry.integerBase hZ XU ∧
+        Stacks.AlgebraicGeometry.Space.IsFlat B Stacks.AlgebraicGeometry.integerBase hZ g ∧ Stacks.AlgebraicGeometry.Space.IsProper B Stacks.AlgebraicGeometry.integerBase hZ g ∧
+        Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase hZ g ∧
+        Stacks.AlgebraicGeometry.Space.HasRelativeDimensionLE 1 B Stacks.AlgebraicGeometry.integerBase hZ g ∧
         IsPullback pXU fXU X.toBase.hom (yoneda.map e) ∧ h ≫ g = fXU ∧
-        ∃ (iXU : yoneda.obj V ⟶ XU) (G : BigFppfOver B integerBase hZ)
-          (tG : G ⟶ (CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
+        ∃ (iXU : yoneda.obj V ⟶ XU) (G : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase hZ)
+          (tG : G ⟶ (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).siteObject)
           (iG : yoneda.obj G ⟶ Y) (φ : (𝒯).obj G ≅ Y₀) (a : V ⟶ G),
           IsPullback iXU (yoneda.map v) fXU (yoneda.map ū) ∧ iXU ≫ pXU = q.hom ∧
           IsPullback iG (yoneda.map tG) g (yoneda.map ū) ∧ φ.hom ≫ pY₀ = (𝒯).map tG ∧
           a ≫ tG = v ∧ iXU ≫ h = yoneda.map a ≫ iG ∧ (𝒯).map a ≫ φ.hom = h₀ := by
-  have hp : yonedaEquiv.symm (CurveFamily.residueFieldValuedPoint B hZ X.base s).value =
-      yoneda.map (CurveFamily.residueFieldValuedPoint B hZ X.base s).value :=
+  have hp : yonedaEquiv.symm (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).value =
+      yoneda.map (Stacks.AlgebraicGeometry.CurveFamily.residueFieldValuedPoint B hZ X.base s).value :=
     yonedaEquiv.symm_apply_eq.2 (yonedaEquiv_yoneda_map _).symm
-  have hiX := CurveFamily.isPullback_yoneda_of_isPullback_schemeSpace X.toBase _ hq
+  have hiX := Stacks.AlgebraicGeometry.CurveFamily.isPullback_yoneda_of_isPullback_schemeSpace X.toBase _ hq
   rw [hp] at hiX
-  obtain ⟨U, e, ū, he, hū, rest⟩ := hasEtaleLocalExtension_of_residueFieldValuedPoint X.base s
+  obtain ⟨U, e, ū, he, hū, rest⟩ := Stacks.AlgebraicGeometry.EtaleLocalContraction.hasEtaleLocalExtension_of_residueFieldValuedPoint X.base s
     X.total.property X.toBase.hom X.flat X.proper X.finitePresentation
     X.relativeDimensionLE v q.hom hiX pY₀ h₀ hh₀ h0 hR1
-  exact ⟨U, e, ū, he, hū, exists_isIso_residueFieldMap_of_comp_eq X.base s e ū hū, rest⟩
+  exact ⟨U, e, ū, he, hū, Stacks.AlgebraicGeometry.EtaleLocalContraction.exists_isIso_residueFieldMap_of_comp_eq X.base s e ū hū, rest⟩
 
 end EtaleLocalContraction
 

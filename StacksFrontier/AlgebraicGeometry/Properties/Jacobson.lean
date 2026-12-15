@@ -39,13 +39,15 @@ of Tag 01OR for that property.
 * [Stacks Project, Tag 01P4](https://stacks.math.columbia.edu/tag/01P4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace CommRing
+open scoped _root_.CommRing
 
 /-- Being a Jacobson ring is a local property of commutative rings: it passes to the localization
 away from an element, and a ring is Jacobson as soon as its localizations away from a family of
@@ -111,10 +113,10 @@ theorem jacobsonSpace_tfae (X : Scheme.{u}) :
     isLocally_iff_exists_affineOpenCover (fun (R : Type u) [CommRing R] => IsJacobsonRing R) X
   tfae_have 1 → 3 := by
     intro h U
-    exact U.property.jacobsonSpace_iff.mp (jacobsonSpace_toScheme_of_jacobsonSpace (U : X.Opens))
+    exact (AlgebraicGeometry.IsAffineOpen.jacobsonSpace_iff U.property).mp (jacobsonSpace_toScheme_of_jacobsonSpace (U : X.Opens))
   tfae_have 4 → 1 := by
     rintro ⟨I, U, hcover, hU⟩
-    exact hcover.jacobsonSpace_iff.mpr fun i ↦ (U i).property.jacobsonSpace_iff.mpr (hU i)
+    exact hcover.jacobsonSpace_iff.mpr fun i ↦ (AlgebraicGeometry.IsAffineOpen.jacobsonSpace_iff (U i).property).mpr (hU i)
   tfae_have 1 → 5 := by
     intro h
     exact ⟨PUnit, fun _ ↦ ⊤, by simp [IsOpenCover],
@@ -141,3 +143,4 @@ add_to_ega "IV 10.4.3" "Open subpreschemes" JacobsonSpace.of_isOpenEmbedding
 add_to_ega "IV 10.4.7" "open immersions" JacobsonSpace.of_isOpenEmbedding
 
 end
+end Stacks

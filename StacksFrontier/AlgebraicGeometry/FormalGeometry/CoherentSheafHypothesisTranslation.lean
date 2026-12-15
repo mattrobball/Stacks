@@ -296,7 +296,7 @@ public theorem stalkDepth_tilde {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     IsLocalization.AtPrime.isLocalRing _ p.asIdeal
   let modStalk : Module ((Spec R).presheaf.stalk p)
       ((tilde M).presheaf.stalk p : Type u) :=
-    Scheme.Modules.moduleStalk ((tilde.functor R).obj M) p
+    AlgebraicGeometry.Scheme.Modules.moduleStalk ((tilde.functor R).obj M) p
   have tower : IsScalarTower (ToType R) ((Spec R).presheaf.stalk p)
       ((tilde M).presheaf.stalk p : Type u) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
@@ -491,7 +491,7 @@ public theorem exists_finiteModule_hypotheses_of_isCoherent (I : Ideal A) (s d :
     (hdualizing : Dualizing.IsDualizingComplex omega)
     (hcd : Stacks.LocalCohomology.cohomologicalDimension A I
       (Ideal.fg_of_isNoetherianRing I) ≤ d)
-    (G : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [G.IsCoherent]
+    (G : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [(Root.SheafOfModules.IsCoherent G)]
     (h : StalkDepthOrDimensionBound I G s d) (hfin : StalkDepthAddDimGt I G s) :
     ∃ M : ModuleCat.{u} A, Module.Finite A M ∧
       Nonempty (G ≅ ((tilde.functor (CommRingCat.of A)).obj M).restrict

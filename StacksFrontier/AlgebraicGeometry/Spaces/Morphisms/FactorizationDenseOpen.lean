@@ -70,19 +70,21 @@ morphisms to `B`.
 * [Stacks Project, Tag 084N](https://stacks.math.columbia.edu/tag/084N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic density of the inverse image of a dense open -/
 
 /-! ### Descent of a morphism along the kernel pair -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -212,7 +214,7 @@ theorem exists_factorization_of_dense_open
       (v ≫ pY = V.ι ≫ pZ) ∧
       (pullback.fst g V.ι ≫ f = pullback.snd g V.ι ≫ v)) :
     ∃ h : Z ⟶ Y, (g ≫ h = f) ∧ (h ≫ pY = pZ) := by
-  let R := pullback g g
+  let R := Limits.pullback g g
   let r : R ⟶ Z := pullback.fst g g ≫ g
   have hR : IsAlgebraicSpace B S hS R := isAlgebraicSpace_pullback B S hS g g hX hX hZ
   have hpb := (AlgebraicSpaces.isPullback_fiberProduct B S hS
@@ -225,10 +227,10 @@ theorem exists_factorization_of_dense_open
     isLocallyOfFinitePresentation_comp B S hS hR hX hZ _ g hlfpR' hlfp
   obtain ⟨v, hv, hfv⟩ := hfactor
   let U := V.preimage r
-  let a : U.toFunctor ⟶ pullback g V.ι :=
+  let a : U.toFunctor ⟶ Limits.pullback g V.ι :=
     pullback.lift (U.ι ≫ pullback.fst g g) (V.fromPreimage r)
       (by simpa only [U, r, Category.assoc] using (V.fromPreimage_ι r).symm)
-  let b : U.toFunctor ⟶ pullback g V.ι :=
+  let b : U.toFunctor ⟶ Limits.pullback g V.ι :=
     pullback.lift (U.ι ≫ pullback.snd g g) (V.fromPreimage r)
       (by simpa only [U, r, Category.assoc, pullback.condition] using (V.fromPreimage_ι r).symm)
   have hlocal : U.ι ≫ (pullback.fst g g ≫ f) =
@@ -254,3 +256,4 @@ theorem exists_factorization_of_dense_open
 end AlgebraicGeometry.Space
 
 end
+end Stacks

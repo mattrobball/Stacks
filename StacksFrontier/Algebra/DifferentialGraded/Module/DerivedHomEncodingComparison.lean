@@ -78,11 +78,13 @@ The two units do differ by exactly that inverse:
   endomorphism object of `K`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -93,16 +95,17 @@ functor of `F` is defined at every object and `F ≅ F'`, then the right derived
 defined at every object: the ind-object of `F'` at `X` is isomorphic to that of `F`, and
 essential constancy transports along an isomorphism of diagrams. -/
 theorem IsRightDerivable.of_natIso {F F' : D ⥤ D'} (e : F ≅ F') (W : MorphismProperty D)
-    (h : F.IsRightDerivable W) : F'.IsRightDerivable W := fun X => by
+    (h : (IsRightDerivable F W)) : (IsRightDerivable F' W) := fun X => by
   obtain ⟨c, hc⟩ := h X
-  obtain ⟨s₀, r, hw⟩ := (F.isRightDerivedValueAt_iff W X c).1 hc
-  refine (F'.exists_isRightDerivedValueAt_iff W X).2 ⟨_, s₀, _, hw.precompose ?_⟩
+  obtain ⟨s₀, r, hw⟩ := ((isRightDerivedValueAt_iff F W X c)).1 hc
+  refine ((exists_isRightDerivedValueAt_iff F' W X)).2 ⟨_, s₀, _, hw.precompose ?_⟩
   exact Functor.isoWhiskerLeft (MorphismProperty.Under.forget W ⊤ X)
     (Functor.isoWhiskerLeft (Under.forget X) e.symm)
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v w
 
@@ -143,12 +146,12 @@ for the differential graded algebra encoding, that is derivability of
 reflector's theorems use, which is the hypothesis `h` of
 `CochainComplex.isRightDerivedFunctor_derivedHomReflectorFunctor`. -/
 theorem isRightDerivable_derivedHomReflectorSource_comp_forget
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
-    (derivedHomReflectorSource A K ⋙
-        DGCategory.endDerivedForget (dgCategory A) K).IsRightDerivable
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
+    (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K ⋙
+        DGCategory.endDerivedForget (dgCategory A) K))
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  Functor.IsRightDerivable.of_natIso (derivedHomEncodingComparison A K).symm _ h
+  CategoryTheory.Functor.IsRightDerivable.of_natIso (derivedHomEncodingComparison A K).symm _ h
 
 section Reflector
 
@@ -195,3 +198,4 @@ end Reflector
 end CochainComplex
 
 end
+end Stacks

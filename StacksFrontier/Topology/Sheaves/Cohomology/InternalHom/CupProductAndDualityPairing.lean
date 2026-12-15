@@ -134,9 +134,9 @@ private lemma homologyMap_derivedModuleGlobalSections_symm
     (x : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶ Z) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite Rc)).map f)
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) Z).symm x) =
-      (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) W).symm (x ≫ f) := by
-  rw [AddEquiv.eq_symm_apply, RingedSite.derivedStructureSheafGlobalSectionsEquiv_naturality,
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) Z).symm x) =
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) W).symm (x ≫ f) := by
+  rw [AddEquiv.eq_symm_apply, AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv_naturality,
     AddEquiv.apply_symm_apply]
 
 variable (K E : DerivedCategory (StructureSheafModules Rc))
@@ -151,7 +151,7 @@ global hypercohomology. -/
 def derivedDualContraction :
     ((derivedTensor Rc).obj (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).obj E ⟶ K :=
   (α_ K (derivedDual Rc E) E).hom ≫
-    (K ◁ RingedSite.derivedDualEvaluation (ringedSite Rc) E) ≫ (ρ_ K).hom
+    (K ◁ AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) E) ≫ (ρ_ K).hom
 
 /-- **The morphism `E ⟶ K` attached to a global section of `K ⊗^L_{O_X} E^∨`.** For
 `x : O_X ⟶ K ⊗^L_{O_X} E^∨` it is the composition
@@ -214,12 +214,12 @@ theorem derivedTensorDualGlobalSectionsMap_eq_derivedDualSectionToHom
         ((derivedSheafHom Rc).obj (op E)).obj K,
       y ▷ E ≫ derivedSheafHomCounit Rc E K =
         (λ_ E).hom ≫ derivedSheafHomGlobalSectionsEquiv Rc E K
-          ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+          ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
             (((derivedSheafHom Rc).obj (op E)).obj K)).symm y))
     (ξ : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
       ((derivedTensor Rc).obj K).obj (derivedDual Rc E)) :
     derivedTensorDualGlobalSectionsMap Rc E K
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
           (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).symm ξ) =
       derivedDualSectionToHom Rc K E ξ := by
   -- The unit law at the class of `ξ ≫ Φ`, with `happ` collapsing the second leg.
@@ -243,11 +243,11 @@ theorem derivedStructureSheafGlobalSectionsEquiv_derivedDualContraction
     (ξ : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
       ((derivedTensor Rc).obj K).obj (derivedDual Rc E))
     (η : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶ E) :
-    RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) K
+    AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc) K
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((derivedModuleGlobalSections (ringedSite Rc)).map
             (derivedDualContraction Rc K E))
-          ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+          ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
             (((derivedTensor Rc).obj
               (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).obj E)).symm
               (derivedSectionTensor Rc ξ η))) =
@@ -270,7 +270,7 @@ theorem derivedTensorDualGlobalSectionsMap_eq_derivedDualSectionToHom_of_applica
     (ξ : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
       ((derivedTensor Rc).obj K).obj (derivedDual Rc E)) :
     derivedTensorDualGlobalSectionsMap Rc E K
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
           (((derivedTensor Rc).obj K).obj (derivedDual Rc E))).symm ξ) =
       derivedDualSectionToHom Rc K E ξ :=
   derivedTensorDualGlobalSectionsMap_eq_derivedDualSectionToHom Rc K E happ

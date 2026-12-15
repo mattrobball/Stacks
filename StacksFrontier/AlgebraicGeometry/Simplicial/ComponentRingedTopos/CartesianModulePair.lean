@@ -56,9 +56,10 @@ development has ringed topoi, their morphisms and the pullback of modules.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -232,3 +233,4 @@ end CartesianModulePair
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

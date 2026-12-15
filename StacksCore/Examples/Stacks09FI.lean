@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial Complex
 
 /-- **Stacks 09FI**.
@@ -44,3 +45,4 @@ expressed as the `ℝ`-algebra isomorphism `AdjoinRoot (X^2 + 1) ≃ₐ[ℝ] ℂ
 @[stacks 09FI "fifth part"]
 noncomputable def Complex.adjoinRootAlgEquiv : AdjoinRoot (X ^ 2 + 1 : ℝ[X]) ≃ₐ[ℝ] ℂ :=
   AdjoinRoot.equiv' _ PowerBasis.realComplex (by simp) (by simp)
+end Stacks

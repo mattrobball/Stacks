@@ -110,16 +110,18 @@ site at once.  The source's `N > i · rank(E)` is relaxed to `N ≥ rmax * i`.
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 universe u₁ v₁ w₁
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
@@ -146,12 +148,12 @@ theorem mul_pow_card_smul_eq_smul_one {K L : Matrix n n R} {a : R}
   have hdet : K.det * L.det = a ^ Fintype.card n := det_mul_det_of_mul_eq_smul_one h
   have key : K.det • (L * K) = (a * K.det) • (1 : Matrix n n R) := by
     calc K.det • (L * K) = K.adjugate * K * (L * K) := by
-          rw [adjugate_mul, Matrix.smul_mul, Matrix.one_mul]
+          rw [_root_.Matrix.adjugate_mul, Matrix.smul_mul, Matrix.one_mul]
       _ = K.adjugate * (K * L) * K := by simp only [Matrix.mul_assoc]
       _ = K.adjugate * (a • (1 : Matrix n n R)) * K := by rw [h]
       _ = a • (K.adjugate * K) := by
           rw [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
-      _ = (a * K.det) • (1 : Matrix n n R) := by rw [adjugate_mul, smul_smul]
+      _ = (a * K.det) • (1 : Matrix n n R) := by rw [_root_.Matrix.adjugate_mul, smul_smul]
   calc L * (a ^ Fintype.card n • K) = a ^ Fintype.card n • (L * K) := by rw [Matrix.mul_smul]
     _ = (K.det * L.det) • (L * K) := by rw [hdet]
     _ = L.det • (K.det • (L * K)) := by rw [smul_smul, mul_comm L.det K.det]
@@ -215,6 +217,7 @@ theorem det_mul_det_and_two_sided_of_mul_eq_pow_smul_one {r : ℕ}
 end Matrix
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {ι R A B : Type*} [Fintype ι] [CommRing R] [AddCommGroup A] [Module R A]
   [AddCommGroup B] [Module R B]
@@ -285,6 +288,7 @@ theorem exists_comp_eq_smul_id_and_forall_comp_pow_smul_ne_smul_id {p : ℤ} (hp
 end LinearMap
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Over a ring with one element, every module is free of every rank.**  A module over a
 subsingleton ring is a subsingleton, and any two subsingleton modules are isomorphic, so a basis
@@ -307,6 +311,7 @@ theorem nonempty_basis_of_subsingleton {R M : Type*} [Ring R] [Subsingleton R] [
 end Module
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w₁}}
 
@@ -882,14 +887,14 @@ theorem FCrystal.hasBoundedCommonLocalRank_of_rankLE {rmax : ℕ}
   by_cases hnt : Nontrivial ((crystallineStructureSheaf T.global).obj.obj (Opposite.op Z))
   · have : Nontrivial Γ(Z.thickening.target.scheme, ⊤) := hnt
     have : Nontrivial Γ(Z.thickening.source, ⊤) := Z.nontrivial_source
-    let W : Thickening T.global := (free T.global).obj ((forget T.global).obj Z)
+    let W : Thickening T.global := (free T.global).obj ((Crystalline.GlobalCrystallineSituation.forget T.global).obj Z)
     let ιW : W ⟶ Z := (freeForgetAdjunction T.global).counit.app Z
     have : Nontrivial ((crystallineStructureSheaf T.global).obj.obj
         (Opposite.op ((T.frobeniusChangeBase).obj W))) :=
       (inferInstance : Nontrivial Γ(Z.thickening.source, ⊤))
     obtain rfl : s = t := SheafOfModules.eq_of_isColimit_cofan_unit ιA hA ιB hB
       ((T.frobeniusChangeBase).map ιW ≫ a)
-      (T.freeFrobenius ((forget T.global).obj Z) ≫ ιW ≫ b)
+      (T.freeFrobenius ((Crystalline.GlobalCrystallineSituation.forget T.global).obj Z) ≫ ιW ≫ b)
       (crystallineStructureSheaf_mul_comm T.global _) this
     exact ⟨s, hs, hbs, hbt⟩
   · have : Subsingleton ((crystallineStructureSheaf T.global).obj.obj (Opposite.op Z)) :=
@@ -971,3 +976,4 @@ end BoundedRank
 end Crystalline
 
 end
+end Stacks

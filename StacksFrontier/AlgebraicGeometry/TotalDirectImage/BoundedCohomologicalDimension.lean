@@ -33,9 +33,10 @@ the unbounded derived category of `𝒪_X`-modules with quasi-coherent cohomolog
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
@@ -49,8 +50,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
 
 /-- Sections over `f⁻¹ V` of an `𝒪_X`-module, as an abelian group. -/
 private abbrev sectionsOnPreimageGroup : X.Modules ⥤ AddCommGrpCat.{u} :=
@@ -98,7 +100,7 @@ with quasi-coherent cohomology sheaves living in degrees `≤ b`. -/
 theorem isZero_homology_derivedPushforward_of_isBasis {N : ℕ} {B : Set S.Opens}
     (hB : Opens.IsBasis B)
     (hvan : ∀ V ∈ B, ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero (((secF.{u, u, u} X.ringCatSheaf (f ⁻¹ᵁ V)).rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (secF.{u, u, u} X.ringCatSheaf (f ⁻¹ᵁ V)) p)).obj M))
     (E : DerivedCategory.{u + 1} X.Modules)
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (b : ℤ) (hE : E.IsLE b) (m : ℤ) (hm : b + (N : ℤ) ≤ m) :
@@ -129,7 +131,7 @@ quasi-compact. There is an integer `N`, depending only on `f`, such that every o
 `H^m(Rf_* E) = 0` for all `m ≥ N`. -/
 @[stacks 08D5 "bounded_cohomological_dimension"]
 theorem exists_isZero_homology_derivedPushforward_of_isLE_zero
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] :
     ∃ N : ℤ, ∀ E : DerivedCategory.{u + 1} X.Modules,
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) →
       E.IsLE 0 → ∀ m : ℤ, N ≤ m →
@@ -142,3 +144,4 @@ theorem exists_isZero_homology_derivedPushforward_of_isLE_zero
 end AlgebraicGeometry
 
 end
+end Stacks

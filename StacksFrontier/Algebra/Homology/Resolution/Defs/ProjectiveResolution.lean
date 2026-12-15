@@ -37,6 +37,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 
@@ -101,6 +102,7 @@ open CategoryTheory Limits
 
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -117,3 +119,4 @@ public class IsProjectiveResolution {P K : CochainComplex C ℤ} (α : P ⟶ K) 
   projective (n : ℤ) : Projective (P.X n)
 
 end CochainComplex
+end Stacks

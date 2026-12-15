@@ -60,9 +60,10 @@ naturally beside `CategoryTheory.MonoidalCategory.IsInvertible` itself than unde
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -131,3 +132,4 @@ end Invertible
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

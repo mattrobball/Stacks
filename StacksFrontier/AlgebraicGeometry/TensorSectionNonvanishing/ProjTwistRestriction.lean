@@ -343,7 +343,7 @@ variable {f : S} {d : ℕ}
 
 /-- The trivialization of `𝒪(nd)` on `D₊(f)`, spelled with `SheafOfModules.unit`. -/
 def trivIso (hf : f ∈ 𝒮 d) (n : ℤ) :
-    restrictModule 𝒮 (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
+    restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
       SheafOfModules.unit (ringOver 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f)) :=
   Stacks.AlgebraicGeometry.ProjTrivialization.twistingSheafOverBasicOpenIsoUnit 𝒮 hf n
 
@@ -352,7 +352,7 @@ section `f ^ n`: the unique section of the structure sheaf whose product with `f
 given section. -/
 def trivCoord (hf : f ∈ 𝒮 d) (n : ℤ)
     (W : (Over (ProjectiveSpectrum.basicOpen 𝒮 f))ᵒᵖ)
-    (s : (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d))
+    (s : (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
       (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W) :
     (ringOver 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f)).obj.obj W :=
   (trivIso 𝒮 hf n).hom.val.app W s
@@ -361,7 +361,7 @@ def trivCoord (hf : f ∈ 𝒮 d) (n : ℤ)
 which `trivSection_eq` identifies with `f ^ n`. -/
 def trivSection (hf : f ∈ 𝒮 d) (n : ℤ)
     (W : (Over (ProjectiveSpectrum.basicOpen 𝒮 f))ᵒᵖ) :
-    (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d))
+    (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
       (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W :=
   (trivIso 𝒮 hf n).inv.val.app W
     (1 : (ringOver 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f)).obj.obj W)
@@ -395,7 +395,7 @@ def divTrivIso (hf : f ∈ 𝒮 d) (n : ℤ)
           (forget₂ CommRingCat RingCat)
           ((isSheaf_projOver 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f)))⟩).obj
         ((restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f)))).obj
-        ((restrictModule 𝒮 (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f)))) ≅
+        ((restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f)))) ≅
       restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f) :=
   Stacks.SheafOfModules.TensorPower.tensorSheafMapIso
       (projOverO 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f))
@@ -410,9 +410,9 @@ def divTrivIso (hf : f ∈ 𝒮 d) (n : ℤ)
 arbitrary sheaf of modules `ℱ` on `Proj 𝒮`. -/
 def twistRestrictIso (hf : f ∈ 𝒮 d) (n : ℤ)
     (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf 𝒮)) :
-    (twistSheafOfModules 𝒮 F (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f) ≅
       restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f) :=
-  tensorOverIso 𝒮 F (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f) ≪≫
+  tensorOverIso 𝒮 F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f) ≪≫
     divTrivIso 𝒮 hf n F
 
 /-- Dividing by the trivializing section: the composite of the trivialization with the right
@@ -422,11 +422,11 @@ theorem divTrivIso_hom_app_tensorSection (hf : f ∈ 𝒮 d) (n : ℤ)
     (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf 𝒮))
     (W : (Over (ProjectiveSpectrum.basicOpen 𝒮 f))ᵒᵖ)
     (t : (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W)
-    (s : (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d))
+    (s : (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
       (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W) :
     (divTrivIso 𝒮 hf n F).hom.val.app W
         (tensorSection 𝒮 (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f))
-          (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d))
+          (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
             (ProjectiveSpectrum.basicOpen 𝒮 f)) W t s) =
       trivCoord 𝒮 hf n W s • t := by
   refine Eq.trans (congrArg (fun z ↦ (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso
@@ -452,7 +452,7 @@ theorem divTrivIso_hom_app_tensorSection_trivSection (hf : f ∈ 𝒮 d) (n : �
     (t : (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W) :
     (divTrivIso 𝒮 hf n F).hom.val.app W
         (tensorSection 𝒮 (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f))
-          (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d))
+          (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
             (ProjectiveSpectrum.basicOpen 𝒮 f)) W t (trivSection 𝒮 hf n W)) = t :=
   (divTrivIso_hom_app_tensorSection 𝒮 hf n F W t (trivSection 𝒮 hf n W)).trans
     ((congrArg (fun r ↦ r • t) (trivCoord_trivSection 𝒮 hf n W)).trans (one_smul _ t))
@@ -464,7 +464,7 @@ theorem bijective_tensorSection_trivSection (hf : f ∈ 𝒮 d) (n : ℤ)
     (W : (Over (ProjectiveSpectrum.basicOpen 𝒮 f))ᵒᵖ) :
     Function.Bijective fun t : (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f)).val.obj W ↦
       tensorSection 𝒮 (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f))
-        (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f)) W t
+        (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f)) W t
         (trivSection 𝒮 hf n W) :=
   bijective_of_hom_val_app_comp (divTrivIso 𝒮 hf n F) W _
     (divTrivIso_hom_app_tensorSection_trivSection 𝒮 hf n F W)
@@ -474,7 +474,7 @@ an arbitrary sheaf of modules `ℱ` on `Proj 𝒮`. -/
 theorem bijective_twistRestrictIso_app (hf : f ∈ 𝒮 d) (n : ℤ)
     (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf 𝒮))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) :
-    Function.Bijective fun x : (twistSheafOfModules 𝒮 F (n * d)).val.obj (op W) ↦
+    Function.Bijective fun x : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (n * d)).val.obj (op W) ↦
       ((twistRestrictIso 𝒮 hf n F).hom.val.app (op (Over.mk (homOfLE hW))) x :
         F.val.obj (op W)) :=
   bijective_hom_val_app (twistRestrictIso 𝒮 hf n F) (op (Over.mk (homOfLE hW)))
@@ -486,11 +486,11 @@ tensor `t ⊗ f ^ n`, a section of the twist `ℱ(nd)` over `W`. -/
 def mulTrivSection (hf : f ∈ 𝒮 d) (n : ℤ)
     (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf 𝒮))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (t : F.val.obj (op W)) : (twistSheafOfModules 𝒮 F (n * d)).val.obj (op W) :=
+    (t : F.val.obj (op W)) : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F (n * d)).val.obj (op W) :=
   ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).unit.app
       (PresheafOfModules.tensorObj (O := (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj)
-        F.val (twistingSheaf 𝒮 (n * d)).val)).app (op W)
+        F.val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).val)).app (op W)
     (t ⊗ₜ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)]
       Stacks.AlgebraicGeometry.ProjTrivialization.trivializingSection 𝒮 hf n hW)
 
@@ -534,7 +534,7 @@ presheaf.** The inverse of `Stacks.SheafOfModules.TensorProduct.tensorSheafOverI
 image of a local section of the tensor presheaf under the sealed sheafification unit of the
 localized site to its image under the sealed sheafification unit of the whole site. -/
 private theorem tensorSheafOverIso_inv_val_app_unit (O : Sheaf J CommRingCat.{u}) (V : C)
-    (F G : SheafOfModules.{u} (structureSheaf O.obj
+    (F G : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O.obj
       (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf O)))
     (W' : (Over V)ᵒᵖ)
     (x : (PresheafOfModules.tensorObj (O := (O.over V).obj) (F.over V).val
@@ -594,22 +594,22 @@ theorem tensorOverIso_inv_val_app_tensorSection (hf : f ∈ 𝒮 d) (n : ℤ)
     (F : SheafOfModules.{u} (Stacks.AlgebraicGeometry.ProjTrivialization.projRingSheaf 𝒮))
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
     (t : F.val.obj (op W)) :
-    (tensorOverIso 𝒮 F (twistingSheaf 𝒮 (n * d))
+    (tensorOverIso 𝒮 F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
           (ProjectiveSpectrum.basicOpen 𝒮 f)).inv.val.app (op (Over.mk (homOfLE hW)))
         (tensorSection 𝒮 (restrictModule 𝒮 F (ProjectiveSpectrum.basicOpen 𝒮 f))
-          (restrictModule 𝒮 (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f))
+          (restrictModule 𝒮 (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f))
           (op (Over.mk (homOfLE hW))) t
           (trivSection 𝒮 hf n (op (Over.mk (homOfLE hW))))) =
       mulTrivSection 𝒮 hf n F hW t := by
   refine (tensorSheafOverIso_inv_val_app_unit (ProjectiveSpectrum.Proj.structureSheaf 𝒮)
-    (ProjectiveSpectrum.basicOpen 𝒮 f) F (twistingSheaf 𝒮 (n * d)) (op (Over.mk (homOfLE hW)))
+    (ProjectiveSpectrum.basicOpen 𝒮 f) F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (op (Over.mk (homOfLE hW)))
     (t ⊗ₜ[(projOverO 𝒮 (ProjectiveSpectrum.basicOpen 𝒮 f)).obj (op (Over.mk (homOfLE hW)))]
       trivSection 𝒮 hf n (op (Over.mk (homOfLE hW))))).trans ?_
   exact congrArg (fun y ↦
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).unit.app
       (PresheafOfModules.tensorObj (O := (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj)
-        F.val (twistingSheaf 𝒮 (n * d)).val)).app (op W)
+        F.val (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).val)).app (op W)
       (t ⊗ₜ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)] y))
     (trivSection_eq 𝒮 hf n (op (Over.mk (homOfLE hW))))
 
@@ -624,13 +624,13 @@ theorem twistRestrictIso_hom_val_app_mulTrivSection (hf : f ∈ 𝒮 d) (n : ℤ
         (mulTrivSection 𝒮 hf n F hW t) = t := by
   refine Eq.trans (congrArg (fun z ↦ (divTrivIso 𝒮 hf n F).hom.val.app
       (op (Over.mk (homOfLE hW)))
-      ((tensorOverIso 𝒮 F (twistingSheaf 𝒮 (n * d))
+      ((tensorOverIso 𝒮 F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d))
         (ProjectiveSpectrum.basicOpen 𝒮 f)).hom.val.app (op (Over.mk (homOfLE hW))) z))
     (tensorOverIso_inv_val_app_tensorSection 𝒮 hf n F hW t).symm) ?_
   refine Eq.trans (congrArg (fun z ↦ (divTrivIso 𝒮 hf n F).hom.val.app
       (op (Over.mk (homOfLE hW))) z)
     (Stacks.SheafOfModules.hom_val_app_inv_val_app
-      (tensorOverIso 𝒮 F (twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f))
+      (tensorOverIso 𝒮 F (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)) (ProjectiveSpectrum.basicOpen 𝒮 f))
       (op (Over.mk (homOfLE hW))) _)) ?_
   exact divTrivIso_hom_app_tensorSection_trivSection 𝒮 hf n F (op (Over.mk (homOfLE hW))) t
 

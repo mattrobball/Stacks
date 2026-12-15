@@ -41,9 +41,10 @@ complexes, which transports bijectivity of the differential with no homological 
 * [Stacks Project, Tag 00UQ](https://stacks.math.columbia.edu/tag/00UQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -126,3 +127,4 @@ end Completed
 end Rig
 
 end
+end Stacks

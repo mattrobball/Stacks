@@ -50,9 +50,10 @@ case every consumer in this library needs.
 * [Stacks Project, Tag 07VK](https://stacks.math.columbia.edu/tag/07VK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -93,3 +94,4 @@ def extendScalarsDerivedIsoOfFlat
 end StacksDraft.PseudoCoherence
 
 end
+end Stacks

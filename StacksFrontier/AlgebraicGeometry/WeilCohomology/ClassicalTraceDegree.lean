@@ -73,8 +73,8 @@ identity. -/
 noncomputable abbrev SmoothProjective.specPoint (k : Type u) [Field k] :
     (SmoothProjective k).FullSubcategory :=
   ⟨Over.mk (𝟙 (Spec (.of k))),
-    ⟨(isSmoothVariety_iff k (𝟙 (Spec (.of k)))).2 ⟨by constructor,
-      inferInstance⟩, isProjectiveMorphism_id _⟩⟩
+    ⟨(AlgebraicGeometry.isSmoothVariety_iff k (𝟙 (Spec (.of k)))).2 ⟨by constructor,
+      inferInstance⟩, AlgebraicGeometry.isProjectiveMorphism_id _⟩⟩
 
 /-- The structure morphism of the point is an isomorphism. -/
 instance SmoothProjective.isIso_specPoint_hom (k : Type u) [Field k] :

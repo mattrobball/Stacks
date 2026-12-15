@@ -55,15 +55,17 @@ and the universe behaviour of searches in this neighbourhood is delicate enough 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inverse image of `𝒪`-modules along an isomorphism of algebraic spaces is an
 equivalence of categories**, unconditionally.
@@ -92,3 +94,4 @@ theorem isEquivalence_modulePullback_of_iso {X Y : AlgebraicSpaces B S hS} (e : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

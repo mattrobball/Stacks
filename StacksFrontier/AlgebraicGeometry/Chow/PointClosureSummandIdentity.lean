@@ -114,7 +114,7 @@ Noetherian integral scheme, at a point of coheight one, `AlgebraicGeometry.Schem
 rational function with nonzero `Ring.ordFrac` is the integer logarithm of that value. This is the
 shape in which the scheme-level order of vanishing meets the ring-level `Ring.ordFrac` of the
 development. -/
-theorem ord_eq_toAdd_unzero_ordFrac [IsIntegral Z] [IsLocallyNoetherian Z]
+theorem ord_eq_toAdd_unzero_ordFrac [AlgebraicGeometry.IsIntegral Z] [IsLocallyNoetherian Z]
     {t : Z} (ht : Order.coheight t = 1) [Ring.KrullDimLE 1 ↥(Z.presheaf.stalk t)]
     {f : ↥Z.functionField} (h : Ring.ordFrac ↥(Z.presheaf.stalk t) f ≠ 0) :
     Z.ord f t = Multiplicative.toAdd (WithZero.unzero h) := by
@@ -134,7 +134,7 @@ private theorem toAdd_unzero_eq {a b : WithZero (Multiplicative ℤ)} (ha : a �
 
 /-- On an integral scheme the identification of the rational functions with the residue field at
 the generic point is the identification with the function field followed by the residue map. -/
-theorem rationalFunctionsEquivResidueField_eq (W : Scheme.{u}) [IsIntegral W]
+theorem rationalFunctionsEquivResidueField_eq (W : Scheme.{u}) [AlgebraicGeometry.IsIntegral W]
     (g : rationalFunctions W) :
     (rationalFunctionsEquivResidueField W).val g =
       W.residue (genericPoint W) ((rationalFunctionsEquivFunctionField W).val g) := rfl
@@ -477,7 +477,7 @@ theorem ord_eq_residueUnitOrder (x : X)
             (intermediatePointOfHeightOnePrime x'' q)))))
       ((pointClosureInnerIso x (intermediatePointOfHeightOnePrime x'' q)).hom.base
         (intermediatePointClosurePoint x'' q)) =
-      residueUnitOrder hquot d := by
+      AlgebraicGeometry.residueUnitOrder hquot d := by
   subst hdB
   let _ := hquot
   let _ : Ring.KrullDimLE 1 ↥((integralComponentAt ((integralComponentAt x).subschemeι
@@ -604,7 +604,7 @@ theorem localMilnorBoundary_transport (x : X)
       (intermediatePointOfHeightOnePrime x'' q)) = 1)
     (α : MilnorKTheory ↥(X.residueField x) 2) :
     milnorKOneRingEquiv (IsLocalRing.ResidueField.mapEquiv (stalkLocalizationAtPrimeEquiv x'' q))
-        (localMilnorBoundary q
+        (AlgebraicGeometry.localMilnorBoundary q
           ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α)) =
       stalkMilnorBoundary (pointClosureFunctionFieldEquiv x)
         (intermediatePointOfHeightOnePrime x'' q) hB α := by
@@ -615,7 +615,7 @@ theorem localMilnorBoundary_transport (x : X)
   have h := milnorKTwoTameSymbol_ringEquiv (stalkLocalizationAtPrimeEquiv x'' q)
     (pointClosureFractionRingEquiv x x'')
     (pointClosureFractionRingEquiv_stalkLocalizationAtPrimeEquiv x x'' q)
-    (ringKrullDim_localizationAtPrime_heightOne q) hB
+    (AlgebraicGeometry.ringKrullDim_localizationAtPrime_heightOne q) hB
     ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α)
   rwa [AddEquiv.apply_symm_apply] at h
 
@@ -697,14 +697,14 @@ theorem pointClosureOrd_pointClosureMilnorBoundary_eq (x : X)
         (intermediatePointOfHeightOnePrime x'' q))
         (pointClosureMilnorBoundary C p x hmem hB α)
         ((integralComponentAt x).subschemeι x'') =
-      localMilnorBoundaryOrder hdim2 q
+      AlgebraicGeometry.localMilnorBoundaryOrder hdim2 q
         ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α) := by
   have h1 := toMul_milnorKOneRingEquiv (IsLocalRing.ResidueField.mapEquiv
     (stalkLocalizationAtPrimeEquiv x'' q))
-    (localMilnorBoundary q ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α))
+    (AlgebraicGeometry.localMilnorBoundary q ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α))
   rw [localMilnorBoundary_transport x x'' q hB α] at h1
   have hord := ord_eq_residueUnitOrder x x'' q hmem hsp hdimV
-    (krullDimLE_one_quotient_heightOne hdim2 q) h1.symm
+    (AlgebraicGeometry.krullDimLE_one_quotient_heightOne hdim2 q) h1.symm
   rw [hw] at hord
   have h2 := toMul_milnorKOneTransport (pointClosureResidueFieldEquiv x hmem)
     (stalkMilnorBoundary (pointClosureFunctionFieldEquiv x)
@@ -740,7 +740,7 @@ theorem pointClosureOrdBoundaryTerm_eq_localMilnorBoundaryOrder (k : ℤ)
         (intermediatePointOfDimension C p ((mem_pointsOfDimension C p).mp x.property)
           (specializes_iff_mem_closure.mp hxy)
           (heightOnePrimeEquivIntermediatePoint hdim2 q)) =
-      localMilnorBoundaryOrder hdim2 q
+      AlgebraicGeometry.localMilnorBoundaryOrder hdim2 q
         ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv (x.val : X)
           (pointClosurePoint (x.val : X) (specializes_iff_mem_closure.mp hxy)))).symm
               (ξ.val x)) := by

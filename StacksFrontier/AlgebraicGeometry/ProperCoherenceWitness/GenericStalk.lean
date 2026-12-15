@@ -48,7 +48,7 @@ theorem smul_pushforward_eq_zero_of_app_eq_zero {Z X : _root_.AlgebraicGeometry.
 /-- **The stalk of `i_* N` at the image of the generic point of an integral closed subscheme is
 annihilated by the maximal ideal**, for every `𝒪_Z`-module `N`. -/
 theorem isMaximalIdealAnnihilated_pushforward {Z X : _root_.AlgebraicGeometry.Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] (ξ : Z)
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (N : Z.Modules) :
     Tag01YEStalkBridge.IsMaximalIdealAnnihilated
       ((Scheme.Modules.pushforward i).obj N) (i.base ξ) :=
@@ -59,7 +59,7 @@ theorem isMaximalIdealAnnihilated_pushforward {Z X : _root_.AlgebraicGeometry.Sc
 annihilated by the maximal ideal**, for every `𝒪_Z`-module `N`, stated with
 `Stacks.ClosedImmersion.StalkKilledByMaximalIdeal`. -/
 theorem stalkKilledByMaximalIdeal_pushforward {Z X : _root_.AlgebraicGeometry.Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] (ξ : Z)
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (N : Z.Modules) :
     Stacks.ClosedImmersion.StalkKilledByMaximalIdeal
       ((Scheme.Modules.pushforward i).obj N) (i.base ξ) :=

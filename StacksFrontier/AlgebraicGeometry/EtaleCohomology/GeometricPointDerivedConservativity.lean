@@ -53,8 +53,8 @@ of `D(Ab)`. Combined with the identification `(Rf'_* L)_{can} ≅ RΓ(X', L)` fo
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -102,7 +102,7 @@ theorem isIso_iff_forall_isIso_etaleAbelianDerivedInverseImage_map
   rw [DerivedCategory.isIso_iff]
   intro n
   exact isIso_of_forall_isIso_etaleAbelianInverseImage_map _ fun Ω _ _ y ↦
-    ((etaleAbelianInverseImage.{u, v} y).isIso_mapDerivedCategory_map_iff φ).1 (h Ω y) n
+    ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleAbelianInverseImage.{u, v} y) φ)).1 (h Ω y) n
 
 /-- An exact additive functor from abelian sheaves on `Y_étale` to abelian groups that reflects
 isomorphisms detects isomorphisms of the derived category degreewise. -/
@@ -116,7 +116,7 @@ private theorem isIso_iff_isIso_mapDerivedCategory_map_of_reflectsIsomorphisms
   refine ⟨fun _ ↦ inferInstance, fun h ↦ ?_⟩
   rw [DerivedCategory.isIso_iff]
   intro n
-  have := (Functor.isIso_mapDerivedCategory_map_iff _ φ).1 h n
+  have := (CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff _ φ).1 h n
   exact isIso_of_reflects_iso _ F
 
 end Conservativity
@@ -138,7 +138,7 @@ instance preservesFiniteColimits_globalSections_of_isSepClosed :
 /-- Over the spectrum of a separably closed field, the stalk at the canonical point reflects
 isomorphisms of abelian étale sheaves. -/
 theorem reflectsIsomorphisms_sheafFiber_pointSmallEtale_id_ulift :
-    (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) v}).sheafFiber
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
       (A := AddCommGrpCat.{max (u + 1) v})).ReflectsIsomorphisms := by
   have := isEquivalence_globalSections_of_isSepClosed Ω AddCommGrpCat.{max (u + 1) v}
   exact CategoryTheory.reflectsIsomorphisms_of_iso (sheafFiberUliftIdIsoGamma.{u, v} Ω).symm
@@ -150,7 +150,7 @@ carries it to an isomorphism of `D(Ab)`. -/
 theorem isIso_iff_isIso_sheafFiber_mapDerivedCategory_map_of_isSepClosed
     {K L : DerivedCategory (Sheaf (Spec (.of Ω)).smallEtaleTopology
       AddCommGrpCat.{max (u + 1) v})} (φ : K ⟶ L) :
-    IsIso φ ↔ IsIso ((((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) v}).sheafFiber
+    IsIso φ ↔ IsIso ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
       (A := AddCommGrpCat.{max (u + 1) v})).mapDerivedCategory.map φ) := by
   have := reflectsIsomorphisms_sheafFiber_pointSmallEtale_id_ulift.{u, v} Ω
   exact isIso_iff_isIso_mapDerivedCategory_map_of_reflectsIsomorphisms.{u, v} _ φ

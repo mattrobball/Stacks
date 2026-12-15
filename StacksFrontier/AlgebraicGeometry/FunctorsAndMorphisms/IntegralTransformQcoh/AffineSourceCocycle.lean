@@ -138,10 +138,11 @@ not here.  This file provides the cocycle condition they consume.
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -160,7 +161,7 @@ variable (R : Type u) [CommRing R] (Z Y : Over (Spec (.of R))) [IsAffine Z.left]
 
 /-- **Two morphisms of quasi-coherent kernels on an affine source with the same integral
 transform are equal.**  This is faithfulness of the functor of Tag 0FZD. -/
-theorem kernel_hom_ext {K L : Scheme.QuasicoherentModules (pullback Z.hom Y.hom)} {a b : K ⟶ L}
+theorem kernel_hom_ext {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom Y.hom)} {a b : K ⟶ L}
     (h : (integralTransformQcohFunctor R Z Y).map a =
       (integralTransformQcohFunctor R Z Y).map b) : a = b := by
   have : (integralTransformQcohFunctorLift R Z Y).Faithful :=
@@ -172,7 +173,7 @@ theorem kernel_hom_ext {K L : Scheme.QuasicoherentModules (pullback Z.hom Y.hom)
 `AlgebraicGeometry.kernelIsoOfIntegralTransformIso` to an isomorphism of integral transforms is
 that isomorphism. -/
 theorem map_kernelIsoOfIntegralTransformIso
-    {K L : Scheme.QuasicoherentModules (pullback Z.hom Y.hom)}
+    {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom Y.hom)}
     (e : quasicoherentIntegralTransform R Z Y K ≅ quasicoherentIntegralTransform R Z Y L) :
     (integralTransformQcohFunctor R Z Y).map
         (kernelIsoOfIntegralTransformIso R Z Y e).hom = e.hom := by
@@ -194,7 +195,7 @@ and target spelled by `AlgebraicGeometry.sourceChangeKernel`.  This is
 the spelling of the type, which lets a composite with the comparisons of Tag 0FZF be written
 down without an identification of objects. -/
 def sourceChangeKernelMap (R : Type u) [CommRing R] (Z Z' W : Over (Spec (.of R)))
-    (a : Z' ⟶ Z) {K L : Scheme.QuasicoherentModules (pullback Z.hom W.hom)} (φ : K ⟶ L) :
+    (a : Z' ⟶ Z) {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)} (φ : K ⟶ L) :
     sourceChangeKernel R Z Z' W a K ⟶ sourceChangeKernel R Z Z' W a L :=
   (sourceChangeKernelFunctor R Z Z' W a).map φ
 
@@ -202,7 +203,7 @@ def sourceChangeKernelMap (R : Type u) [CommRing R] (Z Z' W : Over (Spec (.of R)
 the source-change morphism, which is the spelling the naturality of Tag 0FZF's comparison is
 stated at. -/
 theorem sourceChangeKernelMap_eq (R : Type u) [CommRing R] (Z Z' W : Over (Spec (.of R)))
-    (a : Z' ⟶ Z) {K L : Scheme.QuasicoherentModules (pullback Z.hom W.hom)} (φ : K ⟶ L) :
+    (a : Z' ⟶ Z) {K L : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)} (φ : K ⟶ L) :
     sourceChangeKernelMap R Z Z' W a φ =
       (quasicoherentPullback (sourceChangeMap R Z Z' W a)).map φ := rfl
 
@@ -221,7 +222,7 @@ variable (R : Type u) [CommRing R] (X₂ X₃ Y : Over (Spec (.of R)))
 /-- **Affine change of source of Tag 0FZF is natural in the kernel**, in the form that computes
 the integral transform of the inverse image of a morphism of kernels. -/
 theorem map_sourceChangeKernelMap (h : X₃ ⟶ X₂)
-    {K L : Scheme.QuasicoherentModules (pullback X₂.hom Y.hom)} (φ : K ⟶ L) :
+    {K L : Scheme.QuasicoherentModules (Limits.pullback X₂.hom Y.hom)} (φ : K ⟶ L) :
     (integralTransformQcohFunctor R X₃ Y).map (sourceChangeKernelMap R X₂ X₃ Y h φ) =
       (quasicoherentIntegralTransformSourceChangeIso R X₂ X₃ Y h K).inv ≫
         Functor.whiskerLeft (quasicoherentPushforward h.left)
@@ -282,7 +283,7 @@ theorem whiskerRight_quasicoherentPushforwardComp_comp_app {Z Z' Z'' : Scheme.{u
 /-- The functor of kernels of Tag 0FZD sends a kernel to its integral transform. -/
 theorem integralTransformQcohFunctor_obj (R : Type u) [CommRing R]
     (Z W : Over (Spec (.of R))) [CompactSpace Z.left] [QuasiSeparatedSpace Z.left]
-    (K : Scheme.QuasicoherentModules (pullback Z.hom W.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback Z.hom W.hom)) :
     (integralTransformQcohFunctor R Z W).obj K = quasicoherentIntegralTransform R Z W K := rfl
 
 /-- The associator of three functors is the identity at every object. -/
@@ -346,7 +347,7 @@ module. -/
 theorem whiskerRight_eqToIso_quasicoherentPushforward_integralTransform_app
     {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left] [IsAffine X₃.left]
     (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom))
     (M : Scheme.QuasicoherentModules X₃.left) :
     (Functor.whiskerRight (eqToIso (quasicoherentPushforward_eq_comp g h rfl)).hom
         (quasicoherentIntegralTransform R X₁ Y K)).app M = 𝟙 _ :=
@@ -358,7 +359,7 @@ the whiskering already evaluated at the module, which is the shape it is used in
 theorem integralTransform_map_eqToIso_hom_app
     {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left] [IsAffine X₃.left]
     (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom))
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom))
     (M : Scheme.QuasicoherentModules X₃.left) :
     (quasicoherentIntegralTransform R X₁ Y K).map
         ((eqToIso (quasicoherentPushforward_eq_comp g h rfl)).hom.app M) = 𝟙 _ :=
@@ -416,7 +417,7 @@ a morphism with affine source and with the instances of the ambient context. -/
 theorem quasicoherentIntegralTransformSourceChangeIso_comp'
     {X₁ X₂ X₃ : Over (Spec (.of R))} [IsAffine X₁.left] [IsAffine X₂.left] [IsAffine X₃.left]
     (g : X₂ ⟶ X₁) (h : X₃ ⟶ X₂)
-    (K : Scheme.QuasicoherentModules (pullback X₁.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X₁.hom Y.hom)) :
     (quasicoherentIntegralTransformSourceChangeIso R X₁ X₃ Y (h ≫ g) K).hom =
       Functor.whiskerRight (eqToIso (quasicoherentPushforward_eq_comp g h rfl)).hom
           (quasicoherentIntegralTransform R X₁ Y K) ≫
@@ -645,3 +646,4 @@ end Reassociation
 end AlgebraicGeometry
 
 end
+end Stacks

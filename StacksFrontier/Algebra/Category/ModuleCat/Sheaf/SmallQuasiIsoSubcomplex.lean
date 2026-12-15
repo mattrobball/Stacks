@@ -73,7 +73,7 @@ theorem exists_covering_boundary_of_homologyπ_eq_zero
     ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃W : C⦄ (p : W ⟶ V), T p →
       ∃ y : (K.X i).val.obj (op W),
         (K.d i j).val.app (op W) y = (K.X j).val.map p.op ((K.iCycles j).val.app (op V) x) := by
-  obtain ⟨T, hT, hl⟩ := _root_.SheafOfModules.exists_mem_sieve_of_exact
+  obtain ⟨T, hT, hl⟩ := exists_mem_sieve_of_exact
     (ShortComplex.exact_of_g_is_cokernel
       (ShortComplex.mk (K.toCycles i j) (K.homologyπ j) (K.toCycles_comp_homologyπ i j))
       (K.homologyIsCokernel i j hij)) V x hx
@@ -110,19 +110,19 @@ variable {C : Type u'} [Category.{t} C] {J : GrothendieckTopology C} {R : Sheaf 
 
 /-- The chosen covering on which a section of a homology sheaf lifts to cycles. -/
 def cycleLiftCover (n : ℤ) (i : ι) (h : (K.homology n).val.obj (op (c i))) : Sieve (c i) :=
-  Classical.choose (_root_.SheafOfModules.exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)
+  Classical.choose (exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)
 
 /-- The chosen covering of `cycleLiftCover` is a covering sieve. -/
 theorem cycleLiftCover_mem (n : ℤ) (i : ι) (h : (K.homology n).val.obj (op (c i))) :
     cycleLiftCover c K n i h ∈ J (c i) :=
   (Classical.choose_spec
-    (_root_.SheafOfModules.exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).1
+    (exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).1
 
 /-- The chosen cycle lift of a section of a homology sheaf over a member of its covering. -/
 def cycleLift (n : ℤ) (i : ι) (h : (K.homology n).val.obj (op (c i))) (i' : ι) (a : c i' ⟶ c i)
     (ha : cycleLiftCover c K n i h a) : (K.cycles n).val.obj (op (c i')) :=
   Classical.choose ((Classical.choose_spec
-    (_root_.SheafOfModules.exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).2 a ha)
+    (exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).2 a ha)
 
 /-- The chosen cycle lift `cycleLift` maps to the restriction of the homology section it lifts. -/
 theorem homologyπ_cycleLift (n : ℤ) (i : ι) (h : (K.homology n).val.obj (op (c i))) (i' : ι)
@@ -130,7 +130,7 @@ theorem homologyπ_cycleLift (n : ℤ) (i : ι) (h : (K.homology n).val.obj (op 
     (K.homologyπ n).val.app (op (c i')) (cycleLift c K n i h i' a ha) =
       (K.homology n).val.map a.op h :=
   Classical.choose_spec ((Classical.choose_spec
-    (_root_.SheafOfModules.exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).2 a ha)
+    (exists_mem_sieve_of_epi (K.homologyπ n) (c i) h)).2 a ha)
 
 /-- The indices of the cycle lifts. -/
 abbrev CycleLiftIndex : Type t :=
@@ -160,11 +160,11 @@ theorem exists_mem_closure_of_cycleLifts_subset (G : Gens c K) (hG : cycleLifts 
     (hj : j + 1 = n) (hk : n + 1 = k) (i : ι) (z : (K.X n).val.obj (op (c i)))
     (hz : (K.d n k).val.app (op (c i)) z = 0) :
     ∃ S : Sieve (c i), S ∈ J (c i) ∧ ∀ ⦃W : C⦄ (b : W ⟶ c i), S b →
-      ∃ p : (K.X n).val.obj (op W), p ∈ (closure G n).obj (op W) ∧
+      ∃ p : (K.X n).val.obj (op W), p ∈ (DenseSpan.closure G n).obj (op W) ∧
         (K.d n k).val.app (op W) p = 0 ∧
         ∃ y : (K.X j).val.obj (op W),
           (K.X n).val.map b.op z = p + (K.d j n).val.app (op W) y := by
-  obtain ⟨ξ, hξ⟩ := _root_.SheafOfModules.exists_iCycles_section K n k hk (op (c i)) z hz
+  obtain ⟨ξ, hξ⟩ := exists_iCycles_section K n k hk (op (c i)) z hz
   let h := (K.homologyπ n).val.app (op (c i)) ξ
   refine exists_mem_sieve_of_dense (c := c) (cycleLiftCover c K n i h)
     (cycleLiftCover_mem c K n i h)
@@ -188,7 +188,7 @@ theorem exists_mem_closure_of_cycleLifts_subset (G : Gens c K) (hG : cycleLifts 
     rw [K.iCycles_d]
     exact map_zero _
   refine ⟨(K.X n).val.restrictₛₗ b.op ((K.iCycles n).val.app _ c'),
-    (closure G n).map b.op (mem_closure_of_mem G hc'), hd, y, ?_⟩
+    (DenseSpan.closure G n).map b.op (mem_closure_of_mem G hc'), hd, y, ?_⟩
   have key : (K.X n).val.restrictₛₗ (b ≫ a).op z =
       (K.X n).val.restrictₛₗ b.op ((K.iCycles n).val.app _ c') +
         (K.d j n).val.app (op W) y := by
@@ -232,7 +232,7 @@ theorem exists_quasiIso_subcomplex_of_dense {ν : Cardinal.{t}} (hν : ℵ₀ �
     quasiIso_incl hGd
       (HomologyLifts.exists_mem_closure_of_cycleLifts_subset c K _ (subset_enlargement _))
       (exists_mem_closure_d_eq_of_enlargement _), fun n i => ?_⟩
-  · change Mono (closure (enlargement (HomologyLifts.cycleLifts c K)) n).ι
+  · change Mono (DenseSpan.closure (enlargement (HomologyLifts.cycleLifts c K)) n).ι
     infer_instance
   · refine (Cardinal.mk_le_of_injective (injective_restrictSpan (c := c) n i)).trans ?_
     refine DenseCode.mk_pi_le_two_power hν (mk_sigma_le_of_le hν hι (fun j => hHom j i))

@@ -47,19 +47,21 @@ at any model, but the criterion is available only at this one.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.AcyclicCover.evaluation_additive
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- Sections over an open of a scheme, as an abelian group, are the sections as a module over
 the functions on that open with the module structure forgotten. -/
@@ -121,3 +123,4 @@ theorem isIso_to_isDerivedLimit_truncGETower
 end AlgebraicGeometry
 
 end
+end Stacks

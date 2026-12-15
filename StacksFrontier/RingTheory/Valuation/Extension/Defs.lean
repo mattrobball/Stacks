@@ -32,9 +32,10 @@ degree is the degree of the induced residue-field extension.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
-open IsLocalRing ValuationRing
+open _root_.IsLocalRing _root_.ValuationRing
 
 namespace ValuationRing
 
@@ -164,3 +165,4 @@ lemma valueGroupMap_range_eq_valueGroupHom_range
   rw [← hcomp, MonoidHom.range_comp, MonoidHom.range_eq_top.mpr hv, ← MonoidHom.range_eq_map]
 
 end ValuationRing
+end Stacks

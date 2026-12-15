@@ -43,15 +43,17 @@ contained in it; hence the support is empty and the difference vanishes.
 * [Stacks Project, Tag 04FT](https://stacks.math.columbia.edu/tag/04FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sheaf
 
@@ -137,7 +139,7 @@ variable (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
 restrict to the same section along it are equal: their difference is supported inside that
 image and restricts to zero there, so its support is empty. -/
 public theorem eq_of_map_eq_of_supportSection_subset {U V : SmallEtale B S hS} (e : V ⟶ U)
-    [IsOpenImmersion ((SmallEtale.toScheme B S hS).map e)]
+    [AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B S hS).map e)]
     (s t : F.obj.obj (op U))
     (hs : supportSection B S hS F U s ⊆ Set.range ((SmallEtale.toScheme B S hS).map e).base)
     (ht : supportSection B S hS F U t ⊆ Set.range ((SmallEtale.toScheme B S hS).map e).base)
@@ -161,3 +163,4 @@ end Determined
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

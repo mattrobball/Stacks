@@ -79,7 +79,7 @@ theorem isIso_higherBaseChangeMapAb_of_smooth
     {X Y S T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
     (sq : IsPullback h e f g) [Smooth f] [QuasiCompact g] [QuasiSeparated g]
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1})
-    (hF : ∀ (t : GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
+    (hF : ∀ (t : AlgebraicGeometry.GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0) (q : ℕ) :
     IsIso ((higherBaseChangeMapAb f g h e sq.w q).app F) := by
   have : QuasiCompact h := MorphismProperty.of_isPullback sq.flip ‹_›

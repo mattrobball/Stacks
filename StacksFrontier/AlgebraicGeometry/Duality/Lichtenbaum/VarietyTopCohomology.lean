@@ -74,7 +74,7 @@ open _root_.AlgebraicGeometry
 `H^d(X, F) ≠ 0` for an `𝒪_X`-module `F` then `d ≤ dim X`. -/
 theorem le_topologicalKrullDim_of_not_isZero_rightDerived {X : Scheme.{u}}
     [_root_.AlgebraicGeometry.IsNoetherian X] [Nonempty X] (F : X.Modules) (d : ℕ)
-    (h : ¬ IsZero (((moduleGlobalSections X).rightDerived d).obj F)) :
+    (h : ¬ IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived d).obj F)) :
     (d : WithBot ℕ∞) ≤ topologicalKrullDim X := by
   by_contra! hlt
   obtain ⟨e, he⟩ : ∃ e : ℕ, topologicalKrullDim X = e := by
@@ -105,18 +105,18 @@ and irreducible, hence integral, closed in `X̄`, hence proper over `k`, and con
 subscheme. This replaces "replacing `X` by its reduction" in the source by the scheme-theoretic
 closure of `U`, which is the same thing when `U` is dense. -/
 theorem exists_isIntegral_isProper_isOpenImmersion (k : Type u) [Field k] {U : Scheme.{u}}
-    (f : U ⟶ Spec (.of k)) [IsVariety k f] :
-    ∃ (X : Scheme.{u}) (q : X ⟶ Spec (.of k)) (_ : IsProper q) (_ : IsIntegral X) (j : U ⟶ X)
+    (f : U ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] :
+    ∃ (X : Scheme.{u}) (q : X ⟶ Spec (.of k)) (_ : IsProper q) (_ : AlgebraicGeometry.IsIntegral X) (j : U ⟶ X)
       (_ : IsOpenImmersion j), j ≫ q = f := by
-  obtain ⟨c, hc⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f
+  obtain ⟨c, hc⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f
   let i := c.immersion
-  have : IsOpenImmersion i.toImage := isOpenImmersion_toImage i (.inl hc)
+  have : IsOpenImmersion i.toImage := AlgebraicGeometry.isOpenImmersion_toImage i (.inl hc)
   have : IrreducibleSpace i.image := by
     refine (irreducibleSpace_def _).mpr ?_
     rw [Set.top_eq_univ, ← i.toImage.denseRange.closure_range, ← Set.image_univ]
     exact ((IrreducibleSpace.isIrreducible_univ U).image _
       i.toImage.continuous.continuousOn).closure
-  have : IsIntegral i.image := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral i.image := isIntegral_of_irreducibleSpace_of_isReduced _
   refine ⟨i.image, i.imageι ≫ c.toBase, inferInstance, inferInstance, i.toImage, inferInstance, ?_⟩
   rw [← Category.assoc, Scheme.Hom.toImage_imageι]
   exact Over.w c.obj.hom
@@ -128,7 +128,7 @@ theorem topologicalKrullDim_eq_of_isOpenImmersion (k : Type u) [Field k] {U X : 
     (j : U ⟶ X) [IsOpenImmersion j] (q : X ⟶ Spec (.of k)) [LocallyOfFiniteType q]
     [IrreducibleSpace X] [Nonempty U] :
     topologicalKrullDim X = topologicalKrullDim U :=
-  (topologicalKrullDim_eq_of_isOpen k X q (Set.range j) j.isOpenEmbedding.isOpen_range
+  (AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k X q (Set.range j) j.isOpenEmbedding.isOpen_range
     (Set.range_nonempty _)).trans
       (IsHomeomorph.topologicalKrullDim_eq _
         j.isOpenEmbedding.isEmbedding.toHomeomorph.isHomeomorph).symm
@@ -148,9 +148,9 @@ theorem nonempty_compl_opensRange_of_not_isProper {U X S : Scheme.{u}} (j : U �
 zero as soon as its `k`-dual is. -/
 theorem isZero_rightDerived_of_subsingleton_dual (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (F : X.Modules) (n : ℕ)
-    (h : Subsingleton (cohomologyOverField k f F n →ₗ[k] k)) :
-    IsZero (((moduleGlobalSections X).rightDerived n).obj F) := by
-  have hs : Subsingleton (cohomologyOverField k f F n) := subsingleton_of_forall_eq 0 fun v =>
+    (h : Subsingleton (AlgebraicGeometry.cohomologyOverField k f F n →ₗ[k] k)) :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).obj F) := by
+  have hs : Subsingleton (AlgebraicGeometry.cohomologyOverField k f F n) := subsingleton_of_forall_eq 0 fun v =>
     (Module.forall_dual_apply_eq_zero_iff k v).1 fun φ => by
       rw [Subsingleton.elim φ 0]
       rfl
@@ -163,36 +163,36 @@ at the compactification `V ⊆ X`), the `k`-dual of `H^d(V, F)` is
 `H^{-d}_c(V, R𝓗om(F, ω_V^•))`, which vanishes
 (`Stacks.Duality.Lichtenbaum.subsingleton_compactSupportCohomology_of_iso_derivedDualInto`). -/
 theorem isZero_rightDerived_of_nonempty_compl (k : Type u) [Field k] {X : Scheme.{u}}
-    (q : X ⟶ Spec (.of k)) [IsProper q] [IsIntegral X] (d : ℕ) (hd : topologicalKrullDim X = d)
-    (V : X.Opens) (hV : ((V : Set X)ᶜ).Nonempty) (F : V.toScheme.Modules) [hF : F.IsCoherent] :
-    IsZero (((moduleGlobalSections V.toScheme).rightDerived d).obj F) := by
+    (q : X ⟶ Spec (.of k)) [IsProper q] [AlgebraicGeometry.IsIntegral X] (d : ℕ) (hd : topologicalKrullDim X = d)
+    (V : X.Opens) (hV : ((V : Set X)ᶜ).Nonempty) (F : V.toScheme.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections V.toScheme).rightDerived d).obj F) := by
   have := LocallyOfFiniteType.isLocallyNoetherian q
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace q
   have : _root_.AlgebraicGeometry.IsNoetherian X := ⟨⟩
-  have := isNoetherian_of_locallyOfFiniteType (V.ι ≫ q)
+  have := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (V.ι ≫ q)
   let := HasDerivedCategory.standard V.toScheme.Modules
   let := HasDerivedCategory.standard (ModuleCat.{u} k)
-  let K : BoundedCoherentDerived V :=
+  let K : AlgebraicGeometry.BoundedCoherentDerived V :=
     ⟨(DerivedCategory.singleFunctor V.toScheme.Modules 0).obj F,
-      derivedCategoryBBounded_singleFunctor_obj V F hF⟩
+      AlgebraicGeometry.derivedCategoryBBounded_singleFunctor_obj V F hF⟩
   have hsub := subsingleton_compactSupportCohomology_of_iso_derivedDualInto q d hd V hV F hF
-    (openDualObj (standardUpperShriekDualizingComplex (V.ι ≫ q)
-      (_root_.AlgebraicGeometry.openCompactification q V))
-      (isDualizingComplex_standardUpperShriekDualizingComplex (V.ι ≫ q)
-        (_root_.AlgebraicGeometry.openCompactification q V)) K) ⟨Iso.refl _⟩
-  let e : cohomologyOverFieldFunctor k (V.ι ≫ q) d ≅ _ :=
+    (AlgebraicGeometry.openDualObj (AlgebraicGeometry.standardUpperShriekDualizingComplex (V.ι ≫ q)
+      (AlgebraicGeometry.openCompactification q V))
+      (AlgebraicGeometry.isDualizingComplex_standardUpperShriekDualizingComplex (V.ι ≫ q)
+        (AlgebraicGeometry.openCompactification q V)) K) ⟨Iso.refl _⟩
+  let e : AlgebraicGeometry.cohomologyOverFieldFunctor k (V.ι ≫ q) d ≅ _ :=
     rightDerivedCompRestrictScalarsIso
         ((Scheme.ΓSpecIso (.of k)).inv ≫ (V.ι ≫ q).appLE ⊤ ⊤ (by simp)).hom
         (_root_.SheafOfModules.evaluation V.toScheme.ringCatSheaf (op (⊤ : V.toScheme.Opens)))
-        (globalSectionsOver (V.ι ≫ q)) (evaluationCompRestrictScalarsIsoGlobalSectionsOver k _) d
+        (AlgebraicGeometry.globalSectionsOver (V.ι ≫ q)) (evaluationCompRestrictScalarsIsoGlobalSectionsOver k _) d
         (hE := AlgebraicGeometry.evaluationAdditive V.toScheme)
         (hH := AlgebraicGeometry.globalSectionsOver_additive _) ≪≫
       rightDerivedGlobalSectionsIsoDerivedCohomology (V.ι ≫ q) d
   have : Subsingleton (Module.Dual k ((DerivedCategory.singleFunctor V.toScheme.Modules 0 ⋙
-      derivedGlobalSectionsOver (V.ι ≫ q) ⋙
+      AlgebraicGeometry.derivedGlobalSectionsOver (V.ι ≫ q) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} k) (d : ℤ)).obj F)) :=
-    (compactSupportDualityLinearEquiv (V.ι ≫ q)
-      (_root_.AlgebraicGeometry.openCompactification q V) K (d : ℤ)).toEquiv.subsingleton
+    (AlgebraicGeometry.compactSupportDualityLinearEquiv (V.ι ≫ q)
+      (AlgebraicGeometry.openCompactification q V) K (d : ℤ)).toEquiv.subsingleton
   exact isZero_rightDerived_of_subsingleton_dual k (V.ι ≫ q) F d
     (e.app F).toLinearEquiv.dualMap.symm.toEquiv.subsingleton
 
@@ -210,8 +210,8 @@ Grothendieck's vanishing theorem ([Stacks, Tag 02UZ]). If `dim U = d`, choose an
 (`Stacks.Duality.Lichtenbaum.isZero_rightDerived_of_nonempty_compl`). -/
 @[stacks 0G5E]
 theorem le_topologicalKrullDim_and_isProper_of_not_isZero_rightDerived (k : Type u) [Field k]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [IsVariety k f] (F : U.Modules) [F.IsCoherent]
-    (d : ℕ) (h : ¬ IsZero (((moduleGlobalSections U).rightDerived d).obj F)) :
+    {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (d : ℕ) (h : ¬ IsZero (((AlgebraicGeometry.moduleGlobalSections U).rightDerived d).obj F)) :
     (d : WithBot ℕ∞) ≤ topologicalKrullDim U ∧ (topologicalKrullDim U = d → IsProper f) := by
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace U := QuasiCompact.compactSpace_of_compactSpace f
@@ -225,7 +225,7 @@ theorem le_topologicalKrullDim_and_isProper_of_not_isZero_rightDerived (k : Type
   have := LocallyOfFiniteType.isLocallyNoetherian q
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   let F' := (Scheme.Modules.pushforward j.isoOpensRange.hom).obj F
-  have : F'.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F') :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite _ F
   apply h
   have hR := (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward

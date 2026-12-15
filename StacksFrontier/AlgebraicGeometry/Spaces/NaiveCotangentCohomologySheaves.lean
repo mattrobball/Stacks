@@ -77,17 +77,19 @@ universe of the structure rings; `AlgebraicGeometry.Space.objUniverseHasSheafify
   differentials of a homomorphism of sheaves of rings on a site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheafification of presheaves of abelian groups whose sections lie at the universe of the
 objects of the small étale site, which is one above the universe of its structure rings.  The
@@ -102,7 +104,7 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem objUniverseHasSheafify (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HasSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -138,3 +140,4 @@ noncomputable def naiveCotangentComplexHomologyZeroIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

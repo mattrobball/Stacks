@@ -84,8 +84,8 @@ theorem exists_map_canonical_of_descend {W Z X : Scheme.{u}} [IsAffine W] [IsAff
         = canHom q g pi hpi A ≫ φ := by
   have hfpgA := isFinitePresentation_pullback g A
   have hfpgB := isFinitePresentation_pullback g B
-  have hqcgA := _root_.isQuasicoherent_of_isFinitePresentation ((Scheme.Modules.pullback g).obj A)
-  have hqcgB := _root_.isQuasicoherent_of_isFinitePresentation ((Scheme.Modules.pullback g).obj B)
+  have hqcgA := isQuasicoherent_of_isFinitePresentation ((Scheme.Modules.pullback g).obj A)
+  have hqcgB := isQuasicoherent_of_isFinitePresentation ((Scheme.Modules.pullback g).obj B)
   have hD := Stacks.ModuleCat.extendScalars_map_comp_cancelIsoApp
     (Scheme.Hom.appTop g).hom (Scheme.Hom.appTop q).hom (Scheme.Hom.appTop pi).hom
     (hp_triangle q g pi hpi)
@@ -305,8 +305,8 @@ theorem exists_localDescent_of_isAffineOpen (hc : IsLimit c) (i : I)
         (D.map k.hom ⁻¹ᵁ V : (D.obj k.left).Opens) Θ := by
   have hAfp := isFinitePresentation_restrict V.ι F
   have hBfp := isFinitePresentation_restrict V.ι G
-  have hAqc := _root_.isQuasicoherent_of_isFinitePresentation (Scheme.Modules.restrict F V.ι)
-  have hBqc := _root_.isQuasicoherent_of_isFinitePresentation (Scheme.Modules.restrict G V.ι)
+  have hAqc := isQuasicoherent_of_isFinitePresentation (Scheme.Modules.restrict F V.ι)
+  have hBqc := isQuasicoherent_of_isFinitePresentation (Scheme.Modules.restrict G V.ι)
   have hW' : (c.π.app i ⁻¹ᵁ V : c.pt.Opens) ≤ (c.π.app i ⁻¹ᵁ V : c.pt.Opens) := le_rfl
   obtain ⟨k, hZ, hq, hres, ψ, hψ⟩ := exists_canonical_eq_resLE_of_isAffineOpen D c hc i hV
     (Scheme.Modules.restrict F V.ι) (Scheme.Modules.restrict G V.ι) hW'

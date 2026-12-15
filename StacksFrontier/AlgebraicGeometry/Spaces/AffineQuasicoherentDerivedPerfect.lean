@@ -34,6 +34,7 @@ functor and `RΓ` its right adjoint. This file compares perfect objects on the t
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
@@ -49,11 +50,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -84,9 +86,10 @@ theorem isPerfect_Q_obj_of_isStrictlyPerfect
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 section Associated
 
@@ -124,7 +127,7 @@ theorem isPerfect_representedAffineDerivedAssociated_obj
   exact RingedSite.IsPerfect.of_iso _
     (RingedSite.isPerfect_Q_obj_of_isStrictlyPerfect _ P hP) e.symm
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- A strictly perfect complex is bounded: its terms vanish outside an interval. -/
 theorem exists_isStrictlyGE_isStrictlyLE_of_isStrictlyPerfect
     (P : CochainComplex (Modules.{u, u} B S hS (yoneda.obj U)
@@ -295,3 +298,4 @@ end Associated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -364,11 +364,11 @@ public theorem exists_isMaximal_notMem_derivative {k : Type u} [Field k] [Infini
 derivative of the resulting one-variable polynomial. -/
 public theorem finSuccEquiv_pderiv_zero {k : Type u} [CommRing k] (n : ℕ)
     (f : MvPolynomial (Fin (n + 1)) k) :
-    finSuccEquiv k n (pderiv 0 f) = derivative (finSuccEquiv k n f) := by
+    _root_.MvPolynomial.finSuccEquiv k n (pderiv 0 f) = derivative (_root_.MvPolynomial.finSuccEquiv k n f) := by
   induction f using MvPolynomial.induction_on with
   | C a =>
-    have h : finSuccEquiv k n (MvPolynomial.C a) = Polynomial.C (MvPolynomial.C a) := by
-      simpa [MvPolynomial.algebraMap_eq] using (finSuccEquiv k n).commutes a
+    have h : _root_.MvPolynomial.finSuccEquiv k n (MvPolynomial.C a) = Polynomial.C (MvPolynomial.C a) := by
+      simpa [MvPolynomial.algebraMap_eq] using (_root_.MvPolynomial.finSuccEquiv k n).commutes a
     simp [h]
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp =>
@@ -387,7 +387,7 @@ public theorem exists_isMaximal_notMem_pderiv {k : Type u} [Field k] [Infinite k
       Algebra.IsSeparable k (MvPolynomial (Fin (n + 1)) k ⧸ M) ∧
       Module.finrank k (MvPolynomial (Fin (n + 1)) k ⧸ M) ≤ f.degreeOf 0 := by
   classical
-  set e := finSuccEquiv k n with he
+  set e := _root_.MvPolynomial.finSuccEquiv k n with he
   have hder : derivative (e f) = e (pderiv 0 f) := (finSuccEquiv_pderiv_zero n f).symm
   refine exists_isMaximal_comap e hp hfp hdp fun q hq hf hd => ?_
   rw [← hder] at hd

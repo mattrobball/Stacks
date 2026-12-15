@@ -179,12 +179,12 @@ theorem hasDefinedChernClasses_restrictionAtInfinity {Q : DerivedCategory W.Modu
   hasDefinedChernClasses_derivedPullback _ hQ
 
 /-- The inclusion `E = W_∞ ×_X Z ⟶ W_∞` of the inverse image of `Z`. -/
-abbrev preimageInclusion : pullback (modificationProjectionAtInfinity f b) jZ ⟶
+abbrev preimageInclusion : Limits.pullback (modificationProjectionAtInfinity f b) jZ ⟶
     modificationFibreAtInfinity f b :=
   pullback.fst (modificationProjectionAtInfinity f b) jZ
 
 /-- The morphism `E ⟶ Z` induced by `b`. -/
-abbrev preimageProjection : pullback (modificationProjectionAtInfinity f b) jZ ⟶ Z :=
+abbrev preimageProjection : Limits.pullback (modificationProjectionAtInfinity f b) jZ ⟶ Z :=
   pullback.snd (modificationProjectionAtInfinity f b) jZ
 
 /-- `W_∞ = T ∪ E` set theoretically, when `T` contains every point of `W_∞` over `X \ Z`. -/
@@ -520,7 +520,7 @@ theorem gysinAtInfinity_comp_localizedChernClassAtInfinity
     (hV : ∀ w, (modificationProjectionAtInfinity f b).base w ∉ Set.range jZ.base →
       w ∈ Set.range iV.base)
     {Q : DerivedCategory W.Modules}
-    (_perfect : RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
+    (_perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := W.toRingedSpace) Q)
     (hQ : HasDefinedChernClasses Q) (p : ℕ)
     (hres : RestrictionIsLocallyFreeOfRankLT f b iV Q p) :
     bivariantCompositeIdRightHom C (gysinSystemOfInvertible C) f

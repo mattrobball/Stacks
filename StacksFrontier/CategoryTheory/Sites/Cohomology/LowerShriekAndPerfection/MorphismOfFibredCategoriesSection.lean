@@ -294,7 +294,7 @@ private def sourceSliceSectionData {V : S.base.C} (h : S.p'.obj U' = V) :
   let eSheaf :
       q.sheafPushforwardCocontinuous A (S.sourceTopology.over U') (S.base.J.over V) ≅
         v.sheafPushforwardContinuous A (S.base.J.over V) (S.sourceTopology.over U') :=
-    adj.sheafPushforwardCocontinuousIso A
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) A)
   let σ : MorphismOfTopoi (Sheaf (S.base.J.over V) A) (Sheaf (S.sourceTopology.over U') A) :=
     { inverseImage := q.sheafPushforwardCocontinuous A (S.sourceTopology.over U') (S.base.J.over V)
       pushforward := v.sheafPushforwardCocontinuous A (S.base.J.over V) (S.sourceTopology.over U')
@@ -358,25 +358,25 @@ theorem isContinuous_overPost_u :
   let q : Over (M.u.obj U) ⥤ M.base.C := Over.forget (M.u.obj U) ⋙ M.p
   let q' : Over U ⥤ M.base.C := Over.forget U ⋙ M.p'
   let v : Over U ⥤ Over (M.u.obj U) := Over.post M.u
-  let : q.IsFibered := Functor.IsFibered.comp_functor (Over.forget (M.u.obj U)) M.p
-  let : q'.IsFibered := Functor.IsFibered.comp_functor (Over.forget U) M.p'
+  let : q.IsFibered := CategoryTheory.Functor.IsFibered.comp_functor (Over.forget (M.u.obj U)) M.p
+  let : q'.IsFibered := CategoryTheory.Functor.IsFibered.comp_functor (Over.forget U) M.p'
   have hc : v ⋙ q = q' := by
     change (Over.post M.u ⋙ Over.forget (M.u.obj U)) ⋙ M.p = _
     rw [Over.post_forget_eq_forget_comp, Functor.assoc, M.isFibredOneMorphism.comp_eq]
-  have hu : q'.IsFibredOneMorphism q v :=
+  have hu : (CategoryTheory.Functor.IsFibredOneMorphism q' q v) :=
     { comp_eq := hc
       map_isStronglyCartesian := by
         intro R T f X Y g hg
         subst_hom_lift q' f g
-        have h := (Functor.isStronglyCartesian_overForget_comp_iff M.p' U g).1 hg
+        have h := (CategoryTheory.Functor.isStronglyCartesian_overForget_comp_iff M.p' U g).1 hg
         have h' := M.isFibredOneMorphism.map_isStronglyCartesian
           (M.p'.map g.left) g.left h
         have hm : M.p.IsStronglyCartesian (M.p.map (M.u.map g.left)) (M.u.map g.left) :=
-          Functor.isStronglyCartesian_map_self M.p (M.p'.map g.left) (M.u.map g.left)
+          CategoryTheory.Functor.isStronglyCartesian_map_self M.p (M.p'.map g.left) (M.u.map g.left)
         rw [← hc]
-        exact (Functor.isStronglyCartesian_overForget_comp_iff M.p (M.u.obj U) (v.map g)).2 hm }
-  simpa only [q, q', Functor.inheritedTopology_overForget_comp] using
-    Functor.IsFibredOneMorphism.isContinuous_inheritedTopology M.base.J hu
+        exact (CategoryTheory.Functor.isStronglyCartesian_overForget_comp_iff M.p (M.u.obj U) (v.map g)).2 hm }
+  simpa only [q, q', CategoryTheory.Functor.inheritedTopology_overForget_comp] using
+    CategoryTheory.Functor.IsFibredOneMorphism.isContinuous_inheritedTopology M.base.J hu
 
 end LocalizedOneMorphism
 

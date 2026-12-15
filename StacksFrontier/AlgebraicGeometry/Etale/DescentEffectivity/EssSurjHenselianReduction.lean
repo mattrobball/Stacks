@@ -88,13 +88,15 @@ henselian case would take anyway.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 namespace DescentDatum
@@ -107,20 +109,20 @@ as soon as the datum is étale effective over `U₀`.
 This is the open member `Spec A ∖ V(I) ⟶ Spec A` of the covering the reduction uses: that open
 of the chart lies inside `U₀`, so the morphism `Spec A ∖ V(I) ⟶ Spec A ⟶ T` factors through
 `U₀.ι`, and étale effectivity over `U₀` passes to it. -/
-theorem isEtaleEffective_changeDatum_ι_fromSpec_of_baseDatum {T X : Scheme.{u}} {g : X ⟶ T}
-    [Surjective g] [IsIntegralHom g] (D : DescentDatum g) [Etale D.over.hom] {W : T.Opens}
-    (hW : IsAffineOpen W) (U₀ : T.Opens) (heff : (D.baseDatum U₀).IsEtaleEffective) :
+theorem isEtaleEffective_changeDatum_ι_fromSpec_of_baseDatum {T X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ T}
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsIntegralHom g] (D : DescentDatum g) [AlgebraicGeometry.Etale D.over.hom] {W : T.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) (U₀ : T.Opens) (heff : (D.baseDatum U₀).IsEtaleEffective) :
     ((D.changeDatum hW.fromSpec).changeDatum
-      (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).ι).IsEtaleEffective := by
-  set k : (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).toScheme ⟶ T :=
+      (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).ι).IsEtaleEffective := by
+  set k : (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).toScheme ⟶ T :=
     (hW.fromSpec ⁻¹ᵁ U₀).ι ≫ hW.fromSpec with hk
   have hle : k.opensRange ≤ U₀ := by
     rintro x ⟨y, rfl⟩
     exact y.property
-  set j : (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).toScheme ⟶ U₀.toScheme :=
+  set j : (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).toScheme ⟶ U₀.toScheme :=
     k.isoOpensRange.hom ≫ T.homOfLE hle with hjdef
   have hj : j ≫ U₀.ι = k := by
-    rw [hjdef, Category.assoc, Scheme.homOfLE_ι, Scheme.Hom.isoOpensRange_hom_ι]
+    rw [hjdef, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
   have hle₂ : U₀.ι ''ᵁ j.opensRange ≤ U₀ :=
     (U₀.ι.image_le_opensRange _).trans_eq U₀.opensRange_ι
   have hrestrict :
@@ -145,10 +147,10 @@ covering this uses; here its three constituent properties are produced directly,
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_of_isEtaleEffective_changeDatum_coprod_desc`
 takes them as instances rather than taking membership in the fpqc precoverage. -/
 theorem isEtaleEffective_baseDatum_of_isEtaleEffective_changeDatum_specMap_henselization
-    {T X : Scheme.{u}} {g : X ⟶ T} [Surjective g] [IsIntegralHom g] (D : DescentDatum g)
-    [Etale D.over.hom] (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom)
-    {W : T.Opens} (hW : IsAffineOpen W) (U₀ : T.Opens) (I : Ideal Γ(T, W)) (hIfg : I.FG)
-    (hU : ((hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens) : Set (Spec Γ(T, W))) =
+    {T X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ T} [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.IsIntegralHom g] (D : DescentDatum g)
+    [AlgebraicGeometry.Etale D.over.hom] (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom)
+    {W : T.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (U₀ : T.Opens) (I : Ideal Γ(T, W)) (hIfg : I.FG)
+    (hU : ((hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W))) =
       (PrimeSpectrum.zeroLocus (I : Set Γ(T, W)))ᶜ)
     (Ah : Type u) [CommRing Ah] [Algebra Γ(T, W) Ah]
     (hh : HenselianPair Ah (I.map (algebraMap Γ(T, W) Ah)))
@@ -157,25 +159,25 @@ theorem isEtaleEffective_baseDatum_of_isEtaleEffective_changeDatum_specMap_hense
         ∃! r : Ah →+* B, r.comp (algebraMap Γ(T, W) Ah) = q ∧
           I.map (algebraMap Γ(T, W) Ah) ≤ J.comap r)
     (heff : (D.baseDatum U₀).IsEtaleEffective)
-    (hhens : (D.changeDatum (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)) ≫
+    (hhens : (D.changeDatum (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)) ≫
       hW.fromSpec)).IsEtaleEffective) :
     (D.baseDatum W).IsEtaleEffective := by
   have hpair := flat_henselization_and_bijective_quotientMap Γ(T, W) I Ah hh hι
-  have _ : Flat (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah))) :=
+  have _ : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah))) :=
     flat_specMap_algebraMap_henselization Γ(T, W) I Ah hh hι
-  have hcpt : IsCompact ((hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens) : Set (Spec Γ(T, W))) := by
+  have hcpt : IsCompact ((hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W))) := by
     rw [hU]
     exact (PrimeSpectrum.isCompact_isOpen_iff_ideal.mpr ⟨I, hIfg, rfl⟩).1
-  have _ : CompactSpace (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).toScheme :=
+  have _ : CompactSpace (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).toScheme :=
     isCompact_iff_compactSpace.mp hcpt
-  have _ : Surjective (coprod.desc (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)))
-      (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).ι) :=
+  have _ : AlgebraicGeometry.Surjective (coprod.desc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)))
+      (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).ι) :=
     surjective_coprod_desc_specMap _ I
       (bijective_quotientMap_congr (algebraMap Γ(T, W) Ah) (pow_one I) (hpair.2 1)) _ hU
   have hchart : (D.changeDatum hW.fromSpec).IsEtaleEffective :=
     isEtaleEffective_of_isEtaleEffective_changeDatum_coprod_desc _
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)))
-      (hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens).ι (D.changeDatum hW.fromSpec)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, W) Ah)))
+      (hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens).ι (D.changeDatum hW.fromSpec)
       (D.quasiCompact_changeDatum_over_hom hW.fromSpec hqc)
       (D.isSeparated_changeDatum_over_hom hW.fromSpec hsep)
       ((isEtaleEffective_changeDatum_comp_iff D).mpr hhens)
@@ -208,11 +210,11 @@ scheme, `AlgebraicGeometry.exists_isRadical_fg_zeroLocus_eq_compl_opens` names t
 `DescentDatum.isEtaleEffective_baseDatum_of_isEtaleEffective_changeDatum_specMap_henselization`
 assembles effectivity over the shrunk chart, which contains `ξ`. -/
 theorem exists_isEtaleEffective_baseDatum_of_henselianCase
-    (Hhens : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-        IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : IsAffineOpen W')
+    (Hhens : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+        AlgebraicGeometry.IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : AlgebraicGeometry.IsAffineOpen W')
           (I : Ideal Γ(T, W')), I.IsRadical → I.FG →
-            ((hW'.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W')).Opens) : Set (Spec Γ(T, W'))) =
+            ((hW'.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W')).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W'))) =
                 (PrimeSpectrum.zeroLocus (I : Set Γ(T, W')))ᶜ →
               ∀ (Ah : Type u) (_ : CommRing Ah) (_ : Algebra Γ(T, W') Ah),
                 HenselianPair Ah (I.map (algebraMap Γ(T, W') Ah)) →
@@ -223,13 +225,13 @@ theorem exists_isEtaleEffective_baseDatum_of_henselianCase
                     ∀ Q : (D.changeDatum (reducedInducedInclusion
                         ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
                         (isLocallyClosed_inter_compl W' U₀))).Descended,
-                      Etale Q.base.hom → IsFinite Q.base.hom →
-                        (D.changeDatum (Spec.map (CommRingCat.ofHom
+                      AlgebraicGeometry.Etale Q.base.hom → AlgebraicGeometry.IsFinite Q.base.hom →
+                        (D.changeDatum (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
                           (algebraMap Γ(T, W') Ah)) ≫ hW'.fromSpec)).IsEtaleEffective)
-    (T Y : Scheme.{u}) (g : Y ⟶ T) (hT : IsAffine T) (hTN : IsNoetherian T) (hg : IsFinite g)
-    (hgs : Surjective g) (D : DescentDatum g) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom) (U₀ W : T.Opens) (ξ : T)
-    (heff : (D.baseDatum U₀).IsEtaleEffective) (_hWaff : IsAffineOpen W) (hξW : ξ ∈ W)
+    (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T) (hT : AlgebraicGeometry.IsAffine T) (hTN : AlgebraicGeometry.IsNoetherian T) (hg : AlgebraicGeometry.IsFinite g)
+    (hgs : AlgebraicGeometry.Surjective g) (D : DescentDatum g) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom) (U₀ W : T.Opens) (ξ : T)
+    (heff : (D.baseDatum U₀).IsEtaleEffective) (_hWaff : AlgebraicGeometry.IsAffineOpen W) (hξW : ξ ∈ W)
     (hξU₀ : ξ ∉ U₀) (hirr : IsIrreducible ((W : Set T) ∩ (U₀ : Set T)ᶜ))
     (hclos : (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ}) :
     ∃ V : T.Opens, ξ ∈ V ∧ (D.baseDatum V).IsEtaleEffective := by
@@ -237,12 +239,12 @@ theorem exists_isEtaleEffective_baseDatum_of_henselianCase
   have := hg
   have := hgs
   have := hTN
-  have _ : IsIntegralHom g := inferInstance
+  have _ : AlgebraicGeometry.IsIntegralHom g := inferInstance
   obtain ⟨W', -, hξW', hW'aff, Q, hQe, hQf⟩ :=
     exists_isAffineOpen_descended_isFinite_etale_reducedInducedInclusion g D hqc hsep U₀ W ξ
       hξW hξU₀ hirr hclos
   have _ : IsNoetherianRing Γ(T, W') :=
-    IsLocallyNoetherian.component_noetherian ⟨W', hW'aff⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W', hW'aff⟩
   obtain ⟨I, hIrad, hIfg, -, hU⟩ :=
     exists_isRadical_fg_zeroLocus_eq_compl_opens (A := Γ(T, W')) (hW'aff.fromSpec ⁻¹ᵁ U₀)
   obtain ⟨Ah, instAh, ι, hh, hun⟩ := exists_henselization.{u, u} Γ(T, W') I
@@ -262,11 +264,11 @@ an equivalence as soon as it holds.
 
 No Stacks tag is claimed, the statement being conditional. -/
 theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_henselianCase
-    (Hhens : ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-      Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-        IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : IsAffineOpen W')
+    (Hhens : ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+      AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+        AlgebraicGeometry.IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : AlgebraicGeometry.IsAffineOpen W')
           (I : Ideal Γ(T, W')), I.IsRadical → I.FG →
-            ((hW'.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W')).Opens) : Set (Spec Γ(T, W'))) =
+            ((hW'.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W')).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W'))) =
                 (PrimeSpectrum.zeroLocus (I : Set Γ(T, W')))ᶜ →
               ∀ (Ah : Type u) (_ : CommRing Ah) (_ : Algebra Γ(T, W') Ah),
                 HenselianPair Ah (I.map (algebraMap Γ(T, W') Ah)) →
@@ -277,10 +279,10 @@ theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_henselianCase
                     ∀ Q : (D.changeDatum (reducedInducedInclusion
                         ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
                         (isLocallyClosed_inter_compl W' U₀))).Descended,
-                      Etale Q.base.hom → IsFinite Q.base.hom →
-                        (D.changeDatum (Spec.map (CommRingCat.ofHom
+                      AlgebraicGeometry.Etale Q.base.hom → AlgebraicGeometry.IsFinite Q.base.hom →
+                        (D.changeDatum (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
                           (algebraMap Γ(T, W') Ah)) ≫ hW'.fromSpec)).IsEtaleEffective)
-    {S X : Scheme.{u}} (f : X ⟶ S) [Surjective f] [IsIntegralHom f] :
+    {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] :
     (quasiCompactSeparatedEtaleDescentFunctor f).IsEquivalence :=
   isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
     (exists_isEtaleEffective_baseDatum_not_le_of_affineChart
@@ -309,11 +311,11 @@ Without it the statement is still true — Tag 0BTP is a theorem, so every quasi
 `AlgebraicGeometry.exists_isEtaleEffective_baseDatum_not_le_of_affineChart` is exactly what
 produces `U'`, and the henselian case is a step inside that induction. -/
 def IsHenselianCase : Prop :=
-  ∀ (T Y : Scheme.{u}) (g : Y ⟶ T), IsAffine T → IsNoetherian T → IsFinite g →
-    Surjective g → ∀ (D : DescentDatum g) (_ : Etale D.over.hom), QuasiCompact D.over.hom →
-      IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : IsAffineOpen W')
+  ∀ (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T), AlgebraicGeometry.IsAffine T → AlgebraicGeometry.IsNoetherian T → AlgebraicGeometry.IsFinite g →
+    AlgebraicGeometry.Surjective g → ∀ (D : DescentDatum g) (_ : AlgebraicGeometry.Etale D.over.hom), AlgebraicGeometry.QuasiCompact D.over.hom →
+      AlgebraicGeometry.IsSeparated D.over.hom → ∀ (U₀ W' : T.Opens) (hW' : AlgebraicGeometry.IsAffineOpen W')
         (I : Ideal Γ(T, W')), I.IsRadical → I.FG →
-          ((hW'.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W')).Opens) : Set (Spec Γ(T, W'))) =
+          ((hW'.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W')).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W'))) =
               (PrimeSpectrum.zeroLocus (I : Set Γ(T, W')))ᶜ →
             ∀ (Ah : Type u) (_ : CommRing Ah) (_ : Algebra Γ(T, W') Ah),
               HenselianPair Ah (I.map (algebraMap Γ(T, W') Ah)) →
@@ -324,9 +326,9 @@ def IsHenselianCase : Prop :=
                   ∀ Q : (D.changeDatum (reducedInducedInclusion
                       ((W' : Set T) ∩ (U₀ : Set T)ᶜ)
                       (isLocallyClosed_inter_compl W' U₀))).Descended,
-                    Etale Q.base.hom → IsFinite Q.base.hom →
+                    AlgebraicGeometry.Etale Q.base.hom → AlgebraicGeometry.IsFinite Q.base.hom →
                       (D.baseDatum U₀).IsEtaleEffective →
-                        (D.changeDatum (Spec.map (CommRingCat.ofHom
+                        (D.changeDatum (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
                           (algebraMap Γ(T, W') Ah)) ≫ hW'.fromSpec)).IsEtaleEffective
 
 /-- **The affine chart step of [Stacks, Tag
@@ -335,10 +337,10 @@ it.** This is `AlgebraicGeometry.exists_isEtaleEffective_baseDatum_of_henselianC
 `AlgebraicGeometry.IsHenselianCase` in place of its hypothesis: the induction step has
 effectivity over `U₀` in hand, so it can pass it on. -/
 theorem exists_isEtaleEffective_baseDatum_of_isHenselianCase (Hhens : IsHenselianCase.{u})
-    (T Y : Scheme.{u}) (g : Y ⟶ T) (hT : IsAffine T) (hTN : IsNoetherian T) (hg : IsFinite g)
-    (hgs : Surjective g) (D : DescentDatum g) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom) (U₀ W : T.Opens) (ξ : T)
-    (heff : (D.baseDatum U₀).IsEtaleEffective) (_hWaff : IsAffineOpen W) (hξW : ξ ∈ W)
+    (T Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ T) (hT : AlgebraicGeometry.IsAffine T) (hTN : AlgebraicGeometry.IsNoetherian T) (hg : AlgebraicGeometry.IsFinite g)
+    (hgs : AlgebraicGeometry.Surjective g) (D : DescentDatum g) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom) (U₀ W : T.Opens) (ξ : T)
+    (heff : (D.baseDatum U₀).IsEtaleEffective) (_hWaff : AlgebraicGeometry.IsAffineOpen W) (hξW : ξ ∈ W)
     (hξU₀ : ξ ∉ U₀) (hirr : IsIrreducible ((W : Set T) ∩ (U₀ : Set T)ᶜ))
     (hclos : (W : Set T) ∩ (U₀ : Set T)ᶜ ⊆ closure {ξ}) :
     ∃ V : T.Opens, ξ ∈ V ∧ (D.baseDatum V).IsEtaleEffective := by
@@ -346,12 +348,12 @@ theorem exists_isEtaleEffective_baseDatum_of_isHenselianCase (Hhens : IsHenselia
   have := hg
   have := hgs
   have := hTN
-  have _ : IsIntegralHom g := inferInstance
+  have _ : AlgebraicGeometry.IsIntegralHom g := inferInstance
   obtain ⟨W', -, hξW', hW'aff, Q, hQe, hQf⟩ :=
     exists_isAffineOpen_descended_isFinite_etale_reducedInducedInclusion g D hqc hsep U₀ W ξ
       hξW hξU₀ hirr hclos
   have _ : IsNoetherianRing Γ(T, W') :=
-    IsLocallyNoetherian.component_noetherian ⟨W', hW'aff⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W', hW'aff⟩
   obtain ⟨I, hIrad, hIfg, -, hU⟩ :=
     exists_isRadical_fg_zeroLocus_eq_compl_opens (A := Γ(T, W')) (hW'aff.fromSpec ⁻¹ᵁ U₀)
   obtain ⟨Ah, instAh, ι, hh, hun⟩ := exists_henselization.{u, u} Γ(T, W') I
@@ -369,8 +371,8 @@ the source states it.** The descent functor is an equivalence as soon as
 `AlgebraicGeometry.isHenselianCase`, and the unconditional statement is
 `AlgebraicGeometry.isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_isIntegralHom`. -/
 theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_isHenselianCase
-    (Hhens : IsHenselianCase.{u}) {S X : Scheme.{u}} (f : X ⟶ S) [Surjective f]
-    [IsIntegralHom f] :
+    (Hhens : IsHenselianCase.{u}) {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.IsIntegralHom f] :
     (quasiCompactSeparatedEtaleDescentFunctor f).IsEquivalence :=
   isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_exists_not_le
     (exists_isEtaleEffective_baseDatum_not_le_of_affineChart
@@ -379,3 +381,4 @@ theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_isHenselianCas
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -78,13 +78,15 @@ the site, and the image subfunctors of the resulting open immersions as the two 
 * [Stacks Project, Tag 03K6](https://stacks.math.columbia.edu/tag/03K6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Topological preliminaries -/
 
@@ -104,17 +106,17 @@ private theorem bijOn_genericPoints_of_isOpenEmbedding_of_denseRange
     (hi : Topology.IsOpenEmbedding i) (hd : DenseRange i)
     (hfin : (irreducibleComponents β).Finite) :
     Set.BijOn i (genericPoints α) (genericPoints β) := by
-  refine Set.BijOn.mk (fun x hx => hi.mem_genericPoints hx) hi.injective.injOn fun y hy => ?_
+  refine Set.BijOn.mk (fun x hx => (Topology.IsOpenEmbedding.mem_genericPoints hi hx)) hi.injective.injOn fun y hy => ?_
   obtain ⟨x, rfl⟩ := mem_of_mem_genericPoints_of_dense hi.isOpen_range hd hfin hy
-  exact ⟨x, hi.mem_genericPoints_of_image hy, rfl⟩
+  exact ⟨x, (Topology.IsOpenEmbedding.mem_genericPoints_of_image hi hy), rfl⟩
 
 /-- A homeomorphism bijects the generic points of the irreducible components of its source onto
 those of its target. -/
 private theorem bijOn_genericPoints_homeomorph {α β : Type*} [TopologicalSpace α]
     [TopologicalSpace β] (e : α ≃ₜ β) :
     Set.BijOn e (genericPoints α) (genericPoints β) :=
-  Set.BijOn.mk (fun _ hx => e.mem_genericPoints hx) e.injective.injOn fun y hy =>
-    ⟨e.symm y, (e.mem_genericPoints_iff (e.symm y)).1 (by rwa [e.apply_symm_apply]),
+  Set.BijOn.mk (fun _ hx => (Homeomorph.mem_genericPoints e hx)) e.injective.injOn fun y hy =>
+    ⟨e.symm y, ((Homeomorph.mem_genericPoints_iff e (e.symm y))).1 (by rwa [e.apply_symm_apply]),
       e.apply_symm_apply y⟩
 
 /-- The image of a dense subset under a continuous map with dense range is dense. -/
@@ -128,7 +130,7 @@ private theorem dense_image_of_denseRange {α β : Type*} [TopologicalSpace α]
 
 /-! ### Point sets of charts -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -168,7 +170,7 @@ private theorem range_pointsMap_preimage
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, Subfunctor.fromPreimage_ι]
   · rintro x ⟨w, hw⟩
     obtain ⟨z, -, hz⟩ :=
-      exists_points_of_isPullback B S hS (Subfunctor.isPullback_preimage p V) w x hw
+      exists_points_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage p V) w x hw
     exact ⟨z, hz⟩
 
 /-- Composing an open immersion of presheaves with the yoneda image of a morphism of the site
@@ -265,7 +267,7 @@ private theorem bijOn_genericPoints_pointsMap_of_charts
     rw [pointsMap_comp, pointsMap_comp] at h
     exact congrFun h α
   refine Set.BijOn.mk (fun α hα => ?_) (fun α hα α' hα' h => ?_) fun γ hγ => ?_
-  · refine hembv.mem_genericPoints_of_image ?_
+  · refine (Topology.IsOpenEmbedding.mem_genericPoints_of_image hembv) ?_
     rw [hsq α]
     exact hbijf.mapsTo (hbiju.mapsTo hα)
   · refine hembu.injective (hbijf.injOn (hbiju.mapsTo hα) (hbiju.mapsTo hα') ?_)
@@ -273,7 +275,7 @@ private theorem bijOn_genericPoints_pointsMap_of_charts
   · obtain ⟨ξ, hξ, hξc⟩ := hbijf.surjOn (hbijv.mapsTo hγ)
     obtain ⟨α, rfl⟩ : ξ ∈ Set.range (pointsMap B S hS (yoneda.obj A) u) :=
       mem_of_mem_genericPoints_of_dense hembu.isOpen_range hudense hfiniteX hξ
-    refine ⟨α, hembu.mem_genericPoints_of_image hξ, hembv.injective ?_⟩
+    refine ⟨α, (Topology.IsOpenEmbedding.mem_genericPoints_of_image hembu hξ), hembv.injective ?_⟩
     rw [hsq α]
     exact hξc
 
@@ -334,7 +336,7 @@ private theorem isIso_stalkMap_toScheme_map_of_charts
     rw [schemePointsHomeomorph_apply, hαa]
     exact ha
   let x := pointsMap B S hS (yoneda.obj A) u α
-  have hx : x ∈ genericPoints (points B S hS X) := hembu.mem_genericPoints hαgen
+  have hx : x ∈ genericPoints (points B S hS X) := (Topology.IsOpenEmbedding.mem_genericPoints hembu hαgen)
   have hy : pointsMap B S hS X f x ∈ genericPoints (points B S hS Y) :=
     (hbir.bijOn B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY).mapsTo hx
   let c : GenericChart B S hS x :=
@@ -385,7 +387,7 @@ private theorem isBirational_toScheme_map_of_charts
     (hudense : DenseRange (pointsMap B S hS (yoneda.obj A) u))
     (hvdense : DenseRange (pointsMap B S hS (yoneda.obj C) v))
     {g : A ⟶ C} (hcomm : yoneda.map g ≫ v = u ≫ f) :
-    _root_.AlgebraicGeometry.IsBirational ((BigFppfOver.toScheme B S hS).map g) :=
+    AlgebraicGeometry.IsBirational ((BigFppfOver.toScheme B S hS).map g) :=
   ⟨bijOn_genericPoints_toScheme_map_of_charts B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY
       hbir hu hv hudense hvdense hcomm,
     fun a ha => isIso_stalkMap_toScheme_map_of_charts B S hS hX hY hdecentX hdecentY
@@ -414,7 +416,7 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
     (hbir : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
     (hfin : (IsLocallyOfFiniteType B S hS f ∧
         HasEtaleLocalProperty B S hS Y
-          (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) ∨
+          (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z)) ∨
       IsLocallyOfFinitePresentation B S hS f) :
     ∃ (U : Subfunctor X) (V : Subfunctor Y) (ψ : U.toFunctor ⟶ V.toFunctor),
       IsOpenSubspace B S hS U ∧ IsOpenSubspace B S hS V ∧
@@ -505,7 +507,7 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
       _ = u ≫ f := by rw [Subfunctor.toRange_ι]
   -- The underlying morphism of schemes is birational between schemes with finitely many
   -- irreducible components.
-  have hbirq : _root_.AlgebraicGeometry.IsBirational (T.map g) :=
+  have hbirq : AlgebraicGeometry.IsBirational (T.map g) :=
     isBirational_toScheme_map_of_charts B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY
       hbir hu hv hudense hvdense hcomm
   have hfinA := finite_irreducibleComponents_of_isOpenImmersion B S hS hu hfiniteX
@@ -514,10 +516,10 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
   have _ : Finite (irreducibleComponents (T.obj C)) := hfinC.to_subtype
   -- The finiteness hypothesis transfers to the morphism of charts.
   have hetaleu : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf u :=
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf u :=
     presheaf_etale_of_isOpenImmersion B S hS hu
   have hetalev : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf v :=
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf v :=
     presheaf_etale_of_isOpenImmersion B S hS hv
   have hfinq : (_root_.AlgebraicGeometry.LocallyOfFiniteType (T.map g) ∧
       _root_.AlgebraicGeometry.IsReduced (T.obj C)) ∨
@@ -525,11 +527,11 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
     rcases hfin with ⟨hft, hred⟩ | hfp
     · exact Or.inl ⟨hft A C u v g hetaleu hetalev hcomm,
         (exists_atlas_iff_forall_etale B S hS Y
-          (fun Z : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hY).mp hred C v hetalev⟩
+          (fun Z : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced Z) hY).mp hred C v hetalev⟩
     · exact Or.inr (hfp A C u v g hetaleu hetalev hcomm)
   -- Stacks 0BAC on the morphism of charts.
   obtain ⟨U', V', hU'V', hU'dense, hV'dense, hisoRes⟩ :=
-    _root_.AlgebraicGeometry.exists_dense_opens_isIso_resLE_of_isBirational (T.map g) hbirq hfinq
+    exists_dense_opens_isIso_resLE_of_isBirational (T.map g) hbirq hfinq
   obtain ⟨A', iA, hiAOI, hiArange, -⟩ := exists_restrict_bigFppfOver A U'
   obtain ⟨C', iC, hiCOI, hiCrange, hiCuniv⟩ := exists_restrict_bigFppfOver C V'
   have _ : _root_.AlgebraicGeometry.IsOpenImmersion (T.map iA) := hiAOI
@@ -559,7 +561,7 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
   have hfac : T.map g' ≫ b.hom = a.hom ≫ (T.map g).resLE V' U' hU'V' := by
     refine (cancel_mono V'.ι).1 ?_
     rw [Category.assoc, hbfac, ← T.map_comp, hg', T.map_comp, ← hafac, Category.assoc,
-      Category.assoc, Scheme.Hom.resLE_comp_ι]
+      Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   have _ : IsIso ((T.map g).resLE V' U' hU'V') := hisoRes
   have _ : IsIso (T.map g' ≫ b.hom) := by rw [hfac]; infer_instance
   have _ : IsIso (T.map g') := IsIso.of_isIso_comp_right (T.map g') b.hom
@@ -621,3 +623,4 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

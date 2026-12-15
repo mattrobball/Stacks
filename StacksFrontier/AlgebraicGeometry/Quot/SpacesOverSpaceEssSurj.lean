@@ -37,19 +37,21 @@ smooth topology, which is coarser than the fpqc one.
 * [Stacks Project, Tag 0E93](https://stacks.math.columbia.edu/tag/0E93)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.SpacesOverSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor
   AlgebraicSpaces.fiberProduct schemeSpace Functor.toPseudofunctor'
-  pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat MorphismProperty
+  pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat MorphismProperty
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P : MorphismProperty (AlgebraicSpaces B S hS)} {T : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -260,3 +262,4 @@ end EssSurj
 end AlgebraicGeometry.SpacesOverSpace
 
 end
+end Stacks

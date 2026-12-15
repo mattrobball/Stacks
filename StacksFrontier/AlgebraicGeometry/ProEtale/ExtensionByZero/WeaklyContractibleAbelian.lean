@@ -52,13 +52,15 @@ sheaves of sets of the set-valued statements are correspondingly in `Type (u + 1
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineIndEtaleProetale
 
@@ -88,7 +90,7 @@ theorem wEqualsLocallyBijective_addCommGrp :
 /-- **Stacks 098X for abelian sheaves.** Restriction from the small pro-étale site to the affine
 ind-étale subsite is an equivalence of categories of abelian sheaves. -/
 @[stacks 098X "restriction is an equivalence of topoi, for abelian sheaves"]
-instance isEquivalence_restriction_addCommGrp [IsAffine S.obj] :
+instance isEquivalence_restriction_addCommGrp [AlgebraicGeometry.IsAffine S.obj] :
     ((inclusion B S).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (topology B S) (SmallProetale.topology B S.obj S.property)).IsEquivalence := by
   have _ : (inclusion B S).IsCoverDense (SmallProetale.topology B S.obj S.property) :=
@@ -110,7 +112,7 @@ instance isEquivalence_restriction_addCommGrp [IsAffine S.obj] :
 /-- An abelian sheaf on the affine ind-étale site turns a finite coproduct of the site, of index
 set below the covering bound, into a product: its underlying presheaf of sets does, and the
 forgetful functor reflects limits. -/
-theorem sheaf_preservesProduct_addCommGrp [IsAffine S.obj]
+theorem sheaf_preservesProduct_addCommGrp [AlgebraicGeometry.IsAffine S.obj]
     (F : Sheaf (topology B S) AddCommGrpCat.{u + 1})
     {I : Type (u + 1)} [Finite I] (A : I → AffineIndEtaleProetale B S)
     (hI : Cardinal.mk I ≤ B.coveringBound) :
@@ -130,8 +132,8 @@ sections.
 A morphism of abelian groups is invertible as soon as it is bijective, and the underlying map of
 the unit of sheafification is locally bijective with sheaf target, so the statement for sheaves
 of sets applies to it. -/
-theorem isIso_toSheafify_app_addCommGrp [IsAffine S.obj]
-    (V : AffineIndEtaleProetale B S) (hV : (topology B S).IsWeaklyContractible V)
+theorem isIso_toSheafify_app_addCommGrp [AlgebraicGeometry.IsAffine S.obj]
+    (V : AffineIndEtaleProetale B S) (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S) V))
     (P : (AffineIndEtaleProetale B S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
     (hP : ∀ {I : Type (u + 1)} [Finite I] (A : I → AffineIndEtaleProetale B S),
       Cardinal.mk I ≤ B.coveringBound →
@@ -154,14 +156,14 @@ end AffineIndEtaleProetale
 section
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsAffine Z.obj] [IsAffine X.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- At a weakly contractible object of the affine ind-étale site of `Z`, the sheafification in
 the description of inverse image of abelian sheaves is invisible: sections of the sheafified
 restriction at `V` are sections of the original sheaf at the lift of `V`, naturally in the
 sheaf. -/
 def affineIndEtaleSheafificationEvaluationIsoAddCommGrp (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     (sheafToPresheaf (AffineIndEtaleProetale.topology B X) AddCommGrpCat.{u + 1} ⋙
       (Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj (affineIndEtaleLift B i).op ⋙
       presheafToSheaf (AffineIndEtaleProetale.topology B Z) AddCommGrpCat.{u + 1} ⋙
@@ -191,7 +193,7 @@ image of an abelian sheaf is F(v(V)), for the morphism of topoi of a closed imme
 objects of a chosen big pro-etale site"]
 def proetaleInverseImage_sections_iso_affineIndEtaleLiftAddCommGrp
     (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     Functor.sheafPullbackConstruction.sheafPullback (smallProetaleBaseChange B Z X i)
         AddCommGrpCat.{u + 1} (SmallProetale.topology B X.obj X.property)
         (SmallProetale.topology B Z.obj Z.property) ⋙
@@ -220,3 +222,4 @@ end
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

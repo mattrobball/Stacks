@@ -31,15 +31,17 @@ affine objects (Stacks 03DX).  Hence, when `U` is affine:
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS}
   (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
 
@@ -47,7 +49,7 @@ attribute [local instance] objModule
 
 /-- The object of `𝒳` named by a 1-morphism `a : (Sch/U) ⟶ 𝒳`. -/
 abbrev chartObject : 𝒳.val.val.obj :=
-  (CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U))
 
 /-- The sieve of arrows out of objects admitting an arrow to `a(id_U)`. -/
 def chartSieve (y : 𝒳.val.val.obj) : Sieve y where
@@ -65,7 +67,7 @@ theorem chartSieve_mem (hsm : AlgebraicStacks.IsSmooth B S hS a) (hsurj : IsSurj
     (BigFppfOver.associatedTopology_le_fppf B S hS 𝒳.val.val.p .etale y hgen)
   rintro z _ ⟨z', h, k, hk, rfl⟩
   cases hk
-  exact ⟨h ≫ (CatFiberedInGroupoids.homFunctor a.hom).map (Over.mkIdTerminal.from x')⟩
+  exact ⟨h ≫ (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map (Over.mkIdTerminal.from x')⟩
 
 variable {a}
 
@@ -117,7 +119,7 @@ theorem hom_eq_zero_of_chart (hsm : AlgebraicStacks.IsSmooth B S hS a)
     (hsurj : IsSurjective B S hS a)
     (hu : IsAffineOver B S hS (𝒳.val.val.p.obj (chartObject a)))
     {M N : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hM : M.IsQuasicoherentOnSite) (f : M ⟶ N)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (f : M ⟶ N)
     (hf : ∀ m, f.val.app (op (chartObject a)) m = 0) : f = 0 := by
   have key : ∀ (y : 𝒳.val.val.obj) (m : M.val.obj (op y)), f.val.app (op y) m = 0 := by
     intro y m
@@ -139,8 +141,8 @@ locally surjective, and the image over an affine object descends (Stacks 023M), 
 a smaller affine object being spanned by restrictions (Stacks 03DX). -/
 theorem surjective_app_of_epi
     {M N : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (π : M ⟶ N) [Epi π] {y : 𝒳.val.val.obj}
+      𝒳.val.isFiberedInGroupoids .fppf)} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (π : M ⟶ N) [Epi π] {y : 𝒳.val.val.obj}
     (hy : IsAffineOver B S hS (𝒳.val.val.p.obj y)) :
     Function.Surjective (π.val.app (op y)) := by
   let : HasSheafify (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
@@ -171,3 +173,4 @@ theorem surjective_app_of_epi
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

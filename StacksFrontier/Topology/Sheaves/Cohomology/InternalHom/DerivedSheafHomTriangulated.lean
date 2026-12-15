@@ -69,7 +69,7 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -83,10 +83,10 @@ variable (X : RingedSite.{u, u, u})
 functor**, for the commutation datum `AlgebraicGeometry.RingedSite.commShift_derivedSheafHom`
 transported along `AlgebraicGeometry.RingedSite.derivedTensorHomAdjunction`: it is the right
 adjoint of the triangulated functor `- ⊗^L_O B`, compatibly with the shifts. -/
-instance isTriangulated_derivedSheafHom
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.isTriangulated_derivedSheafHom
     (B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ((derivedSheafHomBifunctor X).obj (op B)).IsTriangulated :=
-  (derivedTensorHomAdjunction X B).isTriangulated_rightAdjoint
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).IsTriangulated :=
+  (Stacks.AlgebraicGeometry.RingedSite.derivedTensorHomAdjunction X B).isTriangulated_rightAdjoint
 
 end AlgebraicGeometry.RingedSite
 
@@ -104,7 +104,7 @@ shift of `D(O_X)ᵒᵖ` being the one of `CategoryTheory.Pretriangulated.Opposit
 `AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShift` on the ringed site of opens. -/
 instance commShift_derivedSheafHom_flip (L : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedSheafHom Rc).flip.obj L).CommShift ℤ :=
-  RingedSite.derivedSheafHomFlipCommShift (ringedSite Rc) L
+  AlgebraicGeometry.RingedSite.derivedSheafHomFlipCommShift (ringedSite Rc) L
 
 /-- **Stacks 08I0, first variable.**  On a ringed space `(X, O_X)`, for every `L` in `D(O_X)` the
 derived internal hom `RSheafHom(-, L) : D(O_X)ᵒᵖ ⥤ D(O_X)` is a triangulated functor: with the
@@ -116,7 +116,7 @@ triangle `RSheafHom(K₃, L) ⟶ RSheafHom(K₂, L) ⟶ RSheafHom(K₁, L) ⟶ R
 @[stacks 08I0 "first variable: `RSheafHom(-, L)` is a triangulated functor `D(O_X)ᵒᵖ ⥤ D(O_X)`"]
 instance isTriangulated_derivedSheafHom_flip (L : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedSheafHom Rc).flip.obj L).IsTriangulated :=
-  RingedSite.derivedSheafHomFlipIsTriangulated (ringedSite Rc) L
+  AlgebraicGeometry.RingedSite.derivedSheafHomFlipIsTriangulated (ringedSite Rc) L
 
 /-- **Stacks 08I0, second variable.**  On a ringed space `(X, O_X)`, for every `K` in `D(O_X)`
 the derived internal hom `RSheafHom(K, -) : D(O_X) ⥤ D(O_X)` is a triangulated functor: with the
@@ -131,7 +131,7 @@ triangulated functor is triangulated. -/
 @[stacks 08I0 "second variable: `RSheafHom(K, -)` is a triangulated functor `D(O_X) ⥤ D(O_X)`"]
 instance isTriangulated_derivedSheafHom (K : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedSheafHom Rc).obj (op K)).IsTriangulated :=
-  RingedSite.isTriangulated_derivedSheafHom (ringedSite Rc) K
+  AlgebraicGeometry.RingedSite.isTriangulated_derivedSheafHom (ringedSite Rc) K
 
 end Stacks.SheafOfModules
 

@@ -162,34 +162,34 @@ variable {S : Scheme.{u}} (A : SheafGradedAlgebra.{u} S)
 graded algebras: the extension of the identity generator `𝒜_1 ⟶ 𝒜_1` along the universal
 property of the symmetric algebra of `𝒜_1`. -/
 def canonicalSymUnitalHom :
-    SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra S (A.piece 1))
+    SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S (A.piece 1))
       A.asGradedAlgebra :=
-  ((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S (A.piece 1)).2 A.asGradedAlgebra
+  ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S (A.piece 1)).2 A.asGradedAlgebra
     (𝟙 (A.piece 1)) (SheafGradedAlgebra.pairwiseCommutes_id A)).choose
 
 /-- The canonical map restricts to the identity on the degree-one piece, and is the only unital
 homomorphism which does. -/
 private theorem canonicalSymUnitalHom_spec :
-    Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymUnitalHom A).app 1 =
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymUnitalHom A).app 1 =
       𝟙 (A.piece 1) ∧
-    ∀ g : SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra S (A.piece 1))
+    ∀ g : SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S (A.piece 1))
       A.asGradedAlgebra,
-      Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ g.app 1 = 𝟙 (A.piece 1) →
+      AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ g.app 1 = 𝟙 (A.piece 1) →
         g = canonicalSymUnitalHom A :=
-  ((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S (A.piece 1)).2 A.asGradedAlgebra
+  ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S (A.piece 1)).2 A.asGradedAlgebra
     (𝟙 (A.piece 1)) (SheafGradedAlgebra.pairwiseCommutes_id A)).choose_spec
 
 /-- The canonical map restricts to the identity on the degree-one piece. -/
 theorem symmetricAlgebraGen_comp_canonicalSymUnitalHom_app_one :
-    Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymUnitalHom A).app 1 =
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymUnitalHom A).app 1 =
       𝟙 (A.piece 1) :=
   (canonicalSymUnitalHom_spec A).1
 
 /-- It is the only unital homomorphism which does. -/
 theorem canonicalSymUnitalHom_unique
-    (g : SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra S (A.piece 1))
+    (g : SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S (A.piece 1))
       A.asGradedAlgebra)
-    (hg : Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ g.app 1 = 𝟙 (A.piece 1)) :
+    (hg : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ g.app 1 = 𝟙 (A.piece 1)) :
     g = canonicalSymUnitalHom A :=
   (canonicalSymUnitalHom_spec A).2 g hg
 
@@ -208,18 +208,18 @@ theorem canonicalSymHom_app (n : ℤ) :
 
 /-- **The canonical map is the identity on the degree-one piece**, which is what pins it down. -/
 theorem symmetricAlgebraGen_comp_canonicalSymHom_app_one :
-    Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymHom A).app 1 =
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ (canonicalSymHom A).app 1 =
       𝟙 (A.piece 1) :=
   symmetricAlgebraGen_comp_canonicalSymUnitalHom_app_one A
 
 /-- **Uniqueness of the canonical map**: a homomorphism of graded algebras out of `Sym(𝒜_1)` which
 is the identity on the degree-one piece is the canonical one. -/
 theorem canonicalSymHom_unique (ψ : SheafGradedAlgebraHom (symAlgebra (A.piece 1)) A)
-    (hψ : Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ ψ.app 1 = 𝟙 (A.piece 1)) :
+    (hψ : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S (A.piece 1) ≫ ψ.app 1 = 𝟙 (A.piece 1)) :
     ψ = canonicalSymHom A :=
   SheafGradedAlgebraHom.ext fun n =>
     congrArg (fun g : SheafOfModules.GradedAlgebra.UnitalHom
-        (Scheme.Modules.symmetricAlgebra S (A.piece 1)) A.asGradedAlgebra => g.app n)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S (A.piece 1)) A.asGradedAlgebra => g.app n)
       (canonicalSymUnitalHom_unique A (SheafGradedAlgebraHom.toUnitalHom ψ) hψ)
 
 end Stacks.Tag01VMRelativeVeryAmple

@@ -122,15 +122,17 @@ implementation notes of
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The two rings of functions on a Zariski open of a chart -/
@@ -256,12 +258,12 @@ with this base change over an affine pair is a separate step, recorded as open i
 implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/ChartModuleRestrictionPullbackIso.lean`. -/
 theorem bijective_liftBaseChange_of_isQuasicoherentOnSite
-    (M : Modules.{u, m} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, m} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {U V : SmallEtale B S hS F} (g : V ⟶ U)
     {O : (chartScheme U).Opens} {O' : (chartScheme V).Opens}
     (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O)
-    (hO : IsAffine (chartScheme ((chartOpens B S hS U).obj O)))
-    (hO' : IsAffine (chartScheme ((chartOpens B S hS V).obj O')))
+    (hO : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS U).obj O)))
+    (hO' : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V).obj O')))
     [Algebra Γ(chartScheme U, O) Γ(chartScheme V, O')]
     [Module Γ(chartScheme U, O)
       (M.val.obj (op ((chartOpens B S hS U).obj O)) : Type m)]
@@ -293,3 +295,4 @@ theorem bijective_liftBaseChange_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

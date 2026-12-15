@@ -37,7 +37,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type r) [CommRing Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : CompactificationOf (Over.mk f)) {Z : Scheme.{u}}
+  (f : X ⟶ Spec (.of k)) [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {Z : Scheme.{u}}
   (i : Z ⟶ X) [IsClosedImmersion i] (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- `RΓ_c(Z_k̄, L)` is perfect if and only if `RΓ_c(X_k̄, i_* L)` is. -/

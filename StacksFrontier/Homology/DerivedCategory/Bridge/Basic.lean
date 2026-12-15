@@ -47,12 +47,13 @@ and `AlgebraicGeometry.Scheme.Modules.hasDerivedCategory`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Functor Limits
+open _root_.CategoryTheory Category Functor Limits
 
 universe u v w z
 
@@ -209,6 +210,7 @@ end StacksDraft.DerivedModel
 /-! ### Sheaves of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open StacksDraft.DerivedModel
 
@@ -239,10 +241,11 @@ end SheafOfModules
 /-! ### Sheaves of modules on a scheme -/
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open StacksDraft.DerivedModel
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The shift functors of the locally small derived category of `𝒪_X`-modules are additive. -/
 instance shiftFunctor_additive_derivedCategory (n : ℤ) :
@@ -271,3 +274,4 @@ def schemeModulesComparisonFunctorIso :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -42,7 +42,7 @@ and a monomorphism, hence universally injective; and it is surjective.
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -55,10 +55,10 @@ The two halves are `Stacks.Etale.isClosedImmersion_diagonal_of_universalHomeomor
 `Stacks.Etale.surjective_diagonal_of_universalHomeomorphism`; this is their conjunction read
 through the characterisation of Stacks Project, Tag 04DF. -/
 theorem universalHomeomorphism_diagonal {S S' : Scheme.{u}} (g : S' ⟶ S)
-    [UniversalHomeomorphism g] : UniversalHomeomorphism (pullback.diagonal g) := by
+    [AlgebraicGeometry.UniversalHomeomorphism g] : AlgebraicGeometry.UniversalHomeomorphism (pullback.diagonal g) := by
   have hci : IsClosedImmersion (pullback.diagonal g) :=
     isClosedImmersion_diagonal_of_universalHomeomorphism g
-  rw [universalHomeomorphism_iff_integral_universallyInjective_surjective]
+  rw [AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective]
   exact ⟨inferInstance, inferInstance, ⟨surjective_diagonal_of_universalHomeomorphism g⟩⟩
 
 end Stacks.Etale

@@ -23,8 +23,8 @@ restriction map of `F` itself from `X` to `Y` is surjective.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -36,9 +36,9 @@ universe u v w
 namespace Stacks.EtaleCohomology
 
 variable {X Y : Scheme.{u}} (i : Y ⟶ X)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- **Restriction is surjective in degree zero when the unit of `i⁻¹ ⊣ i_*` is surjective on
@@ -48,7 +48,7 @@ sections over a final object.** A degree-zero class downstairs is a morphism
 theorem surjective_etaleCohomologyRestrictionMap_zero_of_surjective_unit
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) {T : X.Etale}
     (hT : IsTerminal T)
-    (h : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (h : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Function.Surjective
         (((etaleAbelianInverseImageDirectImageAdj.{u, v} i).unit.app F).hom.app (op T))) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} i F 0) :=
@@ -91,7 +91,7 @@ theorem surjective_etaleCohomologyRestrictionMap_zero_of_surjective_unit
   rw [hif, Iso.inv_hom_id_assoc]
   exact Ext.mk₀_homEquiv₀_apply y
 
-omit [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+omit [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
   HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
 /-- The unit of `j⁻¹ ⊣ j_*` for the restriction along an étale morphism, on sections: it is the
 restriction map of `F` along the counit `j(V ×_X U) ⟶ V` of composition with `j` against base
@@ -99,7 +99,7 @@ change along `j`. -/
 theorem etaleRestrictionAbelianDirectImageAdj_unit_app {U : Scheme.{u}} (j : U ⟶ X) [Etale j]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (V : X.Etale) :
     ((etaleRestrictionAbelianDirectImageAdj.{u, v} j).unit.app F).hom.app (op V) =
-      F.obj.map ((smallEtaleComposeBaseChangeAdj j).counit.app V).op :=
+      F.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app V).op :=
   rfl
 
 /-- **Restriction along an étale morphism is surjective in degree zero as soon as it is on
@@ -108,12 +108,12 @@ on `X_étale`. If the restriction of sections `F(T) → F(j(U ×_X T))` is surje
 `H⁰(X, F) → H⁰(U, j⁻¹F)`. -/
 theorem surjective_etaleCohomologyRestrictionMap_zero_of_etale {U : Scheme.{u}} (j : U ⟶ X)
     [Etale j]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U;
       HasExt.{w} (Sheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) {T : X.Etale}
     (hT : IsTerminal T)
     (h : Function.Surjective (F.obj.map
-      (hT.from ((smallEtaleCompose j).obj ((smallEtaleBaseChange j).obj T))).op)) :
+      (hT.from ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj ((smallEtaleBaseChange j).obj T))).op)) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} j F 0) :=
   by
   refine surjective_etaleCohomologyRestrictionMap_zero_of_surjective_unit j F hT ?_
@@ -136,8 +136,8 @@ theorem surjective_etaleCohomologyRestrictionMap_zero_of_etale {U : Scheme.{u}} 
         ((etaleAbelianDirectImage.{u, v} j).map
           ((etaleAbelianInverseImageRestrictionIso.{u, v} j).inv.app F)).hom.app (op T) := rfl
   rw [hunit, hcomp]
-  have hc : (smallEtaleComposeBaseChangeAdj j).counit.app T =
-      hT.from ((smallEtaleCompose j).obj ((smallEtaleBaseChange j).obj T)) := hT.hom_ext _ _
+  have hc : (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app T =
+      hT.from ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj ((smallEtaleBaseChange j).obj T)) := hT.hom_ext _ _
   intro z
   obtain ⟨y, rfl⟩ := (ConcreteCategory.bijective_of_isIso
     (((etaleAbelianDirectImage.{u, v} j).map

@@ -47,7 +47,7 @@ universe u v
 namespace Stacks.LocalCohomology.CechFormula
 
 open CochainComplex.DerivedTensor
-open Dualizing.Coreflection (isZero_iff_homology)
+open _root_.Stacks.Dualizing.Coreflection (isZero_iff_homology)
 
 variable {A : Type u} [CommRing A] {r : ℕ}
 
@@ -70,10 +70,10 @@ theorem flat_cechRegularComplex_X (f : Fin r → A) (q : ℤ) :
     Module.Flat A ((cechRegularComplex.{u, v} f).X q) := by
   by_cases hq : 0 ≤ q
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = (n : ℤ) := ⟨q.toNat, by omega⟩
-    have : Module.Flat A ((Cech.cechComplex f (regularModule.{u, v} A)).X n) :=
+    have : Module.Flat A ((Root.Cech.cechComplex f (regularModule.{u, v} A)).X n) :=
       cechTerm_flat.{u, v} f n
     exact Module.Flat.of_linearEquiv
-      (HomologicalComplex.extendXIso (Cech.cechComplex f (regularModule.{u, v} A))
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex f (regularModule.{u, v} A))
         ComplexShape.embeddingUpNat (i := n) (i' := (n : ℤ)) (by simp)).toLinearEquiv
   · exact Module.Flat.of_linearEquiv
       (isZero_extendedCechComplex_X f (regularModule.{u, v} A) q
@@ -81,7 +81,7 @@ theorem flat_cechRegularComplex_X (f : Fin r → A) (q : ℤ) :
 
 /-- **The Čech complex of the regular module is K-flat.** It is a complex of flat modules
 concentrated in the degrees `0, …, r`, and a bounded complex of flat modules is K-flat. -/
-theorem cechRegular_isKFlat (f : Fin r → A) : (cechRegularComplex.{u, v} f).KFlat := by
+theorem cechRegular_isKFlat (f : Fin r → A) : (CochainComplex.KFlat (cechRegularComplex.{u, v} f)) := by
   have hbound : (cechRegularComplex.{u, v} f).IsStrictlyLE r := by
     rw [CochainComplex.isStrictlyLE_iff]
     intro q hq
@@ -97,7 +97,7 @@ theorem cechTerm_tensor_isZero (f : Fin r → A) (p : ℕ) (hp : 0 < p)
     (M : ModuleCat.{max u v} A)
     (hM : IsIPowerTorsion A M (Ideal.span (Set.range f))) :
     IsZero (ModuleCat.of A
-      (TensorProduct A (Cech.cechTerm f (ULift.{v} A) p) M)) := by
+      (TensorProduct A (Root.Cech.cechTerm f (ULift.{v} A) p) M)) := by
   classical
   have h (s : {s : Finset (Fin r) // s.card = p}) :
       Subsingleton (TensorProduct A (Cech.cechMod f (ULift.{v} A) s.val) M) := by
@@ -124,8 +124,8 @@ theorem cechTerm_derivedTensor_isZero
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj X)
       (Ideal.span (Set.range f))) (p : ℕ) (hp : 0 < p) (q : ℤ) :
     IsZero ((T.tensor.flip.obj X).obj ((DerivedCategory.singleFunctor _ q).obj
-      (ModuleCat.of A (Cech.cechTerm f (ULift.{v} A) p)))) := by
-  let M := ModuleCat.of A (Cech.cechTerm f (ULift.{v} A) p)
+      (ModuleCat.of A (Root.Cech.cechTerm f (ULift.{v} A) p)))) := by
+  let M := ModuleCat.of A (Root.Cech.cechTerm f (ULift.{v} A) p)
   let F := T.tensor.flip.obj X
   have : Module.Flat A M := cechTerm_flat f p
   have hz : IsZero (F.obj ((DerivedCategory.singleFunctor _ 0).obj M)) := by

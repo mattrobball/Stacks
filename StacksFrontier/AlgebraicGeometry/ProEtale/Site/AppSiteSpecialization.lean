@@ -30,11 +30,13 @@ lift specializes to a point of the closed subscheme it cuts out.
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- **Specialization into the zero locus of an ideal reflecting units.** If every element of a
 commutative ring whose class modulo an ideal `J` is a unit is itself a unit, then every point of
@@ -57,8 +59,8 @@ public theorem exists_specializes_ideal_le {C : Type u} [CommRing C] (J : Ideal 
     exact p.isPrime.ne_top (p.asIdeal.eq_top_of_isUnit_mem hx hux)
   obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ hne
   refine ⟨⟨M, hM.isPrime⟩, ?_, le_trans le_sup_right hle⟩
-  exact (le_iff_specializes p ⟨M, hM.isPrime⟩).mp
-    ((asIdeal_le_asIdeal _ _).mp (le_trans le_sup_left hle))
+  exact (_root_.PrimeSpectrum.le_iff_specializes p ⟨M, hM.isPrime⟩).mp
+    ((_root_.PrimeSpectrum.asIdeal_le_asIdeal _ _).mp (le_trans le_sup_left hle))
 
 end PrimeSpectrum
 
@@ -80,3 +82,4 @@ public theorem indEtaleQuotientLift_exists_specializes (A : Type u) [CommRing A]
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

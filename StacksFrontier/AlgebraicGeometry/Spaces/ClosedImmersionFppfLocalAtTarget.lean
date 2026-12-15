@@ -50,15 +50,17 @@ not carry it as a hypothesis.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0420** at the fppf precoverage: being a closed immersion is local on the base for
 the fppf topology for morphisms of algebraic spaces over `S`, so such a morphism is a closed
@@ -80,3 +82,4 @@ instance isClosedImmersion_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

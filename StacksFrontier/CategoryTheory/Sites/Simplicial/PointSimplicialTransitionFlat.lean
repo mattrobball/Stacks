@@ -18,9 +18,10 @@ constant simplicial site on the point, the morphism of ringed topoi `f_φ` induc
   topoi `f_φ` is flat when `A(φ)` is flat.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -108,3 +109,4 @@ end
 end CategoryTheory.PointSimplicialSite
 
 end
+end Stacks

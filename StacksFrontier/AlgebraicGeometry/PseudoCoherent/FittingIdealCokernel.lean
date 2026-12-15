@@ -96,18 +96,18 @@ The `(p, k)`-th Fitting ideal of the complex — the ideal of minors of `d_p` of
 @[sga "7 VI 4.16" "special case"]
 theorem fittingIdeal_eq_fittingIdeal_cokernel (p k : ℤ) :
     C.fittingIdeal p k =
-      _root_.fittingIdeal (R := R)
+      Stacks.fittingIdeal (R := R)
         (M := (Fin (C.rank (p + 1)) → R) ⧸
           Submodule.span R (Set.range fun j : Fin (C.rank p) => fun i => C.d p i j))
         (C.tailAlternatingRank (p + 1) + k) := by
   have hsize := C.minorSize_eq_sub_tailAlternatingRank_succ p k
   rcases lt_or_ge (C.tailAlternatingRank (p + 1) + k) 0 with hneg | hpos
-  · rw [_root_.fittingIdeal_eq_bot_of_lt_zero hneg, FreeData.fittingIdeal]
+  · rw [fittingIdeal_eq_bot_of_lt_zero hneg, FreeData.fittingIdeal]
     refine minorIdeal_eq_bot_of_card_lt _ _ (Or.inl ?_)
     simp only [Fintype.card_fin]
     omega
   · obtain ⟨jn, hjn⟩ := Int.eq_ofNat_of_zero_le hpos
-    rw [hjn, _root_.fittingIdeal_eq_minorIdeal_of_presentation (C.d p) jn (LinearEquiv.refl _ _),
+    rw [hjn, fittingIdeal_eq_minorIdeal_of_presentation (C.d p) jn (LinearEquiv.refl _ _),
       FreeData.fittingIdeal]
     congr 1
     omega
@@ -122,10 +122,10 @@ universe u
 
 /-- **The ideal of minors read off a bounded-above finite free model is a Fitting ideal of the
 cokernel of the model's differential.** -/
-theorem FreeModel.minorIdeal_matrix_eq_fittingIdeal_cokernel {X : Scheme.{u}}
-    {K : CochainComplex X.Modules ℤ} {V : X.Opens} (M : FreeModel K V) (p k : ℤ) :
-    minorIdeal (M.matrix p) (M.toFreeData.minorSize p k).toNat =
-      _root_.fittingIdeal (R := Γ(X, V))
+theorem _root_.Stacks.AlgebraicGeometry.FreeModel.minorIdeal_matrix_eq_fittingIdeal_cokernel {X : Scheme.{u}}
+    {K : CochainComplex X.Modules ℤ} {V : X.Opens} (M : Stacks.AlgebraicGeometry.FreeModel K V) (p k : ℤ) :
+    Stacks.minorIdeal (M.matrix p) (M.toFreeData.minorSize p k).toNat =
+      Stacks.fittingIdeal (R := Γ(X, V))
         (M := (Fin (M.rank (p + 1)) → Γ(X, V)) ⧸
           Submodule.span Γ(X, V)
             (Set.range fun j : Fin (M.rank p) => fun i => M.matrix p i j))

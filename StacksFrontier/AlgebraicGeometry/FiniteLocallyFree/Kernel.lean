@@ -174,8 +174,8 @@ failure in a proof about finite presentation. -/
 theorem isPseudoCoherent_of_pseudoCoherence {Y : RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u, u} Y)]
     {E : DerivedCategory (StrictlyPerfect.OXMod.{u, u, u} Y)}
-    (h : RingedSpace.PseudoCoherence.IsPseudoCoherent (X := Y) E) :
-    RingedSpace.IsPseudoCoherent E := h
+    (h : AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent (X := Y) E) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent E := h
 
 /-- **A sheaf of modules on a scheme which is perfect in degree zero is of finite presentation.**
 A perfect object of the derived category is pseudo-coherent, hence `(-1)`-pseudo-coherent, and a
@@ -191,9 +191,9 @@ theorem isFinitePresentation_of_isPerfect_singleFunctor (M : X.Modules)
     (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect
       (X := X.toRingedSpace) _ hM)
   have hiff :=
-    RingedSpace.isPseudoCoherentFrom_singleFunctor_zero_neg_one_iff_isFinitePresentation
+    AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_singleFunctor_zero_neg_one_iff_isFinitePresentation
       (X := X.toRingedSpace) M
-  exact hiff.1 (RingedSpace.IsPseudoCoherent.isPseudoCoherentFrom hpc (-1))
+  exact hiff.1 (AlgebraicGeometry.RingedSpace.IsPseudoCoherent.isPseudoCoherentFrom hpc (-1))
 
 /-- **The sub-object of a short exact sequence of `𝒪_X`-modules is perfect in degree zero when
 the other two terms are.**  This is [Stacks, Tag 08CR] for the first vertex of the distinguished

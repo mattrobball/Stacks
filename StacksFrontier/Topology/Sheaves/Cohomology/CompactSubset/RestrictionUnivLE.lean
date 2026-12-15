@@ -83,8 +83,8 @@ tag is not complete until all of them are in the library.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -117,7 +117,7 @@ this is `CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`; the pi
 `s < t`. -/
 theorem isGrothendieckAbelian_sheafOpens (X : TopCat.{s}) [UnivLE.{s, t}] :
     haveI := hasSheafify_opens.{t} X
-    IsGrothendieckAbelian.{t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
+    IsGrothendieckAbelian.{t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
   haveI := hasSheafify_opens.{t} X
   Sheaf.isGrothendieckAbelian_of_essentiallySmall.{t} _ _
 
@@ -129,7 +129,7 @@ the space.** This is the hypothesis every consumer of the mixed-universe derived
 and not an instance there, the fact that it is *inhabited* at mixed universes is what keeps those
 statements from being vacuous. -/
 theorem enoughInjectives_sheafOpens (X : TopCat.{s}) [UnivLE.{s, t}] :
-    EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
+    EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
   haveI := hasSheafify_opens.{t} X
   (isGrothendieckAbelian_sheafOpens.{t} X).enoughInjectives
 
@@ -141,7 +141,7 @@ coefficients rather than one universe up, and it is *not* supplied by
 big. It comes instead from Grothendieck abelianness at the index of the homs. -/
 theorem hasExt_sheafOpens (X : TopCat.{s}) [UnivLE.{s, t}] :
     haveI := hasSheafify_opens.{t} X
-    HasExt.{t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
+    HasExt.{t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
   haveI := hasSheafify_opens.{t} X
   have := isGrothendieckAbelian_sheafOpens.{t} X
   inferInstance
@@ -150,7 +150,7 @@ theorem hasExt_sheafOpens (X : TopCat.{s}) [UnivLE.{s, t}] :
 the space.** -/
 theorem hasInjectiveResolutions_sheafOpens (X : TopCat.{s}) [UnivLE.{s, t}] :
     haveI := hasSheafify_opens.{t} X
-    HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
+    HasInjectiveResolutions (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{t}) :=
   haveI := hasSheafify_opens.{t} X
   have := enoughInjectives_sheafOpens.{t} X
   inferInstance

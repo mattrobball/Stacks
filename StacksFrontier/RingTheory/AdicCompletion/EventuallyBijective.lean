@@ -37,6 +37,7 @@ whenever the `p`-adic filtration of one module is read in two different base rin
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -142,3 +143,4 @@ end Completion
 end Crystalline
 
 end
+end Stacks

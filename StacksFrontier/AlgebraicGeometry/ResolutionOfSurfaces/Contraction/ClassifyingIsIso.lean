@@ -51,9 +51,10 @@ isomorphism criterion [Stacks, Tag 0BFP] needs.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -111,6 +112,7 @@ public theorem IsLocalRing.isDomain_of_isDomain_quotient_span_singleton {R : Typ
   exact NoZeroDivisors.to_isDomain R
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The reduced locus of a Noetherian ring is open.** If the localization of a Noetherian ring
 `A` at a prime `𝔭` is reduced, there is `s ∉ 𝔭` such that the localization at every prime not
@@ -157,12 +159,12 @@ public theorem exists_notMem_forall_isReduced_localization {A : Type u} [CommRin
 
 /-- **The points of a locally Noetherian scheme with reduced local ring form an open set.** -/
 @[ega "I 6.1.13"]
-public theorem exists_mem_forall_isReduced_stalk {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X)
+public theorem exists_mem_forall_isReduced_stalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (hx : _root_.IsReduced (X.presheaf.stalk x)) :
     ∃ U : X.Opens, x ∈ U ∧ ∀ z ∈ U, _root_.IsReduced (X.presheaf.stalk z) := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
+  have : IsNoetherianRing Γ(X, V) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let := X.presheaf.algebra_section_stalk ⟨x, hxV⟩
   have := hV.isLocalization_stalk ⟨x, hxV⟩
   obtain ⟨s, hs, hred⟩ := exists_notMem_forall_isReduced_localization
@@ -178,11 +180,11 @@ public theorem exists_mem_forall_isReduced_stalk {X : Scheme.{u}} [IsLocallyNoet
 curve is an effective Cartier divisor and `X` is locally Noetherian. The ideal of the curve is
 generated at `x` by a nonzerodivisor `t` of the maximal ideal, and `𝒪_{X,x}/t` is the local ring
 of the integral scheme `𝐏¹_k`. -/
-public theorem isDomain_stalk_of_iso_projectiveLineProj {X : Scheme.{u}} [IsLocallyNoetherian X]
+public theorem isDomain_stalk_of_iso_projectiveLineProj {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (D : X.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (x : X) (hx : x ∈ (D.support : Set X)) :
     IsDomain (X.presheaf.stalk x) := by
-  have : IsIntegral D.subscheme := isIntegral_subscheme_of_iso_projectiveLineProj D k e
+  have : AlgebraicGeometry.IsIntegral D.subscheme := isIntegral_subscheme_of_iso_projectiveLineProj D k e
   obtain ⟨t, ht, hspan⟩ :=
     Stacks.Divisors.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor D hD x
   have htm : t ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
@@ -202,13 +204,13 @@ public theorem isDomain_stalk_of_iso_projectiveLineProj {X : Scheme.{u}} [IsLoca
 
 /-- The open subscheme on which all local rings of `X` are reduced is a reduced scheme, as is
 any open contained in it. -/
-public theorem isReduced_of_forall_isReduced_stalk {X : Scheme.{u}} (U : X.Opens)
-    (h : ∀ z ∈ U, _root_.IsReduced (X.presheaf.stalk z)) : IsReduced U.toScheme := by
+public theorem isReduced_of_forall_isReduced_stalk {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (h : ∀ z ∈ U, _root_.IsReduced (X.presheaf.stalk z)) : AlgebraicGeometry.IsReduced U.toScheme := by
   have : ∀ z : U.toScheme, _root_.IsReduced (U.toScheme.presheaf.stalk z) := fun z ↦ by
     have : _root_.IsReduced (X.presheaf.stalk (U.ι z)) := h z.val z.property
     let φ := (asIso (U.ι.stalkMap z)).commRingCatIsoToRingEquiv.symm
     exact isReduced_of_injective φ.toRingHom φ.injective
-  exact isReduced_of_isReduced_stalk _
+  exact AlgebraicGeometry.isReduced_of_isReduced_stalk _
 
 /-- **The classifying morphism to the blowup is an isomorphism** (the last step of
 [Stacks, Tag 0C2L]). In the Stein case, with `X` Noetherian, `𝒪_{Y,y}` regular of dimension two
@@ -218,38 +220,38 @@ and the scheme-theoretic fibre over `y` equal to the curve, the morphism `g : X 
 Against `AlgebraicGeometry.isIso_blowUpClassifying_of_steinSetup_of_isReduced`, reducedness of
 `X` and quasi-finiteness of `g` over the exceptional curve are no longer assumed; see the module
 docstring. -/
-public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : Scheme.{u}}
-    [IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y)
+public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
+    (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y))
     (hy : IsClosed ({y} : Set Y))
     (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
     (hdim : ringKrullDim (Y.presheaf.stalk y) = 2)
-    (hfibre : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
+    (hfibre : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).comap f)
     (g : X ⟶ AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)))
     (hg : g ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) = f) :
     IsIso g := by
   have := hsetup.isNoetherian
   have := hsetup.isProper
   have := hsetup.isIso_c
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
-    (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq
+    ((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hsetup.base_eq
   have hbir : IsBirational g := isBirational_blowUpClassifying_of_isIso_c hE f y hy hsupp
     hsetup.quasiFinite_of_notMem hfibre g hg
   have hqfE := exists_quasiFiniteAt_blowUpClassifying_of_steinSetup e f y hsetup hy hdim g hg
-  have : IsNoetherian (AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
     Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
-  have : IsSeparated (AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
+  have : AlgebraicGeometry.IsSeparated (AlgebraicGeometry.blowUpToBase
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) :=
     Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
-  have : IsProper (g ≫ AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) := hg ▸ inferInstance
-  have : IsProper g := .of_comp g (AlgebraicGeometry.blowUpToBase _)
+  have : AlgebraicGeometry.IsProper (g ≫ AlgebraicGeometry.blowUpToBase
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) := hg ▸ inferInstance
+  have : AlgebraicGeometry.IsProper g := .of_comp g (AlgebraicGeometry.blowUpToBase _)
   have hbg : ∀ x : X, AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) (g x) = f x :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) (g x) = f x :=
     fun x ↦ by
       rw [← hg]
       rfl
@@ -264,25 +266,25 @@ public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : Sche
     exact TopologicalSpace.Opens.mem_sSup.mpr ⟨U, hU, hxU⟩
   -- its complement has closed image, missing the exceptional curve
   let W : (AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens :=
     ⟨(g.base '' (N : Set X)ᶜ)ᶜ, (g.isClosedMap _ N.isOpen.isClosed_compl).isOpen_compl⟩
   have hWN : ∀ x : X, g x ∈ W → x ∈ N := fun x hx ↦ by
     by_contra hxN
     exact hx ⟨x, hxN, rfl⟩
   have hEW : ∀ w, AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y → w ∈ W := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y → w ∈ W := by
     rintro w hw ⟨x, hxN, rfl⟩
     exact hxN (hEN x (preimage_singleton_subset_support_of_steinSetup e f y hsetup
       (show f x = y from (hbg x).symm.trans hw)))
   -- [Stacks, Tag 0BFP] for `g` over `W`
-  have : IsReduced (g ⁻¹ᵁ W).toScheme :=
+  have : AlgebraicGeometry.IsReduced (g ⁻¹ᵁ W).toScheme :=
     isReduced_of_forall_isReduced_stalk _ fun z hz ↦ hN z (hWN z hz)
   obtain ⟨UW, hUW⟩ := Stacks.ResolutionOfSurfaces.exists_maximal_isomorphism_open (g ∣_ W)
   have hisoW : IsIso (g ∣_ (W.ι ''ᵁ UW)) :=
-    ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (morphismRestrictRestrict g W UW)).mp hUW.1
+    ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.morphismRestrictRestrict g W UW)).mp hUW.1
   have hmemW : ∀ w, AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y →
       w ∈ W.ι ''ᵁ UW := by
     intro w hw
     have hwW := hEW w hw
@@ -294,9 +296,9 @@ public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : Sche
     let x' : (g ⁻¹ᵁ W).toScheme := ⟨x, hxW⟩
     let w' : W.toScheme := ⟨w, hwW⟩
     have hx' : (g ∣_ W) x' = w' :=
-      Subtype.ext ((morphismRestrict_base_coe g W x').trans hx)
+      Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe g W x').trans hx)
     have hreg' : IsRegularLocalRing (W.toScheme.presheaf.stalk w') := by
-      have : IsRegularLocalRing ((AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal
+      have : IsRegularLocalRing ((AlgebraicGeometry.blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{y}, hy⟩ : Closeds Y))).presheaf.stalk (W.ι w')) :=
         isRegularLocalRing_stalk_blowUp_of_mapsTo _ y hy rfl hreg hdim w hw
       exact IsRegularLocalRing.of_ringEquiv
@@ -308,7 +310,7 @@ public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : Sche
     have hqf' : quasiFiniteAt (g ∣_ W) x' :=
       ⟨finiteTypeAt_of_locallyOfFiniteType _ x',
         (RingHom.QuasiFinite.respectsIso.arrow_mk_iso_iff
-          (morphismRestrictStalkMap g W x')).mpr hqf⟩
+          (AlgebraicGeometry.morphismRestrictStalkMap g W x')).mpr hqf⟩
     have hmem := mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal (g ∣_ W)
       (birational_morphismRestrict g hbir W) UW hUW w' hnormal x' hx' hqf'
     exact ⟨w', hmem, rfl⟩
@@ -318,15 +320,16 @@ public theorem isIso_blowUpClassifying_of_steinSetup_of_isNoetherian {X Y : Sche
     intro w
     refine mem_maximal_isomorphism_open_of_exists_isIso_restrict g U hU w ?_
     by_cases hw : AlgebraicGeometry.blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) w = y
     · exact ⟨_, hmemW w hw, hisoW⟩
     · exact exists_isIso_morphismRestrict_blowUpClassifying (D := D) f y hy hsupp
         hsetup.quasiFinite_of_notMem g hg w hw
   have hUtop : U = ⊤ := TopologicalSpace.Opens.ext (Set.eq_univ_iff_forall.mpr hmem)
   have : IsIso (g ∣_ (⊤ : (AlgebraicGeometry.blowUp
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens)) := hUtop ▸ hU.1
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))).Opens)) := hUtop ▸ hU.1
   exact Stacks.AlgebraicGeometry.InvertibleFiniteDescent.isIso_of_isIso_morphismRestrict_top g
 
 end AlgebraicGeometry
 
 end
+end Stacks

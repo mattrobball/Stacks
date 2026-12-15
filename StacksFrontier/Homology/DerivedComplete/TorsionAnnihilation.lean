@@ -42,9 +42,10 @@ detects derived completeness.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Topology
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -439,3 +440,4 @@ end Main
 end DerivedCompleteTorsion
 
 end
+end Stacks

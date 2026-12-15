@@ -59,6 +59,7 @@ unique f-map of sheaves of algebraic structures with underlying f-map `φ`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
 
 universe u w
@@ -124,6 +125,7 @@ theorem main_theorem008Q
             φ.hom.app X' ≫ U.map (((TopCat.Sheaf.pushforward C f).obj F).obj.map g) at hnat
           rw [← hψV X', ← hψV Y'] at hnat
           rwa [Functor.map_comp, Functor.map_comp] },
-    Sheaf.hom_ext (NatTrans.ext (funext hψV)), fun ψ' hψ' => ?_⟩
-  exact Sheaf.hom_ext <| NatTrans.ext <| funext fun V => U.map_injective <|
+    CategoryTheory.Sheaf.hom_ext (NatTrans.ext (funext hψV)), fun ψ' hψ' => ?_⟩
+  exact CategoryTheory.Sheaf.hom_ext <| NatTrans.ext <| funext fun V => U.map_injective <|
     (congrArg (·.hom.app V) hψ').trans (hψV V).symm
+end Stacks

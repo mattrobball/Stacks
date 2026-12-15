@@ -81,9 +81,10 @@ naturality square and the two inverse laws immediate.
 * [Stacks Project, Tag 0BWQ](https://stacks.math.columbia.edu/tag/0BWQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ u
 
@@ -449,3 +450,4 @@ def cechComplexIsoSheafHomComplex (F : Sheaf J AddCommGrpCat.{u}) :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

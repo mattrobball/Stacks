@@ -70,13 +70,15 @@ canonical embeddings `R(V) → Q(𝒪^h_{V, ξ})` of Stacks 0ENK, as in Stacks 0
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -99,7 +101,7 @@ def vanishingLocusIntersectionComparison {L L'} (s : L.sections) (s' : L'.sectio
       (closedSubspaceVanishingLocus D p hp L s (vanishingLocus D p hp L' s')).val.toFunctor :=
   Subfunctor.homOfLe
       (closedSubspaceVanishingLocus_eq_preimage D p hp s' (vanishingLocus D p hp L s) hL').le ≫
-    (Subfunctor.preimageιIso (vanishingLocus D p hp L s).val
+    (CategoryTheory.Subfunctor.preimageιIso (vanishingLocus D p hp L s).val
         (vanishingLocus D p hp L' s').val).hom ≫
       Subfunctor.homOfLe
         (closedSubspaceVanishingLocus_eq_preimage D p hp s (vanishingLocus D p hp L' s') hL).ge
@@ -632,3 +634,4 @@ end Commutativity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

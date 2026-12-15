@@ -25,15 +25,16 @@ The proof runs in three steps.
   the annihilation descends to `M` itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Rig
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -286,3 +287,4 @@ public theorem exists_pow_annihilates_cotangent_of_quotient
 end Rig
 
 end
+end Stacks

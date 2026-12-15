@@ -58,11 +58,11 @@ structure FiniteFlatQuotient {S : Scheme.{u}} (G : GroupoidScheme S) where
   kernelPair : IsPullback G.target G.source quotientMap quotientMap
   /-- On each sufficiently large big fppf site, the quotient sheaf is naturally represented by
   `space`, compatibly with `quotientMap`. -/
-  represents : ∀ (B : BigFppfSite.{u}) (hS : B.Contains S)
+  represents : ∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
       (_hU : B.Contains G.objects.left) (_hR : B.Contains G.arrows.left)
       (_hM : B.Contains space.left),
-    let F : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
-    let J := BigFppfOver.topology B S hS
+    let F : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
+    let J := AlgebraicGeometry.BigFppfOver.topology B S hS
     let j : PreRelation G.arrows G.objects :=
       prod.lift G.target G.source
     let P := quotientPresheaf F j ⋙ uliftFunctor.{u + 1}
@@ -96,8 +96,8 @@ section Uniqueness
 
 /-- An object of the big fppf site of `S` whose underlying scheme over `S` is a prescribed
 one. -/
-private abbrev siteOver (B : BigFppfSite.{u}) (hS : B.Contains S) (M : Over S)
-    (hM : B.Contains M.left) : BigFppfOver B S hS :=
+private abbrev siteOver (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S) (M : Over S)
+    (hM : B.Contains M.left) : AlgebraicGeometry.BigFppfOver B S hS :=
   Over.mk (X := B.obj hS) (Y := (⟨M.left, hM⟩ : B.Schemes)) (ObjectProperty.homMk M.hom)
 
 /-- Naturality of a morphism between lifted restricted functors of points, read on elements:
@@ -113,7 +113,7 @@ private theorem app_up_comp {C : Type*} [Category C] (F : C ⥤ Over S) {A A' : 
 /-- A morphism between the lifted restricted functors of points of two objects of the big fppf
 site is given on every object of the site by composition with a single morphism of schemes
 over `S`, namely the image of the identity. -/
-private theorem comp_eq_of_app (B : BigFppfSite.{u}) (hS : B.Contains S) {M M' : Over S}
+private theorem comp_eq_of_app (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S) {M M' : Over S}
     (hM : B.Contains M.left)
     (α : points (Over.post (X := B.obj hS) B.inclusion) M ⋙ uliftFunctor.{u + 1} ⟶
       points (Over.post (X := B.obj hS) B.inclusion) M' ⋙ uliftFunctor.{u + 1})
@@ -130,7 +130,7 @@ private theorem comp_eq_of_app (B : BigFppfSite.{u}) (hS : B.Contains S) {M M' :
 
 /-- If two morphisms between lifted restricted functors of points compose to the identity, the
 morphisms of schemes they send the identity to compose to the identity. -/
-private theorem comp_eq_id_of_comp_eq_id (B : BigFppfSite.{u}) (hS : B.Contains S)
+private theorem comp_eq_id_of_comp_eq_id (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
     {M M' : Over S} (hM : B.Contains M.left)
     (f : points (Over.post (X := B.obj hS) B.inclusion) M ⋙ uliftFunctor.{u + 1} ⟶
       points (Over.post (X := B.obj hS) B.inclusion) M' ⋙ uliftFunctor.{u + 1})
@@ -147,7 +147,7 @@ private theorem comp_eq_id_of_comp_eq_id (B : BigFppfSite.{u}) (hS : B.Contains 
 
 /-- Two objects of the big fppf site of `S` with isomorphic lifted restricted functors of
 points are isomorphic over `S`, by an isomorphism inducing the given one by composition. -/
-private theorem exists_iso_of_points (B : BigFppfSite.{u}) (hS : B.Contains S) {M M' : Over S}
+private theorem exists_iso_of_points (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S) {M M' : Over S}
     (hM : B.Contains M.left) (hM' : B.Contains M'.left)
     (β : points (Over.post (X := B.obj hS) B.inclusion) M ⋙ uliftFunctor.{u + 1} ≅
       points (Over.post (X := B.obj hS) B.inclusion) M' ⋙ uliftFunctor.{u + 1}) :
@@ -160,7 +160,7 @@ private theorem exists_iso_of_points (B : BigFppfSite.{u}) (hS : B.Contains S) {
 /-- **Uniqueness of a finite flat quotient.** Two finite flat quotients of one groupoid
 scheme, both visible in a big fppf site containing the base, the objects and the arrows, are
 isomorphic over `S` by an isomorphism carrying the one quotient map to the other. -/
-theorem exists_iso (Q Q' : FiniteFlatQuotient G) (B : BigFppfSite.{u}) (hS : B.Contains S)
+theorem exists_iso (Q Q' : FiniteFlatQuotient G) (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
     (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
     (hM : B.Contains Q.space.left)
     (hM' : B.Contains Q'.space.left) :

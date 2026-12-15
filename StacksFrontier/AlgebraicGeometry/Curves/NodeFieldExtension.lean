@@ -87,15 +87,15 @@ type at a point. -/
 private lemma topologicalKrullDimAt_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u})) :
     topologicalKrullDimAt
-        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           Scheme.{u}) y =
       topologicalKrullDimAt X
         ((pullback.fst f
           (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y) := by
-  let Y := (pullback f
+  let Y := (Limits.pullback f
     (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
   let g : Y ⟶ X :=
     pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
@@ -112,7 +112,7 @@ private lemma topologicalKrullDimAt_baseChange
   let V : Y.Opens := g ⁻¹ᵁ U
   have hyV : y ∈ V := hxU
   obtain ⟨_, e, _hfst, _hsnd, hprime, _harrow⟩ :=
-    affineBaseChangeLocalModel k K X f y U hU hxU
+    AlgebraicGeometry.affineBaseChangeLocalModel k K X f y U hU hxU
   let q : PrimeSpectrum (Γ(X, U) ⊗[k] K) := e.hom ⟨y, hyV⟩
   let : Algebra K (Γ(X, U) ⊗[k] K) := Algebra.TensorProduct.rightAlgebra
   calc
@@ -124,7 +124,7 @@ private lemma topologicalKrullDimAt_baseChange
         (PrimeSpectrum (Γ(X, U) ⊗[k] K)) q]
       exact topologicalKrullDimAt_eq_of_homeomorph e.hom.homeomorph ⟨y, hyV⟩
     _ = topologicalKrullDimAt X x := by
-      rw [topologicalKrullDimAt_eq_affine_open x U hxU hU, ← hprime]
+      rw [AlgebraicGeometry.topologicalKrullDimAt_eq_affine_open x U hxU hU, ← hprime]
       exact (Algebra.IsPushout.localKrullDim_comap_eq k K Γ(X, U)
         (Γ(X, U) ⊗[k] K) q).symm
 
@@ -150,7 +150,7 @@ private lemma topologicalKrullDim_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f] :
     topologicalKrullDim
-        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           Scheme.{u}) = topologicalKrullDim X :=
   AlgebraicGeometry.topologicalKrullDim_baseChange k K
     (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
@@ -186,12 +186,12 @@ extension is closed as soon as its image is. -/
 theorem isClosed_singleton_baseChange_of_isClosed
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hx : IsClosed ({(pullback.fst f
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y} : Set X)) :
     IsClosed ({y} : Set
-      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u})) := by
   have : LocallyOfFiniteType (pullback.snd f
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
@@ -254,7 +254,7 @@ lemma ringKrullDim_stalk_eq_one_of_two_geometricBranches
     (hbrZ : AlgebraicGeometry.numberOfGeometricBranches Z z = 2) :
     ringKrullDim (Z.presheaf.stalk z) = 1 := by
   refine ringKrullDim_eq_one_of_not_isGeometricallyUnibranchRing _
-    (hZ ▸ ringKrullDim_stalk_le_topologicalKrullDim z) (fun huni => ?_)
+    (hZ ▸ AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim z) (fun huni => ?_)
   have h1 : AlgebraicGeometry.numberOfGeometricBranches Z z = 1 :=
     (AlgebraicGeometry.numberOfGeometricBranches_eq_one_iff Z z).mpr huni
   rw [hbrZ] at h1
@@ -339,19 +339,19 @@ private lemma isNode_iff_baseChange_of_isAlgClosed
     (k K : Type u) [Field k] [IsAlgClosed k] [Field K] [IsAlgClosed K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
     (hdim : topologicalKrullDim X = 1)
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u})) :
     letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
-    letI : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    letI : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).Over (AlgebraicGeometry.Spec (.of K)) :=
       ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
     (IsNode k X ((pullback.fst f
           (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y) ↔
-      IsNode K (pullback f
+      IsNode K (Limits.pullback f
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) y) := by
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let p : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   let x := p.base y
@@ -365,11 +365,11 @@ private lemma isNode_iff_baseChange_of_isAlgClosed
   have hdimY : topologicalKrullDim Y = 1 := (topologicalKrullDim_baseChange k K X f).trans hdim
   have hbr : AlgebraicGeometry.numberOfGeometricBranches X x =
       AlgebraicGeometry.numberOfGeometricBranches Y y :=
-    numberOfGeometricBranches_baseChange_fieldExtension k K X f x y rfl
+    AlgebraicGeometry.numberOfGeometricBranches_baseChange_fieldExtension k K X f x y rfl
   -- the normalization of a scheme over a perfect field has separable residue fields
   have hsep :
-      (let Xnorm := normalizationSchemeOverField k f
-       let ν := normalizationOverField k f
+      (let Xnorm := AlgebraicGeometry.normalizationSchemeOverField k f
+       let ν := AlgebraicGeometry.normalizationOverField k f
        ∀ x' : Xnorm, ν.base x' = x →
          let : Algebra k (Xnorm.residueField x') :=
            ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫
@@ -391,8 +391,8 @@ private lemma isNode_iff_baseChange_of_isAlgClosed
     have hbrY : AlgebraicGeometry.numberOfGeometricBranches Y y = 2 := hbr ▸ hbrX
     have : _root_.IsReduced (X.presheaf.stalk x) := hred
     have hredY : _root_.IsReduced (Y.presheaf.stalk y) :=
-      isGeometricallyReducedAt_of_isReduced f x K y rfl
-    have hdeltaEq := deltaInvariant_stalk_baseChange k K f x y rfl hred
+      AlgebraicGeometry.isGeometricallyReducedAt_of_isReduced f x K y rfl
+    have hdeltaEq := AlgebraicGeometry.deltaInvariant_stalk_baseChange k K f x y rfl hred
       (ringKrullDim_stalk_eq_one_of_two_geometricBranches X x hdim hbrX) hsep
       (ringKrullDim_stalk_eq_one_of_two_geometricBranches Y y hdimY hbrY)
     exact (isNode_iff_isReduced_deltaInvariant_geometricBranches_of_isAlgClosed K Y hdimY y
@@ -408,7 +408,7 @@ private lemma isNode_iff_baseChange_of_isAlgClosed
     have hx : IsClosed ({x} : Set X) := isClosed_of_two_geometricBranches X hdim x hbrX
     have : _root_.IsReduced (Y.presheaf.stalk y) := hredY
     have hredX : _root_.IsReduced (X.presheaf.stalk x) := isReduced_stalk_of_flat p y
-    have hdeltaEq := deltaInvariant_stalk_baseChange k K f x y rfl hredX hdimA hsep
+    have hdeltaEq := AlgebraicGeometry.deltaInvariant_stalk_baseChange k K f x y rfl hredX hdimA hsep
       (ringKrullDim_stalk_eq_one_of_two_geometricBranches Y y hdimY hbrY)
     exact (isNode_iff_isReduced_deltaInvariant_geometricBranches_of_isAlgClosed k X hdim x
       hx).mpr ⟨hredX, hdeltaEq.trans hdeltaY, hbrX⟩
@@ -445,20 +445,20 @@ private lemma isClosed_of_isNode_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
     (hdim : topologicalKrullDim X = 1) (x : X)
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hy : (pullback.fst f
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x)
     (hnode :
-      letI : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      letI : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           Scheme.{u}).Over (AlgebraicGeometry.Spec (.of K)) :=
         ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
-      IsNode K (pullback f
+      IsNode K (Limits.pullback f
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) y) :
     IsClosed ({x} : Set X) := by
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   let : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
   have : LocallyOfFiniteType (Y ↘ AlgebraicGeometry.Spec (.of K)) := by
@@ -469,7 +469,7 @@ private lemma isClosed_of_isNode_baseChange
     isReduced_and_deltaInvariant_eq_one_and_numberOfGeometricBranches_eq_two_of_isNode K Y
       hdimY y hnode'
   have hbrX : AlgebraicGeometry.numberOfGeometricBranches X x = 2 :=
-    (numberOfGeometricBranches_baseChange_fieldExtension k K X f x y hy).trans hbrY
+    (AlgebraicGeometry.numberOfGeometricBranches_baseChange_fieldExtension k K X f x y hy).trans hbrY
   exact isClosed_of_two_geometricBranches X hdim x hbrX
 
 /-- **Stacks Project, Tag 0C56.**  Let `K / k` be an extension of fields and let `X` be a
@@ -483,16 +483,16 @@ theorem isNode_iff_of_fieldExtension
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [LocallyOfFiniteType f]
     (hdim : topologicalKrullDim X = 1) (x : X)
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hy : (pullback.fst f
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y = x) :
     letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
-    letI : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    letI : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).Over (AlgebraicGeometry.Spec (.of K)) :=
       ⟨pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))⟩
     (IsNode k X x ↔
-      IsNode K (pullback f
+      IsNode K (Limits.pullback f
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) y) := by
   let k' := AlgebraicClosure k
   let K' := AlgebraicClosure K
@@ -516,16 +516,16 @@ theorem isNode_iff_of_fieldExtension
     congr 1
     ext t
     exact (i.commutes t).symm
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let p : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
-  let U := (pullback f a : Scheme.{u})
+  let U := (Limits.pullback f a : Scheme.{u})
   let pU : U ⟶ X := pullback.fst f a
   let qU : U ⟶ AlgebraicGeometry.Spec (.of k') := pullback.snd f a
-  let Z := (pullback q b : Scheme.{u})
+  let Z := (Limits.pullback q b : Scheme.{u})
   let pZ : Z ⟶ Y := pullback.fst q b
   let qZ : Z ⟶ AlgebraicGeometry.Spec (.of K') := pullback.snd q b
-  let V := (pullback qU c : Scheme.{u})
+  let V := (Limits.pullback qU c : Scheme.{u})
   let pV : V ⟶ U := pullback.fst qU c
   let qV : V ⟶ AlgebraicGeometry.Spec (.of K') := pullback.snd qU c
   let e : Z ≅ V := pullbackLeftPullbackSndIso f g b ≪≫
@@ -633,7 +633,7 @@ theorem isNode_iff_of_finiteSeparable_baseField
   have hgkLft : LocallyOfFiniteType gk := inferInstance
   let fk : X ⟶ AlgebraicGeometry.Spec (.of k) := f ≫ gk
   have hfkLft : LocallyOfFiniteType fk := inferInstance
-  let W := (pullback fk gk : Scheme.{u})
+  let W := (Limits.pullback fk gk : Scheme.{u})
   let pW : W ⟶ X := pullback.fst fk gk
   let qW : W ⟶ AlgebraicGeometry.Spec (.of k') := pullback.snd fk gk
   let Δ : X ⟶ W := pullback.lift (𝟙 X) f (Category.id_comp fk)

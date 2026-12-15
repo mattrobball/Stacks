@@ -38,7 +38,7 @@ theorem isUniversallyCatenary_of_isDualizingComplex {X : Scheme.{u}} [IsLocallyN
     [HasDerivedCategory.{w} X.Modules] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) :
     AlgebraicGeometry.Scheme.IsUniversallyCatenary X := by
-  refine (Scheme.isUniversallyCatenary_iff_forall_affineOpens X).mpr fun U => ?_
+  refine (AlgebraicGeometry.Scheme.isUniversallyCatenary_iff_forall_affineOpens X).mpr fun U => ?_
   have _ : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
   obtain ⟨ω, hω, -⟩ := hK (U : X.Opens) U.property
   exact Dualizing.isUniversallyCatenary_of_isDualizingComplex hω

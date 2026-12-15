@@ -65,11 +65,11 @@ theorem levelAdjunction_homEquiv_symm_Q_map
           (ModuleCat.restrictScalars.{v} (levelCast ℓ n)).mapDerivedCategoryFactors.inv.app M) =
       (levelComparison.{v} n).app X ≫
         DerivedCategory.Q.map
-          ((((ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv _ _).symm h) := by
+          ((((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n))
+            (ComplexShape.up ℤ))).homEquiv _ _).symm h) := by
   let D := levelExtensionData.{v} ℓ n
-  let adj₀ := (ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).mapHomologicalComplex
-    (ComplexShape.up ℤ)
+  let adj₀ := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n))
+    (ComplexShape.up ℤ))
   let r := ModuleCat.restrictScalars.{v} (levelCast ℓ n)
   have hu :=
     @CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app.{0, 0, v}
@@ -88,7 +88,7 @@ theorem levelAdjunction_homEquiv_symm_Q_map
 
 section Flat
 
-open CategoryTheory.Abelian Stacks.ZModPrimePower
+open _root_.CategoryTheory.Abelian Stacks.ZModPrimePower
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ}
 
@@ -107,7 +107,7 @@ omit [Fact p.Prime] in
 /-- **The exactness property of a `ℤ/pᵐℤ`-module is pow-exactness of the object of
 `ModuleCat`**. -/
 theorem powExact_of_isPowExact {M : ModuleCat.{v} (ZMod (p ^ m))} (hM : IsPowExact p m M) :
-    PowExact p m M := by
+    CategoryTheory.Abelian.PowExact p m M := by
   classical
   intro a ha T x hx
   have hx' : ∀ t : T, p ^ a • x t = 0 := fun t => by
@@ -205,7 +205,7 @@ end Surjection
 
 section Reduction
 
-open CategoryTheory.Abelian Stacks.ZModPrimePower
+open _root_.CategoryTheory.Abelian Stacks.ZModPrimePower
 open scoped ChangeOfRings
 
 variable (ℓ)
@@ -213,7 +213,7 @@ variable (ℓ)
 /-- The reduction map `M / ℓⁿ⁺¹ M ⟶ S ⊗_R M` induced by the unit `m ↦ 1 ⊗ m`, for
 `R = ℤ/ℓⁿ⁺²ℤ` and `S = ℤ/ℓⁿ⁺¹ℤ`. -/
 def levelReductionToBaseChange :
-    powReductionFunctor (C := ModuleCat.{v} (ZMod (ℓ ^ (n + 1 + 1)))) ℓ (n + 1) ⟶
+    CategoryTheory.Abelian.powReductionFunctor (C := ModuleCat.{v} (ZMod (ℓ ^ (n + 1 + 1)))) ℓ (n + 1) ⟶
       ModuleCat.extendScalars.{0, 0, v} (levelCast ℓ n) ⋙
         ModuleCat.restrictScalars.{v} (levelCast ℓ n) where
   app M := cokernel.desc _ ((ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).unit.app M) (by
@@ -227,7 +227,7 @@ def levelReductionToBaseChange :
       TensorProduct.zero_tmul])
   naturality M N f := by
     refine coequalizer.hom_ext ?_
-    change cokernel.π _ ≫ cokernel.map _ _ f f (nsmul_id_comp f _).symm ≫ cokernel.desc _ _ _ =
+    change cokernel.π _ ≫ cokernel.map _ _ f f (CategoryTheory.Abelian.nsmul_id_comp f _).symm ≫ cokernel.desc _ _ _ =
       cokernel.π _ ≫ cokernel.desc _ _ _ ≫ _
     rw [cokernel.π_desc_assoc, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc]
     exact ((ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).unit.naturality f).symm
@@ -247,7 +247,7 @@ omit [Fact ℓ.Prime] in
 /-- A surjection `φ : M ⟶ N` of `ℤ/ℓⁿ⁺²ℤ`-modules whose kernel is `ℓⁿ⁺¹ M` induces an
 isomorphism `M / ℓⁿ⁺¹ M ≅ N`. -/
 theorem isIso_of_surjective_of_ker {M N : ModuleCat.{v} (ZMod (ℓ ^ (n + 1 + 1)))}
-    (φ : M ⟶ N) (ψ : (powReductionFunctor (C := ModuleCat.{v} (ZMod (ℓ ^ (n + 1 + 1)))) ℓ
+    (φ : M ⟶ N) (ψ : (CategoryTheory.Abelian.powReductionFunctor (C := ModuleCat.{v} (ZMod (ℓ ^ (n + 1 + 1)))) ℓ
       (n + 1)).obj M ⟶ N) (hψ : cokernel.π _ ≫ ψ = φ) (hs : Function.Surjective φ)
     (hk : ∀ x, φ x = 0 → ∃ y : M, (ℓ ^ (n + 1)) • y = x) :
     IsIso ψ := by
@@ -289,7 +289,7 @@ end Reduction
 
 section Comparison
 
-open CategoryTheory.Abelian Stacks.ZModPrimePower
+open _root_.CategoryTheory.Abelian Stacks.ZModPrimePower
 
 variable [Fact ℓ.Prime]
 
@@ -320,7 +320,7 @@ theorem isIso_levelComparison_app_of_flat
       (hg ▸ inferInstance)
   have : P.IsStrictlyGE (min a b) := CochainComplex.isStrictlyGE_of_ge P _ _ (min_le_left a b)
   have : J.IsStrictlyGE (min a b) := CochainComplex.isStrictlyGE_of_ge J _ _ (min_le_right a b)
-  have hred := quasiIso_map_powReductionFunctor (p := ℓ) (m := n + 1 + 1) (a := n + 1)
+  have hred := CategoryTheory.Abelian.quasiIso_map_powReductionFunctor (p := ℓ) (m := n + 1 + 1) (a := n + 1)
     (Nat.le_succ _) g (min a b)
     (fun i => powExact_of_isPowExact (isPowExact_of_projective (P.X i)))
     (fun i => powExact_of_isPowExact (hJ i))
@@ -369,8 +369,8 @@ theorem isIso_levelAdjunction_homEquiv_symm_of_flat
         (ModuleCat.restrictScalars.{v} (levelCast ℓ n)).mapDerivedCategoryFactors.inv.app M)) := by
   rw [levelAdjunction_homEquiv_symm_Q_map]
   have := isIso_levelComparison_app_of_flat n J b hJ hP
-  let adj₀ := (ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).mapHomologicalComplex
-    (ComplexShape.up ℤ)
+  let adj₀ := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n))
+    (ComplexShape.up ℤ))
   let r := ModuleCat.restrictScalars.{v} (levelCast ℓ n)
   have hh := unit_app_comp_map_homEquiv_symm adj₀ g
   have : ∀ i, IsIso (((adj₀.homEquiv _ _).symm g).f i) := fun i => by

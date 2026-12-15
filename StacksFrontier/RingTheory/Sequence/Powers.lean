@@ -262,8 +262,8 @@ private theorem top_eq_ofList_smul_top_pow_iff (r : R) {e : ℕ} (he : 0 < e) (t
 `M ⧸ rᵉM`-regular if and only if it is `M ⧸ rM`-regular. -/
 private theorem isRegular_quotSMulTop_pow_iff {r : R} (hr : IsSMulRegular M r) {e : ℕ}
     (he : 0 < e) (ts : List R) :
-    IsRegular (QuotSMulTop (r ^ e) M) ts ↔ IsRegular (QuotSMulTop r M) ts := by
-  rw [isRegular_iff, isRegular_iff]
+    RingTheory.Sequence.IsRegular (QuotSMulTop (r ^ e) M) ts ↔ RingTheory.Sequence.IsRegular (QuotSMulTop r M) ts := by
+  rw [RingTheory.Sequence.isRegular_iff, RingTheory.Sequence.isRegular_iff]
   exact and_congr (isWeaklyRegular_quotSMulTop_pow_iff hr he ts)
     (not_congr (top_eq_ofList_smul_top_pow_iff r he ts))
 
@@ -274,7 +274,7 @@ sequence itself does: the exponents are changed one at a time along the sequence
 public theorem solution {R : Type*} [CommRing R]
     (M : Type*) [AddCommGroup M] [Module R M] {rs : List R} {es : List ℕ}
     (hlen : rs.length = es.length) (hes : ∀ e ∈ es, 0 < e) :
-    IsRegular M (rs.zipWith (· ^ ·) es) ↔ IsRegular M rs := by
+    RingTheory.Sequence.IsRegular M (rs.zipWith (· ^ ·) es) ↔ RingTheory.Sequence.IsRegular M rs := by
   induction rs generalizing M es with
   | nil => simp
   | cons r rs' ih =>
@@ -299,10 +299,10 @@ open RingTheory.Sequence
 positive integers of the same length. Then `f₁ ^ e₁, …, f_r ^ e_r` is an `M`-regular sequence
 if and only if `f₁, …, f_r` is an `M`-regular sequence. -/
 @[stacks 07DV, ega "0 15.1.20" "first assertion"]
-public theorem RingTheory.Sequence.isRegular_zipWith_pow_iff {R : Type*} [CommRing R]
+public theorem _root_.Stacks.RingTheory.Sequence.isRegular_zipWith_pow_iff {R : Type*} [CommRing R]
     (M : Type*) [AddCommGroup M] [Module R M] {rs : List R} {es : List ℕ}
     (hlen : rs.length = es.length) (hes : ∀ e ∈ es, 0 < e) :
-    IsRegular M (rs.zipWith (· ^ ·) es) ↔ IsRegular M rs :=
+    RingTheory.Sequence.IsRegular M (rs.zipWith (· ^ ·) es) ↔ RingTheory.Sequence.IsRegular M rs :=
   Stacks.RegularSequence.PositivePowers.solution (R := R) M hlen hes
 
 end

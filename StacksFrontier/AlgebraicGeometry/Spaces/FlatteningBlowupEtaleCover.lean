@@ -58,15 +58,17 @@ hypotheses of Stacks 087C pass to such a cover.
 * [Stacks Project, Tag 05VY](https://stacks.math.columbia.edu/tag/05VY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Finite presentation descends along a surjective étale morphism.**  If `c : Q ⟶ P` is
 surjective and étale and `c^*M` is of finite presentation on the small étale site of `Q`, then
@@ -74,8 +76,8 @@ surjective and étale and `c^*M` is of finite presentation on the small étale s
 theorem isFinitePresentationOnSite_of_modulePullback_of_isEtale {P Q : AlgebraicSpaces B S hS}
     (c : Q ⟶ P) (hc : IsEtale B S hS c.hom) (hs : IsSurjective B S hS c.hom)
     (M : Modules.{u, u} B S hS P.obj P.property)
-    (h : ((modulePullback B S hS c).obj M).IsFinitePresentationOnSite) :
-    M.IsFinitePresentationOnSite := by
+    (h : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS c).obj M))) :
+    (SheafOfModules.IsFinitePresentationOnSite M) := by
   obtain ⟨V, a, hasurj, haet⟩ := Q.property.exists_atlas
   let WQ : SmallEtale B S hS Q.obj := ⟨CostructuredArrow.mk a, haet⟩
   let WP : SmallEtale B S hS P.obj := ⟨CostructuredArrow.mk (a ≫ c.hom), hc _ _ haet⟩
@@ -83,12 +85,12 @@ theorem isFinitePresentationOnSite_of_modulePullback_of_isEtale {P Q : Algebraic
     ((presheafSurjective_iff_isSurjective_yoneda B S hS Q.obj Q.property V a).1 hasurj) hs
   let k : chartSpace B S hS P WP ⟶ Q := ObjectProperty.homMk a
   have hk : k ≫ c = chartToSpace B S hS P WP := rfl
-  have h0 : ((modulePullback B S hS (k ≫ c)).obj M).IsFinitePresentationOnSite :=
+  have h0 : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (k ≫ c)).obj M)) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso ((modulePullbackCompIso B S hS k c).app M)
       (isFinitePresentationOnSite_modulePullback B S hS k _ h)
   rw [hk] at h0
-  have h1 : ((etaleModulePullback B S hS (chartToSpace B S hS P WP)
-      (isEtale_chartToSpace B S hS P WP)).obj M).IsFinitePresentationOnSite :=
+  have h1 : (SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS (chartToSpace B S hS P WP)
+      (isEtale_chartToSpace B S hS P WP)).obj M)) :=
     SheafOfModules.IsFinitePresentationOnSite.of_iso
       ((modulePullbackIsoEtaleModulePullback B S hS _ (isEtale_chartToSpace B S hS P WP)).app M)
       h0
@@ -98,7 +100,7 @@ theorem isFinitePresentationOnSite_of_modulePullback_of_isEtale {P Q : Algebraic
   have h2 : (M'.over WP).IsFinitePresentation :=
     (isFinitePresentation_chartSmallEtaleRestriction_iff B S hS P M' WP).1
       (SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' _ h1)
-  refine SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M' (h := ?_)
+  refine Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M' (h := ?_)
   exact (Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_isFinitePresentation M').2
     ⟨PUnit, fun _ => WP, SmallEtale.coversTop_of_isSurjective B S hS P.obj P.property WP hWP,
       fun _ => h2⟩
@@ -107,7 +109,7 @@ theorem isFinitePresentationOnSite_of_modulePullback_of_isEtale {P Q : Algebraic
 Stacks 05VY at a surjective étale morphism, which is flat. -/
 theorem isFlatOver_of_modulePullback_of_isEtale {P Q Z : AlgebraicSpaces B S hS} (c : Q ⟶ P)
     (hc : IsEtale B S hS c.hom) (hs : IsSurjective B S hS c.hom) (g : P ⟶ Z)
-    (M : Modules.{u, u} B S hS P.obj P.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS P.obj P.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : IsFlatOver B S hS Q.property (c ≫ g).hom ((modulePullback B S hS c).obj M)) :
     IsFlatOver B S hS P.property g.hom M :=
   have := hM
@@ -190,8 +192,8 @@ theorem IsFlatteningBlowup.of_comp_etale {V A' : AlgebraicSpaces B S hS} (g : V 
     (by rw [strictTransformPullbackMapSource_toBlowUp, Category.comp_id])
     (by rw [show (𝟙 A' : A' ⟶ A').hom = 𝟙 A'.obj from rfl, pointsMap_id, Set.preimage_id])
     F
-  have hfpX : (strictTransformSheaf B S hS f b (Z.val.preimage b.hom)
-      F).IsFinitePresentationOnSite :=
+  have hfpX : (SheafOfModules.IsFinitePresentationOnSite (strictTransformSheaf B S hS f b (Z.val.preimage b.hom)
+      F)) :=
     isFinitePresentationOnSite_of_modulePullback_of_isEtale _ hcan hcans _
       (SheafOfModules.IsFinitePresentationOnSite.of_iso e.symm hfp)
   refine ⟨hZ, hUZ, hb, hfpX, ?_⟩
@@ -248,16 +250,16 @@ presentation as soon as `f` is. -/
 theorem flatteningHypotheses_comp_etale {V : AlgebraicSpaces B S hS} (g : V ⟶ X)
     (hg : IsEtale B S hS g.hom) (hgs : IsSurjective B S hS g.hom) (f : X ⟶ A)
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite) (U : OpenSubspaces B S hS A.obj)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F)) (U : OpenSubspaces B S hS A.obj)
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     IsLocallyOfFinitePresentation B S hS (g ≫ f).hom ∧
-      ((modulePullback B S hS g).obj F).IsQuasicoherentOnSite ∧
-      ((modulePullback B S hS g).obj F).IsFiniteTypeOnSite ∧
-      ((modulePullback B S hS (restrictOverι (g ≫ f) U)).obj
-        ((modulePullback B S hS g).obj F)).IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj F)) ∧
+      (SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS g).obj F)) ∧
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι (g ≫ f) U)).obj
+        ((modulePullback B S hS g).obj F))) ∧
       IsFlatOver B S hS (restrictOver (g ≫ f) U).property (restrictOverHom (g ≫ f) U).hom
         ((modulePullback B S hS (restrictOverι (g ≫ f) U)).obj
           ((modulePullback B S hS g).obj F)) := by
@@ -270,7 +272,7 @@ theorem flatteningHypotheses_comp_etale {V : AlgebraicSpaces B S hS} (g : V ⟶ 
     isFiniteTypeOnSite_modulePullback B S hS g F hFft,
     SheafOfModules.IsFinitePresentationOnSite.of_iso e.symm
       (isFinitePresentationOnSite_modulePullback B S hS _ _ hFUfp), ?_⟩
-  have hqc : ((modulePullback B S hS (restrictOverι f U)).obj F).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)) :=
     have := hFUfp
     inferInstance
   have := hqc
@@ -293,18 +295,18 @@ theorem exists_isFlatteningBlowup_of_isRepresentableSpace_source
     (hrep : ∀ (V : AlgebraicSpaces B S hS) (f' : V ⟶ A)
         (G : Modules.{u, u} B S hS V.obj V.property),
       IsRepresentableSpace B S hS V → IsQuasiCompactSpace B S hS V.obj →
-      IsLocallyOfFinitePresentation B S hS f'.hom → G.IsQuasicoherentOnSite →
-      G.IsFiniteTypeOnSite →
-      ((modulePullback B S hS (restrictOverι f' U)).obj G).IsFinitePresentationOnSite →
+      IsLocallyOfFinitePresentation B S hS f'.hom → (SheafOfModules.IsQuasicoherentOnSite G) →
+      (SheafOfModules.IsFiniteTypeOnSite G) →
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f' U)).obj G)) →
       IsFlatOver B S hS (restrictOver f' U).property (restrictOverHom f' U).hom
         ((modulePullback B S hS (restrictOverι f' U)).obj G) →
       ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
         IsFlatteningBlowup f' G U Z b)
     (f : X ⟶ A) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hf : IsLocallyOfFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
-    (hFft : F.IsFiniteTypeOnSite)
-    (hFUfp : ((modulePullback B S hS (restrictOverι f U)).obj F).IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hFft : (SheafOfModules.IsFiniteTypeOnSite F))
+    (hFUfp : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (restrictOverι f U)).obj F)))
     (hFUflat : IsFlatOver B S hS (restrictOver f U).property (restrictOverHom f U).hom
       ((modulePullback B S hS (restrictOverι f U)).obj F)) :
     ∃ (Z : ClosedSubspaces B S hS A.obj) (A' : AlgebraicSpaces B S hS) (b : A' ⟶ A),
@@ -323,3 +325,4 @@ theorem exists_isFlatteningBlowup_of_isRepresentableSpace_source
 end AlgebraicGeometry.Space
 
 end
+end Stacks

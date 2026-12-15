@@ -36,19 +36,21 @@ binary quadratic form in the coordinates of the third factor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace cubeProduct
 
-variable (S X : Scheme.{u})
+variable (S X : AlgebraicGeometry.Scheme.{u})
 
 /-- The product `S × X × X` of schemes over `Spec ℤ`. -/
-abbrev firstTwo : Scheme.{u} :=
-  pullback (terminal.from S) (terminal.from (pullback (terminal.from X) (terminal.from X)))
+abbrev firstTwo : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (terminal.from S) (terminal.from (Limits.pullback (terminal.from X) (terminal.from X)))
 
 /-- The two projections of `S × X × X` to `X`. -/
 def firstTwoProj : Fin 2 → (firstTwo S X ⟶ X) :=
@@ -127,7 +129,7 @@ end cubeProduct
 
 namespace projectiveLineCube
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The pencil `𝓗ᵢ = prᵢ^*𝒪(1)` is the module of the pair attached to the `i`-th projection by
 [Stacks, Tag 01NE]. -/
@@ -148,3 +150,4 @@ theorem coordinate_eval_top (i : Fin 3) (a : Fin 2) :
 end projectiveLineCube
 
 end AlgebraicGeometry
+end Stacks

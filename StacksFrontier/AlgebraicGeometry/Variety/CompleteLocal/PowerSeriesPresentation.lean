@@ -47,7 +47,8 @@ additional, propositionally equal `Algebra` instances.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing
 
 universe u
 
@@ -318,3 +319,4 @@ end AlgebraicGeometry
 
 add_to_stacks 0C52 "completed_local_ring_presentation"
   AlgebraicGeometry.exists_powerSeries_quotient_ringEquiv_adicCompletion
+end Stacks

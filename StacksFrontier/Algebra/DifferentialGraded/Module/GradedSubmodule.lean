@@ -53,6 +53,7 @@ the one restricted from the right `A`-action rather than an unrelated copy. This
   monomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -218,3 +219,4 @@ end GradedSub
 end DifferentialGradedModule
 
 end
+end Stacks

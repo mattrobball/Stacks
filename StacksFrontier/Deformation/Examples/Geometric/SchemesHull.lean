@@ -50,9 +50,10 @@ lie in the universe of schemes over `𝒞_Λ`, one above the morphism universe o
 * [Stacks Project, Tag 0DYA](https://stacks.math.columbia.edu/tag/0DYA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -129,3 +130,4 @@ theorem isProrepresentableULift_isomorphismClasses_scheme (hΛ : IsClassical Λ 
 end Deformation.Examples
 
 end
+end Stacks

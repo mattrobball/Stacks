@@ -21,6 +21,7 @@ whose action on global sections is the given ring map.
   as `φ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -28,22 +29,24 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of affine schemes induced by a ring map on global sections. -/
-def affineHomOfRingHom {Y X : Scheme.{u}} [IsAffine Y] [IsAffine X]
+def affineHomOfRingHom {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X]
     (φ : Γ(X, ⊤) →+* Γ(Y, ⊤)) : Y ⟶ X :=
-  Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ X.isoSpec.inv
+  Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ X.isoSpec.inv
 
 /-- `affineHomOfRingHom φ` acts on global sections as `φ`. -/
-lemma affineHomOfRingHom_appTop {Y X : Scheme.{u}} [IsAffine Y] [IsAffine X]
+lemma affineHomOfRingHom_appTop {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine X]
     (φ : Γ(X, ⊤) →+* Γ(Y, ⊤)) :
     (affineHomOfRingHom φ).appTop.hom = φ := by
   have h : affineHomOfRingHom φ ≫ X.toSpecΓ =
-      Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ) := by
-    simp [affineHomOfRingHom, Scheme.isoSpec]
-  rw [Scheme.toSpecΓ_naturality, cancel_epi] at h
-  simpa using congrArg CommRingCat.Hom.hom (Spec.map_injective h)
+      Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+    simp [affineHomOfRingHom, AlgebraicGeometry.Scheme.isoSpec]
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality, cancel_epi] at h
+  simpa using congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h)
 
 end AlgebraicGeometry
 
 end
+end Stacks

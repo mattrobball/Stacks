@@ -42,9 +42,10 @@ preserves the property, by `Deformation.isCofiberedInGroupoids_overForget`.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -284,3 +285,4 @@ theorem deformationCategoryProjection_isCofiberedInGroupoids
 end Deformation
 
 end
+end Stacks

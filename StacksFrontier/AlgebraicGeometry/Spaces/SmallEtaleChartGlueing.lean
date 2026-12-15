@@ -93,15 +93,17 @@ restriction to a chart.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Glueing along the slices of the small étale site -/
@@ -115,8 +117,8 @@ This is Stacks 0GWK applied to the small étale site, which is possible because
 `CategoryTheory.SiteGlueing.canonicalEquivalence` carries no smallness hypothesis. -/
 noncomputable def smallEtaleGlueingEquivalence :
     Sheaf (SmallEtale.topology B S hS X.obj) (Type (u + 1)) ≌
-      SiteGlueing.GlueingData.{u + 1} (SmallEtale.topology B S hS X.obj) :=
-  SiteGlueing.canonicalEquivalence (SmallEtale.topology B S hS X.obj)
+      CategoryTheory.SiteGlueing.GlueingData.{u + 1} (SmallEtale.topology B S hS X.obj) :=
+  CategoryTheory.SiteGlueing.canonicalEquivalence (SmallEtale.topology B S hS X.obj)
 
 /-- The glueing equivalence of the small étale site is the canonical one: the datum attached to a
 sheaf carries, on the slice at a chart `U`, the restriction of that sheaf to the slice. -/
@@ -208,3 +210,4 @@ end ChartGlueingData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

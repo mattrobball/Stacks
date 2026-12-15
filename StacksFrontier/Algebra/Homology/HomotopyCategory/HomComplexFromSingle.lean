@@ -41,6 +41,7 @@ hence with the derived category.
   `Hom(X, L^•)` is `X[0] ⟶ L⟦n⟧` in the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits Preadditive Opposite
@@ -48,6 +49,7 @@ open CategoryTheory Category Limits Preadditive Opposite
 universe v u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
@@ -60,31 +62,32 @@ noncomputable abbrev coyonedaComplex (X : C) (L : CochainComplex C ℤ) :
 
 /-- Degreewise, a cochain `X[0] ⟶ L` of degree `n` is a map `X ⟶ L.X n`. -/
 noncomputable def fromSingleIsoApp (X : C) (L : CochainComplex C ℤ) (n : ℤ) :
-    (HomComplex ((singleFunctor C 0).obj X) L).X n ≅ (coyonedaComplex X L).X n :=
-  (Cochain.fromSingleEquiv (X := X) (K := L) (p := 0) (q := n) (n := n)
+    (_root_.CochainComplex.HomComplex ((_root_.CochainComplex.singleFunctor C 0).obj X) L).X n ≅ (coyonedaComplex X L).X n :=
+  (_root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (X := X) (K := L) (p := 0) (q := n) (n := n)
     (zero_add n)).toAddCommGrpIso
 
 /-- **The Hom complex out of `X[0]` is the degreewise `Hom(X, -)`.** The differential of `X[0]`
 vanishes, so the differential of the Hom complex is postcomposition with the differential of
 `L`, with no sign. -/
 noncomputable def homComplexSingleIsoCoyonedaComplex (X : C) (L : CochainComplex C ℤ) :
-    HomComplex ((singleFunctor C 0).obj X) L ≅ coyonedaComplex X L :=
+    _root_.CochainComplex.HomComplex ((_root_.CochainComplex.singleFunctor C 0).obj X) L ≅ coyonedaComplex X L :=
   HomologicalComplex.Hom.isoOfComponents (fromSingleIsoApp X L) (by
     intro i j _
     ext z
-    obtain ⟨f, rfl⟩ : ∃ f, z = Cochain.fromSingleMk (X := X) (K := L) f (zero_add i) :=
-      ⟨Cochain.fromSingleEquiv (zero_add i) z,
-        ((Cochain.fromSingleEquiv (zero_add i)).symm_apply_apply z).symm⟩
-    change Cochain.fromSingleEquiv (zero_add i) (Cochain.fromSingleMk f (zero_add i)) ≫ L.d i j =
-      Cochain.fromSingleEquiv (zero_add j) (δ i j (Cochain.fromSingleMk f (zero_add i)))
-    rw [Cochain.δ_fromSingleMk f (zero_add i) j j (zero_add j)]
+    obtain ⟨f, rfl⟩ : ∃ f, z = _root_.CochainComplex.HomComplex.Cochain.fromSingleMk (X := X) (K := L) f (zero_add i) :=
+      ⟨_root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add i) z,
+        ((_root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add i)).symm_apply_apply z).symm⟩
+    change _root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add i) (_root_.CochainComplex.HomComplex.Cochain.fromSingleMk f (zero_add i)) ≫ L.d i j =
+      _root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add j) (_root_.CochainComplex.HomComplex.δ i j (_root_.CochainComplex.HomComplex.Cochain.fromSingleMk f (zero_add i)))
+    rw [_root_.CochainComplex.HomComplex.Cochain.δ_fromSingleMk f (zero_add i) j j (zero_add j)]
     simp)
 
 /-- `Hom(X, L^•) ≅ Hom(X[0], L)`, the inverse of `homComplexSingleIsoCoyonedaComplex`. -/
 noncomputable abbrev coyonedaComplexIsoHomComplexSingle (X : C) (L : CochainComplex C ℤ) :
-    coyonedaComplex X L ≅ HomComplex ((singleFunctor C 0).obj X) L :=
+    coyonedaComplex X L ≅ _root_.CochainComplex.HomComplex ((_root_.CochainComplex.singleFunctor C 0).obj X) L :=
   (homComplexSingleIsoCoyonedaComplex X L).symm
 
 end CochainComplex.HomComplex
 
 end
+end Stacks

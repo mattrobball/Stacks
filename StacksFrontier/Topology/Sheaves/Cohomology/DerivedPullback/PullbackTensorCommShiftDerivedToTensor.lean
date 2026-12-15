@@ -43,7 +43,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
@@ -141,7 +141,7 @@ private theorem exists_resolution_isIso_map_of_inverts {D : Type*} [Category D]
     ∃ (P : (kFlatComplexesOn Z).FullSubcategory) (p : (kFlatComplexesOn Z).ι.obj P ⟶ X),
       IsIso (F.map p) ∧ IsIso (F.map ((shiftFunctor (CochainComplex (Modules Z) ℤ) a).map p)) := by
   obtain ⟨P, p, hp⟩ := exists_kFlatComplex_resolution Z X
-  exact ⟨P, p, hF p hp, hF _ (NatTrans.isIso_map_shiftFunctor_map (F := DerivedCategory.Q) p a)⟩
+  exact ⟨P, p, hF p hp, hF _ (CategoryTheory.NatTrans.isIso_map_shiftFunctor_map (F := DerivedCategory.Q) p a)⟩
 
 /-- Every cochain complex `X₁` receives a morphism `p` from a K-flat complex such that the
 source bifunctor of `derivedToTensorNatTrans Z`, curried, inverts `p` and its shift by `a` in the
@@ -180,8 +180,8 @@ theorem commShift_app_of_kFlatResolution (h : DerivedToTensorCommShiftOnKFlat Z)
   let := curryComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesTotal_commShift₂Int Z
   obtain ⟨P₁, p₁, hp₁, -⟩ := exists_resolution_isIso_map Z 0 X₁
-  refine NatTrans.CommShift₂.commShift_app_of_isIso_map _ _ p₁ ?_
-  refine NatTrans.commShift_of_whiskerLeft_of_resolution (kFlatComplexesOn Z).ι _
+  refine CategoryTheory.NatTrans.CommShift₂.commShift_app_of_isIso_map _ _ p₁ ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft_of_resolution (kFlatComplexesOn Z).ι _
     (fun a X₂ => ?_) (h.1 P₁)
   obtain ⟨P₂, p₂, -, hp₂⟩ := exists_resolution_isIso_flip_map Z a X₂
   exact ⟨P₂, p₂, inferInstanceAs (IsIso
@@ -201,8 +201,8 @@ theorem commShift_flipApp_of_kFlatResolution (h : DerivedToTensorCommShiftOnKFla
   let := curryComplexesDerivedTensor_commShift₂Int Z
   let := curryComplexesTotal_commShift₂Int Z
   obtain ⟨P₂, p₂, hp₂, -⟩ := exists_resolution_isIso_flip_map Z 0 X₂
-  refine NatTrans.CommShift₂.commShift_flipApp_of_isIso_map _ _ p₂ ?_
-  refine NatTrans.commShift_of_whiskerLeft_of_resolution (kFlatComplexesOn Z).ι _
+  refine CategoryTheory.NatTrans.CommShift₂.commShift_flipApp_of_isIso_map _ _ p₂ ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft_of_resolution (kFlatComplexesOn Z).ι _
     (fun a X₁ => ?_) (h.2 P₂)
   obtain ⟨P₁, p₁, -, hp₁⟩ := exists_resolution_isIso_map Z a X₁
   exact ⟨P₁, p₁, inferInstanceAs (IsIso

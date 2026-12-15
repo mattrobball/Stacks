@@ -116,15 +116,17 @@ slice applies them to the underlying morphisms.
 * [Stacks Project, Tag 0D05](https://stacks.math.columbia.edu/tag/0D05)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe z r t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -150,18 +152,18 @@ scheme.**  The square of underlying schemes is a fibre product square, and a fib
 affine schemes over an affine scheme is affine. -/
 theorem isAffine_of_isPullback {V : SmallEtale B S hS F} {W Y Z Pb : Over V}
     {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W} (h : IsPullback fst snd f g)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
-    (hY : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Y.left)))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Z.left))) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Pb.left)) := by
   have _ := hW
   have _ := hY
   have _ := hZ
-  exact IsAffine.of_isIso (isPullback_toScheme_of_isPullback B S hS F h).isoPullback.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso (isPullback_toScheme_of_isPullback B S hS F h).isoPullback.hom
 
 /-- **A family of objects of a slice of the small étale site with affine underlying scheme over an
 object with affine underlying scheme has affine double and triple overlaps.**
@@ -186,17 +188,17 @@ existential rather than in several, as there, because the equations speak of the
 the earlier components return. -/
 theorem exists_affine_family_overlaps {V : SmallEtale B S hS F} {T : Over V}
     {ι : Type*} (Y : ι → Over V) (g : ∀ i, Y i ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hY : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Y i).left))) :
     ∃ (Pb : ι → ι → Over V) (Pb₃ : ι → ι → ι → Over V)
       (pr₁ : ∀ i j, Pb i j ⟶ Y i) (pr₂ : ∀ i j, Pb i j ⟶ Y j) (δ : ∀ i, Y i ⟶ Pb i i)
       (q : ∀ i j k, Pb₃ i j k ⟶ Y i) (t₁₂ : ∀ i j k, Pb₃ i j k ⟶ Pb i j)
       (t₁₃ : ∀ i j k, Pb₃ i j k ⟶ Pb i k) (t₂₃ : ∀ i j k, Pb₃ i j k ⟶ Pb j k),
-      (∀ i j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Pb i j).left))) ∧
-      (∀ i j k, IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (∀ i j k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Pb₃ i j k).left))) ∧
       (∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (g i) (g j)) ∧
       (∀ i j k, IsPullback (q i j k) (t₂₃ i j k) (g i) (pr₁ j k ≫ g j)) ∧
@@ -211,9 +213,9 @@ theorem exists_affine_family_overlaps {V : SmallEtale B S hS F} {T : Over V}
       (pullback.fst (g i) (pullback.fst (g j) (g k) ≫ g j))
       (pullback.snd (g i) (pullback.fst (g j) (g k) ≫ g j))
       (g i) (pullback.fst (g j) (g k) ≫ g j) := fun i j k ↦ IsPullback.of_hasPullback _ _
-  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := IsPullback.exists_familyCechProjections hpb hpb₃
-  choose δ hδ₁ hδ₂ using fun i ↦ (hpb i i).exists_diagonal
-  have hPaff : ∀ i j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  obtain ⟨t₁₂, t₁₃, hq₁₂, hq₁₃, hc₂, hc₃⟩ := CategoryTheory.IsPullback.exists_familyCechProjections hpb hpb₃
+  choose δ hδ₁ hδ₂ using fun i ↦ (CategoryTheory.IsPullback.exists_diagonal (hpb i i))
+  have hPaff : ∀ i j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (pullback (g i) (g j)).left)) := fun i j ↦
     isAffine_of_isPullback B S hS F (hpb i j) hT (hY i) (hY j)
   exact ⟨fun i j ↦ pullback (g i) (g j),
@@ -240,7 +242,7 @@ theorem appTopGamma_comp_apply {U W Z : SmallEtale B S hS F} (f : U ⟶ W) (h : 
           ((SmallEtale.toOver B S hS F).map h)).appTop.hom b) =
       ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (f ≫ h))).appTop.hom b := by
-  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The map of global functions induced by an identity of charts is the identity. -/
@@ -403,11 +405,11 @@ double overlap. -/
 theorem exists_ringEquivTensorGamma_of_isPullback {V : SmallEtale B S hS F}
     {T Yi Yj Pb : Over V} {fst : Pb ⟶ Yi} {snd : Pb ⟶ Yj} {gi : Yi ⟶ T} {gj : Yj ⟶ T}
     (h : IsPullback fst snd gi gj)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hYi : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hYi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Yi.left)))
-    (hYj : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hYj : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Yj.left)))
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj T.left), ⊤)
@@ -474,7 +476,7 @@ theorem exists_ringEquivTensorGamma_of_isPullback {V : SmallEtale B S hS F}
   have _ := hT
   have _ := hYi
   have _ := hYj
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Pb.left)) :=
     isAffine_of_isPullback B S hS F h hT hYi hYj
   have hsq := isPullback_toScheme_of_isPullback B S hS F h
@@ -505,16 +507,16 @@ product.  It is
 hypotheses read off the slice. -/
 theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {V : SmallEtale B S hS F}
     {W : Over V} {ι : Type*} [Finite ι] (Y : ι → Over V) (a : ∀ i, Y i ⟶ W)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W.left)))
-    (hY : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Y i).left)))
     (hfppf : Presieve.ofArrows
         (fun i ↦ (BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj (Y i).left))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map (a i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left)))
     [∀ i, Algebra Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj W.left), ⊤)
@@ -531,9 +533,9 @@ theorem faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage {V : SmallEtale 
       (∀ i, Γ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj (Y i).left), ⊤)) :=
   have _ := hW
-  have _ : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (Y i).left)) := hY
-  _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf halg
+  AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage _ hfppf halg
 
 /-! ### The sections of a coproduct of structure sheaves over an affine object -/
 
@@ -545,7 +547,7 @@ variable {V : (smallEtaleRingedSite B S hS F hF).C}
   (ι : ∀ _ : I, SheafOfModules.uliftForPresentation.{u + 1, u, r, r, t}
     (SheafOfModules.unit R) ⟶ N)
   (hN : IsColimit (Cofan.mk N ι)) (W : Over V)
-  (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS F).obj W.left)))
 
 /-- **The sections of a coproduct of copies of the universe lift of the structure sheaf over an
@@ -623,3 +625,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

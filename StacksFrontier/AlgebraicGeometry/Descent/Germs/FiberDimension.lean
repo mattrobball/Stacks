@@ -40,48 +40,50 @@ distinguished point, on which the two composites of representatives agree.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 open MorphismOfGerms
 
-private theorem fiberDimension_cast_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem fiberDimension_cast_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {y z : Y} (e : y = z) (x : f.fiber y) :
     topologicalKrullDimAt (f.fiber z)
-        (cast (congrArg (fun Z : Scheme.{u} => (Z : Type u))
+        (cast (congrArg (fun Z : AlgebraicGeometry.Scheme.{u} => (Z : Type u))
           (congrArg f.fiber e)) x) =
       topologicalKrullDimAt (f.fiber y) x := by
   cases e
   rfl
 
-private theorem fiberι_cast_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem fiberι_cast_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {y z : Y} (e : y = z) (x : f.fiber y) :
     f.fiberι z
-        (cast (congrArg (fun Z : Scheme.{u} => (Z : Type u))
+        (cast (congrArg (fun Z : AlgebraicGeometry.Scheme.{u} => (Z : Type u))
           (congrArg f.fiber e)) x) = f.fiberι y x := by
   cases e
   rfl
 
 private theorem fiberDimension_eq_of_etaleSquare
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
     (h' : U' ⟶ V') (h : U ⟶ V) (comm : a ≫ h = h' ≫ b)
-    [Etale a] [Etale b] (x : U') :
+    [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b] (x : U') :
     topologicalKrullDimAt (h.fiber (h (a x))) (h.asFiber (a x)) =
       topologicalKrullDimAt (h'.fiber (h' x)) (h'.asFiber x) := by
   have hbase : h (a x) = b (h' x) := congrArg (fun f : U' ⟶ V => f x) comm
   let φ := fiberMap h' a b h comm (h' x)
   let heT : (h.fiber (h (a x)) : Type u) = h.fiber (b (h' x)) :=
-    congrArg (fun Z : Scheme.{u} => (Z : Type u)) (congrArg h.fiber hbase)
+    congrArg (fun Z : AlgebraicGeometry.Scheme.{u} => (Z : Type u)) (congrArg h.fiber hbase)
   have hm : φ ≫ h.fiberι (b (h' x)) = h'.fiberι (h' x) ≫ a :=
     fiberMap_fiberι h' a b h comm (h' x)
   have hpoint : φ (h'.asFiber x) = cast heT (h.asFiber (a x)) := by
     apply (h.fiberι (b (h' x))).isEmbedding.injective
-    rw [← Scheme.Hom.comp_apply, hm, Scheme.Hom.comp_apply, Scheme.Hom.fiberι_asFiber,
-      fiberι_cast_eq h hbase, Scheme.Hom.fiberι_asFiber]
-  have : Etale φ := etale_fiberMap h' a b h comm (h' x)
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hm, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber,
+      fiberι_cast_eq h hbase, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
+  have : AlgebraicGeometry.Etale φ := etale_fiberMap h' a b h comm (h' x)
   calc
     _ = topologicalKrullDimAt (h.fiber (b (h' x))) (cast heT (h.asFiber (a x))) :=
       (fiberDimension_cast_eq h hbase (h.asFiber (a x))).symm
@@ -104,7 +106,7 @@ private theorem representativeFiberDimension_eq_of_etaleSquare
     (H : MorphismOfGerms.Representative U V)
     (hAa : MorphismOfGerms.mk A = a) (hBb : MorphismOfGerms.mk B = b)
     (hH'a : MorphismOfGerms.mk H' = h') (hH : MorphismOfGerms.mk H = h)
-    (hAet : Etale A.hom) (hBet : Etale B.hom)
+    (hAet : AlgebraicGeometry.Etale A.hom) (hBet : AlgebraicGeometry.Etale B.hom)
     (hsq : MorphismOfGerms.comp h' b =
       MorphismOfGerms.comp a h) :
     representativeFiberDimension H = representativeFiberDimension H' := by
@@ -116,46 +118,46 @@ private theorem representativeFiberDimension_eq_of_etaleSquare
   let α := MorphismOfGerms.compRepresentative A H
   let β := MorphismOfGerms.compRepresentative H' B
   let q₀ : α.source.toScheme ⟶ H.source.toScheme :=
-    (Scheme.Hom.isoImage A.source.ι (A.hom ⁻¹ᵁ H.source)).inv ≫ A.hom ∣_ H.source
+    (AlgebraicGeometry.Scheme.Hom.isoImage A.source.ι (A.hom ⁻¹ᵁ H.source)).inv ≫ A.hom ∣_ H.source
   let r₀ : β.source.toScheme ⟶ B.source.toScheme :=
-    (Scheme.Hom.isoImage H'.source.ι (H'.hom ⁻¹ᵁ B.source)).inv ≫ H'.hom ∣_ B.source
+    (AlgebraicGeometry.Scheme.Hom.isoImage H'.source.ι (H'.hom ⁻¹ᵁ B.source)).inv ≫ H'.hom ∣_ B.source
   let q : W.toScheme ⟶ H.source.toScheme := U'.scheme.homOfLE hWG ≫ q₀
   let r : W.toScheme ⟶ B.source.toScheme := U'.scheme.homOfLE hWF ≫ r₀
   let D : H'.source.toScheme.Opens := H'.hom ⁻¹ᵁ B.source
   let s₀ : β.source.toScheme ⟶ H'.source.toScheme :=
-    (Scheme.Hom.isoImage H'.source.ι D).inv ≫ D.ι
+    (AlgebraicGeometry.Scheme.Hom.isoImage H'.source.ι D).inv ≫ D.ι
   let s : W.toScheme ⟶ H'.source.toScheme := U'.scheme.homOfLE hWF ≫ s₀
-  have : Etale q₀ := by
+  have : AlgebraicGeometry.Etale q₀ := by
     dsimp [q₀, α, MorphismOfGerms.compRepresentative]
     infer_instance
-  have : Etale s₀ := by
+  have : AlgebraicGeometry.Etale s₀ := by
     dsimp [s₀, β, D, MorphismOfGerms.compRepresentative]
     infer_instance
-  have : Etale q := by dsimp [q]; infer_instance
-  have : Etale s := by dsimp [s]; infer_instance
+  have : AlgebraicGeometry.Etale q := by dsimp [q]; infer_instance
+  have : AlgebraicGeometry.Etale s := by dsimp [s]; infer_instance
   have hsq₂ : s ≫ H'.hom = r ≫ B.source.ι := by
     simp [s, s₀, r, r₀, D, β,
-      MorphismOfGerms.compRepresentative, morphismRestrict_ι, Category.assoc]
+      MorphismOfGerms.compRepresentative, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   let x' : W.toScheme := ⟨U'.point, hxW⟩
   have hqpoint : q x' = (⟨U.point, H.mem_source⟩ : H.source.toScheme) := by
     change q₀ (U'.scheme.homOfLE hWG ⟨U'.point, hxW⟩) = _
-    rw [Scheme.homOfLE_apply' hWG U'.point hxW]
+    rw [AlgebraicGeometry.Scheme.homOfLE_apply' hWG U'.point hxW]
     apply Subtype.ext
     change H.source.ι ((A.hom ∣_ H.source)
       ((A.source.ι.isoImage _).inv ⟨U'.point, _⟩)) = U.point
-    rw [← A.map_point, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← A.map_point, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
     change ((A.source.ι.isoImage _).inv ≫ (A.hom ⁻¹ᵁ H.source).ι ≫ A.hom) ⟨U'.point, _⟩ = _
-    rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     change A.hom (U'.scheme.homOfLE _ ⟨U'.point, _⟩) = A.hom ⟨U'.point, A.mem_source⟩
     apply congrArg (fun p : A.source.toScheme ↦ A.hom p)
     apply Subtype.ext
     simp
   have hspoint : s x' = (⟨U'.point, H'.mem_source⟩ : H'.source.toScheme) := by
     change s₀ (U'.scheme.homOfLE hWF ⟨U'.point, hxW⟩) = _
-    rw [Scheme.homOfLE_apply' hWF U'.point hxW]
+    rw [AlgebraicGeometry.Scheme.homOfLE_apply' hWF U'.point hxW]
     apply Subtype.ext
     change ((H'.source.ι.isoImage D).inv ≫ D.ι ≫ H'.source.ι) ⟨U'.point, _⟩ = U'.point
-    rw [Scheme.Hom.isoImage_inv_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι]
     rfl
   calc
     representativeFiberDimension H =
@@ -197,3 +199,4 @@ public theorem fiberDimensionAt_isEtaleLocalOnSourceAndTarget (d : ℕ∞) :
       a b h' h A B H' H hAa hBb hH' hH hAet hBet hsq).trans hHd⟩
 
 end AlgebraicGeometry
+end Stacks

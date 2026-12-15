@@ -108,17 +108,19 @@ phrased at the algebraic space.
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- If the stabilizer of `G` is flat and locally of finite presentation over `U`, and the source
@@ -252,8 +254,8 @@ theorem exists_covering_hom_arrows_of_toArrowStabilizerQuotientSpace_eq
   simp only [arrowStabilizerQuotientPreRelation_source_left,
     arrowStabilizerQuotientPreRelation_target_left, Over.mk_left] at hrel
   have _inst := isLocallySurjective_toArrowStabilizerQuotient G
-  refine (BigFppfOver.topology C S hS).exists_covering_of_refine
-    (Space.fppf_hypercover_sieve_mem hS T E hE) ?_
+  refine (CategoryTheory.GrothendieckTopology.exists_covering_of_refine (BigFppfOver.topology C S hS)
+    (Space.fppf_hypercover_sieve_mem hS T E hE)) ?_
   rintro V f ⟨Y, h, g, hg, rfl⟩
   rcases hg with ⟨k⟩
   obtain ⟨rk, hrks, hrkt⟩ := hrel k
@@ -291,3 +293,4 @@ theorem isGerbeOver_quotientStackToBase_overArrowStabilizerQuotient
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

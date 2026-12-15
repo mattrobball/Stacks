@@ -45,32 +45,32 @@ namespace Stacks.Chow
 /-- `𝒪_Y` is an invertible `𝒪_Y`-module, in the spelling of the zero scheme of Stacks 02OQ. -/
 instance isInvertible_sheafObj_unitModule (Y : Scheme.{u}) :
     AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property
-      (Scheme.unitModule Y) :=
+      (AlgebraicGeometry.Scheme.unitModule Y) :=
   Stacks.Ample.isInvertibleModule_unit Y
 
 /-- **The zero scheme of a pulled-back function is the inverse image of the zero scheme.** -/
 theorem zeroScheme_unitModule_appTop {Y' Y : Scheme.{u}} (f : Y' ⟶ Y) (g : Γ(Y, ⊤)) :
-    Stacks.Divisors.zeroScheme Y' (Scheme.unitModule Y') (f.appTop g) =
-      (Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g).comap f := by
-  rw [← Stacks.Divisors.zeroScheme_pullback f (Scheme.unitModule Y) g]
-  exact (AlgebraicGeometry.zeroScheme_eq_of_iso (Scheme.Modules.pullbackUnitIso f)
+    Stacks.Divisors.zeroScheme Y' (AlgebraicGeometry.Scheme.unitModule Y') (f.appTop g) =
+      (Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g).comap f := by
+  rw [← Stacks.Divisors.zeroScheme_pullback f (AlgebraicGeometry.Scheme.unitModule Y) g]
+  exact (AlgebraicGeometry.zeroScheme_eq_of_iso (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f)
     (AlgebraicGeometry.SectionsEqualizer.pullbackUnitIso_unit f g)).symm
 
 /-- **`𝒪_Y` restricts trivially along any morphism.** -/
 theorem isTrivial_pullback_unitModule {Z Y : Scheme.{u}} (i : Z ⟶ Y) :
     AlgebraicGeometry.SheafOfModules.IsTrivial Z.sheaf.obj Z.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj (Scheme.unitModule Y)) :=
-  ⟨Scheme.Modules.pullbackUnitIso i⟩
+      ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.unitModule Y)) :=
+  ⟨AlgebraicGeometry.Scheme.Modules.pullbackUnitIso i⟩
 
 /-- **`[Z(g)]_{n-1} = div(g)`, coefficientwise.** On an integral scheme of delta-dimension `n`,
 the cycle of the zero scheme of a nonzero function `g` has the order of vanishing of `g` as its
 coefficient at every point. -/
 theorem cycleAssociatedToZeroScheme_unitModule_apply (C : ChowSituation.{u}) {Y : Scheme.{u}}
-    (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y] [IsLocallyNoetherian Y] {n : ℤ}
+    (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) (g : Γ(Y, ⊤)) (hg : g ≠ 0) (y : Y) :
     haveI : Nonempty (⊤ : Y.Opens) := ⟨⟨y, trivial⟩⟩
     (cycleAssociatedToClosedSubscheme C p
-        (Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g).subschemeι (n - 1)).val y =
+        (Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g).subschemeι (n - 1)).val y =
       Y.ord (Y.germToFunctionField ⊤ g) y := by
   have : Nonempty (⊤ : Y.Opens) := ⟨⟨y, trivial⟩⟩
   by_cases hco : Order.coheight y = 1
@@ -78,7 +78,7 @@ theorem cycleAssociatedToZeroScheme_unitModule_apply (C : ChowSituation.{u}) {Y 
       (U := ⊤) trivial
     have : Nonempty (U : Y.Opens) := ⟨⟨y, hyU⟩⟩
     have h := Stacks.ChernCap42.cycleAssociatedToZeroScheme_apply_eq_ord C p hn
-      (Scheme.unitModule Y) g hg hco (U := ⟨U, hU⟩) (Iso.refl _) hyU
+      (AlgebraicGeometry.Scheme.unitModule Y) g hg hco (U := ⟨U, hU⟩) (Iso.refl _) hyU
     refine h.trans ?_
     congr 1
     exact TopCat.Presheaf.germ_res_apply _ _ _ _ _
@@ -87,13 +87,13 @@ theorem cycleAssociatedToZeroScheme_unitModule_apply (C : ChowSituation.{u}) {Y 
     exact hco ((relativeDimension_eq_sub_one_iff_coheight_eq_one C p hn y).mp
       ((mem_cyclesOfDimension_iff_forall_point C p (n - 1) _).mp
         (cycleAssociatedToClosedSubscheme C p
-          (Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g).subschemeι
+          (Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g).subschemeι
               (n - 1)).property y hne))
 
 /-- The restriction of a function to an integral closed subscheme not contained in its zero
 scheme is nonzero. -/
 theorem appTop_subschemeι_ne_zero {Y : Scheme.{u}} (g : Γ(Y, ⊤)) (Z : Y.IdealSheafData)
-    (hnot : ¬ Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g ≤ Z) :
+    (hnot : ¬ Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g ≤ Z) :
     Z.subschemeι.appTop g ≠ 0 := by
   refine fun h0 ↦ hnot ?_
   rw [← Stacks.Divisors.comap_eq_bot_iff_le, ← zeroScheme_unitModule_appTop, h0]
@@ -105,15 +105,15 @@ function `g`, the cycle `[Z ∩ D]_k`, pushed into `Y`, is the pushforward of th
 of `g|_Z`. -/
 theorem properPushforward_gysinCycleMapComponent_unitModule (C : ChowSituation.{u})
     {Y : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (g : Γ(Y, ⊤))
-    (Z : Y.IdealSheafData) (hZ : IsIntegral Z.subscheme)
+    (Z : Y.IdealSheafData) (hZ : AlgebraicGeometry.IsIntegral Z.subscheme)
     (hDim : schemeDeltaDimension C (Z.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
-    (hnot : ¬ Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g ≤ Z) (y : Y) :
+    (hnot : ¬ Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g ≤ Z) (y : Y) :
     letI := hZ
     haveI : Nonempty (⊤ : Z.subscheme.Opens) :=
       ⟨⟨genericPoint Z.subscheme, trivial⟩⟩
-    (properPushforward C ((Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g).subschemeι ≫ p)
-        p (Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g).subschemeι rfl k
-        (gysinCycleMapComponent C p k (Scheme.unitModule Y) g Z hZ hDim)).val y =
+    (properPushforward C ((Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g).subschemeι ≫ p)
+        p (Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g).subschemeι rfl k
+        (gysinCycleMapComponent C p k (AlgebraicGeometry.Scheme.unitModule Y) g Z hZ hDim)).val y =
       (properPushforward C (Z.subschemeι ≫ p) p Z.subschemeι rfl ((k + 1) - 1)
         (principalDivisorCycle C (Z.subschemeι ≫ p) hDim
           (Z.subscheme.germToFunctionField ⊤ (Z.subschemeι.appTop g)))).val y := by
@@ -121,22 +121,22 @@ theorem properPushforward_gysinCycleMapComponent_unitModule (C : ChowSituation.{
   have : Nonempty (⊤ : Z.subscheme.Opens) := ⟨⟨genericPoint Z.subscheme, trivial⟩⟩
   have : IsLocallyNoetherian Z.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (Z.subschemeι ≫ p)
-  set D := Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g with hD
-  rw [gysinCycleMapComponent_of_not_le C p k (Scheme.unitModule Y) g Z hZ hDim hnot,
+  set D := Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g with hD
+  rw [gysinCycleMapComponent_of_not_le C p k (AlgebraicGeometry.Scheme.unitModule Y) g Z hZ hDim hnot,
     properPushforward_cycleAssociatedToClosedSubscheme_of_isClosedImmersion_comp]
   -- the principal divisor on `Z` is the cycle of the zero scheme of `g|_Z`
   have hprin : (principalDivisorCycle C (Z.subschemeι ≫ p) hDim
         (Z.subscheme.germToFunctionField ⊤ (Z.subschemeι.appTop g)) :
           CycleGroup C (Z.subschemeι ≫ p) ((k + 1) - 1)) =
       cycleAssociatedToClosedSubscheme C (Z.subschemeι ≫ p)
-        (Stacks.Divisors.zeroScheme Z.subscheme (Scheme.unitModule Z.subscheme)
+        (Stacks.Divisors.zeroScheme Z.subscheme (AlgebraicGeometry.Scheme.unitModule Z.subscheme)
           (Z.subschemeι.appTop g)).subschemeι ((k + 1) - 1) := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_)
     rw [principalDivisorCycle_apply]
     exact (cycleAssociatedToZeroScheme_unitModule_apply C (Z.subschemeι ≫ p) hDim _
       (appTop_subschemeι_ne_zero g Z hnot) z).symm
   rw [hprin, properPushforward_cycleAssociatedToClosedSubscheme_of_isClosedImmersion_comp]
-  have hE : Stacks.Divisors.zeroScheme Z.subscheme (Scheme.unitModule Z.subscheme)
+  have hE : Stacks.Divisors.zeroScheme Z.subscheme (AlgebraicGeometry.Scheme.unitModule Z.subscheme)
       (Z.subschemeι.appTop g) = D.comap Z.subschemeι := zeroScheme_unitModule_appTop _ g
   rw [show ((k + 1) - 1 : ℤ) = k by ring]
   obtain ⟨e₁, he₁⟩ := Stacks.ChernCap42.exists_iso_comap_sup Z D Z.subschemeι (Iso.refl _)
@@ -156,9 +156,9 @@ theorem properPushforward_gysinCycleMapComponent_unitModule (C : ChowSituation.{
 theorem gysinCycleMapPushforward_unitModule_apply (C : ChowSituation.{u}) {Y : Scheme.{u}}
     (p : Y ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (g : Γ(Y, ⊤)) (β : CycleGroup C p (k + 1))
     (hβ : ∀ w : cycleSupportIndex β,
-      ¬ Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g ≤ integralComponentAt w.val)
+      ¬ Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g ≤ integralComponentAt w.val)
     (y : Y) :
-    (gysinCycleMapPushforward C p k (Scheme.unitModule Y) g
+    (gysinCycleMapPushforward C p k (AlgebraicGeometry.Scheme.unitModule Y) g
         (isTrivial_pullback_unitModule _) β).val y =
       ∑ᶠ w : cycleSupportIndex β, β.val w.val *
         (letI := isIntegral_integralComponentAt w.val
@@ -170,7 +170,7 @@ theorem gysinCycleMapPushforward_unitModule_apply (C : ChowSituation.{u}) {Y : S
             (schemeDeltaDimension_cycleSupportIndex β w)
             ((integralComponentAt w.val).subscheme.germToFunctionField ⊤
               ((integralComponentAt w.val).subschemeι.appTop g)))).val y) := by
-  set D := Stacks.Divisors.zeroScheme Y (Scheme.unitModule Y) g with hD
+  set D := Stacks.Divisors.zeroScheme Y (AlgebraicGeometry.Scheme.unitModule Y) g with hD
   have hterm : ∀ w : cycleSupportIndex β,
       (let := isIntegral_integralComponentAt w.val
        have : Nonempty (⊤ : (integralComponentAt w.val).subscheme.Opens) :=
@@ -182,23 +182,23 @@ theorem gysinCycleMapPushforward_unitModule_apply (C : ChowSituation.{u}) {Y : S
           ((integralComponentAt w.val).subscheme.germToFunctionField ⊤
             ((integralComponentAt w.val).subschemeι.appTop g)))).val y) =
         (properPushforward C (D.subschemeι ≫ p) p D.subschemeι rfl k
-          (gysinCycleMapComponent C p k (Scheme.unitModule Y) g (integralComponentAt w.val)
+          (gysinCycleMapComponent C p k (AlgebraicGeometry.Scheme.unitModule Y) g (integralComponentAt w.val)
             (isIntegral_integralComponentAt w.val)
             (schemeDeltaDimension_cycleSupportIndex β w))).val y := fun w ↦
     (properPushforward_gysinCycleMapComponent_unitModule C p k g (integralComponentAt w.val)
       (isIntegral_integralComponentAt w.val) (schemeDeltaDimension_cycleSupportIndex β w)
       (hβ w) y).symm
   simp only [hterm]
-  have hL : (gysinCycleMapPushforward C p k (Scheme.unitModule Y) g
+  have hL : (gysinCycleMapPushforward C p k (AlgebraicGeometry.Scheme.unitModule Y) g
         (isTrivial_pullback_unitModule _) β).val y =
       (properPushforward C (D.subschemeι ≫ p) p D.subschemeι rfl k
-        (gysinCycleMap C p k (Scheme.unitModule Y) g (isTrivial_pullback_unitModule _) β)).val y :=
+        (gysinCycleMap C p k (AlgebraicGeometry.Scheme.unitModule Y) g (isTrivial_pullback_unitModule _) β)).val y :=
     rfl
   rw [hL]
   by_cases hy : y ∈ Set.range D.subschemeι.base
   · obtain ⟨d, rfl⟩ := hy
     simp only [properPushforward_apply_image_of_isClosedImmersion]
-    exact isGysinCycleMap_gysinCycleMap C p k (Scheme.unitModule Y) g
+    exact isGysinCycleMap_gysinCycleMap C p k (AlgebraicGeometry.Scheme.unitModule Y) g
       (isTrivial_pullback_unitModule _)
       (fun x : cycleSupportIndex β ↦ integralComponentAt x.val)
       (fun x ↦ isIntegral_integralComponentAt x.val)

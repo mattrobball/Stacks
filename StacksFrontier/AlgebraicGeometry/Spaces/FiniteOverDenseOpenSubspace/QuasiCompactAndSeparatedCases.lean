@@ -14,15 +14,17 @@ subspace of the target (Stacks 0ACZ), and so is a separated morphism locally of 
 via quasi-separated open neighbourhoods of the points of codimension zero (Stacks 0AD0).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
@@ -99,7 +101,7 @@ private lemma exists_dense_open_subspace_containing_zero_points
   exact hzero hy
 
 private noncomputable def topSubfunctorIso'
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} :
     (⊤ : Subfunctor X).toFunctor ≅ X :=
   { hom := (⊤ : Subfunctor X).ι
@@ -113,7 +115,7 @@ private theorem top_isOpenSubspace
     IsOpenSubspace B S hS (⊤ : Subfunctor X) := by
   let Q := MorphismProperty.presheaf
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
   let : Q.RespectsIso := inferInstance
   exact ⟨algebraicSpace_of_iso B S hS (topSubfunctorIso' (X := X)).symm hX,
     MorphismProperty.RespectsIso.postcomp Q (⊤ : Subfunctor X).ι
@@ -221,7 +223,7 @@ private theorem finite_pullback_of_finite_open_subspace_covering_zero_points
     (hcomm : g ≫ V.ι = U.ι ≫ f)
     (hfinite : IsFinite B S hS g)
     (hq : IsSeparated B S hS (pullback.snd f V.ι))
-    (hzero : {x : points B S hS (pullback f V.ι) |
+    (hzero : {x : points B S hS (Limits.pullback f V.ι) |
         localRingDimension B S hS x = 0} ⊆
       Set.range (pointsMap B S hS
         (U.preimage (pullback.fst f V.ι)).toFunctor
@@ -355,7 +357,7 @@ private theorem isFinite_of_finite_restriction_containing_zero_points
     (hfinite : IsFinite B S hS
       (pullback.snd (U.ι ≫ f) V.ι)) :
     IsFinite B S hS (pullback.snd f V.ι) := by
-  let P := pullback f V.ι
+  let P := Limits.pullback f V.ι
   let p : P ⟶ X := pullback.fst f V.ι
   let q : P ⟶ V.toFunctor := pullback.snd f V.ι
   let hP := isAlgebraicSpace_pullback B S hS f V.ι hX hV.1 hY
@@ -377,7 +379,7 @@ private theorem isFinite_of_finite_restriction_containing_zero_points
     B S hS hP hX p hpopen x hx)
 
 private theorem exists_dense_open_isFinite_of_separated_quasiSeparated_target
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -491,7 +493,7 @@ private theorem exists_affine_open_neighborhood_of_representable
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hrep : Y.IsRepresentable) (y : points B S hS Y) :
     ∃ (U : BigFppfOver B S hS) (j : yoneda.obj U ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsOpenImmersion B S hS j ∧
       y ∈ Set.range (pointsMap B S hS (yoneda.obj U) j) := by
   classical
@@ -503,7 +505,7 @@ private theorem exists_affine_open_neighborhood_of_representable
   change p.class B S hS (yoneda.obj T) = pointsMap B S hS Y e.inv y at hp
   let m : p.siteObject B S hS (yoneda.obj T) ⟶ T := p.value
   let z := Q.map m (IsLocalRing.closedPoint p.carrier)
-  obtain ⟨A, hA, hzA, _⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨A, hA, hzA, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := Q.obj T) (U := ⊤) (x := z) trivial
   have hAcontains : B.Contains A.toScheme :=
     (Scheme.size_coe_opens_le (Q.obj T) A).trans_lt T.left.property
@@ -560,7 +562,7 @@ private theorem exists_affine_open_neighborhood_of_representable
     rw [hl]
   refine ⟨U, yoneda.map k ≫ e.hom, hA, ?_, ?_⟩
   · let P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) Q
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
     have hkopen : P k := by
       change AlgebraicGeometry.IsOpenImmersion (Q.map k)
       rw [hk]
@@ -568,12 +570,12 @@ private theorem exists_affine_open_neighborhood_of_representable
     let : ObjectProperty.IsClosedUnderIsomorphisms
         (AlgebraicGeometry.schemeSizeBelow B.cutoff) := ⟨by
       intro X Y e h
-      change Y.size < B.cutoff
+      change (AlgebraicGeometry.Scheme.size Y) < B.cutoff
       rwa [← Scheme.size_congr e]⟩
     let : ObjectProperty.IsClosedUnderLimitsOfShape
         (AlgebraicGeometry.schemeSizeBelow B.cutoff) WalkingCospan := .mk' (by
       rintro _ ⟨G, hG⟩
-      change (limit G).size < B.cutoff
+      change (AlgebraicGeometry.Scheme.size (limit G)) < B.cutoff
       rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan G))]
       exact Scheme.size_pullback_lt _ _ (hG .left) (hG .right))
     let : HasPullbacks B.Schemes := hasLimitsOfShape_of_closedUnderLimits
@@ -609,7 +611,7 @@ theorem exists_quasiSeparated_open_neighborhood_of_zero
       IsQuasiCompactSpace B S hS W.toFunctor ∧
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal W.toFunctor ∧
       (∃ T : BigFppfOver B S hS,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
           Nonempty (yoneda.obj T ≅ W.toFunctor)) ∧
       y ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
   obtain ⟨⟨V, hV, hrep, hdense, hcomp, _⟩, hYcomp⟩ :=
@@ -704,7 +706,7 @@ private theorem exists_finite_open_neighborhood_of_separated
       IsFinite B S hS (pullback.snd f V.ι) := by
   obtain ⟨W, hW, _hWqc, hWqs, _hWrep, w, hw⟩ :=
     exists_quasiSeparated_open_neighborhood_of_zero B S hS hY hYdecent hYzero y hy
-  let P := pullback f W.ι
+  let P := Limits.pullback f W.ι
   let p : P ⟶ X := pullback.fst f W.ι
   let q : P ⟶ W.toFunctor := pullback.snd f W.ι
   have hP := isAlgebraicSpace_pullback B S hS f W.ι hX hW.1 hY
@@ -777,3 +779,4 @@ theorem exists_dense_open_isFinite_of_separated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

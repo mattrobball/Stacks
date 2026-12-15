@@ -42,7 +42,7 @@ of a morphism `g` to `ℙⁿ_ℤ` on an open cover is the pullback of `𝒪(1)` 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.ProjectiveSpaceModuli Stacks.ProjectiveFromSections
 open Stacks.AmpleProjectiveImmersion Stacks.TwistPullbackPinned Stacks.SectionsToProjectiveSpace
@@ -56,7 +56,7 @@ namespace Stacks.Chow.FreeTower
 adjunction at it. -/
 theorem pullbackGlobalSections_eq_unitSection {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules)
     (s : Γ(F, ⊤)) :
-    pullbackGlobalSections f F s =
+    AlgebraicGeometry.pullbackGlobalSections f F s =
       Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection f F ⊤ s := by
   change ((Scheme.Modules.pullback f).obj F).presheaf.map
       (eqToHom (by simp : (⊤ : X.Opens) = f ⁻¹ᵁ ⊤)).op
@@ -74,7 +74,7 @@ variable {A B σ τ : Type u} [CommRing A] [CommRing B] [SetLike σ A] [AddSubgr
 `a ∈ 𝒜₁` to the section attached to `φ a`. -/
 theorem twistMap_degreeSection (a : 𝒜 1) :
     (Stacks.ProjTwistComparison.twistMap φ hφ ((1 : ℕ) : ℤ)).val.app (op ⊤)
-      (pullbackGlobalSections (AlgebraicGeometry.Proj.map φ hφ)
+      (AlgebraicGeometry.pullbackGlobalSections (AlgebraicGeometry.Proj.map φ hφ)
         (twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) (degreeSection 𝒜 1 a)) =
       degreeSection ℬ 1 ⟨φ a, φ.map_mem a.property⟩ := by
   refine (congrArg (CategoryTheory.ConcreteCategory.hom
@@ -108,7 +108,7 @@ theorem epi_twistMap_of_cover
     ℬ (φ.map_mem a.property) hVb).2 ((twistingSheaf ℬ ((1 : ℕ) : ℤ)).val.map (homOfLE hVU).op t)
   set M := (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map φ hφ)).obj
     (twistingSheaf 𝒜 ((1 : ℕ) : ℤ))
-  set s₀ := pullbackGlobalSections (AlgebraicGeometry.Proj.map φ hφ)
+  set s₀ := AlgebraicGeometry.pullbackGlobalSections (AlgebraicGeometry.Proj.map φ hφ)
     (twistingSheaf 𝒜 ((1 : ℕ) : ℤ)) (degreeSection 𝒜 1 a)
   refine ⟨V, hVU, ⟨hx, ha⟩, (M.smul r).asHom.hom (M.val.map (homOfLE (le_top : V ≤ ⊤)).op s₀), ?_⟩
   refine (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.app_smul_map
@@ -149,7 +149,7 @@ variable {B τ : Type u} [CommRing B] [SetLike τ B] [AddSubgroupClass τ B] {�
   (hφ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant (coordGrading.{u} m)).map φ)
 
 /-- `Proj.map φ`, as a morphism to the integral model of projective space. -/
-abbrev projMap : AlgebraicGeometry.Proj ℬ ⟶ projectiveSpaceAtUniverse.{u} m :=
+abbrev projMap : AlgebraicGeometry.Proj ℬ ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m :=
   AlgebraicGeometry.Proj.map φ hφ
 
 include hφ in
@@ -162,7 +162,7 @@ theorem exists_mem_basicOpen_map_X (x : AlgebraicGeometry.Proj ℬ) :
       (AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X m)
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hint.ge
     (show (projMap φ hφ).base x ∈
-      (⊤ : (projectiveSpaceAtUniverse.{u} m).Opens) from trivial))
+      (⊤ : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m).Opens) from trivial))
   exact ⟨i, hi⟩
 
 variable [AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj ℬ).presheaf
@@ -197,14 +197,14 @@ end Coord
 section LocalToGlobal
 
 variable {P : Scheme.{u}} {n : ℕ} (L : P.Modules) [Stacks.Ample.IsInvertibleModule P L]
-  (s : Fin (n + 1) → Γ(L, ⊤)) (g : P ⟶ projectiveSpaceAtUniverse.{u} n)
+  (s : Fin (n + 1) → Γ(L, ⊤)) (g : P ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
 
 /-- `L` with the sections `s` is identified with the tautological pair of `g` after pullback
 along `c`. -/
 def IsTautologicalOn {Y : Scheme.{u}} (c : Y ⟶ P) : Prop :=
   ∃ δ : (Scheme.Modules.pullback c).obj L ≅
       (Scheme.Modules.pullback (c ≫ g)).obj (twistingSheafAtUniverse.{u} n),
-    ∀ i, Scheme.Modules.Hom.app δ.hom ⊤ (pullbackGlobalSections c L (s i)) =
+    ∀ i, Scheme.Modules.Hom.app δ.hom ⊤ (AlgebraicGeometry.pullbackGlobalSections c L (s i)) =
       pullbackCoordSection (c ≫ g) i
 
 variable {L s g}
@@ -213,7 +213,7 @@ variable {L s g}
 `Stacks.NonvanishingPullback.pullbackGlobalSection`. -/
 theorem pullbackGlobalSections_eq_nonvanishingPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
     (M : Y.Modules) (t : Γ(M, ⊤)) :
-    pullbackGlobalSections f M t = Stacks.NonvanishingPullback.pullbackGlobalSection f M t := by
+    AlgebraicGeometry.pullbackGlobalSections f M t = Stacks.NonvanishingPullback.pullbackGlobalSection f M t := by
   change ((Scheme.Modules.pullback f).obj M).presheaf.map
       (eqToHom (show f ⁻¹ᵁ (⊤ : Y.Opens) = ⊤ from rfl)).op
       (Stacks.NonvanishingPullback.pullbackGlobalSection f M t) = _
@@ -230,7 +230,7 @@ theorem generatesStalks_of_isTautologicalOn
   obtain ⟨i, hi⟩ := exists_mem_nvCover_of_generatesStalks _ (tautological (c ≫ g)).generates y
   refine ⟨i, ?_⟩
   have hi' : y ∈ Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback c).obj L)
-      (pullbackGlobalSections c L (s i)) := by
+      (AlgebraicGeometry.pullbackGlobalSections c L (s i)) := by
     rw [← Stacks.Ample.nonvanishingLocus_congr δ, hδ i]
     exact hi
   rw [pullbackGlobalSections_eq_nonvanishingPullback] at hi'

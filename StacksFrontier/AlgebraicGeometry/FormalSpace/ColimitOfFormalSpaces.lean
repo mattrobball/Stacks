@@ -41,15 +41,17 @@ and given that every scheme-valued point of `colim E` factors through a stage, t
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `E` be a diagram of fppf sheaves over `S` indexed by a preorder, and let `G` be a family
 of diagrams on the same index with morphisms `α k : G k ⟶ E` such that each `(α k).app i` is
@@ -75,7 +77,7 @@ theorem isFormalAlgebraicSpace_of_chartSystem
       IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k)) (colimit.ι E i))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      ∀ i : Λ, Sheaf.IsLocallySurjective (Sigma.desc (fun k ↦ (α k).app i)))
+      ∀ i : Λ, Sheaf.IsLocallySurjective (Limits.Sigma.desc (fun k ↦ (α k).app i)))
     (hfac : ∀ (U : BigFppfOver B S hS)
       (ξ : (uliftYoneda.{u + 1}).obj U ⟶ (colimit E).obj),
       ∃ (i : Λ) (ξ' : (uliftYoneda.{u + 1}).obj U ⟶ (E.obj i).obj),
@@ -107,9 +109,9 @@ theorem isFormalAlgebraicSpace_of_chartSystem
       simpa using h
     have hcolim : eZ.inv ≫ k = eZ.inv ≫ l := by
       refine colimit.hom_ext (fun i ↦ ?_)
-      have hepi : Epi (Sigma.desc (fun m ↦ (α m).app i)) :=
+      have hepi : Epi (Limits.Sigma.desc (fun m ↦ (α m).app i)) :=
         (Sheaf.isLocallySurjective_iff_epi _).mp (hcov i)
-      refine (cancel_epi (Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
+      refine (cancel_epi (Limits.Sigma.desc (fun m ↦ (α m).app i))).1 (Sigma.hom_ext _ _ (fun m ↦ ?_))
       have hm := hζkl m
       simp only [Category.assoc] at hm
       have hm2 := congrArg (fun t ↦ colimit.ι (G m) i ≫ t) hm
@@ -120,3 +122,4 @@ theorem isFormalAlgebraicSpace_of_chartSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

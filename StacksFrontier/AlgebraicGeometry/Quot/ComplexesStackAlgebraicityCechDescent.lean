@@ -34,6 +34,7 @@ Stacks 0DLH, granted Stacks 0DLA, is `complexesFunctor_isStackInGroupoids_of_cec
 * [Stacks Project, Tag 0DLM](https://stacks.math.columbia.edu/tag/0DLM)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -45,11 +46,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
 
 universe u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -83,10 +85,10 @@ attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules
 * `h0DIQ`: existence of a pseudo-coherent limit of a compatible system of pseudo-coherent
   complexes over towers `Spec R_n` of `Spec Λ`, `Λ` of finite type over `ℤ` (Stacks 0DIQ). -/
 theorem isAlgebraicStack_complexes_of_cechDescent_of_derivedExistence
-    (h0DLA : ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
+    (h0DLA : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS),
       D.CechDescent)
     (h0DIQ : ∀ (Λ : Type u) [CommRing Λ] [Algebra.FiniteType ℤ Λ]
-      (hΛ : B.Contains (Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
+      (hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))) (D : ComplexesSituation B _ hΛ)
       {level : ℕ → SchemesOver D.Y} {transition : ∀ n, level n ⟶ level (n + 1)}
       (L : D.SpecLimitTower level transition)
       (K : ∀ n, derivedModules B _ hΛ (D.space (level n))),
@@ -98,10 +100,10 @@ theorem isAlgebraicStack_complexes_of_cechDescent_of_derivedExistence
         (smallEtaleRingedSite B _ hΛ (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B _ hΛ).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
-    {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
+    {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (complexesBasedCategory D) :=
   isAlgebraicStack_complexes_of_external_of_baseArtin_of_openVersality_changeOfBase h0DLA h0DIQ
     (fun Λ _ _ hΛ => isPushout_of_isFlat_of_isPushout_schemeSpace B _ hΛ)
@@ -119,7 +121,7 @@ theorem isAlgebraicStack_complexes_of_cechDescent_of_derivedExistence
 /-- In Situation 0DLE with `Y` final and `S` locally Noetherian, `Complexes_{X/S}` is strongly
 formally effective, given `h0DIQ`: existence of a pseudo-coherent limit of a compatible system of
 pseudo-coherent complexes over towers `Spec R_n` (Stacks 0DIQ). -/
-theorem isStronglyFormallyEffective_complexes_of_specLimitTower {S : Scheme.{u}}
+theorem isStronglyFormallyEffective_complexes_of_specLimitTower {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (D : ComplexesSituation B S hS)
     (h0DIQ : ∀ {level : ℕ → SchemesOver D.Y} {transition : ∀ n, level n ⟶ level (n + 1)}
       (L : D.SpecLimitTower level transition)
@@ -132,7 +134,7 @@ theorem isStronglyFormallyEffective_complexes_of_specLimitTower {S : Scheme.{u}}
         (smallEtaleRingedSite B S hS (D.space L.T).obj (D.space L.T).property).IsPseudoCoherent E ∧
         ∃ ψ : ∀ n, ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (L.toLimit n))).obj E ⟶ K n, (∀ n, IsIso (ψ n)) ∧
-          ∀ n, Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
+          ∀ n, CategoryTheory.Functor.fibreComp (D.compComparison (transition n) (L.toLimit (n + 1))) (φ n)
               (ψ (n + 1)) =
             (D.relativeMapComparison (L.transition_toLimit n)).hom.app E ≫ ψ n)
     [_root_.AlgebraicGeometry.IsLocallyNoetherian S] (hY : IsTerminal D.Y) :
@@ -143,3 +145,4 @@ theorem isStronglyFormallyEffective_complexes_of_specLimitTower {S : Scheme.{u}}
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

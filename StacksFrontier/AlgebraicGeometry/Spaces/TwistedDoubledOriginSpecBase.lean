@@ -57,30 +57,32 @@ change `X_{k'}` over `Spec k`, so no second site is needed and part (6) is reuse
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Polynomial.algebra
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- The structure morphism `S = Spec k[x] ⟶ Spec k` of the base. -/
-def specBase : base k ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))
+def specBase : base k ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))
 
 /-- The morphism `Spec k' ⟶ Spec k` of the quadratic Galois extension. This is the one-member
 covering the closing claim of the example is about. -/
-def specExtension : Spec (.of K) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k K))
+def specExtension : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
 
 /-- The structure morphism `U = Spec k'[x] ⟶ Spec k'` of the chart. -/
-def coverToSpecExtension : cover K ⟶ Spec (.of K) :=
-  Spec.map (CommRingCat.ofHom (algebraMap K (Polynomial K)))
+def coverToSpecExtension : cover K ⟶ AlgebraicGeometry.Spec (.of K) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K (Polynomial K)))
 
 /-- **The chart is the base change of the base along `Spec k' ⟶ Spec k`**: the square
 
@@ -89,7 +91,7 @@ def coverToSpecExtension : cover K ⟶ Spec (.of K) :=
 is Cartesian, because `k'[x]` is the base change `k[x] ⊗_k k'` of the polynomial ring. -/
 theorem isPullback_coverMap_specExtension :
     IsPullback (coverMap k K) (coverToSpecExtension K) (specBase k) (specExtension k K) :=
-  (isPullback_SpecMap_of_isPushout _ _ _ _
+  (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_of_isPushout k K (Polynomial k) (Polynomial K))).flip
 
 variable [FiniteDimensional k K] [IsGalois k K]
@@ -121,3 +123,4 @@ theorem baseChange_specExtension_isScheme_and_not_isScheme
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

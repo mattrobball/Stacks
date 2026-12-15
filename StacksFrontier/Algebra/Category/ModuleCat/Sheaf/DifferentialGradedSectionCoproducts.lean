@@ -25,13 +25,15 @@ degree, the direct sum of the sections of the `Mⱼ`, and the differential grade
   `A(U)`-modules.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -125,9 +127,9 @@ theorem directSumSectionsAdd_sectionsToDirectSum (z : (∐ M).totalSections U) :
 /-- **The comparison of the direct sum of the sections with the sections of a direct sum**, the
 descent of the sections of the coprojections. -/
 def directSumSectionsDesc :
-    _root_.DifferentialGradedModule.directSumObj (fun j ↦ (M j).sectionModule U) ⟶
+    Stacks.DifferentialGradedModule.directSumObj (fun j ↦ (M j).sectionModule U) ⟶
       (∐ M).sectionModule U :=
-  _root_.DifferentialGradedModule.directSumDesc _ fun j ↦ sectionMap (Sigma.ι M j) U
+  Stacks.DifferentialGradedModule.directSumDesc _ fun j ↦ sectionMap (Sigma.ι M j) U
 
 /-- The underlying function of `directSumSectionsDesc` is `directSumSectionsAdd`. -/
 theorem directSumSectionsDesc_toFun (x : DirectSum J fun j ↦ (M j).totalSections U) :
@@ -138,7 +140,7 @@ theorem directSumSectionsDesc_toFun (x : DirectSum J fun j ↦ (M j).totalSectio
       exact (map_add (directSumSectionsDesc M U).toFun x y).trans
         ((congrArg₂ (· + ·) hx hy).trans (map_add _ x y).symm)
   | of j y =>
-      exact (_root_.DifferentialGradedModule.directSumDescLinear_of
+      exact (Stacks.DifferentialGradedModule.directSumDescLinear_of
         (fun j ↦ (M j).sectionModule U) (fun j ↦ sectionMap (Sigma.ι M j) U) j y).trans
         (DirectSum.toAddMonoid_of (fun j ↦ sectionMapAdd (Sigma.ι M j) U) j y).symm
 
@@ -156,14 +158,15 @@ def isColimit_sectionModuleCofan :
       funext (directSumSectionsDesc_toFun M U)
     rw [he]
     exact hb'
-  have := _root_.DifferentialGradedModule.isIso_of_bijective _ hb
+  have := Stacks.DifferentialGradedModule.isIso_of_bijective _ hb
   refine IsColimit.ofIsoColimit
-    (_root_.DifferentialGradedModule.isColimit_directSumObj fun j ↦ (M j).sectionModule U)
+    (Stacks.DifferentialGradedModule.isColimit_directSumObj fun j ↦ (M j).sectionModule U)
     (Cofan.ext (asIso (directSumSectionsDesc M U)) fun j ↦ ?_)
-  exact _root_.DifferentialGradedModule.directSumInj_comp_directSumDesc _ _ j
+  exact Stacks.DifferentialGradedModule.directSumInj_comp_directSumDesc _ _ j
 
 end DifferentialGradedModule
 
 end SheafOfModules
 
 end
+end Stacks

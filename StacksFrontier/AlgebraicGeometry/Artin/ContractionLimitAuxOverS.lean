@@ -33,15 +33,17 @@ Here the structure of `B` over `O` is a ring map `ρ : R → B` such that each q
 * [Stacks Project, Tag 01Z3](https://stacks.math.columbia.edu/tag/01Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A limit lying over an open lies over it at a stage** (Stacks 01Z3). Let `V = lim V_k` be a
 cofiltered limit of affine locally Noetherian objects over `S`. If `V ⟶ S` maps into an open
@@ -50,7 +52,7 @@ the closed sets `(V_k ⟶ S)⁻¹(S ∖ O)` are nonempty and compact, so their l
 theorem exists_stage_range_subset_of_isLimit {J : Type u} [Category.{u} J] [IsCofiltered J]
     {D : J ⥤ LocallyNoetherianOver B S hS} {κ : Cone D}
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ j, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
     (O : S.Opens) (hO : Set.range (B.inclusion.map κ.pt.obj.hom).base ⊆ (O : Set S)) (k₀ : J) :
     ∃ (k : J) (_ : k ⟶ k₀), Set.range (B.inclusion.map (D.obj k).obj.hom).base ⊆ (O : Set S) := by
   classical
@@ -63,10 +65,10 @@ theorem exists_stage_range_subset_of_isLimit {J : Type u} [Category.{u} J] [IsCo
     exact congrArg B.inclusion.map (Over.w g.hom)
   have hwκ : ∀ i : J, ((LocallyNoetherianOver.toScheme B S hS).mapCone κ).π.app i ≫
       B.inclusion.map (D.obj i).obj.hom = B.inclusion.map κ.pt.obj.hom := fun i => hw (κ.π.app i)
-  have : ∀ j, IsAffine (F.obj j) := hD
-  have : ∀ {i j : J} (f : i ⟶ j), IsAffineHom (F.map f) := fun _ => inferInstance
+  have : ∀ j, AlgebraicGeometry.IsAffine (F.obj j) := hD
+  have : ∀ {i j : J} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f) := fun _ => inferInstance
   by_contra! H
-  obtain ⟨s, hs⟩ := exists_mem_of_isClosed_of_nonempty' F
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_mem_of_isClosed_of_nonempty' F
     ((LocallyNoetherianOver.toScheme B S hS).mapCone κ) hκ (j := k₀)
     (fun k _ => (B.inclusion.map (D.obj k).obj.hom).base ⁻¹' (O : Set S)ᶜ)
     (fun k _ => O.is_open'.isClosed_compl.preimage (B.inclusion.map (D.obj k).obj.hom).continuous)
@@ -79,27 +81,27 @@ theorem exists_stage_range_subset_of_isLimit {J : Type u} [Category.{u} J] [IsCo
         (O.is_open'.isClosed_compl.preimage (B.inclusion.map (D.obj k).obj.hom).continuous))
     (fun k k' f _ x hx => by
       simp only [Set.mem_preimage] at hx ⊢
-      rwa [← hw (D.map f), Scheme.Hom.comp_apply] at hx)
+      rwa [← hw (D.map f), AlgebraicGeometry.Scheme.Hom.comp_apply] at hx)
   have h := hs k₀ (𝟙 k₀)
   simp only [Set.mem_preimage, Set.mem_compl_iff] at h
-  rw [← Scheme.Hom.comp_apply, hwκ] at h
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hwκ] at h
   exact h (hO ⟨s, rfl⟩)
 
 /-- A morphism `X ⟶ S` mapping into an open `O ⊆ S` factors through `O`. Used with
 `exists_stage_range_subset_of_isLimit` to put a stage `V_k ⟶ S` over `O = Spec R`. -/
-theorem exists_comp_ι_eq_of_range_subset {X : Scheme.{u}} (p : X ⟶ S) (O : S.Opens)
-    (hO : Set.range p.base ⊆ (O : Set S)) : ∃ f : X ⟶ (O : Scheme.{u}), f ≫ O.ι = p :=
-  ⟨IsOpenImmersion.lift O.ι p (by rwa [Scheme.Opens.range_ι]),
-    IsOpenImmersion.lift_fac _ _ _⟩
+theorem exists_comp_ι_eq_of_range_subset {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (O : S.Opens)
+    (hO : Set.range p.base ⊆ (O : Set S)) : ∃ f : X ⟶ (O : AlgebraicGeometry.Scheme.{u}), f ≫ O.ι = p :=
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift O.ι p (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- If `f : X ⟶ O` over an affine open `O`, then `Spec Q ⟶ Spec Γ(X) ≅ X ⟶ S` is
 `Spec Q ⟶ Spec Γ(O) ≅ O ⟶ S` along `Γ(O) → Γ(X) → Q`. -/
-private theorem spec_map_comp_isoSpec_inv_comp_eq {X : Scheme.{u}} [IsAffine X]
-    {O : S.Opens} [IsAffine (O : Scheme.{u})] {p : X ⟶ S} (f : X ⟶ (O : Scheme.{u}))
+private theorem spec_map_comp_isoSpec_inv_comp_eq {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    {O : S.Opens} [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] {p : X ⟶ S} (f : X ⟶ (O : AlgebraicGeometry.Scheme.{u}))
     (hf : f ≫ O.ι = p) {Q : Type u} [CommRing Q] (ψ : Γ(X, ⊤) →+* Q) :
-    Spec.map (CommRingCat.ofHom ψ) ≫ X.isoSpec.inv ≫ p =
-      Spec.map (CommRingCat.ofHom (ψ.comp f.appTop.hom)) ≫ (O : Scheme.{u}).isoSpec.inv ≫ O.ι := by
-  rw [← hf, ← Scheme.isoSpec_inv_naturality_assoc f, ← Spec.map_comp_assoc]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ X.isoSpec.inv ≫ p =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp f.appTop.hom)) ≫ (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι := by
+  rw [← hf, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality_assoc f, ← AlgebraicGeometry.Spec.map_comp_assoc]
   rfl
 
 namespace FormalDictionary
@@ -111,16 +113,16 @@ local instance instTopologicalSpaceAdicCompletionOverS {A : Type u} [CommRing A]
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable (O : S.Opens) [IsAffine (O : Scheme.{u})]
+variable (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})]
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] {DB : FormalSpace.QuotientSystem B S hS Bt}
-  (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
+  (ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-      (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
-  {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι)
+  {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
-  (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : Scheme.{u})) (hf : f ≫ O.ι = V.hom.hom)
+  (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : AlgebraicGeometry.Scheme.{u})) (hf : f ≫ O.ι = V.hom.hom)
 
 include hρ hf in
 /-- The two composites `Spec (A^∧ ⧸ K) ⟶ S` agree when `φ` is `R`-linear: both are
@@ -132,12 +134,12 @@ theorem overS_of_comp_eq (φ : Bt →+* AdicCompletion I Γ((BigFppfOver.toSchem
     (K : { K : Ideal (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) //
       TopologicalRing.IsWeakIdealOfDefinition K })
     (h : J.val ≤ Ideal.comap φ K.val) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ h)) ≫ DB.overS J =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ h)) ≫ DB.overS J =
       (completionQuotientSystem V I).overS K := by
-  change _ = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp
+  change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp
     (algebraMap _ (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))) ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ V.hom.hom
-  rw [hρ J, spec_map_comp_isoSpec_inv_comp_eq f hf, ← Spec.map_comp_assoc]
+  rw [hρ J, spec_map_comp_isoSpec_inv_comp_eq f hf, ← AlgebraicGeometry.Spec.map_comp_assoc]
   congr 2
   ext r
   change Ideal.quotientMap K.val φ h (Ideal.Quotient.mk J.val (ρ r)) =
@@ -195,11 +197,11 @@ theorem toRingHom_comp_eq_of_isOver [IsTopologicalRing Bt] [IsLinearTopology Bt 
         change IsOpen ((J₀ : Set Bt) ∩ φ.toRingHom ⁻¹' (K.val : Set Ah))
         exact hJ₀.1.inter (K.property.1.preimage φ.continuous)⟩
     have h1 := φ.overS J K inf_le_right
-    change _ = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap _ Ah))) ≫
+    change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap _ Ah))) ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ V.hom.hom at h1
-    rw [hρ J, spec_map_comp_isoSpec_inv_comp_eq f hf, ← Spec.map_comp_assoc,
+    rw [hρ J, spec_map_comp_isoSpec_inv_comp_eq f hf, ← AlgebraicGeometry.Spec.map_comp_assoc,
       cancel_mono] at h1
-    have h2 := congrArg (fun g => (g.hom r)) (Spec.map_injective h1)
+    have h2 := congrArg (fun g => (g.hom r)) (AlgebraicGeometry.Spec.map_injective h1)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply,
       Ideal.quotientMap_mk] at h2
     exact Ideal.Quotient.eq.mp h2
@@ -217,3 +219,4 @@ end FormalDictionary
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

@@ -48,7 +48,7 @@ variable (ℓ M : ℕ) [Fact ℓ.Prime] (G : Type) [Group G] [Finite G] (Λ : Ty
   [Module (ZMod (ℓ ^ M)) E] [IsScalarTower (ZMod (ℓ ^ M)) Λ E] (ρ : Representation Λ G E)
   [Finite E]
   {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **`Ψ(Q) ≅ RΓ_c(X_k̄, Ψ K)` carrying `Ψ(g)` to `π_X^*`**, for the twist functor
@@ -57,8 +57,8 @@ variable (ℓ M : ℕ) [Fact ℓ.Prime] (G : Type) [Group G] [Finite G] (Λ : Ty
 `e_M : Q ≅ RΓ_c(X_k̄, K)` and a chain endomorphism `g` of `Q` representing `π_X^*`. -/
 theorem exists_iso_compactSupport_twistFunctor
     (K : CochainComplex.Plus (EtaleModules.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) G) X))
-    (hK : ∀ n, (sheafCompose X.smallEtaleTopology
-      (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)).rightAcyclic (K.obj.X n))
+    (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic (sheafCompose X.smallEtaleTopology
+      (twistFunctor (ZMod (ℓ ^ M)) G Λ E ρ)) (K.obj.X n)))
     (Q : CochainComplex (ModuleCat.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) G)) ℤ)
     (hQ : CochainComplex.plus _ Q) (hQp : ∀ i, Projective (Q.X i)) (g : Q ⟶ Q)
     (eM : DerivedCategory.Q.obj Q ≅
@@ -88,7 +88,7 @@ theorem exists_iso_compactSupport_twistFunctor
       (rightAcyclic_twistFunctor_extensionByZero ℓ M G Λ E ρ j.immersion _ (hK n)))
     (fun I hI => have := hI; isAcyclicEverywhere_twistFunctor_obj ℓ M G Λ E ρ I)
     Q hQ (fun i => have := injective_of_projective_groupRing G (Q.X i)
-      Functor.rightAcyclic_of_injective _ _) g eM hg
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _) g eM hg
 
 end Stacks.EtaleCohomology
 

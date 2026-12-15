@@ -53,7 +53,7 @@ private lemma transport_summand_chase {C : Type*} [Category C] {P₁ P₂ P₃ Q
     ι ≫ θT ≫ tψ = ι ≫ tφ ≫ m := by
   rw [reassoc_of% hnat, hψ, reassoc_of% hθ, reassoc_of% hφ, hm]
 
-variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -125,7 +125,7 @@ attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
 attribute [local instance 2000] CategoryTheory.Abelian.hasBinaryBiproducts
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -133,7 +133,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  {φ ψ : RingedToposHom X Y}
+  {φ ψ : AlgebraicGeometry.RingedToposHom X Y}
   (θ : φ.toModulesHom.pullbackModules ≅ ψ.toModulesHom.pullbackModules)
 
 /-- For a natural transformation `t : F ⟶ G` and morphisms `q`, `cG`, `cF`, `m`, `rG`, `rF`, `Qθ`
@@ -228,7 +228,7 @@ private lemma comparison_naturality_mapBifunctor
 /-- Stacks 07A4 on models, with the target of the K-flat comparison spelled through
 `HomologicalComplex.mapBifunctor`. -/
 private lemma derivedPullbackTensorIso_hom_app_comp_comparison_mapBifunctor
-    (f : RingedToposHom X Y)
+    (f : AlgebraicGeometry.RingedToposHom X Y)
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) K)
     (hL : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) L)

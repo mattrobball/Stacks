@@ -35,26 +35,28 @@ literally `Spec Γ(X_W, A)`. These charts cover the model, and for a dualizing c
 * [Stacks Project, Tag 0E4Z](https://stacks.math.columbia.edu/tag/0E4Z)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Restricting an étale chart along an open immersion -/
 
 /-- An étale chart of `F` restricted along an open immersion `j : Z ⟶ X_U` into the scheme of its
 source; the scheme of the new chart is `Z` itself. -/
-def chartOfOpenImmersion (U : SmallEtale B S hS F) {Z : Scheme.{u}}
+def chartOfOpenImmersion (U : SmallEtale B S hS F) {Z : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] :
     SmallEtale B S hS F := by
@@ -69,7 +71,7 @@ def chartOfOpenImmersion (U : SmallEtale B S hS F) {Z : Scheme.{u}}
   infer_instance
 
 /-- The inclusion of a chart restricted along an open immersion into the chart. -/
-def chartOfOpenImmersionHom (U : SmallEtale B S hS F) {Z : Scheme.{u}}
+def chartOfOpenImmersionHom (U : SmallEtale B S hS F) {Z : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] :
     chartOfOpenImmersion B S hS F U j ⟶ U :=
@@ -78,7 +80,7 @@ def chartOfOpenImmersionHom (U : SmallEtale B S hS F) {Z : Scheme.{u}}
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.chartOfOpenImmersionHom` is the
 open immersion. -/
-theorem chartOfOpenImmersionHom_toScheme (U : SmallEtale B S hS F) {Z : Scheme.{u}}
+theorem chartOfOpenImmersionHom_toScheme (U : SmallEtale B S hS F) {Z : AlgebraicGeometry.Scheme.{u}}
     (j : Z ⟶ (BigFppfOver.toScheme B S hS).obj U.obj.left)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] :
     (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map
@@ -91,7 +93,7 @@ theorem chartOfOpenImmersionHom_toScheme (U : SmallEtale B S hS F) {Z : Scheme.{
 the scheme of its chart. -/
 def SpecChartIndex : Type u :=
   Σ W : SmallEtaleModel B S hS F,
-    {A : ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W)).Opens // IsAffineOpen A}
+    {A : ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W)).Opens // AlgebraicGeometry.IsAffineOpen A}
 
 variable {B S hS F} in
 /-- The ring of the affine open of an index. -/
@@ -113,7 +115,7 @@ def specChartIso (k : SpecChartIndex B S hS F) :
 
 /-- The scheme of the étale chart of an index is `Spec` of the ring of the index. -/
 theorem reprScheme_specChart (k : SpecChartIndex B S hS F) :
-    reprScheme B S hS (etaleChartBase B S hS F (specChart B S hS F k)) = Spec k.ring :=
+    reprScheme B S hS (etaleChartBase B S hS F (specChart B S hS F k)) = AlgebraicGeometry.Spec k.ring :=
   rfl
 
 /-- A family of objects of the model covers it as soon as the sieves they generate, pushed to the
@@ -132,7 +134,7 @@ private theorem model_coversTop_of_functorPushforward_mem (hF : IsAlgebraicSpace
 /-- Every point of an étale chart lies in the image of the restriction of the chart to any affine
 open containing it. -/
 private theorem exists_chartOfOpenImmersionHom_range (V : SmallEtale B S hS F)
-    {A : ((BigFppfOver.toScheme B S hS).obj V.obj.left).Opens} (hA : IsAffineOpen A)
+    {A : ((BigFppfOver.toScheme B S hS).obj V.obj.left).Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
     {z : (BigFppfOver.toScheme B S hS).obj V.obj.left} (hz : z ∈ A) :
     ∃ g : chartOfOpenImmersion B S hS F V hA.fromSpec ⟶ V,
       ∃ z', (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map g) z' = z := by
@@ -152,7 +154,7 @@ theorem specChartObj_coversTop (hF : IsAlgebraicSpace B S hS F) :
   let e := smallEtaleModelEquivalence B S hS F
   apply smallEtale_sieve_of_pointwise_covering B S hS F (e.functor.obj W)
   intro z
-  obtain ⟨A, hA, hzA, -⟩ := exists_isAffineOpen_mem_and_subset (x := z)
+  obtain ⟨A, hA, hzA, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := z)
     (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj
       (e.functor.obj W))).Opens)) (by simp)
   let k : SpecChartIndex B S hS F := ⟨W, A, hA⟩
@@ -183,12 +185,12 @@ theorem exists_specChartIndex_coversTop (hF : IsAlgebraicSpace B S hS F)
       (fun _ : Unit => (specChartObj B S hS F k : (smallEtaleModelRingedSite B S hS F hF).C)) := by
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).mp hqc
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 U)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 U)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 U)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have haet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have haet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
     simpa only [CategoryTheory.Functor.map_id, Category.id_comp] using haet U (yoneda.map (𝟙 U)) hid
   let Uc : SmallEtale B S hS F := ⟨CostructuredArrow.mk a, haet'⟩
@@ -202,9 +204,9 @@ theorem exists_specChartIndex_coversTop (hF : IsAlgebraicSpace B S hS F)
   have : _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj ((𝟭 (SmallEtale B S hS F)).obj Uc))) := hUaff
   have hW0 : _root_.AlgebraicGeometry.IsAffine
-      ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W0)) := IsAffine.of_isIso ε
-  have hk : IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W0)).Opens) :=
-    isAffineOpen_top _
+      ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W0)) := AlgebraicGeometry.IsAffine.of_isIso ε
+  have hk : AlgebraicGeometry.IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F W0)).Opens) :=
+    AlgebraicGeometry.isAffineOpen_top _
   let k : SpecChartIndex B S hS F := ⟨W0, ⊤, hk⟩
   refine ⟨k, ?_⟩
   have h1 : Sieve.ofObjects (fun _ : Unit => specChart B S hS F k) (e.functor.obj W0) ∈
@@ -232,21 +234,21 @@ theorem exists_specChartIndex_coversTop (hF : IsAlgebraicSpace B S hS F)
 /-! ### The full duality charts -/
 
 variable (hF : IsAlgebraicSpace B S hS F)
-  (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+  (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 include hF hN in
 /-- The ring of an index is Noetherian. -/
 theorem SpecChartIndex.isNoetherianRing (k : SpecChartIndex B S hS F) :
     IsNoetherianRing k.ring :=
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F k.1)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (chartBase B S hS F k.1)) :=
     isLocallyNoetherian_of_etaleChart B S hS F hF hN _ _ (chartObj B S hS F k.1).property
-  IsLocallyNoetherian.component_noetherian ⟨k.2.val, k.2.property⟩
+  AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨k.2.val, k.2.property⟩
 
 /-- The base scheme of the chart of an index is affine. -/
 instance specChart_isAffine (k : SpecChartIndex B S hS F) :
     _root_.AlgebraicGeometry.IsAffine
       (reprScheme B S hS (etaleChartBase B S hS F (specChart B S hS F k))) :=
-  inferInstanceAs (_root_.AlgebraicGeometry.IsAffine (Spec k.ring))
+  inferInstanceAs (_root_.AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec k.ring))
 
 include hF hN in
 /-- The base scheme of the chart of an index is Noetherian. -/
@@ -254,7 +256,7 @@ theorem specChart_isNoetherian (k : SpecChartIndex B S hS F) :
     _root_.AlgebraicGeometry.IsNoetherian
       (reprScheme B S hS (etaleChartBase B S hS F (specChart B S hS F k))) :=
   have := k.isNoetherianRing B S hS F hF hN
-  inferInstanceAs (_root_.AlgebraicGeometry.IsNoetherian (Spec k.ring))
+  inferInstanceAs (_root_.AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec k.ring))
 
 /-- **The restriction of a dualizing complex to the chart of an index is `ε^* ω`** for a
 dualizing complex `ω` on `Spec Γ(X_W, A)` (Stacks 0E4Z). -/
@@ -299,3 +301,4 @@ def specFullChart (K : QuasicoherentDerivedCategory.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

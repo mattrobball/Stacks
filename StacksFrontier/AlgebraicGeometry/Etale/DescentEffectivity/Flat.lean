@@ -56,23 +56,25 @@ underlying scheme of the datum.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 namespace DescentDatum
 
 /-- **A descended scheme inherits every fpqc-local property of the underlying scheme of the
 datum**, along a surjective flat quasi-compact morphism. -/
-theorem Descended.property_base_hom_of_flat {P : MorphismProperty Scheme.{u}}
-    [P.IsLocalAtTarget Scheme.fpqcPrecoverage] {f : X ⟶ S} [Surjective f] [Flat f]
-    [QuasiCompact f] {D : DescentDatum f} (Q : D.Descended) (hP : P D.over.hom) :
+theorem Descended.property_base_hom_of_flat {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fpqcPrecoverage] {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.QuasiCompact f] {D : DescentDatum f} (Q : D.Descended) (hP : P D.over.hom) :
     P Q.base.hom := by
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
     f.singleton_mem_fpqcPrecoverage ?_
@@ -85,24 +87,25 @@ end DescentDatum
 /-- **A separated étale descent datum along a surjective flat quasi-compact morphism carries a
 descended scheme which is étale over the base**, and which is quasi-compact and separated over
 the base as soon as the datum's underlying scheme is. -/
-theorem exists_descended_etale_quasiCompact_isSeparated_of_flat (f : X ⟶ S) [Surjective f]
-    [Flat f] [QuasiCompact f] (D : DescentDatum f) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom) :
-    ∃ Q : D.Descended, Etale Q.base.hom ∧ QuasiCompact Q.base.hom ∧ IsSeparated Q.base.hom := by
+theorem exists_descended_etale_quasiCompact_isSeparated_of_flat (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom) :
+    ∃ Q : D.Descended, AlgebraicGeometry.Etale Q.base.hom ∧ AlgebraicGeometry.QuasiCompact Q.base.hom ∧ AlgebraicGeometry.IsSeparated Q.base.hom := by
   have := hD
   obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective
     (DescentDatum.isEffective_of_isSeparated_of_locallyQuasiFinite D hsep inferInstance
       inferInstance)
-  exact ⟨Q, Q.property_base_hom_of_flat (P := @Etale) hD,
-    Q.property_base_hom_of_flat (P := @QuasiCompact) hqc,
-    Q.property_base_hom_of_flat (P := @IsSeparated) hsep⟩
+  exact ⟨Q, Q.property_base_hom_of_flat (P := @AlgebraicGeometry.Etale) hD,
+    Q.property_base_hom_of_flat (P := @AlgebraicGeometry.QuasiCompact) hqc,
+    Q.property_base_hom_of_flat (P := @AlgebraicGeometry.IsSeparated) hsep⟩
 
 /-- **Quasi-compact separated étale descent data are effective along a surjective flat
 quasi-compact morphism.** -/
-theorem qcSepEtaleEffective_of_flat (f : X ⟶ S) [Surjective f] [Flat f] [QuasiCompact f] :
+theorem qcSepEtaleEffective_of_flat (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] :
     QcSepEtaleEffective f := fun D hD hqc hsep =>
   (exists_descended_etale_quasiCompact_isSeparated_of_flat f D hD hqc hsep).imp fun _ h => h.1
 
 end AlgebraicGeometry
 
 end
+end Stacks

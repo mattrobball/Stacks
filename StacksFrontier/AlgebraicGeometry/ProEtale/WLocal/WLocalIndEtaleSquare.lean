@@ -51,12 +51,14 @@ henselian.
 * [Stacks Project, Tag 097X](https://stacks.math.columbia.edu/tag/097X)
 -/
 
-open CategoryTheory TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
+open scoped _root_.TensorProduct
 
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,28 +77,28 @@ with the map induced on residue fields by that ring map. -/
 private theorem spec_residueFieldMap_eq_ideal_residueFieldMap
     {A B : Type u} [CommRing A] [CommRing B] (g : A →+* B)
     (q : PrimeSpectrum B) :
-    (Scheme.Spec.residueFieldIso (.of A)
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A)
         (PrimeSpectrum.comap g q)).hom ≫
     CommRingCat.ofHom (Ideal.ResidueField.map (q.asIdeal.comap g) q.asIdeal g rfl) =
-      (Scheme.Spec.map (CommRingCat.ofHom g).op).residueFieldMap q ≫
-        (Scheme.Spec.residueFieldIso (.of B) q).hom := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).residueFieldMap q ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) q).hom := by
   apply CommRingCat.hom_ext
-  have hstalk := Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom g) q
-  have hloc := congrArg (fun h => h ≫ (Spec.stalkIso (.of B) q).hom) hstalk
+  have hstalk := AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom g) q
+  have hloc := congrArg (fun h => h ≫ (AlgebraicGeometry.Spec.stalkIso (.of B) q).hom) hstalk
   simp only [Category.assoc, Iso.inv_hom_id] at hloc
   have hloc' :
       (Localization.localRingHom (PrimeSpectrum.comap g q).asIdeal q.asIdeal g rfl).comp
-          (Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom =
-        (Spec.stalkIso (.of B) q).hom.hom.comp
-          ((Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom :=
+          (AlgebraicGeometry.Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom =
+        (AlgebraicGeometry.Spec.stalkIso (.of B) q).hom.hom.comp
+          ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom :=
     CommRingCat.hom_ext_iff.mp hloc
-  let : IsLocalHom (Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom :=
+  let : IsLocalHom (AlgebraicGeometry.Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom :=
     isLocalHom_of_isIso _
-  let : IsLocalHom (Spec.stalkIso (.of B) q).hom.hom := isLocalHom_of_isIso _
-  let : IsLocalHom ((Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom :=
-    (Scheme.Spec.map (CommRingCat.ofHom g).op).prop q
-  let : IsLocalHom ((Spec.stalkIso (.of B) q).hom.hom.comp
-      ((Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom) :=
+  let : IsLocalHom (AlgebraicGeometry.Spec.stalkIso (.of B) q).hom.hom := isLocalHom_of_isIso _
+  let : IsLocalHom ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom :=
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).prop q
+  let : IsLocalHom ((AlgebraicGeometry.Spec.stalkIso (.of B) q).hom.hom.comp
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom) :=
     RingHom.isLocalHom_comp _ _
   let : (PrimeSpectrum.comap g q).asIdeal.IsPrime := (PrimeSpectrum.comap g q).isPrime
   let : q.asIdeal.IsPrime := q.isPrime
@@ -104,18 +106,18 @@ private theorem spec_residueFieldMap_eq_ideal_residueFieldMap
       g rfl) :=
     Localization.isLocalHom_localRingHom _ q.asIdeal g rfl
   let : IsLocalHom ((Localization.localRingHom (PrimeSpectrum.comap g q).asIdeal q.asIdeal
-      g rfl).comp (Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom) :=
+      g rfl).comp (AlgebraicGeometry.Spec.stalkIso (.of A) (PrimeSpectrum.comap g q)).hom.hom) :=
     RingHom.isLocalHom_comp _ _
-  let : IsLocalRing ((Spec (CommRingCat.of A)).presheaf.stalk (PrimeSpectrum.comap g q)) :=
-    (Spec (CommRingCat.of A)).toLocallyRingedSpace.isLocalRing _
-  let : IsLocalRing ((Spec (CommRingCat.of B)).presheaf.stalk q) :=
-    (Spec (CommRingCat.of B)).toLocallyRingedSpace.isLocalRing _
+  let : IsLocalRing ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk (PrimeSpectrum.comap g q)) :=
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).toLocallyRingedSpace.isLocalRing _
+  let : IsLocalRing ((AlgebraicGeometry.Spec (CommRingCat.of B)).presheaf.stalk q) :=
+    (AlgebraicGeometry.Spec (CommRingCat.of B)).toLocallyRingedSpace.isLocalRing _
   change (Ideal.ResidueField.map (PrimeSpectrum.comap g q).asIdeal q.asIdeal g rfl).comp
-      (IsLocalRing.ResidueField.map (Spec.stalkIso (.of A)
+      (IsLocalRing.ResidueField.map (AlgebraicGeometry.Spec.stalkIso (.of A)
         (PrimeSpectrum.comap g q)).hom.hom) =
-    (IsLocalRing.ResidueField.map (Spec.stalkIso (.of B) q).hom.hom).comp
+    (IsLocalRing.ResidueField.map (AlgebraicGeometry.Spec.stalkIso (.of B) q).hom.hom).comp
       (IsLocalRing.ResidueField.map
-        ((Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom)
+        ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op).stalkMap q).hom)
   rw [← IsLocalRing.ResidueField.map_comp, ← IsLocalRing.ResidueField.map_comp]
   exact residueField_map_congr _ _ _ _ hloc'
 
@@ -125,7 +127,7 @@ contraction. -/
 private theorem algebraic_ideal_residueFieldMap_of_scheme_residueFieldMap
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (hres : let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
       ∀ x,
         letI := (f.residueFieldMap x).hom.toAlgebra
         Algebra.IsAlgebraic
@@ -137,16 +139,16 @@ private theorem algebraic_ideal_residueFieldMap_of_scheme_residueFieldMap
     Algebra.IsAlgebraic (q.asIdeal.comap (algebraMap A B)).ResidueField q.asIdeal.ResidueField := by
   let p := PrimeSpectrum.comap (algebraMap A B) q
   let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
   let := (f.residueFieldMap q).hom.toAlgebra
   have hscheme : Algebra.IsAlgebraic
       ((AlgebraicGeometry.Spec (.of A)).residueField (f q))
       ((AlgebraicGeometry.Spec (.of B)).residueField q) := hres q
   let eA : ((AlgebraicGeometry.Spec (.of A)).residueField (f q)) ≃+*
       (q.asIdeal.comap (algebraMap A B)).ResidueField :=
-    (Scheme.Spec.residueFieldIso (.of A) p).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) p).commRingCatIsoToRingEquiv
   let eB : ((AlgebraicGeometry.Spec (.of B)).residueField q) ≃+* q.asIdeal.ResidueField :=
-    (Scheme.Spec.residueFieldIso (.of B) q).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of B) q).commRingCatIsoToRingEquiv
   let ψ : (q.asIdeal.comap (algebraMap A B)).ResidueField →+* q.asIdeal.ResidueField :=
     Ideal.ResidueField.map (q.asIdeal.comap (algebraMap A B)) q.asIdeal
       (algebraMap A B) rfl
@@ -335,7 +337,7 @@ private theorem indZariski_under_to_indEtale
 point given by `PrimeSpectrum.comap f p`. -/
 private theorem schemeSpecMap_specPointEquiv {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (p : PrimeSpectrum S) :
-    (Scheme.Spec.map (CommRingCat.ofHom f).op) (specPointEquiv S p) =
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op) (specPointEquiv S p) =
       specPointEquiv R (PrimeSpectrum.comap f p) := by
   apply (specPointEquiv R).injective
   rfl
@@ -364,11 +366,11 @@ private theorem stratification_closedPoints_surjective (A : Type u) [CommRing A]
   · apply eA.injective
     calc
       eA (PrimeSpectrum.comap (stratificationColimitAlgebraMap (A := A)) y) =
-          Spec.map (CommRingCat.ofHom
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (stratificationColimitAlgebraMap (A := A))) (eA' y) :=
               (specMap_specPointEquiv _ _).symm
       _ = eA x := by
-        simpa [y, eA', Scheme.Hom.comp_apply] using hz
+        simpa [y, eA', AlgebraicGeometry.Scheme.Hom.comp_apply] using hz
 
 /-- A prime containing an ideal is the contraction of a prime of the quotient. -/
 private theorem primeSpectrum_quotient_lift
@@ -653,7 +655,7 @@ henselian local rings at the closed points of the lower-right ring. -/
 theorem exists_wLocal_faithfullyFlat_indEtale_extensions
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (hres : let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
       ∀ x,
         letI := (f.residueFieldMap x).hom.toAlgebra
         Algebra.IsAlgebraic
@@ -770,7 +772,7 @@ theorem exists_wLocal_faithfullyFlat_indEtale_extensions
             rw [Algebra.TensorProduct.right_algebraMap_apply, eQuot.symm_apply_apply]
             rfl
   have hfCquot : AlgebraicGeometry.Surjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ J))).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ J))).op) := by
     constructor
     intro x
     obtain ⟨y, hyclosed, hyx⟩ := hclosedSurjA x
@@ -797,7 +799,7 @@ theorem exists_wLocal_faithfullyFlat_indEtale_extensions
     (CommRingCat.ofHom (algebraMap B P))
     (CommRingCat.ofHom (algebraMap (C ⧸ J) P)) hpush
   have hSpecBP : AlgebraicGeometry.Surjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hfCquot
   have hBPsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap B P)) := by
     intro x
@@ -807,11 +809,11 @@ theorem exists_wLocal_faithfullyFlat_indEtale_extensions
     apply (specPointEquiv B).injective
     calc
       specPointEquiv B (PrimeSpectrum.comap (algebraMap B P) p) =
-          Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op
+          AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op
             (specPointEquiv P p) :=
               (schemeSpecMap_specPointEquiv (R := B) (S := P)
                 (f := algebraMap B P) p).symm
-      _ = Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op z := by simp [p]
+      _ = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B P)).op z := by simp [p]
       _ = specPointEquiv B x := hz
   obtain ⟨D, hD, algD'D, hD'indZ, hquotD', hWD, hWmap, hclosedD⟩ :=
     exists_isIndZariski_wLocal_of_isAlgebraic_residueField (algebraMap C D') J hzeroJ hresCD'
@@ -892,3 +894,4 @@ theorem exists_wLocal_faithfullyFlat_indEtale_extensions
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

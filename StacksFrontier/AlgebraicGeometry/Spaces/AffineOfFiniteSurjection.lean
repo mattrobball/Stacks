@@ -180,16 +180,18 @@ monomorphisms. Nothing here is a hypothesis of the main theorem.
 * [Stacks Project, Tag 07VP](https://stacks.math.columbia.edu/tag/07VP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The first projection of a fibre product along an identity is an isomorphism. -/
-theorem _root_.CategoryTheory.Limits.isIso_pullback_fst_id {C : Type*} [Category* C] {X Z : C}
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_pullback_fst_id {C : Type*} [Category* C] {X Z : C}
     (f : X ⟶ Z) [HasPullback f (𝟙 Z)] : IsIso (pullback.fst f (𝟙 Z)) :=
   ⟨⟨pullback.lift (𝟙 _) f (by rw [Category.id_comp, Category.comp_id]), by
     apply pullback.hom_ext
@@ -201,8 +203,8 @@ theorem _root_.CategoryTheory.Limits.isIso_pullback_fst_id {C : Type*} [Category
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- **Finiteness of a morphism survives the lower-shriek extension** along a morphism of bases.
 A morphism is finite exactly when it is affine and proper (Stacks 04NZ), and both survive the
@@ -210,7 +212,7 @@ extension. -/
 theorem isFinite_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {p : F ⟶ G}
     (h : IsFinite B S hS p) :
-    IsFinite B S' hS' ((OverShriek.relocalizePresheafFunctor k).map p) := by
+    IsFinite B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) := by
   obtain ⟨haff, hprop⟩ := (isFinite_iff_isAffineHom_and_isProper B S hS hF hG p).1 h
   exact (isFinite_iff_isAffineHom_and_isProper B S' hS'
     (isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hS') k F hF)
@@ -224,12 +226,12 @@ end Relocalize
 
 section Terminal
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The representable presheaf of the identity of the base is terminal. -/
 private noncomputable def yonedaMkIdIsoTerminal :
     yoneda.obj (Over.mk (𝟙 (B.obj hZ))) ≅
-      ⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+      ⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
   ((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
 
 section QuasiCompactStages
@@ -241,21 +243,21 @@ variable {B hZ}
 terminal presheaf, which is quasi-compact (it is represented by the affine scheme `Spec ℤ`), is
 the space itself. -/
 private theorem NoetherianApproximation.isQuasiCompactSpace_obj
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X) :
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
     letI := A.preorder
-    ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj j) := by
+    ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj j) := by
   let := A.preorder
   intro j
-  have hT : IsAffine (⊤_ Scheme.{u}) :=
-    IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
-  have hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ
-      (⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
+  have hT : AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
+  have hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
     isQuasiCompactSpace_of_iso B _ hZ (yonedaMkIdIsoTerminal B hZ)
       (isQuasiCompactSpace_yoneda_of_isAffine B _ hZ (Over.mk (𝟙 (B.obj hZ))) hT)
   exact isQuasiCompactSpace_of_iso B _ hZ (viewOverIntegersIsoOfTerminal B hZ _)
     (isQuasiCompactSpace_of_iso B _ hZ (asIso (pullback.snd (𝟙 _) _))
-      ((A.isFiniteTypeOverIntegers j).2 _ (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) hqc
+      ((A.isFiniteTypeOverIntegers j).2 _ (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) hqc
         (𝟙 _)))
 
 end QuasiCompactStages
@@ -263,23 +265,23 @@ end QuasiCompactStages
 /-- **A stage of a Noetherian approximation is Noetherian**: it is quasi-compact,
 quasi-separated, and locally of finite type over the locally Noetherian `Spec ℤ`
 (Stacks 04ZK). -/
-theorem NoetherianApproximation.isNoetherian_obj {Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Y) (j : A.Iᵒᵖ) :
+theorem NoetherianApproximation.isNoetherian_obj {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y) (j : A.Iᵒᵖ) :
     letI := A.preorder
-    IsNoetherian B (⊤_ Scheme.{u}) hZ hZ (A.diagram.obj j) := by
+    IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (A.diagram.obj j) := by
   let := A.preorder
-  let V : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) := by
-    let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-      specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
+  let V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V) := by
+    let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+      AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
     have : IsNoetherianRing (ULift.{u} ℤ) :=
       isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-    exact LocallyOfFiniteType.isLocallyNoetherian e.hom
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
   exact ⟨A.isQuasiCompactSpace_obj j, A.isAbsolutelyQuasiSeparated j,
-    isLocallyNoetherian_of_isLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (A.isAlgebraicSpace j)
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _
+    isLocallyNoetherian_of_isLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.isAlgebraicSpace j)
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _
       (isLocallyOfFiniteType_terminal_of_isFiniteTypeOverIntegers (A.isFiniteTypeOverIntegers j))
-      (hasEtaleLocalProperty_of_representable B (⊤_ Scheme.{u}) hZ _ _ V
+      (hasEtaleLocalProperty_of_representable B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ V
         (yonedaMkIdIsoTerminal B hZ).symm inferInstance)⟩
 
 /-- **The target of a finite surjection with affine source is quasi-compact and separated**: the
@@ -287,7 +289,7 @@ source is quasi-compact and separated (Stacks 08GR), quasi-compactness passes to
 a surjection (Stacks 040W) and separatedness along a surjective universally closed morphism
 (Stacks 05Z2), a finite morphism being universally closed (Stacks 0415). -/
 theorem isQuasiCompactSpace_and_isAbsolutelySeparated_of_isFinite_of_isSurjective
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hsurj : IsSurjective B S hS f) (hfin : IsFinite B S hS f)
     (haff : IsAffineSpace B S hS X) :
@@ -311,41 +313,41 @@ changes `X_i ⟶ Y_i` are finite for large `i` by Stacks 084Z and surjective for
 Stacks 07SN, and `X_i` is affine for large `i` by Stacks 07SQ. For such an `i` the Noetherian
 space `Y_i` is affine by Stacks 07VP, and `Y`, which is affine over `Y_i`, is affine. -/
 theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
-    {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hfin : IsFinite B (⊤_ Scheme.{u}) hZ f)
-    (hfp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ f)
-    (hsurj : IsSurjective B (⊤_ Scheme.{u}) hZ f)
-    (haff : IsAffineSpace B (⊤_ Scheme.{u}) hZ X) :
-    IsAffineSpace B (⊤_ Scheme.{u}) hZ Y := by
+    {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hfin : IsFinite B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (hfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (hsurj : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (haff : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X) :
+    IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y := by
   obtain ⟨hYqc, hYsep⟩ := isQuasiCompactSpace_and_isAbsolutelySeparated_of_isFinite_of_isSurjective
-    B hZ (⊤_ Scheme.{u}) hZ f hX hY hsurj hfin haff
+    B hZ (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f hX hY hsurj hfin haff
   -- Stacks 07SU, with the chapter's convention on the system.
   obtain ⟨A₀, a₀, -, ha₀s, ha₀e⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ Scheme.{u}) hZ Y hY).mp hYqc
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY).mp hYqc
   obtain ⟨A, hconv⟩ := hasConventionalNoetherianApproximation_of_etaleAtlas hY hYqc
-    (isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B (⊤_ Scheme.{u}) hZ hZ Y hYsep)
+    (isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y hYsep)
     A₀ a₀ ha₀s ha₀e
   let := A.preorder
   let := A.nonempty
   let := A.isDirected
-  have hD : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj j) := A.isAlgebraicSpace
+  have hD : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj j) := A.isAlgebraicSpace
   have hQc := A.isQuasiCompactSpace_obj
-  have hQs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (A.diagram.obj j) :=
+  have hQs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (A.diagram.obj j) :=
     A.isAbsolutelyQuasiSeparated
-  have hAff : ∀ {j j' : A.Iᵒᵖ} (g : j ⟶ j'), IsAffineHom B (⊤_ Scheme.{u}) hZ (A.diagram.map g) :=
+  have hAff : ∀ {j j' : A.Iᵒᵖ} (g : j ⟶ j'), IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.map g) :=
     fun g => A.isAffineHom_map g
   let e : Y ≅ limit A.diagram := A.isLimit.conePointUniqueUpToIso (limit.isLimit A.diagram)
-  have hlim : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (limit A.diagram) :=
+  have hlim : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit A.diagram) :=
     IsAlgebraicSpace.of_iso hY e
-  have hfp' : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (f ≫ e.hom) :=
+  have hfp' : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (f ≫ e.hom) :=
     isFinitePresentation_of_arrowIso B _ hZ f (f ≫ e.hom) (𝟙 X) e.hom (by simp) hfp
   -- Stacks 07SK: `f` descends to a stage.
   obtain ⟨i, X₀, hX₀, hX₀fp, ⟨eX⟩⟩ :=
-    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ hZ
+    exists_model_of_finitePresentation_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
       A.diagram hD hAff hQc hQs hconv hlim (Over.mk (f ≫ e.hom)) hX hfp'
   -- The situation of Stacks 084W for `X₀ ⟶ Y_i`.
-  let M : MorphismDescentSituation B (⊤_ Scheme.{u}) hZ hZ A.I :=
+  let M : MorphismDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ A.I :=
     { base := A.diagram
       base_isAlgebraicSpace := fun k => hD (op k)
       transition_affine := fun g => hAff g
@@ -362,17 +364,17 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
       base₀_quasiCompact := hQc i
       base₀_quasiSeparated := hQs i
       source₀_quasiCompact :=
-        isQuasiCompactSpace_of_isFinitePresentation B (⊤_ Scheme.{u}) hZ X₀.hom (hD i) (hQc i)
+        isQuasiCompactSpace_of_isFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X₀.hom (hD i) (hQc i)
           hX₀fp
       source₀_quasiSeparated :=
-        isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ hX₀ (hQs i)
+        isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hX₀ (hQs i)
           hX₀fp.2.2
       target₀_quasiCompact := hQc i
       target₀_quasiSeparated := hQs i }
   -- The base change of `X₀ ⟶ Y_i` to the limit is `f`, up to isomorphism.
   let α : M.sourceLimit ≅ X :=
     pullbackSymmetry (limit.π A.diagram i) X₀.hom ≪≫ (Over.forget _).mapIso eX.symm
-  have hfst := isIso_pullback_fst_id (limit.π M.base (op M.initial))
+  have hfst := CategoryTheory.Limits.isIso_pullback_fst_id (limit.π M.base (op M.initial))
   let β : M.targetLimit ≅ Y :=
     @asIso _ _ _ _ (pullback.fst (limit.π M.base (op M.initial)) (𝟙 _)) hfst ≪≫ e.symm
   have hsq : M.mapLimit = α.hom ≫ f ≫ β.inv := by
@@ -387,15 +389,15 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
     rw [h1]
     change _ = (pullbackSymmetry (limit.π A.diagram i) X₀.hom).hom ≫ eX.inv.left ≫ f ≫ e.hom
     rw [h2, pullbackSymmetry_hom_comp_snd]
-  have hfinLim : IsFinite B (⊤_ Scheme.{u}) hZ M.mapLimit := by
+  have hfinLim : IsFinite B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ M.mapLimit := by
     rw [hsq]
     exact isFinite_comp B _ hZ (isFinite_of_isIso B _ hZ α.hom)
       (isFinite_comp B _ hZ hfin (isFinite_of_isIso B _ hZ β.inv))
-  have hsurjLim : IsSurjective B (⊤_ Scheme.{u}) hZ M.mapLimit := by
+  have hsurjLim : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ M.mapLimit := by
     rw [hsq]
     exact isSurjective_comp B _ hZ (isSurjective_of_isIso B _ hZ α.hom)
       (isSurjective_comp B _ hZ hsurj (isSurjective_of_isIso B _ hZ β.inv))
-  have hlft : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ M.map₀ :=
+  have hlft : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ M.map₀ :=
     isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hZ hX₀fp.1
   -- Stacks 084Z, 07SN and 07SQ.
   obtain ⟨i₁, hi₁, hfin₁⟩ :=
@@ -403,7 +405,7 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
   obtain ⟨i₂, hi₂, hsurj₂⟩ :=
     MorphismDescentSituation.exists_isSurjective_mapAt_of_siteContainsBaseChangeLimits M hconv
       hsurjLim hX₀fp.1
-  have hconvS : SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ
+  have hconvS : SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (M.stagesSourceDescentSituation).system :=
     (hconv.comp_subtypeGe i.unop).baseChangeOverSystem _ _
   obtain ⟨k, -, hkaff⟩ :=
@@ -412,26 +414,26 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
   obtain ⟨m₁, h₁, h₂⟩ := exists_ge_ge i₁ i₂
   obtain ⟨m, h₃, h₄⟩ := exists_ge_ge m₁ k.val
   have hm : M.initial ≤ m := hi₁.trans (h₁.trans h₃)
-  have hfinm : IsFinite B (⊤_ Scheme.{u}) hZ (M.mapAt m hm) :=
+  have hfinm : IsFinite B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (M.mapAt m hm) :=
     M.isFinite_mapAt_of_le hi₁ (h₁.trans h₃) hfin₁
-  have hsurjm : IsSurjective B (⊤_ Scheme.{u}) hZ (M.mapAt m hm) :=
+  have hsurjm : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (M.mapAt m hm) :=
     M.isSurjective_mapAt_of_le hi₂ (h₂.trans h₃) hsurj₂
-  have hsrcm : IsAffineSpace B (⊤_ Scheme.{u}) hZ (M.sourceAt m hm) :=
+  have hsrcm : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (M.sourceAt m hm) :=
     ((M.stagesSourceDescentSituation).transition_affine
       (homOfLE (show k ≤ ⟨m, hm⟩ from h₄)).op).isAffineSpace_source hkaff
   -- Stacks 07VP for the stage `Y_m`.
-  have hfstm := isIso_pullback_fst_id (M.baseAtToInitial m hm)
+  have hfstm := CategoryTheory.Limits.isIso_pullback_fst_id (M.baseAtToInitial m hm)
   let g := M.mapAt m hm ≫ pullback.fst (M.baseAtToInitial m hm) (𝟙 M.target₀)
-  have hstage : IsAffineSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj (op m)) :=
-    isAffineSpace_of_isFinite_of_isSurjective B (⊤_ Scheme.{u}) hZ hZ
+  have hstage : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj (op m)) :=
+    isAffineSpace_of_isFinite_of_isSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
       ⟨A.diagram.obj (op m), hD _⟩ ⟨M.sourceAt m hm, M.sourceAt_isAlgebraicSpace m hm⟩
       (ObjectProperty.homMk g)
       (isFinite_comp B _ hZ hfinm (@isFinite_of_isIso B _ hZ _ _ _ hfstm))
       (isSurjective_comp B _ hZ hsurjm (@isSurjective_of_isIso B _ hZ _ _ _ hfstm))
       hsrcm (A.isNoetherian_obj B hZ (op m))
   -- `Y` is affine over the stage `Y_m`.
-  have hπ : IsAffineHom B (⊤_ Scheme.{u}) hZ (limit.π A.diagram (op m)) :=
-    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram hconv hAff
+  have hπ : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (limit.π A.diagram (op m)) :=
+    isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram hconv hAff
       (op m)
   exact IsAffineSpace.of_iso (hπ.isAffineSpace_source hstage) e.symm
 
@@ -441,7 +443,7 @@ end Terminal
 
 section Base
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07VS for a morphism of finite presentation.** Let `f : X ⟶ Y` be a finite surjective
 morphism of finite presentation of algebraic spaces over `S`, with `X` affine. Then `Y` is affine.
@@ -455,18 +457,18 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isSurjective
     (hfin : IsFinite B S hS f) (hfp : IsFinitePresentation B S hS f)
     (hsurj : IsSurjective B S hS f) (haff : IsAffineSpace B S hS X) :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let k := integersMap B S hS hZ
   have hX' := isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) k X hX
   have hY' := isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) k Y hY
   exact (isAffineSpace_viewOverIntegers_iff B S hS hZ (F := Y)).1 <|
     isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal B hZ
-    ((OverShriek.relocalizePresheafFunctor k).map f) hX' hY'
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map f) hX' hY'
     (isFinite_relocalize B S hS hZ k hX hY hfin)
-    ⟨(Space.holdsOnEveryEtaleChart_relocalizeMap_iff B S (⊤_ Scheme.{u}) hS hZ k _ f).2 hfp.1,
-      (isQuasiCompact_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ k f).2 hfp.2.1,
-      Space.isQuasiSeparated_relocalizeMap B S (⊤_ Scheme.{u}) hS hZ k hX hY f hfp.2.2⟩
-    (isSurjective_relocalize B S hS (⊤_ Scheme.{u}) hZ k f hsurj)
+    ⟨(Space.holdsOnEveryEtaleChart_relocalizeMap_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k _ f).2 hfp.1,
+      (isQuasiCompact_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k f).2 hfp.2.1,
+      Space.isQuasiSeparated_relocalizeMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ k hX hY f hfp.2.2⟩
+    (isSurjective_relocalize B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k f hsurj)
     ((isAffineSpace_viewOverIntegers_iff B S hS hZ (F := X)).2 haff)
 
 /-- **Stacks 07VS.** Let `S` be a scheme and let `f : X ⟶ Y` be a morphism of algebraic spaces
@@ -487,7 +489,7 @@ theorem isAffineSpace_target_of_isFinite_of_isSurjective
     (hsurj : IsSurjective B S hS f) (hfin : IsFinite B S hS f)
     (haff : IsAffineSpace B S hS X) :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   obtain ⟨hYqc, hYsep⟩ := isQuasiCompactSpace_and_isAbsolutelySeparated_of_isFinite_of_isSurjective
     B hZ S hS f hX hY hsurj hfin haff
   have hYqs := isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B S hS hZ Y hYsep
@@ -543,3 +545,4 @@ end Base
 end AlgebraicGeometry.Space
 
 end
+end Stacks

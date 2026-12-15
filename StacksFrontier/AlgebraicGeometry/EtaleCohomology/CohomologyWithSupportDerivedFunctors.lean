@@ -48,9 +48,10 @@ two composites:
 * [Stacks Project, Tag 0A45](https://stacks.math.columbia.edu/tag/0A45)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u u₁ u₂
 
@@ -81,9 +82,10 @@ public theorem rightDerived_zero_comp_rightDerivedZeroIsoSelf {T S : A' ⥤ Bc} 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-! ### Left exactness of the two composites -/
 
@@ -132,7 +134,7 @@ public theorem rightDerived_supportedSectionsPushforwardInclusion_zero :
         (𝟭 (SmallEtaleAbelianSheaf B X)).rightDerivedZeroIsoSelf.hom =
       (supportedSectionsPushforward B i).rightDerivedZeroIsoSelf.hom ≫
         supportedSectionsPushforwardInclusion B i :=
-  rightDerived_zero_comp_rightDerivedZeroIsoSelf (supportedSectionsPushforwardInclusion B i)
+  CategoryTheory.rightDerived_zero_comp_rightDerivedZeroIsoSelf (supportedSectionsPushforwardInclusion B i)
 
 /-- **In degree zero the derived map `R⁰𝟭 ⟶ R⁰(j_*(-|_U))` is the restriction map
 `F ⟶ j_*(F|_U)`.** -/
@@ -141,7 +143,7 @@ public theorem rightDerived_complementRestriction_zero :
         (complementRestrictPush B i).rightDerivedZeroIsoSelf.hom =
       (𝟭 (SmallEtaleAbelianSheaf B X)).rightDerivedZeroIsoSelf.hom ≫
         complementRestriction B i :=
-  rightDerived_zero_comp_rightDerivedZeroIsoSelf (complementRestriction B i)
+  CategoryTheory.rightDerived_zero_comp_rightDerivedZeroIsoSelf (complementRestriction B i)
 
 /-! ### `i_*` passes through the derived functor of `ℋ_Z` -/
 
@@ -168,7 +170,7 @@ public def supportedSectionsPushforwardRightDerivedIso (n : ℕ) :
         (smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (SmallEtale.topology B X.obj X.property)
           (SmallEtale.topology B Z.obj Z.property) :=
-  Functor.rightDerivedCompIso (supportedSections B i)
+  CategoryTheory.Functor.rightDerivedCompIso (supportedSections B i)
     ((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B Z.obj Z.property)) n
@@ -179,7 +181,7 @@ public def supportedSectionsPushforwardRightDerivedIso (n : ℕ) :
 public theorem acyclic_complementPullback (F : SmallEtaleAbelianSheaf B X) :
     Stacks.RightDerivedComp.acyclic
       (SmallEtale.openRestriction.{u, u + 1} B (closedComplementInclusion B i)) F :=
-  fun n hn => Functor.isZero_rightDerived_of_exact _ F n hn
+  fun n hn => CategoryTheory.Functor.isZero_rightDerived_of_exact _ F n hn
 
 /-- **`R^n(j_* ∘ j^{-1}) ≅ (R^n j_*) ∘ j^{-1}`.** -/
 public def complementRestrictPushRightDerivedIso (n : ℕ) :
@@ -217,7 +219,7 @@ public theorem exists_longExact_supportedSections :
           ((delta n).app F)
           ((NatTrans.rightDerived (supportedSectionsPushforwardInclusion B i) (n + 1)).app F)
           ((NatTrans.rightDerived (complementRestriction B i) (n + 1)).app F)).Exact :=
-  longExact_rightDerived_of_shortExact_on_injectives
+  CategoryTheory.longExact_rightDerived_of_shortExact_on_injectives
     (supportedSectionsPushforwardInclusion B i) (complementRestriction B i)
     (supportedSectionsPushforwardInclusion_comp_complementRestriction B i)
     fun I hI => have := hI; supportedSectionsShortComplex_shortExact_of_injective B i I
@@ -225,3 +227,4 @@ public theorem exists_longExact_supportedSections :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,9 +96,10 @@ the same chain of isomorphisms with the abstract form of Stacks 0BZE in place of
 * [Stacks Project, Tag 0A71](https://stacks.math.columbia.edu/tag/0A71)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory TensorProduct
 
 universe u v
 
@@ -618,7 +619,7 @@ noncomputable section Tensor
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CochainComplex CochainComplex.DerivedTensor
+open _root_.CochainComplex CochainComplex.DerivedTensor
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -773,3 +774,4 @@ end Examples
 end Dualizing.InvertibleKernel
 
 end
+end Stacks

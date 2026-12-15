@@ -145,9 +145,10 @@ from the local isomorphism *already established at stage `j`* through
 * [Stacks Project, Tag 0B1Q](https://stacks.math.columbia.edu/tag/0B1Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Stacks.AlgebraicGeometry.ProjTwistChain
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Stacks.AlgebraicGeometry.ProjTwistChain
 
 universe u
 
@@ -400,10 +401,10 @@ public theorem exists_closedPoint_isFinite_etaleAt_projection [IsAlgClosed k]
   have hrange : Set.range eZ.base = ZS := range_vanishingIdeal_subschemeι ZS hZScl
   have : IrreducibleSpace I.subscheme :=
     irreducibleSpace_vanishingIdeal_subscheme ZS hZScl hZSirr
-  have : IsReduced I.subscheme := by
+  have : AlgebraicGeometry.IsReduced I.subscheme := by
     rw [hI]
     exact inferInstanceAs
-      (IsReduced (Scheme.IdealSheafData.vanishingIdeal (⟨ZS, hZScl⟩ : Closeds X)).subscheme)
+      (AlgebraicGeometry.IsReduced (Scheme.IdealSheafData.vanishingIdeal (⟨ZS, hZScl⟩ : Closeds X)).subscheme)
   have hpt : ∀ s, ∃ z : I.subscheme, eZ.base z = b s := by
     intro s
     change b s ∈ Set.range eZ.base
@@ -546,7 +547,7 @@ public theorem exists_closedPoint_isFinite_etaleAt_toImage_projection [IsAlgClos
     · exact hUBne i
   obtain ⟨p, hpc, hpU, hpnot, j, hj, hfin⟩ :=
     exists_closedPoint_forall_mem_isFinite_projection k V iX hXP _ hUne
-  have : IsIntegral X := inferInstance
+  have : AlgebraicGeometry.IsIntegral X := inferInstance
   have := hfin
   have hstage : ∀ t, ∃ R : (projectiveSpaceOfModule k ↥(pointSubmodule k V p)).Opens,
       (j ≫ projection k V (pointSubmodule k V p)).base (a t) ∈ R ∧
@@ -581,7 +582,7 @@ public theorem isClosed_image_and_topologicalKrullDim_image_le {A B : Scheme.{u}
       topologicalKrullDim ↥(f.base '' S) ≤ topologicalKrullDim ↥S := by
   have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian sA
   have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace sA
-  have : IsNoetherian A := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian A := ⟨⟩
   have hcl : IsClosed (f.base '' S) := f.isClosedMap _ hS
   refine ⟨hcl, ?_⟩
   have h := topologicalKrullDim_closure_image_le k f sA sB hf hS
@@ -834,7 +835,7 @@ private theorem exists_first_submodule_family [IsAlgClosed k] [FiniteDimensional
   have hdimlt : topologicalKrullDim X + 1 < (N : WithBot ℕ∞) := by
     rw [hdim]
     exact natCast_add_one_lt (by omega)
-  have : IsIntegral X := inferInstance
+  have : AlgebraicGeometry.IsIntegral X := inferInstance
   have himg : ∀ {S : Set X}, IsClosed S → IsClosed (iX.base '' S) ∧
       topologicalKrullDim ↥(iX.base '' S) ≤ topologicalKrullDim ↥S := fun {S} hS =>
     isClosed_image_and_topologicalKrullDim_image_le k iX
@@ -949,7 +950,7 @@ private theorem exists_next_submodule_family [IsAlgClosed k] [FiniteDimensional 
             ∀ S : Set X, O ∩ q'.base ⁻¹' (q'.base '' S) ⊆ S := by
   obtain ⟨m, hm⟩ : ∃ m, Module.finrank k ↥W = m + 1 := ⟨N - s, by omega⟩
   have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hm]; omega)
-  have : IsIntegral Y := inferInstance
+  have : AlgebraicGeometry.IsIntegral Y := inferInstance
   have hfinπ : IsFinite (j ≫ projection k V W) := by rw [← hqiY]; infer_instance
   have hYdim : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
     rw [← topologicalKrullDim_eq_of_isIntegralHom_of_surjective q, hdim]
@@ -1251,7 +1252,7 @@ public theorem exists_submodule_finrank_eq_isFinite_etaleAt_projection_family [I
           T i ∩ ((j ≫ projection k V W).base ⁻¹' ((j ≫ projection k V W).base '' Z)) =
             (T i ∩ Z) ∪ F := by
   have : Nontrivial V := Module.nontrivial_of_finrank_pos (R := k) (by rw [hV]; omega)
-  have : IsIntegral X := inferInstance
+  have : AlgebraicGeometry.IsIntegral X := inferInstance
   have hdimP : topologicalKrullDim (projectiveSpaceOfModule k V) = (N : WithBot ℕ∞) :=
     topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV
   have habreg : ∀ t : α ⊕ β, Sum.elim a b t ∈ regularLocus X := by
@@ -1297,7 +1298,7 @@ public theorem exists_submodule_finrank_eq_isFinite_etaleAt_projection_family [I
     have := hvY
     have := hfq
     have := hsq
-    have : IsIntegral Y := inferInstance
+    have : AlgebraicGeometry.IsIntegral Y := inferInstance
     have hfinπ : IsFinite (j ≫ projection k V W) := by rw [← hqiY]; infer_instance
     have hm : Module.finrank k ↥W = (n + 1) + 1 := by omega
     have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hm]; omega)
@@ -1444,3 +1445,4 @@ public theorem exists_submodule_finrank_eq_isFinite_etaleAt_projection [IsAlgClo
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -28,7 +28,7 @@ namespace Stacks.Models.InseparableModel
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-open HomogeneousLocalization Stacks.AlgebraicGeometry.ProjPolyChart
+open _root_.HomogeneousLocalization Stacks.AlgebraicGeometry.ProjPolyChart
 
 /-- A point of `ℙ¹_κ` and a point of `ℙ¹_k` with the same image in `X` lie in the standard opens
 `D₊(b)` and `D₊(a)` cut out by `z₀₁`: the image lies on the strict transform, so `z₀₀` vanishes
@@ -145,7 +145,7 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
     (hg : g ≫ Spec.map (CommRingCat.ofHom (algebraMap R k)) =
       u' ≫ Proj.awayι (lineGrading κ) (φE (zA 1)) (φE.map_mem (zA_mem 1)) Nat.one_pos ≫ jE ≫
           X_to_R) :
-    Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) 0) ≤ 2 := by
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) 0) ≤ 2 := by
   have hX1 : φE (zA 1) = MvPolynomial.X 1 := by
     rw [φE_zA]
     rfl
@@ -170,7 +170,7 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
     rw [happ]
     change ringOfSpec g = _
     rw [hge, ringOfSpec_comp, CommRingCat.hom_ofHom]
-  let H := (restrictScalarsOverBase k g).obj
+  let H := (AlgebraicGeometry.restrictScalarsOverBase k g).obj
     ((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).obj
       (SheafOfModules.unit Y.ringCatSheaf))
   let L : κ →ₗ[k] H :=
@@ -190,7 +190,7 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
       (ringOfSpec_mk_X_zero_eq_zero u' v' hsq h0) y
     exact ⟨c, hc.symm⟩
   have hfin : Module.Finite k κ := Module.finite_of_finrank_pos (by rw [finrank_κ]; norm_num)
-  refine ((cohomologyOverFieldZeroLinearIso k g _).toLinearEquiv.finrank_eq).trans_le ?_
+  refine ((AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k g _).toLinearEquiv.finrank_eq).trans_le ?_
   calc Module.finrank k H = Module.finrank k (LinearMap.range L) := by
         rw [LinearMap.range_eq_top.mpr hLsurj, finrank_top]
     _ ≤ Module.finrank k κ := LinearMap.finrank_range_le L
@@ -215,7 +215,7 @@ theorem finrank_meet_le {I I' : XR.IdealSheafData} (hI : I = jE.ker) (hI' : I' =
     (g : (I'.comap I.subschemeι).subscheme ⟶ Spec (.of k))
     (hg : g ≫ Spec.map (CommRingCat.ofHom (algebraMap R k)) =
       (I'.comap I.subschemeι).subschemeι ≫ I.subschemeι ≫ X_to_R) :
-    Module.finrank k (cohomologyOverField k g
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k g
       (SheafOfModules.unit (I'.comap I.subschemeι).subscheme.ringCatSheaf) 0) ≤ 2 := by
   subst hI hI'
   let u : (jC₁.ker.comap jE.ker.subschemeι).subscheme ⟶ P1 κ :=

@@ -51,26 +51,29 @@ projection of the base change to `X` is an open immersion
 * [Stacks Project, Tag 080H](https://stacks.math.columbia.edu/tag/080H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 open Stacks.StrictTransform
 
 /-- Having no nonzero sections supported in a subset descends from the pullback along the
 inclusion of an open `U` to sections over `U` itself: a section of `A` over `U` supported in `Z`
 is zero as soon as the pullback of `A` to `U` has no nonzero sections supported in the inverse
 image of `Z`. -/
-private lemma eq_zero_of_mem_supportedSectionsSubmodule_of_pullback_ι {T : Scheme.{u}}
+private lemma eq_zero_of_mem_supportedSectionsSubmodule_of_pullback_ι {T : AlgebraicGeometry.Scheme.{u}}
     (U : T.Opens) (Z : Set T) (A : T.Modules)
-    (h : ∀ (U' : U.toScheme.Opens) (t : Γ((Scheme.Modules.pullback U.ι).obj A, U')),
+    (h : ∀ (U' : U.toScheme.Opens) (t : Γ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj A, U')),
       t ∈ (supportedSectionsSubmodule (U.ι.base ⁻¹' Z)
-        ((Scheme.Modules.pullback U.ι).obj A)).toSubmodule.obj (op U') → t = 0)
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj A)).toSubmodule.obj (op U') → t = 0)
     (s : Γ(A, U)) (hs : s ∈ (supportedSectionsSubmodule Z A).toSubmodule.obj (op U)) :
     s = 0 := by
   have hrestrict : ∀ (U' : U.toScheme.Opens) (t : Γ(A.restrict U.ι, U')),
@@ -79,7 +82,7 @@ private lemma eq_zero_of_mem_supportedSectionsSubmodule_of_pullback_ι {T : Sche
     supportedSections_eq_zero_of_mono _ ((restrictFunctorIsoPullback U.ι).app A).hom
       inferInstance h
   have himg : U.ι ''ᵁ (⊤ : U.toScheme.Opens) = U := by
-    rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   rw [mem_supportedSectionsSubmodule_iff] at hs
   have key : (A.restrictAppIso U.ι ⊤).inv (A.presheaf.map (eqToHom himg).op s) = 0 := by
     refine hrestrict ⊤ _ ((mem_supportedSectionsSubmodule_iff _ _ _ _).mpr fun x hx hxZ ↦ ?_)
@@ -105,31 +108,31 @@ has no nonzero local sections supported in `f^{-1}(Supp D)`, then its pullback t
 `X ×_S S'` along the blowup of `I` has no nonzero local sections supported in the inverse image
 of `f^{-1}(Supp D)` over an open disjoint from the exceptional locus. -/
 private lemma eq_zero_of_mem_supportedSectionsSubmodule_preimage_support
-    {X S : Scheme.{u}} (f : X ⟶ S) (I D : S.IdealSheafData) (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I D : S.IdealSheafData) (F : X.Modules)
     (hF : ∀ (U : X.Opens) (s : Γ(F, U)),
       s ∈ (supportedSectionsSubmodule (f.base ⁻¹' D.supportSet) F).toSubmodule.obj (op U) →
         s = 0)
     (U : (baseChange f (blowUpToBase I)).Opens)
     (hU : (U : Set (baseChange f (blowUpToBase I))) ∩
       exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I) = ∅)
-    (s : Γ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F, U))
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F, U))
     (hs : s ∈ (supportedSectionsSubmodule
       ((pullback.fst f (blowUpToBase I)).base ⁻¹' (f.base ⁻¹' D.supportSet))
-      ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)).toSubmodule.obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)).toSubmodule.obj
         (op U)) : s = 0 := by
   have hUV : U ≤ exceptionalComplement f (blowUpToBase I) (exceptionalIdeal I) :=
     fun x hx hxE ↦ (Set.eq_empty_iff_forall_notMem.mp hU x) ⟨hx, hxE⟩
-  have hcompl : IsOpenImmersion
+  have hcompl : AlgebraicGeometry.IsOpenImmersion
       ((exceptionalComplement f (blowUpToBase I) (exceptionalIdeal I)).ι ≫
         pullback.fst f (blowUpToBase I)) :=
     isOpenImmersion_exceptionalComplement_ι_comp_fst f I
-  have hoi : IsOpenImmersion (U.ι ≫ pullback.fst f (blowUpToBase I)) := by
-    rw [← Scheme.homOfLE_ι _ hUV, Category.assoc]
+  have hoi : AlgebraicGeometry.IsOpenImmersion (U.ι ≫ pullback.fst f (blowUpToBase I)) := by
+    rw [← AlgebraicGeometry.Scheme.homOfLE_ι _ hUV, Category.assoc]
     infer_instance
   refine eq_zero_of_mem_supportedSectionsSubmodule_of_pullback_ι U _ _ ?_ s hs
   intro U' t ht
   refine supportedSections_eq_zero_of_mono _
-    ((Scheme.Modules.pullbackComp U.ι (pullback.fst f (blowUpToBase I))).app F).hom
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp U.ι (pullback.fst f (blowUpToBase I))).app F).hom
     inferInstance ?_ U' t ht
   intro U'' t'' ht''
   exact supportedSections_eq_zero_of_pullback (U.ι ≫ pullback.fst f (blowUpToBase I))
@@ -147,35 +150,35 @@ The strict transform for `E` is the quotient of `pr_X^*F` by the sections suppor
 exceptional locus for `E`, hence also by the sections supported in its union with `W`; and the
 pullback along `g` of the strict transform for `E'` has the universal property of that
 quotient. -/
-private lemma exists_pullback_sheaf_iso {X S S₁ S₂ : Scheme.{u}} (f : X ⟶ S) (b : S₁ ⟶ S)
+private lemma exists_pullback_sheaf_iso {X S S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (b : S₁ ⟶ S)
     (b' : S₂ ⟶ S) (E : S₁.IdealSheafData) (E' : S₂.IdealSheafData) (F : X.Modules)
     (g : baseChange f b ≅ baseChange f b')
     (hfst : g.hom ≫ pullback.fst f b' = pullback.fst f b) (W : Set (baseChange f b))
     (hsupport : g.hom.base ⁻¹' exceptionalPreimage f b' E' = exceptionalPreimage f b E ∪ W)
     (hW : ∀ U : (baseChange f b).Opens,
       (U : Set (baseChange f b)) ∩ exceptionalPreimage f b E = ∅ →
-      ∀ s : Γ((Scheme.Modules.pullback (pullback.fst f b)).obj F, U),
+      ∀ s : Γ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F, U),
         s ∈ (supportedSectionsSubmodule W
-          ((Scheme.Modules.pullback (pullback.fst f b)).obj F)).toSubmodule.obj (op U) → s = 0) :
-    Nonempty ((Scheme.Modules.pullback g.hom).obj (sheaf f b' E' F) ≅ sheaf f b E F) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F)).toSubmodule.obj (op U) → s = 0) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g.hom).obj (sheaf f b' E' F) ≅ sheaf f b E F) := by
   have hcl : IsClosed (exceptionalPreimage f b E) :=
     E.isClosed_supportSet.preimage (by fun_prop)
   have hN : supportedSectionsSubmodule (exceptionalPreimage f b E ∪ W)
-        ((Scheme.Modules.pullback (pullback.fst f b)).obj F) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F) =
       supportedSectionsSubmodule (exceptionalPreimage f b E)
-        ((Scheme.Modules.pullback (pullback.fst f b)).obj F) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F) :=
     supportedSectionsSubmodule_union_eq _ _ hcl _ hW
   let V : (baseChange f b).Opens := g.hom ⁻¹ᵁ exceptionalComplement f b' E'
   have hVc : exceptionalPreimage f b E ∪ W = (V : Set (baseChange f b))ᶜ := by
     rw [← hsupport, exceptionalPreimage_eq_compl, Set.preimage_compl]
     rfl
-  let α : (Scheme.Modules.pullback g.hom).obj
-        ((Scheme.Modules.pullback (pullback.fst f b')).obj F) ≅
-      (Scheme.Modules.pullback (pullback.fst f b)).obj F :=
-    (Scheme.Modules.pullbackComp g.hom (pullback.fst f b')).app F ≪≫
-      (Scheme.Modules.pullbackCongr hfst).app F
+  let α : (AlgebraicGeometry.Scheme.Modules.pullback g.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b')).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp g.hom (pullback.fst f b')).app F ≪≫
+      (pullbackCongr hfst).app F
   have hmono : Mono ((restrictAdjunction V.ι).unit.app
-      ((Scheme.Modules.pullback g.hom).obj (sheaf f b' E' F))) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback g.hom).obj (sheaf f b' E' F))) := by
     refine mono_unit_app_of_supportedSections_eq_zero V _ ?_
     rw [← hVc, ← hsupport]
     exact supportedSections_eq_zero_of_pullback g.hom (exceptionalPreimage f b' E')
@@ -183,26 +186,26 @@ private lemma exists_pullback_sheaf_iso {X S S₁ S₂ : Scheme.{u}} (f : X ⟶ 
   have hπ : IsIso ((restrictFunctor (exceptionalComplement f b' E').ι).map (π f b' E' F)) :=
     isIso_restrictFunctor_map_π f b' E' F
   have hres : IsIso ((restrictFunctor V.ι).map
-      ((Scheme.Modules.pullback g.hom).map (π f b' E' F))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g.hom).map (π f b' E' F))) :=
     isIso_restrictFunctor_map_pullback_map g.hom (exceptionalComplement f b' E') (π f b' E' F)
   have hmono' : Mono ((restrictFunctor V.ι).map
-      (α.inv ≫ (Scheme.Modules.pullback g.hom).map (π f b' E' F))) := by
+      (α.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g.hom).map (π f b' E' F))) := by
     rw [Functor.map_comp]
     infer_instance
   obtain ⟨iso, -⟩ := exists_cokernelSupportedSectionsIso_of_compl_eq V hVc
-    (α.inv ≫ (Scheme.Modules.pullback g.hom).map (π f b' E' F))
+    (α.inv ≫ (AlgebraicGeometry.Scheme.Modules.pullback g.hom).map (π f b' E' F))
   refine ⟨iso.symm ≪≫ eqToIso ?_⟩
   change cokernel (supportedSectionsSubmodule (exceptionalPreimage f b E ∪ W)
-      ((Scheme.Modules.pullback (pullback.fst f b)).obj F)).ι =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F)).ι =
     cokernel (supportedSectionsSubmodule (exceptionalPreimage f b E)
-      ((Scheme.Modules.pullback (pullback.fst f b)).obj F)).ι
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F)).ι
   rw [hN]
 
 /-- **Stacks Project, Tag 080H**, part (1). Let `D` be an effective Cartier divisor on `S` and
 let `I` be any quasi-coherent ideal sheaf. The blowup of `S` in `I * D` is the blowup of `S` in
 `I`, as `S`-schemes. -/
 @[stacks 080H "part (1): isomorphism of blowups"]
-theorem blowUpProductIso_exists {S : Scheme.{u}} (I D : S.IdealSheafData)
+theorem blowUpProductIso_exists {S : AlgebraicGeometry.Scheme.{u}} (I D : S.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
     Nonempty (Over.mk (blowUpToBase I) ≅ Over.mk (blowUpToBase (I * D))) := by
   have : IsIso (blowUpToBase (D.comap (blowUpToBase I))) :=
@@ -216,3 +219,4 @@ theorem blowUpProductIso_exists {S : Scheme.{u}} (I D : S.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

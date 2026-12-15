@@ -36,6 +36,7 @@ difference of the two elements of `B'` lying over `2`.
 * [Stacks Project, Tag 08IG](https://stacks.math.columbia.edu/tag/08IG)
 -/
 
+namespace Stacks
 section
 
 section
@@ -410,3 +411,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

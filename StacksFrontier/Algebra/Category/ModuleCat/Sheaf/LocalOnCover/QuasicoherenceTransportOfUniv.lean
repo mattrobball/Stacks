@@ -114,7 +114,7 @@ theorem hasGlobalPresentation_map_ofUniv.{u, v, u', v', w, n}
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, max u u' v v' n, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u', v', w, max u u' v v' n, max u' v' w}
         (F₀.obj M)) :
-    M.HasGlobalPresentation → (F₀.obj M).HasGlobalPresentation := by
+    (HasGlobalPresentation M) → (HasGlobalPresentation (F₀.obj M)) := by
   classical
   let : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink F
   rintro ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩

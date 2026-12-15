@@ -57,16 +57,16 @@ namespace AlgebraicGeometry
 morphism.** A presentation `A[x₁, …, x_n] ⟶ B` of `φ` with Koszul-regular kernel exhibits
 `Spec B ⟶ Spec A` as a Koszul-regular closed immersion into affine space over `Spec A` followed
 by the smooth structure morphism of affine space. -/
-theorem isLocalCompleteIntersectionMorphism_specMap {A B : CommRingCat.{u}} (φ : A ⟶ B)
-    (hφ : φ.hom.IsLocalCompleteIntersection) :
-    IsLocalCompleteIntersectionMorphism (Spec.map φ) := by
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_specMap {A B : CommRingCat.{u}} (φ : A ⟶ B)
+    (hφ : (Stacks.RingHom.IsLocalCompleteIntersection φ.hom)) :
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (Spec.map φ) := by
   let : Algebra A B := φ.hom.toAlgebra
   obtain ⟨-, n, p, hp, hkerp⟩ := hφ
   let φP : CommRingCat.of (MvPolynomial (Fin n) A) ⟶ B := CommRingCat.ofHom p.toRingHom
   have hφP : Function.Surjective φP := fun y => hp y
   have : IsClosedImmersion (Spec.map φP) := IsClosedImmersion.spec_of_surjective φP hφP
   have hreg : IsKoszulRegularImmersion (Spec.map φP) :=
-    isKoszulRegularImmersion_specMap_of_surjective φP hφP (by exact hkerp)
+    Stacks.AlgebraicGeometry.isKoszulRegularImmersion_specMap_of_surjective φP hφP (by exact hkerp)
   let ψ : A ⟶ CommRingCat.of (MvPolynomial (Fin n) A) :=
     CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin n) A))
   have hψsm : Smooth (Spec.map ψ) := by
@@ -79,12 +79,12 @@ theorem isLocalCompleteIntersectionMorphism_specMap {A B : CommRingCat.{u}} (φ 
     exact p.commutes a
   have hfac : Spec.map φP ≫ Spec.map ψ = Spec.map φ := by
     rw [← Spec.map_comp, hcomm]
-  have hψ : IsLocalCompleteIntersectionMorphism (Spec.map ψ) := by
-    simpa using isLocalCompleteIntersectionMorphism_comp_of_smooth (Spec.map ψ) (𝟙 _)
-      (isLocalCompleteIntersectionMorphism_of_isOpenImmersion (𝟙 _))
+  have hψ : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (Spec.map ψ) := by
+    simpa using Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp_of_smooth (Spec.map ψ) (𝟙 _)
+      (Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion (𝟙 _))
   rw [← hfac]
-  exact isLocalCompleteIntersectionMorphism_comp _ _
-    (isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion _ hreg) hψ
+  exact Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+    (Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion _ hreg) hψ
 
 end AlgebraicGeometry
 
@@ -99,7 +99,7 @@ ideal and an element given up to equality. -/
 theorem isLocalCompleteIntersection_algebraMap_affineBlowup_of_eq {A : Type u} [CommRing A]
     [IsNoetherianRing A] {r : ℕ} (f : Fin (r + 1) → A) (hf : Koszul.IsH1Regular f) (I : Ideal A)
     (a : A) (hI : I = Ideal.span (Set.range f)) (ha : a = f 0) :
-    (algebraMap A (affineBlowup I a)).IsLocalCompleteIntersection := by
+    (RingHom.IsLocalCompleteIntersection (algebraMap A (affineBlowup I a))) := by
   subst hI ha
   exact Koszul.isLocalCompleteIntersection_algebraMap_affineBlowup f hf
 
@@ -155,9 +155,9 @@ be a regular closed immersion into a locally Noetherian scheme. Then the blowing
 local complete intersection morphism (Stacks 069F). -/
 @[sga "6 VIII 4.2" "partial"]
 theorem isLocalCompleteIntersectionMorphism_blowUpToBase (hi : IsRegularImmersion i) :
-    IsLocalCompleteIntersectionMorphism (blowUpToBase i.ker) := by
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (blowUpToBase i.ker) := by
   have hchart : ∀ x : blowUp i.ker, ∃ W : (blowUp i.ker).Opens, x ∈ W ∧
-      IsLocalCompleteIntersectionMorphism (W.ι ≫ blowUpToBase i.ker) := by
+      AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (W.ι ≫ blowUpToBase i.ker) := by
     intro x
     obtain ⟨U, hsU, r, f, hker, hf⟩ :=
       exists_affineOpen_ker_eq_span_isH1Regular i hi ((blowUpToBase i.ker).base x)
@@ -182,24 +182,24 @@ theorem isLocalCompleteIntersectionMorphism_blowUpToBase (hi : IsRegularImmersio
         hspan).2.1 ⟨f, rfl, hf⟩
     have hg0 : f k = g 0 := by simp [g]
     have hring :
-        (algebraMap Γ(X, U.val) (affineBlowup (i.ker.ideal U) (f k))).IsLocalCompleteIntersection :=
+        (RingHom.IsLocalCompleteIntersection (algebraMap Γ(X, U.val) (affineBlowup (i.ker.ideal U) (f k)))) :=
       have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
       isLocalCompleteIntersection_algebraMap_affineBlowup_of_eq g hg _ _
         (hker.trans hspan.symm) hg0
-    have hlci : IsLocalCompleteIntersectionMorphism
+    have hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism
         (blowUpAffineChart i.ker U (hmem k) ≫ blowUpToBase i.ker) := by
       rw [blowUpAffineChart_blowUpToBase]
-      exact isLocalCompleteIntersectionMorphism_comp _ _
-        (isLocalCompleteIntersectionMorphism_specMap _ hring)
-        (isLocalCompleteIntersectionMorphism_of_isOpenImmersion _)
+      exact AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_specMap _ hring)
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion _)
     refine ⟨(blowUpAffineChart i.ker U (hmem k)).opensRange, hxk, ?_⟩
     have hiso := Scheme.Hom.isoOpensRange_hom_ι (blowUpAffineChart i.ker U (hmem k))
     rw [← Iso.eq_inv_comp] at hiso
     rw [hiso, Category.assoc]
-    exact isLocalCompleteIntersectionMorphism_comp _ _
-      (isLocalCompleteIntersectionMorphism_of_isOpenImmersion _) hlci
+    exact AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp _ _
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion _) hlci
   choose W hxW hW using hchart
-  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @IsLocalCompleteIntersectionMorphism.{u}) W
+  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u}) W
     (top_le_iff.mp fun x _ => Opens.mem_iSup.mpr ⟨x, hxW x⟩) hW
 
 end Stacks.Blowup

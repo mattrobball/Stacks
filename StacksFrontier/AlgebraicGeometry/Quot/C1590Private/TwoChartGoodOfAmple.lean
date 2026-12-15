@@ -30,12 +30,14 @@ of the powers has:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.TensorPowerTrivialize Stacks.GradedSections Stacks.SectionProduct
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -44,23 +46,23 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.braidedCategory Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {Y T : Scheme.{u}} (q : Y ⟶ T)
+variable {Y T : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ T)
 
 /-- The sections of a flat scheme over an affine base over an affine open are flat over the
 global functions of the base. -/
-theorem flat_res_comp_appTop [IsAffine T] [Flat q] {W : Y.Opens} (hW : IsAffineOpen W) :
+theorem flat_res_comp_appTop [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.Flat q] {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) :
     ((Y.presheaf.map (homOfLE le_top : W ⟶ ⊤).op).hom.comp q.appTop.hom).Flat :=
-  HasRingHomProperty.appLE @Flat q ‹_› ⟨⊤, isAffineOpen_top T⟩ ⟨W, hW⟩ (by simp)
+  AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat q ‹_› ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩ ⟨W, hW⟩ (by simp)
 
 /-- **A good two-chart datum from two sections of an ample module.** -/
-theorem exists_isGood_twoChartDatum [IsAffine T] [IsLocallyNoetherian T] [IsProper q] [Flat q]
+theorem exists_isGood_twoChartDatum [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsLocallyNoetherian T] [AlgebraicGeometry.IsProper q] [AlgebraicGeometry.Flat q]
     (L : Y.Modules) [Stacks.Ample.IsInvertibleModule Y L] (hL : Stacks.Ample.IsAmple Y L)
     {n₀ : ℕ} (hn₀ : 1 ≤ n₀) (σ₀ τ₀ : powSections L n₀)
-    (hσ : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ₀))
-    (hτ : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ₀))
+    (hσ : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ₀))
+    (hτ : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ₀))
     (hcov : Stacks.AmpleFiniteAvoidance.nvOpen L σ₀ ⊔ Stacks.AmpleFiniteAvoidance.nvOpen L τ₀ = ⊤) :
     ∃ D : TwoChartDatum Y, D.IsGood q.appTop.hom := by
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   obtain ⟨m₀, hm₀⟩ := Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.twistAcyclicityOverAffineBase
     Y T q inferInstance inferInstance inferInstance L hL
   -- pass to the `(m₀ + 1)`-st powers
@@ -68,8 +70,8 @@ theorem exists_isGood_twoChartDatum [IsAffine T] [IsLocallyNoetherian T] [IsProp
   set τ := sectionPow L τ₀ m₀
   have e (ρ₀ : powSections L n₀) : Stacks.AmpleFiniteAvoidance.nvOpen L (sectionPow L ρ₀ m₀) =
       Stacks.AmpleFiniteAvoidance.nvOpen L ρ₀ := nonvanishingOpen_sectionPow L ρ₀ m₀
-  have hσ' : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ) := e σ₀ ▸ hσ
-  have hτ' : IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ) := e τ₀ ▸ hτ
+  have hσ' : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ) := e σ₀ ▸ hσ
+  have hτ' : AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ) := e τ₀ ▸ hτ
   have hcov' : Stacks.AmpleFiniteAvoidance.nvOpen L σ ⊔ Stacks.AmpleFiniteAvoidance.nvOpen L τ =
       ⊤ := by rw [e σ₀, e τ₀, hcov]
   set n := powDeg n₀ m₀
@@ -90,7 +92,7 @@ theorem exists_isGood_twoChartDatum [IsAffine T] [IsLocallyNoetherian T] [IsProp
   set F := Stacks.TensorPowers.natTensorPow L (powDeg n j)
   have hF : F = Stacks.Ample.tensorPowModule Y L ((powDeg n j : ℕ) : ℤ) :=
     Stacks.SectionRingGeometric.natTensorPow_eq_tensorPow _ L _
-  have : F.IsCoherent := hF ▸
+  have : (Root.SheafOfModules.IsCoherent F) := hF ▸
     Stacks.AlgebraicGeometry.RelativeSerreVanishing.isCoherent_tensorPowModule L _
   have h0 := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology q F 0
   have hfin : Module.Finite Γ(T, ⊤) ((ModuleCat.restrictScalars q.appTop.hom).obj
@@ -101,8 +103,8 @@ theorem exists_isGood_twoChartDatum [IsAffine T] [IsLocallyNoetherian T] [IsProp
   refine ⟨hfinS, ?_⟩
   -- flatness and projectivity
   have : IsNoetherianRing Γ(T, ⊤) :=
-    IsLocallyNoetherian.component_noetherian (⟨⊤, isAffineOpen_top T⟩ : T.affineOpens)
-  have hUV : IsAffineOpen (D.U ⊓ D.V) := D.basicOpen_b ▸ hσ'.basicOpen D.b
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian (⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩ : T.affineOpens)
+  have hUV : AlgebraicGeometry.IsAffineOpen (D.U ⊓ D.V) := D.basicOpen_b ▸ hσ'.basicOpen D.b
   have : Module.Flat Γ(T, ⊤) Γ(Y, D.U) := flat_res_comp_appTop q hσ'
   have : Module.Flat Γ(T, ⊤) Γ(Y, D.V) := flat_res_comp_appTop q hτ'
   have : Module.Flat Γ(T, ⊤) Γ(Y, D.U ⊓ D.V) := flat_res_comp_appTop q hUV
@@ -116,3 +118,4 @@ theorem exists_isGood_twoChartDatum [IsAffine T] [IsLocallyNoetherian T] [IsProp
   exact Module.Flat.projective_of_finitePresentation
 
 end AlgebraicGeometry.C1590Private
+end Stacks

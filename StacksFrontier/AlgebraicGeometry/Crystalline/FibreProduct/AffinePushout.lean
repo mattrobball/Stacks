@@ -48,11 +48,12 @@ affine charts.
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -75,7 +76,7 @@ noncomputable def affineDividedPowerPushoutComparison
     {A B B' B'' : DividedPowerRing.{u}} (f : A ⟶ B) (f' : A ⟶ B')
     (g : B ⟶ B'') (g' : B' ⟶ B'') (h : IsPushout f f' g g') :
     Spec (CommRingCat.of B'') ⟶
-      pullback (Spec.map (CommRingCat.ofHom f.toRingHom))
+      Limits.pullback (Spec.map (CommRingCat.ofHom f.toRingHom))
         (Spec.map (CommRingCat.ofHom f'.toRingHom)) := by
   let : Algebra A B := f.toRingHom.toAlgebra
   let : Algebra A B' := f'.toRingHom.toAlgebra
@@ -649,3 +650,4 @@ private theorem flatRestrictedDividedPowerRing_dpow_eq
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

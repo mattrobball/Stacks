@@ -54,7 +54,7 @@ the naturality of the transitivity isomorphism `moduleRestrictionOfLEIso` on the
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -47,9 +47,10 @@ of `ℱ₁` vanishes on the families of arrows lying over standard fppf covering
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe u v w t
 
@@ -57,7 +58,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-! ### The slice of `𝒳` at an object -/
 
@@ -223,7 +224,7 @@ theorem isFlatOver_pi_overFamily {x : 𝒳} (F : PreZeroHypercover.{u} x)
   have := isStableUnderBaseChange_overFlatLfp B S hS p hp x
   have : (overFlatLfp B S hS p x).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have := MorphismProperty.isClosedUnderFiniteProducts_overObj (overFlatLfp B S hS p x)
+  have := CategoryTheory.MorphismProperty.isClosedUnderFiniteProducts_overObj (overFlatLfp B S hS p x)
     (Over.mk (𝟙 x))
   have hprod := ObjectProperty.prop_product ((overFlatLfp B S hS p x).overObj)
     (f := fun j ↦ Over.mk ((overFamily F).f (k j))) fun j ↦ hF (k j)
@@ -426,7 +427,7 @@ instance isClosedUnderExtensions_locallyQuasicoherentFlatBaseChangeSheafFppf :
 property read on sheaves of modules as in the source: `LQCoh^fbc(𝒪_𝒳)` is a weak Serre
 subcategory of the modules on the fppf site. -/
 instance isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafFppf :
-    (locallyQuasicoherentFlatBaseChangeSheafFppf B E h S hS p hp).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheafFppf B E h S hS p hp)) where
 
 section Derived
 
@@ -456,7 +457,7 @@ end Surjectivity
 section EssentiallySmall
 
 variable {𝒴 : Type (u + 1)} [Category.{u} 𝒴] [EssentiallySmall.{u} 𝒴]
-  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+  (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- On an essentially small site, sheafification of abelian groups exists and `W` is the class of
 locally bijective morphisms. -/
@@ -481,7 +482,7 @@ theorem isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheafFppf_essentially
     letI : (BigFppfOver.associatedTopology B S hS q .fppf).WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
       GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
-    (locallyQuasicoherentFlatBaseChangeSheafFppf B E h S hS q hq).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheafFppf B E h S hS q hq)) := by
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective_of_essentiallySmall
     (associatedTopology B S hS q (etaleTopology B))
   obtain ⟨_, _⟩ := hasSheafify_and_wEqualsLocallyBijective_of_essentiallySmall
@@ -493,3 +494,4 @@ end EssentiallySmall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

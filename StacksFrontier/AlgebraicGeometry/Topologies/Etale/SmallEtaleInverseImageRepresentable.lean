@@ -48,11 +48,11 @@ namespace AlgebraicGeometry.Scheme
 
 /-- The small étale topology of a scheme is subcanonical: every representable presheaf on the
 small étale site is a sheaf. -/
-public instance subcanonical_smallEtaleTopology (S : Scheme.{u}) :
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.subcanonical_smallEtaleTopology (S : Scheme.{u}) :
     (smallEtaleTopology S).Subcanonical :=
   GrothendieckTopology.Subcanonical.of_isSheaf_yoneda_obj _ fun V ↦
     (isSheaf_iff_isSheaf_of_type _ _).mp
-      (isSheaf_smallEtale_of_isRepresentable S (yoneda.obj V))
+      (Stacks.AlgebraicGeometry.isSheaf_smallEtale_of_isRepresentable S (yoneda.obj V))
 
 end AlgebraicGeometry.Scheme
 

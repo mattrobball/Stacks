@@ -122,7 +122,7 @@ instance isOpenImmersion_opensPullbackComparison :
 locally quasi-finite. -/
 theorem relativeDimension_opensPullbackComparison :
     AlgebraicGeometry.RelativeDimension (opensPullbackComparison f U V fU hfU g) 0 :=
-  (locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
+  (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
 
 end Stacks.Chow
 

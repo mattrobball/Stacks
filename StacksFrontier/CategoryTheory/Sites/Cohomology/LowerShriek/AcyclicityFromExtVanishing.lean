@@ -162,10 +162,10 @@ theorem lowerShriekAcyclic_of_ext_vanishing
     LowerShriekAcyclic J K f O := by
   intro a L hLE hLP hLac
   have := hLE
-  refine (adjunctionModules J K f O).map_acyclic_of_extAcyclic L a hLac fun n => ?_
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (adjunctionModules J K f O) L a hLac) fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (adjunctionModules J K f O).extAcyclic_of_iso e
-    ((adjunctionModules J K f O).extAcyclic_coproduct _ fun i => hExt (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (adjunctionModules J K f O) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (adjunctionModules J K f O) _) fun i => hExt (U i)))
 
 end Stacks.Cohomology.DerivedLowerShriek
 

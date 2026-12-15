@@ -23,9 +23,10 @@ the join of the images of the other summands, which exhibits `F` as a binary cop
 * [Stacks Project, Tag 02WO](https://stacks.math.columbia.edu/tag/02WO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -175,3 +176,4 @@ theorem Space.isClosedImmersion_coproductInj
 end AlgebraicGeometry
 
 end
+end Stacks

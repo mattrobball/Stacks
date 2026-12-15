@@ -44,11 +44,13 @@ because a section of the kernel would be supported away from `q` on the closed f
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u uM
 
 namespace Module
+open scoped _root_.Module
 
 /-- A linear map between modules which pulls `q ⊆ N` back into `p ⊆ M` induces an injective map of
 quotients. -/
@@ -177,77 +179,78 @@ private theorem free_of_projective_of_ringEquiv {A B M : Type*} [CommRing A] [Is
 end Module
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a local ring `A`, the map from the global sections of `Spec A` to the global sections of
 the spectrum of the residue field at the closed point is surjective. -/
 theorem fromSpecResidueField_closedPoint_appTop_surjective (A : Type u) [CommRing A]
     [IsLocalRing A] :
     Function.Surjective
-      ((Spec (CommRingCat.of A)).fromSpecResidueField (closedPoint A)).appTop.hom := by
-  set S := Spec (CommRingCat.of A)
+      ((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField (closedPoint A)).appTop.hom := by
+  set S := AlgebraicGeometry.Spec (CommRingCat.of A)
   have hiso : IsIso (S.fromSpecStalk (closedPoint A)) := by
-    rw [← Spec_stalkClosedPointIso]
+    rw [← AlgebraicGeometry.Spec_stalkClosedPointIso]
     infer_instance
-  change Function.Surjective (Spec.map (S.residue (closedPoint A)) ≫
+  change Function.Surjective (AlgebraicGeometry.Spec.map (S.residue (closedPoint A)) ≫
     S.fromSpecStalk (closedPoint A)).appTop.hom
-  rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp]
   have : IsIso (S.fromSpecStalk (closedPoint A)).appTop :=
     inferInstanceAs (IsIso ((S.fromSpecStalk (closedPoint A)).app ⊤))
   refine Function.Surjective.comp ?_ (ConcreteCategory.bijective_of_isIso _).2
-  have h' : (Spec.map (S.residue (closedPoint A))).appTop =
-      (Scheme.ΓSpecIso _).hom ≫ S.residue (closedPoint A) ≫ (Scheme.ΓSpecIso _).inv := by
-    rw [← Category.assoc, ← Scheme.ΓSpecIso_naturality (S.residue (closedPoint A)), Category.assoc,
+  have h' : (AlgebraicGeometry.Spec.map (S.residue (closedPoint A))).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ S.residue (closedPoint A) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality (S.residue (closedPoint A)), Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
   rw [h', CommRingCat.hom_comp, CommRingCat.hom_comp, RingHom.coe_comp, RingHom.coe_comp]
   exact (ConcreteCategory.bijective_of_isIso _).2.comp
-    ((Scheme.residue_surjective S _).comp (ConcreteCategory.bijective_of_isIso _).2)
+    ((AlgebraicGeometry.Scheme.residue_surjective S _).comp (ConcreteCategory.bijective_of_isIso _).2)
 
 /-- For a local ring `A` and a point `s` of `Spec A` at which the residue map on global sections
 is surjective, `a ∈ A` lies in the maximal ideal iff its global section vanishes in `κ(s)`. -/
 private theorem mem_maximalIdeal_iff_ΓSpecIso_inv_mem_ker {A : Type u} [CommRing A] [IsLocalRing A]
-    (s : Spec (CommRingCat.of A))
-    (hsurj : Function.Surjective ((Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom)
+    (s : AlgebraicGeometry.Spec (CommRingCat.of A))
+    (hsurj : Function.Surjective ((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom)
     (a : A) :
-    a ∈ maximalIdeal A ↔ (Scheme.ΓSpecIso (CommRingCat.of A)).inv a ∈
-      RingHom.ker ((Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom := by
-  let σ := (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
-  let κ := (Spec (CommRingCat.of A)).residueField s
-  let h' : A →+* κ := (Scheme.ΓSpecIso κ).hom.hom.comp
-    (((Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom.comp (σ : A →+* _))
+    a ∈ maximalIdeal A ↔ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a ∈
+      RingHom.ker ((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom := by
+  let σ := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
+  let κ := (AlgebraicGeometry.Spec (CommRingCat.of A)).residueField s
+  let h' : A →+* κ := (AlgebraicGeometry.Scheme.ΓSpecIso κ).hom.hom.comp
+    (((AlgebraicGeometry.Spec (CommRingCat.of A)).fromSpecResidueField s).appTop.hom.comp (σ : A →+* _))
   have hs' : Function.Surjective h' :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso κ).hom).2.comp
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso κ).hom).2.comp
       (hsurj.comp σ.surjective)
   rw [← IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective h' hs'),
     RingHom.mem_ker, RingHom.mem_ker]
-  exact map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso κ).hom).1
+  exact map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso κ).hom).1
 
 /-- The germ maps of `M^~` on `Spec R` are `R`-linear. -/
-theorem tilde_germ_smul {R : CommRingCat.{u}} (M : ModuleCat.{u} R) {U : (Spec R).Opens}
-    {x : Spec R} (hx : x ∈ U) (r : R) (s : Γ(tilde M, U)) :
-    letI : Module R ((tilde M).presheaf.stalk x) :=
+theorem tilde_germ_smul {R : CommRingCat.{u}} (M : ModuleCat.{u} R) {U : (AlgebraicGeometry.Spec R).Opens}
+    {x : AlgebraicGeometry.Spec R} (hx : x ∈ U) (r : R) (s : Γ(AlgebraicGeometry.tilde M, U)) :
+    letI : Module R ((AlgebraicGeometry.tilde M).presheaf.stalk x) :=
       AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf M x
-    (tilde M).presheaf.germ U x hx (r • s) = r • (tilde M).presheaf.germ U x hx s := by
-  rw [Scheme.Modules.smul_Spec_def]
-  refine (PresheafOfModules.germ_smul (tilde M).val x U hx
-    ((Spec R).presheaf.map U.leTop.op ((Scheme.ΓSpecIso R).inv r)) s).trans ?_
-  have h2 : (Spec R).presheaf.germ U x hx
-      ((Spec R).presheaf.map U.leTop.op ((Scheme.ΓSpecIso R).inv r)) =
-      (Spec R).presheaf.germ ⊤ x trivial ((Scheme.ΓSpecIso R).inv r) :=
-    (Spec R).presheaf.germ_res_apply U.leTop x hx _
-  exact (congrArg (fun t => t • (tilde M).presheaf.germ U x hx s) h2).trans rfl
+    (AlgebraicGeometry.tilde M).presheaf.germ U x hx (r • s) = r • (AlgebraicGeometry.tilde M).presheaf.germ U x hx s := by
+  rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
+  refine (PresheafOfModules.germ_smul (AlgebraicGeometry.tilde M).val x U hx
+    ((AlgebraicGeometry.Spec R).presheaf.map U.leTop.op ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r)) s).trans ?_
+  have h2 : (AlgebraicGeometry.Spec R).presheaf.germ U x hx
+      ((AlgebraicGeometry.Spec R).presheaf.map U.leTop.op ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r)) =
+      (AlgebraicGeometry.Spec R).presheaf.germ ⊤ x trivial ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r) :=
+    (AlgebraicGeometry.Spec R).presheaf.germ_res_apply U.leTop x hx _
+  exact (congrArg (fun t => t • (AlgebraicGeometry.tilde M).presheaf.germ U x hx s) h2).trans rfl
 
 /-- For `Spec φ : Spec B ⟶ Spec A`, the scalar action of a global section of `Spec A` on the
 sections of a module over an open of `Spec B` is the action of its image in `B`. -/
 theorem smul_appLE_SpecMap_ΓSpecIso_inv {A B : CommRingCat.{u}} (φ : A ⟶ B)
-    (F : (Spec B).Modules) (U : (Spec B).Opens) (e : U ≤ Spec.map φ ⁻¹ᵁ ⊤) (a : A)
+    (F : (AlgebraicGeometry.Spec B).Modules) (U : (AlgebraicGeometry.Spec B).Opens) (e : U ≤ AlgebraicGeometry.Spec.map φ ⁻¹ᵁ ⊤) (a : A)
     (s : Γ(F, U)) :
-    (Spec.map φ).appLE ⊤ U e ((Scheme.ΓSpecIso A).inv a) • s = φ a • s := by
-  rw [Scheme.Modules.smul_Spec_def]
+    (AlgebraicGeometry.Spec.map φ).appLE ⊤ U e ((AlgebraicGeometry.Scheme.ΓSpecIso A).inv a) • s = φ a • s := by
+  rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
   congr 1
-  have h := congrArg (fun ψ => ψ.hom a) (Scheme.ΓSpecIso_inv_naturality φ)
+  have h := congrArg (fun ψ => ψ.hom a) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ)
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
-  rw [Scheme.Hom.appLE, ConcreteCategory.comp_apply]
-  exact congrArg (ConcreteCategory.hom ((Spec B).presheaf.map U.leTop.op)) h.symm
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, ConcreteCategory.comp_apply]
+  exact congrArg (ConcreteCategory.hom ((AlgebraicGeometry.Spec B).presheaf.map U.leTop.op)) h.symm
 
 /-- Membership in `I • ⊤` is unchanged when the scalars are transported along a ring
 isomorphism carrying `I` onto `J`. -/
@@ -298,13 +301,13 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
   set AA := CommRingCat.of A
   set RR := CommRingCat.of R
   set φ : AA ⟶ RR := CommRingCat.ofHom (algebraMap A R) with hφ
-  set S := Spec AA
-  set f : Spec RR ⟶ S := Spec.map φ with hf
+  set S := AlgebraicGeometry.Spec AA
+  set f : AlgebraicGeometry.Spec RR ⟶ S := AlgebraicGeometry.Spec.map φ with hf
   set MM : ModuleCat RR := ModuleCat.of R M with hMM
-  set F : (Spec RR).Modules := tilde MM with hF
-  set x : Spec RR := (⟨q, inferInstance⟩ : PrimeSpectrum R) with hx
-  have : LocallyOfFinitePresentation f := by
-    rw [hf, HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)]
+  set F : (AlgebraicGeometry.Spec RR).Modules := AlgebraicGeometry.tilde MM with hF
+  set x : AlgebraicGeometry.Spec RR := (⟨q, inferInstance⟩ : PrimeSpectrum R) with hx
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := by
+    rw [hf, AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
     exact RingHom.finitePresentation_algebraMap.mpr inferInstance
   have : F.IsFiniteType := (tilde_isFiniteType_iff _).mpr (inferInstanceAs (Module.Finite R M))
   have hfx : f x = closedPoint A := PrimeSpectrum.ext hq
@@ -313,9 +316,9 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
   -- the base
   have : HenselianLocalRing (S.presheaf.stalk (f x)) := by
     rw [hfx]
-    exact HenselianLocalRing.of_ringEquiv (stalkClosedPointIso AA).commRingCatIsoToRingEquiv.symm
+    exact HenselianLocalRing.of_ringEquiv (AlgebraicGeometry.stalkClosedPointIso AA).commRingCatIsoToRingEquiv.symm
   have : IsIso (S.fromSpecStalk (f x)) := by
-    rw [hfx, ← Spec_stalkClosedPointIso]
+    rw [hfx, ← AlgebraicGeometry.Spec_stalkClosedPointIso]
     infer_instance
   have hsurj : Function.Surjective (S.fromSpecResidueField (f x)).appTop.hom := by
     rw [hfx]
@@ -323,13 +326,13 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
   -- the neighbourhood in which the associated points of the closed fibre generalize `x`
   obtain ⟨X₀, hxX₀, hAss⟩ := exists_opens_associatedPoints_fiber_specializes f F x
   -- the scalars
-  set σ : A ≃+* Γ(S, ⊤) := (Scheme.ΓSpecIso AA).symm.commRingCatIsoToRingEquiv with hσ
-  let ψU : ∀ U : (Spec RR).Opens, A →+* Γ(Spec RR, U) := fun U =>
+  set σ : A ≃+* Γ(S, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso AA).symm.commRingCatIsoToRingEquiv with hσ
+  let ψU : ∀ U : (AlgebraicGeometry.Spec RR).Opens, A →+* Γ(AlgebraicGeometry.Spec RR, U) := fun U =>
     (f.appLE ⊤ U (by simp)).hom.comp (σ : A →+* Γ(S, ⊤))
-  let P : (Spec RR).Opens → Prop := fun U => IsAffineOpen U ∧ x ∈ U ∧ U ≤ X₀ ∧
+  let P : (AlgebraicGeometry.Spec RR).Opens → Prop := fun U => AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ U ≤ X₀ ∧
     (let : Module A Γ(F, U) := Module.compHom _ (ψU U)
      Module.Free A Γ(F, U))
-  have hcof : ∀ V : (Spec RR).Opens, x ∈ V → ∃ U, U ≤ V ∧ P U := by
+  have hcof : ∀ V : (AlgebraicGeometry.Spec RR).Opens, x ∈ V → ∃ U, U ≤ V ∧ P U := by
     intro V hxV
     obtain ⟨U, hUaff, hxU, hUV, hproj⟩ :=
       exists_isAffineOpen_projective_sections_of_henselian f F x rfl hflatx (V ⊓ X₀) ⟨hxV, hxX₀⟩
@@ -338,8 +341,8 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     let : Module A Γ(F, U) := Module.compHom _ (ψU U)
     exact Module.free_of_projective_of_ringEquiv σ fun _ _ => rfl
   -- the index: affine neighbourhoods inside `X₀` with free sections, ordered by reverse inclusion
-  let ι := {U : ((Spec RR).Opens)ᵒᵈ // P (OrderDual.ofDual U)}
-  let O : ι → (Spec RR).Opens := fun U => OrderDual.ofDual U.val
+  let ι := {U : ((AlgebraicGeometry.Spec RR).Opens)ᵒᵈ // P (OrderDual.ofDual U)}
+  let O : ι → (AlgebraicGeometry.Spec RR).Opens := fun U => OrderDual.ofDual U.val
   have hle : ∀ U V : ι, U ≤ V → O V ≤ O U := fun U V h => h
   have : Nonempty ι := by
     obtain ⟨U, -, hU⟩ := hcof X₀ hxX₀
@@ -350,10 +353,10 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
       (hW.trans inf_le_right : W ≤ O V)⟩⟩
   let instE : ∀ U : ι, Module A Γ(F, O U) := fun U => Module.compHom _ (ψU (O U))
   -- restriction is `A`-linear
-  have hψres (U V : (Spec RR).Opens) (h : V ≤ U) (a : A) :
-      (Spec RR).presheaf.map (homOfLE h).op (ψU U a) = ψU V a :=
+  have hψres (U V : (AlgebraicGeometry.Spec RR).Opens) (h : V ≤ U) (a : A) :
+      (AlgebraicGeometry.Spec RR).presheaf.map (homOfLE h).op (ψU U a) = ψU V a :=
     congrArg (fun φ => φ.hom (σ a))
-      (Scheme.Hom.appLE_map f (U := ⊤) (V := U) (by simp) (homOfLE h).op)
+      (AlgebraicGeometry.Scheme.Hom.appLE_map f (U := ⊤) (V := U) (by simp) (homOfLE h).op)
   let ρ : ∀ U V : ι, U ≤ V → Γ(F, O U) →ₗ[A] Γ(F, O V) := fun U V h =>
     { toFun := F.presheaf.map (homOfLE (hle U V h)).op
       map_add' := map_add _
@@ -377,13 +380,13 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     rw [← ConcreteCategory.comp_apply, ← CategoryTheory.Functor.map_comp]
     rfl
   -- the legs: the germ at `x`, read in `M_q` and then in `N`
-  let : Module RR ((tilde MM).presheaf.stalk x) :=
+  let : Module RR ((AlgebraicGeometry.tilde MM).presheaf.stalk x) :=
     AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf MM x
-  have : IsLocalizedModule x.asIdeal.primeCompl (tilde.toStalk MM x).hom :=
-    tilde.instIsLocalizedModuleCarrierCarrierOfCarrierStalkAbPresheafPrimeComplAsIdealHomToStalk
+  have : IsLocalizedModule x.asIdeal.primeCompl (AlgebraicGeometry.tilde.toStalk MM x).hom :=
+    AlgebraicGeometry.tilde.instIsLocalizedModuleCarrierCarrierOfCarrierStalkAbPresheafPrimeComplAsIdealHomToStalk
       MM x
-  let es : (tilde MM).presheaf.stalk x ≃ₗ[RR] LocalizedModule q.primeCompl M :=
-    (IsLocalizedModule.iso x.asIdeal.primeCompl (tilde.toStalk MM x).hom).symm
+  let es : (AlgebraicGeometry.tilde MM).presheaf.stalk x ≃ₗ[RR] LocalizedModule q.primeCompl M :=
+    (IsLocalizedModule.iso x.asIdeal.primeCompl (AlgebraicGeometry.tilde.toStalk MM x).hom).symm
   have hAR (a : A) (z : LocalizedModule q.primeCompl M) :
       (show RR from algebraMap A R a) • z = a • z := by
     induction z using LocalizedModule.induction_on with
@@ -394,7 +397,7 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
       map_smul' := fun a t => by
         change eN (es (F.presheaf.germ (O U) x U.property.2.1 (ψU (O U) a • t))) =
           a • eN (es (F.presheaf.germ (O U) x U.property.2.1 t))
-        let : Module RR Γ(F, O U) := open Scheme.Modules in
+        let : Module RR Γ(F, O U) := open _root_.AlgebraicGeometry.Scheme.Modules in
           instModuleCarrierCarrierObjOppositeOpensCarrierCarrierCommRingCatSpecAbPresheafOp
         have k1 : ψU (O U) a • t = (show RR from algebraMap A R a) • t :=
           smul_appLE_SpecMap_ΓSpecIso_inv φ F (O U) _ a t
@@ -451,3 +454,4 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     (fun U => U.property.2.2.2) hred ψ hψ hlsurj hinj
 
 end AlgebraicGeometry
+end Stacks

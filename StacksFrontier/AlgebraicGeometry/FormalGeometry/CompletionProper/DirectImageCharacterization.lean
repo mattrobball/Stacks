@@ -74,7 +74,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 attribute [local instance] Stacks.Algebraization.zeroHomOfSheafOfModules
 
 namespace Stacks.Coherent
@@ -163,7 +163,7 @@ end Comparison
 
 section Characterization
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData) (G : CoherentAdicSystems J)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (β : (coherentAdicPullback f J).obj G ≅ (completionFunctor X (J.comap f)).obj F)
@@ -198,7 +198,7 @@ end Characterization
 
 section CharacterizationOfConstruction
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
   (J : Y.IdealSheafData)
   (𝒢 : AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)

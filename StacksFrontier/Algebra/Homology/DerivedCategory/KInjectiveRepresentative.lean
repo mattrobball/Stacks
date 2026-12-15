@@ -40,9 +40,10 @@ consequence of `CategoryTheory.IsGrothendieckAbelian` deduced on the spot.
 * [The Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -96,3 +97,4 @@ public def rightDerivedObjIso
 end CategoryTheory
 
 end
+end Stacks

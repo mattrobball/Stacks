@@ -159,9 +159,9 @@ private theorem moduleComparison_rightDerivedCompIso_hom_app_eq (H : C ⥤ E) [H
 /-- **The two spellings agree, componentwise.** -/
 theorem moduleComparison_rightDerivedCompIso_refl_app (n : ℕ) (X : C) :
     (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G (F ⋙ G)
-        (Iso.refl (F ⋙ G)) n).hom.app X = (F.rightDerivedCompIso G n).inv.app X := by
-  refine eq_inv_of_comp ((F.rightDerivedCompIso G n).app X) _ ?_
-  have hA : ((F.rightDerivedCompIso G n).app X).hom =
+        (Iso.refl (F ⋙ G)) n).hom.app X = ((CategoryTheory.Functor.rightDerivedCompIso F G n)).inv.app X := by
+  refine eq_inv_of_comp (((CategoryTheory.Functor.rightDerivedCompIso F G n)).app X) _ ?_
+  have hA : (((CategoryTheory.Functor.rightDerivedCompIso F G n)).app X).hom =
       (HomotopyCategory.homologyFunctorFactors E (ComplexShape.up ℕ) n).hom.app
           ((G.mapHomologicalComplex (ComplexShape.up ℕ)).obj
             ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
@@ -203,7 +203,7 @@ homology, `Stacks.Cohomology.ModuleComparison.rightDerivedCompIso` at the identi
 the inverse of `CategoryTheory.Functor.rightDerivedCompIso`. -/
 theorem moduleComparison_rightDerivedCompIso_refl (n : ℕ) :
     Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G (F ⋙ G) (Iso.refl (F ⋙ G)) n =
-      (F.rightDerivedCompIso G n).symm :=
+      ((CategoryTheory.Functor.rightDerivedCompIso F G n)).symm :=
   Iso.ext (NatTrans.ext (funext (moduleComparison_rightDerivedCompIso_refl_app F G n)))
 
 /-! ### A general comparison `e : F ⋙ G ≅ H` -/
@@ -239,8 +239,8 @@ theorem splice {X : Type*} [Category* X] {x y z u v w : X}
 /-- **The two spellings agree for an arbitrary comparison, componentwise.** -/
 theorem moduleComparison_rightDerivedCompIso_app (n : ℕ) (X : C) :
     (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G H e n).hom.app X =
-      (F.rightDerivedCompIso G n).inv.app X ≫
-        (Functor.rightDerivedIsoOfNatIso e n).hom.app X := by
+      ((CategoryTheory.Functor.rightDerivedCompIso F G n)).inv.app X ≫
+        (CategoryTheory.Functor.rightDerivedIsoOfNatIso e n).hom.app X := by
   have hA : (Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G H e n).hom.app X =
       G.map ((injectiveResolution X).isoRightDerivedObj F n).hom ≫
         ((mapExactHomologyIso G ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
@@ -251,7 +251,7 @@ theorem moduleComparison_rightDerivedCompIso_app (n : ℕ) (X : C) :
           ((injectiveResolution X).isoRightDerivedObj H n).inv :=
     moduleComparison_rightDerivedCompIso_hom_app_eq F G H e n X
       (mapComplexHomologyIso_hom_app F G H e n _)
-  have hB : (F.rightDerivedCompIso G n).inv.app X =
+  have hB : ((CategoryTheory.Functor.rightDerivedCompIso F G n)).inv.app X =
       G.map ((injectiveResolution X).isoRightDerivedObj F n).hom ≫
         (mapExactHomologyIso G ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
             (injectiveResolution X).cocomplex) n).inv ≫
@@ -259,7 +259,7 @@ theorem moduleComparison_rightDerivedCompIso_app (n : ℕ) (X : C) :
     (moduleComparison_rightDerivedCompIso_refl_app F G n X).symm.trans
       (moduleComparison_rightDerivedCompIso_hom_app_eq F G (F ⋙ G) (Iso.refl (F ⋙ G)) n X
         (mapComplexHomologyIso_refl_hom_app F G n _))
-  have hC : (Functor.rightDerivedIsoOfNatIso e n).hom.app X =
+  have hC : (CategoryTheory.Functor.rightDerivedIsoOfNatIso e n).hom.app X =
       ((injectiveResolution X).isoRightDerivedObj (F ⋙ G) n).hom ≫
         (HomologicalComplex.homologyFunctor E (ComplexShape.up ℕ) n).map
             ((NatTrans.mapHomologicalComplex e.hom (ComplexShape.up ℕ)).app
@@ -283,7 +283,7 @@ At `e = CategoryTheory.Iso.refl` the second factor is the identity, which recove
 termwise — `CategoryTheory.InjectiveResolution.rightDerived_app_eq`. -/
 theorem moduleComparison_rightDerivedCompIso (n : ℕ) :
     Stacks.Cohomology.ModuleComparison.rightDerivedCompIso F G H e n =
-      (F.rightDerivedCompIso G n).symm ≪≫ Functor.rightDerivedIsoOfNatIso e n :=
+      ((CategoryTheory.Functor.rightDerivedCompIso F G n)).symm ≪≫ CategoryTheory.Functor.rightDerivedIsoOfNatIso e n :=
   Iso.ext (NatTrans.ext (funext (moduleComparison_rightDerivedCompIso_app F G H e n)))
 
 end General

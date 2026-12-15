@@ -31,6 +31,7 @@ acts on sections as the given map of sheaves of rings.
   automorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -38,29 +39,30 @@ open CategoryTheory
 universe u₁ u₂ u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category C] {D : Type u₂} [Category D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
   {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}} [F.IsContinuous J K]
   (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
-  [(pushforward.{u} φ).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{u} φ).IsRightAdjoint]
 
 /-- The square expressing that `b` is the pullback of `a` through
 `SheafOfModules.pullbackObjUnitToUnit` commutes if and only if the square `a ≫ φ = φ ≫ f_* b`
 for `SheafOfModules.unitToPushforwardObjUnit` commutes. -/
-theorem pullback_map_unit_comm_iff (a : unit S ⟶ unit S) (b : unit R ⟶ unit R) :
-    (pullback.{u} φ).map a ≫ pullbackObjUnitToUnit φ = pullbackObjUnitToUnit φ ≫ b ↔
-      a ≫ unitToPushforwardObjUnit φ =
-        unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map b := by
-  rw [← ((pullbackPushforwardAdjunction.{u} φ).homEquiv _ _).apply_eq_iff_eq,
+theorem pullback_map_unit_comm_iff (a : SheafOfModules.unit S ⟶ SheafOfModules.unit S) (b : SheafOfModules.unit R ⟶ SheafOfModules.unit R) :
+    (SheafOfModules.pullback.{u} φ).map a ≫ SheafOfModules.pullbackObjUnitToUnit φ = SheafOfModules.pullbackObjUnitToUnit φ ≫ b ↔
+      a ≫ SheafOfModules.unitToPushforwardObjUnit φ =
+        SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforward.{u} φ).map b := by
+  rw [← ((SheafOfModules.pullbackPushforwardAdjunction.{u} φ).homEquiv _ _).apply_eq_iff_eq,
     Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right,
-    pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
 
 end SheafOfModules
 
 namespace RingedSpaceModuleAdjunction
 
-open AlgebraicGeometry SheafOfModules
+open AlgebraicGeometry SheafOfModules _root_.SheafOfModules
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -103,3 +105,4 @@ theorem pullbackUnitAut_eq_iff
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

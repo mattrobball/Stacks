@@ -27,6 +27,7 @@ which is the form Stacks tag 0753 (5) asks for.
 
 @[expose] public section
 
+namespace Stacks
 open scoped IsMulCommutative
 
 section MaximalSubfield
@@ -49,7 +50,7 @@ would make the statement circular with its own proof. -/
 theorem DivisionRing.isSplit_of_maximal_comm (L : Subalgebra k D) [IsMulCommutative L]
     (hL : Maximal (fun S : Subalgebra k D ↦ IsMulCommutative S) L) :
     Algebra.IsSplit k D L := by
-  let : Field ↥L := L.fieldOfIsMulCommutative
+  let : Field ↥L := (Stacks.Subalgebra.fieldOfIsMulCommutative L)
   rw [DivisionRing.split_iff_finrank L.val, ← Subalgebra.isMaximal_comm_iff_finrank]
   exact (Subalgebra.maximal_comm_iff_self_centralizer L).1 hL
 
@@ -76,10 +77,10 @@ theorem Algebra.IsCentralSimple.exists_finite_sep_split :
       Algebra.IsSeparable k K ∧ Algebra.IsSplit k A K := by
   have : IsArtinianRing A := IsArtinianRing.of_finite k A
   obtain ⟨n, hn, D, _, _, _, ⟨e⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
-  have : Algebra.IsCentral k D := .of_matrix (h := .of_algEquiv k _ _ e)
+  have : Algebra.IsCentral k D := IsCentral.of_matrix (h := .of_algEquiv k _ _ e)
   obtain ⟨L, hL1, hL2⟩ := DivisionRing.exists_separable_maxSubfield (k := k) (D := D)
   have : IsMulCommutative L := (Subalgebra.le_centralizer_iff_isMulCommutative L).1 hL1.ge
-  let : Field L := L.fieldOfIsMulCommutative
+  let : Field L := (Stacks.Subalgebra.fieldOfIsMulCommutative L)
   have hL3 : IsSplit k A L := by
     rw [isSplit_congr k A D L (by
       rw [BrauerGroup.mk_congr e, BrauerGroup.mk_eq_mk]
@@ -101,3 +102,4 @@ theorem Algebra.IsCentralSimple.exists_finite_galois_split [Algebra.IsAlgebraic 
   have : ∀ f : K →ₐ[k] k_bar, Algebra.IsSeparable k f.fieldRange := fun f ↦
     AlgEquiv.Algebra.isSeparable (AlgEquiv.ofInjective f f.toRingHom.injective)
   exact IsGalois.mk (to_isSeparable := IntermediateField.isSeparable_iSup k k_bar)
+end Stacks

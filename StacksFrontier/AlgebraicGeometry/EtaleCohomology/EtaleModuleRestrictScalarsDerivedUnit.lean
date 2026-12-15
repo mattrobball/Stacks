@@ -37,30 +37,30 @@ homotopy category: `res_ρ` of the unit of `Rf_*` at `K`, followed by the compar
 of `Rf_*` at `res_ρ K`, up to the factorizations of the derived actions of `res_ρ`. -/
 theorem restrictScalars_directImage_unit {X Y : Scheme.{u}} (f : X ⟶ Y)
     (K : HomotopyCategory.Plus (EtaleModules.{u, 0} Λ' X)) :
-    (etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Y)).map
         ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlusUnith.app K) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app (DerivedCategory.Plus.Qh.obj K) =
-    (etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlusFactorsh.hom.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Y)).hom.app
         ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K) ≫
       (etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlusUnith.app
         ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
-        ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K) := by
   have hid : (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (etaleModuleDirectImage.{u, 0} Λ' f ⋙
           etaleModuleRestrictScalars ρ Y))).hom.app K ≫
-      (Functor.mapHomotopyCategoryPlusNatIso
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (etaleModuleDirectImageRestrictScalars ρ f)).hom.app K ≫
       (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (etaleModuleRestrictScalars ρ X ⋙ etaleModuleDirectImage.{u, 0} Λ f))).inv.app K =
       𝟙 _ := by
-    rw [Functor.mapHomotopyCategoryPlusCompIso_refl_hom_app,
-      show (Functor.mapHomotopyCategoryPlusNatIso
+    rw [CategoryTheory.Functor.mapHomotopyCategoryPlusCompIso_refl_hom_app,
+      show (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleDirectImageRestrictScalars ρ f)).hom.app K = 𝟙 _ from
-        Functor.mapHomotopyCategoryPlusNatIso_refl_hom_app _ K,
-      Functor.mapHomotopyCategoryPlusCompIso_refl_inv_app]
+        CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso_refl_hom_app _ K,
+      CategoryTheory.Functor.mapHomotopyCategoryPlusCompIso_refl_inv_app]
     exact (Category.id_comp _).trans (Category.id_comp _)
-  exact (Functor.map_unit_comp_rightDerivedRestrictionIso_hom_app _ _ _ _
+  exact (CategoryTheory.Functor.map_unit_comp_rightDerivedRestrictionIso_hom_app _ _ _ _
     (etaleModuleDirectImageRestrictScalars ρ f)
     (fun I _ => rightAcyclic_directImage_of_isAcyclicEverywhere f _
       (isAcyclicEverywhere_restrictScalars' ρ I)) K).trans (whisker_eq _
@@ -73,15 +73,15 @@ private theorem mapDerivedCategoryPlusQIso_inv_app_eq {A B : Type*} [Category* A
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] (F : A ⥤ B)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (N : CochainComplex.Plus A) :
-    (Functor.mapDerivedCategoryPlusQIso F).inv.app N =
+    (CategoryTheory.Functor.mapDerivedCategoryPlusQIso F).inv.app N =
       ((DerivedCategory.Plus.quotientCompQhIso B).app (F.mapCochainComplexPlus.obj N)).inv ≫
-        F.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient A).obj N) ≫
-        F.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso A).app N).hom := by
-  simp only [Functor.mapDerivedCategoryPlusQIso, Iso.trans_inv, NatTrans.comp_app,
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).inv.app ((HomotopyCategory.Plus.quotient A).obj N) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus F).map ((DerivedCategory.Plus.quotientCompQhIso A).app N).hom := by
+  simp only [CategoryTheory.Functor.mapDerivedCategoryPlusQIso, Iso.trans_inv, NatTrans.comp_app,
     Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Iso.symm_inv, Functor.associator_hom_app,
     Functor.associator_inv_app, Category.id_comp, Category.assoc,
-    Functor.mapHomotopyCategoryPlusFactors_inv_app]
+    CategoryTheory.Functor.mapHomotopyCategoryPlusFactors_inv_app]
   exact whisker_eq _ ((eq_whisker (DerivedCategory.Plus.Qh.map_id _) _).trans
     (Category.id_comp _))
 
@@ -90,15 +90,15 @@ private theorem mapDerivedCategoryPlusQIso_inv_app_eq {A B : Type*} [Category* A
 and the commutation of `Q` with `res_ρ`. -/
 theorem restrictScalars_directImage_derivedUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
     (N : CochainComplex.Plus (EtaleModules.{u, 0} Λ' X)) :
-    (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ Y)).inv.app
+    (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ Y)).inv.app
         ((etaleModuleDirectImage.{u, 0} Λ' f).mapCochainComplexPlus.obj N) ≫
-      (etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlus.map
-        ((etaleModuleDirectImage.{u, 0} Λ' f).mapCochainComplexPlusDerivedUnit.app N) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Y)).map
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ' f)).app N) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app (DerivedCategory.Plus.Q.obj N) =
-    (etaleModuleDirectImage.{u, 0} Λ f).mapCochainComplexPlusDerivedUnit.app
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ f)).app
         ((etaleModuleRestrictScalars ρ X).mapCochainComplexPlus.obj N) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
-        ((Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ X)).inv.app N) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ X)).inv.app N) := by
   let rX := etaleModuleRestrictScalars ρ X
   let rY := etaleModuleRestrictScalars ρ Y
   let f' := etaleModuleDirectImage.{u, 0} Λ' f
@@ -113,47 +113,47 @@ theorem restrictScalars_directImage_derivedUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
   let K := (HomotopyCategory.Plus.quotient _).obj N
   have hQY := mapDerivedCategoryPlusQIso_inv_app_eq rY (f'.mapCochainComplexPlus.obj N)
   have hQX := mapDerivedCategoryPlusQIso_inv_app_eq rX N
-  have hdu' : f'.mapCochainComplexPlusDerivedUnit.app N =
+  have hdu' : (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit f').app N =
       qY'.inv ≫ f'.rightDerivedFunctorPlusUnith.app K ≫ f'.rightDerivedFunctorPlus.map qX'.hom :=
     rfl
-  have hdu : fΛ.mapCochainComplexPlusDerivedUnit.app (rX.mapCochainComplexPlus.obj N) =
+  have hdu : (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit fΛ).app (rX.mapCochainComplexPlus.obj N) =
       qY.inv ≫ fΛ.rightDerivedFunctorPlusUnith.app (rX.mapHomotopyCategoryPlus.obj K) ≫
         fΛ.rightDerivedFunctorPlus.map qX.hom :=
     rfl
-  have s1 : rY.mapDerivedCategoryPlus.map qY'.hom ≫
-      rY.mapDerivedCategoryPlus.map (f'.mapCochainComplexPlusDerivedUnit.app N) =
-      rY.mapDerivedCategoryPlus.map (f'.rightDerivedFunctorPlusUnith.app K) ≫
-        rY.mapDerivedCategoryPlus.map (f'.rightDerivedFunctorPlus.map qX'.hom) := by
+  have s1 : (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map qY'.hom ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit f').app N) =
+      (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (f'.rightDerivedFunctorPlusUnith.app K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (f'.rightDerivedFunctorPlus.map qX'.hom) := by
     rw [hdu', ← Functor.map_comp, Iso.hom_inv_id_assoc]
-    exact rY.mapDerivedCategoryPlus.map_comp _ _
-  have s2 : rY.mapDerivedCategoryPlus.map (f'.rightDerivedFunctorPlus.map qX'.hom) ≫
+    exact (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map_comp _ _
+  have s2 : (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (f'.rightDerivedFunctorPlus.map qX'.hom) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app (DerivedCategory.Plus.Q.obj N) =
       (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app (DerivedCategory.Plus.Qh.obj K) ≫
-        fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlus.map qX'.hom) :=
+        fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rX).map qX'.hom) :=
     (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.naturality qX'.hom
   have s3 := restrictScalars_directImage_unit ρ f K
   rw [hQY, hQX, hdu]
-  have L : (rY.mapDerivedCategoryPlusFactorsh.inv.app (f'.mapHomotopyCategoryPlus.obj K) ≫
-          rY.mapDerivedCategoryPlus.map qY'.hom) ≫
-        rY.mapDerivedCategoryPlus.map (f'.mapCochainComplexPlusDerivedUnit.app N) ≫
+  have L : ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rY).inv.app (f'.mapHomotopyCategoryPlus.obj K) ≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map qY'.hom) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit f').app N) ≫
           (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
             (DerivedCategory.Plus.Q.obj N) =
       fΛ.rightDerivedFunctorPlusUnith.app (rX.mapHomotopyCategoryPlus.obj K) ≫
-        fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlusFactorsh.inv.app K) ≫
-        fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlus.map qX'.hom) := by
-    let a := rY.mapDerivedCategoryPlusFactorsh.inv.app (f'.mapHomotopyCategoryPlus.obj K)
-    let b := rY.mapDerivedCategoryPlus.map qY'.hom
-    let c := rY.mapDerivedCategoryPlus.map (f'.mapCochainComplexPlusDerivedUnit.app N)
+        fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rX).inv.app K) ≫
+        fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rX).map qX'.hom) := by
+    let a := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rY).inv.app (f'.mapHomotopyCategoryPlus.obj K)
+    let b := (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map qY'.hom
+    let c := (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit f').app N)
     let d := (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
       (DerivedCategory.Plus.Q.obj N)
-    let u' := rY.mapDerivedCategoryPlus.map (f'.rightDerivedFunctorPlusUnith.app K)
-    let x := rY.mapDerivedCategoryPlus.map (f'.rightDerivedFunctorPlus.map qX'.hom)
+    let u' := (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (f'.rightDerivedFunctorPlusUnith.app K)
+    let x := (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (f'.rightDerivedFunctorPlus.map qX'.hom)
     let θK := (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
       (DerivedCategory.Plus.Qh.obj K)
-    let y := fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlus.map qX'.hom)
-    let e := rY.mapDerivedCategoryPlusFactorsh.hom.app (f'.mapHomotopyCategoryPlus.obj K)
+    let y := fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rX).map qX'.hom)
+    let e := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rY).hom.app (f'.mapHomotopyCategoryPlus.obj K)
     let v := fΛ.rightDerivedFunctorPlusUnith.app (rX.mapHomotopyCategoryPlus.obj K)
-    let w := fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlusFactorsh.inv.app K)
+    let w := fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rX).inv.app K)
     have t1 : (a ≫ b) ≫ c ≫ d = a ≫ (b ≫ c) ≫ d :=
       (Category.assoc a b (c ≫ d)).trans (congrArg (a ≫ ·) (Category.assoc b c d).symm)
     have t2 : a ≫ (b ≫ c) ≫ d = a ≫ u' ≫ x ≫ d :=
@@ -170,10 +170,10 @@ theorem restrictScalars_directImage_derivedUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
   have R : (fΛ.rightDerivedFunctorPlusUnith.app (rX.mapHomotopyCategoryPlus.obj K) ≫
         fΛ.rightDerivedFunctorPlus.map qX.hom) ≫
       fΛ.rightDerivedFunctorPlus.map (qX.inv ≫
-          rX.mapDerivedCategoryPlusFactorsh.inv.app K ≫ rX.mapDerivedCategoryPlus.map qX'.hom) =
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rX).inv.app K ≫ (CategoryTheory.Functor.mapDerivedCategoryPlus rX).map qX'.hom) =
       fΛ.rightDerivedFunctorPlusUnith.app (rX.mapHomotopyCategoryPlus.obj K) ≫
-        fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlusFactorsh.inv.app K) ≫
-        fΛ.rightDerivedFunctorPlus.map (rX.mapDerivedCategoryPlus.map qX'.hom) := by
+        fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh rX).inv.app K) ≫
+        fΛ.rightDerivedFunctorPlus.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rX).map qX'.hom) := by
     refine (Category.assoc _ _ _).trans (whisker_eq _ ?_)
     refine (whisker_eq _ (fΛ.rightDerivedFunctorPlus.map_comp _ _)).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
@@ -206,23 +206,23 @@ theorem unit_comp_compExact_app {A B C : Type*} [Category* A] [Category* B] [Cat
     (T : A ⥤ B) (r : B ⥤ C) [T.Additive] [r.Additive] [PreservesFiniteLimits r]
     [PreservesFiniteColimits r] (K : HomotopyCategory.Plus A) :
     (T ⋙ r).rightDerivedFunctorPlusUnith.app K ≫
-        (Functor.rightDerivedFunctorPlusComp T r).app (DerivedCategory.Plus.Qh.obj K) ≫
-        (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
+        (CategoryTheory.Functor.rightDerivedFunctorPlusComp T r).app (DerivedCategory.Plus.Qh.obj K) ≫
+        (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
           (T.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
-      r.mapDerivedCategoryPlusFactorsh.inv.app (T.mapHomotopyCategoryPlus.obj K) ≫
-        r.mapDerivedCategoryPlus.map (T.rightDerivedFunctorPlusUnith.app K) := by
-  have hT := Functor.rightDerivedFunctorPlusComp_fac_app T r K
-  have hM := Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app r
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh r).inv.app (T.mapHomotopyCategoryPlus.obj K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus r).map (T.rightDerivedFunctorPlusUnith.app K) := by
+  have hT := CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app T r K
+  have hM := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusIsoMapDerivedCategoryPlus_hom_app r
     (T.mapHomotopyCategoryPlus.obj K)
   have hMn : r.rightDerivedFunctorPlus.map (T.rightDerivedFunctorPlusUnith.app K) ≫
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
         (T.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
         (DerivedCategory.Plus.Qh.obj (T.mapHomotopyCategoryPlus.obj K)) ≫
-      r.mapDerivedCategoryPlus.map (T.rightDerivedFunctorPlusUnith.app K) :=
-    (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.naturality _
+      (CategoryTheory.Functor.mapDerivedCategoryPlus r).map (T.rightDerivedFunctorPlusUnith.app K) :=
+    (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.naturality _
   refine (Category.assoc _ _ _).symm.trans ((eq_whisker hT _).trans ?_)
-  refine (Category.assoc _ _ _).trans (Functor.qhMapCompIsoReflInv_comp T r K _ |>.trans ?_)
+  refine (Category.assoc _ _ _).trans (CategoryTheory.Functor.qhMapCompIsoReflInv_comp T r K _ |>.trans ?_)
   refine (Category.assoc _ _ _).trans ((whisker_eq _ hMn).trans ?_)
   exact (Category.assoc _ _ _).symm.trans (eq_whisker hM _)
 

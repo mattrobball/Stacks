@@ -34,18 +34,20 @@ soon as those of the `V_k` are (Stacks 07S3 and 03WG).
 * [Stacks Project, Tag 07SV](https://stacks.math.columbia.edu/tag/07SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A system of data for glued étale quotients, cartesian over the transition morphisms. -/
 structure GluedEtaleSystem (K : Type u) [Category.{u} K] where
@@ -115,7 +117,7 @@ theorem compactSpace_Q (k : K) : CompactSpace ((𝕋).obj (G.Q k)) := by
   let e' : W ≅ G.Q k := Yoneda.fullyFaithful.preimageIso (e ≪≫ (G.isPullback_Q k).isoPullback.symm)
   exact Function.Surjective.compactSpace ((𝕋).map e'.hom).continuous
     (fun x => ⟨((𝕋).map e'.inv).base x, by
-      rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, e'.inv_hom_id, CategoryTheory.Functor.map_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, e'.inv_hom_id, CategoryTheory.Functor.map_id]
       rfl⟩)
 
 /-- Each `j_k` is an open immersion of schemes. -/
@@ -233,7 +235,7 @@ instance compactSpace_relationScheme (k : K) : CompactSpace (G.datum k).relation
   (G.datum k).compactSpace_relationScheme
 
 /-- The first projection `R_k ⟶ V_k` is locally of finite type. -/
-instance locallyOfFiniteType_src₀ (k : K) : LocallyOfFiniteType (G.datum k).src₀ :=
+instance locallyOfFiniteType_src₀ (k : K) : AlgebraicGeometry.LocallyOfFiniteType (G.datum k).src₀ :=
   (G.datum k).locallyOfFiniteType_src₀
 
 /-- The system of glued relations. -/
@@ -326,3 +328,4 @@ end GluedEtaleSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

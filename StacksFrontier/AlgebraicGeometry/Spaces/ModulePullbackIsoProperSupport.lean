@@ -30,17 +30,19 @@ proper support over `Y` depends on the target `Y` only up to isomorphism.
 * [Stacks Project, Tag 0CZD](https://stacks.math.columbia.edu/tag/0CZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Proper support over `Y` along a morphism only depends on the morphism. -/
 theorem hasProperSupport_congr_hom {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -69,7 +71,7 @@ support**, read along the composite with the isomorphism. -/
 theorem hasProperSupport_modulePullback_iso {X₁ X₂ Y : AlgebraicSpaces B S hS} (e : X₁ ⟶ X₂)
     [IsIso e] (g : X₂ ⟶ Y) (hg : IsLocallyOfFiniteType B S hS g.hom)
     (hg₁ : IsLocallyOfFiniteType B S hS (e ≫ g).hom) (M : Modules.{u, u} B S hS X₂.obj X₂.property)
-    (hqc : M.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite M)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) (hft : SheafOfModules.IsFiniteTypeOnSite M)
     (hM : HasProperSupport B S hS X₂.property Y.property g.hom hg
         ((SheafOfModules.toSheaf _).obj M)) :
     HasProperSupport B S hS X₁.property Y.property (e ≫ g).hom hg₁
@@ -84,7 +86,7 @@ theorem hasProperSupport_modulePullback_iso_iff {X₁ X₂ Y : AlgebraicSpaces B
     (g : X₂ ⟶ Y) (hg : IsLocallyOfFiniteType B S hS g.hom)
     (hg₁ : IsLocallyOfFiniteType B S hS (e.hom ≫ g).hom) (M : Modules.{u, u} B S hS X₂.obj
         X₂.property)
-    (hqc : M.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite M) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) (hft : SheafOfModules.IsFiniteTypeOnSite M) :
     HasProperSupport B S hS X₁.property Y.property (e.hom ≫ g).hom hg₁
         ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS e.hom).obj M)) ↔
       HasProperSupport B S hS X₂.property Y.property g.hom hg ((SheafOfModules.toSheaf
@@ -102,8 +104,8 @@ theorem hasProperSupport_modulePullback_iso_iff {X₁ X₂ Y : AlgebraicSpaces B
 /-- **The inverse image along an isomorphism preserves and reflects coherence**, on locally
 Noetherian spaces. -/
 theorem isCoherent_modulePullback_iso_iff {X₁ X₂ : AlgebraicSpaces B S hS} (e : X₁ ≅ X₂)
-    [Fact (HasEtaleLocalProperty B S hS X₁.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    [Fact (HasEtaleLocalProperty B S hS X₂.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X₁.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X₂.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, u} B S hS X₂.obj X₂.property) :
     IsCoherent B S hS X₁.obj X₁.property ((modulePullback B S hS e.hom).obj M) ↔
       IsCoherent B S hS X₂.obj X₂.property M :=
@@ -114,3 +116,4 @@ theorem isCoherent_modulePullback_iso_iff {X₁ X₂ : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

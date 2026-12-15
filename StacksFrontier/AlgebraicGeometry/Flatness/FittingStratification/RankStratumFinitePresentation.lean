@@ -42,19 +42,21 @@ statement, which therefore assumes finite presentation alone.
 * [Stacks Project, Tag 05P8](https://stacks.math.columbia.edu/tag/05P8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The Fitting closed subscheme of a finitely presented module is of finite presentation over
 the base at every integer index: at a nonnegative index this is
 `AlgebraicGeometry.fittingClosedSubscheme_finitePresentation`, and at a negative index the
 subscheme is the whole base scheme. -/
-private theorem fittingClosedSubscheme_int_finitePresentation {S : Scheme.{u}} (F : S.Modules)
+private theorem fittingClosedSubscheme_int_finitePresentation {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] [F.IsFinitePresentation] (r : ℤ) :
     FinitePresentation (fittingClosedSubscheme F r).hom := by
   rcases lt_or_ge r 0 with hr | hr
@@ -70,28 +72,28 @@ the stratum is the inclusion of an open subscheme of the Fitting closed subschem
 `r - 1`, followed by the closed immersion of that subscheme into the base; the open subscheme is
 a base change of the Fitting generator open of index `r`, so it is quasi-compact, hence of finite
 presentation, and finite presentation is stable under composition. -/
-private theorem finitePresentation_fittingRankStratum_aux {S : Scheme.{u}} (F : S.Modules)
+private theorem finitePresentation_fittingRankStratum_aux {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] [F.IsFinitePresentation] (r : ℕ) :
     FinitePresentation (fittingRankStratum F r).hom := by
   have hZ : FinitePresentation (fittingClosedSubscheme F ((r : ℤ) - 1)).hom :=
     fittingClosedSubscheme_int_finitePresentation F ((r : ℤ) - 1)
-  have : QuasiCompact (fittingGeneratorOpen F r).ι :=
+  have : AlgebraicGeometry.QuasiCompact (fittingGeneratorOpen F r).ι :=
     (fittingGeneratorOpen_finitePresentation F r).2.1
-  have hUqc : QuasiCompact
+  have hUqc : AlgebraicGeometry.QuasiCompact
       ((fittingClosedSubscheme F ((r : ℤ) - 1)).hom ⁻¹ᵁ fittingGeneratorOpen F r).ι := by
-    rw [← pullbackRestrictIsoRestrict_inv_fst (fittingClosedSubscheme F ((r : ℤ) - 1)).hom
+    rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst (fittingClosedSubscheme F ((r : ℤ) - 1)).hom
       (fittingGeneratorOpen F r)]
     infer_instance
   have hU : FinitePresentation
       ((fittingClosedSubscheme F ((r : ℤ) - 1)).hom ⁻¹ᵁ fittingGeneratorOpen F r).ι :=
     (finitePresentation_iff_quasiCompact_of_isOpenImmersion _).2 hUqc
-  have : LocallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
       ((fittingClosedSubscheme F ((r : ℤ) - 1)).hom ⁻¹ᵁ fittingGeneratorOpen F r).ι := hU.1
-  have : QuasiSeparated
+  have : AlgebraicGeometry.QuasiSeparated
       ((fittingClosedSubscheme F ((r : ℤ) - 1)).hom ⁻¹ᵁ fittingGeneratorOpen F r).ι := hU.2.2
-  have : LocallyOfFinitePresentation (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.1
-  have : QuasiCompact (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.2.1
-  have : QuasiSeparated (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.1
+  have : AlgebraicGeometry.QuasiCompact (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.2.1
+  have : AlgebraicGeometry.QuasiSeparated (fittingClosedSubscheme F ((r : ℤ) - 1)).hom := hZ.2.2
   dsimp [fittingRankStratum]
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -99,7 +101,7 @@ private theorem finitePresentation_fittingRankStratum_aux {S : Scheme.{u}} (F : 
 finitely presented sheaf of modules `F` on `S` — the locally closed subscheme of `S` over which
 `F` pulls back to a module finite locally free of rank `r` — is of finite presentation. -/
 @[stacks 05P8 "finite presentation of the morphism Z_(r-1) minus Z_r to S"]
-public theorem finitePresentation_fittingRankStratum {S : Scheme.{u}} (F : S.Modules)
+public theorem finitePresentation_fittingRankStratum {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     [F.IsFinitePresentation] (r : ℕ) :
     FinitePresentation
       (@fittingRankStratum S F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
@@ -112,3 +114,4 @@ public theorem finitePresentation_fittingRankStratum {S : Scheme.{u}} (F : S.Mod
 end AlgebraicGeometry
 
 end
+end Stacks

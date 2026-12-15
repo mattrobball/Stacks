@@ -57,7 +57,8 @@ type, grading and differential.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u' v w w'
 
@@ -365,3 +366,4 @@ def derivedForgetRestrictBaseIso :
 end forget
 
 end DifferentialGradedModule
+end Stacks

@@ -52,9 +52,10 @@ Stacks 04S6, condition (3).
 * [Stacks Project, Tag 0AFA](https://stacks.math.columbia.edu/tag/0AFA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -67,7 +68,7 @@ finite family of pairwise disjoint opens each mapping isomorphically onto the ba
 private theorem exists_etale_disjoint_open_decomposition {X S : Scheme.{u}} (f : X ⟶ S)
     [AlgebraicGeometry.IsFinite f] [Etale f] (s : S) :
     ∃ (N : AlgebraicGeometry.EtaleNeighborhood S s) (n : ℕ)
-      (V : Fin n → (pullback f N.toBase).Opens),
+      (V : Fin n → (Limits.pullback f N.toBase).Opens),
       sSup (Set.range V) = ⊤ ∧ _root_.Pairwise (fun i j => Disjoint (V i) (V j)) ∧
         ∀ j, IsIso ((V j).ι ≫ pullback.snd f N.toBase) := by
   classical
@@ -87,7 +88,7 @@ private theorem exists_etale_disjoint_open_decomposition {X S : Scheme.{u}} (f :
   have hopen (i : ι) : IsOpenImmersion (Sigma.ι (fun _ : ι ↦ U) i ≫ e.inv) := by
     have := hoi i
     infer_instance
-  let W (i : ι) : (pullback f g).Opens :=
+  let W (i : ι) : (Limits.pullback f g).Opens :=
     @Scheme.Hom.opensRange _ _ (Sigma.ι (fun _ : ι ↦ U) i ≫ e.inv) (hopen i)
   have hpre (i : ι) : W i = e.hom ⁻¹ᵁ @Scheme.Hom.opensRange _ _
       (Sigma.ι (fun _ : ι ↦ U) i) (hoi i) := by
@@ -114,7 +115,7 @@ private theorem exists_etale_disjoint_open_decomposition {X S : Scheme.{u}} (f :
   · intro j
     have hoj := hopen (φ j)
     have hsnd : (Sigma.ι (fun _ : ι ↦ U) (φ j) ≫ e.inv) ≫ pullback.snd f g = 𝟙 U := by
-      rw [show pullback.snd f g = e.hom ≫ Sigma.desc fun _ : ι ↦ 𝟙 U from he.symm]
+      rw [show pullback.snd f g = e.hom ≫ Limits.Sigma.desc fun _ : ι ↦ 𝟙 U from he.symm]
       simp
     change IsIso ((W (φ j)).ι ≫ pullback.snd f g)
     rw [← @Scheme.Hom.isoOpensRange_inv_comp _ _ _ hoj, Category.assoc, hsnd, Category.comp_id]
@@ -259,8 +260,8 @@ private theorem schemeFppfCover_isFpqcCovering
     let F := E₀.pullback₂ GA
     let K := F.toPreZeroHypercover
     have hK := (Scheme.presieve₀_mem_precoverage_iff K).mp F.mem₀
-    have hsize (i : K.I₀) : (K.X i).size < B.cutoff := by
-      change (pullback (G.map (E.f i)) GA).size < B.cutoff
+    have hsize (i : K.I₀) : (AlgebraicGeometry.Scheme.size (K.X i)) < B.cutoff := by
+      change (AlgebraicGeometry.Scheme.size (Limits.pullback (G.map (E.f i)) GA)) < B.cutoff
       exact Scheme.size_pullback_lt _ _ (E.X i).left.property Aover.left.property
     have hpoints (x : (G.obj ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj A))) :
         ∃ i : K.I₀, ∃ y : K.X i, K.f i y = x := by
@@ -436,7 +437,7 @@ private theorem generate_mem_topology_of_isFppfCovering
   have hpre : E.presieve₀ ∈ 𝒞.precoverage T := by
     obtain ⟨hT, hComb⟩ := hEquiv
     cases hT
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   exact Precoverage.generate_mem_toGrothendieck hpre
 
@@ -962,9 +963,9 @@ private theorem restrict_eq_splitSection {X Y Z : Scheme.{u}}
 -- Comparing the finite family of pullback morphisms requires additional elaboration steps.
 private theorem locally_permuted_split_sections
     {X Y S Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    {n : ℕ} (U : Fin n → (pullback f g).Opens)
+    {n : ℕ} (U : Fin n → (Limits.pullback f g).Opens)
     (hcover : sSup (Set.range U) = ⊤)
-    (hdisj : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hdisj : _root_.Pairwise (fun i j => Disjoint (U i) (U j)))
     [∀ i, IsIso ((U i).ι ≫ pullback.snd f g)]
     (a b : Z ⟶ Y) (hab : a ≫ g = b ≫ g) (z : Z) :
     ∃ (W : Z.Opens), z ∈ W ∧ ∃ e : Fin n ≃ Fin n, ∀ i,
@@ -975,7 +976,7 @@ private theorem locally_permuted_split_sections
   have hs (i : Fin n) : s i ≫ pullback.snd f g = 𝟙 Y := splitSection_comp _ _
   have hsf (i : Fin n) : s i ≫ pullback.fst f g ≫ f = g := by
     rw [pullback.condition, ← Category.assoc, hs, Category.id_comp]
-  let c (i : Fin n) : Z ⟶ pullback f g :=
+  let c (i : Fin n) : Z ⟶ Limits.pullback f g :=
     pullback.lift (a ≫ s i ≫ pullback.fst f g) b (by
       simpa only [Category.assoc, hsf] using hab)
   have hj (i : Fin n) : ∃ j, c i z ∈ U j := by
@@ -1007,7 +1008,7 @@ private theorem locally_permuted_split_sections
         rw [hij] at hti
         simpa only [Category.assoc] using hti.trans (ht i').symm
       · simp only [Category.assoc, hs, Category.comp_id]
-    have hep := congrArg (fun m : W.toScheme ⟶ pullback f g => m ⟨z, hz⟩) he
+    have hep := congrArg (fun m : W.toScheme ⟶ Limits.pullback f g => m ⟨z, hz⟩) he
     have hi : (W.ι ≫ a ≫ s i) (⟨z, hz⟩ : W) ∈ U i :=
       splitSection_mem (pullback.snd f g) (U i) (a (W.ι ⟨z, hz⟩))
     have hi' : (W.ι ≫ a ≫ s i') (⟨z, hz⟩ : W) ∈ U i' :=
@@ -1045,9 +1046,9 @@ private theorem nsmul_torsorClass_eq_zero_of_local_permutations
 private theorem split_sections_locally_permuted_on_site
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (L V : AlgebraicGeometry.BigFppfOver B S hS) (Y : Scheme.{u}) (g : Y ⟶ S)
-    {n : ℕ} (U : Fin n → (pullback (B.inclusion.map L.hom) g).Opens)
+    {n : ℕ} (U : Fin n → (Limits.pullback (B.inclusion.map L.hom) g).Opens)
     (hcover : sSup (Set.range U) = ⊤)
-    (hdisj : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hdisj : _root_.Pairwise (fun i j => Disjoint (U i) (U j)))
     [∀ i, IsIso ((U i).ι ≫ pullback.snd (B.inclusion.map L.hom) g)]
     (j : V.left.obj ⟶ Y) (hj : j ≫ g = B.inclusion.map V.hom)
     (t : Fin n → (V ⟶ L))
@@ -1194,3 +1195,4 @@ public theorem Space.fppfH1_isAddTorsion
 end AlgebraicGeometry
 
 end
+end Stacks

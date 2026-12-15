@@ -70,10 +70,11 @@ which must be everything.
 * [Stacks Project, Tag 09ND](https://stacks.math.columbia.edu/tag/09ND)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Scheme CategoryTheory.Limits
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Scheme _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
@@ -109,8 +110,8 @@ end ClosedImmersion
 the closed immersion. -/
 @[ega "I 6.1.4" "special case"]
 public theorem isNoetherian_subscheme {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsNoetherian X] : IsNoetherian I.subscheme :=
-  have : IsLocallyNoetherian I.subscheme := I.isLocallyNoetherian_subscheme
+    [AlgebraicGeometry.IsNoetherian X] : AlgebraicGeometry.IsNoetherian I.subscheme :=
+  have : IsLocallyNoetherian I.subscheme := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme I)
   have : CompactSpace I.subscheme := compactSpace_of_isClosedImmersion I.subschemeι
   ⟨⟩
 
@@ -119,9 +120,9 @@ reduced by `isReduced_subscheme_vanishingIdeal` and irreducible because its unde
 homeomorphic to the subset. -/
 public theorem isIntegral_subscheme_vanishingIdeal_of_isIrreducible {X : Scheme.{u}}
     (Z : Closeds X) (hZ : IsIrreducible (Z : Set X)) :
-    IsIntegral (vanishingIdeal Z).subscheme :=
+    AlgebraicGeometry.IsIntegral (vanishingIdeal Z).subscheme :=
   have : IrreducibleSpace (vanishingIdeal Z).subscheme :=
-    irreducibleSpace_subscheme X _ (by rwa [range_subschemeι_vanishingIdeal])
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal])
   isIntegral_of_irreducibleSpace_of_isReduced _
 
 section ZeroDimensional
@@ -169,8 +170,8 @@ end ZeroDimensional
 
 /-- A Noetherian integral separated scheme of topological Krull dimension at most one has an
 ample invertible sheaf: [Stacks, Tag 09ND] with `≤ 1` in place of `= 1`. -/
-public theorem exists_isAmple_of_topologicalKrullDim_le_one (X : Scheme.{u}) [IsNoetherian X]
-    [IsIntegral X] [X.IsSeparated] (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
+public theorem exists_isAmple_of_topologicalKrullDim_le_one (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsIntegral X] [X.IsSeparated] (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (L : X.Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
         (structureSheafRing X.toRingedSpace).property
@@ -188,7 +189,7 @@ taken with its reduced induced structure, has an ample invertible sheaf.** This 
 step of the proof of [Stacks, Tag 09NX]: "by Lemma 09ND there exist ample invertible sheaves
 `L_i` on `Z_i`". -/
 public theorem exists_isAmple_subscheme_vanishingIdeal_irreducibleComponent (X : Scheme.{u})
-    [IsNoetherian X] [X.IsSeparated] {Z : Set X}
+    [AlgebraicGeometry.IsNoetherian X] [X.IsSeparated] {Z : Set X}
     (hZ : Z ∈ irreducibleComponents (X : Type u))
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (L : (vanishingIdeal ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩).subscheme.Modules)
@@ -201,10 +202,10 @@ public theorem exists_isAmple_subscheme_vanishingIdeal_irreducibleComponent (X :
         L),
       @AlgebraicGeometry.Scheme.Modules.IsAmple
         (vanishingIdeal ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩).subscheme L hL :=
-  have : IsNoetherian
+  have : AlgebraicGeometry.IsNoetherian
       (vanishingIdeal ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩).subscheme :=
     isNoetherian_subscheme _
-  have : IsIntegral
+  have : AlgebraicGeometry.IsIntegral
       (vanishingIdeal ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩).subscheme :=
     isIntegral_subscheme_vanishingIdeal_of_isIrreducible _ hZ.1
   have : (vanishingIdeal ⟨Z, isClosed_of_mem_irreducibleComponents Z hZ⟩).subscheme.IsSeparated :=
@@ -217,3 +218,4 @@ public theorem exists_isAmple_subscheme_vanishingIdeal_irreducibleComponent (X :
 end StacksTag09NX
 
 end
+end Stacks

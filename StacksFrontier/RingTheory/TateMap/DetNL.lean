@@ -376,7 +376,7 @@ theorem exists_generators_finite_projective [Algebra.Syntomic A B] :
     (NaiveCotangent.hasTorAmplitude_tfae_syntomic A B (Algebra.Syntomic A B) (by simp)
       (RingHom.IsLocalCompleteIntersection (algebraMap A B)) (by simp)).mp
       ‹Algebra.Syntomic A B›
-  exact ⟨n, P, P.cotangent_finite_projective_of_isLocalCompleteIntersection hlci⟩
+  exact ⟨n, P, (Algebra.Generators.cotangent_finite_projective_of_isLocalCompleteIntersection P hlci)⟩
 
 /-- The naive cotangent complex of a syntomic algebra is perfect of Tor-amplitude `[-1, 0]`. -/
 @[sga "6 0 4.3" "special case", sga "6 0 4.4" "special case"]
@@ -515,7 +515,7 @@ is attached to the variable `i`, the Jacobian matrix of Stacks 0FKC has the Jaco
 presentation as determinant. -/
 theorem det_relationJacobiMatrix_eq_jacobian {m : ℕ}
     (Q : Algebra.PreSubmersivePresentation A B (Fin m) (Fin m)) (hQ : ∀ i, Q.map i = i) :
-    Q.toPresentation.relationJacobiMatrix.det = Q.jacobian := by
+    (Algebra.Presentation.relationJacobiMatrix Q.toPresentation).det = Q.jacobian := by
   rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, RingHom.map_det]
   congr 1
   ext i j
@@ -529,14 +529,14 @@ pre-submersive presentation by as many relations as variables, relation `i` atta
 theorem exists_basis_deltaNL_eq_jacobian [Algebra.Syntomic A B] [Algebra.QuasiFinite A B]
     {m : ℕ} (Q : Algebra.PreSubmersivePresentation A B (Fin m) (Fin m)) (hQ : ∀ i, Q.map i = i) :
     ∃ b : Module.Basis (Fin 1) B (detNL A B), deltaNL A B = Q.jacobian • b 0 := by
-  have : Q.toPresentation.IsRelativeGlobalCompleteIntersection :=
-    Q.toPresentation.isRelativeGlobalCompleteIntersection_of_card_eq rfl
-  obtain ⟨b, hb⟩ := Q.toPresentation.exists_basis_cotangent_relation
-  refine ⟨(Q.toPresentation.cotangentDeterminantBasis b).map
+  have : (Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q.toPresentation) :=
+    (Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_card_eq Q.toPresentation rfl)
+  obtain ⟨b, hb⟩ := (Algebra.Presentation.exists_basis_cotangent_relation Q.toPresentation)
+  refine ⟨((Algebra.Presentation.cotangentDeterminantBasis Q.toPresentation b)).map
     (detNLEquiv Q.toPresentation.toGenerators).symm, ?_⟩
   apply (detNLEquiv Q.toPresentation.toGenerators).injective
-  rw [detNLEquiv_deltaNL _ Q.toPresentation.isRankZero_cotangentComplex,
-    Q.toPresentation.delta_cotangentComplex_eq b hb 0, map_smul, Module.Basis.map_apply,
+  rw [detNLEquiv_deltaNL _ (Algebra.Presentation.isRankZero_cotangentComplex Q.toPresentation),
+    (Algebra.Presentation.delta_cotangentComplex_eq Q.toPresentation b hb 0), map_smul, Module.Basis.map_apply,
     LinearEquiv.apply_symm_apply, det_relationJacobiMatrix_eq_jacobian Q hQ]
 
 end Jacobian
@@ -571,7 +571,7 @@ theorem exists_basis_deltaNL_eq_jacobianDet [Algebra.Syntomic A B] [Algebra.Quas
   let Lc : Algebra.PreSubmersivePresentation C Lq Unit Unit :=
     Algebra.PreSubmersivePresentation.localizationAway Lq hC
   let ε : Fin (n + 1) ≃ Unit ⊕ Fin n := Fintype.equivOfCardEq (by simp [add_comm])
-  let E : Lq ≃ₐ[A] B := (localizedQuotientEquiv A n h f).trans e.symm
+  let E : Lq ≃ₐ[A] B := (Discriminant.localizedQuotientEquiv A n h f).trans e.symm
   let Q : Algebra.PreSubmersivePresentation A B (Fin (n + 1)) (Fin (n + 1)) :=
     ((Lc.comp N).reindex ε ε).ofAlgEquiv E
   have hQ : ∀ i, Q.map i = i := fun i ↦ by
@@ -590,8 +590,8 @@ theorem exists_basis_deltaNL_eq_jacobianDet [Algebra.Syntomic A B] [Algebra.Quas
     rw [mul_comm]
     congr 2
     rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, RingHom.map_det,
-      RingHom.map_det, show ∀ x, (localizedQuotientEquiv A n h f) x =
-      (localizedQuotientEquiv A n h f).toRingHom x from fun _ => rfl, RingHom.map_det,
+      RingHom.map_det, show ∀ x, (Discriminant.localizedQuotientEquiv A n h f) x =
+      (Discriminant.localizedQuotientEquiv A n h f).toRingHom x from fun _ => rfl, RingHom.map_det,
       ← Matrix.det_transpose]
     congr 1
     ext i j

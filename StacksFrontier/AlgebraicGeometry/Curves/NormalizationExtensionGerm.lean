@@ -58,20 +58,20 @@ public theorem exists_leibniz_of_extension
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {hX : X ⟶ Spec (.of k)} (D : SheafDerivationOf hX)
     {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U)
-    (E : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) →+
-         Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U))
+    (E : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) →+
+         Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hEmul : ∀ z w, E (z * w) = z * E w + w * E z)
     (hEext : ∀ r : Γ(X, U),
-      E (((Scheme.normalization X hfin).app U).hom r)
-        = ((Scheme.normalization X hfin).app U).hom (D.onSections r)) :
+      E (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections r)) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) :=
       normalizationPushforwardStalkAlgebra X hfin x
     ∃ g : normalizationPushforwardStalk X hfin x →+ normalizationPushforwardStalk X hfin x,
       (∀ z w, g (z * w) = z * g w + w * g z) ∧
-      (∀ z, g (((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU z)
-          = ((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU (E z)) ∧
+      (∀ z, g (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU z)
+          = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU (E z)) ∧
       ∀ a : X.presheaf.stalk x,
         g (algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) a)
           = algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x)
@@ -79,12 +79,12 @@ public theorem exists_leibniz_of_extension
   let : Algebra Γ(X, U) (X.presheaf.stalk x) :=
     X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
   let : Algebra Γ(X, U)
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) :=
-    ((Scheme.normalization X hfin).app U).hom.toAlgebra
-  let : Algebra Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) :=
+    ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom.toAlgebra
+  let : Algebra Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
       (normalizationPushforwardStalk X hfin x) :=
-    (((Scheme.normalization X hfin).base _*
-      (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU).hom.toAlgebra
+    (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+      (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU).hom.toAlgebra
   let : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) :=
     normalizationPushforwardStalkAlgebra X hfin x
   let : Algebra Γ(X, U) (normalizationPushforwardStalk X hfin x) :=
@@ -96,29 +96,29 @@ public theorem exists_leibniz_of_extension
   have hstalk : IsLocalization (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl
       (X.presheaf.stalk x) := hU.isLocalization_stalk (⟨x, hxU⟩ : U)
   have hpush : IsLocalization (Algebra.algebraMapSubmonoid
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
       (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl)
       (normalizationPushforwardStalk X hfin x) :=
     isLocalization_normalizationPushforwardStalk X hfin hU hxU
   have hcomp : ∀ r : Γ(X, U),
       algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x)
           (X.presheaf.germ U x hxU r)
-        = algebraMap Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+        = algebraMap Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
             (normalizationPushforwardStalk X hfin x)
-            (((Scheme.normalization X hfin).app U).hom r) := fun r ↦
-    TopCat.Presheaf.stalkFunctor_map_germ_apply U x hxU (Scheme.normalization X hfin).c r
+            (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r) := fun r ↦
+    TopCat.Presheaf.stalkFunctor_map_germ_apply U x hxU (AlgebraicGeometry.Scheme.normalization X hfin).c r
   let ι : X.presheaf.stalk x →+ normalizationPushforwardStalk X hfin x :=
     AddMonoidHom.mk' (fun a ↦ algebraMap (X.presheaf.stalk x)
       (normalizationPushforwardStalk X hfin x) a) fun a b ↦ map_add _ a b
   have crux : ∀ g : normalizationPushforwardStalk X hfin x →+
         normalizationPushforwardStalk X hfin x,
       (∀ z w, g (z * w) = z * g w + w * g z) →
-      (∀ z : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U),
-        g (algebraMap Γ(Scheme.normalizationScheme X hfin,
-              Scheme.normalization X hfin ⁻¹ᵁ U)
+      (∀ z : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U),
+        g (algebraMap Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin,
+              AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
             (normalizationPushforwardStalk X hfin x) z)
-          = algebraMap Γ(Scheme.normalizationScheme X hfin,
-              Scheme.normalization X hfin ⁻¹ᵁ U)
+          = algebraMap Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin,
+              AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
             (normalizationPushforwardStalk X hfin x) (E z)) →
       ∀ a : X.presheaf.stalk x,
         g (algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hfin x) a)
@@ -152,12 +152,12 @@ public theorem exists_leibniz_of_extension
     exact DFunLike.congr_fun hd a
   have hm := Stacks.DerivationExtension.locLeibnizHom_mul E hEmul
     (Algebra.algebraMapSubmonoid
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
       (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl)
     (normalizationPushforwardStalk X hfin x)
   have hg := Stacks.DerivationExtension.locLeibnizHom_algebraMap E hEmul
     (Algebra.algebraMapSubmonoid
-      Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U)
+      Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U)
       (hU.primeIdealOf (⟨x, hxU⟩ : U)).asIdeal.primeCompl)
     (normalizationPushforwardStalk X hfin x)
   exact ⟨_, hm, hg, crux _ hm hg⟩
@@ -168,33 +168,33 @@ components, let `ν : X^ν ⟶ X` be its normalization and let `D` be a vector f
 `F` does the same over an affine open `V`, both being additive and obeying the Leibniz rule. If
 `x` lies in both `U` and `V` and sections `s` over `ν⁻¹U` and `t` over `ν⁻¹V` have the same germ
 at `x`, then `E s` and `F t` have the same germ at `x`. -/
-public theorem germ_eq_of_extension_of_extension [IsReduced X]
+public theorem germ_eq_of_extension_of_extension [AlgebraicGeometry.IsReduced X]
     (hfin : ∀ W : X.Opens, IsCompact (W : Set X) → (irreducibleComponents W).Finite)
     {hX : X ⟶ Spec (.of k)} (D : SheafDerivationOf hX)
     {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (E : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) →+
-         Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U))
+    (E : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U) →+
+         Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
     (hEmul : ∀ z w, E (z * w) = z * E w + w * E z)
     (hEext : ∀ r : Γ(X, U),
-      E (((Scheme.normalization X hfin).app U).hom r)
-        = ((Scheme.normalization X hfin).app U).hom (D.onSections r))
-    (F : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ V) →+
-         Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ V))
+      E (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom (D.onSections r))
+    (F : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V) →+
+         Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V))
     (hFmul : ∀ z w, F (z * w) = z * F w + w * F z)
     (hFext : ∀ r : Γ(X, V),
-      F (((Scheme.normalization X hfin).app V).hom r)
-        = ((Scheme.normalization X hfin).app V).hom (D.onSections r))
+      F (((AlgebraicGeometry.Scheme.normalization X hfin).app V).hom r)
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).app V).hom (D.onSections r))
     {x : X} (hxU : x ∈ U) (hxV : x ∈ V)
-    (s : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U))
-    (t : Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ V))
-    (hst : ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU s
-        = ((Scheme.normalization X hfin).base _*
-          (Scheme.normalizationScheme X hfin).presheaf).germ V x hxV t) :
-    ((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).germ U x hxU (E s)
-      = ((Scheme.normalization X hfin).base _*
-        (Scheme.normalizationScheme X hfin).presheaf).germ V x hxV (F t) := by
+    (s : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ U))
+    (t : Γ(AlgebraicGeometry.Scheme.normalizationScheme X hfin, AlgebraicGeometry.Scheme.normalization X hfin ⁻¹ᵁ V))
+    (hst : ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU s
+        = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+          (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ V x hxV t) :
+    ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hxU (E s)
+      = ((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+        (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ V x hxV (F t) := by
   obtain ⟨gU, hgUmul, hgUgerm, hgUalg⟩ :=
     exists_leibniz_of_extension hfin D hU hxU E hEmul hEext
   obtain ⟨gV, hgVmul, hgVgerm, hgValg⟩ :=

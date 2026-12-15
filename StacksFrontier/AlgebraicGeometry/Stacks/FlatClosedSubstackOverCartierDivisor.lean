@@ -60,15 +60,17 @@ isomorphism between two objects of `𝒳`, and `𝒮_{A'}` is fibred in sets.
 * [Stacks Project, Tag 04T5](https://stacks.math.columbia.edu/tag/04T5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The open complement of the inverse image `q⁻¹D` is the inverse image of `X ∖ D`. -/
 theorem openComplementOfClosedSubspace_preimageClosedSubspace {X Y : AlgebraicSpaces B S hS}
@@ -114,7 +116,7 @@ theorem isFlat_preimageClosedSubspace_ι_comp {X Y A : AlgebraicSpaces B S hS}
   change IsFlat B S hS ((Z.val.preimage q.hom).ι ≫ q.hom ≫ p.hom)
   rw [← Category.assoc, ← Subfunctor.fromPreimage_ι, Category.assoc]
   exact isFlat_comp B S hS (preimageClosedSubspace q Z).property.1 Z.property.1 A.property _ _
-    (isFlat_of_isPullback_of_isAlgebraicSpace B S hS (Subfunctor.isPullback_preimage q.hom Z.val)
+    (isFlat_of_isPullback_of_isAlgebraicSpace B S hS (CategoryTheory.Subfunctor.isPullback_preimage q.hom Z.val)
       Y.property X.property hq) hZ
 
 /-- If `Z ⊆ X` is locally of finite presentation over `A` along `p` and so is `q : Y ⟶ X`, then
@@ -138,13 +140,14 @@ theorem isLocallyOfFinitePresentation_preimageClosedSubspace_ι_comp
       (ObjectProperty.homMk (Z.val.fromPreimage q.hom) : Y' ⟶ Z') q
       (ObjectProperty.homMk Z.val.ι : Z' ⟶ X) from IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage q.hom Z.val).flip) hq
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage q.hom Z.val).flip) hq
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ChartSections
 
@@ -159,11 +162,11 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {A' P : AlgebraicSpaces B S hS}
 image of `z` under the morphism of presheaves the chart induces. -/
 theorem schemeStackHom_obj_eq
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU) (z : Over U) :
     a.hom.hom.obj z = ⟨z.left, Discrete.mk (wU.app (op z.left) z.hom)⟩ := by
   subst hw
-  refine PresheafOfCategories.obj_eq_of_elementOf_eq (Functor.congr_obj a.hom.hom.w z) rfl ?_
+  refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (Functor.congr_obj a.hom.hom.w z) rfl ?_
   exact (representingMap_app_hom B S hS (fibredCategory B S hS P.obj) P.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _) U a.hom z).symm
 
@@ -173,7 +176,7 @@ variable {g c π a wU}
 pair of `T` and `π (w z)`. -/
 theorem comp_obj_schemeStackHom_obj_eq
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val) (z : Over U) :
     g.hom.hom.obj (c.hom.hom.obj (a.hom.hom.obj z)) =
@@ -186,40 +189,40 @@ theorem comp_obj_schemeStackHom_obj_eq
 object `z` of `(Sch/S)/U` over `T` is `π (w z)`. -/
 theorem sectionOfObj_comp_obj_schemeStackHom_obj
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val) (z : Over U) {T : BigFppfOver B S hS}
     (h : z.left = T)
     (H : (fibredCategory B S hS A'.obj).val.p.obj
       (g.hom.hom.obj (c.hom.hom.obj (a.hom.hom.obj z))) = T) :
-    PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl _)
+    CategoryTheory.PresheafOfCategories.sectionOfObj (StacksRepresentableCFG.EquivalenceOver.refl _)
         (g.hom.hom.obj (c.hom.hom.obj (a.hom.hom.obj z))) H =
       π.hom.app (op T) (wU.app (op T)
-        (PresheafOfCategories.sectionOfObj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
           z h)) := by
   subst h
-  exact PresheafOfCategories.sectionOfObj_eq_of_obj_eq
-    (StacksRepresentableCFG.EquivalenceOver.refl (presheafOfCategories (A'.obj ⋙ typeToCat)).p)
-    (StacksRepresentableCFG.EquivalenceOver.refl (presheafOfCategories (A'.obj ⋙ typeToCat)).p) _
+  exact CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_obj_eq
+    (StacksRepresentableCFG.EquivalenceOver.refl (CategoryTheory.presheafOfCategories (A'.obj ⋙ typeToCat)).p)
+    (StacksRepresentableCFG.EquivalenceOver.refl (CategoryTheory.presheafOfCategories (A'.obj ⋙ typeToCat)).p) _
     (⟨z.left, Discrete.mk (π.hom.app (op z.left) (wU.app (op z.left) z.hom))⟩ :
-      (presheafOfCategories (A'.obj ⋙ typeToCat)).obj) H rfl
+      (CategoryTheory.presheafOfCategories (A'.obj ⋙ typeToCat)).obj) H rfl
     (comp_obj_schemeStackHom_obj_eq hw hcg z)
 
 /-- **A vertical morphism between two values of the chart does not change their images in `A'`**:
 `𝒮_{A'}` is fibred in sets. -/
 theorem app_sectionOfObj_eq_of_isHomLift
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val) (z z' : Over U)
     {T : BigFppfOver B S hS} (h : z.left = T) (h' : z'.left = T)
     (φ : c.hom.hom.obj (a.hom.hom.obj z) ⟶ c.hom.hom.obj (a.hom.hom.obj z'))
     (hφ : 𝒳.val.val.p.IsHomLift (𝟙 T) φ) :
     π.hom.app (op T) (wU.app (op T)
-        (PresheafOfCategories.sectionOfObj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
           z h)) =
       π.hom.app (op T) (wU.app (op T)
-        (PresheafOfCategories.sectionOfObj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sectionOfObj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
           z' h')) := by
   have H : ∀ y : Over U, y.left = T → (fibredCategory B S hS A'.obj).val.p.obj
       (g.hom.hom.obj (c.hom.hom.obj (a.hom.hom.obj y))) = T := fun y hy =>
@@ -227,32 +230,32 @@ theorem app_sectionOfObj_eq_of_isHomLift
       ((Functor.congr_obj a.hom.hom.w y).trans hy))
   rw [← sectionOfObj_comp_obj_schemeStackHom_obj hw hcg z h (H z h),
     ← sectionOfObj_comp_obj_schemeStackHom_obj hw hcg z' h' (H z' h')]
-  exact PresheafOfCategories.sectionOfObj_eq_of_hom _ (H z h) (H z' h') (g.hom.hom.map φ)
+  exact CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom _ (H z h) (H z' h') (g.hom.hom.map φ)
     (BasedFunctor.preserves_isHomLift g.hom.hom (𝟙 T) φ)
 
 /-- **The two ends of a section of the self-intersection have the same image in `A'`**: for
 `R = U ×_𝒳 U`, the source and target maps `R ⟶ U` agree after `π ∘ w : U ⟶ A'`. -/
 theorem relationSourceMap_comp_eq_relationTargetMap_comp
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val) {R : AlgebraicSpaces B S hS}
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeFibredCategory B S hS U) 𝒳.val
         (a ≫ c).hom.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p) :
     SelfIntersection.relationSourceMap (U := chartSpace U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR ≫ wU ≫ π.hom =
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR ≫ wU ≫ π.hom =
       SelfIntersection.relationTargetMap (U := chartSpace U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR ≫ wU ≫ π.hom := by
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR ≫ wU ≫ π.hom := by
   refine NatTrans.ext (funext fun T => ?_)
   obtain ⟨T⟩ := T
   ext r
-  obtain ⟨ρ, hρ, rfl⟩ := PresheafOfCategories.exists_sectionOfObj eR r
+  obtain ⟨ρ, hρ, rfl⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj eR r
   have hs := SelfIntersection.relationSourceMap_sectionOfObj (U := chartSpace U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR ρ hρ
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR ρ hρ
   have ht := SelfIntersection.relationTargetMap_sectionOfObj (U := chartSpace U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eR ρ hρ
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR ρ hρ
   have hv : 𝒳.val.val.p.IsHomLift (𝟙 T) ρ.iso.inv := by
     subst hρ
     exact @IsHomLift.lift_id_inv _ _ _ _ 𝒳.val.val.p _ _ _ ρ.iso ρ.vertical
@@ -266,7 +269,7 @@ theorem relationSourceMap_comp_eq_relationTargetMap_comp
 are equal. -/
 theorem isChartInvariant_preimage_of_isFlat
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val)
     (hfS : AlgebraicStacks.IsSmooth B S hS (a ≫ c)) (hwsm : Space.IsSmooth B S hS wU)
@@ -280,8 +283,8 @@ theorem isChartInvariant_preimage_of_isFlat
   obtain ⟨hrep, hsmooth⟩ := isRelativelySmooth_of_isSmooth_schemeStack B S hS U (a ≫ c) hfS
   let f := (a ≫ c).hom.hom
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS U).val.p
-      (presheafOfCategories ((chartSpace U).obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      (CategoryTheory.presheafOfCategories ((chartSpace U).obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Rsp, hRsp, ⟨eR⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack B S hS
       (schemeFibredCategory B S hS U) 𝒳.val f 𝒳.property
@@ -319,7 +322,7 @@ theorem isChartInvariant_preimage_of_isFlat
     congrArg Subtype.val heq
   -- the restriction of `b₂` along `k`, and the vertical comparison of `f b₁` with its image
   let a' : Over U := Over.mk (k ≫ b₂.hom)
-  have hfib : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   have hm := isHomLift_overHomMk b₂ k
   have hψ : 𝒳.val.val.p.IsHomLift k (f.map (Over.homMk k rfl : a' ⟶ b₂)) :=
     BasedFunctor.preserves_isHomLift f k _
@@ -351,7 +354,7 @@ theorem isChartInvariant_preimage_of_isFlat
 containing `P ∖ π⁻¹D`. -/
 theorem chartLocus_preimage_of_mem_openComplement
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val)
     (D : Space.ClosedSubspaces B S hS A'.obj) (C : Space.ClosedSubspaces B S hS P.obj)
@@ -379,7 +382,7 @@ theorem chartLocus_preimage_of_mem_openComplement
 the base change of the chart to the locus is a smooth surjection from the stack of `w⁻¹C`. -/
 theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
     (hw : representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-      (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom = wU)
     (hcg : (c ≫ g).hom = (associatedMap B S hS π.hom).val)
     (hfS : AlgebraicStacks.IsSmooth B S hS (a ≫ c)) (hfSs : IsSurjective B S hS (a ≫ c))
@@ -405,8 +408,8 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
     Space.isLocallyOfFinitePresentation_preimageClosedSubspace_ι_comp B S hS wS π C
       (Space.isLocallyOfFinitePresentation_of_isSmooth B S hS hwsm) hlfp
   let incl := fullSubcategoryInclusion 𝒳 L hQ
-  let Qc := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} incl.hom (a ≫ c).hom
-  have hQc := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Qc := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} incl.hom (a ≫ c).hom
+  have hQc := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     incl.hom (a ≫ c).hom
   -- the comparison from the algebraic stack of `Z`
   let K := subspaceToSlice U Z
@@ -421,7 +424,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
     Iso.refl _
   have ht : ∀ z, 𝒳.val.val.p.IsHomLift (𝟙 ((fibredCategory B S hS Z.toFunctor).val.p.obj z))
       (t.hom.app z) := fun z => IsHomLift.id (Functor.congr_obj hH z)
-  let eF := TwoFibreProductOver.lift (fullSubcategoryBased 𝒳 L).p
+  let eF := CategoryTheory.TwoFibreProductOver.lift (fullSubcategoryBased 𝒳 L).p
     (schemeFibredCategory B S hS U).val.p 𝒳.val.val.p
     (fullSubcategoryBasedInclusion 𝒳 L).toFunctor f.toFunctor
     (fibredCategory B S hS Z.toFunctor).val.p H K.toFunctor hH K.w t ht
@@ -441,12 +444,12 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
       { hbase := 𝟙 y.left
         a := ObjectProperty.homMk iso.inv
         b := 𝟙 y
-        ha := (Functor.isHomLift_comp_iff L.ι 𝒳.val.val.p _ _).2 hvi
+        ha := (CategoryTheory.Functor.isHomLift_comp_iff L.ι 𝒳.val.val.p _ _).2 hvi
         hb := IsHomLift.id rfl
         w := by
           change iso.inv ≫ iso.hom = 𝟙 _ ≫ f.map (𝟙 y)
           simp }
-    have : IsIso φ := TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ φ
+    have : IsIso φ := CategoryTheory.TwoFibreProductOver.isIso_of_isIso_components _ _ _ _ _ φ
       (by
         change IsIso (ObjectProperty.homMk iso.inv : (⟨_, hmem z⟩ : L.FullSubcategory) ⟶ x)
         have : IsIso (L.ι.map (ObjectProperty.homMk iso.inv :
@@ -457,13 +460,13 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
       (by change IsIso (𝟙 y); infer_instance)
     exact ⟨z, ⟨asIso φ⟩⟩
   let eB : (fibredCategory B S hS Z.toFunctor).val ⥤ᵇ Qc.pt.val :=
-    ⟨eF, TwoFibreProductOver.lift_comp_structureFunctor ..⟩
+    ⟨eF, CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..⟩
   let eBc : fibredCategory B S hS Z.toFunctor ⟶ Qc.pt := Bicategory.InducedBicategory.mkHom eB
-  have hfa : eF.Faithful := TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _ _ _ _ _ _
+  have hfa : eF.Faithful := CategoryTheory.TwoFibreProductOver.faithful_lift _ _ _ _ _ _ _ _ _ _ _ _
   have : (fullSubcategoryBasedInclusion 𝒳 L).toFunctor.Faithful :=
     (inferInstance : L.ι.Faithful)
-  have hfu : eF.Full := TwoFibreProductOver.full_lift _ _ _ _ _ _ _ _ _ _ _ _
-  have he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor eBc) :=
+  have hfu : eF.Full := CategoryTheory.TwoFibreProductOver.full_lift _ _ _ _ _ _ _ _ _ _ _ _
+  have he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor eBc) :=
     { faithful := hfa, full := hfu, essSurj := hess }
   let aZ := eBc ≫ Qc.fst
   have ha : IsRelativelySmooth B S hS aZ :=
@@ -471,12 +474,12 @@ theorem isFlat_and_isLocallyOfFinitePresentation_chartLocus
       (isRelativelySmooth_baseChange.{u, u, u + 1} B S hS _ _ _ (a ≫ c).hom incl.hom Qc hQc
         (isRelativelySmooth_of_isSmooth_schemeStack B S hS U (a ≫ c) hfS))
   have hasurj : IsSurjectiveOnObjects B S hS (fibredCategory B S hS Z.toFunctor).val.p
-      (fullSubcategoryAlgebraicStack 𝒳 L hQ).val.val.p (CatFiberedInGroupoids.homFunctor aZ) := by
+      (fullSubcategoryAlgebraicStack 𝒳 L hQ).val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor aZ) := by
     intro V hV y hy
     obtain ⟨V', hV', k, u, hu, α, hα⟩ :=
       isSurjectiveOnObjects_of_pointsMap_surjective B S hS (a ≫ c) hfSs V hV y.obj hy
     exact ⟨V', hV', k, ⟨u.left, Discrete.mk ⟨u.hom, hZm α y.property⟩⟩, hu, ObjectProperty.homMk α,
-      (Functor.isHomLift_comp_iff L.ι 𝒳.val.val.p _ _).2 hα⟩
+      (CategoryTheory.Functor.isHomLift_comp_iff L.ι 𝒳.val.val.p _ _).2 hα⟩
   let b := (associatedMap B S hS (𝟙 A'.obj)).val
   have hb : IsRelativelySmooth B S hS b :=
     isRelativelySmooth_associatedMap B S hS A'.property A'.property (𝟙 _) (Space.isSmooth_id B S hS
@@ -532,7 +535,7 @@ theorem exists_isClosedSubstack_isFlat_isLocallyOfFinitePresentation_of_openComp
     exists_smooth_surjective_schemeStack.{u, w} B S hS (algebraicSpaceStack.{u, w} B S hS P.obj
         P.property)
   let wU := representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS P.obj)
-    (yoneda.obj U) P.obj (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (yoneda.obj U) P.obj (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (StacksRepresentableCFG.EquivalenceOver.refl _) a.hom
   have hsm : Space.IsSmoothLocalOnSourceAndTarget B S hS
       (fun _ _ k => Space.IsSmooth B S hS k) := Space.isSmoothLocalOnSourceAndTarget_smooth B S hS
@@ -540,7 +543,7 @@ theorem exists_isClosedSubstack_isFlat_isLocallyOfFinitePresentation_of_openComp
     isSmooth_representingMap_of_isSmooth B S hS hsm
       (𝒳 := schemeStack.{u, w} B S hS U) (𝒴 := algebraicSpaceStack.{u, w} B S hS P.obj P.property)
       (yoneda.obj U) P.obj (isAlgebraicSpace_yoneda B S hS U) P.property
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) a ham
   have hfS : AlgebraicStacks.IsSmooth B S hS (a ≫ c) :=
     AlgebraicStacks.isSmooth_comp B S hS a c ham hc
@@ -558,3 +561,4 @@ theorem exists_isClosedSubstack_isFlat_isLocallyOfFinitePresentation_of_openComp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

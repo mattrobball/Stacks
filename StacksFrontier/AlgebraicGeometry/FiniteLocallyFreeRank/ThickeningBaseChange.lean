@@ -46,7 +46,7 @@ universe u v w
 
 /-- An ideal contained in the nilradical whose extension to every localization at a maximal
 ideal is either zero or the unit ideal is zero. -/
-private theorem Ideal.eq_bot_of_le_nilradical_of_localization {R : Type u} [CommRing R]
+private theorem _root_.Stacks.Ideal.eq_bot_of_le_nilradical_of_localization {R : Type u} [CommRing R]
     {J : Ideal R} (hJ : J ≤ nilradical R)
     (h : ∀ (m : Ideal R) (_ : m.IsMaximal),
       Ideal.map (algebraMap R (Localization.AtPrime m)) J = ⊥ ∨
@@ -68,33 +68,33 @@ private theorem Ideal.eq_bot_of_le_nilradical_of_localization {R : Type u} [Comm
 /-- **The rank of a finite flat module is read on a nil quotient of the ring.** Let `R ⟶ A` be
 surjective with nil kernel and let `M` be a finite flat `R`-module. If `A ⊗[R] M` is finite
 locally free of rank `d` over `A`, then `M` is finite locally free of rank `d` over `R`. -/
-theorem Module.IsFiniteLocallyFreeOfRank.of_baseChange_of_surjective_of_ker_le_nilradical
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.of_baseChange_of_surjective_of_ker_le_nilradical
     {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [Module.Flat R M] (A : Type w) [CommRing A] [Algebra R A]
     (hsurj : Function.Surjective (algebraMap R A))
     (hker : RingHom.ker (algebraMap R A) ≤ nilradical R) {d : ℕ}
-    (h : Module.IsFiniteLocallyFreeOfRank A (A ⊗[R] M) d) :
-    Module.IsFiniteLocallyFreeOfRank R M d := by
-  obtain ⟨hprev, htop⟩ := (finiteLocallyFreeOfRank_fittingIdeal_tfae
+    (h : Stacks.Module.IsFiniteLocallyFreeOfRank A (A ⊗[R] M) d) :
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M d := by
+  obtain ⟨hprev, htop⟩ := (Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae
     (R := A) (M := A ⊗[R] M) d).out 1 2 |>.mp h
-  have hbc (k : ℕ) : fittingIdeal (R := A) (M := A ⊗[R] M) (k : ℤ) =
-      Ideal.map (algebraMap R A) (fittingIdeal (R := R) (M := M) (k : ℤ)) :=
-    (fittingIdeal_basic_properties.{u, v, v, w} (R := R) (M := M)).2.2.1 A k
-  refine ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) d).out 2 1).mp
+  have hbc (k : ℕ) : Stacks.fittingIdeal (R := A) (M := A ⊗[R] M) (k : ℤ) =
+      Ideal.map (algebraMap R A) (Stacks.fittingIdeal (R := R) (M := M) (k : ℤ)) :=
+    (Stacks.fittingIdeal_basic_properties.{u, v, v, w} (R := R) (M := M)).2.2.1 A k
+  refine ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := R) (M := M) d).out 2 1).mp
     (And.intro ?_ ?_)
   · rcases Nat.eq_zero_or_pos d with rfl | hd
-    · exact fittingIdeal_eq_bot_of_lt_zero (by omega)
+    · exact Stacks.fittingIdeal_eq_bot_of_lt_zero (by omega)
     · rw [show (d : ℤ) - 1 = ((d - 1 : ℕ) : ℤ) by omega] at hprev ⊢
       rw [hbc (d - 1), Ideal.map_eq_bot_iff_le_ker] at hprev
-      refine Ideal.eq_bot_of_le_nilradical_of_localization (hprev.trans hker) fun m hm => ?_
+      refine Stacks.Ideal.eq_bot_of_le_nilradical_of_localization (hprev.trans hker) fun m hm => ?_
       let Rm := Localization.AtPrime m
       have : Module.Free Rm (Rm ⊗[R] M) := Module.free_of_flat_of_isLocalRing
-      rw [← (fittingIdeal_basic_properties.{u, v, v, u} (R := R) (M := M)).2.2.1 Rm (d - 1),
-        fittingIdeal_eq_of_linearEquiv (Module.finBasis Rm (Rm ⊗[R] M)).equivFun,
-        fittingIdeal_fin_eq_bot_or_top]
+      rw [← (Stacks.fittingIdeal_basic_properties.{u, v, v, u} (R := R) (M := M)).2.2.1 Rm (d - 1),
+        Stacks.fittingIdeal_eq_of_linearEquiv (Module.finBasis Rm (Rm ⊗[R] M)).equivFun,
+        Stacks.fittingIdeal_fin_eq_bot_or_top]
       split_ifs <;> simp
   · rw [hbc d] at htop
-    have hsup : fittingIdeal (R := R) (M := M) (d : ℤ) ⊔ RingHom.ker (algebraMap R A) = ⊤ := by
+    have hsup : Stacks.fittingIdeal (R := R) (M := M) (d : ℤ) ⊔ RingHom.ker (algebraMap R A) = ⊤ := by
       rw [← Ideal.comap_map_of_surjective' _ hsurj, htop, Ideal.comap_top]
     obtain ⟨x, hx, y, hy, hxy⟩ := Submodule.mem_sup.mp ((Ideal.eq_top_iff_one _).mp hsup)
     have hunit : IsUnit x := by

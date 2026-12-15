@@ -56,9 +56,10 @@ stated in; as elsewhere in this development the conversion is confined to the tw
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open scoped CategoryTheory.Prod
 
 universe u
@@ -184,3 +185,4 @@ end TensorPullback
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -31,6 +31,7 @@ linear maps to short exact sequences of `ModuleCat R`.
 * [The Stacks Project, Tag 0A6K](https://stacks.math.columbia.edu/tag/0A6K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -73,3 +74,4 @@ public theorem isSerreClass_isIPowerTorsion
       ((ModuleCat.epi_iff_surjective S.g).mp hS.epi_g) h₁ h₃
 
 end
+end Stacks

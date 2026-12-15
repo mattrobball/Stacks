@@ -35,6 +35,7 @@ submodules, and the separatedness and completeness of the quotient by a closed s
 * [Stacks Project, Tag 0DCZ](https://stacks.math.columbia.edu/tag/0DCZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -629,3 +630,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

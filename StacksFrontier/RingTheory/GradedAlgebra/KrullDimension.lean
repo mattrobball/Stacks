@@ -89,7 +89,7 @@ private lemma length_eq_length_of_exists_smul_eq {k R M : Type*} [Field k] [Comm
 
 /-! ### Binomial-basis polynomials -/
 
-open Polynomial in
+open _root_.Polynomial in
 /-- The polynomial `(X choose i)` over `ℚ`: the unique polynomial whose value at a natural number
 `n` is the binomial coefficient `n.choose i`. It is `descPochhammer ℚ i` divided by `i !`. -/
 @[sga "6 V 2.5"]
@@ -99,7 +99,7 @@ private noncomputable def binomialPoly (i : ℕ) : Polynomial ℚ :=
 private lemma factorialCast_inv_ne_zero (i : ℕ) : ((Nat.factorial i : ℚ))⁻¹ ≠ 0 :=
   inv_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero i))
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma binomialPoly_eval_natCast (i n : ℕ) :
     (binomialPoly i).eval (n : ℚ) = n.choose i := by
   rw [binomialPoly, eval_mul, eval_C, descPochhammer_eval_eq_descFactorial,
@@ -107,11 +107,11 @@ private lemma binomialPoly_eval_natCast (i n : ℕ) :
   push_cast
   rw [inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero i))]
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma binomialPoly_natDegree (i : ℕ) : (binomialPoly i).natDegree = i := by
   rw [binomialPoly, natDegree_C_mul (factorialCast_inv_ne_zero i), descPochhammer_natDegree]
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma binomialPoly_coeff_self (i : ℕ) :
     (binomialPoly i).coeff i = ((Nat.factorial i : ℚ))⁻¹ := by
   rw [binomialPoly, coeff_C_mul]
@@ -121,21 +121,21 @@ private lemma binomialPoly_coeff_self (i : ℕ) :
     exact h
   rw [h, mul_one]
 
-open Polynomial in
+open _root_.Polynomial in
 /-- The combination `∑_{i < m} b i * (X choose i)` of binomial polynomials. Every polynomial over
 `ℚ` of degree less than `m` is of this form, and the first difference of `binomialSum b (m + 1)`
 is `binomialSum (b ∘ (· + 1)) m`. -/
 private noncomputable def binomialSum (b : ℕ → ℚ) (m : ℕ) : Polynomial ℚ :=
   ∑ i ∈ Finset.range m, C (b i) * binomialPoly i
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma binomialSum_eval_natCast (b : ℕ → ℚ) (m n : ℕ) :
     (binomialSum b m).eval (n : ℚ) = ∑ i ∈ Finset.range m, b i * n.choose i := by
   simp only [binomialSum, eval_finsetSum, eval_mul, eval_C, binomialPoly_eval_natCast]
 
 private lemma binomialSum_zero (b : ℕ → ℚ) : binomialSum b 0 = 0 := by simp [binomialSum]
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma natDegree_binomialSum_le (b : ℕ → ℚ) (m : ℕ) :
     (binomialSum b (m + 1)).natDegree ≤ m := by
   refine natDegree_sum_le_of_forall_le _ _ fun i hi => ?_
@@ -143,7 +143,7 @@ private lemma natDegree_binomialSum_le (b : ℕ → ℚ) (m : ℕ) :
   rw [binomialPoly_natDegree]
   exact Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma coeff_binomialSum_self (b : ℕ → ℚ) (m : ℕ) :
     (binomialSum b (m + 1)).coeff m = b m * ((Nat.factorial m : ℚ))⁻¹ := by
   rw [binomialSum, Finset.sum_range_succ, coeff_add, coeff_C_mul, binomialPoly_coeff_self,
@@ -153,7 +153,7 @@ private lemma coeff_binomialSum_self (b : ℕ → ℚ) (m : ℕ) :
       ((natDegree_C_mul_le _ _).trans_eq (binomialPoly_natDegree i)) (Finset.mem_range.1 hi))
   rw [Finset.sum_congr rfl h0, Finset.sum_const_zero, zero_add]
 
-open Polynomial in
+open _root_.Polynomial in
 private lemma binomialSum_ne_zero_and_natDegree (b : ℕ → ℚ) (m : ℕ) (hb : b m ≠ 0) :
     binomialSum b (m + 1) ≠ 0 ∧ (binomialSum b (m + 1)).natDegree = m := by
   have hc : (binomialSum b (m + 1)).coeff m ≠ 0 := by
@@ -169,7 +169,7 @@ private lemma eq_of_forall_eval_natCast_eq {p q : Polynomial ℚ} (N : ℕ)
     (f := fun j : ℕ => ((N + j : ℕ) : ℚ)) (fun i j h => by simpa using h)
     fun j => h _ (Nat.le_add_right _ _))
 
-open Polynomial in
+open _root_.Polynomial in
 /-- The first difference of a combination of binomial polynomials shifts the coefficients: this is
 `(n + 1 choose i + 1) - (n choose i + 1) = (n choose i)`. -/
 private lemma binomialSum_comp_sub_self (a : ℕ → ℚ) (e : ℕ) :
@@ -186,7 +186,7 @@ private lemma binomialSum_comp_sub_self (a : ℕ → ℚ) (e : ℕ) :
   push_cast
   ring
 
-open Polynomial in
+open _root_.Polynomial in
 /-- **The comparison of Hilbert functions.** If the partial sums of `f : ℕ → ℕ` are eventually the
 binomial combination `∑_{i ≤ e} a i * (n choose i)` with `a e ≠ 0`, and `f` is eventually the value
 of a polynomial `P`, then `e = deg P + 1` — the convention `deg 0 = -1` being unfolded into the
@@ -830,7 +830,7 @@ private lemma ringKrullDim_eq_natDegree_add_one (h0 : 𝒜 0 = 1)
 
 end
 
-open HomogeneousIdeal Polynomial in
+open HomogeneousIdeal _root_.Polynomial in
 /-- **Stacks 00P6.** Items (1)–(4) of the tag; see the module docstring. -/
 public theorem solution
     {k S : Type*} [Field k] [CommRing S] [Nontrivial S] [Algebra k S]
@@ -965,7 +965,7 @@ Here `dim_x Spec(S)` is read as `height(m)`; the registered form of the tag,
 `GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_localKrullDim`, also
 states `dim(S) = dim_x Spec(S)` with `dim_x` the local dimension
 `TopologicalSpace.localKrullDim`. -/
-public theorem GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_natDegree_add_one
+public theorem _root_.Stacks.GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_natDegree_add_one
     {k S : Type*} [Field k] [CommRing S] [Nontrivial S] [Algebra k S]
     (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜] (h0 : 𝒜 0 = 1)
     [Module.Finite k ↥(𝒜 1)] (hgen : Algebra.adjoin k (𝒜 1 : Set S) = ⊤)
@@ -1001,7 +1001,7 @@ injective, so that `S_0 ≅ k`. -/
 `dim(S_m)`; the convention `deg 0 = -1` is unfolded into the cases `P = 0`, `P ≠ 0`. See the
 module docstring.",
   ega "IV 6.10.5" "special case"]
-public theorem GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_localKrullDim
+public theorem _root_.Stacks.GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_localKrullDim
     {k S : Type*} [Field k] [CommRing S] [Nontrivial S] [Algebra k S]
     (𝒜 : ℕ → Submodule k S) [GradedAlgebra 𝒜] (h0 : 𝒜 0 = 1)
     [Module.Finite k ↥(𝒜 1)] (hgen : Algebra.adjoin k (𝒜 1 : Set S) = ⊤)
@@ -1011,7 +1011,7 @@ public theorem GradedAlgebra.irrelevant_isMaximal_and_ringKrullDim_eq_localKrull
       (∀ p ∈ minimalPrimes S, Ideal.IsHomogeneous 𝒜 p ∧ p ≤ 𝒜₊.toIdeal) ∧
       (P = 0 → ringKrullDim S = 0) ∧
       (P ≠ 0 → ringKrullDim S = (P.natDegree + 1 : ℕ)) ∧
-      ringKrullDim S = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⟨𝒜₊.toIdeal, hm.isPrime⟩ ∧
+      ringKrullDim S = Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) ⟨𝒜₊.toIdeal, hm.isPrime⟩ ∧
       ringKrullDim S = 𝒜₊.toIdeal.height ∧
       ∀ d : ℕ, Module.length (Localization.AtPrime (𝒜₊).toIdeal)
           (↥(IsLocalRing.maximalIdeal (Localization.AtPrime (𝒜₊).toIdeal) ^ d) ⧸

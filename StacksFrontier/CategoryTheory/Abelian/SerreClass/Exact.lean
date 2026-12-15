@@ -30,13 +30,15 @@ the whole tag as one theorem.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] (P : CategoryTheory.ObjectProperty C)
 
 /-- **Stacks 02MP**, "moreover": the inclusion of a Serre subcategory is exact, that is, it
 preserves finite limits (it preserves kernels) and finite colimits (it preserves cokernels). -/
@@ -44,7 +46,7 @@ preserves finite limits (it preserves kernels) and finite colimits (it preserves
 lemma preservesFiniteLimits_ι_and_preservesFiniteColimits_ι [P.IsSerreClass] :
     PreservesFiniteLimits P.ι ∧ PreservesFiniteColimits P.ι :=
   have {X Y : P.FullSubcategory} (f : X ⟶ Y) := P.preservesCokernels_ι f
-  ⟨P.preservesFiniteLimits_ι, P.ι.preservesFiniteColimits_of_preservesCokernels⟩
+  ⟨(preservesFiniteLimits_ι P), P.ι.preservesFiniteColimits_of_preservesCokernels⟩
 
 /-- **Stacks 02MP**, in full. A full subcategory of an abelian category closed under isomorphisms
 is a Serre subcategory (Mathlib's `IsSerreClass`: zero, subobjects, quotients, extensions) exactly
@@ -57,10 +59,11 @@ class is closed under isomorphism, so it holds by construction. -/
 @[stacks 02MP "the equivalence, and moreover: abelian with exact inclusion functor"]
 theorem isSerreClass_iff_and_abelian_and_exact :
     (P.IsSerreClass ↔ (∃ X, P X) ∧
-        ∀ S : ShortComplex C, S.Exact → P S.X₁ → P S.X₃ → P S.X₂) ∧
-      (P.IsSerreClass → Nonempty (Abelian P.FullSubcategory) ∧
+        ∀ S : CategoryTheory.ShortComplex C, S.Exact → P S.X₁ → P S.X₃ → P S.X₂) ∧
+      (P.IsSerreClass → Nonempty (CategoryTheory.Abelian P.FullSubcategory) ∧
         PreservesFiniteLimits P.ι ∧ PreservesFiniteColimits P.ι) :=
-  ⟨P.isSerreClass_iff_prop_X₂_of_exact,
-    fun _ ↦ ⟨⟨inferInstance⟩, P.preservesFiniteLimits_ι_and_preservesFiniteColimits_ι⟩⟩
+  ⟨(isSerreClass_iff_prop_X₂_of_exact P),
+    fun _ ↦ ⟨⟨inferInstance⟩, (ObjectProperty.preservesFiniteLimits_ι_and_preservesFiniteColimits_ι P)⟩⟩
 
 end CategoryTheory.ObjectProperty
+end Stacks

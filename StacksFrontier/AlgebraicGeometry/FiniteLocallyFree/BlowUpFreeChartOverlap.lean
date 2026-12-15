@@ -71,10 +71,11 @@ at.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,9 +83,9 @@ namespace AlgebraicGeometry
 
 namespace TwoOpensGlue
 
-variable {S : Scheme.{u}} (U₁ U₂ : S.Opens) (M₁ : U₁.toScheme.Modules) (M₂ : U₂.toScheme.Modules)
+variable {S : AlgebraicGeometry.Scheme.{u}} (U₁ U₂ : S.Opens) (M₁ : U₁.toScheme.Modules) (M₂ : U₂.toScheme.Modules)
   {L : (U₁ ⊓ U₂).toScheme.Modules}
-  (σ : ∀ i, Scheme.Modules.restrict (mdl U₁ U₂ M₁ M₂ i) (mid U₁ U₂ i) ≅ L)
+  (σ : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict (mdl U₁ U₂ M₁ M₂ i) (mid U₁ U₂ i) ≅ L)
 
 /-- The comparison datum of the two-chart glueing datum is
 `AlgebraicGeometry.TwoOpensGlue.transIso`. -/
@@ -102,7 +103,7 @@ theorem glueData_mod (i : ULift.{u} Bool) :
 two opens. -/
 theorem opensRange_inf_ι_le (i : ULift.{u} Bool) :
     ((U₁ ⊓ U₂).ι).opensRange ≤ ((opn U₁ U₂ i).ι).opensRange := by
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact inf_le_opensRange_opn U₁ U₂ i
 
 /-- **The trivialisation of the glued module over the overlap, read through the `i`-th chart**:
@@ -110,7 +111,7 @@ the `i`-th comparison isomorphism of the glued module, restricted along the incl
 overlap into the `i`-th open, followed by the comparison `σ i` of the `i`-th module with the
 module `L` on the overlap. -/
 def chartRestrictIso (i : ULift.{u} Bool) :
-    Scheme.Modules.restrict (glueData U₁ U₂ M₁ M₂ σ).glued (U₁ ⊓ U₂).ι ≅ L :=
+    AlgebraicGeometry.Scheme.Modules.restrict (glueData U₁ U₂ M₁ M₂ σ).glued (U₁ ⊓ U₂).ι ≅ L :=
   restrictChartIso (opn U₁ U₂ i).ι ((glueData U₁ U₂ M₁ M₂ σ).chartIso i) (mid U₁ U₂ i)
     (mid_comp U₁ U₂ i) ≪≫ σ i
 
@@ -135,7 +136,7 @@ theorem chartRestrictIso_false_eq_true :
       ((glueData U₁ U₂ M₁ M₂ σ).toModulesGlueData.restrictFunctor_map_chartAdjunct i)
       (σ i) hZ
   have hiso : IsIso (openLift (U₁ ⊓ U₂).ι hZ) := by
-    rw [← eq_openLift _ hZ _ (Scheme.Hom.isoOpensRange_inv_comp _)]
+    rw [← eq_openLift _ hZ _ (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp _)]
     infer_instance
   refine Iso.ext (restrictFunctor_map_injective_of_isIso (openLift (U₁ ⊓ U₂).ι hZ) ?_)
   rw [← cancel_epi (restrictCompIso (openLift (U₁ ⊓ U₂).ι hZ) (U₁ ⊓ U₂).ι
@@ -158,7 +159,7 @@ over the overlap.**  This is
 turns the two restricted comparisons of the glued module with a third module into one global
 comparison. -/
 theorem exists_restrict_iso_of_middle_compat :
-    ∃ (K : S.Modules) (κ : ∀ i, Scheme.Modules.restrict K (opn U₁ U₂ i).ι ≅
+    ∃ (K : S.Modules) (κ : ∀ i, AlgebraicGeometry.Scheme.Modules.restrict K (opn U₁ U₂ i).ι ≅
         mdl U₁ U₂ M₁ M₂ i),
       restrictChartIso (opn U₁ U₂ ⟨false⟩).ι (κ ⟨false⟩) (mid U₁ U₂ ⟨false⟩)
             (mid_comp U₁ U₂ ⟨false⟩) ≪≫ σ ⟨false⟩ =
@@ -172,3 +173,4 @@ end TwoOpensGlue
 end AlgebraicGeometry
 
 end
+end Stacks

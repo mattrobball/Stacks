@@ -50,15 +50,17 @@ sections over the base-changed chart `Q ×_X Y`, so the morphism `𝒪_X ⟶ f_*
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
 
 variable (I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.obj X.property)).Submodule)
@@ -161,22 +163,22 @@ It is the image of `f^*ℐ ⟶ 𝒪_Y`
 (`AlgebraicGeometry.Space.pullbackIdealSubsheaf_eq_ker_cokernel`), whose source is
 quasi-coherent by Stacks 03GA. -/
 theorem isQuasicoherentOnSite_pullbackIdealSubsheaf
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
-    (pullbackIdealSubsheaf B S hS f hf I).toSheafOfModules.IsQuasicoherentOnSite := by
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) :
+    (SheafOfModules.IsQuasicoherentOnSite (pullbackIdealSubsheaf B S hS f hf I).toSheafOfModules) := by
   have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsClosedUnderKernels :=
     isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS Y.obj Y.property
   have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsClosedUnderCokernels :=
     isClosedUnderCokernels_quasicoherentSheaves B S hS Y.obj Y.property
-  have hsrc : ((SheafOfModules.pullback.{u} (smallBaseChangeSharp B S hS f hf)).obj
-      I.toSheafOfModules).IsQuasicoherentOnSite :=
+  have hsrc : (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pullback.{u} (smallBaseChangeSharp B S hS f hf)).obj
+      I.toSheafOfModules)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((modulePullbackChartIso B S hS f hf).app I.toSheafOfModules)
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f _ hI)
-  have hunit : (SheafOfModules.unit
-      (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
+  have hunit : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit
+      (smallEtaleRingSheaf B S hS Y.obj Y.property))) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
   rw [pullbackIdealSubsheaf_eq_ker_cokernel]
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (SheafOfModules.Submodule.kerIsoKernel _).symm
@@ -186,3 +188,4 @@ theorem isQuasicoherentOnSite_pullbackIdealSubsheaf
           (pullbackIdealToUnit B S hS f hf I) hsrc hunit))
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -100,7 +100,7 @@ theorem conjugateEquiv_etaleModuleInverseImageCompIso_hom :
         (etaleModuleInverseImageAdj.{u, r} Λ f)) (etaleModuleInverseImageAdj.{u, r} Λ (f ≫ g))
         (etaleModuleInverseImageCompIso.{u, r} Λ f g).hom =
       (smallEtalePushforwardComp' f g (f ≫ g) rfl (ModuleCat.{max (u + 1) r} Λ)).hom := by
-  have h := leftAdjointUniq_eq_conjugateEquiv_symm_id
+  have h := CategoryTheory.leftAdjointUniq_eq_conjugateEquiv_symm_id
     (((etaleModuleInverseImageAdj.{u, r} Λ g).comp
         (etaleModuleInverseImageAdj.{u, r} Λ f)).ofNatIsoRight
       (smallEtalePushforwardComp' f g (f ≫ g) rfl (ModuleCat.{max (u + 1) r} Λ)))

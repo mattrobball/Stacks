@@ -59,6 +59,7 @@ cancelling the monomorphism `AlgebraicGeometry.PresheafedSpace.ofRestrict`, usin
 * [Stacks Project, Tag 0AI2](https://stacks.math.columbia.edu/tag/0AI2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -67,8 +68,9 @@ open AlgebraicGeometry.LocallyTopologicallyRingedSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (T : Scheme.{u}) (V W : T.Opens)
+variable (T : AlgebraicGeometry.Scheme.{u}) (V W : T.Opens)
 
 /-- Pseudo-discretisation commutes with restriction to an open subset, at the level of presheafed
 spaces: the identity on the underlying space, and the identity on each ring of sections, the two
@@ -76,7 +78,7 @@ pseudo-discrete topologies agreeing by `AlgebraicGeometry.pseudoDiscreteWhiskerI
 noncomputable def schemeToLTRSRestrictPsIso :
     (schemeToLTRSObj V.toScheme).toPresheafedSpace
       ≅ ((schemeToLTRSObj T).restrict V).toPresheafedSpace :=
-  PresheafedSpace.isoOfComponents (Iso.refl _)
+  AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _)
     (pseudoDiscreteWhiskerIso V.inclusion' V.isOpenEmbedding' T.presheaf)
 
 /-- The comparison isomorphism carries the inclusion of the open subspace of the
@@ -91,13 +93,13 @@ theorem schemeToLTRSRestrictPsIso_hom_comp_ofRestrict :
 another. Both sides become the pseudo-discretisation of the inclusion `V.ι` after composing with
 the monomorphism `ofRestrict`, which is where `Scheme.homOfLE_ι` enters. -/
 theorem schemeToLTRSRestrictPsIso_hom_comp_resLE (h : V ≤ W) :
-    (schemeToLTRSRestrictPsIso T V).hom ≫ (schemeToLTRSObj T).toPresheafedSpace.resLE h
+    (schemeToLTRSRestrictPsIso T V).hom ≫ (PresheafedSpace.resLE (schemeToLTRSObj T).toPresheafedSpace h)
       = schemeToLTRSHom (T.homOfLE h) ≫ (schemeToLTRSRestrictPsIso T W).hom := by
   have hmono : Mono ((schemeToLTRSObj T).toPresheafedSpace.ofRestrict W.isOpenEmbedding) :=
-    PresheafedSpace.ofRestrict_mono (schemeToLTRSObj T).toPresheafedSpace W.inclusion'
+    AlgebraicGeometry.PresheafedSpace.ofRestrict_mono (schemeToLTRSObj T).toPresheafedSpace W.inclusion'
       W.isOpenEmbedding
   have e₁ : ((schemeToLTRSRestrictPsIso T V).hom
-        ≫ (schemeToLTRSObj T).toPresheafedSpace.resLE h)
+        ≫ (PresheafedSpace.resLE (schemeToLTRSObj T).toPresheafedSpace h))
           ≫ (schemeToLTRSObj T).toPresheafedSpace.ofRestrict W.isOpenEmbedding
       = schemeToLTRSHom V.ι :=
     (Category.assoc _ _ _).trans
@@ -112,7 +114,7 @@ theorem schemeToLTRSRestrictPsIso_hom_comp_resLE (h : V ≤ W) :
       ((congrArg (fun m => schemeToLTRSHom (T.homOfLE h) ≫ m)
           (schemeToLTRSRestrictPsIso_hom_comp_ofRestrict T W)).trans
         ((schemeToLTRSHom_comp (T.homOfLE h) W.ι).symm.trans
-          (congrArg schemeToLTRSHom (Scheme.homOfLE_ι T h))))
+          (congrArg schemeToLTRSHom (AlgebraicGeometry.Scheme.homOfLE_ι T h))))
   exact hmono.right_cancellation _ _ (e₁.trans e₂.symm)
 
 /-- Pseudo-discretisation commutes with restriction to an open subset, as an isomorphism of
@@ -123,12 +125,12 @@ noncomputable def schemeToLTRSRestrictIso :
     { toHom := (schemeToLTRSRestrictPsIso T V).hom
       isLocalHom x :=
         @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-          (PresheafedSpace.IsOpenImmersion.stalk_iso (schemeToLTRSRestrictPsIso T V).hom x) }
+          (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso (schemeToLTRSRestrictPsIso T V).hom x) }
   inv :=
     { toHom := (schemeToLTRSRestrictPsIso T V).inv
       isLocalHom x :=
         @TopCommRingCat.isLocalHom_val_of_isIso _ _ _
-          (PresheafedSpace.IsOpenImmersion.stalk_iso (schemeToLTRSRestrictPsIso T V).inv x) }
+          (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.stalk_iso (schemeToLTRSRestrictPsIso T V).inv x) }
   hom_inv_id := Hom.ext' (schemeToLTRSRestrictPsIso T V).hom_inv_id
   inv_hom_id := Hom.ext' (schemeToLTRSRestrictPsIso T V).inv_hom_id
 
@@ -197,7 +199,7 @@ Nothing is asked of `Y` beyond being an object of `LTRS`, so it applies to a for
 EGA and to one in the sense of McQuillan alike. The agreement hypothesis is stated on the
 overlaps `V i ⊓ V j`, which is the fibre product `V i ×_T V j` by
 `AlgebraicGeometry.isPullback_opens_inf`. -/
-theorem existsUnique_ltrsHom_of_openCover_scheme {T : Scheme.{u}} {Y : LTRS.{u}} {ι : Type*}
+theorem existsUnique_ltrsHom_of_openCover_scheme {T : AlgebraicGeometry.Scheme.{u}} {Y : LTRS.{u}} {ι : Type*}
     (V : ι → T.Opens) (hV : iSup V = ⊤)
     (g : ∀ i, schemeToLTRS.obj (V i).toScheme ⟶ Y)
     (hg : ∀ i j, schemeToLTRS.map (T.homOfLE (inf_le_left : V i ⊓ V j ≤ V i)) ≫ g i
@@ -230,7 +232,7 @@ theorem existsUnique_ltrsHom_of_openCover_scheme {T : Scheme.{u}} {Y : LTRS.{u}}
 
 /-- **The gluing clause for a Zariski open covering**, for a formal scheme: the morphisms of
 formal schemes out of a scheme are the morphisms of `LTRS` out of its pseudo-discretisation. -/
-theorem existsUnique_hom_of_openCover_scheme {T : Scheme.{u}} {𝔛 : FormalScheme.{u}} {ι : Type*}
+theorem existsUnique_hom_of_openCover_scheme {T : AlgebraicGeometry.Scheme.{u}} {𝔛 : FormalScheme.{u}} {ι : Type*}
     (V : ι → T.Opens) (hV : iSup V = ⊤)
     (g : ∀ i, schemeToFormalScheme.obj (V i).toScheme ⟶ 𝔛)
     (hg : ∀ i j, schemeToFormalScheme.map (T.homOfLE (inf_le_left : V i ⊓ V j ≤ V i)) ≫ g i
@@ -252,15 +254,16 @@ amalgamation.
 Matching for this presieve is compatibility on every common refinement, and the pairwise overlap
 `V i ⊓ V j` is the fibre product `V i ×_T V j` by `AlgebraicGeometry.isPullback_opens_inf`, so the
 hypothesis of `AlgebraicGeometry.existsUnique_hom_of_openCover_scheme` is an instance of it. -/
-theorem isSheafFor_opensCover_formalSchemePoints {T : Scheme.{u}} (X : FormalScheme.{u})
+theorem isSheafFor_opensCover_formalSchemePoints {T : AlgebraicGeometry.Scheme.{u}} (X : FormalScheme.{u})
     {ι : Type*} (V : ι → T.Opens) (hV : iSup V = ⊤) :
     Presieve.IsSheafFor (formalSchemePoints X)
       (Presieve.ofArrows (fun i => (V i).toScheme) (fun i => (V i).ι)) :=
   (Presieve.isSheafFor_arrows_iff _ _).mpr fun x hx =>
     existsUnique_hom_of_openCover_scheme V hV x fun i j =>
       hx i j (V i ⊓ V j).toScheme (T.homOfLE inf_le_left) (T.homOfLE inf_le_right)
-        (isPullback_opens_inf (V i) (V j)).w
+        (AlgebraicGeometry.isPullback_opens_inf (V i) (V j)).w
 
 end AlgebraicGeometry
 
 end
+end Stacks

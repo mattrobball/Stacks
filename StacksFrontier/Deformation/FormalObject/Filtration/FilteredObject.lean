@@ -40,13 +40,14 @@ categorical fibre of the projection from formal objects.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Formal objects for a different filtration -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uF vF
 
 
@@ -636,3 +637,4 @@ lemma toIdealPsi_lift {F : Type uF} [Category.{vF} F]
 end
 
 end Deformation
+end Stacks

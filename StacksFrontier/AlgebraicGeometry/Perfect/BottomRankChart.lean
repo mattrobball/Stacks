@@ -24,9 +24,10 @@ degrees `[a, b]`. On such a chart the bottom cohomology of the derived pullback 
 `Spec S ⟶ Spec R` is the kernel of the base change of the bottom differential of `P`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -294,7 +295,7 @@ def homologyTildeIso {S : CommRingCat.{u}} (K : CochainComplex (ModuleCat.{u} S)
     (DerivedCategory.homologyFunctor (Spec S).Modules i).obj
         ((tilde.functor S).mapDerivedCategory.obj (DerivedCategory.Q.obj K)) ≅
       (tilde.functor S).obj (K.homology i) :=
-  ((tilde.functor S).mapDerivedCategoryHomologyFunctorIso i).app (DerivedCategory.Q.obj K) ≪≫
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (tilde.functor S) i)).app (DerivedCategory.Q.obj K) ≪≫
     (tilde.functor S).mapIso ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} S) i).app K)
 
 /-- The bottom cohomology of a complex of modules concentrated in degrees `≥ a` is the kernel of
@@ -640,3 +641,4 @@ end Chart
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

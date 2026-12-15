@@ -117,41 +117,41 @@ namespace Stacks.Adequate
 /-- The clause `Stacks.Adequate.BigSite.chosen` as a standalone predicate: the topology `J` on
 the slice at `S` of the schemes below `κ` is the one of the accepted big-site construction for
 the topology `τ`. -/
-public abbrev IsChosenTopology (τ : CoveringTopology) (κ : Cardinal.{u}) (S : Scheme.{u})
-    (hS : schemeSizeBelow κ S)
-    (J : GrothendieckTopology (Over (⟨S, hS⟩ : SchemeBelow κ))) : Prop :=
-  (τ = .zariski ∧ ∃ B : BigZariskiSite.{u},
+public abbrev IsChosenTopology (τ : AlgebraicGeometry.CoveringTopology) (κ : Cardinal.{u}) (S : Scheme.{u})
+    (hS : AlgebraicGeometry.schemeSizeBelow κ S)
+    (J : GrothendieckTopology (Over (⟨S, hS⟩ : AlgebraicGeometry.SchemeBelow κ))) : Prop :=
+  (τ = .zariski ∧ ∃ B : AlgebraicGeometry.BigZariskiSite.{u},
     ∃ hS' : B.Contains S, ∃ _e : B.schemeCardinal = κ,
-      HEq J (BigZariskiOver.topology B S hS')) ∨
-  (τ = .etale ∧ ∃ B : BigEtaleSite.{u},
+      HEq J (AlgebraicGeometry.BigZariskiOver.topology B S hS')) ∨
+  (τ = .etale ∧ ∃ B : AlgebraicGeometry.BigEtaleSite.{u},
     ∃ hS' : B.Contains S, ∃ _e : B.cutoff = κ,
-      HEq J (BigEtaleOver.topology B S hS')) ∨
-  (τ = .fppf ∧ ∃ B : BigFppfSite.{u},
+      HEq J (AlgebraicGeometry.BigEtaleOver.topology B S hS')) ∨
+  (τ = .fppf ∧ ∃ B : AlgebraicGeometry.BigFppfSite.{u},
     ∃ hS' : B.Contains S, ∃ _e : B.cutoff = κ,
-      HEq J (BigFppfOver.topology B S hS')) ∨
-  (τ = .smooth ∧ ∃ B : BigSmoothSite.{u},
-    ∃ hS' : S.size < B.cutoff, ∃ _e : B.cutoff = κ,
-      HEq J (BigSmoothOver.topology B S hS')) ∨
-  (τ = .syntomic ∧ ∃ B : BigSyntomicSite.{u},
+      HEq J (AlgebraicGeometry.BigFppfOver.topology B S hS')) ∨
+  (τ = .smooth ∧ ∃ B : AlgebraicGeometry.BigSmoothSite.{u},
+    ∃ hS' : (AlgebraicGeometry.Scheme.size S) < B.cutoff, ∃ _e : B.cutoff = κ,
+      HEq J (AlgebraicGeometry.BigSmoothOver.topology B S hS')) ∨
+  (τ = .syntomic ∧ ∃ B : AlgebraicGeometry.BigSyntomicSite.{u},
     ∃ hS' : B.Contains S, ∃ _e : B.cutoff = κ,
-      HEq J (BigSyntomicOver.topology B S hS'))
+      HEq J (AlgebraicGeometry.BigSyntomicOver.topology B S hS'))
 
 /-- The `chosen` clause of a chosen big site is `Stacks.Adequate.IsChosenTopology`. -/
-public theorem isChosenTopology_chosen {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem isChosenTopology_chosen {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : IsChosenTopology τ B.cutoff S B.base_mem B.topology := B.chosen
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
-  (A : CommRingCat.{u}) (f : Spec A ⟶ S) (hA : schemeSizeBelow B.cutoff (Spec A))
-  (topA : GrothendieckTopology (Over (⟨Spec A, hA⟩ : SchemeBelow B.cutoff)))
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+  (A : CommRingCat.{u}) (f : Spec A ⟶ S) (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+  (topA : GrothendieckTopology (Over (⟨Spec A, hA⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
   (hshA : Presheaf.IsSheaf topA
     (Stacks.Sites.structurePresheaf (Spec A)
-      (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff)))))
+      (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)))))
   (hchA : IsChosenTopology τ B.cutoff (Spec A) hA topA)
 
 /-- The structure morphism of an affine scheme of the site over `S`, as a morphism of the
 underlying category of schemes of the site. -/
 public noncomputable abbrev affineBaseHom :
-    (⟨Spec A, hA⟩ : SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩ :=
+    (⟨Spec A, hA⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⟶ ⟨S, B.base_mem⟩ :=
   ObjectProperty.homMk f
 
 /-- A chosen big site over `S`, localized at an affine scheme `Spec A` of the site, as a chosen
@@ -223,12 +223,12 @@ site by the topology of the site. It is proved as
 `Stacks.Adequate.affineModuleExtensionSheaf`; it remains named because the three clauses are
 discharged separately. -/
 public abbrev AffineModuleExtensionSheaf : Prop :=
-  ∀ {τ' : CoveringTopology} {A' : CommRingCat.{u}} (B' : BigSite τ' (Spec A'))
+  ∀ {τ' : AlgebraicGeometry.CoveringTopology} {A' : CommRingCat.{u}} (B' : BigSite τ' (Spec A'))
     (M : ModuleCat.{max u m} A'),
     Presheaf.IsSheaf (affineSubsiteTopology B')
       ((AdequateFunctor.moduleExtensionFunctorOn
         (AdequateFunctor.siteAlgebraInclusion (A' : Type u)
-          (schemeSizeBelow B'.cutoff))).obj M).presheaf
+          (AlgebraicGeometry.schemeSizeBelow B'.cutoff))).obj M).presheaf
 
 /-- The clause of `Stacks.Adequate.AffineAdequateSheafTopology` at one affine of the site,
 given the localized site at that affine and the two properties of `affineBaseChange`. -/
@@ -237,12 +237,12 @@ public theorem exists_affineSubsiteTopology
     (hco : (affineBaseChange B A f hA topA hshA hchA).IsCocontinuous topA B.topology)
     (hM : AffineModuleExtensionSheaf.{u, m}) :
     ∃ J : GrothendieckTopology
-      (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ,
+      (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ,
       (affineSpecOver B A f).IsCocontinuous J B.topology ∧
       (affineSpecOver B A f).IsContinuous J B.topology ∧
       ∀ M : ModuleCat.{max u m} A,
         Presheaf.IsSheaf J ((AdequateFunctor.moduleExtensionFunctorOn
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).obj M).presheaf :=
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).obj M).presheaf :=
   ⟨affineSubsiteTopology (atAffine B A hA topA hshA hchA),
     affineSpecOver_isCocontinuous B A f hA topA hshA hchA hco,
     affineSpecOver_isContinuous B A f hA topA hshA hchA hcont,
@@ -251,10 +251,10 @@ public theorem exists_affineSubsiteTopology
 /-- Post-composition with a morphism of a big site is continuous and cocontinuous for the two
 localizations of the topology of the site: the topology of a localized big site is the
 localization of the topology of the site. -/
-private theorem overMap_continuity {τ' : CoveringTopology} (C : AlgebraicGeometry.BigSite.{u} τ')
-    {S' : Scheme.{u}} (hS' : S'.size < AlgebraicGeometry.cutoff τ' C)
-    {T : Scheme.{u}} (hT : T.size < AlgebraicGeometry.cutoff τ' C)
-    (g : (⟨T, hT⟩ : SchemeBelow (AlgebraicGeometry.cutoff τ' C)) ⟶ ⟨S', hS'⟩) :
+private theorem overMap_continuity {τ' : AlgebraicGeometry.CoveringTopology} (C : AlgebraicGeometry.BigSite.{u} τ')
+    {S' : Scheme.{u}} (hS' : (AlgebraicGeometry.Scheme.size S') < AlgebraicGeometry.cutoff τ' C)
+    {T : Scheme.{u}} (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ' C)
+    (g : (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow (AlgebraicGeometry.cutoff τ' C)) ⟶ ⟨S', hS'⟩) :
     (Over.map g).IsContinuous (AlgebraicGeometry.overTopology τ' C T hT)
         (AlgebraicGeometry.overTopology τ' C S' hS') ∧
       (Over.map g).IsCocontinuous (AlgebraicGeometry.overTopology τ' C T hT)
@@ -265,15 +265,15 @@ private theorem overMap_continuity {τ' : CoveringTopology} (C : AlgebraicGeomet
 /-- The clause of `Stacks.Adequate.AffineAdequateSheafTopology` for a big site whose topology is
 the localization `AlgebraicGeometry.overTopology` of the topology of a big site `C`, given that
 the same holds at every affine of the site. -/
-private theorem affineAdequateSheafTopology_overTopology {τ' : CoveringTopology}
+private theorem affineAdequateSheafTopology_overTopology {τ' : AlgebraicGeometry.CoveringTopology}
     (C : AlgebraicGeometry.BigSite.{u} τ') {S' : Scheme.{u}}
-    (hS' : S'.size < AlgebraicGeometry.cutoff τ' C)
+    (hS' : (AlgebraicGeometry.Scheme.size S') < AlgebraicGeometry.cutoff τ' C)
     (hsh : Presheaf.IsSheaf (AlgebraicGeometry.overTopology τ' C S' hS')
       (Stacks.Sites.structurePresheaf S'
-        (Over.post (ObjectProperty.ι (schemeSizeBelow (AlgebraicGeometry.cutoff τ' C))))))
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow (AlgebraicGeometry.cutoff τ' C))))))
     (hch : IsChosenTopology τ' (AlgebraicGeometry.cutoff τ' C) S' hS'
       (AlgebraicGeometry.overTopology τ' C S' hS'))
-    (hchA : ∀ (A : CommRingCat.{u}) (hA : schemeSizeBelow (AlgebraicGeometry.cutoff τ' C)
+    (hchA : ∀ (A : CommRingCat.{u}) (hA : AlgebraicGeometry.schemeSizeBelow (AlgebraicGeometry.cutoff τ' C)
       (Spec A)), IsChosenTopology τ' (AlgebraicGeometry.cutoff τ' C) (Spec A) hA
         (AlgebraicGeometry.overTopology τ' C (Spec A) hA))
     (hM : AffineModuleExtensionSheaf.{u, m}) :
@@ -294,7 +294,7 @@ extensions is `Stacks.Adequate.affineModuleExtensionSheaf`, so the two together 
 predicate outright, which is `Stacks.Adequate.affineAdequateSheafTopology` of
 `StacksFrontier/AlgebraicGeometry/Adequate/AdequateModules/AffineSheafTopology.lean`. -/
 public theorem affineAdequateSheafTopology_of_moduleExtensionSheaf
-    {τ' : CoveringTopology} {S' : Scheme.{u}} (B' : BigSite τ' S')
+    {τ' : AlgebraicGeometry.CoveringTopology} {S' : Scheme.{u}} (B' : BigSite τ' S')
     (hM : AffineModuleExtensionSheaf.{u, m}) :
     AffineAdequateSheafTopology.{u, m} B' := by
   obtain ⟨cut, base_mem, top, hsh, chosen⟩ := B'
@@ -341,15 +341,15 @@ lives in a file importing this one. The attribute sits here rather than on
 assumption and which the proof of this one calls. -/
 @[stacks 06VP]
 public theorem isAdequate_sheafification'
-    {τ' : CoveringTopology} {S' : Scheme.{u}} (B' : BigSite τ' S')
+    {τ' : AlgebraicGeometry.CoveringTopology} {S' : Scheme.{u}} (B' : BigSite τ' S')
     (F : PresheafOfModules.{max u m} B'.structureSheaf.obj)
     (G : SheafOfModules.{max u m} B'.structureSheaf) (η : F ⟶ G.val)
     (hinj : PresheafOfModules.IsLocallyInjective B'.topology η)
     (hsurj : PresheafOfModules.IsLocallySurjective B'.topology η)
     (hF : ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S'),
-      schemeSizeBelow B'.cutoff (Spec A) →
+      AlgebraicGeometry.schemeSizeBelow B'.cutoff (Spec A) →
         AdequateFunctor.IsAdequate
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B'.cutoff))
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B'.cutoff))
           (presheafAffineSectionFunctor B' F A f)) :
     IsAdequate B' G :=
   isAdequate_sheafification B'

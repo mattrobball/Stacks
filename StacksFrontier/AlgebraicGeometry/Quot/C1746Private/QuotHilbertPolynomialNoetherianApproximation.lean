@@ -40,17 +40,19 @@ case of a Noetherian affine base, by Noetherian approximation: `W` is the limit 
 * [Stacks Project, Tag 08IT](https://stacks.math.columbia.edu/tag/08IT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.QuotSituation.isInvertible_projectiveTwist
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace
 
@@ -64,7 +66,7 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBa
 of finite presentation. -/
 private theorem isFinitePresentation_representedZariskiModule (U : BigFppfOver B integerBase ℤS)
     (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) (hFfp : SheafOfModules.IsFinitePresentationOnSite F) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFfp : SheafOfModules.IsFinitePresentationOnSite F) :
     (representedZariskiModule B integerBase ℤS U F).IsFinitePresentation :=
   Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
     (restrictToChartSchemeIdEtaleChartIso B integerBase ℤS U F)
@@ -76,24 +78,24 @@ quasi-coherent module `N` on `U'` is the pullback along `g` of the module on `h_
 to `N`. -/
 private def isoModulePullbackOfZariski {U U' : BigFppfOver B integerBase ℤS}
     (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) (g : (𝒯).obj U ⟶ (𝒯).obj U') (N : ((𝒯).obj U').Modules)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (g : (𝒯).obj U ⟶ (𝒯).obj U') (N : ((𝒯).obj U').Modules)
     (hN : N.IsQuasicoherent)
-    (eN : representedZariskiModule B integerBase ℤS U F ≅ (Scheme.Modules.pullback g).obj N) :
+    (eN : representedZariskiModule B integerBase ℤS U F ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).obj N) :
     F ≅ (modulePullback B integerBase ℤS (schemeSpaceMap (CurveFamily.homOfScheme g))).obj
       ((associatedSpaceModule U').obj N) :=
   let gs : U ⟶ U' := CurveFamily.homOfScheme g
   let F' : Modules.{u, u} B integerBase ℤS (schemeSpace U').obj (schemeSpace U').property :=
     (associatedSpaceModule U').obj N
-  have hF' : F'.IsQuasicoherentOnSite :=
+  have hF' : (SheafOfModules.IsQuasicoherentOnSite F') :=
     ((representedQuasicoherentSchemeEquivalence B integerBase ℤS U').functor.obj
       ⟨N, hN⟩).property
   let e₁ : F ≅ (associatedSpaceModule U).obj (representedZariskiModule B integerBase ℤS U F) :=
     (associatedSpaceModuleReadingIso U F hF).symm
-  let e₃ : (Scheme.Modules.pullback g).obj N ≅
-      (Scheme.Modules.pullback g).obj (representedZariskiModule B integerBase ℤS U' F') :=
-    (Scheme.Modules.pullback g).mapIso (@asIso _ _ _ _ ((zariskiAdjunction B U').unit.app N)
+  let e₃ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj N ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback g).obj (representedZariskiModule B integerBase ℤS U' F') :=
+    (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso (@asIso _ _ _ _ ((zariskiAdjunction B U').unit.app N)
       (isIso_zariskiAdjunction_unit_app U' N hN))
-  let e₄ : (Scheme.Modules.pullback g).obj (representedZariskiModule B integerBase ℤS U' F') ≅
+  let e₄ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj (representedZariskiModule B integerBase ℤS U' F') ≅
       representedZariskiModule B integerBase ℤS U
         ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS gs)).obj F') :=
     representedZariskiModulePullbackIso B integerBase ℤS gs
@@ -116,34 +118,34 @@ presentation over `W`. -/
 private theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_stageModel
     (hN : ∀ (W U : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U ⟶ W)
       (i : U ⟶ projectiveSite B n W),
-      IsAffine ((𝒯).obj W) → _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj W) →
+      AlgebraicGeometry.IsAffine ((𝒯).obj W) → _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj W) →
       _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i) →
       i ≫ projectiveSiteStructure B n W = q →
       ∀ (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
         (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-        (hF : F.IsQuasicoherentOnSite),
+        (hF : (SheafOfModules.IsQuasicoherentOnSite F)),
       SheafOfModules.IsFiniteTypeOnSite F →
       ∀ (P : ℤ → ℤ) (p : Polynomial ℚ), (∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) →
         (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
           ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot (projectiveTwist i) P))
     {W U Wk : BigFppfOver B integerBase ℤS} {n : ℕ} {q : U ⟶ W} (i : U ⟶ projectiveSite B n W)
-    (w : W ⟶ Wk) (hWk : IsAffine ((𝒯).obj Wk))
+    (w : W ⟶ Wk) (hWk : AlgebraicGeometry.IsAffine ((𝒯).obj Wk))
     (hWkn : _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj Wk))
     (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     {F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property}
-    (hF : F.IsQuasicoherentOnSite) (P : ℤ → ℤ) (p : Polynomial ℚ)
-    (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) {Xk : Scheme.{u}} (fk : Xk ⟶ (𝒯).obj Wk)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (P : ℤ → ℤ) (p : Polynomial ℚ)
+    (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) {Xk : AlgebraicGeometry.Scheme.{u}} (fk : Xk ⟶ (𝒯).obj Wk)
     (g : (𝒯).obj U ⟶ Xk) (jk : Xk ⟶ projectiveSpaceOver n ((𝒯).obj Wk)) (Nk : Xk.Modules)
     (hfk : FinitePresentation fk) (hpb : IsPullback g ((𝒯).map q) fk ((𝒯).map w))
     (hjk : jk ≫ (projectiveSpaceOver n ((𝒯).obj Wk) ↘ (𝒯).obj Wk) = fk)
     (hgj : g ≫ jk = ((𝒯).map i : (𝒯).obj U ⟶ projectiveSpaceOver n ((𝒯).obj W)) ≫
       projectiveSpaceOverMap n ((𝒯).map w))
     (himm : _root_.AlgebraicGeometry.IsImmersion jk) (hNk : Nk.IsFinitePresentation)
-    (eN : representedZariskiModule B integerBase ℤS U F ≅ (Scheme.Modules.pullback g).obj Nk) :
+    (eN : representedZariskiModule B integerBase ℤS U F ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).obj Nk) :
     (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
       ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot (projectiveTwist i) P) := by
-  have : QuasiCompact fk := hfk.2.1
-  have : LocallyOfFinitePresentation fk := hfk.1
+  have : AlgebraicGeometry.QuasiCompact fk := hfk.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fk := hfk.1
   have hXk : B.Contains Xk :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fk Wk.left.property
   let Uk : BigFppfOver B integerBase ℤS := CurveFamily.ofScheme Xk hXk
@@ -166,7 +168,7 @@ private theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_o
       Nk hNk
   let Fk : Modules.{u, u} B integerBase ℤS (schemeSpace Uk).obj (schemeSpace Uk).property :=
     (associatedSpaceModule Uk).obj Nk
-  have hFk : Fk.IsQuasicoherentOnSite :=
+  have hFk : (SheafOfModules.IsQuasicoherentOnSite Fk) :=
     ((representedQuasicoherentSchemeEquivalence B integerBase ℤS Uk).functor.obj
       ⟨Nk, hNkqc⟩).property
   have hFkft : SheafOfModules.IsFiniteTypeOnSite Fk :=
@@ -198,22 +200,22 @@ finite presentation over `W`. -/
 theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_noetherian
     (hN : ∀ (W U : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U ⟶ W)
       (i : U ⟶ projectiveSite B n W),
-      IsAffine ((𝒯).obj W) → _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj W) →
+      AlgebraicGeometry.IsAffine ((𝒯).obj W) → _root_.AlgebraicGeometry.IsNoetherian ((𝒯).obj W) →
       _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i) →
       i ≫ projectiveSiteStructure B n W = q →
       ∀ (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
         (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-        (hF : F.IsQuasicoherentOnSite),
+        (hF : (SheafOfModules.IsQuasicoherentOnSite F)),
       SheafOfModules.IsFiniteTypeOnSite F →
       ∀ (P : ℤ → ℤ) (p : Polynomial ℚ), (∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) →
         (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
           ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot (projectiveTwist i) P))
     (W U : BigFppfOver B integerBase ℤS) (n : ℕ) (q : U ⟶ W) (i : U ⟶ projectiveSite B n W)
-    (hW : IsAffine ((𝒯).obj W)) (hi : _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i))
+    (hW : AlgebraicGeometry.IsAffine ((𝒯).obj W)) (hi : _root_.AlgebraicGeometry.IsImmersion ((𝒯).map i))
     (hiq : i ≫ projectiveSiteStructure B n W = q)
     (hq : IsFinitePresentation B integerBase ℤS (schemeSpaceMap q).hom)
     (F : Modules.{u, u} B integerBase ℤS (schemeSpace U).obj (schemeSpace U).property)
-    (hF : F.IsQuasicoherentOnSite) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (P : ℤ → ℤ) (p : Polynomial ℚ) (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
     (schemeQuotSituation q hq F hF).IsRepresentedSeparatedFinitePresentation W (𝟙 _)
       ((schemeQuotSituation q hq F hF).hilbertPolynomialQuot (projectiveTwist i) P) := by
@@ -223,7 +225,7 @@ theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_noethe
   let D := Dg ⋙ BigAffineFppf.toScheme B integerBase ℤS
   let c := (BigAffineFppf.toScheme B integerBase ℤS).mapCone (affineSiteStageCone B ℤS W)
   have hc : IsLimit c := isLimit_affineSiteStageCone B ℤS W
-  have hDa : ∀ k, IsAffine (D.obj k) := fun k =>
+  have hDa : ∀ k, AlgebraicGeometry.IsAffine (D.obj k) := fun k =>
     BigAffineFppf.isAffine_toScheme_obj B integerBase ℤS (Dg.obj k)
   have : ∀ k, CompactSpace (D.obj k) := fun _ => inferInstance
   have : ∀ k, QuasiSeparatedSpace (D.obj k) := fun _ => inferInstance
@@ -249,3 +251,4 @@ theorem isRepresentedSeparatedFinitePresentation_hilbertPolynomialQuot_of_noethe
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

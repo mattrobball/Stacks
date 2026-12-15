@@ -38,11 +38,13 @@ instance, which makes the target of the rewrite ill-typed at `instances` transpa
 variables, there is nothing for the transparency to get wrong.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -60,12 +62,12 @@ right adjoint of the first adjunction through an isomorphism prepends the invers
 isomorphism to the canonical comparison with any second right adjoint of the same functor. -/
 theorem rightAdjointUniq_ofNatIsoRight_left {F : C ⥤ D} {G G' G'' : D ⥤ C}
     (adj : F ⊣ G) (e : G ≅ G') (adj₂ : F ⊣ G'') :
-    rightAdjointUniq (adj.ofNatIsoRight e) adj₂ = e.symm ≪≫ rightAdjointUniq adj adj₂ := by
+    Adjunction.rightAdjointUniq (adj.ofNatIsoRight e) adj₂ = e.symm ≪≫ Adjunction.rightAdjointUniq adj adj₂ := by
   refine (Iso.ext (NatTrans.ext (funext fun X => ?_))).symm
   refine (adj₂.homEquiv _ X).symm.injective ?_
-  rw [homEquiv_symm_rightAdjointUniq_hom_app]
+  rw [Adjunction.homEquiv_symm_rightAdjointUniq_hom_app]
   rw [Iso.trans_hom, NatTrans.comp_app, Iso.symm_hom, adj₂.homEquiv_naturality_left_symm,
-    homEquiv_symm_rightAdjointUniq_hom_app]
+    Adjunction.homEquiv_symm_rightAdjointUniq_hom_app]
   simp
 
 /-- **The three identities applied in sequence.**  Let `adj : F ⊣ G` and `adj' : F' ⊣ G'` be
@@ -82,8 +84,8 @@ theorem rightAdjointUniq_comp_ofNatIsoRight_symm_ofNatIsoLeft_eq {F : C ⥤ D} {
     {F' : D ⥤ E} {G' G'' : E ⥤ D} {L : C ⥤ E} {R : E ⥤ C}
     (adj : F ⊣ G) (adj' : F' ⊣ G') (e : G'' ≅ G') (c : F ⋙ F' ≅ L) (adjL : L ⊣ R)
     (ρ : G' ⋙ G ≅ R)
-    (hρ : rightAdjointUniq ((adj.comp adj').ofNatIsoLeft c) adjL = ρ) :
-    rightAdjointUniq ((adj.comp (adj'.ofNatIsoRight e.symm)).ofNatIsoLeft c) adjL =
+    (hρ : Adjunction.rightAdjointUniq ((adj.comp adj').ofNatIsoLeft c) adjL = ρ) :
+    Adjunction.rightAdjointUniq ((adj.comp (adj'.ofNatIsoRight e.symm)).ofNatIsoLeft c) adjL =
       Functor.isoWhiskerRight e G ≪≫ ρ := by
   have hc : adj.comp (adj'.ofNatIsoRight e.symm) =
       (adj.comp adj').ofNatIsoRight (Functor.isoWhiskerRight e.symm G) :=
@@ -95,3 +97,4 @@ theorem rightAdjointUniq_comp_ofNatIsoRight_symm_ofNatIsoLeft_eq {F : C ⥤ D} {
 end CategoryTheory.Adjunction
 
 end
+end Stacks

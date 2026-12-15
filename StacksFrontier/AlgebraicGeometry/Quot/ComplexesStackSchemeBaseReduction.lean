@@ -62,15 +62,17 @@ sieve-indexed form follows from it by `CategoryTheory.Functor.isStack_of_isStack
 * [Stacks Project, Tag 045C](https://stacks.math.columbia.edu/tag/045C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] complexesCategory
 
@@ -112,19 +114,19 @@ Choose a surjective étale atlas `B' ⟶ B` by a scheme (Stacks 025Y). The 1-mor
 `Complexes_{X'/B'} ⟶ Complexes_{X/B}` (Stacks 0302, 045C), and `Complexes_{X'/B'}` is algebraic by
 `hscheme`. -/
 theorem isAlgebraicStack_of_isAlgebraicStack_schemeBase
-    (h0DLF : ∀ D : ComplexesSituation B S hS, (complexesFunctor D).IsFiberedInGroupoids)
+    (h0DLF : ∀ D : ComplexesSituation B S hS, (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)))
     (h0DLG : ∀ D : ComplexesSituation B S hS, Stack.HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF D)))
+      (CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF D)))
     (h0DLH : ∀ D : ComplexesSituation B S hS,
-      (complexesFunctor D).IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS))
+      (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (complexesFunctor D) (BigFppfOver.topology B S hS)))
     (h0DLI : ∀ (D : ComplexesSituation B S hS) {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D.Y),
       ∃ (q : complexesBasedCategory D ⟶ baseBasedCategory D.Y)
         (t : complexesBasedCategory (D.baseChange g) ⟶ complexesBasedCategory D)
         (q' : complexesBasedCategory (D.baseChange g) ⟶ baseBasedCategory Y')
         (e : t ≫ q ≅ q' ≫ baseBasedMap g),
-        Nonempty (Bicategory.IsTwoFibreProduct
+        Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨complexesBasedCategory (D.baseChange g), t, q', e⟩ :
-            @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+            @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
               _ _ _ q (baseBasedMap g))))
     (hscheme : ∀ D : ComplexesSituation B S hS,
       (∃ T : BigFppfOver B S hS, Nonempty (D.Y ≅ (schemeSpaceFunctor B S hS).obj T)) →
@@ -140,17 +142,17 @@ theorem isAlgebraicStack_of_isAlgebraicStack_schemeBase
     (Space.isEtale_iff_presheaf_of_yoneda B S hS a).2 hetalep
   -- the square of Remark 0DLI, read in the 2-category of categories fibred in groupoids
   obtain ⟨q, t, q', e, ⟨hR⟩⟩ := h0DLI D g
-  let 𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF D)
-  let 𝒳' : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (complexesBasedCategory (D.baseChange g)) (h0DLF (D.baseChange g))
+  let 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory D) (h0DLF D)
+  let 𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (complexesBasedCategory (D.baseChange g)) (h0DLF (D.baseChange g))
   let qC : 𝒳 ⟶ baseFibredCategory D.Y := Bicategory.InducedBicategory.mkHom q
-  let P : Bicategory.TwoCommSq qC (baseFibredMap D.Y g) :=
+  let P : CategoryTheory.Bicategory.TwoCommSq qC (baseFibredMap D.Y g) :=
     { pt := 𝒳'
       fst := Bicategory.InducedBicategory.mkHom t
       snd := Bicategory.InducedBicategory.mkHom q'
       iso := Bicategory.InducedBicategory.isoMk e }
-  have hP : Bicategory.IsTwoFibreProduct P := Bicategory.isTwoFibreProduct_of_underlying hR
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P := CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying hR
   -- `𝒮_{B'} ⟶ 𝒮_B` is representable, surjective and étale
   have hf : Stack.IsRepresentableByAlgebraicSpaces B S hS (baseFibredMap D.Y g).hom :=
     isRepresentableByAlgebraicSpaces_baseBasedMap_schemeSpace g
@@ -168,8 +170,9 @@ theorem isAlgebraicStack_of_isAlgebraicStack_schemeBase
   exact Stack.isAlgebraicStack_of_etaleSurjectiveCoverLargeHoms.{u, u + 1, u, z} B S hS
     (𝒲 := 𝒳') (𝒴 := 𝒳) P.fst
     (hscheme (D.baseChange g) ⟨T, ⟨Iso.refl _⟩⟩)
-    (Functor.isStack_of_isStackInGroupoids (h0DLH D)) (h0DLG D) hrep (hbc _ hgsurj) (hbc _ hgetale)
+    (CategoryTheory.Functor.isStack_of_isStackInGroupoids (h0DLH D)) (h0DLG D) hrep (hbc _ hgsurj) (hbc _ hgetale)
 
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

@@ -25,11 +25,13 @@ the injectives being enough to see both its kernel and its cokernel.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 universe w v u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughInjectives C]
 
@@ -58,6 +60,7 @@ theorem isIso_of_bijective_precomp_injective {A B : C} (g : A ⟶ B)
 end CategoryTheory.Abelian
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C] [EnoughInjectives C]
 
@@ -73,13 +76,13 @@ is bijective on morphisms into every injective object, so each `H^q(φ)` is an i
 theorem isIso_of_bijective_precomp_singleFunctor_injective {X Y : DerivedCategory C}
     (φ : X ⟶ Y)
     (h : ∀ (E : C) [Injective E] (q : ℤ),
-      Function.Bijective (fun a : Y ⟶ (singleFunctor C q).obj E => φ ≫ a)) :
+      Function.Bijective (fun a : Y ⟶ (DerivedCategory.singleFunctor C q).obj E => φ ≫ a)) :
     IsIso φ := by
-  rw [isIso_iff]
+  rw [DerivedCategory.isIso_iff]
   intro q
-  refine Abelian.isIso_of_bijective_precomp_injective _ fun E _ => ?_
-  have key : (fun a : (homologyFunctor C q).obj Y ⟶ E => (homologyFunctor C q).map φ ≫ a) =
-      homologyToSingleAddEquiv X E q ∘ (fun a : Y ⟶ (singleFunctor C q).obj E => φ ≫ a) ∘
+  refine CategoryTheory.Abelian.isIso_of_bijective_precomp_injective _ fun E _ => ?_
+  have key : (fun a : (DerivedCategory.homologyFunctor C q).obj Y ⟶ E => (DerivedCategory.homologyFunctor C q).map φ ≫ a) =
+      homologyToSingleAddEquiv X E q ∘ (fun a : Y ⟶ (DerivedCategory.singleFunctor C q).obj E => φ ≫ a) ∘
         (homologyToSingleAddEquiv Y E q).symm := by
     funext a
     simp only [Function.comp_apply]
@@ -89,3 +92,4 @@ theorem isIso_of_bijective_precomp_singleFunctor_injective {X Y : DerivedCategor
     ((h E q).comp (homologyToSingleAddEquiv Y E q).symm.bijective)
 
 end DerivedCategory
+end Stacks

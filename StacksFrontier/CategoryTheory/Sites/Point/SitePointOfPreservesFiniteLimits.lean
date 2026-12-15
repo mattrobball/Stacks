@@ -33,23 +33,25 @@ is a point of `C` (Stacks 00Y5, `GrothendieckTopology.SitePoint`) if and only if
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology.SitePoint
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w
 
-variable {C : Type w} [SmallCategory C] [HasFiniteLimits C] {J : GrothendieckTopology C}
+variable {C : Type w} [CategoryTheory.SmallCategory C] [HasFiniteLimits C] {J : CategoryTheory.GrothendieckTopology C}
 
 /-- **Stacks 00YC, condition (1).** On a site with finite limits, the functor `u` of a point
 commutes with finite limits. -/
-instance preservesFiniteLimits_fiber (p : J.SitePoint) : PreservesFiniteLimits p.fiber :=
+instance preservesFiniteLimits_fiber (p : (SitePoint J)) : PreservesFiniteLimits p.fiber :=
   inferInstanceAs (PreservesFiniteLimits p.toPoint.fiber)
 
 /-- **Stacks 00YC, condition (2).** For a point `p` and a covering `{U_i → U}` the map
 `∐ u(U_i) → u(U)` is surjective. This is condition (1) of Stacks 00Y5. -/
-theorem fiber_surjective (p : J.SitePoint) {I : Type w} {U : C} {Ui : I → C}
-    (f : ∀ i, Ui i ⟶ U) (hf : Sieve.ofArrows Ui f ∈ J U) (x : p.fiber.obj U) :
+theorem fiber_surjective (p : (SitePoint J)) {I : Type w} {U : C} {Ui : I → C}
+    (f : ∀ i, Ui i ⟶ U) (hf : CategoryTheory.Sieve.ofArrows Ui f ∈ J U) (x : p.fiber.obj U) :
     ∃ (i : I) (y : p.fiber.obj (Ui i)), p.fiber.map (f i) y = x :=
   p.surjective f hf x
 
@@ -57,10 +59,10 @@ theorem fiber_surjective (p : J.SitePoint) {I : Type w} {U : C} {Ui : I → C}
 finite limits and such that `∐ u(U_i) → u(U)` is surjective for every covering `{U_i → U}`. -/
 noncomputable abbrev pointOfPreservesFiniteLimits (u : C ⥤ Type w) [PreservesFiniteLimits u]
     (hu : ∀ {I : Type w} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-      Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+      CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
         ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x) :
     J.Point.{w} :=
-  haveI : InitiallySmall.{w} u.Elements := initiallySmall_of_essentiallySmall _
+  haveI : CategoryTheory.InitiallySmall.{w} u.Elements := CategoryTheory.initiallySmall_of_essentiallySmall _
   Point.ofPreservesFiniteLimits u (Functor.CoveringJointlySurjective.of_ofArrows (J := J) hu)
 
 /-- On a site with finite limits, the point (Stacks 00Y5) with functor `u : C ⥤ Type w`, for `u`
@@ -68,20 +70,20 @@ commuting with finite limits and such that `∐ u(U_i) → u(U)` is surjective f
 `{U_i → U}`. -/
 noncomputable def ofPreservesFiniteLimits (u : C ⥤ Type w) [PreservesFiniteLimits u]
     (hu : ∀ {I : Type w} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-      Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+      CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
         ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x) :
-    J.SitePoint where
+    (SitePoint J) where
   fiber := u
   surjective := hu
   bijective f _ _ g i :=
-    (pointOfPreservesFiniteLimits u hu).fiber_pullbackComparison_bijective (f i) g
+    (Point.fiber_pullbackComparison_bijective (pointOfPreservesFiniteLimits u hu) (f i) g)
   leftExact := inferInstanceAs (PreservesFiniteLimits
     (pointOfPreservesFiniteLimits u hu).sheafFiber)
 
 @[simp]
 lemma ofPreservesFiniteLimits_fiber (u : C ⥤ Type w) [PreservesFiniteLimits u]
     (hu : ∀ {I : Type w} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-      Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+      CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
         ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x) :
     (ofPreservesFiniteLimits u hu).fiber = u :=
   rfl
@@ -93,10 +95,10 @@ lemma ofPreservesFiniteLimits_fiber (u : C ⥤ Type w) [PreservesFiniteLimits u]
 2. for every covering `{U_i → U}` the map `∐ u(U_i) → u(U)` is surjective. -/
 @[stacks 00YC "the equivalence, for the points of Stacks 00Y5"]
 theorem exists_fiber_eq_iff (u : C ⥤ Type w) :
-    (∃ p : J.SitePoint, p.fiber = u) ↔
+    (∃ p : (SitePoint J), p.fiber = u) ↔
       PreservesFiniteLimits u ∧
         ∀ {I : Type w} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-          Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+          CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
             ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x := by
   constructor
   · rintro ⟨p, rfl⟩
@@ -105,7 +107,7 @@ theorem exists_fiber_eq_iff (u : C ⥤ Type w) :
     exact ⟨ofPreservesFiniteLimits u hu, rfl⟩
 
 /-- Two points of a site with the same functor are equal. -/
-theorem ext_fiber {p q : J.SitePoint} (h : p.fiber = q.fiber) : p = q := by
+theorem ext_fiber {p q : (SitePoint J)} (h : p.fiber = q.fiber) : p = q := by
   obtain ⟨u, _, _, _⟩ := p
   obtain ⟨u', _, _, _⟩ := q
   cases h
@@ -116,9 +118,9 @@ correspond bijectively, by `p ↦ u`, to the functors `u : C ⥤ Type w` which c
 limits and for which `∐ u(U_i) → u(U)` is surjective for every covering `{U_i → U}`. -/
 @[stacks 00YC "the bijection between points and the functors satisfying (1) and (2)"]
 noncomputable def equivFiber :
-    J.SitePoint ≃ {u : C ⥤ Type w // PreservesFiniteLimits u ∧
+    (SitePoint J) ≃ {u : C ⥤ Type w // PreservesFiniteLimits u ∧
         ∀ {I : Type w} {U : C} {Ui : I → C} (f : ∀ i, Ui i ⟶ U),
-          Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
+          CategoryTheory.Sieve.ofArrows Ui f ∈ J U → ∀ x : u.obj U,
             ∃ (i : I) (y : u.obj (Ui i)), u.map (f i) y = x} where
   toFun p := ⟨p.fiber, inferInstance, fun f hf x => p.surjective f hf x⟩
   invFun u :=
@@ -128,3 +130,4 @@ noncomputable def equivFiber :
   right_inv _ := Subtype.ext rfl
 
 end CategoryTheory.GrothendieckTopology.SitePoint
+end Stacks

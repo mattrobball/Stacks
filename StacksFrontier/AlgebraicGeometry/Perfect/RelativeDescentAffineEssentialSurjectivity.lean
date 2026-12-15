@@ -124,16 +124,17 @@ are registered elsewhere.
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry StrictlyPerfect RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry StrictlyPerfect RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -195,7 +196,7 @@ variable {Y : RingedSpace.{u, u}}
 class of the object: the predicate is the vanishing of the cohomology of a functor of it. -/
 private theorem hasTorAmplitude_pinned_of_iso
     {E E' : DerivedCategory (OXMod.{u, u} Y)} (e : E ≅ E') {a b : ℤ}
-    (h : HasTorAmplitude Y E a b) : HasTorAmplitude Y E' a b := fun F i hi =>
+    (h : Cohomology.TorAmplitude.HasTorAmplitude Y E a b) : Cohomology.TorAmplitude.HasTorAmplitude Y E' a b := fun F i hi =>
   (h F i hi).of_iso ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) i).mapIso
     (((derTensor Y).tensor.mapIso e).symm.app _))
 
@@ -256,10 +257,10 @@ The pseudo-coherence clauses agree by Stacks 08E7 and the Tor-dimension clauses 
 certificate. -/
 theorem isPerfectRelativeTo_tildeObj_iff [Module.Flat R A] [Algebra.FinitePresentation R A]
     (M : CochainComplex (ModuleCat.{u} A) ℤ) :
-    (specMap R A).IsPerfectRelativeTo
+    (Scheme.Hom.IsPerfectRelativeTo (specMap R A)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
           (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-          (tildeObj A M) ↔
+          (tildeObj A M)) ↔
       PseudoCoherence.IsRelativelyPerfect.{u, u, u}
         (PseudoCoherence.canonicalDerivedTensoringDatum R).tensor
         (PseudoCoherence.canonicalDerivedTensoringDatum R).comparison
@@ -350,16 +351,16 @@ for a general Situation 0DI6; see the implementation notes."]
 theorem exists_isPerfectRelativeTo_stage
     (E : DerivedCategory (OXMod.{u, u}
       (Spec (CommRingCat.of (c.pt ⊗[R₀] A₀))).toRingedSpace))
-    (hE : (specMap c.pt (c.pt ⊗[R₀] A₀)).IsPerfectRelativeTo
+    (hE : (Scheme.Hom.IsPerfectRelativeTo (specMap c.pt (c.pt ⊗[R₀] A₀))
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage (Spec (CommRingCat.of c.pt)).toRingedSpace
-          (specMap c.pt (c.pt ⊗[R₀] A₀)).base)) E) :
+          (specMap c.pt (c.pt ⊗[R₀] A₀)).base)) E)) :
     ∃ (i : I) (Ei : DerivedCategory (OXMod.{u, u}
         (Spec (CommRingCat.of (PseudoCoherence.stageAlgebra F A₀ i))).toRingedSpace)),
-      (specMap (F.obj i) (PseudoCoherence.stageAlgebra F A₀ i)).IsPerfectRelativeTo
+      (Scheme.Hom.IsPerfectRelativeTo (specMap (F.obj i) (PseudoCoherence.stageAlgebra F A₀ i))
           (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
             (RingedSpace.inverseImage (Spec (CommRingCat.of (F.obj i))).toRingedSpace
-              (specMap (F.obj i) (PseudoCoherence.stageAlgebra F A₀ i)).base)) Ei ∧
+              (specMap (F.obj i) (PseudoCoherence.stageAlgebra F A₀ i)).base)) Ei) ∧
         Nonempty ((derivedPullback (Spec.map (CommRingCat.ofHom
           (PseudoCoherence.stageToLimitMap c A₀ i))).toLRSHom.toShHom).obj Ei ≅ E) := by
   have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
@@ -404,3 +405,4 @@ end Descent
 end AlgebraicGeometry.AffinePerfectDescent
 
 end
+end Stacks

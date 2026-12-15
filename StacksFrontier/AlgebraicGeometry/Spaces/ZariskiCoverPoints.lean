@@ -74,17 +74,19 @@ an arbitrary index universe.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Point sets cover implies locally surjective -/
 
@@ -180,3 +182,4 @@ theorem iUnion_range_pointsMap_of_isLocallySurjective_sigmaDesc_ι
 end AlgebraicGeometry.Space
 
 end
+end Stacks

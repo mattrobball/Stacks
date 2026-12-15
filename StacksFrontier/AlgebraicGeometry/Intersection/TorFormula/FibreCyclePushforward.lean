@@ -36,7 +36,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (W : (projectiveLineProduct f).IdealSh
 
 /-- The scheme-theoretic intersection of `W` with the image of the zero section, presented
 through the zero divisor of `W`. -/
-theorem ker_zeroDivisor_subschemeι_comp_subschemeι [IsReduced W.subscheme] :
+theorem ker_zeroDivisor_subschemeι_comp_subschemeι [AlgebraicGeometry.IsReduced W.subscheme] :
     ((zeroDivisor f W).subschemeι ≫ W.subschemeι).ker = W ⊔ (zeroSection f).ker := by
   rw [← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι,
     zeroDivisor_eq_comap_ker f W,
@@ -45,7 +45,7 @@ theorem ker_zeroDivisor_subschemeι_comp_subschemeι [IsReduced W.subscheme] :
 
 /-- The scheme-theoretic intersection of `W` with the image of the infinity section, presented
 through the infinity divisor of `W`. -/
-theorem ker_infinityDivisor_subschemeι_comp_subschemeι [IsReduced W.subscheme] :
+theorem ker_infinityDivisor_subschemeι_comp_subschemeι [AlgebraicGeometry.IsReduced W.subscheme] :
     ((infinityDivisor f W).subschemeι ≫ W.subschemeι).ker = W ⊔ (infinitySection f).ker := by
   rw [← Scheme.IdealSheafData.map_ker, Scheme.IdealSheafData.ker_subschemeι,
     infinityDivisor_eq_comap_ker f W,
@@ -62,7 +62,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 carried by the proper pushforward along the first projection to the cycle of the zero fibre of
 `W` on `X`. -/
 theorem properPushforward_cycleAssociatedToClosedSubscheme_sup_ker_zeroSection
-    [IsReduced W.subscheme] :
+    [AlgebraicGeometry.IsReduced W.subscheme] :
     properPushforward C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) p
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S)) rfl k
         (cycleAssociatedToClosedSubscheme C
@@ -89,7 +89,7 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme_sup_ker_zeroSection
 
 /-- **Stacks 0B07, the pushforward of part (1)(b), for the infinity section.** -/
 theorem properPushforward_cycleAssociatedToClosedSubscheme_sup_ker_infinitySection
-    [IsReduced W.subscheme] :
+    [AlgebraicGeometry.IsReduced W.subscheme] :
     properPushforward C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) p
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S)) rfl k
         (cycleAssociatedToClosedSubscheme C

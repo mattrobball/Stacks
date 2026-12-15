@@ -68,12 +68,13 @@ pins the coefficient universe to the morphism universe.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -82,11 +83,12 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- Cohomology of an `𝒪_X`-module on the small étale ringed site of an algebraic space over
 `Spec A` whose sections lie in the universe of the structure rings, regarded as an `A`-module
@@ -95,25 +97,25 @@ along `AlgebraicGeometry.Space.baseRingHom`.
 This is `AlgebraicGeometry.Space.cohomologyOverBase` at the module universe where
 `AlgebraicGeometry.Space.modulePushforward` lives; see the implementation notes of this file
 for why the two cannot be the same declaration. -/
-def cohomologyOverBaseRingUniverse (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (i : ℕ) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+def cohomologyOverBaseRingUniverse (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (i : ℕ) :
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
     ModuleCat.{max (u + 1) u} A :=
-  have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+  have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
   (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
     (((globalSectionsFunctor.{u + 1, u, u, u}
-      (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived i).obj M)
+      (ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived i).obj M)
 
 /-- **The cohomology over `A` vanishes exactly when the derived global sections do.**
 Restriction of scalars along `AlgebraicGeometry.Space.baseRingHom` leaves the underlying group
 alone, so it neither creates nor destroys a zero object. -/
 theorem isZero_cohomologyOverBaseRingUniverse_iff
-    (M : Modules.{u, u} B (Spec (.of A)) hA X hX) (i : ℕ) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (i : ℕ) :
+    have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
     IsZero (cohomologyOverBaseRingUniverse A B hA X hX M i) ↔
       IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-        (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)).rightDerived
+        (ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)).rightDerived
           i).obj M) := by
-  have := hasInjectiveResolutions_modules B (Spec (.of A)) hA X hX
+  have := hasInjectiveResolutions_modules B (AlgebraicGeometry.Spec (.of A)) hA X hX
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [ModuleCat.isZero_iff_subsingleton]
     exact ModuleCat.subsingleton_of_isZero
@@ -125,3 +127,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

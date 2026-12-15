@@ -54,13 +54,15 @@ available only for `Scheme.{u}`.
 * [Stacks Project, Tag 0CNC](https://stacks.math.columbia.edu/tag/0CNC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### Unique roots in a terminal object -/
 
@@ -68,19 +70,19 @@ namespace Algebra
 algebras, so is `Spec S ⟶ Spec A`. -/
 theorem universalHomeomorphism_specMap_tower (A R S : Type u) [CommRing A] [CommRing R]
     [CommRing S] [Algebra A R] [Algebra R S] [Algebra A S] [IsScalarTower A R S]
-    (hAR : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A R))))
-    (hRS : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap R S)))) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A S))) :=
-  universalHomeomorphism_specMap_comp_algHom ((Algebra.ofId R S).restrictScalars A) hAR hRS
+    (hAR : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A R))))
+    (hRS : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap R S)))) :
+    AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A S))) :=
+  AlgebraicGeometry.universalHomeomorphism_specMap_comp_algHom ((Algebra.ofId R S).restrictScalars A) hAR hRS
 
 /-- The square-cube root algebra of Tag 0EUI over a universal-homeomorphism `A`-algebra is
 again a universal homeomorphism over `A`. -/
 theorem isAbsoluteWeakNormalizationCandidate_squareCubeAlgebra (A R : Type u) [CommRing A]
     [CommRing R] [Algebra A R] (x y : R) (hxy : x ^ 3 = y ^ 2)
     (hR : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A R)) :
-    IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A (SquareCubeAlgebra R x y)) :=
+    IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A (AlgebraicGeometry.SquareCubeAlgebra R x y)) :=
   universalHomeomorphism_specMap_tower A R _ hR
-    (squareCubeSpecMap_universalHomeomorphism R x y hxy)
+    (AlgebraicGeometry.squareCubeSpecMap_universalHomeomorphism R x y hxy)
 
 /-- In a terminal object of a full subcategory of `CommAlgCat A` which contains the quotient of the
 polynomial ring by `(f, g)`, the polynomials `f, g` have a unique common root. -/
@@ -133,7 +135,7 @@ root algebra of Tag 0EUI, any `x, y` have a unique common square and cube root. 
 theorem existsUnique_sq_cube_of_isTerminal (A : Type u) [CommRing A]
     (P : ObjectProperty (CommAlgCat.{u} A)) (R : P.FullSubcategory) (hR : IsTerminal R)
     (x y : (R.obj : Type u))
-    (hT : P (CommAlgCat.of A (SquareCubeAlgebra (R.obj : Type u) x y))) :
+    (hT : P (CommAlgCat.of A (AlgebraicGeometry.SquareCubeAlgebra (R.obj : Type u) x y))) :
     ∃! a : (R.obj : Type u), x = a ^ 2 ∧ y = a ^ 3 := by
   simpa [sub_eq_zero, eq_comm] using existsUnique_aeval_eq_zero_of_isTerminal A P R hR
     (Polynomial.X ^ 2 - Polynomial.C x) (Polynomial.X ^ 3 - Polynomial.C y) hT
@@ -167,9 +169,9 @@ theorem isAbsolutelyWeaklyNormalRing_of_isTerminal (A : Type u) [CommRing A]
     let B := Polynomial (R.obj : Type u) ⧸ Ideal.span
       {Polynomial.X ^ p - Polynomial.C x,
         Polynomial.C (p : (R.obj : Type u)) * Polynomial.X - Polynomial.C y}
-    have hRB : UniversalHomeomorphism
+    have hRB : AlgebraicGeometry.UniversalHomeomorphism
         (Spec.map (CommRingCat.ofHom (algebraMap (R.obj : Type u) B))) := by
-      simpa [B] using universalHomeomorphism_spec_quotient_of_pPower_mul
+      simpa [B] using AlgebraicGeometry.universalHomeomorphism_spec_quotient_of_pPower_mul
         (A := (R.obj : Type u)) x y p hp hxy
     have hB : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A B) :=
       universalHomeomorphism_specMap_tower A (R.obj : Type u) B R.property hRB
@@ -184,7 +186,7 @@ weakly normal. -/
 @[stacks 0EUR "awn_characterization"]
 theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (huniv : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
+    (huniv : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
     IsIso ((absoluteWeakNormalizationCandidate_isTerminal A).from
         (⟨CommAlgCat.of A B, huniv⟩ : AbsoluteWeakNormalizationCategory A)) ↔
       IsAbsolutelyWeaklyNormalRing B := by
@@ -205,8 +207,8 @@ theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
       congr 1
       ext x
       simp [fRing]
-    have hfSpec : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom fRing)) := by
-      refine universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
+    have hfSpec : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom fRing)) := by
+      refine AlgebraicGeometry.universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
         (Spec.map (CommRingCat.ofHom fRing)) (Spec.map (CommRingCat.ofHom (algebraMap A B)))
         huniv ?_
       rw [hcomp]
@@ -214,7 +216,7 @@ theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
     have hfHomeo : IsHomeomorph (Spec.map (CommRingCat.ofHom fRing)) :=
       hfSpec.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
     have hinj : Function.Injective fRing := by
-      have _ : IsReduced (CommRingCat.of B) := by
+      have _ : _root_.IsReduced (CommRingCat.of B) := by
         simpa only [CommRingCat.coe_of] using absolutelyWeaklyNormalRing_isReduced hB
       have hsurjSpec : Function.Surjective (PrimeSpectrum.comap fRing) := by
         intro q
@@ -222,7 +224,7 @@ theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
         rw [Spec.map_apply] at hr
         exact ⟨r, hr⟩
       refine (RingHom.injective_iff_ker_eq_bot fRing).mpr (bot_unique ?_)
-      rw [← nilradical_eq_bot_iff.mpr ‹IsReduced (CommRingCat.of B)›]
+      rw [← nilradical_eq_bot_iff.mpr ‹_root_.IsReduced (CommRingCat.of B)›]
       exact (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical fRing).mp
         hsurjSpec.denseRange
     let C : Subring (R.obj : Type u) := fRing.range
@@ -234,19 +236,19 @@ theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
       rfl
     have hiso : IsIso (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
       isIso_SpecMap_iff.2 e.bijective
-    have heSpec : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
-      @universalHomeomorphism_of_isIso _ _ _ hiso
-    have hCSpec : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom C.subtype)) := by
-      refine universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
+    have heSpec : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
+      @AlgebraicGeometry.universalHomeomorphism_of_isIso _ _ _ hiso
+    have hCSpec : AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom C.subtype)) := by
+      refine AlgebraicGeometry.universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
         (Spec.map (CommRingCat.ofHom C.subtype)) (Spec.map (CommRingCat.ofHom e.toRingHom))
         heSpec ?_
       rw [hfactor]
       exact hfSpec
     have hsurj : Function.Surjective fRing := by
       by_contra hsurj
-      have _ : UniversalHomeomorphism
+      have _ : AlgebraicGeometry.UniversalHomeomorphism
           (Scheme.Spec.map (CommRingCat.ofHom C.subtype).op) := hCSpec
-      rcases exists_special_element_of_universalHomeomorphism C
+      rcases AlgebraicGeometry.exists_special_element_of_universalHomeomorphism C
           (fun htop => hsurj (RingHom.range_eq_top.mp htop)) with
         ⟨b, hb, hb2, hb3⟩ | ⟨p, hp, b, hb, hpb, hbp⟩
       · obtain ⟨x, hx⟩ := RingHom.mem_range.mp hb2
@@ -289,3 +291,4 @@ theorem isIso_toAbsoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
 end Algebra
 
 end
+end Stacks

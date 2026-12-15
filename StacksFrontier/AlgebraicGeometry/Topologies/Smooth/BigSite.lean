@@ -46,11 +46,13 @@ different cutoffs and different chosen bounds while generating comparable topolo
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A smooth covering in a cutoff category of schemes: after applying the full-subcategory
 inclusion, the family is a jointly surjective family of smooth morphisms of schemes. -/
@@ -58,7 +60,7 @@ public def SmoothCovering (κ : Cardinal.{u})
     (𝒰 : Covering.{u + 1, u, u + 1} (AlgebraicGeometry.SchemeBelow κ)) : Prop :=
   Presieve.ofArrows (fun i => (𝒰.2.X i).obj)
       (fun i => (ObjectProperty.ι _).map (𝒰.2.f i)) ∈
-    Scheme.precoverage (@Smooth.{u}) 𝒰.1.obj
+    AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) 𝒰.1.obj
 
 /-- A big smooth site.
 
@@ -68,7 +70,7 @@ set-sized-covering constructions. -/
 @[stacks 03WY]
 public structure BigSmoothSite where
   /-- The prescribed set `S₀` of schemes. -/
-  initialSchemes : Set Scheme.{u}
+  initialSchemes : Set AlgebraicGeometry.Scheme.{u}
   /-- The prescribed collection of schemes is small in the ambient universe. -/
   initialSchemes_small : Small.{u} initialSchemes
   /-- The cardinal defining the full subcategory `Sch_κ`. -/
@@ -80,7 +82,7 @@ public structure BigSmoothSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : Cardinal.aleph0 < cutoff.ord.cof
   /-- Every scheme prescribed in `S₀` belongs to `Sch_κ`. -/
-  contains_initialScheme : ∀ X ∈ initialSchemes, X.size < cutoff
+  contains_initialScheme : ∀ X ∈ initialSchemes, (Scheme.size X) < cutoff
   /-- The prescribed set `Cov₀` of smooth covering families among the schemes in `S₀`. -/
   initialCoverings : Set (Covering (AlgebraicGeometry.SchemeBelow cutoff))
   /-- The prescribed collection of coverings is small. -/
@@ -130,3 +132,4 @@ public abbrev grothendieckTopology (S : BigSmoothSite.{u}) :
 end BigSmoothSite
 
 end AlgebraicGeometry
+end Stacks

@@ -60,6 +60,7 @@ sequence `f_1, …, f_r` is `M`-quasi-regular if and only if the sequence `f̄_1
 
 @[expose] public section
 
+namespace Stacks
 open Submodule Pointwise
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -718,3 +719,4 @@ theorem isMQuasiregular_iff_isMQuasiregular_quotient {c : ℕ} (f : Fin c → R)
     Function.Bijective (psi (M := Mbar (M := M) f) (fbar f))
   rw [← EquivLike.comp_bijective (psi (M := M) f) (tgt_equiv (M := M) f), hsq,
     EquivLike.bijective_comp]
+end Stacks

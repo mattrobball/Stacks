@@ -53,24 +53,26 @@ chart square `W ⟶ X`, `V ⟶ S` being étale
 * [Stacks Project, Tag 0811](https://stacks.math.columbia.edu/tag/0811)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf pulled back twice is the structure sheaf. -/
-private def pullbackPullbackUnitIso {X Y Z : Scheme.{u}} (g : Y ⟶ X) (k : Z ⟶ Y) :
-    (Scheme.Modules.pullback k).obj ((Scheme.Modules.pullback g).obj X.unitModule) ≅
-      Z.unitModule :=
-  (Scheme.Modules.pullback k).mapIso (Scheme.Modules.pullbackUnitIso g) ≪≫
+private def pullbackPullbackUnitIso {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (k : Z ⟶ Y) :
+    (AlgebraicGeometry.Scheme.Modules.pullback k).obj ((AlgebraicGeometry.Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) ≅
+      (AlgebraicGeometry.Scheme.unitModule Z) :=
+  (AlgebraicGeometry.Scheme.Modules.pullback k).mapIso (Scheme.Modules.pullbackUnitIso g) ≪≫
     Scheme.Modules.pullbackUnitIso k
 
 /-- A module isomorphic to the structure sheaf is of finite presentation. -/
-private theorem isFinitePresentation_of_iso_unitModule {Z : Scheme.{u}} {M : Z.Modules}
-    (e : M ≅ Z.unitModule) : M.IsFinitePresentation :=
+private theorem isFinitePresentation_of_iso_unitModule {Z : AlgebraicGeometry.Scheme.{u}} {M : Z.Modules}
+    (e : M ≅ (AlgebraicGeometry.Scheme.unitModule Z)) : M.IsFinitePresentation :=
   (SheafOfModules.isFinitePresentation Z.ringCatSheaf).prop_of_iso e.symm inferInstance
 
 /-- **The affine case of the flatness assertion of [Stacks, Tag 0815]**, from the conclusion of
@@ -82,43 +84,43 @@ theorem finitePresentationHasAffineChartFlatteningCentre_of_genericFibreFreeBlow
     (H : FinitePresentationHasGenericFibreFreeBlowup.{u}) :
     FinitePresentationHasAffineChartFlatteningCentre.{u} := by
   intro X S f U _ _ _ _ hU hflat V W hVW
-  have _ : IsAffine V.val.toScheme := V.property
-  have _ : IsAffine W.val.toScheme := W.property
+  have _ : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have _ : AlgebraicGeometry.IsAffine W.val.toScheme := W.property
   have _ : CompactSpace V.val.toScheme := isCompact_iff_compactSpace.mp V.property.isCompact
-  have _ : QuasiSeparatedSpace V.val.toScheme := quasiSeparatedSpace_of_quasiSeparated V.val.ι
+  have _ : QuasiSeparatedSpace V.val.toScheme := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated V.val.ι
   have _ : CompactSpace W.val.toScheme := isCompact_iff_compactSpace.mp W.property.isCompact
-  have _ : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).IsFinitePresentation :=
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).IsFinitePresentation :=
     isFinitePresentation_of_iso_unitModule (Scheme.Modules.pullbackUnitIso W.val.ι)
-  have _ : X.unitModule.IsFiniteType :=
+  have _ : (AlgebraicGeometry.Scheme.unitModule X).IsFiniteType :=
     SheafOfModules.instIsFiniteTypeOfIsFinitePresentation (Scheme.unitModule X)
-  have _ : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).IsFiniteType :=
-    SheafOfModules.pullback_isFiniteType W.val.ι.toLRSHom.toShHom X.unitModule
-  have _ : ((Scheme.Modules.pullback W.val.ι).obj X.unitModule).IsQuasicoherent :=
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).IsFiniteType :=
+    SheafOfModules.pullback_isFiniteType W.val.ι.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule X)
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
-      W.val.ι.toLRSHom.toShHom X.unitModule
-      (inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) X.unitModule))
-  have hres : Flat (f ∣_ U) := by rwa [← Scheme.Hom.resLE_eq_morphismRestrict]
+      W.val.ι.toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule X)
+      (inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) (AlgebraicGeometry.Scheme.unitModule X)))
+  have hres : AlgebraicGeometry.Flat (f ∣_ U) := by rwa [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
   have hflatU : IsFlatOver (f ∣_ U).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj X.unitModule) := fun z ↦
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj (AlgebraicGeometry.Scheme.unitModule X)) := fun z ↦
     (isFlatOverAt_iff_of_moduleIso (f ∣_ U).toLRSHom.toShHom
         (Scheme.Modules.pullbackUnitIso (f ⁻¹ᵁ U).ι) z).mpr
       ((isFlatOverAt_unit_iff_isFlatAt (f ∣_ U) z).mpr
-        ((Flat.iff_flat_stalkMap (f ∣_ U)).mp hres z))
+        ((AlgebraicGeometry.Flat.iff_flat_stalkMap (f ∣_ U)).mp hres z))
   have hcomm : W.val.ι ≫ f = f.resLE V.val W.val hVW ≫ V.val.ι :=
-    (Scheme.Hom.resLE_comp_ι f hVW).symm
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVW).symm
   have hGflat : IsFlatOver ((f.resLE V.val W.val hVW) ∣_ (V.val.ι ⁻¹ᵁ U)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
           ((f.resLE V.val W.val hVW) ⁻¹ᵁ (V.val.ι ⁻¹ᵁ U)).ι).obj
-        ((Scheme.Modules.pullback W.val.ι).obj X.unitModule)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X))) := by
     apply isFlatOver_restrict_of_flatOnPreimage (f.resLE V.val W.val hVW) _ (V.val.ι ⁻¹ᵁ U)
     intro y hy
     refine isFlatOverAt_pullback_of_etale_square f (f.resLE V.val W.val hVW) W.val.ι V.val.ι
-      X.unitModule hcomm y ?_
-    refine isFlatOverAt_of_open_restriction f X.unitModule U (W.val.ι y) ?_ hflatU
+      (AlgebraicGeometry.Scheme.unitModule X) hcomm y ?_
+    refine isFlatOverAt_of_open_restriction f (AlgebraicGeometry.Scheme.unitModule X) U (W.val.ι y) ?_ hflatU
     have hy' : V.val.ι ((f.resLE V.val W.val hVW) y) ∈ U := hy
-    rwa [← Scheme.Hom.comp_apply, ← hcomm, Scheme.Hom.comp_apply] at hy'
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply] at hy'
   exact hasFlatteningCentre_of_genericFibreFreeBlowup H (f.resLE V.val W.val hVW)
-    ((Scheme.Modules.pullback W.val.ι).obj X.unitModule) (V.val.ι ⁻¹ᵁ U)
+    ((AlgebraicGeometry.Scheme.Modules.pullback W.val.ι).obj (AlgebraicGeometry.Scheme.unitModule X)) (V.val.ι ⁻¹ᵁ U)
     (isCompact_preimage_ι_of_quasiSeparatedSpace U V.val hU V.property.isCompact)
     (isFinitePresentation_of_iso_unitModule
       (pullbackPullbackUnitIso W.val.ι ((f.resLE V.val W.val hVW) ⁻¹ᵁ (V.val.ι ⁻¹ᵁ U)).ι)) hGflat
@@ -144,19 +146,19 @@ exactly the four the induction asks for, read through the identification of the 
 module to an open with its pullback
 (`AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`). -/
 theorem affineChartFlatteningCentreUnderSourceHypotheses_of_genericFibreFreeBlowup
-    (H : FinitePresentationHasGenericFibreFreeBlowup.{u}) {T Y : Scheme.{u}} [CompactSpace T]
+    (H : FinitePresentationHasGenericFibreFreeBlowup.{u}) {T Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
     [QuasiSeparatedSpace T] [CompactSpace Y] (p : Y ⟶ T) (G : Y.Modules) [G.IsQuasicoherent]
     (A : T.Opens) (hA : IsCompact (A : Set T)) :
     AffineChartFlatteningCentreUnderSourceHypotheses p G A := by
   intro _ _ hGfp hGflat
-  have hGfp' : ((Scheme.Modules.pullback (p ⁻¹ᵁ A).ι).obj G).IsFinitePresentation :=
+  have hGfp' : ((AlgebraicGeometry.Scheme.Modules.pullback (p ⁻¹ᵁ A).ι).obj G).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (p ⁻¹ᵁ A).ι).app G) hGfp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (p ⁻¹ᵁ A).ι).app G) hGfp
   have hGflat' : IsFlatOver (p ∣_ A).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (p ⁻¹ᵁ A).ι).obj G) := by
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict]
+      ((AlgebraicGeometry.Scheme.Modules.pullback (p ⁻¹ᵁ A).ι).obj G) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
     exact (isFlatOver_iff_of_moduleIso _
-      ((Scheme.Modules.restrictFunctorIsoPullback (p ⁻¹ᵁ A).ι).app G)).mp hGflat
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (p ⁻¹ᵁ A).ι).app G)).mp hGflat
   obtain ⟨I, hIfp, hIdisj, hIflat⟩ :=
     hasFlatteningCentre_of_genericFibreFreeBlowup H p G A hA hGfp' hGflat'
   exact AffineChartFlatteningCentre.of_centre p G A I hIfp hIdisj hIflat
@@ -197,3 +199,4 @@ theorem finitePresentationHasFlatteningBlowup_of_genericFibreFlatteningBlowup
 end AlgebraicGeometry
 
 end
+end Stacks

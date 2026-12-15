@@ -55,76 +55,78 @@ together with the value of the Hilbert polynomial, so it is never vacuous.
 * [Stacks Project, Tag 0DNF](https://stacks.math.columbia.edu/tag/0DNF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable (n r : ℕ)
 
 /-- The free module `𝒪^{⊕ r}` on projective space `ℙⁿ_T` over a scheme `T`. -/
-abbrev freeModule (T : Scheme.{u}) : (projectiveSpaceOver n T).Modules :=
+abbrev freeModule (T : AlgebraicGeometry.Scheme.{u}) : (projectiveSpaceOver n T).Modules :=
   ∐ fun _ : Fin r => Scheme.unitModule (projectiveSpaceOver n T)
 
 /-- Over a ring, `AlgebraicGeometry.ProjectiveQuot.freeModule` is the free module
 `AlgebraicGeometry.freeModules` of the field step. -/
 theorem freeModule_spec (R : Type u) [CommRing R] :
-    freeModule n r (Spec (.of R)) = freeModules R n r :=
+    freeModule n r (AlgebraicGeometry.Spec (.of R)) = freeModules R n r :=
   rfl
 
 variable {n r}
 
 /-- The quotient `𝒪^{⊕ r} / K` of the free module by a submodule. -/
-abbrev quotient {T : Scheme.{u}} (K : Subobject (freeModule n r T)) :
+abbrev quotient {T : AlgebraicGeometry.Scheme.{u}} (K : Subobject (freeModule n r T)) :
     (projectiveSpaceOver n T).Modules :=
   cokernel K.arrow
 
 /-- The projection `𝒪^{⊕ r} ⟶ 𝒪^{⊕ r} / K`. -/
-abbrev quotientπ {T : Scheme.{u}} (K : Subobject (freeModule n r T)) :
+abbrev quotientπ {T : AlgebraicGeometry.Scheme.{u}} (K : Subobject (freeModule n r T)) :
     freeModule n r T ⟶ quotient K :=
   cokernel.π K.arrow
 
 variable (n) in
 /-- The fibre `ℙⁿ_{κ(t)} ⟶ ℙⁿ_T` of projective space over a point `t` of the base. -/
-abbrev fibreMap {T : Scheme.{u}} (t : T) :
+abbrev fibreMap {T : AlgebraicGeometry.Scheme.{u}} (t : T) :
     projectiveSpaceOverRing n (.of (T.residueField t)) ⟶ projectiveSpaceOver n T :=
   projectiveSpaceOverMap n (T.fromSpecResidueField t)
 
 /-- The restriction of a module on `ℙⁿ_T` to the fibre `ℙⁿ_{κ(t)}` over a point `t ∈ T`. -/
-abbrev fibre {T : Scheme.{u}} (t : T) (F : (projectiveSpaceOver n T).Modules) :
+abbrev fibre {T : AlgebraicGeometry.Scheme.{u}} (t : T) (F : (projectiveSpaceOver n T).Modules) :
     (projectiveSpaceOverRing n (.of (T.residueField t))).Modules :=
-  (Scheme.Modules.pullback (fibreMap n t)).obj F
+  (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).obj F
 
 /-- Every fibre of `F` is coherent with Hilbert polynomial `P`: for each point `t ∈ T`,
 `χ(ℙⁿ_{κ(t)}, F_t(d)) = P(d)` for every `d ∈ ℤ` (the membership condition of Stacks 0DNF). -/
-def HasFibreHilbertPolynomial (P : Polynomial ℚ) {T : Scheme.{u}}
+def HasFibreHilbertPolynomial (P : Polynomial ℚ) {T : AlgebraicGeometry.Scheme.{u}}
     (F : (projectiveSpaceOver n T).Modules) : Prop :=
-  ∀ t : T, ∃ _ : (fibre t F).IsCoherent, ∀ d : ℤ,
+  ∀ t : T, ∃ _ : (Root.SheafOfModules.IsCoherent (fibre t F)), ∀ d : ℤ,
     (hilbertPolynomial (T.residueField t) n (fibre t F) d : ℚ) = P.eval (d : ℚ)
 
 /-- A module on `ℙⁿ_T` which is of finite presentation and flat over `T`. -/
-def IsFlatFamily {T : Scheme.{u}} (F : (projectiveSpaceOver n T).Modules) : Prop :=
+def IsFlatFamily {T : AlgebraicGeometry.Scheme.{u}} (F : (projectiveSpaceOver n T).Modules) : Prop :=
   F.IsFinitePresentation ∧ IsFlatOver (projectiveSpaceOver n T ↘ T).toLRSHom.toShHom F
 
 variable (n r) in
 /-- `Quot_{𝒪^{⊕ r}/ℙⁿ/ℤ}(T)` read on kernels: the submodules `K ⊆ 𝒪^{⊕ r}` on `ℙⁿ_T` whose
 quotient is of finite presentation and flat over `T` (Stacks 09TR). -/
-def families (T : Scheme.{u}) : Set (Subobject (freeModule n r T)) :=
+def families (T : AlgebraicGeometry.Scheme.{u}) : Set (Subobject (freeModule n r T)) :=
   {K | IsFlatFamily (quotient K)}
 
 variable (n r) in
 /-- `Quot^P_{𝒪^{⊕ r}/ℙⁿ/ℤ}(T)` read on kernels: the members of
 `AlgebraicGeometry.ProjectiveQuot.families` whose quotient has Hilbert polynomial `P` on every
 fibre (Stacks 0DNF). -/
-def hilbertFamilies (P : Polynomial ℚ) (T : Scheme.{u}) : Set (Subobject (freeModule n r T)) :=
+def hilbertFamilies (P : Polynomial ℚ) (T : AlgebraicGeometry.Scheme.{u}) : Set (Subobject (freeModule n r T)) :=
   {K | K ∈ families n r T ∧ HasFibreHilbertPolynomial P (quotient K)}
 
 /-- A submodule `K ⊆ 𝒪^{⊕ r}` lies in `hilbertFamilies n r P T` if and only if its quotient is of
 finite presentation and flat over `T` and has Hilbert polynomial `P` on every fibre. -/
-theorem mem_hilbertFamilies_iff {P : Polynomial ℚ} {T : Scheme.{u}}
+theorem mem_hilbertFamilies_iff {P : Polynomial ℚ} {T : AlgebraicGeometry.Scheme.{u}}
     (K : Subobject (freeModule n r T)) :
     K ∈ hilbertFamilies n r P T ↔
       IsFlatFamily (quotient K) ∧ HasFibreHilbertPolynomial P (quotient K) :=
@@ -134,21 +136,21 @@ theorem mem_hilbertFamilies_iff {P : Polynomial ℚ} {T : Scheme.{u}}
 
 variable (n r) in
 /-- The inverse image of `𝒪^{⊕ r}` along `ℙⁿ_{T'} ⟶ ℙⁿ_T` is `𝒪^{⊕ r}`. -/
-def freeModulePullbackIso {T' T : Scheme.{u}} (g : T' ⟶ T) :
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (freeModule n r T) ≅
+def freeModulePullbackIso {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (freeModule n r T) ≅
       freeModule n r T' :=
-  PreservesCoproduct.iso (Scheme.Modules.pullback (projectiveSpaceOverMap n g)) _ ≪≫
+  PreservesCoproduct.iso (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)) _ ≪≫
     Sigma.mapIso fun _ => Scheme.Modules.pullbackUnitIso (projectiveSpaceOverMap n g)
 
 /-- The pullback of the quotient map `𝒪^{⊕ r} ⟶ 𝒪^{⊕ r} / K` along `g : T' ⟶ T`, read on the free
 module `𝒪^{⊕ r}` of `ℙⁿ_{T'}`. -/
-def baseChangeQuotientMap {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
-    freeModule n r T' ⟶ (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (quotient K) :=
+def baseChangeQuotientMap {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
+    freeModule n r T' ⟶ (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj (quotient K) :=
   (freeModulePullbackIso n r g).inv ≫
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (quotientπ K)
+    (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).map (quotientπ K)
 
 /-- The pullback `𝒪^{⊕ r} ⟶ g^*(𝒪^{⊕ r} / K)` of the quotient map is an epimorphism. -/
-instance {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
+instance {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
     Epi (baseChangeQuotientMap g K) := by
   unfold baseChangeQuotientMap
   infer_instance
@@ -156,10 +158,11 @@ instance {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
 /-- The pullback of a submodule `K ⊆ 𝒪^{⊕ r}` on `ℙⁿ_T` along `g : T' ⟶ T`: the kernel of the
 pulled-back quotient `𝒪^{⊕ r} ≅ g^* 𝒪^{⊕ r} ⟶ g^*(𝒪^{⊕ r} / K)`, which is the base change of the
 quotient `𝒪^{⊕ r} ⟶ 𝒪^{⊕ r} / K` in the sense of Stacks 09TR. -/
-def baseChange {T' T : Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
+def baseChange {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (K : Subobject (freeModule n r T)) :
     Subobject (freeModule n r T') :=
   kernelSubobject (baseChangeQuotientMap g K)
 
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

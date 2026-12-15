@@ -117,9 +117,10 @@ contrast `(f ≫ g).hom` *is* `g.hom.comp f.hom`, so no transport is needed on t
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -838,3 +839,4 @@ theorem affinePullbackComparison_comp (X : DerivedCategory (ModuleCat.{u} R)) :
 end AlgebraicGeometry
 
 end
+end Stacks

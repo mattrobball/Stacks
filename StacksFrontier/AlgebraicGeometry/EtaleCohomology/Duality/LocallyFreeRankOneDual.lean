@@ -159,13 +159,13 @@ theorem isLocallyFreeEtaleModule_etaleModuleDual (N : EtaleModules.{u, 0} Λ Y)
       (isFiniteTypeLocallyConstant_of_isLocallyConstantWith _
         (isLocallyFreeEtaleModule_tensorUnit Λ Y))
   refine isLocallyFreeEtaleModule_of_forall_sheafFiber Λ _ hdual fun s => ?_
-  let Φ := (Scheme.pointSmallEtale s.hom).ulift.{u + 1}
+  let Φ := (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s.hom))
   obtain ⟨hp, hfree, hfin⟩ := bijective_fiberPairing_etaleModuleDualEvaluation N hN Φ
   let l : (SheafDuality.moduleFiber Λ Φ).obj (etaleModuleDual N) ≃ₗ[Λ]
       Module.Dual Λ ((SheafDuality.moduleFiber Λ Φ).obj N) :=
     LinearEquiv.ofBijective _ hp
-  let eu := ((Scheme.pointSmallEtale s.hom).sheafFiberUliftNatIso.{u, u + 1}
-    (ModuleCat.{u + 1} Λ)).app (etaleModuleDual N)
+  let eu := ((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso.{u, u + 1} (Scheme.pointSmallEtale s.hom)
+    (ModuleCat.{u + 1} Λ))).app (etaleModuleDual N)
   let l' := eu.toLinearEquiv.symm.trans l
   exact ⟨Module.Free.of_equiv l'.symm, Module.Finite.equiv l'.symm⟩
 

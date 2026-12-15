@@ -59,9 +59,10 @@ groupoid, with no datum about any site.
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -74,7 +75,7 @@ variable {S : Scheme.{u}}
 lifts along `g` tautologically, and its source is the object itself, so it is a section of the
 reach map over `g`. -/
 public noncomputable def reachSection (G : GroupoidScheme S) {U' : Over S}
-    (g : U' ⟶ G.objects) : U' ⟶ pullback g G.target :=
+    (g : U' ⟶ G.objects) : U' ⟶ Limits.pullback g G.target :=
   pullback.lift (𝟙 U') (g ≫ G.identity) (by
     rw [Category.id_comp, Category.assoc, G.target_identity, Category.comp_id])
 
@@ -137,7 +138,7 @@ public theorem exists_reach_locallyQuasiFinite_surjective
       LocallyOfFinitePresentation (restrictionReachMap G g).left ∧
       LocallyQuasiFinite (restrictionReachMap G g).left ∧
       Surjective (restrictionReachMap G g).left ∧
-      U'.left.size ≤ 2 ^ G.objects.left.size := by
+      (Scheme.size U'.left) ≤ 2 ^ (Scheme.size G.objects.left) := by
   classical
   have _hflatloc : IsZariskiLocalAtSource (@Flat.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{u})
@@ -152,7 +153,7 @@ public theorem exists_reach_locallyQuasiFinite_surjective
         Flat (restrictionReachMap G g).left ∧
         LocallyOfFinitePresentation (restrictionReachMap G g).left ∧
         LocallyQuasiFinite (restrictionReachMap G g).left ∧
-        U'.left.size ≤ G.objects.left.size := by
+        (Scheme.size U'.left) ≤ (Scheme.size G.objects.left) := by
     intro i
     obtain ⟨U', g, u', hgu, -, hImm, hgLFP, ⟨hflat, hlfp, hlqf⟩, -, -⟩ :=
       exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint G i.val i.property hs ht
@@ -177,16 +178,17 @@ public theorem exists_reach_locallyQuasiFinite_surjective
         (hmem ⟨y, hy⟩)⟩)
   · -- The size of the disjoint union: at most `2 ^ size U` summands, each of size at most
     -- `size U`.
-    have hℵ : Cardinal.aleph0 ≤ G.objects.left.size := G.objects.left.aleph0_le_size
-    have hpow : G.objects.left.size ≤ 2 ^ G.objects.left.size := by
+    have hℵ : Cardinal.aleph0 ≤ (Scheme.size G.objects.left) := (Scheme.aleph0_le_size G.objects.left)
+    have hpow : (Scheme.size G.objects.left) ≤ 2 ^ (Scheme.size G.objects.left) := by
       rw [← Cardinal.power_self_eq hℵ]
       exact Cardinal.self_le_power _ (Cardinal.one_le_aleph0.trans hℵ)
     have hindex : Cardinal.mk {y : G.objects.left // AlgebraicGeometry.IsFiniteTypePoint y} ≤
-        2 ^ G.objects.left.size :=
-      (Cardinal.mk_subtype_le _).trans G.objects.left.mk_le_two_pow_size
+        2 ^ (Scheme.size G.objects.left) :=
+      (Cardinal.mk_subtype_le _).trans (Scheme.mk_le_two_pow_size G.objects.left)
     exact schemeSize_coproduct_le (fun i => (Uf i).left) _ (hℵ.trans hpow) hindex
       fun i => (hsize i).trans hpow
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

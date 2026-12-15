@@ -56,15 +56,17 @@ passage to the generated sieve is done inside the proof, where restricting along
 is harmless.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presheaf
 
 universe w' v' u' v u
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
 
 /-- An object property `P` on a site is *covering-refinable* when every covering sieve of an
 object satisfying `P` contains a family which generates a covering sieve and all of whose members
@@ -72,33 +74,34 @@ have a source satisfying `P`.
 
 This is the property that makes vanishing of sections at the `P`-objects stable under
 sheafification; see `CategoryTheory.Presheaf.subsingleton_obj_of_isLocallySurjective`. -/
-def IsCoveringRefinable (P : ObjectProperty C) : Prop :=
-  ∀ ⦃y : C⦄, P y → ∀ S : Sieve y, S ∈ J y →
-    ∃ T : Presieve y, T ≤ S.arrows ∧ Sieve.generate T ∈ J y ∧
+def IsCoveringRefinable (P : CategoryTheory.ObjectProperty C) : Prop :=
+  ∀ ⦃y : C⦄, P y → ∀ S : CategoryTheory.Sieve y, S ∈ J y →
+    ∃ T : CategoryTheory.Presieve y, T ≤ S.arrows ∧ CategoryTheory.Sieve.generate T ∈ J y ∧
       ∀ ⦃z : C⦄ ⦃f : z ⟶ y⦄, T f → P z
 
-variable {A : Type u'} [Category.{v'} A] {FA : A → A → Type*} {CA : A → Type w'}
-  [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory.{w'} A FA]
+variable {A : Type u'} [CategoryTheory.Category.{v'} A] {FA : A → A → Type*} {CA : A → Type w'}
+  [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [CategoryTheory.ConcreteCategory.{w'} A FA]
 
 /-- **Vanishing of sections at a covering-refinable family of objects passes along a locally
 surjective morphism into a separated presheaf.** If `φ : F ⟶ G` is locally surjective for `J`,
 the presheaf `G` is separated, the object property `P` is covering-refinable, and the sections of
 `F` vanish at every object satisfying `P`, then so do the sections of `G`. -/
 theorem subsingleton_obj_of_isLocallySurjective {F G : Cᵒᵖ ⥤ A} (φ : F ⟶ G)
-    [IsLocallySurjective J φ] (hG : IsSeparated J G) {P : ObjectProperty C}
+    [CategoryTheory.Presheaf.IsLocallySurjective J φ] (hG : CategoryTheory.Presheaf.IsSeparated J G) {P : CategoryTheory.ObjectProperty C}
     (hP : IsCoveringRefinable J P)
-    (hF : ∀ ⦃z : C⦄, P z → Subsingleton (ToType (F.obj (op z))))
-    {y : C} (hy : P y) : Subsingleton (ToType (G.obj (op y))) := by
+    (hF : ∀ ⦃z : C⦄, P z → Subsingleton (CategoryTheory.ToType (F.obj (op z))))
+    {y : C} (hy : P y) : Subsingleton (CategoryTheory.ToType (G.obj (op y))) := by
   refine ⟨fun a b => ?_⟩
   obtain ⟨T, hTS, hTcov, hTP⟩ := hP hy _
-    (J.intersection_covering (imageSieve_mem J φ a) (imageSieve_mem J φ b))
+    (J.intersection_covering (CategoryTheory.Presheaf.imageSieve_mem J φ a) (CategoryTheory.Presheaf.imageSieve_mem J φ b))
   refine hG y _ hTcov a b ?_
   rintro Z f ⟨W, g, h, hh, rfl⟩
   obtain ⟨⟨s, hs⟩, ⟨t, ht⟩⟩ := hTS _ _ hh
   have hst : G.map h.op a = G.map h.op b := by
     rw [← hs, ← ht, (hF (hTP hh)).elim s t]
-  rw [op_comp, G.map_comp, comp_apply, comp_apply, hst]
+  rw [CategoryTheory.op_comp, G.map_comp, CategoryTheory.comp_apply, CategoryTheory.comp_apply, hst]
 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

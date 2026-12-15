@@ -37,15 +37,17 @@ over `E`.
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Λ : Type*} [Preorder Λ] (E : Λ ⥤ FppfSheaf B S hS)
   (hthick : ∀ ⦃i j : Λ⦄ (g : i ⟶ j),
     Space.IsRepresentableThickeningULift.{u + 1} B S hS (E.map g).hom)
@@ -66,7 +68,7 @@ theorem mono_comp_sheafToPresheaf_map ⦃i j : Λ⦄ (g : i ⟶ j) :
 /-- The transported charts as a diagram of presheaves: the pushforward of `u₀` along each
 transition `E o ⟶ E j`. -/
 abbrev thickeningChartPresheaf : Λ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1) :=
-  monoPushforwardDiagram (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) o ho
+  CategoryTheory.monoPushforwardDiagram (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) o ho
     (mono_comp_sheafToPresheaf_map B S hS E hthick) u₀
 
 include hthick in
@@ -74,7 +76,7 @@ include hthick in
 `u₀` is étale representably by schemes. -/
 theorem isAlgebraicSpaceULift_thickeningChartPresheaf_obj
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ) :
     Space.IsAlgebraicSpaceULift.{u + 1} B S hS
       ((thickeningChartPresheaf B S hS E hthick o ho u₀).obj j) := by
   have := mono_map_hom_of_isRepresentableThickeningULift B S hS E hthick (homOfLE (ho j))
@@ -84,7 +86,7 @@ theorem isAlgebraicSpaceULift_thickeningChartPresheaf_obj
 /-- **The transported charts as a diagram of fppf sheaves.** -/
 def thickeningChart
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
     Λ ⥤ FppfSheaf B S hS :=
   ObjectProperty.lift (Presheaf.IsSheaf (BigFppfOver.topology B S hS) (A := Type (u + 1)))
     (thickeningChartPresheaf B S hS E hthick o ho u₀)
@@ -94,32 +96,32 @@ def thickeningChart
 /-- The projection of the transported charts to the stages. -/
 def thickeningChartπ
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
     thickeningChart B S hS E hthick o ho u₀ halg hu₀ ⟶ E where
-  app j := ObjectProperty.homMk ((monoPushforwardDiagramπ
+  app j := ObjectProperty.homMk ((CategoryTheory.monoPushforwardDiagramπ
     (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) o ho
     (mono_comp_sheafToPresheaf_map B S hS E hthick) u₀).app j)
   naturality _ _ f := ObjectProperty.hom_ext _
-    ((monoPushforwardDiagramπ (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
+    ((CategoryTheory.monoPushforwardDiagramπ (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
       o ho (mono_comp_sheafToPresheaf_map B S hS E hthick) u₀).naturality f)
 
 /-- The component of `thickeningChartπ` at `j` is the projection of the pushforward of `u₀` along
 `E o ⟶ E j`. -/
 theorem thickeningChartπ_app_hom
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ) :
     ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j).hom =
-      monoPushforward.π (E.map (homOfLE (ho j))).hom u₀ := rfl
+      CategoryTheory.monoPushforward.π (E.map (homOfLE (ho j))).hom u₀ := rfl
 
 /-- **The transported charts form an equifibered diagram over the stages**: the transition
 squares of `CategoryTheory.monoPushforwardDiagram` are cartesian among presheaves, and the
 forgetful functor from sheaves reflects them. -/
 theorem thickeningChartπ_equifibered
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) :
     (thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).Equifibered := by
   intro j j' f
-  have hpre := monoPushforwardDiagram_equifibered
+  have hpre := CategoryTheory.monoPushforwardDiagram_equifibered
     (E ⋙ sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) o ho
     (mono_comp_sheafToPresheaf_map B S hS E hthick) u₀ f
   refine IsPullback.of_map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
@@ -131,8 +133,8 @@ include hthick in
 a thickening of arbitrary order). -/
 theorem hasSchemePropertyULift_etale_thickeningChartπ_app
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ) :
-    Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale)
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ) :
+    Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale)
       ((thickeningChartπ B S hS E hthick o ho u₀ halg hu₀).app j).hom := by
   rw [thickeningChartπ_app_hom]
   have := mono_map_hom_of_isRepresentableThickeningULift B S hS E hthick (homOfLE (ho j))
@@ -142,10 +144,10 @@ theorem hasSchemePropertyULift_etale_thickeningChartπ_app
 chart is represented by an affine object of the site. -/
 theorem exists_isAffine_iso_thickeningChart_obj
     (halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (E.obj i).obj)
-    {U₀ : BigFppfOver B S hS} (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    {U₀ : BigFppfOver B S hS} (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (u₀ : uliftYoneda.{u + 1}.obj U₀ ⟶ (E.obj o).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ) :
-    ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ) :
+    ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty (((thickeningChart B S hS E hthick o ho u₀ halg hu₀).obj j).obj ≅
         uliftYoneda.{u + 1}.obj T) := by
   have := mono_map_hom_of_isRepresentableThickeningULift B S hS E hthick (homOfLE (ho j))
@@ -155,3 +157,4 @@ theorem exists_isAffine_iso_thickeningChart_obj
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

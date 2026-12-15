@@ -34,6 +34,7 @@ quasi-isomorphisms and `I` and `I'` are K-injective.
   a quasi-isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -41,22 +42,23 @@ open CategoryTheory Limits
 universe v u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {K' K I' I : CochainComplex C ℤ}
   (f : K' ⟶ K) (g : I' ⟶ I)
 
 /-- Pre- and postcomposition of a degree-`n` cochain `K ⟶ I'` with `f : K' ⟶ K` and
 `g : I' ⟶ I`, as an additive map to degree-`n` cochains `K' ⟶ I`. -/
-def cochainMap (n : ℤ) : Cochain K I' n →+ Cochain K' I n where
-  toFun z := (Cochain.ofHom f).comp (z.comp (Cochain.ofHom g) (add_zero n)) (zero_add n)
+def cochainMap (n : ℤ) : CochainComplex.HomComplex.Cochain K I' n →+ CochainComplex.HomComplex.Cochain K' I n where
+  toFun z := (CochainComplex.HomComplex.Cochain.ofHom f).comp (z.comp (CochainComplex.HomComplex.Cochain.ofHom g) (add_zero n)) (zero_add n)
   map_zero' := by simp
-  map_add' z z' := by simp [Cochain.comp_add]
+  map_add' z z' := by simp [CochainComplex.HomComplex.Cochain.comp_add]
 
 /-- The components of `cochainMap` are pre- and postcomposition with the components of `f` and
 `g`. -/
-lemma cochainMap_v (n p q : ℤ) (hpq : p + n = q) (z : Cochain K I' n) :
+lemma cochainMap_v (n p q : ℤ) (hpq : p + n = q) (z : CochainComplex.HomComplex.Cochain K I' n) :
     (cochainMap f g n z).v p q hpq = f.f p ≫ z.v p q hpq ≫ g.f q := by
-  simp [cochainMap, Cochain.zero_cochain_comp_v, Cochain.comp_zero_cochain_v, Cochain.ofHom_v]
+  simp [cochainMap, CochainComplex.HomComplex.Cochain.zero_cochain_comp_v, CochainComplex.HomComplex.Cochain.comp_zero_cochain_v, CochainComplex.HomComplex.Cochain.ofHom_v]
 
 /-- Pre- and postcomposition with `f` and `g`, as a morphism of Hom complexes
 `Hom(K, I') ⟶ Hom(K', I)`. -/
@@ -64,37 +66,37 @@ def homComplexMap : K.HomComplex I' ⟶ K'.HomComplex I where
   f n := AddCommGrpCat.ofHom (cochainMap f g n)
   comm' n m _ := by
     ext z
-    change δ n m ((Cochain.ofHom f).comp
-        ((z : Cochain K I' n).comp (Cochain.ofHom g) (add_zero n)) (zero_add n)) =
-      (Cochain.ofHom f).comp ((δ n m z).comp (Cochain.ofHom g) (add_zero m)) (zero_add m)
-    rw [δ_ofHom_comp, δ_comp_ofHom (z₁ := (z : Cochain K I' n)) (f := g) (m := m)]
+    change CochainComplex.HomComplex.δ n m ((CochainComplex.HomComplex.Cochain.ofHom f).comp
+        ((z : CochainComplex.HomComplex.Cochain K I' n).comp (CochainComplex.HomComplex.Cochain.ofHom g) (add_zero n)) (zero_add n)) =
+      (CochainComplex.HomComplex.Cochain.ofHom f).comp ((CochainComplex.HomComplex.δ n m z).comp (CochainComplex.HomComplex.Cochain.ofHom g) (add_zero m)) (zero_add m)
+    rw [CochainComplex.HomComplex.δ_ofHom_comp, CochainComplex.HomComplex.δ_comp_ofHom (z₁ := (z : CochainComplex.HomComplex.Cochain K I' n)) (f := g) (m := m)]
 
 /-- The components of `homComplexMap` are `cochainMap`. -/
 @[simp]
-lemma homComplexMap_f_apply (n : ℤ) (z : Cochain K I' n) :
+lemma homComplexMap_f_apply (n : ℤ) (z : CochainComplex.HomComplex.Cochain K I' n) :
     AddCommGrpCat.Hom.hom ((homComplexMap f g).f n) z = cochainMap f g n z := rfl
 
 /-- `cochainMap` commutes with the Hom-complex differential `δ`. -/
-lemma cochainMap_δ (n m : ℤ) (z : Cochain K I' n) :
-    cochainMap f g m (δ n m z) = δ n m (cochainMap f g n z) :=
+lemma cochainMap_δ (n m : ℤ) (z : CochainComplex.HomComplex.Cochain K I' n) :
+    cochainMap f g m (CochainComplex.HomComplex.δ n m z) = CochainComplex.HomComplex.δ n m (cochainMap f g n z) :=
   (ConcreteCategory.congr_hom ((homComplexMap f g).comm n m) z).symm
 
 /-- Pre- and postcomposition with `f` and `g`, on degree-`n` cocycles. -/
-def cocycleMap (n : ℤ) : Cocycle K I' n →+ Cocycle K' I n where
+def cocycleMap (n : ℤ) : CochainComplex.HomComplex.Cocycle K I' n →+ CochainComplex.HomComplex.Cocycle K' I n where
   toFun z := (z.postcomp g).precomp f
   map_zero' := by ext; simp
-  map_add' z z' := by ext; simp [Cochain.comp_add]
+  map_add' z z' := by ext; simp [CochainComplex.HomComplex.Cochain.comp_add]
 
 /-- Pre- and postcomposition with `f` and `g`, on degree-`n` cohomology classes. -/
-def cohomologyClassMap (n : ℤ) : CohomologyClass K I' n →+ CohomologyClass K' I n :=
-  CohomologyClass.descAddMonoidHom
-    ((CohomologyClass.mkAddMonoidHom K' I n).comp (cocycleMap f g n)) (by
+def cohomologyClassMap (n : ℤ) : CochainComplex.HomComplex.CohomologyClass K I' n →+ CochainComplex.HomComplex.CohomologyClass K' I n :=
+  CochainComplex.HomComplex.CohomologyClass.descAddMonoidHom
+    ((CochainComplex.HomComplex.CohomologyClass.mkAddMonoidHom K' I n).comp (cocycleMap f g n)) (by
       intro z hz
-      change CohomologyClass.mk (cocycleMap f g n z) = 0
-      rw [CohomologyClass.mk_eq_zero_iff]
+      change CochainComplex.HomComplex.CohomologyClass.mk (cocycleMap f g n z) = 0
+      rw [CochainComplex.HomComplex.CohomologyClass.mk_eq_zero_iff]
       obtain ⟨m, hm, β, hβ⟩ := hz
       refine ⟨m, hm, cochainMap f g m β, ?_⟩
-      change δ m n (cochainMap f g m β) = cochainMap f g n (z : Cochain K I' n)
+      change CochainComplex.HomComplex.δ m n (cochainMap f g m β) = cochainMap f g n (z : CochainComplex.HomComplex.Cochain K I' n)
       rw [← cochainMap_δ f g m n β, hβ])
 
 /-- Postcomposition with an isomorphism is bijective on morphisms out of a fixed object. -/
@@ -126,28 +128,28 @@ lemma cohomologyClassMap_bijective [QuasiIso f] [QuasiIso g] [I'.IsKInjective] [
     convert (postcomp_bijective (Q.map (g⟦n⟧')) (Q.obj K')).comp hpre using 1
     funext x
     simp
-  have hcomp : (CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).toFun ∘
+  have hcomp : (CochainComplex.HomComplex.CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).toFun ∘
       cohomologyClassMap f g n =
       (fun x : Q.obj K ⟶ Q.obj (I'⟦n⟧) ↦ Q.map f ≫ x ≫ Q.map (g⟦n⟧')) ∘
-        (CohomologyClass.homAddEquiv (K := K) (L := I') (n := n)).toFun := by
+        (CochainComplex.HomComplex.CohomologyClass.homAddEquiv (K := K) (L := I') (n := n)).toFun := by
     funext x
-    obtain ⟨z, rfl⟩ := CohomologyClass.mk_surjective x
+    obtain ⟨z, rfl⟩ := CochainComplex.HomComplex.CohomologyClass.mk_surjective x
     simp only [cohomologyClassMap]
-    change CohomologyClass.toHom (CohomologyClass.mk (cocycleMap f g n z)) = _
-    rw [CohomologyClass.toHom_mk]
-    dsimp [CohomologyClass.homAddEquiv]
-    change Q.map (Cocycle.equivHomShift.symm (cocycleMap f g n z)) =
-      Q.map f ≫ CohomologyClass.toHom (CohomologyClass.mk z) ≫ Q.map (g⟦n⟧')
-    rw [CohomologyClass.toHom_mk]
-    simp [cocycleMap, Cocycle.equivHomShift_symm_precomp, Cocycle.equivHomShift_symm_postcomp,
+    change CochainComplex.HomComplex.CohomologyClass.toHom (CochainComplex.HomComplex.CohomologyClass.mk (cocycleMap f g n z)) = _
+    rw [CochainComplex.HomComplex.CohomologyClass.toHom_mk]
+    dsimp [CochainComplex.HomComplex.CohomologyClass.homAddEquiv]
+    change Q.map (CochainComplex.HomComplex.Cocycle.equivHomShift.symm (cocycleMap f g n z)) =
+      Q.map f ≫ CochainComplex.HomComplex.CohomologyClass.toHom (CochainComplex.HomComplex.CohomologyClass.mk z) ≫ Q.map (g⟦n⟧')
+    rw [CochainComplex.HomComplex.CohomologyClass.toHom_mk]
+    simp [cocycleMap, CochainComplex.HomComplex.Cocycle.equivHomShift_symm_precomp, CochainComplex.HomComplex.Cocycle.equivHomShift_symm_postcomp,
       Functor.map_comp]
     rfl
   refine (Function.Bijective.of_comp_iff'
-    (CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).bijective _).1 ?_
+    (CochainComplex.HomComplex.CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).bijective _).1 ?_
   change Function.Bijective
-    ((CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).toFun ∘ cohomologyClassMap f g n)
+    ((CochainComplex.HomComplex.CohomologyClass.homAddEquiv (K := K') (L := I) (n := n)).toFun ∘ cohomologyClassMap f g n)
   rw [hcomp]
-  exact hF.comp (CohomologyClass.homAddEquiv (K := K) (L := I') (n := n)).bijective
+  exact hF.comp (CochainComplex.HomComplex.CohomologyClass.homAddEquiv (K := K) (L := I') (n := n)).bijective
 
 /-- The left homology map data exhibiting `cohomologyClassMap` as the map induced by
 `homComplexMap` on the homology of the Hom complexes, computed through
@@ -156,13 +158,13 @@ noncomputable def homComplexMapLeftHomologyMapData (n : ℤ) :
     ShortComplex.LeftHomologyMapData
       ((HomologicalComplex.shortComplexFunctor AddCommGrpCat (ComplexShape.up ℤ) n).map
         (homComplexMap f g))
-      (leftHomologyData K I' n) (leftHomologyData K' I n) where
+      (CochainComplex.HomComplex.leftHomologyData K I' n) (CochainComplex.HomComplex.leftHomologyData K' I n) where
   φK := AddCommGrpCat.ofHom (cocycleMap f g n)
   φH := AddCommGrpCat.ofHom (cohomologyClassMap f g n)
   commi := by ext z; rfl
   commf' := by
     ext z
-    exact Cocycle.ext (ConcreteCategory.congr_hom ((homComplexMap f g).comm _ _) z).symm
+    exact CochainComplex.HomComplex.Cocycle.ext (ConcreteCategory.congr_hom ((homComplexMap f g).comm _ _) z).symm
   commπ := by ext z; rfl
 
 /-- Pre- and postcomposition with quasi-isomorphisms `f` and `g` is a quasi-isomorphism of Hom
@@ -176,3 +178,4 @@ theorem homComplexMap_quasiIso [QuasiIso f] [QuasiIso g] [I'.IsKInjective] [I.Is
 end CochainComplex.HomComplex
 
 end
+end Stacks

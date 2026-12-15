@@ -24,7 +24,9 @@ the covering relation `⋖` would force simple quotients, which requires `M` to 
 
 @[expose] public section
 
+namespace Stacks
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
@@ -38,7 +40,7 @@ def IsQuotientEquivQuotientCyclic (N₁ N₂ : Submodule R M) : Prop :=
 /-- Adjoining a single generator `a` to a submodule `N'` yields a cyclic subquotient:
 `N'.IsQuotientEquivQuotientCyclic (N' ⊔ R ∙ a)`. -/
 theorem isQuotientEquivQuotientCyclic_sup_span_singleton (N' : Submodule R M) (a : M) :
-    N'.IsQuotientEquivQuotientCyclic (N' ⊔ Submodule.span R {a}) :=
+    (Stacks.Submodule.IsQuotientEquivQuotientCyclic N' (N' ⊔ Submodule.span R {a})) :=
   ⟨le_sup_left, exists_quotient_sup_span_singleton_equiv N' a⟩
 
 variable (R) in
@@ -56,7 +58,7 @@ theorem isQuotientEquivQuotientCyclic_filtrationOfFinGeneratingFamily {n : ℕ} 
 all finitely generated. The filtration is `filtrationOfFinGeneratingFamily`, adding one generator at
 a time. -/
 theorem exists_relSeries_isQuotientEquivQuotientCyclic_of_family {n : ℕ} (g : Fin n → M) :
-    ∃ X : RelSeries {(N₁, N₂) | N₁.IsQuotientEquivQuotientCyclic N₂},
+    ∃ X : RelSeries {(N₁, N₂) | (Stacks.Submodule.IsQuotientEquivQuotientCyclic N₁ N₂)},
       X.head = ⊥ ∧ X.last = Submodule.span R (Set.range g) ∧ ∀ i, Module.Finite R (X i) :=
   ⟨⟨n, filtrationOfFinGeneratingFamily R g,
       fun i => isQuotientEquivQuotientCyclic_filtrationOfFinGeneratingFamily R g i⟩,
@@ -77,10 +79,11 @@ finite length). -/
 @[stacks 00KZ]
 theorem Module.Finite.exists_relSeries_isQuotientEquivQuotientCyclic (R M : Type*) [Ring R]
     [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    ∃ X : RelSeries {(N₁, N₂) | N₁.IsQuotientEquivQuotientCyclic N₂},
+    ∃ X : RelSeries {(N₁, N₂) | (Stacks.Submodule.IsQuotientEquivQuotientCyclic N₁ N₂)},
       X.head = (⊥ : Submodule R M) ∧ X.last = ⊤ ∧ ∀ i, Module.Finite R (X i) := by
   obtain ⟨n, g, hg⟩ :=
     Submodule.fg_iff_exists_fin_generating_family.1 (Module.Finite.fg_top (R := R) (M := M))
   obtain ⟨X, hhead, hlast, hfin⟩ :=
     Submodule.exists_relSeries_isQuotientEquivQuotientCyclic_of_family (R := R) g
   exact ⟨X, hhead, hlast.trans hg, hfin⟩
+end Stacks

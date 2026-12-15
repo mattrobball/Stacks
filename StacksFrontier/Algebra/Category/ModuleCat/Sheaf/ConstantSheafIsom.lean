@@ -148,7 +148,7 @@ variable [UnivLE.{max u v, t}] [HasWeakSheafify J (Type t)]
 containing the site. Mathlib's instance is pinned to the section universe `max u v`. -/
 theorem isLocallyInjective_toSheafify_type (P : Cᵒᵖ ⥤ Type t) :
     Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J P) :=
-  have := GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE J P
+  have := CategoryTheory.GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE J P
   (Presheaf.isLocallyInjective_iff_of_fac J
     (toSheafify_plusPlusIsoSheafify_hom J (Type t) P)).2 inferInstance
 
@@ -156,7 +156,7 @@ theorem isLocallyInjective_toSheafify_type (P : Cᵒᵖ ⥤ Type t) :
 containing the site. -/
 theorem isLocallySurjective_toSheafify_type (P : Cᵒᵖ ⥤ Type t) :
     Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J P) :=
-  have := GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE J P
+  have := CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE J P
   (Presheaf.isLocallySurjective_iff_of_fac J
     (toSheafify_plusPlusIsoSheafify_hom J (Type t) P)).2 inferInstance
 

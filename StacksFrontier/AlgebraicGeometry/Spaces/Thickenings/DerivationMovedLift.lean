@@ -57,17 +57,19 @@ the space of objects and the structure morphism is the source.
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W T : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (W₀ : ClosedSubspaces B S hS W.obj)
   (e₀ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -199,13 +201,13 @@ theorem exists_hom_restrictedSharpThroughThickening_eq_movedLiftData_g
     q hbase p q (e₀ ≫ subspaceInclusion B S hS W W₀).hom
     (fun V _ jc ψ hV hψ ↦ by
       obtain ⟨-, V', q', hq, hV'aff⟩ := hV
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS T.obj).obj V')) := hV'aff
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS W.obj).obj
             (indexOfChartDiagram B S hS q (⟨V, V', q', hq.symm⟩ :
               ChartDiagram B S hS W.obj T.obj q.hom)).right.unop)) :=
-        (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS W.obj).obj V)))
       refine ⟨?_, fun Ww k t hkt ↦ ?_⟩
       · refine (yoneda_map_comp_chart_hom_comp_eq_of_index B S hS Z hZ.1 c
@@ -405,3 +407,4 @@ theorem existsUnique_hom_agreeOnIdeal_derivation_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

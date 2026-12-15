@@ -89,17 +89,17 @@ The kernel clause of [Stacks, Tag 02OB] bounds the kernel of `Hᵖ(X, ℱ) ⟶ H
 and the bound reads `Hᵖ(X, ℱ) ⊆ 𝔪 Hᵖ(X, ℱ)`. -/
 theorem top_le_smul_top_cohomologyOverBase {d : ℕ}
     (hfib : ∀ s : Spec (.of A), topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] {p : ℕ} (hp : d < p)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {p : ℕ} (hp : d < p)
     (m : Ideal A) [m.IsMaximal] :
     (⊤ : Submodule A (cohomologyOverBase A f p F)) ≤
       m • (⊤ : Submodule A (cohomologyOverBase A f p F)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := { }
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have : AlgebraicGeometry.IsNoetherian X := { }
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨c, hker, -, -⟩ :=
     exists_uniform_bound_cohomology_idealPowerQuotient_of_02O8 A f ‹IsProper f› m F
-      (_root_.AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent ‹_›) p
+      (CoherentAbelian.stacksIsCoherent_of_isCoherent ‹_›) p
       Stacks.FormalFunctions.isReesFinite_cohomologyIdealPowerSystem
   -- The cohomology of `ℱ / 𝔪 ^ (c + 1) ℱ` vanishes, so the projection is the zero map.
   have hzero : IsZero (cohomologyOverBase A f p
@@ -131,7 +131,7 @@ maximal `𝔪`; Nakayama ([Stacks, Tag 00DV]) then produces `r` with `r - 1 ∈ 
 module, whence `r ∈ 𝔪` and `1 ∈ 𝔪`. -/
 theorem isZero_rightDerived_moduleGlobalSections_of_forall_fiber_dim_le {d : ℕ}
     (hfib : ∀ s : Spec (.of A), topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] {p : ℕ} (hp : d < p) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {p : ℕ} (hp : d < p) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).obj F) := by
   have : Module.Finite A ↥(cohomologyOverBase A f p F) :=
     Stacks.Algebraization.moduleFinite_cohomologyOverBase A f F p

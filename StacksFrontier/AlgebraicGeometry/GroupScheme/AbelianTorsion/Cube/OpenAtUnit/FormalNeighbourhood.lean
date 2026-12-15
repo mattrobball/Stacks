@@ -62,7 +62,7 @@ abbrev truncationBase (n : ℕ) : Spec (.of (R ⧸ I ^ (n + 1))) ⟶ Spec (.of R
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I ^ (n + 1))))
 
 /-- The thickening `P_n = P ×_{Spec R} Spec(R / I^{n+1})`. -/
-abbrev truncation (n : ℕ) : Scheme.{u} := pullback f (truncationBase I n)
+abbrev truncation (n : ℕ) : Scheme.{u} := Limits.pullback f (truncationBase I n)
 
 /-- The closed immersion `P_n ⟶ P`. -/
 abbrev truncationι (n : ℕ) : truncation f I n ⟶ P := pullback.fst f (truncationBase I n)
@@ -229,9 +229,9 @@ theorem exists_isTrivial_of_forall_truncation [IsNoetherianRing R] [IsProper f] 
       SheafOfModules.unit (truncation f I n).ringCatSheaf))
     (x : Spec (.of R)) (hx : x ∈ Set.range (truncationBase I 0).base) :
     ∃ U : (Spec (.of R)).Opens, x ∈ U ∧
-      AlgebraicGeometry.SheafOfModules.IsTrivial (pullback f U.ι).presheaf
+      AlgebraicGeometry.SheafOfModules.IsTrivial (Limits.pullback f U.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback f U.ι).IsSheaf)
+          (Limits.pullback f U.ι).IsSheaf)
         ((RingedSpaceModuleAdjunction.modulePullback
           (pullback.fst f U.ι).toLRSHom.toShHom).obj L) := by
   obtain ⟨s, hs⟩ := exists_forall_mem_nonvanishingLocus_of_forall_truncation f I L htriv

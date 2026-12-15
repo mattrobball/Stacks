@@ -137,17 +137,19 @@ normalization data identifies it with the normalization morphism of the space.
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -206,9 +208,9 @@ assertions, is
 `AlgebraicGeometry.Space.isFinite_normalization_and_exists_isDenseOpenSubspace_isRegular`. -/
 theorem exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular (f : X ⟶ Y)
     (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)) :
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     ∃ V : Subfunctor Y, IsDenseOpenSubspace B S hS hf.1 V ∧
-      HasEtaleLocalProperty B S hS V.toFunctor (fun T : Scheme.{u} => IsRegular T) := by
+      HasEtaleLocalProperty B S hS V.toFunctor (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   have hYsp : IsAlgebraicSpace B S hS Y := hf.1
   have hXsp : IsAlgebraicSpace B S hS X := hf.2.2.1
   have hprop : IsProper B S hS f := hf.2.2.2.2.1
@@ -218,7 +220,7 @@ theorem exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular (f : X ⟶ Y)
       (isFiniteTypeOnCharts_unitModule B S hS hXsp)
   refine ⟨V, hVdense, ?_⟩
   have hVsp : IsAlgebraicSpace B S hS V.toFunctor := hVdense.1.1
-  have hPull : IsAlgebraicSpace B S hS (pullback f V.ι) :=
+  have hPull : IsAlgebraicSpace B S hS (Limits.pullback f V.ι) :=
     isAlgebraicSpace_pullback B S hS f V.ι hXsp hVsp hYsp
   have hsnd : IsSurjective B S hS (pullback.snd f V.ι) :=
     isSurjective_pullback_snd B S hS hXsp hYsp hVsp f V.ι
@@ -226,12 +228,12 @@ theorem exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular (f : X ⟶ Y)
   have hfst : IsEtale B S hS (pullback.fst f V.ι) :=
     isEtale_pullback_fst B S hS hXsp hYsp hVsp f V.ι
       (isEtale_of_isOpenImmersion B S hS hVdense.1.2)
-  have hPullReg : HasEtaleLocalProperty B S hS (pullback f V.ι)
-      (fun T : Scheme.{u} => IsRegular T) :=
-    (exists_atlas_iff_forall_etale B S hS (pullback f V.ι)
-      (fun T : Scheme.{u} => IsRegular T) hPull).mpr fun W g hg =>
+  have hPullReg : HasEtaleLocalProperty B S hS (Limits.pullback f V.ι)
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) :=
+    (exists_atlas_iff_forall_etale B S hS (Limits.pullback f V.ι)
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) hPull).mpr fun W g hg =>
         (exists_atlas_iff_forall_etale B S hS X
-          (fun T : Scheme.{u} => IsRegular T) hXsp).mp hXreg W
+          (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) hXsp).mp hXreg W
           (g ≫ pullback.fst f V.ι) (hfst W g hg)
   exact hasEtaleLocalProperty_isRegular_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation
     B S hS hPull hVsp (pullback.snd f V.ι) hVfp hVflat hsnd hPullReg
@@ -289,8 +291,8 @@ criterion of finiteness of the ring map on sections. This is the local instance 
 `StacksFrontier/AlgebraicGeometry/Morphisms/Normalization/Japanese.lean`, restated because it is not
 exported. -/
 local instance hasAffineProperty_finiteProp' :
-    HasAffineProperty finiteProp.{u} (affineAnd RingHom.Finite) := by
-  rw [HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
+    AlgebraicGeometry.HasAffineProperty finiteProp.{u} (AlgebraicGeometry.affineAnd RingHom.Finite) := by
+  rw [AlgebraicGeometry.HasAffineProperty.affineAnd_iff _ RingHom.finite_respectsIso
     RingHom.finite_localizationPreserves.away RingHom.finite_ofLocalizationSpan]
   intro X Y f
   simp [finiteProp, _root_.AlgebraicGeometry.isFinite_iff]
@@ -302,10 +304,10 @@ private theorem relative_inverseImage_isFinite_yoneda_map' {Zν Z : BigFppfOver 
     (p : Zν ⟶ Z)
     (hp : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map p) := by
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
       (@_root_.AlgebraicGeometry.IsFinite.{u})
@@ -321,11 +323,11 @@ This is the source's Step 2 run as written. The finiteness assertion of Stacks 0
 the hypothesis on global functions, for any quasi-compact `Y` with locally Noetherian charts:
 that is `AlgebraicGeometry.Space.isFinite_normalization_of_regular_alteration`. -/
 theorem NormalizationData.isFinite_hom_of_regular_alteration {Z : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
     [_root_.AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
     (f : X ⟶ yoneda.obj Z) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (h02O6 : ∃ φ : Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤) →+*
         ↥(RingCat.sectionsSubring
           (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u})),
@@ -350,8 +352,8 @@ theorem NormalizationData.isFinite_hom_of_regular_alteration {Z : BigFppfOver B 
   let : Nonempty ((⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens)) :=
     ⟨⟨Classical.arbitrary ((BigFppfOver.toScheme B S hS).obj Z), by simp⟩⟩
   have hAnoeth : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤) :=
-    IsLocallyNoetherian.component_noetherian
-      ⟨⊤, isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj Z)⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj Z)⟩
   let : IsDomain Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤) :=
     _root_.AlgebraicGeometry.IsIntegral.component_integral
       (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens)
@@ -360,23 +362,23 @@ theorem NormalizationData.isFinite_hom_of_regular_alteration {Z : BigFppfOver B 
         (FractionRing Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
     module_finite_integralClosure_of_finite_isIntegrallyClosed _ _ hφinj
   -- over the affine `Z` the normalization morphism is the spectrum of that integral closure
-  let : IsReduced ((BigFppfOver.toScheme B S hS).obj Z) :=
+  let : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj Z) :=
     (_root_.AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced
       ((BigFppfOver.toScheme B S hS).obj Z)).mp inferInstance |>.2
   have hchart : _root_.AlgebraicGeometry.IsFinite
       (Scheme.normalization ((BigFppfOver.toScheme B S hS).obj Z) hZfin) := by
-    refine (IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := finiteProp.{u})
+    refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := finiteProp.{u})
       (fun _ : Unit => (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens)) (by simp)).mpr
         fun _ => ?_
-    have hSpec : _root_.AlgebraicGeometry.IsFinite (Spec.map (CommRingCat.ofHom
+    have hSpec : _root_.AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
           (integralClosure Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)
             (FractionRing Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)))))) := by
       rw [_root_.AlgebraicGeometry.IsFinite.SpecMap_iff]
       exact RingHom.finite_algebraMap.mpr hBfin
-    let eZ : Spec (.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)) ≅
+    let eZ : AlgebraicGeometry.Spec (.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)) ≅
         (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens).toScheme :=
-      (isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj Z)).isoSpec.symm
+      (AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj Z)).isoSpec.symm
     have hcomm := preimageNormalizationIsoSpecIntegralClosure_hom_comp
       (X := (BigFppfOver.toScheme B S hS).obj Z) (hX := hZfin)
       (U := (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens)) (e := eZ)
@@ -397,7 +399,7 @@ theorem NormalizationData.isFinite_hom_of_regular_alteration {Z : BigFppfOver B 
     rw [← cancel_epi q, IsIso.hom_inv_id_assoc]
     simpa only [Category.comp_id] using hpb.w
   have hrel := (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       (inv q) (yoneda.map p)).mpr (relative_inverseImage_isFinite_yoneda_map' B S hS p hpFinite)
   rw [hD]
@@ -407,3 +409,4 @@ theorem NormalizationData.isFinite_hom_of_regular_alteration {Z : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

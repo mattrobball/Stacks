@@ -101,14 +101,16 @@ tagged on the main statement of the chain, not here.
 * [Stacks Project, Tag 023E](https://stacks.math.columbia.edu/tag/023E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   Pseudofunctor.LocallyDiscreteOpToCat
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
@@ -116,7 +118,7 @@ namespace QuasicoherentDescentData
 
 section Coherence
 
-variable {Z Y Y' Y'' : Scheme.{u}}
+variable {Z Y Y' Y'' : AlgebraicGeometry.Scheme.{u}}
 
 /-- `AlgebraicGeometry.pullModComp`, in the spelling of the pseudofunctor's `mapComp'`: it is the
 comparison 2-isomorphism of `AlgebraicGeometry.modulePullbackPseudofunctor` at the factorization,
@@ -183,7 +185,7 @@ the comparisons taken at the new factorizations.
 This is the form in which the candidate transitions of the Zariski descent datum are fed to the
 descent of morphisms: they are morphisms between *single* pullbacks, while a descent datum asks
 for morphisms between *twofold* ones. -/
-theorem pullHom_pullModComp_conj {Z₁ Z₂ : Scheme.{u}}
+theorem pullHom_pullModComp_conj {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
     {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
     {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))} (p₁ : Y ⟶ Z₁) (p₂ : Y ⟶ Z₂)
     (g : Y' ⟶ Y) (gp₁ : Y' ⟶ Z₁) (gp₂ : Y' ⟶ Z₂) (e₁ : g ≫ p₁ = gp₁) (e₂ : g ≫ p₂ = gp₂)
@@ -206,7 +208,7 @@ end Coherence
 
 section Gluing
 
-variable {V : Scheme.{u}} {𝒱 : PreZeroHypercover.{v} V}
+variable {V : AlgebraicGeometry.Scheme.{u}} {𝒱 : PreZeroHypercover.{v} V}
 
 /-- **The restriction maps of the presheaf of morphisms are `pullHom`.**  For a morphism `m` of
 the category of schemes over `V` with target the object `p : Y ⟶ V`, the action of
@@ -219,7 +221,7 @@ that presheaf with the displayed condition on `pullHom` in one step is the same 
 equality taken at both of its occurrences at once, and that exhausts the heartbeat budget, while
 each occurrence separately is immediate. -/
 theorem presheafHom_map_eq (A B : modulePullbackPseudofunctor.obj (.mk (op V)))
-    {Y : Scheme.{u}} (p : Y ⟶ V) (Z : Over V) (m : Z ⟶ Over.mk p)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ V) (Z : Over V) (m : Z ⟶ Over.mk p)
     (φ : pullMod p A ⟶ pullMod p B) :
     (modulePullbackPseudofunctor.presheafHom A B).map m.op φ =
       pullHom φ m.left Z.hom Z.hom (Over.w m) (Over.w m) :=
@@ -236,7 +238,7 @@ compatibility condition is exactly the one stated here, and in particular no com
 isomorphism of the pullback pseudofunctor occurs in it. -/
 noncomputable def ofObjHom (A B : modulePullbackPseudofunctor.obj (.mk (op V)))
     (σ : ∀ i, pullMod (𝒱.f i) A ⟶ pullMod (𝒱.f i) B)
-    (hσ : ∀ {Y : Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
+    (hσ : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
       (hd₁ : d₁ ≫ 𝒱.f i₁ = y) (hd₂ : d₂ ≫ 𝒱.f i₂ = y),
       pullHom (σ i₁) d₁ y y hd₁ hd₁ = pullHom (σ i₂) d₂ y y hd₂ hd₂) :
     (modulePullbackPseudofunctor.toDescentData 𝒱.f).obj A ⟶
@@ -250,7 +252,7 @@ noncomputable def ofObjHom (A B : modulePullbackPseudofunctor.obj (.mk (op V)))
 /-- The components of `ofObjHom` are the members of the family it is built from. -/
 theorem ofObjHom_hom (A B : modulePullbackPseudofunctor.obj (.mk (op V)))
     (σ : ∀ i, pullMod (𝒱.f i) A ⟶ pullMod (𝒱.f i) B)
-    (hσ : ∀ {Y : Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
+    (hσ : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
       (hd₁ : d₁ ≫ 𝒱.f i₁ = y) (hd₂ : d₂ ≫ 𝒱.f i₂ = y),
       pullHom (σ i₁) d₁ y y hd₁ hd₁ = pullHom (σ i₂) d₂ y y hd₂ hd₂) (i : 𝒱.I₀) :
     (ofObjHom A B σ hσ).hom i = σ i :=
@@ -263,7 +265,7 @@ restriction to the canonical descent data relative to the family is a bijection 
 This is the fpqc sheaf condition `AlgebraicGeometry.isSheafFor_presheafHom_fpqc` for the presheaf
 of morphisms, read through that equivalence. -/
 theorem bijective_toDescentData_map_of_mem_fpqcPrecoverage (𝒱 : PreZeroHypercover.{v} V)
-    (h𝒱 : 𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} V)
+    (h𝒱 : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} V)
     (A B : modulePullbackPseudofunctor.obj (.mk (op V))) (hA : A.IsQuasicoherent)
     (hB : B.IsQuasicoherent) :
     Function.Bijective
@@ -283,10 +285,10 @@ The compatibility makes the family a morphism of the two canonical descent data,
 `bijective_toDescentData_map_of_mem_fpqcPrecoverage` produces a morphism on the base restricting
 to it. -/
 theorem exists_map_eq_of_pullHom_compatible (𝒱 : PreZeroHypercover.{v} V)
-    (h𝒱 : 𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} V)
+    (h𝒱 : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} V)
     (A B : modulePullbackPseudofunctor.obj (.mk (op V))) (hA : A.IsQuasicoherent)
     (hB : B.IsQuasicoherent) (σ : ∀ i, pullMod (𝒱.f i) A ⟶ pullMod (𝒱.f i) B)
-    (hσ : ∀ {Y : Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
+    (hσ : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
       (hd₁ : d₁ ≫ 𝒱.f i₁ = y) (hd₂ : d₂ ≫ 𝒱.f i₂ = y),
       pullHom (σ i₁) d₁ y y hd₁ hd₁ = pullHom (σ i₂) d₂ y y hd₂ hd₂) :
     ∃ τ : A ⟶ B, ∀ i,
@@ -309,13 +311,13 @@ variables: `exists_pullHom_eq_of_compatible` passes the proofs its own statement
 that the rewriting by `pullHom_pullModComp_conj` is checked once, here.  Carried out inline at
 the members of a concrete covering family, the same rewriting does not finish within the
 kernel's budget. -/
-theorem pullHom_pullModComp_conj_eq {Z₁ Z₂ : Scheme.{u}}
+theorem pullHom_pullModComp_conj_eq {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
     {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
     {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))} (p₁ : V ⟶ Z₁) (p₂ : V ⟶ Z₂)
-    {X₁ X₂ : Scheme.{u}} (g₁ : X₁ ⟶ V) (g₂ : X₂ ⟶ V)
+    {X₁ X₂ : AlgebraicGeometry.Scheme.{u}} (g₁ : X₁ ⟶ V) (g₂ : X₂ ⟶ V)
     (L₁ : pullMod (g₁ ≫ p₁) M₁ ⟶ pullMod (g₁ ≫ p₂) M₂)
     (L₂ : pullMod (g₂ ≫ p₁) M₁ ⟶ pullMod (g₂ ≫ p₂) M₂)
-    {Y : Scheme.{u}} (y : Y ⟶ V) (d₁ : Y ⟶ X₁) (d₂ : Y ⟶ X₂)
+    {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) (d₁ : Y ⟶ X₁) (d₂ : Y ⟶ X₂)
     (hd₁ : d₁ ≫ g₁ = y) (hd₂ : d₂ ≫ g₂ = y)
     (k₁ : d₁ ≫ g₁ ≫ p₁ = y ≫ p₁) (k₁' : d₁ ≫ g₁ ≫ p₂ = y ≫ p₂)
     (k₂ : d₂ ≫ g₂ ≫ p₁ = y ≫ p₁) (k₂' : d₂ ≫ g₂ ≫ p₂ = y ≫ p₂)
@@ -339,12 +341,12 @@ isomorphisms, so that the compatibility and the conclusion both read at the leve
 pullbacks; `pullHom_pullModComp_conj_eq` transports the compatibility across the conjugation,
 and the conjugating isomorphisms cancel from the conclusion. -/
 theorem exists_pullHom_eq_of_compatible (𝒱 : PreZeroHypercover.{v} V)
-    (h𝒱 : 𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} V) {Z₁ Z₂ : Scheme.{u}}
+    (h𝒱 : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} V) {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
     {M₁ : modulePullbackPseudofunctor.obj (.mk (op Z₁))}
     {M₂ : modulePullbackPseudofunctor.obj (.mk (op Z₂))} (p₁ : V ⟶ Z₁) (p₂ : V ⟶ Z₂)
     (hM₁ : (pullMod p₁ M₁).IsQuasicoherent) (hM₂ : (pullMod p₂ M₂).IsQuasicoherent)
     (L : ∀ i : 𝒱.I₀, pullMod (𝒱.f i ≫ p₁) M₁ ⟶ pullMod (𝒱.f i ≫ p₂) M₂)
-    (hL : ∀ {Y : Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
+    (hL : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) (i₁ i₂ : 𝒱.I₀) (d₁ : Y ⟶ 𝒱.X i₁) (d₂ : Y ⟶ 𝒱.X i₂)
       (hd₁ : d₁ ≫ 𝒱.f i₁ = y) (hd₂ : d₂ ≫ 𝒱.f i₂ = y),
       pullHom (L i₁) d₁ (y ≫ p₁) (y ≫ p₂) (by rw [← Category.assoc, hd₁])
           (by rw [← Category.assoc, hd₁]) =
@@ -371,18 +373,18 @@ end Gluing
 
 section Commutations
 
-variable {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
 
 /-- A morphism to an affine open of the base lying over `q` stays over `q` after composition with
 a further morphism. -/
-theorem comp_affineCover_f_eq (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
-    (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) {Y : Scheme.{u}} (y : Y ⟶ V) :
+theorem comp_affineCover_f_eq (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
+    (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) {Y : AlgebraicGeometry.Scheme.{u}} (y : Y ⟶ V) :
     (y ≫ g) ≫ S.affineCover.f a = y ≫ q := by
   rw [Category.assoc, hg]
 
 /-- **A morphism into the base change of `𝒰` lies over the base through the second projection
 too**, the fibre-product square commuting. -/
-theorem pullbackSnd_comp_base_eq {V : Scheme.{u}} (q : V ⟶ S) (i : 𝒰.I₀) {Y : Scheme.{u}}
+theorem pullbackSnd_comp_base_eq {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S) (i : 𝒰.I₀) {Y : AlgebraicGeometry.Scheme.{u}}
     (d : Y ⟶ pullback q (𝒰.f i)) (y : Y ⟶ V) (hd : d ≫ pullback.fst q (𝒰.f i) = y) :
     (d ≫ pullback.snd q (𝒰.f i)) ≫ 𝒰.f i = y ≫ q := by
   rw [Category.assoc, ← pullback.condition, ← Category.assoc, hd]
@@ -391,15 +393,15 @@ theorem pullbackSnd_comp_base_eq {V : Scheme.{u}} (q : V ⟶ S) (i : 𝒰.I₀) 
 morphism, is the composite of the induced morphism to the base with that morphism.  It is stated
 separately because the index of the base change has to be typed as an index of `𝒰` for a rewrite
 to be possible at all. -/
-theorem comp_pullbackFst_comp_eq {V T : Scheme.{u}} (q : V ⟶ S) (i : 𝒰.I₀) (g : V ⟶ T)
-    {Y : Scheme.{u}} (d : Y ⟶ pullback q (𝒰.f i)) (y : Y ⟶ V)
+theorem comp_pullbackFst_comp_eq {V T : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S) (i : 𝒰.I₀) (g : V ⟶ T)
+    {Y : AlgebraicGeometry.Scheme.{u}} (d : Y ⟶ pullback q (𝒰.f i)) (y : Y ⟶ V)
     (hd : d ≫ pullback.fst q (𝒰.f i) = y) :
     d ≫ pullback.fst q (𝒰.f i) ≫ g = y ≫ g := by
   rw [← Category.assoc, hd]
 
 /-- **A member of the base change of `𝒰` maps compatibly to an affine open of the base and to a
 member of `𝒰`**, which is what `…localTransition` asks for. -/
-theorem pullbackFst_comp_eq (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
+theorem pullbackFst_comp_eq (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
     (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) (i : 𝒰.I₀) :
     (pullback.fst q (𝒰.f i) ≫ g) ≫ S.affineCover.f a = pullback.snd q (𝒰.f i) ≫ 𝒰.f i := by
   rw [Category.assoc, hg]; exact pullback.condition
@@ -407,8 +409,8 @@ theorem pullbackFst_comp_eq (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶
 /-- **A scheme over a member of the base change of `𝒰` maps compatibly to an affine open of the
 base and to a member of `𝒰`.**  This is `pullbackFst_comp_eq` read after a further morphism, and
 it is the hypothesis the restricted local transition carries. -/
-theorem comp_pullbackSnd_eq (a : S.affineCover.I₀) {V : Scheme.{u}} (q : V ⟶ S)
-    (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) (i : 𝒰.I₀) {Y : Scheme.{u}}
+theorem comp_pullbackSnd_eq (a : S.affineCover.I₀) {V : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ S)
+    (g : V ⟶ S.affineCover.X a) (hg : g ≫ S.affineCover.f a = q) (i : 𝒰.I₀) {Y : AlgebraicGeometry.Scheme.{u}}
     (d : Y ⟶ pullback q (𝒰.f i)) (y : Y ⟶ V) (hd : d ≫ pullback.fst q (𝒰.f i) = y) :
     (y ≫ g) ≫ S.affineCover.f a = (d ≫ pullback.snd q (𝒰.f i)) ≫ 𝒰.f i :=
   (comp_affineCover_f_eq a q g hg y).trans (pullbackSnd_comp_base_eq 𝒰 q i d y hd).symm
@@ -432,7 +434,7 @@ corresponding member of the base change, and `…pullHom_pullHom` turns the rest
 member into the restriction to it. -/
 theorem zariskiTransitionOverAnyBase : ZariskiTransitionOverAnyBase.{v, u} := by
   intro S 𝒰 h𝒰 D a b V q g₁ g₂ hg₁ hg₂
-  have key : ∀ (i : 𝒰.I₀) {W : Scheme.{u}} (d : W ⟶ pullback q (𝒰.f i)) (m₁ : W ⟶ _) (m₂ : W ⟶ _)
+  have key : ∀ (i : 𝒰.I₀) {W : AlgebraicGeometry.Scheme.{u}} (d : W ⟶ pullback q (𝒰.f i)) (m₁ : W ⟶ _) (m₂ : W ⟶ _)
       (c : W ⟶ 𝒰.X i) (hk₁ : d ≫ pullback.fst q (𝒰.f i) ≫ g₁ = m₁)
       (hk₂ : d ≫ pullback.fst q (𝒰.f i) ≫ g₂ = m₂) (hc : d ≫ pullback.snd q (𝒰.f i) = c)
       (h₁ : m₁ ≫ S.affineCover.f a = c ≫ 𝒰.f i) (h₂ : m₂ ≫ S.affineCover.f b = c ≫ 𝒰.f i),
@@ -503,3 +505,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

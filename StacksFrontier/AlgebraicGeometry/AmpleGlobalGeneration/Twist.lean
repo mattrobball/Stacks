@@ -93,7 +93,7 @@ No tag attribute is attached: nothing here is the statement of a tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 
@@ -193,7 +193,7 @@ assumed of `L` beyond invertibility. The direct sum is produced as a bilimit bic
 `StacksFrontier/AlgebraicGeometry/HighTwistDevissage/FiniteSum.lean`. -/
 theorem exists_epi_biproduct_of_epi_free {ι : Type u} [Finite ι] (n : ℤ) (F : X.Modules)
     (π : freeModule X ι ⟶ F ⊗ tensorPowModule X L n) (hπ : Epi π) :
-    ∃ (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit) (p : b.pt ⟶ F),
+    ∃ (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit) (p : b.pt ⟶ F),
       Epi p ∧ b.pt.IsQuasicoherent := by
   have := hπ
   have := isEquivalence_tensorRight L (-n)

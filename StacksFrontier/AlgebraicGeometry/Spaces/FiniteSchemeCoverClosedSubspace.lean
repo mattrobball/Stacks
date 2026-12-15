@@ -40,15 +40,17 @@ same image in `C` lands in the graph, where the projection to `C` is the inclusi
   `AlgebraicGeometry.Space.IsEtaleSectionClosed`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -61,14 +63,14 @@ theorem preimage_le_range_diagonal_of_forall {P : (BigFppfOver B S hS)ᵒᵖ ⥤
       (∃ t : yoneda.obj Z ⟶ T.toFunctor, t ≫ T.ι = a ≫ g) → a = b) :
     T.preimage (pullback.fst g g ≫ g) ≤ Subfunctor.range (pullback.diagonal g) := by
   intro Z w hw
-  let l : yoneda.obj Z.unop ⟶ pullback g g := yonedaEquiv.symm w
+  let l : yoneda.obj Z.unop ⟶ Limits.pullback g g := yonedaEquiv.symm w
   have hl : yonedaEquiv l = w := yonedaEquiv.apply_symm_apply w
   have hmem : yonedaEquiv (l ≫ pullback.fst g g ≫ g) ∈ T.obj (op Z.unop) := by
     rw [yonedaEquiv_comp, hl]
     exact hw
   have hab : l ≫ pullback.fst g g = l ≫ pullback.snd g g :=
     h Z.unop _ _ (by rw [Category.assoc, Category.assoc, pullback.condition])
-      ((Subfunctor.mem_obj_iff_exists T _).1 (by simpa only [Category.assoc] using hmem) |>.imp
+      ((CategoryTheory.Subfunctor.mem_obj_iff_exists T _).1 (by simpa only [Category.assoc] using hmem) |>.imp
         fun t ht => by rw [ht, Category.assoc])
   refine ⟨yonedaEquiv (l ≫ pullback.fst g g), ?_⟩
   rw [← yonedaEquiv_comp, ← hl]
@@ -92,7 +94,7 @@ theorem isOpenImmersion_lift_of_comp_eq {P : AlgebraicSpaces B S hS} {E : BigFpp
     rw [← cancel_mono C.val.ι, Category.assoc, Subfunctor.fromPreimage_ι, ← Category.assoc,
       Subfunctor.lift_ι, hγ₀]
   have hφ : IsEtale B S hS (C.val.fromPreimage iE) :=
-    isEtale_of_isPullback_of_isAlgebraicSpace B S hS (Subfunctor.isPullback_preimage iE C.val) hCE.1
+    isEtale_of_isPullback_of_isAlgebraicSpace B S hS (CategoryTheory.Subfunctor.isPullback_preimage iE C.val) hCE.1
       C.property.1 hEalg P.property hiE
   exact isOpenImmersion_of_isEtale_of_mono B S hS _ hW.1 hCE.1
     (isEtale_of_isEtale_over B S hS hW.1 hCE.1 C.property.1 _ W.ι _
@@ -146,13 +148,13 @@ theorem eq_of_comp_eq_of_preimage_le_range {P : (BigFppfOver B S hS)ᵒᵖ ⥤ T
       (∃ t : yoneda.obj Z ⟶ C.toFunctor, t ≫ C.ι = a' ≫ eG.hom ≫ G.ι ≫ iE) →
       ∃ a'' : yoneda.obj Z ⟶ W.toFunctor, a'' ≫ γ₀ = a' ≫ eG.hom ≫ G.ι := by
     rintro a' ⟨t, ht⟩
-    obtain ⟨ã, hã⟩ := (Subfunctor.mem_obj_iff_exists (C.preimage iE) (a' ≫ eG.hom ≫ G.ι)).1 (by
+    obtain ⟨ã, hã⟩ := (CategoryTheory.Subfunctor.mem_obj_iff_exists (C.preimage iE) (a' ≫ eG.hom ≫ G.ι)).1 (by
       change iE.app _ (yonedaEquiv (a' ≫ eG.hom ≫ G.ι)) ∈ C.obj _
       rw [← yonedaEquiv_comp]
       simp only [Category.assoc]
       rw [← ht, yonedaEquiv_comp]
       exact (yonedaEquiv t).property)
-    obtain ⟨χ, hχ⟩ := (Subfunctor.mem_obj_iff_exists (Subfunctor.range γ) ã).1 (hGR _ (by
+    obtain ⟨χ, hχ⟩ := (CategoryTheory.Subfunctor.mem_obj_iff_exists (Subfunctor.range γ) ã).1 (hGR _ (by
       change (C.preimage iE).ι.app _ (yonedaEquiv ã) ∈ G.obj _
       rw [← yonedaEquiv_comp, hã, ← Category.assoc, yonedaEquiv_comp]
       exact (yonedaEquiv (a' ≫ eG.hom)).property))
@@ -238,7 +240,7 @@ theorem exists_etaleChart_mono_over_closedSubspace {X : (BigFppfOver B S hS)ᵒ�
 locally through that chart.** The closed subspace of finite presentation can in addition be asked
 to satisfy a chart condition satisfied by `C`. -/
 theorem exists_isFinitePresentation_factorsZariskiLocallyThrough_of_closedSubspace
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (P : AlgebraicSpaces B S hS) (hPqc : IsQuasiCompactSpace B S hS P.obj)
     (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ P.obj) (q : P.obj ⟶ X) {V : BigFppfOver B S hS}
@@ -251,10 +253,10 @@ theorem exists_isFinitePresentation_factorsZariskiLocallyThrough_of_closedSubspa
     {m : ℕ} {U : Fin m → BigFppfOver B S hS}
     [∀ i, CompactSpace ((BigFppfOver.toScheme B S hS).obj (U i))]
     (φ : ∀ i, yoneda.obj (U i) ⟶ P.obj)
-    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
+    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @AlgebraicGeometry.Etale
       (BigFppfOver.toScheme B S hS)) (φ i))
     (J₀ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).IdealSheafData)
-    (hJ₀ : ∀ i, (J₀ i).IsFiniteType) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
+    (hJ₀ : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (J₀ i))) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
     ∃ (T : ClosedSubspaces B S hS P.obj) (Y : BigFppfOver B S hS) (e : yoneda.obj Y ≅
         T.val.toFunctor),
       IsFinitePresentation B S hS T.val.ι ∧ C.val ≤ T.val ∧ (∀ i,
@@ -307,3 +309,4 @@ theorem exists_isFinitePresentation_factorsZariskiLocallyThrough_of_closedSubspa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

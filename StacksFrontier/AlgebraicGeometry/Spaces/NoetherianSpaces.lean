@@ -38,27 +38,30 @@ The definition is an abbreviation, so a client can use its three components dire
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over `S` is *Noetherian* when it is quasi-compact, quasi-separated and
 locally Noetherian. Quasi-separatedness is the absolute notion of Stacks 03BS, part (3), which
 is why the containment `hZ` of the terminal scheme in the site is required; local
 Noetherianity is the étale-local scheme property `AlgebraicGeometry.IsLocallyNoetherian`. -/
 @[stacks 03EA]
-abbrev IsNoetherian (hZ : B.Contains (⊤_ Scheme.{u}))
+abbrev IsNoetherian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   IsQuasiCompactSpace B S hS F ∧
     IsAbsolutelyQuasiSeparated B S hS hZ F ∧
-      HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X)
+      HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

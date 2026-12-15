@@ -49,17 +49,19 @@ the chart scheme — and are compared on sections, chart by chart and affine ope
 * [Stacks Project, Tag 01R8](https://stacks.math.columbia.edu/tag/01R8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Counit
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of modules from the small étale site to the small Zariski site of a scheme
 preserves limits. -/
@@ -72,8 +74,9 @@ end Counit
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a sheaf of ideals `N ⊆ 𝒪_X` cartesian on affine charts and
 an étale scheme chart `A` of `X`, the sections over an affine open `V` of the chart scheme of the
@@ -85,7 +88,7 @@ theorem unitSubmodule_idealSheafDataOfChart_obj_affine
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
     (A : SmallEtale B S hS X.obj) (V : (chartScheme A).affineOpens) :
-    (idealSheafDataOfChart B S hS X N hN A).unitSubmodule.toSubmodule.obj (op V.val) =
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (idealSheafDataOfChart B S hS X N hN A)).toSubmodule.obj (op V.val) =
       Ideal.map (openChartTopRingHom B S hS X A V.val)
         (N.obj (op (openChart B S hS X.obj A V.val))) :=
   Scheme.IdealSheafData.unitSubmodule_obj_affine _ V
@@ -96,9 +99,9 @@ defining ideal sheaf `𝓘_Z` of Stacks 03MB induces on the chart `A`. -/
 theorem unitSubmodule_ker_rep_snd
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (A : SmallEtale B S hS X.obj) :
-    (((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker).unitSubmodule =
-      (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
-        (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A).unitSubmodule :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker)) =
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
+        (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A)) :=
   congrArg Scheme.IdealSheafData.unitSubmodule
     (ker_rep_snd_eq_idealSheafDataOfChart B S hS X Z A)
 
@@ -109,8 +112,8 @@ along `AlgebraicGeometry.Scheme.Opens.topIso`. -/
 theorem unitSubmodule_ker_rep_snd_obj_affine
     (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
     (A : SmallEtale B S hS X.obj) (V : (chartScheme A).affineOpens) :
-    (((BigFppfOver.toScheme B S hS).map
-        (Z.property.2.rep.snd A.obj.hom)).ker).unitSubmodule.toSubmodule.obj
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (((BigFppfOver.toScheme B S hS).map
+        (Z.property.2.rep.snd A.obj.hom)).ker)).toSubmodule.obj
         (op V.val) =
       Ideal.map (openChartTopRingHom B S hS X A V.val)
         (definingIdealAt B S hS X Z (op (openChart B S hS X.obj A V.val))) := by
@@ -132,7 +135,7 @@ theorem eq_unitSubmodule_idealSheafDataOfChart_of_obj_affine
       P.toSubmodule.obj (op V.val) =
         Ideal.map (openChartTopRingHom B S hS X A V.val)
           (N.obj (op (openChart B S hS X.obj A V.val)))) :
-    P = (idealSheafDataOfChart B S hS X N hN A).unitSubmodule :=
+    P = (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (idealSheafDataOfChart B S hS X N hN A)) :=
   Scheme.Modules.submodule_eq_of_obj_affineOpens_eq P _ fun V =>
     (h V).trans
       (unitSubmodule_idealSheafDataOfChart_obj_affine B S hS X N hN A V).symm
@@ -140,3 +143,4 @@ theorem eq_unitSubmodule_idealSheafDataOfChart_of_obj_affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

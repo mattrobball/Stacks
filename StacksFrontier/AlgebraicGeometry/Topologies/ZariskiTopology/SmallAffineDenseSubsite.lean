@@ -50,9 +50,10 @@ topoi available. Those instances are recorded here.
 * [Stacks Project, Tag 0F1B](https://stacks.math.columbia.edu/tag/0F1B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -109,7 +110,7 @@ private theorem exists_bounded_openCover_refinement
   let F := deduplicateFamily Q
   have hF : B.IsCovering ⟨T, F⟩ := by
     refine ⟨?_, (deduplicateFamily_card_le
-      (hcomb : Q.CombinatoriallyEquivalent representative)).trans hrepresentative.2⟩
+      (hcomb : (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q representative))).trans hrepresentative.2⟩
     change (F.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology _
     rw [PreZeroHypercover.presieve₀_map, deduplicateFamily_presieve₀,
       ← PreZeroHypercover.presieve₀_map]
@@ -200,7 +201,7 @@ private theorem smallAffineZariski_standard_refinement
   let T := target.obj.obj.left
   let T' := B.inclusion.obj T
   let : IsAffine T' := target.property
-  obtain ⟨V, refinement, hfinite, hbasic⟩ := U.exists_isStandardZariski_refinement
+  obtain ⟨V, refinement, hfinite, hbasic⟩ := (AlgebraicGeometry.Scheme.OpenCover.exists_isStandardZariski_refinement U)
   obtain ⟨F, hF, hFfinite, hopen, hcomparison⟩ := exists_bounded_openCover_refinement B T V
   choose source comparison hcomparison using hcomparison
   have haffine (i : F.I₀) : IsAffine (B.inclusion.obj (F.X i)) := by
@@ -348,3 +349,4 @@ public theorem SmallAffineZariski.inclusion_isSpecialCocontinuous
 end AlgebraicGeometry
 
 end
+end Stacks

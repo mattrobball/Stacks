@@ -236,7 +236,7 @@ variable {α : Type*} [CompleteLattice α]
 
 /-- A family `F` monotone in each of two indices ranging over a directed preorder has the
 same supremum as its diagonal. -/
-private lemma iSup_iSup_eq_iSup_diag {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.iSup_iSup_eq_iSup_diag {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     {F : ι → ι → α} (hF : ∀ ⦃i i' j j'⦄, i ≤ i' → j ≤ j' → F i j ≤ F i' j') :
     ⨆ i, ⨆ j, F i j = ⨆ i, F i i :=
   le_antisymm (iSup₂_le fun i j ↦
@@ -247,13 +247,13 @@ private lemma iSup_iSup_eq_iSup_diag {ι : Type*} [Preorder ι] [IsDirectedOrder
 variable (Q : ℤ → α)
 
 /-- The supremum of `Q` over the interval `[-m, m]` increases with `m`. -/
-private lemma monotone_biSup_Icc_natCast :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.monotone_biSup_Icc_natCast :
     Monotone fun m : ℕ ↦ ⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), Q i := fun _ _ _ ↦
   biSup_mono (Set.Icc_subset_Icc (by omega) (by omega))
 
 /-- Every integer lies in `[-m, m]` for some natural number `m`, so the suprema of `Q` over
 these intervals exhaust the supremum of `Q` over all of `ℤ`. -/
-private lemma iSup_biSup_Icc_natCast :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.iSup_biSup_Icc_natCast :
     ⨆ m : ℕ, ⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), Q i = ⨆ i, Q i :=
   le_antisymm (iSup_le fun _ ↦ iSup₂_le fun i _ ↦ le_iSup Q i)
     (iSup_le fun i ↦ le_iSup_of_le i.natAbs (le_iSup₂_of_le i ⟨by omega, by omega⟩ le_rfl))
@@ -265,7 +265,7 @@ section Finitary
 variable {C : Type*} [Category C]
 
 /-- The closure under retracts commutes with arbitrary suprema. -/
-private lemma retractClosure_iSup {ι : Sort*} (Q : ι → ObjectProperty C) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.retractClosure_iSup {ι : Sort*} (Q : ι → ObjectProperty C) :
     (⨆ i, Q i).retractClosure = ⨆ i, (Q i).retractClosure := by
   refine le_antisymm ?_ (iSup_le fun i ↦ monotone_retractClosure (le_iSup Q i))
   rintro X ⟨Y, hY, ⟨r⟩⟩
@@ -275,7 +275,7 @@ private lemma retractClosure_iSup {ι : Sort*} (Q : ι → ObjectProperty C) :
 
 /-- The closure under limits of *finite* shapes is finitary: it commutes with the supremum
 of a monotone family of properties indexed by a nonempty directed preorder. -/
-private lemma limitsClosure_iSup {β : Type*} (J : β → Type*) [∀ b, Category (J b)]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.limitsClosure_iSup {β : Type*} (J : β → Type*) [∀ b, Category (J b)]
     [∀ b, Finite (J b)] {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {Q : ι → ObjectProperty C} (hQ : Monotone Q) :
     (⨆ i, Q i).limitsClosure J = ⨆ i, (Q i).limitsClosure J := by
@@ -298,22 +298,22 @@ private lemma limitsClosure_iSup {β : Type*} (J : β → Type*) [∀ b, Categor
         limitsClosure_monotone _ (hQ (hM j)) _ (hf j)⟩
 
 /-- The closure under finite direct sums is finitary. -/
-private lemma binaryProductsClosure_iSup {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.binaryProductsClosure_iSup {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {Q : ι → ObjectProperty C} (hQ : Monotone Q) :
     (⨆ i, Q i).binaryProductsClosure = ⨆ i, (Q i).binaryProductsClosure :=
-  limitsClosure_iSup _ hQ
+  Stacks.CategoryTheory.ObjectProperty.limitsClosure_iSup _ hQ
 
 /-- The closure under shifts already contains the closure under isomorphisms. -/
-private lemma shiftClosure_isoClosure {A : Type*} [AddMonoid A] [HasShift C A]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.shiftClosure_isoClosure {A : Type*} [AddMonoid A] [HasShift C A]
     (P : ObjectProperty C) : P.isoClosure.shiftClosure A = P.shiftClosure A :=
   le_antisymm (by rw [shiftClosure_le_iff, isoClosure_le_iff]; exact le_shiftClosure P)
     (monotone_shiftClosure P.le_isoClosure)
 
 /-- The closure of `P` under shifts is the increasing union of the shifts of `P` in the
 ranges `[-m, m]`. -/
-private lemma iSup_biSup_shift_Icc_eq_shiftClosure [HasShift C ℤ] (P : ObjectProperty C) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.iSup_biSup_shift_Icc_eq_shiftClosure [HasShift C ℤ] (P : ObjectProperty C) :
     ⨆ m : ℕ, (⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), P.isoClosure.shift i) = P.shiftClosure ℤ := by
-  rw [iSup_biSup_Icc_natCast, ← shiftClosure_eq_iSup, shiftClosure_isoClosure]
+  rw [Stacks.CategoryTheory.ObjectProperty.iSup_biSup_Icc_natCast, ← shiftClosure_eq_iSup, Stacks.CategoryTheory.ObjectProperty.shiftClosure_isoClosure]
 
 end Finitary
 
@@ -325,7 +325,7 @@ variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditiv
 /-- The extension product commutes with arbitrary suprema in its first variable: an
 extension of a fixed `B` by an object satisfying one of the `A i` is an extension of `B` by
 an object satisfying `A i` for a single `i`. -/
-private lemma extensionProduct_iSup_left {ι : Sort*} (A : ι → ObjectProperty C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_iSup_left {ι : Sort*} (A : ι → ObjectProperty C)
     (B : ObjectProperty C) :
     extensionProduct (⨆ i, A i) B = ⨆ i, extensionProduct (A i) B := by
   refine le_antisymm ?_ (iSup_le fun i ↦ monotone_extensionProduct_left _ (le_iSup A i))
@@ -335,7 +335,7 @@ private lemma extensionProduct_iSup_left {ι : Sort*} (A : ι → ObjectProperty
   exact ⟨i, Y, Z, f, g, h, hT, hi, hZ⟩
 
 /-- The extension product commutes with arbitrary suprema in its second variable. -/
-private lemma extensionProduct_iSup_right {ι : Sort*} (A : ObjectProperty C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_iSup_right {ι : Sort*} (A : ObjectProperty C)
     (B : ι → ObjectProperty C) :
     extensionProduct A (⨆ i, B i) = ⨆ i, extensionProduct A (B i) := by
   refine le_antisymm ?_ (iSup_le fun i ↦ monotone_extensionProduct_right _ (le_iSup B i))
@@ -346,29 +346,29 @@ private lemma extensionProduct_iSup_right {ι : Sort*} (A : ObjectProperty C)
 
 /-- Iterated extension products are finitary: `n` extensions of members of a monotone family
 indexed by a directed preorder can be performed inside a single member of the family. -/
-private lemma extensionProductIter_iSup {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProductIter_iSup {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     {Q : ι → ObjectProperty C} (hQ : Monotone Q) (n : ℕ) :
     (⨆ i, Q i).extensionProductIter n = ⨆ i, (Q i).extensionProductIter n := by
   induction n with
   | zero => simp
   | succ n ih =>
-      rw [extensionProductIter_succ, ih, extensionProduct_iSup_left]
-      simp only [extensionProduct_iSup_right, extensionProductIter_succ]
-      exact iSup_iSup_eq_iSup_diag fun _ _ _ _ h h' ↦
+      rw [extensionProductIter_succ, ih, Stacks.CategoryTheory.ObjectProperty.extensionProduct_iSup_left]
+      simp only [Stacks.CategoryTheory.ObjectProperty.extensionProduct_iSup_right, extensionProductIter_succ]
+      exact Stacks.CategoryTheory.ObjectProperty.iSup_iSup_eq_iSup_diag fun _ _ _ _ h h' ↦
         (monotone_extensionProduct_left _ (hQ h)).trans
           (monotone_extensionProduct_right _ (monotone_extensionProductIter (hQ h') n))
 
 /-- The three finitariness lemmas at once: the objects reachable from a supremum of a
 monotone family `Q` by finite direct sums, `n` extensions and retracts are those reachable
 in the same way from a single `Q i`. -/
-private lemma retractClosure_extensionProductIter_binaryProductsClosure_iSup {ι : Type*}
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.retractClosure_extensionProductIter_binaryProductsClosure_iSup {ι : Type*}
     [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {Q : ι → ObjectProperty C} (hQ : Monotone Q)
     (n : ℕ) :
     ((⨆ i, Q i).binaryProductsClosure.extensionProductIter n).retractClosure =
       ⨆ i, ((Q i).binaryProductsClosure.extensionProductIter n).retractClosure := by
-  rw [binaryProductsClosure_iSup hQ,
-    extensionProductIter_iSup (fun _ _ h ↦ limitsClosure_monotone _ (hQ h)) n,
-    retractClosure_iSup]
+  rw [Stacks.CategoryTheory.ObjectProperty.binaryProductsClosure_iSup hQ,
+    Stacks.CategoryTheory.ObjectProperty.extensionProductIter_iSup (fun _ _ h ↦ limitsClosure_monotone _ (hQ h)) n,
+    Stacks.CategoryTheory.ObjectProperty.retractClosure_iSup]
 
 /-- Only boundedly many shifts are needed in the triangulated envelope: the objects
 reachable from `P` by shifts, finite direct sums, retracts and at most `n` extensions form
@@ -377,15 +377,15 @@ the shifts of `P` in the range `[-m, m]`. In the notation of the Stacks project,
 `n ≥ 1` we have `⟨E⟩ₙ = ⋃_{m ≥ 1} smd(add(E[-m, m])^{⋆ n})`, the right-hand equality of
 [Stacks, Tag 0FX9], which holds without the octahedron axiom; the complete lemma is
 `triangEnvelopeIter_eq_and_triangEnvelopeIter_add`. -/
-public theorem triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter
     (P : ObjectProperty C) (n : ℕ) :
     P.triangEnvelopeIter n =
       ⨆ m : ℕ, ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ),
         P.isoClosure.shift i).binaryProductsClosure.extensionProductIter n).retractClosure := by
   rw [triangEnvelopeIter, retractClosure_extensionProductIter_retractClosure,
-    ← iSup_biSup_shift_Icc_eq_shiftClosure P]
-  exact retractClosure_extensionProductIter_binaryProductsClosure_iSup
-    (monotone_biSup_Icc_natCast _) n
+    ← Stacks.CategoryTheory.ObjectProperty.iSup_biSup_shift_Icc_eq_shiftClosure P]
+  exact Stacks.CategoryTheory.ObjectProperty.retractClosure_extensionProductIter_binaryProductsClosure_iSup
+    (Stacks.CategoryTheory.ObjectProperty.monotone_biSup_Icc_natCast _) n
 
 /-- The descriptions of the levels of the triangulated envelope, [Stacks, Tag 0FX9]. Write
 `⟨P⟩ₙ₊₁ = P.triangEnvelopeIter n` (Mathlib counts extensions, so its index is one less than the
@@ -405,7 +405,7 @@ source's statement is the case `P = ObjectProperty.singleton E`. `[IsTriangulate
 source's "triangulated": the octahedron axiom gives the associativity of `⋆`
 ([Stacks, Tag 0FX1]) used in the second and last conjuncts. -/
 @[stacks 0FX9]
-public theorem triangEnvelopeIter_eq_and_triangEnvelopeIter_add [IsTriangulated C]
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_eq_and_triangEnvelopeIter_add [IsTriangulated C]
     (P : ObjectProperty C) :
     P.triangEnvelopeIter 0 = (P.shiftClosure ℤ).binaryProductsClosure.retractClosure ∧
     (∀ n : ℕ, P.triangEnvelopeIter (n + 1) =
@@ -420,7 +420,7 @@ public theorem triangEnvelopeIter_eq_and_triangEnvelopeIter_add [IsTriangulated 
     ∀ n n' : ℕ, P.triangEnvelopeIter (n + n' + 1) =
       (extensionProduct (P.triangEnvelopeIter n) (P.triangEnvelopeIter n')).retractClosure := by
   refine ⟨P.triangEnvelopeIter_zero, fun n ↦ ?_, fun n ↦ ?_, fun n ↦ ?_,
-    triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter P, fun n n' ↦ ?_⟩
+    Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter P, fun n n' ↦ ?_⟩
   · rw [triangEnvelopeIter_succ, triangEnvelopeIter_zero]
   · rw [triangEnvelopeIter_succ', triangEnvelopeIter_zero]
   · rw [triangEnvelopeIter_zero]
@@ -438,8 +438,8 @@ variable {C : Type*} [Category C] [HasZeroMorphisms C]
 /-- A strictly full subcategory of a category with zero morphisms which is stable under
 retracts is saturated in the sense of [Stacks, Tag 05RB]: a direct summand of an object of
 the subcategory again lies in it, since `X` is a retract of `X ⊞ Y`. -/
-private lemma isSaturated_of_isStableUnderRetracts (Q : ObjectProperty C)
-    [Q.IsStableUnderRetracts] : Q.IsSaturated where
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isSaturated_of_isStableUnderRetracts (Q : ObjectProperty C)
+    [Q.IsStableUnderRetracts] : (Stacks.CategoryTheory.ObjectProperty.IsSaturated Q) where
   isoClosure_of_biprod_left {X Y} _ h := by
     rw [Q.isoClosure_eq_self] at h ⊢
     exact Q.prop_of_retract ⟨biprod.inl, biprod.fst, by simp⟩ h
@@ -458,8 +458,8 @@ variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditiv
 is stable under retracts: if `X` is a retract of `Y`, then `X⟦1⟧`'s inclusion is a split
 monomorphism, so the third map of any distinguished triangle on the inclusion vanishes, the
 triangle splits, and `X` is a direct summand of `Y`. -/
-public lemma isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms
-    (Q : ObjectProperty C) [Q.IsClosedUnderIsomorphisms] [Q.IsSaturated] :
+public lemma _root_.Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms
+    (Q : ObjectProperty C) [Q.IsClosedUnderIsomorphisms] [(Stacks.CategoryTheory.ObjectProperty.IsSaturated Q)] :
     Q.IsStableUnderRetracts where
   of_retract {X Y} ret hY := by
     obtain ⟨Z, g, h, mem⟩ := distinguished_cocone_triangle ret.i
@@ -471,7 +471,7 @@ public lemma isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms
       exact (cancel_mono (ret.i⟦(1 : ℤ)⟧')).1 (by simpa using h1)
     obtain ⟨e, -, -⟩ := exists_iso_binaryBiproduct_of_distTriang _ mem h0
     have hQ : Q.isoClosure (X ⊞ Z) := Q.le_isoClosure _ (Q.prop_of_iso e hY)
-    exact Q.isoClosure_eq_self ▸ IsSaturated.isoClosure_of_biprod_left hQ
+    exact Q.isoClosure_eq_self ▸ Stacks.CategoryTheory.ObjectProperty.IsSaturated.isoClosure_of_biprod_left hQ
 
 /-- The triangulated envelope `⟨P⟩ = ⋃ₙ ⟨P⟩ₙ` of a nonempty object property `P` of a
 triangulated category is the union over `n, m` of the subcategories `smd(add(P[-m, m])^{⋆ n})`;
@@ -479,20 +479,20 @@ it is closed under isomorphisms (strictly full), saturated (thick) and a triangu
 subcategory; and it is contained in a strictly full, saturated triangulated subcategory `Q`
 exactly when `P` is, so that it is the smallest such subcategory containing `P`. -/
 @[stacks 0ATG, sga "4½ Etat_0 2.3.3" "more general"]
-public theorem triangEnvelope_eq_iSup_and_isSaturated_and_le_iff
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelope_eq_iSup_and_isSaturated_and_le_iff
     (P : ObjectProperty C) [P.Nonempty] [IsTriangulated C] :
     (P.triangEnvelope = ⨆ n : ℕ, ⨆ m : ℕ,
         ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ),
           P.isoClosure.shift i).binaryProductsClosure.extensionProductIter n).retractClosure) ∧
-      P.triangEnvelope.IsClosedUnderIsomorphisms ∧ P.triangEnvelope.IsSaturated ∧
+      P.triangEnvelope.IsClosedUnderIsomorphisms ∧ (Stacks.CategoryTheory.ObjectProperty.IsSaturated P.triangEnvelope) ∧
       P.triangEnvelope.IsTriangulated ∧
-      ∀ Q : ObjectProperty C, Q.IsClosedUnderIsomorphisms → Q.IsSaturated → Q.IsTriangulated →
+      ∀ Q : ObjectProperty C, Q.IsClosedUnderIsomorphisms → (Stacks.CategoryTheory.ObjectProperty.IsSaturated Q) → Q.IsTriangulated →
         (P.triangEnvelope ≤ Q ↔ P ≤ Q) := by
-  refine ⟨?_, inferInstance, isSaturated_of_isStableUnderRetracts _, inferInstance,
+  refine ⟨?_, inferInstance, Stacks.CategoryTheory.ObjectProperty.isSaturated_of_isStableUnderRetracts _, inferInstance,
     fun Q _ _ _ => ?_⟩
   · rw [triangEnvelope]
-    exact iSup_congr (triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter P)
-  · have := isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms Q
+    exact iSup_congr (Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_eq_iSup_retractClosure_extensionProductIter P)
+  · have := Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms Q
     exact P.triangEnvelope_le_iff
 
 end Retracts
@@ -509,7 +509,7 @@ shifts of the objects satisfying `P` is zero; equivalently, if every nonzero obj
 integer `n` and a nonzero map `E ⟶ K⟦n⟧` from an object `E` satisfying `P`
 (`isWeakTriangulatedGenerator_iff`). -/
 @[stacks 09SJ "(3)"]
-public def IsWeakTriangulatedGenerator (P : ObjectProperty C) : Prop :=
+public def _root_.Stacks.CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (P : ObjectProperty C) : Prop :=
   ∀ K : C, (P.shiftClosure ℤ).rightOrthogonal K → IsZero K
 
 /-- A weak generator in the source's own words: `P` is a weak generator if and only if for every
@@ -518,8 +518,8 @@ nonzero object `K` there are an object `E` satisfying `P`, an integer `n` and a 
 [Stacks, Tag 09SJ](3). -/
 @[stacks 09SJ "(3), in the source's literal form: for every nonzero K an integer n and a nonzero \
   map E ⟶ K⟦n⟧"]
-public theorem isWeakTriangulatedGenerator_iff (P : ObjectProperty C) :
-    P.IsWeakTriangulatedGenerator ↔
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff (P : ObjectProperty C) :
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator P) ↔
       ∀ K : C, ¬ IsZero K → ∃ E, P E ∧ ∃ (n : ℤ) (f : E ⟶ K⟦n⟧), f ≠ 0 := by
   -- A shift is an equivalence, hence a right adjoint, hence preserves zero morphisms, and it is
   -- faithful: so it reflects the vanishing of a morphism, with no additivity assumption.
@@ -557,7 +557,7 @@ variable {C : Type*} [Category C] [HasZeroMorphisms C]
 
 /-- The left orthogonal of a property of objects is stable under retracts: a map out of a retract
 `X` of `X'` factors through `X'`. -/
-private lemma leftOrthogonal_isStableUnderRetracts (P : ObjectProperty C) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_isStableUnderRetracts (P : ObjectProperty C) :
     P.leftOrthogonal.IsStableUnderRetracts where
   of_retract {X X'} h hX' Z f hZ := by
     have hf : h.i ≫ h.r ≫ f = f := by rw [← Category.assoc, h.retract, Category.id_comp]
@@ -575,12 +575,12 @@ If the triangulated envelope of an object property `P` is everything, then an ob
 receives only zero maps from the shifts of the objects of `P` — equivalently, an object `Y` with
 `Hom(X, Y⟦n⟧) = 0` for every `X` satisfying `P` and every `n : ℤ` — is a zero object. -/
 @[stacks 09SL]
-public theorem IsClassicalTriangulatedGenerator.isZero_of_rightOrthogonal_shiftClosure
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.isZero_of_rightOrthogonal_shiftClosure
     {P : ObjectProperty C} (hP : P.IsClassicalTriangulatedGenerator) {Y : C}
     (hY : (P.shiftClosure ℤ).rightOrthogonal Y) : IsZero Y := by
   -- `Q := ((singleton Y).shiftClosure ℤ).leftOrthogonal` is the property of objects admitting
   -- only zero maps to the shifts of `Y`; it is stable under retracts, shifts and extensions.
-  have _ := leftOrthogonal_isStableUnderRetracts ((singleton Y).shiftClosure ℤ)
+  have _ := Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_isStableUnderRetracts ((singleton Y).shiftClosure ℤ)
   -- Every object satisfying `P` satisfies `Q`, by shift-stability of the right orthogonal.
   have hPQ : P ≤ ((singleton Y).shiftClosure ℤ).leftOrthogonal := by
     intro X hX Z f hZ
@@ -608,20 +608,20 @@ variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditiv
 
 /-- The objects reachable from `P` by shifts, finite direct sums, direct summands and at most
 `m` extensions are closed under binary products. -/
-private lemma isClosedUnderBinaryProducts_triangEnvelopeIter (P : ObjectProperty C) (m : ℕ) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_triangEnvelopeIter (P : ObjectProperty C) (m : ℕ) :
     (P.triangEnvelopeIter m).IsClosedUnderBinaryProducts := by
-  have h₀ := isClosedUnderBinaryProducts_retractClosure (P.shiftClosure ℤ).binaryProductsClosure
+  have h₀ := Stacks.CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure (P.shiftClosure ℤ).binaryProductsClosure
   induction m with
   | zero => rw [triangEnvelopeIter_zero]; exact h₀
   | succ m hm =>
     rw [triangEnvelopeIter_succ]
-    have := isClosedUnderBinaryProducts_extensionProduct
+    have := Stacks.CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_extensionProduct
       (P.shiftClosure ℤ).binaryProductsClosure.retractClosure (P.triangEnvelopeIter m)
-    exact isClosedUnderBinaryProducts_retractClosure _
+    exact Stacks.CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure _
 
 /-- A property of objects stable under shifts, binary products and retracts is its own level
 zero: nothing new is reached from it by shifts, finite direct sums and direct summands. -/
-private lemma triangEnvelopeIter_zero_eq_self (R : ObjectProperty C) [R.IsStableUnderRetracts]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_zero_eq_self (R : ObjectProperty C) [R.IsStableUnderRetracts]
     [R.IsStableUnderShift ℤ] [R.IsClosedUnderBinaryProducts] :
     R.triangEnvelopeIter 0 = R := by
   refine le_antisymm ?_ (R.le_triangEnvelopeIter 0)
@@ -631,22 +631,22 @@ private lemma triangEnvelopeIter_zero_eq_self (R : ObjectProperty C) [R.IsStable
 /-- The levels of the triangulated envelope multiply: `n` extensions of objects of `⟨P⟩ₘ` are
 reached from `P` by `m + n (m + 1)` extensions. In the source's indexing, where `⟨P⟩ₙ` counts
 the *factors* rather than the extensions, this is `⟨⟨P⟩ₘ⟩ₙ ⊆ ⟨P⟩_{n m}`. -/
-lemma triangEnvelopeIter_triangEnvelopeIter_le [IsTriangulated C] (P : ObjectProperty C)
+lemma _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_triangEnvelopeIter_le [IsTriangulated C] (P : ObjectProperty C)
     (m n : ℕ) :
     (P.triangEnvelopeIter m).triangEnvelopeIter n ≤ P.triangEnvelopeIter (m + n * (m + 1)) := by
-  have := isClosedUnderBinaryProducts_triangEnvelopeIter P m
+  have := Stacks.CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_triangEnvelopeIter P m
   induction n with
-  | zero => simpa using (triangEnvelopeIter_zero_eq_self (P.triangEnvelopeIter m)).le
+  | zero => simpa using (Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_zero_eq_self (P.triangEnvelopeIter m)).le
   | succ n ih =>
     rw [triangEnvelopeIter_succ, ← triangEnvelopeIter_zero,
-      triangEnvelopeIter_zero_eq_self (P.triangEnvelopeIter m),
+      Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_zero_eq_self (P.triangEnvelopeIter m),
       show m + (n + 1) * (m + 1) = (m + 1) + (m + n * (m + 1)) by ring,
       P.triangEnvelopeIter_add (n' := m)]
     exact monotone_retractClosure (monotone_extensionProduct_right _ ih)
 
 /-- A finite family of objects of the triangulated envelope of `P` lies in a single level
 `⟨P⟩ₘ` of it. -/
-private lemma exists_ofObj_le_triangEnvelopeIter (P : ObjectProperty C) {ι : Type*} [Finite ι]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.exists_ofObj_le_triangEnvelopeIter (P : ObjectProperty C) {ι : Type*} [Finite ι]
     {X : ι → C} (hX : ∀ i, P.triangEnvelope (X i)) :
     ∃ m, ofObj X ≤ P.triangEnvelopeIter m := by
   choose f hf using fun i ↦ (P.prop_triangEnvelope_iff (X i)).1 (hX i)
@@ -658,16 +658,16 @@ generator is a strong generator. Here the ambient strong generator is a finite f
 `X : ι → C` (the source's case is a single object, `ι = Unit`), and the classical generator is an
 object property `P` (the source's case is `P = ObjectProperty.singleton E`). -/
 @[stacks 0FXA]
-public theorem IsClassicalTriangulatedGenerator.isStrongTriangulatedGenerator [IsTriangulated C]
+public theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.isStrongTriangulatedGenerator [IsTriangulated C]
     {P : ObjectProperty C} (hP : P.IsClassicalTriangulatedGenerator)
     {ι : Type*} [Finite ι] {X : ι → C} (hX : (ofObj X).IsStrongTriangulatedGenerator) :
     P.IsStrongTriangulatedGenerator := by
   obtain ⟨n, hn⟩ := hX
-  obtain ⟨m, hm⟩ := exists_ofObj_le_triangEnvelopeIter P (X := X) fun i ↦ by rw [hP]; trivial
+  obtain ⟨m, hm⟩ := Stacks.CategoryTheory.ObjectProperty.exists_ofObj_le_triangEnvelopeIter P (X := X) fun i ↦ by rw [hP]; trivial
   refine ⟨m + n * (m + 1), top_le_iff.1 ?_⟩
   calc (⊤ : ObjectProperty C) = (ofObj X).triangEnvelopeIter n := hn.symm
     _ ≤ (P.triangEnvelopeIter m).triangEnvelopeIter n := monotone_triangEnvelopeIter hm n
-    _ ≤ _ := triangEnvelopeIter_triangEnvelopeIter_le P m n
+    _ ≤ _ := Stacks.CategoryTheory.ObjectProperty.triangEnvelopeIter_triangEnvelopeIter_le P m n
 
 end StrongGenerator
 

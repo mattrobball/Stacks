@@ -71,19 +71,21 @@ Zariski cohomology of its restriction.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -158,7 +160,7 @@ groups, where both forgetful functors are exact), and over the chart `A` the ét
 (`AlgebraicGeometry.Space.isZero_rightDerived_evaluation_of_isZero_hgroup`, Stacks 03DW). -/
 theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_isZero_hgroup
     {X : AlgebraicSpaces B S hS} (A : SmallEtale B S hS X.obj) (hA : IsTerminal A)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (q : ℕ) (hq : 0 < q)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (q : ℕ) (hq : 0 < q)
     (h : IsZero (Hgroup (chartScheme A).ringCatSheaf ⊤ q (restrictToChart B S hS X.property M A))) :
     have := enoughInjectives_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -168,8 +170,8 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_isZero_hgroup
   have hX : IsInitial (op A) := hA.op
   let e := Stacks.Cohomology.SiteModules.globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u}
     O (op A) hX
-  have : (SheafOfModules.evaluation O (op A)).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  have h0 : IsZero (((SheafOfModules.evaluation O (op A)).rightDerived q).obj M) :=
+  have : (_root_.SheafOfModules.evaluation O (op A)).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have h0 : IsZero (((_root_.SheafOfModules.evaluation O (op A)).rightDerived q).obj M) :=
     isZero_rightDerived_evaluation_of_isZero_hgroup B S hS X A M hM q hq
       (h.of_iso ((Hfunctor (chartScheme A).ringCatSheaf ⊤ q).mapIso
         ((restrictToChartSchemeIsoChartComparisonPushforward B S hS X A M).symm ≪≫
@@ -178,11 +180,11 @@ theorem isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_isZero_hgroup
       (((globalSectionsFunctor.{u + 1, u, u, u} O).rightDerived q).obj M)) :=
     IsZero.of_iso (Functor.map_isZero (forget₂ (ModuleCat.{u} (O.obj.obj (op A)))
         AddCommGrpCat.{u} ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}) h0)
-      (((Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
+      (((CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u} O)
           (forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O))
             AddCommGrpCat.{u + 1}) q).app M).symm ≪≫
         (ModuleSheafCohomology.rightDerivedIso e q).app M ≪≫
-          (Functor.rightDerivedCompIso (SheafOfModules.evaluation O (op A))
+          (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation O (op A))
             (forget₂ (ModuleCat.{u} (O.obj.obj (op A))) AddCommGrpCat.{u} ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u}) q).app M)
   rw [ModuleCat.isZero_iff_subsingleton]
@@ -218,7 +220,7 @@ restrictions (`AlgebraicGeometry.Space.restrictToChartTensorIso`), and the étal
 `X` is the Zariski cohomology of `U`, `U` being a terminal chart
 (`isZero_rightDerived_globalSectionsFunctor_of_isTerminal_of_isZero_hgroup`). -/
 theorem exists_isZero_rightDerived_twistStep_of_isAmple
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
     (L : Modules.{u, u} B S hS X.obj X.property)
@@ -239,15 +241,15 @@ theorem exists_isZero_rightDerived_twistStep_of_isAmple
   have := enoughInjectives_modules B S hS X.obj X.property
   let A := representingChart B S hS X U eX.symm
   have hA : IsTerminal A := isTerminalRepresentingChart eX.symm
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   have hN := isNoetherian_of_isProper_toAffine B S hS V inferInstance f hf
-  have hUln : IsLocallyNoetherian (chartScheme A) := isLocallyNoetherian_chart B S hS hN.2.2 A
-  have hFqc : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
+  have hUln : AlgebraicGeometry.IsLocallyNoetherian (chartScheme A) := isLocallyNoetherian_chart B S hS hN.2.2 A
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite F) := hF.toIsQuasicoherentOnSite
   let G := chartSchemeModule B S hS X F hFqc A
-  have : SheafOfModules.IsCoherent G :=
+  have : Root.SheafOfModules.IsCoherent G :=
     isCoherent_chartSchemeModule_of_isLocallyNoetherian B S hS X F hF A hUln
-  have hLqc : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS X L
+  have hLqc : (SheafOfModules.IsQuasicoherentOnSite L) := isQuasicoherentOnSite_of_isInvertible B S hS X L
     (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ L hL)
   let L' := baseChangeModule B S hS L U eX.hom
   have eL : restrictToChart B S hS X.property L A ≅ L' :=
@@ -265,7 +267,7 @@ theorem exists_isZero_rightDerived_twistStep_of_isAmple
   have hπ : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map g ≫
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom) := inferInstance
   obtain ⟨π, hπeq⟩ : ∃ π : chartScheme A ⟶
-      Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
+      AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
       π = (BigFppfOver.toScheme B S hS).map g ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom := ⟨_, rfl⟩
   have : _root_.AlgebraicGeometry.IsProper π := hπeq ▸ hπ
@@ -274,7 +276,7 @@ theorem exists_isZero_rightDerived_twistStep_of_isAmple
   refine ⟨d₀ + 1, fun n hn p hp => ?_⟩
   obtain ⟨d, rfl⟩ : ∃ d, n = d + 1 := ⟨n - 1, by omega⟩
   have hPqc := isQuasicoherentOnSite_tensorPow_of_pos L hLqc (d + 1) (Nat.succ_pos d)
-  have hMqc : (F ⊗ tensorPow B S hS L (d + 1)).IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ tensorPow B S hS L (d + 1))) :=
     isQuasicoherentOnSite_tensorObj B S hS X.obj X.property F _
   obtain ⟨eP⟩ :=
     nonempty_restrictToChart_tensorPow_iso_tensorPowModule A L hLqc L' eL (d + 1) (Nat.succ_pos d)
@@ -310,7 +312,7 @@ vanishing theorem on the scheme, Stacks 0B5T), (2) ⟹ (3) is immediate, and (3)
 Noetherian as it is proper over a Noetherian affine scheme. -/
 @[stacks 0GFA]
 theorem tfae_isAmple_of_isProper_toAffine
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
     (L : Modules.{u, u} B S hS X.obj X.property)
@@ -335,8 +337,8 @@ theorem tfae_isAmple_of_isProper_toAffine
               (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj
             (twistStep B S hS X.obj X.property L n F))] := by
   have := enoughInjectives_modules B S hS X.obj X.property
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom
   tfae_have 1 → 2 := fun ⟨U, eX, _, hamp⟩ F hF =>
     exists_isZero_rightDerived_twistStep_of_isAmple V f hf L U eX hamp F hF
   tfae_have 2 → 3 := fun h F hF => by
@@ -350,3 +352,4 @@ theorem tfae_isAmple_of_isProper_toAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,14 +28,16 @@ This is how a dualizable complex, for instance a strictly perfect complex with i
 * [Stacks Project, Tag 0FFP](https://stacks.math.columbia.edu/tag/0FFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 attribute [local instance] homotopyMonoidal homotopyBraided
 
@@ -63,17 +65,18 @@ def exactPairingQ {P P' : CochainComplex A ℤ} (hP : KFlat (curriedTensor A) P)
   let q := Localization.Monoidal.toMonoidalCategory
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ)) (Iso.refl (homotopyUnit A))
-  letI hq : ExactPairing (q.obj P) (q.obj P') := ExactPairing.map q P P'
+  letI hq : ExactPairing (q.obj P) (q.obj P') := CategoryTheory.ExactPairing.map q P P'
   let X : (kFlatObjects (curriedTensor A)).FullSubcategory := ⟨q.obj P, hP⟩
   let Y : (kFlatObjects (curriedTensor A)).FullSubcategory := ⟨q.obj P', hP'⟩
   letI hXY : ExactPairing X Y :=
     @ExactPairing.ofFullyFaithful _ _ _ _ _ _ (kFlatObjects (curriedTensor A)).ι _ _ _ X Y hq
   let d := Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor A))
     (kFlatQuasiIso (curriedTensor A)) (Iso.refl ((kFlatQ (curriedTensor A)).obj (𝟙_ _)))
-  letI hd : ExactPairing (d.obj X) (d.obj Y) := ExactPairing.map d X Y
+  letI hd : ExactPairing (d.obj X) (d.obj Y) := CategoryTheory.ExactPairing.map d X Y
   exact @exactPairingCongr _ _ (derivedMonoidal A hres) _ _ _ _ hd
     (derivedQIso A P).symm (derivedQIso A P').symm
 
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

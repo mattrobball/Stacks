@@ -44,17 +44,19 @@ of finite presentation. None of the statements here is registered: `h09YA` and
 * [Stacks Project, Tag 07VW](https://stacks.math.columbia.edu/tag/07VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Affine
 
@@ -80,7 +82,7 @@ private theorem isAffineSpace_of_integralFiniteSystem_of_chartsBounded (f : X �
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS X' →
       IsAffineSpace B S hS Y') :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let : Preorder p.indexType := p.indexPreorder
   let : Nonempty p.indexType := p.indexNonempty
   let : IsDirected p.indexType (· ≤ ·) := p.indexDirected
@@ -145,7 +147,7 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed_of_chartsBounded (f :
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS X' →
       IsAffineSpace B S hS Y') :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   obtain ⟨hYqc, hYsep, hYqs⟩ := target_isQuasiCompact_and_isAbsolutelyQuasiSeparated B S hS f hX
     hY hsurj hclosed haff
   -- Stacks 08GB, part (4): a morphism from an affine space to a separated space is affine.
@@ -211,18 +213,18 @@ theorem isRepresentable_of_isIntegralHom_of_bijective_of_chartsBounded
   have hyW : y ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
     rw [hWpts]; exact ⟨x, ⟨v, hv⟩, hx⟩
   -- The base change of the morphism along that open subspace.
-  have hQalg : IsAlgebraicSpace B S hS (pullback f W.ι) :=
+  have hQalg : IsAlgebraicSpace B S hS (Limits.pullback f W.ι) :=
     isAlgebraicSpace_pullback B S hS f W.ι hF hW.1 hG
   have hfstopen : IsOpenImmersion B S hS (pullback.fst f W.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback f W.ι).flip hW.2
   have _ : Mono (pullback.fst f W.ι) := mono_of_presheaf_isOpenImmersion hfstopen
   have hlift := exists_points_of_isPullback B S hS (IsPullback.of_hasPullback f W.ι)
-  have hfstpts : Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) =
+  have hfstpts : Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) =
       Set.range (pointsMap B S hS (yoneda.obj V) α) := by
     refine subset_antisymm ?_ ?_
     · rintro z ⟨w, rfl⟩
-      have hmem : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+      have hmem : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
           (pullback.fst f W.ι) w) ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) := by
         rw [pointsMap_apply_comm B S hS pullback.condition w]
         exact ⟨_, rfl⟩
@@ -244,7 +246,7 @@ theorem isRepresentable_of_isIntegralHom_of_bijective_of_chartsBounded
         (isOpenSubspace_range_of_isAlgebraicSpace B S hS hQalg _ hfstopen) ?_) <;>
       rw [range_pointsMap_ι_range B S hS (pullback.fst f W.ι), range_pointsMap_ι_range B S hS α,
         hfstpts]
-  have hQaff : IsAffineSpace B S hS (pullback f W.ι) := by
+  have hQaff : IsAffineSpace B S hS (Limits.pullback f W.ι) := by
     refine ⟨V, hVaff, ⟨rangeIsoOfMono B S hS (pullback.fst f W.ι) ≪≫ ?_⟩⟩
     rw [hrange]; exact (rangeIsoOfMono B S hS α).symm
   -- The projection to the open subspace is integral and surjective, so the subspace is affine.
@@ -313,3 +315,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

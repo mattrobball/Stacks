@@ -66,15 +66,17 @@ proposition for the top horizontal morphisms of its smooth diagrams.
 * [Stacks Project, Tag 05WT](https://stacks.math.columbia.edu/tag/05WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two properties of morphisms of schemes, the first étale local on the source and target, with
 the first cancelling against the second: if the first holds on every étale chart of a composite
@@ -88,9 +90,9 @@ the composite, so `P` holds of that composite of scheme morphisms; the second is
 a chart square of the second factor, so `Q` holds of it; cancelling leaves `P` on a surjective
 étale chart square of the first morphism. -/
 theorem holdsOnEveryEtaleChart_of_comp_of
-    (P Q : MorphismProperty Scheme.{u})
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hcancel : ∀ {X Y Z : Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → Q v → P u)
+    (hcancel : ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y) (v : Y ⟶ Z), P (u ≫ v) → Q v → P u)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : IsAlgebraicSpace B S hS H)
@@ -133,8 +135,8 @@ theorem isLocallyOfFinitePresentation_of_comp
     (hg : IsLocallyOfFiniteType B S hS g) :
     IsLocallyOfFinitePresentation B S hS f :=
   holdsOnEveryEtaleChart_of_comp_of B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     (fun u v huv hv => @locallyOfFinitePresentation_of_comp _ _ _ u v huv hv)
     hF hG hH f g hfg hg
@@ -142,3 +144,4 @@ theorem isLocallyOfFinitePresentation_of_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

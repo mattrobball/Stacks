@@ -42,15 +42,17 @@ rational singularity — the blowup of `Spec(A)` in the maximal ideal `𝔪` is 
 * [Stacks Project, Tag 033L](https://stacks.math.columbia.edu/tag/033L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Membership in the global sections of a sheaf of ideals is local -/
 
@@ -67,7 +69,7 @@ private theorem subschemeι_app_restrict (I : X.IdealSheafData) (U : X.affineOpe
         I.subschemeι.app (U : X.Opens) =
       I.subschemeι.appTop ≫ I.subscheme.presheaf.map
         (homOfLE (le_top : I.subschemeι ⁻¹ᵁ (U : X.Opens) ≤ ⊤)).op := by
-    rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.map_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.map_appLE]
     rfl
   exact congrArg (fun q : Γ(X, ⊤) ⟶ Γ(I.subscheme, I.subschemeι ⁻¹ᵁ (U : X.Opens)) ↦ q.hom a) h
 
@@ -75,7 +77,7 @@ private theorem subschemeι_app_restrict (I : X.IdealSheafData) (U : X.affineOpe
 theorem restrict_mem_ideal_of_mem_idealSheafGlobalSections (I : X.IdealSheafData)
     (U : X.affineOpens) {a : Γ(X, ⊤)} (ha : a ∈ idealSheafGlobalSections I) :
     (X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op).hom a ∈ I.ideal U := by
-  rw [← Scheme.IdealSheafData.ker_subschemeι_app, RingHom.mem_ker,
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app, RingHom.mem_ker,
     subschemeι_app_restrict I U a, RingHom.mem_ker.1 ha, map_zero]
 
 /-- **Conversely, a global function restricting into the ideal on every member of one affine open
@@ -88,10 +90,10 @@ theorem mem_idealSheafGlobalSections_of_forall_restrict_mem_ideal (I : X.IdealSh
   rw [RingHom.mem_ker]
   refine I.subscheme.sheaf.eq_of_locally_eq'
     (fun i ↦ I.subschemeι ⁻¹ᵁ (U i : X.Opens)) ⊤ (fun _ ↦ homOfLE le_top)
-    (le_of_eq (Scheme.Hom.iSup_preimage_eq_top I.subschemeι hU).symm) _ 0 fun i ↦ ?_
+    (le_of_eq (AlgebraicGeometry.Scheme.Hom.iSup_preimage_eq_top I.subschemeι hU).symm) _ 0 fun i ↦ ?_
   have hzero : (I.subschemeι.app (U i : X.Opens)).hom
       ((X.presheaf.map (homOfLE (le_top : (U i : X.Opens) ≤ ⊤)).op).hom a) = 0 :=
-    RingHom.mem_ker.1 ((Scheme.IdealSheafData.ker_subschemeι_app I (U i)) ▸ h i)
+    RingHom.mem_ker.1 ((AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app I (U i)) ▸ h i)
   rw [subschemeι_app_restrict I (U i) a] at hzero
   exact hzero.trans (map_zero _).symm
 
@@ -106,7 +108,7 @@ special fibre there. -/
 theorem restrict_mem_ideal_exceptionalIdeal (U : S.X.affineOpens) {a : S.A}
     (ha : a ∈ S.maximalIdeal) :
     (S.X.presheaf.map (homOfLE (le_top : (U : S.X.Opens) ≤ ⊤)).op).hom
-        (((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom a) ∈
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom a) ∈
       S.exceptionalIdeal.ideal U :=
   restrict_mem_ideal_of_mem_idealSheafGlobalSections _ U
     ((S.mem_idealSheafGlobalSections_exceptionalIdeal_iff a).2 ha)
@@ -115,8 +117,8 @@ theorem restrict_mem_ideal_exceptionalIdeal (U : S.X.affineOpens) {a : S.A}
 sheaf `𝓘 = 𝔪𝒪_X` of the special fibre is locally principal. -/
 theorem mem_idealSheafGlobalSections_exceptionalIdealPow_of_isIntegralOver
     (hprin : Stacks.Divisors.IsLocallyPrincipal S.exceptionalIdeal) (n : ℕ) {x : S.A}
-    (hx : (RingHom.id S.A).IsIntegralElemOverIdeal (S.maximalIdeal ^ n) x) :
-    ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom x ∈
+    (hx : (RingHom.IsIntegralElemOverIdeal (RingHom.id S.A) (S.maximalIdeal ^ n) x)) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom x ∈
       idealSheafGlobalSections (S.exceptionalIdeal ^ n) := by
   classical
   choose U hmemU hprinU using hprin
@@ -126,12 +128,12 @@ theorem mem_idealSheafGlobalSections_exceptionalIdealPow_of_isIntegralOver
   have ht : S.exceptionalIdeal.ideal (U y) = Ideal.span {t} := ht'
   have : Nonempty ((U y : S.X.Opens) : Type u) := ⟨⟨y, hmemU y⟩⟩
   have : IsDomain Γ(S.X, (U y : S.X.Opens)) :=
-    IsIntegral.component_integral (U y : S.X.Opens)
+    AlgebraicGeometry.IsIntegral.component_integral (U y : S.X.Opens)
   have : IsIntegrallyClosed Γ(S.X, (U y : S.X.Opens)) :=
     (isNormal_iff_forall_affineOpen_normal S.X).1 inferInstance (U y) inferInstance
   set ψ : S.A →+* Γ(S.X, (U y : S.X.Opens)) :=
     (S.X.presheaf.map (homOfLE (le_top : (U y : S.X.Opens) ≤ ⊤)).op).hom.comp
-      ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom
   have hmap : ∀ m ∈ S.maximalIdeal,
       ψ m ∈ (Ideal.span {t} : Ideal Γ(S.X, (U y : S.X.Opens))) := fun m hm ↦ by
     rw [← ht]
@@ -146,8 +148,8 @@ theorem mem_idealSheafGlobalSections_exceptionalIdealPow_of_isIntegralOver
         (Ideal.map_le_iff_le_comap.2 fun m hm ↦ Ideal.mem_comap.2 (hmap m hm)) N
     exact hle (Ideal.mem_map_of_mem ψ hz)
   obtain ⟨k, c, hk, hc, hrel⟩ := hx.exists_sum_eq_zero
-  have hint : (RingHom.id Γ(S.X, (U y : S.X.Opens))).IsIntegralElemOverIdeal
-      ((Ideal.span {t} : Ideal Γ(S.X, (U y : S.X.Opens))) ^ n) (ψ x) := by
+  have hint : (RingHom.IsIntegralElemOverIdeal (RingHom.id Γ(S.X, (U y : S.X.Opens)))
+      ((Ideal.span {t} : Ideal Γ(S.X, (U y : S.X.Opens))) ^ n) (ψ x)) := by
     refine Ideal.isIntegralElemOverIdeal_id_iff.2 ⟨k, fun j ↦ ψ (c j), hk, fun j hj ↦ ?_, ?_⟩
     · rw [← pow_mul]
       exact hpow (n * (k - j)) (c j) (by rw [pow_mul]; exact hc j hj)
@@ -163,14 +165,14 @@ theorem mem_idealSheafGlobalSections_exceptionalIdealPow_of_isIntegralOver
 by the image of the maximal ideal. -/
 theorem ker_fromSpecResidueField_closedPoint_eq_ofIdealTop_map :
     (S.base.fromSpecResidueField S.closedPoint).ker =
-      Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (.of S.A)).inv.hom S.maximalIdeal) := by
-  rw [Scheme.ker_of_isAffine]
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv.hom S.maximalIdeal) := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
   congr 1
   refine le_antisymm (fun y hy ↦ ?_) (Ideal.map_le_iff_le_comap.2 fun a ha ↦ ?_)
-  · have hre : (Scheme.ΓSpecIso (.of S.A)).inv.hom
-        ((Scheme.ΓSpecIso (.of S.A)).hom.hom y) = y := by simp
-    have hy' : (Scheme.ΓSpecIso (.of S.A)).hom.hom y ∈ S.maximalIdeal :=
+  · have hre : (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).hom.hom y) = y := by simp
+    have hy' : (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).hom.hom y ∈ S.maximalIdeal :=
       (S.fromSpecResidueField_appTop_eq_zero_iff _).1 (by rw [hre]; exact RingHom.mem_ker.1 hy)
     exact hre ▸ Ideal.mem_map_of_mem _ hy'
   · exact RingHom.mem_ker.2 ((S.fromSpecResidueField_appTop_eq_zero_iff a).2 ha)
@@ -181,15 +183,15 @@ theorem isLocallyPrincipal_exceptionalIdeal_of_factorsThroughBlowUp
     {I : S.base.IdealSheafData} {ν : S.X ⟶ blowUp I} (hf : S.f = ν ≫ blowUpToBase I)
     (hI : (S.base.fromSpecResidueField S.closedPoint).ker = I) :
     Stacks.Divisors.IsLocallyPrincipal S.exceptionalIdeal := by
-  rw [S.exceptionalIdeal_eq_comap, hI, hf, Scheme.IdealSheafData.comap_comp]
+  rw [S.exceptionalIdeal_eq_comap, hI, hf, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   exact Stacks.Divisors.isLocallyPrincipal_comap ν _
     (Stacks.Divisors.isLocallyPrincipal_of_isEffectiveCartierDivisor
-      (_root_.AlgebraicGeometry.exceptionalIdeal I)
+      (AlgebraicGeometry.exceptionalIdeal I)
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I))
 
 /-- The map from `A` to the global functions of `X` is bijective. -/
 private theorem bijective_globalFunctions :
-    Function.Bijective ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom := by
+    Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop).hom := by
   have := S.isIso_globalFunctions
   exact ConcreteCategory.bijective_of_isIso _
 
@@ -223,7 +225,7 @@ theorem exceptionalIdeal_ne_bot : S.exceptionalIdeal ≠ ⊥ := by
 special fibre is locally principal. -/
 theorem isIntegrallyClosed_maximalIdeal_pow
     (hprin : Stacks.Divisors.IsLocallyPrincipal S.exceptionalIdeal) (n : ℕ) :
-    (S.maximalIdeal ^ n).IsIntegrallyClosed := by
+    (Stacks.Ideal.IsIntegrallyClosed (S.maximalIdeal ^ n)) := by
   have hE : Stacks.Divisors.IsEffectiveCartierDivisor S.exceptionalIdeal :=
     Stacks.Divisors.isEffectiveCartierDivisor_of_isLocallyPrincipal _ S.exceptionalIdeal_ne_bot
       hprin
@@ -241,7 +243,7 @@ rational singularity is an integrally closed ideal.** -/
 theorem isIntegrallyClosed_maximalIdeal_pow_of_definesRationalSingularity (A : Type u)
     [CommRing A] [IsLocalRing A] [IsNormalDomain A] (hnag : IsNagataRing A)
     (hdim : ringKrullDim A = 2) (hrat : DefinesRationalSingularity A) (n : ℕ) :
-    ((IsLocalRing.maximalIdeal A) ^ n).IsIntegrallyClosed := by
+    (Stacks.Ideal.IsIntegrallyClosed ((IsLocalRing.maximalIdeal A) ^ n)) := by
   have _ : IsNoetherianRing A := hnag.isNoetherianRing
   exact (rationalSingularitySituationNormalizedBlowUp A hnag hdim
       hrat).isIntegrallyClosed_maximalIdeal_pow
@@ -254,8 +256,8 @@ scheme. -/
 @[stacks 0B4Z "In Situation 0B4W the blowup of Spec(A) in the maximal ideal is normal"]
 theorem isNormal_blowUp_maximalIdeal_rationalSingularitySituation
     (S : RationalSingularitySituation.{u}) :
-    IsNormal (blowUp (Scheme.IdealSheafData.ofIdealTop
-      (Ideal.map (Scheme.ΓSpecIso (.of S.A)).inv.hom S.maximalIdeal))) :=
+    IsNormal (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv.hom S.maximalIdeal))) :=
   isNormal_blowUp_maximalIdeal_of_forall_isIntegrallyClosed_pow S.A fun n ↦
     isIntegrallyClosed_maximalIdeal_pow_of_definesRationalSingularity S.A S.nagata
       S.dimension_two S.definesRationalSingularity n
@@ -263,3 +265,4 @@ theorem isNormal_blowUp_maximalIdeal_rationalSingularitySituation
 end AlgebraicGeometry
 
 end
+end Stacks

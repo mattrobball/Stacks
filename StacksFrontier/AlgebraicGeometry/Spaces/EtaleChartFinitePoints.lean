@@ -75,13 +75,15 @@ tag, it does not appear in the signature.
 * [Stacks Project, Tag 03IJ](https://stacks.math.columbia.edu/tag/03IJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level input -/
 
@@ -92,13 +94,13 @@ Every morphism to a scheme with at most one point out of a quasi-compact scheme 
 quasi-compact, since the preimage of an open subset of the target is either empty or
 everything; an étale morphism is locally quasi-finite by Stacks 03II, so Stacks 0AAY applies
 and the whole source is one fibre. -/
-theorem finite_of_etale_of_subsingleton {A V : Scheme.{u}} (h : A ⟶ V) [Etale h]
+theorem finite_of_etale_of_subsingleton {A V : AlgebraicGeometry.Scheme.{u}} (h : A ⟶ V) [AlgebraicGeometry.Etale h]
     [CompactSpace A] [Subsingleton V] : Finite A := by
   obtain ⟨hft, hlqf⟩ := locallyQuasiFinite_of_etale h
   rcases isEmpty_or_nonempty A with hA | hA
   · exact Finite.of_subsingleton
   · obtain ⟨x₀⟩ := hA
-    have hqc : QuasiCompact h := ⟨fun U _ _ => by
+    have hqc : AlgebraicGeometry.QuasiCompact h := ⟨fun U _ _ => by
       rcases U.eq_empty_or_nonempty with rfl | ⟨s, hs⟩
       · simp
       · have hU : U = Set.univ := Set.eq_univ_of_forall fun y => Subsingleton.elim y s ▸ hs
@@ -113,7 +115,7 @@ theorem finite_of_etale_of_subsingleton {A V : Scheme.{u}} (h : A ⟶ V) [Etale 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness of a representable algebraic space -/
 
@@ -133,10 +135,10 @@ theorem finite_fiber_pointsMap_pullback_fst {X : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (pointsMap B S hS (pullback φ φ) (pullback.fst φ φ) ⁻¹' {a₀}).Finite := by
   obtain ⟨p₀, hp₀⟩ := Quot.exists_rep a₀
   have hφp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ := presheaf_etale_of_isEtale B S hS hφ
   have hfstp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst φ φ) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback φ φ).flip hφp
@@ -145,7 +147,7 @@ theorem finite_fiber_pointsMap_pullback_fst {X : (BigFppfOver B S hS)ᵒᵖ ⥤ 
       (hfstp.rep.snd (fieldMorphism B S hS (yoneda.obj U) p₀))) :=
     hfstp.property_snd _
   have hVsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p₀.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p₀.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p₀.carrier)))
   have hVfin : Finite ((BigFppfOver.toScheme B S hS).obj p₀.siteObject) :=
     Finite.of_subsingleton
   have hVcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj p₀.siteObject) :=
@@ -235,3 +237,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

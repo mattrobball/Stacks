@@ -72,7 +72,7 @@ open Stacks.Divisors
 
 section Principal
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The order of vanishing of a rational function, Stacks 02SF for `𝒪_X`.** The meromorphic
 section of `𝒪_X` whose generic value corresponds to `f` has order of vanishing `ord_ξ(f)` along
@@ -84,7 +84,7 @@ theorem orderOfVanishing_unitModule_eq_ord (f : X.functionField)
       X.ord f Z.genericPoint :=
   have := isInvertible_presheaf (unitModule X)
   orderOfVanishing_eq (isTrivializedNear_of_isInvertible (unitModule X) Z.genericPoint)
-    (isCoordinateAt_unitModule X Z.genericPoint f)
+    (AlgebraicGeometry.isCoordinateAt_unitModule X Z.genericPoint f)
 
 variable {L : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]

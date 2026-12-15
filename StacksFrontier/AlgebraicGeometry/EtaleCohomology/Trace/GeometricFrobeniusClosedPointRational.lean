@@ -40,12 +40,12 @@ variable (A : Type v) [Category.{w} A] [HasColimitsOfSize.{u, u} A] (X : Scheme.
 point at `x` intertwines the two geometric Frobenius actions on the stalk functors. -/
 public lemma frobeniusStalkFunctor_comm_of_hom_to (hcard : Fintype.card k = p ^ f)
     (y : Spec (.of k) ⟶ X)
-    (θ : GeometricPoint.Hom (rationalGeometricPoint K y) (geometricPointAt X x))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint K y) (geometricPointAt X x))
     (hres : Nat.card (X.residueField x) = Fintype.card k) :
-    GrothendieckTopology.Point.Hom.sheafFiber (A := A) (smallEtalePointHom X θ) ≫
+    GrothendieckTopology.Point.Hom.sheafFiber (A := A) (AlgebraicGeometry.smallEtalePointHom X θ) ≫
         geometricFrobeniusStalkFunctor A K p f hcard y =
       frobeniusStalkFunctor A X x ≫
-        GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X θ) := by
+        GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X θ) := by
   obtain ⟨φ, hθ⟩ : ∃ φ : AlgebraicClosure (X.residueField x) →+* K,
       θ.hom = Spec.map (CommRingCat.ofHom φ) :=
     ⟨(Spec.preimage θ.hom).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
@@ -65,7 +65,7 @@ public lemma frobeniusStalkFunctor_comm_of_hom_to (hcard : Fintype.card k = p ^ 
       θ.hom ≫ (galoisPointHom (AlgebraicClosure (X.residueField x))
         (residueGeometricFrobenius X x) (X.fromSpecResidueField x)).hom := by
     rw [galoisPointHom_hom, galoisPointHom_hom, hθ, ← Spec.map_comp, ← Spec.map_comp, hring]
-  let c : GeometricPoint.Hom (rationalGeometricPoint K y) (geometricPointAt X x) :=
+  let c : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint K y) (geometricPointAt X x) :=
     ⟨(galoisPointHom K (arithmeticFrobenius k K p f hcard).symm y).hom ≫ θ.hom, by
       rw [Category.assoc, θ.comm]
       exact (galoisPointHom K (arithmeticFrobenius k K p f hcard).symm y).comm⟩

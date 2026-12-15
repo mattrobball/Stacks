@@ -119,14 +119,14 @@ variable {C : Type*} [Category C] [Abelian C]
 `φ : S₁ ⟶ S₂` of short exact sequences whose three components are monomorphisms, the induced
 sequence `0 → coker φ.τ₁ → coker φ.τ₂ → coker φ.τ₃ → 0` is short exact. This is the snake lemma:
 the kernel row vanishes, so the connecting map out of `ker φ.τ₃ = 0` is zero. -/
-theorem shortExact_cokernelShortComplex_of_mono {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S₂)
+theorem _root_.Stacks.CategoryTheory.ShortComplex.shortExact_cokernelShortComplex_of_mono {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S₂)
     (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact) [Mono φ.τ₁] [Mono φ.τ₂] [Mono φ.τ₃] :
-    (S₂.cokernelShortComplex φ.comm₁₂ φ.comm₂₃).ShortExact := by
+    ((Stacks.CategoryTheory.ShortComplex.cokernelShortComplex S₂ φ.comm₁₂ φ.comm₂₃)).ShortExact := by
   let SI : SnakeInput C :=
     { L₀ := ShortComplex.mk (0 : (0 : C) ⟶ 0) (0 : (0 : C) ⟶ 0) (by simp)
       L₁ := S₁
       L₂ := S₂
-      L₃ := S₂.cokernelShortComplex φ.comm₁₂ φ.comm₂₃
+      L₃ := (Stacks.CategoryTheory.ShortComplex.cokernelShortComplex S₂ φ.comm₁₂ φ.comm₂₃)
       v₀₁ := 0
       v₁₂ := φ
       v₂₃ :=
@@ -170,7 +170,7 @@ dévissage `CategoryTheory.KZero.Devissage.bijective`: a subfunctor `M ↦ ℛM`
 quotient `M / ℛM` lies in that essential image and every object is killed by an iterate of `ℛ`.
 The model is multiplication `M ↦ ℐM` by the ideal sheaf of a closed subscheme, for `Φ` the direct
 image from the closed subscheme. -/
-structure Devissage (Φ : 𝒜 ⥤ 𝒞) where
+structure _root_.Stacks.CategoryTheory.KZero.Devissage (Φ : 𝒜 ⥤ 𝒞) where
   /-- The radical `M ↦ ℛM`. -/
   rad : 𝒞 ⥤ 𝒞
   /-- The inclusion `ℛM ⟶ M`. -/
@@ -188,43 +188,43 @@ structure Devissage (Φ : 𝒜 ⥤ 𝒞) where
 
 namespace Devissage
 
-variable {Φ : 𝒜 ⥤ 𝒞} (D : Devissage Φ)
+variable {Φ : 𝒜 ⥤ 𝒞} (D : Stacks.CategoryTheory.KZero.Devissage Φ)
 
 /-- The inclusion `ℛM ⟶ M` is a monomorphism. -/
-instance (M : 𝒞) : Mono (D.ι.app M) := D.mono_ι M
+instance _root_.Stacks.CategoryTheory.KZero.Devissage.instMonoAppι (M : 𝒞) : Mono (D.ι.app M) := D.mono_ι M
 
 /-- The naturality square of the inclusion `ℛ ⟶ 𝟭`. -/
-theorem rad_map_comp_ι {M N : 𝒞} (f : M ⟶ N) : D.rad.map f ≫ D.ι.app N = D.ι.app M ≫ f :=
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.rad_map_comp_ι {M N : 𝒞} (f : M ⟶ N) : D.rad.map f ≫ D.ι.app N = D.ι.app M ≫ f :=
   D.ι.naturality f
 
 /-- The radical preserves monomorphisms. -/
-instance mono_rad_map {M N : 𝒞} (f : M ⟶ N) [Mono f] : Mono (D.rad.map f) :=
+instance _root_.Stacks.CategoryTheory.KZero.Devissage.mono_rad_map {M N : 𝒞} (f : M ⟶ N) [Mono f] : Mono (D.rad.map f) :=
   mono_of_mono_fac (D.rad_map_comp_ι f)
 
 /-- The radical preserves zero morphisms, being a subfunctor of the identity. -/
-instance : D.rad.PreservesZeroMorphisms where
+instance _root_.Stacks.CategoryTheory.KZero.Devissage.instPreservesZeroMorphismsRad : D.rad.PreservesZeroMorphisms where
   map_zero M N := by
     rw [← cancel_mono (D.ι.app N), D.rad_map_comp_ι]
     simp
 
 /-- The radical of the inclusion `ℛM ⟶ M` is the inclusion `ℛℛM ⟶ ℛM`. -/
-theorem rad_map_ι_app (M : 𝒞) : D.rad.map (D.ι.app M) = D.ι.app (D.rad.obj M) := by
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.rad_map_ι_app (M : 𝒞) : D.rad.map (D.ι.app M) = D.ι.app (D.rad.obj M) := by
   rw [← cancel_mono (D.ι.app M)]
   exact D.rad_map_comp_ι (D.ι.app M)
 
 /-- If `j : K ⟶ N` is a monomorphism through which `ℛN ⟶ N` factors as `h ≫ j`, then
 `ℛK ⟶ K` factors through `h` as `ℛ(j) ≫ h`. -/
-theorem rad_map_comp_eq_ι {N K : 𝒞} (j : K ⟶ N) [Mono j] {h : D.rad.obj N ⟶ K}
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.rad_map_comp_eq_ι {N K : 𝒞} (j : K ⟶ N) [Mono j] {h : D.rad.obj N ⟶ K}
     (hj : h ≫ j = D.ι.app N) : D.rad.map j ≫ h = D.ι.app K := by
   rw [← cancel_mono j, Category.assoc, hj]
   exact D.rad_map_comp_ι j
 
 /-- The radical of a zero object is zero. -/
-theorem isZero_rad_obj {M : 𝒞} (h : IsZero M) : IsZero (D.rad.obj M) :=
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.isZero_rad_obj {M : 𝒞} (h : IsZero M) : IsZero (D.rad.obj M) :=
   IsZero.of_mono (D.ι.app M) h
 
 /-- Every iterated radical of a zero object is zero. -/
-theorem isZero_rad_iterate {M : 𝒞} (h : IsZero M) (n : ℕ) : IsZero (D.rad.obj^[n] M) := by
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.isZero_rad_iterate {M : 𝒞} (h : IsZero M) (n : ℕ) : IsZero (D.rad.obj^[n] M) := by
   induction n with
   | zero => exact h
   | succ n ih =>
@@ -232,23 +232,23 @@ theorem isZero_rad_iterate {M : 𝒞} (h : IsZero M) (n : ℕ) : IsZero (D.rad.o
     exact D.isZero_rad_obj ih
 
 /-- If `ℛM = 0`, then `ℛN = 0` for every quotient `N` of `M`. -/
-theorem isZero_rad_obj_of_epi {M N : 𝒞} (p : M ⟶ N) [Epi p] (h : IsZero (D.rad.obj M)) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.isZero_rad_obj_of_epi {M N : 𝒞} (p : M ⟶ N) [Epi p] (h : IsZero (D.rad.obj M)) :
     IsZero (D.rad.obj N) :=
   have := D.epi_rad_map p inferInstance
   IsZero.of_epi (D.rad.map p) h
 
 /-- The radical of `M / ℛM` vanishes, `M / ℛM` lying in the essential image of `Φ`. -/
-theorem isZero_rad_obj_cokernel (M : 𝒞) : IsZero (D.rad.obj (cokernel (D.ι.app M))) :=
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.isZero_rad_obj_cokernel (M : 𝒞) : IsZero (D.rad.obj (cokernel (D.ι.app M))) :=
   IsZero.of_iso (D.isZero_rad_obj_obj _) (D.rad.mapIso (D.essImage_cokernel_ι M).getIso).symm
 
 /-- An object with vanishing radical lies in the essential image of `Φ`. -/
-theorem essImage_of_isZero_rad_obj {M : 𝒞} (h : IsZero (D.rad.obj M)) : Φ.essImage M :=
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.essImage_of_isZero_rad_obj {M : 𝒞} (h : IsZero (D.rad.obj M)) : Φ.essImage M :=
   have := cokernel.π_of_zero (h.eq_of_src (D.ι.app M) 0)
   Functor.essImage.ofIso (asIso (cokernel.π (D.ι.app M))).symm (D.essImage_cokernel_ι M)
 
 /-- If `ℛN ⟶ N` factors through a monomorphism `j : K ⟶ N`, then `N / K` lies in the essential
 image of `Φ`: it is a quotient of `N / ℛN`. -/
-theorem essImage_cokernel_of_fac {N K : 𝒞} (j : K ⟶ N) (h : D.rad.obj N ⟶ K)
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.essImage_cokernel_of_fac {N K : 𝒞} (j : K ⟶ N) (h : D.rad.obj N ⟶ K)
     (hj : h ≫ j = D.ι.app N) : Φ.essImage (cokernel j) :=
   have hw : D.ι.app N ≫ cokernel.π j = 0 := by
     rw [← hj, Category.assoc, cokernel.condition, comp_zero]
@@ -263,47 +263,47 @@ variable [Abelian 𝒜]
 
 omit [Abelian 𝒞] in
 /-- The class in `K₀(𝒜)` of an object of the essential image of `Φ`. -/
-def cls {Q : 𝒞} (h : Φ.essImage Q) : KZero 𝒜 := KZero.mk 𝒜 h.witness
+def _root_.Stacks.CategoryTheory.KZero.Devissage.cls {Q : 𝒞} (h : Φ.essImage Q) : Stacks.KZero 𝒜 := Stacks.KZero.mk 𝒜 h.witness
 
 variable [Φ.Full] [Φ.Faithful]
 
 omit [Abelian 𝒞] in
 /-- The class of `Q ≅ Φ A` is `[A]`. -/
-theorem cls_eq_mk {Q : 𝒞} (h : Φ.essImage Q) {A : 𝒜} (e : Φ.obj A ≅ Q) :
-    cls h = KZero.mk 𝒜 A :=
-  KZero.mk_eq_of_iso (Φ.preimageIso (h.getIso ≪≫ e.symm))
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.cls_eq_mk {Q : 𝒞} (h : Φ.essImage Q) {A : 𝒜} (e : Φ.obj A ≅ Q) :
+    Stacks.CategoryTheory.KZero.Devissage.cls h = Stacks.KZero.mk 𝒜 A :=
+  Stacks.KZero.mk_eq_of_iso (Φ.preimageIso (h.getIso ≪≫ e.symm))
 
 omit [Abelian 𝒞] in
 /-- Isomorphic objects of the essential image have the same class. -/
-theorem cls_eq_of_iso {Q Q' : 𝒞} (h : Φ.essImage Q) (h' : Φ.essImage Q') (e : Q ≅ Q') :
-    cls h = cls h' :=
-  cls_eq_mk h (h'.getIso ≪≫ e.symm)
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.cls_eq_of_iso {Q Q' : 𝒞} (h : Φ.essImage Q) (h' : Φ.essImage Q') (e : Q ≅ Q') :
+    Stacks.CategoryTheory.KZero.Devissage.cls h = Stacks.CategoryTheory.KZero.Devissage.cls h' :=
+  Stacks.CategoryTheory.KZero.Devissage.cls_eq_mk h (h'.getIso ≪≫ e.symm)
 
 omit [Abelian 𝒞] in
 /-- A zero object has class zero. -/
-theorem cls_eq_zero {Q : 𝒞} (h : Φ.essImage Q) (hQ : IsZero Q) : cls h = 0 :=
-  KZero.mk_eq_zero_of_isZero
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.cls_eq_zero {Q : 𝒞} (h : Φ.essImage Q) (hQ : IsZero Q) : Stacks.CategoryTheory.KZero.Devissage.cls h = 0 :=
+  Stacks.KZero.mk_eq_zero_of_isZero
     (IsZero.of_full_of_faithful_of_isZero Φ _ (IsZero.of_iso hQ h.getIso))
 
 /-- The class in `K₀(𝒜)` is additive along short exact sequences of `𝒞` whose terms lie in the
 essential image of `Φ`: the sequence is the image of one in `𝒜`, by fullness, and a faithful
 functor reflects short exactness. -/
-theorem cls_add {S : ShortComplex 𝒞} (hS : S.ShortExact) (h₁ : Φ.essImage S.X₁)
-    (h₂ : Φ.essImage S.X₂) (h₃ : Φ.essImage S.X₃) : cls h₂ = cls h₁ + cls h₃ := by
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.cls_add {S : ShortComplex 𝒞} (hS : S.ShortExact) (h₁ : Φ.essImage S.X₁)
+    (h₂ : Φ.essImage S.X₂) (h₃ : Φ.essImage S.X₃) : Stacks.CategoryTheory.KZero.Devissage.cls h₂ = Stacks.CategoryTheory.KZero.Devissage.cls h₁ + Stacks.CategoryTheory.KZero.Devissage.cls h₃ := by
   let e₁ := h₁.getIso
   let e₂ := h₂.getIso
   let e₃ := h₃.getIso
   let S' : ShortComplex 𝒜 := ShortComplex.mk (Φ.preimage (e₁.hom ≫ S.f ≫ e₂.inv))
     (Φ.preimage (e₂.hom ≫ S.g ≫ e₃.inv)) (Φ.map_injective (by simp))
   let e : S'.map Φ ≅ S := ShortComplex.isoMk e₁ e₂ e₃ (by simp [S']) (by simp [S'])
-  exact KZero.mk_of_shortExact S' (ShortExact.reflects_shortExact_of_faithful Φ
+  exact Stacks.KZero.mk_of_shortExact S' (ShortExact.reflects_shortExact_of_faithful Φ
     (ShortComplex.shortExact_of_iso e.symm hS))
 
 /-- For monomorphisms `h : X ⟶ Y` and `j : Y ⟶ Z`, the third isomorphism theorem
 `0 → Y/X → Z/X → Z/Y → 0` gives `[Z/X] = [Y/X] + [Z/Y]`, for quotients in the essential image. -/
-theorem cls_cokernel_comp {X Y Z : 𝒞} (h : X ⟶ Y) (j : Y ⟶ Z) [Mono h] [Mono j]
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.cls_cokernel_comp {X Y Z : 𝒞} (h : X ⟶ Y) (j : Y ⟶ Z) [Mono h] [Mono j]
     (h₁ : Φ.essImage (cokernel h)) (h₂ : Φ.essImage (cokernel (h ≫ j)))
-    (h₃ : Φ.essImage (cokernel j)) : cls h₂ = cls h₁ + cls h₃ := by
+    (h₃ : Φ.essImage (cokernel j)) : Stacks.CategoryTheory.KZero.Devissage.cls h₂ = Stacks.CategoryTheory.KZero.Devissage.cls h₁ + Stacks.CategoryTheory.KZero.Devissage.cls h₃ := by
   let S₁ : ShortComplex 𝒞 := ShortComplex.mk (𝟙 X) (0 : X ⟶ 0) (by simp)
   let S₂ : ShortComplex 𝒞 := ShortComplex.mk j (cokernel.π j) (by simp)
   have hS₁ : S₁.ShortExact :=
@@ -322,87 +322,87 @@ theorem cls_cokernel_comp {X Y Z : 𝒞} (h : X ⟶ Y) (j : Y ⟶ Z) [Mono h] [M
   have : Mono φ.τ₁ := inferInstanceAs (Mono h)
   have : Mono φ.τ₂ := inferInstanceAs (Mono (h ≫ j))
   have : Mono φ.τ₃ := ⟨fun _ _ _ => (Limits.isZero_zero 𝒞).eq_of_tgt _ _⟩
-  rw [cls_add (ShortComplex.shortExact_cokernelShortComplex_of_mono φ hS₁ hS₂) h₁ h₂
+  rw [Stacks.CategoryTheory.KZero.Devissage.cls_add (Stacks.CategoryTheory.ShortComplex.shortExact_cokernelShortComplex_of_mono φ hS₁ hS₂) h₁ h₂
     (Functor.essImage.ofIso (asIso (cokernel.π φ.τ₃)) h₃)]
   congr 1
-  exact cls_eq_of_iso _ _ (asIso (cokernel.π φ.τ₃)).symm
+  exact Stacks.CategoryTheory.KZero.Devissage.cls_eq_of_iso _ _ (asIso (cokernel.π φ.τ₃)).symm
 
 /-! #### The inverse on objects -/
 
 /-- The class `[M / ℛM]` in `K₀(𝒜)`. -/
-def grClass (M : 𝒞) : KZero 𝒜 := cls (D.essImage_cokernel_ι M)
+def _root_.Stacks.CategoryTheory.KZero.Devissage.grClass (M : 𝒞) : Stacks.KZero 𝒜 := Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_ι M)
 
 /-- The class `[M / ℛM]` of a zero object vanishes. -/
-theorem grClass_eq_zero {M : 𝒞} (h : IsZero M) : D.grClass M = 0 :=
-  cls_eq_zero _ (IsZero.of_epi (cokernel.π _) h)
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.grClass_eq_zero {M : 𝒞} (h : IsZero M) : D.grClass M = 0 :=
+  Stacks.CategoryTheory.KZero.Devissage.cls_eq_zero _ (IsZero.of_epi (cokernel.π _) h)
 
 /-- The partial sum `∑_{p < n} [ℛᵖM / ℛᵖ⁺¹M]` in `K₀(𝒜)`. -/
-def grSum (n : ℕ) (M : 𝒞) : KZero 𝒜 := ∑ k ∈ Finset.range n, D.grClass (D.rad.obj^[k] M)
+def _root_.Stacks.CategoryTheory.KZero.Devissage.grSum (n : ℕ) (M : 𝒞) : Stacks.KZero 𝒜 := ∑ k ∈ Finset.range n, D.grClass (D.rad.obj^[k] M)
 
 /-- Once `ℛⁿM = 0`, the partial sums are constant from `n` on. -/
-theorem grSum_add {n : ℕ} {M : 𝒞} (h : IsZero (D.rad.obj^[n] M)) (d : ℕ) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.grSum_add {n : ℕ} {M : 𝒞} (h : IsZero (D.rad.obj^[n] M)) (d : ℕ) :
     D.grSum (n + d) M = D.grSum n M := by
-  rw [grSum, Finset.sum_range_add, grSum, add_eq_left]
+  rw [Stacks.CategoryTheory.KZero.Devissage.grSum, Finset.sum_range_add, Stacks.CategoryTheory.KZero.Devissage.grSum, add_eq_left]
   refine Finset.sum_eq_zero fun k _ => D.grClass_eq_zero ?_
   rw [add_comm, Function.iterate_add_apply]
   exact D.isZero_rad_iterate h k
 
 /-- **The inverse on objects**, `M ↦ ∑ₚ [ℛᵖM / ℛᵖ⁺¹M]`, the sum running up to any `n` with
 `ℛⁿM = 0` (`CategoryTheory.KZero.Devissage.invObj_eq`). -/
-def invObj (M : 𝒞) : KZero 𝒜 := D.grSum (D.exists_isZero_rad_iterate M).choose M
+def _root_.Stacks.CategoryTheory.KZero.Devissage.invObj (M : 𝒞) : Stacks.KZero 𝒜 := D.grSum (D.exists_isZero_rad_iterate M).choose M
 
 /-- The inverse on objects is the partial sum up to any `n` with `ℛⁿM = 0`. -/
-theorem invObj_eq {n : ℕ} {M : 𝒞} (h : IsZero (D.rad.obj^[n] M)) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq {n : ℕ} {M : 𝒞} (h : IsZero (D.rad.obj^[n] M)) :
     D.invObj M = D.grSum n M := by
   have h' := (D.exists_isZero_rad_iterate M).choose_spec
   set m := (D.exists_isZero_rad_iterate M).choose
-  rw [invObj, ← D.grSum_add h' (n - m), ← D.grSum_add h (m - n)]
+  rw [Stacks.CategoryTheory.KZero.Devissage.invObj, ← D.grSum_add h' (n - m), ← D.grSum_add h (m - n)]
   congr 1
   omega
 
 /-- The inverse on objects vanishes on a zero object. -/
-theorem invObj_eq_zero {M : 𝒞} (h : IsZero M) : D.invObj M = 0 := by
-  rw [D.invObj_eq (n := 0) h, grSum, Finset.sum_range_zero]
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq_zero {M : 𝒞} (h : IsZero M) : D.invObj M = 0 := by
+  rw [D.invObj_eq (n := 0) h, Stacks.CategoryTheory.KZero.Devissage.grSum, Finset.sum_range_zero]
 
 /-- The recursion `c(M) = [M / ℛM] + c(ℛM)`. -/
-theorem invObj_eq_grClass_add (M : 𝒞) : D.invObj M = D.grClass M + D.invObj (D.rad.obj M) := by
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq_grClass_add (M : 𝒞) : D.invObj M = D.grClass M + D.invObj (D.rad.obj M) := by
   obtain ⟨n, hn⟩ := D.exists_isZero_rad_iterate M
   have hn' : IsZero (D.rad.obj^[n + 1] M) := by
     rw [Function.iterate_succ_apply']
     exact D.isZero_rad_obj hn
   have hn'' : IsZero (D.rad.obj^[n] (D.rad.obj M)) := by
     rwa [← Function.iterate_succ_apply]
-  rw [D.invObj_eq hn', D.invObj_eq hn'', grSum, Finset.sum_range_succ', add_comm, grSum]
+  rw [D.invObj_eq hn', D.invObj_eq hn'', Stacks.CategoryTheory.KZero.Devissage.grSum, Finset.sum_range_succ', add_comm, Stacks.CategoryTheory.KZero.Devissage.grSum]
   simp only [Function.iterate_succ_apply, Function.iterate_zero_apply]
 
 /-- One step of `CategoryTheory.KZero.Devissage.invObj_eq_cls_add`: the formula for the pair
 `(K, ℛN)` implies the formula for the pair `(N, K)`. -/
-theorem invObj_eq_cls_add_of_step {N K : 𝒞} (j : K ⟶ N) [Mono j] (h : D.rad.obj N ⟶ K)
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq_cls_add_of_step {N K : 𝒞} (j : K ⟶ N) [Mono j] (h : D.rad.obj N ⟶ K)
     (hj : h ≫ j = D.ι.app N)
-    (H : D.invObj K = cls (D.essImage_cokernel_of_fac h (D.rad.map j)
+    (H : D.invObj K = Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac h (D.rad.map j)
       (D.rad_map_comp_eq_ι j hj)) + D.invObj (D.rad.obj N)) :
-    D.invObj N = cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K := by
+    D.invObj N = Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K := by
   have : Mono h := mono_of_mono_fac hj
-  have hg : D.grClass N = cls (D.essImage_cokernel_of_fac h (D.rad.map j)
-      (D.rad_map_comp_eq_ι j hj)) + cls (D.essImage_cokernel_of_fac j h hj) := by
-    rw [grClass, cls_eq_of_iso _ (Functor.essImage.ofIso (cokernelIsoOfEq hj).symm
+  have hg : D.grClass N = Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac h (D.rad.map j)
+      (D.rad_map_comp_eq_ι j hj)) + Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac j h hj) := by
+    rw [Stacks.CategoryTheory.KZero.Devissage.grClass, Stacks.CategoryTheory.KZero.Devissage.cls_eq_of_iso _ (Functor.essImage.ofIso (cokernelIsoOfEq hj).symm
       (D.essImage_cokernel_ι N)) (cokernelIsoOfEq hj).symm]
-    exact cls_cokernel_comp h j _ _ _
+    exact Stacks.CategoryTheory.KZero.Devissage.cls_cokernel_comp h j _ _ _
   rw [D.invObj_eq_grClass_add N, hg, H]
   abel
 
 /-- `CategoryTheory.KZero.Devissage.invObj_eq_cls_add` for `N` with `ℛⁿN = 0`, by induction on
 `n`, two steps of `CategoryTheory.KZero.Devissage.invObj_eq_cls_add_of_step` at a time. -/
-theorem invObj_eq_cls_add_aux (n : ℕ) : ∀ {N K : 𝒞} (j : K ⟶ N) [Mono j]
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq_cls_add_aux (n : ℕ) : ∀ {N K : 𝒞} (j : K ⟶ N) [Mono j]
     (h : D.rad.obj N ⟶ K) (hj : h ≫ j = D.ι.app N), IsZero (D.rad.obj^[n] N) →
-      D.invObj N = cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K := by
+      D.invObj N = Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K := by
   induction n with
   | zero =>
     intro N K j _ h hj hN
     rw [Function.iterate_zero_apply] at hN
     have hK : IsZero K := IsZero.of_mono j hN
     rw [D.invObj_eq_zero hN, D.invObj_eq_zero hK,
-      cls_eq_zero _ (IsZero.of_epi (cokernel.π j) hN), add_zero]
+      Stacks.CategoryTheory.KZero.Devissage.cls_eq_zero _ (IsZero.of_epi (cokernel.π j) hN), add_zero]
   | succ n ih =>
     intro N K j _ h hj hN
     have : Mono h := mono_of_mono_fac hj
@@ -413,15 +413,15 @@ theorem invObj_eq_cls_add_aux (n : ℕ) : ∀ {N K : 𝒞} (j : K ⟶ N) [Mono j
 
 /-- **The key formula.** If `j : K ⟶ N` is a monomorphism through which `ℛN ⟶ N` factors, i.e.
 `ℛN ⊆ K ⊆ N`, then `c(N) = [N/K] + c(K)`. -/
-theorem invObj_eq_cls_add {N K : 𝒞} (j : K ⟶ N) [Mono j] (h : D.rad.obj N ⟶ K)
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_eq_cls_add {N K : 𝒞} (j : K ⟶ N) [Mono j] (h : D.rad.obj N ⟶ K)
     (hj : h ≫ j = D.ι.app N) :
-    D.invObj N = cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K :=
+    D.invObj N = Stacks.CategoryTheory.KZero.Devissage.cls (D.essImage_cokernel_of_fac j h hj) + D.invObj K :=
   D.invObj_eq_cls_add_aux (D.exists_isZero_rad_iterate N).choose j h hj
     (D.exists_isZero_rad_iterate N).choose_spec
 
 /-- `CategoryTheory.KZero.Devissage.invObj_add` for a middle term `X₂` with `ℛⁿX₂ = 0`, by
 induction on `n`. -/
-theorem invObj_add_aux (n : ℕ) : ∀ (S : ShortComplex 𝒞), S.ShortExact →
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_add_aux (n : ℕ) : ∀ (S : ShortComplex 𝒞), S.ShortExact →
     IsZero (D.rad.obj^[n] S.X₂) → D.invObj S.X₂ = D.invObj S.X₁ + D.invObj S.X₃ := by
   induction n with
   | zero =>
@@ -463,69 +463,69 @@ theorem invObj_add_aux (n : ℕ) : ∀ (S : ShortComplex 𝒞), S.ShortExact →
     have : Mono φ.τ₁ := inferInstanceAs (Mono u)
     have : Mono φ.τ₂ := inferInstanceAs (Mono (D.ι.app S.X₂))
     have : Mono φ.τ₃ := inferInstanceAs (Mono (D.ι.app S.X₃))
-    have e₃ := cls_add (ShortComplex.shortExact_cokernelShortComplex_of_mono φ hS' hS)
+    have e₃ := Stacks.CategoryTheory.KZero.Devissage.cls_add (Stacks.CategoryTheory.ShortComplex.shortExact_cokernelShortComplex_of_mono φ hS' hS)
       (D.essImage_cokernel_of_fac u v hv) (D.essImage_cokernel_ι S.X₂)
       (D.essImage_cokernel_ι S.X₃)
     rw [D.invObj_eq_grClass_add S.X₂, D.invObj_eq_grClass_add S.X₃, D.invObj_eq_cls_add u v hv]
     change D.grClass S.X₂ + D.invObj S'.X₂ = _
-    rw [ih S' hS' h', grClass, e₃, grClass]
+    rw [ih S' hS' h', Stacks.CategoryTheory.KZero.Devissage.grClass, e₃, Stacks.CategoryTheory.KZero.Devissage.grClass]
     abel
 
 /-- **Additivity of the inverse on objects** along short exact sequences of `𝒞`. -/
-theorem invObj_add (S : ShortComplex 𝒞) (hS : S.ShortExact) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_add (S : ShortComplex 𝒞) (hS : S.ShortExact) :
     D.invObj S.X₂ = D.invObj S.X₁ + D.invObj S.X₃ :=
   D.invObj_add_aux _ S hS (D.exists_isZero_rad_iterate S.X₂).choose_spec
 
 /-! #### The inverse homomorphism -/
 
 /-- **The inverse of dévissage**, `K₀(𝒞) ⟶ K₀(𝒜)`, `[M] ↦ ∑ₚ [ℛᵖM / ℛᵖ⁺¹M]`. -/
-def inv : KZero 𝒞 →+ KZero 𝒜 := KZero.lift D.invObj D.invObj_add
+def _root_.Stacks.CategoryTheory.KZero.Devissage.inv : Stacks.KZero 𝒞 →+ Stacks.KZero 𝒜 := Stacks.KZero.lift D.invObj D.invObj_add
 
 /-- The inverse of dévissage on the class of an object. -/
 @[simp]
-theorem inv_mk (M : 𝒞) : D.inv (KZero.mk 𝒞 M) = D.invObj M := KZero.lift_mk _ _ _
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.inv_mk (M : 𝒞) : D.inv (Stacks.KZero.mk 𝒞 M) = D.invObj M := Stacks.KZero.lift_mk _ _ _
 
 /-- The inverse on objects sends `Φ A` to `[A]`: the radical of `Φ A` vanishes. -/
-theorem invObj_obj (A : 𝒜) : D.invObj (Φ.obj A) = KZero.mk 𝒜 A := by
-  rw [D.invObj_eq_grClass_add, D.invObj_eq_zero (D.isZero_rad_obj_obj A), add_zero, grClass]
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.invObj_obj (A : 𝒜) : D.invObj (Φ.obj A) = Stacks.KZero.mk 𝒜 A := by
+  rw [D.invObj_eq_grClass_add, D.invObj_eq_zero (D.isZero_rad_obj_obj A), add_zero, Stacks.CategoryTheory.KZero.Devissage.grClass]
   have := cokernel.π_of_zero ((D.isZero_rad_obj_obj A).eq_of_src (D.ι.app (Φ.obj A)) 0)
-  exact cls_eq_mk _ (asIso (cokernel.π (D.ι.app (Φ.obj A))))
+  exact Stacks.CategoryTheory.KZero.Devissage.cls_eq_mk _ (asIso (cokernel.π (D.ι.app (Φ.obj A))))
 
 /-- A homomorphism `[A] ↦ [Φ A]` sends the inverse of `M` back to `[M]`, by the short exact
 sequences `0 → ℛM → M → M/ℛM → 0`. -/
-theorem map_invObj (φ : KZero 𝒜 →+ KZero 𝒞)
-    (hφ : ∀ A, φ (KZero.mk 𝒜 A) = KZero.mk 𝒞 (Φ.obj A)) (M : 𝒞) :
-    φ (D.invObj M) = KZero.mk 𝒞 M := by
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.map_invObj (φ : Stacks.KZero 𝒜 →+ Stacks.KZero 𝒞)
+    (hφ : ∀ A, φ (Stacks.KZero.mk 𝒜 A) = Stacks.KZero.mk 𝒞 (Φ.obj A)) (M : 𝒞) :
+    φ (D.invObj M) = Stacks.KZero.mk 𝒞 M := by
   obtain ⟨n, hn⟩ := D.exists_isZero_rad_iterate M
   induction n generalizing M with
   | zero =>
     rw [Function.iterate_zero_apply] at hn
-    rw [D.invObj_eq_zero hn, map_zero, KZero.mk_eq_zero_of_isZero hn]
+    rw [D.invObj_eq_zero hn, map_zero, Stacks.KZero.mk_eq_zero_of_isZero hn]
   | succ n ih =>
     rw [D.invObj_eq_grClass_add, map_add,
-      ih (D.rad.obj M) (by rwa [← Function.iterate_succ_apply]), grClass, cls, hφ,
-      show KZero.mk 𝒞 M = KZero.mk 𝒞 (D.rad.obj M) + KZero.mk 𝒞 (cokernel (D.ι.app M))
-        from KZero.mk_eq_add_cokernel (D.ι.app M), add_comm]
-    exact congrArg _ (KZero.mk_eq_of_iso (D.essImage_cokernel_ι M).getIso)
+      ih (D.rad.obj M) (by rwa [← Function.iterate_succ_apply]), Stacks.CategoryTheory.KZero.Devissage.grClass, Stacks.CategoryTheory.KZero.Devissage.cls, hφ,
+      show Stacks.KZero.mk 𝒞 M = Stacks.KZero.mk 𝒞 (D.rad.obj M) + Stacks.KZero.mk 𝒞 (cokernel (D.ι.app M))
+        from Stacks.KZero.mk_eq_add_cokernel (D.ι.app M), add_comm]
+    exact congrArg _ (Stacks.KZero.mk_eq_of_iso (D.essImage_cokernel_ι M).getIso)
 
 /-- The inverse is a left inverse of any homomorphism `[A] ↦ [Φ A]`. -/
-theorem inv_comp (φ : KZero 𝒜 →+ KZero 𝒞)
-    (hφ : ∀ A, φ (KZero.mk 𝒜 A) = KZero.mk 𝒞 (Φ.obj A)) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.inv_comp (φ : Stacks.KZero 𝒜 →+ Stacks.KZero 𝒞)
+    (hφ : ∀ A, φ (Stacks.KZero.mk 𝒜 A) = Stacks.KZero.mk 𝒞 (Φ.obj A)) :
     D.inv.comp φ = AddMonoidHom.id _ :=
-  KZero.hom_ext fun A => by rw [AddMonoidHom.comp_apply, hφ, inv_mk, invObj_obj]; rfl
+  Stacks.KZero.hom_ext fun A => by rw [AddMonoidHom.comp_apply, hφ, Stacks.CategoryTheory.KZero.Devissage.inv_mk, Stacks.CategoryTheory.KZero.Devissage.invObj_obj]; rfl
 
 /-- The inverse is a right inverse of any homomorphism `[A] ↦ [Φ A]`. -/
-theorem comp_inv (φ : KZero 𝒜 →+ KZero 𝒞)
-    (hφ : ∀ A, φ (KZero.mk 𝒜 A) = KZero.mk 𝒞 (Φ.obj A)) :
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.comp_inv (φ : Stacks.KZero 𝒜 →+ Stacks.KZero 𝒞)
+    (hφ : ∀ A, φ (Stacks.KZero.mk 𝒜 A) = Stacks.KZero.mk 𝒞 (Φ.obj A)) :
     φ.comp D.inv = AddMonoidHom.id _ :=
-  KZero.hom_ext fun M => by rw [AddMonoidHom.comp_apply, inv_mk, D.map_invObj φ hφ]; rfl
+  Stacks.KZero.hom_ext fun M => by rw [AddMonoidHom.comp_apply, Stacks.CategoryTheory.KZero.Devissage.inv_mk, D.map_invObj φ hφ]; rfl
 
 include D in
 /-- **Dévissage.** Let `Φ : 𝒜 ⥤ 𝒞` be a fully faithful functor of abelian categories carrying a
 nilpotent radical `CategoryTheory.KZero.Devissage`. Then the homomorphism `K₀(𝒜) ⟶ K₀(𝒞)`,
 `[A] ↦ [Φ A]`, is bijective. -/
-theorem bijective (φ : KZero 𝒜 →+ KZero 𝒞)
-    (hφ : ∀ A, φ (KZero.mk 𝒜 A) = KZero.mk 𝒞 (Φ.obj A)) : Function.Bijective φ :=
+theorem _root_.Stacks.CategoryTheory.KZero.Devissage.bijective (φ : Stacks.KZero 𝒜 →+ Stacks.KZero 𝒞)
+    (hφ : ∀ A, φ (Stacks.KZero.mk 𝒜 A) = Stacks.KZero.mk 𝒞 (Φ.obj A)) : Function.Bijective φ :=
   Function.bijective_iff_has_inverse.mpr ⟨D.inv, fun x => DFunLike.congr_fun (D.inv_comp φ hφ) x,
     fun y => DFunLike.congr_fun (D.comp_inv φ hφ) y⟩
 
@@ -545,16 +545,16 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversallyClosed f]
 
 /-- The image of a closed subset under a universally closed morphism grows with the subset. -/
-theorem closedImage_mono : Monotone f.closedImage :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.closedImage_mono : Monotone (Stacks.AlgebraicGeometry.Scheme.Hom.closedImage f) :=
   fun _ _ h => Set.image_mono h
 
 /-- The monotone map `Z ↦ f(Z)` on closed subsets, for `f` universally closed, as a functor. -/
-def closedImageFunctor : Closeds X ⥤ Closeds Y :=
-  (closedImage_mono f).functor
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.closedImageFunctor : Closeds X ⥤ Closeds Y :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.closedImage_mono f).functor
 
 /-- The functor `Z ↦ f(Z)` on objects. -/
 @[simp]
-theorem closedImageFunctor_obj (Z : Closeds X) : f.closedImageFunctor.obj Z = f.closedImage Z :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.closedImageFunctor_obj (Z : Closeds X) : (Stacks.AlgebraicGeometry.Scheme.Hom.closedImageFunctor f).obj Z = (Stacks.AlgebraicGeometry.Scheme.Hom.closedImage f Z) :=
   rfl
 
 end AlgebraicGeometry.Scheme.Hom
@@ -569,21 +569,21 @@ variable {Y : Scheme.{u}} (I : Y.IdealSheafData)
 
 /-- `I ^ n • (-)` preserves identities. -/
 theorem idealPowSmulMap_id (n : ℕ) (A : Y.Modules) [A.IsQuasicoherent] :
-    idealPowSmulMap I n (𝟙 A) = 𝟙 _ :=
+    AlgebraicGeometry.idealPowSmulMap I n (𝟙 A) = 𝟙 _ :=
   Mono.right_cancellation (f := (idealPowSmul I n A).ι) _ _
-    ((idealPowSmulMap_comp_ι I n (𝟙 A)).trans
+    ((AlgebraicGeometry.idealPowSmulMap_comp_ι I n (𝟙 A)).trans
       ((Category.comp_id _).trans (Category.id_comp _).symm))
 
 /-- `I ^ n • (-)` preserves composition. -/
 theorem idealPowSmulMap_comp (n : ℕ) {A B C : Y.Modules} [A.IsQuasicoherent]
     [B.IsQuasicoherent] [C.IsQuasicoherent] (f : A ⟶ B) (g : B ⟶ C) :
-    idealPowSmulMap I n (f ≫ g) = idealPowSmulMap I n f ≫ idealPowSmulMap I n g :=
+    AlgebraicGeometry.idealPowSmulMap I n (f ≫ g) = AlgebraicGeometry.idealPowSmulMap I n f ≫ AlgebraicGeometry.idealPowSmulMap I n g :=
   Mono.right_cancellation (f := (idealPowSmul I n C).ι) _ _ <|
-    (idealPowSmulMap_comp_ι I n (f ≫ g)).trans <|
+    (AlgebraicGeometry.idealPowSmulMap_comp_ι I n (f ≫ g)).trans <|
       ((Category.assoc _ _ _).symm.trans
-        (congrArg (· ≫ g) (idealPowSmulMap_comp_ι I n f).symm)).trans <|
+        (congrArg (· ≫ g) (AlgebraicGeometry.idealPowSmulMap_comp_ι I n f).symm)).trans <|
       (Category.assoc _ _ _).trans <|
-        (congrArg (idealPowSmulMap I n f ≫ ·) (idealPowSmulMap_comp_ι I n g).symm).trans
+        (congrArg (AlgebraicGeometry.idealPowSmulMap I n f ≫ ·) (AlgebraicGeometry.idealPowSmulMap_comp_ι I n g).symm).trans
           (Category.assoc _ _ _).symm
 
 /-- A section over an affine open `U` lies in `I ^ n • A` iff it is in `I(U) ^ n • Γ(A, U)`. -/
@@ -597,7 +597,7 @@ private theorem mem_idealPowSmul_iff (n : ℕ) (A : Y.Modules) [A.IsQuasicoheren
 an epimorphism of quasi-coherent modules is surjective on sections, so it maps
 `I(V) ^ n • Γ(A, V)` onto `I(V) ^ n • Γ(B, V)`, and the affine opens form a basis. -/
 theorem epi_idealPowSmulMap (n : ℕ) {A B : Y.Modules} [A.IsQuasicoherent] [B.IsQuasicoherent]
-    (f : A ⟶ B) (hf : Epi f) : Epi (idealPowSmulMap I n f) := by
+    (f : A ⟶ B) (hf : Epi f) : Epi (AlgebraicGeometry.idealPowSmulMap I n f) := by
   have := hf
   refine Stacks.SheafOfModules.StalkEpiMono.epi_of_exists_sections _ fun U t x hx => ?_
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
@@ -645,8 +645,8 @@ theorem smul_eq_zero_of_isZero_idealPowSmul (n : ℕ) (F : Y.Modules) [F.IsQuasi
 first graded piece of the `I`-adic filtration, which
 `Stacks.AlgebraicGeometry.IrreducibleDevissage.smul_top_cokernel_idealPowStep` shows is killed
 by `I(U)` over every affine open `U`. -/
-theorem smul_eq_zero_of_iso_cokernel_idealPowSmul [IsNoetherian Y] (F : Y.Modules)
-    [F.IsQuasicoherent] [F.IsCoherent] {Q : Y.Modules} (e : Q ≅ cokernel (idealPowSmul I 1 F).ι)
+theorem smul_eq_zero_of_iso_cokernel_idealPowSmul [AlgebraicGeometry.IsNoetherian Y] (F : Y.Modules)
+    [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] {Q : Y.Modules} (e : Q ≅ cokernel (idealPowSmul I 1 F).ι)
     (U : Y.affineOpens) (a : Γ(Y, U)) (ha : a ∈ I.ideal U) (m : Γ(Q, U)) : a • m = 0 := by
   have : IsIso (idealPowSmulHom I 0 F) :=
     Stacks.AlgebraicGeometry.IrreducibleDevissage.isIso_idealPowSmulHom_zero I F
@@ -669,8 +669,8 @@ abbrev supportedCoherentModule {W : Set Y} (M : (coherentSupportedIn W).FullSubc
 
 /-- An object of `Coh_W(Y)` is coherent. -/
 instance isCoherent_supportedCoherentModule (M : (coherentSupportedIn W).FullSubcategory) :
-    (supportedCoherentModule M).IsCoherent :=
-  CoherentAbelian.isCoherent_of_stacksIsCoherent M.obj.property
+    (Root.SheafOfModules.IsCoherent (supportedCoherentModule M)) :=
+  AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent M.obj.property
 
 /-- An object of `Coh_W(Y)` is quasi-coherent. -/
 instance isQuasicoherent_supportedCoherentModule
@@ -691,7 +691,7 @@ supported in `W` because it is a subsheaf of `M`. -/
 def supportedCoherentIdealSmulObj (M : (coherentSupportedIn W).FullSubcategory) :
     (coherentSupportedIn W).FullSubcategory :=
   ⟨⟨(idealPowSmul I 1 (supportedCoherentModule M)).toSheafOfModules,
-    CoherentAbelian.stacksIsCoherent_of_isCoherent (isCoherent_idealPowSmul I 1 _)⟩,
+    AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent (isCoherent_idealPowSmul I 1 _)⟩,
     (Stacks.AlgebraicGeometry.Tag01YHTopIdeals.supp_subset_of_mono
       (idealPowSmul I 1 (supportedCoherentModule M)).ι
       (inferInstanceAs (Mono (idealPowSmul I 1 (supportedCoherentModule M)).ι))).trans
@@ -702,7 +702,7 @@ def supportedCoherentIdealSmulObj (M : (coherentSupportedIn W).FullSubcategory) 
 def supportedCoherentIdealSmul :
     (coherentSupportedIn W).FullSubcategory ⥤ (coherentSupportedIn W).FullSubcategory where
   obj := supportedCoherentIdealSmulObj I W
-  map f := ObjectProperty.homMk (ObjectProperty.homMk (idealPowSmulMap I 1 f.hom.hom))
+  map f := ObjectProperty.homMk (ObjectProperty.homMk (AlgebraicGeometry.idealPowSmulMap I 1 f.hom.hom))
   map_id M := supportedCoherent_hom_ext (idealPowSmulMap_id I 1 (supportedCoherentModule M))
   map_comp f g := supportedCoherent_hom_ext (idealPowSmulMap_comp I 1 f.hom.hom g.hom.hom)
 
@@ -718,13 +718,13 @@ theorem supportedCoherentModule_supportedCoherentIdealSmul_obj
 @[simp]
 theorem supportedCoherentIdealSmul_map_hom_hom {M N : (coherentSupportedIn W).FullSubcategory}
     (f : M ⟶ N) :
-    ((supportedCoherentIdealSmul I W).map f).hom.hom = idealPowSmulMap I 1 f.hom.hom :=
+    ((supportedCoherentIdealSmul I W).map f).hom.hom = AlgebraicGeometry.idealPowSmulMap I 1 f.hom.hom :=
   rfl
 
 /-- The inclusion `I • M ⟶ M`, natural in `M`. -/
 def supportedCoherentIdealSmulι : supportedCoherentIdealSmul I W ⟶ 𝟭 _ where
   app M := ObjectProperty.homMk (ObjectProperty.homMk (idealPowSmul I 1 M.obj.obj).ι)
-  naturality _ _ f := supportedCoherent_hom_ext (idealPowSmulMap_comp_ι I 1 f.hom.hom)
+  naturality _ _ f := supportedCoherent_hom_ext (AlgebraicGeometry.idealPowSmulMap_comp_ι I 1 f.hom.hom)
 
 /-- The inclusion `I • M ⟶ M` is the inclusion of the subsheaf. -/
 @[simp]
@@ -748,7 +748,7 @@ theorem epi_supportedCoherentIdealSmul_map (W : Closeds Y)
   let G := (coherentSupportedIn (W : Set Y)).ι ⋙
     (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf).ι
   have : PreservesFiniteColimits (coherentSupportedIn (W : Set Y)).ι :=
-    (coherentSupportedIn (W : Set Y)).preservesFiniteColimits_ι_of_isWeakSerreClass
+    (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (coherentSupportedIn (W : Set Y)))
   have : PreservesFiniteColimits G := inferInstance
   have : (G.obj M).IsQuasicoherent := isQuasicoherent_supportedCoherentModule _ M
   have : (G.obj N).IsQuasicoherent := isQuasicoherent_supportedCoherentModule _ N
@@ -806,16 +806,16 @@ variable [IsLocallyNoetherian Y] (Z : Closeds X)
 coherent by [Stacks, Tag 087T], and its support is the image of the support. -/
 def supportedCoherentPushforward :
     (coherentSupportedIn (Z : Set X)).FullSubcategory ⥤
-      (coherentSupportedIn (i.closedImage Z : Set Y)).FullSubcategory :=
-  ObjectProperty.lift _ ((coherentSupportedIn (Z : Set X)).ι ⋙ pushforwardCoherentModules i)
-    fun F => (supp_pushforward_of_isClosedImmersion i F.obj.obj).trans_subset
+      (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).FullSubcategory :=
+  ObjectProperty.lift _ ((coherentSupportedIn (Z : Set X)).ι ⋙ AlgebraicGeometry.pushforwardCoherentModules i)
+    fun F => (AlgebraicGeometry.supp_pushforward_of_isClosedImmersion i F.obj.obj).trans_subset
       (Set.image_mono F.property)
 
 /-- Composed with the inclusion of `Coh_{i(Z)}(Y)`, direct image is direct image of coherent
 modules. -/
 theorem supportedCoherentPushforward_comp_ι :
-    supportedCoherentPushforward i Z ⋙ (coherentSupportedIn (i.closedImage Z : Set Y)).ι =
-      (coherentSupportedIn (Z : Set X)).ι ⋙ pushforwardCoherentModules i :=
+    supportedCoherentPushforward i Z ⋙ (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).ι =
+      (coherentSupportedIn (Z : Set X)).ι ⋙ AlgebraicGeometry.pushforwardCoherentModules i :=
   rfl
 
 /-- The underlying module of the direct image of `ℱ` is `i_*ℱ`. -/
@@ -829,9 +829,9 @@ theorem supportedCoherentModule_supportedCoherentPushforward_obj
 /-- Direct image `Coh_Z(X) ⥤ Coh_{i(Z)}(Y)` is fully faithful, by [Stacks, Tag 08KS]. -/
 def fullyFaithfulSupportedCoherentPushforward :
     (supportedCoherentPushforward i Z).FullyFaithful :=
-  Functor.FullyFaithful.ofCompFaithful (G := (coherentSupportedIn (i.closedImage Z : Set Y)).ι)
-    (show ((coherentSupportedIn (Z : Set X)).ι ⋙ pushforwardCoherentModules i).FullyFaithful from
-      (ObjectProperty.fullyFaithfulι _).comp (fullyFaithfulPushforwardCoherentModules i))
+  Functor.FullyFaithful.ofCompFaithful (G := (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).ι)
+    (show ((coherentSupportedIn (Z : Set X)).ι ⋙ AlgebraicGeometry.pushforwardCoherentModules i).FullyFaithful from
+      (ObjectProperty.fullyFaithfulι _).comp (AlgebraicGeometry.fullyFaithfulPushforwardCoherentModules i))
 
 /-- Direct image `Coh_Z(X) ⥤ Coh_{i(Z)}(Y)` is full. -/
 instance : (supportedCoherentPushforward i Z).Full :=
@@ -846,14 +846,14 @@ inclusion of `Coh_{i(Z)}(Y)` reflects short exactness. -/
 theorem shortExact_map_supportedCoherentPushforward [IsLocallyNoetherian X]
     {S : ShortComplex (coherentSupportedIn (Z : Set X)).FullSubcategory} (hS : S.ShortExact) :
     (S.map (supportedCoherentPushforward i Z)).ShortExact :=
-  ShortExact.reflects_shortExact_of_faithful (coherentSupportedIn (i.closedImage Z : Set Y)).ι
-    (shortExact_map_pushforwardCoherentModules i _
-      ((coherentSupportedIn (Z : Set X)).shortExact_map_ι hS))
+  ShortExact.reflects_shortExact_of_faithful (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).ι
+    (AlgebraicGeometry.shortExact_map_pushforwardCoherentModules i _
+      ((CategoryTheory.ObjectProperty.shortExact_map_ι (coherentSupportedIn (Z : Set X)) hS)))
 
 /-- **The homomorphism `K₀(Coh_Z(X)) ⟶ K₀(Coh_{i(Z)}(Y))` of [Stacks, Tag 0FDT]**, induced by the
 exact functor `ℱ ↦ i_*ℱ`. -/
 def supportedCoherentKZeroPushforward [IsLocallyNoetherian X] :
-    supportedCoherentKZero Z →+ supportedCoherentKZero (i.closedImage Z) :=
+    supportedCoherentKZero Z →+ supportedCoherentKZero ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) :=
   KZero.lift (fun F => KZero.mk _ ((supportedCoherentPushforward i Z).obj F)) fun _ hS =>
     KZero.mk_of_shortExact _ (shortExact_map_supportedCoherentPushforward i Z hS)
 
@@ -870,7 +870,7 @@ maps `K₀(Coh_{Z'}(X)) ⟶ K₀(Coh_Z(X))` and `K₀(Coh_{i(Z')}(Y)) ⟶ K₀(C
 theorem supportedCoherentKZeroPushforward_comp_map [IsLocallyNoetherian X] {Z' : Closeds X}
     (h : Z' ≤ Z) :
     (supportedCoherentKZeroPushforward i Z).comp (supportedCoherentKZeroMap h) =
-      (supportedCoherentKZeroMap (Scheme.Hom.closedImage_mono i h)).comp
+      (supportedCoherentKZeroMap (AlgebraicGeometry.Scheme.Hom.closedImage_mono i h)).comp
         (supportedCoherentKZeroPushforward i Z') :=
   KZero.hom_ext fun F => by
     simp only [AddMonoidHom.comp_apply, supportedCoherentKZeroMap_mk,
@@ -889,22 +889,22 @@ variable [IsLocallyNoetherian Y] (Z : Closeds X)
 `M` by `ℐM` is killed by `ℐ`, hence is the direct image of a coherent `𝒪_X`-module by
 [Stacks, Tag 087T], which is supported in `Z` because its direct image is supported in `i(Z)`. -/
 theorem essImage_cokernel_supportedCoherentIdealSmulι [CompactSpace Y]
-    (M : (coherentSupportedIn (i.closedImage Z : Set Y)).FullSubcategory) :
+    (M : (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).FullSubcategory) :
     (supportedCoherentPushforward i Z).essImage
-      (cokernel ((supportedCoherentIdealSmulι i.ker (i.closedImage Z : Set Y)).app M)) := by
-  have : IsNoetherian Y := {}
-  let W : Set Y := (i.closedImage Z : Set Y)
+      (cokernel ((supportedCoherentIdealSmulι i.ker ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).app M)) := by
+  have : AlgebraicGeometry.IsNoetherian Y := {}
+  let W : Set Y := ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)
   let f := (supportedCoherentIdealSmulι i.ker W).app M
   let G := (coherentSupportedIn W).ι ⋙ (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf).ι
   have : PreservesFiniteColimits (coherentSupportedIn W).ι :=
-    (coherentSupportedIn W).preservesFiniteColimits_ι_of_isWeakSerreClass
+    (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass (coherentSupportedIn W))
   have : PreservesFiniteColimits G := inferInstance
   let e₁ : G.obj (cokernel f) ≅ cokernel (G.map f) := PreservesCokernel.iso G f
   let Q : Y.Modules := supportedCoherentModule (cokernel f)
   have hann : ∀ (U : Y.affineOpens) (a : Γ(Y, U)), a ∈ i.ker.ideal U → ∀ m : Γ(Q, U),
       a • m = 0 := fun U a ha m =>
     smul_eq_zero_of_iso_cokernel_idealPowSmul i.ker (supportedCoherentModule M) e₁ U a ha m
-  obtain ⟨G', hG', ⟨e⟩⟩ := exists_isCoherent_pushforward_iso_of_smul_eq_zero i Q
+  obtain ⟨G', hG', ⟨e⟩⟩ := AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero i Q
     ((Stacks.ClosedImmersion.annihilatedByKer_iff_ker_ideal i Q).mpr hann)
   have hsupp : SheafOfModules.supp G' ⊆ (Z : Set X) := by
     intro x hx
@@ -913,15 +913,15 @@ theorem essImage_cokernel_supportedCoherentIdealSmulι [CompactSpace Y]
       exact (mem_supp_pushforward_iff i G' x).mpr hx
     obtain ⟨z, hz, hzx⟩ := (cokernel f).property h1
     rwa [← i.isClosedEmbedding.injective hzx]
-  exact ⟨⟨⟨G', CoherentAbelian.stacksIsCoherent_of_isCoherent hG'⟩, hsupp⟩,
+  exact ⟨⟨⟨G', AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent hG'⟩, hsupp⟩,
     ⟨ObjectProperty.isoMk _ (ObjectProperty.isoMk _ e)⟩⟩
 
 /-- **`ℐ` kills direct images**: `ℐ · i_*ℱ = 0`. -/
 theorem isZero_supportedCoherentIdealSmul_obj_obj
     (F : (coherentSupportedIn (Z : Set X)).FullSubcategory) :
-    IsZero ((supportedCoherentIdealSmul i.ker (i.closedImage Z : Set Y)).obj
+    IsZero ((supportedCoherentIdealSmul i.ker ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).obj
       ((supportedCoherentPushforward i Z).obj F)) := by
-  let G := (coherentSupportedIn (i.closedImage Z : Set Y)).ι ⋙
+  let G := (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).ι ⋙
     (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf).ι
   let M : Y.Modules := supportedCoherentModule ((supportedCoherentPushforward i Z).obj F)
   have h := (Stacks.ClosedImmersion.annihilatedByKer_iff_ker_ideal i M).mp
@@ -932,14 +932,14 @@ theorem isZero_supportedCoherentIdealSmul_obj_obj
 /-- **[Stacks, Tag 01Y9]: `ℐ` is nilpotent on `Coh_{i(Z)}(Y)`.** A coherent module supported in
 `i(Z)` is killed by a power of the vanishing ideal of `i(Z)`, which contains `ℐ = ker i`. -/
 theorem exists_isZero_iterate_supportedCoherentIdealSmul [CompactSpace Y]
-    (M : (coherentSupportedIn (i.closedImage Z : Set Y)).FullSubcategory) :
+    (M : (coherentSupportedIn ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).FullSubcategory) :
     ∃ n : ℕ,
-      IsZero ((supportedCoherentIdealSmul i.ker (i.closedImage Z : Set Y)).obj^[n] M) := by
-  have : IsNoetherian Y := {}
+      IsZero ((supportedCoherentIdealSmul i.ker ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)).obj^[n] M) := by
+  have : AlgebraicGeometry.IsNoetherian Y := {}
   obtain ⟨n, hn⟩ := Stacks.AlgebraicGeometry.IrreducibleDevissage.exists_isZero_idealPowSmul
-    (supportedCoherentModule M) (i.closedImage Z) M.property
+    (supportedCoherentModule M) ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) M.property
   refine ⟨n, isZero_iterate_supportedCoherentIdealSmul i.ker _ n M fun U a ha m => ?_⟩
-  have hle : i.ker ≤ closedIdeal (i.closedImage Z) :=
+  have hle : i.ker ≤ closedIdeal ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) :=
     Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp fun x hx =>
       i.range_subset_ker_support (Set.image_subset_range _ _ hx)
   exact smul_eq_zero_of_isZero_idealPowSmul _ n _ hn U a
@@ -948,9 +948,9 @@ theorem exists_isZero_iterate_supportedCoherentIdealSmul [CompactSpace Y]
 /-- Multiplication by `ℐ = ker i` is a nilpotent radical for direct image
 `Coh_Z(X) ⥤ Coh_{i(Z)}(Y)`. -/
 def supportedCoherentKZeroDevissage [CompactSpace Y] :
-    KZero.Devissage (supportedCoherentPushforward i Z) where
-  rad := supportedCoherentIdealSmul i.ker (i.closedImage Z : Set Y)
-  ι := supportedCoherentIdealSmulι i.ker (i.closedImage Z : Set Y)
+    CategoryTheory.KZero.Devissage (supportedCoherentPushforward i Z) where
+  rad := supportedCoherentIdealSmul i.ker ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)
+  ι := supportedCoherentIdealSmulι i.ker ((AlgebraicGeometry.Scheme.Hom.closedImage i Z) : Set Y)
   mono_ι _ := inferInstance
   epi_rad_map f hf := epi_supportedCoherentIdealSmul_map i.ker _ f hf
   essImage_cokernel_ι M := essImage_cokernel_supportedCoherentIdealSmulι i Z M
@@ -967,7 +967,7 @@ theorem bijective_supportedCoherentKZeroPushforward [IsLocallyNoetherian X] [Com
 /-- **[Stacks, Tag 0FDT] with supports**, as an isomorphism
 `K₀(Coh_Z(X)) ≃ K₀(Coh_{i(Z)}(Y))`. -/
 def supportedCoherentKZeroPushforwardEquiv [IsLocallyNoetherian X] [CompactSpace Y] :
-    supportedCoherentKZero Z ≃+ supportedCoherentKZero (i.closedImage Z) :=
+    supportedCoherentKZero Z ≃+ supportedCoherentKZero ((AlgebraicGeometry.Scheme.Hom.closedImage i Z)) :=
   AddEquiv.ofBijective _ (bijective_supportedCoherentKZeroPushforward i Z)
 
 /-- The isomorphism of K-groups is the homomorphism induced by direct image. -/
@@ -994,7 +994,7 @@ natural isomorphism `𝐐 ⊗ K₀(Coh_Z(X)) ≅ 𝐐 ⊗ K₀(Coh_{i(Z)}(Y))` o
 of `X`. -/
 def supportedCoherentKZeroRatPushforwardIso [IsLocallyNoetherian Y] [IsLocallyNoetherian X]
     [CompactSpace Y] :
-    supportedCoherentKZeroRat X ≅ i.closedImageFunctor ⋙ supportedCoherentKZeroRat Y :=
+    supportedCoherentKZeroRat X ≅ (AlgebraicGeometry.Scheme.Hom.closedImageFunctor i) ⋙ supportedCoherentKZeroRat Y :=
   NatIso.ofComponents (fun Z => (LinearEquiv.baseChange ℤ ℚ _ _
       (supportedCoherentKZeroPushforwardEquiv i Z).toIntLinearEquiv).toModuleIso)
     fun {Z' Z} f => by
@@ -1004,7 +1004,7 @@ def supportedCoherentKZeroRatPushforwardIso [IsLocallyNoetherian Y] [IsLocallyNo
         change q ⊗ₜ[ℤ] supportedCoherentKZeroPushforward i Z
             (supportedCoherentKZeroMap (leOfHom f) a) =
           q ⊗ₜ[ℤ] supportedCoherentKZeroMap
-            (Scheme.Hom.closedImage_mono i (leOfHom f))
+            (AlgebraicGeometry.Scheme.Hom.closedImage_mono i (leOfHom f))
             (supportedCoherentKZeroPushforward i Z' a)
         rw [← AddMonoidHom.comp_apply, supportedCoherentKZeroPushforward_comp_map,
           AddMonoidHom.comp_apply]
@@ -1030,7 +1030,7 @@ theorem sheafMultiplicity_pushforward_of_isClosedImmersion (F : X.Modules) (ξ :
       sheafMultiplicity F ξ := by
   unfold sheafMultiplicity
   congr 2
-  exact length_stalk_pushforward_of_isClosedImmersion i F ξ
+  exact AlgebraicGeometry.length_stalk_pushforward_of_isClosedImmersion i F ξ
 
 end Stacks.Chow
 

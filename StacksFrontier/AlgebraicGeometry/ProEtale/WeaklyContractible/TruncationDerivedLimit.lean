@@ -149,7 +149,7 @@ theorem exists_isDerivedLimit_truncGETower_of_weaklyContractibleObjectsSituation
     (E : DerivedCategory (SheafOfModules.{max u v w t} S.O)) :
     ∃ _ : HasProduct fun n : ℕ ↦
         (Stacks.DerivedLimit.truncGETower (SheafOfModules.{max u v w t} S.O) E).obj ⟨n⟩,
-      IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{max u v w t} S.O) E)
+      CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower (SheafOfModules.{max u v w t} S.O) E)
         E := by
   have : EnoughInjectives (SheafOfModules.{max u v w t} S.O) :=
     SheafOfModules.enoughInjectives_of_univLE.{max u v w t, v, u, w} S.O

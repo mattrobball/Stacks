@@ -35,21 +35,23 @@ of Stacks 0GZS follows for the comparison morphisms of Stacks 0H0J and 0H0X.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AffineSiteBaseChange Stacks.Sites.OverModules Stacks.TerminalBaseChange
 open Stacks.ModulesOnACategory.ChaoticComparison (overRingSheaf)
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS}
 
 /-- **Each of the five associated affine sites is flatly cofinal**: every covering sieve of
 `𝒳_{affine, τ}` contains a finite covering family which is a flat covering of the underlying
 affine schemes (`exists_finite_flat_covering`). -/
-theorem isFlatCofinal_siteKind (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+theorem isFlatCofinal_siteKind (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     IsFlatCofinal (toScheme B S hS p)
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ)) := by
   intro x T hT
@@ -64,7 +66,7 @@ theorem isFlatCofinal_siteKind (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
       E.presieve₀_reindex e]
   exact hpr ▸ hE
 
-variable (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
 
 /-- The section rings of the structure sheaf of `siteKindRingedSite`, restricted to a slice, are
 commutative. -/
@@ -99,7 +101,7 @@ theorem isSheaf_baseChange_affineSlice (x : AffineCategory B S hS p)
         (overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf
             (siteKindRingedSite B S hS p hp τ).O).obj x)
           (Over.mkIdTerminal (X := x))).obj N).presheaf :=
-  isSheaf_over_of_cartesian.{u, v, w, max (max v w) t} B S hS p ((toScheme B S hS p).op ⋙ Scheme.Γ)
+  isSheaf_over_of_cartesian.{u, v, w, max (max v w) t} B S hS p ((toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ)
     rfl hp τ x _ (fun f => isIso_restrictionBaseChange_baseChangePresheaf.{max (max v w) t} _ _ N f)
 
 -- The ambient-universe instance `sheafOfModules_hasDerivedCategory` states its universe as a
@@ -125,7 +127,7 @@ theorem isZero_rightDerived_evaluation_baseChange_affineSlice (x : AffineCategor
     haveI := Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives.{max v w, w, u, t}
       (overRingSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
           (siteKindRingedSite B S hS p hp τ).O) x)
-    IsZero (((SheafOfModules.evaluation.{max t u v w}
+    IsZero (((_root_.SheafOfModules.evaluation.{max t u v w}
       (overRingSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
           (siteKindRingedSite B S hS p hp τ).O) x) (op V)).rightDerived n).obj
         (⟨(baseChangePresheaf.{max (max v w) t}
@@ -149,3 +151,4 @@ theorem isZero_rightDerived_evaluation_baseChange_affineSlice (x : AffineCategor
     (isFlatCofinal_siteKind B S hS hp τ) x N _ V n hn
 
 end AlgebraicGeometry.Stack.AffineCategory
+end Stacks

@@ -10,13 +10,15 @@ public import StacksFrontier.RingTheory.OrderOfVanishing.NormBranches
 
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -50,38 +52,38 @@ variable {p : X ⟶ Y} (d : ChartDiagram D.site D.base D.base_mem X Y p)
 
 attribute [local instance] chartRingAlgebra
 
-variable [IsAffine d.U.obj.left.left.obj] [IsAffine d.V.obj.left.left.obj]
-  [IsReduced d.U.obj.left.left.obj] [IsReduced d.V.obj.left.left.obj]
-  [IsLocallyNoetherian d.U.obj.left.left.obj] [IsLocallyNoetherian d.V.obj.left.left.obj]
+variable [AlgebraicGeometry.IsAffine d.U.obj.left.left.obj] [AlgebraicGeometry.IsAffine d.V.obj.left.left.obj]
+  [AlgebraicGeometry.IsReduced d.U.obj.left.left.obj] [AlgebraicGeometry.IsReduced d.V.obj.left.left.obj]
+  [AlgebraicGeometry.IsLocallyNoetherian d.U.obj.left.left.obj] [AlgebraicGeometry.IsLocallyNoetherian d.V.obj.left.left.obj]
 
 /-- On an affine scheme every prime of the ring of global sections is the prime of a point. -/
-theorem exists_primeIdealOf_eq (T : Scheme.{u}) [IsAffine T] (y : PrimeSpectrum Γ(T, ⊤)) :
-    ∃ x : (⊤ : T.Opens), (isAffineOpen_top T).primeIdealOf x = y := by
-  obtain ⟨x, hx⟩ := (isAffineOpen_top T).isoSpec.hom.surjective y
+theorem exists_primeIdealOf_eq (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (y : PrimeSpectrum Γ(T, ⊤)) :
+    ∃ x : (⊤ : T.Opens), (AlgebraicGeometry.isAffineOpen_top T).primeIdealOf x = y := by
+  obtain ⟨x, hx⟩ := (AlgebraicGeometry.isAffineOpen_top T).isoSpec.hom.surjective y
   exact ⟨x, hx⟩
 
 /-- At a point of an affine reduced scheme whose prime is minimal, the local ring is a field. -/
-theorem isField_stalk_of_mem_minimalPrimes (T : Scheme.{u}) [IsAffine T] [IsReduced T]
+theorem isField_stalk_of_mem_minimalPrimes (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsReduced T]
     (x : (⊤ : T.Opens))
-    (hx : ((isAffineOpen_top T).primeIdealOf x).asIdeal ∈ minimalPrimes Γ(T, ⊤)) :
+    (hx : ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf x).asIdeal ∈ minimalPrimes Γ(T, ⊤)) :
     IsField (T.presheaf.stalk x.val) := by
   let := T.presheaf.algebra_section_stalk x
-  have := (isAffineOpen_top T).isLocalization_stalk x
-  exact (IsLocalization.algEquiv ((isAffineOpen_top T).primeIdealOf x).asIdeal.primeCompl
+  have := (AlgebraicGeometry.isAffineOpen_top T).isLocalization_stalk x
+  exact (IsLocalization.algEquiv ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf x).asIdeal.primeCompl
     (T.presheaf.stalk x.val)
-    (Localization.AtPrime ((isAffineOpen_top T).primeIdealOf x).asIdeal)).toMulEquiv.isField
+    (Localization.AtPrime ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf x).asIdeal)).toMulEquiv.isField
     (isField_localizationAtPrime_of_minimal Γ(T, ⊤) _ hx)
 
 /-- At a point of an affine scheme whose local ring is a field, the residue field, with the
 evaluation of global sections, is the localization at the prime of the point. -/
-theorem isLocalization_residueField_of_isField (T : Scheme.{u}) [IsAffine T]
+theorem isLocalization_residueField_of_isField (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     (x : (⊤ : T.Opens)) (hx : IsField (T.presheaf.stalk x.val)) :
     letI := (T.Γevaluation x.val).hom.toAlgebra
-    IsLocalization.AtPrime (T.residueField x.val) ((isAffineOpen_top T).primeIdealOf
+    IsLocalization.AtPrime (T.residueField x.val) ((AlgebraicGeometry.isAffineOpen_top T).primeIdealOf
         x).asIdeal := by
   let := (T.Γevaluation x.val).hom.toAlgebra
   let := T.presheaf.algebra_section_stalk x
-  have := (isAffineOpen_top T).isLocalization_stalk x
+  have := (AlgebraicGeometry.isAffineOpen_top T).isLocalization_stalk x
   let e : T.presheaf.stalk x.val ≃+* T.residueField x.val :=
     RingEquiv.ofBijective (T.residue x.val).hom (Scheme.bijective_residue_of_isField hx)
   let e' : T.presheaf.stalk x.val ≃ₐ[Γ(T, ⊤)] T.residueField x.val :=
@@ -89,7 +91,7 @@ theorem isLocalization_residueField_of_isField (T : Scheme.{u}) [IsAffine T]
   exact IsLocalization.isLocalization_of_algEquiv _ e'
 
 include hintY in
-omit [IsReduced d.U.obj.left.left.obj] [IsLocallyNoetherian d.U.obj.left.left.obj] in
+omit [AlgebraicGeometry.IsReduced d.U.obj.left.left.obj] [AlgebraicGeometry.IsLocallyNoetherian d.U.obj.left.left.obj] in
 /-- **The generic fibre of the chart at a generic point `w` of `V`, as two cocartesian squares of
 rings.** The fibre `G = U ×_V Spec κ(w)` has global sections the base change of `R(X)/R(Y)`
 along `R(Y) → κ(w)`, and the base change of `Γ(V) → Γ(U)` along `Γ(V) → κ(w)`; the homomorphism
@@ -113,19 +115,19 @@ theorem exists_isPushout_chartGenericFibre (hpB : p ≫ sY = sX)
       IsPushout (CommRingCat.ofHom φ) (CommRingCat.ofHom (residueFieldHom D.site D.base
           D.base_mem X Y hY.1 hintX.2.1 hintY.2.1 p
           (genericPoint D.site D.base D.base_mem hX.1 hintX)))
-        ((Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).inv ≫
           ((BigFppfOver.toScheme D.site D.base D.base_mem).map
             (Limits.pullback.snd d.g (fibreChartFieldPoint D d w).siteHom)).appTop)
-        ((Scheme.ΓSpecIso (CommRingCat.of (residueField D.site D.base D.base_mem X hintX.2.1
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (residueField D.site D.base D.base_mem X hintX.2.1
             (genericPoint D.site D.base D.base_mem hX.1 hintX)))).inv ≫
           ((BigFppfOver.toScheme D.site D.base D.base_mem).map r).appTop) ∧
       IsPushout ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g).appTop
         (((BigFppfOver.toScheme D.site D.base D.base_mem).map
             (fibreChartFieldPoint D d w).siteHom).appTop ≫
-          (Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).hom)
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).hom)
         ((BigFppfOver.toScheme D.site D.base D.base_mem).map
           (Limits.pullback.fst d.g (fibreChartFieldPoint D d w).siteHom)).appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).inv ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ((chartScheme d.V).residueField w))).inv ≫
           ((BigFppfOver.toScheme D.site D.base D.base_mem).map
             (Limits.pullback.snd d.g (fibreChartFieldPoint D d w).siteHom)).appTop) ∧
       yoneda.map r ≫ residueFieldMorphism D.site D.base D.base_mem X hintX.2.1
@@ -158,16 +160,16 @@ theorem exists_isPushout_chartGenericFibre (hpB : p ≫ sY = sX)
     have h0 := (IsPullback.of_map_of_faithful yoneda hcart).map
       (BigFppfOver.toScheme D.site D.base D.base_mem)
     rwa [show (BigFppfOver.toScheme D.site D.base D.base_mem).map g0 =
-        Spec.map (CommRingCat.ofHom (residueFieldHom D.site D.base D.base_mem X Y hY.1 hintX.2.1
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueFieldHom D.site D.base D.base_mem X Y hY.1 hintX.2.1
           hintY.2.1 p (genericPoint D.site D.base D.base_mem hX.1 hintX))) from hψ,
       show (BigFppfOver.toScheme D.site D.base D.base_mem).map f =
-        Spec.map (CommRingCat.ofHom φ) from hφ] at h0
-  · have : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) from hφ] at h0
+  · have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
         ((SmallEtale.toOver D.site D.base D.base_mem X).obj
-            d.U)) := ‹IsAffine d.U.obj.left.left.obj›
-    have : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
+            d.U)) := ‹AlgebraicGeometry.IsAffine d.U.obj.left.left.obj›
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
         ((SmallEtale.toOver D.site D.base D.base_mem Y).obj
-            d.V)) := ‹IsAffine d.V.obj.left.left.obj›
+            d.V)) := ‹AlgebraicGeometry.IsAffine d.V.obj.left.left.obj›
     exact isPushout_appTop_of_isPullback_yoneda_fieldValuedPoint D.site D.base D.base_mem
       ((IsPullback.of_hasPullback d.g (fibreChartFieldPoint D d w).siteHom).map yoneda)
   · intro g
@@ -190,3 +192,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

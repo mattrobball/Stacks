@@ -45,23 +45,25 @@ images is the hypothesis `AlgebraicGeometry.Space.AcyclicHigherDirectImages` of
 * [Stacks Project, Tag 015A](https://stacks.math.columbia.edu/tag/015A)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The cohomology sheaves of `Rf_*(𝓜[0])` are the higher direct images**:
 `H^n(Rf_*(𝓜[0])) ≅ R^n f_*𝓜` for a morphism `f` of algebraic spaces and an `𝒪_X`-module `𝓜`. -/
@@ -99,3 +101,5 @@ def globalSectionsHomologyDerivedModulePushforwardSingleIso (f : X ⟶ Y)
   (globalSectionsRightDerivedIso B S hS f M (acyclicPushforwardOfInjective B S hS f) hcoh n).symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

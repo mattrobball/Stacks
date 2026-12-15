@@ -68,9 +68,10 @@ is an open immersion followed by an automorphism.
 * [Stacks Project, Tag 087I](https://stacks.math.columbia.edu/tag/087I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -132,7 +133,7 @@ theorem isEquivalenceRelation_relation (hinv : a ≫ a = 𝟙 U)
     (hfree : ∀ {T : Scheme.{u}} (f : T ⟶ V.toScheme),
       f ≫ V.ι = f ≫ V.ι ≫ a → IsEmpty T) :
     IsEquivalenceRelation (relationTarget V) (relationSource V a) :=
-  isEquivalenceRelation_coprod_desc_of_free_involution V.ι a hinv b hb fun {T} f hf => by
+  CategoryTheory.isEquivalenceRelation_coprod_desc_of_free_involution V.ι a hinv b hb fun {T} f hf => by
     have : IsEmpty T := hfree f hf
     exact ⟨fun _ _ => isInitialOfIsEmpty.hom_ext _ _⟩
 
@@ -209,3 +210,4 @@ theorem quasiCompact_relationSource [CompactSpace U] [CompactSpace V.toScheme]
 end AlgebraicGeometry.OpenInvolution
 
 end
+end Stacks

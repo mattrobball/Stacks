@@ -18,15 +18,17 @@ Stacks 0DT9 in the proof of Stacks 0DUQ.
   sections.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -55,18 +57,18 @@ end Algebra
 
 variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳) {U : BigFppfOver B S hS}
   (x : schemeStack.{u, w} B S hS U ⟶ 𝒳)
-  {𝒰' : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+  {𝒰' : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (eK : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p
     (chartBaseChangeSquare h x).pt.val.val.p)
   {U₀ U₀' R₀ R₀' : AlgebraicSpaces B S hS}
   (eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-    (presheafOfCategories (U₀.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U₀.obj ⋙ typeToCat)).p)
   (eU' : StacksRepresentableCFG.EquivalenceOver 𝒰'.val.p
-    (presheafOfCategories (U₀'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U₀'.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver (rel x).val.p
-    (presheafOfCategories (R₀.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R₀.obj ⋙ typeToCat)).p)
   (eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-    (presheafOfCategories (R₀'.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R₀'.obj ⋙ typeToCat)).p)
 
 /-- The image of a composable pair of sections of `R'` is a composable pair of sections of `R`. -/
 theorem relationMap_composable {W : BigFppfOver B S hS}
@@ -88,8 +90,8 @@ theorem relationMap_composable {W : BigFppfOver B S hS}
 
 /-- **The morphism of relations respects composition.** -/
 theorem relationMap_compositionLaw
-    (hset : (schemeStack.{u, w} B S hS U).val.val.p.IsFiberedInSetoids)
-    (hset' : 𝒰'.val.p.IsFiberedInSetoids) {W : BigFppfOver B S hS}
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids (schemeStack.{u, w} B S hS U).val.val.p))
+    (hset' : (CategoryTheory.Functor.IsFiberedInSetoids 𝒰'.val.p)) {W : BigFppfOver B S hS}
     (q : (Deformation.composableArrows U₀'.obj R₀'.obj
       (SelfIntersection.relationSourceMap eU' eR')
       (SelfIntersection.relationTargetMap eU' eR')).obj (op W)) :
@@ -105,20 +107,20 @@ theorem relationMap_compositionLaw
   subst h₁ h₂ hb
   let K := eK.hom.functor
   let fV := relationMap h x eK
-  have hp := CatFiberedInGroupoids.homFunctor_comp_p (chartMap h x eK)
+  have hp := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (chartMap h x eK)
   let yb : SelfIntersection.composable B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val
       x.hom.hom :=
     { base := y.base
-      x := (CatFiberedInGroupoids.homFunctor fV).obj y.x
-      y := (CatFiberedInGroupoids.homFunctor fV).obj y.y
+      x := (CategoryTheory.CatFiberedInGroupoids.homFunctor fV).obj y.x
+      y := (CategoryTheory.CatFiberedInGroupoids.homFunctor fV).obj y.y
       hx := y.hx
       hy := y.hy
-      iso := (CatFiberedInGroupoids.homFunctor (chartMap h x eK)).mapIso y.iso
+      iso := (CategoryTheory.CatFiberedInGroupoids.homFunctor (chartMap h x eK)).mapIso y.iso
       vertical := by
         have := y.vertical
-        exact Functor.isHomLift_map_of_comp_eq
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
           hp (𝟙 y.base) y.iso.hom }
-  let θ : (CatFiberedInGroupoids.homFunctor fV).obj
+  let θ : (CategoryTheory.CatFiberedInGroupoids.homFunctor fV).obj
         ((SelfIntersection.composition B S hS 𝒰' 𝒳'.val (chart' h x eK).hom).toFunctor.obj y) ⟶
       (SelfIntersection.composition B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val
         x.hom.hom).toFunctor.obj yb :=
@@ -129,33 +131,33 @@ theorem relationMap_compositionLaw
         ((Functor.congr_obj hp y.x.x).trans (y.x.hx.trans y.hx))
       hb := isHomLift_id_of_obj_eq _
         ((Functor.congr_obj hp y.y.y).trans (y.y.hy.trans y.hy))
-      w := algebra₉ (CatFiberedInGroupoids.homFunctor x.hom) _ _
-        (algebra₈ (CatFiberedInGroupoids.homFunctor h.hom) y.x.iso
-          ((CatFiberedInGroupoids.homFunctor (chart' h x eK)).map y.iso.hom) y.y.iso
+      w := algebra₉ (CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom) _ _
+        (algebra₈ (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom) y.x.iso
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor (chart' h x eK)).map y.iso.hom) y.y.iso
           (K.obj y.x.x).iso (K.obj y.x.y).iso (K.obj y.y.x).iso (K.obj y.y.y).iso
-          ((CatFiberedInGroupoids.homFunctor x.hom).map
-            ((CatFiberedInGroupoids.homFunctor (chartMap h x eK)).map y.iso.hom))
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor x.hom).map
+            ((CategoryTheory.CatFiberedInGroupoids.homFunctor (chartMap h x eK)).map y.iso.hom))
           (K.map y.iso.hom).w) }
   calc (representingMap B S hS _ _ R₀'.obj R₀.obj eR' eR fV).app (op y.base)
         ((SelfIntersection.compositionLaw eU' eR' hset').app (op y.base)
-          ⟨(PresheafOfCategories.sectionOfObj eR' y.x (y.hx.trans rfl),
-            PresheafOfCategories.sectionOfObj eR' y.y (y.hy.trans rfl)), hq⟩)
+          ⟨(CategoryTheory.PresheafOfCategories.sectionOfObj eR' y.x (y.hx.trans rfl),
+            CategoryTheory.PresheafOfCategories.sectionOfObj eR' y.y (y.hy.trans rfl)), hq⟩)
       = (representingMap B S hS _ _ R₀'.obj R₀.obj eR' eR fV).app (op y.base)
-          (PresheafOfCategories.sectionOfObj eR'
+          (CategoryTheory.PresheafOfCategories.sectionOfObj eR'
             ((SelfIntersection.composition B S hS 𝒰' 𝒳'.val (chart' h x eK).hom).toFunctor.obj
               y) (SelfIntersection.composition_obj_over rfl)) :=
         congrArg _ (SelfIntersection.compositionLaw_app_sectionOfObj eU' eR' hset' y)
-    _ = PresheafOfCategories.sectionOfObj eR ((CatFiberedInGroupoids.homFunctor fV).obj
+    _ = CategoryTheory.PresheafOfCategories.sectionOfObj eR ((CategoryTheory.CatFiberedInGroupoids.homFunctor fV).obj
           ((SelfIntersection.composition B S hS 𝒰' 𝒳'.val (chart' h x eK).hom).toFunctor.obj
             y)) _ :=
         representingMap_app_sectionOfObj eR' eR fV _ _
-    _ = PresheafOfCategories.sectionOfObj eR
+    _ = CategoryTheory.PresheafOfCategories.sectionOfObj eR
           ((SelfIntersection.composition B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val
             x.hom.hom).toFunctor.obj yb) (SelfIntersection.composition_obj_over rfl) :=
-        PresheafOfCategories.sectionOfObj_eq_of_hom eR _ _ θ (IsHomLift.map (p := (rel x).val.p) θ)
+        CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_hom eR _ _ θ (IsHomLift.map (p := (rel x).val.p) θ)
     _ = (SelfIntersection.compositionLaw eU eR hset).app (op y.base)
-          ⟨(PresheafOfCategories.sectionOfObj eR yb.x yb.hx,
-            PresheafOfCategories.sectionOfObj eR yb.y yb.hy),
+          ⟨(CategoryTheory.PresheafOfCategories.sectionOfObj eR yb.x yb.hx,
+            CategoryTheory.PresheafOfCategories.sectionOfObj eR yb.y yb.hy),
             SelfIntersection.composable_sectionOfObj_compatible eU eR yb⟩ :=
         (SelfIntersection.compositionLaw_app_sectionOfObj eU eR hset yb).symm
     _ = _ := by
@@ -168,3 +170,4 @@ end ChartBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

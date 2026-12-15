@@ -105,7 +105,7 @@ private lemma surjective_residue_germ_appTop_of_isClosed
     Function.Surjective ((Z.residue z).hom.comp
       ((Scheme.ΓSpecIso (.of K)).inv ≫ h.appTop ≫
         Z.presheaf.germ ⊤ z (by simp)).hom) := by
-  have hb := bijective_algebraMap_residueField_of_isClosed h z hz
+  have hb := AlgebraicGeometry.bijective_algebraMap_residueField_of_isClosed h z hz
   rw [RingHom.algebraMap_toAlgebra] at hb
   exact (residue_comp_germ_appTop_eq h z).symm ▸ hb.2
 
@@ -114,23 +114,23 @@ same Krull dimension. -/
 private lemma ringKrullDim_stalk_baseChange_eq_of_isClosed
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
     (hx : IsClosed ({(pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y} : Set X)) :
     ringKrullDim (X.presheaf.stalk
         ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)) =
-      ringKrullDim ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      ringKrullDim ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).presheaf.stalk y) := by
   have hy : IsClosed ({y} : Set
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :=
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :=
     isClosed_singleton_baseChange_of_isClosed k K X f y hx
   have : LocallyOfFiniteType (pullback.snd f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f _ hx,
-    ← topologicalKrullDimAt_eq_krullDimOfRing_stalk K
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f _ hx,
+    ← AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk K
+      (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
       (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y hy]
-  exact (topologicalKrullDimAt_baseChange_eq k K X f y).symm
+  exact (AlgebraicGeometry.topologicalKrullDimAt_baseChange_eq k K X f y).symm
 
 /-- **The maximal ideal downstairs generates the maximal ideal upstairs**, at a closed point
 whose residue field is separable over the base field. This is Tag 0C50, whose two hypotheses are
@@ -139,7 +139,7 @@ the equality of dimensions — automatic at a closed point — and the reducedne
 theorem map_maximalIdeal_stalkMap_baseChange_eq_of_isTranscendentalSeparable
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
     (hx : IsClosed ({(pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y} : Set X))
     (hsep :
@@ -153,13 +153,13 @@ theorem map_maximalIdeal_stalkMap_baseChange_eq_of_isTranscendentalSeparable
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
         (maximalIdeal (X.presheaf.stalk ((pullback.fst f
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) =
-      maximalIdeal ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      maximalIdeal ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).presheaf.stalk y) := by
   let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let p : (pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
+  let p : (Limits.pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
   have : LocallyOfFiniteType (pullback.snd f g) := inferInstance
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  exact map_maximalIdeal_stalkMap_eq_of_isReduced_tensorProduct k K X f y
+  exact AlgebraicGeometry.map_maximalIdeal_stalkMap_eq_of_isReduced_tensorProduct k K X f y
     (ringKrullDim_stalk_baseChange_eq_of_isClosed k K X f y hx) (by
       dsimp
       let : (f (p.base y)).asIdeal.IsPrime := (f (p.base y)).isPrime
@@ -191,15 +191,15 @@ theorem map_maximalIdeal_stalkMap_baseChange_eq_of_isTranscendentalSeparable
 private lemma faithfullyFlat_stalkMap_fst_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    (y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
     letI : Algebra (X.presheaf.stalk ((pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).presheaf.stalk y) :=
       ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom.toAlgebra
     Module.FaithfullyFlat (X.presheaf.stalk ((pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).presheaf.stalk y) := by
   have : Flat (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
     Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
@@ -210,7 +210,7 @@ private lemma faithfullyFlat_stalkMap_fst_baseChange
     Flat.stalkMap (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
   have : IsLocalHom (algebraMap (X.presheaf.stalk ((pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+      ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         Scheme.{u}).presheaf.stalk y)) :=
     (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).toLRSHom.prop y
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
@@ -226,7 +226,7 @@ map is faithfully flat, so extension of ideals is injective. -/
 private lemma stalk_fittingIdeal_eq_maximalIdeal_baseChange_iff
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    (y : (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
     (hx : IsClosed ({(pullback.fst f
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y} : Set X))
     (hsep :
@@ -236,33 +236,33 @@ private lemma stalk_fittingIdeal_eq_maximalIdeal_baseChange_iff
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y)).hom.toAlgebra
       Algebra.IsTranscendentalSeparable k (X.residueField ((pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) :
-    (IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ))
+    (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ))
           ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y) =
         maximalIdeal (X.presheaf.stalk ((pullback.fst f
           (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y))) ↔
-      (IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials
+      (AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
             (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) (1 : ℤ)) y =
-        maximalIdeal ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        maximalIdeal ((Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           Scheme.{u}).presheaf.stalk y)) := by
   let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let p : (pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
+  let p : (Limits.pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
   have hsq : IsPullback p (pullback.snd f g) f g := IsPullback.of_hasPullback f g
   have : LocallyOfFiniteType (pullback.snd f g) := inferInstance
   -- the maximal ideal upstairs is the extension of the maximal ideal downstairs
   have hmax :=
     map_maximalIdeal_stalkMap_baseChange_eq_of_isTranscendentalSeparable k K X f y hx hsep
   -- the Fitting ideal upstairs is the extension of the Fitting ideal downstairs
-  have hfit : IdealSheafData.stalk (fittingIdeal
-        (Scheme.Hom.relativeDifferentials (pullback.snd f g)) (1 : ℤ)) y =
-      Ideal.map (p.stalkMap y).hom (IdealSheafData.stalk
-        (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) (p.base y)) := by
-    rw [← fittingIdeal_relativeDifferentials_comap p (pullback.snd f g) f g hsq 1]
-    exact IdealSheafData.stalk_comap _ p y
+  have hfit : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (pullback.snd f g)) (1 : ℤ)) y =
+      Ideal.map (p.stalkMap y).hom (AlgebraicGeometry.IdealSheafData.stalk
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) (p.base y)) := by
+    rw [← AlgebraicGeometry.fittingIdeal_relativeDifferentials_comap p (pullback.snd f g) f g hsq 1]
+    exact AlgebraicGeometry.IdealSheafData.stalk_comap _ p y
   -- faithful flatness of the stalk map
   let : Algebra (X.presheaf.stalk (p.base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y) := (p.stalkMap y).hom.toAlgebra
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) := (p.stalkMap y).hom.toAlgebra
   have halg : algebraMap (X.presheaf.stalk (p.base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y) = (p.stalkMap y).hom := rfl
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) = (p.stalkMap y).hom := rfl
   have := faithfullyFlat_stalkMap_fst_baseChange k K X f y
   rw [hfit]
   refine ⟨fun h => by rw [h, hmax], fun h => ?_⟩
@@ -331,14 +331,14 @@ private lemma isNode_iff_and_isNode_of_depth_of_isTranscendentalSeparable
         (X ↘ Spec (.of k)).appTop ≫ X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
     (IsNode k X x ↔ (Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
         _root_.IsReduced (X.presheaf.stalk x) ∧
-          IdealSheafData.stalk (fittingIdeal
-            (Scheme.Hom.relativeDifferentials (X ↘ Spec (.of k))) (1 : ℤ)) x =
+          AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (X ↘ Spec (.of k))) (1 : ℤ)) x =
               maximalIdeal (X.presheaf.stalk x))) ∧
       ((Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
           Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
               (X.presheaf.stalk x) = 1 ∧
-            IdealSheafData.stalk (fittingIdeal
-              (Scheme.Hom.relativeDifferentials (X ↘ Spec (.of k))) (1 : ℤ)) x =
+            AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (X ↘ Spec (.of k))) (1 : ℤ)) x =
                 maximalIdeal (X.presheaf.stalk x)) → IsNode k X x) := by
   set f : X ⟶ Spec (.of k) := X ↘ Spec (.of k) with hfdef
   let K := AlgebraicClosure k
@@ -348,24 +348,24 @@ private lemma isNode_iff_and_isNode_of_depth_of_isTranscendentalSeparable
   subst hxy
   have hsq : IsPullback (pullback.fst f g) (pullback.snd f g) f g := IsPullback.of_hasPullback f g
   have : LocallyOfFiniteType (pullback.snd f g) := inferInstance
-  let : (pullback f g : Scheme.{u}).Over (Spec (.of K)) := ⟨pullback.snd f g⟩
-  have : LocallyOfFiniteType ((pullback f g : Scheme.{u}) ↘ Spec (.of K)) :=
+  let : (Limits.pullback f g : Scheme.{u}).Over (Spec (.of K)) := ⟨pullback.snd f g⟩
+  have : LocallyOfFiniteType ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd f g))
-  have hyc : IsClosed ({y} : Set (pullback f g : Scheme.{u})) :=
+  have hyc : IsClosed ({y} : Set (Limits.pullback f g : Scheme.{u})) :=
     isClosed_singleton_baseChange_of_isClosed k K X f y hx
-  have hdimY : topologicalKrullDim (pullback f g : Scheme.{u}) = 1 :=
+  have hdimY : topologicalKrullDim (Limits.pullback f g : Scheme.{u}) = 1 :=
     (AlgebraicGeometry.topologicalKrullDim_baseChange k K (pullback.fst f g)
       (pullback.snd f g) f hsq).trans hX
-  have hrat : Function.Surjective (((pullback f g : Scheme.{u}).residue y).hom.comp
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ ((pullback f g : Scheme.{u}) ↘ Spec (.of K)).appTop ≫
-        (pullback f g : Scheme.{u}).presheaf.germ ⊤ y (by simp)).hom) :=
+  have hrat : Function.Surjective (((Limits.pullback f g : Scheme.{u}).residue y).hom.comp
+      ((Scheme.ΓSpecIso (.of K)).inv ≫ ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)).appTop ≫
+        (Limits.pullback f g : Scheme.{u}).presheaf.germ ⊤ y (by simp)).hom) :=
     surjective_residue_germ_appTop_of_isClosed K
-      ((pullback f g : Scheme.{u}) ↘ Spec (.of K)) y hyc
-  have hTFAE := isNode_tfae_of_rational K (pullback f g : Scheme.{u}) hdimY y hyc hrat
-  let : Algebra K ((pullback f g : Scheme.{u}).residueField y) :=
-    (((pullback f g : Scheme.{u}).residue y).hom.comp
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ ((pullback f g : Scheme.{u}) ↘ Spec (.of K)).appTop ≫
-        (pullback f g : Scheme.{u}).presheaf.germ ⊤ y (by simp)).hom).toAlgebra
+      ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)) y hyc
+  have hTFAE := isNode_tfae_of_rational K (Limits.pullback f g : Scheme.{u}) hdimY y hyc hrat
+  let : Algebra K ((Limits.pullback f g : Scheme.{u}).residueField y) :=
+    (((Limits.pullback f g : Scheme.{u}).residue y).hom.comp
+      ((Scheme.ΓSpecIso (.of K)).inv ≫ ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)).appTop ≫
+        (Limits.pullback f g : Scheme.{u}).presheaf.germ ⊤ y (by simp)).hom).toAlgebra
   have hsepΓ :
       let : Algebra k (X.residueField ((pullback.fst f g).base y)) :=
         ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
@@ -377,29 +377,29 @@ private lemma isNode_iff_and_isNode_of_depth_of_isTranscendentalSeparable
     map_maximalIdeal_stalkMap_baseChange_eq_of_isTranscendentalSeparable k K X f y hx hsepΓ
   have hfitiff := stalk_fittingIdeal_eq_maximalIdeal_baseChange_iff k K X f y hx hsepΓ
   let : Algebra (X.presheaf.stalk ((pullback.fst f g).base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y) :=
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) :=
     ((pullback.fst f g).stalkMap y).hom.toAlgebra
   have : Module.FaithfullyFlat (X.presheaf.stalk ((pullback.fst f g).base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y) :=
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) :=
     faithfullyFlat_stalkMap_fst_baseChange k K X f y
   have : IsLocalHom (algebraMap (X.presheaf.stalk ((pullback.fst f g).base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y)) := (pullback.fst f g).toLRSHom.prop y
-  have : IsNoetherianRing ((pullback f g : Scheme.{u}).presheaf.stalk y) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType K
-      ((pullback f g : Scheme.{u}) ↘ Spec (.of K)) y).isNoetherianRing
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y)) := (pullback.fst f g).toLRSHom.prop y
+  have : IsNoetherianRing ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) :=
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType K
+      ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)) y).isNoetherianRing
   have : IsNoetherianRing (X.presheaf.stalk ((pullback.fst f g).base y)) :=
-    (isNagataRing_stalk_of_locallyOfFiniteType k f ((pullback.fst f g).base y)).isNoetherianRing
-  have hdimB : ringKrullDim ((pullback f g : Scheme.{u}).presheaf.stalk y) ≤ 1 :=
-    (ringKrullDim_stalk_le_topologicalKrullDim y).trans hdimY.le
+    (AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k f ((pullback.fst f g).base y)).isNoetherianRing
+  have hdimB : ringKrullDim ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) ≤ 1 :=
+    (AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim y).trans hdimY.le
   have hdimA : ringKrullDim (X.presheaf.stalk ((pullback.fst f g).base y)) ≤ 1 :=
-    (ringKrullDim_stalk_le_topologicalKrullDim _).trans hX.le
+    (AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim _).trans hX.le
   have hnode : IsNode k X ((pullback.fst f g).base y) ↔
-      IsNode K (pullback f g : Scheme.{u}) y :=
+      IsNode K (Limits.pullback f g : Scheme.{u}) y :=
     isNode_iff_of_fieldExtension k K X f hX ((pullback.fst f g).base y) y rfl
   -- the Fitting-ideal condition upstairs and a regular element downstairs give a node
-  have hfive : IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials
+  have hfive : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (pullback.snd f g)) (1 : ℤ)) y =
-          maximalIdeal ((pullback f g : Scheme.{u}).presheaf.stalk y) →
+          maximalIdeal ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) →
       ∀ t ∈ maximalIdeal (X.presheaf.stalk ((pullback.fst f g).base y)),
         IsSMulRegular (X.presheaf.stalk ((pullback.fst f g).base y)) t →
           IsNode k X ((pullback.fst f g).base y) := by
@@ -412,24 +412,24 @@ private lemma isNode_iff_and_isNode_of_depth_of_isTranscendentalSeparable
     have := hredB
     refine ⟨isTranscendentalSeparable_residueField_of_isNode k X hX _ h, ?_, hfitiff.mpr hfitB⟩
     exact isReduced_of_injective (algebraMap (X.presheaf.stalk ((pullback.fst f g).base y))
-      ((pullback f g : Scheme.{u}).presheaf.stalk y))
+      ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y))
       (FaithfulSMul.algebraMap_injective _ _)
   · obtain ⟨-, hredA, hfitA⟩ := h
     have hfitB := hfitiff.mp hfitA
     have := hredA
     have hcot2 : Module.finrank
-        (ResidueField ((pullback f g : Scheme.{u}).presheaf.stalk y))
-        (CotangentSpace ((pullback f g : Scheme.{u}).presheaf.stalk y)) = 2 :=
+        (ResidueField ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y))
+        (CotangentSpace ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y)) = 2 :=
       finrank_cotangentSpace_eq_two_of_hasNodalQuadraticRelation
         ((stalk_fittingIdeal_eq_maximalIdeal_iff_hasNodalQuadraticRelation_of_rational K
-          ((pullback f g : Scheme.{u}) ↘ Spec (.of K)) y hyc hrat).mp hfitB)
+          ((Limits.pullback f g : Scheme.{u}) ↘ Spec (.of K)) y hyc hrat).mp hfitB)
     have hne0 : ringKrullDim (X.presheaf.stalk ((pullback.fst f g).base y)) ≠ 0 := by
       intro h0
       let : Ring.KrullDimLE 0 (X.presheaf.stalk ((pullback.fst f g).base y)) :=
         ringKrullDimZero_iff_ringKrullDim_eq_zero.mpr h0
       have hmA : maximalIdeal (X.presheaf.stalk ((pullback.fst f g).base y)) = ⊥ :=
         IsLocalRing.isField_iff_maximalIdeal_eq.mp Ring.KrullDimLE.isField_of_isReduced
-      have hmB : maximalIdeal ((pullback f g : Scheme.{u}).presheaf.stalk y) = ⊥ := by
+      have hmB : maximalIdeal ((Limits.pullback f g : Scheme.{u}).presheaf.stalk y) = ⊥ := by
         rw [← hmax, hmA, Ideal.map_bot]
       rw [finrank_cotangentSpace_eq_zero_iff.mpr
         (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hmB)] at hcot2
@@ -490,14 +490,14 @@ theorem isNode_tfae_of_isClosed
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
     let fittingCondition : Prop :=
-      IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (1 : ℤ)) x =
         maximalIdeal (X.presheaf.stalk x)
     let c₁ : Prop := IsNode k X x
     let c₂ : Prop := IsNodalAlgebra k (X.presheaf.stalk x)
     let c₃ : Prop :=
       (let K := AlgebraicClosure k
        let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ Spec (.of K) := pullback.snd f g
        letI : Y.Over (Spec (.of K)) := ⟨q⟩

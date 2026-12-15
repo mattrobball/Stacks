@@ -55,7 +55,7 @@ spectrum of a field is trivial.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory MonoidalCategory CartesianMonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (schemeTensor picardClass pullbackPicardClass)
 open scoped CategoryTheory.MonObj
 
@@ -65,12 +65,12 @@ namespace Stacks.Groupoids
 
 variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [GrpObj A]
   (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 /-- **The cube class** `D_L(f, g, t)` in `Pic(B)`: the alternating sum of the classes of the
 pullbacks of `L` along the seven sums of `f`, `g` and `t`. -/
 noncomputable def cubeClass {B : Over (Spec (.of k))} (f g t : B ⟶ A) :
-    Stacks.SheafOfModules.PicardGroup B.left.presheaf B.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup B.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf B.left) :=
   pullbackPicardClass (f * g * t).left L hL + pullbackPicardClass f.left L hL +
     pullbackPicardClass g.left L hL + pullbackPicardClass t.left L hL -
     pullbackPicardClass (f * g).left L hL - pullbackPicardClass (f * t).left L hL -
@@ -94,7 +94,7 @@ theorem pullbackPicardClass_toUnit_comp {B : Over (Spec (.of k))}
     pullbackPicardClass (toUnit B ≫ a).left L hL = 0 := by
   have ha := isInvertible_pullbackOver a L hL
   have hatriv : Stacks.SheafOfModules.IsTrivial
-      (𝟙_ (Over (Spec (.of k)))).left.presheaf (𝟙_ (Over (Spec (.of k)))).left.ringCatIsSheaf
+      (𝟙_ (Over (Spec (.of k)))).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (𝟙_ (Over (Spec (.of k)))).left)
       (pullbackOver a L) :=
     have := ha
     Stacks.PicardUFD.isTrivial_of_isInvertible_spec k _
@@ -112,19 +112,19 @@ choice of the three tensor inverses. -/
 theorem pullbackPicardClass_cubeModule_eq_cubeClass
     (N₁₂ N₁₃ N₂₃ : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace))
     (h₁₂ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₂)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₂)
     (h₁₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₃)
     (h₂₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₂₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₂₃)
     (t₁₂ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₂ A) L) N₁₂))
     (t₁₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₃ A) L) N₁₃))
     (t₂₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₂ A * cubeProj₃ A) L) N₂₃))
     {B : Over (Spec (.of k))} (φ : B ⟶ cubeObj A) :
     pullbackPicardClass φ.left (cubeModule A L N₁₂ N₁₃ N₂₃)

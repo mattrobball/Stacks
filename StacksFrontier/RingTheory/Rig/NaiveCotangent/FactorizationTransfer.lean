@@ -43,6 +43,7 @@ base change (`Module.FinitePresentation.isBaseChange_map`).  Faithful flatness t
 * [Stacks Project, Tag 0ALM](https://stacks.math.columbia.edu/tag/0ALM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -241,3 +242,4 @@ end Family
 end Rig
 
 end
+end Stacks

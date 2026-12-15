@@ -85,31 +85,31 @@ on the test scheme `Y_j ⟶ Y`. For `α = [Y]` read on the components and `x = c
 `c_i(ℰ) ∩ [Y]`. -/
 def componentClassCap (i : ℕ) (x : chowCohomologyComponent C (gysinSystemOfInvertible C) sY i)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m)
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m)
     (j : _root_.ConnectedComponents Y) (m : ℤ) :
-    chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m :=
+    chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m :=
   chowGroupDegreeEquiv C _ (by ring : m + i - i = m)
-    (x.idRule C sY (gysinSystemOfInvertible C) (Y.connectedComponentOpens j).ι (m + i)
+    (x.idRule C sY (gysinSystemOfInvertible C) ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι (m + i)
       (α j (m + i)))
 
 /-- `x ↦ x ∩ α` as an additive map, for the rational extension. -/
 def componentClassCapHom (i : ℕ)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m) :
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m) :
     chowCohomologyComponent C (gysinSystemOfInvertible C) sY i →+
       (∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-        chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m) where
+        chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m) where
   toFun x := componentClassCap C sY i x α
   map_zero' := by
     funext j m
     have h := map_zero (BivariantClass.idRuleHom C (gysinSystemOfInvertible C) sY
-      (Y.connectedComponentOpens j).ι (m + i) (p := (i : ℤ)))
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι (m + i) (p := (i : ℤ)))
     rw [BivariantClass.idRuleHom_apply] at h
     simp only [componentClassCap, h, AddMonoidHom.zero_apply, map_zero, Pi.zero_apply]
   map_add' x y := by
     funext j m
     have h := map_add (BivariantClass.idRuleHom C (gysinSystemOfInvertible C) sY
-      (Y.connectedComponentOpens j).ι (m + i) (p := (i : ℤ))) x y
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι (m + i) (p := (i : ℤ))) x y
     simp only [BivariantClass.idRuleHom_apply] at h
     simp only [componentClassCap, h, AddMonoidHom.add_apply, map_add, Pi.add_apply]
 
@@ -248,9 +248,9 @@ variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfF
 /-- `α ↦ c ∩ α` as an additive map, for the rational extension. -/
 def completedCapHom (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf) :
     (∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m) →+
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m) →+
       (∀ (k : _root_.ConnectedComponents X) (n : ℤ),
-        chowGroup C ((X.connectedComponentOpens k).ι ≫ sX) n) where
+        chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι ≫ sX) n) where
   toFun α := completedCap C sX sY f hf c α
   map_zero' := by
     funext k n
@@ -264,16 +264,16 @@ of classes on the connected components of `Y`, and a total class `x` of `Y` whos
 the connected components commute with every bivariant class. -/
 theorem completedCap_componentClassCap (x : TotalChowClass C sY)
     (hx : ∀ (j : _root_.ConnectedComponents Y) {X₁ : Scheme.{u}}
-      (g₁ : X₁ ⟶ (Y.connectedComponentOpens j : Scheme.{u})) [LocallyOfFiniteType g₁] {q : ℤ}
+      (g₁ : X₁ ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j) : Scheme.{u})) [LocallyOfFiniteType g₁] {q : ℤ}
       (c : BivariantClass C (gysinSystemOfInvertible C)
-        (g₁ ≫ ((Y.connectedComponentOpens j).ι ≫ sY)) ((Y.connectedComponentOpens j).ι ≫ sY) g₁
+        (g₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY)) (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) g₁
         rfl q),
-      (TotalChowClass.res (Y.connectedComponentOpens j).ι rfl x).CommutesWith C
-        ((Y.connectedComponentOpens j).ι ≫ sY) g₁ c (𝟙 _) ((Y.connectedComponentOpens j).ι ≫ sY)
+      (TotalChowClass.res ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι rfl x).CommutesWith C
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) g₁ c (𝟙 _) (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY)
         (Category.id_comp _))
     (i : ℕ) (c : completedBivariantGroup C (gysinSystemOfInvertible C) sX sY f hf)
     (α : ∀ (j : _root_.ConnectedComponents Y) (m : ℤ),
-      chowGroup C ((Y.connectedComponentOpens j).ι ≫ sY) m)
+      chowGroup C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι ≫ sY) m)
     (k : _root_.ConnectedComponents X) (n : ℤ) :
     completedCap C sX sY f hf c (componentClassCap C sY i (x i) α) k n =
       componentClassCap C sX i (TotalChowClass.res f hf x i)
@@ -282,9 +282,9 @@ theorem completedCap_componentClassCap (x : TotalChowClass C sY)
   unfold completedCap componentClassCap
   simp only [map_sum]
   refine Finset.sum_congr rfl fun p _ => ?_
-  exact chowPushforwardOfIso_cap_idRule_eq f hf _ (X.connectedComponentOpens k).ι
-    (f.resConnectedComponent k) (f.resConnectedComponent_comp_ι_comp hf k)
-    (f.resConnectedComponent_comp_ι k) x (hx _) i (c k p) (α _) n
+  exact chowPushforwardOfIso_cap_idRule_eq f hf _ ((AlgebraicGeometry.Scheme.connectedComponentOpens X k)).ι
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent f k)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp f) hf k)
+    ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι f k)) x (hx _) i (c k p) (α _) n
 
 end Commute
 
@@ -292,7 +292,7 @@ section Gysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (hfs : f ≫ sY = sX)
-  (hf : IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f) (E : Y.Modules)
+  (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f) (E : Y.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 /-- `f^!` sends the fundamental classes `[Y_j]` to the fundamental classes `[X_k]`. -/
@@ -341,8 +341,8 @@ theorem lciGysinClass_completedCap_chernClassOfModule_cap
     completedCap_componentClassCap C sX sY f hfs _
       (fun j _ g₁ _ _ c => by
       have := isFiniteLocallyFree_pullback_of_isFiniteLocallyFree
-        (Y.connectedComponentOpens j).ι E
-      rw [res_totalChernClassOfModule C sY (Y.connectedComponentOpens j).ι rfl E]
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι E
+      rw [res_totalChernClassOfModule C sY ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι rfl E]
       exact TotalChowClass.commutesWith_totalChernClassOfModule C _ g₁ c (𝟙 _) _
         (Category.id_comp _) _), res_totalChernClassOfModule C sY f hfs E,
     completedCap_lciGysinClass_eq_componentFundamentalClass C sX sY f hfs hf F hY]
@@ -387,8 +387,8 @@ theorem lciGysinClass_completedCap_chernCharacterOfModule_cap
   rw [completedCap_componentClassCap C sX sY f hfs _
     (fun j _ g₁ _ _ c => by
       have := isFiniteLocallyFree_pullback_of_isFiniteLocallyFree
-        (Y.connectedComponentOpens j).ι E
-      rw [res_modulePowerSumArbitraryRank C sY (Y.connectedComponentOpens j).ι rfl E]
+        ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι E
+      rw [res_modulePowerSumArbitraryRank C sY ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j)).ι rfl E]
       exact TotalChowClass.commutesWith_modulePowerSumArbitraryRank C _ g₁ c (𝟙 _) _
         (Category.id_comp _) _ p), res_modulePowerSumArbitraryRank C sY f hfs E,
     completedCap_lciGysinClass_eq_componentFundamentalClass C sX sY f hfs hf F hY]

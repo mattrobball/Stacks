@@ -53,16 +53,18 @@ ringed point has the ring `ULift B`; so `D(B)` is the derived category of
 * [Stacks Project, Tag 09CZ](https://stacks.math.columbia.edu/tag/09CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedTensor
 open Stacks.ChaoticSite.ModuleValued
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -140,3 +142,4 @@ theorem atiyahDisplayedTriangle_distinguished :
 end CommAlgCat
 
 end
+end Stacks

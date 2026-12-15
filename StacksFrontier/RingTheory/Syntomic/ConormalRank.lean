@@ -59,7 +59,8 @@ module, of rank `n` by the above, and its term in degree `0` is free on the `n` 
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -69,10 +70,10 @@ private theorem cotangent_finite_projective_of_syntomic
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [Algebra.Syntomic A B] {n : ℕ}
     (P : Algebra.Generators A B (Fin n)) :
     Module.Finite B P.toExtension.Cotangent ∧ Module.Projective B P.toExtension.Cotangent :=
-  P.cotangent_finite_projective_of_isLocalCompleteIntersection
+  (Stacks.Algebra.Generators.cotangent_finite_projective_of_isLocalCompleteIntersection P
     ((NaiveCotangent.hasTorAmplitude_tfae_syntomic A B (Algebra.Syntomic A B) (by simp)
       (RingHom.IsLocalCompleteIntersection (algebraMap A B)) (by simp)).mp
-      ‹Algebra.Syntomic A B›)
+      ‹Algebra.Syntomic A B›))
 
 /-- **The conormal module of a quasi-finite syntomic algebra has rank the number of variables.**
 If `B = A[x_1, …, x_n]/I` is quasi-finite and syntomic over `A`, then the conormal module `I/I²`
@@ -98,7 +99,7 @@ theorem Algebra.rankAtStalk_cotangent_eq_card_of_quasiFinite_syntomic
   obtain ⟨m, Q, hQ⟩ := Algebra.exists_square_presentation (R := A)
     (S := Localization.Away g) qT.asIdeal
   have := hQ
-  obtain ⟨b, -⟩ := Q.exists_basis_cotangent_relation
+  obtain ⟨b, -⟩ := (Presentation.exists_basis_cotangent_relation Q)
   -- Stacks 00S6 for the two presentations
   obtain ⟨e⟩ :=
     Algebra.Generators.nonempty_cotangent_baseChange_prod_linearEquiv_of_isLocalizationAway
@@ -116,7 +117,7 @@ theorem Algebra.rankAtStalk_cotangent_eq_card_of_quasiFinite_syntomic
     hQ'] at key
   omega
 
-open CategoryTheory in
+open _root_.CategoryTheory in
 /-- **The two-term presentation of `NL_{B/A}` attached to a finite polynomial presentation.** If
 `B = A[x_1, …, x_n]/I` has finite projective conormal module `I/I²`, then `NL_{B/A}` admits a
 two-term presentation by finite projective modules whose term in degree `-1` has the rank of
@@ -181,6 +182,7 @@ theorem Algebra.isRankZero_naiveCotangentObject_of_quasiFinite_syntomic
   let P : Algebra.Generators A B (Fin n) :=
     Algebra.Generators.ofSurjective (fun i => f (MvPolynomial.X i)) (by rwa [heval])
   obtain ⟨_, _⟩ := cotangent_finite_projective_of_syntomic P
-  obtain ⟨T, hT⟩ := P.exists_twoTermPresentation_naiveCotangentObject
+  obtain ⟨T, hT⟩ := (Generators.exists_twoTermPresentation_naiveCotangentObject P)
   exact ⟨T, fun q => (hT q).1.trans
     ((Algebra.rankAtStalk_cotangent_eq_card_of_quasiFinite_syntomic P q).trans (hT q).2.symm)⟩
+end Stacks

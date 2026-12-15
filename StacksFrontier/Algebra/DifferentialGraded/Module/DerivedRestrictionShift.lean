@@ -39,9 +39,10 @@ value on the classes of modules that the comparison of the invertibility loci of
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -160,3 +161,4 @@ theorem derivedRestrictionShiftIso_inv_app (φ : A.Hom B) (k : ℤ)
 end DifferentialGradedModule
 
 end
+end Stacks

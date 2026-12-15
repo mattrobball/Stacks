@@ -39,22 +39,24 @@ elementary étale neighbourhood, transported along
 `AlgebraicGeometry.Space.exists_iso_siteHom_canonicalSiteFieldPoint`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The site morphism of the canonical field-valued point at a point `u` of a scheme `U` of the
 site is the canonical morphism from the residue-field point of `U` at `u`, up to an isomorphism
 of the two field spectra over `S`: they are the same field spectrum, with structure morphisms to
 `S` that agree. -/
 theorem exists_iso_siteHom_canonicalSiteFieldPoint (U : BigFppfOver B S hS) (u : U.left.obj)
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     ∃ k : (canonicalSiteFieldPoint B S hS U u).siteObject ≅ residueFieldObject B S hS U u hu,
       (canonicalSiteFieldPoint B S hS U u).siteHom = k.hom ≫ residueFieldMap B S hS U u hu := by
   have hρ := map_siteMapOfSchemeMap B S hS U
@@ -90,7 +92,7 @@ theorem exists_finite_affine_chartDiagram {Z Y : AlgebraicSpaces B S hS}
     (hfin : {z : points B S hS Z.obj | pointsMap B S hS Z.obj g.hom z = η}.Finite) :
     ∃ (d : ChartDiagram B S hS Z.obj Y.obj g.hom) (e : chartScheme d.V),
       IsPullback d.U.obj.hom (yoneda.map d.g) g.hom d.V.obj.hom ∧
-      IsAffine (chartScheme d.V) ∧ IsAffine (chartScheme d.U) ∧
+      AlgebraicGeometry.IsAffine (chartScheme d.V) ∧ AlgebraicGeometry.IsAffine (chartScheme d.U) ∧
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map d.g) ∧
       chartSchemeToPoints B S hS Y.obj d.V e = η ∧
       (∀ e' : chartScheme d.V, chartSchemeToPoints B S hS Y.obj d.V e' = η → e' = e) ∧
@@ -149,3 +151,4 @@ theorem exists_finite_affine_chartDiagram {Z Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

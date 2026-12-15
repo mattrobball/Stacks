@@ -92,12 +92,14 @@ unification, the pullback of modules along the middle arrow exhausts the heartbe
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The middle arrow: a change of coefficient rings on a fixed site -/
 
@@ -158,8 +160,8 @@ square of Stacks 03CR; the clause travels across the two restrictions of scalars
 that isomorphism itself, the restriction of modules along the identity functor of the site
 leaving the module alone. -/
 theorem isCoherentOnSite_pullbackModules_ofIdentityTopos
-    (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) (hF : F.IsCoherentOnSite) :
-    ((ofIdentityTopos φ).toModulesHom.pullbackModules.obj F).IsCoherentOnSite := by
+    (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) (hF : (Stacks.SheafOfModules.IsCoherentOnSite F)) :
+    (Stacks.SheafOfModules.IsCoherentOnSite ((ofIdentityTopos φ).toModulesHom.pullbackModules.obj F)) := by
   have _ : IsIso (asIso (ofIdentityTopos φ).toModulesHom.fSharpInverseImage).inv :=
     Iso.isIso_inv _
   exact Stacks.SheafOfModules.isCoherentOnSite_of_iso
@@ -186,9 +188,9 @@ variable {X Y : RingedSite.{w, w, w}}
   {a : X.C ⥤ C'} [a.IsDenseSubsite X.J J']
   {b : Y.C ⥤ C'} [b.IsDenseSubsite Y.J J']
   (φ : OX ⟶ (pushforwardCommRingFunctor
-    (Functor.IsDenseSubsite.morphismOfTopoi X.J J' a)).obj X.O) (hφ : IsIso φ)
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J J' a)).obj X.O) (hφ : IsIso φ)
   (ψ : OY ⟶ (pushforwardCommRingFunctor
-    (Functor.IsDenseSubsite.morphismOfTopoi Y.J J' b)).obj Y.O) (hψ : IsIso ψ)
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J J' b)).obj Y.O) (hψ : IsIso ψ)
   (χ : OY ⟶ (pushforwardCommRingFunctor
     (MorphismOfTopoi.id (Sheaf J' (Type w)))).obj OX) (hχ : IsIso χ)
   (t : (RingedToposHom.comp (X := X) (Y := (⟨C', J', OX⟩ : RingedSite.{w, w, w}))
@@ -203,17 +205,17 @@ include hφ hψ hχ t in
 /-- **Coherence travels around the one-sided square of Stacks 03CR**: the two vertical arrows
 are the equivalences attached to dense subsite inclusions into a single replacement site, and
 the middle arrow is a change of coefficient rings on that site. -/
-theorem isCoherentOnSite_pullbackModules_of_oneSided (hF : F.IsCoherentOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsCoherentOnSite := by
+theorem isCoherentOnSite_pullbackModules_of_oneSided (hF : (Stacks.SheafOfModules.IsCoherentOnSite F)) :
+    (Stacks.SheafOfModules.IsCoherentOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   have := hφ
   have := hψ
   have := hχ
   have : (ofDenseSubsite (X := X) (Y := (⟨C', J', OX⟩ : RingedSite.{w, w, w})) a
       φ).toToposHom.pushforward.IsEquivalence :=
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' a
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J J' a
   have : (ofDenseSubsite (X := Y) (Y := (⟨C', J', OY⟩ : RingedSite.{w, w, w})) b
       ψ).toToposHom.pushforward.IsEquivalence :=
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J J' b
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence Y.J J' b
   have : (ofIdentityTopos (C := C') (J := J') (O := OY)
       (O' := OX) χ).toToposHom.pushforward.IsEquivalence :=
     inferInstanceAs (𝟭 (Sheaf J' (Type w))).IsEquivalence
@@ -261,8 +263,8 @@ The addendum to Stacks 03CR factors the equivalence over a single replacement si
 middle morphism the identity morphism of topoi together with an isomorphism of the two
 replacement structure sheaves, and the clause travels around that square by
 `AlgebraicGeometry.RingedToposHom.isCoherentOnSite_pullbackModules_of_oneSided`. -/
-theorem isCoherentOnSite_pullbackModules (hF : F.IsCoherentOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsCoherentOnSite := by
+theorem isCoherentOnSite_pullbackModules (hF : (Stacks.SheafOfModules.IsCoherentOnSite F)) :
+    (Stacks.SheafOfModules.IsCoherentOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   obtain ⟨C', instC', J', v, u, instv, instu, hfl, hsub, -, -, -, -, h, hh, hfs, ⟨t⟩⟩ :=
     exists_oneSided_isDenseSubsite_of_isEquivalence X Y f
       (fun z : PEmpty.{w + 1} ↦ z.elim) (fun z : PEmpty.{w + 1} ↦ z.elim)
@@ -276,3 +278,4 @@ end General
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

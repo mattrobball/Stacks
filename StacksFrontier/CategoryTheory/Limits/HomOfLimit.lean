@@ -29,30 +29,33 @@ shape, and registers Mathlib's converses.
 
 @[expose] public section
 
+namespace Stacks
 universe w t v u
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open Opposite
 
-variable {I : Type w} [Category.{t} I] {C : Type u} [Category.{v} C] {M : I ⥤ C}
+variable {I : Type w} [CategoryTheory.Category.{t} I] {C : Type u} [CategoryTheory.Category.{v} C] {M : I ⥤ C}
 
 /-- If `c` is a limit cone of `M : I ⥤ C`, then for every `W : C` the image of `c` under
 `Hom(W, -)` is a limit cone in sets: `Hom(W, lim M) = lim_i Hom(W, M i)`. -/
 @[stacks 002H "part 1, for any diagram `M : I ⥤ C` and any limit cone of `M`"]
-noncomputable def IsLimit.mapConeCoyoneda {c : Cone M} (hc : IsLimit c) (W : C) :
-    IsLimit ((coyoneda.obj (Opposite.op W)).mapCone c) :=
-  isLimitOfPreserves _ hc
+noncomputable def IsLimit.mapConeCoyoneda {c : CategoryTheory.Limits.Cone M} (hc : CategoryTheory.Limits.IsLimit c) (W : C) :
+    CategoryTheory.Limits.IsLimit ((CategoryTheory.coyoneda.obj (Opposite.op W)).mapCone c) :=
+  CategoryTheory.Limits.isLimitOfPreserves _ hc
 
 /-- If `c` is a colimit cocone of `M : I ⥤ C`, then for every `W : C` the image of the opposite
 cone `c.op` (over `M.op : Iᵒᵖ ⥤ Cᵒᵖ`) under `Hom(-, W)` is a limit cone in sets:
 `Hom(colim M, W) = lim_{i ∈ Iᵒᵖ} Hom(M i, W)`. -/
 @[stacks 002H "part 2, for any diagram `M : I ⥤ C` and any colimit cocone; limit over `Iᵒᵖ`"]
-noncomputable def IsColimit.mapConeOpYoneda {c : Cocone M} (hc : IsColimit c) (W : C) :
-    IsLimit ((yoneda.obj W).mapCone c.op) :=
-  isLimitOfPreserves _ hc.op
+noncomputable def IsColimit.mapConeOpYoneda {c : CategoryTheory.Limits.Cocone M} (hc : CategoryTheory.Limits.IsColimit c) (W : C) :
+    CategoryTheory.Limits.IsLimit ((CategoryTheory.yoneda.obj W).mapCone c.op) :=
+  CategoryTheory.Limits.isLimitOfPreserves _ hc.op
 
-add_to_stacks 002H "part 1 determines the limit" Cone.isLimitCoyonedaEquiv
-add_to_stacks 002H "part 2 determines the colimit" Cocone.isColimitYonedaEquiv
+add_to_stacks 002H "part 1 determines the limit" CategoryTheory.Limits.Cone.isLimitCoyonedaEquiv
+add_to_stacks 002H "part 2 determines the colimit" CategoryTheory.Limits.Cocone.isColimitYonedaEquiv
 
 end CategoryTheory.Limits
+end Stacks

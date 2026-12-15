@@ -44,9 +44,10 @@ this is the same thing as saying `𝒪_{X'}` is a solution of (08U7)" in the pro
 * [Stacks Project, Tag 0GQ1](https://stacks.math.columbia.edu/tag/0GQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -491,7 +492,7 @@ def DeformationSolution.extensionSetoid : Setoid (DeformationSolution t ht f G c
 
 /-- **The isomorphism classes of solutions in the two forms agree.** -/
 noncomputable def DeformationSolution.classesEquivExtensionClasses :
-    Quotient (DeformationSolution.extensionSetoid t ht f G c') ≃
+    _root_.Quotient (DeformationSolution.extensionSetoid t ht f G c') ≃
       ExtensionSolution.IsomorphismClasses ht f G (prescribedFMap ht f _ c') :=
   Equiv.ofBijective
     (Quotient.map (fun Q => Q.toExtensionSolution) (fun _ _ h => h))
@@ -519,3 +520,4 @@ end OfExtension
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

@@ -80,19 +80,21 @@ universe `u` of the schemes, as in `AlgebraicGeometry.Space.Topology.precoverage
 * [Stacks Project, Tag 06ER](https://stacks.math.columbia.edu/tag/06ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale covering families are covering families for every topology -/
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale covering family of algebraic spaces over `S` is a covering family for every one of
 the five topologies of Stacks 03YH: this is the chain of implications of Tags 0DFA, 0DFB, 0DFC
@@ -122,7 +124,7 @@ covering family of the source of that morphism.
 For the fpqc topology these two clauses are Stacks 03MR, for the fppf topology Stacks 03Y9,
 for the smooth topology Stacks 041D and for the étale topology Stacks 041F. -/
 structure Topology.HasCoveringStability (τ : Topology)
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop where
   /-- A `τ`-covering family composed with a one-member `τ`-covering family of each of its
   members is a `τ`-covering family. -/
   comp {I : Type v} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -141,7 +143,7 @@ structure Topology.HasCoveringStability (τ : Topology)
 
 section
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03Y9.** The fppf covering families of algebraic spaces over `S` compose and are
 stable under base change. -/
@@ -197,10 +199,10 @@ theorem Topology.isCovering_etaleAtlases_comp (τ : Topology)
     (hbase : τ.IsCovering B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
     (hsurj : ∀ i, (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
     (hetale : ∀ i, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     τ.IsCovering B S hS (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
       (fun p => a p.1 ≫ (g p.1).hom) :=
@@ -237,7 +239,7 @@ theorem Topology.exists_isCovering_yoneda_of_chart (τ : Topology)
     {X : AlgebraicSpaces B S hS} (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X)
     (hcover : τ.IsCovering B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     ∃ (W : I → BigFppfOver B S hS) (d : ∀ p : Σ _ : I, PUnit.{v + 1}, W p.1 ⟶ U)
       (c : ∀ i, yoneda.obj (W i) ⟶ (Zi i).obj),
@@ -245,11 +247,11 @@ theorem Topology.exists_isCovering_yoneda_of_chart (τ : Topology)
         (fun p => (BigFppfOver.toScheme B S hS).map (d p)) ∈
         τ.schemePrecoverage ((BigFppfOver.toScheme B S hS).obj U) ∧
       (∀ i, yoneda.map (d ⟨i, PUnit.unit⟩) ≫ a = c i ≫ (gi i).hom) ∧
-      (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (c i)) ∧
-      ((MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a →
-        ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (c i)) := by
   obtain ⟨Ai, qi, projZ, hAi, hpb⟩ :=
     Topology.isCovering_baseChange_of_chart B S hS τ hτ Zi gi hcover U a
@@ -294,7 +296,7 @@ private theorem comp_of_ofArrows_eq {C : Type*} [Category C] (Q : MorphismProper
 Stacks 03MJ associated with `P` passes from `f` to its composite with every member of a
 `τ`-covering family. -/
 theorem Topology.holdsOnEveryEtaleChart_comp_of_isCovering (τ : Topology)
-    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty Scheme.{u})
+    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtSource τ.schemePrecoverage]
     {I : Type v} {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (Zi : I → AlgebraicSpaces B S hS)
     (gi : ∀ i, Zi i ⟶ X)
@@ -322,7 +324,7 @@ theorem Topology.holdsOnEveryEtaleChart_comp_of_isCovering (τ : Topology)
 Stacks 03MJ associated with `P` holds for `f` as soon as it holds for the composite of `f` with
 every member of a `τ`-covering family. -/
 theorem Topology.holdsOnEveryEtaleChart_of_isCovering (τ : Topology)
-    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty Scheme.{u})
+    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsLocalAtSource τ.schemePrecoverage] {I : Type v} {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X)
     (hcover : τ.IsCovering B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
@@ -347,7 +349,7 @@ Stacks 03MJ is local on the source for `τ`.
 This is **Stacks 06ER** for such a `τ`; see the implementation notes of this module for why it
 is not tagged. -/
 theorem Topology.isLocalAtSource_of_schemes (τ : Topology)
-    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty Scheme.{u})
+    (hτ : Topology.HasCoveringStability.{u, v} τ B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsLocalAtSource τ.schemePrecoverage] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
@@ -368,3 +370,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

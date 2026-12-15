@@ -47,15 +47,18 @@ acting on cochains, as in `CochainComplex.HomComplex.Cochain.δ_shift`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open CochainComplex.HomComplex
 
 namespace HomComplex.Cochain
+open scoped _root_.CochainComplex.HomComplex.Cochain
 
 variable {B : Type u} [Category.{v} B] [Preadditive B]
 
@@ -107,12 +110,12 @@ noncomputable def dgShiftFunctor (n : ℤ) :
   map_comp {X Y Z m k l} h g f := by
     change (n * l).negOnePow • (f.comp g (by lia : k + m = l)).shift n =
       ((n * k).negOnePow • f.shift n).comp ((n * m).negOnePow • g.shift n) (by lia : k + m = l)
-    rw [Cochain.shift_comp_dgFunctor, Cochain.units_smul_comp, Cochain.comp_units_smul, smul_smul,
+    rw [HomComplex.Cochain.shift_comp_dgFunctor, Cochain.units_smul_comp, Cochain.comp_units_smul, smul_smul,
       ← Int.negOnePow_add, show n * k + n * m = n * l by rw [← h]; ring]
   map_id X := by
     change (n * 0).negOnePow • (Cochain.ofHom (𝟙 (show CochainComplex B ℤ from X))).shift n =
       Cochain.ofHom (𝟙 ((CategoryTheory.shiftFunctor (CochainComplex B ℤ) n).obj X))
-    rw [Cochain.shift_ofHom_id_dgFunctor, mul_zero, Int.negOnePow_zero, one_smul]
+    rw [HomComplex.Cochain.shift_ofHom_id_dgFunctor, mul_zero, Int.negOnePow_zero, one_smul]
 
 /-- `CochainComplex.dgShiftFunctor B n` is Mathlib's shift on objects. -/
 @[simp] theorem dgShiftFunctor_obj (n : ℤ) (X : CochainComplex B ℤ) :
@@ -127,3 +130,4 @@ noncomputable def dgShiftFunctor (n : ℤ) :
   rfl
 
 end CochainComplex
+end Stacks

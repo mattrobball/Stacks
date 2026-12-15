@@ -45,15 +45,17 @@ uniqueness of left adjoints.  Nothing about quasi-coherence or about the topolog
 * [Stacks Project, Tag 070U](https://stacks.math.columbia.edu/tag/070U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheafification of abelian presheaves on the big `τ`-site, at the
 `(baseRingedTopos B S hS τ).J` spelling. -/
@@ -109,7 +111,7 @@ modules development, which is the form Stacks 03EL consumes. -/
 public abbrev baseRingedToposModulesHom (τ : SiteKind) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom
       (baseRingedSite B S hS τ).toRingedTopos
-      S.zariskiRingedSite.toRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
   (baseToZariskiRingedSiteHom B S hS τ).toRingedToposHom.toRingedToposModulesHom
 
 /-- **Stacks 03D6 (2) at the comparison of Stacks 070U**: the pullback of sheaves of modules of
@@ -118,7 +120,7 @@ associated-module functor `𝓕 ↦ 𝓕^a` of the big `τ`-site. -/
 public def pullbackModulesIsoBaseAssociatedModule (τ : SiteKind) :
     Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
         (X := (baseRingedSite B S hS τ).toRingedTopos)
-        (Y := S.zariskiRingedSite.toRingedTopos)
+        (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos)
         (baseRingedToposModulesHom B S hS τ) ≅
       baseAssociatedModule B S hS τ :=
   RingedSite.HomGeneral.pullbackModulesToposIsoGeneral (baseToZariskiRingedSiteHom B S hS τ)
@@ -181,3 +183,4 @@ public def baseAssociatedModuleTensorIso (τ : SiteKind) (H I : S.Modules) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

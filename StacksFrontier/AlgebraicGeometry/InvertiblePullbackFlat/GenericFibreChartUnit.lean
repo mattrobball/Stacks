@@ -84,18 +84,20 @@ which [Stacks, Tag 0BD7] has, and the tag's own declaration is not closed here.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Stacks.RingedSpace Stacks.SheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct _root_.Stacks.SheafOfModules.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] {x : X}
-  {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] {x : X}
+  {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U)
   (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
   (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
 
@@ -105,16 +107,16 @@ followed by `AlgebraicGeometry.Scheme.ΓSpecIso` lands in `Ideal.Fiber ⊥ Γ(X,
 def genericFiberChartSections :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     ↑Γ(f.fiber (genericPoint Y), genericFiberChartOpens f hV hU e hx) →+*
       ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) :=
   letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   letI := isOpenImmersion_genericFiberChartι f hV hU e hx
   ((genericFiberChartι f hV hU e hx).appLE
       (genericFiberChartOpens f hV hU e hx) ⊤ (fun p _ => ⟨p, rfl⟩) ≫
-    (Scheme.ΓSpecIso (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).hom).hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).hom).hom
 
 /-- **The chart's sections map is a bijection.** The chart immersion is an open immersion *onto*
 `AlgebraicGeometry.genericFiberChartOpens`, so its `app` there is an isomorphism and the
@@ -122,47 +124,47 @@ restriction it is composed with is one between equal opens. -/
 theorem bijective_genericFiberChartSections :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     Function.Bijective (genericFiberChartSections f hV hU e hx) := by
   let : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let := isOpenImmersion_genericFiberChartι f hV hU e hx
   have h0 : IsIso ((genericFiberChartι f hV hU e hx).app
       (genericFiberChartOpens f hV hU e hx)) :=
-    Scheme.Hom.isIso_app _ _ le_rfl
-  have h1 : IsIso (homOfLE (show (⊤ : (Spec (CommRingCat.of
+    AlgebraicGeometry.Scheme.Hom.isIso_app _ _ le_rfl
+  have h1 : IsIso (homOfLE (show (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of
       ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).Opens) ≤
       genericFiberChartι f hV hU e hx ⁻¹ᵁ genericFiberChartOpens f hV hU e hx from
         fun p _ => ⟨p, rfl⟩)) :=
     ⟨homOfLE le_top, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
   have hfull : IsIso (((genericFiberChartι f hV hU e hx).app
         (genericFiberChartOpens f hV hU e hx) ≫
-      (Spec (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).presheaf.map
-        (homOfLE (show (⊤ : (Spec (CommRingCat.of
+      (AlgebraicGeometry.Spec (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).presheaf.map
+        (homOfLE (show (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of
             ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).Opens) ≤
           genericFiberChartι f hV hU e hx ⁻¹ᵁ genericFiberChartOpens f hV hU e hx from
             fun p _ => ⟨p, rfl⟩)).op) ≫
-      (Scheme.ΓSpecIso
+      (AlgebraicGeometry.Scheme.ΓSpecIso
         (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).hom) := inferInstance
   exact (ConcreteCategory.isIso_iff_bijective _).mp hfull
 
 /-- **Reading an affine chart's sections through `AlgebraicGeometry.Scheme.ΓSpecIso`.** For a
 morphism out of `Spec R` that is the spectrum of `φ : Γ(X, U) → R` followed by `hU.fromSpec`, the
 sections map on `U` is `φ`. -/
-private theorem appLE_top_eq_of_eq_specMap_comp_fromSpec {Z : Scheme.{u}} {W : Z.Opens}
-    (hW : IsAffineOpen W) {R : CommRingCat.{u}} (φ : Γ(Z, W) ⟶ R) (m : Spec R ⟶ Z)
-    (hm : m = Spec.map φ ≫ hW.fromSpec) (hle : (⊤ : (Spec R).Opens) ≤ m ⁻¹ᵁ W) :
-    m.appLE W ⊤ hle ≫ (Scheme.ΓSpecIso R).hom = φ := by
+private theorem appLE_top_eq_of_eq_specMap_comp_fromSpec {Z : AlgebraicGeometry.Scheme.{u}} {W : Z.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) {R : CommRingCat.{u}} (φ : Γ(Z, W) ⟶ R) (m : AlgebraicGeometry.Spec R ⟶ Z)
+    (hm : m = AlgebraicGeometry.Spec.map φ ≫ hW.fromSpec) (hle : (⊤ : (AlgebraicGeometry.Spec R).Opens) ≤ m ⁻¹ᵁ W) :
+    m.appLE W ⊤ hle ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom = φ := by
   subst hm
-  have h1 : (Spec.map φ ≫ hW.fromSpec).appLE W ⊤ hle =
-      hW.fromSpec.appLE W ⊤ (le_of_eq hW.fromSpec_preimage_self.symm) ≫ (Spec.map φ).appTop :=
-    (Scheme.Hom.appLE_comp_appLE (Spec.map φ) hW.fromSpec W ⊤ ⊤ _ le_top).symm
+  have h1 : (AlgebraicGeometry.Spec.map φ ≫ hW.fromSpec).appLE W ⊤ hle =
+      hW.fromSpec.appLE W ⊤ (le_of_eq hW.fromSpec_preimage_self.symm) ≫ (AlgebraicGeometry.Spec.map φ).appTop :=
+    (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (AlgebraicGeometry.Spec.map φ) hW.fromSpec W ⊤ ⊤ _ le_top).symm
   have h2 : hW.fromSpec.appLE W ⊤ (le_of_eq hW.fromSpec_preimage_self.symm) =
-      (Scheme.ΓSpecIso Γ(Z, W)).inv := by
-    rw [Scheme.Hom.appLE, hW.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z, W)).inv := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, hW.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
     simp
-  rw [h1, h2, Category.assoc, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
+  rw [h1, h2, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
 
 /-- **The chart's sections map on the image of `Γ(X, U)`.** A section `a` of `𝒪_X` on `U`,
 restricted to the chart of the generic fibre, is read by
@@ -172,14 +174,14 @@ chart coordinate down inside the function field. -/
 theorem genericFiberChartSections_appLE_fiberι (a : ↑Γ(X, U)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     genericFiberChartSections f hV hU e hx
         (((f.fiberι (genericPoint Y)).appLE U (genericFiberChartOpens f hV hU e hx)
           (genericFiberChartOpens_le f hV hU e hx)).hom a) =
       (1 : (⊥ : Ideal ↑Γ(Y, V)).ResidueField) ⊗ₜ[↑Γ(Y, V)] a := by
   let : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   let : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-  let : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+  let : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
   let : Algebra ↑Γ(X, U) ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) :=
     Algebra.TensorProduct.rightAlgebra
   let := isOpenImmersion_genericFiberChartι f hV hU e hx
@@ -187,13 +189,13 @@ theorem genericFiberChartSections_appLE_fiberι (a : ↑Γ(X, U)) :
         (genericFiberChartOpens_le f hV hU e hx) ≫
       ((genericFiberChartι f hV hU e hx).appLE
         (genericFiberChartOpens f hV hU e hx) ⊤ (fun p _ => ⟨p, rfl⟩) ≫
-        (Scheme.ΓSpecIso
+        (AlgebraicGeometry.Scheme.ΓSpecIso
           (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).hom) =
       CommRingCat.ofHom (algebraMap ↑Γ(X, U) ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U))) :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (· ≫ (Scheme.ΓSpecIso
+      ((congrArg (· ≫ (AlgebraicGeometry.Scheme.ΓSpecIso
             (CommRingCat.of ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)))).hom)
-          (Scheme.Hom.appLE_comp_appLE (genericFiberChartι f hV hU e hx)
+          (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (genericFiberChartι f hV hU e hx)
             (f.fiberι (genericPoint Y)) U (genericFiberChartOpens f hV hU e hx) ⊤ _ _)).trans
         (appLE_top_eq_of_eq_specMap_comp_fromSpec hU _ _
           (genericFiberChartι_comp_fiberι f hV hU e hx) _))
@@ -205,7 +207,7 @@ variable
     (f.fiber (genericPoint Y)).presheaf
     (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
       (f.fiber (genericPoint Y)).IsSheaf)
-    ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
 
 /-- **Assumption (5) of [Stacks, Tag 0BD7] as a generator.** One trivialization of `ℒ_ξ` gives a
 generator of `ℒ_ξ` on every open of the generic fibre, the same section read on each; this is the
@@ -234,7 +236,7 @@ theorem genericFiberTrivGenerator_val_eq :
 def genericFiberChartCoord :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     ((⊥ : Ideal ↑Γ(Y, V)).Fiber ↑Γ(X, U)) :=
   genericFiberChartSections f hV hU e hx
     (generatorRatio _ (genericFiberChartOpens f hV hU e hx)
@@ -247,7 +249,7 @@ open differ by a unit, and a ring map carries a unit to a unit. This is the inpu
 theorem isUnit_genericFiberChartCoord :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     IsUnit (genericFiberChartCoord f hV hU e hx L hgen hL genU) :=
   IsUnit.map (genericFiberChartSections f hV hU e hx)
     (isUnit_of_smul_eq_generator _ (genericFiberChartOpens f hV hU e hx)
@@ -259,14 +261,14 @@ theorem isUnit_genericFiberChartCoord :
 flat `f` with integral fibres over an integral normal base, an affine chart `x ∈ U ≤ f ⁻¹ᵁ V` with
 a generator of `ℒ` on `U`, and `ℒ_ξ` trivial, there are nonzero `g, r ∈ 𝒪_{Y, f x}` and a unit `u`
 of `𝒪_{X, x}` with `r s = g u`, where `s` is the image of the chart coordinate. -/
-theorem exists_isUnit_mul_eq_genericFiberChartCoord [Flat f]
-    [IsIntegral X] [IsNormal Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y)) :
+theorem exists_isUnit_mul_eq_genericFiberChartCoord [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal Y] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     letI : Nonempty ↥(V.toScheme) := ⟨⟨f x, e hx⟩⟩
-    letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+    letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
     letI : Algebra ↑(X.presheaf.stalk x)
         ((⊥ : Ideal ↑(Y.presheaf.stalk (f x))).Fiber ↑(X.presheaf.stalk x)) :=
       Algebra.TensorProduct.rightAlgebra
@@ -292,24 +294,24 @@ of the trivializing section.
 The chart is existentially quantified but the coordinate is not: it is
 `AlgebraicGeometry.genericFiberChartCoord` of the chart that is produced, so the `s` of the
 equation is the trivializing section of `ℒ_ξ` read there and not an unrelated unit. -/
-theorem exists_chart_isUnit_mul_eq_of_isTrivial_genericFiber (g : X ⟶ Y) [Flat g]
-    [IsIntegral X] [IsNormal Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+theorem exists_chart_isUnit_mul_eq_of_isTrivial_genericFiber (g : X ⟶ Y) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal Y] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
     (M : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
     (hM : IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property M)
-    (hfib : ∀ y : Y, IsIntegral (g.fiber y))
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (g.fiber y))
     (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
       (g.fiber (genericPoint Y)).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
         (g.fiber (genericPoint Y)).IsSheaf)
-      ((Scheme.Modules.pullback (g.fiberι (genericPoint Y))).obj M))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (g.fiberι (genericPoint Y))).obj M))
     (z : X) :
-    ∃ (V : Y.Opens) (U : X.Opens) (hV : IsAffineOpen V) (hU : IsAffineOpen U)
+    ∃ (V : Y.Opens) (U : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U)
       (e : U ≤ g ⁻¹ᵁ V) (hz : z ∈ U) (genU : GeneratorSections X.toRingedSpace M U),
       letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (g.appLE V U e).hom.toAlgebra
       letI : Algebra ↑(Y.presheaf.stalk (g z)) ↑(X.presheaf.stalk z) :=
         (g.stalkMap z).hom.toAlgebra
       letI : Nonempty ↥(V.toScheme) := ⟨⟨g z, e hz⟩⟩
-      letI : IsDomain ↑Γ(Y, V) := IsIntegral.component_integral V
+      letI : IsDomain ↑Γ(Y, V) := AlgebraicGeometry.IsIntegral.component_integral V
       letI : Algebra ↑(X.presheaf.stalk z)
           ((⊥ : Ideal ↑(Y.presheaf.stalk (g z))).Fiber ↑(X.presheaf.stalk z)) :=
         Algebra.TensorProduct.rightAlgebra
@@ -330,3 +332,4 @@ theorem exists_chart_isUnit_mul_eq_of_isTrivial_genericFiber (g : X ⟶ Y) [Flat
 end AlgebraicGeometry
 
 end
+end Stacks

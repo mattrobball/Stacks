@@ -73,9 +73,10 @@ No `@[stacks]` attribute is placed here: this is a computation about one factor 
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -84,6 +85,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe uR uA v
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The comparison of two right adjoints, componentwise.**  Let `adj1 : L ⊣ Rr` and
 `adj2 : Rr ⊣ H`, so that `H ⋙ Rr` is right adjoint to `L ⋙ Rr`, let `adjT : Tens ⊣ Hm` be a
@@ -100,14 +102,14 @@ counit of `adj2` appears instead. -/
 theorem rightAdjointUniq_comp_ofNatIsoLeft_hom_app {C D : Type*} [Category* C] [Category* D]
     {L : C ⥤ D} {Rr : D ⥤ C} {H : C ⥤ D} {Tens Hm : C ⥤ C}
     (adj1 : L ⊣ Rr) (adj2 : Rr ⊣ H) (adjT : Tens ⊣ Hm) (pf : L ⋙ Rr ≅ Tens) (X : C) :
-    (rightAdjointUniq (adj1.comp adj2) (adjT.ofNatIsoLeft pf.symm)).hom.app X =
+    (Adjunction.rightAdjointUniq (adj1.comp adj2) (adjT.ofNatIsoLeft pf.symm)).hom.app X =
       adjT.homEquiv (Rr.obj (H.obj X)) X
         (pf.inv.app (Rr.obj (H.obj X)) ≫
           Rr.map (adj1.counit.app (H.obj X)) ≫ adj2.counit.app X) := by
-  have h := homEquiv_symm_rightAdjointUniq_hom_app (adj1.comp adj2)
+  have h := Adjunction.homEquiv_symm_rightAdjointUniq_hom_app (adj1.comp adj2)
     (adjT.ofNatIsoLeft pf.symm) X
   have h2 := (Equiv.symm_apply_eq _).mp h
-  rw [homEquiv_ofNatIsoLeft_apply, comp_counit_app] at h2
+  rw [Adjunction.homEquiv_ofNatIsoLeft_apply, Adjunction.comp_counit_app] at h2
   exact h2
 
 end CategoryTheory.Adjunction
@@ -157,7 +159,7 @@ theorem derivedHomRestrictScalarsInternalHomIsoOfModel_hom_app
               ((derivedExtensionScalarsAdjunction.{uR, uA, v} f F comparison).counit.app
                 ((derivedHom.{uR, v, uA} f).obj X)) ≫
             (derivedHomAdjunction.{uR, uA, v} f).counit.app X) := by
-  have h := Adjunction.rightAdjointUniq_comp_ofNatIsoLeft_hom_app
+  have h := CategoryTheory.Adjunction.rightAdjointUniq_comp_ofNatIsoLeft_hom_app
     (derivedExtensionScalarsAdjunction.{uR, uA, v} f F comparison)
     (derivedHomAdjunction.{uR, uA, v} f)
     ((derivedHomAdjunctionOverRing.{uR, max v uR uA, max v uR uA + 1} R).tensorHomAdjunctionAt
@@ -169,3 +171,4 @@ theorem derivedHomRestrictScalarsInternalHomIsoOfModel_hom_app
 end Dualizing
 
 end
+end Stacks

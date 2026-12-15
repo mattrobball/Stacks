@@ -71,28 +71,30 @@ statement; Tag 03N0 is already carried elsewhere.
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
-    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      D.over.hom.appTop ≫ D.over.left.topToSubset E)
-    [IsAffine S] [IsAffine X] [Flat f] [QuasiSeparatedSpace D.over.left]
+    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [QuasiSeparatedSpace D.over.left]
 
 /-- **The isomorphism `ψ` of step 4 of the proof of
 [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK).**  The gluing isomorphism of a
@@ -107,8 +109,8 @@ def descentAlgebraTransition {I : Type u} [Nonempty I] (U : I → D.over.left.Op
       ⇑D.transitionPullbackIso.hom ⁻¹' (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))
     (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
       ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) :
-    (↥(D.over.left.sectionsRingOnSubset E) ⊗[↥Γ(S, ⊤)] ↥Γ(X, ⊤)) ≃ₐ[↥Γ(S, ⊤)]
-      (↥Γ(X, ⊤) ⊗[↥Γ(S, ⊤)] ↥(D.over.left.sectionsRingOnSubset E)) :=
+    (↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) ⊗[↥Γ(S, ⊤)] ↥Γ(X, ⊤)) ≃ₐ[↥Γ(S, ⊤)]
+      (↥Γ(X, ⊤) ⊗[↥Γ(S, ⊤)] ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) :=
   ModuleCat.algebraTransitionOfPushout
     (D.isPushout_algebraMap_transitionSource E hRA hRC U hU hE)
     (D.isPushout_algebraMap_transitionTarget E hRA hRC U hU hE)
@@ -134,20 +136,20 @@ base change to `Γ(X, ⊤)` of the `Γ(S, ⊤)`-subalgebra of `ψ`-invariants.
 That subalgebra is the ring called `R'` in the source, and the pushout property is its isomorphism
 `χ : R' ⊗_R A → Γ(E, 𝒪_V|_E)` of `A`-algebras. -/
 theorem isPushout_descentInvariants_of_cocycle
-    (hkey : ∀ c : ↥(D.over.left.sectionsRingOnSubset E),
+    (hkey : ∀ c : ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
       LinearMap.lTensor ↥Γ(X, ⊤)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c) =
         LinearMap.lTensor ↥Γ(X, ⊤)
-          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E) 1)
+          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) 1)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c)) :
     Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)
+      (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
         (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-      ↥(D.over.left.sectionsRingOnSubset E) :=
+      ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) :=
   ModuleCat.isPushout_descentInvariants_of_isPushout
     (D.isPushout_algebraMap_transitionSource E hRA hRC U hU hE)
     (D.isPushout_algebraMap_transitionTarget E hRA hRC U hU hE)
@@ -169,32 +171,32 @@ The open subscheme the proof of Tag 0APK applies this to is the image `j(W)` of 
 `W` of step 3, which is `AlgebraicGeometry.subsetΓSpecOpens`; the compatibility of its two
 preimages is the one remaining geometric input of step 5. -/
 theorem exists_subalgebra_isPushout_and_existsUnique_opens_preimage_eq
-    (hkey : ∀ c : ↥(D.over.left.sectionsRingOnSubset E),
+    (hkey : ∀ c : ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
       LinearMap.lTensor ↥Γ(X, ⊤)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c) =
         LinearMap.lTensor ↥Γ(X, ⊤)
-          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E) 1)
+          (TensorProduct.mk ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) 1)
           (ModuleCat.algebraUnitTransition ↥Γ(S, ⊤) ↥Γ(X, ⊤) _
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂) c)) :
-    ∃ C₀ : Subalgebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E),
-      Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥(D.over.left.sectionsRingOnSubset E) ∧
-        ∀ W' : (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E))).Opens,
-          (pullback.fst (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))
-                (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))).base ⁻¹'
+    ∃ C₀ : Subalgebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)),
+      Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)) ∧
+        ∀ W' : (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))).Opens,
+          (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))).base ⁻¹'
               (W' : Set _) =
-            (pullback.snd (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))
-                (Spec.map (CommRingCat.ofHom
-                  (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))))).base ⁻¹'
+            (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+                  (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))))).base ⁻¹'
               (W' : Set _) →
-          ∃! W : (Spec (CommRingCat.of C₀)).Opens,
-            Spec.map (CommRingCat.ofHom
-              (algebraMap C₀ ↥(D.over.left.sectionsRingOnSubset E))) ⁻¹ᵁ W = W' :=
+          ∃! W : (AlgebraicGeometry.Spec (CommRingCat.of C₀)).Opens,
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+              (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ⁻¹ᵁ W = W' :=
   ModuleCat.exists_subalgebra_isPushout_and_existsUnique_opens_preimage_eq
     (D.isPushout_algebraMap_transitionSource E hRA hRC U hU hE)
     (D.isPushout_algebraMap_transitionTarget E hRA hRC U hU hE)
@@ -209,3 +211,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

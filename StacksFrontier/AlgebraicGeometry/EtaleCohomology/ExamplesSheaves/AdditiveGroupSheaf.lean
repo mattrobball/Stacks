@@ -130,9 +130,9 @@ natural isomorphism and assumes nothing about the topology. -/
 @[stacks 03P6 "Gₐ is the functor of points of the additive group scheme",
   sga "3 I 4.3.1" "more general"]
 noncomputable def additiveGroupPresheafIsoPoints :
-    toOver.op ⋙ yonedaGrpObj (Scheme.asOver (additiveGroupBaseChange S) S) ≅
+    toOver.op ⋙ yonedaGrpObj (Scheme.asOver (AlgebraicGeometry.additiveGroupBaseChange S) S) ≅
       additiveGroupPresheaf S toOver ⋙ forget₂ AddCommGrpCat AddGrpCat ⋙ AddGrpCat.toGrp :=
-  Functor.isoWhiskerLeft toOver.op (additiveGroupBaseChangePointsIsoGlobalSections S)
+  Functor.isoWhiskerLeft toOver.op (AlgebraicGeometry.additiveGroupBaseChangePointsIsoGlobalSections S)
 
 /-- The additive group presheaf of a site of schemes over `S` is a sheaf as soon as the
 restriction to the site of the presheaf of types of global functions is a sheaf.  This is the
@@ -198,22 +198,22 @@ variable (S : Scheme.{u})
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03P6, the big fppf site.**  `Gₐ` as an abelian sheaf on `(Sch/S)_{fppf}`.  Its
 underlying presheaf is the structure sheaf of [Stacks, Tag 04HS] of that site read additively,
 so its cohomology is the group the remark also writes `H^p_{fppf}(X, 𝒪_X)`. -/
 @[stacks 03P6 "Gₐ on the big fppf site"]
-noncomputable def additiveGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
-  Stacks.Sites.additiveGroupSheaf S (Over.post (X := B.obj hS) B.inclusion) (topology B S hS)
-    (isSheaf_bigFppf_of_isSheaf_fpqc B S hS _
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u} :=
+  Stacks.Sites.additiveGroupSheaf S (Over.post (X := B.obj hS) B.inclusion) (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
+    (Stacks.AlgebraicGeometry.isSheaf_bigFppf_of_isSheaf_fpqc B S hS _
       (Stacks.Sites.isSheaf_fpqcOver_globalSections S))
 
 /-- The underlying presheaf of `Gₐ` on the big fppf site over `S` is the presheaf of global
 functions read additively. -/
 @[simp]
-theorem additiveGroupSheaf_obj :
-    (additiveGroupSheaf S B hS).obj =
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf_obj :
+    (Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf S B hS).obj =
       Stacks.Sites.structurePresheaf S (Over.post (X := B.obj hS) B.inclusion) ⋙
         forget₂ RingCat AddCommGrpCat :=
   rfl
@@ -222,32 +222,32 @@ theorem additiveGroupSheaf_obj :
 over `S` has `S` itself for a terminal object, and degree-zero sheaf cohomology is sections
 over a terminal object. -/
 @[stacks 03P6 "degree zero on the big fppf site"]
-noncomputable def sheafHZeroAddEquiv [HasSheafify (topology B S hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (topology B S hS) AddCommGrpCat.{u})] :
-    Sheaf.H (additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.sheafHZeroAddEquiv [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})] :
+    Sheaf.H (Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
   Stacks.Sites.sheafHZeroAddEquiv S _ _ _ Over.mkIdTerminal
 
 end BigFppfOver
 
 namespace BigEtaleOver
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03P6, the big étale site.**  `Gₐ` as an abelian sheaf on `(Sch/S)_{étale}`.  Its
 underlying presheaf is the structure sheaf of [Stacks, Tag 04HS] of that site read additively,
 so its cohomology is the group the remark also writes `H^p_{étale}(X, 𝒪_X)`. -/
 @[stacks 03P6 "Gₐ on the big étale site"]
-noncomputable def additiveGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigEtaleOver.additiveGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.additiveGroupSheaf S (Over.post (X := B.obj S hS) B.inclusion)
-    (topology B S hS)
-    (isSheaf_chosenBigEtale_of_isSheaf_fpqc B S hS _
+    (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS)
+    (Stacks.AlgebraicGeometry.isSheaf_chosenBigEtale_of_isSheaf_fpqc B S hS _
       (Stacks.Sites.isSheaf_fpqcOver_globalSections S))
 
 /-- The underlying presheaf of `Gₐ` on the big étale site over `S` is the presheaf of global
 functions read additively. -/
 @[simp]
-theorem additiveGroupSheaf_obj :
-    (additiveGroupSheaf S B hS).obj =
+theorem _root_.Stacks.AlgebraicGeometry.BigEtaleOver.additiveGroupSheaf_obj :
+    (Stacks.AlgebraicGeometry.BigEtaleOver.additiveGroupSheaf S B hS).obj =
       Stacks.Sites.structurePresheaf S (Over.post (X := B.obj S hS) B.inclusion) ⋙
         forget₂ RingCat AddCommGrpCat :=
   rfl
@@ -256,32 +256,32 @@ theorem additiveGroupSheaf_obj :
 site over `S` has `S` itself for a terminal object, and degree-zero sheaf cohomology is
 sections over a terminal object. -/
 @[stacks 03P6 "degree zero on the big étale site"]
-noncomputable def sheafHZeroAddEquiv [HasSheafify (topology B S hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (topology B S hS) AddCommGrpCat.{u})] :
-    Sheaf.H (additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigEtaleOver.sheafHZeroAddEquiv [HasSheafify (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) AddCommGrpCat.{u})] :
+    Sheaf.H (Stacks.AlgebraicGeometry.BigEtaleOver.additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
   Stacks.Sites.sheafHZeroAddEquiv S _ _ _ Over.mkIdTerminal
 
 end BigEtaleOver
 
 namespace BigZariskiOver
 
-variable (B : BigZariskiSite.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03P6, the big Zariski site.**  `Gₐ` as an abelian sheaf on `(Sch/S)_{Zar}`.  Its
 underlying presheaf is the structure sheaf of [Stacks, Tag 04HS] of that site read additively,
 so its cohomology is the group the remark also writes `H^p_{Zar}(X, 𝒪_X)`. -/
 @[stacks 03P6 "Gₐ on the big Zariski site"]
-noncomputable def additiveGroupSheaf : Sheaf (topology B S hS) AddCommGrpCat.{u} :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigZariskiOver.additiveGroupSheaf : Sheaf (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS) AddCommGrpCat.{u} :=
   Stacks.Sites.additiveGroupSheaf S (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion)
-    (topology B S hS)
-    (isSheaf_bigZariski_of_isSheaf_fpqc B S hS _
+    (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS)
+    (Stacks.AlgebraicGeometry.isSheaf_bigZariski_of_isSheaf_fpqc B S hS _
       (Stacks.Sites.isSheaf_fpqcOver_globalSections S))
 
 /-- The underlying presheaf of `Gₐ` on the big Zariski site over `S` is the presheaf of global
 functions read additively. -/
 @[simp]
-theorem additiveGroupSheaf_obj :
-    (additiveGroupSheaf S B hS).obj =
+theorem _root_.Stacks.AlgebraicGeometry.BigZariskiOver.additiveGroupSheaf_obj :
+    (Stacks.AlgebraicGeometry.BigZariskiOver.additiveGroupSheaf S B hS).obj =
       Stacks.Sites.structurePresheaf S
           (Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion) ⋙
         forget₂ RingCat AddCommGrpCat :=
@@ -291,9 +291,9 @@ theorem additiveGroupSheaf_obj :
 site over `S` has `S` itself for a terminal object, and degree-zero sheaf cohomology is
 sections over a terminal object. -/
 @[stacks 03P6 "degree zero on the big Zariski site"]
-noncomputable def sheafHZeroAddEquiv [HasSheafify (topology B S hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (topology B S hS) AddCommGrpCat.{u})] :
-    Sheaf.H (additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigZariskiOver.sheafHZeroAddEquiv [HasSheafify (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS) AddCommGrpCat.{u})] :
+    Sheaf.H (Stacks.AlgebraicGeometry.BigZariskiOver.additiveGroupSheaf S B hS) 0 ≃+ Stacks.Sites.globalSectionsAddCommGrp S :=
   Stacks.Sites.sheafHZeroAddEquiv S _ _ _ Over.mkIdTerminal
 
 end BigZariskiOver
@@ -302,37 +302,37 @@ end BigZariskiOver
 
 section Chain
 
-variable (Bf : BigFppfSite.{u}) (hSf : Bf.Contains S)
-  (Be : BigEtaleSite.{u}) (hSe : Be.Contains S)
-  (Bz : BigZariskiSite.{u}) (hSz : Bz.Contains S)
-  [HasSheafify (BigFppfOver.topology Bf S hSf) AddCommGrpCat.{u}]
-  [HasExt.{w} (Sheaf (BigFppfOver.topology Bf S hSf) AddCommGrpCat.{u})]
-  [HasSheafify (BigEtaleOver.topology Be S hSe) AddCommGrpCat.{u}]
-  [HasExt.{w} (Sheaf (BigEtaleOver.topology Be S hSe) AddCommGrpCat.{u})]
-  [HasSheafify (BigZariskiOver.topology Bz S hSz) AddCommGrpCat.{u}]
-  [HasExt.{w} (Sheaf (BigZariskiOver.topology Bz S hSz) AddCommGrpCat.{u})]
+variable (Bf : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hSf : Bf.Contains S)
+  (Be : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (hSe : Be.Contains S)
+  (Bz : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (hSz : Bz.Contains S)
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology Bf S hSf) AddCommGrpCat.{u}]
+  [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology Bf S hSf) AddCommGrpCat.{u})]
+  [HasSheafify (Stacks.AlgebraicGeometry.BigEtaleOver.topology Be S hSe) AddCommGrpCat.{u}]
+  [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology Be S hSe) AddCommGrpCat.{u})]
+  [HasSheafify (Stacks.AlgebraicGeometry.BigZariskiOver.topology Bz S hSz) AddCommGrpCat.{u}]
+  [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigZariskiOver.topology Bz S hSz) AddCommGrpCat.{u})]
 
 /-- **Stacks 03P6 in degree zero, fppf against étale.**  `H^0_{fppf}(S, Gₐ) =
 H^0_{étale}(S, Gₐ)`: both are the additive group `Γ(S, 𝒪_S)` of global functions.  This is one
 leg of the remark's chain of equalities, in the degree in which it needs nothing from
 [Stacks, Tag 03P2]. -/
 @[stacks 03P6 "degree zero: fppf against étale"]
-noncomputable def additiveGroupSheafHZeroFppfEtaleAddEquiv :
-    Sheaf.H (BigFppfOver.additiveGroupSheaf S Bf hSf) 0 ≃+
-      Sheaf.H (BigEtaleOver.additiveGroupSheaf S Be hSe) 0 :=
-  (BigFppfOver.sheafHZeroAddEquiv S Bf hSf).trans
-    (BigEtaleOver.sheafHZeroAddEquiv S Be hSe).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.additiveGroupSheafHZeroFppfEtaleAddEquiv :
+    Sheaf.H (Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf S Bf hSf) 0 ≃+
+      Sheaf.H (Stacks.AlgebraicGeometry.BigEtaleOver.additiveGroupSheaf S Be hSe) 0 :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.sheafHZeroAddEquiv S Bf hSf).trans
+    (Stacks.AlgebraicGeometry.BigEtaleOver.sheafHZeroAddEquiv S Be hSe).symm
 
 /-- **Stacks 03P6 in degree zero, fppf against Zariski.**  `H^0_{fppf}(S, Gₐ) =
 H^0_{Zar}(S, Gₐ)`: both are the additive group `Γ(S, 𝒪_S)` of global functions.  Together with
 `AlgebraicGeometry.additiveGroupSheafHZeroFppfEtaleAddEquiv` this is the remark's whole chain
 of equalities in degree zero, the rightmost term `H^0(S, 𝒪_S)` being `Γ(S, 𝒪_S)` as well. -/
 @[stacks 03P6 "degree zero: fppf against Zariski"]
-noncomputable def additiveGroupSheafHZeroFppfZariskiAddEquiv :
-    Sheaf.H (BigFppfOver.additiveGroupSheaf S Bf hSf) 0 ≃+
-      Sheaf.H (BigZariskiOver.additiveGroupSheaf S Bz hSz) 0 :=
-  (BigFppfOver.sheafHZeroAddEquiv S Bf hSf).trans
-    (BigZariskiOver.sheafHZeroAddEquiv S Bz hSz).symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.additiveGroupSheafHZeroFppfZariskiAddEquiv :
+    Sheaf.H (Stacks.AlgebraicGeometry.BigFppfOver.additiveGroupSheaf S Bf hSf) 0 ≃+
+      Sheaf.H (Stacks.AlgebraicGeometry.BigZariskiOver.additiveGroupSheaf S Bz hSz) 0 :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.sheafHZeroAddEquiv S Bf hSf).trans
+    (Stacks.AlgebraicGeometry.BigZariskiOver.sheafHZeroAddEquiv S Bz hSz).symm
 
 end Chain
 

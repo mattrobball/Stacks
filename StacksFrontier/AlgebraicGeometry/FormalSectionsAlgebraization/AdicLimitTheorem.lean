@@ -77,14 +77,14 @@ include hIa in
 `Stacks.Algebraization.adicLimit_allDegrees`, from its hypotheses and the essential-constancy
 assertion of Theorem 0EIE for every bootstrap situation. -/
 theorem adicLimit_of_essentiallyConstant
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] (s : ℕ)
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] (s : ℕ)
     (hcomplete : IsAdicComplete I A)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hdepth : SourceSheafDepthHypothesis A I a F s)
     (h3 : SourceSerreOrDimensionHypothesis A I a F s)
     (hEC : ∀ (S : BootstrapSituation.{u, u, u}) (i : ℤ), i ≤ S.s →
       ∃ (j : ℕᵒᵖ) (σ : (Bootstrap.tower.{u, u} S i).obj j ⟶ (Bootstrap.cone.{u, u} S i).pt),
-        EssentiallyConstantPro.IsEssentiallyConstantWith
+        CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
           (Bootstrap.tower.{u, u} S i) (Bootstrap.cone.{u, u} S i) j σ) :
     (∀ i : ℕ, i < s →
       IsIso (limit.lift (quotientSystemNearVanishing A I a F ⋙ complementOpenCohomology A a ⊤ i)
@@ -150,7 +150,7 @@ induced by the quotient maps `F → F/IⁿF`; the second is the descent of
 `V` followed by the inverse of the restriction isomorphism `H^s(U, F/IⁿF) ≅ H^s(V, F/IⁿF)`. -/
 @[stacks 0EG4]
 theorem adicLimit_allDegrees
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] (s : ℕ)
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] (s : ℕ)
     (hcomplete : IsAdicComplete I A)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hdepth : SourceSheafDepthHypothesis A I a F s)

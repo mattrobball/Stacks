@@ -53,28 +53,30 @@ ring of fractions, hence its image a unit.
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- The ratio `s / s_ξ` of a meromorphic section of an invertible `𝒪_X`-module against the
 generator of `ℒ` at the generic point of a prime divisor, as an element of `Q(𝒪^h_{X, ξ})`: the
@@ -327,3 +329,4 @@ theorem PrimeDivisor.exists_orderOfVanishingSection_canonicalLocalRatio_eq_lengt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

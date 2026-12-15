@@ -27,15 +27,17 @@ source gives them in.
 * [Stacks Project, Tag 03KO](https://stacks.math.columbia.edu/tag/03KO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03KO.** Let `Z` be an algebraic space over the scheme `S` and let `f : X ⟶ Y` be
 a morphism of algebraic spaces over `Z`.  For the graph `i : X ⟶ X ×[Z] Y` of `f`:
@@ -73,3 +75,4 @@ theorem separationProperties_graph {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

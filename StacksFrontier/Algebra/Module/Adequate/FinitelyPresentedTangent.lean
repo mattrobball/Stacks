@@ -39,6 +39,7 @@ presented `B`-module `N`, the tangent module `TF(B, N)` is canonically isomorphi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AdequateFunctor
@@ -816,3 +817,4 @@ noncomputable def tangentTensorEquiv
   exact ⟨LinearEquiv.ofBijective α hα, fun _ _ => rfl⟩
 
 end AdequateFunctor
+end Stacks

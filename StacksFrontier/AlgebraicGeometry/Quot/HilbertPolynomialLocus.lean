@@ -56,13 +56,15 @@ bounded on `T`.
 * [Stacks Project, Tag 0DN4](https://stacks.math.columbia.edu/tag/0DN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -118,11 +120,12 @@ theorem existsUnique_mem_hilbertPolynomialLocus (A : CoherentObject D) (t : A.te
 
 end AlgebraicGeometry.Space.CoherentObject
 
-open Topology
+open _root_.Topology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -167,3 +170,4 @@ theorem CoherentSituation.isOpenAndClosedCondition_hasHilbertPolynomial_of_isLoc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

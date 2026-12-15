@@ -26,6 +26,7 @@ which is additive in each variable.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 open scoped TensorProduct
@@ -33,6 +34,7 @@ open scoped TensorProduct
 universe v u w z z₁ z₂
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type w} [CommRing R] [CommRing S] (φ : R →+* S)
   {M : Type z} [AddCommGroup M] [Module R M]
@@ -112,6 +114,7 @@ end Restrict
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C]
 
@@ -126,7 +129,7 @@ lemma map_id_apply (X : Cᵒᵖ) (x : M.obj X) : M.map (𝟙 X) x = x := by
 /-- Restricting a section along an identity morphism leaves it unchanged. -/
 @[simp]
 lemma restrictₛₗ_id_apply (X : Cᵒᵖ) (x : M.obj X) : M.restrictₛₗ (𝟙 X) x = x :=
-  M.map_id_apply X x
+  (Stacks.PresheafOfModules.map_id_apply M X x)
 
 /-- Restricting a section along `f ≫ g` is restricting it along `f` and then along `g`. -/
 @[simp]
@@ -147,8 +150,8 @@ lemma naturality_of_restrictₛₗ (app : ∀ X, M.obj X ⟶ N.obj X)
 
 /-- A morphism of presheaves of modules commutes with restriction of sections. -/
 lemma restrictₛₗ_naturality_apply (φ : M ⟶ N) {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : M.obj X) :
-    Hom.app φ Y (M.restrictₛₗ f x) = N.restrictₛₗ f (Hom.app φ X x) :=
-  naturality_apply φ f x
+    _root_.PresheafOfModules.Hom.app φ Y (M.restrictₛₗ f x) = N.restrictₛₗ f (_root_.PresheafOfModules.Hom.app φ X x) :=
+  _root_.PresheafOfModules.naturality_apply φ f x
 
 end MapApply
 
@@ -230,7 +233,7 @@ noncomputable def tensorMk
 lemma tensorMk_tmul
     (app : ∀ (X : Cᵒᵖ), F.obj X → G.obj X → P.obj X) (add_left) (smul_left) (add_right)
     (smul_right) (naturality) (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) :
-    Hom.app (tensorMk app add_left smul_left add_right smul_right naturality) X (x ⊗ₜ y) =
+    _root_.PresheafOfModules.Hom.app (tensorMk app add_left smul_left add_right smul_right naturality) X (x ⊗ₜ y) =
       app X x y :=
   ModuleCat.tensorLift_tmul _ _ _ _ _ _ _
 
@@ -238,8 +241,8 @@ lemma tensorMk_tmul
 sections are equal. -/
 lemma tensorObj_hom_ext {φ ψ : tensorObj F G ⟶ P}
     (h : ∀ (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X),
-      Hom.app φ X (x ⊗ₜ y) = Hom.app ψ X (x ⊗ₜ y)) : φ = ψ :=
-  hom_ext fun X ↦ ModuleCat.tensor_ext (h X)
+      _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) = _root_.PresheafOfModules.Hom.app ψ X (x ⊗ₜ y)) : φ = ψ :=
+  _root_.PresheafOfModules.hom_ext fun X ↦ ModuleCat.tensor_ext (h X)
 
 end TensorHom
 
@@ -251,7 +254,7 @@ variable {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- The objectwise tensor product of two morphisms of presheaves of modules. -/
 noncomputable def tensorHom (u : F ⟶ F') (v : G ⟶ G') : tensorObj F G ⟶ tensorObj F' G' :=
-  tensorMk (fun X x y ↦ Hom.app u X x ⊗ₜ Hom.app v X y)
+  tensorMk (fun X x y ↦ _root_.PresheafOfModules.Hom.app u X x ⊗ₜ _root_.PresheafOfModules.Hom.app v X y)
     (fun X x x' y ↦ by rw [map_add]; exact TensorProduct.add_tmul _ _ _)
     (fun X r x y ↦ by rw [map_smul]; exact TensorProduct.smul_tmul' _ _ _)
     (fun X x y y' ↦ by rw [map_add]; exact TensorProduct.tmul_add _ _ _)
@@ -263,7 +266,7 @@ noncomputable def tensorHom (u : F ⟶ F') (v : G ⟶ G') : tensorObj F G ⟶ te
 /-- On sections over `X`, the morphism `tensorHom u v` sends `x ⊗ₜ y` to `u x ⊗ₜ v y`. -/
 @[simp]
 lemma tensorHom_tmul (u : F ⟶ F') (v : G ⟶ G') (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) :
-    Hom.app (tensorHom u v) X (x ⊗ₜ y) = Hom.app u X x ⊗ₜ Hom.app v X y :=
+    _root_.PresheafOfModules.Hom.app (tensorHom u v) X (x ⊗ₜ y) = _root_.PresheafOfModules.Hom.app u X x ⊗ₜ _root_.PresheafOfModules.Hom.app v X y :=
   tensorMk_tmul _ _ _ _ _ _ _ _ _
 
 /-- The tensor product of two identity morphisms is the identity. -/
@@ -285,9 +288,9 @@ lemma tensorHom_comp
     tensorHom leftHom rightHom ≫ tensorHom leftHom' rightHom' =
       tensorHom (leftHom ≫ leftHom') (rightHom ≫ rightHom') := by
   refine tensorObj_hom_ext fun sectionObj leftSection rightSection ↦ ?_
-  change Hom.app (tensorHom leftHom' rightHom') sectionObj
-      (Hom.app (tensorHom leftHom rightHom) sectionObj (leftSection ⊗ₜ rightSection)) =
-    Hom.app (tensorHom (leftHom ≫ leftHom') (rightHom ≫ rightHom')) sectionObj
+  change _root_.PresheafOfModules.Hom.app (tensorHom leftHom' rightHom') sectionObj
+      (_root_.PresheafOfModules.Hom.app (tensorHom leftHom rightHom) sectionObj (leftSection ⊗ₜ rightSection)) =
+    _root_.PresheafOfModules.Hom.app (tensorHom (leftHom ≫ leftHom') (rightHom ≫ rightHom')) sectionObj
       (leftSection ⊗ₜ rightSection)
   rw [tensorHom_tmul, tensorHom_tmul, tensorHom_tmul]
   rfl
@@ -295,14 +298,14 @@ lemma tensorHom_comp
 /-- Sections of a sum of morphisms of presheaves of modules are sums of sections. -/
 private lemma app_add_apply {R : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{z} R}
     (u u' : M ⟶ N) (X : Cᵒᵖ) (x : M.obj X) :
-    Hom.app (u + u') X x = Hom.app u X x + Hom.app u' X x := by
-  rw [add_app]
+    _root_.PresheafOfModules.Hom.app (u + u') X x = _root_.PresheafOfModules.Hom.app u X x + _root_.PresheafOfModules.Hom.app u' X x := by
+  rw [_root_.PresheafOfModules.add_app]
   rfl
 
 /-- The zero morphism of presheaves of modules sends every section to zero. -/
 private lemma app_zero_apply {R : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{z} R}
-    (X : Cᵒᵖ) (x : M.obj X) : Hom.app (0 : M ⟶ N) X x = 0 := by
-  rw [zero_app]
+    (X : Cᵒᵖ) (x : M.obj X) : _root_.PresheafOfModules.Hom.app (0 : M ⟶ N) X x = 0 := by
+  rw [_root_.PresheafOfModules.zero_app]
   rfl
 
 /-- The objectwise tensor product of morphisms is additive in the first factor. -/
@@ -401,3 +404,4 @@ instance tensorBifunctor_additive : (tensorBifunctor.{v, u, w, z, z₁} O).Addit
 end TensorFunctor
 
 end PresheafOfModules
+end Stacks

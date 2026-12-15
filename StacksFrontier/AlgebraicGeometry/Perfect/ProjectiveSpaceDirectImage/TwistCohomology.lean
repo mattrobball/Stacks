@@ -54,13 +54,15 @@ raised priority because the import closure carries the locally small instances.
 * [Stacks Project, Tag 08D4](https://stacks.math.columbia.edu/tag/08D4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpaceDirectImage
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -69,18 +71,18 @@ open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 variable {A : Type u} [CommRing A] (n : ℕ)
 
 /-- The structure morphism `ℙⁿ_A ⟶ Spec A`. -/
-abbrev proj : projectiveSpaceOver n (Spec (.of A)) ⟶ Spec (.of A) :=
-  projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)
+abbrev proj : projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+  projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)
 
 /-- **Cohomology of a quasi-coherent module on `ℙⁿ_A` vanishes above `n`**, for the `A`-linear
 global sections. -/
-theorem isZero_rightDerived_globalSectionsOver (F : (projectiveSpaceOver n (Spec (.of A))).Modules)
+theorem isZero_rightDerived_globalSectionsOver (F : (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
     [F.IsQuasicoherent] (p : ℕ) (hp : n < p) :
     IsZero (((globalSectionsOver (proj (A := A) n)).rightDerived p).obj F) := by
   have h : IsZero (((globalSectionsOver (proj (A := A) n) ⋙
       forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).rightDerived p).obj F) :=
     Stacks.Cohomology.AffineCover.isZero_cohomology_of_finite_affine_cover
-      (projectiveSpaceOver n (Spec (.of A))) (AlgebraicGeometry.ProjectiveSpace.standardOpen n _)
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))) (AlgebraicGeometry.ProjectiveSpace.standardOpen n _)
       (AlgebraicGeometry.ProjectiveSpace.isAffineOpen_standardOpen n _)
       (AlgebraicGeometry.ProjectiveSpace.iSup_standardOpen_eq_top n _) F p (by omega)
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
@@ -95,12 +97,12 @@ cohomology sheaves of `E` are quasi-coherent and vanish in degrees above `b`, th
 vanishes in degrees above `b + n`. This is [Stacks, Tag 08D4] part (3) with the vanishing of
 [Stacks, Tag 01XI] for the `n + 1` standard affine opens. -/
 theorem isLE_derivedGlobalSectionsOver_obj
-    (E : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules) (b : ℤ) (hE : E.IsLE b)
+    (E : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (b : ℤ) (hE : E.IsLE b)
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (projectiveSpaceOver n (Spec (.of A))).Modules i).obj E).IsQuasicoherent) :
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules i).obj E).IsQuasicoherent) :
     ((derivedGlobalSectionsOver (proj (A := A) n)).obj E).IsLE (b + n) := by
   have key := AlgebraicGeometry.isLE_rightDerivedFunctor_obj_of_isZero_rightDerivedPlus
-    (projectiveSpaceOver n (Spec (.of A))) (AlgebraicGeometry.secsOver (proj (A := A) n))
+    (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))) (AlgebraicGeometry.secsOver (proj (A := A) n))
     (AlgebraicGeometry.derSecs (proj (A := A) n)) (AlgebraicGeometry.derSecsUnit (proj (A := A) n))
     (n + 1)
     (fun M hM p hp => by
@@ -118,11 +120,11 @@ open Stacks.ProjectiveSpace.Cohomology (twistCohomology twistCohomologyMonomial 
 
 /-- **`H^q(RΓ_A(F[0]))` is the `q`-th right derived functor of `A`-linear global sections.** -/
 theorem nonempty_homology_derivedGlobalSectionsOver_single_iso
-    (F : (projectiveSpaceOver n (Spec (.of A))).Modules) (q : ℤ) :
+    (F : (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules) (q : ℤ) :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
           ((DerivedCategory.singleFunctor _ 0).obj F)) ≅
-      ((AlgebraicGeometry.secsOver (proj (A := A) n)).rightDerivedPlus q).obj F) := by
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.secsOver (proj (A := A) n)) q)).obj F) := by
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
     (AlgebraicGeometry.secsOver (proj (A := A) n)) (AlgebraicGeometry.derSecs (proj (A := A) n))
     (AlgebraicGeometry.derSecsUnit (proj (A := A) n))
@@ -139,23 +141,23 @@ theorem nonempty_homology_derivedGlobalSectionsOver_single_iso
 theorem nonempty_homology_derivedGlobalSectionsOver_twist_iso (e : ℤ) (q : ℕ) :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e))) ≅
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e))) ≅
       (ModuleCat.restrictScalars
-        (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
-        (twistCohomology Γ(Spec (.of A), ⊤) n e q)) := by
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
+        (twistCohomology Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e q)) := by
   obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_single_iso (A := A) n
-    (twistOver n (Spec (.of A)) e) q
+    (twistOver n (AlgebraicGeometry.Spec (.of A)) e) q
   refine ⟨e₁ ≪≫ ((Stacks.DerivedIndexing.rightDerivedIso
       (AlgebraicGeometry.secsOver (proj (A := A) n)) q).app _).symm ≪≫
-    ((moduleGlobalSections (projectiveSpaceOver n (Spec (.of A)))).rightDerivedCompIso
-      (ModuleCat.restrictScalars (((Scheme.ΓSpecIso (.of A)).inv ≫
-        (proj (A := A) n).appTop).hom)) q).app _ ≪≫
-    ModuleCat.restrictScalarsComp'App ((Scheme.ΓSpecIso (.of A)).inv.hom)
+    ((CategoryTheory.Functor.rightDerivedCompIso (moduleGlobalSections (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))))
+      (ModuleCat.restrictScalars (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+        (proj (A := A) n).appTop).hom)) q)).app _ ≪≫
+    ModuleCat.restrictScalarsComp'App ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)
       ((proj (A := A) n).appTop.hom) _ rfl _ ≪≫
     (ModuleCat.restrictScalars
-        (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).mapIso
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).mapIso
       (Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.twistCohomologyIsoRestrictScalars
-        n (Spec (.of A)) e q).symm⟩
+        n (AlgebraicGeometry.Spec (.of A)) e q).symm⟩
 
 /-- **`H^q(ℙⁿ_R, 𝒪(e))` is a finite free `R`-module**, in every degree. -/
 @[ega "III 2.1.14" "more general"]
@@ -180,22 +182,22 @@ theorem finite_free_twistCohomology (R : Type u) [CommRing R] (e : ℤ) (q : ℕ
 theorem finite_free_homology_derivedGlobalSectionsOver_twist (e q : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e)))) ∧
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e)))) ∧
       Module.Free A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e)))) := by
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e)))) := by
   rcases lt_or_ge q 0 with hq | hq
   · obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_single_iso (A := A) n
-      (twistOver n (Spec (.of A)) e) q
+      (twistOver n (AlgebraicGeometry.Spec (.of A)) e) q
     have := ModuleCat.isZero_iff_subsingleton.mp
       ((Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ q hq _).of_iso e₁)
     exact ⟨Module.Finite.of_finite, Module.Free.of_subsingleton A _⟩
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hq
     obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_twist_iso (A := A) n e k
-    obtain ⟨h1, h2⟩ := finite_free_twistCohomology n Γ(Spec (.of A), ⊤) e k
+    obtain ⟨h1, h2⟩ := finite_free_twistCohomology n Γ(AlgebraicGeometry.Spec (.of A), ⊤) e k
     obtain ⟨h3, h4⟩ := StacksDraft.PseudoCoherence.restrictScalars_finiteFree
-      (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
-      (twistCohomology Γ(Spec (.of A), ⊤) n e k)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+      (twistCohomology Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e k)
     exact ⟨Module.Finite.equiv e₁.symm.toLinearEquiv, Module.Free.of_equiv e₁.symm.toLinearEquiv⟩
 
 /-- `H^q(RΓ_A(𝒪(e)[0]))` vanishes outside the degrees `0` and `n` of [Stacks, Tag 01XT]:
@@ -204,19 +206,19 @@ theorem isZero_homology_derivedGlobalSectionsOver_twist_of_ne (e q : ℤ)
     (hq : ¬ ((q = 0 ∧ 0 ≤ e) ∨ (q = n ∧ e < 0))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e)))) := by
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e)))) := by
   rcases lt_or_ge q 0 with hq' | hq'
   · obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_single_iso (A := A) n
-      (twistOver n (Spec (.of A)) e) q
+      (twistOver n (AlgebraicGeometry.Spec (.of A)) e) q
     exact (Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ q hq' _).of_iso e₁
   · obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hq'
     obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_twist_iso (A := A) n e k
     have := ModuleCat.isZero_iff_subsingleton.mp
-      ((twistCohomologyMonomial Γ(Spec (.of A), ⊤) n e).vanishing k (by
+      ((twistCohomologyMonomial Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e).vanishing k (by
         rintro (⟨rfl, h⟩ | ⟨rfl, h⟩) <;> simp_all))
     have : Subsingleton ((ModuleCat.restrictScalars
-        (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
-        (twistCohomology Γ(Spec (.of A), ⊤) n e k)) := this
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
+        (twistCohomology Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e k)) := this
     exact (ModuleCat.isZero_of_subsingleton _).of_iso e₁
 
 /-- **An object of `D(A)` with cohomology concentrated in one degree, where it is finite free,
@@ -251,7 +253,7 @@ theorem isPseudoCoherent_of_homology_concentrated (K : DerivedCategory (ModuleCa
 theorem isPseudoCoherent_derivedGlobalSectionsOver_twist (e : ℤ) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
       ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e))) := by
+        ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e))) := by
   obtain ⟨q₀, hq₀⟩ : ∃ q₀ : ℤ, ∀ q, q ≠ q₀ → ¬ ((q = 0 ∧ 0 ≤ e) ∨ (q = n ∧ e < 0)) := by
     rcases le_or_gt 0 e with he | he
     · exact ⟨0, fun q hq h => by rcases h with ⟨h, -⟩ | ⟨-, h⟩ <;> omega⟩
@@ -268,11 +270,11 @@ theorem isZero_homology_derivedGlobalSectionsOver_twist (e : ℤ) (he : -(n : �
     (hq : q ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((derivedGlobalSectionsOver (proj (A := A) n)).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) e)))) := by
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) e)))) := by
   by_cases hqn : q = n ∧ e < 0
   · obtain ⟨rfl, hneg⟩ := hqn
     obtain ⟨e₁⟩ := nonempty_homology_derivedGlobalSectionsOver_twist_iso (A := A) n e n
-    have : Subsingleton (negativeTwistPart Γ(Spec (.of A), ⊤) n e) := by
+    have : Subsingleton (negativeTwistPart Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e) := by
       refine ⟨fun x y => Subtype.ext ?_⟩
       have hx := x.property
       have hy := y.property
@@ -281,13 +283,14 @@ theorem isZero_homology_derivedGlobalSectionsOver_twist (e : ℤ) (he : -(n : �
         Finsupp.supported_empty, Submodule.mem_bot] at hx hy
       rw [hx, hy]
     have : Subsingleton ((ModuleCat.restrictScalars
-        (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
-        (twistCohomology Γ(Spec (.of A), ⊤) n e n)) :=
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv.toRingHom).obj
+        (twistCohomology Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e n)) :=
       Equiv.subsingleton
-        ((twistCohomologyMonomial Γ(Spec (.of A), ⊤) n e).degreeTop hneg).toLinearEquiv.toEquiv
+        ((twistCohomologyMonomial Γ(AlgebraicGeometry.Spec (.of A), ⊤) n e).degreeTop hneg).toLinearEquiv.toEquiv
     exact (ModuleCat.isZero_of_subsingleton _).of_iso e₁
   · exact isZero_homology_derivedGlobalSectionsOver_twist_of_ne (A := A) n e q (by tauto)
 
 end AlgebraicGeometry.ProjectiveSpaceDirectImage
 
 end
+end Stacks

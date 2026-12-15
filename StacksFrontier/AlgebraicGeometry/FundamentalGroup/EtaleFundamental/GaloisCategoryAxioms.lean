@@ -121,36 +121,38 @@ functor preserving colimits — which is what keeps that proof clear of the miss
 * [Stacks Project, Tag 0BN8](https://stacks.math.columbia.edu/tag/0BN8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 universe u
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Taking the relative spectrum sends a finite étale `K`-algebra to a finite étale cover of
 `Spec K`, contravariantly. -/
 noncomputable def finiteEtaleSpecPoint (K : Type u) [CommRing K] :
-    (CommAlgCat.FiniteEtale.{u} K)ᵒᵖ ⥤ FiniteEtaleOver (Spec (.of K)) where
+    (CommAlgCat.FiniteEtale.{u} K)ᵒᵖ ⥤ FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) where
   obj B := MorphismProperty.Over.mk ⊤
-    (Spec.map (CommRingCat.ofHom (algebraMap K B.unop.obj)))
-      ⟨(IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr inferInstance),
-        (HasRingHomProperty.Spec_iff (P := @Etale)).mpr
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K B.unop.obj)))
+      ⟨(AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (RingHom.finite_algebraMap.mpr inferInstance),
+        (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr
           (RingHom.etale_algebraMap.mpr inferInstance)⟩
   map {B C} f := MorphismProperty.Over.homMk
-      (Spec.map (CommRingCat.ofHom f.unop.hom.hom)) <| by
-    change Spec.map (CommRingCat.ofHom f.unop.hom.hom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K C.unop.obj)) =
-      Spec.map (CommRingCat.ofHom (algebraMap K B.unop.obj))
-    rw [← Spec.map_comp]
-    exact Spec.map_inj.mpr (by ext r; exact f.unop.hom.hom.commutes r)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.unop.hom.hom)) <| by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.unop.hom.hom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K C.unop.obj)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K B.unop.obj))
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    exact AlgebraicGeometry.Spec.map_inj.mpr (by ext r; exact f.unop.hom.hom.commutes r)
   map_id B := by
     apply MorphismProperty.Over.Hom.ext
-    change Spec.map (CommRingCat.ofHom _) = 𝟙 _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom _) = 𝟙 _
     simp
   map_comp f g := by
     apply MorphismProperty.Over.Hom.ext
-    change Spec.map (CommRingCat.ofHom _) = Spec.map (CommRingCat.ofHom _) ≫
-      Spec.map (CommRingCat.ofHom _)
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom _) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom _) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom _)
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
 
 private lemma finiteEtaleSpecPoint_faithful (K : Type u) [CommRing K] :
@@ -160,56 +162,56 @@ private lemma finiteEtaleSpecPoint_faithful (K : Type u) [CommRing K] :
     apply ObjectProperty.hom_ext
     apply CommAlgCat.hom_ext
     have hh := congrArg (fun k => k.left) h
-    change Spec.map (CommRingCat.ofHom f.unop.hom.hom.toRingHom) =
-      Spec.map (CommRingCat.ofHom g.unop.hom.hom.toRingHom) at hh
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.unop.hom.hom.toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g.unop.hom.hom.toRingHom) at hh
     apply AlgHom.toRingHom_injective
-    exact congrArg CommRingCat.Hom.hom (Spec.map_inj.mp hh)
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_inj.mp hh)
 
 private lemma finiteEtaleSpecPoint_full (K : Type u) [CommRing K] :
     (finiteEtaleSpecPoint K).Full where
   map_surjective {X Y} f := by
     dsimp [finiteEtaleSpecPoint] at f
-    let g : Y.unop.obj →+* X.unop.obj := (Spec.preimage f.left).hom
+    let g : Y.unop.obj →+* X.unop.obj := (AlgebraicGeometry.Spec.preimage f.left).hom
     have hg : g.comp (algebraMap K Y.unop.obj) = algebraMap K X.unop.obj := by
       have hw : CommRingCat.ofHom (algebraMap K Y.unop.obj) ≫ CommRingCat.ofHom g =
           CommRingCat.ofHom (algebraMap K X.unop.obj) := by
-        apply Spec.map_inj.mp
-        rw [Spec.map_comp]
-        exact (congrArg (· ≫ Spec.map (CommRingCat.ofHom (algebraMap K Y.unop.obj)))
-          (Spec.map_preimage f.left)).trans (MorphismProperty.Over.w f)
+        apply AlgebraicGeometry.Spec.map_inj.mp
+        rw [AlgebraicGeometry.Spec.map_comp]
+        exact (congrArg (· ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Y.unop.obj)))
+          (AlgebraicGeometry.Spec.map_preimage f.left)).trans (MorphismProperty.Over.w f)
       exact congrArg CommRingCat.Hom.hom hw
     let ga : Y.unop.obj →ₐ[K] X.unop.obj := { g with commutes' := RingHom.congr_fun hg }
     exact ⟨(ObjectProperty.homMk (CommAlgCat.ofHom ga)).op,
-      MorphismProperty.Over.Hom.ext (Spec.map_preimage f.left)⟩
+      MorphismProperty.Over.Hom.ext (AlgebraicGeometry.Spec.map_preimage f.left)⟩
 
 private lemma finiteEtaleSpecPoint_essSurj (K : Type u) [CommRing K] :
     (finiteEtaleSpecPoint K).EssSurj := by
   refine ⟨fun X => ?_⟩
-  let : IsFinite X.hom := X.prop.1
-  let : Etale X.hom := X.prop.2
-  let : IsAffineHom X.hom := inferInstance
-  let : IsAffine ((Functor.fromPUnit (Spec (CommRingCat.of K))).obj X.right) := by
-    change IsAffine (Spec (CommRingCat.of K))
+  let : AlgebraicGeometry.IsFinite X.hom := X.prop.1
+  let : AlgebraicGeometry.Etale X.hom := X.prop.2
+  let : AlgebraicGeometry.IsAffineHom X.hom := inferInstance
+  let : AlgebraicGeometry.IsAffine ((Functor.fromPUnit (AlgebraicGeometry.Spec (CommRingCat.of K))).obj X.right) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of K))
     infer_instance
-  let : IsAffine X.left := isAffine_of_isAffineHom X.hom
+  let : AlgebraicGeometry.IsAffine X.left := AlgebraicGeometry.isAffine_of_isAffineHom X.hom
   let φ : CommRingCat.of K ⟶ CommRingCat.of Γ(X.left, ⊤) :=
-    Spec.preimage (X.left.isoSpec.inv ≫ X.hom)
+    AlgebraicGeometry.Spec.preimage (X.left.isoSpec.inv ≫ X.hom)
   let : Algebra K Γ(X.left, ⊤) := φ.hom.toAlgebra
   have hfin : Module.Finite K Γ(X.left, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (IsFinite.SpecMap_iff φ).mp (by rw [Spec.map_preimage]; infer_instance)
+    exact (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp (by rw [AlgebraicGeometry.Spec.map_preimage]; infer_instance)
   have heta : Algebra.Etale K Γ(X.left, ⊤) := by
     rw [← RingHom.etale_algebraMap]
-    exact (HasRingHomProperty.Spec_iff (P := @Etale)).mp
-      (by rw [Spec.map_preimage]; infer_instance)
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mp
+      (by rw [AlgebraicGeometry.Spec.map_preimage]; infer_instance)
   let := hfin
   let := heta
   let B := CommAlgCat.FiniteEtale.of K Γ(X.left, ⊤)
   refine ⟨Opposite.op B, ⟨MorphismProperty.Over.isoMk X.left.isoSpec.symm ?_⟩⟩
   change X.left.isoSpec.inv ≫ X.hom =
-    Spec.map (CommRingCat.ofHom (algebraMap K Γ(X.left, ⊤)))
-  change X.left.isoSpec.inv ≫ X.hom = Spec.map φ
-  rw [Spec.map_preimage]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Γ(X.left, ⊤)))
+  change X.left.isoSpec.inv ≫ X.hom = AlgebraicGeometry.Spec.map φ
+  rw [AlgebraicGeometry.Spec.map_preimage]
 
 /-- The relative spectrum functor from finite étale `K`-algebras (opposite category) to finite
 étale covers of `Spec K` is an equivalence. -/
@@ -221,7 +223,7 @@ lemma finiteEtaleSpecPoint_isEquivalence (K : Type u) [CommRing K] :
   exact Functor.IsEquivalence.mk
 
 
-private noncomputable def fiberIsoCoyoneda {X : Scheme.{u}} (x : GeometricPoint X) :
+private noncomputable def fiberIsoCoyoneda {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) :
     finiteEtaleFiberFunctor x ≅
       finiteEtaleOverForgetOver X ⋙ coyoneda.obj (Opposite.op (Over.mk x.hom)) :=
   NatIso.ofComponents (fun Y =>
@@ -233,12 +235,12 @@ private noncomputable def fiberIsoCoyoneda {X : Scheme.{u}} (x : GeometricPoint 
     ext p
     rfl)
 
-private lemma fiber_preservesFiniteLimits {X : Scheme.{u}} (x : GeometricPoint X) :
+private lemma fiber_preservesFiniteLimits {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) :
     PreservesFiniteLimits (finiteEtaleFiberFunctor x) :=
   preservesFiniteLimits_of_natIso (fiberIsoCoyoneda x).symm
 
 private lemma finite_hom_over_point (K : Type u) [Field K] [IsSepClosed K]
-    (Y Z : FiniteEtaleOver (Spec (.of K))) : Finite (Y ⟶ Z) := by
+    (Y Z : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) : Finite (Y ⟶ Z) := by
   let hfin (A B : (CommAlgCat.FiniteEtale.{u} K)ᵒᵖ) : Finite (A ⟶ B) := by
     let : (CommAlgCat.FiniteEtale.finiteSpec.{u} K).Faithful :=
       (CommAlgCat.FiniteEtale.equivOfIsSepClosed K).isEquivalence_functor.faithful
@@ -258,19 +260,19 @@ spectrum equivalence `FÉt_{Spec K} ≌ (finite étale K-algebras)ᵒᵖ` with M
 closed field is separably closed. The scheme-level category `FÉt_{Spec k}` is
 `FiniteEtaleOver (Spec k)`."]
 noncomputable def finiteEtaleOverSpecEquivOfIsSepClosed (K : Type u) [Field K] [IsSepClosed K] :
-    FiniteEtaleOver (Spec (.of K)) ≌ FintypeCat.{u} :=
+    FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) ≌ FintypeCat.{u} :=
   letI : (finiteEtaleSpecPoint K).IsEquivalence := finiteEtaleSpecPoint_isEquivalence K
   (finiteEtaleSpecPoint K).asEquivalence.symm.trans
     (CommAlgCat.FiniteEtale.equivOfIsSepClosed K)
 
-private def finiteEtalePointId (K : Type u) [Field K] : FiniteEtaleOver (Spec (.of K)) :=
-  MorphismProperty.Over.mk ⊤ (𝟙 (Spec (.of K))) (by constructor <;> infer_instance)
+private def finiteEtalePointId (K : Type u) [Field K] : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) :=
+  MorphismProperty.Over.mk ⊤ (𝟙 (AlgebraicGeometry.Spec (.of K))) (by constructor <;> infer_instance)
 
 private def finiteEtalePointId_terminal (K : Type u) [Field K] :
     IsTerminal (finiteEtalePointId K) := by
-  let : (finiteEtale : MorphismProperty Scheme.{u}).ContainsIdentities :=
+  let : (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}).ContainsIdentities :=
     ⟨fun _ => by constructor <;> infer_instance⟩
-  exact MorphismProperty.Over.mkIdTerminal finiteEtale (Spec (.of K))
+  exact MorphismProperty.Over.mkIdTerminal finiteEtale (AlgebraicGeometry.Spec (.of K))
 
 private def coyonedaFiniteTerminalIso (T : FintypeCat.{u}) [Unique T] :
     coyoneda.obj (Opposite.op T) ≅ FintypeCat.incl :=
@@ -309,7 +311,7 @@ private lemma pointCoyoneda_preservesFiniteColimits (K : Type u) [Field K] [IsSe
   exact preservesFiniteColimits_of_natIso (pointCoyonedaIso K).symm
 
 
-private def fiberPointHomEquiv {X : Scheme.{u}} (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
+private def fiberPointHomEquiv {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
     finiteEtaleFiber x Y ≃
       (finiteEtalePointId x.residueField ⟶ (finiteEtaleBaseChange x.hom).obj Y) where
   toFun p := MorphismProperty.Over.homMk
@@ -335,7 +337,7 @@ private def fiberPointHomEquiv {X : Scheme.{u}} (x : GeometricPoint X) (Y : Fini
         f.left ≫ pullback.snd Y.hom x.hom
       exact (pullback.lift_snd _ _ _).trans hf.symm
 
-private def fiberIsoPointCoyoneda {X : Scheme.{u}} (x : GeometricPoint X) :
+private def fiberIsoPointCoyoneda {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) :
     finiteEtaleFiberFunctor x ≅
       finiteEtaleBaseChange x.hom ⋙
         coyoneda.obj (Opposite.op (finiteEtalePointId x.residueField)) :=
@@ -370,14 +372,14 @@ private def fiberIsoPointCoyoneda {X : Scheme.{u}} (x : GeometricPoint X) :
     · change c ≫ pullback.snd Z.hom x.hom = (a ≫ b) ≫ pullback.snd Z.hom x.hom
       exact hc₂.trans ((Category.assoc a b _).trans ((congrArg (a ≫ ·) hb₂).trans ha₂)).symm)
 
-private lemma fiber_finite {X : Scheme.{u}} (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
+private lemma fiber_finite {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
     Finite ((finiteEtaleFiberFunctor x).obj Y) := by
   let : Finite (finiteEtalePointId x.residueField ⟶ (finiteEtaleBaseChange x.hom).obj Y) :=
     finite_hom_over_point x.residueField (finiteEtalePointId x.residueField)
       ((finiteEtaleBaseChange x.hom).obj Y)
   exact Finite.of_equiv _ (fiberPointHomEquiv x Y).symm
 
-private lemma baseChange_isIso_of_fiber_isIso {X : Scheme.{u}} (x : GeometricPoint X)
+private lemma baseChange_isIso_of_fiber_isIso {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X)
     {A B : FiniteEtaleOver X} (f : A ⟶ B)
     [IsIso ((finiteEtaleFiberFunctor x).map f)] :
     IsIso ((finiteEtaleBaseChange x.hom).map f) := by
@@ -397,7 +399,7 @@ private lemma baseChange_isIso_of_fiber_isIso {X : Scheme.{u}} (x : GeometricPoi
   exact isIso_of_reflects_iso _
     (coyoneda.obj (Opposite.op (finiteEtalePointId x.residueField)))
 
-private lemma baseChange_left_isPullback {X : Scheme.{u}} (x : GeometricPoint X)
+private lemma baseChange_left_isPullback {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X)
     {A B : FiniteEtaleOver X} (f : A ⟶ B) :
     IsPullback ((finiteEtaleBaseChange x.hom).map f).left
       (pullback.fst A.hom x.hom) (pullback.fst B.hom x.hom) f.left := by
@@ -415,21 +417,21 @@ private lemma baseChange_left_isPullback {X : Scheme.{u}} (x : GeometricPoint X)
   exact houter.of_right hfst (IsPullback.of_hasPullback B.hom x.hom).flip
 
 /-- A morphism of finite étale covers of `X` is finite and étale. -/
-private lemma finite_etale_left {X : Scheme.{u}} {A B : FiniteEtaleOver X} (f : A ⟶ B) :
-    IsFinite f.left ∧ Etale f.left := by
-  have : IsFinite B.hom := B.prop.1
-  have : Etale B.hom := B.prop.2
-  have hfin : IsFinite (f.left ≫ B.hom) := by
+private lemma finite_etale_left {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X} (f : A ⟶ B) :
+    AlgebraicGeometry.IsFinite f.left ∧ AlgebraicGeometry.Etale f.left := by
+  have : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have : AlgebraicGeometry.Etale B.hom := B.prop.2
+  have hfin : AlgebraicGeometry.IsFinite (f.left ≫ B.hom) := by
     rw [MorphismProperty.Over.w f]
     exact A.prop.1
-  have het : Etale (f.left ≫ B.hom) := by
+  have het : AlgebraicGeometry.Etale (f.left ≫ B.hom) := by
     rw [MorphismProperty.Over.w f]
     exact A.prop.2
-  exact ⟨IsFinite.of_comp f.left B.hom, Etale.of_comp f.left B.hom⟩
+  exact ⟨AlgebraicGeometry.IsFinite.of_comp f.left B.hom, AlgebraicGeometry.Etale.of_comp f.left B.hom⟩
 
 /-- A morphism of finite étale covers whose underlying morphism of schemes is an isomorphism is an
 isomorphism. -/
-private lemma isIso_of_isIso_left {X : Scheme.{u}} {A B : FiniteEtaleOver X} (f : A ⟶ B)
+private lemma isIso_of_isIso_left {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X} (f : A ⟶ B)
     [IsIso f.left] : IsIso f := by
   let e : A ≅ B := MorphismProperty.Over.isoMk (asIso f.left) (MorphismProperty.Over.w f)
   have he : e.hom = f := MorphismProperty.Over.Hom.ext rfl
@@ -437,41 +439,41 @@ private lemma isIso_of_isIso_left {X : Scheme.{u}} {A B : FiniteEtaleOver X} (f 
   infer_instance
 
 /-- A finite étale cover of a connected scheme has finitely many connected components. -/
-private lemma finite_connectedComponents_left {X : Scheme.{u}} [ConnectedSpace X]
+private lemma finite_connectedComponents_left {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     (x : GeometricPoint X) (Y : FiniteEtaleOver X) : Finite (ConnectedComponents Y.left) := by
-  have hYfin : IsFinite Y.hom := Y.prop.1
-  have hYet : Etale Y.hom := Y.prop.2
+  have hYfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have hYet : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have : ConnectedSpace ((Functor.fromPUnit X).obj Y.right) := by
     change ConnectedSpace X
     infer_instance
   exact Y.hom.isOpenMap.finite_connectedComponents_of_finite_preimage_singleton_of_connectedSpace
     Y.hom.isClosedMap (Y.hom.finite_preimage_singleton (x.hom default))
 
-private lemma mono_finiteEtale_isOpenImmersion {X : Scheme.{u}}
-    {A B : FiniteEtaleOver X} (f : A ⟶ B) [Mono f] : IsOpenImmersion f.left := by
+private lemma mono_finiteEtale_isOpenImmersion {X : AlgebraicGeometry.Scheme.{u}}
+    {A B : FiniteEtaleOver X} (f : A ⟶ B) [Mono f] : AlgebraicGeometry.IsOpenImmersion f.left := by
   let : Mono ((finiteEtaleOverForgetOver X).map f) := preserves_mono_of_preservesLimit _ f
   let : Mono f.left := CategoryTheory.Over.mono_left_of_mono
     ((finiteEtaleOverForgetOver X).map f)
-  let : Etale f.left := (finite_etale_left f).2
-  exact IsOpenImmersion.of_flat_of_mono f.left
+  let : AlgebraicGeometry.Etale f.left := (finite_etale_left f).2
+  exact AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono f.left
 
-private def finiteEtaleIsInitialOfIsEmpty {X : Scheme.{u}} (A : FiniteEtaleOver X)
+private def finiteEtaleIsInitialOfIsEmpty {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X)
     [IsEmpty A.left] : IsInitial A := by
   let hA : IsInitial A.left := AlgebraicGeometry.isInitialOfIsEmpty
   exact IsInitial.ofUniqueHom
     (fun B => MorphismProperty.Over.homMk (hA.to B.left) (by apply hA.hom_ext))
     fun B f => MorphismProperty.Over.Hom.ext (hA.hom_ext _ _)
 
-private lemma finiteEtale_mono_iso_of_connected {X : Scheme.{u}} {A B : FiniteEtaleOver X}
+private lemma finiteEtale_mono_iso_of_connected {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X}
     [ConnectedSpace B.left] (f : A ⟶ B) [Mono f] (hA : IsInitial A → False) : IsIso f := by
   have hne : Nonempty A.left := by
     by_contra h
     let : IsEmpty A.left := ⟨fun a => h ⟨a⟩⟩
     exact hA (finiteEtaleIsInitialOfIsEmpty A)
-  let : IsFinite B.hom := B.prop.1
-  let : IsSeparated B.hom := inferInstance
-  let : IsFinite f.left := (finite_etale_left f).1
-  let : IsOpenImmersion f.left := mono_finiteEtale_isOpenImmersion f
+  let : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  let : AlgebraicGeometry.IsSeparated B.hom := inferInstance
+  let : AlgebraicGeometry.IsFinite f.left := (finite_etale_left f).1
+  let : AlgebraicGeometry.IsOpenImmersion f.left := mono_finiteEtale_isOpenImmersion f
   have hclopen : IsClopen (Set.range f.left) :=
     ⟨f.left.isClosedMap.isClosed_range, f.left.isOpenMap.isOpen_range⟩
   have hrange : Set.range f.left = Set.univ :=
@@ -482,14 +484,14 @@ private lemma finiteEtale_mono_iso_of_connected {X : Scheme.{u}} {A B : FiniteEt
   exact isIso_of_isIso_left f
 
 /-- The empty scheme, as the initial finite étale cover of `X`. -/
-private def finiteEtaleEmpty (X : Scheme.{u}) : FiniteEtaleOver X :=
-  MorphismProperty.Over.mk ⊤ (Scheme.emptyTo X) ⟨inferInstance, inferInstance⟩
+private def finiteEtaleEmpty (X : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver X :=
+  MorphismProperty.Over.mk ⊤ (AlgebraicGeometry.Scheme.emptyTo X) ⟨inferInstance, inferInstance⟩
 
-private lemma finiteEtale_connected {X : Scheme.{u}} (B : FiniteEtaleOver X)
+private lemma finiteEtale_connected {X : AlgebraicGeometry.Scheme.{u}} (B : FiniteEtaleOver X)
     [ConnectedSpace B.left] [Nonempty B.left] : PreGaloisCategory.IsConnected B where
   notInitial h := by
     have h0 : IsEmpty ↥(finiteEtaleEmpty X).left := by
-      change IsEmpty ↥(∅ : Scheme.{u})
+      change IsEmpty ↥(∅ : AlgebraicGeometry.Scheme.{u})
       infer_instance
     let i : B ≅ finiteEtaleEmpty X :=
       h.uniqueUpToIso (finiteEtaleIsInitialOfIsEmpty (finiteEtaleEmpty X))
@@ -500,14 +502,14 @@ private lemma finiteEtale_connected {X : Scheme.{u}} (B : FiniteEtaleOver X)
     exact finiteEtale_mono_iso_of_connected f hA
 
 
-private lemma finiteEtale_components {X : Scheme.{u}} [ConnectedSpace X]
+private lemma finiteEtale_components {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     (x : GeometricPoint X) (Y : FiniteEtaleOver X) :
     ∃ (ι : Type) (A : ι → FiniteEtaleOver X) (f : (i : ι) → A i ⟶ Y)
       (_ : IsColimit (Cofan.mk Y f)),
       Finite ι ∧ ∀ i, PreGaloisCategory.IsConnected (A i) := by
   classical
-  have hYfin : IsFinite Y.hom := Y.prop.1
-  have hYet : Etale Y.hom := Y.prop.2
+  have hYfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have hYet : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have := finite_connectedComponents_left x Y
   let _ft : Fintype (ConnectedComponents Y.left) := Fintype.ofFinite _
   let e : Fin (Fintype.card (ConnectedComponents Y.left)) ≃ ConnectedComponents Y.left :=
@@ -519,9 +521,9 @@ private lemma finiteEtale_components {X : Scheme.{u}} [ConnectedSpace X]
   let A (i : Fin (Fintype.card (ConnectedComponents Y.left))) : FiniteEtaleOver X := by
     have hc : IsClosed (U (e i) : Set Y.left) :=
       (isClopen_connectedComponent_of_finite (z (e i))).isClosed
-    have : IsClosedImmersion (U (e i)).ι :=
-      IsClosedImmersion.of_isPreimmersion _ (by
-        simpa only [Scheme.Opens.range_ι] using hc)
+    have : AlgebraicGeometry.IsClosedImmersion (U (e i)).ι :=
+      AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by
+        simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hc)
     exact MorphismProperty.Over.mk ⊤ ((U (e i)).ι ≫ Y.hom) ⟨inferInstance, inferInstance⟩
   let f (i : Fin (Fintype.card (ConnectedComponents Y.left))) : A i ⟶ Y :=
     MorphismProperty.Over.homMk (U (e i)).ι (by rfl)
@@ -536,13 +538,13 @@ private lemma finiteEtale_components {X : Scheme.{u}} [ConnectedSpace X]
   have hcol : IsColimit (Cofan.mk Y f) := by
     have hscheme : IsColimit (Cofan.mk Y.left (fun i => (f i).left)) := by
       have hoi (i : Fin (Fintype.card (ConnectedComponents Y.left))) :
-          IsOpenImmersion (f i).left := by
-        change IsOpenImmersion (U (e i)).ι
+          AlgebraicGeometry.IsOpenImmersion (f i).left := by
+        change AlgebraicGeometry.IsOpenImmersion (U (e i)).ι
         infer_instance
       have heq (i : Fin (Fintype.card (ConnectedComponents Y.left))) :
           (f i).left.opensRange = U (e i) :=
-        TopologicalSpace.Opens.ext (Scheme.Opens.range_ι (U (e i)))
-      apply (nonempty_isColimit_cofanMk_of (fun i => (f i).left) ?_ ?_).some
+        TopologicalSpace.Opens.ext (AlgebraicGeometry.Scheme.Opens.range_ι (U (e i)))
+      apply (AlgebraicGeometry.nonempty_isColimit_cofanMk_of (fun i => (f i).left) ?_ ?_).some
       · ext y
         simp_rw [heq]
         simp only [TopologicalSpace.Opens.coe_iSup,
@@ -574,15 +576,15 @@ private lemma finiteEtale_components {X : Scheme.{u}} [ConnectedSpace X]
   exact ⟨Fin (Fintype.card (ConnectedComponents Y.left)), A, f, hcol, inferInstance, hc⟩
 
 
-private lemma fiber_reflectsIsomorphisms {X : Scheme.{u}} [ConnectedSpace X]
+private lemma fiber_reflectsIsomorphisms {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     (x : GeometricPoint X) : (finiteEtaleFiberFunctor x).ReflectsIsomorphisms := by
   refine ⟨fun {A B} f hf => ?_⟩
-  have hA1 : IsFinite A.hom := A.prop.1
-  have hB1 : IsFinite B.hom := B.prop.1
-  have hA2 : Etale A.hom := A.prop.2
-  have hB2 : Etale B.hom := B.prop.2
-  have hfl : IsFinite f.left := (finite_etale_left f).1
-  have hfe : Etale f.left := (finite_etale_left f).2
+  have hA1 : AlgebraicGeometry.IsFinite A.hom := A.prop.1
+  have hB1 : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have hA2 : AlgebraicGeometry.Etale A.hom := A.prop.2
+  have hB2 : AlgebraicGeometry.Etale B.hom := B.prop.2
+  have hfl : AlgebraicGeometry.IsFinite f.left := (finite_etale_left f).1
+  have hfe : AlgebraicGeometry.Etale f.left := (finite_etale_left f).2
   let g := (finiteEtaleBaseChange x.hom).map f
   have hg : IsIso g := baseChange_isIso_of_fiber_isIso x f
   have hgl : IsIso g.left := (inferInstance : IsIso ((finiteEtaleOverForget x.source).map g))
@@ -601,20 +603,20 @@ private lemma fiber_reflectsIsomorphisms {X : Scheme.{u}} [ConnectedSpace X]
       rw [himage]
       trivial
     obtain ⟨b₀, hb₀, hbmap⟩ := hmem
-    obtain ⟨q, hqfst, _⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨q, hqfst, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f := B.hom) (g := x.hom) b₀ default hbmap
     have hpb := baseChange_left_isPullback x f
     have heq : g.left.finrank q = f.left.finrank b₀ := by
-      have h := Scheme.Hom.finrank_of_isPullback
+      have h := AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback
         (pullback.fst A.hom x.hom) g.left f.left (pullback.fst B.hom x.hom) hpb.flip q
-      exact h.trans (congrArg (Scheme.Hom.finrank f.left) hqfst)
+      exact h.trans (congrArg (AlgebraicGeometry.Scheme.Hom.finrank f.left) hqfst)
     have hrank₀ : f.left.finrank b₀ = 1 := by
       rw [← heq]
-      exact congrFun (Scheme.Hom.finrank_eq_one_of_isIso g.left) q
+      exact congrFun (AlgebraicGeometry.Scheme.Hom.finrank_eq_one_of_isIso g.left) q
     have hlocal : IsLocallyConstant f.left.finrank := f.left.isLocallyConstant_finrank
     exact (hlocal.apply_eq_of_isPreconnected
       isConnected_connectedComponent.isPreconnected mem_connectedComponent hb₀).trans hrank₀
-  have : IsIso f.left := (Scheme.Hom.isIso_iff_finrank_eq f.left).2 hrank
+  have : IsIso f.left := (AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq f.left).2 hrank
   exact isIso_of_isIso_left f
 
 /-! ### The Galois-category axioms that hold unconditionally -/
@@ -634,7 +636,7 @@ alias finite_finiteEtaleFiber := fiber_finite
 /-- Finiteness of every geometric fibre, in the `∀`-shape in which the conditional
 profiniteness instances of `AlgebraicGeometry.EtaleFundamentalGroup` take it as a hypothesis.
 `have := forall_finite_finiteEtaleFiberFunctor_obj x` makes those instances fire. -/
-theorem forall_finite_finiteEtaleFiberFunctor_obj {X : Scheme.{u}} (x : GeometricPoint X) :
+theorem forall_finite_finiteEtaleFiberFunctor_obj {X : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint X) :
     ∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y) :=
   fun Y ↦ fiber_finite x Y
 
@@ -642,21 +644,21 @@ theorem forall_finite_finiteEtaleFiberFunctor_obj {X : Scheme.{u}} (x : Geometri
 The conditional instance `AlgebraicGeometry.etaleFundamentalGroupCompactSpace` asks for
 finiteness of the geometric fibres, which `AlgebraicGeometry.finite_finiteEtaleFiber`
 supplies. -/
-theorem compactSpace_etaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
+theorem compactSpace_etaleFundamentalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) : CompactSpace (EtaleFundamentalGroup X x) := by
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   exact etaleFundamentalGroupCompactSpace X x
 
 /-- **Stacks 0BMR for the étale fundamental group: `π₁(X, x)` is Hausdorff**,
 unconditionally. -/
-theorem t2Space_etaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
+theorem t2Space_etaleFundamentalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) : T2Space (EtaleFundamentalGroup X x) := by
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   exact etaleFundamentalGroupT2Space X x
 
 /-- **Stacks 0BMR for the étale fundamental group: `π₁(X, x)` is totally disconnected**,
 unconditionally. Together with the previous two results, `π₁(X, x)` is profinite. -/
-theorem totallyDisconnectedSpace_etaleFundamentalGroup (X : Scheme.{u}) [ConnectedSpace X]
+theorem totallyDisconnectedSpace_etaleFundamentalGroup (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) : TotallyDisconnectedSpace (EtaleFundamentalGroup X x) := by
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   exact etaleFundamentalGroupTotallyDisconnectedSpace X x
@@ -680,3 +682,4 @@ alias exists_finiteCoproduct_isConnected_finiteEtaleOver := finiteEtale_componen
 
 end AlgebraicGeometry
 end
+end Stacks

@@ -106,12 +106,14 @@ site would not discharge the goals here.
 * [Stacks Project, Tag 01R3](https://stacks.math.columbia.edu/tag/01R3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -125,7 +127,7 @@ recognise an isomorphism of sheaves of modules from its effect on sections: the 
 of a presheaf of modules carry a `CategoryTheory.ModuleCat.restrictScalars` in their types, so
 the corresponding statement about `CategoryTheory.ModuleCat` morphisms cannot even be written
 down. -/
-theorem _root_.CategoryTheory.SheafOfModules.isIso_of_isIso_toPresheaf_app {C : Type*}
+theorem _root_.Stacks.CategoryTheory.SheafOfModules.isIso_of_isIso_toPresheaf_app {C : Type*}
     [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     {M N : SheafOfModules.{u} R} (φ : M ⟶ N)
     (h : ∀ W, IsIso (((PresheafOfModules.toPresheaf _).map φ.val).app W)) : IsIso φ := by
@@ -138,7 +140,7 @@ attribute [local instance] isContinuous_restrictOpensInclusion
 
 section Restrict
 
-variable (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
 
 /-- The datum along which restriction of modules to an open subspace is a pushforward: the
 identity of `𝒪_{X|U}`, which is the pushforward of `𝒪_X` along the inclusion functor on opens
@@ -362,7 +364,7 @@ the sections of `((ι_U)_* N)|_U` over an open `W` of `U` are the sections of `N
 instance isIso_moduleRestrictAdjunction_counit_app
     (N : SheafOfModules.{u} (structureSheafRing (X.restrict U.isOpenEmbedding))) :
     IsIso ((moduleRestrictAdjunction X U).counit.app N) :=
-  SheafOfModules.isIso_of_isIso_toPresheaf_app _ fun W => by
+  CategoryTheory.SheafOfModules.isIso_of_isIso_toPresheaf_app _ fun W => by
     rw [moduleRestrictAdjunction_counit_toPresheaf_app]
     exact ((PresheafOfModules.toPresheaf _).obj N.val).map_isIso
       ((restrictOpensAdjunction X U).unit.app W.unop).op
@@ -466,7 +468,7 @@ end Restrict
 
 section Square
 
-variable {Z X : RingedSpace.{u, u}}
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **Two restrictions of sections along a morphism of ringed spaces agree.** Given
 `i : Z ⟶ X`, a section of `𝒪_X` over an open `A` may be carried to a section of `𝒪_Z` over an
@@ -499,7 +501,7 @@ theorem restrictHom_comp_ofRestrict (i : Z ⟶ X) (U : Opens X.carrier) :
     restrictHom i U ≫ X.ofRestrict U.isOpenEmbedding =
       Z.ofRestrict ((Opens.map i.hom.base).obj U).isOpenEmbedding ≫ i := by
   symm
-  refine SheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun A => ?_))
+  refine AlgebraicGeometry.SheafedSpace.ext _ _ rfl (NatTrans.ext (funext fun A => ?_))
   exact hom_c_app_comp_map_eq i (U.isOpenEmbedding.isOpenMap.adjunction.counit.app A.unop).op
     _ _ _
 
@@ -531,3 +533,4 @@ end Square
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

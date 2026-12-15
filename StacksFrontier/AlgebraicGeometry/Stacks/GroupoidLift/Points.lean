@@ -29,16 +29,18 @@ section of `X` over `Spec P` is a chart of it by `P` (`chartOfPoint`).
   Yoneda map is formally étale is formally étale.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
 
 /-- The ring of global sections of the underlying scheme of `T'`. -/
 abbrev ringOf : Type u := Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)
@@ -47,17 +49,17 @@ variable {B S hS T'}
 
 /-- `Spec C` of a small `Γ(T')`-algebra `C` is contained in the site. -/
 theorem contains_spec (C : SmallAlg (ringOf B S hS T') B.cutoff) :
-    B.Contains (Spec (CommRingCat.of C.obj)) := by
-  change (Spec (CommRingCat.of C.obj)).size < B.cutoff
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C.obj)) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of C.obj))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff C.property
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- The structure morphism `Spec C → Spec A' ≅ T'`. -/
 noncomputable def specToBase (C : SmallAlg (ringOf B S hS T') B.cutoff) :
-    Spec (CommRingCat.of C.obj) ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
-  Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj)) ≫
+    AlgebraicGeometry.Spec (CommRingCat.of C.obj) ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj)) ≫
     ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv
 
 /-- `Spec C` as an object of the big fppf site over `S`, through `T'`. -/
@@ -66,8 +68,8 @@ noncomputable def specOver (C : SmallAlg (ringOf B S hS T') B.cutoff) : BigFppfO
 
 /-- `specToBase` is compatible with the morphism `Spec D → Spec C` induced by `C → D`. -/
 theorem specMap_comp_specToBase {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D) :
-    Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) ≫ specToBase C = specToBase D := by
-  rw [specToBase, specToBase, ← Category.assoc, ← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) ≫ specToBase C = specToBase D := by
+  rw [specToBase, specToBase, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext x
   exact f.hom.hom.commutes x
@@ -77,17 +79,17 @@ noncomputable def specOverMap {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : 
     specOver D ⟶ specOver C :=
   BigFppfOver.homMk B S hS (contains_spec C) (specToBase C ≫ B.inclusion.map T'.hom)
     (T := specOver D)
-    (show (BigFppfOver.toScheme B S hS).obj (specOver D) ⟶ Spec (CommRingCat.of C.obj) from
-      Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)))
+    (show (BigFppfOver.toScheme B S hS).obj (specOver D) ⟶ AlgebraicGeometry.Spec (CommRingCat.of C.obj) from
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)))
     (by
-      change Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) ≫
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) ≫
         specToBase C ≫ B.inclusion.map T'.hom = specToBase D ≫ B.inclusion.map T'.hom
       rw [← Category.assoc, specMap_comp_specToBase])
 
 /-- The underlying morphism of schemes of `specOverMap f` is `Spec.map f`. -/
 theorem toScheme_map_specOverMap {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D) :
     (BigFppfOver.toScheme B S hS).map (specOverMap f) =
-      Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj)) :=
   rfl
 
 /-- `specOverMap` takes the identity to the identity. -/
@@ -96,7 +98,7 @@ theorem specOverMap_id (C : SmallAlg (ringOf B S hS T') B.cutoff) :
   apply BigFppfOver.map_toScheme_injective B S hS
   dsimp only
   rw [CategoryTheory.Functor.map_id]
-  exact Spec.map_id (CommRingCat.of C.obj)
+  exact AlgebraicGeometry.Spec.map_id (CommRingCat.of C.obj)
 
 /-- `specOverMap` takes a composite to the composite in the opposite order. -/
 theorem specOverMap_comp {C D E : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D)
@@ -104,7 +106,7 @@ theorem specOverMap_comp {C D E : SmallAlg (ringOf B S hS T') B.cutoff} (f : C �
   apply BigFppfOver.map_toScheme_injective B S hS
   dsimp only
   rw [Functor.map_comp]
-  exact Spec.map_comp (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj))
+  exact AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (f.hom.hom : C.obj →+* D.obj))
     (CommRingCat.ofHom (g.hom.hom : D.obj →+* E.obj))
 
 variable (T') in
@@ -181,7 +183,7 @@ theorem specOverMap_injective {C D : SmallAlg (ringOf B S hS T') B.cutoff} {f g 
   apply smallAlg_hom_ext
   ext x
   exact congrArg (fun φ : CommRingCat.of C.obj ⟶ CommRingCat.of D.obj ↦ φ.hom x)
-    (Spec.map_injective h')
+    (AlgebraicGeometry.Spec.map_injective h')
 
 /-- `specOverMap` turns a factorisation `f ≫ g = h` into the reversed factorisation, and
 conversely. -/
@@ -197,15 +199,15 @@ theorem exists_specOverMap {C D : SmallAlg (ringOf B S hS T') B.cutoff}
     (g : specOver D ⟶ specOver C) (hg : g ≫ specOverToBase C = specOverToBase D) :
     ∃ f : C ⟶ D, specOverMap f = g := by
   obtain ⟨φ, hφ⟩ : ∃ φ : CommRingCat.of C.obj ⟶ CommRingCat.of D.obj,
-      Spec.map φ = (BigFppfOver.toScheme B S hS).map g :=
-    ⟨Spec.preimage _, Spec.map_preimage _⟩
-  have hcomp : Spec.map φ ≫ specToBase C = specToBase D := by
+      AlgebraicGeometry.Spec.map φ = (BigFppfOver.toScheme B S hS).map g :=
+    ⟨AlgebraicGeometry.Spec.preimage _, AlgebraicGeometry.Spec.map_preimage _⟩
+  have hcomp : AlgebraicGeometry.Spec.map φ ≫ specToBase C = specToBase D := by
     rw [hφ]
     exact congrArg (fun k ↦ (BigFppfOver.toScheme B S hS).map k) hg
   have halg : CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj) ≫ φ =
       CommRingCat.ofHom (algebraMap (ringOf B S hS T') D.obj) := by
-    apply Spec.map_injective
-    rw [Spec.map_comp]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp]
     simp only [specToBase, ← Category.assoc] at hcomp
     exact (cancel_mono _).mp hcomp
   let f : C.obj →ₐ[ringOf B S hS T'] D.obj :=
@@ -225,8 +227,8 @@ theorem isSquareZeroClosedImmersion_specOverMap {R Q : SmallAlg (ringOf B S hS T
 
 /-- The underlying scheme of `specOver C` is affine. -/
 instance (C : SmallAlg (ringOf B S hS T') B.cutoff) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (specOver C)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of C.obj)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (specOver C)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of C.obj)))
 
 /-- The chart of a point over `T'` whose Yoneda map is formally étale is formally étale. -/
 theorem relChart_isFormallyEtale {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -265,3 +267,4 @@ theorem relChart_isFormallyEtale {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

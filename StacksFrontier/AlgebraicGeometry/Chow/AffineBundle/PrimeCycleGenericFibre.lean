@@ -94,7 +94,7 @@ theorem specializes_of_asIdeal_eq_bot {R : CommRingCat.{u}} {q q' : ↥(Spec R)}
     simp [hx]
   exact hsub
 
-variable (Y : Scheme.{u}) [IsIntegral Y]
+variable (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
 
 /-- A point of `𝔸¹_Y` lying over the generic point of `Y` is the image of a point of the generic
 fibre `Spec R(Y)[T]` under `Stacks.Chow.affineLineGenericFibreι`. -/
@@ -128,7 +128,7 @@ theorem exists_monic_irreducible_genericFibre (w : ↥𝔸(ULift.{u} (Fin 1); Y)
   -- The generic point of `𝔸¹_Y` also lies over the generic point of `Y`, so it too comes from
   -- the generic fibre.
   obtain ⟨q₀, hq₀⟩ := exists_affineLineGenericFibreι_eq Y
-    (genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) (genericPoint_eq_of_isDominant _)
+    (genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) (AlgebraicGeometry.genericPoint_eq_of_isDominant _)
   -- The prime at `q` is nonzero: otherwise `q` specializes to `q₀`, so `w` specializes to the
   -- generic point of `𝔸¹_Y` and therefore is it.
   have hq0 : q.asIdeal ≠ ⊥ := by

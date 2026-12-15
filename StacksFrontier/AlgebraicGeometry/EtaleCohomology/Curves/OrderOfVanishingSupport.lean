@@ -78,10 +78,11 @@ witnessing local finiteness.
   whose second map is the order of vanishing at the closed points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory Order _root_.TopologicalSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -130,7 +131,7 @@ theorem finite_setOf_coheight_eq_one_of_isClosed {X : Scheme.{u}} [IrreducibleSp
 
 namespace Scheme
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **A rational function on a Noetherian integral scheme has finitely many zeros and poles.**
 
@@ -283,7 +284,7 @@ Noetherianity the space is Noetherian; the support of the divisor is then finite
 the finiteness the second map of the divisor sequence of Stacks 03RM requires of its values. -/
 theorem finite_support_ord (g : X.functionField) : {x : X | ord g x ≠ 0}.Finite := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   exact Scheme.finite_support_ord g
 
 end IsCurve
@@ -291,3 +292,4 @@ end IsCurve
 end AlgebraicGeometry
 
 end
+end Stacks

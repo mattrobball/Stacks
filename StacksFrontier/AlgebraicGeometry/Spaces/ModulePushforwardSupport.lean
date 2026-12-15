@@ -50,17 +50,19 @@ and for a closed immersion, with `Supp F` closed, the two sides agree:
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The support of a module through its supported sections -/
 
@@ -260,3 +262,4 @@ theorem supportOfSheaf_modulePushforward_eq_image_of_isFiniteTypeOnSite (f : X â
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,16 +35,18 @@ Stacks 06DA, `AlgebraicGeometry.Stack.isSurjectiveOnObjects_lciFiniteHilbertCopr
 * [Stacks Project, Tag 06D0](https://stacks.math.columbia.edu/tag/06D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
@@ -65,8 +67,8 @@ theorem isFormallySmoothOnObjects_lciFiniteHilbertToTarget
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -75,8 +77,8 @@ theorem isFormallySmoothOnObjects_lciFiniteHilbertToTarget
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
@@ -92,3 +94,4 @@ theorem isFormallySmoothOnObjects_lciFiniteHilbertToTarget
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

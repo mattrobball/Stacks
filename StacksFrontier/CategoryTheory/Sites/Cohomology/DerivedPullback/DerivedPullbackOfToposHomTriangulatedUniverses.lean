@@ -42,7 +42,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -51,7 +51,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **[Stacks, Tag 06YY], exactness, for a morphism of ringed topoi at free universes.** The
 derived pullback carries distinguished triangles to distinguished triangles: every morphism of
@@ -67,23 +67,23 @@ theorem isTriangulated_derivedPullback :
     (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   have := hasLeftDerivedFunctor_pullbackOnHomotopy f
   have : NatTrans.CommShift (derivedPullbackComparison f) ℤ :=
-    Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedPullback f)
+    CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedPullback f)
       (derivedPullbackComparison f) (quasiIsoTarget (Y := Y)) ℤ
   let W := HomotopyCategory.quasiIso
     (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ)
   let P : ObjectProperty (HomotopyCategory
       (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ)) :=
     IsKFlat (Y := Y)
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, hK, s, hs⟩ :=
         Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat (Y := Y) M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ DerivedCategory.Qh) (W.inverseImage P.ι)
   apply Functor.isTriangulated_of_rightExtension (derivedPullback f)

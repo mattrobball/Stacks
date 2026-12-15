@@ -146,7 +146,7 @@ subsets of `Spec(S')` is this equivalence quantified over `𝔮'`. Quasi-finiten
 hypothesis. The `←` direction is `Algebra.QuasiFiniteAt.baseChange`; `→` is the new content.
 Part (2) is `Algebra.quasiFinite_iff_baseChange_of_surjective` and part (3) is Mathlib's
 `Algebra.QuasiFinite.baseChange`, tagged 00PP upstream."]
-public theorem Algebra.quasiFiniteAt_baseChange_iff {R S : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.quasiFiniteAt_baseChange_iff {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FiniteType R S] (R' : Type*) [CommRing R'] [Algebra R R']
     (𝔮 : Ideal S) [𝔮.IsPrime] (𝔮' : Ideal (R' ⊗[R] S)) [𝔮'.IsPrime]
     (h : 𝔮 = 𝔮'.comap Algebra.TensorProduct.includeRight.toRingHom) :
@@ -161,7 +161,7 @@ quasi-finite. -/
 `Algebra.QuasiFinite`, which agrees with the source's notion since `R → S`, hence also
 `R' → R' ⊗[R] S`, is of finite type. The `→` direction is Mathlib's
 `Algebra.QuasiFinite.baseChange` (part (3)); part (1) is `Algebra.quasiFiniteAt_baseChange_iff`."]
-public theorem Algebra.quasiFinite_iff_baseChange_of_surjective {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.quasiFinite_iff_baseChange_of_surjective {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FiniteType R S] (R' : Type*) [CommRing R'] [Algebra R R']
     (hR' : Function.Surjective (PrimeSpectrum.comap (algebraMap R R'))) :
     Algebra.QuasiFinite R S ↔ Algebra.QuasiFinite R' (R' ⊗[R] S) := by

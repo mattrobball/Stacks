@@ -561,7 +561,7 @@ hypothesis, and leaving it so keeps those statements unchanged. -/
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 end BigFppfOver
 
@@ -572,24 +572,24 @@ base change.
 This is the plumbing of Stacks 0265: the sheaf condition holds because the quotient sheaf is
 a sheaf by construction, and the chart supplies the atlas. The two representability
 hypotheses are the content of the source proof which is not formalized in this library. -/
-theorem isAlgebraicSpace_quotientSheaf_of_chart (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (U : BigFppfOver B S hS)
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)] {R : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.isAlgebraicSpace_quotientSheaf_of_chart (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] {R : Over S}
     (j : Stacks.Groupoids.PreRelation R ((Over.post B.inclusion).obj U))
     (hdiag : yoneda.relativelyRepresentable
-      (diag (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
+      (diag (Stacks.Groupoids.quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) j).obj))
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
-      (Stacks.Groupoids.quotientChart (BigFppfOver.topology B S hS)
+      (@Surjective.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (Stacks.Groupoids.quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) U j))
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
-      (Stacks.Groupoids.quotientChart (BigFppfOver.topology B S hS)
+      (@Etale.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
+      (Stacks.Groupoids.quotientChart (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
         (Over.post B.inclusion) U j)) :
-    IsAlgebraicSpace B S hS (Stacks.Groupoids.quotientSheaf
-      (BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj where
-  isSheaf := (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (Stacks.Groupoids.quotientSheaf
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion) j).obj where
+  isSheaf := (Stacks.Groupoids.quotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Over.post B.inclusion) j).property
   diagonal_representable := hdiag
   exists_atlas := ⟨U, _, hsurj, hetale⟩

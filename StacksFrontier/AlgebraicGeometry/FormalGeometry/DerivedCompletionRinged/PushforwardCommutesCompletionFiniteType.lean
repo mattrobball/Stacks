@@ -121,13 +121,13 @@ the route taken.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -154,9 +154,9 @@ theorem isRightAdjoint_ι_isDerivedComplete_of_isFiniteType
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O))))
     [I.toSheafOfModules.IsFiniteType] :
-    (ObjectProperty.ι (RingedSite.IsDerivedComplete.{u, u, u, u}
+    (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (toRingedSite X) I)).IsRightAdjoint :=
-  RingedSite.isRightAdjoint_ι_isDerivedComplete (toRingedSite X) I
+  AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete (toRingedSite X) I
 
 attribute [local instance] Stacks.RingedSpace.isRightAdjoint_ι_isDerivedComplete_of_isFiniteType
 
@@ -170,12 +170,12 @@ of this shape. Together with that instance it makes the derived completion funct
 `f^{-1}ℐ · 𝒪_X` available, by [Stacks, Tag 099F]. -/
 theorem isFiniteType_inverseImageIdealSheaf_of_isFiniteType
     {X Y : AlgebraicGeometry.RingedSpace.{u, u}}
-    (f : RingedSite.Hom (toRingedSite X) (toRingedSite Y))
+    (f : AlgebraicGeometry.RingedSite.Hom (toRingedSite X) (toRingedSite Y))
     (I : _root_.SheafOfModules.Submodule
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite Y).O))))
     [I.toSheafOfModules.IsFiniteType] :
-    (RingedSite.inverseImageIdealSheaf.{u} f I).toSheafOfModules.IsFiniteType :=
-  RingedSite.isFiniteType_inverseImageIdealSheaf_of_instance.{u} f I
+    (AlgebraicGeometry.RingedSite.inverseImageIdealSheaf.{u} f I).toSheafOfModules.IsFiniteType :=
+  AlgebraicGeometry.RingedSite.isFiniteType_inverseImageIdealSheaf_of_instance.{u} f I
 
 attribute [local instance] Stacks.RingedSpace.isFiniteType_inverseImageIdealSheaf_of_isFiniteType
 
@@ -190,8 +190,8 @@ This is what makes the statements of this file contain those of
 theorem isFiniteType_generatedIdealSheaf {X : AlgebraicGeometry.RingedSpace.{u, u}} {r : ℕ}
     (g : Fin r → CategoryTheory.Presheaf.globalSections
       ((toRingedSite X).O.obj ⋙ forget CommRingCat.{u})) :
-    (RingedSite.generatedIdealSheaf g).toSheafOfModules.IsFiniteType :=
-  RingedSite.isFiniteType_generatedIdealSheaf g
+    (AlgebraicGeometry.RingedSite.generatedIdealSheaf g).toSheafOfModules.IsFiniteType :=
+  AlgebraicGeometry.RingedSite.isFiniteType_generatedIdealSheaf g
 
 attribute [local instance] Stacks.RingedSpace.isFiniteType_generatedIdealSheaf
 
@@ -202,7 +202,7 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite Y).O))))
   (I' : _root_.SheafOfModules.Submodule
     (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O))))
-  (hI : RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
+  (hI : AlgebraicGeometry.RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
 
 include hI in
 /-- **[Stacks, Tag 0A0I], the left hand side of the display, at a morphism of ringed spaces and
@@ -220,10 +220,10 @@ theorem isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType
     [I'.toSheafOfModules.IsFiniteType]
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O)))) :
-    RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite Y) I
+    AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite Y) I
       ((@derivedPushforward.{u} _ _ _ _ _ _ _ (toRingedSiteHom f).toRingedToposSiteHom (_) (_)).obj
-        ((RingedSite.derivedCompletion (toRingedSite X) I').obj K)) :=
-  RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion
+        ((AlgebraicGeometry.RingedSite.derivedCompletion (toRingedSite X) I').obj K)) :=
+  AlgebraicGeometry.RingedSite.isDerivedComplete_derivedPushforward_derivedCompletion
     (toRingedSiteHom f) I I' hI K
 
 /-- **[Stacks, Tag 0A0I] at a morphism of ringed spaces and sheaves of ideals of finite type,
@@ -248,10 +248,10 @@ theorem isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerive
     [I.toSheafOfModules.IsFiniteType] [I'.toSheafOfModules.IsFiniteType]
     {K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (toRingedSite X).O)))}
-    (hK : RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite X) I' K) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
+    (hK : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (toRingedSite X) I' K) :
+    IsIso ((AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
       (toRingedSiteHom f) I I' hI).app K) :=
-  RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
+  AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_of_isDerivedComplete
     (toRingedSiteHom f) I I' hI hK
 
 end Display
@@ -267,7 +267,7 @@ attribute [local instance] Stacks.RingedSpace.isRightAdjoint_ι_isDerivedComplet
 namespace AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 section Display
 
@@ -276,7 +276,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
     ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.RingedSpace.toRingedSite S.toRingedSpace).O))))
   (I' : _root_.SheafOfModules.Submodule (_root_.SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O))))
-  (hI : RingedSite.PushforwardIdealCompatible (toRingedSiteHom f) I I')
+  (hI : Stacks.AlgebraicGeometry.RingedSite.PushforwardIdealCompatible (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I')
 
 include hI in
 /-- **[Stacks, Tag 0A0I], the left hand side of the display, in the display's own setting and at
@@ -287,15 +287,15 @@ arbitrary `ℱ ∈ D(𝒪_X)`.
 
 Quasi-coherence of `ℐ` and of `ℱ` is not needed, and the derived completion functor on `D(𝒪_X)`
 is produced from the finite-type hypothesis by [Stacks, Tag 099F]. -/
-theorem isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType
     [I'.toSheafOfModules.IsFiniteType]
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))) :
-    RingedSite.IsDerivedComplete.{u, u, u, u}
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (Stacks.RingedSpace.toRingedSite S.toRingedSpace) I
-      ((@derivedPushforward.{u} _ _ _ _ _ _ _ (toRingedSiteHom f).toRingedToposSiteHom (_) (_)).obj
-        ((RingedSite.derivedCompletion
+      ((@derivedPushforward.{u} _ _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f).toRingedToposSiteHom (_) (_)).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion
           (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I').obj K)) :=
   Stacks.RingedSpace.isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType
     f.toLRSHom.toShHom I I' hI K
@@ -344,15 +344,15 @@ algebraic stacks the analogue is \
 `AlgebraicGeometry.Stack.isIso_derivedCompletionPushforwardComparison_of_isAlgebraicStack`; \
 derived algebraic stacks, the other half of the setting of [HL-P, Theorem 6.5], are not \
 defined in this library"]
-theorem isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerivedComplete
     [I.toSheafOfModules.IsFiniteType] [I'.toSheafOfModules.IsFiniteType]
     {K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))}
-    (hK : RingedSite.IsDerivedComplete.{u, u, u, u}
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) I' K) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
-      (toRingedSiteHom f) I I' hI).app K) :=
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
+      (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) I I' hI).app K) :=
   open Stacks in
   RingedSpace.isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerivedComplete
     f.toLRSHom.toShHom I I' hI hK
@@ -364,7 +364,7 @@ section QuasiCoherent
 open Stacks.Algebraization (idealSheafSiteSubmodule)
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData) (I' : X.IdealSheafData)
-  (hI : RingedSite.PushforwardIdealCompatible (toRingedSiteHom f)
+  (hI : Stacks.AlgebraicGeometry.RingedSite.PushforwardIdealCompatible (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f)
     (idealSheafSiteSubmodule I) (idealSheafSiteSubmodule I'))
 
 include hI in
@@ -381,17 +381,17 @@ small Zariski ringed site by `Stacks.Algebraization.idealSheafSiteSubmodule`; "o
 many sections. On a locally Noetherian scheme it is automatic, by the instance
 `Stacks.Algebraization.isFiniteType_idealSheafSiteSubmodule`, so there the two binders need no
 argument. -/
-theorem isDerivedComplete_derivedPushforward_derivedCompletion_idealSheafData
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isDerivedComplete_derivedPushforward_derivedCompletion_idealSheafData
     [(idealSheafSiteSubmodule I').toSheafOfModules.IsFiniteType]
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))) :
-    RingedSite.IsDerivedComplete.{u, u, u, u}
+    Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
         (Stacks.RingedSpace.toRingedSite S.toRingedSpace) (idealSheafSiteSubmodule I)
-      ((@derivedPushforward.{u} _ _ _ _ _ _ _ (toRingedSiteHom f).toRingedToposSiteHom (_) (_)).obj
-        ((RingedSite.derivedCompletion (Stacks.RingedSpace.toRingedSite X.toRingedSpace)
+      ((@derivedPushforward.{u} _ _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f).toRingedToposSiteHom (_) (_)).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion (Stacks.RingedSpace.toRingedSite X.toRingedSpace)
           (idealSheafSiteSubmodule I')).obj K)) :=
-  isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType f _ _ hI K
+  Stacks.AlgebraicGeometry.Scheme.isDerivedComplete_derivedPushforward_derivedCompletion_of_isFiniteType f _ _ hI K
 
 /-- **Equation 52.7.0.1 of [Stacks, Tag 0A0I] at Section 52.7's own data, for a derived-complete
 object.** Let `f : X ⟶ S` be a morphism of schemes, let `ℐ ⊆ 𝒪_S` be a quasi-coherent sheaf of
@@ -435,17 +435,17 @@ At a morphism of algebraic stacks the analogue is \
 `AlgebraicGeometry.Stack.isIso_derivedCompletionPushforwardComparison_of_isAlgebraicStack`; \
 derived algebraic stacks, the other half of the setting of [HL-P, Theorem 6.5], are not \
 defined in this library"]
-theorem isIso_derivedCompletionPushforwardComparison_idealSheafData_of_isDerivedComplete
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_idealSheafData_of_isDerivedComplete
     [(idealSheafSiteSubmodule I).toSheafOfModules.IsFiniteType]
     [(idealSheafSiteSubmodule I').toSheafOfModules.IsFiniteType]
     {K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))}
-    (hK : RingedSite.IsDerivedComplete.{u, u, u, u}
+    (hK : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.RingedSpace.toRingedSite X.toRingedSpace) (idealSheafSiteSubmodule I') K) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison
-      (toRingedSiteHom f) (idealSheafSiteSubmodule I) (idealSheafSiteSubmodule I') hI).app K) :=
-  isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerivedComplete f _ _ hI hK
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison
+      (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) (idealSheafSiteSubmodule I) (idealSheafSiteSubmodule I') hI).app K) :=
+  Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_of_isFiniteType_of_isDerivedComplete f _ _ hI hK
 
 /-- **Equation 52.7.0.1 of [Stacks, Tag 0A0I] at Section 52.7's own data, for an arbitrary
 object — and so the analogue for complexes of quasi-coherent modules of [Stacks, Tag 0AKL].** Let
@@ -498,18 +498,18 @@ At a morphism of algebraic stacks the analogue is \
 `AlgebraicGeometry.Stack.isIso_derivedCompletionPushforwardComparison_of_isAlgebraicStack`; \
 derived algebraic stacks, the other half of the setting of [HL-P, Theorem 6.5], are not \
 defined in this library"]
-theorem isIso_derivedCompletionPushforwardComparison_idealSheafData_inverseImageIdealSheaf
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_derivedCompletionPushforwardComparison_idealSheafData_inverseImageIdealSheaf
     [(idealSheafSiteSubmodule I).toSheafOfModules.IsFiniteType]
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.RingedSpace.toRingedSite X.toRingedSpace).O)))) :
-    IsIso ((RingedSite.derivedCompletionPushforwardComparison (toRingedSiteHom f)
+    IsIso ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionPushforwardComparison (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f)
       (idealSheafSiteSubmodule I)
-      (RingedSite.inverseImageIdealSheaf.{u} (toRingedSiteHom f) (idealSheafSiteSubmodule I))
-      (RingedSite.pushforwardIdealCompatible_inverseImageIdealSheaf.{u} (toRingedSiteHom f)
+      (Stacks.AlgebraicGeometry.RingedSite.inverseImageIdealSheaf.{u} (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) (idealSheafSiteSubmodule I))
+      (Stacks.AlgebraicGeometry.RingedSite.pushforwardIdealCompatible_inverseImageIdealSheaf.{u} (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f)
         (idealSheafSiteSubmodule I))).app K) :=
-  RingedSite.isIso_derivedCompletionPushforwardComparison_inverseImageIdealSheaf_of_isFiniteType.{u}
-    (toRingedSiteHom f) (idealSheafSiteSubmodule I) K
+  Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionPushforwardComparison_inverseImageIdealSheaf_of_isFiniteType.{u}
+    (Stacks.AlgebraicGeometry.Scheme.toRingedSiteHom f) (idealSheafSiteSubmodule I) K
 
 end QuasiCoherent
 

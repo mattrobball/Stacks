@@ -173,11 +173,11 @@ theorem mem_span_range_pullbackSect (F : Y.Modules) [F.IsQuasicoherent]
     (hVU : V ≤ q ⁻¹ᵁ U) (t : Γ((Scheme.Modules.pullback q).obj F, V)) :
     t ∈ Submodule.span Γ(X, V) (Set.range (pullbackSect q F U V hVU)) := by
   obtain ⟨z, hz⟩ := (ConcreteCategory.bijective_of_isIso
-    (affinePullbackSectionsBaseChangeIso q F hU hV hVU).hom).surjective t
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso q F hU hV hVU).hom).surjective t
   subst hz
   refine mem_submodule_of_one_tmul (q.appLE U V hVU).hom (ModuleCat.of Γ(Y, U) Γ(F, U))
-    (affinePullbackSectionsBaseChangeIso q F hU hV hVU).hom _ (fun a => ?_) z
-  rw [affinePullbackSectionsBaseChangeIso_one_tmul]
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso q F hU hV hVU).hom _ (fun a => ?_) z
+  rw [AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul]
   exact Submodule.subset_span ⟨a, rfl⟩
 
 /-! ### Two locality statements -/
@@ -218,33 +218,33 @@ variable (I : Y.IdealSheafData)
 
 /-- **The inclusion of the ideal sheaf into the structure sheaf**, named at the `Y.Modules`
 spelling so that `AlgebraicGeometry.Scheme.Modules.Hom.app` applies to it. -/
-abbrev idealIota : (I.unitSubmodule.toSheafOfModules : Y.Modules) ⟶ Scheme.unitModule Y :=
-  I.unitSubmodule.ι
+abbrev idealIota : ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) ⟶ AlgebraicGeometry.Scheme.unitModule Y :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).ι
 
 /-- **The canonical map `q^* I ⟶ 𝒪_X`**: the pullback of the inclusion of the ideal sheaf,
 followed by the identification of the pullback of the structure sheaf of the target with the
 structure sheaf of the source. -/
 def pullbackIdealMap :
-    (Scheme.Modules.pullback q).obj (I.unitSubmodule.toSheafOfModules : Y.Modules) ⟶
-      Scheme.unitModule X :=
-  (Scheme.Modules.pullback q).map (idealIota I) ≫ (Scheme.Modules.pullbackUnitIso q).hom
+    (Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) ⟶
+      AlgebraicGeometry.Scheme.unitModule X :=
+  (Scheme.Modules.pullback q).map (idealIota I) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q).hom
 
 /-- **The structure-sheaf comparison, read on a pulled-back section.** The identification
 `q^* 𝒪_Y ≅ 𝒪_X` carries the pullback of a function on `U` to its image under `q`, restricted. -/
 theorem pullbackUnitIso_hom_app_pullbackSect (U : Y.Opens) (V : X.Opens) (h : V ≤ q ⁻¹ᵁ U)
-    (b : Γ(Scheme.unitModule Y, U)) :
-    (Scheme.Modules.pullbackUnitIso q).hom.app V (pullbackSect q (Scheme.unitModule Y) U V h b) =
+    (b : Γ(AlgebraicGeometry.Scheme.unitModule Y, U)) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q).hom.app V (pullbackSect q (AlgebraicGeometry.Scheme.unitModule Y) U V h b) =
       q.appLE U V h b := by
-  have hnat := Scheme.Modules.Hom.app_presheaf_map (Scheme.Modules.pullbackUnitIso q).hom
+  have hnat := AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q).hom
     (homOfLE h) (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
-      (Scheme.unitModule Y)).app U b)
-  have hu := Scheme.Modules.pullbackUnitIso_homEquiv q
+      (AlgebraicGeometry.Scheme.unitModule Y)).app U b)
+  have hu := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv q
   rw [Adjunction.homEquiv_unit] at hu
-  have hb : (Scheme.Modules.pullbackUnitIso q).hom.app (q ⁻¹ᵁ U)
+  have hb : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q).hom.app (q ⁻¹ᵁ U)
       (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
-        (Scheme.unitModule Y)).app U b) = q.app U b :=
-    congrArg (fun t : Scheme.unitModule Y ⟶
-        (Scheme.Modules.pushforward q).obj (Scheme.unitModule X) =>
+        (AlgebraicGeometry.Scheme.unitModule Y)).app U b) = q.app U b :=
+    congrArg (fun t : AlgebraicGeometry.Scheme.unitModule Y ⟶
+        (Scheme.Modules.pushforward q).obj (AlgebraicGeometry.Scheme.unitModule X) =>
       Scheme.Modules.Hom.app t U b) hu
   rw [hnat, hb]
   rfl
@@ -252,19 +252,19 @@ theorem pullbackUnitIso_hom_app_pullbackSect (U : Y.Opens) (V : X.Opens) (h : V 
 /-- **The canonical map, read on a pulled-back section.** It sends the pullback of a section `a`
 of the ideal sheaf over `U` to the image of `a` under `q`, restricted to `V`. -/
 theorem pullbackIdealMap_app_pullbackSect (U : Y.Opens) (V : X.Opens) (h : V ≤ q ⁻¹ᵁ U)
-    (a : Γ((I.unitSubmodule.toSheafOfModules : Y.Modules), U)) :
+    (a : Γ(((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules), U)) :
     (pullbackIdealMap q I).app V
-        (pullbackSect q (I.unitSubmodule.toSheafOfModules : Y.Modules) U V h a) =
+        (pullbackSect q ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) U V h a) =
       q.appLE U V h (Scheme.Modules.Hom.app (idealIota I) U a) := by
   rw [pullbackIdealMap, Scheme.Modules.Hom.comp_app]
-  have hnat := Scheme.Modules.pullbackSection_naturality q (idealIota I) U V h a
-  exact Eq.trans (congrArg ((Scheme.Modules.pullbackUnitIso q).hom.app V) hnat)
+  have hnat := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality q (idealIota I) U V h a
+  exact Eq.trans (congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q).hom.app V) hnat)
     (pullbackUnitIso_hom_app_pullbackSect q U V h (Scheme.Modules.Hom.app (idealIota I) U a))
 
 /-- **An ideal sheaf is quasi-coherent**, in the form instance search needs in order to apply
 `Stacks.ClosedSubscheme.mem_span_range_pullbackSect` to it. -/
 instance isQuasicoherent_unitSubmoduleSheaf :
-    ((I.unitSubmodule.toSheafOfModules : Y.Modules)).IsQuasicoherent :=
+    (((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules)).IsQuasicoherent :=
   AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_isQuasicoherent I
 
 /-! ### The image of the canonical map on an affine chart -/
@@ -272,7 +272,7 @@ instance isQuasicoherent_unitSubmoduleSheaf :
 /-- The sections of the inverse-image ideal sheaf over an affine chart are the extended ideal. -/
 private theorem comap_unitSubmodule_obj_eq_map (U : Y.affineOpens) (V : X.affineOpens)
     (hVU : (V : X.Opens) ≤ q ⁻¹ᵁ (U : Y.Opens)) :
-    ((I.comap q).unitSubmodule).toSubmodule.obj (op V.val) =
+    ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op V.val) =
       Ideal.map (q.appLE U.val V.val hVU).hom (I.ideal U) := by
   rw [AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine,
     Stacks.IdealSheaf.ideal_comap_appLE I q U V hVU]
@@ -291,20 +291,20 @@ and those are carried into `(I.comap q)(V)` by
 theorem pullbackIdealMap_app_mem (U : Y.affineOpens) (V : X.affineOpens)
     (hVU : (V : X.Opens) ≤ q ⁻¹ᵁ (U : Y.Opens))
     (s : Γ((Scheme.Modules.pullback q).obj
-      (I.unitSubmodule.toSheafOfModules : Y.Modules), V.val)) :
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules), V.val)) :
     Scheme.Modules.Hom.app (pullbackIdealMap q I) V.val s ∈
-      ((I.comap q).unitSubmodule).toSubmodule.obj (op V.val) := by
-  refine (Submodule.span_le (p := (((I.comap q).unitSubmodule).toSubmodule.obj (op V.val)).comap
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op V.val) := by
+  refine (Submodule.span_le (p := (((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op V.val)).comap
     (appLinear (pullbackIdealMap q I) V.val))).2 ?_
-    (mem_span_range_pullbackSect q (I.unitSubmodule.toSheafOfModules : Y.Modules)
+    (mem_span_range_pullbackSect q ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules)
       U.property V.property hVU s)
   rintro _ ⟨a, rfl⟩
   have ha : Scheme.Modules.Hom.app (idealIota I) U.val a ∈
-      I.unitSubmodule.toSubmodule.obj (op U.val) := a.property
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSubmodule.obj (op U.val) := a.property
   rw [AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine] at ha
   have h : Scheme.Modules.Hom.app (pullbackIdealMap q I) V.val
-      (pullbackSect q (I.unitSubmodule.toSheafOfModules : Y.Modules) U.val V.val hVU a) ∈
-      ((I.comap q).unitSubmodule).toSubmodule.obj (op V.val) := by
+      (pullbackSect q ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) U.val V.val hVU a) ∈
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op V.val) := by
     rw [pullbackIdealMap_app_pullbackSect, comap_unitSubmodule_obj_eq_map q I U V hVU]
     exact Ideal.mem_map_of_mem (q.appLE U.val V.val hVU).hom (show (_ : Γ(Y, U.val)) ∈ _ from ha)
   exact h
@@ -313,16 +313,16 @@ theorem pullbackIdealMap_app_mem (U : Y.affineOpens) (V : X.affineOpens)
 Membership is local, and every point has a compatible pair of affine charts around it. -/
 theorem pullbackIdealMap_app_mem_opens (W : X.Opens)
     (s : Γ((Scheme.Modules.pullback q).obj
-      (I.unitSubmodule.toSheafOfModules : Y.Modules), W)) :
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules), W)) :
     Scheme.Modules.Hom.app (pullbackIdealMap q I) W s ∈
-      ((I.comap q).unitSubmodule).toSubmodule.obj (op W) := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op W) := by
   refine mem_submodule_of_cover _ W _ (fun x hx => ?_)
   obtain ⟨U, V, hVW, hxV, hVU⟩ := exists_affine_chart_pair q W x hx
   refine ⟨V.val, hxV, hVW, ?_⟩
   have h := pullbackIdealMap_app_mem q I U V hVU
     (((Scheme.Modules.pullback q).obj
-      (I.unitSubmodule.toSheafOfModules : Y.Modules)).presheaf.map (homOfLE hVW).op s)
-  rw [Scheme.Modules.Hom.app_presheaf_map] at h
+      ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules)).presheaf.map (homOfLE hVW).op s)
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map] at h
   exact h
 
 /-- **The canonical map is onto the inverse-image ideal sheaf, over a pair of affine charts.**
@@ -331,18 +331,18 @@ The ideal `(I.comap q)(V)` is generated by the images of the sections of `I` ove
 corresponding section, and the set of values of the map on sections is a submodule. -/
 theorem exists_app_eq_of_mem (U : Y.affineOpens) (V : X.affineOpens)
     (hVU : (V : X.Opens) ≤ q ⁻¹ᵁ (U : Y.Opens))
-    (t : Γ(Scheme.unitModule X, V.val))
-    (ht : t ∈ ((I.comap q).unitSubmodule).toSubmodule.obj (op V.val)) :
+    (t : Γ(AlgebraicGeometry.Scheme.unitModule X, V.val))
+    (ht : t ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.obj (op V.val)) :
     ∃ s, Scheme.Modules.Hom.app (pullbackIdealMap q I) V.val s = t := by
   rw [comap_unitSubmodule_obj_eq_map q I U V hVU] at ht
-  have key := Submodule.span_le (R := Γ(X, V.val)) (M := Γ(X.unitModule, V.val))
+  have key := Submodule.span_le (R := Γ(X, V.val)) (M := Γ((AlgebraicGeometry.Scheme.unitModule X), V.val))
     (p := LinearMap.range (appLinear (pullbackIdealMap q I) V.val))
     (s := (q.appLE U.val V.val hVU).hom '' (I.ideal U : Set Γ(Y, U.val)))
   refine key.2 ?_ ht
   rintro _ ⟨a, ha, rfl⟩
-  have ha' : a ∈ I.unitSubmodule.toSubmodule.obj (op U.val) := by
+  have ha' : a ∈ (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSubmodule.obj (op U.val) := by
     rwa [AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine]
-  exact ⟨pullbackSect q (I.unitSubmodule.toSheafOfModules : Y.Modules) U.val V.val hVU ⟨a, ha'⟩,
+  exact ⟨pullbackSect q ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) U.val V.val hVU ⟨a, ha'⟩,
     pullbackIdealMap_app_pullbackSect q I U.val V.val hVU ⟨a, ha'⟩⟩
 
 /-! ### The comparison -/
@@ -350,9 +350,9 @@ theorem exists_app_eq_of_mem (U : Y.affineOpens) (V : X.affineOpens)
 /-- **The comparison map `q^* I ⟶ I.comap q`**: the factorisation of the canonical map
 `q^* I ⟶ 𝒪_X` through the ideal sheaf of the inverse image. -/
 def pullbackIdealComparison :
-    (Scheme.Modules.pullback q).obj (I.unitSubmodule.toSheafOfModules : Y.Modules) ⟶
-      (((I.comap q).unitSubmodule).toSheafOfModules : X.Modules) :=
-  AlgebraicGeometry.liftToSubmodule (pullbackIdealMap q I) ((I.comap q).unitSubmodule)
+    (Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) ⟶
+      (((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSheafOfModules : X.Modules) :=
+  AlgebraicGeometry.liftToSubmodule (pullbackIdealMap q I) ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q)))
     (pullbackIdealMap_app_mem_opens q I)
 
 /-- The comparison map is compatible with the inclusion of the inverse-image ideal sheaf into
@@ -368,8 +368,8 @@ instance mono_pullbackIdealComparison [AlgebraicGeometry.Flat q] :
   have h1 : Mono (C := X.Modules) (pullbackIdealMap q I) := by
     rw [pullbackIdealMap]
     exact @mono_comp _ _ _ _ _ _
-      (Scheme.Modules.mono_pullback_map_of_flat q (idealIota I)
-        (Stacks.Algebraization.monoSubmoduleι I.unitSubmodule)) _ inferInstance
+      (AlgebraicGeometry.Scheme.Modules.mono_pullback_map_of_flat q (idealIota I)
+        (Stacks.Algebraization.monoSubmoduleι (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I))) _ inferInstance
   rw [← pullbackIdealComparison_comp_iota q I] at h1
   exact mono_of_mono _ (idealIota (I.comap q))
 
@@ -384,7 +384,7 @@ instance epi_pullbackIdealComparison : Epi (C := X.Modules) (pullbackIdealCompar
   intro x hx
   obtain ⟨U, V, hVW, hxV, hVU⟩ := exists_affine_chart_pair q W x hx
   refine ⟨V.val, homOfLE hVW, ?_, hxV⟩
-  have hmem := ((I.comap q).unitSubmodule).toSubmodule.map_mem (homOfLE hVW).op t.property
+  have hmem := ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSubmodule.map_mem (homOfLE hVW).op t.property
   obtain ⟨s, hs⟩ := exists_app_eq_of_mem q I U V hVU _ hmem
   exact ⟨s, Subtype.ext hs⟩
 
@@ -400,8 +400,8 @@ sheaf of `I` is the ideal sheaf of the inverse image `I.comap q`:
 
 `q^* (I ⊆ 𝒪_Y) ≅ (I·𝒪_X ⊆ 𝒪_X)`. -/
 def pullbackIdealFlatIso [AlgebraicGeometry.Flat q] :
-    (Scheme.Modules.pullback q).obj (I.unitSubmodule.toSheafOfModules : Y.Modules) ≅
-      (((I.comap q).unitSubmodule).toSheafOfModules : X.Modules) :=
+    (Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : Y.Modules) ≅
+      (((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I.comap q))).toSheafOfModules : X.Modules) :=
   asIso (C := X.Modules) (pullbackIdealComparison q I)
 
 /-- Under `Stacks.ClosedSubscheme.pullbackIdealFlatIso` the inclusion of the inverse-image ideal

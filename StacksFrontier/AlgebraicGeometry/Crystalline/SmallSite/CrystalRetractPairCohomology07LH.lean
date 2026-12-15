@@ -34,6 +34,7 @@ because both are `a`-semilinear and carry `d x` to `d (a x)`
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,11 +44,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry DividedPowers Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.DividedPowers Simplicial
 
 universe u
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 /-- **Semilinear additive maps out of the completed divided power differentials are determined
 by their values on the differentials `d b`**, when the target is a `p`-adic completion: the
@@ -55,9 +57,9 @@ by their values on the differentials `d b`**, when the target is a `p`-adic comp
 theorem adicCompletion_differentials_addMonoidHom_ext {A : Type u} [CommRing A] {B : Type u}
     [CommRing B] [Algebra A B] {J : Ideal B} (δ : DividedPowers J) (p : ℕ) {S₀ : Type u}
     [CommRing S₀] {Y : Type u} [AddCommGroup Y] [Module S₀ Y] {S : Type u} [CommRing S]
-    [Module S (AdicCompletion (pAdicIdeal (A := S₀) p) Y)] (τ : B →+* S)
-    {F G : AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) δ) →+
-      AdicCompletion (pAdicIdeal (A := S₀) p) Y}
+    [Module S (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := S₀) p) Y)] (τ : B →+* S)
+    {F G : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) δ) →+
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := S₀) p) Y}
     (hF : ∀ (c : B) z, F (c • z) = τ c • F z) (hG : ∀ (c : B) z, G (c • z) = τ c • G z)
     (h : ∀ b : B, F (AdicCompletion.of _ _ (dividedPowerDifferential (A := A) δ b)) =
       G (AdicCompletion.of _ _ (dividedPowerDifferential (A := A) δ b))) : F = G := by
@@ -91,7 +93,7 @@ theorem CompletedConnection.eq_of_baseChangeInclusion (p : ℕ) {D D' : Type u} 
         change nabla₁ 0 - nabla₂ 0 = 0
         rw [h₁, h₂, sub_zero]
       map_add' := fun x y ↦ by rw [nabla₁.map_add, nabla₂.map_add]; abel }
-  have hN : IsHausdorff (pAdicIdeal (A := D') p)
+  have hN : IsHausdorff (Stacks.DividedPowers.pAdicIdeal (A := D') p)
       (CompletedTensor p D' Ω' (CompletedConnection.baseChangeCarrier p D D' M)) :=
     (AdicCompletion.isAdicComplete (CompletedConnection.pAdicIdeal_fg p D')).toIsHausdorff
   have key := CompletedConnection.baseChangeCarrier_ext p D D' M (RingHom.id D') hN (ψ := ψ)
@@ -117,7 +119,7 @@ theorem CompletedConnection.baseChangeValues_completedTensorFormsMap_comm (p : �
     (h : ∀ ω, ψ₁ (e₁ ω) = t (ψ₂ (e₂ ω))) (x : CompletedTensor p D Ω₀ M) :
     CompletedConnection.baseChangeValues p D D' M Ω₁ Ω₁' ψ₁
         (CompletedConnection.completedTensorFormsMap e₁ x) =
-      AdicCompletion.map (pAdicIdeal (A := D') p)
+      AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := D') p)
         (LinearMap.lTensor (CompletedConnection.baseChangeCarrier p D D' M) t)
         (CompletedConnection.baseChangeValues p D D' M Ω₂ Ω₂' ψ₂
           (CompletedConnection.completedTensorFormsMap e₂ x)) := by
@@ -127,7 +129,7 @@ theorem CompletedConnection.baseChangeValues_completedTensorFormsMap_comm (p : �
       (CompletedConnection.completedTensorFormsMap (M := M) e₁).toAddMonoidHom
   let G : CompletedTensor p D Ω₀ M →+
       CompletedTensor p D' Ω₁' (CompletedConnection.baseChangeCarrier p D D' M) :=
-    (AdicCompletion.map (pAdicIdeal (A := D') p)
+    (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := D') p)
         (LinearMap.lTensor (CompletedConnection.baseChangeCarrier p D D' M) t)).toAddMonoidHom.comp
       ((CompletedConnection.baseChangeValues p D D' M Ω₂ Ω₂' ψ₂).toAddMonoidHom.comp
         (CompletedConnection.completedTensorFormsMap (M := M) e₂).toAddMonoidHom)
@@ -145,8 +147,9 @@ theorem CompletedConnection.baseChangeValues_completedTensorFormsMap_comm (p : �
 end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline CohomologyRestriction
+open Crystalline _root_.Crystalline CohomologyRestriction
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -166,11 +169,11 @@ attribute [local instance] tensorPowerEnvelopeAlgebraInstance presentationEnvelo
 /-- The divided power map `a : D → D'` of [Stacks, Tag 07L5] as an `A`-algebra map of the
 completed envelopes, for the algebra structures of [Stacks, Tag 07LH]. -/
 def crystalRetractAlgHom :
-    AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp) 0).object) (affineSituation S hp).p)
       (tensorPowerEnvelope (affineSituation S hp) (wholeSpacePresentation S hp) 0).object
       →ₐ[(affineSituation S hp).A]
-    AdicCompletion (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
         (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object where
   toRingHom := a.toRingHom
   commutes' := ha
@@ -221,13 +224,13 @@ envelope `E'` of `P' → C`, where the de Rham complex of [Stacks, Tag 07LH] liv
 def retractTargetFormsEquiv :
     completedDividedPowerForms (affineSituation S hp).p ((affineSituation S hp).A : Type u)
         (completedEnvelopeOfPresentation (affineSituation S hp) f' hf').dividedPowers 1 ≃ₗ[
-        AdicCompletion (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+        AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
           (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object]
       (presentationFormsData (affineSituation S hp) f').Om 1 :=
   (completedDividedPowerFormsAlgebraCongr (affineSituation S hp).p
       ((affineSituation S hp).A : Type u)
       (B := AdicCompletion
-        (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+        (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
           (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object)
       (completedEnvelopeOfPresentation (affineSituation S hp) f' hf').dividedPowers 1
       inferInstance (algebraCompletedEnvelopeOfPresentation (affineSituation S hp) f' hf')
@@ -252,7 +255,7 @@ theorem retractTargetFormsEquiv_differential
     (presentationEnvelope_prime_nilpotent (affineSituation S hp) f' hf') y
   have h2 := completedDividedPowerFormsAlgebraCongr_differentialOnRing (affineSituation S hp).p
     ((affineSituation S hp).A : Type u)
-    (B := AdicCompletion (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+    (B := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
       (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object)
     (completedEnvelopeOfPresentation (affineSituation S hp) f' hf').dividedPowers
     inferInstance (algebraCompletedEnvelopeOfPresentation (affineSituation S hp) f' hf')
@@ -369,7 +372,7 @@ theorem crystalRetractValues_comm
         ((crystalRetractFormsHom hp f' hf' a ha).psi 1)
         (CompletedConnection.completedTensorFormsMap (M := (crystalPair hp Fc).carrier)
           (crystalPairFormsEquiv hp).toLinearMap ω) =
-      AdicCompletion.map (pAdicIdeal (A := (presentationFormsData (affineSituation S hp) f').ring)
+      AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := (presentationFormsData (affineSituation S hp) f').ring)
           (affineSituation S hp).p)
         (LinearMap.lTensor (crystalRetractConnModule hp Fc f' hf' a ha).carrier
           (retractTargetFormsEquiv hp f' hf').toLinearMap)
@@ -384,7 +387,7 @@ theorem crystalRetractValues_comm
             ((affineSituation S hp).A : Type u) (systemEnvelopeCompletion hp).dividedPowers
             (completedEnvelopeOfPresentation (affineSituation S hp) f' hf').dividedPowers
             (dpMorphismAlgHom a ha) a.isDPMorphism 1)
-          (AdicCompletion.map (pAdicIdeal (A := (systemEnvelopeCompletion hp : Type u))
+          (AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := (systemEnvelopeCompletion hp : Type u))
               (affineSituation S hp).p)
             (LinearMap.lTensor ((pairCatToTensorPowerPairs hp).obj (crystalPair hp Fc)).carrier
               (tensorPowerOneFormsEquiv (affineSituation S hp) (wholeSpacePresentation S hp)
@@ -407,7 +410,7 @@ pair of [Stacks, Tag 07JG], and the two comparisons of one-forms along `a` agree
 (`...SmallSite.crystalRetractFormsHom_psi_crystalPairFormsEquiv`). -/
 theorem crystalRetractConnModule_nabla (x : (crystalRetractConnModule hp Fc f' hf' a ha).carrier) :
     (crystalRetractConnModule hp Fc f' hf' a ha).nabla x =
-      AdicCompletion.map (pAdicIdeal (A := (presentationFormsData (affineSituation S hp) f').ring)
+      AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := (presentationFormsData (affineSituation S hp) f').ring)
           (affineSituation S hp).p)
         (LinearMap.lTensor (crystalRetractConnModule hp Fc f' hf' a ha).carrier
           (retractTargetFormsEquiv hp f' hf').toLinearMap)
@@ -476,7 +479,7 @@ theorem crystalRetractPair_computesCohomology
         ((crystalRetractPairFunctor hp _ a b ha hb hab hρ).obj Fc).carrier) ∧
       (∀ x : (crystalRetractConnModule hp Fc f' hf' a ha).carrier,
         (crystalRetractConnModule hp Fc f' hf' a ha).nabla x =
-          AdicCompletion.map (pAdicIdeal (A := (presentationFormsData (affineSituation S hp)
+          AdicCompletion.map (Stacks.DividedPowers.pAdicIdeal (A := (presentationFormsData (affineSituation S hp)
               f').ring) (affineSituation S hp).p)
             (LinearMap.lTensor (crystalRetractConnModule hp Fc f' hf' a ha).carrier
               (retractTargetFormsEquiv hp f' hf').toLinearMap)
@@ -494,3 +497,4 @@ theorem crystalRetractPair_computesCohomology
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

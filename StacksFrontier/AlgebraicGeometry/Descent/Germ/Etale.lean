@@ -36,7 +36,9 @@ classes.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace MorphismOfGerms
 
@@ -57,3 +59,4 @@ abbrev IsSmooth {X S : GermOfScheme.{u}} (f : MorphismOfGerms X S) : Prop :=
 end MorphismOfGerms
 
 end AlgebraicGeometry
+end Stacks

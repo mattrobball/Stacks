@@ -69,7 +69,7 @@ variable {X : Scheme.{u}}
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
 /-- The underlying abelian sheaf of a module sheaf on a scheme. -/
-abbrev Scheme.Modules.toAbelianSheaf (F : X.Modules) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.toAbelianSheaf (F : X.Modules) :
     Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   (SheafOfModules.toSheaf X.ringCatSheaf).obj F
 
@@ -77,15 +77,15 @@ abbrev Scheme.Modules.toAbelianSheaf (F : X.Modules) :
 [Stacks, Tag 03FD]. The degree-`n + 1` cohomology of `F` over an open `U`, computed as a right
 derived functor of `Γ(U, -)` in `Mod(𝒪_X)`, agrees with the degree-`n + 1` `Ext`-theoretic sheaf
 cohomology of the underlying abelian sheaf of `F` over `U`. -/
-def hgroupIsoSheafCohomology (F : X.Modules) (U : X.Opens) (n : ℕ) :
-    Hgroup X.ringCatSheaf U (n + 1) F ≅ Sheaf.H' F.toAbelianSheaf (n + 1) U :=
-  ((ModuleSheafCohomology.sectionsComparisonIso (Opens.grothendieckTopology X)
+def _root_.Stacks.AlgebraicGeometry.hgroupIsoSheafCohomology (F : X.Modules) (U : X.Opens) (n : ℕ) :
+    Stacks.Hgroup X.ringCatSheaf U (n + 1) F ≅ Sheaf.H' (Stacks.AlgebraicGeometry.Scheme.Modules.toAbelianSheaf F) (n + 1) U :=
+  ((Stacks.ModuleSheafCohomology.sectionsComparisonIso (Opens.grothendieckTopology X)
       X.ringCatSheaf U (n + 1)).app F) ≪≫
     ((Functor.isoWhiskerLeft (SheafOfModules.toSheaf X.ringCatSheaf)
-      (ModuleSheafCohomology.rightDerivedIso
-          (ModuleSheafCohomology.evaluationRepresentation
+      (Stacks.ModuleSheafCohomology.rightDerivedIso
+          (Stacks.ModuleSheafCohomology.evaluationRepresentation
             (Opens.grothendieckTopology X) U) (n + 1) ≪≫
-        ModuleSheafCohomology.rightDerivedCoyonedaSuccIso _ n)).app F)
+        Stacks.ModuleSheafCohomology.rightDerivedCoyonedaSuccIso _ n)).app F)
 
 end AlgebraicGeometry
 

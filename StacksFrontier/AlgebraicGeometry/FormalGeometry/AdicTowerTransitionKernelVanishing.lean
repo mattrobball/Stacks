@@ -83,8 +83,8 @@ kernels.
 Only the degree-one, nonnegative-degree part of the hypothesis is used; the statement keeps the
 shape [Stacks, Tag 0897] part (2) has so that composing with it is a substitution. -/
 theorem uniformTwistVanishing_of_isZero_pieceTwistCohomology
-    {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} (Xn 0).ringCatSheaf}
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    {𝓑 : SheafOfModules.GradedAlgebra.{u, u} (Xn 0).ringCatSheaf}
+    (F : SheafOfModules.GradedModule 𝓑)
     (e : ∀ n : ℕ, F.piece ((n + 1 : ℕ) : ℤ) ≅ transitionKernel t n)
     (L : (Xn 0).Modules) [IsInvertibleModule (Xn 0) L]
     (h : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ p : ℕ, 0 < p → ∀ m : ℤ,

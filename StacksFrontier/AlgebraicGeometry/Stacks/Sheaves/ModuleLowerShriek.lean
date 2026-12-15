@@ -39,15 +39,17 @@ and the universe `u` of the schemes is at most `t`.
 * [Stacks Project, Tag 06X2](https://stacks.math.columbia.edu/tag/06X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂ t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴 : Type v₂} [Category.{w₂} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
   (τ : GrothendieckTopology B.Schemes)
@@ -58,7 +60,7 @@ target locally small in the universe of the module sections, and the universe of
 at most that universe. -/
 theorem isRightAdjoint_presheafOfModules_pushforward
     [EssentiallySmall.{t} 𝒳] [LocallySmall.{t} 𝒴] [UnivLE.{u, t}]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -92,7 +94,7 @@ adjoint `f_!`. -/
 @[stacks 06X2 "f^* on sheaves of modules has a left adjoint f_!"]
 theorem isRightAdjoint_sheafOfModules_pushforward
     [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] [UnivLE.{u, t}]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -117,7 +119,7 @@ private theorem with_instances [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t}
       [HasSheafify (associatedTopology B S hS q τ) AddCommGrpCat.{t}] →
       [(associatedTopology B S hS q τ).WEqualsLocallyBijective AddCommGrpCat.{t}] → P) : P :=
   haveI := fun G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{t} ↦
-    Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
+    CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
   haveI := hasSheafify_associatedTopology_of_essentiallySmall.{u, v₂, w₂, t} B S hS q τ
   haveI := wEqualsLocallyBijective_associatedTopology_of_essentiallySmall.{u, v₂, w₂, t} B S hS q τ
   k
@@ -128,7 +130,7 @@ sheaves, with the lower shriek of abelian sheaves of Stacks 06X1. -/
 @[stacks 06X2 "f_! on sheaves of modules agrees with f_! on abelian sheaves"]
 noncomputable def lowerShriekModulesForgetIso
     [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] [UnivLE.{u, t}]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -137,7 +139,7 @@ noncomputable def lowerShriekModulesForgetIso
     letI := isRightAdjoint_sheafOfModules_pushforward.{u, v₁, v₂, w₁, w₂, t}
       B S hS p q F τ hp hq hcomp hτ
     letI := fun G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{t} ↦
-      Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
+      CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
     letI := hasSheafify_associatedTopology_of_essentiallySmall.{u, v₂, w₂, t} B S hS q τ
     SheafOfModules.pullback.{t} (ringStructureSheafCoreHom B S hS p q F τ hp hq hcomp hτ) ⋙
         SheafOfModules.toSheaf.{t} (ringStructureSheafCore B S hS q hq τ hτ) ≅
@@ -145,7 +147,7 @@ noncomputable def lowerShriekModulesForgetIso
         Functor.sheafPullbackConstruction.sheafPullback F AddCommGrpCat.{t}
           (associatedTopology B S hS p τ) (associatedTopology B S hS q τ) :=
   letI := fun G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{t} ↦
-    Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
+    CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall.{t} F.op G
   letI := hasSheafify_associatedTopology_of_essentiallySmall.{u, v₂, w₂, t} B S hS q τ
   letI := wEqualsLocallyBijective_associatedTopology_of_essentiallySmall.{u, v₂, w₂, t} B S hS q τ
   lowerShriekForgetIso B S hS p q F τ hp hq hcomp hτ
@@ -156,7 +158,7 @@ whose source has equalizers, the lower shriek `f_!` of sheaves of modules is exa
 @[stacks 06X2 "part (1)"]
 theorem exactFunctor_sheafOfModules_pullback
     [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] [UnivLE.{u, t}]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) [F.Faithful] [HasEqualizers 𝒳] :
     letI : p.IsFibered := hp.isFibered
     letI : q.IsFibered := hq.isFibered
@@ -177,7 +179,7 @@ sheaf of modules. -/
 @[stacks 06X2 "part (2)"]
 theorem injective_sheafOfModules_pushforward_obj_of_injective
     [EssentiallySmall.{t} 𝒳] [EssentiallySmall.{t} 𝒴] [UnivLE.{u, t}]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hcomp : F ⋙ q = p)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hcomp : F ⋙ q = p)
     (hτ : τ ≤ B.topology) [F.Faithful] [HasEqualizers 𝒳]
     (I : SheafOfModules.{t} (ringStructureSheafCore B S hS q hq τ hτ)) [Injective I] :
     letI : p.IsFibered := hp.isFibered
@@ -193,3 +195,4 @@ theorem injective_sheafOfModules_pushforward_obj_of_injective
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

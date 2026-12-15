@@ -88,22 +88,24 @@ fibre representable.
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme over a field has no rational tail and, once it is proper over the field, no
 rational bridge: condition (1) of Stacks 0E74. -/
-abbrev HasNoRationalTailNoRationalBridge (k : Type u) [Field k] {V : Scheme.{u}}
-    (f : V ⟶ Spec (.of k)) : Prop :=
-  letI : V.Over (Spec (.of k)) := ⟨f⟩
+abbrev HasNoRationalTailNoRationalBridge (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}
+    (f : V ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
+  letI : V.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
   (∀ C : V.IdealSheafData, ¬ IsRationalTail k V C) ∧
-    ∀ hproper : IsProper (V ↘ Spec (.of k)),
-      letI : IsProper (V ↘ Spec (.of k)) := hproper
+    ∀ hproper : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of k)),
+      letI : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of k)) := hproper
       ∀ C : V.IdealSheafData, ¬ IsRationalBridge k V C
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
@@ -134,7 +136,7 @@ abbrev IsFibrePresentation (X : CurveFamily B hZ)
 abbrev fibreMap (X : CurveFamily B hZ) (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base)
     {V : BigFppfOver B integerBase hZ} (v : V ⟶ residuePoint B hZ X s) :
     (BigFppfOver.toScheme B integerBase hZ).obj V ⟶
-      Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)) :=
+      AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)) :=
   (BigFppfOver.toScheme B integerBase hZ).map v
 
 variable {B hZ}
@@ -144,7 +146,7 @@ base change of the proper structure morphism. -/
 theorem IsFibrePresentation.isProper {X : CurveFamily B hZ}
     {s : (BigFppfOver.toScheme B integerBase hZ).obj X.base} {V : BigFppfOver B integerBase hZ}
     {v : V ⟶ residuePoint B hZ X s} {q : yoneda.obj V ⟶ X.total.obj}
-    (h : IsFibrePresentation B hZ X s v q) : IsProper (fibreMap B hZ X s v) :=
+    (h : IsFibrePresentation B hZ X s v q) : AlgebraicGeometry.IsProper (fibreMap B hZ X s v) :=
   Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ v
     (Space.isProper_of_isPullback B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ V)
       X.total.property (isAlgebraicSpace_yoneda B integerBase hZ _) (schemeSpace X.base).property
@@ -180,7 +182,7 @@ def PrestableFibreReading : Prop :=
       (v : V ⟶ CurveFamily.residuePoint B hZ X s) (q : yoneda.obj V ⟶ X.total.obj),
       CurveFamily.IsFibrePresentation B hZ X s v q →
       letI : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over
-          (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+          (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
         ⟨CurveFamily.fibreMap B hZ X s v⟩
       Stacks.Curves.HasAtWorstNodalSingularities
           (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
@@ -244,8 +246,8 @@ theorem isRelativelyAmple_fibre_iff {X : CurveFamily B hZ}
     (Space.baseChangeModuleCompIso B integerBase hZ
       (ObjectProperty.homMk q : schemeSpace V ⟶ X.total) ω V (𝟙 _)).symm ≪≫
       eqToIso (congrArg (Space.baseChangeModule B integerBase hZ ω V) (Category.id_comp q)) ≪≫ e
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (residuePoint B hZ X s)) :=
-    inferInstanceAs (IsAffine (Spec _))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (residuePoint B hZ X s)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   constructor
   · intro hamp
     obtain ⟨hL, hrel⟩ := hamp.2 (residuePoint B hZ X s) V (𝟙 _) (𝟙 _) v
@@ -335,19 +337,19 @@ theorem hasNoRationalTailNoRationalBridge_iff_exists_isRelativelyAmple_of
     intro V v q h
     have := h.isProper
     let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over
-        (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+        (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       ⟨X.fibreMap B hZ s v⟩
-    have : IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-        Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+    have : AlgebraicGeometry.IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
+        AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       h.isProper
     obtain ⟨hnod, hdim, hbij⟩ := hpre X hX s V v q h
     have : IsIso (X.fibreMap B hZ s v).appTop :=
       (ConcreteCategory.isIso_iff_bijective _).2 hbij
-    have : IsIso ((Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
         X.base).residueField s))).inv ≫ (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-          Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField
+          AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField
             s))).appTop) :=
-      inferInstanceAs (IsIso ((Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
+      inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
     have hgV : 2 ≤ genus (X.fibreMap B hZ s v) := hgen s V v q h ▸ hg
     have hsq : IsPullback (ObjectProperty.homMk q : schemeSpace V ⟶ X.total) (schemeSpaceMap v)
         X.toBase (schemeSpaceMap r) :=
@@ -370,17 +372,17 @@ theorem hasNoRationalTailNoRationalBridge_iff_exists_isRelativelyAmple_of
     rw [yonedaEquiv_yoneda_map]
     exact Space.mem_iff_of_isOpenSubspace B integerBase hZ X.base W hW x
   have hr : ∀ y, ((BigFppfOver.toScheme B integerBase hZ).map r) y = s := fun y =>
-    Scheme.fromSpecResidueField_apply _ _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   have hι : ∀ (U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens) y,
       ((BigFppfOver.toScheme B integerBase hZ).map (Space.openSubHom X.base U)) y ∈ U := by
     intro U y
     rw [Space.toScheme_map_openSubHom]
     have hy := Set.mem_range_self (f := U.ι) y
-    rwa [Scheme.Opens.range_ι] at hy
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at hy
   constructor
   · rintro ⟨V, v, q, h, hno⟩
     obtain ⟨y⟩ : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj K) :=
-      inferInstanceAs (Nonempty (Spec _))
+      inferInstanceAs (Nonempty (AlgebraicGeometry.Spec _))
     have hs := (hmem r).1 ((hfib v q h).1 hno) y
     rw [hr] at hs
     refine ⟨Space.opensOfOpenSubspace B integerBase hZ X.base W hW, hs, ?_⟩
@@ -413,3 +415,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

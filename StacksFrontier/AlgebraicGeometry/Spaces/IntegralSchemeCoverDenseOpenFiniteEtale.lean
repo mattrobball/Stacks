@@ -62,9 +62,10 @@ induction producing such a cover, and the theorem carrying `@[stacks 0GUL]`, are
 * [Stacks Project, Tag 0414](https://stacks.math.columbia.edu/tag/0414)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -144,12 +145,12 @@ theorem isEtale_pullback_fst_comp
     IsEtale B S hS (pullback.fst ι' f) := by
   subst hι
   have := containsIdentities_inverseImage_toScheme B S hS (@AlgebraicGeometry.Etale.{u})
-  have hP : IsAlgebraicSpace B S hS (pullback ι f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback ι f) :=
     isAlgebraicSpace_pullback B S hS ι f hU hZ hX
   have h1 : IsEtale B S hS (pullback.fst j (pullback.fst ι f)) :=
     isEtale_pullback_fst B S hS hU' hU hP j (pullback.fst ι f) h
   have hiso : IsEtale B S hS (pullbackRightPullbackFstIso ι f j).inv :=
-    isEtale_of_presheaf_etale B S hS (MorphismProperty.presheaf_of_isIso _ _)
+    isEtale_of_presheaf_etale B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)
   have hcomp := isEtale_comp B S hS hiso h1
   rwa [pullbackRightPullbackFstIso_inv_fst] at hcomp
 
@@ -196,8 +197,8 @@ theorem exists_isOpenSubspace_isQuasiCompactSpace_dense_factorization
     rw [hbdef, pointsMap_comp, Set.range_comp]
     exact DenseRange.dense_image hUdense (continuous_pointsMap B S hS U.ι) hudense
   refine ⟨Subfunctor.range b, e.inv ≫ u, isOpenSubspace_range_of_isOpenImmersion A b hb,
-    ⟨A, e.hom, hAcomp, MorphismProperty.presheaf_of_isIso _ _,
-      isEtale_of_presheaf_etale B S hS (MorphismProperty.presheaf_of_isIso _ _)⟩, ?_, ?_⟩
+    ⟨A, e.hom, hAcomp, CategoryTheory.MorphismProperty.presheaf_of_isIso _ _,
+      isEtale_of_presheaf_etale B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ _)⟩, ?_, ?_⟩
   · rw [range_pointsMap_ι_range B S hS b]
     exact hbdense
   · rw [Category.assoc, ← hbdef, Iso.inv_comp_eq]
@@ -262,3 +263,4 @@ theorem existsIntegralSchemeCoverFiniteEtaleOverDenseOpen_of_refining_id
 end AlgebraicGeometry.Space
 
 end
+end Stacks

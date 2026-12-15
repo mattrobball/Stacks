@@ -61,9 +61,10 @@ locally of finite type over the ground field.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -266,3 +267,4 @@ public theorem irreducibleSpace_transitionClassifyingOpen_of_isIrreducible
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -23,15 +23,17 @@ the second in that form.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit)
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (g : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -69,3 +71,4 @@ theorem problemIdealGenerator_comp_c :
   problemIdealSection_comp_problem_c hZ g t
 
 end AlgebraicGeometry.Space.FlatThickeningDeformation
+end Stacks

@@ -61,7 +61,7 @@ namespace Stacks.Chow
 
 /-- The two charts of the projective line are indexed by distinct elements. -/
 theorem projectiveLineXIndex_ne_projectiveLineYIndex (k : Type u) [CommRing k] :
-    projectiveLineXIndex k ≠ projectiveLineYIndex k :=
+    AlgebraicGeometry.projectiveLineXIndex k ≠ AlgebraicGeometry.projectiveLineYIndex k :=
   fun h => Bool.false_ne_true (congrArg ULift.down h)
 
 /-- The two distinguished points `0` and `∞` of `ℙ¹_ℤ` have disjoint images: `0` lies in the
@@ -113,7 +113,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 immersion is again a closed immersion, being its base change along the projection to
 `ℙ¹_ℤ`. -/
 theorem isClosedImmersion_constantSection
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) [IsClosedImmersion e] :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) [IsClosedImmersion e] :
     IsClosedImmersion (constantSection f e) :=
   MorphismProperty.of_isPullback (isPullback_constantSection f e).flip inferInstance
 

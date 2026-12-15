@@ -52,13 +52,15 @@ scheme-dependent specializations follow by instantiation.
 * [Stacks Project, Tag 095E](https://stacks.math.columbia.edu/tag/095E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w t r u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The partition of an open `U` with the single member `U`, as a constructible stratification. -/
 private noncomputable def oneStratum (B : BigEtaleSite.{u}) (X : B.Scheme) (U : X.obj.Opens) :
@@ -67,7 +69,7 @@ private noncomputable def oneStratum (B : BigEtaleSite.{u}) (X : B.Scheme) (U : 
     (fun _ : Fin 1 => (U : Set X.obj))
     (fun _ => U.isOpen.isLocallyClosed) (fun _ => subset_rfl)
     (fun _ => by
-      rw [Set.preimage_eq_univ_iff.2 (by rw [Scheme.Opens.range_ι])]
+      rw [Set.preimage_eq_univ_iff.2 (by rw [AlgebraicGeometry.Scheme.Opens.range_ι])]
       exact Topology.IsConstructible.univ)
     (fun i j hij => absurd (Subsingleton.elim i j) hij) (Set.iUnion_const _).symm
 
@@ -162,3 +164,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

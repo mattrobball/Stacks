@@ -55,20 +55,22 @@ restriction and postcomposition formulas below then hold by definition.
 * [Stacks Project, Tag 023Q](https://stacks.math.columbia.edu/tag/023Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor of points of a scheme, restricted to the big fppf site of `S` and lifted to
 the universe of large sets, as a functor of the target scheme. Its value at `Z` sends an object
 `T` of the site to `ULift (Mor(T, Z))`. -/
-abbrev largeSchemePointsPresheaf : Scheme.{u} ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
+abbrev largeSchemePointsPresheaf : AlgebraicGeometry.Scheme.{u} ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
   yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (BigFppfOver.toScheme B S hS).op ⋙
     (Functor.whiskeringRight _ _ _).obj uliftFunctor.{u + 1}
 
@@ -76,7 +78,7 @@ abbrev largeSchemePointsPresheaf : Scheme.{u} ⥤ ((BigFppfOver B S hS)ᵒᵖ �
 fppf site of `S`.** The forgetful functor from the site to all schemes is continuous for the
 fppf topology and the fppf topology on schemes is subcanonical, so the restriction of the
 representable presheaf of `Z` is a sheaf; the universe lift preserves the sheaf condition. -/
-theorem isSheaf_largeSchemePointsPresheaf (Z : Scheme.{u}) :
+theorem isSheaf_largeSchemePointsPresheaf (Z : AlgebraicGeometry.Scheme.{u}) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       ((largeSchemePointsPresheaf B S hS).obj Z) := by
   have h : Presieve.IsSheaf (BigFppfOver.topology B S hS) (schemePoints B S hS Z) :=
@@ -87,21 +89,21 @@ theorem isSheaf_largeSchemePointsPresheaf (Z : Scheme.{u}) :
 /-- The functor of points of a scheme of arbitrary size, as a functor from schemes to the
 sheaves of large sets on the big fppf site of `S`. -/
 abbrev largeSchemePoints :
-    Scheme.{u} ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)) where
+    AlgebraicGeometry.Scheme.{u} ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)) where
   obj Z := ⟨(largeSchemePointsPresheaf B S hS).obj Z,
     isSheaf_largeSchemePointsPresheaf B S hS Z⟩
   map f := ObjectProperty.homMk ((largeSchemePointsPresheaf B S hS).map f)
 
 /-- A morphism of schemes from an object of the site to `Z`, read as a section over that object
 of the functor of points of `Z`. -/
-abbrev largeSchemePointsSection {Z : Scheme.{u}} {T : BigFppfOver B S hS}
+abbrev largeSchemePointsSection {Z : AlgebraicGeometry.Scheme.{u}} {T : BigFppfOver B S hS}
     (f : (BigFppfOver.toScheme B S hS).obj T ⟶ Z) :
     ((largeSchemePoints B S hS).obj Z).obj.obj (op T) :=
   ULift.up f
 
 /-- Restricting a section of the functor of points along a morphism of the site precomposes the
 corresponding morphism of schemes. -/
-theorem largeSchemePoints_obj_map_section {Z : Scheme.{u}} {T T' : BigFppfOver B S hS}
+theorem largeSchemePoints_obj_map_section {Z : AlgebraicGeometry.Scheme.{u}} {T T' : BigFppfOver B S hS}
     (u : T' ⟶ T) (f : (BigFppfOver.toScheme B S hS).obj T ⟶ Z) :
     ((largeSchemePoints B S hS).obj Z).obj.map u.op (largeSchemePointsSection B S hS f) =
       largeSchemePointsSection B S hS ((BigFppfOver.toScheme B S hS).map u ≫ f) :=
@@ -109,7 +111,7 @@ theorem largeSchemePoints_obj_map_section {Z : Scheme.{u}} {T T' : BigFppfOver B
 
 /-- The morphism of sheaves induced by a morphism of schemes postcomposes the morphism of
 schemes corresponding to a section. -/
-theorem largeSchemePoints_map_hom_app_section {Z Z' : Scheme.{u}} (g : Z ⟶ Z')
+theorem largeSchemePoints_map_hom_app_section {Z Z' : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Z')
     {T : BigFppfOver B S hS} (f : (BigFppfOver.toScheme B S hS).obj T ⟶ Z) :
     ((largeSchemePoints B S hS).map g).hom.app (op T)
         (largeSchemePointsSection B S hS f) =
@@ -119,3 +121,4 @@ theorem largeSchemePoints_map_hom_app_section {Z Z' : Scheme.{u}} (g : Z ⟶ Z')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -77,8 +77,8 @@ variable (s) in
 /-- Both properties over the empty open. -/
 theorem annihilates_and_extends_bot (n : ℕ) :
     Annihilates X L s ⊥ n ∧ Extends X L s ⊥ n :=
-  annihilates_and_extends_of_isZero s ⊥ n (fun G _ => isZero_Hgroup_bot G n)
-    (fun G _ => by rw [bot_inf_eq]; exact isZero_Hgroup_bot G n)
+  annihilates_and_extends_of_isZero s ⊥ n (fun G _ => AlgebraicGeometry.isZero_Hgroup_bot G n)
+    (fun G _ => by rw [bot_inf_eq]; exact AlgebraicGeometry.isZero_Hgroup_bot G n)
 
 variable (s) in
 /-- Both properties over an affine open in positive degree, where the cohomology vanishes by

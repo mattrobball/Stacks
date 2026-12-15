@@ -47,6 +47,7 @@ first four items in its subnamespace `CohomologyRestriction`.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,8 +57,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -244,3 +245,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

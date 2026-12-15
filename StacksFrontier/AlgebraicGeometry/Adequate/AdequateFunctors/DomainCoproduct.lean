@@ -35,6 +35,7 @@ and this is that statement transported to a restricted domain.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -93,3 +94,4 @@ public theorem exists_coproduct_linearlyAdequate_surjective_on
 end AdequateFunctor
 
 end
+end Stacks

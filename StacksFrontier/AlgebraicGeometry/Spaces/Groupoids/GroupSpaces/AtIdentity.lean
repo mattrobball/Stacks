@@ -62,17 +62,19 @@ and part (2) of Stacks 05W1 concludes.
 * [Stacks Project, Tag 0DSI](https://stacks.math.columbia.edu/tag/0DSI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonObj MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Bs : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hBs : IsAlgebraicSpace B S hS Bs}
 
 /-- The unit of a base-changed group algebraic space projects to the unit of the original
@@ -113,23 +115,23 @@ private theorem isQuasiFiniteAt_pointsMap_fst_of_forall_at_one
     (g : Over.mk (𝟙 Bt) ⟶ (GroupAlgebraicSpace.baseChange B S hS hBt f G).obj.X)
     (b : points B S hS Bt) :
     IsQuasiFiniteAt B S hS G.obj.X.hom
-      (pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
+      (pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
         (pointsMap B S hS Bt g.left b)) := by
-  have hiff : ∀ x : points B S hS (pullback G.obj.X.hom f),
+  have hiff : ∀ x : points B S hS (Limits.pullback G.obj.X.hom f),
       IsQuasiFiniteAt B S hS (pullback.snd G.obj.X.hom f) x ↔
         IsQuasiFiniteAt B S hS G.obj.X.hom
-          (pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
+          (pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f) x) :=
     Set.ext_iff.mp (setOf_isQuasiFiniteAt_eq_preimage_of_isPullback B S hS
       (AlgebraicSpaces.isPullback_fiberProduct B S hS
         (ObjectProperty.homMk G.obj.X.hom :
           (⟨G.obj.X.left, G.property⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)
         (ObjectProperty.homMk f : (⟨Bt, hBt⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Bs, hBs⟩)) hG)
-  have hpoint : pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
+  have hpoint : pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
         (pointsMap B S hS Bt
           (MonObj.one
             (X := (GroupAlgebraicSpace.baseChange B S hS hBt f G).obj.X)).left b) =
       pointsMap B S hS Bs (MonObj.one (X := G.obj.X)).left (pointsMap B S hS Bt f b) :=
-    calc pointsMap B S hS (pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
+    calc pointsMap B S hS (Limits.pullback G.obj.X.hom f) (pullback.fst G.obj.X.hom f)
           (pointsMap B S hS Bt
             (MonObj.one
               (X := (GroupAlgebraicSpace.baseChange B S hS hBt f G).obj.X)).left b)
@@ -162,7 +164,7 @@ private noncomputable def sectionMapOfFieldValuedPoint
     (G : GroupAlgebraicSpace B S hS Bs hBs) (p : FieldValuedPoint B S hS G.obj.X.left) :
     (yoneda.obj (p.siteObject B S hS G.obj.X.left) :
         (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⟶
-      pullback G.obj.X.hom (baseOfFieldValuedPoint B S hS G p) :=
+      Limits.pullback G.obj.X.hom (baseOfFieldValuedPoint B S hS G p) :=
   pullback.lift (yonedaEquiv.symm p.value) (𝟙 _) (by
     apply yonedaEquiv.injective
     simp [baseOfFieldValuedPoint, yonedaEquiv_comp])
@@ -183,7 +185,7 @@ class of that point. -/
 private theorem pointsMap_fst_sectionMapOfFieldValuedPoint
     (G : GroupAlgebraicSpace B S hS Bs hBs) (p : FieldValuedPoint B S hS G.obj.X.left) :
     pointsMap B S hS
-        (pullback G.obj.X.hom (baseOfFieldValuedPoint B S hS G p))
+        (Limits.pullback G.obj.X.hom (baseOfFieldValuedPoint B S hS G p))
         (pullback.fst G.obj.X.hom (baseOfFieldValuedPoint B S hS G p))
         (pointsMap B S hS
           (yoneda.obj (p.siteObject B S hS G.obj.X.left) :
@@ -226,7 +228,7 @@ theorem isLocallyQuasiFinite_iff_at_identity (G : GroupAlgebraicSpace B S hS Bs 
 on the big fppf site of `S`. -/
 private abbrev openImmersions : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
 
 /-- The relative diagonal of a monomorphism of presheaves is an open immersion: it is an
@@ -251,7 +253,7 @@ private theorem isOpenImmersion_of_comp_of_isOpenImmersion_pullbackDiagonal
     (hgf : IsOpenImmersion B S hS (g ≫ f))
     (hf : IsOpenImmersion B S hS (pullback.diagonal f)) :
     IsOpenImmersion B S hS g := by
-  let R : MorphismProperty Scheme.{u} := @_root_.AlgebraicGeometry.IsOpenImmersion.{u}
+  let R : MorphismProperty AlgebraicGeometry.Scheme.{u} := @_root_.AlgebraicGeometry.IsOpenImmersion.{u}
   have _ : R.ContainsIdentities := (inferInstance : R.IsMultiplicative).toContainsIdentities
   have _ : R.IsStableUnderComposition := ⟨(inferInstance : R.IsMultiplicative).comp_mem⟩
   let Q : MorphismProperty (BigFppfOver B S hS) := R.inverseImage (BigFppfOver.toScheme B S hS)
@@ -318,7 +320,7 @@ private theorem isUnramified_ι_of_range_eq_setOf_isUnramifiedAt
       simp only [Category.assoc]
     rw [hfac]
     exact (holdsOnEveryEtaleChart_precomp_iso B S hS
-      (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+      (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (asIso β).symm (U.ι ≫ f)).mp hUf
 
 /-- **Stacks 0DSI.** A group algebraic space locally of finite type over its base is unramified
@@ -354,7 +356,7 @@ theorem isUnramified_iff_at_identity (G : GroupAlgebraicSpace B S hS Bs hBs)
     simp
   have heOpen : IsOpenImmersion B S hS e :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-      (isPullback_section_diagonal (W.val.ι ≫ G.obj.X.hom) e hsection) hdiagW
+      (CategoryTheory.Limits.isPullback_section_diagonal (W.val.ι ≫ G.obj.X.hom) e hsection) hdiagW
   have honeOpen : IsOpenImmersion B S hS (MonObj.one (X := G.obj.X)).left := by
     rw [← he]
     exact (openImmersions B S hS).comp_mem e W.val.ι heOpen W.property.2
@@ -365,3 +367,4 @@ theorem isUnramified_iff_at_identity (G : GroupAlgebraicSpace B S hS Bs hBs)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

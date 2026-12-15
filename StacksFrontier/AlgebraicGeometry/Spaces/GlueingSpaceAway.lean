@@ -52,18 +52,20 @@ target for the fppf topology, so the space-level statement follows.
 * [Stacks Project, Tag 0E25](https://stacks.math.columbia.edu/tag/0E25)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasPullbacks_bigFppfOver preservesPullbacks_bigFppfOverToScheme
   pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -165,7 +167,7 @@ theorem glueingAwayRestrict_w :
       (pushoutInl (glueingChartSituation B S hS f hf hy c.u) ⁻¹ᵁ
           glueingChartAwayOpen B S hS f hf hy c).ι ≫
         B.inclusion.map (glueingChartSource B S hS f hf c.u).hom := by
-  rw [morphismRestrict_ι_assoc]
+  rw [AlgebraicGeometry.morphismRestrict_ι_assoc]
   refine congrArg (fun k ↦ (pushoutInl (glueingChartSituation B S hS f hf hy c.u) ⁻¹ᵁ
     glueingChartAwayOpen B S hS f hf hy c).ι ≫ k) ?_
   exact ((Category.assoc _ _ _).symm.trans
@@ -217,10 +219,10 @@ theorem isPullback_glueingAwayRestrict :
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       toScheme_map_glueingAwaySourceHom, toScheme_map_glueingChartSiteInl,
       toScheme_map_glueingAwayRestrict, toScheme_map_glueingAwaySiteHom]
-    exact (morphismRestrict_ι _ _).symm
+    exact (AlgebraicGeometry.morphismRestrict_ι _ _).symm
   · rw [toScheme_map_glueingAwaySourceHom, toScheme_map_glueingChartSiteInl,
       toScheme_map_glueingAwayRestrict, toScheme_map_glueingAwaySiteHom]
-    exact (isPullback_morphismRestrict (pushoutInl (glueingChartSituation B S hS f hf hy c.u))
+    exact (AlgebraicGeometry.isPullback_morphismRestrict (pushoutInl (glueingChartSituation B S hS f hf hy c.u))
       (glueingChartAwayOpen B S hS f hf hy c)).flip
 
 /-! ### The open complement of the fibre in `X'`, and clause (2) -/
@@ -288,8 +290,8 @@ immersion of the chart-level complement followed by the chart of `X'`. -/
 /-- The open immersion of the chart-level complement is an open immersion of presheaves. -/
 theorem isOpenImmersion_yoneda_map_glueingAwaySiteHom :
     IsOpenImmersion B S hS (yoneda.map (glueingAwaySiteHom B S hS f hf hy c)) := by
-  have := MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+  have := CategoryTheory.MorphismProperty.inverseImage_isStableUnderBaseChange (BigFppfOver.toScheme B S hS)
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   exact MorphismProperty.relative_map
     (inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion
       (glueingChartAwayOpen B S hS f hf hy c).ι))
@@ -350,7 +352,7 @@ theorem glueingAwayChart_eq :
   have : Mono (glueingSpaceAway B S hS f hf hy c).ι := inferInstance
   refine (cancel_mono (glueingSpaceAway B S hS f hf hy c).ι).1 ?_
   rw [glueingAwayChart_ι, Category.assoc,
-    (Subfunctor.isPullback_preimage (glueingSpaceChart B S hS f hf hy c)
+    (CategoryTheory.Subfunctor.isPullback_preimage (glueingSpaceChart B S hS f hf hy c)
       (glueingSpaceAway B S hS f hf hy c)).w, ← Category.assoc, glueingAwayLift_ι]
 
 /-- The open complement of the fibre is an open subspace of `X'`: the fibre is closed, being the
@@ -365,7 +367,7 @@ theorem isOpenSubspace_glueingSpaceAway :
 
 /-- A property of the chart of `X'` which is stable under base change and respects isomorphisms
 passes to the chart of the open complement of the fibre. -/
-private theorem presheaf_glueingAwayChart (P : MorphismProperty Scheme.{u})
+private theorem presheaf_glueingAwayChart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.RespectsIso]
     (hP : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
       (glueingSpaceChart B S hS f hf hy c)) :
@@ -378,18 +380,18 @@ private theorem presheaf_glueingAwayChart (P : MorphismProperty Scheme.{u})
   rw [glueingAwayChart_eq]
   exact MorphismProperty.RespectsIso.precomp _ (glueingAwayLift B S hS f hf hy c) _
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (Subfunctor.isPullback_preimage (glueingSpaceChart B S hS f hf hy c)
+      (CategoryTheory.Subfunctor.isPullback_preimage (glueingSpaceChart B S hS f hf hy c)
         (glueingSpaceAway B S hS f hf hy c)).flip hP)
 
 /-- The chart of the open complement is surjective after every representable base change. -/
 theorem surjective_glueingAwayChart :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingAwayChart B S hS f hf hy c) :=
   presheaf_glueingAwayChart B S hS f hf hy c _ (surjective_glueingSpaceChart B S hS f hf hy c)
 
 /-- The chart of the open complement is étale after every representable base change. -/
 theorem etale_glueingAwayChart :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingAwayChart B S hS f hf hy c) :=
   presheaf_glueingAwayChart B S hS f hf hy c _ (etale_glueingSpaceChart B S hS f hf hy c)
 
@@ -479,7 +481,7 @@ theorem isOpenImmersion_glueingSpaceRestrict :
     (surjective_glueingAwayChart B S hS f hf hy c)
     (etale_glueingAwayChart B S hS f hf hy c)
     (presheaf_pullback_snd_of_isPullback
-      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+      (P := (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (isPullback_glueingSpaceRestrict B S hS f hf hy c) inferInstance)
 
 /-- The restriction to the complement of the fibre is surjective on points: the chart of the
@@ -543,7 +545,7 @@ Noetherianity of the chosen chart by Stacks 03E8. -/
 @[stacks 0EDM]
 theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsIntegralHom B S hS f.hom) {k : Type u} [Field k]
-    (hk : B.Contains (Spec (CommRingCat.of k))) (σ : Spec (CommRingCat.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (σ : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ S)
     (y : yoneda.obj (BigFppfOver.mk B S hS hk σ) ⟶ Y.obj) (hy : IsClosedImmersion B S hS y) :
     ∃ (X' : AlgebraicSpaces B S hS) (g : X ⟶ X') (h : X' ⟶ Y),
       g ≫ h = f ∧
@@ -558,7 +560,7 @@ theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X 
         Set.range (pointsMap B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ)) x') = {p}) ∧
       (IsFinite B S hS f.hom →
         HasEtaleLocalProperty B S hS Y.obj
-          (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) →
+          (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) →
         IsFinite B S hS h.hom) := by
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := BigFppfOver.hasSheafify_type B S hS
   obtain ⟨c⟩ := EtaleChartRelation.exists_of_isAlgebraicSpace Y.property
@@ -569,10 +571,10 @@ theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X 
   -- the source of `y` has exactly one point
   obtain ⟨q⟩ : Nonempty (points B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ))) :=
     ⟨(schemePointsHomeomorph B S hS _).symm
-      (show Spec (CommRingCat.of k) from default)⟩
+      (show AlgebraicGeometry.Spec (CommRingCat.of k) from default)⟩
   have hq : ∀ q' : points B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ)), q' = q := fun q' ↦
     (schemePointsHomeomorph B S hS _).injective
-      (Subsingleton.elim (α := Spec (CommRingCat.of k)) _ _)
+      (Subsingleton.elim (α := AlgebraicGeometry.Spec (CommRingCat.of k)) _ _)
   have hrange : Set.range (pointsMap B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ))
       (glueingSpacePoint B S hS f hf hy c)) =
       {pointsMap B S hS _ (glueingSpacePoint B S hS f hf hy c) q} := by
@@ -596,10 +598,11 @@ theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X 
     have : _root_.AlgebraicGeometry.IsLocallyNoetherian
         ((BigFppfOver.toScheme B S hS).obj c.U) :=
       (exists_atlas_iff_forall_etale B S hS Y.obj
-        (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)
         Y.property).mp hnoeth c.U c.u c.etale_u
     exact isFinite_glueingSpaceToBase B S hS f hf hy c hfin
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

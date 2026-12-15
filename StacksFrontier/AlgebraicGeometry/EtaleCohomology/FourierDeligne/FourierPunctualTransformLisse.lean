@@ -57,8 +57,8 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -66,7 +66,7 @@ local notation "𝔸f" => affineLineStructureMap k
 the direct image of its restriction to the reduced closed complement `Z` of an open where it
 vanishes, `Z` is finite étale over `k` and the restriction is locally constant on `Z`. -/
 theorem isFiniteTypeLocallyConstant_homology_zero_fourierTransform_of_isPunctual
-    (j : CompactificationOf (Over.mk 𝔸f)) (P : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (P : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hP : IsPunctualEtaleModule Λ P) (hPc : IsConstructibleEtaleModule Λ P) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (Spec (.of (Polynomial k))).smallEtaleTopology
@@ -77,9 +77,9 @@ theorem isFiniteTypeLocallyConstant_homology_zero_fourierTransform_of_isPunctual
   have := hjU
   have := hU
   let i := closedComplementι jU
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : IsFinite (i ≫ 𝔸f) := isFinite_closedComplementι_comp_of_irreducibleSpace 𝔸f jU
-    (topologicalKrullDim_specPolynomial k).le
+    (AlgebraicGeometry.topologicalKrullDim_specPolynomial k).le
   have : Etale (i ≫ 𝔸f) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_of_isFinite_of_isReduced (i ≫ 𝔸f)
   have hN := isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule_of_isFinite Λ (i ≫ 𝔸f)
@@ -103,7 +103,7 @@ free of finite rank on `𝔸¹_k`: `C` is punctual (generic vanishing of geometr
 the twist input `FourierTwistNoConstantQuotientInput`) and constructible (Tag 0GL0). -/
 theorem isFiniteTypeLocallyConstant_homology_zero_fourierTransform_homology_two
     (hT : FourierTwistNoConstantQuotientInput.{u}) (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (Spec (.of (Polynomial k))).smallEtaleTopology
@@ -130,8 +130,8 @@ locally constant with finite values on a nonempty open, `n • H¹(Φ(α)) = 0` 
 `n • 𝟙 A = 0`. -/
 theorem nsmul_id_eq_zero_of_nsmul_homology_one_fourierTransform_map_of_twist
     (hT : FourierTwistNoConstantQuotientInput.{u}) (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {A : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (α : A ⟶ (DerivedCategory.Plus.homologyFunctor _ 1).obj

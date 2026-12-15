@@ -65,6 +65,7 @@ of the filtered colimit *free*, which is strictly more general than the pinned c
 * [Stacks Project, Tag 096E](https://stacks.math.columbia.edu/tag/096E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -367,3 +368,4 @@ theorem Algebra.IdentifiesLocalRings.of_isIndZariski {A : Type u} {B : Type v} [
   exact E.bijective.comp hbij
 
 end
+end Stacks

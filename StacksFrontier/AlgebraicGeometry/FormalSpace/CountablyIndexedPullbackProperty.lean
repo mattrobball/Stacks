@@ -57,15 +57,17 @@ source's hypothesis that `P` be local.
 * [Stacks Project, Tag 0GBC](https://stacks.math.columbia.edu/tag/0GBC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A countably indexed fppf sheaf is a chart of the class `WAdm^count`: it is the formal
 spectrum of a countably indexed weakly admissible topological ring, namely the limit of the
@@ -100,7 +102,7 @@ rings, which has a countable fundamental system of neighbourhoods of `0` by Lemm
 theorem isCountablyIndexed_pullback_of_isCountablyIndexed {U V W : FppfSheaf B S hS}
     (t : U ⟶ V) (s : W ⟶ V) (hU : IsCountablyIndexed B S hS U)
     (hV : IsCountablyIndexed B S hS V) (hW : IsCountablyIndexed B S hS W) :
-    IsCountablyIndexed B S hS (pullback t s) := by
+    IsCountablyIndexed B S hS (Limits.pullback t s) := by
   obtain ⟨A₀, j0a, j0b, j0c, j0d, ⟨h₀, hc₀⟩, D₀, ⟨eV⟩⟩ :=
     isChartOfClass_isCountablyWeaklyAdmissible_of_isCountablyIndexed B S hS hV
   obtain ⟨A₁, j1a, j1b, j1c, j1d, ⟨h₁, hc₁⟩, D₁, ⟨eU⟩⟩ :=
@@ -144,10 +146,10 @@ theorem isFormalAlgebraicSpace_pullback_of_chartCovers
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j)) :
-    IsFormalAlgebraicSpace B S hS (pullback f g) := by
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j)) :
+    IsFormalAlgebraicSpace B S hS (Limits.pullback f g) := by
   obtain ⟨Λ, T, -, c, -, -, hc, -⟩ :=
     exists_affineEtaleCover_chartFactorization_pullback_snd B S hS f g V v hV U a hU W b hW
   exact ⟨satisfiesSetTheoreticCondition_pullback_of_hasRepresentableRelativeProducts B S hS f g
@@ -168,16 +170,16 @@ theorem isLocallyCountablyIndexed_pullback_of_chartCovers
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVc : ∀ j, IsCountablyIndexed B S hS (V j))
     (hUc : ∀ j i, IsCountablyIndexed B S hS (U j i))
     (hWc : ∀ j k, IsCountablyIndexed B S hS (W j k)) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) := by
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨isFormalAlgebraicSpace_pullback_of_chartCovers B S hS f g hX hY hZ V v hV U a hU W b
-    hW, Σ j, I j × K j, fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+    hW, Σ j, I j × K j, fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     fun p ↦ ?_, fun p ↦ ?_,
@@ -195,12 +197,12 @@ theorem isLocallyCountablyIndexed_pullback_of_chartCovers
 section TargetCover
 
 variable {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z ⟶ Y) {V U W : FppfSheaf B S hS}
-  (v : V ⟶ Y) (a : U ⟶ pullback v f) (b : W ⟶ pullback v g)
+  (v : V ⟶ Y) (a : U ⟶ Limits.pullback v f) (b : W ⟶ Limits.pullback v g)
 
 /-- The comparison `W ×_Z (X ×_Y Z) ⟶ V ×_Y X` for a chart `b : W ⟶ V ×_Y Z`, induced by the
 map `W ⟶ V` and the projection `X ×_Y Z ⟶ X`. -/
 private def chartFibreCompare :
-    pullback (b ≫ pullback.snd v g) (pullback.snd f g) ⟶ pullback v f :=
+    Limits.pullback (b ≫ pullback.snd v g) (pullback.snd f g) ⟶ Limits.pullback v f :=
   pullback.lift (pullback.fst (b ≫ pullback.snd v g) (pullback.snd f g) ≫ b ≫ pullback.fst v g)
     (pullback.snd (b ≫ pullback.snd v g) (pullback.snd f g) ≫ pullback.fst f g) (by
       have h := pullback.condition (f := b ≫ pullback.snd v g) (g := pullback.snd f g) =≫ g
@@ -210,8 +212,8 @@ private def chartFibreCompare :
 /-- The map `U ×_V W ⟶ W ×_Z (X ×_Y Z)` from a chart fibre product to the fibre of `pr₂` over
 the chart `W ⟶ Z`. -/
 private def chartFibreMap :
-    pullback (a ≫ pullback.fst v f) (b ≫ pullback.fst v g) ⟶
-      pullback (b ≫ pullback.snd v g) (pullback.snd f g) :=
+    Limits.pullback (a ≫ pullback.fst v f) (b ≫ pullback.fst v g) ⟶
+      Limits.pullback (b ≫ pullback.snd v g) (pullback.snd f g) :=
   pullback.lift (pullback.snd (a ≫ pullback.fst v f) (b ≫ pullback.fst v g))
     (chartPullbackMap B S hS f g v a b) (chartPullbackMap_comp_snd B S hS f g v a b).symm
 
@@ -270,9 +272,9 @@ theorem hasPropertyAfterTargetCover_pullback_snd_of_chartPresentations
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS C (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS C (U j i))
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS C P f)
@@ -282,9 +284,9 @@ theorem hasPropertyAfterTargetCover_pullback_snd_of_chartPresentations
   refine ⟨Σ j, K j, fun p ↦ W p.1 p.2, fun p ↦ b p.1 p.2 ≫ pullback.snd (v p.1) g,
     ⟨fun p ↦ (hW p.1).1 p.2, fun p ↦ IsRepresentableEtale.comp B S hS ((hW p.1).2.1 p.2)
       (isRepresentableEtale_pullback_snd B S hS (v p.1) g (hV.2.1 p.1)),
-      Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (v j) g) b
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g v hV.2.2) fun j ↦ (hW j).2.2⟩,
-    fun p ↦ ⟨I p.1, fun i ↦ pullback (a p.1 i ≫ pullback.fst (v p.1) f)
+      CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (v j) g) b
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g v hV.2.2) fun j ↦ (hW j).2.2⟩,
+    fun p ↦ ⟨I p.1, fun i ↦ Limits.pullback (a p.1 i ≫ pullback.fst (v p.1) f)
       (b p.1 p.2 ≫ pullback.fst (v p.1) g),
       fun i ↦ chartFibreMap B S hS f g (v p.1) (a p.1 i) (b p.1 p.2),
       ⟨fun i ↦ ?_, fun i ↦ ?_, ?_⟩, fun i ↦ ?_⟩⟩
@@ -323,19 +325,19 @@ theorem hasPropertyAfterSourceCoverOfClass_pullback_snd_of_chartPresentations
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS C (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS C (U j i))
     (hWch : ∀ j k, IsChartOfClass B S hS C (W j k))
     (hTch : ∀ j i k, IsChartOfClass B S hS C
-      (pullback (a j i ≫ pullback.fst (v j) f) (b j k ≫ pullback.fst (v j) g)))
+      (Limits.pullback (a j i ≫ pullback.fst (v j) f) (b j k ≫ pullback.fst (v j) g)))
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS C P f)
     (hg : HasPropertyOnEveryAffineEtaleDiagram B S hS C Q g) :
     HasPropertyAfterSourceCoverOfClass B S hS C P (pullback.snd f g) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  refine ⟨Σ j, I j × K j, fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+  refine ⟨Σ j, I j × K j, fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     ⟨fun p ↦ ?_, fun p ↦ ?_,
@@ -384,7 +386,7 @@ theorem isLocallyCountablyIndexed_pullback_and_hasPropertyAfterCovers_of_etale
     (hZ : IsLocallyCountablyIndexed B S hS Z)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible P f) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) ∧
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) ∧
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
         (pullback.snd f g) ∧
       HasPropertyAfterSourceCoverOfClass B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
@@ -425,3 +427,4 @@ theorem isLocallyCountablyIndexed_pullback_and_hasPropertyAfterCovers_of_etale
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

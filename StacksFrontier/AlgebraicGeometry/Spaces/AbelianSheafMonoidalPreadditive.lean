@@ -101,17 +101,17 @@ universe u v
 
 namespace AddCommGrpCat
 
-attribute [local instance] AddCommGrpCat.monoidalCategory
-  AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
-  AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory
+  Stacks.AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
+  Stacks.AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
 
 /-- **The equivalence presenting abelian groups as modules over a universe-lifted copy of the
 integers is additive.** On morphisms it changes nothing: a morphism of modules over
 `AddCommGrpCat.ULiftInt` is an additive map, and restricting the scalars along
 `ULift.ringEquiv.symm` and then forgetting them leaves that map alone. So addition of morphisms
 is preserved by definition. -/
-instance uliftIntEquivalenceFunctorAdditive :
-    (AddCommGrpCat.uliftIntEquivalence.{v}).functor.Additive where
+instance _root_.Stacks.AddCommGrpCat.uliftIntEquivalenceFunctorAdditive :
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}).functor.Additive where
   map_add := by intros; rfl
 
 /-- **The tensor product of abelian groups is bilinear on morphisms.**
@@ -121,12 +121,12 @@ the tensor product is already known, along the monoidal equivalence
 `AddCommGrpCat.uliftIntEquivalence` that the monoidal structure itself was transported along. The
 transport is `CategoryTheory.monoidalPreadditive_of_additiveSection`, whose additive section is
 the inverse of the equivalence and whose isomorphism is its counit. -/
-instance monoidalPreadditive : MonoidalPreadditive AddCommGrpCat.{v} :=
-  monoidalPreadditive_of_additiveSection
-    (AddCommGrpCat.uliftIntEquivalence.{v}).functor
-    (AddCommGrpCat.uliftIntEquivalence.{v}).inverse
+instance _root_.Stacks.AddCommGrpCat.monoidalPreadditive : MonoidalPreadditive AddCommGrpCat.{v} :=
+  Stacks.CategoryTheory.monoidalPreadditive_of_additiveSection
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}).functor
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}).inverse
     inferInstance
-    (AddCommGrpCat.uliftIntEquivalence.{v}).counitIso
+    (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}).counitIso
 
 end AddCommGrpCat
 
@@ -155,7 +155,7 @@ tensoring *complexes* of abelian sheaves. What it unblocks immediately is
 `Stacks.Cohomology.Leray.hasMapBifunctor_curriedTensor_of_isZero` below. -/
 instance abelianSheafMonoidalPreadditive (X : TopCat.{u}) :
     MonoidalPreadditive (AbelianSheaf X) :=
-  monoidalPreadditive_of_additiveSection
+  CategoryTheory.monoidalPreadditive_of_additiveSection
     (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     inferInstance

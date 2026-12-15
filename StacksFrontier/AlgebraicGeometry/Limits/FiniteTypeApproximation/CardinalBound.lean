@@ -31,6 +31,7 @@ fppf site, to a system produced by Noetherian approximation.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,8 +39,10 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance] indexPreorder indexNonempty indexDirected
 
@@ -48,19 +51,19 @@ attribute [local instance] indexPreorder indexNonempty indexDirected
 affine cover of the complement of the open, keeping track of the size of the index: each step is
 `AlgebraicGeometry.exists_finiteTypeApproximation_of_sup_affine_card` on an open of `S`, whose size
 is at most that of `S`. -/
-private theorem exists_card_aux (S : Scheme.{u}) (hS : CompactSpace S)
+private theorem exists_card_aux (S : AlgebraicGeometry.Scheme.{u}) (hS : CompactSpace S)
     (hQS : QuasiSeparatedSpace S) (n : ℕ) :
     ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : Iᵒᵈ ⥤ Scheme.{u}),
-      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (D.map f)) →
-      (∀ i, LocallyOfFiniteType (terminal.from (D.obj i))) →
-      (∀ i, QuasiCompact (terminal.from (D.obj i))) →
-      ∀ (U : S.Opens), CompactSpace (U : Scheme.{u}) →
-      ∀ (A : Fin n → S.Opens), (∀ l, IsAffineOpen (A l)) → U ⊔ ⨆ l, A l = ⊤ →
-      ∀ (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D),
-        IsLimit (Cone.mk (U : Scheme.{u}) p) →
+      (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}),
+      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)) →
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))) →
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))) →
+      ∀ (U : S.Opens), CompactSpace (U : AlgebraicGeometry.Scheme.{u}) →
+      ∀ (A : Fin n → S.Opens), (∀ l, AlgebraicGeometry.IsAffineOpen (A l)) → U ⊔ ⨆ l, A l = ⊤ →
+      ∀ (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D),
+        IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p) →
         ∃ Q : FiniteTypeApproximation D S U p, IsCofinal Q ∧
-          Cardinal.mk Q.indexType ≤ max (Cardinal.mk I) S.size := by
+          Cardinal.mk Q.indexType ≤ max (Cardinal.mk I) (size S) := by
   have := hS
   have := hQS
   induction n with
@@ -75,23 +78,23 @@ private theorem exists_card_aux (S : Scheme.{u}) (hS : CompactSpace S)
     set V : S.Opens := U ⊔ A 0 with hVdef
     have hUV : U ≤ V := le_sup_left
     have hAV : A 0 ≤ V := le_sup_right
-    have hVc : CompactSpace (V : Scheme.{u}) := by
+    have hVc : CompactSpace (V : AlgebraicGeometry.Scheme.{u}) := by
       rw [hVdef]
       exact compactSpace_sup U (A 0) hUc (hA 0).isCompact
-    have hVqs : QuasiSeparatedSpace (V : Scheme.{u}) :=
+    have hVqs : QuasiSeparatedSpace (V : AlgebraicGeometry.Scheme.{u}) :=
       QuasiSeparatedSpace.of_isOpenEmbedding V.ι.isOpenEmbedding
-    have hU1c : CompactSpace ((V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) : Scheme.{u}) :=
+    have hU1c : CompactSpace ((V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) :=
       Scheme.Opens.compactSpace_preimage_ι V hUV hUc
-    have hA1 : IsAffineOpen (V.ι ⁻¹ᵁ A 0 : (V : Scheme.{u}).Opens) :=
+    have hA1 : AlgebraicGeometry.IsAffineOpen (V.ι ⁻¹ᵁ A 0 : (V : AlgebraicGeometry.Scheme.{u}).Opens) :=
       Scheme.Opens.isAffineOpen_preimage_ι V hAV (hA 0)
-    have hcovV : (V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = ⊤ := by
-      have h : (V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = V.ι ⁻¹ᵁ V := rfl
+    have hcovV : (V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = ⊤ := by
+      have h : (V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) ⊔ V.ι ⁻¹ᵁ A 0 = V.ι ⁻¹ᵁ V := rfl
       rw [h]
-      exact Scheme.Opens.ι_preimage_self V
+      exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self V
     set σ := Scheme.Opens.isoPreimage V hUV with hσ
-    set p₁ := ((Cone.mk (U : Scheme.{u}) p).extend σ.inv).π with hp₁def
+    set p₁ := ((Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p).extend σ.inv).π with hp₁def
     have hp₁ : IsLimit (Cone.mk
-        ((V.ι ⁻¹ᵁ U : (V : Scheme.{u}).Opens) : Scheme.{u}) p₁) := by
+        ((V.ι ⁻¹ᵁ U : (V : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) p₁) := by
       refine IsLimit.ofIsoLimit hp (Cone.ext σ ?_)
       intro j
       simp [hp₁def]
@@ -111,7 +114,7 @@ private theorem exists_card_aux (S : Scheme.{u}) (hS : CompactSpace S)
       obtain ⟨j₁, hj₁⟩ := hQ₁ i
       obtain ⟨j, hj⟩ := hQ₂ j₁
       exact ⟨j, hj₁.trans (Q₁.index.monotone hj)⟩
-    · have hVS : (V : Scheme.{u}).size ≤ S.size := S.size_coe_opens_le V
+    · have hVS : (size (V : AlgebraicGeometry.Scheme.{u})) ≤ (size S) := (size_coe_opens_le S V)
       change Cardinal.mk Q₂.indexType ≤ _
       exact hc₂.trans (max_le (hc₁.trans (max_le_max le_rfl hVS)) (le_max_right _ _))
 
@@ -127,16 +130,16 @@ morphisms. Then that system extends to such a system approximating `S`, compatib
 `U`, whose reindexing to `I` is cofinal and whose index set has cardinality at most that of `I`
 and the size of `S`. -/
 theorem exists_finiteTypeApproximation_card_le {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-    [∀ i, QuasiCompact (terminal.from (D.obj i))]
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
-    [CompactSpace (U : Scheme.{u})]
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (U : Scheme.{u}) p)) :
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+    [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+    (S : AlgebraicGeometry.Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens)
+    [CompactSpace (U : AlgebraicGeometry.Scheme.{u})]
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) p)) :
     ∃ Q : Scheme.FiniteTypeApproximation D S U p, Q.IsCofinal ∧
-      Cardinal.mk Q.indexType ≤ max (Cardinal.mk I) S.size := by
+      Cardinal.mk Q.indexType ≤ max (Cardinal.mk I) (AlgebraicGeometry.Scheme.size S) := by
   obtain ⟨n, A, hA⟩ := Scheme.exists_finite_affineOpens_sup_eq_top S U
   exact Scheme.FiniteTypeApproximation.exists_card_aux S ‹_› ‹_› n D (fun f ↦ inferInstance)
     (fun i ↦ inferInstance) (fun i ↦ inferInstance) U ‹_›
@@ -146,30 +149,31 @@ theorem exists_finiteTypeApproximation_card_le {I : Type u} [Preorder I] [Nonemp
 the inverse limit of an inverse system of schemes over a directed set of cardinality at most the
 size of `S`, whose transition morphisms are affine and whose every stage is of finite type over
 the integers. -/
-theorem Scheme.exists_isLimit_affine_locallyOfFiniteType_card_le (S : Scheme.{u})
+theorem Scheme.exists_isLimit_affine_locallyOfFiniteType_card_le (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Iᵒᵈ ⥤ Scheme.{u}) (c : (Functor.const Iᵒᵈ).obj S ⟶ F),
-      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), IsAffineHom (F.map f)) ∧
-      (∀ i, LocallyOfFiniteType (terminal.from (F.obj i))) ∧
-      (∀ i, QuasiCompact (terminal.from (F.obj i))) ∧
-      Nonempty (IsLimit (Cone.mk S c)) ∧ Cardinal.mk I ≤ S.size := by
-  have : IsEmpty ((⊥ : S.Opens) : Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
-  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (f : i ⟶ j), IsAffineHom ((botDiagram S).map f) :=
-    fun _ ↦ inferInstanceAs (IsAffineHom (𝟙 _))
-  have : ∀ i, LocallyOfFiniteType (terminal.from ((botDiagram S).obj i)) :=
-    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
-  have : ∀ i, QuasiCompact (terminal.from ((botDiagram S).obj i)) :=
-    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : Scheme.{u})
-  have : CompactSpace ((⊥ : S.Opens) : Scheme.{u}) := inferInstance
+      (F : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (c : (Functor.const Iᵒᵈ).obj S ⟶ F),
+      (∀ {i j : Iᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map f)) ∧
+      (∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (F.obj i))) ∧
+      (∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (F.obj i))) ∧
+      Nonempty (IsLimit (Cone.mk S c)) ∧ Cardinal.mk I ≤ (size S) := by
+  have : IsEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstanceAs (IsEmpty (∅ : Set S))
+  have : ∀ {i j : PUnit.{u + 1}ᵒᵈ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((botDiagram S).map f) :=
+    fun _ ↦ inferInstanceAs (AlgebraicGeometry.IsAffineHom (𝟙 _))
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((botDiagram S).obj i)) :=
+    fun _ ↦ locallyOfFiniteType_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from ((botDiagram S).obj i)) :=
+    fun _ ↦ quasiCompact_terminal_from_of_isEmpty ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
+  have : CompactSpace ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}) := inferInstance
   obtain ⟨Q, -, hQ⟩ := exists_finiteTypeApproximation_card_le (botDiagram S) S ⊥ (𝟙 _)
-    (isLimitConstConePUnit ((⊥ : S.Opens) : Scheme.{u}))
+    (isLimitConstConePUnit ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u}))
   refine ⟨Q.indexType, Q.indexPreorder, Q.indexNonempty, Q.indexDirected, Q.ambient,
     Q.ambientCone, Q.transition_affine, Q.locallyOfFiniteType, Q.quasiCompact,
     ⟨Q.ambientCone_isLimit⟩, hQ.trans (max_le ?_ le_rfl)⟩
   rw [Cardinal.mk_punit]
-  exact Cardinal.one_le_aleph0.trans S.aleph0_le_size
+  exact Cardinal.one_le_aleph0.trans (aleph0_le_size S)
 
 end AlgebraicGeometry
 
 end
+end Stacks

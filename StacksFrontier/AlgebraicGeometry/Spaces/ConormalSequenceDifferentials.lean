@@ -480,16 +480,18 @@ than writing `r • d(a)` out a second time.
 * [Stacks Project, Tag 01UZ](https://stacks.math.columbia.edu/tag/01UZ), the scheme case.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Ideal
 
@@ -746,3 +748,4 @@ end FirstMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,13 +49,15 @@ this strictly smaller than `dim D_p^∧ = dim D_p = dim E_q = dim E_q^∧` ([Sta
 * [Stacks Project, Tag 00OK](https://stacks.math.columbia.edu/tag/00OK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The maximal ideal of a local ring maps into the maximal ideal along a local homomorphism. -/
 theorem map_maximalIdeal_le_of_isLocalHom (A B : Type*) [CommRing A] [CommRing B]
@@ -238,3 +240,4 @@ theorem finite_faithfulSMul_finrank_le_adicCompletion_of_isLocalization (D E : T
 end AlgebraicGeometry
 
 end
+end Stacks

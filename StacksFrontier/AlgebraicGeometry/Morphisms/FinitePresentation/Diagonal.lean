@@ -31,7 +31,9 @@ identity.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory Limits
 
@@ -41,19 +43,20 @@ universe u
 @[stacks 0818 "local finite-presentation assertion",
   ega "IV 17.4.1.2" "Delta loc. of fin. pres.",
   ega "IV 1.4.3.1"]
-lemma locallyOfFinitePresentation_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] : LocallyOfFinitePresentation (pullback.diagonal f) :=
+lemma locallyOfFinitePresentation_diagonal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.diagonal f) :=
   @locallyOfFinitePresentation_of_comp _ _ _ (pullback.diagonal f) (pullback.fst f f)
-    (by simpa using (inferInstance : LocallyOfFinitePresentation (𝟙 X))) inferInstance
+    (by simpa using (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 X))) inferInstance
 
 /-- The diagonal of a quasi-separated morphism locally of finite type is of finite
 presentation. -/
 @[stacks 0818 "finite-presentation assertion",
   ega "IV 1.4.3.1" "special case",
   ega "IV 17.4.1.2" "special case"]
-lemma finitePresentation_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiSeparated f] [LocallyOfFiniteType f] :
+lemma finitePresentation_diagonal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] :
     AlgebraicGeometry.FinitePresentation (pullback.diagonal f) :=
   ⟨locallyOfFinitePresentation_diagonal f, inferInstance, inferInstance⟩
 
 end AlgebraicGeometry
+end Stacks

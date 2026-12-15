@@ -27,22 +27,24 @@ which identifies relative ampleness over an affine base with ampleness.
 * [Stacks Project, Tag 01VK](https://stacks.math.columbia.edu/tag/01VK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `V` be an affine scheme of the site, `f : X ⟶ V` a morphism from an algebraic space and
 `L` an invertible `𝒪_X`-module. Then `L` is ample relative to `f` (Stacks 0D31) if and only if
 `X` is a scheme `U`, through an isomorphism `h_U ≅ X`, on which the restriction of `L` is an
 invertible and ample module (Stacks 01PS). -/
 theorem isRelativelyAmple_iff_exists_isAmple_of_isAffine (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ schemeSpace V) (L : Modules.{u, u} B S hS X.obj X.property)
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -60,3 +62,4 @@ theorem isRelativelyAmple_iff_exists_isAmple_of_isAffine (V : BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

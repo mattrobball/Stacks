@@ -48,6 +48,7 @@ quasi-separated (Stacks 03M9).
 * `AlgebraicGeometry.Space.exists_pow_comp_cokernel_eq_zero`: step 1.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -57,15 +58,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
 
@@ -145,7 +147,7 @@ theorem isZero_modulePullback_cokernel_complementUnit (G : Modules.{u, u} B S hS
     (idealComplementι B S hS Y I)).map (complementUnit B S hS Y I G)))
     (PreservesCokernel.iso (modulePullback B S hS (idealComplementι B S hS Y I)) _)
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) (hYqc : IsQuasiCompactSpace B S hS Y.obj)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hUqc : IsQuasiCompactSpace B S hS (idealComplement B S hS Y I).obj)
 
@@ -199,8 +201,8 @@ include hYqs hUqc in
 quasi-compact and `Y` quasi-separated (Stacks 073B), and quasi-separated, being a monomorphism;
 so Stacks 03M9 applies. -/
 theorem isQuasicoherentOnSite_complementPushPull (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite) :
-    (complementPushPull B S hS Y I G).IsQuasicoherentOnSite :=
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (complementPushPull B S hS Y I G)) :=
   isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS (idealComplementι B S hS Y I)
     (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hUqc
       (idealComplementι B S hS Y I).hom)
@@ -213,7 +215,7 @@ include hZ hYqc hYqs hUqc in
 `𝒪_Y ⟶ coker η` is a finite type quasi-coherent module vanishing on the open complement, hence
 killed by a power of `ℐ`. -/
 theorem exists_pow_comp_cokernel_eq_zero (hI : IsFiniteTypeQuasicoherentIdeal B S hS Y I)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (s : SheafOfModules.unit (structureRingSheaf B S hS (idealComplement B S hS Y I)) ⟶
       (restrictToIdealComplement B S hS Y I).obj G) :
     ∃ n : ℕ, idealSheafPowModuleι B S hS Y I (n + 1) ≫ complementSection B S hS Y I G s ≫
@@ -224,11 +226,11 @@ theorem exists_pow_comp_cokernel_eq_zero (hI : IsFiniteTypeQuasicoherentIdeal B 
   have : Epi (Abelian.factorThruImage c) := Abelian.instEpiFactorThruImage c
   have : Mono (Abelian.image.ι c) := equalizer.ι_mono
   have hH := isQuasicoherentOnSite_complementPushPull B S hS Y I hZ hYqs hUqc G hG
-  have hC : (cokernel (complementUnit B S hS Y I G)).IsQuasicoherentOnSite :=
+  have hC : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel (complementUnit B S hS Y I G))) :=
     ObjectProperty.prop_cokernel _ _ hG hH
-  have hunit : (unitSheafModule B S hS Y).IsQuasicoherentOnSite :=
-    SheafOfModules.isQuasicoherentOnSite_unit _
-  have hM₀q : (Abelian.image c).IsQuasicoherentOnSite :=
+  have hunit : (Stacks.SheafOfModules.IsQuasicoherentOnSite (unitSheafModule B S hS Y)) :=
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _
+  have hM₀q : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Abelian.image c)) :=
     ObjectProperty.prop_kernel _ _ hC (ObjectProperty.prop_cokernel _ c hunit hC)
   have hM₀ft : SheafOfModules.IsFiniteTypeOnSite (Abelian.image c) :=
     Stacks.SheafOfModules.isFiniteTypeOnSite_of_epi (Abelian.factorThruImage c)
@@ -267,10 +269,10 @@ factorization of `t` is quasi-coherent (for quasi-coherent `𝒢`, `ℋ`, `𝒟`
 is an epimorphism which becomes an isomorphism on the open complement, and its projection to `𝒢`
 followed by `η` is its projection to `𝒟` followed by `t`. -/
 theorem exists_pullback_stage {G H D : Modules.{u, u} B S hS Y.obj Y.property}
-    (hG : G.IsQuasicoherentOnSite) (hH : H.IsQuasicoherentOnSite) (hD : D.IsQuasicoherentOnSite)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H)) (hD : (Stacks.SheafOfModules.IsQuasicoherentOnSite D))
     (η : G ⟶ H) (hRη : IsIso ((restrictToIdealComplement B S hS Y I).map η))
     (t : D ⟶ H) (ht : t ≫ cokernel.π η = 0) :
-    ∃ (P : Modules.{u, u} B S hS Y.obj Y.property) (_ : P.IsQuasicoherentOnSite)
+    ∃ (P : Modules.{u, u} B S hS Y.obj Y.property) (_ : (Stacks.SheafOfModules.IsQuasicoherentOnSite P))
       (q : P ⟶ G) (ρ : P ⟶ D),
       Epi ρ ∧ IsIso ((restrictToIdealComplement B S hS Y I).map ρ) ∧ q ≫ η = ρ ≫ t := by
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS Y.obj Y.property
@@ -281,9 +283,9 @@ theorem exists_pullback_stage {G H D : Modules.{u, u} B S hS Y.obj Y.property}
   have hefac : e ≫ Abelian.image.ι η = η := by rw [he]; exact Abelian.image.fac η
   have htfac : t' ≫ Abelian.image.ι η = t := by rw [ht']; exact kernel.lift_ι (cokernel.π η) t ht
   have : Epi e := by rw [he]; exact Abelian.instEpiFactorThruImage η
-  have hIm : (Abelian.image η).IsQuasicoherentOnSite :=
+  have hIm : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Abelian.image η)) :=
     ObjectProperty.prop_kernel _ _ hH (ObjectProperty.prop_cokernel _ η hG hH)
-  have hP : (pullback e t').IsQuasicoherentOnSite :=
+  have hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Limits.pullback e t')) :=
     ObjectProperty.prop_of_isLimit_kernelFork _
       (Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct e t')
       (ObjectProperty.prop_biprod _ hG hD) hIm
@@ -304,7 +306,7 @@ theorem exists_pullback_stage {G H D : Modules.{u, u} B S hS Y.obj Y.property}
         rw [hfac]; infer_instance
       exact mono_of_mono _ ((restrictToIdealComplement B S hS Y I).map (Abelian.image.ι η))
     exact isIso_of_mono_of_epi _
-  refine ⟨pullback e t', hP, pullback.fst e t', pullback.snd e t',
+  refine ⟨Limits.pullback e t', hP, pullback.fst e t', pullback.snd e t',
     Abelian.epi_pullback_of_epi_f e t', ?_, ?_⟩
   · have h1 := PreservesPullback.iso_hom_snd (restrictToIdealComplement B S hS Y I) e t'
     rw [← h1]
@@ -340,7 +342,7 @@ vanishes**: every chart is covered by charts mapping to the surjective one
 (`AlgebraicGeometry.Space.exists_covering_through_affine_over`). -/
 theorem eq_zero_of_generates_of_surjective {M Z : Modules.{u, u} B S hS Y.obj Y.property}
     {W : SmallEtale B S hS Y.obj}
-    (hW : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hW : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf W.obj.hom)
     {n : ℕ} (s : Fin n → M.val.obj (op W))
     (hs : PresheafOfModules.Generates (SmallEtale.topology B S hS Y.obj) M.val s)
@@ -357,9 +359,9 @@ include hZ hYqc hYqs in
 epimorphism on a finite type quasi-coherent submodule of `𝒫`: lift finitely many generators of
 `𝒟` over a surjective affine chart and enclose the lifts (Stacks 0829). -/
 theorem exists_finiteType_submodule_epi {P D : Modules.{u, u} B S hS Y.obj Y.property}
-    (hP : P.IsQuasicoherentOnSite) (hD : D.IsQuasicoherentOnSite)
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hD : (Stacks.SheafOfModules.IsQuasicoherentOnSite D))
     (hDft : SheafOfModules.IsFiniteTypeOnSite D) (ρ : P ⟶ D) [Epi ρ] :
-    ∃ Q : P.Submodule, Q.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ Q : P.Submodule, (Stacks.SheafOfModules.IsQuasicoherentOnSite Q.toSheafOfModules) ∧
       SheafOfModules.IsFiniteTypeOnSite Q.toSheafOfModules ∧ Epi (Q.ι ≫ ρ) := by
   obtain ⟨W, hWa, hWs, -⟩ := exists_surjective_affineChart_of_isQuasiCompactSpace B S hS Y hYqc
   have hDcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property D hD
@@ -398,7 +400,7 @@ the kernel (Stacks 0829), which vanishes on the complement and so is killed by s
 `d_j` generate `ℐ(W)ⁿ⁺¹`, so `ℐ(W)ᴺ⁺ⁿ⁺¹` kills the kernel over `W`, hence everywhere by
 quasi-coherence. -/
 theorem exists_smul_eq_zero_of_mem_ker (hI : IsFiniteTypeQuasicoherentIdeal B S hS Y I) (n : ℕ)
-    {Q : Modules.{u, u} B S hS Y.obj Y.property} (hQ : Q.IsQuasicoherentOnSite)
+    {Q : Modules.{u, u} B S hS Y.obj Y.property} (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q))
     (hQft : SheafOfModules.IsFiniteTypeOnSite Q)
     (ρ : Q ⟶ idealSheafPowModule B S hS Y I (n + 1)) [Epi ρ]
     (hR : Mono ((restrictToIdealComplement B S hS Y I).map ρ)) :
@@ -415,12 +417,12 @@ theorem exists_smul_eq_zero_of_mem_ker (hI : IsFiniteTypeQuasicoherentIdeal B S 
     etaleModulePullback_additive B S hS (idealComplementι B S hS Y I) hι
   -- the sectionwise kernel, its quasi-coherence and its vanishing on the complement
   let K := homKernelSubmodule B S hS Y ρ
-  have hD : (idealSheafPowModule B S hS Y I (n + 1)).IsQuasicoherentOnSite := by
-    change ((SheafOfModules.idealSheafPow I (n + 1)).toSheafOfModules).IsQuasicoherentOnSite
+  have hD : (Stacks.SheafOfModules.IsQuasicoherentOnSite (idealSheafPowModule B S hS Y I (n + 1))) := by
+    change (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.idealSheafPow I (n + 1)).toSheafOfModules))
     rw [idealSheafPow_eq_idealPowSubmodule B S hS Y I]
     exact isQuasicoherentOnSite_idealPowSubmodule B S hS Y.obj Y.property I _
-      (SheafOfModules.isQuasicoherentOnSite_unit _) hI.1 (n + 1)
-  have hKq : K.toSheafOfModules.IsQuasicoherentOnSite :=
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hI.1 (n + 1)
+  have hKq : (Stacks.SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) :=
     (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
       (homKernelSubmoduleIso B S hS Y ρ).symm (ObjectProperty.prop_kernel _ ρ hQ hD)
   have hRK : IsZero ((restrictToIdealComplement B S hS Y I).obj K.toSheafOfModules) := by
@@ -453,7 +455,7 @@ theorem exists_smul_eq_zero_of_mem_ker (hI : IsFiniteTypeQuasicoherentIdeal B S 
     (Finset.univ : Finset (Fin r × Fin r)) (fun _ => W) (fun _ => W.obj.hom)
     (fun _ => Category.comp_id _) (fun _ => hWa) σ
   let T := Dsub.toSubmodule _
-  have hTq : T.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hTq : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.toSheafOfModules) :=
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS Y.obj Y.property _).2
       (Dsub.isCartesianOnAffineCharts_toSubmodule hKcart)
   have hTft : SheafOfModules.IsFiniteTypeOnSite T.toSheafOfModules :=
@@ -552,12 +554,12 @@ theorem exists_smul_eq_zero_of_mem_ker (hI : IsFiniteTypeQuasicoherentIdeal B S 
   exact congrArg (fun x : K.toSheafOfModules.val.obj W' => (submoduleSection B S hS x).val) h6
 
 /-- `ℐⁿ` is quasi-coherent, for a quasi-coherent sheaf of ideals `ℐ`. -/
-theorem isQuasicoherentOnSite_idealSheafPowModule (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (n : ℕ) : (idealSheafPowModule B S hS Y I n).IsQuasicoherentOnSite := by
-  change ((SheafOfModules.idealSheafPow I n).toSheafOfModules).IsQuasicoherentOnSite
+theorem isQuasicoherentOnSite_idealSheafPowModule (hI : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (n : ℕ) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (idealSheafPowModule B S hS Y I n)) := by
+  change (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.idealSheafPow I n).toSheafOfModules))
   rw [idealSheafPow_eq_idealPowSubmodule B S hS Y I]
   exact isQuasicoherentOnSite_idealPowSubmodule B S hS Y.obj Y.property I _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hI n
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hI n
 
 /-- `ℐⁿ` is of finite type, for a sheaf of ideals `ℐ` of finite type. -/
 theorem isFiniteTypeOnSite_idealSheafPowModule
@@ -701,10 +703,10 @@ hits `s`: every map out of `𝒢|_U` killing it kills `s`.
 When `Y` is Noetherian one can take `𝒬 = ℐⁿ⁺¹` (Stacks 07UM); in general no map `ℐᵐ ⟶ 𝒢` need
 extend `s` (Stacks 01PN), and the kernel of `ρ` is what absorbs the obstruction. -/
 theorem exists_idealPowModule_extension_of_section (hI : IsFiniteTypeQuasicoherentIdeal B S hS Y I)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (s : unitSheafModule B S hS (idealComplement B S hS Y I) ⟶
       (restrictToIdealComplement B S hS Y I).obj G) :
-    ∃ (Q : Modules.{u, u} B S hS Y.obj Y.property) (_ : Q.IsQuasicoherentOnSite) (n a : ℕ)
+    ∃ (Q : Modules.{u, u} B S hS Y.obj Y.property) (_ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q)) (n a : ℕ)
       (ρ : Q ⟶ idealSheafPowModule B S hS Y I (n + 1)) (_ : Epi ρ)
       (_ : ∀ (W : (smallEtaleRingedSite B S hS Y.obj Y.property).Cᵒᵖ)
         (r : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -747,3 +749,4 @@ theorem exists_idealPowModule_extension_of_section (hI : IsFiniteTypeQuasicohere
 end AlgebraicGeometry.Space
 
 end
+end Stacks

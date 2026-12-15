@@ -70,7 +70,7 @@ section Augmentation
 attribute [local instance] HasDerivedCategory.standard
 
 variable {Λ : Type} [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} {j : CompactificationOf (Over.mk f)}
+  {f : X ⟶ Spec (.of k)} {j : AlgebraicGeometry.CompactificationOf (Over.mk f)}
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- The augmentation `res_ℤ((j_! F)|)[0] ⟶ res_ℤ(I|)` is a quasi-isomorphism. -/
@@ -98,80 +98,80 @@ namespace AlgebraicGeometry
 open Stacks.GroupCohomology Stacks.EtaleCohomology
 
 /-- `#Λ ≠ 0` for a finite ring. -/
-local instance neZero_fintypeCard_poincareClass (Λ : Type) [Ring Λ] [Fintype Λ] :
+local instance _root_.Stacks.AlgebraicGeometry.neZero_fintypeCard_poincareClass (Λ : Type) [Ring Λ] [Fintype Λ] :
     NeZero (Fintype.card Λ) :=
   ⟨Fintype.card_ne_zero⟩
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
   (Λ : Type) [Ring Λ] [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
-  (K₀ : letI := connectedSpace_of_isCurve B X f
-    CochainComplex.InjectiveResolution
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+  (K₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor _ 0).obj
         ((etaleModuleExtensionByZero (ZMod (Fintype.card Λ)) j.immersion).obj
-          ((representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
-            (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
+            (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))))
 
 /-- The augmentation of the restricted resolution `I|_{X̄_k̄}` of a member of the Poincaré
 family, read over `ℤ`. -/
-def poincareAugmentationL (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
-    letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.poincareAugmentationL (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ)
           (pullback j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-              ((representationSheaf B X _ Λ).obj i.M)))) ⟶
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj i.M)))) ⟶
       galoisBaseChangeComplex (Over.mk j.toBase) kbar i.I.cocomplex :=
-  letI := connectedSpace_of_isCurve B X f
-  (compactSupportResolutionIntAugmentation kbar ((representationSheaf B X _ Λ).obj i.M) i.I).hom
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  (compactSupportResolutionIntAugmentation kbar ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj i.M) i.I).hom
 
 /-- The augmentation `poincareAugmentationL` is a quasi-isomorphism. -/
-instance quasiIso_poincareAugmentationL (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
-    QuasiIso (poincareAugmentationL B X f kbar Λ y j i) :=
+instance _root_.Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationL (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
+    QuasiIso (Stacks.AlgebraicGeometry.poincareAugmentationL B X f kbar Λ y j i) :=
   quasiIso_compactSupportResolutionIntAugmentation_hom kbar _ _
 
 /-- The augmentation of the restricted resolution `K₀|_{X̄_k̄}` of `j_! μ_n`, read over `ℤ`, into
 `(res_ℤ K₀)|_{X̄_k̄}`. -/
-def poincareAugmentationK :
-    letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.poincareAugmentationK :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
         ((etaleModuleRestrictScalars (Int.castRingHom (ZMod (Fintype.card Λ)))
           (pullback j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod (Fintype.card Λ))
             (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (Fintype.card Λ)) j.immersion).obj
-              ((representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
-                (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)))))) ⟶
+              ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ)))))) ⟶
       galoisBaseChangeComplex (Over.mk j.toBase) kbar
-        (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) :=
-  letI := connectedSpace_of_isCurve B X f
+        (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   (compactSupportResolutionIntAugmentation kbar _ K₀).hom ≫
     (galoisBaseChangeRestrictScalarsIso (Over.mk j.toBase) kbar K₀.cocomplex).inv
 
 /-- The augmentation `poincareAugmentationK` is a quasi-isomorphism. -/
-instance quasiIso_poincareAugmentationK : QuasiIso (poincareAugmentationK B X f kbar Λ y j K₀) := by
-  let := connectedSpace_of_isCurve B X f
+instance _root_.Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationK : QuasiIso (Stacks.AlgebraicGeometry.poincareAugmentationK B X f kbar Λ y j K₀) := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   exact quasiIso_comp _ _ (hφ := quasiIso_compactSupportResolutionIntAugmentation_hom kbar _ K₀)
     (hφ' := @quasiIso_of_isIso _ _ _ _ _ _ _ _ (Iso.isIso_inv _) _ _)
 
 omit [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ] in
 /-- The restriction to `X̄_k̄` of the resolution `I` of a member of the Poincaré family, read over
 `ℤ`, is concentrated in degrees `≥ 0`. -/
-instance isStrictlyGE_galoisBaseChangeComplex_poincare [Finite Λ]
-    (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
-    letI := connectedSpace_of_isCurve B X f
+instance _root_.Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_poincare [Finite Λ]
+    (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (galoisBaseChangeComplex (Over.mk j.toBase) kbar i.I.cocomplex).IsStrictlyGE 0 := by
-  let := connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   have := i.ge
   rw [CochainComplex.isStrictlyGE_iff]
   intro q hq
@@ -181,9 +181,9 @@ instance isStrictlyGE_galoisBaseChangeComplex_poincare [Finite Λ]
     (CochainComplex.isZero_of_isStrictlyGE i.I.cocomplex 0 q hq)
 
 /-- The restriction to `X̄_k̄` of `res_ℤ K₀` is concentrated in degrees `≥ 0` when `K₀` is. -/
-instance isStrictlyGE_galoisBaseChangeComplex_cyclotomic [K₀.cocomplex.IsStrictlyGE 0] :
+instance _root_.Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_cyclotomic [K₀.cocomplex.IsStrictlyGE 0] :
     (galoisBaseChangeComplex (Over.mk j.toBase) kbar
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).IsStrictlyGE 0 := by
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).IsStrictlyGE 0 := by
   rw [CochainComplex.isStrictlyGE_iff]
   intro q hq
   exact Functor.map_isZero (etaleModuleInverseImage.{u, 0} ℤ
@@ -196,95 +196,95 @@ variable [K₀.cocomplex.IsStrictlyGE 0]
 
 /-- **`θ_β`**: the map `res_ℤ((j_! ℱ_M)|_{X̄_k̄}) ⟶ res_ℤ((j_! μ_n)|_{X̄_k̄})` under the morphism
 of complexes of a degree-zero cocycle `β` of `Γ^Gal(ℋom^•_ℤ(I, res_ℤ K₀))`. -/
-def poincareCocycleH0 (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
-    (β : letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.poincareCocycleH0 (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
+    (β : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
-    (hβ : letI := connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
+    (hβ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
-    letI := connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     (etaleModuleRestrictScalars (Int.castRingHom Λ) (pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-            ((representationSheaf B X _ Λ).obj i.M))) ⟶
+            ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj i.M))) ⟶
       (etaleModuleRestrictScalars (Int.castRingHom (ZMod (Fintype.card Λ)))
         (pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod (Fintype.card Λ))
           (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (Fintype.card Λ)) j.immersion).obj
-            ((representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
-              (cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))) :=
-  letI := connectedSpace_of_isCurve B X f
-  haveI := quasiIso_poincareAugmentationL B X f kbar Λ y j i
-  haveI := quasiIso_poincareAugmentationK B X f kbar Λ y j K₀
-  haveI := isStrictlyGE_galoisBaseChangeComplex_poincare B X f kbar Λ y j i
-  haveI := isStrictlyGE_galoisBaseChangeComplex_cyclotomic B X f kbar Λ y j K₀
+            ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod (Fintype.card Λ))).obj
+              (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y (Fintype.card Λ))))) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  haveI := Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationL B X f kbar Λ y j i
+  haveI := Stacks.AlgebraicGeometry.quasiIso_poincareAugmentationK B X f kbar Λ y j K₀
+  haveI := Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_poincare B X f kbar Λ y j i
+  haveI := Stacks.AlgebraicGeometry.isStrictlyGE_galoisBaseChangeComplex_cyclotomic B X f kbar Λ y j K₀
   galoisHomOpCocycleH0 (Over.mk j.toBase) kbar i.I.cocomplex
-    (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
-    (poincareAugmentationL B X f kbar Λ y j i) (poincareAugmentationK B X f kbar Λ y j K₀) β hβ
+    (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)
+    (Stacks.AlgebraicGeometry.poincareAugmentationL B X f kbar Λ y j i) (Stacks.AlgebraicGeometry.poincareAugmentationK B X f kbar Λ y j K₀) β hβ
 
 /-- **The degree-zero class of a cocycle**: the element of `Hom_{π₁(X_k̄)}(M, μ_n)` corresponding
 to the restriction to `X_k̄` of the `ℤ/n`-linear lift of `θ_β`. -/
-def poincareDegreeZeroClass (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
-    (β : letI := connectedSpace_of_isCurve B X f
+def _root_.Stacks.AlgebraicGeometry.poincareDegreeZeroClass (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
+    (β : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
-    (hβ : letI := connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
+    (hβ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
-    letI := connectedSpace_of_isCurve B X f
-    (geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M) :=
-  letI := connectedSpace_of_isCurve B X f
-  geometricCyclotomicDualHomEquiv B X f kbar Λ y i.M
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    (Stacks.AlgebraicGeometry.geometricCyclotomicDualInvariants B X f kbar Λ y).obj (Opposite.op i.M) :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  Stacks.AlgebraicGeometry.geometricCyclotomicDualHomEquiv B X f kbar Λ y i.M
     (compactSupportOpenRestriction f j kbar (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _
       (restrictScalarsIntLift (algebraMap (ZMod (Fintype.card Λ)) Λ) _ ZMod.intCast_surjective
-        (poincareCocycleH0 B X f kbar Λ y j K₀ i β hβ)))
+        (Stacks.AlgebraicGeometry.poincareCocycleH0 B X f kbar Λ y j K₀ i β hβ)))
 
 omit [CompactSpace (kbar ≃ₐ[k] kbar)] in
 /-- Unfolding `poincareDegreeZeroClass`. -/
-lemma poincareDegreeZeroClass_eq (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
-    (β : letI := connectedSpace_of_isCurve B X f
+lemma _root_.Stacks.AlgebraicGeometry.poincareDegreeZeroClass_eq (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
+    (β : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
-    (hβ : letI := connectedSpace_of_isCurve B X f
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).X 0).obj.obj.V)
+    (hβ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
-    letI := connectedSpace_of_isCurve B X f
-    poincareDegreeZeroClass B X f kbar Λ y j K₀ i β hβ =
-      geometricCyclotomicDualHomEquiv B X f kbar Λ y i.M
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom β = 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.AlgebraicGeometry.poincareDegreeZeroClass B X f kbar Λ y j K₀ i β hβ =
+      Stacks.AlgebraicGeometry.geometricCyclotomicDualHomEquiv B X f kbar Λ y i.M
         (compactSupportOpenRestriction f j kbar (algebraMap (ZMod (Fintype.card Λ)) Λ) _ _
           (restrictScalarsIntLift (algebraMap (ZMod (Fintype.card Λ)) Λ) _ ZMod.intCast_surjective
-            (poincareCocycleH0 B X f kbar Λ y j K₀ i β hβ))) :=
+            (Stacks.AlgebraicGeometry.poincareCocycleH0 B X f kbar Λ y j K₀ i β hβ))) :=
   rfl
 
 omit [Smooth f] [CompactSpace (kbar ≃ₐ[k] kbar)] [Algebra (ZMod (Fintype.card Λ)) Λ]
   [K₀.cocomplex.IsStrictlyGE 0] in
 /-- The underlying element of a degree-zero cycle of the underlying complex of `Γ^Gal(ℋom^•(I, K))`
 is a cocycle. -/
-lemma galoisHomOpE_d_iCycles_zero (i : letI := connectedSpace_of_isCurve B X f
-      PoincareIndex B X (y.map (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
-    (z : letI := connectedSpace_of_isCurve B X f
+lemma _root_.Stacks.AlgebraicGeometry.galoisHomOpE_d_iCycles_zero (i : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      Stacks.AlgebraicGeometry.PoincareIndex B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ f j)
+    (z : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       (Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
         (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-          (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).cycles 0) :
-    letI := connectedSpace_of_isCurve B X f
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).cycles 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     ((galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀)).d 0 1).hom.hom.hom.hom
         (((Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
           (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-            (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).iCycles 0).hom z) = 0 :=
-  let := connectedSpace_of_isCurve B X f
+            (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).iCycles 0).hom z) = 0 :=
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
   ConcreteCategory.congr_hom ((Stacks.ContinuousCohomology.underlyingAb.{0, u, u + 1} Λᵐᵒᵖ
     (galoisHomOpE (Over.mk j.toBase) kbar i.I.cocomplex
-      (cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).iCycles_d 0 1) z
+      (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y (Fintype.card Λ) j K₀))).iCycles_d 0 1) z
 
 end AlgebraicGeometry
 

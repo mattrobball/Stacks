@@ -55,8 +55,8 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -66,8 +66,8 @@ with `A` constructible, `A`, `Q` locally constant with finite values on a nonemp
 `Q` without sections supported off `V`, if `F' = H²(Φ(Φ(F[0])))` satisfies the subsheaf level
 dichotomy at `ℓ, N, c₀`, then either `ℓ^N` kills `A` or `ℓ^{c₀}` kills `Q`. -/
 theorem fourier_subsheaf_level_dichotomy_of_subsheafLevelDichotomy (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {A Q : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (α : A ⟶ (DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -160,8 +160,8 @@ attribute [local instance] Sheaf.monoidalCategory Sheaf.braidedCategory isMonoid
 `T = H²(R f_! Λ)` on `Spec k` (`f : 𝔸¹_k ⟶ Spec k`) is étale-locally free with an étale-locally
 free inverse `T'`, and `ν⁻¹ F` (`ν = -1`) satisfies the subsheaf level dichotomy at `ℓ, N, c₀`. -/
 theorem fourier_subsheaf_level_dichotomy_of_twist (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {A Q : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (α : A ⟶ (DerivedCategory.Plus.homologyFunctor _ 1).obj

@@ -42,20 +42,22 @@ structure of `C` already provides. The setoid is passed explicitly rather than r
 instance, so that no `Setoid` instance on a hom-type of a bicategory is introduced.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe w v u
 
-variable {C : Type u} [Bicategory.{w, v} C]
+variable {C : Type u} [CategoryTheory.Bicategory.{w, v} C]
 
 /-- Isomorphism of 1-morphisms, as a setoid on a hom-type of a bicategory: two 1-morphisms are
 equivalent when the hom-category contains an isomorphism between them. -/
 def homIsoSetoid (a b : C) : Setoid (a ⟶ b) where
   r f g := Nonempty (f ≅ g)
   iseqv :=
-    { refl := fun f => ⟨Iso.refl f⟩
+    { refl := fun f => ⟨CategoryTheory.Iso.refl f⟩
       symm := fun h => ⟨(Classical.choice h).symm⟩
       trans := fun h k => ⟨Classical.choice h ≪≫ Classical.choice k⟩ }
 
@@ -63,12 +65,12 @@ def homIsoSetoid (a b : C) : Setoid (a ⟶ b) where
 isomorphism is built by whiskering. -/
 def homIso_comp {a b c : C} {f f' : a ⟶ b} {g g' : b ⟶ c} (e : f ≅ f') (d : g ≅ g') :
     f ≫ g ≅ f' ≫ g' :=
-  whiskerRightIso e g ≪≫ whiskerLeftIso f' d
+  CategoryTheory.Bicategory.whiskerRightIso e g ≪≫ CategoryTheory.Bicategory.whiskerLeftIso f' d
 
 /-- The objects of a bicategory `C`, with the 1-morphisms of `C` taken up to isomorphism. This
 is a category: the associator and the unitors of `C` become equalities of isomorphism
 classes. -/
-def IsoClassCategory (C : Type u) [Bicategory.{w, v} C] : Type u := C
+def IsoClassCategory (C : Type u) [CategoryTheory.Bicategory.{w, v} C] : Type u := C
 
 namespace IsoClassCategory
 
@@ -90,7 +92,7 @@ theorem mk_obj (a : IsoClassCategory C) : mk (obj a) = a := rfl
 
 /-- The category with the objects of `C` and with the isomorphism classes of 1-morphisms of `C`
 as morphisms. -/
-instance category : Category.{v} (IsoClassCategory C) where
+instance category : CategoryTheory.Category.{v} (IsoClassCategory C) where
   Hom a b := Quotient (homIsoSetoid (obj a) (obj b))
   id a := Quotient.mk _ (𝟙 (obj a))
   comp {a _ c} u v :=
@@ -131,3 +133,4 @@ end IsoClassCategory
 end CategoryTheory.Bicategory
 
 end
+end Stacks

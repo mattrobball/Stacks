@@ -24,11 +24,12 @@ equivalent to the category of pairs `(ℱ, α)` of
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Sites
 open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 open scoped Simplicial
 
 universe u
@@ -530,7 +531,7 @@ theorem commGrpFiberTransitionIso_hom_hom (G : CartesianGrpSheaf S) {n : Simplex
 theorem commGrpFiberTransitionIso_inv_hom (G : CartesianGrpSheaf S) {n : SimplexCategory}
     (ψ : ⦋0⦌ ⟶ n) :
     (S.commGrpFiberTransitionIso G ψ).inv.hom.hom.hom =
-      @inv _ _ _ _ ((S.fiberTransition ψ).app G.obj.X) (G.property ψ) := rfl
+      @CategoryTheory.inv _ _ _ _ ((S.fiberTransition ψ).app G.obj.X) (G.property ψ) := rfl
 
 /-- The candidate morphism along a vertex, read on commutative group objects. -/
 noncomputable def commGrpHomAlong {G H : CartesianGrpSheaf S} (b : S.groupZero G ⟶ S.groupZero H)
@@ -599,9 +600,9 @@ theorem abelianForget_map_abelianPasteIsoOfEq_inv {l m n : SimplexCategory} (ψ 
     (φ : m ⟶ n) (θ : l ⟶ n) (h : ψ ≫ φ = θ) (F : Sheaf (S.componentTopology l) Ab.{u}) :
     (S.abelianForget n).map (S.abelianPasteIsoOfEq ψ φ θ h F).inv =
       (S.pasteIsoOfEq ψ φ θ h ((S.abelianForget l).obj F)).inv :=
-  (S.abelianForget n).map_inv_of_map_hom (S.abelianPasteIsoOfEq ψ φ θ h F)
+  (Functor.map_inv_of_map_hom (S.abelianForget n) (S.abelianPasteIsoOfEq ψ φ θ h F)
     (S.pasteIsoOfEq ψ φ θ h ((S.abelianForget l).obj F))
-    (S.abelianForget_map_abelianPasteIsoOfEq_hom ψ φ θ h F)
+    (S.abelianForget_map_abelianPasteIsoOfEq_hom ψ φ θ h F))
 
 /-- The sheaf of abelian groups in degree `n` of the system attached to an abelian pair: the
 abelian inverse image of its degree-zero sheaf along the last vertex of `⦋n⦌`. -/
@@ -1071,3 +1072,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

@@ -50,9 +50,10 @@ from them.
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe d d₀ v' u u'
 
@@ -197,7 +198,7 @@ theorem liftDifference_eq_of_connectingClass_sub (L' L : DerivedLift T K₀)
 /-- For a fixed lift `L`, the map sending a lift `L'` to its difference class relative to `L`,
 on isomorphism classes of lifts. -/
 def liftClassMap (L : DerivedLift T K₀) :
-    Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) →
+    _root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) →
       (K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧) :=
   Quotient.lift (fun L' => liftDifference R L' L) fun _ _ h => liftDifference_congr_left R h
 
@@ -276,7 +277,7 @@ theorem liftClassMap_surjective (L : DerivedLift T K₀) :
 `Ext¹(K₀, K₀ ⊗^L I)` attached to a lift `L`: a lift `L'` goes to its difference class relative to
 `L`, the obstruction to lifting the comparison of the two identifications with `K₀`. -/
 def liftClassEquiv (L : DerivedLift T K₀) :
-    Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) ≃
+    _root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀)) ≃
       (K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧) :=
   Equiv.ofBijective (liftClassMap R L)
     ⟨liftClassMap_injective R hdiff L, liftClassMap_surjective R hreal L⟩
@@ -291,13 +292,13 @@ on them, simply transitive, under which `ξ` carries the class of `L'` to the cl
 exactly when `ξ` is the difference class of `L''` relative to `L'`. -/
 theorem exists_addTorsor_liftClasses [Nonempty (DerivedLift T K₀)] :
     ∃ τ : AddTorsor (K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧)
-        (Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))),
+        (_root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))),
       ∀ (ξ : K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧) (L' L'' : DerivedLift T K₀),
         τ.vadd ξ ⟦L'⟧ = ⟦L''⟧ ↔ liftDifference R L'' L' = ξ := by
   obtain ⟨L⟩ := ‹Nonempty (DerivedLift T K₀)›
   let e := liftClassEquiv R hdiff hreal L
   let τ : AddTorsor (K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧)
-      (Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))) :=
+      (_root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))) :=
     { vadd := fun ξ x => e.symm (ξ + e x)
       zero_vadd := fun x => show e.symm (0 + e x) = x by simp
       add_vadd := fun ξ ξ' x => show e.symm ((ξ + ξ') + e x) = e.symm (ξ + e (e.symm (ξ' + e x)))
@@ -462,7 +463,7 @@ of lifts of `K₀` are, as soon as there is one, a principal homogeneous space u
 class of `L''` relative to `L'`. -/
 theorem exists_addTorsor_liftClasses_of_naturality [Nonempty (DerivedLift T K₀)] :
     ∃ τ : AddTorsor (K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧)
-        (Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))),
+        (_root_.Quotient (DerivedLift.setoid (T := T) (K₀ := K₀))),
       ∀ (ξ : K₀.obj ⟶ (idealTensor.obj K₀.obj)⟦(1 : ℤ)⟧) (L' L'' : DerivedLift T K₀),
         τ.vadd ξ ⟦L'⟧ = ⟦L''⟧ ↔ liftDifference R L'' L' = ξ :=
   exists_addTorsor_liftClasses R (connectingClass_sub_exists R hnat₁ hnat₃ hreal) hreal
@@ -472,3 +473,4 @@ end Naturality
 end Deformation.ComplexLift
 
 end
+end Stacks

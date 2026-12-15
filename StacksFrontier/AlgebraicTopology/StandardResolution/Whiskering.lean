@@ -33,9 +33,10 @@ of the identity functor.
 * [Stacks, Tag 0G5S](https://stacks.math.columbia.edu/tag/0G5S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 open CategoryTheory.Godement.Prep
 
 universe v₁ u₁ v₂ u₂ v' u' v u
@@ -58,8 +59,8 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Additivity of the powers, along an equality of exponents. -/
 private theorem iterate_eq_comp {Y : C ⥤ C} {m q p : ℕ} (h : m = q + p) :
-    Y.iterate m = Y.iterate q ⋙ Y.iterate p := by
-  subst h; exact Functor.iterate_add Y q p
+    (CategoryTheory.Functor.iterate Y m) = (CategoryTheory.Functor.iterate Y q) ⋙ (CategoryTheory.Functor.iterate Y p) := by
+  subst h; exact CategoryTheory.Functor.iterate_add Y q p
 
 /-- Sandwiching a morphism by `eqToHom`s of definitionally equal objects changes nothing. -/
 private theorem eqToHom_comp_eqToHom_eq {D : Type*} [Category D] {X Z : D} (h₁ : X = X)
@@ -78,7 +79,7 @@ the outer `p + 1` factors by the inner `k` factors. -/
 private theorem face_add_left (d : Y ⟶ 𝟭 C) (k : ℕ) : ∀ (p : ℕ) (j : Fin (p + 1)),
     face d (k + p) (Fin.castLE (by omega) j) =
       eqToHom (iterate_eq_comp (Y := Y) (show k + p + 1 = k + (p + 1) by omega)) ≫
-        Functor.whiskerLeft (Y.iterate k) (face d p j) ≫
+        Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y k)) (face d p j) ≫
           eqToHom (iterate_eq_comp (Y := Y) (show k + p = k + p from rfl)).symm := by
   intro p
   induction p with
@@ -91,14 +92,14 @@ private theorem face_add_left (d : Y ⟶ 𝟭 C) (k : ℕ) : ∀ (p : ℕ) (j : 
     refine Fin.cases ?_ (fun i => ?_)
     · refine (face_zero d (k + (p + 1))).trans ?_
       rw [face_zero]
-      exact whiskerLeft_eqToHom (Functor.iterate_add Y k (p + 1)) d
+      exact whiskerLeft_eqToHom (CategoryTheory.Functor.iterate_add Y k (p + 1)) d
     · exact map_eq_eqToHom_comp ((Functor.whiskeringRight C C C).obj Y) (ih i)
 
 /-- `s^n_j = 1_k ⋆ s^p_j`, the degeneracy analogue of `face_add_left`. -/
 private theorem degeneracy_add_left (s : Y ⟶ Y ⋙ Y) (k : ℕ) : ∀ (p : ℕ) (j : Fin (p + 1)),
     degeneracy s (k + p) (Fin.castLE (by omega) j) =
       eqToHom (iterate_eq_comp (Y := Y) (show k + p + 1 = k + (p + 1) by omega)) ≫
-        Functor.whiskerLeft (Y.iterate k) (degeneracy s p j) ≫
+        Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y k)) (degeneracy s p j) ≫
           eqToHom (iterate_eq_comp (Y := Y) (show k + p + 2 = k + (p + 2) by omega)).symm := by
   intro p
   induction p with
@@ -111,7 +112,7 @@ private theorem degeneracy_add_left (s : Y ⟶ Y ⋙ Y) (k : ℕ) : ∀ (p : ℕ
     refine Fin.cases ?_ (fun i => ?_)
     · refine (degeneracy_zero s (k + (p + 1))).trans ?_
       rw [degeneracy_zero]
-      exact whiskerLeft_eqToHom (Functor.iterate_add Y k (p + 1)) s
+      exact whiskerLeft_eqToHom (CategoryTheory.Functor.iterate_add Y k (p + 1)) s
     · exact map_eq_eqToHom_comp ((Functor.whiskeringRight C C C).obj Y) (ih i)
 
 /-- `d^n_{j + p} = d^q_j ⋆ 1_p`: a face of index `≥ p` in degree `q + p` whiskers the face `d^q_j`
@@ -119,7 +120,7 @@ of the inner `q + 1` factors by the outer `p` factors, which it leaves untouched
 private theorem face_add_right (d : Y ⟶ 𝟭 C) (q : ℕ) (j : Fin (q + 1)) : ∀ p : ℕ,
     face d (q + p) ⟨(j : ℕ) + p, by omega⟩ =
       eqToHom (iterate_eq_comp (Y := Y) (show q + p + 1 = q + 1 + p by omega)) ≫
-        Functor.whiskerRight (face d q j) (Y.iterate p) ≫
+        Functor.whiskerRight (face d q j) ((CategoryTheory.Functor.iterate Y p)) ≫
           eqToHom (iterate_eq_comp (Y := Y) (show q + p = q + p from rfl)).symm := by
   intro p
   induction p with
@@ -131,7 +132,7 @@ private theorem face_add_right (d : Y ⟶ 𝟭 C) (q : ℕ) (j : Fin (q + 1)) : 
 private theorem degeneracy_add_right (s : Y ⟶ Y ⋙ Y) (q : ℕ) (j : Fin (q + 1)) : ∀ p : ℕ,
     degeneracy s (q + p) ⟨(j : ℕ) + p, by omega⟩ =
       eqToHom (iterate_eq_comp (Y := Y) (show q + p + 1 = q + 1 + p by omega)) ≫
-        Functor.whiskerRight (degeneracy s q j) (Y.iterate p) ≫
+        Functor.whiskerRight (degeneracy s q j) ((CategoryTheory.Functor.iterate Y p)) ≫
           eqToHom (iterate_eq_comp (Y := Y) (show q + p + 2 = q + 2 + p by omega)).symm := by
   intro p
   induction p with
@@ -144,7 +145,7 @@ index given by equalities rather than by their shape. -/
 private theorem face_eq_whiskerLeft (d : Y ⟶ 𝟭 C) {m q p : ℕ} (hm : m = q + p) (j : Fin (p + 1))
     (j₀ : Fin (m + 1)) (hj : (j₀ : ℕ) = (j : ℕ)) :
     face d m j₀ = eqToHom (iterate_eq_comp (Y := Y) (show m + 1 = q + (p + 1) by omega)) ≫
-      Functor.whiskerLeft (Y.iterate q) (face d p j) ≫
+      Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) (face d p j) ≫
         eqToHom (iterate_eq_comp (Y := Y) hm).symm := by
   subst hm
   rw [show j₀ = Fin.castLE (by omega) j from Fin.ext hj]
@@ -154,7 +155,7 @@ private theorem face_eq_whiskerLeft (d : Y ⟶ 𝟭 C) {m q p : ℕ} (hm : m = q
 private theorem degeneracy_eq_whiskerLeft (s : Y ⟶ Y ⋙ Y) {m q p : ℕ} (hm : m = q + p)
     (j : Fin (p + 1)) (j₀ : Fin (m + 1)) (hj : (j₀ : ℕ) = (j : ℕ)) :
     degeneracy s m j₀ = eqToHom (iterate_eq_comp (Y := Y) (show m + 1 = q + (p + 1) by omega)) ≫
-      Functor.whiskerLeft (Y.iterate q) (degeneracy s p j) ≫
+      Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) (degeneracy s p j) ≫
         eqToHom (iterate_eq_comp (Y := Y) (show m + 2 = q + (p + 2) by omega)).symm := by
   subst hm
   rw [show j₀ = Fin.castLE (by omega) j from Fin.ext hj]
@@ -164,7 +165,7 @@ private theorem degeneracy_eq_whiskerLeft (s : Y ⟶ Y ⋙ Y) {m q p : ℕ} (hm 
 private theorem face_eq_whiskerRight (d : Y ⟶ 𝟭 C) {m q p : ℕ} (hm : m = q + p) (j : Fin (q + 1))
     (j₀ : Fin (m + 1)) (hj : (j₀ : ℕ) = (j : ℕ) + p) :
     face d m j₀ = eqToHom (iterate_eq_comp (Y := Y) (show m + 1 = q + 1 + p by omega)) ≫
-      Functor.whiskerRight (face d q j) (Y.iterate p) ≫
+      Functor.whiskerRight (face d q j) ((CategoryTheory.Functor.iterate Y p)) ≫
         eqToHom (iterate_eq_comp (Y := Y) hm).symm := by
   subst hm
   rw [show j₀ = (⟨(j : ℕ) + p, by omega⟩ : Fin (q + p + 1)) from Fin.ext hj]
@@ -174,7 +175,7 @@ private theorem face_eq_whiskerRight (d : Y ⟶ 𝟭 C) {m q p : ℕ} (hm : m = 
 private theorem degeneracy_eq_whiskerRight (s : Y ⟶ Y ⋙ Y) {m q p : ℕ} (hm : m = q + p)
     (j : Fin (q + 1)) (j₀ : Fin (m + 1)) (hj : (j₀ : ℕ) = (j : ℕ) + p) :
     degeneracy s m j₀ = eqToHom (iterate_eq_comp (Y := Y) (show m + 1 = q + 1 + p by omega)) ≫
-      Functor.whiskerRight (degeneracy s q j) (Y.iterate p) ≫
+      Functor.whiskerRight (degeneracy s q j) ((CategoryTheory.Functor.iterate Y p)) ≫
         eqToHom (iterate_eq_comp (Y := Y) (show m + 2 = q + 2 + p by omega)).symm := by
   subst hm
   rw [show j₀ = (⟨(j : ℕ) + p, by omega⟩ : Fin (q + p + 1)) from Fin.ext hj]
@@ -253,38 +254,38 @@ private theorem conj_map (F : A ⥤ C) (G : C ⥤ B) {V W : C ⥤ C} (α : V ⟶
     (conj F G).map α = Functor.whiskerRight (Functor.whiskerLeft F α) G := rfl
 
 variable {Y : C ⥤ C} {F F' : A ⥤ C} {G G' : C ⥤ B} (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y)
-  (AA : (p : ℕ) → (Y.iterate p ⋙ G ⟶ Y.iterate p ⋙ G'))
-  (BB : (q : ℕ) → (F ⋙ Y.iterate q ⟶ F' ⋙ Y.iterate q))
+  (AA : (p : ℕ) → ((CategoryTheory.Functor.iterate Y p) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y p) ⋙ G'))
+  (BB : (q : ℕ) → (F ⋙ (CategoryTheory.Functor.iterate Y q) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y q)))
 
 /-- The interpolating `a_{p - 1} ⋆ b_{q - 1}`, for the splitting of `Y^{q + p}` as `Y^q ∘ Y^p`. -/
 private def hstar (q p : ℕ) :
-    (F ⋙ Y.iterate q) ⋙ (Y.iterate p ⋙ G) ⟶ (F' ⋙ Y.iterate q) ⋙ (Y.iterate p ⋙ G') :=
+    (F ⋙ (CategoryTheory.Functor.iterate Y q)) ⋙ ((CategoryTheory.Functor.iterate Y p) ⋙ G) ⟶ (F' ⋙ (CategoryTheory.Functor.iterate Y q)) ⋙ ((CategoryTheory.Functor.iterate Y p) ⋙ G') :=
   NatTrans.hcomp (BB q) (AA p)
 
 private theorem hstar_def (q p : ℕ) : hstar AA BB q p = NatTrans.hcomp (BB q) (AA p) := rfl
 
 /-- A transformation `α` of the powers, whiskered into the outer, `AA`-side factors, commutes with
 the interpolating `hstar` as soon as it commutes with `AA`. -/
-private theorem hstar_comm_whiskerLeft {p p' : ℕ} (α : Y.iterate p ⟶ Y.iterate p')
+private theorem hstar_comm_whiskerLeft {p p' : ℕ} (α : (CategoryTheory.Functor.iterate Y p) ⟶ (CategoryTheory.Functor.iterate Y p'))
     (hA : AA p ≫ Functor.whiskerRight α G' = Functor.whiskerRight α G ≫ AA p') (q : ℕ) :
-    hstar AA BB q p ≫ (conj F' G').map (Functor.whiskerLeft (Y.iterate q) α) =
-      (conj F G).map (Functor.whiskerLeft (Y.iterate q) α) ≫ hstar AA BB q p' := by
-  rw [show (conj F' G').map (Functor.whiskerLeft (Y.iterate q) α) =
-        Functor.whiskerLeft (F' ⋙ Y.iterate q) (Functor.whiskerRight α G') from rfl,
-    show (conj F G).map (Functor.whiskerLeft (Y.iterate q) α) =
-        Functor.whiskerLeft (F ⋙ Y.iterate q) (Functor.whiskerRight α G) from rfl,
+    hstar AA BB q p ≫ (conj F' G').map (Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) α) =
+      (conj F G).map (Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) α) ≫ hstar AA BB q p' := by
+  rw [show (conj F' G').map (Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) α) =
+        Functor.whiskerLeft (F' ⋙ (CategoryTheory.Functor.iterate Y q)) (Functor.whiskerRight α G') from rfl,
+    show (conj F G).map (Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y q)) α) =
+        Functor.whiskerLeft (F ⋙ (CategoryTheory.Functor.iterate Y q)) (Functor.whiskerRight α G) from rfl,
     hstar_def, hstar_def, hcomp_comp_whiskerLeft, hA, ← whiskerLeft_comp_hcomp]
 
 /-- A transformation `α` of the powers, whiskered into the inner, `BB`-side factors, commutes with
 the interpolating `hstar` as soon as it commutes with `BB`. -/
-private theorem hstar_comm_whiskerRight {q q' : ℕ} (α : Y.iterate q ⟶ Y.iterate q')
+private theorem hstar_comm_whiskerRight {q q' : ℕ} (α : (CategoryTheory.Functor.iterate Y q) ⟶ (CategoryTheory.Functor.iterate Y q'))
     (hB : BB q ≫ Functor.whiskerLeft F' α = Functor.whiskerLeft F α ≫ BB q') (p : ℕ) :
-    hstar AA BB q p ≫ (conj F' G').map (Functor.whiskerRight α (Y.iterate p)) =
-      (conj F G).map (Functor.whiskerRight α (Y.iterate p)) ≫ hstar AA BB q' p := by
-  rw [show (conj F' G').map (Functor.whiskerRight α (Y.iterate p)) =
-        Functor.whiskerRight (Functor.whiskerLeft F' α) (Y.iterate p ⋙ G') from rfl,
-    show (conj F G).map (Functor.whiskerRight α (Y.iterate p)) =
-        Functor.whiskerRight (Functor.whiskerLeft F α) (Y.iterate p ⋙ G) from rfl,
+    hstar AA BB q p ≫ (conj F' G').map (Functor.whiskerRight α ((CategoryTheory.Functor.iterate Y p))) =
+      (conj F G).map (Functor.whiskerRight α ((CategoryTheory.Functor.iterate Y p))) ≫ hstar AA BB q' p := by
+  rw [show (conj F' G').map (Functor.whiskerRight α ((CategoryTheory.Functor.iterate Y p))) =
+        Functor.whiskerRight (Functor.whiskerLeft F' α) ((CategoryTheory.Functor.iterate Y p) ⋙ G') from rfl,
+    show (conj F G).map (Functor.whiskerRight α ((CategoryTheory.Functor.iterate Y p))) =
+        Functor.whiskerRight (Functor.whiskerLeft F α) ((CategoryTheory.Functor.iterate Y p) ⋙ G) from rfl,
     hstar_def, hstar_def, hcomp_comp_whiskerRight, hB, ← whiskerRight_comp_hcomp]
 
 
@@ -293,7 +294,7 @@ private theorem hstar_comm_whiskerRight {q q' : ℕ} (α : Y.iterate q ⟶ Y.ite
 /-- The interpolating `a_{p - 1} ⋆ b_{q - 1}`, as a morphism between the conjugated powers
 `F ∘ Y^{n + 1} ∘ G` and `F' ∘ Y^{n + 1} ∘ G'`, for a splitting `q + p = n + 1`. -/
 private def hcen (n q p : ℕ) (hn : q + p = n + 1) :
-    (conj F G).obj (Y.iterate (n + 1)) ⟶ (conj F' G').obj (Y.iterate (n + 1)) :=
+    (conj F G).obj ((CategoryTheory.Functor.iterate Y (n + 1))) ⟶ (conj F' G').obj ((CategoryTheory.Functor.iterate Y (n + 1))) :=
   eqToHom (congrArg (conj F G).obj (iterate_eq_comp hn.symm)) ≫ hstar AA BB q p ≫
     eqToHom (congrArg (conj F' G').obj (iterate_eq_comp hn.symm)).symm
 
@@ -391,7 +392,7 @@ objects, the faces and the degeneracies generating `Δ`. -/
 private def homMk (hδ : ∀ (n : ℕ) (i : Fin (n + 2)), U.δ i ≫ h n = h (n + 1) ≫ U'.δ i)
     (hσ : ∀ (n : ℕ) (i : Fin (n + 1)), U.σ i ≫ h (n + 1) = h n ≫ U'.σ i) : U ⟶ U' where
   app x := h x.unop.len
-  naturality _ _ g := SimplicialObject.naturality_of_δ_σ h hδ hσ g.unop
+  naturality _ _ g := CategoryTheory.SimplicialObject.naturality_of_δ_σ h hδ hσ g.unop
 
 private theorem homMk_app
     (hδ : ∀ (n : ℕ) (i : Fin (n + 2)), U.δ i ≫ h n = h (n + 1) ≫ U'.δ i)
@@ -436,18 +437,18 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
   (s : Y ⟶ Y ⋙ Y)
 
 /-- The family `(a_n)` extended by the convention `a_{-1} = a`: the value at `0` is `a`. -/
-private def aFam (a : G ⟶ G') (an : (n : ℕ) → (Y.iterate (n + 1) ⋙ G ⟶ Y.iterate (n + 1) ⋙ G')) :
-    (p : ℕ) → (Y.iterate p ⋙ G ⟶ Y.iterate p ⋙ G') :=
-  Nat.rec (motive := fun p => (Y.iterate p ⋙ G ⟶ Y.iterate p ⋙ G')) a fun n _ => an n
+private def aFam (a : G ⟶ G') (an : (n : ℕ) → ((CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G')) :
+    (p : ℕ) → ((CategoryTheory.Functor.iterate Y p) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y p) ⋙ G') :=
+  Nat.rec (motive := fun p => ((CategoryTheory.Functor.iterate Y p) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y p) ⋙ G')) a fun n _ => an n
 
 /-- The family `(b_n)` extended by the convention `b_{-1} = b`. -/
-private def bFam (b : F ⟶ F') (bn : (n : ℕ) → (F ⋙ Y.iterate (n + 1) ⟶ F' ⋙ Y.iterate (n + 1))) :
-    (q : ℕ) → (F ⋙ Y.iterate q ⟶ F' ⋙ Y.iterate q) :=
-  Nat.rec (motive := fun q => (F ⋙ Y.iterate q ⟶ F' ⋙ Y.iterate q)) b fun n _ => bn n
+private def bFam (b : F ⟶ F') (bn : (n : ℕ) → (F ⋙ (CategoryTheory.Functor.iterate Y (n + 1)) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y (n + 1)))) :
+    (q : ℕ) → (F ⋙ (CategoryTheory.Functor.iterate Y q) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y q)) :=
+  Nat.rec (motive := fun q => (F ⋙ (CategoryTheory.Functor.iterate Y q) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y q))) b fun n _ => bn n
 
 variable (a : G ⟶ G') (b : F ⟶ F')
-  (an : (n : ℕ) → (Y.iterate (n + 1) ⋙ G ⟶ Y.iterate (n + 1) ⋙ G'))
-  (bn : (n : ℕ) → (F ⋙ Y.iterate (n + 1) ⟶ F' ⋙ Y.iterate (n + 1)))
+  (an : (n : ℕ) → ((CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G'))
+  (bn : (n : ℕ) → (F ⋙ (CategoryTheory.Functor.iterate Y (n + 1)) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y (n + 1))))
 
 /-- Commutation of the extended family `(a_n)` with the faces, the case `m = 0` being the
 compatibility with the augmentations. -/
@@ -503,11 +504,11 @@ section Assembly
 variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
   {C : Type u} [Category.{v} C] {Y : C ⥤ C} {F F' : A ⥤ C} {G G' : C ⥤ B} (d : Y ⟶ 𝟭 C)
   (s : Y ⟶ Y ⋙ Y)
-  (AA : (p : ℕ) → (Y.iterate p ⋙ G ⟶ Y.iterate p ⋙ G'))
-  (BB : (q : ℕ) → (F ⋙ Y.iterate q ⟶ F' ⋙ Y.iterate q))
+  (AA : (p : ℕ) → ((CategoryTheory.Functor.iterate Y p) ⋙ G ⟶ (CategoryTheory.Functor.iterate Y p) ⋙ G'))
+  (BB : (q : ℕ) → (F ⋙ (CategoryTheory.Functor.iterate Y q) ⟶ F' ⋙ (CategoryTheory.Functor.iterate Y q)))
   {Z Z' : SimplicialObject.Augmented (A ⥤ B)}
-  (hZ : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = F ⋙ Y.iterate (n + 1) ⋙ G)
-  (hZ' : ∀ n : ℕ, Z'.left.obj (op ⦋n⦌) = F' ⋙ Y.iterate (n + 1) ⋙ G')
+  (hZ : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = F ⋙ (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G)
+  (hZ' : ∀ n : ℕ, Z'.left.obj (op ⦋n⦌) = F' ⋙ (CategoryTheory.Functor.iterate Y (n + 1)) ⋙ G')
 
 /-- The interpolating `h_{n, i} = a_{i - 1} ⋆ b_{n - i}` as a morphism `Z_n ⟶ Z'_n`, for the
 splitting `n + 1 = (n + 1 - i) + i`. -/
@@ -659,8 +660,8 @@ public theorem exists_homotopy_hcomp_hcomp
     {C : Type u} [Category.{v} C] {Y : C ⥤ C}
     (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y) (F F' : A ⥤ C) (G G' : C ⥤ B)
     (a : G ⟶ G') (b : F ⟶ F')
-    (an : (n : ℕ) → (Y.iterate (n + 1) ⋙ G ⟶ Y.iterate (n + 1) ⋙ G'))
-    (bn : (n : ℕ) → (F ⋙ Y.iterate (n + 1) ⟶ F' ⋙ Y.iterate (n + 1)))
+    (an : (n : ℕ) → ((Functor.iterate Y (n + 1)) ⋙ G ⟶ (Functor.iterate Y (n + 1)) ⋙ G'))
+    (bn : (n : ℕ) → (F ⋙ (Functor.iterate Y (n + 1)) ⟶ F' ⋙ (Functor.iterate Y (n + 1))))
     (han_face : ∀ (n : ℕ) (j : Fin (n + 2)),
       an (n + 1) ≫ Functor.whiskerRight (face d (n + 1) j) G' =
         Functor.whiskerRight (face d (n + 1) j) G ≫ an n)
@@ -678,7 +679,7 @@ public theorem exists_homotopy_hcomp_hcomp
     (hbn_aug : bn 0 ≫ Functor.whiskerLeft F' (face d 0 0) =
       Functor.whiskerLeft F (face d 0 0) ≫ b)
     (Z Z' : SimplicialObject.Augmented (A ⥤ B))
-    (hZ : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = F ⋙ Y.iterate (n + 1) ⋙ G)
+    (hZ : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = F ⋙ (Functor.iterate Y (n + 1)) ⋙ G)
     (hZr : Z.right = F ⋙ G)
     (hZδ : ∀ (n : ℕ) (j : Fin (n + 2)), Z.left.δ j = eqToHom (hZ (n + 1)) ≫
       Functor.whiskerRight (Functor.whiskerLeft F (face d (n + 1) j)) G ≫ eqToHom (hZ n).symm)
@@ -687,7 +688,7 @@ public theorem exists_homotopy_hcomp_hcomp
         eqToHom (hZ (n + 1)).symm)
     (hZhom : Z.hom.app (op ⦋0⦌) = eqToHom (hZ 0) ≫
       Functor.whiskerRight (Functor.whiskerLeft F (face d 0 0)) G ≫ eqToHom hZr.symm)
-    (hZ' : ∀ n : ℕ, Z'.left.obj (op ⦋n⦌) = F' ⋙ Y.iterate (n + 1) ⋙ G')
+    (hZ' : ∀ n : ℕ, Z'.left.obj (op ⦋n⦌) = F' ⋙ (Functor.iterate Y (n + 1)) ⋙ G')
     (hZr' : Z'.right = F' ⋙ G')
     (hZδ' : ∀ (n : ℕ) (j : Fin (n + 2)), Z'.left.δ j = eqToHom (hZ' (n + 1)) ≫
       Functor.whiskerRight (Functor.whiskerLeft F' (face d (n + 1) j)) G' ≫ eqToHom (hZ' n).symm)
@@ -698,7 +699,7 @@ public theorem exists_homotopy_hcomp_hcomp
       Functor.whiskerRight (Functor.whiskerLeft F' (face d 0 0)) G' ≫ eqToHom hZr'.symm) :
     ∃ α β : Z ⟶ Z',
       (∀ n : ℕ, α.left.app (op ⦋n⦌) = eqToHom (hZ n) ≫
-        NatTrans.hcomp (F := F ⋙ Y.iterate (n + 1)) (bn n) a ≫ eqToHom (hZ' n).symm) ∧
+        NatTrans.hcomp (F := F ⋙ (Functor.iterate Y (n + 1))) (bn n) a ≫ eqToHom (hZ' n).symm) ∧
       (∀ n : ℕ, β.left.app (op ⦋n⦌) = eqToHom (hZ n) ≫
         NatTrans.hcomp b (an n) ≫ eqToHom (hZ' n).symm) ∧
       α.right = eqToHom hZr ≫ NatTrans.hcomp b a ≫ eqToHom hZr'.symm ∧
@@ -833,17 +834,17 @@ outside. It is defined by the recursion `hFam f n 0 = f ⋆ 1_{Y^n}` and
 `hFam f (n + 1) (i + 1) = (hFam f n i) ⋆ 1_Y`; the interpolating `h_{n, i}` is
 `hFam f (n + 1) i`. -/
 private def hFam (f : 𝟭 C ⟶ 𝟭 C) :
-    (n : ℕ) → Fin (n + 1) → (Y.iterate n ⟶ Y.iterate n) :=
-  Nat.rec (motive := fun n => Fin (n + 1) → (Y.iterate n ⟶ Y.iterate n))
-    (fun _ => Functor.whiskerLeft (Y.iterate 0) f)
-    (fun n ih i => Fin.cases (Functor.whiskerLeft (Y.iterate (n + 1)) f)
+    (n : ℕ) → Fin (n + 1) → ((CategoryTheory.Functor.iterate Y n) ⟶ (CategoryTheory.Functor.iterate Y n)) :=
+  Nat.rec (motive := fun n => Fin (n + 1) → ((CategoryTheory.Functor.iterate Y n) ⟶ (CategoryTheory.Functor.iterate Y n)))
+    (fun _ => Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y 0)) f)
+    (fun n ih i => Fin.cases (Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y (n + 1))) f)
       (fun j => Functor.whiskerRight (ih j) Y) i)
 
 variable (f : 𝟭 C ⟶ 𝟭 C)
 
 /-- The first defining clause: the outermost member of the family is the outer whiskering. -/
 private lemma hFam_zero (n : ℕ) :
-    hFam f n 0 = Functor.whiskerLeft (Y.iterate n) f := by
+    hFam f n 0 = Functor.whiskerLeft ((CategoryTheory.Functor.iterate Y n)) f := by
   cases n <;> rfl
 
 /-- The second defining clause. -/
@@ -852,7 +853,7 @@ private lemma hFam_succ (n : ℕ) (j : Fin (n + 1)) :
 
 /-- The innermost member of the family is the inner whiskering. -/
 private lemma hFam_last (n : ℕ) :
-    hFam f n (Fin.last n) = Functor.whiskerRight f (Y.iterate n) := by
+    hFam f n (Fin.last n) = Functor.whiskerRight f ((CategoryTheory.Functor.iterate Y n)) := by
   induction n with
   | zero => rfl
   | succ n ih => rw [← Fin.succ_last, hFam_succ, ih]; rfl
@@ -898,10 +899,10 @@ variable (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y) (f : 𝟭 C ⟶ 𝟭 C)
 /-- The first homotopy relation for the family `hFam`: for `i > j` the face `d^n_j` carries
 `h_{n, i}` to `h_{n - 1, i - 1}`. -/
 private lemma hFam_succ_comp_face (n : ℕ) (j i : Fin (n + 1)) (hji : j ≤ i) :
-    hFam f (n + 1) i.succ ≫ Godement.face d n j
-      = Godement.face d n j ≫ hFam f n i :=
-  succ_induction_le (P := fun n j i => hFam f (n + 1) i.succ ≫ Godement.face d n j
-      = Godement.face d n j ≫ hFam f n i)
+    hFam f (n + 1) i.succ ≫ CategoryTheory.Godement.face d n j
+      = CategoryTheory.Godement.face d n j ≫ hFam f n i :=
+  succ_induction_le (P := fun n j i => hFam f (n + 1) i.succ ≫ CategoryTheory.Godement.face d n j
+      = CategoryTheory.Godement.face d n j ≫ hFam f n i)
     (fun n i => by
       rw [face_zero]; exact (Functor.whiskerLeft_comp_whiskerRight (hFam f n i) d).symm)
     (fun _ _ _ ih => whiskerRight_comp_congr ih) n j i hji
@@ -909,22 +910,22 @@ private lemma hFam_succ_comp_face (n : ℕ) (j i : Fin (n + 1)) (hji : j ≤ i) 
 /-- The second homotopy relation for the family `hFam`: for `i ≤ j` the face `d^n_j` carries
 `h_{n, i}` to `h_{n - 1, i}`. -/
 private lemma hFam_castSucc_comp_face (n : ℕ) (j i : Fin (n + 1)) (hij : i ≤ j) :
-    hFam f (n + 1) i.castSucc ≫ Godement.face d n j
-      = Godement.face d n j ≫ hFam f n i :=
-  succ_induction_ge (P := fun n j i => hFam f (n + 1) i.castSucc ≫ Godement.face d n j
-      = Godement.face d n j ≫ hFam f n i)
+    hFam f (n + 1) i.castSucc ≫ CategoryTheory.Godement.face d n j
+      = CategoryTheory.Godement.face d n j ≫ hFam f n i :=
+  succ_induction_ge (P := fun n j i => hFam f (n + 1) i.castSucc ≫ CategoryTheory.Godement.face d n j
+      = CategoryTheory.Godement.face d n j ≫ hFam f n i)
     (fun n j => by
       simp only [Fin.castSucc_zero, hFam_zero]
-      exact whiskerLeft_id_naturality f (Godement.face d n j))
+      exact whiskerLeft_id_naturality f (CategoryTheory.Godement.face d n j))
     (fun _ _ _ ih => whiskerRight_comp_congr ih) n j i hij
 
 /-- The third homotopy relation for the family `hFam`: for `i > j` the degeneracy `s^n_j` carries
 `h_{n, i}` to `h_{n + 1, i + 1}`. -/
 private lemma hFam_succ_comp_degeneracy (n : ℕ) (j i : Fin (n + 1)) (hji : j ≤ i) :
-    hFam f (n + 1) i.succ ≫ Godement.degeneracy s n j
-      = Godement.degeneracy s n j ≫ hFam f (n + 2) i.succ.succ :=
-  succ_induction_le (P := fun n j i => hFam f (n + 1) i.succ ≫ Godement.degeneracy s n j
-      = Godement.degeneracy s n j ≫ hFam f (n + 2) i.succ.succ)
+    hFam f (n + 1) i.succ ≫ CategoryTheory.Godement.degeneracy s n j
+      = CategoryTheory.Godement.degeneracy s n j ≫ hFam f (n + 2) i.succ.succ :=
+  succ_induction_le (P := fun n j i => hFam f (n + 1) i.succ ≫ CategoryTheory.Godement.degeneracy s n j
+      = CategoryTheory.Godement.degeneracy s n j ≫ hFam f (n + 2) i.succ.succ)
     (fun n i => by
       rw [degeneracy_zero]; exact (Functor.whiskerLeft_comp_whiskerRight (hFam f n i) s).symm)
     (fun _ _ _ ih => whiskerRight_comp_congr ih) n j i hji
@@ -932,13 +933,13 @@ private lemma hFam_succ_comp_degeneracy (n : ℕ) (j i : Fin (n + 1)) (hji : j �
 /-- The fourth homotopy relation for the family `hFam`: for `i ≤ j` the degeneracy `s^n_j` carries
 `h_{n, i}` to `h_{n + 1, i}`. -/
 private lemma hFam_castSucc_comp_degeneracy (n : ℕ) (j i : Fin (n + 1)) (hij : i ≤ j) :
-    hFam f (n + 1) i.castSucc ≫ Godement.degeneracy s n j
-      = Godement.degeneracy s n j ≫ hFam f (n + 2) i.castSucc.castSucc :=
-  succ_induction_ge (P := fun n j i => hFam f (n + 1) i.castSucc ≫ Godement.degeneracy s n j
-      = Godement.degeneracy s n j ≫ hFam f (n + 2) i.castSucc.castSucc)
+    hFam f (n + 1) i.castSucc ≫ CategoryTheory.Godement.degeneracy s n j
+      = CategoryTheory.Godement.degeneracy s n j ≫ hFam f (n + 2) i.castSucc.castSucc :=
+  succ_induction_ge (P := fun n j i => hFam f (n + 1) i.castSucc ≫ CategoryTheory.Godement.degeneracy s n j
+      = CategoryTheory.Godement.degeneracy s n j ≫ hFam f (n + 2) i.castSucc.castSucc)
     (fun n j => by
       simp only [Fin.castSucc_zero, hFam_zero]
-      exact whiskerLeft_id_naturality f (Godement.degeneracy s n j))
+      exact whiskerLeft_id_naturality f (CategoryTheory.Godement.degeneracy s n j))
     (fun _ _ _ ih => whiskerRight_comp_congr ih) n j i hij
 
 end Relations
@@ -959,16 +960,16 @@ simplicial homotopy from `1_X ⋆ f` to `f ⋆ 1_X`, given by `h_{n, i} = 1_i �
 public theorem exists_homotopy_whiskerLeft_whiskerRight {C : Type u} [Category.{v} C]
     {Y : C ⥤ C} (d : Y ⟶ 𝟭 C) (s : Y ⟶ Y ⋙ Y) (f : 𝟭 C ⟶ 𝟭 C)
     (X : SimplicialObject.Augmented (C ⥤ C))
-    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = Y.iterate (n + 1)) (hX : X.right = 𝟭 C)
+    (h : ∀ n : ℕ, X.left.obj (op ⦋n⦌) = (Functor.iterate Y (n + 1))) (hX : X.right = 𝟭 C)
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)),
       X.left.δ j = eqToHom (h (n + 1)) ≫ face d (n + 1) j ≫ eqToHom (h n).symm)
     (hσ : ∀ (n : ℕ) (j : Fin (n + 1)),
       X.left.σ j = eqToHom (h n) ≫ degeneracy s n j ≫ eqToHom (h (n + 1)).symm) :
     ∃ α β : X ⟶ X,
       (∀ n : ℕ, α.left.app (op ⦋n⦌) =
-        eqToHom (h n) ≫ Functor.whiskerLeft (Y.iterate (n + 1)) f ≫ eqToHom (h n).symm) ∧
+        eqToHom (h n) ≫ Functor.whiskerLeft ((Functor.iterate Y (n + 1))) f ≫ eqToHom (h n).symm) ∧
       (∀ n : ℕ, β.left.app (op ⦋n⦌) =
-        eqToHom (h n) ≫ Functor.whiskerRight f (Y.iterate (n + 1)) ≫ eqToHom (h n).symm) ∧
+        eqToHom (h n) ≫ Functor.whiskerRight f ((Functor.iterate Y (n + 1))) ≫ eqToHom (h n).symm) ∧
       α.right = eqToHom hX ≫ f ≫ eqToHom hX.symm ∧
       β.right = eqToHom hX ≫ f ≫ eqToHom hX.symm ∧
       Nonempty (SimplicialObject.Homotopy β.left α.left) := by
@@ -1004,3 +1005,4 @@ end CategoryTheory.Godement
 end Whiskerings
 
 end
+end Stacks

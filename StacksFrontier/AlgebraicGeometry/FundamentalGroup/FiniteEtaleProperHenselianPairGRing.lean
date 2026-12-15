@@ -48,13 +48,15 @@ fibre `U₀`. Full faithfulness follows from essential surjectivity, as in the s
 * [Stacks Project, Tag 07RP](https://stacks.math.columbia.edu/tag/07RP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The complete case -/
 
@@ -74,9 +76,9 @@ over `X`, each of which is again proper over `Spec A`. -/
   sga "4 XII 6.13" "more general"]
 theorem isEquivalence_finiteEtaleBaseChange_of_isProper_of_isAdicComplete
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_of_adicFiniteAlgebraAlgebraization A I f fun P =>
     have := isProper_comp_of_finiteEtaleOver f P
     adicFiniteAlgebraAlgebraization_of_isProper A I (P.hom ≫ f)
@@ -173,45 +175,45 @@ theorem exists_algHom_mk_comp_eq_of_isGRing_of_henselianPair {A : Type u} [CommR
 /-- The closed fibre of `X` is a retract of the closed fibre of `X^∧ = Spec A^∧ ×_{Spec A} X`,
 by a section compatible with evaluation `A^∧ → A ⧸ I` and with the projections to `X`. -/
 private theorem exists_retraction_closedFibre_adicCompletion (A : Type u) [CommRing A]
-    [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) :
-    ∃ (ι : pullback (pullback.fst (Spec.map (CommRingCat.ofHom
-          (algebraMap A (AdicCompletion I A)))) f) (Spec.map (CommRingCat.ofHom
+    [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
+    ∃ (ι : Limits.pullback (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A (AdicCompletion I A)))) f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (I.map (algebraMap A (AdicCompletion I A)))))) ⟶
-        pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
-      (κ : pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⟶
-        pullback (pullback.fst (Spec.map (CommRingCat.ofHom
-          (algebraMap A (AdicCompletion I A)))) f) (Spec.map (CommRingCat.ofHom
+        Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
+      (κ : Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⟶
+        Limits.pullback (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (algebraMap A (AdicCompletion I A)))) f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (I.map (algebraMap A (AdicCompletion I A))))))),
       κ ≫ ι = 𝟙 _ ∧
       κ ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
-        pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom (AdicCompletion.evalOneₐ I).toRingHom) ∧
+        pullback.snd _ _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdicCompletion.evalOneₐ I).toRingHom) ∧
       κ ≫ pullback.fst _ _ ≫ pullback.snd _ _ = pullback.fst _ _ := by
   set Â := AdicCompletion I A
   set J := I.map (algebraMap A Â)
-  let a : Spec (.of Â) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A Â))
-  let p : pullback a f ⟶ Spec (.of Â) := pullback.fst a f
-  let c' : Spec (.of (Â ⧸ J)) ⟶ Spec (.of Â) :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
-  let c : Spec (.of (A ⧸ I)) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let a : AlgebraicGeometry.Spec (.of Â) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Â))
+  let p : Limits.pullback a f ⟶ AlgebraicGeometry.Spec (.of Â) := pullback.fst a f
+  let c' : AlgebraicGeometry.Spec (.of (Â ⧸ J)) ⟶ AlgebraicGeometry.Spec (.of Â) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
+  let c : AlgebraicGeometry.Spec (.of (A ⧸ I)) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   let e := adicCompletionQuotientEquiv A I
   let ε : Â →+* A ⧸ I := (AdicCompletion.evalOneₐ I).toRingHom
   let g' := pullback.fst p c'
-  let ι : pullback p c' ⟶ pullback f c :=
+  let ι : Limits.pullback p c' ⟶ Limits.pullback f c :=
     pullback.lift (g' ≫ pullback.snd a f)
-      (pullback.snd p c' ≫ Spec.map (CommRingCat.ofHom e.symm.toRingHom)) (by
+      (pullback.snd p c' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom)) (by
         rw [Category.assoc, ← pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, Category.assoc]
         congr 1
-        simp only [a, c, c', ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+        simp only [a, c, c', ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
         rw [adicCompletionQuotientEquiv_symm_comp_mk])
-  let κ₁ : pullback f c ⟶ pullback a f :=
-    pullback.lift (pullback.snd f c ≫ Spec.map (CommRingCat.ofHom ε)) (pullback.fst f c) (by
-      rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  let κ₁ : Limits.pullback f c ⟶ Limits.pullback a f :=
+    pullback.lift (pullback.snd f c ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε)) (pullback.fst f c) (by
+      rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         AdicCompletion.evalOneₐ_comp_algebraMap_eq_mk]
       exact pullback.condition.symm)
-  let κ : pullback f c ⟶ pullback p c' :=
-    pullback.lift κ₁ (pullback.snd f c ≫ Spec.map (CommRingCat.ofHom e.toRingHom)) (by
-      rw [pullback.lift_fst, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  let κ : Limits.pullback f c ⟶ Limits.pullback p c' :=
+    pullback.lift κ₁ (pullback.snd f c ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom)) (by
+      rw [pullback.lift_fst, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         adicCompletionQuotientEquiv_comp_mk])
   have hκ₁ : κ ≫ g' = κ₁ := pullback.lift_fst _ _ _
   refine ⟨ι, κ, ?_, ?_, ?_⟩
@@ -219,9 +221,9 @@ private theorem exists_retraction_closedFibre_adicCompletion (A : Type u) [CommR
     · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, hκ₁, Category.id_comp]
       exact pullback.lift_snd _ _ _
     · rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullback.lift_snd,
-        Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, Category.id_comp]
+        Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Category.id_comp]
       rw [show e.toRingHom.comp e.symm.toRingHom = RingHom.id _ from
-        RingHom.ext e.apply_symm_apply, CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
+        RingHom.ext e.apply_symm_apply, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.comp_id]
   all_goals rw [← Category.assoc, hκ₁]
   exacts [pullback.lift_fst _ _ _, pullback.lift_snd _ _ _]
 
@@ -230,30 +232,30 @@ private theorem exists_retraction_closedFibre_adicCompletion (A : Type u) [CommR
 finitely generated `A`-subalgebra `A_i ⊆ A^∧`, along a projection `X^∧ ⟶ X_{A_i}` linked to the
 closed fibre of `X` by a section `X ⟶ X_{A_i}` from Artin approximation. -/
 private theorem exists_spread_finiteEtale_adicCompletion (A : Type u) [CommRing A] (I : Ideal A)
-    (hI : HenselianPair A I) (hG : IsGRing A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsProper f] (κ : pullback f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⟶
-      pullback (pullback.fst (Spec.map (CommRingCat.ofHom
-        (algebraMap A (AdicCompletion I A)))) f) (Spec.map (CommRingCat.ofHom
+    (hI : HenselianPair A I) (hG : IsGRing A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsProper f] (κ : Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ⟶
+      Limits.pullback (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (algebraMap A (AdicCompletion I A)))) f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (I.map (algebraMap A (AdicCompletion I A)))))))
     (hκp : κ ≫ pullback.fst _ _ ≫ pullback.fst _ _ =
-      pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom (AdicCompletion.evalOneₐ I).toRingHom))
+      pullback.snd _ _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdicCompletion.evalOneₐ I).toRingHom))
     (hκf : κ ≫ pullback.fst _ _ ≫ pullback.snd _ _ = pullback.fst _ _)
-    (V : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom
+    (V : FiniteEtaleOver (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (AdicCompletion I A)))) f)) :
-    ∃ (Y : Scheme.{u}) (q : pullback (Spec.map (CommRingCat.ofHom
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (q : Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (AdicCompletion I A)))) f ⟶ Y) (s : X ⟶ Y) (W : FiniteEtaleOver Y),
-      pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ≫ s =
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ≫ s =
         κ ≫ pullback.fst _ _ ≫ q ∧ Nonempty ((finiteEtaleBaseChange q).obj W ≅ V) := by
   have : IsNoetherianRing A := hG.1
   set Â := AdicCompletion I A
-  let c : Spec (.of (A ⧸ I)) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let c : AlgebraicGeometry.Spec (.of (A ⧸ I)) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   let e := adicCompletionQuotientEquiv A I
   let ε : Â →+* A ⧸ I := (AdicCompletion.evalOneₐ I).toRingHom
   have : ∀ i, CompactSpace ((AdjoinFinset.bcDiagram A Â f).obj i) := fun i =>
     (AdjoinFinset.bcDiagram_compactSpace_and_quasiSeparatedSpace A Â f i).1
   have : ∀ i, QuasiSeparatedSpace ((AdjoinFinset.bcDiagram A Â f).obj i) := fun i =>
     (AdjoinFinset.bcDiagram_compactSpace_and_quasiSeparatedSpace A Â f i).2
-  have : ∀ {i j : (Finset Â)ᵒᵖ} (e : i ⟶ j), IsAffineHom ((AdjoinFinset.bcDiagram A Â f).map e) :=
+  have : ∀ {i j : (Finset Â)ᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom ((AdjoinFinset.bcDiagram A Â f).map e) :=
     fun e => AdjoinFinset.bcDiagram_isAffineHom A Â f e
   obtain ⟨i, W, ⟨eW⟩⟩ := exists_finiteEtale_model (AdjoinFinset.bcDiagram A Â f)
     (AdjoinFinset.bcCone A Â f) (AdjoinFinset.isLimitBcCone A Â f) V
@@ -266,23 +268,23 @@ private theorem exists_spread_finiteEtale_adicCompletion (A : Type u) [CommRing 
     rw [← RingHom.comp_assoc, ← RingHom.comp_assoc, adicCompletionQuotientEquiv_comp_mk] at h
     change (ε.comp (algebraMap A Â)).comp σ.toRingHom = ε.comp Ai.val.toRingHom at h
     rwa [AdicCompletion.evalOneₐ_comp_algebraMap_eq_mk] at h
-  let s : X ⟶ pullback (Spec.map (CommRingCat.ofHom (algebraMap A Ai))) f :=
-    pullback.lift (f ≫ Spec.map (CommRingCat.ofHom σ.toRingHom)) (𝟙 X) (by
-      rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, Category.id_comp,
+  let s : X ⟶ Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ai))) f :=
+    pullback.lift (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom)) (𝟙 X) (by
+      rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Category.id_comp,
         show σ.toRingHom.comp (algebraMap A Ai) = RingHom.id A from RingHom.ext σ.commutes,
-        CommRingCat.ofHom_id, Spec.map_id, Category.comp_id])
+        CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.comp_id])
   refine ⟨_, AdjoinFinset.bcProj A Â f i, s, W, ?_, ⟨eW.symm⟩⟩
   apply pullback.hom_ext
   · rw [Category.assoc, pullback.lift_fst]
-    calc pullback.fst f c ≫ f ≫ Spec.map (CommRingCat.ofHom σ.toRingHom)
-        = pullback.snd f c ≫ c ≫ Spec.map (CommRingCat.ofHom σ.toRingHom) := by
+    calc pullback.fst f c ≫ f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom)
+        = pullback.snd f c ≫ c ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) := by
           rw [← Category.assoc, pullback.condition, Category.assoc]
-      _ = pullback.snd f c ≫ Spec.map (CommRingCat.ofHom ε) ≫
-            Spec.map (CommRingCat.ofHom Ai.val.toRingHom) := by
-          simp only [c, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      _ = pullback.snd f c ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom Ai.val.toRingHom) := by
+          simp only [c, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
           rw [hσε]
       _ = (κ ≫ pullback.fst _ _ ≫ pullback.fst _ _) ≫
-            Spec.map (CommRingCat.ofHom Ai.val.toRingHom) := by
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom Ai.val.toRingHom) := by
           rw [hκp, Category.assoc]
       _ = _ := by
           simp only [Category.assoc]
@@ -300,12 +302,12 @@ the closed fibre is essentially surjective on finite étale covers of
 This is the source's argument; see the module docstring. -/
 theorem essSurj_finiteEtaleBaseChange_of_isProper_of_isGRing_of_henselianPair_of_adicCompletion
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I) (hG : IsGRing A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
     (hc : (finiteEtaleBaseChange (pullback.fst
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))) f)
-      (Spec.map (CommRingCat.ofHom
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))) f)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (I.map (algebraMap A (AdicCompletion I A)))))))).EssSurj) :
-    (finiteEtaleBaseChange (pullback.fst f (Spec.map (CommRingCat.ofHom
+    (finiteEtaleBaseChange (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk I))))).EssSurj := by
   have : IsNoetherianRing A := hG.1
   obtain ⟨ι, κ, hκι, hκp, hκf⟩ := exists_retraction_closedFibre_adicCompletion A I f
@@ -318,8 +320,8 @@ The complete case at the `I`-adic completion is
 Noetherian and complete for the extension of `I`. -/
 theorem essSurj_finiteEtaleBaseChange_of_isProper_of_isGRing_of_henselianPair
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I) (hG : IsGRing A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
-    (finiteEtaleBaseChange (pullback.fst f (Spec.map (CommRingCat.ofHom
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
+    (finiteEtaleBaseChange (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk I))))).EssSurj := by
   have : IsNoetherianRing A := hG.1
   have : IsAdicComplete (I.map (algebraMap A (AdicCompletion I A))) (AdicCompletion I A) :=
@@ -328,7 +330,7 @@ theorem essSurj_finiteEtaleBaseChange_of_isProper_of_isGRing_of_henselianPair
     A I hI hG f ?_
   have := isEquivalence_finiteEtaleBaseChange_of_isProper_of_isAdicComplete (AdicCompletion I A)
     (I.map (algebraMap A (AdicCompletion I A)))
-    (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))) f)
+    (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))) f)
   infer_instance
 
 /-- **Stacks Tag 0GS2 over a henselian pair with a Noetherian G-ring.** Let `(A, I)` be a
@@ -348,13 +350,14 @@ faithfulness from it, as in the source. -/
   sga "4 XIII 1.1" "partial"]
 theorem isEquivalence_finiteEtaleBaseChange_of_isProper_of_isGRing_of_henselianPair
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I) (hG : IsGRing A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
-    (finiteEtaleBaseChange (pullback.fst f (Spec.map (CommRingCat.ofHom
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] :
+    (finiteEtaleBaseChange (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk I))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj A I hI f fun P =>
-    have : IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
+    have : AlgebraicGeometry.IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
     essSurj_finiteEtaleBaseChange_of_isProper_of_isGRing_of_henselianPair A I hI hG (P.hom ≫ f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

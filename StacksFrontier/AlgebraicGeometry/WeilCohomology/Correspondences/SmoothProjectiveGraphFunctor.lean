@@ -79,7 +79,7 @@ def graphHom {P Q : (SmoothProjectiveScheme k).FullSubcategory} (f : Q ⟶ P) :
 lies in `Corr⁰(P, Q)`. -/
 theorem graphHom_mem_grade {P Q : (SmoothProjectiveScheme k).FullSubcategory} (f : Q ⟶ P) :
     graphHom (Δ := Δ) (hassoc := hassoc) (hΔ := hΔ) f ∈
-      GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk P :
+      CategoryTheory.GradedCategory.grade (R := ℚ) (GradedCompositionData.Obj.mk P :
         (correspondenceCompositionData k Δ hassoc hΔ).Obj) (GradedCompositionData.Obj.mk Q) 0 :=
   (GradedCompositionData.mem_grade_iff _).2 ⟨_, rfl⟩
 

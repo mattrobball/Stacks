@@ -48,15 +48,17 @@ is the identification of that isomorphism with the canonical map rather than a c
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X ZU U : AlgebraicSpaces B S hS}
 
 /-- **The change of ambient of the conormal module of an immersion is the canonical map of
@@ -87,3 +89,4 @@ theorem conormalModuleOfImmersionEtaleRestrictionIso_hom (p : ZU ⟶ Z) (iU : ZU
 end AlgebraicGeometry.Space
 
 end
+end Stacks

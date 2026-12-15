@@ -89,11 +89,11 @@ private theorem finrank_cotangentSpace_eq_topologicalKrullDimAt {K : Type u} [Fi
     (Module.finrank (ResidueField (Y.presheaf.stalk y)) (CotangentSpace (Y.presheaf.stalk y)) :
       WithBot ℕ∞) = topologicalKrullDimAt Y y := by
   have : IsRegularLocalRing (Y.presheaf.stalk y) :=
-    isRegularLocalRing_stalk_of_smooth_over_field g y
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field g y
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   have : IsNoetherianRing (Y.presheaf.stalk y) := inferInstance
   have hreg := (IsRegularLocalRing.iff_finrank_cotangentSpace (Y.presheaf.stalk y)).mp inferInstance
-  rwa [← topologicalKrullDimAt_eq_krullDimOfRing_stalk K Y g y hy] at hreg
+  rwa [← AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk K Y g y hy] at hreg
 
 /-- **The second order jets of the local ring at a closed point of a smooth scheme of dimension
 `n` there have dimension `n + 1`** over the base field, which is assumed algebraically closed.
@@ -112,7 +112,7 @@ theorem finrank_jetQuotient_of_isClosed [Smooth f] {n : ℕ}
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherianRing (X.presheaf.stalk x) := inferInstance
   have hbij : Function.Bijective (algebraMap k (ResidueField (X.presheaf.stalk x))) :=
-    bijective_algebraMap_residueField_of_isClosed f x hx
+    AlgebraicGeometry.bijective_algebraMap_residueField_of_isClosed f x hx
   have ek : k ≃ₐ[k] ResidueField (X.presheaf.stalk x) :=
     AlgEquiv.ofBijective (Algebra.ofId k _) hbij
   have hres : Module.finrank k (ResidueField (X.presheaf.stalk x)) = 1 := by

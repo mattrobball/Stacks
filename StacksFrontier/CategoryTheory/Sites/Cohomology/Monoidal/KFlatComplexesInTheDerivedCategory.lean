@@ -30,7 +30,7 @@ transported along `DerivedCategory.quotientCompQhIso` by
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open CategoryTheory.Localization _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 

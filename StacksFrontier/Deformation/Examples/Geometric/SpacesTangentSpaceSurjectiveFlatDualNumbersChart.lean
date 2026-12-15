@@ -25,13 +25,15 @@ of `Stacks.Thickenings.flat_and_ker_eq_of_dualNumbers`, glued by
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {U₀ U' S S' : Scheme.{u}}
+variable {k : Type u} [Field k] {U₀ U' S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Flatness over the dual numbers from the affine charts.** For closed immersions
 `i : U₀ ⟶ U'`, `j : S ⟶ S'` and `α : U' ⟶ S'` over `f₀ : U₀ ⟶ S`, with `S'` a single point,
@@ -39,18 +41,18 @@ variable {k : Type u} [Field k] {U₀ U' S S' : Scheme.{u}}
 `Γ(U', O) ⟶ Γ(U₀, i⁻¹O)` is a copy of `Γ(U₀, i⁻¹O)` on which `ε` acts as the reduction, then
 `α` is flat and the square is cartesian. -/
 theorem flat_and_isPullback_of_dualNumbers_chart (i : U₀ ⟶ U') (j : S ⟶ S')
-    [IsClosedImmersion i] [IsClosedImmersion j] (f₀ : U₀ ⟶ S) (α : U' ⟶ S')
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion j] (f₀ : U₀ ⟶ S) (α : U' ⟶ S')
     (comm : i ≫ α = f₀ ≫ j) [Subsingleton S']
     (e : TrivSqZeroExt k k ≃+* Γ(S', ⊤))
     (he : ∀ a : TrivSqZeroExt k k, (j.appTop).hom (e a) = 0 ↔ a.fst = 0)
-    (hchart : ∀ (O : U'.Opens), IsAffineOpen O → ∀ hO : O ≤ α ⁻¹ᵁ ⊤,
+    (hchart : ∀ (O : U'.Opens), AlgebraicGeometry.IsAffineOpen O → ∀ hO : O ≤ α ⁻¹ᵁ ⊤,
       Function.Surjective (i.app O).hom ∧
       ∃ incl : Γ(U₀, i ⁻¹ᵁ O) →+ Γ(U', O), Function.Injective incl ∧
         (∀ c, (α.appLE ⊤ O hO).hom (e (TrivSqZeroExt.inr 1)) * c = incl ((i.app O).hom c)) ∧
         (∀ c, (i.app O).hom c = 0 → ∃ d, incl d = c) ∧
         (∀ d, (i.app O).hom (incl d) = 0) ∧
         ∀ d d', incl d * incl d' = 0) :
-    Flat α ∧ IsPullback i f₀ α j := by
+    AlgebraicGeometry.Flat α ∧ IsPullback i f₀ α j := by
   refine Stacks.Thickenings.flat_and_isPullback_of_affine f₀ α comm
     fun V hV O hO hOV => ?_
   by_cases hVe : (V : Set S') = ∅
@@ -73,7 +75,7 @@ theorem flat_and_isPullback_of_dualNumbers_chart (i : U₀ ⟶ U') (j : S ⟶ S'
       hsurj incl hinj hmul hexact hπincl hsq
     have hjker : j.ker.ideal ⟨⊤, hV⟩ =
         Ideal.map e.toRingHom (RingHom.ker (TrivSqZeroExt.fstHom k k k).toRingHom) := by
-      rw [Scheme.Hom.ker_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
       ext x
       obtain ⟨a, rfl⟩ := e.surjective x
       have hm : e a ∈ Ideal.map e.toRingHom
@@ -85,7 +87,7 @@ theorem flat_and_isPullback_of_dualNumbers_chart (i : U₀ ⟶ U') (j : S ⟶ S'
       rw [RingHom.mem_ker, hm, RingHom.mem_ker]
       exact he a
     refine ⟨?_, ?_⟩
-    · rwa [Scheme.Hom.ker_apply, hjker, Ideal.map_map]
+    · rwa [AlgebraicGeometry.Scheme.Hom.ker_apply, hjker, Ideal.map_map]
     · have h : (α.appLE ⊤ O hOV).hom = ψ.comp e.symm.toRingHom := by
         ext x
         simp [ψ]
@@ -93,3 +95,4 @@ theorem flat_and_isPullback_of_dualNumbers_chart (i : U₀ ⟶ U') (j : S ⟶ S'
       exact RingHom.Flat.comp (RingHom.Flat.of_bijective e.symm.bijective) hflat
 
 end AlgebraicGeometry
+end Stacks

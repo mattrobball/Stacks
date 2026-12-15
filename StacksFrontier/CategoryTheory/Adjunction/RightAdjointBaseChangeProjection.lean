@@ -55,7 +55,8 @@ composite pullbacks around the square is needed).
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory.RightAdjointBaseChange
@@ -464,3 +465,4 @@ theorem isIso_map_map_app_of_isIso [IsIso p]
 end Tensor
 
 end CategoryTheory.RightAdjointBaseChange
+end Stacks

@@ -39,15 +39,17 @@ proof is one `congrArg` followed by reassociation; no further input is used.
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PathConstruction
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS} {R U : Over B} {j : PreRelation R U}
   (P : PathConstruction j)
 
@@ -135,3 +137,4 @@ theorem originalArrow_source :
 end AlgebraicGeometry.Space.PathConstruction
 
 end
+end Stacks

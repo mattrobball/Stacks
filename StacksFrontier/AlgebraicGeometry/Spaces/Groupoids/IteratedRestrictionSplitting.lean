@@ -75,38 +75,38 @@ end Stacks.Groupoids.GroupoidScheme
 namespace AlgebraicGeometry.GroupoidScheme
 
 variable {S : Scheme.{u}} {H : Stacks.Groupoids.GroupoidScheme S} {U' U'' : Over S}
-  {g : U' ⟶ H.objects} (R' : Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
-  (R'' : Restriction R'.groupoid j) (R''' : Restriction H (j ≫ R'.hom.mapObjects))
+  {g : U' ⟶ H.objects} (R' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
+  (R'' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction R'.groupoid j) (R''' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H (j ≫ R'.hom.mapObjects))
 
 /-- A realization of `G|_{U''}` is quasi-split at the image of a point at which a realization of
 `(G|_{U'})|_{U''}` is quasi-split. -/
-theorem isQuasiSplitAt_of_iteratedRestriction {u : R''.groupoid.objects.left}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isQuasiSplitAt_of_iteratedRestriction {u : R''.groupoid.objects.left}
     (h : Stacks.Groupoids.GroupoidScheme.IsQuasiSplitAt R''.groupoid u) :
     Stacks.Groupoids.GroupoidScheme.IsQuasiSplitAt R'''.groupoid
-      ((eqToHom (iteratedRestriction_objects_eq R' R'' R''')).left.base u) :=
+      ((eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''')).left.base u) :=
   h.elim fun P =>
-    ⟨(P.toOpenFiniteSubgroupoid.transport (iteratedRestrictionHom R' R'' R''')
-      (iteratedRestriction_objects_eq R' R'' R''') rfl).toQuasiSplitting _⟩
+    ⟨(P.toOpenFiniteSubgroupoid.transport (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestrictionHom R' R'' R''')
+      (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''') rfl).toQuasiSplitting _⟩
 
 /-- A realization of `G|_{U''}` is quasi-split over a point of `U''` whenever a realization of
 `(G|_{U'})|_{U''}` is quasi-split over that same point. -/
-theorem isQuasiSplitAt_of_iteratedRestriction' (u'' : U''.left)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isQuasiSplitAt_of_iteratedRestriction' (u'' : U''.left)
     (h : Stacks.Groupoids.GroupoidScheme.IsQuasiSplitAt R''.groupoid
       ((eqToHom R''.objects_eq.symm).left.base u'')) :
     Stacks.Groupoids.GroupoidScheme.IsQuasiSplitAt R'''.groupoid
       ((eqToHom R'''.objects_eq.symm).left.base u'') := by
-  have key : (eqToHom (iteratedRestriction_objects_eq R' R'' R''')).left.base
+  have key : (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''')).left.base
       ((eqToHom R''.objects_eq.symm).left.base u'') =
       (eqToHom R'''.objects_eq.symm).left.base u'' := by
     have h1 : eqToHom R''.objects_eq.symm ≫
-        eqToHom (iteratedRestriction_objects_eq R' R'' R''') =
+        eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''') =
           eqToHom R'''.objects_eq.symm := by
       rw [eqToHom_trans]
     have h2 := congrArg
       (fun k : U'' ⟶ R'''.groupoid.objects => k.left.base u'') h1
     simpa only [Over.comp_left, Scheme.Hom.comp_apply] using h2
   rw [← key]
-  exact isQuasiSplitAt_of_iteratedRestriction R' R'' R''' h
+  exact Stacks.AlgebraicGeometry.GroupoidScheme.isQuasiSplitAt_of_iteratedRestriction R' R'' R''' h
 
 end AlgebraicGeometry.GroupoidScheme
 

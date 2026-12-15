@@ -102,16 +102,18 @@ independent.
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Order
+open _root_.CategoryTheory _root_.IsLocalRing _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 include hX
@@ -131,7 +133,7 @@ theorem chartLocalRingToEtaleLocalRing_mem_nonZeroDivisors {x : GeometricPoint B
       (etaleLocalRing B S hS X x : Type (u + 1)) :=
     (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
   let := isHenselization_chartLocalRingToEtaleLocalRing B S hS X hX V
-  exact IsHenselization.algebraMap_mem_nonZeroDivisors
+  exact Stacks.IsLocalRing.IsHenselization.algebraMap_mem_nonZeroDivisors
     (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
       (chartGeometricPoint V).residueField) hr
 
@@ -149,7 +151,7 @@ theorem ord_chartLocalRingToEtaleLocalRing {x : GeometricPoint B S hS X}
       (etaleLocalRing B S hS X x : Type (u + 1)) :=
     (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
   let := isHenselization_chartLocalRingToEtaleLocalRing B S hS X hX V
-  exact IsHenselization.ord_algebraMap
+  exact Stacks.IsLocalRing.IsHenselization.ord_algebraMap
     (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
       (chartGeometricPoint V).residueField) r
 
@@ -185,9 +187,9 @@ theorem exists_ringHom_ord_henselianLocalRing (hdec : IsDecentSpace B S hS X)
   let := algRes
   let := hSH
   exact ⟨algebraMap _ _,
-    fun _ hr => IsHenselization.algebraMap_mem_nonZeroDivisors
+    fun _ hr => Stacks.IsLocalRing.IsHenselization.algebraMap_mem_nonZeroDivisors
       (SeparableClosure (ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))) hr,
-    fun r => IsHenselization.ord_algebraMap
+    fun r => Stacks.IsLocalRing.IsHenselization.ord_algebraMap
       (SeparableClosure (ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))) r⟩
 
 /-! ### The rational functions of a chart inside the fractions of the étale local ring -/
@@ -378,7 +380,7 @@ from the denominator by the unit `w`, which `Ring.ord_mul_of_isUnit_left` discar
 theorem ord_eq_zero_of_functionFieldToEtaleFractionRing_eq_algebraMap
     {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
-    [IsLocallyNoetherian (chartScheme V.chart)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart)]
     (hcoh : coheight (chartPoint B S hS X V) = 1)
     (f : ↥(chartScheme V.chart).functionField) (hf : f ≠ 0)
     {w : (etaleLocalRing B S hS X x : Type (u + 1))} (hw : IsUnit w)
@@ -440,7 +442,7 @@ theorem PrimeDivisor.ord_mk'_eq_ord_mk'_chart
     {xbar : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood xbar)
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
-    [IsLocallyNoetherian (chartScheme V.chart)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart)]
     (ψ : ↥(Z.genericHenselianLocalRing B S hS hX hdec) →+*
       (etaleLocalRing B S hS X xbar : Type (u + 1)))
     (hψ : ∀ r, Ring.ord (etaleLocalRing B S hS X xbar : Type (u + 1)) (ψ r) =
@@ -515,7 +517,7 @@ which the proof of Stacks 0EPX makes by observing that the two generators differ
 theorem PrimeDivisor.ord_chart_eq_zero_of_isUnit_of_etaleFractionRing_eq
     (V : SmallEtaleNeighborhood xbar)
     [AlgebraicGeometry.IsIntegral (chartScheme V.chart)]
-    [IsLocallyNoetherian (chartScheme V.chart)]
+    [AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart)]
     (ψ : ↥(Z.genericHenselianLocalRing B S hS hX hdec) →+*
       (etaleLocalRing B S hS X xbar : Type (u + 1)))
     (hψ₀ : ∀ r ∈ (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰,
@@ -536,3 +538,4 @@ theorem PrimeDivisor.ord_chart_eq_zero_of_isUnit_of_etaleFractionRing_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

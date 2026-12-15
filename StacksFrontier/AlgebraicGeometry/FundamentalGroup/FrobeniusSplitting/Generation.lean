@@ -41,13 +41,15 @@ subgroup `U` of `π₁(X)` cannot contain them all. Suppose it does.
   **Stacks Tag 03W5.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology FrobeniusSplitting WeilBound
 
@@ -91,20 +93,20 @@ theorem eight_mul_succ_le_sqrt_pow {q g n : ℕ} (hq : 2 ≤ q) (hn : 2 * (8 * (
 
 end Arithmetic
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A closed point of a scheme locally of finite type over a finite field has a finite residue
 field. -/
-theorem finite_residueField_of_residueDegree_ne_zero [LocallyOfFiniteType f] (x : X)
+theorem finite_residueField_of_residueDegree_ne_zero [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : residueDegree f x ≠ 0) : Finite (X.residueField x) := by
   let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
   have : Module.Finite k (X.residueField x) := Module.finite_of_finrank_pos (Nat.pos_of_ne_zero hx)
   exact Module.finite_of_finite k
 
 /-- A curve is connected: it is integral. -/
-theorem FrobeniusSplitting.connectedSpace_of_isCurve {K : Type u} [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) [IsCurve K g] : ConnectedSpace Y := by
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (f := g)
+theorem FrobeniusSplitting.connectedSpace_of_isCurve {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K g] : ConnectedSpace Y := by
+  have : AlgebraicGeometry.IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (f := g)
   infer_instance
 
 /-- A closed point of `X` with finite residue field carries Frobenius data: an algebraic closure of
@@ -121,8 +123,8 @@ theorem nonempty_frobeniusData [ConnectedSpace X] (base : GeometricPoint X) (x :
 
 /-- The Weil bound for a curve over `k` at a finite extension `K`, written with
 `s = √#k ^ [K : k]`, so that `#K = s ^ 2`: `|#X(K) - s ^ 2 - 1| ≤ 2 g s`. -/
-private theorem abs_natCard_fieldValuedPoints_sub_sqrt_pow_le [IsCurve k f] [Smooth f]
-    [IsProper f] [GeometricallyIrreducible f] (K : Type u) [Field K] [Finite K] [Algebra k K] :
+private theorem abs_natCard_fieldValuedPoints_sub_sqrt_pow_le [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (K : Type u) [Field K] [Finite K] [Algebra k K] :
     |(Nat.card (fieldValuedPoints f K) : ℝ) - (Real.sqrt (Nat.card k) ^ Module.finrank k K) ^ 2
       - 1| ≤ 2 * genus f * Real.sqrt (Nat.card k) ^ Module.finrank k K := by
   have := Fintype.ofFinite k
@@ -137,8 +139,8 @@ private theorem abs_natCard_fieldValuedPoints_sub_sqrt_pow_le [IsCurve k f] [Smo
 
 /-- By the Weil bound, a curve over a finite field `k` of genus `g` has a point over every finite
 extension of `k` of degree at least `2 · 8 (g + 1)`. -/
-theorem natCard_fieldValuedPoints_pos [IsCurve k f] [Smooth f] [IsProper f]
-    [GeometricallyIrreducible f] (K : Type u) [Field K] [Finite K] [Algebra k K]
+theorem natCard_fieldValuedPoints_pos [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] (K : Type u) [Field K] [Finite K] [Algebra k K]
     (hK : 2 * (8 * (genus f + 1)) ≤ Module.finrank k K) :
     0 < Nat.card (fieldValuedPoints f K) := by
   have hW := abs_natCard_fieldValuedPoints_sub_sqrt_pow_le f K
@@ -154,9 +156,9 @@ theorem natCard_fieldValuedPoints_pos [IsCurve k f] [Smooth f] [IsProper f]
 /-- Let `f' : Y ⟶ Spec k` be a second curve with `g' - 1 = d (g - 1)` for some `d ≥ 2`. By the
 Weil bounds, over a finite extension `K` of `k` of degree at least `2 · 8 (g + 1)`,
 `#Y(K) < d · #X(K)`. -/
-theorem natCard_fieldValuedPoints_lt_mul {Y : Scheme.{u}} (f' : Y ⟶ Spec (.of k)) [IsCurve k f]
-    [Smooth f] [IsProper f] [GeometricallyIrreducible f] [IsCurve k f'] [Smooth f'] [IsProper f']
-    [GeometricallyIrreducible f'] (K : Type u) [Field K] [Finite K] [Algebra k K]
+theorem natCard_fieldValuedPoints_lt_mul {Y : AlgebraicGeometry.Scheme.{u}} (f' : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [IsCurve k f'] [AlgebraicGeometry.Smooth f'] [AlgebraicGeometry.IsProper f']
+    [AlgebraicGeometry.GeometricallyIrreducible f'] (K : Type u) [Field K] [Finite K] [Algebra k K]
     (hK : 2 * (8 * (genus f + 1)) ≤ Module.finrank k K) {d : ℕ} (hd : 2 ≤ d)
     (hRH : (genus f' : ℤ) - 1 = d * ((genus f : ℤ) - 1)) :
     Nat.card (fieldValuedPoints f' K) < d * Nat.card (fieldValuedPoints f K) := by
@@ -179,8 +181,8 @@ finite field there is a finite set of closed points such that the set of **all**
 at these points topologically generates the étale fundamental group. -/
 @[stacks 03W5]
 theorem exists_finite_closedPoints_frobeniusElements_topologicalClosure_eq_top (k : Type u)
-    [Field k] [Finite k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-    [IsProper f] [GeometricallyIrreducible f] (base : GeometricPoint X) :
+    [Field k] [Finite k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (base : GeometricPoint X) :
     letI := FrobeniusSplitting.connectedSpace_of_isCurve f
     ∃ S : Set (closedPoints X), S.Finite ∧
       (Subgroup.closure (frobeniusElements base S)).topologicalClosure = ⊤ := by
@@ -195,17 +197,17 @@ theorem exists_finite_closedPoints_frobeniusElements_topologicalClosure_eq_top (
   by_contra hne
   obtain ⟨Z, _, _, hZtriv, hZd⟩ := exists_connected_cover_of_isOpen_normal U hUn hUo hne
   set d := Nat.card ((finiteEtaleFiberFunctor base).obj Z)
-  have : IsFinite Z.hom := Z.prop.1
+  have : AlgebraicGeometry.IsFinite Z.hom := Z.prop.1
   -- every point of degree dividing `n ≤ N` splits completely in `Z`
   have hsplit : ∀ (K : Type u) [Field K] [Fintype K] [Algebra k K], Module.finrank k K ≤ N →
       d * Nat.card (fieldValuedPoints f K) ≤ Nat.card (fieldValuedPoints (Z.hom ≫ f) K) := by
     intro K _ _ _ hKN
     refine card_mul_le_natCard_fieldValuedPoints f Z K fun t => ?_
-    set xι := Scheme.SpecToEquivOfField K X t.val
+    set xι := AlgebraicGeometry.Scheme.SpecToEquivOfField K X t.val
     have hσ : residueEmbeddings f K xι.1 := ⟨xι.2, by
       have ht2 := t.property
-      rwa [← (Scheme.SpecToEquivOfField K X).symm_apply_apply t.val,
-        Scheme.SpecToEquivOfField_symm_apply, fromSpecResidueField_comp_eq_iff] at ht2⟩
+      rwa [← (AlgebraicGeometry.Scheme.SpecToEquivOfField K X).symm_apply_apply t.val,
+        AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply, fromSpecResidueField_comp_eq_iff] at ht2⟩
     obtain ⟨hcl, hdvd⟩ := isClosed_and_dvd_of_residueEmbeddings f K xι.1 hσ
     have hpos : 0 < Module.finrank k K := Module.finrank_pos
     have hdeg0 : residueDegree f xι.1 ≠ 0 := fun h0 => by
@@ -237,3 +239,4 @@ theorem exists_finite_closedPoints_frobeniusElements_topologicalClosure_eq_top (
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,12 +51,14 @@ Nothing here carries a `stacks` attribute: this is the fibre computation behind
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
+open scoped _root_.DirectSum
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -84,7 +86,7 @@ public theorem preservesFilteredColimitsTensorRightSmall (M : ModuleCat.{max (u 
 attribute [local instance] preservesFilteredColimitsTensorLeftSmall
 attribute [local instance] preservesFilteredColimitsTensorRightSmall
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The summand of the fibre comparison of the projection formula** indexed by a point `x̄` of
 the geometric fibre: `F_x̄ ⊗_Λ G_ȳ ≅ (F ⊗_Λ f^{-1}G)_x̄`. The stalk of `G` at `ȳ` is the stalk of
@@ -153,3 +155,4 @@ public def modProjectionFiberIso (s : GeometricPoint Y.obj)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

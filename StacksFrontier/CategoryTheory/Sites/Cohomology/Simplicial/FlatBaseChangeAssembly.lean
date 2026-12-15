@@ -98,7 +98,7 @@ bottom edge of the square of filtrations the base-change unit at `M`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u
 
@@ -141,7 +141,7 @@ The base-change unit is a quasi-isomorphism at every object which is zero or iso
 `PresheafOfModules.stdCover'`; on a zero object both sides vanish, and on a `stdCover'` this is
 `Stacks.SimplicialModules.quasiIso_mooreCochainBaseChange_app_stdCover'`. -/
 theorem quasiIso_mooreCochainBaseChange_app_of_isStdCover {N : SMod O} (hN : IsStdCover N)
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
     QuasiIso ((mooreCochainBaseChange' φ).app N) := by
   obtain hz | ⟨N', ⟨e⟩⟩ := hN
   · have h₁ : IsZero ((mooreCochain O).obj N) := Functor.map_isZero _ hz
@@ -150,7 +150,7 @@ theorem quasiIso_mooreCochainBaseChange_app_of_isStdCover {N : SMod O} (hN : IsS
       ⟨0, h₁.eq_of_src _ _, h₂.eq_of_src _ _⟩
     infer_instance
   · have key : (mooreCochainBaseChange' φ).app N =
-        (mooreCochain O).map e.hom ≫ (mooreCochainBaseChange' φ).app N'.stdCover' ≫
+        (mooreCochain O).map e.hom ≫ (mooreCochainBaseChange' φ).app (PresheafOfModules.stdCover' N') ≫
           (changeOfRings φ ⋙ mooreCochain O').map e.inv := by
       rw [← Category.assoc, (mooreCochainBaseChange' φ).naturality e.hom, Category.assoc,
         ← Functor.map_comp, e.hom_inv_id, CategoryTheory.Functor.map_id, Category.comp_id]
@@ -230,7 +230,7 @@ This is [Stacks, Tag 0133] for double complexes bounded above
 `Stacks.SimplicialModules.quasiIso_mooreCochainBaseChange_app_of_isStdCover`. -/
 theorem quasiIso_total_mooreBicomplexBaseChangeMap (L : CochainComplex (SMod O) ℤ)
     [L.IsStrictlyLE 0] (hL : ∀ p, IsStdCover (L.X p))
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ))) :
     QuasiIso (HomologicalComplex₂.total.map (mooreBicomplexBaseChangeMap φ L)
       (ComplexShape.up ℤ)) :=
   quasiIso_total_map_of_upperBound (mooreBicomplexBaseChangeMap φ L) 0 0
@@ -261,7 +261,7 @@ instance preservesHomology_mooreCochain_comp_eval (q : ℤ) :
           (evaluation SimplexCategoryᵒᵖ AddCommGrpCat.{u}).obj (op (SimplexCategory.mk n)) :=
       Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft (PresheafOfModules.toPresheaf (ringPresheaf O))
-          (alternatingFaceMapCochainComplexCompEvalIso AddCommGrpCat.{u} n)
+          (AlgebraicTopology.alternatingFaceMapCochainComplexCompEvalIso AddCommGrpCat.{u} n)
     have := preservesFiniteLimits_of_natIso e.symm
     have := preservesFiniteColimits_of_natIso e.symm
     infer_instance
@@ -365,7 +365,7 @@ the total complex of a double complex concentrated in column zero with that colu
 theorem quasiIso_mooreCochainBaseChange_app_of_quasiIso_total_row (M : SMod O)
     (L : CochainComplex (SMod O) ℤ) [L.IsStrictlyLE 0] (hL : ∀ p, IsStdCover (L.X p))
     (π : L ⟶ (HomologicalComplex.single (SMod O) (ComplexShape.up ℤ) 0).obj M) [QuasiIso π]
-    (hφ : QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ)))
+    (hφ : QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map (unitMap' φ)))
     (hrow : QuasiIso (HomologicalComplex₂.total.map
       (((changeOfRings φ ⋙ mooreCochain O').mapHomologicalComplex
           (ComplexShape.up ℤ)).map π) (ComplexShape.up ℤ))) :
@@ -413,7 +413,7 @@ that coproduct, and the sections of a free presheaf of modules are a free module
 flatness that the row direction of the Δ-instance of [Stacks, Tag 08RX] consumes on the terms of
 the resolution. -/
 lemma flat_stdCover_obj (N : SMod O) (n : SimplexCategoryᵒᵖ) :
-    Module.Flat ↥((ringPresheaf O).obj n) ↥((N.stdCover').obj n) := by
+    Module.Flat ↥((ringPresheaf O).obj n) ↥(((PresheafOfModules.stdCover' N)).obj n) := by
   classical
   have e := Limits.PreservesCoproduct.iso (PresheafOfModules.evaluation (ringPresheaf O) n)
     (fun m : N.Elements => (PresheafOfModules.free (ringPresheaf O)).obj

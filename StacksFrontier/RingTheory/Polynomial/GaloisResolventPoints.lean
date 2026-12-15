@@ -27,8 +27,9 @@ a finite field.
 
 @[expose] public section
 
-open Polynomial Finset
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial Finset
+open scoped _root_.Polynomial.Bivariate
 
 /-- **Fixed points of the Frobenius are rational.** In an extension `L` of a finite field `F`
 with `q` elements, an element `x` with `x ^ q = x` lies in the image of `F`. -/
@@ -66,7 +67,7 @@ variable {R : Type*} [CommRing R]
 /-- If `g` has weighted degree at most `T` for the weights `1` on `X` and `1` on `Y`, then the
 total degree of `equivMvPolynomial R g` is at most `T`. -/
 theorem totalDegree_equivMvPolynomial_le_of_weightedDegreeLE {g : R[X][Y]} {T : ℕ}
-    (hg : WeightedDegreeLE 1 T g) : (equivMvPolynomial R g).totalDegree ≤ T := by
+    (hg : WeightedDegreeLE 1 T g) : (Bivariate.equivMvPolynomial R g).totalDegree ≤ T := by
   rw [MvPolynomial.totalDegree]
   refine Finset.sup_le fun s hs => ?_
   have hs' : s = Finsupp.single 0 (s 0) + Finsupp.single 1 (s 1) := by
@@ -82,7 +83,7 @@ theorem totalDegree_equivMvPolynomial_le_of_weightedDegreeLE {g : R[X][Y]} {T : 
 /-- A polynomial `g` has weighted degree, for the weights `1` on `X` and `1` on `Y`, at most the
 total degree of `equivMvPolynomial R g`. -/
 theorem weightedDegreeLE_one_totalDegree (g : R[X][Y]) :
-    WeightedDegreeLE 1 (equivMvPolynomial R g).totalDegree g := fun j hj => by
+    WeightedDegreeLE 1 (Bivariate.equivMvPolynomial R g).totalDegree g := fun j hj => by
   simpa using natDegree_coeff_add_le_totalDegree g j hj
 
 /-- A divisor of a nonzero polynomial of total degree at most `T` has total degree at most
@@ -93,8 +94,8 @@ theorem WeightedDegreeLE.of_dvd {K : Type*} [Field K] {Ψ Φ : K[X][X]} (hΦ : �
   have hQ : Q ≠ 0 := right_ne_zero_of_mul hΦ
   have hΨ : Ψ ≠ 0 := left_ne_zero_of_mul hΦ
   have htot := totalDegree_equivMvPolynomial_le_of_weightedDegreeLE hT
-  have hne : ∀ g : K[X][X], g ≠ 0 → equivMvPolynomial K g ≠ 0 := fun g hg => by
-    rwa [ne_eq, map_eq_zero_iff _ (equivMvPolynomial K).injective]
+  have hne : ∀ g : K[X][X], g ≠ 0 → Bivariate.equivMvPolynomial K g ≠ 0 := fun g hg => by
+    rwa [ne_eq, map_eq_zero_iff _ (Bivariate.equivMvPolynomial K).injective]
   rw [map_mul, MvPolynomial.totalDegree_mul_of_isDomain (hne _ hΨ) (hne _ hQ)] at htot
   exact (weightedDegreeLE_one_totalDegree Ψ).mono (by omega)
 
@@ -225,3 +226,4 @@ theorem natDegree_twistedComp_le {K : Type*} [Field K] (fr : K →+* K) (Ψ R : 
   exact Nat.mul_le_mul_right _ hk'
 
 end Polynomial
+end Stacks

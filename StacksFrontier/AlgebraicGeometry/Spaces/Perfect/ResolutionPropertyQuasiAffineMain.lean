@@ -53,15 +53,17 @@ so is pinned there already, and the proof of Stacks 0GUT lives at that universe.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 01CS for the structure sheaf.**  The structure sheaf of an algebraic space, viewed as
 a module over itself, is an invertible `𝒪_X`-module: tensoring by it is the identity up to
@@ -83,7 +85,7 @@ This is the source's reduction: by Stacks 0GUQ the structure sheaf of `X` is `f`
 @[stacks 0GUU "the quasi-affine case; the affine case is \
 `AlgebraicGeometry.Space.hasResolutionProperty_source_of_isAffineHom`, and the two together are \
 the tag's \"affine or quasi-affine\""]
-theorem hasResolutionProperty_source_of_isQuasiAffineHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_source_of_isQuasiAffineHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQuasiAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property) :
@@ -100,7 +102,7 @@ An affine morphism of algebraic spaces is quasi-affine
 @[stacks 0GUU "the affine case; the quasi-affine case is \
 `AlgebraicGeometry.Space.hasResolutionProperty_source_of_isQuasiAffineHom`, and the two together \
 are the tag's \"affine or quasi-affine\""]
-theorem hasResolutionProperty_source_of_isAffineHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_source_of_isAffineHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property) :
@@ -111,3 +113,4 @@ theorem hasResolutionProperty_source_of_isAffineHom (hZ : B.Contains (⊤_ Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

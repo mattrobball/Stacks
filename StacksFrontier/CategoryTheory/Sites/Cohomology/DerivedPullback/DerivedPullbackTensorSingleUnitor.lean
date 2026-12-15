@@ -111,7 +111,7 @@ universe u
 
 section Flatness
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The complex `𝒪[q]` has flat terms.**  In the degree `q` the term is the structure sheaf,
@@ -314,7 +314,7 @@ end TensorUnitDeg
 
 section Bifunctor
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u})
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -339,7 +339,7 @@ section Complexes
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -354,7 +354,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 open Stacks.Sheaves.RingedToposModules in
 /-- **The comparison of [Stacks, Tag 03EL] for the four-field pullback**, at a pair of sheaves of

@@ -73,9 +73,10 @@ the summand itself keeps every subsequent coproduct identity type-correct.
 * [Stacks Project, Tag 04IE](https://stacks.math.columbia.edu/tag/04IE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -428,3 +429,4 @@ theorem sheafModuleRestriction_obj
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

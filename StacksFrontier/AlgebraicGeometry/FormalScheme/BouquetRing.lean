@@ -66,6 +66,7 @@ slot) and `incl` (a ring section of the evaluation at one slot) do the work.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open Polynomial
 
 namespace AlgebraicGeometry.BouquetRing
@@ -240,7 +241,7 @@ theorem isUnit_of_augR_ne_zero {f : R} (hf : augR f ≠ 0) : IsUnit f := by
       have hc : IsUnit (algebraMap ℚ (S n) (augR f)) := (isUnit_iff_ne_zero.2 hf).map _
       simpa using (Ring.inverse_mul_eq_iff_eq_mul _ 1 (algebraMap ℚ (S n) (augR f)⁻¹) hc).2
         (by rw [← map_mul, mul_inv_cancel₀ hf, map_one])⟩
-  exact IsUnit.of_mul_eq_one g (Subtype.ext <| funext fun n => Ring.mul_inverse_cancel _ (hu n))
+  exact IsUnit.of_mul_eq_one g (Subtype.ext <| _root_.funext fun n => Ring.mul_inverse_cancel _ (hu n))
 
 /-- The ring `R` is nontrivial: its augmentation separates `0` and `1`. -/
 instance : Nontrivial R :=
@@ -279,7 +280,7 @@ theorem single_zero (n : ℕ) (hs : aug n 0 = 0) : single n 0 hs = 0 :=
 /-- Elements concentrated in distinct slots have product `0`. -/
 theorem single_mul_single_of_ne {m n : ℕ} (h : m ≠ n) (x : S m) (hx : aug m x = 0) (s : S n)
     (hs : aug n s = 0) : single m x hx * single n s hs = 0 := by
-  refine Subtype.ext <| funext fun k => ?_
+  refine Subtype.ext <| _root_.funext fun k => ?_
   obtain rfl | hk := eq_or_ne k m
   · simp [h]
   · simp [hk]
@@ -291,7 +292,7 @@ theorem mem_of_forall_single_mem (I : Ideal R) (f : R) (hf : augR f = 0)
   have hev := eventually_eq_algebraMap f
   rw [hf, Filter.eventually_cofinite] at hev
   have key : f = ∑ m ∈ hev.toFinset, single m (f.val m) (by rw [aug_val, hf]) := by
-    refine Subtype.ext <| funext fun k => ?_
+    refine Subtype.ext <| _root_.funext fun k => ?_
     rw [AddSubmonoidClass.coe_finsetSum, Finset.sum_apply]
     simp only [single_val, Finset.sum_pi_single, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     split_ifs with hk
@@ -330,13 +331,13 @@ def incl (n : ℕ) : S n →+* R where
       · simp
       · simp [inclFun_of_ne h],
     (Filter.eventually_cofinite_ne n).mono fun m h => inclFun_of_ne h s⟩
-  map_one' := Subtype.ext <| funext fun m => by
+  map_one' := Subtype.ext <| _root_.funext fun m => by
     obtain rfl | h := eq_or_ne m n <;> simp [inclFun_of_ne, *]
-  map_mul' x y := Subtype.ext <| funext fun m => by
+  map_mul' x y := Subtype.ext <| _root_.funext fun m => by
     obtain rfl | h := eq_or_ne m n <;> simp [inclFun_of_ne, *]
-  map_zero' := Subtype.ext <| funext fun m => by
+  map_zero' := Subtype.ext <| _root_.funext fun m => by
     obtain rfl | h := eq_or_ne m n <;> simp [inclFun_of_ne, *]
-  map_add' x y := Subtype.ext <| funext fun m => by
+  map_add' x y := Subtype.ext <| _root_.funext fun m => by
     obtain rfl | h := eq_or_ne m n <;> simp [inclFun_of_ne, *]
 
 /-- The underlying family of `incl n s` is `inclFun n s`. -/
@@ -346,7 +347,7 @@ theorem incl_val (n : ℕ) (s : S n) : (incl n s).val = inclFun n s :=
 
 /-- For `s` of augmentation `0`, `incl n s` is the element concentrated in slot `n` at `s`. -/
 theorem incl_eq_single (n : ℕ) (s : S n) (hs : aug n s = 0) : incl n s = single n s hs := by
-  refine Subtype.ext <| funext fun m => ?_
+  refine Subtype.ext <| _root_.funext fun m => ?_
   obtain rfl | h := eq_or_ne m n
   · simp
   · simp [inclFun_of_ne h, h, hs]
@@ -453,7 +454,7 @@ theorem eq_closedPoint_or_exists_eq_q (p : PrimeSpectrum R) :
 
 /-- The nilpotent `ε n` of the `n`-th branch satisfies `ε n ^ (n + 1) = 0`. -/
 theorem ε_pow_succ (n : ℕ) : ε n ^ (n + 1) = 0 := by
-  refine Subtype.ext <| funext fun m => ?_
+  refine Subtype.ext <| _root_.funext fun m => ?_
   obtain rfl | h := eq_or_ne m n
   · simp [ε, eps_pow_succ]
   · simp [ε, h]
@@ -469,3 +470,4 @@ theorem algebraMap_ε_pow_ne_zero {n M : ℕ} (h : M ≤ n) :
   exact algebraMap_X_pow_mul_eps_pow_ne_zero h k this
 
 end AlgebraicGeometry.BouquetRing
+end Stacks

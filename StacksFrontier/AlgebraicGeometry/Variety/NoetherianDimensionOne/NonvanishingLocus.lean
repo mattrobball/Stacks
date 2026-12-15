@@ -64,9 +64,10 @@ that transport is the only place where the two spellings meet.
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry TopCat
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.AlgebraicGeometry _root_.TopCat
 
 universe u
 
@@ -890,3 +891,4 @@ theorem exists_isInvertible_nonvanishingOpen_eq
 end AlgebraicGeometry
 
 end
+end Stacks

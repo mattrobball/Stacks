@@ -39,9 +39,10 @@ deformation category of an algebraic space, carried out for deformations in
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Sheaf
 open Deformation Deformation.Artin Deformation.AlgebraExtension
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -49,12 +50,13 @@ attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ)}
 
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
@@ -129,9 +131,9 @@ algebra structure `f₀⁻¹𝒪_{Spec k} ⟶ (i⁻¹𝒪_{X'})|_{X₀}`, on und
 theorem deformationFunctionSectionE_map_retraction
     (c : baseRing B S hS ((cartesianProperFlatProjection B S hS).obj y₀)) :
     deformationFunctionSectionE B S hS x hsq
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r).op).hom c) =
-      (smallEtaleRingedToposHom B S hS
-          (baseStructureMap B S hS (y₀ := y₀))).toToposHom.inverseImage.globalSectionMap
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r).op).hom c) =
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS
+          (baseStructureMap B S hS (y₀ := y₀))).toToposHom.inverseImage)
           (functionGlobalSection
             (𝟙 (schemeSpace ((cartesianProperFlatProjection B S hS).obj y₀))) c) ≫
         (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
@@ -154,17 +156,17 @@ theorem deformationFunctionSectionE_map_retraction
       (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))
       (subspaceInclusion B S hS _ (deformationThickening B S hS x hsq))
       (deformationRetractedStructureMap B S hS r)))
-  have hU := (congrArg (fun t => (ringOneHom (structureRingSheaf B S hS
+  have hU := (congrArg (fun t => (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS
       (deformationSpace B S hS x)) ≫
-      (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
         (unitModuleMul B S hS (deformationSpace B S hS x) t) :
       ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS (deformationSpace B S hS x).obj)
         (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS (deformationSpace B S hS x)).O))
     h1).trans h2
-  refine (congrArg (fun t => (smallEtaleRingedToposHom B S hS
+  refine (congrArg (fun t => (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS
       ((deformationThickeningIso B S hS x hsq).hom ≫
         subspaceInclusion B S hS (deformationSpace B S hS x)
-          (deformationThickening B S hS x hsq))).toToposHom.inverseImage.globalSectionMap t ≫
+          (deformationThickening B S hS x hsq))).toToposHom.inverseImage t) ≫
     (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
       (etaleRestrictionRingComparison B S hS (deformationThickeningIso B S hS x hsq).hom
         (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))
@@ -209,3 +211,4 @@ end Retraction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

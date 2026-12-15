@@ -52,18 +52,20 @@ step of 0AEM as the hypothesis `h0AEMfibres`; that hypothesis is
 * [Stacks Project, Tag 0AEN](https://stacks.math.columbia.edu/tag/0AEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- **The contraction step of [Stacks, Tag 0AEM] over an arbitrary field.** Let `k` be a field,
 let `Z` be an algebraic space over `Spec k` separated and locally of finite type over `Spec k`
@@ -75,42 +77,42 @@ algebraic space separated and locally of finite type over the base and the base 
 `(ℙ¹_k)^n` is `(ℙ¹_{k̄})^n` compatibly with the coordinate projections; the conclusion descends
 by `AlgebraicGeometry.Space.exists_coordinateProjection_finite_fibres_of_algebraicClosure`. -/
 theorem exists_coordinateProjection_finite_fibres (n : ℕ)
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hlft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk))
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hlft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (f : projectiveLinePower k B hk (Fin n) ⟶ Z) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       f = coordinateProjection k B hk n I ≫ g ∧
-        ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
               y}.Finite := by
   classical
   refine exists_coordinateProjection_finite_fibres_of_algebraicClosure k B hk n hZ z hsep f ?_
   obtain ⟨I, gg, heq, hfib⟩ := exists_coordinateProjection_finite_fibres_of_isAlgClosed
     (AlgebraicClosure k) B (B.contains_spec_algebraicClosure k hk) n
     (isAlgebraicSpace_relocalizeRestrict_algebraicClosureMap B k hk Z hZ)
-    ((baseYoneda_isTerminal B (Spec (CommRingCat.of (AlgebraicClosure k)))
+    ((baseYoneda_isTerminal B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
       (B.contains_spec_algebraicClosure k hk)).from _)
-    (isSeparated_toBase_relocalizeRestrict B (Spec (CommRingCat.of (AlgebraicClosure k)))
-      (Spec (CommRingCat.of k)) (B.contains_spec_algebraicClosure k hk) hk
+    (isSeparated_toBase_relocalizeRestrict B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
+      (AlgebraicGeometry.Spec (CommRingCat.of k)) (B.contains_spec_algebraicClosure k hk) hk
       (algebraicClosureMap B k hk) z hsep)
     (isLocallyOfFiniteType_toBase_relocalizeRestrict B
-      (Spec (CommRingCat.of (AlgebraicClosure k))) (Spec (CommRingCat.of k))
+      (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k))) (AlgebraicGeometry.Spec (CommRingCat.of k))
       (B.contains_spec_algebraicClosure k hk) hk (algebraicClosureMap B k hk) hZ z hlft)
     ((projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
         (B.contains_spec_algebraicClosure k hk) (Fin n)).inv ≫
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f)
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f)
   refine ⟨I, (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
     (B.contains_spec_algebraicClosure k hk) I).hom ≫ gg, ?_, ?_⟩
-  · calc (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f
+  · calc (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f
         = (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
               (B.contains_spec_algebraicClosure k hk) (Fin n)).hom ≫
             (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
               (B.contains_spec_algebraicClosure k hk) (Fin n)).inv ≫
-              (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f :=
+              (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f :=
           (Iso.hom_inv_id_assoc _ _).symm
       _ = (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
               (B.contains_spec_algebraicClosure k hk) (Fin n)).hom ≫
@@ -121,21 +123,21 @@ theorem exists_coordinateProjection_finite_fibres (n : ℕ)
             coordinateProjection (AlgebraicClosure k) B
               (B.contains_spec_algebraicClosure k hk) n I) ≫ gg :=
           (Category.assoc _ _ _).symm
-      _ = ((OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
+      _ = ((CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
               (coordinateProjection k B hk n I) ≫
             (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
               (B.contains_spec_algebraicClosure k hk) I).hom) ≫ gg := by
           rw [relocalizeRestrict_map_coordinateProjection]
-      _ = (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
+      _ = (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map
             (coordinateProjection k B hk n I) ≫
           (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
             (B.contains_spec_algebraicClosure k hk) I).hom ≫ gg := Category.assoc _ _ _
   · intro w
-    have hcomp := pointsMap_comp B (Spec (CommRingCat.of (AlgebraicClosure k)))
+    have hcomp := pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
       (B.contains_spec_algebraicClosure k hk) _
       (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
         (B.contains_spec_algebraicClosure k hk) I).hom gg
-    have hinv := pointsMap_comp B (Spec (CommRingCat.of (AlgebraicClosure k)))
+    have hinv := pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
       (B.contains_spec_algebraicClosure k hk) _
       (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
         (B.contains_spec_algebraicClosure k hk) I).hom
@@ -143,20 +145,20 @@ theorem exists_coordinateProjection_finite_fibres (n : ℕ)
         (B.contains_spec_algebraicClosure k hk) I).inv
     rw [Iso.hom_inv_id, pointsMap_id] at hinv
     have hinj : Function.Injective (pointsMap B
-        (Spec (CommRingCat.of (AlgebraicClosure k)))
+        (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
         (B.contains_spec_algebraicClosure k hk) _
         (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
           (B.contains_spec_algebraicClosure k hk) I).hom) :=
       (Function.leftInverse_iff_comp.2 hinv.symm).injective
-    have hset : {x | pointsMap B (Spec (CommRingCat.of (AlgebraicClosure k)))
+    have hset : {x | pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
           (B.contains_spec_algebraicClosure k hk) _
           ((projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
             (B.contains_spec_algebraicClosure k hk) I).hom ≫ gg) x = w} =
-        pointsMap B (Spec (CommRingCat.of (AlgebraicClosure k)))
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
             (B.contains_spec_algebraicClosure k hk) _
             (projectiveLinePowerFieldExtensionIso B k (AlgebraicClosure k) hk
               (B.contains_spec_algebraicClosure k hk) I).hom ⁻¹'
-          {x | pointsMap B (Spec (CommRingCat.of (AlgebraicClosure k)))
+          {x | pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure k)))
             (B.contains_spec_algebraicClosure k hk) _ gg x = w} := by
       ext x
       rw [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_ofPred_eq, hcomp, Function.comp_apply]
@@ -174,15 +176,15 @@ finite power of the projective line all of whose fibres on points are finite is 
 `AlgebraicGeometry.Space.isFinite_of_finite_fibres`. -/
 @[stacks 0AEM]
 theorem exists_coordinateProjection_isFinite (n : ℕ) (hn : 0 < n)
-    (Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hft : IsFiniteType B (Spec (CommRingCat.of k)) hk z)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk))
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hft : IsFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (w : projectiveLinePower k B hk (Fin n) ⟶ Z) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       w = coordinateProjection k B hk n I ≫ g ∧
-        IsFinite B (Spec (CommRingCat.of k)) hk g :=
+        IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g :=
   exists_coordinateProjection_isFinite_of_exists_finite_fibres k B hk n hn Z hZ z hsep hft w
     (exists_coordinateProjection_finite_fibres k B hk n hZ z hsep hft.1 w)
 
@@ -195,11 +197,11 @@ This is `AlgebraicGeometry.Space.morphism_projectiveLine_eq_constant` with its h
 `AlgebraicGeometry.Space.exists_coordinateProjection_finite_fibres`. -/
 @[stacks 0AEN]
 theorem morphism_projectiveLine_constant
-    (G : GroupAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+    (G : GroupAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _))
-    (hsep : IsSeparatedOver B (Spec (CommRingCat.of k)) hk G.obj.X.left)
-    (hft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk G.obj.X.hom)
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
+    (hsep : IsSeparatedOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.obj.X.left)
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.obj.X.hom)
     (f : projectiveLineOverBase k B hk ⟶ G.obj.X) :
     ∃ c : yoneda.obj (Over.mk (𝟙 (B.obj hk))) ⟶ G.obj.X.left,
       c ≫ G.obj.X.hom = 𝟙 _ ∧
@@ -211,3 +213,4 @@ theorem morphism_projectiveLine_constant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

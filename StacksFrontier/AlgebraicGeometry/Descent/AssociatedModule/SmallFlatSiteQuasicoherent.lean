@@ -51,15 +51,17 @@ quasi-coherent modules to quasi-coherent modules and only those
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallFlatSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- The associated-module functor of the small `τ`-site, retyped so that its source carries the
 category instance of `SheafOfModules.{u} S.ringCatSheaf`. -/
@@ -94,7 +96,7 @@ noncomputable def fullyFaithfulAssociatedModuleQcoh :
 `𝒪_S`-module is a quasi-coherent `𝒪`-module on `S_τ`. -/
 theorem isQuasicoherentOnSite_associatedModule (𝓕 : S.Modules)
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓕) :
-    ((associatedModule B S hS κ).obj 𝓕).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS κ).obj 𝓕)) :=
   (isQuasicoherentOnSite_lowerShriek_iff B S hS κ _).2
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((associatedModuleCompLowerShriekIso B S hS κ).app 𝓕).symm
@@ -125,7 +127,7 @@ theorem quasicoherentIsEssImageAssociatedModule :
     SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (ringStructureSheaf B S hS κ) ≤
       (associatedModuleQcoh B S hS κ).essImage := by
   intro 𝓝 h𝓝
-  have h : ((lowerShriek B S hS κ).obj 𝓝).IsQuasicoherentOnSite :=
+  have h : (SheafOfModules.IsQuasicoherentOnSite ((lowerShriek B S hS κ).obj 𝓝)) :=
     (isQuasicoherentOnSite_lowerShriek_iff B S hS κ 𝓝).1 h𝓝
   obtain ⟨𝓕, ⟨e⟩⟩ := BigFppfOver.baseQuasicoherentIsEssImageAssociatedModule B S hS κ.toSiteKind
     _ h
@@ -161,3 +163,4 @@ noncomputable def associatedModuleEquivalence :
 end AlgebraicGeometry.SmallFlatSite
 
 end
+end Stacks

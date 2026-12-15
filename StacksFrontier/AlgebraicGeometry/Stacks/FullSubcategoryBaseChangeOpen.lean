@@ -77,15 +77,17 @@ slice.
 * [Stacks Project, Tag 05UM](https://stacks.math.columbia.edu/tag/05UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A condition on the points of a represented presheaf, read on the representing scheme.** The
 image of the points of `yoneda A` along a morphism `s : A ⟶ W` of the site lies in a set `P` of
@@ -121,10 +123,11 @@ private theorem mem_openSubspaceOfPoints_yoneda_iff {A W : BigFppfOver B S hS} (
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading a scheme-valued point as a chart by an algebraic space -/
 
@@ -319,7 +322,7 @@ theorem isAlgebraicStack_fullSubcategoryBased_pointsWithin
     (hΩ : @IsOpen _ (pointTopology B S hS 𝒳.val) Ω) :
     IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 (pointsWithin 𝒳 Ω)) :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces.{u, w} B S hS
-    (𝒳 := CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (pointsWithin 𝒳 Ω))
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 (pointsWithin 𝒳 Ω))
       (isFiberedInGroupoids_fullSubcategoryBased 𝒳 (fun f => pointsWithin_of_hom 𝒳 Ω f)))
     (𝒴 := 𝒳.val)
     (Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 (pointsWithin 𝒳 Ω)))
@@ -330,3 +333,4 @@ theorem isAlgebraicStack_fullSubcategoryBased_pointsWithin
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

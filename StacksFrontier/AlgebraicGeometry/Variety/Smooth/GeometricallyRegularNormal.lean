@@ -54,21 +54,23 @@ that `X_{k'}` is a normal scheme for such `k'`, which follows from regularity by
 * [Stacks Project, Tag 02IT](https://stacks.math.columbia.edu/tag/02IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change of a scheme smooth over a field `k` to a field extension `K` is regular. -/
-private theorem isRegular_pullback_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] (K : Type u) [Field K] [Algebra k K] :
-    IsRegular (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-  have : Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
-    MorphismProperty.of_isPullback (P := @Smooth)
-      (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ‹Smooth f›
+private theorem isRegular_pullback_of_smooth {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] (K : Type u) [Field K] [Algebra k K] :
+    IsRegular (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  have : AlgebraicGeometry.Smooth (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
+      (IsPullback.of_hasPullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ‹AlgebraicGeometry.Smooth f›
   isRegular_of_smooth_over_field (pullback.snd f _)
 
 /-- **Stacks Project, Tag 056T**, the geometric-regularity conclusion: a scheme smooth over a
@@ -80,8 +82,8 @@ Proved at every point of the base change, not only at the points lying over the 
   ega "IV 17.5.2" "field base, smooth⇒reg",
   sga "1 II 3.1" "base a field, regular",
   sga "3 XI 1.2" "Proposition 1.2(i)"]
-public theorem isGeometricallyRegular_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] : IsGeometricallyRegular f :=
+public theorem isGeometricallyRegular_of_smooth {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] : IsGeometricallyRegular f :=
   fun _ K _ _ _ x' _ => by
     have hstalk := ((isRegular_tfae _).out 1 2).mp (isRegular_pullback_of_smooth f K)
     exact hstalk.2 x'
@@ -91,8 +93,8 @@ field `k` is geometrically normal over `k`. -/
 @[stacks 056T "geometrically normal",
   sga "1 II 3.1" "base a field, normal",
   ega "IV 7.3.9" "special case"]
-public theorem isGeometricallyNormal_of_smooth {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [Smooth f] : IsGeometricallyNormal f := by
+public theorem isGeometricallyNormal_of_smooth {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] : IsGeometricallyNormal f := by
   apply ((geometricallyNormal_tfae k X f).out 4 1).mp
   intro K _ _ _ _
   exact isNormal_of_isRegular _ (isRegular_pullback_of_smooth f K)
@@ -100,3 +102,4 @@ public theorem isGeometricallyNormal_of_smooth {k : Type u} [Field k] {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

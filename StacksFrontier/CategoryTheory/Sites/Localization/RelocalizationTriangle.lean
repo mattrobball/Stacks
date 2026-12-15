@@ -55,6 +55,7 @@ of a morphism across `j_{V!} ⊣ j_V⁻¹` to its transpose across `(j_! ∘ j_{
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -213,3 +214,4 @@ noncomputable def rightAdjointIso :
 
 end Pushforward
 
+end Stacks

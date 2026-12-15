@@ -41,18 +41,20 @@ coherence.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) (Y : AlgebraicSpaces B S hS) (φ : Y.obj ⟶ yoneda.obj (Over.mk h))
 
 /-- The continuity of `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalence`, at the spelling
@@ -217,9 +219,9 @@ def smallerBaseModulesTensorPowerIso (L : Modules.{u, u} B S hS Y.obj Y.property
 
 /-- **The module equivalence of Stacks 04SG preserves quasi-coherence** (Stacks 03DM). -/
 theorem isQuasicoherentOnSite_smallerBaseModules (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((smallerBaseModulesEquivalence.{u, u} B W S hW hS h Y φ).functor.obj
-      M).IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallerBaseModulesEquivalence.{u, u} B W S hW hS h Y φ).functor.obj
+      M)) :=
   @Stacks.SheafOfModules.isQuasicoherentOnSite_reindex _ _ _ _ _ _
     (smallerBaseSmallEtaleEquivalence B W S hW hS h Y φ) _
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
@@ -242,8 +244,8 @@ theorem isFiniteType_smallerBaseModules (M : Modules.{u, u} B S hS Y.obj Y.prope
 coherent modules** when `Y'` is locally Noetherian (Stacks 07UB). -/
 theorem isCoherent_smallerBaseModules
     [Fact (HasEtaleLocalProperty B W hW (spaceOverSmallerBase B W S hW hS h Y φ).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS Y.obj Y.property).J M.val) :
     IsCoherent B W hW (spaceOverSmallerBase B W S hW hS h Y φ).obj
       (spaceOverSmallerBase B W S hW hS h Y φ).property
@@ -255,3 +257,4 @@ theorem isCoherent_smallerBaseModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

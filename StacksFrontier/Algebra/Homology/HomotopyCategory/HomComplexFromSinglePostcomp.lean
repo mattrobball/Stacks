@@ -31,6 +31,7 @@ for a sections functor, into a quasi-isomorphism of complexes of sections.
   are invertible together.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category Limits Preadditive Opposite
@@ -38,6 +39,7 @@ open CategoryTheory Category Limits Preadditive Opposite
 universe v u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -45,12 +47,12 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 degree-`n` cochain `X[0] ⟶ L` with a map `X ⟶ L.X n`, composition with `Cochain.ofHom g` is
 composition with `g.f n`: a cochain out of a single complex has one nonzero component. -/
 theorem fromSingleEquiv_comp_ofHom {X : A} {L L' : CochainComplex A ℤ} (g : L ⟶ L') (n : ℤ)
-    (z : Cochain ((singleFunctor A 0).obj X) L n) :
-    Cochain.fromSingleEquiv (zero_add n) (z.comp (Cochain.ofHom g) (add_zero n)) =
-      Cochain.fromSingleEquiv (zero_add n) z ≫ g.f n := by
-  dsimp only [Cochain.fromSingleEquiv, AddEquiv.coe_mk, Equiv.coe_fn_mk]
-  rw [Cochain.comp_v z (Cochain.ofHom g) (add_zero n) 0 n n (zero_add n) (add_zero n),
-    Cochain.ofHom_v, assoc]
+    (z : _root_.CochainComplex.HomComplex.Cochain ((_root_.CochainComplex.singleFunctor A 0).obj X) L n) :
+    _root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add n) (z.comp (_root_.CochainComplex.HomComplex.Cochain.ofHom g) (add_zero n)) =
+      _root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv (zero_add n) z ≫ g.f n := by
+  dsimp only [_root_.CochainComplex.HomComplex.Cochain.fromSingleEquiv, AddEquiv.coe_mk, Equiv.coe_fn_mk]
+  rw [_root_.CochainComplex.HomComplex.Cochain.comp_v z (_root_.CochainComplex.HomComplex.Cochain.ofHom g) (add_zero n) 0 n n (zero_add n) (add_zero n),
+    _root_.CochainComplex.HomComplex.Cochain.ofHom_v, assoc]
 
 /-- **The identification of the Hom complex out of `X[0]` with the degreewise `Hom(X, -)` is
 natural in the second variable.** It carries `homComplexPostcomp` to the map induced degreewise
@@ -59,7 +61,7 @@ theorem homComplexSingleIsoCoyonedaComplex_naturality (X : A) {L L' : CochainCom
     (g : L ⟶ L') :
     (homComplexSingleIsoCoyonedaComplex X L).hom ≫
         ((preadditiveCoyoneda.obj (op X)).mapHomologicalComplex (ComplexShape.up ℤ)).map g =
-      homComplexPostcomp ((singleFunctor A 0).obj X) g ≫
+      homComplexPostcomp ((_root_.CochainComplex.singleFunctor A 0).obj X) g ≫
         (homComplexSingleIsoCoyonedaComplex X L').hom := by
   ext n z
   exact (fromSingleEquiv_comp_ofHom g n z).symm
@@ -69,7 +71,7 @@ identification to the map induced degreewise by `g` on `Hom(X, -)`. -/
 theorem isIso_homologyMap_coyonedaComplexMap (X : A) {L L' : CochainComplex A ℤ}
     (g : L ⟶ L') (n : ℤ)
     [IsIso (HomologicalComplex.homologyMap
-      (homComplexPostcomp ((singleFunctor A 0).obj X) g) n)] :
+      (homComplexPostcomp ((_root_.CochainComplex.singleFunctor A 0).obj X) g) n)] :
     IsIso (HomologicalComplex.homologyMap
       (((preadditiveCoyoneda.obj (op X)).mapHomologicalComplex (ComplexShape.up ℤ)).map g) n) := by
   have hi (M : CochainComplex A ℤ) : IsIso (HomologicalComplex.homologyMap
@@ -83,7 +85,7 @@ theorem isIso_homologyMap_coyonedaComplexMap (X : A) {L L' : CochainComplex A �
       (((preadditiveCoyoneda.obj (op X)).mapHomologicalComplex (ComplexShape.up ℤ)).map g) n =
       inv (HomologicalComplex.homologyMap (homComplexSingleIsoCoyonedaComplex X L).hom n) ≫
         HomologicalComplex.homologyMap
-            (homComplexPostcomp ((singleFunctor A 0).obj X) g) n ≫
+            (homComplexPostcomp ((_root_.CochainComplex.singleFunctor A 0).obj X) g) n ≫
           HomologicalComplex.homologyMap
             (homComplexSingleIsoCoyonedaComplex X L').hom n := by
     rw [← h, IsIso.inv_hom_id_assoc]
@@ -93,3 +95,4 @@ theorem isIso_homologyMap_coyonedaComplexMap (X : A) {L L' : CochainComplex A �
 end CochainComplex.HomComplex
 
 end
+end Stacks

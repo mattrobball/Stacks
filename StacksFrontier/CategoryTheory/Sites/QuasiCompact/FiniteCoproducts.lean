@@ -40,7 +40,8 @@ applies to the other spelling, for instance to the hypothesis of Stacks 0GMR par
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
@@ -452,7 +453,7 @@ theorem Sheaf.quasiCompact_coproduct_fin
 /-- The `Epi`-and-`Finset` spelling of **Stacks 0D07** follows from the
 `IsLocallySurjective`-and-finite-`Set` one. -/
 theorem Sheaf.quasiCompact_of_isQuasiCompact {F : Sheaf J (Type max u v)}
-    (hF : Sheaf.IsQuasiCompact F) : Sheaf.QuasiCompact F := by
+    (hF : CategoryTheory.Sheaf.IsQuasiCompact F) : Sheaf.QuasiCompact F := by
   intro I Fi _ φ hφ
   have hls : Sheaf.IsLocallySurjective (Sigma.desc fun i => Sigma.ι Fi i ≫ φ) := by
     rwa [show (Sigma.desc fun i => Sigma.ι Fi i ≫ φ) = φ by ext; simp,
@@ -468,7 +469,7 @@ theorem Sheaf.quasiCompact_of_isQuasiCompact {F : Sheaf J (Type max u v)}
 /-- The `IsLocallySurjective`-and-finite-`Set` spelling of **Stacks 0D07** follows from the
 `Epi`-and-`Finset` one. -/
 theorem Sheaf.isQuasiCompact_of_quasiCompact {F : Sheaf J (Type max u v)}
-    (hF : Sheaf.QuasiCompact F) : Sheaf.IsQuasiCompact F := by
+    (hF : Sheaf.QuasiCompact F) : CategoryTheory.Sheaf.IsQuasiCompact F := by
   intro I G f hf
   have hepi : Epi (Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).1 hf
   obtain ⟨S, hSc, hS⟩ := hF G (Sigma.desc f) hepi
@@ -487,5 +488,6 @@ theorem Sheaf.isQuasiCompact_of_quasiCompact {F : Sheaf J (Type max u v)}
 With this, Stacks 0GMQ — `Sheaf.quasiCompact_coproduct_fin`, stated in the first
 spelling — applies to the hypothesis of Stacks 0GMR part (4), stated in the second. -/
 theorem Sheaf.quasiCompact_iff_isQuasiCompact {F : Sheaf J (Type max u v)} :
-    Sheaf.QuasiCompact F ↔ Sheaf.IsQuasiCompact F :=
+    Sheaf.QuasiCompact F ↔ CategoryTheory.Sheaf.IsQuasiCompact F :=
   ⟨Sheaf.isQuasiCompact_of_quasiCompact, Sheaf.quasiCompact_of_isQuasiCompact⟩
+end Stacks

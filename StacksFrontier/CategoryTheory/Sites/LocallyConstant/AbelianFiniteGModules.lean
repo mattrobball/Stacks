@@ -96,8 +96,8 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [BraidedCat
 
 /-- The unit of a commutative group object pulled back along a fully faithful cartesian functor
 is, after applying that functor again, the original unit. -/
-theorem one_mapCommGrp_pullCommGrp (X : C) [GrpObj (F.obj X)] [IsCommMonObj (F.obj X)] :
-    MonObj.one (X := (F.mapCommGrp.obj (Sites.AbelianSheaf.pullCommGrp hF X)).X) =
+theorem _root_.Stacks.CategoryTheory.one_mapCommGrp_pullCommGrp (X : C) [GrpObj (F.obj X)] [IsCommMonObj (F.obj X)] :
+    MonObj.one (X := (F.mapCommGrp.obj (Stacks.CategoryTheory.Sites.AbelianSheaf.pullCommGrp hF X)).X) =
       MonObj.one (X := F.obj X) := by
   let : GrpObj X := hF.grpObj X
   change Functor.LaxMonoidal.ε F ≫ F.map
@@ -107,14 +107,14 @@ theorem one_mapCommGrp_pullCommGrp (X : C) [GrpObj (F.obj X)] [IsCommMonObj (F.o
 
 /-- A commutative group object pulled back along a fully faithful cartesian functor is carried by
 that functor to the commutative group object one started with. -/
-def mapCommGrpPullCommGrpIso (X : C) [GrpObj (F.obj X)] [IsCommMonObj (F.obj X)] :
-    F.mapCommGrp.obj (Sites.AbelianSheaf.pullCommGrp hF X) ≅ CommGrp.mk (F.obj X) :=
+def _root_.Stacks.CategoryTheory.mapCommGrpPullCommGrpIso (X : C) [GrpObj (F.obj X)] [IsCommMonObj (F.obj X)] :
+    F.mapCommGrp.obj (Stacks.CategoryTheory.Sites.AbelianSheaf.pullCommGrp hF X) ≅ CommGrp.mk (F.obj X) :=
   have h : (𝟙 (F.obj X) ⊗ₘ 𝟙 (F.obj X)) ≫ MonObj.mul (X := F.obj X) =
       MonObj.mul (X := F.obj X) := by
     rw [MonoidalCategory.id_tensorHom_id, Category.id_comp]
   CommGrp.mkIso (Iso.refl (F.obj X))
-    ((Category.comp_id _).trans (one_mapCommGrp_pullCommGrp hF X))
-    ((Category.comp_id _).trans ((mul_mapCommGrp_pullCommGrp hF X).trans h.symm))
+    ((Category.comp_id _).trans (Stacks.CategoryTheory.one_mapCommGrp_pullCommGrp hF X))
+    ((Category.comp_id _).trans ((Stacks.CategoryTheory.mul_mapCommGrp_pullCommGrp hF X).trans h.symm))
 
 end Pullback
 
@@ -125,38 +125,38 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [BraidedCat
   [BraidedCategory P.FullSubcategory] [P.ι.Braided]
 
 /-- The property of a commutative group object of `C` that its underlying object satisfies `P`. -/
-abbrev commGrpProp : ObjectProperty (CommGrp C) := P.inverseImage (CommGrp.forget C)
+abbrev _root_.Stacks.CategoryTheory.ObjectProperty.commGrpProp : ObjectProperty (CommGrp C) := P.inverseImage (CommGrp.forget C)
 
 /-- A commutative group object in the full subcategory on `P` is one in `C` whose underlying
 object satisfies `P`. -/
-def commGrpι : CommGrp P.FullSubcategory ⥤ P.commGrpProp.FullSubcategory :=
-  P.commGrpProp.lift P.ι.mapCommGrp fun A ↦ A.X.property
+def _root_.Stacks.CategoryTheory.ObjectProperty.commGrpι : CommGrp P.FullSubcategory ⥤ (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory :=
+  (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).lift P.ι.mapCommGrp fun A ↦ A.X.property
 
 /-- Pushing a commutative group object out of a full subcategory loses nothing. -/
-def commGrpιFullyFaithful : (commGrpι P).FullyFaithful :=
+def _root_.Stacks.CategoryTheory.ObjectProperty.commGrpιFullyFaithful : (Stacks.CategoryTheory.ObjectProperty.commGrpι P).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful (G := ObjectProperty.ι _)
     P.fullyFaithfulι.mapCommGrp
 
 /-- A commutative group object of `C` whose underlying object satisfies `P` is one in the full
 subcategory on `P`: the inclusion is full, so its operations are morphisms there. -/
-abbrev pullCommGrpSub (A : P.commGrpProp.FullSubcategory) : CommGrp P.FullSubcategory := by
+abbrev _root_.Stacks.CategoryTheory.ObjectProperty.pullCommGrpSub (A : (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory) : CommGrp P.FullSubcategory := by
   letI : GrpObj (P.ι.obj (⟨A.obj.X, A.property⟩ : P.FullSubcategory)) := A.obj.grp
   letI : IsCommMonObj (P.ι.obj (⟨A.obj.X, A.property⟩ : P.FullSubcategory)) := A.obj.comm
-  exact Sites.AbelianSheaf.pullCommGrp P.fullyFaithfulι ⟨A.obj.X, A.property⟩
+  exact Stacks.CategoryTheory.Sites.AbelianSheaf.pullCommGrp P.fullyFaithfulι ⟨A.obj.X, A.property⟩
 
 /-- Reading the operations of `A` inside the full subcategory on `P` and pushing them back out
 recovers `A`. -/
-def commGrpιObjIso (A : P.commGrpProp.FullSubcategory) :
-    (commGrpι P).obj (pullCommGrpSub P A) ≅ A := by
+def _root_.Stacks.CategoryTheory.ObjectProperty.commGrpιObjIso (A : (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory) :
+    (Stacks.CategoryTheory.ObjectProperty.commGrpι P).obj (Stacks.CategoryTheory.ObjectProperty.pullCommGrpSub P A) ≅ A := by
   letI : GrpObj (P.ι.obj (⟨A.obj.X, A.property⟩ : P.FullSubcategory)) := A.obj.grp
   letI : IsCommMonObj (P.ι.obj (⟨A.obj.X, A.property⟩ : P.FullSubcategory)) := A.obj.comm
   exact ObjectProperty.isoMk _
-    (mapCommGrpPullCommGrpIso P.fullyFaithfulι (⟨A.obj.X, A.property⟩ : P.FullSubcategory))
+    (Stacks.CategoryTheory.mapCommGrpPullCommGrpIso P.fullyFaithfulι (⟨A.obj.X, A.property⟩ : P.FullSubcategory))
 
 /-- Reading the operations of a commutative group object of `C` inside the full subcategory on
 `P` is functorial: a morphism of such objects is one of the subcategory, again by fullness. -/
-def pullCommGrpSubFunctor : P.commGrpProp.FullSubcategory ⥤ CommGrp P.FullSubcategory where
-  obj := pullCommGrpSub P
+def _root_.Stacks.CategoryTheory.ObjectProperty.pullCommGrpSubFunctor : (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory ⥤ CommGrp P.FullSubcategory where
+  obj := Stacks.CategoryTheory.ObjectProperty.pullCommGrpSub P
   map {A B} f := by
     let X : P.FullSubcategory := ⟨A.obj.X, A.property⟩
     let Y : P.FullSubcategory := ⟨B.obj.X, B.property⟩
@@ -164,65 +164,65 @@ def pullCommGrpSubFunctor : P.commGrpProp.FullSubcategory ⥤ CommGrp P.FullSubc
     letI : GrpObj (P.ι.obj Y) := B.obj.grp
     let g : X ⟶ Y := ObjectProperty.homMk f.hom.hom.hom.hom
     haveI : IsMonHom (P.ι.map g) := f.hom.hom.hom.isMonHom_hom
-    haveI := Sites.AbelianSheaf.isMonHom_pullGrpObj P.fullyFaithfulι g
+    haveI := Stacks.CategoryTheory.Sites.AbelianSheaf.isMonHom_pullGrpObj P.fullyFaithfulι g
     exact InducedCategory.homMk (Grp.homMk g)
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- Pushing the operations back out recovers the commutative group object, naturally in it. -/
-def pullCommGrpSubFunctorCompCommGrpι :
-    pullCommGrpSubFunctor P ⋙ commGrpι P ≅ 𝟭 P.commGrpProp.FullSubcategory :=
-  NatIso.ofComponents (commGrpιObjIso P) fun f ↦ by
+def _root_.Stacks.CategoryTheory.ObjectProperty.pullCommGrpSubFunctorCompCommGrpι :
+    Stacks.CategoryTheory.ObjectProperty.pullCommGrpSubFunctor P ⋙ Stacks.CategoryTheory.ObjectProperty.commGrpι P ≅ 𝟭 (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory :=
+  NatIso.ofComponents (Stacks.CategoryTheory.ObjectProperty.commGrpιObjIso P) fun f ↦ by
     apply ObjectProperty.hom_ext
     apply CommGrp.hom_ext
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- Pushing the operations of a commutative group object out of the full subcategory on `P` is an
 equivalence onto the commutative group objects of `C` whose underlying object satisfies `P`. -/
-instance isEquivalence_commGrpι : (commGrpι P).IsEquivalence :=
-  letI := (commGrpιFullyFaithful P).full
-  letI := (commGrpιFullyFaithful P).faithful
-  letI : (commGrpι P).EssSurj := ⟨fun A ↦ ⟨pullCommGrpSub P A, ⟨commGrpιObjIso P A⟩⟩⟩
+instance _root_.Stacks.CategoryTheory.ObjectProperty.isEquivalence_commGrpι : (Stacks.CategoryTheory.ObjectProperty.commGrpι P).IsEquivalence :=
+  letI := (Stacks.CategoryTheory.ObjectProperty.commGrpιFullyFaithful P).full
+  letI := (Stacks.CategoryTheory.ObjectProperty.commGrpιFullyFaithful P).faithful
+  letI : (Stacks.CategoryTheory.ObjectProperty.commGrpι P).EssSurj := ⟨fun A ↦ ⟨Stacks.CategoryTheory.ObjectProperty.pullCommGrpSub P A, ⟨Stacks.CategoryTheory.ObjectProperty.commGrpιObjIso P A⟩⟩⟩
   {}
 
 /-- Reading the operations inside the full subcategory on `P` is a quasi-inverse of pushing them
 out. -/
-def commGrpιInvIso : (commGrpι P).inv ≅ pullCommGrpSubFunctor P :=
+def _root_.Stacks.CategoryTheory.ObjectProperty.commGrpιInvIso : (Stacks.CategoryTheory.ObjectProperty.commGrpι P).inv ≅ Stacks.CategoryTheory.ObjectProperty.pullCommGrpSubFunctor P :=
   (Functor.leftUnitor _).symm ≪≫
-    Functor.isoWhiskerRight (pullCommGrpSubFunctorCompCommGrpι P).symm (commGrpι P).inv ≪≫
+    Functor.isoWhiskerRight (Stacks.CategoryTheory.ObjectProperty.pullCommGrpSubFunctorCompCommGrpι P).symm (Stacks.CategoryTheory.ObjectProperty.commGrpι P).inv ≪≫
       Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ (commGrpι P).asEquivalence.unitIso.symm ≪≫
+        Functor.isoWhiskerLeft _ (Stacks.CategoryTheory.ObjectProperty.commGrpι P).asEquivalence.unitIso.symm ≪≫
           Functor.rightUnitor _
 
 /-- **A commutative group object in a full subcategory closed under finite products is the same
 thing as a commutative group object of the ambient category whose underlying object lies in the
 subcategory.** Both directions are explicit: `commGrpι` and `pullCommGrpSubFunctor`. -/
 @[sga "3 VIA 0.2" "partial"]
-def commGrpEquivalence : CommGrp P.FullSubcategory ≌ P.commGrpProp.FullSubcategory :=
-  (commGrpι P).asEquivalence.changeInverse (commGrpιInvIso P)
+def _root_.Stacks.CategoryTheory.ObjectProperty.commGrpEquivalence : CommGrp P.FullSubcategory ≌ (Stacks.CategoryTheory.ObjectProperty.commGrpProp P).FullSubcategory :=
+  (Stacks.CategoryTheory.ObjectProperty.commGrpι P).asEquivalence.changeInverse (Stacks.CategoryTheory.ObjectProperty.commGrpιInvIso P)
 
 end ObjectProperty
 
 end CategoryTheory
 
-attribute [local instance] cartesianMonoidalContinuousGSet braidedContinuousGSet
+attribute [local instance] Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
 
 namespace CategoryTheory
 
 section Finiteness
 
 /-- Finiteness, as a property of objects of `Type w`. -/
-def isFiniteType : ObjectProperty (Type w) := fun X ↦ Finite X
+def _root_.Stacks.CategoryTheory.isFiniteType : ObjectProperty (Type w) := fun X ↦ Finite X
 
 /-- A type isomorphic to a finite type is finite. -/
-instance isClosedUnderIsomorphisms_isFiniteType :
-    (isFiniteType.{w}).IsClosedUnderIsomorphisms where
+instance _root_.Stacks.CategoryTheory.isClosedUnderIsomorphisms_isFiniteType :
+    (Stacks.CategoryTheory.isFiniteType.{w}).IsClosedUnderIsomorphisms where
   of_iso e hX := @Finite.of_equiv _ _ hX e.toEquiv
 
 /-- A limit of finite types over a finite index category is finite: it is a subtype of the
 product of the finitely many values. -/
-instance isClosedUnderLimitsOfShape_isFiniteType (K : Type) [SmallCategory K] [FinCategory K] :
-    (isFiniteType.{w}).IsClosedUnderLimitsOfShape K :=
+instance _root_.Stacks.CategoryTheory.isClosedUnderLimitsOfShape_isFiniteType (K : Type) [SmallCategory K] [FinCategory K] :
+    (Stacks.CategoryTheory.isFiniteType.{w}).IsClosedUnderLimitsOfShape K :=
   ObjectProperty.IsClosedUnderLimitsOfShape.mk' (by
     rintro _ ⟨D, hD⟩
     have : ∀ k, Finite (D.obj k) := hD
@@ -240,8 +240,8 @@ variable (G : Type u') [Group G] [TopologicalSpace G]
 
 /-- Finiteness of the underlying set, as a property of objects of `ContinuousGSet G`: these are
 the finite `G`-sets among all continuous ones. -/
-abbrev ContinuousGSet.isFinite : ObjectProperty (ContinuousGSet.{u', w} G) :=
-  (isFiniteType.{w}).inverseImage (ContinuousGSet.forget G)
+abbrev _root_.Stacks.AlgebraicGeometry.ContinuousGSet.isFinite : ObjectProperty (Stacks.AlgebraicGeometry.ContinuousGSet.{u', w} G) :=
+  (Stacks.CategoryTheory.isFiniteType.{w}).inverseImage (Stacks.AlgebraicGeometry.ContinuousGSet.forget G)
 
 end Finiteness
 
@@ -255,61 +255,61 @@ variable (G : Type u') [Group G] [TopologicalSpace G]
 
 /-- Finiteness of the underlying set, as a property of objects of `ContinuousGAddCommGrp G`:
 these are the finite discrete `G`-modules among all of them. -/
-abbrev ContinuousGAddCommGrp.isFinite :
-    ObjectProperty (ContinuousGAddCommGrp.{u', w} G) :=
-  (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).inverseImage
-    (ContinuousGAddCommGrp.forgetAction G)
+abbrev _root_.Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite :
+    ObjectProperty (Stacks.CategoryTheory.ContinuousGAddCommGrp.{u', w} G) :=
+  (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).inverseImage
+    (Stacks.CategoryTheory.ContinuousGAddCommGrp.forgetAction G)
 
 /-- A continuous `G`-set has the finiteness property exactly when its underlying set is
 finite. -/
-theorem continuousGSet_isFinite_iff (M : AlgebraicGeometry.ContinuousGSet.{u', w} G) :
-    AlgebraicGeometry.ContinuousGSet.isFinite G M ↔ Finite M.obj.obj.V := Iff.rfl
+theorem _root_.Stacks.CategoryTheory.continuousGSet_isFinite_iff (M : Stacks.AlgebraicGeometry.ContinuousGSet.{u', w} G) :
+    Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G M ↔ Finite M.obj.obj.V := Iff.rfl
 
 /-- A discrete `G`-module has the finiteness property exactly when its underlying abelian group
 is finite. -/
-theorem continuousGAddCommGrp_isFinite_iff (M : ContinuousGAddCommGrp.{u', w} G) :
-    ContinuousGAddCommGrp.isFinite G M ↔ Finite M.obj.obj.V := Iff.rfl
+theorem _root_.Stacks.CategoryTheory.continuousGAddCommGrp_isFinite_iff (M : Stacks.CategoryTheory.ContinuousGAddCommGrp.{u', w} G) :
+    Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite G M ↔ Finite M.obj.obj.V := Iff.rfl
 
 /-- The braiding of the cartesian monoidal structure on finite continuous `G`-sets, which have
 finite products because a finite product of finite sets is finite. -/
-local instance braidedContinuousGSetIsFinite :
-    BraidedCategory (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
+local instance _root_.Stacks.CategoryTheory.braidedContinuousGSetIsFinite :
+    BraidedCategory (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
   .ofCartesianMonoidalCategory
 
 /-- The inclusion of the finite continuous `G`-sets creates finite products, hence preserves
 them. -/
-instance preservesFiniteProducts_ι_continuousGSetIsFinite :
-    PreservesFiniteProducts (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι where
+instance _root_.Stacks.CategoryTheory.preservesFiniteProducts_ι_continuousGSetIsFinite :
+    PreservesFiniteProducts (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι where
   preserves _ := inferInstance
 
 /-- The inclusion of the finite continuous `G`-sets preserves finite products, hence is braided
 monoidal. -/
-local instance braidedι_continuousGSetIsFinite :
-    (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.Braided :=
+local instance _root_.Stacks.CategoryTheory.braidedι_continuousGSetIsFinite :
+    (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.Braided :=
   .ofChosenFiniteProducts _
 
 /-- The finite continuous `G`-set underlying a finite discrete `G`-module. -/
-def ContinuousGAddCommGrp.forgetActionIsFinite :
-    (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory ⥤
-      (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
-  (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).lift
-    ((ContinuousGAddCommGrp.isFinite.{u', w} G).ι ⋙ ContinuousGAddCommGrp.forgetAction G)
+def _root_.Stacks.CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite :
+    (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory ⥤
+      (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).lift
+    ((Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).ι ⋙ Stacks.CategoryTheory.ContinuousGAddCommGrp.forgetAction G)
     fun M ↦ M.property
 
 /-- A commutative group object in continuous `G`-sets is finite exactly when the discrete
 `G`-module it corresponds to is: the two have the same underlying set. -/
-theorem isFinite_inverseImage_commGrpContinuousGSetEquivalence :
-    (ContinuousGAddCommGrp.isFinite.{u', w} G).inverseImage
-        (commGrpContinuousGSetEquivalence.{u', w} (G := G)).functor =
-      (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).commGrpProp :=
+theorem _root_.Stacks.CategoryTheory.isFinite_inverseImage_commGrpContinuousGSetEquivalence :
+    (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).inverseImage
+        (Stacks.CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).functor =
+      (Stacks.CategoryTheory.ObjectProperty.commGrpProp (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G)) :=
   rfl
 
 end Finiteness
 
 end CategoryTheory
 
-attribute [local instance] cartesianMonoidalSheafType braidedSheafType
-  braidedContinuousGSetIsFinite braidedι_continuousGSetIsFinite
+attribute [local instance] Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
 
 namespace Stacks.ConstantSheaf
 
@@ -332,8 +332,8 @@ local instance braidedι_finiteLocallyConstantSetSheaf :
 commutative group object it corresponds to is. -/
 theorem commGrpProp_inverseImage_internalSheaf
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}] :
-    ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).commGrpProp).inverseImage
-        (Sites.AbelianSheaf.equivalence J).functor =
+    ((CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v, u, u} J))).inverseImage
+        (CategoryTheory.Sites.AbelianSheaf.equivalence J).functor =
       isFiniteLocallyConstantAbelianSheaf.{v, u, u} J :=
   funext fun F ↦ propext (isFiniteLocallyConstant_iff_forget J F).symm
 
@@ -363,16 +363,16 @@ def finiteLocallyConstantAbelianEquivalenceOfSetEquivalence
     (e : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory ≌
       (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).FullSubcategory) :
     (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory ≌
-      (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory :=
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory :=
   letI : e.functor.Braided := .ofChosenFiniteProducts _
   letI : e.inverse.Braided := .ofChosenFiniteProducts _
-  ((Sites.AbelianSheaf.equivalence J).congrFullSubcategory
+  ((CategoryTheory.Sites.AbelianSheaf.equivalence J).congrFullSubcategory
       (commGrpProp_inverseImage_internalSheaf J)).trans
-    (((isFiniteLocallyConstantSetSheaf.{v, u, u} J).commGrpEquivalence.symm.trans
+    (((CategoryTheory.ObjectProperty.commGrpEquivalence (isFiniteLocallyConstantSetSheaf.{v, u, u} J)).symm.trans
         (e.mapCommGrp.trans
-          (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).commGrpEquivalence)).trans
-      ((commGrpContinuousGSetEquivalence.{u', max u v} (G := G)).congrFullSubcategory
-        (isFinite_inverseImage_commGrpContinuousGSetEquivalence G)))
+          (CategoryTheory.ObjectProperty.commGrpEquivalence (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G)))).trans
+      ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', max u v} (G := G)).congrFullSubcategory
+        (CategoryTheory.isFinite_inverseImage_commGrpContinuousGSetEquivalence G)))
 
 /-- **The abelian transport lifts the equivalence it is built from.** The finite `G`-set
 underlying the discrete `G`-module attached to a finite locally constant abelian sheaf is the one
@@ -382,7 +382,7 @@ theorem finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_forgetAction
     (e : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory ≌
       (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).FullSubcategory) :
     (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor ⋙
-        ContinuousGAddCommGrp.forgetActionIsFinite.{u', max u v} G =
+        CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite.{u', max u v} G =
       forgetFiniteLocallyConstantAbelianSheaf J ⋙ e.functor :=
   rfl
 

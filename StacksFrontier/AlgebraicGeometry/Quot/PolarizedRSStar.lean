@@ -34,7 +34,8 @@ the proof of [Stacks, Tag 0D4S].
 * [Stacks Project, Tag 0D4S](https://stacks.math.columbia.edu/tag/0D4S)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -42,6 +43,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -50,40 +52,40 @@ variable {C : Type u₁} [Category.{v₁} C] {𝒳 : Type u₂} [Category.{v₂}
 
 /-- A morphism lying over a morphism of the slice lies over its underlying morphism. -/
 theorem isHomLift_left_of_sliceAtTerminal {V W : Over T} (g : V ⟶ W) {a b : 𝒳} (φ : a ⟶ b)
-    (h : (p.sliceAtTerminal hT).IsHomLift g φ) : p.IsHomLift g.left φ := by
-  have hf := IsHomLift.fac' (p.sliceAtTerminal hT) g φ
+    (h : ((sliceAtTerminal p hT)).IsHomLift g φ) : p.IsHomLift g.left φ := by
+  have hf := IsHomLift.fac' ((sliceAtTerminal p hT)) g φ
   have hl := congrArg CommaMorphism.left hf
   simp only [Over.comp_left, Over.eqToHom_left, sliceAtTerminal_map_left] at hl
   exact IsHomLift.of_fac' p g.left φ
-    (congrArg Comma.left (IsHomLift.domain_eq (p.sliceAtTerminal hT) g φ))
-    (congrArg Comma.left (IsHomLift.codomain_eq (p.sliceAtTerminal hT) g φ)) hl
+    (congrArg Comma.left (IsHomLift.domain_eq ((sliceAtTerminal p hT)) g φ))
+    (congrArg Comma.left (IsHomLift.codomain_eq ((sliceAtTerminal p hT)) g φ)) hl
 
 /-- A morphism lying over the underlying morphism of a morphism of the slice lies over it. -/
 theorem isHomLift_sliceAtTerminal_of_left {V W : Over T} (g : V ⟶ W) {a b : 𝒳} (φ : a ⟶ b)
-    (ha : (p.sliceAtTerminal hT).obj a = V) (hb : (p.sliceAtTerminal hT).obj b = W)
-    (h : p.IsHomLift g.left φ) : (p.sliceAtTerminal hT).IsHomLift g φ := by
+    (ha : ((sliceAtTerminal p hT)).obj a = V) (hb : ((sliceAtTerminal p hT)).obj b = W)
+    (h : p.IsHomLift g.left φ) : ((sliceAtTerminal p hT)).IsHomLift g φ := by
   refine IsHomLift.of_fac' _ g φ ha hb ?_
   apply Over.OverMorphism.ext
   simp only [Over.comp_left, Over.eqToHom_left, sliceAtTerminal_map_left]
   exact IsHomLift.fac' p g.left φ
 
 /-- The fibre of the slice over `V` is the fibre over the underlying object. -/
-def sliceFiberFunctor (V : Over T) : (p.sliceAtTerminal hT).Fiber V ⥤ p.Fiber V.left where
+def sliceFiberFunctor (V : Over T) : ((sliceAtTerminal p hT)).Fiber V ⥤ p.Fiber V.left where
   obj x := ⟨x.val, congrArg Comma.left x.property⟩
   map φ := ⟨φ.val, isHomLift_left_of_sliceAtTerminal p hT (𝟙 V) φ.val φ.property⟩
 
 /-- `sliceFiberFunctor` does not change the underlying objects. -/
 @[simp]
 theorem fiberInclusion_obj_sliceFiberFunctor_obj (V : Over T)
-    (x : (p.sliceAtTerminal hT).Fiber V) :
-    Fiber.fiberInclusion.obj ((sliceFiberFunctor p hT V).obj x) = Fiber.fiberInclusion.obj x :=
+    (x : ((sliceAtTerminal p hT)).Fiber V) :
+    Functor.Fiber.fiberInclusion.obj ((sliceFiberFunctor p hT V).obj x) = Functor.Fiber.fiberInclusion.obj x :=
   rfl
 
 /-- `sliceFiberFunctor` does not change the underlying morphisms. -/
 @[simp]
 theorem fiberInclusion_map_sliceFiberFunctor_map (V : Over T)
-    {x y : (p.sliceAtTerminal hT).Fiber V} (u : x ⟶ y) :
-    Fiber.fiberInclusion.map ((sliceFiberFunctor p hT V).map u) = Fiber.fiberInclusion.map u :=
+    {x y : ((sliceAtTerminal p hT)).Fiber V} (u : x ⟶ y) :
+    Functor.Fiber.fiberInclusion.map ((sliceFiberFunctor p hT V).map u) = Functor.Fiber.fiberInclusion.map u :=
   rfl
 
 /-- `sliceFiberFunctor` is faithful. -/
@@ -99,35 +101,35 @@ instance (V : Over T) : (sliceFiberFunctor p hT V).Full where
 
 /-- `sliceFiberFunctor` is essentially surjective. -/
 instance (V : Over T) : (sliceFiberFunctor p hT V).EssSurj where
-  mem_essImage z := ⟨⟨z.val, p.sliceAtTerminal_obj_eq hT z.property⟩, ⟨eqToIso rfl⟩⟩
+  mem_essImage z := ⟨⟨z.val, (sliceAtTerminal_obj_eq p hT z.property)⟩, ⟨eqToIso rfl⟩⟩
 
 /-- `sliceFiberFunctor` is an equivalence. -/
 instance (V : Over T) : (sliceFiberFunctor p hT V).IsEquivalence where
 
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (IsFiberedInGroupoids p))
 
 include hp in
 /-- The chosen pullbacks of the slice are cartesian over the underlying morphisms. -/
 theorem isCartesian_left_chosenPullbacks_map {A A' : Over T} (g : A ⟶ A')
-    (y : (p.sliceAtTerminal hT).Fiber A') :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
-    p.IsCartesian g.left ((chosenPullbacks (p.sliceAtTerminal hT)).map g y) := by
-  let : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
-  have : p.IsHomLift g.left ((chosenPullbacks (p.sliceAtTerminal hT)).map g y) :=
+    (y : ((sliceAtTerminal p hT)).Fiber A') :
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    p.IsCartesian g.left ((chosenPullbacks ((sliceAtTerminal p hT))).map g y) := by
+  let : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
+  have : p.IsHomLift g.left ((chosenPullbacks ((sliceAtTerminal p hT))).map g y) :=
     isHomLift_left_of_sliceAtTerminal p hT g _ inferInstance
   exact (hp.isStronglyCartesian_homLift g.left _).isCartesian_of_isStronglyCartesian
 
 /-- The chosen pullback in the slice, read in the fibres of `p`, is the chosen pullback of `p`. -/
 def slicePullbackIso {A A' : Over T} (g : A ⟶ A') :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
     letI : p.IsFibered := hp.isFibered
-    (chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctor g ⋙ sliceFiberFunctor p hT A ≅
+    (chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctor g ⋙ sliceFiberFunctor p hT A ≅
       sliceFiberFunctor p hT A' ⋙ fiberPullback p g.left :=
-  letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+  letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
   letI : p.IsFibered := hp.isFibered
   NatIso.ofComponents
-    (fun y => fiberIsoOfCartesian g.left ((chosenPullbacks (p.sliceAtTerminal hT)).map g y)
+    (fun y => fiberIsoOfCartesian g.left ((chosenPullbacks ((sliceAtTerminal p hT))).map g y)
       (fiberPullbackHom p g.left ((sliceFiberFunctor p hT A').obj y))
       (isCartesian_left_chosenPullbacks_map p hT hp g y)
       (isCartesian_fiberPullbackHom p g.left _))
@@ -137,53 +139,53 @@ def slicePullbackIso {A A' : Over T} (g : A ⟶ A') :
         (isCartesian_fiberPullbackHom p g.left _) _ _ ?_
       have h1 := fiberIsoOfCartesian_hom_fac g.left
         (z := (sliceFiberFunctor p hT A).obj
-          ((chosenPullbacks (p.sliceAtTerminal hT)).obj g y'))
+          ((chosenPullbacks ((sliceAtTerminal p hT))).obj g y'))
         (z' := (fiberPullback p g.left).obj ((sliceFiberFunctor p hT A').obj y'))
-        ((chosenPullbacks (p.sliceAtTerminal hT)).map g y')
+        ((chosenPullbacks ((sliceAtTerminal p hT))).map g y')
         (fiberPullbackHom p g.left ((sliceFiberFunctor p hT A').obj y'))
         (isCartesian_left_chosenPullbacks_map p hT hp g y')
         (isCartesian_fiberPullbackHom p g.left _)
       have h2 := fiberIsoOfCartesian_hom_fac g.left
         (z := (sliceFiberFunctor p hT A).obj
-          ((chosenPullbacks (p.sliceAtTerminal hT)).obj g y))
+          ((chosenPullbacks ((sliceAtTerminal p hT))).obj g y))
         (z' := (fiberPullback p g.left).obj ((sliceFiberFunctor p hT A').obj y))
-        ((chosenPullbacks (p.sliceAtTerminal hT)).map g y)
+        ((chosenPullbacks ((sliceAtTerminal p hT))).map g y)
         (fiberPullbackHom p g.left ((sliceFiberFunctor p hT A').obj y))
         (isCartesian_left_chosenPullbacks_map p hT hp g y)
         (isCartesian_fiberPullbackHom p g.left _)
       have h3 := fiberPullback_map_fac p g.left ((sliceFiberFunctor p hT A').map α)
       simp only [Functor.comp_map, Functor.map_comp, Category.assoc]
       rw [h3]
-      refine (congrArg (Fiber.fiberInclusion.map ((sliceFiberFunctor p hT A).map
-        (((chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctor g).map α)) ≫ ·) h1).trans ?_
+      refine (congrArg (Functor.Fiber.fiberInclusion.map ((sliceFiberFunctor p hT A).map
+        (((chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctor g).map α)) ≫ ·) h1).trans ?_
       refine Eq.trans ?_ (Category.assoc _ _ _)
       refine Eq.trans ?_
-        (congrArg (· ≫ Fiber.fiberInclusion.map ((sliceFiberFunctor p hT A').map α)) h2.symm)
-      exact (chosenPullbacks (p.sliceAtTerminal hT)).homMap_fac g α)
+        (congrArg (· ≫ Functor.Fiber.fiberInclusion.map ((sliceFiberFunctor p hT A').map α)) h2.symm)
+      exact (chosenPullbacks ((sliceAtTerminal p hT))).homMap_fac g α)
 
 /-- The comparison of chosen pullbacks commutes with the cartesian morphisms to the base. -/
 @[reassoc (attr := simp)]
 theorem slicePullbackIso_hom_app_fac {A A' : Over T} (g : A ⟶ A')
-    (y : (p.sliceAtTerminal hT).Fiber A') :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    (y : ((sliceAtTerminal p hT)).Fiber A') :
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
     letI : p.IsFibered := hp.isFibered
-    Fiber.fiberInclusion.map ((slicePullbackIso p hT hp g).hom.app y) ≫
+    Functor.Fiber.fiberInclusion.map ((slicePullbackIso p hT hp g).hom.app y) ≫
         fiberPullbackHom p g.left ((sliceFiberFunctor p hT A').obj y) =
-      (chosenPullbacks (p.sliceAtTerminal hT)).map g y := by
-  let : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+      (chosenPullbacks ((sliceAtTerminal p hT))).map g y := by
+  let : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
   let : p.IsFibered := hp.isFibered
   exact fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse comparison of chosen pullbacks commutes with the cartesian morphisms. -/
 @[reassoc (attr := simp)]
 theorem slicePullbackIso_inv_app_fac {A A' : Over T} (g : A ⟶ A')
-    (y : (p.sliceAtTerminal hT).Fiber A') :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    (y : ((sliceAtTerminal p hT)).Fiber A') :
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
     letI : p.IsFibered := hp.isFibered
-    Fiber.fiberInclusion.map ((slicePullbackIso p hT hp g).inv.app y) ≫
-        (chosenPullbacks (p.sliceAtTerminal hT)).map g y =
+    Functor.Fiber.fiberInclusion.map ((slicePullbackIso p hT hp g).inv.app y) ≫
+        (chosenPullbacks ((sliceAtTerminal p hT))).map g y =
       fiberPullbackHom p g.left ((sliceFiberFunctor p hT A').obj y) := by
-  let : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+  let : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
   let : p.IsFibered := hp.isFibered
   exact fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
@@ -191,8 +193,8 @@ omit [Category.{v₁} C] in
 /-- Transport along an equality of morphisms of the base of a chosen pullback. -/
 @[reassoc (attr := simp)]
 theorem eqToHom_app_choiceOfPullbacks_map {𝒮 : Type*} [Category 𝒮] {q : 𝒳 ⥤ 𝒮}
-    (c : q.ChoiceOfPullbacks) {U V : 𝒮} {g g' : U ⟶ V} (h : g = g') (x : q.Fiber V) :
-    Fiber.fiberInclusion.map ((eqToIso (congrArg c.pullbackFunctor h)).hom.app x) ≫ c.map g' x =
+    (c : (ChoiceOfPullbacks q)) {U V : 𝒮} {g g' : U ⟶ V} (h : g = g') (x : q.Fiber V) :
+    Functor.Fiber.fiberInclusion.map ((eqToIso (congrArg c.pullbackFunctor h)).hom.app x) ≫ c.map g' x =
       c.map g x := by
   subst h
   exact Category.id_comp _
@@ -201,22 +203,22 @@ theorem eqToHom_app_choiceOfPullbacks_map {𝒮 : Type*} [Category 𝒮] {q : �
 morphisms. -/
 @[reassoc (attr := simp)]
 theorem choiceOfPullbacks_pullbackFunctorCompIso_inv_app_fac {𝒮 : Type*} [Category 𝒮]
-    {q : 𝒳 ⥤ 𝒮} (c : q.ChoiceOfPullbacks) {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
-    Fiber.fiberInclusion.map ((c.pullbackFunctorCompIso g f).inv.app x) ≫ c.map (g ≫ f) x =
+    {q : 𝒳 ⥤ 𝒮} (c : (ChoiceOfPullbacks q)) {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
+    Functor.Fiber.fiberInclusion.map ((c.pullbackFunctorCompIso g f).inv.app x) ≫ c.map (g ≫ f) x =
       c.map g (c.obj f x) ≫ c.map f x := by
   have e : (c.pullbackFunctorCompIso g f).inv.app x = (c.objCompIso g f x).inv := rfl
   rw [e, ← c.objCompIso_hom_fac g f x]
-  have h0 : Fiber.fiberInclusion.map (c.objCompIso g f x).inv ≫
-      Fiber.fiberInclusion.map (c.objCompIso g f x).hom = 𝟙 _ :=
-    (Functor.map_comp _ _ _).symm.trans ((congrArg _ (Iso.inv_hom_id _)).trans (Functor.map_id _ _))
+  have h0 : Functor.Fiber.fiberInclusion.map (c.objCompIso g f x).inv ≫
+      Functor.Fiber.fiberInclusion.map (c.objCompIso g f x).hom = 𝟙 _ :=
+    (Functor.map_comp _ _ _).symm.trans ((congrArg _ (Iso.inv_hom_id _)).trans (CategoryTheory.Functor.map_id _ _))
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ (c.map g (c.obj f x) ≫ c.map f x)) h0).trans (Category.id_comp _))
 
 /-- The comparison of iterated chosen pullbacks commutes with the cartesian morphisms. -/
 @[reassoc (attr := simp)]
 theorem choiceOfPullbacks_pullbackFunctorCompIso_hom_app_fac {𝒮 : Type*} [Category 𝒮]
-    {q : 𝒳 ⥤ 𝒮} (c : q.ChoiceOfPullbacks) {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
-    Fiber.fiberInclusion.map ((c.pullbackFunctorCompIso g f).hom.app x) ≫ c.map g (c.obj f x) ≫
+    {q : 𝒳 ⥤ 𝒮} (c : (ChoiceOfPullbacks q)) {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
+    Functor.Fiber.fiberInclusion.map ((c.pullbackFunctorCompIso g f).hom.app x) ≫ c.map g (c.obj f x) ≫
         c.map f x = c.map (g ≫ f) x :=
   c.objCompIso_hom_fac g f x
 
@@ -227,7 +229,7 @@ base. -/
 @[reassoc (attr := simp)]
 theorem eqToHom_app_fiberPullbackHom {𝒮 : Type*} [Category 𝒮] (q : 𝒳 ⥤ 𝒮) [q.IsFibered]
     {U V : 𝒮} {g g' : U ⟶ V} (h : g = g') (x : q.Fiber V) :
-    Fiber.fiberInclusion.map
+    Functor.Fiber.fiberInclusion.map
           ((eqToIso (congrArg (fun k : U ⟶ V ↦ fiberPullback q k) h)).hom.app x) ≫
         fiberPullbackHom q g' x = fiberPullbackHom q g x := by
   subst h
@@ -238,7 +240,7 @@ omit [Category.{v₁} C] in
 @[reassoc (attr := simp)]
 theorem fiberPullbackCompIso_hom_app_fac {𝒮 : Type*} [Category 𝒮] (q : 𝒳 ⥤ 𝒮) [q.IsFibered]
     {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
-    Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).hom.app x) ≫
+    Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).hom.app x) ≫
         fiberPullbackHom q (g ≫ f) x =
       fiberPullbackHom q g ((fiberPullback q f).obj x) ≫ fiberPullbackHom q f x :=
   fiberInclusion_map_fiberPullbackCompIsoApp_hom q g f x
@@ -248,14 +250,14 @@ omit [Category.{v₁} C] in
 @[reassoc (attr := simp)]
 theorem fiberPullbackCompIso_inv_app_fac {𝒮 : Type*} [Category 𝒮] (q : 𝒳 ⥤ 𝒮) [q.IsFibered]
     {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (x : q.Fiber U) :
-    Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).inv.app x) ≫
+    Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).inv.app x) ≫
         fiberPullbackHom q g ((fiberPullback q f).obj x) ≫ fiberPullbackHom q f x =
       fiberPullbackHom q (g ≫ f) x := by
   rw [← fiberPullbackCompIso_hom_app_fac q g f x]
-  have h0 : Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).inv.app x) ≫
-      Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).hom.app x) = 𝟙 _ :=
+  have h0 : Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).inv.app x) ≫
+      Functor.Fiber.fiberInclusion.map ((fiberPullbackCompIso q g f).hom.app x) = 𝟙 _ :=
     (Functor.map_comp _ _ _).symm.trans
-      ((congrArg _ (Iso.inv_hom_id_app _ _)).trans (Functor.map_id _ _))
+      ((congrArg _ (Iso.inv_hom_id_app _ _)).trans (CategoryTheory.Functor.map_id _ _))
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ fiberPullbackHom q (g ≫ f) x) h0).trans (Category.id_comp _))
 
@@ -277,21 +279,21 @@ attribute [local implicit_reducible] CategoryTheory.Functor.fiberSquareRestricti
   CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
 
 /-- The coherence of the comparison of the two fibre squares, in explicit form. -/
-theorem sliceSquare_coherence (z : (p.sliceAtTerminal hT).Fiber Y') :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+theorem sliceSquare_coherence (z : ((sliceAtTerminal p hT)).Fiber Y') :
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
     letI : p.IsFibered := hp.isFibered
     (fiberPullback p f.left).map ((slicePullbackIso p hT hp b).hom.app z) ≫
         (fiberPullbackSquareIso p i.left f.left a.left b.left
           (left_comm_of_comm i f a b w)).hom.app ((sliceFiberFunctor p hT Y').obj z) =
       ((slicePullbackIso p hT hp f).inv.app
-          ((chosenPullbacks (p.sliceAtTerminal hT)).obj b z) ≫
+          ((chosenPullbacks ((sliceAtTerminal p hT))).obj b z) ≫
         (sliceFiberFunctor p hT X).map
-          ((((chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctorCompIso f b).symm ≪≫
-            eqToIso (congrArg (chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctor w.symm) ≪≫
-            (chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctorCompIso i a).hom.app z) ≫
-        (slicePullbackIso p hT hp i).hom.app ((chosenPullbacks (p.sliceAtTerminal hT)).obj a z)) ≫
+          ((((chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctorCompIso f b).symm ≪≫
+            eqToIso (congrArg (chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctor w.symm) ≪≫
+            (chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctorCompIso i a).hom.app z) ≫
+        (slicePullbackIso p hT hp i).hom.app ((chosenPullbacks ((sliceAtTerminal p hT))).obj a z)) ≫
         (fiberPullback p i.left).map ((slicePullbackIso p hT hp a).hom.app z) := by
-  let : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+  let : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
   let : p.IsFibered := hp.isFibered
   refine fiber_hom_ext_of_cartesian (i.left ≫ a.left)
     (fiberPullbackHom p i.left ((fiberPullback p a.left).obj ((sliceFiberFunctor p hT Y').obj z)) ≫
@@ -306,7 +308,7 @@ theorem sliceSquare_coherence (z : (p.sliceAtTerminal hT).Fiber Y') :
   simp only [fiberPullbackCompIso_hom_app_fac, fiberPullback_map_fac_assoc,
     slicePullbackIso_hom_app_fac, choiceOfPullbacks_pullbackFunctorCompIso_inv_app_fac]
   exact ((Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ (chosenPullbacks (p.sliceAtTerminal hT)).map b z)
+    (congrArg (· ≫ (chosenPullbacks ((sliceAtTerminal p hT))).map b z)
       (slicePullbackIso_inv_app_fac p hT hp f _))).symm
 
 include hp in
@@ -318,20 +320,20 @@ theorem isEquivalence_fiberSquareComparison_sliceAtTerminal
     (h : letI : p.IsFibered := hp.isFibered
       (fiberSquareRestriction p i.left f.left a.left b.left
         (left_comm_of_comm i f a b w)).IsEquivalence) :
-    letI : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
-    (Deformation.Artin.fiberSquareComparison (p.sliceAtTerminal hT)
-      (chosenPullbacks (p.sliceAtTerminal hT)) f i b a w.symm).IsEquivalence := by
-  let : (p.sliceAtTerminal hT).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    letI : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
+    (Deformation.Artin.fiberSquareComparison ((sliceAtTerminal p hT))
+      (chosenPullbacks ((sliceAtTerminal p hT))) f i b a w.symm).IsEquivalence := by
+  let : ((sliceAtTerminal p hT)).IsFibered := (hp.sliceAtTerminal hT).isFibered
   let : p.IsFibered := hp.isFibered
-  let Φ := CategoricalPullback.map ((chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctor f)
-    ((chosenPullbacks (p.sliceAtTerminal hT)).pullbackFunctor i) (sliceFiberFunctor p hT Y)
+  let Φ := Limits.CategoricalPullback.map ((chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctor f)
+    ((chosenPullbacks ((sliceAtTerminal p hT))).pullbackFunctor i) (sliceFiberFunctor p hT Y)
     (sliceFiberFunctor p hT X') (sliceFiberFunctor p hT X) (fiberPullback p f.left)
     (fiberPullback p i.left) (slicePullbackIso p hT hp i).symm (slicePullbackIso p hT hp f)
   have : Φ.IsEquivalence :=
     induced_isEquivalence_of_isEquivalence (sliceFiberFunctor p hT Y) (sliceFiberFunctor p hT X')
       (sliceFiberFunctor p hT X) _ _
-  let θ : Deformation.Artin.fiberSquareComparison (p.sliceAtTerminal hT)
-      (chosenPullbacks (p.sliceAtTerminal hT)) f i b a w.symm ⋙ Φ ≅
+  let θ : Deformation.Artin.fiberSquareComparison ((sliceAtTerminal p hT))
+      (chosenPullbacks ((sliceAtTerminal p hT))) f i b a w.symm ⋙ Φ ≅
       sliceFiberFunctor p hT Y' ⋙ fiberSquareRestriction p i.left f.left a.left b.left
         (left_comm_of_comm i f a b w) :=
     NatIso.ofComponents
@@ -351,12 +353,13 @@ end Square
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Functor
+open CategoryTheory.Functor _root_.CategoryTheory.Functor
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **`𝒫olarized` satisfies condition (RS*)** (Stacks 07Y8), by Stacks 0D44: at a pushout square
 of affine schemes along a first-order thickening, the comparison functor of fibre categories is an
@@ -366,8 +369,8 @@ theorem satisfiesRSStar_polarizedSliceProjection :
       ((polarizedProjection_isFiberedInGroupoids_unconditional).sliceAtTerminal hT) := by
   refine Deformation.Artin.satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine B S hS
     _ _ fun {X X' Y Y'} i f a b w hX hX' hY hY' hfirst hpush => ?_
-  have : IsAffine (B.inclusion.obj X.left) := hX
-  have : IsAffine (B.inclusion.obj Y.left) := hY
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj X.left) := hX
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj Y.left) := hY
   exact isEquivalence_fiberSquareComparison_sliceAtTerminal (polarizedProjection B) hT
     polarizedProjection_isFiberedInGroupoids_unconditional i f a b w
     (isEquivalence_polarizedPushoutRestriction B i.left f.left a.left b.left
@@ -376,3 +379,4 @@ theorem satisfiesRSStar_polarizedSliceProjection :
 end AlgebraicGeometry
 
 end
+end Stacks

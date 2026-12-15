@@ -43,15 +43,17 @@ cokernels.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 namespace FlatFppf
@@ -61,7 +63,7 @@ attribute [local instance] hasSheafify_addCommGrpCat wEqualsLocallyBijective_add
 /-- `g^{-1}` reflects isomorphisms between quasi-coherent modules. -/
 theorem isIso_of_isIso_moduleInverseImageU_map
     {X Y : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (g : X ⟶ Y)
-    (hX : X.IsQuasicoherentOnSite) (hY : Y.IsQuasicoherentOnSite)
+    (hX : (SheafOfModules.IsQuasicoherentOnSite X)) (hY : (SheafOfModules.IsQuasicoherentOnSite Y))
     (hg : IsIso ((moduleInverseImageU B S hS 𝒳).map g)) : IsIso g := by
   refine isIso_of_isQuasicoherentOnSite_of_bijective_flat 𝒳 g hX hY fun y hy ↦ ?_
   have := Functor.map_isIso (_root_.SheafOfModules.evaluation _ (op (⟨y, hy⟩ :
@@ -72,7 +74,7 @@ theorem isIso_of_isIso_moduleInverseImageU_map
 
 variable {𝒳}
 variable (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-  (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+  (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
 include h𝒳
 
 /-- A zero object of `Mod(𝒪_𝒳)` which is coherent: the cokernel of the identity of `𝒪_𝒳`. -/
@@ -107,8 +109,8 @@ theorem isClosedUnderBinaryProducts_coherentModules :
 /-- The coherent modules satisfy the hypotheses of `RelKernelData` relative to the
 quasi-coherent modules and the restriction `g^{-1}` to the flat-fppf site. -/
 theorem relKernelData_coherentModules :
-    ObjectProperty.RelKernelData
-      (_root_.SheafOfModules.isQuasicoherentOnSite (ambientRingStructureSheaf B S hS 𝒳) :
+    CategoryTheory.ObjectProperty.RelKernelData
+      (SheafOfModules.isQuasicoherentOnSite (ambientRingStructureSheaf B S hS 𝒳) :
         ObjectProperty (_root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)))
       (coherentModules.{u, u, w} B S hS 𝒳)
       (moduleInverseImageU B S hS 𝒳) := by
@@ -148,7 +150,7 @@ attribute [local instance] FlatFppf.hasSheafify_addCommGrpCat
 @[stacks 0GR9 "the category Coh(O_X) of coherent modules (Stacks 0GR6) on a locally Noetherian \
   algebraic stack is abelian, with kernels Q(Ker φ) and cokernels computed in Mod(O_X)"]
 theorem nonempty_abelian_coh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳) :
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳) :
     Nonempty (Abelian (Coh.{u, u, w} B S hS 𝒳)) :=
   (FlatFppf.relKernelData_coherentModules h𝒳).nonempty_abelian
 
@@ -157,7 +159,7 @@ it preserves finite limits and finite colimits. Here `QCoh(𝒪_𝒳)` is the fu
 `Mod(𝒪_𝒳)` of the quasi-coherent modules. -/
 @[stacks 0GR9 "the inclusion functor Coh(O_X) → QCoh(O_X) is exact"]
 theorem preservesFiniteLimits_preservesFiniteColimits_coh_qcoh
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳) :
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳) :
     PreservesFiniteLimits
         (ObjectProperty.ιOfLE (FlatFppf.relKernelData_coherentModules h𝒳).le) ∧
       PreservesFiniteColimits
@@ -167,7 +169,7 @@ theorem preservesFiniteLimits_preservesFiniteColimits_coh_qcoh
   have := hd.isClosedUnderCokernels
   have := hd.isClosedUnderFiniteProducts
   have := hd.containsZero
-  have : (_root_.SheafOfModules.isQuasicoherentOnSite
+  have : (SheafOfModules.isQuasicoherentOnSite
       (FlatFppf.ambientRingStructureSheaf B S hS 𝒳) : ObjectProperty
         (_root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳))).ContainsZero :=
     ⟨⟨_, isZero_cokernel_of_epi _, (FlatFppf.isCoherent_cokernel_id_unit h𝒳).1.1⟩⟩
@@ -194,7 +196,7 @@ is coherent and `Q(Ker φ) ⟶ Ker φ ⟶ ℱ` is a kernel of `φ` in `Coh(𝒪_
 its counit is the coherator: composing with `Q(K) ⟶ K` is a bijection on maps out of quasi-coherent
 modules (`AlgebraicGeometry.Stack.FlatFppf.bijective_comp_coheratorCounit`). -/
 theorem isCoherent_coherator_kernel_and_isLimit
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳)}
     (hF : IsCoherent B S hS 𝒳 F) (hG : IsCoherent B S hS 𝒳 G) (φ : F ⟶ G) :
     ∃ hK : IsCoherent B S hS 𝒳 ((FlatFppf.lowerShriekInverseImageCoherator B S hS 𝒳).obj (kernel
@@ -220,7 +222,7 @@ theorem isCoherent_coherator_kernel_and_isLimit
   (exists_not_isCoherent_image_of_isCoherent); Q(Im φ) is coherent and is the image of φ in \
   Coh(O_X)"]
 theorem isCoherent_coherator_image
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (FlatFppf.ambientRingStructureSheaf B S hS 𝒳)}
     (hF : IsCoherent B S hS 𝒳 F) (hG : IsCoherent B S hS 𝒳 G) (φ : F ⟶ G) :
     ∃ (hC : IsCoherent B S hS 𝒳 (cokernel φ))
@@ -239,3 +241,4 @@ theorem isCoherent_coherator_image
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

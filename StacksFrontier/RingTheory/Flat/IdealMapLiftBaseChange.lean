@@ -16,6 +16,7 @@ here once.
 * `idealMap_liftBaseChange_bijective`
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- For a flat algebra `S`, the base change of `Algebra.idealMap S I` is bijective. -/
@@ -48,3 +49,4 @@ public theorem idealMap_liftBaseChange_bijective
       obtain ⟨b, hb⟩ := hx'
       exact ⟨a • b, by rw [map_smul, hb]; rfl⟩
 end
+end Stacks

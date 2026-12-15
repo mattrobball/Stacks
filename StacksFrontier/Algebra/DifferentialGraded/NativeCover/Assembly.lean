@@ -79,48 +79,48 @@ grading and differential componentwise) and `φ := φ₁ ⊕ φ₂` (i.e.
   is built from the splitting `P₁ ≅ P' ⊕ P''` and the identity on `P₂`.  Finally
   `P'' ⊕ P₂` is a direct sum of shifts of `A` because both `P''` and `P₂` are
   (concatenate their index sets and shift functions). -/
-theorem cover_combine
+theorem _root_.Stacks.DifferentialGraded.NativeCover.cover_combine
     {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A]
-    {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] (dA : DGAlgebra R A 𝒜)
-    {M : Type w} [AddCommGroup M] [Module R M] (PM : DGModule R A 𝒜 dA M)
+    {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] (dA : Stacks.DifferentialGraded.NativeCover.DGAlgebra R A 𝒜)
+    {M : Type w} [AddCommGroup M] [Module R M] (PM : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA M)
     (h₁ : ∃ (P₁ : Type (max v w)) (_ : AddCommGroup P₁) (_ : Module R P₁)
-      (PP₁ : DGModule R A 𝒜 dA P₁) (φ₁ : DGModule.Hom PP₁ PM),
+      (PP₁ : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P₁) (φ₁ : Stacks.DifferentialGraded.NativeCover.DGModule.Hom PP₁ PM),
       φ₁.Surjective ∧
       (∃ (P' : Type (max v w)) (_ : AddCommGroup P') (_ : Module R P')
-        (PP' : DGModule R A 𝒜 dA P')
+        (PP' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P')
         (P'' : Type (max v w)) (_ : AddCommGroup P'') (_ : Module R P'')
-        (PP'' : DGModule R A 𝒜 dA P''),
-        IsDirectSumOfShifts.{u, v, _, w} PP' ∧ IsDirectSumOfShifts.{u, v, _, w} PP'' ∧
-        Nonempty (AdmissibleSES PP' PP₁ PP'')))
+        (PP'' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P''),
+        Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, _, w} PP' ∧ Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, _, w} PP'' ∧
+        Nonempty (Stacks.DifferentialGraded.NativeCover.AdmissibleSES PP' PP₁ PP'')))
     (h₂ : ∃ (P₂ : Type (max v w)) (_ : AddCommGroup P₂) (_ : Module R P₂)
-      (PP₂ : DGModule R A 𝒜 dA P₂) (φ₂ : DGModule.Hom PP₂ PM),
-      IsDirectSumOfShifts.{u, v, _, w} PP₂ ∧ φ₂.GradedSurjectiveOnCocycles) :
+      (PP₂ : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P₂) (φ₂ : Stacks.DifferentialGraded.NativeCover.DGModule.Hom PP₂ PM),
+      Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, _, w} PP₂ ∧ φ₂.GradedSurjectiveOnCocycles) :
     ∃ (P : Type (max v w)) (_ : AddCommGroup P) (_ : Module R P)
-      (PP : DGModule R A 𝒜 dA P) (φ : DGModule.Hom PP PM),
+      (PP : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P) (φ : Stacks.DifferentialGraded.NativeCover.DGModule.Hom PP PM),
       φ.Surjective ∧
       φ.GradedSurjectiveOnCocycles ∧
       (∃ (P' : Type (max v w)) (_ : AddCommGroup P') (_ : Module R P')
-        (PP' : DGModule R A 𝒜 dA P')
+        (PP' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P')
         (P'' : Type (max v w)) (_ : AddCommGroup P'') (_ : Module R P'')
-        (PP'' : DGModule R A 𝒜 dA P''),
-        IsDirectSumOfShifts.{u, v, _, w} PP' ∧ IsDirectSumOfShifts.{u, v, _, w} PP'' ∧
-        Nonempty (AdmissibleSES PP' PP PP'')) := by
+        (PP'' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P''),
+        Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, _, w} PP' ∧ Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, _, w} PP'' ∧
+        Nonempty (Stacks.DifferentialGraded.NativeCover.AdmissibleSES PP' PP PP'')) := by
   -- P = P₁ ⊕ P₂, φ = φ₁ ⊕ φ₂, SES `0 → P' → P → P'' ⊕ P₂ → 0`.
   classical
   obtain ⟨P₁, _, _, PP₁, φ₁, hφ₁surj, P', _, _, PP', P'', _, _, PP'',
     hP'dss, hP''dss, ⟨ses₁⟩⟩ := h₁
   obtain ⟨P₂, _, _, PP₂, φ₂, hP₂dss, hφ₂cocyc⟩ := h₂
   -- The combined cover module `P = P₁ × P₂`.
-  refine ⟨P₁ × P₂, inferInstance, inferInstance, ProdDG.prodDG PP₁ PP₂, ?_⟩
+  refine ⟨P₁ × P₂, inferInstance, inferInstance, Stacks.DifferentialGraded.NativeCover.ProdDG.prodDG PP₁ PP₂, ?_⟩
   -- The combined DG-hom `φ (p, q) = φ₁ p + φ₂ q`.
   refine ⟨{
     toFun := (φ₁.toFun ∘ₗ LinearMap.fst R _ _) + (φ₂.toFun ∘ₗ LinearMap.snd R _ _)
     map_smul' := by
       intro pq a
-      change φ₁.toFun ((ProdDG.smulProd PP₁ PP₂ pq a).1)
-            + φ₂.toFun ((ProdDG.smulProd PP₁ PP₂ pq a).2)
+      change φ₁.toFun ((Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).1)
+            + φ₂.toFun ((Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).2)
           = PM.smul (φ₁.toFun pq.1 + φ₂.toFun pq.2) a
-      rw [ProdDG.smulProd_apply]
+      rw [Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply]
       simp only []
       rw [φ₁.map_smul', φ₂.map_smul', map_add, LinearMap.add_apply]
     map_grade := by
@@ -130,10 +130,10 @@ theorem cover_combine
       exact (PM.grading n).add_mem (φ₁.map_grade n pq.1 h1) (φ₂.map_grade n pq.2 h2)
     map_d := by
       intro pq
-      change φ₁.toFun ((ProdDG.dProd PP₁ PP₂ pq).1)
-            + φ₂.toFun ((ProdDG.dProd PP₁ PP₂ pq).2)
+      change φ₁.toFun ((Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP₁ PP₂ pq).1)
+            + φ₂.toFun ((Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP₁ PP₂ pq).2)
           = PM.d (φ₁.toFun pq.1 + φ₂.toFun pq.2)
-      rw [ProdDG.dProd_apply]
+      rw [Stacks.DifferentialGraded.NativeCover.ProdDG.dProd_apply]
       simp only []
       rw [φ₁.map_d, φ₂.map_d, map_add] }, ?_, ?_, ?_⟩
   · -- (1) Surjectivity, from `φ₁`.
@@ -153,16 +153,16 @@ theorem cover_combine
       rw [map_zero, zero_add, hxφ]
   · -- (3) The admissible SES `0 → P' → P → P'' × P₂ → 0`.
     refine ⟨P', inferInstance, inferInstance, PP',
-      P'' × P₂, inferInstance, inferInstance, ProdDG.prodDG PP'' PP₂, hP'dss,
-      isDirectSumOfShifts_prodDG hP''dss hP₂dss, ?_⟩
+      P'' × P₂, inferInstance, inferInstance, Stacks.DifferentialGraded.NativeCover.ProdDG.prodDG PP'' PP₂, hP'dss,
+      Stacks.DifferentialGraded.NativeCover.isDirectSumOfShifts_prodDG hP''dss hP₂dss, ?_⟩
     refine ⟨{
       i := {
         toFun := (LinearMap.inl R P₁ P₂).comp ses₁.i.toFun
         map_smul' := by
           intro p' a
           change (ses₁.i.toFun (PP'.smul p' a), (0 : P₂))
-              = ProdDG.smulProd PP₁ PP₂ (ses₁.i.toFun p', 0) a
-          rw [ProdDG.smulProd_apply]
+              = Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ (ses₁.i.toFun p', 0) a
+          rw [Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply]
           exact Prod.ext (ses₁.i.map_smul' p' a) (by simp)
         map_grade := by
           intro n p' hp'
@@ -170,16 +170,16 @@ theorem cover_combine
         map_d := by
           intro p'
           change (ses₁.i.toFun (PP'.d p'), (0 : P₂))
-              = ProdDG.dProd PP₁ PP₂ (ses₁.i.toFun p', 0)
-          rw [ProdDG.dProd_apply]
+              = Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP₁ PP₂ (ses₁.i.toFun p', 0)
+          rw [Stacks.DifferentialGraded.NativeCover.ProdDG.dProd_apply]
           exact Prod.ext (ses₁.i.map_d p') (map_zero PP₂.d).symm }
       p := {
         toFun := (ses₁.p.toFun ∘ₗ LinearMap.fst R _ _).prod (LinearMap.snd R P₁ P₂)
         map_smul' := by
           intro pq a
-          change (ses₁.p.toFun (ProdDG.smulProd PP₁ PP₂ pq a).1, (ProdDG.smulProd PP₁ PP₂ pq a).2)
-              = ProdDG.smulProd PP'' PP₂ (ses₁.p.toFun pq.1, pq.2) a
-          rw [ProdDG.smulProd_apply, ProdDG.smulProd_apply]
+          change (ses₁.p.toFun (Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).1, (Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).2)
+              = Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP'' PP₂ (ses₁.p.toFun pq.1, pq.2) a
+          rw [Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply, Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply]
           exact Prod.ext (ses₁.p.map_smul' pq.1 a) rfl
         map_grade := by
           intro n pq hpq
@@ -187,9 +187,9 @@ theorem cover_combine
           exact ⟨ses₁.p.map_grade n pq.1 h1, h2⟩
         map_d := by
           intro pq
-          change (ses₁.p.toFun (ProdDG.dProd PP₁ PP₂ pq).1, (ProdDG.dProd PP₁ PP₂ pq).2)
-              = ProdDG.dProd PP'' PP₂ (ses₁.p.toFun pq.1, pq.2)
-          rw [ProdDG.dProd_apply, ProdDG.dProd_apply]
+          change (ses₁.p.toFun (Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP₁ PP₂ pq).1, (Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP₁ PP₂ pq).2)
+              = Stacks.DifferentialGraded.NativeCover.ProdDG.dProd PP'' PP₂ (ses₁.p.toFun pq.1, pq.2)
+          rw [Stacks.DifferentialGraded.NativeCover.ProdDG.dProd_apply, Stacks.DifferentialGraded.NativeCover.ProdDG.dProd_apply]
           exact Prod.ext (ses₁.p.map_d pq.1) rfl }
       i_inj := by
         intro p₁' p₂' h
@@ -232,13 +232,13 @@ theorem cover_combine
           (LinearEquiv.prodAssoc R P' P'' P₂)
       splitEquiv_smul := by
         intro pq a
-        change ((ses₁.splitEquiv ((ProdDG.smulProd PP₁ PP₂ pq a).1)).1,
-              ((ses₁.splitEquiv ((ProdDG.smulProd PP₁ PP₂ pq a).1)).2,
-                (ProdDG.smulProd PP₁ PP₂ pq a).2))
+        change ((ses₁.splitEquiv ((Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).1)).1,
+              ((ses₁.splitEquiv ((Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).1)).2,
+                (Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP₁ PP₂ pq a).2))
             = (PP'.smul ((ses₁.splitEquiv pq.1).1) a,
-              ProdDG.smulProd PP'' PP₂
+              Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd PP'' PP₂
                 ((ses₁.splitEquiv pq.1).2, pq.2) a)
-        rw [ProdDG.smulProd_apply, ProdDG.smulProd_apply]
+        rw [Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply, Stacks.DifferentialGraded.NativeCover.ProdDG.smulProd_apply]
         simp only []
         rw [ses₁.splitEquiv_smul]
       splitEquiv_grade := by
@@ -250,7 +250,7 @@ theorem cover_combine
         intro n k x hk hx
         obtain ⟨x1, x2⟩ := x
         obtain ⟨hx1, hx2⟩ := hx
-        change ((ses₁.splitEquiv.symm (k, x1)), x2) ∈ (ProdDG.prodDG PP₁ PP₂).grading n
+        change ((ses₁.splitEquiv.symm (k, x1)), x2) ∈ (Stacks.DifferentialGraded.NativeCover.ProdDG.prodDG PP₁ PP₂).grading n
         exact ⟨ses₁.splitEquiv_symm_grade n k x1 hk hx1, hx2⟩
       splitEquiv_i := by
         intro p'
@@ -276,14 +276,14 @@ open MulOpposite
 variable {R : Type u} [CommRing R] (A : Stacks.DifferentialGraded.DGAlgebra.{u, v} R)
 
 /-- The two encodings of the differential sign agree for every scalar ring. -/
-lemma sign_smul {X : Type*} [AddCommGroup X] [Module R X] (n : ℤ) (x : X) :
+lemma _root_.Stacks.DifferentialGraded.NativeCover.Native.sign_smul {X : Type*} [AddCommGroup X] [Module R X] (n : ℤ) (x : X) :
     ((-1 : R) ^ n.natAbs) • x = ((-1 : ℤ) ^ n.natAbs) • x := by
   rw [← Int.cast_smul_eq_zsmul R]
   simp
 
 /-- Convert the lawful native algebra to the construction's algebra, without changing
 its carrier, grading, multiplication, or differential. -/
-noncomputable def algebra (hA : A.IsLawful) : DGAlgebra R A.carrier A.grading where
+noncomputable def _root_.Stacks.DifferentialGraded.NativeCover.Native.algebra (hA : A.IsLawful) : Stacks.DifferentialGraded.NativeCover.DGAlgebra R A.carrier A.grading where
   isInternal := DirectSum.Decomposition.isInternal A.grading
   d := A.d
   d_grade := hA.d_mem
@@ -294,13 +294,13 @@ noncomputable def algebra (hA : A.IsLawful) : DGAlgebra R A.carrier A.grading wh
       Finset.mul_sum, map_sum, Finset.mul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro m hm
-    simpa only [sign_smul] using hA.leibniz n m a _ ha (DirectSum.decompose A.grading b m).property
+    simpa only [Stacks.DifferentialGraded.NativeCover.Native.sign_smul] using hA.leibniz n m a _ ha (DirectSum.decompose A.grading b m).property
 
 variable {A} (M : Stacks.DifferentialGraded.DGModule.{u, w, v} A)
 
 /-- The native grading is closed under the scalar ring, even when that ring has a
 larger universe than the algebra. -/
-def grading (hM : M.IsLawful) (n : ℤ) : Submodule R M.carrier where
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.grading (hM : M.IsLawful) (n : ℤ) : Submodule R M.carrier where
   __ := M.grading n
   smul_mem' r x hx := by
     rw [M.smul_def]
@@ -309,7 +309,7 @@ def grading (hM : M.IsLawful) (n : ℤ) : Submodule R M.carrier where
       hM.grading_smul n 0 x _ hx (SetLike.algebraMap_mem_graded A.grading r)
 
 /-- The native right action, viewed as an `R`-bilinear map. -/
-def action : M.carrier →ₗ[R] A.carrier →ₗ[R] M.carrier where
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.action : M.carrier →ₗ[R] A.carrier →ₗ[R] M.carrier where
   toFun x := {
     toFun := fun a => op a • x
     map_add' := by intros; simp [add_smul]
@@ -330,10 +330,10 @@ def action : M.carrier →ₗ[R] A.carrier →ₗ[R] M.carrier where
     exact congrArg op (Algebra.commutes r a)
 
 /-- A lawful module of `Stacks.DifferentialGraded`, in the presentation of this file. -/
-noncomputable def module (hA : A.IsLawful) (hM : M.IsLawful) :
-    DGModule R A.carrier A.grading (algebra A hA) M.carrier where
-  smul := action M
-  grading := grading M hM
+noncomputable def _root_.Stacks.DifferentialGraded.NativeCover.Native.«module» (hA : A.IsLawful) (hM : M.IsLawful) :
+    Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) M.carrier where
+  smul := Stacks.DifferentialGraded.NativeCover.Native.action M
+  grading := Stacks.DifferentialGraded.NativeCover.Native.grading M hM
   isInternal := hM.isInternal
   smul_one x := one_smul _ x
   smul_smul x a b := (mul_smul (op b) (op a) x).symm
@@ -348,7 +348,7 @@ noncomputable def module (hA : A.IsLawful) (hM : M.IsLawful) :
     induction a using DirectSum.Decomposition.inductionOn A.grading with
     | zero => simp
     | homogeneous a =>
-        simpa only [sign_smul] using hM.leibniz n _ x a hx a.property
+        simpa only [Stacks.DifferentialGraded.NativeCover.Native.sign_smul] using hM.leibniz n _ x a hx a.property
     | add a b ha hb =>
         simp only [op_add, add_smul, map_add, smul_add, ha, hb]
         abel
@@ -358,7 +358,7 @@ variable {hA : A.IsLawful}
 variable {X : Type w} [AddCommGroup X] [Module R X]
 
 /-- A bilinear right action gives the usual module over the opposite algebra. -/
-@[instance_reducible] def moduleOpposite (P : DGModule R A.carrier A.grading (algebra A hA) X) :
+@[instance_reducible] def _root_.Stacks.DifferentialGraded.NativeCover.Native.moduleOpposite (P : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) X) :
     Module A.carrierᵐᵒᵖ X where
   smul a x := P.smul x a.unop
   one_smul := P.smul_one
@@ -377,10 +377,10 @@ variable {X : Type w} [AddCommGroup X] [Module R X]
     simp
 
 /-- Convert back to a module of `Stacks.DifferentialGraded` on the same carrier. -/
-def ofModule (P : DGModule R A.carrier A.grading (algebra A hA) X) :
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.ofModule (P : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) X) :
     Stacks.DifferentialGraded.DGModule.{u, w, v} A where
   carrier := X
-  moduleA := moduleOpposite P
+  moduleA := Stacks.DifferentialGraded.NativeCover.Native.moduleOpposite P
   smul_def r x := by
     change r • x = P.smul x (algebraMap R A.carrier r)
     rw [Algebra.algebraMap_eq_smul_one, map_smul, P.smul_one]
@@ -388,8 +388,8 @@ def ofModule (P : DGModule R A.carrier A.grading (algebra A hA) X) :
   d := P.d
 
 /-- All DG laws are preserved by the conversion back to the native model. -/
-theorem ofModule_isLawful (P : DGModule R A.carrier A.grading (algebra A hA) X) :
-    (ofModule P).IsLawful where
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.ofModule_isLawful (P : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) X) :
+    (Stacks.DifferentialGraded.NativeCover.Native.ofModule P).IsLawful where
   isInternal := P.isInternal
   grading_smul := P.smul_grade
   d_mem := P.d_grade
@@ -397,26 +397,26 @@ theorem ofModule_isLawful (P : DGModule R A.carrier A.grading (algebra A hA) X) 
   leibniz n m x a hx ha := by
     change P.d (P.smul x a) = P.smul (P.d x) a +
       ((-1 : ℤ) ^ n.natAbs) • P.smul x (A.d a)
-    rw [← sign_smul (R := R)]
+    rw [← Stacks.DifferentialGraded.NativeCover.Native.sign_smul (R := R)]
     exact P.leibniz n x hx a
 
 /-- Conversion preserves shifts, including the differential sign. -/
-theorem ofModule_shift (P : DGModule R A.carrier A.grading (algebra A hA) X) (k : ℤ) :
-    ofModule (P.shift k) = (ofModule P).shift k := by
-  unfold ofModule DGModule.shift Stacks.DifferentialGraded.DGModule.shift
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.ofModule_shift (P : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) X) (k : ℤ) :
+    Stacks.DifferentialGraded.NativeCover.Native.ofModule (P.shift k) = (Stacks.DifferentialGraded.NativeCover.Native.ofModule P).shift k := by
+  unfold Stacks.DifferentialGraded.NativeCover.Native.ofModule Stacks.DifferentialGraded.NativeCover.DGModule.shift Stacks.DifferentialGraded.DGModule.shift
   congr 1
   ext x
-  exact sign_smul k (P.d x)
+  exact Stacks.DifferentialGraded.NativeCover.Native.sign_smul k (P.d x)
 
 variable {Y : Type w'} [AddCommGroup Y] [Module R Y]
-variable {P : DGModule R A.carrier A.grading (algebra A hA) X}
-variable {Q : DGModule R A.carrier A.grading (algebra A hA) Y}
+variable {P : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) X}
+variable {Q : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) Y}
 
 /-- Convert a graded right-linear map to a native graded homomorphism. -/
-def ofGradedMap (f : X →ₗ[R] Y)
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.ofGradedMap (f : X →ₗ[R] Y)
     (hf : ∀ x a, f (P.smul x a) = Q.smul (f x) a)
     (hg : ∀ n x, x ∈ P.grading n → f x ∈ Q.grading n) :
-    Stacks.DifferentialGraded.DGModule.GradedHom (ofModule P) (ofModule Q) where
+    Stacks.DifferentialGraded.DGModule.GradedHom (Stacks.DifferentialGraded.NativeCover.Native.ofModule P) (Stacks.DifferentialGraded.NativeCover.Native.ofModule Q) where
   toFun := {
     toFun := f
     map_add' := f.map_add
@@ -424,21 +424,21 @@ def ofGradedMap (f : X →ₗ[R] Y)
   map_grading := hg
 
 /-- Convert a DG homomorphism, preserving its underlying function exactly. -/
-def ofHom (f : DGModule.Hom P Q) :
-    Stacks.DifferentialGraded.DGModule.Hom (ofModule P) (ofModule Q) where
-  toGradedHom := ofGradedMap f.toFun f.map_smul' f.map_grade
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.ofHom (f : Stacks.DifferentialGraded.NativeCover.DGModule.Hom P Q) :
+    Stacks.DifferentialGraded.DGModule.Hom (Stacks.DifferentialGraded.NativeCover.Native.ofModule P) (Stacks.DifferentialGraded.NativeCover.Native.ofModule Q) where
+  toGradedHom := Stacks.DifferentialGraded.NativeCover.Native.ofGradedMap f.toFun f.map_smul' f.map_grade
   commute_d := f.map_d
 
 /-- Conversion back after converting a lawful native module changes no data. -/
-theorem ofModule_module (M : Stacks.DifferentialGraded.DGModule.{u, w, v} A)
-    (hA : A.IsLawful) (hM : M.IsLawful) : ofModule (module M hA hM) = M := by
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.ofModule_module (M : Stacks.DifferentialGraded.DGModule.{u, w, v} A)
+    (hA : A.IsLawful) (hM : M.IsLawful) : Stacks.DifferentialGraded.NativeCover.Native.ofModule (Stacks.DifferentialGraded.NativeCover.Native.«module» M hA hM) = M := by
   cases M
   rfl
 
 /-- A homomorphism into `module M`, as a homomorphism of modules of `Stacks.DifferentialGraded`
 into `M`. -/
-def toHom (M : Stacks.DifferentialGraded.DGModule.{u, w', v} A) (hM : M.IsLawful)
-    (f : DGModule.Hom P (module M hA hM)) : Stacks.DifferentialGraded.DGModule.Hom (ofModule P) M
+def _root_.Stacks.DifferentialGraded.NativeCover.Native.toHom (M : Stacks.DifferentialGraded.DGModule.{u, w', v} A) (hM : M.IsLawful)
+    (f : Stacks.DifferentialGraded.NativeCover.DGModule.Hom P (Stacks.DifferentialGraded.NativeCover.Native.«module» M hA hM)) : Stacks.DifferentialGraded.DGModule.Hom (Stacks.DifferentialGraded.NativeCover.Native.ofModule P) M
       where
   toFun := {
     toFun := f.toFun
@@ -448,9 +448,9 @@ def toHom (M : Stacks.DifferentialGraded.DGModule.{u, w', v} A) (hM : M.IsLawful
   commute_d := f.map_d
 
 /-- Conversion preserves the entire graded splitting, hence native admissibility. -/
-theorem ofAdmissibleSES {Z : Type t} [AddCommGroup Z] [Module R Z]
-    {T : DGModule R A.carrier A.grading (algebra A hA) Z}
-    (s : AdmissibleSES P Q T) : Stacks.DifferentialGraded.DGModule.AdmissibleSES (ofHom s.i) (ofHom
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.ofAdmissibleSES {Z : Type t} [AddCommGroup Z] [Module R Z]
+    {T : Stacks.DifferentialGraded.NativeCover.DGModule R A.carrier A.grading (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) Z}
+    (s : Stacks.DifferentialGraded.NativeCover.AdmissibleSES P Q T) : Stacks.DifferentialGraded.DGModule.AdmissibleSES (Stacks.DifferentialGraded.NativeCover.Native.ofHom s.i) (Stacks.DifferentialGraded.NativeCover.Native.ofHom
       s.p) where
   injective := s.i_inj
   surjective := s.p_surj
@@ -458,7 +458,7 @@ theorem ofAdmissibleSES {Z : Type t} [AddCommGroup Z] [Module R Z]
     ext y
     exact SetLike.ext_iff.mp s.exact y
   admissibleMono := by
-    refine ⟨s.i_inj, ofGradedMap ((LinearMap.fst R X Z).comp s.splitEquiv.toLinearMap)
+    refine ⟨s.i_inj, Stacks.DifferentialGraded.NativeCover.Native.ofGradedMap ((LinearMap.fst R X Z).comp s.splitEquiv.toLinearMap)
       ?_ ?_, ?_⟩
     · intro y a
       exact congrArg Prod.fst (s.splitEquiv_smul y a)
@@ -467,7 +467,7 @@ theorem ofAdmissibleSES {Z : Type t} [AddCommGroup Z] [Module R Z]
     · intro x
       exact congrArg Prod.fst (s.splitEquiv_i x)
   admissibleEpi := by
-    refine ⟨s.p_surj, ofGradedMap (s.splitEquiv.symm.toLinearMap.comp (LinearMap.inr R X Z))
+    refine ⟨s.p_surj, Stacks.DifferentialGraded.NativeCover.Native.ofGradedMap (s.splitEquiv.symm.toLinearMap.comp (LinearMap.inr R X Z))
       ?_ ?_, ?_⟩
     · intro z a
       change s.splitEquiv.symm (0, T.smul z a) = Q.smul (s.splitEquiv.symm (0, z)) a
@@ -481,7 +481,7 @@ theorem ofAdmissibleSES {Z : Type t} [AddCommGroup Z] [Module R Z]
       rw [← s.splitEquiv_p, s.splitEquiv.apply_symm_apply]
 
 /-- A graded surjection is surjective separately in every degree. -/
-theorem surjective_degreewise (f : DGModule.Hom P Q) (hf : f.Surjective)
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.surjective_degreewise (f : Stacks.DifferentialGraded.NativeCover.DGModule.Hom P Q) (hf : f.Surjective)
     (n : ℤ) (y : Y) (hy : y ∈ Q.grading n) :
     ∃ x : X, x ∈ P.grading n ∧ f.toFun x = y := by
   classical
@@ -506,7 +506,7 @@ theorem surjective_degreewise (f : DGModule.Hom P Q) (hf : f.Surjective)
   rw [component, hx, DirectSum.decompose_of_mem_same Q.grading hy]
 
 /-- The native direct-sum differential acts componentwise. -/
-theorem directSum_d_apply {ι : Type t} [DecidableEq ι]
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.directSum_d_apply {ι : Type t} [DecidableEq ι]
     (N : ι → Stacks.DifferentialGraded.DGModule.{u, w, v} A)
     (x : DirectSum ι (fun i => (N i).carrier)) (j : ι) :
     (Stacks.DifferentialGraded.DGModule.directSumD N x) j = (N j).d (x j) := by
@@ -526,9 +526,9 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A direct sum of shifts in the construction is a direct sum of the `shiftFree` modules of
 `Stacks.DifferentialGraded`. Cell indices are lifted only to the maximum of the algebra and cell
 universes; the scalar ring never contributes to that bound. -/
-theorem ofIsDirectSumOfShifts (h : IsDirectSumOfShifts.{u, v, w, t} P) :
+theorem _root_.Stacks.DifferentialGraded.NativeCover.Native.ofIsDirectSumOfShifts (h : Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, v, w, t} P) :
     ∃ (ι : Type (max v t)) (dec : DecidableEq ι) (k : ι → ℤ),
-      Nonempty (Stacks.DifferentialGraded.DGModule.Iso (ofModule P)
+      Nonempty (Stacks.DifferentialGraded.DGModule.Iso (Stacks.DifferentialGraded.NativeCover.Native.ofModule P)
         (@Stacks.DifferentialGraded.DGModule.directSum _ _ _ ι dec
           (fun i => Stacks.DifferentialGraded.DGModule.shiftFree A (k i)))) := by
   classical
@@ -545,13 +545,13 @@ theorem ofIsDirectSumOfShifts (h : IsDirectSumOfShifts.{u, v, w, t} P) :
   let N := Stacks.DifferentialGraded.DGModule.directSum
     (fun i : ULift.{v} ι => Stacks.DifferentialGraded.DGModule.shiftFree A (k i.down))
   have E_apply (x : X) (i : ULift.{v} ι) : E x i = e (f.toFun x) i.down := rfl
-  have E_smul (a : A.carrierᵐᵒᵖ) (x : (ofModule P).carrier) :
+  have E_smul (a : A.carrierᵐᵒᵖ) (x : (Stacks.DifferentialGraded.NativeCover.Native.ofModule P).carrier) :
       E (a • x) = a • (E x : N.carrier) := by
     ext i
     change e (f.toFun (P.smul x a.unop)) i.down = _
     rw [f.map_smul', heact]
     rfl
-  let Eop : (ofModule P).carrier ≃ₗ[A.carrierᵐᵒᵖ] N.carrier := {
+  let Eop : (Stacks.DifferentialGraded.NativeCover.Native.ofModule P).carrier ≃ₗ[A.carrierᵐᵒᵖ] N.carrier := {
     E.toAddEquiv with map_smul' := E_smul }
   refine ⟨ULift.{v} ι, inferInstance, fun i => k i.down, ⟨{
     toFun := Eop.toLinearMap
@@ -568,10 +568,10 @@ theorem ofIsDirectSumOfShifts (h : IsDirectSumOfShifts.{u, v, w, t} P) :
     change E (P.d x) i =
       (Stacks.DifferentialGraded.DGModule.directSumD
         (fun i : ULift.{v} ι => Stacks.DifferentialGraded.DGModule.shiftFree A (k i.down)) (E x)) i
-    rw [directSum_d_apply]
+    rw [Stacks.DifferentialGraded.NativeCover.Native.directSum_d_apply]
     change e (f.toFun (P.d x)) i.down =
       ((-1 : ℤ) ^ (k i.down).natAbs) • A.d (E x i)
-    rw [f.map_d, hed, sign_smul]
+    rw [f.map_d, hed, Stacks.DifferentialGraded.NativeCover.Native.sign_smul]
     rfl
 
 end Native
@@ -582,7 +582,7 @@ admissible sequence has both ends isomorphic to native direct sums of shifts.
 
 The scalar ring, algebra, and target module have independent universes `u`, `v`, `w`.
 All new carriers and cell indices lie in `Type (max v w)`. -/
-theorem exists_native_cover {R : Type u} [CommRing R]
+theorem _root_.Stacks.DifferentialGraded.NativeCover.exists_native_cover {R : Type u} [CommRing R]
     (A : Stacks.DifferentialGraded.DGAlgebra.{u, v} R) (hA : A.IsLawful)
     (M : Stacks.DifferentialGraded.DGModule.{u, w, v} A) (hM : M.IsLawful) :
     ∃ (P : Stacks.DifferentialGraded.DGModule.{u, max v w, v} A) (_ : P.IsLawful)
@@ -605,17 +605,17 @@ theorem exists_native_cover {R : Type u} [CommRing R]
           (fun j => Stacks.DifferentialGraded.DGModule.shiftFree A (k'' j)))),
         Stacks.DifferentialGraded.DGModule.AdmissibleSES i p := by
   obtain ⟨P, _, _, PP, f, hf, hc, P', _, _, PP', P'', _, _, PP'', hP', hP'', ⟨s⟩⟩ :=
-    cover_combine (Native.algebra A hA) (Native.module M hA hM)
-      (exists_surjective_cover (Native.algebra A hA) (Native.module M hA hM))
-      (exists_cocycle_cover (Native.algebra A hA) (Native.module M hA hM))
-  obtain ⟨ι', dec', k', ⟨e'⟩⟩ := Native.ofIsDirectSumOfShifts hP'
-  obtain ⟨ι'', dec'', k'', ⟨e''⟩⟩ := Native.ofIsDirectSumOfShifts hP''
-  refine ⟨Native.ofModule PP, Native.ofModule_isLawful PP, Native.toHom M hM f,
-    hf, ?_, ?_, Native.ofModule PP', Native.ofModule PP'',
-    Native.ofModule_isLawful PP', Native.ofModule_isLawful PP'', Native.ofHom s.i,
-    Native.ofHom s.p, ι', ι'', dec', dec'', k', k'', e', e'', Native.ofAdmissibleSES s⟩
+    Stacks.DifferentialGraded.NativeCover.cover_combine (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) (Stacks.DifferentialGraded.NativeCover.Native.«module» M hA hM)
+      (Stacks.DifferentialGraded.NativeCover.exists_surjective_cover (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) (Stacks.DifferentialGraded.NativeCover.Native.«module» M hA hM))
+      (Stacks.DifferentialGraded.NativeCover.exists_cocycle_cover (Stacks.DifferentialGraded.NativeCover.Native.algebra A hA) (Stacks.DifferentialGraded.NativeCover.Native.«module» M hA hM))
+  obtain ⟨ι', dec', k', ⟨e'⟩⟩ := Stacks.DifferentialGraded.NativeCover.Native.ofIsDirectSumOfShifts hP'
+  obtain ⟨ι'', dec'', k'', ⟨e''⟩⟩ := Stacks.DifferentialGraded.NativeCover.Native.ofIsDirectSumOfShifts hP''
+  refine ⟨Stacks.DifferentialGraded.NativeCover.Native.ofModule PP, Stacks.DifferentialGraded.NativeCover.Native.ofModule_isLawful PP, Stacks.DifferentialGraded.NativeCover.Native.toHom M hM f,
+    hf, ?_, ?_, Stacks.DifferentialGraded.NativeCover.Native.ofModule PP', Stacks.DifferentialGraded.NativeCover.Native.ofModule PP'',
+    Stacks.DifferentialGraded.NativeCover.Native.ofModule_isLawful PP', Stacks.DifferentialGraded.NativeCover.Native.ofModule_isLawful PP'', Stacks.DifferentialGraded.NativeCover.Native.ofHom s.i,
+    Stacks.DifferentialGraded.NativeCover.Native.ofHom s.p, ι', ι'', dec', dec'', k', k'', e', e'', Stacks.DifferentialGraded.NativeCover.Native.ofAdmissibleSES s⟩
   · intro n y hy
-    exact Native.surjective_degreewise f hf n y hy
+    exact Stacks.DifferentialGraded.NativeCover.Native.surjective_degreewise f hf n y hy
   · intro n y hy hd
     obtain ⟨x, ⟨hxd, hxg⟩, hfx⟩ := hc n y ⟨hd, hy⟩
     exact ⟨x, hxg, hxd, hfx⟩
@@ -635,30 +635,30 @@ homomorphism `φ : P → M` of differential graded `A`-modules such that:
 
 All objects live in a common universe `Type u`. -/
 @[stacks 09KN]
-theorem exists_dgModule_surjective_cover
+theorem _root_.Stacks.DifferentialGraded.NativeCover.exists_dgModule_surjective_cover
     {R : Type u} {A : Type u} [CommRing R] [Ring A] [Algebra R A]
-    {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] (dA : DGAlgebra R A 𝒜)
-    {M : Type u} [AddCommGroup M] [Module R M] (PM : DGModule R A 𝒜 dA M) :
+    {𝒜 : ℤ → Submodule R A} [GradedAlgebra 𝒜] (dA : Stacks.DifferentialGraded.NativeCover.DGAlgebra R A 𝒜)
+    {M : Type u} [AddCommGroup M] [Module R M] (PM : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA M) :
     ∃ (P : Type u) (_ : AddCommGroup P) (_ : Module R P)
-      (PP : DGModule R A 𝒜 dA P) (φ : DGModule.Hom PP PM),
+      (PP : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P) (φ : Stacks.DifferentialGraded.NativeCover.DGModule.Hom PP PM),
       -- (1) φ is surjective
       φ.Surjective ∧
       -- (2) the induced map on cocycles is graded surjective
       φ.GradedSurjectiveOnCocycles ∧
       -- (3) P sits in an admissible SES with both ends direct sums of shifts of A
       (∃ (P' : Type u) (_ : AddCommGroup P') (_ : Module R P')
-        (PP' : DGModule R A 𝒜 dA P')
+        (PP' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P')
         (P'' : Type u) (_ : AddCommGroup P'') (_ : Module R P'')
-        (PP'' : DGModule R A 𝒜 dA P''),
+        (PP'' : Stacks.DifferentialGraded.NativeCover.DGModule R A 𝒜 dA P''),
         -- the shift index types live in `Type u` as well, which is what the
         -- single-universe reading of Tag 09KN asserts
-        IsDirectSumOfShifts.{u, u, u, u} PP' ∧ IsDirectSumOfShifts.{u, u, u, u} PP'' ∧
-        Nonempty (AdmissibleSES PP' PP PP'')) := by
+        Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, u, u, u} PP' ∧ Stacks.DifferentialGraded.NativeCover.IsDirectSumOfShifts.{u, u, u, u} PP'' ∧
+        Nonempty (Stacks.DifferentialGraded.NativeCover.AdmissibleSES PP' PP PP'')) := by
   -- Assemble the surjective cover (properties (1), (3)) and the cocycle cover
   -- (property (2)) via `cover_combine`.
-  exact cover_combine dA PM
-    (exists_surjective_cover dA PM)
-    (exists_cocycle_cover dA PM)
+  exact Stacks.DifferentialGraded.NativeCover.cover_combine dA PM
+    (Stacks.DifferentialGraded.NativeCover.exists_surjective_cover dA PM)
+    (Stacks.DifferentialGraded.NativeCover.exists_cocycle_cover dA PM)
 
 end DifferentialGraded.NativeCover
 

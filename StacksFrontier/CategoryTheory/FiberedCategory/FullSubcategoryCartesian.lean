@@ -25,13 +25,15 @@ given by.
   `P.FullSubcategory` is strongly `P.ι`-cartesian over its image.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (P : CategoryTheory.ObjectProperty C)
 
 /-- Every morphism `f` of a full subcategory is strongly cartesian for the inclusion
 `P.ι` over its own image `P.ι.map f`.
@@ -43,16 +45,17 @@ public instance instIsStronglyCartesianIotaMap {x y : P.FullSubcategory} (f : x 
     P.ι.IsStronglyCartesian (P.ι.map f) f where
   universal_property' {a'} g f' hf' := by
     have hg : P.ι.IsHomLift g (P.ι.preimage g) :=
-      IsHomLift.of_fac' (p := P.ι) g _ rfl rfl (by simpa using P.ι.map_preimage g)
+      CategoryTheory.IsHomLift.of_fac' (p := P.ι) g _ rfl rfl (by simpa using P.ι.map_preimage g)
     refine ⟨P.ι.preimage g, ⟨hg, ?_⟩, ?_⟩
     · refine P.ι.map_injective ?_
       rw [P.ι.map_comp, P.ι.map_preimage]
-      exact IsHomLift.eq_of_isHomLift (p := P.ι) (g ≫ P.ι.map f) f'
+      exact CategoryTheory.IsHomLift.eq_of_isHomLift (p := P.ι) (g ≫ P.ι.map f) f'
     · rintro χ ⟨hχ, hχ2⟩
       refine P.ι.map_injective ?_
       rw [P.ι.map_preimage]
-      exact (IsHomLift.eq_of_isHomLift (p := P.ι) g χ).symm
+      exact (CategoryTheory.IsHomLift.eq_of_isHomLift (p := P.ι) g χ).symm
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

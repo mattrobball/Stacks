@@ -80,15 +80,17 @@ unfolding the latter to meet it buys nothing.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`a_{S,*}(𝓕^a)` is quasi-coherent on the small étale site of `S`**, for `𝓕` a quasi-coherent
 `𝒪_S`-module.  The direct image along `a_S` of the associated module of the big fppf site *is*
@@ -98,8 +100,8 @@ the associated module of the small étale site, by [Stacks, Tag 0DEW] clause (6)
 on the site by [Stacks, Tag 03DV] (2) at `τ = étale`. -/
 public theorem isQuasicoherentOnSite_smallEtaleToBasePushforward_baseAssociatedSheaf
     (F : S.Modules) [F.IsQuasicoherent] :
-    ((smallEtaleToBasePushforward B S hS .fppf).obj
-        (baseAssociatedSheaf B S hS F .fppf)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj
+        (baseAssociatedSheaf B S hS F .fppf))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((smallEtaleAssociatedModuleIsoSheaf B S hS F).trans
       (eqToIso (pushforward_smallEtaleAssociatedSheaf B S hS F).symm))
@@ -137,7 +139,7 @@ public def smallEtaleToBaseUnitTargetIso :
 module quasi-coherent on that site. -/
 private theorem isIso_associatedModule_counit_app
     (G : SheafOfModules.{u} (SmallEtale.structureSheaf B.toBigEtaleSite S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((SmallEtale.associatedModuleAdjunction B.toBigEtaleSite S hS).counit.app G) :=
   SmallEtale.isIso_counit B.toBigEtaleSite S hS G hG
     (SmallEtale.isQuasicoherent_restrictModule B.toBigEtaleSite S hS G hG)
@@ -188,13 +190,13 @@ exhibits the map as a composite of three isomorphisms. -/
 public theorem isIso_smallEtaleToBaseUnit_app_associatedModule :
     IsIso ((smallEtaleToBaseModuleAdjunction B S hS .fppf).unit.app
       ((SmallEtale.associatedModule B.toBigEtaleSite S hS).obj F)) := by
-  have hsrc : ((SmallEtale.associatedModule B.toBigEtaleSite S hS).obj F
-      ).IsQuasicoherentOnSite :=
+  have hsrc : (SheafOfModules.IsQuasicoherentOnSite ((SmallEtale.associatedModule B.toBigEtaleSite S hS).obj F
+      )) :=
     SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B.toBigEtaleSite S hS F
       inferInstance
-  have htgt : ((smallEtaleToBasePushforward B S hS .fppf).obj
+  have htgt : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj
       ((smallEtaleToBaseModulePullback B S hS .fppf).obj
-        ((SmallEtale.associatedModule B.toBigEtaleSite S hS).obj F))).IsQuasicoherentOnSite :=
+        ((SmallEtale.associatedModule B.toBigEtaleSite S hS).obj F)))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (smallEtaleToBaseUnitTargetIso B S hS F).symm hsrc
   have hR := isIso_restrictModule_map_smallEtaleToBaseUnit_app_associatedModule B S hS F
@@ -233,7 +235,7 @@ which needs no hypothesis — and the unit is an isomorphism there by
 natural, its invertibility transports along that isomorphism. -/
 public theorem isIso_smallEtaleToBaseUnit_app
     (G : SheafOfModules.{u} (SmallEtale.structureSheaf B.toBigEtaleSite S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((smallEtaleToBaseModuleAdjunction B S hS .fppf).unit.app G) := by
   have hc := isIso_associatedModule_counit_app B S hS G hG
   have := SmallEtale.isQuasicoherent_restrictModule B.toBigEtaleSite S hS G hG
@@ -254,3 +256,4 @@ public theorem isIso_smallEtaleToBaseUnit_app
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

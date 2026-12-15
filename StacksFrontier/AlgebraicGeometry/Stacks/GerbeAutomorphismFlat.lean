@@ -89,11 +89,13 @@ map of isomorphism presheaves it induces
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -101,9 +103,9 @@ attribute [local instance] Space.isFlat_isLocalAtTarget_fppf
   Space.isFlat_isStableUnderBaseChange
   Space.isLocallyOfFinitePresentation_isStableUnderBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-open TwoFibreProductOver.DiagonalFibre in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre in
 /-- **A relative property of the inertia projection holds for the isomorphism sheaves.** Let `P`
 be a property of morphisms of algebraic spaces over `S` such that the inertia projection
 `I_𝒳 ⟶ 𝒳` of an algebraic stack has the relative property `P` of Stacks 03YK. Then for every
@@ -128,44 +130,44 @@ theorem prop_of_relativeProperty_inertiaProjection
       ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)) := by
   have hp := 𝒳.val.isFiberedInGroupoids
   let : 𝒳.val.val.p.IsFibered := hp.isFibered
-  let y := Over.iteratedSliceBackward T ⋙ 𝒳.val.val.p.pullbackSliceFunctor ξ
+  let y := Over.iteratedSliceBackward T ⋙ (CategoryTheory.Functor.pullbackSliceFunctor 𝒳.val.val.p ξ)
   have hy : y ⋙ 𝒳.val.val.p = Over.map T.hom :=
-    Functor.backward_pullbackSliceFunctor_comp 𝒳.val.val.p T ξ
+    CategoryTheory.Functor.backward_pullbackSliceFunctor_comp 𝒳.val.val.p T ξ
   refine hP T y hy F hF ?_
   have hG : 𝒳.val.val.p ⋙ 𝟭 (BigFppfOver B S hS) = 𝒳.val.val.p := Functor.comp_id _
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (Stack.diagonal.{u, u, u + 1} B S hS 𝒳.val) (Stack.diagonal.{u, u, u + 1} B S hS 𝒳.val)
   let aFun : (Stack.inertia B S hS 𝒳.val).val ⥤ᵇ Q.pt.val :=
-    ⟨TwoFibreProductOver.ofRelativeInertia hG,
-      TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
+    ⟨CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG,
+      CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
   have : Functor.IsEquivalence aFun.toFunctor :=
-    (CategoryTheory.Equivalence.mk (TwoFibreProductOver.ofRelativeInertia hG)
-      (TwoFibreProductOver.toRelativeInertia hG)
-      (eqToIso (TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
-      (TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk (CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG)
+      (CategoryTheory.TwoFibreProductOver.toRelativeInertia hG)
+      (eqToIso (CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
+      (CategoryTheory.TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
   have : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
   obtain ⟨E₁⟩ := Stack.nonempty_equivalenceOver_fst_of_equivalences B S hS
     (Stack.inertiaProjectionAlgebraicStacks.{u, w} B S hS 𝒳).hom.hom Q.fst.hom aFun
     (BasedFunctor.id 𝒳.val.val) (Iso.refl _) T y hy
   obtain ⟨E₂⟩ := Stack.nonempty_baseChangeEquivalenceOver.{u, u, u + 1} B S hS 𝒳.val
-    (CatFiberedInGroupoids.product 𝒳.val 𝒳.val) 𝒳.val
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val) 𝒳.val
     (Stack.diagonal.{u, u, u + 1} B S hS 𝒳.val) (Stack.diagonal.{u, u, u + 1} B S hS 𝒳.val) Q
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
     T (y ⋙ (BasedFunctor.id 𝒳.val.val).toFunctor) hy
   have hY : ((y ⋙ (BasedFunctor.id 𝒳.val.val).toFunctor) ⋙
       (Stack.diagonal.{u, u, u + 1} B S hS 𝒳.val).hom.toFunctor) ⋙ ProdP 𝒳.val.val.p =
         Over.map T.hom := hy
   obtain ⟨E₃⟩ := (nonempty_equivalenceOver_fst_iff hp hY F).2
     ⟨Functor.isoWhiskerRight
-      ((Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.val.p T ξ ξ hp).trans e.symm)
+      ((CategoryTheory.Functor.vertHomPresheafIsoIsomPresheaf 𝒳.val.val.p T ξ ξ hp).trans e.symm)
       uliftFunctor.{u, u}⟩
   exact ⟨E₁.trans (E₂.trans E₃)⟩
 
 /-- The every-étale-chart condition for the relocalization of an algebraic space `F` over `T`
 isomorphic to `Isom_𝒳(ξ, ξ)`, from the relative property of the inertia projection. -/
 private theorem holdsOnEveryEtaleChart_relocalizeToYoneda_of_relativeProperty
-    {Q : MorphismProperty Scheme.{u}} (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hP : RelativeProperty.{u, u, u + 1} B S hS
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) =>
         Space.HoldsOnEveryEtaleChart B S hS Q f.hom)
@@ -174,7 +176,7 @@ private theorem holdsOnEveryEtaleChart_relocalizeToYoneda_of_relativeProperty
     (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B T.left.obj T.left.property F)
     (e : F ≅ Stack.isomSpace B S hS 𝒳.val T ξ ξ) :
-    Space.HoldsOnEveryEtaleChart B S hS Q (OverShriek.relocalizeToYoneda T.hom F) := by
+    Space.HoldsOnEveryEtaleChart B S hS Q (CategoryTheory.OverShriek.relocalizeToYoneda T.hom F) := by
   have _ := Space.holdsOnEveryEtaleChart_respectsIso B S hS Q
   have h := prop_of_relativeProperty_inertiaProjection B S hS _ 𝒳 hP T ξ F hF e
   rwa [Stack.prop_algebraicSpaceMap_iff B S hS
@@ -186,8 +188,8 @@ site over `T` is `yoneda.map` of the structure morphism of `Z`, viewed over `S`,
 comparison `Λ h_Z ≅ h_{j Z}` of `CategoryTheory.OverShriek.relocalizeYonedaIso`. -/
 theorem relocalizeToYoneda_yoneda_eq (T : BigFppfOver B S hS)
     (Z : BigFppfOver B T.left.obj T.left.property) :
-    OverShriek.relocalizeToYoneda T.hom (yoneda.obj Z) =
-      ((OverShriek.relocalizeYonedaIso T.hom).hom.app Z) ≫
+    CategoryTheory.OverShriek.relocalizeToYoneda T.hom (yoneda.obj Z) =
+      ((CategoryTheory.OverShriek.relocalizeYonedaIso T.hom).hom.app Z) ≫
         yoneda.map (Over.homMk Z.hom : (Over.map T.hom).obj Z ⟶ T) := by
   ext W x
   exact Over.OverMorphism.ext (Over.w x.val.2).symm
@@ -198,10 +200,10 @@ every-étale-chart condition of Stacks 03MJ for a property `Q` of morphisms of s
 étale local on the source and the target, then the morphism of schemes underlying the structure
 morphism of `Z` has `Q`. -/
 theorem prop_toScheme_map_of_holdsOnEveryEtaleChart_relocalizeToYoneda
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsEtaleLocalOnSourceAndTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (T : BigFppfOver B S hS) (Z : BigFppfOver B T.left.obj T.left.property)
     (h : Space.HoldsOnEveryEtaleChart B S hS Q
-      (OverShriek.relocalizeToYoneda T.hom (yoneda.obj Z))) :
+      (CategoryTheory.OverShriek.relocalizeToYoneda T.hom (yoneda.obj Z))) :
     Q ((BigFppfOver.toScheme B S hS).map (Over.homMk Z.hom : (Over.map T.hom).obj Z ⟶ T)) := by
   have _ := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B S hS Q
   rw [relocalizeToYoneda_yoneda_eq] at h
@@ -216,7 +218,7 @@ every-étale-chart condition at an étale-local property `Q` of morphisms of sch
 `Isom_𝒳(ξ, ξ)` is represented by an object `Z` of the big fppf site of `T`, then the morphism of
 schemes underlying the structure morphism of `Z` has `Q`. -/
 theorem prop_toScheme_map_of_relativeProperty_inertiaProjection
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsEtaleLocalOnSourceAndTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : IsEtaleLocalOnSourceAndTarget Q)
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hP : RelativeProperty.{u, u, u + 1} B S hS
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) =>
@@ -258,7 +260,7 @@ Stacks 03YK for the every-étale-chart condition at `Q`, then `Isom_𝒳(ξ, ξ)
 condition, as a morphism of algebraic spaces over `T`. The automorphism sheaf is an algebraic space
 because the diagonal of `𝒳` is representable by algebraic spaces (Stacks 045G). -/
 theorem holdsOnEveryEtaleChart_terminal_isomSpace_of_relativeProperty
-    {Q : MorphismProperty Scheme.{u}}
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hP : RelativeProperty.{u, u, u + 1} B S hS
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) =>
@@ -307,7 +309,7 @@ theorem flat_and_locallyOfFinitePresentation_of_isGerbe_of_iso_isomSpace
     (T : BigFppfOver B S hS) (ξ : 𝒲.val.val.p.Fiber T)
     (Z : BigFppfOver B T.left.obj T.left.property)
     (e : yoneda.obj Z ≅ Stack.isomSpace B S hS 𝒲.val T ξ ξ) :
-    Flat (B.inclusion.map Z.hom) ∧ LocallyOfFinitePresentation (B.inclusion.map Z.hom) := by
+    AlgebraicGeometry.Flat (B.inclusion.map Z.hom) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map Z.hom) := by
   obtain ⟨hflat, hlfp⟩ := relativeProperty_isFlat_inertiaProjection_of_isGerbe B S hS 𝒲 h𝒲
   exact ⟨prop_toScheme_map_of_relativeProperty_inertiaProjection B S hS
       isEtaleLocalOnSourceAndTarget_flat 𝒲 hflat T ξ Z e,
@@ -325,7 +327,7 @@ theorem flat_and_locallyOfFinitePresentation_of_isGerbe_of_equiv_isomSpace
     (e : ∀ V, (Stack.isomSpace B S hS 𝒲.val T ξ ξ).obj V ≃ (yoneda.obj Z).obj V)
     (he : ∀ ⦃V₁ V₂⦄ (f : V₁ ⟶ V₂) (z : (Stack.isomSpace B S hS 𝒲.val T ξ ξ).obj V₁),
       e V₂ ((Stack.isomSpace B S hS 𝒲.val T ξ ξ).map f z) = (yoneda.obj Z).map f (e V₁ z)) :
-    Flat (B.inclusion.map Z.hom) ∧ LocallyOfFinitePresentation (B.inclusion.map Z.hom) :=
+    AlgebraicGeometry.Flat (B.inclusion.map Z.hom) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map Z.hom) :=
   flat_and_locallyOfFinitePresentation_of_isGerbe_of_iso_isomSpace B S hS 𝒲 h𝒲 T ξ Z
     (NatIso.ofComponents (fun V => (e V).toIso) (fun f => by ext z; exact he f z)).symm
 
@@ -340,9 +342,9 @@ theorem flat_and_locallyOfFinitePresentation_of_isGerbe
     (T : BigFppfOver B S hS) (ξ : 𝒲.val.val.p.Fiber T)
     {V : BigFppfOver B S hS} (g : V ⟶ T)
     (e : letI : 𝒲.val.val.p.IsFibered := 𝒲.val.isFiberedInGroupoids.isFibered
-      yoneda.obj (Over.mk g) ≅ 𝒲.val.val.p.isomPresheaf ξ ξ) :
-    Flat ((BigFppfOver.toScheme B S hS).map g) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := by
+      yoneda.obj (Over.mk g) ≅ (CategoryTheory.Functor.isomPresheaf 𝒲.val.val.p ξ ξ)) :
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := by
   let : 𝒲.val.val.p.IsFibered := 𝒲.val.isFiberedInGroupoids.isFibered
   exact flat_and_locallyOfFinitePresentation_of_isGerbe_of_iso_isomSpace B S hS 𝒲 h𝒲 T ξ
     ((Over.iteratedSliceForward T).obj (Over.mk g))
@@ -357,11 +359,11 @@ theorem flat_and_locallyOfFinitePresentation_of_isGerbe_of_equiv
     (T : BigFppfOver B S hS) (ξ : 𝒲.val.val.p.Fiber T)
     {V : BigFppfOver B S hS} (g : V ⟶ T) :
     letI : 𝒲.val.val.p.IsFibered := 𝒲.val.isFiberedInGroupoids.isFibered
-    ∀ (e : ∀ W, (yoneda.obj (Over.mk g)).obj W ≃ (𝒲.val.val.p.isomPresheaf ξ ξ).obj W),
+    ∀ (e : ∀ W, (yoneda.obj (Over.mk g)).obj W ≃ ((CategoryTheory.Functor.isomPresheaf 𝒲.val.val.p ξ ξ)).obj W),
       (∀ ⦃W₁ W₂⦄ (f : W₁ ⟶ W₂) (z : (yoneda.obj (Over.mk g)).obj W₁),
-        e W₂ ((yoneda.obj (Over.mk g)).map f z) = (𝒲.val.val.p.isomPresheaf ξ ξ).map f (e W₁ z)) →
-      Flat ((BigFppfOver.toScheme B S hS).map g) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := fun e he =>
+        e W₂ ((yoneda.obj (Over.mk g)).map f z) = ((CategoryTheory.Functor.isomPresheaf 𝒲.val.val.p ξ ξ)).map f (e W₁ z)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := fun e he =>
   flat_and_locallyOfFinitePresentation_of_isGerbe B S hS 𝒲 h𝒲 T ξ g
     (NatIso.ofComponents (fun W => (e W).toIso) (fun f => by ext z; exact he f z))
 
@@ -374,7 +376,7 @@ isomorphism presheaves** (Stacks 042V): the map `Isom_𝒳(x, y) ⟶ Isom_𝒴(F
 local isomorphism and conjugates by the comparison of chosen pullbacks, so it is injective by
 faithfulness and surjective by fullness, every morphism of a fibre being invertible. -/
 theorem isIso_isomPresheafMap_of_full_of_faithful
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F : 𝒳.val ⥤ᵇ 𝒴.val) [F.toFunctor.Full] [F.toFunctor.Faithful]
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     IsIso (Stack.isomPresheafMap B S hS 𝒳 𝒴 F U x y) := by
@@ -384,16 +386,16 @@ theorem isIso_isomPresheafMap_of_full_of_faithful
   have happ : ∀ g, IsIso ((Stack.isomPresheafMap B S hS 𝒳 𝒴 F U x y).app g) := by
     intro g
     rw [isIso_iff_bijective]
-    have hfull : (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Full :=
-      Functor.Fiber.full_mapOfComp hF.comp_eq g.unop.left
-    have hfaith : (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Faithful :=
-      Functor.Fiber.faithful_mapOfComp hF.comp_eq g.unop.left
+    have hfull : (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Full :=
+      CategoryTheory.Functor.Fiber.full_mapOfComp hF.comp_eq g.unop.left
+    have hfaith : (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).Faithful :=
+      CategoryTheory.Functor.Fiber.faithful_mapOfComp hF.comp_eq g.unop.left
     refine ⟨fun m m' hmm => ?_, fun n => ?_⟩
     · have hmm' : (hF.mapPullbackFiberIso x g.unop.hom).hom ≫
-          (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m.val ≫
+          (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m.val ≫
           (hF.mapPullbackFiberIso y g.unop.hom).inv =
         (hF.mapPullbackFiberIso x g.unop.hom).hom ≫
-          (Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m'.val ≫
+          (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq g.unop.left).map m'.val ≫
           (hF.mapPullbackFiberIso y g.unop.hom).inv := congrArg Subtype.val hmm
       exact Subtype.ext (hfaith.map_injective ((cancel_mono _).1 ((cancel_epi _).1 hmm')))
     · obtain ⟨m, hm⟩ := hfull.map_surjective
@@ -419,9 +421,9 @@ theorem flat_and_locallyOfFinitePresentation_of_isGerbe_fullSubcategoryAlgebraic
     (T : BigFppfOver B S hS) (x : 𝒳.val.val.p.Fiber T) (hx : P x.val)
     {V : BigFppfOver B S hS} (g : V ⟶ T)
     (e : letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-      yoneda.obj (Over.mk g) ≅ 𝒳.val.val.p.isomPresheaf x x) :
-    Flat ((BigFppfOver.toScheme B S hS).map g) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := by
+      yoneda.obj (Over.mk g) ≅ (CategoryTheory.Functor.isomPresheaf 𝒳.val.val.p x x)) :
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) := by
   let 𝒲 := Stack.fullSubcategoryAlgebraicStack 𝒳 P hP
   let ξ : 𝒲.val.val.p.Fiber T := ⟨⟨x.val, hx⟩, x.property⟩
   have : (Stack.fullSubcategoryBasedInclusion 𝒳 P).toFunctor.Full := inferInstanceAs P.ι.Full
@@ -438,3 +440,4 @@ end FullSubcategory
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

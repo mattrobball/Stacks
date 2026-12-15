@@ -37,27 +37,29 @@ sheaf map.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The map `p⁻¹ 𝒪_X ⟶ 𝒪_Y` adjoint to the structure map
 `𝒪_X ⟶ p_* 𝒪_Y` of a morphism of locally ringed spaces. -/
 noncomputable def inverseImageStructureMap
-    {X Y : LocallyRingedSpace.{u}} (p : Y ⟶ X) :
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (p : Y ⟶ X) :
     (TopCat.Sheaf.pullback CommRingCat p.base).obj X.𝒪 ⟶ Y.𝒪 :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat p.base).homEquiv X.𝒪 Y.𝒪).symm
     ⟨p.c⟩
 
 /-- The structure map `𝒪_X ⟶ f_* 𝒪_Y` of a morphism `f : Y ⟶ X`, as a map of sheaves. -/
-abbrev asSheafHom {X Y : LocallyRingedSpace.{u}} (f : Y ⟶ X) :
+abbrev asSheafHom {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : Y ⟶ X) :
     X.𝒪 ⟶ (TopCat.Sheaf.pushforward CommRingCat f.base).obj Y.𝒪 :=
   ⟨f.c⟩
 
 /-- The adjoint structure map is adjoint to the structure map. -/
-lemma inverseImageStructureMap_unit {X Y : LocallyRingedSpace.{u}}
+lemma inverseImageStructureMap_unit {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (p : Y ⟶ X) :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat p.base).unit.app X.𝒪 ≫
       (TopCat.Sheaf.pushforward CommRingCat p.base).map (inverseImageStructureMap p) =
@@ -75,7 +77,7 @@ lemma inverseImageStructureMap_unit {X Y : LocallyRingedSpace.{u}}
 /-- Postcomposing the adjoint structure map corresponds, under the adjunction, to postcomposing
 the pushforward of the structure map. -/
 private lemma adjunct_structure_comp
-    {X Y Z : LocallyRingedSpace.{u}} (p : Y ⟶ X)
+    {X Y Z : AlgebraicGeometry.LocallyRingedSpace.{u}} (p : Y ⟶ X)
     (g : Z.toTopCat ⟶ Y.toTopCat)
     (c : Y.𝒪 ⟶ (TopCat.Sheaf.pushforward CommRingCat g).obj Z.𝒪) :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat p.base).homEquiv
@@ -88,7 +90,7 @@ private lemma adjunct_structure_comp
 
 /-- The stalk of the inverse-image sheaf `p⁻¹ 𝒪_X` at `y` is the stalk of `𝒪_X` at `p y`. -/
 noncomputable def pullbackStalkComparison
-    {X Y : LocallyRingedSpace.{u}} (p : Y ⟶ X) (y : Y) :
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (p : Y ⟶ X) (y : Y) :
     (TopCat.Presheaf.stalkFunctor CommRingCat y).obj
         ((TopCat.Sheaf.forget CommRingCat Y.toTopCat).obj
           ((TopCat.Sheaf.pullback CommRingCat p.base).obj X.𝒪)) ≅
@@ -105,7 +107,7 @@ noncomputable def pullbackStalkComparison
 
 /-- Under the stalk comparison, the adjoint structure map induces the stalk map of `p`. -/
 lemma inverseImageStructureMap_stalk_compat
-    {X Y : LocallyRingedSpace.{u}} (p : Y ⟶ X) (y : Y) :
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (p : Y ⟶ X) (y : Y) :
     (pullbackStalkComparison p y).inv ≫
       (TopCat.Presheaf.stalkFunctor CommRingCat y).map
         ((TopCat.Sheaf.forget CommRingCat Y.toTopCat).map
@@ -215,11 +217,11 @@ lemma inverseImageStructureMap_stalk_compat
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun t => t ≫ Y.𝒪.presheaf.germ
             ((TopologicalSpace.Opens.map p.base).obj U) y hMap) (hCompU U)).trans
-          (LocallyRingedSpace.stalkMap_germ p U y hU).symm)))))
+          (AlgebraicGeometry.LocallyRingedSpace.stalkMap_germ p U y hU).symm)))))
 
 /-- If the adjoint structure map of `p` is an isomorphism, then so is every stalk map of `p`. -/
 private lemma structureMap_stalk_isIso
-    {X Y : LocallyRingedSpace.{u}} (p : Y ⟶ X)
+    {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (p : Y ⟶ X)
     [IsIso (inverseImageStructureMap p)] (y : Y) : IsIso (p.stalkMap y) := by
   let compIso := (pullbackStalkComparison p y).symm ≪≫
     (TopCat.Presheaf.stalkFunctor CommRingCat y).mapIso
@@ -239,7 +241,7 @@ forgetting the sheaf map bijects morphisms `Z ⟶ Y` over `X` with continuous
 maps between the underlying spaces over `X`. -/
 @[stacks 096K]
 theorem bijective_forgetToTop_morphism_over
-    {X Y Z : LocallyRingedSpace.{u}}
+    {X Y Z : AlgebraicGeometry.LocallyRingedSpace.{u}}
     (p : Y ⟶ X) (q : Z ⟶ X)
     [IsIso (inverseImageStructureMap p)] :
     Function.Bijective
@@ -278,10 +280,10 @@ theorem bijective_forgetToTop_morphism_over
     have hfc : asSheafHom f = asSheafHom g :=
       (cancel_epi (inverseImageStructureMap p)).1 hsheaf
     apply Subtype.ext
-    apply LocallyRingedSpace.Hom.ext'
+    apply AlgebraicGeometry.LocallyRingedSpace.Hom.ext'
     change (⟨fbase, fc⟩ : Z.toPresheafedSpace ⟶ Y.toPresheafedSpace) =
       (⟨fbase, gc⟩ : Z.toPresheafedSpace ⟶ Y.toPresheafedSpace)
-    apply PresheafedSpace.ext
+    apply AlgebraicGeometry.PresheafedSpace.ext
       (α := (⟨fbase, fc⟩ : Z.toPresheafedSpace ⟶ Y.toPresheafedSpace))
       (β := (⟨fbase, gc⟩ : Z.toPresheafedSpace ⟶ Y.toPresheafedSpace)) rfl
     have hfc' : fc = gc := congrArg (fun k : Y.𝒪 ⟶
@@ -307,7 +309,7 @@ theorem bijective_forgetToTop_morphism_over
     let F : Z.toPresheafedSpace ⟶ Y.toPresheafedSpace := { base := g.val, c := c.hom }
     have hcomp : F ≫ p.toHom = q.toHom := by
       have hw : (F ≫ p.toHom).base = q.base := g.property
-      apply PresheafedSpace.ext _ _ hw
+      apply AlgebraicGeometry.PresheafedSpace.ext _ _ hw
       have hsheaf : asSheafHom p ≫
           (TopCat.Sheaf.pushforward CommRingCat p.base).map c = b := by
         calc
@@ -318,8 +320,8 @@ theorem bijective_forgetToTop_morphism_over
               X.𝒪 ((TopCat.Sheaf.pushforward CommRingCat g.val).obj Z.𝒪) a := by
             simp [c, e]
           _ = b := by simp [a]
-      change (PresheafedSpace.comp F p.toHom).c ≫ _ = q.c
-      rw [PresheafedSpace.comp_c]
+      change (AlgebraicGeometry.PresheafedSpace.comp F p.toHom).c ≫ _ = q.c
+      rw [AlgebraicGeometry.PresheafedSpace.comp_c]
       have hsheaf' : p.c ≫
           (TopCat.Presheaf.pushforward CommRingCat p.base).map F.c = b.hom :=
         congrArg InducedCategory.Hom.hom hsheaf
@@ -335,13 +337,13 @@ theorem bijective_forgetToTop_morphism_over
       rw [hcast]
       exact Category.comp_id q.c
     let f : Z ⟶ Y :=
-      LocallyRingedSpace.Hom.mk { base := g.val, c := c.hom } (by
+      AlgebraicGeometry.LocallyRingedSpace.Hom.mk { base := g.val, c := c.hom } (by
         intro x
         change IsLocalHom (F.stalkMap x).hom
         have hc : IsLocalHom ((F ≫ p.toHom).stalkMap x).hom := by
-          rw [PresheafedSpace.stalkMap.congr_hom (F ≫ p.toHom) q.toHom hcomp x]
+          rw [AlgebraicGeometry.PresheafedSpace.stalkMap.congr_hom (F ≫ p.toHom) q.toHom hcomp x]
           infer_instance
-        rw [PresheafedSpace.stalkMap.comp] at hc
+        rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp] at hc
         change IsLocalHom ((F.stalkMap x).hom.comp
           (p.stalkMap (g.val x)).hom) at hc
         have hpiso : IsIso (p.stalkMap (g.val x)) :=
@@ -357,8 +359,9 @@ theorem bijective_forgetToTop_morphism_over
           rw [RingHom.comp_assoc, hp, RingHom.comp_id]
         exact hcancel ▸ (RingHom.isLocalHom_comp _ _))
     refine ⟨⟨f, ?_⟩, ?_⟩
-    · exact LocallyRingedSpace.Hom.ext' (by simpa [f, F] using hcomp)
+    · exact AlgebraicGeometry.LocallyRingedSpace.Hom.ext' (by simpa [f, F] using hcomp)
     · exact Subtype.ext rfl
   exact ⟨hA, hsurj⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

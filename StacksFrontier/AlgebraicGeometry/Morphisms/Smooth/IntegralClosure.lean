@@ -77,7 +77,7 @@ instances in the statements: `Γ(S, U) → Γ(X, f⁻¹U)` by `f`, `Γ(S, U) →
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TensorProduct
-open Stacks.AffineAlgebraEquivalence AlgebraicGeometry.Scheme.QuasicoherentAlgebra
+open Stacks.AffineAlgebraEquivalence _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 
 universe u
 

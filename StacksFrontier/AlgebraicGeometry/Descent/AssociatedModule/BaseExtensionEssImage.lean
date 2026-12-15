@@ -81,17 +81,19 @@ Stacks 03DV (1), in the other.
 * [Stacks Project, Tag 0GNC](https://stacks.math.columbia.edu/tag/0GNC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06VE (10) on the big site `(Sch/S)_τ`, at every
 `τ ∈ {Zariski, étale, smooth, syntomic, fppf}` and with no hypothesis.**  Given a short exact
@@ -118,7 +120,7 @@ sheaves are identified by baseAssociatedModuleIsoSections, Stacks 070S (1).  The
 sits on isQuasicoherentOnSite_shortExact_X₂_all"]
 public theorem essImage_X₂_of_shortExact_big (τ : SiteKind)
     {C : ShortComplex (SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
     (baseAssociatedModuleQcoh B S hS τ).essImage C.X₂ := by
   have h₁' := baseQuasicoherentIsEssImageAssociatedModule B S hS τ _ h₁
   have h₃' := baseQuasicoherentIsEssImageAssociatedModule B S hS τ _ h₃
@@ -144,7 +146,7 @@ derives it from `hC`, `h₁` and `h₃`, and that is how
 `AlgebraicGeometry.BigFppfOver.exists_isoSections_X₂_of_shortExact_big` discharges it. -/
 public noncomputable def sectionsIso_X₂_of_shortExact_big (τ : SiteKind)
     {C : ShortComplex (SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     [SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((baseRestrictModule B S hS τ).obj C.X₂)] :
     C.X₂ ≅ (PresheafOfModules.sheafification.{u}
@@ -176,7 +178,7 @@ essImage_X₂_of_shortExact_big; the two sheaves are identified by baseAssociate
 Stacks 070S (1)"]
 public theorem exists_isoSections_X₂_of_shortExact_big (τ : SiteKind)
     {C : ShortComplex (SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ))}
-    (hC : C.ShortExact) (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
+    (hC : C.ShortExact) (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
     ∃ F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory,
       Nonempty (C.X₂ ≅ (PresheafOfModules.sheafification.{u}
           (𝟙 (FibredSite.baseRingStructureSheaf B S hS τ).obj)).obj
@@ -194,3 +196,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

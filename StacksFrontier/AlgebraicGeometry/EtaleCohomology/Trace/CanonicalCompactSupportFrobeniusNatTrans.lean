@@ -64,7 +64,7 @@ end Frobenius
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -137,12 +137,12 @@ public theorem isGE_compactSupportFrobeniusFunctor_obj
     rw [← DerivedCategory.Plus.isGE_ι_obj_iff]
     change (DerivedCategory.Q.obj (I.obj (E.obj K)).obj).IsGE a
     infer_instance
-  have h₂ := (etaleModuleDirectImage.{u, r} Λ
-    (pullback.snd Y.hom (specAlgebraMap k kbar))).isGE_rightDerivedFunctorPlus_obj
-      (DerivedCategory.Plus.Q.obj (I.obj (E.obj K))) a
-  exact (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar))).isGE_rightDerivedFunctorPlus_obj
+  have h₂ := (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, r} Λ
+    (pullback.snd Y.hom (specAlgebraMap k kbar)))
+      (DerivedCategory.Plus.Q.obj (I.obj (E.obj K))) a)
+  exact (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
     ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
-      (DerivedCategory.Plus.Q.obj (I.obj (E.obj K)))) a
+      (DerivedCategory.Plus.Q.obj (I.obj (E.obj K)))) a)
 
 end CompactSupport
 

@@ -59,13 +59,15 @@ an ideal `I ⊆ A`. This is the coefficientwise form of the cycle identity
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **Multiplicativity of length along a flat local homomorphism, at a quotient.** Let `φ : A → B`
 be a flat local homomorphism of local rings and let `I ⊆ A` be an ideal. Then
@@ -127,6 +129,7 @@ theorem toNat_length_quotient_mul_toNat_length_quotient_maximalIdeal_map {A B : 
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -386,3 +389,4 @@ theorem cycleCoeffOfClosedSubspace_preimage_eq_finsum_of_etaleLocalRingLength
 end AlgebraicGeometry.Space
 
 end
+end Stacks

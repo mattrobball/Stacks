@@ -19,9 +19,11 @@ isomorphic as an algebra to the Koszul-signed graded tensor product `Λ M ⊗̂ 
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum TensorProduct
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
   {N : Type*} [AddCommGroup N] [Module R N]
@@ -183,6 +185,7 @@ theorem prodAlgEquiv_symm_tmul (x : ExteriorAlgebra R M) (y : ExteriorAlgebra R 
 end ExteriorAlgebra
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
   {N : Type*} [AddCommGroup N] [Module R N]
@@ -510,3 +513,4 @@ theorem prodEquivDirectSum_symm_lof_tmul_coe (n p q : ℕ) (h : p + q = n)
   exact prodDecomposition_symm_lof_tmul n p q h a b
 
 end exteriorPower
+end Stacks

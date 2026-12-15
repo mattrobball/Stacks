@@ -24,16 +24,18 @@ to one of its stages is affine.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-! ### From a descent situation to a limit situation -/
 
@@ -54,3 +56,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

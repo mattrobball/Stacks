@@ -126,10 +126,11 @@ the categories are variables.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ v₂ v₃ w₁ w₂ w₃ u
 
@@ -157,6 +158,7 @@ public theorem isIso_left_of_comp_eq_comp {C : Type w₁} [Category.{v₁} C] {W
   exact isIso_left_of_comp_eq hfg hg inferInstance
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type w₁} [Category.{v₁} C] {D : Type w₂} [Category.{v₂} D]
   {E : Type w₃} [Category.{v₃} E] {LP : C ⥤ D} {RP : D ⥤ C} {LS : D ⥤ E} {RS : E ⥤ D}
@@ -181,7 +183,7 @@ comparison of the two left adjoints is `CategoryTheory.Adjunction.leftAdjointUni
 composed with its image. -/
 public theorem isIso_unit_app_of_isIso_unit_app {L L' : C ⥤ D} {R : D ⥤ C} (adj1 : L ⊣ R)
     (adj2 : L' ⊣ R) (X : C) (h : IsIso (adj2.unit.app X)) : IsIso (adj1.unit.app X) :=
-  isIso_left_of_comp_eq (unit_leftAdjointUniq_hom_app adj1 adj2 X) inferInstance h
+  isIso_left_of_comp_eq (Adjunction.unit_leftAdjointUniq_hom_app adj1 adj2 X) inferInstance h
 
 end Adjunction
 
@@ -191,7 +193,7 @@ namespace AlgebraicGeometry
 
 /-- A restriction map of a module on a scheme between two opens which are equal is an
 isomorphism: a morphism of the poset of opens between equal objects is `eqToHom`. -/
-public theorem Scheme.Modules.isIso_presheaf_map_of_eq {X : Scheme.{u}} (M : X.Modules)
+public theorem Scheme.Modules.isIso_presheaf_map_of_eq {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     {V W : X.Opens} (h : V ≤ W) (hVW : W = V) : IsIso (M.presheaf.map (homOfLE h).op) := by
   rw [Subsingleton.elim (homOfLE h) (eqToHom hVW.symm), eqToHom_op]
   infer_instance
@@ -200,15 +202,15 @@ public theorem Scheme.Modules.isIso_presheaf_map_of_eq {X : Scheme.{u}} (M : X.M
 sections over its own open.**  Pullback along the inclusion of an open `U` is restriction to `U`
 (`AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`), and the unit of the restriction
 adjunction is, over `U`, the restriction map to `U.ι ''ᵁ (U.ι ⁻¹ᵁ U) = U`. -/
-public theorem Scheme.Modules.isIso_unit_app_app_ι {S : Scheme.{u}} (F : S.Modules)
+public theorem Scheme.Modules.isIso_unit_app_app_ι {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     (U : S.Opens) :
-    IsIso (((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F).app U) := by
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F).app U) := by
   rw [← Adjunction.unit_leftAdjointUniq_hom_app
-    (Scheme.Modules.restrictAdjunction U.ι)
-    (Scheme.Modules.pullbackPushforwardAdjunction U.ι) F, Scheme.Modules.Hom.comp_app]
-  have h2 : IsIso (((Scheme.Modules.restrictAdjunction U.ι).unit.app F).app U) := by
-    rw [Scheme.Modules.restrictAdjunction_unit_app_app]
-    exact F.isIso_presheaf_map_of_eq _ (by simp)
+    (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι) F, AlgebraicGeometry.Scheme.Modules.Hom.comp_app]
+  have h2 : IsIso (((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app F).app U) := by
+    rw [AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_app]
+    exact (isIso_presheaf_map_of_eq F _ (by simp))
   exact IsIso.comp_isIso
 
 /-- **Pulling a section of a module back to an open subscheme is bijective.**  For an open `U`
@@ -221,21 +223,21 @@ pullback--pushforward adjunction of `U.ι` over `U`, which is an isomorphism by
 Bijectivity of the underlying functions is composed rather than the isomorphisms themselves,
 because the middle object of the composite has two definitionally equal spellings; see the
 implementation notes. -/
-public theorem isIso_pullbackSectionHom_ι {S : Scheme.{u}} (F : S.Modules) (U : S.Opens) :
+public theorem isIso_pullbackSectionHom_ι {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) (U : S.Opens) :
     IsIso (pullbackSectionHom U.ι F U ⊤ (Scheme.Opens.top_le_ι_preimage le_rfl)) := by
   have h1 := Scheme.Modules.isIso_unit_app_app_ι F U
-  have h4 := Scheme.Modules.isIso_presheaf_map_of_eq ((Scheme.Modules.pullback U.ι).obj F)
+  have h4 := Scheme.Modules.isIso_presheaf_map_of_eq ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)
     (Scheme.Opens.top_le_ι_preimage (V := U) (U := U) le_rfl) (by simp)
   have b1 := ConcreteCategory.bijective_of_isIso
-      (((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F).app U)
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F).app U)
   have b2 := ConcreteCategory.bijective_of_isIso
-      (((Scheme.Modules.pullback U.ι).obj F).presheaf.map
+      (((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).presheaf.map
         (homOfLE (Scheme.Opens.top_le_ι_preimage (V := U) (U := U) le_rfl)).op)
   exact (ConcreteCategory.isIso_iff_bijective _).2 (b2.comp b1)
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf category over `S`, mapped to the schemes over `S`.  Unlike
 `AlgebraicGeometry.BigFppfOver.toScheme` it remembers the structure morphism, which is what the
@@ -260,7 +262,7 @@ public instance preservesPullbacks_toOver :
 compatible-preserving for the fpqc topology: a cospan of the big fppf category is completed by
 its fibre product there, and the lift is a morphism over `S` because the two projections are. -/
 public theorem compatiblePreserving_toOver :
-    CompatiblePreserving.{u} (Scheme.fpqcTopology.{u}.over S) (toOver B S hS) := by
+    CompatiblePreserving.{u} (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (toOver B S hS) := by
   refine Stacks.Sites.compatiblePreserving_of_lift _ _ ?_
   intro Y₁ Y₂ Z g₁ g₂ T f₁ f₂ e
   have h : IsPullback ((toOver B S hS).map (pullback.fst g₁ g₂))
@@ -275,7 +277,7 @@ preserving from the localized fppf topology to the localized fpqc topology.  Thi
 `AlgebraicGeometry.BigFppfOver.coverPreserving_toScheme` read through the identification of
 sieves on an object of the schemes over `S` with sieves on its underlying scheme. -/
 public theorem coverPreserving_toOver :
-    CoverPreserving (topology B S hS) (Scheme.fpqcTopology.{u}.over S) (toOver B S hS) := by
+    CoverPreserving (topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) (toOver B S hS) := by
   refine ⟨fun {X R} hR => ?_⟩
   have key : Sieve.overEquiv ((toOver B S hS).obj X) (R.functorPushforward (toOver B S hS)) =
       R.functorPushforward (toScheme B S hS) :=
@@ -296,7 +298,7 @@ for the structure sheaf. -/
 public theorem isSheaf_sectionsPresheafOfModules (hd : FpqcDescentOfQuasicoherentHoms.{u})
     (F : S.Modules) [F.IsQuasicoherent] :
     Presheaf.IsSheaf (topology B S hS) (sectionsPresheafOfModules B S hS F).presheaf := by
-  have htype : Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
+  have htype : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
       (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (quasiCoherentPresheafIsoPresheafHom F)).mpr
       (isSheaf_presheafHom hd (Scheme.unitModule S) F)
@@ -392,7 +394,7 @@ public theorem isIso_baseUnit_app_of_isSheaf (τ : SiteKind) (F : S.Modules)
       ((PresheafOfModules.sheafificationAdjunction
           (𝟙 (FibredSite.baseRingStructureSheaf B S hS τ).obj)).unit.app
         (sectionsPresheafOfModules B S hS F))) := inferInstance
-  have hkey := Adjunction.unit_comp_map_unit_comp
+  have hkey := CategoryTheory.Adjunction.unit_comp_map_unit_comp
       (PresheafOfModules.pullbackPushforwardAdjunction.{u} (baseStructureMap B S hS τ).hom)
       (PresheafOfModules.sheafificationAdjunction
         (𝟙 (FibredSite.baseRingStructureSheaf B S hS τ).obj))
@@ -414,11 +416,11 @@ public theorem isIso_baseUnit_app_of_isSheaf (τ : SiteKind) (F : S.Modules)
   have h2 : IsIso ((SheafOfModules.forget S.ringCatSheaf).map
       ((SheafOfModules.PullbackConstruction.adjunction.{u}
         (baseStructureMap B S hS τ)).unit.app F)) :=
-    isIso_left_of_comp_eq_comp hkey hc2 hA hB2
+    CategoryTheory.isIso_left_of_comp_eq_comp hkey hc2 hA hB2
   have h3 : IsIso ((SheafOfModules.PullbackConstruction.adjunction.{u}
       (baseStructureMap B S hS τ)).unit.app F) :=
     isIso_of_reflects_iso _ (SheafOfModules.forget S.ringCatSheaf)
-  exact Adjunction.isIso_unit_app_of_isIso_unit_app
+  exact CategoryTheory.Adjunction.isIso_unit_app_of_isIso_unit_app
     (SheafOfModules.pullbackPushforwardAdjunction.{u} (baseStructureMap B S hS τ))
     (SheafOfModules.PullbackConstruction.adjunction.{u} (baseStructureMap B S hS τ)) F h3
 
@@ -485,3 +487,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

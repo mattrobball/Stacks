@@ -33,15 +33,16 @@ sheaf once its underlying presheaf of types is (`Stacks.Sites.isSheaf_structureP
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.BigSmoothOver
 
-variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
 
 /-- **Stacks 03DU, big smooth structure sheaf.**  The presheaf of global functions is a sheaf of
 rings on the big smooth site over `S`: a covering family of that site is smooth and surjective,
@@ -74,3 +75,4 @@ end AlgebraicGeometry.BigSmoothOver
 add_to_stacks 04HS "big smooth structure sheaf" AlgebraicGeometry.BigSmoothOver.structureSheaf
 
 end
+end Stacks

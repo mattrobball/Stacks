@@ -3,7 +3,9 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.CoherentAdicAffineSectionTower
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.HomBijection.AdicSectionsAffineDescent
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -32,14 +34,15 @@ systems. If for every affine étale chart `V` the map `lim_n P_n(V) ⟶ lim_n D_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 section TowerMaps
@@ -129,7 +132,7 @@ section AffineExt
 
 /-- Two morphisms of `𝒪_F`-modules agreeing on the sections over every affine chart are equal. -/
 theorem C1573.modules_hom_ext_of_isAffine {M N : Modules.{u, u} B S hS F hF} {φ ψ : M ⟶ N}
-    (h : ∀ (V : (smallEtaleRingedSite B S hS F hF).C), IsAffine (chartScheme V) →
+    (h : ∀ (V : (smallEtaleRingedSite B S hS F hF).C), AlgebraicGeometry.IsAffine (chartScheme V) →
       ∀ x : M.val.obj (op V), φ.val.app (op V) x = ψ.val.app (op V) x) : φ = ψ := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦ ?_)
   obtain ⟨U⟩ := U
@@ -161,19 +164,19 @@ end AffineExt
 
 section Factor
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
   (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-  (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+  (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
   {G P : CoherentAdicSystems B S hS F hF 𝓘} {D : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
   (c : P.obj ⟶ D) (γ : G.obj ⟶ D)
-  (hc : ∀ V : (smallEtaleRingedSite B S hS F hF).C, IsAffine (chartScheme V) →
+  (hc : ∀ V : (smallEtaleRingedSite B S hS F hF).C, AlgebraicGeometry.IsAffine (chartScheme V) →
     Function.Bijective (adicSectionLimitMap B S hS F hF V c))
 
 include hc in
 /-- The composite `lim_n G_n(V) ⟶ lim_n D_n(V) ≅ lim_n P_n(V) ⟶ P_k(V)` over an affine chart. -/
 def C1573.affineFactorAux {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) :
     adicSectionLimit B S hS F hF V G.obj →ₗ[chartRing B S hS F hF V]
       (P.obj.obj (op k)).val.obj (op V) :=
   (invLimit.proj (adicSectionTower B S hS F hF P.obj V) (adicSectionTransition B S hS F hF P.obj V)
@@ -183,7 +186,7 @@ def C1573.affineFactorAux {V : (smallEtaleRingedSite B S hS F hF).C}
 
 /-- Over an affine chart the ideal of sections of `𝓘` is finitely generated. -/
 theorem C1573.fg_chartSectionIdeal {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (chartSectionIdeal B S hS F hF 𝓘 V).FG :=
   have : IsNoetherianRing (chartRing B S hS F hF V) :=
     isNoetherianRing_chartRing_of_isAffine (hX := hF) Fact.out hV
@@ -193,7 +196,7 @@ include hI in
 /-- The kernel of the projection `lim_n G_n(V) ⟶ G_k(V)` is contained in the kernel of
 `affineFactorAux`. -/
 theorem C1573.ker_proj_le_ker_affineFactorAux {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) :
     LinearMap.ker (invLimit.proj (adicSectionTower B S hS F hF G.obj V)
         (adicSectionTransition B S hS F hF G.obj V) (k + 1)) ≤
       LinearMap.ker (affineFactorAux B S hS F hF 𝓘 c γ hc hV k) := by
@@ -210,7 +213,7 @@ theorem C1573.ker_proj_le_ker_affineFactorAux {V : (smallEtaleRingedSite B S hS 
 /-- The component `G_k(V) ⟶ P_k(V)` over an affine chart `V` of the factorization of `γ`
 through `c`. -/
 def C1573.affineFactor {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) :
     (G.obj.obj (op k)).val.obj (op V) →ₗ[chartRing B S hS F hF V]
       (P.obj.obj (op k)).val.obj (op V) :=
   ((LinearMap.ker (invLimit.proj (adicSectionTower B S hS F hF G.obj V)
@@ -224,7 +227,7 @@ def C1573.affineFactor {V : (smallEtaleRingedSite B S hS F hF).C}
 /-- `affineFactor` applied to the degree-`k` component of a compatible family `x` is
 `affineFactorAux` applied to `x`. -/
 theorem C1573.affineFactor_proj {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) (x : adicSectionLimit B S hS F hF V G.obj) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) (x : adicSectionLimit B S hS F hF V G.obj) :
     affineFactor B S hS F hF 𝓘 hI c γ hc hV k (x.val (k + 1)) =
       affineFactorAux B S hS F hF 𝓘 c γ hc hV k x := by
   have h : ((invLimit.proj (adicSectionTower B S hS F hF G.obj V)
@@ -242,26 +245,26 @@ theorem C1573.affineFactor_proj {V : (smallEtaleRingedSite B S hS F hF).C}
 /-- `affineFactor` applied to the degree-`k` component of `x` is the degree-`k` component of the
 preimage of `γ x` under the bijection induced by `c`. -/
 private theorem affineFactor_proj_eq_limitInv {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) (x : adicSectionLimit B S hS F hF V G.obj) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) (x : adicSectionLimit B S hS F hF V G.obj) :
     affineFactor B S hS F hF 𝓘 hI c γ hc hV k (x.val (k + 1)) =
       ((LinearEquiv.ofBijective (adicSectionLimitMap B S hS F hF V c) (hc V hV)).symm
         (adicSectionLimitMap B S hS F hF V γ x)).val (k + 1) :=
   affineFactor_proj B S hS F hF 𝓘 hI c γ hc hV k x
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 include hI in
 /-- Over an affine chart every section of `G_k` is the degree-`k` component of a compatible
 family of sections. -/
 theorem C1573.exists_adicSectionLimit_lift {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op k)).val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op k)).val.obj (op V)) :
     ∃ x : adicSectionLimit B S hS F hF V G.obj, x.val (k + 1) = y :=
   (adicSectionInverseSystem hI G.property hV).proj_surjective (k + 1) y
 
-omit [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] in
+omit [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] in
 /-- Restriction along a morphism of affine charts commutes with the inverse of the bijection
 `lim_n P_n(V) ⟶ lim_n D_n(V)` induced by `c`. -/
 theorem C1573.adicSectionLimitRes_limitInv {V V' : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (hV' : IsAffine (chartScheme V')) (g : V' ⟶ V)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (hV' : AlgebraicGeometry.IsAffine (chartScheme V')) (g : V' ⟶ V)
     (z : adicSectionLimit B S hS F hF V D) :
     adicSectionLimitRes B S hS F hF V g
         ((LinearEquiv.ofBijective (adicSectionLimitMap B S hS F hF V c) (hc V hV)).symm z) =
@@ -275,7 +278,7 @@ theorem C1573.adicSectionLimitRes_limitInv {V V' : (smallEtaleRingedSite B S hS 
 
 /-- The affine components are natural along morphisms of affine charts. -/
 theorem C1573.affineFactor_res {V V' : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (hV' : IsAffine (chartScheme V')) (g : V' ⟶ V) (k : ℕ)
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (hV' : AlgebraicGeometry.IsAffine (chartScheme V')) (g : V' ⟶ V) (k : ℕ)
     (y : (G.obj.obj (op k)).val.obj (op V)) :
     (P.obj.obj (op k)).val.map g.op (affineFactor B S hS F hF 𝓘 hI c γ hc hV k y) =
       affineFactor B S hS F hF 𝓘 hI c γ hc hV' k ((G.obj.obj (op k)).val.map g.op y) := by
@@ -288,7 +291,7 @@ theorem C1573.affineFactor_res {V V' : (smallEtaleRingedSite B S hS F hF).C}
 
 /-- The affine components are compatible with the transition maps. -/
 theorem C1573.affineFactor_transition {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op (k + 1))).val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op (k + 1))).val.obj (op V)) :
     (P.obj.map (homOfLE (Nat.le_add_right k 1)).op).val.app (op V)
         (affineFactor B S hS F hF 𝓘 hI c γ hc hV (k + 1) y) =
       affineFactor B S hS F hF 𝓘 hI c γ hc hV k
@@ -302,7 +305,7 @@ theorem C1573.affineFactor_transition {V : (smallEtaleRingedSite B S hS F hF).C}
 
 /-- The affine components factor `γ` through `c`. -/
 theorem C1573.affineFactor_comp {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op k)).val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) (y : (G.obj.obj (op k)).val.obj (op V)) :
     (c.app (op k)).val.app (op V) (affineFactor B S hS F hF 𝓘 hI c γ hc hV k y) =
       (γ.app (op k)).val.app (op V) y := by
   obtain ⟨x, rfl⟩ := exists_adicSectionLimit_lift B S hS F hF 𝓘 hI hV k y
@@ -315,8 +318,8 @@ the restrictions of `y` agree on an affine chart `W` mapping to both compatibly.
 theorem C1573.gluedFactor_compat (k : ℕ) (U : (smallEtaleRingedSite B S hS F hF).C)
     (y : (G.obj.obj (op k)).val.obj (op U))
     (V₁ V₂ : (smallEtaleRingedSite B S hS F hF).C) (g₁ : V₁ ⟶ U) (g₂ : V₂ ⟶ U)
-    (h₁ : IsAffine (chartScheme V₁)) (h₂ : IsAffine (chartScheme V₂))
-    (W : (smallEtaleRingedSite B S hS F hF).C) (hW : IsAffine (chartScheme W)) (a₁ : W ⟶ V₁)
+    (h₁ : AlgebraicGeometry.IsAffine (chartScheme V₁)) (h₂ : AlgebraicGeometry.IsAffine (chartScheme V₂))
+    (W : (smallEtaleRingedSite B S hS F hF).C) (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (a₁ : W ⟶ V₁)
     (a₂ : W ⟶ V₂) (hcomm : a₁ ≫ g₁ = a₂ ≫ g₂) :
     (P.obj.obj (op k)).val.map a₁.op
         (affineFactor B S hS F hF 𝓘 hI c γ hc h₁ k ((G.obj.obj (op k)).val.map g₁.op y)) =
@@ -334,10 +337,10 @@ restriction to every affine chart `V ⟶ U` is the affine component of the restr
 theorem C1573.exists_gluedFactor (k : ℕ) (U : (smallEtaleRingedSite B S hS F hF).C)
     (y : (G.obj.obj (op k)).val.obj (op U)) :
     ∃ z : (P.obj.obj (op k)).val.obj (op U), ∀ (V : (smallEtaleRingedSite B S hS F hF).C)
-      (g : V ⟶ U) (hV : IsAffine (chartScheme V)), (P.obj.obj (op k)).val.map g.op z =
+      (g : V ⟶ U) (hV : AlgebraicGeometry.IsAffine (chartScheme V)), (P.obj.obj (op k)).val.map g.op z =
         affineFactor B S hS F hF 𝓘 hI c γ hc hV k ((G.obj.obj (op k)).val.map g.op y) := by
   let tV : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (_ : V ⟶ U),
-      IsAffine (chartScheme V) → (P.obj.obj (op k)).val.obj (op V) :=
+      AlgebraicGeometry.IsAffine (chartScheme V) → (P.obj.obj (op k)).val.obj (op V) :=
     fun V g hV ↦ affineFactor B S hS F hF 𝓘 hI c γ hc hV k ((G.obj.obj (op k)).val.map g.op y)
   exact SmallEtale.C1573.exists_eq_of_forall_isAffine B S hS F hF
     (isSheaf_forget_factor B S hS F hF (P.obj.obj (op k))) (fun V g hV ↦ tV V g hV)
@@ -354,7 +357,7 @@ def C1573.gluedFactorFun (k : ℕ) (U : (smallEtaleRingedSite B S hS F hF).C)
 the restriction of `y`. -/
 theorem C1573.gluedFactorFun_spec (k : ℕ) (U : (smallEtaleRingedSite B S hS F hF).C)
     (y : (G.obj.obj (op k)).val.obj (op U)) (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (P.obj.obj (op k)).val.map g.op (gluedFactorFun B S hS F hF 𝓘 hI c γ hc k U y) =
       affineFactor B S hS F hF 𝓘 hI c γ hc hV k ((G.obj.obj (op k)).val.map g.op y) :=
   (exists_gluedFactor B S hS F hF 𝓘 hI c γ hc k U y).choose_spec V g hV
@@ -363,7 +366,7 @@ theorem C1573.gluedFactorFun_spec (k : ℕ) (U : (smallEtaleRingedSite B S hS F 
 restrictions of `y` is `gluedFactorFun y`. -/
 theorem C1573.gluedFactorFun_eq_of_forall (k : ℕ) (U : (smallEtaleRingedSite B S hS F hF).C)
     (y : (G.obj.obj (op k)).val.obj (op U)) (z : (P.obj.obj (op k)).val.obj (op U))
-    (hz : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U) (hV : IsAffine (chartScheme V)),
+    (hz : ∀ (V : (smallEtaleRingedSite B S hS F hF).C) (g : V ⟶ U) (hV : AlgebraicGeometry.IsAffine (chartScheme V)),
       (P.obj.obj (op k)).val.map g.op z =
         affineFactor B S hS F hF 𝓘 hI c γ hc hV k ((G.obj.obj (op k)).val.map g.op y)) :
     gluedFactorFun B S hS F hF 𝓘 hI c γ hc k U y = z :=
@@ -405,7 +408,7 @@ theorem C1573.gluedFactorFun_res (k : ℕ) {U U' : (smallEtaleRingedSite B S hS 
 
 /-- Over an affine chart `gluedFactorFun` is the affine component. -/
 theorem C1573.gluedFactorFun_of_isAffine (k : ℕ) {U : (smallEtaleRingedSite B S hS F hF).C}
-    (hU : IsAffine (chartScheme U)) (y : (G.obj.obj (op k)).val.obj (op U)) :
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U)) (y : (G.obj.obj (op k)).val.obj (op U)) :
     gluedFactorFun B S hS F hF 𝓘 hI c γ hc k U y = affineFactor B S hS F hF 𝓘 hI c γ hc hU k y := by
   have h := gluedFactorFun_spec B S hS F hF 𝓘 hI c γ hc k U y U (𝟙 U) hU
   rwa [op_id, PresheafOfModules.map_id_apply, PresheafOfModules.map_id_apply] at h
@@ -419,7 +422,7 @@ def C1573.gluedFactorHom (k : ℕ) : G.obj.obj (op k) ⟶ P.obj.obj (op k) :=
 
 /-- Over an affine chart `gluedFactorHom k` is the affine component. -/
 theorem C1573.gluedFactorHom_app_of_isAffine (k : ℕ) {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (y : (G.obj.obj (op k)).val.obj (op V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (y : (G.obj.obj (op k)).val.obj (op V)) :
     (gluedFactorHom B S hS F hF 𝓘 hI c γ hc k).val.app (op V) y =
       affineFactor B S hS F hF 𝓘 hI c γ hc hV k y :=
   gluedFactorFun_of_isAffine B S hS F hF 𝓘 hI c γ hc k hV y
@@ -472,3 +475,4 @@ end Factor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

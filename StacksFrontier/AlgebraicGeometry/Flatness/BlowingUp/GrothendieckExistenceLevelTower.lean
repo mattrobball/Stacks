@@ -38,9 +38,10 @@ model with `attribute [local instance 10000] HasDerivedCategory.standard in`.
 * [Stacks Project, Tag 0A1H](https://stacks.math.columbia.edu/tag/0A1H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedAdjunction)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -50,13 +51,14 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackCo
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
 /-! ### The squares of the situation -/
 
 /-- The structure morphism `fₙ : Xₙ ⟶ Spec Aₙ` of the base change at level `n`. -/
-abbrev levelStructure (n : ℕ) : schemeAt S.system S.X n ⟶ Spec (.of ↑(S.system.obj (op n))) :=
+abbrev levelStructure (n : ℕ) : schemeAt S.system S.X n ⟶ AlgebraicGeometry.Spec (.of ↑(S.system.obj (op n))) :=
   pullback.snd S.X.hom (baseProjection S.system n)
 
 /-- The ring map `A ⟶ Aₙ` out of the inverse limit. -/
@@ -70,13 +72,13 @@ abbrev ringTransition (n : ℕ) : ↑(S.system.obj (op (n + 1))) →+* ↑(S.sys
 /-- The square `iₙ ≫ (X ⟶ Spec A) = fₙ ≫ Spec (A ⟶ Aₙ)`. -/
 theorem closedImmersion_comp_hom (n : ℕ) :
     S.closedImmersion n ≫ S.X.hom =
-      S.levelStructure n ≫ Spec.map (CommRingCat.ofHom (S.limitProjection n)) :=
+      S.levelStructure n ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (S.limitProjection n)) :=
   pullback.condition
 
 /-- The square `tₙ ≫ fₙ₊₁ = fₙ ≫ Spec (Aₙ₊₁ ⟶ Aₙ)`. -/
 theorem transitionScheme_comp_levelStructure (n : ℕ) :
     S.transitionScheme n ≫ S.levelStructure (n + 1) =
-      S.levelStructure n ≫ Spec.map (CommRingCat.ofHom (S.ringTransition n)) :=
+      S.levelStructure n ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (S.ringTransition n)) :=
   S.transition_snd n
 
 /-- The ring maps `A ⟶ Aₙ₊₁ ⟶ Aₙ` compose to `A ⟶ Aₙ`. -/
@@ -87,8 +89,8 @@ theorem ringTransition_comp_limitProjection (n : ℕ) :
 /-- `Spec (Aₙ₊₁ ⟶ Aₙ)` followed by `Spec (A ⟶ Aₙ₊₁)` is `Spec (A ⟶ Aₙ)`. -/
 theorem baseTransition_comp_baseProjection (n : ℕ) :
     baseTransition S.system n ≫ baseProjection S.system (n + 1) = baseProjection S.system n := by
-  rw [← Spec.map_comp]
-  exact congrArg Spec.map ((limit.cone S.system).w (homOfLE (Nat.le_succ n)).op)
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map ((limit.cone S.system).w (homOfLE (Nat.le_succ n)).op)
 
 /-- **The base change at level `n` is the base change of the one at level `n + 1`**: the square
 `tₙ ≫ fₙ₊₁ = fₙ ≫ Spec (Aₙ₊₁ ⟶ Aₙ)` is cartesian, by pasting with the cartesian square defining
@@ -215,3 +217,4 @@ def levelTensorTransition (n : ℕ) (E : DerivedCategory S.X.left.Modules) :
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

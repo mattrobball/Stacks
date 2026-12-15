@@ -34,7 +34,7 @@ namespace CategoryTheory.Sheaf
 
 /-- **Two maps into the global sections of a sheaf agree as soon as they agree after every
 restriction map** `CategoryTheory.Sheaf.ΓRes`. -/
-theorem hom_ext_of_ΓRes {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_ext_of_ΓRes {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     {A : Type u₄} [Category.{v₄} A] [HasWeakSheafify J A] [HasGlobalSectionsFunctor J A]
     {F : Sheaf J A} {X : A} {f g : X ⟶ (Sheaf.Γ J A).obj F}
     (h : ∀ U : Cᵒᵖ, f ≫ F.ΓRes U = g ≫ F.ΓRes U) : f = g :=
@@ -63,7 +63,7 @@ theorem globalSectionsAlongContinuousApp_comp (F : Sheaf L A) :
         (Sheaf.Γ J A).map ((Functor.sheafPushforwardContinuousComp' e A J K L).hom.app F) =
       globalSectionsAlongContinuousApp w J L A F := by
   have : (u ⋙ v).IsContinuous J L := Functor.isContinuous_comp u v J K L
-  refine Sheaf.hom_ext_of_ΓRes fun U => ?_
+  refine CategoryTheory.Sheaf.hom_ext_of_ΓRes fun U => ?_
   have hc : (Functor.sheafPushforwardContinuousComp' e A J K L).hom.app F =
       (Functor.sheafPushforwardContinuousNatTrans e.inv A J L).app F := Category.id_comp _
   have h1 : (Sheaf.Γ J A).map ((Functor.sheafPushforwardContinuousNatTrans e.inv A J L).app F) ≫

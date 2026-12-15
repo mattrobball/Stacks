@@ -23,15 +23,17 @@ classes of charts is cofinal as soon as one of them is stable under refinement.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conjunction of two cofinal classes of charts is cofinal**, provided one of them is
 stable under refinement — that is, holds of `r ≫ c` whenever it holds of `c`. -/
@@ -68,7 +70,7 @@ cofinal among the affine étale charts of `X`.** -/
 theorem isCofinalChartFamily_factorsThrough (A : BigFppfOver B S hS)
     (b : yoneda.obj A ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     IsCofinalChartFamily B S hS (F := X.obj)
       fun T c => ∃ r : T ⟶ A, yoneda.map r ≫ b = c := by
@@ -90,3 +92,4 @@ theorem isCofinalChartFamily_factorsThrough (A : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

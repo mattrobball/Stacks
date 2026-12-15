@@ -78,13 +78,15 @@ transport along a dictionary between two formalisations of the same coefficients
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Three bookkeeping facts about composites -/
 
@@ -122,7 +124,7 @@ attribute [local instance] preservesFilteredColimitsTensorRightSmall
 attribute [local instance] modStalkMonoidal
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-! ### The stalk of the monoidal unit -/
@@ -314,7 +316,7 @@ private theorem forget₂_map_moduleFShriekStalkIso_inv (s : GeometricPoint Y.ob
       (AddCommGrpCat.ULiftInt.{max (u + 1) v}) f s (𝟙_ _)
   exact iso_inv_congr h
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The identification of the two direct sums of stalks over the geometric fibre, on the summand
 indexed by a point of that fibre. -/
 private theorem forget₂_map_moduleFiberStalksIso_hom_fiberStalkOf (s : GeometricPoint Y.obj)
@@ -347,7 +349,7 @@ private theorem forget₂_map_moduleFiberStalksIso_hom_fiberStalkOf (s : Geometr
         (AddCommGrpCat.ULiftInt.{max (u + 1) v}) X
           (y.toGeometricPoint B f s)).app (𝟙_ _)).toLinearEquiv.toLinearMap) x z
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **The weighted sum on the monoidal unit, on a summand**, read on underlying abelian
 groups. -/
 private theorem forget₂_map_modUnitWeightedSum_modFiberStalkOf (s : GeometricPoint Y.obj)
@@ -369,7 +371,7 @@ private theorem forget₂_map_modUnitWeightedSum_modFiberStalkOf (s : GeometricP
     (modUnitWeightedSumSummand_apply.{u, v} B (AddCommGrpCat.ULiftInt.{max (u + 1) v})
       f w s x a)
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- Two composites of three morphisms out of the direct sum of the stalks over the geometric
 fibre agree as soon as they agree on every summand, on elements. -/
 private theorem fiberStalks_comp_ext (s : GeometricPoint Y.obj)
@@ -678,3 +680,4 @@ end UnitTrace
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

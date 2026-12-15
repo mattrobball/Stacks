@@ -79,7 +79,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Topological
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealProduct
 open Stacks.SheafOfModules.TensorUnit
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (tensorSheafUnitLeftIso tensorSheafUnitLeftIso_hom_toTensorSheafSection)
 
 noncomputable section
@@ -87,7 +87,7 @@ noncomputable section
 universe u
 
 /-- **An element of `I N` is a finite sum of multiples `aⱼ gⱼ` with `aⱼ ∈ I` and `gⱼ ∈ N`.** -/
-public theorem Submodule.exists_sum_smul_of_mem_smul {R : Type*} [CommRing R] {M : Type*}
+public theorem _root_.Stacks.Submodule.exists_sum_smul_of_mem_smul {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] {J : Ideal R} {N : Submodule R M} {x : M} (hx : x ∈ J • N) :
     ∃ (m : ℕ) (a : Fin m → R) (g : Fin m → M), (∀ j, a j ∈ J) ∧ x = ∑ j, a j • g j := by
   refine Submodule.smul_induction_on hx

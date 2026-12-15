@@ -36,6 +36,7 @@ directed system indexed by and valued in that universe.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w w₁ w₂
 
 open scoped TensorProduct
@@ -719,3 +720,4 @@ theorem isGeometricallyIrreducible_directLimit
   exact isGeometricallyIrreducible_of_nilradical_mem_or_mem k _
     (nontrivial_directLimit_tensorProduct k G f hf hG)
     (nilradical_directLimit_tensorProduct_mem_or_mem k G f hf hG)
+end Stacks

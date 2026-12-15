@@ -41,76 +41,78 @@ point of `X` below the given point of `U` is taken to be the image of the given 
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from the spectrum of a field into a coproduct of schemes factors through one
 of the summands. -/
 theorem factor_through_coproduct_of_field
-    {ι : Type u} [Small.{u} ι] (Y : ι → Scheme.{u})
-    (L : Type u) [Field L] (g : Spec (.of L) ⟶ ∐ Y) :
-    ∃ i, ∃ t : Spec (.of L) ⟶ Y i, t ≫ Sigma.ι Y i = g := by
+    {ι : Type u} [Small.{u} ι] (Y : ι → AlgebraicGeometry.Scheme.{u})
+    (L : Type u) [Field L] (g : AlgebraicGeometry.Spec (.of L) ⟶ ∐ Y) :
+    ∃ i, ∃ t : AlgebraicGeometry.Spec (.of L) ⟶ Y i, t ≫ Sigma.ι Y i = g := by
   let : TopologicalSpace ι := ⊥
   let : DiscreteTopology ι := ⟨rfl⟩
-  let q : Spec (.of L) → ι := fun x => ((sigmaMk Y).symm (g x)).1
+  let q : AlgebraicGeometry.Spec (.of L) → ι := fun x => ((AlgebraicGeometry.sigmaMk Y).symm (g x)).1
   have hfst : Continuous (fun p : (Σ i, Y i) => p.1) :=
     continuous_sigma fun _ => continuous_const
   have hq : Continuous q :=
-    hfst.comp ((sigmaMk Y).symm.continuous.comp g.continuous)
-  let x : Spec (.of L) := IsLocalRing.closedPoint L
+    hfst.comp ((AlgebraicGeometry.sigmaMk Y).symm.continuous.comp g.continuous)
+  let x : AlgebraicGeometry.Spec (.of L) := IsLocalRing.closedPoint L
   let i := q x
   have hrange : Set.range g ⊆ Set.range (Sigma.ι Y i) := by
     rintro z ⟨y, rfl⟩
-    cases h : (sigmaMk Y).symm (g y) with
+    cases h : (AlgebraicGeometry.sigmaMk Y).symm (g y) with
     | mk j y' =>
       have hj : j = i := (show q y = j by simp [q, h]).symm.trans
         (hq.isConst_of_preconnectedSpace _ _)
-      have hy : (sigmaMk Y) ⟨j, y'⟩ = g y := by
-        simpa [h] using (sigmaMk Y).apply_symm_apply (g y)
+      have hy : (AlgebraicGeometry.sigmaMk Y) ⟨j, y'⟩ = g y := by
+        simpa [h] using (AlgebraicGeometry.sigmaMk Y).apply_symm_apply (g y)
       subst j
-      exact ⟨y', by simpa [sigmaMk_mk] using hy⟩
-  exact ⟨i, IsOpenImmersion.lift (Sigma.ι Y i) g hrange,
-    IsOpenImmersion.lift_fac (Sigma.ι Y i) g hrange⟩
+      exact ⟨y', by simpa [AlgebraicGeometry.sigmaMk_mk] using hy⟩
+  exact ⟨i, AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι Y i) g hrange,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac (Sigma.ι Y i) g hrange⟩
 
 /-- An étale scheme over the spectrum of an algebraically closed field `k` admits, through any
 field-valued point of it, a section of its structure morphism over `Spec k` through which that
 point factors. -/
 theorem etale_field_map_factors
     (k : Type u) [Field k] [IsAlgClosed k]
-    {V : Scheme.{u}} (f : V ⟶ Spec (.of k)) (hf : Etale f)
-    (L : Type u) [Field L] (q : Spec (.of L) ⟶ V) :
-    ∃ l : Spec (.of k) ⟶ V,
+    {V : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ AlgebraicGeometry.Spec (.of k)) (hf : AlgebraicGeometry.Etale f)
+    (L : Type u) [Field L] (q : AlgebraicGeometry.Spec (.of L) ⟶ V) :
+    ∃ l : AlgebraicGeometry.Spec (.of k) ⟶ V,
       l ≫ f = 𝟙 _ ∧ q = (q ≫ f) ≫ l := by
-  let : Etale f := hf
+  let : AlgebraicGeometry.Etale f := hf
   obtain ⟨ι, K, hField, hAlgebra, hFinite, hSeparable, e, he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k f).mp hf
-  let Y : ι → Scheme.{u} := fun i => Spec (.of (K i))
+  let Y : ι → AlgebraicGeometry.Scheme.{u} := fun i => AlgebraicGeometry.Spec (.of (K i))
   have hsplit : e.hom ≫ Sigma.desc (fun i =>
-      Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) = f := by
     simpa [Y] using he
   obtain ⟨i, t, ht⟩ := factor_through_coproduct_of_field Y L (q ≫ e.hom)
   let : Field (K i) := hField i
   let : Algebra k (K i) := hAlgebra i
   let : Module.Finite k (K i) := hFinite i
   let : Algebra.IsSeparable k (K i) := hSeparable i
-  let b : Spec (.of (K i)) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k (K i)))
+  let b : AlgebraicGeometry.Spec (.of (K i)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))
   have hb : Function.Bijective (algebraMap k (K i)) :=
     IsSepClosed.algebraMap_bijective k (K i)
   let eK : k ≃+* K i := RingEquiv.ofBijective (algebraMap k (K i)) hb
-  let eSpec : Spec (.of (K i)) ≅ Spec (.of k) :=
-    Scheme.Spec.mapIso eK.toCommRingCatIso.op
+  let eSpec : AlgebraicGeometry.Spec (.of (K i)) ≅ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Scheme.Spec.mapIso eK.toCommRingCatIso.op
   have hbIso : eSpec.hom = b := rfl
   have hsplitAt : q ≫ f = t ≫ b := by
     rw [← hsplit, ← Category.assoc, ← ht, Category.assoc, Sigma.ι_comp_desc]
-  let l : Spec (.of k) ⟶ V := eSpec.inv ≫ Sigma.ι Y i ≫ e.inv
+  let l : AlgebraicGeometry.Spec (.of k) ⟶ V := eSpec.inv ≫ Sigma.ι Y i ≫ e.inv
   have hinv : e.inv ≫ f = Sigma.desc (fun j =>
-      Spec.map (CommRingCat.ofHom (algebraMap k (K j)))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K j)))) := by
     rw [← hsplit]
     simp
   have hl : l ≫ f = 𝟙 _ := by
@@ -136,10 +138,10 @@ namespace Space
 /-- The scheme-level field-valued point of the scheme underlying a site object carried by a
 field-valued point of the presheaf it represents. -/
 private noncomputable def schemeFieldPointOfFieldPoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (p : FieldValuedPoint B S hS (yoneda.obj T)) :
-    _root_.AlgebraicGeometry.FieldValuedPoint
+    AlgebraicGeometry.FieldValuedPoint
       ((BigFppfOver.toScheme B S hS).obj T) where
   carrier := p.carrier
   map := by
@@ -148,9 +150,9 @@ private noncomputable def schemeFieldPointOfFieldPoint
 
 /-- Étaleness of the underlying scheme morphism is stable under base change of site morphisms. -/
 private theorem inverseImage_etale_isStableUnderBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
   let G := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan
@@ -162,14 +164,14 @@ private theorem inverseImage_etale_isStableUnderBaseChange
   intro V W W' T f g f' g' hf hg
   change _root_.AlgebraicGeometry.Etale (G.map g')
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
+    (P := (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (hf.map G) hg
 
 /-- A geometric point lifts along an étale morphism of algebraic spaces to any
 specified point of the source above its image, without extending its field. -/
 @[stacks 05VN]
 theorem exists_geometricPoint_lift_of_isEtale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U)
     (hX : IsAlgebraicSpace B S hS X)
@@ -184,12 +186,12 @@ theorem exists_geometricPoint_lift_of_isEtale
   let Psize := schemeSizeBelow B.cutoff
   let : Psize.IsClosedUnderIsomorphisms := ⟨by
     intro V W e hV
-    change V.size < B.cutoff at hV
-    change W.size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size V) < B.cutoff at hV
+    change (AlgebraicGeometry.Scheme.size W) < B.cutoff
     rwa [← Scheme.size_congr e]⟩
   let : Psize.IsClosedUnderLimitsOfShape WalkingCospan := .mk' (by
     rintro _ ⟨F, hF⟩
-    change (limit F).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (limit F)) < B.cutoff
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
   let : HasPullbacks B.Schemes := inferInstance
@@ -203,7 +205,7 @@ theorem exists_geometricPoint_lift_of_isEtale
   have haEtale' : IsEtale B S hS aToU := by
     let G := BigFppfOver.toScheme B S hS
     let Pe := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) G
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G
     have : Pe.IsStableUnderBaseChange := inverseImage_etale_isStableUnderBaseChange B S hS
     intro T ψ hψ
     let ρ : T ⟶ A := yoneda.preimage ψ
@@ -251,7 +253,7 @@ theorem exists_geometricPoint_lift_of_isEtale
       zbar.image aPoint hpoint.symm
   have hrepF : yoneda.relativelyRepresentable f := hX.diagonal_representable.of_diag f
   have hrep : (pullback z f).IsRepresentable :=
-    (yoneda_relativelyRepresentable_iff_pullback_representable f).mp hrepF T₀ xbar.val.value
+    (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable f).mp hrepF T₀ xbar.val.value
   obtain ⟨V, ⟨repV⟩⟩ := hrep.has_representation
   let eRep : yoneda.obj V ≅ pullback z f := repV.toIso
   let : IsAlgClosed xbar.val.carrier := xbar.property
@@ -268,7 +270,7 @@ theorem exists_geometricPoint_lift_of_isEtale
   let vToA : V ⟶ A := yoneda.preimage (eRep.hom ≫ pullback.snd z f)
   let G := BigFppfOver.toScheme B S hS
   let Pe := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) G
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G
   have : Pe.IsStableUnderBaseChange := inverseImage_etale_isStableUnderBaseChange B S hS
   have hVEtale : _root_.AlgebraicGeometry.Etale (G.map vToT0) := by
     have hId : Pe.presheaf (𝟙 (yoneda.obj V)) := by
@@ -282,7 +284,7 @@ theorem exists_geometricPoint_lift_of_isEtale
       p.class B S hS (pullback z f) = w := Quot.exists_rep w
   let pV := FieldValuedPoint.map B S hS (pullback z f) eRep.inv pP
   let pVscheme := schemeFieldPointOfFieldPoint B S hS V pV
-  let q : Spec (.of pV.carrier) ⟶ G.obj V := pVscheme.map
+  let q : AlgebraicGeometry.Spec (.of pV.carrier) ⟶ G.obj V := pVscheme.map
   obtain ⟨l, hl, hq⟩ := etale_field_map_factors xbar.val.carrier
     (G.map vToT0) hVEtale pV.carrier q
   let lInclusion : B.inclusion.obj T₀.left ⟶ B.inclusion.obj V.left := l
@@ -391,3 +393,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

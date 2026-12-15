@@ -51,13 +51,15 @@ Let `g ≥ 2`. The algebraic stack `𝓜̄_g` is a Deligne–Mumford stack, prop
 * [Stacks Project, Tag 0ADD](https://stacks.math.columbia.edu/tag/0ADD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -68,8 +70,8 @@ be an automorphism of `Spec K` (over the integers) and `i : X' ≅ X` an isomorp
 to that of `X` lying over `β`: the square formed by `i`, the two structure morphisms and `β` is
 cartesian, its horizontal sides being isomorphisms. -/
 theorem exists_hom_curveFamilyOfScheme_of_iso {K : Type u} [Field K] {B : BigFppfSite.{u}}
-    {hZ : B.Contains integerBase} (hK : B.Contains (Spec (.of K))) (X X' : Over (Spec (.of K)))
-    [IsProper X.hom] [IsProper X'.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    {hZ : B.Contains integerBase} (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X X' : Over (AlgebraicGeometry.Spec (.of K)))
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper X'.hom] (hdim : topologicalKrullDim X.left ≤ 1)
     (hdim' : topologicalKrullDim X'.left ≤ 1)
     (β : integerSiteObject B hZ hK ≅ integerSiteObject B hZ hK) (i : X'.left ≅ X.left)
     (w : i.hom ≫ X.hom = X'.hom ≫ (BigFppfOver.toScheme B integerBase hZ).map β.hom) :
@@ -97,9 +99,9 @@ identification of its base.** Let `F` be a family of curves and `eK` an identifi
 with `Spec K`, `K` a field. There are a proper scheme `X` of dimension at most one over `K` and a
 morphism of families from the family of `X` to `F` lying over `eK`. -/
 theorem CurveFamily.exists_hom_curveFamilyOfScheme_baseMap_eq {K : Type u} [Field K]
-    {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} (hK : B.Contains (Spec (.of K)))
+    {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (F : CurveFamily B hZ) (eK : integerSiteObject B hZ hK ≅ F.base) :
-    ∃ (X : Over (Spec (.of K))) (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1)
+    ∃ (X : Over (AlgebraicGeometry.Spec (.of K))) (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1)
       (ψ : curveFamilyOfScheme X B hZ hK hdim ⟶ F), ψ.baseMap = eK.hom := by
   have hid : ∀ U : BigFppfOver B integerBase hZ, schemeSpaceMap (𝟙 U) = 𝟙 (schemeSpace U) :=
     fun U => (schemeSpaceFunctor B integerBase hZ).map_id U
@@ -119,13 +121,13 @@ theorem CurveFamily.exists_hom_curveFamilyOfScheme_baseMap_eq {K : Type u} [Fiel
       inv := φ.inv.baseMap
       hom_inv_id := congrArg CurveFamily.Hom.baseMap φ.hom_inv_id
       inv_hom_id := congrArg CurveFamily.Hom.baseMap φ.inv_hom_id }
-  let s : Spec (.of K) ⟶ Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map β.inv
+  let s : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map β.inv
   have : IsIso β.inv := Iso.isIso_inv β
   have : IsIso s := Functor.map_isIso _ _
-  let t : Spec (.of K) ⟶ Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map β.hom
-  have hst : s ≫ t = 𝟙 (Spec (.of K)) :=
+  let t : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map β.hom
+  have hst : s ≫ t = 𝟙 (AlgebraicGeometry.Spec (.of K)) :=
     ((BigFppfOver.toScheme B integerBase hZ).mapIso β).inv_hom_id
-  have : IsProper (Over.mk (X.hom ≫ s)).hom := inferInstanceAs (IsProper (X.hom ≫ s))
+  have : AlgebraicGeometry.IsProper (Over.mk (X.hom ≫ s)).hom := inferInstanceAs (AlgebraicGeometry.IsProper (X.hom ≫ s))
   have hw : 𝟙 X.left ≫ X.hom = (X.hom ≫ s) ≫ t := by
     rw [Category.id_comp, Category.assoc, hst, Category.comp_id]
   obtain ⟨θ, hθ⟩ := exists_hom_curveFamilyOfScheme_of_iso hK X (Over.mk (X.hom ≫ s)) hdim hdim β
@@ -143,24 +145,24 @@ curves lies in `𝓜_g`. Then `X` is a smooth projective curve over `K` with `H�
 genus `g`. -/
 theorem isCurve_smooth_isProjective_of_isSmoothH0FamilyOfFibreGenus_curveFamilyOfScheme
     {K : Type u} [Field K] {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-    (hK : B.Contains (Spec (.of K))) (X : Over (Spec (.of K))) [IsProper X.hom]
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X : Over (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) {g : ℕ}
     (h : IsSmoothH0FamilyOfFibreGenus B hZ g (curveFamilyOfScheme X B hZ hK hdim)) :
-    IsCurve K X.hom ∧ Smooth X.hom ∧ IsProjective X.hom ∧
-      IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ X.hom.appTop) ∧ genus X.hom = g := by
+    IsCurve K X.hom ∧ AlgebraicGeometry.Smooth X.hom ∧ IsProjective X.hom ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ X.hom.appTop) ∧ genus X.hom = g := by
   obtain ⟨hsm, hd1, hH0, hgen⟩ :=
     (isSmoothH0FamilyOfFibreGenus_curveFamilyOfScheme_iff g hK X hdim).1 h
   have := hsm
-  have : GeometricallyIntegral X.hom :=
+  have : AlgebraicGeometry.GeometricallyIntegral X.hom :=
     ((isIso_globalSections_tfae_geometricallyConnected_irreducible_integral K X.hom
       (isGeometricallyNormal_of_smooth X.hom)).out 1 4).1 hH0
-  have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
+  have : AlgebraicGeometry.IsIntegral X.left := AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton X.hom
   exact ⟨{ topologicalKrullDim_eq_one := hd1 }, hsm,
     (HQuasiProjectiveDimensionOne.isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one
       X.hom hd1.le).isProjective, hH0, hgen⟩
 
 variable {B hZ} in
-open CategoryTheory.Limits Stacks.Models in
+open _root_.CategoryTheory.Limits Stacks.Models in
 /-- **Stable reduction in the families of `𝓜_g` and `𝓜̄_g`** (Stacks 0E98, part (1)). Let
 `g ≥ 2`. Every family of curves `F` of `𝓜_g` over the fraction field `K` of a discrete valuation
 ring `A` acquires stable reduction after a finite separable extension of `K`: there are an
@@ -172,7 +174,7 @@ theorem hasStableReductionCurveFamilies_of_two_le {g : ℕ} (hg : 2 ≤ g) :
   intro A _ _ _ K _ _ _ hA hK tA F e hF
   let eK : integerSiteObject B hZ hK ≅ F.base :=
     schemeOverIntegersLeftIso (siteObject B integerBase hZ hK
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)) ≪≫ e.symm
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA)) ≪≫ e.symm
   obtain ⟨X, _, hdim, ψ, hψ⟩ := CurveFamily.exists_hom_curveFamilyOfScheme_baseMap_eq hK F eK
   obtain ⟨hcurve, hsm, hproj, hH0, hgen⟩ :=
     isCurve_smooth_isProjective_of_isSmoothH0FamilyOfFibreGenus_curveFamilyOfScheme hK X hdim
@@ -184,14 +186,14 @@ theorem hasStableReductionCurveFamilies_of_two_le {g : ℕ} (hg : 2 ≤ g) :
   obtain ⟨hflat, hprop, hlfp, hfib, hstab⟩ := hst
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hR'
   have hX : B.Contains X.left := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hK
-  let ιR : Spec (.of K') ⟶ Spec (.of R') := Spec.map (CommRingCat.ofHom (algebraMap R' K'))
-  let ιK : Spec (.of K') ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom (algebraMap K K'))
-  have : IsFinite ιK := by
-    rw [IsFinite.SpecMap_iff]
+  let ιR : AlgebraicGeometry.Spec (.of K') ⟶ AlgebraicGeometry.Spec (.of R') := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K'))
+  let ιK : AlgebraicGeometry.Spec (.of K') ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K K'))
+  have : AlgebraicGeometry.IsFinite ιK := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.2 hfd
-  have hK' : B.Contains (Spec (.of K')) :=
+  have hK' : B.Contains (AlgebraicGeometry.Spec (.of K')) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ιK hK
-  have hP : B.Contains (pullback p ιR) :=
+  have hP : B.Contains (Limits.pullback p ιR) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.snd p ιR) hK'
   have sqY := isPullback_schemeSpaceMap_integerSiteMap (B := B) (hZ := hZ) (hP := hP) (hQ := hY)
     (hR := hK') (hW := hR') (IsPullback.of_hasPullback p ιR)
@@ -216,7 +218,7 @@ theorem hasStableReductionCurveFamilies_of_two_le {g : ℕ} (hg : 2 ≤ g) :
     ⟨integerSiteMap B hZ hK' hK ιK, _, sqCY⟩
   have hgiven : (χ ≫ ψ).baseMap ≫ e.hom =
       integerSiteMap B hZ hK' hK ιK ≫ (schemeOverIntegersLeftIso (siteObject B integerBase hZ hK
-        (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA))).hom := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ tA))).hom := by
     change (integerSiteMap B hZ hK' hK ιK ≫ ψ.baseMap) ≫ e.hom = _
     simp [hψ, eK]
   exact ⟨{
@@ -235,11 +237,11 @@ theorem hasStableReductionCurveFamilies_of_two_le {g : ℕ} (hg : 2 ≤ g) :
     stable := stable
     isStable := hstab
     stableBase := schemeOverIntegersLeftIso (siteObject B integerBase hZ hR'
-      (Spec.map (CommRingCat.ofHom (algebraMap A R')) ≫ tA))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R')) ≫ tA))
     generic := generic
     genericBase := schemeOverIntegersLeftIso (siteObject B integerBase hZ hK'
-      (Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A R')) ≫ tA))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R')) ≫ tA))
     toStable := stable.homOfIsPullback B hZ _ _ _ sqY
     toStable_base := by
       simp only [Over.comp_left, schemeOverIntegersLeftIso]
@@ -382,3 +384,4 @@ theorem moduliStableCurves_isDeligneMumford_proper_smooth (g : ℕ) (hg : 2 ≤ 
 end AlgebraicGeometry
 
 end
+end Stacks

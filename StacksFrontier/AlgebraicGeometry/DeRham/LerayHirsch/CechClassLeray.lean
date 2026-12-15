@@ -36,7 +36,7 @@ and the compatibility of `ecl` with differentials and with the augmentation of
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ComplexShape
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing coverObject)
 open Stacks.CategoryTheory.CechComplex

@@ -39,9 +39,10 @@ the big direct image along `f`.
   with the big direct image along `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 open Opposite
 
 universe u v v₁ u₁
@@ -49,6 +50,7 @@ universe u v v₁ u₁
 attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_smallEtaleBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
@@ -131,3 +133,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

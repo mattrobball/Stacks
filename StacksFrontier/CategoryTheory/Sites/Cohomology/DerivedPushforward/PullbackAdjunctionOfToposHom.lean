@@ -41,7 +41,7 @@ namespace Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -49,7 +49,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The resolving datum `Stacks.Cohomology.DerivedPushforward.LeftDerivedPullback` of a
 morphism of ringed topoi given by the K-flat complexes with flat terms. -/

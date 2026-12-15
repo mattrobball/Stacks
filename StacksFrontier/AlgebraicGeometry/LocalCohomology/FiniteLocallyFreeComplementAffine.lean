@@ -112,7 +112,7 @@ exactly when `N` is finite over `S`.
 In both directions the identity map is semilinear — over `e` one way and over `e.symm` the other,
 the latter because `e (e.symm s) = s` — and it is surjective, so `Module.Finite.of_surjective`
 applies. -/
-public theorem finite_restrictScalars_ringEquiv_iff {R S : Type u} [Ring R] [Ring S]
+public theorem _root_.Stacks.Module.finite_restrictScalars_ringEquiv_iff {R S : Type u} [Ring R] [Ring S]
     (e : R ≃+* S) (N : ModuleCat.{u} S) :
     Module.Finite R ((ModuleCat.restrictScalars e.toRingHom).obj N) ↔ Module.Finite S N :=
   ⟨fun _ => Module.Finite.of_surjective
@@ -130,7 +130,7 @@ public theorem finite_restrictScalars_ringEquiv_iff {R S : Type u} [Ring R] [Rin
       (fun x => ⟨x, rfl⟩)⟩
 
 /-- Isomorphic objects of `ModuleCat R` are finite together. -/
-public theorem finite_iff_of_moduleCat_iso {R : Type u} [Ring R] {M N : ModuleCat.{u} R}
+public theorem _root_.Stacks.Module.finite_iff_of_moduleCat_iso {R : Type u} [Ring R] {M N : ModuleCat.{u} R}
     (e : M ≅ N) : Module.Finite R M ↔ Module.Finite R N :=
   ⟨fun _ => Module.Finite.equiv e.toLinearEquiv,
     fun _ => Module.Finite.equiv e.symm.toLinearEquiv⟩
@@ -161,18 +161,18 @@ higher direct image. -/
 public theorem moduleFinite_complementCohomologyBase_iff_isCoherent [IsNoetherianRing A]
     (I : Ideal (ToType A)) (M : ModuleCat.{u} A) (p : ℕ) :
     Module.Finite A (complementCohomologyBase I M p) ↔
-      (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-        ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent := by
-  have hiso : (((sectionsOnOpen (Spec A).toRingedSpace (zeroLocusCompl I)).rightDerived p).obj
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+        ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) := by
+  have hiso : (((sectionsOnOpen (Spec A).toRingedSpace (AlgebraicGeometry.zeroLocusCompl I)).rightDerived p).obj
         (tilde M) : ModuleCat.{u} Γ(Spec A, (⊤ : (Spec A).Opens))) ≅
-      (ModuleCat.restrictScalars (zeroLocusCompl I).ι.appTop.hom).obj
-        (((moduleGlobalSections (zeroLocusCompl I).toScheme).rightDerived p).obj
-          ((tilde M).restrict (zeroLocusCompl I).ι)) :=
-    (derivedSectionsOnOpenIso (Spec A) (zeroLocusCompl I) p).app (tilde M)
-  refine Iff.trans ?_ (moduleFinite_cohomology_iff_isCoherent (zeroLocusCompl I).ι
-    ((tilde M).restrict (zeroLocusCompl I).ι) p)
+      (ModuleCat.restrictScalars (AlgebraicGeometry.zeroLocusCompl I).ι.appTop.hom).obj
+        (((moduleGlobalSections (AlgebraicGeometry.zeroLocusCompl I).toScheme).rightDerived p).obj
+          ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι)) :=
+    (derivedSectionsOnOpenIso (Spec A) (AlgebraicGeometry.zeroLocusCompl I) p).app (tilde M)
+  refine Iff.trans ?_ (moduleFinite_cohomology_iff_isCoherent (AlgebraicGeometry.zeroLocusCompl I).ι
+    ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι) p)
   refine Iff.trans (Module.finite_restrictScalars_ringEquiv_iff (baseRingEquiv A)
-    (((sectionsOnOpen (Spec A).toRingedSpace (zeroLocusCompl I)).rightDerived p).obj
+    (((sectionsOnOpen (Spec A).toRingedSpace (AlgebraicGeometry.zeroLocusCompl I)).rightDerived p).obj
       (tilde M))) ?_
   exact Module.finite_iff_of_moduleCat_iso hiso
 
@@ -220,10 +220,10 @@ private theorem finite_complementCohomologyBase_of_finite_structureSheaf [IsNoet
 subscheme: `Ã` is `𝒪_{Spec A}` by `AlgebraicGeometry.tildeSelf`, and restriction along an open
 immersion carries the structure sheaf to the structure sheaf. -/
 public def tildeSelfRestrictUnitIso (I : Ideal (ToType A)) :
-    (tilde (ModuleCat.of (ToType A) (ToType A))).restrict (zeroLocusCompl I).ι ≅
-      SheafOfModules.unit (zeroLocusCompl I).toScheme.ringCatSheaf :=
-  (Scheme.Modules.restrictFunctor (zeroLocusCompl I).ι).mapIso tildeSelf ≪≫
-    Scheme.Modules.restrictUnitIso (zeroLocusCompl I).ι
+    (tilde (ModuleCat.of (ToType A) (ToType A))).restrict (AlgebraicGeometry.zeroLocusCompl I).ι ≅
+      SheafOfModules.unit (AlgebraicGeometry.zeroLocusCompl I).toScheme.ringCatSheaf :=
+  (Scheme.Modules.restrictFunctor (AlgebraicGeometry.zeroLocusCompl I).ι).mapIso tildeSelf ≪≫
+    Scheme.Modules.restrictUnitIso (AlgebraicGeometry.zeroLocusCompl I).ι
 
 /-- **The affine case of [Stacks, Tag 0BLT].** Let `A` be a Noetherian ring, `I ⊆ A` an ideal,
 `U = Spec A ∖ V(I)` and `j : U → Spec A` the inclusion.  If the higher direct images
@@ -239,28 +239,28 @@ conclusion into finiteness of `H^p(U, -)` over `A`, and in between stands [Stack
 public theorem isCoherent_rightDerived_zeroLocusCompl_of_structureSheaf [IsNoetherianRing A]
     (I : Ideal (ToType A)) (n : ℕ)
     (hO : ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-        (SheafOfModules.unit (zeroLocusCompl I).toScheme.ringCatSheaf)).IsCoherent)
-    (F : (zeroLocusCompl I).toScheme.Modules)
-    (hF : Scheme.Modules.IsFiniteLocallyFree F) :
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+        (SheafOfModules.unit (AlgebraicGeometry.zeroLocusCompl I).toScheme.ringCatSheaf))))
+    (F : (AlgebraicGeometry.zeroLocusCompl I).toScheme.Modules)
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) :
     ∀ p : ℕ, p < n →
-      (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj F)) := by
   have hFclass : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F :=
-    (Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
-  have hFcoh : F.IsCoherent :=
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).mp hF
+  have hFcoh : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree _ F
-  obtain ⟨M, hMfin, ⟨e⟩⟩ := exists_finiteModule_tilde_restrict_zeroLocusCompl I F
+  obtain ⟨M, hMfin, ⟨e⟩⟩ := AlgebraicGeometry.exists_finiteModule_tilde_restrict_zeroLocusCompl I F
   have hMfin' : Module.Finite A M := hMfin
-  have hU : Scheme.Modules.IsFiniteLocallyFree
-      ((tilde M).restrict (zeroLocusCompl I).ι) :=
-    Scheme.Modules.IsFiniteLocallyFree.of_iso e.symm hF
+  have hU : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
+      ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι) :=
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso e.symm hF
   have hstruct : ∀ p : ℕ, p < n →
       Module.Finite A (complementCohomologyBase I (ModuleCat.of (ToType A) (ToType A)) p) := by
     intro p hp
     refine (moduleFinite_complementCohomologyBase_iff_isCoherent I _ p).mpr ?_
     have := hO p hp
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-      (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).mapIso
+      (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).mapIso
         (tildeSelfRestrictUnitIso I))
   have hconc := finite_complementCohomologyBase_of_finite_structureSheaf I n hstruct M
     (fun f hf =>
@@ -269,7 +269,7 @@ public theorem isCoherent_rightDerived_zeroLocusCompl_of_structureSheaf [IsNoeth
   intro p hp
   have hMcoh := (moduleFinite_complementCohomologyBase_iff_isCoherent I M p).mp (hconc p hp)
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-    (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).mapIso e.symm)
+    (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).mapIso e.symm)
 
 end Stacks.LocalCohomologySequence
 

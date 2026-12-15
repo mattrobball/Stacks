@@ -23,7 +23,7 @@ along `ι' = ι'' ∘ (E → E')` is therefore a root of one of the factors alon
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -33,21 +33,21 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 section Twist
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
   {E E' : Type} [Field E] [Field E'] [Algebra ℚ_[ℓ] E] [Algebra ℚ_[ℓ] E'] [Algebra E E']
   [IsScalarTower ℚ_[ℓ] E E'] {d d' : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E)
@@ -59,11 +59,11 @@ a block sum over `E'`.**  If `M ((σ ⊗ E') ⊗ eqv) M⁻¹ = ⨁ σₜ` and `�
 `ι'` of the `E`-linear Frobenius characteristic polynomial on `Hⁱ_c(ℱ_{Res_b (σ ⊗ χ)})` is a root
 along `ι''` (extending `ι'`) of that of some `σₜ ⊗ χ'`, which has continuous `Res_{b'}` and
 finite-dimensional cohomology. -/
-theorem isRoot_charpoly_twist_of_blockConj {m : ℕ} (σ : EtaleFundamentalGroup X.obj x →* GL
+theorem isRoot_charpoly_twist_of_blockConj {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL
     (Fin m) E)
-    (χ : EtaleFundamentalGroup X.obj x →* Eˣ) {r : ℕ} {ms : Fin r → ℕ}
-    (σs : ∀ t, EtaleFundamentalGroup X.obj x →* GL (Fin (ms t)) E')
-    (χ' : EtaleFundamentalGroup X.obj x →* E'ˣ) (hχ : ∀ g, (χ' g : E') = algebraMap E E' (χ g))
+    (χ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* Eˣ) {r : ℕ} {ms : Fin r → ℕ}
+    (σs : ∀ t, AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin (ms t)) E')
+    (χ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* E'ˣ) (hχ : ∀ g, (χ' g : E') = algebraMap E E' (χ g))
     (eqv : Fin m ≃ Σ t, Fin (ms t)) (M : GL (Σ t, Fin (ms t)) E')
     (hM : ∀ g, (M : Matrix (Σ t, Fin (ms t)) (Σ t, Fin (ms t)) E') *
         Matrix.reindex eqv eqv ((σ g).val.map (algebraMap E E')) *
@@ -129,9 +129,9 @@ public theorem laumonFibrePureConstituentInput : LaumonFibrePureConstituentInput
     apply hD
     rw [map_prod, map_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ t) h
-  let φ : EtaleFundamentalGroup _ x' →* EtaleFundamentalGroup U.obj x :=
-    hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-      (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom
+  let φ : AlgebraicGeometry.EtaleFundamentalGroup _ x' →* AlgebraicGeometry.EtaleFundamentalGroup U.obj x :=
+    hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+      (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom
   exact isRoot_charpoly_twist_of_blockConj B
     (Stacks.ArtinSchreier.specObject (Polynomial k') B hX')
     x' (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))) j' kbar' 1 p n' hcard' b b'

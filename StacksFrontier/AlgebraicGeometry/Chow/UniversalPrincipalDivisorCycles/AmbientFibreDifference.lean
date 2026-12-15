@@ -86,7 +86,7 @@ namespace Stacks.Chow
 section Cycles
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S)
-  [LocallyOfFiniteType sX] [IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
+  [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (g : (Γ(X, U))ˣ)
 
 /-- Viewing `Y₀` and `Y_∞` as closed subschemes of `X`
 through the projection `p : Y ⟶ X`, the principal divisor of the rational function on `X` is the
@@ -111,7 +111,7 @@ theorem principalDivisorCycle_eq_sub_imageCycles [QuasiCompact U.ι] (n : ℤ)
           ((graphZeroFiber sX U ↑g).subschemeι ≫ graphProjection sX U ↑g) (n - 1) -
         cycleAssociatedToClosedSubscheme C sX
           ((graphInfinityFiber sX U ↑g).subschemeι ≫ graphProjection sX U ↑g) (n - 1) := by
-  have hYint : IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g) := isIntegral_graphClosure sX U ↑g hU
   have hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g) :=
     locallyOfFiniteType_graphBaseMorphism sX U ↑g
   have hp : IsProper (graphProjection sX U ↑g) := graphProjection_isProper sX U ↑g

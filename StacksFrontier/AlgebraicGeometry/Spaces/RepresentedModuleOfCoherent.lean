@@ -25,26 +25,28 @@ a locally Noetherian algebraic space such a module is coherent ([Stacks, Tag 07U
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The associated module of a quasi-coherent module of finite type is coherent** on a
 represented algebraic space which is étale-locally locally Noetherian. -/
 theorem isCoherent_representedModuleOf (Z : BigFppfOver B S hS)
-    (hZ : HasEtaleLocalProperty B S hS (yoneda.obj Z) (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : HasEtaleLocalProperty B S hS (yoneda.obj Z) (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (G : ((BigFppfOver.toScheme B S hS).obj Z).Modules) (hG : G.IsQuasicoherent)
     (hft : SheafOfModules.IsFiniteType G) :
     IsCoherent B S hS (yoneda.obj Z) (isAlgebraicSpace_yoneda B S hS Z)
       (representedModuleOf B S hS Z G) := by
   have : Fact (HasEtaleLocalProperty B S hS (yoneda.obj Z)
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hZ⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hZ⟩
   have h1 := isFiniteTypeOnSite_representedQuasicoherentSchemeEquivalence B S hS Z G hG hft
   exact (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS _ _ _).2
     ⟨isQuasicoherentOnSite_representedModuleOf B S hS Z G hG,
@@ -53,3 +55,4 @@ theorem isCoherent_representedModuleOf (Z : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

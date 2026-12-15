@@ -129,13 +129,15 @@ is stated for `ModuleCat` alone.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits Pretriangulated
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -302,7 +304,7 @@ theorem kFlatObjectsLeft_isTriangulated : (kFlatObjectsLeft F).IsTriangulated :=
 the homological kernel of the homology functor. -/
 theorem quasiIso_isSaturated_and_isCompatibleWithTriangulation (C : Type*) [Category C]
     [Abelian C] :
-    (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).IsSaturated ∧
+    (CategoryTheory.MorphismProperty.IsSaturated (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))) ∧
       (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).IsCompatibleWithTriangulation := by
   let H := HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0
   refine CategoryTheory.Functor.isSaturated_and_isCompatibleWithTriangulation H _
@@ -348,8 +350,8 @@ instance kFlatLocalizer_isLocalizedEquivalence_of_hasLeftResolutions
   let P := kFlatObjects F
   let _ : P.IsTriangulated := kFlatObjects_isTriangulated F
   obtain ⟨hS, _⟩ := quasiIso_isSaturated_and_isCompatibleWithTriangulation B
-  exact (P.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-    _ hS).2.2 ‹_›
+  exact ((CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence P
+    _ hS)).2.2 ‹_›
 
 /-- `kFlatLocalizer_isLocalizedEquivalence_of_hasLeftResolutions`, with the existence of K-flat
 resolutions as the explicit hypothesis `hres` instead of an instance. -/
@@ -392,8 +394,8 @@ instance kFlatLocalizerLeft_isLocalizedEquivalence_of_hasLeftResolutions
   let P := kFlatObjectsLeft F
   let _ : P.IsTriangulated := kFlatObjectsLeft_isTriangulated F
   obtain ⟨hS, _⟩ := quasiIso_isSaturated_and_isCompatibleWithTriangulation A
-  exact (P.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
-    _ hS).2.2 ‹_›
+  exact ((CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence P
+    _ hS)).2.2 ‹_›
 
 /-- `kFlatLocalizerLeft_isLocalizedEquivalence_of_hasLeftResolutions`, with the existence of left
 K-flat resolutions as the explicit hypothesis `hres` instead of an instance. -/
@@ -923,7 +925,7 @@ theorem derivedBifunctor_exact_left (L : DerivedCategory B) :
     (kFlatQuasiIsoLeft F) (kFlatQuasiIso F) (kFlatToDerived F) (derivedBifunctor F) K
   let _ := Functor.commShiftOfLocalization (kFlatQLeft F) (kFlatQuasiIsoLeft F) ℤ
     ((kFlatToDerived F).flip.obj K) ((derivedBifunctor F).flip.obj ((kFlatQ F).obj K))
-  have _ := Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
+  have _ := CategoryTheory.Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
     ((kFlatToDerived F).flip.obj K) ((derivedBifunctor F).flip.obj ((kFlatQ F).obj K))
   let e := (derivedBifunctor F).flip.mapIso ((kFlatQ F).objObjPreimageIso L)
   exact exists_commShift_isTriangulated_of_iso e
@@ -940,7 +942,7 @@ theorem derivedBifunctor_exact_right (K : DerivedCategory A) :
     (kFlatQuasiIsoLeft F) (kFlatQuasiIso F) (kFlatToDerived F) (derivedBifunctor F) K'
   let _ := Functor.commShiftOfLocalization (kFlatQ F) (kFlatQuasiIso F) ℤ
     ((kFlatToDerived F).obj K') ((derivedBifunctor F).obj ((kFlatQLeft F).obj K'))
-  have _ := Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
+  have _ := CategoryTheory.Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
     ((kFlatToDerived F).obj K') ((derivedBifunctor F).obj ((kFlatQLeft F).obj K'))
   let e := (derivedBifunctor F).mapIso ((kFlatQLeft F).objObjPreimageIso K)
   exact exists_commShift_isTriangulated_of_iso e
@@ -1097,3 +1099,4 @@ end CochainComplex.KFlatBifunctor
 end
 
 end
+end Stacks

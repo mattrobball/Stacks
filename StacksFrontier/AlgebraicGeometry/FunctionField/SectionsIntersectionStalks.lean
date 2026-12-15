@@ -49,6 +49,7 @@ is used; irreducibility alone would not give the injectivity.
 * [Stacks Project, Tag 0358](https://stacks.math.columbia.edu/tag/0358)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -56,6 +57,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A rational function regular at every point of `V` is a section over `V`.** For an integral
 scheme `X` and a nonempty open `V`, an element of the function field that lies in the image of
@@ -66,7 +68,7 @@ resulting cover of `V` produces the section, the representatives being compatibl
 have the same image in the function field and that image determines a section on a nonempty
 open. -/
 @[ega "I 8.2.1" "partial", ega "I 8.2.6" "partial"]
-theorem exists_germToFunctionField_eq_of_forall_mem_range (X : Scheme.{u}) [IsIntegral X]
+theorem exists_germToFunctionField_eq_of_forall_mem_range (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (V : X.Opens) [Nonempty V] (z : X.functionField)
     (hz : ∀ x : V, ∃ a : X.presheaf.stalk x.val,
       algebraMap (X.presheaf.stalk x.val) X.functionField a = z) :
@@ -89,7 +91,7 @@ theorem exists_germToFunctionField_eq_of_forall_mem_range (X : Scheme.{u}) [IsIn
   have hcompat : TopCat.Presheaf.IsCompatible X.presheaf (fun x : V => U x ⊓ V)
       (fun x : V => X.presheaf.map (homOfLE (inf_le_left : U x ⊓ V ≤ U x)).op (s x)) := by
     intro x y
-    refine germ_injective_of_isIntegral X (genericPoint X)
+    refine AlgebraicGeometry.germ_injective_of_isIntegral X (genericPoint X)
       (show genericPoint X ∈ (U x ⊓ V) ⊓ (U y ⊓ V) from ⟨hgW x, hgW y⟩) ?_
     rw [X.presheaf.germ_res_apply (Opens.infLELeft (U x ⊓ V) (U y ⊓ V)) (genericPoint X)
         ⟨hgW x, hgW y⟩,
@@ -110,7 +112,7 @@ theorem exists_germToFunctionField_eq_of_forall_mem_range (X : Scheme.{u}) [IsIn
 
 /-- **`Γ(X, V)` is the intersection of the local rings `𝒪_{X, x}` for `x ∈ V`**, as subsets of
 the function field of an integral scheme. -/
-theorem range_germToFunctionField_eq_iInter (X : Scheme.{u}) [IsIntegral X] (V : X.Opens)
+theorem range_germToFunctionField_eq_iInter (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (V : X.Opens)
     [Nonempty V] :
     Set.range (X.germToFunctionField V) =
       ⋂ x : V, Set.range (algebraMap (X.presheaf.stalk x.val) X.functionField) := by
@@ -124,3 +126,4 @@ theorem range_germToFunctionField_eq_iInter (X : Scheme.{u}) [IsIntegral X] (V :
 end AlgebraicGeometry
 
 end
+end Stacks

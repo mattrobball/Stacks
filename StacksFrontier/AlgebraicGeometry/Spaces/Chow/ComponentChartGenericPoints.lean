@@ -39,18 +39,20 @@ sections along `j` carries nonzerodivisors to nonzerodivisors when `U` and `V` a
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Generic points of an integral closed subspace -/
@@ -143,15 +145,15 @@ theorem nonZeroDivisors_le_comap_chartGlobalSectionsRestrict_of_irreducibleCompo
     (W : IntegralClosedSubspace B S hS X)
     (hWcomp : subspacePointSet B S hS X W.subspace ∈
       irreducibleComponents (points B S hS X))
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsAffine V.left.obj] (cU : yoneda.obj U ⟶ W.subspace.toFunctor) (hcU : IsEtale B S hS cU)
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsAffine V.left.obj] (cU : yoneda.obj U ⟶ W.subspace.toFunctor) (hcU : IsEtale B S hS cU)
     (cV : yoneda.obj V ⟶ X) (hcV : IsEtale B S hS cV) (j : U ⟶ V)
     (hsq : yoneda.map j ≫ cV = cU ≫ W.subspace.ι) :
     (Γ(V.left.obj, ⊤))⁰ ≤ ((Γ(U.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := inferInstanceAs (IsAffine U.left.obj)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := inferInstanceAs (IsAffine V.left.obj)
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
-    inferInstanceAs (IsReduced U.left.obj)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := inferInstanceAs (AlgebraicGeometry.IsAffine U.left.obj)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := inferInstanceAs (AlgebraicGeometry.IsAffine V.left.obj)
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced U.left.obj)
   exact Scheme.Hom.nonZeroDivisors_le_comap_appTop ((BigFppfOver.toScheme B S hS).map j)
     (mapsTo_genericPoints_of_chartSquare_irreducibleComponent B S hS hX hdec W hWcomp cU hcU
       cV hcV j hsq)
@@ -169,22 +171,22 @@ global sections `s`, `t` of `𝒪_V` in a quotient of `𝒪^h_{X, x}` presenting
 theorem PrimeDivisor.exists_genericFraction_rationalFunctionMap_eq_mk'_of_isFlat_of_irredComponent
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXd : IsDecentSpace B S hS X) {x : points B S hS X}
-    (V : ElementaryEtaleNeighborhood B S hS X hX x) [IsAffine V.scheme.left.obj]
-    [IsLocallyNoetherian V.scheme.left.obj] (W : IntegralClosedSubspace B S hS X)
+    (V : ElementaryEtaleNeighborhood B S hS X hX x) [AlgebraicGeometry.IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj] (W : IntegralClosedSubspace B S hS X)
     (hWcomp : subspacePointSet B S hS X W.subspace ∈
       irreducibleComponents (points B S hS X))
     (hWN : HasEtaleLocalProperty B S hS W.subspace.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Z' : PrimeDivisor B S hS W.subspace.toFunctor)
     (hY : IsAlgebraicSpace B S hS Y) (hintY : IsIntegralSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsFlat B S hS f)
     (hgen : pointsMap B S hS W.subspace.toFunctor (W.subspace.ι ≫ f)
-        (_root_.AlgebraicGeometry.Space.genericPoint B S hS W.isClosedSubspace.1
+        (Space.genericPoint B S hS W.isClosedSubspace.1
           W.isIntegralSpace) =
-      _root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY)
+      Space.genericPoint B S hS hY hintY)
     (U : ElementaryEtaleNeighborhood B S hS W.subspace.toFunctor W.isClosedSubspace.1
       (Z'.genericPoint B S hS W.subspace.toFunctor))
-    [IsAffine U.scheme.left.obj] (j : U.scheme ⟶ V.scheme) (hj : j.left.hom U.point = V.point)
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] (j : U.scheme ⟶ V.scheme) (hj : j.left.hom U.point = V.point)
     (hsurj : Function.Surjective ((V.scheme.left.obj.presheaf.stalkCongr (.of_eq hj.symm)).hom ≫
       j.left.hom.stalkMap U.point).hom)
     (hsq : yoneda.map j ≫ V.toSpace = U.toSpace ≫ W.subspace.ι)
@@ -227,10 +229,10 @@ theorem rationalFunctionsToTotalFractionRing_rationalFunctionMap_eq_mk'_of_isFla
     (hY : IsAlgebraicSpace B S hS Y) (hintX : IsIntegralSpace B S hS X)
     (hintY : IsIntegralSpace B S hS Y) (f : X ⟶ Y)
     (hgen : pointsMap B S hS X f
-        (_root_.AlgebraicGeometry.Space.genericPoint B S hS hX hintX) =
-      _root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsReduced U.left.obj]
-    [IsLocallyNoetherian U.left.obj] [IsAffine V.left.obj] [IsLocallyNoetherian V.left.obj]
+        (genericPoint B S hS hX hintX) =
+      genericPoint B S hS hY hintY)
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine U.left.obj] [AlgebraicGeometry.IsReduced U.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] [AlgebraicGeometry.IsAffine V.left.obj] [AlgebraicGeometry.IsLocallyNoetherian V.left.obj]
     (cU : yoneda.obj U ⟶ X) (hcU : IsEtale B S hS cU) (cV : yoneda.obj V ⟶ Y)
     (hcV : IsFlat B S hS cV) (j : U ⟶ V) (hsq : yoneda.map j ≫ cV = cU ≫ f)
     (hj : (Γ(V.left.obj, ⊤))⁰ ≤ ((Γ(U.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j))
@@ -263,8 +265,8 @@ generated by the kernel of the stalk map of `j`, and `e` the presentation of tha
 theorem exists_sections_forall_rationalFunctionsToGenericTotalFractionRing_eq_mk'_of_isFlat
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXd : IsDecentSpace B S hS X) {x : points B S hS X}
-    (V : ElementaryEtaleNeighborhood B S hS X hX x) [IsAffine V.scheme.left.obj]
-    [IsLocallyNoetherian V.scheme.left.obj] (hY : IsAlgebraicSpace B S hS Y)
+    (V : ElementaryEtaleNeighborhood B S hS X hX x) [AlgebraicGeometry.IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj] (hY : IsAlgebraicSpace B S hS Y)
     (hintY : IsIntegralSpace B S hS Y) (f : X ⟶ Y) (hf : IsFlat B S hS f)
     (g : rationalFunctions B S hS hY) :
     ∃ (s : Γ(V.scheme.left.obj, ⊤)) (t : (Γ(V.scheme.left.obj, ⊤))⁰),
@@ -272,15 +274,15 @@ theorem exists_sections_forall_rationalFunctionsToGenericTotalFractionRing_eq_mk
         (_ : subspacePointSet B S hS X W.subspace ∈
           irreducibleComponents (points B S hS X))
         (hWN : HasEtaleLocalProperty B S hS W.subspace.toFunctor
-          (fun T : Scheme.{u} => IsLocallyNoetherian T))
+          (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
         (Z' : PrimeDivisor B S hS W.subspace.toFunctor)
         (hgen : pointsMap B S hS W.subspace.toFunctor (W.subspace.ι ≫ f)
-            (_root_.AlgebraicGeometry.Space.genericPoint B S hS W.isClosedSubspace.1
+            (genericPoint B S hS W.isClosedSubspace.1
               W.isIntegralSpace) =
-          _root_.AlgebraicGeometry.Space.genericPoint B S hS hY hintY)
+          genericPoint B S hS hY hintY)
         (U : ElementaryEtaleNeighborhood B S hS W.subspace.toFunctor W.isClosedSubspace.1
           (Z'.genericPoint B S hS W.subspace.toFunctor))
-        (_ : IsAffine U.scheme.left.obj) (j : U.scheme ⟶ V.scheme)
+        (_ : AlgebraicGeometry.IsAffine U.scheme.left.obj) (j : U.scheme ⟶ V.scheme)
         (hj : j.left.hom U.point = V.point)
         (_ : Function.Surjective ((V.scheme.left.obj.presheaf.stalkCongr (.of_eq hj.symm)).hom ≫
           j.left.hom.stalkMap U.point).hom)
@@ -328,3 +330,4 @@ theorem exists_sections_forall_rationalFunctionsToGenericTotalFractionRing_eq_mk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

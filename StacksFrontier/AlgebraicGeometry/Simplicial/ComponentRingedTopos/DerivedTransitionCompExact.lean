@@ -30,6 +30,7 @@ compositor `f_ψ^* ⋙ f_φ^* ≅ f_{ψ ≫ φ}^*` of pullbacks of sheaves of mo
   complexes, by the compositor of pullbacks acting on complexes.
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 attribute [local instance]
@@ -37,7 +38,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -106,3 +107,5 @@ theorem derivedTransitionCompComparison_isInducedBy :
         (S.transitionPullbackHomotopyComp_eq O ψ φ)))
 
 end CategoryTheory.SimplicialSiteSituation
+end
+end Stacks

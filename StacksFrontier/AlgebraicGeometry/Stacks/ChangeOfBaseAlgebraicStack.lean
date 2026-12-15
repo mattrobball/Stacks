@@ -88,15 +88,17 @@ and back up to the slice at `S'`. See the docstring of
 * [Stacks Project, Tag 04WV](https://stacks.math.columbia.edu/tag/04WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The representable presheaf of an object of a big fppf site is a sheaf.** The topology of a
@@ -137,11 +139,11 @@ Construction B is available: `CategoryTheory.Over.isStack_of_comp_forget_slice` 
 used: `AlgebraicGeometry.Stack.IsAlgebraicStack` is consumed at
 `CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}` throughout. -/
 theorem isStack_changeBase (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (h : 𝒳.p.IsStack (BigFppfOver.topology B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳).p.IsStack (BigFppfOver.topology B S' hS') :=
-  have h₁ : (𝒳.p ⋙ Over.forget (B.obj hS)).IsStack B.topology :=
-    Functor.isStack_comp_forget 𝒳.p (isSheaf_yoneda_bigFppfSite B _) h
-  Over.isStack_of_comp_forget_slice (B.obj hS') B.topology
+    (h : (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStack (changeBase B S S' hS hS' g 𝒳).p (BigFppfOver.topology B S' hS')) :=
+  have h₁ : (CategoryTheory.Functor.IsStack (𝒳.p ⋙ Over.forget (B.obj hS)) B.topology) :=
+    CategoryTheory.Functor.isStack_comp_forget 𝒳.p (isSheaf_yoneda_bigFppfSite B _) h
+  CategoryTheory.Over.isStack_of_comp_forget_slice (B.obj hS') B.topology
     (isSheaf_yoneda_bigFppfSite B _) (𝒳.p ⋙ Over.map g) h₁
 
 /-- **The stack-in-groupoids clause of Stacks 02ZI transfers along Construction A.** The
@@ -157,11 +159,11 @@ The hypothesis is the *sieve-indexed* condition of Stacks 026F, which is what di
 from `AlgebraicGeometry.Stack.isStackInGroupoids_changeBase`: that statement transfers the
 family-indexed condition at a fixed descent universe, whereas here the descent universe of the
 conclusion is free because the hypothesis does not mention one. -/
-theorem isStackInGroupoids_changeBase_of_isStack (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+theorem isStackInGroupoids_changeBase_of_isStack (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (BigFppfOver B S hS))
-    (h : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS)) :
-    (changeBase B S S' hS hS' g 𝒳.val).p.IsStackInGroupoids.{w}
-      (BigFppfOver.topology B S' hS') :=
+    (h : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))) :
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (changeBase B S S' hS hS' g 𝒳.val).p
+      (BigFppfOver.topology B S' hS')) :=
   (isStack_changeBase B S S' hS hS' g 𝒳.val h).isStackInGroupoids.{w}
     ((isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳.val).2 𝒳.isFiberedInGroupoids)
 
@@ -173,14 +175,14 @@ The two implications of Stacks 02ZJ turn the sieve-indexed condition into the fa
 at the index universe `u + 1` and back; the transfer itself is
 `AlgebraicGeometry.Stack.isStackInGroupoids_of_changeBase`. -/
 theorem isStack_of_isStack_changeBase
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (h : (changeBase B S S' hS hS' g 𝒳.val).p.IsStack (BigFppfOver.topology B S' hS')) :
-    𝒳.val.p.IsStack (BigFppfOver.topology B S hS) := by
-  have hfib : (changeBase B S S' hS hS' g 𝒳.val).p.IsFiberedInGroupoids :=
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (h : (CategoryTheory.Functor.IsStack (changeBase B S S' hS hS' g 𝒳.val).p (BigFppfOver.topology B S' hS'))) :
+    (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)) := by
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (changeBase B S S' hS hS' g 𝒳.val).p) :=
     (isFiberedInGroupoids_changeBase_iff B S S' hS hS' g 𝒳.val).2 𝒳.isFiberedInGroupoids
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have _ : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  exact Functor.isStack_of_isStackInGroupoids
+  exact CategoryTheory.Functor.isStack_of_isStackInGroupoids
     (isStackInGroupoids_of_changeBase B S S' hS hS' g 𝒳.val
       (h.isStackInGroupoids.{u + 1} hfib))
 
@@ -194,16 +196,16 @@ universe of the conclusion is free, because the sieve-indexed conjunct of the st
 not depend on it. -/
 @[stacks 04X5 "algebraicity transfers back along Construction A"]
 theorem isAlgebraicStack_of_changeBase
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h : IsAlgebraicStack.{u, w'} B S' hS' (changeBase B S S' hS hS' g 𝒳.val)) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   classical
-  have hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS) :=
+  have hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)) :=
     isStack_of_isStack_changeBase B S S' hS hS' g 𝒳
       (isStack_of_isAlgebraicStack B S' hS' h)
   obtain ⟨hfib', -, hdiag', U', f', hrep', hprop'⟩ := h
   -- the presenting object of the site of `S'` has its structure morphism factoring through `g`
-  obtain ⟨h₀, hF, hh⟩ := Over.exists_eq_map_of_comp_map g U'.hom
+  obtain ⟨h₀, hF, hh⟩ := CategoryTheory.Over.exists_eq_map_of_comp_map g U'.hom
     (Over.iteratedSliceBackward U' ⋙ f'.toFunctor ⋙ 𝒳.val.p)
     (by
       calc (Over.iteratedSliceBackward U' ⋙ f'.toFunctor ⋙ 𝒳.val.p) ⋙ Over.map g
@@ -221,7 +223,7 @@ theorem isAlgebraicStack_of_changeBase
             (Over.iteratedSliceBackward U' ⋙ f'.toFunctor ⋙ 𝒳.val.p) =
           Over.forget (Over.mk h₀)
         rw [hF]
-        exact Over.iteratedSliceForward_comp_map (Over.mk h₀) }
+        exact CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk h₀) }
   have hcomp : BasedFunctor.comp a f' = changeBaseFunctor B S S' hS hS' g f₀ := rfl
   have hrepbig : IsRepresentableByAlgebraicSpaces B S' hS'
       (changeBaseFunctor B S S' hS hS' g f₀) := by
@@ -313,7 +315,7 @@ cross by `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_changeBaseFun
 and 0459 in the source variable along that identification. -/
 @[stacks 04X5 "algebraicity transfers along Construction A"]
 theorem isAlgebraicStack_changeBase
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsAlgebraicStack.{u, w'} B S' hS' (changeBase B S S' hS hS' g 𝒳.val) := by
   classical
@@ -328,7 +330,7 @@ theorem isAlgebraicStack_changeBase
       (𝒳' := schemeFibredCategory B S' hS' ((Over.map g).obj U))
       (𝒳 := changeBaseFiberedInGroupoids B S S' hS hS' g (schemeFibredCategory B S hS U))
       (𝒴 := changeBaseFiberedInGroupoids B S S' hS hS' g
-        (CatFiberedInGroupoids.mk 𝒳.val hfib))
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hfib))
       (changeBaseFunctor B S S' hS hS' g f) _
       (factorSliceInverse B S S' hS hS' g U) (Iso.refl _)).1 hrepb
   -- pin the universe of the locality instances, which the relative property does not determine
@@ -336,12 +338,12 @@ theorem isAlgebraicStack_changeBase
       (Space.Topology.fppf.precoverage.{u, u} B S' hS') := inferInstance
   have _ : (Space.smoothMorphismProperty B S' hS').IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S' hS') := inferInstance
-  let 𝒳b := changeBaseFiberedInGroupoids B S S' hS hS' g (CatFiberedInGroupoids.mk 𝒳.val hfib)
+  let 𝒳b := changeBaseFiberedInGroupoids B S S' hS hS' g (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hfib)
   let a := factorSliceInverse B S S' hS hS' g U
   let bId : 𝒳b.val ⥤ᵇ 𝒳b.val := BasedFunctor.id 𝒳b.val
   have _ : Functor.IsEquivalence bId.toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳b.val.obj))
-  let fh : schemeFibredCategory B S hS U ⟶ CatFiberedInGroupoids.mk 𝒳.val hfib :=
+  let fh : schemeFibredCategory B S hS U ⟶ CategoryTheory.CatFiberedInGroupoids.mk 𝒳.val hfib :=
     Bicategory.InducedBicategory.mkHom f
   let fprime : schemeFibredCategory B S' hS' ((Over.map g).obj U) ⟶ 𝒳b :=
     Bicategory.InducedBicategory.mkHom
@@ -394,3 +396,4 @@ lemma changeBaseAlgebraicStacks_val (𝒳 : AlgebraicStacks.{u, w} B S hS) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

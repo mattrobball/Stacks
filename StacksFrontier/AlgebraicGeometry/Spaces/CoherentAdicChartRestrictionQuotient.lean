@@ -49,17 +49,19 @@ compatibly with the two projections from `ρ M`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The additive presheaf map underlying `chartRestrictionSheafMap`. -/
 def chartRestrictionPresheafHom {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
@@ -127,12 +129,12 @@ theorem pow_smul_top_chartRestrictionSheaf_idealPowerQuotient_eq_bot
   exact congrArg ULift.up h
 
 /-- The zero morphism out of the sheaf of modules underlying a subsheaf on a scheme. -/
-local instance zeroHomOfSchemeSheafOfModules {Y : Scheme.{u}}
+local instance zeroHomOfSchemeSheafOfModules {Y : AlgebraicGeometry.Scheme.{u}}
     (A : SheafOfModules.{u} Y.ringCatSheaf) (N : Y.Modules) : Zero (A ⟶ N) :=
   HasZeroMorphisms.zero (C := Y.Modules) A N
 
 /-- A sheaf submodule contained in the sectionwise kernel of a morphism is killed by it. -/
-theorem ι_comp_eq_zero_of_le_kernelSubmodule {Y : Scheme.{u}}
+theorem ι_comp_eq_zero_of_le_kernelSubmodule {Y : AlgebraicGeometry.Scheme.{u}}
     {N P : Y.Modules} (f : N ⟶ P) (Q : N.Submodule)
     (h : Q ≤ Stacks.Algebraization.kernelSubmodule f) : Q.ι ≫ f = 0 := by
   ext U x
@@ -174,7 +176,7 @@ include hIbar in
 /-- **The comparison of the two quotients is an isomorphism**: over an affine open `O` of the
 chart's scheme both sides are `M(Z) / 𝓘(Z) ^ k M(Z)` for the affine chart `Z` cut out by `O`. -/
 theorem isIso_chartRestrictionQuotientHom
-    (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules) (hM : M.IsQuasicoherentOnSite) :
+    (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso (chartRestrictionQuotientHom B S hS X 𝓘 M A Ibar hIbar k) := by
   have hMc := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property M hM
   have : (chartRestrictionSheaf B S hS X M A).IsQuasicoherent :=
@@ -219,3 +221,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

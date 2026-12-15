@@ -62,11 +62,13 @@ component, has codimension at least two.
 * [Stacks Project, Tag 0B2T](https://stacks.math.columbia.edu/tag/0B2T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -99,7 +101,7 @@ is used is immaterial: the locus is only ever an upper bound for the rank-drop l
 @[no_expose] public def leadingMinorLocus :
     Set (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) :=
   determinantHypersurface k V ∩
-    ((Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+    ((AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
         (minorForm k V (leadingIndex k V) (leadingIndex k V)) :
       (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))).Opens) :
       Set (projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))))ᶜ
@@ -108,7 +110,7 @@ omit [IsAlgClosed k] in
 /-- The leading-minor locus is closed. -/
 public theorem isClosed_leadingMinorLocus : IsClosed (leadingMinorLocus k V) :=
   (isClosed_determinantHypersurface k V).inter
-    (Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+    (AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
       (minorForm k V (leadingIndex k V) (leadingIndex k V))).isOpen.isClosed_compl
 
 omit [IsAlgClosed k] in
@@ -123,11 +125,11 @@ public theorem coe_mem_zeroLocus_minorForm_iff {m : ℕ}
     (p : ClosedPoints k (Module.Dual k (V →ₗ[k] V))) (g : V →ₗ[k] V) (hg : g ≠ 0)
     (hpg : dualEndClosedPointsEquiv k V p = Projectivization.mk k g hg) :
     (p : projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V))) ∉
-        Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
+        AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k (Module.Dual k (V →ₗ[k] V)))
           (minorForm k V s t) ↔
       ((LinearMap.toMatrix (Module.finBasis k V) (Module.finBasis k V) g).submatrix s t).det
         = 0 := by
-  rw [Proj.mem_basicOpen, not_not, val_eq_linearFunctionalPoint k V p g hg hpg,
+  rw [AlgebraicGeometry.Proj.mem_basicOpen, not_not, val_eq_linearFunctionalPoint k V p g hg hpg,
     linearFunctionalPoint_mem,
     SymPow.symAlgMap_eq_zero_iff_lift_eq_zero _ (minorForm_mem_symmetricPower k V s t),
     lift_eval_minorForm]
@@ -297,15 +299,15 @@ public theorem two_le_codimension_of_mem_of_isClosed_ssubset {T : Type*} [Topolo
     [IrreducibleSpace T] {W Z : Set T} (hW : IsClosed W) (hZc : IsClosed Z)
     (hZ : IsIrreducible Z) (hWZ : W ⊆ Z) (hWne : W ≠ Z) (hZne : Z ≠ Set.univ)
     {x : T} (hx : x ∈ W) :
-    (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   have hxW : closure ({x} : Set T) ⊆ W :=
     hW.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr hx)
   refine two_le_codimension_of_lt_lt (B := ⟨Z, hZ, hZc⟩)
     (C := ⟨Set.univ, IrreducibleSpace.isIrreducible_univ _, isClosed_univ⟩)
     (irreducibleCloseds_lt_of_subset_of_ne ?_ ?_) (irreducibleCloseds_lt_of_subset_of_ne ?_ ?_)
-  · rw [IrreducibleCloseds.coe_closureSingleton]
+  · rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
     exact hxW.trans hWZ
-  · rw [IrreducibleCloseds.coe_closureSingleton]
+  · rw [TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
     intro hcar
     have hcar' : closure ({x} : Set T) = Z := hcar
     exact hWne (Set.Subset.antisymm hWZ (by rw [← hcar']; exact hxW))
@@ -337,7 +339,7 @@ public theorem two_le_codimension_of_mem_leadingMinorLocus
     (h2 : 2 ≤ Module.finrank k V)
     (x : projectiveSpaceOfModule k (Module.Dual k (V →ₗ[k] V)))
     (hx : x ∈ leadingMinorLocus k V) :
-    (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x) := by
+    (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   have hV0 : 0 < Module.finrank k V := by omega
   have : FiniteDimensional k (V →ₗ[k] V) := inferInstance
   have : FiniteDimensional k (Module.Dual k (V →ₗ[k] V)) := inferInstance
@@ -355,3 +357,4 @@ public theorem two_le_codimension_of_mem_leadingMinorLocus
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

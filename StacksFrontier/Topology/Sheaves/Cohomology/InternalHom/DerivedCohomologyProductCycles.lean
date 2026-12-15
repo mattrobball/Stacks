@@ -190,7 +190,7 @@ theorem derivedTensorKFlatRepresentativeIso_hom_mapBifunctorMap :
         (kFlatRepresentativeIso Rc (DerivedCategory.Q.obj P)).inv
         (kFlatRepresentativeIso Rc (DerivedCategory.Q.obj Q)).inv ≫
       derivedTensorMap Rc (DerivedCategory.Q.map w) (DerivedCategory.Q.map v) = 𝟙 _ := by
-    rw [RingedSite.derivedTensorMap_comp, h1, h2, RingedSite.derivedTensorMap_id]
+    rw [AlgebraicGeometry.RingedSite.derivedTensorMap_comp, h1, h2, AlgebraicGeometry.RingedSite.derivedTensorMap_id]
   have hhom : (derivedTensorKFlatRepresentativeIso Rc (DerivedCategory.Q.obj P)
         (DerivedCategory.Q.obj Q)).hom =
       derivedTensorMap Rc (kFlatRepresentativeIso Rc (DerivedCategory.Q.obj P)).inv
@@ -389,17 +389,17 @@ section Composition
 
 variable (K L M : CochainComplex (StructureSheafModules Rc) ℤ)
   (wLM : kFlatRepresentative Rc
-      (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⟶
-    (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+      (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⟶
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
   (hwLM : DerivedCategory.Q.map wLM =
     (kFlatRepresentativeIso Rc
-      (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)).hom)
+      (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)).hom)
   (vKL : kFlatRepresentative Rc
-      (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) ⟶
-    (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
+      (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) ⟶
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
   (hvKL : DerivedCategory.Q.map vKL =
     (kFlatRepresentativeIso Rc
-      (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom)
+      (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom)
 
 include hwLM hvKL in
 /-- **The composition product on the cohomology sheaves of derived internal Homs is the
@@ -416,34 +416,34 @@ of internal Hom complexes of Stacks 0A91, so the identification of the two pairi
 composition morphism induces on cohomology. -/
 theorem homComplexDerivedComposition_derivedCohomologyTensorProduct (i j : ℤ) :
     derivedCohomologyTensorProduct Rc
-          (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
-          (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
         (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)).map
-          (RingedSite.homComplexDerivedComposition (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
             (canonicalDerivedTensorProduct (ringedSite Rc)) K L M) ≫
         ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (i + j)).app
-          (RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom =
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom =
       (((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj).hom ⊗ₘ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj).hom ⊗ₘ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj).hom) ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj).hom) ≫
         homologyComposition Rc K L M i j := by
-  have hdc : RingedSite.homComplexDerivedComposition (ringedSite Rc)
+  have hdc : AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
       (canonicalDerivedTensorProduct (ringedSite Rc)) K L M =
       (canonicalDerivedTensorProduct (ringedSite Rc)).toTensor
-          (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj ≫
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj ≫
         DerivedCategory.Q.map (compositionTotalMap Rc K L M) := rfl
   have hnat := DerivedCategory.homologyFunctorFactors_hom_naturality
     (compositionTotalMap Rc K L M) (i + j)
   rw (transparency := .default) [hdc, Functor.map_comp,
     Category.assoc (f := (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)).map
       ((canonicalDerivedTensorProduct (ringedSite Rc)).toTensor
-        (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
-        (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)),
+        (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
+        (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)),
     hnat, reassoc_of% toTensor_derivedCohomologyTensorProduct Rc
-      (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
-      (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj wLM hwLM vKL hvKL i j]
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj wLM hwLM vKL hvKL i j]
   rfl
 
 
@@ -455,27 +455,27 @@ product. -/
 theorem homologyComposition_eq_derived (i j : ℤ) :
     homologyComposition Rc K L M i j =
       (((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).inv ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).inv ≫
         (derivedCohomologyTensorProduct Rc
-            (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
-            (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
           (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)).map
-              (RingedSite.homComplexDerivedComposition (ringedSite Rc)
+              (AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
                 (canonicalDerivedTensorProduct (ringedSite Rc)) K L M) ≫
             ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (i + j)).app
-              (RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom) := by
+              (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom) := by
   rw (transparency := .default)
     [homComplexDerivedComposition_derivedCohomologyTensorProduct Rc K L M wLM hwLM vKL hvKL i j,
       show (((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj).hom ⊗ₘ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj).hom ⊗ₘ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj).hom) =
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj).hom) =
         (((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom from rfl,
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).hom from rfl,
       Iso.inv_hom_id_assoc]
 
 /-- **The bilinear pairing on local sections is the composition pairing read through the unit of
@@ -488,8 +488,8 @@ theorem homologyMul_eq_toBilinear (i j : ℤ) :
     homologyMul Rc K L M i j =
       PresheafOfModules.toBilinear
         (((Tensor.sheafificationForgetAdjunction (ringedSite Rc).O).unit.app
-            (((RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.homology i).val ⊗
-              ((RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.homology j).val)) ≫
+            (((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.homology i).val ⊗
+              ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.homology j).val)) ≫
           (homologyComposition Rc K L M i j).val) := rfl
 
 end Composition
@@ -520,8 +520,8 @@ end KInjective
 section CompositionKInjective
 
 variable (K L M : CochainComplex (StructureSheafModules Rc) ℤ)
-      [(RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.IsKInjective]
-      [(RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.IsKInjective]
+      [(AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj.IsKInjective]
+      [(AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj.IsKInjective]
 
 /-- **The derived composition product on the cohomology sheaves of internal Homs is the
 cycle-level composition pairing**, with no hypothesis beyond K-injectivity of the two internal
@@ -531,22 +531,22 @@ K-injective and `L` is K-flat, and whenever `L` is K-injective and `K` is K-flat
 theorem homologyComposition_eq_derived_of_isKInjective (i j : ℤ) :
     homologyComposition Rc K L M i j =
       (((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) i).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj) ⊗ᵢ
           ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) j).app
-            (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).inv ≫
+            (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)).inv ≫
         (derivedCohomologyTensorProduct Rc
-            (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
-            (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj) i j ≫
           (DerivedCategory.homologyFunctor (StructureSheafModules Rc) (i + j)).map
-              (RingedSite.homComplexDerivedComposition (ringedSite Rc)
+              (AlgebraicGeometry.RingedSite.homComplexDerivedComposition (ringedSite Rc)
                 (canonicalDerivedTensorProduct (ringedSite Rc)) K L M) ≫
             ((DerivedCategory.homologyFunctorFactors (StructureSheafModules Rc) (i + j)).app
-              (RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom) :=
+              (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K M).obj).hom) :=
   homologyComposition_eq_derived Rc K L M
-    (kFlatRepresentativeComparison Rc (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
-    (Q_map_kFlatRepresentativeComparison Rc (RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
-    (kFlatRepresentativeComparison Rc (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
-    (Q_map_kFlatRepresentativeComparison Rc (RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
+    (kFlatRepresentativeComparison Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+    (Q_map_kFlatRepresentativeComparison Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) L M).obj)
+    (kFlatRepresentativeComparison Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
+    (Q_map_kFlatRepresentativeComparison Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) K L).obj)
       i j
 
 end CompositionKInjective

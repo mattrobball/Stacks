@@ -186,7 +186,7 @@ lemma exists_isIntegral_aeval {k : Type*} [Field k] {n : ℕ} {S : Type*} [CommR
     have hfun : (fun i => (Polynomial.aevalTower
         (MvPolynomial.aeval y : (MvPolynomial (Fin n) k) →ₐ[k] S) (x 0)) (g i))
         = x := by
-      refine funext (Fin.cases ?_ ?_)
+      refine _root_.funext (Fin.cases ?_ ?_)
       · simp [hg]
       · intro i
         simp only [hg, Fin.cons_succ, map_add, map_pow, Polynomial.aevalTower_X,
@@ -437,7 +437,7 @@ is the Krull dimension of `S`. -/
 @[stacks 00OY "Stated for a nonzero `k`-algebra with a finite generating set `s` rather than for a
 presentation `k[x_1, …, x_n]/I`, the source's `ℤ`-subalgebra being `Algebra.adjoin ℤ s`; the map
 `k[y_1, …, y_r] → S` is pinned as `MvPolynomial.aeval y`. See the module docstring."]
-public theorem exists_finite_inj_aeval_ringKrullDim_eq_of_adjoin_eq_top (k : Type*) {S : Type*}
+public theorem _root_.Stacks.exists_finite_inj_aeval_ringKrullDim_eq_of_adjoin_eq_top (k : Type*) {S : Type*}
     [Field k] [CommRing S] [Nontrivial S] [Algebra k S] {s : Set S} (hs : s.Finite)
     (hgen : Algebra.adjoin k s = ⊤) :
     ∃ (r : ℕ) (y : Fin r → S), (∀ i, y i ∈ Algebra.adjoin ℤ s) ∧
@@ -454,7 +454,7 @@ dimension of `S` is `r`. So every `r` produced by Noether normalization is `dim 
 Lemma 00OK (`Algebra.IsIntegral.ringKrullDim_eq`) and
 `MvPolynomial.ringKrullDim_of_isNoetherianRing`; no finite generation hypothesis is needed. The
 existence part is `exists_finite_inj_aeval_ringKrullDim_eq_of_adjoin_eq_top`."]
-public theorem ringKrullDim_eq_of_aeval_injective_of_finite (k : Type*) {S : Type*}
+public theorem _root_.Stacks.ringKrullDim_eq_of_aeval_injective_of_finite (k : Type*) {S : Type*}
     [Field k] [CommRing S] [Algebra k S] {r : ℕ} (y : Fin r → S)
     (hinj : Function.Injective (MvPolynomial.aeval y : MvPolynomial (Fin r) k →ₐ[k] S))
     (hfin : (MvPolynomial.aeval y : MvPolynomial (Fin r) k →ₐ[k] S).Finite) :
@@ -465,7 +465,7 @@ public theorem ringKrullDim_eq_of_aeval_injective_of_finite (k : Type*) {S : Typ
     ⟨RingHom.Finite.to_isIntegral hfin⟩
   have : FaithfulSMul (MvPolynomial (Fin r) k) S :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  rw [← Algebra.IsIntegral.ringKrullDim_eq (MvPolynomial (Fin r) k) S,
+  rw [← Stacks.Algebra.IsIntegral.ringKrullDim_eq (MvPolynomial (Fin r) k) S,
     MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
     zero_add, ENat.card_eq_coe_natCard, Nat.card_fin]
   rfl
@@ -782,7 +782,7 @@ private theorem exists_subalgebra_finite_of_isLocalization (R S : Type*) [CommRi
   have hcgen : ∀ x ∈ g, ∃ c ∈ nonZeroDivisors R,
       (aeval z : MvPolynomial (Fin r) R →ₐ[R] S).toRingHom.IsIntegralElem (c • x) := fun x _ ↦
     exists_mem_smul_isIntegralElem_aeval (nonZeroDivisors R)
-      (by rw [funext hz]; exact RingHom.Finite.to_isIntegral hyfin _)
+      (by rw [_root_.funext hz]; exact RingHom.Finite.to_isIntegral hyfin _)
   choose! c hcM hcint using hcgen
   set f : R := ∏ x ∈ g, c x with hfdef
   have hf0 : f ≠ 0 := Finset.prod_ne_zero_iff.mpr fun x hx ↦ nonZeroDivisors.ne_zero (hcM x hx)
@@ -809,7 +809,7 @@ private theorem exists_subalgebra_finite_of_isLocalization (R S : Type*) [CommRi
   refine ⟨r, Algebra.adjoin R gens, fun i ↦ ⟨z i, hzS' i⟩, f, hf0,
     injective_aeval_of_injective_aeval_val
       (injective_aeval_of_injective_aeval_map (K := K) (T := T)
-        (IsLocalization.injective K le_rfl) (by rw [funext hz]; exact hyinj)),
+        (IsLocalization.injective K le_rfl) (by rw [_root_.funext hz]; exact hyinj)),
     finite_aeval_of_isIntegralElem hzS' (Algebra.FiniteType.adjoin_of_finite
       ((Set.finite_range z).union (g.finite_toSet.image _)))
       fun v hv ↦ isIntegralElem_of_mem_adjoin _ hgint hv,
@@ -912,7 +912,7 @@ of `f`; the last condition says precisely that `S'_f ≅ S_f`. -/
 @[stacks 07NA "The chain `R → R[y_1, …, y_d] → S' → S` is realized with `S'` a `Subalgebra R S` and
 the middle map `MvPolynomial.aeval y`; `S'_f ≅ S_f` is stated in the elementary form
 `∀ x : S, ∃ n, f ^ n • x ∈ S'`. See the module docstring."]
-public theorem exists_subalgebra_finite_inj_aeval_pow_smul_mem (R S : Type*) [CommRing R]
+public theorem _root_.Stacks.exists_subalgebra_finite_inj_aeval_pow_smul_mem (R S : Type*) [CommRing R]
     [IsDomain R] [CommRing S] [Algebra R S] [FaithfulSMul R S] [Algebra.FiniteType R S] :
     ∃ (d : ℕ) (S' : Subalgebra R S) (y : Fin d → S') (f : R), f ≠ 0 ∧
       Function.Injective (MvPolynomial.aeval y : MvPolynomial (Fin d) R →ₐ[R] S') ∧

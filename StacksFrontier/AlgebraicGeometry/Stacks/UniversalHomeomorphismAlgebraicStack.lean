@@ -66,20 +66,22 @@ objects, distinguished by namespace as elsewhere in this library.
 * [Stacks Project, Tag 0CI9](https://stacks.math.columbia.edu/tag/0CI9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The map on points of a based functor whose underlying functor is an equivalence of categories
 is a homeomorphism for the topology of Tag 04XL. -/
 theorem isHomeomorph_pointsMap_of_isEquivalence
-    (𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F : 𝒜.val ⥤ᵇ 𝒞.val) (hF : F.toFunctor.IsEquivalence) :
     @IsHomeomorph (points B S hS 𝒜.val 𝒜.property) (points B S hS 𝒞.val 𝒞.property)
       (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞)
@@ -96,9 +98,9 @@ which are homeomorphisms on points together: the comparison 1-morphism has an un
 equivalence of categories, so its map on points is a homeomorphism, and it identifies the two
 projections. -/
 theorem isHomeomorph_pointsMap_fst_congr
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} (P Q : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @IsHomeomorph _ _ (pointTopology B S hS P.pt) (pointTopology B S hS 𝒵)
       (pointsMap B S hS P.pt.val P.pt.property 𝒵.property P.fst.hom)) :
     @IsHomeomorph _ _ (pointTopology B S hS Q.pt) (pointTopology B S hS 𝒵)
@@ -109,13 +111,13 @@ theorem isHomeomorph_pointsMap_fst_congr
   let a := Quotient.out (hP.from Q)
   rw [pointsMap_fst_comp_eq B S hS a]
   exact h.comp (isHomeomorph_pointsMap_of_isEquivalence B S hS Q.pt P.pt a.hom.hom
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ hP a))
 
 namespace AlgebraicStacks
 
 universe w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks over `S` *is a homeomorphism on points* when the map
 `|𝒳| → |𝒴|` it induces on the topological spaces of points of Stacks 04XG and 04XL is a
@@ -172,7 +174,7 @@ theorem universalHomeomorphism_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, 
     (A.paste C).underlying
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)).underlying
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-      (Bicategory.isTwoFibreProduct_paste hA hC))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hA hC))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)))
     (isHomeomorphOnPoints_comp B S hS C.fst A.fst (hf A.pt A.snd) (hg 𝒲 k))
@@ -182,3 +184,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

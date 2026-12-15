@@ -98,7 +98,7 @@ act on `G` through `Stacks.Divisors.idealActionFactor`. -/
 noncomputable def twistedRetraction (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
     {F G : X.Modules} (lam : F ⟶ G) [Mono lam]
     (hlam : idealAction D G ≫ cokernel.π lam = 0) :
-    G ⟶ Scheme.Modules.tensorObj F (invertibleSheaf' D) :=
+    G ⟶ AlgebraicGeometry.Scheme.Modules.tensorObj F (invertibleSheaf' D) :=
   Stacks.Monoidal.invertibleTwistedRetraction (C := X.Modules)
     (Stacks.SheafOfModules.Scheme.evaluationIso X (negativeTwist' D))
     (idealActionFactor D lam hlam)
@@ -115,7 +115,7 @@ theorem comp_twistedRetraction (D : X.IdealSheafData) [IsEffectiveCartierDivisor
     {F G : X.Modules} (lam : F ⟶ G) [Mono lam]
     (hlam : idealAction D G ≫ cokernel.π lam = 0) :
     lam ≫ twistedRetraction D lam hlam = tensorCanonicalSection D F := by
-  have hnu : Scheme.Modules.tensorLeftMap (negativeTwist' D) lam ≫
+  have hnu : AlgebraicGeometry.Scheme.Modules.tensorLeftMap (negativeTwist' D) lam ≫
       idealActionFactor D lam hlam = idealAction D F := by
     rw [← cancel_mono lam, Category.assoc, idealActionFactor_comp]
     exact Stacks.Monoidal.whiskerLeft_comp_unitAction (C := X.Modules)

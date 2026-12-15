@@ -72,15 +72,17 @@ arbitrary fpqc covering.
 * [Stacks Project, Tag 0F1W](https://stacks.math.columbia.edu/tag/0F1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentData
 
@@ -103,9 +105,9 @@ hence ind-quasi-affine (Stacks 0F1W), morphism. -/
   sga "3 VIII 1.7.2" "more general",
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "partial"]
-theorem isFamilyEffective_of_isQuasiAffineHom {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+theorem isFamilyEffective_of_isQuasiAffineHom {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData f) (hD : ∀ i, IsQuasiAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
   have := isQuasiAffineHom_isZariskiLocalAtTarget.{u}
@@ -122,3 +124,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

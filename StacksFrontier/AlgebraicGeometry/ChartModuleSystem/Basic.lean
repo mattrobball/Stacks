@@ -39,11 +39,13 @@ uniform with the morphisms along a morphism of schemes
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 section restrictScalarsAlong
 
@@ -61,7 +63,7 @@ def restrictScalarsAlong (f : M →ₛₗ[σ] N) :
 
 /-- `LinearMap.restrictScalarsAlong` does not change the underlying function. -/
 @[simp] theorem restrictScalarsAlong_apply (f : M →ₛₗ[σ] N) (m : M) :
-    f.restrictScalarsAlong m = f m :=
+    (LinearMap.restrictScalarsAlong f m) = f m :=
   rfl
 
 end restrictScalarsAlong
@@ -75,7 +77,7 @@ def IsBaseChangeAlong (f : M →ₛₗ[σ] N) : Prop :=
   letI := σ.toAlgebra
   letI : Module R N := Module.compHom N σ
   haveI : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  IsBaseChange S f.restrictScalarsAlong
+  IsBaseChange S (LinearMap.restrictScalarsAlong f)
 
 namespace IsBaseChangeAlong
 
@@ -83,33 +85,33 @@ variable {f : M →ₛₗ[σ] N} {Q : Type*} [AddCommGroup Q] [Module S Q]
 
 /-- The universal property of a base change: a `σ`-semilinear map out of `M` into an `S`-module
 extends uniquely to an `S`-linear map out of `N`. -/
-noncomputable def lift (h : f.IsBaseChangeAlong) (g : M →ₛₗ[σ] Q) : N →ₗ[S] Q :=
+noncomputable def lift (h : (LinearMap.IsBaseChangeAlong f)) (g : M →ₛₗ[σ] Q) : N →ₗ[S] Q :=
   letI := σ.toAlgebra
   letI : Module R N := Module.compHom N σ
   letI : Module R Q := Module.compHom Q σ
   haveI : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   haveI : IsScalarTower R S Q := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  IsBaseChange.lift h g.restrictScalarsAlong
+  IsBaseChange.lift h (LinearMap.restrictScalarsAlong g)
 
 /-- The lift of `g` extends `g`. -/
-theorem lift_apply (h : f.IsBaseChangeAlong) (g : M →ₛₗ[σ] Q) (m : M) :
+theorem lift_apply (h : (LinearMap.IsBaseChangeAlong f)) (g : M →ₛₗ[σ] Q) (m : M) :
     h.lift g (f m) = g m :=
   let := σ.toAlgebra
   let : Module R N := Module.compHom N σ
   let : Module R Q := Module.compHom Q σ
   have : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower R S Q := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  IsBaseChange.lift_eq h g.restrictScalarsAlong m
+  IsBaseChange.lift_eq h (LinearMap.restrictScalarsAlong g) m
 
 /-- Two semilinear maps out of a base change agreeing on the image of `f` are equal. -/
-theorem ext (h : f.IsBaseChangeAlong) {T : Type*} [Semiring T] {σ' : S →+* T} {P : Type*}
+theorem ext (h : (LinearMap.IsBaseChangeAlong f)) {T : Type*} [Semiring T] {σ' : S →+* T} {P : Type*}
     [AddCommGroup P] [Module T P] {φ₁ φ₂ : N →ₛₗ[σ'] P} (hφ : ∀ m, φ₁ (f m) = φ₂ (f m)) :
     φ₁ = φ₂ := by
   let := σ.toAlgebra
   let : Module R N := Module.compHom N σ
   let : Module S P := Module.compHom P σ'
   have : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have := IsBaseChange.algHom_ext (Q := P) h φ₁.restrictScalarsAlong φ₂.restrictScalarsAlong hφ
+  have := IsBaseChange.algHom_ext (Q := P) h (LinearMap.restrictScalarsAlong φ₁) (LinearMap.restrictScalarsAlong φ₂) hφ
   exact LinearMap.ext fun n => LinearMap.congr_fun this n
 
 end IsBaseChangeAlong
@@ -119,18 +121,19 @@ localization of `R` away from `g`, a `σ`-semilinear map exhibits its target as 
 its source exactly when, read `R`-linearly, it is a localization away from `g`. -/
 theorem isBaseChangeAlong_iff_isLocalizedModule (g : R)
     (hσ : letI := σ.toAlgebra; IsLocalization.Away g S) (f : M →ₛₗ[σ] N) :
-    f.IsBaseChangeAlong ↔
+    (LinearMap.IsBaseChangeAlong f) ↔
       letI : Module R N := Module.compHom N σ
-      IsLocalizedModule (Submonoid.powers g) f.restrictScalarsAlong := by
+      IsLocalizedModule (Submonoid.powers g) (LinearMap.restrictScalarsAlong f) := by
   let := σ.toAlgebra
   let : Module R N := Module.compHom N σ
   have : IsScalarTower R S N := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  exact (isLocalizedModule_iff_isBaseChange (Submonoid.powers g) S f.restrictScalarsAlong).symm
+  exact (isLocalizedModule_iff_isBaseChange (Submonoid.powers g) S (LinearMap.restrictScalarsAlong f)).symm
 
 
 end LinearMap
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An index of affine charts of a scheme `Y`.** A family `V` of affine opens of `Y`, indexed by
 a type `ι`, with a refinement relation `Refines c' c` (read: `c'` refines `c`) such that
@@ -144,7 +147,7 @@ a type `ι`, with a refinement relation `Refines c' c` (read: `c'` refines `c`) 
 These are the axioms under which a family of modules on the charts, with restriction maps along
 refinements that are localizations, glues to a sheaf of modules on `Y`
 (`AlgebraicGeometry.ChartModuleSystem`). -/
-structure Scheme.AffineChartIndex (Y : Scheme.{u}) where
+structure Scheme.AffineChartIndex (Y : AlgebraicGeometry.Scheme.{u}) where
   /-- The index type of the charts. -/
   ι : Type u
   /-- The affine open of `Y` attached to a chart. -/
@@ -168,11 +171,12 @@ structure Scheme.AffineChartIndex (Y : Scheme.{u}) where
     ∃ c₃, Refines c₃ c₁ ∧ Refines c₃ c₂ ∧ y ∈ (V c₃).val
 
 namespace Scheme.AffineChartIndex
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {Y : Scheme.{u}} (I : Y.AffineChartIndex)
+variable {Y : AlgebraicGeometry.Scheme.{u}} (I : (AffineChartIndex Y))
 
 /-- The open of a chart is affine. -/
-theorem isAffineOpen (c : I.ι) : IsAffineOpen (I.V c).val :=
+theorem isAffineOpen (c : I.ι) : AlgebraicGeometry.IsAffineOpen (I.V c).val :=
   (I.V c).property
 
 /-- A refinement of a chart is contained in it. -/
@@ -207,7 +211,7 @@ theorem isBasis : Opens.IsBasis (Set.range fun c => (I.V c).val) := by
 
 end Scheme.AffineChartIndex
 
-open Scheme
+open Scheme _root_.AlgebraicGeometry.Scheme
 
 /-- **A system of modules on the affine charts of an index `I`, with localization restriction
 maps.** For each chart `c` a `Γ(Y, V c)`-module `M c`; for each refinement `c'` of `c` a map
@@ -220,7 +224,7 @@ Since `V c'` is a basic open `D(g)` of `V c` and `Γ(Y, D(g))` is the localizati
 `g` (`AlgebraicGeometry.ChartModuleSystem.isLocalizedModule_ρ`); conversely the base change
 condition can be verified from that localization condition with
 `AlgebraicGeometry.Scheme.AffineChartIndex.isBaseChangeAlong_iff_isLocalizedModule`. -/
-structure ChartModuleSystem {Y : Scheme.{u}} (I : Y.AffineChartIndex) where
+structure ChartModuleSystem {Y : AlgebraicGeometry.Scheme.{u}} (I : (AffineChartIndex Y)) where
   /-- The module on a chart. -/
   M : I.ι → Type u
   /-- The additive structure of the module on a chart. -/
@@ -235,8 +239,9 @@ structure ChartModuleSystem {Y : Scheme.{u}} (I : Y.AffineChartIndex) where
   ρ_ρ : ∀ {c'' c' c : I.ι} (h' : I.Refines c'' c') (h : I.Refines c' c) (x : M c),
     ρ h' (ρ h x) = ρ (I.refines_trans h' h) x
   /-- Each restriction map is a base change along the restriction of functions. -/
-  isBaseChangeAlong_ρ : ∀ {c' c : I.ι} (h : I.Refines c' c), (ρ h).IsBaseChangeAlong
+  isBaseChangeAlong_ρ : ∀ {c' c : I.ι} (h : I.Refines c' c), (LinearMap.IsBaseChangeAlong (ρ h))
 
 attribute [instance] ChartModuleSystem.addCommGroup ChartModuleSystem.module
 
 end AlgebraicGeometry
+end Stacks

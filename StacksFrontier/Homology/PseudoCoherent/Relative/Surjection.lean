@@ -22,7 +22,8 @@ whose restriction of scalars to `P` is `m`-pseudo-coherent is `m`-pseudo-coheren
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open StacksDraft.PseudoCoherence
 
 universe u
@@ -81,3 +82,4 @@ theorem isRelativelyPseudoCoherentFrom_iff_of_flat {R A : Type u} [CommRing R] [
   isRelativelyPseudoCoherentFrom_iff_of_flat_aux K m
 
 end PseudoCoherence
+end Stacks

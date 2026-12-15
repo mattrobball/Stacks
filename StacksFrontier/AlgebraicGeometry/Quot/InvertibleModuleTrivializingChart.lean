@@ -70,15 +70,17 @@ mapping compatibly to both has only empty étale charts, and for `i = i'` the tw
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### From a trivialisation on a slice to a trivialisation on the chart -/
 
@@ -97,7 +99,7 @@ theorem nonempty_structureModule_iso_chartModuleRestriction (X : AlgebraicSpaces
 
 /-! ### A bounded étale covering by trivialising affine charts -/
 
-open Cardinal in
+open _root_.Cardinal in
 /-- **An invertible module on a scheme `U` of the site is trivial after pullback along each member
 of a bounded étale covering of `U` by affine schemes of the site.**  The family consists of
 étale morphisms `g i : X i ⟶ U` whose images cover `U`; it is indexed by a type of cardinality at
@@ -113,22 +115,22 @@ theorem exists_etaleCover_modulePullback_iso_structureModule (U : BigFppfOver B 
     (N : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hN : IsInvertibleModule (schemeSpace U) N) :
     ∃ (ι : Type u) (X : ι → BigFppfOver B S hS) (g : ∀ i, X i ⟶ U),
-      (∀ i, Etale ((BigFppfOver.toScheme B S hS).map (g i))) ∧
+      (∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g i))) ∧
       (∀ x : (BigFppfOver.toScheme B S hS).obj U,
         ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i))) ∧
-      #ι ≤ ((BigFppfOver.toScheme B S hS).obj U).size ∧
-      (∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤
-        ((BigFppfOver.toScheme B S hS).obj U).size) ∧
+      #ι ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ∧
+      (∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) ∧
       ∀ i, Nonempty (structureModule (schemeSpace (X i)) ≅
         (modulePullback B S hS (schemeSpaceMap (g i))).obj N) := by
   classical
-  set Y : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U with hYdef
+  set Y : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj U with hYdef
   let t : SmallEtale B S hS (schemeSpace U).obj := idEtaleChart B S hS U
   let xA : Y.affineOpens → SmallEtale B S hS (schemeSpace U).obj := fun A =>
     openChart B S hS (schemeSpace U).obj t A.val
-  have hxA : ∀ A, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hxA : ∀ A, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS (schemeSpace U).obj).obj (xA A))) := fun A =>
-    inferInstanceAs (IsAffine (A.val : Scheme.{u}))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (A.val : AlgebraicGeometry.Scheme.{u}))
   have hinv := Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hN
   choose T hT htriv using fun A =>
     exists_covering_unitIso_of_isInvertible B S hS (schemeSpace U) N hinv (xA A)
@@ -139,12 +141,12 @@ theorem exists_etaleCover_modulePullback_iso_structureModule (U : BigFppfOver B 
   let X : (Σ A : Y.affineOpens, Fin (n A)) → BigFppfOver B S hS := fun i =>
     (SmallEtale.toOver B S hS (schemeSpace U).obj).obj (z i.1 i.2)
   let g : ∀ i, X i ⟶ U := fun i => (SmallEtale.toOver B S hS (schemeSpace U).obj).map (ψ i)
-  have hget : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (g i)) := fun i =>
+  have hget : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g i)) := fun i =>
     etale_toScheme_toOver_map B S hS _ (ψ i)
   refine ⟨Σ A : Y.affineOpens, Fin (n A), X, g, hget, ?_, ?_, ?_, ?_⟩
   · intro y
     have hy : y ∈ (⊤ : Y.Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨A, hA⟩ := TopologicalSpace.Opens.mem_iSup.mp hy
     obtain ⟨k, w, hw⟩ := (Scheme.ofArrows_mem_etalePrecoverage_iff.mp (hzet A)).1 ⟨y, hA⟩
     refine ⟨⟨A, k⟩, w, ?_⟩
@@ -192,7 +194,7 @@ theorem hom_ext_of_isEmpty_chartScheme {Y : AlgebraicSpaces B S hS}
     (hY W.unop) σ
   exact (h _).trans (h _).symm
 
-open Cardinal in
+open _root_.Cardinal in
 /-- **Trivialisations along a bounded étale covering glue to one along a single surjective étale
 morphism.**  Let `g i : X i ⟶ U` be étale morphisms of the site whose images cover `U`, indexed
 by a type of cardinality at most `μ` with every `X i` of size at most `μ`, for a cardinal `μ` below
@@ -207,17 +209,17 @@ overlap of two distinct members there is nothing to check since the `j_i` are di
 member overlaps itself only along the diagonal since `j_i` is a monomorphism. -/
 theorem exists_surjective_etale_modulePullback_iso_of_etaleCover (U : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
-    (hN : N.IsQuasicoherentOnSite) {ι : Type u} (X : ι → BigFppfOver B S hS)
-    (g : ∀ i, X i ⟶ U) (hg : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (g i)))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) {ι : Type u} (X : ι → BigFppfOver B S hS)
+    (g : ∀ i, X i ⟶ U) (hg : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (g i)))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj U,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (e : ∀ i, structureModule (schemeSpace (X i)) ≅
       (modulePullback B S hS (schemeSpaceMap (g i))).obj N) :
     ∃ (c : BigFppfOver B S hS) (q : c ⟶ U),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       Nonempty (structureModule (schemeSpace c) ≅
         (modulePullback B S hS (schemeSpaceMap q)).obj N) := by
   obtain ⟨V, j, hjopen, hjcov, ⟨hj⟩, ⟨hjsite⟩, -⟩ :=
@@ -229,22 +231,22 @@ theorem exists_surjective_etale_modulePullback_iso_of_etaleCover (U : BigFppfOve
     intro i
     rw [← Functor.map_comp, hjq i]
   refine ⟨V, q, ?_, ?_, ?_⟩
-  · rw [surjective_iff]
+  · rw [AlgebraicGeometry.surjective_iff]
     intro t
     obtain ⟨i, y, hy⟩ := hcov t
     refine ⟨((BigFppfOver.toScheme B S hS).map (j i)) y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, hfac i, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hfac i, hy]
   · let 𝒰 : ((BigFppfOver.toScheme B S hS).obj V).OpenCover.{u} :=
       { I₀ := ι
         X := fun i => (BigFppfOver.toScheme B S hS).obj (X i)
         f := fun i => (BigFppfOver.toScheme B S hS).map (j i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjcov, hjopen⟩ }
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
-    change Etale ((BigFppfOver.toScheme B S hS).map (j i) ≫ _)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j i) ≫ _)
     rw [hfac i]
     exact hg i
   · classical
@@ -254,7 +256,7 @@ theorem exists_surjective_etale_modulePullback_iso_of_etaleCover (U : BigFppfOve
       change Mono ((BigFppfOver.toScheme B S hS).map (j i))
       have := hjopen i
       infer_instance
-    set Ys : ι → Scheme.{u} := fun k => (BigFppfOver.toScheme B S hS).obj (X k) with hYs
+    set Ys : ι → AlgebraicGeometry.Scheme.{u} := fun k => (BigFppfOver.toScheme B S hS).obj (X k) with hYs
     set eV : (∐ Ys) ≅ (BigFppfOver.toScheme B S hS).obj V :=
       (coproductIsCoproduct Ys).coconePointUniqueUpToIso hj with heV
     have hιe : ∀ i, Sigma.ι Ys i ≫ eV.hom = (BigFppfOver.toScheme B S hS).map (j i) := fun i =>
@@ -299,11 +301,11 @@ theorem exists_surjective_etale_modulePullback_iso_of_etaleCover (U : BigFppfOve
             (BigFppfOver.toScheme B S hS).map b' ≫ Sigma.ι Ys i' := by
           rw [← cancel_mono eV.hom, Category.assoc, Category.assoc, hιe, hιe,
             ← Functor.map_comp, ← Functor.map_comp, hab]
-        exact isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii
-    have hMqc : M.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS _ M
+        exact AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii
+    have hMqc : (SheafOfModules.IsQuasicoherentOnSite M) := isQuasicoherentOnSite_of_isInvertible B S hS _ M
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _
         (isInvertibleModule_structureModule _))
-    have hPqc : P.IsQuasicoherentOnSite :=
+    have hPqc : (SheafOfModules.IsQuasicoherentOnSite P) :=
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (schemeSpaceMap q) N hN
     have hr : Sieve.generate (Presieve.ofArrows X j) ∈ BigFppfOver.topology B S hS V :=
       BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion B S hS j hjopen hjcov
@@ -312,7 +314,7 @@ theorem exists_surjective_etale_modulePullback_iso_of_etaleCover (U : BigFppfOve
     obtain ⟨c, hc, -⟩ :=
       existsUnique_modulePullback_map_eq_of_moduleHomFamilyCompatible V P M hPqc hMqc X j hr
         (fun i => CategoryTheory.inv (α i)) (hα.inv hαiso)
-    have hid : ∀ {A : Modules.{u, u} B S hS _ _}, A.IsQuasicoherentOnSite → ∀ k : A ⟶ A,
+    have hid : ∀ {A : Modules.{u, u} B S hS _ _}, (SheafOfModules.IsQuasicoherentOnSite A) → ∀ k : A ⟶ A,
         (∀ i, (modulePullback B S hS ((schemeSpaceFunctor B S hS).map (j i))).map k = 𝟙 _) →
         k = 𝟙 A := fun hA k hk =>
       (existsUnique_modulePullback_map_eq_of_moduleHomFamilyCompatible V _ _ hA hA X j hr
@@ -342,8 +344,8 @@ theorem exists_surjective_etale_modulePullback_iso_structureModule (U : BigFppfO
     (N : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hN : IsInvertibleModule (schemeSpace U) N) :
     ∃ (c : BigFppfOver B S hS) (q : c ⟶ U),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       Nonempty (structureModule (schemeSpace c) ≅
         (modulePullback B S hS (schemeSpaceMap q)).obj N) := by
   obtain ⟨ι, X, g, hg, hcov, hι, hX, he⟩ :=
@@ -357,3 +359,4 @@ theorem exists_surjective_etale_modulePullback_iso_structureModule (U : BigFppfO
 end AlgebraicGeometry.Space
 
 end
+end Stacks

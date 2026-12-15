@@ -38,6 +38,7 @@ modules on `T` carries perfect objects to perfect objects and reflects `m`-pseud
   `ε^*E₀` is `m`-pseudo-coherent then so is `E₀`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -49,13 +50,14 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The first coherence identity for the inverse equivalence of small étale sites. -/
 theorem representedStructureMap_symm_counit_whiskerRight :
@@ -73,9 +75,9 @@ theorem representedStructureMap_symm_unit_whiskerRight :
         (representedSmallEtaleEquivalence B S hS U).symm.functor.op.whiskerLeft
           (representedStructureMap B S hS U).hom ≫
         Functor.whiskerRight (NatTrans.op (representedSmallEtaleEquivalence B S hS U).symm.unit)
-          (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+          (SmallEtale.structureSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj =
-      𝟙 (_root_.AlgebraicGeometry.SmallEtale.structureSheaf (associatedBigEtaleSite B)
+      𝟙 (SmallEtale.structureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj := by
   ext : 2
   rfl
@@ -110,15 +112,15 @@ attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSit
 
 /-- **Perfectness is carried from the small étale site of `T` to that of `h_U`.** -/
 theorem isPerfect_representedModulePushforward
-    (P : DerivedCategory (SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf
+    (P : DerivedCategory (SheafOfModules.{u} (SmallEtale.structureSheaf
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)))
-    (hP : (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (hP : (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).IsPerfect P) :
     (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).IsPerfect
       ((representedModulePushforward B S hS U).mapDerivedCategory.obj P) :=
   RingedSite.isPerfect_pushforward_of_siteEquivalence
     (X := smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (Y := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (Y := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedSmallEtaleEquivalence B S hS U).symm
     (hFc := isContinuous_representedSmallEtaleEquivalence_inverse B S hS U)
@@ -134,12 +136,12 @@ theorem isPseudoCoherentFrom_representedModuleRestriction
     (m : ℤ)
     (hE : (smallEtaleRingedSite B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)).IsPseudoCoherentFrom E m) :
-    (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).IsPseudoCoherentFrom
       ((representedModuleRestriction B S hS U).mapDerivedCategory.obj E) m :=
   RingedSite.isPseudoCoherentFrom_pushforward_of_siteEquivalence
     (Y := smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (X := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (X := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedSmallEtaleEquivalence B S hS U)
     (hFc := isContinuous_representedSmallEtaleEquivalence_functor B S hS U)
@@ -161,9 +163,9 @@ local instance additive_representedModuleEquivalence_functor :
 
 /-- Pseudo-coherence on the small Zariski ringed site of a scheme is ringed-space
 pseudo-coherence. -/
-theorem isPseudoCoherentFrom_toRingedSpace_of_zariskiRingedSite (X : Scheme.{u})
+theorem isPseudoCoherentFrom_toRingedSpace_of_zariskiRingedSite (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ)
-    (h : X.zariskiRingedSite.IsPseudoCoherentFrom E m) :
+    (h : (AlgebraicGeometry.Scheme.zariskiRingedSite X).IsPseudoCoherentFrom E m) :
     RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m :=
   RingedSpace.PseudoCoherence.isPseudoCoherentFrom_of_ringedSite X.toRingedSpace E m h
 
@@ -216,3 +218,4 @@ theorem isPseudoCoherentFrom_of_representedDerivedAssociatedModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

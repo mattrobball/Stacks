@@ -19,6 +19,7 @@ the index of the extended system has cardinality at most `max #I S.size`, from t
 * `AlgebraicGeometry.exists_finiteTypeApproximation_of_sup_affine_card`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -27,6 +28,7 @@ open Stacks Stacks.GluedStep Stacks.StageSubalgebra
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
   Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
@@ -35,37 +37,37 @@ attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
 by those of the old index and of the scheme. -/
 theorem exists_approximation_of_lateStage_card {K : Type u} [Preorder K] [Nonempty K]
     [IsDirected K (· ≤ ·)]
-    {Dv : Kᵒᵈ ⥤ Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), IsAffineHom (Dv.map v)]
-    [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))]
-    [∀ a, QuasiCompact (terminal.from (Dv.obj a))]
-    {S : Scheme.{u}} {V Y : S.Opens} [IsAffine (Y : Scheme.{u})]
-    (pv : (Functor.const Kᵒᵈ).obj (V : Scheme.{u}) ⟶ Dv)
+    {Dv : Kᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}} [∀ {a b : Kᵒᵈ} (v : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dv.map v)]
+    [∀ a, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Dv.obj a))]
+    [∀ a, AlgebraicGeometry.QuasiCompact (terminal.from (Dv.obj a))]
+    {S : AlgebraicGeometry.Scheme.{u}} {V Y : S.Opens} [AlgebraicGeometry.IsAffine (Y : AlgebraicGeometry.Scheme.{u})]
+    (pv : (Functor.const Kᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ Dv)
     (W : ∀ a, (Dv.obj a).Opens)
     (hW : ∀ ⦃a b : Kᵒᵈ⦄ (v : a ⟶ b), Dv.map v ⁻¹ᵁ W b = W a)
     (hT : ∀ a, pv.app a ⁻¹ᵁ W a = V.ι ⁻¹ᵁ Y)
     (hWc : ∀ a : Kᵒᵈ, IsCompact ((W a : (Dv.obj a).Opens) : Set (Dv.obj a)))
     (hqs : ∀ a : Kᵒᵈ, QuasiSeparatedSpace (Dv.obj a))
     (hS : V ⊔ Y = ⊤)
-    (hpv : IsLimit (Cone.mk (V : Scheme.{u}) pv))
+    (hpv : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) pv))
     (hovl : IsLimit (cw pv W hW hT))
-    {n : ℕ} (g : Fin n → Γ((Y : Scheme.{u}), ⊤))
-    (hin : ∀ l, (Y : Scheme.{u}).basicOpen (g l) ≤
+    {n : ℕ} (g : Fin n → Γ((Y : AlgebraicGeometry.Scheme.{u}), ⊤))
+    (hin : ∀ l, (Y : AlgebraicGeometry.Scheme.{u}).basicOpen (g l) ≤
       (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)).opensRange)
     (hgcov : (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y)).opensRange ≤
-      ⨆ l, (Y : Scheme.{u}).basicOpen (g l))
+      ⨆ l, (Y : AlgebraicGeometry.Scheme.{u}).basicOpen (g l))
     (k₁ : K) (f₁ : Fin n → Γ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁), ⊤))
     (hf₁ : ∀ l, (tau pv W hW hT).app (op (OrderDual.toDual k₁)) (f₁ l) =
       str (V := V) (Y := Y) (g l))
-    (haff₁ : ∀ l, IsAffineOpen
+    (haff₁ : ∀ l, AlgebraicGeometry.IsAffineOpen
       (((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l)))
     (hcov₁ : ⨆ l, ((mdl (Dv := Dv) W hW).obj (OrderDual.toDual k₁)).basicOpen (f₁ l) = ⊤) :
     ∃ A : Scheme.FiniteTypeApproximation Dv S V pv,
       (∀ k : K, ∃ j : A.indexType, k ≤ A.index j) ∧
-        Cardinal.mk A.indexType ≤ max (Cardinal.mk K) S.size := by
+        Cardinal.mk A.indexType ≤ max (Cardinal.mk K) (AlgebraicGeometry.Scheme.size S) := by
   classical
   have hne₂ : Nonempty ↥(Set.Ici k₁) := Stacks.Order.nonempty_Ici k₁
   have hdir₂ : IsDirected ↥(Set.Ici k₁) (· ≤ ·) := Stacks.Order.isDirected_Ici k₁
-  have hpv₂ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv pv k₁)) :=
+  have hpv₂ : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) (laterPv pv k₁)) :=
     isLimitWhiskerOfCofinal (laterStages k₁) (exists_le_laterStages k₁) hpv
   obtain ⟨A, hA, hcard⟩ := Stacks.GluedStep.exists_approximation_card (laterPv pv k₁)
     (laterW W k₁) (laterW_compatible W hW k₁) (laterT pv W hT k₁) (fun a ↦ hWc _) hS
@@ -82,18 +84,18 @@ theorem exists_approximation_of_lateStage_card {K : Type u} [Preorder K] [Nonemp
 /-- `AlgebraicGeometry.exists_finiteTypeApproximation_of_sup_affine`, with the size of the new
 index bounded by those of the old index and of the scheme. -/
 theorem exists_finiteTypeApproximation_of_sup_affine_card {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-    [∀ i, QuasiCompact (terminal.from (D.obj i))]
-    {S : Scheme.{u}} [QuasiSeparatedSpace S] (V Y : S.Opens) [CompactSpace (V : Scheme.{u})]
-    (hY : IsAffineOpen Y) (hS : V ⊔ Y = ⊤)
-    (p : (Functor.const Iᵒᵈ).obj (V : Scheme.{u}) ⟶ D)
-    (hp : IsLimit (Cone.mk (V : Scheme.{u}) p)) :
+    [IsDirected I (· ≤ ·)] (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+    [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+    {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S] (V Y : S.Opens) [CompactSpace (V : AlgebraicGeometry.Scheme.{u})]
+    (hY : AlgebraicGeometry.IsAffineOpen Y) (hS : V ⊔ Y = ⊤)
+    (p : (Functor.const Iᵒᵈ).obj (V : AlgebraicGeometry.Scheme.{u}) ⟶ D)
+    (hp : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) p)) :
     ∃ A : Scheme.FiniteTypeApproximation D S V p, (∀ i : I, ∃ j : A.indexType, i ≤ A.index j) ∧
-      Cardinal.mk A.indexType ≤ max (Cardinal.mk I) S.size := by
+      Cardinal.mk A.indexType ≤ max (Cardinal.mk I) (AlgebraicGeometry.Scheme.size S) := by
   classical
-  have hYaff : IsAffine (Y : Scheme.{u}) := hY
+  have hYaff : AlgebraicGeometry.IsAffine (Y : AlgebraicGeometry.Scheme.{u}) := hY
   -- step (i): the overlap descends to a compatible family of quasi-compact opens
   obtain ⟨i₀, V₀, hV₀c, hV₀⟩ := exists_stage_preimage_eq_inf D V p hp Y hY.isCompact
   have hne₁ : Nonempty ↥(Set.Ici i₀) := Stacks.Order.nonempty_Ici i₀
@@ -102,7 +104,7 @@ theorem exists_finiteTypeApproximation_of_sup_affine_card {I : Type u} [Preorder
     fun _ ↦ quasiSeparatedSpace_of_locallyOfFiniteType_terminal _
   have hT₁ : ∀ a, (laterPv p i₀).app a ⁻¹ᵁ laterPreimage D V₀ a = V.ι ⁻¹ᵁ Y :=
     laterPreimage_preimage_eq D V p V₀ hV₀
-  have hpv₁ : IsLimit (Cone.mk (V : Scheme.{u}) (laterPv p i₀)) :=
+  have hpv₁ : IsLimit (Cone.mk (V : AlgebraicGeometry.Scheme.{u}) (laterPv p i₀)) :=
     isLimitWhiskerOfCofinal (laterStages i₀) (exists_le_laterStages i₀) hp
   have hovl₁ : IsLimit (cw (laterPv p i₀) (laterPreimage D V₀)
       (laterPreimage_compatible D V₀) hT₁ (Y := Y)) :=
@@ -115,8 +117,8 @@ theorem exists_finiteTypeApproximation_of_sup_affine_card {I : Type u} [Preorder
   have hmqs₁ : ∀ a, QuasiSeparatedSpace ((mdl (Dv := laterDiagram D i₀) (laterPreimage D V₀)
       (laterPreimage_compatible D V₀)).obj a) :=
     quasiSeparatedSpace_compatibleOpensDiagram_obj _ (laterPreimage_compatible D V₀) hqs₁
-  have hzc : CompactSpace ((V ⊓ Y : S.Opens) : Scheme.{u}) :=
-    Scheme.compactSpace_of_isLimit _ _ hovl₁
+  have hzc : CompactSpace ((V ⊓ Y : S.Opens) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.Scheme.compactSpace_of_isLimit _ _ hovl₁
   -- the finite family of sections of the affine open whose standard opens cover the overlap
   obtain ⟨n, g, hin, hgcov⟩ :=
     exists_fin_basicOpen_le_opensRange (S.homOfLE (inf_le_right : V ⊓ Y ≤ Y))
@@ -135,3 +137,4 @@ theorem exists_finiteTypeApproximation_of_sup_affine_card {I : Type u} [Preorder
 end AlgebraicGeometry
 
 end
+end Stacks

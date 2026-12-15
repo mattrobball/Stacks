@@ -41,6 +41,7 @@ nonemptiness of a linear equivalence in the second.
 
 @[expose] public section
 
+namespace Stacks
 open Submodule
 
 /-- The map on quotients `P / IP → P' / IP'` induced by an `R`-module map
@@ -143,3 +144,4 @@ theorem quot_iso_lift
     rw [heq]
     exact e.bijective
   exact ⟨LinearEquiv.ofBijective φ (lift_iso_of_quot_iso I hI φ hind)⟩
+end Stacks

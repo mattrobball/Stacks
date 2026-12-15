@@ -47,9 +47,10 @@ identified by condition (2).
 * [Stacks Project, Tag 0AGX](https://stacks.math.columbia.edu/tag/0AGX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -71,8 +72,9 @@ theorem bijective_adicCompletionMap_maximalIdeal_of_flat {A R : Type u} [CommRin
     (maximalIdeal A).fg_of_isNoetherianRing e he
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0AF7.** Let `A → R` be a local homomorphism of Noetherian local rings which is
 flat, with `𝔪_R = 𝔪_A R` and `κ(𝔪_A) = κ(𝔪_R)`. Then the base-change functor along
@@ -86,11 +88,11 @@ theorem isEquivalence_finiteTypeBaseChange_of_flat_localHom {A R : Type u} [Comm
     [Algebra A R] [IsLocalHom (algebraMap A R)] [Module.Flat A R]
     (hmax : (maximalIdeal A).map (algebraMap A R) = maximalIdeal R)
     (hres : Function.Bijective (ResidueField.map (algebraMap A R)))
-    (hA : B.Contains (Spec (.of A))) (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of A) ⟶ S) :
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ S) :
     (Space.finiteTypeBaseChangeFunctorOfEq
       (isAlgebraicSpace_yoneda B S hS
-        (affineOver B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ s)))
+        (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ s)))
       (isAlgebraicSpace_yoneda B S hS (affineOver B S hS hA s))
       (yoneda.map (affineOverMap (algebraMap A R) hA hR s))
       (Space.openSubspaceOfPoints B S hS _ (zeroLocusPoints B S hS hA s (maximalIdeal A))ᶜ)
@@ -103,7 +105,7 @@ theorem isEquivalence_finiteTypeBaseChange_of_flat_localHom {A R : Type u} [Comm
   have key : ∀ J : Ideal R, (maximalIdeal A).map (algebraMap A R) = J →
       ∀ h, (Space.finiteTypeBaseChangeFunctorOfEq
         (isAlgebraicSpace_yoneda B S hS
-          (affineOver B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ s)))
+          (affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) ≫ s)))
         (isAlgebraicSpace_yoneda B S hS (affineOver B S hS hA s))
         (yoneda.map (affineOverMap (algebraMap A R) hA hR s))
         (Space.openSubspaceOfPoints B S hS _ (zeroLocusPoints B S hS hA s (maximalIdeal A))ᶜ)
@@ -116,3 +118,4 @@ theorem isEquivalence_finiteTypeBaseChange_of_flat_localHom {A R : Type u} [Comm
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

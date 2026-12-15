@@ -110,7 +110,7 @@ not type-correct at `implicit` transparency, which such a goal is not.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite RingedSpaceModuleAdjunction
+open Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -118,7 +118,7 @@ universe u d
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
     {A A' B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
 
 /-! ### Naturality of the single-complex Hom identification in the source -/
@@ -132,14 +132,14 @@ there the collapse is `AlgebraicGeometry.RingedSite.homComponent`: reading off t
 possibly nonzero component of a Hom cochain. That component of the induced map is pre- and
 postcomposition by `AlgebraicGeometry.RingedSite.sectionsIso_homMap_v`, which is exactly what
 precomposition on the internal Hom sheaf does on sections. -/
-theorem sheafHomComplexSingleIso_naturality_source (ι : A' ⟶ A) :
-    homMap X ((HomologicalComplex.single (SheafOfModules.{u}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso_naturality_source (ι : A' ⟶ A) :
+    Stacks.AlgebraicGeometry.RingedSite.homMap X ((HomologicalComplex.single (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (ComplexShape.up ℤ) 0).map ι) (𝟙 (sgl X B)) ≫
-        (sheafHomComplexSingleIso X A' B).hom =
-      (sheafHomComplexSingleIso X A B).hom ≫
+          (ComplexShape.up ℤ) 0).map ι) (𝟙 (Stacks.AlgebraicGeometry.RingedSite.sgl X B)) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso X A' B).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso X A B).hom ≫
         (HomologicalComplex.single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (ComplexShape.up ℤ) 0).map (internalHomPre X ι) := by
+          (ComplexShape.up ℤ) 0).map (Stacks.AlgebraicGeometry.RingedSite.internalHomPre X ι) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = 0
   · subst hn
@@ -150,14 +150,14 @@ theorem sheafHomComplexSingleIso_naturality_source (ι : A' ⟶ A) :
     apply LinearMap.ext
     intro s
     change ((AddCommGrpCat.Hom.hom
-        (((sheafHomComplex X (sgl X A') (sgl X B)).sectionsIso U).hom.f 0)
-        (((homMap X ((HomologicalComplex.single (SheafOfModules.{u}
+        (((Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.sgl X A') (Stacks.AlgebraicGeometry.RingedSite.sgl X B)).sectionsIso U).hom.f 0)
+        (((Stacks.AlgebraicGeometry.RingedSite.homMap X ((HomologicalComplex.single (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-            (ComplexShape.up ℤ) 0).map ι) (𝟙 (sgl X B))).f 0).val.app (op U) s)).v 0 (0 + 0)
+            (ComplexShape.up ℤ) 0).map ι) (𝟙 (Stacks.AlgebraicGeometry.RingedSite.sgl X B))).f 0).val.app (op U) s)).v 0 (0 + 0)
         rfl).val = _
-    rw [sectionsIso_homMap_v]
+    rw [Stacks.AlgebraicGeometry.RingedSite.sectionsIso_homMap_v]
     rfl
-  · exact (isZero_sgl_X X (internalHomSheaf X A' B) n hn).eq_of_tgt _ _
+  · exact (Stacks.AlgebraicGeometry.RingedSite.isZero_sgl_X X (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A' B) n hn).eq_of_tgt _ _
 
 section Derived
 
@@ -166,7 +166,7 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  (Hd : DerivedInternalHom.{u, d} X)
+  (Hd : Stacks.AlgebraicGeometry.RingedSite.DerivedInternalHom.{u, d} X)
 
 /-- **An invertible sheaf is its own derived dual, naturally in the source.** For `ι : A' ⟶ A` a
 morphism of invertible sheaves of modules, the identification
@@ -178,7 +178,7 @@ The comparison from the internal Hom complex to the derived internal Hom is natu
 source (`AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality_source`) and is
 invertible at an invertible single-degree source, so this is the naturality of the collapse
 `sheafHomComplexSingleIso_naturality_source` conjugated by it. -/
-theorem derivedSheafHomSingleIsoOfIsInvertible_naturality_source
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSingleIsoOfIsInvertible_naturality_source
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property A]
     [Stacks.SheafOfModules.IsInvertible X.O.obj
@@ -186,34 +186,34 @@ theorem derivedSheafHomSingleIsoOfIsInvertible_naturality_source
     (Hd.hom.map (DerivedCategory.Q.map
             ((HomologicalComplex.single (SheafOfModules.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-              (ComplexShape.up ℤ) 0).map ι)).op).app (DerivedCategory.Q.obj (sgl X B)) ≫
-        (derivedSheafHomSingleIsoOfIsInvertible X A' B Hd).hom =
-      (derivedSheafHomSingleIsoOfIsInvertible X A B Hd).hom ≫
+              (ComplexShape.up ℤ) 0).map ι)).op).app (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.sgl X B)) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSingleIsoOfIsInvertible X A' B Hd).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSingleIsoOfIsInvertible X A B Hd).hom ≫
         DerivedCategory.Q.map ((HomologicalComplex.single (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (ComplexShape.up ℤ) 0).map (internalHomPre X ι)) := by
+          (ComplexShape.up ℤ) 0).map (Stacks.AlgebraicGeometry.RingedSite.internalHomPre X ι)) := by
   have _ : ∀ (C : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       [Stacks.SheafOfModules.IsInvertible X.O.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property C],
-      IsIso (strictlyPerfectHomComparison X Hd (sgl X C) (sgl X B)) := fun C _ =>
-    strictlyPerfectHomComparison_isIso_of_isInvertible X Hd 0 C (sgl X B)
-  have hnat := strictlyPerfectHomComparison_naturality_source X Hd (sgl X A) (sgl X A')
-    (sgl X B) ((HomologicalComplex.single (SheafOfModules.{u}
+      IsIso (Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison X Hd (Stacks.AlgebraicGeometry.RingedSite.sgl X C) (Stacks.AlgebraicGeometry.RingedSite.sgl X B)) := fun C _ =>
+    Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso_of_isInvertible X Hd 0 C (Stacks.AlgebraicGeometry.RingedSite.sgl X B)
+  have hnat := Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality_source X Hd (Stacks.AlgebraicGeometry.RingedSite.sgl X A) (Stacks.AlgebraicGeometry.RingedSite.sgl X A')
+    (Stacks.AlgebraicGeometry.RingedSite.sgl X B) ((HomologicalComplex.single (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ) 0).map ι)
-  have hdeg : DerivedCategory.Q.map (homMap X
+  have hdeg : DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.homMap X
           ((HomologicalComplex.single (SheafOfModules.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-            (ComplexShape.up ℤ) 0).map ι) (𝟙 (sgl X B))) ≫
-        DerivedCategory.Q.map (sheafHomComplexSingleIso X A' B).hom =
-      DerivedCategory.Q.map (sheafHomComplexSingleIso X A B).hom ≫
+            (ComplexShape.up ℤ) 0).map ι) (𝟙 (Stacks.AlgebraicGeometry.RingedSite.sgl X B))) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso X A' B).hom =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso X A B).hom ≫
         DerivedCategory.Q.map ((HomologicalComplex.single (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-          (ComplexShape.up ℤ) 0).map (internalHomPre X ι)) := by
-    rw [← Functor.map_comp, ← Functor.map_comp, sheafHomComplexSingleIso_naturality_source]
-  dsimp only [derivedSheafHomSingleIsoOfIsInvertible, Iso.trans_hom, Iso.symm_hom,
+          (ComplexShape.up ℤ) 0).map (Stacks.AlgebraicGeometry.RingedSite.internalHomPre X ι)) := by
+    rw [← Functor.map_comp, ← Functor.map_comp, Stacks.AlgebraicGeometry.RingedSite.sheafHomComplexSingleIso_naturality_source]
+  dsimp only [Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSingleIsoOfIsInvertible, Iso.trans_hom, Iso.symm_hom,
     Functor.mapIso_hom, asIso_inv]
-  rw [← cancel_epi (strictlyPerfectHomComparison X Hd (sgl X A) (sgl X B)),
+  rw [← cancel_epi (Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison X Hd (Stacks.AlgebraicGeometry.RingedSite.sgl X A) (Stacks.AlgebraicGeometry.RingedSite.sgl X B)),
     ← Category.assoc, ← hnat, Category.assoc, Category.assoc, IsIso.hom_inv_id_assoc, hdeg,
     IsIso.hom_inv_id_assoc]
 
@@ -238,7 +238,7 @@ placed in degree `n`.
 objects, so the cohomology of `K` vanishes outside degree `n` and `K` is its own `n`-th
 cohomology placed in degree `n`. That cohomology has the same image under `F` as `N` does, so
 full faithfulness identifies the two. -/
-def isoSingleOfFullyFaithful [F.Full] [F.Faithful]
+def _root_.Stacks.CategoryTheory.Functor.isoSingleOfFullyFaithful [F.Full] [F.Faithful]
     (K : DerivedCategory C₁) (N : C₁) (n : ℤ)
     (e : F.mapDerivedCategory.obj K ≅ (DerivedCategory.singleFunctor C₂ n).obj (F.obj N)) :
     K ≅ (DerivedCategory.singleFunctor C₁ n).obj N := by
@@ -248,16 +248,16 @@ def isoSingleOfFullyFaithful [F.Full] [F.Faithful]
     intro j hj
     have h : IsZero (F.obj ((DerivedCategory.homologyFunctor C₁ j).obj K)) :=
       (hj.of_iso ((DerivedCategory.homologyFunctor C₂ j).mapIso e)).of_iso
-        ((F.mapDerivedCategoryHomologyFunctorIso j).app K).symm
+        (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F j)).app K).symm
     exact (IsZero.iff_id_eq_zero _).2 (F.map_injective (h.eq_of_src _ _))
   have hz : ∀ j : ℤ, j ≠ n → IsZero ((DerivedCategory.homologyFunctor C₁ j).obj K) := by
     intro j hj
     rcases lt_or_gt_of_ne hj with h | h
     · exact key j (((DerivedCategory.singleFunctor C₂ n).obj (F.obj N)).isZero_of_isGE n j h)
     · exact key j (((DerivedCategory.singleFunctor C₂ n).obj (F.obj N)).isZero_of_isLE n j h)
-  refine Classical.choice (K.nonempty_iso_singleFunctor_homologyFunctor_of_isZero n hz) ≪≫
+  refine Classical.choice ((Stacks.DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero K n hz)) ≪≫
     (DerivedCategory.singleFunctor C₁ n).mapIso (F.preimageIso ?_)
-  exact ((F.mapDerivedCategoryHomologyFunctorIso n).app K).symm ≪≫
+  exact (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).app K).symm ≪≫
     (DerivedCategory.homologyFunctor C₂ n).mapIso e ≪≫
     (DerivedCategory.singleFunctorCompHomologyFunctorIso C₂ n).app (F.obj N)
 
@@ -273,14 +273,14 @@ variable {Y : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} Y)
 /-- The morphism `𝒪_U ⟶ 𝒪_U` attached to the unit section is the identity: both take the unit
 section to itself, and a morphism out of the structure sheaf is its value at the unit
 section. -/
-theorem unitOverAddEquiv_symm_one :
-    (Stacks.SheafOfModules.unitOverAddEquiv Rc (SheafOfModules.unit (structureSheaf Rc)) U).symm
-        (1 : (structureSheaf Rc).obj.obj (op U)) =
-      𝟙 ((SheafOfModules.unit (structureSheaf Rc)).over U) :=
+theorem _root_.Stacks.unitOverAddEquiv_symm_one :
+    (Stacks.SheafOfModules.unitOverAddEquiv Rc (SheafOfModules.unit (Stacks.structureSheaf Rc)) U).symm
+        (1 : (Stacks.structureSheaf Rc).obj.obj (op U)) =
+      𝟙 ((SheafOfModules.unit (Stacks.structureSheaf Rc)).over U) :=
   (Stacks.SheafOfModules.unitOverAddEquiv Rc
-      (SheafOfModules.unit (structureSheaf Rc)) U).injective
+      (SheafOfModules.unit (Stacks.structureSheaf Rc)) U).injective
     (((Stacks.SheafOfModules.unitOverAddEquiv Rc
-      (SheafOfModules.unit (structureSheaf Rc)) U).apply_symm_apply _).trans rfl)
+      (SheafOfModules.unit (Stacks.structureSheaf Rc)) U).apply_symm_apply _).trans rfl)
 
 /-- **The inverse of `ℰom(𝒪_X, 𝒪_X) ≅ 𝒪_X` takes the unit section to the identity**, read
 through the identification of the sections of the internal Hom sheaf with morphisms of
@@ -289,31 +289,31 @@ restrictions.
 The inverse is the comparison of two objects satisfying the characterisation of Stacks 01CO, so
 it acts on sections as the identity; the section identification of the target one is evaluation
 at the unit section. -/
-theorem internalHomSheafUnitIso_inv_app_one :
-    (Stacks.SheafOfModules.internalHomSheafHom Rc (SheafOfModules.unit (structureSheaf Rc))
-          (SheafOfModules.unit (structureSheaf Rc))).sectionsEquiv U
+theorem _root_.Stacks.internalHomSheafUnitIso_inv_app_one :
+    (Stacks.SheafOfModules.internalHomSheafHom Rc (SheafOfModules.unit (Stacks.structureSheaf Rc))
+          (SheafOfModules.unit (Stacks.structureSheaf Rc))).sectionsEquiv U
         (((Stacks.SheafOfModules.internalHomSheafUnitIso Rc
-            (SheafOfModules.unit (structureSheaf Rc))).inv.val.app (op U))
-          (1 : (structureSheaf Rc).obj.obj (op U))) =
-      𝟙 ((SheafOfModules.unit (structureSheaf Rc)).over U) := by
-  refine (SheafHom.isPostcomp_postcomp (𝟙 (SheafOfModules.unit (structureSheaf Rc)))
-    (Stacks.SheafOfModules.unitSheafHom Rc (SheafOfModules.unit (structureSheaf Rc)))
-    (Stacks.SheafOfModules.internalHomSheafHom Rc (SheafOfModules.unit (structureSheaf Rc))
-      (SheafOfModules.unit (structureSheaf Rc))) U
-    (1 : (structureSheaf Rc).obj.obj (op U))).trans ?_
-  rw [show SheafOfModules.Hom.over (𝟙 (SheafOfModules.unit (structureSheaf Rc))) U = 𝟙 _ from
-    (SheafOfModules.overFunctor (structureSheaf Rc) U).map_id _, Category.comp_id]
-  exact unitOverAddEquiv_symm_one Rc U
+            (SheafOfModules.unit (Stacks.structureSheaf Rc))).inv.val.app (op U))
+          (1 : (Stacks.structureSheaf Rc).obj.obj (op U))) =
+      𝟙 ((SheafOfModules.unit (Stacks.structureSheaf Rc)).over U) := by
+  refine (Stacks.SheafHom.isPostcomp_postcomp (𝟙 (SheafOfModules.unit (Stacks.structureSheaf Rc)))
+    (Stacks.SheafOfModules.unitSheafHom Rc (SheafOfModules.unit (Stacks.structureSheaf Rc)))
+    (Stacks.SheafOfModules.internalHomSheafHom Rc (SheafOfModules.unit (Stacks.structureSheaf Rc))
+      (SheafOfModules.unit (Stacks.structureSheaf Rc))) U
+    (1 : (Stacks.structureSheaf Rc).obj.obj (op U))).trans ?_
+  rw [show SheafOfModules.Hom.over (𝟙 (SheafOfModules.unit (Stacks.structureSheaf Rc))) U = 𝟙 _ from
+    (SheafOfModules.overFunctor (Stacks.structureSheaf Rc) U).map_id _, Category.comp_id]
+  exact Stacks.unitOverAddEquiv_symm_one Rc U
 
 /-- `internalHomSheafUnitIso_inv_app_one` with the wrapper of the section
 identification stripped: the section of `ℰom(𝒪_X, 𝒪_X)` over `U` named by the unit section is
 the identity natural family. -/
-theorem internalHomSheafUnitIso_inv_val_app_one :
+theorem _root_.Stacks.internalHomSheafUnitIso_inv_val_app_one :
     ((Stacks.SheafOfModules.internalHomSheafUnitIso Rc
-          (SheafOfModules.unit (structureSheaf Rc))).inv.val.app (op U))
-        (1 : (structureSheaf Rc).obj.obj (op U)) =
-      𝟙 (((SheafOfModules.unit (structureSheaf Rc)).over U).val) :=
-  (congrArg SheafOfModules.Hom.val (internalHomSheafUnitIso_inv_app_one Rc U)).trans rfl
+          (SheafOfModules.unit (Stacks.structureSheaf Rc))).inv.val.app (op U))
+        (1 : (Stacks.structureSheaf Rc).obj.obj (op U)) =
+      𝟙 (((SheafOfModules.unit (Stacks.structureSheaf Rc)).over U).val) :=
+  (congrArg SheafOfModules.Hom.val (Stacks.internalHomSheafUnitIso_inv_app_one Rc U)).trans rfl
 
 end UnitIso
 
@@ -503,8 +503,8 @@ def derivedSheafHomExactSupportIsoNormalShift :
         ((DerivedCategory.singleFunctor X.Modules 0).obj ((normalShortComplex D).X₁)) ≅
       (DerivedCategory.singleFunctor D.subscheme.Modules 1).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (divisorSheaf D)) :=
-  (modulePushforward (closedQuotient D).i).isoSingleOfFullyFaithful _ _ 1
-    (pushforwardDerivedSheafHomExactSupportIso D)
+  (CategoryTheory.Functor.isoSingleOfFullyFaithful (modulePushforward (closedQuotient D).i) _ _ 1
+    (pushforwardDerivedSheafHomExactSupportIso D))
 
 /-- **[Stacks, Tag 0B4B].** For `X` a scheme and `D ⊆ X` an effective Cartier divisor with
 closed immersion `i : D ⟶ X` and normal sheaf `𝒩 = 𝒩_{D/X}`, there is an isomorphism

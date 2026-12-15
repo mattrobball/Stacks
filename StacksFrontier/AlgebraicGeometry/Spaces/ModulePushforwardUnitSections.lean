@@ -53,13 +53,15 @@ Only representability of `g` is used; affineness of `g` or of `W` is not needed.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {P Q : AlgebraicSpaces B S hS}
 
 /-- The ring `Γ(P ×_Q W)` of global regular functions on the base change `W ×_Q P` of an étale
@@ -95,7 +97,7 @@ def modulePushforwardUnitSectionsIso (g : P ⟶ Q) (hg : yoneda.relativelyRepres
     ((modulePushforward B S hS g).obj
         (SheafOfModules.unit (structureRingSheaf B S hS P))).val.obj (op W) ≅
       baseChangeChartSections B S hS g hg W :=
-  (SheafOfModules.evaluation (structureRingSheaf B S hS Q) (op W)).mapIso
+  (_root_.SheafOfModules.evaluation (structureRingSheaf B S hS Q) (op W)).mapIso
     ((modulePushforwardChartIso B S hS g hg).app
       (SheafOfModules.unit (structureRingSheaf B S hS P)))
 
@@ -150,3 +152,4 @@ theorem modulePushforwardUnitSectionsIso_naturality (g : P ⟶ Q)
       (SheafOfModules.unit (structureRingSheaf B S hS P))).val k.op x
 
 end AlgebraicGeometry.Space
+end Stacks

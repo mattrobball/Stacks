@@ -29,9 +29,10 @@ and `Λ` is the strict henselization of the local ring of the base, along which 
 * [Stacks Project, Lemma 76.54.5 (Tag 0DL5)](https://stacks.math.columbia.edu/tag/0DL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 
 namespace PseudoCoherence
@@ -83,3 +84,4 @@ theorem hasTorAmplitudeAt_iff_hasTorAmplitudeCanonical_restrictScalars
 end PseudoCoherence
 
 end
+end Stacks

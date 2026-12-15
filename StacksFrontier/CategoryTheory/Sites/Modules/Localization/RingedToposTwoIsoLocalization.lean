@@ -119,9 +119,10 @@ is the generality Stacks 04I7 needs.
 * [Stacks Project, Tag 04J4](https://stacks.math.columbia.edu/tag/04J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
@@ -273,3 +274,4 @@ end TwoIso
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

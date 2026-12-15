@@ -32,13 +32,15 @@ problem for `x̂`.
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Thickenings presented through isomorphisms -/
 
@@ -48,10 +50,10 @@ section TestMaps
 isomorphisms of schemes, has nilpotent kernel on global sections. -/
 theorem isNilpotent_ker_appTop_of_iso_specMap {R' R : CommRingCat.{u}} [IsArtinianRing R']
     [IsLocalRing R'] [Nontrivial R] (f : R' ⟶ R)
-    {X Y : Scheme.{u}} (e : X ≅ Spec R) (e' : Y ≅ Spec R') (m : X ⟶ Y)
-    (hm : m = e.hom ≫ Spec.map f ≫ e'.inv) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ AlgebraicGeometry.Spec R) (e' : Y ≅ AlgebraicGeometry.Spec R') (m : X ⟶ Y)
+    (hm : m = e.hom ≫ AlgebraicGeometry.Spec.map f ≫ e'.inv) :
     IsNilpotent (RingHom.ker m.appTop.hom) := by
-  have h₀ := isNilpotent_ker_appTop_of_eq_specMap f rfl rfl (Spec.map f)
+  have h₀ := isNilpotent_ker_appTop_of_eq_specMap f rfl rfl (AlgebraicGeometry.Spec.map f)
     (by simp only [eqToHom_refl, Category.id_comp, Category.comp_id])
   obtain ⟨n, hn⟩ := h₀
   subst hm
@@ -59,9 +61,9 @@ theorem isNilpotent_ker_appTop_of_iso_specMap {R' R : CommRingCat.{u}} [IsArtini
   have : IsIso e'.inv.appTop := by change IsIso (e'.inv.app ⊤); infer_instance
   have hinj : Function.Injective e.hom.appTop.hom :=
     (ConcreteCategory.bijective_of_isIso e.hom.appTop).1
-  have hker : RingHom.ker (e.hom ≫ Spec.map f ≫ e'.inv).appTop.hom =
-      (RingHom.ker (Spec.map f).appTop.hom).comap e'.inv.appTop.hom := by
-    rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+  have hker : RingHom.ker (e.hom ≫ AlgebraicGeometry.Spec.map f ≫ e'.inv).appTop.hom =
+      (RingHom.ker (AlgebraicGeometry.Spec.map f).appTop.hom).comap e'.inv.appTop.hom := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
       CommRingCat.hom_comp, RingHom.ker_comp_of_injective _ hinj, RingHom.comap_ker]
   refine ⟨n, eq_bot_iff.mpr ?_⟩
   rw [hker]
@@ -75,7 +77,7 @@ end TestMaps
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The section of the completion of a sheaf given by a section with image in `T` determines that
 section. -/
@@ -132,7 +134,7 @@ problem is pushed to `V` and to `W` along `p` and `g`, solved there by the lifti
 `x̂`, and pulled back through the cartesian square `V'_{/Z} = V_{/Z} ×_W X'_{/T'}`. -/
 theorem CompatibilityWitness.liftsAt_x' {V : BigFppfOver B S hS} {t : Triple c V}
     (w : CompatibilityWitness c V t.Z t.u t.xhat) (O : Set ((BigFppfOver.toScheme B S hS).obj V))
-    (hlift : ∀ (T₀ T₁ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
+    (hlift : ∀ (T₀ T₁ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
       (i : T₀ ⟶ T₁),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) →
       IsNilpotent (RingHom.ker ((BigFppfOver.toScheme B S hS).map i).appTop.hom) →
@@ -152,15 +154,15 @@ theorem CompatibilityWitness.liftsAt_x' {V : BigFppfOver B S hS} {t : Triple c V
   have := hR'l
   have := hR'a
   have := hRa
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := IsAffine.of_isIso e'.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj T) :=
-    ⟨fun a b => (Scheme.homeoOfIso e).injective
+    ⟨fun a b => (AlgebraicGeometry.Scheme.homeoOfIso e).injective
       (Deformation.Artin.subsingleton_spec_of_isArtinianRing R _ _)⟩
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj T') :=
-    ⟨fun a b => (Scheme.homeoOfIso e').injective
+    ⟨fun a b => (AlgebraicGeometry.Scheme.homeoOfIso e').injective
       (Deformation.Artin.subsingleton_spec_of_isArtinianRing R' _ _)⟩
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := by
-    have := IsClosedImmersion.spec_of_surjective φ hsurj
+    have := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ hsurj
     rw [hi]; infer_instance
   have hnil := isNilpotent_ker_appTop_of_iso_specMap φ e e' _ hi
   obtain ⟨α₀, rfl⟩ := yonedaEquiv.symm.surjective α
@@ -295,7 +297,7 @@ theorem isLocallyOfFiniteType_toTerminalYoneda (h : c.X' ⟶ yoneda.obj (Over.mk
 Noetherian `S`. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_X' :
     Space.HasEtaleLocalProperty B S hS c.X'
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
   have := c.isLocallyNoetherian_base
   let h : c.X' ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))) :=
     ((Over.mkIdTerminal (X := B.obj hS)).isTerminalObj yoneda _).from _
@@ -312,7 +314,7 @@ theorem CompatibilityWitness.isLocallyOfFiniteType_x' {V : BigFppfOver B S hS}
     {u' : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor ⟶ c.U'.toFunctor}
     {xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W}
     (w : CompatibilityWitness c V Z u' xhat)
-    (hV : LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom) :
+    (hV : AlgebraicGeometry.LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom) :
     Space.IsLocallyOfFiniteType B S hS w.x' := by
   let k : V ⟶ Over.mk (𝟙 (B.obj hS)) := Over.homMk V.hom
   let h : c.X' ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))) :=
@@ -334,9 +336,9 @@ lifts along nilpotent thickenings of sections landing in a set `O`: at a point `
 finite type and `X'` is locally Noetherian. -/
 theorem CompatibilityWitness.isSmoothAt_x' {V : BigFppfOver B S hS} {t : Triple c V}
     (w : CompatibilityWitness c V t.Z t.u t.xhat)
-    (hV : LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom)
+    (hV : AlgebraicGeometry.LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom)
     (O : Set ((BigFppfOver.toScheme B S hS).obj V))
-    (hlift : ∀ (T₀ T₁ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
+    (hlift : ∀ (T₀ T₁ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₁)]
       (i : T₀ ⟶ T₁),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) →
       IsNilpotent (RingHom.ker ((BigFppfOver.toScheme B S hS).map i).appTop.hom) →
@@ -360,3 +362,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

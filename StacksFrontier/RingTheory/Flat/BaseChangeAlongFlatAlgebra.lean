@@ -34,9 +34,11 @@ Mathlib's `Module.Flat`, and the vanishing of that kernel is expressed as inject
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 variable {R S S' M : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring S']
   [Algebra R S] [Algebra R S'] [Algebra S S'] [IsScalarTower R S S']
@@ -72,10 +74,10 @@ is flat over `R`, then `S' ⊗_S M` is flat over `R`. -/
 @[stacks 0584 "(1)", ega "0 6.2.1" "M⊗_A N is B-flat"]
 theorem tensorProduct_of_flat [Module.Flat S S'] [Module.Flat R M] :
     Module.Flat R (S' ⊗[S] M) := by
-  refine iff_lTensor_injectiveₛ.2 fun P _ _ N => ?_
+  refine _root_.Module.Flat.iff_lTensor_injectiveₛ.2 fun P _ _ N => ?_
   rw [lTensor_tensorProduct_injective_iff]
-  exact lTensor_preserves_injective_linearMap _
-    (lTensor_preserves_injective_linearMap (M := M) N.subtype Subtype.val_injective)
+  exact _root_.Module.Flat.lTensor_preserves_injective_linearMap _
+    (_root_.Module.Flat.lTensor_preserves_injective_linearMap (M := M) N.subtype Subtype.val_injective)
 
 /-- **Stacks 0584 (2)**: if `S → S'` is a faithfully flat map of `R`-algebras, then an `S`-module
 `M` is flat over `R` if and only if `S' ⊗_S M` is flat over `R`. -/
@@ -85,10 +87,11 @@ theorem tensorProduct_iff_of_faithfullyFlat {R S S' M : Type*} [CommRing R] [Com
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [Module.FaithfullyFlat S S'] :
     Module.Flat R (S' ⊗[S] M) ↔ Module.Flat R M := by
-  refine ⟨fun h => iff_lTensor_injectiveₛ.2 fun P _ _ N => ?_, fun _ => tensorProduct_of_flat⟩
-  have hinj := lTensor_preserves_injective_linearMap (M := S' ⊗[S] M) N.subtype
+  refine ⟨fun h => _root_.Module.Flat.iff_lTensor_injectiveₛ.2 fun P _ _ N => ?_, fun _ => tensorProduct_of_flat⟩
+  have hinj := _root_.Module.Flat.lTensor_preserves_injective_linearMap (M := S' ⊗[S] M) N.subtype
     Subtype.val_injective
-  rw [lTensor_tensorProduct_injective_iff, FaithfullyFlat.lTensor_injective_iff_injective] at hinj
+  rw [lTensor_tensorProduct_injective_iff, _root_.Module.FaithfullyFlat.lTensor_injective_iff_injective] at hinj
   exact hinj
 
 end Module.Flat
+end Stacks

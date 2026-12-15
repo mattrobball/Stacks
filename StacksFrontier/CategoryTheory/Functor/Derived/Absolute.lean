@@ -66,15 +66,17 @@ morphisms.
   [Tag 06XN](https://stacks.math.columbia.edu/tag/06XN).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {H : Type u₃} [Category.{v₃} H] {H' : Type u₄} [Category.{v₄} H']
@@ -182,8 +184,8 @@ private theorem isIso_app_of_isLeftDerivedFunctor {F : C ⥤ H} {LF : D ⥤ H} (
     [LF.IsLeftDerivedFunctor α W] [F.HasPointwiseLeftDerivedFunctor W] {P : C}
     (hb : ∀ Y : C, Function.Bijective (L.map : (P ⟶ Y) → (L.obj P ⟶ L.obj Y))) :
     IsIso (α.app P) :=
-  (RightExtension.mk LF α).isIso_hom_app_of_bijective
-    (isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor LF α W (L.obj P)) hb
+  (RightExtension.isIso_hom_app_of_bijective (Functor.RightExtension.mk LF α)
+    (Functor.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor LF α W (L.obj P)) hb)
 
 /-- **Absoluteness of a left derived functor obtained from resolutions.** If every object of `C`
 receives a morphism of `W` from an object at which `L` is fully faithful, and `LF` is the left
@@ -244,8 +246,8 @@ private theorem isIso_app_of_isRightDerivedFunctor {F : C ⥤ H} {RF : D ⥤ H} 
     [RF.IsRightDerivedFunctor β W] [F.HasPointwiseRightDerivedFunctor W] {I : C}
     (hb : ∀ Y : C, Function.Bijective (L.map : (Y ⟶ I) → (L.obj Y ⟶ L.obj I))) :
     IsIso (β.app I) :=
-  (LeftExtension.mk RF β).isIso_hom_app_of_bijective
-    (isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor RF β W (L.obj I)) hb
+  (LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk RF β)
+    (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor RF β W (L.obj I)) hb)
 
 /-- **Absoluteness of a right derived functor obtained from resolutions.** If every object of `C`
 admits a morphism of `W` into an object at which `L` is fully faithful, and `RF` is the right
@@ -289,3 +291,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

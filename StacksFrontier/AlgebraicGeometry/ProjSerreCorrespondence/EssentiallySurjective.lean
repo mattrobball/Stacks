@@ -55,7 +55,7 @@ The quasi-inverse is produced for every cut `k`; the source's quasi-inverse is t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjTrivialization (projRingSheaf)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistedGlobalSectionsGrading
   twistedGlobalSectionsModule homogeneousScalarTwistedSections
@@ -96,7 +96,7 @@ public theorem truncation_eq_truncationAbove (F : SheafOfModules.{u} (projRingSh
 `X = Proj A` with `A` Noetherian graded, `⨁_{n ≥ k} Γ(X, ℱ(n))` is a finite `A`-module. -/
 @[sga "2 XII 5.3" "clause (a), special case"]
 public theorem moduleFinite_truncationAbove_twistedGlobalSectionsGrading
-    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : _root_.SheafOfModules.IsCoherent F)
+    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : Root.SheafOfModules.IsCoherent F)
     (k : ℤ) :
     letI := (twistedGlobalSectionsModule 𝒮 F).moduleInst
     letI := (twistedGlobalSectionsModule 𝒮 F).gradedSMul
@@ -109,7 +109,7 @@ public theorem moduleFinite_truncationAbove_twistedGlobalSectionsGrading
 
 /-- **The graded `A`-module `⨁_{n ≥ k} Γ(X, ℱ(n))` is finite** for `ℱ` coherent. -/
 public theorem moduleFinite_truncatedTwistedSectionsObj
-    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : _root_.SheafOfModules.IsCoherent F)
+    (F : SheafOfModules.{u} (projRingSheaf 𝒮)) (hF : Root.SheafOfModules.IsCoherent F)
     (k : ℤ) :
     Module.Finite S (truncatedTwistedSectionsObj.{u, u} 𝒮 F k).carrier :=
   moduleFinite_truncationAbove_twistedGlobalSectionsGrading 𝒮 F hF k
@@ -119,14 +119,14 @@ public theorem moduleFinite_truncatedTwistedSectionsObj
 /-- **The quasi-inverse of Stacks 0BXF, `ℱ ↦ ⨁_{n ≥ k} Γ(X, ℱ(n))`, as a functor
 `Coh(𝒪_X) ⥤ Mod^fg_A`.** The source's quasi-inverse is the case `k = 0`. -/
 public def coherentTruncatedTwistedSectionsFunctor (k : ℤ) :
-    _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮) ⥤
+    AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮) ⥤
       FiniteGradedModules.{u, u, u} 𝒮 :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ truncatedTwistedSectionsFunctor.{u, u} 𝒮 k)
     fun F => moduleFinite_truncatedTwistedSectionsObj 𝒮 F.obj F.property k
 
 /-- The value of the quasi-inverse, as an object of `Mod^fg_A`. -/
 public theorem coherentTruncatedTwistedSectionsFunctor_obj (k : ℤ)
-    (F : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :
+    (F : AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :
     ((coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k).obj F).obj =
       truncatedTwistedSectionsObj.{u, u} 𝒮 F.obj k := rfl
 
@@ -134,11 +134,11 @@ public theorem coherentTruncatedTwistedSectionsFunctor_obj (k : ℤ)
 `truncatedTwistedSectionsIsoOfNoetherian` of underlying sheaves of modules, so that its `hom` is
 that comparison morphism itself. -/
 public def coherentTruncatedTwistedSectionsObj_iso (k : ℤ)
-    (F : _root_.AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :
+    (F : AlgebraicGeometry.SheafOfModules.CoherentModules (projRingSheaf 𝒮)) :
     (coherentAssociatedSheafFunctor.{u, u} 𝒮).obj
         ((coherentTruncatedTwistedSectionsFunctor.{u} 𝒮 k).obj F) ≅ F :=
   ObjectProperty.isoMk (P := fun M : _root_.SheafOfModules.{u} (projRingSheaf 𝒮) =>
-      M.IsCoherent)
+      (Root.SheafOfModules.IsCoherent M))
     (truncatedTwistedSectionsIsoOfNoetherian 𝒮 F.obj (isQuasicoherent_of_isCoherent F.obj) k)
 
 /-! ### Essential surjectivity -/

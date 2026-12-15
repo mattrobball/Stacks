@@ -103,13 +103,15 @@ missing in the docstring of `AlgebraicGeometry.Space.ComponentVanishingLocusOver
 * [Stacks Project, Tag 0EQL](https://stacks.math.columbia.edu/tag/0EQL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -148,7 +150,7 @@ theorem fundamentalCycleCoeff_eq_cycleAssociatedToClosedSubscheme_id_chart
     (sX : X ⟶ D.space) (hX : D.IsGood sX)
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (n : ℤ)
     (γ : Space.points D.site D.base D.base_mem X →
@@ -168,7 +170,7 @@ theorem fundamentalCycleCoeff_eq_cycleAssociatedToClosedSubscheme_id_chart
       (𝟙 (chartScheme V)) v = deltaDimension D sX Z :=
     (deltaDimension_eq_relativeDimension_id_chartChowSituation D sX hX V hs Z v hv).symm
   have hXLN : HasEtaleLocalProperty D.site D.base D.base_mem X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sX hX
   have hvbar : chartSchemeToPoints D.site D.base D.base_mem X V v =
       (γ (Z.ambientGenericPoint D.site D.base D.base_mem)).image :=
@@ -226,7 +228,7 @@ theorem cycleClosedPushforward_cycleCoeffOfClosedSubspace_eq_cycleAssociatedToCl
     (hYgood : D.IsGood (Y.ι ≫ W.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (T : SmallEtale D.site D.base D.base_mem Y.toFunctor)
     (j : chartScheme T ⟶ chartScheme V)
@@ -260,7 +262,7 @@ theorem cycleClosedPushforward_cycleCoeffOfClosedSubspace_eq_cycleAssociatedToCl
   have hYdec : IsDecentSpace D.site D.base D.base_mem Y.toFunctor :=
     D.isDecentSpace_of_isGood (Y.ι ≫ W.ι ≫ sX) hYgood
   have hYLN : HasEtaleLocalProperty D.site D.base D.base_mem Y.toFunctor
-      (fun P : Scheme.{u} => IsLocallyNoetherian P) :=
+      (fun P : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian P) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D (Y.ι ≫ W.ι ≫ sX) hYgood
   have hinjW := (isClosedEmbedding_pointsMap_of_isClosedImmersion D.site D.base D.base_mem
     hX.1 hW.2).injective
@@ -476,7 +478,7 @@ theorem componentZeroCycleCoeff_eq_cycleAssociatedToClosedSubscheme_chart
     (hVLgood : D.IsGood ((componentVanishingLocus D sX hX L s W).val.ι ≫ W.subspace.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (γ : Space.points D.site D.base D.base_mem
         (componentVanishingLocus D sX hX L s W).val.toFunctor →
@@ -536,7 +538,7 @@ theorem componentZeroCycleSumCoeff_eq_finsum_cycleAssociatedToClosedSubscheme_ch
       D.IsGood ((componentVanishingLocus D sX hX L s W.val).val.ι ≫ W.val.subspace.ι ≫ sX))
     (V : SmallEtale D.site D.base D.base_mem X)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
     (wpt : ComponentsOfDeltaDimension D sX hX (k + 1) → chartScheme V)
     (hwpt : ∀ W, chartSchemeToPoints D.site D.base D.base_mem X V (wpt W) =
@@ -573,3 +575,4 @@ end ZeroCycleOfSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

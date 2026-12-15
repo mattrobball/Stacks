@@ -52,7 +52,7 @@ pushforwards.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedAdjunction)
 

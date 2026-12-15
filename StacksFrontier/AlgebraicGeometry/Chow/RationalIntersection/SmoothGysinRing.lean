@@ -49,7 +49,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation
 
 /-- A scheme locally of finite type and quasi-compact over a field is Noetherian. -/
 theorem isNoetherian_of_quasiCompact_fieldChowSituation [LocallyOfFiniteType sX]
-    [QuasiCompact sX] : IsNoetherian X := by
+    [QuasiCompact sX] : AlgebraicGeometry.IsNoetherian X := by
   have : CompactSpace X := (quasiCompact_iff_compactSpace sX).mp inferInstance
   exact isNoetherian_of_compactSpace sX
 
@@ -68,7 +68,7 @@ section Gysin
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
   (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
-  [Smooth sX] [Smooth sY] [IsNoetherian X] [IsNoetherian Y]
+  [Smooth sX] [Smooth sY] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
   [IsAffineHom (pullback.diagonal (terminal.from X))]
   [IsAffineHom (pullback.diagonal (terminal.from Y))]
   {f : X ⟶ Y} [LocallyOfFiniteType f] (hf : f ≫ sY = sX)
@@ -81,14 +81,14 @@ include sX sY hf in
 /-- The local complete intersection property of a morphism of smooth schemes over `k`
 (Stacks 0E9K, through Stacks 0FF9). -/
 theorem isLocalCompleteIntersectionMorphism_of_smooth_fieldChowSituation :
-    IsLocalCompleteIntersectionMorphism f :=
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f :=
   isLocalCompleteIntersectionMorphism_of_comp_eq_of_isRegular hf
-    (isRegular_of_smooth_over_field sX) (isRegular_of_smooth_over_field sY)
+    (AlgebraicGeometry.isRegular_of_smooth_over_field sX) (AlgebraicGeometry.isRegular_of_smooth_over_field sY)
 
 /-- The rational Chow ring `CH^*(X) ⊗ 𝐐` of a scheme smooth over `k` (and Noetherian with affine
 diagonal), with the product of Section 0FEX. -/
 abbrev smoothRationalChowRing : Type u :=
-  RationalIntersectionRing (isRegular_of_smooth_over_field sX)
+  RationalIntersectionRing (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
     (exists_bounds_relativeDimension_fieldChowSituation k sX)
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
@@ -115,18 +115,18 @@ theorem smoothGysinRational_rationalFundamentalClass :
     smoothGysinRational sX sY hf (rationalFundamentalClass (fieldChowSituation k) sY) =
       rationalFundamentalClass (fieldChowSituation k) sX :=
   lciGysinRational_rationalFundamentalClass_of_isRegular _ sX sY hf _ _
-    (isRegular_of_smooth_over_field sX) (isRegular_of_smooth_over_field sY)
+    (AlgebraicGeometry.isRegular_of_smooth_over_field sX) (AlgebraicGeometry.isRegular_of_smooth_over_field sY)
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))]
   [IsAffineHom (pullback.diagonal (terminal.from Y))] in
 /-- **Chern classes commute with the Gysin map (Stacks 0FF8) on `ch(α) ∩ [Y]`**:
 `f^!(ch(α) ∩ [Y]) = ch(f^*α) ∩ [X]` for `α ∈ K_0(Vect(Y)) ⊗ 𝐐`, `f^*` being pullback of finite
 locally free modules. -/
-theorem smoothGysinRational_rationalChernCharacterCap (a : ℚ ⊗[ℤ] VectorBundleKZero Y)
+theorem smoothGysinRational_rationalChernCharacterCap (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero Y)
     (β : DirectSum ℤ fun j : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) sY j) :
     smoothGysinRational sX sY hf (rationalChernCharacterCap (fieldChowSituation k) sY a β) =
       rationalChernCharacterCap (fieldChowSituation k) sX
-        ((VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ a)
+        ((AlgebraicGeometry.VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ a)
         (smoothGysinRational sX sY hf β) := by
   have : Finite (_root_.ConnectedComponents X) :=
     TopologicalSpace.NoetherianSpace.finite_connectedComponents X
@@ -146,8 +146,8 @@ def smoothGysinRingHom : smoothRationalChowRing sY →+* smoothRationalChowRing 
     rw [RationalIntersectionRing.one_eq, LinearEquiv.symm_apply_apply,
       smoothGysinRational_rationalFundamentalClass, RationalIntersectionRing.one_eq]
   map_mul' α β := by
-    have hX := isRegular_of_smooth_over_field sX
-    have hY := isRegular_of_smooth_over_field sY
+    have hX := AlgebraicGeometry.isRegular_of_smooth_over_field sX
+    have hY := AlgebraicGeometry.isRegular_of_smooth_over_field sY
     obtain ⟨α, rfl⟩ := (RationalIntersectionRing.equiv hY
       (exists_bounds_relativeDimension_fieldChowSituation k sY)).surjective α
     obtain ⟨β, rfl⟩ := (RationalIntersectionRing.equiv hY
@@ -174,12 +174,12 @@ theorem smoothGysinRingHom_equiv
 /-- **Chern classes commute with the Gysin map (Stacks 0FF8)**, read on the rational Chow rings
 through the isomorphisms `α' ↦ ch(α') ∩ [X]` of Section 0FEX:
 `f^!(ch(α') ∩ [Y]) = ch(f^*α') ∩ [X]`. -/
-theorem smoothGysinRingHom_rationalChernCharacterAlgEquiv (a : ℚ ⊗[ℤ] VectorBundleKZero Y) :
-    smoothGysinRingHom sX sY hf (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field sY)
+theorem smoothGysinRingHom_rationalChernCharacterAlgEquiv (a : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero Y) :
+    smoothGysinRingHom sX sY hf (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field sY)
         (exists_bounds_relativeDimension_fieldChowSituation k sY) a) =
-      rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field sX)
+      rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field sX)
         (exists_bounds_relativeDimension_fieldChowSituation k sX)
-        ((VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ a) := by
+        ((AlgebraicGeometry.VectorBundleKZero.pullback f).toIntLinearMap.baseChange ℚ a) := by
   rw [rationalChernCharacterAlgEquiv_apply, rationalChernCharacterAlgEquiv_apply,
     smoothGysinRingHom_equiv, smoothGysinRational_rationalChernCharacterCap,
     smoothGysinRational_rationalFundamentalClass]

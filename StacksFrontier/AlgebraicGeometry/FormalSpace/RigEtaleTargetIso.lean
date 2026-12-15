@@ -17,9 +17,11 @@ and rig-étaleness is stable under composition (Stacks 0GCX).
 * `AlgebraicGeometry.FormalSpace.propertyIsInvariantUnderTargetIso_isRigEtaleArrow`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -36,3 +38,4 @@ theorem propertyIsInvariantUnderTargetIso_isRigEtaleArrow :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

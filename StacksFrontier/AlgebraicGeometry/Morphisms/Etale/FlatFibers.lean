@@ -40,11 +40,13 @@ and separability of each field extension are expressed by `Module.Finite` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat, locally finitely presented morphism with fibres that are disjoint unions of spectra
 of finite separable extensions of residue fields is étale. -/
@@ -53,26 +55,27 @@ of finite separable extensions of residue fields is étale. -/
   ega "IV 18.2.3" "a') ⇒ a)",
   sga "1 IX 1.2" "converse direction", sga "4 VII 1.1" "flat+fibers => étale"]
 public theorem etale_of_flat_of_fibers_finite_separable
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (h : ∀ s : S,
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i))
         (_ : ∀ i, Algebra (S.residueField s) (K i))
         (_ : ∀ i, Module.Finite (S.residueField s) (K i))
         (_ : ∀ i, Algebra.IsSeparable (S.residueField s) (K i))
-        (e : f.fiber s ≅ ∐ fun i ↦ Spec (.of (K i))),
+        (e : f.fiber s ≅ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (K i))),
         e.hom ≫ Sigma.desc (fun i ↦
-          Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) (K i)))) =
             f.fiberToSpecResidueField s) :
-    Etale f := by
-  let : Smooth f := Smooth.of_smooth_fiberToSpecResidueField f fun s => by
-    let : Etale (f.fiberToSpecResidueField s) :=
+    AlgebraicGeometry.Etale f := by
+  let : AlgebraicGeometry.Smooth f := AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField f fun s => by
+    let : AlgebraicGeometry.Etale (f.fiberToSpecResidueField s) :=
       (etale_iff_iso_coproduct_spectra_finite_separable
         (S.residueField s) (f.fiberToSpecResidueField s)).2 (h s)
     infer_instance
   let : Unramified f := unramified_of_fibres f h
   refine (etale_iff_forall_etaleAt f).2 fun x => (etaleAt_iff_smoothAt_and_unramifiedAt f x).2 ?_
-  obtain ⟨V, hV, U, hU, hxU, hUV, hs⟩ := Smooth.exists_isStandardSmooth f x
+  obtain ⟨V, hV, U, hU, hxU, hUV, hs⟩ := AlgebraicGeometry.Smooth.exists_isStandardSmooth f x
   exact ⟨(InfinitesimalLifting.smoothAt_iff_exists_affine f x).2
     ⟨U, V, hU, hV, hxU, hUV, hs.smooth⟩, Unramified.unramifiedAt x⟩
 
 end AlgebraicGeometry
+end Stacks

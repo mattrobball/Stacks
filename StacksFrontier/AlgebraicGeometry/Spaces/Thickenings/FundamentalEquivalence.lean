@@ -84,16 +84,18 @@ the first-order case, so the geometric morphism here is not presented by a funct
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-! ### The geometric morphism underlying the equivalence of topoi -/
@@ -238,3 +240,4 @@ theorem fundamentalEquivalence_of_isThickening (hG : IsThickening B S hS X G) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

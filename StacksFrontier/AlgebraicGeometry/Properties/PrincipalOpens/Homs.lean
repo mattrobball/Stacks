@@ -71,7 +71,7 @@ variable {X : Scheme.{u}}
 
 /-- On an affine open, a morphism of quasi-coherent modules whose source is of finite type and
 which vanishes on the principal open of `g` is annihilated by a power of `g`. -/
-private theorem exists_pow_smul_app_eq_zero_of_isAffineOpen (F G : X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_isAffineOpen (F G : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G) {W : X.Opens}
     (g : Γ(X, W)) (hα : ∀ V ≤ X.basicOpen g, ∀ x : Γ(F, V), α.app V x = 0) {U : X.Opens}
     (hU : IsAffineOpen U) (hUW : U ≤ W) :
@@ -81,7 +81,7 @@ private theorem exists_pow_smul_app_eq_zero_of_isAffineOpen (F G : X.Modules)
   let _i := moduleOfLE G hle
   have hloc : IsLocalizedModule.Away gU (restrictₗ G hle) :=
     isLocalizedModule_restrictₗ G hU gU rfl hle
-  have hFin : Module.Finite Γ(X, U) Γ(F, U) := moduleFinite_sections_on_affine F U hU
+  have hFin : Module.Finite Γ(X, U) Γ(F, U) := Stacks.AlgebraicGeometry.moduleFinite_sections_on_affine F U hU
   have hbo : X.basicOpen gU ≤ X.basicOpen g := by
     rw [hgU, X.basicOpen_res g (homOfLE hUW).op]
     exact inf_le_right
@@ -100,7 +100,7 @@ private theorem exists_pow_smul_app_eq_zero_of_isAffineOpen (F G : X.Modules)
 
 /-- An exponent annihilating a morphism of quasi-coherent modules over an affine open
 annihilates it over each basic open of that affine open. -/
-private theorem pow_smul_app_basicOpen_eq_zero (F G : X.Modules) [F.IsQuasicoherent]
+private theorem _root_.Stacks.AlgebraicGeometry.pow_smul_app_basicOpen_eq_zero (F G : X.Modules) [F.IsQuasicoherent]
     [G.IsQuasicoherent] (α : F ⟶ G) {U : X.Opens} (hU : IsAffineOpen U) (c a : Γ(X, U)) (e : ℕ)
     (he : ∀ x : Γ(F, U), c ^ e • α.app U x = 0) (y : Γ(F, X.basicOpen a)) :
     X.presheaf.map (homOfLE (X.basicOpen_le a)).op c ^ e • α.app (X.basicOpen a) y = 0 := by
@@ -122,14 +122,14 @@ private theorem pow_smul_app_basicOpen_eq_zero (F G : X.Modules) [F.IsQuasicoher
 quasi-compact open `W` of a scheme `X`. If a morphism `α : ℱ ⟶ 𝒢` of quasi-coherent
 `𝒪_X`-modules with `ℱ` of finite type vanishes on the principal open of `g`, then a single
 power of `g` annihilates `α` over every open contained in `W`. -/
-theorem exists_pow_smul_app_eq_zero_of_isCompact (F G : X.Modules) [F.IsQuasicoherent]
+theorem _root_.Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_isCompact (F G : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G) {W : X.Opens} (hW : IsCompact (W : Set X))
     (g : Γ(X, W)) (hα : ∀ V ≤ X.basicOpen g, ∀ x : Γ(F, V), α.app V x = 0) :
     ∃ e : ℕ, ∀ (V : X.Opens) (hV : V ≤ W) (x : Γ(F, V)),
       X.presheaf.map (homOfLE hV).op g ^ e • α.app V x = 0 := by
   classical
   choose ee hee using fun U : {U : X.affineOpens // U.val ≤ W} =>
-    exists_pow_smul_app_eq_zero_of_isAffineOpen F G α g hα U.val.property U.property
+    Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_isAffineOpen F G α g hα U.val.property U.property
   obtain ⟨t, ht⟩ := hW.elim_finite_subcover
     (fun U : {U : X.affineOpens // U.val ≤ W} => (U.val.val : Set X))
     (fun U => U.val.val.isOpen) (fun x hx => by
@@ -156,18 +156,18 @@ theorem exists_pow_smul_app_eq_zero_of_isCompact (F G : X.Modules) [F.IsQuasicoh
         = X.presheaf.map (homOfLE (hbU.trans U.property)).op g := resRing_res hV haV _ g
     rw [map_zero, G.map_smul, map_pow, hg2, ← app_naturality α haV x,
       ← resRing_res U.property hbU (hbU.trans U.property) g]
-    exact pow_smul_app_basicOpen_eq_zero F G α U.val.property
+    exact Stacks.AlgebraicGeometry.pow_smul_app_basicOpen_eq_zero F G α U.val.property
       (X.presheaf.map (homOfLE U.property).op g) a (t.sup ee) (hbump U hUt) _
 
 /-- **The trivially twisted case of [Stacks, Tag 01XQ] part (1) on a quasi-compact scheme.** A
 morphism of quasi-coherent modules with source of finite type which vanishes on the principal
 open of a global function is annihilated by a power of that function. -/
-theorem exists_pow_smul_app_eq_zero_of_compactSpace [CompactSpace X] (F G : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_compactSpace [CompactSpace X] (F G : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent] (α : F ⟶ G) (g : Γ(X, ⊤))
     (hα : ∀ V ≤ X.basicOpen g, ∀ x : Γ(F, V), α.app V x = 0) :
     ∃ e : ℕ, ∀ (V : X.Opens) (x : Γ(F, V)),
       X.presheaf.map (homOfLE (le_top (a := V))).op g ^ e • α.app V x = 0 := by
-  obtain ⟨e, he⟩ := exists_pow_smul_app_eq_zero_of_isCompact F G α
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.exists_pow_smul_app_eq_zero_of_isCompact F G α
     (W := ⊤) (by simpa using isCompact_univ) g hα
   exact ⟨e, fun V => he V le_top⟩
 

@@ -79,11 +79,12 @@ extension of scalars happens; the statement adds none.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedToposHom (pullbackUnitStructureMap)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom (pullbackUnitStructureMap)
 open Stacks.Sheaves.ToposPullback (pullbackModuleUnitIso)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules fSharpAdjunction)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit)
@@ -147,3 +148,4 @@ theorem inverseImageIdealUnit_comp_pullbackIdealToStructure :
 end Deformation.ToposThickening.MorphismOfThickenings
 
 end
+end Stacks

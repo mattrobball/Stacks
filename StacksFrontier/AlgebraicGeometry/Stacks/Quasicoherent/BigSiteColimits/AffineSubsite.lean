@@ -81,6 +81,7 @@ objects, then to a single morphism.
 * [Stacks Project, Tag 022H](https://stacks.math.columbia.edu/tag/022H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -92,17 +93,19 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 namespace Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **Separatedness grows with the presieve.**  A family of elements for the larger presieve
 restricts to one for the smaller, and the two have the same amalgamations. -/
 theorem IsSeparatedFor.mono {P : Cᵒᵖ ⥤ Type w} {X : C} {R R' : Presieve X}
-    (hR : IsSeparatedFor P R) (h : R ≤ R') : IsSeparatedFor P R' := fun x t₁ t₂ ht₁ ht₂ =>
-  hR (x.restrict h) t₁ t₂ (isAmalgamation_restrict h x t₁ ht₁)
-    (isAmalgamation_restrict h x t₂ ht₂)
+    (hR : CategoryTheory.Presieve.IsSeparatedFor P R) (h : R ≤ R') : CategoryTheory.Presieve.IsSeparatedFor P R' := fun x t₁ t₂ ht₁ ht₂ =>
+  hR (x.restrict h) t₁ t₂ (CategoryTheory.Presieve.isAmalgamation_restrict h x t₁ ht₁)
+    (CategoryTheory.Presieve.isAmalgamation_restrict h x t₂ ht₂)
 
 end Presieve
 
 namespace Precoverage
+open scoped _root_.CategoryTheory.Precoverage
 
 /-- **A precoverage whose covering families refine every covering sieve generates the topology.**
 Separatedness for an arbitrary covering sieve follows from separatedness for the refining family,
@@ -122,7 +125,7 @@ theorem generates_of_refines (K : Precoverage C) (J : GrothendieckTopology C)
         Presieve.IsSeparatedFor F (S : Presieve X) := by
       intro X S hS
       obtain ⟨R, hR, hRS⟩ := hrefine S hS
-      exact (H R hR).isSeparatedFor.mono hRS
+      exact (CategoryTheory.Presieve.IsSeparatedFor.mono (H R hR).isSeparatedFor hRS)
     intro X S hS
     obtain ⟨R, hR, hRS⟩ := hrefine S hS
     exact Presieve.isSheafFor_subsieve_aux F (S := Sieve.generate R)
@@ -138,13 +141,14 @@ def Sieve.restrictToObjects {X : C} (S : Sieve X) (Q : C → Prop) : Presieve X 
 /-- The arrows of a sieve with source satisfying a property of objects form a sub-presieve of
 the sieve. -/
 lemma Sieve.restrictToObjects_le {X : C} (S : Sieve X) (Q : C → Prop) :
-    S.restrictToObjects Q ≤ (S : Presieve X) := fun _ _ hf => hf.1
+    (restrictToObjects S Q) ≤ (S : Presieve X) := fun _ _ hf => hf.1
 
 /-- Membership in `CategoryTheory.Sieve.restrictToObjects`, unfolded. -/
 lemma Sieve.restrictToObjects_apply {X Y : C} (S : Sieve X) (Q : C → Prop) (f : Y ⟶ X) :
-    S.restrictToObjects Q f ↔ S f ∧ Q Y := Iff.rfl
+    (restrictToObjects S Q f) ↔ S f ∧ Q Y := Iff.rfl
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- The covering families all of whose members have source satisfying a property of objects. -/
 def precoverageOfObjects (J : GrothendieckTopology C) (Q : C → Prop) : Precoverage C where
@@ -153,7 +157,7 @@ def precoverageOfObjects (J : GrothendieckTopology C) (Q : C → Prop) : Precove
 /-- Membership in `CategoryTheory.GrothendieckTopology.precoverageOfObjects`, unfolded. -/
 lemma mem_precoverageOfObjects_iff (J : GrothendieckTopology C) (Q : C → Prop) {X : C}
     (R : Presieve X) :
-    R ∈ J.precoverageOfObjects Q X ↔
+    R ∈ (CategoryTheory.GrothendieckTopology.precoverageOfObjects J Q X) ↔
       Sieve.generate R ∈ J X ∧ ∀ ⦃Y : C⦄ (f : Y ⟶ X), R f → Q Y := Iff.rfl
 
 variable (J : GrothendieckTopology C) (Q : C → Prop)
@@ -168,7 +172,7 @@ member of the given sieve, the covering family of objects satisfying `Q` compose
 and its members are among the arrows retained. -/
 @[sga "4 II 3.0.4" "more general"]
 theorem generate_restrictToObjects_mem {X : C} (S : Sieve X) (hS : S ∈ J X) :
-    Sieve.generate (S.restrictToObjects Q) ∈ J X := by
+    Sieve.generate ((CategoryTheory.Sieve.restrictToObjects S Q)) ∈ J X := by
   refine J.transitive hS _ fun {Y} f hf => ?_
   obtain ⟨I, Z, g, hQZ, hcov⟩ := hQ Y
   refine J.superset_covering (fun W a ha => ?_) hcov
@@ -180,10 +184,10 @@ theorem generate_restrictToObjects_mem {X : C} (S : Sieve X) (hS : S ∈ J X) :
 Together with `CategoryTheory.Precoverage.Generates.isSheaf_iff` this says that a presheaf with
 values in any category is a sheaf as soon as it satisfies the sheaf condition for the covering
 families whose members all have source satisfying `Q`. -/
-theorem generates_precoverageOfObjects : (J.precoverageOfObjects Q).Generates J :=
+theorem generates_precoverageOfObjects : ((CategoryTheory.GrothendieckTopology.precoverageOfObjects J Q)).Generates J :=
   Precoverage.generates_of_refines _ _ (fun _ _ hR => hR.1) fun {_} S hS =>
-    ⟨S.restrictToObjects Q, ⟨generate_restrictToObjects_mem J Q hQ S hS, fun _ _ hf => hf.2⟩,
-      S.restrictToObjects_le Q⟩
+    ⟨(CategoryTheory.Sieve.restrictToObjects S Q), ⟨generate_restrictToObjects_mem J Q hQ S hS, fun _ _ hf => hf.2⟩,
+      (CategoryTheory.Sieve.restrictToObjects_le S Q)⟩
 
 omit hQ
 
@@ -219,11 +223,11 @@ condition for coverings by affine objects of *arbitrary* objects, and not only o
 without it, nothing at all is required of the presheaf at an object the affine objects do not
 reach. -/
 theorem not_generates_precoverageOfObjects_eqTrue :
-    ¬ ((ofGenerator (false : Bool)).precoverageOfObjects (fun X => X = true)).Generates
+    ¬ ((CategoryTheory.GrothendieckTopology.precoverageOfObjects (ofGenerator (false : Bool)) (fun X => X = true))).Generates
         (ofGenerator (false : Bool)) := by
   intro H
-  have key : ∀ ⦃X : Bool⦄, ∀ R ∈ (ofGenerator (false : Bool)).precoverageOfObjects
-      (fun X => X = true) X,
+  have key : ∀ ⦃X : Bool⦄, ∀ R ∈ (CategoryTheory.GrothendieckTopology.precoverageOfObjects (ofGenerator (false : Bool))
+      (fun X => X = true) X),
       Presieve.IsSheafFor (yoneda.obj (false : Bool)) R := by
     intro X R hR
     obtain ⟨hgen, hsrc⟩ := hR
@@ -252,3 +256,4 @@ end GrothendieckTopology
 end CategoryTheory
 
 end
+end Stacks

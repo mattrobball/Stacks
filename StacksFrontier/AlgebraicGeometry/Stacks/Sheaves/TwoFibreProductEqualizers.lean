@@ -53,9 +53,10 @@ both needed, as in the exactness criterion for lower shriek (Stacks 04BH).
 * [Stacks Project, Tag 06X0](https://stacks.math.columbia.edu/tag/06X0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -102,8 +103,8 @@ instance commonDown_faithful.{vX, uX, w} (X : Type uX) [Category.{vX} X] :
 
 /-- Universe lifting preserves the property of being fibred in groupoids. -/
 theorem lift_isFiberedInGroupoids.{vX, uX, w}
-    {𝒟 : Type uX} [Category.{vX} 𝒟] {p : 𝒟 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids) :
-    (commonDown.{vX, uX, w} 𝒟 ⋙ p).IsFiberedInGroupoids := by
+    {𝒟 : Type uX} [Category.{vX} 𝒟] {p : 𝒟 ⥤ 𝒞} (hp : (Functor.IsFiberedInGroupoids p)) :
+    (Functor.IsFiberedInGroupoids (commonDown.{vX, uX, w} 𝒟 ⋙ p)) := by
   let up := commonUp.{vX, uX, w} 𝒟
   let down := commonDown.{vX, uX, w} 𝒟
   refine ⟨?_, ?_⟩
@@ -191,13 +192,13 @@ theorem preservesLimitsOfShape_of_commonLift.{w} {K : Type} [SmallCategory K]
 
 /-- The universe-lifted copy of a category fibred in groupoids, as a `CatFiberedInGroupoids`. -/
 private def commonFibred.{vX, uX, w} {𝒟 : Type uX} [Category.{vX} 𝒟] {p : 𝒟 ⥤ 𝒞}
-    (hp : p.IsFiberedInGroupoids) : CatFiberedInGroupoids.{v₁, max vX w, u₁, max uX w} 𝒞 :=
+    (hp : (Functor.IsFiberedInGroupoids p)) : CatFiberedInGroupoids.{v₁, max vX w, u₁, max uX w} 𝒞 :=
   CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor (commonDown.{vX, uX, w} 𝒟 ⋙ p)) (lift_isFiberedInGroupoids hp)
 
 /-- The universe-lifted copy of a functor strictly over the base, as a 1-morphism of
 `CatFiberedInGroupoids`; its underlying functor is `commonDown ⋙ F ⋙ commonUp`. -/
-private def commonHom (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+private def commonHom (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hF : F ⋙ p𝒴 = p𝒳) :
     commonFibred.{v₁, u₁, v₂, u₂, max (max v₂ v₄) (max u₂ u₄)} h𝒳 ⟶
       commonFibred.{v₁, u₁, v₄, u₄, max (max v₂ v₄) (max u₂ u₄)} h𝒴 :=
@@ -207,7 +208,7 @@ private def commonHom (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFibe
 /-- A faithful functor between categories fibred in groupoids over a common base preserves
 equalizers, with no constraint relating the universes of the two categories. -/
 theorem preservesEqualizers_of_faithful
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hF : F ⋙ p𝒴 = p𝒳) [F.Faithful] :
     PreservesLimitsOfShape WalkingParallelPair F := by
   have : (CatFiberedInGroupoids.homFunctor (commonHom p𝒳 p𝒴 F h𝒳 h𝒴 hF)).Faithful :=
@@ -223,7 +224,7 @@ This is `CategoryTheory.CatFiberedInGroupoids.preservesPullbacks_homFunctor` wit
 same-universe restriction removed, by the same universe lifting that
 `preservesEqualizers_of_faithful` uses. No faithfulness is needed. -/
 theorem preservesPullbacks_of_fibred [HasPullbacks 𝒞]
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hF : F ⋙ p𝒴 = p𝒳) :
     PreservesLimitsOfShape WalkingCospan F :=
   preservesLimitsOfShape_of_commonLift F
@@ -274,8 +275,8 @@ theorem faithful_fst_comp [F.Faithful] [G.Faithful] :
 their 2-fibre product over the common base. -/
 @[stacks 06X0 "part (2)"]
 theorem hasEqualizers
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒵 : p𝒵.IsFiberedInGroupoids)
-    (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒵 : (Functor.IsFiberedInGroupoids p𝒵))
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
     (hF : F ⋙ p𝒴 = p𝒳) (hG : G ⋙ p𝒴 = p𝒵)
     [F.Faithful] [G.Faithful] [HasEqualizers 𝒳] [HasEqualizers 𝒵] :
     HasEqualizers (TwoFibreProductOver p𝒳 p𝒵 p𝒴 F G) := by
@@ -502,3 +503,4 @@ theorem hasEqualizers
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

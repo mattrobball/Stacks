@@ -90,8 +90,8 @@ display of [Stacks, Tag 01XW] that could be nonzero are indexed by an empty set 
 there, the degree-zero row because `d < 0` and the degree-`n` row because `-n - 1 - d < 0`. -/
 theorem isZero_rightDerivedPlus_pushforward_twistOver_of_acyclic (m : ℕ) (S : Scheme.{u})
     {d : ℤ} (hd₁ : -((m + 1 : ℕ) : ℤ) ≤ d) (hd₂ : d < 0) (q : ℤ) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-      q).obj (twistOver (m + 1) S d)) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+      q)).obj (twistOver (m + 1) S d)) := by
   by_cases hq : q = ((m + 1 : ℕ) : ℤ)
   · subst hq
     exact isZero_rightDerivedPlus_pushforward_twistOver_top_of_lt m S (by omega)
@@ -114,18 +114,18 @@ def rightDerivedPlusShiftIsoOfTwistMiddle (m : ℕ) (S : Scheme.{u}) {d : ℤ}
     (hd₁ : -((m + 1 : ℕ) : ℤ) ≤ d) (hd₂ : d < 0)
     {T : ShortComplex (projectiveSpaceOver (m + 1) S).Modules} (hT : T.ShortExact)
     (e : T.X₂ ≅ twistOver (m + 1) S d) (q : ℕ) :
-    ((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        (q : ℤ)).obj T.X₃ ≅
-      ((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        ((q + 1 : ℕ) : ℤ)).obj T.X₁ :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        (q : ℤ))).obj T.X₃ ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        ((q + 1 : ℕ) : ℤ))).obj T.X₁ :=
   HigherDirectImage.rightDerivedPlusShiftIso (projectiveSpaceOver (m + 1) S ↘ S) hT q
     ((isZero_rightDerivedPlus_pushforward_twistOver_of_acyclic m S hd₁ hd₂ (q : ℤ)).of_iso
-      (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        (q : ℤ)).mapIso e))
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        (q : ℤ))).mapIso e))
     ((isZero_rightDerivedPlus_pushforward_twistOver_of_acyclic m S hd₁ hd₂
         ((q + 1 : ℕ) : ℤ)).of_iso
-      (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-        ((q + 1 : ℕ) : ℤ)).mapIso e))
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S))
+        ((q + 1 : ℕ) : ℤ))).mapIso e))
 
 end Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 

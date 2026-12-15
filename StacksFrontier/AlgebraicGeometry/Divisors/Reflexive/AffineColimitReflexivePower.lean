@@ -59,20 +59,22 @@ can use, and it is made a local instance here rather than a global one.
 * [Stacks Project, Tag 0EBQ](https://stacks.math.columbia.edu/tag/0EBQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.AlgebraicGeometry.ReflexivePowers
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec` of a normal domain is a normal scheme, written for `R : CommRingCat` so that
 instance search can use it. -/
 theorem isNormal_spec (R : CommRingCat.{u}) [IsDomain R] [IsIntegrallyClosed R] :
-    IsNormal (Spec R) :=
+    IsNormal (AlgebraicGeometry.Spec R) :=
   AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed (R : Type u)
 
 attribute [local instance] isNormal_spec
@@ -83,26 +85,27 @@ variable {R : CommRingCat.{u}} [IsNoetherianRing R] [IsDomain R] [IsIntegrallyCl
 
 /-- The cocone of [Stacks, Tag 0EBN] read on the global sections of `Spec R`: a cocone of
 `R`-modules with vertex `Γ(U, 𝒪_U)` and `n`-th leg the sections of the `n`-th reflexive power. -/
-def gammaReflexivePowerCocone (σ : (tilde M).sections)
-    [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (Spec R) (tilde M) σ).toScheme] :
-    Cocone (reflexivePowerSystem (tilde M) σ ⋙ moduleSpecΓFunctor) :=
-  moduleSpecΓFunctor.mapCocone (reflexivePowerSystemPushforwardCocone (tilde M) σ)
+def gammaReflexivePowerCocone (σ : (AlgebraicGeometry.tilde M).sections)
+    [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) σ).toScheme] :
+    Cocone (reflexivePowerSystem (AlgebraicGeometry.tilde M) σ ⋙ AlgebraicGeometry.moduleSpecΓFunctor) :=
+  AlgebraicGeometry.moduleSpecΓFunctor.mapCocone (reflexivePowerSystemPushforwardCocone (AlgebraicGeometry.tilde M) σ)
 
 /-- **The colimit clause of [Stacks, Tag 0EBN] on the global sections of `Spec R`.**
 `Γ(U, 𝒪_U)` is the colimit of the sections of the reflexive powers.  The legs are jointly
 surjective and have the required kernels because `⊤` is an affine open of `Spec R`, which is
 precisely the hypothesis under which the two conditions were proved. -/
-def isColimitGammaReflexivePowerCocone (σ : (tilde M).sections)
-    [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (Spec R) (tilde M) σ).toScheme] :
+def isColimitGammaReflexivePowerCocone (σ : (AlgebraicGeometry.tilde M).sections)
+    [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) σ).toScheme] :
     IsColimit (gammaReflexivePowerCocone M σ) := by
-  have hF : IsReflexive (tilde M) := isReflexive_tilde M
-  have hgU : genericPoint (Spec R) ∈
-      AlgebraicGeometry.sectionIsomorphismOpen (Spec R) (tilde M) σ :=
-    genericPoint_mem_sectionIsomorphismOpen (X := Spec R) (F := tilde M) (s := σ)
+  have hF : IsReflexive (AlgebraicGeometry.tilde M) := isReflexive_tilde M
+  have hgU : genericPoint (AlgebraicGeometry.Spec R) ∈
+      AlgebraicGeometry.sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) σ :=
+    genericPoint_mem_sectionIsomorphismOpen (X := AlgebraicGeometry.Spec R) (F := AlgebraicGeometry.tilde M) (s := σ)
   refine isColimitOfJointlySurjectiveOfKer _ (fun w => ?_) (fun n u h => ?_)
-  · exact exists_leg_app_eq_of_isAffineOpen' (tilde M) σ hF ⊤ (isAffineOpen_top (Spec R)) w
-  · exact exists_map_app_eq_zero_of_cocone_ι_app_eq_zero (tilde M) σ hF hgU ⊤ n u h
+  · exact exists_leg_app_eq_of_isAffineOpen' (AlgebraicGeometry.tilde M) σ hF ⊤ (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)) w
+  · exact exists_map_app_eq_zero_of_cocone_ι_app_eq_zero (AlgebraicGeometry.tilde M) σ hF hgU ⊤ n u h
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -24,17 +24,19 @@ isomorphism (Stacks 0H0Z).
 * [Stacks Project, Tag 0H0Z](https://stacks.math.columbia.edu/tag/0H0Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 section Derived
@@ -62,3 +64,4 @@ end Derived
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

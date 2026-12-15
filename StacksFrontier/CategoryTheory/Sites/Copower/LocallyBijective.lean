@@ -73,13 +73,13 @@ def finsuppMap {M M' : Cᵒᵖ ⥤ AddCommGrpCat.{u}} (η : M ⟶ M') :
 
 /-- `M.copower T` is the finsupp presheaf. -/
 def finsuppCopowerIso (M : Cᵒᵖ ⥤ AddCommGrpCat.{u}) :
-    M.copower T ≅ finsuppPresheaf T M :=
+    (CategoryTheory.Functor.copower M T) ≅ finsuppPresheaf T M :=
   NatIso.ofComponents (fun V => (AddCommGrpCat.finsuppCopowerIso (M.obj V) (T.obj V)).symm)
     (fun {V W} f => by
       apply Sigma.hom_ext
       intro s
-      rw [Functor.copower_map, Sigma.ι_comp_map'_assoc]
-      dsimp only [Iso.symm_hom, Functor.copower_obj, finsuppPresheaf]
+      rw [CategoryTheory.Functor.copower_map, Sigma.ι_comp_map'_assoc]
+      dsimp only [Iso.symm_hom, CategoryTheory.Functor.copower_obj, finsuppPresheaf]
       rw [AddCommGrpCat.ι_finsuppCopowerIso_inv, ← Category.assoc,
         AddCommGrpCat.ι_finsuppCopowerIso_inv]
       ext m : 2
@@ -98,12 +98,12 @@ lemma ι_finsuppCopowerIso_hom_app (M : Cᵒᵖ ⥤ AddCommGrpCat.{u}) (V : Cᵒ
 /-- `finsuppCopowerIso` is natural in `M`: it intertwines `copowerMap η (𝟙 T)` with `finsuppMap η`.
 -/
 lemma finsuppCopowerIso_naturality {M M' : Cᵒᵖ ⥤ AddCommGrpCat.{u}} (η : M ⟶ M') :
-    Functor.copowerMap η (𝟙 T) ≫ (finsuppCopowerIso T M').hom =
+    CategoryTheory.Functor.copowerMap η (𝟙 T) ≫ (finsuppCopowerIso T M').hom =
       (finsuppCopowerIso T M).hom ≫ finsuppMap η := by
   ext V : 2
   apply Sigma.hom_ext
   intro s
-  rw [NatTrans.comp_app, NatTrans.comp_app, Functor.ι_copowerMap_app_assoc,
+  rw [NatTrans.comp_app, NatTrans.comp_app, CategoryTheory.Functor.ι_copowerMap_app_assoc,
     ι_finsuppCopowerIso_hom_app, ι_finsuppCopowerIso_hom_app_assoc]
   ext m
   change Finsupp.single s _ = Finsupp.mapRange (η.app V) (map_zero _) (Finsupp.single s m)
@@ -180,7 +180,7 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The copower by a presheaf of sets preserves the morphisms inverted by sheafification.** -/
 theorem W_copowerMap {M M' : Cᵒᵖ ⥤ AddCommGrpCat.{u}} (η : M ⟶ M') (hη : J.W η) (T : Cᵒᵖ ⥤ Type u) :
-    J.W (Functor.copowerMap η (𝟙 T)) := by
+    J.W (CategoryTheory.Functor.copowerMap η (𝟙 T)) := by
   obtain ⟨h₁, h₂⟩ := (J.W_iff_isLocallyBijective η).1 hη
   have hW : J.W (finsuppMap (T := T) η) :=
     (J.W_iff_isLocallyBijective _).2

@@ -67,7 +67,7 @@ checks at default transparency and therefore needs no transparency option: `cong
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v u
@@ -85,27 +85,27 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- The value on a pair of local sections of a pairing composed with a morphism of sheaves of
 modules: apply the morphism to the value of the original pairing. -/
-lemma pairingApp_comp (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N) (k : N ⟶ N')
-    (U : Cᵒᵖ) (a : (sectionsFunctor J U).obj (moduleSheaf R A))
-    (b : (sectionsFunctor J U).obj (moduleSheaf R B)) :
-    pairingApp R (q ≫ (moduleSheafFunctor R).map k) U a b =
-      (sectionsFunctor J U).map ((moduleSheafFunctor R).map k) (pairingApp R q U a b) :=
-  (sectionsFunctor J U).map_comp_apply q ((moduleSheafFunctor R).map k) _
+lemma pairingApp_comp (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N) (k : N ⟶ N')
+    (U : Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R A))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (CategoryTheory.Sheaf.moduleSheaf R B)) :
+    pairingApp R (q ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k) U a b =
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map k) (pairingApp R q U a b) :=
+  (CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply q ((CategoryTheory.Sheaf.moduleSheafFunctor R).map k) _
 
 /-- A bilinear pairing composed with a morphism of sheaves of modules is bilinear, because a
 morphism of sheaves of modules is additive and linear on sections. This is the action of
 `Bilin_O(A × B, -)` on morphisms. -/
-lemma IsBilinearPairing.comp {q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N}
+lemma IsBilinearPairing.comp {q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N}
     (hq : IsBilinearPairing R q) (k : N ⟶ N') :
-    IsBilinearPairing R (q ≫ (moduleSheafFunctor R).map k) where
+    IsBilinearPairing R (q ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k) where
   add_left U a a' b := by
-    simp only [pairingApp_comp, hq.add_left, sectionsFunctor_map_moduleSheafFunctor_map_add]
+    simp only [pairingApp_comp, hq.add_left, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add]
   add_right U a b b' := by
-    simp only [pairingApp_comp, hq.add_right, sectionsFunctor_map_moduleSheafFunctor_map_add]
+    simp only [pairingApp_comp, hq.add_right, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_add]
   smul_left U r a b := by
-    simp only [pairingApp_comp, hq.smul_left, sectionsFunctor_map_moduleSheafFunctor_map_smul]
+    simp only [pairingApp_comp, hq.smul_left, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul]
   smul_right U r a b := by
-    simp only [pairingApp_comp, hq.smul_right, sectionsFunctor_map_moduleSheafFunctor_map_smul]
+    simp only [pairingApp_comp, hq.smul_right, CategoryTheory.Sheaf.sectionsFunctor_map_moduleSheafFunctor_map_smul]
 
 end Comp
 
@@ -122,8 +122,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The morphism out of the objectwise tensor product determined by a bilinear pairing is
 natural in the sheaf of values. -/
 lemma tensorHomOfPairing_comp
-    {q : moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
-      moduleSheaf (commRingSheaf J O hO) N}
+    {q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N}
     (hq : IsBilinearPairing (commRingSheaf J O hO) q) (k : N ⟶ N') :
     tensorHomOfPairing (hq.comp k) = tensorHomOfPairing hq ≫ k.val := by
   refine PresheafOfModules.hom_ext fun U ↦ ?_
@@ -133,11 +133,11 @@ lemma tensorHomOfPairing_comp
 /-- **The universal property of the objectwise tensor product is natural in the sheaf of
 values.** -/
 lemma bilinearEquivPresheafTensorHom_naturality
-    (q : { q : moduleSheaf (commRingSheaf J O hO) A ⨯
-        moduleSheaf (commRingSheaf J O hO) B ⟶ moduleSheaf (commRingSheaf J O hO) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) A ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) B ⟶ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J O hO) N //
       IsBilinearPairing (commRingSheaf J O hO) q }) (k : N ⟶ N') :
     bilinearEquivPresheafTensorHom
-        ⟨q.val ≫ (moduleSheafFunctor (commRingSheaf J O hO)).map k, q.property.comp k⟩ =
+        ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J O hO)).map k, q.property.comp k⟩ =
       bilinearEquivPresheafTensorHom q ≫ k.val :=
   tensorHomOfPairing_comp q.property k
 
@@ -180,12 +180,12 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The universal property of the tensor product sheaf is natural in the sheaf of values.**
 This is the naturality in `N` of steps 2 and 5 of the chain of bijections of Tag 03EL. -/
 lemma bilinearEquivTensorHom_naturality
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) A ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) B ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf O) q }) (k : N ⟶ N') :
     bilinearEquivTensorHom
-        ⟨q.val ≫ (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf O)).map k,
+        ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf O)).map k,
             q.property.comp k⟩ =
       bilinearEquivTensorHom q ≫ k :=
   (congrArg (fun t ↦ (tensorHomEquivPresheafTensorHom (A := A) (B := B) (N := N')).symm t)
@@ -214,33 +214,33 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 into the direct image is natural in the sheaf of values, the morphism downstairs being the
 direct image of the morphism upstairs. -/
 lemma inverseImagePairingEquiv_naturality
-    (q : moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-      moduleSheaf (inverseImageRingSheaf f O) N) (k : N ⟶ N') :
+    (q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) (k : N ⟶ N') :
     inverseImagePairingEquiv f O F G N'
-        (q ≫ (moduleSheafFunctor (inverseImageRingSheaf f O)).map k) =
+        (q ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k) =
       inverseImagePairingEquiv f O F G N q ≫
-        (moduleSheafFunctor O).map ((directImageModules f O).map k) :=
-  (congrArg (fun t ↦ f.adj.homEquiv (moduleSheaf O F ⨯ moduleSheaf O G)
-        (moduleSheaf (inverseImageRingSheaf f O) N') t)
-      (Category.assoc (prodComparison f.inverseImage (moduleSheaf O F) (moduleSheaf O G)) q
-        ((moduleSheafFunctor (inverseImageRingSheaf f O)).map k)).symm).trans
+        (CategoryTheory.Sheaf.moduleSheafFunctor O).map ((directImageModules f O).map k) :=
+  (congrArg (fun t ↦ f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)
+        (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N') t)
+      (Category.assoc (prodComparison f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)) q
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k)).symm).trans
     (f.adj.homEquiv_naturality_right
-      (prodComparison f.inverseImage (moduleSheaf O F) (moduleSheaf O G) ≫ q)
-      ((moduleSheafFunctor (inverseImageRingSheaf f O)).map k))
+      (prodComparison f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) ≫ q)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k))
 
 /-- **The bilinear pairings of the inverse images are the bilinear pairings into the direct
 image, naturally in the sheaf of values.** This is the naturality in `N` of step 3 of the chain
 of bijections of Tag 03EL. -/
 lemma inverseImageBilinearEquiv_naturality
-    (q : { q : moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f O) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N //
       IsBilinearPairing (inverseImageRingSheaf f O) q }) (k : N ⟶ N') :
     (inverseImageBilinearEquiv f O F G N'
-          ⟨q.val ≫ (moduleSheafFunctor (inverseImageRingSheaf f O)).map k, q.property.comp k⟩).val =
+          ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)).map k, q.property.comp k⟩).val =
       (inverseImageBilinearEquiv f O F G N q).val ≫
-        (moduleSheafFunctor O).map ((directImageModules f O).map k) :=
+        (CategoryTheory.Sheaf.moduleSheafFunctor O).map ((directImageModules f O).map k) :=
   inverseImagePairingEquiv_naturality f O F G q.val k
 
 end InverseImage

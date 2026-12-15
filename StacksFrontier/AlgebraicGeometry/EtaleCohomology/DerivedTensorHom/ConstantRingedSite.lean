@@ -52,8 +52,8 @@ abbrev etaleSmallModelTopology : GrothendieckTopology (AsSmall.{max (u + 1) r} X
 in the single coefficient universe `max (u + 1) r`: the small model `AsSmall X.Etale` of the
 small étale site with its induced topology, and the constant sheaf of commutative rings with value
 `Λ` (lifted to that universe). -/
-abbrev etaleRingedSite : RingedSite.{max (u + 1) r, max (u + 1) r, max (u + 1) r} :=
-  RingedSite.constant (etaleSmallModelTopology.{u, r} X) (ULift.{max (u + 1) r} Λ)
+abbrev etaleRingedSite : AlgebraicGeometry.RingedSite.{max (u + 1) r, max (u + 1) r, max (u + 1) r} :=
+  AlgebraicGeometry.RingedSite.constant (etaleSmallModelTopology.{u, r} X) (ULift.{max (u + 1) r} Λ)
 
 /-- Sheaves of modules over the constant ring sheaf on the small model of the small étale site.
 -/

@@ -47,15 +47,17 @@ is relative dimension `0` everywhere by Stacks 04NV.
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AFN, agreement with the dimension of an algebraic space.** Let `𝒵` be a locally
 Noetherian algebraic stack over `S` represented by an algebraic space `W`, and let `x ∈ |W|`
@@ -70,7 +72,7 @@ theorem dimensionAtPoint_eq_dimensionSubNat_zero_of_representing
     (h𝒵 : IsLocallyNoetherianStack.{u, w} B S hS 𝒵)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (x : Space.points B S hS W) (z : points B S hS 𝒵.val.val 𝒵.val.property)
     (hz : spacePointMap B S hS W 𝒵.val
       (representingEquivalence B S hS W 𝒵.val eW).functor x = z) :
@@ -124,3 +126,4 @@ theorem dimensionAtPoint_eq_dimensionSubNat_zero_of_representing
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

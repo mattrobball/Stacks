@@ -16,7 +16,7 @@ and `t` (`lerayCohomologyIso_relativeCupProduct_pushClass`).
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -45,7 +45,7 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans totalCompl
 open Stacks.Cohomology.DerivedRelativeCupProduct (relativeCupProduct)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
 open _root_.PresheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A cocycle of `Γ(X, N)`, read as a cocycle of `Γ(Y, f_*N) = Γ(X, N)`. -/
 def pushCycle (N : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) ℤ)

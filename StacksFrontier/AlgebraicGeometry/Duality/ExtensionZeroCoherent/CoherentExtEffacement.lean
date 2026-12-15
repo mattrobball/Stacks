@@ -88,12 +88,12 @@ variable {X : Scheme.{u}}
 
 The functor `D^b(Coh(𝒪_X)) ⥤ D(𝒪_X)` is fully faithful, which is what
 `CategoryTheory.Functor.bijective_mapExtAddHom_of_boundedFullyFaithful` consumes. -/
-public theorem bijective_mapExtAddHom_coherentInModules [IsNoetherian X]
+public theorem bijective_mapExtAddHom_coherentInModules [AlgebraicGeometry.IsNoetherian X]
     [HasExt.{w'} (AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)]
     [HasExt.{w} (SheafOfModules.{u} X.ringCatSheaf)]
     (F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ) :
-    Function.Bijective ((coherentInModules X).ι.mapExtAddHom F G n) :=
-  (coherentInModules X).ι.bijective_mapExtAddHom_of_boundedFullyFaithful F G n
+    Function.Bijective ((AlgebraicGeometry.coherentInModules X).ι.mapExtAddHom F G n) :=
+  (CategoryTheory.Functor.bijective_mapExtAddHom_of_boundedFullyFaithful (AlgebraicGeometry.coherentInModules X).ι F G n)
 
 /-- **A positive-degree `Ext`-class between coherent modules is effaced by an epimorphism from a
 coherent module.** For `ξ ∈ Ext^{n + 1}_X(F, G)` with `F`, `G` coherent on a Noetherian scheme
@@ -108,23 +108,23 @@ an epimorphism because the inclusion is exact.
 This is the general-degree form of
 `Stacks.ExtEffacement.exists_isCoherent_epi_mk₀_comp_eq_zero`, which is the case `n = 0` proved
 without any derived-category input. -/
-public theorem exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos_sheafOfModules [IsNoetherian X]
+public theorem exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos_sheafOfModules [AlgebraicGeometry.IsNoetherian X]
     [HasExt.{w} (SheafOfModules.{u} X.ringCatSheaf)]
-    {F G : SheafOfModules.{u} X.ringCatSheaf} [hF : F.IsCoherent] [hG : G.IsCoherent] {n : ℕ}
-    (ξ : Ext.{w} F G (n + 1)) :
-    ∃ (E : SheafOfModules.{u} X.ringCatSheaf) (p : E ⟶ F), E.IsCoherent ∧ Epi p ∧
+    {F G : SheafOfModules.{u} X.ringCatSheaf} [hF : (Root.SheafOfModules.IsCoherent F)] [hG : (Root.SheafOfModules.IsCoherent G)] {n : ℕ}
+    (ξ : Abelian.Ext.{w} F G (n + 1)) :
+    ∃ (E : SheafOfModules.{u} X.ringCatSheaf) (p : E ⟶ F), (Root.SheafOfModules.IsCoherent E) ∧ Epi p ∧
       (Ext.mk₀ p).comp ξ (zero_add (n + 1)) = 0 := by
   let := HasExt.standard (AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
-  let : ((coherentInModules X).ι).PreservesEpimorphisms :=
+  let : ((AlgebraicGeometry.coherentInModules X).ι).PreservesEpimorphisms :=
     ObjectProperty.preservesEpimorphisms_ι_of_isNormalMonoCategory _
   obtain ⟨η, hη⟩ :=
     (bijective_mapExtAddHom_coherentInModules ⟨F, hF⟩ ⟨G, hG⟩ (n + 1)).surjective ξ
   obtain ⟨E, p, hp, hzero⟩ := CategoryTheory.Abelian.exists_epi_mk₀_comp_eq_zero n η
   have := hp
-  refine ⟨E.obj, (coherentInModules X).ι.map p, E.property, inferInstance, ?_⟩
-  have h := congrArg (fun z => Ext.mapExactFunctor (coherentInModules X).ι z) hzero
+  refine ⟨E.obj, (AlgebraicGeometry.coherentInModules X).ι.map p, E.property, inferInstance, ?_⟩
+  have h := congrArg (fun z => Ext.mapExactFunctor (AlgebraicGeometry.coherentInModules X).ι z) hzero
   simp only [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀, Ext.mapExactFunctor_zero] at h
-  have hη' : Ext.mapExactFunctor (coherentInModules X).ι η = ξ := hη
+  have hη' : Ext.mapExactFunctor (AlgebraicGeometry.coherentInModules X).ι η = ξ := hη
   rw [← hη']
   exact h
 
@@ -137,10 +137,10 @@ consumers of this statement use — among them the degree-one sibling
 `AlgebraicGeometry.Scheme.Modules X` is `SheafOfModules X.ringCatSheaf` by `rfl`, and its
 `Category` instance has the same fields, so the two `HasExt` assertions and the two `Ext`-groups
 are definitionally the same and the transport is the identity. -/
-public theorem exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos [IsNoetherian X]
-    [HasExt.{w} X.Modules] {F G : X.Modules} [F.IsCoherent] [G.IsCoherent] {n : ℕ}
-    (ξ : Ext.{w} F G (n + 1)) :
-    ∃ (E : X.Modules) (p : E ⟶ F), E.IsCoherent ∧ Epi p ∧
+public theorem exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos [AlgebraicGeometry.IsNoetherian X]
+    [HasExt.{w} X.Modules] {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] {n : ℕ}
+    (ξ : Abelian.Ext.{w} F G (n + 1)) :
+    ∃ (E : X.Modules) (p : E ⟶ F), (Root.SheafOfModules.IsCoherent E) ∧ Epi p ∧
       (Ext.mk₀ p).comp ξ (zero_add (n + 1)) = 0 := by
   let : HasExt.{w} (SheafOfModules.{u} X.ringCatSheaf) := ‹HasExt.{w} X.Modules›
   exact exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos_sheafOfModules (X := X) (F := F) (G := G) ξ

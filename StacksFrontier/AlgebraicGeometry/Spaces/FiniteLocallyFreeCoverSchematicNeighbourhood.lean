@@ -58,52 +58,55 @@ makes that open subspace a scheme.
 * [Stacks Project, Tag 0ABW](https://stacks.math.columbia.edu/tag/0ABW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite subset of an open subscheme of an affine open lies in an affine open of it.**
 Let `j : W ⟶ Y` be an open immersion of schemes whose image lies in an affine open `A` of `Y`.
 Then every finite set of points of `W` lies in an affine open of `W`.  This is prime avoidance
 in `Γ(A)`, `AlgebraicGeometry.exists_basicOpen_of_finite_subset`, transported along the
 open immersions. -/
-theorem exists_isAffineOpen_superset_of_finite_of_range_le {W Y : Scheme.{u}} (j : W ⟶ Y)
-    [IsOpenImmersion j] (A : Y.Opens) (hA : IsAffineOpen A) (hjA : Set.range j ⊆ A)
+theorem exists_isAffineOpen_superset_of_finite_of_range_le {W Y : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (A : Y.Opens) (hA : AlgebraicGeometry.IsAffineOpen A) (hjA : Set.range j ⊆ A)
     (E : Set W) (hE : E.Finite) :
-    ∃ O : W.Opens, IsAffineOpen O ∧ E ⊆ O := by
-  have : IsAffine A := hA
+    ∃ O : W.Opens, AlgebraicGeometry.IsAffineOpen O ∧ E ⊆ O := by
+  have : AlgebraicGeometry.IsAffine A := hA
   -- the open `V ⊆ A` which is the image of `W`, as an open of the scheme `A`
-  let V : (A : Scheme.{u}).Opens := A.ι ⁻¹ᵁ j.opensRange
-  let K : Set (A : Scheme.{u}) := A.ι ⁻¹' (j '' E)
+  let V : (A : AlgebraicGeometry.Scheme.{u}).Opens := A.ι ⁻¹ᵁ j.opensRange
+  let K : Set (A : AlgebraicGeometry.Scheme.{u}) := A.ι ⁻¹' (j '' E)
   have hK : K.Finite := (hE.image j).preimage A.ι.isOpenEmbedding.injective.injOn
   have hKV : K ⊆ V := by
     rintro a ⟨e, -, he⟩
     exact ⟨e, he⟩
   obtain ⟨r, hKr, hrV⟩ := exists_basicOpen_of_finite_subset hK V hKV
   -- the affine open `D(r)` of `A`, pushed into `Y` and pulled back into `W`
-  let D : Y.Opens := A.ι ''ᵁ ((A : Scheme.{u}).basicOpen r)
-  have hD : IsAffineOpen D :=
-    ((isAffineOpen_top (A : Scheme.{u})).basicOpen r).image_of_isOpenImmersion A.ι
+  let D : Y.Opens := A.ι ''ᵁ ((A : AlgebraicGeometry.Scheme.{u}).basicOpen r)
+  have hD : AlgebraicGeometry.IsAffineOpen D :=
+    ((AlgebraicGeometry.isAffineOpen_top (A : AlgebraicGeometry.Scheme.{u})).basicOpen r).image_of_isOpenImmersion A.ι
   have hDj : D ≤ j.opensRange := by
     rintro _ ⟨a, ha, rfl⟩
     exact hrV ha
   refine ⟨j ⁻¹ᵁ D, hD.preimage_of_isOpenImmersion j hDj, fun e he => ?_⟩
   obtain ⟨a, ha⟩ : j e ∈ Set.range A.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hjA ⟨e, rfl⟩
   exact ⟨a, hKr ⟨e, he, ha.symm⟩, ha⟩
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The points of an open subscheme are the preimage of the open.**  For an open `W` of the
 scheme `Y'`, the points of the open subobject on `W` are, inside `|Y'|`, the points whose image in
@@ -116,11 +119,11 @@ private theorem range_pointsMap_yoneda_map_openSubobjectHom (Y' : BigFppfOver B 
   constructor
   · rintro ⟨w, rfl⟩
     rw [Set.mem_preimage, pointsToScheme_pointsMap_yoneda,
-      toScheme_map_openSubobjectHom, ← Scheme.Opens.range_ι]
+      toScheme_map_openSubobjectHom, ← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨_, rfl⟩
   · intro hz
     obtain ⟨q, hq⟩ : pointsToScheme B S hS Y' z ∈ Set.range W.ι := by
-      rwa [Scheme.Opens.range_ι]
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
     let e := pointsEquivScheme B S hS (openSubobject B S hS Y' W.ι inferInstance)
     refine ⟨e.symm q, injective_pointsToScheme B S hS Y' ?_⟩
     rwa [pointsToScheme_pointsMap_yoneda, toScheme_map_openSubobjectHom,
@@ -199,7 +202,7 @@ theorem finite_preimage_singleton_of_isFinite {X X' : (BigFppfOver B S hS)ᵒᵖ
 /-- **A scheme of the site with a separated morphism to a separated algebraic space is
 separated.**  The composite `h_U ⟶ X ⟶ S` is separated, and separatedness of a morphism out of a
 representable presheaf to the final object is separatedness of the underlying scheme. -/
-theorem isSeparated_toScheme_obj_of_isSeparated (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isSeparated_toScheme_obj_of_isSeparated (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (U : BigFppfOver B S hS) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAbsolutelySeparated B S hS hZ X) (f : yoneda.obj U ⟶ X)
     (hf : IsSeparated B S hS f) :
@@ -207,20 +210,20 @@ theorem isSeparated_toScheme_obj_of_isSeparated (hZ : B.Contains (⊤_ Scheme.{u
   have h : IsAbsolutelySeparated B S hS hZ (yoneda.obj U) :=
     isAbsolutelySeparated_of_isSeparated B S hS hZ hX hf
   let γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let V : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map γ).obj U
-  have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+  let V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map γ).obj U
+  have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
     Over.mkIdTerminal
-  let e := (OverShriek.relocalizeYonedaIso γ).app U
-  have h1 : IsSeparated B (⊤_ Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
-    (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ
+  let e := (CategoryTheory.OverShriek.relocalizeYonedaIso γ).app U
+  have h1 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
+    (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (hterm.isTerminalObj yoneda _) _).1 h
-  have h2 : IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
-    have hcomp := isSeparated_comp B (⊤_ Scheme.{u}) hZ e.inv _
-      (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ e.inv) h1
+  have h2 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
+    have hcomp := isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv _
+      (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv) h1
     rwa [Iso.inv_hom_id_assoc] at hcomp
-  have h3 := (isSeparated_yoneda_map_iff B (⊤_ Scheme.{u}) hZ (hterm.from V)).1 h2
-  let m : (BigFppfOver.toScheme B S hS).obj U ⟶ ⊤_ Scheme.{u} :=
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (hterm.from V)
+  have h3 := (isSeparated_yoneda_map_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hterm.from V)).1 h2
+  let m : (BigFppfOver.toScheme B S hS).obj U ⟶ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (hterm.from V)
   have hm : m = terminal.from _ := terminal.hom_ext _ _
   exact ⟨hm ▸ h3⟩
 
@@ -228,7 +231,7 @@ theorem isSeparated_toScheme_obj_of_isSeparated (hZ : B.Contains (⊤_ Scheme.{u
 private theorem isFinite_of_presheaf_isFiniteLocallyFree {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsFinite B S hS f := by
   refine (isFinite_iff_representable B S hS f hX hY).2
@@ -243,13 +246,13 @@ preimage in the scheme `Y'` lies in an affine open `A`.  Then `O` is a scheme (S
 private theorem isRepresentable_of_isOpenSubspace_of_image_subset_isAffineOpen
     {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : IsAlgebraicSpace B S hS X')
     (Y' : BigFppfOver B S hS) (h : yoneda.obj Y' ⟶ X')
-    (hhsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hhsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf h)
     (hhflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf h)
     (O : Subfunctor X') (hO : IsOpenSubspace B S hS O)
-    (A : ((BigFppfOver.toScheme B S hS).obj Y').Opens) (hA : IsAffineOpen A)
+    (A : ((BigFppfOver.toScheme B S hS).obj Y').Opens) (hA : AlgebraicGeometry.IsAffineOpen A)
     (hOA : pointsToScheme B S hS Y' '' (pointsMap B S hS _ h ⁻¹'
       Set.range (pointsMap B S hS O.toFunctor O.ι)) ⊆ A) :
     O.toFunctor.IsRepresentable := by
@@ -276,13 +279,13 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFiniteLocallyFree_cover
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hX' : IsAlgebraicSpace B S hS X')
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal X)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) (hdim : localRingDimension B S hS x ≤ 1)
     (g : X' ⟶ X) (hg : IsFinite B S hS g) (Y' : BigFppfOver B S hS) (h : yoneda.obj Y' ⟶ X')
-    (hhsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hhsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf h)
     (hhflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf h) :
     ∃ O : Subfunctor X', IsOpenSubspace B S hS O ∧ O.toFunctor.IsRepresentable ∧
       ∀ p : points B S hS X', pointsMap B S hS X' g p = x →
@@ -297,9 +300,9 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFiniteLocallyFree_cover
   have hYsep : ((BigFppfOver.toScheme B S hS).obj Y').IsSeparated :=
     isSeparated_toScheme_obj_of_isSeparated B S hS B.contains_terminal Y' hsep (h ≫ g)
       (isSeparated_of_isFinite B S hS (h ≫ g) hY' hX hc)
-  have hYnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Y') :=
+  have hYnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Y') :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj Y')
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) Y' (Iso.refl _)).1
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) Y' (Iso.refl _)).1
       (isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hY' hX (h ≫ g)
         (isLocallyOfFiniteType_of_isFinite B S hS hY' hX hc) hnoeth)
   -- the points of `Y'` over `x` lie in one affine open `A`
@@ -338,3 +341,4 @@ theorem exists_isOpenSubspace_isRepresentable_of_isFiniteLocallyFree_cover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

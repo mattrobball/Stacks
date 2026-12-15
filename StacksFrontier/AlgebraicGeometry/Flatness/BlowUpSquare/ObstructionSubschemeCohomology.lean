@@ -60,14 +60,16 @@ lives at an arbitrary model.
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect Stacks.Decalage.DirectSumIdeal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect Stacks.Decalage.DirectSumIdeal
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, d}}
 
@@ -76,7 +78,7 @@ namespace AffineChart
 /-- The affine open `T ∩ U` of a closed subscheme `T ⊆ D` lying over the affine open of a chart. -/
 def subschemeAffineOpen (C : AffineChart S) (T : S.D.subscheme.IdealSheafData) :
     T.subscheme.affineOpens :=
-  ⟨T.subschemeι ⁻¹ᵁ C.divisorAffineOpen.val, T.isAffineOpen_preimage_subschemeι C.divisorAffineOpen⟩
+  ⟨T.subschemeι ⁻¹ᵁ C.divisorAffineOpen.val, (AlgebraicGeometry.Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι T C.divisorAffineOpen)⟩
 
 /-- The affine open `T ∩ U` is contained in the preimage of `U` under the composite closed
 immersion `T ⟶ D ⟶ X`. -/
@@ -97,10 +99,10 @@ theorem subschemeRingHom_apply (C : AffineChart S) (T : S.D.subscheme.IdealSheaf
     (a : Γ(S.X, C.U)) :
     (C.subschemeRingHom T).hom a = (T.subschemeObjIso C.divisorAffineOpen).inv.hom
       (Ideal.Quotient.mk _ ((S.D.subschemeι.app C.U.val).hom a)) := by
-  rw [subschemeRingHom, Scheme.Hom.comp_appLE]
+  rw [subschemeRingHom, AlgebraicGeometry.Scheme.Hom.comp_appLE]
   change (T.subscheme.presheaf.map (homOfLE _).op).hom ((T.subschemeι.app
     (C.divisorAffineOpen : S.D.subscheme.Opens)).hom ((S.D.subschemeι.app C.U.val).hom a)) = _
-  rw [Scheme.IdealSheafData.subschemeι_app T C.divisorAffineOpen]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app T C.divisorAffineOpen]
   change (T.subscheme.presheaf.map (𝟙 (Opposite.op
     ((C.subschemeAffineOpen T : T.subscheme.affineOpens) : T.subscheme.Opens)))).hom _ = _
   rw [CategoryTheory.Functor.map_id]
@@ -219,7 +221,7 @@ end AffineChart
 object of the triple.  The derived pullback and the derived décalage are formed at the standard
 models of the derived categories, where this library constructs them; the cohomology sheaf itself
 is a sheaf of `𝒪_Y`-modules and does not depend on a model. -/
-def etaPullbackHomology (S : ComplexAndDivisorSituation.{u, d}) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+def etaPullbackHomology (S : ComplexAndDivisorSituation.{u, d}) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (n : ℤ) : Y.Modules :=
   haveI := S.isEffectiveCartierDivisor
   letI := HasDerivedCategory.standard S.X.Modules
@@ -309,7 +311,7 @@ theorem finrank_stalk_etaPullbackHomology (hS : S.IsGoodTriple)
         ((S.etaPullbackHomology (T.subschemeι ≫ S.D.subschemeι) n).presheaf.stalk t) := by
   set x := S.D.subschemeι (T.subschemeι t)
   obtain ⟨C, hI, hxU, hUW⟩ := S.exists_good_chart_le_locallyFreeLocus hS x
-    (S.D.mem_supportSet_subschemeι (T.subschemeι t)) ht
+    ((AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_subschemeι S.D (T.subschemeι t))) ht
   let V := C.subschemeAffineOpen T
   have htV : t ∈ ((V : T.subscheme.affineOpens) : T.subscheme.Opens) := hxU
   let t' : ((V : T.subscheme.affineOpens) : T.subscheme.Opens).toScheme := ⟨t, htV⟩
@@ -326,7 +328,7 @@ theorem finrank_stalk_etaPullbackHomology (hS : S.IsGoodTriple)
   let φ := (C.subschemeRingHom T).hom
   have hpq : (V.property.primeIdealOf t').asIdeal.comap φ = (C.U.property.primeIdealOf
       x').asIdeal :=
-    congrArg PrimeSpectrum.asIdeal (IsAffineOpen.comap_primeIdealOf_appLE (f := T.subschemeι ≫
+    congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := T.subschemeι ≫
       S.D.subschemeι) (C.U : S.X.Opens) C.U.property _ V.property (C.subschemeAffineOpen_le T) htV)
   -- the cohomology of `M^•` is free at every prime of `A`
   have hCW : (C.U.val : Set S.X) ⊆ RingedSpace.cohomologyFiniteFreeLocus S.M := fun y hy => hUW hy
@@ -383,7 +385,7 @@ with parts (1), (2) and (3); locally free in (2) is proved in the stronger form 
 free, and part (3) is stated for every degree n"]
 theorem exists_subscheme_isClosedImmersion_etaPullbackHomology (hS : S.IsGoodTriple) :
     ∃ T : S.D.subscheme.IdealSheafData,
-      IsClosedImmersion T.subschemeι ∧ LocallyOfFinitePresentation T.subschemeι ∧
+      AlgebraicGeometry.IsClosedImmersion T.subschemeι ∧ AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
       T.comap (S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus).ι = ⊥ ∧
       (∀ n : ℤ, Scheme.Modules.IsFiniteLocallyFree
         (S.etaPullbackHomology (T.subschemeι ≫ S.D.subschemeι) n)) ∧
@@ -403,3 +405,4 @@ theorem exists_subscheme_isClosedImmersion_etaPullbackHomology (hS : S.IsGoodTri
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

@@ -96,7 +96,7 @@ namespace AlgebraicGeometry
 /-- Let `g : X ⟶ P` be a universally closed morphism out of an irreducible Noetherian scheme of
 dimension at most one. If no fibre of `g` is the whole of `X`, then every fibre of `g` has
 dimension at most zero. -/
-theorem topologicalKrullDim_fiber_le_zero_of_universallyClosed {X P : Scheme.{u}} (g : X ⟶ P)
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_zero_of_universallyClosed {X P : Scheme.{u}} (g : X ⟶ P)
     [UniversallyClosed g] [IrreducibleSpace X] [NoetherianSpace X]
     (hdim : topologicalKrullDim X ≤ 1) (hnc : ∀ y : P, (g.base ⁻¹' {y}) ≠ univ) (y : P) :
     topologicalKrullDim (g.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞) := by
@@ -121,12 +121,12 @@ theorem topologicalKrullDim_fiber_le_zero_of_universallyClosed {X P : Scheme.{u}
 
 /-- A proper morphism out of an irreducible Noetherian scheme of dimension at most one which
 takes two different values is finite. -/
-theorem isFinite_of_isProper_of_exists_apply_ne {X P : Scheme.{u}} (g : X ⟶ P) [IsProper g]
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_of_isProper_of_exists_apply_ne {X P : Scheme.{u}} (g : X ⟶ P) [IsProper g]
     [IrreducibleSpace X] [NoetherianSpace X] (hdim : topologicalKrullDim X ≤ 1)
     (hnc : ∃ a b : X, g.base a ≠ g.base b) : IsFinite g := by
   obtain ⟨a, b, hab⟩ := hnc
-  refine isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero g
-    (topologicalKrullDim_fiber_le_zero_of_universallyClosed g hdim fun y h => hab ?_)
+  refine Stacks.AlgebraicGeometry.isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero g
+    (Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_zero_of_universallyClosed g hdim fun y h => hab ?_)
   exact (Set.eq_univ_iff_forall.mp h a : g.base a = y).trans (Set.eq_univ_iff_forall.mp h b).symm
 
 end AlgebraicGeometry
@@ -139,18 +139,18 @@ variable {X : Scheme.{u}} (L : X.Modules)
 variable {k : Type u} [Field k] {f : X ⟶ Spec (.of k)}
 
 /-- A curve over a field is a Noetherian scheme. -/
-theorem isNoetherian_of_isCurve (f : X ⟶ Spec (.of k)) [IsCurve k f] : IsNoetherian X :=
+theorem isNoetherian_of_isCurve (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] : AlgebraicGeometry.IsNoetherian X :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
 
 /-- A curve over a field has a point different from any given point. -/
-theorem exists_ne_of_isCurve (f : X ⟶ Spec (.of k)) [IsCurve k f] (x : X) : ∃ y : X, y ≠ x := by
+theorem exists_ne_of_isCurve (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] (x : X) : ∃ y : X, y ≠ x := by
   by_contra! hcon
   have : Subsingleton X := ⟨fun a b => (hcon a).trans (hcon b).symm⟩
   have : DiscreteTopology X := Subsingleton.discreteTopology
   have hd : topologicalKrullDim X ≤ 0 := topologicalKrullDim_zero_of_discreteTopology X
-  rw [IsCurve.topologicalKrullDim_eq_one f] at hd
+  rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one f] at hd
   exact absurd hd (by decide)
 
 variable {n : ℕ} (s : Fin (n + 1) → L.sections)
@@ -159,7 +159,7 @@ variable {n : ℕ} (s : Fin (n + 1) → L.sections)
 /-- The morphism `morphismOver L s hs f` to projective space defined by generating sections of an
 invertible module on a proper curve is finite, as soon as one of the sections vanishes somewhere
 but not everywhere. -/
-theorem isFinite_morphismOver (hf : IsProper f) (hc : IsCurve k f) (i₀ : Fin (n + 1))
+theorem isFinite_morphismOver (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) (i₀ : Fin (n + 1))
     (hne : nonvanishingChart L (s i₀) ≠ ⊤)
     (hnb : (nonvanishingChart L (s i₀) : Set X).Nonempty) :
     IsFinite (morphismOver L s hs f) := by
@@ -168,25 +168,25 @@ theorem isFinite_morphismOver (hf : IsProper f) (hc : IsCurve k f) (i₀ : Fin (
   have := isNoetherian_of_isCurve (k := k) f
   have hpre : morphismOver L s hs f ⁻¹ᵁ Stacks.ProjectiveCohomology.chart n (.of k) i₀
       = nonvanishingChart L (s i₀) := morphismOver_preimage_basicOpen L s hs f i₀
-  have h : morphismOver L s hs f ≫ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = f :=
+  have h : morphismOver L s hs f ≫ (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = f :=
     morphismOver_fst L s hs f
   have : IsProper (morphismOver L s hs f ≫
-      (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k))) := by rwa [h]
+      (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k))) := by rwa [h]
   have : IsProper (morphismOver L s hs f) :=
-    IsProper.of_comp _ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k))
+    IsProper.of_comp _ (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k))
   obtain ⟨a, ha⟩ := hnb
   obtain ⟨b, hb⟩ : ∃ b : X, b ∉ (nonvanishingChart L (s i₀) : Set X) := by
     by_contra hcon
     exact hne (TopologicalSpace.Opens.ext (Set.eq_univ_of_forall (by simpa using hcon)))
-  refine isFinite_of_isProper_of_exists_apply_ne _ (by
-    rw [IsCurve.topologicalKrullDim_eq_one f]) ⟨a, b, fun hab => hb ?_⟩
+  refine AlgebraicGeometry.isFinite_of_isProper_of_exists_apply_ne _ (by
+    rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one f]) ⟨a, b, fun hab => hb ?_⟩
   rw [← hpre] at ha ⊢
   simpa [hab] using ha
 
 include hs in
 /-- Under the hypotheses of `isFinite_morphismOver`, every nonvanishing locus `X_{sⱼ}` is an
 affine open of `X`. -/
-theorem isAffineOpen_nonvanishingChart_of_isCurve (hf : IsProper f) (hc : IsCurve k f)
+theorem isAffineOpen_nonvanishingChart_of_isCurve (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f)
     (i₀ : Fin (n + 1)) (hne : nonvanishingChart L (s i₀) ≠ ⊤)
     (hnb : (nonvanishingChart L (s i₀) : Set X).Nonempty) (j : Fin (n + 1)) :
     IsAffineOpen (nonvanishingChart L (s j)) := by
@@ -198,19 +198,18 @@ theorem isAffineOpen_nonvanishingChart_of_isCurve (hf : IsProper f) (hc : IsCurv
 include hs in
 /-- Under the hypotheses of `isFinite_morphismOver`, no nonvanishing locus `X_{sⱼ}` is the whole
 of `X`. -/
-theorem nonvanishingChart_ne_top_of_isCurve (hf : IsProper f) (hc : IsCurve k f)
+theorem nonvanishingChart_ne_top_of_isCurve (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f)
     (i₀ : Fin (n + 1)) (hne : nonvanishingChart L (s i₀) ≠ ⊤)
     (hnb : (nonvanishingChart L (s i₀) : Set X).Nonempty) (j : Fin (n + 1)) :
     nonvanishingChart L (s j) ≠ ⊤ :=
-  have := hf
-  have := hc
-  (isAffineOpen_nonvanishingChart_of_isCurve L s hs hf hc i₀ hne hnb j).ne_top_of_isCurve k f
+  @Stacks.AlgebraicGeometry.IsAffineOpen.ne_top_of_isCurve k _ X f hf hc _
+    (isAffineOpen_nonvanishingChart_of_isCurve L s hs hf hc i₀ hne hnb j)
 
 include hs in
 /-- Let `X` be a proper curve over `k` and `x` a closed point of `X`. If an invertible module `L`
 on `X` is generated by global sections one of which has nonvanishing locus exactly `X \ {x}`, then
 `X \ {x}` is affine. -/
-theorem isAffineOpen_compl_singleton_of_nonvanishingChart_eq (hf : IsProper f) (hc : IsCurve k f)
+theorem isAffineOpen_compl_singleton_of_nonvanishingChart_eq (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f)
     {x : X} (hx : IsClosed ({x} : Set X)) (i₀ : Fin (n + 1))
     (h0 : (nonvanishingChart L (s i₀) : Set X) = ({x} : Set X)ᶜ) :
     IsAffineOpen (⟨({x} : Set X)ᶜ, hx.isOpen_compl⟩ : X.Opens) := by
@@ -230,14 +229,14 @@ include hs in
 with its structure morphism, and `x` a closed point of `X`. If an invertible module `L` on `X` is
 generated by global sections one of which has nonvanishing locus exactly `X \ {x}`, then
 `X \ {x}` is affine. -/
-theorem isAffineOpen_compl_singleton_of_isClosedImmersion (hc : IsCurve k f) {N : ℕ}
-    (i : X ⟶ projectiveSpaceOver N (Spec (.of k)))
-    [IsClosedImmersion i] (hi : i ≫ (projectiveSpaceOver N (Spec (.of k)) ↘ Spec (.of k)) = f)
+theorem isAffineOpen_compl_singleton_of_isClosedImmersion (hc : AlgebraicGeometry.IsCurve k f) {N : ℕ}
+    (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)))
+    [IsClosedImmersion i] (hi : i ≫ (AlgebraicGeometry.projectiveSpaceOver N (Spec (.of k)) ↘ Spec (.of k)) = f)
     {x : X} (hx : IsClosed ({x} : Set X)) (i₀ : Fin (n + 1))
     (h0 : (nonvanishingChart L (s i₀) : Set X) = ({x} : Set X)ᶜ) :
     IsAffineOpen (⟨({x} : Set X)ᶜ, hx.isOpen_compl⟩ : X.Opens) :=
   isAffineOpen_compl_singleton_of_nonvanishingChart_eq L s hs
-    (isProper_of_isClosedImmersion_projectiveSpaceOver i hi) hc hx i₀ h0
+    (AlgebraicGeometry.isProper_of_isClosedImmersion_projectiveSpaceOver i hi) hc hx i₀ h0
 
 end Stacks.ProjectiveSpaceSections
 

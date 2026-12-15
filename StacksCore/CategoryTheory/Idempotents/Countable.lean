@@ -42,6 +42,7 @@ idempotent complete, Karoubian, split idempotent, countable products, Bökstedt�
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Preadditive Idempotents
 
 variable {C : Type*} [Category* C] [Preadditive C]
@@ -145,8 +146,8 @@ single countable power `∏ₙ Z`; that is why no product beyond those powers is
 lemma isIdempotentComplete_of_hasCountableProducts [∀ Z : C, HasProduct fun _ : ℕ => Z]
     (h : ∀ {X Y : C} (f : X ⟶ Y) [IsSplitEpi f], HasKernel f) : IsIdempotentComplete C :=
   Idempotents.isIdempotentComplete_iff_idempotents_have_kernels C |>.2 fun _ p hp ↦
-    have : HasKernel (idempotentTelescope p) := @h _ _ _ (isSplitEpi_idempotentTelescope p hp)
-    hasKernel_of_hasKernel_idempotentTelescope p hp
+    have : HasKernel (CategoryTheory.Idempotents.idempotentTelescope p) := @h _ _ _ (CategoryTheory.Idempotents.isSplitEpi_idempotentTelescope p hp)
+    CategoryTheory.Idempotents.hasKernel_of_hasKernel_idempotentTelescope p hp
 
 /-- **Stacks 05QV(2)**: a preadditive category in which every object has a countable copower, and in
 which every split monomorphism has a cokernel, is idempotent complete. This is 05QV(1) in `Cᵒᵖ`,
@@ -160,3 +161,4 @@ lemma isIdempotentComplete_of_hasCountableCoproducts [∀ Z : C, HasCoproduct fu
   have : IsSplitMono g.unop := ⟨⟨⟨(section_ g).unop, by rw [← unop_comp, IsSplitEpi.id, unop_id]⟩⟩⟩
   exact HasLimit.mk ⟨_, CokernelCofork.IsColimit.ofπOp (cokernel.π g.unop)
     (cokernel.condition g.unop) (cokernelIsCokernel g.unop)⟩
+end Stacks

@@ -59,11 +59,11 @@ where both sides are computed by the multiplicativity of the graded homomorphism
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage AlgebraicGeometry.ProperSmoothDeRham
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens CategoryTheory.Prod
 
-attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.StacksDraft.KFlat.modulePullback
+  Stacks.StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u
 
@@ -94,8 +94,8 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 
 /-- The relative de Rham differential graded algebra of a morphism of schemes. -/
 abbrev deRhamDGA (p : X ⟶ S) :=
-  AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (Scheme.Hom.deRhamAlgebras p)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
+  AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
 
 example : (deRhamDGA f).complex = deRhamComplexInt f := rfl
 
@@ -113,7 +113,7 @@ def deRhamWedge (p : X ⟶ S) :
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (inverseImageBase p).sheaf)).obj
         (deRhamComplexModules p, deRhamComplexModules p) ⟶ deRhamComplexModules p :=
   AlgebraicGeometry.SheafOfModules.dgAction
-    (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p))
+    (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p))
 
 /-- On the `(a, b)` summand of the total tensor complex, the wedge product is the multiplication
 `Ω^a ⊗ Ω^b ⟶ Ω^{a+b}` of the differential graded algebra. -/
@@ -122,13 +122,13 @@ theorem ι_deRhamWedge_f (p : X ⟶ S) (a b : ℤ) :
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (inverseImageBase p).sheaf)
         (ComplexShape.up ℤ) a b (a + b) rfl ≫ (deRhamWedge p).f (a + b) =
       AlgebraicGeometry.SheafOfModules.dgActionComponent
-        (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
+        (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
         ((deRhamDGA p).complex.XIsoOfEq rfl).hom :=
   HomologicalComplex.ι_mapBifunctorDesc (K₁ := deRhamComplexModules p)
     (K₂ := deRhamComplexModules p)
     (F := Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (inverseImageBase p).sheaf)
     (c := ComplexShape.up ℤ) (fun a b h => AlgebraicGeometry.SheafOfModules.dgActionComponent
-        (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
+        (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
         ((deRhamDGA p).complex.XIsoOfEq h).hom) a b rfl
 
 /-- An `eqToHom` between sheaves of modules is the transport of local sections. -/
@@ -141,25 +141,25 @@ theorem eqToHom_val_app_heq {C : Type u} [Category.{u} C] {J : GrothendieckTopol
 /-- **On local sections, the canonical map `Ω^p_{X/S} ⟶ (g₀)_*Ω^p_{X'/S'}` is the degree-`p`
 component of the graded homomorphism `⋀ Ω_{X/S} ⟶ g'_*(⋀ Ω_{X'/S'})` of Tag 07HX.** -/
 theorem formsPushforward_val_app (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
-    (σ : ((Scheme.Hom.deRhamComplex f).X p).val.obj U) :
+    (σ : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p).val.obj U) :
     (formsPushforward g' f' f g w p).val.app U σ =
-      ((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app (p : ℤ)).val.app U σ :=
+      ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app (p : ℤ)).val.app U σ :=
   congrArg (fun φ => φ.val.app U σ) (formsAdjoint_eq_deRhamFormsPushforwardHom g' f' f g w p)
 
 /-- **The canonical map of de Rham complexes is multiplicative**: on local sections it carries the
 wedge product `σ ∧ τ` of a `p`-form and a `q`-form to the wedge product of their pullbacks. This
 is the multiplicativity of the graded homomorphism of Tag 07HX. -/
 theorem formsPushforward_formProduct (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
-    (σ : ((Scheme.Hom.deRhamAlgebras f).exteriorPower p).val.obj U)
-    (τ : ((Scheme.Hom.deRhamAlgebras f).exteriorPower q).val.obj U) :
+    (σ : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exteriorPower p).val.obj U)
+    (τ : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exteriorPower q).val.obj U) :
     (formsPushforward g' f' f g w (p + q)).val.app U
-        (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f) p q U σ τ) =
-      AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f') p q
+        (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q U σ τ) =
+      AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p q
         ((Opens.map g'.base).op.obj U) ((formsPushforward g' f' f g w p).val.app U σ)
         ((formsPushforward g' f' f g w q).val.app U τ) := by
   refine (formsPushforward_val_app g' f' f g w (p + q) U _).trans ?_
-  refine ((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_mul (p : ℤ) (q : ℤ) U σ τ).trans ?_
-  exact congrArg₂ (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f') p q
+  refine ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_mul (p : ℤ) (q : ℤ) U σ τ).trans ?_
+  exact congrArg₂ (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p q
     ((Opens.map g'.base).op.obj U)) (formsPushforward_val_app g' f' f g w p U σ).symm
     (formsPushforward_val_app g' f' f g w q U τ).symm
 
@@ -215,7 +215,7 @@ theorem deRhamPushforwardInt_mul (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
   have hx : HEq x σ := (extendXIso_hom_val_app_heq _ p U x).symm
   have hy : HEq y τ := (extendXIso_hom_val_app_heq _ q U y).symm
   have hmul : HEq (((deRhamDGA f).mul (p : ℤ) (q : ℤ)).app U x y)
-      (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f) p q U σ τ) :=
+      (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q U σ τ) :=
     AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_mul _ _ p q U x y σ τ hx hy
   have hf : ∀ (n : ℕ) (z : ((deRhamDGA f).complex.X (n : ℤ)).val.obj U),
       ((deRhamPushforwardInt g' f' f g w).f (n : ℤ)).val.app U z =
@@ -227,7 +227,7 @@ theorem deRhamPushforwardInt_mul (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
   have hL := hf (p + q) (((deRhamDGA f).mul (p : ℤ) (q : ℤ)).app U x y)
   have hz : ((deRhamComplexNat f).extendXIso ComplexShape.embeddingUpNat (i := p + q)
       rfl).hom.val.app U (((deRhamDGA f).mul (p : ℤ) (q : ℤ)).app U x y) =
-        AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f) p q U σ τ :=
+        AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) p q U σ τ :=
     eq_of_heq ((extendXIso_hom_val_app_heq _ (p + q) U _).trans hmul)
   have hL' := hL.trans (congrArg (fun t => ((deRhamComplexNat f').extendXIso
       ComplexShape.embeddingUpNat (i := p + q) rfl).inv.val.app ((Opens.map g'.base).op.obj U) t)
@@ -236,7 +236,7 @@ theorem deRhamPushforwardInt_mul (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
   have hR : HEq (((deRhamDGA f').mul (p : ℤ) (q : ℤ)).app ((Opens.map g'.base).op.obj U)
       (((deRhamPushforwardInt g' f' f g w).f (p : ℤ)).val.app U x)
       (((deRhamPushforwardInt g' f' f g w).f (q : ℤ)).val.app U y))
-      (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras f') p q
+      (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f') p q
         ((Opens.map g'.base).op.obj U) ((formsPushforward g' f' f g w p).val.app U σ)
         ((formsPushforward g' f' f g w q).val.app U τ)) :=
     AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_mul _ _ p q _ _ _ _ _
@@ -261,7 +261,7 @@ abbrev unitTensor (p : X ⟶ S)
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (inverseImageBase p).sheaf).obj
       F).obj G).val.obj U :=
   ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction (inverseImageBase p).sheaf).unit.app
-      (F.val.tensorObj G.val)).app U (x ⊗ₜ[(inverseImageBase p).sheaf.obj.obj U] y)
+      ((PresheafOfModules.tensorObj F.val G.val))).app U (x ⊗ₜ[(inverseImageBase p).sheaf.obj.obj U] y)
 
 /-- The wedge product on the `(a, b)` summand, on a local pure tensor. -/
 theorem ι_deRhamWedge_f_unitTensor (p : X ⟶ S) (a b : ℤ) (U : (Opens X.carrier)ᵒᵖ)
@@ -271,15 +271,15 @@ theorem ι_deRhamWedge_f_unitTensor (p : X ⟶ S) (a b : ℤ) (U : (Opens X.carr
         (ComplexShape.up ℤ) a b (a + b) rfl ≫ (deRhamWedge p).f (a + b)).val.app U
           (unitTensor p U x y) = ((deRhamDGA p).mul a b).app U x y := by
   have h0 : AlgebraicGeometry.SheafOfModules.dgActionComponent
-        (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
+        (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b ≫
         ((deRhamDGA p).complex.XIsoOfEq rfl).hom =
       AlgebraicGeometry.SheafOfModules.dgActionComponent
-        (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b := by
+        (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b := by
     rw [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
     exact Category.comp_id _
   have e := congrArg (fun φ => φ.val.app U (unitTensor p U x y)) ((ι_deRhamWedge_f p a b).trans h0)
   have e2 := AlgebraicGeometry.SheafOfModules.dgActionComponent_unit_apply
-    (_root_.SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b U x y
+    (SheafOfModules.DifferentialGradedModule.regularModule (deRhamDGA p)) a b U x y
   exact e.trans e2
 
 /-- The total tensor complex of the canonical map with itself, on a local pure tensor of the

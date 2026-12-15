@@ -31,76 +31,76 @@ discharged (the boundary `W = V̄ ∖ V` is finite étale over `k`, `V_k̄` and 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
 namespace AlgebraicGeometry.CoverCompactification
 
 variable {k : Type u} [Field k] [PerfectField k] {U Ub V : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb] {jU : U ⟶ Ub}
+  [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb] {jU : U ⟶ Ub}
   [IsOpenImmersion jU] (hjU : jU ≫ pUb = pU) {f : V ⟶ U} [IsFinite f] [Etale f]
-  [ConnectedSpace V] (C : CoverCompactification k pUb jU f)
+  [ConnectedSpace V] (C : Stacks.AlgebraicGeometry.CoverCompactification k pUb jU f)
 
 /-- `V̄` as a `k`-scheme. -/
-abbrev toOver : Over (Spec (.of k)) := Over.mk C.q
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.toOver : Over (Spec (.of k)) := Over.mk C.q
 
 /-- `V` as a `k`-scheme through `V̄`. -/
-abbrev openOver : Over (Spec (.of k)) := Over.mk (C.j ≫ C.q)
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOver : Over (Spec (.of k)) := Over.mk (C.j ≫ C.q)
 
 /-- The boundary `W` as a `k`-scheme. -/
-abbrev boundaryOver : Over (Spec (.of k)) := Over.mk (C.boundaryι ≫ C.q)
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.boundaryOver : Over (Spec (.of k)) := Over.mk (C.boundaryι ≫ C.q)
 
 /-- `j : V ⟶ V̄` over `k`. -/
-abbrev openOverHom : C.openOver ⟶ C.toOver := Over.homMk C.j
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOverHom : C.openOver ⟶ C.toOver := Over.homMk C.j
 
 /-- `W ⟶ V̄` over `k`. -/
-abbrev boundaryOverHom : C.boundaryOver ⟶ C.toOver := Over.homMk C.boundaryι
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.boundaryOverHom : C.boundaryOver ⟶ C.toOver := Over.homMk C.boundaryι
 
 /-- The extension `σ_a` of an automorphism `a` of `V` over `U`, over `k`. -/
-abbrev extendOver (a : V ≅ V) (ha : a.hom ≫ f = f) : C.toOver ⟶ C.toOver :=
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.extendOver (a : V ≅ V) (ha : a.hom ≫ f = f) : C.toOver ⟶ C.toOver :=
   Over.homMk (C.extend pU hjU a.hom ha) (C.extend_comp_q pU hjU a.hom ha)
 
 /-- An automorphism `a` of `V` over `U`, over `k`. -/
-abbrev openOverAut (a : V ≅ V) (ha : a.hom ≫ f = f) : C.openOver ⟶ C.openOver :=
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOverAut (a : V ≅ V) (ha : a.hom ≫ f = f) : C.openOver ⟶ C.openOver :=
   Over.homMk a.hom (by
     change a.hom ≫ C.j ≫ C.q = C.j ≫ C.q
     rw [C.j_comp_q pU hjU, reassoc_of% ha])
 
 /-- The restriction of `σ_a` to the boundary, over `k`. -/
-abbrev boundaryOverAut (a : V ≅ V) (ha : a.hom ≫ f = f) : C.boundaryOver ⟶ C.boundaryOver :=
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.boundaryOverAut (a : V ≅ V) (ha : a.hom ≫ f = f) : C.boundaryOver ⟶ C.boundaryOver :=
   Over.homMk (C.boundaryExtend hjU a ha) (by
     change C.boundaryExtend hjU a ha ≫ C.boundaryι ≫ C.q = C.boundaryι ≫ C.q
-    rw [boundaryExtend_comp_ι_assoc, extend_comp_q])
+    rw [Stacks.AlgebraicGeometry.CoverCompactification.boundaryExtend_comp_ι_assoc, Stacks.AlgebraicGeometry.CoverCompactification.extend_comp_q])
 
 /-- The structure morphism of `V` over `k` factors through `U`. -/
-abbrev openOverToBase : C.openOver ⟶ Over.mk pU :=
+abbrev _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOverToBase : C.openOver ⟶ Over.mk pU :=
   Over.homMk f (C.j_comp_q pU hjU).symm
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
 /-- Over `k`, the open immersion `j : V ⟶ V̄` intertwines `a` with its extension `σ_a`. -/
-lemma openOverAut_comp_openOverHom (a : V ≅ V) (ha : a.hom ≫ f = f) :
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOverAut_comp_openOverHom (a : V ≅ V) (ha : a.hom ≫ f = f) :
     C.openOverAut hjU a ha ≫ C.openOverHom = C.openOverHom ≫ C.extendOver hjU a ha := by
   ext1
   exact (C.j_comp_extend pU hjU a.hom ha).symm
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
 /-- Over `k`, the inclusion `W ⟶ V̄` intertwines the restriction of `σ_a` to `W` with `σ_a`. -/
-lemma boundaryOverAut_comp_boundaryOverHom (a : V ≅ V) (ha : a.hom ≫ f = f) :
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.boundaryOverAut_comp_boundaryOverHom (a : V ≅ V) (ha : a.hom ≫ f = f) :
     C.boundaryOverAut hjU a ha ≫ C.boundaryOverHom = C.boundaryOverHom ≫ C.extendOver hjU a ha := by
   ext1
   exact C.boundaryExtend_comp_ι hjU a ha
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
+omit [PerfectField k] [Stacks.AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f]
   [Etale f] [ConnectedSpace V] in
 /-- Over `k`, the automorphism `a` of `V` followed by `f : V ⟶ U` is `f`. -/
-lemma openOverAut_comp_openOverToBase (a : V ≅ V) (ha : a.hom ≫ f = f) :
+lemma _root_.Stacks.AlgebraicGeometry.CoverCompactification.openOverAut_comp_openOverToBase (a : V ≅ V) (ha : a.hom ≫ f = f) :
     C.openOverAut hjU a ha ≫ C.openOverToBase hjU = C.openOverToBase hjU := by
   ext1
   exact ha
 
 /-- The extension `σ_a : V̄ ⟶ V̄` of an automorphism `a` of `V` over `U` is an isomorphism. -/
-instance (a : V ≅ V) (ha : a.hom ≫ f = f) : IsIso (C.extendOver hjU a ha).left :=
+instance _root_.Stacks.AlgebraicGeometry.CoverCompactification.instIsIsoSchemeLeftExtendOver (a : V ≅ V) (ha : a.hom ≫ f = f) : IsIso (C.extendOver hjU a ha).left :=
   inferInstanceAs (IsIso (C.extendIso pU hjU a ha).hom)
 
 end AlgebraicGeometry.CoverCompactification
@@ -148,14 +148,14 @@ end BaseChange
 section Cover
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U Ub V : Scheme.{u}}
-  {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb]
+  {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb]
   {jU : U ⟶ Ub} [IsOpenImmersion jU] (hjU : jU ≫ pUb = pU) {f : V ⟶ U} [IsFinite f] [Etale f]
-  [ConnectedSpace V] (C : CoverCompactification k pUb jU f) (a : V ≅ V) (ha : a.hom ≫ f = f)
+  [ConnectedSpace V] (C : AlgebraicGeometry.CoverCompactification k pUb jU f) (a : V ≅ V) (ha : a.hom ≫ f = f)
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q) (Λ : Type) [CommRing Λ]
   (N : CochainComplex.Plus (ModuleCat.{u + 1} Λ))
 
-omit [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
 include hjU in
 /-- **Step 9 of [Stacks, Tag 03UG] on the compactification of a Galois cover.**  Let
 `f : V ⟶ U` be a connected finite étale cover of a smooth curve over the finite field `k` with
@@ -191,7 +191,7 @@ theorem perfectDerivedTrace_twistedFrobenius_coverCompactification_eq_zero
       Nat.card (fixedSections (pullback.snd C.toOver.hom (specAlgebraMap k kbar))
         (twistedGeometricFrobenius C.toOver (C.extendOver hjU a ha) kbar p q hcard)) •
           perfectDerivedTrace Λ ⟨_, hΓ⟩ (𝟙 _)) :
-    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ
           (twistedGeometricFrobenius C.toOver (C.extendOver hjU a ha) kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd C.toOver.hom (specAlgebraMap k kbar)))
@@ -215,7 +215,7 @@ theorem perfectDerivedTrace_twistedFrobenius_coverCompactification_eq_zero
             ((etaleModuleInverseImage.{u, 0} Λ
               (fieldBaseChangeProj C.toOver kbar)).mapCochainComplexPlus.obj
               (extensionByZeroConstantComplex Λ C.toOver C.j N)))
-          (Functor.twistedBaseChangeTwistHC
+          (CategoryTheory.Functor.twistedBaseChangeTwistHC
             (etaleModuleDirectImage.{u, 0} Λ
               (twistedGeometricFrobenius C.toOver (C.extendOver hjU a ha) kbar p q hcard))
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj C.toOver kbar))

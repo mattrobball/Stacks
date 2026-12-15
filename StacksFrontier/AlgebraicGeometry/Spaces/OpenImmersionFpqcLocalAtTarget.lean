@@ -54,18 +54,20 @@ comparison for the open-immersion predicate.
 * [Stacks Project, Tag 041X](https://stacks.math.columbia.edu/tag/041X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The open-immersion predicate does not distinguish the chosen fibre product of algebraic
 spaces from the pullback of the underlying presheaves. -/
 private lemma isOpenImmersion_pullback_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
     IsOpenImmersion B S hS (Limits.pullback.snd f.hom g.hom) ↔
       IsOpenImmersion B S hS (Limits.pullback.snd f g).hom := by
@@ -77,7 +79,7 @@ private lemma isOpenImmersion_pullback_iff
     congrArg (fun k => k.hom) (sq.isoIsPullback_hom_snd _ _ hchosen)
   let R : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   let Q := MorphismProperty.presheaf R
   have : Q.RespectsIso :=
@@ -94,12 +96,12 @@ private lemma inv_asIso_toRange_comp {C : Type w} [Category.{w'} C] {F G : C ⥤
 /-- The image of an open immersion out of an algebraic space over `S` is an open subspace of
 its target: the morphism is a monomorphism, so its source is isomorphic to its image. -/
 private lemma range_isOpenSubspace
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsOpenImmersion B S hS f.hom) :
     IsOpenSubspace B S hS (Subfunctor.range f.hom) := by
   let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have : Mono f.hom := mono_of_presheaf_isOpenImmersion hf
   let U : Subfunctor Y.obj := Subfunctor.range f.hom
   have hUOpen : IsOpenImmersion B S hS U.ι := by
@@ -160,7 +162,7 @@ private lemma eq_of_pullbackSnd_mono {C : Type w} [Category.{w'} C]
 
 /-- An fpqc covering family of algebraic spaces over `S` is an epimorphic family. -/
 private lemma hom_ext_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS}
     {Y Z : AlgebraicSpaces B S hS} (q : ∀ i, X i ⟶ Y)
     (hq : IsFpqcCovering B S hS (fun i => (q i).hom))
@@ -175,7 +177,7 @@ private lemma hom_ext_of_fpqcCovering
 change along every member of an fpqc covering of the target is an open immersion is an open
 immersion. -/
 private lemma isOpenImmersion_of_fpqcCovering
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Y : AlgebraicSpaces B S hS}
     {Yᵢ : I → AlgebraicSpaces B S hS}
     (g : ∀ i, Yᵢ i ⟶ Y)
@@ -356,7 +358,7 @@ private lemma isOpenImmersion_of_fpqcCovering
       congrArg (fun k => k.hom) hdescentInverse⟩⟩
   let Q := MorphismProperty.presheaf
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have : Q.RespectsIso := inferInstance
   have hopen : Q (inverseMap.hom ≫ wι.hom) :=
@@ -369,7 +371,7 @@ private lemma isOpenImmersion_of_fpqcCovering
 for the fpqc topology. -/
 @[stacks 041X]
 instance openImmersion_isLocalAtTarget_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (openImmersionProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) := by
   apply MorphismProperty.IsLocalAtTarget.mk_of_iff
@@ -385,3 +387,4 @@ instance openImmersion_isLocalAtTarget_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

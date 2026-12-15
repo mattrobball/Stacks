@@ -87,7 +87,7 @@ than exported.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open TopologicalSpace RingedSpaceModuleAdjunction ExtensionByZeroModules
+open TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit
   derivedPushforwardCompIso)
 open Stacks.Cohomology.PushforwardRestriction (derivedPushforwardRestrictionUnit
@@ -113,7 +113,7 @@ theorem isPullback_restrict_fst (h : IsPullback fst snd f g) (U : X.Opens) :
 /-- **`fst⁻¹U ≅ U ×_S Y`.** The fibre product of `f : X ⟶ S` and `g : Y ⟶ S`, restricted to the
 part lying over an open `U ⊆ X`, is the fibre product of `U ⟶ S` and `g`. -/
 def restrictIsoPullback (h : IsPullback fst snd f g) (U : X.Opens) :
-    (fst ⁻¹ᵁ U).toScheme ≅ pullback (U.ι ≫ f) g :=
+    (fst ⁻¹ᵁ U).toScheme ≅ Limits.pullback (U.ι ≫ f) g :=
   (isPullback_restrict_fst h U).isoPullback
 
 /-- The identification `fst⁻¹U ≅ U ×_S Y` is an identification over `U`. -/
@@ -206,7 +206,7 @@ def homologyJStarIso (i : ℤ)
       (jStar U (structureSheafRing P.toRingedSpace)).obj
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (structureSheafRing P.toRingedSpace)) i).obj E) :=
-  ((jStar U (structureSheafRing P.toRingedSpace)).mapDerivedCategoryCompHomologyFunctorIso i).app E
+  ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (jStar U (structureSheafRing P.toRingedSpace)) i)).app E
 
 /-- Restriction to an open subscheme preserves quasi-coherence of the cohomology sheaves. -/
 theorem isQuasicoherent_homology_jStar (i : ℤ)
@@ -321,17 +321,17 @@ The projection is not affine; what makes the statement true is that it is affine
 open, this is the vanishing criterion [Stacks, Tag 0FZ9] rests on. -/
 theorem isZero_homology_of_isZero_homology_derivedPushforward_pullback_snd [IsAffine S]
     {U : X.Opens} (hU : IsAffineOpen U) {Z : Set X} (hZ : IsClosed Z) (hZU : Z ⊆ U)
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)))
+    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)))
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)) i).obj
+      (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)) i).obj
         E).IsQuasicoherent)
     (hE : Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn
-      (structureSheafRing (pullback f g).toRingedSpace) ((pullback.fst f g).base ⁻¹' Z) E) {i : ℤ}
+      (structureSheafRing (Limits.pullback f g).toRingedSpace) ((pullback.fst f g).base ⁻¹' Z) E) {i : ℤ}
     (h : IsZero ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) i).obj
       ((derivedPushforward (pullback.snd f g).toLRSHom.toShHom).obj E))) :
     IsZero ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)) i).obj E) :=
+      (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)) i).obj E) :=
   have : IsAffineHom ((pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.snd f g) :=
     isAffineHom_ι_comp_pullback_snd f g hU
   isZero_homology_of_isZero_homology_derivedPushforward_of_supported (pullback.snd f g)

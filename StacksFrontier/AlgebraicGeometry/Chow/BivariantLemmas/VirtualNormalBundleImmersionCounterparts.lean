@@ -71,7 +71,7 @@ rank; the constant-rank counterparts in this file are the steps towards it and a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
@@ -228,7 +228,7 @@ particular every lemma on the class of Stacks 0FBK applies to the class of Stack
 closed immersion. -/
 theorem virtualNormalGysinClassOfOpen_eq_virtualNormalGysinClass [IsClosedImmersion i]
     (𝒩 : VirtualNormalBundle i) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r] :
     virtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩 r =
       virtualNormalBundleClass C sZ sX i hi 𝒩 r := by
   have hi' := openFactor_comp_structureMorphism C sZ sX i hi hU
@@ -249,7 +249,7 @@ end Closed
 section Commute
 
 variable (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **The counterpart of Stacks 0FBP for immersions, for every class at once.** The class
 `c(Z ⟶ X, 𝒩) = c(Z ⟶ U, 𝒩) ∘ (U ⟶ X)^*` of a virtual normal bundle of constant rank for an
@@ -281,9 +281,9 @@ end Commute
 section TopChern
 
 variable (𝒩 𝒩' : VirtualNormalBundle i) (m' e : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle m']
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (m' + e)]
-  (Eb : Z.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Eb e]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle m']
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (m' + e)]
+  (Eb : Z.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Eb e]
   (inc : 𝒩'.bundle ⟶ 𝒩.bundle) (pr : 𝒩.bundle ⟶ Eb)
 
 /-- **The counterpart of Stacks 0FBL for immersions.** Let `i : Z ⟶ X` be an immersion with a
@@ -390,7 +390,7 @@ end PreimageFactor
 section Excess
 
 variable (𝒩 : VirtualNormalBundle i) (r e : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r + e)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (r + e)]
 
 /-- **The counterpart of Stacks 0FBM for immersions, the excess intersection formula.** Let
 `i : Z ⟶ X` be an immersion with a virtual normal bundle `𝒩` of constant rank `r + e`, and let
@@ -409,9 +409,9 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {Y Z' : Sc
     (g : Y ⟶ X) [LocallyOfFiniteType g] (i₂ : Z' ⟶ Y) [IsImmersion i₂] (g' : Z' ⟶ Z)
     (sq : IsPullback i₂ g' g i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
     (hi₂ : i₂ ≫ (g ≫ sX) = sZ') (hreg : IsRegularImmersion i₂)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i₂) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i₂) r]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i₂ g' g sq).bundle
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i₂ g' g sq).bundle
         (r + e) :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle (r + e) inferInstance
     haveI := (𝒩.baseChange i i₂ g' g sq).isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add r e
@@ -422,7 +422,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {Y Z' : Sc
         (chowGroupDegreeEquiv C sZ' (by push_cast; ring)
           (GenuineChern.chernCap C e sZ' (𝒩.baseChange i i₂ g' g sq).excessNormalSheaf
             (n - (r : ℤ)) (Fin.last e) (fundamentalChowClass C sZ' (n - (r : ℤ))))) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i₂ g' g sq).bundle
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i₂ g' g sq).bundle
       (r + e) :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle (r + e) inferInstance
   have := (𝒩.baseChange i i₂ g' g sq).isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add r e
@@ -432,7 +432,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {Y Z' : Sc
   obtain ⟨iV, hV, sqV, _⟩ := exists_closedFactor_preimage sq
   have hh : g ∣_ U ≫ U.ι = (g ⁻¹ᵁ U).ι ≫ g := morphismRestrict_ι g U
   have hregV := isRegularImmersion_of_comp_of_smooth_of_eq iV (g ⁻¹ᵁ U).ι hV hreg
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule iV) r :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule iV) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (immersionConormalSheafFactorIso (g ⁻¹ᵁ U) iV hV) inferInstance
   have hdimV := schemeDeltaDimension_morphismRestrict_le C sX U g hY
@@ -448,7 +448,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {Y Z' : Sc
       (𝒩.baseChange _ i₂ g' g sq).conormalSurjection ≫
         (immersionConormalSheafFactorIso (g ⁻¹ᵁ U) iV hV).hom :=
     (VirtualNormalBundle.toOpenFactor_baseChange_surjection rfl hV 𝒩 sq hh sqV).symm
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toOpenFactor rfl).baseChange i' iV g' (g ∣_ U) sqV).bundle (r + e) :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle (r + e) inferInstance
   have := ((𝒩.toOpenFactor rfl).baseChange i' iV g' (g ∣_ U)
@@ -467,7 +467,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {Y Z' : Sc
       (Fin.last e) (fundamentalChowClass C sZ' (n - (r : ℤ)))
   rw [hE] at H
   -- `U ×_X Y ≅ V` over `U`
-  let u : pullback U.ι g ⟶ (g ⁻¹ᵁ U).toScheme :=
+  let u : Limits.pullback U.ι g ⟶ (g ⁻¹ᵁ U).toScheme :=
     (pullbackSymmetry U.ι g).hom ≫ (pullbackRestrictIsoRestrict g U).hom
   have hu : u ≫ g ∣_ U = pullback.fst U.ι g := by
     simp [u, pullbackRestrictIsoRestrict_hom_morphismRestrict]
@@ -511,7 +511,7 @@ section BaseChange
 variable {X' Z' : Scheme.{u}} (f : X' ⟶ X) [LocallyOfFiniteType f] (i₂ : Z' ⟶ X') [IsImmersion i₂]
   (g' : Z' ⟶ Z) (sq : IsPullback i₂ g' f i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
   (hi₂ : i₂ ≫ (f ≫ sX) = sZ') (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 omit [LocallyOfFiniteType f] in
 /-- `U ×_X T = f⁻¹(U) ×_{X'} T` for a test scheme `t : T ⟶ X'` and `f : X' ⟶ X`. -/
@@ -568,7 +568,7 @@ theorem virtualNormalGysinClass_toOpenFactor_baseChange_cap
     (sqW : IsPullback iW g' (f ∣_ U) i') (hiW' : iW ≫ (f ∣_ U ≫ (U.ι ≫ sX)) = sZ')
     {T : Scheme.{u}} (t' : T ⟶ (f ⁻¹ᵁ U).toScheme) [LocallyOfFiniteType t'] (k : ℤ)
     (a : chowGroup C (t' ≫ ((f ⁻¹ᵁ U).ι ≫ (f ≫ sX))) k) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i₂ g' f sq).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
     (virtualNormalBundleClass C sZ' ((f ⁻¹ᵁ U).ι ≫ (f ≫ sX)) iW
@@ -584,10 +584,10 @@ theorem virtualNormalGysinClass_toOpenFactor_baseChange_cap
             (openFactor_comp_structureMorphism C sZ sX i hi hU) (𝒩.toOpenFactor hU) r).cap
           (t' ≫ f ∣_ U) k
           (chowGroupCongr C (by rw [Category.assoc, morphismRestrict_ι_assoc]) k a)) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChange i i₂ g' f sq).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toOpenFactor hU).baseChange i' iW g' (f ∣_ U) sqW).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
   have hiW : iW ≫ ((f ⁻¹ᵁ U).ι ≫ (f ≫ sX)) = sZ' := by rw [← Category.assoc, hW, hi₂]
@@ -603,7 +603,7 @@ theorem virtualNormalGysinClass_toOpenFactor_baseChange_cap
         sq (morphismRestrict_ι f U) sqW)) r
   have hbase : ∀ (s s' : (f ⁻¹ᵁ U).toScheme ⟶ C.S) [LocallyOfFiniteType s]
       [LocallyOfFiniteType s'] (_ : s = s') (h₁ : iW ≫ s = sZ') (h₂ : iW ≫ s' = sZ')
-      (N : VirtualNormalBundle iW) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r]
+      (N : VirtualNormalBundle iW) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r]
       (b : chowGroup C (t' ≫ s) k) (b' : chowGroup C (t' ≫ s') k), b ≍ b' →
       (virtualNormalBundleClass C sZ' s iW h₁ N r).cap t' k b =
         (virtualNormalBundleClass C sZ' s' iW h₂ N r).cap t' k b' := by
@@ -625,7 +625,7 @@ closed immersions are arbitrary. -/
 theorem virtualNormalGysinClassOfOpen_cap_baseChange (V : X'.Opens) (iV : Z' ⟶ V.toScheme)
     [IsClosedImmersion iV] (hV : iV ≫ V.ι = i₂) {T : Scheme.{u}} (t : T ⟶ X')
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ (f ≫ sX)) k) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i₂ g' f sq).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
     (virtualNormalGysinClassOfOpen C sZ' (f ≫ sX) i₂ hi₂ V iV hV (𝒩.baseChange i i₂ g' f sq) r).cap
@@ -637,7 +637,7 @@ theorem virtualNormalGysinClassOfOpen_cap_baseChange (V : X'.Opens) (iV : Z' ⟶
         (k - r)
         ((virtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩 r).cap (t ≫ f) k
           (chowGroupCongr C (Category.assoc t f sX).symm k α)) := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChange i i₂ g' f sq).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
   -- the open `W = f⁻¹(U)` of `X'` and the closed factor `iW : Z' ⟶ W` of `i₂`
@@ -680,7 +680,7 @@ registered counterpart, at arbitrary rank in `A^*(Z' ⟶ X')^∧`, is
 -/
 theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClassOfOpen (V : X'.Opens)
     (iV : Z' ⟶ V.toScheme) [IsClosedImmersion iV] (hV : iV ≫ V.ι = i₂) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i₂ g' f sq).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst i f ≫ sZ) sZ' (f ≫ sX)
@@ -692,7 +692,7 @@ theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClassOfOpen (V
           (virtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩 r)) =
       virtualNormalGysinClassOfOpen C sZ' (f ≫ sX) i₂ hi₂ V iV hV
         (𝒩.baseChange i i₂ g' f sq) r := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩.baseChange i i₂ g' f sq).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g' 𝒩.bundle r inferInstance
   refine eq_of_isBivariantTransport C _ _ _ _ _ _ _ _ _ _ _
@@ -748,23 +748,23 @@ theorem completedBivariantSequenceOfInvertible_completedOpenImmersionComposite
   refine eq_of_heq ((completedOpenImmersionComposite_apply_heq C sZ₀ sU sW i₀ j hi₀ hj c z
     _).trans (HEq.trans ?_ (bivariantClassComponentCongr_heq C _ _ _ _ _ _ _ _ _ _).symm))
   have hdeg : ∀ q : ℤ, q = p →
-      openImmersionComposite C ((Z.connectedComponentOpens z).ι ≫ sZ₀)
-          ((U.connectedComponentOpens (i₀.continuous.connectedComponentsMap z)).ι ≫ sU)
-          ((W.connectedComponentOpens (j.continuous.connectedComponentsMap
-            (i₀.continuous.connectedComponentsMap z))).ι ≫ sW)
-          (i₀.resConnectedComponent z)
-          (j.resConnectedComponent (i₀.continuous.connectedComponentsMap z))
-          (i₀.resConnectedComponent_comp_ι_comp hi₀ z)
-          (j.resConnectedComponent_comp_ι_comp hj (i₀.continuous.connectedComponentsMap z)) q
+      openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ₀)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens U (i₀.continuous.connectedComponentsMap z))).ι ≫ sU)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens W (j.continuous.connectedComponentsMap
+            (i₀.continuous.connectedComponentsMap z)))).ι ≫ sW)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i₀ z))
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j (i₀.continuous.connectedComponentsMap z)))
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i₀) hi₀ z)
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj (i₀.continuous.connectedComponentsMap z)) q
           (c z q) ≍
-        openImmersionComposite C ((Z.connectedComponentOpens z).ι ≫ sZ₀)
-          ((U.connectedComponentOpens (i₀.continuous.connectedComponentsMap z)).ι ≫ sU)
-          ((W.connectedComponentOpens (j.continuous.connectedComponentsMap
-            (i₀.continuous.connectedComponentsMap z))).ι ≫ sW)
-          (i₀.resConnectedComponent z)
-          (j.resConnectedComponent (i₀.continuous.connectedComponentsMap z))
-          (i₀.resConnectedComponent_comp_ι_comp hi₀ z)
-          (j.resConnectedComponent_comp_ι_comp hj (i₀.continuous.connectedComponentsMap z)) p
+        openImmersionComposite C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z z)).ι ≫ sZ₀)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens U (i₀.continuous.connectedComponentsMap z))).ι ≫ sU)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens W (j.continuous.connectedComponentsMap
+            (i₀.continuous.connectedComponentsMap z)))).ι ≫ sW)
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i₀ z))
+          ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent j (i₀.continuous.connectedComponentsMap z)))
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp i₀) hi₀ z)
+          ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp j) hj (i₀.continuous.connectedComponentsMap z)) p
           (c z p) := by
     rintro q rfl
     rfl
@@ -904,14 +904,14 @@ theorem completedVirtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {
     (g : Y ⟶ X) [LocallyOfFiniteType g] (i₂ : Z' ⟶ Y) [IsImmersion i₂] (g' : Z' ⟶ Z)
     (sq : IsPullback i₂ g' g i) (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ']
     (hi₂ : i₂ ≫ (g ≫ sX) = sZ') (hreg : IsRegularImmersion i₂) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i₂) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i₂) r]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (𝒩.baseChange i i₂ g' g sq).excessNormalSheaf :=
       (𝒩.baseChange i i₂ g' g sq).isFiniteLocallyFree_excessNormalSheaf
-        (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
+        (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
     (∀ e : ℕ, (completedBivariantSequenceOfInvertible C sZ sX i hi
         (completedVirtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩) ((r + e : ℕ) : ℤ)).cap g n
           (fundamentalChowClass C (g ≫ sX) n) =
@@ -926,16 +926,16 @@ theorem completedVirtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian U.toScheme := LocallyOfFiniteType.isLocallyNoetherian (U.ι ≫ sX)
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (𝒩.baseChange i i₂ g' g sq).excessNormalSheaf :=
     (𝒩.baseChange i i₂ g' g sq).isFiniteLocallyFree_excessNormalSheaf
-      (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
+      (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
   subst hU
   have hi' := openFactor_comp_structureMorphism C sZ sX _ hi rfl
   obtain ⟨iV, hV, sqV, _⟩ := exists_closedFactor_preimage sq
   have hh : g ∣_ U ≫ U.ι = (g ⁻¹ᵁ U).ι ≫ g := morphismRestrict_ι g U
   have hregV := isRegularImmersion_of_comp_of_smooth_of_eq iV (g ⁻¹ᵁ U).ι hV hreg
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule iV) r :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule iV) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (immersionConormalSheafFactorIso (g ⁻¹ᵁ U) iV hV) inferInstance
   have hdimV := schemeDeltaDimension_morphismRestrict_le C sX U g hY
@@ -974,10 +974,10 @@ theorem completedVirtualNormalGysinClassOfOpen_cap_fundamentalChowClass_excess {
   refine ⟨fun e ↦ eq_of_heq ((hdeg _).trans (heq_of_eq ?_)), fun p hp ↦
     eq_of_heq ((hdeg p).trans (heq_of_eq ?_))⟩
   · have : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian sZ'
-    have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         ((𝒩.toOpenFactor rfl).baseChange i' iV g' (g ∣_ U) sqV).excessNormalSheaf :=
       ((𝒩.toOpenFactor rfl).baseChange i' iV g' (g ∣_ U) sqV).isFiniteLocallyFree_excessNormalSheaf
-        (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
+        (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
     rw [H.1 e, topChernCap_congr C sZ'
       (E := ((𝒩.toOpenFactor rfl).baseChange i' iV g' (g ∣_ U) sqV).excessNormalSheaf)
       (E' := (𝒩.baseChange _ i₂ g' g sq).excessNormalSheaf)
@@ -996,7 +996,7 @@ end CompletedExcess
 section CohenMacaulay
 
 variable (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **The counterpart of Stacks 0FEA for immersions.** Let `i : Z ⟶ X` be an immersion with a
 virtual normal bundle `𝒩`, let `g : Y ⟶ X` be locally of finite type, and given integers `r` and
@@ -1023,7 +1023,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_of_isCohenMacaula
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n)
     (hZY : schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt))
-    (hCM : ∀ ξ : (pullback i g : Scheme.{u}),
+    (hCM : ∀ ξ : (Limits.pullback i g : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r →
       letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ))) :
@@ -1053,7 +1053,7 @@ theorem virtualNormalGysinClassOfOpen_cap_fundamentalChowClass_of_isCohenMacaula
       ((n - r : ℤ) : EInt) :=
     schemeDeltaDimension_le_of_isOpenImmersion C (pullback.snd (i' ≫ U.ι) g ≫ (g ≫ sX)) _
       sqV.flip.isoPullback.inv (by rw [reassoc_of% hΨ, hstr]) hZY
-  have hCMV : ∀ ξ : (pullback i' (g ∣_ U) : Scheme.{u}),
+  have hCMV : ∀ ξ : (Limits.pullback i' (g ∣_ U) : Scheme.{u}),
       relativeDimension C.dimensionFunction (g ∣_ U ≫ (U.ι ≫ sX))
           ((pullback.snd i' (g ∣_ U)).base ξ) = n - r →
       let : IsLocallyNoetherian (g ⁻¹ᵁ U).toScheme :=
@@ -1090,7 +1090,7 @@ end CohenMacaulay
 section CompletedTopChern
 
 variable (𝒩 𝒩' : VirtualNormalBundle i) (Eb : Z.Modules)
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb] (inc : 𝒩'.bundle ⟶ 𝒩.bundle)
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb] (inc : 𝒩'.bundle ⟶ 𝒩.bundle)
   (pr : 𝒩.bundle ⟶ Eb)
 
 /-- **The counterpart of Stacks 0FBL for immersions, at arbitrary rank.** Let `i : Z ⟶ X` be an

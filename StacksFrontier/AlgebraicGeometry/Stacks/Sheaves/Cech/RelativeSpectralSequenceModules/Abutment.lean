@@ -54,7 +54,7 @@ attribute [local instance] siteHasSheafifyAt siteWEqualsLocallyBijectiveAt
 
 section DoubleComplex
 
-open HomologicalComplex Opposite
+open _root_.HomologicalComplex Opposite
 
 universe v
 
@@ -226,21 +226,21 @@ infinity page at every position. -/
 private lemma firstQuadrant_hasPageInfinity
     (E : CohomologicalSpectralSequence A 1)
     (hE : ∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((E.page 1).X (i, j)))
-    (p q : ℤ) : E.HasPageInfinityAt (p, q) := by
+    (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) := by
   refine ⟨⟨max 1 (p + 1), ?_⟩, ⟨max 1 (q + 2), ?_⟩⟩
   · refine ⟨le_max_left _ _, fun r hr => ⟨by omega, ?_⟩⟩
     intro ij
     by_cases hrel : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel ij (p, q)
     · have hp : ij.1 + r = p := congrArg Prod.fst hrel
-      exact (E.isZero_page_of_le le_rfl ij
-        (hE ij.1 ij.2 (Or.inl (by omega))) r (by omega) (by omega)).eq_of_src _ _
+      exact ((CategoryTheory.SpectralSequence.isZero_page_of_le E le_rfl ij
+        (hE ij.1 ij.2 (Or.inl (by omega))) r (by omega) (by omega))).eq_of_src _ _
     · exact (E.page r (by omega)).shape _ _ hrel
   · refine ⟨le_max_left _ _, fun r hr => ⟨by omega, ?_⟩⟩
     intro ij
     by_cases hrel : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel (p, q) ij
     · have hq : q + (1 - r) = ij.2 := congrArg Prod.snd hrel
-      exact (E.isZero_page_of_le le_rfl ij
-        (hE ij.1 ij.2 (Or.inr (by omega))) r (by omega) (by omega)).eq_of_tgt _ _
+      exact ((CategoryTheory.SpectralSequence.isZero_page_of_le E le_rfl ij
+        (hE ij.1 ij.2 (Or.inr (by omega))) r (by omega) (by omega))).eq_of_tgt _ _
     · exact (E.page r (by omega)).shape _ _ hrel
 
 /-- The filtration of the total complex of a double complex supported in the first quadrant is
@@ -250,26 +250,26 @@ private lemma totalFiltration_finite_of_firstQuadrant
     [L.HasTotal (ComplexShape.up ℤ)]
     (hL : ∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((L.X i).X j)) :
     ∀ n : ℤ, ∃ lo hi : ℤ,
-      Subobject.mk ((L.totalFiltration₁.filtration.ι.app (op lo)).f n) = ⊤ ∧
-      Subobject.mk ((L.totalFiltration₁.filtration.ι.app (op hi)).f n) = ⊥ := by
+      Subobject.mk (((Stacks.HomologicalComplex₂.totalFiltration₁ L).filtration.ι.app (op lo)).f n) = ⊤ ∧
+      Subobject.mk (((Stacks.HomologicalComplex₂.totalFiltration₁ L).filtration.ι.app (op hi)).f n) = ⊥ := by
   intro n
   refine ⟨0, n + 1, ?_, ?_⟩
-  · rw [L.mk_totalFiltration_ι_f]
-    have hid : L.totalProjector (fun i _ => 0 ≤ i) n = 𝟙 _ := by
+  · rw [(Stacks.HomologicalComplex₂.mk_totalFiltration_ι_f L)]
+    have hid : (Stacks.HomologicalComplex₂.totalProjector L (fun i _ => 0 ≤ i) n) = 𝟙 _ := by
       apply HomologicalComplex₂.total.hom_ext
       intro i j hij
-      rw [L.ι_totalProjector]
+      rw [(Stacks.HomologicalComplex₂.ι_totalProjector (K := L))]
       split_ifs with hi
       · simp
       · exact (hL i j (Or.inl (by omega))).eq_of_src _ _
     rw [hid]
-    exact Subobject.imageSubobject_eq_top_of_epi _
-  · rw [L.mk_totalFiltration_ι_f]
-    have hzero : L.totalProjector (fun i _ => n + 1 ≤ i) n = 0 := by
+    exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
+  · rw [(Stacks.HomologicalComplex₂.mk_totalFiltration_ι_f L)]
+    have hzero : (Stacks.HomologicalComplex₂.totalProjector L (fun i _ => n + 1 ≤ i) n) = 0 := by
       apply HomologicalComplex₂.total.hom_ext
       intro i j hij
       change i + j = n at hij
-      rw [L.ι_totalProjector]
+      rw [(Stacks.HomologicalComplex₂.ι_totalProjector (K := L))]
       split_ifs with hi
       · exact (hL i j (Or.inr (by omega))).eq_of_src _ _
       · simp
@@ -287,8 +287,8 @@ private lemma finiteFiltration_abutsTo
     (E : CohomologicalSpectralSequence A 1)
     (e : ∀ (r p q : ℤ) (hr : 1 ≤ r),
       (E.page r hr).X (p, q) ≅ filteredPageObject T F r p q)
-    (hE : ∀ p q : ℤ, E.HasPageInfinityAt (p, q)) :
-    E.AbutsTo (fun n => T.homology n) := by
+    (hE : ∀ p q : ℤ, (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))) :
+    (CategoryTheory.SpectralSequence.AbutsTo E (fun n => T.homology n)) := by
   let S := associatedSpectralSequenceOfFiniteFiltration T F hF hd hfinite
   let G := fun n p => inducedHomologyFiltration T F p n
   have hG : ∀ n : ℤ, Antitone (G n) := fun n p p' hp =>
@@ -299,25 +299,25 @@ private lemma finiteFiltration_abutsTo
     obtain ⟨lo, hi, hlo, hhi⟩ := hfinite n
     refine ⟨lo, max lo hi, le_max_left _ _, ?_, ?_⟩
     · simp [G, inducedHomologyFiltration, hlo, Subobject.pullback_top,
-        Subobject.exists_obj_top, Subobject.imageSubobject_eq_top_of_epi]
+        CategoryTheory.Subobject.exists_obj_top, CategoryTheory.Subobject.imageSubobject_eq_top_of_epi]
     · have hhi' : F (max lo hi) n = ⊥ :=
         le_bot_iff.mp (hhi ▸ hF hi (max lo hi) n (le_max_right _ _))
-      simp only [G, inducedHomologyFiltration, hhi', Subobject.pullback_bot,
-        Subobject.kernelSubobject_eq_bot_of_mono]
+      simp only [G, inducedHomologyFiltration, hhi', CategoryTheory.Subobject.pullback_bot,
+        CategoryTheory.Subobject.kernelSubobject_eq_bot_of_mono]
       rw [Subobject.exists_eq_imageSubobject, Subobject.bot_arrow, zero_comp,
         imageSubobject_zero]
   · intro p q
     let := hE p q
     obtain ⟨r₀, hr₀, htail⟩ := S.abuts p q
-    let r := max r₀ (E.rMin (p, q))
+    let r := max r₀ ((CategoryTheory.SpectralSequence.rMin E (p, q)))
     have hr : 2 ≤ r := hr₀.trans (le_max_left _ _)
-    let : E.HasEdgeMonoAtFrom (p, q) r :=
-      E.hasEdgeMonoAtFrom_of_GE (p, q) (E.rMin (p, q)) r (le_max_right _ _)
-    let : E.HasEdgeEpiAtFrom (p, q) r :=
-      E.hasEdgeEpiAtFrom_of_GE (p, q) (E.rMin (p, q)) r (le_max_right _ _)
+    let : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) r) :=
+      (CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_GE E (p, q) ((CategoryTheory.SpectralSequence.rMin E (p, q))) r (le_max_right _ _))
+    let : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) r) :=
+      (CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_GE E (p, q) ((CategoryTheory.SpectralSequence.rMin E (p, q))) r (le_max_right _ _))
     obtain ⟨_, _, comparison, _, _, hcmp, _, _⟩ := htail r hr (le_max_left _ _)
     let : IsIso comparison := hcmp
-    exact ⟨E.pageInfinityIso (p, q) r ≪≫ e r p q (by omega) ≪≫
+    exact ⟨(CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) r) ≪≫ e r p q (by omega) ≪≫
       (S.pageIso r p q hr).symm ≪≫ (asIso comparison).symm⟩
 
 /-- A double complex supported in the first quadrant has a cohomological spectral sequence with
@@ -329,14 +329,14 @@ private theorem exists_doubleComplex_spectralSequence
     ∃ E : CohomologicalSpectralSequence A 1,
       (∀ i j : ℤ, Nonempty ((E.page 1).X (i, j) ≅ (L.X i).homology j)) ∧
       (∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((E.page 1).X (i, j))) ∧
-      E.AbutsTo (fun n => (L.total (ComplexShape.up ℤ)).homology n) := by
-  let F := fun p n => Subobject.mk ((L.totalFiltration₁.filtration.ι.app (op p)).f n)
-  let Z := FilteredComplexSpectralSequence.cycles L.totalFiltration₁.X F
-  let D := FilteredComplexSpectralSequence.boundaries L.totalFiltration₁.X F
+      (CategoryTheory.SpectralSequence.AbutsTo E (fun n => (L.total (ComplexShape.up ℤ)).homology n)) := by
+  let F := fun p n => Subobject.mk (((Stacks.HomologicalComplex₂.totalFiltration₁ L).filtration.ι.app (op p)).f n)
+  let Z := FilteredComplexSpectralSequence.cycles (Stacks.HomologicalComplex₂.totalFiltration₁ L).X F
+  let D := FilteredComplexSpectralSequence.boundaries (Stacks.HomologicalComplex₂.totalFiltration₁ L).X F
   obtain ⟨E, e, α, hδ, _⟩ := CochainComplex.exists_cohomologicalSpectralSequence
-    L.totalFiltration₁ F (fun _ _ => rfl) Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl)
-  obtain ⟨β, hβ⟩ := (L.exists_iso_pages_totalFiltration₁ F (fun _ _ => rfl)
-    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ).2.1
+    (Stacks.HomologicalComplex₂.totalFiltration₁ L) F (fun _ _ => rfl) Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl)
+  obtain ⟨β, hβ⟩ := ((Stacks.HomologicalComplex₂.exists_iso_pages_totalFiltration₁ L F (fun _ _ => rfl)
+    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ)).2.1
   let E' : CohomologicalSpectralSequence A 1 :=
     { page := fun r hr => E.page r (by omega)
       iso := fun r r' pq h hr => E.iso r r' pq h (by omega) }
@@ -344,11 +344,11 @@ private theorem exists_doubleComplex_spectralSequence
     IsZero.of_iso ((HomologicalComplex.ExactAt.of_isZero (hL i j h)).isZero_homology)
       (β i j)
   refine ⟨E', fun i j => ⟨β i j⟩, hquadrant, ?_⟩
-  apply finiteFiltration_abutsTo L.totalFiltration₁.X F
-    (L.isLeast_totalFiltration₁ F (fun _ _ => rfl)).2.2
+  apply finiteFiltration_abutsTo (Stacks.HomologicalComplex₂.totalFiltration₁ L).X F
+    ((Stacks.HomologicalComplex₂.isLeast_totalFiltration₁ L F (fun _ _ => rfl))).2.2
     (fun p n => CochainComplex.exists_mk_le_mk _ _ _
-      ((L.totalFiltration₁.filtration.obj (op p)).d n (n + 1))
-      ((L.totalFiltration₁.filtration.ι.app (op p)).comm n (n + 1)).symm)
+      (((Stacks.HomologicalComplex₂.totalFiltration₁ L).filtration.obj (op p)).d n (n + 1))
+      (((Stacks.HomologicalComplex₂.totalFiltration₁ L).filtration.ι.app (op p)).comm n (n + 1)).symm)
     (totalFiltration_finite_of_firstQuadrant L hL) E'
     (fun r p q hr => e r p q (p + q) (by omega) rfl)
     (firstQuadrant_hasPageInfinity E' hquadrant)
@@ -361,8 +361,8 @@ private theorem exists_firstQuadrant_spectralSequence
     ∃ E : CohomologicalSpectralSequence A 1,
       (∀ i j : ℕ, Nonempty ((E.page 1).X ((i : ℤ), (j : ℤ)) ≅ (K.X i).homology j)) ∧
       (∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((E.page 1).X (i, j))) ∧
-      E.AbutsTo (fun n => ((extendDoubleComplex K.flip).flip.total
-          (ComplexShape.up ℤ)).homology n) := by
+      (CategoryTheory.SpectralSequence.AbutsTo E (fun n => ((extendDoubleComplex K.flip).flip.total
+          (ComplexShape.up ℤ)).homology n)) := by
   let L := (extendDoubleComplex K.flip).flip
   have hL (i j : ℤ) (h : i < 0 ∨ j < 0) : IsZero ((L.X i).X j) := by
     rcases h with hi | hj
@@ -398,7 +398,7 @@ private lemma abutsTo_of_iso
     {C : Type*} [Category C] [Abelian C]
     {r₀ : ℤ} (E : CohomologicalSpectralSequence C r₀)
     {H H' : ℤ → C} (e : ∀ n, H n ≅ H' n)
-    (h : SpectralSequence.AbutsTo E H) : SpectralSequence.AbutsTo E H' := by
+    (h : CategoryTheory.SpectralSequence.AbutsTo E H) : CategoryTheory.SpectralSequence.AbutsTo E H' := by
   rcases h with ⟨hInf, ⟨F, hF, hfinite, hgraded⟩⟩
   let φ (n : ℤ) := Subobject.mapIsoToOrderIso (e n)
   let F' (n : ℤ) (p : ℤ) := φ n (F n p)
@@ -412,7 +412,7 @@ private lemma abutsTo_of_iso
     · change (φ n) (F n b) = ⊥; simp [hb]
   · intro p q
     obtain ⟨i⟩ := hgraded p q
-    exact ⟨i.trans (Subobject.cokernelMapIso (e (p + q))
+    exact ⟨i.trans (CategoryTheory.Subobject.cokernelMapIso (e (p + q))
       (F (p + q) (p + 1)) (F (p + q) p) (hF (p + q) (by omega)) )⟩
 
 end DoubleComplex
@@ -422,8 +422,8 @@ section Abutment
 /-- A spectral sequence abutting to the cohomology of the total complex of the relative Čech double
 complex of an injective resolution of `𝓕` abuts to the module cohomology of `𝓕` on `𝒳_τ`. -/
 private lemma cechModuleDoubleComplex_abutsTo
-    (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     (𝓕 : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ)))
@@ -436,15 +436,15 @@ private lemma cechModuleDoubleComplex_abutsTo
         (Stacks.Cohomology.SiteModules.GlobalSectionRing
           (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ)))) 1)
-    (hE : E.AbutsTo (fun n =>
+    (hE : (CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
       ((extendDoubleComplex
         (cechModuleDoubleComplex.{u, vᵤ, vₓ, wᵤ, wₓ, a}
           B S hS q f τ hq h I.cocomplex).flip).flip.total
-            (ComplexShape.up ℤ)).homology n)) :
-    E.AbutsTo (fun n : ℤ => if n < 0 then 0 else
+            (ComplexShape.up ℤ)).homology n))) :
+    (CategoryTheory.SpectralSequence.AbutsTo E (fun n : ℤ => if n < 0 then 0 else
       (Stacks.Cohomology.SiteModules.globalModuleCohomology.{vₓ, wₓ, u, max u vᵤ vₓ wᵤ wₓ a}
         (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
-        (B.baseTopology_le_topology τ)) n.toNat).obj 𝓕) := by
+        (B.baseTopology_le_topology τ)) n.toNat).obj 𝓕)) := by
   let G := Stacks.Cohomology.SiteModules.globalSectionsFunctor.{vₓ, wₓ, u, max u vᵤ vₓ wᵤ wₓ a}
     (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))
@@ -478,8 +478,8 @@ with equalizers in `𝒰`, whose image covers `𝒳` locally in the `τ`-topolog
 `E₁^{i,j} = Hʲ((𝒰ᵢ)_τ, fᵢ^*𝓕) ⇒ Hⁱ⁺ʲ(𝒳_τ, 𝓕)`. -/
 @[stacks 06XG]
 public theorem exists_moduleSpectralSequenceData
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f) [f.Faithful] [HasEqualizers 𝒰]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) [f.Faithful] [HasEqualizers 𝒰]
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
       Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g →
@@ -489,7 +489,7 @@ public theorem exists_moduleSpectralSequenceData
         (B.baseTopology_le_topology τ))) :
     Nonempty (ModuleSpectralSequenceData.{u, vᵤ, vₓ, wᵤ, wₓ, a}
       B S hS q f τ hq 𝓕) := by
-  have hpU : (f ⋙ q).IsFiberedInGroupoids := by
+  have hpU : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)) := by
     rw [hf.comp_eq]
     exact hp
   have hlevels := fun n => tuple_isFiberedInGroupoids q f hpU hq n

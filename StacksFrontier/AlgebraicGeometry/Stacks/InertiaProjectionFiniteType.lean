@@ -103,15 +103,17 @@ which are the universes of the 2-category `AlgebraicGeometry.Stack.AlgebraicStac
 * [Stacks Project, Tag 0CXI](https://stacks.math.columbia.edu/tag/0CXI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The absolute diagonal of an algebraic stack is locally of finite type**, in the sense of
 Properties of Stacks, Section 04XB.
@@ -121,7 +123,7 @@ presheaf of vertical morphisms between the two components of that point, that is
 sheaf `Isom(x, y)` of their values at the terminal object; and `Isom(x, y) ⟶ U` is locally of
 finite type by Stacks 04XR. -/
 theorem isLocallyOfFiniteType_diagonal_of_isAlgebraicStack
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     IsLocallyOfFiniteType B S hS (diagonal.{u, u, u + 1} B S hS 𝒳) := by
   classical
@@ -137,15 +139,15 @@ theorem isLocallyOfFiniteType_diagonal_of_isAlgebraicStack
   have hp := 𝒳.isFiberedInGroupoids
   have hfib : 𝒳.val.p.IsFibered := hp.isFibered
   -- the representing presheaf is the isomorphism sheaf of the two components of the point
-  obtain ⟨e⟩ := (TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
-  have eF : F ≅ (Over.iteratedSliceBackward U).op ⋙ 𝒳.val.p.isomPresheaf
-      (Functor.sliceValue 𝒳.val.p U (TwoFibreProductOver.DiagonalFibre.Y₁' y)
-        (TwoFibreProductOver.DiagonalFibre.h1' hy))
-      (Functor.sliceValue 𝒳.val.p U (TwoFibreProductOver.DiagonalFibre.Y₂' y)
-        (TwoFibreProductOver.DiagonalFibre.h2' hy)) :=
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
+  have eF : F ≅ (Over.iteratedSliceBackward U).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p
+      (CategoryTheory.Functor.sliceValue 𝒳.val.p U (CategoryTheory.TwoFibreProductOver.DiagonalFibre.Y₁' y)
+        (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h1' hy))
+      (CategoryTheory.Functor.sliceValue 𝒳.val.p U (CategoryTheory.TwoFibreProductOver.DiagonalFibre.Y₂' y)
+        (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h2' hy))) :=
     ((Functor.whiskeringRight _ _ _).obj uliftFunctor.{u, u}).preimageIso
       (e.symm.trans (Functor.isoWhiskerRight
-        (Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p hp U y hy) uliftFunctor.{u, u}))
+        (CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p hp U y hy) uliftFunctor.{u, u}))
   -- Stacks 04XR for that isomorphism sheaf
   have hterm : Space.IsLocallyOfFiniteType B U.left.obj U.left.property (terminal.from F) :=
     (Space.isLocallyOfFiniteType_terminal_iff_of_iso B U.left.obj U.left.property eF).mpr
@@ -158,22 +160,22 @@ equivalence. -/
 private theorem isEquivalence_ofRelativeInertia
     {𝒞 𝒮 𝒮' : Type*} [Category 𝒞] [Category 𝒮] [Category 𝒮']
     {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒮' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} (hG : G ⋙ p𝒮' = p𝒮) :
-    Functor.IsEquivalence (TwoFibreProductOver.ofRelativeInertia hG) :=
-  (CategoryTheory.Equivalence.mk (TwoFibreProductOver.ofRelativeInertia hG)
-    (TwoFibreProductOver.toRelativeInertia hG)
-    (eqToIso (TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
-    (TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
+    Functor.IsEquivalence (CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG) :=
+  (CategoryTheory.Equivalence.mk (CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG)
+    (CategoryTheory.TwoFibreProductOver.toRelativeInertia hG)
+    (eqToIso (CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
+    (CategoryTheory.TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
 
 /-- A morphism `π : 𝒢 ⟶ 𝒳` is locally of finite type if, up to an equivalence of sources, it is
 the first projection of the canonical 2-fibre product square over the cospan `(Δ, Δ)` with `Δ`
 locally of finite type. -/
 private theorem isLocallyOfFiniteType_of_equivalence_twoFibreProductSquare
-    {𝒳 𝒵 𝒢 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (Δ : 𝒳 ⟶ 𝒵)
+    {𝒳 𝒵 𝒢 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (Δ : 𝒳 ⟶ 𝒵)
     (hΔ : IsLocallyOfFiniteType.{u, u, u + 1} B S hS Δ) (π : 𝒢 ⟶ 𝒳)
-    (a : 𝒢.val ⥤ᵇ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Δ Δ).pt.val)
+    (a : 𝒢.val ⥤ᵇ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Δ Δ).pt.val)
     (ha : Functor.IsEquivalence a.toFunctor)
     (α : BasedFunctor.comp a
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Δ Δ).fst.hom ≅
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Δ Δ).fst.hom ≅
       BasedFunctor.comp π.hom (BasedFunctor.id 𝒳.val)) :
     IsLocallyOfFiniteType.{u, u, u + 1} B S hS π := by
   have := ha
@@ -183,7 +185,7 @@ private theorem isLocallyOfFiniteType_of_equivalence_twoFibreProductSquare
     π.hom _ a (BasedFunctor.id 𝒳.val) α
     (relativeProperty_baseChange.{u, u, u + 1} B S hS (Space.locallyOfFiniteTypeProperty B S hS)
       𝒳 𝒵 𝒳 Δ Δ _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hΔ)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hΔ)
 
 /-- **Stacks 050Q, local finite type of the inertia projection.** The forgetful 1-morphism
 `π : I_𝒳 ⟶ 𝒳` of the inertia of an algebraic stack `𝒳` over `S` is locally of finite type, in
@@ -200,8 +202,8 @@ theorem isLocallyOfFiniteType_inertiaProjection (𝒳 : AlgebraicStacks.{u, w} B
   have hG : 𝒳.val.val.p ⋙ 𝟭 (BigFppfOver B S hS) = 𝒳.val.val.p := Functor.comp_id _
   exact isLocallyOfFiniteType_of_equivalence_twoFibreProductSquare B S hS _
     (isLocallyOfFiniteType_diagonal_of_isAlgebraicStack.{u, w} B S hS 𝒳.val 𝒳.property) _
-    ⟨TwoFibreProductOver.ofRelativeInertia hG,
-      TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
+    ⟨CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG,
+      CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
     (isEquivalence_ofRelativeInertia hG) (Iso.refl _)
 
 /-- **Stacks 050Q, local finite type of the relative inertia projection.** The forgetful
@@ -219,10 +221,11 @@ theorem isLocallyOfFiniteType_relativeInertiaProjection
     IsLocallyOfFiniteType B S hS (relativeInertiaProjection B S hS f).hom := by
   exact isLocallyOfFiniteType_of_equivalence_twoFibreProductSquare B S hS _
     (isLocallyOfFiniteType_relativeDiagonal_of_isAlgebraicStack.{u, w} B S hS f).choose_spec _
-    ⟨TwoFibreProductOver.ofRelativeInertia f.hom.hom.w,
-      TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.hom.w⟩
+    ⟨CategoryTheory.TwoFibreProductOver.ofRelativeInertia f.hom.hom.w,
+      CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.hom.w⟩
     (isEquivalence_ofRelativeInertia f.hom.hom.w) (Iso.refl _)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

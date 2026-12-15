@@ -39,11 +39,12 @@ data — into conditions on it.
 * [Stacks Project, Tag 023W](https://stacks.math.columbia.edu/tag/023W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -61,8 +62,9 @@ lemma prodLift_triple_eq_id {C : Type*} [Category C] [HasBinaryProducts C] (A B 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The action of a generalized point `x` of `X` on a generalized point `v` of `V`, determined
 by a candidate gluing map `φ : V ×_S X ⟶ X ×_S V`: the `V`-component of `φ (v, x)`. -/
@@ -110,16 +112,16 @@ variable {T : Over S} (v : T ⟶ (Over.map f).obj V) (x y : T ⟶ Over.mk f)
 /-- The `V`-component of the left-hand side of the cocycle diagram, at a generalized point of
 `(V ×_S X) ×_S X`, is the result of acting twice. -/
 lemma gluingAction_cocycleLhs_snd :
-    prod.lift (prod.lift v x) y ≫ prod.map φ (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ ≫ prod.snd =
+    prod.lift (prod.lift v x) y ≫ prod.map φ (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ ≫ prod.snd =
       gluingAction V φ (gluingAction V φ v x) y := by
-  simp only [prodMapLastTwo, prod.associator_hom, prod.associator_inv]
+  simp only [CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv]
   simp [gluingAction, prod.comp_lift, prod.comp_lift_assoc, ← prod.lift_fst_comp_snd_comp]
 
 /-- The `V`-component of the right-hand side of the cocycle diagram, at a generalized point of
 `(V ×_S X) ×_S X`, is the result of acting once, by the third coordinate. -/
 lemma gluingAction_cocycleRhs_snd :
-    prod.lift (prod.lift v x) y ≫ prodMapFirstThird φ ≫ prod.snd = gluingAction V φ v y := by
-  simp only [prodMapFirstThird, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+    prod.lift (prod.lift v x) y ≫ CategoryTheory.Limits.prodMapFirstThird φ ≫ prod.snd = gluingAction V φ v y := by
+  simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
     prod.braiding_hom]
   simp [gluingAction, prod.comp_lift, prod.comp_lift_assoc, ← prod.lift_fst_comp_snd_comp]
 
@@ -127,9 +129,9 @@ lemma gluingAction_cocycleRhs_snd :
 point `((v, x), y)` of `(V ×_S X) ×_S X`, is the pair of the point of `X` under `v` and `x`. -/
 lemma gluingAction_cocycleLhs_fst (h1 : φ ≫ prod.fst = prod.fst ≫ structureMap f V)
     (h2 : φ ≫ prod.snd ≫ structureMap f V = prod.snd) :
-    prod.lift (prod.lift v x) y ≫ prod.map φ (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ ≫ prod.fst =
+    prod.lift (prod.lift v x) y ≫ prod.map φ (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ ≫ prod.fst =
       prod.lift (v ≫ structureMap f V) x := by
-  simp only [prodMapLastTwo, prod.associator_hom, prod.associator_inv]
+  simp only [CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv]
   apply prod.hom_ext
   · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1]
   · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1, h2]
@@ -137,9 +139,9 @@ lemma gluingAction_cocycleLhs_fst (h1 : φ ≫ prod.fst = prod.fst ≫ structure
 /-- The `X ×_S X`-component of the right-hand side of the cocycle diagram, at a generalized
 point `((v, x), y)` of `(V ×_S X) ×_S X`, is the pair of the point of `X` under `v` and `x`. -/
 lemma gluingAction_cocycleRhs_fst (h1 : φ ≫ prod.fst = prod.fst ≫ structureMap f V) :
-    prod.lift (prod.lift v x) y ≫ prodMapFirstThird φ ≫ prod.fst =
+    prod.lift (prod.lift v x) y ≫ CategoryTheory.Limits.prodMapFirstThird φ ≫ prod.fst =
       prod.lift (v ≫ structureMap f V) x := by
-  simp only [prodMapFirstThird, prodMapLastTwo, prod.associator_hom, prod.associator_inv,
+  simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, prod.associator_hom, prod.associator_inv,
     prod.braiding_hom]
   apply prod.hom_ext
   · simp [prod.comp_lift, ← prod.lift_fst_comp_snd_comp, h1]
@@ -153,20 +155,20 @@ gluing map lying over `X ×_S X`, the cocycle condition on `X ×_S X ×_S X` hol
 lemma cocycle_iff_gluingAction_act_act
     (h1 : φ ≫ prod.fst = prod.fst ≫ structureMap f V)
     (h2 : φ ≫ prod.snd ≫ structureMap f V = prod.snd) :
-    prod.map φ (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ = prodMapFirstThird φ ↔
+    prod.map φ (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ = CategoryTheory.Limits.prodMapFirstThird φ ↔
       ∀ {T : Over S} (v : T ⟶ (Over.map f).obj V) (x y : T ⟶ Over.mk f),
         gluingAction V φ (gluingAction V φ v x) y = gluingAction V φ v y := by
   constructor
   · intro hc T v x y
     have h := congrArg (fun t ↦ prod.lift (prod.lift v x) y ≫ t ≫
       (prod.snd : _ ⟶ (Over.map f).obj V)) hc
-    simp only [prodMapLastTwo, prodMapFirstThird, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom] at h
     simpa [gluingAction, prod.comp_lift, prod.comp_lift_assoc,
       ← prod.lift_fst_comp_snd_comp] using h
   · intro ha
-    rw [← Category.id_comp (prod.map φ (𝟙 (Over.mk f)) ≫ prodMapLastTwo φ),
-      ← Category.id_comp (prodMapFirstThird φ), ← prodLift_triple_eq_id]
+    rw [← Category.id_comp (prod.map φ (𝟙 (Over.mk f)) ≫ CategoryTheory.Limits.prodMapLastTwo φ),
+      ← Category.id_comp (CategoryTheory.Limits.prodMapFirstThird φ), ← CategoryTheory.Limits.prodLift_triple_eq_id]
     refine prod.hom_ext ?_ ?_
     · simpa only [Category.assoc] using (gluingAction_cocycleLhs_fst V φ _ _ _ h1 h2).trans
         (gluingAction_cocycleRhs_fst V φ _ _ _ h1).symm
@@ -273,3 +275,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

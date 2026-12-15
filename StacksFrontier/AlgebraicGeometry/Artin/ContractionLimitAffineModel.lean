@@ -27,40 +27,42 @@ the affine étale neighbourhoods of a point to a finite stage.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-  [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, IsAffine (D.obj i)]
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+  [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
 
 include hc in
 /-- **An affine scheme of finite presentation over a limit of affine schemes comes from an affine
 scheme of finite presentation over a stage**, as the base change along the projection. -/
-theorem exists_affine_model_of_isLimit {N : Scheme.{u}} [IsAffine N] (n : N ⟶ c.pt)
-    [LocallyOfFinitePresentation n] :
-    ∃ (i : I) (Ni : Scheme.{u}) (ni : Ni ⟶ D.obj i) (θ : N ⟶ Ni),
-      IsAffine Ni ∧ LocallyOfFinitePresentation ni ∧ IsPullback θ n ni (c.π.app i) := by
+theorem exists_affine_model_of_isLimit {N : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine N] (n : N ⟶ c.pt)
+    [AlgebraicGeometry.LocallyOfFinitePresentation n] :
+    ∃ (i : I) (Ni : AlgebraicGeometry.Scheme.{u}) (ni : Ni ⟶ D.obj i) (θ : N ⟶ Ni),
+      AlgebraicGeometry.IsAffine Ni ∧ AlgebraicGeometry.LocallyOfFinitePresentation ni ∧ IsPullback θ n ni (c.π.app i) := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  have hπ (i : I) : IsAffineHom (c.π.app i) := isAffineHom_π_app_of_initiallySmall D c hc i
+  have hπ (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app i) := isAffineHom_π_app_of_initiallySmall D c hc i
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have : IsAffine c.pt := by
+  have : AlgebraicGeometry.IsAffine c.pt := by
     have := hπ i₀
-    exact isAffine_of_isAffineHom (c.π.app i₀)
-  have : QuasiCompact n := quasiCompact_of_compactSpace n
-  have : QuasiSeparated n := QuasiSeparated.of_quasiSeparatedSpace n
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (c.π.app i₀)
+  have : AlgebraicGeometry.QuasiCompact n := AlgebraicGeometry.quasiCompact_of_compactSpace n
+  have : AlgebraicGeometry.QuasiSeparated n := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace n
   obtain ⟨i, Xi, hfp, ⟨e⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk n)
-      ⟨inferInstanceAs (LocallyOfFinitePresentation n), inferInstanceAs (QuasiCompact n),
-        inferInstanceAs (QuasiSeparated n)⟩
-  have : LocallyOfFinitePresentation Xi.hom := hfp.1
-  have : QuasiCompact Xi.hom := hfp.2.1
-  have : QuasiSeparated Xi.hom := hfp.2.2
+      ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation n), inferInstanceAs (AlgebraicGeometry.QuasiCompact n),
+        inferInstanceAs (AlgebraicGeometry.QuasiSeparated n)⟩
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Xi.hom := hfp.1
+  have : AlgebraicGeometry.QuasiCompact Xi.hom := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated Xi.hom := hfp.2.2
   -- the model, as a cartesian square
   have : IsIso e.hom.left := (Over.forget _).map_isIso e.hom
   have he : e.hom.left ≫ pullback.snd Xi.hom (c.π.app i) = n := Over.w e.hom
@@ -71,19 +73,19 @@ theorem exists_affine_model_of_isLimit {N : Scheme.{u}} [IsAffine N] (n : N ⟶ 
     · simp
     · simp [← he]
   -- the base changes of the model to the later stages are eventually affine
-  have hcX : CompactSpace Xi.left := QuasiCompact.compactSpace_of_compactSpace Xi.hom
-  have hqX : QuasiSeparatedSpace Xi.left := quasiSeparatedSpace_of_quasiSeparated Xi.hom
+  have hcX : CompactSpace Xi.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Xi.hom
+  have hqX : QuasiSeparatedSpace Xi.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated Xi.hom
   have hcomp (j : Over i) : CompactSpace ((baseChangeDiagram D i Xi).obj j) := by
     rw [baseChangeDiagram_obj]
-    exact QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map j.hom) Xi.hom)
+    exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst (D.map j.hom) Xi.hom)
   have hqs (j : Over i) : QuasiSeparatedSpace ((baseChangeDiagram D i Xi).obj j) := by
     rw [baseChangeDiagram_obj]
-    exact quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map j.hom) Xi.hom)
-  have haff (j k : Over i) (g : j ⟶ k) : IsAffineHom ((baseChangeDiagram D i Xi).map g) :=
+    exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst (D.map j.hom) Xi.hom)
+  have haff (j k : Over i) (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i Xi).map g) :=
     isAffineHom_baseChangeDiagram_map D i Xi g
-  have : IsAffine (pullback (c.π.app i) Xi.hom) :=
-    IsAffine.of_isIso (Y := N) ((pullbackSymmetry _ _).hom ≫ inv e.hom.left)
-  have hf : IsAffineHom (pullback.snd (c.π.app i) Xi.hom ≫ Xi.hom) := inferInstance
+  have : AlgebraicGeometry.IsAffine (pullback (c.π.app i) Xi.hom) :=
+    AlgebraicGeometry.IsAffine.of_isIso (Y := N) ((pullbackSymmetry _ _).hom ≫ inv e.hom.left)
+  have hf : AlgebraicGeometry.IsAffineHom (pullback.snd (c.π.app i) Xi.hom ≫ Xi.hom) := inferInstance
   have hft : (baseChangeCone D i Xi c).π ≫ baseChangeStructureMap D i Xi =
       (Functor.const (Over i)).map (pullback.snd (c.π.app i) Xi.hom ≫ Xi.hom) := by
     ext j
@@ -95,9 +97,9 @@ theorem exists_affine_model_of_isLimit {N : Scheme.{u}} [IsAffine N] (n : N ⟶ 
     (D.obj i) _ _ (baseChangeDiagram D i Xi) (baseChangeStructureMap D i Xi)
     (baseChangeCone D i Xi c) (isLimitBaseChangeCone D i Xi c hc)
     (pullback.snd (c.π.app i) Xi.hom ≫ Xi.hom) hft hcomp hqs (fun {j k} g => haff j k g) hf
-  have hj' : IsAffineHom (pullback.snd (D.map j.hom) Xi.hom ≫ Xi.hom) := by
+  have hj' : AlgebraicGeometry.IsAffineHom (pullback.snd (D.map j.hom) Xi.hom ≫ Xi.hom) := by
     simpa using hj (𝟙 j)
-  have : IsAffine (pullback (D.map j.hom) Xi.hom) := isAffine_of_isAffineHom
+  have : AlgebraicGeometry.IsAffine (pullback (D.map j.hom) Xi.hom) := AlgebraicGeometry.isAffine_of_isAffineHom
     (pullback.snd (D.map j.hom) Xi.hom ≫ Xi.hom)
   have hw : (n ≫ c.π.app j.left) ≫ D.map j.hom =
       (e.hom.left ≫ pullback.fst Xi.hom (c.π.app i)) ≫ Xi.hom := by
@@ -112,3 +114,4 @@ theorem exists_affine_model_of_isLimit {N : Scheme.{u}} [IsAffine N] (n : N ⟶ 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

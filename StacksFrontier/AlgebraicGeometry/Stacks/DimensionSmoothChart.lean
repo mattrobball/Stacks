@@ -40,15 +40,17 @@ equation itself is `AlgebraicGeometry.Stack.dimensionAtPoint_eq_dimensionSubNat_
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DRJ.** Let `𝒳` be a locally Noetherian algebraic stack over `S`, let
 `f : T ⟶ 𝒳` be a smooth 1-morphism from an algebraic space, and let `t ∈ |T|` lie above
@@ -91,3 +93,4 @@ theorem dimensionAtPoint_eq_dimensionSubNat_relativeDimensionAt_of_isSmooth
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

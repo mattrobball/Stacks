@@ -61,6 +61,7 @@ the ring in question.
   - Stacks 00EU: `Ring.KrullDimLE.of_isLocalization`
 -/
 
+namespace Stacks
 /-- If a linear map `f` admits a linear retraction `r`, that is `r ∘ₗ f = id`, then
 tensoring `f` with any module `M` yields an injective map. This is because split
 injections are preserved by any additive functor. -/
@@ -163,3 +164,4 @@ theorem product_of_fields_absolutely_flat {I : Type*} (K : I → Type*) [∀ i, 
     (M : Type*) [AddCommGroup M] [Module (∀ i, K i) M] : Module.Flat (∀ i, K i) M :=
   Module.Flat.of_forall_fg_ideal_exists_mul_eq_self
     (fun _ hJ => Ideal.exists_mul_eq_self_of_fg_pi_field hJ) M
+end Stacks

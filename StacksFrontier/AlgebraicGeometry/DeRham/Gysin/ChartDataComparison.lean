@@ -133,7 +133,7 @@ of [Stacks, Tag 0G7S] for the two charts' class maps, is a parameter of this con
 is `Stacks.Gysin.clsDetAcrossCharts` below. -/
 def chartComparisonOfClsDet (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c p : ℕ}
     {V : X.Opens} (hV : IsAffineOpen V) {T : X.Modules}
-    (clsa clsb : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(T, V))
+    (clsa clsb : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V) →+ Γ(T, V))
     (f g : Fin c → Γ(X, V)) (N : Matrix (Fin c) (Fin c) Γ(X, V))
     (hg : ∀ j, g j = ∑ l, N j l * f l)
     (hdet : ∀ y, clsa y = clsb (N.det • y)) :
@@ -159,9 +159,9 @@ theorem exists_chartComparison_of_cls_det (i : Z ⟶ X) [IsClosedImmersion i] (�
     (hvanish : ∀ (O : X.Opens) (hO : O ≤ Wb) (j : Fin c),
       (i.app O).hom (X.presheaf.map (homOfLE hO).op (fb j)) = 0)
     (clsa : (U : X.Opens) → U ≤ Wa →
-      Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), U) →+ Γ(T, U))
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), U) →+ Γ(T, U))
     (clsb : (U : X.Opens) → U ≤ Wb →
-      Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), U) →+ Γ(T, U))
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), U) →+ Γ(T, U))
     (V : X.Opens) (ha : V ≤ Wa) (hb : V ≤ Wb)
     (hdet : ∀ (V' : X.Opens) (ha' : V' ≤ Wa) (hb' : V' ≤ Wb), IsAffineOpen V' →
       ∀ N : Matrix (Fin c) (Fin c) Γ(X, V'),
@@ -196,7 +196,7 @@ def chartClsOfGen (W : X.Opens) (f : Fin (d + 1) → Γ(X, W))
     (hvanish : ∀ (V : X.Opens) (hV : V ≤ W) (j : Fin (d + 1)),
       (i.app V).hom (X.presheaf.map (homOfLE hV).op (f j)) = 0)
     (V : X.Opens) (hV : V ≤ W) :
-    Γ(relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
       Γ(gysinTarget i π (d + 1) p, V) :=
   chartCls i π p W (restrictEquations W f) (isClosed_preimage_range_base i W)
     (equationsClosedSet_restrictEquations i W

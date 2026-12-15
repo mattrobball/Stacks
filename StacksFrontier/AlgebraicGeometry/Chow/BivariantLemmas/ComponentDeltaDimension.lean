@@ -52,21 +52,21 @@ variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFin
 connected component `Y_b` has `δ`-dimension `n_b`: its generic point is a generic point of the
 piece `Y_{n_b}` of the dimension decomposition containing `Y_b`. -/
 theorem deltaDimension_connectedComponentOpens (b : _root_.ConnectedComponents Y)
-    (W : irreducibleComponents (Y.connectedComponentOpens b)) :
-    deltaDimension C ((Y.connectedComponentOpens b).ι ≫ sY)
+    (W : irreducibleComponents ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b))) :
+    deltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
-          (W : Set (Y.connectedComponentOpens b)) W.property⟩ =
+          (W : Set ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b))) W.property⟩ =
       componentDeltaDimension C sY hY b := by
   set n := componentDeltaDimension C sY hY b
   set U := Classical.choose hY n
   have hle := connectedComponentOpens_le_dimensionDecomposition C sY hY b
-  have hη : IsGenericPoint W.property.1.genericPoint (W : Set (Y.connectedComponentOpens b)) :=
+  have hη : IsGenericPoint W.property.1.genericPoint (W : Set ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b))) :=
     W.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ W.property)
-  have hηgen : W.property.1.genericPoint ∈ genericPoints (Y.connectedComponentOpens b) := by
+  have hηgen : W.property.1.genericPoint ∈ genericPoints ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)) := by
     rw [genericPoints, Set.mem_ofPred_eq, hη.def]
     exact W.property
   have hgen : Y.homOfLE hle W.property.1.genericPoint ∈ genericPoints U :=
-    (Y.homOfLE hle).isOpenEmbedding.mem_genericPoints hηgen
+    (Topology.IsOpenEmbedding.mem_genericPoints (Y.homOfLE hle).isOpenEmbedding hηgen)
   have hval := (Classical.choose_spec hY).2 n _ hgen _ isGenericPoint_closure
   rw [deltaDimension_eq_of_isGenericPoint C _ _ _ hη, relativeDimension_comp_isOpenImmersion,
     ← hval]
@@ -77,7 +77,7 @@ theorem deltaDimension_connectedComponentOpens (b : _root_.ConnectedComponents Y
 omit [LocallyOfFiniteType sY] in
 /-- The connected component of a point is the component the point lies in. -/
 theorem mem_connectedComponentOpens_mk (y : Y) :
-    y ∈ Y.connectedComponentOpens (_root_.ConnectedComponents.mk y) :=
+    y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y (_root_.ConnectedComponents.mk y)) :=
   rfl
 
 /-- **The `δ`-dimension of a point is at most that of its connected component.** -/
@@ -85,14 +85,14 @@ theorem relativeDimension_le_componentDeltaDimension (y : Y) :
     relativeDimension C.dimensionFunction sY y ≤
       componentDeltaDimension C sY hY (_root_.ConnectedComponents.mk y) := by
   set b := _root_.ConnectedComponents.mk y
-  have h := relativeDimension_le_of_forall_genericPoint C ((Y.connectedComponentOpens b).ι ≫ sY)
+  have h := relativeDimension_le_of_forall_genericPoint C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY)
     (n := componentDeltaDimension C sY hY b) (fun W => by
       rw [← deltaDimension_connectedComponentOpens C sY hY b W,
         deltaDimension_eq_of_isGenericPoint C _ _ _
           (W.property.1.isGenericPoint_genericPoint
             (isClosed_of_mem_irreducibleComponents _ W.property))])
     ⟨y, mem_connectedComponentOpens_mk y⟩
-  rwa [relativeDimension_comp_isOpenImmersion C.dimensionFunction (Y.connectedComponentOpens b).ι
+  rwa [relativeDimension_comp_isOpenImmersion C.dimensionFunction ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι
     sY ⟨y, mem_connectedComponentOpens_mk y⟩] at h
 
 /-- **A point of maximal `δ`-dimension in its connected component is a generic point.** A point
@@ -102,17 +102,17 @@ theorem mem_genericPoints_of_relativeDimension_eq_componentDeltaDimension (y : Y
       componentDeltaDimension C sY hY (_root_.ConnectedComponents.mk y)) :
     y ∈ genericPoints Y := by
   set b := _root_.ConnectedComponents.mk y
-  have hdim : schemeDeltaDimension C ((Y.connectedComponentOpens b).ι ≫ sY) ≤
+  have hdim : schemeDeltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι ≫ sY) ≤
       (componentDeltaDimension C sY hY b : EInt) :=
     iSup_le fun W ↦
       (congrArg (fun z : ℤ ↦ (z : EInt)) (deltaDimension_connectedComponentOpens C sY hY b W)).le
-  let yb : (Y.connectedComponentOpens b : Scheme.{u}) := ⟨y, mem_connectedComponentOpens_mk y⟩
+  let yb : ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u}) := ⟨y, mem_connectedComponentOpens_mk y⟩
   obtain ⟨W, hW⟩ := isGenericPoint_component_of_relativeDimension_eq C sY
-    (Y.connectedComponentOpens b).ι hdim yb hy
-  have hgen : yb ∈ genericPoints (Y.connectedComponentOpens b : Scheme.{u}) := by
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι hdim yb hy
+  have hgen : yb ∈ genericPoints ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u}) := by
     rw [genericPoints, Set.mem_ofPred_eq, hW.def]
     exact W.property
-  exact (Y.connectedComponentOpens b).ι.isOpenEmbedding.mem_genericPoints hgen
+  exact (Topology.IsOpenEmbedding.mem_genericPoints ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι.isOpenEmbedding hgen)
 
 /-- **The `δ`-dimension of a generic point is that of its connected component.** -/
 theorem relativeDimension_eq_componentDeltaDimension_of_mem_genericPoints (y : Y)
@@ -120,14 +120,14 @@ theorem relativeDimension_eq_componentDeltaDimension_of_mem_genericPoints (y : Y
     relativeDimension C.dimensionFunction sY y =
       componentDeltaDimension C sY hY (_root_.ConnectedComponents.mk y) := by
   set b := _root_.ConnectedComponents.mk y
-  let yb : (Y.connectedComponentOpens b : Scheme.{u}) := ⟨y, mem_connectedComponentOpens_mk y⟩
-  have hyb : yb ∈ genericPoints (Y.connectedComponentOpens b : Scheme.{u}) :=
+  let yb : ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u}) := ⟨y, mem_connectedComponentOpens_mk y⟩
+  have hyb : yb ∈ genericPoints ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u}) :=
     TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun z hz ↦
-      (Y.connectedComponentOpens b).ι.isOpenEmbedding.injective
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι.isOpenEmbedding.injective
         (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hy _
-          (hz.map (Y.connectedComponentOpens b).ι.continuous))
-  have hW : closure ({yb} : Set (Y.connectedComponentOpens b : Scheme.{u})) ∈
-      irreducibleComponents (Y.connectedComponentOpens b : Scheme.{u}) := hyb
+          (hz.map ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b)).ι.continuous))
+  have hW : closure ({yb} : Set ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u})) ∈
+      irreducibleComponents ((AlgebraicGeometry.Scheme.connectedComponentOpens Y b) : Scheme.{u}) := hyb
   have h := deltaDimension_connectedComponentOpens C sY hY b ⟨_, hW⟩
   rwa [deltaDimension_eq_of_isGenericPoint C _ _ yb isGenericPoint_closure,
     relativeDimension_comp_isOpenImmersion] at h

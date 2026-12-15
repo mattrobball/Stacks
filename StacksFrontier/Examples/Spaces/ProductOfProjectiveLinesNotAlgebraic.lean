@@ -60,37 +60,39 @@ cohomology of `𝒪(-2, …, -2)` in every degree): it uses only that `ℙ¹` is
 * [Stacks Project, Tag 078F](https://stacks.math.columbia.edu/tag/078F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveLinePow
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
 
 /-- The restriction of a functor on all schemes to the big fppf site of `Spec ℤ`. -/
-abbrev siteRestrict (F : Scheme.{u}ᵒᵖ ⥤ Type u) :
-    (BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ)ᵒᵖ ⥤ Type u :=
+abbrev siteRestrict (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u) :
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ)ᵒᵖ ⥤ Type u :=
   (BigFppfOver.toScheme B _ hZ).op ⋙ F
 
 /-- A scheme of the big fppf site, regarded as an object over `Spec ℤ`. -/
-abbrev siteObj {Y : Scheme.{u}} (hY : B.Contains Y) : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ :=
-  BigFppfOver.mk B _ hZ hY (specULiftZIsTerminal.from Y)
+abbrev siteObj {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ :=
+  BigFppfOver.mk B _ hZ hY (AlgebraicGeometry.specULiftZIsTerminal.from Y)
 
 /-- Every morphism of schemes between objects of the big fppf site of `Spec ℤ` is a morphism of
 the site, `Spec ℤ` being terminal. -/
-def siteHom {T T' : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+def siteHom {T T' : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     (h : (BigFppfOver.toScheme B _ hZ).obj T ⟶ (BigFppfOver.toScheme B _ hZ).obj T') :
     T ⟶ T' :=
   Over.homMk (ObjectProperty.homMk h) (by
     apply ObjectProperty.hom_ext
-    exact specULiftZIsTerminal.hom_ext _ _)
+    exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
 
 /-- The underlying morphism of schemes of `siteHom B hZ h` is `h`. -/
 @[simp]
-lemma toScheme_map_siteHom {T T' : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+lemma toScheme_map_siteHom {T T' : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     (h : (BigFppfOver.toScheme B _ hZ).obj T ⟶ (BigFppfOver.toScheme B _ hZ).obj T') :
     (BigFppfOver.toScheme B _ hZ).map (siteHom B hZ h) = h :=
   rfl
@@ -99,7 +101,7 @@ variable {B hZ}
 
 /-- The components of a morphism of presheaves into the restriction of `(ℙ¹)^∞`, composed with a
 morphism of the site. -/
-lemma yonedaEquiv_yoneda_map_comp {U Z : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+lemma yonedaEquiv_yoneda_map_comp {U Z : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     (f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}) (a : Z ⟶ U) :
     yonedaEquiv (yoneda.map a ≫ f) =
       fun i ↦ (BigFppfOver.toScheme B _ hZ).map a ≫ yonedaEquiv f i := by
@@ -110,7 +112,7 @@ lemma yonedaEquiv_yoneda_map_comp {U Z : BigFppfOver B (Spec (.of (ULift.{u} ℤ
 
 /-- Two morphisms of the site into a scheme-valued point of the restriction of `(ℙ¹)^∞` make
 the square commute exactly when their components agree. -/
-lemma yoneda_map_comp_eq_iff {U Y Z : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+lemma yoneda_map_comp_eq_iff {U Y Z : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     (f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u})
     (g : yoneda.obj Y ⟶ siteRestrict B hZ projectiveLinePow.{u}) (a : Z ⟶ U) (b : Z ⟶ Y) :
     yoneda.map a ≫ f = yoneda.map b ≫ g ↔
@@ -121,7 +123,7 @@ lemma yoneda_map_comp_eq_iff {U Y Z : BigFppfOver B (Spec (.of (ULift.{u} ℤ)))
 
 /-- The two legs of a represented base change of a morphism `f` into the restriction of
 `(ℙ¹)^∞` along a scheme-valued point `y` have the same components. -/
-lemma fst'_comp_eq_snd_comp {U Y : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+lemma fst'_comp_eq_snd_comp {U Y : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     {f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}}
     (hr : yoneda.relativelyRepresentable f)
     (y : (siteRestrict B hZ projectiveLinePow.{u}).obj (op Y)) (i : ULift.{u} ℕ) :
@@ -133,7 +135,7 @@ lemma fst'_comp_eq_snd_comp {U Y : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ
 
 /-- A pair of morphisms of schemes with the same components factors through the represented
 base change of a morphism `f` into the restriction of `(ℙ¹)^∞` along a scheme-valued point. -/
-lemma exists_lift_pullback {U Y Z : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+lemma exists_lift_pullback {U Y Z : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     {f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}}
     (hr : yoneda.relativelyRepresentable f)
     (y : (siteRestrict B hZ projectiveLinePow.{u}).obj (op Y))
@@ -159,12 +161,12 @@ representable presheaf `U` to the restriction of `(ℙ¹)^∞`, and let `U₁` b
 Two morphisms `l`, `m` from a reduced irreducible scheme `G` of the site into `U₁` with the same
 image in `(ℙ¹)^∞` agree as soon as they agree after composing with a morphism `E ⟶ G` from a
 nonempty scheme of the site. -/
-theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     {f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}}
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B _ hZ)).presheaf f)
-    {U₁ : ((BigFppfOver.toScheme B _ hZ).obj U).Opens} (hU₁ : IsAffineOpen U₁)
-    [IsReduced ((BigFppfOver.toScheme B _ hZ).obj G)]
+    {U₁ : ((BigFppfOver.toScheme B _ hZ).obj U).Opens} (hU₁ : AlgebraicGeometry.IsAffineOpen U₁)
+    [AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B _ hZ).obj G)]
     [IrreducibleSpace ((BigFppfOver.toScheme B _ hZ).obj G)]
     [Nonempty ((BigFppfOver.toScheme B _ hZ).obj E)]
     (l m : (BigFppfOver.toScheme B _ hZ).obj G ⟶ U₁)
@@ -177,7 +179,7 @@ theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ)
   let hr := het.rep
   let π := (BigFppfOver.toScheme B _ hZ).map (hr.snd (yonedaEquiv.symm y))
   let ρ := (BigFppfOver.toScheme B _ hZ).map (hr.fst' (yonedaEquiv.symm y))
-  have hπ : Etale π := het.property_snd _
+  have hπ : AlgebraicGeometry.Etale π := het.property_snd _
   obtain ⟨s, hs₁, hs₂⟩ := exists_lift_pullback hr y (l ≫ U₁.ι) (𝟙 _) fun i ↦ by
     rw [Category.assoc, Category.id_comp]
   obtain ⟨s', hs'₁, hs'₂⟩ := exists_lift_pullback hr y (m ≫ U₁.ι) (𝟙 _) fun i ↦ by
@@ -208,7 +210,7 @@ theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ)
       (by rw [Category.assoc, hs'₁, ← Category.assoc, ← he, Category.assoc])
       (by rw [Category.assoc, hs'₂, Category.comp_id])
     exact this.symm
-  obtain ⟨t, ht₁, ht₂⟩ : ∃ t : (BigFppfOver.toScheme B _ hZ).obj G ⟶ pullback π π,
+  obtain ⟨t, ht₁, ht₂⟩ : ∃ t : (BigFppfOver.toScheme B _ hZ).obj G ⟶ Limits.pullback π π,
       t ≫ pullback.fst π π = (BigFppfOver.toScheme B _ hZ).map s ∧
         t ≫ pullback.snd π π = (BigFppfOver.toScheme B _ hZ).map s' :=
     ⟨pullback.lift _ _ (hs₂.trans hs'₂.symm), pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -220,16 +222,16 @@ theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ)
       · rw [Category.assoc, Category.assoc, ht₁, pullback.diagonal_fst, Category.comp_id]
       · rw [Category.assoc, Category.assoc, ht₂, pullback.diagonal_snd, Category.comp_id, hee]
     refine ⟨(e ≫ (BigFppfOver.toScheme B _ hZ).map s) x₀, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← ht, Scheme.Hom.comp_apply]
-  have hO : IsDominant O.ι := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← ht, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have hO : AlgebraicGeometry.IsDominant O.ι := by
     refine ⟨?_⟩
-    rw [DenseRange, Scheme.Opens.range_ι]
+    rw [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact O.isOpen.dense ⟨_, hx₀⟩
-  let ℓ : (O : Scheme.{u}) ⟶ (BigFppfOver.toScheme B _ hZ).obj (hr.pullback (yonedaEquiv.symm y)) :=
-    IsOpenImmersion.lift (pullback.diagonal π) (O.ι ≫ t) (by
+  let ℓ : (O : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B _ hZ).obj (hr.pullback (yonedaEquiv.symm y)) :=
+    AlgebraicGeometry.IsOpenImmersion.lift (pullback.diagonal π) (O.ι ≫ t) (by
       rintro _ ⟨x, rfl⟩
       exact x.property)
-  have hℓ : ℓ ≫ pullback.diagonal π = O.ι ≫ t := IsOpenImmersion.lift_fac _ _ _
+  have hℓ : ℓ ≫ pullback.diagonal π = O.ι ≫ t := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have h₁ : O.ι ≫ (BigFppfOver.toScheme B _ hZ).map s = ℓ := by
     have := congrArg (· ≫ pullback.fst π π) hℓ
     simp only [Category.assoc, pullback.diagonal_fst, Category.comp_id, ht₁] at this
@@ -241,9 +243,9 @@ theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ)
   have hO' : O.ι ≫ l = O.ι ≫ m := by
     rw [← cancel_mono U₁.ι, Category.assoc, Category.assoc, ← hs₁, ← hs'₁, ← Category.assoc,
       ← Category.assoc, h₁, h₂]
-  have : IsAffine U₁ := hU₁
-  exact ext_of_isDominant_of_isSeparated (specULiftZIsTerminal.from (U₁ : Scheme.{u}))
-    (specULiftZIsTerminal.hom_ext _ _) O.ι hO'
+  have : AlgebraicGeometry.IsAffine U₁ := hU₁
+  exact AlgebraicGeometry.ext_of_isDominant_of_isSeparated (AlgebraicGeometry.specULiftZIsTerminal.from (U₁ : AlgebraicGeometry.Scheme.{u}))
+    (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _) O.ι hO'
 
 /-- **Lines through a point of an étale atlas.** Let `f` be an étale morphism from a
 representable presheaf `U` to the restriction of `(ℙ¹)^∞` to the big fppf site, `U₁` an affine
@@ -255,75 +257,75 @@ lifts to `U₁` through `u₀`.
 The fibre product of `U` with the chart `Spec ℤ[tᵢ] ⟶ (ℙ¹)^∞` is étale over `Spec ℤ[tᵢ]`, so an
 affine open neighbourhood of the point given by `u₀` is of finite presentation over it, and its
 equations involve only finitely many of the variables `tᵢ`. -/
-theorem exists_finset_forall_exists_lift {U : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+theorem exists_finset_forall_exists_lift {U : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     {f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}}
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B _ hZ)).presheaf f)
     {U₁ : ((BigFppfOver.toScheme B _ hZ).obj U).Opens}
-    (pt : ∀ (R : Type u) [CommRing R], R → (Spec (.of R) ⟶ projectiveSpaceAtUniverse.{u} 1))
+    (pt : ∀ (R : Type u) [CommRing R], R → (AlgebraicGeometry.Spec (.of R) ⟶ projectiveSpaceAtUniverse.{u} 1))
     (hpt : ∀ (R R' : Type u) [CommRing R] [CommRing R'] (g : R →+* R') (a : R),
-      Spec.map (CommRingCat.ofHom g) ≫ pt R a = pt R' (g a))
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-    (u₀ : Spec (.of K) ⟶ U₁) (hu₀ : ∀ i, u₀ ≫ U₁.ι ≫ yonedaEquiv f i = pt K 1) :
-    ∃ s : Finset (ULift.{u} ℕ), ∀ j ∉ s, ∃ l : Spec (.of (Polynomial K)) ⟶ U₁,
-      Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom 1)) ≫ l = u₀ ∧
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ pt R a = pt R' (g a))
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (u₀ : AlgebraicGeometry.Spec (.of K) ⟶ U₁) (hu₀ : ∀ i, u₀ ≫ U₁.ι ≫ yonedaEquiv f i = pt K 1) :
+    ∃ s : Finset (ULift.{u} ℕ), ∀ j ∉ s, ∃ l : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ U₁,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom 1)) ≫ l = u₀ ∧
       ∀ i, l ≫ U₁.ι ≫ yonedaEquiv f i =
         pt (Polynomial K) (if i = j then Polynomial.X else 1) := by
   classical
   let A := MvPolynomial (ULift.{u} ℕ) (ULift.{u} ℤ)
-  have hV : B.Contains (Spec (.of A)) :=
+  have hV : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hZ
       (MvPolynomial.cardinalMk_le_max.trans (by simp))
-  let yV : ULift.{u} ℕ → (Spec (.of A) ⟶ projectiveSpaceAtUniverse.{u} 1) :=
+  let yV : ULift.{u} ℕ → (AlgebraicGeometry.Spec (.of A) ⟶ projectiveSpaceAtUniverse.{u} 1) :=
     fun i ↦ pt A (MvPolynomial.X i)
   let y : (siteRestrict B hZ projectiveLinePow.{u}).obj (op (siteObj B hZ hV)) := yV
   let hr := het.rep
   let W := hr.pullback (yonedaEquiv.symm y)
-  let π : (BigFppfOver.toScheme B _ hZ).obj W ⟶ Spec (.of A) :=
+  let π : (BigFppfOver.toScheme B _ hZ).obj W ⟶ AlgebraicGeometry.Spec (.of A) :=
     (BigFppfOver.toScheme B _ hZ).map (hr.snd (yonedaEquiv.symm y))
   let ρ := (BigFppfOver.toScheme B _ hZ).map (hr.fst' (yonedaEquiv.symm y))
-  have hπ : Etale π := het.property_snd _
+  have hπ : AlgebraicGeometry.Etale π := het.property_snd _
   have hw : ∀ i, ρ ≫ yonedaEquiv f i = π ≫ yV i := fst'_comp_eq_snd_comp hr y
   let ε : A →+* K :=
     MvPolynomial.eval₂Hom ((Int.castRingHom K).comp ULift.ringEquiv.toRingHom) fun _ ↦ 1
-  let v₀ : Spec (.of K) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom ε)
+  let v₀ : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε)
   have hv₀ : ∀ i, v₀ ≫ yV i = pt K 1 := fun i ↦ by
-    change Spec.map (CommRingCat.ofHom ε) ≫ pt A (MvPolynomial.X i) = pt K 1
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε) ≫ pt A (MvPolynomial.X i) = pt K 1
     rw [hpt]
     congr 1
     exact MvPolynomial.eval₂Hom_X' _ _ i
   obtain ⟨w₀, hw₀f, hw₀s⟩ := exists_lift_pullback (Z := siteObj B hZ hK) hr y (u₀ ≫ U₁.ι) v₀
     fun i ↦ (Category.assoc _ _ _).trans ((hu₀ i).trans (hv₀ i).symm)
-  let wbar : Spec (.of K) ⟶ (BigFppfOver.toScheme B _ hZ).obj W :=
+  let wbar : AlgebraicGeometry.Spec (.of K) ⟶ (BigFppfOver.toScheme B _ hZ).obj W :=
     (BigFppfOver.toScheme B _ hZ).map w₀
-  obtain ⟨x₀⟩ : Nonempty (Spec (.of K)) := inferInstance
+  obtain ⟨x₀⟩ : Nonempty (AlgebraicGeometry.Spec (.of K)) := inferInstance
   have hx₀ : wbar x₀ ∈ ρ ⁻¹ᵁ U₁ := by
     have key : (wbar ≫ ρ) x₀ ∈ U₁ := by
-      rw [show wbar ≫ ρ = u₀ ≫ U₁.ι from hw₀f, Scheme.Hom.comp_apply]
+      rw [show wbar ≫ ρ = u₀ ≫ U₁.ι from hw₀f, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (u₀ x₀).property
     exact key
-  obtain ⟨W₁, hW₁, hxW₁, hW₁N⟩ := exists_isAffineOpen_mem_and_subset hx₀
-  have : IsAffine W₁ := hW₁
-  let w₁ : Spec (.of K) ⟶ W₁ := IsOpenImmersion.lift W₁.ι wbar (by
+  obtain ⟨W₁, hW₁, hxW₁, hW₁N⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx₀
+  have : AlgebraicGeometry.IsAffine W₁ := hW₁
+  let w₁ : AlgebraicGeometry.Spec (.of K) ⟶ W₁ := AlgebraicGeometry.IsOpenImmersion.lift W₁.ι wbar (by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι, Subsingleton.elim x x₀]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, Subsingleton.elim x x₀]
     exact hxW₁)
-  have hw₁ : w₁ ≫ W₁.ι = wbar := IsOpenImmersion.lift_fac _ _ _
-  have : LocallyOfFinitePresentation π := inferInstance
-  let h₁ : (W₁ : Scheme.{u}) ⟶ Spec (.of A) := W₁.ι ≫ π
-  let ψ := (W₁ : Scheme.{u}).isoSpec
-  let φ₀ : CommRingCat.of A ⟶ Γ(W₁, ⊤) := Spec.preimage (ψ.inv ≫ h₁)
-  have hφ₀ : Spec.map φ₀ = ψ.inv ≫ W₁.ι ≫ π := Spec.map_preimage _
+  have hw₁ : w₁ ≫ W₁.ι = wbar := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation π := inferInstance
+  let h₁ : (W₁ : AlgebraicGeometry.Scheme.{u}) ⟶ AlgebraicGeometry.Spec (.of A) := W₁.ι ≫ π
+  let ψ := (W₁ : AlgebraicGeometry.Scheme.{u}).isoSpec
+  let φ₀ : CommRingCat.of A ⟶ Γ(W₁, ⊤) := AlgebraicGeometry.Spec.preimage (ψ.inv ≫ h₁)
+  have hφ₀ : AlgebraicGeometry.Spec.map φ₀ = ψ.inv ≫ W₁.ι ≫ π := AlgebraicGeometry.Spec.map_preimage _
   have hfp : φ₀.hom.FinitePresentation := by
-    have : LocallyOfFinitePresentation (Spec.map φ₀) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map φ₀) := by
       rw [hφ₀]
       infer_instance
-    exact HasRingHomProperty.Spec_iff.mp this
-  let χ : Γ(W₁, ⊤) ⟶ CommRingCat.of K := Spec.preimage (w₁ ≫ ψ.hom)
-  have hχ : Spec.map χ = w₁ ≫ ψ.hom := Spec.map_preimage _
+    exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp this
+  let χ : Γ(W₁, ⊤) ⟶ CommRingCat.of K := AlgebraicGeometry.Spec.preimage (w₁ ≫ ψ.hom)
+  have hχ : AlgebraicGeometry.Spec.map χ = w₁ ≫ ψ.hom := AlgebraicGeometry.Spec.map_preimage _
   have hφχ : φ₀ ≫ χ = CommRingCat.ofHom ε := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hχ, hφ₀]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, hχ, hφ₀]
     simp only [Category.assoc, Iso.hom_inv_id_assoc]
     rw [reassoc_of% hw₁]
     exact hw₀s
@@ -334,31 +336,31 @@ theorem exists_finset_forall_exists_lift {U : BigFppfOver B (Spec (.of (ULift.{u
   refine ⟨s, fun j hj ↦ ?_⟩
   obtain ⟨σ, hσX, -, hσev⟩ := hs j hj
   rw [hχX] at hσev
-  let l' : Spec (.of (Polynomial K)) ⟶ W₁ := Spec.map (CommRingCat.ofHom σ) ≫ ψ.inv
-  let l : Spec (.of (Polynomial K)) ⟶ U₁ :=
-    IsOpenImmersion.lift U₁.ι (l' ≫ W₁.ι ≫ ρ) (by
+  let l' : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ W₁ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ ψ.inv
+  let l : AlgebraicGeometry.Spec (.of (Polynomial K)) ⟶ U₁ :=
+    AlgebraicGeometry.IsOpenImmersion.lift U₁.ι (l' ≫ W₁.ι ≫ ρ) (by
       rintro _ ⟨x, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hW₁N (l' x).property)
-  have hl : l ≫ U₁.ι = l' ≫ W₁.ι ≫ ρ := IsOpenImmersion.lift_fac _ _ _
-  have hev : Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : K))) ≫
-      Spec.map (CommRingCat.ofHom σ) = Spec.map χ := by
-    rw [← Spec.map_comp]
+  have hl : l ≫ U₁.ι = l' ≫ W₁.ι ≫ ρ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hev : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : K))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) = AlgebraicGeometry.Spec.map χ := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext1
     exact hσev
   refine ⟨l, ?_, fun i ↦ ?_⟩
   · rw [← cancel_mono U₁.ι, Category.assoc, hl]
-    change (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : K))) ≫
-      Spec.map (CommRingCat.ofHom σ)) ≫ ψ.inv ≫ W₁.ι ≫ ρ = _
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : K))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ)) ≫ ψ.inv ≫ W₁.ι ≫ ρ = _
     rw [hev, hχ, Category.assoc, Iso.hom_inv_id_assoc, ← Category.assoc, hw₁]
     exact hw₀f
   · rw [← Category.assoc, hl]
     simp only [Category.assoc]
     rw [hw i]
-    change Spec.map (CommRingCat.ofHom σ) ≫ (ψ.inv ≫ W₁.ι ≫ π) ≫ pt A (MvPolynomial.X i) = _
-    rw [← hφ₀, ← Category.assoc, ← Spec.map_comp]
-    change Spec.map (CommRingCat.ofHom (σ.comp φ₀.hom)) ≫ pt A (MvPolynomial.X i) = _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ (ψ.inv ≫ W₁.ι ≫ π) ≫ pt A (MvPolynomial.X i) = _
+    rw [← hφ₀, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ.comp φ₀.hom)) ≫ pt A (MvPolynomial.X i) = _
     rw [hpt]
     congr 1
     change σ (φ₀.hom (MvPolynomial.X i)) = _
@@ -386,13 +388,13 @@ lift to `U₁` through the point (`exists_finset_forall_exists_lift`). On `𝔾�
 line of `(ℙ¹)^∞`, so the two lifts agree there (`eq_of_etale_of_comp_eq`). Their ring maps
 `Γ(U₁) ⟶ K[t]` and `Γ(U₁) ⟶ K[t⁻¹]` then agree in `K[t, t⁻¹]`, so they take constant values:
 the first lift is constant, while its `j`-th coordinate is the nonconstant line `t ↦ [1 : t]`. -/
-theorem false_of_etale_of_point {U : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) hZ}
+theorem false_of_etale_of_point {U : BigFppfOver B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ}
     {f : yoneda.obj U ⟶ siteRestrict B hZ projectiveLinePow.{u}}
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B _ hZ)).presheaf f)
-    {U₁ : ((BigFppfOver.toScheme B _ hZ).obj U).Opens} (hU₁ : IsAffineOpen U₁)
-    (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-    (u₀ : Spec (.of K) ⟶ U₁)
+    {U₁ : ((BigFppfOver.toScheme B _ hZ).obj U).Opens} (hU₁ : AlgebraicGeometry.IsAffineOpen U₁)
+    (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (u₀ : AlgebraicGeometry.Spec (.of K) ⟶ U₁)
     (hu₀ : ∀ i, u₀ ≫ U₁.ι ≫ yonedaEquiv f i = ProjectiveLine.pointOne K 1) : False := by
   classical
   obtain ⟨s₀, hs₀⟩ := exists_finset_forall_exists_lift het ProjectiveLine.pointOne
@@ -407,14 +409,14 @@ theorem false_of_etale_of_point {U : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) 
   let L := LaurentPolynomial K
   let a₀ : Polynomial K →+* L := Polynomial.toLaurent
   let a₁ : Polynomial K →+* L := LaurentPolynomial.invert.toRingHom.comp Polynomial.toLaurent
-  have hG : B.Contains (Spec (.of L)) :=
+  have hG : B.Contains (AlgebraicGeometry.Spec (.of L)) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hK
       ((Cardinal.mk_le_of_isLocalization_powers (Polynomial.X : Polynomial K) L).trans
         (max_le (le_max_left _ _)
           (Polynomial.cardinalMk_le_max.trans_eq (max_comm _ _))))
   let ev : L →+* K := LaurentPolynomial.eval₂ (RingHom.id K) 1
-  have hlm : ∀ i, (Spec.map (CommRingCat.ofHom a₀) ≫ l) ≫ U₁.ι ≫ yonedaEquiv f i =
-      (Spec.map (CommRingCat.ofHom a₁) ≫ m) ≫ U₁.ι ≫ yonedaEquiv f i := by
+  have hlm : ∀ i, (AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₀) ≫ l) ≫ U₁.ι ≫ yonedaEquiv f i =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₁) ≫ m) ≫ U₁.ι ≫ yonedaEquiv f i := by
     intro i
     rw [Category.assoc, Category.assoc, hl i, hm i, ProjectiveLine.SpecMap_comp_pointOne,
       ProjectiveLine.SpecMap_comp_pointInf]
@@ -437,29 +439,29 @@ theorem false_of_etale_of_point {U : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) 
       CommRingCat.ofHom (Polynomial.evalRingHom 1) := by
     refine CommRingCat.hom_ext (RingHom.ext fun q ↦ ?_)
     exact eval₂_one_invert_toLaurent q
-  have : IsReduced ((BigFppfOver.toScheme B _ hZ).obj (siteObj B hZ hG)) :=
-    inferInstanceAs (IsReduced (Spec (.of L)))
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B _ hZ).obj (siteObj B hZ hG)) :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of L)))
   have : IrreducibleSpace ((BigFppfOver.toScheme B _ hZ).obj (siteObj B hZ hG)) :=
-    inferInstanceAs (IrreducibleSpace (Spec (.of L)))
+    inferInstanceAs (IrreducibleSpace (AlgebraicGeometry.Spec (.of L)))
   have : Nonempty ((BigFppfOver.toScheme B _ hZ).obj (siteObj B hZ hK)) :=
-    inferInstanceAs (Nonempty (Spec (.of K)))
-  have hglue : Spec.map (CommRingCat.ofHom a₀) ≫ l = Spec.map (CommRingCat.ofHom a₁) ≫ m :=
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (.of K)))
+  have hglue : AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₀) ≫ l = AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₁) ≫ m :=
     eq_of_etale_of_comp_eq het hU₁ (G := siteObj B hZ hG) (E := siteObj B hZ hK) _ _ hlm
-      (Spec.map (CommRingCat.ofHom ev)) (by
-        change Spec.map (CommRingCat.ofHom ev) ≫ Spec.map (CommRingCat.ofHom a₀) ≫ l =
-          Spec.map (CommRingCat.ofHom ev) ≫ Spec.map (CommRingCat.ofHom a₁) ≫ m
-        rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp, hev₀, hev₁,
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev)) (by
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₀) ≫ l =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ev) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a₁) ≫ m
+        rw [← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, hev₀, hev₁,
           hl₁, hm₁])
   -- So the first lift is constant, which its `j`-th coordinate is not.
-  have : IsAffine U₁ := hU₁
-  let ψ := (U₁ : Scheme.{u}).isoSpec
-  let α : Γ(U₁, ⊤) ⟶ CommRingCat.of (Polynomial K) := Spec.preimage (l ≫ ψ.hom)
-  let β : Γ(U₁, ⊤) ⟶ CommRingCat.of (Polynomial K) := Spec.preimage (m ≫ ψ.hom)
-  have hα : Spec.map α = l ≫ ψ.hom := Spec.map_preimage _
-  have hβ : Spec.map β = m ≫ ψ.hom := Spec.map_preimage _
+  have : AlgebraicGeometry.IsAffine U₁ := hU₁
+  let ψ := (U₁ : AlgebraicGeometry.Scheme.{u}).isoSpec
+  let α : Γ(U₁, ⊤) ⟶ CommRingCat.of (Polynomial K) := AlgebraicGeometry.Spec.preimage (l ≫ ψ.hom)
+  let β : Γ(U₁, ⊤) ⟶ CommRingCat.of (Polynomial K) := AlgebraicGeometry.Spec.preimage (m ≫ ψ.hom)
+  have hα : AlgebraicGeometry.Spec.map α = l ≫ ψ.hom := AlgebraicGeometry.Spec.map_preimage _
+  have hβ : AlgebraicGeometry.Spec.map β = m ≫ ψ.hom := AlgebraicGeometry.Spec.map_preimage _
   have hαβ : α ≫ CommRingCat.ofHom a₀ = β ≫ CommRingCat.ofHom a₁ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_comp, hα, hβ, ← Category.assoc, hglue, Category.assoc]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, hα, hβ, ← Category.assoc, hglue, Category.assoc]
   have hconst : ∀ c, α.hom c = Polynomial.C (Polynomial.eval 1 (α.hom c)) := by
     intro c
     have h : Polynomial.toLaurent (α.hom c) =
@@ -470,9 +472,9 @@ theorem false_of_etale_of_point {U : BigFppfOver B (Spec (.of (ULift.{u} ℤ))) 
   have hα' : α = (α ≫ CommRingCat.ofHom (Polynomial.evalRingHom 1)) ≫
       CommRingCat.ofHom Polynomial.C := by
     exact CommRingCat.hom_ext (RingHom.ext fun c ↦ hconst c)
-  have hlconst : l = Spec.map (CommRingCat.ofHom Polynomial.C) ≫ u₀ := by
+  have hlconst : l = AlgebraicGeometry.Spec.map (CommRingCat.ofHom Polynomial.C) ≫ u₀ := by
     rw [← cancel_mono ψ.hom, ← hα, Category.assoc, ← hl₁, Category.assoc, ← hα,
-      ← Spec.map_comp, ← Spec.map_comp, ← hα']
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← hα']
   have hj' := hl j
   simp only [↓reduceIte] at hj'
   rw [hlconst, Category.assoc, hu₀ j, ProjectiveLine.SpecMap_comp_pointOne,
@@ -485,21 +487,21 @@ big fppf site of `Spec ℤ` of the functor `(ℙ¹)^∞` of sequences of morphis
 algebraic space: a surjective étale atlas would have a point over the point all of whose
 coordinates are `[1 : 1]`, which `false_of_etale_of_point` rules out. -/
 theorem not_isAlgebraicSpace_siteRestrict_projectiveLinePow :
-    ¬ IsAlgebraicSpace B (Spec (.of (ULift.{u} ℤ))) hZ
+    ¬ IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) hZ
       (siteRestrict B hZ projectiveLinePow.{u}) := by
   intro h
   obtain ⟨U, f, hsurj, het⟩ := h.exists_atlas
   let y : (siteRestrict B hZ projectiveLinePow.{u}).obj (op (siteObj B hZ hZ)) :=
     fun _ ↦ ProjectiveLine.pointOne _ 1
   let hr := hsurj.rep
-  have hπ₀ : Surjective ((BigFppfOver.toScheme B _ hZ).map (hr.snd (yonedaEquiv.symm y))) :=
+  have hπ₀ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B _ hZ).map (hr.snd (yonedaEquiv.symm y))) :=
     hsurj.property_snd _
-  obtain ⟨z⟩ : Nonempty (Spec (.of (ULift.{u} ℤ))) := inferInstance
+  obtain ⟨z⟩ : Nonempty (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := inferInstance
   obtain ⟨w, -⟩ := hπ₀.surj z
   let W₀ := (BigFppfOver.toScheme B _ hZ).obj (hr.pullback (yonedaEquiv.symm y))
   have hW₀ : B.Contains W₀ := (hr.pullback (yonedaEquiv.symm y)).left.property
-  have hK : B.Contains (Spec (.of (W₀.residueField w))) := B.residueField_spec_contains hW₀ w
-  let u₀' : Spec (.of (W₀.residueField w)) ⟶ (BigFppfOver.toScheme B _ hZ).obj U :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of (W₀.residueField w))) := B.residueField_spec_contains hW₀ w
+  let u₀' : AlgebraicGeometry.Spec (.of (W₀.residueField w)) ⟶ (BigFppfOver.toScheme B _ hZ).obj U :=
     W₀.fromSpecResidueField w ≫ (BigFppfOver.toScheme B _ hZ).map (hr.fst' (yonedaEquiv.symm y))
   have hu₀' : ∀ i, u₀' ≫ yonedaEquiv f i = ProjectiveLine.pointOne (W₀.residueField w) 1 := by
     intro i
@@ -507,24 +509,24 @@ theorem not_isAlgebraicSpace_siteRestrict_projectiveLinePow :
     rw [fst'_comp_eq_snd_comp hr y i, ← Category.assoc,
       show W₀.fromSpecResidueField w ≫
           (BigFppfOver.toScheme B _ hZ).map (hr.snd (yonedaEquiv.symm y)) =
-        Spec.map (CommRingCat.ofHom ((Int.castRingHom (W₀.residueField w)).comp
-          ULift.ringEquiv.toRingHom)) from specULiftZIsTerminal.hom_ext _ _]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Int.castRingHom (W₀.residueField w)).comp
+          ULift.ringEquiv.toRingHom)) from AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _]
     change _ ≫ ProjectiveLine.pointOne _ 1 = _
     rw [ProjectiveLine.SpecMap_comp_pointOne, map_one]
-  obtain ⟨x₀⟩ : Nonempty (Spec (.of (W₀.residueField w))) := inferInstance
+  obtain ⟨x₀⟩ : Nonempty (AlgebraicGeometry.Spec (.of (W₀.residueField w))) := inferInstance
   obtain ⟨U₁, hU₁, hxU₁, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top (u₀' x₀))
-  let u₀ : Spec (.of (W₀.residueField w)) ⟶ U₁ := IsOpenImmersion.lift U₁.ι u₀' (by
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top (u₀' x₀))
+  let u₀ : AlgebraicGeometry.Spec (.of (W₀.residueField w)) ⟶ U₁ := AlgebraicGeometry.IsOpenImmersion.lift U₁.ι u₀' (by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι, Subsingleton.elim x x₀]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, Subsingleton.elim x x₀]
     exact hxU₁)
-  have hu₀ : u₀ ≫ U₁.ι = u₀' := IsOpenImmersion.lift_fac _ _ _
+  have hu₀ : u₀ ≫ U₁.ι = u₀' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   exact false_of_etale_of_point het hU₁ (W₀.residueField w) hK u₀
     (fun i ↦ by rw [← Category.assoc, hu₀, hu₀' i])
 
 /-- Every big fppf site contains `Spec ℤ`, its cutoff being uncountable. -/
-theorem _root_.AlgebraicGeometry.BigFppfSite.contains_spec_ulift_int (B : BigFppfSite.{u}) :
-    B.Contains (Spec (.of (ULift.{u} ℤ))) := by
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_spec_ulift_int (B : BigFppfSite.{u}) :
+    B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
   rw [BigFppfSite.Contains, Scheme.size_Spec]
   refine max_lt B.aleph0_lt_cutoff ?_
   have hℤ : Cardinal.mk (CommRingCat.of (ULift.{u} ℤ)) = Cardinal.aleph0 := by simp
@@ -548,15 +550,15 @@ surjective, flat, universally open or quasi-compact when every base change of it
 from a scheme is, in the sense of `CategoryTheory.MorphismProperty.presheaf`. -/
 @[stacks 078F]
 theorem exists_fpqc_sheaf_not_isAlgebraicSpace :
-    ∃ F : Scheme.{u}ᵒᵖ ⥤ Type u,
-      Presheaf.IsSheaf Scheme.fpqcTopology.{u} F ∧
+    ∃ F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u,
+      Presheaf.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} F ∧
       yoneda.relativelyRepresentable (diag F) ∧
-      (∃ (U : Scheme.{u}) (p : yoneda.obj U ⟶ F),
-        MorphismProperty.presheaf (C := Scheme.{u}) @Surjective p ∧
-        MorphismProperty.presheaf (C := Scheme.{u}) @Flat p ∧
-        MorphismProperty.presheaf (C := Scheme.{u}) @UniversallyOpen p ∧
-        MorphismProperty.presheaf (C := Scheme.{u}) @QuasiCompact p) ∧
-      ∀ B : BigFppfSite.{u}, ¬ IsAlgebraicSpace B (Spec (.of (ULift.{u} ℤ)))
+      (∃ (U : AlgebraicGeometry.Scheme.{u}) (p : yoneda.obj U ⟶ F),
+        MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Surjective p ∧
+        MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.Flat p ∧
+        MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.UniversallyOpen p ∧
+        MorphismProperty.presheaf (C := AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.QuasiCompact p) ∧
+      ∀ B : BigFppfSite.{u}, ¬ IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
         B.contains_spec_ulift_int (siteRestrict B B.contains_spec_ulift_int F) := by
   obtain ⟨U, -, p, hs, hf, ho, hq⟩ :=
     exists_surjective_flat_universallyOpen_quasiCompact_projectiveLinePow.{u}
@@ -567,3 +569,4 @@ theorem exists_fpqc_sheaf_not_isAlgebraicSpace :
 end AlgebraicGeometry.ProjectiveLinePow
 
 end
+end Stacks

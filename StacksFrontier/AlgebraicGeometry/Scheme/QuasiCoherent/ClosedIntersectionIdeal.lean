@@ -35,15 +35,17 @@ subscheme has the defining ideal as its sections
 sections into vanishing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A section killed by a morphism of modules comes from its kernel**, at the `Γ` spelling of
 sections. -/
@@ -78,7 +80,7 @@ theorem kernel_ι_sup_comp_eq_zero (Z Y : S.IdealSheafData) {T : S.Modules}
   intro U m
   have key : ∀ b : Γ(S, U.val), b ∈ (Z ⊔ Y).ideal U → g.app U.val b = 0 := by
     intro b hb
-    rw [ideal_sup] at hb
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_sup] at hb
     obtain ⟨c, hc, d, hd, hcd⟩ := Submodule.mem_sup.mp hb
     have h1 := app_eq_zero_of_kernel_ι_comp_eq_zero _ g hZ U.val c
       ((ambientToClosedSubscheme_app_eq_zero_iff_mem_ideal Z U c).2 hc)
@@ -144,18 +146,18 @@ theorem eq_zero_of_sup_eq_top (Z A B : S.IdealSheafData) (hAB : A ⊔ B = ⊤) {
   apply hom_eq_zero_of_app_affineOpens
   intro U x
   have h1 : (1 : Γ(S, U.val)) ∈ (A ⊔ B).ideal U := by
-    rw [hAB, ideal_top]
+    rw [hAB, AlgebraicGeometry.Scheme.IdealSheafData.ideal_top]
     exact Submodule.mem_top
-  rw [ideal_sup] at h1
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_sup] at h1
   obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp h1
   have hann : ∀ (C : S.IdealSheafData) (c : Γ(S, U.val)), c ∈ C.ideal U →
       ∀ y : Γ(kernel (ambientToClosedSubscheme Z), U.val),
         (kernel.ι (ambientToClosedSubscheme Z) ≫ ambientToClosedSubscheme C).app U.val (c •
             y) = 0 :=
     fun C c hc y => by
-      rw [Scheme.Modules.Hom.app_smul]
+      rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
       exact (Stacks.ClosedImmersion.pushforward_essImage_iff C.subschemeι _).mp
-        ((Scheme.Modules.pushforward C.subschemeι).obj_mem_essImage _) U.val c
+        ((AlgebraicGeometry.Scheme.Modules.pushforward C.subschemeι).obj_mem_essImage _) U.val c
         ((ambientToClosedSubscheme_app_eq_zero_iff_mem_ideal C U c).2 hc) _
   have hkill : ∀ (C : S.IdealSheafData) (c : Γ(S, U.val)), c ∈ C.ideal U →
       kernel.ι (kernel.ι (ambientToClosedSubscheme Z) ≫ ambientToClosedSubscheme C) ≫ g = 0 →
@@ -168,3 +170,4 @@ theorem eq_zero_of_sup_eq_top (Z A B : S.IdealSheafData) (hAB : A ⊔ B = ⊤) {
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

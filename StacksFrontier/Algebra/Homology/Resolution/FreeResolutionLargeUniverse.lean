@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Algebra.Homology.Resolution.Existence
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -139,3 +140,4 @@ theorem exists_free_resolution_largeUniverse
     buildResolution_isExact _, buildResolution_isFree _⟩
 
 end
+end Stacks

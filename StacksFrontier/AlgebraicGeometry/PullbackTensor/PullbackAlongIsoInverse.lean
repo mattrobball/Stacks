@@ -40,7 +40,7 @@ along `e` (`Stacks.AlgebraicGeometry.RelativeInvertibleTwist.restrictBack`). A h
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 open Stacks.AlgebraicGeometry.RelativeProjTwists
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

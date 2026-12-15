@@ -511,7 +511,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
   [HasWeakSheafify (Opens.grothendieckTopology ↥X) CommRingCat.{u}]
   {r : ℕ}
   (φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 omit [HasWeakSheafify (Opens.grothendieckTopology ↥X) CommRingCat.{u}] in
 /-- **The two spellings of the Koszul augmentation agree as instances.**

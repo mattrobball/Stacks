@@ -29,9 +29,10 @@ the projection formula.
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.InternalHomTransfer
 
@@ -147,3 +148,4 @@ end Transport
 end CategoryTheory.PullbackInternalHom
 
 end
+end Stacks

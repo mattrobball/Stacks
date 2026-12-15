@@ -62,7 +62,7 @@ universe u
 /-- A system of ring maps `φ_λ : R_λ → S_λ` over a directed index
 `Λ`.  The transition maps `r` and `s` form `DirectedSystem`s and the squares
 `φ_μ ∘ r_{λμ} = s_{λμ} ∘ φ_λ` commute. -/
-structure RingHomDirectedSystem (Λ : Type u) [Preorder Λ] where
+structure _root_.Stacks.RingHomDirectedSystem (Λ : Type u) [Preorder Λ] where
   /-- The base rings `R_λ`. -/
   R : Λ → Type u
   /-- The total rings `S_λ`. -/
@@ -82,30 +82,30 @@ structure RingHomDirectedSystem (Λ : Type u) [Preorder Λ] where
   /-- The squares commute: `φ_μ ∘ r_{λμ} = s_{λμ} ∘ φ_λ`. -/
   square : ∀ ⦃i j : Λ⦄ (h : i ≤ j), (φ j).comp (r h) = (s h).comp (φ i)
 
-attribute [instance] RingHomDirectedSystem.commRingR RingHomDirectedSystem.commRingS
+attribute [instance] Stacks.RingHomDirectedSystem.commRingR Stacks.RingHomDirectedSystem.commRingS
 
 namespace RingHomDirectedSystem
 
-variable {Λ : Type u} [Preorder Λ] (sys : RingHomDirectedSystem Λ)
+variable {Λ : Type u} [Preorder Λ] (sys : Stacks.RingHomDirectedSystem Λ)
 
 /-- The colimit `colim_λ R_λ`. -/
-abbrev colimR : Type u := Ring.DirectLimit sys.R (fun _ _ h => (sys.r h : sys.R _ → sys.R _))
+abbrev _root_.Stacks.RingHomDirectedSystem.colimR : Type u := Ring.DirectLimit sys.R (fun _ _ h => (sys.r h : sys.R _ → sys.R _))
 
 /-- The colimit `colim_λ S_λ`. -/
-abbrev colimS : Type u := Ring.DirectLimit sys.S (fun _ _ h => (sys.s h : sys.S _ → sys.S _))
+abbrev _root_.Stacks.RingHomDirectedSystem.colimS : Type u := Ring.DirectLimit sys.S (fun _ _ h => (sys.s h : sys.S _ → sys.S _))
 
 /-- The commutative ring structure on `colim_λ R_λ`. -/
-noncomputable instance : CommRing sys.colimR := by
-  unfold colimR
+noncomputable instance _root_.Stacks.RingHomDirectedSystem.instCommRingColimR : CommRing sys.colimR := by
+  unfold Stacks.RingHomDirectedSystem.colimR
   infer_instance
 
 /-- The commutative ring structure on `colim_λ S_λ`. -/
-noncomputable instance : CommRing sys.colimS := by
-  unfold colimS
+noncomputable instance _root_.Stacks.RingHomDirectedSystem.instCommRingColimS : CommRing sys.colimS := by
+  unfold Stacks.RingHomDirectedSystem.colimS
   infer_instance
 
 /-- The induced map `colim φ_λ : colim R_λ → colim S_λ`. -/
-noncomputable def colimφ : sys.colimR →+* sys.colimS :=
+noncomputable def _root_.Stacks.RingHomDirectedSystem.colimφ : sys.colimR →+* sys.colimS :=
   Ring.DirectLimit.lift _ _ _
     (fun i => (Ring.DirectLimit.of sys.S _ i).comp (sys.φ i))
     (by
@@ -116,7 +116,7 @@ noncomputable def colimφ : sys.colimR →+* sys.colimS :=
 
 /-- For `i ≤ j`, the base-change map
 `θ_{ij} : S_i ⊗_{R_i} R_j → S_j`, `s ⊗ a ↦ s_{ij}(s) · φ_j(a)`. -/
-noncomputable def baseChangeMap {i j : Λ} (h : i ≤ j) :
+noncomputable def _root_.Stacks.RingHomDirectedSystem.baseChangeMap {i j : Λ} (h : i ≤ j) :
     letI : Algebra (sys.R i) (sys.S i) := (sys.φ i).toAlgebra
     letI : Algebra (sys.R i) (sys.R j) := (sys.r h).toAlgebra
     @TensorProduct (sys.R i) _ (sys.S i) (sys.R j) _ _ _ _ →+* sys.S j :=
@@ -427,11 +427,11 @@ type over `R`.  Then there exist a directed set `(Λ, ≤)` and a system of ring
 4. for each `λ ≤ μ`, the base-change map `θ_{λμ} : S_λ ⊗_{R_λ} R_μ → S_μ` is
    surjective. -/
 @[stacks 00QZ]
-theorem exists_ringHomDirectedSystem_of_finiteType
+theorem _root_.Stacks.exists_ringHomDirectedSystem_of_finiteType
     (R S : Type u) [CommRing R] [CommRing S] (φ : R →+* S)
     (hft : φ.FiniteType) :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·)) (_ : Nonempty Λ)
-      (sys : RingHomDirectedSystem Λ),
+      (sys : Stacks.RingHomDirectedSystem Λ),
       -- (1) the colimit recovers `φ : R → S`
       (∃ (α : sys.colimR ≃+* R) (β : sys.colimS ≃+* S),
         (β : sys.colimS →+* S).comp sys.colimφ = φ.comp (α : sys.colimR →+* R)) ∧

@@ -62,6 +62,7 @@ presentation of the source and also applies without finiteness assumptions on th
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 open Stacks.RegularLocalRing.SpanFinrank
@@ -69,7 +70,7 @@ open Stacks.RegularLocalRing.SpanFinrank
 /-! ### Adic topology from a decreasing sequence of ideals -/
 
 section
-open IsLocalRing
+open _root_.IsLocalRing
 universe u v w
 
 namespace Ideal
@@ -208,8 +209,8 @@ end
 /-! ### Inverse limits of Artinian local algebras -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w
 
 
@@ -1133,3 +1134,4 @@ theorem kernel_projections_define_maximalIdeal_adicTopology
 end
 
 end Deformation
+end Stacks

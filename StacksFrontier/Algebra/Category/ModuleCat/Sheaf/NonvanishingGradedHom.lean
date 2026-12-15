@@ -82,7 +82,7 @@ public noncomputable section
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite DirectSum Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite DirectSum Limits
 
 universe u
 

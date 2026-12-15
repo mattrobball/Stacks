@@ -219,7 +219,7 @@ def alternatingKClass (X : Scheme.{u}) (P : CochainComplex X.Modules â„¤) (a : â
 /-- A sheaf of modules which is a zero object has class zero in `K_0(Vect(X))`: it is isomorphic
 to the zero module, which is finite locally free, so the defining relations identify the two
 classes, and the class of the zero module vanishes. -/
-theorem _root_.AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_isZero {M : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_isZero {M : X.Modules}
     (h : IsZero M) : AlgebraicGeometry.VectorBundleKZero.classOf X M = 0 :=
   (AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso h.isoZero.symm
     (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_zero X)).symm.trans

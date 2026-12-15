@@ -60,13 +60,15 @@ inverse images of the differentials `d a`, and both sides send these to `d (f^�
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageStructureMap)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 /-- A morphism out of the inverse image `p⁻¹Ω_{O₂/O₁}` of a module of differentials is
 determined by its values on the inverse-image sections of the differentials `d b` of local
@@ -104,7 +106,7 @@ attached to a commutative square of ringed spaces: the canonical map
 `Ω_{f⁻¹𝒪_X/f⁻¹h⁻¹𝒪_S} ⟶ Ω_{X'/S'}` of `f⁻¹𝒪_X`-modules. It is
 `Stacks.Sheaves.DifferentialsFunctorial.differentialMap`, read on the corepresenting modules of
 differentials through `moduleOfDifferentialsIsoSectionwise`. -/
-noncomputable def inverseImageRingsDifferentialMap {X' X S' S : RingedSpace.{u, u}}
+noncomputable def inverseImageRingsDifferentialMap {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     moduleOfDifferentials.{u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat f.hom.base).map (inverseImageStructureMap h)) ⟶
@@ -136,7 +138,7 @@ private theorem moduleOfDifferentialsIsoSectionwise_inv_d {Z : TopCat.{u}}
 
 /-- The structural map `f⁻¹𝒪_X ⟶ 𝒪_{X'}` sends the inverse-image section of a local section
 `b` of `𝒪_X` to `f^♯ b`. -/
-private theorem inverseImageStructureMap_app_inverseImageRingHom {X' X : RingedSpace.{u, u}}
+private theorem inverseImageStructureMap_app_inverseImageRingHom {X' X : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (U : (Opens X.carrier)ᵒᵖ) (b : X.presheaf.obj U) :
     ((inverseImageStructureMap f).hom.app ((opensMap f.hom.base).op.obj U)).hom
         (((inverseImageRingHom f.hom.base X.sheaf).hom.app U).hom b) =
@@ -145,7 +147,7 @@ private theorem inverseImageStructureMap_app_inverseImageRingHom {X' X : RingedS
 
 /-- The map of Tag 08RS for the square of rings sends the differential of the inverse-image
 section of a local section `b` of `𝒪_X` to `d (f^♯ b)`. -/
-private theorem inverseImageRingsDifferentialMap_d {X' X S' S : RingedSpace.{u, u}}
+private theorem inverseImageRingsDifferentialMap_d {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g)
     (U : (Opens X.carrier)ᵒᵖ) (b : X.presheaf.obj U) :
     ((inverseImageRingsDifferentialMap f h h' g hcomm).val.app
@@ -196,7 +198,7 @@ this is the identification `f⁻¹Ω_{X/S} ≅ Ω_{f⁻¹𝒪_X/f⁻¹h⁻¹𝒪
 carrying its scalars restricted along `f⁻¹𝒪_X ⟶ 𝒪_{X'}`, and it is constructed without
 reference to the canonical map `c_f = differentialMap`. -/
 @[stacks 08RU "the map f^{-1}Omega_{X/S} -> Omega_{X'/S'} from 08RR and 08RS"]
-noncomputable def inverseImageDifferentialMapOfFunctoriality {X' X S' S : RingedSpace.{u, u}}
+noncomputable def inverseImageDifferentialMapOfFunctoriality {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     inverseImageModule f.hom.base X.sheaf
       (moduleOfDifferentials (inverseImageStructureMap h)) ⟶
@@ -206,7 +208,7 @@ noncomputable def inverseImageDifferentialMapOfFunctoriality {X' X S' S : Ringed
 
 /-- The map built from Tags 08RR and 08RS sends the inverse image of the differential `d a` of
 a local section `a` of `𝒪_X` to `d (f^♯ a)`. -/
-theorem inverseImageDifferentialMapOfFunctoriality_d {X' X S' S : RingedSpace.{u, u}}
+theorem inverseImageDifferentialMapOfFunctoriality_d {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g)
     (U : (Opens X.carrier)ᵒᵖ) (a : X.presheaf.obj U) :
     ((inverseImageDifferentialMapOfFunctoriality f h h' g hcomm).val.app
@@ -237,7 +239,7 @@ the map `f⁻¹Ω_{X/S} ⟶ Ω_{X'/S'}` built from Tags 08RR and 08RS: the compo
 `inverseImageDifferentialMapOfFunctoriality`. The proof is by the universal property of
 `f⁻¹Ω_{X/S}`: both maps send the inverse image of `d a` to `d (f^♯ a)`. -/
 @[stacks 08RU "agreement of the 08RR/08RS map with c_f under f^*Omega = f^{-1}Omega ⊗ O_{X'}"]
-theorem inverseImageToPullback_comp_differentialMap {X' X S' S : RingedSpace.{u, u}}
+theorem inverseImageToPullback_comp_differentialMap {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     inverseImageToPullback f (moduleOfDifferentials (inverseImageStructureMap h)) ≫
         (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).map
@@ -269,3 +271,4 @@ theorem inverseImageToPullback_comp_differentialMap {X' X S' S : RingedSpace.{u,
   exact hc
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

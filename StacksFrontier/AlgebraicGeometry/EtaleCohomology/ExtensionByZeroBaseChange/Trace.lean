@@ -76,16 +76,18 @@ form in which extension by zero, the comparison map and its invertibility are st
 * [Stacks Project, Tag 04HN](https://stacks.math.columbia.edu/tag/04HN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-  (U : SmallEtale B X hX) [IsFinite (B.inclusion.map U.obj.hom)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
+  (U : SmallEtale B X hX) [AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom)]
 
 /-- **Stacks 03S7.** For a finite étale `U ⟶ X` the canonical comparison from extension by
 zero to the direct image of abelian étale sheaves is an isomorphism; this is that
@@ -236,3 +238,4 @@ public theorem moduleExtensionByZeroToPushforward_comp_moduleTrace :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,6 +49,7 @@ statements say which structure they are about; the two spellings are proposition
 * [Stacks Project, Tag 0479](https://stacks.math.columbia.edu/tag/0479)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -56,49 +57,50 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ring map adjoint to `X.fromSpecResidueField x ≫ f` is the canonical map from the base
 ring to the residue field of the image point, transported to the residue field of `x`. -/
-theorem Spec.preimage_fromSpecResidueField_comp {X : Scheme.{u}} {R : CommRingCat.{u}}
-    (f : X ⟶ Spec R) (x : X) :
+theorem Spec.preimage_fromSpecResidueField_comp {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) (x : X) :
     letI : (f x).asIdeal.IsPrime := (f x).isPrime
-    Spec.preimage (X.fromSpecResidueField x ≫ f) =
+    AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f) =
       CommRingCat.ofHom (algebraMap R (f x).asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso R (f x)).inv ≫ f.residueFieldMap x := by
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso R (f x)).inv ≫ f.residueFieldMap x := by
   let _ : (f x).asIdeal.IsPrime := (f x).isPrime
-  apply Spec.map_injective
-  simp only [Spec.map_preimage, Spec.map_comp, Category.assoc,
-    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  apply AlgebraicGeometry.Spec.map_injective
+  simp only [AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+    AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
 
 /-- Functoriality of the adjoint ring map in the first factor. -/
-theorem Spec.preimage_fromSpecResidueField_comp_comp {X Y : Scheme.{u}} {R : CommRingCat.{u}}
-    (e : X ⟶ Y) (g : Y ⟶ Spec R) (x : X) :
-    Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g) =
-      Spec.preimage (Y.fromSpecResidueField (e x) ≫ g) ≫ e.residueFieldMap x := by
-  apply Spec.map_injective
-  rw [Spec.map_preimage, Spec.map_comp, Spec.map_preimage]
-  simp only [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
+theorem Spec.preimage_fromSpecResidueField_comp_comp {X Y : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (e : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec R) (x : X) :
+    AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g) =
+      AlgebraicGeometry.Spec.preimage (Y.fromSpecResidueField (e x) ≫ g) ≫ e.residueFieldMap x := by
+  apply AlgebraicGeometry.Spec.map_injective
+  rw [AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage]
+  simp only [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc]
 
 /-- The adjoint ring map of an affine scheme over a field, at a point of its spectrum. -/
 theorem Spec.preimage_fromSpecResidueField_comp_specMap {K A : Type u} [Field K] [CommRing A]
-    [Algebra K A] (q : Spec (.of A)) :
+    [Algebra K A] (q : AlgebraicGeometry.Spec (.of A)) :
     letI : q.asIdeal.IsPrime := q.isPrime
-    Spec.preimage ((Spec (.of A)).fromSpecResidueField q ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K A))) =
+    AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField q ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))) =
       CommRingCat.ofHom (algebraMap K q.asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (.of A) q).inv := by
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) q).inv := by
   let _ : q.asIdeal.IsPrime := q.isPrime
-  apply Spec.map_injective
-  rw [Spec.map_preimage, Spec.map_comp,
+  apply AlgebraicGeometry.Spec.map_injective
+  rw [AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_comp,
     show (CommRingCat.ofHom (algebraMap K q.asIdeal.ResidueField) :
         CommRingCat.of K ⟶ CommRingCat.of q.asIdeal.ResidueField) =
       CommRingCat.ofHom (algebraMap K A) ≫
         CommRingCat.ofHom (algebraMap A q.asIdeal.ResidueField) from by
       rw [← CommRingCat.ofHom_comp]
       congr 1,
-    Spec.map_comp, ← Category.assoc,
-    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+    AlgebraicGeometry.Spec.map_comp, ← Category.assoc,
+    AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
 
 /-- Algebraicity over a base field transports along an isomorphism of commutative rings
 compatible with the maps from the base field. -/
@@ -112,32 +114,32 @@ theorem isAlgebraic_of_commRingCatIso {K : Type u} [Field K] {E F : CommRingCat.
 
 section OverBase
 
-variable {X Y : Scheme.{u}} {K : Type u} [Field K]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
 
 /-- The two spellings of the canonical algebra structure on a residue field over the base
 agree, so the corresponding algebraicity statements are equivalent. -/
-theorem isAlgebraic_residueField_iff (f : X ⟶ Spec (.of K)) (x : X) :
-    (letI := (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra;
+theorem isAlgebraic_residueField_iff (f : X ⟶ AlgebraicGeometry.Spec (.of K)) (x : X) :
+    (letI := (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra;
       Algebra.IsAlgebraic K (X.residueField x)) ↔
       (letI : (f x).asIdeal.IsPrime := (f x).isPrime;
         letI := (CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField) ≫
-          (Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫
+          (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫
             f.residueFieldMap x).hom.toAlgebra;
         Algebra.IsAlgebraic K (X.residueField x)) := by
   rw [Spec.preimage_fromSpecResidueField_comp f x]
 
 /-- Algebraicity of the residue field over the base is invariant under a morphism over the
 base whose induced map of residue fields is an isomorphism. -/
-theorem isAlgebraic_residueField_comp_iff (e : X ⟶ Y) (g : Y ⟶ Spec (.of K)) (x : X)
+theorem isAlgebraic_residueField_comp_iff (e : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (x : X)
     [IsIso (e.residueFieldMap x)] :
-    (letI := (Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g)).hom.toAlgebra;
+    (letI := (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g)).hom.toAlgebra;
       Algebra.IsAlgebraic K (X.residueField x)) ↔
-      (letI := (Spec.preimage (Y.fromSpecResidueField (e x) ≫ g)).hom.toAlgebra;
+      (letI := (AlgebraicGeometry.Spec.preimage (Y.fromSpecResidueField (e x) ≫ g)).hom.toAlgebra;
         Algebra.IsAlgebraic K (Y.residueField (e x))) := by
   let _ : Algebra K (Y.residueField (e x)) :=
-    (Spec.preimage (Y.fromSpecResidueField (e x) ≫ g)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (Y.fromSpecResidueField (e x) ≫ g)).hom.toAlgebra
   let _ : Algebra K (X.residueField x) :=
-    (Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ e ≫ g)).hom.toAlgebra
   have hcomp := Spec.preimage_fromSpecResidueField_comp_comp e g x
   refine ⟨fun h => ?_, fun h => ?_⟩
   · let _ : Algebra.IsAlgebraic K (X.residueField x) := h
@@ -151,55 +153,55 @@ end OverBase
 /-- For an affine scheme over a field, algebraicity of the residue field of a prime implies
 algebraicity of the scheme-theoretic residue field over the base. -/
 theorem isAlgebraic_residueField_specMap {K A : Type u} [Field K] [CommRing A] [Algebra K A]
-    (q : Spec (.of A))
+    (q : AlgebraicGeometry.Spec (.of A))
     (h : letI : q.asIdeal.IsPrime := q.isPrime
       Algebra.IsAlgebraic K q.asIdeal.ResidueField) :
-    letI := (Spec.preimage ((Spec (.of A)).fromSpecResidueField q ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K A)))).hom.toAlgebra
-    Algebra.IsAlgebraic K ((Spec (.of A)).residueField q) := by
+    letI := (AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField q ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A)))).hom.toAlgebra
+    Algebra.IsAlgebraic K ((AlgebraicGeometry.Spec (.of A)).residueField q) := by
   let _ : q.asIdeal.IsPrime := q.isPrime
-  let _ : Algebra K ((Spec (.of A)).residueField q) :=
-    (Spec.preimage ((Spec (.of A)).fromSpecResidueField q ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K A)))).hom.toAlgebra
+  let _ : Algebra K ((AlgebraicGeometry.Spec (.of A)).residueField q) :=
+    (AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField q ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A)))).hom.toAlgebra
   let _ : Algebra.IsAlgebraic K (CommRingCat.of q.asIdeal.ResidueField) := h
-  exact isAlgebraic_of_commRingCatIso (Scheme.Spec.residueFieldIso (.of A) q).symm
+  exact isAlgebraic_of_commRingCatIso (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) q).symm
     (Spec.preimage_fromSpecResidueField_comp_specMap q).symm
 
 /-- Over an algebraically closed field, a point whose residue field is algebraic over the base
 is the image of a section of the structure morphism. -/
 theorem exists_isSection_of_isAlgebraic_residueField
-    {X : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (f : X ⟶ Spec (.of K)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K)) (x : X)
     [Algebra K (X.residueField x)]
     (halg : CommRingCat.ofHom (algebraMap K (X.residueField x)) =
-      Spec.preimage (X.fromSpecResidueField x ≫ f))
+      AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f))
     [Algebra.IsAlgebraic K (X.residueField x)] :
-    ∃ q : Spec (.of K) ⟶ X, q ≫ f = 𝟙 _ ∧ ∀ s, q s = x := by
+    ∃ q : AlgebraicGeometry.Spec (.of K) ⟶ X, q ≫ f = 𝟙 _ ∧ ∀ s, q s = x := by
   have : Algebra.IsIntegral K (X.residueField x) := Algebra.IsAlgebraic.isIntegral
   have hbij : Function.Bijective
-      (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom := by
+      (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom := by
     rw [← halg]
     exact IsAlgClosed.algebraMap_bijective_of_isIntegral
   obtain ⟨φ, hφ, hiso⟩ : ∃ φ : CommRingCat.of K ⟶ X.residueField x,
-      Spec.map φ = X.fromSpecResidueField x ≫ f ∧ IsIso φ :=
-    ⟨_, Spec.map_preimage _, (ConcreteCategory.isIso_iff_bijective _).mpr hbij⟩
-  refine ⟨Spec.map (inv φ) ≫ X.fromSpecResidueField x, ?_, fun s => by simp⟩
-  rw [Category.assoc, ← hφ, ← Spec.map_comp, IsIso.hom_inv_id, Spec.map_id]
+      AlgebraicGeometry.Spec.map φ = X.fromSpecResidueField x ≫ f ∧ IsIso φ :=
+    ⟨_, AlgebraicGeometry.Spec.map_preimage _, (ConcreteCategory.isIso_iff_bijective _).mpr hbij⟩
+  refine ⟨AlgebraicGeometry.Spec.map (inv φ) ≫ X.fromSpecResidueField x, ?_, fun s => by simp⟩
+  rw [Category.assoc, ← hφ, ← AlgebraicGeometry.Spec.map_comp, IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id]
 
 /-- The form of `AlgebraicGeometry.exists_isSection_of_isAlgebraic_residueField` in which the
 algebra structure on the residue field is spelled out as the composite coming from the
 structure morphism. -/
 theorem exists_isSection_of_isAlgebraic_residueField'
-    {X : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (f : X ⟶ Spec (.of K)) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K)) (x : X)
     (hAlg : letI : (f x).asIdeal.IsPrime := (f x).isPrime
       letI := (CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField) ≫
-        (Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫
           f.residueFieldMap x).hom.toAlgebra
       Algebra.IsAlgebraic K (X.residueField x)) :
-    ∃ q : Spec (.of K) ⟶ X, q ≫ f = 𝟙 _ ∧ ∀ s, q s = x := by
+    ∃ q : AlgebraicGeometry.Spec (.of K) ⟶ X, q ≫ f = 𝟙 _ ∧ ∀ s, q s = x := by
   let _ : (f x).asIdeal.IsPrime := (f x).isPrime
   let _ : Algebra K (X.residueField x) :=
     (CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
   let _ : Algebra.IsAlgebraic K (X.residueField x) := hAlg
   exact exists_isSection_of_isAlgebraic_residueField f x
     (Spec.preimage_fromSpecResidueField_comp f x).symm
@@ -207,3 +209,4 @@ theorem exists_isSection_of_isAlgebraic_residueField'
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,9 +49,10 @@ visibly `2`-cells over `𝒞_Λ`, which is what
 * [Stacks Project, Tag 0DYY](https://stacks.math.columbia.edu/tag/0DYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -201,7 +202,7 @@ end Transport
 section Chart
 
 variable {X : Over (Spec (.of k))} {U : X.left.Opens} (P : Type u) [CommRing P] [Algebra k P]
-  (e : Over.mk (U.ι ≫ X.hom) ≅ specOver k P)
+  (e : Over.mk (U.ι ≫ X.hom) ≅ AlgebraicGeometry.specOver k P)
 
 /-- **Stacks 0DYX for an affine open presented as a spectrum.** The deformation category of an
 open `U` of `X` which is presented as `Spec P` over `Spec k` is equivalent, over `𝒞_Λ`, to the
@@ -278,3 +279,4 @@ end Chart
 end Deformation.Examples
 
 end
+end Stacks

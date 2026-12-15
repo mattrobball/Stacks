@@ -116,14 +116,16 @@ between the sheaf and the sheafification of its model is `Iso.refl`.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v u w
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section ExtPowRestrictScalars
 
@@ -137,7 +139,7 @@ of scalars of `N` along `β` to `N` itself.** It is semilinear and not linear be
 modules have different rings of scalars; the restricted action of `r` is by definition the action
 of `β r`, which is exactly the semilinearity condition. -/
 def restrictScalarsSemilinearId (X : Cᵒᵖ) :
-    ((restrictScalars β).obj N).obj X →ₛₗ[(β.app X).hom] N.obj X where
+    ((PresheafOfModules.restrictScalars β).obj N).obj X →ₛₗ[(β.app X).hom] N.obj X where
   toFun x := x
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -149,7 +151,7 @@ action of `s`. -/
 def restrictScalarsSemilinearIdInv
     (hγβ : ∀ (X : Cᵒᵖ) (s : ↥((O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X)),
       (β.app X).hom ((γ.app X).hom s) = s) (X : Cᵒᵖ) :
-    N.obj X →ₛₗ[(γ.app X).hom] ((restrictScalars β).obj N).obj X where
+    N.obj X →ₛₗ[(γ.app X).hom] ((PresheafOfModules.restrictScalars β).obj N).obj X where
   toFun x := x
   map_add' _ _ := rfl
   map_smul' s x := (congrArg (fun t ↦ t • x) (hγβ X s)).symm
@@ -167,8 +169,8 @@ def extPowRestrictScalarsEquiv
     (hγβ : ∀ (X : Cᵒᵖ) (s : ↥((O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X)),
       (β.app X).hom ((γ.app X).hom s) = s)
     (n : ℕ) (X : Cᵒᵖ) :
-    (extPow n ((restrictScalars β).obj N)).obj X ≃ₗ[↥((O₁ ⋙ forget₂ CommRingCat.{w}
-        RingCat.{w}).obj X)] ((restrictScalars β).obj (extPow n N)).obj X where
+    (extPow n ((PresheafOfModules.restrictScalars β).obj N)).obj X ≃ₗ[↥((O₁ ⋙ forget₂ CommRingCat.{w}
+        RingCat.{w}).obj X)] ((PresheafOfModules.restrictScalars β).obj (extPow n N)).obj X where
   toFun x := ExteriorAlgebra.powMapₛₗ n (β.app X).hom (restrictScalarsSemilinearId β N X) x
   map_add' x y :=
     map_add (ExteriorAlgebra.powMapₛₗ n (β.app X).hom (restrictScalarsSemilinearId β N X)) x y
@@ -194,7 +196,7 @@ def extPowRestrictScalarsEquiv
 the target presheaf of rings; this is the single base change that both sides of the naturality
 square of `extPowRestrictScalarsIso` reduce to. -/
 def restrictScalarsSemilinearRestrict {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    ((restrictScalars β).obj N).obj X →ₛₗ[((O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w}).map
+    ((PresheafOfModules.restrictScalars β).obj N).obj X →ₛₗ[((O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w}).map
         f).hom.comp (β.app X).hom] N.obj Y where
   toFun x := N.map f x
   map_add' := map_add (N.map f).hom
@@ -221,7 +223,7 @@ def extPowRestrictScalarsIso
     (hγβ : ∀ (X : Cᵒᵖ) (s : ↥((O₂ ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X)),
       (β.app X).hom ((γ.app X).hom s) = s)
     (n : ℕ) :
-    extPow n ((restrictScalars β).obj N) ≅ (restrictScalars β).obj (extPow n N) :=
+    extPow n ((PresheafOfModules.restrictScalars β).obj N) ≅ (PresheafOfModules.restrictScalars β).obj (extPow n N) :=
   PresheafOfModules.isoMk
     (fun X ↦ (extPowRestrictScalarsEquiv β γ N hβγ hγβ n X).toModuleIso) fun {X Y} f ↦ by
       refine ModuleCat.hom_ext (LinearMap.ext fun x ↦ Subtype.ext ?_)
@@ -233,7 +235,7 @@ def extPowRestrictScalarsIso
         dsimp at eq
         exact eq.symm
       exact (ExteriorAlgebra.mapₛₗ_eq_comp
-            (((restrictScalars β).obj N).restrictₛₗ f) (restrictScalarsSemilinearId β N Y)
+            (((PresheafOfModules.restrictScalars β).obj N).restrictₛₗ f) (restrictScalarsSemilinearId β N Y)
             (restrictScalarsSemilinearRestrict β N f) hnat (fun _ ↦ rfl) _).symm.trans
         (ExteriorAlgebra.mapₛₗ_eq_comp (restrictScalarsSemilinearId β N X) (N.restrictₛₗ f)
           (restrictScalarsSemilinearRestrict β N f) (fun _ ↦ rfl) (fun _ ↦ rfl) _)
@@ -272,7 +274,7 @@ sheafification of the sectionwise exterior power of any presheaf model of it, an
 the definition of the latter. -/
 def restrictedCrysFormsSheafIso (A : Thickening S) (i : ℕ) :
     restrictedCrysFormsSheaf S A i ≅
-      Scheme.Modules.exteriorPower (restrictedCrysDifferentialsSheaf S A) i :=
+      AlgebraicGeometry.Scheme.Modules.exteriorPower (restrictedCrysDifferentialsSheaf S A) i :=
   SheafOfModules.presheafModelExteriorPowerIso _ (restrictedCrysDifferentials S A)
     (SheafOfModules.algebras _ (restrictedCrysDifferentialsSheaf S A)) (Iso.refl _) i
 
@@ -286,7 +288,7 @@ instance restrictedCrysFormsSheaf_isQuasicoherent (A : Thickening S) (i : ℕ) :
     (restrictedCrysFormsSheaf S A i).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent A.thickening.target.scheme.ringCatSheaf).prop_of_iso
     (restrictedCrysFormsSheafIso S A i).symm
-    (Scheme.Modules.isQuasicoherent_exteriorPower (restrictedCrysDifferentialsSheaf S A) i)
+    (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower (restrictedCrysDifferentialsSheaf S A) i)
 
 /-! ### The restriction of the structure sheaf is an isomorphism -/
 
@@ -389,7 +391,7 @@ instance restrictedCrysDifferentialFormsSheaf_isQuasicoherent (A : Thickening S)
 every open of `T` has a cover on whose members the module is a cokernel of a map between free
 modules.  On the Zariski site of a scheme this is the same condition as Mathlib's. -/
 theorem restrictedCrysDifferentialFormsSheaf_isQuasicoherentOnSite (A : Thickening S) (i : ℕ) :
-    (restrictedCrysDifferentialFormsSheaf S A i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (restrictedCrysDifferentialFormsSheaf S A i)) :=
   SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent
     (restrictedCrysDifferentialFormsSheaf S A i)
 
@@ -421,10 +423,11 @@ its own right, for every `i` including `i = 0` and `i = 1`.
 The restriction is taken as a sheaf of modules, namely the sheaf associated with the restriction of
 the presheaf `Ω^i_{X/S}`. -/
 theorem crysDifferentialForms_isLocallyQuasiCoherent (A : Thickening S) (i : ℕ) :
-    (crysDifferentialFormsRestrictionSheaf S A i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (crysDifferentialFormsRestrictionSheaf S A i)) :=
   Thickening.isQuasicoherentOnSite_ofAmbient A _
     (restrictedCrysDifferentialFormsSheaf_isQuasicoherentOnSite S A i)
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

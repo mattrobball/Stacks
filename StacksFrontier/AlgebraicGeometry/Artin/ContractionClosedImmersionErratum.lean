@@ -53,17 +53,19 @@ not proper since its image is not closed.
 * [Stacks Project, Tag 0GHE](https://stacks.math.columbia.edu/tag/0GHE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Properness of `X' → S` is necessary -/
 
@@ -171,12 +173,12 @@ theorem compl_complPoints (O : S.Opens) :
   rw [range_pointsMap_openToTerminal, complPoints, Set.preimage_compl, compl_compl]
 
 /-- The identity of the completion of `O ⊆ S` along the empty set is a formal modification. -/
-theorem isFormalModification_id_completionSheaf_openSiteObject (hSN : IsLocallyNoetherian S)
+theorem isFormalModification_id_completionSheaf_openSiteObject (hSN : AlgebraicGeometry.IsLocallyNoetherian S)
     (O : S.Opens) :
     FormalSpace.IsFormalModification B S hS
       (𝟙 (Space.completionSheaf B S hS (yoneda.obj (openSiteObject B S hS O)) ∅)) := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS O)) :=
-    inferInstanceAs (IsLocallyNoetherian (O : Scheme.{u}))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS O)) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (O : AlgebraicGeometry.Scheme.{u}))
   have hN : Space.IsLocallyNoetherian B S hS (yoneda.obj (openSiteObject B S hS O)) :=
     Space.isLocallyNoetherian_yoneda B S hS _ inferInstance
   have h := FormalSpace.isFormalModification_completionSheafMap
@@ -190,14 +192,14 @@ theorem isFormalModification_id_completionSheaf_openSiteObject (hSN : IsLocallyN
 
 /-- The inclusion of an open subscheme `O ⊆ S` is locally of finite type. -/
 theorem locallyOfFiniteType_openSubHom (O : S.Opens) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (Space.openSubHom (baseSiteObject B S hS) O)) := by
   rw [Space.toScheme_map_openSubHom]
-  exact inferInstanceAs (LocallyOfFiniteType (O.ι : (O : Scheme.{u}) ⟶ S))
+  exact inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (O.ι : (O : AlgebraicGeometry.Scheme.{u}) ⟶ S))
 
 /-- The structure morphism `O → S` of an open subscheme is locally of finite type. -/
 theorem locallyOfFiniteType_terminal_from_openSiteObject (O : S.Opens) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (terminal.from (openSiteObject B S hS O))) := by
   have e : terminal.from (openSiteObject B S hS O) = Space.openSubHom (baseSiteObject B S hS) O ≫
       (((Over.mkIdTerminal (X := B.obj hS))).uniqueUpToIso terminalIsTerminal).hom :=
@@ -210,7 +212,7 @@ variable (B S hS) in
 /-- **The situation of the counterexample to Stacks 0GHE without properness.** Over a locally
 Noetherian scheme `S` with an open subscheme `O`: `X' = O`, `T' = ∅`, `W = X'_{/T'}` and
 `g = id`. -/
-noncomputable def openSituation (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+noncomputable def openSituation (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     ContractionSituation B S hS :=
   have hmod := isFormalModification_id_completionSheaf_openSiteObject (B := B) (hS := hS) hSN O
   have hred := FormalSpace.exists_isReduction_of_isFormalAlgebraicSpace B S hS _
@@ -245,7 +247,7 @@ private theorem terminal_from_yoneda_openSiteObject (O : S.Opens) :
 
 /-- Hypothesis (1) of Stacks 0GHE for the counterexample: the inverse image of `Z = S ∖ O` in
 `X' = O` is empty. -/
-theorem openSituation_preimage (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+theorem openSituation_preimage (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     Space.pointsMap B S hS (openSituation B S hS hSN O).X'
       (terminal.from (openSituation B S hS hSN O).X') ⁻¹' complPoints B S hS O =
       (openSituation B S hS hSN O).T' := by
@@ -267,7 +269,7 @@ theorem compl_empty_subset_preimage_compl_complPoints (O : S.Opens) :
   exact ⟨x, rfl⟩
 
 /-- The morphism `U' = O ⟶ S ∖ Z = O` of hypothesis (2) for the counterexample. -/
-noncomputable def openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+noncomputable def openSituationU (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     (openSituation B S hS hSN O).U'.toFunctor ⟶
       (Space.openSubspaceOfPoints B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
         (complPoints B S hS O)ᶜ).toFunctor :=
@@ -275,7 +277,7 @@ noncomputable def openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
     (compl_empty_subset_preimage_compl_complPoints O)
 
 /-- The morphism `openSituationU` from `U' = O` to `S ∖ Z = O` is an isomorphism. -/
-instance isIso_openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+instance isIso_openSituationU (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     IsIso (openSituationU (B := B) (hS := hS) hSN O) := by
   have hk := isOpenImmersion_openToTerminal (B := B) (hS := hS) O
   have hmono : Mono (openToTerminal (B := B) (hS := hS) O) :=
@@ -294,7 +296,7 @@ instance isIso_openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
 
 /-- Hypothesis (2) of Stacks 0GHE for the counterexample: `U' → S ∖ Z` is an isomorphism, so a
 closed immersion. -/
-theorem isClosedImmersion_openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+theorem isClosedImmersion_openSituationU (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     Space.IsClosedImmersion B S hS (openSituationU (B := B) (hS := hS) hSN O) :=
   Space.isClosedImmersion_of_isIso B S hS _
 
@@ -338,14 +340,14 @@ theorem isClosedImmersion_completionSheafRestrict_emptySiteObject
   exact (Space.presheaf_yoneda_map_iff B S hS inferInstance _).2 inferInstance
 
 /-- The morphism `W = X'_{/∅} ⟶ S_{/Z}` of hypothesis (3) for the counterexample. -/
-noncomputable def openSituationW (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+noncomputable def openSituationW (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     (openSituation B S hS hSN O).W ⟶
       Space.completionSheaf B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) (complPoints B S hS O) :=
   Space.completionSheafRestrict B S hS (openToTerminal O) ∅ _ (Set.empty_subset _)
 
 /-- Hypothesis (3) of Stacks 0GHE for the counterexample: `W → S_{/Z}` is a closed immersion,
 `W` being empty. -/
-theorem isClosedImmersion_openSituationW (hSN : IsLocallyNoetherian S) (O : S.Opens) :
+theorem isClosedImmersion_openSituationW (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens) :
     FormalSpace.IsClosedImmersion B S hS (openSituationW (B := B) (hS := hS) hSN O) := by
   have hcomp := Space.completionSheafRestrict_comp B S hS
     (yoneda.map (homOfIsEmpty (emptySiteObject B S hS) (openSiteObject B S hS O)))
@@ -363,7 +365,7 @@ theorem isClosedImmersion_openSituationW (hSN : IsLocallyNoetherian S) (O : S.Op
 
 /-- **The counterexample has no solution with `X → S` a closed immersion**, as soon as `O` is
 not closed: such a solution would make `X' = O → S` proper, so its image `O` closed. -/
-theorem not_exists_solution_openSituation (hSN : IsLocallyNoetherian S) (O : S.Opens)
+theorem not_exists_solution_openSituation (hSN : AlgebraicGeometry.IsLocallyNoetherian S) (O : S.Opens)
     (hO : ¬ IsClosed (O : Set S)) :
     ¬ ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : (openSituation B S hS hSN O).Solution X),
       Space.IsClosedImmersion B S hS (terminal.from X) := by
@@ -396,7 +398,7 @@ part 2 is `AlgebraicGeometry.Artin.ContractionSituation.not_exists_solution_open
 @[stacks 0GHE "erratum: as printed online the lemma is false without the hypothesis that \
 X' → S is proper (part 2, over any S with a closed subset that is not open, e.g. S = 𝔸¹_k, \
 Z = {0}, X' = 𝔾_m, T' = ∅); with that hypothesis, which the source's proof uses, it holds (part 1)"]
-theorem exists_solution_of_isClosedImmersion_and_not_forall (hSN : IsLocallyNoetherian S) :
+theorem exists_solution_of_isClosedImmersion_and_not_forall (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     (∀ (c : ContractionSituation B S hS), Space.IsProper B S hS (terminal.from c.X') →
       ∀ (Z : Set (Space.points B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)))), IsClosed Z →
       Space.pointsMap B S hS c.X' (terminal.from c.X') ⁻¹' Z = c.T' →
@@ -430,3 +432,4 @@ theorem exists_solution_of_isClosedImmersion_and_not_forall (hSN : IsLocallyNoet
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

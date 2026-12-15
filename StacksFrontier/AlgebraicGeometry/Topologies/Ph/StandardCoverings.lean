@@ -41,6 +41,7 @@ affine schemes over an affine base.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u v
@@ -129,3 +130,4 @@ theorem StandardPHCovering.pullback {ι : Type v} {T T' : Scheme.{u}}
     exact pullback.lift_snd _ _ _
 
 end AlgebraicGeometry
+end Stacks

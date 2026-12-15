@@ -103,7 +103,7 @@ private theorem one_mem_degree : (1 : R) ∈ A (0 * d) := by
   simpa using SetLike.one_mem_graded A
 
 /-- Homogeneous elements of degrees `m * d` and `n * d` multiply into degree `(m + n) * d`. -/
-theorem _root_.SetLike.mul_mem_graded_mul {S : Type*} {τ : Type*} [Mul S] [SetLike τ S]
+theorem _root_.Stacks.SetLike.mul_mem_graded_mul {S : Type*} {τ : Type*} [Mul S] [SetLike τ S]
     {B : ℕ → τ} [SetLike.GradedMul B] {d m n p : ℕ} (hp : m + n = p) {x y : S}
     (hx : x ∈ B (m * d)) (hy : y ∈ B (n * d)) : x * y ∈ B (p * d) := by
   subst hp

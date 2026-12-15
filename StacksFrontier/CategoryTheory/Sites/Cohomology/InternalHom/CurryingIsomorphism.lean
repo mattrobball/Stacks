@@ -94,9 +94,10 @@ differentials in one direction only.
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -775,3 +776,4 @@ def sheafHomTensorCurryIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

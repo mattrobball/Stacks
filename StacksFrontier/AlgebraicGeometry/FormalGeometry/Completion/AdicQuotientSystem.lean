@@ -46,7 +46,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -62,7 +62,7 @@ public theorem idealPowerMultiple_antitone {X : Scheme.{u}} (I : X.IdealSheafDat
 sheaves of modules on `X`. -/
 public def submoduleInclusion {X : Scheme.{u}} {F : X.Modules} {N M : F.Submodule} (h : N ≤ M) :
     (N.toSheafOfModules : X.Modules) ⟶ (M.toSheafOfModules : X.Modules) :=
-  SheafOfModules.Submodule.homOfLE h
+  Root.SheafOfModules.Submodule.homOfLE h
 
 /-- The inclusion `N ⟶ M` followed by the inclusion of `M` into the ambient sheaf is the
 inclusion of `N`. -/

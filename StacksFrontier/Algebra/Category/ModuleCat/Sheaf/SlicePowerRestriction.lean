@@ -140,7 +140,7 @@ variable {C : Type u} [Category.{v} C] (U : C) {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- Restriction of presheaves of modules to the slice site over `U`, with no change of
 scalars. -/
-noncomputable abbrev sliceRestrict :
+noncomputable abbrev _root_.Stacks.PresheafOfModules.sliceRestrict :
     PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat.{w} RingCat.{w}) ⥤
       PresheafOfModules.{w} ((Over.forget U).op ⋙ (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})) :=
   pushforward₀.{w} (Over.forget U) (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})
@@ -150,78 +150,78 @@ noncomputable abbrev sliceRestrict :
 /-- The identity map of underlying presheaves of abelian groups, from the restriction of the
 presheaf of sectionwise symmetric powers to the presheaf of sectionwise symmetric powers of the
 restriction. -/
-noncomputable def symPowOverAb :
-    ((sliceRestrict U (O := O)).obj (symPow n P)).presheaf ⟶
-      (symPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P)).presheaf where
-  app X := 𝟙 (((sliceRestrict U (O := O)).obj (symPow n P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowOverAb :
+    ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf ⟶
+      (Stacks.PresheafOfModules.symPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf where
+  app X := 𝟙 (((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- The inverse of `PresheafOfModules.symPowOverAb`, again the identity on sections. -/
-noncomputable def symPowOverAbInv :
-    (symPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P)).presheaf ⟶
-      ((sliceRestrict U (O := O)).obj (symPow n P)).presheaf where
-  app X := 𝟙 ((symPow (O := (Over.forget U).op ⋙ O) n
-    ((sliceRestrict U (O := O)).obj P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowOverAbInv :
+    (Stacks.PresheafOfModules.symPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf ⟶
+      ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf where
+  app X := 𝟙 ((Stacks.PresheafOfModules.symPow (O := (Over.forget U).op ⋙ O) n
+    ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- **The presheaf of sectionwise symmetric powers commutes with restriction to a slice site.**
 The comparison is the identity on sections. -/
-noncomputable def symPowOverIso :
-    (sliceRestrict U (O := O)).obj (symPow n P) ≅
-      symPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P) where
-  hom := homMk (symPowOverAb U n P) (fun _ _ _ => rfl)
-  inv := homMk (symPowOverAbInv U n P) (fun _ _ _ => rfl)
+noncomputable def _root_.Stacks.PresheafOfModules.symPowOverIso :
+    (Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.symPow n P) ≅
+      Stacks.PresheafOfModules.symPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P) where
+  hom := homMk (Stacks.PresheafOfModules.symPowOverAb U n P) (fun _ _ _ => rfl)
+  inv := homMk (Stacks.PresheafOfModules.symPowOverAbInv U n P) (fun _ _ _ => rfl)
   hom_inv_id := by ext X x; rfl
   inv_hom_id := by ext X x; rfl
 
 /-- The comparison of sectionwise symmetric powers is the identity on sections. -/
 @[simp]
-theorem symPowOverAb_app (X : (Over U)ᵒᵖ) : (symPowOverAb U n P).app X =
-    𝟙 (((sliceRestrict U (O := O)).obj (symPow n P)).presheaf.obj X) := rfl
+theorem _root_.Stacks.PresheafOfModules.symPowOverAb_app (X : (Over U)ᵒᵖ) : (Stacks.PresheafOfModules.symPowOverAb U n P).app X =
+    𝟙 (((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.symPow n P)).presheaf.obj X) := rfl
 
 /-- `PresheafOfModules.symPowOverIso` is the comparison `PresheafOfModules.symPowOverAb` of
 underlying presheaves of abelian groups, read as a morphism of presheaves of modules. -/
-theorem symPowOverIso_hom :
-    (symPowOverIso U n P).hom = homMk (symPowOverAb U n P) (fun _ _ _ => rfl) := rfl
+theorem _root_.Stacks.PresheafOfModules.symPowOverIso_hom :
+    (Stacks.PresheafOfModules.symPowOverIso U n P).hom = homMk (Stacks.PresheafOfModules.symPowOverAb U n P) (fun _ _ _ => rfl) := rfl
 
 /-! ### Exterior powers -/
 
 /-- The identity map of underlying presheaves of abelian groups, from the restriction of the
 presheaf of sectionwise exterior powers to the presheaf of sectionwise exterior powers of the
 restriction. -/
-noncomputable def extPowOverAb :
-    ((sliceRestrict U (O := O)).obj (extPow n P)).presheaf ⟶
-      (extPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P)).presheaf where
-  app X := 𝟙 (((sliceRestrict U (O := O)).obj (extPow n P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowOverAb :
+    ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf ⟶
+      (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf where
+  app X := 𝟙 (((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- The inverse of `PresheafOfModules.extPowOverAb`, again the identity on sections. -/
-noncomputable def extPowOverAbInv :
-    (extPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P)).presheaf ⟶
-      ((sliceRestrict U (O := O)).obj (extPow n P)).presheaf where
-  app X := 𝟙 ((extPow (O := (Over.forget U).op ⋙ O) n
-    ((sliceRestrict U (O := O)).obj P)).presheaf.obj X)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowOverAbInv :
+    (Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf ⟶
+      ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf where
+  app X := 𝟙 ((Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ O) n
+    ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P)).presheaf.obj X)
   naturality _ _ _ := by ext x; rfl
 
 /-- **The presheaf of sectionwise exterior powers commutes with restriction to a slice site.**
 The comparison is the identity on sections. -/
-noncomputable def extPowOverIso :
-    (sliceRestrict U (O := O)).obj (extPow n P) ≅
-      extPow (O := (Over.forget U).op ⋙ O) n ((sliceRestrict U (O := O)).obj P) where
-  hom := homMk (extPowOverAb U n P) (fun _ _ _ => rfl)
-  inv := homMk (extPowOverAbInv U n P) (fun _ _ _ => rfl)
+noncomputable def _root_.Stacks.PresheafOfModules.extPowOverIso :
+    (Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.extPow n P) ≅
+      Stacks.PresheafOfModules.extPow (O := (Over.forget U).op ⋙ O) n ((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj P) where
+  hom := homMk (Stacks.PresheafOfModules.extPowOverAb U n P) (fun _ _ _ => rfl)
+  inv := homMk (Stacks.PresheafOfModules.extPowOverAbInv U n P) (fun _ _ _ => rfl)
   hom_inv_id := by ext X x; rfl
   inv_hom_id := by ext X x; rfl
 
 /-- The comparison of sectionwise exterior powers is the identity on sections. -/
 @[simp]
-theorem extPowOverAb_app (X : (Over U)ᵒᵖ) : (extPowOverAb U n P).app X =
-    𝟙 (((sliceRestrict U (O := O)).obj (extPow n P)).presheaf.obj X) := rfl
+theorem _root_.Stacks.PresheafOfModules.extPowOverAb_app (X : (Over U)ᵒᵖ) : (Stacks.PresheafOfModules.extPowOverAb U n P).app X =
+    𝟙 (((Stacks.PresheafOfModules.sliceRestrict U (O := O)).obj (Stacks.PresheafOfModules.extPow n P)).presheaf.obj X) := rfl
 
 /-- `PresheafOfModules.extPowOverIso` is the comparison `PresheafOfModules.extPowOverAb` of
 underlying presheaves of abelian groups, read as a morphism of presheaves of modules. -/
-theorem extPowOverIso_hom :
-    (extPowOverIso U n P).hom = homMk (extPowOverAb U n P) (fun _ _ _ => rfl) := rfl
+theorem _root_.Stacks.PresheafOfModules.extPowOverIso_hom :
+    (Stacks.PresheafOfModules.extPowOverIso U n P).hom = homMk (Stacks.PresheafOfModules.extPowOverAb U n P) (fun _ _ _ => rfl) := rfl
 
 end SlicePresheaf
 
@@ -229,13 +229,13 @@ end PresheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open PresheafOfModules _root_.SheafOfModules
+open _root_.PresheafOfModules _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) (U : C)
+  (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : C)
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
@@ -243,56 +243,56 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- **The sheafified sectionwise symmetric power commutes with restriction to a slice site.** -/
 noncomputable def sectionwiseSymmetricPowerOverIso :
-    ((_root_.SheafOfModules.sectionwiseSymmetricAlgebra J (𝟙 Osharp.obj) M.val).piece
+    ((sectionwiseSymmetricAlgebra J (𝟙 Osharp.obj) M.val).piece
         (n : ℤ)).over U ≅
-      (_root_.SheafOfModules.sectionwiseSymmetricAlgebra (J.over U) (𝟙 (Osharp.over U).obj)
+      (sectionwiseSymmetricAlgebra (J.over U) (𝟙 (Osharp.over U).obj)
         ((M.over U).val)).piece (n : ℤ) :=
-  (sheafifyOverIso.{w} (toRingCat J Osharp) U (symPow n M.val)).symm ≪≫
-    (sheafification.{w} (𝟙 ((toRingCat J Osharp).over U).obj)).mapIso (symPowOverIso U n M.val)
+  (sheafifyOverIso.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U (PresheafOfModules.symPow n M.val)).symm ≪≫
+    (PresheafOfModules.sheafification.{w} (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)).mapIso (PresheafOfModules.symPowOverIso U n M.val)
 
 /-- **The sheafified sectionwise exterior power commutes with restriction to a slice site.** -/
 noncomputable def sectionwiseExteriorPowerOverIso :
-    ((_root_.SheafOfModules.sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) M.val).piece
+    ((sectionwiseExteriorAlgebra J (𝟙 Osharp.obj) M.val).piece
         (n : ℤ)).over U ≅
-      (_root_.SheafOfModules.sectionwiseExteriorAlgebra (J.over U) (𝟙 (Osharp.over U).obj)
+      (sectionwiseExteriorAlgebra (J.over U) (𝟙 (Osharp.over U).obj)
         ((M.over U).val)).piece (n : ℤ) :=
-  (sheafifyOverIso.{w} (toRingCat J Osharp) U (extPow n M.val)).symm ≪≫
-    (sheafification.{w} (𝟙 ((toRingCat J Osharp).over U).obj)).mapIso (extPowOverIso U n M.val)
+  (sheafifyOverIso.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U (PresheafOfModules.extPow n M.val)).symm ≪≫
+    (PresheafOfModules.sheafification.{w} (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj)).mapIso (PresheafOfModules.extPowOverIso U n M.val)
 
 section Symmetric
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat (J.over U) (Osharp.over U)))
+  (hA : GradedAlgebra.IsSymmetricAlgebra A gen)
+  (B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)))
   (gen' : M.over U ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B gen')
+  (hB : GradedAlgebra.IsSymmetricAlgebra B gen')
 
 /-- **Restriction to a slice site commutes with the symmetric power.** -/
 noncomputable def symmetricPowerOverIso : (A.piece (n : ℤ)).over U ≅ B.piece (n : ℤ) :=
-  (_root_.SheafOfModules.overFunctor (toRingCat J Osharp) U).mapIso
-      (_root_.SheafOfModules.symmetricPieceIso M A gen hA (n : ℤ)).symm ≪≫
+  (_root_.SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).mapIso
+      (symmetricPieceIso M A gen hA (n : ℤ)).symm ≪≫
     sectionwiseSymmetricPowerOverIso M U n ≪≫
-      _root_.SheafOfModules.symmetricPieceIso (J := J.over U) (Osharp := Osharp.over U)
+      symmetricPieceIso (J := J.over U) (Osharp := Osharp.over U)
         (M.over U) B gen' hB (n : ℤ)
 
 end Symmetric
 
 section Exterior
 
-variable (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (gen : M ⟶ A.piece 1)
-  (hA : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
-  (B : _root_.SheafOfModules.GradedAlgebra.{w, w} (toRingCat (J.over U) (Osharp.over U)))
+  (hA : GradedAlgebra.IsExteriorAlgebra A gen)
+  (B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)))
   (gen' : M.over U ⟶ B.piece 1)
-  (hB : _root_.SheafOfModules.GradedAlgebra.IsExteriorAlgebra B gen')
+  (hB : GradedAlgebra.IsExteriorAlgebra B gen')
 
 /-- **Restriction to a slice site commutes with the exterior power.** -/
 noncomputable def exteriorPowerOverIso : (A.piece (n : ℤ)).over U ≅ B.piece (n : ℤ) :=
-  (_root_.SheafOfModules.overFunctor (toRingCat J Osharp) U).mapIso
-      (_root_.SheafOfModules.exteriorPieceIso M A gen hA (n : ℤ)).symm ≪≫
+  (_root_.SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).mapIso
+      (exteriorPieceIso M A gen hA (n : ℤ)).symm ≪≫
     sectionwiseExteriorPowerOverIso M U n ≪≫
-      _root_.SheafOfModules.exteriorPieceIso (J := J.over U) (Osharp := Osharp.over U)
+      exteriorPieceIso (J := J.over U) (Osharp := Osharp.over U)
         (M.over U) B gen' hB (n : ℤ)
 
 end Exterior

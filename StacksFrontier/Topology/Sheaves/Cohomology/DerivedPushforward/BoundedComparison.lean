@@ -51,7 +51,7 @@ maps out of the degreewise direct image.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u w₁ w₂
 

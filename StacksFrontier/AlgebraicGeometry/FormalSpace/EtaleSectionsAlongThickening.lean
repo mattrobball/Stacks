@@ -63,15 +63,17 @@ the one the rest of the proof rewrites with.
 * [Stacks Project, Tag 0DEG](https://stacks.math.columbia.edu/tag/0DEG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves of `Type (u + 1)` between universe lifts is the lift of its
 preimage. -/
@@ -101,7 +103,7 @@ private theorem isEtale_preimage_of_isEtaleULift {T : BigFppfOver B S hS}
   have hLa := whiskerRight_preimage_liftFullyFaithful B S hS (e.hom ≫ pr)
   set a : A ⟶ yoneda.obj T := (liftFullyFaithful B S hS).preimage (e.hom ≫ pr) with ha_def
   have hchartU' : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (Functor.whiskerRight a uliftFunctor.{u + 1}) := by
     rw [hLa]
     exact Space.holdsOnEveryEtaleChartULift_precomp B S hS _ e.hom pr
@@ -191,3 +193,4 @@ theorem existsUnique_section_uliftYoneda_of_isThickening
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

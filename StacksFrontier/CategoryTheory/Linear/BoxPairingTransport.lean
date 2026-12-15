@@ -33,9 +33,11 @@ diagonal by the Künneth formula in degree zero.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TensorProduct
 
 namespace CategoryTheory.Linear
+open scoped _root_.CategoryTheory.Linear
 
 variable (k : Type*) [CommRing k] {𝒳 𝒢 𝒞 : Type*} [Category* 𝒳] [Category* 𝒢] [Category* 𝒞]
   [Preadditive 𝒳] [Preadditive 𝒢] [Preadditive 𝒞] [Linear k 𝒳] [Linear k 𝒢] [Linear k 𝒞]
@@ -119,3 +121,4 @@ theorem transport_comp {𝒞' : Type*} [Category* 𝒞'] [Preadditive 𝒞'] [Li
 end BoxPairing
 
 end CategoryTheory.Linear
+end Stacks

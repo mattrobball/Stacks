@@ -38,18 +38,20 @@ injective, and sheafification turns a locally injective map into a monomorphism
   monomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
-  TensorProduct Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
+  _root_.TensorProduct Stacks.Cohomology.SiteModules
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### The global functions of the slice -/
@@ -112,7 +114,7 @@ theorem toPresheafFiber_chartGlobalEval (U : Over d.U)
   rw [chartStalkPoint_map_toTop]
   rfl
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
 
 include hU in
 /-- **The stalk of `𝒪_X` at a geometric point lifted to `V` is flat over `Γ`.** -/
@@ -143,7 +145,7 @@ end Stalk
 
 /-! ### Local injectivity -/
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
 
 /-- The tensor product `𝒪_X(U) ⊗_Γ M` of the sections over a chart `U` over `V` with a module
 over the global functions `Γ` of the slice. -/
@@ -187,14 +189,14 @@ theorem chartSectionTensorVanishingSieve_mem
   let q := chartFiberLift B S hS f d U p
   let := εΦ.toAlgebra
   have hflat := chartStalk_flat_global B S hS f d p₀ hU
-  have hgerm : (φ.hom.lTensor _).comp (Point.germTensor Φ P ε εΦ hεΦ M' U q) =
-      (Point.germTensor Φ P ε εΦ hεΦ M U q).comp
+  have hgerm : (φ.hom.lTensor _).comp (CategoryTheory.GrothendieckTopology.Point.germTensor Φ P ε εΦ hεΦ M' U q) =
+      (CategoryTheory.GrothendieckTopology.Point.germTensor Φ P ε εΦ hεΦ M U q).comp
         (tensorCoefficient (O := chartSliceRing B S hS f d) φ (op U)) :=
     TensorProduct.ext' fun _ _ => rfl
-  have h0 : Point.germTensor Φ P ε εΦ hεΦ M' U q t = 0 :=
+  have h0 : CategoryTheory.GrothendieckTopology.Point.germTensor Φ P ε εΦ hεΦ M' U q t = 0 :=
     Module.Flat.lTensor_preserves_injective_linearMap φ.hom hφ <| by
       simpa only [LinearMap.comp_apply, ht, map_zero] using LinearMap.congr_fun hgerm t
-  obtain ⟨U', g, q', hq', hg⟩ := Point.exists_restrictTensor_eq_zero Φ P ε hε εΦ hεΦ M' q t h0
+  obtain ⟨U', g, q', hq', hg⟩ := CategoryTheory.GrothendieckTopology.Point.exists_restrictTensor_eq_zero Φ P ε hε εΦ hεΦ M' q t h0
   exact ⟨U', g, hg, q'.val, congrArg Subtype.val hq'⟩
 
 include hU in
@@ -228,3 +230,4 @@ theorem mono_chartSectionTensor_map {M' M : ModuleCat.{u + 1} (chartGlobalRing B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

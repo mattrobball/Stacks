@@ -28,13 +28,15 @@ in `k`. The *Kummer cover* `K_{n,F} = Spec F[X]_X ⟶ 𝐆_{m,k} = Spec k[x]_x` 
   `AlgebraicGeometry.TameMultiplicativeGroup.kummerMap_etale`: the Kummer map is finite étale.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (F : Type u) [Field F] [Algebra k F] (n : ℕ)
 
@@ -292,12 +294,13 @@ theorem kummerMap_etale [Algebra.IsSeparable k F] (hn : IsUnit (n : k)) (hn0 : 0
 @[sga "1 XIII 5.4" "special case"]
 def kummerCover [Algebra.IsSeparable k F] (hn : IsUnit (n : k)) (hn0 : 0 < n) :
     FiniteEtaleOver (Gm k) :=
-  MorphismProperty.Over.mk ⊤ (Spec.map (CommRingCat.ofHom (kummerMap k F n)))
-    ⟨by rw [IsFinite.SpecMap_iff]; exact kummerMap_finite k F n hn0,
-      by rw [HasRingHomProperty.Spec_iff (P := @Etale)]; exact kummerMap_etale k F n hn hn0⟩
+  MorphismProperty.Over.mk ⊤ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (kummerMap k F n)))
+    ⟨by rw [AlgebraicGeometry.IsFinite.SpecMap_iff]; exact kummerMap_finite k F n hn0,
+      by rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)]; exact kummerMap_etale k F n hn hn0⟩
 
 end Etale
 
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

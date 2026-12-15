@@ -56,10 +56,11 @@ schemes provides the required finite sum.
 * [Stacks Project, Tag 082V](https://stacks.math.columbia.edu/tag/082V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped AlgebraicGeometry TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u v u₁
 
@@ -1043,7 +1044,7 @@ private lemma module_isFiniteLocallyFreeOfRank_of_sheafRank_spec
   let N := (modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
   let e : tilde N ≅ M := asIso M.fromTildeΓ
   have hM := Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheafOfModules M r inferInstance
-  have hN : (tilde N).IsFiniteLocallyFreeOfRank r := by
+  have hN : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (tilde N) r) := by
     intro x
     obtain ⟨U, hx, ⟨eU⟩⟩ := hM x
     exact ⟨U, hx, ⟨((Scheme.Modules.restrictFunctor U.ι).mapIso e) ≪≫ eU⟩⟩
@@ -1785,3 +1786,4 @@ public theorem exists_open_injective_ideal_sum_with_section
 end AlgebraicGeometry
 
 end
+end Stacks

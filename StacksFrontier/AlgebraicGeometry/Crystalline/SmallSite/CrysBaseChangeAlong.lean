@@ -36,6 +36,7 @@ of [Stacks, Lemma 60.17.3, Tag 07JG].
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,8 +46,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -294,3 +295,5 @@ end Affine
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

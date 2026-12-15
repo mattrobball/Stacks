@@ -110,7 +110,7 @@ theorem chosenComponentSection_ne_zero (y : Y) : chosenComponentSection L y ≠ 
 private theorem isStalkBasis_chosenComponentSection (y : Y) :
     IsStalkBasis ((Scheme.Modules.pullback (integralComponentAt y).subschemeι).obj L)
       (genericPoint (integralComponentAt y).subscheme) (chosenComponentSection L y) :=
-  isStalkBasis_genericPoint_of_ne_zero _ _ (chosenComponentSection_ne_zero L y)
+  AlgebraicGeometry.isStalkBasis_genericPoint_of_ne_zero _ _ (chosenComponentSection_ne_zero L y)
 
 /-- The pullback of `L|_{W'}` along the restriction `W ⟶ W'` of `p` to the integral components
 of `x` and of `p x`. -/
@@ -177,7 +177,7 @@ theorem integralComponentCycleTransport_pulledBackComponentCycle (x y : X) (hyx 
 /-- On the integral component of a point the pulled back rule is the divisor of the pulled back
 section. -/
 theorem pulledBackComponentRule_integralComponentAt (x : X)
-    (hW : IsIntegral (integralComponentAt x).subscheme)
+    (hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme)
     (hk : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ sX) =
       ((k + 1 : ℤ) : EInt)) :
     pulledBackComponentRule C sX p k L (integralComponentAt x) hW hk =
@@ -235,13 +235,13 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pulledBackComponentCyc
       ((Scheme.Modules.pullback (integralComponentAt x).subschemeι).obj
         ((Scheme.Modules.pullback p).obj L)) :=
     isInvertible_presheaf_modulePullback ((Scheme.Modules.pullback p).obj L) _
-  set t := stalkLinearMap (integralComponentMapPullbackModule p L x)
+  set t := Root.AlgebraicGeometry.stalkLinearMap (integralComponentMapPullbackModule p L x)
     ((Scheme.Modules.pullback (integralComponentAt x).subschemeι).obj
       ((Scheme.Modules.pullback p).obj L)) e.hom
     (genericPoint (integralComponentAt x).subscheme) (integralComponentMapPullbackSection p L x)
     with htdef
   have ht : t ≠ 0 := fun h =>
-    hτ ((bijective_stalkLinearMap _ _ e.hom (genericPoint (integralComponentAt x).subscheme)).1
+    hτ ((AlgebraicGeometry.bijective_stalkLinearMap _ _ e.hom (genericPoint (integralComponentAt x).subscheme)).1
       (h.trans (map_zero _).symm))
   have hstep1 : (QuotientAddGroup.mk
         (firstChernComponentCycleRule C sX k ((Scheme.Modules.pullback p).obj L)
@@ -264,7 +264,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pulledBackComponentCyc
 /-- **The pulled back rule and the rule of `p^*L` agree in the Chow group of every integral
 component.** -/
 theorem rationallyEquivalent_firstChernComponentCycleRule_pulledBackComponentRule
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ sX) k
       (firstChernComponentCycleRule C sX k ((Scheme.Modules.pullback p).obj L) W hW hDim)
@@ -280,8 +280,8 @@ end Classes
 
 /-- At a point lying over the generic point, the pullback of a stalk element of the generic stalk
 has generic value the pulled back meromorphic section. -/
-theorem toGenericStalk_pullbackStalkAt_genericPoint {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (q : X ⟶ Y) [IsDominant q] (M : Y.Modules) (z : X)
+theorem toGenericStalk_pullbackStalkAt_genericPoint {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (q : X ⟶ Y) [IsDominant q] (M : Y.Modules) (z : X)
     (h : q.base z = genericPoint Y) (s : M.presheaf.stalk (genericPoint Y)) :
     toGenericStalk ((Scheme.Modules.pullback q).obj M) z (pullbackStalkAt q M z h s) =
       genericStalkPullback q M s := by
@@ -327,7 +327,7 @@ theorem properPushforward_pulledBackComponentCycle_of_eq (x : X)
     isInvertible_restrictComponent L (p.base x)
   let _ : Algebra (integralComponentAt (p.base x)).subscheme.functionField
       (integralComponentAt x).subscheme.functionField :=
-    (dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
   have hDimX := schemeDeltaDimension_integralComponentAt_of_eq C sX hx
   have hDimY := schemeDeltaDimension_integralComponentAt_of_eq C sY hy
   have h02ST := properPushforward_meromorphicDivisorCycleOfInvertible C

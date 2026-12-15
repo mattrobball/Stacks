@@ -37,6 +37,7 @@ the induced equivalence of presheaf categories.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w t
@@ -64,3 +65,4 @@ instance moduleValuedFunctor_enoughInjectives (C : Type u) [Category.{v} C]
   exact (Equivalence.enoughInjectives_iff E).mp inferInstance
 
 end AdequateFunctor
+end Stacks

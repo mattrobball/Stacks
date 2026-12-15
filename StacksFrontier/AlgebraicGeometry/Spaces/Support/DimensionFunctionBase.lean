@@ -30,13 +30,15 @@ available, since it is formed after relocalizing over `Spec ℤ`. Local Noetheri
 instance in the type of the field.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-separated, locally Noetherian, universally catenary algebraic space over a base
 scheme, together with a dimension function on its points: the standing base datum for the
@@ -45,11 +47,11 @@ structure BaseSpaceDimensionSituation where
   /-- The ambient big fppf site. -/
   site : BigFppfSite.{u}
   /-- The base scheme. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The base belongs to the chosen site. -/
   base_mem : site.Contains base
   /-- The terminal scheme belongs to the chosen site. -/
-  terminal_mem : site.Contains (⊤_ Scheme.{u})
+  terminal_mem : site.Contains (⊤_ AlgebraicGeometry.Scheme.{u})
   /-- The algebraic space over the base. -/
   space : (BigFppfOver site base base_mem)ᵒᵖ ⥤ Type u
   /-- The presheaf is an algebraic space. -/
@@ -58,15 +60,16 @@ structure BaseSpaceDimensionSituation where
   quasiSeparated : IsAbsolutelyQuasiSeparated site base base_mem terminal_mem space
   /-- The algebraic space is locally Noetherian. -/
   locallyNoetherian : HasEtaleLocalProperty site base base_mem space
-    (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
   /-- The algebraic space is universally catenary. -/
   universallyCatenary : IsUniversallyCatenary site base base_mem space
   /-- The chosen dimension function on the points of the algebraic space. -/
   delta :
     letI : TopologicalSpace (points site base base_mem space) :=
       pointTopology site base base_mem space
-    DimensionFunction (points site base base_mem space)
+    TopologicalSpace.DimensionFunction (points site base base_mem space)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

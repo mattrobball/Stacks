@@ -36,7 +36,8 @@ restated.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -271,3 +272,4 @@ theorem exists_diagram_addCommGrp_colimMap_not_injective :
     ShearCounterexample.colimMap_inclusion_not_injective⟩
 
 end CategoryTheory.Limits
+end Stacks

@@ -31,11 +31,13 @@ sheaf axiom for `G` (`TopCat.Sheaf.eq_of_locally_eq'`) on the same covers.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 /-- A *local map of sheaves* `F → G` on an open subset `U` of `X`: the presheaf-level
 natural-transformation data of a family of functions `F(V) → G(V)`, one for each open `V ≤ U`,
@@ -75,7 +77,7 @@ private lemma eq_of_eq_inf {ι : Type*} {X : TopCat.{u}} {U : ι → Opens X}
     (h : ∀ i, G.obj.map (Opens.infLELeft V (U i)).op t =
       G.obj.map (Opens.infLELeft V (U i)).op t') :
     t = t' :=
-  Sheaf.eq_of_locally_eq' G (fun i => V ⊓ U i) V (fun i => Opens.infLELeft V (U i))
+  _root_.TopCat.Sheaf.eq_of_locally_eq' G (fun i => V ⊓ U i) V (fun i => Opens.infLELeft V (U i))
     (cover_of_iSup_eq_top hU V) _ _ h
 
 /-- The images of a section `s : F(V)` under the local maps `φ i` form a compatible family for `G`
@@ -87,7 +89,7 @@ private lemma local_sections_compatible {ι : Type*} {X : TopCat.{u}}
     (hφ : ∀ i j (V : Opens X) (hVi : V ≤ U i) (hVj : V ≤ U j),
       (φ i).app V hVi = (φ j).app V hVj)
     (V : Opens X) (s : F.obj.obj (op V)) :
-    Presheaf.IsCompatible G.obj (fun i => V ⊓ U i)
+    _root_.TopCat.Presheaf.IsCompatible G.obj (fun i => V ⊓ U i)
       (fun i => (φ i).app (V ⊓ U i) inf_le_right (F.obj.map (Opens.infLELeft V (U i)).op s)) := by
   intro i j
   dsimp only
@@ -109,7 +111,7 @@ private lemma glue_local_sections {ι : Type*} {X : TopCat.{u}}
     (V : Opens X) (s : F.obj.obj (op V)) :
     ∃! t : G.obj.obj (op V), ∀ i, G.obj.map (Opens.infLELeft V (U i)).op t =
       (φ i).app (V ⊓ U i) inf_le_right (F.obj.map (Opens.infLELeft V (U i)).op s) :=
-  Sheaf.existsUnique_gluing' G (fun i => V ⊓ U i) V
+  _root_.TopCat.Sheaf.existsUnique_gluing' G (fun i => V ⊓ U i) V
     (fun i => Opens.infLELeft V (U i))
     (cover_of_iSup_eq_top hU V)
     _ (local_sections_compatible hφ V s)
@@ -214,3 +216,4 @@ theorem existsUnique_hom_of_localHom {ι : Type*} {X : TopCat.{u}}
     fun ψ' hψ' => glued_morphism_unique hU ψ' _ hψ' hrestr⟩
 
 end TopCat.Sheaf
+end Stacks

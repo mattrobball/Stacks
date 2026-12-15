@@ -53,14 +53,16 @@ constructions to `F` seen as a functor out of (I).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U : BigFppfOver B S hS}
 
 variable (U) in
 /-- On the structure sheaf, the objectwise counit `𝒪(T) ⊗_A Γ(U, 𝒪_U) ⟶ 𝒪(T)` is the
@@ -138,6 +140,7 @@ end Functor
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -148,7 +151,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 
 section Inverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The tensorator of the inverse comparison** `QCoh(𝒪_𝒳)` (I) `⥤` (II) is the inverse of
@@ -191,7 +194,7 @@ section Localized
 
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : IsAffineHom B S hS g)
   {R : Type u} [CommRing R] (F : quasicoherentModules B S hS 𝒳 ⥤ ModuleCat.{u} R) [hF : F.Braided]
@@ -680,7 +683,7 @@ theorem isMonoidal_localizedPullbackTensorComparison_comp :
       ((quasicoherentModulesComparison B S hS 𝒳).inverse ⋙ F) := hFs
   have : IsIso (localizedPullbackTensorComparison g hg F hU) :=
     isIso_pullbackTensorComparison g hg ((quasicoherentModulesComparison B S hS 𝒳).inverse ⋙ F) hU
-  refine NatTrans.isMonoidal_of_tensor _ fun X Y => ?_
+  refine CategoryTheory.NatTrans.isMonoidal_of_tensor _ fun X Y => ?_
   let ext := ModuleCat.extendScalars (comparisonTensorRingHom g hg F hF)
   let τ := localizedPullbackTensorComparison g hg F hU ≫
     Functor.whiskerRight (pointPullbackChartIso g hU).inv ext
@@ -719,10 +722,10 @@ section Point
 
 variable {y : 𝒳.val.val.obj}
   (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅
-    Spec (CommRingCat.of (comparisonTensorAlgebra g hg F hF)))
+    AlgebraicGeometry.Spec (CommRingCat.of (comparisonTensorAlgebra g hg F hF)))
   (ψ : y ⟶ g.hom.hom.toFunctor.obj (siteTop.{u, w} U))
   (hψ : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ) ≫ (chartPointIso g hU).hom =
-    ey.hom ≫ Spec.map (CommRingCat.ofHom (comparisonTensorRingHom g hg F hF)))
+    ey.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (comparisonTensorRingHom g hg F hF)))
 
 /-- **`θ : F(-) ⊗_R C ≅ y^*`** of Stacks 0GRQ for `F` braided monoidal for the strict structure
 (II): `AlgebraicGeometry.Stack.AlgebraicStacks.pointPullbackTensorIso` of `F` seen as a functor
@@ -759,3 +762,4 @@ end Point
 end Localized
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

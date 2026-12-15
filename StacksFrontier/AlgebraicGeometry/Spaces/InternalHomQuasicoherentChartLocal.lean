@@ -77,15 +77,17 @@ first spelling, and at the pinned module universe `u` instance search does not f
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The universe lift of the sections of an `𝒪_F`-module to `u + 1`, the universe in which the
@@ -130,8 +132,8 @@ It is the finite analogue of the presentation transport inside
 written in the same `@`-applied style for the same reason. -/
 theorem hasFiniteGlobalPresentation_chartSmallEtaleRestriction'
     (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{m} (structureRingSheaf B S hS X))
-    (U : SmallEtale B S hS X.obj) (h : (M.over U).HasFiniteGlobalPresentation) :
-    (chartSmallEtaleRestriction' B S hS X M U).HasFiniteGlobalPresentation :=
+    (U : SmallEtale B S hS X.obj) (h : (SheafOfModules.HasFiniteGlobalPresentation (M.over U))) :
+    (SheafOfModules.HasFiniteGlobalPresentation (chartSmallEtaleRestriction' B S hS X M U)) :=
   @Stacks.SheafOfModules.hasFiniteGlobalPresentation_reindex' _ _ _ _ _ _
     (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (isContinuous_chartLocalization_chartSpace B S hS X U)
@@ -155,18 +157,18 @@ That case lives at the module universe `max (u + 1) u` of the internal Hom, so i
 about the universe lifts of the two restrictions; the lift is undone by
 `AlgebraicGeometry.Space.smallEtaleInternalHomUliftIso`. -/
 theorem isQuasicoherentOnSite_smallEtaleInternalHom_over_of_hasFiniteGlobalPresentation
-    (M N : Modules.{u, u} B S hS F hF) (hN : N.IsQuasicoherentOnSite)
+    (M N : Modules.{u, u} B S hS F hF) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hMV : (M.over V).HasFiniteGlobalPresentation) :
-    ((smallEtaleInternalHom B S hS F hF M N).over V).IsQuasicoherentOnSite := by
-  have hpres : (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ M V).HasFiniteGlobalPresentation :=
+    (hMV : (SheafOfModules.HasFiniteGlobalPresentation (M.over V))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleInternalHom B S hS F hF M N).over V)) := by
+  have hpres : (SheafOfModules.HasFiniteGlobalPresentation (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ M V)) :=
     hasFiniteGlobalPresentation_chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ M V hMV
-  have hNc : (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ N V).IsQuasicoherentOnSite :=
+  have hNc : (SheafOfModules.IsQuasicoherentOnSite (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ N V)) :=
     isQuasicoherentOnSite_chartSmallEtaleRestriction B S hS ⟨F, hF⟩ N hN V
   obtain ⟨p, q, P, Q, ιP, ιQ, hP, hQ, a, b, hab, hb⟩ := hpres
   refine isQuasicoherentOnSite_over_of_chartSmallEtaleRestriction' B S hS ⟨F, hF⟩
     (smallEtaleInternalHom B S hS F hF M N) V ?_
-  refine (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
+  refine (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (chartSpace B S hS ⟨F, hF⟩ V).obj (chartSpace B S hS ⟨F, hF⟩ V).property).O))).prop_of_iso
     ((smallEtaleInternalHomUliftIso.{u, u} B S hS (chartSpace B S hS ⟨F, hF⟩ V).obj
@@ -176,7 +178,7 @@ theorem isQuasicoherentOnSite_smallEtaleInternalHom_over_of_hasFiniteGlobalPrese
   exact isQuasicoherentOnSite_smallEtaleInternalHom_of_presentation'.{u, u}
     ιP hP.some ιQ hQ.some
     hab hb.some
-    (_root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{u + 1, u, u, u, u + 1}
+    (SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'.{u + 1, u, u, u, u + 1}
       hNc)
 
 section InternalHom
@@ -204,9 +206,9 @@ presentation already implies it. -/
 @[stacks 03M1 "(6) internal hom out of a module of finite presentation",
   sga "3 III 0.6" "more general"]
 theorem isQuasicoherentOnSite_smallEtaleInternalHom (M N : Modules.{u, u} B S hS F hF)
-    (hN : N.IsQuasicoherentOnSite)
-    (hMfp : M.IsFinitePresentationOnSite) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite := by
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
+    (hMfp : (SheafOfModules.IsFinitePresentationOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (smallEtaleInternalHom B S hS F hF M N)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_locally_over _ fun U => ?_
   obtain ⟨I, V, f, hcov, hpres⟩ := hMfp.locally_hasFiniteGlobalPresentation U
   exact ⟨I, V, f, hcov, fun i =>
@@ -218,3 +220,4 @@ end InternalHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

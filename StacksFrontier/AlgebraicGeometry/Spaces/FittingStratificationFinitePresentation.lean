@@ -111,15 +111,17 @@ absence of the implication to *that* predicate, which is a different gap.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
 
 /-! ### An affine test object misses some member of the chain -/
@@ -136,16 +138,16 @@ exactly the condition which clause (2) of Stacks 0CZ9,
 `AlgebraicGeometry.Space.existsUnique_lift_openComplement_iff_forall_exists_fin_span`, equates
 with factoring through `X ∖ Z_N`. -/
 theorem exists_range_le_openComplement_fittingClosedSubspace_of_isAffine
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (a : yoneda.obj T ⟶ X.obj) :
     ∃ N : ℕ, Subfunctor.range a ≤ openComplement B S hS (Z N).val := by
   let T' : AlgebraicSpaces B S hS := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
   let f : T' ⟶ X := ObjectProperty.homMk a
   let U : SmallEtale B S hS T'.obj := idChart B S hS T
-  have hU : IsAffine ((SmallEtale.toOver B S hS T'.obj ⋙ BigFppfOver.toScheme B S hS).obj U) := hT
+  have hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS T'.obj ⋙ BigFppfOver.toScheme B S hS).obj U) := hT
   have := module_finite_sections_of_isFiniteTypeOnSite ((modulePullback B S hS f).obj G)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f G hGqc)
     (isFiniteTypeOnSite_modulePullback B S hS f G hGft) U hU
@@ -205,7 +207,7 @@ of `AlgebraicGeometry.Space.exists_range_le_openComplement_fittingClosedSubspace
 
 Quasi-compactness of `X_r ⟶ X` alone would not suffice: the coproduct is infinite. -/
 theorem isFinitePresentation_fittingRankStratificationHom
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) :
     IsFinitePresentation B S hS (fittingRankStratificationHom B S hS X Z).hom := by
@@ -260,7 +262,7 @@ registered on `AlgebraicGeometry.Space.exists_fittingRankStratification_flat_spe
 `StacksFrontier/AlgebraicGeometry/Spaces/FittingStratumAssembly.lean`, which adds it to the
 statement below. -/
 theorem exists_fittingRankStratification_spec
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G) :
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
       (Antitone fun r ↦ (Z r).val) ∧
@@ -291,3 +293,4 @@ theorem exists_fittingRankStratification_spec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

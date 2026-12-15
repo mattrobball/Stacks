@@ -27,14 +27,16 @@ compatibly with the maps `φₙ`.
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -54,7 +56,7 @@ theorem exists_flat_algebraization_of_isExistenceNeighbourhood
       D.toInverseSystemExistenceSituation.containsLimitBase
       D.toInverseSystemExistenceSituation.X.left.obj
       D.toInverseSystemExistenceSituation.X.left.property,
-        F.IsFinitePresentationOnSite ∧
+        (SheafOfModules.IsFinitePresentationOnSite F) ∧
           IsFlatOver D.toInverseSystemExistenceSituation.B
             (limitBase D.toInverseSystemExistenceSituation.system)
             D.toInverseSystemExistenceSituation.containsLimitBase
@@ -150,3 +152,4 @@ end InverseSystemExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

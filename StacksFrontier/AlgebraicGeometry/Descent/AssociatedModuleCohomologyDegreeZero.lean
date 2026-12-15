@@ -114,15 +114,17 @@ is an equivalence of sites, so the higher direct images vanish by
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on each of the five big sites over `S` have a left exact sheafification:
 `AlgebraicGeometry.BigFppfOver.hasSheafify_baseOverTopology`, under its older name.
@@ -225,3 +227,4 @@ public noncomputable def hZeroBaseAssociatedModuleAddEquiv (τ : SiteKind) (F : 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

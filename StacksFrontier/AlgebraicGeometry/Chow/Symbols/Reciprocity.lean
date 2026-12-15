@@ -66,7 +66,9 @@ vanishes.
 
 noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -1238,3 +1240,4 @@ theorem sum_ord_localTameSymbol_eq_zero
     (globalSymbolOrder_eq_zero_on_ring_elements hdim hquot) f g
 
 end AlgebraicGeometry
+end Stacks

@@ -16,11 +16,12 @@ For a glueing datum `D`, the projection `φ : T → H` of the glued ring induces
 * `Rig.SquareZeroLift.GlueDatum.mem_map_of_prH_mem`: injectivity of `T ⧸ Iⁿ T → H ⧸ Iⁿ H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -30,7 +31,7 @@ variable {S : Type u} [CommRing S] [Algebra R S]
 variable {H : Type u} [CommRing H] [Algebra R H]
 variable {e : (H ⧸ N.map (algebraMap R H)) ≃ₐ[R] Sh f S}
 variable (D : GlueDatum N f S H e)
-open _root_.IPowerTorsion (unitMap)
+open _root_.Stacks.IPowerTorsion (unitMap)
 
 variable [IsNoetherianRing S] (hNS : N.map (algebraMap R S) = ⊥)
 variable (hflat : ∀ i, Module.Flat R (Localization.Away (algebraMap R H (f i))))
@@ -283,3 +284,4 @@ theorem mem_map_of_prH_mem (n : ℕ) (t : D.TT)
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

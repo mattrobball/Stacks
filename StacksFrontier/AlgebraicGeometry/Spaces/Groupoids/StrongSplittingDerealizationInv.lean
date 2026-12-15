@@ -30,7 +30,7 @@ its points.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Space
+open _root_.Stacks.AlgebraicGeometry.Space
 
 noncomputable section
 
@@ -40,8 +40,8 @@ namespace Deformation
 
 /-- Composites of equal pairs of arrows of an evaluated groupoid agree.  The composability
 witness appears in the type of a composite, so this congruence replaces a rewrite. -/
-theorem GroupoidInFunctors.compose_eq_of_arrows_eq {J : Type u} [Category.{v} J]
-    (K : GroupoidInFunctors J) (J' : J) {a a' b b' : K.arrows.obj J'}
+theorem _root_.Stacks.Deformation.GroupoidInFunctors.compose_eq_of_arrows_eq {J : Type u} [Category.{v} J]
+    (K : Stacks.Deformation.GroupoidInFunctors J) (J' : J) {a a' b b' : K.arrows.obj J'}
     (h : K.source.app J' a = K.target.app J' b)
     (h' : K.source.app J' a' = K.target.app J' b')
     (ha : a = a') (hb : b = b') :
@@ -52,10 +52,10 @@ theorem GroupoidInFunctors.compose_eq_of_arrows_eq {J : Type u} [Category.{v} J]
 
 /-- **The inverse of an arrow of an evaluated groupoid composed before the arrow is the identity
 at its source.** -/
-theorem compose_inverseArrow_self {J : Type u} [Category.{v} J] (K : GroupoidInFunctors J)
+theorem _root_.Stacks.Deformation.compose_inverseArrow_self {J : Type u} [Category.{v} J] (K : Stacks.Deformation.GroupoidInFunctors J)
     (J' : J) (a : K.arrows.obj J')
-    (w : K.source.app J' (inverseArrow K J' a) = K.target.app J' a) :
-    K.compose J' (inverseArrow K J' a) a w = K.identity J' (K.source.app J' a) := by
+    (w : K.source.app J' (Stacks.Deformation.inverseArrow K J' a) = K.target.app J' a) :
+    K.compose J' (Stacks.Deformation.inverseArrow K J' a) a w = K.identity J' (K.source.app J' a) := by
   let := K.evaluationGroupoid J'
   have hq : (K.evaluationArrowEquiv J' (K.source.app J' a) (K.target.app J' a)
       ((K.evaluationArrowEquiv J' (K.source.app J' a) (K.target.app J' a)).symm
@@ -64,11 +64,11 @@ theorem compose_inverseArrow_self {J : Type u} [Category.{v} J] (K : GroupoidInF
       ((K.evaluationArrowEquiv J' (K.source.app J' a) (K.target.app J' a)).apply_symm_apply _)
   have hi : (K.evaluationArrowEquiv J' (K.target.app J' a) (K.source.app J' a)
       (Groupoid.inv ((K.evaluationArrowEquiv J' (K.source.app J' a)
-        (K.target.app J' a)).symm ⟨a, rfl, rfl⟩))).val = inverseArrow K J' a :=
-    ((inverseArrow_val K J'
+        (K.target.app J' a)).symm ⟨a, rfl, rfl⟩))).val = Stacks.Deformation.inverseArrow K J' a :=
+    ((Stacks.Deformation.inverseArrow_val K J'
       ((K.evaluationArrowEquiv J' (K.source.app J' a) (K.target.app J' a)).symm
-        ⟨a, rfl, rfl⟩)).symm.trans (congrArg (inverseArrow K J') hq)).symm
-  refine Eq.trans (GroupoidInFunctors.compose_eq_of_arrows_eq K J' w
+        ⟨a, rfl, rfl⟩)).symm.trans (congrArg (Stacks.Deformation.inverseArrow K J') hq)).symm
+  refine Eq.trans (Stacks.Deformation.GroupoidInFunctors.compose_eq_of_arrows_eq K J' w
     ((K.evaluationArrowEquiv J' (K.target.app J' a) (K.source.app J' a)
       (Groupoid.inv ((K.evaluationArrowEquiv J' (K.source.app J' a)
         (K.target.app J' a)).symm ⟨a, rfl, rfl⟩))).property.1.trans
@@ -88,8 +88,8 @@ end Deformation
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- **An open finite subgroupoid contains the inverse of each of its arrows.**
 
@@ -98,12 +98,12 @@ the given arrow; that inverse is an arrow of the ambient groupoid which composes
 one to the ambient identity arrow, because composition in the subgroupoid is the restriction of
 the ambient composition and the identity of the subgroupoid is idempotent, and left inverses in
 the ambient groupoid are unique. -/
-theorem exists_eq_groupoidInverse_of_openFiniteSubgroupoid
-    (K : GroupoidInAlgebraicSpaces C S hS B) (H : OpenFiniteSubgroupoid K)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (b : H.arrows.toFunctor.obj T) :
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_eq_groupoidInverse_of_openFiniteSubgroupoid
+    (K : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B) (H : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid K)
+    (T : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (b : H.arrows.toFunctor.obj T) :
     ∃ c : H.arrows.toFunctor.obj T,
-      H.arrows.ι.app T c = (groupoidInverse K).app T (H.arrows.ι.app T b) := by
-  let F : Deformation.GroupoidInFunctors ((BigFppfOver C S hS)ᵒᵖ) :=
+      H.arrows.ι.app T c = (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K).app T (H.arrows.ι.app T b) := by
+  let F : Stacks.Deformation.GroupoidInFunctors ((Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :=
     { objects := K.objects.obj
       arrows := H.arrows.toFunctor
       source := H.arrows.ι ≫ K.source.hom
@@ -122,63 +122,63 @@ theorem exists_eq_groupoidInverse_of_openFiniteSubgroupoid
       have hh := F.evaluationArrowEquiv_comp T (𝟙 z) (𝟙 z)
       rw [Category.id_comp] at hh
       exact hh.symm
-    exact (Deformation.GroupoidInFunctors.identity_eq_of_idempotent
+    exact (Stacks.Deformation.GroupoidInFunctors.identity_eq_of_idempotent
       K.toGroupoidInFunctors T z (H.arrows.ι.app T (F.identity T z)) hs ht
       ((H.comp_restricts T ⟨(F.identity T z, F.identity T z), hs.trans ht.symm⟩).symm.trans
         (congrArg (H.arrows.ι.app T) haa))).symm
-  refine ⟨Deformation.inverseArrow F T b, ?_⟩
-  have hcs : K.source.hom.app T (H.arrows.ι.app T (Deformation.inverseArrow F T b)) =
+  refine ⟨Stacks.Deformation.inverseArrow F T b, ?_⟩
+  have hcs : K.source.hom.app T (H.arrows.ι.app T (Stacks.Deformation.inverseArrow F T b)) =
       K.target.hom.app T (H.arrows.ι.app T b) :=
-    Deformation.inverseArrow_source F T b
-  have hct : K.target.hom.app T (H.arrows.ι.app T (Deformation.inverseArrow F T b)) =
+    Stacks.Deformation.inverseArrow_source F T b
+  have hct : K.target.hom.app T (H.arrows.ι.app T (Stacks.Deformation.inverseArrow F T b)) =
       K.source.hom.app T (H.arrows.ι.app T b) :=
-    Deformation.inverseArrow_target F T b
-  have hinvs : K.source.hom.app T ((groupoidInverse K).app T (H.arrows.ι.app T b)) =
+    Stacks.Deformation.inverseArrow_target F T b
+  have hinvs : K.source.hom.app T ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K).app T (H.arrows.ι.app T b)) =
       K.target.hom.app T (H.arrows.ι.app T b) :=
     congrArg (fun k => k (H.arrows.ι.app T b))
-      (NatTrans.congr_app (groupoidInverse_source K) T)
-  have hinvt : K.target.hom.app T ((groupoidInverse K).app T (H.arrows.ι.app T b)) =
+      (NatTrans.congr_app (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_source K) T)
+  have hinvt : K.target.hom.app T ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K).app T (H.arrows.ι.app T b)) =
       K.source.hom.app T (H.arrows.ι.app T b) :=
     congrArg (fun k => k (H.arrows.ι.app T b))
-      (NatTrans.congr_app (groupoidInverse_target K) T)
+      (NatTrans.congr_app (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_target K) T)
   have hsub : K.toGroupoidInFunctors.compose T
-      (H.arrows.ι.app T (Deformation.inverseArrow F T b)) (H.arrows.ι.app T b) hcs =
+      (H.arrows.ι.app T (Stacks.Deformation.inverseArrow F T b)) (H.arrows.ι.app T b) hcs =
       K.toGroupoidInFunctors.identity T (K.source.hom.app T (H.arrows.ι.app T b)) :=
-    ((H.comp_restricts T ⟨(Deformation.inverseArrow F T b, b), hcs⟩).symm.trans
+    ((H.comp_restricts T ⟨(Stacks.Deformation.inverseArrow F T b, b), hcs⟩).symm.trans
       (congrArg (H.arrows.ι.app T)
-        (Deformation.compose_inverseArrow_self F T b hcs))).trans
+        (Stacks.Deformation.compose_inverseArrow_self F T b hcs))).trans
       (hidfact (K.source.hom.app T (H.arrows.ι.app T b)))
   have hamb : K.toGroupoidInFunctors.compose T
-      ((groupoidInverse K).app T (H.arrows.ι.app T b)) (H.arrows.ι.app T b) hinvs =
+      ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K).app T (H.arrows.ι.app T b)) (H.arrows.ι.app T b) hinvs =
       K.toGroupoidInFunctors.identity T (K.source.hom.app T (H.arrows.ι.app T b)) :=
-    (Deformation.GroupoidInFunctors.compose_eq_of_arrows_eq K.toGroupoidInFunctors T
+    (Stacks.Deformation.GroupoidInFunctors.compose_eq_of_arrows_eq K.toGroupoidInFunctors T
       hinvs
-      ((Deformation.inverseArrow_source K.toGroupoidInFunctors T
+      ((Stacks.Deformation.inverseArrow_source K.toGroupoidInFunctors T
         (H.arrows.ι.app T b)))
-      (groupoidInverse_app K T (H.arrows.ι.app T b)) rfl).trans
-      (Deformation.compose_inverseArrow_self K.toGroupoidInFunctors T
+      (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_app K T (H.arrows.ι.app T b)) rfl).trans
+      (Stacks.Deformation.compose_inverseArrow_self K.toGroupoidInFunctors T
         (H.arrows.ι.app T b) _)
-  exact Deformation.GroupoidInFunctors.left_inverse_unique K.toGroupoidInFunctors T
+  exact Stacks.Deformation.GroupoidInFunctors.left_inverse_unique K.toGroupoidInFunctors T
     (K.source.hom.app T (H.arrows.ι.app T b)) (K.target.hom.app T (H.arrows.ι.app T b))
-    (H.arrows.ι.app T b) (H.arrows.ι.app T (Deformation.inverseArrow F T b))
-    ((groupoidInverse K).app T (H.arrows.ι.app T b)) rfl rfl hcs hct hinvs hinvt hsub hamb
+    (H.arrows.ι.app T b) (H.arrows.ι.app T (Stacks.Deformation.inverseArrow F T b))
+    ((Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K).app T (H.arrows.ι.app T b)) rfl rfl hcs hct hinvs hinvt hsub hamb
 
 /-- **An open finite subgroupoid is closed under inverses on points.**  The inverse of a point of
 the arrow space lying in the subgroupoid again lies in it. -/
-theorem exists_pointsMap_groupoidInverse_of_openFiniteSubgroupoid
-    (K : GroupoidInAlgebraicSpaces C S hS B) (H : OpenFiniteSubgroupoid K)
-    (z : Space.points C S hS H.arrows.toFunctor) :
-    ∃ z' : Space.points C S hS H.arrows.toFunctor,
-      Space.pointsMap C S hS H.arrows.toFunctor H.arrows.ι z' =
-        Space.pointsMap C S hS K.arrows.obj (groupoidInverse K)
-          (Space.pointsMap C S hS H.arrows.toFunctor H.arrows.ι z) := by
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_pointsMap_groupoidInverse_of_openFiniteSubgroupoid
+    (K : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B) (H : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid K)
+    (z : points C S hS H.arrows.toFunctor) :
+    ∃ z' : points C S hS H.arrows.toFunctor,
+      pointsMap C S hS H.arrows.toFunctor H.arrows.ι z' =
+        pointsMap C S hS K.arrows.obj (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse K)
+          (pointsMap C S hS H.arrows.toFunctor H.arrows.ι z) := by
   induction z using Quot.ind with | _ q =>
-  obtain ⟨c, hc⟩ := exists_eq_groupoidInverse_of_openFiniteSubgroupoid K H
+  obtain ⟨c, hc⟩ := Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_eq_groupoidInverse_of_openFiniteSubgroupoid K H
     (Opposite.op q.siteObject) q.value
-  refine ⟨Space.FieldValuedPoint.class C S hS H.arrows.toFunctor
+  refine ⟨FieldValuedPoint.«class» C S hS H.arrows.toFunctor
     { carrier := q.carrier, field := q.field, contained := q.contained, toBase := q.toBase,
       value := c }, ?_⟩
-  exact congrArg (fun v => Space.FieldValuedPoint.class C S hS K.arrows.obj
+  exact congrArg (fun v => FieldValuedPoint.«class» C S hS K.arrows.obj
     { carrier := q.carrier, field := q.field, contained := q.contained, toBase := q.toBase,
       value := v }) hc
 
@@ -186,17 +186,17 @@ end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 /-- The composite of a composable pair of generalized arrows of a realization is the composite,
 in the groupoid scheme, of the two morphisms of schemes they come from. -/
-theorem realization_compose_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem realization_compose_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a b : (G.realization C hS hU hR hP).arrows.obj.obj T)
     (h : (G.realization C hS hU hR hP).source.hom.app T a =
       (G.realization C hS hU hR hP).target.hom.app T b)
@@ -213,9 +213,9 @@ theorem realization_compose_eq (T : (BigFppfOver C S hS)ᵒᵖ)
   exact (realizationComp_app G C hS hU hR hP T ⟨(a, b), h⟩ w₀).trans
     (AlgebraicGeometry.groupoidCompose_arrow_eq _ f _ g w₀ w ha hb)
 
-variable (Rs : GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
+variable (Rs : AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction (G.realization C hS hU hR hP)
     (realizationMap G C hS hU hR hP hX p))
-  (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
+  (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid Rs.groupoid)
 
 /-! ### The de-realized inverse of a restriction -/
 
@@ -299,27 +299,27 @@ whose underlying ambient arrows compose with that of the given one to the ambien
 for the inversion because a morphism of groupoids commutes with the two inversions, and for the
 de-realized inverse because the inverse of the restriction of the groupoid scheme composes with
 its arrow to the identity at its source. -/
-theorem splittingInverseHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+theorem splittingInverseHom_app_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (z : (yoneda.obj (schemeSiteObject C hS hRA)).obj T) :
-    (GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+    (AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
         ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z) =
       (splittingInverseHom G C hS hU hR hP hX p hA hB hRA Rs).app T z := by
   have hbs : Rs.groupoid.source.hom.app T
-        ((GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
           ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)) =
       Rs.groupoid.target.hom.app T
         ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z) :=
     congrArg (fun k => k ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app
       T z)) (NatTrans.congr_app
-        (GroupoidInAlgebraicSpaces.groupoidInverse_source Rs.groupoid) T)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_source Rs.groupoid) T)
   have hbt : Rs.groupoid.target.hom.app T
-        ((GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
           ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)) =
       Rs.groupoid.source.hom.app T
         ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z) :=
     congrArg (fun k => k ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app
       T z)) (NatTrans.congr_app
-        (GroupoidInAlgebraicSpaces.groupoidInverse_target Rs.groupoid) T)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_target Rs.groupoid) T)
   have hcs : Rs.groupoid.source.hom.app T
         ((splittingInverseHom G C hS hU hR hP hX p hA hB hRA Rs).app T z) =
       Rs.groupoid.target.hom.app T
@@ -333,18 +333,18 @@ theorem splittingInverseHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
     congrArg (fun k => k z) (NatTrans.congr_app
       (splittingInverseHom_comp_target G C hS hU hR hP hX p hA hB hRA Rs) T)
   have hmb : Rs.hom.toGroupoidHom.mapArrows.app T
-        ((GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
           ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)) =
       Deformation.inverseArrow (G.realization C hS hU hR hP).toGroupoidInFunctors T
         (Rs.hom.toGroupoidHom.mapArrows.app T
           ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)) :=
     (congrArg (fun k => k ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app
       T z)) (NatTrans.congr_app
-        (GroupoidInAlgebraicSpaces.Hom.mapArrows_comp_groupoidInverse Rs.hom) T)).symm.trans
-      (GroupoidInAlgebraicSpaces.groupoidInverse_app (G.realization C hS hU hR hP) T _)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.mapArrows_comp_groupoidInverse Rs.hom) T)).symm.trans
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse_app (G.realization C hS hU hR hP) T _)
   have wb : (G.realization C hS hU hR hP).source.hom.app T
         (Rs.hom.toGroupoidHom.mapArrows.app T
-          ((GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
             ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z))) =
       (G.realization C hS hU hR hP).target.hom.app T
         (Rs.hom.toGroupoidHom.mapArrows.app T
@@ -363,7 +363,7 @@ theorem splittingInverseHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
         (Rs.hom.toGroupoidHom.map_target T _).symm)
   have hb : (G.realization C hS hU hR hP).toGroupoidInFunctors.compose T
         (Rs.hom.toGroupoidHom.mapArrows.app T
-          ((GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid).app T
             ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)))
         (Rs.hom.toGroupoidHom.mapArrows.app T
           ((restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom.app T z)) wb =
@@ -443,7 +443,7 @@ theorem splittingInverseHom_app_eq (T : (BigFppfOver C S hS)ᵒᵖ)
     refine ((Category.assoc _ _ _).symm.trans
       (congrArg (fun k => k ≫ G.identity) hab)).trans ?_
     exact (congrArg (fun k => k ≫ G.identity) ptobj).symm
-  exact GroupoidInAlgebraicSpaces.restriction_left_inverse_unique
+  exact AlgebraicGeometry.GroupoidInAlgebraicSpaces.restriction_left_inverse_unique
     (G.realization C hS hU hR hP) Rs T _ _ _ _ _ rfl rfl hbs hbt hcs hct wb wc hb hc
 
 /-- **The de-realized inverse of a restriction is the inversion of the realized
@@ -451,7 +451,7 @@ restriction.** -/
 theorem splittingInverseHom_eq :
     splittingInverseHom G C hS hU hR hP hX p hA hB hRA Rs =
       (restrictionArrowsSpaceIso G C hS hU hR hP hX p hA hB hRA Rs).hom ≫
-        GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid := by
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.groupoidInverse Rs.groupoid := by
   ext T z
   exact (splittingInverseHom_app_eq G C hS hU hR hP hX p hA hB hRA Rs T z).symm
 
@@ -489,7 +489,7 @@ theorem mem_splittingOpens_restrictionInverse
     rw [hdef, pointsMap_comp]
     rfl
   obtain ⟨z', hz'⟩ :=
-    GroupoidInAlgebraicSpaces.exists_pointsMap_groupoidInverse_of_openFiniteSubgroupoid
+    AlgebraicGeometry.GroupoidInAlgebraicSpaces.exists_pointsMap_groupoidInverse_of_openFiniteSubgroupoid
       Rs.groupoid P zz
   refine ⟨z', ?_⟩
   rw [hcomp, splittingInverseHom_eq, pointsMap_comp_apply, ← hzz]

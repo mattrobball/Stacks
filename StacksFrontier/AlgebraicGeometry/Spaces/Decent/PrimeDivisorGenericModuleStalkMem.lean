@@ -56,20 +56,22 @@ to `1` because the chartwise pullback of meromorphic functions is a ring homomor
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The global pullback of a meromorphic section carries an honest section to an honest
 section.**  Let `d` be a commuting square of étale scheme charts over a morphism `f` of
@@ -119,7 +121,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **A meromorphic section which is an honest section over a chart that `c_ξ` factors through
 lies in `ℒ_ξ`.**  Let `V` be an étale chart of `X` over which the meromorphic section `s` of `ℒ`
@@ -221,3 +223,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

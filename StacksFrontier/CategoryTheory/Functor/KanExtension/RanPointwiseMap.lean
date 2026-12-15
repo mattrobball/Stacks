@@ -23,6 +23,7 @@ corresponding projection of the first followed by `τ`.
   of `L.ran.map τ` together with naturality of the Kan extension counit in the coefficients.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -30,6 +31,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} {H : Type u₃} [Category.{v₁} C] [Category.{v₂} D]
   [Category.{v₃} H] (L : C ⥤ D) [∀ W : C ⥤ H, L.HasRightKanExtension W]
@@ -44,8 +46,8 @@ Both sides are the composite `(L.ran.obj W₁).map d.hom` with the counit at `d.
 naturality of `L.ranCounit` in the coefficients. -/
 theorem ran_map_app_comp_coneAt_π {W₁ W₂ : C ⥤ H} (τ : W₁ ⟶ W₂) (X : D)
     (d : StructuredArrow X L) :
-    (L.ran.map τ).app X ≫ ((RightExtension.mk _ (L.ranCounit.app W₂)).coneAt X).π.app d =
-      ((RightExtension.mk _ (L.ranCounit.app W₁)).coneAt X).π.app d ≫ τ.app d.right := by
+    (L.ran.map τ).app X ≫ ((Functor.RightExtension.mk _ (L.ranCounit.app W₂)).coneAt X).π.app d =
+      ((Functor.RightExtension.mk _ (L.ranCounit.app W₁)).coneAt X).π.app d ≫ τ.app d.right := by
   have hnat : (L.ran.map τ).app X ≫ (L.ran.obj W₂).map d.hom =
       (L.ran.obj W₁).map d.hom ≫ (L.ran.map τ).app (L.obj d.right) :=
     ((L.ran.map τ).naturality d.hom).symm
@@ -59,3 +61,4 @@ theorem ran_map_app_comp_coneAt_π {W₁ W₂ : C ⥤ H} (τ : W₁ ⟶ W₂) (X
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -28,13 +28,15 @@ the corresponding statement for the represented system,
 * `AlgebraicGeometry.Space.RelativeDescentSituation.homDescent_of_modelHomDescent`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -45,13 +47,13 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 /-- The additive structure of `𝒪_X`-modules, the instance with which the homotopy categories of
 degreewise pullback are formed. -/
 local instance (priority := 6000) preadditive_smallEtaleModules_model {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS) :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X : AlgebraicSpaces B S hS) :
     Preadditive (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :=
   SheafOfModules.instPreadditive _
 
 namespace DerivedPullbackComposition
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (P : DerivedPullbackComposition B S hS)
 
 /-- The derived pullback along an isomorphism of algebraic spaces is an equivalence. -/
@@ -78,8 +80,8 @@ end DerivedPullbackComposition
 
 namespace RelativeDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I} (P : DerivedPullbackComposition B S hS)
   {Z' : BigAffineFppf B S hS}
   (e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z') ≅ D.X₀)
@@ -215,7 +217,7 @@ def limitModelHomEquiv :
 
 /-- Changing base commutes with the maps induced by factorisations, for a square of
 identifications `a ≫ t = r ≫ b` of represented spaces with spaces over `Z`. -/
-private theorem baseChangeHomEquiv_factorHom_factorHom {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem baseChangeHomEquiv_factorHom_factorHom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (P : DerivedPullbackComposition B S hS)
     {M N X Y Z Z' : AlgebraicSpaces B S hS} (r : M ⟶ N) (pN : N ⟶ Z') (pM : M ⟶ Z') (ι : Z' ⟶ Z)
     (a : M ⟶ X) (b : N ⟶ Y) (t : X ⟶ Y) (g : Y ⟶ Z) (g' : X ⟶ Z) (hr : r ≫ pN = pM)
@@ -323,3 +325,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

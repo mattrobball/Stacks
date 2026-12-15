@@ -39,9 +39,10 @@ Finally, bijectivity at all levels beyond a cutoff makes the completed map
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u u' u'' v w t
 
@@ -55,8 +56,8 @@ variable (p : ℕ) (R : Type u) [CommRing R] (S : Type u') [CommRing S]
 /-- Two elements have the same class modulo `pⁿ • ⊤` iff they differ by a multiple of `pⁿ`. -/
 private theorem quotient_mk_eq_iff_pow_smul (n : ℕ) {A : Type*} [CommRing A] {M : Type*}
     [AddCommGroup M] [Module A M] (x x' : M) :
-    (Submodule.Quotient.mk (p := (pAdicIdeal (A := A) p ^ n • ⊤ : Submodule A M)) x =
-        Submodule.Quotient.mk (p := (pAdicIdeal (A := A) p ^ n • ⊤ : Submodule A M)) x') ↔
+    (Submodule.Quotient.mk (p := (DividedPowers.pAdicIdeal (A := A) p ^ n • ⊤ : Submodule A M)) x =
+        Submodule.Quotient.mk (p := (DividedPowers.pAdicIdeal (A := A) p ^ n • ⊤ : Submodule A M)) x') ↔
       ∃ w : M, x - x' = (p ^ n : ℕ) • w :=
   (Submodule.Quotient.eq _).trans (mem_pow_smul_top_iff p A n _)
 
@@ -71,16 +72,16 @@ theorem bijective_levelMap_iff (f : X →+ Y) (n : ℕ) :
   · intro h
     refine ⟨fun y ↦ ?_, fun x hx ↦ ?_⟩
     · obtain ⟨q, hq⟩ := h.surjective (Submodule.Quotient.mk
-        (p := (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y)) y)
+        (p := (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y)) y)
       obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
+        (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
       rw [levelMap_mk] at hq
       exact ⟨x, (hY y (f x)).mp hq.symm⟩
     · obtain ⟨z, hz⟩ := hx
       have h0 : levelMap p R S f n (Submodule.Quotient.mk
-            (p := (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) x) =
+            (p := (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) x) =
           levelMap p R S f n (Submodule.Quotient.mk
-            (p := (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) 0) := by
+            (p := (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) 0) := by
         rw [levelMap_mk, levelMap_mk, map_zero]
         exact (hY (f x) 0).mpr ⟨z, by rw [sub_zero, hz]⟩
       obtain ⟨w, hw⟩ := (hX x 0).mp (h.injective h0)
@@ -89,15 +90,15 @@ theorem bijective_levelMap_iff (f : X →+ Y) (n : ℕ) :
     constructor
     · intro q q' hqq'
       obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
+        (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
       obtain ⟨x', rfl⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q'
+        (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q'
       rw [levelMap_mk, levelMap_mk, hY] at hqq'
       obtain ⟨z, hz⟩ := hqq'
       exact (hX x x').mpr (hinj (x - x') ⟨z, by rwa [map_sub]⟩)
     · intro q
       obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) q
+        (DividedPowers.pAdicIdeal (A := S) p ^ n • ⊤ : Submodule S Y) q
       obtain ⟨x, z, hz⟩ := hsurj y
       refine ⟨Submodule.Quotient.mk x, ?_⟩
       rw [levelMap_mk]
@@ -121,7 +122,7 @@ theorem levelMap_comp (T : Type u'') [CommRing T] {Z : Type t} [AddCommGroup Z] 
     levelMap p R T (g.comp f) n = (levelMap p S T g n).comp (levelMap p R S f n) := by
   refine AddMonoidHom.ext fun q ↦ ?_
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
   simp only [levelMap_mk, AddMonoidHom.comp_apply]
 
 /-- Levelwise bijectivity is closed under composition. -/
@@ -163,7 +164,7 @@ theorem bijective_levelMap_of_comp_left (T : Type u'') [CommRing T] {Z : Type t}
 /-- Bijectivity of the linear reduction modulo `(p)ⁿ`, read without reference to the base ring. -/
 private theorem bijective_reduceModIdeal_pow_iff {Y' : Type w} [AddCommGroup Y'] [Module R Y']
     (f : X →ₗ[R] Y') (n : ℕ) :
-    Function.Bijective (f.reduceModIdeal (pAdicIdeal (A := R) p ^ n)) ↔
+    Function.Bijective (f.reduceModIdeal (DividedPowers.pAdicIdeal (A := R) p ^ n)) ↔
       ((∀ y : Y', ∃ (x : X) (z : Y'), y - f x = (p ^ n : ℕ) • z) ∧
         ∀ x : X, (∃ z : Y', f x = (p ^ n : ℕ) • z) → ∃ w : X, x = (p ^ n : ℕ) • w) := by
   simp only [bijective_reduceModIdeal_iff, mem_pow_smul_top_iff p R n, forall_exists_index]
@@ -172,7 +173,7 @@ private theorem bijective_reduceModIdeal_pow_iff {Y' : Type w} [AddCommGroup Y']
 base ring on the target. -/
 theorem bijective_levelMap_of_reduceModIdeal {Y' : Type w} [AddCommGroup Y'] [Module R Y']
     (f : X →ₗ[R] Y') (n : ℕ)
-    (h : Function.Bijective (f.reduceModIdeal (pAdicIdeal (A := R) p ^ n)))
+    (h : Function.Bijective (f.reduceModIdeal (DividedPowers.pAdicIdeal (A := R) p ^ n)))
     (S' : Type u'') [CommRing S'] [Module S' Y'] :
     Function.Bijective (levelMap p R S' f.toAddMonoidHom n) := by
   exact (bijective_levelMap_iff p R S' f.toAddMonoidHom n).mpr
@@ -191,17 +192,17 @@ reduction gives the linear one. -/
 theorem bijective_reduceModIdeal_of_levelMap {Y' : Type w} [AddCommGroup Y'] [Module R Y']
     (f : X →ₗ[R] Y') (n : ℕ) (S' : Type u'') [CommRing S'] [Module S' Y']
     (h : Function.Bijective (levelMap p R S' f.toAddMonoidHom n)) :
-    Function.Bijective (f.reduceModIdeal (pAdicIdeal (A := R) p ^ n)) := by
+    Function.Bijective (f.reduceModIdeal (DividedPowers.pAdicIdeal (A := R) p ^ n)) := by
   exact (bijective_reduceModIdeal_pow_iff p R f n).mpr
     ((bijective_levelMap_iff p R S' f.toAddMonoidHom n).mp h)
 
 /-- The transition maps commute with the level reductions. -/
 theorem transitionMap_levelMap (f : X →+ Y) {m n : ℕ} (hmn : m ≤ n)
-    (q : X ⧸ (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
-    AdicCompletion.transitionMap (pAdicIdeal (A := S) p) Y hmn (levelMap p R S f n q) =
-      levelMap p R S f m (AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X hmn q) := by
+    (q : X ⧸ (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X)) :
+    AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := S) p) Y hmn (levelMap p R S f n q) =
+      levelMap p R S f m (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X hmn q) := by
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
+    (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R X) q
   rw [levelMap_mk, transitionMap_mk, transitionMap_mk, levelMap_mk]
 
 /-- **The `p`-adic completion of an additive map which is bijective at every level beyond a
@@ -214,34 +215,34 @@ theorem bijective_mapAddHom_of_levelMap (f : X →+ Y) (N : ℕ)
     refine AdicCompletion.ext fun n ↦ ?_
     have hdeep : z.val (N + n) = w.val (N + n) :=
       (hf (N + n) (Nat.le_add_right N n)).injective
-        (congrArg (fun u : AdicCompletion (pAdicIdeal (A := S) p) Y => u.val (N + n)) hzw)
+        (congrArg (fun u : AdicCompletion (DividedPowers.pAdicIdeal (A := S) p) Y => u.val (N + n)) hzw)
     rw [← z.property (Nat.le_add_left n N), ← w.property (Nat.le_add_left n N), hdeep]
   · intro w
     choose u hu using fun n : ℕ =>
       (hf (N + n) (Nat.le_add_right N n)).surjective (w.val (N + n))
     have hstep : ∀ {m n : ℕ} (h : m ≤ n),
-        AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
+        AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
           (Nat.add_le_add_left h N) (u n) = u m := by
       intro m n h
       apply (hf (N + m) (Nat.le_add_right N m)).injective
       rw [← transitionMap_levelMap p R S f (Nat.add_le_add_left h N) (u n), hu,
         w.property, hu]
-    refine ⟨⟨fun n => AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
+    refine ⟨⟨fun n => AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
       (Nat.le_add_left n N) (u n), ?_⟩, ?_⟩
     · intro m n h
       dsimp only
       obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective
-        (pAdicIdeal (A := R) p ^ (N + n) • ⊤ : Submodule R X) (u n)
-      have h1 : AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X h
-          (AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
+        (DividedPowers.pAdicIdeal (A := R) p ^ (N + n) • ⊤ : Submodule R X) (u n)
+      have h1 : AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X h
+          (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
             (Nat.le_add_left n N) (u n)) =
-          AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
-            (Nat.le_add_left m N) (AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
+          AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
+            (Nat.le_add_left m N) (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
               (Nat.add_le_add_left h N) (u n)) := by
         rw [← hx, transitionMap_mk, transitionMap_mk, transitionMap_mk, transitionMap_mk]
       rw [h1, hstep h]
     · refine AdicCompletion.ext fun n ↦ ?_
-      change levelMap p R S f n (AdicCompletion.transitionMap (pAdicIdeal (A := R) p) X
+      change levelMap p R S f n (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := R) p) X
         (Nat.le_add_left n N) (u n)) = w.val n
       rw [← transitionMap_levelMap p R S f (Nat.le_add_left n N) (u n), hu, w.property]
 
@@ -250,3 +251,4 @@ end PAdicCompletion
 end Crystalline
 
 end
+end Stacks

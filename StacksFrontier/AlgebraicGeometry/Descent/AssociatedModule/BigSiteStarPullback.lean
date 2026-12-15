@@ -42,9 +42,10 @@ and identifies the two resulting pushforwards of sheaves of modules.
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -77,22 +78,23 @@ end Slice
 end CategoryTheory
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The product with `T` in the big fppf category over `S`, read on the big fppf site of the scheme
 `X` of `T` through the equivalence of Stacks 06WI, is base change along the structure morphism
 `f : X ⟶ S` of `T`. -/
 public noncomputable def objStarPullbackIso :
     Over.star T ⋙ (objEquiv B S hS T).inverse ≅ Over.pullback T.hom :=
-  starIteratedSliceForwardIsoPullback T.hom
+  CategoryTheory.starIteratedSliceForwardIsoPullback T.hom
 
 /-- The identification of `T ⨯ Z` with `Z ×_S X` carries the projection of the fibre product to `Z`
 to the projection of the product to `Z`. -/
 public theorem objStarPullbackIso_hom_app_left (Z : BigFppfOver B S hS) :
     ((objStarPullbackIso B S hS T).hom.app Z).left ≫ pullback.fst Z.hom T.hom =
       (prod.snd : T ⨯ Z ⟶ Z).left :=
-  starIteratedSliceForwardIsoPullback_hom_app_left_comp_fst T.hom Z
+  CategoryTheory.starIteratedSliceForwardIsoPullback_hom_app_left_comp_fst T.hom Z
 
 attribute [instance] isContinuous_objBaseChange
 
@@ -168,3 +170,4 @@ public noncomputable def objStarPullbackPushforwardIso :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

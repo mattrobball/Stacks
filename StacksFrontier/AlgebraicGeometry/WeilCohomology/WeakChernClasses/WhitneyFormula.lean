@@ -49,7 +49,7 @@ Equation 45.12.1.1 for `𝓕`, pulled back along `i`, says that
 kills `a ∪ c₁^A(D)`, and expanding `c₁^A(D)` turns that into equation 45.12.1.1 for `ℰ` with
 `c^A_j(ℰ)` replaced by `c^A_j(𝓕) + c₁^A(ℒ) ∪ c^A_{j-1}(𝓕)`. -/
 theorem chernClass_add_one_of_invertibleSub (𝔚 : ChernSetup.{u, v, v₁, w} C S) (X : C)
-    (E F : (S.obj X).Modules) (Lc : (S.obj X).picardGroup) (r : ℕ)
+    (E F : (S.obj X).Modules) (Lc : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1 + 1))
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F (r + 1))
     (i : (𝔚.bundleDatum X F r hF).bundle ⟶ (𝔚.bundleDatum X E (r + 1) hE).bundle)
@@ -57,7 +57,7 @@ theorem chernClass_add_one_of_invertibleSub (𝔚 : ChernSetup.{u, v, v₁, w} C
     (hitwist : 𝔚.pull i (𝔚.c₁ (𝔚.bundleDatum X E (r + 1) hE).bundle
         (𝔚.bundleDatum X E (r + 1) hE).twistClass) =
       𝔚.c₁ (𝔚.bundleDatum X F r hF).bundle (𝔚.bundleDatum X F r hF).twistClass)
-    (D : (S.obj (𝔚.bundleDatum X E (r + 1) hE).bundle).picardGroup)
+    (D : (AlgebraicGeometry.Scheme.picardGroup (S.obj (𝔚.bundleDatum X E (r + 1) hE).bundle)))
     (hD : 𝔚.c₁ (𝔚.bundleDatum X E (r + 1) hE).bundle D =
       𝔚.c₁ (𝔚.bundleDatum X E (r + 1) hE).bundle (𝔚.bundleDatum X E (r + 1) hE).twistClass -
         𝔚.pull (𝔚.bundleDatum X E (r + 1) hE).proj (𝔚.c₁ X Lc))

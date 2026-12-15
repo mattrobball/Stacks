@@ -104,8 +104,8 @@ by `SheafOfModules.exists_isFinite_presentation_of_hasFiniteGlobalPresentation'`
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
@@ -122,9 +122,9 @@ theorem isFiniteFree_of_isColimit_cofan_unit
     {M : _root_.SheafOfModules.{u} R} {I : Type u} [Finite I]
     (ι : I → (_root_.SheafOfModules.unit R ⟶ M))
     (h : IsColimit (Cofan.mk M ι)) :
-    _root_.SheafOfModules.IsFiniteFree R M := by
+    IsFiniteFree R M := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin I
-  refine ((_root_.SheafOfModules.isFiniteFree_iff_exists_isColimit R M).2
+  refine ((isFiniteFree_iff_exists_isColimit R M).2
     ⟨n, fun j => ι (e.symm j), ⟨?_⟩⟩)
   exact (Cofan.isColimitEquivOfEquiv (ε := e.symm) (Cofan.mk M ι)) h
 
@@ -150,169 +150,169 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The internal Hom out of a finite free module -/
 
 /-- **The internal Hom out of a finite free module into a quasi-coherent module is
 quasi-coherent**, at the module universe of the schemes. -/
-theorem isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan
     {I : Type u} [Finite I]
     {P G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)}
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)}
     (ι : I → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O) ⟶ P))
-    (hP : IsColimit (Cofan.mk P ι)) (hG : G.IsQuasicoherentOnSite) :
-    (internalHomSheaf B S hS P G).IsQuasicoherentOnSite := by
-  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u + 1} P :=
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O) ⟶ P))
+    (hP : IsColimit (Cofan.mk P ι)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheaf B S hS P G)) := by
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u + 1} P :=
     Stacks.SheafOfModules.isFiniteLocallyFree_of_isColimit_cofan_unit ι hP
-  have : P.IsQuasicoherentOnSite :=
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite P) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_hasGlobalPresentation P
-      (SheafOfModules.hasFiniteGlobalPresentation_of_isFiniteFree
+      (Stacks.SheafOfModules.hasFiniteGlobalPresentation_of_isFiniteFree
         (Stacks.SheafOfModules.isFiniteFree_of_isColimit_cofan_unit ι hP)).hasGlobalPresentation
-  have : G.IsQuasicoherentOnSite := hG
-  have hbig : SheafOfModules.IsQuasicoherentOnSite
-      (RingedSite.internalHomSheaf (smallEtaleRingedSite B S hS) P G) :=
-    RingedSite.internalHomSheaf_isQuasicoherent (smallEtaleRingedSite B S hS) P G
-  exact SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'
-    (SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (moduleULiftInternalHomSheafIso B S hS P G).symm hbig)
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := hG
+  have hbig : Stacks.SheafOfModules.IsQuasicoherentOnSite
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) P G) :=
+    Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf_isQuasicoherent (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) P G
+  exact Stacks.SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS P G).symm hbig)
 
 /-! ### The first-variable action at the module universe of the schemes -/
 
 /-- **The first-variable action of the internal Hom of the small étale site**, at the module
 universe of the schemes: the action on the internal Hom of the ringed site, read down the
 universe lift, which is fully faithful. -/
-noncomputable def internalHomSheafPre
+noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre
     {A A' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)} (f : A ⟶ A')
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)} (f : A ⟶ A')
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)) :
-    internalHomSheaf B S hS A' G ⟶ internalHomSheaf B S hS A G :=
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)) :
+    Stacks.AlgebraicGeometry.SmallEtale.internalHomSheaf B S hS A' G ⟶ Stacks.AlgebraicGeometry.SmallEtale.internalHomSheaf B S hS A G :=
   (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).preimage
-    ((moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
-      RingedSite.internalHomPre (smallEtaleRingedSite B S hS) f ≫
-        (moduleULiftInternalHomSheafIso B S hS A G).inv)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).preimage
+    ((Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
+      Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) f ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A G).inv)
 
 /-- The universe lift of `AlgebraicGeometry.SmallEtale.internalHomSheafPre` is the
 first-variable action on the internal Hom of the ringed site. -/
-theorem moduleULift_map_internalHomSheafPre
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.moduleULift_map_internalHomSheafPre
     {A A' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)} (f : A ⟶ A')
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)} (f : A ⟶ A')
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)) :
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)) :
     (Stacks.SheafOfModules.moduleULift.{u + 1, u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).map
-          (internalHomSheafPre B S hS f G) =
-      (moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
-        RingedSite.internalHomPre (smallEtaleRingedSite B S hS) f ≫
-          (moduleULiftInternalHomSheafIso B S hS A G).inv :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).map
+          (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS f G) =
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) f ≫
+          (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A G).inv :=
   (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).map_preimage _
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).map_preimage _
 
 section Presentation
 
 variable
   {M P Q : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B S hS).O)}
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)}
   {a : Q ⟶ P} {b : P ⟶ M}
-  (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
+  (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O))
 
 /-- **The dual of `a` kills the dual of `b`**, at the module universe of the schemes. -/
-theorem internalHomSheafPre_comp_internalHomSheafPre (hab : a ≫ b = 0) :
-    internalHomSheafPre B S hS b G ≫ internalHomSheafPre B S hS a G = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre_comp_internalHomSheafPre (hab : a ≫ b = 0) :
+    Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS b G ≫ Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS a G = 0 := by
   have := (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).faithful
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).faithful
   apply (Stacks.SheafOfModules.moduleULift.{u + 1, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).map_injective
-  rw [Functor.map_comp, moduleULift_map_internalHomSheafPre,
-    moduleULift_map_internalHomSheafPre, Functor.map_zero, Category.assoc, Category.assoc,
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).map_injective
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.SmallEtale.moduleULift_map_internalHomSheafPre,
+    Stacks.AlgebraicGeometry.SmallEtale.moduleULift_map_internalHomSheafPre, Functor.map_zero, Category.assoc, Category.assoc,
     Iso.inv_hom_id_assoc,
-    reassoc_of% RingedSite.internalHomPre_comp_internalHomPre (smallEtaleRingedSite B S hS) G hab,
+    reassoc_of% Stacks.AlgebraicGeometry.RingedSite.internalHomPre_comp_internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) G hab,
     zero_comp, comp_zero]
 
 /-- Restriction to a slice of the small étale site carries a cokernel presentation to a
 cokernel presentation, at the module universe of the schemes: restriction is a left adjoint
 there, the site having binary products. -/
-noncomputable def isColimit_cokernelCofork_over (hab : a ≫ b = 0)
-    (hb : IsColimit (CokernelCofork.ofπ b hab)) (V : SmallEtale B S hS) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.isColimit_cokernelCofork_over (hab : a ≫ b = 0)
+    (hb : IsColimit (CokernelCofork.ofπ b hab)) (V : Stacks.AlgebraicGeometry.SmallEtale B S hS) :
     IsColimit (CokernelCofork.ofπ (SheafOfModules.Hom.over b V)
-      (RingedSite.over_comp_over_eq_zero (smallEtaleRingedSite B S hS) hab V)) := by
+      (Stacks.AlgebraicGeometry.RingedSite.over_comp_over_eq_zero (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) hab V)) := by
   haveI : PreservesColimitsOfSize.{u, u}
-      (SheafOfModules.overFunctor.{u} (structureSheaf B S hS) V) :=
-    (SheafOfModules.overPushforwardOverAdj (R := structureSheaf B S hS)
+      (SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) V) :=
+    (SheafOfModules.overPushforwardOverAdj (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
       V).leftAdjoint_preservesColimits
   haveI : PreservesColimitsOfSize.{0, 0}
-      (SheafOfModules.overFunctor.{u} (structureSheaf B S hS) V) :=
+      (SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) V) :=
     preservesColimitsOfSize_shrink _
-  exact RingedSite.isColimitCokernelCoforkOver (smallEtaleRingedSite B S hS) hab hb V
+  exact Stacks.AlgebraicGeometry.RingedSite.isColimitCokernelCoforkOver (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) hab hb V
 
 /-- **Stacks 03EN, the cokernel half, on the small étale site of a scheme at the module
 universe of the schemes.**  If `𝓕` is the cokernel of `a : 𝓠 ⟶ 𝓟` then `𝓗om_𝒪(𝓕, 𝓖)` is the
 kernel of the dual of `a`. -/
-noncomputable def isLimit_kernelFork_internalHomSheafPre (hab : a ≫ b = 0)
+noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.isLimit_kernelFork_internalHomSheafPre (hab : a ≫ b = 0)
     (hb : IsColimit (CokernelCofork.ofπ b hab)) :
-    IsLimit (KernelFork.ofι (internalHomSheafPre B S hS b G)
-      (internalHomSheafPre_comp_internalHomSheafPre B S hS G hab)) := by
+    IsLimit (KernelFork.ofι (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS b G)
+      (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre_comp_internalHomSheafPre B S hS G hab)) := by
   haveI := (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).full
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).full
   haveI := (Stacks.SheafOfModules.moduleULiftFullyFaithful.{u + 1, u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O)).faithful
-  have hbig := RingedSite.isLimit_kernelFork_internalHomPre (smallEtaleRingedSite B S hS) G hab
-    (fun V => isColimit_cokernelCofork_over B S hS hab hb V)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)).faithful
+  have hbig := Stacks.AlgebraicGeometry.RingedSite.isLimit_kernelFork_internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) G hab
+    (fun V => Stacks.AlgebraicGeometry.SmallEtale.isColimit_cokernelCofork_over B S hS hab hb V)
   -- the two parallel pairs are conjugate by the universe-lift comparisons
   have hcomm : ∀
     {A A' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O)}
-      (f : A ⟶ A'), (moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
-        RingedSite.internalHomPre (smallEtaleRingedSite B S hS) f (C := G) =
-      (ringedSiteModuleULift B S hS).map (internalHomSheafPre B S hS f G) ≫
-        (moduleULiftInternalHomSheafIso B S hS A G).hom := by
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O)}
+      (f : A ⟶ A'), (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A' G).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) f (C := G) =
+      (Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS).map (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS f G) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS A G).hom := by
     intro A A' f
-    rw [moduleULift_map_internalHomSheafPre]
+    rw [Stacks.AlgebraicGeometry.SmallEtale.moduleULift_map_internalHomSheafPre]
     simp
-  let α : parallelPair ((ringedSiteModuleULift B S hS).map
-        (internalHomSheafPre B S hS a G)) 0 ≅
-      parallelPair (RingedSite.internalHomPre (smallEtaleRingedSite B S hS) a (C := G)) 0 :=
-    parallelPair.ext (moduleULiftInternalHomSheafIso B S hS P G)
-      (moduleULiftInternalHomSheafIso B S hS Q G)
+  let α : parallelPair ((Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS).map
+        (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS a G)) 0 ≅
+      parallelPair (Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) a (C := G)) 0 :=
+    parallelPair.ext (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS P G)
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS Q G)
       (by
-        change (ringedSiteModuleULift B S hS).map (internalHomSheafPre B S hS a G) ≫
-            (moduleULiftInternalHomSheafIso B S hS Q G).hom =
-          (moduleULiftInternalHomSheafIso B S hS P G).hom ≫
-            RingedSite.internalHomPre (smallEtaleRingedSite B S hS) a (C := G)
+        change (Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS).map (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS a G) ≫
+            (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS Q G).hom =
+          (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS P G).hom ≫
+            Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) a (C := G)
         exact (hcomm a).symm)
       (by simp)
-  refine isLimitOfReflects (ringedSiteModuleULift B S hS) ?_
-  refine (isLimitMapConeForkEquiv' (ringedSiteModuleULift B S hS)
-    (internalHomSheafPre_comp_internalHomSheafPre B S hS G hab)).symm ?_
+  refine isLimitOfReflects (Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS) ?_
+  refine (isLimitMapConeForkEquiv' (Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre_comp_internalHomSheafPre B S hS G hab)).symm ?_
   refine (IsLimit.postcomposeHomEquiv α _) (IsLimit.ofIsoLimit hbig (Iso.symm (Fork.ext
-    (moduleULiftInternalHomSheafIso B S hS M G) ?_)))
-  change (moduleULiftInternalHomSheafIso B S hS M G).hom ≫
-      RingedSite.internalHomPre (smallEtaleRingedSite B S hS) b (C := G) =
-    (ringedSiteModuleULift B S hS).map (internalHomSheafPre B S hS b G) ≫
-      (moduleULiftInternalHomSheafIso B S hS P G).hom
+    (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS M G) ?_)))
+  change (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS M G).hom ≫
+      Stacks.AlgebraicGeometry.RingedSite.internalHomPre (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) b (C := G) =
+    (Stacks.AlgebraicGeometry.SmallEtale.ringedSiteModuleULift B S hS).map (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS b G) ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.moduleULiftInternalHomSheafIso B S hS P G).hom
   exact hcomm b
 
 /-- **Clause (6) of Stacks 0GNB for a module with a global presentation by finite free
 modules.**  This is not the clause itself: the clause asks for a presentation only
 étale-locally. -/
-theorem isQuasicoherentOnSite_internalHomSheaf_of_presentation
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_internalHomSheaf_of_presentation
     {I K : Type u} [Finite I] [Finite K]
     (ιP : I → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O) ⟶ P))
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O) ⟶ P))
     (hιP : IsColimit (Cofan.mk P ιP))
     (ιQ : K → (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS).O) ⟶ Q))
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O) ⟶ Q))
     (hιQ : IsColimit (Cofan.mk Q ιQ))
     (hab : a ≫ b = 0) (hb : IsColimit (CokernelCofork.ofπ b hab))
-    (hG : G.IsQuasicoherentOnSite) :
-    (internalHomSheaf B S hS M G).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_of_isLimit_kernelFork B S hS (internalHomSheafPre B S hS a G)
-    (isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan B S hS ιP hιP hG)
-    (isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan B S hS ιQ hιQ hG)
-    (isLimit_kernelFork_internalHomSheafPre B S hS G hab hb)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheaf B S hS M G)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_of_isLimit_kernelFork B S hS (Stacks.AlgebraicGeometry.SmallEtale.internalHomSheafPre B S hS a G)
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan B S hS ιP hιP hG)
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_internalHomSheaf_of_isColimit_cofan B S hS ιQ hιQ hG)
+    (Stacks.AlgebraicGeometry.SmallEtale.isLimit_kernelFork_internalHomSheafPre B S hS G hab hb)
 
 end Presentation
 

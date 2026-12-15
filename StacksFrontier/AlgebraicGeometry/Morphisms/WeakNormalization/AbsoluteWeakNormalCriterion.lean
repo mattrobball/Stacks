@@ -47,23 +47,25 @@ by `AlgebraicGeometry.pullbackRestrictIsoRestrict`.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An affine scheme is absolutely weakly normal exactly when its ring of global sections is. -/
-private theorem isAbsolutelyWeaklyNormal_iff_sections {Z : Scheme.{u}} [IsAffine Z] :
+private theorem isAbsolutelyWeaklyNormal_iff_sections {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] :
     IsAbsolutelyWeaklyNormal Z ↔ IsAbsolutelyWeaklyNormalRing Γ(Z, ⊤) :=
   ⟨fun h => h.forall_affineOpens isAbsolutelyWeaklyNormalRing_propertyIsLocal
-      ⟨⊤, isAffineOpen_top Z⟩,
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩,
     fun h => (isLocally_iff_exists_affineOpenCover _ Z).mpr
-      ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top Z⟩,
+      ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩,
         by simp [TopologicalSpace.IsOpenCover], fun _ => h⟩⟩
 
 /-- The restriction of a universal homeomorphism over `X` to an open subscheme of `X`. -/
@@ -72,26 +74,26 @@ abbrev UniversalHomeomorphismOver.restrict (Z : UniversalHomeomorphismOver X) (U
   ⟨Over.mk (Z.obj.hom ∣_ U), by
     have hZ := Z.property
     rw [universalHomeomorphism_iff] at hZ ⊢
-    exact MorphismProperty.of_isPullback (isPullback_morphismRestrict Z.obj.hom U).flip hZ⟩
+    exact MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict Z.obj.hom U).flip hZ⟩
 
 /-- The restriction of a morphism of universal homeomorphisms over `X` to an open subscheme. -/
 def UniversalHomeomorphismOver.restrictHom {Z W : UniversalHomeomorphismOver X} (m : Z ⟶ W)
     (U : X.Opens) : Z.restrict U ⟶ W.restrict U :=
   ObjectProperty.homMk (Over.homMk
     (m.hom.left.resLE (W.obj.hom ⁻¹ᵁ U) (Z.obj.hom ⁻¹ᵁ U)
-      (le_of_eq (by rw [← Scheme.Hom.comp_preimage, m.hom.w])))
+      (le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, m.hom.w])))
     (by
       rw [← cancel_mono U.ι]
-      simp only [Over.mk_left, Over.mk_hom, Category.assoc, morphismRestrict_ι]
-      rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, m.hom.w]))
+      simp only [Over.mk_left, Over.mk_hom, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, m.hom.w]))
 
 /-- The comparison of the restriction of a universal homeomorphism over `X` with its fibre
 product along the inclusion of the open subscheme. -/
 def UniversalHomeomorphismOver.restrictIsoPullback (Z : UniversalHomeomorphismOver X)
     (U : X.Opens) : UniversalHomeomorphismOver.pullback U.ι Z ≅ Z.restrict U :=
   ObjectProperty.isoMk _ (Over.isoMk
-    (pullbackSymmetry U.ι Z.obj.hom ≪≫ pullbackRestrictIsoRestrict Z.obj.hom U) (by
-      change (pullbackSymmetry U.ι Z.obj.hom ≪≫ pullbackRestrictIsoRestrict Z.obj.hom U).hom ≫
+    (pullbackSymmetry U.ι Z.obj.hom ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict Z.obj.hom U) (by
+      change (pullbackSymmetry U.ι Z.obj.hom ≪≫ AlgebraicGeometry.pullbackRestrictIsoRestrict Z.obj.hom U).hom ≫
         (Z.obj.hom ∣_ U) = pullback.fst U.ι Z.obj.hom
       simp))
 
@@ -109,52 +111,53 @@ private theorem isInitial_restrict_initial_to
     ((isInitial_restrict_initial U).to (Y.restrict U)).hom.left =
       ((initial.to Y).hom.left).resLE (Y.obj.hom ⁻¹ᵁ U)
         ((initial (UniversalHomeomorphismOver X)).obj.hom ⁻¹ᵁ U)
-        (le_of_eq (by rw [← Scheme.Hom.comp_preimage, (initial.to Y).hom.w])) := by
+        (le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, (initial.to Y).hom.w])) := by
   rw [(isInitial_restrict_initial U).hom_ext ((isInitial_restrict_initial U).to (Y.restrict U))
     (UniversalHomeomorphismOver.restrictHom (initial.to Y) U)]
   rfl
 
 /-- Being an isomorphism does not depend on the chosen description of the source open. -/
-theorem isIso_resLE_iff {A B : Scheme.{u}} (f : A ⟶ B) {U : B.Opens} {V : A.Opens}
+theorem isIso_resLE_iff {A B : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ B) {U : B.Opens} {V : A.Opens}
     (e : V ≤ f ⁻¹ᵁ U) (he : V = f ⁻¹ᵁ U) : IsIso (f.resLE U V e) ↔ IsIso (f ∣_ U) := by
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict]
-  exact Scheme.Hom.resLE_congr (f := f) (e := e) rfl he (MorphismProperty.isomorphisms Scheme)
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  exact AlgebraicGeometry.Scheme.Hom.resLE_congr (f := f) (e := e) rfl he (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
 
 /-- **Stacks Project, Tag 0EUS.** The canonical morphism from the absolute weak normalization of
 `X` to a universal homeomorphism `Y ⟶ X` is an isomorphism if and only if `Y` is absolutely
 weakly normal. -/
 @[stacks 0EUS "absolute_weak_normalization_iso_iff"]
-theorem isIso_initialTo_iff_isAbsolutelyWeaklyNormal (X : Scheme.{u})
+theorem isIso_initialTo_iff_isAbsolutelyWeaklyNormal (X : AlgebraicGeometry.Scheme.{u})
     [HasLocallyInitialUniversalHomeomorphismOver X] (Y : UniversalHomeomorphismOver X) :
     IsIso ((initial.to Y).hom.left) ↔ IsAbsolutelyWeaklyNormal Y.obj.left := by
   have hlocal : ∀ U : X.affineOpens,
       IsIso (((initial.to Y).hom.left) ∣_ (Y.obj.hom ⁻¹ᵁ U.val)) ↔
         IsAbsolutelyWeaklyNormal (Y.obj.hom ⁻¹ᵁ U.val).toScheme := by
     intro U
-    have hUaff : IsAffine U.val.toScheme := U.property
-    have hYaff : IsAffine (Y.obj.hom ⁻¹ᵁ U.val).toScheme :=
+    have hUaff : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+    have hYaff : AlgebraicGeometry.IsAffine (Y.obj.hom ⁻¹ᵁ U.val).toScheme :=
       isAffine_of_universalHomeomorphism (Y.obj.hom ∣_ U.val) (Y.restrict U.val).property
     set hA := isInitial_restrict_initial (X := X) U.val with hAdef
     have hstep : IsIso (((initial.to Y).hom.left) ∣_ (Y.obj.hom ⁻¹ᵁ U.val)) ↔
         IsIso ((hA.to (Y.restrict U.val)).hom.left) := by
       rw [hAdef, isInitial_restrict_initial_to U.val Y]
-      exact (isIso_resLE_iff _ _ (by rw [← Scheme.Hom.comp_preimage, (initial.to Y).hom.w])).symm
+      exact (isIso_resLE_iff _ _ (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, (initial.to Y).hom.w])).symm
     rw [hstep, isAbsolutelyWeaklyNormal_iff_sections]
     refine ⟨fun h => ?_, fun h => isIso_of_isInitial_universalHomeomorphismOver hA _ h⟩
     exact isAbsolutelyWeaklyNormalRing_propertyIsLocal.of_ringEquiv
-      (Scheme.Γ.mapIso
+      (AlgebraicGeometry.Scheme.Γ.mapIso
         (asIso ((hA.to (Y.restrict U.val)).hom.left)).op).symm.commRingCatIsoToRingEquiv
       (isAbsolutelyWeaklyNormalRing_of_isInitial_universalHomeomorphismOver hA)
   have hsup : ⨆ U : X.affineOpens, Y.obj.hom ⁻¹ᵁ U.val = ⊤ :=
-    Scheme.Hom.iSup_preimage_eq_top _ (iSup_affineOpens_eq_top X)
+    AlgebraicGeometry.Scheme.Hom.iSup_preimage_eq_top _ (AlgebraicGeometry.iSup_affineOpens_eq_top X)
   refine ⟨fun h => (isLocally_iff_exists_openCover isAbsolutelyWeaklyNormalRing_propertyIsLocal
       Y.obj.left).mpr ⟨X.affineOpens, fun U => Y.obj.hom ⁻¹ᵁ U.val,
         TopologicalSpace.IsOpenCover.mk hsup, fun U => (hlocal U).mp
-          (IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms Scheme) h _)⟩,
-    fun h => IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
+          (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme) h _)⟩,
+    fun h => AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
       (fun U : X.affineOpens => Y.obj.hom ⁻¹ᵁ U.val) hsup fun U => (hlocal U).mpr
         (isLocally_open isAbsolutelyWeaklyNormalRing_propertyIsLocal Y.obj.left h _)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,19 +42,21 @@ Zariski site, and `E` an object of `D(𝒪_S)`. If `E` is `m`-pseudo-coherent th
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The family of all opens of a scheme covers the final object of its small Zariski site. -/
 public theorem coversTop_id_opens :
@@ -76,28 +78,28 @@ Zariski site of `S` localized at `V` with `𝒪_V`-modules, it is the direct ima
 immersion `V ↪ S`. -/
 public noncomputable def opensRestrictionSection (V : S.Opens) :
     SheafOfModules.{u} (S.ringCatSheaf.over V) ⥤ SheafOfModules.{u} S.ringCatSheaf :=
-  (Scheme.Modules.overEquiv V).functor ⋙ Scheme.Modules.pushforward V.ι
+  (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor ⋙ AlgebraicGeometry.Scheme.Modules.pushforward V.ι
 
 /-- The section `opensRestrictionSection` is left exact. -/
 public noncomputable instance preservesFiniteLimits_opensRestrictionSection (V : S.Opens) :
     PreservesFiniteLimits (opensRestrictionSection S V) :=
-  comp_preservesFiniteLimits (Scheme.Modules.overEquiv V).functor
-    (Scheme.Modules.pushforward V.ι)
+  comp_preservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor
+    (AlgebraicGeometry.Scheme.Modules.pushforward V.ι)
 
 /-- `opensRestrictionSection` is a section of restriction to the slice over `V`. -/
 public noncomputable def opensRestrictionSectionIso (V : S.Opens) :
     opensRestrictionSection S V ⋙ SheafOfModules.overFunctor.{u} S.ringCatSheaf V ≅ 𝟭 _ :=
   have h : (opensRestrictionSection S V ⋙ SheafOfModules.overFunctor.{u} S.ringCatSheaf V) ⋙
-      (Scheme.Modules.overEquiv V).functor ≅ (Scheme.Modules.overEquiv V).functor :=
+      (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor ≅ (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor :=
     Functor.isoWhiskerLeft (opensRestrictionSection S V)
-        (Scheme.Modules.overFunctorEquiv V) ≪≫
-      Functor.isoWhiskerLeft (Scheme.Modules.overEquiv V).functor
-        (Scheme.Modules.restrictFunctorAdjCounitIso V.ι) ≪≫
-      (Scheme.Modules.overEquiv V).functor.rightUnitor
+        (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv V) ≪≫
+      Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso V.ι) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.overEquiv V).functor.rightUnitor
   (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ (Scheme.Modules.overEquiv V).unitIso ≪≫
-    Functor.isoWhiskerRight h (Scheme.Modules.overEquiv V).inverse ≪≫
-    (Scheme.Modules.overEquiv V).unitIso.symm
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.overEquiv V).unitIso ≪≫
+    Functor.isoWhiskerRight h (AlgebraicGeometry.Scheme.Modules.overEquiv V).inverse ≪≫
+    (AlgebraicGeometry.Scheme.Modules.overEquiv V).unitIso.symm
 
 /-- The associated-module functor of the small étale site of the slice of `S` over an open `V` is
 left exact. -/
@@ -117,7 +119,7 @@ public theorem preservesFiniteLimits_pullback_sliceStructureMap (V : S.Opens) :
       Functor.leftUnitor _)
 
 variable [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
 /-- If `E` is `m`-pseudo-coherent on the small Zariski site of `S` then `ε^*E` is
@@ -129,7 +131,7 @@ variable [HasDerivedCategory.{d}
   `AlgebraicGeometry.SmallEtale.associatedModuleToPseudoCoherent`.", sga "6 I 2.13" "special case"]
 public theorem pseudoCoherentToAssociatedModule_of_slice_exact
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
     (m : ℤ) :
     PseudoCoherentToAssociatedModule B S hS E m := by
   intro hE
@@ -138,7 +140,7 @@ public theorem pseudoCoherentToAssociatedModule_of_slice_exact
     fun V => asIso (SheafOfModules.pullbackObjUnitToUnit.{u} (sliceStructureMap B S hS V))
   exact AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_mapDerivedCategory_of_hypotheses
     (X := smallEtaleRingedSite B S hS)
-    (Y := S.zariskiRingedSite)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S))
     (opensToSmallEtale B S hS) (associatedModuleOfSheaf B S hS)
     G
     (additive_associatedModuleOfSheaf B S hS)
@@ -156,3 +158,4 @@ public theorem pseudoCoherentToAssociatedModule_of_slice_exact
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

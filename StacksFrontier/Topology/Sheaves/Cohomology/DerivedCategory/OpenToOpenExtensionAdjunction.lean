@@ -109,7 +109,7 @@ space, and a second registration would claim the lemma twice.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe u
 
@@ -120,7 +120,7 @@ variable {Z : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology Z) RingCat.{u})
 /-- **A morphism invertible after restriction to `U` is invertible after restriction to any
 smaller open.** Invertibility after restriction to an open is invertibility on every stalk
 inside it, and the stalks inside `V` are among the stalks inside `U`. -/
-theorem isIso_jStar_map_of_le (V U : Opens Z) (hVU : V ≤ U)
+theorem _root_.Stacks.ExtensionByZeroModules.isIso_jStar_map_of_le (V U : Opens Z) (hVU : V ≤ U)
     {M N : SheafOfModules.{u} O} (φ : M ⟶ N) (hφ : IsIso ((jStar U O).map φ)) :
     IsIso ((jStar V O).map φ) :=
   Stacks.Cohomology.ExtensionByZeroBaseChange.isIso_jStar_map_of_stalk_isIso O V φ
@@ -131,7 +131,7 @@ theorem isIso_jStar_map_of_le (V U : Opens Z) (hVU : V ≤ U)
 open immersion.  It is the transpose, along `j_! ⊣ j^*`, of the inverse of the identification
 `j^* j_* ≅ id` of `ExtensionByZeroModules.jStarPushIso`: extend by zero the comparison of a
 module with the restriction of its pushforward, then apply the counit. -/
-def jShriekToJPush (U : Opens Z) : jShriek U O ⟶ jPush U O where
+def _root_.Stacks.ExtensionByZeroModules.jShriekToJPush (U : Opens Z) : jShriek U O ⟶ jPush U O where
   app M := (jShriek U O).map ((jStarPushIso U O).inv.app M) ≫
     (jShriekAdjunction U O).counit.app ((jPush U O).obj M)
   naturality M N f := by
@@ -146,7 +146,7 @@ def jShriekToJPush (U : Opens Z) : jShriek U O ⟶ jPush U O where
 precomposed with the unit of `j_! ⊣ j^*`, the comparison is the inverse of the identification
 `j^* j_* ≅ id`.  This is the transpose relation written out, and it is the triangle identity of
 `ExtensionByZeroModules.jShriekAdjunction` together with the naturality of its unit. -/
-theorem unit_comp_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u} (resRing U O)) :
+theorem _root_.Stacks.ExtensionByZeroModules.unit_comp_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u} (resRing U O)) :
     (jShriekAdjunction U O).unit.app M ≫ (jStar U O).map ((jShriekToJPush O U).app M) =
       (jStarPushIso U O).inv.app M := by
   have hu := (jShriekAdjunction U O).unit.naturality ((jStarPushIso U O).inv.app M)
@@ -161,7 +161,7 @@ theorem unit_comp_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u}
 `ExtensionByZeroModules.unit_comp_jStar_map_jShriekToJPush` it becomes, after precomposition with
 the unit of `j_! ⊣ j^*`, the inverse of an isomorphism; and that unit is itself invertible
 ([Stacks, Tag 00AB], `ExtensionByZeroModules.isIso_jShriekAdjunction_unit`). -/
-instance isIso_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u} (resRing U O)) :
+instance _root_.Stacks.ExtensionByZeroModules.isIso_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u} (resRing U O)) :
     IsIso ((jStar U O).map ((jShriekToJPush O U).app M)) := by
   have := isIso_jShriekAdjunction_unit U O
   have : IsIso ((jShriekAdjunction U O).unit.app M) := inferInstance
@@ -174,7 +174,7 @@ instance isIso_jStar_map_jShriekToJPush (U : Opens Z) (M : SheafOfModules.{u} (r
 /-- **Extension by zero and the pushforward agree after restriction to a smaller open.** For
 `V ≤ U` the comparison `ExtensionByZeroModules.jShriekToJPush` becomes invertible after
 restricting to `V`: both readings compute restriction from `U` to `V`. -/
-def jShriekJStarIsoJPushJStar {V U : Opens Z} (hVU : V ≤ U) :
+def _root_.Stacks.ExtensionByZeroModules.jShriekJStarIsoJPushJStar {V U : Opens Z} (hVU : V ≤ U) :
     jShriek U O ⋙ jStar V O ≅ jPush U O ⋙ jStar V O :=
   haveI : ∀ M, IsIso ((jStar V O).map ((jShriekToJPush O U).app M)) := fun M =>
     isIso_jStar_map_of_le O V U hVU _ (isIso_jStar_map_jShriekToJPush O U M)
@@ -232,7 +232,7 @@ along `U` followed by restriction to `V` — the displayed restriction — becau
 def openModuleExtensionAdjunction (V U : Opens X.carrier) (hVU : V ≤ U) :
     openModuleExtension X V U hVU ⊣ openModuleRestriction X V U hVU :=
   Adjunction.ofNatIsoRight
-    ((jShriekAdjunction V (underlyingRingSheaf X)).comp
+    ((ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)).comp
       (jStarAdjunction U (underlyingRingSheaf X)))
     (jShriekJStarIsoJPushJStar (underlyingRingSheaf X) hVU).symm
 
@@ -244,7 +244,7 @@ space. -/
 def openModuleDerivedAdjunction (V U : Opens X.carrier) (hVU : V ≤ U) :
     (openModuleExtension X V U hVU).mapDerivedCategory ⊣
       (openModuleRestriction X V U hVU).mapDerivedCategory :=
-  (openModuleExtensionAdjunction V U hVU).mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory (openModuleExtensionAdjunction V U hVU))
 
 /-- **Restriction between two opens preserves K-injectivity.** The displayed restriction of
 Situation 0D67 from `U` to `V` carries a K-injective complex of `𝒪_U`-modules to a K-injective
@@ -293,8 +293,8 @@ theorem exists_jShriek_complexMap (V U : Opens X.carrier) (hVU : V ≤ U)
           ((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj J,
       DerivedCategory.Q.map
-        ((Adjunction.mapHomologicalComplexAdjunction
-          (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t) =
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+          (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t) =
         g := by
   have : CochainComplex.IsKInjective (((jStar V (underlyingRingSheaf X)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex
@@ -303,8 +303,8 @@ theorem exists_jShriek_complexMap (V U : Opens X.carrier) (hVU : V ≤ U)
     C (((jStar V (underlyingRingSheaf X)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj J)) g
-  refine ⟨((Adjunction.mapHomologicalComplexAdjunction
-    (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _).symm f, ?_⟩
+  refine ⟨((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+    (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _).symm f, ?_⟩
   rw [Equiv.apply_symm_apply]
   exact hf
 
@@ -313,13 +313,13 @@ complexes is degreewise the unit of `ExtensionByZeroModules.jShriekAdjunction`, 
 invertible by [Stacks, Tag 00AB]; a degreewise isomorphism of complexes is an isomorphism. -/
 instance isIso_jShriekComplexAdjunction_unit_app (V : Opens X.carrier)
     (C : CochainComplex (SheafOfModules.{u} (restrictedRingSheaf X V)) ℤ) :
-    IsIso ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C) := by
+    IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C) := by
   have := isIso_jShriekAdjunction_unit V (underlyingRingSheaf X)
-  have : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C).f n) :=
+  have : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C).f n) :=
     fun n => by
-      change IsIso ((jShriekAdjunction V (underlyingRingSheaf X)).unit.app (C.X n))
+      change IsIso ((ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)).unit.app (C.X n))
       infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
@@ -344,27 +344,27 @@ theorem exists_jShriek_complexMap_quasiIso (V U : Opens X.carrier) (hVU : V ≤ 
           ((jShriek U (underlyingRingSheaf X)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj J,
       DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction
-            (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t) =
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+            (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t) =
           g.hom ∧
         QuasiIso (((jStar V (underlyingRingSheaf X)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map t) := by
   obtain ⟨t, ht⟩ := exists_jShriek_complexMap V U hVU C J g.hom
   refine ⟨t, ht, ?_⟩
-  have hkey : (Adjunction.mapHomologicalComplexAdjunction
-        (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C ≫
+  have hkey : (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C ≫
         ((jStar V (underlyingRingSheaf X)).mapHomologicalComplex (ComplexShape.up ℤ)).map t =
-      (Adjunction.mapHomologicalComplexAdjunction
-        (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t := by
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+        (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t := by
     simp [Adjunction.homEquiv_unit]
   rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
-  have : IsIso (DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t)) := by
+  have : IsIso (DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).homEquiv C _ t)) := by
     rw [ht]
     exact g.isIso_hom
   exact IsIso.of_isIso_fac_left (f := DerivedCategory.Q.map
-    ((Adjunction.mapHomologicalComplexAdjunction
-      (jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C))
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
+      (ExtensionByZeroModules.jShriekAdjunction V (underlyingRingSheaf X)) (ComplexShape.up ℤ)).unit.app C))
     (by rw [← DerivedCategory.Q.map_comp, hkey])
 
 end Stacks.DerivedGlueing

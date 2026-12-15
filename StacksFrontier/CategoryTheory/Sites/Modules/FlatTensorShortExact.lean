@@ -89,8 +89,8 @@ variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (R : Sheaf J CommRingCat.{u})
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory
 
 /-- A functor preserving finite colimits sends a short exact sequence to an exact sequence
 with epimorphic last map. -/

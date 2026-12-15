@@ -20,6 +20,7 @@ We also record that adjoining finitely many algebraic elements to `K` gives a fi
 
 public noncomputable section
 
+namespace Stacks
 add_to_stacks 09GH "for a finite set `S` of elements integral over `K`, which over a field is \
   the same as algebraic" IntermediateField.finiteDimensional_adjoin
 
@@ -71,3 +72,4 @@ theorem IntermediateField.finiteDimensional_adjoin_range_of_isAlgebraic {K L : T
   IntermediateField.finiteDimensional_adjoin <| by
     rintro _ ⟨i, rfl⟩
     exact (hα i).isIntegral
+end Stacks

@@ -52,15 +52,17 @@ A functor whose left adjoint preserves monomorphisms preserves injective objects
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03M9**, as the predicate `AlgebraicGeometry.Space.PushforwardPreservesQuasicoherence`:
@@ -123,3 +125,4 @@ theorem injective_quasicoherentPushforward_obj_of_isFlat (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

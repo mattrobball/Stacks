@@ -85,7 +85,7 @@ this one builds on: `projectionFormulaMap` is a semireducible definition, so
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry
 

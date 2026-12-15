@@ -53,13 +53,13 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
 /-- The kernel of the presentation `Pₙ → B` is the augmentation ideal. -/
 theorem conormalExtension_ker (n : SimplexCategoryᵒᵖ) :
-    (conormalExtension A B n).ker = augmentationIdeal A B n := rfl
+    (conormalExtension A B n).ker = CommAlgCat.augmentationIdeal A B n := rfl
 
 /-- The first differential of the Moore complex is the difference of the two faces. -/
 theorem conormalMooreComplex_d_one_zero :
@@ -103,7 +103,7 @@ theorem conormalSimplicialModule_map_mk {i j : SimplexCategoryᵒᵖ} (f : i ⟶
 theorem conormalSimplicialModule_delta_mk (n : ℕ) (i : Fin (n + 2))
     (y : (conormalExtension A B (op ⦋n + 1⦌)).ker)
     (z : (conormalExtension A B (op ⦋n⦌)).ker)
-    (hz : z.val = (standardResolution A B).left.δ i y.val) :
+    (hz : z.val = (CommAlgCat.standardResolution A B).left.δ i y.val) :
     (conormalSimplicialModule A B).δ i (Algebra.Extension.Cotangent.mk y) =
       Algebra.Extension.Cotangent.mk z :=
   conormalSimplicialModule_map_mk A B (SimplexCategory.δ i).op y z hz
@@ -111,8 +111,8 @@ theorem conormalSimplicialModule_delta_mk (n : ℕ) (i : Fin (n + 2))
 /-- The alternating sum of the two faces, computed on conormal classes. -/
 theorem conormalDelta_sub_mk (w : (conormalExtension A B (op ⦋0 + 1⦌)).ker)
     (z₀ z₁ z : (conormalExtension A B (op ⦋0⦌)).ker)
-    (h₀ : z₀.val = (standardResolution A B).left.δ (0 : Fin 2) w.val)
-    (h₁ : z₁.val = (standardResolution A B).left.δ (1 : Fin 2) w.val)
+    (h₀ : z₀.val = (CommAlgCat.standardResolution A B).left.δ (0 : Fin 2) w.val)
+    (h₁ : z₁.val = (CommAlgCat.standardResolution A B).left.δ (1 : Fin 2) w.val)
     (hz : z.val = z₀.val - z₁.val) :
     (conormalSimplicialModule A B).δ (0 : Fin 2) (Algebra.Extension.Cotangent.mk w) -
         (conormalSimplicialModule A B).δ (1 : Fin 2) (Algebra.Extension.Cotangent.mk w) =
@@ -127,9 +127,9 @@ theorem conormalDelta_sub_mk (w : (conormalExtension A B (op ⦋0 + 1⦌)).ker)
 /-- The alternating sum of the three faces, computed on conormal classes. -/
 theorem conormalDelta_alt_mk (w : (conormalExtension A B (op ⦋1 + 1⦌)).ker)
     (z₀ z₁ z₂ z : (conormalExtension A B (op ⦋1⦌)).ker)
-    (h₀ : z₀.val = (standardResolution A B).left.δ (0 : Fin 3) w.val)
-    (h₁ : z₁.val = (standardResolution A B).left.δ (1 : Fin 3) w.val)
-    (h₂ : z₂.val = (standardResolution A B).left.δ (2 : Fin 3) w.val)
+    (h₀ : z₀.val = (CommAlgCat.standardResolution A B).left.δ (0 : Fin 3) w.val)
+    (h₁ : z₁.val = (CommAlgCat.standardResolution A B).left.δ (1 : Fin 3) w.val)
+    (h₂ : z₂.val = (CommAlgCat.standardResolution A B).left.δ (2 : Fin 3) w.val)
     (hz : z.val = z₀.val - z₁.val + z₂.val) :
     (conormalSimplicialModule A B).δ (0 : Fin 3) (Algebra.Extension.Cotangent.mk w) -
         (conormalSimplicialModule A B).δ (1 : Fin 3) (Algebra.Extension.Cotangent.mk w) +
@@ -153,14 +153,14 @@ theorem surjective_conormalMooreComplex_d_one_zero :
   rw [conormalMooreComplex_d_one_zero]
   intro c
   obtain ⟨y, hy⟩ := Algebra.Extension.Cotangent.mk_surjective c
-  have hw := varOne_sub_mem_augmentationIdeal A B y.val y.property
-  refine ⟨Algebra.Extension.Cotangent.mk ⟨standardResolutionVarOne A B y.val -
-    standardResolutionVarOne A B 0, hw⟩, ?_⟩
+  have hw := CommAlgCat.varOne_sub_mem_augmentationIdeal A B y.val y.property
+  refine ⟨Algebra.Extension.Cotangent.mk ⟨CommAlgCat.standardResolutionVarOne A B y.val -
+    CommAlgCat.standardResolutionVarOne A B 0, hw⟩, ?_⟩
   rw [← hy]
   exact conormalDelta_sub_mk A B ⟨_, hw⟩
-    ⟨_, delta_mem_augmentationIdeal A B 0 (0 : Fin 2) _ hw⟩
-    ⟨_, delta_mem_augmentationIdeal A B 0 (1 : Fin 2) _ hw⟩ y rfl rfl
-    (delta_varOne_sub A B y.val y.property).symm
+    ⟨_, CommAlgCat.delta_mem_augmentationIdeal A B 0 (0 : Fin 2) _ hw⟩
+    ⟨_, CommAlgCat.delta_mem_augmentationIdeal A B 0 (1 : Fin 2) _ hw⟩ y rfl rfl
+    (CommAlgCat.delta_varOne_sub A B y.val y.property).symm
 
 /-- The degree-zero homology of the Moore complex of the simplicial conormal module vanishes. -/
 theorem isZero_conormalMooreComplex_homology_zero :
@@ -187,44 +187,44 @@ theorem exact_conormalDelta (c : (conormalSimplicialModule A B).obj (op ⦋0 + 1
         (conormalSimplicialModule A B).δ (1 : Fin 3) +
         (conormalSimplicialModule A B).δ (2 : Fin 3)) c' = c := by
   obtain ⟨w, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective c
-  set p : (standardResolution A B).left.obj (op ⦋1⦌) := w.val
-  have hpker : p ∈ augmentationIdeal A B (op ⦋1⦌) := w.property
-  have hd₀ := delta_mem_augmentationIdeal A B 0 (0 : Fin 2) p hpker
-  have hd₁ := delta_mem_augmentationIdeal A B 0 (1 : Fin 2) p hpker
+  set p : (CommAlgCat.standardResolution A B).left.obj (op ⦋1⦌) := w.val
+  have hpker : p ∈ CommAlgCat.augmentationIdeal A B (op ⦋1⦌) := w.property
+  have hd₀ := CommAlgCat.delta_mem_augmentationIdeal A B 0 (0 : Fin 2) p hpker
+  have hd₁ := CommAlgCat.delta_mem_augmentationIdeal A B 0 (1 : Fin 2) p hpker
   have hc1 : Algebra.Extension.Cotangent.mk (P := conormalExtension A B (op ⦋0⦌))
-      ⟨(standardResolution A B).left.δ (0 : Fin 2) p -
-        (standardResolution A B).left.δ (1 : Fin 2) p,
+      ⟨(CommAlgCat.standardResolution A B).left.δ (0 : Fin 2) p -
+        (CommAlgCat.standardResolution A B).left.δ (1 : Fin 2) p,
         Ideal.sub_mem _ hd₀ hd₁⟩ = 0 :=
     (conormalDelta_sub_mk A B w ⟨_, hd₀⟩ ⟨_, hd₁⟩ ⟨_, Ideal.sub_mem _ hd₀ hd₁⟩
       rfl rfl rfl).symm.trans hc
   have hsq := (Algebra.Extension.Cotangent.mk_eq_zero_iff _).1 hc1
-  obtain ⟨v, hvmem, hv⟩ := exists_sq_of_mem_sq A B _ hsq
-  have hvker : v ∈ augmentationIdeal A B (op ⦋1⦌) := Ideal.pow_le_self two_ne_zero hvmem
-  have hv' : (standardResolution A B).left.δ (0 : Fin 2) v -
-      (standardResolution A B).left.δ (1 : Fin 2) v =
-      (standardResolution A B).left.δ (0 : Fin 2) p -
-        (standardResolution A B).left.δ (1 : Fin 2) p := hv
-  have hcycle : (standardResolution A B).left.δ (0 : Fin 2) (p - v) -
-      (standardResolution A B).left.δ (1 : Fin 2) (p - v) = 0 := by
+  obtain ⟨v, hvmem, hv⟩ := CommAlgCat.exists_sq_of_mem_sq A B _ hsq
+  have hvker : v ∈ CommAlgCat.augmentationIdeal A B (op ⦋1⦌) := Ideal.pow_le_self two_ne_zero hvmem
+  have hv' : (CommAlgCat.standardResolution A B).left.δ (0 : Fin 2) v -
+      (CommAlgCat.standardResolution A B).left.δ (1 : Fin 2) v =
+      (CommAlgCat.standardResolution A B).left.δ (0 : Fin 2) p -
+        (CommAlgCat.standardResolution A B).left.δ (1 : Fin 2) p := hv
+  have hcycle : (CommAlgCat.standardResolution A B).left.δ (0 : Fin 2) (p - v) -
+      (CommAlgCat.standardResolution A B).left.δ (1 : Fin 2) (p - v) = 0 := by
     rw [map_sub, map_sub, sub_sub_sub_comm, hv', sub_self]
-  obtain ⟨y, hy⟩ := standardResolution_exists_of_delta_sub_delta_eq_zero A B (p - v) hcycle
-  have hyker : y ∈ augmentationIdeal A B (op ⦋2⦌) := by
-    have e₀ := standardResolution_augmentation_δ A B 1 (0 : Fin 3) y
-    have e₁ := standardResolution_augmentation_δ A B 1 (1 : Fin 3) y
-    have e₂ := standardResolution_augmentation_δ A B 1 (2 : Fin 3) y
-    have key : (standardResolution A B).hom.app (op ⦋1⦌)
-        ((standardResolution A B).left.δ (0 : Fin 3) y -
-          (standardResolution A B).left.δ (1 : Fin 3) y +
-          (standardResolution A B).left.δ (2 : Fin 3) y) =
-        (standardResolution A B).hom.app (op ⦋2⦌) y := by
+  obtain ⟨y, hy⟩ := CommAlgCat.standardResolution_exists_of_delta_sub_delta_eq_zero A B (p - v) hcycle
+  have hyker : y ∈ CommAlgCat.augmentationIdeal A B (op ⦋2⦌) := by
+    have e₀ := CommAlgCat.standardResolution_augmentation_δ A B 1 (0 : Fin 3) y
+    have e₁ := CommAlgCat.standardResolution_augmentation_δ A B 1 (1 : Fin 3) y
+    have e₂ := CommAlgCat.standardResolution_augmentation_δ A B 1 (2 : Fin 3) y
+    have key : (CommAlgCat.standardResolution A B).hom.app (op ⦋1⦌)
+        ((CommAlgCat.standardResolution A B).left.δ (0 : Fin 3) y -
+          (CommAlgCat.standardResolution A B).left.δ (1 : Fin 3) y +
+          (CommAlgCat.standardResolution A B).left.δ (2 : Fin 3) y) =
+        (CommAlgCat.standardResolution A B).hom.app (op ⦋2⦌) y := by
       rw [map_add, map_sub, e₀, e₁, e₂]
       ring
-    rw [hy, map_sub, show (standardResolution A B).hom.app (op ⦋1⦌) p = 0 from hpker,
-      show (standardResolution A B).hom.app (op ⦋1⦌) v = 0 from hvker, sub_zero] at key
+    rw [hy, map_sub, show (CommAlgCat.standardResolution A B).hom.app (op ⦋1⦌) p = 0 from hpker,
+      show (CommAlgCat.standardResolution A B).hom.app (op ⦋1⦌) v = 0 from hvker, sub_zero] at key
     exact key.symm
-  have he₀ := delta_mem_augmentationIdeal A B 1 (0 : Fin 3) y hyker
-  have he₁ := delta_mem_augmentationIdeal A B 1 (1 : Fin 3) y hyker
-  have he₂ := delta_mem_augmentationIdeal A B 1 (2 : Fin 3) y hyker
+  have he₀ := CommAlgCat.delta_mem_augmentationIdeal A B 1 (0 : Fin 3) y hyker
+  have he₁ := CommAlgCat.delta_mem_augmentationIdeal A B 1 (1 : Fin 3) y hyker
+  have he₂ := CommAlgCat.delta_mem_augmentationIdeal A B 1 (2 : Fin 3) y hyker
   have hvzero : Algebra.Extension.Cotangent.mk
       (P := conormalExtension A B (op ⦋1⦌)) ⟨v, hvker⟩ = 0 :=
     (Algebra.Extension.Cotangent.mk_eq_zero_iff _).2 hvmem

@@ -48,7 +48,8 @@ Three nearby notions are not this one.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w v' u' w'
 
@@ -73,3 +74,4 @@ noncomputable abbrev IsFlatOver
         ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).map f.fSharpInverseImage)).obj F)
 
 end AlgebraicGeometry.RingedToposHom
+end Stacks

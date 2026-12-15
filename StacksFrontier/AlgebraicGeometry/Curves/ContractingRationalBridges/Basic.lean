@@ -36,52 +36,54 @@ nodality and global-sections conditions on `X` are not part of the definition.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An integral irreducible component is a rational bridge if the closure of its complement is
 nonempty, the intersection has degree two over its global functions, and its genus is zero. -/
 @[stacks 0E3M "rational_bridge"]
-def IsRationalBridge (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (C : X.IdealSheafData) : Prop :=
-  ∃ hIntegral : IsIntegral C.subscheme,
-    letI : IsIntegral C.subscheme := hIntegral
+def IsRationalBridge (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (C : X.IdealSheafData) : Prop :=
+  ∃ hIntegral : AlgebraicGeometry.IsIntegral C.subscheme,
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
-      (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
+      (AlgebraicGeometry.isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
     (C.support : Set X) ∈ irreducibleComponents X ∧ Nonempty (complementaryCurve C) ∧
       (let I := intersectionWithComplementaryCurveIdeal C
         let i : I.subscheme ⟶ C.subscheme :=
-          Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
+          AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
         letI : Algebra Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) := i.appTop.hom.toAlgebra
         Module.finrank Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) = 2) ∧
       genus C.subscheme.toSpecΓ = 0
 
 /-- The defining conditions for a rational bridge. -/
-@[simp] theorem isRationalBridge_iff (k : Type u) [Field k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] (C : X.IdealSheafData) :
+@[simp] theorem isRationalBridge_iff (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (C : X.IdealSheafData) :
     IsRationalBridge k X C ↔
-      ∃ hIntegral : IsIntegral C.subscheme,
-        letI : IsIntegral C.subscheme := hIntegral
+      ∃ hIntegral : AlgebraicGeometry.IsIntegral C.subscheme,
+        letI : AlgebraicGeometry.IsIntegral C.subscheme := hIntegral
         letI : Field Γ(C.subscheme, ⊤) :=
-          (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
+          (AlgebraicGeometry.isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
         (C.support : Set X) ∈ irreducibleComponents X ∧ Nonempty (complementaryCurve C) ∧
           (let I := intersectionWithComplementaryCurveIdeal C
             let i : I.subscheme ⟶ C.subscheme :=
-              Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
+              AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
             letI : Algebra Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) := i.appTop.hom.toAlgebra
             Module.finrank Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) = 2) ∧
           genus C.subscheme.toSpecΓ = 0 := Iff.rfl
 
 namespace IsRationalBridge
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-  [IsProper (X ↘ Spec (.of k))] {C : X.IdealSheafData}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData}
 
 /-- A rational bridge is integral. -/
-theorem isIntegral (hC : IsRationalBridge k X C) : IsIntegral C.subscheme := hC.1
+theorem isIntegral (hC : IsRationalBridge k X C) : AlgebraicGeometry.IsIntegral C.subscheme := hC.1
 
 /-- A rational bridge is an irreducible component. -/
 theorem support_mem_irreducibleComponents (hC : IsRationalBridge k X C) :
@@ -95,17 +97,18 @@ theorem complementaryCurve_nonempty (hC : IsRationalBridge k X C) :
 global functions on the bridge. -/
 theorem intersection_finrank_eq_two (hC : IsRationalBridge k X C) :
     let I := intersectionWithComplementaryCurveIdeal C
-    let i : I.subscheme ⟶ C.subscheme := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
+    let i : I.subscheme ⟶ C.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ I)
     letI : Algebra Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) := i.appTop.hom.toAlgebra
     Module.finrank Γ(C.subscheme, ⊤) Γ(I.subscheme, ⊤) = 2 := hC.2.2.2.1
 
 /-- A rational bridge has genus zero. -/
 theorem genus_eq_zero (hC : IsRationalBridge k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
-      (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
+      (AlgebraicGeometry.isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
     genus C.subscheme.toSpecΓ = 0 := hC.2.2.2.2
 
 end IsRationalBridge
 
 end AlgebraicGeometry
+end Stacks

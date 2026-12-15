@@ -58,7 +58,7 @@ def affineOpenCohomologyIsoRestrictBaseTopDegreeCohomology
             Γ(((S.restrictBase V).affineBaseOver).left, ⊤) =>
         (ModuleCat.restrictScalars (Scheme.Opens.topIso V).inv.hom).obj
           ((ModuleCat.restrictScalars φ).obj
-            (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).obj
+            (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).obj
               ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F'))))
       (S.restrictBase_appTop_eq_algebraMap V).symm)
 

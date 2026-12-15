@@ -70,9 +70,10 @@ in which that is recorded.
 * [Stacks Project, Tag 0DZ7](https://stacks.math.columbia.edu/tag/0DZ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -1146,3 +1147,4 @@ theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_localization_of_sqZero
 end Deformation
 
 end
+end Stacks

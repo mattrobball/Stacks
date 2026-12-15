@@ -19,16 +19,18 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `isIso_conormalMap_firstOrderThickening_of_isPullback_of_isFlat`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (Y : ClosedSubspaces B S hS Y'.obj)
 
 /-! ### Condition (1) read at an arbitrary cartesian square -/
@@ -117,3 +119,4 @@ theorem isIso_conormalMap_firstOrderThickening_of_isPullback_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

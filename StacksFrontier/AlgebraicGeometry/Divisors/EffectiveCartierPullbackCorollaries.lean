@@ -58,12 +58,12 @@ are exactly the weakly associated points. -/
 @[stacks 02OO "part (3): a reduced source whose generic points avoid the support",
   ega "IV 21.10.1" "special case",
   ega "IV 21.4.5" "special case"]
-theorem isPullbackDefined_of_isReduced {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced X]
+theorem isPullbackDefined_of_isReduced {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced X]
     (D : Y.IdealSheafData) (hD : IsEffectiveCartierDivisor D)
     (hf : ∀ ξ ∈ genericPoints X, f ξ ∉ D.supportSet) :
     IsPullbackDefined f D :=
   isPullbackDefined_of_notMem_support_of_weaklyAssociated f D hD <| by
-    rwa [weaklyAssociatedPointsOfScheme_eq_genericPoints]
+    rwa [AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints]
 
 /-- **Stacks 02OO (2).** The pullback of an effective Cartier divisor is defined along a dominant
 morphism of integral schemes: the generic point of the source is its only weakly associated
@@ -72,15 +72,15 @@ divisor misses. -/
 @[stacks 02OO "part (2): a dominant morphism of integral schemes",
   ega "IV 21.10.1" "special case",
   ega "IV 21.4.5" "special case"]
-theorem isPullbackDefined_of_isDominant {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X]
-    [IsIntegral Y] [IsDominant f] (D : Y.IdealSheafData) (hD : IsEffectiveCartierDivisor D) :
+theorem isPullbackDefined_of_isDominant {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsDominant f] (D : Y.IdealSheafData) (hD : IsEffectiveCartierDivisor D) :
     IsPullbackDefined f D := by
   have h := (genericPoint_spec X).image f.continuous
   rw [Set.image_univ, f.denseRange.closure_range] at h
   refine isPullbackDefined_of_isReduced f D hD fun ξ hξ => ?_
   rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hξ
   subst hξ
-  exact notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor D hD
+  exact AlgebraicGeometry.notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor D hD
     (by rw [genericPoints_eq_singleton, Set.mem_singleton_iff]
         exact ((genericPoint_spec Y).eq h).symm)
 
@@ -96,7 +96,7 @@ theorem isPullbackDefined_of_notMem_support_of_associated {X Y : Scheme.{u}} (f 
     IsPullbackDefined f D :=
   isPullbackDefined_of_notMem_support_of_weaklyAssociated f D hD <| by
     simpa only [schemeAssociatedPoints, schemeWeaklyAssociatedPoints,
-      ← associatedPoints_eq_weaklyAssociatedPoints X (SheafOfModules.unit X.ringCatSheaf)]
+      ← AlgebraicGeometry.associatedPoints_eq_weaklyAssociatedPoints X (SheafOfModules.unit X.ringCatSheaf)]
       using hf
 
 /-- **Stacks 02OO (5).** The pullback of an effective Cartier divisor `D ⊆ Y` along a morphism
@@ -107,10 +107,10 @@ embedded points those generic points are exactly the weakly associated points. -
   ega "IV 21.10.1" "partial",
   ega "IV 21.4.5" "special case"]
 theorem isPullbackDefined_of_hasNoEmbeddedPoints {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) (D : Y.IdealSheafData)
+    [IsLocallyNoetherian X] (hX : AlgebraicGeometry.HasNoEmbeddedPoints X) (D : Y.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hf : ∀ ξ ∈ genericPoints X, f ξ ∉ D.supportSet) :
     IsPullbackDefined f D :=
   isPullbackDefined_of_notMem_support_of_weaklyAssociated f D hD <| by
-    rwa [schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX]
+    rwa [AlgebraicGeometry.schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX]
 
 end Stacks.Divisors

@@ -39,13 +39,13 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
-variable {F : Type u} [Field F] {M : Scheme.{u}} (p : M ⟶ Spec (.of F)) [IsIntegral M]
+variable {F : Type u} [Field F] {M : Scheme.{u}} (p : M ⟶ Spec (.of F)) [AlgebraicGeometry.IsIntegral M]
   [IsLocallyNoetherian M]
   (hdvr : ∀ x : M, coheight x = 1 → IsDiscreteValuationRing (M.presheaf.stalk x))
   {A : Type u} [CommRing A] [IsDedekindDomain A] [Algebra A M.functionField]
   [IsFractionRing A M.functionField] [Algebra F A]
   (hFA : ∀ c : F, algebraMap A M.functionField (algebraMap F A c) =
-    (fieldToStalk p (genericPoint M)).hom c)
+    (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c)
 
 omit [IsDedekindDomain A] in
 /-- A twisted point of an automorphism of finite order takes values in a finite field. -/
@@ -125,7 +125,7 @@ omit [IsLocallyNoetherian M] [IsDedekindDomain A] [IsFractionRing A M.functionFi
 theorem toStalk_algebraMap (x : M)
     (hA : ∀ a : A, ∃ s : M.presheaf.stalk x,
       algebraMap (M.presheaf.stalk x) M.functionField s = algebraMap A M.functionField a)
-    (c : F) : toStalk x hA (algebraMap F A c) = (fieldToStalk p x).hom c := by
+    (c : F) : toStalk x hA (algebraMap F A c) = (AlgebraicGeometry.fieldToStalk p x).hom c := by
   refine IsFractionRing.injective (M.presheaf.stalk x) M.functionField ?_
   rw [algebraMap_toStalk, hFA]
   exact algebraMap_functionFieldAlgebra p x c
@@ -239,7 +239,7 @@ theorem ncard_le_curveDeg {Ω : Type*} [Field Ω] (ι : F →+* Ω) [Algebra.Fin
 include hdvr in
 omit [IsDedekindDomain A] in
 /-- An element of `A` lies in `P` exactly when it vanishes at the place `x_P`. -/
-theorem mem_iff_one_le_curveVal {P : Ideal A} [P.IsMaximal] {x : CurvePlace M}
+theorem mem_iff_one_le_curveVal {P : _root_.Ideal A} [P.IsMaximal] {x : CurvePlace M}
     (hx : ∀ f : M.functionField,
       (∃ s : M.presheaf.stalk x.val, algebraMap _ M.functionField s = f) ↔
         ∃ a t : A, t ∉ P ∧ f = algebraMap A M.functionField a * (algebraMap A _ t)⁻¹) (a : A) :
@@ -247,13 +247,13 @@ theorem mem_iff_one_le_curveVal {P : Ideal A} [P.IsMaximal] {x : CurvePlace M}
   rw [← algebraMap_toStalk x.val (forall_exists_algebraMap_eq hx) a,
     one_le_curveVal_algebraMap_iff hdvr x, toStalk_mem_maximalIdeal_iff hx]
 
-omit [IsLocallyNoetherian M] [IsIntegral M] in
+omit [IsLocallyNoetherian M] [AlgebraicGeometry.IsIntegral M] in
 /-- A place of a curve is a closed point: its coheight is one, while the generic point, the only
 other possibility in dimension one, is maximal. -/
-private theorem isClosed_singleton_curvePlace [IsCurve F p] (P₀ : CurvePlace M) :
+private theorem isClosed_singleton_curvePlace [AlgebraicGeometry.IsCurve F p] (P₀ : CurvePlace M) :
     IsClosed ({P₀.val} : Set M) := by
   refine Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint M
-    (IsCurve.topologicalKrullDim_eq_one p) fun h => ?_
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one p) fun h => ?_
   have hmax : IsMax (genericPoint M) := fun y _ => genericPoint_specializes y
   have := P₀.property
   rw [h, Order.coheight_eq_zero.mpr hmax] at this
@@ -366,9 +366,9 @@ ring automorphism of finite order of `A` fixing `F`. There is `γ` such that for
 `r = p ^ e > γ² + 3γ + 1`, the `σ`-twisted points `φ : A → Ω` over `ι`
 (`φ(σ a) = φ(a) ^ Q`) number at most `Q + (2γ + 1) r`. -/
 theorem ncard_twisted_le [Finite F] (pr : ℕ) [Fact pr.Prime] [CharP F pr] [IsProper p]
-    [IsCurve F p] [Algebra.FiniteType F A] (P₀ : CurvePlace M)
+    [AlgebraicGeometry.IsCurve F p] [Algebra.FiniteType F A] (P₀ : CurvePlace M)
     (hsurj : Function.Surjective fun c : F =>
-      IsLocalRing.residue (M.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))
+      IsLocalRing.residue (M.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c))
     (σ : A ≃+* A) (hσF : ∀ c, σ (algebraMap F A c) = algebraMap F A c) {N : ℕ} (hN0 : N ≠ 0)
     (hN : ∀ a, (⇑σ)^[N] a = a) {Ω : Type*} [Field Ω] (ι : F →+* Ω) :
     ∃ γ : ℕ, ∀ e : ℕ, γ ^ 2 + 3 * γ + 1 < pr ^ e →
@@ -381,8 +381,8 @@ theorem ncard_twisted_le [Finite F] (pr : ℕ) [Fact pr.Prime] [CharP F pr] [IsP
     IsFractionRing.ringEquivOfRingEquiv (K := M.functionField) (L := M.functionField) σ
   have hτ : ∀ a, τ (algebraMap A M.functionField a) = algebraMap A M.functionField (σ a) :=
     IsFractionRing.ringEquivOfRingEquiv_algebraMap σ
-  have hτF : ∀ c : F, τ ((fieldToStalk p (genericPoint M)).hom c) =
-      (fieldToStalk p (genericPoint M)).hom c := by
+  have hτF : ∀ c : F, τ ((AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c) =
+      (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c := by
     intro c
     rw [← hFA, hτ, hσF]
   obtain ⟨P₁, hP₁val, hmaps⟩ := exists_mapsTo_poleSpace p hdvr τ hτF P₀
@@ -396,7 +396,7 @@ theorem ncard_twisted_le [Finite F] (pr : ℕ) [Fact pr.Prime] [CharP F pr] [IsP
   set Q := pr ^ e * pr ^ e with hQ
   set T := {φ : PointsOver A ι | ∀ a, φ.val (σ a) = φ.val a ^ Q} with hTdef
   have hF : ∀ c : F, ∃ a : A, algebraMap A M.functionField a =
-      (fieldToStalk p (genericPoint M)).hom c := fun c => ⟨_, hFA c⟩
+      (AlgebraicGeometry.fieldToStalk p (genericPoint M)).hom c := fun c => ⟨_, hFA c⟩
   -- the kernel of a twisted point is a nonzero maximal ideal
   have hQN : 1 < Q ^ N := Nat.one_lt_pow hN0 (by
     have := (Fact.out : pr.Prime).one_lt

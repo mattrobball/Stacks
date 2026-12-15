@@ -93,7 +93,7 @@ to the underlying presheaf of `⨁_x i_{x,*} ℤ`.** -/
 def fromPresheafCoproduct :
     (∐ fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj) ⟶
       (closedPointDivisorSheaf.{u, v} X).obj :=
-  Sheaf.sigmaPresheafComparison (closedPointSkyscraper.{u, v} X)
+  CategoryTheory.Sheaf.sigmaPresheafComparison (closedPointSkyscraper.{u, v} X)
 
 /-- The comparison morphism restricts on the summand at a closed point to the underlying presheaf
 morphism of the inclusion of that summand. -/
@@ -102,7 +102,7 @@ theorem ι_fromPresheafCoproduct (x : closedPoints X) :
     Sigma.ι (fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj) x ≫
         fromPresheafCoproduct.{u, v} X =
       (ι.{u, v} X x).hom :=
-  Sheaf.ι_sigmaPresheafComparison (closedPointSkyscraper.{u, v} X) x
+  CategoryTheory.Sheaf.ι_sigmaPresheafComparison (closedPointSkyscraper.{u, v} X) x
 
 variable {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}}
 
@@ -111,7 +111,7 @@ of the underlying presheaves of the skyscrapers.** -/
 def homOfPresheafHom
     (φ : F.obj ⟶ ∐ fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj) :
     F ⟶ closedPointDivisorSheaf.{u, v} X :=
-  Sheaf.sigmaHomOfPresheafHom (closedPointSkyscraper.{u, v} X) φ
+  CategoryTheory.Sheaf.sigmaHomOfPresheafHom (closedPointSkyscraper.{u, v} X) φ
 
 /-- The underlying presheaf morphism of `homOfPresheafHom X φ` is `φ` followed by the comparison
 morphism `fromPresheafCoproduct X`. -/
@@ -128,7 +128,7 @@ theorem homOfPresheafHom_ι (x : closedPoints X) (ψ : F ⟶ closedPointSkyscrap
     homOfPresheafHom.{u, v} X (ψ.hom ≫
         Sigma.ι (fun x : closedPoints X ↦ (closedPointSkyscraper.{u, v} X x).obj) x) =
       ψ ≫ ι.{u, v} X x :=
-  Sheaf.sigmaHomOfPresheafHom_ι (closedPointSkyscraper.{u, v} X) x ψ
+  CategoryTheory.Sheaf.sigmaHomOfPresheafHom_ι (closedPointSkyscraper.{u, v} X) x ψ
 
 end closedPointDivisorSheaf
 

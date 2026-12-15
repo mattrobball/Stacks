@@ -125,26 +125,26 @@ docstring. -/
   closing clause \"and in particular universally Japanese\" is Tag 0334, both tagged 0335 below. \
   Nagata is `IsNagataRing` (032R(2)) and universally Japanese is `IsUniversallyJapaneseRing` \
   (032R(1)). See the module docstring."]
-public theorem isNagataRing_field_and_int_and_isDedekindDomain :
-    (∀ (K : Type u) [Field K], IsNagataRing K) ∧
-    IsNagataRing ℤ ∧
-    ∀ (R : Type u) [CommRing R] [IsDedekindDomain R] [CharZero R], IsNagataRing R :=
+public theorem _root_.Stacks.isNagataRing_field_and_int_and_isDedekindDomain :
+    (∀ (K : Type u) [Field K], Stacks.IsNagataRing K) ∧
+    Stacks.IsNagataRing ℤ ∧
+    ∀ (R : Type u) [CommRing R] [IsDedekindDomain R] [CharZero R], Stacks.IsNagataRing R :=
       Stacks.Nagata.FieldAndDedekindDomain.solution.{u}
 
 /-- **Stacks 0335 (1).** A field is a Nagata ring, hence in particular universally Japanese: the
 only prime of a field `K` is `0`, and `K ⧸ 0 = K` is N-2 because the integral closure of `K` in a
 finite extension `L` of `K` is `L` itself, a finite `K`-module. -/
 @[stacks 0335 "(1) Fields."]
-public theorem IsNagataRing.of_field {K : Type u} [Field K] : IsNagataRing K :=
-  isNagataRing_field_and_int_and_isDedekindDomain.{u}.1 K
+public theorem _root_.Stacks.IsNagataRing.of_field {K : Type u} [Field K] : Stacks.IsNagataRing K :=
+  Stacks.isNagataRing_field_and_int_and_isDedekindDomain.{u}.1 K
 
 /-- **Stacks 0335 (3).** The ring `ℤ` is a Nagata ring, hence in particular universally Japanese.
 This is the case `R = ℤ` of `IsNagataRing.of_isDedekindDomain_of_charZero`. -/
 @[stacks 0335 "(3) The ring `ℤ`.",
   ega "IV 7.7.4" "in particular Z",
   ega "IV 7.8.3" "(vi), special case"]
-public theorem Int.isNagataRing : IsNagataRing ℤ :=
-  isNagataRing_field_and_int_and_isDedekindDomain.{0}.2.1
+public theorem _root_.Stacks.Int.isNagataRing : Stacks.IsNagataRing ℤ :=
+  Stacks.isNagataRing_field_and_int_and_isDedekindDomain.{0}.2.1
 
 /-- **Stacks 0335 (4).** A Dedekind domain whose fraction field has characteristic zero is a
 Nagata ring, hence in particular universally Japanese. For a prime `𝔭 ≠ 0` the quotient `R ⧸ 𝔭` is
@@ -159,16 +159,16 @@ integrally closed domain in characteristic `p` need not be N-2. -/
   ega "IV 7.7.4" "Dedekind char 0",
   ega "IV 7.8.3" "(vi), special case",
   ega "IV 7.8.4" "special case"]
-public theorem IsNagataRing.of_isDedekindDomain_of_charZero {R : Type u} [CommRing R]
-    [IsDedekindDomain R] [CharZero R] : IsNagataRing R :=
-  isNagataRing_field_and_int_and_isDedekindDomain.{u}.2.2 R
+public theorem _root_.Stacks.IsNagataRing.of_isDedekindDomain_of_charZero {R : Type u} [CommRing R]
+    [IsDedekindDomain R] [CharZero R] : Stacks.IsNagataRing R :=
+  Stacks.isNagataRing_field_and_int_and_isDedekindDomain.{u}.2.2 R
 
 /- Item (2) of the source, a Noetherian complete local ring, is the statement of Tag 032W, whose
 hypothesis of completeness for the topology defined by the maximal ideal is
 `IsPrecomplete (IsLocalRing.maximalIdeal R) R`; the Hausdorff half of `IsAdicComplete` is
 automatic for a Noetherian local ring, so nothing is added to the source's hypothesis. -/
 add_to_stacks 0335 "(2) Noetherian complete local rings, which is Tag 032W."
-  IsNagataRing.of_isPrecomplete_maximalIdeal
+  Stacks.IsNagataRing.of_isPrecomplete_maximalIdeal
 
 /- Item (5) of the source, a ring of finite type over any of the above, is the implication
 (1) ⇒ (2) of Tag 0334, and the source's closing clause *and in particular universally Japanese*
@@ -176,6 +176,6 @@ is its implication (1) ⇒ (3), stated there once for all rings rather than repe
 the five classes, which is what "in particular" means here. -/
 add_to_stacks 0335 "(5) Finite type ring extensions of any of the above, which is the \
   implication (1) ⇒ (2) of Tag 0334, and the closing clause \"and in particular universally \
-  Japanese\", which is its implication (1) ⇒ (3)." isNagataRing_tfae
+  Japanese\", which is its implication (1) ⇒ (3)." Stacks.isNagataRing_tfae
 
 end

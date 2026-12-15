@@ -47,22 +47,24 @@ the restrictions on the nose and the pushforward along the identity of a space i
 of scalars on the nose.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- The `j`-th power of the Frobenius endomorphism of the structure sheaf. The recursion
 composes the new copy of Frobenius on the *left*, which is the order in which the iterates of
 restriction of scalars compose. -/
 @[sga "3 VIIA 4.3.3" "more general", sga "7 XXII 6.2" "more general"]
-noncomputable def frobeniusRingSheafIter : ℕ → (X.ringSheafOnOpens ⟶ X.ringSheafOnOpens)
+noncomputable def frobeniusRingSheafIter : ℕ → ((AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
   | 0 => 𝟙 _
   | j + 1 => frobeniusRingSheafHom X p hX ≫ frobeniusRingSheafIter j
 
@@ -70,27 +72,27 @@ noncomputable def frobeniusRingSheafIter : ℕ → (X.ringSheafOnOpens ⟶ X.rin
 whose underlying continuous map is the identity of `X`, exactly as
 `AlgebraicGeometry.frobeniusSelfStructureMap`. -/
 noncomputable def frobeniusSelfIterStructureMap (j : ℕ) :
-    X.ringSheafOnOpens ⟶
+    (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶
       ((Opens.map (𝟙 (X : TopCat))).sheafPushforwardContinuous RingCat.{u} _ _).obj
-        X.ringSheafOnOpens :=
+        (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   frobeniusRingSheafIter X p hX j
 
 /-- **The `j`-fold iterate of restriction of scalars along Frobenius is restriction of scalars
 along the `j`-th power of Frobenius.** -/
 lemma pushforward_frobeniusRingSheafIter (j : ℕ) :
-    (frobeniusRestrictScalars X p hX).endoIter j =
+    (CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j) =
       _root_.SheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX j) := by
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [Functor.endoIter_succ, ih]
+    rw [CategoryTheory.Functor.endoIter_succ, ih]
     rfl
 
 /-- **The `j`-fold iterate of extension of scalars along Frobenius is extension of scalars
 along the `j`-th power of Frobenius.** Both are left adjoint to the `j`-fold iterate of
 restriction of scalars, by `AlgebraicGeometry.pushforward_frobeniusRingSheafIter`. -/
 noncomputable def frobeniusExtendScalarsIterIso (j : ℕ) :
-    (frobeniusExtendScalars X p hX).endoIter j ≅
+    (CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j) ≅
       _root_.SheafOfModules.pullback.{u} (frobeniusSelfIterStructureMap X p hX j) :=
   Adjunction.leftAdjointUniq
     ((frobeniusExtendScalarsAdjunctionIter X p hX j).ofNatIsoRight
@@ -102,29 +104,30 @@ noncomputable def frobeniusExtendScalarsIterIso (j : ℕ) :
 Frobenius, where the presheaf of rings is the structure sheaf itself and the sheafification
 comparison is the identity. -/
 lemma restrictScalars_frobeniusRingSheafIter_comp (j : ℕ) :
-    (_root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
-          PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj)) ⋙
+    (_root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
+          PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)) ⋙
         PresheafOfModules.restrictScalars.{u} (frobeniusRingSheafIter X p hX j).hom =
-      (_root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
-          PresheafOfModules.restrictScalars (𝟙 X.ringSheafOnOpens.obj)) ⋙
+      (_root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
+          PresheafOfModules.restrictScalars (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)) ⋙
         PresheafOfModules.pushforward.{u} (frobeniusSelfIterStructureMap X p hX j).hom :=
   rfl
 
 /-- **The abelian sheaf underlying `(S_φ)^{∘j}𝒢`** is the sheafification of the objectwise
 tensor product `V ↦ 𝒪_X(V) ⊗_{φ^j, 𝒪_X(V)} 𝒢(V)`. -/
 noncomputable def frobeniusExtendScalarsIterCompToSheafIso (j : ℕ) :
-    (frobeniusExtendScalars X p hX).endoIter j ⋙
-        _root_.SheafOfModules.toSheaf X.ringSheafOnOpens ≅
-      _root_.SheafOfModules.forget X.ringSheafOnOpens ⋙
+    (CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j) ⋙
+        _root_.SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ≅
+      _root_.SheafOfModules.forget (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⋙
         Stacks.NoncommChangeOfRings.Presheaf.extendScalars.{u}
             (frobeniusRingSheafIter X p hX j).hom ⋙
-          PresheafOfModules.toPresheaf X.ringSheafOnOpens.obj ⋙
+          PresheafOfModules.toPresheaf (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj ⋙
             presheafToSheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat.{u} :=
   Functor.isoWhiskerRight (frobeniusExtendScalarsIterIso X p hX j) _ ≪≫
     Stacks.SheafOfModules.pullbackCompToSheafIso (frobeniusSelfIterStructureMap X p hX j)
-      (𝟙 X.ringSheafOnOpens.obj) (frobeniusRingSheafIter X p hX j).hom
+      (𝟙 (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj) (frobeniusRingSheafIter X p hX j).hom
       (restrictScalars_frobeniusRingSheafIter_comp X p hX j)
 
 end AlgebraicGeometry
 
 end
+end Stacks

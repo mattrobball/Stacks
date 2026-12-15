@@ -48,28 +48,30 @@ The coboundary equation is evaluated at `K`-points, so one point `(a, 1 - a)` of
 with `a ≠ 0, 1` is needed; for the generic point it is the image of such an element of `k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {K : Type u} [Field K]
 
 /-- A morphism over `K` from a scheme `Y` with an open immersion into `ℙ¹_K` to a group scheme
 which is a proper variety takes the same value at two `K`-points of `Y`. -/
-theorem comp_eq_comp_of_isOpenImmersion_projectiveLineProj (G : Over (Spec (.of K)))
-    [GrpObj G] [IsProperVariety K G.hom] {Y : Scheme.{u}} (j : Y ⟶ projectiveLineProj K)
-    [IsOpenImmersion j] (f : Y ⟶ G.left) (hf : f ≫ G.hom = j ≫ projToSpecCoeff K 1)
-    (a b : Spec (.of K) ⟶ Y) (ha : a ≫ j ≫ projToSpecCoeff K 1 = 𝟙 _)
+theorem comp_eq_comp_of_isOpenImmersion_projectiveLineProj (G : Over (AlgebraicGeometry.Spec (.of K)))
+    [GrpObj G] [IsProperVariety K G.hom] {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ projectiveLineProj K)
+    [AlgebraicGeometry.IsOpenImmersion j] (f : Y ⟶ G.left) (hf : f ≫ G.hom = j ≫ projToSpecCoeff K 1)
+    (a b : AlgebraicGeometry.Spec (.of K) ⟶ Y) (ha : a ≫ j ≫ projToSpecCoeff K 1 = 𝟙 _)
     (hb : b ≫ j ≫ projToSpecCoeff K 1 = 𝟙 _) : a ≫ f = b ≫ f := by
   have hne : (j.opensRange : Set (projectiveLineProj K)).Nonempty :=
     ⟨_, Set.mem_range_self (a (IsLocalRing.closedPoint K))⟩
-  have hι : j.isoOpensRange.hom ≫ j.opensRange.ι = j := Scheme.Hom.isoOpensRange_hom_ι j
+  have hι : j.isoOpensRange.hom ≫ j.opensRange.ι = j := AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j
   obtain ⟨c, -, hc⟩ := exists_section_eq_comp_of_opens_projectiveLineProj G j.opensRange hne
     (j.isoOpensRange.inv ≫ f) (by
       have hinv : j.isoOpensRange.inv ≫ j = j.opensRange.ι := by
@@ -87,24 +89,24 @@ variable {k : Type u} [Field k] [Algebra k K]
 /-- **Rigidity on an affine open of the projective line.** Let `A` be an abelian variety over
 `k`, let `T` be a `K`-algebra and let `Spec T ⟶ ℙ¹_K` be an open immersion over `K`. A morphism
 `Spec T ⟶ A` over `k` takes the same value at any two `K`-points of `Spec T`. -/
-theorem specOverFieldMap_comp_eq_of_isOpenImmersion (A : Over (Spec (.of k))) [GrpObj A]
+theorem specOverFieldMap_comp_eq_of_isOpenImmersion (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A]
     [IsAbelianVariety k A] {T : Type u} [CommRing T] [Algebra K T]
-    (j : Spec (.of T) ⟶ projectiveLineProj K) [IsOpenImmersion j]
-    (hj : j ≫ projToSpecCoeff K 1 = Spec.map (CommRingCat.ofHom (algebraMap K T)))
+    (j : AlgebraicGeometry.Spec (.of T) ⟶ projectiveLineProj K) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : j ≫ projToSpecCoeff K 1 = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K T)))
     (s : specOverField k K T ⟶ A) (φ ψ : T →ₐ[K] K) :
     specOverFieldMap φ ≫ s = specOverFieldMap ψ ≫ s := by
-  set g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  set g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let G := (Over.pullback g).obj A
   have hs : s.left ≫ A.hom = (j ≫ projToSpecCoeff K 1) ≫ g := by
     rw [Over.w s, hj]
     rfl
-  let f : Spec (.of T) ⟶ G.left := pullback.lift s.left (j ≫ projToSpecCoeff K 1) hs
+  let f : AlgebraicGeometry.Spec (.of T) ⟶ G.left := pullback.lift s.left (j ≫ projToSpecCoeff K 1) hs
   have hpt : ∀ φ : T →ₐ[K] K,
-      Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ j ≫ projToSpecCoeff K 1 = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ j ≫ projToSpecCoeff K 1 = 𝟙 _ := by
     intro φ
     have hφ : φ.toRingHom.comp (algebraMap K T) = RingHom.id K := RingHom.ext fun r => φ.commutes r
-    rw [hj, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    simp only [hφ, CommRingCat.ofHom_id, Spec.map_id]
+    rw [hj, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [hφ, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   have h := comp_eq_comp_of_isOpenImmersion_projectiveLineProj G j f (pullback.lift_snd _ _ _)
     _ _ (hpt φ) (hpt ψ)
   ext1
@@ -116,7 +118,7 @@ end AlgebraicGeometry
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry LaurentPolynomial
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.LaurentPolynomial
 
 section CechComputation
 
@@ -333,23 +335,23 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianV
 /-- The function field of an abelian variety `A` over `k`, as a `k`-algebra through the
 structure morphism of `A`. -/
 abbrev functionFieldAlgebra : Algebra k A.left.functionField :=
-  (Spec.preimage (A.left.fromSpecStalk (genericPoint A.left) ≫ A.hom)).hom.toAlgebra
+  (Spec.preimage (A.left.fromSpecStalk (_root_.genericPoint A.left) ≫ A.hom)).hom.toAlgebra
 
 /-- Through `functionFieldAlgebra`, the generic point of `A` lies over `Spec k`. -/
 theorem fromSpecStalk_genericPoint_comp_hom :
     letI := functionFieldAlgebra A
-    A.left.fromSpecStalk (genericPoint A.left) ≫ A.hom =
+    A.left.fromSpecStalk (_root_.genericPoint A.left) ≫ A.hom =
       Spec.map (CommRingCat.ofHom (algebraMap k A.left.functionField)) := by
   let _ := functionFieldAlgebra A
   change _ = Spec.map (CommRingCat.ofHom
-    (Spec.preimage (A.left.fromSpecStalk (genericPoint A.left) ≫ A.hom)).hom)
+    (Spec.preimage (A.left.fromSpecStalk (_root_.genericPoint A.left) ≫ A.hom)).hom)
   rw [CommRingCat.ofHom_hom, Spec.map_preimage]
 
 /-- Through `functionFieldAlgebra`, the generic point of `A` lies over `Spec k`, in the shape of
 the structure morphism of `specOverField`. -/
 theorem fromSpecStalk_genericPoint_comp_hom' :
     letI := functionFieldAlgebra A
-    A.left.fromSpecStalk (genericPoint A.left) ≫ A.hom =
+    A.left.fromSpecStalk (_root_.genericPoint A.left) ≫ A.hom =
       (specOverField k A.left.functionField A.left.functionField).hom := by
   let _ := functionFieldAlgebra A
   dsimp only [Over.mk_hom]
@@ -362,7 +364,7 @@ def genericPointOverField :
     letI := functionFieldAlgebra A
     specOverField k A.left.functionField A.left.functionField ⟶ A :=
   letI := functionFieldAlgebra A
-  Over.homMk (A.left.fromSpecStalk (genericPoint A.left)) (fromSpecStalk_genericPoint_comp_hom' A)
+  Over.homMk (A.left.fromSpecStalk (_root_.genericPoint A.left)) (fromSpecStalk_genericPoint_comp_hom' A)
 
 /-- **The generic point of a nonzero abelian variety has infinite order**, in the shape
 `genericPointOverField`; this is `Stacks.Groupoids.not_isOfFinOrder_genericPointHom`. -/
@@ -401,7 +403,7 @@ theorem triangleCocycle_genericPointOverField_pow_ne [Infinite k]
           (specOverFieldMap (triangleRightToOverlap A.left.functionField 0) ≫ sW) := by
   classical
   let _ := functionFieldAlgebra A
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   intro sU sW h
   obtain ⟨a₀, ha₀⟩ := Infinite.exists_notMem_finset ({0, 1} : Finset k)
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha₀
@@ -417,3 +419,4 @@ end GenericPoint
 end Deformation.Artin
 
 end
+end Stacks

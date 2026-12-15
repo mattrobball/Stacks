@@ -47,6 +47,7 @@ associated variants explicitly: they are not simp lemmas, and `Over.pullback` is
 a `pullback.lift`, so without them the naturality square does not reduce.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -54,6 +55,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 variable {S U L V : C} {u : U ⟶ S} {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U}
@@ -120,3 +122,4 @@ theorem pullbackSquareIso_hom_app (w : q ≫ u = v ≫ p) (X : Over S) :
 end CategoryTheory.Over
 
 end
+end Stacks

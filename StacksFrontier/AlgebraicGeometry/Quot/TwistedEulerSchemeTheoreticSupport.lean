@@ -66,6 +66,7 @@ space over `Spec κ(t)`, which is locally Noetherian, being proper over a field.
 * [Stacks Project, Tag 0DN4](https://stacks.math.columbia.edu/tag/0DN4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -75,15 +76,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentObject
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- The projection `X_t ⟶ Spec κ(t)` of the fibre, as a morphism to the representable presheaf of
 `Spec κ(t)` over `S`. -/
@@ -109,14 +111,14 @@ theorem exists_closedSubspace_fibreModule (A : CoherentObject D) (t : A.testSche
     ∃ (Z : ClosedSubspaces B S hS (A.fibreSpace t).obj)
       (G : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).obj
         (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property),
-      G.IsQuasicoherentOnSite ∧ SheafOfModules.IsFiniteTypeOnSite G ∧
+      (SheafOfModules.IsQuasicoherentOnSite G) ∧ SheafOfModules.IsFiniteTypeOnSite G ∧
         IsProper B S hS (Z.val.ι ≫ A.fibreProjection t) ∧
         Nonempty ((modulePushforward B S hS
           (closedSubspaceInclusion B S hS (A.fibreSpace t) Z)).obj G ≅ A.fibreModule t) := by
   let A' := CoherentSituation.pullbackObject'
     (modulePullbackStabilityOfFinitePresentation B S hS) A (A.pointTestHom t)
-  have hqc : (A.fibreModule t).IsQuasicoherentOnSite := A'.quasicoherent
-  have : (A.fibreModule t).IsFinitePresentationOnSite := A'.finitePresentation
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (A.fibreModule t)) := A'.quasicoherent
+  have : (SheafOfModules.IsFinitePresentationOnSite (A.fibreModule t)) := A'.finitePresentation
   have hft : SheafOfModules.IsFiniteTypeOnSite (A.fibreModule t) := inferInstance
   obtain ⟨hp, hps⟩ := A.fibreModule_hasProperSupport t
   exact ((hasProperSupport_tfae B S hS (A.fibreSpace t)
@@ -150,7 +152,7 @@ theorem twistedEuler_eq_eulerCharacteristicAlong_closedSubspace
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t : A.testScheme) (Z : ClosedSubspaces B S hS (A.fibreSpace t).obj)
     (G : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).obj
-      (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property) (hG : G.IsQuasicoherentOnSite)
+      (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (e : (modulePushforward B S hS (closedSubspaceInclusion B S hS (A.fibreSpace t) Z)).obj G ≅
       A.fibreModule t) (n : ℤ) :
     twistedEuler L A t n =
@@ -170,12 +172,12 @@ theorem twistedEuler_eq_eulerCharacteristicAlong_closedSubspace
     (isAffineHom_of_isClosedImmersion B S hS i.hom hi)
   have hinv := isInvertible_modulePullback B S hS (baseChangeProjection D.f (A.pointTest t))
     (invertibleTensorPower B S hS D.X.obj D.X.property L n)
-  have hLqc : ((modulePullback B S hS i).obj (fibreTwist L A t n)).IsQuasicoherentOnSite :=
+  have hLqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj (fibreTwist L A t n))) :=
     isQuasicoherentOnSite_modulePullback_of_isInvertible i _ hinv
-  have hqc : (((Stacks.SheafOfModules.Tensor.sheafTensor
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor
       (smallEtaleRingedSite B S hS (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).obj
         (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property).O).obj G).obj
-      ((modulePullback B S hS i).obj (fibreTwist L A t n))).IsQuasicoherentOnSite :=
+      ((modulePullback B S hS i).obj (fibreTwist L A t n)))) :=
     @Stacks.SheafOfModules.TensorLocalProperties.tensorSheaf_isQuasicoherentOnSite.{u + 1, u, u}
       _ _ (smallEtaleRingedSite B S hS (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).obj
         (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property).J _ _ _
@@ -192,13 +194,13 @@ theorem twistedEuler_eq_eulerCharacteristicAlong_closedSubspace
     (A.testScheme.residueField t) (A.fibreFieldHom t) _
     (isAffineHom_of_isClosedImmersion B S hS i.hom hi)
     (globalSectionRingHomsCompatible_globalSectionsRingHom B S hS i hrep (A.fibreProjection t)
-      (Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom) _ hqc).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A.testScheme.residueField t))).inv.hom) _ hqc).symm
 
 /-- A closed subspace `Z` of the fibre `X_t`, viewed as an algebraic space over `Spec κ(t)`
 through `Z ⟶ X_t ⟶ Spec κ(t)` (Stacks 04SG). -/
 def closedSubspaceOverPoint (A : CoherentObject D) (t : A.testScheme)
     (Z : ClosedSubspaces B S hS (A.fibreSpace t).obj) :
-    AlgebraicSpaces B (Spec (.of (A.testScheme.residueField t)))
+    AlgebraicSpaces B (AlgebraicGeometry.Spec (.of (A.testScheme.residueField t)))
       (B.residueField_spec_contains A.T.left.left.property t) :=
   spaceOverSmallerBase B _ S _ hS (A.pointSchemeHom' t)
     (closedSubspaceToSpace B S hS (A.fibreSpace t) Z)
@@ -232,7 +234,7 @@ theorem twistedEuler_eq_finsum_closedSubspaceOverPoint
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t : A.testScheme) (Z : ClosedSubspaces B S hS (A.fibreSpace t).obj)
     (G : Modules.{u, u} B S hS (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).obj
-      (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property) (hG : G.IsQuasicoherentOnSite)
+      (closedSubspaceToSpace B S hS (A.fibreSpace t) Z).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (e : (modulePushforward B S hS (closedSubspaceInclusion B S hS (A.fibreSpace t) Z)).obj G ≅
       A.fibreModule t) (n : ℤ) :
     twistedEuler L A t n =
@@ -280,7 +282,7 @@ theorem exists_twistedEuler_eq_eulerCharacteristic (L : Modules.{u, u} B S hS D.
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (A : CoherentObject D) (t : A.testScheme) :
-    ∃ (Z : AlgebraicSpaces B (Spec (.of (A.testScheme.residueField t)))
+    ∃ (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of (A.testScheme.residueField t)))
         (B.residueField_spec_contains A.T.left.left.property t))
       (hf : IsProper B _ _ (toYonedaId B _ _ Z.obj))
       (G ℒ : Modules.{u, u} B _ _ Z.obj Z.property)
@@ -312,7 +314,7 @@ theorem exists_twistedEuler_eq_eulerCharacteristic (L : Modules.{u, u} B S hS D.
   have hL' := isInvertible_smallerBaseModules B _ S _ hS (A.pointSchemeHom' t) Zsp φZ
     (closedSubspaceTwist L A t Zc)
   have hnoeth : Fact (HasEtaleLocalProperty B _ _ (A.closedSubspaceOverPoint t Zc).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper (A.testScheme.residueField t) B _
       (A.closedSubspaceOverPoint t Zc).obj (A.closedSubspaceOverPoint t Zc).property _ hf⟩
   have hGcoh := @isCoherent_smallerBaseModules B _ S _ hS (A.pointSchemeHom' t) Zsp φZ hnoeth G hG
@@ -342,3 +344,4 @@ theorem exists_twistedEuler_eq_eulerCharacteristic (L : Modules.{u, u} B S hS D.
 end AlgebraicGeometry.Space.CoherentObject
 
 end
+end Stacks

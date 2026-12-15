@@ -27,24 +27,26 @@ to coherence.
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- A module on a locally Noetherian algebraic space is coherent if and only if it is an
 `𝒪_F`-module of finite presentation. -/
 @[stacks 07UB "conditions (1) and (3)"]
 theorem isCoherent_iff_isFinitePresentationOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, u} B S hS F hF) :
-    IsCoherent B S hS F hF M ↔ M.IsFinitePresentationOnSite := by
+    IsCoherent B S hS F hF M ↔ (SheafOfModules.IsFinitePresentationOnSite M) := by
   refine ⟨fun h => SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite M
       h.toIsCoherentOnSite, fun h => ?_⟩
   let := h
@@ -55,3 +57,4 @@ theorem isCoherent_iff_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

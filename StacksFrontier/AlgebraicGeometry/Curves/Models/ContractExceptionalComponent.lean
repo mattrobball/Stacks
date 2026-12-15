@@ -71,15 +71,15 @@ namespace AlgebraicGeometry
 /-- **The centre of a contraction.** A contraction `b : X ⟶ X'` of an ideal sheaf `D` carries the
 support of `D` onto a closed point `z` of `X'` whose local ring is regular of dimension two, the
 support of `D` is exactly the fibre over `z`, and `b` is an isomorphism over `X' ∖ {z}`. -/
-public theorem IsContractionOfExceptionalCurve.exists_centre {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) :
+public theorem _root_.Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.exists_centre {X X' : Scheme.{u}}
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve D b) :
     ∃ (z : X') (hz : IsClosed ({z} : Set X')),
       IsRegularLocalRing (X'.presheaf.stalk z) ∧ ringKrullDim (X'.presheaf.stalk z) = 2 ∧
         (∀ x : X, x ∈ (D.support : Set X) ↔ b x = z) ∧
         IsIso (b ∣_ (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens)) := by
   obtain ⟨z, hz, hreg, hdim, hD, e, he⟩ := hb.exists_blowUp_iso
   refine ⟨z, hz, hreg, hdim, fun x => ?_,
-    isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
+    Stacks.AlgebraicGeometry.isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
       (Scheme.IdealSheafData.coe_support_vanishingIdeal _) e he⟩
   rw [hD, Scheme.IdealSheafData.support_comap]
   change b x ∈ ((Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).support :
@@ -88,7 +88,7 @@ public theorem IsContractionOfExceptionalCurve.exists_centre {X X' : Scheme.{u}}
     Set.mem_singleton_iff]
 
 /-- A point of the target over which a morphism restricts to an isomorphism has a preimage. -/
-public theorem exists_eq_of_isIso_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_eq_of_isIso_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
     (U : Y.Opens) [IsIso (f ∣_ U)] (y : Y) (hy : y ∈ U) : ∃ x : X, f x = y := by
   obtain ⟨x, hx⟩ := (asIso (f ∣_ U)).hom.homeomorph.surjective ⟨y, hy⟩
   refine ⟨(f ⁻¹ᵁ U).ι x, ?_⟩
@@ -97,34 +97,34 @@ public theorem exists_eq_of_isIso_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶
 
 /-- A point other than the centre has a preimage when the contraction is an isomorphism over the
 complement of the centre. -/
-private theorem exists_eq_of_ne_of_isIso_morphismRestrict_compl {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_eq_of_ne_of_isIso_morphismRestrict_compl {X Y : Scheme.{u}} (f : X ⟶ Y)
     {z : Y} (hz : IsClosed ({z} : Set Y))
     (hiso : IsIso (f ∣_ (⟨({z} : Set Y)ᶜ, hz.isOpen_compl⟩ : Y.Opens))) {y : Y} (hy : y ≠ z) :
     ∃ x : X, f x = y :=
-  exists_eq_of_isIso_morphismRestrict f (⟨({z} : Set Y)ᶜ, hz.isOpen_compl⟩ : Y.Opens) y hy
+  Stacks.AlgebraicGeometry.exists_eq_of_isIso_morphismRestrict f (⟨({z} : Set Y)ᶜ, hz.isOpen_compl⟩ : Y.Opens) y hy
 
 /-- A contraction is an isomorphism on local rings at every point off the contracted curve. -/
-public theorem IsContractionOfExceptionalCurve.isIso_stalkMap {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) {x : X}
+public theorem _root_.Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.isIso_stalkMap {X X' : Scheme.{u}}
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve D b) {x : X}
     (hx : x ∉ (D.support : Set X)) : IsIso (b.stalkMap x) := by
   obtain ⟨z, hz, -, -, hsupp, hiso⟩ := hb.exists_centre
-  exact isIso_stalkMap_of_isIso_morphismRestrict b hiso fun h => hx ((hsupp x).2 h)
+  exact Stacks.AlgebraicGeometry.isIso_stalkMap_of_isIso_morphismRestrict b hiso fun h => hx ((hsupp x).2 h)
 
 /-- **The target of a contraction of a regular scheme is regular.** At the centre this is part of
 the definition of a contraction; elsewhere the contraction is an isomorphism. -/
-public theorem IsContractionOfExceptionalCurve.isRegular {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
-    (hX : IsRegular X) : IsRegular X' := by
+public theorem _root_.Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.isRegular {X X' : Scheme.{u}}
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) : Stacks.AlgebraicGeometry.IsRegular X' := by
   obtain ⟨z, hz, hzreg, -, hsupp, hiso⟩ := hb.exists_centre
-  have hX12 := (isRegular_tfae X).out 1 2
-  have hX'12 := (isRegular_tfae X').out 1 2
+  have hX12 := (Stacks.AlgebraicGeometry.isRegular_tfae X).out 1 2
+  have hX'12 := (Stacks.AlgebraicGeometry.isRegular_tfae X').out 1 2
   have hXstalk : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) := (hX12.mp hX).2
   have : IsNoetherian X' := hb.isNoetherian
   refine hX'12.mpr ⟨inferInstance, fun y => ?_⟩
   by_cases hy : y = z
   · subst hy
     exact hzreg
-  · obtain ⟨x, rfl⟩ := exists_eq_of_ne_of_isIso_morphismRestrict_compl b hz hiso hy
+  · obtain ⟨x, rfl⟩ := Stacks.AlgebraicGeometry.exists_eq_of_ne_of_isIso_morphismRestrict_compl b hz hiso hy
     have : IsIso (b.stalkMap x) := hb.isIso_stalkMap fun h => hy ((hsupp x).1 h)
     have : IsRegularLocalRing (X.presheaf.stalk x) := hXstalk x
     exact IsRegularLocalRing.of_ringEquiv
@@ -132,24 +132,24 @@ public theorem IsContractionOfExceptionalCurve.isRegular {X X' : Scheme.{u}}
 
 /-- **A contraction with nonempty curve is surjective.** Away from the centre it is an
 isomorphism, and the centre is the image of any point of the contracted curve. -/
-public theorem IsContractionOfExceptionalCurve.surjective {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
+public theorem _root_.Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.surjective {X X' : Scheme.{u}}
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
     (hD : (D.support : Set X).Nonempty) : Function.Surjective b.base := by
   obtain ⟨z, hz, -, -, hsupp, hiso⟩ := hb.exists_centre
   intro y
   by_cases hy : y = z
   · obtain ⟨x, hx⟩ := hD
     exact ⟨x, ((hsupp x).1 hx).trans hy.symm⟩
-  · exact exists_eq_of_ne_of_isIso_morphismRestrict_compl b hz hiso hy
+  · exact Stacks.AlgebraicGeometry.exists_eq_of_ne_of_isIso_morphismRestrict_compl b hz hiso hy
 
 /-- **Properness over an affine Noetherian base descends along a surjective contraction.** If
 `b : X ⟶ X'` contracts an ideal sheaf with nonempty support and `b ≫ f'` is proper over `Spec R`
 with `R` Noetherian, then `f'` is proper: universal closedness and separatedness descend along
 the proper surjection `b`, and finite type descends by
 `AlgebraicGeometry.locallyOfFiniteType_of_isContractionOfExceptionalCurve`. -/
-public theorem IsContractionOfExceptionalCurve.isProper_of_isProper_comp
+public theorem _root_.Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.isProper_of_isProper_comp
     {R : Type u} [CommRing R] [IsNoetherianRing R] {X X' : Scheme.{u}}
-    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b)
+    {D : X.IdealSheafData} {b : X ⟶ X'} (hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
     (hD : (D.support : Set X).Nonempty) (f' : X' ⟶ Spec (.of R)) (hf : IsProper (b ≫ f')) :
     IsProper f' := by
   have := hf
@@ -162,9 +162,9 @@ public theorem IsContractionOfExceptionalCurve.isProper_of_isProper_comp
     have : UniversallyClosed g.left := show UniversallyClosed b from inferInstance
     have : IsSeparated (Over.mk (b ≫ f') : Over (Spec (.of R))).hom :=
       show IsSeparated (b ≫ f') from inferInstance
-    exact isSeparated_of_surjective_universallyClosed g
+    exact Stacks.AlgebraicGeometry.isSeparated_of_surjective_universallyClosed g
   have : LocallyOfFiniteType f' :=
-    locallyOfFiniteType_of_isContractionOfExceptionalCurve hb f'
+    Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isContractionOfExceptionalCurve hb f'
   exact (isProper_iff f').2 ⟨hsep, hUC, inferInstance⟩
 
 /-! ### Flatness over a principal ideal domain -/
@@ -173,15 +173,15 @@ public theorem IsContractionOfExceptionalCurve.isProper_of_isProper_comp
 integral local rings.** Let `R` be a principal ideal domain, `b : X ⟶ Y` surjective and
 `f : Y ⟶ Spec R` such that `b ≫ f` is flat. If every local ring of `Y` is a domain, `f` is flat:
 its stalk maps are injective, and an injective map from a Bézout domain to a domain is flat. -/
-public theorem flat_of_surjective_of_flat_comp {R : Type u} [CommRing R] [IsDomain R]
+public theorem _root_.Stacks.AlgebraicGeometry.flat_of_surjective_of_flat_comp {R : Type u} [CommRing R] [IsDomain R]
     [IsPrincipalIdealRing R] {X Y : Scheme.{u}} (b : X ⟶ Y) (f : Y ⟶ Spec (.of R))
     [Flat (b ≫ f)] (hb : Function.Surjective b.base)
     (hY : ∀ y : Y, IsDomain (Y.presheaf.stalk y)) : Flat f := by
   refine Flat.of_stalkMap _ fun y => ?_
   have := hY y
-  have : IsDomain ((Spec (.of R)).presheaf.stalk (f y)) := isDomain_stalk_spec (f y)
+  have : IsDomain ((Spec (.of R)).presheaf.stalk (f y)) := Stacks.AlgebraicGeometry.isDomain_stalk_spec (f y)
   have : IsPrincipalIdealRing ((Spec (.of R)).presheaf.stalk (f y)) :=
-    isPrincipalIdealRing_stalk_spec (f y)
+    Stacks.AlgebraicGeometry.isPrincipalIdealRing_stalk_spec (f y)
   let := (f.stalkMap y).hom.toAlgebra
   change Module.Flat _ _
   rw [Module.Flat.flat_iff_torsion_eq_bot_of_isBezout,
@@ -269,55 +269,55 @@ variable {N : irreducibleComponents S.specialFiber} {X' : Scheme.{u}} {f : S.X �
 /-- The model morphism factors uniquely through a contraction of a component of the special
 fibre ([Stacks, Tag 0C5J]): the component is carried to the closed point of `Spec R`. -/
 public theorem existsUnique_comp_eq_X_to_R
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     ∃! p : X' ⟶ Spec (.of S.R), f ≫ p = S.X_to_R :=
-  existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ f hf S.X_to_R
+  AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ f hf S.X_to_R
     (S.exists_X_to_R_eq_of_specialFiberComponent N)
 
 /-- **The structure morphism of the contracted model**: the unique `p : X' ⟶ Spec R` with
 `f ≫ p = (X ⟶ Spec R)`. -/
 public def contractionToBase
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     X' ⟶ Spec (.of S.R) :=
   (S.existsUnique_comp_eq_X_to_R hf).exists.choose
 
 /-- The contraction is a morphism over `Spec R`. -/
 @[reassoc (attr := simp)]
 public theorem contraction_comp_contractionToBase
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     f ≫ S.contractionToBase hf = S.X_to_R :=
   (S.existsUnique_comp_eq_X_to_R hf).exists.choose_spec
 
 /-- The structure morphism of the contracted model is proper ([Stacks, Tag 0C2M] (2)). -/
 public theorem isProper_contractionToBase
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     IsProper (S.contractionToBase hf) :=
   hf.isProper_of_isProper_comp (S.nonempty_support_specialFiberComponentIdeal N) _
     (by rw [S.contraction_comp_contractionToBase hf]; infer_instance)
 
 /-- The contraction is surjective. -/
 public theorem surjective_contraction
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Function.Surjective f.base :=
   hf.surjective (S.nonempty_support_specialFiberComponentIdeal N)
 
 /-- The structure morphism of the contracted model is flat: the local rings of `X'` are regular,
 hence domains, and `f` is surjective with `X` flat over `R`. -/
 public theorem flat_contractionToBase
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     Flat (S.contractionToBase hf) := by
   have : Flat (f ≫ S.contractionToBase hf) := by
     rw [S.contraction_comp_contractionToBase hf]; infer_instance
   have hreg := hf.isRegular S.regular
-  have h12 := (isRegular_tfae X').out 1 2
+  have h12 := (AlgebraicGeometry.isRegular_tfae X').out 1 2
   have hstalk := (h12.mp hreg).2
-  exact flat_of_surjective_of_flat_comp f _ (S.surjective_contraction hf)
+  exact AlgebraicGeometry.flat_of_surjective_of_flat_comp f _ (S.surjective_contraction hf)
     fun y => have := hstalk y; IsRegularLocalRing.isDomain _
 
 /-- The centre of the contraction lies over the closed point of `Spec R`, so the generic fibre of
 `X'` misses it. -/
 theorem range_pullbackFst_contractionToBase_subset
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) {z : X'}
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) {z : X'}
     (hz : ∀ x : S.X, x ∈ ((S.specialFiberComponentIdeal N).support : Set S.X) ↔ f x = z) :
     Set.range (pullback.fst (S.contractionToBase hf)
         (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))) ⊆ ({z} : Set X')ᶜ := by
@@ -342,25 +342,25 @@ theorem range_pullbackFst_contractionToBase_subset
 
 /-- The contraction is an isomorphism over the generic fibre of the contracted model. -/
 public instance isIso_pullbackSnd_contraction_genericFiber
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     IsIso (pullback.snd f (pullback.fst (S.contractionToBase hf)
       (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))))) := by
   obtain ⟨z, hz, -, -, hsupp, hiso⟩ := hf.exists_centre
-  exact isIso_pullback_snd_of_isIso_morphismRestrict f _
+  exact AlgebraicGeometry.isIso_pullback_snd_of_isIso_morphismRestrict f _
     (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) hiso
     fun y => S.range_pullbackFst_contractionToBase_subset hf hsupp ⟨y, rfl⟩
 
 /-- **The generic fibre of the contracted model is the curve.** It is the generic fibre of `X`,
 the contraction being an isomorphism over it. -/
 public def contractedGenericFiberIso
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
-    S.C ≅ pullback (S.contractionToBase hf) (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) :=
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    S.C ≅ Limits.pullback (S.contractionToBase hf) (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) :=
   S.genericFiberIso ≪≫ pullback.congrHom (S.contraction_comp_contractionToBase hf).symm rfl ≪≫
     (pullbackRightPullbackFstIso _ _ f).symm ≪≫ asIso (pullback.snd f _)
 
 /-- The generic fibre isomorphism of the contracted model lies over `Spec K`. -/
 public theorem contractedGenericFiberIso_hom_snd
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     (S.contractedGenericFiberIso hf).hom ≫ pullback.snd (S.contractionToBase hf)
       (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) = S.C_to_K := by
   simp only [contractedGenericFiberIso, Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc,
@@ -374,7 +374,7 @@ public theorem contractedGenericFiberIso_hom_snd
 model: on the curve, `f` followed by the inclusion of the generic fibre is the inclusion of the
 generic fibre of `X`. -/
 public theorem contractedGenericFiberIso_hom_fst
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     (S.contractedGenericFiberIso hf).hom ≫ pullback.fst (S.contractionToBase hf)
       (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K))) =
       S.genericFiberIso.hom ≫ pullback.fst S.X_to_R _ ≫ f := by
@@ -390,7 +390,7 @@ of `C` over the same discrete valuation ring: it is the standing situation of
 [Stacks, Tag 0C61] with `X'` in place of `X`. -/
 @[stacks 0C6C "X' is as in Situation 0C61: a regular proper model of the same curve"]
 public abbrev contractedSituation
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) :
     RegularProperModelSituation.{u} :=
   { S with
     X := X'

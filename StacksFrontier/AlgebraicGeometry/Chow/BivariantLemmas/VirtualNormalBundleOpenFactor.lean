@@ -116,8 +116,8 @@ theorem VirtualNormalBundle.ofOpenFactor_surjection (N : VirtualNormalBundle i')
 
 /-- Reading a virtual normal bundle of `i` as one of `i'` keeps the rank of the module. -/
 instance VirtualNormalBundle.isFiniteLocallyFreeOfRank_toOpenFactor (N : VirtualNormalBundle i)
-    (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (N.toOpenFactor hU).bundle r :=
+    (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (N.toOpenFactor hU).bundle r :=
   ‹_›
 
 /-- The virtual normal bundles of `i = i' ≫ ι_U` and of `i'` correspond. -/

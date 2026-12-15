@@ -45,9 +45,10 @@ unchanged by this replacement, and specialises this to two cases for quasi-compa
 * [Stacks Project, Lemma 36.35.9 (Tag 0DI8)](https://stacks.math.columbia.edu/tag/0DI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -55,6 +56,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Relative perfectness is invariant under an isomorphism of the source over the base.** For
 morphisms `f : X ⟶ S` and `f' : X' ⟶ S`, flat and locally of finite presentation, and an
@@ -64,11 +66,11 @@ theorem isPerfectRelativeTo_iso_over_iff {X X' S : Scheme.{u}} (f : X ⟶ S) (f'
     [Flat f] [LocallyOfFinitePresentation f] [Flat f'] [LocallyOfFinitePresentation f']
     [CompactSpace X'.carrier] (ρ : X' ≅ X) (hρ : ρ.hom ≫ f = f')
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f'.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+    (IsPerfectRelativeTo f' (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f'.base))
-        ((derivedPullback ρ.hom.toLRSHom.toShHom).obj E) ↔
-      f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E :=
+        ((derivedPullback ρ.hom.toLRSHom.toShHom).obj E)) ↔
+      (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) :=
   isPerfectRelativeTo_arrowIso_iff f' f
     (Arrow.isoMk (Scheme.forgetToRingedSpace.mapIso ρ) (Iso.refl _) (by
       simp only [Arrow.mk_hom, Functor.mapIso_hom, Iso.refl_hom, Category.comp_id]
@@ -77,11 +79,12 @@ theorem isPerfectRelativeTo_iso_over_iff {X X' S : Scheme.{u}} (f : X ⟶ S) (f'
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {X X' S T T' : Scheme.{u}} (f : X ⟶ S) (f' : X' ⟶ S) (a : X' ≅ X) (ha : a.hom ≫ f = f')
 
 /-- An isomorphism `X' ≅ X` over `S` induces an isomorphism `X' ×_S T ≅ X ×_S T` over `T`. -/
-def pullbackLeftIso (g : T ⟶ S) : pullback f' g ≅ pullback f g where
+def pullbackLeftIso (g : T ⟶ S) : Limits.pullback f' g ≅ Limits.pullback f g where
   hom := pullback.lift (pullback.fst f' g ≫ a.hom) (pullback.snd f' g)
     (by rw [Category.assoc, ha, pullback.condition])
   inv := pullback.lift (pullback.fst f g ≫ a.inv) (pullback.snd f g)
@@ -359,8 +362,8 @@ theorem perfectEssentiallySurjectiveCanonical_withX₀_of (α : Y ≅ D.X₀)
   have := D.compactSpace_limitScheme
   intro E' hE'
   let ρ := D.withX₀LimitIso Y hflat hfp α
-  have hE : D.structureMapLimit.IsPerfectRelativeTo D.canonicalLimitCertificates
-      ((derivedPullback ρ.inv.toLRSHom.toShHom).obj E') :=
+  have hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo D.structureMapLimit D.canonicalLimitCertificates
+      ((derivedPullback ρ.inv.toLRSHom.toShHom).obj E')) :=
     (Scheme.Hom.isPerfectRelativeTo_iso_over_iff (D.withX₀ Y hflat hfp).structureMapLimit
       D.structureMapLimit ρ.symm (by
         rw [Iso.symm_hom, Iso.inv_comp_eq,
@@ -485,3 +488,4 @@ end Nested
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

@@ -94,9 +94,10 @@ universe are transported along `ULift.moduleEquiv` where they are consumed.
 * [Stacks Project, Tag 0DHS](https://stacks.math.columbia.edu/tag/0DHS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -543,3 +544,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

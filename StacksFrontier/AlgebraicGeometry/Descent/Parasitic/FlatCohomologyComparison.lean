@@ -296,20 +296,20 @@ part (1), vanishing at the objects flat *and locally of finite presentation* ove
 in that second form is `AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isParasiticFor`
 below, which carries the same tag with a clause string naming it. -/
 @[stacks 0756 "cohomology comparison step, from Tag 0755"]
-public theorem bigFppfCohomology_map_bijective_of_isParasitic
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
-    [(AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
-    {𝒪 : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isParasitic
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
+    {𝒪 : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}}
     {F G : SheafOfModules.{u} 𝒪} (φ : F ⟶ G)
-    (hker : ∀ X : AlgebraicGeometry.BigFppfOver B S hS,
+    (hker : ∀ X : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj X).hom →
         Subsingleton ((kernel φ).val.obj (Opposite.op X)))
-    (hcoker : ∀ X : AlgebraicGeometry.BigFppfOver B S hS,
+    (hcoker : ∀ X : Stacks.AlgebraicGeometry.BigFppfOver B S hS,
       Flat ((Over.post B.inclusion).obj X).hom →
         Subsingleton ((cokernel φ).val.obj (Opposite.op X)))
-    (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (hU : Flat ((Over.post B.inclusion).obj U).hom) (p : ℕ) :
     Function.Bijective
       (Stacks.Cohomology.LongExactSequence.map.{w}
@@ -318,11 +318,11 @@ public theorem bigFppfCohomology_map_bijective_of_isParasitic
   exact Stacks.Cohomology.LongExactSequence.bijective_map_of_subsingleton_kernel_cokernel
     (T.map φ) U
     (fun q ↦ AddCommGrpCat.subsingleton_of_isZero <|
-      (bigFppfCohomology_isZero_of_isParasitic B S hS (kernel φ) hker U hU q).of_iso
+      (Stacks.AlgebraicGeometry.bigFppfCohomology_isZero_of_isParasitic B S hS (kernel φ) hker U hU q).of_iso
         (((Sheaf.cohomologyPresheafFunctor.{w} _ q).mapIso (PreservesKernel.iso T φ).symm).app
           (op U)))
     (fun q ↦ AddCommGrpCat.subsingleton_of_isZero <|
-      (bigFppfCohomology_isZero_of_isParasitic B S hS (cokernel φ) hcoker U hU q).of_iso
+      (Stacks.AlgebraicGeometry.bigFppfCohomology_isZero_of_isParasitic B S hS (cokernel φ) hcoker U hU q).of_iso
         (((Sheaf.cohomologyPresheafFunctor.{w} _ q).mapIso (PreservesCokernel.iso T φ).symm).app
           (op U))) p
 
@@ -355,18 +355,18 @@ conclusion of 0756, is established at `τ = Zariski` and `U = S` by
 (`StacksFrontier.AlgebraicGeometry.Descent.Parasitic.FlatCohomologySmallSiteComparison`). -/
 @[stacks 0756 "cohomology comparison step, from Tag 0755, at the objects flat and locally of \
 finite presentation over S, which is the shape 0756 uses"]
-public theorem bigFppfCohomology_map_bijective_of_isParasiticFor
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
-    [(AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
-    {𝒪 : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.bigFppfCohomology_map_bijective_of_isParasiticFor
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
+    {𝒪 : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) RingCat.{u}}
     {F G : SheafOfModules.{u} 𝒪} (φ : F ⟶ G)
-    (hker : AlgebraicGeometry.IsParasiticFor S (Over.post B.inclusion)
-      (AlgebraicGeometry.BigFppfOver.IsCovering B S hS) (kernel φ).val)
-    (hcoker : AlgebraicGeometry.IsParasiticFor S (Over.post B.inclusion)
-      (AlgebraicGeometry.BigFppfOver.IsCovering B S hS) (cokernel φ).val)
-    (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (hker : Stacks.AlgebraicGeometry.IsParasiticFor S (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.BigFppfOver.IsCovering B S hS) (kernel φ).val)
+    (hcoker : Stacks.AlgebraicGeometry.IsParasiticFor S (Over.post B.inclusion)
+      (Stacks.AlgebraicGeometry.BigFppfOver.IsCovering B S hS) (cokernel φ).val)
+    (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (hU : Flat ((Over.post B.inclusion).obj U).hom ∧
       LocallyOfFinitePresentation ((Over.post B.inclusion).obj U).hom) (p : ℕ) :
     Function.Bijective
@@ -376,11 +376,11 @@ public theorem bigFppfCohomology_map_bijective_of_isParasiticFor
   exact Stacks.Cohomology.LongExactSequence.bijective_map_of_subsingleton_kernel_cokernel
     (T.map φ) U
     (fun q ↦ AddCommGrpCat.subsingleton_of_isZero <|
-      (cohomology_isZero_of_isParasiticFor_fppf B S hS (kernel φ) hker U hU q).of_iso
+      (Stacks.AlgebraicGeometry.cohomology_isZero_of_isParasiticFor_fppf B S hS (kernel φ) hker U hU q).of_iso
         (((Sheaf.cohomologyPresheafFunctor.{w} _ q).mapIso (PreservesKernel.iso T φ).symm).app
           (op U)))
     (fun q ↦ AddCommGrpCat.subsingleton_of_isZero <|
-      (cohomology_isZero_of_isParasiticFor_fppf B S hS (cokernel φ) hcoker U hU q).of_iso
+      (Stacks.AlgebraicGeometry.cohomology_isZero_of_isParasiticFor_fppf B S hS (cokernel φ) hcoker U hU q).of_iso
         (((Sheaf.cohomologyPresheafFunctor.{w} _ q).mapIso (PreservesCokernel.iso T φ).symm).app
           (op U))) p
 

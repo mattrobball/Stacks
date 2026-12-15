@@ -25,13 +25,15 @@ For a commutative square of rings `A → A'`, `B → B'` and compatible presenta
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct KaehlerDifferential
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct _root_.KaehlerDifferential
 
 universe u u' v w
 
 noncomputable section
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 /-- The identity of an `S`-module `M`, as an `R`-linear map into `M` with the scalars restricted
 along `R → S`, for an `R`-module structure on `M` compatible with the `S`-module structure. -/
@@ -49,7 +51,7 @@ variable {A : Type u} {A' : Type u'} {B B' : Type (max u u' v)}
 
 namespace LichtenbaumSchlessingerHom
 
-variable {P : Presentation A B X T} {P' : Presentation A' B' X' (T ⊕ S)}
+variable {P : _root_.Algebra.Presentation A B X T} {P' : _root_.Algebra.Presentation A' B' X' (T ⊕ S)}
   (f : LichtenbaumSchlessingerHom P P')
 
 /-- The map `F → F'` sends the trivial relations of `P` into the trivial relations of `P'`. -/
@@ -308,3 +310,4 @@ end LichtenbaumSchlessingerHom
 end Algebra.Presentation
 
 end
+end Stacks

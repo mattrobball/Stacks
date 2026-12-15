@@ -56,14 +56,16 @@ object of `F.toPseudofunctor'.obj ⟨op U⟩` is not type-correct at `implicit` 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-open Opposite Pseudofunctor
-open scoped Pseudofunctor.CoGrothendieck
+open Opposite _root_.CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
 
 -- The construction itself is Mathlib's; what follows only wraps it as an object over `𝒞`
 -- and checks it carries the source's objects, morphisms and composition.
@@ -84,22 +86,22 @@ add_to_stacks 02XV "the strongly cartesian lift of `f`"
 The category `𝒮_F` attached to a presheaf of categories `F : 𝒞ᵒᵖ ⥤ Cat`, together with its
 projection `p_F : 𝒮_F ⥤ 𝒞`, as an object of the 2-category of categories over `𝒞`. -/
 @[stacks 02XV]
-abbrev presheafOfCategories (F : 𝒞ᵒᵖ ⥤ Cat.{v₂, u₂}) : BasedCategory 𝒞 :=
-  BasedCategory.ofFunctor (Pseudofunctor.CoGrothendieck.forget F.toPseudofunctor')
+abbrev presheafOfCategories (F : 𝒞ᵒᵖ ⥤ CategoryTheory.Cat.{v₂, u₂}) : CategoryTheory.BasedCategory 𝒞 :=
+  CategoryTheory.BasedCategory.ofFunctor (CoGrothendieck.forget F.toPseudofunctor')
 
 namespace PresheafOfCategories
 
-attribute [local implicit_reducible] Functor.toPseudofunctor'
-  pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
+attribute [local implicit_reducible] CategoryTheory.Functor.toPseudofunctor'
+  CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
 
-variable (F : 𝒞ᵒᵖ ⥤ Cat.{v₂, u₂})
+variable (F : 𝒞ᵒᵖ ⥤ CategoryTheory.Cat.{v₂, u₂})
 
 /-- The strict compatibility `g^*(f^* x) = (f ∘ g)^* x` of the pullback functors of a presheaf of
 categories, which is what makes the composition law of `𝒮_F` type-check. -/
 lemma pullback_comp_obj {W V U : 𝒞} (g : W ⟶ V) (f : V ⟶ U) (x : F.obj (op U)) :
     (F.map g.op).toFunctor.obj ((F.map f.op).toFunctor.obj x) =
       (F.map (g ≫ f).op).toFunctor.obj x := by
-  rw [op_comp, F.map_comp, Cat.Hom.comp_toFunctor]
+  rw [CategoryTheory.op_comp, F.map_comp, CategoryTheory.Cat.Hom.comp_toFunctor]
   rfl
 
 /-- **Stacks 02XV.**
@@ -127,9 +129,9 @@ The composition of `𝒮_F` is the source's: the composite of `ψ : z ⟶ g^* y`
 @[stacks 02XV]
 lemma comp_fiber {X Y Z : ∫ᶜ F.toPseudofunctor'} (u : X ⟶ Y) (v : Y ⟶ Z) :
     (u ≫ v).fiber = u.fiber ≫ (F.map u.base.op).toFunctor.map v.fiber ≫
-      eqToHom (pullback_comp_obj F u.base v.base Z.fiber) := by
-  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber,
-    Functor.toPseudofunctor'_mapComp, eqToIso.inv, Cat.eqToHom_app]
+      CategoryTheory.eqToHom (pullback_comp_obj F u.base v.base Z.fiber) := by
+  simp only [CoGrothendieck.categoryStruct_comp_fiber,
+    CategoryTheory.Functor.toPseudofunctor'_mapComp, CategoryTheory.eqToIso.inv, CategoryTheory.Cat.eqToHom_app]
   rfl
 
 /-- **Stacks 02XV.**
@@ -140,8 +142,9 @@ This bridge is load-bearing: instance resolution does not see Mathlib's
 `infer_instance` fails on this goal without it. -/
 @[stacks 02XV, sga "4 VI 6.1.3" "strict functor case"]
 instance isFibered : (presheafOfCategories F).p.IsFibered :=
-  inferInstanceAs (Pseudofunctor.CoGrothendieck.forget F.toPseudofunctor').IsFibered
+  inferInstanceAs (CoGrothendieck.forget F.toPseudofunctor').IsFibered
 
 end PresheafOfCategories
 
 end CategoryTheory
+end Stacks

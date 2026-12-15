@@ -84,15 +84,17 @@ complex a resolution, not what makes the action free.
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
 
@@ -262,15 +264,15 @@ theorem eq_one_of_smul_eq_diagonalComplement {A : BigFppfOver B S hS}
         (diagonalComplementPerm B S hS X U n hsep σ.down)).hom ≫
       ((toSpaces B S hS X).map (diagonalComplementι B S hS X U n hsep)).hom =
       ((toSpaces B S hS X).map (diagonalComplementι B S hS X U n hsep)).hom ≫
-        ((toSpaces B S hS X).map (permProd U n σ.down)).hom := by
+        ((toSpaces B S hS X).map (CategoryTheory.Limits.permProd U n σ.down)).hom := by
     rw [← hom_toSpaces_map_comp, ← hom_toSpaces_map_comp, diagonalComplementPerm_ι]
-  have hπcomp : ((toSpaces B S hS X).map (permProd U n σ.down)).hom ≫
+  have hπcomp : ((toSpaces B S hS X).map (CategoryTheory.Limits.permProd U n σ.down)).hom ≫
       ((toSpaces B S hS X).map (Pi.π (fun _ : Fin n => U) i)).hom =
       ((toSpaces B S hS X).map (Pi.π (fun _ : Fin n => U) (σ.down⁻¹ i))).hom := by
-    rw [← hom_toSpaces_map_comp, permProd_π]
+    rw [← hom_toSpaces_map_comp, CategoryTheory.Limits.permProd_π]
   have hperm : (yonedaEquiv.symm x ≫
       ((toSpaces B S hS X).map (diagonalComplementι B S hS X U n hsep)).hom) ≫
-        ((toSpaces B S hS X).map (permProd U n σ.down)).hom =
+        ((toSpaces B S hS X).map (CategoryTheory.Limits.permProd U n σ.down)).hom =
       yonedaEquiv.symm x ≫
         ((toSpaces B S hS X).map (diagonalComplementι B S hS X U n hsep)).hom := by
     rw [Category.assoc, ← hιperm, ← Category.assoc, hfix]
@@ -327,7 +329,7 @@ With `n = p + 1` this is the space `W_p` of Stacks 0726 with its action of `S_{p
 étale-site projection `W_p ⟶ U_p = W_p/S_{p+1}` is the orbit quotient in the spaces-étale site
 of the algebraic space `U_p`. -/
 theorem isOrbitQuotient_diagonalComplement :
-    IsOrbitQuotient (diagonalComplementQuotientAut B S hS X U n hsep)
+    CategoryTheory.IsOrbitQuotient (diagonalComplementQuotientAut B S hS X U n hsep)
       (topology B S hS (diagonalComplementQuotient B S hS X U n hsep))
       ((final_isTerminal B S hS (diagonalComplementQuotient B S hS X U n hsep)).from
         (diagonalComplementEtaleSource B S hS X U n hsep)) :=
@@ -341,7 +343,7 @@ site: the morphisms to `W` cover every object, any two of them are translates of
 locally, and the translating permutation is unique away from the objects covered by the empty
 sieve. -/
 theorem isTorsorObject_diagonalComplement :
-    IsTorsorObject (diagonalComplementQuotientAut B S hS X U n hsep)
+    CategoryTheory.IsTorsorObject (diagonalComplementQuotientAut B S hS X U n hsep)
       (topology B S hS (diagonalComplementQuotient B S hS X U n hsep)) :=
   isTorsorObject_orbitQuotientAut (isNaturalAction_diagonalComplement B S hS X U n hsep)
     (underlying B S hS X (diagonalComplement B S hS X U n hsep)).property
@@ -350,7 +352,7 @@ theorem isTorsorObject_diagonalComplement :
 /-- **The action of the symmetric group on `W` is free in the spaces-étale site of `W/S_n`.**
 -/
 theorem actsFreelyOnObject_diagonalComplement :
-    ActsFreelyOnObject (diagonalComplementQuotientAut B S hS X U n hsep)
+    CategoryTheory.ActsFreelyOnObject (diagonalComplementQuotientAut B S hS X U n hsep)
       (topology B S hS (diagonalComplementQuotient B S hS X U n hsep)) :=
   actsFreelyOnObject_orbitQuotientAut
     (isNaturalAction_diagonalComplement B S hS X U n hsep)
@@ -362,3 +364,4 @@ end Quotient
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

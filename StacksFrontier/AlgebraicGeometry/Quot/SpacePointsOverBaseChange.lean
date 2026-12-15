@@ -42,15 +42,17 @@ finite presentation over `T`.
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Iso
 
@@ -163,7 +165,7 @@ theorem exists_scheme_spacePointsOver_iso {T : BigFppfOver B S hS} {H : Algebrai
     (hfp : IsFinitePresentation B S hS p.hom) :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ T),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
           Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ≅ spacePointsOver p) := by
   obtain ⟨W, e, P, he, hP⟩ := exists_representing_over_of_isAffineHom B S hS H.property p.hom hp
   have hsq : IsPullback e.inv (yoneda.map P) p.hom (𝟙 ((schemeSpaceFunctor B S hS).obj T).obj) :=
@@ -172,7 +174,7 @@ theorem exists_scheme_spacePointsOver_iso {T : BigFppfOver B S hS} {H : Algebrai
   have hPfp : IsFinitePresentation B S hS (yoneda.map P) :=
     IsFinitePresentation.of_isPullback B S hS (isAlgebraicSpace_yoneda B S hS W) H.property
       (isAlgebraicSpace_yoneda B S hS T) (isAlgebraicSpace_yoneda B S hS T) hsq hfp
-  have hPlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map P) :=
+  have hPlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map P) :=
     (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget P).1 hPfp.1
   let eS : (schemeSpaceFunctor B S hS).obj W ≅ H :=
@@ -194,7 +196,7 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.exists_scheme {T : BigFppfO
     (h : IsAffineFinitePresentationAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T) R) :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ T),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
           Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙
               uliftFunctor.{u + 1, u} ≅ R) := by
   obtain ⟨H, p, hp, hfp, ⟨c⟩⟩ := h
@@ -209,7 +211,7 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.exists_baseChange {Y : Alge
     {T : BigFppfOver B S hS} (q : (schemeSpaceFunctor B S hS).obj T ⟶ Y) :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ T),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
           Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙
               uliftFunctor.{u + 1, u} ≅ (CostructuredArrow.map q).op ⋙ R) :=
   (h.baseChange q).exists_scheme
@@ -232,3 +234,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

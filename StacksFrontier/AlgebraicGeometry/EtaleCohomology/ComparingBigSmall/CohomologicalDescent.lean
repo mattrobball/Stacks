@@ -61,11 +61,13 @@ invertible because the unit itself is: the inclusion is fully faithful and cocon
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] preservesBinaryBiproducts_of_preservesBinaryProducts
@@ -76,7 +78,7 @@ local instance : PreservesFilteredColimitsOfSize.{u + 1, u + 1}
     (forget AddCommGrpCat.{max (u + 1) v}) :=
   preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) v, max (u + 1) v} _
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the small étale site of `S` can be sheafified. -/
 local instance : HasSheafify (SmallEtale.topology B S hS)
@@ -188,7 +190,7 @@ theorem projectionPullback_exact :
           (colim : (CostructuredArrow F Y ⥤ AddCommGrpCat.{max (u + 1) v}) ⥤ _) :=
         inferInstance
       exact preservesLimitsOfShape_of_natIso
-        (lanEvaluationIsoColimit AddCommGrpCat.{max (u + 1) v} F Y).symm
+        (CategoryTheory.lanEvaluationIsoColimit AddCommGrpCat.{max (u + 1) v} F Y).symm
     let : PreservesFiniteLimits (F.lan :
         ((SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) ⥤
           (BigEtaleOver B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) := hlan
@@ -217,7 +219,7 @@ theorem projectionRestriction_exact :
       (SmallEtale.inclusion B S hS).op.HasPointwiseRightKanExtension F := by
     intro F
     infer_instance
-  let e := Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  let e := CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
     (SmallEtale.inclusion B S hS) AddCommGrpCat.{max (u + 1) v}
     (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)
   constructor
@@ -272,7 +274,7 @@ theorem projectionDerivedUnit_isIso :
     infer_instance
   let adj := i.sheafAdjunctionContinuous A J K
   have hη : IsIso adj.unit :=
-    Functor.isIso_unit_of_sheafPushforwardContinuous i A J K adj
+    CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous i A J K adj
   let F := projectionPullback.{u, v} B S hS ⋙ projectionRestriction.{u, v} B S hS
   let η := ((SmallEtale.inclusion B S hS).sheafAdjunctionContinuous A J K).unit
   have hη' : IsIso η := by simpa [η, adj] using hη
@@ -322,3 +324,4 @@ theorem projectionInverseImageDerivedUnit_isIso :
   projectionDerivedUnit_isIso.{u, v} B S hS
 
 end AlgebraicGeometry
+end Stacks

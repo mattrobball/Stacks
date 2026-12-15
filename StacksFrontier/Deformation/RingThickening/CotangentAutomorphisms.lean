@@ -78,7 +78,7 @@ namespace Functor
 
 /-- The morphism induced on shifted functors by a morphism into a shift is additive in that
 morphism. -/
-theorem shiftMap_add {C A M : Type*} [Category C] [Category A] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.Functor.shiftMap_add {C A M : Type*} [Category C] [Category A] [Preadditive C]
     [Preadditive A] [AddMonoid M] [HasShift C M] (F : C ⥤ A) [F.ShiftSequence M]
     [∀ a : M, (F.shift a).Additive] {X Y : C} {n : M} (f g : X ⟶ Y⟦n⟧) (a a' : M)
     (ha' : n + a = a') :
@@ -143,7 +143,7 @@ noncomputable abbrev liftedKernelSingle : DerivedCategory (ModuleCat.{max u₂ v
 
 /-- `Ext^i_B(L_{B/A}, N)`, formed in the derived category of `B`-modules. -/
 noncomputable abbrev cotangentExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (DerivedCategory.Q.obj S.liftedCotangentComplex) S.liftedKernelSingle i
+  CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj S.liftedCotangentComplex) S.liftedKernelSingle i
 
 /-- **Stacks 08QF**, after the universe lift: the degree-zero homology of `L_{B/A}` is
 `Ω_{B/A}`. -/
@@ -182,8 +182,8 @@ noncomputable def cotangentExtZeroMap :
           (DerivedCategory.homologyFunctor (ModuleCat.{max u₂ v u₄} S.B) 0).obj
             S.liftedKernelSingle) ≫ S.liftedKernelSingleHomologyIso.hom)
     fun a b => by
-      rw [Functor.shiftMap_add]
-      exact Preadditive.comp_add_comp_assoc S.liftedHomologyZeroDerivedIso.inv _ _
+      rw [CategoryTheory.Functor.shiftMap_add]
+      exact CategoryTheory.Preadditive.comp_add_comp_assoc S.liftedHomologyZeroDerivedIso.inv _ _
         S.liftedKernelSingleHomologyIso.hom
 
 /-- Undoing the two universe lifts on a map between the lifted modules. -/

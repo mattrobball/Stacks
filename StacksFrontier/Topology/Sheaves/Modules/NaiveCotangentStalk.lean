@@ -94,7 +94,7 @@ noncomputable section
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
 /-! ### The stalk of the underlying presheaf of sets -/
 

@@ -39,9 +39,11 @@ Two elaboration hazards, both of which present as timeouts rather than type erro
 
 @[expose] public section
 
+namespace Stacks
 open Algebra
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
 variable (Sp : Type*) [CommRing Sp] [Algebra S Sp] [Algebra R Sp] [IsScalarTower R S Sp]
@@ -56,7 +58,7 @@ restates the ideal as `𝔭 · Sₚ` extended from `R` in one step instead of th
 spellings agree by `Ideal.map_map` and `IsScalarTower.algebraMap_eq`. -/
 noncomputable def Fiber.ringEquivQuotient :
     p.Fiber S ≃+* (Sp ⧸ p.map (algebraMap R Sp)) :=
-  (Fiber.algEquivAux₁ p).toRingEquiv.trans <|
+  (Ideal.Fiber.algEquivAux₁ p).toRingEquiv.trans <|
     Ideal.quotientEquiv _ _
       (IsLocalization.algEquiv (Algebra.algebraMapSubmonoid S p.primeCompl)
         (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) Sp).toRingEquiv <| by
@@ -130,3 +132,4 @@ theorem nontrivial_quotient_localization_iff :
   (quotientLocalizationRingEquiv S p Sp SpS).toEquiv.nontrivial_congr
 
 end Ideal
+end Stacks

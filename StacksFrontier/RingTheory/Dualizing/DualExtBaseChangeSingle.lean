@@ -61,9 +61,10 @@ result rather than new registrations.
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -111,7 +112,7 @@ is its normalization at a point of dimension `d`, then the degree `n` extension 
 are the degree `d + n` extension groups of `D⟦-d⟧`. -/
 theorem nonempty_ext_shift_linearEquiv {R : Type u} [CommRing R]
     (P D : DerivedCategory (ModuleCat.{u} R)) (d n : ℤ) :
-    Nonempty (DerivedCategory.Ext P (D⟦-d⟧) (d + n) ≃ₗ[R] DerivedCategory.Ext P D n) :=
+    Nonempty (CategoryTheory.DerivedCategory.Ext P (D⟦-d⟧) (d + n) ≃ₗ[R] CategoryTheory.DerivedCategory.Ext P D n) :=
   ⟨StacksDraft.DerivedHom.HomModuleBaseChange.postcompLinearEquiv R P
     ((CategoryTheory.shiftFunctorAdd' (DerivedCategory (ModuleCat.{u} R)) (-d) (d + n) n
       (by omega)).app D).symm⟩
@@ -133,8 +134,8 @@ theorem nonempty_tensorProduct_ext_linearEquiv
     letI : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u} f) :=
       ModuleCat.extendScalars_preservesFiniteColimits f
     Nonempty (TensorProduct A B
-          (DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) ω n)
-        ≃ₗ[B] DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) ω n)
+        ≃ₗ[B] CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj
             ((ModuleCat.extendScalars.{u, u, u} f).obj M))
           ((ModuleCat.extendScalars.{u, u, u} f).mapDerivedCategory.obj ω) n) :=
@@ -171,9 +172,9 @@ theorem nonempty_extendScalars_ext_linearEquiv
     letI : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u} f) :=
       ModuleCat.extendScalars_preservesFiniteColimits f
     Nonempty (((ModuleCat.extendScalars.{u, u, u + 1} f).obj
-          (ModuleCat.of A (DerivedCategory.Ext
+          (ModuleCat.of A (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) ω n)) : Type (u + 1))
-        ≃ₗ[B] DerivedCategory.Ext
+        ≃ₗ[B] CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj
             ((ModuleCat.extendScalars.{u, u, u} f).obj M))
           ((ModuleCat.extendScalars.{u, u, u} f).mapDerivedCategory.obj ω) n) :=
@@ -189,3 +190,4 @@ theorem nonempty_extendScalars_ext_linearEquiv
 end Dualizing
 
 end
+end Stacks

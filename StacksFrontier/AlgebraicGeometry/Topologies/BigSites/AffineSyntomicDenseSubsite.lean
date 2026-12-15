@@ -38,7 +38,8 @@ statement carries both conclusions of the source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -61,7 +62,7 @@ private theorem exists_siteCovering_tautologicallyEquivalent_standardSyntomic
     (hstandard : IsStandardSyntomicCovering 𝒰.X 𝒰.f) :
     ∃ 𝒱 : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, 𝒱⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
   apply B.exists_isCovering_tautologicallyEquivalent_of_sources_iso T 𝒰 h𝒰
   intro i
   let : IsAffine (𝒰.X i) := hstandard.affine_source i
@@ -82,7 +83,7 @@ private theorem exists_siteCovering_tautologicallyEquivalent_openCover
     (B : BigSyntomicSite.{u}) (T : B.category) (𝒰 : Scheme.OpenCover.{v} T.obj) :
     ∃ 𝒱 : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, 𝒱⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰.toPreZeroHypercover
           (𝒱.map B.inclusion) :=
   B.exists_isCovering_tautologicallyEquivalent_of_sources_iso T 𝒰.toPreZeroHypercover
     (isSyntomicCovering_of_mem_zariskiPrecoverage 𝒰.mem₀)
@@ -279,11 +280,11 @@ private theorem inclusion_isCoverPreserving (B : BigSyntomicSite.{u})
   let u := BigAffineSyntomic.inclusion B S hS
   let K := BigSyntomicOver.topology B S hS
   let : ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme ↦ X.size < B.cutoff) := ⟨fun {X Y} e h => by
-        change X.size < B.cutoff at h
+      (fun X : Scheme ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) := ⟨fun {X Y} e h => by
+        change (AlgebraicGeometry.Scheme.size X) < B.cutoff at h
         rwa [← Scheme.size_congr e]⟩
   let : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
     .mk' (by
       rintro _ ⟨F, hF⟩
       rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
@@ -300,10 +301,10 @@ private theorem inclusion_isCoverPreserving (B : BigSyntomicSite.{u})
           | left => exact WalkingCospan.Hom.inl
           | right => exact WalkingCospan.Hom.inr)
       (fun _ _ => Subsingleton.elim _ _)
-  let : IsConnected WalkingCospan :=
+  let : CategoryTheory.IsConnected WalkingCospan :=
     CategoryTheory.isConnected_of_isTerminal WalkingCospan hterm
   let : Limits.PreservesLimitsOfShape WalkingCospan (ObjectProperty.ι
-      (fun X : Scheme ↦ X.size < B.cutoff)) := inferInstance
+      (fun X : Scheme ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)) := inferInstance
   let : PreservesLimitsOfShape WalkingCospan
       (Over.forget (BigSyntomicSite.obj B S hS)) := inferInstance
   let : PreservesLimitsOfShape WalkingCospan
@@ -325,7 +326,7 @@ private theorem inclusion_isCoverPreserving (B : BigSyntomicSite.{u})
       (BigSyntomicOver.toScheme B S hS) F).hom
   let : Limits.HasPullbacks (BigAffineSyntomic B S hS) := inferInstance
   let : Limits.PreservesLimitsOfShape WalkingCospan u := inferInstance
-  apply coverPreserving_of_generators u
+  apply CategoryTheory.coverPreserving_of_generators u
     (BigAffineSyntomic.precoverage B S hS) K
   intro X R hR
   obtain ⟨E, hEeq, hE⟩ := hR
@@ -375,6 +376,7 @@ public theorem BigAffineSyntomic.inclusion_isSpecialCocontinuous
       exact J.top_mem U'
     let : u.IsCocontinuous J K := inclusion_isCocontinuous B S hS
     let : u.IsCoverDense K := inclusion_isCoverDense B S hS
-    exact Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
+    exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
 
 end AlgebraicGeometry
+end Stacks

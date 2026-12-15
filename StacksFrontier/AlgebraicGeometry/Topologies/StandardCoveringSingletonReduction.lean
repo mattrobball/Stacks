@@ -78,11 +78,12 @@ a corollary of its parts (1) and (3) together with Mathlib's criterion for faith
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -98,20 +99,20 @@ covering by the morphism from the disjoint union gives vanishing for the family 
 This is [Stacks, Tag 03OZ] part (3), in the form
 `AlgebraicGeometry.isIso_cechComplexMap_coproductRefinement_over`, with the coefficient universe
 lift that statement carries undone on both sides. -/
-public theorem isZero_cechCohomology_of_isZero_singleton_sigmaDesc (S : Scheme.{u})
-    (J : GrothendieckTopology (Over S)) (hJ : Scheme.zariskiTopology.over S ≤ J) {T : Over S}
+public theorem isZero_cechCohomology_of_isZero_singleton_sigmaDesc (S : AlgebraicGeometry.Scheme.{u})
+    (J : GrothendieckTopology (Over S)) (hJ : AlgebraicGeometry.Scheme.zariskiTopology.over S ≤ J) {T : Over S}
     (E : PreZeroHypercover.{u} T) [Finite E.I₀] (F : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u})
     (hF : Presheaf.IsSheaf J F) (p : ℕ)
-    (h : IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Sigma.desc E.f)) F p)) :
+    (h : IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc E.f)) F p)) :
     IsZero (cechCohomology E F p) := by
   have hiso := isIso_cechComplexMap_coproductRefinement_over S J hJ E F hF
-  have hlift : IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Sigma.desc E.f))
+  have hlift : IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc E.f))
       (F ⋙ AddCommGrpCat.uliftFunctor.{u, u}) p) :=
     isZero_cechCohomology_comp_coefficients _ AddCommGrpCat.uliftFunctor.{u, u} F p h
   have hfam : IsZero (cechCohomology E (F ⋙ AddCommGrpCat.uliftFunctor.{u, u}) p) :=
     hlift.of_iso ((HomologicalComplex.homologyFunctor AddCommGrpCat.{u}
       (ComplexShape.up ℕ) p).mapIso (asIso (cechComplexMap E
-        (PreZeroHypercover.singleton.{u} (Sigma.desc E.f)) (coproductRefinement E)
+        (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc E.f)) (coproductRefinement E)
         (F ⋙ AddCommGrpCat.uliftFunctor.{u, u})))).symm
   exact IsZero.of_full_of_faithful_of_isZero AddCommGrpCat.uliftFunctor.{u, u} _
     (hfam.of_iso (sliceCechCohomologyCompCoefficientsIso E AddCommGrpCat.uliftFunctor.{u, u}
@@ -123,15 +124,15 @@ public theorem isZero_cechCohomology_of_isZero_singleton_sigmaDesc (S : Scheme.{
 topology is coarser than each of the five, by
 `AlgebraicGeometry.Scheme.zariskiTopology_le_grothendieckTopology`. -/
 public theorem IsStandardCovering.isZero_cechCohomology_of_isZero_singleton_bigSite
-    (τ : CoveringTopology) (S : Scheme.{u}) {T : Over S} [IsAffine T.left]
+    (τ : CoveringTopology) (S : AlgebraicGeometry.Scheme.{u}) {T : Over S} [AlgebraicGeometry.IsAffine T.left]
     (E : PreZeroHypercover.{u} T)
     (h : IsStandardCovering τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left))
     (F : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u})
     (hF : Presheaf.IsSheaf
-      ((Scheme.grothendieckTopology (coveringMorphismProperty τ)).over S) F)
+      ((AlgebraicGeometry.Scheme.grothendieckTopology (coveringMorphismProperty τ)).over S) F)
     (p : ℕ)
     (hone : letI : Finite E.I₀ := h.finite_index
-      IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Sigma.desc E.f)) F p)) :
+      IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc E.f)) F p)) :
     IsZero (cechCohomology E F p) := by
   have : Finite E.I₀ := h.finite_index
   refine isZero_cechCohomology_of_isZero_singleton_sigmaDesc S _ (fun T' R hR ↦ ?_) E F hF p hone
@@ -142,50 +143,50 @@ public theorem IsStandardCovering.isZero_cechCohomology_of_isZero_singleton_bigS
 
 /-- Every member of a standard `τ`-covering is flat: a covering morphism of any of the five
 topologies is flat and locally of finite presentation. -/
-public theorem IsStandardCovering.flat (τ : CoveringTopology) {T : Scheme.{u}} [IsAffine T]
-    {I : Type w} (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T) (h : IsStandardCovering τ U f) (i : I) :
-    Flat (f i) :=
+public theorem IsStandardCovering.flat (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    {I : Type w} (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T) (h : IsStandardCovering τ U f) (i : I) :
+    AlgebraicGeometry.Flat (f i) :=
   (coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ (f i)
-    (((Scheme.ofArrows_mem_precoverage_iff _).mp (h.ofArrows_mem_precoverage τ U f)).2 i)).1
+    (((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp (h.ofArrows_mem_precoverage τ U f)).2 i)).1
 
 /-- **The morphism from the disjoint union of a standard `τ`-covering is flat**, flatness being
 Zariski-local at the source. -/
-public theorem IsStandardCovering.flat_sigmaDesc (τ : CoveringTopology) {T : Scheme.{u}}
-    [IsAffine T] {I : Type w} (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T)
+public theorem IsStandardCovering.flat_sigmaDesc (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] {I : Type w} (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T)
     (h : IsStandardCovering τ U f) :
     letI : Finite I := h.finite_index
-    Flat (Sigma.desc f) :=
+    AlgebraicGeometry.Flat (Limits.Sigma.desc f) :=
   have : Finite I := h.finite_index
-  have : ∀ i, Flat (f i) := h.flat τ U f
+  have : ∀ i, AlgebraicGeometry.Flat (f i) := h.flat τ U f
   inferInstance
 
 /-- **The morphism from the disjoint union of a standard `τ`-covering is surjective**, the
 members being jointly surjective. -/
-public theorem IsStandardCovering.surjective_sigmaDesc (τ : CoveringTopology) {T : Scheme.{u}}
-    [IsAffine T] {I : Type w} (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T)
+public theorem IsStandardCovering.surjective_sigmaDesc (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] {I : Type w} (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T)
     (h : IsStandardCovering τ U f) :
     letI : Finite I := h.finite_index
-    Surjective (Sigma.desc f) :=
+    AlgebraicGeometry.Surjective (Limits.Sigma.desc f) :=
   have : Finite I := h.finite_index
-  Surjective.sigmaDesc_of_union_range_eq_univ h.jointly_surjective
+  AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ h.jointly_surjective
 
 /-- A flat surjective morphism of affine schemes induces a faithfully flat map on global
 sections. -/
-private theorem faithfullyFlat_appTop_of_flat_of_surjective {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (f : X ⟶ Y) (hf : Flat f) (hs : Surjective f) : f.appTop.hom.FaithfullyFlat :=
-  (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨hf, hs⟩
+private theorem faithfullyFlat_appTop_of_flat_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (hf : AlgebraicGeometry.Flat f) (hs : AlgebraicGeometry.Surjective f) : f.appTop.hom.FaithfullyFlat :=
+  (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).1 ⟨hf, hs⟩
 
 /-- **Global sections along the morphism from the disjoint union of a standard `τ`-covering are
 faithfully flat.**  The disjoint union is affine by [Stacks, Tag 03OZ] part (1) and the morphism
 is flat and surjective, so
 `AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine` applies. -/
 public theorem IsStandardCovering.faithfullyFlat_appTop_sigmaDesc (τ : CoveringTopology)
-    {T : Scheme.{u}} [IsAffine T] {I : Type w} (U : I → Scheme.{u}) (f : ∀ i, U i ⟶ T)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type w} (U : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, U i ⟶ T)
     (h : IsStandardCovering τ U f) :
     letI : Finite I := h.finite_index
-    (Sigma.desc f).appTop.hom.FaithfullyFlat :=
+    (Limits.Sigma.desc f).appTop.hom.FaithfullyFlat :=
   have : Finite I := h.finite_index
-  have : IsAffine (∐ U) := h.isAffine_sigmaObj τ U f
+  have : AlgebraicGeometry.IsAffine (∐ U) := h.isAffine_sigmaObj τ U f
   faithfullyFlat_appTop_of_flat_of_surjective _ (h.flat_sigmaDesc τ U f)
     (h.surjective_sigmaDesc τ U f)
 
@@ -194,7 +195,7 @@ public theorem IsStandardCovering.faithfullyFlat_appTop_sigmaDesc (τ : Covering
 /-- The total space of the disjoint union, in `Over S`, of a finite family of objects of
 `Over S` is the disjoint union of their total spaces: the forgetful functor to schemes preserves
 coproducts. -/
-public def sigmaLeftIso (S : Scheme.{u}) {I : Type w} (X : I → Over S) [HasCoproduct X]
+public def sigmaLeftIso (S : AlgebraicGeometry.Scheme.{u}) {I : Type w} (X : I → Over S) [HasCoproduct X]
     [HasCoproduct (fun i ↦ (X i).left)] : (∐ fun i ↦ (X i).left) ≅ (∐ X).left :=
   (coproductIsCoproduct (fun i ↦ (X i).left)).coconePointUniqueUpToIso
     ((isColimitMapCoconeCofanMkEquiv (Over.forget S) X _)
@@ -202,16 +203,16 @@ public def sigmaLeftIso (S : Scheme.{u}) {I : Type w} (X : I → Over S) [HasCop
 
 /-- `AlgebraicGeometry.sigmaLeftIso` carries the `i`-th component inclusion of the disjoint
 union of total spaces to the total space of the `i`-th component inclusion. -/
-public theorem sigmaIota_comp_sigmaLeftIso_hom (S : Scheme.{u}) {I : Type w} (X : I → Over S)
+public theorem sigmaIota_comp_sigmaLeftIso_hom (S : AlgebraicGeometry.Scheme.{u}) {I : Type w} (X : I → Over S)
     [HasCoproduct X] [HasCoproduct (fun i ↦ (X i).left)] (i : I) :
     Sigma.ι (fun j ↦ (X j).left) i ≫ (sigmaLeftIso S X).hom = (Sigma.ι X i).left :=
   (coproductIsCoproduct (fun j ↦ (X j).left)).comp_coconePointUniqueUpToIso_hom _ ⟨i⟩
 
 /-- `AlgebraicGeometry.sigmaLeftIso` identifies the total space of the morphism induced by a
 family in `Over S` with the morphism induced by the family of total spaces. -/
-public theorem sigmaLeftIso_hom_comp_left_sigmaDesc {S : Scheme.{u}} {T : Over S} {I : Type w}
+public theorem sigmaLeftIso_hom_comp_left_sigmaDesc {S : AlgebraicGeometry.Scheme.{u}} {T : Over S} {I : Type w}
     (X : I → Over S) (f : ∀ i, X i ⟶ T) [HasCoproduct X] [HasCoproduct (fun i ↦ (X i).left)] :
-    (sigmaLeftIso S X).hom ≫ (Sigma.desc f).left = Sigma.desc (fun i ↦ (f i).left) := by
+    (sigmaLeftIso S X).hom ≫ (Limits.Sigma.desc f).left = Limits.Sigma.desc (fun i ↦ (f i).left) := by
   refine Sigma.hom_ext _ _ fun i ↦ ?_
   rw [Sigma.ι_comp_desc, ← Category.assoc, sigmaIota_comp_sigmaLeftIso_hom]
   exact congrArg (fun g : X i ⟶ T ↦ g.left) (Sigma.ι_comp_desc f i)
@@ -220,38 +221,38 @@ public theorem sigmaLeftIso_hom_comp_left_sigmaDesc {S : Scheme.{u}} {T : Over S
 by the family of total spaces through `AlgebraicGeometry.sigmaLeftIso`.  This is the shape in
 which a property of morphisms stable under composition and holding of isomorphisms is carried
 across the identification. -/
-public theorem left_sigmaDesc_eq {S : Scheme.{u}} {T : Over S} {I : Type w} (X : I → Over S)
+public theorem left_sigmaDesc_eq {S : AlgebraicGeometry.Scheme.{u}} {T : Over S} {I : Type w} (X : I → Over S)
     (f : ∀ i, X i ⟶ T) [HasCoproduct X] [HasCoproduct (fun i ↦ (X i).left)] :
-    (sigmaLeftIso S X).inv ≫ Sigma.desc (fun i ↦ (f i).left) = (Sigma.desc f).left := by
+    (sigmaLeftIso S X).inv ≫ Limits.Sigma.desc (fun i ↦ (f i).left) = (Limits.Sigma.desc f).left := by
   rw [← sigmaLeftIso_hom_comp_left_sigmaDesc, Iso.inv_hom_id_assoc]
 
-variable (τ : CoveringTopology) (S : Scheme.{u})
+variable (τ : CoveringTopology) (S : AlgebraicGeometry.Scheme.{u})
 
 /-- **The total space of the morphism from the disjoint union of a standard `τ`-covering in
 `Over S` is flat.** -/
-public theorem IsStandardCovering.flat_left_sigmaDesc {T : Over S} [IsAffine T.left]
+public theorem IsStandardCovering.flat_left_sigmaDesc {T : Over S} [AlgebraicGeometry.IsAffine T.left]
     (E : PreZeroHypercover.{w} T)
     (h : IsStandardCovering τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)) :
     letI : Finite E.I₀ := h.finite_index
-    Flat ((Sigma.desc E.f).left) := by
+    AlgebraicGeometry.Flat ((Limits.Sigma.desc E.f).left) := by
   have : Finite E.I₀ := h.finite_index
-  have : Flat (Sigma.desc (fun i ↦ (E.f i).left)) :=
+  have : AlgebraicGeometry.Flat (Limits.Sigma.desc (fun i ↦ (E.f i).left)) :=
     h.flat_sigmaDesc τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)
-  change Flat ((Sigma.desc E.f).left)
+  change AlgebraicGeometry.Flat ((Limits.Sigma.desc E.f).left)
   rw [← left_sigmaDesc_eq E.X E.f]
   infer_instance
 
 /-- **The total space of the morphism from the disjoint union of a standard `τ`-covering in
 `Over S` is surjective.** -/
-public theorem IsStandardCovering.surjective_left_sigmaDesc {T : Over S} [IsAffine T.left]
+public theorem IsStandardCovering.surjective_left_sigmaDesc {T : Over S} [AlgebraicGeometry.IsAffine T.left]
     (E : PreZeroHypercover.{w} T)
     (h : IsStandardCovering τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)) :
     letI : Finite E.I₀ := h.finite_index
-    Surjective ((Sigma.desc E.f).left) := by
+    AlgebraicGeometry.Surjective ((Limits.Sigma.desc E.f).left) := by
   have : Finite E.I₀ := h.finite_index
-  have : Surjective (Sigma.desc (fun i ↦ (E.f i).left)) :=
+  have : AlgebraicGeometry.Surjective (Limits.Sigma.desc (fun i ↦ (E.f i).left)) :=
     h.surjective_sigmaDesc τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)
-  change Surjective ((Sigma.desc E.f).left)
+  change AlgebraicGeometry.Surjective ((Limits.Sigma.desc E.f).left)
   rw [← left_sigmaDesc_eq E.X E.f]
   infer_instance
 
@@ -259,24 +260,24 @@ public theorem IsStandardCovering.surjective_left_sigmaDesc {T : Over S} [IsAffi
 `τ`-covering of an affine object are faithfully flat.**  This is the input `Γ(T, 𝒪) ⟶ Γ(∐ Uᵢ, 𝒪)`
 faithfully flat that the Amitsur endpoint of [Stacks, Tag 03FJ] takes. -/
 public theorem IsStandardCovering.faithfullyFlat_appTop_left_sigmaDesc {T : Over S}
-    [IsAffine T.left] (E : PreZeroHypercover.{w} T)
+    [AlgebraicGeometry.IsAffine T.left] (E : PreZeroHypercover.{w} T)
     (h : IsStandardCovering τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)) :
     letI : Finite E.I₀ := h.finite_index
-    ((Sigma.desc E.f).left).appTop.hom.FaithfullyFlat :=
+    ((Limits.Sigma.desc E.f).left).appTop.hom.FaithfullyFlat :=
   have : Finite E.I₀ := h.finite_index
-  have : IsAffine (∐ E.X).left := h.isAffine_left_sigmaObj τ S E
+  have : AlgebraicGeometry.IsAffine (∐ E.X).left := h.isAffine_left_sigmaObj τ S E
   faithfullyFlat_appTop_of_flat_of_surjective _ (h.flat_left_sigmaDesc τ S E)
     (h.surjective_left_sigmaDesc τ S E)
 
 /-- `AlgebraicGeometry.IsStandardCovering.faithfullyFlat_appTop_left_sigmaDesc` in the
 `Module.FaithfullyFlat` shape, for the algebra structure on `Γ(∐ Uᵢ, 𝒪)` induced by the morphism
 itself.  This is the instance the Amitsur endpoint asks for. -/
-public theorem IsStandardCovering.faithfullyFlat_left_sigmaDesc {T : Over S} [IsAffine T.left]
+public theorem IsStandardCovering.faithfullyFlat_left_sigmaDesc {T : Over S} [AlgebraicGeometry.IsAffine T.left]
     (E : PreZeroHypercover.{w} T)
     (h : IsStandardCovering τ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)) :
     letI : Finite E.I₀ := h.finite_index
     letI : Algebra (Γ(T.left, ⊤) : Type u) (Γ((∐ E.X).left, ⊤) : Type u) :=
-      ((Sigma.desc E.f).left).appTop.hom.toAlgebra
+      ((Limits.Sigma.desc E.f).left).appTop.hom.toAlgebra
     Module.FaithfullyFlat (Γ(T.left, ⊤) : Type u) (Γ((∐ E.X).left, ⊤) : Type u) :=
   have : Finite E.I₀ := h.finite_index
   h.faithfullyFlat_appTop_left_sigmaDesc τ S E
@@ -284,3 +285,4 @@ public theorem IsStandardCovering.faithfullyFlat_left_sigmaDesc {T : Over S} [Is
 end AlgebraicGeometry
 
 end
+end Stacks

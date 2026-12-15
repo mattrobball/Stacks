@@ -29,7 +29,7 @@ equations about it can be stated.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
   TopologicalSpace
 
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -224,7 +224,7 @@ public noncomputable def sumKernelMap (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) :
     (Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) ⟶
-      Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D) :=
+      AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D) :=
   haveI := (shortExact_idealTensorComplex C D hD).epi_g
   (shortExact_idealTensorComplex C D hD).exact.desc
     (Stacks.IdealSheafSequence.divisorIdealMap D ≫
@@ -256,7 +256,7 @@ category as an argument, so the epimorphism supplied by
 public lemma eq_sumKernelMap (D C : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D)
     (f : (Scheme.Modules.pushforward C.subschemeι).obj
         ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) ⟶
-      Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D))
+      AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D))
     (hf : (modulePullbackPushforwardAdjunction C.subschemeι.toLRSHom.toShHom).unit.app
           (negativeTwist D) ≫ f =
         Stacks.IdealSheafSequence.divisorIdealMap D ≫
@@ -269,9 +269,9 @@ public lemma eq_sumKernelMap (D C : X.IdealSheafData) (hD : IsEffectiveCartierDi
 /-- The sequence of Tag 0C4T with the sum written out, stated about the named kernel inclusion. -/
 private lemma exists_shortExact_sumKernelMap (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) :
-    ∃ zero : sumKernelMap D C hD ≫ Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
+    ∃ zero : sumKernelMap D C hD ≫ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
       (ShortComplex.mk (sumKernelMap D C hD)
-        (Scheme.IdealSheafData.closedSubschemeRestriction hsub) zero).ShortExact := by
+        (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub) zero).ShortExact := by
   obtain ⟨f, zero, hse, hchar⟩ := addEffectiveCartierDivisor_shortExact_aux_with_comp D C hD hsub
     (quotientRestriction_diagram hsub) (idealTensorComplex_diagram C D hD)
   obtain rfl : f = sumKernelMap D C hD := eq_sumKernelMap D C hD f hchar
@@ -280,7 +280,7 @@ private lemma exists_shortExact_sumKernelMap (D C : X.IdealSheafData)
 /-- The named kernel inclusion composed with the restriction `𝒪_{C + D} ⟶ 𝒪_D` is zero. -/
 public lemma sumKernelMap_comp_closedSubschemeRestriction (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) :
-    sumKernelMap D C hD ≫ Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0 :=
+    sumKernelMap D C hD ≫ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0 :=
   (exists_shortExact_sumKernelMap D C hD hsub).1
 
 /-- **[Stacks, Tag 0C4T] with its kernel inclusion named.** For `D ⊆ D'` effective Cartier
@@ -298,7 +298,7 @@ no `mul_comm` can be absorbed into a proof. -/
 public theorem shortExact_sumKernelMap (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) :
     (ShortComplex.mk (sumKernelMap D C hD)
-      (Scheme.IdealSheafData.closedSubschemeRestriction hsub)
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub)
       (sumKernelMap_comp_closedSubschemeRestriction D C hD hsub)).ShortExact :=
   (exists_shortExact_sumKernelMap D C hD hsub).2
 

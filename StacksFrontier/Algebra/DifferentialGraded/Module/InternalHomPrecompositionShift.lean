@@ -56,9 +56,10 @@ directions, since the descent isomorphism occurs once each way in
 * [Stacks Project, Tag 0CS5](https://stacks.math.columbia.edu/tag/0CS5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -73,7 +74,7 @@ of Tag 0FQR commutes with precomposition by a homomorphism of differential grade
 `(A, B)`-bimodules. -/
 theorem homPresentationShiftIso_precompModuleNatTrans (f : M ⟶ N)
     (P : DifferentialGradedModule B) (k : ℤ) :
-    (shiftFunctor A k).map ((precompModuleNatTrans f).app P) ≫
+    (Stacks.DifferentialGradedModule.shiftFunctor A k).map ((precompModuleNatTrans f).app P) ≫
         (homPresentationShiftIso A B M.rightModule M.leftAction P k).hom =
       (homPresentationShiftIso A B N.rightModule N.leftAction P k).hom ≫
         (precompModuleNatTrans f).app (shift P k) := by
@@ -128,25 +129,25 @@ naturality of the two comparison isomorphisms of the quotient functors with the 
 identification on differential graded modules. -/
 theorem homHomotopyCategoryFunctorShiftRestrictedIso_precompHomotopyNatTrans (f : M ⟶ N)
     (P : DifferentialGradedModule B) (k : ℤ) :
-    (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+    (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
           ((precompHomotopyNatTrans f).app ((toHomotopyCategory B).obj P)) ≫
         (homHomotopyCategoryFunctorShiftRestrictedIso A B M.rightModule M.leftAction
           k).hom.app P =
       (homHomotopyCategoryFunctorShiftRestrictedIso A B N.rightModule N.leftAction
           k).hom.app P ≫
         (precompHomotopyNatTrans f).app
-          ((CategoryTheory.shiftFunctor (HomotopyCategory B) k).obj
+          ((CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory B) k).obj
             ((toHomotopyCategory B).obj P)) := by
-  have h1 : (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+  have h1 : (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
         ((precompHomotopyNatTrans f).app ((toHomotopyCategory B).obj P)) ≫
-      (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+      (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
         ((homHomotopyDescent M.rightModule M.leftAction).hom.app P) =
-      (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+      (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
         ((homHomotopyDescent N.rightModule N.leftAction).hom.app P) ≫
-      (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+      (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
         ((toHomotopyCategory A).map ((precompModuleNatTrans f).app P)) := by
     rw [← Functor.map_comp, ← Functor.map_comp, homHomotopyDescent_precompHomotopyNatTrans]
-  have h2 : (CategoryTheory.shiftFunctor (HomotopyCategory A) k).map
+  have h2 : (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k).map
         ((toHomotopyCategory A).map ((precompModuleNatTrans f).app P)) ≫
       ((toHomotopyCategory A).commShiftIso k).inv.app
         ((homModuleFunctor A B M.rightModule M.leftAction).obj P) =
@@ -178,7 +179,7 @@ theorem homHomotopyCategoryFunctorShiftRestrictedIso_precompHomotopyNatTrans (f 
       (homHomotopyCategoryFunctor A B N.rightModule N.leftAction).map
         (((toHomotopyCategory B).commShiftIso k).hom.app P) ≫
       (precompHomotopyNatTrans f).app
-        ((CategoryTheory.shiftFunctor (HomotopyCategory B) k).obj
+        ((CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory B) k).obj
           ((toHomotopyCategory B).obj P)) :=
     ((precompHomotopyNatTrans f).naturality
       (((toHomotopyCategory B).commShiftIso k).hom.app P)).symm
@@ -195,10 +196,10 @@ graded `(A, B)`-bimodules, the underived half of Tag 0BYV.
 This is one of the two naturality statements behind the compatibility of Tag 0CS5 with Tag 0BYV. -/
 theorem homHomotopyCategoryFunctorShiftIso_precompHomotopyNatTrans (f : M ⟶ N) (k : ℤ) :
     Functor.whiskerRight (precompHomotopyNatTrans f)
-          (CategoryTheory.shiftFunctor (HomotopyCategory A) k) ≫
+          (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory A) k) ≫
         (homHomotopyCategoryFunctorShiftIso A B M.rightModule M.leftAction k).hom =
       (homHomotopyCategoryFunctorShiftIso A B N.rightModule N.leftAction k).hom ≫
-        Functor.whiskerLeft (CategoryTheory.shiftFunctor (HomotopyCategory B) k)
+        Functor.whiskerLeft (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.HomotopyCategory B) k)
           (precompHomotopyNatTrans f) := by
   refine CategoryTheory.Quotient.natTrans_ext _ _ ?_
   ext P : 2
@@ -207,3 +208,4 @@ theorem homHomotopyCategoryFunctorShiftIso_precompHomotopyNatTrans (f : M ⟶ N)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

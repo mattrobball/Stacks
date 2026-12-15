@@ -44,12 +44,14 @@ filtered-colimit-preserving functor, so it is detected on the finitely presented
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 open CategoryTheory.Limits
 
 universe u v w x
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 private lemma hom_ext_on_finitelyPresented (A : Type u) [Ring A]
     {D : Type w} [Category.{x} D]
@@ -355,3 +357,4 @@ theorem filteredColimitExtension_monoidal
     exact he.tensor X Y
 
 end ModuleCat
+end Stacks

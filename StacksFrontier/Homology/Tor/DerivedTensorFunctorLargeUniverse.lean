@@ -10,6 +10,7 @@ public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -38,11 +39,12 @@ with the shifts, and is exact.
 * [The Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -110,7 +112,7 @@ public noncomputable instance derivedTensorProduct_isTriangulated
   let _ : (Tright K).CommShift ℤ := (TotalTensorComplex.tright_isTriangulated K).choose
   let _ : (Tright K).IsTriangulated := (TotalTensorComplex.tright_isTriangulated K).choose_spec
   let _ : (derivedTensorProduct M).CommShift ℤ := derivedTensorProduct_commShift M
-  exact Functor.isTriangulated_of_localization DerivedCategory.Qh
+  exact CategoryTheory.Functor.isTriangulated_of_localization DerivedCategory.Qh
     (HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ))
     (Tright K ⋙ DerivedCategory.Qh)
     (Localization.lift (Tright K ⋙ DerivedCategory.Qh) h DerivedCategory.Qh)
@@ -151,7 +153,7 @@ private noncomputable def qhIsoOfQuasiIso
 
 private noncomputable def trightIsoOfQuasiIso
     {K K' : CochainComplex (ModuleCat.{max u v} R) ℤ} (a : K ⟶ K') [QuasiIso a]
-    (hK : K.KFlat) (hK' : K'.KFlat) :
+    (hK : (KFlat K)) (hK' : (KFlat K')) :
     Tright K ⋙ DerivedCategory.Qh ≅ Tright K' ⋙ DerivedCategory.Qh :=
   NatIso.ofComponents
     (fun X ↦ qhIsoOfQuasiIso ((TleftCochain X.as).map a) (quasiIso_tleftCochain_map a hK hK' X.as))
@@ -169,7 +171,7 @@ private lemma exists_kFlat_common_source
       (DerivedCategory.Qh (C := ModuleCat.{max u v} R)).obj
         ((HomotopyCategory.quotient (ModuleCat.{max u v} R) (ComplexShape.up ℤ)).obj K')) :
     ∃ (A : CochainComplex (ModuleCat.{max u v} R) ℤ) (a : A ⟶ K) (b : A ⟶ K'),
-      A.KFlat ∧ QuasiIso a ∧ QuasiIso b := by
+      (KFlat A) ∧ QuasiIso a ∧ QuasiIso b := by
   let Q := HomotopyCategory.quotient (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
   obtain ⟨φ, hφ⟩ := Localization.exists_rightFraction
@@ -202,7 +204,7 @@ category. -/
 public theorem derivedTensorProduct_iso_lift_of_kFlat_resolution
     (M : DerivedCategory (ModuleCat.{max u v} R))
     (P K : CochainComplex (ModuleCat.{max u v} R) ℤ) (f : K ⟶ P) [QuasiIso f]
-    (hK : K.KFlat)
+    (hK : (KFlat K))
     (_eP : (DerivedCategory.Qh (C := ModuleCat.{max u v} R)).obj
       ((HomotopyCategory.quotient (ModuleCat.{max u v} R) (ComplexShape.up ℤ)).obj P) ≅ M) :
     let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
@@ -220,13 +222,13 @@ public theorem derivedTensorProduct_iso_lift_of_kFlat_resolution
   let P₀ := ((DerivedCategory.Qh (C := ModuleCat.{max u v} R)).objPreimage M).as
   let K₀ := (CochainComplex.KFlat.exists_kFlat_resolution P₀).choose
   let f₀ := (CochainComplex.KFlat.exists_kFlat_resolution P₀).choose_spec.choose
-  have hK₀ : K₀.KFlat :=
+  have hK₀ : (KFlat K₀) :=
     (CochainComplex.KFlat.exists_kFlat_resolution P₀).choose_spec.choose_spec.1
   have hf₀ : QuasiIso f₀ :=
     (CochainComplex.KFlat.exists_kFlat_resolution P₀).choose_spec.choose_spec.2.2.1
   let Q := HomotopyCategory.quotient (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
-  have hinv : ∀ (L : CochainComplex (ModuleCat.{max u v} R) ℤ), L.KFlat →
+  have hinv : ∀ (L : CochainComplex (ModuleCat.{max u v} R) ℤ), (KFlat L) →
       W.IsInvertedBy (Tright L ⋙ DerivedCategory.Qh) := fun L hL _ _ g hg ↦
     Localization.inverts DerivedCategory.Qh W _
       (CochainComplex.KFlat.kFlat_tright_preserves_quasiIso L hL g hg)
@@ -259,3 +261,4 @@ end DerivedTensorFunctor
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

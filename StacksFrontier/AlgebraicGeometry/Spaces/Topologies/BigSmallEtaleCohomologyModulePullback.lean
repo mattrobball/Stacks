@@ -77,9 +77,10 @@ two facts are the instances
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom (derivedPullbackCompIso)
@@ -87,12 +88,13 @@ open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom (derivedPullbackComp
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] bigEtaleSections_additive smallEtaleGlobalSections_additive
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 /-- The pullback of complexes of modules along `i_f` on homotopy categories has a total left
 derived functor. -/
@@ -324,3 +326,4 @@ noncomputable def modulePulledSmallEtaleCohomologyIsoAt
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

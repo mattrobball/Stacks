@@ -118,14 +118,14 @@ variable {Z : TopCat.{u}}
 /-- A sheaf of abelian groups is **soft** if a section defined on an open neighbourhood of a closed
 subset `K` agrees with a global section on a neighbourhood of `K`. -/
 @[sga "6 II 2.3.1"]
-def IsSoft (F : Sheaf AddCommGrpCat.{v} Z) : Prop :=
+def IsSoft (F : _root_.TopCat.Sheaf AddCommGrpCat.{v} Z) : Prop :=
   ∀ K : Set Z, IsClosed K → ∀ U : Opens Z, K ⊆ (U : Set Z) →
     ∀ s : ToType (F.obj.obj (op U)), ∃ (t : ToType (F.obj.obj (op ⊤))) (V : Opens Z)
       (hVU : V ≤ U), K ⊆ (V : Set Z) ∧ t |_ V = s |_ₗ V ⟪hVU⟫
 
 /-- A flasque sheaf is soft: a section on a neighbourhood of `K` is already the restriction of a
 global section. -/
-theorem IsSoft.of_isFlasque (F : Sheaf AddCommGrpCat.{v} Z) [TopCat.Sheaf.IsFlasque F] :
+theorem IsSoft.of_isFlasque (F : _root_.TopCat.Sheaf AddCommGrpCat.{v} Z) [TopCat.Sheaf.IsFlasque F] :
     IsSoft F := by
   intro K _ U hKU s
   obtain ⟨t, ht⟩ := (AddCommGrpCat.epi_iff_surjective
@@ -135,7 +135,7 @@ theorem IsSoft.of_isFlasque (F : Sheaf AddCommGrpCat.{v} Z) [TopCat.Sheaf.IsFlas
   exact (Presheaf.restrict_self s).symm
 
 /-- A section of a sheaf of abelian groups over the empty open set is zero. -/
-theorem eq_zero_of_bot (F : Sheaf AddCommGrpCat.{v} Z) (s : ToType (F.obj.obj (op ⊥))) :
+theorem eq_zero_of_bot (F : _root_.TopCat.Sheaf AddCommGrpCat.{v} Z) (s : ToType (F.obj.obj (op ⊥))) :
     s = 0 :=
   have : Subsingleton (ToType (F.obj.obj (op (⊥ : Opens Z)))) :=
     AddCommGrpCat.subsingleton_of_isZero F.isTerminalOfEmpty.isZero
@@ -143,7 +143,7 @@ theorem eq_zero_of_bot (F : Sheaf AddCommGrpCat.{v} Z) (s : ToType (F.obj.obj (o
 
 /-- Two sections of a sheaf agreeing on the intersection of their domains glue to a section on the
 union. -/
-theorem exists_glue_pair [UnivLE.{u, v}] (F : Sheaf AddCommGrpCat.{v} Z) {V₁ V₂ : Opens Z}
+theorem exists_glue_pair [UnivLE.{u, v}] (F : _root_.TopCat.Sheaf AddCommGrpCat.{v} Z) {V₁ V₂ : Opens Z}
     (s₁ : ToType (F.obj.obj (op V₁))) (s₂ : ToType (F.obj.obj (op V₂)))
     (h : s₁ |_ (V₁ ⊓ V₂) = s₂ |_ (V₁ ⊓ V₂)) :
     ∃ s : ToType (F.obj.obj (op (V₁ ⊔ V₂))), s |_ V₁ = s₁ ∧ s |_ V₂ = s₂ := by
@@ -249,11 +249,11 @@ independent of the space. It is spelled as the composite `sheafToPresheaf ⋙ ev
 spelling whose additivity and preservation of finite limits are available from those of its two
 factors by instance search. -/
 abbrev sectionsAtFunctorUnivLE (Z : TopCat.{u}) (U : Opens Z) :
-    Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v} ⥤ AddCommGrpCat.{v} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v} ⥤ AddCommGrpCat.{v} :=
   sheafToPresheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v} ⋙
     (evaluation (Opens Z)ᵒᵖ AddCommGrpCat.{v}).obj (op U)
 
-variable {S : ShortComplex (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v})}
+variable {S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v})}
 
 /-- **A section of the middle term of a short exact sequence of abelian sheaves killed by the
 second map comes from the first**, at a coefficient universe independent of the space. This is
@@ -271,7 +271,7 @@ omit [UnivLE.{u, v}] in
 /-- The composite of the two maps of a short complex of sheaves vanishes on sections, at a
 coefficient universe independent of the space. -/
 theorem app_comp_eq_zero_univLE
-    (S : ShortComplex (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v})) (U : Opens Z)
+    (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{v})) (U : Opens Z)
     (y : ToType (S.X₁.obj.obj (op U))) :
     S.g.hom.app (op U) (S.f.hom.app (op U) y) = 0 := by
   calc S.g.hom.app (op U) (S.f.hom.app (op U) y)

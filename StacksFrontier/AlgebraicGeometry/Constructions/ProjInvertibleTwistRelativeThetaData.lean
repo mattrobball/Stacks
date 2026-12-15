@@ -51,19 +51,19 @@ variable {S : Scheme.{u}} (L : S.Modules)
 section of `a` goes to that of its image under the comparison `ψ : 𝒜(V) ⟶ ℬ(V)`. -/
 def IsDegCompat (V : trivializingOpens L)
     (iso : ∀ n : ℤ, (Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
-    twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n) : Prop :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
+    ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n) : Prop :=
   ∀ (k : ℕ) (a : 𝒜.grading (V : S.Opens) k),
     (iso k).hom.val.app (op ⊤)
         ((Scheme.Modules.restrictAppIso (basisComparison L 𝒜 V)
-          (twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)) ⊤).inv
-          ((twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
+          (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)) ⊤).inv
+          ((ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
             (homOfLE (le_top : basisComparison L 𝒜 V ''ᵁ ⊤ ≤ ⊤)).op
-            (degreeSection (𝒜.grading (V : S.Opens)) k a))) =
-      ((degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
+            (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading (V : S.Opens)) k a))) =
+      ((ProjectiveSpectrum.Proj.degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
         ⟨psiSectionAt L 𝒜 V (basisSection L V) a,
-          (psiSectionAt L 𝒜 V (basisSection L V)).map_mem a.property⟩ : twistGlobalSections _ k) :
-          (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) k).val.obj (op ⊤))
+          (psiSectionAt L 𝒜 V (basisSection L V)).map_mem a.property⟩ : ProjectiveSpectrum.Proj.twistGlobalSections _ k) :
+          (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) k).val.obj (op ⊤))
 
 /-- **The absolute comparison of the twists over a member `V` of the trivializing basis**: an
 identification of the restriction of `𝒪_{Proj 𝒜(V)}(n)` along `Proj ℬ(V) ≅ Proj 𝒜(V)` with
@@ -72,15 +72,15 @@ image under the comparison `ψ : 𝒜(V) ⟶ ℬ(V)`. -/
 structure AbsTwistCompare (V : trivializingOpens L) where
   /-- The identification in each degree. -/
   iso (n : ℤ) : (Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
-    twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
+    ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n
 
   /-- It is multiplicative. -/
   mul (i j : ℤ) (W : (AlgebraicGeometry.Proj ((twist 𝒜 L).grading (V : S.Opens))).Opens)
     (a : ((Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) i)).val.obj (op W))
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) i)).val.obj (op W))
     (b : ((Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) j)).val.obj (op W)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) j)).val.obj (op W)) :
     (iso (i + j)).hom.val.app (op W)
         (absoluteTwistProduct (𝒜.grading (V : S.Opens)) i j (basisComparison L 𝒜 V ''ᵁ W) a b) =
       absoluteTwistProduct ((twist 𝒜 L).grading (V : S.Opens)) i j W
@@ -116,8 +116,8 @@ theorem chartIso_hom_psi {U : S.Opens} (hU : IsAffineOpen U) (k : ℕ) (a : 𝒜
     ((GluedTwistAlgebra.twistDataOfGradedAlgebra 𝒜).chartData.chartIso U hU k).hom.val.app (op Y)
         ((Tag07ZGTwist.relativeTwist 𝒜 k).val.map (homOfLE h).op
           (((GluedTwistAlgebra.twistDataOfGradedAlgebra 𝒜).ψ k).val.app (op U) a)) =
-      (twistingSheaf (𝒜.grading U) (k : ℤ)).val.map (homOfLE (le_top : Y ≤ ⊤)).op
-        (degreeSection (𝒜.grading U) k
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading U) (k : ℤ)).val.map (homOfLE (le_top : Y ≤ ⊤)).op
+        (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading U) k
           ⟨DirectSum.of (𝒜.sectionPieces U) k a, 𝒜.of_mem_grading U a⟩) := by
   have hY : Y ≤ (relativeProj 𝒜).chart U hU ⁻¹ᵁ ((relativeProj 𝒜).toBase ⁻¹ᵁ U) := by
     rw [chart_preimage_toBase_preimage_eq_top 𝒜 hU]
@@ -146,11 +146,11 @@ theorem chartPre_psi (V : trivializingOpens L) (k : ℕ) (a : 𝒜.sectionPieces
             ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)))).op
           ((transportedPsi L 𝒜 k).val.app (op (V : S.Opens))
             (psiPieceAt L 𝒜 V (basisSection L V) k a))) =
-      (twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
         (homOfLE (le_top : basisComparison L 𝒜 V ''ᵁ
           ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
             ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens))) ≤ ⊤)).op
-        (degreeSection (𝒜.grading (V : S.Opens)) k
+        (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading (V : S.Opens)) k
           ⟨DirectSum.of (𝒜.sectionPieces V) k a, 𝒜.of_mem_grading V a⟩) := by
   have hx := basisSection_trivializesPower L V 1 Nat.one_pos
   have h0 : (relativeTwistIso L 𝒜).hom ''ᵁ ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)) ≤
@@ -238,7 +238,7 @@ variable (abs : ∀ V : trivializingOpens L, AbsTwistCompare L 𝒜 V)
 def targetChartIso (V : trivializingOpens L) (n : ℤ) :
     Scheme.Modules.restrict ((transportedTarget L 𝒜).piece n)
         ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1) ≅
-      twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n :=
   chartPre L 𝒜 V n ≪≫ (abs V).iso n
 
 /-- The chart identification of the transported target is the composite of `chartPre` with the
@@ -275,16 +275,16 @@ restriction of the homogeneous section of `ψ a`, over every open. -/
 theorem abs_deg_res (V : trivializingOpens L) (k : ℕ) (a : 𝒜.grading (V : S.Opens) k)
     (W : (AlgebraicGeometry.Proj ((twist 𝒜 L).grading (V : S.Opens))).Opens) :
     ((abs V).iso (k : ℤ)).hom.val.app (op W)
-        ((twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
+        ((ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) (k : ℤ)).val.map
           (homOfLE (le_top : basisComparison L 𝒜 V ''ᵁ W ≤ ⊤)).op
-          (degreeSection (𝒜.grading (V : S.Opens)) k a)) =
-      (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
+          (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading (V : S.Opens)) k a)) =
+      (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
         (homOfLE (le_top : W ≤ ⊤)).op
-        (degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
+        (ProjectiveSpectrum.Proj.degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
           ⟨psiSectionAt L 𝒜 V (basisSection L V) a,
             (psiSectionAt L 𝒜 V (basisSection L V)).map_mem a.property⟩) := by
   exact restrict_hom_app_map_eq (basisComparison L 𝒜 V) _ ((abs V).iso (k : ℤ)).hom
-    (le_top : W ≤ ⊤) le_top le_top (degreeSection (𝒜.grading (V : S.Opens)) k a)
+    (le_top : W ≤ ⊤) le_top le_top (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading (V : S.Opens)) k a)
     ((abs V).deg k a)
 
 /-- **The chart identification of the transported target carries the *multiply* map to the
@@ -299,10 +299,10 @@ theorem targetChartIso_hom_psi_psiPiece (V : trivializingOpens L) (k : ℕ)
             ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)))).op
           ((transportedPsi L 𝒜 k).val.app (op (V : S.Opens))
             (psiPieceAt L 𝒜 V (basisSection L V) k a))) =
-      (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
+      (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
         (homOfLE (le_top : (relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
           ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)) ≤ ⊤)).op
-        (degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
+        (ProjectiveSpectrum.Proj.degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
           ⟨DirectSum.of ((twist 𝒜 L).sectionPieces V) k
             (psiPieceAt L 𝒜 V (basisSection L V) k a),
             (twist 𝒜 L).of_mem_grading V (psiPieceAt L 𝒜 V (basisSection L V) k a)⟩) := by
@@ -330,15 +330,15 @@ theorem targetChartIso_hom_psi_psiPiece (V : trivializingOpens L) (k : ℕ)
         (twist 𝒜 L).of_mem_grading V (psiPieceAt L 𝒜 V (basisSection L V) k a)⟩ :=
     Subtype.ext (psiSectionAt_of L 𝒜 V (basisSection L V) a)
   refine e1.trans (e2.trans (e3.trans ?_))
-  exact congrArg (fun w => (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
+  exact congrArg (fun w => (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
     (homOfLE (le_top : (relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
       ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)) ≤ ⊤)).op
-    (degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k w)) e4
+    (ProjectiveSpectrum.Proj.degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k w)) e4
 
 /-- The two sides of the homogeneous-section compatibility of the transported target, as
 functions of the homogeneous element of `ℬ`. -/
 def psiLhs (V : trivializingOpens L) (k : ℕ) (b : (twist 𝒜 L).sectionPieces V k) :
-    (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.obj
+    (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.obj
       (op ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
         ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)))) :=
   (targetChartIso L 𝒜 abs V (k : ℤ)).hom.val.app
@@ -351,13 +351,13 @@ def psiLhs (V : trivializingOpens L) (k : ℕ) (b : (twist 𝒜 L).sectionPieces
 
 /-- See `psiLhs`. -/
 def psiRhs (V : trivializingOpens L) (k : ℕ) (b : (twist 𝒜 L).sectionPieces V k) :
-    (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.obj
+    (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.obj
       (op ((relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
         ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)))) :=
-  (twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
+  (ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.map
     (homOfLE (le_top : (relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ⁻¹ᵁ
       ((relativeProj (twist 𝒜 L)).toBase ⁻¹ᵁ (V : S.Opens)) ≤ ⊤)).op
-    (degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
+    (ProjectiveSpectrum.Proj.degreeSection ((twist 𝒜 L).grading (V : S.Opens)) k
       ⟨DirectSum.of ((twist 𝒜 L).sectionPieces V) k b, (twist 𝒜 L).of_mem_grading V b⟩)
 
 /-- The chart identification of the transported target carries the image under the *multiply*

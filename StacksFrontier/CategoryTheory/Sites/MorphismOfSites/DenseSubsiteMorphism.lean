@@ -39,9 +39,10 @@ exactness has to be checked by hand.
 * [Stacks Project, Tag 03CH](https://stacks.math.columbia.edu/tag/03CH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w u₁ v₁ u₂ v₂
 
@@ -109,7 +110,7 @@ composite of morphisms of sites built with `isMorphismOfSites_comp` — which is
 independent universes — available to `AlgebraicGeometry.RingedSite.Hom`, whose site condition
 is the small one. -/
 public theorem IsMorphismOfSites.toSmallIsMorphismOfSites (h : IsMorphismOfSites.{w} F J K) :
-    F.IsMorphismOfSites J K :=
+    (CategoryTheory.Functor.IsMorphismOfSites F J K) :=
   have := h.toIsContinuous
   { isContinuous := h.toIsContinuous
     preservesFiniteLimits := by
@@ -117,8 +118,9 @@ public theorem IsMorphismOfSites.toSmallIsMorphismOfSites (h : IsMorphismOfSites
       have := hL
       exact preservesFiniteLimits_of_natIso
         (adj.leftAdjointUniq (F.sheafAdjunctionContinuous (Type w) J K))
-    preservesFiniteColimits := Functor.preservesFiniteColimits_sheafPullback F J K }
+    preservesFiniteColimits := CategoryTheory.Functor.preservesFiniteColimits_sheafPullback F J K }
 
 end Small
 
 end
+end Stacks

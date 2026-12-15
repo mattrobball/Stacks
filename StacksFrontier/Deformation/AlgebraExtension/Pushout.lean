@@ -33,9 +33,10 @@ how maps out of an extension are produced in the proof of [Stacks Project, Tag 0
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.PresheafOfModules
 open Stacks.Sheaves.Differentials (underlyingRingSheaf sqZeroExtSheaf sqZeroExtSheafInl
   sqZeroExtSheafProj)
 open Stacks.Sites.Conormal (kernelIdeal)
@@ -94,7 +95,7 @@ theorem mul_pushoutInr [J.WEqualsLocallyBijective CommRingCat.{u}] (U : Cᵒᵖ)
   refine eq_of_locally_eq
     (isSheaf_forgetCommRing (pushoutSheaf D.proj D.presentationModule D.psi))
     (Presheaf.imageSieve_mem J
-      (toSheafify J (Stacks.Sites.quotientPresheaf
+      (CategoryTheory.toSheafify J (Stacks.Sites.quotientPresheaf
         (graphIdealSubsheaf D.proj D.presentationModule D.psi))) x) _ _ fun Y f hf => ?_
   obtain ⟨t, hts⟩ := hf
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective t
@@ -102,7 +103,7 @@ theorem mul_pushoutInr [J.WEqualsLocallyBijective CommRingCat.{u}] (U : Cᵒᵖ)
       (pushoutMk D.proj D.presentationModule D.psi).hom.app (op Y) w := hts.symm
   have hπ : (pushoutProj D.proj D.presentationModule D.psi).hom.app (op Y)
         ((pushoutMk D.proj D.presentationModule D.psi).hom.app (op Y) w) =
-      D.proj.hom.app (op Y) (sqZeroExtFst (M := D.presentationModule.val) w) :=
+      D.proj.hom.app (op Y) (PresheafOfModules.sqZeroExtFst (M := D.presentationModule.val) w) :=
     congrArg
       (fun t : (sqZeroExtSheaf D.presentation D.presentationModule).obj ⟶ O.obj =>
         t.app (op Y) w)
@@ -114,7 +115,7 @@ theorem mul_pushoutInr [J.WEqualsLocallyBijective CommRingCat.{u}] (U : Cᵒᵖ)
     (NatTrans.naturality_apply
       (pushoutProj D.proj D.presentationModule D.psi).hom f.op x).symm
   have hscal : (show (underlyingRingSheaf O).obj.obj (op Y) from
-        D.proj.hom.app (op Y) (sqZeroExtFst (M := D.presentationModule.val) w)) =
+        D.proj.hom.app (op Y) (PresheafOfModules.sqZeroExtFst (M := D.presentationModule.val) w)) =
       (show (underlyingRingSheaf O).obj.obj (op Y) from (O.obj.map f.op).hom
         ((pushoutProj D.proj D.presentationModule D.psi).hom.app U x)) :=
     (hnat.trans ((congrArg
@@ -235,9 +236,9 @@ theorem lift_app_kernel (U : Cᵒᵖ) (g : kernelIdeal D.proj.hom U) :
     D.lift.hom.app U (g : D.presentation.obj.obj U) = D.extension.incl (D.psi.app U g) := by
   have hsum : graphSection D.proj D.presentationModule D.psi U g +
       inrSection D.presentationModule U (D.psi.app U g) =
-      sqZeroExtMk (M := modules D.presentationModule) (g : ↥(D.presentation.obj.obj U))
+      PresheafOfModules.sqZeroExtMk (M := modules D.presentationModule) (g : ↥(D.presentation.obj.obj U))
         (0 : ↥((modules D.presentationModule).obj U)) := by
-    refine sqZeroExt_ext ?_ ?_
+    refine PresheafOfModules.sqZeroExt_ext ?_ ?_
     · rw [PresheafOfModules.sqZeroExtFst_add, graphSection_fst, inrSection_fst, add_zero,
         PresheafOfModules.sqZeroExtFst_mk]
     · rw [PresheafOfModules.sqZeroExtSnd_add, graphSection_snd, inrSection_snd,
@@ -247,7 +248,7 @@ theorem lift_app_kernel (U : Cᵒᵖ) (g : kernelIdeal D.proj.hom U) :
     Stacks.Sites.app_mem_ker_of_mem (graphIdealSubsheaf D.proj D.presentationModule D.psi) U
       ⟨g, rfl⟩
   change (pushoutMk D.proj D.presentationModule D.psi).hom.app U
-      (sqZeroExtMk (M := modules D.presentationModule) (g : ↥(D.presentation.obj.obj U)) 0) = _
+      (PresheafOfModules.sqZeroExtMk (M := modules D.presentationModule) (g : ↥(D.presentation.obj.obj U)) 0) = _
   refine (congrArg (ConcreteCategory.hom ((pushoutMk D.proj D.presentationModule D.psi).hom.app U))
     hsum.symm).trans ?_
   refine (map_add (ConcreteCategory.hom
@@ -330,7 +331,7 @@ noncomputable def desc {Q : AlgebraExtension a N} (φ : M ⟶ N) (q : D.presenta
       refine (map_add (Q.reduction.hom.app U).hom _ _).trans ?_
       refine (congrArg (_ + ·) (Q.reduction_incl _)).trans ((add_zero _).trans ?_)
       exact congrArg (fun k : D.presentation ⟶ O => k.hom.app U
-        (sqZeroExtFst (M := modules D.presentationModule) w)) hq
+        (PresheafOfModules.sqZeroExtFst (M := modules D.presentationModule) w)) hq
     algebraMap_comm := by
       change (D.base ≫ sqZeroExtSheafInl D.presentation D.presentationModule ≫
         pushoutMk D.proj D.presentationModule D.psi) ≫
@@ -363,3 +364,4 @@ end PresentationPushout
 end Deformation.AlgebraExtension
 
 end
+end Stacks

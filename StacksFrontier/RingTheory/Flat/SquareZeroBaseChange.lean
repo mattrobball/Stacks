@@ -57,11 +57,13 @@ through every application.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 universe u v w t
 
@@ -118,7 +120,7 @@ theorem bijective_lTensor_of_mul_self_eq_bot (h : IsBaseChange B f)
     (hI : RingHom.ker (algebraMap A B) * RingHom.ker (algebraMap A B) = ⊥) :
     Function.Bijective (LinearMap.lTensor ↥(RingHom.ker (algebraMap A B)) f) := by
   set I : Ideal A := RingHom.ker (algebraMap A B)
-  have hsurj := h.surjective_of_surjective_algebraMap hs
+  have hsurj := (surjective_of_surjective_algebraMap h hs)
   have hexact : Function.Exact (LinearMap.lTensor ↥I (LinearMap.ker f).subtype)
       (LinearMap.lTensor ↥I f) :=
     lTensor_exact ↥I f.exact_subtype_ker_map hsurj
@@ -126,7 +128,7 @@ theorem bijective_lTensor_of_mul_self_eq_bot (h : IsBaseChange B f)
   rw [← LinearMap.ker_eq_bot, hexact.linearMap_ker_eq, LinearMap.range_eq_bot]
   refine TensorProduct.ext' fun i x => ?_
   rw [LinearMap.lTensor_tmul]
-  exact tmul_eq_zero_of_mem_smul_top hI i ((h.ker_eq_ker_algebraMap_smul_top hs).le x.property)
+  exact tmul_eq_zero_of_mem_smul_top hI i (((IsBaseChange.ker_eq_ker_algebraMap_smul_top h hs)).le x.property)
 
 /-- The kernel of a flat base change along a surjection `A → B` with square-zero kernel `I` is
 canonically `I ⊗[A] N`, a module built from the extension of scalars alone.
@@ -139,7 +141,7 @@ noncomputable def idealTensorEquivKer [Module.Flat A M] (h : IsBaseChange B f)
     (hI : RingHom.ker (algebraMap A B) * RingHom.ker (algebraMap A B) = ⊥) :
     ↥(RingHom.ker (algebraMap A B)) ⊗[A] N ≃ₗ[A] LinearMap.ker f :=
   (LinearEquiv.ofBijective (LinearMap.lTensor ↥(RingHom.ker (algebraMap A B)) f)
-        (h.bijective_lTensor_of_mul_self_eq_bot hs hI)).symm.trans
+        ((IsBaseChange.bijective_lTensor_of_mul_self_eq_bot h hs hI))).symm.trans
     ((LinearEquiv.ofInjective
         ((TensorProduct.lid A M).toLinearMap ∘ₗ
           LinearMap.rTensor M (RingHom.ker (algebraMap A B)).subtype)
@@ -148,7 +150,7 @@ noncomputable def idealTensorEquivKer [Module.Flat A M] (h : IsBaseChange B f)
             (Submodule.injective_subtype _)))).trans
       (LinearEquiv.ofEq _ _
         ((Ideal.subtype_rTensor_range M _).trans
-          (h.ker_eq_ker_algebraMap_smul_top hs).symm)))
+          ((IsBaseChange.ker_eq_ker_algebraMap_smul_top h hs)).symm)))
 
 /-- The identification of the kernel of a flat base change along a square-zero surjection with
 `I ⊗[A] N` sends `i ⊗ f m` to `i • m`.
@@ -161,9 +163,9 @@ theorem coe_idealTensorEquivKer_tmul [Module.Flat A M] (h : IsBaseChange B f)
     (hs : Function.Surjective (algebraMap A B))
     (hI : RingHom.ker (algebraMap A B) * RingHom.ker (algebraMap A B) = ⊥)
     (i : ↥(RingHom.ker (algebraMap A B))) (m : M) :
-    ((h.idealTensorEquivKer hs hI (i ⊗ₜ[A] f m) : LinearMap.ker f) : M) = (i : A) • m := by
+    (((IsBaseChange.idealTensorEquivKer h hs hI (i ⊗ₜ[A] f m)) : LinearMap.ker f) : M) = (i : A) • m := by
   have hpre : (LinearEquiv.ofBijective (LinearMap.lTensor ↥(RingHom.ker (algebraMap A B)) f)
-      (h.bijective_lTensor_of_mul_self_eq_bot hs hI)).symm (i ⊗ₜ[A] f m) = i ⊗ₜ[A] m :=
+      ((IsBaseChange.bijective_lTensor_of_mul_self_eq_bot h hs hI))).symm (i ⊗ₜ[A] f m) = i ⊗ₜ[A] m :=
     (LinearEquiv.symm_apply_eq _).2 (LinearMap.lTensor_tmul _ f i m).symm
   rw [idealTensorEquivKer]
   simp only [LinearEquiv.trans_apply, hpre]
@@ -172,3 +174,4 @@ theorem coe_idealTensorEquivKer_tmul [Module.Flat A M] (h : IsBaseChange B f)
 end IsBaseChange
 
 end
+end Stacks

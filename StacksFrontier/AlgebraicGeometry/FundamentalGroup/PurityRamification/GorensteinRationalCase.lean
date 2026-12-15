@@ -37,13 +37,15 @@ spectrum.
 * [Stacks Project, Tag 0BGB](https://stacks.math.columbia.edu/tag/0BGB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A Gorenstein rational surface singularity has embedding dimension at most three.** Let `B`
 be a local normal Nagata domain of dimension two which is Gorenstein and defines a rational
@@ -65,14 +67,14 @@ theorem spanFinrank_maximalIdeal_le_three_of_isGorensteinLocalRing (B : Type u) 
     rw [hdim] at h
     have : (maximalIdeal B).spanFinrank = 2 := by exact_mod_cast h
     lia
-  · have : IsNormal (Spec (.of B)) :=
+  · have : IsNormal (AlgebraicGeometry.Spec (.of B)) :=
       isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed B)
     have hfin : (irreducibleComponents
-        (Scheme.Hom.fiber (𝟙 (Spec (.of B))) (closedPoint B))).Finite := by
-      have : Finite ↥((𝟙 (Spec (.of B)) : Spec (.of B) ⟶ Spec (.of B)) ⁻¹' {closedPoint B}) :=
+        (AlgebraicGeometry.Scheme.Hom.fiber (𝟙 (AlgebraicGeometry.Spec (.of B))) (closedPoint B))).Finite := by
+      have : Finite ↥((𝟙 (AlgebraicGeometry.Spec (.of B)) : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of B)) ⁻¹' {closedPoint B}) :=
         Set.Finite.to_subtype ((Set.finite_singleton (closedPoint B)).subset fun _ hy => hy)
-      have : Finite (Scheme.Hom.fiber (𝟙 (Spec (.of B))) (closedPoint B)) :=
-        .of_equiv _ (Scheme.Hom.fiberHomeo (𝟙 (Spec (.of B))) (closedPoint B)).toEquiv.symm
+      have : Finite (AlgebraicGeometry.Scheme.Hom.fiber (𝟙 (AlgebraicGeometry.Spec (.of B))) (closedPoint B)) :=
+        .of_equiv _ (AlgebraicGeometry.Scheme.Hom.fiberHomeo (𝟙 (AlgebraicGeometry.Spec (.of B))) (closedPoint B)).toEquiv.symm
       exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
     have := hfin.to_subtype
     let T : RationalSingularitySituation.{u} :=
@@ -80,7 +82,7 @@ theorem spanFinrank_maximalIdeal_le_three_of_isGorensteinLocalRing (B : Type u) 
         nagata := hnagata
         dimension_two := hdim
         definesRationalSingularity := hrat
-        X := Spec (.of B)
+        X := AlgebraicGeometry.Spec (.of B)
         f := 𝟙 _
         modification := isModification_id _
         numberOfComponents := _
@@ -98,23 +100,23 @@ Nagata; so it has embedding dimension at most three
 (`AlgebraicGeometry.spanFinrank_maximalIdeal_le_three_of_isGorensteinLocalRing`) and
 `AlgebraicGeometry.etaleAt_of_spanFinrank_le_three_of_etaleAt_outside_closure` applies. -/
 theorem etaleAt_of_isGorensteinLocalRing_of_definesRationalSingularity {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X) [IsNormalDomain (X.presheaf.stalk x)]
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) [IsNormalDomain (X.presheaf.stalk x)]
     [IsNoetherianRing (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (hG : Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x))
     (hrat : DefinesRationalSingularity (X.presheaf.stalk x))
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) : EtaleAt f x := by
-  let R := (Spec (.of A)).presheaf.stalk (f x)
+  let R := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
   let B := X.presheaf.stalk x
-  let : Algebra A R := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  let : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
   let : Algebra R B := (f.stalkMap x).hom.toAlgebra
   let : Algebra A B := (toStalkStalkMap f x).toAlgebra
   have : IsScalarTower A R B := IsScalarTower.of_algebraMap_eq' rfl
   have : (f x).asIdeal.IsPrime := (f x).isPrime
-  have : IsLocalization.AtPrime R (f x).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f x)
+  have : IsLocalization.AtPrime R (f x).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   have : Algebra.EssFiniteType A R := .of_isLocalization R (f x).asIdeal.primeCompl
-  have : Algebra.EssFiniteType R B := LocallyOfFiniteType.stalkMap f x
+  have : Algebra.EssFiniteType R B := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have : Algebra.EssFiniteType A B := Algebra.EssFiniteType.comp A R B
   have hB : IsExcellent B := (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := A)).2 hA
   exact etaleAt_of_spanFinrank_le_three_of_etaleAt_outside_closure hA f x
@@ -125,3 +127,4 @@ theorem etaleAt_of_isGorensteinLocalRing_of_definesRationalSingularity {A : Type
 end AlgebraicGeometry
 
 end
+end Stacks

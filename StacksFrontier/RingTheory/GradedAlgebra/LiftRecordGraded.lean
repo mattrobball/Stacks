@@ -55,11 +55,13 @@ Stacks 0DVZ, and Stacks does not tag the steps of a proof.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DirectSum MvPolynomial TensorProduct
+open _root_.DirectSum _root_.MvPolynomial TensorProduct
 
 namespace Submodule
+open scoped _root_.Submodule
 
 /-- An element of a submodule `N` lies in `I • ⊤` of `N` exactly when it lies in `I • N` as an
 element of the ambient module. -/
@@ -74,6 +76,7 @@ theorem mem_smul_top_subtype_iff {A M : Type*} [CommRing A] [AddCommGroup M] [Mo
 end Submodule
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe u v w t
 
@@ -179,8 +182,9 @@ theorem existsUnique_lTensor_subtype_record (gradingP : ℕ → Submodule k P)
 end GradedAlgebra
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v
 
@@ -275,3 +279,4 @@ theorem sub_eq_sum_lTensor_gradedJacobianEntry_of_lift_relation (grading : ℕ �
 end GradedAlgebra
 
 end
+end Stacks

@@ -64,7 +64,7 @@ categories on the nose; the adjunction between them is
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Cohomology.HigherDirectImage RingedSpaceModuleAdjunction
+open Stacks.Cohomology.HigherDirectImage _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RelativeMayerVietoris (moduleRestrictionAdjunction)
 
 universe u
@@ -214,8 +214,8 @@ theorem isIso_map_π_pushforward (hU : IsClopenDecomposition U)
 abbrev restrictionAdjunctionComplex (V : Y.Opens) :
     (ρ[V]).mapHomologicalComplex (ComplexShape.up ℤ) ⊣
       (ψ[V]).mapHomologicalComplex (ComplexShape.up ℤ) :=
-  (show ρ[V] ⊣ ψ[V] from moduleRestrictionAdjunction Y.toRingedSpace V).mapHomologicalComplex
-    (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomologicalComplex (show ρ[V] ⊣ ψ[V] from moduleRestrictionAdjunction Y.toRingedSpace V)
+    (ComplexShape.up ℤ))
 
 /-- The counit of the degreewise adjunction is an isomorphism, degree by degree. -/
 instance isIso_restrictionAdjunctionComplex_counit (V : Y.Opens) :
@@ -346,7 +346,7 @@ locally free modules on the pieces is a locally bounded complex of finite locall
 `𝒪_Y`-modules: on each piece it is the complex given there. -/
 theorem isLocallyBoundedFiniteLocallyFree_pi_pushforward (hU : IsClopenDecomposition U)
     (P : ∀ k, CochainComplex (U k : Scheme.{u}).Modules ℤ)
-    (hflf : ∀ k n, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hflf : ∀ k n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := StrictlyPerfect.structureSheafOfRings (U k : Scheme.{u}).toRingedSpace) ((P k).X n))
     (hbd : ∀ k, ∃ lo hi : ℤ, ∀ n, (n < lo ∨ hi < n) → IsZero ((P k).X n)) :
     IsLocallyBoundedFiniteLocallyFree (X := Y.toRingedSpace)
@@ -371,7 +371,7 @@ closed subschemes is represented by a bounded complex of finite locally free mod
 is represented by a locally bounded complex of finite locally free `𝒪_Y`-modules. -/
 theorem exists_isLocallyBoundedFiniteLocallyFree_iso (hU : IsClopenDecomposition U)
     (K : DerivedCategory Y.Modules) (P : ∀ k, CochainComplex (U k : Scheme.{u}).Modules ℤ)
-    (hflf : ∀ k n, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hflf : ∀ k n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := StrictlyPerfect.structureSheafOfRings (U k : Scheme.{u}).toRingedSpace) ((P k).X n))
     (hbd : ∀ k, ∃ lo hi : ℤ, ∀ n, (n < lo ∨ hi < n) → IsZero ((P k).X n))
     (e : ∀ k, (derivedPullback (U k).ι.toLRSHom.toShHom).obj K ≅ DerivedCategory.Q.obj (P k)) :

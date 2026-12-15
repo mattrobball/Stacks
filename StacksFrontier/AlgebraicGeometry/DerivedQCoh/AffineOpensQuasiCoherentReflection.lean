@@ -81,32 +81,34 @@ on the nose, which is `Scheme.affineZariskiRingedSite_ringSheaf_eq`.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **The structure sheaf of the affine site is the restriction of `𝒪_X`**, as a sheaf of rings:
 both forget commutativity by composing with `forget₂ CommRingCat RingCat`, and restriction along
 `Scheme.affineOpensToOpens` commutes with that. -/
 theorem Scheme.affineZariskiRingedSite_ringSheaf_eq :
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) =
-      (X.affineOpensToOpens.sheafPushforwardContinuous RingCat.{u}
-        X.affineOpensTopology (Opens.grothendieckTopology X)).obj X.ringCatSheaf :=
+    (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) =
+      ((affineOpensToOpens X).sheafPushforwardContinuous RingCat.{u}
+        (affineOpensTopology X) (Opens.grothendieckTopology X)).obj X.ringCatSheaf :=
   rfl
 
 /-- **Restriction of sheaves of `𝒪_X`-modules to the affine opens of `X`**, over the structure
 sheaf of `AlgebraicGeometry.Scheme.affineZariskiRingedSite`. -/
 abbrev Scheme.affineOpensModuleRestriction :
     SheafOfModules.{u} X.ringCatSheaf ⥤
-      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) :=
-  Stacks.DenseSubsiteModules.moduleRestrictionOfUniv.{u, u} X.affineOpensTopology
-    X.affineOpensToOpens X.ringCatSheaf
+      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) :=
+  Stacks.DenseSubsiteModules.moduleRestrictionOfUniv.{u, u} (affineOpensTopology X)
+    (affineOpensToOpens X) X.ringCatSheaf
 
 /-- **Restriction of sheaves of modules to the affine opens of a scheme is an equivalence of
 categories.** The affine opens are a dense subsite of `X.Opens`, so
@@ -114,9 +116,9 @@ categories.** The affine opens are a dense subsite of `X.Opens`, so
 universes are `u`. -/
 def Scheme.affineOpensModuleRestrictionEquivalence :
     SheafOfModules.{u} X.ringCatSheaf ≌
-      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O) :=
-  Stacks.DenseSubsiteModules.moduleRestrictionEquivalenceOfUniv.{u, u} X.affineOpensTopology
-    X.affineOpensToOpens X.ringCatSheaf
+      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O) :=
+  Stacks.DenseSubsiteModules.moduleRestrictionEquivalenceOfUniv.{u, u} (affineOpensTopology X)
+    (affineOpensToOpens X) X.ringCatSheaf
 
 /-- **Reflection of quasi-coherence across the affine opens of a scheme.** A sheaf of
 `𝒪_X`-modules on the site `X.Opens` of all opens of `X` whose restriction to the affine opens is
@@ -128,10 +130,10 @@ is that `AlgebraicGeometry.Scheme.affineOpensToOpens` is a dense subsite: see
 `Stacks.SheafOfModules.isQuasicoherentOnSite_of_subsiteRestriction`. -/
 theorem Scheme.isQuasicoherentOnSite_of_affineOpensModuleRestriction
     (M : SheafOfModules.{u} X.ringCatSheaf)
-    (h : ((X.affineOpensModuleRestriction).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (((affineOpensModuleRestriction X)).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_subsiteRestriction.{u, u, u, u}
-    X.affineOpensTopology X.affineOpensToOpens X.ringCatSheaf M h
+    (affineOpensTopology X) (affineOpensToOpens X) X.ringCatSheaf M h
 
 /-- **Preservation of quasi-coherence by restriction to the affine opens of a scheme.** The
 restriction to the affine opens of a quasi-coherent sheaf of `𝒪_X`-modules is quasi-coherent on
@@ -140,10 +142,10 @@ the ringed site `(X_{affine, Zar}, 𝒪)`.
 This is `Stacks.SheafOfModules.isQuasicoherentOnSite_restriction`, the dense-subsite
 form of [Stacks, Tag 03DM] for clause (6) of [Stacks, Tag 03DL]. -/
 theorem Scheme.isQuasicoherentOnSite_affineOpensModuleRestriction
-    (M : SheafOfModules.{u} X.ringCatSheaf) (hM : M.IsQuasicoherentOnSite) :
-    ((X.affineOpensModuleRestriction).obj M).IsQuasicoherentOnSite :=
+    (M : SheafOfModules.{u} X.ringCatSheaf) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((affineOpensModuleRestriction X)).obj M)) :=
   ((Stacks.SheafOfModules.isQuasicoherentOnSite_subsiteRestriction_iff.{u, u, u, u}
-    X.affineOpensTopology X.affineOpensToOpens X.ringCatSheaf M).mpr hM)
+    (affineOpensTopology X) (affineOpensToOpens X) X.ringCatSheaf M).mpr hM)
 
 /-- **Quasi-coherence of a sheaf of `𝒪_X`-modules is detected on the affine opens of `X`.** The
 restriction of a sheaf of `𝒪_X`-modules to the affine opens, over the restricted structure
@@ -154,11 +156,12 @@ This is the comparison of the quasi-coherent modules on the sites (1) and (3) of
 [Stacks, Tag 0GZZ]; the step from (3) to (4), the change of topology, is not involved. -/
 theorem Scheme.isQuasicoherentOnSite_affineOpensModuleRestriction_iff
     (M : SheafOfModules.{u} X.ringCatSheaf) :
-    ((X.affineOpensModuleRestriction).obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((affineOpensModuleRestriction X)).obj M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_subsiteRestriction_iff.{u, u, u, u}
-    X.affineOpensTopology X.affineOpensToOpens X.ringCatSheaf M
+    (affineOpensTopology X) (affineOpensToOpens X) X.ringCatSheaf M
 
 end AlgebraicGeometry
 
 end
+end Stacks

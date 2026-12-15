@@ -45,12 +45,12 @@ component of `(a^*M)_n` is `M|_{U_{n,i}}`.
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
-attribute [local instance] CategoryTheory.SimplicialSemiRepresentable.summandFunctor_isContinuous
+attribute [local instance] Stacks.CategoryTheory.SimplicialSemiRepresentable.summandFunctor_isContinuous
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open CategoryTheory.SimplicialSiteSituation CategoryTheory.SimplicialSemiRepresentable
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -73,22 +73,22 @@ noncomputable def pullbackRingSheafIsoOfNatIso (ε : Φ ≅ Φ') :
   hom := pullbackRingSheafMapOfNatTrans J O ε.hom
   inv := pullbackRingSheafMapOfNatTrans J O ε.inv
   hom_inv_id := Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ RingCat.hom_ext (RingHom.ext fun x ↦
-    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.hom_inv_id_app (Sheaf.ringSheaf O))) x)))
+    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.hom_inv_id_app (CategoryTheory.Sheaf.ringSheaf O))) x)))
   inv_hom_id := Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ RingCat.hom_ext (RingHom.ext fun x ↦
-    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.inv_hom_id_app (Sheaf.ringSheaf O))) x)))
+    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.inv_hom_id_app (CategoryTheory.Sheaf.ringSheaf O))) x)))
 
 end Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget CommRingCat.{u})] [Y.J.HasSheafCompose (forget CommRingCat.{u})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{u})] [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) [IsIso f.fSharpInverseImage]
   (G : X.C ⥤ Y.C) [hG : G.IsContinuous X.J Y.J]
   [hGP : PreservesFiniteProducts (G.sheafPushforwardContinuous (Type u) X.J Y.J)]
   (ε : f.toToposHom.inverseImage ≅ G.sheafPushforwardContinuous (Type u) X.J Y.J)
@@ -96,7 +96,7 @@ variable {X Y : RingedSite.{u, u, u}}
 /-- For a morphism of ringed topoi with invertible structure map whose inverse image is
 isomorphic to restriction along a continuous functor `G` of the underlying sites, the structure
 sheaf of the source is the restriction of the structure sheaf of the target along `G`. -/
-noncomputable def structureRingIsoOfInverseImageIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.structureRingIsoOfInverseImageIso :
     Stacks.SheafOfModules.Tensor.ringSheaf X.O ≅
       (G.sheafPushforwardContinuous RingCat.{u} X.J Y.J).obj
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
@@ -107,10 +107,10 @@ noncomputable def structureRingIsoOfInverseImageIso :
 /-- **The pullback of modules along a morphism of ringed topoi with invertible structure map
 whose inverse image is restriction along a continuous functor `G` is restriction of sections
 along `G`**, scalars being identified by `structureRingIsoOfInverseImageIso`. -/
-noncomputable def pullbackModulesIsoRestrictionOfInverseImageIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesIsoRestrictionOfInverseImageIso :
     f.toModulesHom.pullbackModules ≅
       restrictionModules X.J Y.J G (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⋙
-        SheafOfModules.restrictScalars (structureRingIsoOfInverseImageIso f G ε).hom :=
+        SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.RingedToposHom.structureRingIsoOfInverseImageIso f G ε).hom :=
   Functor.isoWhiskerLeft _ f.toModulesHom.extendScalarsFSharpIsoRestrictScalarsOfIsIso ≪≫
     Functor.isoWhiskerRight
       (pullbackModuleFunctorIsoOfNatIso X.J (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ε
@@ -139,7 +139,7 @@ variable {𝒯 : Type u} [Category.{u} 𝒯] {𝒦 : Type u} [Category.{u} 𝒦]
 /-- Restriction of sections along `G`, followed by restriction of scalars along an isomorphism
 `ρ : O ≅ G^s R`, then restriction to `𝒦` along `c` and back along `c^s ρ⁻¹`, then restriction
 along `s`, is restriction of sections along `s ⋙ c ⋙ G`. -/
-noncomputable def pushforwardRestrictScalarsCancelIso :
+noncomputable def _root_.Stacks.SheafOfModules.pushforwardRestrictScalarsCancelIso :
     SheafOfModules.pushforward.{u} (F := G)
         (𝟙 ((G.sheafPushforwardContinuous RingCat.{u} JT JC).obj R)) ⋙
       SheafOfModules.restrictScalars.{u} ρ.hom ⋙

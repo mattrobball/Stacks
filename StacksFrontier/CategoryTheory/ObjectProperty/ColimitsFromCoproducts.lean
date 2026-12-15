@@ -48,6 +48,7 @@ cokernels.  A coequalizer of `f` and `g` is a cokernel of `f - g`
 nonidentity arrows, so nothing but preadditivity is needed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -55,6 +56,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
@@ -63,7 +65,7 @@ under cokernels is closed under coequalizers. -/
 lemma IsClosedUnderColimitsOfShape.walkingParallelPair_of_cokernels [Preadditive C]
     [HasCokernels C] [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderCokernels] :
     P.IsClosedUnderColimitsOfShape WalkingParallelPair := by
-  refine IsClosedUnderColimitsOfShape.mk' ?_
+  refine ObjectProperty.IsClosedUnderColimitsOfShape.mk' ?_
   rintro _ ⟨F, hF⟩
   have h := (IsColimit.precomposeHomEquiv (diagramIsoParallelPair F) _).symm
     (Preadditive.isColimitCoforkOfCokernelCofork
@@ -95,3 +97,4 @@ lemma IsClosedUnderColimitsOfShape.of_coproducts_and_cokernels [Preadditive C] [
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

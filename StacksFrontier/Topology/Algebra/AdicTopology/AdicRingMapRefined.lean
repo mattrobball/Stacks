@@ -34,9 +34,11 @@ that are continuous in both directions.
   along ring isomorphisms of source and target, continuous in both directions, is adic.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section
 
@@ -134,3 +136,4 @@ end
 end RingHom
 
 end
+end Stacks

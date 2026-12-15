@@ -28,6 +28,7 @@ sources and on the targets in the homotopy category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -300,3 +301,4 @@ public theorem isIso_cone_of_isIso_source_target
     IsIso φ.hom₁ → IsIso φ.hom₂ → IsIso φ.hom₃ :=
   ConeSituationIso.isIso_cone_of_isIso_source_target S.toConeSituationIso f₁ f₂ φ
 end DGCategory
+end Stacks

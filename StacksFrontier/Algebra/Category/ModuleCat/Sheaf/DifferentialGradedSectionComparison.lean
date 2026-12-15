@@ -49,13 +49,15 @@ canonical isomorphism exhibiting that descent; through it the image of restricti
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum
+open _root_.CategoryTheory _root_.DirectSum
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -69,9 +71,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- **The class of the sections `M(U)` in the derived category `D(A(U), d)`.** -/
 abbrev sectionClass (M : DifferentialGradedModule.{t, a, a} A) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
-  (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.obj
-    ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
+  (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.obj
+    ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
       (M.sectionModule U))
 
 variable {U V : Cᵒᵖ}
@@ -79,8 +81,8 @@ variable {U V : Cᵒᵖ}
 /-- **Derived extension of scalars `- ⊗^𝐋_{A(V)} A(U)`** along the restriction homomorphism of
 the section algebras: the derived tensor product with its regular bimodule, Tag 0BYX. -/
 abbrev sectionBaseChange (A : DifferentialGradedAlgebra.{t, a} R) (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra V) ⥤
-      _root_.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
+    Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra V) ⥤
+      Stacks.DifferentialGradedModule.derivedCategory' (A.sectionAlgebra U) :=
   DifferentialGraded.Bimodule.derivedTensorFunctor
     (DifferentialGraded.Bimodule.regular (A.sectionRestriction a))
 
@@ -88,7 +90,7 @@ abbrev sectionBaseChange (A : DifferentialGradedAlgebra.{t, a} R) (a : V ⟶ U) 
 derived restriction of scalars along it, Tag 0BYX. -/
 abbrev sectionBaseChangeAdj (A : DifferentialGradedAlgebra.{t, a} R) (a : V ⟶ U) :
     sectionBaseChange A a ⊣
-      _root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
+      Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a) :=
   DifferentialGraded.Bimodule.derivedTensorFunctor_adj_derivedRestriction (A.sectionRestriction a)
 
 /-- **Restriction of sections, in the derived category `D(A(V), d)`**: the image of the
@@ -97,17 +99,17 @@ restriction of the class of `M(U)` through the factorization of derived restrict
 scalars. -/
 def derivedSectionRestriction (M : DifferentialGradedModule.{t, a, a} A) (a : V ⟶ U) :
     sectionClass M V ⟶
-      (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).obj
+      (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).obj
         (sectionClass M U) :=
-  (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+  (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
           (M.sectionModuleRestriction a)) ≫
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-        ((_root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+        ((Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
           (A.sectionRestriction a)).inv.app (M.sectionModule U)) ≫
-    (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+    (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
       (A.sectionRestriction a)).inv.app
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (M.sectionModule U))
 
 /-- **The canonical map `M(V) ⊗^𝐋_{A(V)} A(U) ⟶ M(U)` of `D(A(U), d)`** attached to a morphism
@@ -148,16 +150,16 @@ of homomorphisms of differential graded `A(V)`-modules. -/
 theorem sectionMap_comp_sectionModuleRestriction (f : M ⟶ N) (a : V ⟶ U) :
     sectionMap f V ≫ N.sectionModuleRestriction a =
       M.sectionModuleRestriction a ≫
-        _root_.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
+        Stacks.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
           (sectionMap f U) :=
-  _root_.DifferentialGradedModule.Hom.ext
+  Stacks.DifferentialGradedModule.Hom.ext
     (LinearMap.ext fun x ↦ sectionRestrictAdd_sectionMapAdd f a x)
 
 /-- The map of classes in `D(A(U), d)` induced by a homomorphism of right differential graded
 `A`-modules. -/
 def sectionClassMap (f : M ⟶ N) (U : Cᵒᵖ) : sectionClass M U ⟶ sectionClass N U :=
-  (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
-    ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
+  (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra U)).Q.map
+    ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
       (sectionMap f U))
 
 end Naturality
@@ -175,3 +177,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

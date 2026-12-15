@@ -108,15 +108,17 @@ No `@[stacks]` attribute is attached, because two hypotheses are carried.
 * [Stacks Project, Tag 0A7F](https://stacks.math.columbia.edu/tag/0A7F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.CohenMacaulayCurveSituation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation
   (nonempty_generatingSections_dualizing_tensorSheaf_of_isoAlgebraicClosure_of_isFiniteType)
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 -- `𝒪_E(n)` is invertible in the spelling Situation 0B5D at the exceptional curve uses. The
 -- declaration is the one of `…/RationalSingularities/ExceptionalDualizingGeneration.lean`, made a
@@ -139,12 +141,12 @@ This is [Stacks, Tag 0B5H] at the canonical dualizing sheaf, where duality, `dim
 `κ` that is not algebraically closed. -/
 public theorem nonempty_generatingSections_restriction_of_isoDualizingSheaf
     (hnot : ¬ IsRegularLocalRing S.A)
-    (ωX : (blowUpScheme S.A).Modules) (hωX : ωX.IsCoherent)
+    (ωX : (blowUpScheme S.A).Modules) (hωX : (Root.SheafOfModules.IsCoherent ωX))
     (ecan : exceptionalDualizingModule S.A ωX ≅
       Stacks.Duality.dualizingSheafOverField
         (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
         (cohenMacaulayCurveSituationExceptionalDivisor S).f)
-    (e0E32 : (Scheme.Modules.pullback
+    (e0E32 : (AlgebraicGeometry.Scheme.Modules.pullback
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -152,8 +154,8 @@ public theorem nonempty_generatingSections_restriction_of_isoDualizingSheaf
         Stacks.Duality.dualizingSheafOverField
           (X := (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.X)
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.f) :
-    Nonempty ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
-  let : IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
   let := hωX
   obtain ⟨e⟩ := nonempty_exceptionalDualizingModule_iso_curveTwist S.A ωX
   obtain ⟨g⟩ := nonempty_pullback_dualizing_iso_curveTwist e
@@ -167,9 +169,9 @@ public theorem nonempty_generatingSections_restriction_of_isoDualizingSheaf
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
             (cohenMacaulayCurveSituationExceptionalDivisor S).f)).obj
         (curveTwistSheaf S.A 1)
-  have hgc : (Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX ≅ F :=
+  have hgc : (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX ≅ F :=
     g ≪≫ Stacks.RelativeVeryAmple.tensorModulesMapIso (exceptionalCurve S.A) ecan (Iso.refl _)
-  have hPft : ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsFiniteType :=
+  have hPft : ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsFiniteType :=
     (isCoherent_pullback (exceptionalImmersion S.A) ωX).isFiniteType
   have hcanq : (Stacks.Duality.dualizingSheafOverField
       (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -208,14 +210,14 @@ public theorem epi_dualizingPullbackMap_of_isoDualizingSheaf
     (hnot : ¬ IsRegularLocalRing S.A) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (ecan : exceptionalDualizingModule S.A ωX ≅
       Stacks.Duality.dualizingSheafOverField
         (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
         (cohenMacaulayCurveSituationExceptionalDivisor S).f)
-    (e0E32 : (Scheme.Modules.pullback
+    (e0E32 : (AlgebraicGeometry.Scheme.Modules.pullback
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField
             (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
@@ -223,11 +225,11 @@ public theorem epi_dualizingPullbackMap_of_isoDualizingSheaf
         Stacks.Duality.dualizingSheafOverField
           (X := (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.X)
           (cohenMacaulayCurveSituationExceptionalDivisor S).algebraicClosure.f) :
-    letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
       isLocallyNoetherian_blowUpScheme S.A
     Epi ((rationalSingularitySituationBlowUp S).dualizingPullbackMap ωA hωA ωX N.isDualizing
       ((rationalSingularitySituationBlowUp S).dualizingTraceSequenceOfNormalized N)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   obtain ⟨G⟩ := nonempty_generatingSections_restriction_of_isoDualizingSheaf S hnot ωX
     N.isDualizing.1 ecan e0E32
@@ -237,3 +239,4 @@ public theorem epi_dualizingPullbackMap_of_isoDualizingSheaf
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

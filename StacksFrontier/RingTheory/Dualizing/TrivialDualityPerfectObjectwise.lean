@@ -69,9 +69,10 @@ derived tensor product is therefore available at it, and that is the step turnin
   scalars and [Tag 0657](https://stacks.math.columbia.edu/tag/0657) for perfectness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom.DerivedInternalHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -138,3 +139,4 @@ theorem nonempty_restrictScalars_derivedHom_iso_derivedTensor_unitDual (f : R â†
 end Dualizing
 
 end
+end Stacks

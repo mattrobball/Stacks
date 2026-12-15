@@ -49,9 +49,11 @@ on the Picard group, and `relabel_isMinimal_iff` for minimality.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 
 private theorem torsionBy_finite_type {H : Type*} [AddCommGroup H]
@@ -372,3 +374,4 @@ public lemma topGenus_le_genus_of_isMinimal
     omega
 
 end AlgebraicGeometry.NumericalType
+end Stacks

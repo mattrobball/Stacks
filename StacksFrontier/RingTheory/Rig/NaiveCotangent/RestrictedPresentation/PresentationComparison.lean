@@ -21,10 +21,11 @@ unique isomorphism in the homotopy category `K(B)`. Part of
 `StacksFrontier.RingTheory.Rig.NaiveCotangent.RestrictedPresentation`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe u v
 
@@ -46,21 +47,21 @@ open RestrictedPowerSeriesPresentation
 
 private def restrictedLinearExtension
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (F : MvPolynomial σ A →ₗ[A] RestrictedPowerSeries A τ) :
-    RestrictedPowerSeries A σ → RestrictedPowerSeries A τ := by
+    (F : MvPolynomial σ A →ₗ[A] TopologicalRing.RestrictedPowerSeries A τ) :
+    TopologicalRing.RestrictedPowerSeries A σ → TopologicalRing.RestrictedPowerSeries A τ := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   exact UniformSpace.Completion.extension F
 
 private theorem continuous_restrictedLinearExtension
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (F : MvPolynomial σ A →ₗ[A] RestrictedPowerSeries A τ) :
+    (F : MvPolynomial σ A →ₗ[A] TopologicalRing.RestrictedPowerSeries A τ) :
     Continuous (restrictedLinearExtension F) := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   exact UniformSpace.Completion.continuous_extension
 
 private theorem restrictedLinearExtension_polynomial
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (F : MvPolynomial σ A →ₗ[A] RestrictedPowerSeries A τ) (p : MvPolynomial σ A) :
+    (F : MvPolynomial σ A →ₗ[A] TopologicalRing.RestrictedPowerSeries A τ) (p : MvPolynomial σ A) :
     restrictedLinearExtension F (polynomialToRestrictedPowerSeries A σ p) = F p := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   let : IsUniformAddGroup (MvPolynomial σ A) :=
@@ -68,7 +69,7 @@ private theorem restrictedLinearExtension_polynomial
   let : UniformSpace (MvPolynomial τ A) := restrictedPolynomialUniformSpace A τ
   let : IsUniformAddGroup (MvPolynomial τ A) :=
     (restrictedPolynomialRingFilterBasis A τ).toAddGroupFilterBasis.isUniformAddGroup
-  let : IsUniformAddGroup (RestrictedPowerSeries A τ) :=
+  let : IsUniformAddGroup (TopologicalRing.RestrictedPowerSeries A τ) :=
     inferInstanceAs (IsUniformAddGroup (UniformSpace.Completion (MvPolynomial τ A)))
   exact UniformSpace.Completion.extension_coe
     (uniformContinuous_addMonoidHom_of_continuous (f := F.toAddMonoidHom)
@@ -95,7 +96,7 @@ private theorem presentationMap_polynomial
 /-- Two maps out of the restricted power series ring into a Hausdorff space that are continuous
 and agree on polynomials are equal. -/
 private theorem eq_of_forall_polynomial {σ : Type*} {X : Type*} [TopologicalSpace X] [T2Space X]
-    {f g : RestrictedPowerSeries A σ → X} (hf : Continuous f) (hg : Continuous g)
+    {f g : TopologicalRing.RestrictedPowerSeries A σ → X} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ p, f (polynomialToRestrictedPowerSeries A σ p) =
       g (polynomialToRestrictedPowerSeries A σ p)) : f = g := by
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
@@ -104,8 +105,8 @@ private theorem eq_of_forall_polynomial {σ : Type*} {X : Type*} [TopologicalSpa
 
 private def restrictedSubstitution
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (g : σ → RestrictedPowerSeries A τ) :
-    RestrictedPowerSeries A σ →ₐ[A] RestrictedPowerSeries A τ := by
+    (g : σ → TopologicalRing.RestrictedPowerSeries A τ) :
+    TopologicalRing.RestrictedPowerSeries A σ →ₐ[A] TopologicalRing.RestrictedPowerSeries A τ := by
   let : TopologicalSpace (MvPolynomial σ A) := restrictedPolynomialTopology A σ
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   let : IsUniformAddGroup (MvPolynomial σ A) :=
@@ -113,9 +114,9 @@ private def restrictedSubstitution
   let : UniformSpace (MvPolynomial τ A) := restrictedPolynomialUniformSpace A τ
   let : IsUniformAddGroup (MvPolynomial τ A) :=
     (restrictedPolynomialRingFilterBasis A τ).toAddGroupFilterBasis.isUniformAddGroup
-  let : IsUniformAddGroup (RestrictedPowerSeries A τ) :=
+  let : IsUniformAddGroup (TopologicalRing.RestrictedPowerSeries A τ) :=
     inferInstanceAs (IsUniformAddGroup (UniformSpace.Completion (MvPolynomial τ A)))
-  let f : MvPolynomial σ A →ₐ[A] RestrictedPowerSeries A τ := MvPolynomial.aeval g
+  let f : MvPolynomial σ A →ₐ[A] TopologicalRing.RestrictedPowerSeries A τ := MvPolynomial.aeval g
   let h := continuous_restrictedPolynomialLinearMap f.toLinearMap
   refine { UniformSpace.Completion.extensionHom f.toRingHom h with commutes' := ?_ }
   intro a
@@ -126,7 +127,7 @@ private def restrictedSubstitution
 
 private theorem restrictedSubstitution_polynomial
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (g : σ → RestrictedPowerSeries A τ) (p : MvPolynomial σ A) :
+    (g : σ → TopologicalRing.RestrictedPowerSeries A τ) (p : MvPolynomial σ A) :
     restrictedSubstitution g (polynomialToRestrictedPowerSeries A σ p) =
       MvPolynomial.aeval g p := by
   let : TopologicalSpace (MvPolynomial σ A) := restrictedPolynomialTopology A σ
@@ -136,10 +137,10 @@ private theorem restrictedSubstitution_polynomial
   let : UniformSpace (MvPolynomial τ A) := restrictedPolynomialUniformSpace A τ
   let : IsUniformAddGroup (MvPolynomial τ A) :=
     (restrictedPolynomialRingFilterBasis A τ).toAddGroupFilterBasis.isUniformAddGroup
-  let : IsUniformAddGroup (RestrictedPowerSeries A τ) :=
+  let : IsUniformAddGroup (TopologicalRing.RestrictedPowerSeries A τ) :=
     inferInstanceAs (IsUniformAddGroup (UniformSpace.Completion (MvPolynomial τ A)))
   change UniformSpace.Completion.extension
-      (MvPolynomial.aeval g : MvPolynomial σ A →ₐ[A] RestrictedPowerSeries A τ)
+      (MvPolynomial.aeval g : MvPolynomial σ A →ₐ[A] TopologicalRing.RestrictedPowerSeries A τ)
       (↑p : UniformSpace.Completion (MvPolynomial σ A)) = _
   exact UniformSpace.Completion.extension_coe
     (uniformContinuous_addMonoidHom_of_continuous
@@ -148,11 +149,11 @@ private theorem restrictedSubstitution_polynomial
 
 private theorem continuous_restrictedSubstitution
     {A : Type*} [CommRing A] [TopologicalSpace A] {σ τ : Type*}
-    (g : σ → RestrictedPowerSeries A τ) : Continuous (restrictedSubstitution g) := by
+    (g : σ → TopologicalRing.RestrictedPowerSeries A τ) : Continuous (restrictedSubstitution g) := by
   let : TopologicalSpace (MvPolynomial σ A) := restrictedPolynomialTopology A σ
   let : UniformSpace (MvPolynomial σ A) := restrictedPolynomialUniformSpace A σ
   exact UniformSpace.Completion.continuous_extension
-    (f := (MvPolynomial.aeval g : MvPolynomial σ A →ₐ[A] RestrictedPowerSeries A τ))
+    (f := (MvPolynomial.aeval g : MvPolynomial σ A →ₐ[A] TopologicalRing.RestrictedPowerSeries A τ))
 
 private theorem exists_continuous_presentationMap
     (P Q : RestrictedPowerSeriesPresentation A B) :
@@ -321,7 +322,7 @@ private theorem presentationConormalMap_differential
   intro i hi
   rw [← AlgHom.comp_apply, hF]
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 private def doubleHomotopy {C : Type*} [Category C] [Preadditive C] [Limits.HasZeroObject C]
     {X₀ X₁ Y₀ Y₁ : C} (d : X₀ ⟶ X₁) (e : Y₀ ⟶ Y₁)
@@ -789,3 +790,4 @@ end Comparison
 end Rig
 
 end
+end Stacks

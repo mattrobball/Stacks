@@ -34,9 +34,11 @@ acyclic.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -358,9 +360,10 @@ def rightDerivedFunctorPlusSingleIsoOfFunctorialResolution
     (quasiIso_toTotal F C I ε hε hC)
   haveI := (DerivedCategory.isIso_Q_map_iff_quasiIso _ (resolutionToTotal F C I hA)).2
     (quasiIso_resolutionToTotal F C I hA)
-  (F.rightDerivedFunctorPlusSingleIsoOfAcyclic A I.cochainComplex 0 I.ι'
-      (fun n => F.rightAcyclic_of_injective (I.cochainComplex.X n))).symm ≪≫
+  ((rightDerivedFunctorPlusSingleIsoOfAcyclic F A I.cochainComplex 0 I.ι'
+      (fun n => (rightAcyclic_of_injective F (I.cochainComplex.X n))))).symm ≪≫
     asIso (DerivedCategory.Q.map (toTotal F C I ε)) ≪≫
     (asIso (DerivedCategory.Q.map (resolutionToTotal F C I hA))).symm
 
 end CategoryTheory.Functor
+end Stacks

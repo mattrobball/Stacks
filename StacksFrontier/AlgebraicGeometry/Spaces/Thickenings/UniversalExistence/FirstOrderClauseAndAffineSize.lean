@@ -303,7 +303,7 @@ theorem isClosedSubspace_and_isFirstOrderThickening_of_surjectiveEtaleChart
     AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS hqetale
   -- The range of the base change is the inverse image of `Y`.
   have hrange : Subfunctor.range (Limits.pullback.snd Y.ι q) = Y.preimage q := by
-    have h := Subfunctor.range_eq_preimage_of_isPullback
+    have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback
       (IsPullback.of_hasPullback Y.ι q).flip
     rwa [Subfunctor.range_ι] at h
   -- Algebraicity of `Y` and closedness of its inclusion, by Stacks 03I2.
@@ -389,7 +389,7 @@ private lemma universal_extension_lift_of_squareZero_surjection
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T]
     (P : Algebra.Extension.{u} R S)
-    (hP : P.IsUniversalFirstOrderThickening)
+    (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
     (f : T →ₐ[R] S) (hf : Function.Surjective f)
     (hI : RingHom.ker f ^ 2 = ⊥) :
     ∃ c : P.Ring →ₐ[R] T,
@@ -438,7 +438,7 @@ private lemma cardinalMk_adjoin_range_le
 private lemma cardinalMk_universalExtension_le_max
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (P : Algebra.Extension.{u} R S)
-    (hP : P.IsUniversalFirstOrderThickening) :
+    (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P)) :
     Cardinal.mk P.Ring ≤ max (max (Cardinal.mk R) (Cardinal.mk S)) Cardinal.aleph0 := by
   classical
   let A := Algebra.adjoin R (Set.range P.σ)
@@ -482,10 +482,10 @@ private lemma contains_spec_universalExtension
     (B : AlgebraicGeometry.BigFppfSite.{u})
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (P : Algebra.Extension.{u} R S)
-    (hP : P.IsUniversalFirstOrderThickening)
+    (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
     (hR : Cardinal.mk R < B.cutoff) (hS : Cardinal.mk S < B.cutoff) :
     B.Contains (AlgebraicGeometry.Spec (CommRingCat.of P.Ring)) := by
-  change (AlgebraicGeometry.Spec (CommRingCat.of P.Ring)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of P.Ring))) < B.cutoff
   rw [AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff
     ((cardinalMk_universalExtension_le_max P hP).trans_lt
@@ -496,12 +496,12 @@ private lemma contains_affine_universal_thickening
     {V U : Scheme.{u}}
     [IsAffine V] [IsAffine U]
     (hV : B.Contains V) (hU : B.Contains U)
-    (q : V ⟶ U) [FormallyUnramified q] :
+    (q : V ⟶ U) [AlgebraicGeometry.FormallyUnramified q] :
     let R := Γ(U, ⊤)
     let S := Γ(V, ⊤)
     letI : Algebra R S := q.appTop.hom.toAlgebra
     ∃ P : Algebra.Extension.{u} R S,
-      P.IsUniversalFirstOrderThickening ∧ B.Contains (Spec (CommRingCat.of P.Ring)) := by
+      (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P) ∧ B.Contains (Spec (CommRingCat.of P.Ring)) := by
   dsimp only
   let R := Γ(U, ⊤)
   let S := Γ(V, ⊤)
@@ -517,9 +517,9 @@ private lemma contains_affine_universal_thickening
   let P := Algebra.FormallyUnramified.universalFirstOrderThickening R S
   let hP := Algebra.FormallyUnramified.isUniversalFirstOrderThickening R S
   have hR : Cardinal.mk R < B.cutoff :=
-    (U.mk_sections_le_size ⟨⊤, isAffineOpen_top U⟩).trans_lt hU
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size U ⟨⊤, isAffineOpen_top U⟩)).trans_lt hU
   have hS : Cardinal.mk S < B.cutoff :=
-    (V.mk_sections_le_size ⟨⊤, isAffineOpen_top V⟩).trans_lt hV
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size V ⟨⊤, isAffineOpen_top V⟩)).trans_lt hV
   exact ⟨P, hP, contains_spec_universalExtension B P hP hR hS⟩
 
 
@@ -532,7 +532,7 @@ private lemma size_le_of_universalThickening_affine_comparison
     (hj : Stacks.Thickenings.IsFirstOrderThickening j)
     (hjr : j ≫ r = q)
     (g : H ⟶ A) (hgi : i ≫ g = j) (hgr : g ≫ r = p) :
-    H.size ≤ A.size := by
+    (AlgebraicGeometry.Scheme.size H) ≤ (AlgebraicGeometry.Scheme.size A) := by
   obtain ⟨f, hf, _⟩ := hH.existsUnique_lift j hj (𝟙 V) r (by simpa using hjr)
   have hgf : g ≫ f = 𝟙 H := by
     apply (hH.existsUnique_lift i hH.isFirstOrderThickening (𝟙 V) p
@@ -548,7 +548,7 @@ private lemma size_le_of_universalThickening_affine_comparison
     intro x y hxy
     have hx := congrArg g.appTop.hom hxy
     simpa only [← RingHom.comp_apply, hring, RingHom.id_apply] using hx
-  rw [Scheme.size_of_isAffine H, Scheme.size_of_isAffine A]
+  rw [AlgebraicGeometry.Scheme.size_of_isAffine H, AlgebraicGeometry.Scheme.size_of_isAffine A]
   gcongr
   exact Cardinal.mk_le_of_injective hinj
 
@@ -556,9 +556,9 @@ private lemma bridge_size_le_universalThickening_affine
     {V U H : Scheme.{u}} [IsAffine V] [IsAffine U]
     (q : V ⟶ U) (i : V ⟶ H) (p : H ⟶ U)
     (hi : Stacks.Thickenings.IsUniversalFirstOrderThickening q i p) :
-    H.size ≤ max V.size U.size := by
+    (AlgebraicGeometry.Scheme.size H) ≤ max (AlgebraicGeometry.Scheme.size V) (AlgebraicGeometry.Scheme.size U) := by
   classical
-  let : IsClosedImmersion i := hi.isFirstOrderThickening.1
+  let : AlgebraicGeometry.IsClosedImmersion i := hi.isFirstOrderThickening.1
   let : IsAffine H :=
     Stacks.Thickenings.isAffine_of_isFirstOrderThickening hi.isFirstOrderThickening
   let R := Γ(U, ⊤)
@@ -617,8 +617,8 @@ private lemma bridge_size_le_universalThickening_affine
     simp [Scheme.isoSpec]
   have hj : Stacks.Thickenings.IsFirstOrderThickening j := by
     have hspec := specMap_isFirstOrderThickening (CommRingCat.ofHom f) hf hfker
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom f)) := hspec.1
-    have : IsClosedImmersion j := by
+    have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom f)) := hspec.1
+    have : AlgebraicGeometry.IsClosedImmersion j := by
       dsimp [j]
       infer_instance
     refine ⟨inferInstance, ?_⟩
@@ -628,18 +628,18 @@ private lemma bridge_size_le_universalThickening_affine
   have hjb : j ≫ b = q := by
     rw [← hgi, Category.assoc, hgb]
     exact hi.inclusion_toBase
-  have hR : Cardinal.mk R ≤ U.size := U.mk_sections_le_size ⟨⊤, isAffineOpen_top U⟩
-  have hS : Cardinal.mk S ≤ V.size := V.mk_sections_le_size ⟨⊤, isAffineOpen_top V⟩
-  have hA : X.size ≤ max V.size U.size := by
-    rw [Scheme.size_Spec]
+  have hR : Cardinal.mk R ≤ (AlgebraicGeometry.Scheme.size U) := (AlgebraicGeometry.Scheme.mk_sections_le_size U ⟨⊤, isAffineOpen_top U⟩)
+  have hS : Cardinal.mk S ≤ (AlgebraicGeometry.Scheme.size V) := (AlgebraicGeometry.Scheme.mk_sections_le_size V ⟨⊤, isAffineOpen_top V⟩)
+  have hA : (AlgebraicGeometry.Scheme.size X) ≤ max (AlgebraicGeometry.Scheme.size V) (AlgebraicGeometry.Scheme.size U) := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     have hcard := cardinalMk_adjoin_range_le R σ
     have hbound : max (max (Cardinal.mk R) (Cardinal.mk S)) Cardinal.aleph0 ≤
-        max V.size U.size := by
+        max (AlgebraicGeometry.Scheme.size V) (AlgebraicGeometry.Scheme.size U) := by
       apply max_le
       · exact max_le (hR.trans (le_max_right _ _))
           (hS.trans (le_max_left _ _))
-      · exact V.aleph0_le_size.trans (le_max_left _ _)
-    exact max_le (V.aleph0_le_size.trans (le_max_left _ _))
+      · exact (AlgebraicGeometry.Scheme.aleph0_le_size V).trans (le_max_left _ _)
+    exact max_le ((AlgebraicGeometry.Scheme.aleph0_le_size V).trans (le_max_left _ _))
       (hcard.trans hbound)
   exact (size_le_of_universalThickening_affine_comparison q i p hi j b hj hjb g hgi hgb).trans hA
 

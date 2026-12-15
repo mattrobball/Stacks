@@ -82,7 +82,8 @@ of rank `r` by a linear equivalence with the free module on `Fin r`.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -1106,3 +1107,4 @@ theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_good_halves
             Algebra.TensorProduct.right_algebraMap_apply])) (hfibre p hp)
   exact exists_fg_ideal_forall_blowup_chart_exists_away_basis_of_projective
     R S M f r hfibre hfp hrank
+end Stacks

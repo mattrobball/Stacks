@@ -53,21 +53,23 @@ global functions of the base changes `X_T` to the regular functions on test sche
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Multiplication by a global regular function of an algebraic space `Z`, as an endomorphism of
 the identity functor of the category of `𝒪_Z`-modules. -/
@@ -107,30 +109,30 @@ theorem modulePushforward_map_globalFunctionSMul (f : X ⟶ Y)
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun V ↦ ?_)
   refine ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_)
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V.unop)) := inferInstance
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V.unop)) := inferInstance
   refine moduleChartProjection_ext B S hS f V.unop (moduleSetSheaf B S hS X N) fun j ↦ ?_
-  have hQ : PreservesFiniteProducts (Sheaf.sectionsFunctor.{u}
+  have hQ : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u}
       (SmallEtale.topology B S hS X.obj) j.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose (forget RingCat.{u}) :=
     inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose (forget AddCommGrpCat.{u}) :=
     inferInstance
-  have e1 := Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V.unop j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  have e1 := CategoryTheory.Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V.unop j)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       ((globalFunctionSMul B S hS X b).asHom.app N)) x
-  have e2 := @Sheaf.moduleSMulObj_naturality _ _ _ hR hA
+  have e2 := @CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) N _ hP _ hQ
     (moduleChartProjection B S hS f V.unop j)
     (((structureSharp B S hS f).hom.app V).hom (a.val V) : ((smallEtaleDirectImage B S hS f ⋙
-        Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V.unop)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V.unop)).obj
       (structureSetSheaf B S hS X))) x
   have e3 := (moduleChartProjection_app_structureSharp B S hS f V.unop j (a.val V)).trans
     (h V.unop j).symm
   refine e1.trans (Eq.trans ?_ e2.symm)
-  refine Eq.trans ?_ (congrArg (fun r ↦ Sheaf.moduleSMulObj (structureRingSheaf B S hS X) N
-    (Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) r
+  refine Eq.trans ?_ (congrArg (fun r ↦ CategoryTheory.Sheaf.moduleSMulObj (structureRingSheaf B S hS X) N
+    (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) j.right) r
     ((moduleChartProjection B S hS f V.unop j).app (moduleSetSheaf B S hS X N) x)) e3).symm
-  exact (Sheaf.sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) N j.right _ _).symm
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS X) N j.right _ _).symm
 
 /-- **Inverse image carries multiplication by a global function to multiplication by a
 compatible one.**  If `b` on `X` is compatible with `a` on `Y` along `f`, then the inverse image
@@ -141,8 +143,8 @@ theorem modulePullback_map_globalFunctionSMul (f : X ⟶ Y)
     (h : GlobalFunctionsCompatible f a b) (M : Modules.{u, u} B S hS Y.obj Y.property) :
     (modulePullback B S hS f).map ((globalFunctionSMul B S hS Y a).asHom.app M) =
       (globalFunctionSMul B S hS X b).asHom.app ((modulePullback B S hS f).obj M) :=
-  (modulePullbackAdjunction B S hS f).map_endOfId
-    (fun N ↦ modulePushforward_map_globalFunctionSMul f a b h N) M
+  (CategoryTheory.Adjunction.map_endOfId (modulePullbackAdjunction B S hS f)
+    (fun N ↦ modulePushforward_map_globalFunctionSMul f a b h N) M)
 
 /-! ### Endomorphisms of an invertible module are multiplications by global functions -/
 
@@ -278,9 +280,9 @@ theorem globalFunctionsCompatible_globalFunctionsMap (f : X ⟶ Y)
 /-- The all-chart family of regular functions of the algebraic space of a scheme `T` attached to
 a regular function on `T`: on a scheme chart it is the pullback along the chart. -/
 def schemeChartFunctions (T : BigFppfOver B S hS) :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T)) →+*
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T)) →+*
       chartFunctions B S hS ((schemeSpaceFunctor B S hS).obj T).obj where
-  toFun u := ⟨fun j ↦ (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  toFun u := ⟨fun j ↦ (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage j.unop.hom)).op).hom u, by
     intro j k g
     have hk : yoneda.preimage k.unop.hom = g.unop.left ≫ yoneda.preimage j.unop.hom :=
@@ -288,10 +290,10 @@ def schemeChartFunctions (T : BigFppfOver B S hS) :
         ((CostructuredArrow.w g.unop).symm.trans
           ((congrArg (fun m ↦ yoneda.map g.unop.left ≫ m) (yoneda.map_preimage _).symm).trans
             (yoneda.map_comp _ _).symm)))
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.unop.left).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.unop.left).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage j.unop.hom)).op).hom u) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage k.unop.hom)).op).hom u
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage k.unop.hom)).op).hom u
     rw [hk, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp,
       RingHom.comp_apply]⟩
   map_one' := Subtype.ext (funext fun _ ↦ map_one _)
@@ -302,7 +304,7 @@ def schemeChartFunctions (T : BigFppfOver B S hS) :
 /-- A regular function on a scheme `T` of the site, as a global regular function of the
 algebraic space that `T` represents. -/
 def schemeGlobalFunctions (T : BigFppfOver B S hS) :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T)) →+*
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T)) →+*
       globalFunctions' B S hS ((schemeSpaceFunctor B S hS).obj T).obj :=
   (chartFunctionsToSmall B S hS ((schemeSpaceFunctor B S hS).obj T).obj).comp
     (schemeChartFunctions T)
@@ -310,9 +312,9 @@ def schemeGlobalFunctions (T : BigFppfOver B S hS) :
 /-- The global function attached to a regular function on `T` takes the value of that function
 on the identity chart. -/
 theorem schemeGlobalFunctions_idEtaleChart (T : BigFppfOver B S hS)
-    (u : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T))) :
+    (u : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T))) :
     (schemeGlobalFunctions T u).val (op (idEtaleChart B S hS T)) = u := by
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (𝟙 (yoneda.obj T)))).op).hom u = u
   rw [Functor.preimage_id, CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
   rfl
@@ -321,9 +323,9 @@ theorem schemeGlobalFunctions_idEtaleChart (T : BigFppfOver B S hS)
 the pullback of `u` along `g : T ⟶ T'` is the pullback along the induced morphism of algebraic
 spaces of the global function attached to `u`. -/
 theorem globalFunctionsMap_schemeGlobalFunctions {T T' : BigFppfOver B S hS} (g : T ⟶ T')
-    (u : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T'))) :
+    (u : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T'))) :
     globalFunctionsMap B S hS ((schemeSpaceFunctor B S hS).map g) (schemeGlobalFunctions T' u) =
-      schemeGlobalFunctions T ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom u) := by
+      schemeGlobalFunctions T ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom u) := by
   have hc : ∀ (Z : BigFppfOver B S hS)
       (c : chartFunctions B S hS ((schemeSpaceFunctor B S hS).obj Z).obj),
       (globalFunctionsChartEquiv B S hS ((schemeSpaceFunctor B S hS).obj Z)).val
@@ -347,16 +349,16 @@ theorem globalFunctionsMap_schemeGlobalFunctions {T T' : BigFppfOver B S hS} (g 
     yoneda.map_injective ((yoneda.map_preimage _).trans
       ((congrArg (fun m ↦ m ≫ yoneda.map g) (yoneda.map_preimage _).symm).trans
         (yoneda.map_comp _ _).symm))
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (j.unop.hom ≫ yoneda.map g))).op).hom u =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage j.unop.hom)).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom u)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (yoneda.preimage j.unop.hom)).op).hom
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom u)
   rw [hj, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp, RingHom.comp_apply]
 
 /-- The global functions of the base change `X_T` attached to the regular functions on a test
 scheme `T`: pullback along the projection `X_T ⟶ T`. -/
 def baseChangeGlobalFunctions (f : X ⟶ Y) (T : SchemesOver Y) :
-    Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left)) →+*
+    AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left)) →+*
       globalFunctions' B S hS (baseChangeSpace f T).obj :=
   (globalFunctionsMap B S hS (baseChangeInclusion f T)).comp (schemeGlobalFunctions T.left)
 
@@ -364,12 +366,12 @@ def baseChangeGlobalFunctions (f : X ⟶ Y) (T : SchemesOver Y) :
 changes.**  For `g : T ⟶ T'`, the global function of `X_T` attached to the pullback of `u` along
 `g` is compatible, along `X_T ⟶ X_{T'}`, with the global function of `X_{T'}` attached to `u`. -/
 theorem globalFunctionsCompatible_baseChangeGlobalFunctions (f : X ⟶ Y) {T T' : SchemesOver Y}
-    (g : T ⟶ T') (u : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T'.left))) :
+    (g : T ⟶ T') (u : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T'.left))) :
     GlobalFunctionsCompatible (baseChangeMap f g) (baseChangeGlobalFunctions f T' u)
       (baseChangeGlobalFunctions f T
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.left).op).hom u)) := by
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.left).op).hom u)) := by
   have e : baseChangeGlobalFunctions f T
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.left).op).hom u) =
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.left).op).hom u) =
       globalFunctionsMap B S hS (baseChangeMap f g) (baseChangeGlobalFunctions f T' u) := by
     change globalFunctionsMap B S hS (baseChangeInclusion f T)
         (schemeGlobalFunctions T.left _) = _
@@ -383,7 +385,7 @@ theorem globalFunctionsCompatible_baseChangeGlobalFunctions (f : X ⟶ Y) {T T' 
 the morphisms of schemes from the étale charts of `X_T` to `T`: on each chart they are the
 comparison `AlgebraicGeometry.Space.terminalChartPullback` with the identity chart of `T`. -/
 theorem baseChangeGlobalFunctions_eq_terminalChartPullback (f : X ⟶ Y) (T : SchemesOver Y)
-    (u : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left))) :
+    (u : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left))) :
     (baseChangeGlobalFunctions f T u : globalFunctions B S hS (baseChangeSpace f T).obj) =
       terminalChartPullback B S hS (baseChangeInclusion f T) (idEtaleChart B S hS T.left)
         (by change IsIso (𝟙 ((schemeSpaceFunctor B S hS).obj T.left)); infer_instance) u := by
@@ -421,3 +423,5 @@ theorem globalFunctionSMul_app_eq_id (Z : AlgebraicSpaces B S hS)
   exact one_smul ((structureRingSheaf B S hS Z).obj.obj U) _
 
 end AlgebraicGeometry.Space
+end
+end Stacks

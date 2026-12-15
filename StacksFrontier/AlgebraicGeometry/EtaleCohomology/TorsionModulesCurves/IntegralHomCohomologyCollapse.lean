@@ -71,7 +71,7 @@ def moduleEtaleCohomology_isIntegralHom_iso (n : ℕ)
     (moduleEtaleCohomology.{u, r, r} Λ Z n).obj A ≅
       (moduleEtaleCohomology.{u, r, r} Λ X n).obj
         ((Stacks.EtaleCohomology.etaleModuleDirectImage.{u, r} Λ i).obj A) :=
-  (Functor.rightDerivedIsoOfNatIso (gammaComp_etaleModuleDirectImage_iso Λ i) n).symm.app A ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (gammaComp_etaleModuleDirectImage_iso Λ i) n).symm.app A ≪≫
     Stacks.RightDerivedComp.objIso (Stacks.EtaleCohomology.etaleModuleDirectImage.{u, r} Λ i)
       (injectiveResolution A)
       (fun m hm ↦

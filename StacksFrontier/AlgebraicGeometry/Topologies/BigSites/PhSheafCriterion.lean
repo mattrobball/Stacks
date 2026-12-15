@@ -51,7 +51,8 @@ families and their base changes, which is where the affine reduction is used.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w v v'
 
@@ -121,7 +122,7 @@ private theorem properSurjective_singleton_mem
   change T = Vbase at hT
   subst Vbase
   have hpres : Q.presieve₀ = Vfam.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   have hgenT : Sieve.generate Q.presieve₀ ∈ B.topology T := by
     rw [hpres]
     exact Precoverage.generate_mem_toGrothendieck ((B.mem_precoverage_iff).2 ⟨Vfam, rfl, hV⟩)
@@ -153,10 +154,10 @@ private theorem zariski_presieve_mem
   have hgenV : Sieve.generate V.presieve₀ ∈ B.topology T :=
     Precoverage.generate_mem_toGrothendieck ((B.mem_precoverage_iff).2 ⟨V, rfl, hV⟩)
   have hFF : B.inclusion.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful B.inclusion
-  have hEqScheme : PreZeroHypercover.TautologicallyEquivalent
+  have hEqScheme : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent
       (Eb.map B.inclusion) (V.map B.inclusion) := by
     simpa [U, Es, Eb] using hEq
-  have hEqB : PreZeroHypercover.TautologicallyEquivalent Eb V := by
+  have hEqB : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent Eb V := by
     rcases hEqScheme with ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩
     constructor
     · refine ⟨α, fun i => ?_⟩
@@ -178,7 +179,7 @@ private theorem zariski_presieve_mem
       rw [Functor.map_comp, hmap]
       simpa [PreZeroHypercover.map] using he
   have hgenEb : Sieve.generate Eb.presieve₀ ∈ B.topology T := by
-    rw [PreZeroHypercover.generate_presieve₀_eq_of_tautologicallyEquivalent Eb V hEqB]
+    rw [CategoryTheory.PreZeroHypercover.generate_presieve₀_eq_of_tautologicallyEquivalent Eb V hEqB]
     exact hgenV
   rw [BigPHOver.topology, GrothendieckTopology.mem_over_iff,
     Sieve.overEquiv_generate]
@@ -559,9 +560,9 @@ private theorem standardPHCovering_isSheafFor
     Presieve.IsSheafFor F E.presieve₀ := by
   classical
   obtain ⟨U, g, j, hproper, hsurj, hj, hcover, hcomp⟩ := hE.exists_presentation
-  have hT : ((BigPHOver.toScheme B S hS).obj X).size < B.cutoff :=
+  have hT : (AlgebraicGeometry.Scheme.size ((BigPHOver.toScheme B S hS).obj X)) < B.cutoff :=
     (BigPHOver.forget B S hS).obj X |>.property
-  have hU : U.size < B.cutoff :=
+  have hU : (AlgebraicGeometry.Scheme.size U) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g hT
   let Uobj : BigPHOver B S hS :=
     Over.mk ((ObjectProperty.homMk g : B.obj U hU ⟶
@@ -701,12 +702,12 @@ private theorem isSheafFor_phCovering_affine
   let : IsProper p := hp
   let : LocallyOfFiniteType p := inferInstance
   let : QuasiCompact p := inferInstance
-  have hTsize : T.size < B.cutoff := X.left.property
-  have hUsize : U.toScheme.size < B.cutoff :=
+  have hTsize : (AlgebraicGeometry.Scheme.size T) < B.cutoff := X.left.property
+  have hUsize : (AlgebraicGeometry.Scheme.size U.toScheme) < B.cutoff :=
     Scheme.size_lt_of_isOpenImmersion U.ι hTsize
-  have hPsize : P.size < B.cutoff :=
+  have hPsize : (AlgebraicGeometry.Scheme.size P) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hUsize
-  have hVsize (i : V'.I₀) : (V'.X i).size < B.cutoff := by
+  have hVsize (i : V'.I₀) : (AlgebraicGeometry.Scheme.size (V'.X i)) < B.cutoff := by
     let : IsOpenImmersion (j i) := hj i
     exact Scheme.size_lt_of_isOpenImmersion (j i) hPsize
   let Vover : PreZeroHypercover.{u + 1} X := {
@@ -988,3 +989,4 @@ public theorem properSurjective_iff_affine (hF : IsZariskiSheaf B S hS F) :
     exact properSurjective_of_affine hF hAffine X Y f hproper hsurj
 
 end AlgebraicGeometry
+end Stacks

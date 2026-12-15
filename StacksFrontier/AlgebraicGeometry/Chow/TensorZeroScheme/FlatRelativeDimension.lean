@@ -82,7 +82,7 @@ theorem hasLocalModelChart : HasLocalModelChart Y L₁ L₂ s := by
   refine ⟨(V.val : Y.Opens), V.property, hyV, hW, e₁, e₂, ψ,
     tensorTrivialization L₁ L₂ V.property u₁ u₂
       ((tensorModules L₁ L₂).presheaf.map (homOfLE le_top).op s), fun c ↦ ?_, hf, ?_, ?_⟩
-  · rw [Scheme.Hom.appLE_preimage_self]
+  · rw [AlgebraicGeometry.Scheme.Hom.appLE_preimage_self]
     exact hψC c
   all_goals
     have key : ∀ (M : (totalSpace Y L₁ L₂).Modules)

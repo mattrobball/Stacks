@@ -42,14 +42,16 @@ change and composition. The tower starts at `ℙ⁰_S ≅ S`, because `ℙ⁰_�
 * [Stacks Project, Tag 0A4F](https://stacks.math.columbia.edu/tag/0A4F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Stacks.SectionsToProjectiveSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ProjectiveSpace
 
@@ -59,21 +61,21 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 to the terminal scheme is an isomorphism, since `Proj ℤ[T] ≅ Spec ℤ`. -/
 theorem isIso_terminal_from_zero : IsIso (terminal.from (ProjectiveSpaceZ.{u} 0)) :=
   isIso_of_isTerminal
-    (specULiftZIsTerminal.ofIso (oneVariableProjIsoSpec (ULift.{u} ℤ)).symm)
+    (AlgebraicGeometry.specULiftZIsTerminal.ofIso (oneVariableProjIsoSpec (ULift.{u} ℤ)).symm)
     terminalIsTerminal _
 
 /-- **`ℙ⁰_S ⟶ S` is an isomorphism**, being the base change of `ℙ⁰_ℤ ⟶ Spec ℤ`. -/
-instance isIso_over_zero (S : Scheme.{u}) : IsIso (ProjectiveSpace 0 S ↘ S) := by
+instance isIso_over_zero (S : AlgebraicGeometry.Scheme.{u}) : IsIso (ProjectiveSpace 0 S ↘ S) := by
   have := isIso_terminal_from_zero.{u}
   rw [over_hom]
   exact pullback_fst_iso_of_right_iso _ _
 
-variable (n : ℕ) (S : Scheme.{u})
+variable (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The projection `ℙ¹_{ℙⁿ_S} ⟶ ℙⁿ_ℤ ×_{Spec ℤ} ℙ¹_ℤ`, forgetting `S`. -/
 def mulOverLift : ProjectiveSpace 1 (ProjectiveSpace n S) ⟶ mulSource.{u} n :=
-  pullback.lift (f := terminal.from (Proj (coordGrading.{u} n)))
-    (g := terminal.from (Proj (coordGrading.{u} 1)))
+  pullback.lift (f := terminal.from (AlgebraicGeometry.Proj (coordGrading.{u} n)))
+    (g := terminal.from (AlgebraicGeometry.Proj (coordGrading.{u} 1)))
     (pullback.fst (terminal.from (ProjectiveSpace n S)) (terminal.from (ProjectiveSpaceZ.{u} 1)) ≫
       toProjectiveSpaceZ n S)
     (pullback.snd (terminal.from (ProjectiveSpace n S)) (terminal.from (ProjectiveSpaceZ.{u} 1)))
@@ -122,7 +124,7 @@ theorem isPullback_mulOverLift : IsPullback (mulOverLift n S)
 theorem isPullback_mulOver : IsPullback (mulOverLift n S) (mulOver n S) (binaryFormMul n)
     (toProjectiveSpaceZ (n + 1) S) := by
   have aux : ∀ (v : ProjectiveSpace 1 (ProjectiveSpace n S) ⟶ S)
-      (g : mulSource.{u} n ⟶ ⊤_ Scheme.{u}),
+      (g : mulSource.{u} n ⟶ ⊤_ AlgebraicGeometry.Scheme.{u}),
       v = pullback.fst (terminal.from (ProjectiveSpace n S))
         (terminal.from (ProjectiveSpaceZ.{u} 1)) ≫ (ProjectiveSpace n S ↘ S) →
       g = mulFst n ≫ terminal.from (ProjectiveSpaceZ.{u} n) →
@@ -138,8 +140,8 @@ theorem isPullback_mulOver : IsPullback (mulOverLift n S) (mulOver n S) (binaryF
 
 /-- **The multiplication of binary forms over `S` is surjective**, being the base change of the
 integral multiplication (`AlgebraicGeometry.ProjectiveSpace.surjective_binaryFormMul`). -/
-theorem surjective_mulOver : Surjective (mulOver.{u} n S) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective)
+theorem surjective_mulOver : AlgebraicGeometry.Surjective (mulOver.{u} n S) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective)
     (isPullback_mulOver n S) (surjective_binaryFormMul n)
 
 end ProjectiveSpace
@@ -150,17 +152,17 @@ open ProjectiveSpace in
 realised as `AlgebraicGeometry.projectiveLineTower S n`, onto `ℙⁿ_S`. It is the map of the last
 paragraph of the proof of [Stacks, Tag 0A4F], sending `n` linear forms to their product: the
 `(n+1)`-st step is the base change of the multiplication `ℙⁿ × ℙ¹ ⟶ ℙⁿ⁺¹` of binary forms. -/
-theorem exists_surjective_projectiveLineTower (S : Scheme.{u}) (n : ℕ) :
+theorem exists_surjective_projectiveLineTower (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     ∃ c : projectiveLineTower S n ⟶ ProjectiveSpace n S,
-      Surjective c ∧ c ≫ (ProjectiveSpace n S ↘ S) = projectiveLineTowerHom S n := by
+      AlgebraicGeometry.Surjective c ∧ c ≫ (ProjectiveSpace n S ↘ S) = projectiveLineTowerHom S n := by
   induction n with
   | zero =>
       refine ⟨(inv (ProjectiveSpace 0 S ↘ S) : S ⟶ ProjectiveSpace 0 S),
-        inferInstanceAs (Surjective (inv (ProjectiveSpace 0 S ↘ S))), ?_⟩
+        inferInstanceAs (AlgebraicGeometry.Surjective (inv (ProjectiveSpace 0 S ↘ S))), ?_⟩
       exact IsIso.inv_hom_id (ProjectiveSpace 0 S ↘ S)
   | succ n ih =>
       obtain ⟨c, hc, hcS⟩ := ih
-      have : MorphismProperty.IsStableUnderComposition @Surjective.{u} :=
+      have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Surjective.{u} :=
         MorphismProperty.IsMultiplicative.toIsStableUnderComposition
       let c₁ : ProjectiveSpace 1 (projectiveLineTower S n) ⟶
           ProjectiveSpace 1 (ProjectiveSpace n S) :=
@@ -168,11 +170,11 @@ theorem exists_surjective_projectiveLineTower (S : Scheme.{u}) (n : ℕ) :
           (terminal.from (ProjectiveSpaceZ.{u} 1)) (terminal.from (ProjectiveSpace n S))
           (terminal.from (ProjectiveSpaceZ.{u} 1)) c (𝟙 _) (𝟙 _) (terminal.hom_ext _ _)
           (by simp)
-      have hc₁ : Surjective c₁ :=
-        MorphismProperty.pullbackMap (P := @Surjective.{u}) hc
-          (inferInstanceAs (Surjective (𝟙 _))) (terminal.hom_ext _ _) (by simp)
+      have hc₁ : AlgebraicGeometry.Surjective c₁ :=
+        MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Surjective.{u}) hc
+          (inferInstanceAs (AlgebraicGeometry.Surjective (𝟙 _))) (terminal.hom_ext _ _) (by simp)
       have hm := surjective_mulOver n S
-      refine ⟨c₁ ≫ mulOver n S, inferInstanceAs (Surjective (c₁ ≫ mulOver n S)), ?_⟩
+      refine ⟨c₁ ≫ mulOver n S, inferInstanceAs (AlgebraicGeometry.Surjective (c₁ ≫ mulOver n S)), ?_⟩
       change (c₁ ≫ mulOver n S) ≫ _ =
         (ProjectiveSpace 1 (projectiveLineTower S n) ↘ projectiveLineTower S n) ≫
           projectiveLineTowerHom S n
@@ -182,3 +184,4 @@ theorem exists_surjective_projectiveLineTower (S : Scheme.{u}) (n : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

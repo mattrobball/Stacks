@@ -104,17 +104,19 @@ the sheafification comparisons, which is expensive and unnecessary there.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u v
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) [EssentiallySmall.{u} 𝒳]
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [EssentiallySmall.{u} 𝒳]
 
 /-- The mixed-universe tensor product of two sheaves of modules on an associated site of the
 fibred category whose sections already lie in the universe of the coefficient rings is the
@@ -149,11 +151,11 @@ implementation notes.  It is obtained instead from the mixed-universe statement
 `AlgebraicGeometry.FibredSite.isQuasicoherentOnSite_tensorSheafMixed`. -/
 theorem isQuasicoherentOnSite_tensorSheaf (τ : SiteKind)
     (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
     letI := hasWeakSheafify_associatedTopology B S hS p τ
     letI := wEqualsLocallyBijective_associatedTopology B S hS p τ
-    (((Stacks.SheafOfModules.Tensor.sheafTensor (structureSheaf B S hS p hp τ)).obj F).obj
-      G).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor (structureSheaf B S hS p hp τ)).obj F).obj
+      G)) :=
   have h := isQuasicoherentOnSite_tensorSheafMixed B S hS p hp τ F G
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (tensorSheafMixedIsoTensorSheaf B S hS p hp τ F G) h
@@ -168,8 +170,8 @@ associated site of the fibred category.**  The monoidal structure is
 sheafification of the objectwise tensor product by `Stacks.SheafOfModules.tensorObjIso`. -/
 theorem isQuasicoherentOnSite_tensorObj (τ : SiteKind)
     (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
-    (F ⊗ G).IsQuasicoherentOnSite :=
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (F ⊗ G)) :=
   have h := isQuasicoherentOnSite_tensorSheaf B S hS p hp τ F G
   have := hasWeakSheafify_associatedTopology B S hS p τ
   have := wEqualsLocallyBijective_associatedTopology B S hS p τ
@@ -197,7 +199,7 @@ instance containsUnit_isQuasicoherentOnSite (τ : SiteKind) :
     ObjectProperty.ContainsUnit
       (SheafOfModules.isQuasicoherentOnSite.{v, u, u, u}
         (ringStructureSheafCore B S hS p hp τ)) where
-  prop_unit := SheafOfModules.isQuasicoherentOnSite_unit _
+  prop_unit := Root.SheafOfModules.isQuasicoherentOnSite_unit _
 
 /-- **Quasi-coherent modules on an associated site of the fibred category form a monoidal
 subcategory.**  Together with `CategoryTheory.ObjectProperty.fullMonoidalSubcategory` this is
@@ -235,7 +237,7 @@ theorem quasicoherentTensorObj_obj (F G : quasicoherentModules.{u, v, u, u} B S 
 category, viewed as a module over itself, which is quasi-coherent. -/
 def quasicoherentTensorUnit : quasicoherentModules.{u, v, u, u} B S hS p hp :=
   ⟨SheafOfModules.unit (ringStructureSheafCore B S hS p hp .fppf),
-    SheafOfModules.isQuasicoherentOnSite_unit _⟩
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 /-- The tensor product of `QCoh(𝒪_𝒳)` as a bifunctor, functorial in both arguments: the curried
 monoidal product of `AlgebraicGeometry.FibredSite.monoidalCategoryQuasicoherentModules`. -/
@@ -265,3 +267,4 @@ end Monoidal
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

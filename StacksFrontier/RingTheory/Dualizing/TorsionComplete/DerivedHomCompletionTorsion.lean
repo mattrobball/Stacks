@@ -70,9 +70,10 @@ alternating Čech complex `Č(f)`: completion as `RHom_A(Č(f), -)` and local co
 * [Stacks Project, Tag 091V](https://stacks.math.columbia.edu/tag/091V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor Stacks.LocalCohomology Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard
@@ -603,3 +604,4 @@ end Completion
 end Dualizing
 
 end
+end Stacks

@@ -65,12 +65,12 @@ theorem exists_isFinite_presentation_sigma_of_isZero_of_retract_free
     [HasCoproduct fun t : T => free (R := R) (K t)] :
     ∃ q : (∐ G).Presentation, q.IsFinite := by
   classical
-  let i₁ : (∐ fun j : Subtype p => G j.val) ≅ ∐ G := sigmaSubtypeIsoOfIsZero G p hz
+  let i₁ : (∐ fun j : Subtype p => G j.val) ≅ ∐ G := CategoryTheory.Limits.sigmaSubtypeIsoOfIsZero G p hz
   let i₂ : (∐ fun t : T => G (e t).val) ≅ ∐ fun j : Subtype p => G j.val :=
     Sigma.whiskerEquiv (f := fun t : T => G (e t).val) (g := fun j : Subtype p => G j.val) e
       fun _ => Iso.refl _
   let τ : Retract (∐ G) (free (R := R) (Σ t : T, K t)) :=
-    ((Retract.ofIso (i₂.trans i₁).symm).trans (Retract.sigma ρ)).trans
+    ((Retract.ofIso (i₂.trans i₁).symm).trans (CategoryTheory.Retract.sigma ρ)).trans
       (Retract.ofIso (freeSigmaIso (O := R) K))
   exact exists_isFinite_presentation_of_retract τ.i τ.r τ.retract
 

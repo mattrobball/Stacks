@@ -27,6 +27,7 @@ that carry `LocalizedModule.equivTensorProduct` and
 `TensorProduct.AlgebraTensorModule.rid`, both of which every host already has.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Localizing a ring at a submonoid, as a module over itself, gives the localized ring. -/
@@ -43,3 +44,4 @@ public noncomputable def localizedRingEquiv {R : Type*} [CommRing R]
   localizedModuleSelfEquivLocalization p.primeCompl
 
 end
+end Stacks

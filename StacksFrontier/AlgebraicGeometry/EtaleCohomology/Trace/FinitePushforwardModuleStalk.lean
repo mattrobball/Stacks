@@ -28,13 +28,15 @@ morphism `a : y ⟶ y'` carries the component at a lift `x'` of `y'` to the comp
 * `AlgebraicGeometry.finitePushforwardModuleStalkComponent_germ`: the component on germs.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) (y : GeometricPoint Y.obj)
 
@@ -134,7 +136,7 @@ public abbrev underlyingTypeSheaf :
 
 /-- The underlying set of the stalk of a presheaf of modules is the stalk of the underlying
 presheaf of sets. -/
-public def etaleStalkForgetIso {S : Scheme.{u}} (hS : B.Contains S) (s : GeometricPoint S)
+public def etaleStalkForgetIso {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (s : GeometricPoint S)
     (P : (SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ) :
     (forget (ModuleCat.{u + 1} Λ)).obj (etaleStalk (A := ModuleCat.{u + 1} Λ) B S hS s P) ≅
       etaleStalk B S hS s (P ⋙ forget (ModuleCat.{u + 1} Λ)) :=
@@ -143,7 +145,7 @@ public def etaleStalkForgetIso {S : Scheme.{u}} (hS : B.Contains S) (s : Geometr
     (forget (ModuleCat.{u + 1} Λ))).app P).symm
 
 /-- The comparison of stalks on germs. -/
-public theorem etaleStalkForgetIso_germ {S : Scheme.{u}} (hS : B.Contains S)
+public theorem etaleStalkForgetIso_germ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (s : GeometricPoint S) (P : (SmallEtale B S hS)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ)
     (U : (geometricPointFiber B S hS s).Elements) (t : P.obj (op U.obj)) :
     (etaleStalkForgetIso B Λ hS s P).hom
@@ -187,7 +189,7 @@ public theorem finitePushforwardStalkToProduct_etaleStalkForgetIso
 /-- **Stacks Project, Tag 03QP, part (1), for sheaves of modules.** For a finite morphism the
 components at the lifts identify the stalk of `f_* G` at `y` with the product of the stalks of
 `G` at the lifts of `y`. -/
-public theorem finitePushforwardModuleStalkComponent_bijective [IsFinite (B.inclusion.map f)] :
+public theorem finitePushforwardModuleStalkComponent_bijective [AlgebraicGeometry.IsFinite (B.inclusion.map f)] :
     Function.Bijective fun z : etaleStalk (A := ModuleCat.{u + 1} Λ) B Y.obj Y.property y
         (moduleDirectImage B f Λ G).obj =>
       fun x => (finitePushforwardModuleStalkComponent B f y Λ G x).hom z := by
@@ -288,3 +290,4 @@ end PointMap
 end AlgebraicGeometry
 
 end
+end Stacks

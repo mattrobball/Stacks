@@ -33,15 +33,17 @@ itself rather than for a slice of it.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 include hF in
@@ -51,7 +53,7 @@ theorem isLocallySurjective_of_surjective_app_of_isAffineChart
     {M N : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F
         hF).O)}
     (φ : M ⟶ N)
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Surjective (φ.val.app (op Z)).hom) :
     PresheafOfModules.IsLocallySurjective (smallEtaleRingedSite B S hS F hF).J φ.val := by
   constructor
@@ -75,7 +77,7 @@ theorem isLocallyInjective_of_injective_app_of_isAffineChart
     {M N : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F
         hF).O)}
     (φ : M ⟶ N)
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Injective (φ.val.app (op Z)).hom) :
     PresheafOfModules.IsLocallyInjective (smallEtaleRingedSite B S hS F hF).J φ.val := by
   constructor
@@ -105,7 +107,7 @@ theorem isIso_of_bijective_app_of_isAffineChart
     {M N : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F
         hF).O)}
     (φ : M ⟶ N)
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Bijective (φ.val.app (op Z)).hom) :
     IsIso φ :=
   have := isLocallyInjective_of_injective_app_of_isAffineChart B S hS F hF φ
@@ -122,7 +124,7 @@ theorem bijective_app_of_bijective_app_of_isAffineChart
     {M N : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F
         hF).O)}
     (φ : M ⟶ N)
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Bijective (φ.val.app (op Z)).hom)
     (Z : SmallEtale B S hS F) :
     Function.Bijective (φ.val.app (op Z)).hom := by
@@ -141,7 +143,7 @@ include hF in
 /-- **Surjectivity on sections over affine charts is local surjectivity**, for a morphism of
 presheaves of abelian groups on the small étale site. -/
 theorem isLocallySurjective_presheaf_of_surjective_app_of_isAffineChart
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Surjective (α.app (op Z))) :
     Presheaf.IsLocallySurjective (topology B S hS F) α := by
   constructor
@@ -157,7 +159,7 @@ include hF in
 /-- **Injectivity on sections over affine charts is local injectivity**, for a morphism of
 presheaves of abelian groups on the small étale site. -/
 theorem isLocallyInjective_presheaf_of_injective_app_of_isAffineChart
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Injective (α.app (op Z))) :
     Presheaf.IsLocallyInjective (topology B S hS F) α := by
   constructor
@@ -178,7 +180,7 @@ the sections over the affine charts becomes an isomorphism after sheafification.
 theorem isIso_presheafToSheaf_map_of_bijective_app_of_isAffineChart
     [HasSheafify (topology B S hS F) AddCommGrpCat.{m}]
     [(topology B S hS F).WEqualsLocallyBijective AddCommGrpCat.{m}]
-    (h : ∀ Z : SmallEtale B S hS F, IsAffine (chartScheme Z) →
+    (h : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsAffine (chartScheme Z) →
       Function.Bijective (α.app (op Z))) :
     IsIso ((presheafToSheaf (topology B S hS F) AddCommGrpCat.{m}).map α) := by
   have := isLocallyInjective_presheaf_of_injective_app_of_isAffineChart B S hS F hF α
@@ -193,3 +195,4 @@ end Presheaf
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

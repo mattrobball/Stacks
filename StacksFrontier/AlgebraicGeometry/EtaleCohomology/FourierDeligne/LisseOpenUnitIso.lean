@@ -41,7 +41,7 @@ attribute [local instance] hasSheafify_over_etaleModules_locallyConstantSections
 sheaf `F` of `Λ`-modules on an integral normal scheme `X` and every open immersion `h : V ⟶ X`
 with `V` nonempty. -/
 def LisseOpenUnitIsoInput : Prop :=
-  ∀ {X V : Scheme.{u}} [IsIntegral X] [IsNormal X] (h : V ⟶ X) [IsOpenImmersion h] [Nonempty V]
+  ∀ {X V : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (h : V ⟶ X) [IsOpenImmersion h] [Nonempty V]
     (Λ : Type) [Ring Λ] (Q : ModuleCat.{u + 1} Λ → Prop) (F : EtaleModules.{u, 0} Λ X),
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q F →
     IsIso ((etaleModuleInverseImageAdj.{u, 0} Λ h).unit.app F)

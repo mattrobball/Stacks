@@ -49,11 +49,11 @@ theorem isNode_attachingPoint
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     IsNode k X (C.subschemeι hC.attachingPoint) := by
   have hXeq : TopologicalSpace.Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
-  have : IsIntegral C.subscheme := hC.isIntegral
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hYeq : TopologicalSpace.Equidimensional C.subscheme :=
     TopologicalSpace.Equidimensional.of_preirreducibleSpace C.subscheme
   have hYdim : topologicalKrullDim C.subscheme = 1 := by
@@ -66,7 +66,7 @@ theorem isNode_attachingPoint
       (C.support : Set X) hC.support_mem_irreducibleComponents
     exact hCW.symm.trans hCdim
   have hnode_all := isNode_of_mem_intersection_complementaryCurve hXeq hdim hnodal C hYeq hYdim
-  have heq : intersectionWithComplementaryCurveIdeal C =
+  have heq : AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C =
       Scheme.IdealSheafData.vanishingIdeal
         ⟨{C.subschemeι hC.attachingPoint}, hC.attachingPoint_isClosed⟩ :=
     hC.intersectionWithComplementaryCurveIdeal_eq
@@ -75,16 +75,16 @@ theorem isNode_attachingPoint
         TopologicalSpace.Closeds X)).support :=
     rfl
   have hx₀mem' : C.subschemeι hC.attachingPoint ∈
-      (intersectionWithComplementaryCurveIdeal C).support := by
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support := by
     rw [heq]; exact hx₀mem
   have hx₀mem'' : C.subschemeι hC.attachingPoint ∈
-      (↑(intersectionWithComplementaryCurveIdeal C).support : Set X) := hx₀mem'
-  obtain ⟨y₀, hy₀⟩ : ∃ y₀ : (intersectionWithComplementaryCurveIdeal C).subscheme,
-      (intersectionWithComplementaryCurveIdeal C).subschemeι.base y₀ =
+      (↑(AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).support : Set X) := hx₀mem'
+  obtain ⟨y₀, hy₀⟩ : ∃ y₀ : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subscheme,
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base y₀ =
         C.subschemeι hC.attachingPoint := by
     rwa [← Scheme.IdealSheafData.range_subschemeι] at hx₀mem''
   have hnode : IsNode k X
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι.base y₀) := hnode_all y₀
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base y₀) := hnode_all y₀
   rwa [hy₀] at hnode
 
 /-- **Stacks 0E3H.** At the attaching point of a rational tail, the extension of the residue
@@ -97,7 +97,7 @@ theorem isFiniteSeparable_residueField_attachingPoint
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     let x := C.subschemeι hC.attachingPoint
     let kToStalk : k →+* X.presheaf.stalk x :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫

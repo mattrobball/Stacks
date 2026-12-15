@@ -110,10 +110,11 @@ the same declaration.
 * [The Stacks Project, Lemma 36.61.5 (09VE)](https://stacks.math.columbia.edu/tag/09VE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -121,7 +122,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The local condition of Stacks 09UI at a single compatible pair of affine opens
 `U ⊆ f ⁻¹ᵁ V`: the restriction of `E` to `U` becomes `m`-pseudo-coherent after derived
@@ -131,14 +132,14 @@ factors.
 This is the first of the equivalent conditions of Stacks 09VC for the pair `(U ⟶ V, E|_U)`, and
 it is the condition that `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom` asks for at each
 member of its covers; condition (2) of Stacks 09UJ asks for it at *every* such pair. -/
-public abbrev Scheme.Hom.IsPseudoCoherentFromOnAffinePair [LocallyOfFiniteType f]
+public abbrev Scheme.Hom.IsPseudoCoherentFromOnAffinePair [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ) (U : X.affineOpens) (V : S.affineOpens)
     (hUV : U.val ≤ f ⁻¹ᵁ V.val) : Prop :=
-  ∃ (n : ℕ) (i : U.val.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
-    IsClosedImmersion i ∧
-      i ≫ (AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = f.resLE V.val U.val hUV ∧
+  ∃ (n : ℕ) (i : U.val.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) V.val.toScheme),
+    AlgebraicGeometry.IsClosedImmersion i ∧
+      i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n)) V.val.toScheme).hom = f.resLE V.val U.val hUV ∧
       Scheme.Modules.IsPseudoCoherentFromAfterPushforward i
-        ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E) m
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.obj E) m
 
 /-- **Stacks 09UJ, the implication (2) ⟹ (1).** If the local condition of Stacks 09UI holds at
 every compatible pair of affine opens `U ⊆ f ⁻¹ᵁ V`, then `E` is relatively `m`-pseudo-coherent
@@ -148,12 +149,12 @@ them the cover of its inverse image by all the affine opens of `X` contained in 
 This is the direction of Stacks 09UJ that needs none of its content, exactly as for the
 corresponding implications of `AlgebraicGeometry.pseudoCoherent_tfae` and of
 `AlgebraicGeometry.exists_affineCover_derivedSectionsPseudoCoherentOn`. -/
-public theorem Scheme.Hom.isPseudoCoherentFrom_of_forall_affinePair [LocallyOfFiniteType f]
+public theorem Scheme.Hom.isPseudoCoherentFrom_of_forall_affinePair [AlgebraicGeometry.LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules) (m : ℤ)
     (h : ∀ (U : X.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val),
-      f.IsPseudoCoherentFromOnAffinePair E m U V hUV) :
+      (IsPseudoCoherentFromOnAffinePair f E m U V hUV)) :
     Scheme.Hom.IsPseudoCoherentFrom f E m :=
-  ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V ↦
+  ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V ↦
     ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.Opens)}, fun U ↦ U.val,
       iSup_affineOpens_subtype_eq _, fun U ↦ ⟨U.property, h U.val V U.property⟩⟩⟩
 
@@ -176,11 +177,11 @@ tag. The final assertion of the source — that relative `m`-pseudo-coherence re
 compatible open subschemes — is not stated here, since the source derives it from this
 equivalence; it is
 `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFrom.resLE` in the same file. -/
-public abbrev AffinePairComparison [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
+public abbrev AffinePairComparison [AlgebraicGeometry.LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
     (m : ℤ) : Prop :=
   Scheme.Hom.IsPseudoCoherentFrom f E m ↔
     ∀ (U : X.affineOpens) (V : S.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val),
-      f.IsPseudoCoherentFromOnAffinePair E m U V hUV
+      (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair f E m U V hUV)
 
 /-- **The per-pair content of Stacks 09VF at the structure sheaf.** At one compatible pair of
 affine opens `U ⊆ f ⁻¹ᵁ V`, the local condition of Stacks 09UI for `𝒪_X` is equivalent to
@@ -196,12 +197,12 @@ are proved, together with the identification of `RΓ(U, E)` for affine `U` with 
 no hypotheses, as `AlgebraicGeometry.affinePairStructureSheafComparison` in
 `StacksFrontier/AlgebraicGeometry/PseudoCoherent/AffinePairStructureSheaf.lean`. -/
 public abbrev AffinePairStructureSheafComparison : Prop :=
-  ∀ (hft : LocallyOfFiniteType f) (m : ℤ) (U : X.Opens) (hU : IsAffineOpen U)
-      (V : S.Opens) (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+  ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+      (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
     letI := hft
-    f.IsPseudoCoherentFromOnAffinePair
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherentFromOnAffinePair f
         ((DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf))
-        m ⟨U, hU⟩ ⟨V, hV⟩ e ↔
+        m ⟨U, hU⟩ ⟨V, hV⟩ e) ↔
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
       PseudoCoherence.IsModuleRelativelyPseudoCoherentFrom (R := Γ(S, V)) (A := Γ(X, U))
@@ -223,7 +224,7 @@ content is separated: the first is purely about covers of a scheme and is the su
 `StacksFrontier/AlgebraicGeometry/PseudoCoherent/BasicOpenLocal.lean`, while the second is local on
 both schemes and is where Stacks 08E7 and Stacks 06Z0 enter. -/
 public theorem relativeStructureSheafComparison_of_affinePair
-    (hUJ : ∀ (hft : LocallyOfFiniteType f) (m : ℤ),
+    (hUJ : ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ),
       letI := hft
       AffinePairComparison f ((DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.unit X.ringCatSheaf)) m)
@@ -239,3 +240,4 @@ public theorem relativeStructureSheafComparison_of_affinePair
 end AlgebraicGeometry
 
 end
+end Stacks

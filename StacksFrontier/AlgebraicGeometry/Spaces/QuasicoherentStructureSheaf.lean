@@ -82,11 +82,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The structure sheaf of a ringed site has a global presentation.**  Both coproducts are
 indexed by a one-element type with the identity as their single inclusion, and the presenting
 map is zero, whose cokernel is the identity. -/
-theorem hasGlobalPresentation_unit (R : Sheaf J RingCat.{r}) :
-    (unit R).HasGlobalPresentation.{u, v, r, r} := by
+theorem _root_.Stacks.SheafOfModules.hasGlobalPresentation_unit (R : Sheaf J RingCat.{r}) :
+    (Stacks.SheafOfModules.HasGlobalPresentation.{u, v, r, r} (unit R)) := by
   refine ⟨PUnit.{max u v r + 1}, PUnit.{max u v r + 1},
-    uliftForPresentation.{u, v, r, r, max u v r} (unit R),
-    uliftForPresentation.{u, v, r, r, max u v r} (unit R),
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} (unit R),
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r} (unit R),
     fun _ => 𝟙 _, fun _ => 𝟙 _, ⟨?_⟩, ⟨?_⟩, 0, 𝟙 _, by rw [zero_comp], ⟨?_⟩⟩
   iterate 2
     exact Cofan.IsColimit.mk _ (fun s => s.inj PUnit.unit)
@@ -100,11 +100,11 @@ site is quasi-coherent: it already has a global presentation, so the covering wi
 quasi-coherence may be taken to be the identity, and the restriction of the structure sheaf to a
 slice site is the structure sheaf of that slice. -/
 @[ega "0 5.1.3" "more general"]
-instance isQuasicoherentOnSite_unit (R : Sheaf J RingCat.{r}) :
-    (unit R).IsQuasicoherentOnSite.{u, v, r, r} where
+instance _root_.Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit (R : Sheaf J RingCat.{r}) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite.{u, v, r, r} (unit R)) where
   locally_hasGlobalPresentation U := by
     refine ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U, ?_,
-      fun _ => hasGlobalPresentation_unit (R.over U)⟩
+      fun _ => Stacks.SheafOfModules.hasGlobalPresentation_unit (R.over U)⟩
     have htop : Sieve.ofArrows (fun _ : ULift.{max u v} PUnit => U) (fun _ => 𝟙 U) = ⊤ := by
       refine le_antisymm le_top fun Z g _ => ?_
       rw [Sieve.mem_ofArrows_iff]
@@ -120,30 +120,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Acting by a section of the structure sheaf on the section `1` gives that section back: the
 module structure of the structure sheaf on itself is its ring multiplication. -/
-private theorem unit_smul_one (R : Sheaf J RingCat.{r}) (X : Cᵒᵖ) (a : R.obj.obj X) :
+private theorem _root_.Stacks.PresheafOfModules.unit_smul_one (R : Sheaf J RingCat.{r}) (X : Cᵒᵖ) (a : R.obj.obj X) :
     a • ((1 : R.obj.obj X) : (SheafOfModules.unit R).val.obj X)
       = (a : (SheafOfModules.unit R).val.obj X) := mul_one a
 
 /-- **Stacks Project, Tag 03DL(5) for the structure sheaf.**  The structure sheaf of a ringed
 site is of finite type: every object of the site carries the single generating section `1`, and
 the site covers its final object. -/
-theorem isFiniteType_unit (R : Sheaf J RingCat.{r}) :
-    IsFiniteType J (SheafOfModules.unit R).val := by
-  refine ⟨C, id, J.coversTop_self, fun U => ⟨1, fun _ => (1 : R.obj.obj (op U)), ?_⟩⟩
+theorem _root_.Stacks.PresheafOfModules.isFiniteType_unit (R : Sheaf J RingCat.{r}) :
+    Stacks.PresheafOfModules.IsFiniteType J (SheafOfModules.unit R).val := by
+  refine ⟨C, id, (Stacks.CategoryTheory.GrothendieckTopology.coversTop_self J), fun U => ⟨1, fun _ => (1 : R.obj.obj (op U)), ?_⟩⟩
   intro V f t
   refine ⟨⊤, J.top_mem V, fun W g _ => ⟨fun _ => R.obj.map g.op t, ?_⟩⟩
   rw [Fin.sum_univ_one,
     show ((SheafOfModules.unit R).val.restrictₛₗ (g ≫ f).op) (1 : R.obj.obj (op U))
       = ((1 : R.obj.obj (op W)) : (SheafOfModules.unit R).val.obj (op W)) from
       unit_map_one R.obj (g ≫ f).op]
-  exact unit_smul_one R (op W) (R.obj.map g.op t)
+  exact Stacks.PresheafOfModules.unit_smul_one R (op W) (R.obj.map g.op t)
 
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **The structure-sheaf assertion of Stacks 07UB, reduced to its relations clause.**  The
 structure sheaf of an algebraic space is coherent as soon as the relations among every finite
@@ -155,23 +155,23 @@ Quasi-coherence and finite type, the other two clauses of
 `SheafOfModules.isQuasicoherentOnSite_unit` and `PresheafOfModules.isFiniteType_unit` and are not
 hypotheses.  The hypothesis carried here is the one that needs the locally Noetherian assumption
 on the space, and so this statement is weaker than Stacks 07UB and does not carry its tag. -/
-theorem isCoherent_structureSheaf_of_relations
-    (h : ∀ (U : (smallEtaleRingedSite B S hS F hF).C) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf_of_relations
+    (h : ∀ (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (n : ℕ)
       (s : Fin n → (SheafOfModules.unit
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O))).val.obj (op U)),
-      PresheafOfModules.IsFiniteType ((smallEtaleRingedSite B S hS F hF).J.over U)
-        (PresheafOfModules.relations (SheafOfModules.unit
-          ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).val s)) :
-    IsCoherent B S hS F hF
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).val.obj (op U)),
+      Stacks.PresheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over U)
+        (Stacks.PresheafOfModules.relations (SheafOfModules.unit
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).val s)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O))) :=
-  { __ := SheafOfModules.isQuasicoherentOnSite_unit _
-    __ := ({ isFiniteType := PresheafOfModules.isFiniteType_unit _
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))) :=
+  { __ := Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit _
+    __ := ({ isFiniteType := Stacks.PresheafOfModules.isFiniteType_unit _
              kernel_isFiniteType := h } :
-      SheafOfModules.IsCoherentOnSite
+      Stacks.SheafOfModules.IsCoherentOnSite
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS F hF).O)))) }
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)))) }
 
 end AlgebraicGeometry.Space
 

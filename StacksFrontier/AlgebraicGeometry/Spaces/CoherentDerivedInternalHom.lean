@@ -141,15 +141,17 @@ here, which holds of the internal Hom complex of any pair of complexes with the 
 * [Stacks Project, Tag 0A94](https://stacks.math.columbia.edu/tag/0A94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.RingedSite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Sheafification of presheaves of abelian groups with sections in `max (u + 1) m` exists on the
@@ -232,7 +234,7 @@ charts — and exactness of restriction to a slice, which makes it commute with 
 public theorem isCoherentOnSite_homology_of_forall_affine_restrict
     (M : CochainComplex (Modules.{u, max (u + 1) m} B S hS F hF) ℤ) (n : ℤ)
     (h : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
       SheafOfModules.IsCoherentOnSite
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf
           ((smallEtaleRingedSite B S hS F hF).over U).O))
@@ -344,3 +346,4 @@ public theorem isBoundedBelow_derivedSheafHomOnSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

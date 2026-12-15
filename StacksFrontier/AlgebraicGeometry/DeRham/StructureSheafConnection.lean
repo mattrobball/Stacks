@@ -119,11 +119,12 @@ is the only one the statements mention, and the equality of the two readings is 
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
@@ -131,35 +132,38 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The local section `1` of the structure sheaf of `Y` over `U`, produced at the type
 `(SheafOfModules.unit Y.ringCatSheaf).val.obj U` of local sections of the structure sheaf read as
 a sheaf of `𝒪_Y`-modules.  It is `1` of `Y.presheaf.obj U`; the point of the definition is that
 `(1 : _)` elaborated at the module spelling finds no `One` instance, because the coercion from
 `SheafOfModules.unit` to its sections is not reducible. -/
-def structureUnitSection (Y : Scheme.{u}) (U : (Y.Opens)ᵒᵖ) :
+def structureUnitSection (Y : AlgebraicGeometry.Scheme.{u}) (U : (Y.Opens)ᵒᵖ) :
     (_root_.SheafOfModules.unit Y.ringCatSheaf).val.obj U :=
   (1 : Y.presheaf.obj U)
 
 /-- A local section of the structure sheaf of `Y`, read back as a local function, i.e. produced
 at the type `Y.ringCatSheaf.obj.obj U` that the Leibniz rule of
 `AlgebraicGeometry.Scheme.Hom.ModuleConnection` quantifies over.  It is the identity map. -/
-def structureSectionScalar (Y : Scheme.{u}) (U : (Y.Opens)ᵒᵖ)
+def structureSectionScalar (Y : AlgebraicGeometry.Scheme.{u}) (U : (Y.Opens)ᵒᵖ)
     (s : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.obj U) : Y.ringCatSheaf.obj.obj U :=
   s
 
 /-- A local function coming from a local section of the structure sheaf acts on the unit section
 by giving that section back: `s · 1 = s`. -/
-theorem structureSectionScalar_smul_structureUnitSection (Y : Scheme.{u}) (U : (Y.Opens)ᵒᵖ)
+theorem structureSectionScalar_smul_structureUnitSection (Y : AlgebraicGeometry.Scheme.{u}) (U : (Y.Opens)ᵒᵖ)
     (s : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.obj U) :
-    Y.structureSectionScalar U s • Y.structureUnitSection U = s :=
+    (AlgebraicGeometry.Scheme.structureSectionScalar Y U s) • (AlgebraicGeometry.Scheme.structureUnitSection Y) U = s :=
   mul_one (M := Y.presheaf.obj U) s
 
 end Scheme
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-! ### Pure tensors of local sections in a sheafified tensor product
 
@@ -172,7 +176,7 @@ type. -/
 
 section RingedSpace
 
-variable (X : RingedSpace.{u, u}) (A B : _root_.SheafOfModules.{u} (structureSheafRing X))
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) (A B : _root_.SheafOfModules.{u} (structureSheafRing X))
   (U : (_root_.TopologicalSpace.Opens X.carrier)ᵒᵖ)
 
 /-- The canonical map into a sheafified tensor product, on a pure tensor, is the value there of
@@ -214,7 +218,7 @@ theorem toTensorSheafSection_smul_tmul (r : X.presheaf.obj U) (a : A.val.obj U)
 
 end RingedSpace
 
-variable {Y S : Scheme.{u}} (f : Y ⟶ S)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
 
 /-! ### Pure tensors of local sections in `ℱ ⊗_{𝒪_Y} Ω_{Y/S}` -/
 
@@ -263,7 +267,7 @@ def structureConnectionSection (U : (Y.Opens)ᵒᵖ) :
       (moduleConnectionTarget f (_root_.SheafOfModules.unit Y.ringCatSheaf)).val.obj U :=
   AddMonoidHom.mk'
     (fun b => connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U
-      (Y.structureUnitSection U) ((universalRelativeDerivation f).d (X := U) b))
+      ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) ((universalRelativeDerivation f).d (X := U) b))
     (fun b b' => by
       rw [show (universalRelativeDerivation f).d (X := U) (b + b') =
             (universalRelativeDerivation f).d (X := U) b +
@@ -276,7 +280,7 @@ theorem structureConnectionSection_apply (U : (Y.Opens)ᵒᵖ)
     (b : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.obj U) :
     structureConnectionSection f U b =
       connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U
-        (Y.structureUnitSection U) ((universalRelativeDerivation f).d (X := U) b) :=
+        ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) ((universalRelativeDerivation f).d (X := U) b) :=
   rfl
 
 /-- The canonical connection on the structure sheaf commutes with restriction to a smaller
@@ -288,14 +292,14 @@ theorem structureConnectionSection_restrict {U V : (Y.Opens)ᵒᵖ} (k : U ⟶ V
         (structureConnectionSection f U s) =
       structureConnectionSection f V
         ((_root_.SheafOfModules.unit Y.ringCatSheaf).val.map k s) := by
-  have hone : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.map k (Y.structureUnitSection U) =
-      Y.structureUnitSection V :=
+  have hone : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.map k ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) =
+      (AlgebraicGeometry.Scheme.structureUnitSection Y V) :=
     PresheafOfModules.unit_map_one Y.ringCatSheaf.obj k
   have hd : (relativeDifferentials f).val.map k ((universalRelativeDerivation f).d (X := U) s) =
       (universalRelativeDerivation f).d (X := V)
         ((_root_.SheafOfModules.unit Y.ringCatSheaf).val.map k s) :=
     ((universalRelativeDerivation f).d_map k s).symm
-  exact (connectionTmul_restrict f _ k (Y.structureUnitSection U)
+  exact (connectionTmul_restrict f _ k ((AlgebraicGeometry.Scheme.structureUnitSection Y U))
         ((universalRelativeDerivation f).d (X := U) s)).trans
     (congrArg₂ (connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) V) hone hd)
 
@@ -311,26 +315,26 @@ theorem structureConnectionSection_leibniz (U : (Y.Opens)ᵒᵖ) (b : Y.ringCatS
           ((universalRelativeDerivation f).d (X := U) b) := by
   have hmul : (universalRelativeDerivation f).d (X := U) (b • s) =
       b • (universalRelativeDerivation f).d (X := U) s +
-        Y.structureSectionScalar U s • (universalRelativeDerivation f).d (X := U) b :=
+        (AlgebraicGeometry.Scheme.structureSectionScalar Y U s) • (universalRelativeDerivation f).d (X := U) b :=
     (universalRelativeDerivation f).d_mul b s
-  have key : Y.structureSectionScalar U s •
+  have key : (AlgebraicGeometry.Scheme.structureSectionScalar Y U s) •
         connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U
-          (Y.structureUnitSection U) ((universalRelativeDerivation f).d (X := U) b) =
+          ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) ((universalRelativeDerivation f).d (X := U) b) =
       connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U s
         ((universalRelativeDerivation f).d (X := U) b) :=
-    (connectionTmul_smul_left f _ U (Y.structureSectionScalar U s) (Y.structureUnitSection U)
+    (connectionTmul_smul_left f _ U ((AlgebraicGeometry.Scheme.structureSectionScalar Y U s)) ((AlgebraicGeometry.Scheme.structureUnitSection Y U))
         ((universalRelativeDerivation f).d (X := U) b)).symm.trans
       (congrArg (fun x => connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U x
           ((universalRelativeDerivation f).d (X := U) b))
-        (Y.structureSectionScalar_smul_structureUnitSection U s))
+        ((AlgebraicGeometry.Scheme.structureSectionScalar_smul_structureUnitSection Y U s)))
   exact (congrArg (connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U
-          (Y.structureUnitSection U)) hmul).trans
-    ((connectionTmul_add_right f _ U (Y.structureUnitSection U) _ _).trans
+          ((AlgebraicGeometry.Scheme.structureUnitSection Y U))) hmul).trans
+    ((connectionTmul_add_right f _ U ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) _ _).trans
       (congrArg₂ (· + ·)
-        (connectionTmul_smul_right f _ U b (Y.structureUnitSection U)
+        (connectionTmul_smul_right f _ U b ((AlgebraicGeometry.Scheme.structureUnitSection Y U))
           ((universalRelativeDerivation f).d (X := U) s))
-        ((connectionTmul_smul_right f _ U (Y.structureSectionScalar U s)
-          (Y.structureUnitSection U)
+        ((connectionTmul_smul_right f _ U ((AlgebraicGeometry.Scheme.structureSectionScalar Y U s))
+          ((AlgebraicGeometry.Scheme.structureUnitSection Y U))
           ((universalRelativeDerivation f).d (X := U) b)).trans key)))
 
 /-- **The canonical connection on the structure sheaf of `Y` relative to `f : Y ⟶ S`**, the
@@ -348,7 +352,7 @@ def structureModuleConnection :
     (b : (_root_.SheafOfModules.unit Y.ringCatSheaf).val.obj U) :
     (structureModuleConnection f).d U b =
       connectionTmul f (_root_.SheafOfModules.unit Y.ringCatSheaf) U
-        (Y.structureUnitSection U) ((universalRelativeDerivation f).d (X := U) b) :=
+        ((AlgebraicGeometry.Scheme.structureUnitSection Y U)) ((universalRelativeDerivation f).d (X := U) b) :=
   rfl
 
 /-- **A connection on a sheaf of modules over a scheme exists**: the structure sheaf of `Y`
@@ -402,3 +406,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

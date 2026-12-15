@@ -18,14 +18,14 @@ module registers those declarations with the tag.
 
 add_to_stacks 099S "the displayed formula ε⁻¹ℱ(Y) = colim ε⁻¹ℱ(Y_i); `Y = lim Y_i` is the limit of \
   the underlying schemes, as in the source"
-  AlgebraicGeometry.Scheme.proetaleInverseImageIsColimit
+  Stacks.AlgebraicGeometry.Scheme.proetaleInverseImageIsColimit
 
 add_to_stacks 099S "the final statement ε⁻¹ℱ(Y) = colim ℱ(Y_i) for stages Y_i in X_étale, the maps \
   being the unit ℱ ⟶ ε_*ε⁻¹ℱ followed by restriction"
-  AlgebraicGeometry.Scheme.proetaleInverseImageIsColimitOfEtale
+  Stacks.AlgebraicGeometry.Scheme.proetaleInverseImageIsColimitOfEtale
 
 add_to_stacks 099S "the displayed formula for abelian sheaves, for an arbitrary left adjoint ε⁻¹ \
   of ε_*; `Y = lim Y_i` is the limit of the underlying schemes"
-  AlgebraicGeometry.Scheme.proetaleInverseImageIsColimitAddCommGrp
+  Stacks.AlgebraicGeometry.Scheme.proetaleInverseImageIsColimitAddCommGrp
 
 end

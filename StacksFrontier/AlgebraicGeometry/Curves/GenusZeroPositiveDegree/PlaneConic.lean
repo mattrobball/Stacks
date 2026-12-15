@@ -86,7 +86,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- On an irreducible sober space of dimension at most one every point other than the generic
 point is closed. -/
 @[ega "II 7.4.3" "partial"]
-theorem isClosed_singleton_of_ne_genericPoint {T : Type*} [TopologicalSpace T] [T0Space T]
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isClosed_singleton_of_ne_genericPoint {T : Type*} [TopologicalSpace T] [T0Space T]
     [QuasiSober T] [IrreducibleSpace T] (hdim : topologicalKrullDim T ≤ 1) {x : T}
     (hx : x ≠ genericPoint T) : IsClosed ({x} : Set T) := by
   refine Stacks.Topology.Dimension.isClosed_singleton_of_mem_of_ne_univ hdim
@@ -95,20 +95,20 @@ theorem isClosed_singleton_of_ne_genericPoint {T : Type*} [TopologicalSpace T] [
   exact (isGenericPoint_def.mpr h).eq (genericPoint_spec T)
 
 /-- A restriction map of `𝒪_X` between equal opens is bijective. -/
-theorem bijective_presheaf_map_of_eq {Y : Scheme.{u}} {V W : Y.Opens} (h : V = W)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.bijective_presheaf_map_of_eq {Y : Scheme.{u}} {V W : Y.Opens} (h : V = W)
     (i : op W ⟶ op V) : Function.Bijective (Y.presheaf.map i) := by
   subst h
   rw [Subsingleton.elim i (𝟙 _), CategoryTheory.Functor.map_id]
   exact Function.bijective_id
 
 /-- Surjectivity of `appLE` only depends on the two opens, not on how they are written. -/
-theorem surjective_appLE_congr {A B : Scheme.{u}} (g : A ⟶ B) {U U' : B.Opens} {V V' : A.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.surjective_appLE_congr {A B : Scheme.{u}} (g : A ⟶ B) {U U' : B.Opens} {V V' : A.Opens}
     (hU : U = U') (hV : V = V') (e : V ≤ g ⁻¹ᵁ U) (e' : V' ≤ g ⁻¹ᵁ U')
     (h : Function.Surjective (g.appLE U V e)) : Function.Surjective (g.appLE U' V' e') := by
   subst hU hV; exact h
 
 /-- A homogeneous polynomial of degree one is the linear form on its coefficients. -/
-theorem eq_sum_monomial_of_isHomogeneous_one {σ R : Type*} [CommSemiring R] [Fintype σ]
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.eq_sum_monomial_of_isHomogeneous_one {σ R : Type*} [CommSemiring R] [Fintype σ]
     {F : MvPolynomial σ R} (hF : F.IsHomogeneous 1) :
     F = ∑ m, MvPolynomial.monomial (Finsupp.single m 1) (F.coeff (Finsupp.single m 1)) := by
   classical
@@ -130,13 +130,13 @@ theorem eq_sum_monomial_of_isHomogeneous_one {σ R : Type*} [CommSemiring R] [Fi
 
 /-- An integral locally Noetherian scheme has no embedded points: its associated points are
 weakly associated, hence generic points by [Stacks, Tag 0EME]. -/
-theorem hasNoEmbeddedPoints_of_isIntegral (Y : Scheme.{u}) [IsIntegral Y]
-    [IsLocallyNoetherian Y] : HasNoEmbeddedPoints Y := by
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.hasNoEmbeddedPoints_of_isIntegral (Y : Scheme.{u}) [IsIntegral Y]
+    [IsLocallyNoetherian Y] : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints Y := by
   intro x hx
-  obtain ⟨hass, hng⟩ := (isEmbeddedPoint_iff_not_genericPoint Y x).mp hx
-  have hw := associatedPoints_subset_weaklyAssociatedPoints _ hass
+  obtain ⟨hass, hng⟩ := (Stacks.AlgebraicGeometry.isEmbeddedPoint_iff_not_genericPoint Y x).mp hx
+  have hw := Stacks.AlgebraicGeometry.associatedPoints_subset_weaklyAssociatedPoints _ hass
   have hw' : x ∈ Stacks.Divisors.schemeWeaklyAssociatedPoints Y := hw
-  rw [weaklyAssociatedPointsOfScheme_eq_genericPoints] at hw'
+  rw [Stacks.AlgebraicGeometry.weaklyAssociatedPointsOfScheme_eq_genericPoints] at hw'
   exact hng ⟨closure {x}, hw', isGenericPoint_closure⟩
 
 
@@ -149,7 +149,7 @@ variable {k : Type u} [Field k] {n : ℕ} {X : Scheme.{u}} {L : X.Modules}
   (f : X ⟶ Spec (CommRingCat.of k))
 
 /-- A family of sections two of whose charts cover `X` generates every stalk. -/
-theorem generatesStalks_of_sup {i₀ i₁ : Fin (n + 1)} (hcov : nvCover s i₀ ⊔ nvCover s i₁ = ⊤) :
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.generatesStalks_of_sup {i₀ i₁ : Fin (n + 1)} (hcov : nvCover s i₀ ⊔ nvCover s i₁ = ⊤) :
     GeneratesStalks s :=
   Stacks.AmpleImmersionReduction.generatesStalks_of_forall_exists_mem s fun x => by
     have hx : x ∈ (nvCover s i₀ ⊔ nvCover s i₁ : X.Opens) := by rw [hcov]; trivial
@@ -159,7 +159,7 @@ theorem generatesStalks_of_sup {i₀ i₁ : Fin (n + 1)} (hcov : nvCover s i₀ 
 
 /-- **The preimage of the standard chart `D₊(Tᵢ)` is `X_{sᵢ}`.** On the chart `X_{sⱼ}` the preimage
 is the basic open of the ratio `sᵢ / sⱼ`, which is `X_{sᵢ} ⊓ X_{sⱼ}`. -/
-theorem preimage_basicOpen_toPolynomialModel (i : Fin (n + 1)) :
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel (i : Fin (n + 1)) :
     toPolynomialModel s hs f ⁻¹ᵁ Proj.basicOpen (polyGrading k n) (MvPolynomial.X i) =
       nvCover s i := by
   have key : ∀ j, toPolynomialModel s hs f ⁻¹ᵁ Proj.basicOpen (polyGrading k n) (MvPolynomial.X i)
@@ -204,7 +204,7 @@ variable [IsProper f] [IsIntegral X]
 
 /-- **The morphism of a generating family none of whose members vanishes nowhere is finite**, on a
 proper integral scheme of dimension at most one over a field. -/
-theorem isFinite_toPolynomialModel (hs : GeneratesStalks s) (hdim : topologicalKrullDim X ≤ 1)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isFinite_toPolynomialModel (hs : GeneratesStalks s) (hdim : topologicalKrullDim X ≤ 1)
     (hvan : ∀ i, nvCover s i ≠ ⊤) :
     IsFinite (toPolynomialModel s hs f) := by
   set Φ := toPolynomialModel s hs f with hΦ
@@ -228,11 +228,11 @@ theorem isFinite_toPolynomialModel (hs : GeneratesStalks s) (hdim : topologicalK
       rw [hcov]; trivial
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hm
     refine hvan i (eq_top_iff.mpr fun x _ => ?_)
-    rw [← preimage_basicOpen_toPolynomialModel s hs f i]
+    rw [← Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i]
     change Φ x ∈ Proj.basicOpen (polyGrading k n) (MvPolynomial.X i)
     rw [hall x]; exact hi
   have hclosed : ∀ x, x ≠ η → IsClosed ({Φ x} : Set (Proj (polyGrading k n))) := fun x hx => by
-    have := Φ.isClosedMap _ (isClosed_singleton_of_ne_genericPoint hdim hx)
+    have := Φ.isClosedMap _ (Stacks.AlgebraicGeometry.PlaneConic.isClosed_singleton_of_ne_genericPoint hdim hx)
     rwa [Set.image_singleton] at this
   suffices hq : LocallyQuasiFinite Φ from IsFinite.of_isProper_of_locallyQuasiFinite Φ
   refine locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr fun y => ?_
@@ -247,7 +247,7 @@ theorem isFinite_toPolynomialModel (hs : GeneratesStalks s) (hdim : topologicalK
   · have hnot : η ∉ Φ ⁻¹' {y} := fun h => hy h.symm
     have hne : ∀ x ∈ Φ ⁻¹' {y}, x ≠ η := fun x hx h => hnot (h ▸ hx)
     have hcp : Φ ⁻¹' {y} ⊆ closedPoints X := fun x hx =>
-      isClosed_singleton_of_ne_genericPoint hdim (hne x hx)
+      Stacks.AlgebraicGeometry.PlaneConic.isClosed_singleton_of_ne_genericPoint hdim (hne x hx)
     refine Set.Finite.isDiscrete_of_subset_closedPoints ?_ hcp
     rcases (Φ ⁻¹' {y}).eq_empty_or_nonempty with he | ⟨x₀, hx₀⟩
     · rw [he]; exact Set.finite_empty
@@ -265,29 +265,29 @@ theorem isFinite_toPolynomialModel (hs : GeneratesStalks s) (hdim : topologicalK
 include f in
 /-- **The charts `X_{sᵢ}` are affine**, being the preimages of the standard affine charts under a
 finite morphism. -/
-theorem isAffineOpen_nvCover_of_generatesStalks (hs : GeneratesStalks s)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_generatesStalks (hs : GeneratesStalks s)
     (hdim : topologicalKrullDim X ≤ 1) (hvan : ∀ i, nvCover s i ≠ ⊤) (i : Fin (n + 1)) :
     IsAffineOpen (nvCover s i) := by
-  have := isFinite_toPolynomialModel f s hs hdim hvan
-  rw [← preimage_basicOpen_toPolynomialModel s hs f i]
+  have := Stacks.AlgebraicGeometry.PlaneConic.isFinite_toPolynomialModel f s hs hdim hvan
+  rw [← Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i]
   exact IsAffineHom.isAffine_preimage _
     (Proj.isAffineOpen_basicOpen _ _ (X_mem_one k n i) Nat.one_pos)
 
 include f in
 /-- The charts of a family whose charts cover `X` are affine. -/
-theorem isAffineOpen_nvCover_of_isOpenCover (hdim : topologicalKrullDim X ≤ 1)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_isOpenCover (hdim : topologicalKrullDim X ≤ 1)
     (hs : IsOpenCover (nvCover s)) (hvan : ∀ i, nvCover s i ≠ ⊤) (i : Fin (n + 1)) :
     IsAffineOpen (nvCover s i) :=
-  isAffineOpen_nvCover_of_generatesStalks f s
+  Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_generatesStalks f s
     (Stacks.AmpleImmersionReduction.generatesStalks_of_isOpenCover s hs) hdim hvan i
 
 include f in
 /-- **The charts `X_{sᵢ}` of a family of sections, two of which have no common zero and none of
 which vanishes nowhere, are affine.** -/
-theorem isAffineOpen_nvCover {i₀ i₁ : Fin (n + 1)} (hdim : topologicalKrullDim X ≤ 1)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover {i₀ i₁ : Fin (n + 1)} (hdim : topologicalKrullDim X ≤ 1)
     (hcov : nvCover s i₀ ⊔ nvCover s i₁ = ⊤) (hvan : ∀ i, nvCover s i ≠ ⊤) (i : Fin (n + 1)) :
     IsAffineOpen (nvCover s i) :=
-  isAffineOpen_nvCover_of_generatesStalks f s (generatesStalks_of_sup s hcov) hdim hvan i
+  Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_generatesStalks f s (Stacks.AlgebraicGeometry.PlaneConic.generatesStalks_of_sup s hcov) hdim hvan i
 
 end Finite
 
@@ -300,86 +300,86 @@ variable {k : Type u} [Field k] {n : ℕ} {X : Scheme.{u}} {L : X.Modules}
   (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s)
 
 /-- The constants pulled back along the morphism to the chart are the constants of `X_{sᵢ}`. -/
-theorem appLE_awayToSection_coeffToAway (i : Fin (n + 1)) (r : k) :
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.appLE_awayToSection_coeffToAway (i : Fin (n + 1)) (r : k) :
     (toPolynomialModel s hs f).appLE (Proj.basicOpen (polyGrading k n) (MvPolynomial.X i))
         (nvCover s i) (nvCover_le_preimage_basicOpen_toPolynomialModel s hs f i)
         ((Proj.awayToSection (polyGrading k n) (MvPolynomial.X i)).hom (coeffToAway k n i r)) =
-      sectionConstants f (nvCover s i) r := by
+      Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i) r := by
   rw [appLE_coeffToAway_chart]
   rfl
 
 /-- **Over the standard chart `D₊(Tᵢ)` the morphism is surjective on sections**, as soon as the
 sections over `X_{sᵢ}` are generated by the constants and the ratios. -/
-theorem surjective_app_basicOpen (i : Fin (n + 1))
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.surjective_app_basicOpen (i : Fin (n + 1))
     (hgen : ∀ a : Γ(X, nvCover s i),
-      a ∈ Subring.closure (Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
+      a ∈ Subring.closure (Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
     Function.Surjective ((toPolynomialModel s hs f).app
       (Proj.basicOpen (polyGrading k n) (MvPolynomial.X i))) := by
   set e := nvCover_le_preimage_basicOpen_toPolynomialModel s hs f i
   set ψ := (toPolynomialModel s hs f).appLE (Proj.basicOpen (polyGrading k n) (MvPolynomial.X i))
     (nvCover s i) e
-  have hsub : Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i) ⊆
+  have hsub : Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i) ⊆
       (ψ.hom.range : Set Γ(X, nvCover s i)) := by
     rintro _ (⟨r, rfl⟩ | ⟨j, rfl⟩)
-    · exact ⟨_, appLE_awayToSection_coeffToAway f s hs i r⟩
+    · exact ⟨_, Stacks.AlgebraicGeometry.PlaneConic.appLE_awayToSection_coeffToAway f s hs i r⟩
     · exact ⟨_, appLE_coordFracAt_chart s hs f i j⟩
   have hψ : Function.Surjective ψ := fun a =>
     (Subring.closure_le.mpr hsub) (hgen a)
-  have hpre := preimage_basicOpen_toPolynomialModel s hs f i
-  have hmap := bijective_presheaf_map_of_eq hpre.symm (homOfLE e).op
+  have hpre := Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i
+  have hmap := Stacks.AlgebraicGeometry.PlaneConic.bijective_presheaf_map_of_eq hpre.symm (homOfLE e).op
   intro x
   obtain ⟨y, hy⟩ := hψ (X.presheaf.map (homOfLE e).op x)
   exact ⟨y, hmap.1 hy⟩
 
 /-- **Over the standard chart `D₊(Tᵢ)` the morphism is a closed immersion**, as soon as `X_{sᵢ}` is
 affine and its sections are generated by the constants and the ratios. -/
-theorem isClosedImmersion_morphismRestrict_basicOpen (i : Fin (n + 1))
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_morphismRestrict_basicOpen (i : Fin (n + 1))
     (hU : IsAffineOpen (nvCover s i))
     (hgen : ∀ a : Γ(X, nvCover s i),
-      a ∈ Subring.closure (Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
+      a ∈ Subring.closure (Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
     IsClosedImmersion (toPolynomialModel s hs f ∣_
       Proj.basicOpen (polyGrading k n) (MvPolynomial.X i)) := by
   set Φ := toPolynomialModel s hs f
   set D := Proj.basicOpen (polyGrading k n) (MvPolynomial.X i)
   have : IsAffine D.toScheme := Proj.isAffineOpen_basicOpen _ _ (X_mem_one k n i) Nat.one_pos
-  have hpre := preimage_basicOpen_toPolynomialModel s hs f i
+  have hpre := Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i
   have hA : IsAffineOpen (Φ ⁻¹ᵁ D) := hpre ▸ hU
   have : IsAffine (Φ ⁻¹ᵁ D).toScheme := hA
   refine IsClosedImmersion.of_surjective_of_isAffine _ ?_
   change Function.Surjective ((Φ ∣_ D).app ⊤)
   rw [morphismRestrict_app']
-  refine surjective_appLE_congr Φ (Scheme.Opens.ι_image_top D).symm
+  refine Stacks.AlgebraicGeometry.PlaneConic.surjective_appLE_congr Φ (Scheme.Opens.ι_image_top D).symm
     (Scheme.Opens.ι_image_top _).symm le_rfl _ ?_
   rw [← Scheme.Hom.app_eq_appLE]
-  exact surjective_app_basicOpen f s hs i hgen
+  exact Stacks.AlgebraicGeometry.PlaneConic.surjective_app_basicOpen f s hs i hgen
 
 variable [IsProper f] [IsIntegral X]
 
 /-- **The morphism of a generating family to `ℙⁿ_k` is a closed immersion** as soon as none of the
 sections vanishes nowhere and on every chart `X_{sᵢ}` the functions are generated by the constants
 and the ratios. -/
-theorem isClosedImmersion_toPolynomialModel (hdim : topologicalKrullDim X ≤ 1)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_toPolynomialModel (hdim : topologicalKrullDim X ≤ 1)
     (hvan : ∀ i, nvCover s i ≠ ⊤)
     (hgen : ∀ i, ∀ a : Γ(X, nvCover s i),
-      a ∈ Subring.closure (Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
+      a ∈ Subring.closure (Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
     IsClosedImmersion (toPolynomialModel s hs f) :=
   IsZariskiLocalAtTarget.of_iSup_eq_top _
     (Stacks.AlgebraicGeometry.ProjPolyChart.iSup_basicOpen_X_eq_top k n) fun i =>
-      isClosedImmersion_morphismRestrict_basicOpen f s hs i
-        (isAffineOpen_nvCover_of_generatesStalks f s hs hdim hvan i) (hgen i)
+      Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_morphismRestrict_basicOpen f s hs i
+        (Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover_of_generatesStalks f s hs hdim hvan i) (hgen i)
 
 /-- **The morphism of a family of sections to `ℙⁿ_k` is a closed immersion** as soon as two of the
 charts cover `X`, none of the sections vanishes nowhere, and on those two charts the functions are
 generated by the constants and the ratios. -/
-theorem isClosedImmersion_toPolynomialModel_of_sup {i₀ i₁ : Fin (n + 1)}
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_toPolynomialModel_of_sup {i₀ i₁ : Fin (n + 1)}
     (hdim : topologicalKrullDim X ≤ 1)
     (hcov : nvCover s i₀ ⊔ nvCover s i₁ = ⊤) (hvan : ∀ i, nvCover s i ≠ ⊤)
     (hgen : ∀ i : Fin (n + 1), i = i₀ ∨ i = i₁ → ∀ a : Γ(X, nvCover s i),
-      a ∈ Subring.closure (Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
-    IsClosedImmersion (toPolynomialModel s (generatesStalks_of_sup s hcov) f) := by
-  set hs := generatesStalks_of_sup s hcov
+      a ∈ Subring.closure (Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
+    IsClosedImmersion (toPolynomialModel s (Stacks.AlgebraicGeometry.PlaneConic.generatesStalks_of_sup s hcov) f) := by
+  set hs := Stacks.AlgebraicGeometry.PlaneConic.generatesStalks_of_sup s hcov
   set Φ := toPolynomialModel s hs f with hΦ
-  have : IsFinite Φ := isFinite_toPolynomialModel f s hs hdim hvan
+  have : IsFinite Φ := Stacks.AlgebraicGeometry.PlaneConic.isFinite_toPolynomialModel f s hs hdim hvan
   let W : (Proj (polyGrading k n)).Opens :=
     ⟨(Set.range Φ)ᶜ, Φ.isClosedMap.isClosed_range.isOpen_compl⟩
   let V : Option Bool → (Proj (polyGrading k n)).Opens := fun o =>
@@ -390,10 +390,10 @@ theorem isClosedImmersion_toPolynomialModel_of_sup {i₀ i₁ : Fin (n + 1)}
       have hx : x ∈ (nvCover s i₀ ⊔ nvCover s i₁ : X.Opens) := by rw [hcov]; trivial
       rcases hx with h0 | h1
       · refine TopologicalSpace.Opens.mem_iSup.mpr ⟨some true, ?_⟩
-        have h := (preimage_basicOpen_toPolynomialModel s hs f i₀).symm ▸ h0
+        have h := (Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i₀).symm ▸ h0
         exact h
       · refine TopologicalSpace.Opens.mem_iSup.mpr ⟨some false, ?_⟩
-        have h := (preimage_basicOpen_toPolynomialModel s hs f i₁).symm ▸ h1
+        have h := (Stacks.AlgebraicGeometry.PlaneConic.preimage_basicOpen_toPolynomialModel s hs f i₁).symm ▸ h1
         exact h
     · exact TopologicalSpace.Opens.mem_iSup.mpr ⟨none, hy⟩
   · rintro (_ | b)
@@ -403,8 +403,8 @@ theorem isClosedImmersion_toPolynomialModel_of_sup {i₀ i₁ : Fin (n + 1)}
       infer_instance
     · have hj : (if b then i₀ else i₁) = i₀ ∨ (if b then i₀ else i₁) = i₁ := by
         cases b <;> simp
-      exact isClosedImmersion_morphismRestrict_basicOpen f s hs _
-        (isAffineOpen_nvCover f s hdim hcov hvan _) (hgen _ hj)
+      exact Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_morphismRestrict_basicOpen f s hs _
+        (Stacks.AlgebraicGeometry.PlaneConic.isAffineOpen_nvCover f s hdim hcov hvan _) (hgen _ hj)
 
 end ClosedImmersion
 
@@ -422,7 +422,7 @@ an isomorphism, it lies over `Spec k`, and it pulls `𝒪(1)` back to `ℒ`
 (`Stacks.TwistPullbackPinned.exists_iso_pullback_twistingSheafAtUniverse`); this is
 [Stacks, Tag 01VS]'s per-degree conclusion, which gives [Stacks, Tag 01VM] very ampleness over the
 affine base `Spec k`. -/
-theorem isRelativelyVeryAmple_of_isClosedImmersion_toPolynomialModel
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.isRelativelyVeryAmple_of_isClosedImmersion_toPolynomialModel
     [IsClosedImmersion (toPolynomialModel s hs f)] :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L := by
   set p := toProjectiveSpaceOver s hs f
@@ -430,7 +430,7 @@ theorem isRelativelyVeryAmple_of_isClosedImmersion_toPolynomialModel
     rw [toPolynomialModel, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   have : IsClosedImmersion p := by rw [hp]; infer_instance
   obtain ⟨α, hα, -⟩ := Stacks.TwistPullbackPinned.exists_iso_pullback_twistingSheafAtUniverse s
-    (p ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (CommRingCat.of k)))
+    (p ≫ Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (CommRingCat.of k)))
     (isOpenCover_nvCover_of_generatesStalks s hs) fun i => by
       rw [toProjectiveSpaceOver_snd]; exact ι_toProjectiveSpaceAtUniverse s hs i
   have : IsIso α := hα
@@ -438,7 +438,7 @@ theorem isRelativelyVeryAmple_of_isClosedImmersion_toPolynomialModel
     (fun m => Stacks.SymGraded.hasFreeBundleTwistOne (Spec (CommRingCat.of k)) m) f L
     ⟨n, p, inferInstance, toProjectiveSpaceOver_fst s hs f, ⟨(asIso α).symm ≪≫
       ((Scheme.Modules.pullbackComp p
-        (projectiveSpaceOver.toIntegralAtUniverse n (Spec (CommRingCat.of k)))).app _).symm⟩⟩
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (CommRingCat.of k)))).app _).symm⟩⟩
 
 end VeryAmple
 
@@ -451,7 +451,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {L : X.Modules}
 
 /-- **Dehomogenizing a linear form at `Tᵢ`**: `(∑ₘ aₘ Tₘ) / Tᵢ = ∑ₘ aₘ (Tₘ / Tᵢ)` in the chart ring
 `k[T₀, …, Tₙ]_{(Tᵢ)}`. -/
-theorem away_mk_linear {n : ℕ} (i : Fin (n + 1)) (a : Fin (n + 1) → k)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.away_mk_linear {n : ℕ} (i : Fin (n + 1)) (a : Fin (n + 1) → k)
     (h : (∑ m, MvPolynomial.monomial (Finsupp.single m 1) (a m) :
       MvPolynomial (Fin (n + 1)) k) ∈ polyGrading k n (1 • 1)) :
     HomogeneousLocalization.Away.mk (polyGrading k n) (X_mem_one k n i) 1
@@ -477,30 +477,30 @@ and `s₁` have no common zero, none of them vanishes nowhere, and on the charts
 `X_{s₁}` the functions are generated by the constants and the ratios. Then the morphism
 `X ⟶ ℙ²_k` of the sections is a closed immersion onto a plane curve whose equation has degree
 `2`. -/
-theorem exists_planeCurveData_deg_two (hdim1 : topologicalKrullDim X = 1)
+theorem _root_.Stacks.AlgebraicGeometry.PlaneConic.exists_planeCurveData_deg_two (hdim1 : topologicalKrullDim X = 1)
     (hcov : nvCover s 0 ⊔ nvCover s 1 = ⊤) (hvan : ∀ i, nvCover s i ≠ ⊤)
-    (hgenus : genus f = 0)
+    (hgenus : Stacks.AlgebraicGeometry.genus f = 0)
     (hindep : ∀ c : Fin 3 → k, ∑ i, baseRingHom f (c i) • s i = 0 → c = 0)
     (hgen : ∀ i : Fin 3, i = 0 ∨ i = 1 → ∀ a : Γ(X, nvCover s i),
-      a ∈ Subring.closure (Set.range (sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
-    ∃ C : ProjectiveSpectrum.Proj.PlaneCurveData k, C.deg = 2 ∧
+      a ∈ Subring.closure (Set.range (Stacks.AlgebraicGeometry.sectionConstants f (nvCover s i)) ∪ Set.range (ratio s i))) :
+    ∃ C : Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.PlaneCurveData k, C.deg = 2 ∧
       ∃ e : X ≅ C.Z, e.hom ≫ C.toSpec = f := by
   have hdim : topologicalKrullDim X ≤ 1 := hdim1.le
-  set hs := generatesStalks_of_sup s hcov
+  set hs := Stacks.AlgebraicGeometry.PlaneConic.generatesStalks_of_sup s hcov
   set Φ := toPolynomialModel s hs f with hΦ
-  have : IsClosedImmersion Φ := isClosedImmersion_toPolynomialModel_of_sup f s hdim hcov hvan hgen
+  have : IsClosedImmersion Φ := Stacks.AlgebraicGeometry.PlaneConic.isClosedImmersion_toPolynomialModel_of_sup f s hdim hcov hvan hgen
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hno := hasNoEmbeddedPoints_of_isIntegral X
+  have hno := Stacks.AlgebraicGeometry.PlaneConic.hasNoEmbeddedPoints_of_isIntegral X
   have hequi : ∀ W ∈ irreducibleComponents X, topologicalKrullDim W = 1 := by
     intro W hW
     rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hW
     subst hW
     rw [IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph, hdim1]
-  set C := ProjectiveSpectrum.Proj.planeCurveData k Φ hno hequi with hC
+  set C := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.planeCurveData k Φ hno hequi with hC
   have := C.isClosedImmersion
   have hcomp : Φ ≫ projToSpecCoeff k 2 = f := toPolynomialModel_comp_projToSpecCoeff s hs f
-  have hg : genus (Φ ≫ projToSpecCoeff k 2) = (C.deg - 1) * (C.deg - 2) / 2 :=
-    ProjectiveSpectrum.Proj.genus_planeCurve C
+  have hg : Stacks.AlgebraicGeometry.genus (Φ ≫ projToSpecCoeff k 2) = (C.deg - 1) * (C.deg - 2) / 2 :=
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.genus_planeCurve C
   rw [hcomp, hgenus] at hg
   have hpos := C.deg_pos
   have hle : C.deg ≤ 2 := by
@@ -515,15 +515,15 @@ theorem exists_planeCurveData_deg_two (hdim1 : topologicalKrullDim X = 1)
       have := C.isHomogeneous
       rw [h1] at this
       exact (MvPolynomial.mem_homogeneousSubmodule _ _).1 this
-    have hsum := eq_sum_monomial_of_isHomogeneous_one hFh
+    have hsum := Stacks.AlgebraicGeometry.PlaneConic.eq_sum_monomial_of_isHomogeneous_one hFh
     have hF1 : C.F ∈ MvPolynomial.homogeneousSubmodule (Fin (2 + 1)) k (1 • 1) :=
       (MvPolynomial.mem_homogeneousSubmodule _ _).2 (by simpa using hFh)
-    have hFI : C.F ∈ ProjectiveSpectrum.Proj.idealOfClosedSubscheme (polyGrading k 2) C.i := by
+    have hFI : C.F ∈ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme (polyGrading k 2) C.i := by
       rw [C.span_eq]; exact Ideal.mem_span_singleton_self _
     have hchart : ∀ j : Fin 3, resT (nvCover s j)
         (∑ m, baseRingHom f (C.F.coeff (Finsupp.single m 1)) • s m) = 0 := by
       intro j
-      have hker := ProjectiveSpectrum.Proj.projectiveSpace_chartFraction_mem_ker_app k (2 + 1)
+      have hker := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_chartFraction_mem_ker_app k (2 + 1)
         C.i j 1 ⟨C.F, hF1⟩ hFI
       have hz : Φ.app (Proj.basicOpen (polyGrading k 2) (MvPolynomial.X j))
           ((Proj.awayToSection (polyGrading k 2) (MvPolynomial.X j)).hom
@@ -538,7 +538,7 @@ theorem exists_planeCurveData_deg_two (hdim1 : topologicalKrullDim X = 1)
         rw [hz, map_zero]
       have hlin : HomogeneousLocalization.Away.mk (polyGrading k 2) (X_mem_one k 2 j) 1 C.F hF1
           = ∑ m, coeffToAway k 2 j (C.F.coeff (Finsupp.single m 1)) * coordFracAt k 2 j m := by
-        rw [← away_mk_linear j _ (hsum ▸ hF1)]
+        rw [← Stacks.AlgebraicGeometry.PlaneConic.away_mk_linear j _ (hsum ▸ hF1)]
         congr 1
       rw [hlin, map_sum, map_sum] at hz'
       have hz'' : (∑ m, resO (le_top : nvCover s j ≤ ⊤)
@@ -546,7 +546,7 @@ theorem exists_planeCurveData_deg_two (hdim1 : topologicalKrullDim X = 1)
         rw [← hz']
         refine Finset.sum_congr rfl fun m _ => ?_
         rw [map_mul, map_mul]
-        exact congrArg₂ (· * ·) (appLE_awayToSection_coeffToAway f s hs j _).symm
+        exact congrArg₂ (· * ·) (Stacks.AlgebraicGeometry.PlaneConic.appLE_awayToSection_coeffToAway f s hs j _).symm
           (appLE_coordFracAt_chart s hs f j m).symm
       have hres : ∀ x : Γ(X, nvCover s j), resO (le_refl (nvCover s j)) x = x := fun x => by
         simp [resO]

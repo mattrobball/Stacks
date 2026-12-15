@@ -32,13 +32,15 @@ Grothendieck topology is the big fppf topology.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The pretopology of the big fppf site of algebraic spaces over `S`: the coverings of `X` are
 the presieves of the chosen fppf covering families of `X`, that is `Cov((Spaces/S)_fppf)`. -/
@@ -56,3 +58,4 @@ theorem toGrothendieck_pretopology_bigFppfPretopology :
   IsSite.toGrothendieck_pretopology_bigFppfPretopology T.isSite
 
 end AlgebraicGeometry.BigFppfSpaceSite
+end Stacks

@@ -27,13 +27,13 @@ dimension shifting in the proof of [Stacks, Tag 03TV].
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry HomologicalComplex
-open StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe u r
 
@@ -135,12 +135,12 @@ lemma exactAt_twistComplex_sheafFiber
 small étale site relative to the coefficient universe `max (u + 1) r`. -/
 abbrev geometricSitePoint (y : Y) :
     GrothendieckTopology.Point.{max (u + 1) r} Y.smallEtaleTopology :=
-  (Scheme.pointSmallEtale (Stacks.Etale.ofPoint y).hom).ulift.{max (u + 1) r}
+  (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (Scheme.pointSmallEtale (Stacks.Etale.ofPoint y).hom))
 
 /-- The lifted geometric points of `Y` form a conservative family. -/
 lemma isConservativeFamilyOfPoints_geometricSitePoint :
     (ObjectProperty.ofObj (geometricSitePoint.{u, r} Y)).IsConservativeFamilyOfPoints :=
-  Scheme.isConservative_pointSmallEtale_ulift.{r, u} (fun y : Y => (Stacks.Etale.ofPoint y).hom)
+  AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift.{r, u} (fun y : Y => (Stacks.Etale.ofPoint y).hom)
     (Set.eq_univ_of_forall fun y =>
       Set.mem_iUnion.2 ⟨y, default, Stacks.Etale.ofPoint_hom_base y _⟩)
 

@@ -88,40 +88,40 @@ theorem openImmersionClsHom_comp (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶
       l ⁻¹' (g ⁻¹' Set.range i.base)) :
     openImmersionClsHom i π p (l ≫ g) (fun j => l.appTop (f j)) hTl hTfl =
       (Scheme.Modules.restrictFunctorComp l g).hom.app
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
         (Scheme.Modules.restrictFunctor l).map (openImmersionClsHom i π p g f hT hTf) ≫
           (Scheme.Modules.restrictFunctorComp l g).inv.app (gysinTarget i π (d + 1) p) := by
-  have : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
   have hbc := (Iso.eq_comp_inv (supportCohomologyOpenImmersionIso l hT hTl ((d + 1 : ℕ) : ℤ)
       ((Scheme.Modules.restrictFunctor g).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))))).mpr
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))))).mpr
     (map_supportedFractionSource_comp_supportCohomologyRestrictIso l
       ((Scheme.Modules.restrictFunctor g).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) f hT hTf hTl hTfl)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) f hT hTf hTl hTfl)
   have : ((Scheme.Modules.restrictFunctor g ⋙ Scheme.Modules.restrictFunctor l).obj
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).IsQuasicoherent :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).IsQuasicoherent :=
     inferInstanceAs (((Scheme.Modules.restrictFunctor l).obj
       ((Scheme.Modules.restrictFunctor g).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))).IsQuasicoherent)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))).IsQuasicoherent)
   have hnat := supportedFractionSource_natural (fun j => l.appTop (f j))
     ((Scheme.Modules.restrictFunctorComp l g).hom.app
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hTl hTfl
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hTl hTfl
   refine Eq.trans (congrArg (fun ψ => supportedFractionSource (fun j => l.appTop (f j))
       ((Scheme.Modules.restrictFunctor (l ≫ g)).obj
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hTl hTfl ≫ ψ)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))) hTl hTfl ≫ ψ)
     (supportCohomologyOpenImmersionIso_inv_comp l g (isClosed_range_base i) hT hTl
-      ((d + 1 : ℕ) : ℤ) (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))) ?_
+      ((d + 1 : ℕ) : ℤ) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))) ?_
   refine Eq.trans (chaseNat _ _ _ _ _ _ _ hnat) (Eq.symm ?_)
   refine Eq.trans (congrArg (fun ψ => (Scheme.Modules.restrictFunctorComp l g).hom.app
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫ ψ ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫ ψ ≫
     (Scheme.Modules.restrictFunctorComp l g).inv.app (gysinTarget i π (d + 1) p))
     ((Scheme.Modules.restrictFunctor l).map_comp _ _)) ?_
   exact congrArg (fun ψ => (Scheme.Modules.restrictFunctorComp l g).hom.app
-      (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
     (ψ ≫ (Scheme.Modules.restrictFunctor l).map
         (supportCohomologyOpenImmersionIso g (isClosed_range_base i) hT ((d + 1 : ℕ) : ℤ)
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv) ≫
     (Scheme.Modules.restrictFunctorComp l g).inv.app (gysinTarget i π (d + 1) p)) hbc
 
 /-! ### Transport along an equality of open immersions -/
@@ -138,7 +138,7 @@ theorem openImmersionClsHom_congr (i : Z ⟶ X) [IsClosedImmersion i] (π : X �
     (hT' : IsClosed (g' ⁻¹' Set.range i.base))
     (hTf' : equationsClosedSet f ⊆ g' ⁻¹' Set.range i.base) :
     (Scheme.Modules.restrictFunctorCongr h).hom.app
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
         openImmersionClsHom i π p g' f hT' hTf' =
       openImmersionClsHom i π p g f hT hTf ≫
         (Scheme.Modules.restrictFunctorCongr h).hom.app (gysinTarget i π (d + 1) p) := by
@@ -191,12 +191,12 @@ theorem chartClsHom_homOfLE (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {
     (hTfe : equationsClosedSet (fun j => (X.homOfLE e).appTop (restrictEquations W f j)) ⊆
       X.homOfLE e ⁻¹' (W.ι ⁻¹' Set.range i.base)) :
     (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι e)).hom.app
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
         chartClsHom i π p W'
           (restrictEquations W' (fun k => X.presheaf.map (homOfLE e).op (f k)))
           hTW' hTfW' =
       ((Scheme.Modules.restrictFunctorComp (X.homOfLE e) W.ι).hom.app
-            (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ≫
           (Scheme.Modules.restrictFunctor (X.homOfLE e)).map
               (chartClsHom i π p W (restrictEquations W f) hTW hTfW) ≫
             (Scheme.Modules.restrictFunctorComp (X.homOfLE e) W.ι).inv.app
@@ -251,11 +251,11 @@ def chartClsOn (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : ℕ} (p :
     (hT : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet f ⊆ W.ι ⁻¹' Set.range i.base)
     (V : X.Opens) (O : W.toScheme.Opens) (hO : W.ι ''ᵁ O = V) :
-    Γ(Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V) →+
       Γ(Stacks.Gysin.gysinTarget i π (d + 1) p, V) :=
   (((Stacks.Gysin.gysinTarget i π (d + 1) p).presheaf.map (homOfLE hO.ge).op).hom).comp
     ((((Stacks.Gysin.chartClsHom i π p W f hT hTf).val.app (op O)).hom.toAddMonoidHom).comp
-      (((Scheme.Hom.relativeDifferentialForms π
+      (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π
         ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map (homOfLE hO.le).op).hom))
 
 /-- `Stacks.Gysin.chartCls` on the sections over `V ≤ W` is `chartClsOn` at the open
@@ -305,7 +305,7 @@ theorem chartCls_homOfLE (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d :
     (hTfV : equationsClosedSet
         (restrictEquations V (fun k => X.presheaf.map (homOfLE e).op (f k))) ⊆
       V.ι ⁻¹' Set.range i.base)
-    (y : Γ(Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
     chartCls i π p W (restrictEquations W f) hTW hTfW V e y =
       chartCls i π p V (restrictEquations V (fun k => X.presheaf.map (homOfLE e).op (f k)))
         hTV hTfV V le_rfl y := by
@@ -325,13 +325,13 @@ theorem chartCls_homOfLE (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d :
     (X.homOfLE e ''ᵁ chartOpen V le_rfl) (ι_image_chartOpen W e) hA]
   have E := congrArg (fun ψ :
       (Scheme.Modules.restrictFunctor (X.homOfLE e ≫ W.ι)).obj
-          (Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ⟶
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) ⟶
         (Scheme.Modules.restrictFunctor V.ι).obj (gysinTarget i π (d + 1) p) =>
     (Scheme.Modules.Hom.app ψ (chartOpen V le_rfl))
-      (((Scheme.Hom.relativeDifferentialForms π
+      (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π
         ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).presheaf.map (homOfLE hC.le).op) y)) heq
   simp only at E
-  exact sandwich (Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))
+  exact sandwich (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))
     (gysinTarget i π (d + 1) p)
     (fun z => (Scheme.Modules.Hom.app
       (chartClsHom i π p W (restrictEquations W f) hTW hTfW)

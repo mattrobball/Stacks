@@ -96,9 +96,9 @@ private theorem rightDerivedPushforward_mem_derivedCategoryBPlus_aux
       ((((Over.map f).sheafPushforwardCocontinuous Ab.{max u v}
           (S.coarseCoverage.toGrothendieck.over X)
           (S.coarseCoverage.toGrothendieck.over Y)).rightDerivedFunctorPlus.obj K).obj) :=
-  let : (S.weakSerre X).IsWeakSerreClass := S.weakSerreClass X
-  let : (S.weakSerre Y).IsWeakSerreClass := S.weakSerreClass Y
-  Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre X)) := S.weakSerreClass X
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass (S.weakSerre Y)) := S.weakSerreClass Y
+  CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj
     ((Over.map f).sheafPushforwardCocontinuous Ab.{max u v}
       (S.coarseCoverage.toGrothendieck.over X) (S.coarseCoverage.toGrothendieck.over Y))
     (S.weakSerre X) (S.weakSerre Y)

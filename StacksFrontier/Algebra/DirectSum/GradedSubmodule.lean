@@ -40,9 +40,11 @@ are then its graded pieces. Both routes are provided.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 variable {R : Type u} [Ring R] {ι : Type v} [DecidableEq ι]
 
@@ -95,6 +97,7 @@ theorem coe_decompose_apply_eq_zero_of_mem_iSup_ne {M : Type w} [AddCommGroup M]
 end DirectSum
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {R : Type u} [Ring R] {ι : Type v} {M : Type w} [AddCommGroup M] [Module R M]
 
@@ -233,3 +236,4 @@ noncomputable def quotientGrading.decomposition [DecidableEq ι] (ℳ : ι → S
     (quotientGrading_iSupIndep hp) (quotientGrading_iSup_eq_top ℳ p)).chooseDecomposition _
 
 end Submodule
+end Stacks

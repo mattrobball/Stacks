@@ -49,32 +49,32 @@ universe u r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : Stacks.AlgebraicGeometry.GeometricPoint X.obj}
   (Λ : Type r) [Ring Λ] [Finite Λ]
 
 /-- **Tag 0DV5 (3) at two base points**: the equivalence for finite type locally constant
 sheaves of `Λ`-modules at `x̄`, followed by restriction along `π₁(X, x̄') → π₁(X, x̄)`, is the one
 at `x̄'`. -/
-public def finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
-    (finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
-        finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupBasePointHom t) ≅
-      𝟭 _ ⋙ (finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ).functor :=
-  scalarActionTransportSquare Λ
-    ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
+public def _root_.Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x') :
+    (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ).functor ⋙
+        finiteTypeContinuousModuleRes Λ (Stacks.AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) ≅
+      𝟭 _ ⋙ (Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x' Λ).functor :=
+  Stacks.CategoryTheory.scalarActionTransportSquare Λ
+    ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
       (finiteLocallyConstantModuleSheafScalarActionEquivalence
-        (SmallEtale.topology B X.obj X.property) Λ))
-    ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ))
+    ((Stacks.AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).symm.trans
       (finiteLocallyConstantModuleSheafScalarActionEquivalence
-        (SmallEtale.topology B X.obj X.property) Λ))
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x)).symm
-    (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x')).symm
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ))
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).symm
+    (finiteTypeContinuousModuleScalarActionEquivalence Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x')).symm
     (P := 𝟭 _) (Pm := 𝟭 _) (Iso.refl _)
-    (Equivalence.conjugateSquare
-      (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x))
-      (finiteTypeContinuousModuleScalarActionEquivalence Λ (EtaleFundamentalGroup X.obj x'))
+    (Stacks.CategoryTheory.Equivalence.conjugateSquare
+      (finiteTypeContinuousModuleScalarActionEquivalence Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
+      (finiteTypeContinuousModuleScalarActionEquivalence Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x'))
       (eqToIso (finiteTypeContinuousModuleToScalarAction_res Λ
-        (etaleFundamentalGroupBasePointHom t)))).symm
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)))).symm
     (Stacks.EtaleCohomology.finiteLocallyConstantAbelianSheafEquivalenceBasePointIso B X t)
 
 end AlgebraicGeometry
@@ -83,26 +83,26 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : AlgebraicGeometry.GeometricPoint X.obj}
   (Λ : Type) [CommRing Λ] [Finite Λ]
 
 /-- **The lisse sheaf `ℱ_P` at `x̄` is the lisse sheaf of `P|_{φ_t}` at `x̄'`**, for an isomorphism
 `t : F_x̄ ≅ F_x̄'` of geometric fibre functors. -/
 theorem nonempty_lisseEtaleSheaf_basePoint_iso
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x')
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x')
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     Nonempty ((lisseEtaleSheaf B X x Λ).obj P ≅
       (lisseEtaleSheaf B X x' Λ).obj
         ((finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ
-          (etaleFundamentalGroupBasePointHom t)).obj P)) := by
-  let EX := finiteTypeLocallyConstantModuleSheafEquivalence.{u, 0} B X x Λ
-  let EY := finiteTypeLocallyConstantModuleSheafEquivalence.{u, 0} B X x' Λ
-  let R := finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ (etaleFundamentalGroupBasePointHom t)
-  let α := finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso.{u, 0} B X Λ t
+          (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)).obj P)) := by
+  let EX := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence.{u, 0} B X x Λ
+  let EY := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence.{u, 0} B X x' Λ
+  let R := finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)
+  let α := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceBasePointIso.{u, 0} B X Λ t
   let G := EX.inverse.obj P
   let β : EY.functor.obj G ≅ R.obj P := (α.app G).symm ≪≫ R.mapIso (EX.counitIso.app P)
   let γ : G ≅ EY.inverse.obj (R.obj P) := EY.unitIso.app G ≪≫ EY.inverse.mapIso β
-  exact ⟨(SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
+  exact ⟨(AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
     ((ObjectProperty.ι _).mapIso γ)⟩
 
 end Stacks.EtaleCohomology
@@ -113,19 +113,19 @@ open Stacks.EtaleCohomology
 
 variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k A] (g : A)
   [ConnectedSpace (Spec (.of A))] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
 
 /-- **`L_ψ(g)` does not depend on its base point**: the Artin–Schreier sheaves built at two
 geometric points of the connected `Spec A`, with any points of the fibres of the cover, are
 isomorphic. The restriction of the character at `(x̄, p)` along the change of base point is the
 character at `(x̄', p')`. -/
-theorem nonempty_artinSchreierLevelSheaf_basePoint_iso (x x' : GeometricPoint (Spec (.of A)))
-    (p : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (p' : (finiteEtaleFiberFunctor x').obj (cover k A g)) :
+theorem nonempty_artinSchreierLevelSheaf_basePoint_iso (x x' : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (p' : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj (cover k A g)) :
     Nonempty (artinSchreierLevelSheaf k A g Λ ψ B hX x p ≅
       artinSchreierLevelSheaf k A g Λ ψ B hX x' p') := by
   have : ConnectedSpace (specObject A B hX).obj := inferInstanceAs (ConnectedSpace (Spec (.of A)))
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace (Spec (.of A)) x x'
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace (Spec (.of A)) x x'
   obtain ⟨e⟩ := nonempty_lisseEtaleSheaf_basePoint_iso B (specObject A B hX) Λ t
     (characterContinuousModule Λ (artinSchreierCharacter k A g ψ x p)
       (isOpen_ker_artinSchreierCharacter k A g Λ ψ x p))
@@ -133,9 +133,9 @@ theorem nonempty_artinSchreierLevelSheaf_basePoint_iso (x x' : GeometricPoint (S
     (finiteTypeContinuousModuleIsoOfLinearEquiv Λ (LinearEquiv.refl Λ (ULift.{u + 1} Λ))
       fun σ v => ?_)⟩
   have h := (torsorCover k A g).character_etaleFundamentalGroupMulEquiv t p p'
-    (etaleFundamentalGroupBasePointHom t σ)
-  rw [etaleFundamentalGroupMulEquiv_basePointHom] at h
-  change ((artinSchreierCharacter k A g ψ x p (etaleFundamentalGroupBasePointHom t σ) : Λˣ) : Λ) •
+    (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t σ)
+  rw [AlgebraicGeometry.etaleFundamentalGroupMulEquiv_basePointHom] at h
+  change ((artinSchreierCharacter k A g ψ x p (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t σ) : Λˣ) : Λ) •
       v = ((artinSchreierCharacter k A g ψ x' p' σ : Λˣ) : Λ) • v
   rw [artinSchreierCharacter_apply, artinSchreierCharacter_apply, h]
 
@@ -144,9 +144,9 @@ point of the fibre of the cover. -/
 private theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_forall
     {A' : Type u} [CommRing A'] [Algebra k A'] (φ : A →ₐ[k] A') {Y : Scheme.{u}}
     (h : Y ⟶ Spec (.of A))
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A'))) {T : _}
-    (hT : ∀ p₁ : (finiteEtaleFiberFunctor
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A'))) {T : _}
+    (hT : ∀ p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor
       (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj (cover k A g),
       Nonempty ((etaleModuleInverseImage.{u, 0} Λ h).obj (artinSchreierLevelSheaf k A g Λ ψ B hX
         (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) p₁) ≅ T)) :
@@ -159,14 +159,14 @@ private theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_
   exact ⟨(etaleModuleInverseImage.{u, 0} Λ h).mapIso a ≪≫ b⟩
 
 variable {k g} {A' : Type u} [CommRing A'] [Algebra k A'] (φ : A →ₐ[k] A')
-  [ConnectedSpace (Spec (.of A'))] (hX' : schemeSizeBelow B.cutoff (Spec (.of A')))
+  [ConnectedSpace (Spec (.of A'))] (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A')))
 
 /-- **T4 (c) at any base points**: `(Spec φ)⁻¹ L_ψ(g) ≅ L_ψ(φ g)`, whatever the base points of the
 two Artin–Schreier sheaves. -/
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_basePoint
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A')))
-    (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
+    (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅
       artinSchreierLevelSheaf k A' (φ g) Λ ψ B hX' y p₀') := by
@@ -184,12 +184,12 @@ include hX' in
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_constantSheaf_of_basePoint
     (c : A') (hc : φ g = c ^ Fintype.card k - c) {h : Y ⟶ Spec (.of A)}
     (hh : h = e ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ h).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅
       etaleModuleConstantSheaf Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) Y) := by
   obtain ⟨z⟩ := (‹ConnectedSpace (Spec (.of A'))›).toNonempty
-  let y := GeometricPoint.ofPoint (Spec (.of A')) z
+  let y := AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of A')) z
   exact nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_forall k A g Λ ψ B hX
     φ h p₀ y
     fun p₁ => nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_constantSheaf k g φ Λ ψ
@@ -205,9 +205,9 @@ theorem nonempty_tensor_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_b
     (hh₁ : h₁ = e ≫ Spec.map (CommRingCat.ofHom φ₁.toRingHom))
     (hh₂ : h₂ = e ≫ Spec.map (CommRingCat.ofHom φ₂.toRingHom))
     (hh₃ : h₃ = e ≫ Spec.map (CommRingCat.ofHom φ₃.toRingHom))
-    {x₁ x₂ x₃ : GeometricPoint (Spec (.of A))} (p₁ : (finiteEtaleFiberFunctor x₁).obj (cover k A g))
-    (p₂ : (finiteEtaleFiberFunctor x₂).obj (cover k A g))
-    (p₃ : (finiteEtaleFiberFunctor x₃).obj (cover k A g)) :
+    {x₁ x₂ x₃ : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor x₁).obj (cover k A g))
+    (p₂ : (AlgebraicGeometry.finiteEtaleFiberFunctor x₂).obj (cover k A g))
+    (p₃ : (AlgebraicGeometry.finiteEtaleFiberFunctor x₃).obj (cover k A g)) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ h₁).obj
           (artinSchreierLevelSheaf k A g Λ ψ B hX x₁ p₁) ⊗
         (etaleModuleInverseImage.{u, 0} Λ h₂).obj
@@ -216,7 +216,7 @@ theorem nonempty_tensor_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_b
         (artinSchreierLevelSheaf k A g Λ ψ B hX x₃ p₃)) := by
   subst hh₁ hh₂ hh₃
   obtain ⟨z⟩ := (‹ConnectedSpace (Spec (.of A'))›).toNonempty
-  let y := GeometricPoint.ofPoint (Spec (.of A')) z
+  let y := AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of A')) z
   let I := fun (φ : A →ₐ[k] A') => etaleModuleInverseImage.{u, 0} Λ
     (e ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
   obtain ⟨q₁⟩ := nonempty_finiteEtaleFiber_cover k (φ₁ g) y
@@ -234,8 +234,8 @@ theorem nonempty_tensor_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_b
   obtain ⟨m⟩ :=
     nonempty_artinSchreierLevelSheaf_tensor_iso_of_add_eq k Λ ψ B hX' _ _ _ hφ y q₁ q₂ q₃
   let J := etaleModuleInverseImage.{u, 0} Λ e
-  let c := fun (φ : A →ₐ[k] A') (x : GeometricPoint (Spec (.of A)))
-    (p : (finiteEtaleFiberFunctor x).obj (cover k A g)) =>
+  let c := fun (φ : A →ₐ[k] A') (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) =>
     (etaleModuleInverseImageCompIso Λ e (Spec.map (CommRingCat.ofHom φ.toRingHom))).app
       (artinSchreierLevelSheaf k A g Λ ψ B hX x p)
   exact ⟨((c φ₁ x₁ p₁ ≪≫ J.mapIso a₁) ⊗ᵢ (c φ₂ x₂ p₂ ≪≫ J.mapIso a₂)) ≪≫

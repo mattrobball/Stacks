@@ -37,15 +37,17 @@ relative inertia of its structure 1-morphism
 * `AlgebraicGeometry.Stack.automorphismGroupHasProperty_isFiniteOverBase_of_isFinite_inertia`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (hI : AlgebraicStacks.IsFinite B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳))
 
@@ -117,7 +119,7 @@ theorem automorphismGroupHasProperty_isFiniteOverBase_of_isFinite_inertia
   obtain ⟨hpr, hlqf⟩ := isProper_and_isLocallyQuasiFinite_of_isFinite' B S hS _ hfin
   have : (Space.properProperty B S hS).RespectsIso :=
     (Space.isProper_isStableUnderBaseChange B S hS).respectsIso
-  have h₁ : Space.IsProper B S hS (OverShriek.relocalizeToYoneda U.hom F) :=
+  have h₁ : Space.IsProper B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.properProperty B S hS) U F hF).mp hpr
   have h₂ :=
     (Space.isProper_relocalizeToYoneda_iff B U.left.obj S U.left.property hS U.hom F hF).mp h₁
@@ -147,3 +149,4 @@ theorem automorphismGroupHasProperty_isFiniteOverBase_of_isFinite_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -73,7 +73,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe w₂ w₁ u v
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace AlgebraicGeometry.Scheme.Etale
@@ -84,50 +84,50 @@ variable {U X : Scheme.{u}} (j : U ⟶ X) [hj : Etale j]
 morphism `g : W ⟶ V` of the small étale site of `X`: the index `φ : V ⟶ U` of a summand of the
 formula of Stacks Tag 0F4K pulls back along `g` to the index `g ≫ φ`, and the two summands are
 the sections of a presheaf at the ends of this morphism. -/
-def sourceDescendMap {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ smallEtaleSource j) :
-    sourceDescend j (g ≫ φ) ⟶ sourceDescend j φ :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendMap {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
+    Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescend j (g ≫ φ) ⟶ Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescend j φ :=
   MorphismProperty.Over.homMk g.left rfl
 
 /-- The underlying morphism of schemes of `sourceDescendMap j g φ` is that of `g`. -/
 @[simp]
-theorem sourceDescendMap_left {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ smallEtaleSource j) :
-    (sourceDescendMap j g φ).left = g.left :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendMap_left {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
+    (Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ).left = g.left :=
   rfl
 
 /-- The identifications of `AlgebraicGeometry.Scheme.Etale.sourceDescendIso` are natural: going
 down to the summand indexed by `g ≫ φ` and across to the one indexed by `φ` agrees with going
 across by `g` and down. -/
-theorem comp_sourceDescendIso_inv {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ smallEtaleSource j) :
-    g ≫ (sourceDescendIso j φ).inv =
-      (sourceDescendIso j (g ≫ φ)).inv ≫ (smallEtaleCompose j).map (sourceDescendMap j g φ) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Etale.comp_sourceDescendIso_inv {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
+    g ≫ (Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendIso j φ).inv =
+      (Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendIso j (g ≫ φ)).inv ≫ (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).map (Stacks.AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ) :=
   MorphismProperty.Over.Hom.ext ((Category.comp_id g.left).trans (Category.id_comp g.left).symm)
 
 end AlgebraicGeometry.Scheme.Etale
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
   {A : Type w₁} [Category.{w₂} A]
-  [∀ F : (U.Etale)ᵒᵖ ⥤ A, (smallEtaleCompose j).op.HasPointwiseLeftKanExtension F]
+  [∀ F : (U.Etale)ᵒᵖ ⥤ A, (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.HasPointwiseLeftKanExtension F]
 
 /-- The summand inclusions of the formula of Stacks Tag 0F4K are compatible with the restriction
 maps of `j_{p!} F`: restricting the `φ`-th summand of the sections over `V` along a morphism
 `g : W ⟶ V` over `X` lands in the `(g ≫ φ)`-th summand of the sections over `W`, through the map
 that `F` assigns to `AlgebraicGeometry.Scheme.Etale.sourceDescendMap`. -/
 theorem extensionByZeroSummandInclusion_comp_map
-    (F : (U.Etale)ᵒᵖ ⥤ A) {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ smallEtaleSource j) :
+    (F : (U.Etale)ᵒᵖ ⥤ A) {V W : X.Etale} (g : W ⟶ V) (φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
     extensionByZeroSummandInclusion j F φ ≫ (extensionByZeroPresheaf j F).map g.op =
-      F.map (sourceDescendMap j g φ).op ≫ extensionByZeroSummandInclusion j F (g ≫ φ) := by
-  have hnat : F.map (sourceDescendMap j g φ).op ≫
-      ((smallEtaleCompose j).op.lanUnit.app F).app (op (sourceDescend j (g ≫ φ))) =
-      ((smallEtaleCompose j).op.lanUnit.app F).app (op (sourceDescend j φ)) ≫
+      F.map (AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ).op ≫ extensionByZeroSummandInclusion j F (g ≫ φ) := by
+  have hnat : F.map (AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ).op ≫
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lanUnit.app F).app (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j (g ≫ φ))) =
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lanUnit.app F).app (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)) ≫
         (extensionByZeroPresheaf j F).map
-          ((smallEtaleCompose j).map (sourceDescendMap j g φ)).op :=
-    ((smallEtaleCompose j).op.lanUnit.app F).naturality (sourceDescendMap j g φ).op
+          ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).map (AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ)).op :=
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lanUnit.app F).naturality (AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ).op
   simp only [extensionByZeroSummandInclusion]
-  rw [Category.assoc, ← Functor.map_comp, ← op_comp, comp_sourceDescendIso_inv j g φ, op_comp,
+  rw [Category.assoc, ← Functor.map_comp, ← op_comp, AlgebraicGeometry.Scheme.Etale.comp_sourceDescendIso_inv j g φ, op_comp,
     Functor.map_comp, ← Category.assoc, ← hnat, Category.assoc]
 
 variable [HasCoproducts.{u} A]
@@ -138,7 +138,7 @@ composition with `j`, with its sections replaced by the direct sums they are ide
 `Stacks.EtaleCohomology.extensionByZeroPresheafSectionIso`. -/
 def extensionByZeroDirectSumPresheaf (F : (U.Etale)ᵒᵖ ⥤ A) : (X.Etale)ᵒᵖ ⥤ A :=
   (extensionByZeroPresheaf j F).copyObj
-    (fun V => ∐ fun φ : V.unop ⟶ smallEtaleSource j => F.obj (op (sourceDescend j φ)))
+    (fun V => ∐ fun φ : V.unop ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
     (fun V => (extensionByZeroPresheafSectionIso j F V.unop).symm)
 
 /-- **Stacks Project, Tag 0F4K.** The sections of `j_{p!} F` over a scheme `V` étale over `X`
@@ -146,20 +146,20 @@ are the direct sum, over the morphisms `φ : V ⟶ U` over `X`, of the sections 
 regarded as étale over `U` through `φ`. -/
 theorem extensionByZeroDirectSumPresheaf_obj (F : (U.Etale)ᵒᵖ ⥤ A) (V : X.Etale) :
     (extensionByZeroDirectSumPresheaf j F).obj (op V) =
-      ∐ fun φ : V ⟶ smallEtaleSource j => F.obj (op (sourceDescend j φ)) :=
+      ∐ fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)) :=
   rfl
 
 /-- The restriction maps of `j_{p!} F` are the evident ones: a morphism `g : W ⟶ V` over `X`
 takes the summand indexed by `φ : V ⟶ U` into the summand indexed by `g ≫ φ`, through the map
 that `F` assigns to `AlgebraicGeometry.Scheme.Etale.sourceDescendMap`. -/
 theorem ι_comp_extensionByZeroDirectSumPresheaf_map (F : (U.Etale)ᵒᵖ ⥤ A) {V W : X.Etale}
-    (g : W ⟶ V) (φ : V ⟶ smallEtaleSource j) :
-    Sigma.ι (fun ψ : V ⟶ smallEtaleSource j => F.obj (op (sourceDescend j ψ))) φ ≫
+    (g : W ⟶ V) (φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
+    Sigma.ι (fun ψ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j ψ))) φ ≫
         (extensionByZeroDirectSumPresheaf j F).map g.op =
-      F.map (sourceDescendMap j g φ).op ≫
-        Sigma.ι (fun ψ : W ⟶ smallEtaleSource j => F.obj (op (sourceDescend j ψ))) (g ≫ φ) := by
-  have hι : ∀ {Y : X.Etale} (ψ : Y ⟶ smallEtaleSource j),
-      Sigma.ι (fun χ : Y ⟶ smallEtaleSource j => F.obj (op (sourceDescend j χ))) ψ ≫
+      F.map (AlgebraicGeometry.Scheme.Etale.sourceDescendMap j g φ).op ≫
+        Sigma.ι (fun ψ : W ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j ψ))) (g ≫ φ) := by
+  have hι : ∀ {Y : X.Etale} (ψ : Y ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j),
+      Sigma.ι (fun χ : Y ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j χ))) ψ ≫
         (extensionByZeroPresheafSectionIso j F Y).hom = extensionByZeroSummandInclusion j F ψ :=
     fun ψ => Sigma.ι_comp_desc (fun χ => extensionByZeroSummandInclusion j F χ) ψ
   change _ ≫ ((extensionByZeroPresheafSectionIso j F V).hom ≫
@@ -172,7 +172,7 @@ theorem ι_comp_extensionByZeroDirectSumPresheaf_map (F : (U.Etale)ᵒᵖ ⥤ A)
 /-- The presheaf-level extension by zero `j_{p!}` of Stacks Tag 0F4K as a functor on abelian
 presheaves: on `F` it is the presheaf whose sections over `V` are `⨁_{φ : V → U} F(V →^φ U)`. -/
 def extensionByZeroDirectSum : ((U.Etale)ᵒᵖ ⥤ A) ⥤ ((X.Etale)ᵒᵖ ⥤ A) :=
-  (smallEtaleCompose j).op.lan.copyObj (extensionByZeroDirectSumPresheaf j)
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.copyObj (extensionByZeroDirectSumPresheaf j)
     fun _ => Functor.isoCopyObj _ _ _
 
 /-- The functor `j_{p!}` sends `F` to the presheaf with sections
@@ -184,14 +184,14 @@ theorem extensionByZeroDirectSum_obj (F : (U.Etale)ᵒᵖ ⥤ A) :
 /-- The left Kan extension along composition with `j` is the functor `j_{p!}` of Stacks Tag
 0F4K. -/
 def lanIsoExtensionByZeroDirectSum :
-    (smallEtaleCompose j).op.lan ≅ extensionByZeroDirectSum.{w₂, w₁, u} j (A := A) :=
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan ≅ extensionByZeroDirectSum.{w₂, w₁, u} j (A := A) :=
   Functor.isoCopyObj _ _ _
 
 end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
@@ -202,12 +202,12 @@ presheaf `j_{p!}` whose sections over a scheme `V` étale over `X` are the direc
 schemes. -/
 @[stacks 03S4 "the sheafification of the direct-sum presheaf j_{p!} is a left adjoint of j^{-1}"]
 def extensionByZeroDirectSumAdj :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     sheafToPresheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
         extensionByZeroDirectSum j (A := AddCommGrpCat.{max (u + 1) v}) ⋙
         presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⊣
       etaleRestriction.{u, v} j :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   Adjunction.ofNatIsoLeft (extensionByZeroAdj.{u, v} j)
     (Functor.isoWhiskerLeft _ (Functor.isoWhiskerRight (lanIsoExtensionByZeroDirectSum j) _))
 

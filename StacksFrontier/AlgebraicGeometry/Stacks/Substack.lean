@@ -56,15 +56,17 @@ Stacks 04XB form; see that module for why they are not phrased through
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The restriction of the structure functor of an algebraic stack to the full subcategory
 selected by a property of its objects. -/
@@ -88,7 +90,7 @@ abbrev fullSubcategoryAlgebraicStack (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (P : ObjectProperty 𝒳.val.val.obj)
     (hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P)) :
     AlgebraicStacks.{u, w} B S hS :=
-  ⟨CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P) hP.choose, hP⟩
+  ⟨CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P) hP.choose, hP⟩
 
 /-- The canonical inclusion of the full subcategory selected by a property of the objects of an
 algebraic stack, as a 1-morphism of algebraic stacks. -/
@@ -182,3 +184,4 @@ abbrev IsLocallyClosedSubstack (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -63,17 +63,19 @@ the section already forces the base change of `a` to be invertible.
 * [Stacks Project, Tag 0AEH](https://stacks.math.columbia.edu/tag/0AEH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Preliminaries on schemes and on sieves -/
 
-private lemma exists_open_extension_of_isInducing {A A' : Scheme.{u}}
+private lemma exists_open_extension_of_isInducing {A A' : AlgebraicGeometry.Scheme.{u}}
     (j : A ⟶ A') (hj : Topology.IsInducing j.base) (V : A.Opens) :
     ∃ W : A'.Opens, j ⁻¹ᵁ W = V := by
   obtain ⟨W, hW, hpre⟩ := hj.isOpen_iff.mp V.is_open'
@@ -81,7 +83,7 @@ private lemma exists_open_extension_of_isInducing {A A' : Scheme.{u}}
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Lifting a morphism of schemes to the site -/
 
@@ -113,7 +115,7 @@ theorem exists_isIso_smallBaseChange_map_of_isInducing
   have hMw : yoneda.map prU ≫ U.obj.hom = yoneda.map prU' ≫ U'.obj.hom :=
     (U.property.rep.isPullback' U'.obj.hom).w
   have hprU : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map prU) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (U.property.rep.isPullback' U'.obj.hom).flip U'.property
@@ -193,7 +195,7 @@ theorem exists_isIso_smallBaseChange_map_of_isInducing
     AlgebraicGeometry.IsOpenImmersion.mono ((BigFppfOver.toScheme B S hS).map ιO)
   have hιOrange : Set.range ((BigFppfOver.toScheme B S hS).map ιO) = (O : Set _) := by
     rw [hιOmap]
-    exact Scheme.Opens.range_ι O
+    exact AlgebraicGeometry.Scheme.Opens.range_ι O
   let oChart : yoneda.obj MO ⟶ X.obj := yoneda.map ιO ≫ mChart
   have hoChart : oChart = yoneda.map ιO ≫ mChart := rfl
   have hWc : IsEtaleChart B S hS X.obj (CostructuredArrow.mk oChart) :=
@@ -218,7 +220,7 @@ theorem exists_isIso_smallBaseChange_map_of_isInducing
         ((BigFppfOver.toScheme B S hS).map c) ⁻¹ᵁ O := by
       rw [hO]
       exact ⟨w, rfl⟩
-    rw [hγmap, Scheme.Hom.comp_apply]
+    rw [hγmap, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hw
   have hρmap : (BigFppfOver.toScheme B S hS).map ρ ≫ (BigFppfOver.toScheme B S hS).map c =
       (BigFppfOver.toScheme B S hS).map (hrep.snd oChart) ≫
@@ -229,11 +231,11 @@ theorem exists_isIso_smallBaseChange_map_of_isInducing
     rintro y ⟨w, rfl⟩
     have h₁ : ((BigFppfOver.toScheme B S hS).map ρ ≫
         (BigFppfOver.toScheme B S hS).map c) w ∈ (O : Set _) := by
-      rw [hρmap, Scheme.Hom.comp_apply, ← hιOrange]
+      rw [hρmap, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hιOrange]
       exact ⟨_, rfl⟩
     have h₂ : (BigFppfOver.toScheme B S hS).map ρ w ∈
         ((BigFppfOver.toScheme B S hS).map c) ⁻¹ᵁ O := by
-      rwa [Scheme.Hom.comp_apply] at h₁
+      rwa [AlgebraicGeometry.Scheme.Hom.comp_apply] at h₁
     rwa [hO] at h₂
   -- the graph factors through the open subscheme
   obtain ⟨σ, hσ⟩ := exists_hom_of_toScheme_fac B S hS ιO γ
@@ -357,3 +359,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

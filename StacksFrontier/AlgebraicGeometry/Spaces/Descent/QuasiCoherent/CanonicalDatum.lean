@@ -59,15 +59,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04W5.**  The canonical descent datum `(M|_{Y i}, can)` of a quasi-coherent
@@ -76,7 +78,7 @@ the canonical comparison of the two inverse images of `M` on each pairwise fibre
 @[stacks 04W5 "the canonical descent datum"]
 def canonicalDescentDatum
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     DescentDatum B S hS Y f where
   F i := (modulePullback B S hS (f i)).obj M
   quasicoherent i :=
@@ -94,7 +96,7 @@ along `f i`. -/
 @[simp]
 theorem canonicalDescentDatum_F
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (i : I) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i : I) :
     (canonicalDescentDatum B S hS Y f M hM).F i =
       (modulePullback B S hS (f i)).obj M :=
   rfl
@@ -104,7 +106,7 @@ two inverse images of `M` to the pairwise fibre product. -/
 @[simp]
 theorem canonicalDescentDatum_transition
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (i j : I) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (i j : I) :
     (canonicalDescentDatum B S hS Y f M hM).transition i j =
       canonicalComparison (pairFst B S hS Y f i j) (pairSnd B S hS Y f i j) (f i) (f j)
         (pair_condition B S hS Y f i j) M :=
@@ -114,7 +116,7 @@ theorem canonicalDescentDatum_transition
 descent datum relative to the one-member family `{𝟙 X}`. -/
 @[stacks 04W5 "the trivial descent datum"]
 def trivialDescentDatum
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     DescentDatum B S hS (fun _ : PUnit.{v + 1} => X) (fun _ => 𝟙 X) :=
   canonicalDescentDatum B S hS _ _ M hM
 
@@ -124,16 +126,17 @@ isomorphic to the canonical descent datum of a quasi-coherent module on the targ
 def IsEffective
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
     (D : DescentDatum B S hS Y f) : Prop :=
-  ∃ (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite),
+  ∃ (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
     Nonempty (D ≅ canonicalDescentDatum B S hS Y f M hM)
 
 /-- A canonical descent datum is effective. -/
 theorem isEffective_canonicalDescentDatum
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsEffective B S hS Y f (canonicalDescentDatum B S hS Y f M hM) :=
   ⟨M, hM, ⟨Iso.refl _⟩⟩
 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

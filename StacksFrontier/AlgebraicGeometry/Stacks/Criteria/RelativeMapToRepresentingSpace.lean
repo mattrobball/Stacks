@@ -48,15 +48,17 @@ over `Z`, that is a morphism `x_α : Z ⟶ X_y` of algebraic spaces over `U`.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
   (F : 𝒳 ⥤ᵇ 𝒴) {U : BigFppfOver B S hS}
@@ -72,7 +74,7 @@ projection. -/
 def relativeObj (Z : BigFppfOver B U.left.obj U.left.property) (x : 𝒳.obj)
     (hx : 𝒳.p.obj x = (Over.map U.hom).obj Z) (α : y.obj Z ≅ F.toFunctor.obj x)
     (hα : 𝒴.p.IsHomLift (𝟙 ((Over.map U.hom).obj Z)) α.hom) :
-    TwoFibreProductOver (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor where
+    CategoryTheory.TwoFibreProductOver (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor where
   base := (Over.map U.hom).obj Z
   x := Z
   y := x
@@ -116,7 +118,7 @@ lemma relativeObj_iso {Z : BigFppfOver B U.left.obj U.left.property} {x : 𝒳.o
 lemma psiIso_hom_app_relativeObj {Z : BigFppfOver B U.left.obj U.left.property} {x : 𝒳.obj}
     {hx : 𝒳.p.obj x = (Over.map U.hom).obj Z} {α : y.obj Z ≅ F.toFunctor.obj x}
     {hα : 𝒴.p.IsHomLift (𝟙 ((Over.map U.hom).obj Z)) α.hom} :
-    (TwoFibreProductOver.psiIso (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).hom.app
+    (CategoryTheory.TwoFibreProductOver.psiIso (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor).hom.app
       (relativeObj F y Z x hx α hα) = α.hom := rfl
 
 /-- A morphism `g : Z' ⟶ Z` of schemes over `U` together with a morphism `a : x' ⟶ x` of `𝒳`
@@ -164,8 +166,8 @@ lemma relativeObjHom_b {Z Z' : BigFppfOver B U.left.obj U.left.property} {x x' :
 variable (F y) {Xy : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u}
 
 variable (e : StacksRepresentableCFG.EquivalenceOver
-  (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
-  (presheafOfCategories (Xy ⋙ typeToCat)).p)
+  (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
+  (CategoryTheory.presheafOfCategories (Xy ⋙ typeToCat)).p)
 
 /-- The section of `X_y` over `Z` named by the object `ξ = (Z, Z → U, x, α)`: carry `ξ` through
 the equivalence exhibiting `X_y` as representing the 2-fibre product and read off the element of
@@ -173,7 +175,7 @@ the equivalence exhibiting `X_y` as representing the 2-fibre product and read of
 def relativeSection (Z : BigFppfOver B U.left.obj U.left.property) (x : 𝒳.obj)
     (hx : 𝒳.p.obj x = (Over.map U.hom).obj Z) (α : y.obj Z ≅ F.toFunctor.obj x)
     (hα : 𝒴.p.IsHomLift (𝟙 ((Over.map U.hom).obj Z)) α.hom) : Xy.obj (op Z) :=
-  PresheafOfCategories.sectionOfObj e (relativeObj F y Z x hx α hα) rfl
+  CategoryTheory.PresheafOfCategories.sectionOfObj e (relativeObj F y Z x hx α hα) rfl
 
 variable {F y e}
 
@@ -189,7 +191,7 @@ theorem relativeSection_map {Z Z' : BigFppfOver B U.left.obj U.left.property} {x
     (w : y.map g ≫ α.hom = α'.hom ≫ F.toFunctor.map a) :
     relativeSection F y e Z' x' hx' α' hα' =
       Xy.map g.op (relativeSection F y e Z x hx α hα) :=
-  PresheafOfCategories.sectionOfObj_map (W := Z) (W' := Z') e rfl rfl g _
+  CategoryTheory.PresheafOfCategories.sectionOfObj_map (W := Z) (W' := Z') e rfl rfl g _
     (.map (relativeObjHom (hx := hx) (hx' := hx') (hα := hα) (hα' := hα') g a ha w))
 
 /-- **The section named by `ξ` depends only on the isomorphism class of `ξ`.** Two sets of
@@ -213,8 +215,8 @@ by the section of `X_y` over `Z` that `ξ = (Z, Z → U, x, α)` names. -/
 @[stacks 06CK "the morphism x_α of the left-hand diagram"]
 def relativeMap (F : 𝒳 ⥤ᵇ 𝒴) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
-      (presheafOfCategories (Xy ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y F.toFunctor)
+      (CategoryTheory.presheafOfCategories (Xy ⋙ typeToCat)).p)
     (hXy : IsAlgebraicSpace B U.left.obj U.left.property Xy)
     (Z : BigFppfOver B U.left.obj U.left.property) (x : 𝒳.obj)
     (hx : 𝒳.p.obj x = (Over.map U.hom).obj Z) (α : y.obj Z ≅ F.toFunctor.obj x)
@@ -237,3 +239,4 @@ lemma yonedaEquiv_relativeMap_hom {hXy : IsAlgebraicSpace B U.left.obj U.left.pr
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

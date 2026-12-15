@@ -32,7 +32,8 @@ required to be small.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,11 +46,12 @@ scheme has enough points. -/
 @[stacks 06VX "big_affine_etale"]
 public theorem bigAffineEtale_hasConservativeFamily
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    GrothendieckTopology.HasConservativeFamily.{u + 1}
+    CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1}
       (AlgebraicGeometry.BigAffineEtale.topology B S hS) :=
-  Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
+  CategoryTheory.Precoverage.hasConservativeFamily_toGrothendieck_of_finite.{u + 1, u, u + 1} _
     fun _ _ hR ↦ by
       obtain ⟨E, hEq, hCov⟩ := (AlgebraicGeometry.BigAffineEtale.mem_precoverage_iff B S hS).mp hR
       exact ⟨E, hCov.2.2.1, hEq⟩
 
 end AlgebraicGeometry
+end Stacks

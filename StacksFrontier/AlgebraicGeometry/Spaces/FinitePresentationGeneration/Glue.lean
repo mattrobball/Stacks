@@ -73,18 +73,20 @@ not instances for `AlgebraicGeometry.Space.smallEtaleRingedSite` and are restate
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -99,7 +101,7 @@ variable (GU : Modules.{u, u} B S hS (edsOpen B S hS hsq).obj (edsOpen B S hS hs
 /-- The first map `j_{V!} q_!(H|_P) ⟶ j_{U!}G_U` of the glueing pushout of an elementary
 distinguished square: `CategoryTheory.GlueSquare.glueLeft` for its square of restrictions. -/
 abbrev edsGlueLeft :=
-  GlueSquare.glueLeft
+  CategoryTheory.GlueSquare.glueLeft
     (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsFst B S hS hsq) (isEtale_edsFst B S hS hsq))
@@ -116,14 +118,14 @@ abbrev edsGlueLeft :=
 /-- The second map `j_{V!} q_!(H|_P) ⟶ j_{V!}H` of the glueing pushout of an elementary
 distinguished square: extension by zero of the counit of `q_!`. -/
 abbrev edsGlueRight :=
-  GlueSquare.glueRight
+  CategoryTheory.GlueSquare.glueRight
     (LV := etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq) (isEtale_edsSnd B S hS hsq))
     (etaleModuleLowerShriekAdjunction B S hS (edsSnd B S hS hsq) (isEtale_edsSnd B S hS hsq)) H
 
 /-- The comparison `α_U : G_U ⟶ G|_U` of the glueing of an elementary distinguished square. -/
 abbrev edsGlueαU :=
-  GlueSquare.glueαU
+  CategoryTheory.GlueSquare.glueαU
     (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsFst B S hS hsq) (isEtale_edsFst B S hS hsq))
@@ -139,7 +141,7 @@ abbrev edsGlueαU :=
 
 /-- The comparison `α_V : H ⟶ G|_V` of the glueing of an elementary distinguished square. -/
 abbrev edsGlueαV :=
-  GlueSquare.glueαV
+  CategoryTheory.GlueSquare.glueαV
     (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq))
     (etaleModulePullback.{u, u} B S hS (edsFst B S hS hsq) (isEtale_edsFst B S hS hsq))
@@ -306,7 +308,7 @@ theorem isIso_edsGlueαV : IsIso (edsGlueαV B S hS hsq GU H θ) := by
   have hU := isIso_edsGlueαU B S hS hsq GU H θ
   have hP : IsIso ((etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
       (isEtale_edsSnd B S hS hsq)).map (edsGlueαV B S hS hsq GU H θ)) := by
-    rw [GlueSquare.r₂_map_glueαV]
+    rw [CategoryTheory.GlueSquare.r₂_map_glueαV]
     infer_instance
   have hP' : IsIso ((SheafOfModules.toSheaf (etaleRingSheaf B S hS (edsInter B S hS hsq))).map
       ((etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
@@ -362,9 +364,10 @@ theorem exists_glue_hom_of_isElementaryDistinguishedSquare
           (isEtale_edsEtaleHom B S hS hsq)).map ψ = ψV :=
   ⟨_, _, edsGlueαU B S hS hsq GU H θ, edsGlueαV B S hS hsq GU H θ,
     isIso_edsGlueαU B S hS hsq GU H θ, isIso_edsGlueαV B S hS hsq GU H θ,
-    GlueSquare.glueαU_comp_map_glueDesc _ _ _ _ _ _ _ _ _ _ GU H θ F ψU ψV hθ,
-    GlueSquare.glueαV_comp_map_glueDesc _ _ _ _ _ _ _ _ _ _ GU H θ F ψU ψV hθ⟩
+    CategoryTheory.GlueSquare.glueαU_comp_map_glueDesc _ _ _ _ _ _ _ _ _ _ GU H θ F ψU ψV hθ,
+    CategoryTheory.GlueSquare.glueαV_comp_map_glueDesc _ _ _ _ _ _ _ _ _ _ GU H θ F ψU ψV hθ⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

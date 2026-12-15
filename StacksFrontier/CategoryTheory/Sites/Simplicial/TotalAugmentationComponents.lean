@@ -72,9 +72,10 @@ and stating something weaker would be a shadow of it.
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -146,8 +147,8 @@ def componentDirectImageTransitionMap (F : Sheaf (situation C).totalTopology (Ty
   let e (k : SimplexCategory) :
       (SimplicialSiteSituation.componentMorphism (situation C) k).inverseImage.obj F ≅
         ((situation C).restrict k).obj F :=
-    (((situation C).inclusion k).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-      (Type u) ((situation C).componentTopology k) (situation C).totalTopology).app F
+    ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous ((situation C).inclusion k)
+      (Type u) ((situation C).componentTopology k) (situation C).totalTopology)).app F
   exact (SimplicialSiteSituation.Augmentation.componentAugmentation
         (situation C) D K a m).pushforward.map
       (f.adj.homEquiv _ _
@@ -186,3 +187,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

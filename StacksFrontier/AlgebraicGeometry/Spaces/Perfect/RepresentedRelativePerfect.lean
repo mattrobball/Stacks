@@ -21,6 +21,7 @@ the represented morphism.
   `Lε^* E` is perfect relative to `yoneda.obj T'` if and only if `E` is `Y_0`-perfect.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -36,35 +37,36 @@ attribute [local instance] AlgebraicGeometry.Space.sheafTensor_additive_inverseI
 attribute [local instance] AlgebraicGeometry.RingedSite.sliceHasSheafify
   AlgebraicGeometry.RingedSite.sliceWEqualsLocallyBijective
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (g : T ⟶ T')
 
 /-- For `g₀ : X_0 ⟶ Y_0` flat and locally of finite presentation, `E ∈ D(𝒪_{X_0})` is
 `Y_0`-perfect exactly when `Lε^* E` is perfect relative to `yoneda.obj T'` along the represented
 morphism. -/
 theorem isPerfectRelativeToCanonical_representedZariskiDerivedPullback_iff
-    [Flat ((BigFppfOver.toScheme B S hS).map g)]
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
     (hfl : IsFlat B S hS (representedSpaceMap B S hS g).hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS (representedSpaceMap B S hS g).hom)
     (E : DerivedCategory (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Modules) :
     IsPerfectRelativeToCanonical.{u, u + 1, u + 1} B S hS (representedSpaceMap B S hS g) hfl hlfp
         ((representedZariskiDerivedPullback B S hS T).obj E) ↔
-      ((BigFppfOver.toScheme B S hS).map g).IsPerfectRelativeTo
+      (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo ((BigFppfOver.toScheme B S hS).map g)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u}
           (RingedSpace.inverseImage
             (representedSchemeRepresentedZariskiRingedToposHom B S hS T').toRingedSpace
-            ((BigFppfOver.toScheme B S hS).map g).base)) E :=
+            ((BigFppfOver.toScheme B S hS).map g).base)) E) :=
   and_congr (isPseudoCoherent_representedZariskiDerivedPullback_iff T E)
     ((locallyHasFiniteTorDimension_derivedScalarRestriction_iff_representedZariskiDerivedPullback g
       (canonicalSliceDerivedTensorProduct B S hS (representedSpaceMap B S hS g)) E).symm.trans
@@ -74,3 +76,4 @@ theorem isPerfectRelativeToCanonical_representedZariskiDerivedPullback_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

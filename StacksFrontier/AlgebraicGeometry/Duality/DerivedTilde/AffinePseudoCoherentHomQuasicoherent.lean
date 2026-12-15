@@ -65,15 +65,17 @@ the two proofs are the same and the public statement to prefer is the one in tha
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 06Z0].** Every cohomology sheaf of the image of a complex of `R`-modules under
 derived sheafification is quasi-coherent: the object is isomorphic to one of the form `Q(P^•)`,
@@ -84,22 +86,22 @@ standard model of the derived category because the file carrying that statement 
 locally small model as a global instance. -/
 theorem isQuasicoherent_homology_tildeDerived (R : CommRingCat.{u})
     (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M)) := by
+    SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) := by
   obtain ⟨P, ⟨e⟩⟩ : (DerivedCategory.Q (C := ModuleCat.{u} R)).essImage M :=
     Functor.EssSurj.mem_essImage (F := DerivedCategory.Q) M
-  let F := tilde.functor R
-  let ε : (DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+  let F := AlgebraicGeometry.tilde.functor R
+  let ε : (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       (F.mapDerivedCategory.obj M) ≅ F.obj (P.homology n) :=
-    (DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso
         (F.mapDerivedCategory.mapIso e.symm) ≪≫
-      (DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
+      (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso
         (F.mapDerivedCategoryFactors.app P) ≪≫
       (DerivedCategory.homologyFunctorFactors _ n).app
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≪≫
       (P.sc n).mapHomologyIso F
-  exact (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso ε.symm inferInstance
+  exact (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso ε.symm inferInstance
 
 /-- **Part (1) of [Stacks, Tag 0A6H], the quasi-coherence half, on an affine scheme.** For `K`
 pseudo-coherent and `L` bounded below in `D(R)`, every cohomology sheaf of
@@ -109,18 +111,18 @@ The comparison `AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso` identi
 with a sheafification, whose cohomology sheaves are quasi-coherent, and quasi-coherence is closed
 under isomorphisms. -/
 theorem isQuasicoherent_homology_affinePseudoCoherentDerivedSheafHom (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) (n : ℤ) :
-    SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-            (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-              ((tilde.functor R).mapDerivedCategory.obj L))) :=
-  (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
+    SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+            (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+              ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L))) :=
+  (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso
       (affinePseudoCoherentDerivedSheafHomIso R K L hK hL)).symm
     (isQuasicoherent_homology_tildeDerived R _ n)
 
@@ -134,15 +136,15 @@ and a representative `J` of `L` vanishing below `a`. The Hom complex `Hom^•(E,
 associated complex of sheaves vanishes below `a - b` too. The comparison carries that bound back
 to the derived internal Hom. -/
 theorem isBoundedBelow_affinePseudoCoherentDerivedSheafHom (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) :
     DerivedCategoryB.IsBoundedBelow
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-          (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-            ((tilde.functor R).mapDerivedCategory.obj L)) := by
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+          (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) := by
   obtain ⟨E, hE, ⟨eE⟩⟩ := id hK
   obtain ⟨b, hb⟩ := hE.upperBound
   obtain ⟨a, ha⟩ := id hL
@@ -155,24 +157,24 @@ theorem isBoundedBelow_affinePseudoCoherentDerivedSheafHom (R : CommRingCat.{u})
       (CochainComplex.HomComplexR (R : Type u) E J) (a - b) :=
     StacksDraft.DerivedHom.homComplexR_isStrictlyGE E J b a hb hJ
   have hCt : CochainComplex.IsStrictlyGE
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (CochainComplex.HomComplexR (R : Type u) E J)) (a - b) := by
     rw [CochainComplex.isStrictlyGE_iff]
     intro i hi
-    exact (tilde.functor R).map_isZero
+    exact (AlgebraicGeometry.tilde.functor R).map_isZero
       ((CochainComplex.HomComplexR (R : Type u) E J).isZero_of_isStrictlyGE (a - b) i hi)
   let ι := affinePseudoCoherentDerivedSheafHomIso R K L hK hL ≪≫
-    (tilde.functor R).mapDerivedCategory.mapIso
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso
       ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.mapIso
           (Iso.prod eE.op eJ) ≪≫
         (StacksDraft.DerivedHom.projectiveHomComparison (R := R)).iso E J b) ≪≫
-    (tilde.functor R).mapDerivedCategoryFactors.app
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
       (CochainComplex.HomComplexR (R : Type u) E J)
   have hGE : (DerivedCategory.TStructure.t).IsGE
-      ((((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
+      ((((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)) ⋙
         DerivedCategory.Q).obj (CochainComplex.HomComplexR (R : Type u) E J)) (a - b) :=
     inferInstanceAs ((DerivedCategory.TStructure.t).IsGE
-      (DerivedCategory.Q.obj (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (CochainComplex.HomComplexR (R : Type u) E J))) (a - b))
   have hres := DerivedCategory.TStructure.t.isGE_of_iso ι.symm (a - b)
   exact ⟨a - b, (DerivedCategory.isGE_iff _ (a - b)).1 hres⟩
@@ -189,19 +191,20 @@ module-level objects `K` and `L`; the form for a pseudo-coherent object of `D(�
 on an arbitrary scheme is `AlgebraicGeometry.derivedCategoryB_derivedSheafHom_of_isPseudoCoherent`
 with `AlgebraicGeometry.isLocallyBoundedBelow_derivedSheafHom_of_isPseudoCoherent`. -/
 theorem derivedCategoryBPlus_affinePseudoCoherentDerivedSheafHom (R : CommRingCat.{u})
-    [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (K L : DerivedCategory (ModuleCat.{u} R))
     (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (hL : (DerivedCategory.TStructure.t).plus L) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-          (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-            ((tilde.functor R).mapDerivedCategory.obj L)) :=
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+          (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) :=
   ⟨isBoundedBelow_affinePseudoCoherentDerivedSheafHom R K L hK hL,
     isQuasicoherent_homology_affinePseudoCoherentDerivedSheafHom R K L hK hL⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

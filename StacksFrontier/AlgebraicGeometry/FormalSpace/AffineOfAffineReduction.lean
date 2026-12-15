@@ -91,15 +91,17 @@ Stacks 06AD for algebraic spaces is used in the form the source cites.
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness and quasi-separatedness from the reduction -/
 
@@ -123,8 +125,8 @@ affine, hence quasi-compact; the universe-lifted Yoneda embedding is fully faith
 underlying-scheme functor preserves fibre products, so the cartesian square of presheaves the
 condition quantifies over is the image of a cartesian square of schemes. -/
 theorem hasQuasiCompactIntersectionsULift_uliftYoneda_of_isAffine
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    HasQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z)
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    HasQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z)
       ((uliftYoneda.{u + 1}).obj T) := by
   have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -132,7 +134,7 @@ theorem hasQuasiCompactIntersectionsULift_uliftYoneda_of_isAffine
   obtain ⟨a₀, ha₀⟩ := (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).map_surjective a
   obtain ⟨b₀, hb₀⟩ := (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).map_surjective b
   subst ha₀ hb₀
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := IsAffine.of_isPullback
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := AlgebraicGeometry.IsAffine.of_isPullback
     ((sq.of_map_of_faithful (uliftYoneda.{u + 1} (C := BigFppfOver B S hS))).map
       (BigFppfOver.toScheme B S hS))
   infer_instance
@@ -144,13 +146,13 @@ fibre product of affines. -/
 theorem isQuasiSeparated_of_isReduction_uliftYoneda_of_isAffine
     {X Xred : FppfSheaf B S hS} {i : Xred ⟶ X} (hi : IsReduction B S hS X Xred i)
     {T : BigFppfOver B S hS} (eT : (uliftYoneda.{u + 1}).obj T ≅ Xred.obj)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsQuasiSeparated B S hS X := by
-  have hXred : HasQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z)
+  have hXred : HasQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z)
       Xred.obj :=
     hasQuasiCompactIntersectionsULift_of_mono B S hS _ eT.inv
       (hasQuasiCompactIntersectionsULift_uliftYoneda_of_isAffine B S hS T hT)
-  have hXsp : HasQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z)
+  have hXsp : HasQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z)
       X.obj :=
     hasQuasiCompactIntersectionsULift_of_isReduction B S hS _
       (fun W hW ↦ @isAffine_toScheme_obj_siteReduction B S hS W hW) hi hXred
@@ -212,13 +214,13 @@ theorem isRepresentableThickeningULift_liftSheafMap_of_isThickeningHom
       ((liftSheafFunctor B S hS).map f).hom := by
   have hci : Space.IsClosedImmersion B S hS f.hom := hf.isClosedImmersion
   have hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom :=
     (Space.surjective_iff_pointsMap_surjective B S hS W.property W'.property f.hom
       hci.rep).2 hf.surjective_pointsMap
   refine (Space.relative_uliftYoneda_whiskerRight_iff' B S hS
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f.hom).mpr ⟨hci.rep, ?_⟩
   intro a b g fst snd hpb
   exact ⟨hci.property g fst snd hpb, (hsurj.property g fst snd hpb).surj⟩
@@ -236,7 +238,7 @@ that the source's Stacks 07VU makes; only the closed-immersion case is needed, a
 `AlgebraicGeometry.FormalSpace.isAffineOfSurjectiveClosedImmersion` proves it. -/
 theorem isAffineFormalAlgebraicSpace_liftSheaf_of_isRepresentableThickening_uliftYoneda
     {W : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {s : yonedaSheaf B S hS T ⟶ liftSheaf B S hS W}
     (hs : Space.IsRepresentableThickeningULift.{u + 1} B S hS s.hom)
     (haff : IsAffineOfSurjectiveClosedImmersion B S hS) :
@@ -279,7 +281,7 @@ affine object of the site.** The base change is a closed subscheme of that affin
 affine, and it is a representable thickening of the first space. -/
 private theorem isAffineFormalAlgebraicSpace_liftSheaf_of_isRepresentableThickening_baseChange
     {W W' : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (q : W ⟶ W')
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (q : W ⟶ W')
     (hq : Space.IsRepresentableThickeningULift.{u + 1} B S hS
       ((liftSheafFunctor B S hS).map q).hom)
     {t : yonedaSheaf B S hS T ⟶ liftSheaf B S hS W'}
@@ -289,8 +291,8 @@ private theorem isAffineFormalAlgebraicSpace_liftSheaf_of_isRepresentableThicken
   have hsq := hq.rep.isPullback t.hom
   have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       (hq.rep.snd t.hom)) := (hq.property _ _ _ hsq).1
-  have hPaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (hq.rep.pullback t.hom)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hq.rep.snd t.hom))
+  have hPaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hq.rep.pullback t.hom)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hq.rep.snd t.hom))
   exact isAffineFormalAlgebraicSpace_liftSheaf_of_isRepresentableThickening_uliftYoneda
     B S hS hPaff (s := ⟨hq.rep.fst t.hom⟩)
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq.flip ht) haff
@@ -323,7 +325,7 @@ theorem isAffineFormalAlgebraicSpace_of_isReduction_uliftYoneda_of_isAffine
     {X Xred : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     {i : Xred ⟶ X} (hi : IsReduction B S hS X Xred i)
     {T : BigFppfOver B S hS} (eT : (uliftYoneda.{u + 1}).obj T ≅ Xred.obj)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (haff : IsAffineOfSurjectiveClosedImmersion B S hS) :
     IsAffineFormalAlgebraicSpace B S hS X := by
   classical
@@ -347,7 +349,7 @@ theorem isAffineFormalAlgebraicSpace_of_isReduction_uliftYoneda_of_isAffine
   obtain ⟨l₀, g₀, hg₀⟩ := compact_map_factors_through_filtered_colimit E
     (fun _ _ g ↦ hEmono _ _ g) T (BigFppfOver.isQuasiCompactObject_of_compactSpace B S hS T hTqc)
     ((yonedaSheafIsoSheafifiedYoneda B S hS T).inv ≫ iT ≫ eX.hom)
-  have : Mono (colimit.ι E l₀) := Sheaf.mono_colimit_ι_of_mono_transition E hEmono l₀
+  have : Mono (colimit.ι E l₀) := CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition E hEmono l₀
   set s₀ : yonedaSheaf B S hS T ⟶ E.obj l₀ :=
     (yonedaSheafIsoSheafifiedYoneda B S hS T).hom ≫ g₀ with hs₀
   have hs₀eq : s₀ ≫ (colimit.ι E l₀ ≫ eX.inv) = iT := by
@@ -373,7 +375,7 @@ Stacks 0AIN, and two reductions of one sheaf are isomorphic. -/
 theorem exists_isAffine_uliftYoneda_iso_of_isAffineFormalAlgebraicSpace
     {X Xred : FppfSheaf B S hS} {i : Xred ⟶ X} (hi : IsReduction B S hS X Xred i)
     (hX : IsAffineFormalAlgebraicSpace B S hS X) :
-    ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+    ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       Nonempty ((uliftYoneda.{u + 1}).obj T ≅ Xred.obj) := by
   obtain ⟨T, g, -, hTaff, -, hgred⟩ :=
     exists_isReduction_reduced_affine_siteObject_of_isAffineFormal B S hS X hX
@@ -397,7 +399,7 @@ theorem isAffineFormalAlgebraicSpace_iff_isAffine_reduction
     {X Xred : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X)
     {i : Xred ⟶ X} (hi : IsReduction B S hS X Xred i) :
     IsAffineFormalAlgebraicSpace B S hS X ↔
-      ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
         Nonempty ((uliftYoneda.{u + 1}).obj T ≅ Xred.obj) := by
   refine ⟨exists_isAffine_uliftYoneda_iso_of_isAffineFormalAlgebraicSpace B S hS hi, ?_⟩
   rintro ⟨T, hTaff, ⟨eT⟩⟩
@@ -407,3 +409,4 @@ theorem isAffineFormalAlgebraicSpace_iff_isAffine_reduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

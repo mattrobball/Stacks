@@ -101,7 +101,7 @@ is the statement of no tag.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (twistingSheaf twistSheafOfModules twistedGlobalSections)
 open Stacks.SheafOfModules.TensorStalkRingedSpace
   (toTensorSheafSection tensorSheafMap_app_toTensorSheafSection)

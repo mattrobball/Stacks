@@ -55,11 +55,13 @@ family of schemes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 add_to_stacks 020Y "the inverse-image formula"
@@ -91,7 +93,7 @@ private instance smallZariskiInclusion_preservesEqualizers :
   preservesEqualizers_of_preservesPullbacks_and_binaryProducts _
 
 private instance overMap_preservesLimitsOfConnectedShape
-    (I : Type*) [SmallCategory I] [IsConnected I]
+    (I : Type*) [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over (⟨T.obj, T.property⟩ : B.Schemes))]
     [HasLimitsOfShape I (Over (⟨S.obj, S.property⟩ : B.Schemes))] :
     PreservesLimitsOfShape I (Over.map f) := by
@@ -134,19 +136,19 @@ public instance smallZariskiToBigZariskiFunctor_isCocontinuous :
   have hER : E.presieve₀ ≤ R := by simpa [hQE] using hQR
   let E' : PreZeroHypercover.{u + 1} X :=
     ⟨E.I₀, fun i => ⟨Over.mk ((E.f i).left ≫ X.obj.hom), by
-      change IsOpenImmersion (B.inclusion.map ((E.f i).left ≫ X.obj.hom))
-      have hEi : IsOpenImmersion (B.inclusion.map (E.f i).left) := by
+      change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map ((E.f i).left ≫ X.obj.hom))
+      have hEi : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (E.f i).left) := by
         have hZ : IsZariskiCovering
             ⟨(Over.forget (⟨S.obj, S.property⟩ : B.Schemes)).obj
                 ((smallZariskiToBigZariskiFunctor B T S f).obj X),
               E.map (Over.forget (⟨S.obj, S.property⟩ : B.Schemes))⟩ := hE.1
         change
           (E.map (BigZariskiOver.toScheme B S.obj S.property)).presieve₀ ∈
-            Scheme.zariskiPretopology
+            AlgebraicGeometry.Scheme.zariskiPretopology
               ((BigZariskiOver.toScheme B S.obj S.property).obj
                 ((smallZariskiToBigZariskiFunctor B T S f).obj X)) at hZ
         exact hZ.2 ((E.map (BigZariskiOver.toScheme B S.obj S.property)).presieve₀_f i)
-      have hX : IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
+      have hX : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
       rw [Functor.map_comp]
       infer_instance⟩,
       fun i => CategoryTheory.ObjectProperty.homMk (Over.homMk (E.f i).left rfl)⟩
@@ -230,12 +232,12 @@ public noncomputable def smallZariskiToBigZariskiMorphism :
   { pushforward := (smallZariskiToBigZariskiFunctor B T S f).sheafPushforwardCocontinuous
       (Type (u + 1)) (SmallZariski.topology B T.obj T.property)
       (BigZariskiOver.topology B S.obj S.property)
-    inverseImage := (smallZariskiToBigZariskiFunctor B T S f).sheafPullbackCocontinuous
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (smallZariskiToBigZariskiFunctor B T S f)
       (Type (u + 1)) (SmallZariski.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)
-    adj := (smallZariskiToBigZariskiFunctor B T S f).sheafAdjunctionPullbackCocontinuous
+      (BigZariskiOver.topology B S.obj S.property))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (smallZariskiToBigZariskiFunctor B T S f)
       (Type (u + 1)) (SmallZariski.topology B T.obj T.property)
-      (BigZariskiOver.topology B S.obj S.property)
+      (BigZariskiOver.topology B S.obj S.property))
     preservesFiniteLimits := by infer_instance }
 
 /-- The left adjoint `i_{f,!}` of inverse image. -/
@@ -251,14 +253,14 @@ public noncomputable abbrev smallZariskiToBigZariskiLowerShriek :
 public noncomputable def smallZariskiToBigZariskiLowerShriekAdjunction :
     smallZariskiToBigZariskiLowerShriek B T S f ⊣
       (smallZariskiToBigZariskiMorphism B T S f).inverseImage :=
-  (((smallZariskiToBigZariskiFunctor B T S f).sheafAdjunctionLowerShriek
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (smallZariskiToBigZariskiFunctor B T S f)
     (Type (u + 1)) (SmallZariski.topology B T.obj T.property)
-    (BigZariskiOver.topology B S.obj S.property)).ofNatIsoLeft
+    (BigZariskiOver.topology B S.obj S.property))).ofNatIsoLeft
       (Functor.sheafPullbackConstruction.sheafPullbackIso
         (smallZariskiToBigZariskiFunctor B T S f) (Type (u + 1))
         (SmallZariski.topology B T.obj T.property)
         (BigZariskiOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
       (smallZariskiToBigZariskiFunctor B T S f) (Type (u + 1))
       (SmallZariski.topology B T.obj T.property) (BigZariskiOver.topology B S.obj S.property)).symm
 
@@ -267,7 +269,7 @@ public noncomputable def smallZariskiToBigZariskiLowerShriekAdjunction :
 public instance smallZariskiToBigZariskiLowerShriek_preservesPullbacks :
     PreservesLimitsOfShape WalkingCospan
       (smallZariskiToBigZariskiLowerShriek B T S f) :=
-  Functor.preservesLimitsOfShape_sheafPullback
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (smallZariskiToBigZariskiFunctor B T S f)
     (SmallZariski.topology B T.obj T.property)
     (BigZariskiOver.topology B S.obj S.property) (I := WalkingCospan)
@@ -277,10 +279,11 @@ public instance smallZariskiToBigZariskiLowerShriek_preservesPullbacks :
 public instance smallZariskiToBigZariskiLowerShriek_preservesEqualizers :
     PreservesLimitsOfShape WalkingParallelPair
       (smallZariskiToBigZariskiLowerShriek B T S f) :=
-  Functor.preservesLimitsOfShape_sheafPullback
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback
     (smallZariskiToBigZariskiFunctor B T S f)
     (SmallZariski.topology B T.obj T.property)
     (BigZariskiOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 
 end AlgebraicGeometry
+end Stacks

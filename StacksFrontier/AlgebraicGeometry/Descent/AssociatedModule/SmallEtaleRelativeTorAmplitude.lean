@@ -122,9 +122,10 @@ categories have independent hom universes, as everywhere in this development.
 * [Stacks Project, Tag 05V5](https://stacks.math.columbia.edu/tag/05V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u d e
 
@@ -544,3 +545,4 @@ end TorAmplitude
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

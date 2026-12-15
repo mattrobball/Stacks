@@ -32,15 +32,17 @@ points of `p⁻¹(W)`.
   solves Stacks 0CQ7 over every `V ⊆ Y` covered by the image of `p⁻¹(W)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The element of `Y` named by a 1-morphism `f : 𝒳 ⟶ Y` at an object of `𝒳`. -/
 abbrev algebraicSpaceStackSection {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -154,7 +156,7 @@ theorem HasProperCompactifiableCover.of_section_preimage {Y Y' : (BigFppfOver B 
     exact Bicategory.InducedBicategory.hom_ext (hom_eq_of_hom₂ B S hS e.hom.hom)
   have hpW : Space.IsProper B S hS (W.fromPreimage p) :=
     Space.isProper_of_isPullback B S hS hW'.1 hY' hW.1 hY
-      (Subfunctor.isPullback_fromPreimage W p).flip hp
+      (CategoryTheory.Subfunctor.isPullback_fromPreimage W p).flip hp
   have hxp : IsProper B S hS x :=
     isProper_of_comp_of_isSeparated B S hS x fW
       (by rw [hcomp]; exact (isProper_algebraicSpaceStackMap_iff.{u, w} B S hS _ _ _).2 hpW)
@@ -164,3 +166,4 @@ theorem HasProperCompactifiableCover.of_section_preimage {Y Y' : (BigFppfOver B 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

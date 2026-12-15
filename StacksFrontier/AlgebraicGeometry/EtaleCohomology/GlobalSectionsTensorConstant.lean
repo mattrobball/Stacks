@@ -124,8 +124,8 @@ universe, so [Stacks, Tag 03Q5] applies to it.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -460,7 +460,7 @@ noncomputable def tensorPsh (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) :
 
 /-- Evaluating `tensorPsh P` at an object of the site is tensoring by the sections over it. -/
 theorem tensorPsh_comp_evaluation (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) (U : Cᵒᵖ) :
-    tensorPsh P ⋙ (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj U
+    tensorPsh P ⋙ (CategoryTheory.evaluation Cᵒᵖ AddCommGrpCat.{w}).obj U
       = tensorConstLeft (P.obj U : Type w) := rfl
 
 noncomputable instance preservesColimitsOfShape_tensorPsh (P : Cᵒᵖ ⥤ AddCommGrpCat.{w})
@@ -536,7 +536,7 @@ a class. -/
 theorem hasWeakSheafify_smallEtaleTopology (X : Scheme.{u}) :
     HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
   let : HasSheafify X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology X
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology X
   inferInstance
 
 attribute [local instance 3000] hasWeakSheafify_smallEtaleTopology

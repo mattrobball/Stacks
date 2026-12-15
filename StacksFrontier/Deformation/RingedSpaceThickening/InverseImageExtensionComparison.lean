@@ -173,50 +173,50 @@ two spellings is carried by different instance terms, which blocks rewriting. -/
 
 /-- The components of the unit section. -/
 theorem extFst_one (X : Cᵒᵖ) :
-    sqZeroExtFst (M := modules d.N) (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 1 := rfl
+    PresheafOfModules.sqZeroExtFst (M := modules d.N) (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 1 := rfl
 
 /-- The module component of the unit section vanishes. -/
 theorem extSnd_one (X : Cᵒᵖ) :
-    sqZeroExtSnd (M := modules d.N) (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
+    PresheafOfModules.sqZeroExtSnd (M := modules d.N) (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
 
 /-- The ring component of the zero section vanishes. -/
 theorem extFst_zero (X : Cᵒᵖ) :
-    sqZeroExtFst (M := modules d.N) (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
+    PresheafOfModules.sqZeroExtFst (M := modules d.N) (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
 
 /-- The module component of the zero section vanishes. -/
 theorem extSnd_zero (X : Cᵒᵖ) :
-    sqZeroExtSnd (M := modules d.N) (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
+    PresheafOfModules.sqZeroExtSnd (M := modules d.N) (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) = 0 := rfl
 
 /-- The ring component is additive. -/
 theorem extFst_add (X : Cᵒᵖ) (w w' : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtFst (M := modules d.N) (w + w')
-      = sqZeroExtFst (M := modules d.N) w + sqZeroExtFst (M := modules d.N) w' := rfl
+    PresheafOfModules.sqZeroExtFst (M := modules d.N) (w + w')
+      = PresheafOfModules.sqZeroExtFst (M := modules d.N) w + PresheafOfModules.sqZeroExtFst (M := modules d.N) w' := rfl
 
 /-- The module component is additive. -/
 theorem extSnd_add (X : Cᵒᵖ) (w w' : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtSnd (M := modules d.N) (w + w')
-      = sqZeroExtSnd (M := modules d.N) w + sqZeroExtSnd (M := modules d.N) w' := rfl
+    PresheafOfModules.sqZeroExtSnd (M := modules d.N) (w + w')
+      = PresheafOfModules.sqZeroExtSnd (M := modules d.N) w + PresheafOfModules.sqZeroExtSnd (M := modules d.N) w' := rfl
 
 /-- The ring component is multiplicative. -/
 theorem extFst_mul (X : Cᵒᵖ) (w w' : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtFst (M := modules d.N) (w * w')
-      = sqZeroExtFst (M := modules d.N) w * sqZeroExtFst (M := modules d.N) w' := rfl
+    PresheafOfModules.sqZeroExtFst (M := modules d.N) (w * w')
+      = PresheafOfModules.sqZeroExtFst (M := modules d.N) w * PresheafOfModules.sqZeroExtFst (M := modules d.N) w' := rfl
 
 /-- The module component of a product, by the Leibniz rule. -/
 theorem extSnd_mul (X : Cᵒᵖ) (w w' : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtSnd (M := modules d.N) (w * w')
-      = sqZeroExtFst (M := modules d.N) w • sqZeroExtSnd (M := modules d.N) w'
-        + sqZeroExtFst (M := modules d.N) w' • sqZeroExtSnd (M := modules d.N) w := rfl
+    PresheafOfModules.sqZeroExtSnd (M := modules d.N) (w * w')
+      = PresheafOfModules.sqZeroExtFst (M := modules d.N) w • PresheafOfModules.sqZeroExtSnd (M := modules d.N) w'
+        + PresheafOfModules.sqZeroExtFst (M := modules d.N) w' • PresheafOfModules.sqZeroExtSnd (M := modules d.N) w := rfl
 
 /-- Restriction acts on the ring component through `g^{-1}𝒪_{X'}`. -/
 theorem extFst_map {X Y : Cᵒᵖ} (f : X ⟶ Y) (w : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtFst (M := modules d.N) (((sqZeroExtSheaf A' d.N).obj.map f).hom w)
-      = (A'.obj.map f).hom (sqZeroExtFst (M := modules d.N) w) := rfl
+    PresheafOfModules.sqZeroExtFst (M := modules d.N) (((sqZeroExtSheaf A' d.N).obj.map f).hom w)
+      = (A'.obj.map f).hom (PresheafOfModules.sqZeroExtFst (M := modules d.N) w) := rfl
 
 /-- Restriction acts on the module component through `𝒢`. -/
 theorem extSnd_map {X Y : Cᵒᵖ} (f : X ⟶ Y) (w : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
-    sqZeroExtSnd (M := modules d.N) (((sqZeroExtSheaf A' d.N).obj.map f).hom w)
-      = (modules d.N).map f (sqZeroExtSnd (M := modules d.N) w) := rfl
+    PresheafOfModules.sqZeroExtSnd (M := modules d.N) (((sqZeroExtSheaf A' d.N).obj.map f).hom w)
+      = (modules d.N).map f (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w) := rfl
 
 /-! ### The pullback extension `𝒪'₂ = 𝒪_{Y'} ×_{𝒪_Y} g⁻¹𝒪_X` -/
 
@@ -274,7 +274,7 @@ the trivial square-zero extension. -/
 theorem pushoutMk_app_eq_toSheafify (X : Cᵒᵖ)
     (w : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
     (pushoutMk d.π d.N d.c).hom.app X w =
-      (toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))).app X
+      (CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))).app X
         (Ideal.Quotient.mk
           (Stacks.Sites.sectionIdeal (graphIdealSubsheaf d.π d.N d.c) X) w) := rfl
 
@@ -282,7 +282,7 @@ theorem pushoutMk_app_eq_toSheafify (X : Cᵒᵖ)
 theorem pushoutMap_app (X : Cᵒᵖ) (a : ↥(A'.obj.obj X)) :
     d.pushoutMap.hom.app X a =
       (pushoutMk d.π d.N d.c).hom.app X
-        (sqZeroExtMk (M := modules d.N) a (0 : ↥((modules d.N).obj X))) := rfl
+        (PresheafOfModules.sqZeroExtMk (M := modules d.N) a (0 : ↥((modules d.N).obj X))) := rfl
 
 /-- An antidiagonal section of the trivial square-zero extension dies in `𝒪'₁`. -/
 theorem pushoutMk_app_graphSection (X : Cᵒᵖ) (g : ↥(kernelIdeal d.π.hom X)) :
@@ -299,12 +299,12 @@ theorem pushoutMap_app_kernel (X : Cᵒᵖ) (g : ↥(kernelIdeal d.π.hom X)) :
     d.pushoutMap.hom.app X (g : ↥(A'.obj.obj X)) =
       pushoutInr d.π d.N d.c X (d.c.app X g) := by
   have hsum : graphSection d.π d.N d.c X g + inrSection d.N X (d.c.app X g) =
-      sqZeroExtMk (M := modules d.N) (g : ↥(A'.obj.obj X)) (0 : ↥((modules d.N).obj X)) := by
-    refine sqZeroExt_ext ?_ ?_
-    · rw [sqZeroExtFst_add, graphSection_fst, inrSection_fst, add_zero, sqZeroExtFst_mk]
-    · rw [sqZeroExtSnd_add, graphSection_snd, inrSection_snd, sqZeroExtSnd_mk, neg_add_cancel]
+      PresheafOfModules.sqZeroExtMk (M := modules d.N) (g : ↥(A'.obj.obj X)) (0 : ↥((modules d.N).obj X)) := by
+    refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+    · rw [PresheafOfModules.sqZeroExtFst_add, graphSection_fst, inrSection_fst, add_zero, PresheafOfModules.sqZeroExtFst_mk]
+    · rw [PresheafOfModules.sqZeroExtSnd_add, graphSection_snd, inrSection_snd, PresheafOfModules.sqZeroExtSnd_mk, neg_add_cancel]
   have e1 : (pushoutMk d.π d.N d.c).hom.app X
-        (sqZeroExtMk (M := modules d.N) (g : ↥(A'.obj.obj X)) (0 : ↥((modules d.N).obj X)))
+        (PresheafOfModules.sqZeroExtMk (M := modules d.N) (g : ↥(A'.obj.obj X)) (0 : ↥((modules d.N).obj X)))
       = (pushoutMk d.π d.N d.c).hom.app X
           (graphSection d.π d.N d.c X g + inrSection d.N X (d.c.app X g)) :=
     congrArg (ConcreteCategory.hom ((pushoutMk d.π d.N d.c).hom.app X)) hsum.symm
@@ -387,47 +387,47 @@ theorem compatibleHom_p_app (h : d.CompatibleHom) (X : Cᵒᵖ) (a : ↥(A'.obj.
 and because `h a` acts on it through `g^♯ ∘ π`. -/
 def comparisonFirstApp (h : d.CompatibleHom) (X : Cᵒᵖ) :
     ↥((sqZeroExtSheaf A' d.N).obj.obj X) →+* ↥(B'.obj.obj X) where
-  toFun w := h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-    + d.inr X (sqZeroExtSnd (M := modules d.N) w)
+  toFun w := h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+    + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w)
   map_one' := by
-    change h.hom.hom.app X (sqZeroExtFst (M := modules d.N)
+    change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N)
           (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)))
-        + d.inr X (sqZeroExtSnd (M := modules d.N)
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N)
           (1 : ↥((sqZeroExtSheaf A' d.N).obj.obj X))) = 1
     rw [d.extFst_one X, d.extSnd_one X, map_one, map_zero, add_zero]
   map_zero' := by
-    change h.hom.hom.app X (sqZeroExtFst (M := modules d.N)
+    change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N)
           (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X)))
-        + d.inr X (sqZeroExtSnd (M := modules d.N)
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N)
           (0 : ↥((sqZeroExtSheaf A' d.N).obj.obj X))) = 0
     rw [d.extFst_zero X, d.extSnd_zero X, map_zero, map_zero, add_zero]
   map_add' w w' := by
-    change h.hom.hom.app X (sqZeroExtFst (M := modules d.N) (w + w'))
-        + d.inr X (sqZeroExtSnd (M := modules d.N) (w + w'))
-      = (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w))
-        + (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w')
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w'))
+    change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (w + w'))
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) (w + w'))
+      = (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w))
+        + (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w')
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w'))
     rw [d.extFst_add X w w', d.extSnd_add X w w', map_add, map_add]
     abel
   map_mul' w w' := by
-    have e1 : h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          * d.inr X (sqZeroExtSnd (M := modules d.N) w')
-        = d.inr X (sqZeroExtFst (M := modules d.N) w • sqZeroExtSnd (M := modules d.N) w') :=
-      d.smul_inr X _ _ _ (d.compatibleHom_p_app h X (sqZeroExtFst (M := modules d.N) w))
-    have e2 : h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w')
-          * d.inr X (sqZeroExtSnd (M := modules d.N) w)
-        = d.inr X (sqZeroExtFst (M := modules d.N) w' • sqZeroExtSnd (M := modules d.N) w) :=
-      d.smul_inr X _ _ _ (d.compatibleHom_p_app h X (sqZeroExtFst (M := modules d.N) w'))
-    have e3 : d.inr X (sqZeroExtSnd (M := modules d.N) w)
-        * d.inr X (sqZeroExtSnd (M := modules d.N) w') = 0 :=
+    have e1 : h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          * d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w')
+        = d.inr X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w • PresheafOfModules.sqZeroExtSnd (M := modules d.N) w') :=
+      d.smul_inr X _ _ _ (d.compatibleHom_p_app h X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w))
+    have e2 : h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w')
+          * d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w)
+        = d.inr X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w' • PresheafOfModules.sqZeroExtSnd (M := modules d.N) w) :=
+      d.smul_inr X _ _ _ (d.compatibleHom_p_app h X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w'))
+    have e3 : d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w)
+        * d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w') = 0 :=
       d.inr_mul_inr X _ _
-    change h.hom.hom.app X (sqZeroExtFst (M := modules d.N) (w * w'))
-        + d.inr X (sqZeroExtSnd (M := modules d.N) (w * w'))
-      = (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w))
-        * (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w')
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w'))
+    change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (w * w'))
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) (w * w'))
+      = (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w))
+        * (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w')
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w'))
     rw [d.extFst_mul X w w', d.extSnd_mul X w w', map_mul, map_add, ← e1, ← e2]
     linear_combination -e3
 
@@ -438,16 +438,16 @@ def comparisonFirst (h : d.CompatibleHom) : (sqZeroExtSheaf A' d.N).obj ⟶ B'.o
   naturality X Y f := by
     apply CommRingCat.hom_ext
     refine RingHom.ext fun w => ?_
-    change h.hom.hom.app Y (sqZeroExtFst (M := modules d.N)
+    change h.hom.hom.app Y (PresheafOfModules.sqZeroExtFst (M := modules d.N)
           (((sqZeroExtSheaf A' d.N).obj.map f).hom w))
-        + d.inr Y (sqZeroExtSnd (M := modules d.N)
+        + d.inr Y (PresheafOfModules.sqZeroExtSnd (M := modules d.N)
           (((sqZeroExtSheaf A' d.N).obj.map f).hom w))
-      = (B'.obj.map f).hom (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w))
+      = (B'.obj.map f).hom (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w))
     rw [d.extFst_map f w, d.extSnd_map f w]
     exact (congrArg₂ (· + ·)
-      (NatTrans.naturality_apply h.hom.hom f (sqZeroExtFst (M := modules d.N) w))
-      (d.inr_map f (sqZeroExtSnd (M := modules d.N) w))).trans
+      (NatTrans.naturality_apply h.hom.hom f (PresheafOfModules.sqZeroExtFst (M := modules d.N) w))
+      (d.inr_map f (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w))).trans
         (map_add (ConcreteCategory.hom (B'.obj.map f)) _ _).symm
 
 /-- The map `g^{-1}𝒪_{X'} ⋉ 𝒢 ⟶ 𝒪'₂` attached to a compatible morphism:
@@ -457,20 +457,20 @@ def comparisonSqZero (h : d.CompatibleHom) :
     (sqZeroExtSheaf A' d.N).obj ⟶ (fibreSheaf d.p d.q).obj :=
   fibrePresheafLift d.p d.q (d.comparisonFirst h) (sqZeroExtSheafProj A' d.N ≫ d.π).hom (by
     refine NatTrans.ext (funext fun X => CommRingCat.hom_ext (RingHom.ext fun w => ?_))
-    change d.p.hom.app X (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w))
-      = d.q.hom.app X (d.π.hom.app X (sqZeroExtFst (M := modules d.N) w))
-    rw [map_add, d.compatibleHom_p_app h X (sqZeroExtFst (M := modules d.N) w),
-      d.p_app_inr X (sqZeroExtSnd (M := modules d.N) w), add_zero])
+    change d.p.hom.app X (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w))
+      = d.q.hom.app X (d.π.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w))
+    rw [map_add, d.compatibleHom_p_app h X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w),
+      d.p_app_inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w), add_zero])
 
 omit [HasWeakSheafify K CommRingCat.{u}] in
 /-- The components of the comparison out of the trivial square-zero extension. -/
 theorem fibreVal_comparisonSqZero (h : d.CompatibleHom) (X : Cᵒᵖ)
     (w : ↥((sqZeroExtSheaf A' d.N).obj.obj X)) :
     fibreVal d.p d.q X ((d.comparisonSqZero h).app X w)
-      = (h.hom.hom.app X (sqZeroExtFst (M := modules d.N) w)
-          + d.inr X (sqZeroExtSnd (M := modules d.N) w),
-        d.π.hom.app X (sqZeroExtFst (M := modules d.N) w)) := rfl
+      = (h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)
+          + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) w),
+        d.π.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) w)) := rfl
 
 omit [HasWeakSheafify K CommRingCat.{u}] in
 /-- The comparison out of the trivial square-zero extension kills the graph ideal of `c`: the
@@ -479,10 +479,10 @@ theorem comparisonSqZero_app_graphSection (h : d.CompatibleHom) (X : Cᵒᵖ)
     (g : ↥(kernelIdeal d.π.hom X)) :
     (d.comparisonSqZero h).app X (graphSection d.π d.N d.c X g) = 0 := by
   refine fibreVal_injective d.p d.q X (Prod.ext ?_ ?_)
-  · change h.hom.hom.app X (sqZeroExtFst (M := modules d.N) (graphSection d.π d.N d.c X g))
-        + d.inr X (sqZeroExtSnd (M := modules d.N) (graphSection d.π d.N d.c X g)) = 0
+  · change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (graphSection d.π d.N d.c X g))
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) (graphSection d.π d.N d.c X g)) = 0
     rw [graphSection_fst, graphSection_snd, h.kernel_comm X g, map_neg, add_neg_cancel]
-  · change d.π.hom.app X (sqZeroExtFst (M := modules d.N) (graphSection d.π d.N d.c X g)) = 0
+  · change d.π.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (graphSection d.π d.N d.c X g)) = 0
     rw [graphSection_fst]
     exact g.property
 
@@ -525,7 +525,7 @@ theorem comparisonHom_app_pushoutMk (h : d.CompatibleHom) (X : Cᵒᵖ)
 theorem comparisonHom_app_pushoutMap (h : d.CompatibleHom) (X : Cᵒᵖ) (a : ↥(A'.obj.obj X)) :
     (d.comparisonHom h).hom.app X (d.pushoutMap.hom.app X a)
       = (d.comparisonSqZero h).app X
-          (sqZeroExtMk (M := modules d.N) a (0 : ↥((modules d.N).obj X))) :=
+          (PresheafOfModules.sqZeroExtMk (M := modules d.N) a (0 : ↥((modules d.N).obj X))) :=
   d.comparisonHom_app_pushoutMk h X _
 
 /-- The comparison `𝒪'₁ ⟶ 𝒪'₂` is the identity on the ideal `𝒢`. -/
@@ -535,10 +535,10 @@ theorem comparisonHom_app_pushoutInr (h : d.CompatibleHom) (X : Cᵒᵖ)
       = fibreInr d.p d.q d.ι X n := by
   refine (d.comparisonHom_app_pushoutMk h X (inrSection d.N X n)).trans ?_
   refine fibreVal_injective d.p d.q X (Prod.ext ?_ ?_)
-  · change h.hom.hom.app X (sqZeroExtFst (M := modules d.N) (inrSection d.N X n))
-        + d.inr X (sqZeroExtSnd (M := modules d.N) (inrSection d.N X n)) = d.inr X n
+  · change h.hom.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (inrSection d.N X n))
+        + d.inr X (PresheafOfModules.sqZeroExtSnd (M := modules d.N) (inrSection d.N X n)) = d.inr X n
     rw [inrSection_fst, inrSection_snd, map_zero, zero_add]
-  · change d.π.hom.app X (sqZeroExtFst (M := modules d.N) (inrSection d.N X n)) = 0
+  · change d.π.hom.app X (PresheafOfModules.sqZeroExtFst (M := modules d.N) (inrSection d.N X n)) = 0
     rw [inrSection_fst, map_zero]
 
 /-- Composing `g^{-1}𝒪_{X'} ⟶ 𝒪'₁ ⟶ 𝒪'₂` with the projection onto `𝒪_{Y'}` returns `h`. -/
@@ -565,16 +565,16 @@ theorem comparisonHom_comp_fibreSnd (h : d.CompatibleHom) :
   have key : d.comparisonQuotient h ≫ fibreSndHom d.p d.q = quotientToTarget d.π d.N d.c := by
     refine NatTrans.ext (funext fun X => CommRingCat.hom_ext ?_)
     exact Ideal.Quotient.ringHom_ext (RingHom.ext fun w => rfl)
-  have e0 : toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
+  have e0 : CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
       ≫ (d.comparisonHom h).hom = d.comparisonQuotient h :=
     toSheafify_sheafifyLift K (d.comparisonQuotient h) (fibreSheaf d.p d.q).property
-  have e1 : toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
+  have e1 : CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
       ≫ ((d.comparisonHom h).hom ≫ (fibreSnd d.p d.q).hom)
       = quotientToTarget d.π d.N d.c :=
     (Category.assoc _ _ _).symm.trans
       ((congrArg (fun α : Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c)
         ⟶ (fibreSheaf d.p d.q).obj => α ≫ fibreSndHom d.p d.q) e0).trans key)
-  have e2 : toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
+  have e2 : CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf d.π d.N d.c))
       ≫ (pushoutProj d.π d.N d.c).hom = quotientToTarget d.π d.N d.c :=
     toSheafify_sheafifyLift K (quotientToTarget d.π d.N d.c) A.property
   exact Sheaf.hom_ext (sheafify_hom_ext K _ _ A.property (e1.trans e2.symm))
@@ -697,7 +697,7 @@ instance isLocallySurjective_sqZeroExtSheafProj :
     Presheaf.IsLocallySurjective K (sqZeroExtSheafProj R N).hom where
   imageSieve_mem {X} r := by
     refine K.superset_covering (fun Y f _ => ?_) (K.top_mem X)
-    exact ⟨sqZeroExtMk (M := modules N) ((R.obj.map f.op).hom r)
+    exact ⟨PresheafOfModules.sqZeroExtMk (M := modules N) ((R.obj.map f.op).hom r)
       (0 : ↥((modules N).obj (op Y))), rfl⟩
 
 omit [HasWeakSheafify K CommRingCat.{u}] [K.WEqualsLocallyBijective CommRingCat.{u}] in
@@ -711,30 +711,30 @@ def trivialInrHom (X : Cᵒᵖ) :
 omit [HasWeakSheafify K CommRingCat.{u}] [K.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- The ring component of a pure-`𝒢` section vanishes. -/
 theorem trivialInrHom_fst (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
-    sqZeroExtFst (M := modules N) (trivialInrHom R N X n) = 0 := inrSection_fst N X n
+    PresheafOfModules.sqZeroExtFst (M := modules N) (trivialInrHom R N X n) = 0 := inrSection_fst N X n
 
 omit [HasWeakSheafify K CommRingCat.{u}] [K.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- The module component of a pure-`𝒢` section is the section it comes from. -/
 theorem trivialInrHom_snd (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
-    sqZeroExtSnd (M := modules N) (trivialInrHom R N X n) = n := inrSection_snd N X n
+    PresheafOfModules.sqZeroExtSnd (M := modules N) (trivialInrHom R N X n) = n := inrSection_snd N X n
 
 omit [HasWeakSheafify K CommRingCat.{u}] [K.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- Multiplying a pure-`𝒢` section of `R ⋉ 𝒢` by a local section acts through `R`. -/
 theorem mul_trivialInrHom (X : Cᵒᵖ) (b : ↥((sqZeroExtSheaf R N).obj.obj X))
     (n : ↥((modules N).obj X)) :
     b * trivialInrHom R N X n
-      = trivialInrHom R N X (sqZeroExtFst (M := modules N) b • n) := by
-  refine sqZeroExt_ext ?_ ?_
-  · change sqZeroExtFst (M := modules N) b * sqZeroExtFst (M := modules N)
+      = trivialInrHom R N X (PresheafOfModules.sqZeroExtFst (M := modules N) b • n) := by
+  refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+  · change PresheafOfModules.sqZeroExtFst (M := modules N) b * PresheafOfModules.sqZeroExtFst (M := modules N)
         (trivialInrHom R N X n)
-      = sqZeroExtFst (M := modules N)
-        (trivialInrHom R N X (sqZeroExtFst (M := modules N) b • n))
+      = PresheafOfModules.sqZeroExtFst (M := modules N)
+        (trivialInrHom R N X (PresheafOfModules.sqZeroExtFst (M := modules N) b • n))
     rw [trivialInrHom_fst, trivialInrHom_fst, mul_zero]
-  · change sqZeroExtFst (M := modules N) b • sqZeroExtSnd (M := modules N)
+  · change PresheafOfModules.sqZeroExtFst (M := modules N) b • PresheafOfModules.sqZeroExtSnd (M := modules N)
           (trivialInrHom R N X n)
-        + sqZeroExtFst (M := modules N) (trivialInrHom R N X n) • sqZeroExtSnd (M := modules N) b
-      = sqZeroExtSnd (M := modules N)
-        (trivialInrHom R N X (sqZeroExtFst (M := modules N) b • n))
+        + PresheafOfModules.sqZeroExtFst (M := modules N) (trivialInrHom R N X n) • PresheafOfModules.sqZeroExtSnd (M := modules N) b
+      = PresheafOfModules.sqZeroExtSnd (M := modules N)
+        (trivialInrHom R N X (PresheafOfModules.sqZeroExtFst (M := modules N) b • n))
     rw [trivialInrHom_fst, trivialInrHom_snd, trivialInrHom_snd, zero_smul, add_zero]
 
 omit [HasWeakSheafify K CommRingCat.{u}] [K.WEqualsLocallyBijective CommRingCat.{u}] in
@@ -750,10 +750,10 @@ def trivialFibreInrData : FibreInrData (sqZeroExtSheafProj R N) N.val.presheaf w
   app_map f n := (sqZeroExtMap_inrSection N f n).symm
   app_injective X n m hnm :=
     (trivialInrHom_snd R N X n).symm.trans
-      ((congrArg (sqZeroExtSnd (M := modules N)) hnm).trans (trivialInrHom_snd R N X m))
+      ((congrArg (PresheafOfModules.sqZeroExtSnd (M := modules N)) hnm).trans (trivialInrHom_snd R N X m))
   range X w :=
-    ⟨fun hw => ⟨sqZeroExtSnd (M := modules N) w,
-      sqZeroExt_ext ((trivialInrHom_fst R N X _).trans hw.symm)
+    ⟨fun hw => ⟨PresheafOfModules.sqZeroExtSnd (M := modules N) w,
+      PresheafOfModules.sqZeroExt_ext ((trivialInrHom_fst R N X _).trans hw.symm)
         (trivialInrHom_snd R N X _)⟩,
       fun hw => hw.elim fun n hn => hn ▸ trivialInrHom_fst R N X n⟩
 
@@ -780,7 +780,7 @@ def trivialData : Data R R R R (sqZeroExtSheaf R N) where
   ι := trivialFibreInrData R N
   inr_mul_inr X n m := trivialInrHom_mul_trivialInrHom R N X n m
   smul_inr X b a n hb := by
-    have hb' : sqZeroExtFst (M := modules N) b = a := hb
+    have hb' : PresheafOfModules.sqZeroExtFst (M := modules N) b = a := hb
     refine (mul_trivialInrHom R N X b n).trans ?_
     exact congrArg (trivialInrHom R N X) (congrArg (fun r => r • n) hb')
   u := 𝟙 R

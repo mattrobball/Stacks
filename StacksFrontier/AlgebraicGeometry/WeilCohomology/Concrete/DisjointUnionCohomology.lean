@@ -71,7 +71,7 @@ theorem isOpenImmersion_right_of_isColimit (hc : IsColimit (BinaryCofan.mk i j))
 complementary. -/
 theorem isCompl_range_of_isColimit (hc : IsColimit (BinaryCofan.mk i j)) :
     IsCompl (Set.range i.hom.left) (Set.range j.hom.left) :=
-  isCompl_range_inl_inr hc
+  WeilCohomology.SmoothProjectiveScheme.isCompl_range_inl_inr hc
 
 /-- **`[X ⨿ Y] = [X] + [Y]` in `CH^0(X ⨿ Y)`**: the fundamental class of a disjoint union is the
 sum of the classes of the two open and closed subschemes. -/

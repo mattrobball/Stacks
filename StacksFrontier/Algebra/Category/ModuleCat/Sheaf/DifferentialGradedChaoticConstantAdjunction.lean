@@ -34,15 +34,15 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.ChaoticSite
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
   DifferentialGraded.Bimodule
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
-variable (A : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+variable (A : SheafOfModules.DifferentialGradedAlgebra.{u, u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)))
 
 variable (R) in
@@ -102,7 +102,7 @@ instance : (globalF (C := C) R).Additive where
 /-- **The global sections `M ↦ Γ(C, M)`** of right differential graded `A`-modules: the global
 sections of the underlying complex of sheaves of modules. -/
 def globalSectionsFunctor :
-    _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A ⥤
+    SheafOfModules.DifferentialGradedModule.{u, u, u} A ⥤
       CochainComplex (ModuleCat.{u} R) ℤ where
   obj M := ((globalF R).mapHomologicalComplex _).obj M.complex
   map f := ((globalF R).mapHomologicalComplex _).map f.toHomologicalComplex
@@ -111,19 +111,19 @@ def globalSectionsFunctor :
     f.toHomologicalComplex g.toHomologicalComplex
 
 /-- The degree-`p` term of `Γ(M)` is the limit of the sections of `Mᵖ`. -/
-theorem globalSectionsFunctor_obj_X (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
+theorem globalSectionsFunctor_obj_X (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A)
     (p : ℤ) : ((globalSectionsFunctor A).obj M).X p = limit ((sectionsF R).obj (M.complex.X p)) :=
   rfl
 
 /-- The differential of `Γ(M)` is the limit of the differentials of the sections of `M`. -/
-theorem globalSectionsFunctor_obj_d (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
+theorem globalSectionsFunctor_obj_d (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A)
     (p q : ℤ) :
     ((globalSectionsFunctor A).obj M).d p q = limMap ((sectionsF R).map (M.complex.d p q)) :=
   rfl
 
 /-- The degree-`p` component of `Γ(φ)` is the limit of the maps of sections induced by `φ`. -/
 theorem globalSectionsFunctor_map_f
-    {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A} (φ : M ⟶ N) (p : ℤ) :
+    {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A} (φ : M ⟶ N) (p : ℤ) :
     ((globalSectionsFunctor A).map φ).f p =
       limMap ((sectionsF R).map (φ.toHomologicalComplex.f p)) :=
   rfl
@@ -132,7 +132,7 @@ theorem globalSectionsFunctor_map_f
 
 section GlobalProjections
 
-variable {A} (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
+variable {A} (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A)
 
 /-- The projection of the global sections onto the sections over `U`, in degree `p`. -/
 def globalπ (p : ℤ) (U : Cᵒᵖ) :
@@ -159,7 +159,7 @@ theorem d_globalπ (p : ℤ) (U : Cᵒᵖ) :
   limMap_π ((sectionsF R).map (M.complex.d p (p + 1))) U
 
 /-- The projections over `U` are natural in the differential graded module. -/
-theorem globalπ_map {N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem globalπ_map {N : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     (φ : M ⟶ N) (p : ℤ) (U : Cᵒᵖ) :
     ((globalSectionsFunctor A).map φ).f p ≫ globalπ N p U =
       globalπ M p U ≫ ((sectionsF R).map (φ.toHomologicalComplex.f p)).app U :=
@@ -207,7 +207,7 @@ theorem op_smul_baseElt (p : ℤ) (s : R) (k : K.X p) :
 /-- The differential of `⊕ₙ Kⁿ` on the image of `k : Kᵖ` is the image of `d k`. -/
 theorem d_baseElt (p : ℤ) (k : K.X p) :
     (baseModule K).d (baseElt K p k) = baseElt K (p + 1) (K.d p (p + 1) k) :=
-  _root_.DifferentialGradedModule.complexDifferential_lof K p k
+  DifferentialGradedModule.complexDifferential_lof K p k
 
 /-- The unit on an element, as an element of `K ⊗_R A(U)`. -/
 def unitElt (U : Cᵒᵖ) (x : (baseModule K).M) : (extensionSections A K U).M :=
@@ -337,13 +337,13 @@ end Unit
 
 section Counit
 
-attribute [local instance] _root_.DifferentialGradedModule.degreeZeroComponentModule
+attribute [local instance] DifferentialGradedModule.degreeZeroComponentModule
 
-variable {A} (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
+variable {A} (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A)
 
 /-- The sections over `U`, read over `R` through the structure homomorphism. -/
-abbrev sectionsOverBase (U : Cᵒᵖ) : _root_.DifferentialGradedModule.{u, u, u} (baseDGA R) :=
-  _root_.DifferentialGradedModule.restrictScalars (structureHom A U) (M.sectionModule U)
+abbrev sectionsOverBase (U : Cᵒᵖ) : DifferentialGradedModule.{u, u, u} (baseDGA R) :=
+  DifferentialGradedModule.restrictScalars (structureHom A U) (M.sectionModule U)
 
 /-- The projection onto the sections over `U`, in degree `p`, as an element of the degree-`p` part
 of `M(U)` read over `R`. -/
@@ -356,7 +356,7 @@ def globalπElt (p : ℤ) (U : Cᵒᵖ) (s : ((globalSectionsFunctor A).obj M).X
 homogeneous components of `M(U)`. -/
 def globalProjection (U : Cᵒᵖ) :
     (globalSectionsFunctor A).obj M ⟶
-      _root_.DifferentialGradedModule.degreeZeroComplex (A := R) (sectionsOverBase M U) where
+      DifferentialGradedModule.degreeZeroComplex (A := R) (sectionsOverBase M U) where
   f p := ModuleCat.ofHom
     { toFun := globalπElt M p U
       map_add' s s' := Subtype.ext ((congrArg (DirectSum.of (M.sectionsPiece U) p)
@@ -367,7 +367,7 @@ def globalProjection (U : Cᵒᵖ) :
   comm' p q hpq := by
     obtain rfl : p + 1 = q := hpq
     ext s
-    simp only [_root_.DifferentialGradedModule.degreeZeroComplex, CochainComplex.of_d]
+    simp only [DifferentialGradedModule.degreeZeroComplex, CochainComplex.of_d]
     exact Subtype.ext ((congrArg (DirectSum.of (M.sectionsPiece U) (p + 1))
       (globalπ_d M p U s)).trans
       (sectionD_of M U p _).symm).symm
@@ -376,18 +376,18 @@ def globalProjection (U : Cᵒᵖ) :
 graded modules over `R`. -/
 def globalProjHom (U : Cᵒᵖ) :
     baseModule ((globalSectionsFunctor A).obj M) ⟶ sectionsOverBase M U :=
-  (_root_.DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
+  (DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
       (globalProjection M U) ≫
-    _root_.DifferentialGradedModule.degreeZeroTotalHom (A := R) (sectionsOverBase M U)
+    DifferentialGradedModule.degreeZeroTotalHom (A := R) (sectionsOverBase M U)
 
 /-- The projection of `Γ(M)` onto `M(U)` sends `s` in degree `p` to its projection over `U`. -/
 theorem globalProjHom_baseElt (U : Cᵒᵖ) (p : ℤ) (s : ((globalSectionsFunctor A).obj M).X p) :
     (globalProjHom M U).toFun (baseElt _ p s) =
       DirectSum.of (M.sectionsPiece U) p ((globalπ M p U).hom s) := by
-  change _root_.DifferentialGradedModule.degreeZeroTotalLinear (A := R) (sectionsOverBase M U)
+  change DifferentialGradedModule.degreeZeroTotalLinear (A := R) (sectionsOverBase M U)
     (DirectSum.lmap (fun n => ((globalProjection M U).f n).hom)
       (DirectSum.of (fun n => ((globalSectionsFunctor A).obj M).X n) p s)) = _
-  rw [DirectSum.lmap_of, _root_.DifferentialGradedModule.degreeZeroTotalLinear_of]
+  rw [DirectSum.lmap_of, DifferentialGradedModule.degreeZeroTotalLinear_of]
   rfl
 
 /-- The counit over `U`: `Γ(M) ⊗_R A(U) ⟶ M(U)`, `s ⊗ b ↦ s_U b`, the transpose of the projection
@@ -505,13 +505,13 @@ theorem extendUnit_naturality {K L : CochainComplex (ModuleCat.{u} R) ℤ} (f : 
 
 /-- The counit over `U` is natural in `M` on pure tensors `s ⊗ y`. -/
 theorem extensionSectionsMap_counitSections_pure
-    {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A} (g : M ⟶ N) (U : Cᵒᵖ)
+    {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A} (g : M ⟶ N) (U : Cᵒᵖ)
     (p : ℤ) (s : ((globalSectionsFunctor A).obj M).X p)
     (y : (extensionBimodule A U).rightModule.M) :
     (counitSections N U).toFun ((extensionSectionsMap A ((globalSectionsFunctor A).map g) U).toFun
         (extensionPure A _ U (baseElt _ p s) y)) =
       sectionMapAdd g U ((counitSections M U).toFun (extensionPure A _ U (baseElt _ p s) y)) := by
-  have h1 : ((_root_.DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
+  have h1 : ((DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
       ((globalSectionsFunctor A).map g)).toFun (baseElt _ p s) =
       baseElt _ p (((globalSectionsFunctor A).map g).f p s) :=
     DirectSum.lmap_of (fun n => (((globalSectionsFunctor A).map g).f n).hom) p s
@@ -531,10 +531,10 @@ theorem extensionSectionsMap_counitSections_pure
 
 /-- The counit over `U` is natural in `M`. -/
 theorem extensionSectionsMap_counitSections
-    {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A} (g : M ⟶ N) (U : Cᵒᵖ) :
+    {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A} (g : M ⟶ N) (U : Cᵒᵖ) :
     extensionSectionsMap A ((globalSectionsFunctor A).map g) U ≫ counitSections N U =
       counitSections M U ≫ sectionMap g U := by
-  refine _root_.DifferentialGradedModule.Hom.ext ?_
+  refine DifferentialGradedModule.Hom.ext ?_
   have key : ((counitSections N U).toFun.toAddMonoidHom : _ →+ N.totalSections U).comp
       (extensionSectionsMap A ((globalSectionsFunctor A).map g) U).toFun.toAddMonoidHom =
       (sectionMapAdd g U).comp
@@ -544,7 +544,7 @@ theorem extensionSectionsMap_counitSections
   exact DFunLike.ext _ _ fun z => DFunLike.congr_fun key z
 
 /-- Taking sections over `U` preserves composition. -/
-theorem sectionMap_comp' {M N P : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem sectionMap_comp' {M N P : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     (f : M ⟶ N) (g : N ⟶ P) (U : Cᵒᵖ) :
     sectionMap (f ≫ g) U = sectionMap f U ≫ sectionMap g U :=
   (sectionModuleFunctor A U).map_comp f g
@@ -559,30 +559,30 @@ theorem sectionsIso_inv_naturality {K L : CochainComplex (ModuleCat.{u} R) ℤ} 
 
 /-- The sections over `U` of the counit, read on `Γ(M) ⊗_R A(U)`, are the counit over `U`. -/
 theorem sectionsIso_inv_extendCounit (U : Cᵒᵖ)
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
     ((extensionSystem A ((globalSectionsFunctor A).obj M)).sectionsIso U).inv ≫
         sectionMap (extendCounit M) U = counitSections M U :=
   sectionMap_extendCounit M U
 
 /-- The sections over `U` of a morphism of right differential graded `A`-modules, as a morphism of
 the category of differential graded `A(U)`-modules. -/
-def secMap {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A} (f : M ⟶ N)
+def secMap {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A} (f : M ⟶ N)
     (U : Cᵒᵖ) : M.sectionModule U ⟶ N.sectionModule U :=
   sectionMap f U
 
 /-- `secMap` preserves composition. -/
-theorem secMap_comp {M N P : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem secMap_comp {M N P : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     (f : M ⟶ N) (g : N ⟶ P) (U : Cᵒᵖ) : secMap (f ≫ g) U = secMap f U ≫ secMap g U :=
   sectionMap_comp' f g U
 
 /-- `secMap` preserves identities. -/
-theorem secMap_id (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ) :
+theorem secMap_id (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ) :
     secMap (𝟙 M) U = 𝟙 _ :=
   (sectionModuleFunctor A U).map_id M
 
 /-- Two morphisms of right differential graded `A`-modules agreeing on the sections over every `U`
 are equal. -/
-theorem hom_ext_of_secMap {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem hom_ext_of_secMap {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     {f g : M ⟶ N} (h : ∀ U, secMap f U = secMap g U) : f = g :=
   hom_ext_of_sectionMap.{u, u, u, u} h
 
@@ -592,12 +592,12 @@ theorem extendSectionsIso_hom_toFun (K : CochainComplex (ModuleCat.{u} R) ℤ) (
     (extendSectionsIso A K U).hom.toFun z = (extensionSystem A K).sectionsAddEquiv U z := rfl
 
 /-- The counit over `U`, `Γ(M) ⊗_R A(U) ⟶ M(U)`. -/
-def cU (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ) :
+def cU (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ) :
     extensionSections A ((globalSectionsFunctor A).obj M) U ⟶ M.sectionModule U :=
   counitSections M U
 
 /-- The counit `cU M U` sends `s ⊗ b` to `s_U b`. -/
-theorem cU_pure (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ)
+theorem cU_pure (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) (U : Cᵒᵖ)
     (p : ℤ) (s : ((globalSectionsFunctor A).obj M).X p)
     (b : (extensionBimodule A U).rightModule.M) :
     (cU M U).toFun (extensionPure A _ U (baseElt _ p s) b) =
@@ -607,7 +607,7 @@ theorem cU_pure (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A)
 /-- The sections over `U` of the counit are `extendSectionsIso` followed by the counit over
 `U`. -/
 theorem secMap_extendCounit (U : Cᵒᵖ)
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
     secMap (extendCounit M) U =
       (extendSectionsIso A ((globalSectionsFunctor A).obj M) U).hom ≫ cU M U :=
   ((Iso.eq_inv_comp _).mp (sectionMap_extendCounit M U).symm).symm
@@ -620,14 +620,14 @@ theorem secMap_extendFunctor_map {K L : CochainComplex (ModuleCat.{u} R) ℤ} (f
   SectionSystem.sectionsIso_naturality (extensionSystemMap A f) U
 
 /-- The counit `cU M U` is natural in `M`. -/
-theorem extensionSectionsMap_cU {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem extensionSectionsMap_cU {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     (g : M ⟶ N) (U : Cᵒᵖ) :
     extensionSectionsMap A ((globalSectionsFunctor A).map g) U ≫ cU N U =
       cU M U ≫ secMap g U :=
   extensionSectionsMap_counitSections g U
 
 /-- The counit `Γ(M) ⊗_R A ⟶ M` is natural in `M`. -/
-theorem extendCounit_naturality {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A}
+theorem extendCounit_naturality {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} A}
     (g : M ⟶ N) :
     (extendFunctor A).map ((globalSectionsFunctor A).map g) ≫ extendCounit N =
       extendCounit M ≫ g := by
@@ -673,7 +673,7 @@ theorem triangle_left_core_pure (K : CochainComplex (ModuleCat.{u} R) ℤ) (U : 
       ((extensionSectionsMap A (extendUnit A K) U).toFun
         (extensionPure A K U (baseElt K p k) y))) =
       extensionPure A K U (baseElt K p k) y := by
-  have h1 : ((_root_.DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
+  have h1 : ((DifferentialGradedModule.degreeZeroTotalFunctor (ULift.{u} ℤ) R).map
       (extendUnit A K)).toFun (baseElt K p k) = baseElt _ p ((extendUnit A K).f p k) :=
     DirectSum.lmap_of (fun n => ((extendUnit A K).f n).hom) p k
   have h2 := extensionSectionsMap_pure A (extendUnit A K) U (baseElt K p k) y
@@ -699,7 +699,7 @@ identity of `K ⊗_R A(U)`. -/
 theorem triangle_left_core (K : CochainComplex (ModuleCat.{u} R) ℤ) (U : Cᵒᵖ) :
     extensionSectionsMap A (extendUnit A K) U ≫ cU ((extendFunctor A).obj K) U ≫
       (extendSectionsIso A K U).hom = 𝟙 _ := by
-  refine _root_.DifferentialGradedModule.Hom.ext ?_
+  refine DifferentialGradedModule.Hom.ext ?_
   have key : (((extendSectionsIso A K U).hom.toFun.toAddMonoidHom :
       _ →+ (extensionSections A K U).M).comp
       (((cU ((extendFunctor A).obj K) U).toFun.toAddMonoidHom :
@@ -721,7 +721,7 @@ theorem extendUnit_extendCounit_left (K : CochainComplex (ModuleCat.{u} R) ℤ) 
 
 /-- The counit sends the section `s ⊗ 1` over `U` to the projection `s_U`. -/
 theorem extendCounit_extendUnitElt
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) (p : ℤ) (U : Cᵒᵖ)
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) (p : ℤ) (U : Cᵒᵖ)
     (s : ((globalSectionsFunctor A).obj M).X p) :
     ((extendCounit M).toHomologicalComplex.f p).val.app U (extendUnitElt A _ p U s) =
       (globalπ M p U).hom s := by
@@ -737,7 +737,7 @@ theorem extendCounit_extendUnitElt
 
 /-- The right triangle identity: `Γ(M) ⟶ Γ(Γ(M) ⊗_R A) ⟶ Γ(M)` is the identity. -/
 theorem extendUnit_extendCounit_right
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
     extendUnit A ((globalSectionsFunctor A).obj M) ≫
         (globalSectionsFunctor A).map (extendCounit M) =
       𝟙 _ := by
@@ -765,7 +765,7 @@ def extendAdjunction : extendFunctor A ⊣ globalSectionsFunctor A where
 
 /-- The counit of `extendAdjunction A` at `M` is `extendCounit M`. -/
 @[simp] theorem extendAdjunction_counit_app
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} A) :
     (extendAdjunction A).counit.app M = extendCounit M := rfl
 
 end Adjunction

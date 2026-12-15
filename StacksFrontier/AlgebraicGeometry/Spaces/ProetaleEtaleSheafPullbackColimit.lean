@@ -70,9 +70,10 @@ schemes, which is the generality of the limit API used, and the coefficient univ
 * [Stacks Project, Tag 07RP](https://stacks.math.columbia.edu/tag/07RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v
 
@@ -427,7 +428,7 @@ public theorem Scheme.etaleSectionsSheaf_jointly_surjective_of_isLimit
 
 /-- The sections of `ε⁻¹ℱ` are those of the rule of Stacks 0GLZ. -/
 private abbrev proetaleInverseImageObjIso :
-    ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+    ((Functor.sheafPullbackConstruction.sheafPullback (AlgebraicGeometry.Scheme.etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj ≅
       ((Scheme.etaleSectionsSheaf.{u, v} X).obj F).obj :=
   (sheafToPresheaf (Scheme.ProEt.topology X) (Type (max (u + 1) v))).mapIso
@@ -439,13 +440,13 @@ let `ℱ` be a sheaf on `X_étale`.  Every section of `ε⁻¹ℱ` over `Y` is t
 section over some stage `Y_i`. -/
 public theorem Scheme.proetaleInverseImage_jointly_surjective_of_isLimit
     [∀ i : I, QuasiSeparatedSpace (Y.obj i).left]
-    (s : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+    (s : ((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
       (Type (max (u + 1) v)) X.smallEtaleTopology
       (Scheme.ProEt.topology X)).obj F).obj.obj (op c.pt)) :
-    ∃ (i : I) (t : ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+    ∃ (i : I) (t : ((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology
         (Scheme.ProEt.topology X)).obj F).obj.obj (op (Y.obj i))),
-      ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+      ((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology
         (Scheme.ProEt.topology X)).obj F).obj.map (c.π.app i).op t = s := by
   let e := proetaleInverseImageObjIso.{u, v} X F
@@ -467,10 +468,10 @@ public def Scheme.proetaleInverseImageIsColimit
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (Y.map f).left] [∀ i : I, CompactSpace (Y.obj i).left]
     [∀ i : I, QuasiSeparatedSpace (Y.obj i).left]
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v))) :
-    IsColimit (((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+    IsColimit (((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
       (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.mapCocone
         c.op) := by
-  let G := ((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+  let G := ((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
     (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj
   refine Types.FilteredColimit.isColimitOf _ _ (fun x => ?_) (fun i j xi xj h => ?_)
   · obtain ⟨i, t, ht⟩ := Scheme.proetaleInverseImage_jointly_surjective_of_isLimit.{u, v} X Y c
@@ -498,34 +499,35 @@ public def Scheme.proetaleInverseImageIsColimit
 The unit is an isomorphism by Stacks 099T, which reduces this to the displayed formula. -/
 public def Scheme.proetaleInverseImageIsColimitOfEtale
     {I : Type u} [SmallCategory I] [IsCofiltered I] (X : Scheme.{u}) (Y : I ⥤ X.Etale)
-    (c : Cone (Y ⋙ X.etaleToProetale))
+    (c : Cone (Y ⋙ (etaleToProetale X)))
     (hc : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone c))
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (Y.map f).left] [∀ i : I, CompactSpace (Y.obj i).left]
     [∀ i : I, QuasiSeparatedSpace (Y.obj i).left]
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v))) :
     IsColimit ((Cocone.precompose (Functor.whiskerLeft Y.op
-      ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
+      ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F).hom)).obj
-      (((Functor.sheafPullbackConstruction.sheafPullback X.etaleToProetale
+      (((Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).obj F).obj.mapCocone
           c.op)) := by
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom ((Y ⋙ X.etaleToProetale).map f).left :=
+  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom ((Y ⋙ (etaleToProetale X)).map f).left :=
     fun f => inferInstanceAs (IsAffineHom (Y.map f).left)
-  have : ∀ i : I, CompactSpace ((Y ⋙ X.etaleToProetale).obj i).left :=
+  have : ∀ i : I, CompactSpace ((Y ⋙ (etaleToProetale X)).obj i).left :=
     fun i => inferInstanceAs (CompactSpace (Y.obj i).left)
-  have : ∀ i : I, QuasiSeparatedSpace ((Y ⋙ X.etaleToProetale).obj i).left :=
+  have : ∀ i : I, QuasiSeparatedSpace ((Y ⋙ (etaleToProetale X)).obj i).left :=
     fun i => inferInstanceAs (QuasiSeparatedSpace (Y.obj i).left)
   have := Scheme.isIso_proetaleInverseImageAdjunction_unit.{u, v} X
-  have : IsIso ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
+  have : IsIso ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
       (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F).hom :=
     inferInstanceAs (IsIso ((sheafToPresheaf X.smallEtaleTopology (Type (max (u + 1) v))).map
-      ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
+      ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
         (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F)))
   exact (IsColimit.precomposeHomEquiv (asIso (Functor.whiskerLeft Y.op
-    ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous X.etaleToProetale
+    ((Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (etaleToProetale X)
       (Type (max (u + 1) v)) X.smallEtaleTopology (Scheme.ProEt.topology X)).unit.app F).hom))
-    _).symm (Scheme.proetaleInverseImageIsColimit.{u, v} X (Y ⋙ X.etaleToProetale) c hc F)
+    _).symm (Scheme.proetaleInverseImageIsColimit.{u, v} X (Y ⋙ (etaleToProetale X)) c hc F)
 
 end AlgebraicGeometry
 
 end
+end Stacks

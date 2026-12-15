@@ -117,51 +117,51 @@ zero where the source runs out. It is an isomorphism as soon as `a = b`
 It is defined for *all* `a` and `b`, so a family of standard free modules can be compared with a
 family whose ranks are only propositionally equal to its own, without transporting along an
 equality of types. -/
-def clampFin (S : Type*) [CommRing S] (a b : ℕ) : (Fin a → S) →ₗ[S] (Fin b → S) where
+def _root_.Stacks.LinearMap.clampFin (S : Type*) [CommRing S] (a b : ℕ) : (Fin a → S) →ₗ[S] (Fin b → S) where
   toFun w x := if h : (x : ℕ) < a then w ⟨x, h⟩ else 0
   map_add' v w := by funext x; by_cases h : (x : ℕ) < a <;> simp [h]
   map_smul' t w := by funext x; by_cases h : (x : ℕ) < a <;> simp [h]
 
 /-- `LinearMap.clampFin` sends `w` to the function which is `w x` at indices `x < a` and `0`
 elsewhere. -/
-theorem clampFin_apply {S : Type*} [CommRing S] {a b : ℕ} (w : Fin a → S) (x : Fin b) :
-    clampFin S a b w x = if h : (x : ℕ) < a then w ⟨x, h⟩ else 0 := rfl
+theorem _root_.Stacks.LinearMap.clampFin_apply {S : Type*} [CommRing S] {a b : ℕ} (w : Fin a → S) (x : Fin b) :
+    Stacks.LinearMap.clampFin S a b w x = if h : (x : ℕ) < a then w ⟨x, h⟩ else 0 := rfl
 
 /-- `LinearMap.clampFin` between two equal ranks is the identity. -/
-@[simp] theorem clampFin_self (S : Type*) [CommRing S] (a : ℕ) :
-    clampFin S a a = LinearMap.id :=
-  LinearMap.ext fun w => funext fun x => by simp [clampFin_apply, x.isLt]
+@[simp] theorem _root_.Stacks.LinearMap.clampFin_self (S : Type*) [CommRing S] (a : ℕ) :
+    Stacks.LinearMap.clampFin S a a = LinearMap.id :=
+  LinearMap.ext fun w => funext fun x => by simp [Stacks.LinearMap.clampFin_apply, x.isLt]
 
 /-- For `a = b`, `LinearMap.clampFin S b a` is a left inverse of `LinearMap.clampFin S a b`. -/
-theorem clampFin_clampFin {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) (w : Fin a → S) :
-    clampFin S b a (clampFin S a b w) = w := by subst h; simp
+theorem _root_.Stacks.LinearMap.clampFin_clampFin {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) (w : Fin a → S) :
+    Stacks.LinearMap.clampFin S b a (Stacks.LinearMap.clampFin S a b w) = w := by subst h; simp
 
 /-- `LinearMap.clampFin` as an isomorphism, for two ranks that agree. -/
-def clampFinEquiv (S : Type*) [CommRing S] {a b : ℕ} (h : a = b) :
+def _root_.Stacks.LinearMap.clampFinEquiv (S : Type*) [CommRing S] {a b : ℕ} (h : a = b) :
     (Fin a → S) ≃ₗ[S] (Fin b → S) :=
-  LinearEquiv.ofLinearMap (clampFin S a b) (clampFin S b a) (by subst h; simp) (by subst h; simp)
+  LinearEquiv.ofLinearMap (Stacks.LinearMap.clampFin S a b) (Stacks.LinearMap.clampFin S b a) (by subst h; simp) (by subst h; simp)
 
 /-- `LinearMap.clampFinEquiv` acts as `LinearMap.clampFin`. -/
-@[simp] theorem clampFinEquiv_apply {S : Type*} [CommRing S] {a b : ℕ} (h : a = b)
-    (w : Fin a → S) : clampFinEquiv S h w = clampFin S a b w := rfl
+@[simp] theorem _root_.Stacks.LinearMap.clampFinEquiv_apply {S : Type*} [CommRing S] {a b : ℕ} (h : a = b)
+    (w : Fin a → S) : Stacks.LinearMap.clampFinEquiv S h w = Stacks.LinearMap.clampFin S a b w := rfl
 
 /-- The inverse of `LinearMap.clampFinEquiv` acts as `LinearMap.clampFin` in the other
 direction. -/
-@[simp] theorem clampFinEquiv_symm_apply {S : Type*} [CommRing S] {a b : ℕ} (h : a = b)
-    (w : Fin b → S) : (clampFinEquiv S h).symm w = clampFin S b a w := rfl
+@[simp] theorem _root_.Stacks.LinearMap.clampFinEquiv_symm_apply {S : Type*} [CommRing S] {a b : ℕ} (h : a = b)
+    (w : Fin b → S) : (Stacks.LinearMap.clampFinEquiv S h).symm w = Stacks.LinearMap.clampFin S b a w := rfl
 
 /-- The underlying linear map of `LinearMap.clampFinEquiv` is `LinearMap.clampFin`. -/
-@[simp] theorem coe_clampFinEquiv {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) :
-    (clampFinEquiv S h : (Fin a → S) →ₗ[S] (Fin b → S)) = clampFin S a b := rfl
+@[simp] theorem _root_.Stacks.LinearMap.coe_clampFinEquiv {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) :
+    (Stacks.LinearMap.clampFinEquiv S h : (Fin a → S) →ₗ[S] (Fin b → S)) = Stacks.LinearMap.clampFin S a b := rfl
 
 /-- The underlying linear map of the inverse of `LinearMap.clampFinEquiv` is
 `LinearMap.clampFin` in the other direction. -/
-@[simp] theorem coe_clampFinEquiv_symm {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) :
-    ((clampFinEquiv S h).symm : (Fin b → S) →ₗ[S] (Fin a → S)) = clampFin S b a := rfl
+@[simp] theorem _root_.Stacks.LinearMap.coe_clampFinEquiv_symm {S : Type*} [CommRing S] {a b : ℕ} (h : a = b) :
+    ((Stacks.LinearMap.clampFinEquiv S h).symm : (Fin b → S) →ₗ[S] (Fin a → S)) = Stacks.LinearMap.clampFin S b a := rfl
 
 /-- A commuting square of `S`-modules whose verticals are isomorphisms stays commuting after base
 change to an `S`-algebra `T`. -/
-theorem baseChange_comp_coe_baseChange {S : Type*} [CommRing S] {X X' Y Y' : Type*}
+theorem _root_.Stacks.LinearMap.baseChange_comp_coe_baseChange {S : Type*} [CommRing S] {X X' Y Y' : Type*}
     [AddCommGroup X] [Module S X] [AddCommGroup X'] [Module S X'] [AddCommGroup Y] [Module S Y]
     [AddCommGroup Y'] [Module S Y'] (T : Type*) [CommRing T] [Algebra S T] {u : X →ₗ[S] Y}
     {v : X' →ₗ[S] Y'} {e₁ : X' ≃ₗ[S] X} {e₂ : Y' ≃ₗ[S] Y} (h : u ∘ₗ ↑e₁ = ↑e₂ ∘ₗ v) :
@@ -186,94 +186,94 @@ variable {S : Type u} [CommRing S] {F : ℕ → Type u} [∀ i, AddCommGroup (F 
 `r`, then `0`. Only the *ranks* are cut and pasted, so this is a function `ℕ → ℕ` and the family of
 modules `fun i => Fin (truncRank i) → S` is a plain function of it, with no type-level case
 split. -/
-def truncRank (i : ℕ) : ℕ := if i ≤ m then c i else if i = m + 1 then r else 0
+def _root_.Stacks.FreeComplexTruncation.truncRank (i : ℕ) : ℕ := if i ≤ m then c i else if i = m + 1 then r else 0
 
 /-- For `i ≤ m`, `truncRank c m r i` is `c i`. -/
-theorem truncRank_of_le {i : ℕ} (h : i ≤ m) : truncRank c m r i = c i := by
-  rw [truncRank, ite_eq_left_of_eq_true _ _ (eq_true h)]
+theorem _root_.Stacks.FreeComplexTruncation.truncRank_of_le {i : ℕ} (h : i ≤ m) : Stacks.FreeComplexTruncation.truncRank c m r i = c i := by
+  rw [Stacks.FreeComplexTruncation.truncRank, ite_eq_left_of_eq_true _ _ (eq_true h)]
 
 /-- `truncRank c m r (m + 1)` is `r`. -/
-theorem truncRank_succ : truncRank c m r (m + 1) = r := by
-  rw [truncRank, ite_eq_right_of_eq_false _ _ (eq_false (by omega)),
+theorem _root_.Stacks.FreeComplexTruncation.truncRank_succ : Stacks.FreeComplexTruncation.truncRank c m r (m + 1) = r := by
+  rw [Stacks.FreeComplexTruncation.truncRank, ite_eq_right_of_eq_false _ _ (eq_false (by omega)),
     ite_eq_left_of_eq_true _ _ (eq_true rfl)]
 
 /-- The differentials of the truncated complex, in coordinates: the `i`-th differential of the
 resolution read in the chosen bases for `i < m`, the map `psi` at `i = m`, and `0` above. The
 `LinearMap.clampFin`s absorb the fact that `truncRank i` is only propositionally `c i`. -/
-noncomputable def truncD (i : ℕ) :
-    (Fin (truncRank c m r (i + 1)) → S) →ₗ[S] (Fin (truncRank c m r i) → S) :=
+noncomputable def _root_.Stacks.FreeComplexTruncation.truncD (i : ℕ) :
+    (Fin (Stacks.FreeComplexTruncation.truncRank c m r (i + 1)) → S) →ₗ[S] (Fin (Stacks.FreeComplexTruncation.truncRank c m r i) → S) :=
   if i < m then
-    LinearMap.clampFin S (c i) (truncRank c m r i) ∘ₗ
+    Stacks.LinearMap.clampFin S (c i) (Stacks.FreeComplexTruncation.truncRank c m r i) ∘ₗ
       ((E i).toLinearMap ∘ₗ dd i ∘ₗ (E (i + 1)).symm.toLinearMap) ∘ₗ
-      LinearMap.clampFin S (truncRank c m r (i + 1)) (c (i + 1))
+      Stacks.LinearMap.clampFin S (Stacks.FreeComplexTruncation.truncRank c m r (i + 1)) (c (i + 1))
   else if i = m then
-    LinearMap.clampFin S (c m) (truncRank c m r i) ∘ₗ ((E m).toLinearMap ∘ₗ psi) ∘ₗ
-      LinearMap.clampFin S (truncRank c m r (i + 1)) r
+    Stacks.LinearMap.clampFin S (c m) (Stacks.FreeComplexTruncation.truncRank c m r i) ∘ₗ ((E m).toLinearMap ∘ₗ psi) ∘ₗ
+      Stacks.LinearMap.clampFin S (Stacks.FreeComplexTruncation.truncRank c m r (i + 1)) r
   else 0
 
 /-- For `i < m`, `truncD` is the `i`-th differential of the resolution read in the chosen bases. -/
-theorem truncD_of_lt {i : ℕ} (h : i < m) :
-    truncD c E dd m r psi i =
-      LinearMap.clampFin S (c i) (truncRank c m r i) ∘ₗ
+theorem _root_.Stacks.FreeComplexTruncation.truncD_of_lt {i : ℕ} (h : i < m) :
+    Stacks.FreeComplexTruncation.truncD c E dd m r psi i =
+      Stacks.LinearMap.clampFin S (c i) (Stacks.FreeComplexTruncation.truncRank c m r i) ∘ₗ
         ((E i).toLinearMap ∘ₗ dd i ∘ₗ (E (i + 1)).symm.toLinearMap) ∘ₗ
-        LinearMap.clampFin S (truncRank c m r (i + 1)) (c (i + 1)) := by
-  rw [truncD, ite_eq_left_of_eq_true _ _ (eq_true h)]
+        Stacks.LinearMap.clampFin S (Stacks.FreeComplexTruncation.truncRank c m r (i + 1)) (c (i + 1)) := by
+  rw [Stacks.FreeComplexTruncation.truncD, ite_eq_left_of_eq_true _ _ (eq_true h)]
 
 /-- At `i = m`, `truncD` is the map `psi` read in the chosen basis of `F m`. -/
-theorem truncD_top :
-    truncD c E dd m r psi m =
-      LinearMap.clampFin S (c m) (truncRank c m r m) ∘ₗ ((E m).toLinearMap ∘ₗ psi) ∘ₗ
-        LinearMap.clampFin S (truncRank c m r (m + 1)) r := by
-  rw [truncD, ite_eq_right_of_eq_false _ _ (eq_false (lt_irrefl m)),
+theorem _root_.Stacks.FreeComplexTruncation.truncD_top :
+    Stacks.FreeComplexTruncation.truncD c E dd m r psi m =
+      Stacks.LinearMap.clampFin S (c m) (Stacks.FreeComplexTruncation.truncRank c m r m) ∘ₗ ((E m).toLinearMap ∘ₗ psi) ∘ₗ
+        Stacks.LinearMap.clampFin S (Stacks.FreeComplexTruncation.truncRank c m r (m + 1)) r := by
+  rw [Stacks.FreeComplexTruncation.truncD, ite_eq_right_of_eq_false _ _ (eq_false (lt_irrefl m)),
     ite_eq_left_of_eq_true _ _ (eq_true rfl)]
 
 /-- For `i > m`, `truncD` is zero. -/
-theorem truncD_of_gt {i : ℕ} (h : m < i) : truncD c E dd m r psi i = 0 := by
-  rw [truncD, ite_eq_right_of_eq_false _ _ (eq_false (by omega)),
+theorem _root_.Stacks.FreeComplexTruncation.truncD_of_gt {i : ℕ} (h : m < i) : Stacks.FreeComplexTruncation.truncD c E dd m r psi i = 0 := by
+  rw [Stacks.FreeComplexTruncation.truncD, ite_eq_right_of_eq_false _ _ (eq_false (by omega)),
     ite_eq_right_of_eq_false _ _ (eq_false (by omega))]
 
 /-- The identification `F i ≅ S^{truncRank i}` for `i ≤ m`. -/
-noncomputable def truncEquiv {i : ℕ} (h : i ≤ m) : F i ≃ₗ[S] (Fin (truncRank c m r i) → S) :=
-  (E i).trans (LinearMap.clampFinEquiv S (truncRank_of_le c m r h).symm)
+noncomputable def _root_.Stacks.FreeComplexTruncation.truncEquiv {i : ℕ} (h : i ≤ m) : F i ≃ₗ[S] (Fin (Stacks.FreeComplexTruncation.truncRank c m r i) → S) :=
+  (E i).trans (Stacks.LinearMap.clampFinEquiv S (Stacks.FreeComplexTruncation.truncRank_of_le c m r h).symm)
 
 /-- `truncEquiv` applies the chosen basis `E i` and then reindexes by `LinearMap.clampFin`. -/
-theorem truncEquiv_apply {i : ℕ} (h : i ≤ m) (x : F i) :
-    truncEquiv c E m r h x = LinearMap.clampFin S (c i) (truncRank c m r i) (E i x) := rfl
+theorem _root_.Stacks.FreeComplexTruncation.truncEquiv_apply {i : ℕ} (h : i ≤ m) (x : F i) :
+    Stacks.FreeComplexTruncation.truncEquiv c E m r h x = Stacks.LinearMap.clampFin S (c i) (Stacks.FreeComplexTruncation.truncRank c m r i) (E i x) := rfl
 
 /-- The ladder square identifying the `i`-th differential of the truncated complex with the `i`-th
 differential of the resolution, for `i < m`. -/
-theorem truncD_comp_truncEquiv {i : ℕ} (h : i < m) :
-    truncD c E dd m r psi i ∘ₗ ↑(truncEquiv c E m r (Nat.succ_le_of_lt h)) =
-      ↑(truncEquiv c E m r h.le) ∘ₗ dd i := by
+theorem _root_.Stacks.FreeComplexTruncation.truncD_comp_truncEquiv {i : ℕ} (h : i < m) :
+    Stacks.FreeComplexTruncation.truncD c E dd m r psi i ∘ₗ ↑(Stacks.FreeComplexTruncation.truncEquiv c E m r (Nat.succ_le_of_lt h)) =
+      ↑(Stacks.FreeComplexTruncation.truncEquiv c E m r h.le) ∘ₗ dd i := by
   refine LinearMap.ext fun x => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.coe_toLinearMap,
-    truncD_of_lt c E dd m r psi h, truncEquiv_apply, truncEquiv_apply]
+    Stacks.FreeComplexTruncation.truncD_of_lt c E dd m r psi h, Stacks.FreeComplexTruncation.truncEquiv_apply, Stacks.FreeComplexTruncation.truncEquiv_apply]
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
-  rw [LinearMap.clampFin_clampFin (truncRank_of_le c m r (Nat.succ_le_of_lt h)).symm,
+  rw [Stacks.LinearMap.clampFin_clampFin (Stacks.FreeComplexTruncation.truncRank_of_le c m r (Nat.succ_le_of_lt h)).symm,
     LinearEquiv.symm_apply_apply]
 
 /-- The ladder square identifying the top differential of the truncated complex with `psi`. -/
-theorem truncD_comp_clampFinEquiv :
-    truncD c E dd m r psi m ∘ₗ ↑(LinearMap.clampFinEquiv S (truncRank_succ c m r).symm) =
-      ↑(truncEquiv c E m r le_rfl) ∘ₗ psi := by
+theorem _root_.Stacks.FreeComplexTruncation.truncD_comp_clampFinEquiv :
+    Stacks.FreeComplexTruncation.truncD c E dd m r psi m ∘ₗ ↑(Stacks.LinearMap.clampFinEquiv S (Stacks.FreeComplexTruncation.truncRank_succ c m r).symm) =
+      ↑(Stacks.FreeComplexTruncation.truncEquiv c E m r le_rfl) ∘ₗ psi := by
   refine LinearMap.ext fun x => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.coe_toLinearMap,
-    truncD_top c E dd m r psi, truncEquiv_apply]
+    Stacks.FreeComplexTruncation.truncD_top c E dd m r psi, Stacks.FreeComplexTruncation.truncEquiv_apply]
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
-    LinearMap.clampFinEquiv_apply]
-  rw [LinearMap.clampFin_clampFin (truncRank_succ c m r).symm]
+    Stacks.LinearMap.clampFinEquiv_apply]
+  rw [Stacks.LinearMap.clampFin_clampFin (Stacks.FreeComplexTruncation.truncRank_succ c m r).symm]
 
 /-- **The truncated complex is a complex, below the top.** -/
-theorem truncD_comp_truncD_of_succ_lt (hd : ∀ i, dd i ∘ₗ dd (i + 1) = 0) {k : ℕ}
+theorem _root_.Stacks.FreeComplexTruncation.truncD_comp_truncD_of_succ_lt (hd : ∀ i, dd i ∘ₗ dd (i + 1) = 0) {k : ℕ}
     (hk : k + 1 < m) :
-    truncD c E dd m r psi k ∘ₗ truncD c E dd m r psi (k + 1) = 0 := by
+    Stacks.FreeComplexTruncation.truncD c E dd m r psi k ∘ₗ Stacks.FreeComplexTruncation.truncD c E dd m r psi (k + 1) = 0 := by
   refine LinearMap.ext fun x => ?_
-  obtain ⟨y, rfl⟩ := (truncEquiv c E m r (Nat.succ_le_of_lt hk)).surjective x
-  have h2 := LinearMap.congr_fun (truncD_comp_truncEquiv c E dd m r psi hk) y
+  obtain ⟨y, rfl⟩ := (Stacks.FreeComplexTruncation.truncEquiv c E m r (Nat.succ_le_of_lt hk)).surjective x
+  have h2 := LinearMap.congr_fun (Stacks.FreeComplexTruncation.truncD_comp_truncEquiv c E dd m r psi hk) y
   have h1 := LinearMap.congr_fun
-    (truncD_comp_truncEquiv c E dd m r psi (by omega : k < m)) (dd (k + 1) y)
+    (Stacks.FreeComplexTruncation.truncD_comp_truncEquiv c E dd m r psi (by omega : k < m)) (dd (k + 1) y)
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2 ⊢
   rw [h2, h1, ← LinearMap.comp_apply, hd k]
   simp
@@ -281,15 +281,15 @@ theorem truncD_comp_truncD_of_succ_lt (hd : ∀ i, dd i ∘ₗ dd (i + 1) = 0) {
 /-- **The truncated complex is a complex at the top**, where it is that `psi` lands in the kernel
 of the differential below it. The length is spelled `k + 1` so that the hypothesis on `psi`
 typechecks. -/
-theorem truncD_comp_truncD_top {k r : ℕ} (psi : (Fin r → S) →ₗ[S] F (k + 1))
+theorem _root_.Stacks.FreeComplexTruncation.truncD_comp_truncD_top {k r : ℕ} (psi : (Fin r → S) →ₗ[S] F (k + 1))
     (hpsi : dd k ∘ₗ psi = 0) :
-    truncD c E dd (k + 1) r psi k ∘ₗ truncD c E dd (k + 1) r psi (k + 1) = 0 := by
+    Stacks.FreeComplexTruncation.truncD c E dd (k + 1) r psi k ∘ₗ Stacks.FreeComplexTruncation.truncD c E dd (k + 1) r psi (k + 1) = 0 := by
   refine LinearMap.ext fun x => ?_
   obtain ⟨y, rfl⟩ :=
-    (LinearMap.clampFinEquiv S (truncRank_succ c (k + 1) r).symm).surjective x
-  have h1 := LinearMap.congr_fun (truncD_comp_clampFinEquiv c E dd (k + 1) r psi) y
+    (Stacks.LinearMap.clampFinEquiv S (Stacks.FreeComplexTruncation.truncRank_succ c (k + 1) r).symm).surjective x
+  have h1 := LinearMap.congr_fun (Stacks.FreeComplexTruncation.truncD_comp_clampFinEquiv c E dd (k + 1) r psi) y
   have h2 := LinearMap.congr_fun
-    (truncD_comp_truncEquiv c E dd (k + 1) r psi (Nat.lt_succ_self k)) (psi y)
+    (Stacks.FreeComplexTruncation.truncD_comp_truncEquiv c E dd (k + 1) r psi (Nat.lt_succ_self k)) (psi y)
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2 ⊢
   rw [h1, h2, ← LinearMap.comp_apply, hpsi]
   simp
@@ -299,7 +299,7 @@ end FreeComplexTruncation
 namespace Stacks.Flatness.OpenFlatLocus
 open Stacks.RegularSequence.FibrewiseLocus
 
-open Stacks.Flatness.FibreExactnessLocus FreeComplexTruncation
+open Stacks.Flatness.FibreExactnessLocus _root_.FreeComplexTruncation
 
 /-! ### Base change in two steps -/
 
@@ -362,10 +362,10 @@ def TruncFibreExact {F : ℕ → Type u} [∀ i, AddCommGroup (F i)] [∀ i, Mod
     (E : ∀ i, F i ≃ₗ[S] (Fin (c i) → S)) (dd : ∀ i, F (i + 1) →ₗ[S] F i) (m r : ℕ)
     (psi : (Fin r → S) →ₗ[S] F m) (q : Ideal S) [q.IsPrime] : Prop :=
   Function.Injective
-      (LinearMap.baseChange (fiberLocalRing R q) (truncD c E dd m r psi m)) ∧
+      (LinearMap.baseChange (fiberLocalRing R q) (FreeComplexTruncation.truncD c E dd m r psi m)) ∧
     ∀ k < m, Function.Exact
-      (LinearMap.baseChange (fiberLocalRing R q) (truncD c E dd m r psi (k + 1)))
-      (LinearMap.baseChange (fiberLocalRing R q) (truncD c E dd m r psi k))
+      (LinearMap.baseChange (fiberLocalRing R q) (FreeComplexTruncation.truncD c E dd m r psi (k + 1)))
+      (LinearMap.baseChange (fiberLocalRing R q) (FreeComplexTruncation.truncD c E dd m r psi k))
 
 /-! ### Openness of the fibre-exact locus of the truncated complex -/
 
@@ -382,14 +382,14 @@ theorem exists_basicOpen_truncFibreExact [IsNoetherianRing R] [Algebra.FiniteTyp
     {F : ℕ → Type u} [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)] (c : ℕ → ℕ)
     (E : ∀ i, F i ≃ₗ[S] (Fin (c i) → S)) (dd : ∀ i, F (i + 1) →ₗ[S] F i) (m r : ℕ)
     (psi : (Fin r → S) →ₗ[S] F m)
-    (hcomp : ∀ k < m, truncD c E dd m r psi k ∘ₗ truncD c E dd m r psi (k + 1) = 0)
+    (hcomp : ∀ k < m, FreeComplexTruncation.truncD c E dd m r psi k ∘ₗ FreeComplexTruncation.truncD c E dd m r psi (k + 1) = 0)
     (q : Ideal S) [hqp : q.IsPrime] (hq : TruncFibreExact (R := R) c E dd m r psi q) :
     ∃ g ∉ q, ∀ q' : PrimeSpectrum S, q' ∈ PrimeSpectrum.basicOpen g →
       TruncFibreExact (R := R) c E dd m r psi q'.asIdeal := by
   have hopen :=
     Algebra.isOpen_setOf_exact_baseChange_fiber_of_flat_of_isMaximalCohenMacaulay_of_equidimensional
-      (R := R) (S := S) d hfib m (fun i => Fin (truncRank c m r i) → S)
-      (truncD c E dd m r psi) hcomp
+      (R := R) (S := S) d hfib m (fun i => Fin (FreeComplexTruncation.truncRank c m r i) → S)
+      (FreeComplexTruncation.truncD c E dd m r psi) hcomp
   obtain ⟨g, hgq, hg⟩ :=
     exists_basicOpen_subset_of_isOpen hopen (q := (⟨q, hqp⟩ : PrimeSpectrum S)) hq
   exact ⟨g, hgq, fun q' hq' => hg hq'⟩
@@ -469,7 +469,7 @@ theorem truncFibreExact_of_forall_flat [Module.Flat R S]
       (LinearMap.baseChange (Localization.AtPrime q) (proj i))) hTincl hTmid hTproj k
   refine ⟨?_, fun k hk => ?_⟩
   · rw [injective_iff_of_ladder_linearEquiv (LinearMap.baseChange_comp_coe_baseChange
-        (fiberLocalRing R q) (truncD_comp_clampFinEquiv c E
+        (fiberLocalRing R q) (FreeComplexTruncation.truncD_comp_clampFinEquiv c E
           (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β))),
       injective_baseChange_iff_baseChange (Localization.AtPrime q) (fiberLocalRing R q),
       LinearMap.baseChange_comp, LinearMap.baseChange_comp]
@@ -478,10 +478,10 @@ theorem truncFibreExact_of_forall_flat [Module.Flat R S]
     · subst hkm
       rw [Function.Exact.iff_of_ladder_linearEquiv
         (LinearMap.baseChange_comp_coe_baseChange (fiberLocalRing R q)
-          (truncD_comp_clampFinEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) (k + 1) r
+          (FreeComplexTruncation.truncD_comp_clampFinEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) (k + 1) r
             (incl (k + 1) ∘ₗ β)))
         (LinearMap.baseChange_comp_coe_baseChange (fiberLocalRing R q)
-          (truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) (k + 1) r
+          (FreeComplexTruncation.truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) (k + 1) r
             (incl (k + 1) ∘ₗ β) hk)),
         exact_baseChange_iff_baseChange (Localization.AtPrime q) (fiberLocalRing R q)]
       simp only [LinearMap.baseChange_comp]
@@ -490,9 +490,9 @@ theorem truncFibreExact_of_forall_flat [Module.Flat R S]
         (range_comp_of_surjective _ (hTproj (k + 2)))
     · rw [Function.Exact.iff_of_ladder_linearEquiv
         (LinearMap.baseChange_comp_coe_baseChange (fiberLocalRing R q)
-          (truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hkm))
+          (FreeComplexTruncation.truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hkm))
         (LinearMap.baseChange_comp_coe_baseChange (fiberLocalRing R q)
-          (truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hk)),
+          (FreeComplexTruncation.truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hk)),
         exact_baseChange_iff_baseChange (Localization.AtPrime q) (fiberLocalRing R q)]
       simp only [LinearMap.baseChange_comp]
       exact hspl k
@@ -518,13 +518,13 @@ theorem proj_comp_incl (hmid : ∀ i, Function.Exact (incl i) (proj i)) (i : ℕ
 `proj ∘ incl = 0`, and at the top it is that the top differential factors through `incl m`. -/
 theorem truncD_comp_truncD_spliced (hmid : ∀ i, Function.Exact (incl i) (proj i)) {m r : ℕ}
     (β : (Fin r → S) →ₗ[S] K (m + 1)) {k : ℕ} (hk : k < m) :
-    truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) k ∘ₗ
-      truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) (k + 1) = 0 := by
+    FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) k ∘ₗ
+      FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) (k + 1) = 0 := by
   have hz : ∀ i y, proj i (incl i y) = 0 := fun i => (hmid i).apply_apply_eq_zero
   rcases eq_or_lt_of_le (Nat.succ_le_of_lt hk) with hkm | hkm
   · subst hkm
-    exact truncD_comp_truncD_top c E _ _ (LinearMap.ext fun x => by simp [hz])
-  · exact truncD_comp_truncD_of_succ_lt c E _ _ _ _
+    exact FreeComplexTruncation.truncD_comp_truncD_top c E _ _ (LinearMap.ext fun x => by simp [hz])
+  · exact FreeComplexTruncation.truncD_comp_truncD_of_succ_lt c E _ _ _ _
       (fun i => LinearMap.ext fun x => by simp [hz]) hkm
 
 end Spliced
@@ -557,22 +557,22 @@ theorem range_baseChange_truncD_zero (A : Type*) [CommRing A] [Algebra S A]
     (hproj : ∀ i, Function.Surjective (proj i)) {m r : ℕ} (hm : 0 < m)
     (β : (Fin r → S) →ₗ[S] K (m + 1)) :
     Submodule.map
-        ((truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
-          (Fin (truncRank c m r 0) → S)).toLinearMap
+        ((FreeComplexTruncation.truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
+          (Fin (FreeComplexTruncation.truncRank c m r 0) → S)).toLinearMap
         (LinearMap.range (LinearMap.baseChange A (incl 0))) =
       LinearMap.range (LinearMap.baseChange A
-        (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0)) := by
+        (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0)) := by
   have hlad := LinearMap.baseChange_comp_coe_baseChange (S := S) A
-    (truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hm)
+    (FreeComplexTruncation.truncD_comp_truncEquiv c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) hm)
   have h1 : LinearMap.range (LinearMap.baseChange A
-        (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0)) =
+        (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0)) =
       Submodule.map
-        ((truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
-          (Fin (truncRank c m r 0) → S)).toLinearMap
+        ((FreeComplexTruncation.truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
+          (Fin (FreeComplexTruncation.truncRank c m r 0) → S)).toLinearMap
         (LinearMap.range (LinearMap.baseChange A (incl 0 ∘ₗ proj 1))) := by
     rw [← range_comp_of_surjective _
-      ((truncEquiv c E m r (Nat.succ_le_of_lt hm)).baseChange S A (F 1)
-        (Fin (truncRank c m r 1) → S)).surjective, hlad, LinearMap.range_comp]
+      ((FreeComplexTruncation.truncEquiv c E m r (Nat.succ_le_of_lt hm)).baseChange S A (F 1)
+        (Fin (FreeComplexTruncation.truncRank c m r 1) → S)).surjective, hlad, LinearMap.range_comp]
   have h2 : LinearMap.range (LinearMap.baseChange A (incl 0 ∘ₗ proj 1)) =
       LinearMap.range (LinearMap.baseChange A (incl 0)) := by
     rw [LinearMap.baseChange_comp (A := A) (proj 1) (incl 0)]
@@ -586,13 +586,13 @@ noncomputable def cokerTruncDZeroEquiv (A : Type*) [CommRing A] [Algebra S A] [M
     (hmid : ∀ i, Function.Exact (incl i) (proj i))
     (hproj : ∀ i, Function.Surjective (proj i)) {m r : ℕ} (hm : 0 < m)
     (β : (Fin r → S) →ₗ[S] K (m + 1)) :
-    ((A ⊗[S] (Fin (truncRank c m r 0) → S)) ⧸
+    ((A ⊗[S] (Fin (FreeComplexTruncation.truncRank c m r 0) → S)) ⧸
         LinearMap.range (LinearMap.baseChange A
-          (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0))) ≃ₗ[A]
+          (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0))) ≃ₗ[A]
       (A ⊗[S] K 0) :=
   (Submodule.Quotient.equiv (LinearMap.range (LinearMap.baseChange A (incl 0))) _
-      ((truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
-        (Fin (truncRank c m r 0) → S))
+      ((FreeComplexTruncation.truncEquiv c E m r (Nat.zero_le m)).baseChange S A (F 0)
+        (Fin (FreeComplexTruncation.truncRank c m r 0) → S))
       (range_baseChange_truncD_zero c E incl proj A hproj hm β)).symm.trans
     ((Submodule.quotEquivOfEq _ _
         (LinearMap.exact_iff.mp (exact_baseChange_incl_proj incl proj A hmid 0)).symm).trans
@@ -689,22 +689,22 @@ theorem flat_baseChange_zero_of_truncFibreExact [IsNoetherianRing R] [IsNoetheri
     (hq : TruncFibreExact (R := R) c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) q) :
     Module.Flat R (Localization.AtPrime q ⊗[S] K 0) := by
   have hfinY : Module.Finite (Localization.AtPrime q)
-      (Localization.AtPrime q ⊗[S] (Fin (truncRank c m r 1) → S)) :=
+      (Localization.AtPrime q ⊗[S] (Fin (FreeComplexTruncation.truncRank c m r 1) → S)) :=
     Module.Finite.base_change S (Localization.AtPrime q) _
   have hfreeZ : Module.Free (Localization.AtPrime q)
-      (Localization.AtPrime q ⊗[S] (Fin (truncRank c m r 0) → S)) := Module.Free.tensor
+      (Localization.AtPrime q ⊗[S] (Fin (FreeComplexTruncation.truncRank c m r 0) → S)) := Module.Free.tensor
   have hfg : LinearMap.baseChange (Localization.AtPrime q)
-        (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0) ∘ₗ
+        (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0) ∘ₗ
       LinearMap.baseChange (Localization.AtPrime q)
-        (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 1) = 0 := by
+        (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 1) = 0 := by
     rw [← LinearMap.baseChange_comp, truncD_comp_truncD_spliced c E incl proj hmid β hm]
     simp
   have hex : Function.Exact (LinearMap.baseChange (fiberLocalRing R q)
         (LinearMap.baseChange (Localization.AtPrime q)
-          (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 1)))
+          (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 1)))
       (LinearMap.baseChange (fiberLocalRing R q)
         (LinearMap.baseChange (Localization.AtPrime q)
-          (truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0))) := by
+          (FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) m r (incl m ∘ₗ β) 0))) := by
     rw [← exact_baseChange_iff_baseChange (Localization.AtPrime q) (fiberLocalRing R q)]
     exact hq.2 0 hm
   have hquot := flat_quotient_range_of_exact_baseChange_fiber q _ _ hfg hex
@@ -848,9 +848,9 @@ theorem exists_basicOpen_forall_flat_localizedModule_mvPolynomial
     Module.Finite.base_change _ _ _
   obtain ⟨r, β, hβ⟩ := exists_linearMap_bijective_baseChange q (Res.syzygy (n + 2))
   have hqex := truncFibreExact_of_forall_flat c E incl proj hinclinj hmid hprojsurj q hKflat β hβ
-  have hcomp : ∀ k < n + 1, truncD c E (fun i => incl i ∘ₗ proj (i + 1)) (n + 1) r
+  have hcomp : ∀ k < n + 1, FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) (n + 1) r
       (incl (n + 1) ∘ₗ β) k ∘ₗ
-      truncD c E (fun i => incl i ∘ₗ proj (i + 1)) (n + 1) r (incl (n + 1) ∘ₗ β) (k + 1) = 0 :=
+      FreeComplexTruncation.truncD c E (fun i => incl i ∘ₗ proj (i + 1)) (n + 1) r (incl (n + 1) ∘ₗ β) (k + 1) = 0 :=
     fun k hk => truncD_comp_truncD_spliced c E incl proj hmid β hk
   obtain ⟨g, hgq, hg⟩ := exists_basicOpen_truncFibreExact (R := R) n
     (fun p _ _ =>

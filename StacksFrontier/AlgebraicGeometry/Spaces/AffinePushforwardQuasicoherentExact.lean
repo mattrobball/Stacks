@@ -61,6 +61,7 @@ than stated.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -68,13 +69,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z W : AlgebraicSpaces B S hS}
 
 /-! ### Short exactness and the cokernel -/
@@ -88,8 +90,8 @@ map is `AlgebraicGeometry.Space.epi_modulePushforward_map_of_isAffineHom`, the q
 quasi-coherent by `AlgebraicGeometry.Space.isQuasicoherentOnSite_cokernel_unconditional`. -/
 theorem shortExact_map_modulePushforward_of_isAffineHom (h : Z ⟶ W)
     (hh : IsAffineHom B S hS h.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    (hG : G.IsQuasicoherentOnSite) (K : G.Submodule)
-    (hK : K.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (K : G.Submodule)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules)) :
     ((submoduleQuotientShortComplex B S hS Z G K).map
       (modulePushforward B S hS h)).ShortExact := by
   have hSE := shortExact_submoduleQuotientShortComplex B S hS Z G K
@@ -97,9 +99,9 @@ theorem shortExact_map_modulePushforward_of_isAffineHom (h : Z ⟶ W)
     (modulePullbackAdjunction B S hS h).rightAdjoint_preservesLimits
   have hfl : PreservesFiniteLimits (modulePushforward B S hS h) := inferInstance
   have hfk := KernelFork.mapIsLimit _ hSE.fIsKernel (modulePushforward B S hS h)
-  have hGi : G.IsQuasicoherentOnSite := hG
-  have hKi : K.toSheafOfModules.IsQuasicoherentOnSite := hK
-  have hcok : (cokernel K.ι).IsQuasicoherentOnSite :=
+  have hGi : (SheafOfModules.IsQuasicoherentOnSite G) := hG
+  have hKi : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) := hK
+  have hcok : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.ι)) :=
     isQuasicoherentOnSite_cokernel_unconditional B S hS Z.obj Z.property K.ι
   exact { exact := ShortComplex.exact_of_f_is_kernel _ hfk
           mono_f := mono_of_isLimit_fork hfk
@@ -112,8 +114,8 @@ The direct image of the short exact sequence is short exact, and the right-hand 
 exact sequence in an abelian category is a cokernel of its left-hand map. -/
 theorem preservesCokernel_submoduleι_modulePushforward_of_isAffineHom (h : Z ⟶ W)
     (hh : IsAffineHom B S hS h.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    (hG : G.IsQuasicoherentOnSite) (K : G.Submodule)
-    (hK : K.toSheafOfModules.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (K : G.Submodule)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules)) :
     PreservesColimit (parallelPair K.ι 0) (modulePushforward B S hS h) := by
   have hSE := shortExact_map_modulePushforward_of_isAffineHom B S hS h hh G hG K hK
   refine preservesColimit_of_preserves_colimit_cocone (cokernelIsCokernel K.ι) ?_
@@ -123,3 +125,4 @@ theorem preservesCokernel_submoduleι_modulePushforward_of_isAffineHom (h : Z �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

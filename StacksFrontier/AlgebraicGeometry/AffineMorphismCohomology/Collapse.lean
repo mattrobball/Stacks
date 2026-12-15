@@ -88,7 +88,7 @@ variable {C : Type u} {D : Type u'} {E : Type u''}
   [EnoughInjectives C] [EnoughInjectives D]
   (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G]
   (T : D ⥤ E) [T.Additive] [PreservesFiniteLimits T]
-  (hacyc : ∀ I : C, Injective I → T.rightAcyclic (G.obj I))
+  (hacyc : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic T (G.obj I)))
 
 /-! ### The two families of right acyclic terms -/
 
@@ -97,14 +97,14 @@ include hacyc in
 /-- `G` applied to an injective resolution has `T`-acyclic terms: that is the hypothesis
 `hacyc`, read at each term. -/
 theorem rightAcyclic_mapCocomplex_X {A : C} (I : InjectiveResolution A) (n : ℕ) :
-    T.rightAcyclic ((mapCocomplex G I).X n) :=
+    (CategoryTheory.Functor.rightAcyclic T ((mapCocomplex G I).X n)) :=
   hacyc _ (I.injective n)
 
 omit [EnoughInjectives C] [PreservesFiniteLimits G] [PreservesFiniteLimits T] in
 /-- An injective resolution has `T`-acyclic terms, because injective objects are right acyclic
 for every additive functor. -/
 theorem rightAcyclic_cocomplex_X {B : D} (J : InjectiveResolution B) (n : ℕ) :
-    T.rightAcyclic (J.cocomplex.X n) :=
+    (CategoryTheory.Functor.rightAcyclic T (J.cocomplex.X n)) :=
   Stacks.Cohomology.Leray.rightAcyclic_of_injective T _ (J.injective n)
 
 /-! ### The comparison is a quasi-isomorphism, and invertible on homology after `T` -/

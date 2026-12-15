@@ -81,17 +81,19 @@ algebraic space.
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0BHJ.** The **normalized blowing up of `X` at a closed point `z`**: the blowing up
 `X' ⟶ X` of `X` at `z` together with normalization data for `X'`.
@@ -141,7 +143,7 @@ This is Stacks 0BB4 part (1) for the normalization of the blowing up, and it nee
 on `X`: the normalization of any algebraic space carrying normalization data is normal. -/
 theorem hasEtaleLocalProperty_isNormal_space :
     HasEtaleLocalProperty B S hS N.space.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => IsNormal T) :=
   N.normalization.hasEtaleLocalProperty_isNormal N.blowup.property
 
 /-- **The blowing up of a Nagata algebraic space at a closed point is Nagata.**  A proper
@@ -150,9 +152,9 @@ morphism is locally of finite type, so this is Stacks 0BAU applied to `X' ⟶ X`
 The hypothesis `hproperBlowup` is properness of the blowing up, which is Stacks 085Z and holds
 for a Nagata `X` by `AlgebraicGeometry.Space.NormalizedBlowupAtClosedPoint.isProper_proj`. -/
 theorem hasEtaleLocalProperty_isNagataScheme_blowup
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
-    HasEtaleLocalProperty B S hS N.blowup.obj (fun T : Scheme.{u} => IsNagataScheme T) :=
+    HasEtaleLocalProperty B S hS N.blowup.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) :=
   isNagata_of_isLocallyOfFiniteType B S hS N.blowup.property X.property N.proj.hom
     hproperBlowup.2.1.1 hNagata
 
@@ -160,7 +162,7 @@ theorem hasEtaleLocalProperty_isNagataScheme_blowup
 space at a closed point is Nagata, and the normalization morphism of a Nagata algebraic space is
 finite by Stacks 0BB5. -/
 theorem isFinite_normalizationHom
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
     IsFinite B S hS N.normalization.hom :=
   N.normalization.isFinite_hom N.blowup.property
@@ -169,7 +171,7 @@ theorem isFinite_normalizationHom
 /-- **The normalization of the blowing up is proper.**  It is finite, and a finite morphism of
 algebraic spaces is affine and proper by Stacks 04NZ. -/
 theorem isProper_normalizationHom
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
     IsProper B S hS N.normalization.hom :=
   ((isFinite_iff_isAffineHom_and_isProper B S hS N.normalization.isAlgebraicSpace
@@ -182,9 +184,9 @@ at a closed point is Nagata.
 The blowing up `X'` is Nagata, the normalization `X'' ⟶ X'` is finite hence locally of finite
 type, and Stacks 0BAU applies again. -/
 theorem hasEtaleLocalProperty_isNagataScheme_space
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
-    HasEtaleLocalProperty B S hS N.space.obj (fun T : Scheme.{u} => IsNagataScheme T) :=
+    HasEtaleLocalProperty B S hS N.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) :=
   isNagata_of_isLocallyOfFiniteType B S hS N.normalization.isAlgebraicSpace N.blowup.property
     N.normalization.hom (N.isProper_normalizationHom hNagata hproperBlowup).2.1.1
     (N.hasEtaleLocalProperty_isNagataScheme_blowup hNagata hproperBlowup)
@@ -195,7 +197,7 @@ closed point is proper over `X`.
 The normalization `X'' ⟶ X'` is finite, hence proper by Stacks 04NZ, and a composite of proper
 morphisms is proper by Stacks 04XY. -/
 theorem isProper_hom
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
     IsProper B S hS N.hom.hom := by
   rw [hom_hom]
@@ -213,12 +215,12 @@ The hypothesis `hproperBlowup` holds for every Nagata `X`, by
 with the Nagata hypothesis alone is `isNormal_and_isNagata_and_isProper_of_isNagata`, in this
 namespace. -/
 theorem isNormal_and_isNagata_and_isProper
-    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsNagataScheme T))
+    (hNagata : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (hproperBlowup : IsProper B S hS N.proj.hom) :
     IsAlgebraicSpace B S hS N.space.obj ∧
       HasEtaleLocalProperty B S hS N.space.obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal T) ∧
-      HasEtaleLocalProperty B S hS N.space.obj (fun T : Scheme.{u} => IsNagataScheme T) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} => IsNormal T) ∧
+      HasEtaleLocalProperty B S hS N.space.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) ∧
       IsProper B S hS N.hom.hom :=
   ⟨N.space.property, N.hasEtaleLocalProperty_isNormal_space,
     N.hasEtaleLocalProperty_isNagataScheme_space hNagata hproperBlowup,
@@ -229,3 +231,4 @@ end NormalizedBlowupAtClosedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

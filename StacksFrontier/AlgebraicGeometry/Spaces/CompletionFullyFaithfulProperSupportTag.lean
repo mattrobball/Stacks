@@ -35,18 +35,20 @@ finite type over `Spec A`; neither separatedness nor quasi-compactness is used.
 * [Stacks Project, Tag 08B4](https://stacks.math.columbia.edu/tag/08B4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (I : Ideal A)
 
 /-- **Stacks 08B9.**  Let `A` be a Noetherian ring complete with respect to an ideal `I` and let
 `X` be an algebraic space with a morphism `f : X ⟶ Spec A` locally of finite type.
@@ -68,19 +70,19 @@ of the subset as an argument. -/
 theorem bijective_completionFunctor_map_and_fullyFaithful_of_isProperOver
     [IsNoetherianRing A] [IsAdicComplete I A]
     (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     letI := C1573.fact_isLocallyNoetherian_of_baseObject X f hf
-    (∀ (F G : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
+    (∀ (F G : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
       (hcl : IsClosed
-        (supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F.obj) ∩
-          supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj G.obj))),
-      IsProperOver B (Spec (.of A)) hA X.property (schemeSpace (baseObject A B hA)).property f.hom
+        (supportOfSheaf B (AlgebraicGeometry.Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F.obj) ∩
+          supportOfSheaf B (AlgebraicGeometry.Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj G.obj))),
+      IsProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace (baseObject A B hA)).property f.hom
           hf _ hcl →
-      Function.Bijective ((completionFunctor B (Spec (.of A)) hA X.obj X.property
+      Function.Bijective ((completionFunctor B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
         (C1573.baseIdealSubmodule X.obj X.property I)
         (C1573.isQuasicoherentOnSite_baseIdealSubmodule (X := X.obj) (hX := X.property) I)).map
           (X := F) (Y := G))) ∧
-    Nonempty (completionFunctorProperOver B (Spec (.of A)) hA X.obj
+    Nonempty (completionFunctorProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.obj
       (schemeSpace (baseObject A B hA)).obj X.property
           (schemeSpace (baseObject A B hA)).property f.hom hf
       (C1573.baseIdealSubmodule X.obj X.property I)
@@ -99,3 +101,4 @@ add_to_stacks 08B9 "in particular, the completion functor of 08B8 is fully faith
 end AlgebraicGeometry.Space
 
 end
+end Stacks

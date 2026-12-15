@@ -70,6 +70,7 @@ ascription lets `.hom` elaborate at all, and then naming each instance and seati
 * [Stacks Project, Tag 03EW](https://stacks.math.columbia.edu/tag/03EW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe m w v u
@@ -77,6 +78,7 @@ universe m w v u
 open CategoryTheory CategoryTheory.Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C]
 
@@ -88,25 +90,26 @@ the identity functor; stating the identification with the universes written out 
 the universe-free `Stacks.Sites.OverModules.restriction_isRightAdjoint` be transported to the
 spelling Mathlib's sheaf-level API consumes. -/
 noncomputable def pushforwardIdIso (O : Cᵒᵖ ⥤ RingCat.{w}) (U : C) :
-    pushforward.{max u v m} (F := Over.forget U)
+    PresheafOfModules.pushforward.{max u v m} (F := Over.forget U)
         (R := O) (S := (Over.forget U).op ⋙ O) (𝟙 ((Over.forget U).op ⋙ O)) ≅
-      pushforward₀.{max u v m} (Over.forget U) O :=
+      PresheafOfModules.pushforward₀.{max u v m} (Over.forget U) O :=
   Iso.refl _
 
 /-- **Restriction of presheaves of modules to the slice over `U` is a right adjoint**, in the
 spelling that takes the identity morphism of presheaves of rings. The ring, module and site
 universes are independent. -/
 instance pushforwardId_isRightAdjoint (O : Cᵒᵖ ⥤ RingCat.{w}) (U : C) :
-    (pushforward.{max u v m} (F := Over.forget U)
+    (PresheafOfModules.pushforward.{max u v m} (F := Over.forget U)
       (R := O) (S := (Over.forget U).op ⋙ O)
       (𝟙 ((Over.forget U).op ⋙ O))).IsRightAdjoint :=
-  letI : (pushforward₀.{max u v m} (Over.forget U) O).IsRightAdjoint :=
+  letI : (PresheafOfModules.pushforward₀.{max u v m} (Over.forget U) O).IsRightAdjoint :=
     Stacks.Sites.OverModules.restriction_isRightAdjoint.{v, u, w, m} O U
   Functor.isRightAdjoint_of_iso (pushforwardIdIso.{m, w, v, u} O U).symm
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{max u v m}]
@@ -124,16 +127,16 @@ instance presheafOverRestriction (O : Sheaf J RingCat.{w}) (U : C) :
 /-- **Restriction to the slice site over `U` is a right adjoint**, so the extension by zero
 `j_{U!}` exists. The left adjoint is "pull back as presheaves of modules, then sheafify". -/
 instance sheafOverRestriction (O : Sheaf J RingCat.{w}) (U : C) :
-    (pushforward.{max u v m} (F := Over.forget U)
+    (SheafOfModules.pushforward.{max u v m} (F := Over.forget U)
       (𝟙 (O.over U) : O.over U ⟶ O.over U)).IsRightAdjoint :=
   have := presheafOverRestriction.{m, w, v, u} O U
-  (PullbackConstruction.adjunction.{max u v m} (F := Over.forget U)
+  (SheafOfModules.PullbackConstruction.adjunction.{max u v m} (F := Over.forget U)
     (𝟙 (O.over U))).isRightAdjoint
 
 /-- Restriction to the slice over `U` is a right adjoint, stated at `overFunctor`, which is
 a plain `def` whose body is `pushforward (𝟙 _)`. -/
 instance overFunctor_isRightAdjoint (O : Sheaf J RingCat.{w}) (U : C) :
-    (overFunctor.{max u v m} O U).IsRightAdjoint :=
+    (SheafOfModules.overFunctor.{max u v m} O U).IsRightAdjoint :=
   sheafOverRestriction.{m, w, v, u} O U
 
 /-- **`j_{U!}`, the extension by zero of a sheaf of modules from the slice site over `U`.**
@@ -142,15 +145,15 @@ It is the left adjoint of restriction `j_U^* = overFunctor O U`. -/
 noncomputable def extensionByZero (O : Sheaf J RingCat.{w}) (U : C) :
     SheafOfModules.{max u v m} (O.over U) ⥤ SheafOfModules.{max u v m} O :=
   letI := sheafOverRestriction.{m, w, v, u} O U
-  pullback.{max u v m} (F := Over.forget U) (𝟙 (O.over U))
+  SheafOfModules.pullback.{max u v m} (F := Over.forget U) (𝟙 (O.over U))
 
 /-- **The adjunction `j_{U!} ⊣ j_U^*`.** This is the entire content of `j_{U!}`: it
 determines the functor up to isomorphism. -/
 @[sga "4 IV 14.2" "more general"]
 noncomputable def extensionByZeroAdjunction (O : Sheaf J RingCat.{w}) (U : C) :
-    extensionByZero.{m, w, v, u} O U ⊣ overFunctor.{max u v m} O U :=
+    extensionByZero.{m, w, v, u} O U ⊣ SheafOfModules.overFunctor.{max u v m} O U :=
   letI := sheafOverRestriction.{m, w, v, u} O U
-  pullbackPushforwardAdjunction.{max u v m} (F := Over.forget U) (𝟙 (O.over U))
+  SheafOfModules.pullbackPushforwardAdjunction.{max u v m} (F := Over.forget U) (𝟙 (O.over U))
 
 /-- `j_{U!}` is a left adjoint, hence preserves all colimits that exist. -/
 instance extensionByZero_isLeftAdjoint (O : Sheaf J RingCat.{w}) (U : C) :
@@ -160,3 +163,4 @@ instance extensionByZero_isLeftAdjoint (O : Sheaf J RingCat.{w}) (U : C) :
 end SheafOfModules
 
 end
+end Stacks

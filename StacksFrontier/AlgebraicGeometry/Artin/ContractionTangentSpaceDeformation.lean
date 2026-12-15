@@ -30,17 +30,19 @@ Stacks 0GI7, the finite-dimensionality being
 * [Stacks Project, Tag 07WU](https://stacks.math.columbia.edu/tag/07WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 /-- **The predeformation categories of Artin's contraction functor are deformation categories.**
@@ -49,9 +51,9 @@ factors with `Λ → k` finite, and `x₀ ∈ F(Spec k)`, the category `𝓕_{F,
 category over `𝒞_Λ`, since `F` satisfies (RS) (Stacks 0GI6). -/
 theorem isDeformationCategory_predeformationCategory
     (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : (contractionFunctor c).Elementsᵒᵖ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ) (x₀ : (contractionFunctor c).Elementsᵒᵖ)
     (hx₀ : (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     letI := (predeformationCategory iΛ
       (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) x₀ hx₀).category
     IsDeformationCategory (BasedCategory.ofFunctor (predeformationCategory iΛ
@@ -71,9 +73,9 @@ space, with the vector-space structure of Stacks 06IH these give it, is a finite
 @[stacks 0GI7]
 theorem finiteDimensional_artinianTangentSpace
     (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : (contractionFunctor c).Elementsᵒᵖ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ) (x₀ : (contractionFunctor c).Elementsᵒᵖ)
     (hx₀ : (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     let D := predeformationCategory iΛ
       (LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)) x₀ hx₀
     letI : Category D.carrier := D.category
@@ -81,10 +83,10 @@ theorem finiteDimensional_artinianTangentSpace
     letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor D.projection).p) :=
       ⟨hD.predeformation⟩
     letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-        (isomorphismClasses (BasedCategory.ofFunctor D.projection) hD.predeformation.cofibered))) :=
+        (Deformation.isomorphismClasses (BasedCategory.ofFunctor D.projection) hD.predeformation.cofibered))) :=
       ⟨tangentConditionS2 hD⟩
     FiniteDimensional k (artinianTangentSpace Λ k
-      (isomorphismClasses (BasedCategory.ofFunctor D.projection) hD.predeformation.cofibered)) :=
+      (Deformation.isomorphismClasses (BasedCategory.ofFunctor D.projection) hD.predeformation.cofibered)) :=
   hasFiniteDimensionalTangentSpaces c Λ k iΛ hiΛ x₀ hx₀
     (isDeformationCategory_predeformationCategory c Λ k iΛ hiΛ x₀ hx₀).predeformation
     (tangentConditionS2 (isDeformationCategory_predeformationCategory c Λ k iΛ hiΛ x₀ hx₀))
@@ -92,3 +94,4 @@ theorem finiteDimensional_artinianTangentSpace
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

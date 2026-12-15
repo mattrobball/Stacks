@@ -29,15 +29,17 @@ fed with Stacks 0E0R (1) and (2) for the degree-zero Betti numbers of the fibres
 * [Stacks Project, Tag 0E0D](https://stacks.math.columbia.edu/tag/0E0D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E0D.**  Let `f : X ⟶ Y` be a proper morphism of algebraic spaces over `S`, and let
 `X ⟶ Y' ⟶ Y` be its Stein factorization (Stacks 0A1C): `Y'` is the normalization of `Y` in `X`,
@@ -66,3 +68,4 @@ theorem isFinite_and_isEtale_normalizationInQcqsHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

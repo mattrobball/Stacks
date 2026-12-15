@@ -54,33 +54,35 @@ objects of the big fppf site of `S` into a filtered colimit of sets.
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v v' w w' z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `q : P ⟶ V` be a morphism of schemes with open and surjective underlying map onto a
 quasi-compact scheme, and let `p : P ⟶ U` be a morphism to a locally Noetherian scheme. A subset
 `K ⊆ V` whose preimage along `q` is the preimage along `p` of an open `O ⊆ U` is quasi-compact. -/
-theorem Scheme.isCompact_of_preimage_eq_preimage {P V U : Scheme.{u}} (q : P ⟶ V) (p : P ⟶ U)
-    [CompactSpace V] [IsLocallyNoetherian U] (hopen : IsOpenMap q.base)
+theorem Scheme.isCompact_of_preimage_eq_preimage {P V U : AlgebraicGeometry.Scheme.{u}} (q : P ⟶ V) (p : P ⟶ U)
+    [CompactSpace V] [AlgebraicGeometry.IsLocallyNoetherian U] (hopen : IsOpenMap q.base)
     (hsurj : Function.Surjective q.base) {K : Set V} {O : Set U} (hO : IsOpen O)
     (h : q.base ⁻¹' K = p.base ⁻¹' O) : IsCompact K := by
   obtain ⟨W, hWc, hWim⟩ := exists_isCompact_opens_image_eq_univ q hopen hsurj
   have : CompactSpace W := isCompact_iff_compactSpace.mp hWc
   let O' : U.Opens := ⟨O, hO⟩
-  let p' : (W : Scheme.{u}) ⟶ U := W.ι ≫ p
-  have : QuasiCompact (p' ⁻¹ᵁ O').ι :=
-    MorphismProperty.of_isPullback (P := @QuasiCompact) (isPullback_morphismRestrict p' O')
-      (inferInstanceAs (QuasiCompact O'.ι))
+  let p' : (W : AlgebraicGeometry.Scheme.{u}) ⟶ U := W.ι ≫ p
+  have : AlgebraicGeometry.QuasiCompact (p' ⁻¹ᵁ O').ι :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) (AlgebraicGeometry.isPullback_morphismRestrict p' O')
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact O'.ι))
   have hc : IsCompact (Set.range (p' ⁻¹ᵁ O').ι.base) := by
-    have := QuasiCompact.compactSpace_of_compactSpace (p' ⁻¹ᵁ O').ι
+    have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (p' ⁻¹ᵁ O').ι
     exact isCompact_range (p' ⁻¹ᵁ O').ι.continuous
   have hK : K = q.base '' (W.ι.base '' Set.range (p' ⁻¹ᵁ O').ι.base) := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     ext k
     constructor
     · intro hk
@@ -98,24 +100,24 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X` be an algebraic space locally of finite type over a locally Noetherian scheme `S`, and
 let `a : V ⟶ X` be a morphism from a quasi-compact object of the site. The preimage of an open
 set of points of `X` along `a` is quasi-compact. -/
-theorem isCompact_preimage_pointsMap [IsLocallyNoetherian S] {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem isCompact_preimage_pointsMap [AlgebraicGeometry.IsLocallyNoetherian S] {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hft : IsLocallyOfFiniteType B S hS (terminal.from X))
     (V : BigFppfOver B S hS) [CompactSpace ((BigFppfOver.toScheme B S hS).obj V)]
     (a : yoneda.obj V ⟶ X) {O : Set (points B S hS X)} (hO : IsOpen O) :
     IsCompact (pointsMap B S hS (yoneda.obj V) a ⁻¹' O) := by
   obtain ⟨U, e, hsurj, het⟩ := hX.exists_atlas
-  have hUN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have hUN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     isLocallyNoetherian_of_presheafEtale B S hS hft U e het
   let hr := het.rep
   have sq := hr.isPullback a
-  have hqet : Etale ((BigFppfOver.toScheme B S hS).map (hr.snd a)) :=
+  have hqet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hr.snd a)) :=
     het.2 a (hr.fst a) (hr.snd a) sq
-  have hqsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hr.snd a)) :=
+  have hqsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hr.snd a)) :=
     hsurj.2 a (hr.fst a) (hr.snd a) sq
   let p := yoneda.preimage (hr.fst a)
   let φV := schemePointsHomeomorph B S hS V
@@ -125,7 +127,7 @@ theorem isCompact_preimage_pointsMap [IsLocallyNoetherian S] {X : (BigFppfOver B
   have hK : IsCompact K := by
     refine Scheme.isCompact_of_preimage_eq_preimage
       ((BigFppfOver.toScheme B S hS).map (hr.snd a)) ((BigFppfOver.toScheme B S hS).map p)
-      (Scheme.Hom.isOpenMap _) hqsurj.surj
+      (AlgebraicGeometry.Scheme.Hom.isOpenMap _) hqsurj.surj
       (O := φU.symm ⁻¹' (pointsMap B S hS (yoneda.obj U) e ⁻¹' O))
       ((hO.preimage (continuous_pointsMap B S hS e)).preimage φU.symm.continuous) ?_
     ext z
@@ -156,13 +158,13 @@ theorem map_mem_openSubspaceOfPoints_iff {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 `T ⊆ |X|` be closed, and let `V = lim V i` be a cofiltered limit of affine objects of the site. If
 a section of `X` over some `V i` has, restricted to `V`, point-set image in `T`, then so does its
 restriction to some later stage `V j`. -/
-theorem exists_map_mem_openSubspaceOfPoints_of_isLimit [IsLocallyNoetherian S]
+theorem exists_map_mem_openSubspaceOfPoints_of_isLimit [AlgebraicGeometry.IsLocallyNoetherian S]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) {T : Set (points B S hS X)}
     (hT : IsClosed T) {I : Type u} [Category.{u} I] [IsCofiltered I]
     {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) (i : I)
     (x : X.obj (op (D.obj i)))
     (hx : X.map (c.π.app i).op x ∈ (openSubspaceOfPoints B S hS X T).obj (op c.pt)) :
     ∃ (j : I) (f : j ⟶ i),
@@ -177,7 +179,7 @@ theorem exists_map_mem_openSubspaceOfPoints_of_isLimit [IsLocallyNoetherian S]
     φ.symm.isCompact_preimage.mpr
       (isCompact_preimage_pointsMap B S hS hX hft (D.obj i) a hT.isOpen_compl)
   let U₀ : ((D ⋙ BigFppfOver.toScheme B S hS).obj i).Opens := ⟨K, hKo⟩
-  have : ∀ i, IsAffine ((D ⋙ BigFppfOver.toScheme B S hS).obj i) := hD
+  have : ∀ i, AlgebraicGeometry.IsAffine ((D ⋙ BigFppfOver.toScheme B S hS).obj i) := hD
   have key : ∀ {Z : BigFppfOver B S hS} (g : Z ⟶ D.obj i),
       X.map g.op x ∈ (openSubspaceOfPoints B S hS X T).obj (op Z) ↔
         (BigFppfOver.toScheme B S hS).map g ⁻¹ᵁ U₀ ≤ ⊥ := by
@@ -185,7 +187,7 @@ theorem exists_map_mem_openSubspaceOfPoints_of_isLimit [IsLocallyNoetherian S]
     rw [map_mem_openSubspaceOfPoints_iff]
     exact ⟨fun h z hz => (hz (h z)).elim, fun h z => Classical.byContradiction fun hz =>
       h (show z ∈ (BigFppfOver.toScheme B S hS).map g ⁻¹ᵁ U₀ from hz)⟩
-  obtain ⟨j, f, hf⟩ := exists_map_preimage_le_map_preimage (D ⋙ BigFppfOver.toScheme B S hS)
+  obtain ⟨j, f, hf⟩ := AlgebraicGeometry.exists_map_preimage_le_map_preimage (D ⋙ BigFppfOver.toScheme B S hS)
     ((BigFppfOver.toScheme B S hS).mapCone c) hc (i := i) (U := U₀) (V := ⊥) hKc
     (by simpa using (key (c.π.app i)).mp hx)
   exact ⟨j, f, (key (D.map f)).mpr (by simpa using hf)⟩
@@ -193,7 +195,7 @@ theorem exists_map_mem_openSubspaceOfPoints_of_isLimit [IsLocallyNoetherian S]
 /-- For `X` an algebraic space locally of finite type over a locally Noetherian scheme `S` and
 `T ⊆ |X|` closed, the subfunctor of sections of `X` with point-set image in `T` is limit
 preserving. -/
-theorem limitPreserving_openSubspaceOfPoints [IsLocallyNoetherian S]
+theorem limitPreserving_openSubspaceOfPoints [AlgebraicGeometry.IsLocallyNoetherian S]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) {T : Set (points B S hS X)}
     (hT : IsClosed T) :
@@ -216,7 +218,7 @@ theorem limitPreserving_openSubspaceOfPoints [IsLocallyNoetherian S]
 
 /-- Limit preservation passes to the universe lift of a presheaf of sets. -/
 theorem limitPreserving_comp_uliftFunctor {C : Type z} [Category.{z'} C]
-    {toScheme : C ⥤ Scheme.{u}} {F : Cᵒᵖ ⥤ Type v}
+    {toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}} {F : Cᵒᵖ ⥤ Type v}
     (hF : LimitPreserving.{u, v, w, w', z, z'} toScheme F) :
     LimitPreserving.{u, max v v', w, w', z, z'} toScheme (F ⋙ uliftFunctor.{v'}) := by
   intro I _ _ D c hc hD hC
@@ -254,7 +256,7 @@ noncomputable def completionSheafIsoSubfunctor {X : (BigFppfOver B S hS)ᵒᵖ �
 
 /-- The subfunctor of sections of `X` with point-set image in a closed subset `T ⊆ |X|` is limit
 preserving, for `X` an algebraic space locally of finite type over a locally Noetherian scheme. -/
-theorem limitPreserving_completionSubfunctor [IsLocallyNoetherian S]
+theorem limitPreserving_completionSubfunctor [AlgebraicGeometry.IsLocallyNoetherian S]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) {T : Set (points B S hS X)}
     (hT : IsClosed T) :
@@ -266,7 +268,7 @@ theorem limitPreserving_completionSubfunctor [IsLocallyNoetherian S]
 
 /-- Let `S` be locally Noetherian, let `X` be an algebraic space locally of finite type over `S`
 and let `T ⊆ |X|` be closed. The completion `X_{/T}` is limit preserving. -/
-theorem limitPreserving_completionSheaf [IsLocallyNoetherian S]
+theorem limitPreserving_completionSheaf [AlgebraicGeometry.IsLocallyNoetherian S]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) {T : Set (points B S hS X)}
     (hT : IsClosed T) :
@@ -279,7 +281,7 @@ end Space
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)
 
@@ -289,10 +291,10 @@ Noetherian schemes over `S` are isomorphic. -/
 noncomputable def completionSheafIsoW
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X) :
     (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
         (Space.completionSheaf B S hS X (contractedLocus c α)).obj ≅
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.W.obj :=
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.W.obj :=
   have := isIso_completionToW c α
   Functor.isoWhiskerLeft _ (Space.completionSheafIsoSubfunctor B S hS hX (contractedLocus c α)) ≪≫
     asIso (completionToW c α)
@@ -320,7 +322,7 @@ theorem existsUnique_completionSheafIso_W (hX : IsAlgebraicSpace B S hS X)
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
     ∃! a : Space.completionSheaf B S hS X (contractedLocus c α) ≅ c.W,
       Functor.isoWhiskerLeft (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-          IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op
+          AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op
         ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso a) =
         completionSheafIsoW c α hX.isSheaf := by
   have := c.isLocallyNoetherian_base
@@ -352,7 +354,7 @@ restricts on locally Noetherian schemes to
 theorem isoWhiskerLeft_completionSheafIsoWExt (hX : IsAlgebraicSpace B S hS X)
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
     Functor.isoWhiskerLeft (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op
       ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso
         (completionSheafIsoWExt c α hX hft)) =
       completionSheafIsoW c α hX.isSheaf :=
@@ -363,3 +365,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

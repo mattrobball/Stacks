@@ -35,7 +35,7 @@ stalk `𝒪_{S,f x}` of the structure sheaf of `S`, that is with `Ω[𝒪_{X,x}�
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry AlgebraicGeometry.SheafOfModules PresheafOfModules
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SheafOfModules PresheafOfModules
 
 universe u
 
@@ -52,37 +52,37 @@ not see it. -/
 public noncomputable instance moduleStalkRelativeDifferentials :
     Module (ToType (X.sheaf.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) :=
   inferInstanceAs (Module (ToType (X.sheaf.presheaf.stalk x))
     (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-      (moduleOfDifferentials.{u, u, u} (inverseImageStructureMap f)).val.presheaf x)))
+      (moduleOfDifferentials.{u, u, u} (AlgebraicGeometry.inverseImageStructureMap f)).val.presheaf x)))
 
 /-- **The stalk of the sheaf of relative differentials of a morphism of schemes is the module of
 Kähler differentials of the stalk of its structural map.** -/
 public noncomputable def relativeDifferentialsStalkLinearEquiv :
-    letI := algebraStalk (inverseImageStructureMap f).hom x
+    letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
     ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (Scheme.Hom.relativeDifferentials f).val.presheaf x)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)
       ≃ₗ[ToType (X.sheaf.presheaf.stalk x)]
       KaehlerDifferential
         (ToType (((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf).presheaf.stalk x))
         (ToType (X.sheaf.presheaf.stalk x)) := by
-  letI := algebraStalk (inverseImageStructureMap f).hom x
-  exact stalkModuleOfDifferentialsKaehlerLinearEquiv (inverseImageStructureMap f) x
+  letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
+  exact stalkModuleOfDifferentialsKaehlerLinearEquiv (AlgebraicGeometry.inverseImageStructureMap f) x
 
 /-- **The identification carries universal differentials to universal differentials.** -/
 public theorem relativeDifferentialsStalkLinearEquiv_germ_d
     (i : OrderDual (TopologicalSpace.OpenNhds x)) (a : nhdRing X.sheaf.presheaf i) :
-    letI := algebraStalk (inverseImageStructureMap f).hom x
+    letI := algebraStalk (AlgebraicGeometry.inverseImageStructureMap f).hom x
     relativeDifferentialsStalkLinearEquiv f x
         (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials f).val.presheaf (nhdOpen i) x (mem_nhdOpen i)
-          ((Scheme.Hom.universalRelativeDerivation f).d a)) =
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf (nhdOpen i) x (mem_nhdOpen i)
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d a)) =
       KaehlerDifferential.D
         (ToType (((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf).presheaf.stalk x))
         (ToType (X.sheaf.presheaf.stalk x))
         (X.sheaf.presheaf.germ (nhdOpen i) x (mem_nhdOpen i) a) :=
-  stalkModuleOfDifferentialsKaehlerLinearEquiv_germ_d (inverseImageStructureMap f) x i a
+  stalkModuleOfDifferentialsKaehlerLinearEquiv_germ_d (AlgebraicGeometry.inverseImageStructureMap f) x i a
 
 end Stacks.RelativeDifferentialStalk
 

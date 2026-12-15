@@ -61,11 +61,13 @@ structure map of `f_{small}`, which is pullback of functions along the cartesian
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pasting two commutative squares, in the shape used for naturality of the comparison. -/
 theorem comp_comp_eq_comp_comp_of_comm_sq {C : Type*} [Category C] {P Q R T T' V : C}
@@ -73,7 +75,7 @@ theorem comp_comp_eq_comp_comp_of_comm_sq {C : Type*} [Category C] {P Q R T T' V
     (h1 : a ≫ b = d ≫ g) (h2 : g ≫ c = e ≫ k) : a ≫ b ≫ c = (d ≫ e) ≫ k := by
   rw [← Category.assoc, h1, Category.assoc, h2, Category.assoc]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -85,16 +87,16 @@ of Stacks 03G1. -/
 noncomputable def toSpacesEtaleModulesSheafIso (M : Modules.{u, u} B S hS Y.obj Y.property) :
     (sheafCompose (SpacesEtale.topology B S hS Y) uliftFunctor.{u + 1, u}).obj
         ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≅
-      moduleSheaf.{u + 1, u + 1, u + 1}
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≅
+      CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
         ((toSpacesEtaleModules B S hS Y).obj M) :=
   ((comparisonFunctor B S hS Y).sheafPushforwardContinuous (Type (u + 1))
       (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS Y)).preimageIso
     ((sheafCompose (SmallEtale.topology B S hS Y.obj) uliftFunctor.{u + 1, u}).mapIso
         ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.app
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≪≫
-      ((moduleSheafFunctor.{u + 1, u, u + 1}
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≪≫
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u + 1, u, u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
               (smallEtaleRingedSite B S hS Y.obj Y.property)).O)).mapIso
@@ -109,7 +111,7 @@ theorem toSpacesEtaleModulesSheafIso_hom_counit (M : Modules.{u, u} B S hS Y.obj
     ((comparisonFunctor B S hS Y).sheafPushforwardContinuous (Type (u + 1))
         (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS Y)).map
         (toSpacesEtaleModulesSheafIso B S hS Y M).hom ≫
-      (moduleSheafFunctor.{u + 1, u, u + 1}
+      (CategoryTheory.Sheaf.moduleSheafFunctor.{u + 1, u, u + 1}
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
               (smallEtaleRingedSite B S hS Y.obj Y.property)).O)).map
@@ -118,7 +120,7 @@ theorem toSpacesEtaleModulesSheafIso_hom_counit (M : Modules.{u, u} B S hS Y.obj
             (smallEtaleRingedSite B S hS Y.obj Y.property)).obj M)).hom =
       (sheafCompose (SmallEtale.topology B S hS Y.obj) uliftFunctor.{u + 1, u}).map
         ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.app
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom := by
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom := by
   refine (congrArg (· ≫ _) (Functor.map_preimage _ _)).trans ?_
   exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id _)).trans
     (Category.comp_id _))
@@ -131,8 +133,8 @@ theorem toSpacesEtaleModulesSheafIso_map_hom (M : Modules.{u, u} B S hS Y.obj Y.
         (toSpacesEtaleModulesSheafIso B S hS Y M).hom =
       (sheafCompose (SmallEtale.topology B S hS Y.obj) uliftFunctor.{u + 1, u}).map
           ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.hom.app
-            (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≫
-        (moduleSheafFunctor.{u + 1, u, u + 1}
+            (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor.{u + 1, u, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf
               (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
                 (smallEtaleRingedSite B S hS Y.obj Y.property)).O)).map
@@ -146,10 +148,10 @@ private theorem toSpacesEtaleModulesSheafIso_hom_map_apply (M : Modules.{u, u} B
     Y.property)
     {W W' : SpacesEtale B S hS Y} (c : W' ⟶ W)
     (y : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
     (toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W')
         (ULift.up (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)) =
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)) =
       ((toSpacesEtaleModules B S hS Y).obj M).val.map c.op
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y)) :=
   ConcreteCategory.congr_hom ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.naturality c.op) _
@@ -161,19 +163,19 @@ theorem toSpacesEtaleModulesSheafIso_hom_apply_restrict (M : Modules.{u, u} B S 
     (U : SmallEtale B S hS Y.obj) {W : SpacesEtale B S hS Y}
     (c : (comparisonFunctor B S hS Y).obj U ⟶ W)
     (y : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
     ((comparisonModuleEquivalence B S hS Y).counitIso.app
           ((Stacks.SheafOfModules.CoherentLift.liftModuleFunctor.{u + 1, u, u}
             (smallEtaleRingedSite B S hS Y.obj Y.property)).obj M)).hom.val.app (op U)
         (((toSpacesEtaleModules B S hS Y).obj M).val.map c.op
           ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y))) =
       ULift.up (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.app
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom.hom.app (op U)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom.hom.app (op U)
         (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)) := by
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)) := by
   have h := congrArg (fun g ↦ g.hom.app (op U) (ULift.up
     (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)))
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y)))
     (toSpacesEtaleModulesSheafIso_hom_counit B S hS Y M)
   have hn := toSpacesEtaleModulesSheafIso_hom_map_apply B S hS Y M c y
   exact (congrArg (((comparisonModuleEquivalence B S hS Y).counitIso.app
@@ -199,7 +201,7 @@ theorem toSpacesEtaleModules_ext (M : Modules.{u, u} B S hS Y.obj
   have := Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS Y.obj)
     (SpacesEtale.topology B S hS Y) (comparisonFunctor B S hS Y)
   refine Functor.IsCoverDense.ext (comparisonFunctor B S hS Y)
-    (moduleSheaf.{u + 1, u + 1, u + 1}
+    (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
       ((toSpacesEtaleModules B S hS Y).obj M)) W (fun U c ↦ ?_)
   have hinv := fun x ↦ congrArg (fun g ↦ g.val.app (op U) x)
@@ -217,10 +219,10 @@ theorem toSpacesEtaleModulesSheafIso_hom_naturality_apply
     {M M' : Modules.{u, u} B S hS Y.obj Y.property}
     (φ : M ⟶ M') (W : SpacesEtale B S hS Y)
     (y : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj (op W)) :
     (toSpacesEtaleModulesSheafIso B S hS Y M').hom.hom.app (op W)
         (ULift.up (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.map
-          ((moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ)).hom.app
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ)).hom.app
             (op W) y)) =
       ((toSpacesEtaleModules B S hS Y).map φ).val.app (op W)
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y)) := by
@@ -228,13 +230,13 @@ theorem toSpacesEtaleModulesSheafIso_hom_naturality_apply
   refine (toSpacesEtaleModulesSheafIso_hom_apply_restrict B S hS Y M' U c _).trans ?_
   have hn1 := ConcreteCategory.congr_hom
     (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.map
-      ((moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ)).hom.naturality
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ)).hom.naturality
         c.op) y
   have hn2 := congrArg (fun g ↦ g.hom.app (op U)
       (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y))
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.map c.op y))
     ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.hom.naturality
-      ((moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ))
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Y)).map φ))
   have hn3 := PresheafOfModules.naturality_apply ((toSpacesEtaleModules B S hS Y).map φ).val c.op
     ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y))
   have hn4 := congrArg (fun g ↦ g.val.app (op U)
@@ -245,7 +247,7 @@ theorem toSpacesEtaleModulesSheafIso_hom_naturality_apply
         (smallEtaleRingedSite B S hS Y.obj Y.property)).map φ))
   refine ((congrArg (fun t ↦ ULift.up
       (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.app
-        (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M')).hom.hom.app (op U) t))
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M')).hom.hom.app (op U) t))
       hn1.symm).trans (congrArg ULift.up hn2)).trans ?_
   refine Eq.trans ?_ ((hn4.symm.trans (congrArg
       (((comparisonModuleEquivalence B S hS Y).counitIso.app
@@ -284,12 +286,12 @@ of sections functors. -/
 noncomputable def comparisonChartProjection {W : SpacesEtale B S hS Y} (U : SmallEtale B S hS Y.obj)
     (c : (comparisonFunctor B S hS Y).obj U ⟶ W) :
     (smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-        sectionsFunctor (SpacesEtale.topology B S hS Y) (op W) ⟶
-      sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op U) :=
+        CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W) ⟶
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op U) :=
   Functor.whiskerLeft (smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse
-      (sectionsRestrict c.op) ≫
+      (CategoryTheory.Sheaf.sectionsRestrict c.op) ≫
     Functor.whiskerRight (smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.hom
-      (sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op U))
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op U))
 
 /-- **The scalar action is compatible with `ι`.** A scalar of the 03G1 extension of `𝒪_Y`
 acting on the 03G1 extension of `𝓕` is carried to a scalar of the spaces-étale structure sheaf
@@ -297,38 +299,38 @@ acting on `ι𝓕`, as soon as the two scalars have the same chart projections. 
 theorem toSpacesEtaleModulesSheafIso_hom_smul (M : Modules.{u, u} B S hS Y.obj Y.property)
     (W : SpacesEtale B S hS Y)
     (a : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-        sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)))
+        CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)))
     (x : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-        sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M))
-    (ρ : (sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-      (ringSheaf.{u + 1, u + 1, u + 1}
+        CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M))
+    (ρ : (CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+      (CategoryTheory.Sheaf.ringSheaf.{u + 1, u + 1, u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)))
     (hρ : ∀ (U : SmallEtale B S hS Y.obj) (c : (comparisonFunctor B S hS Y).obj U ⟶ W),
       ULift.down ((comparisonRingIso B S hS Y).inv.hom.app (op U)
           ((Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O).obj.map
             c.op ρ)) =
         (comparisonChartProjection B S hS Y U c).app
-          (ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)) a) :
-    @id ((sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u + 1, u + 1, u + 1}
+          (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y)) a) :
+    @id ((CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
             ((toSpacesEtaleModules B S hS Y).obj M)))
       ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W)
-        (ULift.up (moduleSMulObj (structureRingSheaf B S hS Y) M
+        (ULift.up (CategoryTheory.Sheaf.moduleSMulObj (structureRingSheaf B S hS Y) M
           ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-            sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)) a x))) =
-      ρ • @id ((sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u + 1, u + 1, u + 1}
+            CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)) a x))) =
+      ρ • @id ((CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
             ((toSpacesEtaleModules B S hS Y).obj M)))
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up x)) := by
   refine toSpacesEtaleModules_ext B S hS Y M (fun U c ↦ ?_)
   refine (toSpacesEtaleModulesSheafIso_hom_apply_restrict B S hS Y M U c _).trans ?_
-  have h1 := (moduleSMulObj_naturality (structureRingSheaf B S hS Y) M
+  have h1 := (CategoryTheory.Sheaf.moduleSMulObj_naturality (structureRingSheaf B S hS Y) M
     (comparisonChartProjection B S hS Y U c) a x).trans
-      (sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS Y) M (op U) _ _)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (structureRingSheaf B S hS Y) M (op U) _ _)
   have h2 := ((toSpacesEtaleModules B S hS Y).obj M).val.map_smul c.op ρ
     ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up x))
   refine Eq.trans ?_ (congrArg (((comparisonModuleEquivalence B S hS Y).counitIso.app
@@ -343,31 +345,31 @@ theorem toSpacesEtaleModulesSheafIso_hom_smul (M : Modules.{u, u} B S hS Y.obj Y
 theorem toSpacesEtaleModulesSheafIso_hom_add (M : Modules.{u, u} B S hS Y.obj Y.property)
     (W : SpacesEtale B S hS Y)
     (x y : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-        sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) :
-    @id ((sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u + 1, u + 1, u + 1}
+        CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)) :
+    @id ((CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
             ((toSpacesEtaleModules B S hS Y).obj M)))
       ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W)
-        (ULift.up (moduleAddObj (structureRingSheaf B S hS Y) M
+        (ULift.up (CategoryTheory.Sheaf.moduleAddObj (structureRingSheaf B S hS Y) M
           ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse ⋙
-            sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)) x y))) =
-      @id ((sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u + 1, u + 1, u + 1}
+            CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)) x y))) =
+      @id ((CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
             ((toSpacesEtaleModules B S hS Y).obj M)))
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up x)) +
-      @id ((sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
-          (moduleSheaf.{u + 1, u + 1, u + 1}
+      @id ((CategoryTheory.Sheaf.sectionsFunctor (SpacesEtale.topology B S hS Y) (op W)).obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
             (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O)
             ((toSpacesEtaleModules B S hS Y).obj M)))
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y)) := by
   refine toSpacesEtaleModules_ext B S hS Y M (fun U c ↦ ?_)
   refine (toSpacesEtaleModulesSheafIso_hom_apply_restrict B S hS Y M U c _).trans ?_
-  have h1 := (moduleAddObj_naturality (structureRingSheaf B S hS Y) M
+  have h1 := (CategoryTheory.Sheaf.moduleAddObj_naturality (structureRingSheaf B S hS Y) M
     (comparisonChartProjection B S hS Y U c) x y).trans
-      (sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS Y) M (op U) _ _)
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom (structureRingSheaf B S hS Y) M (op U) _ _)
   have h2 := (((toSpacesEtaleModules B S hS Y).obj M).val.map c.op).hom.map_add
     ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up x))
     ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app (op W) (ULift.up y))
@@ -404,7 +406,7 @@ theorem comparisonChartProjection_structureSharp (f : Y ⟶ X) (V : SmallEtale B
     (c : (comparisonFunctor B S hS Y).obj U ⟶ chartBaseChange B S hS f V)
     (b : (structureRingSheaf B S hS X).obj.obj (op V)) :
     (comparisonChartProjection B S hS Y U c).app
-        (ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y))
+        (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y))
         ((structureSharp B S hS f).hom.app (op V) b) =
       chartPullback B S hS f V (StructuredArrow.mk c.op) b := by
   have h := congrArg (fun g ↦ g.hom.app (op U) (((comparisonFunctor B S hS Y).op.ran.obj
@@ -421,10 +423,11 @@ theorem comparisonChartProjection_structureSharp (f : Y ⟶ X) (V : SmallEtale B
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces}
 
 /-- Functoriality of a presheaf on opposites, for a composite of two morphisms. -/
 private theorem map_op_comp_eq {C D : Type*} [Category C] [Category D] (G : Cᵒᵖ ⥤ D)
@@ -467,7 +470,7 @@ theorem comparisonRingIso_inv_fSharpRing (f : Y ⟶ X)
         ((SpacesEtale.toSpaces T.fppfSite S T.fppf_mem Y).map c).op ≫
       (globalFunctionsSchemeSpaceIso T.fppfSite S T.fppf_mem
         ((Space.SmallEtale.toOver T.fppfSite S T.fppf_mem Y.obj).obj U)).hom =
-      CommRingCat.ofHom ((Scheme.Γ.map ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map
+      CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).map
         (chartBaseChangeMap T.fppfSite S T.fppf_mem f V
           (StructuredArrow.mk c.op))).op).hom.ulift) := by
     have e1 : (globalFunctionsPresheaf T.fppfSite S T.fppf_mem).map
@@ -489,13 +492,13 @@ theorem comparisonRingIso_inv_fSharpRing (f : Y ⟶ X)
 `f_{small}` of the identification `AlgebraicGeometry.Space.toSpacesEtaleModulesSheafIso`. -/
 noncomputable def toSpacesEtaleModulesPushforwardSheafIso (f : Y ⟶ X)
     (M : Space.Modules.{u, u} T.fppfSite S T.fppf_mem Y.obj Y.property) :
-    moduleSheaf.{u + 1, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    CategoryTheory.Sheaf.moduleSheaf.{u + 1, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
           (smallEtaleRingedSite T.fppfSite S T.fppf_mem X.obj X.property)).O)
       ((Stacks.SheafOfModules.CoherentLift.liftModuleFunctor.{u + 1, u, u}
         (smallEtaleRingedSite T.fppfSite S T.fppf_mem X.obj X.property)).obj
           ((Space.modulePushforward T.fppfSite S T.fppf_mem f).obj M)) ≅
-      moduleSheaf.{u + 1, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+      CategoryTheory.Sheaf.moduleSheaf.{u + 1, u, u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
           (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
             (smallEtaleRingedSite T.fppfSite S T.fppf_mem X.obj X.property)).O)
       ((comparisonModuleEquivalence T.fppfSite S T.fppf_mem X).functor.obj
@@ -575,7 +578,7 @@ theorem toSpacesEtaleModulesPushforwardChartIso_hom_naturality (f : Y ⟶ X)
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.SheafOfModules.CoherentLift.liftRingedSite.{u + 1, u, u}
         (smallEtaleRingedSite T.fppfSite S T.fppf_mem X.obj X.property)).O)) ?_
-  refine Sheaf.hom_ext_sections fun V x ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V x ↦ ?_
   exact toSpacesEtaleModulesSheafIso_hom_naturality_apply T.fppfSite S T.fppf_mem Y φ
     (chartBaseChange T.fppfSite S T.fppf_mem f V.unop) (ULift.down x)
 
@@ -612,15 +615,16 @@ end AlgebraicGeometry.BigEtaleSpaceSite
 /-! ### Compatibility with composition -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicSpaces B S hS)
 
 /-- On a scheme chart, the identification of underlying sheaves is the universe lift of the
 counit of Stacks 03G1, read through the counit of its module form. -/
 theorem toSpacesEtaleModulesSheafIso_hom_apply_chart (M : Modules.{u, u} B S hS Y.obj Y.property)
     (U : SmallEtale B S hS Y.obj)
     (y : ((smallEtaleComparisonRestriction B S hS Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).obj.obj
         (op ((comparisonFunctor B S hS Y).obj U))) :
     ((comparisonModuleEquivalence B S hS Y).counitIso.app
           ((Stacks.SheafOfModules.CoherentLift.liftModuleFunctor.{u + 1, u, u}
@@ -628,7 +632,7 @@ theorem toSpacesEtaleModulesSheafIso_hom_apply_chart (M : Modules.{u, u} B S hS 
         ((toSpacesEtaleModulesSheafIso B S hS Y M).hom.hom.app
           (op ((comparisonFunctor B S hS Y).obj U)) (ULift.up y)) =
       ULift.up (((smallEtaleComparisonRestriction B S hS Y).asEquivalence.counitIso.app
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom.hom.app (op U) y) :=
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Y) M)).hom.hom.app (op U) y) :=
   congrArg (fun g ↦ g.hom.app (op U) (ULift.up y))
     (toSpacesEtaleModulesSheafIso_hom_counit B S hS Y M)
 
@@ -655,6 +659,7 @@ theorem smallEtaleComparisonRestriction_unitIso_inv_restrict
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of the two whiskered comparisons forming
 `MorphismOfTopoi.transport_comp_pushforward` followed by a composition isomorphism, evaluated
@@ -675,10 +680,11 @@ theorem transport_comp_pushforward_trans_hom_app_apply {E F G E' F' D : Type*} [
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces}
 
 /-- Restricted to the scheme charts, the comparison of direct images is the counit of the module
 form of Stacks 03G1 followed by the chart comparison. -/
@@ -757,7 +763,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app_chart (h : Z ⟶ Y)
         T.fppfSite S
         T.fppf_mem Y.obj)
     (t : ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Y).asEquivalence.inverse.obj
-        (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
         ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj
         M))).obj.obj (op ((comparisonFunctor T.fppfSite S T.fppf_mem Y).obj U))) :
     ((toSpacesEtaleModulesPushforwardIso T h).hom.app M).val.app (op ((comparisonFunctor T.fppfSite
@@ -770,7 +776,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app_chart (h : Z ⟶ Y)
           Y).obj U)))
         (ULift.up (((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem
             Y).asEquivalence.counitIso.hom.app
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
             ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj M))).hom.app (op U) t)) :=
   (congrArg (fun g ↦ g.val.app (op U) ((toSpacesEtaleModulesSheafIso T.fppfSite S T.fppf_mem Y
       ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj
@@ -789,7 +795,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app (h : Z ⟶ Y)
     (M : Space.Modules.{u, u} T.fppfSite S T.fppf_mem Z.obj Z.property)
     (W : SpacesEtale T.fppfSite S T.fppf_mem Y)
     (y : ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
             ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj M))).obj.obj (op W)) :
     ((toSpacesEtaleModulesPushforwardIso T h).hom.app M).val.app (op W)
         ((toSpacesEtaleModulesSheafIso T.fppfSite S T.fppf_mem Y
@@ -803,14 +809,14 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app (h : Z ⟶ Y)
             (SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
             (SpacesEtale.topology T.fppfSite S T.fppf_mem Z)).obj
             ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Z).asEquivalence.inverse.obj
-              (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
+              (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
                   M)))).hom.app
           (op W) y)) := by
   have := Functor.IsDenseSubsite.isCoverDense (Space.SmallEtale.topology T.fppfSite S T.fppf_mem
       Y.obj)
     (SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (comparisonFunctor T.fppfSite S T.fppf_mem Y)
   refine Functor.IsCoverDense.ext (comparisonFunctor T.fppfSite S T.fppf_mem Y)
-    (moduleSheaf.{u + 1, u + 1, u + 1}
+    (CategoryTheory.Sheaf.moduleSheaf.{u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite T.fppfSite S T.fppf_mem Y).O)
       ((smallEtaleRingedSiteHom T h).pushforwardTopos.obj
         ((toSpacesEtaleModules T.fppfSite S T.fppf_mem Z).obj M))) W (fun U d ↦ ?_)
@@ -829,7 +835,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app (h : Z ⟶ Y)
         (SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
         (SpacesEtale.topology T.fppfSite S T.fppf_mem Z)).obj
         ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Z).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
             M)))).hom.app (op W) y)
   refine (hL1.symm.trans ((congrArg (((toSpacesEtaleModulesPushforwardIso T h).hom.app M).val.app
       (op ((comparisonFunctor T.fppfSite S T.fppf_mem Y).obj U))) hL2.symm).trans
@@ -841,7 +847,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app (h : Z ⟶ Y)
         (((spacesBaseChange T.fppfSite S T.fppf_mem h).functor.sheafPushforwardContinuous (Type u)
         (SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (SpacesEtale.topology T.fppfSite S
         T.fppf_mem Z)).obj ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem
-            Z).asEquivalence.inverse.obj (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S
+            Z).asEquivalence.inverse.obj (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S
             T.fppf_mem Z) M))) U d y).symm
 
 /-- `toSpacesEtaleModulesPushforwardIso_hom_app_val_app` for a section of the universe lift. -/
@@ -852,7 +858,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app' (h : Z ⟶ Y)
     (y : ((sheafCompose (SpacesEtale.topology T.fppfSite S T.fppf_mem Y) uliftFunctor.{u + 1,
         u}).obj
       ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Y).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Y)
         ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj M)))).obj.obj (op W)) :
     ((toSpacesEtaleModulesPushforwardIso T h).hom.app M).val.app (op W)
         ((toSpacesEtaleModulesSheafIso T.fppfSite S T.fppf_mem Y ((Space.modulePushforward
@@ -865,7 +871,7 @@ theorem toSpacesEtaleModulesPushforwardIso_hom_app_val_app' (h : Z ⟶ Y)
             h).functor.sheafPushforwardContinuous (Type u) (SpacesEtale.topology T.fppfSite S
                 T.fppf_mem Y) (SpacesEtale.topology T.fppfSite S T.fppf_mem Z)).obj
                 ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem
-                Z).asEquivalence.inverse.obj (moduleSheaf.{u, u, u + 1} (structureRingSheaf
+                Z).asEquivalence.inverse.obj (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf
                 T.fppfSite S T.fppf_mem Z) M)))).hom.app (op W) (ULift.down y))) :=
   toSpacesEtaleModulesPushforwardIso_hom_app_val_app T h M W (ULift.down y)
 
@@ -879,14 +885,14 @@ theorem modulePushforwardCompIso_hom_app_val_app_eq (h : Z ⟶ Y) (f : Y ⟶ X)
       ((Space.modulePushforward T.fppfSite S T.fppf_mem h).obj M)).val.obj V) :
     ((Space.modulePushforwardCompIso T.fppfSite S T.fppf_mem h f).hom.app M).val.app V z =
       ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Z).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z) M)).obj.map
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z) M)).obj.map
         ((spacesBaseChange_comp T.fppfSite S T.fppf_mem h f).inv.app ((comparisonFunctor T.fppfSite
             S T.fppf_mem X).obj V.unop)).op
         (((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Y).asEquivalence.unitIso.inv.app
             (((spacesBaseChange T.fppfSite S T.fppf_mem h).functor.sheafPushforwardContinuous (Type
             u) (SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (SpacesEtale.topology T.fppfSite S
                 T.fppf_mem Z)).obj ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem
-                Z).asEquivalence.inverse.obj (moduleSheaf.{u, u, u + 1} (structureRingSheaf
+                Z).asEquivalence.inverse.obj (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf
                 T.fppfSite S T.fppf_mem Z) M)))).hom.app
           (op ((spacesBaseChange T.fppfSite S T.fppf_mem f).functor.obj ((comparisonFunctor
               T.fppfSite S T.fppf_mem X).obj V.unop))) z) := by
@@ -900,7 +906,7 @@ theorem modulePushforwardCompIso_hom_app_val_app_eq (h : Z ⟶ Y) (f : Y ⟶ X)
         T.fppfSite S T.fppf_mem f).pushforward
     (spacesToposMorphismTypeU T.fppfSite S T.fppf_mem (h ≫ f)).pushforward
     (spacesBaseChange_pushforward_compTypeU T.fppfSite S T.fppf_mem h f)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf T.fppfSite S T.fppf_mem Z)).obj M) V z
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf T.fppfSite S T.fppf_mem Z)).obj M) V z
 
 /-- On sections over an étale chart `V` of `X`, the chart comparison is the identification of
 underlying sheaves at `Y ×_X V`. -/
@@ -998,7 +1004,7 @@ theorem toSpacesEtaleModulesPushforwardIso_comp_apply₀ (h : Z ⟶ Y) (f : Y �
         (SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
         (SpacesEtale.topology T.fppfSite S T.fppf_mem Z)).obj
         ((smallEtaleComparisonRestriction T.fppfSite S T.fppf_mem Z).asEquivalence.inverse.obj
-          (moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf T.fppfSite S T.fppf_mem Z)
             M)))).hom.app
       (op ((spacesBaseChange T.fppfSite S T.fppf_mem f).functor.obj ((comparisonFunctor
         T.fppfSite S T.fppf_mem X).obj V.unop))) x)
@@ -1110,3 +1116,4 @@ theorem toSpacesEtaleModulesPushforwardIso_comp_hom_app (h : Z ⟶ Y) (f : Y ⟶
     (toSpacesEtaleModulesPushforwardChartIso_comp T h f M)
 
 end AlgebraicGeometry.BigEtaleSpaceSite
+end Stacks

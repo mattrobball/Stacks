@@ -26,15 +26,17 @@ finite type when the image is (`AlgebraicGeometry.Space.exists_ideal_pushforward
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS} {f : Y ⟶ X} {hf : yoneda.relativelyRepresentable f.hom}
   {g : Z ⟶ X} {hg : yoneda.relativelyRepresentable g.hom}
   (t : chartBaseChangeStructureModule B S hS g hg ⟶ chartBaseChangeStructureModule B S hS f hf)
@@ -107,9 +109,9 @@ theorem exists_ideal_pushforwardSubmodule_eq_imageSubmodule_of_isLocallySurjecti
           (h : W ⟶ Q), R h → ∃ a, t.val.app (op W) a =
             (chartBaseChangeStructureModule B S hS f hf).val.map h.op b)
     (hM : (imageSubmodule ((pushforwardSubmodule B S hS g hg _ J).ι ≫ t)).toSheafOfModules
-      |>.IsQuasicoherentOnSite) :
+      |>(SheafOfModules.IsQuasicoherentOnSite (M := ·))) :
     ∃ I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧
       (SheafOfModules.IsFiniteTypeOnSite
           ((imageSubmodule ((pushforwardSubmodule B S hS g hg _ J).ι ≫ t)).toSheafOfModules :
             Modules.{u, u} B S hS X.obj X.property) →
@@ -124,3 +126,4 @@ theorem exists_ideal_pushforwardSubmodule_eq_imageSubmodule_of_isLocallySurjecti
 end AlgebraicGeometry.Space
 
 end
+end Stacks

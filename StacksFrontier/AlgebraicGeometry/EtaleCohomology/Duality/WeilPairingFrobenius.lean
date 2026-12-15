@@ -23,8 +23,8 @@ constructs a left nondegenerate pairing `e` on `Pic(Ȳ)[ℓⁿ]` with `e(σ^* a,
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -39,7 +39,7 @@ degrees.** If `σ : Z ⟶ Z` is an isomorphism with `σ ≫ f = f ≫ Spec(τ)` 
 `τ` of `K`, the square is cartesian, so the dimensions of the cohomology of `σ^* L` and of `L`
 agree (Tag 02KH), hence `deg σ^* L = deg L`. -/
 theorem picardDegree_schemePullbackClassHom_of_twist {K : Type u} [Field K] {Z : Scheme.{u}}
-    (f : Z ⟶ Spec (.of K)) [IsProper f] [IsCurve K f] (hdim : topologicalKrullDim Z ≤ 1)
+    (f : Z ⟶ Spec (.of K)) [IsProper f] [AlgebraicGeometry.IsCurve K f] (hdim : topologicalKrullDim Z ≤ 1)
     (σ : Z ⟶ Z) [IsIso σ] (τ : K ≃+* K)
     (hσ : σ ≫ f = f ≫ Spec.map (CommRingCat.ofHom τ.toRingHom)) (y : ofScheme Z) :
     picardDegree f hdim (schemePullbackClassHom σ y) = picardDegree f hdim y := by
@@ -64,10 +64,10 @@ prime invertible in `k₀` and `Ȳ = Y ×_{k₀} k̄₀`. For every `n` there is
 Frobenius `F = Stacks.Picard.frobeniusPicardHom Y`. -/
 theorem exists_weilPairing_frobeniusPicardHom {ℓ : ℕ} (hp : ℓ.Prime) (K₀ : Type u) [Field K₀]
     [Fintype K₀] (Y : Over (Spec (.of K₀))) [IsProper Y.hom] [Smooth Y.hom]
-    [GeometricallyIrreducible Y.hom] [IsCurve K₀ Y.hom] (hℓ : IsUnit (ℓ : K₀)) (n : ℕ) :
-    ∃ e : Submodule.torsionBy ℤ (ofScheme (SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
+    [AlgebraicGeometry.GeometricallyIrreducible Y.hom] [AlgebraicGeometry.IsCurve K₀ Y.hom] (hℓ : IsUnit (ℓ : K₀)) (n : ℕ) :
+    ∃ e : Submodule.torsionBy ℤ (ofScheme (AlgebraicGeometry.SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
           ((ℓ : ℤ) ^ n) →+
-        Submodule.torsionBy ℤ (ofScheme (SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
+        Submodule.torsionBy ℤ (ofScheme (AlgebraicGeometry.SchemeOver.baseChange K₀ (AlgebraicClosure K₀) Y))
           ((ℓ : ℤ) ^ n) →+ ZMod (ℓ ^ n),
       (∀ a, (∀ b, e a b = 0) → a = 0) ∧
         ∀ a b, e (torsionByRestrict (frobeniusPicardHom Y) _ a)
@@ -75,7 +75,7 @@ theorem exists_weilPairing_frobeniusPicardHom {ℓ : ℕ} (hp : ℓ.Prime) (K₀
   have : Fact ℓ.Prime := ⟨hp⟩
   set K := AlgebraicClosure K₀
   have := isCurve_baseChange_of_geometricallyIrreducible Y K
-  set f : SchemeOver.baseChange K₀ K Y ⟶ Spec (.of K) :=
+  set f : AlgebraicGeometry.SchemeOver.baseChange K₀ K Y ⟶ Spec (.of K) :=
     pullback.snd Y.hom (Spec.map (CommRingCat.ofHom (algebraMap K₀ K)))
   set F := FiniteField.frobeniusAlgEquivOfAlgebraic K₀ K
   have hℓK : IsUnit (ℓ : K) := by

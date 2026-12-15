@@ -308,19 +308,19 @@ the fibre ring and is `S`-isomorphic to `N ⊗[R] κ(𝔭)` by
 @[stacks 05C2 "Every `Ass` is that of Definition 00LA (`IsAssociatedPrimeStacks`), over `R`, \
 over `S` and over the fibre rings; the fibre module `N ⊗_R κ(𝔭)` is written \
 `(S ⊗[R] κ(𝔭)) ⊗[S] N`."]
-public theorem assStacks_tensorProduct_of_flat_fiberRing {R S M N : Type*} [CommRing R]
+public theorem _root_.Stacks.assStacks_tensorProduct_of_flat_fiberRing {R S M N : Type*} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module S N]
     [Module R N] [IsScalarTower R S N] [Module.Flat R N] :
-    (⋃ p ∈ {p : PrimeSpectrum R | IsAssociatedPrimeStacks R M p.asIdeal},
+    (⋃ p ∈ {p : PrimeSpectrum R | Stacks.IsAssociatedPrimeStacks R M p.asIdeal},
         PrimeSpectrum.comap (algebraMap S (S ⊗[R] p.asIdeal.ResidueField)) ''
-          {Q | IsAssociatedPrimeStacks (S ⊗[R] p.asIdeal.ResidueField)
+          {Q | Stacks.IsAssociatedPrimeStacks (S ⊗[R] p.asIdeal.ResidueField)
             ((S ⊗[R] p.asIdeal.ResidueField) ⊗[S] N) Q.asIdeal}) ⊆
-      {q : PrimeSpectrum S | IsAssociatedPrimeStacks S (N ⊗[R] M) q.asIdeal} ∧
+      {q : PrimeSpectrum S | Stacks.IsAssociatedPrimeStacks S (N ⊗[R] M) q.asIdeal} ∧
     (IsNoetherianRing R →
-      {q : PrimeSpectrum S | IsAssociatedPrimeStacks S (N ⊗[R] M) q.asIdeal} =
-        ⋃ p ∈ {p : PrimeSpectrum R | IsAssociatedPrimeStacks R M p.asIdeal},
+      {q : PrimeSpectrum S | Stacks.IsAssociatedPrimeStacks S (N ⊗[R] M) q.asIdeal} =
+        ⋃ p ∈ {p : PrimeSpectrum R | Stacks.IsAssociatedPrimeStacks R M p.asIdeal},
           PrimeSpectrum.comap (algebraMap S (S ⊗[R] p.asIdeal.ResidueField)) ''
-            {Q | IsAssociatedPrimeStacks (S ⊗[R] p.asIdeal.ResidueField)
+            {Q | Stacks.IsAssociatedPrimeStacks (S ⊗[R] p.asIdeal.ResidueField)
               ((S ⊗[R] p.asIdeal.ResidueField) ⊗[S] N) Q.asIdeal}) := by
   refine ⟨Stacks.AssociatedPrimes.FibreRings.iUnion_fibre_subset, fun hR => ?_⟩
   have := hR
@@ -329,7 +329,7 @@ public theorem assStacks_tensorProduct_of_flat_fiberRing {R S M N : Type*} [Comm
   rw [Submodule.colon_span] at hw
   have h0 : q.asIdeal ∈ {q : Ideal S | q.IsPrime ∧
       ∃ w : N ⊗[R] M, (⊥ : Submodule S (N ⊗[R] M)).colon {w} = q} := ⟨hqp, w, hw⟩
-  rw [(associatedPrimes.tensorProduct_of_flat (R := R) (S := S) (M := M) (N := N)).2 hR] at h0
+  rw [(Stacks.associatedPrimes.tensorProduct_of_flat (R := R) (S := S) (M := M) (N := N)).2 hR] at h0
   have h := h0
   obtain ⟨p, hp, -, w', hw'⟩ := Set.mem_iUnion₂.mp h
   obtain ⟨hpp, m, hm⟩ := (isAssociatedPrime_iff (I := p) (M := M)).mp hp

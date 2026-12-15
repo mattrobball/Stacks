@@ -32,16 +32,18 @@ complexes holds on every quasi-compact quasi-separated scheme.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a distinguished triangle in any model of the derived category, if the cohomology stalks of
 the outer vertices vanish off `T`, so do those of the middle vertex. -/
@@ -97,6 +99,7 @@ theorem isZero_stalk_homology_obj₃_of_distinguished_anyModel {X : TopCat.{u}}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Duality.OpenImmersion
 
@@ -105,17 +108,17 @@ attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 /-! ### Restriction to opens -/
 
 /-- Isomorphic objects of `D(𝒪_Y)` have isomorphic stalks of cohomology sheaves. -/
-def stalkHomologyMapIso {Y : Scheme.{u}} {K L : DerivedCategory Y.Modules} (e : K ≅ L) (i : ℤ)
+def stalkHomologyMapIso {Y : AlgebraicGeometry.Scheme.{u}} {K L : DerivedCategory Y.Modules} (e : K ≅ L) (i : ℤ)
     (x : Y) :
     TopCat.Presheaf.stalk (X := Y)
         (((DerivedCategory.homologyFunctor Y.Modules i).obj K).val.presheaf) x ≅
       TopCat.Presheaf.stalk (X := Y)
         (((DerivedCategory.homologyFunctor Y.Modules i).obj L).val.presheaf) x :=
-  (Scheme.Modules.toPresheaf Y ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
+  (AlgebraicGeometry.Scheme.Modules.toPresheaf Y ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso
     ((DerivedCategory.homologyFunctor Y.Modules i).mapIso e)
 
 /-- A cohomology sheaf vanishing on an open has vanishing stalks at the points of that open. -/
-theorem isZero_stalk_homology_of_isZero_homology_derivedRestrict {X : Scheme.{u}}
+theorem isZero_stalk_homology_of_isZero_homology_derivedRestrict {X : AlgebraicGeometry.Scheme.{u}}
     (O : X.Opens) (F : DerivedCategory X.Modules) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor O.toScheme.Modules i).obj
       ((derivedRestrict O.ι).obj F))) {x : X} (hx : x ∈ O) :
@@ -126,7 +129,7 @@ theorem isZero_stalk_homology_of_isZero_homology_derivedRestrict {X : Scheme.{u}
 
 /-- Restriction to an open preserves `m`-pseudo-coherence, at the locally small model of
 `D(𝒪_X)`. -/
-theorem isPseudoCoherentFrom_derivedRestrict {X : Scheme.{u}} (O : X.Opens)
+theorem isPseudoCoherentFrom_derivedRestrict {X : AlgebraicGeometry.Scheme.{u}} (O : X.Opens)
     (E : DerivedCategory X.Modules) (m : ℤ)
     (hE : RingedSpace.IsPseudoCoherentFrom (X := X.toRingedSpace) E m) :
     RingedSpace.IsPseudoCoherentFrom (X := O.toScheme.toRingedSpace)
@@ -152,8 +155,8 @@ theorem isPseudoCoherentFrom_derivedRestrict {X : Scheme.{u}} (O : X.Opens)
 
 /-- A morphism of `D(𝒪_Y)` approximates from `m` when its restrictions to the members of an open
 cover by two opens do. -/
-theorem approximatesFrom_of_derivedRestrict_two {Y A B : Scheme.{u}} (jA : A ⟶ Y) (jB : B ⟶ Y)
-    [IsOpenImmersion jA] [IsOpenImmersion jB]
+theorem approximatesFrom_of_derivedRestrict_two {Y A B : AlgebraicGeometry.Scheme.{u}} (jA : A ⟶ Y) (jB : B ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion jA] [AlgebraicGeometry.IsOpenImmersion jB]
     (hcov : ∀ y : Y, (∃ x, jA x = y) ∨ (∃ x, jB x = y)) {g E : DerivedCategory Y.Modules}
     (γ : g ⟶ E) (m : ℤ)
     (hA : DerivedCategory.ApproximatesFrom ((derivedRestrict jA).map γ) m)
@@ -169,7 +172,7 @@ theorem approximatesFrom_of_derivedRestrict_two {Y A B : Scheme.{u}} (jA : A ⟶
 
 /-- Approximation by perfect complexes is carried along an isomorphism of schemes, in the encoding
 of `AlgebraicGeometry.HasApproximationByPerfectComplexes`. -/
-theorem hasApproximationByPerfectComplexes_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
+theorem hasApproximationByPerfectComplexes_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (h : HasApproximationByPerfectComplexes Y) : HasApproximationByPerfectComplexes X :=
   (approximationByPerfectComplexes_iff X).1
     (approximationByPerfectComplexes_of_iso e ((approximationByPerfectComplexes_iff Y).2 h))
@@ -178,16 +181,17 @@ end AlgebraicGeometry.PerfectApproximation
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Duality.OpenImmersion
 
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 
 /-- Approximation for `(T, E, m)` at the locally small model. -/
-private abbrev Approx (X : Scheme.{u}) (T : Set X) (E : DerivedCategory X.Modules) (m : ℤ) :
+private abbrev Approx (X : AlgebraicGeometry.Scheme.{u}) (T : Set X) (E : DerivedCategory X.Modules) (m : ℤ) :
     Prop :=
   ∃ P : DerivedCategory X.Modules,
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) P ∧
@@ -195,7 +199,7 @@ private abbrev Approx (X : Scheme.{u}) (T : Set X) (E : DerivedCategory X.Module
         (((DerivedCategory.homologyFunctor X.Modules i).obj P).val.presheaf) x)) ∧
       ∃ α : P ⟶ E, DerivedCategory.ApproximatesFrom α m
 
-private theorem exists_ι_eq_of_sup_eq_top {X : Scheme.{u}} {A B : X.Opens} (h : A ⊔ B = ⊤)
+private theorem exists_ι_eq_of_sup_eq_top {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Opens} (h : A ⊔ B = ⊤)
     (y : X) : (∃ x, A.ι x = y) ∨ (∃ x, B.ι x = y) := by
   rcases (h ▸ trivial : y ∈ A ⊔ B) with hy | hy
   exacts [Or.inl ⟨⟨y, hy⟩, rfl⟩, Or.inr ⟨⟨y, hy⟩, rfl⟩]
@@ -203,9 +207,9 @@ private theorem exists_ι_eq_of_sup_eq_top {X : Scheme.{u}} {A B : X.Opens} (h :
 /-- On a cover by two opens, an approximation `α : P ⟶ F|_A` from a perfect `P` vanishing on the
 overlap extends to a perfect `g` vanishing on `B` and an approximation `g ⟶ F`, if `F|_B` has
 vanishing cohomology from degree `m` on. -/
-private theorem exists_isPerfect_extension_approximatesFrom {Y A B C : Scheme.{u}}
-    (jA : A ⟶ Y) (jB : B ⟶ Y) (iA : C ⟶ A) (iB : C ⟶ B) [IsOpenImmersion jA]
-    [IsOpenImmersion jB] [IsOpenImmersion iA] [IsOpenImmersion iB] (hsq : IsPullback iA iB jA jB)
+private theorem exists_isPerfect_extension_approximatesFrom {Y A B C : AlgebraicGeometry.Scheme.{u}}
+    (jA : A ⟶ Y) (jB : B ⟶ Y) (iA : C ⟶ A) (iB : C ⟶ B) [AlgebraicGeometry.IsOpenImmersion jA]
+    [AlgebraicGeometry.IsOpenImmersion jB] [AlgebraicGeometry.IsOpenImmersion iA] [AlgebraicGeometry.IsOpenImmersion iB] (hsq : IsPullback iA iB jA jB)
     (hcov : ∀ y : Y, (∃ x, jA x = y) ∨ (∃ x, jB x = y)) (P : DerivedCategory A.Modules)
     (hP : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := A.toRingedSpace) P)
     (hp : IsZero ((derivedRestrict iA).obj P)) (F : DerivedCategory Y.Modules) (m : ℤ)
@@ -228,7 +232,7 @@ private theorem exists_isPerfect_extension_approximatesFrom {Y A B C : Scheme.{u
 
 /-- An approximation on `V` vanishing on `W` extends to `X = V ∪ W` when the cohomology of the
 object vanishes on `W` from degree `m` on. -/
-private theorem approx_of_approx_restrict {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
+private theorem approx_of_approx_restrict {X : AlgebraicGeometry.Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
     (T : Set X) (hTW : ∀ x : X, x ∉ T → x ∈ W) (F : DerivedCategory X.Modules) (m : ℤ)
     (hFW : ∀ i : ℤ, m ≤ i → IsZero ((DerivedCategory.homologyFunctor W.toScheme.Modules i).obj
       ((derivedRestrict W.ι).obj F)))
@@ -240,7 +244,7 @@ private theorem approx_of_approx_restrict {X : Scheme.{u}} (W V : X.Opens) (hWV 
     Approx X T F m := by
   let iA := X.homOfLE (inf_le_left : V ⊓ W ≤ V)
   let iB := X.homOfLE (inf_le_right : V ⊓ W ≤ W)
-  have hsq : IsPullback iA iB V.ι W.ι := isPullback_opens_inf V W
+  have hsq : IsPullback iA iB V.ι W.ι := AlgebraicGeometry.isPullback_opens_inf V W
   have hcov : ∀ y : X, (∃ x, V.ι x = y) ∨ (∃ x, W.ι x = y) :=
     exists_ι_eq_of_sup_eq_top (by rwa [sup_comm])
   have hp : IsZero ((derivedRestrict iA).obj P) :=
@@ -253,7 +257,7 @@ private theorem approx_of_approx_restrict {X : Scheme.{u}} (W V : X.Opens) (hWV 
 
 /-- Extension of an approximation from `U` to `U ∪ V'` by zero on `V'`, for `V'` disjoint from
 `T`, when the cohomology of the object vanishes off `T` from degree `t` on. -/
-private theorem exists_extension_approximatesFrom {X : Scheme.{u}} (U Vt : X.Opens) (T : Set X)
+private theorem exists_extension_approximatesFrom {X : AlgebraicGeometry.Scheme.{u}} (U Vt : X.Opens) (T : Set X)
     (hVt : ∀ x : X, x ∈ Vt → x ∉ T) (F : DerivedCategory X.Modules) (t : ℤ)
     (hF : ∀ (i : ℤ) (x : X), t ≤ i → x ∉ T → IsZero (TopCat.Presheaf.stalk (X := X)
       (((DerivedCategory.homologyFunctor X.Modules i).obj F).val.presheaf) x))
@@ -274,7 +278,7 @@ private theorem exists_extension_approximatesFrom {X : Scheme.{u}} (U Vt : X.Ope
   let jB := X.homOfLE (le_sup_right : Vt ≤ W)
   let iA := X.homOfLE (inf_le_left : U ⊓ Vt ≤ U)
   let iB := X.homOfLE (inf_le_right : U ⊓ Vt ≤ Vt)
-  have hsq : IsPullback iA iB jA jB := isPullback_opens_inf_le le_sup_left le_sup_right
+  have hsq : IsPullback iA iB jA jB := AlgebraicGeometry.isPullback_opens_inf_le le_sup_left le_sup_right
   have hcov : ∀ y : W.toScheme, (∃ x, jA x = y) ∨ (∃ x, jB x = y) := by
     intro y
     rcases y.property with h | h
@@ -308,8 +312,8 @@ private theorem exists_extension_approximatesFrom {X : Scheme.{u}} (U Vt : X.Ope
 /-- Given an approximation `γ : A ⟶ F|_W` from the top degree `t` of `F|_W`, there is a perfect
 object `R` supported on `T` with a morphism `R ⟶ F` whose cone has vanishing cohomology on `W`
 from degree `t` on. -/
-private theorem exists_isPerfect_cone {X : Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
-    (hV : IsAffineOpen V) (hWVc : IsCompact ((W : Set X) ∩ V)) (T : Set X)
+private theorem exists_isPerfect_cone {X : AlgebraicGeometry.Scheme.{u}} (W V : X.Opens) (hWV : W ⊔ V = ⊤)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hWVc : IsCompact ((W : Set X) ∩ V)) (T : Set X)
     (hTW : ∀ x : X, x ∉ T → x ∈ W) (F : DerivedCategory X.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj F).IsQuasicoherent)
     (t : ℤ) (hFW : ∀ i : ℤ, t < i → IsZero ((DerivedCategory.homologyFunctor
@@ -353,15 +357,15 @@ private theorem exists_isPerfect_cone {X : Scheme.{u}} (W V : X.Opens) (hWV : W 
 /-- Let `X = U ∪ V` be an open cover with `U` quasi-compact, `V` affine and `U ∩ V`
 quasi-compact. If approximation by perfect complexes holds on `U`, then it holds on `X`. -/
 @[stacks 08ER]
-theorem hasApproximationByPerfectComplexes_of_sup_affine {X : Scheme.{u}} (U V : X.Opens)
-    (hUV : U ⊔ V = ⊤) (hU : IsCompact (U : Set X)) (hV : IsAffineOpen V)
+theorem hasApproximationByPerfectComplexes_of_sup_affine {X : AlgebraicGeometry.Scheme.{u}} (U V : X.Opens)
+    (hUV : U ⊔ V = ⊤) (hU : IsCompact (U : Set X)) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUVc : IsCompact ((U : Set X) ∩ V)) (h : HasApproximationByPerfectComplexes U.toScheme) :
     HasApproximationByPerfectComplexes X := by
   rw [hasApproximationByPerfectComplexes_iff_locallySmall] at h ⊢
   intro T hT hTc
   obtain ⟨rU, hrU⟩ := h (U.ι.base ⁻¹' T) (hT.preimage U.ι.isOpenEmbedding.continuous)
     (by rw [← Set.preimage_compl]; exact hTc.preimage_of_isOpenEmbedding U.ι.isOpenEmbedding)
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let T' : Set V.toScheme := V.ι.base ⁻¹' (T ∩ (U : Set X)ᶜ)
   have hT' : IsClosed T' :=
     (hT.inter U.isOpen.isClosed_compl).preimage V.ι.isOpenEmbedding.continuous
@@ -373,8 +377,8 @@ theorem hasApproximationByPerfectComplexes_of_sup_affine {X : Scheme.{u}} (U V :
     rw [hc]
     refine (hTc.preimage_of_isOpenEmbedding V.ι.isOpenEmbedding).union ?_
     refine IsCompact.isRetrocompact ?_ (V.ι ⁻¹ᵁ U).isOpen
-    rw [V.ι.isOpenEmbedding.isEmbedding.isCompact_iff, ← Scheme.Hom.coe_image,
-      Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [V.ι.isOpenEmbedding.isEmbedding.isCompact_iff, ← AlgebraicGeometry.Scheme.Hom.coe_image,
+      AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     simpa [Set.inter_comm] using hUVc
   obtain ⟨rV, hrV⟩ := (hasApproximationByPerfectComplexes_iff_locallySmall V.toScheme).1
     (hasApproximationByPerfectComplexes_of_isAffine V.toScheme) T' hT' hT'c
@@ -482,26 +486,26 @@ theorem hasApproximationByPerfectComplexes_of_sup_affine {X : Scheme.{u}} (U V :
 
 /-- Approximation by perfect complexes holds on every quasi-compact and quasi-separated scheme. -/
 @[stacks 08ES]
-theorem hasApproximationByPerfectComplexes (X : Scheme.{u}) [CompactSpace X]
+theorem hasApproximationByPerfectComplexes (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] : HasApproximationByPerfectComplexes X := by
   refine hasApproximationByPerfectComplexes_of_iso X.topIso.symm
     (Stacks.AlgebraicGeometry.InductionPrinciple.induction_top
       (fun W : X.Opens => HasApproximationByPerfectComplexes W.toScheme)
       (fun W hW => by
-        have : IsAffine W.toScheme := hW
+        have : AlgebraicGeometry.IsAffine W.toScheme := hW
         exact hasApproximationByPerfectComplexes_of_isAffine W.toScheme)
       (fun U V hU hV hPU _ _ => ?_))
   let S := U ⊔ V
   have himage : ∀ O : X.Opens, O ≤ S → S.ι ''ᵁ (S.ι ⁻¹ᵁ O) = O := fun O hO => by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.2 hO
   have hcompact : ∀ O : X.Opens, IsCompact (O : Set X) → O ≤ S →
       IsCompact ((S.ι ⁻¹ᵁ O : S.toScheme.Opens) : Set S.toScheme) := fun O hO hOS => by
-    rw [S.ι.isOpenEmbedding.isEmbedding.isCompact_iff, ← Scheme.Hom.coe_image, himage O hOS]
+    rw [S.ι.isOpenEmbedding.isEmbedding.isCompact_iff, ← AlgebraicGeometry.Scheme.Hom.coe_image, himage O hOS]
     exact hO
-  have : IsAffine V.toScheme := hV
-  have hV' : IsAffineOpen (S.ι ⁻¹ᵁ V) :=
-    IsAffine.of_isIso (S.ι.isoImage (S.ι ⁻¹ᵁ V) ≪≫ X.isoOfEq (himage V le_sup_right)).hom
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have hV' : AlgebraicGeometry.IsAffineOpen (S.ι ⁻¹ᵁ V) :=
+    AlgebraicGeometry.IsAffine.of_isIso (S.ι.isoImage (S.ι ⁻¹ᵁ V) ≪≫ X.isoOfEq (himage V le_sup_right)).hom
   refine hasApproximationByPerfectComplexes_of_sup_affine (S.ι ⁻¹ᵁ U) (S.ι ⁻¹ᵁ V) ?_
     (hcompact U hU le_sup_left) hV' ?_
     (hasApproximationByPerfectComplexes_of_iso
@@ -513,3 +517,5 @@ theorem hasApproximationByPerfectComplexes (X : Scheme.{u}) [CompactSpace X]
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end
+end Stacks

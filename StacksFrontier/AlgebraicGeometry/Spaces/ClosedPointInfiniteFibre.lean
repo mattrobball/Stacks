@@ -40,17 +40,19 @@ quasi-finite at each of its points.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -170,3 +172,4 @@ theorem forall_finite_fibre_of_forall_isClosed (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

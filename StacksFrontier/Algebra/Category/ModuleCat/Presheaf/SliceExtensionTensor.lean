@@ -214,8 +214,8 @@ lemma extensionFunctor_map_lof (O : Cᵒᵖ ⥤ RingCat.{w}) (U : C)
 
 section Tensor
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
+open _root_.Stacks (ringPresheaf)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 
 variable (O : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C)
 

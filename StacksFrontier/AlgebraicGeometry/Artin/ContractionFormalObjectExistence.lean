@@ -32,15 +32,17 @@ Stacks 0A4Z for `X'`, hence its completion form, hence effectivity.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (c : ContractionSituation B S hS)
 
 attribute [local instance] Space.isAffine_toScheme_baseObject
@@ -48,13 +50,13 @@ attribute [local instance] Space.isAffine_toScheme_baseObject
 
 /-- **Stacks 0GI8, reduced to Grothendieck's existence theorem over Noetherian affine bases.** -/
 theorem hasEffectiveFormalObjects_of_completionExistence
-    (hhom : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-      (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
-      (W' : AlgebraicSpaces B (Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
+    (hhom : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
+      (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
         Space.CompletionBijectiveOnHoms (Space.baseObject R B hR) J f')
-    (hequiv : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-      (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
-      (W' : AlgebraicSpaces B (Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
+    (hequiv : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
+      (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
         Space.CompletionProperOverIsEquivalence (Space.baseObject R B hR) J f')
     (hX' : Space.IsSeparated B S hS (terminal.from c.X')) :
     LocallyNoetherianOver.HasEffectiveFormalObjects B S hS (contractionFunctor c) :=
@@ -66,9 +68,9 @@ theorem hasEffectiveFormalObjects_of_completionExistence
 affine bases; the full faithfulness of completion (Stacks 08B9) is
 `AlgebraicGeometry.Space.C1573.completionBijectiveOnHoms_baseObject`. -/
 theorem hasEffectiveFormalObjects_of_completionProperOverIsEquivalence
-    (hequiv : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-      (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
-      (W' : AlgebraicSpaces B (Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
+    (hequiv : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (Space.baseObject R B hR), ⊤))
+      (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (Space.baseObject R B hR)),
         Space.CompletionProperOverIsEquivalence (Space.baseObject R B hR) J f')
     (hX' : Space.IsSeparated B S hS (terminal.from c.X')) :
     LocallyNoetherianOver.HasEffectiveFormalObjects B S hS (contractionFunctor c) :=
@@ -78,3 +80,4 @@ theorem hasEffectiveFormalObjects_of_completionProperOverIsEquivalence
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

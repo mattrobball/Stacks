@@ -68,11 +68,11 @@ def homSingleTargetDegreeIso
     (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
     (M : StructureSheafModules Rc) (n r : ℤ) :
-    (RingedSite.sheafHomComplex (ringedSite Rc) E
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
         ((HomologicalComplex.single (StructureSheafModules Rc)
           (ComplexShape.up ℤ) (n - r)).obj M)).obj.X n ≅
-      RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) M :=
-  RingedSite.homSingleTargetDegreeIso (ringedSite Rc) E hE M n r
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-r)) M :=
+  AlgebraicGeometry.RingedSite.homSingleTargetDegreeIso (ringedSite Rc) E hE M n r
 
 /-- **Stacks 08DM into the structure sheaf, on a ringed space.** The degree-`n` term of the
 internal Hom complex `SheafHom(E, O_X[0])` of a bounded complex `E` is the dual
@@ -80,11 +80,11 @@ internal Hom complex `SheafHom(E, O_X[0])` of a bounded complex `E` is the dual
 def homStructureSheafDegreeIso
     (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite) (n : ℤ) :
-    (RingedSite.sheafHomComplex (ringedSite Rc) E
-        (RingedSite.structureSheafComplex (ringedSite Rc))).obj.X n ≅
-      RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-n))
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).obj.X n ≅
+      AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-n))
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O)) :=
-  RingedSite.homStructureSheafDegreeIso (ringedSite Rc) E hE n
+  AlgebraicGeometry.RingedSite.homStructureSheafDegreeIso (ringedSite Rc) E hE n
 
 /-- **The collapse into the structure sheaf is natural in the source complex, on a ringed
 space.** A morphism `k : E' ⟶ E` of complexes induces the morphism
@@ -99,28 +99,28 @@ theorem homStructureSheafDegreeIso_naturality
     (E E' : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
     (hE' : {i : ℤ | ¬ IsZero (E'.X i)}.Finite) (k : E' ⟶ E) (n : ℤ) :
-    (RingedSite.homMap (ringedSite Rc) k
-          (𝟙 (RingedSite.structureSheafComplex (ringedSite Rc)))).f n ≫
+    (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) k
+          (𝟙 (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))).f n ≫
         (homStructureSheafDegreeIso Rc E' hE' n).hom =
       (homStructureSheafDegreeIso Rc E hE n).hom ≫
-        RingedSite.internalHomPre (ringedSite Rc) (k.f (-n)) :=
-  RingedSite.homStructureSheafDegreeIso_naturality (ringedSite Rc) E E' hE hE' k n
+        AlgebraicGeometry.RingedSite.internalHomPre (ringedSite Rc) (k.f (-n)) :=
+  AlgebraicGeometry.RingedSite.homStructureSheafDegreeIso_naturality (ringedSite Rc) E E' hE hE' k n
 
 /-- The degree-`n` term of `SheafHom(E, O_X[0])` vanishes where `E^{-n}` does. -/
 theorem isZero_homStructureSheafDegree
     (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite) (n : ℤ) (h : IsZero (E.X (-n))) :
-    IsZero ((RingedSite.sheafHomComplex (ringedSite Rc) E
-      (RingedSite.structureSheafComplex (ringedSite Rc))).obj.X n) :=
-  RingedSite.isZero_homStructureSheafDegree (ringedSite Rc) E hE n h
+    IsZero ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).obj.X n) :=
+  AlgebraicGeometry.RingedSite.isZero_homStructureSheafDegree (ringedSite Rc) E hE n h
 
 /-- The internal Hom complex `SheafHom(E, O_X[0])` is bounded when `E` is. -/
 theorem sheafHomComplex_structureSheaf_bounded
     (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite) :
-    {i : ℤ | ¬ IsZero ((RingedSite.sheafHomComplex (ringedSite Rc) E
-      (RingedSite.structureSheafComplex (ringedSite Rc))).obj.X i)}.Finite :=
-  RingedSite.sheafHomComplex_structureSheaf_bounded (ringedSite Rc) E hE
+    {i : ℤ | ¬ IsZero ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).obj.X i)}.Finite :=
+  AlgebraicGeometry.RingedSite.sheafHomComplex_structureSheaf_bounded (ringedSite Rc) E hE
 
 end Stacks.SheafOfModules
 

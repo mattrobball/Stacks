@@ -63,21 +63,23 @@ they are the global sections of the cohomology sheaf.
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category is forced by
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FieldValuedPoint
 
@@ -95,7 +97,7 @@ def fieldToSections (p : FieldValuedPoint B S hS Y.obj) :
     RingCat.of p.carrier ⟶
       (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject)).obj.obj
         (Opposite.op (idChart B S hS p.siteObject)) :=
-  (forget₂ CommRingCat RingCat).map (Scheme.ΓSpecIso (.of p.carrier)).inv
+  (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of p.carrier)).inv
 
 end FieldValuedPoint
 
@@ -110,7 +112,7 @@ def derivedFibreBettiAt
     (p : FieldValuedPoint B S hS Y.obj) : ℕ :=
   Module.finrank p.carrier
     ((ModuleCat.restrictScalars p.fieldToSections.hom).obj
-      ((SheafOfModules.evaluation
+      ((_root_.SheafOfModules.evaluation
           (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject))
           (Opposite.op (idChart B S hS p.siteObject))).obj
         ((DerivedCategory.homologyFunctor
@@ -157,7 +159,7 @@ theorem derivedFibreBettiAt_congr
     (e : K ≅ L) (n : ℤ) (p : FieldValuedPoint B S hS Y.obj) :
     derivedFibreBettiAt Y K n p = derivedFibreBettiAt Y L n p :=
   ((ModuleCat.restrictScalars p.fieldToSections.hom).mapIso
-    ((SheafOfModules.evaluation
+    ((_root_.SheafOfModules.evaluation
         (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject))
         (Opposite.op (idChart B S hS p.siteObject))).mapIso
       ((DerivedCategory.homologyFunctor
@@ -208,7 +210,7 @@ theorem derivedFibreBettiAt_derivedPullback {Y' : AlgebraicSpaces B S hS} (g : Y
   have h := FieldValuedPoint.toSpace_map Y g p
   change _ = Module.finrank p.carrier
     ((ModuleCat.restrictScalars p.fieldToSections.hom).obj
-      ((SheafOfModules.evaluation
+      ((_root_.SheafOfModules.evaluation
           (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject))
           (Opposite.op (idChart B S hS p.siteObject))).obj
         ((DerivedCategory.homologyFunctor
@@ -217,7 +219,7 @@ theorem derivedFibreBettiAt_derivedPullback {Y' : AlgebraicSpaces B S hS} (g : Y
           ((smallEtaleDerivedModulePullback B S hS (p.map B S hS Y'.obj g.hom).toSpace).obj K))))
   rw [h]
   exact ((ModuleCat.restrictScalars p.fieldToSections.hom).mapIso
-    ((SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject))
+    ((_root_.SheafOfModules.evaluation (ringedToposStructureRingSheaf B S hS (schemeSpace p.siteObject))
       (Opposite.op (idChart B S hS p.siteObject))).mapIso
       ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u}
@@ -227,3 +229,4 @@ theorem derivedFibreBettiAt_derivedPullback {Y' : AlgebraicSpaces B S hS} (g : Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

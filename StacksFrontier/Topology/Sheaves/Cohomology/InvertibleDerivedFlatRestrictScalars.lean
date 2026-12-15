@@ -62,15 +62,15 @@ public theorem isFlat_toOXMod_of_isInvertibleModule (D : ProductDecomposition X)
 `𝒪_X`-modules placed in degree `0`, the derived tensor product of `H` and `H'` is isomorphic to
 `𝒪_n` in `D(𝒪_X)`. -/
 public theorem exists_derivedTensor_iso_of_isInvertibleModule (D : ProductDecomposition X)
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (n : ℤ)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (n : ℤ)
     (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))
     (hH : Stacks.SheafOfModules.Tensor.IsInvertibleModule (D.factor n) H) :
     ∃ H' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)),
       letI := MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
       Nonempty (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj H))
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj H')) ≅
-          (DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj H))
+        ((DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj H')) ≅
+          (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj
             (SheafOfModules.unit
               (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))))) :=
   exists_derivedTensor_iso_of_isInvertibleModule_of_isFlat.{u, d} D n H hH
@@ -83,7 +83,7 @@ object of `D(𝒪_X)`. -/
 @[stacks 0FPG "clause (2) implies clause (1): a locally finite invertible module decomposition of \
 M makes M an invertible object of D(𝒪_X) for the derived tensor product of Stacks 0FPB"]
 public theorem isInvertibleObject_of_hasInvertibleModuleDecomposition_unconditional
-    [HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hM : HasInvertibleModuleDecomposition X M) :
     IsInvertibleObject M :=
   isInvertibleObject_of_hasInvertibleModuleDecomposition.{u, d}

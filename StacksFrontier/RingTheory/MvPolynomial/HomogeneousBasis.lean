@@ -54,7 +54,9 @@ finite free module.
 
 @[expose] public section
 
+namespace Stacks
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (σ R : Type*) [CommRing R] (n : ℕ)
 
@@ -62,30 +64,30 @@ variable (σ R : Type*) [CommRing R] (n : ℕ)
 supported families of coefficients indexed by the degree-`n` monomials. -/
 @[sga "7 XXII 4.0"]
 noncomputable def homogeneousSubmoduleEquivFinsupp :
-    homogeneousSubmodule σ R n ≃ₗ[R] ({d : σ →₀ ℕ | d.degree = n} →₀ R) :=
-  (LinearEquiv.ofEq _ _ (homogeneousSubmodule_eq_finsupp_supported σ R n)).trans
+    _root_.MvPolynomial.homogeneousSubmodule σ R n ≃ₗ[R] ({d : σ →₀ ℕ | d.degree = n} →₀ R) :=
+  (LinearEquiv.ofEq _ _ (_root_.MvPolynomial.homogeneousSubmodule_eq_finsupp_supported σ R n)).trans
     (AddMonoidAlgebra.supportedEquivFinsupp {d : σ →₀ ℕ | d.degree = n})
 
 /-- The monomial basis of the degree-`n` homogeneous part of a polynomial ring. -/
 noncomputable def basisHomogeneousSubmodule :
-    Module.Basis {d : σ →₀ ℕ | d.degree = n} R (homogeneousSubmodule σ R n) :=
+    Module.Basis {d : σ →₀ ℕ | d.degree = n} R (_root_.MvPolynomial.homogeneousSubmodule σ R n) :=
   Finsupp.basisSingleOne.map (homogeneousSubmoduleEquivFinsupp σ R n).symm
 
 /-- The degree-`n` homogeneous part of a polynomial ring is a free module. -/
-instance instFreeHomogeneousSubmodule : Module.Free R (homogeneousSubmodule σ R n) :=
+instance instFreeHomogeneousSubmodule : Module.Free R (_root_.MvPolynomial.homogeneousSubmodule σ R n) :=
   Module.Free.of_basis (basisHomogeneousSubmodule σ R n)
 
 /-- With finitely many variables, the degree-`n` homogeneous part of a polynomial ring is a
 finite module. -/
 instance instFiniteHomogeneousSubmodule [Finite σ] :
-    Module.Finite R (homogeneousSubmodule σ R n) :=
-  Module.Finite.iff_fg.2 (homogeneousSubmodule_fg σ R n)
+    Module.Finite R (_root_.MvPolynomial.homogeneousSubmodule σ R n) :=
+  Module.Finite.iff_fg.2 (_root_.MvPolynomial.homogeneousSubmodule_fg σ R n)
 
 variable {σ R n}
 
 /-- The coefficient family attached to a homogeneous polynomial is its coefficient function. -/
 @[simp]
-theorem homogeneousSubmoduleEquivFinsupp_apply (p : homogeneousSubmodule σ R n)
+theorem homogeneousSubmoduleEquivFinsupp_apply (p : _root_.MvPolynomial.homogeneousSubmodule σ R n)
     (d : {d : σ →₀ ℕ | d.degree = n}) :
     homogeneousSubmoduleEquivFinsupp σ R n p d = (p : MvPolynomial σ R).coeff d := rfl
 
@@ -94,23 +96,23 @@ theorem homogeneousSubmoduleEquivFinsupp_apply (p : homogeneousSubmodule σ R n)
 theorem coe_homogeneousSubmoduleEquivFinsupp_symm_single
     (d : {d : σ →₀ ℕ | d.degree = n}) (r : R) :
     (((homogeneousSubmoduleEquivFinsupp σ R n).symm (Finsupp.single d r) :
-        homogeneousSubmodule σ R n) : MvPolynomial σ R) = monomial (d : σ →₀ ℕ) r := by
+        _root_.MvPolynomial.homogeneousSubmodule σ R n) : MvPolynomial σ R) = _root_.MvPolynomial.monomial (d : σ →₀ ℕ) r := by
   simp [homogeneousSubmoduleEquivFinsupp, AddMonoidAlgebra.supportedEquivFinsupp,
-    ← single_eq_monomial, ← AddMonoidAlgebra.ofCoeff_single]
+    ← _root_.MvPolynomial.single_eq_monomial, ← AddMonoidAlgebra.ofCoeff_single]
 
 /-- Every coefficient of the polynomial attached to a coefficient family: at a multidegree of
 total degree `n` it is the value of the family, and elsewhere it vanishes. -/
 theorem coeff_coe_homogeneousSubmoduleEquivFinsupp_symm
     (f : {d : σ →₀ ℕ | d.degree = n} →₀ R) (e : σ →₀ ℕ) :
     ((((homogeneousSubmoduleEquivFinsupp σ R n).symm f :
-        homogeneousSubmodule σ R n) : MvPolynomial σ R)).coeff e =
+        _root_.MvPolynomial.homogeneousSubmodule σ R n) : MvPolynomial σ R)).coeff e =
       if h : e.degree = n then f ⟨e, h⟩ else 0 := by
   by_cases h : e.degree = n
   · rw [dite_eq_left h]
     exact DFunLike.congr_fun
       ((homogeneousSubmoduleEquivFinsupp σ R n).apply_symm_apply f) ⟨e, h⟩
   · rw [dite_eq_right h]
-    exact ((mem_homogeneousSubmodule _ _).1
+    exact ((_root_.MvPolynomial.mem_homogeneousSubmodule _ _).1
       ((homogeneousSubmoduleEquivFinsupp σ R n).symm f).property).coeff_eq_zero h
 
 /-- **The monomial basis of the degree-`n` homogeneous part of a polynomial ring, evaluated at a
@@ -119,8 +121,8 @@ basis of the finitely supported functions on the degree-`n` monomials, so its va
 monic monomial with exponents `d`. -/
 @[simp]
 theorem coe_basisHomogeneousSubmodule_apply (d : {d : σ →₀ ℕ | d.degree = n}) :
-    ((basisHomogeneousSubmodule σ R n d : homogeneousSubmodule σ R n) : MvPolynomial σ R) =
-      monomial (d : σ →₀ ℕ) 1 := by
+    ((basisHomogeneousSubmodule σ R n d : _root_.MvPolynomial.homogeneousSubmodule σ R n) : MvPolynomial σ R) =
+      _root_.MvPolynomial.monomial (d : σ →₀ ℕ) 1 := by
   simp [basisHomogeneousSubmodule]
 
 /-- The coordinates in the monomial basis are the coefficients. -/
@@ -132,9 +134,10 @@ theorem repr_basisHomogeneousSubmodule :
 /-- The coordinate of a homogeneous polynomial at a degree-`n` multidegree is its coefficient
 there. -/
 @[simp]
-theorem basisHomogeneousSubmodule_repr_apply (p : homogeneousSubmodule σ R n)
+theorem basisHomogeneousSubmodule_repr_apply (p : _root_.MvPolynomial.homogeneousSubmodule σ R n)
     (d : {d : σ →₀ ℕ | d.degree = n}) :
     (basisHomogeneousSubmodule σ R n).repr p d = (p : MvPolynomial σ R).coeff d := by
   rw [repr_basisHomogeneousSubmodule, homogeneousSubmoduleEquivFinsupp_apply]
 
 end MvPolynomial
+end Stacks

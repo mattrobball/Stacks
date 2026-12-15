@@ -104,9 +104,10 @@ is no second module universe to be polymorphic in.
 * [Stacks Project, Tag 09WW](https://stacks.math.columbia.edu/tag/09WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Undoing a composition of fibre morphisms
 
@@ -137,6 +138,7 @@ theorem eqToHom_self_comp {C : Type*} [Category* C] {X Z : C} (p : X = X)
   simp
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The left factor of a composite of fibre morphisms, recovered from the composite.
 
@@ -164,7 +166,7 @@ theorem fibreComp_fibreCompLeftInv {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} 
     (τ : Lab ≅ Lb ⋙ La) {M : C₀} {M' : C₁} {M'' : C₂} (b : Lb.obj M'' ⟶ M') [IsIso b]
     (c : Lab.obj M'' ⟶ M) : fibreComp τ (fibreCompLeftInv τ b c) b = c := by
   simp only [fibreComp, fibreCompLeftInv, ← Functor.map_comp_assoc, IsIso.hom_inv_id,
-    Functor.map_id, Category.id_comp, Iso.hom_inv_id_app_assoc]
+    CategoryTheory.Functor.map_id, Category.id_comp, Iso.hom_inv_id_app_assoc]
 
 /-- Recovering the left factor of a composite of fibre morphisms returns the left factor. -/
 theorem fibreCompLeftInv_fibreComp {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} [Category* C₀]
@@ -172,7 +174,7 @@ theorem fibreCompLeftInv_fibreComp {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} 
     (τ : Lab ≅ Lb ⋙ La) {M : C₀} {M' : C₁} {M'' : C₂} (b : Lb.obj M'' ⟶ M') [IsIso b]
     (a : La.obj M' ⟶ M) : fibreCompLeftInv τ b (fibreComp τ a b) = a := by
   simp only [fibreComp, fibreCompLeftInv, Iso.inv_hom_id_app_assoc, ← Functor.map_comp_assoc,
-    IsIso.inv_hom_id, Functor.map_id, Category.id_comp]
+    IsIso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- **Composing with an invertible fibre morphism on the right is injective.** -/
 theorem fibreComp_left_injective {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} [Category* C₀]
@@ -186,6 +188,7 @@ end Functor
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -202,18 +205,18 @@ Each field is the assertion of its tag at the generality of the source.  The fin
 and proper-support fields, and the flatness field for a module of finite presentation, are proved
 as `AlgebraicGeometry.Space.modulePullbackStabilityOfFinitePresentation`; see the implementation
 notes of the file. -/
-structure ModulePullbackStability (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure ModulePullbackStability (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     where
   /-- **Stacks 03DO, clause (7).**  The inverse image of a module of finite presentation along a
   morphism of algebraic spaces is of finite presentation. -/
   finitePresentation : ∀ {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
-    (F : Modules.{u, u} B S hS Y.obj Y.property), F.IsFinitePresentationOnSite →
-      ((modulePullback B S hS g).obj F).IsFinitePresentationOnSite
+    (F : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsFinitePresentationOnSite F) →
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS g).obj F))
   /-- **Stacks 05VW.**  In a cartesian square of algebraic spaces, the inverse image of a
   quasi-coherent module flat over the target is flat over the new target. -/
   flat : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
     {g : Y' ⟶ Y}, IsPullback g' f' f g → ∀ F : Modules.{u, u} B S hS X.obj X.property,
-      F.IsQuasicoherentOnSite → IsFlatOver B S hS X.property f.hom F →
+      (SheafOfModules.IsQuasicoherentOnSite F) → IsFlatOver B S hS X.property f.hom F →
       IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)
   /-- **Stacks 0CZJ.**  In a cartesian square of algebraic spaces whose right vertical morphism
   is locally of finite type, the support of the inverse image of a quasi-coherent module of
@@ -222,7 +225,7 @@ structure ModulePullbackStability (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
   properSupport : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property),
-      F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite F) → (SheafOfModules.IsFiniteTypeOnSite F) →
       ∀ hU : IsClosed (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)),
       IsProperOver B S hS X.property Y.property f.hom hf
           (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) hU →
@@ -233,7 +236,7 @@ structure ModulePullbackStability (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
           (supportOfSheaf B S hS X'.obj
             ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F))) hU'
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The pullback of an object along a morphism of test schemes -/
 
@@ -317,7 +320,7 @@ private theorem comp_cancel_right (Φ : CoherentHom A' A'') {m n : CoherentHom A
       (CoherentHom.comp (⟨mb, nf, ni⟩ : CoherentHom A A') Φ).fibre :=
     (Arrow.mk_inj _ _).mp (congrArg (fun k : CoherentHom A A'' => Arrow.mk k.fibre) e)
   dsimp only [CoherentHom.comp] at h
-  exact mk_eq_mk (Functor.fibreComp_left_injective (D.compComparison mb Φ.base) Φ.fibre h)
+  exact mk_eq_mk (CategoryTheory.Functor.fibreComp_left_injective (D.compComparison mb Φ.base) Φ.fibre h)
 
 end CoherentHom
 
@@ -348,7 +351,7 @@ def fillIn (Φ : CoherentHom y x) (β : z.T ⟶ y.T)
     (c : (modulePullback B S hS (D.relativeMap (β ≫ Φ.base))).obj x.F ⟶ z.F) [IsIso c] :
     CoherentHom z y where
   base := β
-  fibre := Functor.fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c
+  fibre := CategoryTheory.Functor.fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c
   isIso_fibre := inferInstance
 
 @[simp]
@@ -361,7 +364,7 @@ theorem fillIn_base (Φ : CoherentHom y x) (β : z.T ⟶ y.T)
 theorem fillIn_comp (Φ : CoherentHom y x) (β : z.T ⟶ y.T)
     (c : (modulePullback B S hS (D.relativeMap (β ≫ Φ.base))).obj x.F ⟶ z.F) (hc : IsIso c) :
     (fillIn Φ β c).comp Φ = ⟨β ≫ Φ.base, c, hc⟩ :=
-  CoherentHom.mk_eq_mk (Functor.fibreComp_fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c)
+  CoherentHom.mk_eq_mk (CategoryTheory.Functor.fibreComp_fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c)
 
 /-- **The fill-in is the only one.**  A morphism of `Coh_{X/Y}` with the given base map which
 factors the given morphism is the fill-in. -/
@@ -392,7 +395,7 @@ theorem coherentProjection_isFiberedInGroupoids_schemesOver
     (hc : ModulePushforwardCoherence B S hS) (hst : ModulePullbackStability B S hS)
     {D : CoherentSituation B S hS} (cd : CoherentCategoryData hc D) :
     letI : Category.{u + 1} (CoherentObject D) := cd.category
-    cd.projection.IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids cd.projection) := by
   let _ : Category.{u + 1} (CoherentObject D) := cd.category
   have key : ∀ {A A' : CoherentObject D} (m : A ⟶ A'),
       (cd.homEquiv m).base =
@@ -459,14 +462,15 @@ theorem coherentProjection_isFiberedInGroupoids
     (hc : ModulePushforwardCoherence B S hS) (hst : ModulePullbackStability B S hS)
     {D : CoherentSituation B S hS} (cd : CoherentCategoryData hc D) :
     letI : Category.{u + 1} (CoherentObject D) := cd.category
-    Functor.IsFiberedInGroupoids
+    CategoryTheory.Functor.IsFiberedInGroupoids
       (cd.projection ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y) :=
   let : Category.{u + 1} (CoherentObject D) := cd.category
-  Functor.IsFiberedInGroupoids.comp cd.projection
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp cd.projection
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y)
     (coherentProjection_isFiberedInGroupoids_schemesOver hc hst cd)
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

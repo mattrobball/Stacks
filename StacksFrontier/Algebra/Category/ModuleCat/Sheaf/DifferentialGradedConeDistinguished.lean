@@ -69,14 +69,16 @@ graded shift of a closed degree-zero cocycle, which is the field `shifted_map` o
 * [Stacks Project, Tag 0FS7](https://stacks.math.columbia.edu/tag/0FS7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 open CochainComplex.HomComplex
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### Transports of morphisms along equalities of objects -/
 
@@ -339,3 +341,4 @@ theorem coneRotatedTriangle_distinguished {K L : DifferentialGradedModule.{u, v,
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

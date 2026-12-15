@@ -59,13 +59,13 @@ variable {C : Type u} [Category.{v} C] [HasBinaryProducts C] {J : GrothendieckTo
 quasi-coherent as soon as the `n`-th cohomology sheaf of the restriction of `E` is. -/
 theorem isQuasicoherentOnSite_over_homologyFunctor_obj
     (E : DerivedCategory (_root_.SheafOfModules.{w} R)) (n : ℤ) (i : I)
-    (h : ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{w} (R.over (V i))) n).obj
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{w} (R.over (V i))) n).obj
       ((_root_.SheafOfModules.overFunctor.{w} R (V i)).mapDerivedCategory.obj
-        E)).IsQuasicoherentOnSite) :
-    (((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{w} R) n).obj E).over
-      (V i)).IsQuasicoherentOnSite :=
-  _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.mapDerivedCategoryHomologyIso
+        E)))) :
+    (SheafOfModules.IsQuasicoherentOnSite (((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{w} R) n).obj E).over
+      (V i))) :=
+  SheafOfModules.IsQuasicoherentOnSite.of_iso
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso
       (_root_.SheafOfModules.overFunctor.{w} R (V i)) n).app E) h
 
 /-- **Quasi-coherent cohomology is local on a covering family.**  If the restriction of
@@ -74,9 +74,9 @@ cohomology, then so does `E`. -/
 theorem derivedCategoryB_isQuasicoherentOnSite_of_coversTop (hV : J.CoversTop V)
     (E : DerivedCategory (_root_.SheafOfModules.{w} R))
     (h : ∀ i, DerivedCategoryB.derivedCategoryB
-      (_root_.SheafOfModules.isQuasicoherentOnSite (R.over (V i)))
+      (isQuasicoherentOnSite (R.over (V i)))
       ((_root_.SheafOfModules.overFunctor.{w} R (V i)).mapDerivedCategory.obj E)) :
-    DerivedCategoryB.derivedCategoryB (_root_.SheafOfModules.isQuasicoherentOnSite R) E :=
+    DerivedCategoryB.derivedCategoryB (isQuasicoherentOnSite R) E :=
   fun n => (isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite
     ((DerivedCategory.homologyFunctor (_root_.SheafOfModules.{w} R) n).obj E)).mpr
       ⟨I, V, hV, fun i => isQuasicoherentOnSite_over_homologyFunctor_obj V E n i (h i n)⟩
@@ -85,12 +85,12 @@ theorem derivedCategoryB_isQuasicoherentOnSite_of_coversTop (hV : J.CoversTop V)
 quasi-coherent cohomology, then so does its restriction to the slice at `V i`. -/
 theorem derivedCategoryB_isQuasicoherentOnSite_overFunctor (i : I)
     (E : DerivedCategory (_root_.SheafOfModules.{w} R))
-    (h : DerivedCategoryB.derivedCategoryB (_root_.SheafOfModules.isQuasicoherentOnSite R) E) :
+    (h : DerivedCategoryB.derivedCategoryB (isQuasicoherentOnSite R) E) :
     DerivedCategoryB.derivedCategoryB
-      (_root_.SheafOfModules.isQuasicoherentOnSite (R.over (V i)))
+      (isQuasicoherentOnSite (R.over (V i)))
       ((_root_.SheafOfModules.overFunctor.{w} R (V i)).mapDerivedCategory.obj E) := fun n =>
-  _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
-    ((Functor.mapDerivedCategoryHomologyIso
+  SheafOfModules.IsQuasicoherentOnSite.of_iso
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso
       (_root_.SheafOfModules.overFunctor.{w} R (V i)) n).app E).symm
     (isQuasicoherent_over _ (h n) (V i))
 
@@ -99,9 +99,9 @@ quasi-coherent cohomology if and only if its restriction to the slice at each me
 covering the final object does. -/
 theorem derivedCategoryB_isQuasicoherentOnSite_iff_coversTop (hV : J.CoversTop V)
     (E : DerivedCategory (_root_.SheafOfModules.{w} R)) :
-    DerivedCategoryB.derivedCategoryB (_root_.SheafOfModules.isQuasicoherentOnSite R) E ↔
+    DerivedCategoryB.derivedCategoryB (isQuasicoherentOnSite R) E ↔
       ∀ i, DerivedCategoryB.derivedCategoryB
-        (_root_.SheafOfModules.isQuasicoherentOnSite (R.over (V i)))
+        (isQuasicoherentOnSite (R.over (V i)))
         ((_root_.SheafOfModules.overFunctor.{w} R (V i)).mapDerivedCategory.obj E) :=
   ⟨fun h i => derivedCategoryB_isQuasicoherentOnSite_overFunctor V i E h,
     derivedCategoryB_isQuasicoherentOnSite_of_coversTop V hV E⟩

@@ -71,13 +71,15 @@ corrected form, not a tag.
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing Polynomial
+open _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Defs
 
@@ -973,13 +975,13 @@ end ChartData
 
 section BlowUp
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 /-- The ring map from a ring `A` to the local ring at a point of a scheme over `Spec(A)`:
 `A ≅ Γ(Spec A)`, then the global sections, then the germ. -/
-abbrev stalkHomOfSpec {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+abbrev stalkHomOfSpec {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (x : X) : A →+* X.presheaf.stalk x :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom
 
 /-- The ring map from a local ring `A` to the local ring at a point of the blowup of `Spec(A)` in
 its maximal ideal. -/
@@ -989,36 +991,36 @@ abbrev blowUpStalkHom (A : Type u) [CommRing A] [IsLocalRing A]
   stalkHomOfSpec (blowUpToBase (maximalIdealSheaf A)) x
 
 /-- `AlgebraicGeometry.stalkHomOfSpec` factors through the stalk map at the image point. -/
-theorem stalkHomOfSpec_apply {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+theorem stalkHomOfSpec_apply {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (x : X) (b : A) :
     stalkHomOfSpec f x b = (f.stalkMap x).hom
-      (((Scheme.ΓSpecIso (.of A)).inv ≫ (Spec (.of A)).presheaf.germ ⊤ (f x) trivial).hom b) := by
-  have h1 : (Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ (Spec (.of A)).presheaf.germ ⊤ (f x) trivial) ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f x) trivial).hom b) := by
+  have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f x) trivial) ≫
         f.stalkMap x := by
     rw [Category.assoc]
-    exact (congrArg ((Scheme.ΓSpecIso (.of A)).inv ≫ ·)
-      (Scheme.Hom.germ_stalkMap f ⊤ x trivial)).symm
+    exact (congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ ·)
+      (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f ⊤ x trivial)).symm
   exact congrArg (fun h => h.hom b) h1
 
 /-- The sections over the whole space of the maximal ideal sheaf of `Spec(A)`. -/
 theorem ideal_top_maximalIdealSheaf (A : Type u) [CommRing A] [IsLocalRing A] :
-    (maximalIdealSheaf A).ideal ⟨⊤, isAffineOpen_top _⟩ =
-      (maximalIdeal A).map (Scheme.ΓSpecIso (.of A)).inv.hom := by
+    (maximalIdealSheaf A).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
+      (maximalIdeal A).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom := by
   simp
 
 /-- The map from `A` to the local ring at a point of a scheme over `Spec(A)` seen in an open
 `j : Spec B ⟶ X`, given the compatibility of `j` with a ring map `Γ(Spec A) ⟶ B`. Stated for an
 abstract scheme and chart, so that no concrete chart ring is unfolded. -/
-theorem stalkHomOfSpec_comp_stalkMap {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) {B : CommRingCat.{u}} (j : Spec B ⟶ X) (w : Spec B)
-    (q : (Spec (.of A)).presheaf.obj (Opposite.op ⊤) ⟶ B)
-    (h : (Spec (.of A)).presheaf.germ ⊤ (f (j w)) trivial ≫ f.stalkMap (j w) ≫ j.stalkMap w =
-      q ≫ StructureSheaf.toStalk B w) (b : A) :
+theorem stalkHomOfSpec_comp_stalkMap {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) {B : CommRingCat.{u}} (j : AlgebraicGeometry.Spec B ⟶ X) (w : AlgebraicGeometry.Spec B)
+    (q : (AlgebraicGeometry.Spec (.of A)).presheaf.obj (Opposite.op ⊤) ⟶ B)
+    (h : (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f (j w)) trivial ≫ f.stalkMap (j w) ≫ j.stalkMap w =
+      q ≫ AlgebraicGeometry.StructureSheaf.toStalk B w) (b : A) :
     (j.stalkMap w).hom (stalkHomOfSpec f (j w) b) =
-      (StructureSheaf.toStalk B w).hom (q.hom ((Scheme.ΓSpecIso (.of A)).inv.hom b)) := by
+      (AlgebraicGeometry.StructureSheaf.toStalk B w).hom (q.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom b)) := by
   rw [stalkHomOfSpec_apply]
-  have h3 := congrArg (fun h => h.hom ((Scheme.ΓSpecIso (.of A)).inv.hom b)) h
+  have h3 := congrArg (fun h => h.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom b)) h
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h3
   exact h3.trans rfl
 
@@ -1026,40 +1028,40 @@ theorem stalkHomOfSpec_comp_stalkMap {A : Type u} [CommRing A] {X : Scheme.{u}}
 ideal. -/
 theorem exists_chartData_blowupChartι (A : Type u) [CommRing A] [IsLocalRing A] {x : Fin 3 → A}
     (hx : Ideal.span (Set.range x) = maximalIdeal A) (j : Fin 3)
-    (hg : (Scheme.ΓSpecIso (.of A)).inv.hom (x j) ∈
-      (maximalIdealSheaf A).ideal ⟨⊤, isAffineOpen_top _⟩)
-    (z : Spec (.of (blowupChartRing (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩))) :
+    (hg : (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (x j) ∈
+      (maximalIdealSheaf A).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
+    (z : AlgebraicGeometry.Spec (.of (blowupChartRing (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩))) :
     ∃ Y : Fin 3 → (blowUp (maximalIdealSheaf A)).presheaf.stalk
-        (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z), Y j = 1 ∧
+        (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z), Y j = 1 ∧
       (∀ k, blowUpStalkHom A
-          (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x k) =
+          (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x k) =
         blowUpStalkHom A
-          (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x j) * Y k) ∧
+          (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x j) * Y k) ∧
       blowUpStalkHom A
-        (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x j) ≠ 0 ∧
+        (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z) (x j) ≠ 0 ∧
       ∀ c, ∃ (b : (blowUp (maximalIdealSheaf A)).presheaf.stalk
-          (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z))
+          (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z))
         (P Q : MvPolynomial (Fin 3) A), IsUnit b ∧
         b * c = MvPolynomial.eval₂ (blowUpStalkHom A
-          (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z)) Y P ∧
+          (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z)) Y P ∧
         b = MvPolynomial.eval₂ (blowUpStalkHom A
-          (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z)) Y Q := by
+          (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z)) Y Q := by
   have hEx := exists_ringEquiv_blowupChartRing_ofIdealTop A (maximalIdeal A) (x j) ⟨_, hg⟩ rfl
   obtain ⟨E, hE⟩ := hEx
   have : z.asIdeal.IsPrime := z.isPrime
-  let : Algebra (blowupChartRing (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩)
-      ((Spec (.of (blowupChartRing (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩
-        ⟨_, hg⟩))).presheaf.stalk z) := StructureSheaf.stalkAlgebra _ z
-  have : IsLocalization.AtPrime ((Spec (.of (blowupChartRing (maximalIdealSheaf A)
-      ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩))).presheaf.stalk z) z.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk _ z
+  let : Algebra (blowupChartRing (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩)
+      ((AlgebraicGeometry.Spec (.of (blowupChartRing (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+        ⟨_, hg⟩))).presheaf.stalk z) := AlgebraicGeometry.StructureSheaf.stalkAlgebra _ z
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of (blowupChartRing (maximalIdealSheaf A)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩))).presheaf.stalk z) z.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk _ z
   have hkey := germ_comp_stalkMap_blowupChartι (I := maximalIdealSheaf A)
-    (U := ⟨⊤, isAffineOpen_top _⟩) (a := ⟨_, hg⟩) z (TopologicalSpace.Opens.mem_top _)
+    (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) (a := ⟨_, hg⟩) z (TopologicalSpace.Opens.mem_top _)
   have h1 := stalkHomOfSpec_comp_stalkMap (blowUpToBase (maximalIdealSheaf A)) _ z _ hkey
-  let e := (asIso ((blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩).stalkMap
+  let e := (asIso ((blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩).stalkMap
     z)).symm.commRingCatIsoToRingEquiv
   have hφ : ∀ b, blowUpStalkHom A
-      (blowupChartι (maximalIdealSheaf A) ⟨⊤, isAffineOpen_top _⟩ ⟨_, hg⟩ z) b =
+      (blowupChartι (maximalIdealSheaf A) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨_, hg⟩ z) b =
       e (algebraMap _ _ (E (algebraMap A _ b))) := by
     intro b
     refine Eq.trans ?_ (congrArg (fun r => e (algebraMap _ _ r)) (hE b)).symm
@@ -1080,15 +1082,15 @@ theorem exists_chartData_blowUp (A : Type u) [CommRing A] [IsLocalRing A] {x : F
         b * c = MvPolynomial.eval₂ (blowUpStalkHom A w) Y P ∧
         b = MvPolynomial.eval₂ (blowUpStalkHom A w) Y Q := by
   have hxm : ∀ k, x k ∈ maximalIdeal A := fun k => hx ▸ Ideal.subset_span ⟨k, rfl⟩
-  have hg : ∀ k, (Scheme.ΓSpecIso (.of A)).inv.hom (x k) ∈
-      (maximalIdealSheaf A).ideal ⟨⊤, isAffineOpen_top _⟩ := fun k =>
+  have hg : ∀ k, (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (x k) ∈
+      (maximalIdealSheaf A).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := fun k =>
     mem_ideal_ofIdealTop_isAffineOpen_top A (maximalIdeal A) (hxm k)
-  have hspan : (maximalIdealSheaf A).ideal ⟨⊤, isAffineOpen_top _⟩ ≤
-      Ideal.span (Set.range fun k => (Scheme.ΓSpecIso (.of A)).inv.hom (x k)) := by
+  have hspan : (maximalIdealSheaf A).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ≤
+      Ideal.span (Set.range fun k => (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (x k)) := by
     rw [ideal_top_maximalIdealSheaf, ← hx, Ideal.map_span, ← Set.range_comp]
     rfl
   obtain ⟨j, z, hz⟩ := exists_mem_range_blowupChartι (I := maximalIdealSheaf A)
-    (U := ⟨⊤, isAffineOpen_top _⟩) (fun k => (Scheme.ΓSpecIso (.of A)).inv.hom (x k)) hg hspan
+    (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) (fun k => (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (x k)) hg hspan
     w (TopologicalSpace.Opens.mem_top _)
   subst hz
   exact ⟨j, exists_chartData_blowupChartι A hx j (hg j) z⟩
@@ -1115,8 +1117,8 @@ theorem RationalDoublePointSituation.isCaseOne_or_isUnitSpecialCoordinate_stalk_
   have hclosed := S.isClosed_singleton_of_mem_singularLocus_blowUp x hx
   have : IsLocalHom (blowUpStalkHom S.A x) :=
     isLocalHom_germ_appTop (blowUpToBase (maximalIdealSheaf S.A)) x hover
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf S.A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (maximalIdealSheaf S.A))
   have := S.isNormalDomain_stalk_blowUp x
   obtain ⟨j, Y, hYj, hY, hxj, hloc⟩ := exists_chartData_blowUp S.A hspan x
   exact isCaseOne_or_isUnitSpecialCoordinate_of_chart (blowUpStalkHom S.A x)
@@ -1127,3 +1129,4 @@ end BlowUp
 end AlgebraicGeometry
 
 end
+end Stacks

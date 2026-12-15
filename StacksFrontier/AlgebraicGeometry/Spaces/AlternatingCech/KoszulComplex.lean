@@ -50,15 +50,17 @@ the augmentation a quasi-isomorphism, which is
 `StacksFrontier.AlgebraicGeometry.Spaces.AlternatingCech.KoszulResolution`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The trace of the free abelian presheaf -/
@@ -189,3 +191,4 @@ theorem koszulAugmentation_f_zero_eq (U : SpacesEtale B S hS X) :
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

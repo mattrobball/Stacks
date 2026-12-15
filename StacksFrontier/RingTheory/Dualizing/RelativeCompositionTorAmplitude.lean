@@ -78,10 +78,11 @@ where they are proved, and [stacks 0E2H] is tagged in
 * [Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -260,7 +261,7 @@ theorem exists_kFlat_flat_representative_restrictScalars_diagonalDerivedExtensio
       (StacksDraft.TorAmplitude.canonicalTensorIsLeftDerived A) KB) :
     letI : Module.Flat R B := Module.Flat.trans R A B
     ∃ (E : CochainComplex (ModuleCat.{u} (A ⊗[R] A)) ℤ) (a : ℤ),
-      E.KFlat ∧ (∀ n : ℤ, Module.Flat (A ⊗[R] A) (E.X n)) ∧ E.IsStrictlyGE a ∧
+      (Stacks.CochainComplex.KFlat E) ∧ (∀ n : ℤ, Module.Flat (A ⊗[R] A) (E.X n)) ∧ E.IsStrictlyGE a ∧
         Nonempty
           ((ModuleCat.restrictScalars
               (diagonalBaseMap R A B).toRingHom).mapDerivedCategory.obj
@@ -415,3 +416,4 @@ end
 end Dualizing
 
 end
+end Stacks

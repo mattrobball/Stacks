@@ -67,6 +67,7 @@ the away-localization that visibly lie in its range.
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits HomogeneousLocalization MvPolynomial
@@ -74,6 +75,7 @@ open CategoryTheory Limits HomogeneousLocalization MvPolynomial
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -248,38 +250,38 @@ def awayChartEquivZ (n : ℕ) : MvPolynomial (ULift.{u} (Fin n)) (ULift.{u} ℤ)
 /-- **The standard affine chart of the integral model of projective space.** It is Mathlib's
 chart `Spec (A_{X₀})₀ ⟶ Proj A` at the variable `X₀`, read through the identification of
 `(A_{X₀})₀` with a polynomial ring. -/
-def affineChartZ (n : ℕ) : Spec (CommRingCat.of
+def affineChartZ (n : ℕ) : AlgebraicGeometry.Spec (CommRingCat.of
     (MvPolynomial (ULift.{u} (Fin n)) (ULift.{u} ℤ))) ⟶ ProjectiveSpaceZ.{u} n :=
-  Spec.map (awayChartEquivZ.{u} n).symm.toCommRingCatIso.hom ≫
-    Proj.awayι _ (X 0) (X_mem_homogeneousSubmodule n (ULift.{u} ℤ) 0) Nat.one_pos
+  AlgebraicGeometry.Spec.map (awayChartEquivZ.{u} n).symm.toCommRingCatIso.hom ≫
+    AlgebraicGeometry.Proj.awayι _ (X 0) (X_mem_homogeneousSubmodule n (ULift.{u} ℤ) 0) Nat.one_pos
 
 /-- The integral affine chart `affineChartZ` is an open immersion. -/
-instance isOpenImmersion_affineChartZ : IsOpenImmersion (affineChartZ.{u} n) := by
-  have hf : IsOpenImmersion
-      (Spec.map (awayChartEquivZ.{u} n).symm.toCommRingCatIso.hom) := inferInstance
-  have hg : IsOpenImmersion (Proj.awayι (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
+instance isOpenImmersion_affineChartZ : AlgebraicGeometry.IsOpenImmersion (affineChartZ.{u} n) := by
+  have hf : AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.Spec.map (awayChartEquivZ.{u} n).symm.toCommRingCatIso.hom) := inferInstance
+  have hg : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Proj.awayι (homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
       (X 0) (X_mem_homogeneousSubmodule n (ULift.{u} ℤ) 0) Nat.one_pos) := inferInstance
   exact MorphismProperty.comp_mem _ _ _ hf hg
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- **The standard affine chart of projective space.** Affine `n`-space over `S` is the open
 subscheme of projective `n`-space over `S` where the first coordinate is invertible; this is the
 base change of `affineChartZ` along `S ⟶ Spec ℤ`. -/
-def affineChart : AffineSpace (ULift.{u} (Fin n)) S ⟶ ProjectiveSpace n S :=
-  pullback.lift (AffineSpace (ULift.{u} (Fin n)) S ↘ S)
-    (AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S ≫ affineChartZ.{u} n)
+def affineChart : AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ⟶ ProjectiveSpace n S :=
+  pullback.lift (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ↘ S)
+    (AlgebraicGeometry.AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S ≫ affineChartZ.{u} n)
     (terminal.hom_ext _ _)
 
 /-- The chart is a morphism over `S`. -/
 @[reassoc (attr := simp)]
 theorem affineChart_over : affineChart n S ≫ (ProjectiveSpace n S ↘ S) =
-    AffineSpace (ULift.{u} (Fin n)) S ↘ S :=
+    AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ↘ S :=
   pullback.lift_fst _ _ _
 
 /-- The chart is compatible with the projections to the integral models. -/
 theorem toSpecMvPoly_affineChartZ :
-    AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S ≫ affineChartZ.{u} n =
+    AlgebraicGeometry.AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S ≫ affineChartZ.{u} n =
       affineChart n S ≫ toProjectiveSpaceZ n S :=
   (pullback.lift_snd _ _ _).symm
 
@@ -287,7 +289,7 @@ theorem toSpecMvPoly_affineChartZ :
 pullbacks of their integral models along `S ⟶ Spec ℤ`, so the square comparing them over the
 integral models is cartesian. -/
 theorem isPullback_affineChart :
-    IsPullback (AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S) (affineChart n S)
+    IsPullback (AlgebraicGeometry.AffineSpace.toSpecMvPoly (ULift.{u} (Fin n)) S) (affineChart n S)
       (affineChartZ.{u} n) (toProjectiveSpaceZ n S) := by
   have t : IsPullback (toProjectiveSpaceZ n S) (ProjectiveSpace n S ↘ S)
       (terminal.from (ProjectiveSpaceZ.{u} n)) (terminal.from S) :=
@@ -297,8 +299,8 @@ theorem isPullback_affineChart :
   exact (IsPullback.of_hasPullback _ _).flip
 
 /-- The affine chart `affineChart` is an open immersion. -/
-instance isOpenImmersion_affineChart : IsOpenImmersion (affineChart n S) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion)
+instance isOpenImmersion_affineChart : AlgebraicGeometry.IsOpenImmersion (affineChart n S) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
     (isPullback_affineChart n S) inferInstance
 
 end ProjectiveSpace
@@ -310,10 +312,10 @@ A morphism of affine schemes locally of finite type factors through a closed imm
 affine space over the target, and the standard affine chart embeds that affine space as an open
 subscheme of a projective space over the target; a closed immersion followed by an open immersion
 is an immersion. -/
-theorem HasChowModification.of_isAffine {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S)
-    [LocallyOfFiniteType f] : HasChowModification f := by
+theorem HasChowModification.of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : HasChowModification f := by
   obtain ⟨m, i, hi, hcomm⟩ := exists_isClosedImmersion_affineSpace f
-  have : IsClosedImmersion i := hi
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
   refine HasChowModification.of_isImmersion (i ≫ ProjectiveSpace.affineChart m S) ?_
   rw [Category.assoc, ProjectiveSpace.affineChart_over]
   exact hcomm
@@ -323,3 +325,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

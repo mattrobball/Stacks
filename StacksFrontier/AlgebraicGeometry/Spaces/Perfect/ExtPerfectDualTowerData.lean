@@ -30,6 +30,7 @@ support proper over `Y`.  Following the proof of Stacks 08JR (B), this file
 * [Stacks Project, Tag 0DKB](https://stacks.math.columbia.edu/tag/0DKB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -42,16 +43,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 
 /-! ### The neighbourhood of the support -/
@@ -60,7 +62,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : Algeb
 `AlgebraicGeometry.Space.exists_isElementaryDistinguishedSquare_of_flatProperSupportComplex`,
 recording also that `V` is an open subspace. -/
 theorem exists_isOpenSubspace_isElementaryDistinguishedSquare_of_flatProperSupportComplex
-    (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (G : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hG : FlatProperSupportComplex B S hS f hf G) :
@@ -101,7 +103,7 @@ theorem FlatProperSupportComplex.of_iso {f : X ⟶ Y} {hf : IsLocallyOfFiniteTyp
 
 section Approximations
 
-variable (hTop : B.Contains (⊤_ Scheme.{u})) (Z : AlgebraicSpaces B S hS)
+variable (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (Z : AlgebraicSpaces B S hS)
   (hqc : IsQuasiCompactSpace B S hS Z.obj) (hqs : IsAbsolutelyQuasiSeparated B S hS hTop Z.obj)
   {K : smallEtaleModulesDerived B S hS Z} (hK : SmallEtaleIsPseudoCoherent B S hS K)
 
@@ -182,7 +184,7 @@ theorem tensorPullbackComplexNatTrans_singleδ (f : X ⟶ Y)
 
 section Neighbourhood
 
-variable (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+variable (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
   (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsNoetherian B S hS hTop Y.obj)
   (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
   (hG : SmallEtaleFlatProperSupport B S hS f hf G)
@@ -332,23 +334,23 @@ theorem edsRestricted_naturality (hN : ∀ F : Modules.{u, u} B S hS Y.obj Y.pro
       (edsComplementPoints B S hS (openSubspaceOfPoints B S hS X.obj Zᶜ))
       (tensorPullbackComplexDerived f G ((HomologicalComplex.single (SheafOfModules.{u}
         (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0).obj F)))
-        (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+        (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       (Linf ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
           F)⟦i⟧) ≃+
         (((edsEtaleRestrict B S hS hsq).obj E : smallEtaleModulesDerived B S hS
           (edsEtale B S hS hsq)) ⟶ ((extPerfectCoefficientModulesFunctor B S hS
           (edsEtaleHom B S hS hsq ≫ f) ((pullbackComplexSmallEtale
           (edsEtaleHom B S hS hsq)).obj G)).obj F)⟦i⟧))
-    (hnat : ∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-        (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+    (hnat : ∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
         (e : Linf ⟶
             ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj F)⟦i⟧),
         Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) 0).map q)⟦i⟧') =
           Φ F hF i e ≫ ((extPerfectCoefficientModulesFunctor B S hS (edsEtaleHom B S hS hsq ≫ f)
             ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G)).map q)⟦i⟧')
-    {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-      (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F')
+    {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+      (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F')
     (i : ℤ) (e : Linf ⟶ ((DerivedCategory.singleFunctor
       (Modules.{u, u} B S hS Y.obj Y.property) 0).obj F)⟦i⟧) :
     ((Φ F' hF' i).trans (edsRestrictCoefficientShiftedExt hsq f G E ((HomologicalComplex.single
@@ -374,7 +376,7 @@ theorem edsRestricted_naturality (hN : ∀ F : Modules.{u, u} B S hS Y.obj Y.pro
 map of `𝒢^•|_V ⊗ f|_V^*(-)`, then it carries it to composition with the boundary of the
 triangle of `𝒢^•|_V ⊗ f|_V^*T` in `D(𝒪_V)`. -/
 theorem edsRestricted_delta_aux (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+    (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       (Linf ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
           F)⟦i⟧) ≃+
         (((edsEtaleRestrict B S hS hsq).obj E : smallEtaleModulesDerived B S hS
@@ -387,7 +389,7 @@ theorem edsRestricted_delta_aux (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.pro
       (tensorPullbackComplex (edsEtaleHom B S hS hsq ≫ f) ((pullbackComplexSmallEtale
         (edsEtaleHom B S hS hsq)).obj G))).ShortExact)
     (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
     (e : ShiftedHom Linf ((DerivedCategory.singleFunctor
       (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i)
     (hδT : Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
@@ -474,7 +476,7 @@ theorem edsRestricted_delta (hN : ∀ F : Modules.{u, u} B S hS Y.obj Y.property
       (edsComplementPoints B S hS (openSubspaceOfPoints B S hS X.obj Zᶜ))
       (tensorPullbackComplexDerived f G ((HomologicalComplex.single (SheafOfModules.{u}
         (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0).obj F)))
-        (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+        (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
       (Linf ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
           F)⟦i⟧) ≃+
         (((edsEtaleRestrict B S hS hsq).obj E : smallEtaleModulesDerived B S hS
@@ -491,8 +493,8 @@ theorem edsRestricted_delta (hN : ∀ F : Modules.{u, u} B S hS Y.obj Y.property
         (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0)).map
       (tensorPullbackComplex f G)).ShortExact)
     (hδ : ∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-        (h₁ : T.X₁.IsQuasicoherentOnSite), T.X₂.IsQuasicoherentOnSite →
-        ∀ (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+        (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)), (SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+        ∀ (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
         (e : ShiftedHom Linf ((DerivedCategory.singleFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i),
         Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
@@ -503,8 +505,8 @@ theorem edsRestricted_delta (hN : ∀ F : Modules.{u, u} B S hS Y.obj Y.property
             (extPerfectCoefficientModulesDelta B S hS (edsEtaleHom B S hS hsq ≫ f)
               ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G) hex T hT) (add_comm 1 i))
     (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite)
-    (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite T.X₂))
+    (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
     (e : ShiftedHom Linf ((DerivedCategory.singleFunctor
       (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i) :
     ((Φ T.X₁ h₁ (i + 1)).trans (edsRestrictCoefficientShiftedExt hsq f G E
@@ -532,7 +534,7 @@ end Transport
 
 /-- The data of Stacks 08JR (B) on the neighbourhood `V`, from a tower of perfect
 approximations of `E|_V`, transported to `X`. -/
-theorem exists_extPerfectDualTower_data_of_tower (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+theorem exists_extPerfectDualTower_data_of_tower (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj) (E : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
@@ -569,14 +571,14 @@ theorem exists_extPerfectDualTower_data_of_tower (hTop : B.Contains (⊤_ Scheme
         IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property)
             j).map (ι n)))
       (_ : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent Linf)
-      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
         (Linf ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
             F)⟦i⟧) ≃+
           ShiftedHom E (tensorPullbackComplexDerived f G ((HomologicalComplex.single
             (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
             (ComplexShape.up ℤ) 0).obj F)) i),
-      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-        (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
         (e : Linf ⟶
             ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj F)⟦i⟧),
         Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor
@@ -585,8 +587,8 @@ theorem exists_extPerfectDualTower_data_of_tower (hTop : B.Contains (⊤_ Scheme
             ((HomologicalComplex.single (SheafOfModules.{u}
               (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0).map q)))⟦i⟧') ∧
       (∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-        (h₁ : T.X₁.IsQuasicoherentOnSite), T.X₂.IsQuasicoherentOnSite →
-        ∀ (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+        (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)), (SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+        ∀ (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
         (e : ShiftedHom Linf ((DerivedCategory.singleFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i),
         Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
@@ -633,7 +635,7 @@ coherent `𝒪_X`-modules, flat over `Y`, with support proper over `Y`.  There a
   on `Hʲ` for `j > -(n + a)`, `L` pseudo-coherent;
 * isomorphisms `Ext^i_Y(L, ℱ) ≃+ Ext^i_X(E, 𝒢^• ⊗ f^*ℱ)` for quasi-coherent `ℱ`, natural in `ℱ`
   and compatible with the boundary maps of short exact sequences of quasi-coherent modules. -/
-theorem exists_extPerfectDualTower_data (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+theorem exists_extPerfectDualTower_data (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj) (E : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
@@ -676,14 +678,14 @@ theorem exists_extPerfectDualTower_data (hTop : B.Contains (⊤_ Scheme.{u})) (f
         IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property)
             j).map (ι n)))
       (_ : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent Linf)
-      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
         (Linf ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
             F)⟦i⟧) ≃+
           ShiftedHom E (tensorPullbackComplexDerived f G ((HomologicalComplex.single
             (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
             (ComplexShape.up ℤ) 0).obj F)) i),
-      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-        (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
         (e : Linf ⟶
             ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj F)⟦i⟧),
         Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor
@@ -692,8 +694,8 @@ theorem exists_extPerfectDualTower_data (hTop : B.Contains (⊤_ Scheme.{u})) (f
             ((HomologicalComplex.single (SheafOfModules.{u}
               (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0).map q)))⟦i⟧') ∧
       (∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-        (h₁ : T.X₁.IsQuasicoherentOnSite), T.X₂.IsQuasicoherentOnSite →
-        ∀ (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+        (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)), (SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+        ∀ (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
         (e : ShiftedHom Linf ((DerivedCategory.singleFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i),
         Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
@@ -741,7 +743,7 @@ complexes is written `ShortComplex.mk (ℱ₁[0] → ℱ₂[0]) (ℱ₂[0] → �
 `𝒢^• ⊗ f^*(-)`, exact by `AlgebraicGeometry.Space.shortExact_tensorPullbackComplex_map_single`. -/
 @[stacks 08JR "(B)"]
 theorem exists_isPseudoCoherent_extAddEquiv_tensorPullbackComplex (hTop : B.Contains
-    (⊤_ Scheme.{u}))
+    (⊤_ AlgebraicGeometry.Scheme.{u}))
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj) (E : DerivedCategory
         (Modules.{u, u} B S hS X.obj X.property))
@@ -752,14 +754,14 @@ theorem exists_isPseudoCoherent_extAddEquiv_tensorPullbackComplex (hTop : B.Cont
     (hG : FlatProperSupportComplex B S hS f hf G) :
     ∃ (L : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
       (_ : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent L)
-      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : F.IsQuasicoherentOnSite) (i : ℤ),
+      (Φ : ∀ (F : Modules.{u, u} B S hS Y.obj Y.property) (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℤ),
         (L ⟶ ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj
             F)⟦i⟧) ≃+
           ShiftedHom E (tensorPullbackComplexDerived f G ((HomologicalComplex.single
             (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
             (ComplexShape.up ℤ) 0).obj F)) i),
-      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-        (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ)
+      (∀ {F F' : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+        (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ)
         (e : L ⟶
             ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) 0).obj F)⟦i⟧),
         Φ F' hF' i (e ≫ ((DerivedCategory.singleFunctor
@@ -768,8 +770,8 @@ theorem exists_isPseudoCoherent_extAddEquiv_tensorPullbackComplex (hTop : B.Cont
             ((HomologicalComplex.single (SheafOfModules.{u}
             (ringedToposStructureRingSheaf B S hS Y)) (ComplexShape.up ℤ) 0).map q)))⟦i⟧') ∧
       (∀ (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact)
-        (h₁ : T.X₁.IsQuasicoherentOnSite), T.X₂.IsQuasicoherentOnSite →
-        ∀ (h₃ : T.X₃.IsQuasicoherentOnSite) (i : ℤ)
+        (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)), (SheafOfModules.IsQuasicoherentOnSite T.X₂) →
+        ∀ (h₃ : (SheafOfModules.IsQuasicoherentOnSite T.X₃)) (i : ℤ)
         (e : ShiftedHom L ((DerivedCategory.singleFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) 0).obj T.X₃) i),
         Φ T.X₁ h₁ (i + 1) (e.comp hT.singleδ (add_comm 1 i)) =
@@ -789,3 +791,4 @@ theorem exists_isPseudoCoherent_extAddEquiv_tensorPullbackComplex (hTop : B.Cont
 end AlgebraicGeometry.Space
 
 end
+end Stacks

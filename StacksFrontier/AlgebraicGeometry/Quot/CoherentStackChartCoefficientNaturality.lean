@@ -17,9 +17,10 @@ coefficient part of the functoriality used in the second proof of Stacks 08WA.
 This module is a helper and carries no `@[stacks]` attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -28,9 +29,10 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe w u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A square of isomorphisms followed by a square of isomorphisms.** -/
-theorem _root_.CategoryTheory.Iso.comp_trans_hom_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Iso.comp_trans_hom_eq {C : Type*} [Category* C]
     {a₁ a₂ b₁ b₂ c₁ c₂ : C} (l : a₁ ⟶ a₂) (t₁ : a₁ ≅ b₁) (t₂ : a₂ ≅ b₂) (κ : b₁ ⟶ b₂)
     (k₁ : b₁ ≅ c₁) (k₂ : b₂ ≅ c₂) (m : c₁ ⟶ c₂) (h₁ : l ≫ t₂.hom = t₁.hom ≫ κ)
     (h₂ : κ ≫ k₂.hom = k₁.hom ≫ m) :
@@ -38,7 +40,7 @@ theorem _root_.CategoryTheory.Iso.comp_trans_hom_eq {C : Type*} [Category* C]
   rw [Iso.trans_hom, Iso.trans_hom, reassoc_of% h₁, h₂, Category.assoc]
 
 /-- **A square of isomorphisms, conjugated by isomorphisms of the sources.** -/
-theorem _root_.CategoryTheory.Iso.conj_comp_trans_hom_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Iso.conj_comp_trans_hom_eq {C : Type*} [Category* C]
     {z₁ z₂ a₁ a₂ b₁ b₂ : C} (r₁ : z₁ ≅ a₁) (r₂ : z₂ ≅ a₂) (l : a₁ ⟶ a₂) (t₁ : a₁ ≅ b₁)
     (t₂ : a₂ ≅ b₂) (m : b₁ ⟶ b₂) (h : l ≫ t₂.hom = t₁.hom ≫ m) :
     (r₁.hom ≫ l ≫ r₂.inv) ≫ (r₂ ≪≫ t₂).hom = (r₁ ≪≫ t₁).hom ≫ m := by
@@ -46,7 +48,7 @@ theorem _root_.CategoryTheory.Iso.conj_comp_trans_hom_eq {C : Type*} [Category* 
     Category.assoc]
 
 /-- **Composition of an `Ext` class with a square of coefficient maps.** -/
-theorem _root_.CategoryTheory.Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Abelian.Ext.comp_mk₀_comp_mk₀_of_comp_eq {C : Type*} [Category* C]
     [Abelian C] [HasExt.{w} C] {X Y₁ Y₂ Z₁ Z₂ : C} {n : ℕ} (y : Abelian.Ext.{w} X Y₁ n)
     (a : Y₁ ⟶ Y₂) (ι₁ : Y₁ ⟶ Z₁) (ι₂ : Y₂ ⟶ Z₂) (b : Z₁ ⟶ Z₂) (h : a ≫ ι₂ = ι₁ ≫ b) :
     (y.comp (Abelian.Ext.mk₀ a) (add_zero n)).comp (Abelian.Ext.mk₀ ι₂) (add_zero n) =
@@ -67,7 +69,7 @@ theorem map_comp_mapIso_trans_hom_of_comp_eq {C C' : Type*} [Category* C] [Categ
   rw [reassoc_of% h₁, h₂, Category.assoc]
 
 /-- A commuting square is unchanged when its two non-source morphisms are rewritten. -/
-private theorem _root_.CategoryTheory.comp_eq_comp_of_eq_of_eq {C : Type*} [Category* C]
+private theorem _root_.Stacks.CategoryTheory.comp_eq_comp_of_eq_of_eq {C : Type*} [Category* C]
     {a b c d : C} {l : a ⟶ b} {m : c ⟶ d} {u u' : b ⟶ d} {v v' : a ⟶ c} (hu : u = u')
     (hv : v' = v) (h : l ≫ u' = v' ≫ m) : l ≫ u = v ≫ m := by
   rw [hu, ← hv, h]
@@ -81,21 +83,22 @@ private theorem map_comp_eq_map_comp_of_comp_eq {C C' : Type*} [Category* C] [Ca
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
   {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
   {T₁ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₁}
   {T₂ : Deformation.Artin.SquareZeroThickening A B S hS toS hA A₂}
   (f : Deformation.Artin.SquareZeroThickening.Hom T₁ T₂)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] in
 /-- **The kernel identification is natural in the thickening**: the restriction of `g^♯` to the
 kernels of `Γ(Spec A_k') ⟶ Γ(Spec A)` corresponds to the map `I₁ ⟶ I₂` induced by `f`. -/
 theorem thickeningKerMapOf_comp_kernelModuleIso_hom :
@@ -189,11 +192,11 @@ theorem pullbackModules_map_thickeningIdealMap_comp_testSchemeIdealIso_hom :
           ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv
               (D.chartRingEquiv x hx).symm).functor.map
             f.kernelMap)) := by
-  exact comp_eq_comp_of_eq_of_eq (testSchemeIdealIso_hom_eq hY hx T₂)
+  exact CategoryTheory.comp_eq_comp_of_eq_of_eq (testSchemeIdealIso_hom_eq hY hx T₂)
     (testSchemeIdealIso_hom_eq hY hx T₁).symm
-    (Functor.map_comp_mapIso_trans_hom_of_comp_eq _ _ _ _ _ _ _ _
+    (CategoryTheory.Functor.map_comp_mapIso_trans_hom_of_comp_eq _ _ _ _ _ _ _ _
       (thickeningIdealMap_comp_tildeIso_hom _ _ _ _ _ _ _ _ _ _)
-      (Functor.map_comp_eq_map_comp_of_comp_eq _
+      (CategoryTheory.Functor.map_comp_eq_map_comp_of_comp_eq _
         (thickeningKerMapOf_comp_kernelModuleIso_hom hY hx f)))
 
 
@@ -246,11 +249,11 @@ theorem chartObstructionCoefficientIso_hom_naturality :
               ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv
               (D.chartRingEquiv x hx).symm).functor.map
             f.kernelMap))) := by
-  have hl := Iso.conj_comp_trans_hom_eq (relativeSquareTestIdealIso hY hx T₁)
+  have hl := CategoryTheory.Iso.conj_comp_trans_hom_eq (relativeSquareTestIdealIso hY hx T₁)
       (relativeSquareTestIdealIso hY hx T₂) _
     (testSchemeIdealIso hY hx T₁) (testSchemeIdealIso hY hx T₂) _
     (pullbackModules_map_thickeningIdealMap_comp_testSchemeIdealIso_hom hY hx f)
-  exact comp_eq_comp_of_eq_of_eq (chartObstructionCoefficientIso_hom_eq hY hx T₂)
+  exact CategoryTheory.comp_eq_comp_of_eq_of_eq (chartObstructionCoefficientIso_hom_eq hY hx T₂)
     (chartObstructionCoefficientIso_hom_eq hY hx T₁).symm
     (D.coefficientIsoOfIdealAt_hom_naturality x (D.chartRingEquiv x hx) _ _
       (toRingedToposModulesHom_eq_baseProjection x) f.kernelMap _ _ _ hl)
@@ -400,17 +403,17 @@ theorem tangentCoefficientIso_hom_naturality_of_comp
           ((representedAffineAssociated B S hS x.T.left).map
               ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv
               (D.chartRingEquiv x hx).symm).functor.map fMN.hom))) := by
-  exact comp_eq_comp_of_eq_of_eq (tangentCoefficientIso_hom_eq hY hx N)
+  exact CategoryTheory.comp_eq_comp_of_eq_of_eq (tangentCoefficientIso_hom_eq hY hx N)
     (tangentCoefficientIso_hom_eq hY hx M).symm
     (D.coefficientIsoOfIdealAt_hom_naturality x (D.chartRingEquiv x hx) _ _
       (toRingedToposModulesHom_eq_baseProjection x) fMN.hom _ _ _
-      (Functor.map_comp_mapIso_trans_hom_of_comp_eq _ _ _ _ _ _ _ _ e1
-        (Functor.map_comp_eq_map_comp_of_comp_eq _
-          (Iso.comp_trans_hom_eq _ _ _ _ _ _ _
+      (CategoryTheory.Functor.map_comp_mapIso_trans_hom_of_comp_eq _ _ _ _ _ _ _ _ e1
+        (CategoryTheory.Functor.map_comp_eq_map_comp_of_comp_eq _
+          (CategoryTheory.Iso.comp_trans_hom_eq _ _ _ _ _ _ _
             (thickeningKerMapOf_comp_kernelModuleIso_hom hY hx
               (Deformation.Artin.squareZeroModuleThickeningHom (S := S) (hS := hS) (toS := toS)
                 (hA := hA) fMN))
-            (Functor.map_comp_eq_map_comp_of_comp_eq _
+            (CategoryTheory.Functor.map_comp_eq_map_comp_of_comp_eq _
               (squareZeroModuleKernelIso_naturality fMN))))))
 
 /-- **The coefficient of the tangent identification is natural in the module**: for a module map
@@ -476,3 +479,4 @@ end Tangent
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

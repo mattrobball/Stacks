@@ -56,6 +56,7 @@ when `P'` is a completion, and both uses are needed.
 * [Stacks Project, Tag 0DZ3](https://stacks.math.columbia.edu/tag/0DZ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -475,3 +476,4 @@ end Bridge
 end Deformation
 
 end
+end Stacks

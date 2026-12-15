@@ -60,15 +60,17 @@ dimension `d` at every point when `s` is smooth of relative dimension `d`, so th
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### Relative dimension from a relative property -/
 
@@ -99,25 +101,25 @@ theorem relativeDimensionAt_eq_of_hasRelativeProperty
   have hgft : Space.IsLocallyOfFiniteType C S hS
       (representingMap C S hS (fieldFibreSquare C S hS f.hom p).pt
         (schemeFibredCategory C S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreSquare C S hS f.hom p).snd) :=
     isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd.{u, w} C S hS f hf p
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda C S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   have hgd : Space.IsSmoothOfRelativeDimension C S hS d
       (representingMap C S hS (fieldFibreSquare C S hS f.hom p).pt
         (schemeFibredCategory C S hS p.base) W (yoneda.obj p.base) eW
-        (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
         (fieldFibreSquare C S hS f.hom p).snd) :=
     prop_representingMap_of_hasRelativeProperty.{u, u} C S hS
       (Space.smoothOfRelativeDimensionProperty C S hS d)
       f.hom hrep hrel (schemeFibredCategory C S hS p.base)
       (fieldValuedPointMorphism C S hS 𝒳.val p) (fieldFibreSquare C S hS f.hom p).swap
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom (fieldValuedPointMorphism C S hS 𝒳.val p)))
       W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda C S hS p.base) eW
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   rw [hval, hdim]
   exact (dimensionAtPoint_eq_iff_hasRelativeDimensionAt_of_isPullback C S hS p
     IsPullback.of_id_snd hW hW (isAlgebraicSpace_yoneda C S hS p.base) hgft x (d : ℕ∞)).mpr
@@ -162,7 +164,7 @@ theorem isRepresentableByAlgebraicSpaces_quotientChart :
     IsRepresentableByAlgebraicSpaces C S hS (quotientChart G 𝒳 e).hom.hom :=
   (isRepresentableByAlgebraicSpaces_iff_of_equivalences C S hS
     (𝒳' := liftedObjectSpace G) (𝒳 := fibredCategory C S hS G.objects.obj)
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (𝒴 := 𝒳.val)
     (quotientStackProjectionHom G).hom (quotientChart G 𝒳 e).hom.hom
     (objectSpaceLiftDown G) ⟨e.hom.functor, e.hom.w⟩ (Iso.refl _)).mpr
@@ -180,7 +182,7 @@ theorem hasRelativeProperty_quotientChart (P : MorphismProperty (AlgebraicSpaces
       (isRepresentableByAlgebraicSpaces_quotientChart G 𝒳 e) :=
   (hasRelativeProperty_iff_of_equivalences' C S hS P
     (𝒳' := liftedObjectSpace G)
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G))
     (𝒳 := fibredCategory C S hS G.objects.obj) (𝒴 := 𝒳.val)
     (quotientStackProjectionHom G) (quotientChart G 𝒳 e).hom
     (objectSpaceLiftDown G) ⟨e.hom.functor, e.hom.w⟩ (Iso.refl _)
@@ -204,7 +206,7 @@ theorem surjective_pointsMap_quotientChart :
       (quotientChart G 𝒳 e).hom.hom) := by
   intro x
   obtain ⟨y, hy⟩ := (bijective_pointsMap_of_basedEquivalence C S hS
-    (isFiberedInGroupoids_quotientStack G) 𝒳.val.property e.toBasedEquivalence).2 x
+    (isFiberedInGroupoids_quotientStack G) 𝒳.val.property (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)).2 x
   obtain ⟨z, hz⟩ := surjective_pointsMap_quotientStackProjection G y
   refine ⟨pointsMap C S hS (liftedFibredCategory G.objects)
     (isFiberedInGroupoids_liftedFibredCategory G.objects)
@@ -247,10 +249,10 @@ theorem isLocallyNoetherianStack_of_quotientChart
     (e : StacksRepresentableCFG.EquivalenceOver (quotientStack G).p 𝒳.val.val.p)
     (hs : Space.IsSmooth C S hS G.source.hom)
     (hU : Space.HasEtaleLocalProperty C S hS G.objects.obj
-      (fun Z : Scheme.{u} => IsLocallyNoetherian Z)) :
+      (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z)) :
     IsLocallyNoetherianStack.{u, w} C S hS 𝒳 := by
-  let : ObjectProperty.IsLocal (fun Z : Scheme.{u} => IsLocallyNoetherian Z)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   exact (exists_scheme_atlas_iff_exists_space_atlas C S hS _ 𝒳).2
     ⟨G.objects.obj, G.objects.property, quotientChart G 𝒳 e,
@@ -262,7 +264,7 @@ theorem isLocallyNoetherianStack_of_quotientChart
 on points by the map on points of that morphism. -/
 theorem spacePointMap_associatedMap_comp_apply
     {F F' : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (h : F ⟶ F')
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS))
     (b : (fibredCategory C S hS F').val ⥤ᵇ 𝒴.val) (x : Space.points C S hS F) :
     spacePointMap C S hS F 𝒴 (((associatedMap C S hS h).val.hom).comp b) x =
       spacePointMap C S hS F' 𝒴 b (Space.pointsMap C S hS F h x) := by
@@ -271,9 +273,9 @@ theorem spacePointMap_associatedMap_comp_apply
     let assoc := associatedMap C S hS h
     let src := spaceFieldValuedPoint C S hS F p
     let mid := spaceFieldValuedPoint C S hS F' (Space.FieldValuedPoint.map C S hS F h p)
-    have hbase : ((CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
+    have hbase : ((CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
       BasedFunctor.w_obj assoc.val.hom src.obj
-    have hobj : (CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
+    have hobj : (CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
       Pseudofunctor.CoGrothendieck.ext hbase (assoc.property src.obj)
     have hobj' : (fieldValuedPointMap C S hS (fibredCategory C S hS F).val
           ((assoc.val.hom).comp b) src).obj =
@@ -347,7 +349,7 @@ theorem spacePointMap_quotientChart_eq_iff (x y : Space.points C S hS G.objects.
           Space.pointsMap C S hS G.arrows.obj G.target.hom r = y := by
   rw [spacePointMap_quotientChart_eq, spacePointMap_quotientChart_eq]
   have hinj := (bijective_pointsMap_of_basedEquivalence C S hS
-    (isFiberedInGroupoids_quotientStack G) 𝒳.val.property e.toBasedEquivalence).1
+    (isFiberedInGroupoids_quotientStack G) 𝒳.val.property (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)).1
   have hU := bijective_pointsMap_spacePointMap G.objects
   have hR := bijective_pointsMap_spacePointMap G.arrows
   have hrange := range_pointsMap_source_target_quotientStack G
@@ -415,3 +417,4 @@ theorem pointsMap_stackPointOfSpacePoint_quotientChart (t : Space.points C S hS 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

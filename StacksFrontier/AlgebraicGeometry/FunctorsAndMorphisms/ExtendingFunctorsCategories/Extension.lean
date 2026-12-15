@@ -60,11 +60,13 @@ and its target need not be a module category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 private lemma ulift_preserves_filtered
     (A : Type u) [CommRing A] :
@@ -387,13 +389,13 @@ noncomputable def fgFilteredColimitExtension
     fun M hM => fg_isFinitelyPresentable A M hM
   let F' := F ⋙ forget₂ (FGModuleCat.{v} B) (ModuleCat.{v} B)
   have hpt : P.ι.HasPointwiseLeftKanExtension F' :=
-    ObjectProperty.hasPointwiseLeftKanExtension_ι P hcompact (fun M ↦ ind_finiteModule A M) F'
+    CategoryTheory.ObjectProperty.hasPointwiseLeftKanExtension_ι P hcompact (fun M ↦ ind_finiteModule A M) F'
   let Ex : Functor.LeftExtension P.ι F' :=
     Functor.LeftExtension.mk (P.ι.pointwiseLeftKanExtension F')
       (Functor.pointwiseLeftKanExtensionUnit P.ι F')
   have hEx := Functor.pointwiseLeftKanExtensionIsPointwiseLeftKanExtension P.ι F'
   have : PreservesFilteredColimitsOfSize.{v, v} Ex.right :=
-    ObjectProperty.preservesFilteredColimitsOfSize_right P hcompact Ex hEx
+    CategoryTheory.ObjectProperty.preservesFilteredColimitsOfSize_right P hcompact Ex hEx
   have := hEx.isIso_hom
   exact ⟨Ex.right, inferInstance, (asIso Ex.hom).symm⟩
 
@@ -452,3 +454,4 @@ theorem FGFilteredColimitExtension.existsUnique_iso
     fun e' he' => Iso.ext (fgSubmoduleComparison_unique A B E₁.functor E₂.functor β e'.hom he')⟩
 
 end ModuleCat
+end Stacks

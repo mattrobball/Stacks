@@ -34,38 +34,40 @@ which is contained in a quasi-compact open `W'`.
 * [Stacks Project, Tag 02JQ](https://stacks.math.columbia.edu/tag/02JQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point in the closure of the range of a quasi-compact morphism of schemes is a
 specialization of a point of the range. -/
-theorem exists_specializes_of_mem_closure_range {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] {ξ : Y} (hξ : ξ ∈ closure (Set.range (fun x => f.base x))) :
+theorem exists_specializes_of_mem_closure_range {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] {ξ : Y} (hξ : ξ ∈ closure (Set.range (fun x => f.base x))) :
     ∃ x : X, f.base x ⤳ ξ := by
-  rw [← Scheme.Hom.support_ker f, ← Scheme.IdealSheafData.range_subschemeι] at hξ
+  rw [← AlgebraicGeometry.Scheme.Hom.support_ker f, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hξ
   obtain ⟨z, hz⟩ := hξ
   obtain ⟨x, hx⟩ := exists_specializes_of_image_point f z
   exact ⟨x, hz ▸ hx⟩
 
 /-- A point in the closure of the image of a closed subset under a quasi-compact morphism of
 schemes is a specialization of the image of a point of that closed subset. -/
-theorem exists_specializes_mem_of_mem_closure_image {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] {C : Set X} (hC : IsClosed C) {ξ : Y}
+theorem exists_specializes_mem_of_mem_closure_image {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] {C : Set X} (hC : IsClosed C) {ξ : Y}
     (hξ : ξ ∈ closure (f.base '' C)) :
     ∃ x : X, x ∈ C ∧ f.base x ⤳ ξ := by
   set I : X.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (⟨C, hC⟩ : Closeds X) with hI
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨C, hC⟩ : Closeds X) with hI
   have hIsupp : (I.support : Set X) = C :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal (⟨C, hC⟩ : Closeds X)
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal (⟨C, hC⟩ : Closeds X)
   have hIrange : Set.range (fun z => I.subschemeι.base z) = C := by
     rw [show (fun z => I.subschemeι.base z) = (I.subschemeι.base : I.subscheme → X) from rfl,
-      Scheme.IdealSheafData.range_subschemeι, hIsupp]
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hIsupp]
   set g : I.subscheme ⟶ Y := I.subschemeι ≫ f with hg
   have hgrange : Set.range (fun z => g.base z) = f.base '' C := by
     rw [show (fun z => g.base z) =
@@ -76,12 +78,12 @@ theorem exists_specializes_mem_of_mem_closure_image {X Y : Scheme.{u}} (f : X �
 
 namespace GroupoidScheme
 
-variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
 
 /-- The closure of the saturation of a closed subset of the object scheme is invariant, provided
 the source map is flat and the target map quasi-compact. -/
 theorem isInvariantSet_closure_target_image_source_preimage
-    [Flat G.source.left] [QuasiCompact G.target.left] {Z : Set G.objects.left}
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.QuasiCompact G.target.left] {Z : Set G.objects.left}
     (hZ : IsClosed Z) :
     IsInvariantSet G (closure (G.target.left.base '' (G.source.left.base ⁻¹' Z))) := by
   have hTinv := isInvariantSet_target_image_source_preimage G Z
@@ -89,7 +91,7 @@ theorem isInvariantSet_closure_target_image_source_preimage
   obtain ⟨a, haC, hspec⟩ :=
     exists_specializes_mem_of_mem_closure_image G.target.left
       (hZ.preimage G.source.left.continuous) hr
-  obtain ⟨r', hr'r, hr'a⟩ := Flat.generalizingMap G.source.left hspec
+  obtain ⟨r', hr'r, hr'a⟩ := AlgebraicGeometry.Flat.generalizingMap G.source.left hspec
   have hmem : G.target.left.base r' ∈
       G.target.left.base '' (G.source.left.base ⁻¹' Z) :=
     hTinv r' (by rw [hr'a]; exact ⟨a, haC, rfl⟩)
@@ -101,8 +103,8 @@ quasi-compact and flat and with `U` quasi-separated, and let `W ⊆ U` be a quas
 Then there is an invariant open `V` and a quasi-compact open `W'` with `W ⊆ V ⊆ W' ⊆ U`. -/
 @[stacks 0APB]
 theorem exists_isInvariantOpen_isCompact_between
-    [QuasiCompact G.source.left] [Flat G.source.left]
-    [QuasiCompact G.target.left] [Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.QuasiCompact G.target.left] [AlgebraicGeometry.Flat G.target.left]
     [QuasiSeparatedSpace G.objects.left]
     (W : G.objects.left.Opens) (hW : IsCompact (W : Set G.objects.left)) :
     ∃ V W' : G.objects.left.Opens,
@@ -115,7 +117,7 @@ theorem exists_isInvariantOpen_isCompact_between
   have hEinv : IsInvariantSet G E := isInvariantSet_target_image_source_preimage G _
   have hWE : (W : Set G.objects.left) ⊆ E := subset_target_image_source_preimage G _
   have hEgen : StableUnderGeneralization E :=
-    (Flat.generalizingMap G.target.left).stableUnderGeneralization_image
+    (AlgebraicGeometry.Flat.generalizingMap G.target.left).stableUnderGeneralization_image
       (W.is_open'.stableUnderGeneralization.preimage G.source.left.continuous)
   obtain ⟨Idx, hIdx, V, hV, hEV⟩ :=
     target_image_source_preimage_eq_iInter_compact_open G W hW
@@ -150,3 +152,4 @@ end GroupoidScheme
 end AlgebraicGeometry
 
 end
+end Stacks

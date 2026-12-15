@@ -32,21 +32,23 @@ case in which the base is the spectrum of a field.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0A24.** Removing a closed point from an irreducible scheme of positive dimension
 gives an open subscheme which is not proper over any base over which the scheme is separated. -/
 @[stacks 0A24]
 public lemma not_isProper_compl_singleton
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsSeparated f] [IrreducibleSpace X] (x : X) (hx : IsClosed ({x} : Set X))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [IrreducibleSpace X] (x : X) (hx : IsClosed ({x} : Set X))
     (hdim : 0 < topologicalKrullDim X) :
     let U : X.Opens := ⟨{x}ᶜ, hx.isOpen_compl⟩
-    ¬ IsProper (U.ι ≫ f) := by
+    ¬ AlgebraicGeometry.IsProper (U.ι ≫ f) := by
   classical
   dsimp only
   set U : X.Opens := ⟨{x}ᶜ, hx.isOpen_compl⟩ with hU
@@ -55,10 +57,11 @@ public lemma not_isProper_compl_singleton
     have : Subsingleton X := not_nontrivial_iff_subsingleton.mp h
     exact (not_le_of_gt hdim) (topologicalKrullDim_zero_of_discreteTopology X)
   intro hproper
-  have : UniversallyClosed (U.ι ≫ f) := hproper.toUniversallyClosed
-  have : UniversallyClosed U.ι := .of_comp_of_isSeparated U.ι f
+  have : AlgebraicGeometry.UniversallyClosed (U.ι ≫ f) := hproper.toUniversallyClosed
+  have : AlgebraicGeometry.UniversallyClosed U.ι := .of_comp_of_isSeparated U.ι f
   simpa [U] using (nonempty_preirreducible_inter
     (by simpa [U] using U.ι.isClosedMap.isClosed_range.isOpen_compl)
     U.is_open' (Set.singleton_nonempty x) (Set.nonempty_compl_of_nontrivial x))
 
 end AlgebraicGeometry
+end Stacks

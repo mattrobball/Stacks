@@ -54,6 +54,7 @@ too.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
 
 /-- A spectral space is w-local if its closed points form a closed subset and every point has a
@@ -111,7 +112,7 @@ private theorem wLocalSpace_of_injective {X Y : Type*} [TopologicalSpace X] [Top
 theorem wLocalSpace_of_isClosed {X : Type*} [TopologicalSpace X] [WLocalSpace X]
     {Y : Set X} (hY : IsClosed Y) : WLocalSpace Y :=
   have : SpectralSpace Y :=
-    spectralSpace_of_isClosed_constructibleTopology Y hY.isClosed_constructibleTopology
+    spectralSpace_of_isClosed_constructibleTopology Y (Stacks.IsClosed.isClosed_constructibleTopology hY)
   wLocalSpace_of_injective continuous_subtypeVal Subtype.val_injective
     hY.isClosedEmbedding_subtypeVal.preimage_closedPoints
 
@@ -126,3 +127,4 @@ theorem wLocalSpace_of_homeomorph {X Y : Type*} [TopologicalSpace X] [Topologica
       (by simpa using e.isClosed_image (s := {x}) : IsClosed ({e x} : Set Y) ↔ IsClosed {x}))
 
 end AlgebraicGeometry.ProEtale
+end Stacks

@@ -87,16 +87,16 @@ theorem exists_pow_smul_eq_zero_of_forall_mk_eq_zero {g : S} {c : ℕ} (hg : g �
     ∃ N : ℕ, g ^ N • w = 0 := by
   have hw' : w ∈ shiftedGrading 𝒨 e (0 • (c : ℤ)) := by
     simpa only [shiftedGrading, zero_smul, zero_add] using hw
-  have hzero : degreeZeroToSection 𝒮 (shiftedGrading 𝒨 e) g
-      (degreeZeroFraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw') = 0 := by
+  have hzero : ProjectiveSpectrum.Proj.degreeZeroToSection 𝒮 (shiftedGrading 𝒨 e) g
+      (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw') = 0 := by
     refine Subtype.ext (funext fun y => ?_)
-    have hval := degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw' y
+    have hval := ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw' y
     have hone : (⟨g ^ 0, y.val.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem y.property 0⟩ :
         y.val.asHomogeneousIdeal.toIdeal.primeCompl) = 1 := Subtype.ext (pow_zero g)
     rw [hval, hone]
     exact h y.val y.property
-  have hz0 : degreeZeroFraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw' = 0 :=
-    degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 e) hg hc
+  have hz0 : ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 (shiftedGrading 𝒨 e) hg 0 w hw' = 0 :=
+    ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒮 (shiftedGrading 𝒨 e) hg hc
       (hzero.trans (map_zero _).symm)
   have hmk : LocalizedModule.mk w (⟨g ^ 0, ⟨0, rfl⟩⟩ : Submonoid.powers g) = 0 :=
     congrArg Subtype.val hz0

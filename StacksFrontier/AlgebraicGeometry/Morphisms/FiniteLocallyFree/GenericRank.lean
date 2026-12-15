@@ -48,9 +48,9 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
 /-- **The generic fibre of a finite dominant morphism of integral schemes is the generic point**:
 the fibre is discrete, as `f` is locally quasi-finite, and every point of it is a specialization of
 the generic point of `X`, which lies in it. -/
-theorem preimage_genericPoint_of_isFinite_of_isDominant [IsFinite f] [IsDominant f] :
+theorem _root_.Stacks.AlgebraicGeometry.preimage_genericPoint_of_isFinite_of_isDominant [IsFinite f] [IsDominant f] :
     f.base ⁻¹' ({genericPoint Y} : Set Y) = {genericPoint X} := by
-  have hgen := map_genericPoint_of_isDominant f
+  have hgen := Stacks.AlgebraicGeometry.map_genericPoint_of_isDominant f
   refine Set.Subset.antisymm (fun x hx => ?_) (by simpa using hgen)
   have hdisc := f.isDiscrete_preimage_singleton (genericPoint Y)
   have hsub : ({genericPoint X, x} : Set X) ⊆ f.base ⁻¹' {genericPoint Y} := by
@@ -76,17 +76,17 @@ the stalk of `f_*𝒪_X` at `ξ` is the stalk of `𝒪_X` at `η` ([Stacks, Tag 
 over the function field of `Y` is the degree. This is
 `AlgebraicGeometry.fiberRank_pushforward_unit_genericPoint_eq_degreeOver` without the curve
 hypotheses. -/
-theorem fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant [IsFinite f]
+theorem _root_.Stacks.AlgebraicGeometry.fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant [IsFinite f]
     [IsDominant f] :
-    Scheme.Modules.fiberRank
+    Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank
         ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))
-        (genericPoint (Y : Type u)) = degreeOver f := by
+        (genericPoint (Y : Type u)) = Stacks.AlgebraicGeometry.degreeOver f := by
   have hgen : f.base (genericPoint (X : Type u)) = genericPoint (Y : Type u) :=
-    map_genericPoint_of_isDominant f
+    Stacks.AlgebraicGeometry.map_genericPoint_of_isDominant f
   have hfiber : f.base ⁻¹' ({f.base (genericPoint (X : Type u))} : Set Y) =
       {genericPoint (X : Type u)} := by
     rw [hgen]
-    exact preimage_genericPoint_of_isFinite_of_isDominant f
+    exact Stacks.AlgebraicGeometry.preimage_genericPoint_of_isFinite_of_isDominant f
   let : Module (X.presheaf.stalk (genericPoint (X : Type u)))
       (TopCat.Presheaf.stalk (C := Ab.{u})
         (SheafOfModules.unit X.ringCatSheaf).val.presheaf (genericPoint (X : Type u))) :=
@@ -110,11 +110,11 @@ theorem fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isD
       (f.base (genericPoint (X : Type u)))
   have hfieldY : IsField (Y.presheaf.stalk (f.base (genericPoint (X : Type u)))) := by
     rw [hgen]
-    exact isField_stalk_genericPoint Y
+    exact Stacks.AlgebraicGeometry.isField_stalk_genericPoint Y
   obtain ⟨e05⟩ :=
-    AlgebraicGeometry.stalk_isomorphic_pushforward_of_finite_singleton_fiber f
+    Stacks.AlgebraicGeometry.stalk_isomorphic_pushforward_of_finite_singleton_fiber f
       (genericPoint (X : Type u)) hfiber (SheafOfModules.unit X.ringCatSheaf)
-  have h1 := fiberRank_eq_finrank_stalk_of_isField
+  have h1 := Stacks.AlgebraicGeometry.fiberRank_eq_finrank_stalk_of_isField
     ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf))
     (f.base (genericPoint (X : Type u))) hfieldY
   have h2 : Module.finrank (Y.presheaf.stalk (f.base (genericPoint (X : Type u))))
@@ -149,7 +149,7 @@ theorem fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isD
         left_inv := e.left_inv
         right_inv := e.right_inv }
   rw [← hgen]
-  exact h1.trans (h2.symm.trans (h3.trans (finrank_stalk_genericPoint_eq_degreeOver f hgen)))
+  exact h1.trans (h2.symm.trans (h3.trans (Stacks.AlgebraicGeometry.finrank_stalk_genericPoint_eq_degreeOver f hgen)))
 
 end AlgebraicGeometry
 
@@ -157,22 +157,22 @@ namespace Stacks.Morphisms
 
 open _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
 
 /-- **A finite locally free dominant morphism of integral schemes is finite locally free of rank
 `deg(X/Y)`.** The fibre rank of `f_*𝒪_X` is locally constant on the connected `Y`, and at the
 generic point it is the degree. -/
 theorem isFiniteLocallyFreeOfRank_degreeOver [h : IsFiniteLocallyFree f] [IsFinite f]
-    [IsDominant f] : IsFiniteLocallyFreeOfRank f (degreeOver f) :=
+    [IsDominant f] : IsFiniteLocallyFreeOfRank f (AlgebraicGeometry.degreeOver f) :=
   .mk (toIsAffineHom := h.toIsAffineHom)
-    (toIsFiniteLocallyFreeOfRank := Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _
-      (degreeOver f) (genericPoint Y)
-      (fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant f))
+    (toIsFiniteLocallyFreeOfRank := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq _
+      (AlgebraicGeometry.degreeOver f) (genericPoint Y)
+      (AlgebraicGeometry.fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant f))
 
 /-- **The rank of a finite locally free dominant morphism of integral schemes is `deg(X/Y)`.** -/
 theorem eq_degreeOver_of_isFiniteLocallyFreeOfRank [IsFinite f] [IsDominant f] (r : ℕ)
-    [IsFiniteLocallyFreeOfRank f r] : r = degreeOver f :=
-  (Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ r (genericPoint Y)).symm.trans
-    (fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant f)
+    [IsFiniteLocallyFreeOfRank f r] : r = AlgebraicGeometry.degreeOver f :=
+  (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank _ r (genericPoint Y)).symm.trans
+    (AlgebraicGeometry.fiberRank_pushforward_unit_genericPoint_eq_degreeOver_of_isFinite_of_isDominant f)
 
 end Stacks.Morphisms

@@ -75,13 +75,15 @@ triangular presentation has such a full matrix because its off-diagonal coeffici
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
@@ -351,3 +353,4 @@ public theorem exists_span_eq_and_sq_eq_cubicExpansion (x : Fin 3 → A)
 end AlgebraicGeometry
 
 end
+end Stacks

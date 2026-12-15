@@ -84,9 +84,10 @@ available; the site universes and the universe of the derived category are indep
 * [Stacks Project, Tag 0DIT](https://stacks.math.columbia.edu/tag/0DIT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap)
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
@@ -520,3 +521,4 @@ end Canonical
 end Deformation.ComplexLift
 
 end
+end Stacks

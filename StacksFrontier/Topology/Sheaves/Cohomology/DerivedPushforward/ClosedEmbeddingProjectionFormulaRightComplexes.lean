@@ -37,13 +37,13 @@ the counit in the right tensor factor.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.ProjectionFormula
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex)
 open Stacks.Cohomology.ClosedEmbeddingPushforward
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex comparisonAppIso)

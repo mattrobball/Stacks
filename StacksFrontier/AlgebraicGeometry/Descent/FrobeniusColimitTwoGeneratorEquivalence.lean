@@ -50,14 +50,16 @@ Noetherian hypothesis and no hypothesis beyond those of the source appears.
 * [Stacks Project, Example 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -137,3 +139,4 @@ theorem isEquivalence_twoGeneratorFrobeniusColimitComparison :
 end AlgebraicGeometry
 
 end
+end Stacks

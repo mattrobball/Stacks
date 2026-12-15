@@ -41,11 +41,13 @@ pair of an object `U` over `S` and an object of `𝒳'` lying over the image of 
   object `S'/S'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -57,18 +59,18 @@ variable {C : Type (u + 1)} [Category.{u} C] {s s' : C}
 `s`: this is Construction A of Stacks 04X5 applied to the change of base. -/
 private abbrev changeOfBaseOver (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
     BasedCategory.{u, u + 1} (Over s') where
-  obj := StrictPullback (Over.map g) X.p
-  p := StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g
+  obj := CategoryTheory.StrictPullback (Over.map g) X.p
+  p := CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g
 
 /-- The 2-fibre product of `X` and the category represented by `s/s'` over the category
 represented by the final object `s'/s'`, as a category over `s'`. -/
 private abbrev changeOfBaseProduct (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
     BasedCategory.{u, u + 1} (Over s') where
-  obj := TwoFibreProductOver X.p (Over.forget (Over.mk g))
+  obj := CategoryTheory.TwoFibreProductOver X.p (Over.forget (Over.mk g))
     (Over.forget (Over.mk (𝟙 s')))
     (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
     (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
-  p := TwoFibreProductOver.structureFunctor X.p (Over.forget (Over.mk g))
+  p := CategoryTheory.TwoFibreProductOver.structureFunctor X.p (Over.forget (Over.mk g))
     (Over.forget (Over.mk (𝟙 s')))
     (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
     (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
@@ -76,14 +78,14 @@ private abbrev changeOfBaseProduct (g : s ⟶ s') (X : BasedCategory.{u, u + 1} 
 /-- The projection of the strict pullback to `X`, as a 1-morphism over `s'`. -/
 private abbrev changeOfBaseProjection (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
     changeOfBaseOver g X ⥤ᵇ X :=
-  ⟨StrictPullback.pr (Over.map g) X.p, StrictPullback.pr_comp_eq _ _⟩
+  ⟨CategoryTheory.StrictPullback.pr (Over.map g) X.p, CategoryTheory.StrictPullback.pr_comp_eq _ _⟩
 
 /-- The second projection of the strict pullback, as a 1-morphism over `s'` to the category
 represented by `s/s'`: the structure functor of the strict pullback read through the inverse of
 the iterated-slice equivalence at `s/s'`. -/
 private abbrev changeOfBaseSliceProjection (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
     changeOfBaseOver g X ⥤ᵇ BasedCategory.ofFunctor (Over.forget (Over.mk g)) :=
-  ⟨StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.iteratedSliceBackward (Over.mk g),
+  ⟨CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.iteratedSliceBackward (Over.mk g),
     rfl⟩
 
 /-- The 1-morphism to the category represented by the final object `s'/s'`: the structure functor
@@ -109,27 +111,27 @@ private lemma isHomLift_eqToIso_app {D E W : Type*} [Category D] [Category E] [C
 strict pullback is a pullback on the nose, so the comparison is an equality of functors rather
 than merely an isomorphism. -/
 private lemma changeOfBaseCone_eq (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
-    StrictPullback.pr (Over.map g) X.p ⋙
+    CategoryTheory.StrictPullback.pr (Over.map g) X.p ⋙
         (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s'))) =
-      (StrictPullback.structureFunctor (Over.map g) X.p ⋙
+      (CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙
           Over.iteratedSliceBackward (Over.mk g)) ⋙
         (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s'))) := by
-  rw [← Functor.assoc, StrictPullback.pr_comp_eq]
+  rw [← Functor.assoc, CategoryTheory.StrictPullback.pr_comp_eq]
   rfl
 
 /-- The first leg of the strict-pullback cone is a 1-morphism over `s'`. -/
 private lemma changeOfBaseCone_w (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s')) :
-    (StrictPullback.pr (Over.map g) X.p ⋙
+    (CategoryTheory.StrictPullback.pr (Over.map g) X.p ⋙
           (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))) ⋙
         Over.forget (Over.mk (𝟙 s')) =
-      StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g :=
+      CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g :=
   ((changeOfBaseProjection g X).comp (toTerminalSliceOver X)).w
 
 /-- The components of the comparison isomorphism of the strict-pullback cone are vertical. -/
 private lemma changeOfBaseCone_isHomLift (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s'))
     (x : (changeOfBaseOver g X).obj) :
     (Over.forget (Over.mk (𝟙 s'))).IsHomLift
-      (𝟙 ((StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g).obj x))
+      (𝟙 ((CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g).obj x))
       ((eqToIso (changeOfBaseCone_eq g X)).hom.app x) :=
   isHomLift_eqToIso_app _ (changeOfBaseCone_eq g X) (changeOfBaseCone_w g X) x
 
@@ -138,51 +140,51 @@ strict-pullback cone. -/
 private abbrev changeOfBaseOverToProduct (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
     changeOfBaseOver g X ⥤ᵇ changeOfBaseProduct g X :=
-  ⟨TwoFibreProductOver.lift X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
+  ⟨CategoryTheory.TwoFibreProductOver.lift X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
       (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
       (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
-      (StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g)
-      (StrictPullback.pr (Over.map g) X.p)
-      (StrictPullback.structureFunctor (Over.map g) X.p ⋙
+      (CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙ Over.map g)
+      (CategoryTheory.StrictPullback.pr (Over.map g) X.p)
+      (CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p ⋙
         Over.iteratedSliceBackward (Over.mk g))
-      (StrictPullback.pr_comp_eq _ _) rfl (eqToIso (changeOfBaseCone_eq g X))
+      (CategoryTheory.StrictPullback.pr_comp_eq _ _) rfl (eqToIso (changeOfBaseCone_eq g X))
       (changeOfBaseCone_isHomLift g X),
-    TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _⟩
+    CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _⟩
 
 /-- The first projection of the 2-fibre product factors through the strict pullback: its
 composite with the structure functor of `X` is the second projection followed by the
 relocalization functor of `g`. -/
 private lemma changeOfBaseProduct_leg_eq (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
-    TwoFibreProductOver.fst X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
+    CategoryTheory.TwoFibreProductOver.fst X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
           (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
           (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s'))) ⋙ X.p =
-      (TwoFibreProductOver.snd X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
+      (CategoryTheory.TwoFibreProductOver.snd X.p (Over.forget (Over.mk g)) (Over.forget (Over.mk (𝟙 s')))
             (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
             (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s'))) ⋙
           Over.iteratedSliceForward (Over.mk g)) ⋙ Over.map g := by
-  rw [Over.comp_iteratedSliceForward_comp_map, TwoFibreProductOver.fst_comp_eq,
-    TwoFibreProductOver.snd_comp_eq]
+  rw [CategoryTheory.Over.comp_iteratedSliceForward_comp_map, CategoryTheory.TwoFibreProductOver.fst_comp_eq,
+    CategoryTheory.TwoFibreProductOver.snd_comp_eq]
 
 /-- The lift of the 2-fibre product to the strict pullback is a 1-morphism over `s'`. -/
 private lemma productToChangeOfBaseOver_w (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
-    (StrictPullback.liftFib _ _ (changeOfBaseProduct_leg_eq g X) ⋙
-          StrictPullback.structureFunctor (Over.map g) X.p) ⋙ Over.map g =
-      TwoFibreProductOver.structureFunctor X.p (Over.forget (Over.mk g))
+    (CategoryTheory.StrictPullback.liftFib _ _ (changeOfBaseProduct_leg_eq g X) ⋙
+          CategoryTheory.StrictPullback.structureFunctor (Over.map g) X.p) ⋙ Over.map g =
+      CategoryTheory.TwoFibreProductOver.structureFunctor X.p (Over.forget (Over.mk g))
         (Over.forget (Over.mk (𝟙 s')))
         (X.p ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s')))
         (Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 s'))) := by
-  rw [StrictPullback.liftFib_comp_structureFunctor,
-    Over.comp_iteratedSliceForward_comp_map]
-  exact TwoFibreProductOver.snd_comp_eq
+  rw [CategoryTheory.StrictPullback.liftFib_comp_structureFunctor,
+    CategoryTheory.Over.comp_iteratedSliceForward_comp_map]
+  exact CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The mediating 1-morphism from the 2-fibre product to the strict pullback: the two projections
 of the 2-fibre product are a cone for the strict pullback. -/
 private abbrev productToChangeOfBaseOver (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
     changeOfBaseProduct g X ⥤ᵇ changeOfBaseOver g X :=
-  ⟨StrictPullback.liftFib _ _ (changeOfBaseProduct_leg_eq g X),
+  ⟨CategoryTheory.StrictPullback.liftFib _ _ (changeOfBaseProduct_leg_eq g X),
     productToChangeOfBaseOver_w g X⟩
 
 /-- The strict pullback is a retract of the 2-fibre product on the nose: an object of the strict
@@ -191,7 +193,7 @@ private lemma changeOfBaseOverToProduct_comp (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
     (changeOfBaseOverToProduct g X).comp (productToChangeOfBaseOver g X) =
       BasedFunctor.id _ :=
-  BasedCategory.BasedFunctor.ext' rfl
+  CategoryTheory.BasedCategory.BasedFunctor.ext' rfl
 
 /-- Two objects of this 2-fibre product with the same two components are equal: the comparison
 isomorphism is vertical and `CategoryTheory.Over.forget` is faithful, so it is determined by the
@@ -229,7 +231,7 @@ private lemma roundTrip_obj_y (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over
     (((productToChangeOfBaseOver g X).comp (changeOfBaseOverToProduct g X)).obj q).y =
       ((BasedFunctor.id (changeOfBaseProduct g X)).obj q).y :=
   Functor.congr_obj
-    (Over.iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g)) q.y
+    (CategoryTheory.Over.iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g)) q.y
 
 /-- The round trip through the strict pullback is the identity on objects. -/
 private lemma roundTrip_obj (g : s ⟶ s') (X : BasedCategory.{u, u + 1} (Over s'))
@@ -243,22 +245,22 @@ private lemma productToChangeOfBaseOver_comp (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
     (productToChangeOfBaseOver g X).comp (changeOfBaseOverToProduct g X) =
       BasedFunctor.id _ := by
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   refine CategoryTheory.Functor.ext (roundTrip_obj g X) (fun a b f => ?_)
-  refine TwoFibreProductOver.Hom.ext' ?_ ?_
-  · rw [TwoFibreProductOver.comp_a, TwoFibreProductOver.comp_a,
-      TwoFibreProductOver.eqToHom_a, TwoFibreProductOver.eqToHom_a]
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_
+  · rw [CategoryTheory.TwoFibreProductOver.comp_a, CategoryTheory.TwoFibreProductOver.comp_a,
+      CategoryTheory.TwoFibreProductOver.eqToHom_a, CategoryTheory.TwoFibreProductOver.eqToHom_a]
     exact ((Category.id_comp _).trans (Category.comp_id _)).symm
-  · rw [TwoFibreProductOver.comp_b, TwoFibreProductOver.comp_b,
-      TwoFibreProductOver.eqToHom_b, TwoFibreProductOver.eqToHom_b]
+  · rw [CategoryTheory.TwoFibreProductOver.comp_b, CategoryTheory.TwoFibreProductOver.comp_b,
+      CategoryTheory.TwoFibreProductOver.eqToHom_b, CategoryTheory.TwoFibreProductOver.eqToHom_b]
     exact Functor.congr_hom
-      (Over.iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g)) f.b
+      (CategoryTheory.Over.iteratedSliceForward_comp_iteratedSliceBackward (Over.mk g)) f.b
 
 /-- The strict pullback and the 2-fibre product are equivalent as categories over `s'`, and
 strictly so: both unit and counit are `eqToIso` of an equality of 1-morphisms. -/
 private def changeOfBaseOverProductEquivalence (g : s ⟶ s')
     (X : BasedCategory.{u, u + 1} (Over s')) :
-    BasedCategory.Equivalence (changeOfBaseOver g X) (changeOfBaseProduct g X) where
+    CategoryTheory.BasedCategory.Equivalence (changeOfBaseOver g X) (changeOfBaseProduct g X) where
   functor := changeOfBaseOverToProduct g X
   inverse := productToChangeOfBaseOver g X
   unitIso := eqToIso (changeOfBaseOverToProduct_comp g X)
@@ -273,7 +275,7 @@ private lemma isEquivalence_changeOfBaseOverToProduct (g : s ⟶ s')
 
 end Pullback
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- The category over `S` underlying the change of base of an algebraic stack over `S'`: the
@@ -283,7 +285,7 @@ of `S'`. -/
 def changeOfBaseCategory (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
     BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor
-    (StrictPullback.structureFunctor (Over.map g) 𝒳'.val.val.p)
+    (CategoryTheory.StrictPullback.structureFunctor (Over.map g) 𝒳'.val.val.p)
 
 /-- Construction A of the change of base is the strict pullback read over `S'`. -/
 private lemma changeBase_changeOfBaseCategory (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
@@ -296,7 +298,7 @@ private lemma changeBase_changeOfBaseCategory (𝒳' : AlgebraicStacks.{u, w} B 
 `changeOfBaseProduct`. -/
 private lemma changeOfBaseProduct_eq (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
     BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor 𝒳'.val.val.p
+        (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳'.val.val.p
           (schemeFibredCategory B S' hS' (Over.mk g)).val.p
           (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
           (toTerminalSliceOver 𝒳'.val.val).toFunctor
@@ -357,7 +359,7 @@ private def toTerminalSchemeStack (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
 of the strict pullback to `𝒳'` and its second leg the structure functor read in the localization
 of the site of `S'` at `S/S'`. -/
 private def changeOfBaseStackSquare (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
-    Bicategory.TwoCommSq (toTerminalSchemeStack B S' hS' 𝒳')
+    CategoryTheory.Bicategory.TwoCommSq (toTerminalSchemeStack B S' hS' 𝒳')
       (toTerminalSchemeStack B S' hS' (schemeStack B S' hS' (Over.mk g))) where
   pt := changeBaseAlgebraicStack B S S' hS hS' g (changeOfBase B S S' hS hS' g 𝒳')
   fst := Bicategory.InducedBicategory.mkHom
@@ -371,12 +373,12 @@ private def changeOfBaseStackSquare (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
 /-- The canonical square of the change of base is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_changeOfBaseStackSquare
     (𝒳' : AlgebraicStacks.{u, w} B S' hS') :
-    Bicategory.IsTwoFibreProduct (changeOfBaseStackSquare B S S' hS hS' g 𝒳') :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (changeOfBaseStackSquare B S S' hS hS' g 𝒳') :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         _ _)
-      (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} _ _
+      (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} _ _
         (changeOfBaseStackSquare B S S' hS hS' g 𝒳').underlying)
       (isEquivalence_changeOfBaseOverToProduct g 𝒳'.val.val))
 
@@ -399,7 +401,7 @@ structure ChangeOfBaseTwoFibreProductWitness (𝒳' : AlgebraicStacks.{u, w} B S
   k_underlying : k.hom.hom.toFunctor =
     Over.forget (Over.mk g) ⋙ Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS')))
   /-- the 2-commutative square over the cospan `(f, k)` -/
-  square : Bicategory.TwoCommSq f k
+  square : CategoryTheory.Bicategory.TwoCommSq f k
   /-- its apex is the image of the change of base under the correspondence of Stacks 04X5 -/
   pt_eq : square.pt = (algebraicStackConstructionObjEquiv B S S' hS hS' g
     (changeOfBase B S S' hS hS' g 𝒳')).1
@@ -408,9 +410,9 @@ structure ChangeOfBaseTwoFibreProductWitness (𝒳' : AlgebraicStacks.{u, w} B S
     (changeOfBase B S S' hS hS' g 𝒳')).2
   /-- its first leg is the projection of the strict pullback to `𝒳'` -/
   fst_underlying : HEq square.fst.hom.hom.toFunctor
-    (StrictPullback.pr (Over.map g) 𝒳'.val.val.p)
+    (CategoryTheory.StrictPullback.pr (Over.map g) 𝒳'.val.val.p)
   /-- the square is a 2-fibre product -/
-  isTwoFibreProduct : Bicategory.IsTwoFibreProduct square
+  isTwoFibreProduct : CategoryTheory.Bicategory.IsTwoFibreProduct square
 
 /-- Under the canonical 2-categorical correspondence of Stacks 04X5 between algebraic stacks over
 `S` and algebraic stacks over `S'` equipped with a 1-morphism to the stack represented by `S/S'`,
@@ -437,3 +439,4 @@ theorem changeOfBase_twoFibreProductWitness (𝒳' : AlgebraicStacks.{u, w} B S'
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

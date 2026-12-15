@@ -31,9 +31,10 @@ along `Q` gives the linearity of the derived homology functor
 (`derivedHomologyFunctorLinear`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -82,6 +83,7 @@ end Linear
 end TotalTensorComplex
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -95,6 +97,7 @@ theorem liftedModuleMonoidalLinear (R : Type u) [CommRing R] :
 end ModuleCat
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -147,3 +150,4 @@ theorem derivedCohomology_map_smul_apply (A : Type u) [CommRing A]
 end Deformation.Artin
 
 end
+end Stacks

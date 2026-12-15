@@ -45,20 +45,22 @@ the 03CF tag and records the slice-topos proof.
 * [Stacks Project, Tag 03CF](https://stacks.math.columbia.edu/tag/03CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
   (u : C ⥤ D) [HasFiniteLimits C] [HasFiniteLimits D] [PreservesFiniteLimits u]
-  [u.IsContinuous J K] (A : Type u₃) [Category.{v₃} A] (V : C)
+  [u.IsContinuous J K] (A : Type u₃) [CategoryTheory.Category.{v₃} A] (V : C)
   [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
-  [((Over.post (X := V) u).sheafPushforwardContinuous A (J.over V)
+  [((CategoryTheory.Over.post (X := V) u).sheafPushforwardContinuous A (J.over V)
     (K.over (u.obj V))).IsRightAdjoint]
 
 /-- **Restriction to a slice commutes with inverse image.** For a continuous left exact functor
@@ -71,17 +73,18 @@ Both sides are left adjoint to the two composites of direct images identified by
 `CategoryTheory.sheafPushforwardContinuousStarOverPostIso`. -/
 public def overPullbackCompSheafPullbackOverPostIso :
     J.overPullback A V ⋙
-        (Over.post (X := V) u).sheafPullback A (J.over V) (K.over (u.obj V)) ≅
+        (CategoryTheory.Over.post (X := V) u).sheafPullback A (J.over V) (K.over (u.obj V)) ≅
       u.sheafPullback A J K ⋙ K.overPullback A (u.obj V) :=
   haveI := Functor.isContinuous_overPost_of_flat J K u V
-  (((Over.forgetAdjStar V).sheafPushforwardAdjunction (J := J.over V) (K := J) A).comp
-      ((Over.post (X := V) u).sheafAdjunctionContinuous A (J.over V)
+  (((Adjunction.sheafPushforwardAdjunction (adj := (CategoryTheory.Over.forgetAdjStar V)) (J := J.over V) (K := J) A)).comp
+      ((CategoryTheory.Over.post (X := V) u).sheafAdjunctionContinuous A (J.over V)
         (K.over (u.obj V)))).leftAdjointUniq
     (((u.sheafAdjunctionContinuous A J K).comp
-      ((Over.forgetAdjStar (u.obj V)).sheafPushforwardAdjunction
-        (J := K.over (u.obj V)) (K := K) A)).ofNatIsoRight
+      ((Adjunction.sheafPushforwardAdjunction (adj := (CategoryTheory.Over.forgetAdjStar (u.obj V)))
+        (J := K.over (u.obj V)) (K := K) A))).ofNatIsoRight
       (sheafPushforwardContinuousStarOverPostIso J K u V A).symm)
 
 end CategoryTheory
 
 end
+end Stacks

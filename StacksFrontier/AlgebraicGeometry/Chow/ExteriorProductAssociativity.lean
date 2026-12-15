@@ -186,8 +186,8 @@ a common base. The left-hand product is formed along the structure morphism `pr_
 shape handled by `CategoryTheory.Limits.pullbackAssoc`. -/
 @[ega "I 3.3.5" "special case"]
 def tripleProductAssoc {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) :
-    (pullback (pullback.fst f g ≫ f) h : Scheme.{u}) ≅
-      (pullback f (pullback.fst g h ≫ g) : Scheme.{u}) :=
+    (Limits.pullback (pullback.fst f g ≫ f) h : Scheme.{u}) ≅
+      (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u}) :=
   pullback.congrHom (pullback.condition (f := f) (g := g)) rfl ≪≫ pullbackAssoc f g g h
 
 /-- The first projection of the associator: the `X`-component of `X ×_S (Y ×_S Z)` is the
@@ -232,7 +232,7 @@ theorem tripleProductAssoc_hom_comp_base {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g
 /-- Applying the associator to the inverse image of a point returns the point. -/
 @[simp]
 theorem tripleProductAssoc_hom_base_inv_base {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (h : Z ⟶ S) (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (h : Z ⟶ S) (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (tripleProductAssoc f g h).hom.base ((tripleProductAssoc f g h).inv.base w) = w := by
   change ((tripleProductAssoc f g h).inv ≫ (tripleProductAssoc f g h).hom).base w = w
   rw [Iso.inv_hom_id]
@@ -241,17 +241,17 @@ theorem tripleProductAssoc_hom_base_inv_base {S X Y Z : Scheme.{u}} (f : X ⟶ S
 /-- A projection of the left bracketing, applied to the transport along the inverse associator,
 is the corresponding projection of the right bracketing. -/
 private theorem base_tripleProductAssoc_inv {S X Y Z T : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (h : Z ⟶ S) (a : (pullback (pullback.fst f g ≫ f) h : Scheme.{u}) ⟶ T)
-    (b : (pullback f (pullback.fst g h ≫ g) : Scheme.{u}) ⟶ T)
+    (h : Z ⟶ S) (a : (Limits.pullback (pullback.fst f g ≫ f) h : Scheme.{u}) ⟶ T)
+    (b : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u}) ⟶ T)
     (hab : (tripleProductAssoc f g h).hom ≫ b = a)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     a.base ((tripleProductAssoc f g h).inv.base w) = b.base w := by
   rw [← hab, Scheme.Hom.comp_apply, tripleProductAssoc_hom_base_inv_base]
 
 /-- The `X`-coordinate of a point of `(X ×_S Y) ×_S Z` transported from `X ×_S (Y ×_S Z)` is the
 `X`-coordinate of the original point. -/
 theorem fst_fst_tripleProductAssoc_inv {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (h : Z ⟶ S) (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (h : Z ⟶ S) (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (pullback.fst f g).base ((pullback.fst (pullback.fst f g ≫ f) h).base
         ((tripleProductAssoc f g h).inv.base w)) =
       (pullback.fst f (pullback.fst g h ≫ g)).base w := by
@@ -260,7 +260,7 @@ theorem fst_fst_tripleProductAssoc_inv {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g :
 /-- The `Y`-coordinate of a point of `(X ×_S Y) ×_S Z` transported from `X ×_S (Y ×_S Z)` is the
 `Y`-coordinate of the original point. -/
 theorem snd_fst_tripleProductAssoc_inv {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (h : Z ⟶ S) (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (h : Z ⟶ S) (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (pullback.snd f g).base ((pullback.fst (pullback.fst f g ≫ f) h).base
         ((tripleProductAssoc f g h).inv.base w)) =
       (pullback.fst g h).base ((pullback.snd f (pullback.fst g h ≫ g)).base w) := by
@@ -269,7 +269,7 @@ theorem snd_fst_tripleProductAssoc_inv {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g :
 /-- The `Z`-coordinate of a point of `(X ×_S Y) ×_S Z` transported from `X ×_S (Y ×_S Z)` is the
 `Z`-coordinate of the original point. -/
 theorem snd_tripleProductAssoc_inv {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (pullback.snd (pullback.fst f g ≫ f) h).base ((tripleProductAssoc f g h).inv.base w) =
       (pullback.snd g h).base ((pullback.snd f (pullback.fst g h ≫ g)).base w) := by
   exact base_tripleProductAssoc_inv f g h _ _ (tripleProductAssoc_hom_snd_snd f g h) w
@@ -281,7 +281,7 @@ of `I`, `J` and `K`: the sum of the inverse images of the three ideal sheaves al
 projections, with the product bracketed to the left. -/
 def tripleProductIdealLeft {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
     (I : X.IdealSheafData) (J : Y.IdealSheafData) (K : Z.IdealSheafData) :
-    (pullback (pullback.fst f g ≫ f) h : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback (pullback.fst f g ≫ f) h : Scheme.{u}).IdealSheafData :=
   (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).comap
       (pullback.fst (pullback.fst f g ≫ f) h) ⊔
     K.comap (pullback.snd (pullback.fst f g ≫ f) h)
@@ -290,7 +290,7 @@ def tripleProductIdealLeft {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h
 of `I`, `J` and `K`, with the product bracketed to the right. -/
 def tripleProductIdealRight {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
     (I : X.IdealSheafData) (J : Y.IdealSheafData) (K : Z.IdealSheafData) :
-    (pullback f (pullback.fst g h ≫ g) : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u}).IdealSheafData :=
   I.comap (pullback.fst f (pullback.fst g h ≫ g)) ⊔
     (J.comap (pullback.fst g h) ⊔ K.comap (pullback.snd g h)).comap
       (pullback.snd f (pullback.fst g h ≫ g))
@@ -350,7 +350,7 @@ theorem closedSubschemeCycleCoeff_tripleProductIdeal_assoc (C : ChowSituation.{u
     {X Y Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (h : Z ⟶ C.S) [LocallyOfFiniteType h] (I : X.IdealSheafData)
     (J : Y.IdealSheafData) (K : Z.IdealSheafData) (d : ℤ)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     closedSubschemeCycleCoeff C
         (pullback.fst (pullback.fst f g ≫ f) h ≫ pullback.fst f g ≫ f)
         (tripleProductIdealLeft f g h I J K).subschemeι d
@@ -379,7 +379,7 @@ closures of three points. -/
 def tripleProductWeightLeft (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (h : Z ⟶ C.S)
     [LocallyOfFiniteType h] (j : ℤ) (x : X) (y : Y) (z : Z)
-    (u : (pullback (pullback.fst f g ≫ f) h : Scheme.{u})) : ℤ :=
+    (u : (Limits.pullback (pullback.fst f g ≫ f) h : Scheme.{u})) : ℤ :=
   closedSubschemeCycleCoeff C (pullback.fst (pullback.fst f g ≫ f) h ≫ pullback.fst f g ≫ f)
     (tripleProductIdealLeft f g h
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
@@ -392,7 +392,7 @@ closures of three points. -/
 def tripleProductWeightRight (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (h : Z ⟶ C.S)
     [LocallyOfFiniteType h] (j : ℤ) (x : X) (y : Y) (z : Z)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) : ℤ :=
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) : ℤ :=
   closedSubschemeCycleCoeff C (pullback.fst f (pullback.fst g h ≫ g) ≫ f)
     (tripleProductIdealRight f g h
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
@@ -405,7 +405,7 @@ product is bracketed, the two sides being compared along the canonical associato
 theorem tripleProductWeight_assoc (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (h : Z ⟶ C.S)
     [LocallyOfFiniteType h] (j : ℤ) (x : X) (y : Y) (z : Z)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     tripleProductWeightLeft C f g h j x y z ((tripleProductAssoc f g h).inv.base w) =
       tripleProductWeightRight C f g h j x y z w :=
   closedSubschemeCycleCoeff_tripleProductIdeal_assoc C f g h _ _ _ j w
@@ -421,7 +421,7 @@ theorem exteriorProduct_exteriorProduct_apply_tripleProductAssoc_inv (C : ChowSi
     {X Y Z : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (h : Z ⟶ C.S) [LocallyOfFiniteType h] (n m l : ℤ)
     (α : CycleGroup C f n) (β : CycleGroup C g m) (γ : CycleGroup C h l)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (exteriorProduct C (pullback.fst f g ≫ f) h (n + m) l
         (exteriorProduct C f g n m α β) γ).val ((tripleProductAssoc f g h).inv.base w) =
       α.val ((pullback.fst f (pullback.fst g h ≫ g)).base w) *
@@ -448,7 +448,7 @@ three cycle coefficients with the multiplicity of `closure {y} ×_S closure {z}`
 theorem exteriorProduct_exteriorProduct_apply (C : ChowSituation.{u}) {X Y Z : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (h : Z ⟶ C.S)
     [LocallyOfFiniteType h] (n m l : ℤ) (α : CycleGroup C f n) (β : CycleGroup C g m)
-    (γ : CycleGroup C h l) (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (γ : CycleGroup C h l) (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (exteriorProduct C f (pullback.fst g h ≫ g) n (m + l) α
         (exteriorProduct C g h m l β γ)).val w =
       α.val ((pullback.fst f (pullback.fst g h ≫ g)).base w) *
@@ -497,8 +497,8 @@ theorem flatPullback_cycleAssociatedToClosedSubscheme_of_le (C : ChowSituation.{
       cycleAssociatedToClosedSubscheme C sX' (pullback.fst q i) (k + (r : ℤ)) := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let _ : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian sX'
-  let _ : ((Scheme.Modules.pullback q).obj
-      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback q).obj
+      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) :=
     AlgebraicGeometry.isCoherent_pullback q _
   rw [cycleAssociatedToClosedSubscheme_eq_cycleAssociatedToCoherentSheaf C sX i k hZ,
     flatPullback_cycleAssociatedToCoherentSheaf C sX' sX q hbase r hq
@@ -668,7 +668,7 @@ theorem closedSubschemeCycleCoeff_product_right (C : ChowSituation.{u}) {X Y : S
     (I : X.IdealSheafData) (K : Y.IdealSheafData) [Flat (K.subschemeι ≫ g)] (r : ℕ)
     (hK : AlgebraicGeometry.RelativeDimension (K.subschemeι ≫ g) r)
     (d : ℤ) (hI : schemeDeltaDimension C (I.subschemeι ≫ f) ≤ (d : EInt))
-    (z : (pullback f g : Scheme.{u})) (hz : (pullback.snd f g).base z ∈ K.support) :
+    (z : (Limits.pullback f g : Scheme.{u})) (hz : (pullback.snd f g).base z ∈ K.support) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
         (I.comap (pullback.fst f g) ⊔ K.comap (pullback.snd f g)).subschemeι
         (d + (r : ℤ)) z =
@@ -783,7 +783,7 @@ factors, the two products being compared along the symmetry isomorphism of the f
 private theorem closedSubschemeCycleCoeff_product_symm (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (I : X.IdealSheafData) (J : Y.IdealSheafData) (d : ℤ)
-    (z : (pullback f g : Scheme.{u})) :
+    (z : (Limits.pullback f g : Scheme.{u})) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
         (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).subschemeι d z =
       closedSubschemeCycleCoeff C (pullback.fst g f ≫ g)
@@ -810,7 +810,7 @@ theorem closedSubschemeCycleCoeff_product_left (C : ChowSituation.{u}) {X Y : Sc
     (I : X.IdealSheafData) (J : Y.IdealSheafData) [Flat (I.subschemeι ≫ f)] (r : ℕ)
     (hI : AlgebraicGeometry.RelativeDimension (I.subschemeι ≫ f) r) (d : ℤ)
     (hJ : schemeDeltaDimension C (J.subschemeι ≫ g) ≤ (d : EInt))
-    (z : (pullback f g : Scheme.{u})) (hz : (pullback.fst f g).base z ∈ I.support) :
+    (z : (Limits.pullback f g : Scheme.{u})) (hz : (pullback.fst f g).base z ∈ I.support) :
     closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
         (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).subschemeι
         ((r : ℤ) + d) z =
@@ -821,11 +821,11 @@ theorem closedSubschemeCycleCoeff_product_left (C : ChowSituation.{u}) {X Y : Sc
               (pullback.snd f g)).subschemeι ((r : ℤ) + d) z := by
   have hfst : (pullback.fst g f).base ((pullbackSymmetry f g).hom.base z) =
       (pullback.snd f g).base z :=
-    congrArg (fun a : (pullback f g : Scheme.{u}) ⟶ Y ↦ a.base z)
+    congrArg (fun a : (Limits.pullback f g : Scheme.{u}) ⟶ Y ↦ a.base z)
       (pullbackSymmetry_hom_comp_fst f g)
   have hsnd : (pullback.snd g f).base ((pullbackSymmetry f g).hom.base z) =
       (pullback.fst f g).base z :=
-    congrArg (fun a : (pullback f g : Scheme.{u}) ⟶ X ↦ a.base z)
+    congrArg (fun a : (Limits.pullback f g : Scheme.{u}) ⟶ X ↦ a.base z)
       (pullbackSymmetry_hom_comp_snd f g)
   have H := closedSubschemeCycleCoeff_product_right C g f J I r hI d hJ
     ((pullbackSymmetry f g).hom.base z) (by simpa only [hsnd] using hz)
@@ -853,19 +853,19 @@ whose residue field is the field itself, so the fibre is the scheme, and the dim
 irreducible scheme at any point is the transcendence degree of its function field. -/
 @[ega "IV 5.2.1" "special case", ega "IV 5.6.5" "special case"]
 public theorem relativeDimension_of_isIntegral_over_field (k : Type u) [Field k]
-    {X : Scheme.{u}} [IsIntegral X] (p : X ⟶ (fieldChowSituation k).S)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (p : X ⟶ (fieldChowSituation k).S)
     [LocallyOfFiniteType p] :
     AlgebraicGeometry.RelativeDimension p
       (relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X)).toNat := by
   set x := genericPoint X with hxdef
   let _ : ∀ s : (fieldChowSituation k).S,
       IsIso ((fieldChowSituation k).S.fromSpecResidueField s) :=
-    isIso_fromSpecResidueField_of_field k
+    AlgebraicGeometry.isIso_fromSpecResidueField_of_field k
   have hdim : topologicalKrullDim (p.fiber (p.base x)) =
       ((relativeDimension (fieldChowSituation k).dimensionFunction p x).toNat :
         WithBot ℕ∞) := by
     let _ : IsIso (p.fiberι (p.base x)) := inferInstanceAs (IsIso (pullback.fst _ _))
-    let _ : IsIntegral (p.fiber (p.base x)) := IsIntegral.of_isIso (inv (p.fiberι (p.base x)))
+    let _ : AlgebraicGeometry.IsIntegral (p.fiber (p.base x)) := IsIntegral.of_isIso (inv (p.fiberι (p.base x)))
     have hx : p.asFiber x ∈ genericPoints (p.fiber (p.base x)) := by
       have hx' : x ∈ genericPoints X := by
         simp [hxdef, genericPoints, irreducibleComponents_eq_singleton]
@@ -906,7 +906,7 @@ public theorem relativeDimension_of_isIntegral_over_field (k : Type u) [Field k]
   have heq : s = p.base x := Subsingleton.elim _ _
   subst heq
   let _ : IsIso (p.fiberι (p.base x)) := inferInstanceAs (IsIso (pullback.fst _ _))
-  let _ : IsIntegral (p.fiber (p.base x)) := IsIntegral.of_isIso (inv (p.fiberι (p.base x)))
+  let _ : AlgebraicGeometry.IsIntegral (p.fiber (p.base x)) := IsIntegral.of_isIso (inv (p.fiberι (p.base x)))
   exact ⟨TopologicalSpace.Equidimensional.of_preirreducibleSpace _, hdim⟩
 
 /-- Over the spectrum of a field the reduced closure of a point of relative dimension `d` is
@@ -919,7 +919,7 @@ public theorem pointClosure_relativeDimension (k : Type u) [Field k] {X : Scheme
         ((Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set X))).subschemeι ≫ p) d.toNat := by
   refine ⟨Int.toNat_of_nonneg (hx ▸ relativeDimension_fieldChowSituation_nonneg k p x), ?_⟩
-  have _ : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have _ : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme := isIntegral_integralComponentAt x
   have H := relativeDimension_of_isIntegral_over_field k
     ((Scheme.IdealSheafData.vanishingIdeal
@@ -952,7 +952,7 @@ private theorem relativeDimension_of_cycle_ne_zero (C : ChowSituation.{u}) {X : 
 two reduced point closures. -/
 private theorem exteriorProductWeight_eq_closedSubschemeCycleCoeff (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (j : ℤ) (x : X) (y : Y) (z : (pullback f g : Scheme.{u})) :
+    [LocallyOfFiniteType g] (j : ℤ) (x : X) (y : Y) (z : (Limits.pullback f g : Scheme.{u})) :
     exteriorProductWeight C f g j x y z =
       closedSubschemeCycleCoeff C (pullback.fst f g ≫ f)
         ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).comap
@@ -991,7 +991,7 @@ theorem exteriorProduct_assoc (k : Type u) [Field k] {X Y Z : Scheme.{u}}
     (α : CycleGroup (fieldChowSituation k) f n)
     (β : CycleGroup (fieldChowSituation k) g m)
     (γ : CycleGroup (fieldChowSituation k) h l)
-    (w : (pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
+    (w : (Limits.pullback f (pullback.fst g h ≫ g) : Scheme.{u})) :
     (exteriorProduct (fieldChowSituation k) (pullback.fst f g ≫ f) h (n + m) l
           (exteriorProduct (fieldChowSituation k) f g n m α β) γ).val
         ((tripleProductAssoc f g h).inv.base w) =
@@ -1061,7 +1061,7 @@ instances of Stacks 02S1 in the bundled form above: the projection of the produc
 closure with the second factor is one of the flat morphisms over the base that it quantifies
 over. -/
 theorem flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_of_descends
-    (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] (hfp : FlatPullbackDescends C)
+    (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hfp : FlatPullbackDescends C)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (j : ℤ) :
     FlatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres C f g j :=

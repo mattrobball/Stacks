@@ -39,13 +39,15 @@ subscheme of its base over which it has `Q`.
 * [Stacks Project, Tag 0E70](https://stacks.math.columbia.edu/tag/0E70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -212,3 +214,4 @@ theorem IsOpenCurvesLocus.of_le {P Q : ObjectProperty (AlgebraicGeometry.CurveFa
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

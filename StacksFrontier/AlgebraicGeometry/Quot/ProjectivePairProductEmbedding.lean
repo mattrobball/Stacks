@@ -36,20 +36,22 @@ as points of the Hilbert scheme of `ℙᴺ_U`, with a twist that Riemann–Roch 
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectivePairProductEmbedding
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Ample Stacks.AmpleProjectiveImmersion Stacks.AmpleExternalTensor
 
 /-- The pullback of `𝒪(1)` along a closed immersion into `ℙⁿ_U` over an affine `U` is ample. -/
-private theorem isAmple_pullback_twistingSheaf {U Z : Scheme.{u}} [IsAffine U] {n : ℕ}
-    (j : Z ⟶ projectiveSpaceOver n U) [IsClosedImmersion j] :
-    IsAmple Z ((Scheme.Modules.pullback j).obj (projectiveSpaceTwistingSheaf n U)) :=
+private theorem isAmple_pullback_twistingSheaf {U Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] {n : ℕ}
+    (j : Z ⟶ projectiveSpaceOver n U) [AlgebraicGeometry.IsClosedImmersion j] :
+    IsAmple Z ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (projectiveSpaceTwistingSheaf n U)) :=
   (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple _ _).mp
     (Scheme.Modules.isAmple_pullback_of_isClosedImmersion j _
       ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple _ _).mpr
@@ -57,40 +59,41 @@ private theorem isAmple_pullback_twistingSheaf {U Z : Scheme.{u}} [IsAffine U] {
 
 /-- **A closed immersion of `Z₁ ×_U Z₂` into `ℙᴺ_U` pulling `𝒪(1)` back to a power of an external
 tensor product of invertible modules.** -/
-theorem exists_isClosedImmersion_twist {U Z₁ Z₂ : Scheme.{u}} [IsAffine U] (q₁ : Z₁ ⟶ U)
+theorem exists_isClosedImmersion_twist {U Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] (q₁ : Z₁ ⟶ U)
     (q₂ : Z₂ ⟶ U) (hq₁ : IsProjectiveMorphism q₁) (hq₂ : IsProjectiveMorphism q₂) :
     ∃ (A : Z₁.Modules) (B : Z₂.Modules) (_ : IsInvertibleModule Z₁ A)
-      (_ : IsInvertibleModule Z₂ B) (e : ℕ) (N : ℕ) (i : pullback q₁ q₂ ⟶ projectiveSpaceOver N U),
-      IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver N U ↘ U) = pullback.snd q₁ q₂ ≫ q₂ ∧
-      Nonempty (tensorPowModule (pullback q₁ q₂) (externalTensor q₁ q₂ A B) (e : ℤ) ≅
-        (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf N U)) := by
+      (_ : IsInvertibleModule Z₂ B) (e : ℕ) (N : ℕ) (i : Limits.pullback q₁ q₂ ⟶ projectiveSpaceOver N U),
+      AlgebraicGeometry.IsClosedImmersion i ∧ i ≫ (projectiveSpaceOver N U ↘ U) = pullback.snd q₁ q₂ ≫ q₂ ∧
+      Nonempty (tensorPowModule (Limits.pullback q₁ q₂) (externalTensor q₁ q₂ A B) (e : ℤ) ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf N U)) := by
   obtain ⟨a, j₁, hj₁, hj₁f⟩ := hq₁
   obtain ⟨b, j₂, hj₂, hj₂f⟩ := hq₂
   have := hj₁
   have := hj₂
-  have hproper₁ : IsProper q₁ := isProper_of_isProjectiveMorphism q₁ ⟨a, j₁, hj₁, hj₁f⟩
-  have hproper₂ : IsProper q₂ := isProper_of_isProjectiveMorphism q₂ ⟨b, j₂, hj₂, hj₂f⟩
-  let A := (Scheme.Modules.pullback j₁).obj (projectiveSpaceTwistingSheaf a U)
-  let B := (Scheme.Modules.pullback j₂).obj (projectiveSpaceTwistingSheaf b U)
+  have hproper₁ : AlgebraicGeometry.IsProper q₁ := isProper_of_isProjectiveMorphism q₁ ⟨a, j₁, hj₁, hj₁f⟩
+  have hproper₂ : AlgebraicGeometry.IsProper q₂ := isProper_of_isProjectiveMorphism q₂ ⟨b, j₂, hj₂, hj₂f⟩
+  let A := (AlgebraicGeometry.Scheme.Modules.pullback j₁).obj (projectiveSpaceTwistingSheaf a U)
+  let B := (AlgebraicGeometry.Scheme.Modules.pullback j₂).obj (projectiveSpaceTwistingSheaf b U)
   have : IsInvertibleModule Z₁ A := inferInstance
   have : IsInvertibleModule Z₂ B := inferInstance
   have hA := isAmple_pullback_twistingSheaf j₁
   have hB := isAmple_pullback_twistingSheaf j₂
-  have hM : IsAmple (pullback q₁ q₂) (externalTensor q₁ q₂ A B) :=
+  have hM : IsAmple (Limits.pullback q₁ q₂) (externalTensor q₁ q₂ A B) :=
     isAmple_externalTensor q₁ q₂ A B hA hB
   obtain ⟨d₀, -, hall⟩ := Stacks.StalkwiseGeneration.exists_immersion_projectiveSpaceOver_of_isAmple
     (pullback.snd q₁ q₂ ≫ q₂) (externalTensor q₁ q₂ A B) hM
   obtain ⟨N, i, himm, hover, ⟨eL⟩⟩ := hall d₀ le_rfl
   have hover' : i ≫ (projectiveSpaceOver N U ↘ U) = pullback.snd q₁ q₂ ≫ q₂ := hover
-  have : IsImmersion i := himm
-  have : IsProper (i ≫ (projectiveSpaceOver N U ↘ U)) := by
+  have : AlgebraicGeometry.IsImmersion i := himm
+  have : AlgebraicGeometry.IsProper (i ≫ (projectiveSpaceOver N U ↘ U)) := by
     rw [hover']
     infer_instance
-  have : IsSeparated (projectiveSpaceOver N U ↘ U) := inferInstance
-  have : IsProper i := IsProper.of_comp i (projectiveSpaceOver N U ↘ U)
+  have : AlgebraicGeometry.IsSeparated (projectiveSpaceOver N U ↘ U) := inferInstance
+  have : AlgebraicGeometry.IsProper i := AlgebraicGeometry.IsProper.of_comp i (projectiveSpaceOver N U ↘ U)
   exact ⟨A, B, inferInstance, inferInstance, d₀, N, i,
     isClosedImmersion_of_isImmersion_of_isProper i, hover', ⟨eL⟩⟩
 
 end AlgebraicGeometry.ProjectivePairProductEmbedding
 
 end
+end Stacks

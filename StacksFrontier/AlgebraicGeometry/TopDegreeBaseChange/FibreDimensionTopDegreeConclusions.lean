@@ -92,11 +92,11 @@ theorem exists_isAffineOpen_topDegreeBaseChangeConclusions_of_topologicalKrullDi
       (hcY : CompactSpace V.toScheme) (hqY : QuasiSeparatedSpace V.toScheme)
       (hvan : ∀ (i : ℤ), (d : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)),
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)),
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (i : ℤ), (d : ℤ) < i → ∀ (F' : X'.Modules), F'.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F')) ∧
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F')) ∧
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (F' : SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)), F'.IsQuasicoherent →
@@ -147,17 +147,17 @@ theorem stalkVanishing_and_topDegreeBaseChange_of_topologicalKrullDim_fiber_le
     letI : ∀ (C : Type (u + 1)) [Category.{u} C] [Abelian C], HasDerivedCategory.{u + 1} C :=
       fun C _ _ => HasDerivedCategory.standard C
     (∀ (F : X.Modules), F.IsQuasicoherent → ∀ (i : ℤ), (d : ℤ) < i →
-      IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).presheaf.stalk y)) ∧
+      IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F).presheaf.stalk y)) ∧
     ∃ (V : Y.Opens) (_ : y ∈ V) (_ : IsAffineOpen V)
       (hcX : CompactSpace (f ⁻¹ᵁ V).toScheme) (hqX : QuasiSeparatedSpace (f ⁻¹ᵁ V).toScheme)
       (hcY : CompactSpace V.toScheme) (hqY : QuasiSeparatedSpace V.toScheme)
       (hvan : ∀ (i : ℤ), (d : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)),
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)),
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (i : ℤ), (d : ℤ) < i → ∀ (F' : X'.Modules), F'.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F')) ∧
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F')) ∧
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (F' : SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)), F'.IsQuasicoherent →

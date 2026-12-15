@@ -95,7 +95,7 @@ fields and the spectrum of the residue field map of `g` is a pullback square. -/
 theorem isPullback_restrictedFiberMap_baseChange {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (t : S') :
     IsPullback
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
       ((pullback.snd f g).fiberToSpecResidueField t) (f.fiberToSpecResidueField (g t))
       (residueFieldBaseChangeSituation g t).g :=
   isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g) t
@@ -104,7 +104,7 @@ theorem isPullback_restrictedFiberMap_baseChange {X S S' : Scheme.{u}} (f : X �
 base change with the residue field base change of the fibre over the image point. -/
 def fibreBaseChangeIso {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (t : S') :
     (pullback.snd f g).fiber t ≅
-      pullback (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g :=
+      Limits.pullback (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g :=
   (isPullback_restrictedFiberMap_baseChange f g t).isoPullback
 
 /-- Read through `Stacks.Chow.fibreBaseChangeIso`, the projection to the fibre over the image
@@ -113,7 +113,7 @@ point is the canonical morphism of fibres. -/
 theorem fibreBaseChangeIso_hom_fst {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (t : S') :
     (fibreBaseChangeIso f g t).hom ≫
         pullback.fst (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g =
-      restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t :=
+      AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t :=
   (isPullback_restrictedFiberMap_baseChange f g t).isoPullback_hom_fst
 
 /-- `Stacks.Chow.fibreBaseChangeIso` is an isomorphism over the spectrum of the residue field at
@@ -131,7 +131,7 @@ theorem fst_fibreBaseChangeIso_hom {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' �
     (x : (pullback.snd f g).fiber t) :
     pullback.fst (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g
         ((fibreBaseChangeIso f g t).hom x) =
-      restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x := by
+      AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x := by
   have h := congrArg (fun m : (pullback.snd f g).fiber t ⟶ f.fiber (g t) => m x)
     (fibreBaseChangeIso_hom_fst f g t)
   simpa only [Scheme.Hom.comp_apply] using h
@@ -159,7 +159,7 @@ theorem baseChangeFiberCycle_apply {X S S' : Scheme.{u}} (f : X ⟶ S) [LocallyO
     (x : (pullback.snd f g).fiber t) :
     (baseChangeFiberCycle f g t r z : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (z : AlgebraicCycle (f.fiber (g t)) ℤ)
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
         flatPullbackWeight (fieldChowSituation (S'.residueField t))
           (pullback.snd (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
           (pullback.fst (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
@@ -183,7 +183,7 @@ theorem baseChangeFamily_eq_baseChangeFiberCycle {X S S' : Scheme.{u}} (f : X �
       ((pullback.snd f g).fiberToSpecResidueField t)
       (pullback.snd (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
       (𝟙 (f.fiber (g t))) (fibreBaseChangeIso f g t).hom (fibreBaseChangeIso_hom_snd f g t)
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
       (pullback.fst (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
       (by rw [Category.comp_id, fibreBaseChangeIso_hom_fst]) (r : ℤ) x]
   rfl
@@ -197,7 +197,7 @@ theorem baseChangeFamily_apply_flatPullbackWeight {X S S' : Scheme.{u}} (f : X �
     (x : (pullback.snd f g).fiber t) :
     (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
         flatPullbackWeight (fieldChowSituation (S'.residueField t))
           (pullback.snd (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
           (pullback.fst (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)

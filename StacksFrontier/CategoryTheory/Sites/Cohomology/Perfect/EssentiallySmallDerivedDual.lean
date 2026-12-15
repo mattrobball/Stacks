@@ -45,6 +45,7 @@ surjective.
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.essSurj_denseRestrictModules
 attribute [local instance] AlgebraicGeometry.RingedSite.faithful_denseRestrictModules
 attribute [local instance] AlgebraicGeometry.RingedSite.full_denseRestrictModules
@@ -53,11 +54,12 @@ attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -110,3 +112,4 @@ def smallModelDerivedEquivalence_essentiallySmallDerivedDual
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

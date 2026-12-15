@@ -147,7 +147,7 @@ variable {Z X N N' : Scheme.{u}} (i : Z ⟶ X) (q : N ⟶ Z) {q' : N' ⟶ Z}
 `Stacks.Chow.BivariantClass` uses: it is `j` on the first factor and the identity on the second.
 -/
 def subbundleTestBaseChange (j : N' ⟶ N) (hj : j ≫ q = q') {T : Scheme.{u}} (g : T ⟶ X) :
-    pullback (q' ≫ i) g ⟶ pullback (q ≫ i) g :=
+    Limits.pullback (q' ≫ i) g ⟶ Limits.pullback (q ≫ i) g :=
   pullback.lift (pullback.fst (q' ≫ i) g ≫ j) (pullback.snd (q' ≫ i) g) <| by
     rw [Category.assoc, ← Category.assoc j q i, hj]
     exact pullback.condition

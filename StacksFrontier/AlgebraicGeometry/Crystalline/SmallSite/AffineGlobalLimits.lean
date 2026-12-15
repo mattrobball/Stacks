@@ -49,6 +49,7 @@ which needs a weakly terminal object, does not apply to `𝒞` directly.
 * [Stacks Project, Tag 07JM](https://stacks.math.columbia.edu/tag/07JM)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,8 +59,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -87,7 +88,7 @@ theorem hasNonemptyFiniteLimits_wholeSpaceThickening :
     HasNonemptyFiniteLimits (SmallSite.WholeSpaceThickening S) := by
   refine ⟨fun J _ _ _ => ?_⟩
   have h1 : HasColimitsOfShape Jᵒᵖ (affineIsCrystalline hp).FullSubcategory :=
-    HasNonemptyFiniteColimits.out Jᵒᵖ
+    CategoryTheory.Limits.HasNonemptyFiniteColimits.out Jᵒᵖ
   have h2 : HasLimitsOfShape J (affineIsCrystalline hp).FullSubcategoryᵒᵖ :=
     hasLimitsOfShape_op_of_hasColimitsOfShape
   exact Adjunction.hasLimitsOfShape_of_equivalence
@@ -112,3 +113,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

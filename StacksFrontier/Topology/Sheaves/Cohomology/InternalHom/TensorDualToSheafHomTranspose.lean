@@ -70,12 +70,12 @@ theorem derivedSheafHomTensorEquiv_derivedTensorDualToSheafHom
     derivedSheafHomTensorEquiv Rc _ L M (derivedTensorDualToSheafHom Rc L M) =
       derivedAssociatorHom Rc M (derivedDual Rc L) L ≫
         ((derivedTensor Rc).obj M).map
-          (derivedSheafHomCounit Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
+          (derivedSheafHomCounit Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
           derivedRightUnitorHom Rc M := by
   rw [← derivedSheafHomCounit_whiskerRight_eq']
   exact derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_compositionLaw Rc L M
-    (derivedSheafHomCounit Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc)))
-    (compositionApplicationLaw Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
+    (derivedSheafHomCounit Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))
+    (compositionApplicationLaw Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M)
 
 end Monoidal
 
@@ -121,7 +121,7 @@ theorem derivedSheafHomTensorEquiv_toEquiv_derivedTensorDualToSheafHom
       derivedAssociatorHom Rc M (derivedDual Rc L) L ≫
         (Functor.uncurry.obj (derivedTensor Rc)).map (𝟙 M ×ₘ
           (derivedSheafHomTensorEquiv Rc _ L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc))).toEquiv (𝟙 _)) ≫
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).toEquiv (𝟙 _)) ≫
           derivedRightUnitorHom Rc M := by
   rw [derivedSheafHomTensorEquiv_toEquiv_id]
   refine (derivedSheafHomTensorEquiv_derivedTensorDualToSheafHom Rc L M).trans ?_
@@ -133,7 +133,7 @@ theorem derivedSheafHomTensorEquiv_toEquiv_derivedTensorDualToSheafHom
 /-- The inverse of the right unit constraint of Stacks 0FPT, at the bifunctor spelling of its
 target. -/
 def derivedRightUnitorInv (K : DerivedCategory (StructureSheafModules Rc)) :
-    K ⟶ ((derivedTensor Rc).obj K).obj (RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
+    K ⟶ ((derivedTensor Rc).obj K).obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) :=
   letI := derivedMonoidalStructure Rc
   (ρ_ K).inv
 
@@ -164,7 +164,7 @@ theorem derivedSheafHomTensorEquiv_toEquiv_comp_derivedTensorDualToSheafHom
       (Functor.uncurry.obj (derivedTensor Rc)).map (c ×ₘ 𝟙 L) ≫
         derivedAssociatorHom Rc M (derivedDual Rc L) L ≫
           (Functor.uncurry.obj (derivedTensor Rc)).map (𝟙 M ×ₘ
-            derivedSheafHomCounit Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
+            derivedSheafHomCounit Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
             derivedRightUnitorHom Rc M := by
   rw [derivedSheafHomTensorEquiv_toEquiv_naturality_source,
     derivedSheafHomTensorEquiv_toEquiv_derivedTensorDualToSheafHom,

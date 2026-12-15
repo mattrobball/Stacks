@@ -83,7 +83,7 @@ attribute [local instance] Stacks.Divisors.isIso_strictlyPerfectHomComparison_st
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite RingedSpaceModuleAdjunction
+open Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -103,7 +103,7 @@ Inverse rotation puts `T.obj₃⟦-1⟧ ⟶ T.obj₁ ⟶ T.obj₂` into a distin
 morphism into `T.obj₁` killed by `T.mor₁` factors through `T.obj₃⟦-1⟧` by
 `CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂`; the hypothesis makes that factor
 zero. -/
-theorem eq_of_comp_mor₁_eq (T : Triangle C) (hT : T ∈ distTriang C) {W : C}
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.eq_of_comp_mor₁_eq (T : Triangle C) (hT : T ∈ distTriang C) {W : C}
     (hW : Subsingleton (W ⟶ T.obj₃⟦(-1 : ℤ)⟧)) {a b : W ⟶ T.obj₁}
     (h : a ≫ T.mor₁ = b ≫ T.mor₁) : a = b := by
   have hf : (a - b) ≫ T.invRotate.mor₂ = 0 :=
@@ -115,7 +115,7 @@ theorem eq_of_comp_mor₁_eq (T : Triangle C) (hT : T ∈ distTriang C) {W : C}
 omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
   [Pretriangulated C] in
 /-- The negative of an isomorphism is an isomorphism. -/
-theorem isIso_neg {A B : C} (f : A ⟶ B) [IsIso f] : IsIso (-f) :=
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.isIso_neg {A B : C} (f : A ⟶ B) [IsIso f] : IsIso (-f) :=
   ⟨⟨-(inv f), (Preadditive.neg_comp_neg f (inv f)).trans (IsIso.hom_inv_id (f := f)),
     (Preadditive.neg_comp_neg (inv f) f).trans (IsIso.inv_hom_id (f := f))⟩⟩
 
@@ -392,7 +392,7 @@ def pushforwardNormalShiftIsoIdealDualNeg :
           ((Scheme.Modules.pullback D.subschemeι).obj (divisorSheaf D))) ≅
       (idealDualTriangle D).obj₁ :=
   pushforwardNormalShiftIsoIdealDual D ≪≫
-    @asIso _ _ _ _ _ (Pretriangulated.isIso_neg (𝟙 ((idealDualTriangle D).obj₁)))
+    @asIso _ _ _ _ _ (CategoryTheory.Pretriangulated.isIso_neg (𝟙 ((idealDualTriangle D).obj₁)))
 
 /-- Minus the identity of the first term of the triangle of [Stacks, Tag 08I0], followed by the
 trace of that triangle, is minus that trace.
@@ -535,7 +535,7 @@ theorem isIso_normalShiftToDerivedSheafHomExactSupport :
       ((whisker_eq _ (pushforwardDerivedSheafHomIdealDualIso_trace D)).trans hadj)
   have heq : pushforwardNormalShiftToIdealDual D =
       (pushforwardNormalShiftIsoIdealDualNeg D).hom :=
-    Pretriangulated.eq_of_comp_mor₁_eq (idealDualTriangle D)
+    CategoryTheory.Pretriangulated.eq_of_comp_mor₁_eq (idealDualTriangle D)
       (idealDualTriangle_distinguished D) (subsingleton_hom_idealDualTriangle_obj₃_shift D)
       ((cancel_mono (structureDualIso D).hom).mp
         ((Category.assoc _ _ _).trans

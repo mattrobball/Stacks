@@ -27,19 +27,22 @@ presentation agree.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a locally Noetherian target, a morphism of schemes is unramified if and only if it is
 G-unramified. -/
 @[stacks 04EV]
-theorem unramified_iff_gUnramified {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S] :
+theorem unramified_iff_gUnramified {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsLocallyNoetherian S] :
     Unramified f ↔ GUnramified f := by
   rw [unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials,
     gUnramified_iff_locallyOfFinitePresentation_and_isZero_relativeDifferentials]
   constructor <;> rintro ⟨h, hz⟩ <;> exact ⟨inferInstance, hz⟩
 
 end AlgebraicGeometry
+end Stacks

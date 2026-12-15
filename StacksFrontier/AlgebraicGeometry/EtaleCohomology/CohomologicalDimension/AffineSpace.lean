@@ -53,13 +53,15 @@ stalks of higher direct images are computed by Stacks 03Q9
 * [Stacks Project, Tag 0F0V](https://stacks.math.columbia.edu/tag/0F0V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology
 
@@ -73,27 +75,27 @@ variable (K : Type u) [Field K] (A : Type u) [CommRing A] [Algebra K A] [Algebra
 
 /-- The structure morphism `Spec A ⟶ Spec K` of a finite type `K`-algebra is of finite type. -/
 private theorem locallyOfFiniteType_spec_map_algebraMap :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap K A))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance
 
 /-- **The transcendence degree of a point of an affine scheme of finite type over a field is the
 dimension of its closure** (Stacks 0A21), that is, of the quotient by its prime. -/
 @[ega "IV 5.6.5" "special case"]
-public theorem toENat_trdeg_residueField_spec_eq_ringKrullDim (z : Spec (.of A)) :
-    letI : Algebra K ((Spec (.of A)).residueField z) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (Spec.map (CommRingCat.ofHom (algebraMap K A))).appTop ≫
-        (Spec (.of A)).Γevaluation z).hom.toAlgebra
-    (Cardinal.toENat (Algebra.trdeg K ((Spec (.of A)).residueField z)) : WithBot ℕ∞) =
+public theorem toENat_trdeg_residueField_spec_eq_ringKrullDim (z : AlgebraicGeometry.Spec (.of A)) :
+    letI : Algebra K ((AlgebraicGeometry.Spec (.of A)).residueField z) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))).appTop ≫
+        (AlgebraicGeometry.Spec (.of A)).Γevaluation z).hom.toAlgebra
+    (Cardinal.toENat (Algebra.trdeg K ((AlgebraicGeometry.Spec (.of A)).residueField z)) : WithBot ℕ∞) =
       ringKrullDim (A ⧸ z.asIdeal) := by
   have := locallyOfFiniteType_spec_map_algebraMap K A
-  rw [← topologicalKrullDim_closure_singleton_eq_trdeg K (Spec (.of A))
-    (Spec.map (CommRingCat.ofHom (algebraMap K A))) z]
-  have h : closure ({z} : Set (Spec (.of A))) =
+  rw [← topologicalKrullDim_closure_singleton_eq_trdeg K (AlgebraicGeometry.Spec (.of A))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))) z]
+  have h : closure ({z} : Set (AlgebraicGeometry.Spec (.of A))) =
       (PrimeSpectrum.zeroLocus (z.asIdeal : Set A) : Set (PrimeSpectrum A)) :=
     PrimeSpectrum.closure_singleton (R := A) z
   rw [h]
-  exact _root_.topologicalKrullDim_zeroLocus z.asIdeal
+  exact topologicalKrullDim_zeroLocus z.asIdeal
 
 /-- **A prime of `K[t₁, …, tₙ]` whose quotient has dimension `n` is zero.** -/
 public theorem eq_bot_of_le_ringKrullDim_quotient (n : ℕ) (z : Ideal (MvPolynomial (Fin n) K))
@@ -116,15 +118,15 @@ of every dimension `m ≤ n` over all fields (`hIH`), then `cd(𝔸^{n+1}_K) ≤
 field `K`, with `𝔸^{n+1}_K` written as `Spec K[t₁, …, tₙ][X]`. -/
 public theorem etaleCohomologicalDimension_spec_polynomial_le
     (n : ℕ)
-    (hIH : ∀ m : ℕ, m ≤ n → ∀ ⦃E : Type u⦄ [Field E] ⦃Z : Scheme.{u}⦄ [IsAffine Z]
-      (g : Z ⟶ Spec (.of E)) [LocallyOfFiniteType g], topologicalKrullDim Z ≤ m →
-        etaleCohomologicalDimension Z ≤ m + etaleCohomologicalDimension (Spec (.of E)))
+    (hIH : ∀ m : ℕ, m ≤ n → ∀ ⦃E : Type u⦄ [Field E] ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ [AlgebraicGeometry.IsAffine Z]
+      (g : Z ⟶ AlgebraicGeometry.Spec (.of E)) [AlgebraicGeometry.LocallyOfFiniteType g], topologicalKrullDim Z ≤ m →
+        etaleCohomologicalDimension Z ≤ m + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of E)))
     (K : Type u) [Field K] :
-    etaleCohomologicalDimension (Spec (.of (MvPolynomial (Fin n) K)[X])) ≤
-      ((n + 1 : ℕ) : ℕ∞) + etaleCohomologicalDimension (Spec (.of K)) := by
+    etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) K)[X])) ≤
+      ((n + 1 : ℕ) : ℕ∞) + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) := by
   classical
   let A := MvPolynomial (Fin n) K
-  let g : projectiveLine A ⟶ Spec (.of A) := projectiveLine A ↘ Spec (.of A)
+  let g : projectiveLine A ⟶ AlgebraicGeometry.Spec (.of A) := projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)
   let j := projectiveLineXChart A
   let i := projectiveLineInfinitySection A
   have hgA := locallyOfFiniteType_spec_map_algebraMap K A
@@ -133,13 +135,13 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
     simp
   have hquot : ∀ z : Ideal A, ringKrullDim (A ⧸ z) ≤ n := fun z =>
     (ringKrullDim_quotient_le z).trans hrkA.le
-  have hdimA : topologicalKrullDim (Spec (.of A)) = n := by
-    rw [show topologicalKrullDim (Spec (.of A)) = ringKrullDim A from
+  have hdimA : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = n := by
+    rw [show topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = ringKrullDim A from
       PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A, hrkA]
-  have hcdA : etaleCohomologicalDimension (Spec (.of A)) ≤
-      (n : ℕ∞) + etaleCohomologicalDimension (Spec (.of K)) :=
-    hIH n le_rfl (Spec.map (CommRingCat.ofHom (algebraMap K A))) hdimA.le
-  induction hK : etaleCohomologicalDimension (Spec (.of K)) using ENat.recTopCoe with
+  have hcdA : etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of A)) ≤
+      (n : ℕ∞) + etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) :=
+    hIH n le_rfl (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))) hdimA.le
+  induction hK : etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of K)) using ENat.recTopCoe with
   | top => simp
   | coe c =>
   rw [hK] at hcdA
@@ -165,7 +167,7 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
       have hbt : b ≠ ⊤ := ne_top_of_le_ne_top (ENat.natCast_ne_top n) hb'
       obtain ⟨t, rfl⟩ := ENat.ne_top_iff_exists.1 hbt
       exact ⟨t, by exact_mod_cast hb', hb.symm⟩
-    have hstalkq : ∀ (s : GeometricPoint (Spec (.of A))) (t : ℕ),
+    have hstalkq : ∀ (s : GeometricPoint (AlgebraicGeometry.Spec (.of A))) (t : ℕ),
         ringKrullDim (A ⧸ (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal) = t →
           n + 1 < t + q →
             IsZero ((smallEtaleStalkAb s.hom).obj
@@ -182,42 +184,42 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
           (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal (by rw [ht, htn])
         rw [show j ≫ g = projectiveLineAffineStructureMorphism A from
           projectiveLineXChart_comp_structureMorphism A]
-        let B := BigEtaleSite.containing (Spec (.of A))
-        have hS : B.Contains (Spec (.of A)) := BigEtaleSite.contains_containing _
+        let B := BigEtaleSite.containing (AlgebraicGeometry.Spec (.of A))
+        have hS : B.Contains (AlgebraicGeometry.Spec (.of A)) := BigEtaleSite.contains_containing _
         let f := projectiveLineAffineStructureMorphism A
         have : (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal.IsPrime :=
           (s.hom (IsLocalRing.closedPoint s.residueField)).isPrime
-        have : LocallyOfFiniteType f := projectiveLineAffineStructureMorphism_locallyOfFiniteType A
-        have : LocallyOfFiniteType (strictHenselizationBaseChangeToStrictHenselization B hS f s) :=
-          inferInstanceAs (LocallyOfFiniteType (pullback.snd f _))
+        have : AlgebraicGeometry.LocallyOfFiniteType f := projectiveLineAffineStructureMorphism_locallyOfFiniteType A
+        have : AlgebraicGeometry.LocallyOfFiniteType (strictHenselizationBaseChangeToStrictHenselization B hS f s) :=
+          inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f _))
         refine (isZero_stalk_rightDerived_iff_subsingleton_sheafH B hS f s F q).2 ?_
         -- the strict henselization at the generic point is a separably closed field
         let : Algebra A
-            ((Spec (.of A)).presheaf.stalk (s.hom (IsLocalRing.closedPoint s.residueField))) :=
-          (StructureSheaf.toStalk A _).hom.toAlgebra
-        have : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk
+            ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (s.hom (IsLocalRing.closedPoint s.residueField))) :=
+          (AlgebraicGeometry.StructureSheaf.toStalk A _).hom.toAlgebra
+        have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
             (s.hom (IsLocalRing.closedPoint s.residueField)))
             (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal :=
-          StructureSheaf.IsLocalization.to_stalk A _
-        have hst : IsField ((Spec (.of A)).presheaf.stalk
+          AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A _
+        have hst : IsField ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk
             (s.hom (IsLocalRing.closedPoint s.residueField))) := by
           rw [IsLocalRing.isField_iff_maximalIdeal_eq,
             ← IsLocalization.AtPrime.map_eq_maximalIdeal
               (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal, hbot, Ideal.map_bot]
-        have hfield := isField_etaleLocalRing_of_isField_stalk B (Spec (.of A)) hS s hst
+        have hfield := isField_etaleLocalRing_of_isField_stalk B (AlgebraicGeometry.Spec (.of A)) hS s hst
         let := hfield.toField
-        have := isSepClosed_etaleLocalRing_of_isField B (Spec (.of A)) hS s hfield
+        have := isSepClosed_etaleLocalRing_of_isField B (AlgebraicGeometry.Spec (.of A)) hS s hfield
         have hdim : topologicalKrullDim (strictHenselizationBaseChange B hS f s) ≤ 1 := by
           have e : strictHenselizationBaseChange B hS f s ≅
-              pullback (Spec.map (CommRingCat.ofHom (C : A →+* A[X])))
-                (Spec.map (Spec.preimage (strictHenselizationToBase B (Spec (.of A)) hS s))) :=
-            pullback.congrHom rfl (Spec.map_preimage _).symm
-          rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
+              Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : A →+* A[X])))
+                (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage (strictHenselizationToBase B (AlgebraicGeometry.Spec (.of A)) hS s))) :=
+            pullback.congrHom rfl (AlgebraicGeometry.Spec.map_preimage _).symm
+          rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph]
           exact topologicalKrullDim_pullback_spec_C_le_one hfield _
-        have : IsAffine (strictHenselizationBaseChange B hS f s) :=
-          isAffine_of_isAffineHom (strictHenselizationBaseChangeToStrictHenselization B hS f s)
+        have : AlgebraicGeometry.IsAffine (strictHenselizationBaseChange B hS f s) :=
+          AlgebraicGeometry.isAffine_of_isAffineHom (strictHenselizationBaseChangeToStrictHenselization B hS f s)
         have hcd := etaleCohomologicalDimension_le_one_of_isSepClosed
-          (Ω := ↥(etaleLocalRing B (Spec (.of A)) hS s))
+          (Ω := ↥(etaleLocalRing B (AlgebraicGeometry.Spec (.of A)) hS s))
           (strictHenselizationBaseChangeToStrictHenselization B hS f s) hdim
         exact isEtaleCohomologyBound_etaleCohomologicalDimension _ _
           (Stacks.Torsion.torsionSheafProperty_of_iso _
@@ -233,7 +235,7 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
           rw [range_projectiveLineInfinitySection] at hs'
           exact not_not.1 hs'
         have hig : i ≫ g = 𝟙 _ := projectiveLineInfinitySection_comp_structureMorphism A
-        have : IsIntegralHom (i ≫ g) := by rw [hig]; infer_instance
+        have : AlgebraicGeometry.IsIntegralHom (i ≫ g) := by rw [hig]; infer_instance
         -- `R^rj_*𝓕` for `r > 0` is a direct image from the section at infinity
         have hsupp : ∀ r : ℕ, 0 < r → IsIso ((smallEtaleAdjunctionAb i).unit.app
             (((smallEtaleDirectImageAb.{u + 1} j).rightDerived r).obj F)) := fun r hr =>
@@ -265,7 +267,7 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
           let s' : GeometricPoint (projectiveLine A) := ⟨s.residueField, s.hom ≫ i⟩
           let z := s.hom (IsLocalRing.closedPoint s.residueField)
           let e0 : A[X] →+* A := Polynomial.evalRingHom 0
-          let y' : Spec (.of A[X]) := Spec.map (CommRingCat.ofHom e0) z
+          let y' : AlgebraicGeometry.Spec (.of A[X]) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom e0) z
           have hy : projectiveLineYChart A y' = s'.hom (IsLocalRing.closedPoint s'.residueField) :=
             rfl
           have hty : (Polynomial.X : A[X]) ∈ y'.asIdeal := by
@@ -317,7 +319,7 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
       exact Sheaf.subsingleton_H_of_isZero hz _
     · obtain ⟨a, ha⟩ : ∃ a, a + q = n + 1 := ⟨n + 1 - q, by omega⟩
       refine subsingleton_H_of_smallEtaleSupport_subset_of_cdBound K
-        (Spec.map (CommRingCat.ofHom (algebraMap K A))) a
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K A))) a
         (fun Z g' _ _ hZ => hIH a (by omega) g' hZ) _ hT
         ((Stacks.EtaleCohomology.smallEtaleSupport_subset_iff _ _).2 fun s hs => ?_) (N - q) ?_
       · obtain ⟨t, -, ht⟩ := hdimq (s.hom (IsLocalRing.closedPoint s.residueField)).asIdeal
@@ -336,3 +338,4 @@ public theorem etaleCohomologicalDimension_spec_polynomial_le
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

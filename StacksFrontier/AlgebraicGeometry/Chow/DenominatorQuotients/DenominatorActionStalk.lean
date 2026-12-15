@@ -94,7 +94,9 @@ them — the membership in `Stacks.Chow.DenominatorStalk.germs`, which is writte
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding denominatorIdeal denominatorIdealι
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding denominatorIdeal denominatorIdealι
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -120,7 +122,7 @@ of `F_x` divided out by `Stacks.Chow.denominatorQuotientStalkLinearEquiv`. -/
 abbrev denominatorIdealActionStalk (x : X) :
     (Stacks.Chow.denominatorIdealTensorModule L F s).presheaf.stalk x →ₗ[X.presheaf.stalk x]
       F.presheaf.stalk x :=
-  AlgebraicGeometry.stalkLinearMap (Stacks.Chow.denominatorIdealTensorModule L F s) F
+  stalkLinearMap (Stacks.Chow.denominatorIdealTensorModule L F s) F
     (AlgebraicGeometry.denominatorIdealAction X L F s) x
 
 /-- **The stalk of the action of the ideal of denominators on the germ of a local pure tensor.**

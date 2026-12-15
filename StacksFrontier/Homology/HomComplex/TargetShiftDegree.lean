@@ -42,6 +42,7 @@ transparency, so several proofs are chains of `congrArg` and `Eq.trans` rather t
 * [Stacks Project, Tag 0CS6](https://stacks.math.columbia.edu/tag/0CS6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -49,6 +50,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
@@ -57,7 +59,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- The transport of a cochain along an equality of degrees does not change its homogeneous
 components. -/
 lemma cochain_XIsoOfEq_inv_v {K L : CochainComplex C ℤ} {m m' : ℤ} (h : m = m')
-    (c : Cochain K L m') (p q : ℤ) (hpq : p + m = q) :
+    (c : _root_.CochainComplex.HomComplex.Cochain K L m') (p q : ℤ) (hpq : p + m = q) :
     (AddCommGrpCat.Hom.hom
           ((HomologicalComplex.XIsoOfEq (K.HomComplex L) h).inv) c).v p q hpq =
       c.v p q (by rw [← h]; exact hpq) := by
@@ -68,13 +70,13 @@ lemma cochain_XIsoOfEq_inv_v {K L : CochainComplex C ℤ} {m m' : ℤ} (h : m = 
 
 /-- The degree-zero right shift of a `0`-cocycle is the cocycle itself, read through the
 comparison `M[0] ≅ M`. -/
-lemma homOf_rightShift_zero {K M : CochainComplex C ℤ} (z : Cocycle K M 0) :
-    Cocycle.homOf (z.rightShift 0 0 (zero_add 0)) ≫
+lemma homOf_rightShift_zero {K M : CochainComplex C ℤ} (z : _root_.CochainComplex.HomComplex.Cocycle K M 0) :
+    _root_.CochainComplex.HomComplex.Cocycle.homOf (z.rightShift 0 0 (zero_add 0)) ≫
         ((CategoryTheory.shiftFunctorZero (CochainComplex C ℤ) ℤ).app M).hom =
-      Cocycle.homOf z := by
+      _root_.CochainComplex.HomComplex.Cocycle.homOf z := by
   ext p
-  simp [Cocycle.homOf, Iso.app_hom,
-    Cochain.rightShift_v _ 0 0 (zero_add 0) p p (add_zero p) p (add_zero p),
+  simp [_root_.CochainComplex.HomComplex.Cocycle.homOf, Iso.app_hom,
+    _root_.CochainComplex.HomComplex.Cochain.rightShift_v _ 0 0 (zero_add 0) p p (add_zero p) p (add_zero p),
     CochainComplex.shiftFunctorZero_hom_app_f, CochainComplex.shiftFunctorObjXIso,
     HomologicalComplex.XIsoOfEq]
 
@@ -82,13 +84,13 @@ lemma homOf_rightShift_zero {K M : CochainComplex C ℤ} (z : Cocycle K M 0) :
 the morphism of the homotopy category attached to the degree-zero class of the right
 shift of a degree-`n` cocycle, followed by `(L[n])[0] ≅ L[n]`, is the morphism attached to the
 degree-`n` class of the cocycle itself. -/
-lemma toHom_rightShift {K L : CochainComplex C ℤ} {n : ℤ} (z : Cocycle K L n) :
-    CohomologyClass.toHom (CohomologyClass.mk (z.rightShift n 0 (zero_add n))) ≫
+lemma toHom_rightShift {K L : CochainComplex C ℤ} {n : ℤ} (z : _root_.CochainComplex.HomComplex.Cocycle K L n) :
+    _root_.CochainComplex.HomComplex.CohomologyClass.toHom (_root_.CochainComplex.HomComplex.CohomologyClass.mk (z.rightShift n 0 (zero_add n))) ≫
         (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
           ((CategoryTheory.shiftFunctorZero (CochainComplex C ℤ) ℤ).app (L⟦n⟧)).hom =
-      CohomologyClass.toHom (CohomologyClass.mk z) := by
-  rw [CohomologyClass.toHom_mk, CohomologyClass.toHom_mk,
-    Cocycle.equivHomShift_symm_apply, Cocycle.equivHomShift_symm_apply,
+      _root_.CochainComplex.HomComplex.CohomologyClass.toHom (_root_.CochainComplex.HomComplex.CohomologyClass.mk z) := by
+  rw [_root_.CochainComplex.HomComplex.CohomologyClass.toHom_mk, _root_.CochainComplex.HomComplex.CohomologyClass.toHom_mk,
+    _root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_apply, _root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_apply,
     ← CategoryTheory.Functor.map_comp, homOf_rightShift_zero]
 
 /-! ### The comparison on homology -/
@@ -106,45 +108,45 @@ def homComplexDegreeShift :
 
 /-- On a cochain, the degreewise effect of `CochainComplex.HomComplex.homComplexDegreeShift` is
 `CochainComplex.HomComplex.Cochain.rightShift`, with no sign. -/
-lemma homComplexTargetShiftIso_shiftShortComplex (c : Cochain K L n) :
+lemma homComplexTargetShiftIso_shiftShortComplex (c : _root_.CochainComplex.HomComplex.Cochain K L n) :
     AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L n).hom.f 0)
         (AddCommGrpCat.Hom.hom ((CochainComplex.shiftShortComplexFunctorIso AddCommGrpCat.{v}
           n 0 n (add_zero n)).inv.app (K.HomComplex L)).τ₂ c) =
       c.rightShift n 0 (zero_add n) := by
   simp only [CochainComplex.shiftShortComplexFunctorIso_inv_app_τ₂]
-  refine Cochain.ext _ _ fun p q hpq => ?_
+  refine _root_.CochainComplex.HomComplex.Cochain.ext _ _ fun p q hpq => ?_
   refine (homComplexTargetShiftIso_hom_f_apply_v K L n 0 _ p q hpq).trans ?_
   refine (congrArg (fun w => w ≫ (L.shiftFunctorObjXIso n q (q + n) rfl).inv)
     (cochain_XIsoOfEq_inv_v _ c p (q + n) (by omega))).trans ?_
-  exact (Cochain.rightShift_v c n 0 (zero_add n) p q hpq (q + n) (by omega)).symm
+  exact (_root_.CochainComplex.HomComplex.Cochain.rightShift_v c n 0 (zero_add n) p q hpq (q + n) (by omega)).symm
 
 /-- `CochainComplex.HomComplex.homologyAddEquiv` sends the class of a cycle to the cohomology class
 of the corresponding cocycle. -/
 private lemma homologyAddEquiv_homologyπ (m : ℤ) (w : (K.HomComplex L).cycles m) :
-    homologyAddEquiv K L m ((K.HomComplex L).homologyπ m w) =
-      CohomologyClass.mk ((leftHomologyData K L m).cyclesIso.hom w) :=
+    _root_.CochainComplex.HomComplex.homologyAddEquiv K L m ((K.HomComplex L).homologyπ m w) =
+      _root_.CochainComplex.HomComplex.CohomologyClass.mk ((_root_.CochainComplex.HomComplex.leftHomologyData K L m).cyclesIso.hom w) :=
   ConcreteCategory.congr_hom
     (ShortComplex.LeftHomologyData.homologyπ_comp_homologyIso_hom
-      ((K.HomComplex L).sc m) (leftHomologyData K L m)) w
+      ((K.HomComplex L).sc m) (_root_.CochainComplex.HomComplex.leftHomologyData K L m)) w
 
 /-- `CochainComplex.HomComplex.homComplexDegreeShift` sends the class of a cocycle to the class of
 its right shift. -/
 lemma homologyAddEquiv_homComplexDegreeShift_homologyπ (w : (K.HomComplex L).cycles n) :
-    homologyAddEquiv K (L⟦n⟧) 0
+    _root_.CochainComplex.HomComplex.homologyAddEquiv K (L⟦n⟧) 0
         (homComplexDegreeShift K L n ((K.HomComplex L).homologyπ n w)) =
-      CohomologyClass.mk (((leftHomologyData K L n).cyclesIso.hom w).rightShift n 0
+      _root_.CochainComplex.HomComplex.CohomologyClass.mk (((_root_.CochainComplex.HomComplex.leftHomologyData K L n).cyclesIso.hom w).rightShift n 0
         (zero_add n)) := by
   set φ := (CochainComplex.shiftShortComplexFunctorIso AddCommGrpCat.{v} n 0 n
     (add_zero n)).inv.app (K.HomComplex L) with hφ
   have e1 := CochainComplex.ShiftSequence.shiftIso_inv_app (C := AddCommGrpCat.{v})
     n 0 n (add_zero n) (K.HomComplex L)
-  refine (congrArg (fun z => homologyAddEquiv K (L⟦n⟧) 0
+  refine (congrArg (fun z => _root_.CochainComplex.HomComplex.homologyAddEquiv K (L⟦n⟧) 0
       (HomologicalComplex.homologyMap (homComplexTargetShiftIso K L n).hom 0 z))
     (ConcreteCategory.congr_hom e1 ((K.HomComplex L).homologyπ n w))).trans ?_
   have h1 : (ShortComplex.homologyMap φ) (((K.HomComplex L).sc n).homologyπ w) =
       (((K.HomComplex L)⟦n⟧).homologyπ 0) (ShortComplex.cyclesMap φ w) :=
     ConcreteCategory.congr_hom (ShortComplex.homologyπ_naturality φ) w
-  refine (congrArg (fun z => homologyAddEquiv K (L⟦n⟧) 0
+  refine (congrArg (fun z => _root_.CochainComplex.HomComplex.homologyAddEquiv K (L⟦n⟧) 0
       (HomologicalComplex.homologyMap (homComplexTargetShiftIso K L n).hom 0 z)) h1).trans ?_
   have h2 : (HomologicalComplex.homologyMap (homComplexTargetShiftIso K L n).hom 0)
         ((((K.HomComplex L)⟦n⟧).homologyπ 0) (ShortComplex.cyclesMap φ w)) =
@@ -153,25 +155,25 @@ lemma homologyAddEquiv_homComplexDegreeShift_homologyπ (w : (K.HomComplex L).cy
           (ShortComplex.cyclesMap φ w)) :=
     ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
       (homComplexTargetShiftIso K L n).hom 0) _
-  refine (congrArg (fun z => homologyAddEquiv K (L⟦n⟧) 0 z) h2).trans ?_
+  refine (congrArg (fun z => _root_.CochainComplex.HomComplex.homologyAddEquiv K (L⟦n⟧) 0 z) h2).trans ?_
   refine (homologyAddEquiv_homologyπ K (L⟦n⟧) 0 _).trans ?_
   congr 1
-  refine Cocycle.ext ?_
+  refine _root_.CochainComplex.HomComplex.Cocycle.ext ?_
   have g1 := ConcreteCategory.congr_hom
-    (leftHomologyData K (L⟦n⟧) 0).cyclesIso_hom_comp_i
+    (_root_.CochainComplex.HomComplex.leftHomologyData K (L⟦n⟧) 0).cyclesIso_hom_comp_i
     ((HomologicalComplex.cyclesMap (homComplexTargetShiftIso K L n).hom 0)
       (ShortComplex.cyclesMap φ w))
   have g2 := ConcreteCategory.congr_hom
     (HomologicalComplex.cyclesMap_i (homComplexTargetShiftIso K L n).hom 0)
     (ShortComplex.cyclesMap φ w)
   have g3 := ConcreteCategory.congr_hom (ShortComplex.cyclesMap_i φ) w
-  have g4 := ConcreteCategory.congr_hom (leftHomologyData K L n).cyclesIso_hom_comp_i w
+  have g4 := ConcreteCategory.congr_hom (_root_.CochainComplex.HomComplex.leftHomologyData K L n).cyclesIso_hom_comp_i w
   refine g1.trans <| g2.trans ?_
   refine (congrArg (AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L n).hom.f 0)) g3).trans ?_
   refine (congrArg (fun c => AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L n).hom.f 0)
     (AddCommGrpCat.Hom.hom φ.τ₂ c)) g4.symm).trans ?_
   refine (homComplexTargetShiftIso_shiftShortComplex K L n _).trans ?_
-  exact (Cocycle.rightShift_coe _ n 0 (zero_add n)).symm
+  exact (_root_.CochainComplex.HomComplex.Cocycle.rightShift_coe _ n 0 (zero_add n)).symm
 
 /-- Tag 0A5X in degree zero at the shifted target computes Tag 0A5X in degree `n`: the
 degree-zero identification of the cohomology of `Hom^•(K, L[n])` with the morphisms
@@ -344,7 +346,7 @@ target. -/
 lemma homComplexHomologyAddEquiv_degreeShift_Q [HasDerivedCategory AddCommGrpCat.{v}]
     (η : ((DerivedCategory.homologyFunctor AddCommGrpCat.{v} n).obj
       (DerivedCategory.Q.obj (K.HomComplex L)) : Type v)) :
-    CohomologyClass.homAddEquiv (homologyAddEquiv K (L⟦n⟧) 0
+    _root_.CochainComplex.HomComplex.CohomologyClass.homAddEquiv (_root_.CochainComplex.HomComplex.homologyAddEquiv K (L⟦n⟧) 0
           (((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{v} 0).app
               (K.HomComplex (L⟦n⟧))).hom
             ((DerivedCategory.homologyFunctor AddCommGrpCat.{v} 0).map
@@ -363,3 +365,4 @@ lemma homComplexHomologyAddEquiv_degreeShift_Q [HasDerivedCategory AddCommGrpCat
 end CochainComplex.HomComplex
 
 end
+end Stacks

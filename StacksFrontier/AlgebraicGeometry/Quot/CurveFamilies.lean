@@ -63,16 +63,18 @@ pasting lemmas for pullback squares.
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The spectrum of the integers, `Spec (ULift ℤ)`. -/
-abbrev integerBase : Scheme.{u} := Spec (.of (ULift.{u} ℤ))
+abbrev integerBase : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -123,7 +125,7 @@ private theorem schemeSpaceMap_id (U : BigFppfOver B integerBase hZ) :
 
 /-- Reading a scheme of the big fppf site as an algebraic space takes a composite of morphisms
 of schemes to the composite of the induced morphisms of algebraic spaces. -/
-theorem schemeSpaceMap_comp {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem schemeSpaceMap_comp {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V W : BigFppfOver B S hS} (f : U ⟶ V) (g : V ⟶ W) :
     schemeSpaceMap (f ≫ g) = schemeSpaceMap f ≫ schemeSpaceMap g := by
   simp [schemeSpaceMap]
@@ -169,3 +171,4 @@ theorem curvesProjection_map {X Y : CurveFamily B hZ} (f : X ⟶ Y) :
 end AlgebraicGeometry
 
 end
+end Stacks

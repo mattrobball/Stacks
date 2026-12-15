@@ -38,7 +38,8 @@ This is Stacks 0DJA (1). For K-flat representatives of `E` and `K` the statement
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -60,13 +61,14 @@ private theorem fac_aux {C : Type*} [Category C] {A B Cc D E G : C} (p : A ⟶ B
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackTensor Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- Every object `E` of the derived category of `𝒪_X`-modules is isomorphic to the image of a
 K-flat complex of `𝒪_X`-modules. -/
@@ -121,7 +123,7 @@ theorem btc_naturality {E₁ E₂ K₁ K₂ : DerivedCategory
   have hφ' := ((Functor.map_comp _ _ _).symm.trans (congrArg
     ((derivedTensorProductFunctor X'.sheaf).obj
       ((derivedPullback g'.toLRSHom.toShHom).obj E₂)).map hφ)).trans (Functor.map_comp _ _ _)
-  exact chase_nat _ _ _ _ _ _ _ _ _ _ h79 hnat hφ'
+  exact CategoryTheory.chase_nat _ _ _ _ _ _ _ _ _ _ h79 hnat hφ'
 
 /-- **Stacks 0DJA (1).** For a cartesian square of schemes, if the map of Stacks 0DJ7 at
 `(K, K', φ)` is an isomorphism at every point of `X'` and in every degree, then so is the one at
@@ -151,7 +153,7 @@ theorem isIso_baseChangeCohomologyMap_baseChangeTensorComparison_of_isPullback
   have hφ₀ : (derivedPullback g'.toLRSHom.toShHom).map eK.hom ≫ φ =
       ((derivedPullbackNatTrans g'.toLRSHom.toShHom).app N ≫ DerivedCategory.Q.map a) ≫
         ψ₀.hom :=
-    @fac_aux _ _ _ _ _ _ _ _ ((derivedPullbackNatTrans g'.toLRSHom.toShHom).app N) hpcN _ _
+    @CategoryTheory.fac_aux _ _ _ _ _ _ _ _ ((derivedPullbackNatTrans g'.toLRSHom.toShHom).app N) hpcN _ _
       (DerivedCategory.Q.objObjPreimageIso K') _ _ hfac
   have hK : ∀ (x' : X') (m : ℤ), IsIso (baseChangeCohomologyMap f g f' g' hpb.w
       (DerivedCategory.Q.obj N) (DerivedCategory.Q.obj W)
@@ -178,3 +180,4 @@ theorem isIso_baseChangeCohomologyMap_baseChangeTensorComparison_of_isPullback
       (isIso_baseChangeCohomologyMap_tensor_of_kFlat hpb P N hP hN W a hK x' n)
 
 end AlgebraicGeometry
+end Stacks

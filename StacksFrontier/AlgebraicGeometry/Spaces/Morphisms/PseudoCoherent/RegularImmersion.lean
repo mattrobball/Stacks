@@ -93,18 +93,20 @@ the source definition and so is part of each predicate.
 * [Stacks Project, Tag 09RY](https://stacks.math.columbia.edu/tag/09RY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two pullbacks of the same morphism along the same chart, with the second leg a Yoneda
 image, give a property `P` of scheme morphisms to the legs simultaneously. -/
-private theorem property_map_iff_of_isPullback_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+private theorem property_map_iff_of_isPullback_yoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {D A A' : BigFppfOver B S hS}
     {q : yoneda.obj D ⟶ Y} {x : yoneda.obj A ⟶ X} {x' : yoneda.obj A' ⟶ X}
     {b : A ⟶ D} {b' : A' ⟶ D} (h : IsPullback x (yoneda.map b) f q)
@@ -131,20 +133,20 @@ algebraic spaces over `S`, the projection of the represented fibre product has `
 every étale scheme chart of the target if and only if it has `P` over some surjective étale
 chart. -/
 @[stacks 06BM "equivalence of all charts and one surjective chart"]
-theorem property_on_all_etale_charts_iff_exists_atlas (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtTarget Scheme.etalePrecoverage]
+theorem property_on_all_etale_charts_iff_exists_atlas (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.etalePrecoverage]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f) :
     (∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       P ((BigFppfOver.toScheme B S hS).map (hf.snd q))) ↔
     (∃ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       P ((BigFppfOver.toScheme B S hS).map (hf.snd q))) := by
   have : HasLimitsOfShape WalkingCospan B.Schemes := inferInstance
@@ -160,23 +162,23 @@ theorem property_on_all_etale_charts_iff_exists_atlas (B : BigFppfSite.{u}) (S :
     have hT : IsPullback (yoneda.map s) (yoneda.map t) q q' := by
       simpa [s] using hqRep.isPullback q'
     let toSch := BigFppfOver.toScheme B S hS
-    have hsEtSch : Etale (toSch.map s) := hq'Etale.2 q (yoneda.map t) s hT.flip
-    have htEtSch : Etale (toSch.map t) := hqEtale.2 q' (yoneda.map s) t hT
+    have hsEtSch : AlgebraicGeometry.Etale (toSch.map s) := hq'Etale.2 q (yoneda.map t) s hT.flip
+    have htEtSch : AlgebraicGeometry.Etale (toSch.map t) := hqEtale.2 q' (yoneda.map s) t hT
     let p := toSch.map (hf.snd q)
     let p' := toSch.map (hf.snd q')
     let sSch := toSch.map s
     let tSch := toSch.map t
-    have htSurj : Surjective tSch := hqSurj.2 q' (yoneda.map s) t hT
-    have hEtaleBaseChange : ∀ {W Z T : Scheme.{u}} (p₀ : W ⟶ Z) (g₀ : T ⟶ Z),
-        P p₀ → Etale g₀ → P (pullback.snd p₀ g₀) := by
+    have htSurj : AlgebraicGeometry.Surjective tSch := hqSurj.2 q' (yoneda.map s) t hT
+    have hEtaleBaseChange : ∀ {W Z T : AlgebraicGeometry.Scheme.{u}} (p₀ : W ⟶ Z) (g₀ : T ⟶ Z),
+        P p₀ → AlgebraicGeometry.Etale g₀ → P (pullback.snd p₀ g₀) := by
       intro W Z T p₀ g₀ hp₀ hg₀
       have hmem : Presieve.ofArrows (fun b : Bool ↦ bif b then T else Z)
           (fun b ↦ match b with | true => g₀ | false => 𝟙 Z) ∈
-            Scheme.etalePrecoverage.coverings Z := by
-        rw [Scheme.etalePrecoverage]
-        refine (Scheme.ofArrows_mem_precoverage_iff (@Etale)).2 ⟨fun x ↦ ⟨false, x, rfl⟩, ?_⟩
+            AlgebraicGeometry.Scheme.etalePrecoverage.coverings Z := by
+        rw [AlgebraicGeometry.Scheme.etalePrecoverage]
+        refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).2 ⟨fun x ↦ ⟨false, x, rfl⟩, ?_⟩
         rintro (_ | _)
-        · exact inferInstanceAs (Etale (𝟙 Z))
+        · exact inferInstanceAs (AlgebraicGeometry.Etale (𝟙 Z))
         · exact hg₀
       exact MorphismProperty.IsLocalAtTarget.pullbackSnd hmem ⟨true⟩ hp₀
     have hBase : P (pullback.snd p sSch) := hEtaleBaseChange p sSch hP hsEtSch
@@ -206,9 +208,9 @@ theorem property_on_all_etale_charts_iff_exists_atlas (B : BigFppfSite.{u}) (S :
     have hCanon : P (pullback.snd p' tSch) := by
       apply (P.cancel_left_of_respectsIso hW'Sch.isoPullback.hom _).mp
       simpa only [hW'Sch.isoPullback_hom_snd] using hPb'
-    have hCover : Presieve.singleton tSch ∈ Scheme.etalePrecoverage.coverings _ := by
-      rw [Scheme.etalePrecoverage]
-      exact (Scheme.singleton_mem_precoverage_iff (@Etale) tSch).2
+    have hCover : Presieve.singleton tSch ∈ AlgebraicGeometry.Scheme.etalePrecoverage.coverings _ := by
+      rw [AlgebraicGeometry.Scheme.etalePrecoverage]
+      exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (@AlgebraicGeometry.Etale) tSch).2
         ⟨htSurj.surj, htEtSch⟩
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := P) hCover ?_
     rintro _ _ _ ⟨⟩
@@ -219,13 +221,13 @@ target of a representable morphism of algebraic spaces over `S` are representabl
 condition of Stacks 06BM on all étale charts holds exactly when the morphism of schemes
 they represent has the property. -/
 @[stacks 06BM "comparison when both spaces are schemes"]
-theorem property_on_all_etale_charts_iff_of_schemes (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtTarget Scheme.etalePrecoverage]
+theorem property_on_all_etale_charts_iff_of_schemes (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.etalePrecoverage]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} [X.IsRepresentable] [Y.IsRepresentable]
     (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f) :
     (∀ (W : BigFppfOver B S hS) (q : yoneda.obj W ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       P ((BigFppfOver.toScheme B S hS).map (hf.snd q))) ↔
     P ((BigFppfOver.toScheme B S hS).map
@@ -234,15 +236,15 @@ theorem property_on_all_etale_charts_iff_of_schemes (B : BigFppfSite.{u}) (S : S
   let q0 := Y.reprW.hom
   let g := yoneda.preimage (X.reprW.hom ≫ f ≫ Y.reprW.inv)
   have : IsIso q0 := inferInstance
-  have hiso (Q : MorphismProperty Scheme.{u}) [Q.IsMultiplicative] [Q.RespectsIso] :
+  have hiso (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsMultiplicative] [Q.RespectsIso] :
       (MorphismProperty.inverseImage Q toSch).presheaf q0 := by
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda q0, ?_⟩
     intro A D g fst snd h
     have : IsIso (yoneda.map snd) := h.isIso_snd_of_isIso
     have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
     exact Q.of_isIso (toSch.map snd)
-  have hq0Etale := hiso (@Etale.{u} : MorphismProperty Scheme.{u})
-  have hq0Surj := hiso (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hq0Etale := hiso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+  have hq0Surj := hiso (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hX : IsAlgebraicSpace B S hS X :=
     (isAlgebraicSpace_yoneda B S hS X.reprX).of_iso X.reprW
   have hY : IsAlgebraicSpace B S hS Y :=
@@ -258,7 +260,7 @@ theorem property_on_all_etale_charts_iff_of_schemes (B : BigFppfSite.{u}) (S : S
   exact ⟨fun hall ↦ hChart.mp (hall Y.reprX q0 hq0Etale),
     fun hP ↦ hChartIff.mpr ⟨Y.reprX, q0, hq0Surj, hq0Etale, hChart.mpr hP⟩⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06BN, part (1).** A representable morphism of algebraic spaces over `S` is a
@@ -268,7 +270,7 @@ is a Koszul-regular immersion of schemes. -/
 abbrev IsKoszulRegularImmersion (i : X ⟶ Y) : Prop :=
   ∃ hi : yoneda.relativelyRepresentable i,
     ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       ∃ hj : _root_.AlgebraicGeometry.IsImmersion
           ((BigFppfOver.toScheme B S hS).map (hi.snd q)),
@@ -282,7 +284,7 @@ an `H₁`-regular immersion of schemes. -/
 abbrev IsH1RegularImmersion (i : X ⟶ Y) : Prop :=
   ∃ hi : yoneda.relativelyRepresentable i,
     ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       ∃ hj : _root_.AlgebraicGeometry.IsImmersion
           ((BigFppfOver.toScheme B S hS).map (hi.snd q)),
@@ -296,7 +298,7 @@ a quasi-regular immersion of schemes. -/
 abbrev IsQuasiRegularImmersion (i : X ⟶ Y) : Prop :=
   ∃ hi : yoneda.relativelyRepresentable i,
     ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       ∃ hj : _root_.AlgebraicGeometry.IsImmersion
           ((BigFppfOver.toScheme B S hS).map (hi.snd q)),
@@ -315,24 +317,24 @@ A surjective étale chart `b` of the target lifts to the surjective étale chart
 from it, because being a surjective étale chart is stable under base change; the resulting
 square over the given base change is the one surjective square of Stacks 03MJ, condition
 (2). -/
-theorem holdsOnEveryEtaleChart_of_forall_etale_chart (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_of_forall_etale_chart (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i)
     (hall : ∀ (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q →
       P ((BigFppfOver.toScheme B S hS).map (hi.snd q))) :
     HoldsOnEveryEtaleChart B S hS P i := by
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS P hP hZ hX i).mpr ?_
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hX.exists_atlas
   let E : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   let Sur : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)
   have hfst (Q : MorphismProperty (BigFppfOver B S hS)) (hQ : Q.presheaf b) :
       Q.presheaf (hi.fst b) := by
@@ -357,7 +359,7 @@ immersion of algebraic spaces is locally of finite presentation.  Conditions (2)
 the converse are not transported, because the case of schemes, Tag 063M, is itself carried \
 only as conditions (1) and (2) out of quasi-regularity"]
 theorem isLocallyOfFinitePresentation_of_isQuasiRegularImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (i : Z ⟶ X)
     (_hIm : IsImmersion B S hS i) (h : IsQuasiRegularImmersion B S hS i) :
@@ -373,3 +375,4 @@ theorem isLocallyOfFinitePresentation_of_isQuasiRegularImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,9 +53,10 @@ definitionally (`sliceForget_eq`).
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -143,3 +144,4 @@ def forkVertexSheafHomIsoTotalLocalization (k : SimplexCategory) :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

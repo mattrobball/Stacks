@@ -44,17 +44,19 @@ squares of the final glued space, whose generic points factor through `U`.
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ValuativeSquare
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -63,9 +65,9 @@ variable {Y U X₁ V₁ U₁ W₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : 
 /-- **The points of the generic point of a valuative square form a subsingleton.** -/
 theorem subsingleton_points_generic (q : ValuativeSquare p) :
     Subsingleton (points B S hS (yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))) := by
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))) :=
     (inferInstance : Subsingleton (PrimeSpectrum q.K))
   exact (schemePointsHomeomorph B S hS _).injective.subsingleton
 
@@ -100,7 +102,7 @@ theorem exists_lift_of_range_subset_closedSet (hU : IsAlgebraicSpace B S hS U)
     (hsq : jN ≫ hN' = (j ≫ ψ₁) ≫ a) (hg : hN' ≫ g = (openSubspaceOfPoints B S hS X₁ Nset).ι ≫ π₁)
     {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀ ⟶ Y₀} (q : ValuativeSquare f₀)
     (γ : yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
     (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y)
     (hγσ : γ ≫ p = yoneda.map q.fracHom ≫ σ)
     (hγ : Set.range (pointsMap B S hS _ γ) ⊆ Zs) :
@@ -110,10 +112,10 @@ theorem exists_lift_of_range_subset_closedSet (hU : IsAlgebraicSpace B S hS U)
         h ≫ g = yoneda.map e.specialOver ≫ σ := by
   set Zc := reducedClosedSubspace B S hS U hU Zs hZs with hZc
   have hred : HasEtaleLocalProperty B S hS (yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
-      (fun Y : Scheme.{u} => IsReduced Y) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
     refine hasEtaleLocalProperty_of_representable B S hS _ _ _ (Iso.refl _) ?_
-    change IsReduced (Spec (.of q.K))
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of q.K))
     infer_instance
   obtain ⟨γ', hγ'⟩ := (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B S hS U hU
     Zs hZs (isAlgebraicSpace_yoneda B S hS _) hred γ).2 hγ
@@ -177,7 +179,7 @@ theorem exists_lift_of_isFlat {U₂ X₂ V₂ E : (BigFppfOver B S hS)ᵒᵖ ⥤
       s ≫ t = v ≫ ι₂ → ∃ v₁ : yoneda.obj T' ⟶ V₁, v₁ ≫ ι₁ = s ≫ r ∧ v₁ ≫ ψ₁ = v ≫ ψ₂)
     (φ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ X₂)
     (γ' : yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U₂)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U₂)
     (hφgen : yoneda.map q.fracHom ≫ φ = γ' ≫ e₂ ≫ ι₂)
     (himage : pointsMap B S hS _ φ q.closedPoint ∈ Set.range (pointsMap B S hS E t)) :
     ∃ (e : q.DominatingExtension)
@@ -265,7 +267,7 @@ theorem exists_lift_of_range_subset_openSubspace {U₂ : Subfunctor U}
       s ≫ t = v ≫ ι₂ → ∃ v₁ : yoneda.obj T' ⟶ V₁, v₁ ≫ ι₁ = s ≫ r ∧ v₁ ≫ ψ₁ = v ≫ ψ₂)
     {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀ ⟶ Y₀} (q : ValuativeSquare f₀)
     (γ : yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
     (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y)
     (hγσ : γ ≫ p = yoneda.map q.fracHom ≫ σ)
     (hγ : Set.range (pointsMap B S hS _ γ) ⊆ Set.range (pointsMap B S hS _ U₂.ι)) :
@@ -381,7 +383,7 @@ theorem exists_lift_of_isElementaryDistinguishedSquare {U₂ : Subfunctor U}
       s ≫ t = v ≫ ι₂ → ∃ v₁ : yoneda.obj T' ⟶ V₁, v₁ ≫ ι₁ = s ≫ r ∧ v₁ ≫ ψ₁ = v ≫ ψ₂)
     {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀ ⟶ Y₀} (q : ValuativeSquare f₀)
     (γ : yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
     (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y)
     (hγσ : γ ≫ p = yoneda.map q.fracHom ≫ σ) :
     ∃ e : q.DominatingExtension,
@@ -408,3 +410,4 @@ end ValuativeSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

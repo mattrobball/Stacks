@@ -438,7 +438,7 @@ the trace of `f` is multiplication by `f(b)`. -/
 theorem twistedUnit_comp_traceOf (f : letI := baseAlgebra q; Γ(T, ⊤) →ₗ[Γ(S, ⊤)] Γ(S, ⊤))
     (b : Γ(T, ⊤)) :
     Stacks.Tag0CKW.twistedUnit k p F b ≫ traceOf H F hbij f =
-      (Scheme.smulEnd X ((iX.appLE ⊤ ⊤ (le_preimage_top iX ⊤)).hom (f b))).asHom.app F := by
+      (AlgebraicGeometry.Scheme.smulEnd X ((iX.appLE ⊤ ⊤ (le_preimage_top iX ⊤)).hom (f b))).asHom.app F := by
   let := baseAlgebra q
   ext U x
   let := baseModule iX F U

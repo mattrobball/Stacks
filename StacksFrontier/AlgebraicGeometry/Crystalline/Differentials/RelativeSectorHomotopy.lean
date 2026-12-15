@@ -54,9 +54,10 @@ two maps, with no sign left outside.
 * [Stacks Project, Lemma 60.20.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -117,7 +118,7 @@ differential `1 ⊗ d_B` and the Koszul differential with its sign absorbed.  Th
 from the ambient `P`-module into the sector, where it belongs. -/
 theorem relativeSectorMap_dividedPowerDeRham_total (K : W →₀ ℕ) (i j : ℕ)
     (x : sectorModule A B W K i j) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
         (relativeSectorMap A B W K i j x) =
       exteriorPower.degCongr (Nat.succ_add i j)
           (relativeSectorMap A B W K (i + 1) j
@@ -130,13 +131,13 @@ theorem relativeSectorMap_dividedPowerDeRham_total (K : W →₀ ℕ) (i j : ℕ
     exteriorPower.degCongr (Nat.succ_add i j)
         (relativeSectorMap A B W K (i + 1) j
           (relativeSectorCoefficientDifferential A B W K i j x)) + z) ?_
-  have hsign : (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W))
+  have hsign : (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
       ((-1 : (B : Type uB)) ^ i) =
-      (-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i := by
+      (-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i := by
     rw [map_pow, map_neg, map_one]
   have hsmul : ∀ y : dividedPowerPolynomialForms A B W (i + (j + 1)),
       ((-1 : (B : Type uB)) ^ i) • y =
-        ((-1 : setIndexedDividedPowerPolynomialAlgebra B W) ^ i) • y := fun y ↦ by
+        ((-1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ^ i) • y := fun y ↦ by
     rw [← hsign, algebraMap_smul]
   refine Eq.symm (Eq.trans (congrArg (exteriorPower.degCongr (Nat.add_succ i j))
     (Eq.trans (map_smul (relativeSectorMap A B W K i (j + 1)) ((-1 : (B : Type uB)) ^ i)
@@ -204,3 +205,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

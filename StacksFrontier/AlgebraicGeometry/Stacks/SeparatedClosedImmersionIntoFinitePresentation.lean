@@ -69,9 +69,10 @@ Stacks 08K1 fails for an index set larger than the site
 * [Stacks Project, Tag 0CPA](https://stacks.math.columbia.edu/tag/0CPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -94,7 +95,7 @@ variable {K : Type*} [Category K] {C : Type*} [Category C] [HasPullbacks C]
 /-- The functor `k ↦ FX k ×_{FY k} FX k` of fibre products of a natural transformation with
 itself. -/
 noncomputable abbrev selfPullbackFunctor : K ⥤ C where
-  obj k := pullback (b.app k) (b.app k)
+  obj k := Limits.pullback (b.app k) (b.app k)
   map a := pullback.map _ _ _ _ (FX.map a) (FX.map a) (FY.map a) (b.naturality a).symm
     (b.naturality a).symm
   map_id k := by apply pullback.hom_ext <;> simp
@@ -102,7 +103,7 @@ noncomputable abbrev selfPullbackFunctor : K ⥤ C where
 
 /-- The value of `selfPullbackFunctor b` at `k` is `FX k ×_{FY k} FX k`. -/
 lemma selfPullbackFunctor_obj (k : K) :
-    (selfPullbackFunctor b).obj k = pullback (b.app k) (b.app k) := rfl
+    (selfPullbackFunctor b).obj k = Limits.pullback (b.app k) (b.app k) := rfl
 
 /-- The transition maps of `selfPullbackFunctor b` commute with the first projections. -/
 @[reassoc (attr := simp)]
@@ -129,11 +130,11 @@ every comparison `FX k ⟶ FX k' ×_{FY k'} FY k` is a monomorphism, so is every
 `FX k ×_{FY k} FX k ⟶ (FX k' ×_{FY k'} FX k') ×_{FY k'} FY k`. -/
 theorem mono_lift_selfPullbackToBase
     (h : ∀ {k k' : K} (a : k ⟶ k'), Mono (pullback.lift (FX.map a) (b.app k) (b.naturality a) :
-      FX.obj k ⟶ pullback (b.app k') (FY.map a)))
+      FX.obj k ⟶ Limits.pullback (b.app k') (FY.map a)))
     {k k' : K} (a : k ⟶ k') :
     Mono (pullback.lift ((selfPullbackFunctor b).map a) ((selfPullbackToBase b).app k)
       ((selfPullbackToBase b).naturality a) :
-      (selfPullbackFunctor b).obj k ⟶ pullback ((selfPullbackToBase b).app k') (FY.map a)) := by
+      (selfPullbackFunctor b).obj k ⟶ Limits.pullback ((selfPullbackToBase b).app k') (FY.map a)) := by
   refine mono_pullback_lift_of _ _ _ fun {W} x y h₁ h₂ => ?_
   have := h a
   have hc : ∀ z : W ⟶ (selfPullbackFunctor b).obj k,
@@ -160,15 +161,15 @@ variable {b} {cX : Cone FX} {cY : Cone FY} (p : cX.pt ⟶ cY.pt)
 /-- The cone with vertex `X ×_Y X` over `selfPullbackFunctor b`, for cones `X` over `FX` and `Y`
 over `FY` and a morphism `p : X ⟶ Y` compatible with `b`. -/
 noncomputable abbrev selfPullbackCone : Cone (selfPullbackFunctor b) where
-  pt := pullback p p
+  pt := Limits.pullback p p
   π :=
     { app k := (pullback.map _ _ _ _ (cX.π.app k) (cX.π.app k) (cY.π.app k) (hp k).symm
-        (hp k).symm : pullback p p ⟶ (selfPullbackFunctor b).obj k)
+        (hp k).symm : Limits.pullback p p ⟶ (selfPullbackFunctor b).obj k)
       naturality k k' a := by
         apply pullback.hom_ext <;> simp }
 
 /-- The vertex of `selfPullbackCone p hp` is `X ×_Y X`. -/
-lemma selfPullbackCone_pt : (selfPullbackCone p hp).pt = pullback p p := rfl
+lemma selfPullbackCone_pt : (selfPullbackCone p hp).pt = Limits.pullback p p := rfl
 
 /-- The legs of `selfPullbackCone p hp` commute with the first projections. -/
 @[reassoc (attr := simp)]
@@ -255,20 +256,20 @@ theorem pullback_map_fst_cond [HasPullback b b] [HasPullback b₀ b₀] :
 
 /-- If `(b, τ) : U' ⟶ Y' ×_Y U` is a monomorphism, so is
 `U' ×_{Y'} U' ⟶ Y' ×_Y (U ×_Y U)`. -/
-theorem mono_lift_pullback_map (hκ : Mono (pullback.lift b τ w.symm : U' ⟶ pullback τY b₀)) :
+theorem mono_lift_pullback_map (hκ : Mono (pullback.lift b τ w.symm : U' ⟶ Limits.pullback τY b₀)) :
     Mono (pullback.lift (pullback.fst b b ≫ b) (pullback.map b b b₀ b₀ τ τ τY w.symm w.symm)
       (pullback_map_fst_cond b b₀ τ τY w) :
-        pullback b b ⟶ pullback τY (pullback.fst b₀ b₀ ≫ b₀)) := by
+        Limits.pullback b b ⟶ Limits.pullback τY (pullback.fst b₀ b₀ ≫ b₀)) := by
   refine mono_pullback_lift_of _ _ _ fun x y h₁ h₂ => ?_
   have h₂₁ := congrArg (· ≫ pullback.fst _ _) h₂
   have h₂₂ := congrArg (· ≫ pullback.snd _ _) h₂
   simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd] at h₂₁ h₂₂
   apply pullback.hom_ext
-  · refine (cancel_mono (pullback.lift b τ w.symm : U' ⟶ pullback τY b₀)).1 ?_
+  · refine (cancel_mono (pullback.lift b τ w.symm : U' ⟶ Limits.pullback τY b₀)).1 ?_
     apply pullback.hom_ext
     · simpa only [Category.assoc, pullback.lift_fst] using h₁
     · simpa only [Category.assoc, pullback.lift_snd] using h₂₁
-  · refine (cancel_mono (pullback.lift b τ w.symm : U' ⟶ pullback τY b₀)).1 ?_
+  · refine (cancel_mono (pullback.lift b τ w.symm : U' ⟶ Limits.pullback τY b₀)).1 ?_
     apply pullback.hom_ext
     · simpa only [Category.assoc, pullback.lift_fst, pullback.condition] using h₁
     · simpa only [Category.assoc, pullback.lift_snd] using h₂₂
@@ -276,16 +277,16 @@ theorem mono_lift_pullback_map (hκ : Mono (pullback.lift b τ w.symm : U' ⟶ p
 /-- If `U' ×_{Y'} U' ⟶ Y' ×_Y (U ×_Y U)` is a monomorphism then so is, for `c₀ : R₀ ⟶ U ×_Y U`
 with `c₀ ≫ pr₁ ≫ b₀ = bR₀`, the comparison
 `(U' ×_{Y'} U') ×_{U ×_Y U} R₀ ⟶ Y' ×_Y R₀`. -/
-theorem mono_lift_pullback_fst {R₀ : C} (c₀ : R₀ ⟶ pullback b₀ b₀) (bR₀ : R₀ ⟶ Y)
+theorem mono_lift_pullback_fst {R₀ : C} (c₀ : R₀ ⟶ Limits.pullback b₀ b₀) (bR₀ : R₀ ⟶ Y)
     (h : c₀ ≫ pullback.fst b₀ b₀ ≫ b₀ = bR₀)
     (hν : Mono (pullback.lift (pullback.fst b b ≫ b) (pullback.map b b b₀ b₀ τ τ τY w.symm w.symm)
       (pullback_map_fst_cond b b₀ τ τY w) :
-        pullback b b ⟶ pullback τY (pullback.fst b₀ b₀ ≫ b₀))) :
+        Limits.pullback b b ⟶ Limits.pullback τY (pullback.fst b₀ b₀ ≫ b₀))) :
     Mono (pullback.lift (pullback.fst _ _ ≫ pullback.fst b b ≫ b) (pullback.snd _ c₀) (by
       rw [Category.assoc, Category.assoc, ← Category.assoc (pullback.fst b b),
         pullback_map_fst_cond b b₀ τ τY w,
         ← h, ← Category.assoc, pullback.condition, Category.assoc]) :
-        pullback (pullback.map b b b₀ b₀ τ τ τY w.symm w.symm) c₀ ⟶ pullback τY bR₀) := by
+        Limits.pullback (pullback.map b b b₀ b₀ τ τ τY w.symm w.symm) c₀ ⟶ Limits.pullback τY bR₀) := by
   refine mono_pullback_lift_of _ _ _ fun x y h₁ h₂ => ?_
   apply pullback.hom_ext _ h₂
   refine (cancel_mono (pullback.lift (pullback.fst b b ≫ b)
@@ -300,8 +301,9 @@ end SubPullback
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A fibre product of closed immersions is a closed immersion.** If `κ₁ : A₁ ⟶ P₁` and
 `κ₂ : A₂ ⟶ P₂` are closed immersions over `Z`, then so is `A₁ ×_Z A₂ ⟶ P₁ ×_Z P₂`. -/
@@ -312,14 +314,14 @@ theorem isClosedImmersion_pullback_map {A₁ A₂ P₁ P₂ Z : (BigFppfOver B S
       (Category.comp_id _) (Category.comp_id _)) := by
   have hBC := isClosedImmersion_isStableUnderBaseChange B S hS
   -- `A₁ ×_Z A₂ ⟶ P₁ ×_Z A₂` is a base change of `κ₁`
-  let m₁ : pullback (κ₁ ≫ p₁) (κ₂ ≫ p₂) ⟶ pullback p₁ (κ₂ ≫ p₂) :=
+  let m₁ : Limits.pullback (κ₁ ≫ p₁) (κ₂ ≫ p₂) ⟶ Limits.pullback p₁ (κ₂ ≫ p₂) :=
     pullback.map _ _ _ _ κ₁ (𝟙 _) (𝟙 Z) (Category.comp_id _) (by simp)
   have sq₁ : IsPullback m₁ (pullback.fst _ _) (pullback.fst _ _) κ₁ := by
     refine IsPullback.of_right (h₁₂ := pullback.snd _ _) (h₂₂ := p₁) ?_
       (by simp [m₁]) (IsPullback.of_hasPullback p₁ (κ₂ ≫ p₂)).flip
     simpa [m₁] using (IsPullback.of_hasPullback (κ₁ ≫ p₁) (κ₂ ≫ p₂)).flip
   -- `P₁ ×_Z A₂ ⟶ P₁ ×_Z P₂` is a base change of `κ₂`
-  let m₂ : pullback p₁ (κ₂ ≫ p₂) ⟶ pullback p₁ p₂ :=
+  let m₂ : Limits.pullback p₁ (κ₂ ≫ p₂) ⟶ Limits.pullback p₁ p₂ :=
     pullback.map _ _ _ _ (𝟙 _) κ₂ (𝟙 Z) (by simp) (Category.comp_id _)
   have sq₂ : IsPullback m₂ (pullback.snd _ _) (pullback.snd _ _) κ₂ := by
     refine IsPullback.of_right (h₁₂ := pullback.fst _ _) (h₂₂ := p₂) ?_
@@ -341,13 +343,13 @@ of `U ×_Y U ⟶ Y`. -/
 theorem isAffineHom_pullback_map_of_isClosedImmersion
     {U' U Y' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : U' ⟶ Y') (b₀ : U ⟶ Y) (τ : U' ⟶ U)
     (τY : Y' ⟶ Y) (w : τ ≫ b₀ = b ≫ τY) (hτY : IsAffineHom B S hS τY)
-    (hκ : IsClosedImmersion B S hS (pullback.lift b τ w.symm : U' ⟶ pullback τY b₀)) :
+    (hκ : IsClosedImmersion B S hS (pullback.lift b τ w.symm : U' ⟶ Limits.pullback τY b₀)) :
     IsAffineHom B S hS (pullback.map b b b₀ b₀ τ τ τY w.symm w.symm) := by
-  let κ : U' ⟶ pullback τY b₀ := pullback.lift b τ w.symm
+  let κ : U' ⟶ Limits.pullback τY b₀ := pullback.lift b τ w.symm
   have hκq : κ ≫ pullback.fst τY b₀ = b := pullback.lift_fst _ _ _
   have hκs : κ ≫ pullback.snd τY b₀ = τ := pullback.lift_snd _ _ _
   -- the closed immersion `U' ×_{Y'} U' ⟶ P ×_{Y'} P`, `P = Y' ×_Y U`
-  let m : pullback b b ⟶ pullback (pullback.fst τY b₀) (pullback.fst τY b₀) :=
+  let m : Limits.pullback b b ⟶ Limits.pullback (pullback.fst τY b₀) (pullback.fst τY b₀) :=
     pullback.map _ _ _ _ κ κ (𝟙 Y') (by rw [Category.comp_id, hκq])
       (by rw [Category.comp_id, hκq])
   have hm : IsClosedImmersion B S hS m := by
@@ -361,7 +363,7 @@ theorem isAffineHom_pullback_map_of_isClosedImmersion
   have c₂ : pullback.snd (pullback.fst τY b₀) (pullback.fst τY b₀) ≫ pullback.snd τY b₀ ≫ b₀ =
       pullback.fst (pullback.fst τY b₀) (pullback.fst τY b₀) ≫ pullback.fst τY b₀ ≫ τY := by
     rw [← pullback.condition, ← Category.assoc, ← pullback.condition, Category.assoc]
-  let n : pullback (pullback.fst τY b₀) (pullback.fst τY b₀) ⟶ pullback b₀ b₀ :=
+  let n : Limits.pullback (pullback.fst τY b₀) (pullback.fst τY b₀) ⟶ Limits.pullback b₀ b₀ :=
     pullback.lift (pullback.fst _ _ ≫ pullback.snd _ _) (pullback.snd _ _ ≫ pullback.snd _ _)
       (by simp only [Category.assoc]; rw [c₁, c₂])
   have hn₁ : n ≫ pullback.fst b₀ b₀ = pullback.fst _ _ ≫ pullback.snd τY b₀ :=
@@ -404,8 +406,8 @@ theorem isAffineHom_pullback_map_of_isClosedImmersion
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   {D : NoetherianLimitSystem B S hS hZ I}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
 
@@ -468,8 +470,8 @@ theorem mono_lift_toStageBase (G : GoodDiagram B S hS hZ D pX) {i₀ : I} (le : 
     Mono (pullback.lift ((Over.map (homOfLE le).op ⋙ imageSystem G).map a)
       ((toStageBase G le).app j) ((toStageBase G le).naturality a) :
       (Over.map (homOfLE le).op ⋙ imageSystem G).obj j ⟶
-        pullback ((toStageBase G le).app k) ((Over.forget (op i₀) ⋙ D.system).map a)) := by
-  refine mono_pullback_lift_of _ _ _ fun {W} x y h₁ h₂ => ?_
+        Limits.pullback ((toStageBase G le).app k) ((Over.forget (op i₀) ⋙ D.system).map a)) := by
+  refine CategoryTheory.Limits.mono_pullback_lift_of _ _ _ fun {W} x y h₁ h₂ => ?_
   refine (cancel_mono (stageImage G ((Over.map (homOfLE le).op).obj j)).ι).1
     (pullback.hom_ext ?_ ?_)
   · simpa only [toStageBase_app, Category.assoc] using h₂
@@ -484,11 +486,12 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open Space Space.GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
   {D : NoetherianLimitSystem B S hS hZ I}
 
 namespace LimitDescent
@@ -513,7 +516,7 @@ noncomputable abbrev objectsToBaseTail : Δ.objectsTail ⟶ Δ.baseTail :=
 
 /-- The fibre squares `U_i ×_{Y_i} U_i`. -/
 noncomputable abbrev pairsTail : {j : I // Δ.index ≤ j}ᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  selfPullbackFunctor Δ.objectsToBaseTail
+  CategoryTheory.Limits.selfPullbackFunctor Δ.objectsToBaseTail
 
 /-- The morphisms `(s_i, t_i) : R_i ⟶ U_i ×_{Y_i} U_i`. -/
 noncomputable def relationTail : Δ.arrowsTail ⟶ Δ.pairsTail where
@@ -558,12 +561,12 @@ theorem objectsCone_π_toBase (k : {j : I // Δ.index ≤ j}ᵒᵖ) :
 
 /-- The cone `U ×_Y U ⟶ U_i ×_{Y_i} U_i`. -/
 noncomputable abbrev pairsCone : Cone Δ.pairsTail :=
-  selfPullbackCone (b := Δ.objectsToBaseTail) (cX := Δ.objectsCone) (cY := Δ.baseCone)
+  CategoryTheory.Limits.selfPullbackCone (b := Δ.objectsToBaseTail) (cX := Δ.objectsCone) (cY := Δ.baseCone)
     G.objectsToBase.hom Δ.objectsCone_π_toBase
 
 /-- `U ×_Y U = lim U_i ×_{Y_i} U_i`. -/
 noncomputable def isLimitPairsCone : IsLimit Δ.pairsCone :=
-  isLimitSelfPullbackCone (b := Δ.objectsToBaseTail) (cX := Δ.objectsCone) (cY := Δ.baseCone)
+  CategoryTheory.Limits.isLimitSelfPullbackCone (b := Δ.objectsToBaseTail) (cX := Δ.objectsCone) (cY := Δ.baseCone)
     G.objectsToBase.hom Δ.objectsCone_π_toBase Δ.isLimitObjectsCone Δ.isLimitBaseCone
 
 /-- The initial stage of the tail. -/
@@ -589,7 +592,7 @@ theorem isPullback_relationMap_stage :
   have hsP : IsPullback πR G.source.hom s₀ πU := Δ.source_isPullback Δ.index le_rfl
   have hsi : πR ≫ s₀ = G.source.hom ≫ πU := Δ.source.induces _
   have hti : πR ≫ t₀ = G.target.hom ≫ πU := Δ.target.induces _
-  let κ : G.objects.obj ⟶ pullback (D.limitCone.π.app (op Δ.index)) b₀ :=
+  let κ : G.objects.obj ⟶ Limits.pullback (D.limitCone.π.app (op Δ.index)) b₀ :=
     pullback.lift G.objectsToBase.hom πU hp
   have hκ : Mono κ :=
     mono_of_isClosedImmersion B S hS _ (Δ.isClosedImmersion_objects Δ.index le_rfl)
@@ -629,7 +632,7 @@ theorem isPullback_relationMap_stage :
 /-- **`X_i ⟶ Y_i ×_{Y_k} X_k` is a closed immersion** for a diagram `GX` and stages
 `GX.index ≤ k ≤ i`: the scheme-theoretic image `X_i` sits inside the closed subspace
 `Y_i ×_{Y_k} X_k` of the base-changed model. -/
-theorem _root_.AlgebraicGeometry.Space.GoodDiagram.isClosedImmersion_lift_imageSystem_map
+theorem _root_.Stacks.AlgebraicGeometry.Space.GoodDiagram.isClosedImmersion_lift_imageSystem_map
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
     (GX : GoodDiagram B S hS hZ D pX) {k i : I} (hk : GX.index ≤ k) (hki : k ≤ i) :
     Space.IsClosedImmersion B S hS (pullback.lift
@@ -638,7 +641,7 @@ theorem _root_.AlgebraicGeometry.Space.GoodDiagram.isClosedImmersion_lift_imageS
         Over.mk (homOfLE (hk.trans hki)).op ⟶ Over.mk (homOfLE hk).op))
       (by rw [imageSystem_map_ι_assoc, stageTargetMap_fst, Category.assoc]; rfl) :
         (imageSystem GX).obj (Over.mk (homOfLE (hk.trans hki)).op) ⟶
-          pullback (D.system.map (homOfLE hki).op)
+          Limits.pullback (D.system.map (homOfLE hki).op)
             ((stageImage GX (Over.mk (homOfLE hk).op)).ι ≫ pullback.fst _ _)) :=
   isClosedImmersion_lift_stage GX hk (D.system.map (homOfLE hki).op)
     (D.system.map (homOfLE (hk.trans hki)).op)
@@ -694,8 +697,8 @@ theorem isAbsolutelyQuasiSeparated_pairsTail_initial
 `(s_k, t_k) : R_k ⟶ U_k ×_{Y_k} U_k` to the limit, at the stage `k = Δ.index`, with target written
 as `(U ×_Y U) ×_{U_k ×_{Y_k} U_k} (U_k ×_{Y_k} U_k)`. -/
 noncomputable abbrev relationLimitMap :
-    pullback (limit.π Δ.pairsTail (op Δ.tailInitial)) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
-      pullback (limit.π Δ.pairsTail (op Δ.tailInitial)) (𝟙 (Δ.pairsTail.obj (op Δ.tailInitial))) :=
+    Limits.pullback (limit.π Δ.pairsTail (op Δ.tailInitial)) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
+      Limits.pullback (limit.π Δ.pairsTail (op Δ.tailInitial)) (𝟙 (Δ.pairsTail.obj (op Δ.tailInitial))) :=
   pullback.lift (pullback.fst _ _)
     (pullback.snd _ _ ≫ Δ.relationTail.app (op Δ.tailInitial))
     (by rw [Category.assoc, Category.comp_id]; exact pullback.condition)
@@ -767,8 +770,8 @@ theorem siteContainsBaseChangeLimits_pairsTail
     rw [← tailFunctor_comp_forget_eq] at h
     exact h
   exact SiteContainsBaseChangeLimits.of_mono_lift hbase (fun f => D.transition_affine _)
-    (selfPullbackToBase Δ.objectsToBaseTail)
-    (fun f => mono_lift_selfPullbackToBase Δ.objectsToBaseTail
+    (CategoryTheory.Limits.selfPullbackToBase Δ.objectsToBaseTail)
+    (fun f => CategoryTheory.Limits.mono_lift_selfPullbackToBase Δ.objectsToBaseTail
       (fun a => mono_lift_toStageBase Δ.objects Δ.le_objects ((tailFunctor Δ.index).map a)) f)
 
 variable {Δ} in
@@ -819,13 +822,13 @@ theorem eventually_isProper_relationTail
     (pullback.fst (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)))
     (pullback.snd (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)) ≫
       Δ.relationTail.app (op Δ.tailInitial)) _ :
-    pullback (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
-      pullback (Δ.pairsTail.map (homOfLE hj).op) (𝟙 (Δ.pairsTail.obj (op Δ.tailInitial)))) at hP
+    Limits.pullback (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
+      Limits.pullback (Δ.pairsTail.map (homOfLE hj).op) (𝟙 (Δ.pairsTail.obj (op Δ.tailInitial)))) at hP
   refine ⟨j, fun k hjk => ?_⟩
   have hk : Δ.tailInitial ≤ k := hj.trans hjk
   have hWalg : ∀ l, IsAlgebraicSpace B S hS (Δ.pairsTail.obj l) := Δ.isAlgebraicSpace_pairsTail
   have hXalg : ∀ (l : {j : I // Δ.index ≤ j}) (hl : Δ.tailInitial ≤ l),
-      IsAlgebraicSpace B S hS (pullback (Δ.pairsTail.map (homOfLE hl).op)
+      IsAlgebraicSpace B S hS (Limits.pullback (Δ.pairsTail.map (homOfLE hl).op)
         (Δ.relationTail.app (op Δ.tailInitial))) := fun l _ =>
     isAlgebraicSpace_pullback B S hS _ _ (hWalg _) hRalg (hWalg _)
   -- the base change of `(s₀, t₀)` to the stage `j` is proper
@@ -847,8 +850,8 @@ theorem eventually_isProper_relationTail
   have sqk : IsPullback
       (pullback.lift (pullback.fst _ _ ≫ Δ.pairsTail.map (homOfLE hjk).op) (pullback.snd _ _)
         (by rw [Category.assoc, hmap, pullback.condition]) :
-          pullback (Δ.pairsTail.map (homOfLE hk).op) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
-            pullback (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)))
+          Limits.pullback (Δ.pairsTail.map (homOfLE hk).op) (Δ.relationTail.app (op Δ.tailInitial)) ⟶
+            Limits.pullback (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)))
       (pullback.fst (Δ.pairsTail.map (homOfLE hk).op) (Δ.relationTail.app (op Δ.tailInitial)))
       (pullback.fst (Δ.pairsTail.map (homOfLE hj).op) (Δ.relationTail.app (op Δ.tailInitial)))
       (Δ.pairsTail.map (homOfLE hjk).op) := by
@@ -869,15 +872,15 @@ theorem eventually_isProper_relationTail
   let bR₀ := (stageImage Δ.arrows (Over.mk (homOfLE Δ.le_arrows).op)).ι ≫ pullback.fst _ _
   have hc₀ : c₀ ≫ pullback.fst bU₀ bU₀ ≫ bU₀ = bR₀ :=
     (pullback.lift_fst_assoc _ _ _ _).trans (Δ.source.over_base _)
-  let lam : Δ.arrowsTail.obj (op k) ⟶ pullback (Δ.pairsTail.map a) c₀ :=
+  let lam : Δ.arrowsTail.obj (op k) ⟶ Limits.pullback (Δ.pairsTail.map a) c₀ :=
     pullback.lift (Δ.relationTail.app (op k)) (Δ.arrowsTail.map a)
       (Δ.relationTail.naturality a).symm
   have hlam : lam ≫ pullback.fst _ _ = Δ.relationTail.app (op k) := pullback.lift_fst _ _ _
   have hκU := isClosedImmersion_lift_imageSystem_map Δ.objects Δ.le_objects k.property
   have hκR := isClosedImmersion_lift_imageSystem_map Δ.arrows Δ.le_arrows k.property
-  have hν := mono_lift_pullback_map bU bU₀ (Δ.objectsTail.map a) (Δ.baseTail.map a)
+  have hν := CategoryTheory.Limits.mono_lift_pullback_map bU bU₀ (Δ.objectsTail.map a) (Δ.baseTail.map a)
     (Δ.objectsToBaseTail.naturality a) (mono_of_isClosedImmersion B S hS _ hκU)
-  have hμ := mono_lift_pullback_fst bU bU₀ (Δ.objectsTail.map a) (Δ.baseTail.map a)
+  have hμ := CategoryTheory.Limits.mono_lift_pullback_fst bU bU₀ (Δ.objectsTail.map a) (Δ.baseTail.map a)
     (Δ.objectsToBaseTail.naturality a) c₀ bR₀ hc₀ hν
   have hlamc : Space.IsClosedImmersion B S hS lam := by
     refine @isClosedImmersion_of_comp_mono B S hS _ _ _ lam _ hμ ?_
@@ -920,3 +923,4 @@ end LimitDescent
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -44,7 +44,7 @@ normalizations, and `j^!` is restriction ([Stacks, Tag 0AU0]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -143,7 +143,7 @@ end NormalizedOnOpens
 
 namespace UpperShriek
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- For an open immersion `j : X ⟶ Y`, `j^! K` of the formalism of compactifications is the
 derived restriction `K|_X` of `K`, as objects of `D(𝒪_X)` ([Stacks, Tag 0AU0]). -/

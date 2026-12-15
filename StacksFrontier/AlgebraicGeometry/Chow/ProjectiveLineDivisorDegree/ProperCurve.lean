@@ -42,7 +42,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero
     (k : Type u) [Field k] (C : ChowSituation.{u})
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (f : (rationalFunctions X)ˣ) :
     properPushforward C c (𝟙 C.S) c (by simp) 0
@@ -63,7 +63,7 @@ theorem principalDivisorDegree_eq_zero_of_isProper
     (k : Type u) [Field k] (C : ChowSituation.{u})
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X] [IsLocallyNoetherian X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (f : (rationalFunctions X)ˣ) :
     principalDivisorDegree c ((rationalFunctionsEquivFunctionField X).val ↑f) = 0 := by

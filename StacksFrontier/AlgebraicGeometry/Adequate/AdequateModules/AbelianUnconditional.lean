@@ -57,7 +57,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### Cokernels and colimits of adequate modules -/
 
@@ -68,9 +68,9 @@ private theorem isAdequate_of_iso_sheafification
     (G : SheafOfModules.{max u m} B.structureSheaf)
     (e : (sheafification.{u, m} B).obj P ≅ G)
     (hP : ∀ (A : CommRingCat.{u}) (f : Spec A ⟶ S),
-      schemeSizeBelow B.cutoff (Spec A) →
+      AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A) →
         AdequateFunctor.IsAdequate
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
           (presheafAffineSectionFunctor B P A f)) :
     IsAdequate B G :=
   (adequate.{u, max u m} B).prop_of_iso e

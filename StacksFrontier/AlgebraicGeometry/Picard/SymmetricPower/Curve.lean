@@ -52,13 +52,13 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **The Hilbert functor of points of a curve is representable** in every degree: Stacks
 Tag 0B9A over the affine base `Spec k`, whose hypothesis is that finitely many points of a curve
 lie in a common affine open (Stacks Tag 09NN). -/
-instance isRepresentable_hilbPresheaf_of_isCurve [IsCurve k f] (d : ℕ) :
+instance isRepresentable_hilbPresheaf_of_isCurve [AlgebraicGeometry.IsCurve k f] (d : ℕ) :
     (hilbPresheaf (Over.mk f) d).IsRepresentable :=
   isRepresentable_hilbPresheaf_of_affineOpens (Over.mk f) d (hilbertHypothesis_of_isCurve f d)
 
 /-- **Some `k`-scheme represents the Hilbert functor of points of degree `d` of a curve**:
 the Hilbert scheme `hilbOver (Over.mk f) d`. -/
-theorem exists_representsHilbertFunctorOfRank_of_isCurve [IsCurve k f] (d : ℕ) :
+theorem exists_representsHilbertFunctorOfRank_of_isCurve [AlgebraicGeometry.IsCurve k f] (d : ℕ) :
     ∃ H : Over (Spec (.of k)), Nonempty (RepresentsHilbertFunctorOfRank (Over.mk f) H d) :=
   ⟨hilbOver (Over.mk f) d, ⟨representsHilbOver (Over.mk f) d⟩⟩
 
@@ -66,12 +66,12 @@ theorem exists_representsHilbertFunctorOfRank_of_isCurve [IsCurve k f] (d : ℕ)
 dimension `d`** (part (1) of Stacks Tag 0B9I, for the Hilbert scheme `hilbOver (Over.mk f) d`):
 for `k` algebraically closed, `Hilb^d_{X/k}` is proper over `k`, smooth of relative dimension
 `d`, irreducible and integral, of dimension `d`. -/
-theorem hilbOver_isProper_smooth_irreducible_dim [IsAlgClosed k] [IsCurve k f] [Smooth f]
+theorem hilbOver_isProper_smooth_irreducible_dim [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f]
     [IsProper f] (d : ℕ) :
     IsProper (hilbOver (Over.mk f) d).hom ∧
       SmoothOfRelativeDimension d (hilbOver (Over.mk f) d).hom ∧
       IrreducibleSpace (hilbOver (Over.mk f) d).left ∧
-      IsIntegral (hilbOver (Over.mk f) d).left ∧
+      AlgebraicGeometry.IsIntegral (hilbOver (Over.mk f) d).left ∧
       topologicalKrullDim (hilbOver (Over.mk f) d).left = d :=
   hilbertScheme_isProper_smooth_irreducible_dim f (fun e => hilbOver (Over.mk f) e)
     (fun e => representsHilbOver (Over.mk f) e) d

@@ -88,7 +88,7 @@ cohomological degree: placing it in degree `n` is a shift of placing it in degre
 @[stacks 0B4R "in (2), the integer n can be any integer"]
 theorem isDualizingModule_iff_forall_isDualizingComplex {X : Scheme.{u}} [IsLocallyNoetherian X]
     (ω : X.Modules) :
-    IsDualizingModule ω ↔ ω.IsCoherent ∧
+    IsDualizingModule ω ↔ (Root.SheafOfModules.IsCoherent ω) ∧
       ∀ n : ℤ, IsDualizingComplex ((DerivedCategory.singleFunctor X.Modules n).obj ω) := by
   refine ⟨fun ⟨hc, m, hm⟩ => ⟨hc, fun n => ?_⟩, fun ⟨hc, h⟩ => ⟨hc, 0, h 0⟩⟩
   exact isDualizingComplex_of_iso
@@ -141,7 +141,7 @@ theorem exists_isDualizingComplex_iff_exists_isDualizingRingModule (A : Type u) 
   · rintro ⟨K, hK⟩
     obtain ⟨d, hd⟩ := Dualizing.exists_homology_concentrated_of_isMaximalCohenMacaulay_self.{u, v}
       K hK ((isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay A).mp
-        (isCohenMacaulayLocalRing_of_isNormalRing_of_ringKrullDim_eq_two
+        (AlgebraicGeometry.isCohenMacaulayLocalRing_of_isNormalRing_of_ringKrullDim_eq_two
           (IsNormalRing.of_isIntegrallyClosed A) hA))
     let e := (DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero K d hd).some
     exact ⟨(DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) d).obj K, inferInstance,
@@ -194,7 +194,7 @@ and `g : W ⟶ S` proper with `W` a connected normal scheme of dimension two. Th
 dualizing module `H^{-2}(g^!ω_S^•)` of [Stacks, Tag 0AWI] is coherent and, placed in degree `-2`,
 is the dualizing complex `g^!ω_S^•`. -/
 theorem isDualizingModule_relativeDualizingModule_of_isNormalSurface {W : Scheme.{u}}
-    (g : W ⟶ S) [IsProper g] [ConnectedSpace W] (hnormal : IsNormal W)
+    (g : W ⟶ S) [IsProper g] [ConnectedSpace W] (hnormal : AlgebraicGeometry.IsNormal W)
     (hW : topologicalKrullDim W = 2) (ωS : quasiCoherentDerivedCategory S)
     (ω : DerivedCategory (ModuleCat.{u} Γ(S, ⊤)))
     (hω : Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
@@ -248,10 +248,10 @@ omit [IsLocalRing A] in
 /-- A modification of `Spec(A)`, for `A` of dimension two, is two-dimensional: a proper
 birational morphism of integral schemes preserves dimension. -/
 theorem topologicalKrullDim_eq_two_of_isModification (hA2 : ringKrullDim A = 2)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f) :
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f) :
     topologicalKrullDim X = 2 := by
   have : IsProper f := hf.isProper
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   have h : topologicalKrullDim X = ringKrullDim A := by
     rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
     exact hf.isBirational.topologicalKrullDim_eq_of_isClosedMap f.isClosedMap
@@ -266,18 +266,18 @@ dualizing module. -/
 @[stacks 0B4R "if A has a dualizing module, so does every normal modification X of Spec(A)"]
 theorem exists_isDualizingModule_of_isModification (hA2 : ringKrullDim A = 2)
     (hA : ∃ ωA : (Spec (.of A)).Modules, IsDualizingModule ωA)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f) [IsNormal X] :
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f) [AlgebraicGeometry.IsNormal X] :
     haveI : IsProper f := hf.isProper
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     ∃ ωX : X.Modules, IsDualizingModule ωX := by
   have : IsProper f := hf.isProper
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : ConnectedSpace X := (irreducibleSpace_of_isIntegral X).connectedSpace
   let := isNoetherianRing_globalSections_spec A
   let := isLocalRing_globalSections_spec A
   obtain ⟨ωS, ω, hω, hmodel⟩ := exists_isNormalizedDualizingComplex_of_isDualizingModule A hA
-  exact ⟨_, isDualizingModule_relativeDualizingModule_of_isNormalSurface f ‹IsNormal X›
+  exact ⟨_, isDualizingModule_relativeDualizingModule_of_isNormalSurface f ‹AlgebraicGeometry.IsNormal X›
     (topologicalKrullDim_eq_two_of_isModification hA2 f hf) ωS ω hω hmodel⟩
 
 /-- **`ω_A[2]` is the normalized dualizing complex of `Spec(A)`, for every dualizing module
@@ -310,7 +310,7 @@ theorem exists_isNormalizedDualizingComplex_single_neg_two (hA2 : ringKrullDim A
     (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
   have hCM : IsCohenMacaulayLocalRing Γ(Spec (.of A), ⊤) :=
     (isCohenMacaulayLocalRing_iff_of_ringEquiv e).mp
-      (isCohenMacaulayLocalRing_of_isNormalRing_of_ringKrullDim_eq_two
+      (AlgebraicGeometry.isCohenMacaulayLocalRing_of_isNormalRing_of_ringKrullDim_eq_two
         (IsNormalRing.of_isIntegrallyClosed A) hA2)
   have hdim : ringKrullDim Γ(Spec (.of A), ⊤) = 2 :=
     (ringKrullDim_eq_of_ringEquiv e).symm.trans hA2
@@ -361,12 +361,12 @@ of `X` normalized relative to `ω_A[2]`, which is the convention fixed by the re
   in degree zero"]
 theorem exists_normalized_isDualizingModule_of_isModification (hA2 : ringKrullDim A = 2)
     (ωA : (Spec (.of A)).Modules) (hωA : IsDualizingModule ωA)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsModification f) [IsNormal X] :
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : AlgebraicGeometry.IsModification f) [AlgebraicGeometry.IsNormal X] :
     haveI : IsProper f := hf.isProper
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     letI := isNoetherianRing_globalSections_spec A
     letI := isLocalRing_globalSections_spec A
-    haveI : ωA.IsCoherent := hωA.1
+    haveI : (Root.SheafOfModules.IsCoherent ωA) := hωA.1
     (∃ ω : DerivedCategory (ModuleCat.{u} Γ(Spec (.of A), ⊤)),
       Dualizing.IsNormalizedDualizingComplex.{u, u} ω ∧
         IsTildeModelOnAnyModel ((DerivedCategory.singleFunctor _ (-2)).obj ωA) ⊤
@@ -377,15 +377,15 @@ theorem exists_normalized_isDualizingModule_of_isModification (hA2 : ringKrullDi
         (singleQuasiCoherent ωA (isQuasicoherent_of_isCoherent ωA) 0)).obj ≅
           (DerivedCategory.singleFunctor X.Modules 0).obj ωX) := by
   have : IsProper f := hf.isProper
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : ConnectedSpace X := (irreducibleSpace_of_isIntegral X).connectedSpace
   let := isNoetherianRing_globalSections_spec A
   let := isLocalRing_globalSections_spec A
-  have : ωA.IsCoherent := hωA.1
+  have : (Root.SheafOfModules.IsCoherent ωA) := hωA.1
   have : ConnectedSpace (Spec (.of A)) := (irreducibleSpace_of_isIntegral _).connectedSpace
-  have hSnormal : IsNormal (Spec (.of A)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
+  have hSnormal : AlgebraicGeometry.IsNormal (Spec (.of A)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
   have hSdim : topologicalKrullDim (Spec (.of A)) = 2 := by
     rw [← hA2, ← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
     rfl
@@ -403,11 +403,11 @@ theorem exists_normalized_isDualizingModule_of_isModification (hA2 : ringKrullDi
       (isQuasicoherent_relativeDualizingModule _ _ ωS) 0 :=
     ObjectProperty.isoMk _ ((DerivedCategory.singleFunctor (Spec (.of A)).Modules 0).mapIso iA.symm)
   refine ⟨⟨ω, hω, hmodel⟩, _,
-    isDualizingModule_relativeDualizingModule_of_isNormalSurface f ‹IsNormal X› hXdim ωS ω hω
+    isDualizingModule_relativeDualizingModule_of_isNormalSurface f ‹AlgebraicGeometry.IsNormal X› hXdim ωS ω hω
       hmodel', ⟨?_⟩⟩
   exact (ObjectProperty.ι _).mapIso ((twistedInverseImage f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).mapIso jA) ≪≫
-    Stacks.BlowupTwistUnit.normalizedIsoOfIsNormalSurface hSnormal hSdim f ‹IsNormal X› hXdim
+    Stacks.BlowupTwistUnit.normalizedIsoOfIsNormalSurface hSnormal hSdim f ‹AlgebraicGeometry.IsNormal X› hXdim
       ωS ω hω hmodel'
 
 end Modification

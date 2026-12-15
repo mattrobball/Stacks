@@ -103,7 +103,7 @@ def chart : U.toScheme ⟶ (Proj.basicOpen 𝒜 f).toScheme :=
   R.toSpecAway hd ≫ (Proj.basicOpenIsoSpec 𝒜 f hf hd).inv
 
 /-- The chart morphism read as a morphism into `Proj 𝒜`. -/
-def chartToProj : U.toScheme ⟶ Proj 𝒜 :=
+def chartToProj : U.toScheme ⟶ AlgebraicGeometry.Proj 𝒜 :=
   R.toSpecAway hd ≫ Proj.awayι 𝒜 f hf hd
 
 /-- **The chart morphism factors the morphism into `Proj 𝒜` through `D₊(f)`.** -/

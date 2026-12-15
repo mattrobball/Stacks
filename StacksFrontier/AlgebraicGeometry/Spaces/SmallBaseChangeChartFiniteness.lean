@@ -81,15 +81,17 @@ about the chosen witness that `AlgebraicGeometry.Space.smallBaseChange` is built
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category over `S` representing a morphism of algebraic spaces
 of finite presentation is of finite presentation.**  This is the converse of
@@ -175,3 +177,4 @@ theorem finitePresentation_baseChangeChartHom (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

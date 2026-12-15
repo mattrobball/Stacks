@@ -39,13 +39,15 @@ source through Stacks 0ES8 and the vanishing of Chern classes above the rank).
 * [Stacks Project, Tag 0ERZ](https://stacks.math.columbia.edu/tag/0ERZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -136,3 +138,4 @@ theorem chernClass_eq_of_shortExact_tensorUnit (hX : D.IsGood sX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

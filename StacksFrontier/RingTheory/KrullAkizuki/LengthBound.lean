@@ -50,6 +50,7 @@ every nonzero element $x \in R$:
   $R$-submodule of $K^{\oplus r}$.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Pointwise
@@ -484,3 +485,4 @@ theorem length_quot_smul_le_mul_length_quot_span
   exact length_quotSMulTop_le_pi x hx r M
 
 end
+end Stacks

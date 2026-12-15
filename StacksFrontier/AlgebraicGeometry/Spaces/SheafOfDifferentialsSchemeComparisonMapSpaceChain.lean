@@ -63,15 +63,17 @@ variables, so nothing is unified against the goal.
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Bridges
 
@@ -89,7 +91,7 @@ theorem eq_of_eq_representedOpensObj
     (N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property)
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (x y : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj N, P))
     (h : (x : (N.val.obj (op (representedOpensObj B S hS C P)))) = y) : x = y := h
 
@@ -103,7 +105,7 @@ theorem eq_trans_representedOpensObj
     (N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property)
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (x y z : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj N, P))
     (h₁ : x = y) (h₂ : (y : (N.val.obj (op (representedOpensObj B S hS C P)))) = z) : x = z :=
   h₁.trans h₂
@@ -116,7 +118,7 @@ theorem eq_representedOpensObj_of_eq
     (N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property)
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (x y : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj N, P))
     (h : x = y) : (x : (N.val.obj (op (representedOpensObj B S hS C P)))) = y := h
 
@@ -129,7 +131,7 @@ theorem eq_representedOpensObj_trans
     (N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property)
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (x y : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj N, P))
     (z : (N.val.obj (op (representedOpensObj B S hS C P))))
     (h₁ : x = y) (h₂ : (y : (N.val.obj (op (representedOpensObj B S hS C P)))) = z) :
@@ -159,7 +161,7 @@ theorem congrArg_val_app_representedOpensObj_of_zariski {C : BigFppfOver B S hS}
     {N N' : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property} (h : N ⟶ N')
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     {x y : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
-          _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj N, P)}
     (e : x = y) :
     (h.val.app (op (representedOpensObj B S hS C P))).hom x =
@@ -182,27 +184,27 @@ theorem spaceChain_unit_representedUniversalDerivation {C D : BigFppfOver B S hS
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (a : Γ(((BigFppfOver.toScheme B S hS).obj C), P)) :
     ((((representedModuleSiteEquivalence B S hS C).unit.app
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj
                 (Scheme.Hom.relativeDifferentials
                   ((BigFppfOver.toScheme B S hS).map α)))).val.app
-            (op (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (op (SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj C) C.left.property P))).hom
           ((representedAssociatedDerivation B S hS α).d
-              (X := op (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+              (X := op (SmallEtale.opensObj (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj C) C.left.property P))
-            (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+            (((SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj C) C.left.property).hom.app (op P)).hom a)) :
         ((representedRelativeDifferentials B S hS α).val.obj
           (op (representedOpensObj B S hS C P)))) =
       (representedUniversalDerivation B S hS α).d
           (X := op (representedOpensObj B S hS C P))
-        ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+        ((SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj C) C.left.property).obj.map
           ((representedSmallEtaleEquivalence B S hS C).counit.app
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj C) C.left.property P)).op
-          (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+          (((SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj C) C.left.property).hom.app (op P)).hom a)) :=
   zariskiChain_unit_representedUniversalDerivation B S hS α P a
 
@@ -246,12 +248,12 @@ theorem spaceChain_homEquiv_representedDifferentialsComparison (ψ : U ⟶ V) (�
           (op (representedOpensObj B S hS V O)))
         (((structureSharpSet B S hS (schemeSpaceMap ψ)).hom.app
             (op (representedOpensObj B S hS V O)))
-          (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+          (((SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj.map
               ((representedSmallEtaleEquivalence B S hS V).counit.app
-                (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+                (SmallEtale.opensObj (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)).op)
-            ((((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+            ((((SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V) V.left.property).hom.app
                   (op O)).hom a)))) := by
   generalize hf : (representedDifferentialsComparison B S hS χ ≫
@@ -282,12 +284,12 @@ theorem spaceChain_homEquiv_representedDifferentialsComparison (ψ : U ⟶ V) (�
       (representedRelativeDifferentials B S hS (ψ ≫ χ))) O _ _ _ sAB hcarry
   have hG := representedDifferentialsComparison_comp_homEquiv_representedUniversalDerivation
     B S hS ψ χ (op (representedOpensObj B S hS V O))
-    ((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+    ((SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj.map
       ((representedSmallEtaleEquivalence B S hS V).counit.app
-        (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+        (SmallEtale.opensObj (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)).op
-      (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+      (((SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).hom.app (op O)).hom a))
   subst hf
   exact sABC.trans hG
@@ -325,13 +327,13 @@ theorem spaceChain_chartFirst (ψ : U ⟶ V) (χ : V ⟶ W)
           (representedRestrictModuleBaseChangeIso B S hS ψ).inv.app
             (representedRelativeDifferentials B S hS (ψ ≫ χ))).app O
         ((Scheme.Hom.universalRelativeDerivation ((BigFppfOver.toScheme B S hS).map χ)).d a) =
-      (((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (((SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
             ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
               ((modulePushforwardChartIso B S hS (representedSpaceMap B S hS ψ)
                 (relativelyRepresentable_yoneda_map B S hS ψ)).hom.app
                   (representedRelativeDifferentials B S hS (ψ ≫ χ)))) ≫
-          (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          (SmallEtale.restrictModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
                 ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
                     ((smallBaseChangeModulePushforward.{u, u} B S hS
@@ -352,13 +354,13 @@ theorem spaceChain_chartFirst (ψ : U ⟶ V) (χ : V ⟶ W)
             (op (representedOpensObj B S hS V O)))
           (((structureSharpSet B S hS (schemeSpaceMap ψ)).hom.app
               (op (representedOpensObj B S hS V O)))
-            (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+            (((SmallEtale.commRingStructureSheaf
                   (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj.map
                 ((representedSmallEtaleEquivalence B S hS V).counit.app
-                  (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+                  (SmallEtale.opensObj (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)).op)
-              ((((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap
+              ((((SmallEtale.commRingStructureMap
                     (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj V) V.left.property).hom.app
                   (op O)).hom a))))) := by
@@ -389,13 +391,13 @@ theorem spaceChain_chartFirst (ψ : U ⟶ V) (χ : V ⟶ W)
             (op (representedOpensObj B S hS V O)))
           (((structureSharpSet B S hS (schemeSpaceMap ψ)).hom.app
               (op (representedOpensObj B S hS V O)))
-            (((_root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf
+            (((SmallEtale.commRingStructureSheaf
                   (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj.map
                 ((representedSmallEtaleEquivalence B S hS V).counit.app
-                  (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+                  (SmallEtale.opensObj (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj V) V.left.property O)).op)
-              ((((_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap
+              ((((SmallEtale.commRingStructureMap
                     (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj V) V.left.property).hom.app
                   (op O)).hom a))))))
@@ -406,3 +408,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,7 +75,7 @@ theorem isUniversallyCatenary_and_formalFibres_of_isDualizingComplex
     Ring.IsUniversallyCatenary A ∧
       ∀ (z : Spec (CommRingCat.of A))
         (q : PrimeSpectrum ((Spec (CommRingCat.of A)).presheaf.stalk z)),
-        HasSerreCondition ((Spec (CommRingCat.of A)).completedLocalRing z ⊗[
+        HasSerreCondition ((AlgebraicGeometry.Scheme.completedLocalRing (Spec (CommRingCat.of A)) z) ⊗[
           (Spec (CommRingCat.of A)).presheaf.stalk z] q.asIdeal.ResidueField) 1 := by
   obtain ⟨K, hK⟩ := hdualizing
   let e : A ≃+* ULift.{v} A := ULift.ringEquiv.symm

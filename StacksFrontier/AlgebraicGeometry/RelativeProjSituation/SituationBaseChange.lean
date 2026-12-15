@@ -181,7 +181,7 @@ public theorem isPullback_specMap_baseHom {U V : s.base.Opens}
     { toFun := fun a => (s.pieceNat 0).presheaf.map (homOfLE h).op a
       map_add' := fun a b => map_add _ _ _
       map_smul' := fun r a => Scheme.Modules.map_smul (s.pieceNat 0) (homOfLE h) r a }
-  exact isPullback_SpecMap_sections_of_isAffineOpen (s.pieceNat 0) hU hV h (fun _ => rfl) rho
+  exact AlgebraicGeometry.isPullback_SpecMap_sections_of_isAffineOpen (s.pieceNat 0) hU hV h (fun _ => rfl) rho
     (fun _ => rfl) (s.gradeZeroLinearEquiv U).symm (s.gradeZeroLinearEquiv V).symm
     (fun a => by
       have hb : s.gradeZeroLinearEquiv U ((s.gradeZeroLinearEquiv U).symm a) = a :=
@@ -229,7 +229,7 @@ public theorem irrelevant_le_map {U V : s.base.affineOpens} (h : U ≤ V) :
       map_smul' := fun r b =>
         Scheme.Modules.map_smul (s.pieceNat i) (homOfLE (show U.val ≤ V.val from h)) r b }
   have hbc : IsBaseChange ↥Γ(s.base, U.val) rho :=
-    isBaseChange_restrict_of_isAffineOpen (s.pieceNat i) (isAffineOpen V) (isAffineOpen U)
+    AlgebraicGeometry.isBaseChange_restrict_of_isAffineOpen (s.pieceNat i) (isAffineOpen V) (isAffineOpen U)
       h (fun _ => rfl) rho (fun _ => rfl)
   refine hbc.inductionOn (motive := fun b => DirectSum.of (s.sectionPieces U.val) i b ∈
       (((s.chartGrading V)₊).map (s.gradedRestrict h)).toAddSubmonoid) a ?_ ?_ ?_

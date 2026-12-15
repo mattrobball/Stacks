@@ -71,12 +71,14 @@ rewrite uses, so each step is a `congrArg` rather than a `rw`.
 * [Stacks Project, Tag 0A8X](https://stacks.math.columbia.edu/tag/0A8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -286,3 +288,4 @@ theorem sheafHomCyclesOverMap_iCycles_app
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

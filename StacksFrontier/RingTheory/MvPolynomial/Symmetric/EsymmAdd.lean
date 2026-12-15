@@ -38,7 +38,9 @@ product.
 
 @[expose] public section
 
+namespace Stacks
 namespace Multiset
+open scoped _root_.Multiset
 
 section CommSemiring
 
@@ -47,18 +49,18 @@ variable {R : Type*} [CommSemiring R]
 /-- Adjoining an element `a` to `s` gives `e_{k+1}(a :: s) = a e_k(s) + e_{k+1}(s)`. -/
 theorem esymm_cons_succ (a : R) (s : Multiset R) (k : ℕ) :
     (a ::ₘ s).esymm (k + 1) = a * s.esymm k + s.esymm (k + 1) := by
-  simp [esymm, powersetCard_cons, map_map, prod_cons, sum_map_mul_left, add_comm]
+  simp [_root_.Multiset.esymm, _root_.Multiset.powersetCard_cons, _root_.Multiset.map_map, _root_.Multiset.prod_cons, _root_.Multiset.sum_map_mul_left, add_comm]
 
 /-- Every elementary symmetric function of positive degree of the empty multiset is zero. -/
 @[simp]
 theorem esymm_zero_left_succ (k : ℕ) : (0 : Multiset R).esymm (k + 1) = 0 := by
-  simp [esymm, powersetCard_zero_right]
+  simp [_root_.Multiset.esymm, _root_.Multiset.powersetCard_zero_right]
 
 /-- The first elementary symmetric function `e_1(s)` of a multiset is the sum of its elements. -/
 theorem esymm_one_eq_sum (s : Multiset R) : s.esymm 1 = s.sum := by
   induction s using Multiset.induction with
   | empty => simp
-  | cons a s ih => rw [esymm_cons_succ, esymm_zero, ih, sum_cons, mul_one]
+  | cons a s ih => rw [esymm_cons_succ, _root_.Multiset.esymm_zero, ih, _root_.Multiset.sum_cons, mul_one]
 
 /-- The elementary symmetric functions of a union of multisets are the convolution of those of
 the two multisets. -/
@@ -69,7 +71,7 @@ theorem esymm_add (s t : Multiset R) (k : ℕ) :
     cases k with
     | zero => simp
     | succ k =>
-      rw [zero_add, Finset.Nat.sum_antidiagonal_succ, esymm_zero, one_mul, Finset.sum_eq_zero,
+      rw [zero_add, Finset.Nat.sum_antidiagonal_succ, _root_.Multiset.esymm_zero, one_mul, Finset.sum_eq_zero,
         add_zero]
       intro p _
       rw [esymm_zero_left_succ, zero_mul]
@@ -77,8 +79,8 @@ theorem esymm_add (s t : Multiset R) (k : ℕ) :
     cases k with
     | zero => simp
     | succ k =>
-      rw [cons_add, esymm_cons_succ, ih, ih, Finset.Nat.sum_antidiagonal_succ,
-        Finset.Nat.sum_antidiagonal_succ, esymm_zero, esymm_zero, Finset.mul_sum]
+      rw [_root_.Multiset.cons_add, esymm_cons_succ, ih, ih, Finset.Nat.sum_antidiagonal_succ,
+        Finset.Nat.sum_antidiagonal_succ, _root_.Multiset.esymm_zero, _root_.Multiset.esymm_zero, Finset.mul_sum]
       simp only [esymm_cons_succ, add_mul, Finset.sum_add_distrib, mul_assoc]
       ring
 
@@ -92,30 +94,30 @@ theorem esymm_add_two (s t : Multiset R) :
     (s + t).esymm 2 = s.esymm 2 + s.esymm 1 * t.esymm 1 + t.esymm 2 := by
   rw [esymm_add, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.sum_antidiagonal_succ,
     Finset.Nat.antidiagonal_zero]
-  simp only [Finset.sum_singleton, esymm_zero]
+  simp only [Finset.sum_singleton, _root_.Multiset.esymm_zero]
   ring
 
 /-- Translating every element of `s` by `b` adds `|s| b` to the first elementary symmetric
 function. -/
 theorem esymm_one_map_add_const (s : Multiset R) (b : R) :
-    (s.map (· + b)).esymm 1 = s.esymm 1 + card s • b := by
-  simp [esymm_one_eq_sum, sum_map_add]
+    (s.map (· + b)).esymm 1 = s.esymm 1 + _root_.Multiset.card s • b := by
+  simp [esymm_one_eq_sum, _root_.Multiset.sum_map_add]
 
 /-- Adjoining `b` to `t` adds the translate `s.map (· + b)` to the multiset of pairwise sums. -/
 private theorem map_add_product_cons (s t : Multiset R) (b : R) :
     ((s ×ˢ (b ::ₘ t)).map fun p => p.1 + p.2) =
       s.map (· + b) + (s ×ˢ t).map fun p => p.1 + p.2 := by
-  rw [product_cons, map_add, map_map]
+  rw [_root_.Multiset.product_cons, _root_.Multiset.map_add, _root_.Multiset.map_map]
   rfl
 
 /-- The first elementary symmetric function of the multiset of pairwise sums
 `{a + b | a ∈ s, b ∈ t}` is `|t| e_1(s) + |s| e_1(t)`. -/
 theorem esymm_one_map_add_product (s t : Multiset R) :
-    ((s ×ˢ t).map fun p => p.1 + p.2).esymm 1 = card t • s.esymm 1 + card s • t.esymm 1 := by
+    ((s ×ˢ t).map fun p => p.1 + p.2).esymm 1 = _root_.Multiset.card t • s.esymm 1 + _root_.Multiset.card s • t.esymm 1 := by
   induction t using Multiset.induction with
   | empty => simp
   | cons b t ih =>
-    rw [map_add_product_cons, esymm_add_one, ih, card_cons, esymm_cons_succ, esymm_zero, mul_one,
+    rw [map_add_product_cons, esymm_add_one, ih, _root_.Multiset.card_cons, esymm_cons_succ, _root_.Multiset.esymm_zero, mul_one,
       esymm_one_map_add_const, nsmul_add, succ_nsmul]
     abel
 
@@ -138,12 +140,12 @@ private theorem natCast_choose_two_mul_two (n : ℕ) :
 `(|s| - 1) b e_1(s) + C(|s|, 2) b²`. -/
 theorem esymm_two_map_add_const (s : Multiset R) (b : R) :
     (s.map (· + b)).esymm 2 =
-      s.esymm 2 + ((card s : ℤ) - 1) • (b * s.esymm 1) + (card s).choose 2 • b ^ 2 := by
+      s.esymm 2 + ((_root_.Multiset.card s : ℤ) - 1) • (b * s.esymm 1) + (_root_.Multiset.card s).choose 2 • b ^ 2 := by
   induction s using Multiset.induction with
   | empty => simp
   | cons a s ih =>
-    rw [map_cons, esymm_cons_succ, ih, esymm_one_map_add_const, esymm_cons_succ,
-      esymm_cons_succ, esymm_zero, card_cons, Nat.choose_succ_succ', Nat.choose_one_right]
+    rw [_root_.Multiset.map_cons, esymm_cons_succ, ih, esymm_one_map_add_const, esymm_cons_succ,
+      esymm_cons_succ, _root_.Multiset.esymm_zero, _root_.Multiset.card_cons, Nat.choose_succ_succ', Nat.choose_one_right]
     simp only [zsmul_eq_mul, nsmul_eq_mul]
     push_cast
     ring
@@ -154,16 +156,16 @@ theorem esymm_two_map_add_const (s : Multiset R) (b : R) :
   `n e_2(s) + r e_2(t) + C(n, 2) e_1(s)² + (r n - 1) e_1(s) e_1(t) + C(r, 2) e_1(t)²`. -/
 theorem esymm_two_map_add_product (s t : Multiset R) :
     ((s ×ˢ t).map fun p => p.1 + p.2).esymm 2 =
-      card t • s.esymm 2 + card s • t.esymm 2 + (card t).choose 2 • s.esymm 1 ^ 2 +
-        ((card s * card t : ℤ) - 1) • (s.esymm 1 * t.esymm 1) +
-          (card s).choose 2 • t.esymm 1 ^ 2 := by
+      _root_.Multiset.card t • s.esymm 2 + _root_.Multiset.card s • t.esymm 2 + (_root_.Multiset.card t).choose 2 • s.esymm 1 ^ 2 +
+        ((_root_.Multiset.card s * _root_.Multiset.card t : ℤ) - 1) • (s.esymm 1 * t.esymm 1) +
+          (_root_.Multiset.card s).choose 2 • t.esymm 1 ^ 2 := by
   induction t using Multiset.induction with
   | empty => simp
   | cons b t ih =>
-    have hn := natCast_choose_two_mul_two (R := R) (card s)
+    have hn := natCast_choose_two_mul_two (R := R) (_root_.Multiset.card s)
     rw [map_add_product_cons, esymm_add_two, esymm_one_map_add_product, ih,
-      esymm_one_map_add_const, esymm_two_map_add_const, card_cons, esymm_cons_succ,
-      esymm_cons_succ, esymm_zero, Nat.choose_succ_succ', Nat.choose_one_right]
+      esymm_one_map_add_const, esymm_two_map_add_const, _root_.Multiset.card_cons, esymm_cons_succ,
+      esymm_cons_succ, _root_.Multiset.esymm_zero, Nat.choose_succ_succ', Nat.choose_one_right]
     simp only [zsmul_eq_mul, nsmul_eq_mul]
     push_cast
     linear_combination (-(b * t.esymm 1)) * hn
@@ -171,3 +173,4 @@ theorem esymm_two_map_add_product (s t : Multiset R) :
 end CommRing
 
 end Multiset
+end Stacks

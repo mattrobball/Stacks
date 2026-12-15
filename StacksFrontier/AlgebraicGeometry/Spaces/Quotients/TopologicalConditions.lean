@@ -78,17 +78,19 @@ conditions that do not need it discard it.
 * [Stacks Project, Tag 04A4](https://stacks.math.columbia.edu/tag/04A4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -169,7 +171,7 @@ variable (j : PreRelation R U) (φ : U.left ⟶ X) (hφ : IsInvariant j φ)
 /-- A condition on invariant morphisms, as quantified over by the uniform and the universal
 variants of **Stacks 04A4**: a property of a pre-relation together with a morphism invariant
 under it. The invariance proof is part of the data because condition (4) needs it. -/
-abbrev InvariantCondition (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev InvariantCondition (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   ∀ {R' U' : Over Z} {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j' : PreRelation R' U')
     (φ' : U'.left ⟶ X'), IsInvariant j' φ' → Prop
@@ -246,3 +248,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

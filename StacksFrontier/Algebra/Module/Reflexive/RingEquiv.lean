@@ -27,9 +27,11 @@ could even write the statement.  They are introduced inside the proof instead, w
 are identified by `funext`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.IsReflexive
+open scoped _root_.Module _root_.Module.IsReflexive
 
 /-- **Reflexivity transfers along an equivalence of rings.**  Let `σ : R ≃+* S` be an
 equivalence of rings, `M` an `R`-module and `N` an `S`-module, and let `e : M ≃+ N` be an
@@ -60,3 +62,4 @@ public theorem of_ringEquiv {R S M N : Type*} [CommSemiring R] [CommSemiring S]
 end Module.IsReflexive
 
 end
+end Stacks

@@ -28,6 +28,7 @@ public import StacksFrontier.Algebra.Homology.SpectralSequence.HomologicalFiltra
 public import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.Algebra.Homology.Embedding.ExtendMap
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -90,9 +91,10 @@ heartbeat ceiling is per declaration.
 * [The Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.Tor
+open scoped _root_.CochainComplex
 
 universe u v w
 
@@ -606,7 +608,7 @@ what exhausts the elaboration budget of the assembly. Opaque, the two comparison
 the unfolding ask for it in their own declarations. -/
 private noncomputable def tensorStep (w : ℤ → ℤ → ℤ) (p n : ℤ) :
     Subobject (((tensorBicomplex R K P).total (ComplexShape.up ℤ)).X n) :=
-  (tensorBicomplex R K P).stepSubobject w p n
+  (HomologicalComplex₂.stepSubobject (tensorBicomplex R K P) w p n)
 
 
 private theorem homologicalFiltrationOfSubobjects_step_eq (axis : Bool) (w : ℤ → ℤ → ℤ)
@@ -750,7 +752,7 @@ private theorem exists_first_page_iso_totalFiltration₁
     [B.HasTotal (ComplexShape.up ℤ)]
     (G : ℤ → ∀ n : ℤ, Subobject ((B.total (ComplexShape.up ℤ)).X n))
     (hG : ∀ p n : ℤ, G p n =
-      Subobject.mk ((B.totalFiltration₁.filtration.ι.app (op p)).f n))
+      Subobject.mk (((HomologicalComplex₂.totalFiltration₁ B).filtration.ι.app (op p)).f n))
     (hanti : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n) :
     ∃ β : ∀ p q : ℤ,
         ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).X (p, q) ≅
@@ -759,11 +761,11 @@ private theorem exists_first_page_iso_totalFiltration₁
         ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).d
             (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
           (β p q).hom ≫ HomologicalComplex.homologyMap (B.d p (p + 1)) q :=
-  (B.exists_iso_pages_totalFiltration₁ G hG
+  ((HomologicalComplex₂.exists_iso_pages_totalFiltration₁ B G hG
     _ (fun _ _ _ ↦ rfl) _ (fun _ _ _ ↦ rfl)
     (spectralSequence _ _ hanti) (fun r p q n hr hn ↦ eIso _ _ hanti r p q n hr hn)
     (fun r p q n hr hn ↦ ⟨deltaCycles _ _ r p n, deltaCycles_arrow _ _ r p n,
-      den_π_eIso_inv_comp_d _ _ hanti r hr p q n hn⟩)).2.1
+      den_π_eIso_inv_comp_d _ _ hanti r hr p q n hn⟩))).2.1
 
 -- As for the first filtration, this one application of the page comparison is budgeted on its
 -- own rather than inside the main assembly.
@@ -776,16 +778,16 @@ private theorem nonempty_second_page_iso_totalFiltration₂
     [B.HasTotal (ComplexShape.up ℤ)]
     (G : ℤ → ∀ n : ℤ, Subobject ((B.total (ComplexShape.up ℤ)).X n))
     (hG : ∀ p n : ℤ, G p n =
-      Subobject.mk ((B.totalFiltration₂.filtration.ι.app (op p)).f n))
+      Subobject.mk (((HomologicalComplex₂.totalFiltration₂ B).filtration.ι.app (op p)).f n))
     (hanti : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n) :
     ∀ p q : ℤ, Nonempty
       (((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 2 zero_le_two).X (p, q) ≅
         (B.homology q).homology p) :=
-  (B.exists_iso_pages_totalFiltration₂ G hG
+  ((HomologicalComplex₂.exists_iso_pages_totalFiltration₂ B G hG
     _ (fun _ _ _ ↦ rfl) _ (fun _ _ _ ↦ rfl)
     (spectralSequence _ _ hanti) (fun r p q n hr hn ↦ eIso _ _ hanti r p q n hr hn)
     (fun r p q n hr hn ↦ ⟨deltaCycles _ _ r p n, deltaCycles_arrow _ _ r p n,
-      den_π_eIso_inv_comp_d _ _ hanti r hr p q n hn⟩)).2.2
+      den_π_eIso_inv_comp_d _ _ hanti r hr p q n hn⟩))).2.2
 
 -- The rows of the tensor bicomplex and the termwise tensor product with the resolution are the
 -- same complex by unfolding, but not syntactically, so composing the page identification of the
@@ -865,26 +867,26 @@ private theorem conj_first_page_d_tor (K : CochainComplex (ModuleCat.{max u v} R
 
 private theorem stepSubobject_eq_two : ∀ p n : ℤ,
     tensorStep R K P (fun (_ : ℤ) j ↦ j) p n =
-      Subobject.mk (((tensorBicomplex R K P).totalFiltration₂.filtration.ι.app (op p)).f n) :=
-  fun p n ↦ ((tensorBicomplex R K P).mk_totalFiltration_ι_f
-    (fun (_ : ℤ) j ↦ j) (fun _ _ ↦ le_rfl) (fun _ _ ↦ by omega) p n).symm
+      Subobject.mk (((HomologicalComplex₂.totalFiltration₂ (tensorBicomplex R K P)).filtration.ι.app (op p)).f n) :=
+  fun p n ↦ ((HomologicalComplex₂.mk_totalFiltration_ι_f (tensorBicomplex R K P)
+    (fun (_ : ℤ) j ↦ j) (fun _ _ ↦ le_rfl) (fun _ _ ↦ by omega) p n)).symm
 
 private theorem stepSubobject_eq_one : ∀ p n : ℤ,
     tensorStep R K P (fun i (_ : ℤ) ↦ i) p n =
-      Subobject.mk (((tensorBicomplex R K P).totalFiltration₁.filtration.ι.app (op p)).f n) :=
-  fun p n ↦ ((tensorBicomplex R K P).mk_totalFiltration_ι_f
-    (fun i (_ : ℤ) ↦ i) (fun _ _ ↦ by omega) (fun _ _ ↦ le_rfl) p n).symm
+      Subobject.mk (((HomologicalComplex₂.totalFiltration₁ (tensorBicomplex R K P)).filtration.ι.app (op p)).f n) :=
+  fun p n ↦ ((HomologicalComplex₂.mk_totalFiltration_ι_f (tensorBicomplex R K P)
+    (fun i (_ : ℤ) ↦ i) (fun _ _ ↦ by omega) (fun _ _ ↦ le_rfl) p n)).symm
 
 private theorem antitone_stepSubobject_two : ∀ p p' n : ℤ, p ≤ p' →
     tensorStep R K P (fun (_ : ℤ) j ↦ j) p' n ≤
       tensorStep R K P (fun (_ : ℤ) j ↦ j) p n :=
-  CochainComplex.antitone_of_eq (tensorBicomplex R K P).totalFiltration₂
+  CochainComplex.antitone_of_eq (HomologicalComplex₂.totalFiltration₂ (tensorBicomplex R K P))
     (tensorStep R K P (fun (_ : ℤ) j ↦ j)) (stepSubobject_eq_two R K P)
 
 private theorem antitone_stepSubobject_one : ∀ p p' n : ℤ, p ≤ p' →
     tensorStep R K P (fun i (_ : ℤ) ↦ i) p' n ≤
       tensorStep R K P (fun i (_ : ℤ) ↦ i) p n :=
-  CochainComplex.antitone_of_eq (tensorBicomplex R K P).totalFiltration₁
+  CochainComplex.antitone_of_eq (HomologicalComplex₂.totalFiltration₁ (tensorBicomplex R K P))
     (tensorStep R K P (fun i (_ : ℤ) ↦ i)) (stepSubobject_eq_one R K P)
 
 private theorem factors_d_stepSubobject_two : ∀ p n m : ℤ, m = n + 1 →
@@ -892,7 +894,7 @@ private theorem factors_d_stepSubobject_two : ∀ p n m : ℤ, m = n + 1 →
       ((tensorStep R K P (fun (_ : ℤ) j ↦ j) p n).arrow ≫
         ((tensorBicomplex R K P).total (ComplexShape.up ℤ)).d n m) :=
   fun p n m hm ↦ factors_filtration_arrow_comp_d
-    (tensorBicomplex R K P).totalFiltration₂
+    (HomologicalComplex₂.totalFiltration₂ (tensorBicomplex R K P))
     (tensorStep R K P (fun (_ : ℤ) j ↦ j))
     (stepSubobject_eq_two R K P) p n m hm
 
@@ -901,7 +903,7 @@ private theorem factors_d_stepSubobject_one : ∀ p n m : ℤ, m = n + 1 →
       ((tensorStep R K P (fun i (_ : ℤ) ↦ i) p n).arrow ≫
         ((tensorBicomplex R K P).total (ComplexShape.up ℤ)).d n m) :=
   fun p n m hm ↦ factors_filtration_arrow_comp_d
-    (tensorBicomplex R K P).totalFiltration₁
+    (HomologicalComplex₂.totalFiltration₁ (tensorBicomplex R K P))
     (tensorStep R K P (fun i (_ : ℤ) ↦ i))
     (stepSubobject_eq_one R K P) p n m hm
 
@@ -1297,3 +1299,4 @@ public theorem exists_spectral_sequences_tor_homology_and_terms
 end CochainComplex.Tor
 
 end
+end Stacks

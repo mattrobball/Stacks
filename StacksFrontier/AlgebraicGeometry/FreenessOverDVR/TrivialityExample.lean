@@ -168,7 +168,7 @@ end RestrictScalars
 locally free module is free of finite rank: its local trivialization at `x` is global. -/
 theorem isFreeOfFiniteRank_of_isFiniteLocallyFree {X : Scheme.{u}} (x : X)
     (hx : ∀ U : X.Opens, x ∈ U → U = ⊤) (E : X.Modules)
-    (hE : E.IsFiniteLocallyFree) : IsFreeOfFiniteRank E := by
+    (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E)) : IsFreeOfFiniteRank E := by
   obtain ⟨U, hxU, I, hI, ⟨iso⟩⟩ := hE x
   obtain rfl := hx U hxU
   obtain ⟨r, ⟨e⟩⟩ := Finite.exists_equiv_fin I
@@ -191,7 +191,7 @@ theorem isFreeOfFiniteRank_of_isFiniteLocallyFree {X : Scheme.{u}} (x : X)
 free module is a finite biproduct of copies of `𝒪_X`, and global sections, being additive,
 turn that biproduct into a product. -/
 def moduleGlobalSectionsFreeIso (X : Scheme.{u}) (r : ℕ) :
-    (moduleGlobalSections X).obj (SheafOfModules.free.{u} (ULift.{u} (Fin r))) ≅
+    (Cohomology.AffineBase.moduleGlobalSections X).obj (SheafOfModules.free.{u} (ULift.{u} (Fin r))) ≅
       ModuleCat.of Γ(X, ⊤) (Fin r → Γ(X, ⊤)) := by
   have h0 : HasFiniteBiproducts (SheafOfModules.{u} X.ringCatSheaf) :=
     HasFiniteBiproducts.of_hasFiniteProducts
@@ -253,7 +253,7 @@ private theorem subsingleton_cohomologyOver (F : (Spec (CommRingCat.of A)).Modul
     [F.IsQuasicoherent] (i : ℕ) :
     Subsingleton (cohomologyOver A (𝟙 (Spec (CommRingCat.of A))) (i + 1) F) := by
   change Subsingleton
-    (((moduleGlobalSections (Spec (CommRingCat.of A))).rightDerived (i + 1)).obj F)
+    (((Cohomology.AffineBase.moduleGlobalSections (Spec (CommRingCat.of A))).rightDerived (i + 1)).obj F)
   rw [← ModuleCat.isZero_iff_subsingleton]
   exact (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat _ F).1
     (rightAcyclic_moduleGlobalSections (Spec (CommRingCat.of A)) F) (i + 1) i.succ_pos
@@ -264,8 +264,8 @@ private def cohomologyZeroEquivOfIsoFree {E : (Spec (CommRingCat.of A)).Modules}
     (isoE : E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) :
     cohomologyOver A (𝟙 (Spec (CommRingCat.of A))) 0 E ≃ₗ[A] (Fin r → A) :=
   (((ModuleCat.restrictScalars _).mapIso
-    ((moduleGlobalSections (Spec (CommRingCat.of A))).rightDerivedZeroIsoSelf.app E ≪≫
-      (moduleGlobalSections (Spec (CommRingCat.of A))).mapIso isoE ≪≫
+    ((Cohomology.AffineBase.moduleGlobalSections (Spec (CommRingCat.of A))).rightDerivedZeroIsoSelf.app E ≪≫
+      (Cohomology.AffineBase.moduleGlobalSections (Spec (CommRingCat.of A))).mapIso isoE ≪≫
       moduleGlobalSectionsFreeIso (Spec (CommRingCat.of A)) r)).toLinearEquiv).trans
     (piRestrictScalarsEquiv _ (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom (specIdLeftInv A)
       (specIdRightInv A) r)
@@ -275,7 +275,7 @@ private def cohomologyZeroUnitEquiv :
     cohomologyOver A (𝟙 (Spec (CommRingCat.of A))) 0
         (SheafOfModules.unit (Spec (CommRingCat.of A)).ringCatSheaf) ≃ₗ[A] A :=
   (((ModuleCat.restrictScalars _).mapIso
-    ((moduleGlobalSections (Spec (CommRingCat.of A))).rightDerivedZeroIsoSelf.app _)
+    ((Cohomology.AffineBase.moduleGlobalSections (Spec (CommRingCat.of A))).rightDerivedZeroIsoSelf.app _)
       ).toLinearEquiv).trans
     (ringRestrictScalarsEquiv _ (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom (specIdLeftInv A)
       (specIdRightInv A))
@@ -292,7 +292,7 @@ every torsion term of the comparison is zero and the evaluation `φ` may be take
 isomorphism `H⁰(𝓔) ≅ A^r` itself. -/
 theorem trivialityInput_id (A : Type u) [CommRing A] [IsDomain A] [IsLocalRing A] (π : A) :
     TrivialityInput A (𝟙 (Spec (CommRingCat.of A))) π := by
-  have hfree : ∀ E : (Spec (CommRingCat.of A)).Modules, E.IsFiniteLocallyFree →
+  have hfree : ∀ E : (Spec (CommRingCat.of A)).Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
       ∃ r : ℕ, Nonempty (E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) := fun E hE =>
     isFreeOfFiniteRank_of_isFiniteLocallyFree (IsLocalRing.closedPoint A)
       (fun U hU => (IsLocalRing.closedPoint_mem_iff U).1 hU) E hE
@@ -367,7 +367,7 @@ geometrically connected fibres by `geometricallyConnected_id`, and satisfies `Tr
 `trivialityInput_id`, so the thickening exponent exists outright. -/
 theorem exists_thickening_exponent_free_specId (A : Type u) [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] {π : A} (hπ : Irreducible π) :
-    ∃ n : ℕ, 0 < n ∧ ∀ E : (Spec (CommRingCat.of A)).Modules, E.IsFiniteLocallyFree →
+    ∃ n : ℕ, 0 < n ∧ ∀ E : (Spec (CommRingCat.of A)).Modules, (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
       IsFreeOfFiniteRank (genericFibreRestrict A (𝟙 (Spec (CommRingCat.of A))) E) →
       IsFreeOfFiniteRank (thickeningRestrict A (𝟙 (Spec (CommRingCat.of A))) n E) →
       IsFreeOfFiniteRank E :=
@@ -378,7 +378,7 @@ theorem exists_thickening_exponent_free_specId (A : Type u) [CommRing A] [IsDoma
 formal power series in one variable over a field, with the variable as uniformizer. -/
 theorem exists_thickening_exponent_free_specPowerSeries (k : Type u) [Field k] :
     ∃ n : ℕ, 0 < n ∧ ∀ E : (Spec (CommRingCat.of (PowerSeries k))).Modules,
-      E.IsFiniteLocallyFree →
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E) →
       IsFreeOfFiniteRank (genericFibreRestrict (PowerSeries k)
         (𝟙 (Spec (CommRingCat.of (PowerSeries k)))) E) →
       IsFreeOfFiniteRank (thickeningRestrict (PowerSeries k)

@@ -52,56 +52,58 @@ file only changes the convention in which the degrees are measured.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical map from a field `k` to the residue field of `Spec k` at a point is surjective:
 that point is the maximal ideal `⊥`, and the map factors as the surjection onto `k ⧸ ⊥` followed
 by an isomorphism. -/
 private theorem surjective_spec_residueField_algebraMap (k : Type u) [Field k]
-    (p : Spec (CommRingCat.of k)) :
+    (p : AlgebraicGeometry.Spec (CommRingCat.of k)) :
     Function.Surjective
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation p).hom := by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation p).hom := by
   have : p.asIdeal.IsPrime := p.isPrime
   have : p.asIdeal.IsMaximal := by
     simpa [p.asIdeal.eq_bot_of_prime] using (Ideal.bot_isMaximal : (⊥ : Ideal k).IsMaximal)
-  have hcomp : ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation p).hom =
-      (Scheme.Spec.residueFieldIso (.of k) p).inv.hom.comp
+  have hcomp : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation p).hom =
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) p).inv.hom.comp
         (algebraMap k p.asIdeal.ResidueField) := by
-    simpa [Scheme.Γevaluation, Scheme.evaluation, RingHom.comp_assoc] using
+    simpa [AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, RingHom.comp_assoc] using
       (congrArg CommRingCat.Hom.hom
-        (Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) p)).symm
+        (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) p)).symm
   rw [hcomp]
-  exact (Scheme.Spec.residueFieldIso (.of k) p).symm.commRingCatIsoToRingEquiv.surjective.comp
+  exact (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) p).symm.commRingCatIsoToRingEquiv.surjective.comp
     p.asIdeal.algebraMap_residueField_surjective
 
 /-- **The base residue field of a scheme over a field contributes nothing.** For a morphism to the
 spectrum of a field, the transcendence degree of a residue field over the residue field of the
 base at the image point agrees with its transcendence degree over the field itself. -/
-theorem trdeg_residueField_eq_trdeg_base (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+theorem trdeg_residueField_eq_trdeg_base (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-    letI : Algebra ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    letI : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    Algebra.trdeg ((Spec (.of k)).residueField (f x)) (X.residueField x) =
+    Algebra.trdeg ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) =
       Algebra.trdeg k (X.residueField x) := by
-  let _ : Algebra k ((Spec (.of k)).residueField (f x)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
+  let _ : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation (f x)).hom.toAlgebra
   let _ : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let _ : Algebra ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let _ : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     (f.residueFieldMap x).hom.toAlgebra
-  have : IsScalarTower k ((Spec (.of k)).residueField (f x)) (X.residueField x) :=
+  have : IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (X.residueField x) :=
     residueField_isScalarTower k f x
-  have : Algebra.IsIntegral k ((Spec (.of k)).residueField (f x)) :=
+  have : Algebra.IsIntegral k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) :=
     Algebra.isIntegral_of_surjective (surjective_spec_residueField_algebraMap k (f x))
-  have h := trdeg_add_eq k ((Spec (.of k)).residueField (f x)) (A := X.residueField x)
+  have h := trdeg_add_eq k ((AlgebraicGeometry.Spec (.of k)).residueField (f x)) (A := X.residueField x)
   rwa [trdeg_eq_zero, zero_add] at h
 
 /-- **The strict drop of the germ transcendence degree along a specialization.** Let `U` be a
@@ -115,7 +117,7 @@ the germ invariant of Tag 04NK; see
 `AlgebraicGeometry.residueField_finTrdeg` for the finiteness that makes `Cardinal.toENat`
 strictly monotone on the two values. -/
 theorem lt_trdeg_of_specialization_of_ne
-    {k : Type u} [Field k] {U : Scheme.{u}} (h : U ⟶ Spec (.of k))
+    {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ AlgebraicGeometry.Spec (.of k))
     [AlgebraicGeometry.LocallyOfFiniteType h] {u u' : U} (hspec : u ⤳ u') (hne : u ≠ u')
     (r r' : ℕ∞)
     (hr : MorphismOfGerms.HasResidueFieldTranscendenceDegree r
@@ -124,12 +126,12 @@ theorem lt_trdeg_of_specialization_of_ne
       (MorphismOfGerms.ofSchemeHom h u')) :
     r' < r := by
   let _ : Algebra k (U.residueField u) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ U.Γevaluation u).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ U.Γevaluation u).hom.toAlgebra
   let _ : Algebra k (U.residueField u') :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ U.Γevaluation u').hom.toAlgebra
-  let _ : Algebra ((Spec (.of k)).residueField (h u)) (U.residueField u) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop ≫ U.Γevaluation u').hom.toAlgebra
+  let _ : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (h u)) (U.residueField u) :=
     (h.residueFieldMap u).hom.toAlgebra
-  let _ : Algebra ((Spec (.of k)).residueField (h u')) (U.residueField u') :=
+  let _ : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (h u')) (U.residueField u') :=
     (h.residueFieldMap u').hom.toAlgebra
   rw [← (MorphismOfGerms.hasResidueFieldTranscendenceDegree_ofSchemeHom_iff h u r).mp hr,
     ← (MorphismOfGerms.hasResidueFieldTranscendenceDegree_ofSchemeHom_iff h u' r').mp hr',
@@ -141,3 +143,4 @@ theorem lt_trdeg_of_specialization_of_ne
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,29 +52,31 @@ follows from the case of schemes,
 * [Stacks Project, Tag 07ZZ](https://stacks.math.columbia.edu/tag/07ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 private instance hasPullbacks_presheaf_RelativeProjUniversallyClosed
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_RelativeProjUniversallyClosed
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace RelativeProjChart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X}
     {t : Stacks.RelativeProj.Situation.{u}} (d : RelativeProjChart B S hS π t)
 
@@ -108,7 +110,7 @@ end RelativeProjChart
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 084H.** In the relative Proj situation of Stacks 0849, if the structure sheaf maps
 integrally into `𝒜₀` and `𝒜` is of finite type as an `𝒜₀`-algebra, then the structure morphism
@@ -138,3 +140,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

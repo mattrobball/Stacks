@@ -65,15 +65,17 @@ restricting to `U'`*, with `U' = W` the surjective étale covering it has just p
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe w u₁ u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u₁} [Category.{u + 1} C] {W : C} {G : Type w} [Group G]
+variable {C : Type u₁} [CategoryTheory.Category.{u + 1} C] {W : C} {G : Type w} [Group G]
 
 /-- **The conclusion of Stacks 0727**: a sheaf of `ℤ`-modules `ℤ(χ)` on the base `T` of a site,
 locally free of rank one, whose tensor product with an abelian sheaf `F` has global sections
@@ -82,28 +84,28 @@ the sections of `F` over `W` that transform according to the character `χ`.
 Local freeness of rank one is the pair `coversBase`, `trivialization`: the morphisms into `W`
 cover the base, and over the localization of the site at `W` the twist is the constant sheaf
 `ℤ`. -/
-structure CharacterTwistOfQuotient (W : C) (act : G →* Aut W) (χ : G →* ℤˣ)
-    (J : GrothendieckTopology C) (T : C) [HasSheafify J AddCommGrpCat.{u + 1}]
-    [HasWeakSheafify (J.over W) AddCommGrpCat.{u + 1}] where
+structure CharacterTwistOfQuotient (W : C) (act : G →* CategoryTheory.Aut W) (χ : G →* ℤˣ)
+    (J : CategoryTheory.GrothendieckTopology C) (T : C) [CategoryTheory.HasSheafify J AddCommGrpCat.{u + 1}]
+    [CategoryTheory.HasWeakSheafify (J.over W) AddCommGrpCat.{u + 1}] where
   /-- The sheaf `ℤ(χ)` of `ℤ`-modules on the base. -/
-  twist : Sheaf J AddCommGrpCat.{u + 1}
+  twist : CategoryTheory.Sheaf J AddCommGrpCat.{u + 1}
   /-- `W` covers the base: the arrows into `T` whose source admits a morphism to `W` form a
   covering sieve. This is the source's surjective étale `U' ⟶ U`, with `U' = W`. -/
   coversBase : splittingSieve W T ∈ J T
   /-- `ℤ(χ)` is free of rank one over `W`: its restriction to the localization of the site at
   `W` is the constant sheaf `ℤ`. -/
   trivialization :
-    (constantSheaf (J.over W) AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} ℤ)) ≅
+    (CategoryTheory.constantSheaf (J.over W) AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} ℤ)) ≅
       (J.overPullback AddCommGrpCat.{u + 1} W).obj twist
   /-- `H⁰(W, F|_W)^χ = H⁰(T, F ⊗_ℤ ℤ(χ))` for every abelian sheaf `F` on the base. -/
-  sectionsEquiv (F : Sheaf J AddCommGrpCat.{u + 1}) :
+  sectionsEquiv (F : CategoryTheory.Sheaf J AddCommGrpCat.{u + 1}) :
     characterSections W act χ F.obj ≃+
-      ((presheafToSheaf J AddCommGrpCat.{u + 1}).obj
+      ((CategoryTheory.presheafToSheaf J AddCommGrpCat.{u + 1}).obj
         (AddCommGrpCat.presheafTensor F.obj twist.obj)).obj.obj (op T)
 
-variable [UnivLE.{max u₁ (u + 1), u + 1}] {act : G →* Aut W} {J : GrothendieckTopology C}
-  [HasSheafify J AddCommGrpCat.{u + 1}] [J.WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
-  [HasWeakSheafify (J.over W) AddCommGrpCat.{u + 1}]
+variable [UnivLE.{max u₁ (u + 1), u + 1}] {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C}
+  [CategoryTheory.HasSheafify J AddCommGrpCat.{u + 1}] [J.WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
+  [CategoryTheory.HasWeakSheafify (J.over W) AddCommGrpCat.{u + 1}]
   [(J.over W).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]
   [HasLimitsOfSize.{u + 1, max u₁ (u + 1)} AddCommGrpCat.{u + 1}]
 
@@ -125,9 +127,10 @@ noncomputable def characterTwistOfQuotient {T : C} {q : W ⟶ T} (hfree : ActsFr
   trivialization := characterTwistOverIso (hq.isTorsorObject hT hfree) χ
   sectionsEquiv F :=
     ((hq.isTorsorObject hT hfree).twistTensorSectionsEquiv χ hT F).trans
-      ((((sheafToPresheaf J AddCommGrpCat.{u + 1}).mapIso
+      ((((CategoryTheory.sheafToPresheaf J AddCommGrpCat.{u + 1}).mapIso
         (characterTwistTensorIso χ F.obj act)).app (op T)).addCommGroupIsoToAddEquiv)
 
 end CategoryTheory
 
 end
+end Stacks

@@ -123,9 +123,10 @@ The other is a hypothesis of the comparisons in this file:
 * [Stacks Project, Tag 0GCD](https://stacks.math.columbia.edu/tag/0GCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -159,8 +160,9 @@ theorem isCountablyWeaklyAdmissible_of_isAdicStar {R : Type u} [CommRing R]
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs about the type of an affine chart -/
 
@@ -301,7 +303,7 @@ theorem hasPropertyAfterTargetCover_adicStar_iff
       HasPropertyAfterTargetCover B S hS
         TopologicalRing.IsCountablyWeaklyAdmissible
         TopologicalRing.IsTautTopologicallyOfFiniteTypeHom f := by
-  have key : ∀ {V : FppfSheaf B S hS} (v : V ⟶ Y) {U : FppfSheaf B S hS} (w : U ⟶ pullback v f),
+  have key : ∀ {V : FppfSheaf B S hS} (v : V ⟶ Y) {U : FppfSheaf B S hS} (w : U ⟶ Limits.pullback v f),
       IsAffineFormalAlgebraicSpace B S hS U → IsAffineFormalAlgebraicSpace B S hS V →
       IsRepresentableEtale B S hS w → IsRepresentableEtale B S hS v →
       (HasPropertyOnAffineChartMap B S hS TopologicalRing.IsAdicStar
@@ -340,3 +342,4 @@ theorem hasPropertyAfterSourceCover_adicStar_iff
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

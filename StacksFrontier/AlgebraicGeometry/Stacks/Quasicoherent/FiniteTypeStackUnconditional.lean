@@ -45,7 +45,7 @@ quasi-coherent modules, Stacks 03YM, to its full subcategory of modules of finit
 proved, nothing carried"]
 theorem finiteTypeProjection_isStack (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    Functor.IsStack (finiteTypeProjection B S hS)
+    CategoryTheory.Functor.IsStack (finiteTypeProjection B S hS)
       (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
   isStack_finiteTypeProjection B S hS (projection_isStack B S hS)
 

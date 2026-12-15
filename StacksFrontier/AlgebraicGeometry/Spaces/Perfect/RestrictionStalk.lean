@@ -91,15 +91,17 @@ statement.  For the pullback it is forced to the universe of the schemes:
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying presheaf of sets of an `𝒪_F`-module on the small étale site of an algebraic
 space `F`: forget the sheaf condition, the module structures and the group structures. -/
@@ -247,3 +249,4 @@ theorem modulePullbackStalkIso_germ_smul (j : U ⟶ X) (hj : IsEtale B S hS j.ho
 end AlgebraicGeometry.Space
 
 end
+end Stacks

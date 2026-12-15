@@ -71,15 +71,17 @@ No `@[stacks]` registration is made: see
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of a morphism out of a finite coproduct of fppf sheaves along a
 scheme-valued point of its target, decomposed summand by summand. -/
@@ -93,7 +95,7 @@ theorem exists_cofan_pullback_sigmaDesc {I : Type (u + 1)} [Finite I]
       (rA : A ⟶ ∐ Z)
       (rAi : ∀ i, Ai i ⟶ Z i),
       Nonempty (IsColimit (Cofan.mk A ιA)) ∧
-        IsPullback qA rA.hom ξ (Sigma.desc g).hom ∧
+        IsPullback qA rA.hom ξ (Limits.Sigma.desc g).hom ∧
         ∀ i, IsPullback ((ιA i).hom ≫ qA) (rAi i).hom ξ (g i).hom := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
@@ -102,16 +104,16 @@ theorem exists_cofan_pullback_sigmaDesc {I : Type (u + 1)} [Finite I]
     hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (sheafToPresheaf J (Type (u + 1)))
   let Tsh := J.uliftYoneda.{u + 1}.obj T
   let ξ' : Tsh ⟶ W := ⟨ξ⟩
-  let u : (∐ Z) ⟶ W := Sigma.desc g
+  let u : (∐ Z) ⟶ W := Limits.Sigma.desc g
   let : ∀ {X Y V : FppfSheaf B S hS} (f : X ⟶ V) (f' : Y ⟶ V), HasPullback f f' :=
     fun _ _ ↦ HasLimitsOfShape.has_limit _
   have hApb : IsPullback (pullback.fst u ξ') (pullback.snd u ξ') u ξ' :=
     IsPullback.of_hasPullback u ξ'
   let t := pullback.fst u ξ'
-  refine ⟨pullback u ξ', fun i ↦ pullback (Sigma.ι Z i) t,
+  refine ⟨Limits.pullback u ξ', fun i ↦ Limits.pullback (Sigma.ι Z i) t,
     fun i ↦ pullback.snd (Sigma.ι Z i) t, (pullback.snd u ξ').hom, pullback.fst u ξ',
     fun i ↦ pullback.fst (Sigma.ι Z i) t,
-    ⟨Sheaf.isColimitCofanMkPullback J (Sigma.ι Z) (coproductIsCoproduct Z) t⟩,
+    ⟨CategoryTheory.Sheaf.isColimitCofanMkPullback J (Sigma.ι Z) (coproductIsCoproduct Z) t⟩,
     isPullback_hom_of_sheaf' hApb.flip, fun i ↦ ?_⟩
   have hp : IsPullback (pullback.snd (Sigma.ι Z i) t ≫ pullback.snd u ξ')
       (pullback.fst (Sigma.ι Z i) t) ξ' (Sigma.ι Z i ≫ u) :=
@@ -137,10 +139,10 @@ theorem isRepresentableByAlgebraicSpacesULift_sigmaDesc {I : Type (u + 1)} [Fini
     (Z : I → FppfSheaf B S hS) (W : FppfSheaf B S hS) (g : ∀ i, Z i ⟶ W)
     (hrep : ∀ i, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g i).hom) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Sigma.desc g).hom := by
+    Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Limits.Sigma.desc g).hom := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let : Small.{u} I := Countable.toSmall.{u} I
-  change Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Sigma.desc g).hom
+  change Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Limits.Sigma.desc g).hom
   intro T ξ
   obtain ⟨A, Ai, ιA, qA, rA, rAi, ⟨hA⟩, hpbA, hpbAi⟩ :=
     exists_cofan_pullback_sigmaDesc B S hS Z W g T ξ
@@ -159,14 +161,14 @@ theorem isEtaleULift_pullback_fst_sigmaDesc {I : Type (u + 1)} [Finite I]
       Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ζ (g i).hom))
     (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ W.obj) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ (Sigma.desc g).hom) := by
+    Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ (Limits.Sigma.desc g).hom) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let : Small.{u} I := Countable.toSmall.{u} I
   let : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  change Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ (Sigma.desc g).hom)
+  change Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ (Limits.Sigma.desc g).hom)
   let J := BigFppfOver.topology B S hS
   let PP := (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
   let : PP.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
@@ -174,7 +176,7 @@ theorem isEtaleULift_pullback_fst_sigmaDesc {I : Type (u + 1)} [Finite I]
     exists_cofan_pullback_sigmaDesc B S hS Z W g T ξ
   have hAi := isAlgebraicSpaceULift_of_isPullback B S hS hrep hpbAi
   have hoi : ∀ i, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) (ιA i).hom := fun i ↦
     Space.relative_isOpenImmersion_coproductIncl.{u + 1} B S hS hAi ιA hA i
   have key : Space.IsEtaleULift.{u + 1} B S hS qA := by
@@ -187,7 +189,7 @@ theorem isEtaleULift_pullback_fst_sigmaDesc {I : Type (u + 1)} [Finite I]
     -- they exhibit the representable sheaf of `U₀` as the coproduct of theirs
     obtain ⟨hcU⟩ : Nonempty (IsColimit (Cofan.mk (J.uliftYoneda.{u + 1}.obj U₀)
         fun i ↦ J.uliftYoneda.{u + 1}.map (α i))) :=
-      Sheaf.nonempty_isColimit_cofanMk_of_isPullback J ιA hA
+      CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J ιA hA
         (⟨φ⟩ : J.uliftYoneda.{u + 1}.obj U₀ ⟶ A)
         (fun i ↦ J.uliftYoneda.{u + 1}.map (α i))
         (fun i ↦ (⟨(hoi i).rep.fst φ⟩ : J.uliftYoneda.{u + 1}.obj (D i) ⟶ Ai i))
@@ -232,10 +234,10 @@ theorem isEtaleULift_pullback_fst_sigmaDesc {I : Type (u + 1)} [Finite I]
     rw [← hψ]
     refine (Space.relative_etale_uliftYoneda_map_iff B S hS ψ).mpr ?_
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map σ) ((BigFppfOver.toScheme B S hS).map ψ)).mp htot
   have h1 : Space.IsEtaleULift.{u + 1} B S hS
-      (hpbA.isoPullback.hom ≫ pullback.fst ξ (Sigma.desc g).hom) := by
+      (hpbA.isoPullback.hom ≫ pullback.fst ξ (Limits.Sigma.desc g).hom) := by
     rw [hpbA.isoPullback_hom_fst]
     exact key
   have h2 := isEtaleULift_precomp_iso B S hS hpbA.isoPullback.symm _ h1
@@ -270,3 +272,4 @@ theorem coproductsRepresentableEtale : CoproductsRepresentableEtale B S hS := by
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

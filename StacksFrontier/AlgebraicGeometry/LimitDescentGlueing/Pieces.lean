@@ -102,11 +102,13 @@ All of this is carried out in `StacksFrontier.AlgebraicGeometry.LimitDescentGlue
 
 @[expose] public section
 
+namespace Stacks
 universe u uI v
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two squares of base changes -/
 
@@ -115,7 +117,7 @@ square over the transition morphism `h : T' ⟶ T`: that is, `T' ×_S X = T' ×_
 
 This is the companion of `AlgebraicGeometry.baseChangeTransition_isPullback`, which compares the
 base changes of a *morphism* over `S`. -/
-public lemma baseChangeTransition_fst_isPullback {S T T' : Scheme.{u}} (g : T ⟶ S) (g' : T' ⟶ S)
+public lemma baseChangeTransition_fst_isPullback {S T T' : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (g' : T' ⟶ S)
     (h : T' ⟶ T) (hg : h ≫ g = g') (X : Over S) :
     IsPullback (baseChangeTransition g g' h hg X) (pullback.fst g' X.hom)
       (pullback.fst g X.hom) h := by
@@ -128,9 +130,9 @@ public lemma baseChangeTransition_fst_isPullback {S T T' : Scheme.{u}} (g : T �
 
 section Opens
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 variable [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
 
 namespace LimitDescent
 
@@ -138,26 +140,26 @@ namespace LimitDescent
 presented as the base change of `p : Y ⟶ Sᵢ` is cut out by a quasi-compact open of the base
 change of `Y` to a later stage.  Nothing is assumed of the stages, and the index universes are
 independent of the scheme universe. -/
-public lemma exists_isOpen_model_of_initiallySmall {i : I} (hc : IsLimit c) {Y : Scheme.{u}}
-    (p : Y ⟶ D.obj i) {X : Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y)
+public lemma exists_isOpen_model_of_initiallySmall {i : I} (hc : IsLimit c) {Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ D.obj i) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y)
     (hpb : IsPullback g f p (c.π.app i)) (U : X.Opens) (hU : IsCompact U.carrier) :
     ∃ (m : I) (a : m ⟶ i) (g' : X ⟶ pullback (D.map a) p) (V : (pullback (D.map a) p).Opens),
       IsPullback g' f (pullback.fst (D.map a) p) (c.π.app m) ∧
         g' ≫ pullback.snd (D.map a) p = g ∧ IsCompact V.carrier ∧ g' ⁻¹ᵁ V = U := by
   have haff : ∀ {a b : Over i} (e : a ⟶ b),
-      IsAffineHom ((baseChangeDiagram D i (Over.mk p)).map e) :=
+      AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i (Over.mk p)).map e) :=
     fun e => isAffineHom_baseChangeDiagram_map D i (Over.mk p) e
   set e := hpb.flip.isoPullback with he
   have hUe : ((e.inv ⁻¹ᵁ U : (pullback (c.π.app i) p).Opens) : Set
       _) = e.hom.base '' U.carrier := by
-    rw [Scheme.Hom.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_preimage]
     ext y
     refine ⟨fun hy => ⟨e.inv.base y, hy, ?_⟩, ?_⟩
-    · rw [← Scheme.Hom.comp_apply]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
       simp
     · rintro ⟨x, hx, rfl⟩
       change e.inv.base (e.hom.base x) ∈ U.carrier
-      rw [← Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
       simpa using hx
   have key : ∃ (a : Over i) (V : (pullback (D.map a.hom) p).Opens)
       (t : pullback (c.π.app i) p ⟶ pullback (D.map a.hom) p), IsCompact V.carrier ∧
@@ -178,7 +180,7 @@ public lemma exists_isOpen_model_of_initiallySmall {i : I} (hc : IsLimit c) {Y :
     exact hpb.flip.isoPullback_hom_fst
   · rw [Category.assoc, hts, he]
     exact hpb.flip.isoPullback_hom_snd
-  · rw [Scheme.Hom.comp_preimage, hVe, ← Scheme.Hom.comp_preimage, e.hom_inv_id]
+  · rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hVe, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, e.hom_inv_id]
     simp
 
 end LimitDescent
@@ -187,7 +189,7 @@ end Opens
 
 /-! ### The affine case over quasi-separated stages -/
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- **The affine case of Stacks Tag 01ZM part (1) over quasi-separated stages.**
 
@@ -202,32 +204,32 @@ descended first, by Tag 01Z4 (1), and the affine case over affine stages is then
 diagram of its preimages in the later stages. -/
 @[ega "IV 8.8.2" "special case"]
 public theorem exists_isPullback_of_isAffine_of_isAffineOpen [IsCofiltered I] (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} [IsAffine X] (f : X ⟶ c.pt) [LocallyOfFinitePresentation f]
-    (V : c.pt.Opens) (hV : IsAffineOpen V) (hfV : Set.range f.base ⊆ V) :
-    ∃ (i : I) (Vᵢ : (D.obj i).Opens) (Xᵢ : Scheme.{u}) (fᵢ : Xᵢ ⟶ Vᵢ.toScheme) (g : X ⟶ Xᵢ),
-      IsAffineOpen Vᵢ ∧ c.π.app i ⁻¹ᵁ Vᵢ = V ∧ IsAffine Xᵢ ∧
-        LocallyOfFinitePresentation fᵢ ∧ IsPullback g f (fᵢ ≫ Vᵢ.ι) (c.π.app i) := by
-  obtain ⟨i, Vi, hVi, hVie⟩ := exists_isAffineOpen_preimage_eq D c hc V hV
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, QuasiSeparatedSpace (D.obj i)]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ c.pt) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (V : c.pt.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (hfV : Set.range f.base ⊆ V) :
+    ∃ (i : I) (Vᵢ : (D.obj i).Opens) (Xᵢ : AlgebraicGeometry.Scheme.{u}) (fᵢ : Xᵢ ⟶ Vᵢ.toScheme) (g : X ⟶ Xᵢ),
+      AlgebraicGeometry.IsAffineOpen Vᵢ ∧ c.π.app i ⁻¹ᵁ Vᵢ = V ∧ AlgebraicGeometry.IsAffine Xᵢ ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation fᵢ ∧ IsPullback g f (fᵢ ≫ Vᵢ.ι) (c.π.app i) := by
+  obtain ⟨i, Vi, hVi, hVie⟩ := AlgebraicGeometry.exists_isAffineOpen_preimage_eq D c hc V hV
   subst hVie
-  have hlim := isLimitOpensCone D c hc i Vi
-  have h1 : ∀ j : Over i, IsAffine ((opensDiagram D i Vi).obj j) := fun j => hVi.preimage _
-  have : IsAffine (opensCone D c i Vi).pt := hV
-  obtain ⟨f', hpb0⟩ : ∃ f' : X ⟶ (opensCone D c i Vi).pt,
+  have hlim := AlgebraicGeometry.isLimitOpensCone D c hc i Vi
+  have h1 : ∀ j : Over i, AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram D i Vi).obj j) := fun j => hVi.preimage _
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.opensCone D c i Vi).pt := hV
+  obtain ⟨f', hpb0⟩ : ∃ f' : X ⟶ (AlgebraicGeometry.opensCone D c i Vi).pt,
       IsPullback (𝟙 X) f' f (c.π.app i ⁻¹ᵁ Vi).ι := by
     have hr : Set.range f.base ⊆ Set.range (c.π.app i ⁻¹ᵁ Vi).ι.base := by simpa using hfV
-    exact ⟨_, (IsOpenImmersion.isPullback_lift_id f (c.π.app i ⁻¹ᵁ Vi).ι hr).flip⟩
+    exact ⟨_, (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id f (c.π.app i ⁻¹ᵁ Vi).ι hr).flip⟩
   have hf' : f' ≫ (c.π.app i ⁻¹ᵁ Vi).ι = f := by simpa using hpb0.w.symm
-  have hfp' : LocallyOfFinitePresentation f' :=
+  have hfp' : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb0 inferInstance
   obtain ⟨j, Xj, fj, g, haff, hfp, hpb⟩ :=
-    exists_isPullback_of_isAffine_of_isLimit (opensDiagram D i Vi) (opensCone D c i Vi) hlim f'
+    exists_isPullback_of_isAffine_of_isLimit (AlgebraicGeometry.opensDiagram D i Vi) (AlgebraicGeometry.opensCone D c i Vi) hlim f'
   have hr' : c.π.app j.left ⁻¹ᵁ (D.map j.hom ⁻¹ᵁ Vi) = c.π.app i ⁻¹ᵁ Vi := by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   have hpb2 : IsPullback
       ((c.π.app j.left).resLE (D.map j.hom ⁻¹ᵁ Vi) (c.π.app i ⁻¹ᵁ Vi) hr'.ge)
       (c.π.app i ⁻¹ᵁ Vi).ι (D.map j.hom ⁻¹ᵁ Vi).ι (c.π.app j.left) :=
-    IsOpenImmersion.isPullback _ _ _ _ (by simp) (by simp [hr'])
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp) (by simp [hr'])
   refine ⟨j.left, D.map j.hom ⁻¹ᵁ Vi, Xj, fj, g, hVi.preimage _, hr', haff, hfp, ?_⟩
   have h := hpb.paste_vert hpb2
   rwa [hf'] at h
@@ -240,15 +242,15 @@ member of which maps into an affine open of its target.
 This is `AlgebraicGeometry.exists_finite_affine_charts` phrased with
 `AlgebraicGeometry.Scheme.Opens` and `AlgebraicGeometry.IsAffineOpen`, which is the form that
 Tag 01Z4 (1) consumes. -/
-public theorem exists_finite_isAffineOpen_cover {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace X] :
+public theorem exists_finite_isAffineOpen_cover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace X] :
     ∃ (J : Type u) (_ : Finite J) (U : J → X.Opens) (V : J → S.Opens), IsOpenCover U ∧
-      ∀ k, IsAffineOpen (U k) ∧ IsAffineOpen (V k) ∧
+      ∀ k, AlgebraicGeometry.IsAffineOpen (U k) ∧ AlgebraicGeometry.IsAffineOpen (V k) ∧
         Set.range ((U k).ι ≫ f).base ⊆ (V k : Set S) := by
   obtain ⟨C, hCfin, hCaff, V, b, p, hVaff, hbimm, hw⟩ := exists_finite_affine_charts f
   refine ⟨C.I₀, hCfin, fun k => (C.f k).opensRange, fun k => (b k).opensRange,
-    C.isOpenCover_opensRange, fun k => ⟨isAffineOpen_opensRange _, isAffineOpen_opensRange _, ?_⟩⟩
+    C.isOpenCover_opensRange, fun k => ⟨AlgebraicGeometry.isAffineOpen_opensRange _, AlgebraicGeometry.isAffineOpen_opensRange _, ?_⟩⟩
   have h1 : Set.range ((C.f k).opensRange.ι ≫ f).base = Set.range ((C.f k) ≫ f).base := by
-    simp [Scheme.Hom.comp_base, Set.range_comp]
+    simp [AlgebraicGeometry.Scheme.Hom.comp_base, Set.range_comp]
   rw [h1, ← hw k]
   rintro x ⟨y, rfl⟩
   exact ⟨(p k).base y, by simp⟩
@@ -263,23 +265,23 @@ presentation over the affine open `D.map a ⁻¹ᵁ Vᵢ` of `D.obj m`.
 Affineness is preserved because `D.map a` is an affine morphism, so `D.map a ⁻¹ᵁ Vᵢ` is affine and
 the transported model is a pullback of affine schemes over the affine scheme `Vᵢ`. -/
 public theorem exists_isPullback_baseChange_of_isAffineOpen
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    {i m : I} (a : m ⟶ i) {Vᵢ : (D.obj i).Opens} (hVᵢ : IsAffineOpen Vᵢ)
-    {Xᵢ : Scheme.{u}} (hXᵢ : IsAffine Xᵢ) (fᵢ : Xᵢ ⟶ Vᵢ.toScheme)
-    (hfᵢ : LocallyOfFinitePresentation fᵢ)
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Xᵢ)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    {i m : I} (a : m ⟶ i) {Vᵢ : (D.obj i).Opens} (hVᵢ : AlgebraicGeometry.IsAffineOpen Vᵢ)
+    {Xᵢ : AlgebraicGeometry.Scheme.{u}} (hXᵢ : AlgebraicGeometry.IsAffine Xᵢ) (fᵢ : Xᵢ ⟶ Vᵢ.toScheme)
+    (hfᵢ : AlgebraicGeometry.LocallyOfFinitePresentation fᵢ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Xᵢ)
     (hpb : IsPullback g f (fᵢ ≫ Vᵢ.ι) (c.π.app i)) :
-    ∃ (Xₘ : Scheme.{u}) (fₘ : Xₘ ⟶ (D.map a ⁻¹ᵁ Vᵢ).toScheme) (g' : X ⟶ Xₘ),
-      IsAffine Xₘ ∧ LocallyOfFinitePresentation fₘ ∧
+    ∃ (Xₘ : AlgebraicGeometry.Scheme.{u}) (fₘ : Xₘ ⟶ (D.map a ⁻¹ᵁ Vᵢ).toScheme) (g' : X ⟶ Xₘ),
+      AlgebraicGeometry.IsAffine Xₘ ∧ AlgebraicGeometry.LocallyOfFinitePresentation fₘ ∧
         IsPullback g' f (fₘ ≫ (D.map a ⁻¹ᵁ Vᵢ).ι) (c.π.app m) := by
   have := hXᵢ
   have := hfᵢ
-  have hVm : IsAffineOpen (D.map a ⁻¹ᵁ Vᵢ) := hVᵢ.preimage _
-  have : IsAffine Vᵢ.toScheme := hVᵢ
-  have : IsAffine (D.map a ⁻¹ᵁ Vᵢ).toScheme := hVm
+  have hVm : AlgebraicGeometry.IsAffineOpen (D.map a ⁻¹ᵁ Vᵢ) := hVᵢ.preimage _
+  have : AlgebraicGeometry.IsAffine Vᵢ.toScheme := hVᵢ
+  have : AlgebraicGeometry.IsAffine (D.map a ⁻¹ᵁ Vᵢ).toScheme := hVm
   set ρ := (D.map a).resLE Vᵢ (D.map a ⁻¹ᵁ Vᵢ) le_rfl with hρ
   have hO : IsPullback ρ (D.map a ⁻¹ᵁ Vᵢ).ι Vᵢ.ι (D.map a) :=
-    IsOpenImmersion.isPullback _ _ _ _ (by simp [hρ]) (by simp)
+    AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (by simp [hρ]) (by simp)
   have hR : IsPullback (pullback.fst fᵢ ρ) (pullback.snd fᵢ ρ) fᵢ ρ := .of_hasPullback _ _
   have hs : IsPullback g f (fᵢ ≫ Vᵢ.ι) (c.π.app m ≫ D.map a) := by rwa [c.w a]
   exact ⟨pullback fᵢ ρ, pullback.snd fᵢ ρ, _, inferInstance,
@@ -296,23 +298,23 @@ This is Mathlib's `AlgebraicGeometry.exists_preimage_eq` applied to the diagram 
 `Z` to the later stages, whose limit is `S ×_{Sᵢ} Z` by Tag 01YZ
 (`AlgebraicGeometry.baseChangeConeIsLimit`). -/
 public theorem exists_isPullback_of_isOpen_baseChange [IsCofiltered I] (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (i : I) (Z : Over (D.obj i)) (W : (pullback (c.π.app i) Z.hom).Opens) (hW : IsCompact
         W.carrier) :
     ∃ (a : Over i) (W' : (pullback (D.map a.hom) Z.hom).Opens) (g : W.toScheme ⟶ W'.toScheme),
       IsCompact W'.carrier ∧
         IsPullback g (W.ι ≫ pullback.fst (c.π.app i) Z.hom)
           (W'.ι ≫ pullback.fst (D.map a.hom) Z.hom) (c.π.app a.left) := by
-  have haff : ∀ {a b : Over i} (g : a ⟶ b), IsAffineHom ((baseChangeDiagram D i Z).map g) :=
+  have haff : ∀ {a b : Over i} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i Z).map g) :=
     fun g => isAffineHom_baseChangeDiagram_map D i Z g
-  obtain ⟨a, W', hW'c, hW'e⟩ := exists_preimage_eq (baseChangeDiagram D i Z)
+  obtain ⟨a, W', hW'c, hW'e⟩ := AlgebraicGeometry.exists_preimage_eq (baseChangeDiagram D i Z)
     (baseChangeCone D c i Z) (baseChangeConeIsLimit D hc i Z) W hW
   subst hW'e
   have hbc : IsPullback ((baseChangeCone D c i Z).π.app a) (pullback.fst (c.π.app i) Z.hom)
       (pullback.fst (D.map a.hom) Z.hom) (c.π.app a.left) :=
     baseChangeTransition_fst_isPullback (D.map a.hom) (c.π.app i) (c.π.app a.left) (by simp) Z
   exact ⟨a, W', _, hW'c,
-    (isPullback_morphismRestrict ((baseChangeCone D c i Z).π.app a) W').paste_vert hbc⟩
+    (AlgebraicGeometry.isPullback_morphismRestrict ((baseChangeCone D c i Z).π.app a) W').paste_vert hbc⟩
 
 namespace LimitDescent
 
@@ -331,42 +333,43 @@ This is the first half of the source's proof of the essential-surjectivity half 
 (equivalently of Tag 01ZM part (1)); the glueing of the pieces is carried out in
 `StacksFrontier.AlgebraicGeometry.LimitDescentGlueing.Glueing`, where the tag is attached. -/
 public theorem exists_stage_isAffineModels [IsCofiltered I] (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} [CompactSpace X] (f : X ⟶ c.pt) [LocallyOfFinitePresentation f] :
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, QuasiSeparatedSpace (D.obj i)]
+    {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] (f : X ⟶ c.pt) [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     ∃ (i : I) (J : Type u) (_ : Finite J) (U : J → X.Opens) (V : J → c.pt.Opens)
-      (Vᵢ : J → (D.obj i).Opens) (Xᵢ : J → Scheme.{u})
+      (Vᵢ : J → (D.obj i).Opens) (Xᵢ : J → AlgebraicGeometry.Scheme.{u})
       (fᵢ : ∀ k, Xᵢ k ⟶ (Vᵢ k).toScheme) (g : ∀ k, (U k).toScheme ⟶ Xᵢ k),
-      IsOpenCover U ∧ ∀ k, IsAffineOpen (U k) ∧ IsAffineOpen (V k) ∧ IsAffineOpen (Vᵢ k) ∧
-        IsAffine (Xᵢ k) ∧ c.π.app i ⁻¹ᵁ Vᵢ k = V k ∧ LocallyOfFinitePresentation (fᵢ k) ∧
+      IsOpenCover U ∧ ∀ k, AlgebraicGeometry.IsAffineOpen (U k) ∧ AlgebraicGeometry.IsAffineOpen (V k) ∧ AlgebraicGeometry.IsAffineOpen (Vᵢ k) ∧
+        AlgebraicGeometry.IsAffine (Xᵢ k) ∧ c.π.app i ⁻¹ᵁ Vᵢ k = V k ∧ AlgebraicGeometry.LocallyOfFinitePresentation (fᵢ k) ∧
         IsPullback (g k) ((U k).ι ≫ f) (fᵢ k ≫ (Vᵢ k).ι) (c.π.app i) := by
   classical
   obtain ⟨J, hJ, U, V, hcov, hUV⟩ := exists_finite_isAffineOpen_cover f
   have : Finite J := hJ
   have : Fintype J := Fintype.ofFinite J
-  have step : ∀ k, ∃ (i : I) (Vᵢ : (D.obj i).Opens) (Xᵢ : Scheme.{u})
+  have step : ∀ k, ∃ (i : I) (Vᵢ : (D.obj i).Opens) (Xᵢ : AlgebraicGeometry.Scheme.{u})
       (fᵢ : Xᵢ ⟶ Vᵢ.toScheme) (g : (U k).toScheme ⟶ Xᵢ),
-      IsAffineOpen Vᵢ ∧ c.π.app i ⁻¹ᵁ Vᵢ = V k ∧ IsAffine Xᵢ ∧
-        LocallyOfFinitePresentation fᵢ ∧
+      AlgebraicGeometry.IsAffineOpen Vᵢ ∧ c.π.app i ⁻¹ᵁ Vᵢ = V k ∧ AlgebraicGeometry.IsAffine Xᵢ ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation fᵢ ∧
         IsPullback g ((U k).ι ≫ f) (fᵢ ≫ Vᵢ.ι) (c.π.app i) := by
     intro k
-    have : IsAffine (U k).toScheme := (hUV k).1
-    have : LocallyOfFinitePresentation ((U k).ι ≫ f) :=
+    have : AlgebraicGeometry.IsAffine (U k).toScheme := (hUV k).1
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((U k).ι ≫ f) :=
       MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
     exact exists_isPullback_of_isAffine_of_isAffineOpen D c hc ((U k).ι ≫ f) (V k)
       (hUV k).2.1 (hUV k).2.2
   choose ix Vx Xx fx gx hVx hVex hXx hfx hpx using step
   obtain ⟨m, am⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image ix)
   replace am : ∀ k, m ⟶ ix k := fun k => (am (by simp)).some
-  have step2 : ∀ k, ∃ (Xₘ : Scheme.{u}) (fₘ : Xₘ ⟶ (D.map (am k) ⁻¹ᵁ Vx k).toScheme)
-      (g' : (U k).toScheme ⟶ Xₘ), IsAffine Xₘ ∧ LocallyOfFinitePresentation fₘ ∧
+  have step2 : ∀ k, ∃ (Xₘ : AlgebraicGeometry.Scheme.{u}) (fₘ : Xₘ ⟶ (D.map (am k) ⁻¹ᵁ Vx k).toScheme)
+      (g' : (U k).toScheme ⟶ Xₘ), AlgebraicGeometry.IsAffine Xₘ ∧ AlgebraicGeometry.LocallyOfFinitePresentation fₘ ∧
         IsPullback g' ((U k).ι ≫ f) (fₘ ≫ (D.map (am k) ⁻¹ᵁ Vx k).ι) (c.π.app m) := fun k =>
     exists_isPullback_baseChange_of_isAffineOpen D c (am k) (hVx k) (hXx k) (fx k) (hfx k)
       ((U k).ι ≫ f) (gx k) (hpx k)
   choose Xm fm gm hXm hfm hpm using step2
   refine ⟨m, J, hJ, U, V, fun k => D.map (am k) ⁻¹ᵁ Vx k, Xm, fm, gm, hcov, fun k =>
     ⟨(hUV k).1, (hUV k).2.1, (hVx k).preimage _, hXm k, ?_, hfm k, hpm k⟩⟩
-  rw [← Scheme.Hom.comp_preimage, c.w, hVex k]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w, hVex k]
 
 end LimitDescent
 
 end AlgebraicGeometry
+end Stacks

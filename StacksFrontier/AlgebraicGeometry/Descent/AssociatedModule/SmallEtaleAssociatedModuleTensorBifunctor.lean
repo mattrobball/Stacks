@@ -66,15 +66,17 @@ property of the pullback functor.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u u₁ u₂ v₁ v₂
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06VE (7) at `τ = étale`.**  The functor `𝓕 ↦ 𝓕^a` into the `𝒪`-modules of the small
 étale site of `S` carries the tensor product of two `𝒪_S`-modules to the tensor product of their
@@ -98,7 +100,7 @@ covered at every functor the lemma quantifies over. -/
 components are the objectwise form in which the source states the clause"]
 def associatedModuleTensorBifunctorIso :
     Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          S.zariskiRingedSite.toRingedTopos.O) ⋙ associatedModule B S hS ≅
+          (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O) ⋙ associatedModule B S hS ≅
       Functor.prod (associatedModule B S hS) (associatedModule B S hS) ⋙
         Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallEtaleRingedSite B S hS).toRingedTopos.O) :=
@@ -138,7 +140,7 @@ theorem associatedModuleTensorBifunctorIso_app (M N : S.Modules) :
       associatedModuleTensorIso B S hS M N :=
   isoWhiskerLeft_trans_isoWhiskerRight_prod_app
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      S.zariskiRingedSite.toRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (smallEtaleRingedSite B S hS).toRingedTopos.O)
     (pullbackModulesToZariskiIso B S hS)
@@ -147,3 +149,4 @@ theorem associatedModuleTensorBifunctorIso_app (M N : S.Modules) :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

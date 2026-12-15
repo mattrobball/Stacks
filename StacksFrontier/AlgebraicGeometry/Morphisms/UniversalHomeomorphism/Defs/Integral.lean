@@ -26,6 +26,7 @@ The three conditions in the characterization use Mathlib's predicate classes `Is
 * [Stacks Project, Tag 04DF](https://stacks.math.columbia.edu/tag/04DF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -33,6 +34,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is a universal homeomorphism if and only if it is integral,
 universally injective, and surjective. -/
@@ -41,26 +43,27 @@ universally injective, and surjective. -/
   ega "IV 2.4.5" "(i)",
   ega "IV 15.2.4" "more general", sga "4 VIII 1.4"]
 theorem universalHomeomorphism_iff_integral_universallyInjective_surjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     UniversalHomeomorphism f ↔
-      IsIntegralHom f ∧ UniversallyInjective f ∧ Surjective f := by
+      AlgebraicGeometry.IsIntegralHom f ∧ AlgebraicGeometry.UniversallyInjective f ∧ AlgebraicGeometry.Surjective f := by
   constructor
   · intro hf
     have hhomeo : IsHomeomorph f := hf.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
-    refine ⟨IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr
+    refine ⟨AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr
         ⟨⟨fun _ _ _ _ _ H => (hf.universally_isHomeomorph _ _ _ H).isClosedMap⟩,
-          isAffineHom_of_isInducing f hhomeo.isEmbedding.isInducing
+          AlgebraicGeometry.isAffineHom_of_isInducing f hhomeo.isEmbedding.isInducing
             (by rw [Set.range_eq_univ.mpr hhomeo.bijective.2]; exact isClosed_univ)⟩,
       ⟨fun _ _ _ _ _ H => (hf.universally_isHomeomorph _ _ _ H).injective⟩,
       ⟨hhomeo.bijective.2⟩⟩
   · rintro ⟨hint, hinj, hsurj⟩
-    have : UniversallyClosed f := (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hint).1
+    have : AlgebraicGeometry.UniversallyClosed f := (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hint).1
     refine ⟨fun _ _ _ _ f' H => ?_⟩
-    have : Surjective f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip hsurj
+    have : AlgebraicGeometry.Surjective f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback H.flip hsurj
     exact isHomeomorph_iff_continuous_isClosedMap_bijective.mpr
-      ⟨Scheme.Hom.continuous _, UniversallyClosed.universally_isClosedMap _ _ _ H,
-        ⟨UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
+      ⟨AlgebraicGeometry.Scheme.Hom.continuous _, AlgebraicGeometry.UniversallyClosed.universally_isClosedMap _ _ _ H,
+        ⟨AlgebraicGeometry.UniversallyInjective.universally_injective _ _ _ H, f'.surjective⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -86,7 +86,7 @@ theorem coneTwistDirectSumHom_app_incl (m : ℤ) (U : Opens (ProjectiveSpectrum.
     (coneTwistDirectSumHom 𝒜).app (op U) (DirectSum.of _ m x) =
       (coneIota 𝒜 m).val.app (op U) x :=
   congrArg (fun q : (nonnegTwistingSheaf 𝒜 m).val ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val => q.app (op U) x)
+      (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val => q.app (op U) x)
     (Stacks.inclHom_directSumDesc (fun k : ℤ => (nonnegTwistingSheaf 𝒜 k).val)
       (fun k => (coneIota 𝒜 k).val) m)
 

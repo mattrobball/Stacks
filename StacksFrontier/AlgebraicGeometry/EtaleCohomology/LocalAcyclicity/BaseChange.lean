@@ -122,15 +122,17 @@ right derived functor turns that reduction into an equality.
 * [Stacks Project, Tag 0GJS](https://stacks.math.columbia.edu/tag/0GJS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 /-! ### Pushouts of algebras from bijectivity of the canonical map -/
 
 namespace Algebra.IsPushout
+open scoped _root_.Algebra _root_.Algebra.IsPushout
 
 variable {R Sa Ra Sb : Type u} [CommRing R] [CommRing Sa] [CommRing Ra] [CommRing Sb]
   [Algebra R Sa] [Algebra R Ra] [Algebra R Sb] [Algebra Sa Sb] [Algebra Ra Sb]
@@ -159,6 +161,7 @@ public theorem of_bijective_tensorProduct_lift
 end Algebra.IsPushout
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An identification of a ring with the localization of another at a prime transports along an
 equality of primes. -/
@@ -186,7 +189,7 @@ private theorem ringHomQuasiFiniteAt_of_eq {R T : Type u} [CommRing R] [CommRing
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) {Y Z : Scheme.{u}} (hZ : B.Contains Z) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {Y Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (hY : B.Contains Y)
   (k : Z ⟶ Y) (z : GeometricPoint Z)
 
 /-- The germ in the Zariski stalk at a point of a section over an open set, pushed into the étale
@@ -206,15 +209,15 @@ public theorem etaleLocalRingHom_structureSheafStalkFromLocalRing_germ
           ((k.appLE U V hVU).hom a)) := by
   refine Eq.trans (RingHom.congr_fun (etaleLocalRingHom_comp_fromLocalRing B hZ hY k z) _) ?_
   refine congrArg (structureSheafStalkFromLocalRing B Z hZ z) ?_
-  refine Eq.trans (Scheme.Hom.germ_stalkMap_apply k U _ (hVU hz) a) ?_
-  simp only [Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
+  refine Eq.trans (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply k U _ (hVU hz) a) ?_
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
     Z.presheaf.germ_res_apply]
 
 end Germ
 
 section BaseChangeGerm
 
-variable (B : BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S S' X' : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
   (hS' : B.Contains S') {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
 
 /-- Transport along an equality of geometric points of a homomorphism out of an étale local ring
@@ -256,7 +259,7 @@ end BaseChangeGerm
 
 section Pushout
 
-variable (B : BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S S' X' : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (hS' : B.Contains S') (hX' : B.Contains X') {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X}
   {f' : X' ⟶ S'}
 
@@ -281,8 +284,8 @@ maps written out — `ψ` from the sections of the base to those of a stage, `φ
 the sections of `g` — because the algebra structures of the ring-theoretic statement are the
 ones this proof installs below, and a hypothesis cannot refer to them. -/
 private theorem isPushout_etaleLocalRingHom_of_chart (sq : IsPullback g' f' f g)
-    (x' : GeometricPoint X') {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens}
-    (hV : IsAffineOpen V) {W : S'.Opens} (hW : IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U)
+    (x' : GeometricPoint X') {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) {W : S'.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U)
     (hWU : W ≤ g ⁻¹ᵁ U) (hpV : (x'.map g').hom (closedPoint (x'.map g').residueField) ∈ V)
     (hpW : (x'.map f').hom (closedPoint (x'.map f').residueField) ∈ W)
     (hcase : RingHom.IsIntegral (g.appLE U W hWU).hom ∨
@@ -329,11 +332,11 @@ private theorem isPushout_etaleLocalRingHom_of_chart (sq : IsPullback g' f' f g)
   have hPB : (hU'.primeIdealOf ⟨_, hp⟩).asIdeal.under ↥Γ(S', W) =
       (hW.primeIdealOf ⟨_, hpW⟩).asIdeal :=
     congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE W hW U' hU' hU'W hp)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE W hW U' hU' hU'W hp)
   have hPC : (hU'.primeIdealOf ⟨_, hp⟩).asIdeal.under ↥Γ(X, V) =
       (hV.primeIdealOf ⟨_, hpV⟩).asIdeal :=
     congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE V hV U' hU' hU'V hp)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U' hU' hU'V hp)
   -- the Zariski stalks at the four images are the localizations at those contractions
   let _ : Algebra ↥Γ(S, U)
       ↥(S.presheaf.stalk (((x'.map g').map f).hom
@@ -549,7 +552,7 @@ deduced. The image in `S` of the geometric point is read through `X`, so the ét
 `S` is the one at `(x'.map g').map f`, and the comparison with the reading through `S'` is
 `AlgebraicGeometry.baseChangeEtaleLocalRingHom`. -/
 theorem isPushout_etaleLocalRingHom_of_isIntegralHom (sq : IsPullback g' f' f g)
-    [IsIntegralHom g] (x' : GeometricPoint X') :
+    [AlgebraicGeometry.IsIntegralHom g] (x' : GeometricPoint X') :
     IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
       (CommRingCat.ofHom (etaleLocalRingHom B hX hS f (x'.map g')))
       (CommRingCat.ofHom (etaleLocalRingHom B hX' hS' f' x'))
@@ -559,8 +562,8 @@ theorem isPushout_etaleLocalRingHom_of_isIntegralHom (sq : IsPullback g' f' f g)
     exists_affineOpen_chart_of_isPullback sq (x'.hom (closedPoint x'.residueField))
   refine isPushout_etaleLocalRingHom_of_chart B hX hS hS' hX' sq x' hU hV (hU.preimage g) hVU
     le_rfl hpV (hWU hpW) (Or.inl ?_)
-  rw [show g.appLE U (g ⁻¹ᵁ U) le_rfl = g.app U by simp [Scheme.Hom.appLE]]
-  exact IsIntegralHom.isIntegral_app g (U : S.Opens) hU
+  rw [show g.appLE U (g ⁻¹ᵁ U) le_rfl = g.app U by simp [AlgebraicGeometry.Scheme.Hom.appLE]]
+  exact AlgebraicGeometry.IsIntegralHom.isIntegral_app g (U : S.Opens) hU
 
 /-- **The scheme-level Lemma 0GIP, quasi-finite case.** For a cartesian square of schemes
 
@@ -596,7 +599,7 @@ carries no `@[stacks 0GIP]` attribute: the tag is an algebra lemma and is covere
 deduced. The image in `S` of the geometric point is read through `X`, so the étale local ring of
 `S` is the one at `(x'.map g').map f`. -/
 theorem isPushout_etaleLocalRingHom_of_locallyQuasiFinite (sq : IsPullback g' f' f g)
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g] (x' : GeometricPoint X') :
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] (x' : GeometricPoint X') :
     IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
       (CommRingCat.ofHom (etaleLocalRingHom B hX hS f (x'.map g')))
       (CommRingCat.ofHom (etaleLocalRingHom B hX' hS' f' x'))
@@ -605,7 +608,7 @@ theorem isPushout_etaleLocalRingHom_of_locallyQuasiFinite (sq : IsPullback g' f'
   obtain ⟨U, hU, V, hV, W, hW, hVU, hWU, hpV, hpW⟩ :=
     exists_affineOpen_chart_of_isPullback sq (x'.hom (closedPoint x'.residueField))
   refine isPushout_etaleLocalRingHom_of_chart B hX hS hS' hX' sq x' hU hV hW hVU hWU hpV hpW
-    (Or.inr (Or.inl ⟨LocallyOfFiniteType.finiteType_appLE g hU hW hWU, ?_⟩))
+    (Or.inr (Or.inl ⟨AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE g hU hW hWU, ?_⟩))
   exact (g.quasiFiniteAt ((x'.map f').hom (closedPoint (x'.map f').residueField))).quasiFiniteAt
     hW hU hWU hpW
 
@@ -615,9 +618,9 @@ end Pushout
 
 section PushoutLimit
 
-variable (B : BigEtaleSite.{u}) {X S X' : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ Scheme.{u}}
-  [∀ {i j : I} (a : i ⟶ j), IsAffineHom (D.map a)] {c : Cone D} (hc : IsLimit c)
+variable (B : BigEtaleSite.{u}) {X S X' : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
+  [∀ {i j : I} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)] {c : Cone D} (hc : IsLimit c)
   (hS' : B.Contains c.pt) (hX' : B.Contains X') {f : X ⟶ S} {g : c.pt ⟶ S} {g' : X' ⟶ X}
   {f' : X' ⟶ c.pt}
 
@@ -659,7 +662,7 @@ deduced. The image in `S` of the geometric point is read through `X`, so the ét
 theorem isPushout_etaleLocalRingHom_of_limit (sq : IsPullback g' f' f g)
     (p : ∀ i : I, D.obj i ⟶ S) (hp : ∀ i : I, c.π.app i ≫ p i = g)
     (hcompat : ∀ {i j : I} (a : i ⟶ j), D.map a ≫ p j = p i)
-    [∀ i : I, LocallyOfFiniteType (p i)] [∀ i : I, LocallyQuasiFinite (p i)]
+    [∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (p i)] [∀ i : I, AlgebraicGeometry.LocallyQuasiFinite (p i)]
     (x' : GeometricPoint X') :
     IsPushout (CommRingCat.ofHom (baseChangeEtaleLocalRingHom B hS hS' sq x'))
       (CommRingCat.ofHom (etaleLocalRingHom B hX hS f (x'.map g')))
@@ -672,35 +675,35 @@ theorem isPushout_etaleLocalRingHom_of_limit (sq : IsPullback g' f' f g)
   have hpi : c.π.app i₀ (f' (x'.hom (closedPoint x'.residueField))) ∈
       (p i₀ ⁻¹ᵁ (U : S.Opens)).carrier := by
     have h := hWU' hpW
-    rwa [← hp i₀, Scheme.Hom.comp_preimage] at h
+    rwa [← hp i₀, AlgebraicGeometry.Scheme.Hom.comp_preimage] at h
   obtain ⟨-, ⟨W₀, hW₀, rfl⟩, hpW₀, hW₀U⟩ :=
     (D.obj i₀).isBasis_affineOpens.exists_subset_of_mem_open hpi (p i₀ ⁻¹ᵁ (U : S.Opens)).is_open'
-  have _ : IsAffineHom (c.π.app i₀) := isAffineHom_π_app D c hc i₀
-  have hW : IsAffineOpen (c.π.app i₀ ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) := hW₀.preimage (c.π.app i₀)
-  have hle₀ : ∀ {Y : Scheme.{u}} (k : Y ⟶ D.obj i₀) (q : Y ⟶ S), k ≫ p i₀ = q →
+  have _ : AlgebraicGeometry.IsAffineHom (c.π.app i₀) := AlgebraicGeometry.isAffineHom_π_app D c hc i₀
+  have hW : AlgebraicGeometry.IsAffineOpen (c.π.app i₀ ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) := hW₀.preimage (c.π.app i₀)
+  have hle₀ : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ D.obj i₀) (q : Y ⟶ S), k ≫ p i₀ = q →
       k ⁻¹ᵁ (W₀ : (D.obj i₀).Opens) ≤ q ⁻¹ᵁ (U : S.Opens) := fun k q h => by
-    rw [← h, Scheme.Hom.comp_preimage]
+    rw [← h, AlgebraicGeometry.Scheme.Hom.comp_preimage]
     exact k.preimage_mono hW₀U
   have hWU := hle₀ _ _ (hp i₀)
   refine isPushout_etaleLocalRingHom_of_chart B hX hS hS' hX' sq x' hU hV hW hVU hWU hpV hpW₀
     (Or.inr (Or.inr fun F => ?_))
   obtain ⟨j, a, hF⟩ := exists_subset_range_appLE_π_of_isAffineOpen_of_isLimit D c hc i₀ hW₀ F
-  have hWj : IsAffineOpen (D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) := hW₀.preimage (D.map a)
+  have hWj : AlgebraicGeometry.IsAffineOpen (D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) := hW₀.preimage (D.map a)
   have hWjU := hle₀ _ _ (hcompat a)
   have hle : c.π.app i₀ ⁻¹ᵁ (W₀ : (D.obj i₀).Opens) ≤
       c.π.app j ⁻¹ᵁ (D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) :=
-    le_of_eq (by rw [← Scheme.Hom.comp_preimage, c.w])
+    le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w])
   refine ⟨↥Γ(D.obj j, D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)), inferInstance,
     ((p j).appLE (U : S.Opens) (D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) hWjU).hom,
     ((c.π.app j).appLE (D.map a ⁻¹ᵁ (W₀ : (D.obj i₀).Opens))
       (c.π.app i₀ ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) hle).hom, ?_,
-    LocallyOfFiniteType.finiteType_appLE (p j) hU hWj hWjU, ?_, hF⟩
-  · rw [← CommRingCat.hom_comp, Scheme.Hom.appLE_comp_appLE]
+    AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE (p j) hU hWj hWjU, ?_, hF⟩
+  · rw [← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     exact congrArg CommRingCat.Hom.hom
       (Scheme.Hom.appLE_congr_hom (hp j) (U : S.Opens) _ _ hWU)
   · exact ringHomQuasiFiniteAt_of_eq _
       (congrArg PrimeSpectrum.asIdeal
-        (IsAffineOpen.comap_primeIdealOf_appLE _ hWj _ hW hle hpW₀))
+        (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE _ hWj _ hW hle hpW₀))
       (((p j).quasiFiniteAt
           (c.π.app j (f' (x'.hom (closedPoint x'.residueField))))).quasiFiniteAt
         hWj hU hWjU (hle hpW₀))
@@ -710,3 +713,4 @@ end PushoutLimit
 end AlgebraicGeometry
 
 end
+end Stacks

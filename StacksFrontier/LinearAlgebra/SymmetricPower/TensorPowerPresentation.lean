@@ -24,6 +24,7 @@ sends `⨂ₜ k, f k` to `⨂ₛ k, f k.down`.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
@@ -217,3 +218,4 @@ theorem exists_presentation_exteriorPower_and_symmetricPower_univ {I : Type*} [D
   ⟨exists_presentation_exteriorPower x hx n, exists_presentation_symmetricPower x hx n⟩
 
 end
+end Stacks

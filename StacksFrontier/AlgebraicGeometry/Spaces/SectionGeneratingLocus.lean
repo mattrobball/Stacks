@@ -40,20 +40,22 @@ Stacks 0D2W.  For an invertible `𝓜` it is the nonvanishing locus of `s`.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
 
 /-- The *generating locus* of a global section `s` of an `𝒪_X`-module `𝓜`: the points of `X`
@@ -107,3 +109,4 @@ theorem range_pointsMap_ι_generatingSubspace (M : Modules.{u, u} B S hS X hX) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

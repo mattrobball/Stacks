@@ -22,27 +22,29 @@ one by members of a prescribed basis over each of which the restriction of `T` i
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 section Refine
 
-variable {X X' Z E : Scheme.{u}}
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
 
 /-- The free module on a finite type is isomorphic to the free module of rank its cardinality,
 on the finite locally free modules over the Frobenius colimit. -/
-noncomputable def frobeniusColimitFreeIsoOfFinite {Y : Scheme.{u}} (hY : IsInCharacteristic Y p)
+noncomputable def frobeniusColimitFreeIsoOfFinite {Y : AlgebraicGeometry.Scheme.{u}} (hY : IsInCharacteristic Y p)
     (K : Type u) [hK : Finite K] :
     (⟨_root_.SheafOfModules.free K, isFiniteLocallyFreeFrobeniusColimitFree p hY K⟩ :
         frobeniusColimitVectorBundles Y p hY) ≅
@@ -80,14 +82,14 @@ theorem exists_cover_free_of_mem_essImage_restrict {B : Set X.Opens} (hB : Opens
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov ▸ trivial : y' ∈ ⨆ i, W' i)
     have hyO : y ∈ (V s).ι ''ᵁ W' i := ⟨y', hi, rfl⟩
     obtain ⟨W, hWB, hyW, hWO⟩ := (Opens.isBasis_iff_nbhd.mp hB) hyO
-    have hWV : W ≤ V s := hWO.trans (Scheme.Opens.ι_image_le _ _)
+    have hWV : W ≤ V s := hWO.trans (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _)
     have hrange : Set.range (X.homOfLE hWV).base ⊆ Set.range (W' i).ι.base := by
       rintro _ ⟨w, rfl⟩
       obtain ⟨v, hv, hvw⟩ := hWO w.property
-      have : X.homOfLE hWV w = v := Subtype.ext ((Scheme.homOfLE_apply hWV w).trans hvw.symm)
-      rwa [Scheme.Opens.range_ι, this]
-    let g := IsOpenImmersion.lift (W' i).ι (X.homOfLE hWV) hrange
-    have hg : g ≫ (W' i).ι = X.homOfLE hWV := IsOpenImmersion.lift_fac _ _ _
+      have : X.homOfLE hWV w = v := Subtype.ext ((AlgebraicGeometry.Scheme.homOfLE_apply hWV w).trans hvw.symm)
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι, this]
+    let g := AlgebraicGeometry.IsOpenImmersion.lift (W' i).ι (X.homOfLE hWV) hrange
+    have hg : g ≫ (W' i).ι = X.homOfLE hWV := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hW := isInCharacteristic_toScheme hX W
     have hW' := isInCharacteristic_toScheme hVs (W' i)
     have : Finite (K i) := hK i
@@ -111,3 +113,4 @@ end Refine
 end AlgebraicGeometry
 
 end
+end Stacks

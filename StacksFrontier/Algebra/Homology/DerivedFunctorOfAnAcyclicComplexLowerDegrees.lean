@@ -59,8 +59,8 @@ lemma shortExact_map_of_acyclic_X₁ (S : ShortComplex D) (hS : S.ShortExact)
   exact
     { exact := h.1
       mono_f := h.2
-      epi_g := Functor.epi_map_g T hS
-        (((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T S.X₁).2
+      epi_g := CategoryTheory.Functor.epi_map_g T hS
+        (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T S.X₁).2
           inferInstance).1 ((rightAcyclic_iff_acyclic T S.X₁).2 h₁) 1 one_pos) }
 
 include hX in

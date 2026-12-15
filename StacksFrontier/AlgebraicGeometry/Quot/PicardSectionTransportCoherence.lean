@@ -53,9 +53,10 @@ isomorphisms the same identifications are cheap.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -155,10 +156,11 @@ theorem Functor.transport_comp_iso {C₁ C₂ C₃ : Type*} [Category* C₁] [Ca
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The identification `q^*𝒪 ≅ 𝒪` and the comparisons of Stacks 03LU -/
 
@@ -389,7 +391,7 @@ theorem sectionTransportIso_id (hc : ModulePushforwardCoherence B S hS) (A : Pic
     rw [he, Category.id_comp]
   have hn := baseChangeSection_naturality σ hσ (PicardHom.id hc A).base
   have hx : baseChangeMap s.f (PicardHom.id hc A).base = 𝟙 _ := baseChangeMap_id s.f A.T
-  exact Functor.sectionIso_id_cancel (sectionPullback σ hσ A.T)
+  exact CategoryTheory.Functor.sectionIso_id_cancel (sectionPullback σ hσ A.T)
     (eqToIso (congrArg (modulePullback B S hS) he) ≪≫ hc.modulePullbackIdIso _)
     (baseChangeIdComparison hc s.f A.T) (eqToIso (congrArg (modulePullback B S hS) hk))
     (modulePullbackTriangle B S hS rfl) (modulePullbackTriangle B S hS hn)
@@ -413,7 +415,7 @@ theorem picardHom_comp_fibre_eq {A C D : PicardObject s} (m : PicardHom A C) (n 
     (PicardHom.comp m n).fibre = (modulePullbackTriangle B S hS hx).hom.app D.lineBundle ≫
       (modulePullback B S hS (baseChangeMap s.f m.base)).map n.fibre ≫ m.fibre := by
   rw [PicardHom.comp_fibre]
-  unfold Functor.fibreComp baseChangeCompComparison
+  unfold CategoryTheory.Functor.fibreComp baseChangeCompComparison
   rw [modulePullbackTriangle_congr _ hx (rfl : baseChangeMap s.f (m.base ≫ n.base) =
     baseChangeMap s.f (PicardHom.comp m n).base)]
   simp only [Iso.trans_hom, NatTrans.comp_app, eqToIso.hom, eqToHom_app, Category.assoc]
@@ -445,7 +447,7 @@ theorem sectionTransportIso_comp (hc : ModulePushforwardCoherence B S hS) {A C D
       (schemeSpaceFunctor B S hS).map (PicardHom.comp m n).base.left ≫
         baseChangeSection σ hσ D.T := by
     rw [Category.assoc, n₂₃, hr]
-  exact Functor.sectionIso_comp_cancel _ _ _ _ _ _ (modulePullbackTriangle B S hS he)
+  exact CategoryTheory.Functor.sectionIso_comp_cancel _ _ _ _ _ _ (modulePullbackTriangle B S hS he)
     (modulePullbackTriangle B S hS hx) (modulePullbackTriangle B S hS hr)
     (modulePullbackTriangle B S hS hkr)
     (hc.modulePullbackTriangle_comp he rfl hr rfl)
@@ -466,7 +468,7 @@ theorem sectionTransportCoherence_transport_id (hc : ModulePushforwardCoherence 
     transportTrivialization (σ := σ) (hσ := hσ) (PicardHom.id hc A) α = α := by
   rw [transportTrivialization_eq_sectionTransportIso, sectionTransportIso_id,
     hc.structureModulePullbackIso_of_eq_id (schemeSpaceFunctor_map_id_base hc A)]
-  exact Functor.iso_id_conj _ α
+  exact CategoryTheory.Functor.iso_id_conj _ α
 
 /-- Transporting a trivialisation along a composite of `Picardstack_{X/B}` is transporting it
 along the two factors in turn. -/
@@ -479,7 +481,7 @@ theorem sectionTransportCoherence_transport_comp (hc : ModulePushforwardCoherenc
   rw [transportTrivialization_eq_sectionTransportIso,
     transportTrivialization_eq_sectionTransportIso,
     transportTrivialization_eq_sectionTransportIso]
-  exact Functor.transport_comp_iso _ _ _ _
+  exact CategoryTheory.Functor.transport_comp_iso _ _ _ _
     (ModulePushforwardCoherence.structureModulePullbackIso_symm_of_comp _ _
       (schemeSpaceFunctor_map_comp_base m n)) _ _ _ (sectionTransportIso_comp σ hσ hc m n) α
 
@@ -496,3 +498,4 @@ theorem sectionTransportCoherence (hc : ModulePushforwardCoherence B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

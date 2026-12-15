@@ -36,11 +36,12 @@ universe from the rest of the chapter, so they would not compose.
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.AffineBase
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 open Stacks.AlgebraicGeometry.FibreDimension
@@ -48,6 +49,7 @@ open Stacks.AlgebraicGeometry.FibreDimension
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -57,15 +59,15 @@ attribute [local instance 2000] HasDerivedCategory.standard
 in every degree outside `{0, 1}`. -/
 theorem isZero_cohomology_of_notMem_zero_one_unconditional
     (F : S.X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : p ∉ ({0, 1} : Set ℤ)) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) p)).obj F) := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hp
   obtain ⟨hp0, hp1⟩ := hp
   rcases lt_or_gt_of_ne hp0 with h | h
   · exact CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg
       (moduleGlobalSections S.X) F p h
-  · have : IsLocallyNoetherian S.base := isLocallyNoetherian_Spec.2 S.noetherian
-    have : CompactSpace (S.X : Type u) := QuasiCompact.compactSpace_of_compactSpace S.f
-    have : QuasiSeparatedSpace (S.X : Type u) := quasiSeparatedSpace_of_quasiSeparated S.f
+  · have : AlgebraicGeometry.IsLocallyNoetherian S.base := AlgebraicGeometry.isLocallyNoetherian_Spec.2 S.noetherian
+    have : CompactSpace (S.X : Type u) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
+    have : QuasiSeparatedSpace (S.X : Type u) := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated S.f
     have hp' : (1 : ℤ) < p := by omega
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) :=
       ⟨p.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
@@ -76,9 +78,9 @@ theorem isZero_cohomology_of_notMem_zero_one_unconditional
 vanishing first cohomology. -/
 theorem isZero_cohomology_one_of_globallyGenerated_unconditional
     (F : S.X.Modules) [F.IsQuasicoherent] (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj F) := by
-  have : CompactSpace (S.X : Type u) := QuasiCompact.compactSpace_of_compactSpace S.f
-  have : QuasiSeparatedSpace (S.X : Type u) := quasiSeparatedSpace_of_quasiSeparated S.f
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj F) := by
+  have : CompactSpace (S.X : Type u) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
+  have : QuasiSeparatedSpace (S.X : Type u) := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated S.f
   refine isZero_rightDerivedPlus_one_of_generatingSections F σ
     S.isZero_firstCohomologyStructureSheaf fun G hG => ?_
   have : G.IsQuasicoherent := hG
@@ -95,9 +97,9 @@ theorem isZero_cohomology_one_of_globallyGenerated_unconditional
 @[stacks 0B4X]
 theorem isZero_cohomology_of_isQuasicoherent (F : S.X.Modules) [F.IsQuasicoherent] :
     (∀ p : ℤ, p ∉ ({0, 1} : Set ℤ) →
-        IsZero (((moduleGlobalSections S.X).rightDerivedPlus p).obj F)) ∧
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) p)).obj F)) ∧
       (Nonempty (SheafOfModules.GeneratingSections F) →
-        IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj F)) :=
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj F)) :=
   ⟨S.isZero_cohomology_of_notMem_zero_one_unconditional F,
     fun ⟨σ⟩ => S.isZero_cohomology_one_of_globallyGenerated_unconditional F σ⟩
 
@@ -106,3 +108,4 @@ end AlgebraicGeometry.RationalSingularitySituation
 end
 
 end
+end Stacks

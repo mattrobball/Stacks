@@ -69,7 +69,7 @@ unbounded one on bounded-below objects.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.SupportedSections
 
 universe u
 
@@ -118,7 +118,7 @@ theorem exists_derivedAdjunction_unit_compat_of_exact (adj : G₀ ⊣ H₀)
         Ad.unit.app (DerivedCategory.Qh.obj M) ≫
             RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M) =
           DerivedCategory.Qh.map
-              ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+              ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
             β.app ((G₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) := by
   let W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ)
   let W' := HomotopyCategory.quasiIso B (ComplexShape.up ℤ)
@@ -131,7 +131,7 @@ theorem exists_derivedAdjunction_unit_compat_of_exact (adj : G₀ ⊣ H₀)
   have hRF : ∀ K : HomotopyCategory A (ComplexShape.up ℤ),
       ∃ (c : Limits.Cocone (MorphismProperty.Under.forget W ⊤ K ⋙
         Under.forget K ⋙ F ⋙ Q')),
-        ∃ (_ : (F ⋙ Q').IsRightDerivedValueAt W K c),
+        ∃ (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (F ⋙ Q') W K c)),
         ∃ (e : c.pt ≅ RF.obj (Q.obj K)),
           ∀ s : W.Under ⊤ K,
             c.ι.app s ≫ e.hom ≫ RF.map (Q.map s.hom) = β.app s.right := by
@@ -214,7 +214,7 @@ theorem exists_derivedAdjunction_unit_compat_of_exact (adj : G₀ ⊣ H₀)
   have hLG : ∀ M : HomotopyCategory B (ComplexShape.up ℤ),
       ∃ (d : Limits.Cone (MorphismProperty.Over.forget W' ⊤ M ⋙
         Over.forget M ⋙ G ⋙ Q)),
-        ∃ (_ : (G ⋙ Q).IsLeftDerivedValueAt W' M d),
+        ∃ (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (G ⋙ Q) W' M d)),
         ∃ (e : LG.obj (Q'.obj M) ≅ d.pt),
           ∀ t : W'.Over ⊤ M,
             LG.map (Q'.map t.hom) ≫ e.hom ≫ d.π.app t = α.app t.left := by
@@ -251,10 +251,10 @@ under `K(B) ⥤ D(B)` precomposed with the homotopy quotient. -/
 private lemma qh_map_mapHomotopyCategoryAdjunction_unit_app_quotient (adj : G₀ ⊣ H₀)
     (J : CochainComplex B ℤ) :
     DerivedCategory.Qh.map
-        ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
           ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj J)) =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).map
-        ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app J) :=
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app J) :=
   rfl
 
 /-- The unit of a derived adjunction as in
@@ -276,7 +276,7 @@ private lemma isIso_unit_app_qh_quotient_of_isKInjective (adj : G₀ ⊣ H₀) [
       Ad.unit.app (DerivedCategory.Qh.obj M) ≫
           RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M) =
         DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+            ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
           β.app ((G₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M))
     (J : CochainComplex B ℤ) (hJ : J.IsKInjective) :
     IsIso (Ad.unit.app (DerivedCategory.Qh.obj
@@ -284,13 +284,13 @@ private lemma isIso_unit_app_qh_quotient_of_isKInjective (adj : G₀ ⊣ H₀) [
   have hM : ∀ M : HomotopyCategory B (ComplexShape.up ℤ),
       IsIso (RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M)) := fun M => inferInstance
   have h₂ : IsIso (DerivedCategory.Qh.map
-      ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
+      ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app
         ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj J))) := by
-    have hdeg : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction adj
+    have hdeg : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj
         (ComplexShape.up ℤ)).unit.app J).f n) := fun n => by
       change IsIso (adj.unit.app (J.X n))
       infer_instance
-    have hu : IsIso ((Adjunction.mapHomologicalComplexAdjunction adj
+    have hu : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj
         (ComplexShape.up ℤ)).unit.app J) := HomologicalComplex.Hom.isIso_of_components _
     rw [qh_map_mapHomotopyCategoryAdjunction_unit_app_quotient]
     exact Functor.map_isIso _ _
@@ -330,7 +330,7 @@ theorem isIso_unit_of_fullyFaithful_of_isKInjective_map (adj : G₀ ⊣ H₀) [I
       Ad.unit.app (DerivedCategory.Qh.obj M) ≫
           RF.map (G₀.mapDerivedCategoryFactorsh.hom.app M) =
         DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
+            ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)).unit.app M) ≫
           β.app ((G₀.mapHomotopyCategory (ComplexShape.up ℤ)).obj M)) :
     IsIso Ad.unit := by
   have hpt : ∀ D : DerivedCategory B, IsIso (Ad.unit.app D) := by
@@ -407,7 +407,7 @@ instance hasPointwiseRightDerivedFunctor_supportedSectionsOnClosed (X : RingedSp
     inferInstance
   letI : EnoughInjectives (_root_.SheafOfModules.{u} (structureSheafRing X)) :=
     IsGrothendieckAbelian.enoughInjectives
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} _
     (fun K => by
       obtain ⟨J, q, hJ, hq⟩ := exists_isKInjective_quasiIso_moduleSheaves X K
@@ -490,7 +490,7 @@ theorem exists_derivedPushforward_adj_derivedSupportedSectionsOnClosed_unit
               ((modulePushforward
                 (closedSubsetInclusion X Z)).mapDerivedCategoryFactorsh.hom.app M) =
           DerivedCategory.Qh.map
-              ((Adjunction.mapHomotopyCategoryAdjunction
+              ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
                 (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
                 (ComplexShape.up ℤ)).unit.app M) ≫
             (derivedSupportedSectionsOnClosedUnit X Z hZ).app
@@ -536,7 +536,7 @@ theorem exists_isIso_unit_derivedPushforward_adj_derivedSupportedSectionsOnClose
               ((modulePushforward
                 (closedSubsetInclusion X Z)).mapDerivedCategoryFactorsh.hom.app M) =
           DerivedCategory.Qh.map
-              ((Adjunction.mapHomotopyCategoryAdjunction
+              ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
                 (modulePushforward_supportedSectionsOnClosed_adjunction X Z hZ)
                 (ComplexShape.up ℤ)).unit.app M) ≫
             (derivedSupportedSectionsOnClosedUnit X Z hZ).app
@@ -579,7 +579,7 @@ theorem isZero_rightDerivedPlus_supportedSectionsOnClosed_modulePushforward
     (p : ℤ) (hp : 0 < p) :
     letI : EnoughInjectives (_root_.SheafOfModules.{u} (structureSheafRing X)) :=
       IsGrothendieckAbelian.enoughInjectives
-    IsZero (((supportedSectionsOnClosedFunctor X Z hZ).rightDerivedPlus p).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (supportedSectionsOnClosedFunctor X Z hZ) p)).obj
       ((modulePushforward (closedSubsetInclusion X Z)).obj G)) := by
   let _ := pushforward_preservesFiniteLimits X Z
   let _ := pushforward_preservesFiniteColimits X Z hZ

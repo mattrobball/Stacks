@@ -301,7 +301,7 @@ theorem pieceToUnit_awayι :
         Proj.awayι _ (unitElt H G hU a b) (unitElt_mem H G hU a b) Nat.one_pos =
       Proj.fromOfGlobalSections ((alg (tens H G)).grading U) (segreΓ H G hU a b)
         (map_irrelevant_segreΓ H G hU a b) := by
-  have e1 := Proj.basicOpen_ι_comp_fromOfGlobalSections ((alg (tens H G)).grading U)
+  have e1 := AlgebraicGeometry.Proj.basicOpen_ι_comp_fromOfGlobalSections ((alg (tens H G)).grading U)
     (segreΓ H G hU a b) (map_irrelevant_segreΓ H G hU a b) Nat.one_pos (unitElt_mem H G hU a b)
   have e2 : (Proj.basicOpenIsoSpec _ (unitElt H G hU a b) (unitElt_mem H G hU a b)
       Nat.one_pos).hom ≫ Proj.awayι _ (unitElt H G hU a b) (unitElt_mem H G hU a b) Nat.one_pos =
@@ -320,7 +320,7 @@ theorem pieceToUnit_unitChart :
 
 /-- **The Segre morphism of a piece is a closed immersion onto `D₊(a ⊗ b)`.** -/
 theorem isClosedImmersion_pieceToUnit : IsClosedImmersion (pieceToUnit H G hU a b) := by
-  have hci := Proj.isClosedImmersion_toBasicOpenOfGlobalSections ((alg (tens H G)).grading U)
+  have hci := AlgebraicGeometry.Proj.isClosedImmersion_toBasicOpenOfGlobalSections ((alg (tens H G)).grading U)
     (segreΓ H G hU a b) (surjective_segreΓ H G hU a b) (unitElt_mem H G hU a b) rfl
     (segreΓ_unitElt H G hU a b)
   unfold pieceToUnit

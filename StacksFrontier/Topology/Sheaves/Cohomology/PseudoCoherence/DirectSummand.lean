@@ -46,21 +46,23 @@ whole argument runs over an open subspace and is glued by
 * [Stacks Project, Tag 08CC](https://stacks.math.columbia.edu/tag/08CC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
 open StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A strictly perfect approximation defined on the whole of a ringed space makes the
 approximated complex `m`-pseudo-coherent: restriction to the top open subspace is exact and
 additive, so it carries the approximation to one of the shape the definition asks for. -/
-private theorem isPseudoCoherentComplexFrom_of_approx {Y : RingedSpace.{u, u}}
+private theorem isPseudoCoherentComplexFrom_of_approx {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {P C : CochainComplex (OXMod.{u, u} Y) ℤ} (m : ℤ)
     (hP : IsStrictlyPerfect P) (α : P ⟶ C)
     (hiso : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j))
@@ -107,7 +109,7 @@ open scoped ZeroObject in
 /-- A complex of `𝒪_X`-modules whose cohomology vanishes in every degree at least `n` is
 `n`-pseudo-coherent: the zero complex is strictly perfect and approximates it, both sides of the
 zero morphism having vanishing cohomology in those degrees. -/
-private theorem isPseudoCoherentComplexFrom_of_homology_isZero {Y : RingedSpace.{u, u}}
+private theorem isPseudoCoherentComplexFrom_of_homology_isZero {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     (C : CochainComplex (OXMod.{u, u} Y) ℤ) (n : ℤ)
     (hC : ∀ j : ℤ, n ≤ j → IsZero (HomologicalComplex.homology C j)) :
     IsPseudoCoherentComplexFrom C n := by
@@ -125,7 +127,7 @@ private theorem isPseudoCoherentComplexFrom_of_homology_isZero {Y : RingedSpace.
 
 /-- Cohomology of an object of the derived category vanishes in degree `j` exactly when that of
 any complex representing it does. -/
-private theorem isZero_homologyFunctor_iff {Y : RingedSpace.{u, u}}
+private theorem isZero_homologyFunctor_iff {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)] {C : CochainComplex (OXMod.{u, u} Y) ℤ}
     {E : DerivedCategory (OXMod.{u, u} Y)} (e : DerivedCategory.Q.obj C ≅ E) (j : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) j).obj E) ↔
@@ -135,7 +137,7 @@ private theorem isZero_homologyFunctor_iff {Y : RingedSpace.{u, u}}
 
 /-- An object of the derived category of `𝒪_X`-modules whose cohomology vanishes in every degree
 at least `n` is `n`-pseudo-coherent. -/
-private theorem isPseudoCoherentFrom_of_homology_isZero {Y : RingedSpace.{u, u}}
+private theorem isPseudoCoherentFrom_of_homology_isZero {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} Y)]
     (E : DerivedCategory (OXMod.{u, u} Y)) (n : ℤ)
     (hE : ∀ j : ℤ, n ≤ j →
@@ -263,3 +265,4 @@ public theorem isPseudoCoherent_right_of_biprod
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

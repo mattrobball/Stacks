@@ -45,15 +45,17 @@ present rather than transporting a new one, so that no two multiplications are i
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The henselization tower attached to a geometric point `s` of `S`: the tower of the ordinary
 local ring at the image of `s`, taken over the separable closure of its residue field inside the
@@ -163,8 +165,8 @@ ring there. -/
   sga "7 I 0.0.4",
   sga "7 XIII 2.1.3" "The scheme X_(x̄)",
   sga "7 XVI 1.6" "S_(s̄) only"]
-public abbrev strictHenselization : Scheme.{u} :=
-  Spec (.of ↥(etaleLocalRing B S hS s))
+public abbrev strictHenselization : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of ↥(etaleLocalRing B S hS s))
 
 /-- The canonical morphism from the strict henselization at a geometric point to the scheme: the
 spectrum of the ordinary-to-étale germ map, followed by the canonical morphism from the local
@@ -175,20 +177,20 @@ scheme at the image of the geometric point. -/
   sga "4½ Th_finitude 2.11",
   sga "7 I 0.0.4" "partial"]
 public def strictHenselizationToBase : strictHenselization B S hS s ⟶ S :=
-  Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS s)) ≫
     S.fromSpecStalk (s.hom (closedPoint s.residueField))
 
 /-- The canonical lift of a geometric point to the strict henselization there: the spectrum of
 the evaluation of étale germs in the residue field of the geometric point. -/
 public def geometricPointToStrictHenselization : s.source ⟶ strictHenselization B S hS s :=
-  Spec.map (CommRingCat.ofHom (structureSheafStalkToGeometricField B S hS s))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (structureSheafStalkToGeometricField B S hS s))
 
 /-- Evaluating étale germs after the ordinary-to-étale germ map is evaluation of ordinary germs
 in the residue field of the geometric point. -/
 public theorem ofHom_toGeometricField_comp_fromLocalRing :
     CommRingCat.ofHom ((structureSheafStalkToGeometricField B S hS s).comp
         (structureSheafStalkFromLocalRing B S hS s)) =
-      Scheme.stalkClosedPointTo s.hom := by
+      AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom := by
   let R := ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
   let κ := ResidueField R
   let κsep := separableClosure κ s.residueField
@@ -209,11 +211,11 @@ public theorem ofHom_toGeometricField_comp_fromLocalRing :
       exact T.strictHenselizationResidueEquiv.injective
         ((T.strictHenselizationResidueEquiv.apply_symm_apply _).trans
           (T.strictHenselizationResidueEquiv_residue r).symm)
-    _ = Scheme.stalkClosedPointTo s.hom r := by
+    _ = AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom r := by
       change (algebraMap κ s.residueField) (residue R r) = _
       exact congrArg (fun φ : S.presheaf.stalk (s.hom (closedPoint s.residueField)) ⟶
           CommRingCat.of s.residueField => φ r)
-        (Scheme.residue_descResidueField (f := Scheme.stalkClosedPointTo s.hom))
+        (AlgebraicGeometry.Scheme.residue_descResidueField (f := AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom))
 
 /-- **Stacks Project, Tag 0993.** The canonical lift of a geometric point to its strict
 henselization lies over that geometric point, so the strict henselization is a pro-étale
@@ -222,28 +224,28 @@ neighbourhood of the point. -/
 public theorem geometricPointToStrictHenselization_comp :
     geometricPointToStrictHenselization B S hS s ≫ strictHenselizationToBase B S hS s =
       s.hom := by
-  rw [geometricPointToStrictHenselization, strictHenselizationToBase, ← Spec.map_comp_assoc]
-  change Spec.map (CommRingCat.ofHom
+  rw [geometricPointToStrictHenselization, strictHenselizationToBase, ← AlgebraicGeometry.Spec.map_comp_assoc]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((structureSheafStalkToGeometricField B S hS s).comp
         (structureSheafStalkFromLocalRing B S hS s))) ≫
       S.fromSpecStalk (s.hom (closedPoint s.residueField)) = s.hom
   rw [ofHom_toGeometricField_comp_fromLocalRing]
-  exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk (f := s.hom)
+  exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk (f := s.hom)
 
 /-- The étale local ring of a scheme at a geometric point is strictly henselian: it is the
 strict henselization of the ordinary local ring at the image of that point. -/
 @[sga "4 VIII 4.4" "A^hs, special case",
   sga "4 VIII 7.1" "X̄(ξ) is strictly local",
   sga "4½ Arcata 2.3.1" "special case"]
-public theorem etaleLocalRing_strictHenselian (B : BigEtaleSite.{u}) (Y : Scheme.{u})
+public theorem etaleLocalRing_strictHenselian (B : BigEtaleSite.{u}) (Y : AlgebraicGeometry.Scheme.{u})
     (hY : B.Contains Y) (s : GeometricPoint Y) :
-    _root_.StrictlyHenselianLocalRing ↥(etaleLocalRing B Y hY s) :=
+    StrictlyHenselianLocalRing ↥(etaleLocalRing B Y hY s) :=
   strictlyHenselianLocalRing_of_ringEquiv (etaleLocalRingEquivStrictHenselization B Y hY s)
 
 /-- Evaluation of étale germs at a geometric point is a local homomorphism: a germ with
 nonzero value has nonzero residue in the strict henselization, hence is a unit. -/
 public theorem structureSheafStalkToGeometricField_isLocalHom (B : BigEtaleSite.{u})
-    (Y : Scheme.{u}) (hY : B.Contains Y) (s : GeometricPoint Y) :
+    (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (s : GeometricPoint Y) :
     IsLocalHom (structureSheafStalkToGeometricField B Y hY s) := by
   let R := ↥(Y.presheaf.stalk (s.hom (closedPoint s.residueField)))
   let κsep := separableClosure (ResidueField R) s.residueField
@@ -266,3 +268,4 @@ public theorem structureSheafStalkToGeometricField_isLocalHom (B : BigEtaleSite.
 end AlgebraicGeometry
 
 end
+end Stacks

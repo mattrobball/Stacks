@@ -83,9 +83,10 @@ rather than through an instance.
 * [Stacks Project, Tag 09KF](https://stacks.math.columbia.edu/tag/09KF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace DifferentialGradedModule
 
@@ -247,3 +248,4 @@ end Transfer
 end DifferentialGradedModule
 
 end
+end Stacks

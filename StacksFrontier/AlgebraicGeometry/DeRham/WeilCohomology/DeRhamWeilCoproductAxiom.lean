@@ -137,9 +137,9 @@ theorem bijective_pullbackPiece_prod (i : X ⟶ Z) (j : Y ⟶ Z)
     obtain ⟨b0, hb0⟩ := hPj.2 ab.2
     obtain ⟨z, hz⟩ := hsplit.2 (fun b => Bool.rec (motive := fun b =>
       AlgebraicGeometry.SheafOfModules.deRhamCohomology
-        (Scheme.Hom.deRhamAlgebras ((U b).ι ≫ Z.obj.hom))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U b).ι ≫ Z.obj.hom))
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras ((U b).ι ≫ Z.obj.hom))) n) b0 a0 b)
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras ((U b).ι ≫ Z.obj.hom))) n) b0 a0 b)
     refine ⟨z, Prod.ext ?_ ?_⟩
     · change pullbackPiece i n z = ab.1
       rw [pullbackPiece_eq_isoOpensRange, ← ha0]

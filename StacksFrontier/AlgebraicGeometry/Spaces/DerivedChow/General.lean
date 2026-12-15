@@ -36,6 +36,7 @@ through the equivalence `D(𝒪_{R Y}) ≌ D(𝒪_{Λ R Y})` (`AlgebraicGeometry
 * [Stacks Project, Tag 0CTR](https://stacks.math.columbia.edu/tag/0CTR)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -45,11 +46,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -57,20 +59,20 @@ open DerivedChow
 
 namespace DerivedChowDatum
 
-variable {B : BigFppfSite.{u}} {T S : Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {T S : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
   (g : B.obj hT ⟶ B.obj hS) {X₀ : AlgebraicSpaces B S hS} {x₀ : points B S hS X₀.obj}
   (D₀ : DerivedChowDatum X₀ x₀) {X : AlgebraicSpaces B T hT}
-  (eX : X.obj ≅ (OverShriek.relocalizeRestrict g).obj X₀.obj)
+  (eX : X.obj ≅ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X₀.obj)
 
 /-- A point of `R Y` below which a point of `X` lies over its image in `Y` lifts to `R X`. -/
-private theorem exists_points_relocalizeRestrict_map {T S : Scheme.{u}} {B : BigFppfSite.{u}}
+private theorem exists_points_relocalizeRestrict_map {T S : AlgebraicGeometry.Scheme.{u}} {B : BigFppfSite.{u}}
     {hT : B.Contains T} {hS : B.Contains S} (g : B.obj hT ⟶ B.obj hS)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (a : points B S hS X)
-    (b : points B T hT ((OverShriek.relocalizeRestrict g).obj Y))
-    (hab : pointsMap B S hS X f a = pointsMap B S hS _ (OverShriek.relocalizeRestrictCounit g Y)
+    (b : points B T hT ((CategoryTheory.OverShriek.relocalizeRestrict g).obj Y))
+    (hab : pointsMap B S hS X f a = pointsMap B S hS _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g Y)
       (pointsRelocalize B T S hT hS g _ b)) :
-    ∃ z : points B T hT ((OverShriek.relocalizeRestrict g).obj X),
-      pointsMap B T hT _ ((OverShriek.relocalizeRestrict g).map f) z = b := by
+    ∃ z : points B T hT ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X),
+      pointsMap B T hT _ ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) z = b := by
   obtain ⟨w, -, hw⟩ := exists_points_of_isPullback B S hS
     (isPullback_relocalize_relocalizeRestrict_map B S hS f hT g) a _ hab
   obtain ⟨z, rfl⟩ := pointsRelocalize_surjective B T S hT hS g _ w
@@ -106,9 +108,9 @@ def bcV : relocalizeRestrictSpace g D₀.V ⟶
 `R(ℙⁿ_S) ≅ ℙⁿ_T`. -/
 theorem bcI_comp_snd :
     (bcI g D₀ eX ≫ productSnd X D₀.n (bcContains D₀ g)).hom =
-      (OverShriek.relocalizeRestrict g).map (D₀.i ≫ productSnd X₀ D₀.n D₀.contains).hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (D₀.i ≫ productSnd X₀ D₀.n D₀.contains).hom ≫
         (bcProjIso g D₀).hom := by
-  change (OverShriek.relocalizeRestrict g).map D₀.i.hom ≫ (bcProductIso g D₀ eX).inv ≫
+  change (CategoryTheory.OverShriek.relocalizeRestrict g).map D₀.i.hom ≫ (bcProductIso g D₀ eX).inv ≫
     (productSnd X D₀.n (bcContains D₀ g)).hom = _
   rw [restrictProductIso_inv_snd]
   rfl
@@ -117,20 +119,20 @@ theorem bcI_comp_snd :
 `R X₀ ≅ X`. -/
 theorem bcI_comp_fst :
     (bcI g D₀ eX ≫ productFst X D₀.n (bcContains D₀ g)).hom =
-      (OverShriek.relocalizeRestrict g).map (D₀.i ≫ productFst X₀ D₀.n D₀.contains).hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (D₀.i ≫ productFst X₀ D₀.n D₀.contains).hom ≫
         eX.inv := by
-  change (OverShriek.relocalizeRestrict g).map D₀.i.hom ≫ (bcProductIso g D₀ eX).inv ≫
+  change (CategoryTheory.OverShriek.relocalizeRestrict g).map D₀.i.hom ≫ (bcProductIso g D₀ eX).inv ≫
     (productFst X D₀.n (bcContains D₀ g)).hom = _
   rw [restrictProductIso_inv_fst]
   rfl
 
 /-- The square exhibiting the restriction of `W₀` as the part of `R Z₀` over `R V₀`. -/
 theorem bc_isPullback_overOpen :
-    IsPullback ((OverShriek.relocalizeRestrict g).map (overOpenι D₀.i D₀.v).hom)
-      ((OverShriek.relocalizeRestrict g).map (overOpenToOpen D₀.i D₀.v).hom)
+    IsPullback ((CategoryTheory.OverShriek.relocalizeRestrict g).map (overOpenι D₀.i D₀.v).hom)
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map (overOpenToOpen D₀.i D₀.v).hom)
       (bcI g D₀ eX ≫ productSnd X D₀.n (bcContains D₀ g)).hom (bcV g D₀).hom := by
   have h := ((IsPullback.of_hasPullback (D₀.i ≫ productSnd X₀ D₀.n D₀.contains).hom
-      D₀.v.hom).map (OverShriek.relocalizeRestrict g)).paste_vert
+      D₀.v.hom).map (CategoryTheory.OverShriek.relocalizeRestrict g)).paste_vert
     (IsPullback.of_vert_isIso (f := (bcProjIso g D₀).hom) (snd := 𝟙 _) (g := (bcV g D₀).hom)
       ⟨(Category.id_comp _).symm⟩)
   rw [Category.comp_id] at h
@@ -145,7 +147,7 @@ def bcOverOpenIso :
 /-- `W ≅ R W₀` commutes with the maps to `R Z₀`. -/
 @[reassoc]
 theorem bcOverOpenIso_hom_ι :
-    (bcOverOpenIso g D₀ eX).hom ≫ (OverShriek.relocalizeRestrict g).map (overOpenι D₀.i D₀.v).hom =
+    (bcOverOpenIso g D₀ eX).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map (overOpenι D₀.i D₀.v).hom =
       (overOpenι (bcI g D₀ eX) (bcV g D₀)).hom :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
 
@@ -153,7 +155,7 @@ theorem bcOverOpenIso_hom_ι :
 @[reassoc]
 theorem bcOverOpenIso_hom_toOpen :
     (bcOverOpenIso g D₀ eX).hom ≫
-        (OverShriek.relocalizeRestrict g).map (overOpenToOpen D₀.i D₀.v).hom =
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (overOpenToOpen D₀.i D₀.v).hom =
       (overOpenToOpen (bcI g D₀ eX) (bcV g D₀)).hom :=
   IsPullback.isoIsPullback_hom_snd _ _ _ _
 
@@ -169,10 +171,10 @@ theorem isOpenImmersion_bcV : IsOpenImmersion B T hT (bcV g D₀).hom := by
         schemeSpace (projectiveSpaceSiteObj B T hT D₀.n (bcContains D₀ g))).hom :=
     inferInstanceAs (IsIso (bcProjIso g D₀).hom)
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B T hT)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.postcomp _ _ _
@@ -187,7 +189,7 @@ theorem isFinitePresentation_bcI : IsFinitePresentation B T hT (bcI g D₀ eX).h
         product B T hT X D₀.n (bcContains D₀ g) ⟶
           relocalizeRestrictSpace g (product B S hS X₀ D₀.n D₀.contains)) :=
     IsPullback.of_horiz_isIso ⟨ObjectProperty.hom_ext _ (by
-      change (OverShriek.relocalizeRestrict g).map D₀.i.hom = ((OverShriek.relocalizeRestrict g).map
+      change (CategoryTheory.OverShriek.relocalizeRestrict g).map D₀.i.hom = ((CategoryTheory.OverShriek.relocalizeRestrict g).map
         D₀.i.hom ≫ (bcProductIso g D₀ eX).inv) ≫ (bcProductIso g D₀ eX).hom
       rw [Category.assoc, Iso.inv_hom_id, Category.comp_id])⟩
   exact (isFinitePresentation_isStableUnderBaseChange B T hT).of_isPullback sq h
@@ -203,7 +205,7 @@ theorem isClosedImmersion_bc_overOpenToOpen :
 `W₀ ⟶ X₀`, and `R X₀ ≅ X`. -/
 theorem bc_overOpen_comp_fst :
     (overOpenι (bcI g D₀ eX) (bcV g D₀) ≫ bcI g D₀ eX ≫ productFst X D₀.n (bcContains D₀ g)).hom =
-      (bcOverOpenIso g D₀ eX).hom ≫ (OverShriek.relocalizeRestrict g).map
+      (bcOverOpenIso g D₀ eX).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map
         (overOpenι D₀.i D₀.v ≫ D₀.i ≫ productFst X₀ D₀.n D₀.contains).hom ≫ eX.inv := by
   rw [ObjectProperty.FullSubcategory.comp_hom, bcI_comp_fst, ← bcOverOpenIso_hom_ι_assoc,
     ← Functor.map_comp_assoc]
@@ -219,7 +221,7 @@ theorem isEtale_bc_overOpen :
 
 /-- A point of `W` over `x`, for `x` over `x₀`. -/
 theorem exists_bc_point (x : points B T hT X.obj)
-    (hx : pointsMap B S hS _ (OverShriek.relocalizeRestrictCounit g X₀.obj)
+    (hx : pointsMap B S hS _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g X₀.obj)
       (pointsRelocalize B T S hT hS g _ (pointsMap B T hT X.obj eX.hom x)) = x₀) :
     ∃ w : points B T hT (overOpen (bcI g D₀ eX) (bcV g D₀)).obj,
       pointsMap B T hT _ (overOpenι (bcI g D₀ eX) (bcV g D₀) ≫ bcI g D₀ eX ≫
@@ -244,7 +246,7 @@ abbrev bcθ : product B T hT X D₀.n (bcContains D₀ g) ⟶
 abbrev bcκ :
     relocalizeSpace B hT hS g (relocalizeRestrictSpace g (product B S hS X₀ D₀.n D₀.contains)) ⟶
       product B S hS X₀ D₀.n D₀.contains :=
-  ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g _)
+  ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g _)
 
 /-- The object `E` of the restricted datum: the derived pullback of `E₀` along
 `X ×_T ℙⁿ_T ≅ R(X₀ ×_S ℙⁿ_S) ⟶ X₀ ×_S ℙⁿ_S`. -/
@@ -279,7 +281,7 @@ theorem cohomologySupportedOn_bcE :
   rintro y ⟨z₀, hz₀⟩
   obtain ⟨z, h⟩ := exists_points_relocalizeRestrict_map g D₀.i.hom z₀ _ hz₀
   refine ⟨z, ?_⟩
-  change pointsMap B T hT _ ((OverShriek.relocalizeRestrict g).map D₀.i.hom ≫
+  change pointsMap B T hT _ ((CategoryTheory.OverShriek.relocalizeRestrict g).map D₀.i.hom ≫
     (bcProductIso g D₀ eX).inv) z = y
   have hθ : (bcθ g D₀ eX).hom ≫ (bcProductIso g D₀ eX).inv = 𝟙 _ :=
     (bcProductIso g D₀ eX).hom_inv_id
@@ -288,16 +290,16 @@ theorem cohomologySupportedOn_bcE :
 
 /-- The square exhibiting `R(X₀ ×_S V₀)` as the part of `X ×_T ℙⁿ_T` over `R V₀`. -/
 theorem bc_isPullback_productOver :
-    IsPullback ((OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
+    IsPullback ((CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
         (bcProductIso g D₀ eX).inv)
-      ((OverShriek.relocalizeRestrict g).map
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map
         (ObjectProperty.homMk (pullback.snd _ _) : productOver X₀ D₀.n D₀.contains D₀.v ⟶ D₀.V).hom)
       (productSnd X D₀.n (bcContains D₀ g)).hom (bcV g D₀).hom :=
   IsPullback.of_iso ((IsPullback.of_hasPullback (productSnd X₀ D₀.n D₀.contains).hom
-      D₀.v.hom).map (OverShriek.relocalizeRestrict g))
-    (fst' := (OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
+      D₀.v.hom).map (CategoryTheory.OverShriek.relocalizeRestrict g))
+    (fst' := (CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
         (bcProductIso g D₀ eX).inv)
-    (snd' := (OverShriek.relocalizeRestrict g).map
+    (snd' := (CategoryTheory.OverShriek.relocalizeRestrict g).map
         (ObjectProperty.homMk (pullback.snd _ _) : productOver X₀ D₀.n D₀.contains D₀.v ⟶ D₀.V).hom)
     (f' := (productSnd X D₀.n (bcContains D₀ g)).hom) (g' := (bcV g D₀).hom)
     (Iso.refl _) (bcProductIso g D₀ eX).symm (Iso.refl _) (bcProjIso g D₀)
@@ -315,7 +317,7 @@ def bcProductOverIso :
 @[reassoc]
 theorem bcProductOverIso_hom_ι :
     (bcProductOverIso g D₀ eX).hom ≫
-        (OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
           (bcProductIso g D₀ eX).inv =
       (productOverι X D₀.n (bcContains D₀ g) (bcV g D₀)).hom :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
@@ -323,7 +325,7 @@ theorem bcProductOverIso_hom_ι :
 /-- `X ×_T V ≅ R(X₀ ×_S V₀)` commutes with the maps to `R V₀`. -/
 @[reassoc]
 theorem bcProductOverIso_hom_snd :
-    (bcProductOverIso g D₀ eX).hom ≫ (OverShriek.relocalizeRestrict g).map
+    (bcProductOverIso g D₀ eX).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map
         (ObjectProperty.homMk (pullback.snd _ _) :
           productOver X₀ D₀.n D₀.contains D₀.v ⟶ D₀.V).hom =
       (ObjectProperty.homMk (pullback.snd _ _) :
@@ -347,7 +349,7 @@ theorem productOverι_comp_bcθ :
   refine ObjectProperty.hom_ext _ ?_
   change (productOverι X D₀.n (bcContains D₀ g) (bcV g D₀)).hom ≫ (bcProductIso g D₀ eX).hom =
     (bcProductOverIso g D₀ eX).hom ≫
-      (OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom
   rw [← bcProductOverIso_hom_ι, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- `W ⟶ R W₀ ⟶ R(X₀ ×_S V₀)` is `W ⟶ X ×_T V ⟶ R(X₀ ×_S V₀)`. -/
@@ -355,24 +357,24 @@ theorem bcφ_comp_restrictHom :
     bcφ g D₀ eX ≫ restrictHom g (overOpenToProductOver D₀.i D₀.v) =
       overOpenToProductOver (bcI g D₀ eX) (bcV g D₀) ≫ bcθV g D₀ eX := by
   refine ObjectProperty.hom_ext _ ((bc_isPullback_productOver g D₀ eX).hom_ext ?_ ?_)
-  · change (bcOverOpenIso g D₀ eX).hom ≫ (OverShriek.relocalizeRestrict g).map
+  · change (bcOverOpenIso g D₀ eX).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map
         (overOpenToProductOver D₀.i D₀.v).hom ≫
-        (OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
           (bcProductIso g D₀ eX).inv =
       (overOpenToProductOver (bcI g D₀ eX) (bcV g D₀)).hom ≫ (bcProductOverIso g D₀ eX).hom ≫
-        (OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map (productOverι X₀ D₀.n D₀.contains D₀.v).hom ≫
           (bcProductIso g D₀ eX).inv
     rw [bcProductOverIso_hom_ι, ← Functor.map_comp_assoc, ← ObjectProperty.FullSubcategory.comp_hom,
       overOpenToProductOver_ι, ObjectProperty.FullSubcategory.comp_hom, Functor.map_comp_assoc,
       bcOverOpenIso_hom_ι_assoc, ← ObjectProperty.FullSubcategory.comp_hom,
       overOpenToProductOver_ι]
     rfl
-  · change (bcOverOpenIso g D₀ eX).hom ≫ (OverShriek.relocalizeRestrict g).map
-        (overOpenToProductOver D₀.i D₀.v).hom ≫ (OverShriek.relocalizeRestrict g).map
+  · change (bcOverOpenIso g D₀ eX).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map
+        (overOpenToProductOver D₀.i D₀.v).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map
           (ObjectProperty.homMk (pullback.snd _ _) :
             productOver X₀ D₀.n D₀.contains D₀.v ⟶ D₀.V).hom =
       (overOpenToProductOver (bcI g D₀ eX) (bcV g D₀)).hom ≫ (bcProductOverIso g D₀ eX).hom ≫
-        (OverShriek.relocalizeRestrict g).map
+        (CategoryTheory.OverShriek.relocalizeRestrict g).map
           (ObjectProperty.homMk (pullback.snd _ _) :
             productOver X₀ D₀.n D₀.contains D₀.v ⟶ D₀.V).hom
     rw [bcProductOverIso_hom_snd, ← Functor.map_comp, ← ObjectProperty.FullSubcategory.comp_hom,
@@ -387,12 +389,12 @@ abbrev bcI' : overOpen (bcI g D₀ eX) (bcV g D₀) ⟶ productOver X D₀.n (bc
 abbrev bcκV :
     relocalizeSpace B hT hS g (relocalizeRestrictSpace g (productOver X₀ D₀.n D₀.contains D₀.v)) ⟶
       productOver X₀ D₀.n D₀.contains D₀.v :=
-  ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g _)
+  ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g _)
 
 /-- The counit `Λ R W₀ ⟶ W₀`. -/
 abbrev bcκW : relocalizeSpace B hT hS g (relocalizeRestrictSpace g (overOpen D₀.i D₀.v)) ⟶
     overOpen D₀.i D₀.v :=
-  ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g _)
+  ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g _)
 
 /-- The counits `Λ R(X₀ ×_S V₀) ⟶ X₀ ×_S V₀` and `Λ R(X₀ ×_S ℙⁿ_S) ⟶ X₀ ×_S ℙⁿ_S` commute
 with the inclusions. -/
@@ -420,8 +422,8 @@ theorem bc_torIndependent (hD₀ : D₀.TorIndependentOverBase) :
         (relocalizeRestrictSpace g (productOver X₀ D₀.n D₀.contains D₀.v))).property
       (productOver X₀ D₀.n D₀.contains D₀.v).property (overOpenToProductOver D₀.i D₀.v).hom
       (bcκV g D₀).hom :=
-  hD₀ (Over.mk g) _ (bcκV g D₀) (OverShriek.relocalizeToYoneda g _)
-    (OverShriek.isPullback_relocalizeRestrictCounit g _
+  hD₀ (Over.mk g) _ (bcκV g D₀) (CategoryTheory.OverShriek.relocalizeToYoneda g _)
+    (CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit g _
       (fun _ => ⟨fun a b => Over.mkIdTerminal.hom_ext a b⟩) _ _)
 
 /-- The base change square `W ≅ R W₀` over `X ×_T V ≅ R(X₀ ×_S V₀)`. -/
@@ -536,7 +538,7 @@ the site, `D₀` a datum of the derived Chow lemma on `X₀` at `x₀` whose clo
 `W₀ ⟶ X₀ ×_S V₀` is Tor independent of the base changes along schemes over `S`, and `X ≅ R X₀`.
 Then every point `x` of `X` over `x₀` carries a datum of the derived Chow lemma. -/
 def baseChange (hD₀ : D₀.TorIndependentOverBase) (x : points B T hT X.obj)
-    (hx : pointsMap B S hS _ (OverShriek.relocalizeRestrictCounit g X₀.obj)
+    (hx : pointsMap B S hS _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g X₀.obj)
       (pointsRelocalize B T S hT hS g _ (pointsMap B T hT X.obj eX.hom x)) = x₀) :
     DerivedChowDatum X x :=
   have hw := exists_bc_point g D₀ eX x hx
@@ -561,7 +563,7 @@ def baseChange (hD₀ : D₀.TorIndependentOverBase) (x : points B T hT X.obj)
 /-- **The restriction of a datum of the derived Chow lemma** exists, see
 `AlgebraicGeometry.Space.DerivedChowDatum.baseChange`. -/
 theorem nonempty_baseChange (hD₀ : D₀.TorIndependentOverBase) (x : points B T hT X.obj)
-    (hx : pointsMap B S hS _ (OverShriek.relocalizeRestrictCounit g X₀.obj)
+    (hx : pointsMap B S hS _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g X₀.obj)
       (pointsRelocalize B T S hT hS g _ (pointsMap B T hT X.obj eX.hom x)) = x₀) :
     Nonempty (DerivedChowDatum X x) :=
   ⟨baseChange g D₀ eX hD₀ x hx⟩
@@ -570,7 +572,7 @@ end DerivedChowDatum
 
 section General
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- **Stacks 0CTR (derived Chow lemma).** Let `A` be a ring and `X` an algebraic space separated
 and of finite presentation over `A`. Every point `x ∈ |X|` carries a datum of the derived Chow
@@ -578,26 +580,26 @@ lemma: `n ≥ 0`, a closed subspace `Z ⊂ X ×_A ℙⁿ_A` of finite presentati
 a point of `c⁻¹(V)` over `x` and `E ∈ D(𝒪_{X ×_A ℙⁿ_A})` with properties (1)–(5) of the source
 (`AlgebraicGeometry.Space.DerivedChowDatum`). -/
 @[stacks 0CTR]
-theorem nonempty_derivedChowDatum (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (hsep : IsSeparated B (Spec (.of A)) hA (toBase B (Spec (.of A)) hA X).hom)
-    (hfp : IsFinitePresentation B (Spec (.of A)) hA (toBase B (Spec (.of A)) hA X).hom)
-    (x : points B (Spec (.of A)) hA X.obj) :
+theorem nonempty_derivedChowDatum (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA (toBase B (AlgebraicGeometry.Spec (.of A)) hA X).hom)
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA (toBase B (AlgebraicGeometry.Spec (.of A)) hA X).hom)
+    (x : points B (AlgebraicGeometry.Spec (.of A)) hA X.obj) :
     Nonempty (DerivedChowDatum X x) := by
   obtain ⟨A₀, _, _, _, hA₀, X₀', hX₀', f₀, hfp₀, hsep₀, -, hiso⟩ :=
-    exists_finiteType_model_of_isFinitePresentation B X.property (toBase B (Spec (.of A)) hA
+    exists_finiteType_model_of_isFinitePresentation B X.property (toBase B (AlgebraicGeometry.Spec (.of A)) hA
         X).hom hfp
   have : IsNoetherianRing A₀ := Algebra.FiniteType.isNoetherianRing ℤ A₀
   let g : B.obj hA ⟶ B.obj hA₀ :=
-    B.inclusion.preimage (Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
+    B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
   obtain ⟨eX⟩ := hiso g (B.inclusion.map_preimage _)
-  let X₀ : AlgebraicSpaces B (Spec (.of A₀)) hA₀ := ⟨X₀', hX₀'⟩
-  have hf₀ : (toBase B (Spec (.of A₀)) hA₀ X₀).hom = f₀ :=
-    (isTerminal_yoneda_obj_base B (Spec (.of A₀)) hA₀).hom_ext _ _
+  let X₀ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A₀)) hA₀ := ⟨X₀', hX₀'⟩
+  have hf₀ : (toBase B (AlgebraicGeometry.Spec (.of A₀)) hA₀ X₀).hom = f₀ :=
+    (isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A₀)) hA₀).hom_ext _ _
   obtain ⟨D₀, hD₀⟩ := exists_derivedChowDatum_torIndependentOverBase_of_isNoetherianRing B hA₀ X₀
     (hf₀ ▸ hsep₀ hsep) (hf₀ ▸ hfp₀)
-    (pointsMap B (Spec (.of A₀)) hA₀ _ (OverShriek.relocalizeRestrictCounit g X₀.obj)
-      (pointsRelocalize B (Spec (.of A)) (Spec (.of A₀)) hA hA₀ g _
-        (pointsMap B (Spec (.of A)) hA X.obj eX.hom x)))
+    (pointsMap B (AlgebraicGeometry.Spec (.of A₀)) hA₀ _ (CategoryTheory.OverShriek.relocalizeRestrictCounit g X₀.obj)
+      (pointsRelocalize B (AlgebraicGeometry.Spec (.of A)) (AlgebraicGeometry.Spec (.of A₀)) hA hA₀ g _
+        (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X.obj eX.hom x)))
   exact DerivedChowDatum.nonempty_baseChange g D₀ eX hD₀ x rfl
 
 end General
@@ -605,3 +607,4 @@ end General
 end AlgebraicGeometry.Space
 
 end
+end Stacks

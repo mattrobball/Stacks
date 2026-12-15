@@ -36,17 +36,19 @@ condition.
 * [Stacks Project, Tag 04MU](https://stacks.math.columbia.edu/tag/04MU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring at a point of a locally Noetherian normal scheme of dimension at most one is
 a regular local ring. -/
 @[ega "IV 7.9.1" "partial"]
-public theorem isRegularLocalRing_stalk_of_isNormal (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) (x : X) :
+public theorem isRegularLocalRing_stalk_of_isNormal (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) (x : X) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
   have hdim : ringKrullDim (X.presheaf.stalk x) ≤ 1 :=
     (le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x).trans
@@ -62,27 +64,28 @@ public theorem isRegularLocalRing_stalk_of_isNormal (X : Scheme.{u})
 
 /-- A locally Noetherian normal scheme of dimension at most one is regular. -/
 @[stacks 0BX2, ega "IV 5.8.6" "(i), dim ≤ 1"]
-public theorem isRegular_of_isNormal_of_topologicalKrullDim_le_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) :
+public theorem isRegular_of_isNormal_of_topologicalKrullDim_le_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 1) :
     IsRegular X :=
   ((isRegular_tfae X).out 1 2 rfl rfl).mpr
     ⟨inferInstance, isRegularLocalRing_stalk_of_isNormal X hX⟩
 
 /-- For a locally Noetherian scheme of dimension at most one, regularity and normality are the
 same condition. -/
-public theorem isRegular_iff_isNormal_of_topologicalKrullDim_le_one (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : topologicalKrullDim X ≤ 1) :
+public theorem isRegular_iff_isNormal_of_topologicalKrullDim_le_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : topologicalKrullDim X ≤ 1) :
     IsRegular X ↔ IsNormal X :=
   ⟨isNormal_of_isRegular X, fun _ => isRegular_of_isNormal_of_topologicalKrullDim_le_one X hX⟩
 
 /-- A curve over a field is regular exactly when it is normal. -/
 @[ega "II 7.4.5" "special case"]
-public theorem isRegular_iff_isNormal_of_isCurve (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] : IsRegular X ↔ IsNormal X := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+public theorem isRegular_iff_isNormal_of_isCurve (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] : IsRegular X ↔ IsNormal X := by
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact isRegular_iff_isNormal_of_topologicalKrullDim_le_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
 
 end AlgebraicGeometry
 
 end
+end Stacks

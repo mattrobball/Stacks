@@ -36,8 +36,9 @@ reducing both sides to the residue field, it induces the identity of `X.residueF
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
-open IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
+open _root_.IsLocalRing
 
 universe u
 
@@ -147,3 +148,4 @@ public theorem exists_quotient_mvPowerSeries_algEquiv_adicCompletion
     simpa [Ideal.quotientKerAlgEquivOfSurjective_mk, Φ] using hres q
 
 end AlgebraicGeometry
+end Stacks

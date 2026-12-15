@@ -260,9 +260,9 @@ theorem mulPairIso_familyAt (γ : ScaledFamily L L' a a') (hmul : IsMulScaledFam
     (show Quadruple.IsScaledPair a a' (i * a + j * a) (i * a' + j * a') from
       ⟨i + j, by ring, by ring⟩)
     ⟨i + j, rfl, rfl⟩
-  change ((mulIso L (i * a) (j * a)).hom ≫
+  change ((LaurentPullback.mulIso L (i * a) (j * a)).hom ≫
       (reindexIso L (degMul (rfl : i + j = i + j) a)).hom) ≫ (familyAt γ (i + j)).hom =
-    ((familyAt γ i).hom ⊗ₘ (familyAt γ j).hom) ≫ ((mulIso L' (i * a') (j * a')).hom ≫
+    ((familyAt γ i).hom ⊗ₘ (familyAt γ j).hom) ≫ ((LaurentPullback.mulIso L' (i * a') (j * a')).hom ≫
       (reindexIso L' (degMul (rfl : i + j = i + j) a')).hom)
   rw [Category.assoc, hre]
   have hγ' := congrArg

@@ -35,6 +35,7 @@ corresponding morphism-property typeclasses, and faithful flatness of a ring map
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 
 universe u
@@ -71,3 +72,4 @@ public theorem singleton_specMap_mem_fpqcPrecoverage_iff_faithfullyFlat
     let _ := hf; let _ := hs; exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
 
 end AlgebraicGeometry
+end Stacks

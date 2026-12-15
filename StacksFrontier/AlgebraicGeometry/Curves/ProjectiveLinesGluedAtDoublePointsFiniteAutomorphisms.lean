@@ -50,9 +50,11 @@ permutations of three points.
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,7 +67,7 @@ def gluedCurveComponent : Bool → (projectiveLine k ⟶ gluedCurve k pts hpts)
 
 /-- Each copy of `ℙ¹_k` is a closed subscheme of the glued curve. -/
 instance isClosedImmersion_gluedCurveComponent (b : Bool) :
-    IsClosedImmersion (gluedCurveComponent k pts hpts b) := by
+    AlgebraicGeometry.IsClosedImmersion (gluedCurveComponent k pts hpts b) := by
   cases b
   exacts [isClosedImmersion_gluedCurveInl k pts hpts, isClosedImmersion_gluedCurveInr k pts hpts]
 
@@ -73,7 +75,7 @@ instance isClosedImmersion_gluedCurveComponent (b : Bool) :
 @[reassoc (attr := simp)]
 theorem gluedCurveComponent_comp_toBase (b : Bool) :
     gluedCurveComponent k pts hpts b ≫ gluedCurveToBase k pts hpts =
-      projectiveLine k ↘ Spec (.of k) := by
+      projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) := by
   cases b
   exacts [gluedCurveInl_comp_toBase k pts hpts, gluedCurveInr_comp_toBase k pts hpts]
 
@@ -109,7 +111,7 @@ theorem exists_eq_of_gluedCurveComponent_eq (b : Bool) (x y : projectiveLine k)
       h.symm).imp fun _ ↦ And.right
 
 /-- Morphisms out of the glued curve agreeing on both copies are equal. -/
-theorem gluedCurve_hom_ext {Y : Scheme.{u}} {f g : gluedCurve k pts hpts ⟶ Y}
+theorem gluedCurve_hom_ext {Y : AlgebraicGeometry.Scheme.{u}} {f g : gluedCurve k pts hpts ⟶ Y}
     (h : ∀ b, gluedCurveComponent k pts hpts b ≫ f = gluedCurveComponent k pts hpts b ≫ g) :
     f = g :=
   (isPushout_gluedCurve k pts hpts).hom_ext (h false) (h true)
@@ -131,7 +133,7 @@ theorem doublePointsEval_comp_doublePointsMk (i : Fin 3) :
 /-- The point `x = aᵢ` of `ℙ¹_k` is the image of a `k`-point of the double points. -/
 theorem projectiveLineXChartPoint_eq_comp_doublePointsToProjectiveLine (i : Fin 3) :
     projectiveLineXChartPoint (pts i) =
-      Spec.map (CommRingCat.ofHom (doublePointsEval k pts i)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (doublePointsEval k pts i)) ≫
         doublePointsToProjectiveLine k pts := by
   rw [doublePointsToProjectiveLine_eq, doublePointsToAffineLine, ← Category.assoc,
     Spec_map_ofHom_comp_Spec_map_ofHom, doublePointsEval_comp_doublePointsMk]
@@ -154,7 +156,7 @@ theorem projectiveLineXChartPoint_comp_gluedCurveComponent (i : Fin 3) (b : Bool
 them. -/
 abbrev ProjectiveLinePermutingAut : Type u :=
   {σ : projectiveLine k ≅ projectiveLine k //
-    σ.hom ≫ (projectiveLine k ↘ Spec (.of k)) = projectiveLine k ↘ Spec (.of k) ∧
+    σ.hom ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) ∧
       ∀ i, ∃ j, projectiveLineXChartPoint (pts i) ≫ σ.hom = projectiveLineXChartPoint (pts j)}
 
 include hpts in
@@ -172,8 +174,8 @@ theorem finite_projectiveLinePermutingAut : Finite (ProjectiveLinePermutingAut k
       projectiveLineXChartPoint (pts i) := by
     rw [← Category.assoc, hF σ₁ i, h, ← hF σ₂ i, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  have hover : (σ₁.val.hom ≫ σ₂.val.inv) ≫ (projectiveLine k ↘ Spec (.of k)) =
-      projectiveLine k ↘ Spec (.of k) := by
+  have hover : (σ₁.val.hom ≫ σ₂.val.inv) ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) := by
     rw [Category.assoc, σ₂.val.inv_comp_eq.2 σ₂.property.1.symm, σ₁.property.1]
   have hid := eq_id_of_fix_three hover (hpts.ne (by decide : (0 : Fin 3) ≠ 1))
     (hpts.ne (by decide : (0 : Fin 3) ≠ 2)) (hpts.ne (by decide : (1 : Fin 3) ≠ 2))
@@ -275,8 +277,8 @@ theorem componentLift_comp_structureMorphism
     (hφ : φ ≫ gluedCurveToBase k pts hpts = gluedCurveToBase k pts hpts) (b b' : Bool)
     (h : Set.range (gluedCurveComponent k pts hpts b ≫ φ).base ⊆
       Set.range (gluedCurveComponent k pts hpts b').base) :
-    componentLift φ b b' h ≫ (projectiveLine k ↘ Spec (.of k)) =
-      projectiveLine k ↘ Spec (.of k) := by
+    componentLift φ b b' h ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) := by
   nth_rw 1 [← gluedCurveComponent_comp_toBase k pts hpts b']
   rw [componentLift_fac_assoc, hφ, gluedCurveComponent_comp_toBase]
 
@@ -305,8 +307,8 @@ theorem componentLift_permutes (φ : gluedCurve k pts hpts ≅ gluedCurve k pts 
         gluedCurveComponent k pts hpts (if b then c₁ else c₂) := by
     rw [hσ, hσ', ← Category.assoc, ← Category.assoc,
       projectiveLineXChartPoint_comp_gluedCurveComponent k pts hpts i b]
-  have e' := congrArg (fun f : Spec (.of k) ⟶ gluedCurve k pts hpts ↦ f.base z) e
-  simp only [Scheme.Hom.comp_base, hcc] at e'
+  have e' := congrArg (fun f : AlgebraicGeometry.Spec (.of k) ⟶ gluedCurve k pts hpts ↦ f.base z) e
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, hcc] at e'
   obtain ⟨j, hj⟩ := exists_eq_of_gluedCurveComponent_eq k pts hpts _ _ _ e'
   refine ⟨j, projectiveLine_point_ext ?_ (projectiveLineXChartPoint_comp_structureMorphism _) ?_⟩
   · rw [Category.assoc, componentLift_comp_structureMorphism φ.hom hφ,
@@ -358,3 +360,4 @@ theorem finite_aut_gluedCurve :
   exact Aut.ext (Iso.ext (Over.OverMorphism.ext key))
 
 end AlgebraicGeometry
+end Stacks

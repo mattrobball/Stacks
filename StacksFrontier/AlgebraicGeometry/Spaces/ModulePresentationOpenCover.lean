@@ -36,13 +36,15 @@ presentation is carried across the slice equivalence of Stacks 04M0
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe v r m
 
@@ -51,7 +53,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- **A zero sheaf of modules has a finite global presentation**: it is the cokernel of the zero
 map between two empty coproducts of copies of the structure sheaf. -/
 theorem hasFiniteGlobalPresentation_of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    M.HasFiniteGlobalPresentation := by
+    (HasFiniteGlobalPresentation M) := by
   have hP : IsZero (uliftForPresentation.{u, v, r, m, max u v r} M) :=
     isZero_uliftForPresentation hM
   refine ⟨0, 0, uliftForPresentation.{u, v, r, m, max u v r} M,
@@ -66,7 +68,7 @@ theorem hasFiniteGlobalPresentation_of_isZero {M : SheafOfModules.{m} R} (hM : I
 /-- **A zero sheaf of modules is of finite presentation**: every object of the site is covered
 by itself, and the restriction of a zero module to a slice is again zero. -/
 theorem IsFinitePresentationOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    M.IsFinitePresentationOnSite where
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite M) where
   locally_hasFiniteGlobalPresentation U := by
     refine ⟨ULift.{max u v} PUnit, fun _ => U, fun _ => 𝟙 U, ?_,
       fun _ => hasFiniteGlobalPresentation_of_isZero (isZero_over hM U)⟩
@@ -80,8 +82,9 @@ theorem IsFinitePresentationOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : Is
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] pointTopology
@@ -130,17 +133,17 @@ theorem SmallEtale.generate_openChart_mem {ι : Type u} (V : SmallEtale B S hS X
     { I₀ := ULift.{u + 1} ι
       X := fun i ↦ openChart B S hS X.obj V (O i.down)
       f := fun i ↦ openChartInclusion B S hS X.obj V (O i.down) }
-  have hcovE : _root_.AlgebraicGeometry.IsEtaleCovering
+  have hcovE : AlgebraicGeometry.IsEtaleCovering
       (⟨(SmallEtale.toSchemes B S hS X.obj).obj V, E.map (SmallEtale.toSchemes B S hS X.obj)⟩ :
         Covering B.Schemes) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff (P := @Etale)
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)
       ((E.map (SmallEtale.toSchemes B S hS X.obj)).map B.inclusion)).2 ⟨?_, ?_⟩
     · intro x
       obtain ⟨i, hi⟩ := hcov (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom
         ((schemePointsHomeomorph B S hS V.obj.left).symm x))
       refine ⟨ULift.up i, ?_⟩
       have heq := toScheme_map_toOver_map_openChartInclusion B S hS X.obj V (O i)
-      obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
+      obtain ⟨y, hy⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj V)) (O i)).ge hi
       refine ⟨y, ?_⟩
       change ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map
@@ -182,7 +185,7 @@ theorem range_pointsMap_openChart_subset (V : SmallEtale B S hS X.obj)
 presentation. -/
 def finiteGlobalPresentationSieve (M : Modules.{u, u} B S hS X.obj X.property)
     (V : (smallEtaleRingedSite B S hS X.obj X.property).C) : Sieve V where
-  arrows Z _ := (M.over Z).HasFiniteGlobalPresentation
+  arrows Z _ := (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z))
   downward_closed {_ _} _ hZ g :=
     Stacks.SheafOfModules.FinitePresentationTransport.hasFiniteGlobalPresentation_overMap M g hZ
 
@@ -190,8 +193,8 @@ def finiteGlobalPresentationSieve (M : Modules.{u, u} B S hS X.obj X.property)
 module has finite global presentations locally.** -/
 theorem finiteGlobalPresentationSieve_mem_of_range_subset (f : Y ⟶ X)
     (hf : IsOpenImmersion B S hS f.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : ((etaleModulePullback B S hS f
-      (isEtale_of_isOpenImmersion B S hS hf)).obj M).IsFinitePresentationOnSite)
+    (hM : (Stacks.SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS f
+      (isEtale_of_isOpenImmersion B S hS hf)).obj M)))
     (V : SmallEtale B S hS X.obj)
     (hV : Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ⊆
       Set.range (pointsMap B S hS Y.obj f.hom)) :
@@ -219,12 +222,12 @@ theorem isFinitePresentationOnSite_of_isOpenImmersion_cover {ι : Type u}
     (hj : ∀ k, IsOpenImmersion B S hS (j k).hom)
     (hcov : ∀ x : points B S hS X.obj, ∃ k, x ∈ Set.range (pointsMap B S hS (U k).obj (j k).hom))
     (M : Modules.{u, u} B S hS X.obj X.property)
-    (h : ∀ k, ((etaleModulePullback B S hS (j k)
-      (isEtale_of_isOpenImmersion B S hS (hj k))).obj M).IsFinitePresentationOnSite) :
-    M.IsFinitePresentationOnSite := by
+    (h : ∀ k, (Stacks.SheafOfModules.IsFinitePresentationOnSite ((etaleModulePullback B S hS (j k)
+      (isEtale_of_isOpenImmersion B S hS (hj k))).obj M))) :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   refine ⟨fun V ↦ ?_⟩
   refine ⟨{p : Σ Z : (smallEtaleRingedSite B S hS X.obj X.property).C, Z ⟶ V //
-      (M.over p.1).HasFiniteGlobalPresentation}, fun p ↦ p.val.1, fun p ↦ p.val.2, ?_,
+      (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over p.1))}, fun p ↦ p.val.1, fun p ↦ p.val.2, ?_,
     fun p ↦ p.property⟩
   have hR := SmallEtale.generate_openChart_mem B S hS V
     (fun k ↦ Set.range (pointsMap B S hS (U k).obj (j k).hom))
@@ -249,3 +252,4 @@ theorem isFinitePresentationOnSite_of_isOpenImmersion_cover {ι : Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,13 +18,15 @@ are those that a construction conjugated by `E` produces.
   prefix `E.inverse.map c` absorbed into a precomposition by `c`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Equivalence
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (E : C ≌ D)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (E : C ≌ D)
 
 /-- **An equation out of `E.inverse.obj Z` transposed into `D`.**  For `b : Z ⟶ E.functor.obj Y`
 and `h : E.inverse.obj Z ⟶ Y`, the composite `E.inverse.map b ≫ E.unitIso.inv.app Y` is `h`
@@ -39,9 +41,9 @@ theorem inverse_map_comp_unitIso_inv_eq_iff {Z : D} {Y : C} (b : Z ⟶ E.functor
     exact E.counitIso.hom.naturality b
   constructor
   · rintro rfl
-    rw [key, Iso.inv_hom_id_app_assoc]
+    rw [key, CategoryTheory.Iso.inv_hom_id_app_assoc]
   · rintro rfl
-    exact E.functor.map_injective (by rw [key, Iso.hom_inv_id_app_assoc])
+    exact E.functor.map_injective (by rw [key, CategoryTheory.Iso.hom_inv_id_app_assoc])
 
 /-- **An equation out of `E.inverse.obj Z` transposed into `D`, with a prefix absorbed.** For
 `c : Z ⟶ Z'`, `b : Z' ⟶ E.functor.obj Y` and `h : E.inverse.obj Z ⟶ Y`, the composite
@@ -51,9 +53,10 @@ theorem inverse_map_comp_comp_unitIso_inv_eq_iff {Z Z' : D} {Y : C} (c : Z ⟶ Z
     (b : Z' ⟶ E.functor.obj Y) (h : E.inverse.obj Z ⟶ Y) :
     E.inverse.map c ≫ E.inverse.map b ≫ E.unitIso.inv.app Y = h ↔
       c ≫ b = E.counitIso.inv.app Z ≫ E.functor.map h := by
-  rw [← Category.assoc, ← E.inverse.map_comp]
-  exact E.inverse_map_comp_unitIso_inv_eq_iff (c ≫ b) h
+  rw [← CategoryTheory.Category.assoc, ← E.inverse.map_comp]
+  exact (Equivalence.inverse_map_comp_unitIso_inv_eq_iff E (c ≫ b) h)
 
 end CategoryTheory.Equivalence
 
 end
+end Stacks

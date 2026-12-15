@@ -217,7 +217,7 @@ theorem exists_typeSheafHom_app_eq_iff [HasWeakSheafify J (Type u)]
     ∃ (E : Sheaf J (Type u)) (ε ε' : A₀ ⟶ E),
       ∀ (X : Cᵒᵖ) (a : A₀.obj.obj X), ε.hom.app X a = ε'.hom.app X a ↔ d X a = 0 := by
   let Q : Cᵒᵖ ⥤ Type u :=
-    { obj X := Quotient (Setoid.ker (d X))
+    { obj X := _root_.Quotient (Setoid.ker (d X))
       map {X Y} f := ↾(Quotient.map' (A₀.obj.map f) (fun a b (h : d X a = d X b) =>
         show d Y _ = d Y _ by rw [hd, hd, h]))
       map_id X := by

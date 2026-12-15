@@ -83,7 +83,8 @@ makes part (3) a statement about a genuinely weaker comparison than part (4).
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -306,3 +307,4 @@ theorem source_fiber_comparison_of_target_eq {S : Scheme.{u}} (G : GroupoidSchem
     fun hs hs' ht ht' ↦ isoLocallyOnBase_source_fppf G hs hs' ht ht' r r' h⟩
 
 end AlgebraicGeometry
+end Stacks

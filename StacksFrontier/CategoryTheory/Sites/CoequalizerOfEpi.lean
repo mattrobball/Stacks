@@ -46,6 +46,7 @@ so it is introduced by hand before `CategoryTheory.Limits.EffectiveEpi` can be s
 `CategoryTheory.Sheaf.isColimitCoforkOfEpiOfEpi` produces colimit data, so it is a `def`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -53,6 +54,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [HasSheafify J (Type w)]
   {F G H : Sheaf J (Type w)}
@@ -155,3 +157,4 @@ end LocallySurjective
 end CategoryTheory.Sheaf
 
 end
+end Stacks

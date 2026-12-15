@@ -105,15 +105,17 @@ locality of affineness, Tag 02L5.
 * [Stacks Project, Tag 04CF](https://stacks.math.columbia.edu/tag/04CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The sections of the direct image over a chart -/
@@ -202,7 +204,7 @@ does not bound the morphism, whereas `Stacks.Morphisms.IsFiniteLocallyFreeOfRank
 `AlgebraicGeometry.IsAffineHom`. -/
 theorem module_isFiniteLocallyFreeOfRank_sections_iff (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hbc : _root_.AlgebraicGeometry.IsAffineHom (chartSchemeBaseChangeProjection B S hS f hf V))
     (r : ℕ) :
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS Y.obj Y.property V)
@@ -233,7 +235,7 @@ theorem module_isFiniteLocallyFreeOfRank_sections_of_presheaf (f : X ⟶ Y)
     (h : (MorphismProperty.inverseImage
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V)) :
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS Y.obj Y.property V)
       ((pushforwardStructureModule B S hS f).val.obj (op V)) r := by
   have hbc : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -258,17 +260,17 @@ theorem freeRankPresieve_mem_topology_of_presheaf (f : X ⟶ Y)
       (BigFppfOver.toScheme B S hS)).presheaf f.hom)
     (U : SmallEtale B S hS Y.obj) :
     Sieve.generate (fun (V : SmallEtale B S hS Y.obj) (_ : V ⟶ U) =>
-      IsAffine (chartScheme V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧
         Module.IsFiniteLocallyFreeOfRank (chartRing B S hS Y.obj Y.property V)
           ((pushforwardStructureModule B S hS f).val.obj (op V)) r) ∈
       SmallEtale.topology B S hS Y.obj U := by
   refine (SmallEtale.topology B S hS Y.obj).superset_covering ?_
     (ofArrows_openChartInclusion_mem_topology B S hS Y.obj U
       (fun O : (chartScheme U).affineOpens => (O : (chartScheme U).Opens))
-      (iSup_affineOpens_eq_top (chartScheme U)))
+      (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme U)))
   have key : ∀ O : (chartScheme U).affineOpens,
-      IsAffine (chartScheme (openChart B S hS Y.obj U (O : (chartScheme U).Opens))) :=
-    fun O => inferInstanceAs (IsAffine ((O : (chartScheme U).Opens) : Scheme.{u}))
+      AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS Y.obj U (O : (chartScheme U).Opens))) :=
+    fun O => inferInstanceAs (AlgebraicGeometry.IsAffine ((O : (chartScheme U).Opens) : AlgebraicGeometry.Scheme.{u}))
   have step : ∀ O : (chartScheme U).affineOpens,
       Module.IsFiniteLocallyFreeOfRank
         (chartRing B S hS Y.obj Y.property (openChart B S hS Y.obj U (O : (chartScheme U).Opens)))
@@ -312,3 +314,4 @@ theorem isFiniteLocallyFreeOfRank_of_presheaf_of_isCartesianOnAffineCharts (f : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,15 +57,16 @@ substituted in its own declaration.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u m
 
@@ -542,3 +543,4 @@ end Point
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

@@ -45,7 +45,7 @@ transports a vanishing bound back along the resulting ring isomorphism.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

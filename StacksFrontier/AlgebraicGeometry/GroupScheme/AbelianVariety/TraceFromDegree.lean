@@ -48,8 +48,8 @@ same comparison for the trivial endomorphism, gives the formula.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ open Polynomial
 
 namespace Stacks.QuadraticMap
 
-open Finset
+open _root_.Finset
 
 variable {G : Type*} [AddCommGroup G]
 
@@ -109,7 +109,7 @@ theorem exists_eq_update_of_sum_eq {d : ℕ} (hd : 0 < d) (σ : Fin d → Fin 3)
   rw [hτsum] at hrest
   have hτi : τ i = 1 := by omega
   have hzero : ∀ j ∈ univ.erase i, τ j = 0 := sum_eq_zero_iff.mp (by omega)
-  refine ⟨i, funext fun j => ?_⟩
+  refine ⟨i, _root_.funext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj
     rw [Function.update_self]
@@ -215,16 +215,16 @@ variable {k : Type u} [Field k] (A : Over (Spec (.of k))) [GrpObj A] [IsCommMonO
 /-- The class `Q(f) = [f^* N]` in `Pic(A)` of the pullback of `N` along a morphism `f : A ⟶ A`
 over `k`, on the additive group of such morphisms. -/
 abbrev endPullbackClass (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (x : Additive (A ⟶ A)) :
-    Stacks.SheafOfModules.PicardGroup A.left.presheaf A.left.ringCatIsSheaf :=
+    Stacks.SheafOfModules.PicardGroup A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) :=
   Stacks.SheafOfModules.pullbackPicardClass (Additive.toMul x).left N hN
 
 omit [IsCommMonObj A] in
 /-- The theorem of the cube for `endPullbackClass`:
 `Q(x + y + z) + Q(x) + Q(y) + Q(z) = Q(x + y) + Q(x + z) + Q(y + z)`. -/
 theorem endPullbackClass_cube (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (x y z : Additive (A ⟶ A)) :
     endPullbackClass A N hN (x + y + z) + endPullbackClass A N hN x + endPullbackClass A N hN y +
         endPullbackClass A N hN z =
@@ -238,21 +238,21 @@ omit [IsCommMonObj A] in
 ([Stacks, Tag 0BET], `Stacks.Groupoids.endDegree_mul_selfIntersectionNumber`). -/
 theorem picardIntersection_endPullbackClass
     (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (f : A ⟶ A) :
-    picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+    AlgebraicGeometry.picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le
         (fun _ => endPullbackClass A N hN (Additive.ofMul f)) =
-      endDegree A f * selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+      endDegree A f * AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le N := by
   have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N := hN
   have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property
       ((Scheme.Modules.pullback f.left).obj N) :=
     RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ N
-  have hform := picardIntersection_picardClass k A.hom (𝟙 A.left) _
+  have hform := AlgebraicGeometry.picardIntersection_picardClass k A.hom (𝟙 A.left) _
     (topologicalKrullDim_eq_abelianVarietyDimension A).le
     (fun _ => (Scheme.Modules.pullback f.left).obj N)
-  rw [← selfIntersectionNumber_eq_intersectionNumber] at hform
+  rw [← AlgebraicGeometry.selfIntersectionNumber_eq_intersectionNumber] at hform
   rw [endDegree_mul_selfIntersectionNumber A f N, ← hform]
   rfl
 
@@ -263,10 +263,10 @@ Then `Tr(α) · (W^g · A) = ∑_i (W, …, Q(1) - Q(-1) + 2 B(α, 1), …, W ·
 carrying `Q(1) - Q(-1) + 2 B(α, 1)`. -/
 theorem abelianVarietyTrace_mul_eq_sum
     (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (α : A ⟶ A) [IsMonHom α] (hg : 0 < abelianVarietyDimension A) :
     let Q := endPullbackClass A N hN
-    let I := picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+    let I := AlgebraicGeometry.picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
       (topologicalKrullDim_eq_abelianVarietyDimension A).le
     let W := Q (Additive.ofMul (𝟙 A)) + Q (-Additive.ofMul (𝟙 A))
     (abelianVarietyTrace A α : ℚ) * (I fun _ => W : ℤ) =
@@ -279,7 +279,7 @@ theorem abelianVarietyTrace_mul_eq_sum
   set e := Additive.ofMul (𝟙 A)
   set a := Additive.ofMul α
   set B := Stacks.QuadraticMap.cubeBilin Q a e
-  set I0 := selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+  set I0 := AlgebraicGeometry.selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
     (topologicalKrullDim_eq_abelianVarietyDimension A).le N
   set U := (2 : ℤ) • Q a
   set V := Q (-e) - Q e - (2 : ℤ) • B
@@ -365,10 +365,10 @@ theorem abelianVarietyTrace_one (hg : 0 < abelianVarietyDimension A) :
 `B(α, 1) = [(α + 1)^* N] - [α^* N] - [N]`. -/
 theorem abelianVarietyTrace_mul_eq_two_mul_sum
     (N : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf N)
+    (hN : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) N)
     (α : A ⟶ A) [IsMonHom α] (hg : 0 < abelianVarietyDimension A) :
     let Q := endPullbackClass A N hN
-    let I := picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
+    let I := AlgebraicGeometry.picardIntersection k A.hom (𝟙 A.left) (abelianVarietyDimension A)
       (topologicalKrullDim_eq_abelianVarietyDimension A).le
     let W := Q (Additive.ofMul (𝟙 A)) + Q (-Additive.ofMul (𝟙 A))
     (abelianVarietyTrace A α : ℚ) * (I fun _ => W : ℤ) =

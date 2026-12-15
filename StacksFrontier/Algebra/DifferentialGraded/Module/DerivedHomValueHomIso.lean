@@ -88,13 +88,15 @@ which the differential-graded-module-valued `R Hom(K, -) : D(A) ⥤ D(E, d)` is 
   hypothesis is assumed throughout.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MorphismProperty Opposite
 
 universe v w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -108,13 +110,13 @@ namely `(s : X ⟶ Y) ↦ Mor_{K(A)}(K, Y⟦n⟧)` lifted.
 It is `CochainComplex.homologyCoyonedaNatIso` restricted along `X/W ⥤ K(A)` and lifted. -/
 def derivedHomValueDiagramIso :
     (MorphismProperty.Under.forget (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
-        Under.forget X ⋙ homToDerivedCategoryForget A K) ⋙
+        CategoryTheory.Under.forget X ⋙ homToDerivedCategoryForget A K) ⋙
       (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n ⋙
         forget (ModuleCat.{0} ℤ) ⋙ uliftFunctor.{v}) ≅
       MorphismProperty.Under.forget (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
         CategoryTheory.Under.forget X ⋙
           CategoryTheory.shiftFunctor (HomotopyCategory A (ComplexShape.up ℤ)) n ⋙
-            coyoneda.obj (op ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) ⋙
+            coyoneda.obj (Opposite.op ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K)) ⋙
               uliftFunctor.{v} :=
   Functor.isoWhiskerLeft
     (MorphismProperty.Under.forget (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
@@ -132,8 +134,8 @@ theorem derivedHomValueDiagramIso_hom_app_apply
       ULift.up (homologyHomAddEquiv A K n S.right x.down) :=
   rfl
 
-variable (h : (homToDerivedCategoryForget A K).IsRightDerivable
-  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+variable (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 /-- **The comparison of the two colimits.** Under Tag 09LK's own hypothesis, the lift of the
 degree-`n` cohomology of `R Hom(K, -)(Q X)` and the lift of the morphism group
@@ -148,8 +150,8 @@ def derivedHomValueHomIso :
     (isColimitMapCoconeHomologyType.{v} A K
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) n
       (isRightDerivedValueAt_derivedHomForgetUnitCocone A K h X))
-    ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).isColimitShiftedUnderHomCoconeCommShift
-      DerivedCategory.Qh ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X n)
+    ((CategoryTheory.MorphismProperty.isColimitShiftedUnderHomCoconeCommShift (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+      DerivedCategory.Qh ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X n))
     (derivedHomValueDiagramIso A K X n)
 
 /-- **`H^n(R Hom(K, -)(Q X)) ≅ Hom_{D(A)}(Q K, (Q X)⟦n⟧)`.** Under Tag 09LK's own hypothesis —
@@ -190,18 +192,18 @@ theorem derivedHomValueHomIso_hom_apply
   have key : (derivedHomValueHomIso A K X n h).hom
         (ULift.up ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
           ((derivedHomForgetUnitCocone A K h X).ι.app S) x)) =
-      ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).shiftedUnderHomCoconeCommShift
+      ((CategoryTheory.MorphismProperty.shiftedUnderHomCoconeCommShift (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
             DerivedCategory.Qh ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X
-            n).ι.app S
+            n)).ι.app S
         ((derivedHomValueDiagramIso A K X n).hom.app S (ULift.up x)) :=
     types_congr_hom (IsColimit.comp_coconePointsIsoOfNatIso_hom
       (isColimitMapCoconeHomologyType.{v} A K
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) n
         (isRightDerivedValueAt_derivedHomForgetUnitCocone A K h X))
-      ((HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).isColimitShiftedUnderHomCoconeCommShift
-        DerivedCategory.Qh ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X n)
+      ((CategoryTheory.MorphismProperty.isColimitShiftedUnderHomCoconeCommShift (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+        DerivedCategory.Qh ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X n))
       (derivedHomValueDiagramIso A K X n) S) (ULift.up x)
-  exact key.trans (MorphismProperty.shiftedUnderHomCoconeCommShift_ι_app_apply
+  exact key.trans (CategoryTheory.MorphismProperty.shiftedUnderHomCoconeCommShift_ι_app_apply
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) X n S
     ((derivedHomValueDiagramIso A K X n).hom.app S (ULift.up x)))
@@ -285,7 +287,7 @@ theorem exists_homologyFunctor_map_derivedHomForgetUnitCocone_ι_app_pair
           ((derivedHomForgetUnitCocone A K h X).ι.app S) a = α ∧
         (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
           ((derivedHomForgetUnitCocone A K h X).ι.app S) b = β := by
-  have := MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions
+  have := CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X
   obtain ⟨S, a, ha⟩ :=
     exists_homologyFunctor_map_derivedHomForgetUnitCocone_ι_app A K X n h α
@@ -373,3 +375,4 @@ def derivedHomValueHomAddEquiv :
 end CochainComplex
 
 end
+end Stacks

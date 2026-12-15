@@ -53,9 +53,10 @@ Stacks 05ZF is that of `G` over `Spec A`, which is exactly what Stacks 0DNT cons
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
   AlgebraicGeometry.Stack
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Deformation.Artin
 
@@ -71,16 +72,16 @@ instance moduleCatUliftFunctor_linear (R : Type u) [CommRing R] :
 
 section TangentOfInf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{u} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{u} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [p.IsFibered]
   {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {x : X} (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- The automorphism presheaf `Mor(x, x)` of `x`, on the big fppf site of `Spec A`. -/
-abbrev autPresheaf : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u :=
+abbrev autPresheaf : (AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u :=
   (Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).op ⋙
-    p.morPresheaf (fiberPt p hx) (fiberPt p hx)
+    (CategoryTheory.Functor.morPresheaf p (fiberPt p hx) (fiberPt p hx))
 
 variable {D : Type u} [CommRing D] {toSD : Spec (.of D) ⟶ S} {hD : B.Contains (Spec (.of D))}
   (toSD₀ : Spec (.of D) ⟶ Spec (.of A))
@@ -140,7 +141,7 @@ theorem infIsomSec_map (Dx : InfinitesimalAutomorphismFunctorData D B S hS toSD 
     underPost_isHomLift_right p _ _
       (trivialTransitionUnder_isHomLift D B S hS toSD hD p x' hx' hp f)
   have hk : k ≫ infRetract p hp hx' φ' M = infRetract p hp hx' φ' N := by
-    have h := congrArg Under.Hom.right (Functor.pullbackFiberMap_fac (Under.post p)
+    have h := congrArg Under.Hom.right (CategoryTheory.Functor.pullbackFiberMap_fac (Under.post p)
       (liftId D B S hS toSD hD p x' hx') (liftBaseOverMap D B S hS toSD hD p x' hx' f))
     simp only [Under.comp_right] at h
     change k ≫ trivialRetract D B S hS toSD hD p x' hx' hp M ≫ φ' =
@@ -153,13 +154,13 @@ theorem infIsomSec_map (Dx : InfinitesimalAutomorphismFunctorData D B S hS toSD 
   rw [infinitesimalAutomorphismSetFunctor_map D B S hS toSD hD p x' hx' hp f (Dx.autEquiv M t)]
   exact congrArg Under.Hom.right (fiberEndRestrict_fac (Under.post p)
     (underPost_isFiberedInGroupoids p hp x')
-    (Functor.pullbackFiberMap (Under.post p) (liftId D B S hS toSD hD p x' hx')
+    (CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId D B S hS toSD hD p x' hx')
       (liftBaseOverMap D B S hS toSD hD p x' hx' f))
-    (Functor.pullbackFiberMap_isHomLift _ _ _)
-    (show (Under.post p).pullbackFiber (liftId D B S hS toSD hD p x' hx')
+    (CategoryTheory.Functor.pullbackFiberMap_isHomLift _ _ _)
+    (show (CategoryTheory.Functor.pullbackFiber (Under.post p)) (liftId D B S hS toSD hD p x' hx')
         (liftBaseOver D B S hS toSD hD p x' hx' M).hom ⟶
-      (Under.post p).pullbackFiber (liftId D B S hS toSD hD p x' hx')
-        (liftBaseOver D B S hS toSD hD p x' hx' M).hom from Dx.autEquiv M t))
+      (CategoryTheory.Functor.pullbackFiber (Under.post p) (liftId D B S hS toSD hD p x' hx')
+        (liftBaseOver D B S hS toSD hD p x' hx' M).hom) from Dx.autEquiv M t))
 
 /-- For a module map `f : M ⟶ N`, the lift class attached to the image of `t` in `Inf_{x'}(N)` is
 the pullback along `f` of the lift class attached to `t`. -/
@@ -228,7 +229,7 @@ end TangentOfInf
 
 section BaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The morphism `Spec A'[N] ⟶ Spec A[M]` has the same underlying morphism of the site over
 whichever base it is read. -/
@@ -243,7 +244,7 @@ theorem squareZeroOverBaseMap_left_eq {A A' : Type u} [CommRing A] [CommRing A']
       (squareZeroOverBaseMap f B S₂ hS₂ toS₂ toS₂' hf₂ M N ψ hψ).left :=
   rfl
 
-variable {X : Type v} [Category.{u} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {X : Type v} [Category.{u} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [p.IsFibered]
   {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
@@ -261,7 +262,7 @@ theorem infIsomSec_infBaseChangeMap (M : SiteModule A B) (N : SiteModule C B)
     (ψ : M.obj ⟶ (ModuleCat.restrictScalars (algebraMap A C)).obj N.obj)
     (t : (Dx.functor.obj M : Type u)) :
     haveI : p.IsHomLift (𝟙 (algebraOver A B S hS toS hA)) (𝟙 x) := IsHomLift.id hx
-    morRestrict p (fiberPt p hx) (fiberPt p hx)
+    CategoryTheory.Functor.morRestrict p (fiberPt p hx) (fiberPt p hx)
         ((Over.iteratedSliceBackward (algebraOver A B S hS toS hA)).map
           (squareZeroOverBaseMap (algebraMap A C) B (Spec (.of A)) hA (𝟙 _)
             (Spec.map (CommRingCat.ofHom (algebraMap A C))) (Category.comp_id _) M N
@@ -306,7 +307,7 @@ end BaseChange
 
 section Main
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 
 /-- **Stacks 0DNR: infinitesimal automorphisms commute with flat base change.** Let `𝒳` be an
@@ -341,14 +342,14 @@ theorem exists_infFlatBaseChange_of_inertia (𝒳 : AlgebraicStacks.{u, w} B S h
         infBaseChangeMap (algebraMap A C) B S hS toS hA toSC hC hf 𝒳.val.val.p x y hx hy φ hφ
           𝒳.val.isFiberedInGroupoids Dx Dy (tensorCoeff (A₁ := C) M.obj) t := by
   let p := 𝒳.val.val.p
-  have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
   have : p.IsFibered := hp.isFibered
   let N : SiteModule C B := ⟨ModuleCat.of C (C ⊗[A] M.obj), isSiteModule_tensor hC M⟩
   -- the automorphism space of `x` and its stack over `Spec A`
   let G := autPresheaf p hx
-  have hG : IsAlgebraicSpace B (Spec (.of A)) hA G :=
+  have hG : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA G :=
     isAlgebraicSpace_autSpace 𝒳 (algebraOver A B S hS toS hA) (fiberPt p hx)
-  have hGl : Space.IsLocallyOfFinitePresentation B (Spec (.of A)) hA (terminal.from G) :=
+  have hGl : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B (Spec (.of A)) hA (terminal.from G) :=
     isLocallyOfFinitePresentation_autSpace 𝒳 hI (algebraOver A B S hS toS hA) (fiberPt p hx)
   have h𝒢 := isAlgebraicStack_fibredCategory.{u, w} B (Spec (.of A)) hA G hG
   have hf𝒢 := hasPropertyOnEverySmoothDiagram_spaceToBase.{u, w} B (Spec (.of A)) hA G hG hGl
@@ -365,7 +366,7 @@ theorem exists_infFlatBaseChange_of_inertia (𝒳 : AlgebraicStacks.{u, w} B S h
   let b := algebraOverMapOfRingHom (algebraMap A C) B (Spec (.of A)) hA (𝟙 _) jC hA hC hf₀
   have hβ' : (𝟙 _ : G.obj (op (algebraOver C B (Spec (.of A)) hA jC hC))) =
       G.map b.op (𝟙 _) :=
-    (morRestrict_id_hom p (fiberPt p hx) _).symm
+    (CategoryTheory.Functor.morRestrict_id_hom p (fiberPt p hx) _).symm
   let β := elemHom G b hβ'
   have hβ : (fibredCategory B (Spec (.of A)) hA G).val.p.IsStronglyCartesian b β :=
     (fibredCategory B (Spec (.of A)) hA G).isFiberedInGroupoids.isStronglyCartesian_homLift b β
@@ -378,7 +379,7 @@ theorem exists_infFlatBaseChange_of_inertia (𝒳 : AlgebraicStacks.{u, w} B S h
   let H₀ := squareZeroOverBaseMap (algebraMap A C) B (Spec (.of A)) hA (𝟙 _) jC hf₀ M N
     (restrictScalarsAddHom (algebraMap A C) ψ) (restrictScalarsAddHom_smul (algebraMap A C) ψ)
   have hg : g = H₀ := by
-    apply (BigFppfOver.toScheme B (Spec (.of A)) hA).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of A)) hA).map_injective
     rw [hr, squareZeroOverBaseMap_spec]
     congr 1
     exact CommRingCat.hom_ext (RingHom.ext fun z ↦ TrivSqZeroExt.ext (hrz z).1 (hrz z).2)
@@ -415,3 +416,4 @@ theorem exists_infFlatBaseChange_of_inertia (𝒳 : AlgebraicStacks.{u, w} B S h
 end Main
 
 end Deformation.Artin
+end Stacks

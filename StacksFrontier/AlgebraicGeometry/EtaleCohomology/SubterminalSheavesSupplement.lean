@@ -13,9 +13,10 @@ that `v := u` reaches the universe `u` of the sections of the small étale ringe
 generalized forms of declarations of that module carry a prime.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w w'
 
@@ -63,6 +64,7 @@ public def IsSubterminal.isTerminal {C : Type*} [Category C] {A T : C} (hA : IsS
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Presheaves of types on the small étale site of `S` admit a left exact sheafification, in
 every universe `max u v` at or above that of the schemes.** This generalizes
@@ -76,11 +78,11 @@ fed with `AlgebraicGeometry.SmallEtale.essentiallySmall`: on a `u`-small model o
 covering sieves of an object form a `u`-small type, so the plus construction converges for
 `Type w` sections for every `w ≥ u`. -/
 public instance (priority := low) SmallEtale.hasSheafify_type' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasSheafify (SmallEtale.topology B S hS) (Type (max u v)) :=
   hasSheafifyEssentiallySmallSite.{u} _ _
 
-private abbrev SupportIndex' (B : BigEtaleSite.{u}) (S : Scheme.{u})
+private abbrev SupportIndex' (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :=
   {U : SmallEtale B S hS // Nonempty (F.obj.obj (op U))}
@@ -102,13 +104,13 @@ private theorem section_subsingleton' {C : Type u} [Category.{w} C]
   ⟨fun _ _ => (sheafYonedaEquiv' J U F).symm.injective (hF _ _)⟩
 
 private noncomputable def supportOpen' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) : S.Opens :=
   ⨆ i : SupportIndex' B S hS F,
     smallEtaleImageOpen B S hS i.val
 
 private theorem supportOpen_contains_map_range' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (U : SmallEtale B S hS) (s : F.obj.obj (op U)) :
     Set.range (smallEtaleMap B S hS U).base ⊆ (supportOpen' B S hS F : Set S) :=
@@ -118,68 +120,68 @@ private theorem supportOpen_contains_map_range' (B : BigEtaleSite.{u})
 namely of the open subscheme itself: an open immersion is étale and an open subscheme of a
 scheme below the size cutoff is again below it. -/
 public theorem exists_smallEtale_range_eq (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (W : S.Opens) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : S.Opens) :
     ∃ U : SmallEtale B S hS,
       Set.range (smallEtaleMap B S hS U).base = (W : Set S) :=
   ⟨⟨Over.mk (ObjectProperty.homMk W.ι :
-      B.obj (W : Scheme) (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion W.ι hS) ⟶
-        B.obj S hS), show Etale W.ι from inferInstance⟩,
-    by change Set.range W.ι.base = (W : Set S); simp only [Scheme.Opens.range_ι]⟩
+      B.obj (W : AlgebraicGeometry.Scheme) (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion W.ι hS) ⟶
+        B.obj S hS), show AlgebraicGeometry.Etale W.ι from inferInstance⟩,
+    by change Set.range W.ι.base = (W : Set S); simp only [AlgebraicGeometry.Scheme.Opens.range_ι]⟩
 
 private noncomputable abbrev supportBaseObject' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) : B.Scheme :=
-  B.obj (supportOpen' B S hS F : Scheme)
+  B.obj (supportOpen' B S hS F : AlgebraicGeometry.Scheme)
     (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (supportOpen' B S hS F).ι hS)
 
 private noncomputable abbrev supportObject' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     SmallEtale B S hS := by
   let W := supportOpen' B S hS F
   let Wobj : B.Scheme := supportBaseObject' B S hS F
   let f : Wobj ⟶ B.obj S hS := ObjectProperty.homMk W.ι
   refine ⟨Over.mk f, ?_⟩
-  change Etale W.ι
+  change AlgebraicGeometry.Etale W.ι
   infer_instance
 
 private theorem supportObject_underlying_eq' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     B.inclusion.obj (supportObject' B S hS F).obj.left = supportOpen' B S hS F :=
   rfl
 
 /-- A morphism over `S` into an open subscheme `W`, from a scheme whose image lies in `W`. -/
-private noncomputable def overHomOfRangeSubset {X S : Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
+private noncomputable def overHomOfRangeSubset {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (W : S.Opens)
     (h : Set.range f.base ⊆ (W : Set S)) : Over.mk f ⟶ Over.mk W.ι :=
   have hrange : Set.range f.base ⊆ Set.range W.ι.base := by
-    simpa only [Scheme.Opens.range_ι] using h
-  Over.homMk (IsOpenImmersion.lift W.ι f hrange) (IsOpenImmersion.lift_fac W.ι f hrange)
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using h
+  Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift W.ι f hrange) (AlgebraicGeometry.IsOpenImmersion.lift_fac W.ι f hrange)
 
 private noncomputable def supportSectionArrow' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (U : SmallEtale B S hS) (s : F.obj.obj (op U)) :
     Over.mk (smallEtaleMap B S hS U) ⟶ Over.mk (supportOpen' B S hS F).ι :=
   overHomOfRangeSubset _ _ (supportOpen_contains_map_range' B S hS F U s)
 
 private noncomputable abbrev supportSchemeCoverFamily' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
-    PreZeroHypercover.{u + 1} (supportOpen' B S hS F : Scheme) where
+    PreZeroHypercover.{u + 1} (supportOpen' B S hS F : AlgebraicGeometry.Scheme) where
   I₀ := SupportIndex' B S hS F
   X i := (SmallEtale.toScheme B S hS).obj i.val
   f i := (supportSectionArrow' B S hS F i.val (Classical.choice i.property)).left
 
 private theorem supportSchemeCoverFamily_etale' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     (supportSchemeCoverFamily' B S hS F).presieve₀ ∈
-      Scheme.etalePrecoverage (supportOpen' B S hS F) := by
+      AlgebraicGeometry.Scheme.etalePrecoverage (supportOpen' B S hS F) := by
   change Presieve.ofArrows _ _ ∈
-    Scheme.precoverage (@Etale : MorphismProperty Scheme) (supportOpen' B S hS F)
-  apply (Scheme.ofArrows_mem_precoverage_iff
-    (@Etale : MorphismProperty Scheme)).2
+    AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme) (supportOpen' B S hS F)
+  apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme)).2
   have hfac : ∀ i : SupportIndex' B S hS F,
       (supportSectionArrow' B S hS F i.val (Classical.choice i.property)).left ≫
         (supportOpen' B S hS F).ι = smallEtaleMap B S hS i.val :=
@@ -194,15 +196,15 @@ private theorem supportSchemeCoverFamily_etale' (B : BigEtaleSite.{u})
     have hpoint := congrArg (fun g => g y) (hfac i)
     exact hpoint.trans hy
   · intro i
-    have hW : Etale (supportOpen' B S hS F).ι := inferInstance
-    apply MorphismProperty.of_postcomp @Etale
+    have hW : AlgebraicGeometry.Etale (supportOpen' B S hS F).ι := inferInstance
+    apply MorphismProperty.of_postcomp @AlgebraicGeometry.Etale
       (supportSectionArrow' B S hS F i.val (Classical.choice i.property)).left
       (supportOpen' B S hS F).ι hW
     rw [hfac i]
     exact i.val.property
 
 private noncomputable abbrev supportFamilyMap' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : SupportIndex' B S hS F) :
     i.val.obj.left ⟶ supportBaseObject' B S hS F := by
@@ -211,7 +213,7 @@ private noncomputable abbrev supportFamilyMap' (B : BigEtaleSite.{u})
     (supportSectionArrow' B S hS F i.val s).left
 
 private noncomputable abbrev supportCoverFamily' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     PreZeroHypercover.{u + 1} (supportBaseObject' B S hS F) where
   I₀ := SupportIndex' B S hS F
@@ -219,23 +221,23 @@ private noncomputable abbrev supportCoverFamily' (B : BigEtaleSite.{u})
   f i := supportFamilyMap' B S hS F i
 
 private theorem supportCoverFamily_etale' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     IsEtaleCovering
       ⟨supportBaseObject' B S hS F, supportCoverFamily' B S hS F⟩ := by
   change ((supportCoverFamily' B S hS F).map B.inclusion).presieve₀ ∈
-    Scheme.etalePrecoverage _
+    AlgebraicGeometry.Scheme.etalePrecoverage _
   exact supportSchemeCoverFamily_etale' B S hS F
 
 private noncomputable def supportCoveringRep' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) : Covering B.Scheme :=
   Classical.choose (B.exists_covering_rep
     ⟨supportBaseObject' B S hS F, supportCoverFamily' B S hS F⟩
     (supportCoverFamily_etale' B S hS F))
 
 private theorem supportCoveringRep_isCovering' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     B.IsCovering (supportCoveringRep' B S hS F) :=
   (Classical.choose_spec (B.exists_covering_rep
@@ -243,7 +245,7 @@ private theorem supportCoveringRep_isCovering' (B : BigEtaleSite.{u})
     (supportCoverFamily_etale' B S hS F))).1
 
 private theorem supportCoveringRep_targetEq' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     supportBaseObject' B S hS F = (supportCoveringRep' B S hS F).1 :=
   Classical.choose ((Classical.choose_spec (B.exists_covering_rep
@@ -251,40 +253,40 @@ private theorem supportCoveringRep_targetEq' (B : BigEtaleSite.{u})
     (supportCoverFamily_etale' B S hS F))).2)
 
 private theorem supportCoveringRep_comb' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
-    (supportCoveringRep_targetEq' B S hS F ▸ supportCoverFamily' B S hS F).CombinatoriallyEquivalent
-      (supportCoveringRep' B S hS F).2 :=
+    (CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (supportCoveringRep_targetEq' B S hS F ▸ supportCoverFamily' B S hS F)
+      (supportCoveringRep' B S hS F).2) :=
   Classical.choose_spec ((Classical.choose_spec (B.exists_covering_rep
     ⟨supportBaseObject' B S hS F, supportCoverFamily' B S hS F⟩
     (supportCoverFamily_etale' B S hS F))).2)
 
 private theorem supportCoveringRep_presieve_eq' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     (supportCoveringRep' B S hS F).2.presieve₀ =
       (supportCoveringRep_targetEq' B S hS F ▸
         supportCoverFamily' B S hS F).presieve₀ :=
-  (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+  (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
     (supportCoveringRep_comb' B S hS F)).symm
 
 private noncomputable def supportRepSmallTarget' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     SmallEtale B S hS := by
   let h := supportCoveringRep_targetEq' B S hS F
   let f : (supportCoveringRep' B S hS F).1 ⟶ B.obj S hS :=
     eqToHom h.symm ≫ (supportObject' B S hS F).obj.hom
   refine ⟨Over.mk f, ?_⟩
-  change Etale (B.inclusion.map f)
-  let : Etale (B.inclusion.map (eqToHom h.symm)) := inferInstance
-  let : Etale (B.inclusion.map ((supportObject' B S hS F).obj.hom)) :=
+  change AlgebraicGeometry.Etale (B.inclusion.map f)
+  let : AlgebraicGeometry.Etale (B.inclusion.map (eqToHom h.symm)) := inferInstance
+  let : AlgebraicGeometry.Etale (B.inclusion.map ((supportObject' B S hS F).obj.hom)) :=
     (supportObject' B S hS F).property
   rw [Functor.map_comp]
   infer_instance
 
 private noncomputable def supportRepSmallComponent' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : (supportCoveringRep' B S hS F).2.I₀) :
     SmallEtale B S hS := by
@@ -294,23 +296,23 @@ private noncomputable def supportRepSmallComponent' (B : BigEtaleSite.{u})
     E.f i ≫ eqToHom h.symm ≫
       (supportObject' B S hS F).obj.hom
   refine ⟨Over.mk f, ?_⟩
-  change Etale (B.inclusion.map f)
+  change AlgebraicGeometry.Etale (B.inclusion.map f)
   have hE : ((supportCoveringRep' B S hS F).2.map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage _ := (supportCoveringRep_isCovering' B S hS F).1
-  have : Etale (B.inclusion.map (E.f i)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (@Etale : MorphismProperty Scheme)).1 hE).2 i
-  let : Etale (B.inclusion.map (eqToHom h.symm)) := inferInstance
-  let : Etale (B.inclusion.map ((supportObject' B S hS F).obj.hom)) :=
+      AlgebraicGeometry.Scheme.etalePrecoverage _ := (supportCoveringRep_isCovering' B S hS F).1
+  have : AlgebraicGeometry.Etale (B.inclusion.map (E.f i)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme)).1 hE).2 i
+  let : AlgebraicGeometry.Etale (B.inclusion.map (eqToHom h.symm)) := inferInstance
+  let : AlgebraicGeometry.Etale (B.inclusion.map ((supportObject' B S hS F).obj.hom)) :=
     (supportObject' B S hS F).property
-  change Etale ((B.inclusion.map (E.f i) ≫
+  change AlgebraicGeometry.Etale ((B.inclusion.map (E.f i) ≫
     B.inclusion.map (eqToHom h.symm)) ≫
       B.inclusion.map ((supportObject' B S hS F).obj.hom))
-  let : Etale (B.inclusion.map (E.f i) ≫ B.inclusion.map (eqToHom h.symm)) :=
-    Etale.etale_comp _ _
-  exact Etale.etale_comp _ _
+  let : AlgebraicGeometry.Etale (B.inclusion.map (E.f i) ≫ B.inclusion.map (eqToHom h.symm)) :=
+    AlgebraicGeometry.Etale.etale_comp _ _
+  exact AlgebraicGeometry.Etale.etale_comp _ _
 
 private noncomputable def supportRepSmallMap' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : (supportCoveringRep' B S hS F).2.I₀) :
     supportRepSmallComponent' B S hS F i ⟶ supportRepSmallTarget' B S hS F := by
@@ -320,7 +322,7 @@ private noncomputable def supportRepSmallMap' (B : BigEtaleSite.{u})
     (by dsimp [supportRepSmallComponent', supportRepSmallTarget', E, h]))
 
 private noncomputable def supportRepSmallFamily' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     PreZeroHypercover (supportRepSmallTarget' B S hS F) where
   I₀ := (supportCoveringRep' B S hS F).2.I₀
@@ -328,7 +330,7 @@ private noncomputable def supportRepSmallFamily' (B : BigEtaleSite.{u})
   f i := supportRepSmallMap' B S hS F i
 
 private theorem supportRepSmallFamily_isCovering' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     SmallEtale.IsCovering B S hS
       ⟨supportRepSmallTarget' B S hS F, supportRepSmallFamily' B S hS F⟩ := by
@@ -363,7 +365,7 @@ private theorem transportedIndex_f {C : Type*} [Category C] {X Y : C} (h : X = Y
   exact (Category.id_comp _).symm
 
 private noncomputable def supportRepComponentIndex' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : (supportCoveringRep' B S hS F).2.I₀) : SupportIndex' B S hS F :=
   transportedIndex (supportCoveringRep_targetEq' B S hS F)
@@ -371,7 +373,7 @@ private noncomputable def supportRepComponentIndex' (B : BigEtaleSite.{u})
       (supportCoveringRep_comb' B S hS F).2) i)
 
 private theorem supportRepComponentSourceEq' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : (supportCoveringRep' B S hS F).2.I₀) :
     (supportCoveringRep' B S hS F).2.X i =
@@ -381,7 +383,7 @@ private theorem supportRepComponentSourceEq' (B : BigEtaleSite.{u})
       ((Classical.choose (supportCoveringRep_comb' B S hS F).2) i))
 
 private theorem supportFamilyMap_fac' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : SupportIndex' B S hS F) :
     supportFamilyMap' B S hS F i ≫ (supportObject' B S hS F).obj.hom = i.val.obj.hom := by
@@ -393,7 +395,7 @@ private theorem supportFamilyMap_fac' (B : BigEtaleSite.{u})
   simpa [supportFamilyMap', supportObject', smallEtaleMap, Functor.map_comp] using hfac
 
 private noncomputable def supportRepComponentIso' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (i : (supportCoveringRep' B S hS F).2.I₀) :
     supportRepSmallComponent' B S hS F i ≅
@@ -432,7 +434,7 @@ private noncomputable def supportRepComponentIso' (B : BigEtaleSite.{u})
   exact ObjectProperty.isoMk _ <| Over.isoMk (eqToIso hcomp) htriangle
 
 private theorem supportSection_on_open' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (hF : IsSubterminal F) : Nonempty
       (F.obj.obj (op (supportRepSmallTarget' B S hS F))) := by
@@ -465,7 +467,7 @@ private theorem supportSection_on_open' (B : BigEtaleSite.{u})
   exact ⟨hsf.amalgamate family hcompatible⟩
 
 private noncomputable def supportRepTargetIso' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     supportRepSmallTarget' B S hS F ≅ supportObject' B S hS F := by
   let h := supportCoveringRep_targetEq' B S hS F
@@ -473,7 +475,7 @@ private noncomputable def supportRepTargetIso' (B : BigEtaleSite.{u})
   rfl
 
 private theorem supportOpen_has_section' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (hF : IsSubterminal F) : Nonempty
       (F.obj.obj (op (supportObject' B S hS F))) :=
@@ -488,7 +490,7 @@ the sections universe may now be as small as the universe `u₁` of the schemes.
 of `S` is an object of the big étale slice over `S`, and this is the restriction to the small
 étale site of the presheaf it represents there. -/
 public noncomputable abbrev openRepresentable'.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) :
     (SmallEtale B S hS)ᵒᵖ ⥤ Type (max u₁ v₁) :=
   ((SmallEtale.inclusion B S hS ⋙
@@ -497,7 +499,7 @@ public noncomputable abbrev openRepresentable'.{u₁, v₁}
         (Over.mk W.ι))
 
 private noncomputable abbrev supportRepresentable'.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u₁, max u₁ v₁} B S hS) :
     (SmallEtale B S hS)ᵒᵖ ⥤ Type (max u₁ v₁) :=
   openRepresentable'.{u₁, v₁} B S hS (supportOpen' B S hS F)
@@ -509,19 +511,19 @@ every sections universe `max u₁ v₁`; this generalizes
 The fpqc topology on the schemes over `S` is subcanonical, so a representable presheaf is an
 fpqc sheaf, and an fpqc sheaf restricts to a sheaf on the chosen small étale site. -/
 public theorem openRepresentable_isSheaf'.{u₁, v₁} (B : BigEtaleSite.{u₁})
-    (S : Scheme.{u₁}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) :
     Presheaf.IsSheaf (SmallEtale.topology B S hS)
       (openRepresentable'.{u₁, v₁} B S hS W) := by
   let P : (Over S)ᵒᵖ ⥤ Type (max u₁ v₁) :=
     uliftYoneda.{max u₁ v₁}.obj (Over.mk W.ι)
-  have hRep : Presieve.IsSheaf (Scheme.fpqcTopology.over S) P :=
+  have hRep : Presieve.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) P :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable P
   exact isSheaf_chosenSmallEtale_of_isSheaf_fpqc B S hS P
-    ((isSheaf_iff_isSheaf_of_type (Scheme.fpqcTopology.over S) P).2 hRep)
+    ((isSheaf_iff_isSheaf_of_type (AlgebraicGeometry.Scheme.fpqcTopology.over S) P).2 hRep)
 
 private noncomputable def representableArrowToSupportObject'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (U : SmallEtale B S hS)
     (x : (supportRepresentable' B S hS F).obj (op U)) :
@@ -530,7 +532,7 @@ private noncomputable def representableArrowToSupportObject'
     Over.mk (supportOpen' B S hS F).ι) at x
   let a := x.down
   let hobj := supportObject_underlying_eq' B S hS F
-  let cast : (supportOpen' B S hS F : Scheme) ⟶
+  let cast : (supportOpen' B S hS F : AlgebraicGeometry.Scheme) ⟶
       B.inclusion.obj (supportObject' B S hS F).obj.left := eqToHom hobj.symm
   let g' : B.inclusion.obj U.obj.left ⟶
       B.inclusion.obj (supportObject' B S hS F).obj.left := a.left ≫ cast
@@ -551,7 +553,7 @@ private noncomputable def representableArrowToSupportObject'
   exact ObjectProperty.homMk (Over.homMk g hg)
 
 private theorem representableArrow_map' (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     {U V : SmallEtale B S hS} (f : op U ⟶ op V)
     (x : (supportRepresentable' B S hS F).obj (op U)) :
@@ -559,7 +561,7 @@ private theorem representableArrow_map' (B : BigEtaleSite.{u})
       ((supportRepresentable' B S hS F).map f x) =
       f.unop ≫ representableArrowToSupportObject' B S hS F U x := by
   have hobj := supportObject_underlying_eq' B S hS F
-  let cast : (supportOpen' B S hS F : Scheme) ⟶
+  let cast : (supportOpen' B S hS F : AlgebraicGeometry.Scheme) ⟶
       B.inclusion.obj (supportObject' B S hS F).obj.left := eqToHom hobj.symm
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
@@ -577,7 +579,7 @@ private theorem representableArrow_map' (B : BigEtaleSite.{u})
     _ = _ := by simp only [Functor.preimage_map]
 
 private noncomputable def supportRepresentableToSheaf'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (s : F.obj.obj (op (supportObject' B S hS F))) :
     supportRepresentable' B S hS F ⟶ F.obj := by
@@ -601,7 +603,7 @@ private noncomputable def supportRepresentableToSheaf'
   rw [← hcomp']
 
 private noncomputable def sheafToSupportRepresentable'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS) :
     F.obj ⟶ supportRepresentable' B S hS F := by
   refine ⟨fun U => ↾fun s =>
@@ -634,7 +636,7 @@ private noncomputable def sheafToSupportRepresentable'
 the small étale site.** A section over `U` is a factorisation of the structure morphism of `U`
 through the open immersion, and an open immersion is a monomorphism. -/
 public theorem openRepresentable_obj_subsingleton.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) (U : SmallEtale B S hS) :
     Subsingleton ((openRepresentable'.{u₁, v₁} B S hS W).obj (op U)) := by
   change Subsingleton (ULift (Over.mk (smallEtaleMap B S hS U) ⟶ Over.mk W.ι))
@@ -650,15 +652,15 @@ morphism of topoi out of the small étale topos is fed to it: the presheaf has a
 section over each object of the site, so it is subterminal among presheaves, and sheafification
 is left exact. -/
 public theorem isSubterminal_openRepresentableSheaf.{u₁, v₁} (B : BigEtaleSite.{u₁})
-    (S : Scheme.{u₁}) (hS : B.Contains S) (W : S.Opens) :
+    (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S) (W : S.Opens) :
     IsSubterminal ((presheafToSheaf (SmallEtale.topology B S hS)
       (Type (max u₁ v₁))).obj (openRepresentable'.{u₁, v₁} B S hS W)) :=
-  (isSubterminal_of_subsingleton_obj (openRepresentable'.{u₁, v₁} B S hS W)
-    (fun U => openRepresentable_obj_subsingleton.{u₁, v₁} B S hS W U.unop)).map
-      Limits.terminalIsTerminal _
+  (CategoryTheory.IsSubterminal.map (CategoryTheory.isSubterminal_of_subsingleton_obj (openRepresentable'.{u₁, v₁} B S hS W)
+    (fun U => openRepresentable_obj_subsingleton.{u₁, v₁} B S hS W U.unop))
+      Limits.terminalIsTerminal _)
 
 private noncomputable def chosenPresheafToSheafIso'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : (SmallEtale B S hS)ᵒᵖ ⥤ Type (max u v))
     (hP : Presheaf.IsSheaf (SmallEtale.topology B S hS) P) :
     (⟨P, hP⟩ : smallEtaleTopos.{u, max u v} B S hS) ≅
@@ -674,7 +676,7 @@ private noncomputable def chosenPresheafToSheafIso'
 immersion of `W`, so every point in the image of `U` is the image of a point of `W`. This is the
 converse of `AlgebraicGeometry.openRepresentable_nonempty_of_range_subset'`. -/
 public theorem openRepresentable_range_subset'.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) (U : SmallEtale B S hS)
     (x : (openRepresentable'.{u₁, v₁} B S hS W).obj (op U)) :
     Set.range (smallEtaleMap B S hS U).base ⊆ (W : Set S) := by
@@ -684,7 +686,7 @@ public theorem openRepresentable_range_subset'.{u₁, v₁}
   have hcomm := Over.w x.down
   change x.down.left ≫ W.ι = smallEtaleMap B S hS U at hcomm
   have hpt : W.ι (x.down.left z) = (smallEtaleMap B S hS U) z := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun f => f z) hcomm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun f => f z) hcomm
   change (smallEtaleMap B S hS U).base z ∈ W
   rw [← hpt]
   exact (x.down.left z).property
@@ -693,7 +695,7 @@ public theorem openRepresentable_range_subset'.{u₁, v₁}
 presheaf represented by `W`**, namely the factorisation of its structure morphism through the
 open immersion. -/
 public theorem openRepresentable_nonempty_of_range_subset'.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) (U : SmallEtale B S hS)
     (h : Set.range (smallEtaleMap B S hS U).base ⊆ (W : Set S)) :
     Nonempty ((openRepresentable'.{u₁, v₁} B S hS W).obj (op U)) :=
@@ -708,7 +710,7 @@ isomorphism and the sections of the sheafification are the sections of the presh
 described by `AlgebraicGeometry.openRepresentable_nonempty_of_range_subset'` and
 `AlgebraicGeometry.openRepresentable_range_subset'`. -/
 public theorem nonempty_openRepresentableSheaf_obj_iff.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S)
     (W : S.Opens) (U : SmallEtale B S hS) :
     Nonempty (((presheafToSheaf (SmallEtale.topology B S hS)
         (Type (max u₁ v₁))).obj (openRepresentable'.{u₁, v₁} B S hS W)).obj.obj (op U)) ↔
@@ -733,7 +735,7 @@ This identifies the lattice of open subschemes of `S` with the subobjects of the
 represents, which is what carries an adjunction between sheaves to an adjunction between
 lattices of opens. -/
 public theorem nonempty_hom_openRepresentableSheaf_iff_le.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S) (W W' : S.Opens) :
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S) (W W' : S.Opens) :
     Nonempty ((presheafToSheaf (SmallEtale.topology B S hS)
           (Type (max u₁ v₁))).obj (openRepresentable'.{u₁, v₁} B S hS W) ⟶
         (presheafToSheaf (SmallEtale.topology B S hS)
@@ -756,7 +758,7 @@ public theorem nonempty_hom_openRepresentableSheaf_iff_le.{u₁, v₁}
 an object of the small étale site the structure morphism factors through the identity open, and
 the factorisation is unique, which is all the naturality there is to check. -/
 public noncomputable def openRepresentableTopFromTerminal.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S) :
     (Limits.terminal ((SmallEtale B S hS)ᵒᵖ ⥤ Type (max u₁ v₁))) ⟶
       openRepresentable'.{u₁, v₁} B S hS ⊤ := by
   refine ⟨fun U => ↾fun _ => Classical.choice
@@ -770,17 +772,17 @@ public noncomputable def openRepresentableTopFromTerminal.{u₁, v₁}
 It is subterminal by `AlgebraicGeometry.isSubterminal_openRepresentableSheaf` and it has a
 global section, the identity of `S`. -/
 public noncomputable def isTerminal_openRepresentableSheaf_top.{u₁, v₁}
-    (B : BigEtaleSite.{u₁}) (S : Scheme.{u₁}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u₁}) (S : AlgebraicGeometry.Scheme.{u₁}) (hS : B.Contains S) :
     Limits.IsTerminal ((presheafToSheaf (SmallEtale.topology B S hS)
       (Type (max u₁ v₁))).obj (openRepresentable'.{u₁, v₁} B S hS ⊤)) :=
-  (isSubterminal_openRepresentableSheaf.{u₁, v₁} B S hS ⊤).isTerminal
+  (CategoryTheory.IsSubterminal.isTerminal (isSubterminal_openRepresentableSheaf.{u₁, v₁} B S hS ⊤)
     (Limits.terminalIsTerminal.isTerminalObj
       (presheafToSheaf (SmallEtale.topology B S hS) (Type (max u₁ v₁))) _)
     ((presheafToSheaf (SmallEtale.topology B S hS) (Type (max u₁ v₁))).map
-      (openRepresentableTopFromTerminal.{u₁, v₁} B S hS))
+      (openRepresentableTopFromTerminal.{u₁, v₁} B S hS)))
 
 private noncomputable def supportSheafificationIso'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (hF : IsSubterminal F) :
     F ≅ (presheafToSheaf (SmallEtale.topology B S hS)
@@ -814,7 +816,7 @@ sections of the small étale ringed topos `AlgebraicGeometry.smallEtaleRingedSit
 `AlgebraicGeometry.existsUnique_open_of_isSubterminal` (Stacks 04HV), whose sections universe is
 `max (u + 1) v`. -/
 public theorem existsUnique_open_of_isSubterminal'
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : smallEtaleTopos.{u, max u v} B S hS)
     (hF : IsSubterminal F) :
     ∃! W : S.Opens,
@@ -843,3 +845,4 @@ public theorem existsUnique_open_of_isSubterminal'
 end AlgebraicGeometry
 
 end
+end Stacks

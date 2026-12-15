@@ -87,13 +87,15 @@ for `B` finite is already infinite. The bound needed is recorded where the resol
 * [Stacks Project, Tag 08Q9](https://stacks.math.columbia.edu/tag/08Q9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
@@ -245,3 +247,4 @@ def fullyFaithfulSmallBoundedPolynomialSiteToPolynomialSite :
 end CommAlgCat
 
 end
+end Stacks

@@ -40,9 +40,10 @@ exact functor followed by cohomology turns it into a long exact sequence.
 * [Stacks Project, Tag 0BQS](https://stacks.math.columbia.edu/tag/0BQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 
 universe w u v
 
@@ -87,18 +88,18 @@ theorem twist_of_koszul (a : ℤ) (h : ∀ e : ℤ, a ≤ e → e ≤ a + n → 
     | zero =>
       intro _
       refine hzero _ ?_
-      have hS := Kz.cyclesShortComplex_shortExact
+      have hS := (HomologicalComplex.cyclesShortComplex_shortExact Kz
         (show (ComplexShape.up ℤ).Rel (-1) 0 by simp)
-        (Stacks.AlgebraicGeometry.ProjKoszulOverBase.acyclic_koszulOver n S a 0)
+        (Stacks.AlgebraicGeometry.ProjKoszulOverBase.acyclic_koszulOver n S a 0))
       have : Epi (Kz.toCycles (-1) 0) := hS.epi_g
       exact IsZero.of_epi (Kz.toCycles (-1) 0)
         (Stacks.AlgebraicGeometry.ProjKoszulOverBase.isZero_koszulOver_X n S a (-1)
           (Or.inl (by norm_num)))
     | succ j ih =>
       intro hj
-      have hS := Kz.cyclesShortComplex_shortExact
+      have hS := (HomologicalComplex.cyclesShortComplex_shortExact Kz
         (show (ComplexShape.up ℤ).Rel (j : ℤ) ((j + 1 : ℕ) : ℤ) by simp)
-        (Stacks.AlgebraicGeometry.ProjKoszulOverBase.acyclic_koszulOver n S a _)
+        (Stacks.AlgebraicGeometry.ProjKoszulOverBase.acyclic_koszulOver n S a _))
       exact hses _ hS (ih (by omega)) (hsum a j (h _ (by omega) (by omega)))
   -- the top cycles are the top term
   have htop : Kz.cycles ((n + 1 : ℕ) : ℤ) ≅ Kz.X ((n + 1 : ℕ) : ℤ) :=
@@ -166,7 +167,7 @@ theorem isZero_homology_obj_twist_of_window (m : ℤ)
       infer_instance
     have : HasFiniteBiproducts B := HasFiniteBiproducts.of_hasFiniteProducts
     change IsZero (G.obj _)
-    exact Functor.isZero_obj_biproduct
+    exact CategoryTheory.Functor.isZero_obj_biproduct
       (Scheme.Modules.pullback (toProj n S) ⋙ G)
       (koszulFamily (ULift.{u} ℤ) n a j) fun _ => hV i hi
   · intro T hT hV₁ hV₂ i hi
@@ -179,3 +180,4 @@ end Exact
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherence
 
 end
+end Stacks

@@ -65,9 +65,10 @@ in the site is a subsingleton.
 * [Stacks Project, Tag 0A1A](https://stacks.math.columbia.edu/tag/0A1A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -124,10 +125,11 @@ theorem isPullback_relocalizeUnit (F : (Over V)ᵒᵖ ⥤ Type u) :
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descending algebraicity along the lower-shriek extension -/
 
@@ -136,9 +138,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 morphism of the image of `F` under the presheaf equivalence of Stacks 04SG reads off the
 factorization that a section of the lower-shriek extension carries. -/
 private theorem smallerBasePresheafEquivalence_hom_app_forgetIso_inv_app
-    (T : Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+    (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
     (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) (W : (BigFppfOver B S hS)ᵒᵖ)
-    (s : ((OverShriek.relocalizePresheafFunctor g).obj F).obj W) :
+    (s : ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F).obj W) :
     (((smallerBasePresheafEquivalence B T S hT hS g).functor.obj F).hom.app W)
         (((smallerBasePresheafForgetIso B T S hT hS g).inv.app F).app W s) =
       Over.homMk s.val.1 s.property :=
@@ -152,18 +154,18 @@ the restriction of that extension with the representable presheaf of the identit
 the restriction of the representable presheaf of `g`; all three are algebraic spaces over `T` by
 Stacks 03I5 part (1). -/
 private theorem isAlgebraicSpace_of_isAlgebraicSpace_relocalize
-    (T : Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+    (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
     (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
-    (hΛ : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+    (hΛ : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     IsAlgebraicSpace B T hT F := by
   have hH : IsAlgebraicSpace B T hT
-      ((OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (yoneda.obj (Over.mk g))) :=
     isAlgebraicSpace_relocalizeRestrict B T S hT hS g (yoneda.obj (Over.mk g))
       (isAlgebraicSpace_yoneda B S hS (Over.mk g))
   exact isAlgebraicSpace_of_isPullback
     (isAlgebraicSpace_relocalizeRestrict B T S hT hS g _ hΛ)
     (isAlgebraicSpace_yoneda B T hT (Over.mk (𝟙 (B.obj hT))))
-    hH.isSheaf hH.diagonal_representable (OverShriek.isPullback_relocalizeUnit g F)
+    hH.isSheaf hH.diagonal_representable (CategoryTheory.OverShriek.isPullback_relocalizeUnit g F)
 
 /-- **Stacks 04SG, essential surjectivity with algebraicity.** An algebraic space over `S` with a
 morphism to the representable presheaf of `g : T ⟶ S` is the lower-shriek extension of an
@@ -173,20 +175,20 @@ The presheaf is produced by the presheaf equivalence
 `AlgebraicGeometry.smallerBasePresheafEquivalence`, and its algebraicity by
 `AlgebraicGeometry.Space.isAlgebraicSpace_of_isAlgebraicSpace_relocalize`. -/
 private theorem exists_viewOver_iso
-    (T : Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
+    (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS)
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     (π : Q ⟶ yoneda.obj (Over.mk g)) :
     ∃ (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B T hT F),
-      Nonempty {e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ Q //
-        e.hom ≫ π = OverShriek.viewStructureMap g F} := by
+      Nonempty {e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ Q //
+        e.hom ≫ π = CategoryTheory.OverShriek.viewStructureMap g F} := by
   let E := smallerBasePresheafEquivalence B T S hT hS g
   let Qπ : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := Over.mk π
   let F := E.inverse.obj Qπ
   let c := E.counitIso.app Qπ
-  let e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ Q :=
+  let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ Q :=
     ((smallerBasePresheafForgetIso B T S hT hS g).app F).symm ≪≫
       (Over.forget (yoneda.obj (Over.mk g))).mapIso c
-  have he : e.hom ≫ π = OverShriek.viewStructureMap g F := by
+  have he : e.hom ≫ π = CategoryTheory.OverShriek.viewStructureMap g F := by
     ext W s
     exact (congrArg (fun a => a.app W
         (((smallerBasePresheafForgetIso B T S hT hS g).inv.app F).app W s)) c.hom.w).trans
@@ -210,37 +212,37 @@ algebraic space over `Spec k` is geometrically connected in the sense of Stacks 
 private theorem connectedPullback_fieldExtension
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (g : B.obj hk ⟶ B.obj hS) (a : yoneda.obj (Over.mk g) ⟶ Y)
     (hfinite : ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K]
-      [Algebra.IsSeparable k K] (hK : B.Contains (Spec (.of K))),
+      [Algebra.IsSeparable k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))),
       ConnectedPullback B S hS f
         (yoneda.map (Over.homMk (fieldExtensionMap B k K hk hK) rfl :
           Over.mk (fieldExtensionMap B k K hk hK ≫ g) ⟶ Over.mk g) ≫ a))
-    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K))) :
+    (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) :
     ConnectedPullback B S hS f
       (yoneda.map (Over.homMk (fieldExtensionMap B k K hk hK) rfl :
         Over.mk (fieldExtensionMap B k K hk hK ≫ g) ⟶ Over.mk g) ≫ a) := by
   have hQ := isAlgebraicSpace_pullback B S hS f a hX
     (isAlgebraicSpace_yoneda B S hS (Over.mk g)) hY
   obtain ⟨F, hF, ⟨e, he⟩⟩ :=
-    exists_viewOver_iso B S hS (Spec (.of k)) hk g hQ (pullback.snd f a)
-  have hcompare : ∀ (L : Type u) [Field L] [Algebra k L] (hL : B.Contains (Spec (.of L))),
-      ConnectedPoints B (Spec (.of L)) hL
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k L hk hL)).obj F) ↔
+    exists_viewOver_iso B S hS (AlgebraicGeometry.Spec (.of k)) hk g hQ (pullback.snd f a)
+  have hcompare : ∀ (L : Type u) [Field L] [Algebra k L] (hL : B.Contains (AlgebraicGeometry.Spec (.of L))),
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of L)) hL
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k L hk hL)).obj F) ↔
         ConnectedPullback B S hS f
           (yoneda.map (Over.homMk (fieldExtensionMap B k L hk hL) rfl :
             Over.mk (fieldExtensionMap B k L hk hL ≫ g) ⟶ Over.mk g) ≫ a) := by
     intro L _ _ hL
-    have hFL := isAlgebraicSpace_relocalizeRestrict B (Spec (.of L)) (Spec (.of k)) hL hk
+    have hFL := isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of L)) (AlgebraicGeometry.Spec (.of k)) hL hk
       (fieldExtensionMap B k L hk hL) F hF
     have iso :=
-      OverShriek.viewBaseChangeIso g (fieldExtensionMap B k L hk hL) F (pullback f a)
+      CategoryTheory.OverShriek.viewBaseChangeIso g (fieldExtensionMap B k L hk hL) F (pullback f a)
           (pullback.snd f a) e he ≪≫
         pullbackLeftPullbackSndIso f a
           (yoneda.map (Over.homMk (fieldExtensionMap B k L hk hL) rfl :
             Over.mk (fieldExtensionMap B k L hk hL ≫ g) ⟶ Over.mk g))
-    exact (relocalizedPointsHomeomorph B (Spec (.of L)) S hL hS
+    exact (relocalizedPointsHomeomorph B (AlgebraicGeometry.Spec (.of L)) S hL hS
           (fieldExtensionMap B k L hk hL ≫ g) _ hFL).connectedSpace_iff.trans
       (pointsHomeomorphOfIso B S hS iso).connectedSpace_iff
   have hgeom : IsGeometricallyConnected B k hk F :=
@@ -322,7 +324,7 @@ theorem connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood
         (yonedaEquiv.symm (representedResidueFieldPointInNeighborhood B S hS U W e).value ≫
           U.toBase)) (yoneda.map c))) :=
       connectedSpace_of_presheafIso B S hS
-        (pullback_point_compIso f
+        (CategoryTheory.Limits.pullback_point_compIso f
           (yonedaEquiv.symm (representedResidueFieldPointInNeighborhood B S hS U W e).value ≫
             U.toBase) (yoneda.map c) (yonedaEquiv.symm y.val.value) hfac) hconn
     exact hsurj'.connectedSpace (continuous_pointsMap B S hS _)
@@ -356,7 +358,7 @@ theorem connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood
     let sp := (BigFppfOver.toScheme B S hS).map q
     let ep := Vsch.SpecToEquivOfField y.val.carrier sp
     let _ : Algebra (Vsch.residueField v) y.val.carrier := ep.2.hom.toAlgebra
-    have hfacsp : Spec.map ep.2 ≫ Vsch.fromSpecResidueField ep.1 = sp :=
+    have hfacsp : AlgebraicGeometry.Spec.map ep.2 ≫ Vsch.fromSpecResidueField ep.1 = sp :=
       (Vsch.SpecToEquivOfField y.val.carrier).symm_apply_apply sp
     have hc := connectedPullback_fieldExtension B S hS hX hY f
       (Vsch.residueField v) r.contained r.siteObject.hom (yoneda.map r.value ≫ a)
@@ -394,3 +396,4 @@ theorem connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

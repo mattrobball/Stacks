@@ -90,15 +90,17 @@ global sections of a pullback of `M`.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The slice at a chart as a category of schemes -/
@@ -125,7 +127,7 @@ theorem sliceToOver_comp_forget :
 /-- A morphism of étale charts of `F` over `X` is an étale morphism of schemes onto the scheme
 underlying `X`. -/
 theorem etale_sliceToOver_obj_hom (Z : Over X) :
-    Etale ((sliceToOver B S hS F X).obj Z).hom :=
+    AlgebraicGeometry.Etale ((sliceToOver B S hS F X).obj Z).hom :=
   etale_of_comp_etale_chart B S hS Z.left.property X.property (CostructuredArrow.w Z.hom.hom)
 
 /-- The slice projection to the schemes over the chart's scheme is full. -/
@@ -151,15 +153,15 @@ noncomputable instance instFullSliceToOver : (sliceToOver B S hS F X).Full := by
 
 /-- Every scheme étale over the chart's scheme which `B` contains is equal to the image of an
 object of the slice. -/
-theorem exists_sliceToOver_obj_eq (Y : Over (chartScheme X)) (hY : Etale Y.hom)
+theorem exists_sliceToOver_obj_eq (Y : Over (chartScheme X)) (hY : AlgebraicGeometry.Etale Y.hom)
     (hYc : B.Contains Y.left) : ∃ Z : Over X, (sliceToOver B S hS F X).obj Z = Y := by
   obtain ⟨W, f, rfl⟩ := Y.mk_surjective
   let b : B.obj hYc ⟶ X.obj.left.left := B.inclusion.preimage f
   have hbf : B.inclusion.map b = f :=
     B.inclusion.map_preimage (X := B.obj hYc) (Y := X.obj.left.left) f
   let l : Over.mk (b ≫ X.obj.left.hom) ⟶ X.obj.left := Over.homMk b (by simp)
-  have hl : Etale ((BigFppfOver.toScheme B S hS).map l) := by
-    change Etale (B.inclusion.map b)
+  have hl : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map l) := by
+    change AlgebraicGeometry.Etale (B.inclusion.map b)
     rwa [hbf]
   exact ⟨Over.mk (Y := ⟨CostructuredArrow.mk (yoneda.map l ≫ X.obj.hom),
       etale_comp_of_scheme B S hS l X.obj.hom hl X.property⟩)
@@ -171,7 +173,7 @@ theorem exists_sliceToOver_obj_eq (Y : Over (chartScheme X)) (hY : Etale Y.hom)
 and contained in `B`. The first conjunct is `AlgebraicGeometry.IsEtaleOver` of the chart's
 scheme, definitionally. -/
 abbrev IsEtaleOverChart : ObjectProperty (Over (chartScheme X)) :=
-  fun Y ↦ Etale Y.hom ∧ B.Contains Y.left
+  fun Y ↦ AlgebraicGeometry.Etale Y.hom ∧ B.Contains Y.left
 
 /-- The small étale site of the scheme underlying the chart `X`, inside `B`: the schemes over
 that scheme which are étale over it and are contained in `B`. -/
@@ -279,3 +281,4 @@ theorem sliceAssociatedModule_presheaf (M : (chartScheme X).Modules)
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

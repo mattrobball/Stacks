@@ -88,7 +88,7 @@ theorem asIdeal_eq_bot_of_specializes_of_ne {x y : ↥(Spec (.of R))} (hxy : x �
 /-- **The dimension function on the spectrum of a discrete valuation ring**, in the sense of
 Stacks 02I8: it takes the value `1` at the zero ideal, that is at the generic point, and `0` at
 the maximal ideal, that is at the closed point. -/
-def dvrDimensionFunction : DimensionFunction (Spec (.of R)) where
+def dvrDimensionFunction : TopologicalSpace.DimensionFunction (Spec (.of R)) where
   toFun x := if (x : PrimeSpectrum R).asIdeal = ⊥ then 1 else 0
   strictAnti_specializes := by
     intro x y hxy hne
@@ -109,7 +109,7 @@ to see through to `AlgebraicGeometry.Spec`. -/
 abbrev dvrChowSituation : ChowSituation.{u} where
   S := Spec (.of R)
   isUniversallyCatenary :=
-    Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_dimOneDomain R
+    AlgebraicGeometry.Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_dimOneDomain R
       (IsDiscreteValuationRing.ringKrullDim_eq_one R) (CategoryTheory.CategoryStruct.id _)
   dimensionFunction := dvrDimensionFunction R
 

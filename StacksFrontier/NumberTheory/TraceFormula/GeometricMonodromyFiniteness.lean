@@ -146,7 +146,7 @@ def specBaseChange (k K : Type u) [Field k] [Field K] [Algebra k K] :
   Spec.map (CommRingCat.ofHom (algebraMap k K))
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [GeometricallyIrreducible f]
+  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [GeometricallyIrreducible f]
 
 /-- The geometric curve `X_K = X ×_{Spec k} Spec K`, the base change of `X` to the algebraically
 closed field `K`. -/
@@ -161,18 +161,18 @@ variable {n ℓ : ℕ}
 /-- The restriction of a continuous representation of the fundamental group of `X` to the
 fundamental group of the geometric curve, along the canonical map of Tag 0BND induced by the
 projection. -/
-def geometricRestriction (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+def geometricRestriction (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) :
-    EtaleFundamentalGroup (geometricBaseChange k K f) x →ₜ*
+    AlgebraicGeometry.EtaleFundamentalGroup (geometricBaseChange k K f) x →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)) :=
-  ρ.comp (etaleFundamentalGroupMap (geometricProjection k K f) x)
+  ρ.comp (AlgebraicGeometry.etaleFundamentalGroupMap (geometricProjection k K f) x)
 
 /-- The geometric monodromy group of a continuous representation: the image `ρ(π₁(X_K))` of the
 fundamental group of the geometric curve. The Conjecture of the section on automorphic forms and
 sheaves asserts that this group is finite. -/
-def geometricMonodromy (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+def geometricMonodromy (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) :
     Subgroup (Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) :=
   (geometricRestriction k K f x ρ).toMonoidHom.range
@@ -181,11 +181,11 @@ def geometricMonodromy (x : GeometricPoint (geometricBaseChange k K f))
 geometric curve. This is the conclusion both de Jong and Gaitsgory are cited for, in the form
 their arguments produce it: a finite étale covering of the geometric curve over which the lisse
 sheaf attached to `ρ` is constant, read on fundamental groups. -/
-def IsTrivialOnOpenSubgroup (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+def IsTrivialOnOpenSubgroup (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ))) : Prop :=
-  ∃ U : Subgroup (EtaleFundamentalGroup (geometricBaseChange k K f) x),
-    IsOpen (U : Set (EtaleFundamentalGroup (geometricBaseChange k K f) x)) ∧
+  ∃ U : Subgroup (AlgebraicGeometry.EtaleFundamentalGroup (geometricBaseChange k K f) x),
+    IsOpen (U : Set (AlgebraicGeometry.EtaleFundamentalGroup (geometricBaseChange k K f) x)) ∧
       U ≤ (geometricRestriction k K f x ρ).toMonoidHom.ker
 
 /-- **The Conjecture's conclusion from the sources' conclusion.** A representation which is
@@ -193,9 +193,9 @@ trivial on an open subgroup of the fundamental group of the geometric curve has 
 monodromy: the fundamental group is compact, so the open subgroup has finite index, and the
 representation is constant on each of its cosets. -/
 theorem finite_geometricMonodromy_of_isTrivialOnOpenSubgroup
-    (x : GeometricPoint (geometricBaseChange k K f))
-    [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)]
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    [∀ Y, Finite ((AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y)]
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
     (h : IsTrivialOnOpenSubgroup k K f x ρ) :
     Finite (geometricMonodromy k K f x ρ) := by
@@ -279,12 +279,12 @@ compactness step `finite_geometricMonodromy_of_isTrivialOnOpenSubgroup` in the r
 not Tag 03VZ, which is not formalized. -/
 theorem finite_geometricMonodromy_of_rank_le_two [Finite k] [IsAlgClosed K] [Smooth f]
     (p : ℕ) [CharP k p] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f))
-    [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)]
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    [∀ Y, Finite ((AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y)]
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
-    (hproj : IsProjective f) (hℓp : ℓ ≠ p) (hn : n ≤ 2)
-    (hdeJong : IsProjective f → ℓ ≠ p → n ≤ 2 → IsTrivialOnOpenSubgroup k K f x ρ) :
+    (hproj : AlgebraicGeometry.IsProjective f) (hℓp : ℓ ≠ p) (hn : n ≤ 2)
+    (hdeJong : AlgebraicGeometry.IsProjective f → ℓ ≠ p → n ≤ 2 → IsTrivialOnOpenSubgroup k K f x ρ) :
     Finite (geometricMonodromy k K f x ρ) :=
   finite_geometricMonodromy_of_isTrivialOnOpenSubgroup k K f x ρ (hdeJong hproj hℓp hn)
 
@@ -303,15 +303,15 @@ compactness is equivalent to the finiteness of the geometric monodromy group; an
 the arithmetic input of Gaitsgory's construction by an actual argument. -/
 theorem finite_geometricMonodromy_of_two_mul_lt [Finite k] [IsAlgClosed K] [Smooth f]
     (p : ℕ) [CharP k p] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f))
-    [∀ Y, Finite ((finiteEtaleFiberFunctor x).obj Y)]
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    [∀ Y, Finite ((AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y)]
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
-    (hproj : IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
+    (hproj : AlgebraicGeometry.IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
     (formalism : FSheafFormalism k ℓ)
     (satake : ExtendedGeometricSatake k ℓ formalism)
     (hGaitsgory : ∀ F : FSheafFormalism k ℓ, ExtendedGeometricSatake k ℓ F →
-      IsProjective f → ℓ ≠ p → 2 * n < ℓ → IsTrivialOnOpenSubgroup k K f x ρ) :
+      AlgebraicGeometry.IsProjective f → ℓ ≠ p → 2 * n < ℓ → IsTrivialOnOpenSubgroup k K f x ρ) :
     Finite (geometricMonodromy k K f x ρ) :=
   finite_geometricMonodromy_of_isTrivialOnOpenSubgroup k K f x ρ
     (hGaitsgory formalism satake hproj hℓp hn)

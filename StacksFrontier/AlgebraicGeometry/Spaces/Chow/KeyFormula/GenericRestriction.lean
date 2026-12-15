@@ -59,24 +59,26 @@ from `s_ξ` to `v · s_ξ` for a unit `v` of `𝒪^h_{X, ξ}`, is the case `c = 
 * [Stacks Project, Tag 0EN0](https://stacks.math.columbia.edu/tag/0EN0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
@@ -414,19 +416,19 @@ theorem PrimeDivisor.chartDiagramPullback_genericFieldToStalk
       (Z.genericStalkSpace B S hS hX hdec).property (Z.genericStalkChart B S hS hX hdec)) :
     chartDiagramPullback B S hS (Z.genericFieldToStalk B S hS hX hdec)
         (Z.genericFieldToStalkChartDiagram B S hS hX hdec) w =
-      (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
         (IsLocalRing.residue _
-          ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w)) := by
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w)) := by
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (Z.genericFieldToStalkSpec B S hS hX hdec)).op).hom w = _
   rw [Z.toScheme_map_genericFieldToStalkSpec B S hS hX hdec]
-  have h : (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom
-      ((Spec.map (CommRingCat.ofHom
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).hom
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec)))).appTop w) =
-        IsLocalRing.residue _ ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom w) :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom
+        IsLocalRing.residue _ ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom w) :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom
       (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec)))) w
-  refine Eq.trans ?_ (congrArg (Scheme.ΓSpecIso
+  refine Eq.trans ?_ (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso
     (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv h)
   exact (CommRingCat.inv_hom_apply _ _).symm
 
@@ -443,9 +445,9 @@ theorem PrimeDivisor.modulePullbackChartValue_smul_genericStalkGenerator
           (𝟙 (Z.genericStalkChart B S hS hX hdec))) =
       (show chartRing B S hS (Z.genericFieldSpace B S hS hX hdec).obj
           (Z.genericFieldSpace B S hS hX hdec).property (Z.genericFieldChart B S hS hX hdec) from
-        (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
           (IsLocalRing.residue _
-            ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w))) •
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w))) •
         Z.genericFibreGenerator B S hS hX hdec L hL := by
   refine (modulePullbackChartValue_smul B S hS (Z.genericFieldToStalk B S hS hX hdec)
     ((modulePullback B S hS (Z.genericStalkMorphism B S hS hX hdec)).obj L) _
@@ -467,7 +469,7 @@ theorem PrimeDivisor.eq_genericRestrictionOf_residue_iff
     (σ : MeromorphicSection.{u, u} B S hS Z.subspace.toFunctor Z.closed.1
       (Z.restrictModule B S hS hX L)) :
     σ = Z.genericRestrictionOf B S hS hX hdec hN L hL (IsLocalRing.residue _
-        ((Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w)) ↔
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom w)) ↔
       (pullbackMeromorphicSection B S hS (Z.genericFieldMorphism B S hS hX hdec)
           (Z.restrictModule B S hS hX L)
           (Z.pullbacksMeromorphicSections_genericFieldMorphism B S hS hX hdec) σ).eval
@@ -508,3 +510,4 @@ theorem PrimeDivisor.henselianUnitRestriction_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

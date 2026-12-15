@@ -181,13 +181,13 @@ theorem exact_iff_forall_sheafFiber_exact
 points on whose stalks the exactness of short complexes of abelian sheaves can be tested. -/
 @[stacks 05PP "diagram chasing: stalks"]
 theorem exists_conservativeFamily_exact_iff (J : GrothendieckTopology C)
-    (h : GrothendieckTopology.HasConservativeFamily.{max u v} J) :
+    (h : CategoryTheory.GrothendieckTopology.HasConservativeFamily.{max u v} J) :
     ∃ P : ObjectProperty (GrothendieckTopology.Point.{max u v} J),
       P.IsConservativeFamilyOfPoints ∧
       ∀ S : ShortComplex (Sheaf J AddCommGrpCat.{max u v}),
         (S.Exact ↔ ∀ Φ : P.FullSubcategory,
           (S.map (Φ.obj.sheafFiber (A := AddCommGrpCat.{max u v}))).Exact) := by
-  obtain ⟨P, hP⟩ := (GrothendieckTopology.hasConservativeFamily_iff_exists J).1 h
+  obtain ⟨P, hP⟩ := (CategoryTheory.GrothendieckTopology.hasConservativeFamily_iff_exists J).1 h
   exact ⟨P, hP, fun S ↦ exact_iff_forall_sheafFiber_exact hP S⟩
 
 end Stacks.Injectives

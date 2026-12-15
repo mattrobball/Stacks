@@ -118,7 +118,7 @@ a locally Noetherian normal scheme the local ring at a point of codimension at l
 depth at least two by Serre's condition `(S₂)`, and codimension only grows along a
 specialization: if `x ⤳ y` then `y ≤ x` in the specialization order, so
 `Order.coheight x ≤ Order.coheight y`. -/
-theorem two_le_depth_stalk_of_specializes [IsLocallyNoetherian X] [IsNormal X] {x y : X}
+theorem two_le_depth_stalk_of_specializes [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] {x y : X}
     (hxy : x ⤳ y) (hx : (2 : ℕ∞) ≤ Order.coheight x) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (X.presheaf.stalk y) :=
@@ -136,8 +136,8 @@ point `y ∉ closure {x}` the hypothesis `hout` gives an isomorphism on stalks. 
 Tag 0AVM for the source `𝒪_X` after the identification `Stacks.Ample.unitStalkEquiv` of its
 stalk with the local ring; and `y` is not an associated point of the target because the stalk of
 the target there has positive depth. -/
-theorem isIso_of_stalk_isIso_outside_closure [IsLocallyNoetherian X] [IsNormal X] {x : X}
-    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+theorem isIso_of_stalk_isIso_outside_closure [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] {x : X}
+    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (φ : Stacks.Ample.unitModule X ⟶ G)
     (hout : ∀ y : X, ¬ x ⤳ y →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
@@ -146,7 +146,7 @@ theorem isIso_of_stalk_isIso_outside_closure [IsLocallyNoetherian X] [IsNormal X
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf y)) :
     IsIso φ := by
-  have : (Stacks.Ample.unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
     AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   refine AlgebraicGeometry.isIso_of_stalk_isIso_or_depth_two_and_not_associated φ fun y => ?_
   by_cases hy : x ⤳ y
@@ -168,8 +168,8 @@ In the proof of [Stacks, Tag 0EA3] the target is `ω_{X/Y} = H⁰(f^!𝒪_Y)`, a
 `hdual` is the statement, from [Stacks, Tag 0AA3] and the Cohen–Macaulay shrinking of
 [Stacks, Tag 0AWT], that `f^!𝒪_Y` is a dualizing complex concentrated in degree zero. -/
 theorem isGorensteinLocalRing_stalk_of_stalk_isIso_outside_closure [IsLocallyNoetherian X]
-    [IsNormal X] {x : X} (hx : (2 : ℕ∞) ≤ Order.coheight x)
-    {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+    [AlgebraicGeometry.IsNormal X] {x : X} (hx : (2 : ℕ∞) ≤ Order.coheight x)
+    {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (φ : Stacks.Ample.unitModule X ⟶ G)
     (hout : ∀ y : X, ¬ x ⤳ y →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
@@ -311,8 +311,8 @@ the `(S₂)` property of [Stacks, Tag 0E9V] — the scheme `X` is Gorenstein.
 
 In particular `𝒪_{X, x}` is Gorenstein, which is the conclusion the source draws at this point
 of the argument. -/
-theorem isGorenstein_of_stalk_isIso_outside_closure [IsNormal X] {x : X}
-    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+theorem isGorenstein_of_stalk_isIso_outside_closure [AlgebraicGeometry.IsNormal X] {x : X}
+    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (φ : Stacks.Ample.unitModule X ⟶ G)
     (hout : ∀ y : X, ¬ x ⤳ y →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
@@ -335,8 +335,8 @@ Here any open `V` containing every point outside `closure {x}` will do; the rest
 to `V` being an isomorphism gives an isomorphism on the stalk at each point of `V`, by the
 comparison `AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso` of the stalk of a restriction
 with the stalk of the module itself. -/
-theorem isGorenstein_of_isIso_restrict_of_notSpecializes_mem [IsNormal X] {x : X}
-    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [G.IsCoherent]
+theorem isGorenstein_of_isIso_restrict_of_notSpecializes_mem [AlgebraicGeometry.IsNormal X] {x : X}
+    (hx : (2 : ℕ∞) ≤ Order.coheight x) {G : X.Modules} [G.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent G)]
     (φ : Stacks.Ample.unitModule X ⟶ G) (V : X.Opens)
     [IsIso ((Scheme.Modules.restrictFunctor V.ι).map φ)]
     (hV : ∀ y : X, ¬ x ⤳ y → y ∈ V)

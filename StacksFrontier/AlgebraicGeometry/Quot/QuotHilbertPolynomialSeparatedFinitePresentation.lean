@@ -29,13 +29,15 @@ Hilbert polynomial `P` with respect to `L` is separated and of finite presentati
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -70,3 +72,4 @@ theorem exists_model_isSeparated_isFinitePresentation_hilbertPolynomialQuot
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

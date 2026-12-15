@@ -59,7 +59,7 @@ namespace FirstChernClassData
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+    AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
 
 omit [CharZero F] in
 /-- `exp(x)` has degree-one part `x`. -/
@@ -144,7 +144,7 @@ theorem codimensionCycleClass_codimensionIntersectionProduct (hA1 : 𝔇.Coprodu
         (h.codimensionCycleClass X i a) (h.codimensionCycleClass X j b) := by
   have hprod : codimensionToRationalChow k X.obj.hom ((i + j : ℕ) : ℤ)
       (codimensionIntersectionProduct k X.obj.hom i j a b) =
-      rationalIntersectionProduct (isRegular_of_smooth_over_field X.obj.hom)
+      rationalIntersectionProduct (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)
         (codimensionToRationalChow k X.obj.hom i a)
         (codimensionToRationalChow k X.obj.hom j b) := by
@@ -195,11 +195,11 @@ theorem cycleClassMap_sum (X : (SmoothProjectiveScheme k).FullSubcategory) {ι :
 `q`. -/
 theorem cycleClassMap_rationalChernCharacterComponentCap (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X : (SmoothProjectiveScheme k).FullSubcategory)
-    (x : ℚ ⊗[ℤ] VectorBundleKZero ((toScheme k).obj X)) (p : ℕ) :
+    (x : ℚ ⊗[ℤ] AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (p : ℕ) :
     h.cycleClassMap X (smoothChowEquiv X.obj.hom
         (rationalChernCharacterComponentCap (fieldChowSituation k) X.obj.hom p x
           (rationalFundamentalClass (fieldChowSituation k) X.obj.hom))) p =
-      h.cycleClassMap X (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+      h.cycleClassMap X (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) x) p := by
   classical
   obtain ⟨lo, hi, hb⟩ := exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom
@@ -211,7 +211,7 @@ theorem cycleClassMap_rationalChernCharacterComponentCap (hA1 : 𝔇.CoproductAx
       codimensionChowSubmodule (fieldChowSituation k) X.obj.hom q := fun q => by
     rw [LinearEquiv.symm_apply_apply, rationalChernCharacterComponentCap_apply]
     have H := rationalChowCap_mem_codimensionChowSubmodule_add (fieldChowSituation k)
-      X.obj.hom _ (isCohenMacaulay_of_isRegular (isRegular_of_smooth_over_field X.obj.hom)) q
+      X.obj.hom _ (AlgebraicGeometry.isCohenMacaulay_of_isRegular (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)) q
       (rationalChernCharacterVectorBundle (fieldChowSituation k) X.obj.hom x q)
       (directSumRight_one_tmul_totalFundamentalClass_mem_codimensionChowSubmodule_zero
         (fieldChowSituation k) X.obj.hom)
@@ -234,7 +234,7 @@ theorem cycleClassMap_nsmul (X : (SmoothProjectiveScheme k).FullSubcategory) (m 
 theorem codimensionCycleClass_eq_nsmul (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom)
     (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℕ)
         (a : codimensionChowGroup k X.obj.hom n)
-    (α : VectorBundleKZero ((toScheme k).obj X)) (m : ℕ)
+    (α : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)) (m : ℕ)
     (ha : codimensionToRationalChow k X.obj.hom n a =
       m • rationalChernCharacterComponentCap (fieldChowSituation k) X.obj.hom n (1 ⊗ₜ[ℤ] α)
         (rationalFundamentalClass (fieldChowSituation k) X.obj.hom)) :
@@ -268,7 +268,7 @@ theorem codimensionCycleClass_divisor (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.Pr
       𝔇.c₁ X (picardClassOf _ (Stacks.Divisors.divisorSheaf D)
         (Stacks.Divisors.isInvertible_divisorSheaf D)) := by
   have hD := codimensionToRationalChow_closedSubschemeClass_eq_chernCharacterCap X.obj.hom D
-  rw [h.codimensionCycleClass_eq_nsmul hA1 hA3 X 1 _ (VectorBundleKZero.classOf _
+  rw [h.codimensionCycleClass_eq_nsmul hA1 hA3 X 1 _ (AlgebraicGeometry.VectorBundleKZero.classOf _
     (Stacks.Divisors.divisorSheaf D)) 1 (by rwa [one_smul]), one_smul]
   exact (congrFun (h.2.2.2.2.2 X _ (Stacks.Divisors.isInvertible_divisorSheaf D)) 1).trans
     (expTw_one X _)
@@ -318,7 +318,7 @@ theorem existsUnique_codimensionCycleClass (hA1 : 𝔇.CoproductAxiom) (hA2 : �
         (b : codimensionChowGroup k Y.obj.hom i),
         γ X i (codimensionGysin X.obj.hom Y.obj.hom (w f) i b) = 𝔇.pullTw f i (γ Y i b)) ∧
       ∀ ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-          VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n,
+          AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n,
         𝔇.IsCohomologicalChernCharacter ch →
         ∃ γℚ : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
             smoothRationalChowRing (k := k) X.obj.hom → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n,
@@ -333,8 +333,8 @@ theorem existsUnique_codimensionCycleClass (hA1 : 𝔇.CoproductAxiom) (hA2 : �
               γℚ X (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom i a)) n =
                 0) ∧
           ∀ (X : (SmoothProjectiveScheme k).FullSubcategory)
-              (a : VectorBundleKZero ((toScheme k).obj X)),
-            γℚ X (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+              (a : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X)),
+            γℚ X (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
               (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom) (1 ⊗ₜ[ℤ] a)) =
               ch X a := by
   obtain ⟨ch₀, h₀, huniq⟩ := 𝔇.existsUnique_isCohomologicalChernCharacter hA1 hA2 hA3 hA4
@@ -351,9 +351,9 @@ theorem existsUnique_codimensionCycleClass (hA1 : 𝔇.CoproductAxiom) (hA2 : �
     -- the rational extension is the cycle class map of Tag 0FIF
     have hγℚ : ∀ X, γℚ X = h₀.cycleClassMap X := fun X => funext fun α => by
       obtain ⟨x, rfl⟩ := (rationalChernCharacterAlgEquiv
-        (isRegular_of_smooth_over_field X.obj.hom)
+        (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)).surjective α
-      let e := (rationalChernCharacterAlgEquiv (isRegular_of_smooth_over_field X.obj.hom)
+      let e := (rationalChernCharacterAlgEquiv (AlgebraicGeometry.isRegular_of_smooth_over_field X.obj.hom)
         (exists_bounds_relativeDimension_fieldChowSituation k X.obj.hom)).toAddEquiv.toAddMonoidHom
       exact eq_of_eq_one_tmul (fun d x hd h => nsmul_eq_zero_twist d x hd h)
         (φ := (AddMonoidHom.mk' (γℚ X) (hadd X)).comp e)

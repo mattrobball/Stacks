@@ -215,7 +215,7 @@ same exponent `d` for every `m`.
 This is the step [Stacks, Tag 0EH6] performs when it reads the maps
 `Φ^n_m : I ^ (n c) F_m ⟶ ⨁_{|e| = n} F_{m - n c}` off the single map `Φ_N`. -/
 public theorem sum_eq_zero_sectionsSystem (A : Type u) [CommRing A] (J : Ideal A)
-    [IsNoetherian X] (fX : X ⟶ Spec (.of A))
+    [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A))
     (F : CoherentAdicSystems (baseIdealSheaf A J fX)) (W : X.affineOpens)
     {r d : ℕ} (ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A)
     (h : KillsRelationsHom (baseSectionHom A fX W.val)
@@ -277,7 +277,7 @@ shifted statement is transported level by level: it holds for the tower `m ↦ �
 This is the uniformity of the exponent: a single `d`, found once on the chart `W`, serves every
 basic open inside it. -/
 public theorem killsRelationsHom_sectionsLimit_basicOpen (A : Type u) [CommRing A] (J : Ideal A)
-    [IsNoetherian X] (fX : X ⟶ Spec (.of A))
+    [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A))
     (F : CoherentAdicSystems (baseIdealSheaf A J fX)) (W : X.affineOpens) (a : Γ(X, W.val))
     {r d : ℕ} (ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A)
     (h : KillsRelationsHom (baseSectionHom A fX W.val)
@@ -286,7 +286,7 @@ public theorem killsRelationsHom_sectionsLimit_basicOpen (A : Type u) [CommRing 
       (sectionsLimit F (X.basicOpen a) : ModuleCat.{u} Γ(X, X.basicOpen a)) J d ψ := by
   have hle : X.basicOpen a ≤ W.val := X.basicOpen_le a
   have hqc : ∀ j : ℕ, (F.obj.obj (op j)).IsQuasicoherent := fun j =>
-    have : (F.obj.obj (op j)).IsCoherent := F.property.1 j
+    have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op j))) := F.property.1 j
     isQuasicoherent_of_isCoherent (F.obj.obj (op j))
   have hloc : ∀ j : ℕ,
       letI := moduleOfLE (F.obj.obj (op j)) hle
@@ -379,7 +379,7 @@ sections to the sections of the limit, and
 `Stacks.Coherent.killsRelationsHom_sections_of_basicOpen_charts` spreads it from those basic
 opens to every open. -/
 public theorem exists_gradedSplitting_of_killsRelationsHom_charts (A : Type u) [CommRing A]
-    (J : Ideal A) [IsNoetherian X] (fX : X ⟶ Spec (.of A))
+    (J : Ideal A) [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A))
     (F : CoherentAdicSystems (baseIdealSheaf A J fX)) {r d : ℕ}
     (ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A) {ι : Type u} (W : ι → X.affineOpens)
     (hcov : (⨆ i, (W i).val) = ⊤)

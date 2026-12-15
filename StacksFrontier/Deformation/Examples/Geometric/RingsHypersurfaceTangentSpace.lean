@@ -100,7 +100,7 @@ are the formal derivatives `∂f/∂x_i`, and the functionals that factor throug
 complex are the ones that do not change the isomorphism class of the deformation. So this is
 the statement that changing the lifts of the variables changes the equation of the deformation
 by a combination of the `∂f/∂x_i`. -/
-theorem exists_comp_cotangentComplex_eq_derivation_smul
+theorem _root_.Stacks.Algebra.Extension.exists_comp_cotangentComplex_eq_derivation_smul
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (P : Algebra.Extension A B) (f : P.Ring) (hker : P.ker = Ideal.span {f})
     (D : Derivation A P.Ring P.Ring) (δ : P.Cotangent →ₗ[B] B) :
@@ -331,7 +331,7 @@ by a finite `P`-module.
 In the source this is the sentence "we may choose lifts `q_i` of the `x_i`": a flat deformation
 `Q` of `P` over the dual numbers is a square-zero extension of `P` by `P`, and the lift
 produced here is what presents `Q` as `k[ε][[x_1, …, x_n]]/(f + εg)`. -/
-theorem exists_powerSeries_lift_hypersurfaceExtension
+theorem _root_.Stacks.Deformation.Examples.exists_powerSeries_lift_hypersurfaceExtension
     {k : Type w} [Field k] (n : ℕ) (f : MvPowerSeries (Fin n) k)
     {N : Type*} [AddCommGroup N]
     [Module (MvPowerSeries (Fin n) k ⧸ Ideal.span {f}) N]
@@ -355,12 +355,12 @@ theorem exists_powerSeries_lift_hypersurfaceExtension
     Stacks.Deformation.isNoetherianRing_compatibleExtension E
   have hm : IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) k) =
       Ideal.span (Set.range (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) k)) :=
-    MvPowerSeries.maximalIdeal_eq_span_range_X k n
+    Stacks.MvPowerSeries.maximalIdeal_eq_span_range_X k n
   have : IsAdicComplete (IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) k))
       (MvPowerSeries (Fin n) k) := by rw [hm]; infer_instance
   have : IsAdicComplete (IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) k))
       (MvPowerSeries (Fin n) k ⧸ Ideal.span {f}) :=
-    isAdicComplete_of_iInf_smul_eq_bot _
+    Stacks.isAdicComplete_of_iInf_smul_eq_bot _
       (IsHausdorff.iInf_pow_smul (inferInstance : IsHausdorff
         (IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) k))
         (MvPowerSeries (Fin n) k ⧸ Ideal.span {f})))

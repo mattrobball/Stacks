@@ -84,9 +84,10 @@ locally small one that arrives with the imports; see the implementation notes of
 * [Stacks Project, Section 0FKU](https://stacks.math.columbia.edu/tag/0FKU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPullback derivedPushforward derivedAdjunction)
 open Stacks.Cohomology.DerivedProjectionFormula (ringedSpaceIsoOfSchemeIso)
@@ -99,10 +100,11 @@ open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen derivedSectionsOve
 universe u
 
 namespace AlgebraicGeometry.AffineDerivedSections
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (S : Scheme.{u}) [IsAffine S]
+variable (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
 
 /-! ### Derived global sections of an affine scheme over its own ring of functions -/
 
@@ -112,12 +114,12 @@ reads global sections of `𝒪_X`-modules as modules over the base ring by restr
 `S ⟶ Spec Γ(S, 𝒪_S)` of [Stacks, Tag 01I1] the second map inverts the first, so the composite is
 the identity of `Γ(S, 𝒪_S)`. -/
 theorem restrictScalarsOver_isoSpec_hom :
-    (((Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv ≫ S.isoSpec.hom.appTop)).hom =
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv ≫ S.isoSpec.hom.appTop)).hom =
       RingHom.id Γ(S, ⊤) := by
-  have h : ((Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv ≫ S.isoSpec.hom.appTop) =
+  have h : ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv ≫ S.isoSpec.hom.appTop) =
       𝟙 (CommRingCat.of Γ(S, ⊤)) := by
-    rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
-    exact (Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv_hom_id
+    rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+    exact (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Γ(S, ⊤))).inv_hom_id
   rw [h]
   rfl
 
@@ -127,11 +129,11 @@ along the identity, by `restrictScalarsOver_isoSpec_hom`. -/
 def baseSectionsIsoSectionsOverOpen :
     AlgebraicGeometry.baseSections S.isoSpec.hom ≅ sectionsOverOpen S.toRingedSpace ⊤ :=
   Functor.isoWhiskerLeft
-      (SheafOfModules.evaluation (structureSheafRing S.toRingedSpace)
+      (_root_.SheafOfModules.evaluation (structureSheafRing S.toRingedSpace)
         (op (⊤ : Opens S.carrier)))
       (ModuleCat.restrictScalarsId'.{u} _ (restrictScalarsOver_isoSpec_hom S)) ≪≫
     Functor.rightUnitor
-      (SheafOfModules.evaluation (structureSheafRing S.toRingedSpace)
+      (_root_.SheafOfModules.evaluation (structureSheafRing S.toRingedSpace)
         (op (⊤ : Opens S.carrier)))
 
 /-- **`Γ(S, 𝒪_S)`-linear derived global sections of an affine scheme are the derived sections over
@@ -165,7 +167,7 @@ identification `baseSectionsSchemeIso` of `Γ(S, 𝒪_S)`-linear derived global 
 sections over `⊤`. -/
 def derivedPushforwardBaseSectionsIso :
     derivedPushforward (ringedSpaceIsoOfSchemeIso S.isoSpec).hom ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec Γ(S, ⊤))) ≅
+        derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(S, ⊤))) ≅
       Stacks.Cohomology.GlobalKunneth.baseSections S.toRingedSpace :=
   (derivedGlobalSectionsOverPushforwardIso S.isoSpec.hom).symm ≪≫ baseSectionsSchemeIso S
 
@@ -262,3 +264,4 @@ theorem isIso_derivedSectionsAdjunction_counit_app
 end AlgebraicGeometry.AffineDerivedSections
 
 end
+end Stacks

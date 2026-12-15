@@ -53,9 +53,10 @@ derived category.
 * [Stacks Project, Tag 00LL](https://stacks.math.columbia.edu/tag/00LL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -161,3 +162,4 @@ theorem not_isSMulRegular_of_mem_associatedPrimes_maximalIdeal (N : ModuleCat.{u
 end Dualizing
 
 end
+end Stacks

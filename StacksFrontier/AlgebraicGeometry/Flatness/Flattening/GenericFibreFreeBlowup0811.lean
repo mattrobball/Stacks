@@ -63,13 +63,15 @@ the interface does not ask for it.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The input of the Raynaud–Gruson induction of [Stacks, Tag 0815], with nothing granted.**
 This is `AlgebraicGeometry.exists_isAdmissibleBlowup_opens_finitelyLocallyFree_surjective` — the
@@ -81,7 +83,7 @@ theorem finitePresentationHasGenericFibreFreeBlowup :
   -- The finite presentation hypothesis, transported to the `restrict` spelling.
   have hFW : (F.restrict (f ⁻¹ᵁ W).ι).IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ W).ι).app F).symm hfp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ W).ι).app F).symm hfp
   -- Flatness over `W` localises to flatness at each point above `W`, in particular at the
   -- generic point of a fibre.
   have hpt : ∀ x : X, f.base x ∈ W → f.base ⁻¹' {f.base x} ⊆ closure {x} →
@@ -123,7 +125,7 @@ over the base containing a chart as a closed subscheme, and so through the direc
 chart's structure sheaf rather than through a structure sheaf. The quasi-compactness of `A` is
 needed and cannot be dropped: see
 `AlgebraicGeometry.not_affineCaseFlatteningCentreNoCompact`. -/
-theorem AffineChartFlatteningCentreUnderSourceHypotheses.of_compactSpace {T Y : Scheme.{u}}
+theorem AffineChartFlatteningCentreUnderSourceHypotheses.of_compactSpace {T Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace T] [QuasiSeparatedSpace T] [CompactSpace Y] (p : Y ⟶ T) (G : Y.Modules)
     [G.IsQuasicoherent]
     (A : T.Opens) (hA : IsCompact (A : Set T)) :
@@ -146,3 +148,4 @@ theorem finitePresentationHasFlatteningBlowup : FinitePresentationHasFlatteningB
 end AlgebraicGeometry
 
 end
+end Stacks

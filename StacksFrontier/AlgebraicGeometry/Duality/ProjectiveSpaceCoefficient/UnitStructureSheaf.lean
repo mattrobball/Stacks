@@ -55,14 +55,14 @@ from its model-free inputs.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.AffineBase
 
@@ -174,7 +174,7 @@ quasi-coherent module are the sheaves associated to its cohomology, which vanish
 theorem isZero_rightDerived_pushforward_unit (q : ℕ) (hq : 0 < q) :
     IsZero (((Scheme.Modules.pushforward (unitStructP R n)).rightDerived q).obj
       (SheafOfModules.unit (P R n).ringCatSheaf)) := by
-  have hc : IsZero (((moduleGlobalSections (P R n)).rightDerivedPlus (q : ℤ)).obj
+  have hc : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections (P R n)) (q : ℤ))).obj
       (SheafOfModules.unit (P R n).ringCatSheaf)) :=
     (isZero_H_unit R n q hq).of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections (P R n)) q).app _).symm
@@ -196,7 +196,7 @@ theorem isIso_c_projToSpecCoeff : IsIso (unitStructP R n).c := by
     AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.isIso_c_structureMorphism_projectiveSpaceOver
       n (Spec (CommRingCat.of R))
   have he : unitStructP R n = projCompare R n ≫
-      (projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) := by
+      (AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) := by
     rw [← Stacks.ProjCoherentCohomologyFinite.projCompare_inv_comp_projToSpecCoeff R n]
     simp
   refine (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_app (unitStructP R n)).2
@@ -204,7 +204,7 @@ theorem isIso_c_projToSpecCoeff : IsIso (unitStructP R n).c := by
   have h := (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_app _).1 hq U
   have hc : IsIso (projCompare R n).c := PresheafedSpace.c_isIso_of_iso (projCompare R n).toPshHom
   have h' := (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_app _).1 hc
-    ((projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) ⁻¹ᵁ U)
+    ((AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) ⁻¹ᵁ U)
   rw [he, Scheme.Hom.comp_app]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h h'
 
@@ -250,17 +250,17 @@ theorem isIso_Qh_map_homotopyUnit :
       exact isIso_of_source_target_iso_zero _ hz.isoZero
         (((modulePushforward (unitStructPR R n)).map_isZero
           ((modulePullback (unitStructPR R n)).map_isZero hz)).isoZero)
-  rw [Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
-  have hK : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+  rw [CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction_unit_app_quotient]
+  have hK : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (modulePullbackPushforwardAdjunction (unitStructPR R n)) (ComplexShape.up ℤ)).unit.app
         (unitComplex R)) := by
-    have : ∀ i : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+    have : ∀ i : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
         (modulePullbackPushforwardAdjunction (unitStructPR R n)) (ComplexShape.up ℤ)).unit.app
           (unitComplex R)).f i) := hcomp
     exact HomologicalComplex.Hom.isIso_of_components _
   have hQ : IsIso ((HomotopyCategory.quotient (SheafOfModules.{u}
       (structureSheafRing (Spec (CommRingCat.of R)).toRingedSpace)) (ComplexShape.up ℤ)).map
-        ((Adjunction.mapHomologicalComplexAdjunction
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePullbackPushforwardAdjunction (unitStructPR R n)) (ComplexShape.up ℤ)).unit.app
           (unitComplex R))) := @Functor.map_isIso _ _ _ _ _ _ _ _ hK
   exact @Functor.map_isIso _ _ _ _ _ _ DerivedCategory.Qh _ hQ

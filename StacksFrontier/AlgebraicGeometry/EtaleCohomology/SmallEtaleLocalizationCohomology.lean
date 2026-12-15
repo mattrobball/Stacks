@@ -82,18 +82,18 @@ universe u
 
 namespace Stacks.EtaleCohomology.SmallEtaleLocalization
 
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open _root_.AlgebraicGeometry AlgebraicGeometry.SmallEtale
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
   (V : AlgebraicGeometry.SmallEtale B X hX)
 
 /-- The slice of the small étale site of `X` at `V`, with its slice topology. -/
-abbrev sliceTopology : GrothendieckTopology (Over V) := (SmallEtale.topology B X hX).over V
+abbrev sliceTopology : GrothendieckTopology (Over V) := (topology B X hX).over V
 
 /-- The small étale topology of the scheme underlying `V`. -/
 abbrev objTopology : GrothendieckTopology
     (AlgebraicGeometry.SmallEtale B V.obj.left.obj V.obj.left.property) :=
-  SmallEtale.topology B V.obj.left.obj V.obj.left.property
+  topology B V.obj.left.obj V.obj.left.property
 
 /-! ### The abelian machinery of the slice site -/
 
@@ -192,7 +192,7 @@ the small étale site of the scheme of `V` whose étale cohomology appears in
 `Stacks.EtaleCohomology.SmallEtaleLocalization.etaleCohomologyOverObjectIso` is the expected
 restriction of `𝓕`. -/
 theorem restrictToObject_over_sections
-    (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})
+    (F : Sheaf (topology B X hX) AddCommGrpCat.{u + 1})
     (W : AlgebraicGeometry.SmallEtale B V.obj.left.obj V.obj.left.property) :
     ((restrictToObject B X hX V).obj (F.over V)).obj.obj (op W) =
       F.obj.obj (op ((postcompose B X hX V).obj W)) :=
@@ -238,7 +238,7 @@ which `Stacks.Cohomology.OverObjectCohomology.h'IsoHOver` identifies with the co
 over the object `V`. The abelian sheaf on the right is the restriction of `𝓕` to the small étale
 site of the scheme of `V`; `restrictToObject_over_sections` reads off its sections. -/
 def etaleCohomologyOverObjectIso
-    (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}) (p : ℕ) :
+    (F : Sheaf (topology B X hX) AddCommGrpCat.{u + 1}) (p : ℕ) :
     (sliceCohomologyFunctor B X hX V p).obj (F.over V) ≅
       (Stacks.EtaleCohomology.etaleCohomologyFunctor B
           ⟨V.obj.left.obj, V.obj.left.property⟩ p).obj

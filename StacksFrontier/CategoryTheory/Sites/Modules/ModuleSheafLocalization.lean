@@ -85,22 +85,22 @@ namespace AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 open Stacks.PresheafOfModules.ChangeOfRings
 
-variable {X : RingedSite.{u, v, w}} (S : MultiplicativeSubpresheaf X)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} (S : Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf X)
 
 /-- The algebra structure over which the sectionwise extension of scalars along
 `S.toLocalizationPresheaf` forms its tensor product is the localization algebra: the two have
 the same `algebraMap`. -/
-theorem algebra_eq_toAlgebra (U : X.Cᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.algebra_eq_toAlgebra (U : X.Cᵒᵖ) :
     (inferInstance : Algebra (X.O.obj.obj U) (S.localizationPresheaf.obj U)) =
       (S.toLocalizationPresheaf.app U).hom.toAlgebra :=
   Algebra.algebra_ext _ _ fun _ ↦ rfl
 
 /-- The ring of sections of `S⁻¹O_X` is the localization of the ring of sections of `O_X`, for
 the algebra structure the sectionwise extension of scalars uses. -/
-instance isLocalization_localizationPresheaf_toAlgebra (U : X.Cᵒᵖ) :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.isLocalization_localizationPresheaf_toAlgebra (U : X.Cᵒᵖ) :
     letI := (S.toLocalizationPresheaf.app U).hom.toAlgebra
     IsLocalization (S.obj U) (S.localizationPresheaf.obj U) := by
-  rw [← algebra_eq_toAlgebra S U]
+  rw [← Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.algebra_eq_toAlgebra S U]
   infer_instance
 
 variable (F : PresheafOfModules.{max w z} (ringPresheaf X.O.obj))
@@ -108,19 +108,19 @@ variable (F : PresheafOfModules.{max w z} (ringPresheaf X.O.obj))
 /-- `S⁻¹F`, the presheaf of sectionwise localizations of a presheaf of `O_X`-modules: the
 sectionwise extension of scalars of Tag 03CU along the canonical map `O_X ⟶ S⁻¹O_X`, whose
 sections over `U` are `S(U)⁻¹O_X(U) ⊗_{O_X(U)} F(U)`. -/
-def localizationModulePresheaf :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.localizationModulePresheaf :
     PresheafOfModules.{max w z} (ringPresheaf S.localizationPresheaf) :=
   (changeOfRings S.toLocalizationPresheaf).obj F
 
 /-- The canonical map `F ⟶ S⁻¹F`, read as a map of presheaves of `O_X`-modules.  It is the unit
 of the change-of-rings adjunction of Tag 03CU, so on sections it is `t ↦ 1 ⊗ t`. -/
-def toLocalizationModulePresheaf :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.toLocalizationModulePresheaf :
     F ⟶ (restrictScalars S.toLocalizationPresheaf).obj (S.localizationModulePresheaf F) :=
   (changeOfRingsAdjunction S.toLocalizationPresheaf).unit.app F
 
 /-- On sections the canonical map `F ⟶ S⁻¹F` is `t ↦ 1 ⊗ t`, which is the canonical map into
 the base change. -/
-theorem toLocalizationModulePresheaf_app_apply (U : X.Cᵒᵖ) (t : F.obj U) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.toLocalizationModulePresheaf_app_apply (U : X.Cᵒᵖ) (t : F.obj U) :
     ((S.toLocalizationModulePresheaf F).app U).hom t =
       letI := (S.toLocalizationPresheaf.app U).hom.toAlgebra
       (1 : S.localizationPresheaf.obj U) ⊗ₜ[X.O.obj.obj U] t :=
@@ -128,7 +128,7 @@ theorem toLocalizationModulePresheaf_app_apply (U : X.Cᵒᵖ) (t : F.obj U) :
 
 /-- **Each module of sections of `S⁻¹F` is the localization of the corresponding module of
 sections of `F`.** -/
-theorem isLocalizedModule_toLocalizationModulePresheaf (U : X.Cᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.isLocalizedModule_toLocalizationModulePresheaf (U : X.Cᵒᵖ) :
     letI := (S.toLocalizationPresheaf.app U).hom.toAlgebra
     IsLocalizedModule (S.obj U) ((S.toLocalizationModulePresheaf F).app U).hom := by
   let := (S.toLocalizationPresheaf.app U).hom.toAlgebra
@@ -146,7 +146,7 @@ variable {M L N : PresheafOfModules.{max w z} (ringPresheaf X.O.obj)}
 
 /-- The sectionwise lift of `φ` over an object, through a map `can` which is sectionwise a
 localization at `S`. -/
-def sectionwiseLocalizationLiftApp (can : M ⟶ L)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.sectionwiseLocalizationLiftApp (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom)) (φ : M ⟶ N)
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t)
@@ -156,7 +156,7 @@ def sectionwiseLocalizationLiftApp (can : M ⟶ L)
     fun s ↦ (Module.End.isUnit_iff _).2 (hN U s))
 
 /-- The sectionwise lift factors the given map over each object. -/
-theorem sectionwiseLocalizationLiftApp_comp_apply (can : M ⟶ L)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.sectionwiseLocalizationLiftApp_comp_apply (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom)) (φ : M ⟶ N)
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t)
@@ -172,7 +172,7 @@ which is sectionwise a localization at `S`, assuming that each prescribed local 
 bijectively on the sections of `N`.  Over each object it is the lift given by the universal
 property of a localized module. -/
 @[ega "0 1.2.4" "more general"]
-def sectionwiseLocalizationLift (can : M ⟶ L)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.sectionwiseLocalizationLift (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom)) (φ : M ⟶ N)
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t) :
@@ -195,7 +195,7 @@ def sectionwiseLocalizationLift (can : M ⟶ L)
             (S.sectionwiseLocalizationLiftApp_comp_apply can hcan φ hN U x).symm))
 
 /-- The sectionwise lift factors the given map. -/
-theorem comp_sectionwiseLocalizationLift (can : M ⟶ L)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.comp_sectionwiseLocalizationLift (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom)) (φ : M ⟶ N)
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t) :
@@ -207,7 +207,7 @@ theorem comp_sectionwiseLocalizationLift (can : M ⟶ L)
 /-- Two maps out of a sectionwise localization agree as soon as they agree after restriction
 along the localization map, provided each prescribed local section acts bijectively on the
 target. -/
-theorem hom_ext_of_isLocalizedModule (can : M ⟶ L)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.hom_ext_of_isLocalizedModule (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom))
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t)
@@ -224,7 +224,7 @@ theorem hom_ext_of_isLocalizedModule (can : M ⟶ L)
 of presheaves of `O_X`-modules `φ : M ⟶ N` on which each prescribed local section of `S` acts
 bijectively factors uniquely through a sectionwise localization `can : M ⟶ L` of `M` at `S`. -/
 @[ega "0 1.2.4" "more general"]
-theorem existsUnique_comp_sectionwiseLocalizationLift (can : M ⟶ L)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.existsUnique_comp_sectionwiseLocalizationLift (can : M ⟶ L)
     (hcan : ∀ U : X.Cᵒᵖ, IsLocalizedModule (S.obj U) ((can.app U).hom)) (φ : M ⟶ N)
     (hN : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       Function.Bijective fun t : N.obj U ↦ (s : X.O.obj.obj U) • t) :
@@ -240,7 +240,7 @@ end AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}}
 
 section Sheafification
 
@@ -252,7 +252,7 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{max w z}]
 /-- The map from a sheaf of `O_X`-modules to the sheafification of a presheaf of `O_X`-modules
 it maps to: the inverse of the sheafification counit, which is an isomorphism at a sheaf,
 followed by the sheafification of the given map. -/
-def toModuleSheafification (can : F.val ⟶ P) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification (can : F.val ⟶ P) :
     F ⟶ (PresheafOfModules.sheafification
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj P :=
   inv ((PresheafOfModules.sheafificationAdjunction
@@ -261,7 +261,7 @@ def toModuleSheafification (can : F.val ⟶ P) :
 
 /-- The adjoint of the sheafification counit at a sheaf of modules, composed with a map of
 sheaves of modules, is the underlying map of presheaves. -/
-theorem homEquiv_sheafification_counit_comp (φ : F ⟶ G) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homEquiv_sheafification_counit_comp (φ : F ⟶ G) :
     (PresheafOfModules.sheafificationAdjunction
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).homEquiv F.val G
       ((PresheafOfModules.sheafificationAdjunction
@@ -276,31 +276,31 @@ theorem homEquiv_sheafification_counit_comp (φ : F ⟶ G) :
 
 /-- A map out of the sheafification factors the canonical map as `φ` exactly when its adjoint
 factors the given map of presheaves as the underlying map of `φ`. -/
-theorem toModuleSheafification_comp_eq_iff (can : F.val ⟶ P) (φ : F ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification_comp_eq_iff (can : F.val ⟶ P) (φ : F ⟶ G)
     (ψ : (PresheafOfModules.sheafification
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj P ⟶ G) :
-    toModuleSheafification can ≫ ψ = φ ↔
+    Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification can ≫ ψ = φ ↔
       can ≫ (PresheafOfModules.sheafificationAdjunction
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).homEquiv P G ψ = φ.val := by
-  rw [toModuleSheafification, Category.assoc, IsIso.inv_comp_eq,
-    ← homEquiv_sheafification_counit_comp φ, ← Adjunction.homEquiv_naturality_left,
+  rw [Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification, Category.assoc, IsIso.inv_comp_eq,
+    ← Stacks.AlgebraicGeometry.RingedSite.homEquiv_sheafification_counit_comp φ, ← Adjunction.homEquiv_naturality_left,
     Equiv.apply_eq_iff_eq]
   exact Iff.rfl
 
 /-- If a map `can : F.val ⟶ P` of presheaves of `O_X`-modules out of a sheaf of modules has the
 universal property that `φ.val` factors uniquely through it, then `φ` factors uniquely through
 the induced map from `F` to the sheafification of `P`. -/
-theorem existsUnique_comp_toModuleSheafification (can : F.val ⟶ P) (φ : F ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.existsUnique_comp_toModuleSheafification (can : F.val ⟶ P) (φ : F ⟶ G)
     (m : P ⟶ G.val) (hm : can ≫ m = φ.val)
     (huniq : ∀ m₁ m₂ : P ⟶ G.val, can ≫ m₁ = can ≫ m₂ → m₁ = m₂) :
     ∃! ψ : (PresheafOfModules.sheafification
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj P ⟶ G,
-      toModuleSheafification can ≫ ψ = φ := by
+      Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification can ≫ ψ = φ := by
   refine ⟨((PresheafOfModules.sheafificationAdjunction
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).homEquiv P G).symm m,
-    (toModuleSheafification_comp_eq_iff can φ _).2 ?_,
+    (Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification_comp_eq_iff can φ _).2 ?_,
     fun ψ' hψ' ↦ (Equiv.eq_symm_apply _).2
-      (huniq _ m (((toModuleSheafification_comp_eq_iff can φ ψ').1 hψ').trans hm.symm))⟩
+      (huniq _ m (((Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification_comp_eq_iff can φ ψ').1 hψ').trans hm.symm))⟩
   exact (congrArg (fun k ↦ can ≫ k)
     (((PresheafOfModules.sheafificationAdjunction
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).homEquiv P G).apply_symm_apply
@@ -316,7 +316,7 @@ variable {O₁ : X.Cᵒᵖ ⥤ RingCat.{w}} {R : Sheaf X.J RingCat.{w}}
 /-- The morphism of sheaves of rings `O_X ⟶ R` determined by a factorization of the structure
 sheaf through a presheaf of rings `O₁`, written in the form that the pullback of sheaves of
 modules along the identity functor of the site expects. -/
-def ringSheafHom : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
+def _root_.Stacks.AlgebraicGeometry.RingedSite.ringSheafHom : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     ((𝟭 X.C).sheafPushforwardContinuous RingCat.{w} X.J X.J).obj R :=
   ⟨θ ≫ σ⟩
 
@@ -329,16 +329,16 @@ variable [Presheaf.IsLocallyInjective X.J σ] [Presheaf.IsLocallySurjective X.J 
 /-- The canonical map from a sheaf of `O_X`-modules to the pushforward of the sheafification of
 its base change: the unit of `Λ ⊣ restrictScalars θ` followed by the restriction of the
 sheafification unit. -/
-def toPushforwardSheafification (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.toPushforwardSheafification (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ)
     (F : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    F ⟶ (SheafOfModules.pushforward (ringSheafHom θ σ)).obj
+    F ⟶ (SheafOfModules.pushforward (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ)).obj
       ((PresheafOfModules.sheafification σ).obj (Λ.obj F.val)) :=
   ⟨adjΛ.unit.app F.val ≫ (PresheafOfModules.restrictScalars θ).map
     ((PresheafOfModules.sheafificationAdjunction σ).unit.app (Λ.obj F.val))⟩
 
 /-- The left-hand compatibility isomorphism for restricting the composite adjunction along the
 inclusion of sheaves of modules into presheaves of modules: an identity. -/
-def pullbackComm₁ :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pullbackComm₁ :
     SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
         (Λ ⋙ PresheafOfModules.sheafification σ) ≅
       (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ Λ ⋙
@@ -349,10 +349,10 @@ def pullbackComm₁ :
 /-- The right-hand compatibility isomorphism for restricting the composite adjunction along the
 inclusion of sheaves of modules into presheaves of modules: restricting scalars along `θ` and
 then along `σ` is restricting scalars along the composite, so this too is an identity. -/
-def pullbackComm₂ :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pullbackComm₂ :
     𝟭 (SheafOfModules.{max w z} R) ⋙ (SheafOfModules.forget R ⋙
         PresheafOfModules.restrictScalars σ) ⋙ PresheafOfModules.restrictScalars θ ≅
-      SheafOfModules.pushforward.{max w z} (ringSheafHom θ σ) ⋙
+      SheafOfModules.pushforward.{max w z} (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ) ⋙
         SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   Iso.refl _
 
@@ -360,52 +360,52 @@ def pullbackComm₂ :
 sheaves of modules along `O_X ⟶ R`.  This is the composite of the given adjunction with the
 sheafification adjunction, restricted along the fully faithful inclusion of sheaves of modules
 into presheaves of modules. -/
-def pushforwardAdjunctionOfLeftAdjoint (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ) :
     (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ Λ ⋙
         PresheafOfModules.sheafification σ) ⊣
-      SheafOfModules.pushforward.{max w z} (ringSheafHom θ σ) :=
+      SheafOfModules.pushforward.{max w z} (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ) :=
   Adjunction.restrictFullyFaithful
     (adjΛ.comp (PresheafOfModules.sheafificationAdjunction σ))
     (SheafOfModules.fullyFaithfulForget (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (Functor.FullyFaithful.id _)
-    (pullbackComm₁ σ) (pullbackComm₂ θ σ)
+    (Stacks.AlgebraicGeometry.RingedSite.pullbackComm₁ σ) (Stacks.AlgebraicGeometry.RingedSite.pullbackComm₂ θ σ)
 
 /-- The unit of `pushforwardAdjunctionOfLeftAdjoint` is the canonical map
 `toPushforwardSheafification`. -/
-theorem pushforwardAdjunctionOfLeftAdjoint_unit_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint_unit_app
     (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ)
     (F : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (pushforwardAdjunctionOfLeftAdjoint θ σ adjΛ).unit.app F =
-      toPushforwardSheafification θ σ adjΛ F := by
+    (Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint θ σ adjΛ).unit.app F =
+      Stacks.AlgebraicGeometry.RingedSite.toPushforwardSheafification θ σ adjΛ F := by
   apply (SheafOfModules.fullyFaithfulForget.{max w z}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map_injective
-  rw [pushforwardAdjunctionOfLeftAdjoint, Adjunction.map_restrictFullyFaithful_unit_app]
-  simp only [pullbackComm₁, pullbackComm₂, Iso.refl_hom, NatTrans.id_app,
+  rw [Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint, Adjunction.map_restrictFullyFaithful_unit_app]
+  simp only [Stacks.AlgebraicGeometry.RingedSite.pullbackComm₁, Stacks.AlgebraicGeometry.RingedSite.pullbackComm₂, Iso.refl_hom, NatTrans.id_app,
     Adjunction.comp_unit_app]
   rfl
 
-variable [(SheafOfModules.pushforward.{max w z} (ringSheafHom θ σ)).IsRightAdjoint]
+variable [(SheafOfModules.pushforward.{max w z} (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ)).IsRightAdjoint]
 
 /-- Mathlib's pullback of sheaves of modules along `O_X ⟶ R` agrees with sheafifying the base
 change of presheaves of modules: both are left adjoint to the pushforward. -/
-def pullbackIsoSheafification (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ) :
-    SheafOfModules.pullback.{max w z} (ringSheafHom θ σ) ≅
+def _root_.Stacks.AlgebraicGeometry.RingedSite.pullbackIsoSheafification (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ) :
+    SheafOfModules.pullback.{max w z} (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ) ≅
       SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙ Λ ⋙
         PresheafOfModules.sheafification σ :=
   Adjunction.leftAdjointUniq
-    (SheafOfModules.pullbackPushforwardAdjunction (ringSheafHom θ σ))
-    (pushforwardAdjunctionOfLeftAdjoint θ σ adjΛ)
+    (SheafOfModules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ))
+    (Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint θ σ adjΛ)
 
 /-- The comparison isomorphism is compatible with the canonical maps out of `F`. -/
-theorem unit_comp_pullbackIsoSheafification
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.unit_comp_pullbackIsoSheafification
     (adjΛ : Λ ⊣ PresheafOfModules.restrictScalars θ)
     (F : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (SheafOfModules.pullbackPushforwardAdjunction (ringSheafHom θ σ)).unit.app F ≫
-      (SheafOfModules.pushforward (ringSheafHom θ σ)).map
-        ((pullbackIsoSheafification θ σ adjΛ).hom.app F) =
-      toPushforwardSheafification θ σ adjΛ F :=
+    (SheafOfModules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ)).unit.app F ≫
+      (SheafOfModules.pushforward (Stacks.AlgebraicGeometry.RingedSite.ringSheafHom θ σ)).map
+        ((Stacks.AlgebraicGeometry.RingedSite.pullbackIsoSheafification θ σ adjΛ).hom.app F) =
+      Stacks.AlgebraicGeometry.RingedSite.toPushforwardSheafification θ σ adjΛ F :=
   (Adjunction.unit_leftAdjointUniq_hom_app _ _ F).trans
-    (pushforwardAdjunctionOfLeftAdjoint_unit_app θ σ adjΛ F)
+    (Stacks.AlgebraicGeometry.RingedSite.pushforwardAdjunctionOfLeftAdjoint_unit_app θ σ adjΛ F)
 
 end Pullback
 
@@ -415,7 +415,7 @@ namespace AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf
 
 open Stacks.PresheafOfModules.ChangeOfRings
 
-variable {X : RingedSite.{u, v, w}} (S : MultiplicativeSubpresheaf X)
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} (S : Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf X)
 
 section ModuleSheaf
 
@@ -424,23 +424,23 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{max w z}]
 
 /-- `(S⁻¹F)^#`, the sheafification of the sectionwise localization of a sheaf of `O_X`-modules,
 as a sheaf of `O_X`-modules. -/
-def localizationModuleSheaf
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.localizationModuleSheaf
     (G : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
   (PresheafOfModules.sheafification (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)).obj
     ((restrictScalars S.toLocalizationPresheaf).obj (S.localizationModulePresheaf G.val))
 
 /-- The canonical map `F ⟶ (S⁻¹F)^#` of sheaves of `O_X`-modules. -/
-def toLocalizationModuleSheaf
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.toLocalizationModuleSheaf
     (G : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     G ⟶ S.localizationModuleSheaf G :=
-  toModuleSheafification (S.toLocalizationModulePresheaf G.val)
+  Stacks.AlgebraicGeometry.RingedSite.toModuleSheafification (S.toLocalizationModulePresheaf G.val)
 
 /-- **The universal property of `(S⁻¹F)^#`.**  A map of sheaves of `O_X`-modules `φ : F ⟶ G`
 such that each prescribed local section of `S` acts invertibly on `G` factors uniquely through
 the canonical map `F ⟶ (S⁻¹F)^#`. -/
 @[stacks 0EMD "localization_universal_property", ega "0 1.2.4" "more general"]
-theorem existsUnique_lift_localizationModuleSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.existsUnique_lift_localizationModuleSheaf
     {F G : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (φ : F ⟶ G)
     (hG : ∀ (U : X.Cᵒᵖ) (s : S.obj U),
       letI : Module (X.O.obj.obj U) (G.val.obj U) := (G.val.obj U).isModule
@@ -448,7 +448,7 @@ theorem existsUnique_lift_localizationModuleSheaf
     ∃! ψ : S.localizationModuleSheaf F ⟶ G, S.toLocalizationModuleSheaf F ≫ ψ = φ := by
   have h := S.existsUnique_comp_sectionwiseLocalizationLift (S.toLocalizationModulePresheaf F.val)
     (S.isLocalizedModule_toLocalizationModulePresheaf F.val) φ.val hG
-  exact existsUnique_comp_toModuleSheafification _ φ _ h.exists.choose_spec fun _ _ hm ↦
+  exact Stacks.AlgebraicGeometry.RingedSite.existsUnique_comp_toModuleSheafification _ φ _ h.exists.choose_spec fun _ _ hm ↦
     (S.existsUnique_comp_sectionwiseLocalizationLift _
       (S.isLocalizedModule_toLocalizationModulePresheaf F.val) _ hG).unique hm rfl
 
@@ -464,9 +464,9 @@ variable {R : Sheaf X.J RingCat.{w}}
 
 /-- The morphism of sheaves of rings `O_X ⟶ R` induced by a map `σ` from the presheaf of
 sectionwise localizations; when `σ` is locally bijective, `R` is `(S⁻¹O_X)^#`. -/
-abbrev localizationRingSheafHom : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.localizationRingSheafHom : (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
     ((𝟭 X.C).sheafPushforwardContinuous RingCat.{w} X.J X.J).obj R :=
-  ringSheafHom (Functor.whiskerRight S.toLocalizationPresheaf
+  Stacks.AlgebraicGeometry.RingedSite.ringSheafHom (Functor.whiskerRight S.toLocalizationPresheaf
     (forget₂ CommRingCat RingCat)) σ
 
 variable [(SheafOfModules.pushforward.{max w z} (S.localizationRingSheafHom σ)).IsRightAdjoint]
@@ -475,25 +475,25 @@ variable [(SheafOfModules.pushforward.{max w z} (S.localizationRingSheafHom σ))
 sheafification of the sectionwise localization of `F` is the extension of scalars of `F` along
 `O_X ⟶ (S⁻¹O_X)^#`. -/
 @[stacks 0EMD "localization_tensor_iso"]
-def localizationModuleSheafIsoTensor
+def _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.localizationModuleSheafIsoTensor
     (F : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (PresheafOfModules.sheafification σ).obj (S.localizationModulePresheaf F.val) ≅
       (SheafOfModules.pullback (S.localizationRingSheafHom σ)).obj F :=
-  ((pullbackIsoSheafification _ σ
+  ((Stacks.AlgebraicGeometry.RingedSite.pullbackIsoSheafification _ σ
     (changeOfRingsAdjunction S.toLocalizationPresheaf)).app F).symm
 
 /-- The identification `(S⁻¹F)^# = (S⁻¹O_X)^# ⊗_{O_X} F` is compatible with the canonical maps
 out of `F`: the unit of the pullback--pushforward adjunction corresponds to the sectionwise
 localization map followed by the sheafification unit. -/
 @[stacks 0EMD "localization_tensor_iso"]
-theorem unit_comp_localizationModuleSheafIsoTensor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.MultiplicativeSubpresheaf.unit_comp_localizationModuleSheafIsoTensor
     (F : SheafOfModules.{max w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (SheafOfModules.pullbackPushforwardAdjunction
         (S.localizationRingSheafHom σ)).unit.app F ≫
       (SheafOfModules.pushforward (S.localizationRingSheafHom σ)).map
         (S.localizationModuleSheafIsoTensor σ F).inv =
-      toPushforwardSheafification _ σ (changeOfRingsAdjunction S.toLocalizationPresheaf) F :=
-  unit_comp_pullbackIsoSheafification _ σ
+      Stacks.AlgebraicGeometry.RingedSite.toPushforwardSheafification _ σ (changeOfRingsAdjunction S.toLocalizationPresheaf) F :=
+  Stacks.AlgebraicGeometry.RingedSite.unit_comp_pullbackIsoSheafification _ σ
     (changeOfRingsAdjunction S.toLocalizationPresheaf) F
 
 end Tensor

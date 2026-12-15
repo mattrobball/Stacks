@@ -36,6 +36,7 @@ every other algebra structure appearing is the ambient instance.
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -84,3 +85,4 @@ public theorem nonempty_algEquiv_integralClosure_fractionRing_reduction
   exact ⟨(eC.trans eL'.mapIntegralClosure).symm⟩
 
 end
+end Stacks

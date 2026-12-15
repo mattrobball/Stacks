@@ -43,15 +43,17 @@ has a resolution by normalized blowups, which spreads out to a resolution of `V�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The transfer from schemes to algebraic spaces.** Let `ν : X ⟶ Y` be a finite
 normalization of `Y` with `X` integral, normal, locally Noetherian and of dimension at most two,
@@ -64,7 +66,7 @@ theorem exists_normalizedBlowUpChain_isRegular_of_normalization
     (hνnorm : ∃ (Dn : NormalizationData B S hS Y.obj) (e : X.obj ≅ Dn.space),
       ν.hom = e.hom ≫ Dn.hom)
     (hXint : IsIntegralSpace B S hS X.obj) (hXn : Space.IsNormal B S hS X.obj)
-    (hXln : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hXln : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hXdim : dimension B S hS X.obj X.property ≤ 2)
     (hsing : {y : points B S hS X.obj | ¬ IsRegularAt B S hS X.obj y}.Finite)
     (hcompl : ∀ y, ¬ IsRegularAt B S hS X.obj y →
@@ -76,7 +78,7 @@ theorem exists_normalizedBlowUpChain_isRegular_of_normalization
         (henselianLocalRing B S hS X.obj X.property y
           (hXint.isDecentSpace B S hS X.obj) : Type (u + 1)))) :
     ∃ (A : AlgebraicSpaces B S hS) (f : A ⟶ Y), NormalizedBlowUpChain B S hS Y A f ∧
-      HasEtaleLocalProperty B S hS A.obj (fun T : Scheme.{u} => IsRegular T) := by
+      HasEtaleLocalProperty B S hS A.obj (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) := by
   let := hasSheafify_bigFppfOver B S hS
   obtain ⟨n, Dc, hDX, hrange, hV⟩ :=
     exists_closedPointNeighborhoods_singularPoints B S hS X hXint hXn hXln hXdim hsing hcompl
@@ -86,9 +88,9 @@ theorem exists_normalizedBlowUpChain_isRegular_of_normalization
   obtain ⟨hVaff, hVint, hVn, hVln, hVsing, hVdim, hVcompl⟩ := hV i
   set V := Dc.neighborhoodScheme i
   set v := (Dc.neighborhood i).point
-  have : IsAffine V := hVaff
-  have : _root_.AlgebraicGeometry.IsNormal V := hVn
-  have : IsLocallyNoetherian V := hVln
+  have : AlgebraicGeometry.IsAffine V := hVaff
+  have : AlgebraicGeometry.IsNormal V := hVn
+  have : AlgebraicGeometry.IsLocallyNoetherian V := hVln
   have : AlgebraicGeometry.IsNoetherian V := {}
   have hv : IsClosed ({v} : Set V) := by
     have h0 := Dc.isClosed_neighborhoodPoint i
@@ -110,7 +112,7 @@ Lipman's theorem enters through its scheme form for the spectrum of a two dimens
 Noetherian local normal domain with normal completion,
 `AlgebraicGeometry.hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion`. -/
 theorem hasResolutionByNormalizedBlowUps_of_isSurfaceResolutionCriterion
-    (hZ : B.Contains (⊤_ Scheme.{u})) (Y : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (Y : AlgebraicSpaces B S hS)
     (hYdim : dimension B S hS Y.obj Y.property = 2) (hYnoeth : IsNoetherian B S hS hZ Y.obj)
     (hYint : IsIntegralSpace B S hS Y.obj) (D : NormalizationData B S hS Y.obj)
     (hD : D.IsSurfaceResolutionCriterion Y.property (hYint.isDecentSpace B S hS Y.obj)) :
@@ -129,3 +131,4 @@ theorem hasResolutionByNormalizedBlowUps_of_isSurfaceResolutionCriterion
     hsing hcompl
 
 end AlgebraicGeometry.Space
+end Stacks

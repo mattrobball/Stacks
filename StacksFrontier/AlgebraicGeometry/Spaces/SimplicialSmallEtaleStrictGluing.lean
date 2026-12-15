@@ -33,7 +33,8 @@ All in the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * `exists_strictGluing`: the resulting gluing statement on the strict components.
 -/
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+namespace Stacks
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
   (hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
     strictComponentRingedToposHom_pushforward_isEquivalence)
 
@@ -56,7 +57,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open scoped Simplicial
 
@@ -66,8 +67,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The pullback of the degree-`k` object of the system of a pair to `X_k` is `L X(τᵏₖ)^* K₀`. -/
@@ -122,10 +124,10 @@ theorem pairDerivedModuleSystem_shift_hom_eq_zero
         (derivedPullback (spacesEtaleRingedToposHom
             (X.map (SimplexCategory.const (SimplexCategory.mk 0) k (Fin.last k.len)).op))).obj K₀,
       g = 0 := fun g ↦
-    eq_zero_of_forall_hom_shift_neg_eq_zero
+    CategoryTheory.eq_zero_of_forall_hom_shift_neg_eq_zero
       (C := DerivedCategory (spacesEtaleRingedTopos B S hS (X.obj (op k))).Modules) (t : ℤ)
       (hExt k (-(t : ℤ)) (by lia)) g
-  exact Functor.eq_zero_of_shift_hom_eq_zero_of_faithful
+  exact CategoryTheory.Functor.eq_zero_of_shift_hom_eq_zero_of_faithful
     (derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op k)))
       (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) k)
       (strictComponentRingedToposHom X k))
@@ -150,7 +152,7 @@ theorem exists_isCartesianDerivedModule_pairDerivedModuleSystem
       (strictSituation X).IsCartesianDerivedModule (strictStructureSheaf X) K' ∧
         Nonempty ((strictSituation X).pairDerivedModuleSystem (strictStructureSheaf X) Pr ≅
           (strictSituation X).derivedModuleSystem (strictStructureSheaf X) K') :=
-  SimplicialSiteSituation.exists_isCartesianDerivedModule_realizing_moduleSystem _
+  CategoryTheory.SimplicialSiteSituation.exists_isCartesianDerivedModule_realizing_moduleSystem _
     ((strictSituation X).pairDerivedModuleSystem_cartesian (strictStructureSheaf X) Pr)
     (pairDerivedModuleSystem_shift_hom_eq_zero X Pr K₀ e hExt)
 
@@ -240,10 +242,10 @@ theorem isQuasicoherentOnSite_componentModule_homology
     (eT : (strictSituation X).pairDerivedModuleSystem (strictStructureSheaf X) Pr ≅
       (strictSituation X).derivedModuleSystem (strictStructureSheaf X) K')
     (n : SimplexCategory) (q : ℤ) :
-    ((strictSituation X).componentModule (strictStructureSheaf X)
+    (SheafOfModules.IsQuasicoherentOnSite ((strictSituation X).componentModule (strictStructureSheaf X)
       ((DerivedCategory.homologyFunctor
         ((strictSituation X).totalRingedTopos (strictStructureSheaf X)).Modules q).obj K')
-      n).IsQuasicoherentOnSite := by
+      n)) := by
   obtain ⟨ι⟩ := nonempty_derivedPullback_pairDerivedModuleSystem_iso X Pr K₀ e n
   have hT := derivedCategoryB_isQuasicoherentOnSite_of_strictComponent_iso X n
     (((strictSituation X).pairDerivedModuleSystem (strictStructureSheaf X) Pr).obj n) _ ι
@@ -253,7 +255,7 @@ theorem isQuasicoherentOnSite_componentModule_homology
       ((strictSituation X).componentModulesRestriction (strictStructureSheaf X) n)
         q).app K').symm ≪≫
       (DerivedCategory.homologyFunctor _ q).mapIso
-        ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso eT.symm)).symm
+        ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso eT.symm)).symm
     (hT q)
 
 /-- **The glued object has quasi-coherent cohomology** (Stacks 0D7M) when the face maps of `X`
@@ -277,7 +279,7 @@ theorem derivedCategoryB_isQuasicoherentOnSite_of_pairDerivedModuleSystem_iso
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           ((strictSituation X).totalRingedTopos (strictStructureSheaf X)).O)) K' := fun q ↦
-  open SimplicialSiteSituation in
+  open _root_.Stacks.CategoryTheory.SimplicialSiteSituation in
   (isQuasicoherentOnSite_iff_isCartesianModule_and_isQuasicoherentOnSite_componentModule
     (strictSituation X) (strictStructureSheaf X) _).2
     ⟨isCartesianModule_homology_of_isCartesianDerivedModule X hface K' hK' q,
@@ -303,11 +305,11 @@ theorem nonempty_derivedTransitionPullback_obj_iso_of_eq_id {n : SimplexCategory
       ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X) (𝟙 n))
   exact ⟨(((strictSituation X).derivedTransitionPullbackIsoMapDerivedCategory
       (strictStructureSheaf X) (𝟙 n) hφ ≪≫
-    derivedNatIso ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X)
+    CategoryTheory.derivedNatIso ((strictSituation X).transitionRingedToposHom (strictStructureSheaf X)
       (𝟙 n)).toModulesHom.pullbackModules
       (𝟭 (((strictSituation X).componentRingedTopos (strictStructureSheaf X) n).Modules))
       ((strictSituation X).transitionPullbackModulesIdToposIso (strictStructureSheaf X) n) ≪≫
-    derivedIdIso).app P)⟩
+    CategoryTheory.derivedIdIso).app P)⟩
 
 /-- **Gluing on the strict components.** Let `K₀ ∈ D(𝒪_{X_0})` and `α` satisfy the cocycle
 condition on `X_2`, let the face maps of `X` have exact pullbacks, let every
@@ -358,9 +360,10 @@ theorem exists_strictGluing
             ⟨(derivedPullback (X := spacesEtaleRingedTopos B S hS (X.obj (op ⦋0⦌)))
               (Y := (strictSituation X).componentRingedTopos (strictStructureSheaf X) ⦋0⦌)
               (strictComponentRingedToposHom X ⦋0⦌)).mapIso
-                ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation ⦋0⦌).mapIso
+                ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation ⦋0⦌).mapIso
                   eT.symm ≪≫ ι) ≪≫ e⟩⟩
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

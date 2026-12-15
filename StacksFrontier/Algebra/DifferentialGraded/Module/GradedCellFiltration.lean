@@ -96,10 +96,11 @@ is orthogonal to the acyclic modules.
   modules with property (P) to the acyclic ones.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
 
 universe u
 
@@ -563,3 +564,4 @@ theorem leftOrthogonal_acyclic_of_cellCoords {M : DifferentialGradedModule.{u, u
 end DifferentialGradedModule
 
 end
+end Stacks

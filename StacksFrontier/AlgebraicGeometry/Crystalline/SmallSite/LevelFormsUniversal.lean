@@ -98,6 +98,7 @@ differentials of `A`.  The ingredient for the first is
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -107,8 +108,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -305,7 +306,7 @@ variable {S : GlobalCrystallineSituation.{u}} {A : Type u} [CommRing A] {D : Div
   (hdp : ∀ e : ℕ, DividedPowers.IsDPMorphism D.dividedPowers
     (crysDividedPowers S (L.levelSystem.obj e).obj) (L.levelCrysRingHom e))
   (hbase : ∀ (e : ℕ) (a : A), L.levelDerivationFun e (g a) = 0)
-  (huniv : _root_.Crystalline.IsUniversalDividedPowerDerivation Omega d)
+  (huniv : Crystalline.IsUniversalDividedPowerDerivation Omega d)
 
 /-- The `D`-linear factorisation of the derivation of the level `e` through `d`, which the
 universal property provides. -/
@@ -415,3 +416,4 @@ end LevelForms07JG
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

@@ -39,6 +39,7 @@ Definition 21.4.1.
 * [Stacks Project, Tag 03AI](https://stacks.math.columbia.edu/tag/03AI)
 -/
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe w v u
@@ -238,3 +239,4 @@ theorem isTrivial_iff_nonempty_globalSections
   (fun _ : F.IsTorsor =>
     ⟨nonempty_globalSections_of_isTrivial F,
       isTrivial_of_nonempty_globalSections F⟩) hF
+end Stacks

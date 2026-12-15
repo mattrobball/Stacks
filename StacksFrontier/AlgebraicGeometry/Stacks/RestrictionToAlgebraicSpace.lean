@@ -66,9 +66,10 @@ continuous and cocontinuous for the étale topology on `𝒳`.
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace CategoryTheory.PresheafOfCategories
@@ -129,10 +130,11 @@ instance costructuredArrowToElements_isEquivalence :
 end CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -141,47 +143,47 @@ fibred in groupoids `𝒳` and the category of elements of the sheaf of points o
 chart of `F` is an element of that sheaf, hence an object of `𝒳`. -/
 noncomputable def restrictionFunctor
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     SmallEtale B S hS F ⥤ 𝒳 :=
   SmallEtale.inclusion B S hS F ⋙
-    PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor
+    CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor
 
 /-- The object of `𝒳` attached to an étale chart of `F` lies over the underlying scheme of that
 chart. -/
 theorem restrictionFunctor_comp
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     restrictionFunctor B S hS F p e ⋙ p = SmallEtale.toOver B S hS F := by
   rw [restrictionFunctor, Functor.assoc, Functor.assoc, e.inv.w,
-    PresheafOfCategories.costructuredArrowToElements_comp]
+    CategoryTheory.PresheafOfCategories.costructuredArrowToElements_comp]
 
 /-- The functor `F_étale ⥤ 𝒳` is full. -/
 instance restrictionFunctor_full
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (restrictionFunctor B S hS F p e).Full :=
   letI : e.inv.functor.Full := inferInstanceAs e.toEquivalence.inverse.Full
   inferInstanceAs (SmallEtale.inclusion B S hS F ⋙
-    PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor).Full
+    CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor).Full
 
 /-- The functor `F_étale ⥤ 𝒳` is faithful. -/
 instance restrictionFunctor_faithful
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (restrictionFunctor B S hS F p e).Faithful :=
   letI : e.inv.functor.Faithful := inferInstanceAs e.toEquivalence.inverse.Faithful
   inferInstanceAs (SmallEtale.inclusion B S hS F ⋙
-    PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor).Faithful
+    CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor).Faithful
 
 /-- The functor `F_étale ⥤ 𝒳` preserves pullbacks. -/
 instance restrictionFunctor_preservesPullbacks
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     PreservesLimitsOfShape WalkingCospan (restrictionFunctor B S hS F p e) :=
   letI : e.inv.functor.IsEquivalence := inferInstanceAs e.toEquivalence.inverse.IsEquivalence
   inferInstanceAs (PreservesLimitsOfShape WalkingCospan
     (SmallEtale.inclusion B S hS F ⋙
-      PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
+      CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
 
 /-! ### Continuity -/
 
@@ -210,15 +212,15 @@ private theorem map_toOver_mem_baseOverTopology {X : SmallEtale B S hS F} (R : P
 preserves fibre products and carries a covering family of étale charts to a covering family of
 the inherited étale topology, the images of its members being strongly cartesian. -/
 @[stacks 073M "continuity of the functor from the small étale site of the space"]
-theorem restrictionFunctor_isContinuous (hp : p.IsFiberedInGroupoids)
+theorem restrictionFunctor_isContinuous (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (restrictionFunctor B S hS F p e).IsContinuous
       (SmallEtale.topology B S hS F)
       (BigFppfOver.associatedTopology B S hS p .etale) := by
   have hcp : CoverPreserving (SmallEtale.precoverage B S hS F).toGrothendieck
       (BigFppfOver.associatedTopology B S hS p .etale) (restrictionFunctor B S hS F p e) := by
-    refine coverPreserving_of_generators _ (SmallEtale.precoverage B S hS F) _ ?_
+    refine CategoryTheory.coverPreserving_of_generators _ (SmallEtale.precoverage B S hS F) _ ?_
     intro X R hR
     rw [← Sieve.generate_map_eq_functorPushforward]
     refine Precoverage.Saturate.of _ _ ⟨fun _ f _ => hp.isStronglyCartesian f, ?_⟩
@@ -268,7 +270,7 @@ private theorem etale_exists_covering_refining_sieve {Y : B.Schemes} {R : Sieve 
 /-- An étale morphism of the big fppf category of `S` into the scheme underlying an étale chart
 of `F` is itself an étale chart of `F`. -/
 private def etaleCoverChart (U : SmallEtale B S hS F)
-    {V : B.Schemes} (f : V ⟶ U.obj.left.left) (hf : Etale (B.inclusion.map f)) :
+    {V : B.Schemes} (f : V ⟶ U.obj.left.left) (hf : AlgebraicGeometry.Etale (B.inclusion.map f)) :
     SmallEtale B S hS F :=
   let v : BigFppfOver B S hS := Over.mk (f ≫ U.obj.left.hom)
   let a : v ⟶ U.obj.left := Over.homMk f
@@ -277,7 +279,7 @@ private def etaleCoverChart (U : SmallEtale B S hS F)
 
 /-- The morphism of étale charts underlying `AlgebraicGeometry.Space.etaleCoverChart`. -/
 private def etaleCoverChartMap (U : SmallEtale B S hS F)
-    {V : B.Schemes} (f : V ⟶ U.obj.left.left) (hf : Etale (B.inclusion.map f)) :
+    {V : B.Schemes} (f : V ⟶ U.obj.left.left) (hf : AlgebraicGeometry.Etale (B.inclusion.map f)) :
     etaleCoverChart B S hS F U f hf ⟶ U :=
   ⟨CostructuredArrow.homMk (Over.homMk f)⟩
 
@@ -303,8 +305,8 @@ theorem toOver_isCocontinuous :
   intro U R hR
   rw [GrothendieckTopology.mem_over_iff] at hR
   obtain ⟨E, hE, hER⟩ := etale_exists_covering_refining_sieve B hR
-  have he (i : E.I₀) : Etale (B.inclusion.map (E.f i)) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale.{u})).1 hE.2).2 i
+  have he (i : E.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (E.f i)) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale.{u})).1 hE.2).2 i
   let H : PreZeroHypercover.{u + 1} U :=
     ⟨E.I₀, fun i => etaleCoverChart B S hS F U (E.f i) (he i),
       fun i => etaleCoverChartMap B S hS F U (E.f i) (he i)⟩
@@ -330,9 +332,9 @@ covering sieve of the image of a chart pulls back to a covering sieve of that ch
 image under the structure functor already does and the members of a covering sieve of the
 inherited topology are strongly cartesian. -/
 @[stacks 073M "cocontinuity of the functor from the small étale site of the space"]
-theorem restrictionFunctor_isCocontinuous (hp : p.IsFiberedInGroupoids)
+theorem restrictionFunctor_isCocontinuous (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (restrictionFunctor B S hS F p e).IsCocontinuous
       (SmallEtale.topology B S hS F)
       (BigFppfOver.associatedTopology B S hS p .etale) := by
@@ -346,7 +348,7 @@ theorem restrictionFunctor_isCocontinuous (hp : p.IsFiberedInGroupoids)
   constructor
   intro U R hR
   have hpush := (CoverPreserving.of_isContinuous p
-    (p.inheritedTopology (BigFppfOver.baseOverTopology B S hS .etale))
+    ((CategoryTheory.Functor.inheritedTopology p (BigFppfOver.baseOverTopology B S hS .etale)))
     (BigFppfOver.baseOverTopology B S hS .etale)).cover_preserve hR
   have hc := q.cover_lift (SmallEtale.topology B S hS F)
     (BigFppfOver.baseOverTopology B S hS .etale)
@@ -366,14 +368,14 @@ theorem restrictionFunctor_isCocontinuous (hp : p.IsFiberedInGroupoids)
 extends to all scheme charts, not only the étale ones. -/
 noncomputable def schemeChartFunctor
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     CostructuredArrow yoneda F ⥤ 𝒳 :=
-  PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor
+  CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor
 
 /-- The functor of the source is the restriction of `schemeChartFunctor` to the étale charts. -/
 theorem restrictionFunctor_eq_inclusion_comp_schemeChartFunctor
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     restrictionFunctor B S hS F p e =
       SmallEtale.inclusion B S hS F ⋙ schemeChartFunctor B S hS F p e :=
   rfl
@@ -381,18 +383,18 @@ theorem restrictionFunctor_eq_inclusion_comp_schemeChartFunctor
 /-- A scheme chart of `F` is sent to an object of `𝒳` over its underlying scheme. -/
 theorem schemeChartFunctor_comp
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     schemeChartFunctor B S hS F p e ⋙ p = CostructuredArrow.proj yoneda F := by
   rw [schemeChartFunctor, Functor.assoc, e.inv.w,
-    PresheafOfCategories.costructuredArrowToElements_comp]
+    CategoryTheory.PresheafOfCategories.costructuredArrowToElements_comp]
 
 /-- The scheme charts of `F` are equivalent to `𝒳`. -/
 instance schemeChartFunctor_isEquivalence
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (schemeChartFunctor B S hS F p e).IsEquivalence :=
   letI : e.inv.functor.IsEquivalence := inferInstanceAs e.toEquivalence.inverse.IsEquivalence
-  inferInstanceAs (PresheafOfCategories.costructuredArrowToElements F ⋙
+  inferInstanceAs (CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙
     e.inv.functor).IsEquivalence
 
 /-- A category fibred in groupoids representable by `F` is essentially small at the universe of
@@ -400,17 +402,17 @@ the schemes: a chosen equivalence identifies it with the scheme charts of `F`, a
 essentially small because the big fppf category is. -/
 theorem essentiallySmall_of_equivalenceOver
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     EssentiallySmall.{u} 𝒳 :=
   EssentiallySmall.mk' ((e.toEquivalence.trans
-    (PresheafOfCategories.costructuredArrowToElements F).asEquivalence.symm).trans
+    (CategoryTheory.PresheafOfCategories.costructuredArrowToElements F).asEquivalence.symm).trans
       (equivSmallModel.{u} (CostructuredArrow yoneda F)))
 
 /-- A category fibred in groupoids representable by `F` is locally small at the universe of the
 schemes. -/
 theorem locallySmall_of_equivalenceOver
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     LocallySmall.{u} 𝒳 :=
   let : e.hom.functor.Faithful := inferInstanceAs e.toEquivalence.functor.Faithful
   locallySmall_of_faithful.{u} e.hom.functor
@@ -423,7 +425,7 @@ the small étale site is and `𝒳` is locally small; so the limits computing th
 limits of sets in that universe. -/
 theorem hasPointwiseRightKanExtension_restrictionFunctor_op
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (G : (SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :
     (restrictionFunctor B S hS F p e).op.HasPointwiseRightKanExtension G := by
   have : LocallySmall.{u} 𝒳 := locallySmall_of_equivalenceOver B S hS F p e
@@ -448,9 +450,9 @@ theorem hasPointwiseRightKanExtension_op_of_equivalenceOver
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {𝒴 : Type v'} [Category.{w'} 𝒴]
     (q : 𝒴 ⥤ BigFppfOver B S hS)
     (eF : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⥤ 𝒴) (P : 𝒳ᵒᵖ ⥤ Type u) :
     f.op.HasPointwiseRightKanExtension P := by
   have : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p eF
@@ -471,15 +473,15 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 continuous and cocontinuous functor `F_étale ⥤ 𝒳`: its inverse image is restriction along that
 functor and its direct image is the right Kan extension along it. -/
 @[stacks 073M "the morphism of topoi i_F"]
-noncomputable def restrictionToposHom (hp : p.IsFiberedInGroupoids)
+noncomputable def restrictionToposHom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     MorphismOfTopoi (Sheaf (SmallEtale.topology B S hS F) (Type u))
       (Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u)) :=
   letI := restrictionFunctor_isContinuous B S hS F p hp e
   letI := restrictionFunctor_isCocontinuous B S hS F p hp e
   letI := hasPointwiseRightKanExtension_restrictionFunctor_op B S hS F p e
-  Functor.morphismOfTopoiOfCocontinuous (restrictionFunctor B S hS F p e)
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous (restrictionFunctor B S hS F p e)
     (SmallEtale.topology B S hS F) (BigFppfOver.associatedTopology B S hS p .etale)
 
 /-- **Stacks 073M, equation 075K.** The inverse image of `i_F` is restriction along the functor
@@ -493,9 +495,9 @@ identification `ℱ|_{F_étale} = π_{F, *}ℱ` is
 `AlgebraicGeometry.Space.projectionRingedToposHom_pushforward`. -/
 @[stacks 075K "the identification `ℱ|_{F_étale} = i_F^{-1}ℱ`", stacks 073M "the inverse image \
 of i_F is restriction along the functor"]
-theorem restrictionToposHom_inverseImage (hp : p.IsFiberedInGroupoids)
+theorem restrictionToposHom_inverseImage (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     (restrictionToposHom B S hS F p hp e).inverseImage =
       (restrictionFunctor B S hS F p e).sheafPushforwardContinuous (Type u)
@@ -506,9 +508,9 @@ theorem restrictionToposHom_inverseImage (hp : p.IsFiberedInGroupoids)
 /-- **Stacks 073M, equation 075K.** The restriction `ℱ|_{F_étale} = i_F^{-1}ℱ` of a sheaf on the
 inherited étale site of `𝒳` to the small étale site of the algebraic space `F`. -/
 @[stacks 075K]
-noncomputable abbrev restrictionSheafFunctor (hp : p.IsFiberedInGroupoids)
+noncomputable abbrev restrictionSheafFunctor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u) ⥤
       Sheaf (SmallEtale.topology B S hS F) (Type u) :=
@@ -519,9 +521,9 @@ noncomputable abbrev restrictionSheafFunctor (hp : p.IsFiberedInGroupoids)
 /-- **Stacks 073M, equation 075K.** The sections of a restriction are the sections of the
 original sheaf on the image of the chart: `ℱ|_{F_étale}(U) = ℱ(u(U))`. -/
 @[simp, stacks 075K "sections of a restriction"]
-theorem restrictionSheafFunctor_obj_obj (hp : p.IsFiberedInGroupoids)
+theorem restrictionSheafFunctor_obj_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (U : SmallEtale B S hS F) :
     ((restrictionSheafFunctor B S hS F p hp e).obj 𝓕).obj.obj (Opposite.op U) =
@@ -532,9 +534,9 @@ theorem restrictionSheafFunctor_obj_obj (hp : p.IsFiberedInGroupoids)
 `𝒳` to the structure sheaf of the small étale site of `F`, on the nose: both send a chart to the
 ring of global functions on its underlying scheme. -/
 @[stacks 073M "the restricted structure sheaf of the category is that of the space"]
-theorem inverseImage_structureSheaf_eq (hp : p.IsFiberedInGroupoids)
+theorem inverseImage_structureSheaf_eq (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     ((restrictionFunctor B S hS F p e).sheafPushforwardContinuous CommRingCat.{u}
@@ -544,8 +546,8 @@ theorem inverseImage_structureSheaf_eq (hp : p.IsFiberedInGroupoids)
   let _ := restrictionFunctor_isContinuous B S hS F p hp e
   apply ObjectProperty.FullSubcategory.ext
   change (restrictionFunctor B S hS F p e ⋙ p).op ⋙
-      (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ =
-    (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+      (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ =
+    (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
   rw [restrictionFunctor_comp]
   rfl
 
@@ -553,9 +555,9 @@ theorem inverseImage_structureSheaf_eq (hp : p.IsFiberedInGroupoids)
 `i_F : (Sh(F_étale), 𝒪_F) ⟶ (Sh(𝒳_étale), 𝒪_𝒳)`: the morphism of topoi `i_F` together with the
 identification of the restricted structure sheaf of `𝒳` with the structure sheaf of `F`. -/
 @[stacks 073M "the morphism of ringed topoi i_F"]
-noncomputable def restrictionRingedToposHom (hp : p.IsFiberedInGroupoids)
+noncomputable def restrictionRingedToposHom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) :
     RingedToposHom (smallEtaleRingedTopos B S hS ⟨F, hF⟩)
       (FibredSite.associatedRingedTopos B S hS p hp .etale) := by
@@ -582,9 +584,9 @@ noncomputable def restrictionRingedToposHom (hp : p.IsFiberedInGroupoids)
 /-- **Stacks 073M.** The inverse image of the morphism of ringed topoi `i_F` is restriction
 along the functor `F_étale ⥤ 𝒳`. -/
 @[simp]
-theorem restrictionRingedToposHom_inverseImage (hp : p.IsFiberedInGroupoids)
+theorem restrictionRingedToposHom_inverseImage (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (hF : IsAlgebraicSpace B S hS F) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     (restrictionRingedToposHom B S hS F p hp e hF).toToposHom.inverseImage =
@@ -637,38 +639,38 @@ noncomputable instance smallEtaleInclusion_preservesBinaryProducts :
 are the fibre products over `F`. -/
 noncomputable instance
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     PreservesLimitsOfShape (Discrete WalkingPair) (restrictionFunctor B S hS F p e) :=
   letI : e.inv.functor.IsEquivalence := inferInstanceAs e.toEquivalence.inverse.IsEquivalence
   inferInstanceAs (PreservesLimitsOfShape (Discrete WalkingPair)
     (SmallEtale.inclusion B S hS F ⋙
-      PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
+      CategoryTheory.PresheafOfCategories.costructuredArrowToElements F ⋙ e.inv.functor))
 
 /-! ### The charts cover the final object -/
 
 /-- A single surjective étale morphism of the big fppf category of `S` generates an étale
 covering sieve of its target. -/
 private theorem singleton_etale_mem {V W : B.Schemes} (f : V ⟶ W)
-    [Etale (B.inclusion.map f)] [Surjective (B.inclusion.map f)] :
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] [AlgebraicGeometry.Surjective (B.inclusion.map f)] :
     Sieve.generate (Presieve.singleton f) ∈ B.etaleTopology W := by
   apply Precoverage.generate_mem_toGrothendieck
   refine ⟨PreZeroHypercover.singleton f, (PreZeroHypercover.presieve₀_singleton f).symm, ?_⟩
   constructor
   · constructor
     · change (PreZeroHypercover.singleton f).presieve₀.map B.inclusion ∈
-        Scheme.fppfPrecoverage _
+        AlgebraicGeometry.Scheme.fppfPrecoverage _
       rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
-      exact Scheme.Hom.singleton_mem_fppfPrecoverage _
+      exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage _
     · exact ((B.isSite).1 (𝟙 W)).2
   · change ((PreZeroHypercover.singleton f).map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage _
+      AlgebraicGeometry.Scheme.etalePrecoverage _
     rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_singleton,
       Presieve.map_singleton]
-    exact (Scheme.singleton_mem_precoverage_iff _ _).mpr ⟨Surjective.surj, inferInstance⟩
+    exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff _ _).mpr ⟨AlgebraicGeometry.Surjective.surj, inferInstance⟩
 
 /-- A morphism of `𝒳` whose image generates an étale covering sieve generates a covering sieve
 of the inherited étale topology, its members being strongly cartesian. -/
-private theorem singleton_inherited_etale_mem (hp : p.IsFiberedInGroupoids) {V W : 𝒳} (f : V ⟶ W)
+private theorem singleton_inherited_etale_mem (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {V W : 𝒳} (f : V ⟶ W)
     (hf : Sieve.generate (Presieve.singleton (p.map f)) ∈
       (BigFppfOver.baseOverTopology B S hS .etale) (p.obj W)) :
     Sieve.generate (Presieve.singleton f) ∈
@@ -688,9 +690,9 @@ to isomorphism a scheme chart `V ⟶ F`, the base change `V ×_F U ⟶ V` of `φ
 étale morphism, hence a one-element covering of that object, and it factors through `A` by its
 other projection `V ×_F U ⟶ U`. So the single-object family `fun _ : Unit => A` suffices. -/
 theorem exists_restrictionFunctor_coversTop_singleton (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     ∃ A : SmallEtale B S hS F,
       (BigFppfOver.associatedTopology B S hS p .etale).CoversTop
         (fun _ : Unit => (restrictionFunctor B S hS F p e).obj A) := by
@@ -718,8 +720,8 @@ theorem exists_restrictionFunctor_coversTop_singleton (hF : IsAlgebraicSpace B S
         change (Sieve.generate (Presieve.singleton b.left)).functorPushforward
           (Over.forget (B.obj hS)) ∈ _
         rw [← Sieve.generate_map_eq_functorPushforward, Presieve.map_singleton]
-        let : Etale (B.inclusion.map b.left.left) := he.property_snd V.hom
-        let : Surjective (B.inclusion.map b.left.left) :=
+        let : AlgebraicGeometry.Etale (B.inclusion.map b.left.left) := he.property_snd V.hom
+        let : AlgebraicGeometry.Surjective (B.inclusion.map b.left.left) :=
           ha.property V.hom (r.fst V.hom) (r.snd V.hom) (r.isPullback V.hom)
         exact singleton_etale_mem B b.left.left
       exact (congrArg (fun Q : CostructuredArrow yoneda F ⥤ BigFppfOver B S hS =>
@@ -736,9 +738,9 @@ This is where the surjective étale chart `φ : U ⟶ F` of the algebraic space 
 `𝒳` is, up to isomorphism, a scheme chart `V ⟶ F`, and the base change `V ×_F U ⟶ V` of `φ` is a
 surjective étale morphism from an étale chart, hence a one-element covering of that object. -/
 theorem restrictionFunctor_coversTop (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     (BigFppfOver.associatedTopology B S hS p .etale).CoversTop
       (restrictionFunctor B S hS F p e).obj := by
   obtain ⟨A, hA⟩ := exists_restrictionFunctor_coversTop_singleton B S hS F p hF hp e
@@ -756,7 +758,7 @@ of sets, the comma categories indexing it being essentially small at the univers
 schemes. -/
 theorem hasLeftKanExtension_restrictionFunctor_op
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     [EssentiallySmall.{u} 𝒳] (Q : (SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :
     (restrictionFunctor B S hS F p e).op.HasLeftKanExtension Q := by
   let (Y : 𝒳ᵒᵖ) : HasColimitsOfShape
@@ -770,9 +772,9 @@ theorem hasLeftKanExtension_restrictionFunctor_op
 functor `F_étale ⥤ 𝒳`, the sheafification of the left Kan extension of a sheaf of sets on the
 small étale site of `F`. It is the left adjoint of restriction `i_F^{-1}`. -/
 @[stacks 073M "the inverse image i_F! of the morphism of sites"]
-noncomputable def lowerShriek (hp : p.IsFiberedInGroupoids)
+noncomputable def lowerShriek (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Sheaf (SmallEtale.topology B S hS F) (Type u) ⥤
       Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u) :=
   letI := restrictionFunctor_isContinuous B S hS F p hp e
@@ -789,9 +791,9 @@ This is the source's "Moreover `π_{F,*} = i_F^{-1}`": the direct image of `π_F
 along the functor `F_étale ⥤ 𝒳`, which is exactly the inverse image of `i_F` recorded by
 `AlgebraicGeometry.Space.restrictionToposHom_inverseImage`. -/
 @[stacks 073M "the direct image of the morphism of sites is the inverse image of i_F"]
-noncomputable def lowerShriekAdjunction (hp : p.IsFiberedInGroupoids)
+noncomputable def lowerShriekAdjunction (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     lowerShriek B S hS F p hp e ⊣
       (restrictionFunctor B S hS F p e).sheafPushforwardContinuous (Type u)
@@ -812,9 +814,9 @@ extension is a pointwise filtered colimit and commutes with fibre products; and 
 étale charts cover the final object, which gives `i_{F,!}* = *`. -/
 @[stacks 073M "left exactness of i_F! on sheaves of sets"]
 theorem lowerShriek_preservesFiniteLimits (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     PreservesFiniteLimits (lowerShriek B S hS F p hp e) := by
   let := restrictionFunctor_isContinuous B S hS F p hp e
   let : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p e
@@ -829,9 +831,9 @@ theorem lowerShriek_preservesFiniteLimits (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 073M.** `i_{F,!}` is right exact on sheaves of sets, being a left adjoint. -/
 @[stacks 073M "right exactness of i_F! on sheaves of sets"]
-theorem lowerShriek_preservesFiniteColimits (hp : p.IsFiberedInGroupoids)
+theorem lowerShriek_preservesFiniteColimits (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     PreservesFiniteColimits (lowerShriek B S hS F p hp e) := by
   let := restrictionFunctor_isContinuous B S hS F p hp e
   let := (lowerShriekAdjunction B S hS F p hp e).isLeftAdjoint
@@ -842,9 +844,9 @@ theorem lowerShriek_preservesFiniteColimits (hp : p.IsFiberedInGroupoids)
 `i_{F,!}`. -/
 @[stacks 073M "the functor from the small etale site defines a morphism of sites"]
 theorem restrictionFunctor_isMorphismOfSites (hF : IsAlgebraicSpace B S hS F)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsMorphismOfSites.{u} (restrictionFunctor B S hS F p e)
       (SmallEtale.topology B S hS F)
       (BigFppfOver.associatedTopology B S hS p .etale) := by
@@ -860,15 +862,15 @@ composite is the identity exactly when the unit `ℱ ⟶ i_F^{-1} i_{F,!} ℱ` o
 is an isomorphism. That holds because the functor `F_étale ⥤ 𝒳` is continuous, cocontinuous and
 fully faithful, which presents the small étale topos of `F` as a subtopos of that of `𝒳`. -/
 @[stacks 073M "the unit of i_F! ⊣ i_F^{-1} is an isomorphism, so π_F ∘ i_F = id"]
-theorem lowerShriekAdjunction_unit_isIso (hp : p.IsFiberedInGroupoids)
+theorem lowerShriekAdjunction_unit_isIso (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     IsIso (lowerShriekAdjunction B S hS F p hp e).unit := by
   let _ := restrictionFunctor_isContinuous B S hS F p hp e
   let _ := restrictionFunctor_isCocontinuous B S hS F p hp e
   let _ := hasPointwiseRightKanExtension_restrictionFunctor_op B S hS F p e
-  exact Functor.isIso_unit_of_sheafPushforwardContinuous
+  exact CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous
     (restrictionFunctor B S hS F p e) (Type u) _ _
     (lowerShriekAdjunction B S hS F p hp e)
 
@@ -877,3 +879,4 @@ end LowerShriek
 end AlgebraicGeometry.Space
 
 end
+end Stacks

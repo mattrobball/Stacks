@@ -55,23 +55,25 @@ it vanishes by Stacks 09DA (`CommAlgCat.isZero_cone_fundamentalMor_of_ringEquiv_
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section CrossUniverse
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v₁ v₂
 
@@ -127,6 +129,7 @@ end CrossUniverse
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v' u' w' z'
 
@@ -144,7 +147,7 @@ variable {C : Type u'} [Category.{v'} C] (J : GrothendieckTopology C)
   {A B D A₂ : Sheaf J CommRingCat.{max u' v' w'}} (g : A ⟶ B) (h : B ⟶ D) {f₂ : A₂ ⟶ D}
   (a : A ⟶ A₂) (hsq : (g ≫ h) ≫ 𝟙 D = a ≫ f₂)
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **The cone of `L_{B/A} ⊗ D ⟶ L_{D/A} ⟶ L_{D/A₂}` vanishes at a point** at which the four stalk
 rings are those of a Tor independent square with a weakly étale comparison (Stacks 09DA, 09DL),
 for a change of base along a map of rings `a : A ⟶ A₂` over `D`. -/
@@ -238,8 +241,9 @@ theorem isZero_derivedModuleFiber_of_ringEquiv_of_torIndependent
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z W : AlgebraicSpaces B S hS}
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -706,7 +710,7 @@ family of points of the model. -/
 theorem isIso_modelCotangentBaseChangeMap (hpb : IsPullback p q f g)
     (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :
     IsIso (modelCotangentBaseChangeMap hpb.w) := by
-  obtain ⟨M, β, γ, hT⟩ := distinguished_cocone_triangle (modelCotangentBaseChangeMap hpb.w)
+  obtain ⟨M, β, γ, hT⟩ := Pretriangulated.distinguished_cocone_triangle (modelCotangentBaseChangeMap hpb.w)
   refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 ?_
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   intro i
@@ -762,3 +766,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

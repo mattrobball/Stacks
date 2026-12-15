@@ -43,11 +43,12 @@ codimension is `δ(η) - δ(ζ) = n - (n - 2)` (Stacks 02IA), `η` the generic p
 * [Stacks Project, Tag 02IA](https://stacks.math.columbia.edu/tag/02IA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 universe u
 
@@ -91,6 +92,7 @@ theorem codimension_closureSingleton_eq_toNat_sub {A : Type*} [TopologicalSpace 
 end TopologicalSpace
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -144,7 +146,7 @@ theorem codimension_integralClosedSubspaceSupport_eq_toNat_sub {n : ℤ}
         (Y.genericPoint D.site D.base D.base_mem)) :=
     IrreducibleCloseds.ext
       (isGenericPoint_pointsMap_genericPoint D.site D.base D.base_mem hX.1 Y).symm
-  rw [hsupp, codimension_closureSingleton_eq_toNat_sub
+  rw [hsupp, TopologicalSpace.codimension_closureSingleton_eq_toNat_sub
     (deltaDimensionFunction D sX hX) (_root_.genericPoint (points D.site D.base D.base_mem X)) _
     (genericPoint_spec _), deltaDimensionFunction_genericPoint_eq D sX hX hint hn,
     deltaDimensionFunction_apply]
@@ -193,23 +195,23 @@ theorem ringKrullDim_stalk_chartScheme_eq_two {n : ℤ}
   rfl
 
 /-- The scheme of an étale chart of an integral algebraic space is reduced. -/
-theorem isReduced_chartScheme_of_isIntegralSpace {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isReduced_chartScheme_of_isIntegralSpace {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hint : IsIntegralSpace B S hS F) (V : SmallEtale B S hS F) :
-    IsReduced (chartScheme V) :=
-  (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} => IsReduced T) hF).mp hint.1
+    AlgebraicGeometry.IsReduced (chartScheme V) :=
+  (exists_atlas_iff_forall_etale B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hF).mp hint.1
     V.obj.left V.obj.hom V.property
 
 include hX in
 /-- The scheme of an étale chart of a good algebraic space is locally Noetherian. -/
 theorem isLocallyNoetherian_chartScheme_of_isGood (V : SmallEtale D.site D.base D.base_mem X) :
-    IsLocallyNoetherian (chartScheme V) :=
+    AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) :=
   (exists_atlas_iff_forall_etale D.site D.base D.base_mem X
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) hX.1).mp
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX.1).mp
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sX hX) V.obj.left V.obj.hom V.property
 
 /-- The local ring of an étale chart of an integral algebraic space is reduced. -/
-theorem isReduced_stalk_chartScheme_of_isIntegralSpace {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isReduced_stalk_chartScheme_of_isIntegralSpace {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hint : IsIntegralSpace B S hS F) (V : SmallEtale B S hS F) (u : chartScheme V) :
     _root_.IsReduced ((chartScheme V).presheaf.stalk u) :=
@@ -226,3 +228,4 @@ theorem isNoetherianRing_stalk_chartScheme_of_isGood (V : SmallEtale D.site D.ba
 end AlgebraicGeometry.Space
 
 end
+end Stacks

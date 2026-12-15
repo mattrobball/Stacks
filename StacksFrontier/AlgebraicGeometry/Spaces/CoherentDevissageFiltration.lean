@@ -81,6 +81,7 @@ category.  That is the `Splice` section below; it uses only
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -88,11 +89,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Filtrations by subobjects with prescribed quotients
 
@@ -103,7 +105,7 @@ and splicing a filtration of a subobject `A` of `M` with a filtration of `M / A`
 
 namespace Splice
 
-open CategoryTheory.Subobject CategoryTheory.Abelian.Subobject
+open _root_.CategoryTheory.Subobject CategoryTheory.Abelian.Subobject
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -182,11 +184,11 @@ def Filtration.ofIso (hQ : IsoClosed Q) (hP : IsoClosed P) {M N : C} (e : M ≅ 
   len := F.len
   sub k := (Subobject.map e.hom).obj (F.sub k)
   mono _ _ h := (Subobject.map e.hom).monotone (F.mono h)
-  isZero := F.isZero.of_iso (mapObjIso e.hom (F.sub 0))
+  isZero := F.isZero.of_iso (CategoryTheory.Subobject.mapObjIso e.hom (F.sub 0))
   isIso := by
     rw [isIso_arrow_iff_eq_top, (isIso_arrow_iff_eq_top (F.sub F.len)).1 F.isIso,
       Subobject.map_top, Subobject.mk_eq_top_of_isIso]
-  term k := hQ (mapObjIso e.hom (F.sub k)).symm (F.term k)
+  term k := hQ (CategoryTheory.Subobject.mapObjIso e.hom (F.sub k)).symm (F.term k)
   quot k hk := step_map hP e.hom (F.quot k hk)
 
 /-- The preimage of a subobject along an epimorphism satisfies an extension-closed,
@@ -201,7 +203,7 @@ theorem q_pullback (hQ : IsoClosed Q)
   refine hQext (ShortComplex.mk
     (Subobject.ofLE _ _ ((Subobject.pullback g).monotone (bot_le : (⊥ : Subobject E) ≤ Y)))
     (pullbackπ g Y ≫ cokernel.π (Subobject.ofLE (⊥ : Subobject E) Y bot_le))
-    (by rw [ofLE_pullback_comp_pullbackπ_assoc g (bot_le : (⊥ : Subobject E) ≤ Y),
+    (by rw [CategoryTheory.Subobject.ofLE_pullback_comp_pullbackπ_assoc g (bot_le : (⊥ : Subobject E) ≤ Y),
       cokernel.condition, comp_zero])) ?_ hker ?_
   · exact ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ hcol)
       inferInstance (epi_of_isColimit_cofork hcol)
@@ -226,7 +228,7 @@ theorem spliceSub_of_le (k : ℕ) (h : k ≤ a) :
 /-- The preimage of the bottom subobject along `M ⟶ M / A` is `A`. -/
 theorem pullback_cokernelπ_bot :
     (Subobject.pullback (cokernel.π A.arrow)).obj ⊥ = A := by
-  rw [Subobject.pullback_bot, ← imageSubobject_eq_kernelSubobject, imageSubobject_mono,
+  rw [CategoryTheory.Subobject.pullback_bot, ← imageSubobject_eq_kernelSubobject, imageSubobject_mono,
     Subobject.mk_arrow]
 
 /-- Above the cut-off the concatenation is the preimage of the second family; at the cut-off
@@ -236,7 +238,7 @@ theorem spliceSub_of_ge (h₁ : s₁ a = ⊤) (h₂ : s₂ 0 = ⊥) (k : ℕ) (h
     spliceSub A a s₁ s₂ k =
       (Subobject.pullback (cokernel.π A.arrow)).obj (s₂ (k - a)) := by
   rcases eq_or_lt_of_le h with rfl | hlt
-  · rw [spliceSub_of_le A a s₁ s₂ a le_rfl, h₁, map_arrow_top, Nat.sub_self, h₂,
+  · rw [spliceSub_of_le A a s₁ s₂ a le_rfl, h₁, CategoryTheory.Subobject.map_arrow_top, Nat.sub_self, h₂,
       pullback_cokernelπ_bot]
   · simp only [spliceSub, show ¬ k ≤ a by omega, ite_false]
 
@@ -268,12 +270,12 @@ def Filtration.splice (hQ : IsoClosed Q) (hP : IsoClosed P)
     · rw [hge k (by omega), hge (k + 1) (by omega)]
       exact (Subobject.pullback _).monotone (F₂.mono (by omega))
   · rw [hle 0 (Nat.zero_le _)]
-    exact F₁.isZero.of_iso (mapObjIso A.arrow (F₁.sub 0))
+    exact F₁.isZero.of_iso (CategoryTheory.Subobject.mapObjIso A.arrow (F₁.sub 0))
   · rw [hge (F₁.len + F₂.len) (by omega), Nat.add_sub_cancel_left, isIso_arrow_iff_eq_top,
       (isIso_arrow_iff_eq_top (F₂.sub F₂.len)).1 F₂.isIso, Subobject.pullback_top]
   · by_cases hk : k ≤ F₁.len
     · rw [hle k hk]
-      exact hQ (mapObjIso A.arrow (F₁.sub k)).symm (F₁.term k)
+      exact hQ (CategoryTheory.Subobject.mapObjIso A.arrow (F₁.sub k)).symm (F₁.term k)
     · rw [hge k (by omega)]
       exact q_pullback hQ hQext _ (by rw [pullback_cokernelπ_bot]; exact hA) _ (F₂.term _)
   · by_cases hk' : k + 1 ≤ F₁.len
@@ -382,7 +384,7 @@ end Splice
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪_X`-modules with sections in the universe of the schemes form an abelian category.
 
@@ -586,7 +588,7 @@ theorem schemeTheoreticSupport_eq_reducedClosedSubspace (X : AlgebraicSpaces B S
     (reducedClosedSubspace B S hS X.obj X.property T hT).ι).2 (by
       rw [range_pointsMap_ι_reducedClosedSubspace, ← hpts]
       exact hsupp.ge)
-  exact Subfunctor.le_of_comp_eq_ι g hg
+  exact CategoryTheory.Subfunctor.le_of_comp_eq_ι g hg
 
 /-- **A coherent module with irreducible support killed by the ideal of the reduced closed
 subspace on its support has a reduced scheme-theoretic support with irreducible space of
@@ -702,7 +704,7 @@ to do.  Otherwise the scheme-theoretic support is that reduced closed subspace `
 reduced with `|Z|` irreducible, and Stacks 07UQ gives an injection `i_*(I^{⊕ r}) → C` whose
 cokernel is supported in the image of a proper closed subset of `|Z|`: the cokernel has the
 filtration, `i_*(I^{⊕ r}) = (i_*I)^{⊕ r}` has the evident one, and the two are spliced. -/
-theorem hasTagFiltration_of_le_annihilatorIdealSheaf (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem hasTagFiltration_of_le_annihilatorIdealSheaf (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hTop X.obj)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) (hTirr : IsIrreducible T)
     (IH : ∀ G : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property G →
@@ -754,7 +756,7 @@ by coherent submodules whose successive quotients are killed by `J`.  Those quot
 filtration of Stacks 07UR by
 `AlgebraicGeometry.Space.hasTagFiltration_of_le_annihilatorIdealSheaf`, and the pieces are
 spliced, from `Jⁿ F` up to `F`. -/
-theorem hasTagFiltration_of_isIrreducible (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem hasTagFiltration_of_isIrreducible (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hTop X.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
     (hirr : IsIrreducible (moduleSupportSet B S hS X F))
@@ -763,11 +765,11 @@ theorem hasTagFiltration_of_isIrreducible (hTop : B.Contains (⊤_ Scheme.{u}))
       HasTagFiltration B S hS X G) :
     HasTagFiltration B S hS X F := by
   have _ : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hX.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hX.2.2⟩
   have hT : IsClosed (moduleSupportSet B S hS X F) := isClosed_moduleSupportSet B S hS X F hF
   set T := moduleSupportSet B S hS X F with hTdef
   set J := reducedIdealSheaf B S hS X T hT with hJdef
-  have hJq : J.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hJq : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) :=
     isQuasicoherentOnSite_reducedIdealSheaf B S hS X T hT
   obtain ⟨n, hn⟩ := (exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus B S hS
     hTop X hX F hF J hJq).2 (idealZeroLocus_reducedIdealSheaf B S hS X T hT).ge
@@ -809,7 +811,7 @@ theorem hasTagFiltration_of_isIrreducible (hTop : B.Contains (⊤_ Scheme.{u}))
 empty support is zero; a reducible support is split by Stacks 07UP and the two filtrations are
 spliced; an irreducible support is
 `AlgebraicGeometry.Space.hasTagFiltration_of_isIrreducible`. -/
-theorem hasTagFiltration_of_isCoherent (hTop : B.Contains (⊤_ Scheme.{u}))
+theorem hasTagFiltration_of_isCoherent (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hTop X.obj)
     (M : Modules.{u, u} B S hS X.obj X.property) (hM : IsCoherent B S hS X.obj X.property M) :
     HasTagFiltration B S hS X M := by
@@ -878,7 +880,7 @@ The filtration is produced as a structure by
 `AlgebraicGeometry.Space.hasTagFiltration_of_isCoherent` and read in this existential form by
 `AlgebraicGeometry.Space.hasIdealDevissage_of_hasTagFiltration`. -/
 @[stacks 07UR]
-theorem hasIdealDevissage_of_isCoherent (terminal : B.Contains (⊤_ Scheme.{u}))
+theorem hasIdealDevissage_of_isCoherent (terminal : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (noeth : IsNoetherian B S hS terminal X.obj)
     (M : Modules.{u, u} B S hS X.obj X.property) (coh : IsCoherent B S hS X.obj X.property M) :
     HasIdealDevissage B S hS X M :=
@@ -888,3 +890,4 @@ theorem hasIdealDevissage_of_isCoherent (terminal : B.Contains (⊤_ Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

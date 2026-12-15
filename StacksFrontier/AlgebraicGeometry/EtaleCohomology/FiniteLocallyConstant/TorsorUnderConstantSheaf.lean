@@ -154,12 +154,12 @@ namespace AlgebraicGeometry
 
 open Stacks.Cohomology.Torsors
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (M : AddCommGrpCat.{u + 1}) [Finite M]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (M : AddCommGrpCat.{u + 1}) [Finite M]
   [HasSheafify X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}]
 
 /-- **A torsor under a finite constant abelian sheaf on the small étale site is finite locally
 constant.** -/
-theorem isFiniteLocallyConstant_abelianTorsor_smallEtaleTopology
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyConstant_abelianTorsor_smallEtaleTopology
     (F : AbelianTorsor
       ((constantSheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M)) :
     IsFiniteLocallyConstant X.obj.smallEtaleTopology
@@ -172,16 +172,16 @@ theorem isFiniteLocallyConstant_abelianTorsor_smallEtaleTopology
 
 /-- **A torsor under a finite constant abelian sheaf on the small étale site is represented by a
 scheme finite étale over the base.** -/
-theorem exists_finiteEtale_representing_abelianTorsor
+theorem _root_.Stacks.AlgebraicGeometry.exists_finiteEtale_representing_abelianTorsor
     (F : AbelianTorsor
       ((constantSheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M)) :
-    ∃ U : SmallEtale B X.obj X.property, IsFinite (B.inclusion.map U.obj.hom) ∧
-      Nonempty ((SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj
+    ∃ U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property, IsFinite (B.inclusion.map U.obj.hom) ∧
+      Nonempty ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (Type (u + 1))).inverse.obj
           ⟨F.val.presheaf, F.val.isSheaf⟩ ≅
-        (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) :=
+        (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U) :=
   (Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable B X _).mp
-    ((SmallEtale.isFiniteLocallyConstant_sheafEquiv_inverse_iff B X _).mpr
-      (isFiniteLocallyConstant_abelianTorsor_smallEtaleTopology B X M F))
+    ((Stacks.AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_sheafEquiv_inverse_iff B X _).mpr
+      (Stacks.AlgebraicGeometry.isFiniteLocallyConstant_abelianTorsor_smallEtaleTopology B X M F))
 
 end AlgebraicGeometry
 

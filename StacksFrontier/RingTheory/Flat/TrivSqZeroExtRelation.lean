@@ -25,16 +25,18 @@ linear independence of the `b_j` forces those residues to vanish, so every `a_{j
 * `TrivSqZeroExt.mem_ker_fst_smul_top_of_sum_inr_smul_eq_zero`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TrivSqZeroExt
+open scoped _root_.TrivSqZeroExt
 
 variable {k : Type*} [Field k] {M : Type*} [AddCommGroup M] [Module k M] [Module kᵐᵒᵖ M]
   [IsCentralScalar k M]
 
 /-- The square of the inclusion of `M`: `inr m * x = inr (x.fst • m)` in `k[M]`. -/
 theorem inr_mul_eq (m : M) (x : TrivSqZeroExt k M) :
-    inr m * x = inr (x.fst • m) := by
+    _root_.TrivSqZeroExt.inr m * x = _root_.TrivSqZeroExt.inr (x.fst • m) := by
   ext
   · simp
   · simp [op_smul_eq_smul]
@@ -46,13 +48,13 @@ elements of `N`. -/
 theorem mem_ker_fst_smul_top_of_sum_inr_smul_eq_zero {N : Type*} [AddCommGroup N]
     [Module (TrivSqZeroExt k M) N] [Module.Flat (TrivSqZeroExt k M) N]
     {ι : Type*} [Fintype ι] (b : Module.Basis ι k M) (n : ι → N)
-    (h : ∑ j, (inr (b j) : TrivSqZeroExt k M) • n j = 0) (j : ι) :
-    n j ∈ (RingHom.ker (fstHom k k M)) • (⊤ : Submodule (TrivSqZeroExt k M) N) := by
+    (h : ∑ j, (_root_.TrivSqZeroExt.inr (b j) : TrivSqZeroExt k M) • n j = 0) (j : ι) :
+    n j ∈ (RingHom.ker (_root_.TrivSqZeroExt.fstHom k k M)) • (⊤ : Submodule (TrivSqZeroExt k M) N) := by
   obtain ⟨l, a, y, hx, hrel⟩ := Module.Flat.isTrivialRelation_of_sum_smul_eq_zero h
   have hfst : ∀ i l', (a i l').fst = 0 := by
     intro i l'
     have h2 := congrArg TrivSqZeroExt.snd (hrel l')
-    simp only [inr_mul_eq, snd_sum, snd_inr, snd_zero] at h2
+    simp only [inr_mul_eq, _root_.TrivSqZeroExt.snd_sum, _root_.TrivSqZeroExt.snd_inr, _root_.TrivSqZeroExt.snd_zero] at h2
     exact (Fintype.linearIndependent_iff.mp b.linearIndependent (fun i => (a i l').fst) h2) i
   rw [hx j]
   refine Submodule.sum_mem _ fun l' _ => Submodule.smul_mem_smul ?_ Submodule.mem_top
@@ -61,3 +63,4 @@ theorem mem_ker_fst_smul_top_of_sum_inr_smul_eq_zero {N : Type*} [AddCommGroup N
 end TrivSqZeroExt
 
 end
+end Stacks

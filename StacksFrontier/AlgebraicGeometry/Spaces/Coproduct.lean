@@ -34,13 +34,15 @@ small index type it is therefore a coproduct in the category of all schemes.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {κ : Cardinal.{u}}
 
@@ -51,7 +53,7 @@ lemma schemeSizeBelow_isClosedUnderColimitsOfShape_discrete (hκ : ℵ₀ < κ)
   apply ObjectProperty.IsClosedUnderColimitsOfShape.mk'
   intro X hX
   rcases hX with ⟨F, hF⟩
-  change (colimit F).size < κ
+  change (AlgebraicGeometry.Scheme.size (colimit F)) < κ
   rw [Scheme.size_congr (HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := F)))]
   exact Scheme.size_sigmaObj_lt hκ hcof hι _ fun i => hF ⟨i⟩
 
@@ -77,55 +79,55 @@ instance schemeSizeBelow_isClosedUnderColimitsOfShape_pempty (B : BigFppfSite.{u
 /-! ### Binary coproducts of schemes as clopen decompositions -/
 
 /-- A binary coproduct cocone of schemes is, up to isomorphism, the standard one. -/
-lemma exists_iso_of_isColimit_binaryCofan {X Y P : Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
+lemma exists_iso_of_isColimit_binaryCofan {X Y P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
     (hc : IsColimit (BinaryCofan.mk f g)) :
-    ∃ e : (X ⨿ Y : Scheme.{u}) ≅ P,
+    ∃ e : (X ⨿ Y : AlgebraicGeometry.Scheme.{u}) ≅ P,
       Limits.coprod.inl ≫ e.hom = f ∧ Limits.coprod.inr ≫ e.hom = g :=
   ⟨(coprodIsCoprod X Y).coconePointUniqueUpToIso hc,
     (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_hom hc ⟨WalkingPair.left⟩,
     (coprodIsCoprod X Y).comp_coconePointUniqueUpToIso_hom hc ⟨WalkingPair.right⟩⟩
 
 /-- In any binary coproduct cocone of schemes the left injection is an open immersion. -/
-lemma isOpenImmersion_left_of_isColimit_binaryCofan {X Y P : Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
-    (hc : IsColimit (BinaryCofan.mk f g)) : IsOpenImmersion f := by
+lemma isOpenImmersion_left_of_isColimit_binaryCofan {X Y P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
+    (hc : IsColimit (BinaryCofan.mk f g)) : AlgebraicGeometry.IsOpenImmersion f := by
   obtain ⟨e, hl, -⟩ := exists_iso_of_isColimit_binaryCofan hc
   exact hl ▸ inferInstance
 
 /-- In any binary coproduct cocone of schemes the right injection is an open immersion. -/
-lemma isOpenImmersion_right_of_isColimit_binaryCofan {X Y P : Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
-    (hc : IsColimit (BinaryCofan.mk f g)) : IsOpenImmersion g := by
+lemma isOpenImmersion_right_of_isColimit_binaryCofan {X Y P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
+    (hc : IsColimit (BinaryCofan.mk f g)) : AlgebraicGeometry.IsOpenImmersion g := by
   obtain ⟨e, -, hr⟩ := exists_iso_of_isColimit_binaryCofan hc
   exact hr ▸ inferInstance
 
 /-- The two injections of a binary coproduct cocone of schemes never take the same value. -/
-lemma ne_of_isColimit_binaryCofan {X Y P : Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
+lemma ne_of_isColimit_binaryCofan {X Y P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ P} {g : Y ⟶ P}
     (hc : IsColimit (BinaryCofan.mk f g)) (a : X) (b : Y) : f a ≠ g b := by
   obtain ⟨e, hl, hr⟩ := exists_iso_of_isColimit_binaryCofan hc
   intro h
-  rw [← hl, ← hr, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at h
-  exact inl_ne_inr X Y a b (e.hom.homeomorph.injective h)
+  rw [← hl, ← hr, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
+  exact AlgebraicGeometry.inl_ne_inr X Y a b (e.hom.homeomorph.injective h)
 
 /-- The images of the two injections of a binary coproduct cocone of schemes cover the
 coproduct. -/
-lemma exists_eq_or_exists_eq_of_isColimit_binaryCofan {X Y P : Scheme.{u}} {f : X ⟶ P}
+lemma exists_eq_or_exists_eq_of_isColimit_binaryCofan {X Y P : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ P}
     {g : Y ⟶ P} (hc : IsColimit (BinaryCofan.mk f g)) (x : P) :
     (∃ a, f a = x) ∨ (∃ b, g b = x) := by
   obtain ⟨e, hl, hr⟩ := exists_iso_of_isColimit_binaryCofan hc
   obtain ⟨y, rfl⟩ := e.hom.homeomorph.surjective x
-  obtain ⟨z, hz⟩ := (coprodMk X Y).surjective y
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.coprodMk X Y).surjective y
   cases z with
   | inl a =>
       refine Or.inl ⟨a, ?_⟩
-      rw [← hl, Scheme.Hom.comp_apply, ← coprodMk_inl, hz]
+      rw [← hl, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.coprodMk_inl, hz]
       rfl
   | inr b =>
       refine Or.inr ⟨b, ?_⟩
-      rw [← hr, Scheme.Hom.comp_apply, ← coprodMk_inr, hz]
+      rw [← hr, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.coprodMk_inr, hz]
       rfl
 
 section Over
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf site over `S` has a final object. -/
 instance hasTerminal_bigFppfOver : HasTerminal (BigFppfOver B S hS) :=
@@ -147,7 +149,7 @@ end Over
 
 section Restrict
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The functor to schemes from the big fppf site over `S` is faithful. -/
 instance faithful_bigFppfOverToScheme : (BigFppfOver.toScheme B S hS).Faithful := by
@@ -159,7 +161,7 @@ lies in the open subscheme factors through the inclusion. -/
 lemma exists_restrict_bigFppfOver (X : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj X).Opens) :
     ∃ (Y : BigFppfOver B S hS) (f : Y ⟶ X),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map f) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map f) = (W : Set _) ∧
         ∀ {X' : BigFppfOver B S hS} (g : X' ⟶ X),
           Set.range ((BigFppfOver.toScheme B S hS).map g) ⊆ (W : Set _) →
@@ -167,24 +169,24 @@ lemma exists_restrict_bigFppfOver (X : BigFppfOver B S hS)
   refine ⟨Over.mk (show (⟨W.toScheme,
       Scheme.size_lt_of_isOpenImmersion W.ι X.left.property⟩ : B.Schemes) ⟶ B.obj hS from
       ObjectProperty.homMk W.ι ≫ X.hom), Over.homMk (ObjectProperty.homMk W.ι) rfl, ?_, ?_, ?_⟩
-  · exact inferInstanceAs (IsOpenImmersion W.ι)
+  · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion W.ι)
   · exact W.range_ι
   · intro X' g hg
     have hr : Set.range ((BigFppfOver.toScheme B S hS).map g) ⊆ Set.range W.ι := by
       rwa [W.range_ι]
     refine ⟨Over.homMk (ObjectProperty.homMk
-      (IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr)) ?_, ?_⟩
+      (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr)) ?_, ?_⟩
     · refine B.inclusion.map_injective ?_
       have hw := congrArg B.inclusion.map (Over.w g)
       simp only [Functor.map_comp] at hw ⊢
-      change (IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr ≫ W.ι) ≫
+      change (AlgebraicGeometry.IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr ≫ W.ι) ≫
         B.inclusion.map X.hom = B.inclusion.map X'.hom
-      rw [IsOpenImmersion.lift_fac]
+      rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
       exact hw
     · refine (BigFppfOver.toScheme B S hS).map_injective ?_
       rw [Functor.map_comp]
-      change IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr ≫ W.ι = _
-      exact IsOpenImmersion.lift_fac _ _ hr
+      change AlgebraicGeometry.IsOpenImmersion.lift W.ι ((BigFppfOver.toScheme B S hS).map g) hr ≫ W.ι = _
+      exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hr
 
 end Restrict
 
@@ -192,7 +194,7 @@ end Restrict
 
 section Colimit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type v} {U : I → BigFppfOver B S hS} {V : BigFppfOver B S hS}
   {j : ∀ i, U i ⟶ V}
 
@@ -238,9 +240,9 @@ private theorem toScheme_map_ne_of_comp_eq_inl_inr {P Q : BigFppfOver B S hS} {c
     (BigFppfOver.toScheme B S hS).map a x ≠ (BigFppfOver.toScheme B S hS).map b y := by
   intro h
   have h₁ := congrArg ((BigFppfOver.toScheme B S hS).map c) h
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
-    ha, hb, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply,
-    Scheme.Hom.comp_apply] at h₁
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Functor.map_comp,
+    ha, hb, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    AlgebraicGeometry.Scheme.Hom.comp_apply] at h₁
   exact ne_of_isColimit_binaryCofan (isColimitBinaryCofanToSchemeMap V V) _ _ h₁
 
 /-- Distinct members of a colimit cofan in the big fppf site over `S` have disjoint images
@@ -259,17 +261,17 @@ open subscheme of `V`, on underlying schemes. -/
 lemma exists_isOpenImmersion_factorisation_of_isColimit_cofan
     (hV : IsColimit (Cofan.mk V j)) (i₀ : I) :
     ∃ (Y : BigFppfOver B S hS) (q : Y ⟶ V) (a : U i₀ ⟶ Y),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map q) ∧
         IsIso ((BigFppfOver.toScheme B S hS).map a) ∧ a ≫ q = j i₀ := by
   classical
-  have hinl : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+  have hinl : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
       (Limits.coprod.inl : V ⟶ V ⨿ V)) :=
     isOpenImmersion_left_of_isColimit_binaryCofan (isColimitBinaryCofanToSchemeMap V V)
-  have hq : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+  have hq : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
       (Limits.pullback.fst (cofanSel hV i₀) (Limits.coprod.inl : V ⟶ V ⨿ V))) := by
     rw [← PreservesPullback.iso_hom_fst (BigFppfOver.toScheme B S hS) (cofanSel hV i₀)
       (Limits.coprod.inl : V ⟶ V ⨿ V)]
-    exact IsOpenImmersion.comp _ _
+    exact AlgebraicGeometry.IsOpenImmersion.comp _ _
   have hdisj : ∀ (y : (BigFppfOver.toScheme B S hS).obj
         (Limits.pullback (cofanSel hV i₀) (Limits.coprod.inl : V ⟶ V ⨿ V)))
       (t : (BigFppfOver.toScheme B S hS).obj
@@ -296,7 +298,7 @@ lemma exists_isOpenImmersion_factorisation_of_isColimit_cofan
       simp [hgi₀, hd]
     · simp [hg, h, hd]
   have hχi₀ : j i₀ ≫ χ = Limits.coprod.inl := by rw [hfac i₀, hgi₀]
-  have hinlW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (Limits.coprod.inl :
+  have hinlW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (Limits.coprod.inl :
       U i₀ ⟶ U i₀ ⨿ Limits.pullback (cofanSel hV i₀)
         (Limits.coprod.inr : V ⟶ V ⨿ V))) :=
     isOpenImmersion_left_of_isColimit_binaryCofan
@@ -319,7 +321,7 @@ lemma exists_isOpenImmersion_factorisation_of_isColimit_cofan
           (BigFppfOver.toScheme B S hS).map d
             ((BigFppfOver.toScheme B S hS).map (Limits.pullback.fst (cofanSel hV i₀)
               (Limits.coprod.inl : V ⟶ V ⨿ V) ≫ χ) y) := by
-        rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, Category.assoc, hdχ, Category.comp_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, Category.assoc, hdχ, Category.comp_id]
       have e2 : (BigFppfOver.toScheme B S hS).map d
             ((BigFppfOver.toScheme B S hS).map (Limits.coprod.inr :
               Limits.pullback (cofanSel hV i₀) (Limits.coprod.inr : V ⟶ V ⨿ V) ⟶
@@ -327,23 +329,23 @@ lemma exists_isOpenImmersion_factorisation_of_isColimit_cofan
                   (Limits.coprod.inr : V ⟶ V ⨿ V)) t) =
           (BigFppfOver.toScheme B S hS).map
             (Limits.pullback.fst (cofanSel hV i₀) (Limits.coprod.inr : V ⟶ V ⨿ V)) t := by
-        rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hd, Limits.coprod.inr_desc]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hd, Limits.coprod.inr_desc]
       rw [e1, ← ht, e2]
   obtain ⟨ρ, hρfac⟩ : ∃ ρ, ρ ≫ (BigFppfOver.toScheme B S hS).map (Limits.coprod.inl :
       U i₀ ⟶ U i₀ ⨿ Limits.pullback (cofanSel hV i₀)
         (Limits.coprod.inr : V ⟶ V ⨿ V)) =
       (BigFppfOver.toScheme B S hS).map (Limits.pullback.fst (cofanSel hV i₀)
         (Limits.coprod.inl : V ⟶ V ⨿ V) ≫ χ) :=
-    ⟨IsOpenImmersion.lift _ _ hrange, IsOpenImmersion.lift_fac _ _ hrange⟩
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift _ _ hrange, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange⟩
   have hai : Limits.pullback.lift (j i₀) (j i₀) (cofanSel_fac_self hV i₀) ≫
       Limits.pullback.fst (cofanSel hV i₀) (Limits.coprod.inl : V ⟶ V ⨿ V) = j i₀ :=
     Limits.pullback.lift_fst _ _ _
   have hmonoW : Mono ((BigFppfOver.toScheme B S hS).map (Limits.coprod.inl :
       U i₀ ⟶ U i₀ ⨿ Limits.pullback (cofanSel hV i₀)
-        (Limits.coprod.inr : V ⟶ V ⨿ V))) := IsOpenImmersion.mono _
+        (Limits.coprod.inr : V ⟶ V ⨿ V))) := AlgebraicGeometry.IsOpenImmersion.mono _
   have hmonoq : Mono ((BigFppfOver.toScheme B S hS).map
       (Limits.pullback.fst (cofanSel hV i₀) (Limits.coprod.inl : V ⟶ V ⨿ V))) :=
-    IsOpenImmersion.mono _
+    AlgebraicGeometry.IsOpenImmersion.mono _
   refine ⟨Limits.pullback (cofanSel hV i₀) (Limits.coprod.inl : V ⟶ V ⨿ V),
     Limits.pullback.fst _ _,
     Limits.pullback.lift (j i₀) (j i₀) (cofanSel_fac_self hV i₀), hq, ⟨ρ, ?_, ?_⟩, hai⟩
@@ -366,18 +368,18 @@ lemma exists_isOpenImmersion_factorisation_of_isColimit_cofan
 /-- Each member of a colimit cofan in the big fppf site over `S` is an open immersion on
 underlying schemes. -/
 lemma isOpenImmersion_toScheme_map_cofan (hV : IsColimit (Cofan.mk V j)) (i₀ : I) :
-    IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i₀)) := by
+    AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i₀)) := by
   obtain ⟨Y, q, a, hq, ha, hfac⟩ :=
     exists_isOpenImmersion_factorisation_of_isColimit_cofan hV i₀
   rw [← hfac, Functor.map_comp]
-  exact IsOpenImmersion.comp _ _
+  exact AlgebraicGeometry.IsOpenImmersion.comp _ _
 
 /-- The members of a colimit cofan in the big fppf site over `S` jointly cover `V` on
 underlying schemes. -/
 lemma iUnion_range_toScheme_map_cofan (hV : IsColimit (Cofan.mk V j)) :
     (⋃ i, Set.range ((BigFppfOver.toScheme B S hS).map (j i))) = Set.univ := by
   classical
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
   have hopen : IsOpen (⋃ i, Set.range ((BigFppfOver.toScheme B S hS).map (j i))) :=
     isOpen_iUnion fun i => (hoi i).base_open.isOpen_range
@@ -393,7 +395,7 @@ lemma iUnion_range_toScheme_map_cofan (hV : IsColimit (Cofan.mk V j)) :
   have hsurj : Set.range ((BigFppfOver.toScheme B S hS).map f) = Set.univ := by
     refine Set.eq_univ_of_forall fun x => ?_
     refine ⟨(BigFppfOver.toScheme B S hS).map (Cofan.IsColimit.desc hV k) x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hsec]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hsec]
     simp
   exact hfr.symm.trans hsurj
 
@@ -402,12 +404,12 @@ cofan in the category of all schemes. -/
 lemma nonempty_isColimit_cofan_toScheme [Small.{u} I] (hV : IsColimit (Cofan.mk V j)) :
     Nonempty (IsColimit (Cofan.mk ((BigFppfOver.toScheme B S hS).obj V)
       fun i => (BigFppfOver.toScheme B S hS).map (j i))) := by
-  have hoi : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
+  have hoi : ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i =>
     isOpenImmersion_toScheme_map_cofan hV i
-  refine nonempty_isColimit_cofanMk_of _ ?_ ?_
+  refine AlgebraicGeometry.nonempty_isColimit_cofanMk_of _ ?_ ?_
   · refine TopologicalSpace.Opens.ext ?_
     rw [TopologicalSpace.Opens.coe_iSup, TopologicalSpace.Opens.coe_top]
-    simpa only [Scheme.Hom.coe_opensRange] using iUnion_range_toScheme_map_cofan hV
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using iUnion_range_toScheme_map_cofan hV
   · intro i i' hii'
     simp only [Function.onFun]
     rw [← TopologicalSpace.Opens.coe_disjoint, Set.disjoint_iff_inter_eq_empty]
@@ -421,3 +423,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

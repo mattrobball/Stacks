@@ -21,15 +21,17 @@ with `q`.
   by the kernel pair of `q` is equalized by every pair of maps `Z ⟶ A` equalized by `q`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -39,11 +41,11 @@ on `A` with equal pullbacks along `r₁` and `r₂`, then `sA` has equal pullbac
 theorem gamma_eq_of_isPullback_kernelPair {A R : BigFppfOver B S hS} (q : yoneda.obj A ⟶ F)
     (r₁ r₂ : R ⟶ A) (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) q q)
     (sA : Γ((BigFppfOver.toScheme B S hS).obj A, ⊤))
-    (hsA : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r₁).op).hom sA =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r₂).op).hom sA)
+    (hsA : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r₁).op).hom sA =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map r₂).op).hom sA)
     {Z : BigFppfOver B S hS} (h₁ h₂ : Z ⟶ A) (hh : yoneda.map h₁ ≫ q = yoneda.map h₂ ≫ q) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h₁).op).hom sA =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h₂).op).hom sA := by
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h₁).op).hom sA =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h₂).op).hom sA := by
   let Tscheme := BigFppfOver.toScheme B S hS
   obtain ⟨d, hd⟩ := Yoneda.fullyFaithful.map_surjective (hR.lift (yoneda.map h₁) (yoneda.map h₂) hh)
   have hd₁ : d ≫ r₁ = h₁ := Yoneda.fullyFaithful.map_injective (by
@@ -57,3 +59,4 @@ theorem gamma_eq_of_isPullback_kernelPair {A R : BigFppfOver B S hS} (q : yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

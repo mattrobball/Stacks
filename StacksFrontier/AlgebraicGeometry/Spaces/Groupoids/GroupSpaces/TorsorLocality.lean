@@ -62,9 +62,10 @@ preserves finite products. `CategoryTheory.Functor.mapGrp` carries the group law
 * [Stacks Project, Tag 03Y9](https://stacks.math.columbia.edu/tag/03Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u v w
@@ -86,7 +87,7 @@ instance restrictGrpObj (b : B' ⟶ B) (G : Over B) [GrpObj G] :
 group object on the restricted object. -/
 instance restrictModObj (b : B' ⟶ B) (G X : Over B) [GrpObj G] [ModObj G X] :
     ModObj ((Over.pullback b).obj G) ((Over.pullback b).obj X) :=
-  Functor.LaxMonoidal.modObj (Over.pullback b) (restrictGrpObj b G).toMonObj rfl rfl
+  CategoryTheory.Functor.LaxMonoidal.modObj (Over.pullback b) (restrictGrpObj b G).toMonObj rfl rfl
 
 /-- The restriction of a pseudo-torsor along a morphism of the base is a pseudo-torsor under the
 restricted group object. -/
@@ -95,7 +96,7 @@ theorem isPseudoTorsor_restrict (b : B' ⟶ B) (G X : Over B) [GrpObj G] [ModObj
     IsPseudoTorsor ((Over.pullback b).obj G) ((Over.pullback b).obj X) := by
   have : IsIso (ModObj.leftSMul G X) := h
   change IsIso (ModObj.leftSMul ((Over.pullback b).obj G) ((Over.pullback b).obj X))
-  rw [Functor.LaxMonoidal.mapModObj_leftSMul (Over.pullback b) (X := X)
+  rw [CategoryTheory.Functor.LaxMonoidal.mapModObj_leftSMul (Over.pullback b) (X := X)
     (restrictGrpObj b G).toMonObj rfl rfl]
   infer_instance
 
@@ -539,3 +540,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

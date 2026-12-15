@@ -53,15 +53,17 @@ instantiation.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étaleness of morphisms of algebraic spaces over `S` is étale-smooth local on the
 source-and-target. -/
@@ -131,3 +133,4 @@ theorem isUnramified_isEtaleSmoothLocalOnSourceAndTarget :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

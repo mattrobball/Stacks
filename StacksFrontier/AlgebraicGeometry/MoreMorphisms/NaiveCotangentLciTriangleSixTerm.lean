@@ -151,7 +151,7 @@ theorem connecting_comp_homologyMap_eq_homologyδOfTriangle :
 /-- The comparison of Stacks 0E1Z with the sign that replaces the first vertex of the triangle
 of Stacks 0FV3: it is the negative of the canonical map `f^*NL_{Y/Z} ⟶ C(NL_{X/Z} ⟶ NL_{X/Y})[-1]`
 read in `D(𝒪_X)`. -/
-theorem coneComparisonIso_hom (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem coneComparisonIso_hom (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (coneComparisonIso (ringedSpaceHom f) (ringedSpaceHom g)
         (stalkwiseInjectiveOnH₁_of_lci f g hf)).hom =
       -(DerivedCategory.Q.map
@@ -159,7 +159,7 @@ theorem coneComparisonIso_hom (hf : IsLocalCompleteIntersectionMorphism f) :
   rfl
 
 /-- The inverse of that comparison, followed by the canonical map of Stacks 0E1Z, is `-𝟙`. -/
-theorem coneComparisonIso_inv_comp (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem coneComparisonIso_inv_comp (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (coneComparisonIso (ringedSpaceHom f) (ringedSpaceHom g)
           (stalkwiseInjectiveOnH₁_of_lci f g hf)).inv ≫
         DerivedCategory.Q.map
@@ -170,7 +170,7 @@ theorem coneComparisonIso_inv_comp (hf : IsLocalCompleteIntersectionMorphism f) 
 
 /-- The third morphism of the triangle of Stacks 0FV3: the third morphism of the triangle of the
 mapping cocone, followed by the shift of the inverse of the comparison of Stacks 0E1Z. -/
-theorem lciTriangle_mor₃ (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciTriangle_mor₃ (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciTriangle f g hf).mor₃ =
       (triangle (ringedSpaceHom f) (ringedSpaceHom g)).mor₃ ≫
         (CategoryTheory.shiftFunctor _ (1 : ℤ)).map
@@ -185,7 +185,7 @@ theorem lciTriangle_mor₃ (hf : IsLocalCompleteIntersectionMorphism f) :
 of `D(𝒪_X)` with `NL_{X/Z}` the naive cotangent complex of the composite `f ≫ g` and its first
 two morphisms the images under `DerivedCategory.Q` of the two canonical chain maps of
 Stacks 0E44. -/
-def lciSchemeTriangle (hf : IsLocalCompleteIntersectionMorphism f) :
+def lciSchemeTriangle (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     Triangle (DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology (X.toRingedSpace : TopCat)) X.toRingedSpace.sheaf))) :=
@@ -198,13 +198,13 @@ def lciSchemeTriangle (hf : IsLocalCompleteIntersectionMorphism f) :
 
 /-- **The first morphism of the triangle is the canonical map `f^*NL_{Y/Z} ⟶ NL_{X/Z}` of
 Stacks 0E44.** -/
-theorem lciSchemeTriangle_mor₁ (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciSchemeTriangle_mor₁ (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciSchemeTriangle f g hf).mor₁ = DerivedCategory.Q.map (pullbackToTotalMap f g) :=
   rfl
 
 /-- **The second morphism of the triangle is the canonical map `NL_{X/Z} ⟶ NL_{X/Y}` of
 Stacks 0E44.** -/
-theorem lciSchemeTriangle_mor₂ (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciSchemeTriangle_mor₂ (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciSchemeTriangle f g hf).mor₂ = DerivedCategory.Q.map (totalToRelativeMap f g) :=
   rfl
 
@@ -223,9 +223,9 @@ vertex transported along the identification of `NL_{f ≫ g}` with its iterated 
 f^*NL_{Y/Z}[1] of D(O_X) for a complete intersection morphism X -> Y, written over the \
 complexes and the two canonical chain maps of the six-term sequence of 0E44 \
 (lciSchemeTriangle_mor₁, lciSchemeTriangle_mor₂)", sga "6 VIII 2.6" "more general"]
-theorem lciSchemeTriangle_distinguished (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciSchemeTriangle_distinguished (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     lciSchemeTriangle f g hf ∈ distTriang _ :=
-  distTriang_of_iso_obj₂ (lciTriangle_distinguished f g hf)
+  CategoryTheory.Pretriangulated.distTriang_of_iso_obj₂ (lciTriangle_distinguished f g hf)
     (DerivedCategory.Q.mapIso (totalCompIso f g)).symm
     (DerivedCategory.Q.map (pullbackToTotalMap f g))
     (DerivedCategory.Q.map (totalToRelativeMap f g)) _
@@ -241,7 +241,7 @@ theorem lciSchemeTriangle_distinguished (hf : IsLocalCompleteIntersectionMorphis
 triangle of the mapping cocone, followed by the map induced on `H⁰` by the inverse of the
 comparison of Stacks 0E1Z. -/
 @[reassoc]
-theorem δ_lciSchemeTriangle (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem δ_lciSchemeTriangle (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     DerivedCategory.HomologySequence.δ (lciSchemeTriangle f g hf) (-1) 0 (by omega) =
       DerivedCategory.HomologySequence.δ
           (triangle (ringedSpaceHom f) (ringedSpaceHom g)) (-1) 0 (by omega) ≫
@@ -259,7 +259,7 @@ its canonical map; it is the price of the triangle's first morphism being the ca
 @[stacks 0FV3 "the connecting morphism of the triangle, read along H^0 of the canonical map of \
 0E1Z, is the negative of the connecting morphism of the long exact sequence of the triangle of \
 the mapping cocone of NL_{X/Z} -> NL_{X/Y}"]
-theorem δ_lciSchemeTriangle_comp_map (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem δ_lciSchemeTriangle_comp_map (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     DerivedCategory.HomologySequence.δ (lciSchemeTriangle f g hf) (-1) 0 (by omega) ≫
         (DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -304,7 +304,7 @@ connecting morphism and the connecting map of 0E44 are both the connecting morph
 exact sequence of the triangle of the mapping cocone read along H^0 of the canonical map of \
 0E1Z, and the six-term sequence of those arrows is exact at its four interior terms and ends in \
 `-> 0`"]
-theorem lciSchemeTriangle_recovers_sixTerm (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem lciSchemeTriangle_recovers_sixTerm (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     (lciSchemeTriangle f g hf).mor₁ = DerivedCategory.Q.map (pullbackToTotalMap f g) ∧
       (lciSchemeTriangle f g hf).mor₂ = DerivedCategory.Q.map (totalToRelativeMap f g) ∧
       DerivedCategory.HomologySequence.δ (lciSchemeTriangle f g hf) (-1) 0 (by omega) ≫

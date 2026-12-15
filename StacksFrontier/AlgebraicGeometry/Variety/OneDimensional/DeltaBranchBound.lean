@@ -38,13 +38,15 @@ of strictly henselian discrete valuation rings.
 * [Stacks Project, Tag 0C42](https://stacks.math.columbia.edu/tag/0C42)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Ring
+open scoped _root_.Ring
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A linear map out of the base field has range of rank at most one. -/
 private theorem rank_le_one_of_surjective_of_field (k : Type u) [Field k] (M : Type u)
@@ -457,7 +459,7 @@ public theorem exists_isWedge_of_deltaInvariant_eq_numberOfGeometricBranches_sub
   let : Algebra A Ash := D.algebra
   let Ksep := SeparableClosure κ
   let : IsSepClosure κ Ksep := inferInstance
-  let : IsHenselization A Ksep Ash := D.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A Ksep Ash := D.isHenselization
   have hbranches :=
     Ring.numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosure
       A Ksep Ash hA
@@ -657,3 +659,4 @@ public theorem exists_isWedge_of_deltaInvariant_eq_numberOfGeometricBranches_sub
 end Ring
 
 end
+end Stacks

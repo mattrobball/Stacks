@@ -76,11 +76,12 @@ triangles are described by `DGCategory.IsDistinguishedTriangle` — is unconditi
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
 open CategoryTheory.Limits
-open GradedSplitShortExact (connectingHom)
+open _root_.Stacks.DGCategory.GradedSplitShortExact (connectingHom)
 
 universe u v u' v' w
 
@@ -476,3 +477,4 @@ def toCommShiftKIso (hF : F.CommShiftK SA SB) :
 end DGFunctor.CommShiftK
 
 end DGCategory
+end Stacks

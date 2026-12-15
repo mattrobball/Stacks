@@ -116,12 +116,12 @@ power of a pullback with the pullback of the top exterior power, followed by `f^
 canonical map to the reflexive hull. -/
 def exteriorPowerPullbackToPullbackHull {X' X : Scheme.{u}} (f : X' ⟶ X) (Ω : X.Modules)
     (r : ℕ) :
-    Scheme.Modules.exteriorPower ((Scheme.Modules.pullback f).obj Ω) (r : ℤ) ⟶
+    AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback f).obj Ω) (r : ℤ) ⟶
       (Scheme.Modules.pullback f).obj
-        (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
-  (Scheme.Modules.exteriorPowerPullbackIso f Ω (r : ℤ)).inv ≫
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
+  (AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso f Ω (r : ℤ)).inv ≫
     (Scheme.Modules.pullback f).map
-      (toReflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))).val
+      (toReflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))).val
 
 /-- **`(⋀^r f^*Ω)^{**} ⟶ f^*((⋀^r Ω)^{**})`.** Let `X` be an integral regular scheme of
 dimension at most two and let `Ω` be a coherent `𝒪_X`-module which is finite locally free of rank
@@ -141,19 +141,19 @@ invertible module, so the canonical map
 def reflexiveHullExteriorPowerPullbackHom {X' X : Scheme.{u}} (f : X' ⟶ X)
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral X'] [IsLocallyNoetherian X']
     (hX : AlgebraicGeometry.IsRegular X) (hXdim : topologicalKrullDim X ≤ 2)
-    (Ω : X.Modules) [Ω.IsCoherent] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
-    reflexiveHull (Scheme.Modules.exteriorPower
+    (Ω : X.Modules) [(Root.SheafOfModules.IsCoherent Ω)] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback f).obj Ω) (r : ℤ)) ⟶
       (Scheme.Modules.pullback f).obj
-        (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))) :=
   haveI : IsIso (toReflexiveHull ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
     (isReflexive_iff_isIso_toReflexiveHull _).mp
       (isReflexive_pullback_reflexiveHull_exteriorPower f hX hXdim Ω r U hU)
   (reflexiveHullFunctor X').map (exteriorPowerPullbackToPullbackHull f Ω r) ≫
     (asIso (toReflexiveHull ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))))).val).inv
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))))).val).inv
 
 /-- **The comparison morphism restricts to the canonical map along `⋀^r f^*Ω ⟶ (⋀^r f^*Ω)^{**}`**:
 it is the unique extension of `Stacks.BlowupTwistUnit.exteriorPowerPullbackToPullbackHull` across
@@ -167,14 +167,14 @@ theorem toReflexiveHull_comp_reflexiveHullExteriorPowerPullbackHom {X' X : Schem
     (f : X' ⟶ X)
     [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral X'] [IsLocallyNoetherian X']
     (hX : AlgebraicGeometry.IsRegular X) (hXdim : topologicalKrullDim X ≤ 2)
-    (Ω : X.Modules) [Ω.IsCoherent] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
-    (toReflexiveHull (Scheme.Modules.exteriorPower
+    (Ω : X.Modules) [(Root.SheafOfModules.IsCoherent Ω)] (r : ℕ) (U : X.Opens) (hU : ∃ x : X, x ∈ U)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Ω.over U) r] :
+    (toReflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
           ((Scheme.Modules.pullback f).obj Ω) (r : ℤ))).val ≫
         reflexiveHullExteriorPowerPullbackHom f hX hXdim Ω r U hU =
       exteriorPowerPullbackToPullbackHull f Ω r :=
   have : IsIso (toReflexiveHull ((Scheme.Modules.pullback f).obj
-      (reflexiveHull (Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower Ω (r : ℤ))))).val :=
     (isReflexive_iff_isIso_toReflexiveHull _).mp
       (isReflexive_pullback_reflexiveHull_exteriorPower f hX hXdim Ω r U hU)
   toReflexiveHull_comp_extendToReflexive (exteriorPowerPullbackToPullbackHull f Ω r)
@@ -196,26 +196,26 @@ and its conclusion weakened from an isomorphism to the underlying canonical morp
 hypothesis is false past the first stage of the induction and the isomorphism with it; the
 morphism is unconditional. -/
 def pullbackHullForms_hom {S₀ S W : Scheme.{u}} (p : S ⟶ S₀) (h : W ⟶ S)
-    [IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
+    [AlgebraicGeometry.IsNoetherian W] [AlgebraicGeometry.IsIntegral W]
     (hreg : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (w : W) (hw : IsClosed ({w} : Set W)) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials (h ≫ p)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)))]
     (U : W.Opens) (hU : ∃ x : W, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r] :
-    reflexiveHull (Scheme.Modules.exteriorPower
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)).over U) r] :
+    reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-          (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ⟶
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ)) ⟶
       (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
         (hullForms p (r : ℤ) h) :=
   haveI : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
     AlgebraicGeometry.isIntegral_blowUp _
       (Stacks.ResolutionOfSurfaces.vanishingIdeal_singleton_ne_bot hdim w hw)
-  haveI : IsNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
+  haveI : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
     Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
   haveI : IsLocallyNoetherian (AlgebraicGeometry.blowUp (pointIdeal w hw)) := inferInstance
   reflexiveHullExteriorPowerPullbackHom (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
-    hreg hdim.le (Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU
+    hreg hdim.le (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) r U hU
 
 end Stacks.BlowupTwistUnit
 

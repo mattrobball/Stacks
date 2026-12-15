@@ -27,9 +27,10 @@ is the functor `D(A) ⥤ D(B)` induced by the exact functor `B ⊗_A -`. For eve
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -63,10 +64,10 @@ theorem nonempty_ext_extendScalars_linearEquiv
     (P L : DerivedCategory (ModuleCat.{u} A))
     (hP : StacksDraft.PseudoCoherence.IsPseudoCoherent P)
     (hL : (DerivedCategory.TStructure.t).plus L) (n : ℤ) :
-    Nonempty (DerivedCategory.Ext
+    Nonempty (CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).mapDerivedCategory.obj P)
         ((ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).mapDerivedCategory.obj L) n ≃ₗ[B]
-      TensorProduct A B (DerivedCategory.Ext P L n)) := by
+      TensorProduct A B (CategoryTheory.DerivedCategory.Ext P L n)) := by
   obtain ⟨b, hb⟩ := hL
   have hshift : DerivedCategory.IsGE (L⟦n⟧) (b - n) :=
     DerivedCategory.TStructure.t.isGE_shift L b n (b - n) (by lia)
@@ -112,10 +113,10 @@ theorem nonempty_ext_extendScalars_linearEquiv_of_flat
       ModuleCat.extendScalars_preservesFiniteLimits_of_flat f hf
     letI : PreservesFiniteColimits (ModuleCat.extendScalars.{u, u, u} f) :=
       ModuleCat.extendScalars_preservesFiniteColimits f
-    Nonempty (DerivedCategory.Ext
+    Nonempty (CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.extendScalars.{u, u, u} f).mapDerivedCategory.obj P)
         ((ModuleCat.extendScalars.{u, u, u} f).mapDerivedCategory.obj L) n ≃ₗ[B]
-      TensorProduct A B (DerivedCategory.Ext P L n)) :=
+      TensorProduct A B (CategoryTheory.DerivedCategory.Ext P L n)) :=
   let : Algebra A B := f.toAlgebra
   let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
     ModuleCat.extendScalars_preservesFiniteLimits_of_flat f hf
@@ -128,3 +129,4 @@ end Dualizing
 
 end
 
+end Stacks

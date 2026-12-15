@@ -151,7 +151,7 @@ noncomputable abbrev homFreeAbelianSheafComplex
     (F : Sheaf J AddCommGrpCat.{max (max u v) (max q w)}) :
     CochainComplex AddCommGrpCat.{max (max u v) (max q w)} ℕ :=
   ((((preadditiveYoneda.obj F).rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).obj
-    ((_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (associatedSimplicialPresheaf.{max (max u v) (max q w)} K))).unop)
 
 /-- The universe lift on presheaves of sets taking the values of `uliftYoneda.{w}` into the
@@ -548,15 +548,15 @@ lemma homFreeAbelianSheafComplex_d (J : GrothendieckTopology C)
         ((preadditiveYoneda.obj F).rightOp.map
           ((((SimplicialObject.whiskering _
                 (Sheaf J AddCommGrpCat.{max (max u v) (max q w)})).obj
-              (_root_.CategoryTheory.Presheaf.freeAbelianSheaf J)).obj
+              (CategoryTheory.Presheaf.freeAbelianSheaf J)).obj
             (associatedSimplicialPresheaf.{max (max u v) (max q w)} K)).δ j)).unop :
           (homFreeAbelianSheafComplex.{q, w, v, u} J K F).X n ⟶
             (homFreeAbelianSheafComplex.{q, w, v, u} J K F).X (n + 1)) := by
   change (((preadditiveYoneda.obj F).rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).obj
-      ((_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (associatedSimplicialPresheaf.{max (max u v) (max q w)} K))).unop.d n (n + 1) = _
   rw [HomologicalComplex.unop_d, Functor.mapHomologicalComplex_obj_d]
-  dsimp only [_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor,
+  dsimp only [SimplicialObject.freeAbelianSheafComplexFunctor,
     Functor.comp_obj]
   rw [AlgebraicTopology.alternatingFaceMapComplex_obj_d]
   simp only [AlgebraicTopology.AlternatingFaceMapComplex.objD, Functor.map_sum,
@@ -572,7 +572,7 @@ lemma sectionsDegreeIso_comm_face (J : GrothendieckTopology C)
         ((preadditiveYoneda.obj F).rightOp.map
           ((((SimplicialObject.whiskering _
                 (Sheaf J AddCommGrpCat.{max (max u v) (max q w)})).obj
-              (_root_.CategoryTheory.Presheaf.freeAbelianSheaf J)).obj
+              (CategoryTheory.Presheaf.freeAbelianSheaf J)).obj
             (associatedSimplicialPresheaf.{max (max u v) (max q w)} K)).δ j)).unop =
       ((FormalCoproduct.cosimplicialObjectFunctor K).obj F.obj).δ j ≫
         (sectionsDegreeIso.{q, w, v, u} (C := C) J K F (i + 1)).hom := by

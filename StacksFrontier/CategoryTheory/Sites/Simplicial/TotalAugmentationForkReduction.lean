@@ -64,9 +64,10 @@ obtained by transporting the given adjunction along that identification.
 * [Stacks Project, Tag 0D70](https://stacks.math.columbia.edu/tag/0D70)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' v'' u'' v₃ u₃
 
@@ -212,8 +213,8 @@ inclusion; no second name is introduced for it. -/
 def componentInverseImageRestrictIso (k : SimplexCategory) :
     (SimplicialSiteSituation.componentMorphism (situation C) k).inverseImage ≅
       (situation C).restrict k :=
-  ((situation C).inclusion k).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type u) ((situation C).componentTopology k) (situation C).totalTopology
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous ((situation C).inclusion k)
+    (Type u) ((situation C).componentTopology k) (situation C).totalTopology)
 
 /-- The leg of the fork is the generic one, at the comparison of the total augmentation with the
 augmentation of the component and at the chosen adjunction of the component inclusion. -/
@@ -359,3 +360,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

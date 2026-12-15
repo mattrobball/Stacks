@@ -362,16 +362,16 @@ def baseChangeNatTrans :
     have := Xop.unop.property
     have := Yop.unop.property
     exact ObjectProperty.hom_ext _
-      (baseChangeAlgebraHom_naturality g ((IsAffineHomOver S).ι.map φ.unop))
+      (baseChangeAlgebraHom_naturality g ((AlgebraicGeometry.IsAffineHomOver S).ι.map φ.unop))
 
 /-- The components of `baseChangeNatTrans`, read in the category of all algebra sheaves, are
 the canonical base-change morphisms. -/
-theorem ι_map_baseChangeNatTrans_app (X : AffineOver S) :
+theorem ι_map_baseChangeNatTrans_app (X : AlgebraicGeometry.AffineOver S) :
     (IsQuasicoherentAlgebra T).ι.map ((baseChangeNatTrans g).app (.op X))
       = baseChangeAlgebraHom g X.obj := rfl
 
 /-- Every component of `baseChangeNatTrans` is invertible. -/
-theorem isIso_baseChangeNatTrans_app (Xop : (AffineOver S)ᵒᵖ) :
+theorem isIso_baseChangeNatTrans_app (Xop : (AlgebraicGeometry.AffineOver S)ᵒᵖ) :
     IsIso ((baseChangeNatTrans g).app Xop) := by
   have := Xop.unop.property
   have : IsIso ((IsQuasicoherentAlgebra T).ι.map ((baseChangeNatTrans g).app Xop)) :=
@@ -393,14 +393,14 @@ def baseChangeIso :
 
 /-- The components of `baseChangeIso`, read in the category of all algebra sheaves, are the
 canonical base-change morphisms. -/
-theorem ι_map_baseChangeIso_hom_app (X : AffineOver S) :
+theorem ι_map_baseChangeIso_hom_app (X : AlgebraicGeometry.AffineOver S) :
     (IsQuasicoherentAlgebra T).ι.map ((baseChangeIso g).hom.app (.op X))
       = baseChangeAlgebraHom g X.obj := rfl
 
 /-- **The `baseChangeIso_canonical` clause of [Stacks, Tag 01SA].**  After identifying the
 anti-equivalence with pushforward of structure sheaves, the base-change isomorphism is the
 canonical comparison induced by the fibre-product projection. -/
-theorem baseChangeIso_canonical (X : AffineOver S) :
+theorem baseChangeIso_canonical (X : AlgebraicGeometry.AffineOver S) :
     (algebraPullbackMap g).app
           ((affineQuasicoherentEquivalence S).functor.obj (.op X)).obj ≫
         ((IsQuasicoherentAlgebra T).ι.map ((baseChangeIso g).hom.app (.op X)) ≫

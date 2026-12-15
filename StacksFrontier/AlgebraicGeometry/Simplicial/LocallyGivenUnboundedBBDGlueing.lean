@@ -46,6 +46,7 @@ uses no boundedness.
 * [Stacks Project, Tag 0DC9](https://stacks.math.columbia.edu/tag/0DC9)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
 open CategoryTheory.SimplicialSemiRepresentable in
@@ -53,7 +54,7 @@ attribute [local instance] isIso_structureAugmentation_fSharpInverseImage_pretop
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering
 open Stacks.Cohomology.CohomologicalDescent Simplicial
 
@@ -64,7 +65,7 @@ attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentWEqualsLocallyBijectiveTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyComponent
-  RingedSite.overFunctor_preservesFiniteLimits' RingedSite.overFunctor_preservesFiniteColimits'
+  AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits' AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits'
 
 namespace AlgebraicGeometry.RingedSite.LocallyGiven
 
@@ -166,3 +167,4 @@ end UnboundedBBD
 end AlgebraicGeometry.RingedSite.LocallyGiven
 
 end
+end Stacks

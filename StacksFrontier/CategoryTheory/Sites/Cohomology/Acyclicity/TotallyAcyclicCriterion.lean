@@ -132,7 +132,7 @@ every object of the site, i.e. `Ext^p` out of the free abelian sheaf on a repres
 of sets vanishes for `p > 0`. -/
 def VanishesOnObjects (F : Sheaf J AddCommGrpCat.{u}) : Prop :=
   ∀ (U : C) (Q : Cᵒᵖ ⥤ Type u), Q.RepresentableBy U → ∀ p : ℕ, 1 ≤ p →
-    Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F p)
+    Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F p)
 
 /-- Condition (2) of [Stacks, Tag 07A1]: for every surjection `g : K' ⟶ K` of sheaves of sets the
 extended Čech complex `0 → H^0(K, F) → H^0(K', F) → H^0(K' ×_K K', F) → …` is exact, which is the
@@ -140,14 +140,14 @@ statement that the augmentation of the Čech Hom complex is a quasi-isomorphism.
 is that of the underlying map of presheaves of sets, whose terms are the fibre powers of `g`. -/
 def CechComplexExact (F : Sheaf J AddCommGrpCat.{u}) : Prop :=
   ∀ {K' K : Sheaf J (Type u)} (g : K' ⟶ K), Epi g →
-    QuasiIso (SimplicialObject.Augmented.freeAbelianSheafEpsNat J
+    QuasiIso (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafEpsNat J
       (Arrow.mk g.hom).augmentedCechNerve F)
 
 /-- The positive-degree half of condition (2): the Čech Hom complex of a surjection of sheaves of
 sets is exact in every positive degree. -/
 def CechComplexExactPos (F : Sheaf J AddCommGrpCat.{u}) : Prop :=
   ∀ {K' K : Sheaf J (Type u)} (g : K' ⟶ K), Epi g → ∀ n : ℕ,
-    ((SimplicialObject.Augmented.freeAbelianSheafHomCx J
+    ((CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J
       (Arrow.mk g.hom).augmentedCechNerve).obj F).ExactAt (n + 1)
 
 omit [HasExt.{w} (Sheaf J AddCommGrpCat.{u})] [HasSheafify J AddCommGrpCat.{u}] in
@@ -175,10 +175,10 @@ sheafification. -/
 lemma subsingleton_ext_freeAbelianSheaf_of_sheafify (F : Sheaf J AddCommGrpCat.{u})
     (Q : Cᵒᵖ ⥤ Type u) (p : ℕ)
     (h : Subsingleton (Abelian.Ext.{w}
-      ((Presheaf.freeAbelianSheaf J).obj ((presheafToSheaf J (Type u)).obj Q).obj) F p)) :
-    Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F p) :=
-  have := Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J Q) (J.W_toSheafify Q)
-  subsingleton_ext_of_iso (asIso ((Presheaf.freeAbelianSheaf J).map (toSheafify J Q))) p h
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj ((presheafToSheaf J (Type u)).obj Q).obj) F p)) :
+    Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F p) :=
+  have := CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J Q) (J.W_toSheafify Q)
+  subsingleton_ext_of_iso (asIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (toSheafify J Q))) p h
 
 open Stacks.Sites.CoveredByRepresentables in
 /-- Assume condition (1) of [Stacks, Tag 07A1]. Then every sheaf of sets `K` admits a surjection
@@ -187,24 +187,24 @@ theorem exists_epi_subsingleton_ext (F : Sheaf J AddCommGrpCat.{u})
     (h₁ : VanishesOnObjects.{w} J F) (K : Sheaf J (Type u)) :
     ∃ (K' : Sheaf J (Type u)) (g : K' ⟶ K), Epi g ∧
       ∀ p : ℕ, 1 ≤ p →
-        Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj K'.obj) F p) := by
+        Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K'.obj) F p) := by
   have hE : IsCoveringSubset J (Set.univ : Set C) :=
     fun V ↦ ⟨⊤, J.top_mem V, fun _ _ _ ↦ Set.mem_univ _⟩
-  have hpres : PreservesColimitsOfSize.{u, u} (Presheaf.freeAbelianSheaf J) :=
-    (Presheaf.freeAbelianSheafAdj J).leftAdjoint_preservesColimits
+  have hpres : PreservesColimitsOfSize.{u, u} (CategoryTheory.Presheaf.freeAbelianSheaf J) :=
+    (CategoryTheory.Presheaf.freeAbelianSheafAdj J).leftAdjoint_preservesColimits
   have hπ := isLocallySurjective_π J hE K
-  have hW := Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J (P J Set.univ K))
+  have hW := CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W J (toSheafify J (P J Set.univ K))
     (J.W_toSheafify (P J Set.univ K))
   refine ⟨F00WS₀ J Set.univ K, π J Set.univ K, Sheaf.epi_of_isLocallySurjective _, fun p hp ↦ ?_⟩
-  refine subsingleton_ext_of_iso (asIso ((Presheaf.freeAbelianSheaf J).map
+  refine subsingleton_ext_of_iso (asIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map
     (toSheafify J (P J Set.univ K)))).symm p ?_
-  refine subsingleton_ext_of_iso (PreservesCoproduct.iso (Presheaf.freeAbelianSheaf J)
+  refine subsingleton_ext_of_iso (PreservesCoproduct.iso (CategoryTheory.Presheaf.freeAbelianSheaf J)
     (indexFamilyPre J Set.univ K)) p ?_
   have hfac : ∀ i : index J Set.univ K, Subsingleton (Abelian.Ext.{w}
-      ((Presheaf.freeAbelianSheaf J).obj (indexFamilyPre J Set.univ K i)) F p) := fun i ↦
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (indexFamilyPre J Set.univ K i)) F p) := fun i ↦
     h₁ i.1.val _ ((Functor.RepresentableBy.equivUliftYonedaIso _ i.1.val).symm (Iso.refl _)) p hp
-  exact ⟨fun a b ↦ (Abelian.Ext.coproductAddEquiv
-    (X := fun i : index J Set.univ K ↦ (Presheaf.freeAbelianSheaf J).obj
+  exact ⟨fun a b ↦ (CategoryTheory.Abelian.Ext.coproductAddEquiv
+    (X := fun i : index J Set.univ K ↦ (CategoryTheory.Presheaf.freeAbelianSheaf J).obj
       (indexFamilyPre J Set.univ K i)) F p).injective (funext fun i ↦ (hfac i).elim _ _)⟩
 
 /-! #### The dévissage -/
@@ -215,19 +215,19 @@ omit [HasExt.{w} (Sheaf J AddCommGrpCat.{u})]
 positive degree by [Stacks, Tag 01GC]. -/
 lemma exactAt_cechNerveFreeChainComplex {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) (i : ℕ) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk g).cechNerve).ExactAt (i + 1) := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
-  exact Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J g hg (i + 1) (by omega)
+  exact CategoryTheory.Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J g hg (i + 1) (by omega)
 
 /-- The opcycles of the free abelian sheaf complex of a Čech nerve form short exact sequences. -/
 private lemma shortExact_opcycles_cechNerve (J : GrothendieckTopology C)
     [HasSheafify J AddCommGrpCat.{u}] {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) (i : ℕ) :
     (ShortComplex.mk
-      (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk g).cechNerve).fromOpcycles (i + 1) i)
-      (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk g).cechNerve).pOpcycles i)
       (ColimitsOfCohomology.fromOpcycles_comp_pOpcycles _ i)).ShortExact :=
   ColimitsOfCohomology.shortExact_opcycles_of_exactAt _ i
@@ -252,30 +252,30 @@ descends to an isomorphism from the degree-zero opcycles onto `ℤ_K^♯`.** -/
 @[sga "4 V 1.11" "partial"]
 lemma isIso_descOpcycles_cechNerveAugZero {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) :
-    IsIso (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    IsIso (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk g).augmentedCechNerve.left).descOpcycles
-      (SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve)
-      1 (by simp) (SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
+      (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve)
+      1 (by simp) (CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
         (Arrow.mk g).augmentedCechNerve 1)) := by
-  have hk := Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J g
-  have h : IsIso (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+  have hk := CategoryTheory.Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J g
+  have h : IsIso (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk g).augmentedCechNerve.left).homologyι 0 ≫
-      ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk g).augmentedCechNerve.left).descOpcycles
-        (SimplicialObject.Augmented.freeAbelianSheafAugZero J
+        (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J
           (Arrow.mk g).augmentedCechNerve) 1 (by simp)
-        (SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
+        (CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
           (Arrow.mk g).augmentedCechNerve 1)) :=
-    Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J g hg hk 1
-      (by simp) (Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J g hk 1)
-  exact IsIso.of_isIso_comp_left (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    CategoryTheory.Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J g hg hk 1
+      (by simp) (CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J g hk 1)
+  exact IsIso.of_isIso_comp_left (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
     (Arrow.mk g).augmentedCechNerve.left).homologyι 0) _
 
 /-- **The degree-zero opcycles of the Čech complex are `ℤ_K^♯`.** -/
 def cechOpcyclesZeroIso {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk g).cechNerve).opcycles 0 ≅
-      (Presheaf.freeAbelianSheaf J).obj K :=
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk g).cechNerve).opcycles 0 ≅
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K :=
   @asIso _ _ _ _ _ (isIso_descOpcycles_cechNerveAugZero J g hg)
 
 /-- Assume conditions (1) and (2) of [Stacks, Tag 07A1] and the vanishing of `H^p(Q, F)` for all
@@ -284,15 +284,15 @@ sets `Q`. -/
 theorem subsingleton_ext_freeAbelianSheaf_succ (F : Sheaf J AddCommGrpCat.{u})
     (h₁ : VanishesOnObjects.{w} J F) (h₂ : CechComplexExactPos J F) (n : ℕ)
     (ih : ∀ (Q : Cᵒᵖ ⥤ Type u) (p : ℕ), 1 ≤ p → p ≤ n →
-      Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F p))
+      Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F p))
     (Q : Cᵒᵖ ⥤ Type u) :
-    Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F (n + 1)) := by
+    Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F (n + 1)) := by
   refine subsingleton_ext_freeAbelianSheaf_of_sheafify J F Q (n + 1) ?_
   obtain ⟨K', gs, hgs, hK'⟩ := exists_epi_subsingleton_ext J F h₁
     ((presheafToSheaf J (Type u)).obj Q)
   have hg : Presheaf.IsLocallySurjective J gs.hom := isLocallySurjective_hom_of_epi J gs hgs
   set g := gs.hom
-  set s := (SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk g).cechNerve
+  set s := (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk g).cechNerve
   refine subsingleton_ext_of_iso (cechOpcyclesZeroIso J g hg).symm (n + 1)
     (subsingleton_of_forall_eq 0 fun e ↦ ?_)
   refine ColimitsOfCohomology.ext_eq_zero_of_exact_tower (fun i ↦ s.opcycles i) (fun i ↦ s.X i)
@@ -303,7 +303,7 @@ theorem subsingleton_ext_freeAbelianSheaf_succ (F : Sheaf J AddCommGrpCat.{u})
     exact (ih ((Arrow.mk g).cechNerve.obj (op (SimplexCategory.mk i))) q (by omega)
       (by omega)).elim c 0
   · exact (ChainComplex.exactAt_homComplexFunctor_obj_succ_iff s F n).1 (h₂ gs hgs n)
-  · exact (subsingleton_ext_of_iso ((Presheaf.freeAbelianSheaf J).mapIso
+  · exact (subsingleton_ext_of_iso ((CategoryTheory.Presheaf.freeAbelianSheaf J).mapIso
       (cechNerveZeroIso g)) (n + 1) (hK' (n + 1) (by omega))).elim _ 0
 
 /-- **The substantive direction of [Stacks, Tag 07A1].** Conditions (1) and (2) imply that `F` is
@@ -312,7 +312,7 @@ theorem isTotallyAcyclic_of_conditions (F : Sheaf J AddCommGrpCat.{u})
     (h₁ : VanishesOnObjects.{w} J F) (h₂ : CechComplexExactPos J F) :
     IsTotallyAcyclic.{w} J F := by
   have key : ∀ (n : ℕ) (Q : Cᵒᵖ ⥤ Type u) (p : ℕ), 1 ≤ p → p ≤ n →
-      Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F p) := by
+      Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F p) := by
     intro n
     induction n with
     | zero => intros; omega
@@ -330,7 +330,7 @@ omit [EnoughInjectives (Sheaf J AddCommGrpCat.{u})] in
 only over every sheaf of sets. -/
 lemma subsingleton_ext_freeAbelianSheaf_of_isTotallyAcyclic (F : Sheaf J AddCommGrpCat.{u})
     (hF : IsTotallyAcyclic.{w} J F) (Q : Cᵒᵖ ⥤ Type u) (p : ℕ) (hp : 1 ≤ p) :
-    Subsingleton (Abelian.Ext.{w} ((Presheaf.freeAbelianSheaf J).obj Q) F p) :=
+    Subsingleton (Abelian.Ext.{w} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) F p) :=
   subsingleton_ext_freeAbelianSheaf_of_sheafify J F Q p
     (hF ((presheafToSheaf J (Type u)).obj Q) p hp)
 
@@ -347,7 +347,7 @@ lemma subsingleton_ext_opcycles_of_isTotallyAcyclic (F : Sheaf J AddCommGrpCat.{
     (hF : IsTotallyAcyclic.{w} J F) {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) (i : ℕ) :
     ∀ q : ℕ, 1 ≤ q → Subsingleton (Abelian.Ext.{w}
-      (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk g).cechNerve).opcycles i) F q) := by
   induction i with
   | zero =>
@@ -381,16 +381,16 @@ cokernel of the first differential of the free abelian sheaf complex.** -/
 def isColimitCokernelCoforkCechNerveAugZero {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ K)
     (hg : Presheaf.IsLocallySurjective J g) :
     IsColimit (CokernelCofork.ofπ
-      (SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve)
-      (SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
+      (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve)
+      (CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
         (Arrow.mk g).augmentedCechNerve 1)) := by
   refine IsColimit.ofIsoColimit
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk g).augmentedCechNerve.left).opcyclesIsCokernel (i := 1) (j := 0) (by simp))
     (Cofork.ext (@asIso _ _ _ _ _ (isIso_descOpcycles_cechNerveAugZero J g hg)) ?_)
   exact HomologicalComplex.p_descOpcycles _
-    (SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve) 1
-    (by simp) (SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
+    (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk g).augmentedCechNerve) 1
+    (by simp) (CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
       (Arrow.mk g).augmentedCechNerve 1)
 
 omit [HasExt.{w} (Sheaf J AddCommGrpCat.{u})]
@@ -402,14 +402,14 @@ lemma isIso_kernelLift_cechNerveAugZero {K' K : Cᵒᵖ ⥤ Type u} (g : K' ⟶ 
     (hg : Presheaf.IsLocallySurjective J g) (F : Sheaf J AddCommGrpCat.{u}) :
     IsIso (kernel.lift
       ((preadditiveYoneda.obj F).map
-        (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+        (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
           (Arrow.mk g).augmentedCechNerve.left).d 1 0).op)
-      ((preadditiveYoneda.obj F).map (SimplicialObject.Augmented.freeAbelianSheafAugZero J
+      ((preadditiveYoneda.obj F).map (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J
         (Arrow.mk g).augmentedCechNerve).op)
       (by rw [← Functor.map_comp, ← op_comp,
-        SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero, op_zero,
+        CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero, op_zero,
         Functor.map_zero])) :=
-  Limits.isIso_kernelLift_map_op_of_isColimit (preadditiveYoneda.obj F) _ _ _
+  CategoryTheory.Limits.isIso_kernelLift_map_op_of_isColimit (preadditiveYoneda.obj F) _ _ _
     (isColimitCokernelCoforkCechNerveAugZero J g hg)
 
 omit [HasExt.{w} (Sheaf J AddCommGrpCat.{u})]

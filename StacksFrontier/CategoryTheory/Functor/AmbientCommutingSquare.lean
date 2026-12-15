@@ -35,16 +35,18 @@ the unitor there. Only the comparison out of the terminal corner has to be fully
 is what `CategoryTheory.Functor.fullyFaithfulCancelRight` needs.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₁' v₂' v₃' v₄' u₁ u₂ u₃ u₄ u₁' u₂' u₃' u₄'
 
-variable {A₁ : Type u₁} [Category.{v₁} A₁] {A₂ : Type u₂} [Category.{v₂} A₂]
-  {B₁ : Type u₃} [Category.{v₃} B₁] {B₂ : Type u₄} [Category.{v₄} B₂]
-  {A₁' : Type u₁'} [Category.{v₁'} A₁'] {A₂' : Type u₂'} [Category.{v₂'} A₂']
-  {B₁' : Type u₃'} [Category.{v₃'} B₁'] {B₂' : Type u₄'} [Category.{v₄'} B₂']
+variable {A₁ : Type u₁} [CategoryTheory.Category.{v₁} A₁] {A₂ : Type u₂} [CategoryTheory.Category.{v₂} A₂]
+  {B₁ : Type u₃} [CategoryTheory.Category.{v₃} B₁] {B₂ : Type u₄} [CategoryTheory.Category.{v₄} B₂]
+  {A₁' : Type u₁'} [CategoryTheory.Category.{v₁'} A₁'] {A₂' : Type u₂'} [CategoryTheory.Category.{v₂'} A₂']
+  {B₁' : Type u₃'} [CategoryTheory.Category.{v₃'} B₁'] {B₂' : Type u₄'} [CategoryTheory.Category.{v₄'} B₂']
 
 /-- **A square of functors commutes as soon as an ambient square it is compared with does.**
 Given comparison functors `jA₁, jA₂, jB₁, jB₂` out of the four corners, with `jB₂` fully
@@ -59,19 +61,20 @@ noncomputable def Functor.squareOfAmbient
     {K : A₂ ⥤ B₂} {k : A₂' ⥤ B₂'} (hK : K ⋙ jB₂ ≅ jA₂ ⋙ k)
     (α : f ⋙ g ≅ h ⋙ k) :
     F ⋙ G ≅ H ⋙ K :=
-  Functor.fullyFaithfulCancelRight jB₂
-    (Functor.associator F G jB₂ ≪≫
-      Functor.isoWhiskerLeft F hG ≪≫
-      (Functor.associator F jB₁ g).symm ≪≫
-      Functor.isoWhiskerRight hF g ≪≫
-      Functor.associator jA₁ f g ≪≫
-      Functor.isoWhiskerLeft jA₁ α ≪≫
-      (Functor.associator jA₁ h k).symm ≪≫
-      Functor.isoWhiskerRight hH.symm k ≪≫
-      Functor.associator H jA₂ k ≪≫
-      Functor.isoWhiskerLeft H hK.symm ≪≫
-      (Functor.associator H K jB₂).symm)
+  CategoryTheory.Functor.fullyFaithfulCancelRight jB₂
+    (CategoryTheory.Functor.associator F G jB₂ ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft F hG ≪≫
+      (CategoryTheory.Functor.associator F jB₁ g).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight hF g ≪≫
+      CategoryTheory.Functor.associator jA₁ f g ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft jA₁ α ≪≫
+      (CategoryTheory.Functor.associator jA₁ h k).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight hH.symm k ≪≫
+      CategoryTheory.Functor.associator H jA₂ k ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft H hK.symm ≪≫
+      (CategoryTheory.Functor.associator H K jB₂).symm)
 
 end CategoryTheory
 
 end
+end Stacks

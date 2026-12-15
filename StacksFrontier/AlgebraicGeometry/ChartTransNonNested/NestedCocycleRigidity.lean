@@ -289,10 +289,10 @@ variable {R R' : Type u} {σ σ' : Type u} [CommRing R] [SetLike σ R] [AddSubgr
   {X : Scheme.{u}} (f : AlgebraicGeometry.Proj 𝒜 ⟶ X) [IsOpenImmersion f]
   {M P : ℤ → PresheafOfModules.{u} X.ringCatSheaf.obj} {W₀ W₁ : X.Opens}
   (a : ∀ n : ℤ, TopCat.Sheaf.LocalModuleEquiv (M n)
-    (pushforwardVal f (twistingSheaf 𝒜 n)) W₀)
+    (pushforwardVal f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) W₀)
   (b : ∀ n : ℤ, TopCat.Sheaf.LocalModuleEquiv (M n) (P n) W₁)
   (c : ∀ n : ℤ, TopCat.Sheaf.LocalModuleEquiv (P n)
-    (pushforwardVal f (twistingSheaf 𝒜 n)) W₀)
+    (pushforwardVal f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)) W₀)
   (hW : W₀ ≤ W₁) (himg : f ''ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens) ≤ W₀)
   (hW₀ : W₀ ≤ f ''ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens))
 
@@ -320,8 +320,8 @@ public theorem isComposite_of_rigidity
       (op (f ''ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens))))
     (hx : ∀ (k : ℕ) (cc : ℬ k),
       (a (k : ℤ)).app (f ''ᵁ ⊤) ((f.image_mono le_top).trans himg) (x k cc) =
-        (ImmersionCounit.counitIso f (twistingSheaf 𝒜 (k : ℤ))).inv.val.app (op ⊤)
-          (degreeSection 𝒜 k ⟨ψ cc, ψ.map_mem cc.property⟩))
+        (ImmersionCounit.counitIso f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ))).inv.val.app (op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨ψ cc, ψ.map_mem cc.property⟩))
     (hcoc : ∀ (k : ℕ) (cc : ℬ k),
       (c (k : ℤ)).app (f ''ᵁ ⊤) ((f.image_mono le_top).trans himg)
           ((b (k : ℤ)).app (f ''ᵁ ⊤) (((f.image_mono le_top).trans himg).trans hW) (x k cc)) =
@@ -329,11 +329,11 @@ public theorem isComposite_of_rigidity
     (V : X.Opens) (hV : V ≤ W₀) (hV' : V ≤ W₁) :
     IsComposite (b 1) (c 1) (a 1) V hV hV' := by
   have hfix : RelativeTwistRigidity.FixesResDegreeSections ψ
-      (fun n : ℤ => ImmersionCounit.conjEndo f (twistingSheaf 𝒜 n)
+      (fun n : ℤ => ImmersionCounit.conjEndo f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
         (discrOf (a n) (b n) (c n) hW) himg) := fun k cc =>
-    conjEndo_app_eq_self_of f (twistingSheaf 𝒜 (k : ℤ)) (a (k : ℤ)) (b (k : ℤ)) (c (k : ℤ))
+    conjEndo_app_eq_self_of f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)) (a (k : ℤ)) (b (k : ℤ)) (c (k : ℤ))
       hW himg ⊤ _ (hx k cc) (hcoc k cc)
-  exact isComposite_of_conjEndo_eq_id f (twistingSheaf 𝒜 (1 : ℤ)) (a 1) (b 1) (c 1) hW himg
+  exact isComposite_of_conjEndo_eq_id f (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (1 : ℤ)) (a 1) (b 1) (c 1) hW himg
     hW₀ (TwistRigidityDegreeOne.eq_id_of_generates (𝒜 := 𝒜) (ψ := ψ) hdeg hgen hfix) V hV hV'
 
 end RigidityBridge

@@ -71,9 +71,10 @@ natural isomorphism rather than an equality of functors, as the implementation n
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -121,10 +122,11 @@ theorem compIsoCongr_cocycle {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {r r'
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The comparison of direct images of modules of Stacks 03LU is the comparison at the level
@@ -135,7 +137,7 @@ The two sides differ by one reassociation of the four factors, and nothing is pr
 level of morphisms, which is what keeps the transports from being reduced. -/
 theorem modulePushforwardCompIso_eq_compIsoCongr (f : X ⟶ Y) (g : Y ⟶ Z) :
     modulePushforwardCompIso B S hS f g =
-      Functor.compIsoCongr (pushforwardModules_eq_modulePushforward B S hS f)
+      CategoryTheory.Functor.compIsoCongr (pushforwardModules_eq_modulePushforward B S hS f)
         (pushforwardModules_eq_modulePushforward B S hS g)
         (pushforwardModules_eq_modulePushforward B S hS (f ≫ g))
         (pushforwardModulesCompAt B S hS f g) :=
@@ -149,3 +151,4 @@ theorem modulePushforwardCompIso_eq_compIsoCongr (f : X ⟶ Y) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

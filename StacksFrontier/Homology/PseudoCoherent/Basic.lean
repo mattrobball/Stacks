@@ -60,6 +60,7 @@ degree, the zero-complex witness, and the single-degree witnesses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
@@ -448,16 +449,16 @@ private lemma isPseudoCoherentFrom_of_isPseudoCoherent
   obtain ⟨E, hE, ⟨e⟩⟩ := hK
   obtain ⟨b, hb⟩ := hE.upperBound
   have := hb
-  refine ⟨_root_.PseudoCoherence.truncGEaux.Ptrunc m E,
+  refine ⟨PseudoCoherence.truncGEaux.Ptrunc m E,
     ⟨⟨m, inferInstance⟩, ⟨b, inferInstance⟩,
-      _root_.PseudoCoherence.truncGEaux.Ptrunc_finiteFree m E hE.finiteFree⟩,
-    DerivedCategory.Q.map (_root_.PseudoCoherence.truncGEaux.ιmap m E) ≫ e.hom, ?_, ?_⟩
+      PseudoCoherence.truncGEaux.Ptrunc_finiteFree m E hE.finiteFree⟩,
+    DerivedCategory.Q.map (PseudoCoherence.truncGEaux.ιmap m E) ≫ e.hom, ?_, ?_⟩
   · intro i hi
     rw [Functor.map_comp]
-    have := _root_.PseudoCoherence.truncGEaux.isIso_cohomology_Qmap_ι m E i hi
+    have := PseudoCoherence.truncGEaux.isIso_cohomology_Qmap_ι m E i hi
     infer_instance
   · rw [Functor.map_comp]
-    have := _root_.PseudoCoherence.truncGEaux.epi_cohomology_Qmap_ι m E
+    have := PseudoCoherence.truncGEaux.epi_cohomology_Qmap_ι m E
     infer_instance
 
 /-- A bounded complex of finite free modules is K-projective. -/
@@ -671,7 +672,7 @@ private lemma exists_next_approximation
     simpa only [hzero, HasZeroMorphisms.zero_comp, zero_add] using hh
   · intro i hi
     rw [hQβ]
-    apply _root_.PseudoCoherence.isIso_homology_of_triangleMorphism hS hT φ i
+    apply PseudoCoherence.isIso_homology_of_triangleMorphism hS hT φ i
     · change Epi ((DerivedCategory.homologyFunctor _ i).map g)
       rcases (show n ≤ i by omega).eq_or_lt with rfl | h
       · exact hgepi
@@ -683,7 +684,7 @@ private lemma exists_next_approximation
     · change Mono ((DerivedCategory.homologyFunctor _ (i + 1)).map (𝟙 _))
       infer_instance
   · rw [hQβ]
-    apply _root_.PseudoCoherence.epi_homology_of_triangleMorphism hS hT φ (n - 1)
+    apply PseudoCoherence.epi_homology_of_triangleMorphism hS hT φ (n - 1)
     · change Epi ((DerivedCategory.homologyFunctor _ (n - 1)).map (𝟙 _))
       infer_instance
     · change Epi ((DerivedCategory.homologyFunctor _ (n - 1 + 1)).map g)
@@ -870,10 +871,10 @@ private lemma hasFiniteConeHomology_of_allDegrees
   have hpc : IsPseudoCoherentFrom T.obj₁ n := by
     have he : IsPseudoCoherent (DerivedCategory.Q.obj E) :=
       ⟨E, ⟨hE.upperBound, hE.finiteFree⟩, ⟨Iso.refl _⟩⟩
-    have ht := _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three (n - 1) T hT
+    have ht := PseudoCoherence.isPseudoCoherent_of_distinguished_three (n - 1) T hT
       (isPseudoCoherentFrom_of_isPseudoCoherent he (n - 1 + 1)) (hK (n - 1))
     rwa [sub_add_cancel] at ht
-  exact _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom T.obj₁ n hpc
+  exact PseudoCoherence.finite_homology_of_isPseudoCoherentFrom T.obj₁ n hpc
     ((DerivedCategory.isLE_iff T.obj₁ n).mp hn)
 
 /-- Approximation in every degree gives a finite free representative with a prescribed upper
@@ -1154,14 +1155,15 @@ theorem isPseudoCoherent_of_distinguished
   have h_iff (K : DerivedCategory (ModuleCat.{v} R)) :
       IsPseudoCoherent K ↔ ∀ m : ℤ, IsPseudoCoherentFrom K m := pseudoCoherent_iff_all K
   refine ⟨fun h₁ h₂ ↦ (h_iff T.obj₃).2 fun m ↦
-      _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one m T hT
+      PseudoCoherence.isPseudoCoherent_of_distinguished_one m T hT
         ((h_iff T.obj₁).1 h₁ (m + 1)) ((h_iff T.obj₂).1 h₂ m),
     fun h₁ h₃ ↦ (h_iff T.obj₂).2 fun m ↦
-      _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
+      PseudoCoherence.isPseudoCoherent_of_distinguished_two m T hT
         ((h_iff T.obj₁).1 h₁ m) ((h_iff T.obj₃).1 h₃ m),
     fun h₂ h₃ ↦ (h_iff T.obj₁).2 fun m ↦ ?_⟩
   simpa only [sub_add_cancel] using
-    _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three (m - 1) T hT
+    PseudoCoherence.isPseudoCoherent_of_distinguished_three (m - 1) T hT
       ((h_iff T.obj₂).1 h₂ ((m - 1) + 1)) ((h_iff T.obj₃).1 h₃ (m - 1))
 
 end StacksDraft.PseudoCoherence
+end Stacks

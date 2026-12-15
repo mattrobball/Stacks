@@ -50,11 +50,13 @@ generators and the element supplied by Tag 061L are multiplied together into one
 * [Ferrand][Ferrand-lci]
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -245,7 +247,7 @@ private lemma exists_regular_generators_from_base_atPrime (I : Ideal R) (p : Ide
     exact congrArg List.ofFn (funext hf)
   refine ⟨r, f, ?_, ?_⟩
   · rw [hl]
-    exact hreg.map_mul_unit hu
+    exact (RingTheory.Sequence.IsRegular.map_mul_unit hreg hu)
   · rwa [hl, Ideal.ofList_map_mul_unit hu]
 
 private lemma exists_away_eq_of_atPrime_eq (I K : Ideal R)
@@ -364,7 +366,7 @@ module is finite locally free over the quotient is a regular ideal. -/
 @[stacks 0FJS]
 public theorem isRegular_of_projectiveDimension_ne_top_of_isFiniteLocallyFree_cotangent
     (I : Ideal R) (hpd : Module.projectiveDimension R I ≠ ⊤)
-    (hconormal : Module.IsFiniteLocallyFree (R ⧸ I) I.Cotangent) : I.IsRegular := by
+    (hconormal : Module.IsFiniteLocallyFree (R ⧸ I) I.Cotangent) : (IsRegular I) := by
   classical
   have hproj := projective_of_isFiniteLocallyFree hconormal
   intro P hIP
@@ -402,3 +404,4 @@ public theorem isRegular_of_projectiveDimension_ne_top_of_isFiniteLocallyFree_co
 end Ideal
 
 end
+end Stacks

@@ -43,6 +43,7 @@ instance does not match.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u w
@@ -111,3 +112,4 @@ noncomputable def isTerminal_residueFieldBase : IsTerminal (residueFieldBase Λ 
     (residueFieldQuotientEquiv_residue Λ)
 
 end Deformation.Examples
+end Stacks

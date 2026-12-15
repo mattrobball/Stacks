@@ -75,8 +75,9 @@ functor, does not apply, and a total left derived functor is used instead.
 * [Stacks Project, Tag 064H](https://stacks.math.columbia.edu/tag/064H)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.Pretriangulated HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  _root_.CategoryTheory.Pretriangulated _root_.HomologicalComplex
 
 namespace StacksDraft.PseudoCoherence
 
@@ -97,7 +98,7 @@ variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
 
 
 
-attribute [local simp] opCounit_app
+attribute [local simp] CategoryTheory.Functor.opCounit_app
 
 
 
@@ -128,7 +129,7 @@ public noncomputable def leftDerivedCommShift : LF.CommShift M := by
     ext X Y f
     exact MorphismProperty.IsCompatibleWithShift.iff W f.unop b⟩
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension LF α W
-  have : LFo.IsRightDerivedFunctor αo Wo := ⟨isLeftKanExtension_op LF α⟩
+  have : LFo.IsRightDerivedFunctor αo Wo := ⟨CategoryTheory.Functor.isLeftKanExtension_op LF α⟩
   let : LFo.CommShift M := Functor.IsRightDerivedFunctor.commShift LFo αo Wo M
   exact Functor.commShiftUnop M LF
 
@@ -146,7 +147,7 @@ public lemma leftDerivedCommShift_compatibility :
     ext X Y f
     exact MorphismProperty.IsCompatibleWithShift.iff W f.unop b⟩
   have := Functor.IsLeftDerivedFunctor.isRightKanExtension LF α W
-  have : LFo.IsRightDerivedFunctor αo Wo := ⟨isLeftKanExtension_op LF α⟩
+  have : LFo.IsRightDerivedFunctor αo Wo := ⟨CategoryTheory.Functor.isLeftKanExtension_op LF α⟩
   let : LFo.CommShift M := Functor.IsRightDerivedFunctor.commShift LFo αo Wo M
   let := leftDerivedCommShift LF α W M
   constructor
@@ -681,3 +682,4 @@ public theorem derivedExtensionScalars_preserves_pseudoCoherent
   exact ⟨fun m h ↦ hD.1 m (hL.1 m h), fun h ↦ hD.2 (hL.2 h)⟩
 
 end StacksDraft.PseudoCoherence
+end Stacks

@@ -115,6 +115,7 @@ three ringed topoi share one universe of sections.
   for sheaves of modules.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -125,7 +126,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjunction)
 
 universe v u w v' u' w' v'' u'' w'' t
@@ -153,10 +154,10 @@ abbrev towerBaseMap := G.toToposHom.inverseImageRing.map F.fSharpInverseImage
 /-- Extension of scalars `- ⊗_{f⁻¹𝒪₂} 𝒪₁` along the inverse-image form of the structure map of
 `f`, for sheaves of modules on the site of the source. This is the functor of Tag 03CZ. -/
 def fSharpExtendScalars :
-    Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O) ⥤
-      Sheaf.targetModules.{u, v, w} X.J X.O :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    CategoryTheory.Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O) ⥤
+      CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O :=
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   extendScalars X.J G.fSharpInverseImage.hom
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
       (G.toToposHom.inverseImageRing.obj Y.O)).property
@@ -164,8 +165,8 @@ def fSharpExtendScalars :
 
 /-- Extension of scalars is additive: its right adjoint, restriction of scalars, is. -/
 instance fSharpExtendScalars_additive : (fSharpExtendScalars G).Additive :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   (extendRestrictScalarsAdjunction X.J G.fSharpInverseImage.hom
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
       (G.toToposHom.inverseImageRing.obj Y.O)).property
@@ -174,8 +175,8 @@ instance fSharpExtendScalars_additive : (fSharpExtendScalars G).Additive :=
 /-- Extension of scalars along the structure map of `f`, acting on cochain complexes. -/
 def fSharpExtendComplexes :
     CochainComplex
-        (Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O)) ℤ ⥤
-      CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+        (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O)) ℤ ⥤
+      CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
   (fSharpExtendScalars G).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-! ## The three vertices -/
@@ -184,37 +185,37 @@ def fSharpExtendComplexes :
 of `f⁻¹𝒪₂`-modules on the site of the source. -/
 def inverseImageCotangentComplex :
     CochainComplex
-      (Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O)) ℤ :=
-  ((Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
+      (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J (G.toToposHom.inverseImageRing.obj Y.O)) ℤ :=
+  ((CategoryTheory.Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
       (B := Y.O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-    (Sheaf.cotangentComplex.{u', v', w'} Y.J F.fSharpInverseImage)
+    (CategoryTheory.Sheaf.cotangentComplex.{u', v', w'} Y.J F.fSharpInverseImage)
 
 /-- `f⁻¹L_g` is the inverse image of the cotangent complex `L_g` of `g`: the cotangent complex
 of a morphism of ringed topoi is the cotangent complex of the inverse-image form of its
 structure map. -/
 lemma inverseImageCotangentComplex_eq :
     inverseImageCotangentComplex F G =
-      ((Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
+      ((CategoryTheory.Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
           (B := Y.O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj F.cotangentComplex := rfl
 
 /-- **The first vertex of Tag 08V1.** `Lf^* L_g`: the inverse image of the cotangent complex of
 `g`, with its scalars extended from `f⁻¹𝒪₂` to `𝒪₁`. The extension of scalars is the degreewise
 one; see the module documentation. -/
 def pullbackCotangentComplex :
-    CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+    CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
   (fSharpExtendComplexes G).obj (inverseImageCotangentComplex F G)
 
 /-- The first vertex `L_{f⁻¹𝒪₂/f⁻¹g⁻¹𝒪₃} ⊗_{f⁻¹𝒪₂} 𝒪₁` of the fundamental triangle of the
 tower. -/
 def towerFirstVertex :
-    CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  (fSharpExtendComplexes G).obj (Sheaf.cotangentComplex.{u, v, w} X.J (towerBaseMap F G))
+    CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  (fSharpExtendComplexes G).obj (CategoryTheory.Sheaf.cotangentComplex.{u, v, w} X.J (towerBaseMap F G))
 
 /-- **The middle vertex of Tag 08V1.** `L_{g ∘ f} = L_{𝒪₁/f⁻¹g⁻¹𝒪₃}`, the cotangent complex of
 the composite homomorphism `f⁻¹g⁻¹𝒪₃ ⟶ f⁻¹𝒪₂ ⟶ 𝒪₁` of the tower. -/
 def compositeCotangentComplex :
-    CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  Sheaf.cotangentComplex.{u, v, w} X.J
+    CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  CategoryTheory.Sheaf.cotangentComplex.{u, v, w} X.J
     (towerBaseMap F G ≫ G.fSharpInverseImage)
 
 /-! ## The first vertex is `Lf^* L_g` -/
@@ -227,7 +228,7 @@ def pullbackCotangentComplexIso :
     pullbackCotangentComplex F G ≅
       towerFirstVertex F G :=
   (fSharpExtendComplexes G).mapIso
-    (Sheaf.inverseImageCotangentComplexIso.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
+    (CategoryTheory.Sheaf.inverseImageCotangentComplexIso.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
       F.fSharpInverseImage)
 
 end Tower
@@ -263,3 +264,4 @@ end Composite
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

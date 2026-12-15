@@ -38,11 +38,13 @@ proof here works on the flat-fppf site instead, in the way `Q(Ker φ)` is shown 
 * [Stacks Project, Tag 0GQT](https://stacks.math.columbia.edu/tag/0GQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Module
+open scoped _root_.Module
 
 /-- Flat base change of a module of homomorphisms, as a comparison of restriction maps. Let `A ⟶ B`
 be flat, `M` finitely presented, and let `KZ ≃ Hom_A(M, N)` and `KW ≃ Hom_B(M_W, N_W)` be
@@ -99,6 +101,7 @@ theorem finite_linearMap_of_isNoetherianRing {A M N : Type*} [CommRing A] [IsNoe
 end Module
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of a section of the internal Hom along `f : V ⟶ U`, evaluated at the terminal
 object of the slice at `V`, on a restricted section. -/
@@ -115,10 +118,11 @@ theorem internalHomSheaf_map_app_terminal.{m, u₀, v₀, w₀} (X : RingedSite.
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- The ringed fppf site of an algebraic stack is essentially small. -/
@@ -183,13 +187,13 @@ the sections of `ℱ`, for `ℱ` cartesian between affine objects. -/
 theorem sheafHomEval_injective
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F) {z : 𝒳.val.val.obj}
-    (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
     {k l : (sheafHom B S hS 𝒳 F G).val.obj (op z)}
     (h : ∀ m, sheafHomEval F G z k m = sheafHomEval F G z l m) : k = l := by
   apply (sheafHomEquiv F G z).injective
   have hkl : (⟨sheafHomEquiv F G z k⟩ : F.over z ⟶ G.over z) = ⟨sheafHomEquiv F G z l⟩ :=
     Stacks.SheafOfModules.FreeSheafification.hom_ext_of_terminal (Over.mk (𝟙 z))
-      (Over.isTerminalMkId z) (F.over z) (fun i ↦ i)
+      (CategoryTheory.Over.isTerminalMkId z) (F.over z) (fun i ↦ i)
       (hgen_over_of_isCartesianBetweenAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F hF hz)
       h
   exact congrArg _root_.SheafOfModules.Hom.val hkl
@@ -199,7 +203,7 @@ of a section of `𝓗om(ℱ, 𝒢)`, for `ℱ` cartesian between affine objects.
 theorem exists_sheafHomEval_eq
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F) {z : 𝒳.val.val.obj}
-    (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (ψ : letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids F z
       letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids G z
       F.val.obj (op z) →ₗ[fibredSectionRing B S hS 𝒳.val.val.p z] G.val.obj (op z)) :
@@ -208,7 +212,7 @@ theorem exists_sheafHomEval_eq
   let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids F z
   let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids G z
   obtain ⟨α, hα⟩ := Stacks.SheafOfModules.FreeSheafification.exists_hom_of_terminal
-    (Over.mk (𝟙 z)) (Over.isTerminalMkId z) (F.over z) (F.val.obj (op z))
+    (Over.mk (𝟙 z)) (CategoryTheory.Over.isTerminalMkId z) (F.over z) (F.val.obj (op z))
     (Module.BaseChange.Relations (fibredSectionRing B S hS 𝒳.val.val.p z) (F.val.obj (op z)))
     (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property)
     (hgen_over_of_isCartesianBetweenAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F hF hz)
@@ -297,7 +301,7 @@ of `𝓗om(ℱ, 𝒢)` over `z` are identified with `Hom_{𝒪(z)}(ℱ(z), 𝒢(
 theorem sheafHomEvalLinear_bijective
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F) {z : 𝒳.val.val.obj}
-    (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
+    (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z)) :
     Function.Bijective (sheafHomEvalLinear F G z) :=
   let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids F z
   let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids G z
@@ -313,8 +317,8 @@ theorem bijective_fibredSectionsBaseChange_sheafHom
     (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F)
     (hG : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids G)
     {z w : 𝒳.val.val.obj} (g : w ⟶ z)
-    (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
-    (hw : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj w))
+    (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hw : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj w))
     (hflat : letI := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) g
       Module.Flat (fibredSectionRing B S hS 𝒳.val.val.p z) (fibredSectionRing B S hS 𝒳.val.val.p w))
     (hfp : letI := fibredSectionsModule 𝒳.val.isFiberedInGroupoids F z
@@ -355,23 +359,23 @@ objects lying over Noetherian affine schemes. -/
 theorem isFinitelyPresentedByGlobalSections_restrictedModuleRestrictionAlong_of_baseChange
     (K : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
     (hbcK : ∀ {z w : 𝒳.val.val.obj} (g : w ⟶ z),
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj w) →
+      AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
+      AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj w) →
       IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p z) →
       @Module.Flat (fibredSectionRing B S hS 𝒳.val.val.p z)
           (fibredSectionRing B S hS 𝒳.val.val.p w) _ _
           (fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) g).toModule →
       Function.Bijective (fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids K g))
-    (hfpK : ∀ z : 𝒳.val.val.obj, IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
+    (hfpK : ∀ z : 𝒳.val.val.obj, AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z) →
       IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p z) →
       @Module.FinitePresentation (fibredSectionRing B S hS 𝒳.val.val.p z) (K.val.obj (op z)) _ _
         (fibredSectionsModule 𝒳.val.isFiberedInGroupoids K z))
     (y : FlatFppf B S hS 𝒳)
-    (hyaff : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
+    (hyaff : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y.obj))
     (hnoeth : IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p y.obj)) :
-    ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
+    (Stacks.SheafOfModules.IsFinitelyPresentedByGlobalSections ((restrictedModuleRestrictionAlong B S hS (ambientSliceMorphism B S hS y)
       (isFlat_ambientSliceMorphism B S hS y)).obj
-        ((moduleInverseImageU B S hS 𝒳).obj K)).IsFinitelyPresentedByGlobalSections := by
+        ((moduleInverseImageU B S hS 𝒳).obj K))) := by
   classical
   let p := 𝒳.val.val.p
   let hp := 𝒳.val.isFiberedInGroupoids
@@ -385,32 +389,32 @@ theorem isFinitelyPresentedByGlobalSections_restrictedModuleRestrictionAlong_of_
   have : Fn.IsContinuous (topology B S hS 𝒵) (associatedTopology B S hS p B.topology) :=
     Functor.isContinuous_comp _ _ _ (topology B S hS 𝒳) _
   let t : FlatFppf B S hS 𝒵 := ⟨Over.mk (𝟙 _), flatObject_schemeStack_id.{u, w} B S hS _⟩
-  let ht : IsTerminal t := ObjectProperty.isTerminalFullSubcategory _ (Over.isTerminalMkId _) _
+  let ht : IsTerminal t := CategoryTheory.ObjectProperty.isTerminalFullSubcategory _ (CategoryTheory.Over.isTerminalMkId _) _
   have hpobj : ∀ V : FlatFppf B S hS 𝒵, p.obj (Fn.obj V) = V.obj.left := fun V ↦
     Functor.congr_obj f.hom.hom.w V.obj
   have hpmap : ∀ {V W : FlatFppf B S hS 𝒵} (h : V ⟶ W),
       p.map (Fn.map h) = eqToHom (hpobj V) ≫ h.hom.left ≫ eqToHom (hpobj W).symm :=
     fun h ↦ Functor.congr_hom f.hom.hom.w h.hom
   have haffV : ∀ V : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
-      IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj V)) := fun V hV ↦ by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V)))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
+      AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj V)) := fun V hV ↦ by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V)))
     rw [hpobj V]; exact hV
-  have hy₀aff : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj t)) := by
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t)))
+  have hy₀aff : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (Fn.obj t)) := by
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t)))
     rw [hpobj t]; exact hyaff
   have hflat : ∀ V : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj V.obj)) →
       let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) (Fn.map (ht.from V))
       Module.Flat (fibredSectionRing B S hS p (Fn.obj t))
         (fibredSectionRing B S hS p (Fn.obj V)) := by
     intro V hV
-    have hm : Flat ((BigFppfOver.toScheme B S hS).map (p.map (Fn.map (ht.from V)))) :=
+    have hm : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map (Fn.map (ht.from V)))) :=
       flat_toScheme_map_of_eq B S hS (hpobj V) (hpobj t) _ _ (hpmap _)
         (flat_of_flatObject_schemeStack.{u, w} B S hS _ V.obj V.property)
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V))) := haffV V hV
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t))) := hy₀aff
-    exact Scheme.Hom.flat_appTop _
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj V))) := haffV V hV
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t))) := hy₀aff
+    exact AlgebraicGeometry.Scheme.Hom.flat_appTop _
   let A := fibredSectionRing B S hS p (Fn.obj t)
   have : IsNoetherianRing A := by
     change IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Fn.obj t)), ⊤)
@@ -433,7 +437,7 @@ theorem isFinitelyPresentedByGlobalSections_restrictedModuleRestrictionAlong_of_
       hρspan ▸ Submodule.subset_span ⟨i, rfl⟩
     simpa [Finsupp.linearCombination_apply] using hmem
   have hbc : ∀ W : FlatFppf B S hS 𝒵,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj W.obj)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒵.val.val.p.obj W.obj)) →
       Function.Bijective (fibredSectionsBaseChange hp K (Fn.map (ht.from W))) := fun W hW ↦
     hbcK (Fn.map (ht.from W)) hy₀aff (haffV W hW) inferInstance (hflat W hW)
   have := hasSheafify_addCommGrpCat B S hS 𝒵
@@ -495,9 +499,9 @@ theorem isFinitelyPresentedByGlobalSections_restrictedModuleRestrictionAlong_of_
 finitely presented module, for `ℱ`, `𝒢` quasi-coherent of finite type. -/
 theorem finitePresentation_sheafHom_sections
     (F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳))
-    (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F) (hFt : F.IsFiniteTypeOnSite)
-    (hG : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids G) (hGt : G.IsFiniteTypeOnSite)
-    (z : 𝒳.val.val.obj) (hz : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hF : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids F) (hFt : (Stacks.SheafOfModules.IsFiniteTypeOnSite F))
+    (hG : IsCartesianBetweenAffines 𝒳.val.isFiberedInGroupoids G) (hGt : (Stacks.SheafOfModules.IsFiniteTypeOnSite G))
+    (z : 𝒳.val.val.obj) (hz : AlgebraicGeometry.IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (hn : IsNoetherianRing (fibredSectionRing B S hS 𝒳.val.val.p z)) :
     @Module.FinitePresentation (fibredSectionRing B S hS 𝒳.val.val.p z)
       ((sheafHom B S hS 𝒳 F G).val.obj (op z)) _ _
@@ -520,7 +524,7 @@ internal hom `hom(ℱ, 𝒢) = Q(𝓗om_{𝒪_𝒳}(ℱ, 𝒢))` is a coherent `
 @[stacks 0GRD "for a locally Noetherian algebraic stack and coherent F, G, the module \
 hom(F, G) = Q(Hom(F, G)) of Stacks 0GQN is coherent"]
 theorem isCoherent_coheratorInternalHom
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     {F G : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)}
     (hF : IsCoherent B S hS 𝒳 F) (hG : IsCoherent B S hS 𝒳 G) :
     IsCoherent B S hS 𝒳 (coheratorInternalHom B S hS 𝒳 F G) := by
@@ -551,3 +555,4 @@ theorem isCoherent_coheratorInternalHom
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

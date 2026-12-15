@@ -83,7 +83,7 @@ namespace PresheafOfModules
 `M` over every open set carry a basis indexed by one fixed finite type, and restriction carries
 each basis vector to the basis vector with the same index, then `M` satisfies the sheaf condition:
 a section is a tuple of sections of the structure sheaf, and those glue uniquely. -/
-theorem isSheaf_of_basis (X : RingedSpace.{u, u})
+theorem _root_.Stacks.PresheafOfModules.isSheaf_of_basis (X : RingedSpace.{u, u})
     (M : PresheafOfModules.{u} (X.presheaf ⋙ forget₂ CommRingCat RingCat))
     {T : Type*} [Finite T]
     (β : ∀ A : (Opens X)ᵒᵖ,
@@ -93,7 +93,7 @@ theorem isSheaf_of_basis (X : RingedSpace.{u, u})
   have := Fintype.ofFinite T
   have hrepr : ∀ {A B : (Opens X)ᵒᵖ} (g : A ⟶ B) (y : M.obj A) (t : T),
       (β B).repr (M.map g y) t = X.presheaf.map g ((β A).repr y t) :=
-    fun g y t => Module.Basis.repr_map_of_map_basis (β _) (β _) (M.restrictₛₗ g)
+    fun g y t => Stacks.Module.Basis.repr_map_of_map_basis (β _) (β _) (M.restrictₛₗ g)
       (fun t => hβ g t) y t
   have key : ∀ ⦃ι : Type u⦄ (V : ι → Opens X) (sf : ∀ i : ι, M.obj (op (V i))),
       (∀ i j : ι, M.map ((V i).infLELeft (V j)).op (sf i) =
@@ -125,11 +125,11 @@ theorem isSheaf_of_basis (X : RingedSpace.{u, u})
 /-- **The sectionwise exterior powers of a finite free presheaf of modules on a ringed space are
 sheaves.** The degree-`n` piece is free of rank `C(r, n)` with the basis
 `PresheafOfModules.exteriorFinFreeBasis`, whose vectors restriction preserves. -/
-theorem isSheaf_exteriorAlgebraPiece_finFree (X : RingedSpace.{u, u}) (r n : ℕ) :
+theorem _root_.Stacks.PresheafOfModules.isSheaf_exteriorAlgebraPiece_finFree (X : RingedSpace.{u, u}) (r n : ℕ) :
     Presheaf.IsSheaf (Opens.grothendieckTopology X)
-      (exteriorAlgebraPiece (n : ℤ) (finFree X.presheaf r)).presheaf :=
-  isSheaf_of_basis X _ (exteriorFinFreeBasis X.presheaf r n)
-    fun g t => map_exteriorFinFreeBasis X.presheaf r n g t
+      (Stacks.PresheafOfModules.exteriorAlgebraPiece (n : ℤ) (Stacks.PresheafOfModules.finFree X.presheaf r)).presheaf :=
+  Stacks.PresheafOfModules.isSheaf_of_basis X _ (Stacks.PresheafOfModules.exteriorFinFreeBasis X.presheaf r n)
+    fun g t => Stacks.PresheafOfModules.map_exteriorFinFreeBasis X.presheaf r n g t
 
 end PresheafOfModules
 

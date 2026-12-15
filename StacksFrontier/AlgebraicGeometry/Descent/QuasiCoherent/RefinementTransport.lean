@@ -90,24 +90,26 @@ through `AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData`.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory CategoryTheory.Bicategory Opposite
 
 universe w' w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
-variable {S : Scheme.{u}} {𝒰 : PreZeroHypercover.{w} S} {𝒱 : PreZeroHypercover.{w'} S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : PreZeroHypercover.{w} S} {𝒱 : PreZeroHypercover.{w'} S}
 
 /-- Forgetting quasi-coherence turns the canonical descent functor of a family followed by
 restriction along a morphism of families over a morphism `g` of the targets into
 `ι ⋙ toDescentData ⋙ pullFunctor` for the pullback pseudofunctor. -/
-private lemma canonical_comp_pullFunctor_comp_ι_over {U V : Scheme.{u}}
+private lemma canonical_comp_pullFunctor_comp_ι_over {U V : AlgebraicGeometry.Scheme.{u}}
     {𝒲 : PreZeroHypercover.{w} V} {𝒳 : PreZeroHypercover.{w'} U} {g : U ⟶ V}
-    (Φ : 𝒳.HomOver 𝒲 g) :
+    (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒲 g)) :
     (canonicalDescentFunctor 𝒲.f ⋙ pullFunctor Φ) ⋙ ObjectProperty.ι _ =
       (SheafOfModules.isQuasicoherent V.ringCatSheaf).ι ⋙
         (modulePullbackPseudofunctor.toDescentData 𝒲.f ⋙
@@ -117,7 +119,7 @@ private lemma canonical_comp_pullFunctor_comp_ι_over {U V : Scheme.{u}}
   exact Functor.assoc _ _ _
 
 /-- The case `g = 𝟙 S` of `canonical_comp_pullFunctor_comp_ι_over`. -/
-private lemma canonical_comp_pullFunctor_comp_ι (Φ : 𝒱.HomOver 𝒰 (𝟙 S)) :
+private lemma canonical_comp_pullFunctor_comp_ι (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S))) :
     (canonicalDescentFunctor 𝒰.f ⋙ pullFunctor Φ) ⋙ ObjectProperty.ι _ =
       (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι ⋙
         (modulePullbackPseudofunctor.toDescentData 𝒰.f ⋙
@@ -129,7 +131,7 @@ private lemma canonical_comp_pullFunctor_comp_ι (Φ : 𝒱.HomOver 𝒰 (𝟙 S
 refinement `Φ : 𝒱 ⟶ 𝒰` over `𝟙 S`, restricting the canonical descent datum of a quasi-coherent
 module on `S` relative to `𝒰` along `Φ` gives its canonical descent datum relative to `𝒱`,
 naturally in the module. -/
-noncomputable def canonicalDescentFunctorCompPullFunctorIso (Φ : 𝒱.HomOver 𝒰 (𝟙 S)) :
+noncomputable def canonicalDescentFunctorCompPullFunctorIso (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S))) :
     canonicalDescentFunctor 𝒰.f ⋙ pullFunctor Φ ≅ canonicalDescentFunctor 𝒱.f := by
   exact Functor.fullyFaithfulCancelRight (ObjectProperty.ι _)
     (eqToIso (by exact canonical_comp_pullFunctor_comp_ι Φ) ≪≫
@@ -144,7 +146,7 @@ noncomputable def canonicalDescentFunctorCompPullFunctorIso (Φ : 𝒱.HomOver �
 /-- **Effectivity passes to a refinement.**  The restriction along a refinement of an effective
 quasi-coherent descent datum is effective: it is the canonical datum of the same quasi-coherent
 module on the base. -/
-theorem isEffective_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem isEffective_pullFunctor_obj (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     {D : QuasicoherentDescentData 𝒰.f} (hD : D.IsEffective) :
     ((pullFunctor Φ).obj D).IsEffective := by
   obtain ⟨M, ⟨e⟩⟩ := hD
@@ -153,7 +155,7 @@ theorem isEffective_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
 
 /-- A quasi-coherent descent datum isomorphic to the restriction of an effective one along a
 refinement is effective. -/
-theorem isEffective_of_iso_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem isEffective_of_iso_pullFunctor_obj (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     {D₀ : QuasicoherentDescentData 𝒰.f} {D : QuasicoherentDescentData 𝒱.f}
     (hD₀ : D₀.IsEffective) (e : (pullFunctor Φ).obj D₀ ≅ D) : D.IsEffective :=
   ObjectProperty.prop_of_iso _ e (isEffective_pullFunctor_obj Φ hD₀)
@@ -161,7 +163,7 @@ theorem isEffective_of_iso_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
 /-- **Effectivity descends from a refinement.**  If restriction along the refinement `Φ` is fully
 faithful, then a quasi-coherent descent datum whose restriction along `Φ` is effective is itself
 effective. -/
-theorem isEffective_of_isEffective_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem isEffective_of_isEffective_pullFunctor_obj (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     (hff : (pullFunctor Φ).FullyFaithful) {D : QuasicoherentDescentData 𝒰.f}
     (hD : ((pullFunctor Φ).obj D).IsEffective) : D.IsEffective := by
   obtain ⟨M, ⟨e⟩⟩ := hD
@@ -170,7 +172,7 @@ theorem isEffective_of_isEffective_pullFunctor_obj (Φ : 𝒱.HomOver 𝒰 (𝟙
 /-- **Effectivity descends from a refinement.**  If restriction along the refinement `Φ` is
 bijective on morphisms, then a quasi-coherent descent datum whose restriction along `Φ` is
 effective is itself effective. -/
-theorem isEffective_of_isEffective_pullFunctor_obj_of_bijective (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem isEffective_of_isEffective_pullFunctor_obj_of_bijective (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     (h : ∀ A B : QuasicoherentDescentData 𝒰.f,
       Function.Bijective ((pullFunctor Φ).map : (A ⟶ B) → _))
     {D : QuasicoherentDescentData 𝒰.f}
@@ -180,7 +182,7 @@ theorem isEffective_of_isEffective_pullFunctor_obj_of_bijective (Φ : 𝒱.HomOv
 
 /-- Along a fully faithful restriction functor, a quasi-coherent descent datum is effective
 exactly when its restriction along the refinement is. -/
-theorem isEffective_pullFunctor_obj_iff (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem isEffective_pullFunctor_obj_iff (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     (hff : (pullFunctor Φ).FullyFaithful) {D : QuasicoherentDescentData 𝒰.f} :
     ((pullFunctor Φ).obj D).IsEffective ↔ D.IsEffective :=
   ⟨isEffective_of_isEffective_pullFunctor_obj Φ hff, isEffective_pullFunctor_obj Φ⟩
@@ -188,7 +190,7 @@ theorem isEffective_pullFunctor_obj_iff (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
 /-- **Full faithfulness of restriction on quasi-coherent descent data, from full faithfulness on
 all descent data.**  If restriction along `Φ` is fully faithful on all descent data for the
 pullback pseudofunctor, then it is fully faithful on quasi-coherent descent data. -/
-theorem nonempty_fullyFaithful_pullFunctor_of_fullyFaithful (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem nonempty_fullyFaithful_pullFunctor_of_fullyFaithful (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     (h : (Pseudofunctor.DescentData.pullFunctor modulePullbackPseudofunctor
       (f := 𝒰.f) (p := 𝟙 S) (f' := 𝒱.f) (α := Φ.s₀) (p' := Φ.h₀) Φ.w₀).FullyFaithful) :
     Nonempty (pullFunctor Φ).FullyFaithful :=
@@ -198,8 +200,8 @@ theorem nonempty_fullyFaithful_pullFunctor_of_fullyFaithful (Φ : 𝒱.HomOver �
 /-- **Full faithfulness of restriction along a covering refinement.**  If the pullback
 pseudofunctor is a prestack for a topology `J` and the refining family generates a `J`-covering
 sieve, then restriction along the refinement is fully faithful on quasi-coherent descent data. -/
-theorem nonempty_fullyFaithful_pullFunctor_of_isPrestack {J : GrothendieckTopology Scheme.{u}}
-    [modulePullbackPseudofunctor.IsPrestack J] (Φ : 𝒱.HomOver 𝒰 (𝟙 S))
+theorem nonempty_fullyFaithful_pullFunctor_of_isPrestack {J : GrothendieckTopology AlgebraicGeometry.Scheme.{u}}
+    [modulePullbackPseudofunctor.IsPrestack J] (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 𝒰 (𝟙 S)))
     (h𝒱 : Sieve.ofArrows 𝒱.X 𝒱.f ∈ J S) : Nonempty (pullFunctor Φ).FullyFaithful :=
   nonempty_fullyFaithful_pullFunctor_of_fullyFaithful Φ
     (Pseudofunctor.DescentData.fullyFaithfulPullFunctor modulePullbackPseudofunctor
@@ -207,7 +209,7 @@ theorem nonempty_fullyFaithful_pullFunctor_of_isPrestack {J : GrothendieckTopolo
 
 section BaseChange
 
-variable {U V : Scheme.{u}} {𝒲 : PreZeroHypercover.{w} V} {𝒳 : PreZeroHypercover.{w'} U}
+variable {U V : AlgebraicGeometry.Scheme.{u}} {𝒲 : PreZeroHypercover.{w} V} {𝒳 : PreZeroHypercover.{w'} U}
   {g : U ⟶ V}
 
 /-- Forgetting quasi-coherence, the canonical descent datum of the pullback along `g` is the
@@ -236,7 +238,7 @@ pullback.**  For a morphism of families `Φ : 𝒳 ⟶ 𝒲` over an *arbitrary*
 the targets, restricting the canonical descent datum of a quasi-coherent module on `V` relative
 to `𝒲` along `Φ` gives the canonical descent datum of `g^* ` of that module relative to `𝒳`,
 naturally in the module. -/
-noncomputable def canonicalDescentFunctorCompPullFunctorIsoOver (Φ : 𝒳.HomOver 𝒲 g) :
+noncomputable def canonicalDescentFunctorCompPullFunctorIsoOver (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒲 g)) :
     canonicalDescentFunctor 𝒲.f ⋙ pullFunctor Φ ≅
       Stacks.Modules.pullbackQcoh g ⋙ canonicalDescentFunctor 𝒳.f := by
   exact Functor.fullyFaithfulCancelRight (ObjectProperty.ι _)
@@ -250,7 +252,7 @@ noncomputable def canonicalDescentFunctorCompPullFunctorIsoOver (Φ : 𝒳.HomOv
 restriction of an effective quasi-coherent descent datum along `Φ : 𝒳 ⟶ 𝒲` over `g : U ⟶ V` is
 effective: it is the canonical datum of the pullback along `g` of the same quasi-coherent module
 on `V`. -/
-theorem isEffective_pullFunctor_obj_over (Φ : 𝒳.HomOver 𝒲 g)
+theorem isEffective_pullFunctor_obj_over (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒲 g))
     {D : QuasicoherentDescentData 𝒲.f} (hD : D.IsEffective) :
     ((pullFunctor Φ).obj D).IsEffective := by
   obtain ⟨M, ⟨eM⟩⟩ := hD
@@ -261,18 +263,18 @@ end BaseChange
 
 section BaseIso
 
-variable {T T' : Scheme.{u}} (e : T ≅ T') (𝒲 : PreZeroHypercover.{w} T)
+variable {T T' : AlgebraicGeometry.Scheme.{u}} (e : T ≅ T') (𝒲 : PreZeroHypercover.{w} T)
 
 /-- The morphism of families from `𝒲` to its pushforward along an isomorphism of the target,
 over that isomorphism: the index map and the component morphisms are identities. -/
-def toPushforward : 𝒲.HomOver (𝒲.pushforward e.hom) e.hom where
+def toPushforward : (CategoryTheory.PreZeroHypercover.HomOver 𝒲 (𝒲.pushforward e.hom) e.hom) where
   s₀ i := i
   h₀ _ := 𝟙 _
   w₀ _ := by simp [PreZeroHypercover.pushforward]
 
 /-- The morphism of families back from the pushforward of `𝒲` along an isomorphism of the
 target, over the inverse isomorphism. -/
-def ofPushforward : (𝒲.pushforward e.hom).HomOver 𝒲 e.inv where
+def ofPushforward : (CategoryTheory.PreZeroHypercover.HomOver (𝒲.pushforward e.hom) 𝒲 e.inv) where
   s₀ i := i
   h₀ _ := 𝟙 _
   w₀ _ := by simp [PreZeroHypercover.pushforward]
@@ -302,13 +304,13 @@ section Coproduct
 
 open Limits
 
-variable {T : Scheme.{u}} (𝒱 : PreZeroHypercover.{w} T) [Small.{u} 𝒱.I₀]
+variable {T : AlgebraicGeometry.Scheme.{u}} (𝒱 : PreZeroHypercover.{w} T) [Small.{u} 𝒱.I₀]
 
 /-- A family of morphisms with fixed target whose members factor through a single morphism
 refines the one-element family of that morphism. -/
-def toSingletonFamily {W : Scheme.{u}} (g : W ⟶ T) (h : ∀ i, 𝒱.X i ⟶ W)
+def toSingletonFamily {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ T) (h : ∀ i, 𝒱.X i ⟶ W)
     (hg : ∀ i, h i ≫ g = 𝒱.f i) :
-    𝒱.HomOver (PreZeroHypercover.singleton.{0} g) (𝟙 T) where
+    (CategoryTheory.PreZeroHypercover.HomOver 𝒱 (PreZeroHypercover.singleton.{0} g) (𝟙 T)) where
   s₀ _ := PUnit.unit
   h₀ := h
   w₀ i := by rw [Category.comp_id]; exact hg i
@@ -320,18 +322,18 @@ noncomputable abbrev sigmaFamily : PreZeroHypercover.{0} T :=
 
 /-- A family of morphisms with fixed target refines the one-element family given by the
 coproduct of its members, by the inclusions of the summands. -/
-noncomputable def toSigmaFamily : 𝒱.HomOver (sigmaFamily 𝒱) (𝟙 T) :=
+noncomputable def toSigmaFamily : (CategoryTheory.PreZeroHypercover.HomOver 𝒱 (sigmaFamily 𝒱) (𝟙 T)) :=
   toSingletonFamily 𝒱 (Sigma.desc 𝒱.f) (fun i ↦ Sigma.ι 𝒱.X i) fun i ↦ Sigma.ι_comp_desc 𝒱.f i
 
 /-- **A standard fpqc covering collapses to a one-element fpqc covering.**  For a finite jointly
 surjective family of flat morphisms from affine schemes to an affine scheme, Stacks 022F, the
 one-element family given by the coproduct of its members is again an fpqc covering; its source is
 affine, and its member is flat and surjective. -/
-theorem presieve₀_sigmaFamily_mem_fpqcPrecoverage [IsAffine T] [Finite 𝒱.I₀]
-    [∀ i, IsAffine (𝒱.X i)] [∀ i, Flat (𝒱.f i)]
+theorem presieve₀_sigmaFamily_mem_fpqcPrecoverage [AlgebraicGeometry.IsAffine T] [Finite 𝒱.I₀]
+    [∀ i, AlgebraicGeometry.IsAffine (𝒱.X i)] [∀ i, AlgebraicGeometry.Flat (𝒱.f i)]
     (hsurj : ⋃ i, Set.range (𝒱.f i) = Set.univ) :
-    (sigmaFamily 𝒱).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T := by
-  have : Surjective (Sigma.desc 𝒱.f) := Surjective.sigmaDesc_of_union_range_eq_univ hsurj
+    (sigmaFamily 𝒱).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T := by
+  have : AlgebraicGeometry.Surjective (Sigma.desc 𝒱.f) := AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ hsurj
   rw [PreZeroHypercover.presieve₀_singleton]
   exact (Sigma.desc 𝒱.f).singleton_mem_fpqcPrecoverage
 
@@ -390,3 +392,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

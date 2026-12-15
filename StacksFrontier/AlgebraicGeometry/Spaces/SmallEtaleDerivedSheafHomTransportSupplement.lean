@@ -22,13 +22,15 @@ stated at the Grothendieck topology of `AlgebraicGeometry.Space.smallEtaleModelR
   morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
@@ -38,7 +40,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 attribute [-instance] CategoryTheory.sheafToPresheaf_isRightAdjoint
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Sheafification of abelian presheaves on the equi-universe model of the small étale site, as
 an instance at the spelling of the ringed site, where instance search does not unfold
@@ -61,3 +63,4 @@ attribute [local instance] smallEtaleModelRingedSite_wEqualsLocallyBijective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

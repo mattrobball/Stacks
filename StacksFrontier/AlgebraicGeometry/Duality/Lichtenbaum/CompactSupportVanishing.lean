@@ -40,7 +40,7 @@ This is the last step of the proof of [Stacks, Tag 0G5E]: by [Stacks, Tag 0G5C]
 sections of `H^0(K)` vanishing on an open neighbourhood of `X ∖ U`, and such a neighbourhood is
 nonempty. -/
 theorem subsingleton_degreeZeroCompactSupport_of_forall_eq_zero {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y] (p : X ⟶ Y) [IsProper p] (K : BoundedCoherentDerived X)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (p : X ⟶ Y) [IsProper p] (K : AlgebraicGeometry.BoundedCoherentDerived X)
     (hK : ∀ i < 0, IsZero ((@DerivedCategory.homologyFunctor X.Modules _ _
       (HasDerivedCategory.standard X.Modules) i).obj K.obj))
     (U : X.Opens) (hU : ((U : Set X)ᶜ).Nonempty)
@@ -50,18 +50,18 @@ theorem subsingleton_degreeZeroCompactSupport_of_forall_eq_zero {X Y : Scheme.{u
         ((@DerivedCategory.homologyFunctor X.Modules _ _
           (HasDerivedCategory.standard X.Modules) 0).obj K.obj).presheaf.map
             (homOfLE (le_top : V ≤ ⊤)).op σ = 0 → σ = 0) :
-    Subsingleton (degreeZeroCompactSupport p U ((restrictBoundedCoherentLift U.ι).obj K)) := by
+    Subsingleton (AlgebraicGeometry.degreeZeroCompactSupport p U ((AlgebraicGeometry.restrictBoundedCoherentLift U.ι).obj K)) := by
   let := HasDerivedCategory.standard X.Modules
   have hK' : K.obj.IsGE 0 := (DerivedCategory.isGE_iff K.obj 0).2 hK
-  have hzero : ∀ a, degreeZeroCompactSupportMap p U K hK' a = 0 := fun a => by
+  have hzero : ∀ a, AlgebraicGeometry.degreeZeroCompactSupportMap p U K hK' a = 0 := fun a => by
     obtain ⟨V, hZV, hV⟩ : ∃ V : X.Opens, (U : Set X)ᶜ ⊆ V ∧ _ := by
-      have h := range_degreeZeroCompactSupportMap p U K hK'
-      have ha : degreeZeroCompactSupportMap p U K hK' a ∈
-          Set.range (degreeZeroCompactSupportMap p U K hK') := ⟨a, rfl⟩
+      have h := AlgebraicGeometry.range_degreeZeroCompactSupportMap p U K hK'
+      have ha : AlgebraicGeometry.degreeZeroCompactSupportMap p U K hK' a ∈
+          Set.range (AlgebraicGeometry.degreeZeroCompactSupportMap p U K hK') := ⟨a, rfl⟩
       rw [h] at ha
       exact ha
     exact htf V (hU.mono hZV) _ hV
-  refine ⟨fun a b => degreeZeroCompactSupportMap_injective p U K hK' ?_⟩
+  refine ⟨fun a b => AlgebraicGeometry.degreeZeroCompactSupportMap_injective p U K hK' ?_⟩
   rw [hzero a, hzero b]
 
 end Stacks.Duality.Lichtenbaum

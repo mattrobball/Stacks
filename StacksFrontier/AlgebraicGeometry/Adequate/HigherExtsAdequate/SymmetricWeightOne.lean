@@ -22,6 +22,7 @@ that coefficient is `ι ∘ symmetricLinearPart`.
   is `ι` composed with the linear part.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor
@@ -171,3 +172,4 @@ end LinearPart
 end AdequateFunctor
 
 end
+end Stacks

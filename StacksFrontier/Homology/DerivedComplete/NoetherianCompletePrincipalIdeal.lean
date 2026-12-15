@@ -49,9 +49,10 @@ also retains its adjunction to the inclusion of derived-complete objects from Ta
 * [The Stacks Project, Tag 0923](https://stacks.math.columbia.edu/tag/0923)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -64,8 +65,8 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite ProTorsion
-open HomologicalComplex (doubleIsoOfIsZero singleMap singleConeNegOneIso
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite ProTorsion
+open _root_.Stacks.HomologicalComplex (doubleIsoOfIsZero singleMap singleConeNegOneIso
   singleConeZeroIso singleCone_d singleConeDoubleIso)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -462,7 +463,7 @@ private theorem exists_milnor_triangle_comp_piMap {F G : ℕᵒᵖ ⥤ C}
       Triangle.mk (p ≫ Limits.Pi.map (fun n ↦ φ.app (op n))) (milnorEndo G) ε' ∈
         distTriang C := by
   obtain ⟨a, ha⟩ := exists_iso_of_milnor_triangles φ c ψ hψφ hφψ hψ hp hq
-  refine ⟨ε ≫ a.inv⟦(1 : ℤ)⟧', isomorphic_distinguished _ hq _ ?_⟩
+  refine ⟨ε ≫ a.inv⟦(1 : ℤ)⟧', Pretriangulated.isomorphic_distinguished _ hq _ ?_⟩
   refine Triangle.isoMk _ _ a (Iso.refl _) (Iso.refl _) ?_ (by simp) ?_
   · simp [← ha]
   · simp [← Functor.map_comp]
@@ -492,7 +493,7 @@ private theorem exists_milnor_triangle_of_iso {F G : ℕᵒᵖ ⥤ C}
     apply Pi.hom_ext
     intro n
     simp [eP]
-  refine ⟨eP.inv ≫ δ, isomorphic_distinguished _ hp _ ?_⟩
+  refine ⟨eP.inv ≫ δ, Pretriangulated.isomorphic_distinguished _ hp _ ?_⟩
   refine (Triangle.isoMk _ _ (Iso.refl X) eP eP ?_ ?_ ?_).symm
   · simp [heP]
   · simpa only [Triangle.mk_mor₂, heP] using milnorEndo_naturality e.hom
@@ -501,7 +502,7 @@ private theorem exists_milnor_triangle_of_iso {F G : ℕᵒᵖ ⥤ C}
 /-- Derived limits are invariant under isomorphism of towers. -/
 private theorem isDerivedLimit_of_towerIso {F G : ℕᵒᵖ ⥤ C}
     [HasProduct fun n : ℕ ↦ F.obj (op n)] [HasProduct fun n : ℕ ↦ G.obj (op n)]
-    (e : F ≅ G) {X : C} (h : IsDerivedLimit F X) : IsDerivedLimit G X := by
+    (e : F ≅ G) {X : C} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F X) : CategoryTheory.Pretriangulated.IsDerivedLimit G X := by
   obtain ⟨p, δ, hp⟩ := h
   obtain ⟨ε, hε⟩ := exists_milnor_triangle_of_iso e hp
   exact ⟨_, ε, hε⟩
@@ -513,7 +514,7 @@ private theorem exists_milnor_triangle_of_objectIso {F : ℕᵒᵖ ⥤ C}
     (hp : Triangle.mk p (milnorEndo F) δ ∈ distTriang C) :
     ∃ ε : (∏ᶜ fun n : ℕ ↦ F.obj (op n)) ⟶ Y⟦(1 : ℤ)⟧,
       Triangle.mk (e.inv ≫ p) (milnorEndo F) ε ∈ distTriang C := by
-  refine ⟨δ ≫ e.hom⟦(1 : ℤ)⟧', isomorphic_distinguished
+  refine ⟨δ ≫ e.hom⟦(1 : ℤ)⟧', Pretriangulated.isomorphic_distinguished
     (Triangle.mk p (milnorEndo F) δ) hp
     (Triangle.mk (e.inv ≫ p) (milnorEndo F) (δ ≫ e.hom⟦(1 : ℤ)⟧')) ?_⟩
   refine (Triangle.isoMk (Triangle.mk p (milnorEndo F) δ)
@@ -530,7 +531,7 @@ private theorem exists_functor_isDerivedLimit_tensor (A : Type u) [CommRing A]
     (E : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A))
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A))] :
     ∃ F : DerivedCategory (ModuleCat.{u} A) ⥤ DerivedCategory (ModuleCat.{u} A),
-      ∀ K, IsDerivedLimit (E ⋙ T.tensor.obj K) (F.obj K) := by
+      ∀ K, CategoryTheory.Pretriangulated.IsDerivedLimit (E ⋙ T.tensor.obj K) (F.obj K) := by
   obtain ⟨ρ, hL, Δ, hΔeval, hΔdiagram, Etilde, hEtilde, RF, α, hRFShift,
       hRFderived, hRFexact, hlimits, htensorEval, htensorDiagram, hFShift, hFexact,
       hFcompute⟩ := ModuleSystemRlimTensor.exists_exactFunctor_isDerivedLimit_tensor A E
@@ -653,7 +654,7 @@ private def systemTensorComparison (A : Type u) [CommRing A]
 
 /-- Tensor-Milnor functors are computed on a K-flat representative naturally in the system. -/
 private def tensorSystemLimitRepresentativeNatIso (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (DerivedCategory.Q ⋙ (systemTensor A).tensor.obj
       ((ModuleSystemRlimTensor.constantSystem A).mapDerivedCategory.obj (DerivedCategory.Q.obj P)))
         ⋙
@@ -676,12 +677,12 @@ private def tensorSystemLimitRepresentativeNatIso (A : Type u) [CommRing A]
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (derivedSystemMilnorFactors A)
 
 private abbrev tensorSystemLimitRepresentativeIso (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (E : CochainComplex (ModuleSystems A) ℤ) :=
   (tensorSystemLimitRepresentativeNatIso A P hP).app E
 
 private theorem tensorSystemLimitRepresentativeIso_naturality (A : Type u) [CommRing A]
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     {E F : CochainComplex (ModuleSystems A) ℤ} (f : E ⟶ F) :
     let Z := ((ModuleSystemRlimTensor.constantSystem A).mapHomologicalComplex (ComplexShape.up
       ℤ)).obj P
@@ -1018,7 +1019,7 @@ private def milnorDerivedTriangleIso (F : Tower (A := A)) :
 
 private theorem milnorDerivedTriangle_distinguished (F : Tower (A := A)) :
     milnorDerivedTriangle F ∈ distTriang (DerivedCategory (ModuleCat.{u} A)) :=
-  isomorphic_distinguished _
+  Pretriangulated.isomorphic_distinguished _
     (DerivedCategory.mappingCocone_triangle_distinguished (oneMinusShift F)) _
     (milnorDerivedTriangleIso F).symm
 
@@ -1129,7 +1130,7 @@ private abbrev strictTensorLimitMap (A : Type u) [CommRing A]
 
 private def strictTensorLimitRepresentativeIso (A : Type u) [CommRing A]
     (E : Tower.{u, u} (A := A))
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (strictTensorLimit A E).obj (DerivedCategory.Q.obj P) ≅
       DerivedCategory.Q.obj (countableMilnorFunctor.obj (E ⋙ TleftCochain P)) :=
   tensorSystemLimitRepresentativeIso A P hP
@@ -1145,7 +1146,7 @@ set_option maxHeartbeats 1200000 in
 -- exceeds the default heartbeat budget.
 private theorem strictTensorLimitRepresentativeIso_naturality (A : Type u) [CommRing A]
     {E F : Tower.{u, u} (A := A)} (f : E ⟶ F)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (strictTensorLimitMap A f).app (DerivedCategory.Q.obj P) ≫
         (strictTensorLimitRepresentativeIso A F P hP).hom =
       (strictTensorLimitRepresentativeIso A E P hP).hom ≫
@@ -1180,7 +1181,7 @@ private theorem strictTensorLimitRepresentativeIso_naturality (A : Type u) [Comm
 
 private def strictTensorTowerIso (A : Type u) [CommRing A]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A) (E : Tower.{u, u} (A := A))
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     (E ⋙ TleftCochain P) ⋙ DerivedCategory.Q ≅
       (E ⋙ DerivedCategory.Q) ⋙ T.tensor.obj (DerivedCategory.Q.obj P) :=
   Functor.associator _ _ _ ≪≫
@@ -1191,7 +1192,7 @@ private def strictTensorTowerIso (A : Type u) [CommRing A]
 private theorem strictTensorTowerIso_naturality (A : Type u) [CommRing A]
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A) {E F : Tower.{u, u} (A := A)}
     (f : E ⟶ F)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     Functor.whiskerRight (Functor.whiskerRight f (TleftCochain P)) DerivedCategory.Q ≫
         (strictTensorTowerIso A T F P hP).hom =
       (strictTensorTowerIso A T E P hP).hom ≫
@@ -1307,7 +1308,7 @@ private theorem tensorKoszulLimit_isDerivedLimit (A : Type u) [CommRing A]
     {r : ℕ} (f : Fin r → A) (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A))]
     (K : DerivedCategory (ModuleCat.{u} A)) :
-    IsDerivedLimit (NoetherianKoszulProIso.koszulPowerSystem f ⋙ T.tensor.obj K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (NoetherianKoszulProIso.koszulPowerSystem f ⋙ T.tensor.obj K)
       ((tensorKoszulLimit A f).obj K) := by
   obtain ⟨p, δ, q, ε, hp, hq, hπ⟩ :=
     exists_strictTensorLimit_milnorComparison_of_isos A T (koszulComplexComparison f)
@@ -1790,7 +1791,7 @@ private theorem quotientPowerTransition_id
     NoetherianKoszulProIso.quotientPowerTransition f n n (le_refl n) = 𝟙 _ := by
   unfold NoetherianKoszulProIso.quotientPowerTransition
   rcases Classical.choose_spec (Classical.choose_spec
-    (_root_.koszulPowerComplexes_form_inverseSystem f)) with
+    (koszulPowerComplexes_form_inverseSystem f)) with
     ⟨e, η, hid, hcomp, hsid, hscomp, hformula, hη, hητ, hσ, he, hlast⟩
   exact hsid n
 
@@ -1802,7 +1803,7 @@ private theorem quotientPowerTransition_comp
       NoetherianKoszulProIso.quotientPowerTransition f k n (hmn.trans hkm) := by
   unfold NoetherianKoszulProIso.quotientPowerTransition
   rcases Classical.choose_spec (Classical.choose_spec
-    (_root_.koszulPowerComplexes_form_inverseSystem f)) with
+    (koszulPowerComplexes_form_inverseSystem f)) with
     ⟨e, η, hid, hcomp, hsid, hscomp, hformula, hη, hητ, hσ, he, hlast⟩
   exact hscomp k m n hkm hmn
 
@@ -2500,7 +2501,7 @@ private theorem isIso_milnorEndo_of_isZero_singleMilnor_at
       (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} ring) degree).symm
   let tower := system ⋙ HomologicalComplex.single (ModuleCat.{u} ring) (.up ℤ) degree
   obtain ⟨boundary, distinguished⟩ := (map_quasiIso_and_milnor_triangle (A := ring)).2 tower
-  have derivedLimit : IsDerivedLimit (system ⋙ embedding)
+  have derivedLimit : CategoryTheory.Pretriangulated.IsDerivedLimit (system ⋙ embedding)
       (DerivedCategory.Q.obj (countableMilnorFunctor.obj tower)) :=
     isDerivedLimit_of_towerIso
       (Functor.associator system _ _ ≪≫ Functor.isoWhiskerLeft system
@@ -2671,7 +2672,7 @@ private def constantRightTensorComplexDiagramNatIso (A : Type u) [CommRing A]
     constantRightTensorComplexDiagramIso_naturality A M g)
 
 private def strictTensorLimitRightRepresentativeNatIso (A : Type u) [CommRing A]
-    (E : Tower.{u, u} (A := A)) (hE : ∀ n : ℕ, (E.obj (op n)).KFlat) :
+    (E : Tower.{u, u} (A := A)) (hE : ∀ n : ℕ, (Stacks.CochainComplex.KFlat (E.obj (op n)))) :
     DerivedCategory.Q ⋙ strictTensorLimit A E ≅
       (E ⋙ curriedTensor (CochainComplex (ModuleCat.{u} A) ℤ)).flip ⋙
         countableMilnorFunctor ⋙ DerivedCategory.Q := by
@@ -2687,7 +2688,7 @@ private def strictTensorLimitRightRepresentativeNatIso (A : Type u) [CommRing A]
     Functor.isoWhiskerRight e (countableMilnorFunctor ⋙ DerivedCategory.Q)
 
 private theorem koszulComplexTower_kFlat (A : Type u) [CommRing A]
-    {r : ℕ} (f : Fin r → A) (n : ℕ) : ((koszulComplexTower f).obj (op n)).KFlat := by
+    {r : ℕ} (f : Fin r → A) (n : ℕ) : (Stacks.CochainComplex.KFlat ((koszulComplexTower f).obj (op n))) := by
   let C := Koszul.seqComplex (fun i ↦ f i ^ (n + 1))
   let (j : ℕ) : Projective (C.X j) := by
     change Projective (ModuleCat.of A (⋀[A]^j (Fin r → A)))
@@ -2953,7 +2954,7 @@ private def complexUniverseLiftKoszulIso (A : Type u) [CommRing A] (f : A) :
 end LiftKoszul
 
 section ConeNatural
-open CochainComplex CochainComplex.mappingCone CochainComplex.HomComplex
+open _root_.CochainComplex _root_.CochainComplex.mappingCone CochainComplex.HomComplex
 
 private theorem mappingCone_map_f
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
@@ -3295,7 +3296,7 @@ private theorem tensorMilnorMap_isIso_of_comparison_isIso
     (ring : Type u) [CommRing ring]
     {source target : Tower.{u, u} (A := ring)} (comparison : source ⟶ target)
     (coefficient : CochainComplex (ModuleCat.{u} ring) ℤ)
-    (flat : coefficient.KFlat)
+    (flat : (Stacks.CochainComplex.KFlat coefficient))
     [IsIso ((strictTensorLimitMap ring comparison).app (DerivedCategory.Q.obj coefficient))] :
     IsIso (DerivedCategory.Q.map (countableMilnorFunctor.map
       (Functor.whiskerRight comparison (TleftCochain coefficient)))) := by
@@ -3316,9 +3317,9 @@ private theorem milnorMap_isIso_of_tensorUnitComparison_isIso
       (DerivedCategory.Q.obj (𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ))))] :
     IsIso (DerivedCategory.Q.map (countableMilnorFunctor.map comparison)) := by
   let coefficient := 𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ)
-  have flat : coefficient.KFlat := by
+  have flat : (Stacks.CochainComplex.KFlat coefficient) := by
     intro complex acyclic
-    exact acyclic.of_iso (ρ_ complex).symm
+    exact (Stacks.HomologicalComplex.Acyclic.of_iso (h := acyclic) (ρ_ complex).symm)
   have := tensorMilnorMap_isIso_of_comparison_isIso ring comparison coefficient flat
   let sourceIso : source ⋙ TleftCochain coefficient ≅ source :=
     NatIso.ofComponents (fun stage ↦ λ_ (source.obj stage)) (by
@@ -3615,7 +3616,7 @@ private def tensorSingleLeftIso {R : Type u} [CommRing R] (M : ModuleCat.{u} R) 
 
 private theorem kFlat_single_of_flat {R : Type u} [CommRing R]
     (M : ModuleCat.{u} R) [Module.Flat R M] :
-    ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M).KFlat := by
+    (Stacks.CochainComplex.KFlat ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)) := by
   let S := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M
   have hflat : ∀ n : ℤ, Module.Flat R (S.X n) := by
     intro n
@@ -4030,7 +4031,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -4089,3 +4090,4 @@ public theorem derivedCompletionToNaive_isIso_iff_torsionBounded
 end PrincipalNaiveCompletion
 
 end
+end Stacks

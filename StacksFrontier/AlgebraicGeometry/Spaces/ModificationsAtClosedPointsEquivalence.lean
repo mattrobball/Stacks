@@ -64,13 +64,15 @@ objects is terminal.
 * [Stacks Project, Tag 0BHB](https://stacks.math.columbia.edu/tag/0BHB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -125,7 +127,7 @@ private def piFinSuccIso {C : Type*} [Category C] [HasFiniteProducts C] {n : ℕ
   inv_hom_id := by
     refine prod.hom_ext ?_ (Pi.hom_ext _ _ fun j ↦ ?_) <;> simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Slice categories of presheaves over the big fppf site have finite products, the ambient
 category having all finite limits. -/
@@ -145,7 +147,7 @@ def isTerminalPullbackObj {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : V ⟶
 of `p` is an isomorphism. -/
 theorem isIso_pullback_snd_of_isTerminal {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : V ⟶ W)
     (X : Over W) (h : IsTerminal ((Over.pullback p).obj X)) : IsIso (pullback.snd X.hom p) :=
-  Over.isIso_hom_of_isTerminal h
+  CategoryTheory.Over.isIso_hom_of_isTerminal h
 
 /-- Terminality of a base change propagates along a factorisation: if the base change of `X` along
 `p` is terminal, so is its base change along `q ≫ p`. -/
@@ -323,3 +325,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

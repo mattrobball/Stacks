@@ -39,19 +39,21 @@ invertible module and satisfying the theorem of the cube:
 * [Stacks Project, Tag 0BFG](https://stacks.math.columbia.edu/tag/0BFG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section AffineCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 include f in
@@ -66,14 +68,14 @@ ample invertible module `L` and satisfying the theorem of the cube. Then
 @[sga "4 IX 4.6" "special case"]
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_jacobian_of_isAmple
     (hn : IsUnit (n : k))
-    [IsAffine X] {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j] (hj : j ≫ fbar = f)
+    [AlgebraicGeometry.IsAffine X] {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ fbar = f)
     (r : ℕ) (hr : Nat.card ↥(Set.range j.base)ᶜ = r)
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
     (hdim : Stacks.Groupoids.abelianVarietyDimension H.carrier.X = genus fbar)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k Xbar fbar))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k Xbar fbar))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hbij : Function.Bijective φ)
     (hcube : Stacks.Groupoids.HasTheoremOfTheCube H.carrier.X)
     (L : H.carrier.X.left.Modules)
@@ -100,14 +102,14 @@ include f in
 quasi-projective over `k` and satisfying the theorem of the cube. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_jacobian_of_isQuasiProjective
     (hn : IsUnit (n : k))
-    [IsAffine X] {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j] (hj : j ≫ fbar = f)
+    [AlgebraicGeometry.IsAffine X] {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ fbar = f)
     (r : ℕ) (hr : Nat.card ↥(Set.range j.base)ᶜ = r)
-    {G : Grp (Over (Spec (.of k)))} (H : OpenSubgroupScheme G)
-    (hproper : IsProper H.carrier.X.hom) (hsmooth : Smooth H.carrier.X.hom)
+    {G : Grp (Over (AlgebraicGeometry.Spec (.of k)))} (H : OpenSubgroupScheme G)
+    (hproper : AlgebraicGeometry.IsProper H.carrier.X.hom) (hsmooth : AlgebraicGeometry.Smooth H.carrier.X.hom)
     (hconn : ConnectedSpace H.carrier.X.left)
     (hdim : Stacks.Groupoids.abelianVarietyDimension H.carrier.X = genus fbar)
-    (φ : (𝟙_ (Over (Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k Xbar fbar))
+    (φ : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ H.carrier.X) → ↥(curvePicardDegreeZero k Xbar fbar))
     (hmul : ∀ a b, φ (a * b) = φ a + φ b) (hbij : Function.Bijective φ)
     (hcube : Stacks.Groupoids.HasTheoremOfTheCube H.carrier.X)
     (hq : IsQuasiProjective H.carrier.X.hom) :
@@ -125,3 +127,4 @@ end AffineCurve
 end AlgebraicGeometry
 
 end
+end Stacks

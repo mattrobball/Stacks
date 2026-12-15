@@ -57,19 +57,19 @@ namespace AlgebraicGeometry
 /-- **The integrality assertion of [Stacks, Tag 0E25] for an arbitrary pushout square.** The
 canonical map from `X` into any pushout of a closed immersion `i : Z ⟶ X` along an integral
 morphism `j : Z ⟶ Y` is integral, provided the fibres of `j` map into affine opens of `X`. -/
-theorem isIntegralHom_of_isPushout {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+theorem _root_.Stacks.AlgebraicGeometry.isIntegralHom_of_isPushout {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
     {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsIntegralHom j] (h : IsPushout i j a b)
     (hAffine : ∀ y : Y, ∃ V : X.Opens, IsAffineOpen V ∧ ∀ z : Z, j z = y → i z ∈ V) :
     IsIntegralHom a := by
-  let s : PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
+  let s : Stacks.AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
     { S := P, X := X, Y := Y, Z := Z
       pX := a, pY := b, pZ := i ≫ a
       i := i, j := j
       i_over := rfl, j_over := h.w.symm
       fiber_preimage_subset_affine := hAffine }
-  have ha : pushoutInl s ≫
-      ((pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout X Y h).hom = a :=
-    IsPushout.inl_isoIsPushout_hom X Y (pushoutAlongClosedImmersionAndIntegral s).isPushout h
+  have ha : Stacks.AlgebraicGeometry.pushoutInl s ≫
+      ((Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout X Y h).hom = a :=
+    IsPushout.inl_isoIsPushout_hom X Y (Stacks.AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout h
   rw [← ha]
   infer_instance
 
@@ -88,14 +88,14 @@ the closure of the complement containing all of `C ∩ X'` does it, and that is
 theorem fiber_preimage_subset_affine_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    ∀ y : Spec Γ(C.subscheme, ⊤), ∃ V : (complementaryCurve C).Opens, IsAffineOpen V ∧
-      ∀ z : intersectionWithComplementaryCurve C,
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    ∀ y : Spec Γ(C.subscheme, ⊤), ∃ V : (AlgebraicGeometry.complementaryCurve C).Opens, IsAffineOpen V ∧
+      ∀ z : AlgebraicGeometry.intersectionWithComplementaryCurve C,
         (Scheme.IdealSheafData.inclusion (I := C)
-            (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
+            (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
           C.subscheme.toSpecΓ).base z = y →
-        (Scheme.IdealSheafData.inclusion (I := complementaryCurveIdeal C)
-          (J := intersectionWithComplementaryCurveIdeal C) le_sup_right).base z ∈ V := by
+        (Scheme.IdealSheafData.inclusion (I := AlgebraicGeometry.complementaryCurveIdeal C)
+          (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_right).base z ∈ V := by
   obtain ⟨U, hUaff, hUmem⟩ := exists_isAffineOpen_containing_intersection_bridge hdim hnodal hC
   exact fun _ => ⟨U, hUaff, fun z _ => hUmem z⟩
 
@@ -105,9 +105,9 @@ integral: the intersection is finite over that spectrum
 theorem isIntegralHom_intersection_toSpec_bridgeSections
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     IsIntegralHom (Scheme.IdealSheafData.inclusion (I := C)
-      (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
+      (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫ C.subscheme.toSpecΓ) :=
   have := isFinite_intersection_toSpec_bridgeSections hdim hnodal hC
   inferInstance
 
@@ -118,22 +118,22 @@ collapse of the bridge, and the canonical map from `X'` into such a pushout is i
 theorem isIntegralHom_complementaryCurveι_comp_contraction
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
-    IsIntegralHom (complementaryCurveι C ≫ c) := by
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
+    IsIntegralHom (AlgebraicGeometry.complementaryCurveι C ≫ c) := by
   obtain ⟨-, a, b, hpo, hac, -⟩ := hc
   have := isIntegralHom_intersection_toSpec_bridgeSections hdim hnodal hC
   rw [hac]
-  exact isIntegralHom_of_isPushout hpo (fiber_preimage_subset_affine_bridge hdim hnodal hC)
+  exact AlgebraicGeometry.isIntegralHom_of_isPushout hpo (fiber_preimage_subset_affine_bridge hdim hnodal hC)
 
 /-- The restriction of a contraction of a rational bridge to the closure of the complement is
 affine, an integral morphism being affine. -/
 theorem isAffineHom_complementaryCurveι_comp_contraction
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
-    IsAffineHom (complementaryCurveι C ≫ c) :=
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
+    IsAffineHom (AlgebraicGeometry.complementaryCurveι C ≫ c) :=
   have := isIntegralHom_complementaryCurveι_comp_contraction hdim hnodal hc
   inferInstance
 
@@ -142,12 +142,12 @@ the closure of its complement is affine: it factors through the closure by a clo
 theorem isAffineHom_intersection_subschemeι_comp_contraction
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
-    IsAffineHom ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c) := by
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
+    IsAffineHom ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c) := by
   have := isAffineHom_complementaryCurveι_comp_contraction hdim hnodal hc
   rw [← Scheme.IdealSheafData.inclusion_subschemeι
-    (le_sup_right : complementaryCurveIdeal C ≤ intersectionWithComplementaryCurveIdeal C),
+    (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C),
     Category.assoc]
   infer_instance
 

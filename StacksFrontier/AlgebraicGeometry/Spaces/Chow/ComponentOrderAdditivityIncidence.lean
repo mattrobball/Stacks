@@ -49,9 +49,11 @@ branches of a flat algebra over an étale chart's local ring, by
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Additivity of the order of vanishing over the irreducible components, with the
 branch-to-component map pinned down by incidence alone.** Let `A` be a one-dimensional Noetherian
@@ -94,3 +96,4 @@ theorem natCast_ord_sub_eq_finsum_components_mul_of_le_iff
 end AlgebraicGeometry
 
 end
+end Stacks

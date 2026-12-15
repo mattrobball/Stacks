@@ -39,9 +39,10 @@ to a shift of a derived complete object, and `η` induces a bijection on maps in
 * [Stacks Project, Tag 0922](https://stacks.math.columbia.edu/tag/0922)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open NoetherianAdicCompletion
 
 namespace DerivedComplete
@@ -107,7 +108,7 @@ theorem isDerivedComplete_and_bijective_of_derivedLimit {r : ℕ} (f : Fin r →
   have hΦη : IsIso (Φ.map η) :=
     isIso_of_comp_eq_of_hasEventualInverses_const _ hpro (hL.map Φ) (Φ.map η) (fun n ↦ by
       simp [← Functor.map_comp, hη])
-  obtain ⟨Z, v, w, hT₀⟩ := distinguished_cocone_triangle η
+  obtain ⟨Z, v, w, hT₀⟩ := Pretriangulated.distinguished_cocone_triangle η
   have hZ : IsZero (Φ.obj Z) :=
     (Triangle.isZero₃_iff_isIso₁ _ (Φ.map_distinguished _ hT₀)).2 hΦη
   obtain ⟨M, v', w', hM, ⟨e₀⟩, ⟨e⟩⟩ := hΦ Z
@@ -124,3 +125,4 @@ theorem isDerivedComplete_and_bijective_of_derivedLimit {r : ℕ} (f : Fin r →
 end DerivedComplete
 
 end
+end Stacks

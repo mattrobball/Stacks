@@ -30,15 +30,17 @@ is a quasi-isomorphism, the constant case already being known.
   a quasi-isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite SimplexCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.SimplexCategory
 
 open scoped Simplicial
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -58,14 +60,15 @@ public lemma homotopyEquivalences_whiskerLeft (M : SimplicialObject C)
     SimplicialObject.homotopyEquivalences C (M ◁ a) := by
   obtain ⟨b, h₁, h₂⟩ := ha
   have key {X : SimplicialObject C} {f g : X ⟶ X}
-      (h : Relation.EqvGen (fun f g : X ⟶ X => Nonempty (Homotopy f g)) f g) :
-      Relation.EqvGen (fun f g : M ⊗ X ⟶ M ⊗ X => Nonempty (Homotopy f g)) (M ◁ f) (M ◁ g) :=
-    h.map _ fun _ _ hfg => ⟨Homotopy.whiskerLeft M hfg.some⟩
+      (h : Relation.EqvGen (fun f g : X ⟶ X => Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) f g) :
+      Relation.EqvGen (fun f g : M ⊗ X ⟶ M ⊗ X => Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) (M ◁ f) (M ◁ g) :=
+    (Relation.EqvGen.map (h := h) _) fun _ _ hfg => ⟨Homotopy.whiskerLeft M hfg.some⟩
   exact ⟨M ◁ b, by simpa using key h₁, by simpa using key h₂⟩
 
 end CategoryTheory.SimplicialObject
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
   [MonoidalPreadditive C] [HasZeroObject C] [HasFiniteCoproducts C] [CategoryWithHomology C]
@@ -75,34 +78,35 @@ omit [HasZeroObject C] in
 comparison: if the comparison is a quasi-isomorphism for the target it is one for the source. -/
 public lemma quasiIso_alexanderWhitney_of_homotopyEquivalences (M : SimplicialObject C)
     {N N' : SimplicialObject C} (g : N ⟶ N')
-    (hg : SimplicialObject.homotopyEquivalences C g)
+    (hg : CategoryTheory.SimplicialObject.homotopyEquivalences C g)
     (h : QuasiIso (alexanderWhitney M N')) : QuasiIso (alexanderWhitney M N) := by
-  have h₁ : QuasiIso ((alternatingFaceMapComplex C).map (M ◁ g)) :=
+  have h₁ : QuasiIso ((AlgebraicTopology.alternatingFaceMapComplex C).map (M ◁ g)) :=
     _root_.homotopyEquivalences_le_quasiIso C (ComplexShape.down ℕ) _
       (homotopyEquivalences_alternatingFaceMapComplex_map
-        (SimplicialObject.homotopyEquivalences_whiskerLeft M hg))
-  have h₂ : QuasiIso (HomologicalComplex.tensorHom (𝟙 ((alternatingFaceMapComplex C).obj M))
-      ((alternatingFaceMapComplex C).map g)) := by
+        (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskerLeft M hg))
+  have h₂ : QuasiIso (HomologicalComplex.tensorHom (𝟙 ((AlgebraicTopology.alternatingFaceMapComplex C).obj M))
+      ((AlgebraicTopology.alternatingFaceMapComplex C).map g)) := by
     obtain ⟨e, he⟩ := homotopyEquivalences_alternatingFaceMapComplex_map hg
     refine _root_.homotopyEquivalences_le_quasiIso C (ComplexShape.down ℕ) _
-      ⟨tensorHomotopyEquivRight ((alternatingFaceMapComplex C).obj M) e, ?_⟩
+      ⟨tensorHomotopyEquivRight ((AlgebraicTopology.alternatingFaceMapComplex C).obj M) e, ?_⟩
     rw [← he]
     rfl
   have h₃ : QuasiIso (alexanderWhitney M N ≫ HomologicalComplex.tensorHom
-      (𝟙 ((alternatingFaceMapComplex C).obj M)) ((alternatingFaceMapComplex C).map g)) := by
+      (𝟙 ((AlgebraicTopology.alternatingFaceMapComplex C).obj M)) ((AlgebraicTopology.alternatingFaceMapComplex C).map g)) := by
     rw [alexanderWhitney_naturality_right]
     infer_instance
   exact quasiIso_of_comp_right (alexanderWhitney M N)
-    (HomologicalComplex.tensorHom (𝟙 ((alternatingFaceMapComplex C).obj M))
-      ((alternatingFaceMapComplex C).map g))
+    (HomologicalComplex.tensorHom (𝟙 ((AlgebraicTopology.alternatingFaceMapComplex C).obj M))
+      ((AlgebraicTopology.alternatingFaceMapComplex C).map g))
 
 /-- **The Alexander–Whitney map of a décalage is a quasi-isomorphism.** -/
 public instance quasiIso_alexanderWhitney_dec (M N : SimplicialObject C) :
-    QuasiIso (alexanderWhitney M (SimplicialObject.dec N)) :=
-  quasiIso_alexanderWhitney_of_homotopyEquivalences M (SimplicialObject.decAug N)
-    (SimplicialObject.homotopyEquivalences_hom_of_extraDegeneracy _
-      (SimplicialObject.decExtraDegeneracy N)) inferInstance
+    QuasiIso (alexanderWhitney M (CategoryTheory.SimplicialObject.dec N)) :=
+  quasiIso_alexanderWhitney_of_homotopyEquivalences M (CategoryTheory.SimplicialObject.decAug N)
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_hom_of_extraDegeneracy _
+      (CategoryTheory.SimplicialObject.decExtraDegeneracy N)) inferInstance
 
 end AlgebraicTopology
 
 end
+end Stacks

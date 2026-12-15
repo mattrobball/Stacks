@@ -34,12 +34,13 @@ equivalent to the one-object, one-arrow category. The Rim–Schlessinger half is
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The quotient of a groupoid in deformation functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w t
 
@@ -133,3 +134,4 @@ public theorem quotient_isDeformationCategory
 end
 
 end Deformation
+end Stacks

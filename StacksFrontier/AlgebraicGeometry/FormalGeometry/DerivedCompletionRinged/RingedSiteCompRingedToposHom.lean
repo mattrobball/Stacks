@@ -66,13 +66,15 @@ A square of ringed topoi *commutes*, in the sense Stacks uses, when its two comp
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y Z : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (g : RingedSite.Hom Y Z)
 
@@ -169,3 +171,4 @@ end Ideal
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

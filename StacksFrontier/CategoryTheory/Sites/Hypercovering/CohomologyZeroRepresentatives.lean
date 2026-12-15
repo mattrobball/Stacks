@@ -72,32 +72,32 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 augmentation.**  The isomorphism `sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees` is the
 degree-zero augmentation `freeAbelianSheafAugZero`, descended through `opcycles` and restricted
 along `homologyι`. -/
-lemma sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees_hom_eq
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees_hom_eq
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w))
     (h₀ : Presheaf.IsLocallySurjective J (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A)) :
-    (sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees J A h₀ h₁).hom =
-      ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).homologyι 0 ≫
-        ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
-          (freeAbelianSheafAugZero J A) 1 (by simp)
-          (d_comp_freeAbelianSheafAugZero J A 1) := by
-  have hLHS : (sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees J A h₀ h₁).hom =
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A)) :
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees J A h₀ h₁).hom =
+      ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).homologyι 0 ≫
+        ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
+          (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A) 1 (by simp)
+          (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1) := by
+  have hLHS : (Stacks.CategoryTheory.SimplicialObject.Augmented.sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees J A h₀ h₁).hom =
       HomologicalComplex.homologyMap
-          ((SimplicialObject.freeAbelianSheafComplexFunctor J).map
+          ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
             ((SimplicialObject.coskAdj 1).unit.app A.left)) 0 ≫
         HomologicalComplex.homologyMap
-            ((SimplicialObject.freeAbelianSheafComplexFunctor J).map
-              (coskOneToCechNerve A)) 0 ≫
-          Presheaf.cechNerveSheafHomologyZeroAugmentation J
+            ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
+              (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve A)) 0 ≫
+          Stacks.CategoryTheory.Presheaf.cechNerveSheafHomologyZeroAugmentation J
             (A.hom.app (op (SimplexCategory.mk 0))) := rfl
-  rw [hLHS, descOpcycles_freeAbelianSheafAugZero_eq J A,
-    Presheaf.cechNerveSheafHomologyZeroAugmentation_eq_homologyι_descOpcycles J
+  rw [hLHS, Stacks.CategoryTheory.SimplicialObject.Augmented.descOpcycles_freeAbelianSheafAugZero_eq J A,
+    Stacks.CategoryTheory.Presheaf.cechNerveSheafHomologyZeroAugmentation_eq_homologyι_descOpcycles J
       (A.hom.app (op (SimplexCategory.mk 0)))
-      (cechNerveSheafAugmentation_f_zero_eq J (A.hom.app (op (SimplexCategory.mk 0)))) 1
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq J (A.hom.app (op (SimplexCategory.mk 0)))) 1
       (by simp)
-      (Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
+      (Stacks.CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
         (A.hom.app (op (SimplexCategory.mk 0)))
-        (cechNerveSheafAugmentation_f_zero_eq J
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq J
           (A.hom.app (op (SimplexCategory.mk 0)))) 1),
     ← HomologicalComplex.homologyι_naturality_assoc,
     ← HomologicalComplex.homologyι_naturality_assoc]
@@ -175,7 +175,7 @@ noncomputable def prodSimplicialSnd (K L : SimplicialObject (FormalCoproduct.{w}
   app _ := prod.snd
   naturality _ _ _ := by simp [prodSimplicial]
 
-open SimplicialObject in
+open _root_.SimplicialObject _root_.CategoryTheory.SimplicialObject in
 /-- The two coskeleton projections of a degreewise product are jointly monic in every degree. -/
 lemma coskeleton_prod_hom_ext (K L : SimplicialObject (FormalCoproduct.{w} C)) (n : ℕ)
     [∀ F : SimplicialObject.Truncated (FormalCoproduct.{w} C) n,
@@ -298,7 +298,7 @@ private lemma lift_comp_map_eq_of_comp_eq {D : Type*} [Category D] [HasBinaryPro
     prod.lift a b ≫ prod.map f g = u := by
   ext <;> simp [h₁, h₂]
 
-open SimplicialObject in
+open _root_.SimplicialObject _root_.CategoryTheory.SimplicialObject in
 /-- **Condition (3) for the degreewise product.**  For `n ≥ 1`, the higher matching map of the
 degreewise product of `K` and `L` in degree `n` is locally surjective. -/
 lemma locallySurjective_succ_prodSimplicial (J : Pretopology C)
@@ -523,7 +523,7 @@ theorem sectionsDegreeIso_naturality
         (sectionsDegreeIso.{q, w, v, u} (C := C) J E F n).hom =
       (sectionsDegreeIso.{q, w, v, u} (C := C) J E' F n).hom ≫
         (preadditiveYoneda.obj F).map
-          ((((_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
+          ((((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
             (Functor.whiskerRight ψ
               associatedPresheafFunctor.{max (max u v) (max q w)})).f n)).op := by
   refine ConcreteCategory.hom_ext _ _ fun z ↦ ?_
@@ -559,7 +559,7 @@ theorem sectionsComplexFunctorMap_comp_sectionsComplexFunctorIso
         (sectionsComplexFunctorIsoHomComplexFunctor.{q, w, v, u} J E).hom =
       (sectionsComplexFunctorIsoHomComplexFunctor.{q, w, v, u} J E').hom ≫
         ChainComplex.homComplexFunctorPrecomp
-          ((_root_.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
+          ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
             (Functor.whiskerRight ψ
               associatedPresheafFunctor.{max (max u v) (max q w)})) :=
   NatTrans.ext (funext fun F ↦ HomologicalComplex.hom_ext _ _ fun n ↦

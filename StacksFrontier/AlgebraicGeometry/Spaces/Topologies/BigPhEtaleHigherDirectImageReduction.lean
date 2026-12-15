@@ -42,11 +42,13 @@ vanishing there is the vanishing for schemes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ComparingTopologies
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The vanishing of the higher direct images of the ph-to-étale comparison, for the schemes of
 a big ph site.** For every scheme `X` of the big ph site `B`, every torsion abelian sheaf `F` on
@@ -70,7 +72,7 @@ def PhEtaleHigherDirectImageVanishingOnSchemes (B : BigPHSite.{u}) : Prop :=
 
 namespace BigPHSpaceSite
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- Restriction of abelian sheaves along a continuous functor is additive. -/
@@ -92,7 +94,7 @@ abbrev phToSmallEtaleAbelianInverseImage (X : P.Spaces) :
     Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem (etaleSpace P E h X))
         AddCommGrpCat.{u + 1} ⥤
       Sheaf (BigPHSpaceOver.topology P X) AddCommGrpCat.{u + 1} :=
-  Sites.abelianInverseImage (phToSmallEtaleMorphism P E h X)
+  CategoryTheory.Sites.abelianInverseImage (phToSmallEtaleMorphism P E h X)
 
 /-! ### Over a scheme -/
 
@@ -263,14 +265,14 @@ def phToSmallEtaleAbelianInverseImageOverMapIso {X Y : P.Spaces} (g : Y ⟶ X) :
     phToSmallEtaleAbelianInverseImage P E h X ⋙
         (Over.map g).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (BigPHSpaceOver.topology P Y) (BigPHSpaceOver.topology P X) ≅
-      Sites.abelianInverseImage (E.smallEtaleMorphism (etaleMap P E h g)) ⋙
+      CategoryTheory.Sites.abelianInverseImage (E.smallEtaleMorphism (etaleMap P E h g)) ⋙
         phToSmallEtaleAbelianInverseImage P E h Y :=
   have : HasBinaryBiproducts (Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem
       (etaleSpace P E h X)) AddCommGrpCat.{u + 1}) := HasBinaryBiproducts.of_hasBinaryProducts
   have := Functor.additive_of_preserves_binary_products (phToSmallEtaleAbelianInverseImage P E h X)
   have := Functor.additive_of_preserves_binary_products (phToSmallEtaleAbelianInverseImage P E h Y)
   have := Functor.additive_of_preserves_binary_products
-    (Sites.abelianInverseImage (E.smallEtaleMorphism (etaleMap P E h g)))
+    (CategoryTheory.Sites.abelianInverseImage (E.smallEtaleMorphism (etaleMap P E h g)))
   Stacks.Cohomology.abelianSheafNatIsoOfUnderlying (BigPHSpaceOver.topology P Y) _ _
     (Functor.isoWhiskerLeft
       (sheafCompose (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem (etaleSpace P E h X))
@@ -350,3 +352,4 @@ theorem isZero_rightDerived_phToBigEtale_abelianInverseImage_of_schemes (X : P.S
 end BigPHSpaceSite
 
 end AlgebraicGeometry
+end Stacks

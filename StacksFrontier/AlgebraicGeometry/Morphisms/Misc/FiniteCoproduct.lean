@@ -26,11 +26,13 @@ finite family, whose induced morphism is finite.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coproduct over `Option ι` splits off the component at `none`. -/
 private noncomputable def sigmaOptionIso {ι : Type v} [Finite ι]
@@ -105,3 +107,4 @@ instance isFinite_sigmaDesc {ι : Type v} [Finite ι]
   exact fun _ _ _ _ ↦ hp inferInstance
 
 end AlgebraicGeometry
+end Stacks

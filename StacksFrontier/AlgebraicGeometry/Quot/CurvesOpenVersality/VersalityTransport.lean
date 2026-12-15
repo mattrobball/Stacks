@@ -51,11 +51,12 @@ along a fully faithful functor, and the two main results: openness of versality 
 `Spec ℤ` and over a Noetherian scheme, with Stacks 0D3X carried as a hypothesis.
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -141,9 +142,9 @@ private theorem universallyClosed_relocalize
     spaceUniversallyClosed B S' hS'
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
   intro Z hZ a
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   obtain ⟨X, e, b, hb⟩ := exists_space_over_relocalized B S S' hS hS' g G Z hZ a
   let hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS b.hom f.hom
     X.property F.property G.property
@@ -177,10 +178,10 @@ private theorem finitePresentation_relocalize
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom) :
     AlgebraicGeometry.Space.IsFinitePresentation B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
   refine ⟨holdsOnEveryEtaleChart_relocalize B S S' hS hS' g _ f hf.1,
     quasiCompact_relocalize B S S' hS hS' g f hf.2.1, ?_⟩
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS f.hom f.hom
     F.property F.property G.property
   let e := (IsPullback.of_hasPullback f.hom f.hom).map R |>.isoPullback
@@ -204,7 +205,7 @@ private theorem proper_relocalize
     spaceIsProper B S' hS'
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
   ⟨separated_relocalize B S S' hS hS' g f hf.1,
     ⟨holdsOnEveryEtaleChart_relocalize B S S' hS hS' g _ f hf.2.1.1,
       quasiCompact_relocalize B S S' hS hS' g f hf.2.1.2⟩,
@@ -218,9 +219,9 @@ private theorem relativeDimensionLE_relocalize
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.HasRelativeDimensionLE 1 B S hS f.hom) :
     Space.HasRelativeDimensionLE 1 B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) := by
   intro x
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let ex := pointsOverLargerBaseEquiv B S S' hS hS' g X.obj
   obtain ⟨d, hd, hdim⟩ := hf (ex.symm x)
   refine ⟨d, hd, ?_⟩
@@ -558,13 +559,13 @@ private noncomputable def spaceFamilyOverSmallerBase_arrowIso
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
     (C : spaceFamilies B S hS) :
     Arrow.mk (spaceFamilyOverSmallerBase B S S' hS hS' g C).hom ≅
-      Arrow.mk ((OverShriek.relocalizePresheafFunctor g).map C.hom) := by
+      Arrow.mk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map C.hom) := by
   let d := smallerBaseEquivalenceData B S S' hS hS' g
   let t : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   let I := schemeSpaceOverLargerBaseIso B S S' hS hS' g C.right
   refine Arrow.isoMk (d.2.app C.left) (relocalizedYonedaIso g C.right) ?_
   have ht := d.2.hom.naturality t
-  change (d.2.app C.left).hom ≫ (OverShriek.relocalizePresheafFunctor g).map t.hom =
+  change (d.2.app C.left).hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map t.hom =
     ((d.1.functor.map t).hom.left ≫ I.inv.hom.left) ≫
       (relocalizedYonedaIso g C.right).hom
   have hI : I.inv.hom.left ≫ (relocalizedYonedaIso g C.right).hom =
@@ -776,7 +777,7 @@ every relative dimension, which is the content of Stacks 0D3X over `S`. -/
 public theorem curves_openVersality_of_properFlatSpaces
     (B : AlgebraicGeometry.BigFppfSite.{u})
     (hZ : B.Contains integerBase)
-    (S : Scheme.{u}) [IsNoetherian S] (hS : B.Contains S)
+    (S : Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] (hS : B.Contains S)
     (hPF : OpenVersalityOf
       (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)) :
     OpenVersalityOf
@@ -802,3 +803,4 @@ public theorem curves_openVersality_of_properFlatSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

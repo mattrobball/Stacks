@@ -46,15 +46,15 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 
 /-- The termwise complex `p ↦ F(K^p, M)` as a functor of `M`. -/
 @[simps]
-def rowFunctor (K : CochainComplex A ℤ) : B ⥤ CochainComplex D ℤ where
-  obj M := rowComplex F K M
-  map g := rowComplexMapRight F K g
+def _root_.Stacks.CochainComplex.KFlatBifunctor.rowFunctor (K : CochainComplex A ℤ) : B ⥤ CochainComplex D ℤ where
+  obj M := Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M
+  map g := Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight F K g
   map_id M := by
     ext p
-    simp [rowComplexMapRight, rowComplex]
+    simp [Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight, Stacks.CochainComplex.KFlatBifunctor.rowComplex]
   map_comp g g' := by
     ext p
-    simp [rowComplexMapRight, rowComplex]
+    simp [Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight, Stacks.CochainComplex.KFlatBifunctor.rowComplex]
 
 variable {A' B' D' : Type*} [Category A'] [Category B'] [Category D']
   [Abelian A'] [Abelian B'] [Abelian D']
@@ -63,38 +63,38 @@ variable {A' B' D' : Type*} [Category A'] [Category B'] [Category D']
 
 /-- A natural isomorphism `G(F(a, b)) ≅ F'(G₁ a, G₂ b)`, applied termwise, identifies `G` of the
 termwise complex `p ↦ F(K^p, M)` with the termwise complex `p ↦ F'(G₁ K^p, G₂ M)`. -/
-def mapRowComplexIso
+def _root_.Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso
     (e : F ⋙ (Functor.whiskeringRight _ _ _).obj G ≅
       G₁ ⋙ F' ⋙ (Functor.whiskeringLeft _ _ _).obj G₂)
     (K : CochainComplex A ℤ) (M : B) :
-    (G.mapHomologicalComplex _).obj (rowComplex F K M) ≅
-      rowComplex F' ((G₁.mapHomologicalComplex _).obj K) (G₂.obj M) :=
+    (G.mapHomologicalComplex _).obj (Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M) ≅
+      Stacks.CochainComplex.KFlatBifunctor.rowComplex F' ((G₁.mapHomologicalComplex _).obj K) (G₂.obj M) :=
   HomologicalComplex.Hom.isoOfComponents (fun p => (e.app (K.X p)).app M) fun p q _ => by
-    simpa [rowComplex] using (NatTrans.congr_app (e.hom.naturality (K.d p q)) M).symm
+    simpa [Stacks.CochainComplex.KFlatBifunctor.rowComplex] using (NatTrans.congr_app (e.hom.naturality (K.d p q)) M).symm
 
 omit [Abelian B] [Abelian B'] [∀ X, (F.obj X).Additive] [∀ X, (F'.obj X).Additive] in
 /-- **The termwise comparison is natural in the coefficients.** -/
-theorem mapRowComplexIso_hom_naturality
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso_hom_naturality
     (e : F ⋙ (Functor.whiskeringRight _ _ _).obj G ≅
       G₁ ⋙ F' ⋙ (Functor.whiskeringLeft _ _ _).obj G₂)
     (K : CochainComplex A ℤ) {M M' : B} (g : M ⟶ M') :
-    (G.mapHomologicalComplex _).map (rowComplexMapRight F K g) ≫
-        (mapRowComplexIso F F' e K M').hom =
-      (mapRowComplexIso F F' e K M).hom ≫
-        rowComplexMapRight F' ((G₁.mapHomologicalComplex _).obj K) (G₂.map g) := by
+    (G.mapHomologicalComplex _).map (Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight F K g) ≫
+        (Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso F F' e K M').hom =
+      (Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso F F' e K M).hom ≫
+        Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight F' ((G₁.mapHomologicalComplex _).obj K) (G₂.map g) := by
   ext p
-  simp only [mapRowComplexIso, HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    rowComplexMapRight]
+  simp only [Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso, HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
+    Stacks.CochainComplex.KFlatBifunctor.rowComplexMapRight]
   exact (e.hom.app (K.X p)).naturality g
 
 /-- `mapRowComplexIso` as an isomorphism of functors of the coefficients. -/
-def mapRowFunctorIso
+def _root_.Stacks.CochainComplex.KFlatBifunctor.mapRowFunctorIso
     (e : F ⋙ (Functor.whiskeringRight _ _ _).obj G ≅
       G₁ ⋙ F' ⋙ (Functor.whiskeringLeft _ _ _).obj G₂)
     (K : CochainComplex A ℤ) :
-    rowFunctor F K ⋙ G.mapHomologicalComplex _ ≅
-      G₂ ⋙ rowFunctor F' ((G₁.mapHomologicalComplex _).obj K) :=
-  NatIso.ofComponents (mapRowComplexIso F F' e K) (mapRowComplexIso_hom_naturality F F' e K)
+    Stacks.CochainComplex.KFlatBifunctor.rowFunctor F K ⋙ G.mapHomologicalComplex _ ≅
+      G₂ ⋙ Stacks.CochainComplex.KFlatBifunctor.rowFunctor F' ((G₁.mapHomologicalComplex _).obj K) :=
+  NatIso.ofComponents (Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso F F' e K) (Stacks.CochainComplex.KFlatBifunctor.mapRowComplexIso_hom_naturality F F' e K)
 
 end Row
 
@@ -102,7 +102,7 @@ end CochainComplex.KFlatBifunctor
 
 namespace Stacks.ModuleSheaf
 
-open CochainComplex.KFlatBifunctor
+open _root_.CochainComplex.KFlatBifunctor
 
 attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory monoidalClosed
   CochainComplex.braidedCategory derivedMonoidal
@@ -114,10 +114,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 spelled as the total complex `Tot(P ⊗ M[0])`. -/
 def totalComplexSingleIso (P : CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ)
     (M : Sheaf J (ModuleCat.{w} Λ)) :
-    totalComplex (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P
+    Stacks.CochainComplex.KFlatBifunctor.totalComplex (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj M) ≅
-      (rowFunctor (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P).obj M :=
-  totalSingleIso (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P M
+      (Stacks.CochainComplex.KFlatBifunctor.rowFunctor (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P).obj M :=
+  Stacks.CochainComplex.KFlatBifunctor.totalSingleIso (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P M
 
 /-- The isomorphism `totalComplexSingleIso P M` is natural in the sheaf `M`. -/
 theorem totalComplexSingleIso_hom_naturality (P : CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ)
@@ -127,9 +127,9 @@ theorem totalComplexSingleIso_hom_naturality (P : CochainComplex (Sheaf J (Modul
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map g) ≫
         (totalComplexSingleIso P M').hom =
       (totalComplexSingleIso P M).hom ≫
-        (rowFunctor (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P).map g := by
+        (Stacks.CochainComplex.KFlatBifunctor.rowFunctor (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P).map g := by
   rw [Functor.map₂HomologicalComplex_obj_map]
-  exact totalSingleIso_hom_naturality_right (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P g
+  exact Stacks.CochainComplex.KFlatBifunctor.totalSingleIso_hom_naturality_right (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P g
 
 section Derived
 
@@ -139,17 +139,17 @@ variable [HasDerivedCategory.{t} (Sheaf J (ModuleCat.{w} Λ))]
 `P` of sheaves of `Λ`-modules, the derived tensor product `P ⊗_Λ^L M[0]` is the termwise
 complex `p ↦ P^p ⊗_Λ M`, naturally in the sheaf `M`. -/
 def derivedTensorSingleIso {P : CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ}
-    (hP : KFlatLeft (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P) :
+    (hP : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P) :
     HomologicalComplex.single _ (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
         tensorLeft (DerivedCategory.Q.obj P) ≅
-      rowFunctor (curriedTensor _) P ⋙ DerivedCategory.Q :=
+      Stacks.CochainComplex.KFlatBifunctor.rowFunctor (curriedTensor _) P ⋙ DerivedCategory.Q :=
   NatIso.ofComponents (fun M => ((curriedTensorIsoDerivedBifunctor J Λ).app _).app _ ≪≫
-      comparisonLeft _ P _ hP ≪≫ DerivedCategory.Q.mapIso (totalComplexSingleIso P M))
+      Stacks.CochainComplex.KFlatBifunctor.comparisonLeft _ P _ hP ≪≫ DerivedCategory.Q.mapIso (totalComplexSingleIso P M))
     (fun {M M'} g => by
       have h₁ := ((curriedTensorIsoDerivedBifunctor J Λ).hom.app
         (DerivedCategory.Q.obj P)).naturality
           (DerivedCategory.Q.map ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map g))
-      have h₂ := comparisonLeft_naturality_right (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P
+      have h₂ := Stacks.CochainComplex.KFlatBifunctor.comparisonLeft_naturality_right (curriedTensor (Sheaf J (ModuleCat.{w} Λ))) P
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map g) hP
       simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Category.assoc,
         Functor.comp_map]

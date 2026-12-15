@@ -110,6 +110,7 @@ here — an isomorphism after inverting `p` on cohomology — is 07N5's, not 07N
 * [Stacks Project, Tag 07N2](https://stacks.math.columbia.edu/tag/07N2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -120,8 +121,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wA wP
 
@@ -332,3 +333,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -41,33 +41,35 @@ cofiltered, so the restricted cone is still a limit.
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The point-set data of an open of `S` as an object of the site -/
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure morphism of an open of `S`, read as an object of the big fppf category over
 `S`, is an open immersion.** This is the `hUopen` hypothesis of Stacks 0E90 and Stacks 0E91. -/
 theorem isOpenImmersion_opensObj_hom (P : S.Opens) :
-    IsOpenImmersion (B.inclusion.map (opensObj B S hS P).hom) :=
-  inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι (X := S) P))
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (opensObj B S hS P).hom) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := S) P))
 
 /-- **The range of the structure morphism of an open of `S`, read as an object of the big fppf
 category over `S`, is that open.** With `P` the complement of a closed point this is the `hU`
 hypothesis of Stacks 0E90 and Stacks 0E91. -/
 theorem range_opensObj_hom (P : S.Opens) :
     Set.range (B.inclusion.map (opensObj B S hS P).hom) = (P : Set S) := by
-  change Set.range ⇑(Scheme.Opens.ι (X := S) P) = _
-  exact Scheme.Opens.range_ι P
+  change Set.range ⇑(AlgebraicGeometry.Scheme.Opens.ι (X := S) P) = _
+  exact AlgebraicGeometry.Scheme.Opens.range_ι P
 
 /-- The range of the structure morphism of the complement of a point, read as an object of the
 big fppf category over `S`, is that complement. -/
@@ -80,7 +82,7 @@ end BigFppfOver
 
 /-! ### The index transport -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
   (W₀ : AffineOpenNhds S s)
 
 /-- The affine open neighbourhoods of `s` contained in `W₀`, as a diagram in the big fppf category
@@ -116,13 +118,13 @@ noncomputable def isLimitMapConeRestrictedSpecStalkSiteCone :
 
 /-- Every stage of the restricted diagram is affine. -/
 instance isAffine_toScheme_restrictedAffineOpenNhdsSiteDiagram_obj (j : Over W₀) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((restrictedAffineOpenNhdsSiteDiagram B S hS s W₀).obj j)) :=
   isAffine_toScheme_affineOpenNhdsSiteDiagram_obj B S hS s j.left
 
 /-- Every stage of the restricted diagram is an open subscheme of `S`. -/
 theorem isOpenImmersion_restrictedAffineOpenNhdsSiteDiagram_obj_hom (j : Over W₀) :
-    IsOpenImmersion (B.inclusion.map
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map
       ((restrictedAffineOpenNhdsSiteDiagram B S hS s W₀).obj j).hom) :=
   isOpenImmersion_affineOpenNhdsSiteDiagram_obj_hom B S hS s j.left
 
@@ -135,7 +137,7 @@ theorem mem_range_restrictedAffineOpenNhdsSiteDiagram_obj_hom (j : Over W₀) :
 /-- The transition morphisms of the restricted diagram are affine. -/
 theorem isAffineHom_toScheme_map_restrictedAffineOpenNhdsSiteDiagram_map {j k : Over W₀}
     (e : j ⟶ k) :
-    IsAffineHom ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
       ((restrictedAffineOpenNhdsSiteDiagram B S hS s W₀).map e)) := by
   rw [show (restrictedAffineOpenNhdsSiteDiagram B S hS s W₀).map e =
     (affineOpenNhdsSiteDiagram B S hS s).map e.left from rfl,
@@ -145,3 +147,4 @@ theorem isAffineHom_toScheme_map_restrictedAffineOpenNhdsSiteDiagram_map {j k : 
 end AlgebraicGeometry
 
 end
+end Stacks

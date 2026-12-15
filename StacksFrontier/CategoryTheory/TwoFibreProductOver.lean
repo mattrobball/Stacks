@@ -28,14 +28,16 @@ and `𝒴` lying over one common morphism `U ⟶ U'` of `𝒞` and making the co
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-variable {𝒴 : Type u₃} [Category.{v₃} 𝒴]
-variable {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+variable {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
+variable {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
 
 /-- An object of the 2-fibre product `𝒳 ×_𝒮 𝒴` of categories over `𝒞`: a quadruple
 `(U, x, y, φ)` with `U : 𝒞`, objects `x : 𝒳` and `y : 𝒴` lying over `U`, and an
@@ -84,9 +86,9 @@ attribute [reassoc] Hom.w
 /-- The base morphism of a morphism of the 2-fibre product is determined by its
 `𝒳`-component. -/
 lemma Hom.hbase_eq {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (f : Hom P Q) :
-    f.hbase = eqToHom P.hx.symm ≫ p𝒳.map f.a ≫ eqToHom Q.hx := by
+    f.hbase = CategoryTheory.eqToHom P.hx.symm ≫ p𝒳.map f.a ≫ CategoryTheory.eqToHom Q.hx := by
   have := f.ha
-  rw [IsHomLift.fac' p𝒳 f.hbase f.a]
+  rw [CategoryTheory.IsHomLift.fac' p𝒳 f.hbase f.a]
   simp
 
 /-- Two morphisms of the 2-fibre product with the same components are equal. -/
@@ -97,14 +99,14 @@ lemma Hom.ext' {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} {f g : Hom P Q}
 /-- The morphism of the 2-fibre product with components `a` and `b`, over the base morphism
 induced by `a`, where `base` says that `b` induces the same base morphism. -/
 def Hom.mk' {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
-    (base : eqToHom P.hy.symm ≫ p𝒴.map b ≫ eqToHom Q.hy
-      = eqToHom P.hx.symm ≫ p𝒳.map a ≫ eqToHom Q.hx)
+    (base : CategoryTheory.eqToHom P.hy.symm ≫ p𝒴.map b ≫ CategoryTheory.eqToHom Q.hy
+      = CategoryTheory.eqToHom P.hx.symm ≫ p𝒳.map a ≫ CategoryTheory.eqToHom Q.hx)
     (w : F.map a ≫ Q.iso.hom = P.iso.hom ≫ G.map b) : Hom P Q where
-  hbase := eqToHom P.hx.symm ≫ p𝒳.map a ≫ eqToHom Q.hx
+  hbase := CategoryTheory.eqToHom P.hx.symm ≫ p𝒳.map a ≫ CategoryTheory.eqToHom Q.hx
   a := a
   b := b
-  ha := IsHomLift.of_fac' p𝒳 _ a P.hx Q.hx (by simp)
-  hb := IsHomLift.of_fac' p𝒴 _ b P.hy Q.hy (by rw [← base]; simp)
+  ha := CategoryTheory.IsHomLift.of_fac' p𝒳 _ a P.hx Q.hx (by simp)
+  hb := CategoryTheory.IsHomLift.of_fac' p𝒴 _ b P.hy Q.hy (by rw [← base]; simp)
   w := w
 
 /-- The `𝒳`-component of `Hom.mk' a b base w` is `a`. -/
@@ -118,7 +120,7 @@ def Hom.mk' {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (a : P.x ⟶ Q.x) 
 /-- The base morphism of `Hom.mk' a b base w` is the one induced by the `𝒳`-component `a`. -/
 @[simp] lemma Hom.mk'_hbase {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (a : P.x ⟶ Q.x)
     (b : P.y ⟶ Q.y) (base) (w) :
-    (Hom.mk' a b base w).hbase = eqToHom P.hx.symm ≫ p𝒳.map a ≫ eqToHom Q.hx := rfl
+    (Hom.mk' a b base w).hbase = CategoryTheory.eqToHom P.hx.symm ≫ p𝒳.map a ≫ CategoryTheory.eqToHom Q.hx := rfl
 
 /-- The identity morphism of the 2-fibre product. -/
 @[simps]
@@ -142,7 +144,7 @@ def Hom.comp {P Q R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (f : Hom P Q) (
   w := by simp [f.w_assoc, g.w]
 
 /-- The 2-fibre product is a category, with componentwise identities and composition. -/
-instance instCategory : Category (TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) where
+instance instCategory : CategoryTheory.Category (TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) where
   Hom := Hom
   id := Hom.id
   comp := Hom.comp
@@ -174,11 +176,11 @@ instance instCategory : Category (TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) whe
 
 /-- The `𝒳`-component of an `eqToHom` of the 2-fibre product is an `eqToHom`. -/
 @[simp] lemma eqToHom_a {P P' : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (e : P = P') :
-    (eqToHom e).a = eqToHom (congrArg TwoFibreProductOver.x e) := by subst e; rfl
+    (CategoryTheory.eqToHom e).a = CategoryTheory.eqToHom (congrArg TwoFibreProductOver.x e) := by subst e; rfl
 
 /-- The `𝒴`-component of an `eqToHom` of the 2-fibre product is an `eqToHom`. -/
 @[simp] lemma eqToHom_b {P P' : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (e : P = P') :
-    (eqToHom e).b = eqToHom (congrArg TwoFibreProductOver.y e) := by subst e; rfl
+    (CategoryTheory.eqToHom e).b = CategoryTheory.eqToHom (congrArg TwoFibreProductOver.y e) := by subst e; rfl
 
 /-- The structure functor `𝒳 ×_𝒮 𝒴 ⥤ 𝒞` of the 2-fibre product as a category over `𝒞`:
 `(U, x, y, φ) ↦ U` and `(a, b) ↦` their common base morphism. -/
@@ -207,21 +209,21 @@ def snd (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) 
 lemma fst_comp_eq : fst p𝒳 p𝒴 p𝒮 F G ⋙ p𝒳 = structureFunctor p𝒳 p𝒴 p𝒮 F G :=
   CategoryTheory.Functor.ext (fun P => P.hx) fun _ _ f => by
     have := f.ha
-    exact IsHomLift.fac' p𝒳 f.hbase f.a
+    exact CategoryTheory.IsHomLift.fac' p𝒳 f.hbase f.a
 
 /-- The second projection is strictly over `𝒞`. -/
 @[stacks 0040]
 lemma snd_comp_eq : snd p𝒳 p𝒴 p𝒮 F G ⋙ p𝒴 = structureFunctor p𝒳 p𝒴 p𝒮 F G :=
   CategoryTheory.Functor.ext (fun P => P.hy) fun _ _ f => by
     have := f.hb
-    exact IsHomLift.fac' p𝒴 f.hbase f.b
+    exact CategoryTheory.IsHomLift.fac' p𝒴 f.hbase f.b
 
 /-- The 2-cell `ψ : π₁ ⋙ F ≅ π₂ ⋙ G` filling the square, with component at
 `(U, x, y, φ)` the comparison isomorphism `φ` itself. -/
 @[simps!, stacks 0040]
 def psiIso (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮) :
     (fst p𝒳 p𝒴 p𝒮 F G ⋙ F) ≅ (snd p𝒳 p𝒴 p𝒮 F G ⋙ G) :=
-  NatIso.ofComponents (fun P => P.iso) fun f => f.w
+  CategoryTheory.NatIso.ofComponents (fun P => P.iso) fun f => f.w
 
 /-- The underlying 2-cell `ψ : π₁ ⋙ F ⟶ π₂ ⋙ G`. -/
 def psi (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮) :
@@ -247,3 +249,4 @@ lemma psiIso_inv_vertical (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) :
 end TwoFibreProductOver
 
 end CategoryTheory
+end Stacks

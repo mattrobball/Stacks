@@ -119,7 +119,7 @@ public theorem surjectiveOnAffineSections_symHom (e : E ≅ E') :
 public def bundleMap (e : E ≅ E') :
     (relativeProj (bundleAlgebra E' hfree')).scheme ⟶
       (relativeProj (bundleAlgebra E hfree)).scheme :=
-  map (surjectiveOnAffineSections_symHom hfree hfree' e)
+  ProjBundleSurjection.map (surjectiveOnAffineSections_symHom hfree hfree' e)
 
 /-- **The morphism of projective bundles is over `S`.** -/
 @[reassoc]

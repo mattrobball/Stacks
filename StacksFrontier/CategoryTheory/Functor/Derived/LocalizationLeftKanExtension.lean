@@ -37,11 +37,13 @@ right derived functor relative to `DerivedCategory.Qh` into one relative to
   also one relative to `DerivedCategory.Q` and the quasi-isomorphisms of cochain complexes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category Limits
+open CategoryTheory _root_.CategoryTheory Category Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -79,8 +81,8 @@ noncomputable def cochainRightDerivedUnit
     (α : F₀ ⟶ HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ) ⋙ F₁)
     {G : DerivedCategory 𝒜 ⥤ H} (β : F₁ ⟶ DerivedCategory.Qh ⋙ G) :
     F₀ ⟶ DerivedCategory.Q ⋙ G :=
-  α ≫ whiskerLeft (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)) β ≫
-    (associator _ _ _).inv ≫ whiskerRight (DerivedCategory.quotientCompQhIso 𝒜).hom G
+  α ≫ Functor.whiskerLeft (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ)) β ≫
+    (Functor.associator _ _ _).inv ≫ Functor.whiskerRight (DerivedCategory.quotientCompQhIso 𝒜).hom G
 
 /-- The component of `cochainRightDerivedUnit α β` at a cochain complex `K` is the component of `α`
 at `K`, followed by that of `β` at the image of `K` in the homotopy category and the image under
@@ -122,10 +124,10 @@ theorem isRightDerivedFunctor_cochainRightDerivedUnit
     isLeftKanExtension_of_isIso_of_isLocalization _
       (HomologicalComplex.homotopyEquivalences 𝒜 (ComplexShape.up ℤ)) _ _
   have h₂ : G.IsLeftKanExtension β := by
-    rwa [← isRightDerivedFunctor_iff_isLeftKanExtension _ _
+    rwa [← Functor.isRightDerivedFunctor_iff_isLeftKanExtension _ _
       (HomotopyCategory.quasiIso 𝒜 (ComplexShape.up ℤ))]
-  rw [isRightDerivedFunctor_iff_isLeftKanExtension]
-  exact (isLeftKanExtension_iff_postcompose (α := α) DerivedCategory.Q
+  rw [Functor.isRightDerivedFunctor_iff_isLeftKanExtension]
+  exact (Functor.isLeftKanExtension_iff_postcompose (α := α) DerivedCategory.Q
     (DerivedCategory.quotientCompQhIso 𝒜) β (cochainRightDerivedUnit α β) rfl).mp h₂
 
 end
@@ -133,3 +135,4 @@ end
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -28,6 +28,7 @@ are identified with the affine models of the base changes of Situation 09RH alon
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -37,22 +38,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hU₀ : IsAlgebraicSpace B S hS U₀) (g : U₀ ⟶ D.toRelative.X₀)
   (hgflat : IsFlat B S hS g) (hgfp : IsFinitePresentation B S hS g)
-  {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (e : U₀ ≅ yoneda.obj T) (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hu : e.inv ≫ g = u) (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -208,7 +210,7 @@ abbrev affineModelRestrictLimitIso :
 /-- **The affine models map isomorphically onto the restricted situation**, as a morphism of
 systems over `h_T`. -/
 def affineModelRestrictHom :
-    PullbackData.LimitSystem.Hom (affineModelSystem hT u hconv).toLimitSystem
+    CategoryTheory.PullbackData.LimitSystem.Hom (affineModelSystem hT u hconv).toLimitSystem
       ((D.toRelative.restrict hU₀ g hgflat hgfp).toLimitSystem.comp
         (affinePointBaseIso hU₀ e).hom) where
   app i := (affineModelRestrictIso hU₀ g hgflat hgfp hT e u hu i).hom
@@ -265,15 +267,15 @@ theorem isColim_restrict_toRelative_of_isPerfect_of_iso
   have hY' := isPerfect_smallEtaleDerivedModulePullback eS.inv Y hY
   have h₁ := (affineModelSystem hT u hconv).isColim_of_isPerfect
     (isRingColimit_affineModelSystem hT u hconv) _ _ hX' hY'
-  have h₂ := (PullbackData.LimitSystem.Hom.isColim_iff α _ _ hP
-    (fun j => PullbackData.bijective_factorHom_of_fullyFaithful _ _
+  have h₂ := (CategoryTheory.PullbackData.LimitSystem.Hom.isColim_iff α _ _ hP
+    (fun j => CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (affineModelRestrictIso hU₀ g hgflat hgfp hT e u hu j)).fullyFaithfulFunctor _ _)
-    (PullbackData.bijective_factorHom_of_fullyFaithful _ _
+    (CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful _ _
       (smallEtaleDerivedModulePullbackEquivalence B S hS
         (affineModelRestrictLimitIso hU₀ g hgflat hgfp hT e u hu hconv)).fullyFaithfulFunctor
       _ _)).2 h₁
-  have h₃ := (PullbackData.LimitSystem.isColim_comp_iff
+  have h₃ := (CategoryTheory.PullbackData.LimitSystem.isColim_comp_iff
     (S := (D.toRelative.restrict hU₀ g hgflat hgfp).toLimitSystem) hP eS.hom _ _).1 h₂
   exact (h₃.of_iso_fst hP ((smallEtaleDerivedModulePullbackHomInvIso B S hS eS).app X)).of_iso_snd
     hP _ ((smallEtaleDerivedModulePullbackHomInvIso B S hS eS).app Y)
@@ -299,3 +301,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

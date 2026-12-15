@@ -44,16 +44,16 @@ variable {X X' S : Scheme.{u}} (p : X ⟶ S) (p' : X' ⟶ S) (Φ : X.Modules ⥤
   (α : Scheme.Modules.pushforward p ≅ Φ ⋙ Scheme.Modules.pushforward p')
 
 /-- The higher direct images of `p'`, precomposed with an exact functor `Φ`. -/
-public abbrev directImageDeltaComp : DeltaFunctor X.Modules S.Modules :=
+public abbrev directImageDeltaComp : CategoryTheory.DeltaFunctor X.Modules S.Modules :=
   (pushDelta p').precomp Φ
 
 /-- The higher direct images of `p'` precomposed with `Φ` form a universal δ-functor. -/
 public instance isUniversal_directImageDeltaComp : (directImageDeltaComp p' Φ).IsUniversal :=
   haveI : (directImageDeltaComp p' Φ).Effaceable :=
-    DeltaFunctor.Effaceable.precomp _ _ fun M =>
+    CategoryTheory.DeltaFunctor.Effaceable.precomp _ _ fun M =>
       ⟨Injective.under M, Injective.ι M, inferInstance, fun n =>
         Functor.isZero_rightDerived_obj_injective_succ _ n _⟩
-  DeltaFunctor.isUniversal_of_effaceable _
+  CategoryTheory.DeltaFunctor.isUniversal_of_effaceable _
 
 /-- The comparison `R⁰ p_* ≅ R⁰ p'_* ∘ Φ` in degree zero induced by `α`. -/
 public def directImageComparisonZero :
@@ -63,7 +63,7 @@ public def directImageComparisonZero :
 
 /-- **The isomorphism of δ-functors `R^• p_* ≅ R^• p'_* ∘ Φ`** extending `α` in degree zero. -/
 public def directImageComparison : pushDelta p ≅ directImageDeltaComp p' Φ :=
-  DeltaFunctor.IsUniversal.isoOfIso (directImageComparisonZero p p' Φ α)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (directImageComparisonZero p p' Φ α)
 
 /-- The comparison in degree `q` at a module. -/
 public def directImageComparisonApp (q : ℕ) (M : X.Modules) :
@@ -83,7 +83,7 @@ public theorem directImageComparisonApp_zero (M : X.Modules) :
       (rightDerivedZeroIsoPlus (Scheme.Modules.pushforward p)).hom.app M ≫ α.hom.app M ≫
         (rightDerivedZeroIsoPlus (Scheme.Modules.pushforward p')).inv.app (Φ.obj M) :=
   congrArg (fun η => NatTrans.app η M)
-    (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (directImageComparisonZero p p' Φ α))
+    (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (directImageComparisonZero p p' Φ α))
 
 /-- The comparison is natural in the module. -/
 @[reassoc]
@@ -130,8 +130,8 @@ public def pushforwardPullbackIso :
 integer `q`, in the indexing `CategoryTheory.Functor.rightDerivedPlus`: zero in negative degrees,
 where both sides vanish. -/
 public def higherDirectImagePullback : (q : ℤ) → (M : X.Modules) →
-    (((Scheme.Modules.pushforward p).rightDerivedPlus q).obj M ⟶
-      ((Scheme.Modules.pushforward p').rightDerivedPlus q).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward p) q)).obj M ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward p') q)).obj
         ((Scheme.Modules.pullback f).obj M))
   | Int.ofNat q, M =>
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward p) q).app M).inv ≫

@@ -125,32 +125,32 @@ include hdom in
 /-- The inverse of the unit of restriction along the inclusion of the domain of definition. -/
 public def invUnit (n : ℤ) :
     (Scheme.Modules.pushforward (mapDomain 𝒜 ℬ ψ).ι).obj
-        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) ⟶
-      twistingSheaf ℬ n :=
+        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) ⟶
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   @inv _ _ _ _ ((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-    (twistingSheaf ℬ n)) (isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (twistingSheaf ℬ n))
+    (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) (isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
 
 /-- The inverse of the unit of restriction along the inclusion of the domain of definition is an
 isomorphism. -/
 public instance isIso_invUnit (n : ℤ) : IsIso (invUnit 𝒜 ℬ ψ hdom n) :=
-  @IsIso.inv_isIso _ _ _ _ _ (isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (twistingSheaf ℬ n))
+  @IsIso.inv_isIso _ _ _ _ _ (isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] in
 /-- The inverse of the unit is a restriction map, on sections. -/
 public theorem invUnit_app (n : ℤ) (V : (AlgebraicGeometry.Proj ℬ).Opens)
     (hV : V ≤ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ ((mapDomain 𝒜 ℬ ψ).ι ⁻¹ᵁ V))
-    (y : (twistingSheaf ℬ n).val.obj
+    (y : (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
       (op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ ((mapDomain 𝒜 ℬ ψ).ι ⁻¹ᵁ V)))) :
     (invUnit 𝒜 ℬ ψ hdom n).val.app (op V) y =
-      (twistingSheaf ℬ n).val.map (homOfLE hV).op y := by
-  have hI := isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (twistingSheaf ℬ n)
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map (homOfLE hV).op y := by
+  have hI := isIso_restrictAdjunction_unit_app 𝒜 ℬ ψ hdom (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
   have hinj : Function.Injective
       (((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
-        (twistingSheaf ℬ n)).val.app (op V)) := fun a b hab =>
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).val.app (op V)) := fun a b hab =>
     (TwistRigidity.iso_inv_app_hom_app (@asIso _ _ _ _ _ hI) (op V) a).symm.trans
       ((congrArg _ hab).trans (TwistRigidity.iso_inv_app_hom_app (@asIso _ _ _ _ _ hI) (op V) b))
   refine hinj ((TwistRigidity.iso_hom_app_inv_app (@asIso _ _ _ _ _ hI) (op V) y).trans ?_)
-  exact (PresheafOfModules.map_map_eq_self (twistingSheaf ℬ n).val (homOfLE hV).op
+  exact (PresheafOfModules.map_map_eq_self (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val (homOfLE hV).op
     (homOfLE ((mapDomain 𝒜 ℬ ψ).ι.image_preimage_le V)).op y).symm
 
 section Restrict
@@ -163,8 +163,8 @@ variable [IsIso (AlgebraicGeometry.Proj.map ψ hψ)]
 the direct image along the glued morphism with the direct image along `Proj.map ψ`, the domain of
 definition being everything. -/
 public def twistPushMap (n : ℤ) :
-    twistingSheaf 𝒜 n ⟶
-      (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf ℬ n) :=
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶
+      (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   twistPushforwardMap 𝒜 ℬ ψ n ≫
     (Scheme.Modules.pushforwardCongr (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).hom.app _ ≫
     (Scheme.Modules.pushforwardComp (mapDomain 𝒜 ℬ ψ).ι
@@ -175,8 +175,8 @@ public def twistPushMap (n : ℤ) :
 restriction**: the adjoint, for the restriction–pushforward adjunction along the open immersion
 `Proj.map ψ`, of `twistPushMap`. -/
 public def restrictTwistMap (n : ℤ) :
-    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf 𝒜 n) ⟶
-      twistingSheaf ℬ n :=
+    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   ((Scheme.Modules.restrictAdjunction (AlgebraicGeometry.Proj.map ψ hψ)).homEquiv _ _).symm
     (twistPushMap 𝒜 ℬ ψ hψ hdom n)
 
@@ -218,13 +218,13 @@ public theorem isIso_twistPushforwardMap (n : ℤ) [IsIso (twistMap 𝒜 ℬ ψ 
     have h := (inferInstance : IsIso (twistMap 𝒜 ℬ ψ n))
     unfold twistMap at h
     have : IsIso ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-        (twistingSheaf ℬ n)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
       inferInstanceAs (IsIso ((Scheme.Modules.restrictFunctorIsoPullback
-        (mapDomain 𝒜 ℬ ψ).ι).app (twistingSheaf ℬ n)).hom)
+        (mapDomain 𝒜 ℬ ψ).ι).app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).hom)
     exact IsIso.of_isIso_comp_right _
       ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-        (twistingSheaf ℬ n))
-  have h2 := isIso_pullbackAdjunction_unit_of_isIso (mapHom 𝒜 ℬ ψ) (twistingSheaf 𝒜 n)
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
+  have h2 := isIso_pullbackAdjunction_unit_of_isIso (mapHom 𝒜 ℬ ψ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   have e := (((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv _ _
     ).apply_symm_apply (twistPushforwardMap 𝒜 ℬ ψ n)).symm.trans
     ((Scheme.Modules.pullbackPushforwardAdjunction (mapHom 𝒜 ℬ ψ)).homEquiv_unit _ _ _)
@@ -240,12 +240,12 @@ public theorem isIso_twistPushMap (n : ℤ) [IsIso (twistMap 𝒜 ℬ ψ n)] :
     IsIso (twistPushMap 𝒜 ℬ ψ hψ hdom n) := by
   have h0 := isIso_twistPushforwardMap 𝒜 ℬ ψ hψ hdom n
   have h1 : IsIso ((Scheme.Modules.pushforwardCongr (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).hom.app
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))) :=
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :=
     inferInstanceAs (IsIso ((Scheme.Modules.pushforwardCongr
       (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).app _).hom)
   have h2 : IsIso ((Scheme.Modules.pushforwardComp (mapDomain 𝒜 ℬ ψ).ι
       (AlgebraicGeometry.Proj.map ψ hψ)).inv.app
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))) :=
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))) :=
     inferInstanceAs (IsIso ((Scheme.Modules.pushforwardComp (mapDomain 𝒜 ℬ ψ).ι
       (AlgebraicGeometry.Proj.map ψ hψ)).app _).inv)
   have h3 := Functor.map_isIso (Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map ψ hψ))
@@ -260,14 +260,14 @@ public theorem isIso_restrictTwistMap (n : ℤ) [IsIso (twistMap 𝒜 ℬ ψ n)]
     IsIso (restrictTwistMap 𝒜 ℬ ψ hψ hdom n) := by
   have h0 := isIso_twistPushMap 𝒜 ℬ ψ hψ hdom n
   have e := (Scheme.Modules.restrictAdjunction (AlgebraicGeometry.Proj.map ψ hψ)).homEquiv_counit
-    (twistingSheaf 𝒜 n) (twistingSheaf ℬ n) (twistPushMap 𝒜 ℬ ψ hψ hdom n)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) (twistPushMap 𝒜 ℬ ψ hψ hdom n)
   unfold restrictTwistMap
   rw [e]
   have h1 := @Functor.map_isIso _ _ _ _ _ _
     (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.map ψ hψ))
     (twistPushMap 𝒜 ℬ ψ hψ hdom n) h0
   have h2 : IsIso ((Scheme.Modules.restrictAdjunction (AlgebraicGeometry.Proj.map ψ hψ)).counit.app
-      (twistingSheaf ℬ n)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
     NatIso.isIso_app_of_isIso (Scheme.Modules.restrictAdjunction
       (AlgebraicGeometry.Proj.map ψ hψ)).counit _
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h1 h2
@@ -275,8 +275,8 @@ public theorem isIso_restrictTwistMap (n : ℤ) [IsIso (twistMap 𝒜 ℬ ψ n)]
 /-- **The isomorphism `c^{-1}𝒪_{Proj 𝒜}(n) ≅ 𝒪_{Proj ℬ}(n)`** along `c = Proj.map ψ`, for `ψ`
 defined everywhere on `Proj ℬ` with `c` and every comparison `θ_n` of Tag 01MY isomorphisms. -/
 public def restrictTwistIso (hθ : ∀ n : ℤ, IsIso (twistMap 𝒜 ℬ ψ n)) (n : ℤ) :
-    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf 𝒜 n) ≅
-      twistingSheaf ℬ n :=
+    (Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   haveI := hθ n
   @asIso _ _ _ _ (restrictTwistMap 𝒜 ℬ ψ hψ hdom n) (isIso_restrictTwistMap 𝒜 ℬ ψ hψ hdom n)
 
@@ -334,16 +334,16 @@ public theorem pushforwardCongr_hom_app_val {X Y : Scheme.{u}} {f g : X ⟶ Y} (
 omit [IsIso (AlgebraicGeometry.Proj.map ψ hψ)] in
 /-- `twistPushMap` on sections, as the composite of its four factors. -/
 public theorem twistPushMap_app_eq (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (x : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     (twistPushMap 𝒜 ℬ ψ hψ hdom n).val.app (op U) x =
       ((Scheme.Modules.pushforward (AlgebraicGeometry.Proj.map ψ hψ)).map
         (invUnit 𝒜 ℬ ψ hdom n)).val.app (op U)
       (((Scheme.Modules.pushforwardComp (mapDomain 𝒜 ℬ ψ).ι
           (AlgebraicGeometry.Proj.map ψ hψ)).inv.app
-          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))).val.app
+          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))).val.app
         (op U)
       (((Scheme.Modules.pushforwardCongr (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).hom.app
-          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))).val.app
+          ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))).val.app
         (op U) ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U) x))) :=
   rfl
 
@@ -385,9 +385,9 @@ public theorem map_map_map_eq {X : TopCat.{u}} {R : (Opens X)ᵒᵖ ⥤ RingCat.
 omit [IsIso (AlgebraicGeometry.Proj.map ψ hψ)] in
 /-- **`twistPushMap` on sections**: the adjoint comparison, restricted. -/
 public theorem twistPushMap_app (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (x : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     (twistPushMap 𝒜 ℬ ψ hψ hdom n).val.app (op U) x =
-      (twistingSheaf ℬ n).val.map (homOfLE (preimage_le_image_preimage 𝒜 ℬ ψ hψ hdom U)).op
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map (homOfLE (preimage_le_image_preimage 𝒜 ℬ ψ hψ hdom U)).op
         ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U) x) := by
   have hV : AlgebraicGeometry.Proj.map ψ hψ ⁻¹ᵁ U ≤ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ
       ((mapDomain 𝒜 ℬ ψ).ι ⁻¹ᵁ (AlgebraicGeometry.Proj.map ψ hψ ⁻¹ᵁ U)) := by
@@ -398,18 +398,18 @@ public theorem twistPushMap_app (n : ℤ) (U : (AlgebraicGeometry.Proj 𝒜).Ope
     _).trans ?_
   refine (congrArg ((invUnit 𝒜 ℬ ψ hdom n).val.app (op (AlgebraicGeometry.Proj.map ψ hψ ⁻¹ᵁ U)))
     (pushforwardComp_inv_val_app (mapDomain 𝒜 ℬ ψ).ι (AlgebraicGeometry.Proj.map ψ hψ)
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) U
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) U
       _)).trans ?_
   refine (congrArg ((invUnit 𝒜 ℬ ψ hdom n).val.app (op (AlgebraicGeometry.Proj.map ψ hψ ⁻¹ᵁ U)))
     (pushforwardCongr_hom_app_val (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)
-      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) U
+      ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) U
       ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U) x))).trans ?_
   refine (invUnit_app 𝒜 ℬ ψ hdom n _ hV _).trans ?_
-  refine (congrArg ((twistingSheaf ℬ n).val.map (homOfLE hV).op)
-    (restrict_val_map (mapDomain 𝒜 ℬ ψ).ι (twistingSheaf ℬ n)
+  refine (congrArg ((ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map (homOfLE hV).op)
+    (restrict_val_map (mapDomain 𝒜 ℬ ψ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
       (eqToHom (congrArg (fun φ => φ ⁻¹ᵁ U) (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).symm)
       ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op U) x))).trans ?_
-  exact map_map_eq (twistingSheaf ℬ n).val
+  exact map_map_eq (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val
     ((mapDomain 𝒜 ℬ ψ).ι.opensFunctor.map
       (eqToHom (congrArg (fun φ => φ ⁻¹ᵁ U) (mapHom_eq_ι_comp 𝒜 ℬ ψ hψ hdom)).symm)).op
     (homOfLE hV).op (homOfLE (preimage_le_image_preimage 𝒜 ℬ ψ hψ hdom U)).op
@@ -428,28 +428,28 @@ public theorem restrictCounit_comp_val_app {X Y : Scheme.{u}} (j : X ⟶ Y) [IsO
 `𝒪_{Proj 𝒜}(n)` over the image of `W` goes to the restriction to `W` of its image under the
 adjoint comparison `twistPushforwardMap`. -/
 public theorem restrictTwistMap_app (n : ℤ) (W : (AlgebraicGeometry.Proj ℬ).Opens)
-    (x : (twistingSheaf 𝒜 n).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
     (restrictTwistMap 𝒜 ℬ ψ hψ hdom n).val.app (op W) x =
-      (twistingSheaf ℬ n).val.map (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op
         ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)) x) := by
   have e := (Scheme.Modules.restrictAdjunction (AlgebraicGeometry.Proj.map ψ hψ)).homEquiv_counit
-    (twistingSheaf 𝒜 n) (twistingSheaf ℬ n) (twistPushMap 𝒜 ℬ ψ hψ hdom n)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) (twistPushMap 𝒜 ℬ ψ hψ hdom n)
   have e1 := congrArg (fun φ : (Scheme.Modules.restrictFunctor
-      (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf 𝒜 n) ⟶ twistingSheaf ℬ n =>
+      (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶ ProjectiveSpectrum.Proj.twistingSheaf ℬ n =>
     φ.val.app (op W) x) e
   refine e1.trans ?_
   refine (restrictCounit_comp_val_app (AlgebraicGeometry.Proj.map ψ hψ)
     (twistPushMap 𝒜 ℬ ψ hψ hdom n) W x).trans ?_
-  refine (congrArg ((twistingSheaf ℬ n).val.map
+  refine (congrArg ((ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map
       (eqToHom ((AlgebraicGeometry.Proj.map ψ hψ).preimage_image_eq W).symm).op)
     (twistPushMap_app 𝒜 ℬ ψ hψ hdom n _ x)).trans ?_
-  exact map_map_eq (twistingSheaf ℬ n).val _ _ _ _
+  exact map_map_eq (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val _ _ _ _
 
 /-- **`restrictTwistMap` carries the canonical product of absolute twist sections to the canonical
 product.** -/
 public theorem restrictTwistMap_mul (i j : ℤ) (W : (AlgebraicGeometry.Proj ℬ).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)))
-    (b : (twistingSheaf 𝒜 j).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
     (restrictTwistMap 𝒜 ℬ ψ hψ hdom (i + j)).val.app (op W)
         (RelativeProjTwists.absoluteTwistProduct 𝒜 i j (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)
           a b) =
@@ -457,7 +457,7 @@ public theorem restrictTwistMap_mul (i j : ℤ) (W : (AlgebraicGeometry.Proj ℬ
         ((restrictTwistMap 𝒜 ℬ ψ hψ hdom i).val.app (op W) a)
         ((restrictTwistMap 𝒜 ℬ ψ hψ hdom j).val.app (op W) b) := by
   refine (restrictTwistMap_app 𝒜 ℬ ψ hψ hdom (i + j) W _).trans ?_
-  refine (congrArg ((twistingSheaf ℬ (i + j)).val.map
+  refine (congrArg ((ProjectiveSpectrum.Proj.twistingSheaf ℬ (i + j)).val.map
       (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op)
     (ThetaMultiplicative.twistPushforwardMap_absoluteTwistProduct 𝒜 ℬ ψ i j _ a b)).trans ?_
   refine (TwistDataConstruction.twistProd_naturality ℬ i j
@@ -471,37 +471,37 @@ attached to `ψ a`**, restricted to any open. -/
 public theorem restrictTwistMap_degreeSection (k : ℕ) (a : 𝒜 k)
     (W : (AlgebraicGeometry.Proj ℬ).Opens) :
     (restrictTwistMap 𝒜 ℬ ψ hψ hdom k).val.app (op W)
-        ((twistingSheaf 𝒜 k).val.map (homOfLE le_top).op (degreeSection 𝒜 k a)) =
-      (twistingSheaf ℬ k).val.map (homOfLE le_top).op
-        (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩) := by
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.map (homOfLE le_top).op (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)) =
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ k).val.map (homOfLE le_top).op
+        (ProjectiveSpectrum.Proj.degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩) := by
   refine (restrictTwistMap_app 𝒜 ℬ ψ hψ hdom k W _).trans ?_
-  refine (congrArg ((twistingSheaf ℬ k).val.map
+  refine (congrArg ((ProjectiveSpectrum.Proj.twistingSheaf ℬ k).val.map
       (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op)
     (PresheafOfModules.naturality_apply (twistPushforwardMap 𝒜 ℬ ψ k).val
       (homOfLE (le_top : AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W ≤ ⊤)).op
-      (degreeSection 𝒜 k a))).trans ?_
-  refine (congrArg (fun z => (twistingSheaf ℬ k).val.map
+      (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a))).trans ?_
+  refine (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf ℬ k).val.map
       (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op
       (((Scheme.Modules.pushforward (mapHom 𝒜 ℬ ψ)).obj
-        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ k))).val.map
+        ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ k))).val.map
         (homOfLE (le_top : AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W ≤ ⊤)).op z))
     (ProjTwistTheta.twistPushforwardMap_degreeSection 𝒜 ℬ ψ k a)).trans ?_
-  exact map_map_map_eq (twistingSheaf ℬ k).val _ _ _ _ _
+  exact map_map_map_eq (ProjectiveSpectrum.Proj.twistingSheaf ℬ k).val _ _ _ _ _
 
 variable (hθ : ∀ n : ℤ, IsIso (twistMap 𝒜 ℬ ψ n))
 
 /-- **`restrictTwistIso` on sections**. -/
 public theorem restrictTwistIso_hom_app (n : ℤ) (W : (AlgebraicGeometry.Proj ℬ).Opens)
-    (x : (twistingSheaf 𝒜 n).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
     (restrictTwistIso 𝒜 ℬ ψ hψ hdom hθ n).hom.val.app (op W) x =
-      (twistingSheaf ℬ n).val.map (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.map (homOfLE (le_image_preimage_image 𝒜 ℬ ψ hψ hdom W)).op
         ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)) x) :=
   restrictTwistMap_app 𝒜 ℬ ψ hψ hdom n W x
 
 /-- **`restrictTwistIso` carries the canonical product to the canonical product.** -/
 public theorem restrictTwistIso_mul (i j : ℤ) (W : (AlgebraicGeometry.Proj ℬ).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)))
-    (b : (twistingSheaf 𝒜 j).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W))) :
     (restrictTwistIso 𝒜 ℬ ψ hψ hdom hθ (i + j)).hom.val.app (op W)
         (RelativeProjTwists.absoluteTwistProduct 𝒜 i j (AlgebraicGeometry.Proj.map ψ hψ ''ᵁ W)
           a b) =
@@ -514,9 +514,9 @@ public theorem restrictTwistIso_mul (i j : ℤ) (W : (AlgebraicGeometry.Proj ℬ
 public theorem restrictTwistIso_degreeSection (k : ℕ) (a : 𝒜 k)
     (W : (AlgebraicGeometry.Proj ℬ).Opens) :
     (restrictTwistIso 𝒜 ℬ ψ hψ hdom hθ k).hom.val.app (op W)
-        ((twistingSheaf 𝒜 k).val.map (homOfLE le_top).op (degreeSection 𝒜 k a)) =
-      (twistingSheaf ℬ k).val.map (homOfLE le_top).op
-        (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩) :=
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.map (homOfLE le_top).op (ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)) =
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ k).val.map (homOfLE le_top).op
+        (ProjectiveSpectrum.Proj.degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩) :=
   restrictTwistMap_degreeSection 𝒜 ℬ ψ hψ hdom k a W
 
 end Sections

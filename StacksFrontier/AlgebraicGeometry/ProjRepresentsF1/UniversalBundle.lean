@@ -129,7 +129,7 @@ public theorem pairClassifyingHom_pullbackPair {T T' : Scheme.{u}} {f : T ⟶ S}
       g ≫ (pairClassifyingHom A TA f X hgen (Quot.mk _ P)).val :=
   Eq.trans
     (congrArg
-      (fun q : Quotient (Quadruple.setoid (g ≫ f) (situationAlgebra A) (1 : ℤ)) =>
+      (fun q : _root_.Quotient (Quadruple.setoid (g ≫ f) (situationAlgebra A) (1 : ℤ)) =>
         classifyingHom A X ⟨g ≫ f, q⟩)
       (Quotient.sound
         (strictlyEquivalent_quadruple_quadruplePair A TA (g ≫ f)

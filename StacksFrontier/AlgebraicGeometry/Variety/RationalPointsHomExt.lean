@@ -31,7 +31,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 /-- **Morphisms over `k` from a reduced scheme locally of finite type agree when they agree on
 `k`-points.** -/
-theorem overHom_ext_of_points {X Y : Over (Spec (.of k))} [IsReduced X.left]
+theorem overHom_ext_of_points {X Y : Over (Spec (.of k))} [AlgebraicGeometry.IsReduced X.left]
     [LocallyOfFiniteType X.hom] [IsSeparated Y.hom] [LocallyOfFiniteType Y.hom] (f g : X ⟶ Y)
     (h : ∀ p : 𝟙_ (Over (Spec (.of k))) ⟶ X, p ≫ f = p ≫ g) : f = g := by
   have hwf : f.left ≫ Y.hom = X.hom := Over.w f

@@ -47,6 +47,7 @@ valuation ring case is applied.
 * [Stacks Project, Tag 055Q](https://stacks.math.columbia.edu/tag/055Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -54,13 +55,14 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
 /-- The generic point of the spectrum of a domain is the zero ideal. -/
 private theorem genericPoint_spec_eq_bot (R : Type u) [CommRing R] [IsDomain R] :
-    genericPoint (Spec (CommRingCat.of R)) = (⟨⊥, inferInstance⟩ : PrimeSpectrum R) := by
-  refine (genericPoint_spec (Spec (CommRingCat.of R))).eq ?_
+    genericPoint (AlgebraicGeometry.Spec (CommRingCat.of R)) = (⟨⊥, inferInstance⟩ : PrimeSpectrum R) := by
+  refine (genericPoint_spec (AlgebraicGeometry.Spec (CommRingCat.of R))).eq ?_
   change closure {(⟨⊥, inferInstance⟩ : PrimeSpectrum R)} = Set.univ
   rw [PrimeSpectrum.closure_singleton]
   simp
@@ -70,48 +72,48 @@ presentation with a section `s`, and let `X` be locally Noetherian. If `x` lies 
 `X⁰` and the fibre through `x` is geometrically reduced, then every point specializing to `x`
 lies in `X⁰`. -/
 theorem mem_locus_of_specializes_of_isLocallyNoetherian (D : ConnectedAlongSection.{u})
-    (hfp : FinitePresentation D.f) [Flat D.f] [IsLocallyNoetherian D.X] {x x' : D.X}
-    (hgr : GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)))
+    (hfp : FinitePresentation D.f) [AlgebraicGeometry.Flat D.f] [AlgebraicGeometry.IsLocallyNoetherian D.X] {x x' : D.X}
+    (hgr : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)))
     (hx : x ∈ D.locus) (hspec : x' ⤳ x) : x' ∈ D.locus := by
   obtain ⟨R, hR, hDom, hDVR, g, hgη, hgc⟩ := exists_dvr_morphism_of_specializes D.X hspec
-  obtain ⟨σ, hσ⟩ : ∃ p : ↥(Spec (CommRingCat.of R)), p = IsLocalRing.closedPoint R := ⟨_, rfl⟩
+  obtain ⟨σ, hσ⟩ : ∃ p : ↥(AlgebraicGeometry.Spec (CommRingCat.of R)), p = IsLocalRing.closedPoint R := ⟨_, rfl⟩
   obtain ⟨η, hη⟩ :
-      ∃ p : ↥(Spec (CommRingCat.of R)), p = (⟨⊥, inferInstance⟩ : PrimeSpectrum R) := ⟨_, rfl⟩
+      ∃ p : ↥(AlgebraicGeometry.Spec (CommRingCat.of R)), p = (⟨⊥, inferInstance⟩ : PrimeSpectrum R) := ⟨_, rfl⟩
   have hgcσ : g σ = x := by rwa [hσ]
   have hgηη : g η = x' := by rwa [hη, ← genericPoint_spec_eq_bot R]
   have hspecση : η ⤳ σ := by
     subst hσ hη
     exact IsLocalRing.specializes_closedPoint _
-  let h : Spec (CommRingCat.of R) ⟶ D.Y := g ≫ D.f
-  let fR : pullback D.f h ⟶ Spec (CommRingCat.of R) := pullback.snd D.f h
+  let h : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ D.Y := g ≫ D.f
+  let fR : pullback D.f h ⟶ AlgebraicGeometry.Spec (CommRingCat.of R) := pullback.snd D.f h
   let pr : pullback D.f h ⟶ D.X := pullback.fst D.f h
   have hPB : IsPullback pr fR D.f h := IsPullback.of_hasPullback D.f h
   -- The base change of the sectioned situation along `Spec R ⟶ X ⟶ Y`.
-  let sR : Spec (CommRingCat.of R) ⟶ pullback D.f h := pullback.lift (h ≫ D.s) (𝟙 _) (by
+  let sR : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ pullback D.f h := pullback.lift (h ≫ D.s) (𝟙 _) (by
     rw [Category.assoc, D.section_fac, Category.comp_id, Category.id_comp])
-  have hsecR : sR ≫ fR = 𝟙 (Spec (CommRingCat.of R)) := pullback.lift_snd _ _ _
+  have hsecR : sR ≫ fR = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) := pullback.lift_snd _ _ _
   let DR : ConnectedAlongSection.{u} :=
-    ⟨pullback D.f h, Spec (CommRingCat.of R), fR, sR, hsecR⟩
+    ⟨pullback D.f h, AlgebraicGeometry.Spec (CommRingCat.of R), fR, sR, hsecR⟩
   have hlocus : DR.locus = pr ⁻¹' D.locus :=
     locus_eq_preimage_of_isPullback D DR pr h hPB (pullback.lift_fst _ _ _)
   -- The morphism `Spec R ⟶ X` lifts to the base change.
-  have htcond : g ≫ D.f = 𝟙 (Spec (CommRingCat.of R)) ≫ h := (Category.id_comp h).symm
-  let t : Spec (CommRingCat.of R) ⟶ pullback D.f h := pullback.lift g (𝟙 _) htcond
+  have htcond : g ≫ D.f = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) ≫ h := (Category.id_comp h).symm
+  let t : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ pullback D.f h := pullback.lift g (𝟙 _) htcond
   have htpr : ∀ p, pr (t p) = g p := fun p => by
-    rw [← Scheme.Hom.comp_apply, pullback.lift_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_fst]
   have htf : ∀ p, fR (t p) = p := fun p => by
-    rw [← Scheme.Hom.comp_apply, pullback.lift_snd]; rfl
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd]; rfl
   -- Finite presentation and flatness pass to the base change.
   have hfpR : FinitePresentation fR :=
     ⟨MorphismProperty.of_isPullback hPB hfp.1, MorphismProperty.of_isPullback hPB hfp.2.1,
       MorphismProperty.of_isPullback hPB hfp.2.2⟩
-  have hflatR : Flat fR := MorphismProperty.of_isPullback hPB inferInstance
+  have hflatR : AlgebraicGeometry.Flat fR := MorphismProperty.of_isPullback hPB inferInstance
   -- Geometric reducedness of the relevant fibre passes to the base change.
-  have hredR : IsReduced (fR.fiber σ) := by
+  have hredR : AlgebraicGeometry.IsReduced (fR.fiber σ) := by
     refine isReduced_fiber_of_geometricallyReduced_fiberToSpecResidueField fR _ ?_
-    have hmem : σ ∈ h ⁻¹' {y : D.Y | GeometricallyReduced (D.f.fiberToSpecResidueField y)} := by
-      change GeometricallyReduced (D.f.fiberToSpecResidueField ((g ≫ D.f) σ))
-      rwa [Scheme.Hom.comp_apply, hgcσ]
+    have hmem : σ ∈ h ⁻¹' {y : D.Y | AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField y)} := by
+      change AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField ((g ≫ D.f) σ))
+      rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, hgcσ]
     rwa [← geometricallyReduced_fiber_set_eq_preimage_of_isPullback D.f fR pr h hPB] at hmem
   -- Transport the two points to the base change and apply the discrete valuation ring case.
   have hxR : t σ ∈ DR.locus := by
@@ -126,3 +128,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

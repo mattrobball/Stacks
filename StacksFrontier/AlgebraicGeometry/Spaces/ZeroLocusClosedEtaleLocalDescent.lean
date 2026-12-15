@@ -51,17 +51,19 @@ Stacks 0CWC.
 * [Stacks Project, Tag 02W5](https://stacks.math.columbia.edu/tag/02W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Restricting the test scheme a section names -/
 
@@ -99,10 +101,10 @@ theorem isZeroAt_zeroTest_of_sieveOfSection_mem (D : ModuleMapSituation.{u, u} B
     fun x => D.zeroTest (c x) (D.Y.obj.map (q x).op s) with hT'
   set g : ∀ x, T' x ⟶ T := fun x => D.zeroTestHom (q x) s with hg
   have hpre : Presieve.ofArrows T' g ∈
-      (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)).coverings T := by
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)).coverings T := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    refine AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x => ⟨x, hx x⟩, fun x => ⟨hflat x, hlfp x⟩⟩
   have hsieve : Sieve.generate (Presieve.ofArrows T' g) ∈ fpqcTopology D.Y T :=
     Precoverage.generate_mem_toGrothendieck hpre
@@ -110,7 +112,7 @@ theorem isZeroAt_zeroTest_of_sieveOfSection_mem (D : ModuleMapSituation.{u, u} B
       Subsingleton ((D.zeroFunctor (modulePullbackSystem B S hS)).obj W) :=
     fun W => D.zeroFunctor_obj_subsingleton (modulePullbackSystem B S hS) W.unop
   refine (D.nonempty_zeroFunctor_obj_iff (modulePullbackSystem B S hS) T).1
-    ((Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1
+    ((CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1
       D.isSheaf_zeroFunctor T _ hsieve ?_)
   rintro T'' k ⟨Z, k₁, k₂, ⟨x⟩, rfl⟩
   refine (D.nonempty_zeroFunctor_obj_iff (modulePullbackSystem B S hS) T'').2 ?_
@@ -171,7 +173,7 @@ private instance (priority := high) hasPullback_presheaf_zeroLocusClosedEtaleLoc
 
 /-- Being represented by a morphism of the site with `Q` is read off the base change along any
 one of two equal morphisms. -/
-private theorem presheaf_pullback_snd_congr {Q : MorphismProperty Scheme.{u}}
+private theorem presheaf_pullback_snd_congr {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) {g g' : Z ⟶ Y} (hg : g = g')
     (h : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g') := by
@@ -180,7 +182,7 @@ private theorem presheaf_pullback_snd_congr {Q : MorphismProperty Scheme.{u}}
 
 /-- A base change of a morphism of presheaves which is itself representable with `Q` passes `Q`
 on to the base change along a morphism out of a representable which factors through it. -/
-private theorem presheaf_pullback_snd_of_factor {Q : MorphismProperty Scheme.{u}}
+private theorem presheaf_pullback_snd_of_factor {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {m : Z ⟶ W} {w : W ⟶ Y}
     {t : Z ⟶ X} (sq : IsPullback t m f w) {a : BigFppfOver B S hS} (k : yoneda.obj a ⟶ W)
     (hm : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf m) :
@@ -218,7 +220,7 @@ theorem isClosedSubspace_zeroSubfunctor_of_etaleLocalOnBase
         (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.RespectsIso.inverseImage _ _
-    refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _
+    refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _
       D.zeroSubfunctor.ι).2 ?_
     intro a h
     have step : ∀ x : (BigFppfOver.toScheme B S hS).obj a,
@@ -252,7 +254,7 @@ theorem isClosedSubspace_zeroSubfunctor_of_etaleLocalOnBase
         exact ⟨pointsToScheme B S hS (hket.rep.pullback h) w, hts.symm.trans hinv⟩
       · exact (hket.rep.isPullback h).w.symm
       · intro b' e
-        have hpb := Subfunctor.isPullback_preimage b.hom D.zeroSubfunctor
+        have hpb := CategoryTheory.Subfunctor.isPullback_preimage b.hom D.zeroSubfunctor
         have hm : IsClosedImmersion B S hS (D.zeroSubfunctor.preimage b.hom).ι := by
           rw [← D.zeroSubfunctor_baseChangeTarget b]
           exact hbclosed.2
@@ -272,7 +274,7 @@ theorem isClosedSubspace_zeroSubfunctor_of_etaleLocalOnBase
 
 /-- **Closedness of the vanishing subfunctor of Stacks 083F is étale local on the base**: the
 predicate `AlgebraicGeometry.Space.ModuleMapSituation.ZeroLocusClosedEtaleLocalOnBase` holds. -/
-theorem zeroLocusClosedEtaleLocalOnBase (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem zeroLocusClosedEtaleLocalOnBase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : ZeroLocusClosedEtaleLocalOnBase B S hS :=
   fun D hloc => D.isClosedSubspace_zeroSubfunctor_of_etaleLocalOnBase hloc
 
@@ -289,7 +291,7 @@ theorem isClosedSubspace_zeroSubfunctor (D : ModuleMapSituation.{u, u} B S hS)
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y))
@@ -304,9 +306,9 @@ theorem isClosedSubspace_zeroSubfunctor (D : ModuleMapSituation.{u, u} B S hS)
   have hGft' : SheafOfModules.IsFiniteTypeOnSite (D.baseChangeTarget b).G :=
     isFiniteTypeOnSite_modulePullback B S hS (D.baseChangeTargetProjection b) D.G hGft
   have :
-      ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.G).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.G)) :=
     D.isQuasicoherentOnSite_baseChangeTargetG b
-  have hGflat' : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS
+  have hGflat' : IsFlatOver B S hS
       (D.baseChangeTarget b).X.property (D.baseChangeTarget b).f.hom (D.baseChangeTarget b).G :=
     isFlatOver_modulePullback B S hS (D.isPullback_baseChangeTargetSpace b) D.G hGflat
   have hflt' : IsLocallyOfFiniteType B S hS (D.baseChangeTarget b).f.hom :=
@@ -335,7 +337,7 @@ theorem isClosedSubspace_zeroSubfunctor_of_devissage (D : ModuleMapSituation.{u,
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hGflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.G)
+    (hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y))
@@ -350,3 +352,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

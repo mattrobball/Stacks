@@ -50,17 +50,19 @@ do not see (`etaTotalDirectSumIdeal_unit_mul`).
 * [Stacks Project, Tag 0GST](https://stacks.math.columbia.edu/tag/0GST)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
+open _root_.CategoryTheory StrictlyPerfect Stacks.Decalage.DirectSumIdeal
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting an ideal to a smaller open and then taking germs at a point is taking germs at
 that point directly. -/
-private theorem map_germ_map_presheaf_map {Y : Scheme.{u}} {V W : Y.Opens} (h : V ≤ W)
+private theorem map_germ_map_presheaf_map {Y : AlgebraicGeometry.Scheme.{u}} {V W : Y.Opens} (h : V ≤ W)
     (K : Ideal Γ(Y, W)) (y : Y) (hy : y ∈ V) :
     (K.map (Y.presheaf.map (homOfLE h).op).hom).map (Y.presheaf.germ V y hy).hom =
       K.map (Y.presheaf.germ W y (h hy)).hom := by
@@ -279,7 +281,7 @@ finite presentation, and `T` scheme-theoretically contains `D ∩ W`, where `W �
 open over which the cohomology sheaves of `M` are locally free. -/
 theorem locallyOfFinitePresentation_and_comap_eq_bot_obstructionIdealSheaf
     (hS : S.IsGoodTriple) :
-    LocallyOfFinitePresentation (S.obstructionIdealSheaf hS).subschemeι ∧
+    AlgebraicGeometry.LocallyOfFinitePresentation (S.obstructionIdealSheaf hS).subschemeι ∧
       (S.obstructionIdealSheaf hS).comap (S.D.subschemeι ⁻¹ᵁ S.locallyFreeLocus).ι = ⊥ :=
   S.locallyOfFinitePresentation_and_comap_eq_bot_of_ideal_eq_obstructionIdeal hS
     (S.obstructionIdealSheaf hS) fun C hI => ideal_obstructionIdealSheaf hS C hI
@@ -289,3 +291,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

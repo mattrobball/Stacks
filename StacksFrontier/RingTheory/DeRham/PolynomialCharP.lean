@@ -66,7 +66,8 @@ same coordinate.  Here it is `Polynomial.X` throughout.
   `ℚ ⊆ 𝒪_S`
 -/
 
-open CategoryTheory Polynomial
+namespace Stacks
+open CategoryTheory _root_.Polynomial
 
 @[expose] public section
 
@@ -74,7 +75,7 @@ noncomputable section
 
 namespace PolynomialDeRham
 
-open KaehlerDifferential
+open _root_.KaehlerDifferential
 
 universe u
 
@@ -89,9 +90,9 @@ identifications `⋀^0 Ω[A[X]⁄A] ≅ A[X]` and `⋀^1 Ω[A[X]⁄A] ≅ Ω[A[X
 `dg/dX`. -/
 theorem polynomialEquiv_oneEquiv_deRhamDifferential_zero (ξ : ⋀[A[X]]^0 (Ω[A[X]⁄A])) :
     polynomialEquiv A (exteriorPower.oneEquiv A[X] (Ω[A[X]⁄A])
-        (deRhamDifferential (A := A) 0 ξ)) =
+        (KaehlerDifferential.deRhamDifferential (A := A) 0 ξ)) =
       derivative (exteriorPower.zeroEquiv A[X] (Ω[A[X]⁄A]) ξ) := by
-  rw [oneEquiv_deRhamDifferential_zero, polynomialEquiv_D]
+  rw [KaehlerDifferential.oneEquiv_deRhamDifferential_zero, polynomialEquiv_D]
 
 /-- **The decomposition of the de Rham complex of the affine line**: on the monomial basis the only
 differential of `Ω^•_{A[X]/A}` sends `Xⁿ` to `n X^{n-1} dX`.  Together with
@@ -100,7 +101,7 @@ one, this is the direct sum `A ⊕ ⨁_{n ≥ 1} (A · Xⁿ --n--> A · X^{n-1} 
 @[stacks 0FUJ "the displayed decomposition of the de Rham complex of the affine line: d Xⁿ =
 n X^{n-1} dX"]
 theorem polynomialEquiv_oneEquiv_deRhamDifferential_zero_X_pow (n : ℕ) :
-    polynomialEquiv A (exteriorPower.oneEquiv A[X] (Ω[A[X]⁄A]) (deRhamDifferential (A := A) 0
+    polynomialEquiv A (exteriorPower.oneEquiv A[X] (Ω[A[X]⁄A]) (KaehlerDifferential.deRhamDifferential (A := A) 0
         ((exteriorPower.zeroEquiv A[X] (Ω[A[X]⁄A])).symm ((X : A[X]) ^ n)))) =
       (n : A[X]) * (X : A[X]) ^ (n - 1) := by
   rw [polynomialEquiv_oneEquiv_deRhamDifferential_zero, LinearEquiv.apply_symm_apply,
@@ -109,7 +110,7 @@ theorem polynomialEquiv_oneEquiv_deRhamDifferential_zero_X_pow (n : ℕ) :
 /-- A degree-zero form `ξ` has differential the `1`-form attached to `f` iff `ξ` has derivative
 `f`. -/
 private theorem deRhamDifferential_zero_eq_iff (ξ : ⋀[A[X]]^0 (Ω[A[X]⁄A])) (f : A[X]) :
-    deRhamDifferential (A := A) 0 ξ =
+    KaehlerDifferential.deRhamDifferential (A := A) 0 ξ =
         (exteriorPower.oneEquiv A[X] (Ω[A[X]⁄A])).symm ((polynomialEquiv A).symm f) ↔
       derivative (exteriorPower.zeroEquiv A[X] (Ω[A[X]⁄A]) ξ) = f := by
   rw [LinearEquiv.eq_symm_apply, LinearEquiv.eq_symm_apply,
@@ -118,7 +119,7 @@ private theorem deRhamDifferential_zero_eq_iff (ξ : ⋀[A[X]]^0 (Ω[A[X]⁄A]))
 /-- The degree-zero de Rham differential of `A[X]` over `A` is surjective exactly when every
 polynomial is a derivative. -/
 theorem surjective_deRhamDifferential_zero_iff :
-    Function.Surjective (deRhamDifferential (A := A) (B := A[X]) 0) ↔
+    Function.Surjective (KaehlerDifferential.deRhamDifferential (A := A) (B := A[X]) 0) ↔
       Function.Surjective (derivative (R := A)) := by
   constructor
   · intro h f
@@ -162,24 +163,24 @@ theorem not_surjective_derivative (hp : p ≠ 0) :
 /-- In characteristic `p > 0` the degree-zero de Rham differential of `k[X]` over `k` is not
 surjective: `X^{p-1} dX` is not exact. -/
 theorem not_surjective_deRhamDifferential_zero (hp : p ≠ 0) :
-    ¬ Function.Surjective (deRhamDifferential (A := k) (B := k[X]) 0) := fun h ↦
+    ¬ Function.Surjective (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0) := fun h ↦
   not_surjective_derivative k p hp ((surjective_deRhamDifferential_zero_iff k).mp h)
 
 /-- In characteristic `p > 0` the de Rham complex of the affine line is not exact in degree one:
 `H^1_{dR}(𝐀^1_k/k) ≠ 0`, witnessed by the class of `X^{p-1} dX`. -/
 theorem not_exactAt_one_deRhamComplex_polynomial (hp : p ≠ 0) :
-    ¬ (deRhamComplex k k[X]).ExactAt 1 := by
+    ¬ (KaehlerDifferential.deRhamComplex k k[X]).ExactAt 1 := by
   have h2 : Subsingleton (⋀[k[X]]^2 (Ω[k[X]⁄k])) :=
     subsingleton_exteriorPower_polynomial k (p := 2) le_rfl
   intro hex
   rw [HomologicalComplex.exactAt_iff' _ 0 1 2 (ComplexShape.prev_eq' _ rfl)
     (ComplexShape.next_eq' _ rfl), ShortComplex.moduleCat_exact_iff] at hex
-  have h3 : Subsingleton ((((deRhamComplex k k[X]).sc' 0 1 2)).X₃ : Type u) := h2
+  have h3 : Subsingleton ((((KaehlerDifferential.deRhamComplex k k[X]).sc' 0 1 2)).X₃ : Type u) := h2
   refine not_surjective_deRhamDifferential_zero k p hp fun η ↦ ?_
   obtain ⟨ξ, hξ⟩ := hex η (Subsingleton.elim _ _)
   refine ⟨ξ, ?_⟩
-  have hξ' : ((deRhamComplex k k[X]).d 0 (0 + 1)).hom ξ = η := hξ
-  rwa [deRhamComplex_d] at hξ'
+  have hξ' : ((KaehlerDifferential.deRhamComplex k k[X]).d 0 (0 + 1)).hom ξ = η := hξ
+  rwa [KaehlerDifferential.deRhamComplex_d] at hξ'
 
 /-- **The Poincaré lemma fails in positive characteristic.**  For a field `k` of characteristic
 `p > 0` the inclusion of de Rham complexes `Ω^•_{k/k} → Ω^•_{k[X]/k}` is not a quasi-isomorphism:
@@ -195,9 +196,9 @@ theorem not_quasiIso_incl (hp : p ≠ 0) : ¬ QuasiIso (incl k k) := by
     KaehlerDifferential.subsingleton_of_surjective (R := k) (S := k) fun x ↦ ⟨x, rfl⟩
   have h1 : Subsingleton (⋀[k]^1 (Ω[k⁄k])) :=
     (exteriorPower.oneEquiv k (Ω[k⁄k])).toEquiv.subsingleton
-  have h1' : Subsingleton (((deRhamComplex k k).X 1 : ModuleCat.{u} k) : Type u) := h1
+  have h1' : Subsingleton (((KaehlerDifferential.deRhamComplex k k).X 1 : ModuleCat.{u} k) : Type u) := h1
   intro h
-  have hsrc : (deRhamComplex k k).ExactAt 1 :=
+  have hsrc : (KaehlerDifferential.deRhamComplex k k).ExactAt 1 :=
     HomologicalComplex.ExactAt.of_isZero (ModuleCat.isZero_of_subsingleton _)
   exact not_exactAt_one_deRhamComplex_polynomial k p hp
     ((exactAt_iff_of_quasiIsoAt (incl k k) 1).mp hsrc)
@@ -208,12 +209,12 @@ theorem not_quasiIso_incl (hp : p ≠ 0) : ¬ QuasiIso (incl k k) := by
 @[stacks 0FUJ "H⁰ of the de Rham complex of the affine line is infinite dimensional in
 characteristic p > 0"]
 theorem not_finiteDimensional_ker_deRhamDifferential_zero (hp : p ≠ 0) :
-    ¬ FiniteDimensional k (LinearMap.ker (deRhamDifferential (A := k) (B := k[X]) 0)) := by
+    ¬ FiniteDimensional k (LinearMap.ker (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0)) := by
   intro hfin
   have hker : ∀ f : k[X],
       ((exteriorPower.zeroEquiv k[X] (Ω[k[X]⁄k])).symm.toLinearMap.restrictScalars k ∘ₗ
         (Polynomial.expand k p).toLinearMap) f ∈
-      LinearMap.ker (deRhamDifferential (A := k) (B := k[X]) 0) := by
+      LinearMap.ker (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0) := by
     intro f
     have h0 := (deRhamDifferential_zero_eq_iff k
       ((exteriorPower.zeroEquiv k[X] (Ω[k[X]⁄k])).symm (Polynomial.expand k p f)) 0).mpr (by
@@ -223,8 +224,8 @@ theorem not_finiteDimensional_ker_deRhamDifferential_zero (hp : p ≠ 0) :
       LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, AlgHom.toLinearMap_apply] using h0
   refine Module.not_finite_of_infinite_basis (Polynomial.basisMonomials k)
     (FiniteDimensional.of_injective
-      (V₂ := ↥(LinearMap.ker (deRhamDifferential (A := k) (B := k[X]) 0)))
-      (LinearMap.codRestrict (LinearMap.ker (deRhamDifferential (A := k) (B := k[X]) 0))
+      (V₂ := ↥(LinearMap.ker (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0)))
+      (LinearMap.codRestrict (LinearMap.ker (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0))
         ((exteriorPower.zeroEquiv k[X] (Ω[k[X]⁄k])).symm.toLinearMap.restrictScalars k ∘ₗ
           (Polynomial.expand k p).toLinearMap) hker) ?_)
   intro f g hfg
@@ -241,11 +242,11 @@ coefficient of a derivative in every degree `≡ -1 mod p` vanishes. -/
 characteristic p > 0"]
 theorem not_finiteDimensional_deRhamCohomology_one (hp : p ≠ 0) :
     ¬ FiniteDimensional k (↥(⋀[k[X]]^1 (Ω[k[X]⁄k])) ⧸
-      LinearMap.range (deRhamDifferential (A := k) (B := k[X]) 0)) := by
+      LinearMap.range (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0)) := by
   intro hfin
   refine Module.not_finite_of_infinite_basis (Polynomial.basisMonomials k)
     (FiniteDimensional.of_injective
-      ((LinearMap.range (deRhamDifferential (A := k) (B := k[X]) 0)).mkQ ∘ₗ
+      ((LinearMap.range (KaehlerDifferential.deRhamDifferential (A := k) (B := k[X]) 0)).mkQ ∘ₗ
         (exteriorPower.oneEquiv k[X] (Ω[k[X]⁄k])).symm.toLinearMap.restrictScalars k ∘ₗ
         (polynomialEquiv k).symm.toLinearMap.restrictScalars k ∘ₗ
         LinearMap.mulRight k ((X : k[X]) ^ (p - 1)) ∘ₗ
@@ -269,3 +270,6 @@ theorem not_finiteDimensional_deRhamCohomology_one (hp : p ≠ 0) :
 end CharP
 
 end PolynomialDeRham
+end
+end
+end Stacks

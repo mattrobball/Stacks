@@ -47,15 +47,17 @@ bijection onto the morphisms into an algebra sheaf which only sees `V`.
 * [Stacks Project, Tag 082C](https://stacks.math.columbia.edu/tag/082C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
@@ -66,7 +68,7 @@ it is an isomorphism on the sections over every affine étale chart of `F` which
 def IsIsoOver {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} (V : Subfunctor F)
     (a : A₁ ⟶ A₂) : Prop :=
   ∀ U : SmallEtale B S hS F,
-    IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
       Subfunctor.range U.obj.hom ≤ V →
         IsIso (a.right.hom.app (op U))
 
@@ -74,7 +76,7 @@ def IsIsoOver {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} (V : Subfunctor F)
 theorem isIsoOver_of_bijective {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} {V : Subfunctor F}
     {a : A₁ ⟶ A₂}
     (h : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         Subfunctor.range U.obj.hom ≤ V →
           Function.Bijective ((a.right.hom.app (op U)).hom)) :
     IsIsoOver V a := fun U hU hUV =>
@@ -83,7 +85,7 @@ theorem isIsoOver_of_bijective {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} {V 
 /-- **An isomorphism over `V` is bijective on the sections over the charts in `V`.** -/
 theorem IsIsoOver.bijective {A₁ A₂ : AlgebraSheaf.{u, u} B S hS F hF} {V : Subfunctor F}
     {a : A₁ ⟶ A₂} (ha : IsIsoOver V a) (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hUV : Subfunctor.range U.obj.hom ≤ V) :
     Function.Bijective ((a.right.hom.app (op U)).hom) :=
   have := ha U hU hUV
@@ -301,7 +303,7 @@ end Precomposition
 
 /-- The presieve of the affine étale charts over `U` which factor through `V`. -/
 def affineChartsOver (V : Subfunctor F) (U : SmallEtale B S hS F) : Presieve U :=
-  fun W _ => IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
+  fun W _ => AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
     Subfunctor.range W.obj.hom ≤ V
 
 /-- **Precomposition with an isomorphism over `V` is a bijection onto the morphisms into an
@@ -319,3 +321,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

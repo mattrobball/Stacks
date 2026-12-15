@@ -69,56 +69,56 @@ open Stacks.FractionalSystem
 /-! ### The inverse system of sparse embeddings as a system with surjective maps -/
 
 /-- The countable subsets of `α` are directed under inclusion. -/
-instance (α : Type u) : IsDirected (CountableSubset α) (· ≤ ·) :=
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.instIsDirectedCountableSubsetLe (α : Type u) : IsDirected (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) (· ≤ ·) :=
   ⟨fun s t => ⟨⟨s.val ∪ t.val, s.property.union t.property⟩, Set.subset_union_left,
     Set.subset_union_right⟩⟩
 
 /-- The injections with infinite complement, as an inverse system with surjective maps. -/
-def sparseSystem (α : Type u) : SurjSystem (CountableSubset α) where
-  obj s := SparseEmbedding s
-  map h := sparseRestrict h
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.sparseSystem (α : Type u) : SurjSystem (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) where
+  obj s := Stacks.AlgebraicGeometry.FormalSpace.SparseEmbedding s
+  map h := Stacks.AlgebraicGeometry.FormalSpace.sparseRestrict h
   map_refl _ _ := rfl
   map_map _ _ _ := rfl
-  surjective_map h := sparseRestrict_surjective h
+  surjective_map h := Stacks.AlgebraicGeometry.FormalSpace.sparseRestrict_surjective h
 
 /-! ### Diagrams of affine stages from inverse systems of algebras -/
 
 section StageDiagram
 
-variable (B : BigFppfSite.{u}) (K : Type u) [CommRing K]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (K : Type u) [CommRing K]
   (hS : B.Contains (Spec (CommRingCat.of K)))
   {J : Type u} [Preorder J] (F : Jᵒᵖ ⥤ CommRingCat.{u})
   (str : (Functor.const Jᵒᵖ).obj (CommRingCat.of K) ⟶ F)
   (hcont : ∀ j, B.Contains (Spec (F.obj (op j))))
 
 /-- The structure morphism `Spec(F j) ⟶ Spec(K)` of a stage. -/
-def stageStructureMap (j : J) : Spec (F.obj (op j)) ⟶ Spec (CommRingCat.of K) :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap (j : J) : Spec (F.obj (op j)) ⟶ Spec (CommRingCat.of K) :=
   Spec.map (str.app (op j))
 
 /-- For `j ≤ k`, the transition morphism `Spec(F j) ⟶ Spec(F k)` commutes with the structure
 morphisms to `Spec(K)`. -/
-theorem stageStructureMap_naturality {j k : J} (h : j ≤ k) :
-    Spec.map (F.map (homOfLE h).op) ≫ stageStructureMap K F str k =
-      stageStructureMap K F str j := by
-  simp only [stageStructureMap, ← Spec.map_comp, ← str.naturality (homOfLE h).op]
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap_naturality {j k : J} (h : j ≤ k) :
+    Spec.map (F.map (homOfLE h).op) ≫ Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap K F str k =
+      Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap K F str j := by
+  simp only [Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap, ← Spec.map_comp, ← str.naturality (homOfLE h).op]
   simp
 
 /-- The stage over `j` of the diagram of spectra of an inverse system of `K`-algebras. -/
-def stageObject (j : J) : BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageObject (j : J) : Stacks.AlgebraicGeometry.BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
   ⟨Over.mk (show B.obj (hcont j) ⟶ B.obj hS from
-    ObjectProperty.homMk (stageStructureMap K F str j)),
+    ObjectProperty.homMk (Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap K F str j)),
     inferInstanceAs (IsAffine (Spec (F.obj (op j))))⟩
 
 /-- The directed diagram of spectra of an inverse system of `K`-algebras, indexed by the universe
 lift of the index preorder. -/
-def stageDiagram : ULift.{u + 1} J ⥤ BigAffineFppf B (Spec (CommRingCat.of K)) hS where
-  obj j := stageObject B K hS F str hcont j.down
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageDiagram : ULift.{u + 1} J ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B (Spec (CommRingCat.of K)) hS where
+  obj j := Stacks.AlgebraicGeometry.FormalSpace.stageObject B K hS F str hcont j.down
   map {j k} f := by
     have h : j ≤ k := leOfHom f
     exact ObjectProperty.homMk (Over.homMk
       (ObjectProperty.homMk (Spec.map (F.map (homOfLE (show j.down ≤ k.down from h)).op))) (by
       apply ObjectProperty.hom_ext
-      exact stageStructureMap_naturality K F str (show j.down ≤ k.down from h)))
+      exact Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap_naturality K F str (show j.down ≤ k.down from h)))
   map_id j := by
     apply ObjectProperty.hom_ext
     apply Over.OverMorphism.ext
@@ -135,9 +135,9 @@ def stageDiagram : ULift.{u + 1} J ⥤ BigAffineFppf B (Spec (CommRingCat.of K))
 
 /-- The underlying morphism of schemes of a transition morphism of `stageDiagram` is `Spec` of the
 corresponding transition map of `F`. -/
-theorem toScheme_stageDiagram_map {j k : ULift.{u + 1} J} (h : j ≤ k) :
-    (BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((stageDiagram B K hS F str hcont).map (homOfLE h)) =
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.toScheme_stageDiagram_map {j k : ULift.{u + 1} J} (h : j ≤ k) :
+    (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont).map (homOfLE h)) =
       Spec.map (F.map (homOfLE (show j.down ≤ k.down from h)).op) :=
   rfl
 
@@ -149,17 +149,17 @@ include hψ
 
 /-- The morphism `Spec(F' j) ⟶ Spec(F j)` induced by `ψ` commutes with the structure morphisms to
 `Spec(K)`. -/
-theorem stageStructureMap_comp (j : J) :
-    Spec.map (ψ.app (op j)) ≫ stageStructureMap K F str j = stageStructureMap K F' str' j := by
-  simp only [stageStructureMap, ← Spec.map_comp, ← hψ]
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap_comp (j : J) :
+    Spec.map (ψ.app (op j)) ≫ Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap K F str j = Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap K F' str' j := by
+  simp only [Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap, ← Spec.map_comp, ← hψ]
   rfl
 
 /-- The morphism of diagrams of spectra induced by a morphism of inverse systems of algebras. -/
-def stageDiagramMap : stageDiagram B K hS F' str' hcont' ⟶ stageDiagram B K hS F str hcont where
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageDiagramMap : Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F' str' hcont' ⟶ Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont where
   app j := ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk (Spec.map (ψ.app (op j.down))))
     (by
       apply ObjectProperty.hom_ext
-      exact stageStructureMap_comp K ψ hψ j.down))
+      exact Stacks.AlgebraicGeometry.FormalSpace.stageStructureMap_comp K ψ hψ j.down))
   naturality {j k} f := by
     apply ObjectProperty.hom_ext
     apply Over.OverMorphism.ext
@@ -169,9 +169,9 @@ def stageDiagramMap : stageDiagram B K hS F' str' hcont' ⟶ stageDiagram B K hS
 
 /-- The underlying morphism of schemes of a component of `stageDiagramMap` is `Spec` of the
 corresponding component of `ψ`. -/
-theorem toScheme_stageDiagramMap_app (j : ULift.{u + 1} J) :
-    (BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((stageDiagramMap B K hS ψ hψ (hcont := hcont) (hcont' := hcont')).app j) =
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.toScheme_stageDiagramMap_app (j : ULift.{u + 1} J) :
+    (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.stageDiagramMap B K hS ψ hψ (hcont := hcont) (hcont' := hcont')).app j) =
       Spec.map (ψ.app (op j.down)) :=
   rfl
 
@@ -184,8 +184,8 @@ section Example
 variable (α : Type u) (K : Type u) [Field K]
 
 /-- The structure maps `K → Aᵢ`. -/
-def strA : (Functor.const (CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶
-    Afun (I := CountableSubset α) K where
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.strA : (Functor.const (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶
+    Afun (I := Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) K where
   app s := CommRingCat.ofHom (algebraMap K (A K s.unop))
   naturality s t f := by
     refine CommRingCat.hom_ext (RingHom.ext fun k => ?_)
@@ -193,136 +193,136 @@ def strA : (Functor.const (CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶
     rw [← Ideal.Quotient.mk_algebraMap, ← Ideal.Quotient.mk_algebraMap, Amap_mk]
 
 /-- The structure maps `K → Rᵢ`. -/
-def strR : (Functor.const (CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶
-    Rfun (sparseSystem α) K :=
-  strA α K ≫ inlNat (sparseSystem α) K
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.strR : (Functor.const (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶
+    Rfun (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K :=
+  Stacks.AlgebraicGeometry.FormalSpace.strA α K ≫ inlNat (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K
 
 /-! ### Cardinality bounds -/
 
 /-- The cardinal bounding the ground field and the uncountable set. -/
-def bound0 : Cardinal.{u} := max Cardinal.aleph0 (max (Cardinal.mk K) (Cardinal.mk α))
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.bound0 : Cardinal.{u} := max Cardinal.aleph0 (max (Cardinal.mk K) (Cardinal.mk α))
 
 /-- The bound for the index set and the stage sets. -/
-def bound1 : Cardinal.{u} := 2 ^ bound0 α K
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.bound1 : Cardinal.{u} := 2 ^ Stacks.AlgebraicGeometry.FormalSpace.bound0 α K
 
 /-- The bound for the exponents and the vector spaces. -/
-def bound2 : Cardinal.{u} := 2 ^ bound1 α K
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.bound2 : Cardinal.{u} := 2 ^ Stacks.AlgebraicGeometry.FormalSpace.bound1 α K
 
 /-- The bound for the rings of the example. -/
-def bound3 : Cardinal.{u} := 2 ^ bound2 α K
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.bound3 : Cardinal.{u} := 2 ^ Stacks.AlgebraicGeometry.FormalSpace.bound2 α K
 
 omit [Field K] in
 /-- `ℵ₀ ≤ bound0 α K`. -/
-theorem aleph0_le_bound0 : Cardinal.aleph0 ≤ bound0 α K := le_max_left _ _
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound0 : Cardinal.aleph0 ≤ Stacks.AlgebraicGeometry.FormalSpace.bound0 α K := le_max_left _ _
 
 omit [Field K] in
 /-- `bound0 α K ≤ bound1 α K`. -/
-theorem bound0_le_bound1 : bound0 α K ≤ bound1 α K := (Cardinal.cantor _).le
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.bound0_le_bound1 : Stacks.AlgebraicGeometry.FormalSpace.bound0 α K ≤ Stacks.AlgebraicGeometry.FormalSpace.bound1 α K := (Cardinal.cantor _).le
 
 omit [Field K] in
 /-- `bound1 α K ≤ bound2 α K`. -/
-theorem bound1_le_bound2 : bound1 α K ≤ bound2 α K := (Cardinal.cantor _).le
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.bound1_le_bound2 : Stacks.AlgebraicGeometry.FormalSpace.bound1 α K ≤ Stacks.AlgebraicGeometry.FormalSpace.bound2 α K := (Cardinal.cantor _).le
 
 omit [Field K] in
 /-- `bound2 α K ≤ bound3 α K`. -/
-theorem bound2_le_bound3 : bound2 α K ≤ bound3 α K := (Cardinal.cantor _).le
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.bound2_le_bound3 : Stacks.AlgebraicGeometry.FormalSpace.bound2 α K ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K := (Cardinal.cantor _).le
 
 omit [Field K] in
 /-- `ℵ₀ ≤ bound1 α K`. -/
-theorem aleph0_le_bound1 : Cardinal.aleph0 ≤ bound1 α K :=
-  (aleph0_le_bound0 α K).trans (bound0_le_bound1 α K)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound1 : Cardinal.aleph0 ≤ Stacks.AlgebraicGeometry.FormalSpace.bound1 α K :=
+  (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound0 α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound0_le_bound1 α K)
 
 omit [Field K] in
 /-- `ℵ₀ ≤ bound2 α K`. -/
-theorem aleph0_le_bound2 : Cardinal.aleph0 ≤ bound2 α K :=
-  (aleph0_le_bound1 α K).trans (bound1_le_bound2 α K)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound2 : Cardinal.aleph0 ≤ Stacks.AlgebraicGeometry.FormalSpace.bound2 α K :=
+  (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound1 α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound1_le_bound2 α K)
 
 omit [Field K] in
 /-- `ℵ₀ ≤ bound3 α K`. -/
-theorem aleph0_le_bound3 : Cardinal.aleph0 ≤ bound3 α K :=
-  (aleph0_le_bound2 α K).trans (bound2_le_bound3 α K)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound3 : Cardinal.aleph0 ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K :=
+  (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound2 α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound2_le_bound3 α K)
 
 omit [Field K] in
 /-- The cardinality of `K` is at most `bound0 α K`. -/
-theorem mk_K_le : Cardinal.mk K ≤ bound0 α K := (le_max_left _ _).trans (le_max_right _ _)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_K_le : Cardinal.mk K ≤ Stacks.AlgebraicGeometry.FormalSpace.bound0 α K := (le_max_left _ _).trans (le_max_right _ _)
 
 omit [Field K] in
 /-- The cardinality of `α` is at most `bound0 α K`. -/
-theorem mk_α_le : Cardinal.mk α ≤ bound0 α K := (le_max_right _ _).trans (le_max_right _ _)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_α_le : Cardinal.mk α ≤ Stacks.AlgebraicGeometry.FormalSpace.bound0 α K := (le_max_right _ _).trans (le_max_right _ _)
 
 /-- The cardinality of `X →₀ Y` is at most `#Y ^ #X`. -/
-theorem mk_finsupp_le_power {X Y : Type u} [Zero Y] :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_finsupp_le_power {X Y : Type u} [Zero Y] :
     Cardinal.mk (X →₀ Y) ≤ Cardinal.mk Y ^ Cardinal.mk X := by
   simpa only [Cardinal.mk_arrow, Cardinal.lift_id] using
     Cardinal.mk_le_of_injective (f := fun v : X →₀ Y => (v : X → Y)) DFunLike.coe_injective
 
 omit [Field K] in
 /-- The set of countable subsets of `α` has cardinality at most `bound1 α K`. -/
-theorem mk_countableSubset_le : Cardinal.mk (CountableSubset α) ≤ bound1 α K :=
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_countableSubset_le : Cardinal.mk (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound1 α K :=
   (Cardinal.mk_subtype_le _).trans
-    (Cardinal.mk_set.trans_le (Cardinal.power_le_power_left two_ne_zero (mk_α_le α K)))
+    (Cardinal.mk_set.trans_le (Cardinal.power_le_power_left two_ne_zero (Stacks.AlgebraicGeometry.FormalSpace.mk_α_le α K)))
 
 omit [Field K] in
 /-- For a countable `Q`, the finitely supported functions from the countable subsets of `α` to `Q`
 form a set of cardinality at most `bound2 α K`. -/
-theorem mk_countable_finsupp_le {Q : Type} [Zero Q] [Countable Q] :
-    Cardinal.mk (CountableSubset α →₀ Q) ≤ bound2 α K := by
-  have h := Cardinal.mk_le_of_injective (f := fun v : CountableSubset α →₀ Q =>
-    (v : CountableSubset α → Q)) DFunLike.coe_injective
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_countable_finsupp_le {Q : Type} [Zero Q] [Countable Q] :
+    Cardinal.mk (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α →₀ Q) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound2 α K := by
+  have h := Cardinal.mk_le_of_injective (f := fun v : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α →₀ Q =>
+    (v : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α → Q)) DFunLike.coe_injective
   rw [Cardinal.mk_arrow, Cardinal.lift_uzero] at h
-  exact h.trans (Cardinal.power_le_two_power (aleph0_le_bound1 α K)
-    ((Cardinal.lift_le_aleph0.mpr Cardinal.mk_le_aleph0).trans (aleph0_le_bound1 α K))
-    (mk_countableSubset_le α K))
+  exact h.trans (Stacks.Cardinal.power_le_two_power (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound1 α K)
+    ((Cardinal.lift_le_aleph0.mpr Cardinal.mk_le_aleph0).trans (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound1 α K))
+    (Stacks.AlgebraicGeometry.FormalSpace.mk_countableSubset_le α K))
 
 /-- The ring `P` has cardinality at most `bound3 α K`. -/
-theorem mk_P_le : Cardinal.mk (P K (CountableSubset α)) ≤ bound3 α K :=
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_P_le : Cardinal.mk (P K (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K :=
   (Cardinal.mk_le_of_injective (AddMonoidAlgebra.coeff_injective (R := K)
-    (M := G (CountableSubset α)))).trans (mk_finsupp_le_power.trans
-    (Cardinal.power_le_two_power (aleph0_le_bound2 α K)
-      ((mk_K_le α K).trans ((bound0_le_bound1 α K).trans (bound1_le_bound2 α K)))
-      (mk_countable_finsupp_le α K)))
+    (M := G (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)))).trans (Stacks.AlgebraicGeometry.FormalSpace.mk_finsupp_le_power.trans
+    (Stacks.Cardinal.power_le_two_power (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound2 α K)
+      ((Stacks.AlgebraicGeometry.FormalSpace.mk_K_le α K).trans ((Stacks.AlgebraicGeometry.FormalSpace.bound0_le_bound1 α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound1_le_bound2 α K)))
+      (Stacks.AlgebraicGeometry.FormalSpace.mk_countable_finsupp_le α K)))
 
 /-- Each ring `Aₛ` has cardinality at most `bound3 α K`. -/
-theorem mk_A_le (s : CountableSubset α) : Cardinal.mk (A K s) ≤ bound3 α K :=
-  (Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective).trans (mk_P_le α K)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_A_le (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) : Cardinal.mk (A K s) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K :=
+  (Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective).trans (Stacks.AlgebraicGeometry.FormalSpace.mk_P_le α K)
 
 omit [Field K] in
 /-- The injections `s ↪ ℕ` with infinite complement form a set of cardinality at most `bound1 α K`.
 -/
-theorem mk_sparseEmbedding_le (s : CountableSubset α) :
-    Cardinal.mk (SparseEmbedding s) ≤ bound1 α K := by
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_sparseEmbedding_le (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    Cardinal.mk (Stacks.AlgebraicGeometry.FormalSpace.SparseEmbedding s) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound1 α K := by
   have h := Cardinal.mk_le_of_injective
-    (f := fun e : SparseEmbedding s => (e.val : s.val → ℕ))
+    (f := fun e : Stacks.AlgebraicGeometry.FormalSpace.SparseEmbedding s => (e.val : s.val → ℕ))
     (fun _ _ h => Subtype.ext (DFunLike.coe_injective h))
   rw [Cardinal.mk_arrow, Cardinal.mk_nat, Cardinal.lift_aleph0, Cardinal.lift_uzero] at h
-  exact h.trans (Cardinal.power_le_two_power (aleph0_le_bound0 α K) (aleph0_le_bound0 α K)
-    ((Cardinal.mk_subtype_le _).trans (mk_α_le α K)))
+  exact h.trans (Stacks.Cardinal.power_le_two_power (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound0 α K) (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound0 α K)
+    ((Cardinal.mk_subtype_le _).trans (Stacks.AlgebraicGeometry.FormalSpace.mk_α_le α K)))
 
 /-- Each vector space `Vₛ` has cardinality at most `bound2 α K`. -/
-theorem mk_V_le (s : CountableSubset α) :
-    Cardinal.mk (V (sparseSystem α) K s) ≤ bound2 α K :=
-  mk_finsupp_le_power.trans (Cardinal.power_le_two_power (aleph0_le_bound1 α K)
-    ((mk_K_le α K).trans (bound0_le_bound1 α K)) (mk_sparseEmbedding_le α K s))
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_V_le (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    Cardinal.mk (V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K s) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound2 α K :=
+  Stacks.AlgebraicGeometry.FormalSpace.mk_finsupp_le_power.trans (Stacks.Cardinal.power_le_two_power (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound1 α K)
+    ((Stacks.AlgebraicGeometry.FormalSpace.mk_K_le α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound0_le_bound1 α K)) (Stacks.AlgebraicGeometry.FormalSpace.mk_sparseEmbedding_le α K s))
 
 /-- Each module `Mₛ` has cardinality at most `bound3 α K`. -/
-theorem mk_M_le (s : CountableSubset α) :
-    Cardinal.mk (M (sparseSystem α) K s) ≤ bound3 α K :=
-  (Cardinal.mk_subtype_le _).trans (mk_finsupp_le_power.trans
-    (Cardinal.power_le_two_power (aleph0_le_bound2 α K) (mk_V_le α K s)
-      (mk_countable_finsupp_le α K)))
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_M_le (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    Cardinal.mk (M (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K s) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K :=
+  (Cardinal.mk_subtype_le _).trans (Stacks.AlgebraicGeometry.FormalSpace.mk_finsupp_le_power.trans
+    (Stacks.Cardinal.power_le_two_power (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound2 α K) (Stacks.AlgebraicGeometry.FormalSpace.mk_V_le α K s)
+      (Stacks.AlgebraicGeometry.FormalSpace.mk_countable_finsupp_le α K)))
 
 /-- Each ring `Rₛ = Aₛ ⊕ Mₛ` has cardinality at most `bound3 α K`. -/
-theorem mk_R_le (s : CountableSubset α) :
-    Cardinal.mk (R (sparseSystem α) K s) ≤ bound3 α K := by
-  change Cardinal.mk (A K s × M (sparseSystem α) K s) ≤ _
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.mk_R_le (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    Cardinal.mk (R (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K s) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K := by
+  change Cardinal.mk (A K s × M (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K s) ≤ _
   rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-  exact (mul_le_mul' (mk_A_le α K s) (mk_M_le α K s)).trans_eq
-    (Cardinal.mul_eq_self (aleph0_le_bound3 α K))
+  exact (mul_le_mul' (Stacks.AlgebraicGeometry.FormalSpace.mk_A_le α K s) (Stacks.AlgebraicGeometry.FormalSpace.mk_M_le α K s)).trans_eq
+    (Cardinal.mul_eq_self (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound3 α K))
 
 omit [Field K] in
 /-- If `bound0 α K < κ` for a strong limit cardinal `κ`, then `bound3 α K < κ`. -/
-theorem bound3_lt {κ : Cardinal.{u}} (hlim : κ.IsStrongPrelimit)
-    (hb : bound0 α K < κ) : bound3 α K < κ :=
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.bound3_lt {κ : Cardinal.{u}} (hlim : κ.IsStrongPrelimit)
+    (hb : Stacks.AlgebraicGeometry.FormalSpace.bound0 α K < κ) : Stacks.AlgebraicGeometry.FormalSpace.bound3 α K < κ :=
   hlim (hlim (hlim hb))
 
 end Example
@@ -332,166 +332,166 @@ end Example
 section Assembly
 
 /-- The universe lift of the countable subsets of `α` is nonempty. -/
-instance (α : Type u) : Nonempty (ULift.{u + 1} (CountableSubset α)) :=
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.instNonemptyULiftCountableSubset (α : Type u) : Nonempty (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)) :=
   ⟨ULift.up ⟨∅, Set.countable_empty⟩⟩
 
 /-- The universe lift of the countable subsets of `α` is directed under inclusion. -/
-instance (α : Type u) : IsDirected (ULift.{u + 1} (CountableSubset α)) (· ≤ ·) :=
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.instIsDirectedULiftCountableSubsetLe (α : Type u) : IsDirected (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)) (· ≤ ·) :=
   ⟨fun i j => ⟨ULift.up ⟨i.down.val ∪ j.down.val, i.down.property.union j.down.property⟩,
     Set.subset_union_left, Set.subset_union_right⟩⟩
 
-variable (α : Type u) (K : Type u) [Field K] (B : BigFppfSite.{u})
-  (hb : bound0 α K < B.cutoff)
+variable (α : Type u) (K : Type u) [Field K] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
+  (hb : Stacks.AlgebraicGeometry.FormalSpace.bound0 α K < B.cutoff)
 
 /-- The spectrum of a ring of cardinality at most `bound3 α K` has size at most `bound3 α K`. -/
-private theorem size_spec_le (α K : Type u) {R : Type u} [CommRing R]
-    (hR : Cardinal.mk R ≤ bound3 α K) :
-    (Spec (CommRingCat.of R)).size ≤ bound3 α K := by
-  rw [Scheme.size_Spec]
-  exact max_le (aleph0_le_bound3 α K) hR
+private theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.size_spec_le (α K : Type u) {R : Type u} [CommRing R]
+    (hR : Cardinal.mk R ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K) :
+    (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of R))) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K := by
+  rw [Stacks.AlgebraicGeometry.Scheme.size_Spec]
+  exact max_le (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound3 α K) hR
 
 include hb in
 /-- Each spectrum `Spec(Aₛ)` lies in the big site `B`. -/
-theorem contains_A (s : CountableSubset α) :
-    B.Contains (Spec ((Afun (I := CountableSubset α) K).obj (op s))) := by
-  exact (size_spec_le α K (mk_A_le α K s)).trans_lt
-    (bound3_lt α K B.cutoff_isStrongPrelimit hb)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.contains_A (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    B.Contains (Spec ((Afun (I := Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) K).obj (op s))) := by
+  exact (Stacks.AlgebraicGeometry.FormalSpace.size_spec_le α K (Stacks.AlgebraicGeometry.FormalSpace.mk_A_le α K s)).trans_lt
+    (Stacks.AlgebraicGeometry.FormalSpace.bound3_lt α K B.cutoff_isStrongPrelimit hb)
 
 include hb in
 /-- Each spectrum `Spec(Rₛ)` lies in the big site `B`. -/
-theorem contains_R (s : CountableSubset α) :
-    B.Contains (Spec ((Rfun (sparseSystem α) K).obj (op s))) := by
-  exact (size_spec_le α K (mk_R_le α K s)).trans_lt
-    (bound3_lt α K B.cutoff_isStrongPrelimit hb)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.contains_R (s : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) :
+    B.Contains (Spec ((Rfun (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K).obj (op s))) := by
+  exact (Stacks.AlgebraicGeometry.FormalSpace.size_spec_le α K (Stacks.AlgebraicGeometry.FormalSpace.mk_R_le α K s)).trans_lt
+    (Stacks.AlgebraicGeometry.FormalSpace.bound3_lt α K B.cutoff_isStrongPrelimit hb)
 
 variable (hS : B.Contains (Spec (CommRingCat.of K)))
 
 /-- The presentation of the target: the spectra of the rings `Aᵢ`. -/
-abbrev diagramY : ULift.{u + 1} (CountableSubset α) ⥤
-    BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
-  stageDiagram B K hS (Afun K) (strA α K) (contains_A α K B hb)
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.diagramY : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) ⥤
+    Stacks.AlgebraicGeometry.BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
+  Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS (Afun K) (Stacks.AlgebraicGeometry.FormalSpace.strA α K) (Stacks.AlgebraicGeometry.FormalSpace.contains_A α K B hb)
 
 /-- The presentation of the source: the spectra of the rings `Rᵢ`. -/
-abbrev diagramX : ULift.{u + 1} (CountableSubset α) ⥤
-    BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
-  stageDiagram B K hS (Rfun (sparseSystem α) K) (strR α K) (contains_R α K B hb)
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.diagramX : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) ⥤
+    Stacks.AlgebraicGeometry.BigAffineFppf B (Spec (CommRingCat.of K)) hS :=
+  Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS (Rfun (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K) (Stacks.AlgebraicGeometry.FormalSpace.strR α K) (Stacks.AlgebraicGeometry.FormalSpace.contains_R α K B hb)
 
 /-- The morphism of presentations induced by the structure maps `Aᵢ → Rᵢ`. -/
-abbrev diagramMap : diagramX α K B hb hS ⟶ diagramY α K B hb hS :=
-  stageDiagramMap B K hS (inlNat (sparseSystem α) K) rfl
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.diagramMap : Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS ⟶ Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS :=
+  Stacks.AlgebraicGeometry.FormalSpace.stageDiagramMap B K hS (inlNat (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K) rfl
 
 /-- The transition morphisms of `diagramY` are thickenings. -/
-theorem diagramY_isThickening ⦃i j : ULift.{u + 1} (CountableSubset α)⦄ (g : i ⟶ j) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.diagramY_isThickening ⦃i j : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)⦄ (g : i ⟶ j) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramY α K B hb hS).map g)) := by
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS).map g)) := by
   have h : i.down ≤ j.down := (leOfHom g : i ≤ j)
   change Stacks.Thickenings.IsThickening (Scheme.Spec.map (CommRingCat.ofHom (Amap K h)).op)
-  exact CartesianColimit.specMap_isThickening_of_nilKernel _ (surjective_Amap K h)
+  exact Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.specMap_isThickening_of_nilKernel _ (surjective_Amap K h)
     (fun x hx => isNilpotent_of_mem_ker_Amap K h hx)
 
 /-- The transition morphisms of `diagramX` are thickenings. -/
-theorem diagramX_isThickening ⦃i j : ULift.{u + 1} (CountableSubset α)⦄ (g : i ⟶ j) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.diagramX_isThickening ⦃i j : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)⦄ (g : i ⟶ j) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramX α K B hb hS).map g)) := by
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS).map g)) := by
   have h : i.down ≤ j.down := (leOfHom g : i ≤ j)
   change Stacks.Thickenings.IsThickening
-    (Scheme.Spec.map (CommRingCat.ofHom (Rmap (sparseSystem α) K h)).op)
-  exact CartesianColimit.specMap_isThickening_of_nilKernel _ (surjective_Rmap _ K h)
+    (Scheme.Spec.map (CommRingCat.ofHom (Rmap (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K h)).op)
+  exact Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.specMap_isThickening_of_nilKernel _ (surjective_Rmap _ K h)
     (fun x hx => isNilpotent_of_mem_ker_Rmap _ K h hx)
 
 /-- **The stage squares are pushouts**: `Rⱼ = Rᵢ ⊗_{Aᵢ} Aⱼ` for `j ≤ i`. -/
-theorem isPushout_stage {i j : (CountableSubset α)ᵒᵖ} (f : i ⟶ j) :
-    IsPushout ((Afun K).map f) ((inlNat (sparseSystem α) K).app i)
-      ((inlNat (sparseSystem α) K).app j) ((Rfun (sparseSystem α) K).map f) :=
-  CartesianColimit.isPushout_of_surjective_of_ker_eq _ _ _ _
-    ((inlNat (sparseSystem α) K).naturality f)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isPushout_stage {i j : (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ} (f : i ⟶ j) :
+    IsPushout ((Afun K).map f) ((inlNat (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K).app i)
+      ((inlNat (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K).app j) ((Rfun (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K).map f) :=
+  Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.isPushout_of_surjective_of_ker_eq _ _ _ _
+    ((inlNat (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K).naturality f)
     (surjective_Amap K (leOfHom f.unop)) (surjective_Rmap _ K (leOfHom f.unop))
     (ker_Rmap _ K (leOfHom f.unop))
 
 /-- The stage squares of `diagramMap` are pullbacks of schemes:
 `Spec(Rⱼ) = Spec(Rᵢ) ×_{Spec(Aᵢ)} Spec(Aⱼ)`. -/
-theorem diagram_isPullback ⦃i j : ULift.{u + 1} (CountableSubset α)⦄ (g : i ⟶ j) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.diagram_isPullback ⦃i j : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)⦄ (g : i ⟶ j) :
     IsPullback
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramMap α K B hb hS).app i))
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramX α K B hb hS).map g))
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramY α K B hb hS).map g))
-      ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((diagramMap α K B hb hS).app j)) :=
-  ((isPushout_stage α K (homOfLE (show i.down ≤ j.down from (leOfHom g : i ≤ j))).op).op.map
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramMap α K B hb hS).app i))
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS).map g))
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS).map g))
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.diagramMap α K B hb hS).app j)) :=
+  ((Stacks.AlgebraicGeometry.FormalSpace.isPushout_stage α K (homOfLE (show i.down ≤ j.down from (leOfHom g : i ≤ j))).op).op.map
     Scheme.Spec).flip
 
 /-- The target `Y = colim Spec(Aᵢ)`. -/
-abbrev targetY : FppfSheaf B (Spec (CommRingCat.of K)) hS :=
-  colimit (diagramY α K B hb hS ⋙ BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.targetY : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B (Spec (CommRingCat.of K)) hS :=
+  colimit (Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
+    Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
 
 /-- The source `X = colim Spec(Rᵢ)`. -/
-abbrev sourceX : FppfSheaf B (Spec (CommRingCat.of K)) hS :=
-  colimit (diagramX α K B hb hS ⋙ BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.sourceX : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B (Spec (CommRingCat.of K)) hS :=
+  colimit (Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
+    Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
 
 include hb in
 /-- If the rings of an inverse system of `K`-algebras indexed by the countable subsets of `α`
 have cardinality at most `bound3 α K`, the coproduct of the stages of `stageDiagram` lies in the
 big site `B`. -/
-theorem coproduct_contains {F : (CountableSubset α)ᵒᵖ ⥤ CommRingCat.{u}}
-    (str : (Functor.const (CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶ F)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.coproduct_contains {F : (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ ⥤ CommRingCat.{u}}
+    (str : (Functor.const (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶ F)
     (hcont : ∀ s, B.Contains (Spec (F.obj (op s))))
-    (hF : ∀ s, Cardinal.mk (F.obj (op s)) ≤ bound3 α K) :
-    B.Contains (∐ fun i : ULift.{u + 1} (CountableSubset α) =>
-      (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS).obj
-        ((BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj
-          ((stageDiagram B K hS F str hcont).obj i))) := by
-  let Y' : CountableSubset α → Scheme.{u} := fun s => Spec (F.obj (op s))
-  let e : (∐ fun i : ULift.{u + 1} (CountableSubset α) =>
-      (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS).obj
-        ((BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj
-          ((stageDiagram B K hS F str hcont).obj i))) ≅ ∐ Y' :=
-    Sigma.reindex (Equiv.ulift : ULift.{u + 1} (CountableSubset α) ≃ CountableSubset α) Y'
-  rw [BigFppfSite.Contains]
-  refine (Scheme.size_congr e).trans_lt ((schemeSize_coproduct_le Y' (bound3 α K)
-    (aleph0_le_bound3 α K) ((mk_countableSubset_le α K).trans
-      ((bound1_le_bound2 α K).trans (bound2_le_bound3 α K))) fun s => ?_).trans_lt
-    (bound3_lt α K B.cutoff_isStrongPrelimit hb))
-  exact size_spec_le α K (hF s)
+    (hF : ∀ s, Cardinal.mk (F.obj (op s)) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K) :
+    B.Contains (∐ fun i : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) =>
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS).obj
+        ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj
+          ((Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont).obj i))) := by
+  let Y' : Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α → Scheme.{u} := fun s => Spec (F.obj (op s))
+  let e : (∐ fun i : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) =>
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS).obj
+        ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS).obj
+          ((Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont).obj i))) ≅ ∐ Y' :=
+    Sigma.reindex (Equiv.ulift : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) ≃ Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) Y'
+  rw [Stacks.AlgebraicGeometry.BigFppfSite.Contains]
+  refine (Stacks.AlgebraicGeometry.Scheme.size_congr e).trans_lt ((Stacks.AlgebraicGeometry.schemeSize_coproduct_le Y' (Stacks.AlgebraicGeometry.FormalSpace.bound3 α K)
+    (Stacks.AlgebraicGeometry.FormalSpace.aleph0_le_bound3 α K) ((Stacks.AlgebraicGeometry.FormalSpace.mk_countableSubset_le α K).trans
+      ((Stacks.AlgebraicGeometry.FormalSpace.bound1_le_bound2 α K).trans (Stacks.AlgebraicGeometry.FormalSpace.bound2_le_bound3 α K))) fun s => ?_).trans_lt
+    (Stacks.AlgebraicGeometry.FormalSpace.bound3_lt α K B.cutoff_isStrongPrelimit hb))
+  exact Stacks.AlgebraicGeometry.FormalSpace.size_spec_le α K (hF s)
 
 include hb in
 /-- If the rings of an inverse system of `K`-algebras indexed by the countable subsets of `α`
 have cardinality at most `bound3 α K` and the transition morphisms of `stageDiagram` are
 thickenings, the colimit of the stages is an affine formal algebraic space. -/
-theorem isAffineFormalAlgebraicSpace_of_stageDiagram {F : (CountableSubset α)ᵒᵖ ⥤ CommRingCat.{u}}
-    (str : (Functor.const (CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶ F)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_of_stageDiagram {F : (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ ⥤ CommRingCat.{u}}
+    (str : (Functor.const (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)ᵒᵖ).obj (CommRingCat.of K) ⟶ F)
     (hcont : ∀ s, B.Contains (Spec (F.obj (op s))))
-    (hF : ∀ s, Cardinal.mk (F.obj (op s)) ≤ bound3 α K)
-    (hD : ∀ ⦃i j : ULift.{u + 1} (CountableSubset α)⦄ (g : i ⟶ j),
-      Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
-        ((stageDiagram B K hS F str hcont).map g))) :
-    IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS
-      (colimit (stageDiagram B K hS F str hcont ⋙
-        BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))) := by
-  refine ⟨?_, ULift.{u + 1} (CountableSubset α), inferInstance, inferInstance, inferInstance,
-    stageDiagram B K hS F str hcont, hD, ⟨Iso.refl _⟩⟩
-  exact satisfiesSetTheoreticCondition_of_colimit B (Spec (CommRingCat.of K)) hS _ hD _
-    ⟨Iso.refl _⟩ (exists_represented_coproduct B (Spec (CommRingCat.of K)) hS _
-      (coproduct_contains α K B hb hS str hcont hF))
+    (hF : ∀ s, Cardinal.mk (F.obj (op s)) ≤ Stacks.AlgebraicGeometry.FormalSpace.bound3 α K)
+    (hD : ∀ ⦃i j : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)⦄ (g : i ⟶ j),
+      Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B (Spec (CommRingCat.of K)) hS).map
+        ((Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont).map g))) :
+    Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS
+      (colimit (Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont ⋙
+        Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B (Spec (CommRingCat.of K)) hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))) := by
+  refine ⟨?_, ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α), inferInstance, inferInstance, inferInstance,
+    Stacks.AlgebraicGeometry.FormalSpace.stageDiagram B K hS F str hcont, hD, ⟨Iso.refl _⟩⟩
+  exact Stacks.AlgebraicGeometry.FormalSpace.satisfiesSetTheoreticCondition_of_colimit B (Spec (CommRingCat.of K)) hS _ hD _
+    ⟨Iso.refl _⟩ (Stacks.AlgebraicGeometry.FormalSpace.exists_represented_coproduct B (Spec (CommRingCat.of K)) hS _
+      (Stacks.AlgebraicGeometry.FormalSpace.coproduct_contains α K B hb hS str hcont hF))
 
 /-- The target `targetY` is an affine formal algebraic space. -/
-theorem isAffineFormalAlgebraicSpace_targetY :
-    IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS (targetY α K B hb hS) :=
-  isAffineFormalAlgebraicSpace_of_stageDiagram α K B hb hS (strA α K) (contains_A α K B hb)
-    (mk_A_le α K) (diagramY_isThickening α K B hb hS)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_targetY :
+    Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS) :=
+  Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_of_stageDiagram α K B hb hS (Stacks.AlgebraicGeometry.FormalSpace.strA α K) (Stacks.AlgebraicGeometry.FormalSpace.contains_A α K B hb)
+    (Stacks.AlgebraicGeometry.FormalSpace.mk_A_le α K) (Stacks.AlgebraicGeometry.FormalSpace.diagramY_isThickening α K B hb hS)
 
 /-- The source `sourceX` is an affine formal algebraic space. -/
-theorem isAffineFormalAlgebraicSpace_sourceX :
-    IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS (sourceX α K B hb hS) :=
-  isAffineFormalAlgebraicSpace_of_stageDiagram α K B hb hS (strR α K) (contains_R α K B hb)
-    (mk_R_le α K) (diagramX_isThickening α K B hb hS)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_sourceX :
+    Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.sourceX α K B hb hS) :=
+  Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_of_stageDiagram α K B hb hS (Stacks.AlgebraicGeometry.FormalSpace.strR α K) (Stacks.AlgebraicGeometry.FormalSpace.contains_R α K B hb)
+    (Stacks.AlgebraicGeometry.FormalSpace.mk_R_le α K) (Stacks.AlgebraicGeometry.FormalSpace.diagramX_isThickening α K B hb hS)
 
 end Assembly
 
@@ -499,14 +499,14 @@ end Assembly
 
 section Criteria
 
-variable (α : Type u) (K : Type u) [Field K] (B : BigFppfSite.{u})
-  (hb : bound0 α K < B.cutoff) (hS : B.Contains (Spec (CommRingCat.of K)))
+variable (α : Type u) (K : Type u) [Field K] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
+  (hb : Stacks.AlgebraicGeometry.FormalSpace.bound0 α K < B.cutoff) (hS : B.Contains (Spec (CommRingCat.of K)))
 
 /-- The section projections of the presentation `diagramY` are surjective. -/
-theorem hasSurjectiveSectionProjections_diagramY :
-    HasSurjectiveSectionProjections B (Spec (CommRingCat.of K)) hS (diagramY α K B hb hS) := by
-  refine hasSurjectiveSectionProjections_of_surjective_family B (Spec (CommRingCat.of K)) hS
-    (Λ := P K (CountableSubset α))
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.hasSurjectiveSectionProjections_diagramY :
+    Stacks.AlgebraicGeometry.FormalSpace.HasSurjectiveSectionProjections B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS) := by
+  refine Stacks.AlgebraicGeometry.FormalSpace.hasSurjectiveSectionProjections_of_surjective_family B (Spec (CommRingCat.of K)) hS
+    (Λ := P K (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α))
     (fun j x => (Scheme.ΓSpecIso (CommRingCat.of (A K j.unop.down))).inv.hom
       (Ideal.Quotient.mk _ x)) ?_ ?_
   · intro j k g x
@@ -525,17 +525,17 @@ theorem hasSurjectiveSectionProjections_diagramY :
       Ideal.Quotient.mk_surjective
 
 /-- The target `targetY` is McQuillan. -/
-theorem hasSomeSurjectivePresentation_targetY :
-    HasSomeSurjectivePresentation B (Spec (CommRingCat.of K)) hS (targetY α K B hb hS) :=
-  ⟨isAffineFormalAlgebraicSpace_targetY α K B hb hS, ULift.{u + 1} (CountableSubset α),
-    inferInstance, inferInstance, inferInstance, diagramY α K B hb hS,
-    diagramY_isThickening α K B hb hS, ⟨Iso.refl _⟩,
-    hasSurjectiveSectionProjections_diagramY α K B hb hS⟩
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.hasSomeSurjectivePresentation_targetY :
+    Stacks.AlgebraicGeometry.FormalSpace.HasSomeSurjectivePresentation B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS) :=
+  ⟨Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_targetY α K B hb hS, ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α),
+    inferInstance, inferInstance, inferInstance, Stacks.AlgebraicGeometry.FormalSpace.diagramY α K B hb hS,
+    Stacks.AlgebraicGeometry.FormalSpace.diagramY_isThickening α K B hb hS, ⟨Iso.refl _⟩,
+    Stacks.AlgebraicGeometry.FormalSpace.hasSurjectiveSectionProjections_diagramY α K B hb hS⟩
 
 /-- The inverse system of the vector spaces `Vᵢ`, reindexed by the universe lift. -/
-abbrev vectorSystem : (ULift.{u + 1} (CountableSubset α))ᵒᵖ ⥤ Type u where
-  obj j := V (sparseSystem α) K j.unop.down
-  map {j k} g := ↾fun v => q (sparseSystem α) K (leOfHom g.unop : k.unop ≤ j.unop) v
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.vectorSystem : (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α))ᵒᵖ ⥤ Type u where
+  obj j := V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down
+  map {j k} g := ↾fun v => q (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K (leOfHom g.unop : k.unop ≤ j.unop) v
   map_id j := by
     apply TypeCat.homEquiv.injective
     funext v
@@ -547,83 +547,83 @@ abbrev vectorSystem : (ULift.{u + 1} (CountableSubset α))ᵒᵖ ⥤ Type u wher
 
 /-- The transition maps of `vectorSystem` are the maps `q` of the inverse system of vector spaces.
 -/
-theorem vectorSystem_map_apply {j k : (ULift.{u + 1} (CountableSubset α))ᵒᵖ} (g : j ⟶ k)
-    (v : V (sparseSystem α) K j.unop.down) :
-    (vectorSystem α K).map g v = q (sparseSystem α) K (leOfHom g.unop : k.unop ≤ j.unop) v :=
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.vectorSystem_map_apply {j k : (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α))ᵒᵖ} (g : j ⟶ k)
+    (v : V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down) :
+    (Stacks.AlgebraicGeometry.FormalSpace.vectorSystem α K).map g v = q (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K (leOfHom g.unop : k.unop ≤ j.unop) v :=
   rfl
 
 /-- The compatible surjections from the section rings of the source onto the vector spaces. -/
-def sectionsToVectors :
-    sectionDiagram B (Spec (CommRingCat.of K)) hS (diagramX α K B hb hS) ⋙ forget CommRingCat.{u}
-      ⟶ vectorSystem α K where
-  app j := ↾fun x => proj (sparseSystem α) K j.unop.down
-    ((Scheme.ΓSpecIso (CommRingCat.of (R (sparseSystem α) K j.unop.down))).hom.hom x)
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.sectionsToVectors :
+    Stacks.AlgebraicGeometry.FormalSpace.sectionDiagram B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS) ⋙ forget CommRingCat.{u}
+      ⟶ Stacks.AlgebraicGeometry.FormalSpace.vectorSystem α K where
+  app j := ↾fun x => proj (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down
+    ((Scheme.ΓSpecIso (CommRingCat.of (R (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down))).hom.hom x)
   naturality {j k} g := by
     apply TypeCat.homEquiv.injective
     funext x
     have h : k.unop.down ≤ j.unop.down := (leOfHom g.unop : k.unop ≤ j.unop)
     have hn := congrArg (fun φ => φ.hom x)
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Rmap (sparseSystem α) K h)))
+      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Rmap (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K h)))
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, CommRingCat.hom_ofHom] at hn
-    exact (congrArg (proj (sparseSystem α) K k.unop.down) hn).trans (proj_Rmap _ K h _)
+    exact (congrArg (proj (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K k.unop.down) hn).trans (proj_Rmap _ K h _)
 
 /-- Each component of `sectionsToVectors` is surjective. -/
-theorem surjective_sectionsToVectors (j : (ULift.{u + 1} (CountableSubset α))ᵒᵖ) :
-    Function.Surjective ((sectionsToVectors α K B hb hS).app j) := by
-  change Function.Surjective (fun x => proj (sparseSystem α) K j.unop.down
-    ((Scheme.ΓSpecIso (CommRingCat.of (R (sparseSystem α) K j.unop.down))).hom.hom x))
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.surjective_sectionsToVectors (j : (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α))ᵒᵖ) :
+    Function.Surjective ((Stacks.AlgebraicGeometry.FormalSpace.sectionsToVectors α K B hb hS).app j) := by
+  change Function.Surjective (fun x => proj (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down
+    ((Scheme.ΓSpecIso (CommRingCat.of (R (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down))).hom.hom x))
   exact (surjective_proj _ K j.unop.down).comp (ConcreteCategory.bijective_of_isIso
-    (Scheme.ΓSpecIso (CommRingCat.of (R (sparseSystem α) K j.unop.down))).hom).2
+    (Scheme.ΓSpecIso (CommRingCat.of (R (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down))).hom).2
 
 /-- For uncountable `α`, the inverse limit of `vectorSystem` is trivial. -/
-theorem subsingleton_sections_vectorSystem [Uncountable α] :
-    Subsingleton (vectorSystem α K).sections := by
-  have hzero : ∀ x : (vectorSystem α K).sections, ∀ j,
-      (x.val j : V (sparseSystem α) K j.unop.down) = 0 := fun x j =>
-    finsupp_sparseEmbedding_eq_zero (α := α) (M := K)
-      (fun s => (x.val (op (ULift.up s)) : V (sparseSystem α) K s)) (fun s t h => by
-        have := x.property (homOfLE (show (ULift.up s : ULift.{u + 1} (CountableSubset α)) ≤
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.subsingleton_sections_vectorSystem [Uncountable α] :
+    Subsingleton (Stacks.AlgebraicGeometry.FormalSpace.vectorSystem α K).sections := by
+  have hzero : ∀ x : (Stacks.AlgebraicGeometry.FormalSpace.vectorSystem α K).sections, ∀ j,
+      (x.val j : V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down) = 0 := fun x j =>
+    Stacks.AlgebraicGeometry.FormalSpace.finsupp_sparseEmbedding_eq_zero (α := α) (M := K)
+      (fun s => (x.val (op (ULift.up s)) : V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K s)) (fun s t h => by
+        have := x.property (homOfLE (show (ULift.up s : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)) ≤
           ULift.up t from h)).op
-        rwa [vectorSystem_map_apply] at this) j.unop.down
+        rwa [Stacks.AlgebraicGeometry.FormalSpace.vectorSystem_map_apply] at this) j.unop.down
   exact ⟨fun x y => Subtype.ext (funext fun j => (hzero x j).trans (hzero y j).symm)⟩
 
 /-- Each vector space of `vectorSystem` is nontrivial. -/
-theorem not_subsingleton_vectorSystem (j : (ULift.{u + 1} (CountableSubset α))ᵒᵖ) :
-    ¬ Subsingleton ((vectorSystem α K).obj j) := by
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.not_subsingleton_vectorSystem (j : (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α))ᵒᵖ) :
+    ¬ Subsingleton ((Stacks.AlgebraicGeometry.FormalSpace.vectorSystem α K).obj j) := by
   intro h
-  obtain ⟨e⟩ := sparseEmbedding_nonempty j.unop.down
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.FormalSpace.sparseEmbedding_nonempty j.unop.down
   exact one_ne_zero (Finsupp.single_eq_zero.mp
-    (h.elim (Finsupp.single e (1 : K) : V (sparseSystem α) K j.unop.down) 0))
+    (h.elim (Finsupp.single e (1 : K) : V (Stacks.AlgebraicGeometry.FormalSpace.sparseSystem α) K j.unop.down) 0))
 
 /-- For uncountable `α`, the source `sourceX` is not McQuillan. -/
-theorem not_hasSomeSurjectivePresentation_sourceX [Uncountable α] :
-    ¬ HasSomeSurjectivePresentation B (Spec (CommRingCat.of K)) hS (sourceX α K B hb hS) := by
-  let i₀ : ULift.{u + 1} (CountableSubset α) := ULift.up ⟨∅, Set.countable_empty⟩
-  exact not_hasSomeSurjectivePresentation_of_presentation B (Spec (CommRingCat.of K)) hS _
-    (ULift.{u + 1} (CountableSubset α)) (diagramX α K B hb hS)
-    (diagramX_isThickening α K B hb hS) (Iso.refl _)
-    (not_hasSurjectiveSectionProjections_of_natTrans B (Spec (CommRingCat.of K)) hS
-      (sectionsToVectors α K B hb hS) (surjective_sectionsToVectors α K B hb hS) (i₀ := i₀)
-      (Functor.not_surjective_sections_eval_of_subsingleton_sections
-        (subsingleton_sections_vectorSystem α K) (not_subsingleton_vectorSystem α K (op i₀))))
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.not_hasSomeSurjectivePresentation_sourceX [Uncountable α] :
+    ¬ Stacks.AlgebraicGeometry.FormalSpace.HasSomeSurjectivePresentation B (Spec (CommRingCat.of K)) hS (Stacks.AlgebraicGeometry.FormalSpace.sourceX α K B hb hS) := by
+  let i₀ : ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α) := ULift.up ⟨∅, Set.countable_empty⟩
+  exact Stacks.AlgebraicGeometry.FormalSpace.not_hasSomeSurjectivePresentation_of_presentation B (Spec (CommRingCat.of K)) hS _
+    (ULift.{u + 1} (Stacks.AlgebraicGeometry.FormalSpace.CountableSubset α)) (Stacks.AlgebraicGeometry.FormalSpace.diagramX α K B hb hS)
+    (Stacks.AlgebraicGeometry.FormalSpace.diagramX_isThickening α K B hb hS) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.FormalSpace.not_hasSurjectiveSectionProjections_of_natTrans B (Spec (CommRingCat.of K)) hS
+      (Stacks.AlgebraicGeometry.FormalSpace.sectionsToVectors α K B hb hS) (Stacks.AlgebraicGeometry.FormalSpace.surjective_sectionsToVectors α K B hb hS) (i₀ := i₀)
+      (Stacks.CategoryTheory.Functor.not_surjective_sections_eval_of_subsingleton_sections
+        (Stacks.AlgebraicGeometry.FormalSpace.subsingleton_sections_vectorSystem α K) (Stacks.AlgebraicGeometry.FormalSpace.not_subsingleton_vectorSystem α K (op i₀))))
 
 /-- The morphism `X ⟶ Y` induced by the structure maps `Aᵢ → Rᵢ`. -/
-abbrev morphism : sourceX α K B hb hS ⟶ targetY α K B hb hS :=
-  colim.map (CartesianColimit.sheafMap B (Spec (CommRingCat.of K)) hS _ _ (diagramMap α K B hb hS))
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.morphism : Stacks.AlgebraicGeometry.FormalSpace.sourceX α K B hb hS ⟶ Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS :=
+  colim.map (Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.sheafMap B (Spec (CommRingCat.of K)) hS _ _ (Stacks.AlgebraicGeometry.FormalSpace.diagramMap α K B hb hS))
 
 /-- Every represented base change of `morphism` along a scheme is an affine morphism of schemes. -/
-theorem relative_isAffineHom_morphism :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.relative_isAffineHom_morphism :
     (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
-      (morphism α K B hb hS) := by
-  have h := CartesianColimit.relative_isAffineHom_colimMap
-    (diagramY_isThickening α K B hb hS) (diagram_isPullback α K B hb hS)
-    (targetY α K B hb hS) (isAffineFormalAlgebraicSpace_targetY α K B hb hS) (Iso.refl _)
-    (bound3_lt α K B.cutoff_isStrongPrelimit hb) (fun i => size_spec_le α K (mk_R_le α K i.down))
-  have he : colim.map (CartesianColimit.sheafMap B (Spec (CommRingCat.of K)) hS _ _
-      (diagramMap α K B hb hS)) ≫ (Iso.refl (targetY α K B hb hS)).inv =
-      morphism α K B hb hS := Category.comp_id _
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (CommRingCat.of K)) hS)).relative
+      (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (CommRingCat.of K)) hS))
+      (Stacks.AlgebraicGeometry.FormalSpace.morphism α K B hb hS) := by
+  have h := Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.relative_isAffineHom_colimMap
+    (Stacks.AlgebraicGeometry.FormalSpace.diagramY_isThickening α K B hb hS) (Stacks.AlgebraicGeometry.FormalSpace.diagram_isPullback α K B hb hS)
+    (Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS) (Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_targetY α K B hb hS) (Iso.refl _)
+    (Stacks.AlgebraicGeometry.FormalSpace.bound3_lt α K B.cutoff_isStrongPrelimit hb) (fun i => Stacks.AlgebraicGeometry.FormalSpace.size_spec_le α K (Stacks.AlgebraicGeometry.FormalSpace.mk_R_le α K i.down))
+  have he : colim.map (Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit.sheafMap B (Spec (CommRingCat.of K)) hS _ _
+      (Stacks.AlgebraicGeometry.FormalSpace.diagramMap α K B hb hS)) ≫ (Iso.refl (Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS)).inv =
+      Stacks.AlgebraicGeometry.FormalSpace.morphism α K B hb hS := Category.comp_id _
   rwa [he] at h
 
 end Criteria
@@ -632,18 +632,18 @@ end Criteria
 McQuillan, but `X` not McQuillan. The morphism is representable by schemes, and every represented
 base change of it is moreover an affine morphism of schemes. -/
 @[stacks 0CBE]
-theorem exists_representable_hasSomeSurjectivePresentation_not :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (inS : B.Contains S) (X Y : FppfSheaf B S inS)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_representable_hasSomeSurjectivePresentation_not :
+    ∃ (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (inS : B.Contains S) (X Y : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S inS)
       (f : X ⟶ Y),
-      IsAffineFormalAlgebraicSpace B S inS X ∧ IsAffineFormalAlgebraicSpace B S inS Y ∧
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S inS)).relativelyRepresentable f ∧
+      Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B S inS X ∧ Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B S inS Y ∧
+      (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S inS)).relativelyRepresentable f ∧
       (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S inS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S inS)) f ∧
-      HasSomeSurjectivePresentation B S inS Y ∧ ¬ HasSomeSurjectivePresentation B S inS X := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S inS)).relative
+        (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S inS)) f ∧
+      Stacks.AlgebraicGeometry.FormalSpace.HasSomeSurjectivePresentation B S inS Y ∧ ¬ Stacks.AlgebraicGeometry.FormalSpace.HasSomeSurjectivePresentation B S inS X := by
   classical
-  obtain ⟨B, _⟩ := AlgebraicGeometry.exists_common_bigFppfSite.{u, 0}
-    (fun e : PEmpty.{1} => (e.elim : BigFppfSite.{u}))
+  obtain ⟨B, _⟩ := Stacks.AlgebraicGeometry.exists_common_bigFppfSite.{u, 0}
+    (fun e : PEmpty.{1} => (e.elim : Stacks.AlgebraicGeometry.BigFppfSite.{u}))
   let K := ULift.{u} ℚ
   let α := ULift.{u} (Set ℕ)
   have hcard : Cardinal.mk α = 2 ^ Cardinal.aleph0.{u} := by
@@ -657,15 +657,15 @@ theorem exists_representable_hasSomeSurjectivePresentation_not :
     rw [hcard]
     exact B.cutoff_isStrongPrelimit B.aleph0_lt_cutoff
   have hS : B.Contains (Spec (CommRingCat.of K)) := by
-    rw [BigFppfSite.Contains, Scheme.size_Spec]
+    rw [Stacks.AlgebraicGeometry.BigFppfSite.Contains, Stacks.AlgebraicGeometry.Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff hK
-  have hb : bound0 α K < B.cutoff := max_lt B.aleph0_lt_cutoff (max_lt hK hα)
-  have hrel := relative_isAffineHom_morphism α K B hb hS
-  exact ⟨B, Spec (CommRingCat.of K), hS, sourceX α K B hb hS, targetY α K B hb hS,
-    morphism α K B hb hS, isAffineFormalAlgebraicSpace_sourceX α K B hb hS,
-    isAffineFormalAlgebraicSpace_targetY α K B hb hS, hrel.rep, hrel,
-    hasSomeSurjectivePresentation_targetY α K B hb hS,
-    not_hasSomeSurjectivePresentation_sourceX α K B hb hS⟩
+  have hb : Stacks.AlgebraicGeometry.FormalSpace.bound0 α K < B.cutoff := max_lt B.aleph0_lt_cutoff (max_lt hK hα)
+  have hrel := Stacks.AlgebraicGeometry.FormalSpace.relative_isAffineHom_morphism α K B hb hS
+  exact ⟨B, Spec (CommRingCat.of K), hS, Stacks.AlgebraicGeometry.FormalSpace.sourceX α K B hb hS, Stacks.AlgebraicGeometry.FormalSpace.targetY α K B hb hS,
+    Stacks.AlgebraicGeometry.FormalSpace.morphism α K B hb hS, Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_sourceX α K B hb hS,
+    Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_targetY α K B hb hS, hrel.rep, hrel,
+    Stacks.AlgebraicGeometry.FormalSpace.hasSomeSurjectivePresentation_targetY α K B hb hS,
+    Stacks.AlgebraicGeometry.FormalSpace.not_hasSomeSurjectivePresentation_sourceX α K B hb hS⟩
 
 end AlgebraicGeometry.FormalSpace
 

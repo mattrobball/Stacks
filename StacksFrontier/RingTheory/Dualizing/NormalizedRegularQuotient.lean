@@ -47,9 +47,10 @@ bakes that model into its own type.
 * [Stacks Project, Tag 0AX1](https://stacks.math.columbia.edu/tag/0AX1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -77,7 +78,7 @@ private noncomputable def derivedHomKInjectiveIso
     intro K
     obtain ⟨J, f, hf, hJ⟩ := CochainComplex.exists_quasiIso_isKInjective K
     exact ⟨J, f, hJ, hf⟩
-  let h := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  let h := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F hA
   letI : F.HasPointwiseRightDerivedFunctor W := h.1
   letI : F.HasRightDerivedFunctor W :=
@@ -367,3 +368,4 @@ theorem exists_distinguishedTriangle_quotient_nonZeroDivisor
 end Dualizing
 
 end
+end Stacks

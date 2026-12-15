@@ -5,13 +5,18 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SmallerBaseProperties
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsSmallerBase
 public import StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRepresentable
 
+namespace Stacks
 namespace CategoryTheory.OverShriek.C1573
+open scoped _root_.CategoryTheory
 end CategoryTheory.OverShriek.C1573
 namespace CategoryTheory.OverShriek.C1573.IsLift
+open scoped _root_.CategoryTheory
 end CategoryTheory.OverShriek.C1573.IsLift
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 namespace AlgebraicGeometry.Space.C1573.ChowDatum
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573.ChowDatum
 
 /-!
@@ -45,14 +50,14 @@ into projective space over `Y` uses that `Λ (ℙᵏ_Y)` is `Λ Y × ℙᵏ_ℤ`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe v u
 
 namespace CategoryTheory.OverShriek
 
-open _root_.CategoryTheory.OverShriek.C1573 _root_.CategoryTheory.Limits.C1573
-  _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.CategoryTheory.OverShriek.C1573 _root_.Stacks.CategoryTheory.Limits.C1573
+  _root_.Stacks.AlgebraicGeometry.C1573
 variable {C : Type u} [Category.{v} C] {U V : C} (f : V ⟶ U) {G : (Over V)ᵒᵖ ⥤ Type v}
 
 /-- A section of `Λ G` over `W`, read as a factorization `ψ` of the structure morphism of `W`
@@ -290,8 +295,8 @@ namespace AlgebraicGeometry.Space
 
 open CategoryTheory.OverShriek
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573 _root_.CategoryTheory.OverShriek.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573 _root_.Stacks.CategoryTheory.OverShriek.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (hZ : B.Contains (⊤_ Scheme.{u}))
 
@@ -515,7 +520,7 @@ theorem C1573.ChowDatum.ofViewOverIntegers {X : AlgebraicSpaces B S hS}
   have := d.hiC
   have := d.hcC
   have hcZ : B.Contains
-      (pullback (B.inclusion.map (integersMap B S hS hZ)) (B.inclusion.map d.Z₂.hom)) :=
+      (Limits.pullback (B.inclusion.map (integersMap B S hS hZ)) (B.inclusion.map d.Z₂.hom)) :=
     Scheme.size_pullback_lt (B.inclusion.map (integersMap B S hS hZ)) (B.inclusion.map d.Z₂.hom)
       hS d.Z₂.left.property
   let Z₂S : BigFppfOver B S hS := siteObject B S hS hcZ
@@ -540,7 +545,7 @@ theorem C1573.ChowDatum.ofViewOverIntegers {X : AlgebraicSpaces B S hS}
       B.inclusion.map d.V.hom := by
     rw [← Functor.map_comp, hV]
   let cSS : (BigFppfOver.toScheme B S hS).obj (Over.mk ψTV) ⟶
-      pullback (B.inclusion.map ψV)
+      Limits.pullback (B.inclusion.map ψV)
         (pullback.fst (B.inclusion.map (integersMap B S hS hZ)) (B.inclusion.map d.Z₂.hom)) :=
     d.cS ≫ (pullback.congrHom hVg rfl).inv ≫
       (pullbackRightPullbackFstIso (B.inclusion.map (integersMap B S hS hZ))
@@ -641,3 +646,4 @@ theorem C1573.ChowDatum.ofViewOverIntegers {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

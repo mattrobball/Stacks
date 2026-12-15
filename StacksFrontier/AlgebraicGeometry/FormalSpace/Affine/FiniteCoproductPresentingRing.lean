@@ -64,11 +64,13 @@ colimit.
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
@@ -127,28 +129,28 @@ variable {κ : Type u} [Finite κ] (R : κ → CommRingCat.{u})
 coproduct taken over the universe lift of the index. This is Mathlib's
 `AlgebraicGeometry.sigmaSpec` reindexed, the index of a coproduct of sheaves in Definition 0AIM
 living one universe above the rings. -/
-def uliftSigmaSpec : (∐ fun i : ULift.{u + 1} κ ↦ Spec (R i.down)) ≅ Spec (.of (∀ c, R c)) :=
-  Sigma.whiskerEquiv (Equiv.ulift (α := κ)) (f := fun i : ULift.{u + 1} κ ↦ Spec (R i.down))
-      (g := fun c : κ ↦ Spec (R c)) (fun _ ↦ Iso.refl _) ≪≫
-    asIso (sigmaSpec R)
+def uliftSigmaSpec : (∐ fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down)) ≅ AlgebraicGeometry.Spec (.of (∀ c, R c)) :=
+  Sigma.whiskerEquiv (Equiv.ulift (α := κ)) (f := fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down))
+      (g := fun c : κ ↦ AlgebraicGeometry.Spec (R c)) (fun _ ↦ Iso.refl _) ≪≫
+    asIso (AlgebraicGeometry.sigmaSpec R)
 
 /-- The coprojection at `i` followed by `uliftSigmaSpec R` is the morphism of spectra induced by
 the projection of `∀ c, R c` onto the factor `R i.down`. -/
 @[reassoc]
 theorem ι_uliftSigmaSpec (i : ULift.{u + 1} κ) :
-    Sigma.ι (fun i : ULift.{u + 1} κ ↦ Spec (R i.down)) i ≫ (uliftSigmaSpec R).hom =
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun c ↦ (R c : Type u)) i.down)) := by
-  have h : Sigma.ι (fun i : ULift.{u + 1} κ ↦ Spec (R i.down)) i ≫
+    Sigma.ι (fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down)) i ≫ (uliftSigmaSpec R).hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun c ↦ (R c : Type u)) i.down)) := by
+  have h : Sigma.ι (fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down)) i ≫
       (Sigma.whiskerEquiv (Equiv.ulift (α := κ))
-        (f := fun i : ULift.{u + 1} κ ↦ Spec (R i.down))
-        (g := fun c : κ ↦ Spec (R c)) (fun _ ↦ Iso.refl _)).hom =
-      Sigma.ι (fun c : κ ↦ Spec (R c)) i.down :=
+        (f := fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down))
+        (g := fun c : κ ↦ AlgebraicGeometry.Spec (R c)) (fun _ ↦ Iso.refl _)).hom =
+      Sigma.ι (fun c : κ ↦ AlgebraicGeometry.Spec (R c)) i.down :=
     (Sigma.ι_comp_map' _ _ i).trans (Category.id_comp _)
-  change Sigma.ι (fun i : ULift.{u + 1} κ ↦ Spec (R i.down)) i ≫
+  change Sigma.ι (fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down)) i ≫
     ((Sigma.whiskerEquiv (Equiv.ulift (α := κ))
-      (f := fun i : ULift.{u + 1} κ ↦ Spec (R i.down))
-      (g := fun c : κ ↦ Spec (R c)) (fun _ ↦ Iso.refl _)).hom ≫ sigmaSpec R) = _
-  rw [← Category.assoc, h, ι_sigmaSpec]
+      (f := fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (R i.down))
+      (g := fun c : κ ↦ AlgebraicGeometry.Spec (R c)) (fun _ ↦ Iso.refl _)).hom ≫ AlgebraicGeometry.sigmaSpec R) = _
+  rw [← Category.assoc, h, AlgebraicGeometry.ι_sigmaSpec]
 
 end SigmaSpec
 
@@ -158,7 +160,7 @@ section UliftStage
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presentation of a sheaf by a diagram of affine schemes stays one after the index is
 reindexed along an order isomorphism — in particular after it is lifted to the universe of the
@@ -251,7 +253,7 @@ section Presentation
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {κ : Type u} (A : κ → Type u) [∀ c, CommRing (A c)] [∀ c, TopologicalSpace (A c)]
   (Z : ULift.{u + 1} κ → FppfSheaf B S hS)
   (P : ∀ i : ULift.{u + 1} κ, WeakIdealColimitPresentation B S hS (A i.down) (Z i))
@@ -278,16 +280,16 @@ the coproduct of the spectra of the quotients `A c ⧸ J c`, which is the spectr
 of those quotients, and that product is the quotient of `∀ c, A c` by `J`. -/
 def piStageSchemeIso [Finite κ] (J : WeakIdeals (∀ c, A c)) :
     (BigAffineFppf.toScheme B S hS).obj (∐ fun i ↦ piStageObj B S hS A Z P J i) ≅
-      Spec (.of ((∀ c, A c) ⧸ J.val)) :=
+      AlgebraicGeometry.Spec (.of ((∀ c, A c) ⧸ J.val)) :=
   (toSchemeSigmaIso B S hS fun i ↦ piStageObj B S hS A Z P J i).symm ≪≫
-    Sigma.mapIso (g := fun i : ULift.{u + 1} κ ↦ Spec (piQuotRing A J i.down))
+    Sigma.mapIso (g := fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (piQuotRing A J i.down))
       (fun i ↦ (P i).quotientIso (piCoordWeakIdeal A J i.down)) ≪≫
     uliftSigmaSpec (piQuotRing A J) ≪≫
-    Scheme.Spec.mapIso (piQuotRingIso A J).toCommRingCatIso.op
+    AlgebraicGeometry.Scheme.Spec.mapIso (piQuotRingIso A J).toCommRingCatIso.op
 
 /-- `sigmaι_toSchemeSigmaIso_hom`, with a morphism composed on the right. -/
 private theorem sigmaι_comp_toSchemeSigmaIso_hom_comp {ι : Type (u + 1)} [Finite ι]
-    (W : ι → BigAffineFppf B S hS) (i : ι) {T : Scheme.{u}}
+    (W : ι → BigAffineFppf B S hS) (i : ι) {T : AlgebraicGeometry.Scheme.{u}}
     (g : (BigAffineFppf.toScheme B S hS).obj (∐ W) ⟶ T) :
     Sigma.ι (fun i ↦ (BigAffineFppf.toScheme B S hS).obj (W i)) i ≫
         (toSchemeSigmaIso B S hS W).hom ≫ g =
@@ -302,7 +304,7 @@ theorem toScheme_map_sigmaι_piStageSchemeIso_hom [Finite κ] (J : WeakIdeals (�
     (BigAffineFppf.toScheme B S hS).map (Sigma.ι (fun i ↦ piStageObj B S hS A Z P J i) i) ≫
         (piStageSchemeIso B S hS A Z P J).hom =
       ((P i).quotientIso (piCoordWeakIdeal A J i.down)).hom ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((Pi.evalRingHom (fun c ↦ (piQuotRing A J c : Type u)) i.down).comp
             (piQuotRingIso A J).toRingHom)) := by
   have hι : (BigAffineFppf.toScheme B S hS).map
@@ -314,11 +316,11 @@ theorem toScheme_map_sigmaι_piStageSchemeIso_hom [Finite κ] (J : WeakIdeals (�
       (sigmaι_toSchemeSigmaIso_hom B S hS (fun i ↦ piStageObj B S hS A Z P J i) i).symm
   change (BigAffineFppf.toScheme B S hS).map (Sigma.ι (fun i ↦ piStageObj B S hS A Z P J i) i) ≫
     ((toSchemeSigmaIso B S hS fun i ↦ piStageObj B S hS A Z P J i).inv ≫
-      ((Sigma.mapIso (g := fun i : ULift.{u + 1} κ ↦ Spec (piQuotRing A J i.down))
+      ((Sigma.mapIso (g := fun i : ULift.{u + 1} κ ↦ AlgebraicGeometry.Spec (piQuotRing A J i.down))
           (fun i ↦ (P i).quotientIso (piCoordWeakIdeal A J i.down))).hom ≫
         ((uliftSigmaSpec (piQuotRing A J)).hom ≫
-          Spec.map (CommRingCat.ofHom (piQuotRingIso A J).toRingHom)))) = _
-  rw [← Category.assoc, hι, Sigma.ι_mapIso_hom_assoc, ι_uliftSigmaSpec_assoc, ← Spec.map_comp,
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (piQuotRingIso A J).toRingHom)))) = _
+  rw [← Category.assoc, hι, Sigma.ι_mapIso_hom_assoc, ι_uliftSigmaSpec_assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
 
 /-- **The identification of the stages of the product presentation with the spectra of the
@@ -332,7 +334,7 @@ theorem piStageSchemeIso_natural [Finite κ] {J K : WeakIdeals (∀ c, A c)} (f 
             Ideal.map_mono (leOfHom f)))) ≫
         (piStageSchemeIso B S hS A Z P K).hom =
       (piStageSchemeIso B S hS A Z P J).hom ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.factor (show K.val ≤ J.val from leOfHom f))) := by
   refine (cancel_epi (toSchemeSigmaIso B S hS fun i ↦ piStageObj B S hS A Z P J i).hom).mp ?_
   refine Sigma.hom_ext _ _ fun i ↦ ?_
@@ -341,7 +343,7 @@ theorem piStageSchemeIso_natural [Finite κ] {J K : WeakIdeals (∀ c, A c)} (f 
     Category.assoc, toScheme_map_sigmaι_piStageSchemeIso_hom, ← Category.assoc,
     (P i).quotientIso_natural, ← Category.assoc,
     toScheme_map_sigmaι_piStageSchemeIso_hom, Category.assoc, Category.assoc,
-    ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   congr 2
   exact congrArg CommRingCat.ofHom
     (factor_comp_eval_comp_piQuotRingIso A (show K.val ≤ J.val from leOfHom f) i.down)
@@ -398,7 +400,7 @@ section IsPresentingRing
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {κ : Type u} [Finite κ] (A : κ → Type u) [∀ c, CommRing (A c)] [∀ c, TopologicalSpace (A c)]
   [∀ c, IsTopologicalRing (A c)] [∀ c, IsLinearTopology (A c) (A c)]
   (Z : ULift.{u + 1} κ → FppfSheaf B S hS)
@@ -427,3 +429,4 @@ end IsPresentingRing
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

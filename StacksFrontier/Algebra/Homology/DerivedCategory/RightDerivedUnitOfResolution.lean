@@ -32,13 +32,15 @@ because the localization functor inverts a quasi-isomorphism, its right edge is 
 K-injective complex `J`, and its upper edge is invertible by hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The unit of a right derived functor is invertible wherever one resolution is sent to an
 isomorphism.** If `q : M ⟶ J` is a quasi-isomorphism into a K-injective complex and `F` sends
@@ -83,3 +85,4 @@ theorem isIso_rightDerivedUnit_app_of_quasiIso
 end CategoryTheory.Functor
 
 end
+end Stacks

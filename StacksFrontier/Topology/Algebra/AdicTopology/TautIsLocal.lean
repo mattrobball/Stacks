@@ -39,6 +39,7 @@ flat, and it is preserved by finite products of targets.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -292,3 +293,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

@@ -71,6 +71,7 @@ here; it is `...SmallSite.moduleULiftDerivedGlobalSectionsIsoLinear` of
 * [Stacks Project, Tag 07I0](https://stacks.math.columbia.edu/tag/07I0)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -83,8 +84,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -201,7 +202,7 @@ theorem toSheafify_tensorFormsBaseAction (i : ℕ) (a : Γ(S.S.scheme, ⊤)) :
 
 /-! ### The differential is `A`-linear -/
 
-variable {F} (hF : F.IsQuasicoherentOnSite)
+variable {F} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 include hF
 
 omit hF in
@@ -455,7 +456,7 @@ def linearCrystalSingleComplexForgetIso :
       ((HomologicalComplex.singleMapHomologicalComplex (baseForget S) (ComplexShape.up ℕ) 0).app
         (linearCrystalSheaf F))
 
-variable {F} (hF : F.IsQuasicoherentOnSite)
+variable {F} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The truncation map `K ⟶ F[0]` of sheaves of `A`-modules, `ℕ`-indexed. -/
 def crystalDeRhamLinearNatTruncation :
@@ -517,3 +518,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

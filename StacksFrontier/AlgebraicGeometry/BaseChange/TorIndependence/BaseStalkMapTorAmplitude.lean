@@ -35,13 +35,15 @@ the squares of spectra of the charts of a base-change square.
 * [Stacks Project, Tag 066E](https://stacks.math.columbia.edu/tag/066E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -110,8 +112,8 @@ theorem hasFiniteTorDimensionRingHom_of_isLocalization {R A B C : Type u} [CommR
 and `V' ⊆ g⁻¹(V)` the ring map `𝒪_S(V) ⟶ 𝒪_{S'}(V')` has finite Tor dimension, then so does every
 stalk map `𝒪_{S, g(s')} ⟶ 𝒪_{S', s'}` of `g`: both local rings are localizations of the rings of
 sections over affine neighbourhoods. -/
-theorem hasFiniteTorDimensionRingHom_stalkMap_of_appLE {S S' : Scheme.{u}} (g : S' ⟶ S)
-    (hg : ∀ (V : S.Opens) (V' : S'.Opens), IsAffineOpen V → IsAffineOpen V' →
+theorem hasFiniteTorDimensionRingHom_stalkMap_of_appLE {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
+    (hg : ∀ (V : S.Opens) (V' : S'.Opens), AlgebraicGeometry.IsAffineOpen V → AlgebraicGeometry.IsAffineOpen V' →
       ∀ hle : V' ≤ g ⁻¹ᵁ V, HasFiniteTorDimensionRingHom (g.appLE V V' hle).hom)
     (s' : S') : HasFiniteTorDimensionRingHom (g.stalkMap s').hom := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hgs, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
@@ -128,9 +130,9 @@ dimension.** Let `Y → X₂ → S₂ ← S₂'` be a commutative square, `iS : 
 open immersions with `g₂ ≫ iS = iS' ≫ g`, and `y` a point of `Y` at whose image `s'` in `S'` the
 stalk map of `g` has finite Tor dimension. Then the base stalk map of the square at `y` makes
 `𝒪_{S₂', f₂'(y)}` of Tor amplitude in some interval over `𝒪_{S₂, f₂(g₂'(y))}`. -/
-theorem exists_hasTorAmplitudeCanonical_baseStalkMap {X₂ Y S₂ S₂' S S' : Scheme.{u}}
+theorem exists_hasTorAmplitudeCanonical_baseStalkMap {X₂ Y S₂ S₂' S S' : AlgebraicGeometry.Scheme.{u}}
     (f₂ : X₂ ⟶ S₂) (g₂ : S₂' ⟶ S₂) (f₂' : Y ⟶ S₂') (g₂' : Y ⟶ X₂) (w₂ : g₂' ≫ f₂ = f₂' ≫ g₂)
-    (g : S' ⟶ S) (iS : S₂ ⟶ S) (iS' : S₂' ⟶ S') [IsOpenImmersion iS] [IsOpenImmersion iS']
+    (g : S' ⟶ S) (iS : S₂ ⟶ S) (iS' : S₂' ⟶ S') [AlgebraicGeometry.IsOpenImmersion iS] [AlgebraicGeometry.IsOpenImmersion iS']
     (hgS : g₂ ≫ iS = iS' ≫ g) (y : Y)
     (hg : HasFiniteTorDimensionRingHom (g.stalkMap (iS' (f₂' y))).hom) :
     ∃ a b : ℤ, HasTorAmplitudeCanonical (S₂.presheaf.stalk (f₂ (g₂' y)))
@@ -148,13 +150,13 @@ theorem exists_hasTorAmplitudeCanonical_baseStalkMap {X₂ Y S₂ S₂' S S' : S
   refine exists_hasTorAmplitudeCanonical_of_bijective (g.stalkMap (iS' (f₂' y))).hom
     (baseStalkMap f₂ g₂ f₂' g₂' w₂ y) τ.hom hτ σ.hom hσ ?_ hg
   -- `σ ∘ g_{s'} = (g₂ ≫ iS)_{f₂' y}` and the base stalk map is `g₂` at `f₂' y` after a transport
-  have e₁ := Scheme.Hom.stalkMap_comp iS' g (f₂' y)
-  have e₂ := Scheme.Hom.stalkMap_comp g₂ iS (f₂' y)
-  have e₄ := Scheme.Hom.stalkMap_congr_point iS (f₂ (g₂' y)) (g₂ (f₂' y)) hw
+  have e₁ := AlgebraicGeometry.Scheme.Hom.stalkMap_comp iS' g (f₂' y)
+  have e₂ := AlgebraicGeometry.Scheme.Hom.stalkMap_comp g₂ iS (f₂' y)
+  have e₄ := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point iS (f₂ (g₂' y)) (g₂ (f₂' y)) hw
   have key : g.stalkMap (iS' (f₂' y)) ≫ σ =
       τ ≫ (S₂.presheaf.stalkCongr (.of_eq hw)).hom ≫ g₂.stalkMap (f₂' y) := by
     dsimp only [σ, τ]
-    rw [← e₁, Scheme.Hom.stalkMap_congr_hom (iS' ≫ g) (g₂ ≫ iS) hgS.symm (f₂' y), e₂,
+    rw [← e₁, AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (iS' ≫ g) (g₂ ≫ iS) hgS.symm (f₂' y), e₂,
       Category.assoc, reassoc_of% e₄]
     simp only [← Category.assoc]
     refine congrArg (· ≫ _) ?_
@@ -165,3 +167,4 @@ theorem exists_hasTorAmplitudeCanonical_baseStalkMap {X₂ Y S₂ S₂' S S' : S
 end AlgebraicGeometry
 
 end
+end Stacks

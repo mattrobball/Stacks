@@ -111,7 +111,7 @@ public theorem isZero_hgroup_tilde_of_le_complementZeroLocus (I : Ideal A)
     (W : (Spec (CommRingCat.of A)).Opens) (hW : W ≤ complementZeroLocus A I) (n : ℕ) :
     IsZero (Hgroup (Spec (CommRingCat.of A)).ringCatSheaf W n
       (tilde (R := CommRingCat.of A) N)) := by
-  exact IsZero.of_iso (Functor.isZero_rightDerived_obj (secF (W : Scheme).ringCatSheaf ⊤) n
+  exact IsZero.of_iso (CategoryTheory.Functor.isZero_rightDerived_obj (secF (W : Scheme).ringCatSheaf ⊤) n
       (isZero_restrict_tilde_of_le_complementZeroLocus I N hN W hW))
     (hgroupRestrictIso (Spec (CommRingCat.of A)) W n (tilde (R := CommRingCat.of A) N))
 
@@ -184,7 +184,7 @@ public theorem isIso_hrestrict_maximalIdeal_of_isIPowerTorsion [IsLocalRing A]
     IsIso (Hrestrict (Spec (CommRingCat.of A)).ringCatSheaf hJK p
       (tilde (R := CommRingCat.of A) N)) :=
   isIso_hrestrict_complementZeroLocus_of_isIPowerTorsion I J (maximalIdeal A) N hN
-    (hK.trans (zeroLocus_maximalIdeal_eq_singleton A).symm) hJK p
+    (hK.trans (AlgebraicGeometry.zeroLocus_maximalIdeal_eq_singleton A).symm) hJK p
 
 /-- **Excision in all degrees between the punctured spectrum and `X ∖ V(J)`.**  For `A` local,
 ideals `I`, `J` with `V(J) ∩ V(I) = {𝔪}`, and `N` an `I`-power-torsion `A`-module, the restriction
@@ -198,7 +198,7 @@ public theorem isIso_hrestrict_puncturedSpectrum_of_isIPowerTorsion [IsLocalRing
     IsIso (Hrestrict (Spec (CommRingCat.of A)).ringCatSheaf hJK p
       (tilde (R := CommRingCat.of A) N)) := by
   revert hJK
-  rw [puncturedSpectrum_eq_complementZeroLocus A]
+  rw [AlgebraicGeometry.puncturedSpectrum_eq_complementZeroLocus A]
   exact fun hJK ↦ isIso_hrestrict_maximalIdeal_of_isIPowerTorsion I J N hN hK hJK p
 
 end Stacks.LocalCohomology

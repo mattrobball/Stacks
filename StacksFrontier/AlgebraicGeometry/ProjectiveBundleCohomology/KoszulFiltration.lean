@@ -59,12 +59,12 @@ public abbrev tautologicalKernel : (bundle E hqc).Modules :=
 
 /-- The exterior algebra of `K`. -/
 public abbrev kernelAlgebras :=
-  _root_.SheafOfModules.algebras (Opens.grothendieckTopology (bundle E hqc))
+  SheafOfModules.algebras (Opens.grothendieckTopology (bundle E hqc))
     (Osharp := (bundle E hqc).sheaf) (tautologicalKernel E hqc D)
 
 /-- The exterior algebra of `π^* E`. -/
 public abbrev pullbackAlgebras :=
-  _root_.SheafOfModules.algebras (Opens.grothendieckTopology (bundle E hqc))
+  SheafOfModules.algebras (Opens.grothendieckTopology (bundle E hqc))
     (Osharp := (bundle E hqc).sheaf) (bundlePullback E hqc)
 
 omit [E.IsQuasicoherent] in

@@ -34,17 +34,19 @@ the statements they are (no stand-in predicates).
 * [Stacks Project, Tag 0E74](https://stacks.math.columbia.edu/tag/0E74)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The relative dualizing complex lives at the standard model of the derived category; among the
 -- imports here a global instance (`ChaoticComparison.sheafOfModules_hasDerivedCategory`) also
@@ -60,10 +62,10 @@ no cohomology above degree `-1` (`hle`) and `ω_{X/S} = H^{-1}(ω^•_{X/S})` is
 — the two halves of Stacks 0E6P and 0E6R over affine bases — then the prestable families with
 stable fibres form an open locus within the prestable families. -/
 theorem isOpenCurvesLocusWithin_hasStableFibres_of_affineDualizingComplex
-    (hle : ∀ (G : CurveFamily B hZ) (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+    (hle : ∀ (G : CurveFamily B hZ) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
         G.base)), Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom →
       (G.affineDualizingComplex hA).obj.IsLE (-1))
-    (hinv : ∀ (G : CurveFamily B hZ) (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+    (hinv : ∀ (G : CurveFamily B hZ) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
         G.base)), Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom →
       Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase hZ G.total.obj)
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -81,3 +83,4 @@ theorem isOpenCurvesLocusWithin_hasStableFibres_of_affineDualizingComplex
 end AlgebraicGeometry
 
 end
+end Stacks

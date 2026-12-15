@@ -106,7 +106,7 @@ meet once, in a declaration whose two sides differ in one factor each.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianSupportedCounit (derivedAbelianSupportedPushforward
   derivedAbelianSupportedPushforwardUnit)
 open Stacks.Cohomology.DegreewiseExcisionSquare (abelianExcisionEndo moduleExcisionEndo

@@ -157,7 +157,7 @@ restore both at the default elaboration budget.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.SheafOfModules.SupportedSections (supportedSectionsOnClosedFunctor)
 
@@ -165,7 +165,7 @@ namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
@@ -199,7 +199,7 @@ def singleHomologyToOfIsGE (K : DerivedCategory C) (c : ℤ) (hK : TStructure.t.
     (singleFunctor C c).obj ((homologyFunctor C c).obj K) ⟶ K :=
   have : IsIso ((TStructure.t.truncGEπ c).app K) :=
     (TStructure.t.isGE_iff_isIso_truncGEπ_app c K).1 hK
-  (truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
+  (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor c).inv.app K ≫
     (TStructure.t.truncGE c).map ((TStructure.t.truncLTι (c + 1)).app K) ≫
       inv ((TStructure.t.truncGEπ c).app K)
 
@@ -391,7 +391,7 @@ end Cohomology
 section EquationChart
 
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet isClosed_equationsClosedSet)
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open scoped AlgebraicGeometry
 
 variable {Z X S : Scheme.{u}}
@@ -424,19 +424,19 @@ by hand. Nothing below `c = 1` is special-cased: every ingredient —
 `gysinCohomologyMap` — is already stated for an arbitrary `c : ℕ`. -/
 def equationGysinCohomologyMap (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ)
-    [(relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
-    (hker : FormKernelGeneratedByEquations i π f (p : ℤ))
+    [(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
+    (hker : AlgebraicGeometry.Scheme.Hom.FormKernelGeneratedByEquations i π f (p : ℤ))
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (equationsClosedSet f)
         (isClosed_equationsClosedSet f) j ((singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (q : ℕ) :
     Hgroup X.ringCatSheaf ⊤ q
-        ((Scheme.Modules.pushforward i).obj (relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
+        ((Scheme.Modules.pushforward i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))) ⟶
       Hgroup X.ringCatSheaf ⊤ (q + c)
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   gysinCohomologyMap (equationsClosedSet f) (isClosed_equationsClosedSet f) c _ _ hvan
-    (gysinMapOfFormKernel i π f p hker) q
+    (AlgebraicGeometry.Scheme.Hom.gysinMapOfFormKernel i π f p hker) q
 
 /-- **Stacks Project, Tag 0G8A for the Gysin map of a family of equations, on Hodge
 cohomology.** This is `equationGysinCohomologyMap` with its source written as the Hodge
@@ -490,21 +490,21 @@ with the counit of `i_* ⊣ Rℋ_Z` computed there. Tag 0G8A asks for the constr
 and that is what is built, for every `c ≥ 0`. -/
 def equationGysinHodgeMap (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ}
     (f : Fin c → Γ(X, ⊤)) (p : ℕ)
-    [(relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
+    [(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))).IsQuasicoherent]
     (hcut : Stacks.Gysin.IsCutOutByEquations i f)
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (equationsClosedSet f)
         (isClosed_equationsClosedSet f) j ((singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
     (q : ℕ) :
-    Hgroup Z.ringCatSheaf ⊤ q (relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
+    Hgroup Z.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) ⟶
       Hgroup X.ringCatSheaf ⊤ (q + c)
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) :=
   ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-      ⟨relativeDifferentialForms (i ≫ π) (p : ℤ),
-        isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
+      ⟨AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ),
+        AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom ≫
     equationGysinCohomologyMap i π f p
-      (formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q
+      (AlgebraicGeometry.Scheme.Hom.formKernelGeneratedByEquations_of_isCutOutByEquations i π hcut p) hvan q
 
 /-- **The `c = 0` case of `equationGysinHodgeMap`, with nothing assumed.** The empty family of
 equations is allowed by [Stacks, Tag 0G8A] — it is the case `c = 0` of its `c ≥ 0` — and this is
@@ -520,9 +520,9 @@ instance is likewise found, by
 That the resulting endomorphism of `H^q(X, Ω^p_{X/S})` *is* the identity is not claimed; see the
 discussion in `equationGysinHodgeMap`. -/
 def equationGysinHodgeMapEmpty (π : X ⟶ S) (p q : ℕ) :
-    Hgroup X.ringCatSheaf ⊤ q (relativeDifferentialForms (𝟙 X ≫ π) (p : ℤ)) ⟶
+    Hgroup X.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 X ≫ π) (p : ℤ)) ⟶
       Hgroup X.ringCatSheaf ⊤ (q + 0)
-        (relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ))) :=
   equationGysinHodgeMap (𝟙 X) π Fin.elim0 p
     (Stacks.Gysin.isCutOutByEquations_id_of_isEmpty _)
     (fun j hj => isZero_localCohomologySheafOfComplex_of_neg _ _ _ j (by exact_mod_cast hj)) q

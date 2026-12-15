@@ -33,17 +33,19 @@ Flatness on the flat locus, the remaining assertion of Stacks 05IM, needs no hyp
 
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+namespace Stacks
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Openness of the flat locus.** For a morphism `f : X ⟶ S` locally of finite type whose base
 has locally finite weakly associated points, the set of points at which `f` is flat is open. -/
 @[stacks 05IM "openness of the locus of flatness"]
 theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_locally_finite_weakAss
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hS : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧
       (schemeWeaklyAssociatedPoints S ∩ (V : Set S)).Finite) :
     IsOpen {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
@@ -54,8 +56,8 @@ theorem isOpen_setOf_isFlatAt_of_locallyOfFiniteType_of_locally_finite_weakAss
 presentation. -/
 @[stacks 05IN]
 theorem locallyOfFinitePresentation_of_flat_of_isIntegral
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [Flat f] [IsIntegral S] :
-    LocallyOfFinitePresentation f := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral S] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f := by
   refine ⟨fun {U} hU {V} hV e => ?_⟩
   let : Algebra Γ(S, U) Γ(X, V) := (f.appLE U V e).hom.toAlgebra
   have hft : Algebra.FiniteType Γ(S, U) Γ(X, V) := f.finiteType_appLE hU hV e
@@ -72,18 +74,18 @@ theorem locallyOfFinitePresentation_of_flat_of_isIntegral
       hsurj ⟨{1}, ?_⟩
     rw [Finset.coe_singleton, Ideal.span_singleton_one]
     exact (eq_top_iff.mpr fun x _ => Subsingleton.elim _ _).symm
-  · have : IsDomain Γ(S, U) := IsIntegral.component_integral U
+  · have : IsDomain Γ(S, U) := AlgebraicGeometry.IsIntegral.component_integral U
     exact Stacks.Flatness.finitePresentation_of_flat_of_finiteType_of_isDomain
 
 /-- **A flat morphism locally of finite type over a base with locally finite weakly associated
 points is locally of finite presentation.** This is the finite-presentation assertion of
 Stacks 05IM, in the form that does not refer to the flat locus. -/
 theorem locallyOfFinitePresentation_of_flat_of_locally_finite_weakAss
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [Flat f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat f]
     (hS : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧
       (schemeWeaklyAssociatedPoints S ∩ (V : Set S)).Finite) :
-    LocallyOfFinitePresentation f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
+    AlgebraicGeometry.LocallyOfFinitePresentation f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     (RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.finitePresentation_holdsForLocalizationAway).1]
   intro x
@@ -105,12 +107,13 @@ whose base has locally finite weakly associated points, the restriction of `f` t
 subscheme contained in the locus of points of flatness is locally of finite presentation. -/
 @[stacks 05IM "the flat locus is locally of finite presentation over the base"]
 theorem locallyOfFinitePresentation_restrict_of_subset_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hS : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧
       (schemeWeaklyAssociatedPoints S ∩ (V : Set S)).Finite)
     (U : X.Opens) (hU : (U : Set X) ⊆ {x : X | IsFlatAt f.toLRSHom.toShHom x}) :
-    LocallyOfFinitePresentation (U.ι ≫ f) :=
-  have : Flat (U.ι ≫ f) := flat_of_subset_setOf_isFlatAt f U hU
+    AlgebraicGeometry.LocallyOfFinitePresentation (U.ι ≫ f) :=
+  have : AlgebraicGeometry.Flat (U.ι ≫ f) := flat_of_subset_setOf_isFlatAt f U hU
   locallyOfFinitePresentation_of_flat_of_locally_finite_weakAss (U.ι ≫ f) hS
 
 end AlgebraicGeometry
+end Stacks

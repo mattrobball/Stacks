@@ -24,23 +24,25 @@ finite over `Γ(T₀)`, the composite `Spec (R ⧸ J) ⟶ T₀` is proper.
 * `AlgebraicGeometry.Space.isProper_yoneda_map_idealQuotientSpecMap_comp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {V : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {V : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
 /-- The underlying morphism of schemes of `Spec (R ⧸ J) ⟶ V` is
 `Spec (R ⟶ R ⧸ J)` followed by `Spec R ≅ V`. -/
 theorem toScheme_map_idealQuotientSpecMap :
     (BigFppfOver.toScheme B S hS).map (idealQuotientSpecMap B S hS J) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv :=
   rfl
 
@@ -50,7 +52,7 @@ instance isClosedImmersion_toScheme_map_idealQuotientSpecMap :
       ((BigFppfOver.toScheme B S hS).map (idealQuotientSpecMap B S hS J)) := by
   rw [toScheme_map_idealQuotientSpecMap]
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
       Ideal.Quotient.mk_surjective
   infer_instance
@@ -79,29 +81,29 @@ theorem pointsEquivScheme_symm_mem_range_idealQuotientSpecMap
   refine ⟨(pointsEquivScheme B S hS _).symm w', ?_⟩
   rw [← pointsEquivScheme_symm_map]
   congr 1
-  have hw' : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) w' =
+  have hw' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) w' =
       ((BigFppfOver.toScheme B S hS).obj V).isoSpec.hom x := hw
   change ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
-    ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) w') = x
-  rw [hw', ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) w') = x
+  rw [hw', ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
   rfl
 
 /-- **`Spec (R ⧸ J)` is proper over an affine `T₀` when `R ⧸ J` is finite over `Γ(T₀)`.** For
 `g : V ⟶ T₀` with `T₀` affine, if the composite `Γ(T₀) ⟶ R ⟶ R ⧸ J` is finite then the Yoneda
 image of `Spec (R ⧸ J) ⟶ V ⟶ T₀` is a proper morphism of algebraic spaces. -/
 theorem isProper_yoneda_map_idealQuotientSpecMap_comp {T₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] (g : V ⟶ T₀)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)] (g : V ⟶ T₀)
     (hJ : ((Ideal.Quotient.mk J).comp ((BigFppfOver.toScheme B S hS).map g).appTop.hom).Finite) :
     IsProper B S hS (yoneda.map (idealQuotientSpecMap B S hS J ≫ g)) := by
   apply isProper_yoneda_map
   rw [Functor.map_comp, toScheme_map_idealQuotientSpecMap]
   have : _root_.AlgebraicGeometry.IsFinite
-      ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv) ≫
           (BigFppfOver.toScheme B S hS).map g) := by
-    rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Spec.map_comp]
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     have : _root_.AlgebraicGeometry.IsFinite
-        (Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop ≫
+        (AlgebraicGeometry.Spec.map (((BigFppfOver.toScheme B S hS).map g).appTop ≫
           CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
       (_root_.AlgebraicGeometry.IsFinite.SpecMap_iff _).2 hJ
     infer_instance
@@ -110,3 +112,4 @@ theorem isProper_yoneda_map_idealQuotientSpecMap_comp {T₀ : BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

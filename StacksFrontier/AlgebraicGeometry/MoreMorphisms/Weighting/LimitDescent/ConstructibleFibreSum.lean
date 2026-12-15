@@ -33,8 +33,9 @@ These are used to descend a weighting to a finite stage of a limit in
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe v u
 
@@ -99,10 +100,10 @@ private lemma separableDegreeWeightedFiberSum_one_spec
 
 private lemma natCard_connectedComponents_eq_of_discrete
     (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
-    Nat.card (ConnectedComponents X) = Nat.card X := by
+    Nat.card (_root_.ConnectedComponents X) = Nat.card X := by
   apply Nat.card_congr
   apply Equiv.symm
-  apply Equiv.ofBijective (ConnectedComponents.mk : X → ConnectedComponents X)
+  apply Equiv.ofBijective (ConnectedComponents.mk : X → _root_.ConnectedComponents X)
   refine ⟨?_, ConnectedComponents.surjective_coe⟩
   intro x y hxy
   have h := ConnectedComponents.coe_eq_coe.mp hxy
@@ -503,7 +504,7 @@ private lemma constructible_integral_of_constructible_levels
 lemma constructible_finiteOpen_integral
     {X Y V : Scheme.{u}} [CompactSpace V] [QuasiSeparatedSpace V]
     (f : X ⟶ Y) [LocallyOfFinitePresentation f] (g : V ⟶ Y)
-    (U : (pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
+    (U : (Limits.pullback f g).Opens) [IsFinite (U.ι ≫ pullback.snd f g)]
     (w : X → ℤ) (hfinite : (Set.range w).Finite)
     (hlevels : ∀ n, Topology.IsConstructible {x | w x = n}) :
     (Set.range (separableDegreeWeightedFiberSum
@@ -518,3 +519,4 @@ lemma constructible_finiteOpen_integral
     exact (U.ι ≫ pullback.fst f g).isConstructible_preimage (hlevels n)
 
 end AlgebraicGeometry
+end Stacks

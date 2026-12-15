@@ -47,15 +47,17 @@ The sections themselves are computed elsewhere: `𝒪_X(-D ^ (n + 1))|_D` is onl
 * [Stacks Project, Tag 0C4T](https://stacks.math.columbia.edu/tag/0C4T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 namespace IsExceptionalCurveOfFirstKind
@@ -116,7 +118,7 @@ named injection of
 `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom` lands in the kernel of the
 thickening restriction, and the projections out of `A` are onto. -/
 theorem exists_mem_gradedSectionsHom (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens))) :
     ∃ a ∈ formalNeighborhoodFiltration D (n + 1),
       formalNeighborhoodProjection D (n + 1) a = gradedSectionsHom D n x :=
@@ -131,7 +133,7 @@ theorem exists_gradedSectionsHom_eq (n : ℕ) {a : formalNeighborhoodRing D}
 
 /-- **An element of `Iₙ₊₁` lies in `Iₙ₊₂` exactly when the section it projects to vanishes.** -/
 theorem mem_succ_iff_gradedSectionsHom (n : ℕ)
-    (x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)))
     {a : formalNeighborhoodRing D}
     (hax : formalNeighborhoodProjection D (n + 1) a = gradedSectionsHom D n x) :
@@ -163,7 +165,7 @@ same type, but the action of `Γ(E, 𝒪_E)` is visible only on the former.
 The map is `AlgebraicGeometry.Scheme.IdealSheafData.gradedSectionsHom`. -/
 theorem exists_addMonoidHom_smul_formalNeighborhoodProjection_graded
     (hE : IsExceptionalCurveOfFirstKind D k e) (n : ℕ) :
-    ∃ ψ : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+    ∃ ψ : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
           (⊤ : D.subscheme.Opens)) →+
         Γ(thickening D (n + 1), (⊤ : (thickening D (n + 1)).Opens)),
       Function.Injective ψ ∧
@@ -175,7 +177,7 @@ theorem exists_addMonoidHom_smul_formalNeighborhoodProjection_graded
         formalNeighborhoodProjection D (n + 1) a = ψ x →
           (a ∈ formalNeighborhoodFiltration D (n + 2) ↔ x = 0)) ∧
       (∀ (u : Γ(thickening D (n + 1), (⊤ : (thickening D (n + 1)).Opens))) x,
-        ψ ((inclusion (pow_succ_le_self D (n + 1))).appTop.hom u • x) = u * ψ x) := by
+        ψ ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion (pow_succ_le_self D (n + 1))).appTop.hom u • x) = u * ψ x) := by
   have : Stacks.Divisors.IsEffectiveCartierDivisor D := hE.1
   exact ⟨gradedSectionsHom D n, gradedSectionsHom_injective D n,
     exists_mem_gradedSectionsHom hE n, fun _ ha => exists_gradedSectionsHom_eq n ha,
@@ -187,3 +189,4 @@ end IsExceptionalCurveOfFirstKind
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

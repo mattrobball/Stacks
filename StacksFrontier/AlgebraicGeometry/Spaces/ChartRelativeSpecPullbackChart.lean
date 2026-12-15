@@ -76,27 +76,29 @@ Stacks 07S3 is already registered on
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two comparisons between represented presheaves and restricted functors of points -/
 
 /-- **The inverse of `AlgebraicGeometry.Space.pointsYonedaIso` is
 `Stacks.Groupoids.yonedaToPoints`.**  Both send an arrow of the site to its image under the
 presenting functor. -/
-theorem pointsYonedaIso_inv_eq_yonedaToPoints {C : Type v} [Category.{u} C] {S : Scheme.{u}}
+theorem pointsYonedaIso_inv_eq_yonedaToPoints {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}}
     (F : C ⥤ Over S) [F.Full] [F.Faithful] (U : C) :
     (pointsYonedaIso F U).inv = Stacks.Groupoids.yonedaToPoints F U := by
   ext T h
   rfl
 
 /-- `AlgebraicGeometry.Space.pointsYonedaIso` cancels `Stacks.Groupoids.yonedaToPoints`. -/
-theorem pointsYonedaIso_hom_comp_yonedaToPoints {C : Type v} [Category.{u} C] {S : Scheme.{u}}
+theorem pointsYonedaIso_hom_comp_yonedaToPoints {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}}
     (F : C ⥤ Over S) [F.Full] [F.Faithful] (U : C) :
     (pointsYonedaIso F U).hom ≫ Stacks.Groupoids.yonedaToPoints F U =
       𝟙 (Stacks.Groupoids.points F (F.obj U)) := by
@@ -106,7 +108,7 @@ theorem pointsYonedaIso_hom_comp_yonedaToPoints {C : Type v} [Category.{u} C] {S
 its restriction to the represented presheaf.**  This is the chart of the quotient sheaf read
 through `AlgebraicGeometry.Space.pointsYonedaIso`. -/
 theorem toQuotientSheaf_comp_of_quotientChart_comp {C : Type v} [Category.{u} C]
-    {S : Scheme.{u}} (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over S)
+    {S : AlgebraicGeometry.Scheme.{u}} (J : GrothendieckTopology C) [HasSheafify J (Type u)] (F : C ⥤ Over S)
     [F.Full] [F.Faithful] (U : C) {R : Over S} (j : Stacks.Groupoids.PreRelation R (F.obj U))
     {G : Cᵒᵖ ⥤ Type u} (m : (Stacks.Groupoids.quotientSheaf J F j).obj ⟶ G)
     (k : yoneda.obj U ⟶ G) (h : Stacks.Groupoids.quotientChart J F U j ≫ m = k) :
@@ -128,7 +130,7 @@ to the schemes over `S`, preserves fibre products.**  Its composite with the for
 schemes is `AlgebraicGeometry.BigFppfOver.toScheme`, which preserves them, and the forgetful
 functor of a slice reflects them. -/
 instance preservesLimitsOfShape_walkingCospan_bigFppfOverPost (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     PreservesLimitsOfShape WalkingCospan (Over.post (X := B.obj hS) B.inclusion) := by
   have : PreservesLimitsOfShape WalkingCospan
       (Over.post (X := B.obj hS) B.inclusion ⋙ Over.forget S) :=
@@ -140,7 +142,7 @@ instance preservesLimitsOfShape_walkingCospan_bigFppfOverPost (B : BigFppfSite.{
 
 section ChartRelation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) {V' V₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (hsq : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₂)) V₂.obj.hom V₂.obj.hom)
@@ -167,7 +169,7 @@ theorem isEquivalenceRelation_chartRelation :
     ((SmallEtale.toOver B S hS X.obj).map pr₁) ((SmallEtale.toOver B S hS X.obj).map pr₂) hsq
 
 variable (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
 
 include hsq hsurj in
@@ -200,7 +202,7 @@ end ChartRelation
 
 section MorphismOfRelations
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (hV' : B.Contains (chartRelativeSpec B S hS X A hA V'))
@@ -280,13 +282,13 @@ end MorphismOfRelations
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V' V₂ : SmallEtale B S hS X.obj} (pr₁ pr₂ : V' ⟶ V₂)
     (hsq : IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₁))
       (yoneda.map ((SmallEtale.toOver B S hS X.obj).map pr₂)) V₂.obj.hom V₂.obj.hom)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom)
     (hV' : B.Contains (chartRelativeSpec B S hS X A hA V'))
     (hV₂ : B.Contains (chartRelativeSpec B S hS X A hA V₂))
@@ -405,3 +407,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

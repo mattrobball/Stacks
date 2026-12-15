@@ -27,6 +27,7 @@ factor.
   the universe of all the rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w t
@@ -69,3 +70,4 @@ public theorem RingHom.FaithfullyFlat.pi_ulift {R : Type u} [CommRing R] {ι : T
   exact ⟨hd.1.comp h.1 |>.comp he.1, hd.2.comp (h.2.comp he.2)⟩
 
 end
+end Stacks

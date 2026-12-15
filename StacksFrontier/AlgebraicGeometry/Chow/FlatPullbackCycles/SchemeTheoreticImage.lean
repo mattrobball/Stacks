@@ -58,7 +58,7 @@ namespace Stacks.Chow
 /-- The kernel ideal sheaf of a quasi-compact morphism out of a reduced scheme is the vanishing
 ideal sheaf of its own support. -/
 theorem ker_eq_vanishingIdeal_support_of_isReduced {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [IsReduced X] :
+    [QuasiCompact f] [AlgebraicGeometry.IsReduced X] :
     f.ker = Scheme.IdealSheafData.vanishingIdeal f.ker.support := by
   rw [Scheme.IdealSheafData.vanishingIdeal_support]
   refine Scheme.IdealSheafData.ext (funext fun U ↦ ?_)
@@ -68,8 +68,8 @@ theorem ker_eq_vanishingIdeal_support_of_isReduced {X Y : Scheme.{u}} (f : X ⟶
   exact isReduced_of_injective (RingHom.kerLift (f.app U).hom) (RingHom.kerLift_injective _)
 
 /-- The scheme-theoretic image of a reduced scheme under a quasi-compact morphism is reduced. -/
-theorem isReduced_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [IsReduced X] :
-    IsReduced f.image := by
+theorem isReduced_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [AlgebraicGeometry.IsReduced X] :
+    AlgebraicGeometry.IsReduced f.image := by
   rw [show f.image = (Scheme.IdealSheafData.vanishingIdeal f.ker.support).subscheme from
     congrArg Scheme.IdealSheafData.subscheme (ker_eq_vanishingIdeal_support_of_isReduced f)]
   infer_instance
@@ -87,8 +87,8 @@ theorem irreducibleSpace_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
 /-- The scheme-theoretic image of an integral scheme under a quasi-compact morphism is
 integral. -/
 @[ega "I 9.5.9" "(ii), integral case"]
-theorem isIntegral_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [IsIntegral X] :
-    IsIntegral f.image :=
+theorem isIntegral_image {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [AlgebraicGeometry.IsIntegral X] :
+    AlgebraicGeometry.IsIntegral f.image :=
   have := irreducibleSpace_image f
   have := isReduced_image f
   isIntegral_of_irreducibleSpace_of_isReduced _
@@ -102,7 +102,7 @@ theorem isProper_toImage {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] : IsPrope
 integral closed subscheme. -/
 @[ega "I 9.5.9" "(ii), integral case"]
 theorem isIntegral_subscheme_map_of_isProper {X Y : Scheme.{u}} (p : X ⟶ Y) [IsProper p]
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme) : IsIntegral (V.map p).subscheme :=
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme) : AlgebraicGeometry.IsIntegral (V.map p).subscheme :=
   have := hV
   isIntegral_image (V.subschemeι ≫ p)
 
@@ -120,15 +120,15 @@ of `div(g)` along `p` is the principal divisor of a rational function on `V.map 
 norm of `g` in the extension of function fields induced by the restriction `V ⟶ V.map p` of
 `p`. -/
 theorem exists_principalDivisorPushforward_eq_of_schemeDeltaDimension_eq (k : ℤ)
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt))
     (hdimT : schemeDeltaDimension C ((V.map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
-    ∃ hT : IsIntegral (V.map p).subscheme,
+    ∃ hT : AlgebraicGeometry.IsIntegral (V.map p).subscheme,
       ∃ h : (rationalFunctions (V.map p).subscheme)ˣ,
         properPushforwardPrincipalDivisor C sX sY p V hV g =
           principalDivisorPushforward C sY (V.map p) hT h := by
-  have hT : IsIntegral (V.map p).subscheme := isIntegral_subscheme_map_of_isProper p V hV
+  have hT : AlgebraicGeometry.IsIntegral (V.map p).subscheme := isIntegral_subscheme_map_of_isProper p V hV
   have := hV
   have := hT
   set π : V.subscheme ⟶ (V.map p).subscheme := (V.subschemeι ≫ p).toImage with hπdef
@@ -147,7 +147,7 @@ theorem exists_principalDivisorPushforward_eq_of_schemeDeltaDimension_eq (k : �
   set f : V.subscheme.functionField := eV (g : rationalFunctions V.subscheme) with hf
   have hfne : f ≠ 0 := (g.isUnit.map eV.toRingHom.toMonoidHom).ne_zero
   let _ : Algebra (V.map p).subscheme.functionField V.subscheme.functionField :=
-    (dominantFunctionFieldMap π).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap π).toAlgebra
   set n : (V.map p).subscheme.functionField :=
     Algebra.norm (V.map p).subscheme.functionField f with hn
   have hnne : n ≠ 0 :=
@@ -186,7 +186,7 @@ theorem exists_principalDivisorPushforward_eq_of_schemeDeltaDimension_eq (k : �
 soon as the pushforward of `div(g)` vanishes whenever the scheme-theoretic image of the integral
 closed subscheme fails to keep the delta-dimension. -/
 theorem properPushforwardKillsPrincipalDivisor_of_vanishing_of_dimension_drop (k : ℤ)
-    (hdrop : ∀ (V : X.IdealSheafData) (hV : IsIntegral V.subscheme),
+    (hdrop : ∀ (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme),
       schemeDeltaDimension C (V.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt) →
         schemeDeltaDimension C ((V.map p).subschemeι ≫ sY) ≠ ((k + 1 : ℤ) : EInt) →
           ∀ g : (rationalFunctions V.subscheme)ˣ,

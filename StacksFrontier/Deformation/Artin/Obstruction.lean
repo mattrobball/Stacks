@@ -61,10 +61,11 @@ Kähler differentials along such a tower.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 section
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -77,7 +78,7 @@ variable (A : Type u) [CommRing A] {r : ℕ}
 /-- The degree-zero component of the canonical augmentation from the extended Čech complex
 to `A`. The unique degree-zero summand is the localization of `A` at `1`. -/
 public noncomputable def extendedCechAugmentationZero (f : Fin r → A) :
-    (Cech.cechComplex f A).X 0 ⟶ ModuleCat.of A A :=
+    (Root.Cech.cechComplex f A).X 0 ⟶ ModuleCat.of A A :=
   ModuleCat.ofHom <| DirectSum.toModule A _ _ fun s ↦
     LocalizedModule.lift (Cech.cechSub f s.val) LinearMap.id (fun x ↦ by
       obtain ⟨n, hn⟩ := x.property
@@ -85,7 +86,7 @@ public noncomputable def extendedCechAugmentationZero (f : Fin r → A) :
 
 /-- The canonical augmentation `C(f) ⟶ A[0]` of the extended alternating Čech complex. -/
 public noncomputable def extendedCechAugmentation (f : Fin r → A) :
-    Cech.cechComplex f A ⟶
+    Root.Cech.cechComplex f A ⟶
       (HomologicalComplex.single (ModuleCat A) (ComplexShape.up ℕ) 0).obj
         (ModuleCat.of A A) :=
   (CochainComplex.toSingle₀Equiv _ _).symm (extendedCechAugmentationZero A f)
@@ -94,7 +95,7 @@ public noncomputable def extendedCechAugmentation (f : Fin r → A) :
 degrees to all integral degrees. -/
 public noncomputable def extendedCechComplexInt (f : Fin r → A) :
     CochainComplex (ModuleCat A) ℤ :=
-  (Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
+  (Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
 
 /-- The canonical augmentation of the integral-degree model of the extended Čech complex. -/
 public noncomputable def extendedCechAugmentationInt (f : Fin r → A) :
@@ -188,7 +189,7 @@ end
 /-! ### The naive cotangent complex in the derived category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -262,3 +263,4 @@ public noncomputable def differentialsBaseChangeMap
 end
 
 end Deformation.Artin
+end Stacks

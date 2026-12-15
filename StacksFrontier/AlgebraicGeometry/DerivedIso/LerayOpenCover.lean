@@ -64,13 +64,13 @@ theorem rightAcyclic_absoluteCechComplex_X (f : X ⟶ S) (𝒰 : X.OpenCover.{u}
       IsAffineHom (∏ᶜ fun a ↦ Over.mk (𝒰.f (i a))).hom ∧
         IsAffineHom ((∏ᶜ fun a ↦ Over.mk (𝒰.f (i a))).hom ≫ f))
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℕ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (((CategoryTheory.cechComplexFunctor (fun i ↦ (Over.mk (𝒰.f i) : Over X))).obj
-        ((relativeMonad X).flip.obj F.obj)).X n) := by
-  have key : (Scheme.Modules.pushforward f).rightAcyclic
+        ((relativeMonad X).flip.obj F.obj)).X n)) := by
+  have key : (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
       (∏ᶜ (fun (i : Fin (n + 1) → 𝒰.I₀) ↦
         ((relativeMonad X).flip.obj F.obj).obj
-          (op (∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X)))))) := by
+          (op (∏ᶜ (fun a ↦ (Over.mk (𝒰.f (i a)) : Over X))))))) := by
     refine Stacks.RightAcyclicProduct.rightAcyclic_pi _ _ (fun i ↦ ?_)
     obtain ⟨h₁, h₂⟩ := h𝒰 n i
     have hpb : ((Scheme.Modules.pullback (∏ᶜ fun a ↦ Over.mk (𝒰.f (i a))).hom).obj
@@ -87,8 +87,8 @@ theorem rightAcyclic_absoluteCechComplexPlus_X (f : X ⟶ S) (𝒰 : X.OpenCover
       IsAffineHom (∏ᶜ fun a ↦ Over.mk (𝒰.f (i a))).hom ∧
         IsAffineHom ((∏ᶜ fun a ↦ Over.mk (𝒰.f (i a))).hom ≫ f))
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℤ) :
-    (Scheme.Modules.pushforward f).rightAcyclic
-      (((absoluteCechComplexPlus 𝒰).obj F).obj.X n) := by
+    (CategoryTheory.Functor.rightAcyclic (Scheme.Modules.pushforward f)
+      (((absoluteCechComplexPlus 𝒰).obj F).obj.X n)) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · refine Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _ ?_
     refine HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat n (fun m hm ↦ ?_)

@@ -88,13 +88,15 @@ file keeps its own import closure.
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -253,3 +255,4 @@ end UnitComplexCocycles
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

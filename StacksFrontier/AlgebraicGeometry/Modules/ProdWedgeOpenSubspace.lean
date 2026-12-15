@@ -40,15 +40,17 @@ homogeneous local sections as `SheafOfModules.exteriorRestrictOpenSubspaceIso_mu
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf AlgebraicGeometry Opposite PresheafOfModules
-  TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+  _root_.TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage (restrictToOpen)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- A commuting square of isomorphisms, transposed: from `φ ≫ e'.hom = e.hom ≫ ψ` read the
 composite that starts with `e.inv`. -/
@@ -140,3 +142,4 @@ theorem openSubspaceTensorBifunctorIso_inv_comp_map_prodWedgeHom :
 end SheafOfModules
 
 end
+end Stacks

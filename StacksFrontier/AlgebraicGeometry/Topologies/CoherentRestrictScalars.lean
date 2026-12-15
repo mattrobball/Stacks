@@ -108,8 +108,8 @@ restriction of scalars have the same sections, and so do the presheaves of relat
 finite family of them, so both of the two finite-type conditions coherence asks for travel
 sectionwise. -/
 theorem isCoherentOnSite_restrictScalars_of_isIso (e : R' ⟶ R) [IsIso e]
-    (M : SheafOfModules.{m} R) (hM : M.IsCoherentOnSite) :
-    ((SheafOfModules.restrictScalars.{m} e).obj M).IsCoherentOnSite where
+    (M : SheafOfModules.{m} R) (hM : (IsCoherentOnSite M)) :
+    (IsCoherentOnSite ((SheafOfModules.restrictScalars.{m} e).obj M)) where
   isFiniteType :=
     isFiniteType_of_sectionwiseEquiv (fun V ↦ (sectionsRingEquiv e V).symm)
       (fun _ ↦ AddEquiv.refl _) (fun V a x ↦ (restrictScalars_symm_smul e M V a x).symm)

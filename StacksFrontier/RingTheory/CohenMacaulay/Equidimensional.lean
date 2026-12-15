@@ -61,7 +61,7 @@ when `R` is replaced by a localisation of `R`.
 
 namespace Stacks.CohenMacaulay.EquidimensionalCut
 
-open IsLocalRing RingTheory.Sequence TopologicalSpace
+open IsLocalRing _root_.RingTheory.Sequence _root_.TopologicalSpace
 
 section Dimension
 
@@ -100,10 +100,10 @@ components through it; equidimensionality collapses that supremum to the dimensi
 component, so the local dimension is independent of the point, and
 `topologicalKrullDim_eq_iSup_localKrullDim` identifies its common value with `dim Spec S`. -/
 public theorem localKrullDim_eq_ringKrullDim (k : Type*) {S : Type*} [Field k] [CommRing S]
-    [Algebra k S] [Algebra.FiniteType k S] (hequi : Equidimensional (PrimeSpectrum S))
-    (x : PrimeSpectrum S) : localKrullDim (PrimeSpectrum S) x = ringKrullDim S := by
+    [Algebra k S] [Algebra.FiniteType k S] (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S))
+    (x : PrimeSpectrum S) : TopologicalSpace.localKrullDim (PrimeSpectrum S) x = ringKrullDim S := by
   have hcomp : ∀ y : PrimeSpectrum S,
-      localKrullDim (PrimeSpectrum S) y = topologicalKrullDim (irreducibleComponent y) := by
+      TopologicalSpace.localKrullDim (PrimeSpectrum S) y = topologicalKrullDim (irreducibleComponent y) := by
     intro y
     rw [(PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k y).1]
     refine le_antisymm (iSup₂_le fun Z hZ => le_of_eq (hequi Z hZ.1 _
@@ -111,7 +111,7 @@ public theorem localKrullDim_eq_ringKrullDim (k : Type*) {S : Type*} [Field k] [
       (le_iSup₂_of_le (irreducibleComponent y)
         ⟨irreducibleComponent_mem_irreducibleComponents y, mem_irreducibleComponent⟩ le_rfl)
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-    topologicalKrullDim_eq_iSup_localKrullDim]
+    TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine le_antisymm (le_iSup _ x) (iSup_le fun y => ?_)
   rw [hcomp y, hcomp x]
   exact le_of_eq (hequi _ (irreducibleComponent_mem_irreducibleComponents y) _
@@ -122,7 +122,7 @@ Lemma 00OT the local dimension at a point is the infimum of the heights of the m
 containing it, and a maximal ideal is contained in no other. -/
 private theorem localKrullDim_eq_height_of_isMaximal (k : Type*) {S : Type*} [Field k]
     [CommRing S] [Algebra k S] [Algebra.FiniteType k S] (𝔪 : Ideal S) (h𝔪 : 𝔪.IsMaximal) :
-    localKrullDim (PrimeSpectrum S) ⟨𝔪, h𝔪.isPrime⟩ = (𝔪.height : WithBot ℕ∞) := by
+    TopologicalSpace.localKrullDim (PrimeSpectrum S) ⟨𝔪, h𝔪.isPrime⟩ = (𝔪.height : WithBot ℕ∞) := by
   rw [(PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k
     (⟨𝔪, h𝔪.isPrime⟩ : PrimeSpectrum S)).2]
   refine le_antisymm (iInf₂_le 𝔪 ⟨h𝔪, le_rfl⟩) (le_iInf₂ fun 𝔫 h => le_of_eq ?_)
@@ -131,7 +131,7 @@ private theorem localKrullDim_eq_height_of_isMaximal (k : Type*) {S : Type*} [Fi
 /-- **Every closed point of an equidimensional `Spec S` has height `dim S`.** This is what the
 source takes from Lemma 00OV: `dim(S_𝔪) = d` for every maximal ideal `𝔪` of `S`. -/
 private theorem height_eq_ringKrullDim_of_isMaximal (k : Type*) {S : Type*} [Field k] [CommRing S]
-    [Algebra k S] [Algebra.FiniteType k S] (hequi : Equidimensional (PrimeSpectrum S))
+    [Algebra k S] [Algebra.FiniteType k S] (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S))
     (𝔪 : Ideal S) [h𝔪 : 𝔪.IsMaximal] : (𝔪.height : WithBot ℕ∞) = ringKrullDim S :=
   (localKrullDim_eq_height_of_isMaximal k 𝔪 h𝔪).symm.trans
     (localKrullDim_eq_ringKrullDim k hequi _)
@@ -159,10 +159,10 @@ private theorem isRegular_localizationAtPrime (k : Type*) {S : Type*} [Field k] 
     [Algebra k S] [Algebra.FiniteType k S] [IsNoetherianRing S]
     (hS : ∀ (p : Ideal S) [p.IsPrime],
       Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
-    (hequi : Equidimensional (PrimeSpectrum S)) {f : List S}
+    (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S)) {f : List S}
     (hdim : ringKrullDim (S ⧸ Ideal.ofList f) + f.length ≤ ringKrullDim S)
     (𝔪 : Ideal S) [𝔪.IsMaximal] (hfle : Ideal.ofList f ≤ 𝔪) :
-    IsRegular (Localization.AtPrime 𝔪) (f.map (algebraMap S (Localization.AtPrime 𝔪))) := by
+    RingTheory.Sequence.IsRegular (Localization.AtPrime 𝔪) (f.map (algebraMap S (Localization.AtPrime 𝔪))) := by
   have hnoeth : IsNoetherianRing (Localization.AtPrime 𝔪) :=
     IsLocalization.isNoetherianRing 𝔪.primeCompl (Localization.AtPrime 𝔪) ‹_›
   have hmem := forall_mem_maximalIdeal_map_algebraMap 𝔪 (Localization.AtPrime 𝔪) hfle
@@ -183,7 +183,7 @@ private theorem isRegular_of_isWeaklyRegular_localization {S : Type*} [CommRing 
     (hreg : IsWeaklyRegular (Localization.AtPrime 𝔪)
       (f.map (algebraMap S (Localization.AtPrime 𝔪))))
     (Sq : Type*) [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq q] :
-    IsRegular Sq (f.map (algebraMap S Sq)) := by
+    RingTheory.Sequence.IsRegular Sq (f.map (algebraMap S Sq)) := by
   have : IsLocalRing Sq := IsLocalization.AtPrime.isLocalRing Sq q
   have hcompl : 𝔪.primeCompl ≤ q.primeCompl := fun x hx hx' => hx (hle hx')
   let algSq : Algebra (Localization.AtPrime 𝔪) Sq :=
@@ -357,11 +357,11 @@ localizations at primes, as in tag 00ND. `dim V(f₁, …, f_i)` is `ringKrullDi
 (`ringKrullDim_quotient`), and `≤ d - i` is written `+ f.length ≤ d` in `WithBot ℕ∞`, the source's
 truncating subtraction being false as stated. The extra hypothesis `Ideal.ofList f ≠ ⊤` excludes
 the empty locus, where the source's equality fails. See the module docstring."]
-public theorem ringKrullDim_quotient_add_length_eq_and_isRegular
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.ringKrullDim_quotient_add_length_eq_and_isRegular
     {k S : Type*} [Field k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (hS : ∀ (p : Ideal S) [p.IsPrime],
-      Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
-    (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum S)) (d : ℕ)
+      Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
+    (hequi : Stacks.TopologicalSpace.Equidimensional (PrimeSpectrum S)) (d : ℕ)
     (hd : ringKrullDim S = d) (f : List S) (hf : Ideal.ofList f ≠ ⊤)
     (hdim : ringKrullDim (S ⧸ Ideal.ofList f) + f.length ≤ (d : WithBot ℕ∞)) :
     ringKrullDim (S ⧸ Ideal.ofList f) + f.length = (d : WithBot ℕ∞) ∧
@@ -443,7 +443,7 @@ namespace Stacks.CohenMacaulay.Equidimensional
 
 open Stacks.Spectrum.LocalDimension
 
-open Order PrimeSpectrum TopologicalSpace
+open Order _root_.PrimeSpectrum _root_.TopologicalSpace
 
 section Topology
 
@@ -512,7 +512,7 @@ Cohen-Macaulay, the height of a maximal ideal `m` is at most the coheight of any
 below it: `height m = dim S_m` is the coheight of the minimal prime `q S_m` of `S_m`, and
 coheights only grow along the strictly monotone `Spec S_m → Spec S`. -/
 private lemma height_le_coheight_of_isMin {S : Type*} [CommRing S] [IsNoetherianRing S]
-    (hS : ∀ (p : Ideal S) [p.IsPrime],
+    (hS : ∀ (p : _root_.Ideal S) [p.IsPrime],
       Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
     {q m : PrimeSpectrum S} (hq : IsMin q) (hqm : q ≤ m) : height m ≤ coheight q := by
   have : m.asIdeal.IsPrime := m.isPrime
@@ -539,7 +539,7 @@ section FiniteType
 
 variable (k : Type u) [Field k] {S : Type v} [CommRing S] [Algebra k S]
   [Algebra.FiniteType k S]
-  (hS : ∀ (p : Ideal S) [p.IsPrime],
+  (hS : ∀ (p : _root_.Ideal S) [p.IsPrime],
     Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p))
 
 include k in
@@ -548,12 +548,12 @@ the height of any maximal ideal above `q`: both are compared to the local dimens
 Lemma 00OT. -/
 private lemma coheight_le_height_of_isMin {q m : PrimeSpectrum S} (hq : IsMin q) (hm : IsMax m)
     (hqm : q ≤ m) : coheight q ≤ height m := by
-  have h00OT := localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k q
-  have h₁ : (coheight q : WithBot ℕ∞) ≤ localKrullDim (PrimeSpectrum S) q := by
+  have h00OT := Stacks.PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k q
+  have h₁ : (coheight q : WithBot ℕ∞) ≤ TopologicalSpace.localKrullDim (PrimeSpectrum S) q := by
     rw [h00OT.1, ← topologicalKrullDim_Ici q]
     exact le_biSup (fun Z : Set (PrimeSpectrum S) => topologicalKrullDim Z)
       ⟨Ici_mem_irreducibleComponents hq, Set.mem_Ici.mpr le_rfl⟩
-  have h₂ : localKrullDim (PrimeSpectrum S) q ≤ (m.asIdeal.height : WithBot ℕ∞) := by
+  have h₂ : TopologicalSpace.localKrullDim (PrimeSpectrum S) q ≤ (m.asIdeal.height : WithBot ℕ∞) := by
     rw [h00OT.2]
     exact iInf₂_le m.asIdeal ⟨isMax_iff.mp hm, (asIdeal_le_asIdeal _ _).mpr hqm⟩
   rw [← height_eq_orderHeight]
@@ -563,7 +563,7 @@ include k hS in
 /-- **All components through a point have the dimension of the local ring there.** For a minimal
 prime `q` below a maximal ideal `𝔪` of a Cohen-Macaulay finite type `k`-algebra, the height of `𝔪`
 is the coheight of `q`. -/
-private lemma height_eq_coheight_of_isMin {q : PrimeSpectrum S} (hq : IsMin q) {𝔪 : Ideal S}
+private lemma height_eq_coheight_of_isMin {q : PrimeSpectrum S} (hq : IsMin q) {𝔪 : _root_.Ideal S}
     (h𝔪 : 𝔪.IsMaximal) (hq𝔪 : q.asIdeal ≤ 𝔪) :
     (𝔪.height : WithBot ℕ∞) = (coheight q : WithBot ℕ∞) := by
   have : 𝔪.IsPrime := h𝔪.isPrime
@@ -579,10 +579,10 @@ minimal prime below `x`, that is the dimension of any irreducible component thro
 Lemma 00OT it is the least height of a maximal ideal above `x`, and all of those heights are the
 coheight of `q`. -/
 private lemma localKrullDim_eq_coheight {q x : PrimeSpectrum S} (hq : IsMin q) (hqx : q ≤ x) :
-    localKrullDim (PrimeSpectrum S) x = (coheight q : WithBot ℕ∞) := by
+    TopologicalSpace.localKrullDim (PrimeSpectrum S) x = (coheight q : WithBot ℕ∞) := by
   have hqx' : q.asIdeal ≤ x.asIdeal := (asIdeal_le_asIdeal _ _).mpr hqx
   obtain ⟨𝔪₀, h𝔪₀, hx𝔪₀⟩ := Ideal.exists_le_maximal x.asIdeal x.isPrime.ne_top
-  rw [(localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k x).2]
+  rw [(Stacks.PrimeSpectrum.localKrullDim_eq_iSup_irreducibleComponents_and_eq_iInf_height k x).2]
   refine le_antisymm ((iInf₂_le 𝔪₀ ⟨h𝔪₀, hx𝔪₀⟩).trans_eq
     (height_eq_coheight_of_isMin k hS hq h𝔪₀ (hqx'.trans hx𝔪₀))) (le_iInf₂ fun 𝔪 h𝔪 => ?_)
   exact (height_eq_coheight_of_isMin k hS hq h𝔪.1 (hqx'.trans h𝔪.2)).ge
@@ -592,7 +592,7 @@ include k hS in
 minimal primes all lie below `x` is an open neighbourhood on which the local dimension is the
 common coheight of those minimal primes. -/
 private lemma isLocallyConstant_localKrullDim :
-    IsLocallyConstant (localKrullDim (PrimeSpectrum S)) := by
+    IsLocallyConstant (TopologicalSpace.localKrullDim (PrimeSpectrum S)) := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   rw [IsLocallyConstant.iff_isOpen_fiber]
   intro d
@@ -610,7 +610,7 @@ include k hS in
 coheight `d`, and then the whole of `V(q)` lies in `T`, the local dimension being constant on
 `V(q)`. -/
 private lemma exists_isMin_of_mem_fiber {d : WithBot ℕ∞} {T : Set (PrimeSpectrum S)}
-    (hTd : T = localKrullDim (PrimeSpectrum S) ⁻¹' {d}) {x : PrimeSpectrum S} (hx : x ∈ T) :
+    (hTd : T = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) {x : PrimeSpectrum S} (hx : x ∈ T) :
     ∃ q : PrimeSpectrum S, IsMin q ∧ q ≤ x ∧ (coheight q : WithBot ℕ∞) = d ∧ Set.Ici q ⊆ T := by
   obtain ⟨q, hq, hqx⟩ := exists_isMin_le x
   rw [hTd, Set.mem_preimage, Set.mem_singleton_iff] at hx
@@ -620,8 +620,8 @@ private lemma exists_isMin_of_mem_fiber {d : WithBot ℕ∞} {T : Set (PrimeSpec
 
 /-- A level set of a locally constant function on `Spec S` is open, hence quasi-sober. -/
 private lemma quasiSober_of_eq_fiber {d : WithBot ℕ∞} {T : Set (PrimeSpectrum S)}
-    (h : IsLocallyConstant (localKrullDim (PrimeSpectrum S)))
-    (hTd : T = localKrullDim (PrimeSpectrum S) ⁻¹' {d}) : QuasiSober ↥T :=
+    (h : IsLocallyConstant (TopologicalSpace.localKrullDim (PrimeSpectrum S)))
+    (hTd : T = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) : QuasiSober ↥T :=
   (hTd ▸ h.isOpen_fiber d : IsOpen T).isOpenEmbedding_subtypeVal.quasiSober
 
 include k hS in
@@ -630,7 +630,7 @@ primes above a minimal prime `q` lying in `T`, hence has dimension `d`: the gene
 component, which exists because `T` is open in the sober space `Spec S`, lies above a minimal
 prime `q`, and `V(q)` is an irreducible subset of `T` containing the component. -/
 private lemma topologicalKrullDim_component_fiber {d : WithBot ℕ∞} {T : Set (PrimeSpectrum S)}
-    (hTd : T = localKrullDim (PrimeSpectrum S) ⁻¹' {d}) {Z : Set ↥T}
+    (hTd : T = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) {Z : Set ↥T}
     (hZ : Z ∈ irreducibleComponents ↥T) : topologicalKrullDim Z = d := by
   have := quasiSober_of_eq_fiber (isLocallyConstant_localKrullDim k hS) hTd
   obtain ⟨z, hzZ⟩ : ∃ z : ↥T, Z = closure {z} :=
@@ -653,7 +653,7 @@ include k hS in
 of dimension `coheight q = d` for a minimal prime `q` below any of its points, and every point of
 `T` has coheight at most `d` in `T`, having such a minimal prime below it too. -/
 private lemma topologicalKrullDim_fiber {d : WithBot ℕ∞} {T : Set (PrimeSpectrum S)}
-    (hTd : T = localKrullDim (PrimeSpectrum S) ⁻¹' {d}) (hT : T.Nonempty) :
+    (hTd : T = TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) (hT : T.Nonempty) :
     topologicalKrullDim ↥T = d := by
   have := quasiSober_of_eq_fiber (isLocallyConstant_localKrullDim k hS) hTd
   obtain ⟨x, hx⟩ := hT
@@ -673,14 +673,14 @@ end FiniteType
 
 public theorem solution {k S : Type*} [Field k] [CommRing S] [Algebra k S]
     [Algebra.FiniteType k S]
-    (hS : ∀ (p : Ideal S) [p.IsPrime],
+    (hS : ∀ (p : _root_.Ideal S) [p.IsPrime],
       Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p)) :
-    IsLocallyConstant (localKrullDim (PrimeSpectrum S)) ∧
+    IsLocallyConstant (TopologicalSpace.localKrullDim (PrimeSpectrum S)) ∧
       (∀ d : WithBot ℕ∞,
-        Equidimensional ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
-          ((localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
-            topologicalKrullDim ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
-        (Set.range (localKrullDim (PrimeSpectrum S))).Finite := by
+        TopologicalSpace.Equidimensional ↥(TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
+          ((TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
+            topologicalKrullDim ↥(TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
+        (Set.range (TopologicalSpace.localKrullDim (PrimeSpectrum S))).Finite := by
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   refine ⟨isLocallyConstant_localKrullDim k hS, fun d => ⟨fun Z hZ W hW => ?_,
     topologicalKrullDim_fiber k hS rfl⟩, ?_⟩
@@ -807,16 +807,16 @@ and `T_d` is equidimensional of dimension `d`. The equivalent product form of th
 in `isLocallyConstant_localKrullDim_and_equidimensional_fiber_and_exists_algEquiv_pi`
 (`StacksFrontier.RingTheory.CohenMacaulay.EquidimensionalProduct`), which carries the tag. -/
 public theorem
-    isLocallyConstant_localKrullDim_and_equidimensional_fiber_and_finite_range
+    _root_.Stacks.PrimeSpectrum.isLocallyConstant_localKrullDim_and_equidimensional_fiber_and_finite_range
     {k S : Type*} [Field k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (hS : ∀ (p : Ideal S) [p.IsPrime],
-      Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p)) :
-    IsLocallyConstant (localKrullDim (PrimeSpectrum S)) ∧
+      Stacks.Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p)) :
+    IsLocallyConstant (Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S)) ∧
       (∀ d : WithBot ℕ∞,
-        Equidimensional ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
-          ((localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
-            topologicalKrullDim ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
-        (Set.range (localKrullDim (PrimeSpectrum S))).Finite :=
+        Stacks.TopologicalSpace.Equidimensional ↥(Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
+          ((Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
+            topologicalKrullDim ↥(Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
+        (Set.range (Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S))).Finite :=
           by exact Stacks.CohenMacaulay.Equidimensional.solution (k := k) hS
 
 end PrimeSpectrum

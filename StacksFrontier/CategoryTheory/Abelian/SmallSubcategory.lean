@@ -30,6 +30,7 @@ injectives, and the closure condition `closed_inj_envelope` they need, are prove
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w u
@@ -142,3 +143,4 @@ theorem exists_small_abelian_subcategory_with_enough_injectives (A : S → 𝒜)
     nonempty_preservesFiniteLimits_of_closureCore hclos.toHasAbelianClosureCore,
     nonempty_preservesFiniteColimits_of_closureCore hclos.toHasAbelianClosureCore,
     enoughInjectives_of_closure hclos, injective_iff_of_closure hclos⟩
+end Stacks

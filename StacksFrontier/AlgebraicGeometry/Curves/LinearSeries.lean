@@ -67,20 +67,22 @@ series produces a linear series of the same degree and any smaller dimension.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A linear series of degree `d` and dimension `r` on a proper scheme of dimension at most one
 over a field: an invertible sheaf of degree `d` together with an `(r + 1)`-dimensional space of
 global sections. -/
 @[stacks 0CCN]
-structure LinearSeries (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (d r : ℕ) where
+structure LinearSeries (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (d r : ℕ) where
   /-- The underlying sheaf of the linear series. -/
   L : X.Modules
   /-- The underlying sheaf is invertible. -/
@@ -96,8 +98,8 @@ structure LinearSeries (k : Type u) [Field k] {X : Scheme.{u}}
 every `s ≤ r`. -/
 @[stacks 0CCQ]
 lemma linearSeries_nonempty_of_le
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (d r s : ℕ)
     (h : Nonempty (LinearSeries k f hdim d r)) (hs : s ≤ r) :
     Nonempty (LinearSeries k f hdim d s) := by
@@ -116,33 +118,33 @@ lemma linearSeries_nonempty_of_le
 
 /-- Degree-zero cohomology over the base field is the module of global sections, with scalars
 restricted along the structure morphism. -/
-private def cohomologyOverFieldZeroIsoEvaluation (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) :
+private def cohomologyOverFieldZeroIsoEvaluation (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) :
     cohomologyOverField k f F 0 ≅
       (ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
-        ((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj F) :=
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
+        ((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj F) :=
   (ModuleCat.restrictScalars _).mapIso
-    ((SheafOfModules.evaluation X.ringCatSheaf
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf
       (Opposite.op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.app F)
 
 /-- On a scheme over a field whose only global functions are the constants, the degree-zero
 cohomology of the structure sheaf is one-dimensional. -/
 public theorem finrank_cohomologyOverField_unit_zero_eq_one {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) = 1 := by
-  have happ : (Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop := by
+  have happ : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop := by
     rw [show f.appLE ⊤ ⊤ (by simp) = f.appTop from by
-      simpa [Scheme.Hom.appTop] using f.appLE_eq_app (U := ⊤)]
+      simpa [AlgebraicGeometry.Scheme.Hom.appTop] using f.appLE_eq_app (U := ⊤)]
   have hρ :
-      Function.Bijective ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom := by
+      Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom := by
     rw [happ]
     exact (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
-  set ρ := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
+  set ρ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
   let φ : k →ₗ[k] (ModuleCat.restrictScalars ρ).obj
-      ((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op (⊤ : X.Opens))).obj
         (SheafOfModules.unit X.ringCatSheaf)) :=
     { toFun := fun a => ρ a
       map_add' := fun a b => map_add ρ a b
@@ -183,7 +185,7 @@ private lemma surjective_of_exact_of_finrank_eq {k A B C : Type*} [Field k]
 /-- A module whose degree-zero cohomology over the base field is nontrivial has a section that is
 nonzero on `⊤`. -/
 lemma exists_eval_top_ne_zero_of_nontrivial_cohomologyOverField_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules)
     (h : Nontrivial (cohomologyOverField k f L 0)) :
     ∃ s : L.sections, s.eval (Opposite.op ⊤) ≠ 0 := by
   have := h
@@ -194,8 +196,8 @@ lemma exists_eval_top_ne_zero_of_nontrivial_cohomologyOverField_zero {k : Type u
     (Stacks.PresheafOfModules.sectionOfTop_val_top L.val t).trans_ne ht⟩
 
 /-- The sheaf of a linear series has a section that is nonzero on `⊤`. -/
-private lemma LinearSeries.exists_eval_top_ne_zero {k : Type u} [Field k] {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of k)} [IsProper f] {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ}
+private lemma LinearSeries.exists_eval_top_ne_zero {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper f] {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ}
     (series : LinearSeries k f hdim d r) :
     ∃ s : series.L.sections, s.eval (Opposite.op ⊤) ≠ 0 := by
   have hV : Nontrivial series.V := Module.nontrivial_of_finrank_eq_succ series.finrank_eq
@@ -209,8 +211,8 @@ private lemma LinearSeries.exists_eval_top_ne_zero {k : Type u} [Field k] {X : S
 zero scheme `D`. Then `H⁰(X, ℒ)` is finite dimensional of dimension at most `d + 1`, and if the
 dimension is `d + 1` then `H⁰(X, ℒ) ⟶ H⁰(D, ℒ|_D)` is surjective. -/
 private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
-    {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-    [IsCurve k f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
+    [IsCurve k f] [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ} (series : LinearSeries k f hdim d r)
     (s : series.L.sections) (hs : s.eval (Opposite.op ⊤) ≠ 0)
     (hL' : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property series.L) :
@@ -218,7 +220,7 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
       Module.finrank k (cohomologyOverField k f series.L 0) ≤ d + 1 ∧
       (Module.finrank k (cohomologyOverField k f series.L 0) = d + 1 →
         Function.Surjective (cohomologyOverFieldMap k f
-          ((Scheme.Modules.pullbackPushforwardAdjunction
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
             (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).unit.app
               series.L) 0)) := by
   have hunit : ∀ n, FiniteDimensional k
@@ -226,29 +228,29 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
     forall_finiteDimensional_cohomologyOverField_unit k f
   have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     series.isInvertible
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : series.L.IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : (Root.SheafOfModules.IsCoherent series.L) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X series.L
-  have hfinD : IsFinite ((@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι ≫ f) :=
+  have hfinD : AlgebraicGeometry.IsFinite ((@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim series.L s hs
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subscheme :=
     isLocallyNoetherian_of_isFinite
       ((@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι ≫ f)
-  have hFD : ((Scheme.Modules.pullback
+  have hFD : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
-        series.L).IsCoherent :=
+        series.L)) :=
     isCoherent_pullback _ series.L
   obtain ⟨hzero, hSE⟩ := shortExact_zeroScheme_of_isRegularSection X series.L s
     (isRegularSection_of_eval_top_ne_zero series.L s hs)
   have hSE' : (ShortComplex.mk (series.L.unitHomEquiv.symm s)
-      ((Scheme.Modules.pullbackPushforwardAdjunction
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).unit.app series.L)
       hzero).ShortExact := hSE
   obtain ⟨-, hinj, hex, -, -⟩ := exists_cohomologyOverField_longExactSequence k f hSE'
-  have h3 : FiniteDimensional k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have h3 : FiniteDimensional k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
             series.L)) 0) :=
     finiteDimensional_cohomologyOverField_pushforward_of_isFinite k _ f _ 0
@@ -257,9 +259,9 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
   have h1dim : Module.finrank k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) = 1 :=
     finrank_cohomologyOverField_unit_zero_eq_one f
-  have h3dim : Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have h3dim : Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
             series.L)) 0) = d := by
     have hdeg := invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme
@@ -267,15 +269,15 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
     rw [series.degree_eq] at hdeg
     rw [← (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι f
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj series.L)
       0).toLinearEquiv.finrank_eq]
     exact_mod_cast hdeg.symm
   have hb : Module.finrank k (cohomologyOverField k f series.L 0) ≤
       Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) +
-        Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+        Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
           (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
               (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
                 series.L)) 0) :=
     finrank_le_add_of_exact _ _ hinj (hex 0)
@@ -283,9 +285,9 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
   refine surjective_of_exact_of_finrank_eq
     (A := (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0 : Type u))
     (B := (cohomologyOverField k f series.L 0 : Type u))
-    (C := (cohomologyOverField k f ((Scheme.Modules.pushforward
+    (C := (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (@zeroScheme X series.L hL' (s.eval (Opposite.op ⊤))).subschemeι).obj
             series.L)) 0 : Type u))
     _ _ hinj (hex 0) ?_
@@ -296,9 +298,9 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
 
 /-- Let `X` be a proper curve over a field `k` with `H⁰(X, 𝒪_X) = k`, spelled as invertibility of
 the canonical map from `k`. A `𝔤^r_d` on `X` satisfies `r ≤ d`. -/
-theorem linearSeries_dimension_le_degree {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem linearSeries_dimension_le_degree {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ} (series : LinearSeries k f hdim d r) :
     r ≤ d := by
   have hL' : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property series.L :=
@@ -314,18 +316,18 @@ theorem linearSeries_dimension_le_degree {k : Type u} [Field k] {X : Scheme.{u}}
 
 section Twist
 
-open MonoidalCategory Opposite CategoryTheory.Limits
+open MonoidalCategory Opposite _root_.CategoryTheory.Limits
 
 attribute [local instance] schemeModulesMonoidal
 
 /-- The tensor power `ℒ^{⊗ n}` of a module on a scheme: the structure sheaf for `n = 0` and
 `ℒ^{⊗ n} ⊗ ℒ` for `n + 1`. -/
-def tensorPowSucc {X : Scheme.{u}} (L : X.Modules) : ℕ → X.Modules
+def tensorPowSucc {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) : ℕ → X.Modules
   | 0 => SheafOfModules.unit X.ringCatSheaf
   | n + 1 => tensorPowSucc L n ⊗ L
 
 /-- Every tensor power of an invertible module is invertible. -/
-instance isInvertible_tensorPowSucc {X : Scheme.{u}} (L : X.Modules)
+instance isInvertible_tensorPowSucc {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (n : ℕ) :
     SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (tensorPowSucc L n) := by
   induction n with
@@ -345,7 +347,7 @@ instance isInvertible_tensorPowSucc {X : Scheme.{u}} (L : X.Modules)
 
 /-- `AlgebraicGeometry.tensorPowSucc L n` is isomorphic to `Stacks.Ample.tensorPowModule X L n` for
 every `n : ℕ`. -/
-def tensorPowSuccIsoTensorPowModule {X : Scheme.{u}} (L : X.Modules)
+def tensorPowSuccIsoTensorPowModule {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] :
     (n : ℕ) → tensorPowSucc L n ≅ Stacks.Ample.tensorPowModule X L (n : ℤ)
   | 0 => (Stacks.Ample.tensorPowModuleZeroIso X L).symm
@@ -359,11 +361,11 @@ def tensorPowSuccIsoTensorPowModule {X : Scheme.{u}} (L : X.Modules)
 /-- An ample invertible module `ℒ` on a scheme proper over a field has a tensor power `ℒ^{⊗ N}`
 with `H¹(X, ℒ^{⊗ N}) = 0`. -/
 theorem exists_isZero_cohomologyOverField_one_tensorPowSucc_of_isAmple {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Scheme.Modules.IsAmple X L) :
     ∃ N : ℕ, IsZero (cohomologyOverField k f (tensorPowSucc L N) 1) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcoh : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   obtain ⟨N, hN⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist f
@@ -378,50 +380,50 @@ theorem exists_isZero_cohomologyOverField_one_tensorPowSucc_of_isAmple {k : Type
       (λ_ (Stacks.Ample.tensorPowModule X L (N : ℤ))).symm) 1)⟩
 
 /-- If `h^* g` is an isomorphism, then so is `h^* (N ◁ g)`. -/
-private theorem isIso_pullback_whiskerLeft {X Z : Scheme.{u}} (h : Z ⟶ X) (N : X.Modules)
-    {A B : X.Modules} (g : A ⟶ B) (hg : IsIso ((Scheme.Modules.pullback h).map g)) :
-    IsIso ((Scheme.Modules.pullback h).map (N ◁ g)) := by
+private theorem isIso_pullback_whiskerLeft {X Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ X) (N : X.Modules)
+    {A B : X.Modules} (g : A ⟶ B) (hg : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map g)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map (N ◁ g)) := by
   have hXmap : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
       ((𝟙 N, g) : ((N, A) : X.Modules × X.Modules) ⟶ (N, B)) = N ◁ g :=
     Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map _ (𝟙 N) g
   have hZid : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
-        (((Scheme.Modules.pullback h).map (𝟙 N), (Scheme.Modules.pullback h).map g) :
-          (((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj A) :
+        (((AlgebraicGeometry.Scheme.Modules.pullback h).map (𝟙 N), (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :
+          (((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj A) :
             Z.Modules × Z.Modules) ⟶
-              ((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj B)) =
+              ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj B)) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
-        ((𝟙 ((Scheme.Modules.pullback h).obj N), (Scheme.Modules.pullback h).map g) :
-          (((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj A) :
+        ((𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N), (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :
+          (((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj A) :
             Z.Modules × Z.Modules) ⟶
-              ((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj B)) :=
+              ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj B)) :=
     congrArg (fun k => (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
-        ((k, (Scheme.Modules.pullback h).map g) :
-          (((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj A) :
+        ((k, (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :
+          (((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj A) :
             Z.Modules × Z.Modules) ⟶
-              ((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj B)))
-      (CategoryTheory.Functor.map_id (Scheme.Modules.pullback h) N)
+              ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj B)))
+      (CategoryTheory.Functor.map_id (AlgebraicGeometry.Scheme.Modules.pullback h) N)
   have hZwhisker : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩)).map
-        ((𝟙 ((Scheme.Modules.pullback h).obj N), (Scheme.Modules.pullback h).map g) :
-          (((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj A) :
+        ((𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N), (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :
+          (((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj A) :
             Z.Modules × Z.Modules) ⟶
-              ((Scheme.Modules.pullback h).obj N, (Scheme.Modules.pullback h).obj B)) =
-      (Scheme.Modules.pullback h).obj N ◁ (Scheme.Modules.pullback h).map g :=
+              ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N, (AlgebraicGeometry.Scheme.Modules.pullback h).obj B)) =
+      (AlgebraicGeometry.Scheme.Modules.pullback h).obj N ◁ (AlgebraicGeometry.Scheme.Modules.pullback h).map g :=
     Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map _
-      (𝟙 ((Scheme.Modules.pullback h).obj N)) ((Scheme.Modules.pullback h).map g)
-  have hmid : IsIso ((Scheme.Modules.pullback h).obj N ◁ (Scheme.Modules.pullback h).map g) :=
-    Functor.map_isIso (MonoidalCategory.tensorLeft ((Scheme.Modules.pullback h).obj N)) _
-  have hnat : (Scheme.Modules.pullback h).map (N ◁ g) ≫
+      (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N)) ((AlgebraicGeometry.Scheme.Modules.pullback h).map g)
+  have hmid : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N ◁ (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :=
+    Functor.map_isIso (MonoidalCategory.tensorLeft ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N)) _
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pullback h).map (N ◁ g) ≫
         (Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app
           ((N, B) : X.Modules × X.Modules) =
       (Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app
           ((N, A) : X.Modules × X.Modules) ≫
-        ((Scheme.Modules.pullback h).obj N ◁ (Scheme.Modules.pullback h).map g) :=
-    (congrArg (fun k => (Scheme.Modules.pullback h).map k ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).obj N ◁ (AlgebraicGeometry.Scheme.Modules.pullback h).map g) :=
+    (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.pullback h).map k ≫
           (Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app
             ((N, B) : X.Modules × X.Modules)) hXmap).symm.trans
       (((Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).naturality
@@ -437,7 +439,7 @@ private theorem isIso_pullback_whiskerLeft {X Z : Scheme.{u}} (h : Z ⟶ X) (N :
       ((N, B) : X.Modules × X.Modules)) :=
     Stacks.RingedSpace.comparisonNatTrans_app_isIso h.toLRSHom.toShHom
       ((N, B) : X.Modules × X.Modules)
-  have hcomp : IsIso ((Scheme.Modules.pullback h).map (N ◁ g) ≫
+  have hcomp : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback h).map (N ◁ g) ≫
       (Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app
         ((N, B) : X.Modules × X.Modules)) := by
     rw [hnat]
@@ -447,17 +449,17 @@ private theorem isIso_pullback_whiskerLeft {X Z : Scheme.{u}} (h : Z ⟶ X) (N :
       ((N, B) : X.Modules × X.Modules)) hB hcomp
 
 /-- If `i^* t` is an isomorphism, then so is `i^* ((ρ_ N).inv ≫ N ◁ t)`. -/
-private theorem isIso_pullback_tensorSection {X Z : Scheme.{u}} (i : Z ⟶ X) (N L : X.Modules)
+private theorem isIso_pullback_tensorSection {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (N L : X.Modules)
     (t : SheafOfModules.unit X.ringCatSheaf ⟶ L)
-    (ht : IsIso ((Scheme.Modules.pullback i).map t)) :
-    IsIso ((Scheme.Modules.pullback i).map ((ρ_ N).inv ≫ N ◁ t)) := by
+    (ht : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback i).map t)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback i).map ((ρ_ N).inv ≫ N ◁ t)) := by
   rw [CategoryTheory.Functor.map_comp]
-  exact IsIso.comp_isIso' (Functor.map_isIso (Scheme.Modules.pullback i) (ρ_ N).inv)
+  exact IsIso.comp_isIso' (Functor.map_isIso (AlgebraicGeometry.Scheme.Modules.pullback i) (ρ_ N).inv)
     (isIso_pullback_whiskerLeft i N t ht)
 
 /-- Cohomology over the base field carries an isomorphism of modules to a bijection. -/
-private lemma bijective_cohomologyOverFieldMap_of_isIso {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G) (hφ : IsIso φ) (n : ℕ) :
+private lemma bijective_cohomologyOverFieldMap_of_isIso {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G) (hφ : IsIso φ) (n : ℕ) :
     Function.Bijective (cohomologyOverFieldMap k f φ n) := by
   have := hφ
   have h₁ : cohomologyOverFieldMap k f φ n ≫ cohomologyOverFieldMap k f (inv φ) n = 𝟙 _ := by
@@ -470,26 +472,26 @@ private lemma bijective_cohomologyOverFieldMap_of_isIso {k : Type u} [Field k] {
 /-- Let `φ : ℱ ⟶ 𝒢` be a morphism with `i_* i^* φ` an isomorphism. If `H⁰` of the unit of
 `i^* ⊣ i_*` at `ℱ` is surjective, then so is `H⁰` of the unit at `𝒢`. -/
 private lemma surjective_cohomologyOverFieldMap_unit_of_isIso {k : Type u} [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) (i : Z ⟶ X) {A B : X.Modules} (φ : A ⟶ B)
-    (hφ : IsIso ((Scheme.Modules.pullback i).map φ))
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : Z ⟶ X) {A B : X.Modules} (φ : A ⟶ B)
+    (hφ : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ))
     (h : Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A) 0)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A) 0)) :
     Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B) 0) := by
-  have hφ' : IsIso ((Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B) 0) := by
+  have hφ' : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward i).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ)) :=
     Functor.map_isIso _ _
-  have hnat : (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A ≫
-      (Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ) =
-      φ ≫ (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B :=
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ) =
+      φ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B :=
     Adjunction.unit_naturality _ φ
   have hmap := congrArg (fun ψ => cohomologyOverFieldMap k f ψ 0) hnat
   rw [cohomologyOverFieldMap_comp, cohomologyOverFieldMap_comp] at hmap
   have hpt : ∀ x, cohomologyOverFieldMap k f
-        ((Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ)) 0
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).map ((AlgebraicGeometry.Scheme.Modules.pullback i).map φ)) 0
         (cohomologyOverFieldMap k f
-          ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A) 0 x) =
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app A) 0 x) =
       cohomologyOverFieldMap k f
-        ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B) 0
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app B) 0
         (cohomologyOverFieldMap k f φ 0 x) :=
     fun x => DFunLike.congr_fun (congrArg ConcreteCategory.hom hmap) x
   intro w
@@ -499,7 +501,7 @@ private lemma surjective_cohomologyOverFieldMap_unit_of_isIso {k : Type u} [Fiel
 
 /-- If `H⁰` of `φ : ℱ ⟶ 𝒢` is surjective, then every morphism `𝒪_X ⟶ 𝒢` factors through `φ`. -/
 private lemma exists_comp_eq_of_surjective_cohomologyOverFieldMap {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G)
     (h : Function.Surjective (cohomologyOverFieldMap k f φ 0))
     (q : SheafOfModules.unit X.ringCatSheaf ⟶ G) :
     ∃ p : SheafOfModules.unit X.ringCatSheaf ⟶ F, p ≫ φ = q := by
@@ -523,33 +525,33 @@ private lemma exists_comp_eq_of_surjective_cohomologyOverFieldMap {k : Type u} [
     ((congrArg G.unitHomEquiv.symm hsec).trans (G.unitHomEquiv.symm_apply_apply q))⟩
 
 /-- A module on a scheme whose restriction to the open subscheme `⊤` is trivial is trivial. -/
-private lemma isTrivial_of_isTrivial_restrict_top (X : Scheme.{u}) (F : X.Modules)
+private lemma isTrivial_of_isTrivial_restrict_top (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     (hF : Stacks.SheafOfModules.IsTrivial (⊤ : X.Opens).toScheme.presheaf
-      (⊤ : X.Opens).toScheme.ringCatSheaf.property (F.restrict (Scheme.Opens.ι (⊤ : X.Opens)))) :
+      (⊤ : X.Opens).toScheme.ringCatSheaf.property (F.restrict (AlgebraicGeometry.Scheme.Opens.ι (⊤ : X.Opens)))) :
     Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property F := by
   obtain ⟨e⟩ := hF
-  let g := (Scheme.topIso X).symm
-  let eF := (Scheme.Modules.pullback g.hom).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback (Scheme.topIso X).hom).app F) ≪≫
-    (Scheme.Modules.pullbackComp g.hom (Scheme.topIso X).hom).app F ≪≫
-    (Scheme.Modules.pullbackCongr (Scheme.topIso X).inv_hom_id).app F ≪≫
-    (Scheme.Modules.pullbackId X).app F
-  let eUnit := ((Scheme.Modules.restrictFunctorIsoPullback g.hom).app
+  let g := (AlgebraicGeometry.Scheme.topIso X).symm
+  let eF := (AlgebraicGeometry.Scheme.Modules.pullback g.hom).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (AlgebraicGeometry.Scheme.topIso X).hom).app F) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp g.hom (AlgebraicGeometry.Scheme.topIso X).hom).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Scheme.topIso X).inv_hom_id).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).app F
+  let eUnit := ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g.hom).app
       (SheafOfModules.unit (⊤ : X.Opens).toScheme.ringCatSheaf)).symm ≪≫
-    Scheme.Modules.restrictUnitIso g.hom
-  exact ⟨eF.symm ≪≫ (Scheme.Modules.pullback g.hom).mapIso e ≪≫ eUnit⟩
+    AlgebraicGeometry.Scheme.Modules.restrictUnitIso g.hom
+  exact ⟨eF.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback g.hom).mapIso e ≪≫ eUnit⟩
 
 /-- An invertible module on a scheme finite over a field is isomorphic to the structure sheaf. -/
-private lemma nonempty_iso_unit_of_isFinite_over_field {k : Type u} [Field k] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of k)) [IsFinite p] (F : Z.Modules)
+private lemma nonempty_iso_unit_of_isFinite_over_field {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite p] (F : Z.Modules)
     (hF : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property F) :
     Nonempty (F ≅ SheafOfModules.unit Z.ringCatSheaf) := by
   obtain ⟨V, hyV, hV⟩ := @Stacks.Divisors.exists_isTrivial_restrict_preimage_of_isFinite
-    Z (Spec (.of k)) p inferInstance F hF (default : Spec (.of k))
+    Z (AlgebraicGeometry.Spec (.of k)) p inferInstance F hF (default : AlgebraicGeometry.Spec (.of k))
   have hVtop : V = ⊤ := by
     ext z
     refine ⟨fun _ => trivial, fun _ => ?_⟩
-    have hzy : z = (default : Spec (.of k)) := Subsingleton.elim _ _
+    have hzy : z = (default : AlgebraicGeometry.Spec (.of k)) := Subsingleton.elim _ _
     simpa [hzy] using hyV
   have hWtop : p ⁻¹ᵁ V = ⊤ := by rw [hVtop]; ext z; simp
   rw [hWtop] at hV
@@ -581,7 +583,7 @@ private lemma injective_of_exact_of_eq_zero {k A B C : Type*} [Field k]
 /-- For a short exact sequence whose second map is surjective on `H⁰`, the first map is injective
 on `H¹`. -/
 private lemma injective_cohomologyOverFieldMap_one_of_surjective_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {S : ShortComplex X.Modules} (hS : S.ShortExact)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {S : ShortComplex X.Modules} (hS : S.ShortExact)
     (hsurj : Function.Surjective (cohomologyOverFieldMap k f S.g 0)) :
     Function.Injective (cohomologyOverFieldMap k f S.f 1) := by
   obtain ⟨c, -, -, hex₂, hex₃⟩ := exists_cohomologyOverField_longExactSequence k f hS
@@ -597,22 +599,22 @@ private lemma injective_cohomologyOverFieldMap_one_of_surjective_zero {k : Type 
 If `H⁰` of the unit of `i^* ⊣ i_*` at `ℒ` is surjective, then so is `H⁰` of the unit at
 `ℒ^{⊗ (n + 1)}` for every `n`. -/
 private lemma surjective_cohomologyOverFieldMap_unit_tensorPowSucc {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (t : SheafOfModules.unit X.ringCatSheaf ⟶ L)
-    (ht : IsIso ((Scheme.Modules.pullback
+    (ht : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
       (zeroScheme X L (s.eval (op ⊤))).subschemeι).map t))
     (h : Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (zeroScheme X L (s.eval (op ⊤))).subschemeι).unit.app L) 0)) (n : ℕ) :
     Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (zeroScheme X L (s.eval (op ⊤))).subschemeι).unit.app (tensorPowSucc L (n + 1))) 0) := by
   induction n with
   | zero =>
       exact surjective_cohomologyOverFieldMap_unit_of_isIso f
         (zeroScheme X L (s.eval (op ⊤))).subschemeι (λ_ L).inv
-        (Functor.map_isIso (Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι)
+        (Functor.map_isIso (AlgebraicGeometry.Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι)
           (λ_ L).inv) h
   | succ n ih =>
       exact surjective_cohomologyOverFieldMap_unit_of_isIso f
@@ -624,15 +626,15 @@ private lemma surjective_cohomologyOverFieldMap_unit_tensorPowSucc {k : Type u} 
 /-- Let `s` be a regular section of an invertible module `ℒ` with zero scheme `D`, and
 `t : 𝒪_X ⟶ ℒ` with `t|_D` an isomorphism, such that `H⁰` of the unit of `i^* ⊣ i_*` at `ℒ` is
 surjective. If `H¹(X, ℒ^{⊗ N}) = 0` for some `N`, then `H¹(X, 𝒪_X) = 0`. -/
-private lemma subsingleton_cohomologyOverField_one_unit {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (L : X.Modules)
+private lemma subsingleton_cohomologyOverField_one_unit {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : L.sections)
     (hreg : IsRegularSection X.sheaf.obj X.ringCatSheaf.property s)
     (t : SheafOfModules.unit X.ringCatSheaf ⟶ L)
-    (ht : IsIso ((Scheme.Modules.pullback
+    (ht : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
       (zeroScheme X L (s.eval (op ⊤))).subschemeι).map t))
     (h : Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
         (zeroScheme X L (s.eval (op ⊤))).subschemeι).unit.app L) 0)) (N : ℕ)
     (hN : IsZero (cohomologyOverField k f (tensorPowSucc L N) 1)) :
     Subsingleton (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
@@ -643,7 +645,7 @@ private lemma subsingleton_cohomologyOverField_one_unit {k : Type u} [Field k] {
       shortExact_zeroScheme_twist_of_isRegularSection X L s hreg (tensorPowSucc L n)
     have hSE' : (ShortComplex.mk
         ((ρ_ (tensorPowSucc L n)).inv ≫ tensorPowSucc L n ◁ L.unitHomEquiv.symm s)
-        ((Scheme.Modules.pullbackPushforwardAdjunction
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
           (zeroScheme X L (s.eval (op ⊤))).subschemeι).unit.app
             (tensorPowSucc L n ⊗ L)) hz).ShortExact := hSE
     exact injective_cohomologyOverFieldMap_one_of_surjective_zero f hSE'
@@ -662,7 +664,7 @@ private lemma subsingleton_cohomologyOverField_one_unit {k : Type u} [Field k] {
 
 /-- If `H⁰` of `φ` is surjective, then `φ` is surjective on global sections. -/
 private lemma epi_moduleGlobalSections_map_of_surjective_cohomologyOverFieldMap {k : Type u}
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G)
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G)
     (h : Function.Surjective (cohomologyOverFieldMap k f φ 0)) :
     Epi ((moduleGlobalSections X).map φ) := by
   rw [ModuleCat.epi_iff_surjective]
@@ -679,11 +681,11 @@ private lemma epi_moduleGlobalSections_map_of_surjective_cohomologyOverFieldMap 
 /-- Let `i : Z ⟶ X` be a morphism with `i^* ℒ ≅ 𝒪_Z` and `H⁰(X, ℒ) ⟶ H⁰(Z, i^* ℒ)` surjective. Then
 `ℒ` has a global section vanishing at no point of the image of `i`. -/
 private lemma exists_sections_range_subset_nonvanishingLocus_of_iso_unit {k : Type u} [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) (i : Z ⟶ X) (L : X.Modules)
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : Z ⟶ X) (L : X.Modules)
     (eD : (RingedSpaceModuleAdjunction.modulePullback i.toLRSHom.toShHom).obj L ≅
       SheafOfModules.unit Z.ringCatSheaf)
     (hsurj : Function.Surjective (cohomologyOverFieldMap k f
-      ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app L) 0)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app L) 0)) :
     ∃ σ : L.sections, Set.range i.base ⊆
       Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) L σ := by
   have hτ := (Stacks.SheafOfModules.nonvanishingLocus_sectionsMap Z.toRingedSpace eD.symm
@@ -702,8 +704,8 @@ private lemma exists_sections_range_subset_nonvanishingLocus_of_iso_unit {k : Ty
 /-- Let `X` be a proper curve over a field `k` with `H⁰(X, 𝒪_X) = k`, spelled as invertibility of
 the canonical map from `k`. If `X` carries a `𝔤^d_d` with `0 < d`, then `X` has genus zero. -/
 theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ} (series : LinearSeries k f hdim d r)
     (hr : r = d) (hd : 0 < d) :
     genus f = 0 := by
@@ -712,8 +714,8 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
     series.isInvertible
   have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     series.isInvertible
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : series.L.IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : (Root.SheafOfModules.IsCoherent series.L) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X series.L
   obtain ⟨s, hs⟩ := series.exists_eval_top_ne_zero
   obtain ⟨hfin, hbound, hsurj⟩ :=
@@ -721,7 +723,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
   have hVle := Submodule.finrank_le series.V
   rw [series.finrank_eq] at hVle
   have hsurjL := hsurj (by omega)
-  have hfinD : IsFinite ((zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≫ f) :=
+  have hfinD : AlgebraicGeometry.IsFinite ((zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim series.L s hs
   have hLs : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL'
@@ -730,7 +732,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
   obtain ⟨eD⟩ := nonempty_iso_unit_of_isFinite_over_field
     ((zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≫ f) _ hinvD
   obtain ⟨t, ht⟩ := exists_isIso_map_of_surjective_comp_unit
-    (Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (zeroScheme X series.L (s.eval (op ⊤))).subschemeι)
     (SheafOfModules.unit X.ringCatSheaf) series.L
     (Scheme.Modules.pullbackUnitIso (zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≪≫
@@ -753,7 +755,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
           (@asIso _ _ _ _ (series.L.unitHomEquiv.symm s) hiso).symm
       rw [series.degree_eq] at hdeg
       omega
-    refine modulesIsAmple_of_iSup_nonvanishingChart_eq_top f ‹IsProper f› ‹IsCurve k f›
+    refine modulesIsAmple_of_iSup_nonvanishingChart_eq_top f ‹AlgebraicGeometry.IsProper f› ‹IsCurve k f›
       series.L (n := 1) (fun j => if j = 0 then s else σ) ?_ 0 (by simpa using hne) ?_
     · refine top_unique fun x _ => TopologicalSpace.Opens.mem_iSup.2 ?_
       by_cases hx : x ∈ Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) series.L s
@@ -761,7 +763,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
       · refine ⟨1, ?_⟩
         rw [hcompl] at hx
         have hxr : x ∈ Set.range (zeroScheme X series.L (s.eval (op ⊤))).subschemeι.base := by
-          rw [Scheme.IdealSheafData.range_subschemeι]
+          rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
           simpa using hx
         exact hσ hxr
     · change (Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) series.L s).Nonempty
@@ -777,9 +779,9 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
 /-! ### The source's statement at `r = d = 0` -/
 
 /-- A proper scheme of dimension at most one over `k` with `H⁰(X, 𝒪_X) = k` carries a `𝔤^0_0`. -/
-theorem nonempty_linearSeries_zero_zero {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem nonempty_linearSeries_zero_zero {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) :
     Nonempty (LinearSeries k f hdim 0 0) :=
   ⟨{ L := SheafOfModules.unit X.ringCatSheaf
@@ -792,8 +794,8 @@ theorem nonempty_linearSeries_zero_zero {k : Type u} [Field k] {X : Scheme.{u}}
 /-- On a proper scheme of dimension at most one over `k` with `H⁰(X, 𝒪_X) = k` and nonzero genus,
 there is a `𝔤^r_d` with `r = d`. -/
 theorem exists_counterexample_to_displayed_statement_of_tag_0CCS_at_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) (hg : genus f ≠ 0) :
     ∃ (d r : ℕ) (_ : LinearSeries k f hdim d r), r = d ∧ genus f ≠ 0 :=
   ⟨0, 0, (nonempty_linearSeries_zero_zero f hdim).some, rfl, hg⟩
@@ -809,8 +811,8 @@ here. `0 < d` is assumed for the equality clause because the source's statement 
 at `r = d = 0`, \
 by `AlgebraicGeometry.exists_counterexample_to_displayed_statement_of_tag_0CCS_at_zero`"]
 theorem linearSeries_dimension_le_degree_and_genus_eq_zero {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     {hdim : topologicalKrullDim X ≤ 1} {d r : ℕ} (series : LinearSeries k f hdim d r) :
     r ≤ d ∧ (0 < d → r = d → genus f = 0) :=
   ⟨linearSeries_dimension_le_degree f series,
@@ -821,3 +823,4 @@ end Twist
 end AlgebraicGeometry
 
 end
+end Stacks

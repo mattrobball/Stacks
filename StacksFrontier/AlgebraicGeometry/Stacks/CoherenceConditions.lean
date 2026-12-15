@@ -41,9 +41,10 @@ Conditions (1) and (2) are conditions on the big fppf site of `𝒳` alone, and 
 * [Stacks Project, Tag 0GR6](https://stacks.math.columbia.edu/tag/0GR6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u m t
 
@@ -56,7 +57,7 @@ type. -/
 abbrev IsQuasicoherentFiniteTypeModule (𝒳 : AlgebraicStacks.{u, t} B S hS)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)) : Prop :=
-  M.IsQuasicoherentOnSite ∧ M.IsFiniteTypeOnSite
+  (SheafOfModules.IsQuasicoherentOnSite M) ∧ (SheafOfModules.IsFiniteTypeOnSite M)
 
 /-- On a locally Noetherian algebraic stack a module of finite presentation on the big fppf site is
 quasi-coherent and of finite type. -/
@@ -67,7 +68,7 @@ theorem isQuasicoherentFiniteTypeModule_of_isFinitePresentationOnSite
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl))
-    (hM : M.IsFinitePresentationOnSite) :
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) :
     IsQuasicoherentFiniteTypeModule B S hS 𝒳 M :=
   have := hM
   ⟨inferInstance, inferInstance⟩
@@ -75,3 +76,4 @@ theorem isQuasicoherentFiniteTypeModule_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

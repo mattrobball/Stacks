@@ -52,17 +52,19 @@ notions of Stacks 03YH, is `AlgebraicGeometry.Space.pointsMap_surjective_of_isIs
 * [Stacks Project, Tag 041F](https://stacks.math.columbia.edu/tag/041F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of the target of an étale covering is the image of a point of some member. -/
 private theorem IsEtaleCovering.exists_pointsMap_eq
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {I : Type v}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type v}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : ∀ i, Y i ⟶ X} (h : IsEtaleCovering B S hS Y f) (p : points B S hS X) :
     ∃ i q, pointsMap B S hS (Y i) (f i) q = p := by
@@ -73,7 +75,7 @@ private theorem IsEtaleCovering.exists_pointsMap_eq
 étale covering of the original algebraic space. -/
 @[stacks 041F "etale_covering_comp"]
 public theorem isEtaleCovering_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} (J : I → Type w)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (Xᵢ : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -101,7 +103,7 @@ products of an étale covering of an algebraic space over `S` with a morphism `g
 target form an étale covering of the source of `g`. -/
 @[stacks 041F "etale_covering_base_change"]
 theorem isEtaleCovering_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : X' ⟶ X) (hX' : IsAlgebraicSpace B S hS X')
     (Y : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : ∀ i, Y i ⟶ X)
@@ -132,7 +134,7 @@ theorem isEtaleCovering_pullback
 regarded as a family indexed by a point, is an étale covering. -/
 @[stacks 041F "isomorphism_etale_covering"]
 lemma isEtaleCovering_of_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X) [IsIso f]
     (hX : IsAlgebraicSpace B S hS X) :
     IsEtaleCovering B S hS (fun _ : Unit ↦ X') (fun _ ↦ f) := by
@@ -146,3 +148,4 @@ lemma isEtaleCovering_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

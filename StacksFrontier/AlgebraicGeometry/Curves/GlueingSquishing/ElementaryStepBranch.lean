@@ -315,7 +315,7 @@ what `Stacks.GlueSquishFactor.exists_split_isAlmostIso_measureOver_lt` consumes.
 *negation of the splitting branch*, which is where the source has it. -/
 theorem exists_split_measureOver_lt_or_forall_isFinite_subalg {k : Type u} [Field k]
     [IsAlgClosed k] {X' X : Over (Spec (.of k))} (f : X' ⟶ X) (hf : IsAlmostIso f)
-    (hcoh : (cokernel (structureUnitHom f.left)).IsCoherent) (U : X.left.Opens) :
+    (hcoh : (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom f.left)))) (U : X.left.Opens) :
     (∃ (Z : Over (Spec (.of k))) (p : X' ⟶ Z) (q : Z ⟶ X), p ≫ q = f ∧
       IsAlmostIso p ∧ IsAlmostIso q ∧
         measureOver p < measureOver f ∧ measureOver q < measureOver f) ∨
@@ -352,14 +352,14 @@ applies. The one thing that makes this usable is that `f_*𝒪_{X'}` **is**
 (`Stacks.GlueSquishFactor.pushforward_obj_unitModule`), so no transport is needed. -/
 theorem isCoherent_underlyingModule_pushforwardAlgebra_of_isAlmostIso {k : Type u} [Field k]
     [IsAlgClosed k] {Z' Z : Over (Spec (.of k))} (h : Z' ⟶ Z) (hh : IsAlmostIso h) :
-    (AlgebraSheaf.underlyingModule (pushforwardAlgebra h.left) : Z.left.Modules).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (AlgebraSheaf.underlyingModule (pushforwardAlgebra h.left) : Z.left.Modules)) := by
   obtain ⟨⟨hZ'ft, -, hZft, -, hhfin, -⟩, -⟩ := id hh
   have := hhfin
   have := hZft
   have := hZ'ft
   have := isLocallyNoetherian_left_of_locallyOfFiniteType hZft
   have := isLocallyNoetherian_left_of_locallyOfFiniteType hZ'ft
-  have : (unitModule Z'.left).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Z'.left)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   exact Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
     h.left (unitModule Z'.left)
@@ -370,7 +370,7 @@ undischarged hypothesis; for an almost isomorphism it follows from coherence of 
 closure of coherence under cokernels. -/
 theorem isCoherent_cokernel_structureUnitHom_of_isAlmostIso {k : Type u} [Field k]
     [IsAlgClosed k] {Z' Z : Over (Spec (.of k))} (h : Z' ⟶ Z) (hh : IsAlmostIso h) :
-    (cokernel (structureUnitHom h.left)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (cokernel (structureUnitHom h.left))) := by
   obtain ⟨⟨-, -, hZft, -, -, -⟩, -⟩ := id hh
   have := hZft
   have := isLocallyNoetherian_left_of_locallyOfFiniteType hZft
@@ -422,7 +422,7 @@ def IsSquishingProducer (k : Type u) [Field k] [IsAlgClosed k] : Prop :=
           ((f.base _* X'.presheaf).stalk (basePoint x)), E = ⊥ ∨ E = ⊤) →
           (((f.base _* X'.presheaf).stalk (basePoint x) ⧸
             stalkFibreIdeal f (basePoint x)) ≃ₐ[k] DualNumber k) →
-            ∃ θ : Spec (.of (DualNumber k)) ⟶ X', IsSquishingTangentVector f θ
+            ∃ θ : Spec (.of (DualNumber k)) ⟶ X', AlgebraicGeometry.IsSquishingTangentVector f θ
 
 /-- **The singleton case of the splitting dichotomy.** If the bad set of an almost isomorphism
 `g` is a single closed point, then `g` is an elementary step or splits into two almost
@@ -442,9 +442,9 @@ theorem isElementaryChain_or_exists_split_of_badSet_eq_singleton {k : Type u} [F
   have := hY'ft
   have := isLocallyNoetherian_left_of_locallyOfFiniteType hYft
   have := isLocallyNoetherian_left_of_locallyOfFiniteType hY'ft
-  have : (unitModule Y.left).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Y.left)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have : (unitModule Y'.left).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Y'.left)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have := isCoherent_underlyingModule_pushforwardAlgebra_of_isAlmostIso g hg
   have hcoh := isCoherent_cokernel_structureUnitHom_of_isAlmostIso g hg

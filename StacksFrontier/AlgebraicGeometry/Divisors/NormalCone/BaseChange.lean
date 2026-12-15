@@ -76,48 +76,50 @@ sections into that spelling once and for all.
 * [Stacks Project, Tag 0630](https://stacks.math.columbia.edu/tag/0630)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections of a sheaf of modules along a morphism -/
 
-private lemma appLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens)
+private lemma appLE_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens)
     (h : V ≤ f ⁻¹ᵁ U) (r : Γ(Y, U)) :
     (f.appLE U V h).hom r = X.presheaf.map (homOfLE h).op ((f.app U).hom r) := rfl
 
 /-- Restricting a section along `U ≤ U` does nothing. -/
-lemma presheaf_map_homOfLE_self {X : Scheme.{u}} {V : X.Opens} (h : V ≤ V) (x : Γ(X, V)) :
+lemma presheaf_map_homOfLE_self {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (h : V ≤ V) (x : Γ(X, V)) :
     X.presheaf.map (homOfLE h).op x = x := by
   rw [show (homOfLE h).op = 𝟙 (op V) from rfl, X.presheaf.map_id]
   rfl
 
 /-- The sections over `f ⁻¹ᵁ W` obtained from a morphism into a pushforward.  This is
 `ψ.app W` read at the type `Γ(N, f ⁻¹ᵁ W)` rather than at the pushforward sheaf. -/
-private def pushforwardSection {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N) (W : Y.Opens) :
+private def pushforwardSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) (W : Y.Opens) :
     Γ(F, W) →+ Γ(N, f ⁻¹ᵁ W) := (ψ.app W).hom
 
-private lemma pushforwardSection_smul {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules}
-    {N : X.Modules} (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N) (W : Y.Opens)
+private lemma pushforwardSection_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules}
+    {N : X.Modules} (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) (W : Y.Opens)
     (r : Γ(Y, W)) (a : Γ(F, W)) :
     pushforwardSection f ψ W (r • a) = (f.app W).hom r • pushforwardSection f ψ W a :=
-  Scheme.Modules.Hom.app_smul ψ r a
+  AlgebraicGeometry.Scheme.Modules.Hom.app_smul ψ r a
 
 /-- A morphism of sheaves of modules commutes with restriction of sections. -/
-private lemma hom_app_restrict {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens}
+private lemma hom_app_restrict {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens}
     (h : V ≤ U) (a : Γ(M, U)) :
     φ.app V (M.presheaf.map (homOfLE h).op a) = N.presheaf.map (homOfLE h).op (φ.app U a) :=
   congrArg (fun k => k a) (φ.mapPresheaf.naturality (homOfLE h).op)
 
-private lemma pushforwardSection_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules}
-    {N : X.Modules} (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N) (W W' : Y.Opens)
+private lemma pushforwardSection_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules}
+    {N : X.Modules} (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) (W W' : Y.Opens)
     (hW : W' ≤ W) (a : Γ(F, W)) :
     pushforwardSection f ψ W' (F.presheaf.map (homOfLE hW).op a) =
       N.presheaf.map (homOfLE (f.preimage_mono hW)).op (pushforwardSection f ψ W a) :=
@@ -125,36 +127,36 @@ private lemma pushforwardSection_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) {F 
 
 /-- A morphism into a pushforward, evaluated on sections over `W` and restricted to an open
 `V ⊆ f⁻¹W`. -/
-private def sectionMap {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N)
+private def sectionMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (V : X.Opens) (W : Y.Opens) (h : V ≤ f ⁻¹ᵁ W) : Γ(F, W) →+ Γ(N, V) :=
   (N.presheaf.map (homOfLE h).op).hom.comp (pushforwardSection f ψ W)
 
-private lemma sectionMap_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N)
+private lemma sectionMap_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (V : X.Opens) (W : Y.Opens) (h : V ≤ f ⁻¹ᵁ W) (a : Γ(F, W)) :
     sectionMap f ψ V W h a =
       N.presheaf.map (homOfLE h).op (pushforwardSection f ψ W a) := rfl
 
-private lemma sectionMap_smul {X Y : Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N)
+private lemma sectionMap_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (V : X.Opens) (W : Y.Opens) (h : V ≤ f ⁻¹ᵁ W) (r : Γ(Y, W)) (a : Γ(F, W)) :
     sectionMap f ψ V W h (r • a) = (f.appLE W V h).hom r • sectionMap f ψ V W h a := by
   rw [sectionMap_apply, sectionMap_apply, pushforwardSection_smul,
-    Scheme.Modules.map_smul, appLE_apply]
+    AlgebraicGeometry.Scheme.Modules.map_smul, appLE_apply]
 
-private lemma sectionMap_restrict_target {X Y : Scheme.{u}}
+private lemma sectionMap_restrict_target {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N)
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (V V' : X.Opens) (W : Y.Opens) (h : V ≤ f ⁻¹ᵁ W) (h' : V' ≤ V) (a : Γ(F, W)) :
     N.presheaf.map (homOfLE h').op (sectionMap f ψ V W h a) =
       sectionMap f ψ V' W (h'.trans h) a := by
   rw [sectionMap_apply, sectionMap_apply, ← N.presheaf.map_comp_apply]
   rfl
 
-private lemma sectionMap_restrict_source {X Y : Scheme.{u}}
+private lemma sectionMap_restrict_source {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) {F : Y.Modules} {N : X.Modules}
-    (ψ : F ⟶ (Scheme.Modules.pushforward f).obj N)
+    (ψ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (V : X.Opens) (W W' : Y.Opens) (h : V ≤ f ⁻¹ᵁ W) (h' : V ≤ f ⁻¹ᵁ W')
     (hW : W' ≤ W) (a : Γ(F, W)) :
     sectionMap f ψ V W' h' (F.presheaf.map (homOfLE hW).op a) = sectionMap f ψ V W h a := by
@@ -165,7 +167,7 @@ private lemma sectionMap_restrict_source {X Y : Scheme.{u}}
 /-! ### Gluing sections and morphisms along a basis -/
 
 /-- Sections of a sheaf of modules agree if they agree on an open cover. -/
-private lemma sections_ext_of_cover {X : Scheme.{u}} (N : X.Modules) {ι : Type*}
+private lemma sections_ext_of_cover {X : AlgebraicGeometry.Scheme.{u}} (N : X.Modules) {ι : Type*}
     (V : ι → X.Opens) {U : X.Opens} (hV : ∀ j, V j ≤ U) (hcov : ∀ x ∈ U, ∃ j, x ∈ V j)
     {a b : Γ(N, U)}
     (h : ∀ j, N.presheaf.map (homOfLE (hV j)).op a = N.presheaf.map (homOfLE (hV j)).op b) :
@@ -173,7 +175,7 @@ private lemma sections_ext_of_cover {X : Scheme.{u}} (N : X.Modules) {ι : Type*
   TopCat.Sheaf.eq_of_locally_eq' ⟨N.presheaf, N.isSheaf⟩ V U (fun j => homOfLE (hV j))
     (fun x hx => Opens.mem_iSup.mpr (hcov x hx)) a b h
 
-private lemma sections_ext_of_basis {X : Scheme.{u}} (N : X.Modules)
+private lemma sections_ext_of_basis {X : AlgebraicGeometry.Scheme.{u}} (N : X.Modules)
     {ι : Type*} (B : ι → X.Opens) (hB : Opens.IsBasis (Set.range B))
     {U : X.Opens} (a b : Γ(N, U))
     (h : ∀ j (hj : B j ≤ U), N.presheaf.map (homOfLE hj).op a =
@@ -184,13 +186,13 @@ private lemma sections_ext_of_basis {X : Scheme.{u}} (N : X.Modules)
   obtain ⟨V, ⟨j, rfl⟩, hxj, hj⟩ := Opens.isBasis_iff_nbhd.mp hB hx
   exact ⟨⟨j, hj⟩, hxj⟩
 
-private lemma exists_hom_of_basis {X : Scheme.{u}} {G N : X.Modules}
+private lemma exists_hom_of_basis {X : AlgebraicGeometry.Scheme.{u}} {G N : X.Modules}
     {ι : Type*} (B : ι → X.Opens) (hB : Opens.IsBasis (Set.range B))
     (d : ∀ j, Γ(G, B j) →+ Γ(N, B j))
     (hs : ∀ j (r : Γ(X, B j)) a, d j (r • a) = r • d j a)
     (hn : ∀ j k (h : B k ≤ B j) a,
       N.presheaf.map (homOfLE h).op (d j a) = d k (G.presheaf.map (homOfLE h).op a)) :
-    ∃ r : G ⟶ N, ∀ j a, Scheme.Modules.Hom.app r (B j) a = d j a := by
+    ∃ r : G ⟶ N, ∀ j a, AlgebraicGeometry.Scheme.Modules.Hom.app r (B j) a = d j a := by
   let β : (inducedFunctor B).op ⋙ G.presheaf ⟶ (inducedFunctor B).op ⋙ N.presheaf :=
     { app := fun j => AddCommGrpCat.ofHom (d j.unop)
       naturality := by
@@ -212,20 +214,20 @@ private lemma exists_hom_of_basis {X : Scheme.{u}} {G N : X.Modules}
     rw [hnat, G.map_smul, hαa, hs, N.map_smul, hnat, hαa]
   exact ⟨⟨PresheafOfModules.homMk α fun U r a => hsmul U.unop r a⟩, fun j a => hαa j a⟩
 
-private lemma epi_of_span_on_basis {Z Z' : Scheme.{u}} (f : Z ⟶ Z')
-    {F : Z'.Modules} {G : Z.Modules} (φ : (Scheme.Modules.pullback f).obj F ⟶ G)
+private lemma epi_of_span_on_basis {Z Z' : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Z')
+    {F : Z'.Modules} {G : Z.Modules} (φ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj F ⟶ G)
     {ι : Type*} (B : ι → Z.Opens) (hB : Opens.IsBasis (Set.range B))
     (W : ι → Z'.Opens) (hBW : ∀ j, B j ≤ f ⁻¹ᵁ W j)
     (hspan : ∀ j, Submodule.span Γ(Z, B j)
       (Set.range fun a : Γ(F, W j) =>
-        sectionMap f (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) φ)
+        sectionMap f (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) φ)
           (B j) (W j) (hBW j) a) = ⊤) :
     Epi φ := by
   constructor
   intro N p q hpq
-  have h := congrArg ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv F N) hpq
+  have h := congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv F N) hpq
   rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_right] at h
-  apply (Scheme.Modules.toPresheaf Z).map_injective
+  apply (AlgebraicGeometry.Scheme.Modules.toPresheaf Z).map_injective
   apply TopCat.Sheaf.hom_ext G.presheaf ⟨N.presheaf, N.isSheaf⟩ hB
   intro j
   ext y
@@ -239,7 +241,7 @@ private lemma epi_of_span_on_basis {Z Z' : Scheme.{u}} (f : Z ⟶ Z')
       (congrArg (fun ψ => pushforwardSection f ψ (W j) a) h)
   | zero => simp
   | add x y hx hy ihx ihy => simp only [map_add, ihx, ihy]
-  | smul r x hx ih => simp only [Scheme.Modules.Hom.app_smul, ih]
+  | smul r x hx ih => simp only [AlgebraicGeometry.Scheme.Modules.Hom.app_smul, ih]
 
 /-! ### Base change of an associated graded piece
 
@@ -495,26 +497,26 @@ private lemma associatedGradedBaseChangeEquiv_tmul_mk
 /-- The degree-`n` homogeneous piece `𝒞_{Z/X,n}` of the conormal algebra of an immersion
 `i : Z ⟶ X`, as a sheaf of `𝒪_Z`-modules.
 See [Stacks, Tag 0630](https://stacks.math.columbia.edu/tag/0630). -/
-def conormalPiece {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (n : ℤ) : Z.Modules :=
+def conormalPiece {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] (n : ℤ) : Z.Modules :=
   (Stacks.Conormal.conormalAlgebra i).algebra.piece n
 
 /-- The canonical local map `Iⁿ ⟶ 𝒞_{Z/X,n}(i⁻¹U)` of Tag 0630 on an affine
 closed-immersion chart. -/
-private def conormalLocalMap {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ) :
+private def conormalLocalMap {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ) :
     ↥(Stacks.Conormal.chartIdeal i U ^ n) →+ Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val) :=
   (Stacks.Conormal.conormalAlgebra i).localMap U hU n
 
 /-- The sectionwise morphism of conormal algebras of Tag 0634 over a pair of compatible
 opens. -/
-def conormalHomSection {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') [IsImmersion i] [IsImmersion i'] (H : ConormalAlgebraHom i i' f)
+def conormalHomSection {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (H : ConormalAlgebraHom i i' f)
     (n : ℤ) (V : Z.Opens) (W : Z'.Opens) (h : V ≤ f ⁻¹ᵁ W) :
     Γ(conormalPiece i' n, W) →+ Γ(conormalPiece i n, V) := H.map n V W h
 
 /-- The sectionwise canonical morphism is linear over the structural map on functions. -/
-lemma conormalHomSection_smul {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
-    (f : Z ⟶ Z') [IsImmersion i] [IsImmersion i'] (H : ConormalAlgebraHom i i' f)
+lemma conormalHomSection_smul {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
+    (f : Z ⟶ Z') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (H : ConormalAlgebraHom i i' f)
     (n : ℤ) (V : Z.Opens) (W : Z'.Opens) (h : V ≤ f ⁻¹ᵁ W) (r : Γ(Z', W))
     (a : Γ(conormalPiece i' n, W)) :
     conormalHomSection i i' f H n V W h (r • a) =
@@ -523,8 +525,8 @@ lemma conormalHomSection_smul {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' �
   H.map_smul n V W h r a
 
 /-- The sectionwise canonical morphism commutes with restriction of the target open. -/
-lemma conormalHomSection_restrict_target {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X)
-    (i' : Z' ⟶ X') (f : Z ⟶ Z') [IsImmersion i] [IsImmersion i']
+lemma conormalHomSection_restrict_target {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    (i' : Z' ⟶ X') (f : Z ⟶ Z') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (H : ConormalAlgebraHom i i' f) (n : ℤ) (V V' : Z.Opens) (hV'V : V' ≤ V)
     (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) (a : Γ(conormalPiece i' n, W)) :
     (conormalPiece i n).presheaf.map (homOfLE hV'V).op
@@ -533,8 +535,8 @@ lemma conormalHomSection_restrict_target {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X)
   H.map_restrict_target n V V' hV'V W hVW a
 
 /-- The sectionwise canonical morphism commutes with restriction of the source open. -/
-lemma conormalHomSection_restrict_source {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X)
-    (i' : Z' ⟶ X') (f : Z ⟶ Z') [IsImmersion i] [IsImmersion i']
+lemma conormalHomSection_restrict_source {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    (i' : Z' ⟶ X') (f : Z ⟶ Z') [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i']
     (H : ConormalAlgebraHom i i' f) (n : ℤ) (V : Z.Opens) (W W' : Z'.Opens)
     (hW'W : W' ≤ W) (hVW' : V ≤ f ⁻¹ᵁ W') (hVW : V ≤ f ⁻¹ᵁ W)
     (a : Γ(conormalPiece i' n, W)) :
@@ -545,14 +547,14 @@ lemma conormalHomSection_restrict_source {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X)
 
 /-- The associated graded description `Iⁿ/Iⁿ⁺¹ ≃ 𝒞_{Z/X,n}(i⁻¹U)` of Tag 0633 on an affine
 closed-immersion chart. -/
-private def chartSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ) :
+private def chartSectionsEquiv {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ) :
     AssociatedGraded.piece (M := Γ(X, U.val)) (Stacks.Conormal.chartIdeal i U) n ≃+
       Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val) :=
   (affineSectionsEquiv i U hU).equiv n
 
-private lemma chartSectionsEquiv_mk {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
+private lemma chartSectionsEquiv_mk {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
     (a : AssociatedGraded.power (M := Γ(X, U.val)) (Stacks.Conormal.chartIdeal i U) n)
     (b : ↥(Stacks.Conormal.chartIdeal i U ^ n)) (hb : (b : Γ(X, U.val)) = (a : Γ(X, U.val))) :
     chartSectionsEquiv i U hU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a) =
@@ -560,8 +562,8 @@ private lemma chartSectionsEquiv_mk {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersio
   rw [show b = ⟨(a : Γ(X, U.val)), by simpa using a.property⟩ from Subtype.ext hb]
   exact (affineSectionsEquiv i U hU).map_mk n a
 
-private lemma chartSectionsEquiv_smul {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
+private lemma chartSectionsEquiv_smul {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
     (r : Γ(X, U.val))
     (a : AssociatedGraded.piece (M := Γ(X, U.val)) (Stacks.Conormal.chartIdeal i U) n) :
     chartSectionsEquiv i U hU n (r • a) =
@@ -570,8 +572,8 @@ private lemma chartSectionsEquiv_smul {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmers
 
 /-- The chart identification of Tag 0633, as a `Γ(X, U)`-linear equivalence for a module
 structure on the sections induced along `i`. -/
-private def chartDegreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
+private def chartDegreeEquiv {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
     [Module Γ(X, U.val) Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val)]
     (hs : ∀ (r : Γ(X, U.val)) (x : Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val)),
       r • x = (i.app U.val).hom r • x) :
@@ -580,8 +582,8 @@ private def chartDegreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
   { chartSectionsEquiv i U hU n with
     map_smul' := fun r a => (chartSectionsEquiv_smul i U hU n r a).trans (hs r _).symm }
 
-private lemma chartDegreeEquiv_apply {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
+private lemma chartDegreeEquiv_apply {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i]
+    (U : X.affineOpens) (hU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ)
     [Module Γ(X, U.val) Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val)]
     (hs : ∀ (r : Γ(X, U.val)) (x : Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ U.val)),
       r • x = (i.app U.val).hom r • x)
@@ -599,72 +601,72 @@ The general versions in the library (`Stacks.Morphisms.isPushout_appLE_of_isPull
 affine, resp. a globally closed immersion; here only the restriction of `i'` over the chart is
 closed, which is what the charts of an immersion provide. -/
 private lemma isPushout_appLE_of_closedRestriction
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
     (sq : IsPullback i f g i')
     (U : X.affineOpens) (U' : X'.affineOpens) (hU : U.val ≤ g ⁻¹ᵁ U'.val)
-    [IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl)] :
+    [AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl)] :
     IsPushout (g.appLE U'.val U.val hU) (i'.app U'.val) (i.app U.val)
       (f.appLE (i' ⁻¹ᵁ U'.val) (i ⁻¹ᵁ U.val) (by
-        simpa only [← Scheme.Hom.comp_preimage, sq.w] using i.preimage_mono hU)) := by
+        simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, sq.w] using i.preimage_mono hU)) := by
   have hle : i ⁻¹ᵁ U.val ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ U'.val) := by
-    simpa only [← Scheme.Hom.comp_preimage, sq.w] using i.preimage_mono hU
-  have hsq := Scheme.Hom.isPullback_resLE sq (US := U'.val) (UT := i' ⁻¹ᵁ U'.val)
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, sq.w] using i.preimage_mono hU
+  have hsq := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq (US := U'.val) (UT := i' ⁻¹ᵁ U'.val)
     (UX := U.val) le_rfl hU (UY := i ⁻¹ᵁ U.val) (by exact (inf_eq_left.mpr hle).symm)
-  have : IsAffine (i' ⁻¹ᵁ U'.val).toScheme :=
-    isAffine_of_isAffineHom (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl)
-  have hr := isPushout_appTop_of_isPullback hsq
+  have : AlgebraicGeometry.IsAffine (i' ⁻¹ᵁ U'.val).toScheme :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl)
+  have hr := AlgebraicGeometry.isPushout_appTop_of_isPullback hsq
   refine hr.of_iso U'.val.topIso U.val.topIso (i' ⁻¹ᵁ U'.val).topIso
     (i ⁻¹ᵁ U.val).topIso ?_ ?_ ?_ ?_
-  · exact (arrowResLEAppIso g U'.val U.val hU).hom.w.symm
-  · rw [← Scheme.Hom.appLE_eq_app]
-    exact (arrowResLEAppIso i' U'.val (i' ⁻¹ᵁ U'.val) le_rfl).hom.w.symm
-  · rw [← Scheme.Hom.appLE_eq_app]
-    exact (arrowResLEAppIso i U.val (i ⁻¹ᵁ U.val) le_rfl).hom.w.symm
-  · exact (arrowResLEAppIso f (i' ⁻¹ᵁ U'.val) (i ⁻¹ᵁ U.val) hle).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso g U'.val U.val hU).hom.w.symm
+  · rw [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact (AlgebraicGeometry.arrowResLEAppIso i' U'.val (i' ⁻¹ᵁ U'.val) le_rfl).hom.w.symm
+  · rw [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    exact (AlgebraicGeometry.arrowResLEAppIso i U.val (i ⁻¹ᵁ U.val) le_rfl).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso f (i' ⁻¹ᵁ U'.val) (i ⁻¹ᵁ U.val) hle).hom.w.symm
 
 /-- An affine chart of a square of immersions: a pair of affine opens `U ⊆ X`, `U' ⊆ X'` with
 `g(U) ⊆ U'` over which both `i` and `i'` restrict to closed immersions. -/
-private structure ConormalChart {Z X Z' X' : Scheme.{u}}
+private structure ConormalChart {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (g : X ⟶ X') where
   source : X.affineOpens
   target : X'.affineOpens
   le_preimage : source.val ≤ g ⁻¹ᵁ target.val
-  source_closed : IsClosedImmersion (i.resLE source.val (i ⁻¹ᵁ source.val) le_rfl)
-  target_closed : IsClosedImmersion (i'.resLE target.val (i' ⁻¹ᵁ target.val) le_rfl)
+  source_closed : AlgebraicGeometry.IsClosedImmersion (i.resLE source.val (i ⁻¹ᵁ source.val) le_rfl)
+  target_closed : AlgebraicGeometry.IsClosedImmersion (i'.resLE target.val (i' ⁻¹ᵁ target.val) le_rfl)
 
-private lemma chart_preimage_le {Z X Z' X' : Scheme.{u}}
+private lemma chart_preimage_le {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
     (comm : f ≫ i' = i ≫ g) {U : X.Opens} {U' : X'.Opens}
     (hU : U ≤ g ⁻¹ᵁ U') : i ⁻¹ᵁ U ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ U') := by
-  simpa only [← Scheme.Hom.comp_preimage, ← comm] using i.preimage_mono hU
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← comm] using i.preimage_mono hU
 
-private lemma chart_app_square {Z X Z' X' : Scheme.{u}}
+private lemma chart_app_square {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
     (comm : f ≫ i' = i ≫ g) (C : ConormalChart i i' g) :
     i'.app C.target.val ≫ f.appLE (i' ⁻¹ᵁ C.target.val) (i ⁻¹ᵁ C.source.val)
         (chart_preimage_le i i' f g comm C.le_preimage) =
       g.appLE C.target.val C.source.val C.le_preimage ≫ i.app C.source.val := by
-  simp only [← Scheme.Hom.appLE_eq_app, Scheme.Hom.appLE_comp_appLE, comm]
+  simp only [← AlgebraicGeometry.Scheme.Hom.appLE_eq_app, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, comm]
 
 /-- Over an affine chart of a cartesian square the kernel ideal upstairs is generated by the
 kernel ideal downstairs. -/
-private lemma chart_ker_eq {Z X Z' X' : Scheme.{u}}
+private lemma chart_ker_eq {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (sq : IsPullback i f g i') (C : ConormalChart i i' g) :
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (sq : IsPullback i f g i') (C : ConormalChart i i' g) :
     Stacks.Conormal.chartIdeal i C.source =
       (Stacks.Conormal.chartIdeal i' C.target).map
         (g.appLE C.target.val C.source.val C.le_preimage).hom := by
-  have : IsClosedImmersion (i'.resLE C.target.val (i' ⁻¹ᵁ C.target.val) le_rfl) := C.target_closed
+  have : AlgebraicGeometry.IsClosedImmersion (i'.resLE C.target.val (i' ⁻¹ᵁ C.target.val) le_rfl) := C.target_closed
   exact ker_eq_map_ker_of_pushout
     (isPushout_appLE_of_closedRestriction i i' f g sq C.source C.target C.le_preimage)
     (app_surjective_of_closedRestriction i' C.target C.target_closed)
 
 /-- Every point of `Z` has a chart whose source lies in a prescribed neighbourhood `Q` of its image
 in `X` and whose target lies in a prescribed neighbourhood `P` of its image in `X'`. -/
-private lemma exists_chart_nbhd {Z X Z' X' : Scheme.{u}}
+private lemma exists_chart_nbhd {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) (z : Z)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) (z : Z)
     (Q : X.Opens) (hQ : i z ∈ Q) (P : X'.Opens) (hP : g (i z) ∈ P) :
     ∃ C : ConormalChart i i' g, i z ∈ C.source.val ∧ C.source.val ≤ Q ∧ C.target.val ≤ P := by
   have hz' : g (i z) ∈ P ⊓ i'.coborderRange := by
@@ -680,9 +682,9 @@ private lemma exists_chart_nbhd {Z X Z' X' : Scheme.{u}}
       isClosedImmersion_resLE_of_le_coborderRange i' U' (hU'.trans inf_le_right)⟩,
     hzU, hU.trans (inf_le_left.trans inf_le_left), hU'.trans inf_le_left⟩
 
-private lemma conormalChart_isBasis {Z X Z' X' : Scheme.{u}}
+private lemma conormalChart_isBasis {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
     Opens.IsBasis (Set.range fun C : ConormalChart i i' g => i ⁻¹ᵁ C.source.val) := by
   rw [Opens.isBasis_iff_nbhd]
   intro O z hz
@@ -691,9 +693,9 @@ private lemma conormalChart_isBasis {Z X Z' X' : Scheme.{u}}
   obtain ⟨C, hzC, hCU, -⟩ := exists_chart_nbhd i i' f g comm z U₀ hzU₀ ⊤ trivial
   exact ⟨i ⁻¹ᵁ C.source.val, ⟨C, rfl⟩, hzC, (i.preimage_mono hCU).trans hU₀O⟩
 
-private lemma exists_common_chart {Z X Z' X' : Scheme.{u}}
+private lemma exists_common_chart {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C D : ConormalChart i i' g) (z : Z)
     (hzC : z ∈ i ⁻¹ᵁ C.source.val) (hzD : z ∈ i ⁻¹ᵁ D.source.val) :
     ∃ E : ConormalChart i i' g,
@@ -704,9 +706,9 @@ private lemma exists_common_chart {Z X Z' X' : Scheme.{u}}
   exact ⟨E, hzE, hS.trans inf_le_left, hS.trans inf_le_right, hT.trans inf_le_left,
     hT.trans inf_le_right⟩
 
-private lemma exists_chart_over_open {Z X Z' X' : Scheme.{u}}
+private lemma exists_chart_over_open {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (W : Z'.Opens) (z : Z) (hz : f z ∈ W) :
     ∃ C : ConormalChart i i' g, z ∈ i ⁻¹ᵁ C.source.val ∧ i' ⁻¹ᵁ C.target.val ≤ W := by
   have hb := X'.isBasis_affineOpens.of_isInducing i'.isEmbedding.isInducing
@@ -721,25 +723,25 @@ private lemma exists_chart_over_open {Z X Z' X' : Scheme.{u}}
 
 /-- The pullback sheaf morphisms that are adjoint to the sectionwise canonical
 conormal algebra morphism of Tag 0634. -/
-structure CanonicalPullbackHom {Z X Z' X' : Scheme.{u}}
+structure CanonicalPullbackHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) where
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) where
   /-- The morphism `f^* (conormalPiece i' n) ⟶ conormalPiece i n` in degree `n`. -/
   hom (n : ℤ) :
-    (Scheme.Modules.pullback f).obj (conormalPiece i' n) ⟶ conormalPiece i n
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (conormalPiece i' n) ⟶ conormalPiece i n
   /-- The adjoint of `hom n` agrees on sections over `W` with the canonical conormal algebra
   morphism `conormalAlgebraHom i i' f g comm` in degree `n`. -/
   agrees (n : ℤ) (W : Z'.Opens) (a : Γ(conormalPiece i' n, W)) :
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) (hom n)).app W a =
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) (hom n)).app W a =
       (conormalAlgebraHom i i' f g comm).hom.map n
         (f ⁻¹ᵁ W) W le_rfl a
 
 /-- The canonical morphism of Tag 0634 in degree `n`, as a morphism into the pushforward
 along `f`. -/
-def canonicalPushforwardHom {Z X Z' X' : Scheme.{u}}
+def canonicalPushforwardHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) (n : ℤ) :
-    conormalPiece i' n ⟶ (Scheme.Modules.pushforward f).obj (conormalPiece i n) :=
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) (n : ℤ) :
+    conormalPiece i' n ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (conormalPiece i n) :=
   ⟨PresheafOfModules.homMk
     { app := fun W => AddCommGrpCat.ofHom
         (conormalHomSection i i' f (conormalAlgebraHom i i' f g comm).hom
@@ -761,36 +763,36 @@ def canonicalPushforwardHom {Z X Z' X' : Scheme.{u}}
 
 /-- The canonical homogeneous morphism, regarded as a map from the pullback
 of the source sheaf. -/
-noncomputable def canonicalPullbackHom {Z X Z' X' : Scheme.{u}}
+noncomputable def canonicalPullbackHom {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g) :
     CanonicalPullbackHom i i' f g comm where
-  hom n := ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm
+  hom n := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm
     (canonicalPushforwardHom i i' f g comm n)
-  agrees n W a := congrArg (fun ψ => (Scheme.Modules.Hom.app ψ W) a)
-    (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).apply_symm_apply
+  agrees n W a := congrArg (fun ψ => (AlgebraicGeometry.Scheme.Modules.Hom.app ψ W) a)
+    (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).apply_symm_apply
       (canonicalPushforwardHom i i' f g comm n))
 
-private lemma sectionMap_canonical {Z X Z' X' : Scheme.{u}}
+private lemma sectionMap_canonical {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (n : ℤ) (V : Z.Opens) (W : Z'.Opens) (h : V ≤ f ⁻¹ᵁ W)
     (a : Γ(conormalPiece i' n, W)) :
-    sectionMap f (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
+    sectionMap f (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
         ((canonicalPullbackHom i i' f g comm).hom n)) V W h a =
       conormalHomSection i i' f (conormalAlgebraHom i i' f g comm).hom n V W h a := by
-  have h2 : pushforwardSection f (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
+  have h2 : pushforwardSection f (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
         ((canonicalPullbackHom i i' f g comm).hom n)) W a =
       conormalHomSection i i' f (conormalAlgebraHom i i' f g comm).hom n (f ⁻¹ᵁ W) W le_rfl a :=
     (canonicalPullbackHom i i' f g comm).agrees n W a
   rw [sectionMap_apply, h2, conormalHomSection_restrict_target]
 
-private theorem conormalAlgebraMap_isIso_of_neg {Z X Z' X' : Scheme.{u}}
+private theorem conormalAlgebraMap_isIso_of_neg {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (n : ℤ) (hn : n < 0) :
     IsIso ((canonicalPullbackHom i i' f g comm).hom n) :=
-  ((Scheme.Modules.pullback f).map_isZero
+  ((AlgebraicGeometry.Scheme.Modules.pullback f).map_isZero
     ((Stacks.Conormal.conormalAlgebra i').negative_isZero n hn)).isIso
       ((Stacks.Conormal.conormalAlgebra i).negative_isZero n hn) _
 
@@ -798,9 +800,9 @@ private theorem conormalAlgebraMap_isIso_of_neg {Z X Z' X' : Scheme.{u}}
 
 /-- On an affine chart the degree-`n` sections of the conormal algebra are spanned by the image
 of the canonical morphism. -/
-private lemma conormalChart_span {Z X Z' X' : Scheme.{u}}
+private lemma conormalChart_span {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C : ConormalChart i i' g)
     (hker : Stacks.Conormal.chartIdeal i C.source =
       (Stacks.Conormal.chartIdeal i' C.target).map
@@ -831,9 +833,9 @@ private lemma conormalChart_span {Z X Z' X' : Scheme.{u}}
 /-- The canonical map on each homogeneous piece of the conormal algebra is
 locally surjective for a cartesian square of immersions. -/
 @[stacks 0635 "surjectivity"]
-theorem conormalAlgebraMap_epi {Z X Z' X' : Scheme.{u}}
+theorem conormalAlgebraMap_epi {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (sq : IsPullback i f g i') (n : ℤ) :
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (sq : IsPullback i f g i') (n : ℤ) :
     Epi ((canonicalPullbackHom i i' f g sq.w.symm).hom n) := by
   by_cases hn : n < 0
   · have : IsIso ((canonicalPullbackHom i i' f g sq.w.symm).hom n) :=
@@ -846,7 +848,7 @@ theorem conormalAlgebraMap_epi {Z X Z' X' : Scheme.{u}}
     (fun C => i' ⁻¹ᵁ C.target.val)
     (fun C => chart_preimage_le i i' f g sq.w.symm C.le_preimage) (fun C => ?_)
   have heq : (fun a => sectionMap f
-        (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
           ((canonicalPullbackHom i i' f g sq.w.symm).hom (n : ℤ)))
         (i ⁻¹ᵁ C.source.val) (i' ⁻¹ᵁ C.target.val)
         (chart_preimage_le i i' f g sq.w.symm C.le_preimage) a) =
@@ -861,11 +863,11 @@ theorem conormalAlgebraMap_epi {Z X Z' X' : Scheme.{u}}
 
 /-- The chart map `(I')ⁿ/(I')ⁿ⁺¹ ⟶ Γ(N, i⁻¹U)` attached to a morphism `ψ` out of the
 degree-`n` piece downstairs. -/
-private def chartLinearMap {Z X Z' X' : Scheme.{u}}
+private def chartLinearMap {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C : ConormalChart i i' g) (n : ℕ) {N : Z.Modules}
-    (ψ : conormalPiece i' (n : ℤ) ⟶ (Scheme.Modules.pushforward f).obj N)
+    (ψ : conormalPiece i' (n : ℤ) ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     [Module Γ(X', C.target.val) Γ(N, i ⁻¹ᵁ C.source.val)]
     (hs : ∀ (r : Γ(X', C.target.val)) (x : Γ(N, i ⁻¹ᵁ C.source.val)),
       r • x = (f.appLE (i' ⁻¹ᵁ C.target.val) (i ⁻¹ᵁ C.source.val)
@@ -881,11 +883,11 @@ private def chartLinearMap {Z X Z' X' : Scheme.{u}}
   map_smul' r a := by
     rw [RingHom.id_apply, chartSectionsEquiv_smul, sectionMap_smul, hs]
 
-private lemma chartLinearMap_mk {Z X Z' X' : Scheme.{u}}
+private lemma chartLinearMap_mk {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C : ConormalChart i i' g) (n : ℕ) {N : Z.Modules}
-    (ψ : conormalPiece i' (n : ℤ) ⟶ (Scheme.Modules.pushforward f).obj N)
+    (ψ : conormalPiece i' (n : ℤ) ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     [Module Γ(X', C.target.val) Γ(N, i ⁻¹ᵁ C.source.val)]
     (hs : ∀ (r : Γ(X', C.target.val)) (x : Γ(N, i ⁻¹ᵁ C.source.val)),
       r • x = (f.appLE (i' ⁻¹ᵁ C.target.val) (i ⁻¹ᵁ C.source.val)
@@ -900,9 +902,9 @@ private lemma chartLinearMap_mk {Z X Z' X' : Scheme.{u}}
 
 /-- On an affine chart of a cartesian square with `g` flat, the degree-`n` sections upstairs are
 the base change of those downstairs. -/
-private def chartBaseChangeEquiv {Z X Z' X' : Scheme.{u}}
+private def chartBaseChangeEquiv {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (C : ConormalChart i i' g) (n : ℕ)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (C : ConormalChart i i' g) (n : ℕ)
     [Algebra Γ(X', C.target.val) Γ(X, C.source.val)]
     [Module.Flat Γ(X', C.target.val) Γ(X, C.source.val)]
     (hker : Stacks.Conormal.chartIdeal i C.source =
@@ -919,9 +921,9 @@ private def chartBaseChangeEquiv {Z X Z' X' : Scheme.{u}}
       (Stacks.Conormal.chartIdeal i C.source) hker n).trans
     (chartDegreeEquiv i C.source C.source_closed n hs)
 
-private lemma chartBaseChangeEquiv_tmul_mk {Z X Z' X' : Scheme.{u}}
+private lemma chartBaseChangeEquiv_tmul_mk {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C : ConormalChart i i' g) (n : ℕ)
     [Algebra Γ(X', C.target.val) Γ(X, C.source.val)]
     [Module.Flat Γ(X', C.target.val) Γ(X, C.source.val)]
@@ -960,9 +962,9 @@ private lemma chartBaseChangeEquiv_tmul_mk {Z X Z' X' : Scheme.{u}}
     ⟨(a : Γ(X', C.target.val)), ha⟩ _ ?_).symm
   rw [← appLE_apply, ← halg]
 
-private lemma chartBaseChangeEquiv_tmul {Z X Z' X' : Scheme.{u}}
+private lemma chartBaseChangeEquiv_tmul {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (C : ConormalChart i i' g) (n : ℕ)
     [Algebra Γ(X', C.target.val) Γ(X, C.source.val)]
     [Module.Flat Γ(X', C.target.val) Γ(X, C.source.val)]
@@ -987,11 +989,11 @@ private lemma chartBaseChangeEquiv_tmul {Z X Z' X' : Scheme.{u}}
 
 /-- On an affine chart of a cartesian square with `g` flat, the canonical morphism admits a
 section compatible with any morphism `ψ` out of the degree-`n` piece downstairs. -/
-private lemma exists_chartDesc {Z X Z' X' : Scheme.{u}}
+private lemma exists_chartDesc {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] [Flat g] (sq : IsPullback i f g i')
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] [AlgebraicGeometry.Flat g] (sq : IsPullback i f g i')
     (C : ConormalChart i i' g) (n : ℕ) {N : Z.Modules}
-    (ψ : conormalPiece i' (n : ℤ) ⟶ (Scheme.Modules.pushforward f).obj N) :
+    (ψ : conormalPiece i' (n : ℤ) ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) :
     ∃ d : Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ C.source.val) →+ Γ(N, i ⁻¹ᵁ C.source.val),
       (∀ (r : Γ(Z, i ⁻¹ᵁ C.source.val)) a, d (r • a) = r • d a) ∧
       ∀ a, d (conormalHomSection i i' f (conormalAlgebraHom i i' f g sq.w.symm).hom (n : ℤ)
@@ -1051,14 +1053,14 @@ private lemma exists_chartDesc {Z X Z' X' : Scheme.{u}}
 
 /-- For a cartesian square with `g` flat, the canonical morphism in degree `n` admits a global
 section compatible with any morphism `ψ` out of the degree-`n` piece downstairs. -/
-private lemma exists_conormalDesc {Z X Z' X' : Scheme.{u}}
+private lemma exists_conormalDesc {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] [Flat g] (sq : IsPullback i f g i')
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] [AlgebraicGeometry.Flat g] (sq : IsPullback i f g i')
     (n : ℕ) {N : Z.Modules}
-    (ψ : conormalPiece i' (n : ℤ) ⟶ (Scheme.Modules.pushforward f).obj N) :
+    (ψ : conormalPiece i' (n : ℤ) ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) :
     ∃ r : conormalPiece i (n : ℤ) ⟶ N,
       ∀ (C : ConormalChart i i' g) a,
-        Scheme.Modules.Hom.app r (i ⁻¹ᵁ C.source.val)
+        AlgebraicGeometry.Scheme.Modules.Hom.app r (i ⁻¹ᵁ C.source.val)
           (conormalHomSection i i' f (conormalAlgebraHom i i' f g sq.w.symm).hom (n : ℤ)
             (i ⁻¹ᵁ C.source.val) (i' ⁻¹ᵁ C.target.val)
             (chart_preimage_le i i' f g sq.w.symm C.le_preimage) a) =
@@ -1090,7 +1092,7 @@ private lemma exists_conormalDesc {Z X Z' X' : Scheme.{u}}
     | zero => simp
     | add a b ha hb iha ihb => simp only [map_add, iha, ihb]
     | smul r a ha ih =>
-      rw [hs, N.map_smul, Scheme.Modules.map_smul, hs, ih]
+      rw [hs, N.map_smul, AlgebraicGeometry.Scheme.Modules.map_smul, hs, ih]
   have hn' (C D : ConormalChart i i' g) (h : i ⁻¹ᵁ D.source.val ≤ i ⁻¹ᵁ C.source.val)
       (a : Γ(conormalPiece i (n : ℤ), i ⁻¹ᵁ C.source.val)) :
       N.presheaf.map (homOfLE h).op (d C a) =
@@ -1109,24 +1111,24 @@ private lemma exists_conormalDesc {Z X Z' X' : Scheme.{u}}
     (conormalChart_isBasis i i' f g sq.w.symm) d hs hn'
   exact ⟨r, fun C a => (hr C _).trans (hd C a)⟩
 
-private lemma conormalDesc_comp {Z X Z' X' : Scheme.{u}}
+private lemma conormalDesc_comp {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (n : ℕ) {N : Z.Modules}
-    (ψ : conormalPiece i' (n : ℤ) ⟶ (Scheme.Modules.pushforward f).obj N)
+    (ψ : conormalPiece i' (n : ℤ) ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (r : conormalPiece i (n : ℤ) ⟶ N)
     (hr : ∀ (C : ConormalChart i i' g) a,
-      Scheme.Modules.Hom.app r (i ⁻¹ᵁ C.source.val)
+      AlgebraicGeometry.Scheme.Modules.Hom.app r (i ⁻¹ᵁ C.source.val)
         (conormalHomSection i i' f (conormalAlgebraHom i i' f g comm).hom (n : ℤ)
           (i ⁻¹ᵁ C.source.val) (i' ⁻¹ᵁ C.target.val)
           (chart_preimage_le i i' f g comm C.le_preimage) a) =
         sectionMap f ψ (i ⁻¹ᵁ C.source.val) (i' ⁻¹ᵁ C.target.val)
           (chart_preimage_le i i' f g comm C.le_preimage) a) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
       ((canonicalPullbackHom i i' f g comm).hom n ≫ r) = ψ := by
   classical
   rw [Adjunction.homEquiv_naturality_right]
-  apply Scheme.Modules.hom_ext
+  apply AlgebraicGeometry.Scheme.Modules.hom_ext
   intro W
   ext a
   choose C hzC hCW using fun z : f ⁻¹ᵁ W => exists_chart_over_open i i' f g comm W z z.property
@@ -1134,8 +1136,8 @@ private lemma conormalDesc_comp {Z X Z' X' : Scheme.{u}}
     (chart_preimage_le i i' f g comm (C z).le_preimage).trans (f.preimage_mono (hCW z))
   refine sections_ext_of_cover N (fun z : f ⁻¹ᵁ W => i ⁻¹ᵁ (C z).source.val) hVW
     (fun z hz => ⟨⟨z, hz⟩, hzC ⟨z, hz⟩⟩) fun z => ?_
-  have hchart : Scheme.Modules.Hom.app r (i ⁻¹ᵁ (C z).source.val)
-        (sectionMap f (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
+  have hchart : AlgebraicGeometry.Scheme.Modules.Hom.app r (i ⁻¹ᵁ (C z).source.val)
+        (sectionMap f (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
           ((canonicalPullbackHom i i' f g comm).hom (n : ℤ)))
           (i ⁻¹ᵁ (C z).source.val) W (hVW z) a) =
       sectionMap f ψ (i ⁻¹ᵁ (C z).source.val) W (hVW z) a := by
@@ -1149,20 +1151,20 @@ private lemma conormalDesc_comp {Z X Z' X' : Scheme.{u}}
 /-- Under flat base change the canonical map on every homogeneous piece is
 an isomorphism. -/
 @[stacks 0635 "flat isomorphism"]
-theorem conormalAlgebraMap_isIso_of_flat {Z X Z' X' : Scheme.{u}}
+theorem conormalAlgebraMap_isIso_of_flat {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] [Flat g]
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] [AlgebraicGeometry.Flat g]
     (sq : IsPullback i f g i') (n : ℤ) :
     IsIso ((canonicalPullbackHom i i' f g sq.w.symm).hom n) := by
   by_cases hn : n < 0
   · exact conormalAlgebraMap_isIso_of_neg i i' f g sq.w.symm n hn
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_not_gt hn)
-  let P := (Scheme.Modules.pullback f).obj (conormalPiece i' (n : ℤ))
+  let P := (AlgebraicGeometry.Scheme.Modules.pullback f).obj (conormalPiece i' (n : ℤ))
   let φ := (canonicalPullbackHom i i' f g sq.w.symm).hom (n : ℤ)
-  let ψ := ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) (𝟙 P)
+  let ψ := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _) (𝟙 P)
   obtain ⟨r, hr⟩ := exists_conormalDesc i i' f g sq n ψ
   have hφr : φ ≫ r = 𝟙 P :=
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).injective
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).injective
       (conormalDesc_comp i i' f g sq.w.symm n ψ r hr)
   have : Epi φ := conormalAlgebraMap_epi i i' f g sq n
   refine ⟨⟨r, hφr, ?_⟩⟩
@@ -1173,3 +1175,4 @@ theorem conormalAlgebraMap_isIso_of_flat {Z X Z' X' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

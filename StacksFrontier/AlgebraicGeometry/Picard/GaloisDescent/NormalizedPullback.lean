@@ -74,7 +74,8 @@ trivialisations (`he`). At a commuting square of pullbacks the first is
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open Scheme.Modules (pullbackComp pullbackCongr pullbackUnitIso)
+open _root_.AlgebraicGeometry.Scheme.Modules (pullbackComp pullbackCongr)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackUnitIso)
 
 universe u
 
@@ -245,17 +246,17 @@ end Normalization
 composite is named by a morphism and an equation. -/
 theorem pullbackUnitIso_compEq {V₁ V₂ V₃ : Scheme.{u}} (b : V₁ ⟶ V₂) (b' : V₂ ⟶ V₃)
     (bb' : V₁ ⟶ V₃) (hb : b ≫ b' = bb') :
-    (pullbackCompEq b b' bb' hb).hom.app (Scheme.unitModule V₃) ≫
+    (pullbackCompEq b b' bb' hb).hom.app (AlgebraicGeometry.Scheme.unitModule V₃) ≫
         (pullbackUnitIso bb').hom =
       (Scheme.Modules.pullback b).map (pullbackUnitIso b').hom ≫ (pullbackUnitIso b).hom := by
-  rw [← Scheme.Modules.pullbackUnitIso_comp_eq b b' bb' hb]
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq b b' bb' hb]
   simp [pullbackCompEq]
 
 /-- **The normalised isomorphism `p^* L ≅ p^* (a^* L)`** attached to a commuting square
 `p ≫ a = d = b ≫ p` and a trivialisation `t : p^* L ≅ 𝒪` of the restriction of `L`. -/
 def twistNormalizedIso (p : V ⟶ W) (a : W ⟶ W) (b : V ⟶ V) (dg : V ⟶ W) (h₁ : p ≫ a = dg)
     (h₂ : b ≫ p = dg) (L : W.Modules)
-    (t : (Scheme.Modules.pullback p).obj L ≅ Scheme.unitModule V) :
+    (t : (Scheme.Modules.pullback p).obj L ≅ AlgebraicGeometry.Scheme.unitModule V) :
     (Scheme.Modules.pullback p).obj L ≅
       (Scheme.Modules.pullback p).obj ((Scheme.Modules.pullback a).obj L) :=
   normalizedIso (pullbackCommIso p a b dg h₁ h₂) t (pullbackUnitIso b)
@@ -268,7 +269,7 @@ theorem twistNormalizedIso_mul (p : V ⟶ W) (a a' aa' : W ⟶ W) (b b' bb' : V 
     (d d' dd' : V ⟶ W) (ha : a ≫ a' = aa') (hb : b ≫ b' = bb')
     (h₁ : p ≫ a = d) (h₂ : b ≫ p = d) (h₁' : p ≫ a' = d') (h₂' : b' ≫ p = d')
     (h₁'' : p ≫ aa' = dd') (h₂'' : bb' ≫ p = dd') (L : W.Modules)
-    (t : (Scheme.Modules.pullback p).obj L ≅ Scheme.unitModule V)
+    (t : (Scheme.Modules.pullback p).obj L ≅ AlgebraicGeometry.Scheme.unitModule V)
     (φ : L ≅ (Scheme.Modules.pullback a).obj L)
     (φ' : L ≅ (Scheme.Modules.pullback a').obj L)
     (hφ : (Scheme.Modules.pullback p).mapIso φ = twistNormalizedIso p a b d h₁ h₂ L t)

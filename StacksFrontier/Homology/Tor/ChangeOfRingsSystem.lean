@@ -29,6 +29,7 @@ import StacksFrontier.Homology.HomologyColimit
 import StacksFrontier.RingTheory.Flat.Lazard
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -2508,3 +2509,4 @@ public theorem isIso_extensionMap_of_flat_algebra
 end TorChangeOfRings
 
 end
+end Stacks

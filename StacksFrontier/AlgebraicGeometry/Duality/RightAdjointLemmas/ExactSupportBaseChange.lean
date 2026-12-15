@@ -85,9 +85,10 @@ states it.
 * [Stacks Project, Tag 08I3](https://stacks.math.columbia.edu/tag/08I3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -226,3 +227,4 @@ theorem isIso_rightAdjointBaseChangeMap_iff
 end RingedSpaceModuleAdjunction.ClosedQuotientBaseChange
 
 end
+end Stacks

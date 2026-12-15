@@ -94,15 +94,17 @@ composition statements of Stacks 06Q3 are distinguished from their space-level c
 * [Stacks Project, Tag 0DQJ](https://stacks.math.columbia.edu/tag/0DQJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DQJ, part (1).** A 1-morphism of algebraic stacks over `S` which is locally of
 finite type and whose target is locally Noetherian is locally of finite presentation. Local
@@ -120,20 +122,20 @@ local finite presentation is the conclusion. -/
 theorem isLocallyOfFinitePresentation_of_isLocallyOfFiniteType
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hY : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyOfFinitePresentation B S hS f := by
   -- local Noetherianity is local in the smooth topology, being local in the fppf topology
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   -- every smooth algebraic-space chart of `𝒴` is locally Noetherian, by Stacks 04YF
   have hYchart : Stack.HasPropertyOnEverySpaceChart B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴 :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴 :=
     (Stack.exists_space_atlas_iff_forall_space B S hS
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1
       ((Stack.exists_scheme_atlas_iff_exists_space_atlas B S hS
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1 hY)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1 hY)
   -- a smooth diagram over `f`, whose top horizontal morphism is locally of finite type
   obtain ⟨U, V, hU, hV, a, b, h, ⟨η⟩, ha, hasu, hb, hh⟩ :=
     (Stack.hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
@@ -166,7 +168,7 @@ content and that is part (1). -/
 theorem isFinitePresentation_of_isFiniteType
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hY : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f)
     (hqs : Stack.AlgebraicStacks.IsQuasiSeparated B S hS f) :
     IsFinitePresentation B S hS f :=
@@ -175,3 +177,4 @@ theorem isFinitePresentation_of_isFiniteType
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

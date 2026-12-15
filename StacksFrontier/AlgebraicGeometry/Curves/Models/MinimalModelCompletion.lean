@@ -64,18 +64,18 @@ such that the subscheme cut out by `D.comap j` maps isomorphically onto the subs
 presented by `e'` followed by that isomorphism: the class of `𝒪_X(D)` pulls back along the flat
 `j` to that of `𝒪_Y(j⁻¹D)` ([Stacks, Tag 0C4U]), so both restrict to the same class on the
 curve. -/
-theorem IsExceptionalCurveOfFirstKind.of_comap_of_flat {X Y : Scheme.{u}} (j : Y ⟶ X) [Flat j]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.of_comap_of_flat {X Y : Scheme.{u}} (j : Y ⟶ X) [Flat j]
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
     (φ : (D.comap j).subscheme ⟶ D.subscheme) [IsIso φ]
     (hφ : φ ≫ D.subschemeι = (D.comap j).subschemeι ≫ j) {k : Type u} [Field k]
-    {e' : projectiveLineProj k ≅ (D.comap j).subscheme}
-    (hE : (D.comap j).IsExceptionalCurveOfFirstKind k e') :
-    D.IsExceptionalCurveOfFirstKind k (e' ≪≫ asIso φ) := by
+    {e' : Stacks.AlgebraicGeometry.projectiveLineProj k ≅ (D.comap j).subscheme}
+    (hE : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (D.comap j) k e')) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k (e' ≪≫ asIso φ)) := by
   have : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap j) :=
     Stacks.Divisors.isPullbackDefined_of_flat j D inferInstance
-  rw [isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
   have h := hE.pullbackPicardClass_invertibleSheaf
-  rw [← schemePullbackClass_picardClass j D] at h
+  rw [← Stacks.AlgebraicGeometry.Scheme.IdealSheafData.schemePullbackClass_picardClass j D] at h
   have hcomp : e'.hom ≫ (D.comap j).subschemeι ≫ j = (e' ≪≫ asIso φ).hom ≫ D.subschemeι := by
     rw [Iso.trans_hom, asIso_hom, Category.assoc, hφ]
   refine Eq.trans ?_ h
@@ -124,9 +124,9 @@ generic fibre of `q : Y ⟶ Spec R`, then `C ×_K K^` is the generic fibre of
 `Y ×_R R^ ⟶ Spec R^`: the square
 `C_{K^} ⟶ Y ×_R R^`, `C_{K^} ⟶ Spec K^`, over `Spec K^ ⟶ Spec R^` is cartesian. -/
 theorem isPullback_baseChange_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    {q : Y ⟶ Spec (.of R)} {eY : C ≅ pullback q (gR)}
+    {q : Y ⟶ Spec (.of R)} {eY : C ≅ Limits.pullback q (gR)}
     (he : eY.hom ≫ pullback.snd q (gR) = c) :
-    ∃ l : pullback c (gK) ⟶ pullback q (gΛ),
+    ∃ l : Limits.pullback c (gK) ⟶ Limits.pullback q (gΛ),
       IsPullback l (pullback.snd c (gK)) (pullback.snd q (gΛ)) (gΛK) := by
   have hcart : IsPullback (eY.hom ≫ pullback.fst q (gR)) c q (gR) :=
     IsPullback.of_iso_pullback ⟨by rw [Category.assoc, pullback.condition, ← he,
@@ -254,7 +254,7 @@ theorem isClosedImmersion_closedFibre_adicCompletion {Y : Scheme.{u}} (q : Y ⟶
 
 /-- Every point of `Y ×_R R^` over the closed point of `Spec R^` lies in its closed fibre. -/
 theorem exists_closedFibre_lift_adicCompletion {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
-    (y : (pullback q (gΛ) : Scheme.{u})) (hy : pullback.snd q (gΛ) y = closedPoint 𝓡) :
+    (y : (Limits.pullback q (gΛ) : Scheme.{u})) (hy : pullback.snd q (gΛ) y = closedPoint 𝓡) :
     ∃ a, pullback.fst (pullback.snd q (gΛ)) (Spec.map (CommRingCat.ofHom
       (algebraMap 𝓡 (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡))))) a = y := by
   have : Nontrivial (𝓡 ⧸ (maximalIdeal R).map (algebraMap R 𝓡)) := by
@@ -270,7 +270,7 @@ theorem exists_closedFibre_lift_adicCompletion {Y : Scheme.{u}} (q : Y ⟶ Spec 
 /-- Two points of `Y ×_R R^` over the closed point of `Spec R^` with the same image in `Y` are
 equal. -/
 theorem eq_of_base_fst_eq_of_closedPoint {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
-    {y₁ y₂ : (pullback q (gΛ) : Scheme.{u})} (h₁ : pullback.snd q (gΛ) y₁ = closedPoint 𝓡)
+    {y₁ y₂ : (Limits.pullback q (gΛ) : Scheme.{u})} (h₁ : pullback.snd q (gΛ) y₁ = closedPoint 𝓡)
     (h₂ : pullback.snd q (gΛ) y₂ = closedPoint 𝓡)
     (h : pullback.fst q (gΛ) y₁ = pullback.fst q (gΛ) y₂) : y₁ = y₂ := by
   obtain ⟨a₁, rfl⟩ := exists_closedFibre_lift_adicCompletion q y₁ h₁
@@ -285,14 +285,14 @@ theorem eq_of_base_fst_eq_of_closedPoint {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R
 
 /-- A morphism from a reduced scheme to `Spec R` with image the closed point factors through
 `Spec (R ⧸ 𝔪)`. -/
-theorem exists_comp_spec_quotient_eq {X : Scheme.{u}} [IsReduced X] (f : X ⟶ Spec (.of R))
+theorem exists_comp_spec_quotient_eq {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (f : X ⟶ Spec (.of R))
     (hf : ∀ x, f x = closedPoint R) :
     ∃ t' : X ⟶ Spec (.of (R ⧸ maximalIdeal R)),
       t' ≫ Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ maximalIdeal R))) = f := by
   set i := Spec.map (CommRingCat.ofHom (algebraMap R (R ⧸ maximalIdeal R)))
   have : IsClosedImmersion i := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   refine ⟨IsClosedImmersion.lift i f ?_, IsClosedImmersion.lift_fac _ _ _⟩
-  rw [Scheme.Hom.ker_eq_vanishingIdeal_closure_range f,
+  rw [AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range f,
     ← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
   intro y hy
   change y ∈ (i.ker.support : Set _)
@@ -322,7 +322,7 @@ theorem eq_closedPoint_of_spec_map_eq (y : Spec (.of 𝓡)) (hy : (gΛ) y = clos
 /-- The image in `Y` of a closed subscheme of `Y ×_R R^` lying over the closed point of
 `Spec R^` is closed. -/
 private theorem isClosed_range_subschemeι_comp_fst_adicCompletion {Y : Scheme.{u}}
-    (q : Y ⟶ Spec (.of R)) (D' : (pullback q (gΛ) : Scheme.{u}).IdealSheafData)
+    (q : Y ⟶ Spec (.of R)) (D' : (Limits.pullback q (gΛ) : Scheme.{u}).IdealSheafData)
     (hcl : ∀ d, pullback.snd q (gΛ) (D'.subschemeι d) = closedPoint 𝓡) :
     IsClosed (Set.range (D'.subschemeι ≫ pullback.fst q (gΛ))) := by
   set j := pullback.fst q (gΛ)
@@ -348,7 +348,7 @@ cut out a reduced closed subscheme of `Y ×_R R^` lying over the closed point of
 image `D` in `Y` (the scheme-theoretic image) pulls back to `D'`, and the subscheme of `D'` maps
 isomorphically onto that of `D`: the closed fibre of `Y ×_R R^` is that of `Y`. -/
 theorem exists_comap_eq_of_closedFibre {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
-    (D' : (pullback q (gΛ) : Scheme.{u}).IdealSheafData) [IsReduced D'.subscheme]
+    (D' : (Limits.pullback q (gΛ) : Scheme.{u}).IdealSheafData) [AlgebraicGeometry.IsReduced D'.subscheme]
     (hcl : ∀ d, pullback.snd q (gΛ) (D'.subschemeι d) = closedPoint 𝓡) :
     ∃ (D : Y.IdealSheafData) (φ : (D.comap (pullback.fst q (gΛ))).subscheme ⟶ D.subscheme),
       IsIso φ ∧ φ ≫ D.subschemeι = (D.comap (pullback.fst q (gΛ))).subschemeι ≫
@@ -361,9 +361,9 @@ theorem exists_comap_eq_of_closedFibre {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
   set D : Y.IdealSheafData := D'.map j
   have hDsupp : (D.support : Set Y) = Set.range g := by
     change (g.ker.support : Set Y) = _
-    rw [Scheme.Hom.support_ker_eq_closure_range g]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker_eq_closure_range g]
     exact hclosed.closure_eq
-  have : IsReduced D.subscheme := Scheme.Hom.isReduced_image g
+  have : AlgebraicGeometry.IsReduced D.subscheme := AlgebraicGeometry.Scheme.Hom.isReduced_image g
   have hqg : ∀ d, q (g d) = closedPoint R := fun d => by
     simp only [g, Scheme.Hom.comp_apply]
     rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply, hcl d]
@@ -388,7 +388,7 @@ theorem exists_comap_eq_of_closedFibre {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
   have hφ : φ ≫ D.subschemeι = (D.comap j).subschemeι ≫ j := by
     simp [φ]
   refine ⟨D, φ, inferInstance, hφ, ?_⟩
-  have : IsReduced (D.comap j).subscheme := isReduced_of_isOpenImmersion φ
+  have : AlgebraicGeometry.IsReduced (D.comap j).subscheme := isReduced_of_isOpenImmersion φ
   have hsupp : (D.comap j).support = D'.support := by
     apply SetLike.coe_injective
     rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage, hDsupp,
@@ -404,13 +404,13 @@ theorem exists_comap_eq_of_closedFibre {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
       exact ⟨d, eq_of_base_fst_eq_of_closedPoint q (hcl d) hy hd⟩
     · rintro ⟨d, rfl⟩
       exact ⟨d, rfl⟩
-  rw [Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme (D.comap j) _ hsupp,
-    ← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D' _ rfl]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme (D.comap j) _ hsupp,
+    ← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme D' _ rfl]
 
 /-- The structure morphism of the base change `Y ×_R R^` sends a point over the closed point of
 `Spec R^` to a point of `Y` over the closed point of `Spec R`. -/
 theorem base_fst_eq_closedPoint {Y : Scheme.{u}} (q : Y ⟶ Spec (.of R))
-    (y : (pullback q (gΛ) : Scheme.{u}))
+    (y : (Limits.pullback q (gΛ) : Scheme.{u}))
     (hy : pullback.snd q (gΛ) y = closedPoint 𝓡) :
     q (pullback.fst q (gΛ) y) = closedPoint R := by
   rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply, hy]
@@ -422,17 +422,17 @@ closed point of `Spec R^` the local ring of `Y ×_R R^` has the completion of th
 completion is; at a point over the generic point it is a local ring of the smooth curve
 `C ×_K K^`. -/
 theorem isRegular_pullback_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spec (.of K)) [Smooth c]
-    {q : Y ⟶ Spec (.of R)} [LocallyOfFiniteType q] {eY : C ≅ pullback q (gR)}
-    (he : eY.hom ≫ pullback.snd q (gR) = c) (hY : IsRegular Y) :
-    IsRegular (pullback q (gΛ)) := by
+    {q : Y ⟶ Spec (.of R)} [LocallyOfFiniteType q] {eY : C ≅ Limits.pullback q (gR)}
+    (he : eY.hom ≫ pullback.snd q (gR) = c) (hY : AlgebraicGeometry.IsRegular Y) :
+    AlgebraicGeometry.IsRegular (Limits.pullback q (gΛ)) := by
   obtain ⟨l, hl⟩ := isPullback_baseChange_adicCompletion c he
-  obtain ⟨-, hYs⟩ := (isRegular_iff_regular_stalks Y).1 hY
-  have : IsLocallyNoetherian (pullback q (gΛ)) :=
+  obtain ⟨-, hYs⟩ := (AlgebraicGeometry.isRegular_iff_regular_stalks Y).1 hY
+  have : IsLocallyNoetherian (Limits.pullback q (gΛ)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd q (gΛ))
-  refine (isRegular_iff_regular_stalks _).2 ⟨inferInstance, fun y => ?_⟩
+  refine (AlgebraicGeometry.isRegular_iff_regular_stalks _).2 ⟨inferInstance, fun y => ?_⟩
   by_cases hy : pullback.snd q (gΛ) y = closedPoint 𝓡
   · have hfg : (maximalIdeal R).FG := (IsNoetherian.noetherian _)
-    obtain ⟨e, -⟩ := stalkMap_adicCompletion_isomorphism R hfg Y q y
+    obtain ⟨e, -⟩ := AlgebraicGeometry.stalkMap_adicCompletion_isomorphism R hfg Y q y
       (base_fst_eq_closedPoint q y hy)
     have := hYs (pullback.fst q (gΛ) y)
     have : IsRegularLocalRing (AdicCompletion
@@ -450,15 +450,15 @@ of `C ×_K K^` over the completion `R^`: it is a proper model of `C_{K^}`, it is
 (`isRegular_pullback_adicCompletion`), and an exceptional curve of the first kind on it lies in
 the closed fibre, which is that of `Y`, and descends to one on `Y`. -/
 theorem isMinimalModel_pullback_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] [IsProper c] [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    {q : Y ⟶ Spec (.of R)} {eY : C ≅ pullback q (gR)} (hY : IsMinimalModel c q eY) :
-    ∃ e' : pullback c (gK) ≅ pullback (pullback.snd q (gΛ)) (gΛK),
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] [IsProper c] [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
+    {q : Y ⟶ Spec (.of R)} {eY : C ≅ Limits.pullback q (gR)} (hY : IsMinimalModel c q eY) :
+    ∃ e' : Limits.pullback c (gK) ≅ Limits.pullback (pullback.snd q (gΛ)) (gΛK),
       IsMinimalModel (pullback.snd c (gK)) (pullback.snd q (gΛ)) e' := by
   obtain ⟨hproj, hH0, ⟨hflat, hlft, hqc, hce⟩, hprop, hreg, hnoexc⟩ := hY
   obtain ⟨l, hl⟩ := isPullback_baseChange_adicCompletion c hce
   have hproj' : Stacks.HProjective.IsHProjective (pullback.snd c (gK)) :=
-    (isProjective_iff_isProjectiveMorphism_of_isAffine _).mp
-      (IsProjective.pullback_snd (gK) ((isProjective_iff_isProjectiveMorphism_of_isAffine c).mpr
+    (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).mp
+      (AlgebraicGeometry.IsProjective.pullback_snd (gK) ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mpr
         hproj))
   have hreg' := isRegular_pullback_adicCompletion c hce hreg
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
@@ -470,7 +470,7 @@ theorem isMinimalModel_pullback_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spe
       π := π, uniformizer := hπ, curveProjective := hproj }
   let S' : RegularProperModelSituation.{u} :=
     { R := 𝓡, K := 𝓚, k := IsLocalRing.ResidueField 𝓡, residueEquiv := AlgEquiv.refl,
-      C := pullback c (gK), C_to_K := pullback.snd c (gK), X := pullback q (gΛ),
+      C := Limits.pullback c (gK), C_to_K := pullback.snd c (gK), X := Limits.pullback q (gΛ),
       X_to_R := pullback.snd q (gΛ), regular := hreg',
       genericFiberIso := hl.isoPullback, genericFiberIso_over_K := hl.isoPullback_hom_snd,
       π := algebraMap R 𝓡 π,
@@ -490,7 +490,7 @@ theorem isMinimalModel_pullback_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spe
         (Spec.map (CommRingCat.ofHom (algebraMap 𝓡 (IsLocalRing.ResidueField 𝓡))))) z =
           closedPoint _ from Subsingleton.elim _ _]
     exact IsLocalRing.comap_closedPoint (IsLocalRing.residue 𝓡)
-  have := isIntegral_subscheme_of_iso_projectiveLineProj D' κ ε
+  have := AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D' κ ε
   obtain ⟨D, φ, _, hφ, rfl⟩ := exists_comap_eq_of_closedFibre q D' hcl
   obtain ⟨Z, hZ⟩ := S.exists_eq_specialFiberComponentIdeal_of_iso_projectiveLineProj D κ
     (ε ≪≫ asIso φ)
@@ -501,7 +501,7 @@ theorem isMinimalModel_pullback_adicCompletion {C Y : Scheme.{u}} (c : C ⟶ Spe
     rw [AlgebraicGeometry.Flat.SpecMap_iff, CommRingCat.hom_ofHom]
     exact RingHom.flat_algebraMap_iff.mpr inferInstance
   exact hnoexc ⟨κ, hκ, D, _,
-    Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.of_comap_of_flat _ D φ hφ hE⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.of_comap_of_flat _ D φ hφ hE⟩
 
 end Stacks.Models
 

@@ -99,7 +99,7 @@ variable {X : Scheme.{u}}
 
 /-- A coherent subobject whose support is nowhere dense in the support of `F`. -/
 def IsNowhereDenseCoherentSubobject (F : X.Modules) (K : Subobject F) : Prop :=
-  (K : X.Modules).IsCoherent ∧
+  (Root.SheafOfModules.IsCoherent (K : X.Modules)) ∧
     IsNowhereDense
       {x : ↥((⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp) |
         (x : X) ∈
@@ -136,20 +136,20 @@ private theorem dense_setOf_notMem_supp_of_isNowhereDenseCoherentSubobject {F : 
 nowhere dense in the support of `F` have a greatest member. -/
 @[stacks 02OL "greatest subsheaf"]
 theorem exists_greatest_isNowhereDenseCoherentSubobject [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ K : Subobject F,
       IsNowhereDenseCoherentSubobject F K ∧
         ∀ L : Subobject F, IsNowhereDenseCoherentSubobject F L → L ≤ K := by
   classical
   let SF : Set X := (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf X.toRingedSpace).supp
   let S : Set (Subobject F) := {L | IsNowhereDenseCoherentSubobject F L}
-  have hSFclosed : IsClosed SF := isClosed_supp_of_isFiniteType F ‹F.IsCoherent›.isFiniteType
+  have hSFclosed : IsClosed SF := isClosed_supp_of_isFiniteType F ‹(Root.SheafOfModules.IsCoherent F)›.isFiniteType
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨K, hKG, hKqc, hKmax⟩ :=
     exists_largest_quasicoherent_subobject F hFqc (sSup S : Subobject F)
-  have hKcoh : (K : X.Modules).IsCoherent :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (K : X.Modules)) :=
     @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent X _ F
-      (K : X.Modules) ‹F.IsCoherent› hKqc K.arrow inferInstance
+      (K : X.Modules) ‹(Root.SheafOfModules.IsCoherent F)› hKqc K.arrow inferInstance
   have hKnd : IsNowhereDense
       {x : ↥SF | (x : X) ∈
         (⟨(K : X.Modules).val, (K : X.Modules).isSheaf⟩ :
@@ -213,7 +213,7 @@ theorem exists_greatest_isNowhereDenseCoherentSubobject [IsLocallyNoetherian X]
 
 /-- **Stacks Project, Tag 02OL, part (1).** The quotient has the same support. -/
 @[stacks 02OL "part (1): support of the quotient"]
-theorem supp_cokernel_eq [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+theorem supp_cokernel_eq [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K) :
     (⟨(cokernel K.arrow).val, (cokernel K.arrow).isSheaf⟩ :
       RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
@@ -226,7 +226,7 @@ theorem supp_cokernel_eq [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] 
     RingedSpace.ModuleSheaf X.toRingedSpace).supp
   have hQclosed : IsClosed SQ :=
     isClosed_supp_of_isFiniteType _
-      (isFiniteType_cokernel_arrow ‹F.IsCoherent›.isFiniteType K)
+      (isFiniteType_cokernel_arrow ‹(Root.SheafOfModules.IsCoherent F)›.isFiniteType K)
   have hSdense : Dense {x : ↥SF | (x : X) ∉ SK} :=
     dense_setOf_notMem_supp_of_isNowhereDenseCoherentSubobject hK
   have himage : Subtype.val '' {x : ↥SF | (x : X) ∉ SK} ⊆ SQ := by
@@ -243,7 +243,7 @@ theorem supp_cokernel_eq [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] 
 subobject has no embedded associated points. -/
 @[stacks 02OL "part (2): no embedded associated points"]
 theorem cokernel_hasNoEmbeddedAssociatedPoints [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (K : Subobject F)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K)
     (hmax : ∀ L : Subobject F, IsNowhereDenseCoherentSubobject F L → L ≤ K) :
     HasNoEmbeddedAssociatedPoints (cokernel K.arrow) := by
@@ -255,9 +255,9 @@ theorem cokernel_hasNoEmbeddedAssociatedPoints [IsLocallyNoetherian X]
   have hQqc : Q.IsQuasicoherent :=
     @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel _ _ _ K.arrow
       hKqc hFqc
-  have hQcoh : Q.IsCoherent :=
+  have hQcoh : (Root.SheafOfModules.IsCoherent Q) :=
     @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_epi_of_isQuasicoherent X _ F Q
-      ‹F.IsCoherent› hQqc (cokernel.π K.arrow) coequalizer.π_epi
+      ‹(Root.SheafOfModules.IsCoherent F)› hQqc (cokernel.π K.arrow) coequalizer.π_epi
   intro x hx
   have hxng := (@AlgebraicGeometry.isEmbeddedAssociatedPoint_iff_not_genericPoint X _ Q hQcoh
     x).mp hx
@@ -276,7 +276,7 @@ theorem cokernel_hasNoEmbeddedAssociatedPoints [IsLocallyNoetherian X]
   let Z : Set X := closure ({x} : Set X)
   have hZnd : IsNowhereDense {y : ↥SF | (y : X) ∈ Z} :=
     isNowhereDense_setOf_mem_closure_singleton SF
-      (isClosed_supp_of_isFiniteType F ‹F.IsCoherent›.isFiniteType) hxSF hng
+      (isClosed_supp_of_isFiniteType F ‹(Root.SheafOfModules.IsCoherent F)›.isFiniteType) hxSF hng
   let H := Scheme.Modules.supportedSectionsSubmodule Z Q
   let HM : X.Modules := H.toSheafOfModules
   let hι : HM ⟶ Q := H.ι
@@ -294,9 +294,9 @@ theorem cokernel_hasNoEmbeddedAssociatedPoints [IsLocallyNoetherian X]
   have hLqc : (L : X.Modules).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       (Subobject.underlyingIso (kernel.ι f)).symm hkerqc
-  have hLcoh : (L : X.Modules).IsCoherent :=
+  have hLcoh : (Root.SheafOfModules.IsCoherent (L : X.Modules)) :=
     @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent X _ F
-      (L : X.Modules) ‹F.IsCoherent› hLqc L.arrow inferInstance
+      (L : X.Modules) ‹(Root.SheafOfModules.IsCoherent F)› hLqc L.arrow inferInstance
   have hLcond : L.arrow ≫ f = 0 := by
     dsimp only [L]
     rw [← Subobject.underlyingIso_hom_comp_eq_mk]
@@ -360,7 +360,7 @@ theorem cokernel_hasNoEmbeddedAssociatedPoints [IsLocallyNoetherian X]
 /-- **Stacks Project, Tag 02OL, part (3).** The canonical quotient map becomes an isomorphism on
 a dense open meeting the support densely. -/
 @[stacks 02OL "part (3): agreement on a dense open"]
-theorem exists_denseOpen_cokernel_iso [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+theorem exists_denseOpen_cokernel_iso [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (K : Subobject F) (hK : IsNowhereDenseCoherentSubobject F K) :
     ∃ U : X.Opens,
       Dense (U : Set X) ∧

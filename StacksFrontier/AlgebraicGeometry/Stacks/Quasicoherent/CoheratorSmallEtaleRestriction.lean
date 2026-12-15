@@ -73,13 +73,15 @@ rings does not depend on the name.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive Opposite
 
 universe v v₁ u₁ u w m
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
   {M N : PresheafOfModules.{v} R} (φ : M ⟶ N)
@@ -139,7 +141,7 @@ of `𝒳` at `x`, and forget the structure morphism.
 This is the functor `AlgebraicGeometry.Stack.presheafPullback` precomposes with; it is named here
 so that the objects of `𝒳` the restriction evaluates at can be spoken about. -/
 def smallEtaleToStack {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳) :
     SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) ⥤ 𝒳 :=
   letI := isEquivalence_overPost B S hS p hp x
   smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x) ⋙
@@ -148,7 +150,7 @@ def smallEtaleToStack {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ Bi
 /-- The restriction of a presheaf to the small étale site of **Stacks 06W1** is precomposition
 with `AlgebraicGeometry.Stack.smallEtaleToStack`. -/
 theorem restrictToSmallEtale_eq {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     {A : Type*} [Category A] (F : 𝒳ᵒᵖ ⥤ A) :
     restrictToSmallEtale B E h S hS p hp x F =
       (smallEtaleToStack B E h S hS p hp x).op ⋙ F :=
@@ -183,7 +185,7 @@ theorem flatObject_smallEtaleToStack_obj {𝒳 : AlgebraicStacks.{u, w} B S hS}
 `AlgebraicGeometry.Stack.restrictModuleToSmallEtale`; naming the functor makes the restriction of
 a *map* of modules available. -/
 def restrictModuleFunctorToSmallEtale {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj ⥤
       PresheafOfModules.{m}
@@ -196,7 +198,7 @@ def restrictModuleFunctorToSmallEtale {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
 /-- On objects, `AlgebraicGeometry.Stack.restrictModuleFunctorToSmallEtale` is the restriction of
 **Stacks 06WJ**. -/
 theorem restrictModuleFunctorToSmallEtale_obj {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj) :
     (restrictModuleFunctorToSmallEtale B E h S hS p hp x τ hτ).obj F =
@@ -242,3 +244,4 @@ theorem isIso_restrictModuleFunctorToSmallEtale_map_of_isParasitic
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

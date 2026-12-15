@@ -67,7 +67,7 @@ heartbeat budget.
 
 open CategoryTheory
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.RelativeVeryAmple
 

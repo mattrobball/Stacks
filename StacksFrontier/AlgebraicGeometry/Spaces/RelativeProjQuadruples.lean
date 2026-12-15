@@ -126,11 +126,12 @@ the same thing as an element of `X(T)`.
 * [Stacks Project, Tag 01NX](https://stacks.math.columbia.edu/tag/01NX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u
@@ -252,3 +253,4 @@ end GradedAlgebraPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,12 +87,12 @@ def gradedSectionRingHom :
       (conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val) :=
   DirectSum.toSemiring
     (fun n => (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n).comp
-      ((affineSectionsEquiv i U hU).equiv n).toAddMonoidHom)
+      ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n).toAddMonoidHom)
     ((congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) 0)
-      (affineSectionsEquiv i U hU).map_one).trans (DirectSum.one_def _).symm)
+      (AlgebraicGeometry.affineSectionsEquiv i U hU).map_one).trans (DirectSum.one_def _).symm)
     (fun {n m} a b =>
       (congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) (n + m))
-        ((affineSectionsEquiv i U hU).map_mul n m a b)).trans (DirectSum.of_mul_of _ _).symm)
+        ((AlgebraicGeometry.affineSectionsEquiv i U hU).map_mul n m a b)).trans (DirectSum.of_mul_of _ _).symm)
 
 /-- On the degree-`n` summand, `gradedSectionRingHom` is the degree-`n` identification. -/
 theorem gradedSectionRingHom_of (n : ℕ)
@@ -100,7 +100,7 @@ theorem gradedSectionRingHom_of (n : ℕ)
     gradedSectionRingHom i U hU
         (DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) k) n x) =
       DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n
-        ((affineSectionsEquiv i U hU).equiv n x) :=
+        ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n x) :=
   DirectSum.toSemiring_of _ _ _ n x
 
 /-- The class of `a ∈ Iⁿ` goes to the homogeneous section of degree `n` that it names. -/
@@ -109,18 +109,18 @@ theorem gradedSectionRingHom_classOfPow (n : ℕ) (a : ↥(chartIdeal i U ^ n)) 
       DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n
         ((conormalAlgebra i).localMap U hU n a) :=
   (gradedSectionRingHom_of i U hU n _).trans
-    (congrArg _ ((affineSectionsEquiv i U hU).map_mk n _))
+    (congrArg _ ((AlgebraicGeometry.affineSectionsEquiv i U hU).map_mk n _))
 
 /-- `gradedSectionRingHom` is the degreewise identification, summand by summand. -/
 theorem gradedSectionRingHom_apply_eq (z : AssociatedGraded.gradedRing (chartIdeal i U)) :
     gradedSectionRingHom i U hU z =
-      DFinsupp.mapRange.addEquiv (fun n => (affineSectionsEquiv i U hU).equiv n) z := by
+      DFinsupp.mapRange.addEquiv (fun n => (AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n) z := by
   induction z using DirectSum.induction_on with
   | zero => exact (map_zero (gradedSectionRingHom i U hU)).trans (map_zero _).symm
   | of n x =>
       rw [gradedSectionRingHom_of]
       exact (DFinsupp.mapRange_single
-        (hf := fun k => ((affineSectionsEquiv i U hU).equiv k).map_zero)).symm
+        (hf := fun k => ((AlgebraicGeometry.affineSectionsEquiv i U hU).equiv k).map_zero)).symm
   | add z z' hz hz' =>
       exact (map_add (gradedSectionRingHom i U hU) z z').trans
         ((congrArg₂ (· + ·) hz hz').trans (map_add _ _ _).symm)
@@ -128,7 +128,7 @@ theorem gradedSectionRingHom_apply_eq (z : AssociatedGraded.gradedRing (chartIde
 /-- `gradedSectionRingHom` is bijective. -/
 theorem bijective_gradedSectionRingHom : Function.Bijective (gradedSectionRingHom i U hU) := by
   have h : ⇑(gradedSectionRingHom i U hU) =
-      ⇑(DFinsupp.mapRange.addEquiv (fun n => (affineSectionsEquiv i U hU).equiv n)) :=
+      ⇑(DFinsupp.mapRange.addEquiv (fun n => (AlgebraicGeometry.affineSectionsEquiv i U hU).equiv n)) :=
     funext (gradedSectionRingHom_apply_eq i U hU)
   rw [h]
   exact (DFinsupp.mapRange.addEquiv _).bijective
@@ -168,9 +168,9 @@ theorem gradedSectionRingHom_gradeZero (r : Γ(X, U)) :
       r • (GradedMonoid.GOne.one :
         AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) 0) :=
     congrArg (AssociatedGraded.mk (chartIdeal i U) 0) (Subtype.ext (mul_one r).symm)
-  rw [hmk, (affineSectionsEquiv i U hU).map_smul]
+  rw [hmk, (AlgebraicGeometry.affineSectionsEquiv i U hU).map_smul]
   exact congrArg (fun y => (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from
-    (i.app U).hom r) • y) (affineSectionsEquiv i U hU).map_one
+    (i.app U).hom r) • y) (AlgebraicGeometry.affineSectionsEquiv i U hU).map_one
 
 /-- **The identification commutes with restriction to a smaller chart**, on classes. -/
 theorem gradedSectionRingHom_restrict_classOfPow (V : X.affineOpens)

@@ -43,12 +43,13 @@ one, so the criterion transfers along that equivalence.
 * [Stacks Project, Tag 0F19](https://stacks.math.columbia.edu/tag/0F19)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.SmallAffineZariski.trivialModulesToAlmostChaotic_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.MayerVietoris Stacks.Sites.CoarserTopology
 
 universe u
@@ -56,6 +57,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.SmallAffineZariski
+open scoped _root_.AlgebraicGeometry
 
 section Transfer
 
@@ -71,7 +73,7 @@ right derived functor of a functor `H` identified with `F ⋙ G`. -/
 private def compDerivedUnit :
     H.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ RF ⋙ G.mapDerivedCategory :=
-  (Functor.mapHomotopyCategoryQhCompMapDerivedCategoryIso F G H iso).hom ≫
+  (CategoryTheory.Functor.mapHomotopyCategoryQhCompMapDerivedCategoryIso F G H iso).hom ≫
     Functor.whiskerRight unit G.mapDerivedCategory ≫ (Functor.associator _ _ _).hom
 
 /-- A right derived functor of `F`, followed by an exact equivalence `G`, is a right derived
@@ -81,7 +83,7 @@ private lemma isRightDerivedFunctor_compDerivedUnit
     (RF ⋙ G.mapDerivedCategory).IsRightDerivedFunctor
       (compDerivedUnit F G H iso RF unit)
       (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) := by
-  have : G.mapDerivedCategory.IsEquivalence := Functor.isEquivalence_mapDerivedCategory G
+  have : G.mapDerivedCategory.IsEquivalence := CategoryTheory.Functor.isEquivalence_mapDerivedCategory G
   have : (RF ⋙ G.mapDerivedCategory).IsRightDerivedFunctor
       (Functor.whiskerRight unit G.mapDerivedCategory ≫ (Functor.associator _ _ _).hom)
       (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) := by
@@ -89,12 +91,12 @@ private lemma isRightDerivedFunctor_compDerivedUnit
     exact (Functor.isLeftKanExtension_postcompose₂_iff RF unit G.mapDerivedCategory).mpr
       (Functor.IsRightDerivedFunctor.isLeftKanExtension RF unit
         (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)))
-  exact Functor.isRightDerivedFunctor_of_iso _ _ _
-    (Functor.mapHomotopyCategoryQhCompMapDerivedCategoryIso F G H iso)
+  exact CategoryTheory.Functor.isRightDerivedFunctor_of_iso _ _ _
+    (CategoryTheory.Functor.mapHomotopyCategoryQhCompMapDerivedCategoryIso F G H iso)
 
 end Transfer
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (O : Sheaf (topology B S hS) CommRingCat.{u + 1})
   (Rε : DerivedCategory (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite B S hS O).O)) ⥤
@@ -234,9 +236,9 @@ theorem essImage_iff_isZero_derivedSections_and_isCSquareIso
             sq).IsCSquareIso K) := by
   have descent := essImage_almostChaotic_iff_isCSquareIso B S hS O Rε η
     ((trivialModulesToAlmostChaoticDerived B S hS O).obj K)
-    (Functor.plus_mapDerivedCategory_obj (trivialModulesToAlmostChaotic B S hS O) K hK)
+    (CategoryTheory.Functor.plus_mapDerivedCategory_obj (trivialModulesToAlmostChaotic B S hS O) K hK)
   have hequiv : (trivialModulesToAlmostChaoticDerived B S hS O).IsEquivalence :=
-    Functor.isEquivalence_mapDerivedCategory (trivialModulesToAlmostChaotic B S hS O)
+    CategoryTheory.Functor.isEquivalence_mapDerivedCategory (trivialModulesToAlmostChaotic B S hS O)
   refine ⟨fun himage => ⟨fun sq U hU =>
     (isZero_derivedSections_of_isEmpty B S hS O sq U hU).obj K, fun sq hsq => ?_⟩, ?_⟩
   · refine (isCSquareIso_trivial_iff_almostChaotic B S hS O sq K).mpr (descent.mp ?_ ⟨sq, hsq⟩)
@@ -252,3 +254,4 @@ theorem essImage_iff_isZero_derivedSections_and_isCSquareIso
 end AlgebraicGeometry.SmallAffineZariski
 
 end
+end Stacks

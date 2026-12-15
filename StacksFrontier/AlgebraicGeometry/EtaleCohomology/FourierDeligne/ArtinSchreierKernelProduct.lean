@@ -45,8 +45,8 @@ variable (k : Type u) [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k
 
 /-- **The geometric fibres of the Artin–Schreier cover are nonempty**: over an algebraically
 closed field the polynomial `T^q - T - g(s̄)`, of derivative `-1`, has a root. -/
-theorem nonempty_finiteEtaleFiber_cover (s : GeometricPoint (Spec (.of A))) :
-    Nonempty ((finiteEtaleFiberFunctor s).obj (cover k A g)) := by
+theorem nonempty_finiteEtaleFiber_cover (s : AlgebraicGeometry.GeometricPoint (Spec (.of A))) :
+    Nonempty ((AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) := by
   let φ : A →+* s.residueField := (Spec.preimage s.hom).hom
   have hd : derivative ((poly k g).map φ) = -1 := by
     rw [derivative_map, derivative_poly, Polynomial.map_neg, Polynomial.map_one]
@@ -67,17 +67,17 @@ theorem nonempty_finiteEtaleFiber_cover (s : GeometricPoint (Spec (.of A))) :
 
 variable {A' : Type u} [CommRing A'] [Algebra k A'] (φ : A →ₐ[k] A')
   [ConnectedSpace (Spec (.of A))] [ConnectedSpace (Spec (.of A'))]
-  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-  (hX : schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : schemeSizeBelow B.cutoff (Spec (.of A')))
+  (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A))) (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A')))
 
 /-- T4 (c) with the base point and the function given up to equality: the inverse image of
 `L_ψ(g)` (base point `x̄`) along `Spec φ` is `L_ψ(g')` (base point `ȳ`) when `x̄` is the image of
 `ȳ` and `φ g = g'`. -/
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_of_eq
-    {x : GeometricPoint (Spec (.of A))} (y : GeometricPoint (Spec (.of A')))
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
     (hy : y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)) = x)
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) {g' : A'} (hg : φ g = g')
-    (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' g')) :
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) {g' : A'} (hg : φ g = g')
+    (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' g')) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ (Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅
       artinSchreierLevelSheaf k A' g' Λ ψ B hX' y p₀') := by
@@ -89,10 +89,10 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 /-- T4 (d) with the sum given up to equality: `L_ψ(g₁) ⊗ L_ψ(g₂) ≅ L_ψ(g₃)` when
 `g₁ + g₂ = g₃`. -/
 theorem nonempty_artinSchreierLevelSheaf_tensor_iso_of_add_eq (g₁ g₂ g₃ : A) (h : g₁ + g₂ = g₃)
-    (x : GeometricPoint (Spec (.of A)))
-    (p₁ : (finiteEtaleFiberFunctor x).obj (cover k A g₁))
-    (p₂ : (finiteEtaleFiberFunctor x).obj (cover k A g₂))
-    (p₃ : (finiteEtaleFiberFunctor x).obj (cover k A g₃)) :
+    (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g₁))
+    (p₂ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g₂))
+    (p₃ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g₃)) :
     Nonempty (artinSchreierLevelSheaf k A g₁ Λ ψ B hX x p₁ ⊗
         artinSchreierLevelSheaf k A g₂ Λ ψ B hX x p₂ ≅
       artinSchreierLevelSheaf k A g₃ Λ ψ B hX x p₃) := by
@@ -105,10 +105,10 @@ variable {Y : Scheme.{u}} (e : Y ⟶ Spec (.of A'))
 
 /-- The inverse image of `L_ψ(g)` along `e ≫ Spec φ` is that of `L_ψ(φ g)` along `e`. -/
 private theorem nonempty_etaleModuleInverseImage_comp_iso_artinSchreierLevelSheaf
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A')))
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
     (hy : y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)) = x)
-    (q : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
+    (q : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k A' (φ g))) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ
         (e ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))).obj
           (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅
@@ -129,8 +129,8 @@ theorem nonempty_tensor_etaleModuleInverseImage_artinSchreierLevelSheaf_iso
     (hh₁ : h₁ = e ≫ Spec.map (CommRingCat.ofHom φ₁.toRingHom))
     (hh₂ : h₂ = e ≫ Spec.map (CommRingCat.ofHom φ₂.toRingHom))
     (hh₃ : h₃ = e ≫ Spec.map (CommRingCat.ofHom φ₃.toRingHom))
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A')))
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
     (hy₁ : y.map (Spec.map (CommRingCat.ofHom φ₁.toRingHom)) = x)
     (hy₂ : y.map (Spec.map (CommRingCat.ofHom φ₂.toRingHom)) = x)
     (hy₃ : y.map (Spec.map (CommRingCat.ofHom φ₃.toRingHom)) = x) :
@@ -160,8 +160,8 @@ include hX' in
 theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso_constantSheaf
     (c : A') (hc : φ g = c ^ Fintype.card k - c) {h : Y ⟶ Spec (.of A)}
     (hh : h = e ≫ Spec.map (CommRingCat.ofHom φ.toRingHom))
-    {x : GeometricPoint (Spec (.of A))} (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g))
-    (y : GeometricPoint (Spec (.of A')))
+    {x : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g))
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of A')))
     (hy : y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)) = x) :
     Nonempty ((etaleModuleInverseImage.{u, 0} Λ h).obj
         (artinSchreierLevelSheaf k A g Λ ψ B hX x p₀) ≅

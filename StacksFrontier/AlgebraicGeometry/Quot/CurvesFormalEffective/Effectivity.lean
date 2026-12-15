@@ -100,9 +100,10 @@ existence of scheme neighbourhoods in codimension one.
 
 The file `StacksFrontier/AlgebraicGeometry/Quot/CurvesFormalEffective.lean` re-exports this part. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Cardinal
 
 namespace AlgebraicGeometry
 
@@ -275,7 +276,7 @@ private theorem isEffective_of_rebasedLevel_algebraization
               B hA ξ.contains fX n)) :
     Deformation.Artin.FormalObject.IsEffective B AlgebraicGeometry.integerBase hZ
       (curvesProjectionOver B hZ)
-      (Functor.IsFiberedInGroupoids.of_comp_over
+      (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over
         (B.obj hZ) (AlgebraicGeometry.curvesProjection B hZ)
         (curvesProjectionOver B hZ) (by rfl)
         (AlgebraicGeometry.curvesProjection_isFiberedInGroupoids B hZ)) ξ := by
@@ -302,16 +303,16 @@ private theorem isEffective_of_rebasedLevel_algebraization
   have : Flat f := flat_of_flat_adicThickenings (.of ξ.base.R) f hflat_n
   let g := AlgebraicGeometry.Space.adicThickeningMap ξ.base.R (maximalIdeal ξ.base.R)
     B hA ξ.contains 0
-  let P := pullback m g
+  let P := Limits.pullback m g
   let eP : yoneda.obj P ≅ F 0 := PreservesPullback.iso yoneda m g ≪≫ (e 0).symm
   have hdimP : topologicalKrullDim P.left.obj ≤ 1 :=
     (dimension_scheme_le_of_yoneda_iso B (Spec (.of ξ.base.R)) hA P (hF 0) eP).trans
       (rebasedClosedLevel_dimension_le_one B hZ ξ hA)
   let eQ := ((IsPullback.of_hasPullback m g).map
     (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of ξ.base.R)) hA)).isoPullback
-  have hdimQ : topologicalKrullDim (pullback f g.left.hom : Scheme.{u}) ≤ 1 := by
+  have hdimQ : topologicalKrullDim (Limits.pullback f g.left.hom : Scheme.{u}) ≤ 1 := by
     have h : topologicalKrullDim P.left.obj =
-        topologicalKrullDim (pullback f g.left.hom : Scheme.{u}) :=
+        topologicalKrullDim (Limits.pullback f g.left.hom : Scheme.{u}) :=
       eQ.hom.homeomorph.isHomeomorph.topologicalKrullDim_eq
     exact h ▸ hdimP
   let k := ξ.base.R ⧸ maximalIdeal ξ.base.R ^ (0 + 1)
@@ -435,7 +436,7 @@ private theorem isEffective_of_rebasedLevel_algebraization
     · apply ObjectProperty.hom_ext
       exact congrArg Over.Hom.left (hjnat n)
   let p := curvesProjectionOver B hZ
-  let hp : p.IsFiberedInGroupoids := Functor.IsFiberedInGroupoids.of_comp_over
+  let hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over
     (B.obj hZ) (AlgebraicGeometry.curvesProjection B hZ) p (by rfl)
     (AlgebraicGeometry.curvesProjection_isFiberedInGroupoids B hZ)
   have hCV : p.obj C = Deformation.Artin.baseOver B AlgebraicGeometry.integerBase hZ ξ.base hA := by
@@ -572,7 +573,7 @@ public theorem curvesFormalObject_isEffective_of_algebraization
       (curvesProjectionOver B hZ)) :
     Deformation.Artin.FormalObject.IsEffective B AlgebraicGeometry.integerBase hZ
       (curvesProjectionOver B hZ)
-      (Functor.IsFiberedInGroupoids.of_comp_over
+      (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over
         (B.obj hZ) (AlgebraicGeometry.curvesProjection B hZ)
         (curvesProjectionOver B hZ) (by rfl)
         (AlgebraicGeometry.curvesProjection_isFiberedInGroupoids B hZ)) ξ := by
@@ -604,7 +605,7 @@ public theorem curvesFormalObject_isEffective_of_schemeNeighbourhoods
       (curvesProjectionOver B hZ)) :
     Deformation.Artin.FormalObject.IsEffective B AlgebraicGeometry.integerBase hZ
       (curvesProjectionOver B hZ)
-      (Functor.IsFiberedInGroupoids.of_comp_over
+      (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over
         (B.obj hZ) (AlgebraicGeometry.curvesProjection B hZ)
         (curvesProjectionOver B hZ) (by rfl)
         (AlgebraicGeometry.curvesProjection_isFiberedInGroupoids B hZ)) ξ := by
@@ -622,3 +623,4 @@ public theorem curvesFormalObject_isEffective_of_schemeNeighbourhoods
 end AlgebraicGeometry
 
 end
+end Stacks

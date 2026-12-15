@@ -50,15 +50,17 @@ The hard implication is an iterated-2-fibre-product chase over the canonical squ
 a statement about morphisms of algebraic spaces through **Stacks 04SW** and **Stacks 04XH**.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -127,30 +129,30 @@ private theorem PointedFlatDiagram.isRepresentableByAlgebraicSpaces_hStack
 /-- The canonical 2-fibre product `V ×_𝒴 𝒳` of the right vertical 1-morphism of a diagram
 against `f`. -/
 private def PointedFlatDiagram.cospanSquare (d : PointedFlatDiagram B S hS f x) :
-    Bicategory.TwoCommSq d.bStack f :=
+    CategoryTheory.Bicategory.TwoCommSq d.bStack f :=
   Stack.twoFibreProductSquareAlgebraicStacks B S hS d.bStack f
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.PointedFlatDiagram.cospanSquare` is a 2-fibre
 product. -/
 private noncomputable def PointedFlatDiagram.isTwoFibreProduct_cospanSquare
     (d : PointedFlatDiagram B S hS f x) :
-    Bicategory.IsTwoFibreProduct d.cospanSquare :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct d.cospanSquare :=
   Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS d.bStack f
 
 /-- The square underlying `AlgebraicGeometry.Stack.AlgebraicStacks.PointedFlatDiagram.cospanSquare`
 is a 2-fibre product of categories fibred in groupoids. -/
 private noncomputable def PointedFlatDiagram.isTwoFibreProduct_cospanSquare_underlying
     (d : PointedFlatDiagram B S hS f x) :
-    Bicategory.IsTwoFibreProduct d.cospanSquare.underlying :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct d.cospanSquare.underlying :=
   Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS d.cospanSquare
     d.isTwoFibreProduct_cospanSquare
 
 /-- The comparison 1-morphism from a diagram to the 2-fibre product
 `AlgebraicGeometry.Stack.AlgebraicStacks.PointedFlatDiagram.cospanSquare`. -/
 private noncomputable def PointedFlatDiagram.comparison (d : PointedFlatDiagram B S hS f x) :
-    Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom d.a d.b d.h d.iso)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom d.a d.b d.h d.iso)
       d.cospanSquare.underlying :=
-  Bicategory.twoFibreProductPreHom d.isTwoFibreProduct_cospanSquare_underlying _
+  CategoryTheory.Bicategory.twoFibreProductPreHom d.isTwoFibreProduct_cospanSquare_underlying _
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.PointedFlatDiagram.comparison`, in the 2-category of
 algebraic stacks. -/
@@ -170,74 +172,74 @@ variable (d e : PointedFlatDiagram B S hS f x)
 
 /-- The canonical 2-fibre product `𝒩 = U ×_𝒳 (V' ×_𝒴 𝒳)` of the left vertical 1-morphism of `d`
 against the projection of the 2-fibre product attached to `e`. -/
-private def midSquare : Bicategory.TwoCommSq d.aStack e.cospanSquare.snd :=
+private def midSquare : CategoryTheory.Bicategory.TwoCommSq d.aStack e.cospanSquare.snd :=
   Stack.twoFibreProductSquareAlgebraicStacks B S hS d.aStack e.cospanSquare.snd
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.midSquare` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_midSquare :
-    Bicategory.IsTwoFibreProduct (midSquare d e) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (midSquare d e) :=
   Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS d.aStack e.cospanSquare.snd
 
 /-- The canonical 2-fibre product `𝒭 = U' ×_{V' ×_𝒴 𝒳} 𝒩` of the comparison 1-morphism of `e`
 against the projection of `AlgebraicGeometry.Stack.AlgebraicStacks.midSquare`. -/
 private noncomputable def refineSquare :
-    Bicategory.TwoCommSq e.comparisonStack (midSquare d e).snd :=
+    CategoryTheory.Bicategory.TwoCommSq e.comparisonStack (midSquare d e).snd :=
   Stack.twoFibreProductSquareAlgebraicStacks B S hS e.comparisonStack (midSquare d e).snd
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.refineSquare` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_refineSquare :
-    Bicategory.IsTwoFibreProduct (refineSquare d e) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (refineSquare d e) :=
   Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS e.comparisonStack
     (midSquare d e).snd
 
 /-- The canonical 2-fibre product `𝒯 = V' ×_𝒴 V` of the two right vertical 1-morphisms. -/
-private def targetSquare : Bicategory.TwoCommSq e.bStack d.bStack :=
+private def targetSquare : CategoryTheory.Bicategory.TwoCommSq e.bStack d.bStack :=
   Stack.twoFibreProductSquareAlgebraicStacks B S hS e.bStack d.bStack
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.targetSquare` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_targetSquare :
-    Bicategory.IsTwoFibreProduct (targetSquare d e) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (targetSquare d e) :=
   Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS e.bStack d.bStack
 
 /-- The canonical 2-fibre product `𝒵 = (V' ×_𝒴 V) ×_V U` of the projection of
 `AlgebraicGeometry.Stack.AlgebraicStacks.targetSquare` against the top horizontal 1-morphism
 of `d`. -/
-private def sliceSquare : Bicategory.TwoCommSq (targetSquare d e).snd d.hStack :=
+private def sliceSquare : CategoryTheory.Bicategory.TwoCommSq (targetSquare d e).snd d.hStack :=
   Stack.twoFibreProductSquareAlgebraicStacks B S hS (targetSquare d e).snd d.hStack
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.sliceSquare` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_sliceSquare :
-    Bicategory.IsTwoFibreProduct (sliceSquare d e) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (sliceSquare d e) :=
   Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (targetSquare d e).snd
     d.hStack
 
 /-- `𝒩`, read as a 2-fibre product of the cospan `(b', a ≫ f)` by pasting. -/
-private def pastedMid : Bicategory.TwoCommSq e.bStack (d.aStack ≫ f) :=
+private def pastedMid : CategoryTheory.Bicategory.TwoCommSq e.bStack (d.aStack ≫ f) :=
   e.cospanSquare.pasteSnd (midSquare d e).swap
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.pastedMid` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_pastedMid :
-    Bicategory.IsTwoFibreProduct (pastedMid d e) :=
-  Bicategory.isTwoFibreProduct_pasteSnd e.cospanSquare e.isTwoFibreProduct_cospanSquare
-    (midSquare d e).swap (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_midSquare d e))
+    CategoryTheory.Bicategory.IsTwoFibreProduct (pastedMid d e) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd e.cospanSquare e.isTwoFibreProduct_cospanSquare
+    (midSquare d e).swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_midSquare d e))
 
 /-- `𝒵`, read as a 2-fibre product of the cospan `(b', a ≫ f)` by pasting and reindexing along
 the filler of `d`. -/
-private def pastedSlice : Bicategory.TwoCommSq e.bStack (d.aStack ≫ f) :=
+private def pastedSlice : CategoryTheory.Bicategory.TwoCommSq e.bStack (d.aStack ≫ f) :=
   ((targetSquare d e).pasteSnd (sliceSquare d e)).reindexSnd d.isoStack
 
 /-- `AlgebraicGeometry.Stack.AlgebraicStacks.pastedSlice` is a 2-fibre product. -/
 private noncomputable def isTwoFibreProduct_pastedSlice :
-    Bicategory.IsTwoFibreProduct (pastedSlice d e) :=
-  Bicategory.isTwoFibreProduct_reindexSnd d.isoStack
-    (Bicategory.isTwoFibreProduct_pasteSnd (targetSquare d e) (isTwoFibreProduct_targetSquare d e)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (pastedSlice d e) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd d.isoStack
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd (targetSquare d e) (isTwoFibreProduct_targetSquare d e)
       (sliceSquare d e) (isTwoFibreProduct_sliceSquare d e))
 
 /-- The comparison 1-morphism `𝒩 ⟶ 𝒵` between the two readings of the cospan
 `(b', a ≫ f)`. -/
 private noncomputable def chaseComparison :
-    Bicategory.TwoCommSq.PreHom (pastedMid d e) (pastedSlice d e) :=
-  Bicategory.twoFibreProductPreHom (isTwoFibreProduct_pastedSlice d e) (pastedMid d e)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (pastedMid d e) (pastedSlice d e) :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom (isTwoFibreProduct_pastedSlice d e) (pastedMid d e)
 
 /-! ### Flatness of the projections of the chase -/
 
@@ -245,7 +247,7 @@ private noncomputable def chaseComparison :
 of `d` (**Stacks 06PY**). -/
 private theorem isFlat_midSquare_snd : IsFlat B S hS (midSquare d e).snd :=
   isFlat_baseChange B S hS d.aStack e.cospanSquare.snd (midSquare d e).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_midSquare d e)) d.isFlat_aStack
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_midSquare d e)) d.isFlat_aStack
 
 /-- The projection `𝒭 ⟶ U'` is flat, as a base change of `𝒩 ⟶ V' ×_𝒴 𝒳`
 (**Stacks 06PY**). -/
@@ -257,7 +259,7 @@ private theorem isFlat_refineSquare_fst : IsFlat B S hS (refineSquare d e).fst :
 (**Stacks 06PY**). -/
 private theorem isFlat_refineSquare_snd : IsFlat B S hS (refineSquare d e).snd :=
   isFlat_baseChange B S hS e.comparisonStack (midSquare d e).snd (refineSquare d e).swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_refineSquare d e))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_refineSquare d e))
     e.isFlat_comparisonStack
 
 /-- The projection `V' ×_𝒴 V ⟶ V'` is flat, as a base change of the right vertical 1-morphism
@@ -277,7 +279,7 @@ private theorem isFlat_chaseComparison : IsFlat B S hS (chaseComparison d e).hom
       (isTwoFibreProduct_pastedMid d e))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS (pastedSlice d e)
       (isTwoFibreProduct_pastedSlice d e))
-    (Bicategory.TwoCommSq.PreHom.id (pastedMid d e).underlying)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id (pastedMid d e).underlying)
     (chaseComparison d e).underlying ?_
   exact (isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS (𝟙 (pastedMid d e).pt)).1
     (isFlat_id B S hS (pastedMid d e).pt)
@@ -319,14 +321,14 @@ canonical 2-fibre product of Stacks 003Q, which is what the comparison of **Stac
 is stated against. -/
 private theorem isRepresentableByAlgebraicSpace_sliceCanonical :
     Stack.IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (targetSquare d e).snd.hom d.hStack.hom).pt :=
   Stack.isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     d.sourceStack.val d.targetStack.val (targetSquare d e).pt.val d.hStack.hom
     (targetSquare d e).snd.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (targetSquare d e).snd.hom d.hStack.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (targetSquare d e).snd.hom d.hStack.hom)
     d.isRepresentableByAlgebraicSpaces_hStack
     (isRepresentableByAlgebraicSpace_targetSquare d e)
@@ -371,9 +373,9 @@ private noncomputable def chaseRoute {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS
 private noncomputable def chartToSlice {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     (k : 𝒲 ⟶ (refineSquare d e).pt) (W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p) :
     W ⟶ Z :=
   Stack.representingMap B S hS 𝒲.val (sliceSquare d e).pt.val W Z eW eZ
     (k ≫ (refineSquare d e).snd ≫ (chaseComparison d e).hom).hom
@@ -382,9 +384,9 @@ private noncomputable def chartToSlice {𝒲 : Stack.AlgebraicStacks.{u, w} B S 
 **Stacks 04SW**. -/
 private noncomputable def sliceToTarget (Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     Z ⟶ T :=
   Stack.representingMap B S hS (sliceSquare d e).pt.val (targetSquare d e).pt.val Z T eZ eT
     (sliceSquare d e).fst.hom
@@ -393,7 +395,7 @@ private noncomputable def sliceToTarget (Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 **Stacks 04SW**. -/
 private noncomputable def sliceToSource (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p) :
     Z ⟶ d.U :=
   Stack.representingMap B S hS (sliceSquare d e).pt.val d.sourceStack.val Z d.U eZ
     (StacksRepresentableCFG.EquivalenceOver.refl _) (sliceSquare d e).snd.hom
@@ -402,7 +404,7 @@ private noncomputable def sliceToSource (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 **Stacks 04SW**. -/
 private noncomputable def targetToTopRight (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     T ⟶ e.V :=
   Stack.representingMap B S hS (targetSquare d e).pt.val e.targetStack.val T e.V eT
     (StacksRepresentableCFG.EquivalenceOver.refl _) (targetSquare d e).fst.hom
@@ -412,7 +414,7 @@ of `𝒭`, through **Stacks 04SW**. -/
 private noncomputable def chartToTopLeft {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     (k : 𝒲 ⟶ (refineSquare d e).pt) (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     W ⟶ e.U :=
   Stack.representingMap B S hS 𝒲.val e.sourceStack.val W e.U eW
     (StacksRepresentableCFG.EquivalenceOver.refl _) (k ≫ (refineSquare d e).fst).hom
@@ -426,11 +428,11 @@ private theorem chartToSlice_comp
     {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (k : 𝒲 ⟶ (refineSquare d e).pt)
     (W Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     chartToSlice d e k W Z eW eZ ≫
         (sliceToTarget d e Z T eZ eT ≫ targetToTopRight d e T eT) =
       chartToTopLeft d e k W eW ≫ e.h := by
@@ -451,7 +453,7 @@ private theorem chartToSlice_comp
   have h4 := Stack.representingMap_associatedMap B S hS e.U e.V e.h
   have h5 := Stack.representingMap_congr_twoIso (𝒜 := 𝒲.val) (𝒞 := e.targetStack.val) B S hS
     W e.V eW (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (Bicategory.InducedBicategory.isoHom (chaseRoute d e k))
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (chaseRoute d e k))
   refine Eq.trans ?_ (h3.trans (congrArg (fun t => chartToTopLeft d e k W eW ≫ t) h4))
   refine Eq.trans ?_ h5
   exact (congrArg (fun t => chartToSlice d e k W Z eW eZ ≫ t) h2).symm.trans h1.symm
@@ -465,9 +467,9 @@ private theorem isFlat_chartToSlice {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     (W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hW : IsAlgebraicSpace B S hS W) (hZ : IsAlgebraicSpace B S hS Z)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p) :
     Space.IsFlat B S hS (chartToSlice d e k W Z eW eZ) :=
   Stack.isFlat_representingMap_of_isFlat (𝒳 := 𝒲) (𝒴 := (sliceSquare d e).pt) B S hS W Z hW hZ
     eW eZ (k ≫ (refineSquare d e).snd ≫ (chaseComparison d e).hom)
@@ -480,7 +482,7 @@ spaces. -/
 private theorem isFlat_targetToTopRight (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hT : IsAlgebraicSpace B S hS T)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
     Space.IsFlat B S hS (targetToTopRight d e T eT) :=
   Stack.isFlat_representingMap_of_isFlat (𝒳 := (targetSquare d e).pt) (𝒴 := e.targetStack)
     B S hS T e.V hT e.algebraicV eT (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -491,7 +493,7 @@ private theorem isFlat_chartToTopLeft {𝒲 : Stack.AlgebraicStacks.{u, w} B S h
     (k : 𝒲 ⟶ (refineSquare d e).pt) (hk : IsFlat B S hS k)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     Space.IsFlat B S hS (chartToTopLeft d e k W eW) :=
   Stack.isFlat_representingMap_of_isFlat (𝒳 := 𝒲) (𝒴 := e.sourceStack) B S hS W e.U hW
     e.algebraicU eW (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -507,13 +509,13 @@ private theorem isFlatAt_sliceToTarget (hd : Space.IsFlatAt B S hS d.h d.u)
     (Z T C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hZ : IsAlgebraicSpace B S hS Z) (hT : IsAlgebraicSpace B S hS T)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (targetSquare d e).snd.hom d.hStack.hom).pt.val.p
-      (presheafOfCategories (C ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p)
     (z : Space.points B S hS Z)
     (hz : Space.pointsMap B S hS Z (sliceToSource d e Z eZ) z = d.u) :
     Space.IsFlatAt B S hS (sliceToTarget d e Z T eZ eT) z := by
@@ -543,7 +545,7 @@ that map for the tautological chart. -/
 private theorem pointsMap_representingMap_eq {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS}
     {A W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hA : IsAlgebraicSpace B S hS A)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (g : 𝒲 ⟶ Stack.algebraicSpaceStack.{u, w} B S hS A hA)
     (p : Space.points B S hS W) (a : Space.points B S hS A)
     (h : pointsMap B S hS g
@@ -566,9 +568,9 @@ private theorem pointsMap_chartToSlice_comp
     {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (k : 𝒲 ⟶ (refineSquare d e).pt)
     (W Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (p : Space.points B S hS W) (n : points B S hS (midSquare d e).pt)
     (r : points B S hS (refineSquare d e).pt)
     (hpk : pointsMap B S hS k
@@ -622,7 +624,7 @@ private theorem pointsMap_chartToTopLeft
     {𝒲 : Stack.AlgebraicStacks.{u, w} B S hS} (k : 𝒲 ⟶ (refineSquare d e).pt)
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (p : Space.points B S hS W) (r : points B S hS (refineSquare d e).pt)
     (hpk : pointsMap B S hS k
       (Stack.spacePointMap B S hS W 𝒲.val
@@ -646,15 +648,15 @@ private theorem isFlatAt_of_chart (hd : Space.IsFlatAt B S hS d.h d.u)
     (hW : IsAlgebraicSpace B S hS W) (hZ : IsAlgebraicSpace B S hS Z)
     (hT : IsAlgebraicSpace B S hS T)
     (eW : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (eZ : StacksRepresentableCFG.EquivalenceOver (sliceSquare d e).pt.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver (targetSquare d e).pt.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (targetSquare d e).snd.hom d.hStack.hom).pt.val.p
-      (presheafOfCategories (C ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p)
     (p : Space.points B S hS W)
     (hzU : Space.pointsMap B S hS Z (sliceToSource d e Z eZ)
       (Space.pointsMap B S hS W (chartToSlice d e k W Z eW eZ) p) = d.u)
@@ -809,3 +811,4 @@ theorem exists_isFlatAt_iff_forall_isFlatAt {𝒳 𝒴 : Stack.AlgebraicStacks.{
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

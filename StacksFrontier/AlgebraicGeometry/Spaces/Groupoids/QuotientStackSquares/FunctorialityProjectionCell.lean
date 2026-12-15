@@ -67,17 +67,19 @@ component at a time, in `AlgebraicGeometry.Stack.functorialityProjectionCellUnli
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /- The pointwise presentation is a `CoGrothendieck` construction reached through
@@ -145,7 +147,7 @@ noncomputable def quotientStackProjectionCell (φ : Hom G G') :
       pointwiseObjectInclusion G ⋙
         (quotientPointwiseMap φ).toFunctor ⋙ pointwiseToQuotientStack G' :=
   (CategoryTheory.Functor.isoWhiskerLeft (pointwiseObjectInclusion G)
-    ((BasedNatTrans.forgetful (presheafOfGroupoids
+    ((BasedNatTrans.forgetful (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)) (quotientStack G')).mapIso
       (quotientStackMap_commutes φ))).symm
 
@@ -162,3 +164,4 @@ theorem quotientStackProjectionCell_isHomLift (φ : Hom G G')
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

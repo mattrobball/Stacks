@@ -45,9 +45,10 @@ the comparison map out of `RΓ_{V(J)}(M)` the image of the map
 * [Stacks Project, Tag 0A6R](https://stacks.math.columbia.edu/tag/0A6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
@@ -103,15 +104,15 @@ theorem surjective_extendedCechFunctor_map_f {M N : ModuleCat.{u} A} (φ : M ⟶
     have hfp : ComplexShape.embeddingUpNat.f p = (p : ℤ) := rfl
     have hepi : Epi ((Stacks.LocalCohomology.cechComplexMap g φ).f p) :=
       (ModuleCat.epi_iff_surjective _).2 (surjective_cechTermMap g φ hφ p)
-    have h1 : Epi (HomologicalComplex.extendXIso (Cech.cechComplex g M)
+    have h1 : Epi (HomologicalComplex.extendXIso (Root.Cech.cechComplex g M)
         ComplexShape.embeddingUpNat hfp).hom := inferInstance
-    have h2 : Epi (HomologicalComplex.extendXIso (Cech.cechComplex g N)
+    have h2 : Epi (HomologicalComplex.extendXIso (Root.Cech.cechComplex g N)
         ComplexShape.embeddingUpNat hfp).inv := inferInstance
     rw [show ((Stacks.LocalCohomology.extendedCechFunctor g).map φ).f (p : ℤ) =
-        (HomologicalComplex.extendXIso (Cech.cechComplex g M)
+        (HomologicalComplex.extendXIso (Root.Cech.cechComplex g M)
             ComplexShape.embeddingUpNat hfp).hom ≫
           (Stacks.LocalCohomology.cechComplexMap g φ).f p ≫
-          (HomologicalComplex.extendXIso (Cech.cechComplex g N)
+          (HomologicalComplex.extendXIso (Root.Cech.cechComplex g N)
             ComplexShape.embeddingUpNat hfp).inv from
       HomologicalComplex.extendMap_f _ _ hfp]
     exact epi_comp' h1 (epi_comp' hepi h2)
@@ -280,3 +281,4 @@ end Tower
 end Dualizing
 
 end
+end Stacks

@@ -23,15 +23,17 @@ element of `R` becomes a unit on `X_K`.
   unit acts injectively on `(j_*G)(U)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A regular function becoming a unit above acts injectively on a direct image.**  Let
 `j : X' ⟶ X` be affine, let `U` be an étale scheme chart of `X` with affine underlying scheme and
@@ -40,7 +42,7 @@ target `U` is a unit.  Then `c` acts injectively on the sections of `j_*G` over 
 `𝒪_{X'}`-module `G`. -/
 theorem injective_smul_modulePushforward_of_isUnit {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X)
     (hj : IsAffineHom B S hS j.hom) (G : Modules.{u, u} B S hS X'.obj X'.property)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (c : ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj
       (op U))
@@ -62,3 +64,4 @@ theorem injective_smul_modulePushforward_of_isUnit {X' X : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

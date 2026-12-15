@@ -173,8 +173,8 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **The direct image of a morphism of `𝒪_X`-modules, read on the sections over a Zariski open
 of a chart's scheme.**  Through the sections identification it is the morphism itself on the
@@ -183,44 +183,44 @@ morphism on sections except restrict the scalars it is linear over.
 
 This is `AlgebraicGeometry.Space.chartPushEquiv_chartPushι_apply` for an arbitrary morphism in
 place of the inclusion `ℐᵏ𝒢 ⟶ 𝒢`. -/
-theorem chartPushEquiv_pushforward_map_apply
-    (M N : SheafOfModules.{u} (structureRingSheaf B S hS X)) (f : M ⟶ N)
-    (A : SmallEtale B S hS X.obj) (V : (chartScheme A).Opens)
-    (y : (chartPush B S hS X M A).val.obj (op V)) :
-    chartPushEquiv B S hS X N A V
-        ((((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).map f).val.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPushEquiv_pushforward_map_apply
+    (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) (f : M ⟶ N)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (y : (Stacks.AlgebraicGeometry.Space.chartPush B S hS X M A).val.obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X N A V
+        ((((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).map f).val.app
           (op V)).hom y) =
-      (f.val.app (op (openChartOfComparison B S hS X A V))).hom
-        (chartPushEquiv B S hS X M A V y) := rfl
+      (f.val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))).hom
+        (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X M A V y) := rfl
 
 /-- **The naturality of the chart transport isomorphism, read on a section.**  This is
 `AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule_naturality` — an equality of morphisms
 of sheaves — evaluated at a Zariski open of the chart's scheme and a section there. -/
-theorem chartSchemeModuleIsoRestrictModule_naturality_val_app_apply (A : SmallEtale B S hS X.obj)
-    {M' L' : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
-    (V : (chartScheme A).Opens)
-    (x : (chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
-    ((chartSchemeModuleIsoRestrictModule B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
-        ((((chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x) =
-      (chartSectionsMap B S hS X A u V).hom
-        (((chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom.val.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule_naturality_val_app_apply (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M' L' : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (x : (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
+        ((((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x) =
+      (Stacks.AlgebraicGeometry.Space.chartSectionsMap B S hS X A u V).hom
+        (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom.val.app
           (op V)).hom x) :=
-  (Stacks.SheafOfModules.comp_val_app_hom_apply ((chartSchemeModuleFunctor B S hS X A).map u)
-        (chartSchemeModuleIsoRestrictModule B S hS X L'.obj L'.property A).hom
+  (Stacks.SheafOfModules.comp_val_app_hom_apply ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X L'.obj L'.property A).hom
         (op V) x).symm.trans
     ((congrArg
-        (fun m : chartSchemeModule B S hS X M'.obj M'.property A ⟶
-            (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-                (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
-              (chartSchemeEtaleModule B S hS X L'.obj L'.property A) =>
+        (fun m : Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M'.obj M'.property A ⟶
+            (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                (Stacks.AlgebraicGeometry.Space.chartScheme A) ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
+              (Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModule B S hS X L'.obj L'.property A) =>
           (m.val.app (op V)).hom x)
-        (chartSchemeModuleIsoRestrictModule_naturality B S hS X A u)).trans
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule_naturality B S hS X A u)).trans
       (Stacks.SheafOfModules.comp_val_app_hom_apply
-        (chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-            (chartScheme A) (chartFppfObject B S hS X A).left.property).map
-          ((chartSchemeEtaleModuleFunctor B S hS X A).map u))
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom
+        ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+            (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property).map
+          ((Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModuleFunctor B S hS X A).map u))
         (op V) x))
 
 /-- **The naturality of the comparison with the direct-image spelling, read through the sections
@@ -229,52 +229,52 @@ identification.**  The two halves are the naturality of
 sections identification, `AlgebraicGeometry.Space.chartSectionsLinearEquiv_naturality_apply`;
 `AlgebraicGeometry.Space.chartPushEquiv_chartSchemeModuleIsoChartPush_apply` passes between the
 two sections identifications. -/
-theorem chartPushEquiv_chartSchemeModuleIsoChartPush_naturality_apply (A : SmallEtale B S hS X.obj)
-    {M' L' : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
-    (V : (chartScheme A).Opens)
-    (x : (chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
-    chartPushEquiv B S hS X L'.obj A V
-        (((chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
-          ((((chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x)) =
-      (u.hom.val.app (op (openChartOfComparison B S hS X A V))).hom
-        (chartPushEquiv B S hS X M'.obj A V
-          (((chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPushEquiv_chartSchemeModuleIsoChartPush_naturality_apply (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M' L' : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (x : (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X L'.obj A V
+        (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
+          ((((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x)) =
+      (u.hom.val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))).hom
+        (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X M'.obj A V
+          (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
             (op V)).hom x)) :=
-  (chartPushEquiv_chartSchemeModuleIsoChartPush_apply B S hS X L'.obj L'.property A V
-        ((((chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x)).trans
+  (Stacks.AlgebraicGeometry.Space.chartPushEquiv_chartSchemeModuleIsoChartPush_apply B S hS X L'.obj L'.property A V
+        ((((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x)).trans
     ((congrArg
-        (fun z : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-              (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
-            (chartSchemeEtaleModule B S hS X L'.obj L'.property A)).val.obj (op V) =>
-          chartSectionsLinearEquiv B S hS X L'.obj L'.property A V z)
-        (chartSchemeModuleIsoRestrictModule_naturality_val_app_apply B S hS X A u V x)).trans
-      ((chartSectionsLinearEquiv_naturality_apply B S hS X A u V
-            (((chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom.val.app
+        (fun z : ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+              (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property).obj
+            (Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModule B S hS X L'.obj L'.property A)).val.obj (op V) =>
+          Stacks.AlgebraicGeometry.Space.chartSectionsLinearEquiv B S hS X L'.obj L'.property A V z)
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule_naturality_val_app_apply B S hS X A u V x)).trans
+      ((Stacks.AlgebraicGeometry.Space.chartSectionsLinearEquiv_naturality_apply B S hS X A u V
+            (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule B S hS X M'.obj M'.property A).hom.val.app
               (op V)).hom x)).trans
         (congrArg
-          (fun w : M'.obj.val.obj (op (openChartOfComparison B S hS X A V)) =>
-            (u.hom.val.app (op (openChartOfComparison B S hS X A V))).hom w)
-          (chartPushEquiv_chartSchemeModuleIsoChartPush_apply B S hS X M'.obj M'.property A V
+          (fun w : M'.obj.val.obj (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V)) =>
+            (u.hom.val.app (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))).hom w)
+          (Stacks.AlgebraicGeometry.Space.chartPushEquiv_chartSchemeModuleIsoChartPush_apply B S hS X M'.obj M'.property A V
             x).symm)))
 
 /-- **The naturality of the comparison with the direct-image spelling, on a section.**  The
 sections identification of the direct-image spelling is injective, so it cancels. -/
-theorem chartSchemeModuleIsoChartPush_naturality_val_app_apply (A : SmallEtale B S hS X.obj)
-    {M' L' : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
-    (V : (chartScheme A).Opens)
-    (x : (chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
-    ((chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
-        ((((chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_naturality_val_app_apply (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M' L' : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L')
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (x : (Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X M'.obj M'.property A).val.obj (op V)) :
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom.val.app (op V)).hom
+        ((((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u).val.app (op V)).hom x) =
       (((SheafOfModules.pushforward.{u}
-            (chartComparisonRingMap B S hS X A)).map u.hom).val.app (op V)).hom
-        (((chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
+            (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).map u.hom).val.app (op V)).hom
+        (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
           (op V)).hom x) :=
-  (chartPushEquiv B S hS X L'.obj A V).injective
-    ((chartPushEquiv_chartSchemeModuleIsoChartPush_naturality_apply B S hS X A u V x).trans
-      (chartPushEquiv_pushforward_map_apply B S hS X M'.obj L'.obj u.hom A V
-        (((chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
+  (Stacks.AlgebraicGeometry.Space.chartPushEquiv B S hS X L'.obj A V).injective
+    ((Stacks.AlgebraicGeometry.Space.chartPushEquiv_chartSchemeModuleIsoChartPush_naturality_apply B S hS X A u V x).trans
+      (Stacks.AlgebraicGeometry.Space.chartPushEquiv_pushforward_map_apply B S hS X M'.obj L'.obj u.hom A V
+        (((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom.val.app
           (op V)).hom x)).symm)
 
 /-- **The comparison between the chosen and the direct-image spellings of the chart restriction
@@ -287,82 +287,82 @@ This is what the tree did not have: `AlgebraicGeometry.Space.chartSchemeModuleIs
 the second cannot be matched against a decomposition at the chart.  It is therefore proved on
 sections, where the transport is the chart sections identification and its naturality is
 available. -/
-theorem chartSchemeModuleIsoChartPush_naturality (A : SmallEtale B S hS X.obj)
-    {M' L' : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L') :
-    (chartSchemeModuleFunctor B S hS X A).map u ≫
-        (chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom =
-      (chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom ≫
-        (SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).map u.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_naturality (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {M' L' : (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory} (u : M' ⟶ L') :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u ≫
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom ≫
+        (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).map u.hom :=
   Stacks.SheafOfModules.comp_eq_of_forall_val_app_apply_unop
-    ((chartSchemeModuleFunctor B S hS X A).map u)
-    (chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom
-    (chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom
-    ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).map u.hom)
-    fun V x => chartSchemeModuleIsoChartPush_naturality_val_app_apply B S hS X A u V x
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map u)
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X L'.obj L'.property A).hom
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X M'.obj M'.property A).hom
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).map u.hom)
+    fun V x => Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_naturality_val_app_apply B S hS X A u V x
 
 
 section KIncrease
 
-variable (I : IdealSheaves B S hS X.obj X.property)
-    (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
-    (G F : Modules.{u, u} B S hS X.obj X.property)
+variable (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (hIc : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
+    (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-- Factoring at `n` and lowering the exponent on the chart's scheme, read after the comparison
 with the direct-image spelling.  This is
 `AlgebraicGeometry.Space.chartPushFactor_comp_idealPowSmulMap` with the comparison prefixed. -/
-theorem chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_comp_idealPowSmulMap
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
-    (hqn : (idealPowModule I n G).IsQuasicoherentOnSite) :
-    (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-        chartPushFactor B S hS X I hIc G hIq hGq A n ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_comp_idealPowSmulMap
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+    (hqn : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G))) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A n ≫
           Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-            (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h =
-      (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-        chartPushHomOfLE B S hS X I G A h ≫
-          chartPushFactor B S hS X I hIc G hIq hGq A k :=
+            (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushHomOfLE B S hS X I G A h ≫
+          Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k :=
   Stacks.CategoryTheory.comp_congr _
-    (chartPushFactor_comp_idealPowSmulMap B S hS X I hIc G hIq hGq A h)
+    (Stacks.AlgebraicGeometry.Space.chartPushFactor_comp_idealPowSmulMap B S hS X I hIc G hIq hGq A h)
 
 /-- The comparison with the direct-image spelling absorbs the chart restriction of the inclusion
 `ℐⁿ𝒢 ⟶ ℐᵏ𝒢`.  This is
 `AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_naturality` at that inclusion, postcomposed
 with the factorization at `k`. -/
-theorem chartSchemeModuleIsoChartPush_hom_comp_chartPushHomOfLE_comp_chartPushFactor
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
-    (hqn : (idealPowModule I n G).IsQuasicoherentOnSite)
-    (hqk : (idealPowModule I k G).IsQuasicoherentOnSite) :
-    (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-        chartPushHomOfLE B S hS X I G A h ≫
-          chartPushFactor B S hS X I hIc G hIq hGq A k =
-      ((chartSchemeModuleFunctor B S hS X A).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushHomOfLE_comp_chartPushFactor
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+    (hqn : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)))
+    (hqk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I k G))) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushHomOfLE B S hS X I G A h ≫
+          Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k =
+      ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map
           (ObjectProperty.homMk
-            (X := (⟨idealPowModule I n G, hqn⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (Y := (⟨idealPowModule I k G, hqk⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (idealPowModuleHomOfLE I G h)) ≫
-        (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I k G) hqk A).hom) ≫
-      chartPushFactor B S hS X I hIc G hIq hGq A k :=
-  (Category.assoc (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom
-      (chartPushHomOfLE B S hS X I G A h)
-      (chartPushFactor B S hS X I hIc G hIq hGq A k)).symm.trans
+            (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G, hqn⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G, hqk⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h)) ≫
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) hqk A).hom) ≫
+      Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k :=
+  (Category.assoc (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom
+      (Stacks.AlgebraicGeometry.Space.chartPushHomOfLE B S hS X I G A h)
+      (Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k)).symm.trans
     (CategoryTheory.eq_whisker
-      (chartSchemeModuleIsoChartPush_naturality B S hS X A
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_naturality B S hS X A
         (ObjectProperty.homMk
-          (X := (⟨idealPowModule I n G, hqn⟩ :
-            (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-              (structureRingSheaf B S hS X)).FullSubcategory))
-          (Y := (⟨idealPowModule I k G, hqk⟩ :
-            (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-              (structureRingSheaf B S hS X)).FullSubcategory))
-          (idealPowModuleHomOfLE I G h))).symm _)
+          (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G, hqn⟩ :
+            (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+          (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G, hqk⟩ :
+            (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+              (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+          (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h))).symm _)
 
 /-- **The comparison with the direct-image spelling intertwines the transition maps of the two
 direct systems.**  Comparing at `n` and then factoring and lowering the exponent on the chart's
@@ -372,110 +372,110 @@ This is the identification of the chart-level direct system `k ↦ Hom(ℐᵏ�
 direct system of the first display of [Stacks, Tag 01YB] on the chart's scheme *as a direct
 system*; the degreewise identification is
 `AlgebraicGeometry.Space.chartIdealPowHomEquiv`. -/
-theorem chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
-    (hqn : (idealPowModule I n G).IsQuasicoherentOnSite)
-    (hqk : (idealPowModule I k G).IsQuasicoherentOnSite) :
-    (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-        chartPushFactor B S hS X I hIc G hIq hGq A n ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+    (hqn : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)))
+    (hqk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I k G))) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A n ≫
           Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-            (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h =
-      (chartSchemeModuleFunctor B S hS X A).map
+            (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map
           (ObjectProperty.homMk
-            (X := (⟨idealPowModule I n G, hqn⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (Y := (⟨idealPowModule I k G, hqk⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (idealPowModuleHomOfLE I G h)) ≫
-        (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I k G) hqk A).hom ≫
-          chartPushFactor B S hS X I hIc G hIq hGq A k :=
-  (chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_comp_idealPowSmulMap
+            (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G, hqn⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G, hqk⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h)) ≫
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) hqk A).hom ≫
+          Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k :=
+  (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_comp_idealPowSmulMap
         B S hS X I hIc G hIq hGq A h hqn).trans
-    ((chartSchemeModuleIsoChartPush_hom_comp_chartPushHomOfLE_comp_chartPushFactor
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushHomOfLE_comp_chartPushFactor
         B S hS X I hIc G hIq hGq A h hqn hqk).trans
       (Category.assoc _ _ _))
 
 /-- The transition intertwining, postcomposed with an arbitrary morphism. -/
-theorem chartPushFactor_transition_comp_right (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
-    (hqn : (idealPowModule I n G).IsQuasicoherentOnSite)
-    (hqk : (idealPowModule I k G).IsQuasicoherentOnSite)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPushFactor_transition_comp_right (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+    (hqn : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)))
+    (hqk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I k G)))
     (t : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartSchemeModule B S hS X F hFq A) :
-    ((chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-          chartPushFactor B S hS X I hIc G hIq hGq A n ≫
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X F hFq A) :
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+          Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A n ≫
             Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-              (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h) ≫ t =
-      ((chartSchemeModuleFunctor B S hS X A).map
+              (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h) ≫ t =
+      ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map
             (ObjectProperty.homMk
-              (X := (⟨idealPowModule I n G, hqn⟩ :
-                (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                  (structureRingSheaf B S hS X)).FullSubcategory))
-              (Y := (⟨idealPowModule I k G, hqk⟩ :
-                (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                  (structureRingSheaf B S hS X)).FullSubcategory))
-              (idealPowModuleHomOfLE I G h)) ≫
-          (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I k G) hqk A).hom ≫
-            chartPushFactor B S hS X I hIc G hIq hGq A k) ≫ t :=
+              (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G, hqn⟩ :
+                (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                  (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+              (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G, hqk⟩ :
+                (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                  (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+              (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h)) ≫
+          (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) hqk A).hom ≫
+            Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k) ≫ t :=
   CategoryTheory.eq_whisker
-    (chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition
       B S hS X I hIc G hIq hGq A h hqn hqk) t
 
 /-- **The transition intertwining, reassociated so that both sides are the composites which
 `AlgebraicGeometry.Space.chartAlpha` is built from.** -/
-theorem chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition_comp
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite)
-    (hGq : G.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
-    (hqn : (idealPowModule I n G).IsQuasicoherentOnSite)
-    (hqk : (idealPowModule I k G).IsQuasicoherentOnSite)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition_comp
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
+    (hGq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+    (hqn : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)))
+    (hqk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowModule I k G)))
     (t : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartSchemeModule B S hS X F hFq A) :
-    (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G) hqn A).hom ≫
-        chartPushFactor B S hS X I hIc G hIq hGq A n ≫
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartSchemeModule B S hS X F hFq A) :
+    (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) hqn A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A n ≫
           Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-            (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h ≫ t =
-      (chartSchemeModuleFunctor B S hS X A).map
+            (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h ≫ t =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleFunctor B S hS X A).map
           (ObjectProperty.homMk
-            (X := (⟨idealPowModule I n G, hqn⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (Y := (⟨idealPowModule I k G, hqk⟩ :
-              (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                (structureRingSheaf B S hS X)).FullSubcategory))
-            (idealPowModuleHomOfLE I G h)) ≫
-        (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I k G) hqk A).hom ≫
-          chartPushFactor B S hS X I hIc G hIq hGq A k ≫ t :=
+            (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G, hqn⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G, hqk⟩ :
+              (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+            (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h)) ≫
+        (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) hqk A).hom ≫
+          Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hGq A k ≫ t :=
   (Stacks.CategoryTheory.comp_assoc₃ _ _ _ t).trans
-    ((chartPushFactor_transition_comp_right B S hS X I hIc G F hIq hGq hFq A h hqn hqk t).trans
+    ((Stacks.AlgebraicGeometry.Space.chartPushFactor_transition_comp_right B S hS X I hIc G F hIq hGq hFq A h hqn hqk t).trans
       (Stacks.CategoryTheory.comp_assoc₃ _ _ _ t).symm)
 
 /-- **The Hom-set transport of `AlgebraicGeometry.Space.chartAlpha` is the composite it is built
 from.**  `AlgebraicGeometry.Space.chartAlpha` is the inverse Hom-set transport of that composite,
 so this is `CategoryTheory.Equiv.apply_symm_apply`. -/
-theorem chartSchemeModuleHomEquiv_chartAlpha (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv_chartAlpha (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A) :
-    chartSchemeModuleHomEquiv B S hS X (idealPowModule I k G) F
-        (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) hFq A
-        (chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ) =
-      (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I k G)
-          (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) A).hom ≫
-        chartPushFactor B S hS X I hIc G hIq hG.toIsQuasicoherentOnSite A k ≫ φ ≫
-          (chartSchemeModuleIsoChartPush B S hS X F hFq A).inv :=
-  (chartSchemeModuleHomEquiv B S hS X (idealPowModule I k G) F
-    (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) hFq A).apply_symm_apply _
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A) :
+    Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) F
+        (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) hFq A
+        (Stacks.AlgebraicGeometry.Space.chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ) =
+      (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G)
+          (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) A).hom ≫
+        Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hG.toIsQuasicoherentOnSite A k ≫ φ ≫
+          (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X F hFq A).inv :=
+  (Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I k G) F
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k) hFq A).apply_symm_apply _
 
 /-- **The chart transport of [Stacks, Tag 07UM] is compatible with the transition maps of the two
 direct systems.**  Lowering the exponent on the chart's scheme and then reading the morphism on
@@ -487,52 +487,52 @@ systems are precomposition with a monomorphism, hence not injective, so an agree
 in the colimit does not hold at the degree a given `k` names; what this says is that the two
 systems are identified *as direct systems*, so that an agreement obtained at a higher degree on
 the chart's scheme can be read back on the slice at the chart. -/
-theorem chartAlpha_idealPowSmulMap_comp (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hN : IsNoetherian B S hS hZ X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartAlpha_idealPowSmulMap_comp (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZ X.obj)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) {k n : ℕ} (h : k ≤ n)
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A) :
-    chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A n
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A) :
+    Stacks.AlgebraicGeometry.Space.chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A n
         (Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-          (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h ≫ φ) =
-      (SheafOfModules.overFunctor (structureRingSheaf B S hS X) A).map
-          (idealPowModuleHomOfLE I G h) ≫
-        chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ :=
-  (chartSchemeModuleHomEquiv B S hS X (idealPowModule I n G) F
-      (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n) hFq A).injective
-    ((chartSchemeModuleHomEquiv_chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A n
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h ≫ φ) =
+      (SheafOfModules.overFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) A).map
+          (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h) ≫
+        Stacks.AlgebraicGeometry.Space.chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ :=
+  (Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G) F
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n) hFq A).injective
+    ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv_chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A n
           (Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-            (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h ≫ φ)).trans
+            (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h ≫ φ)).trans
       ((Stacks.CategoryTheory.comp_comp_congr
-            (chartSchemeModuleIsoChartPush B S hS X (idealPowModule I n G)
-              (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n) A).hom
-            (chartPushFactor B S hS X I hIc G hIq hG.toIsQuasicoherentOnSite A n)
+            (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X (Stacks.AlgebraicGeometry.Space.idealPowModule I n G)
+              (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n) A).hom
+            (Stacks.AlgebraicGeometry.Space.chartPushFactor B S hS X I hIc G hIq hG.toIsQuasicoherentOnSite A n)
             (Category.assoc
               (Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmulMap
-                (idealSheafDataOfChart B S hS X I hIc A) (chartPush B S hS X G A) h)
-              φ (chartSchemeModuleIsoChartPush B S hS X F hFq A).inv)).trans
-        ((chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition_comp
+                (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) h)
+              φ (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X F hFq A).inv)).trans
+        ((Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush_hom_comp_chartPushFactor_transition_comp
               B S hS X I hIc G F hIq hG.toIsQuasicoherentOnSite hFq A h
-              (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n)
-              (isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k)
-              (φ ≫ (chartSchemeModuleIsoChartPush B S hS X F hFq A).inv)).trans
+              (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n)
+              (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k)
+              (φ ≫ (Stacks.AlgebraicGeometry.Space.chartSchemeModuleIsoChartPush B S hS X F hFq A).inv)).trans
           ((Stacks.CategoryTheory.comp_congr _
-              (chartSchemeModuleHomEquiv_chartAlpha
+              (Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv_chartAlpha
                 B S hS X I hIc G F hZ hN hIq hFq hG A k φ).symm).trans
-            (chartSchemeModuleHomEquiv_overFunctor_map_comp B S hS X F hFq A
+            (Stacks.AlgebraicGeometry.Space.chartSchemeModuleHomEquiv_overFunctor_map_comp B S hS X F hFq A
               (ObjectProperty.homMk
-                (X := (⟨idealPowModule I n G,
-                    isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n⟩ :
-                  (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                    (structureRingSheaf B S hS X)).FullSubcategory))
-                (Y := (⟨idealPowModule I k G,
-                    isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k⟩ :
-                  (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-                    (structureRingSheaf B S hS X)).FullSubcategory))
-                (idealPowModuleHomOfLE I G h))
-              (chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ)).symm))))
+                (X := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I n G,
+                    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG n⟩ :
+                  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+                (Y := (⟨Stacks.AlgebraicGeometry.Space.idealPowModule I k G,
+                    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowModule B S hS X I G hZ hN hIq hG k⟩ :
+                  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+                    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).FullSubcategory))
+                (Stacks.AlgebraicGeometry.Space.idealPowModuleHomOfLE I G h))
+              (Stacks.AlgebraicGeometry.Space.chartAlpha B S hS X I hIc G F hZ hN hIq hFq hG A k φ)).symm))))
 
 end KIncrease
 

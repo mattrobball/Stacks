@@ -56,19 +56,19 @@ variable {J : Type u} (F : J → X.Modules) (p : J → Prop) [DecidablePred p]
 
 /-- The inclusion of the summands indexed by `{j // p j}` into `⨁_j F_j`. -/
 def sigmaSubtypeIncl : (∐ fun j : {j // p j} ↦ F j) ⟶ ∐ F :=
-  Sigma.desc fun j ↦ Sigma.ι F j.val
+  Limits.Sigma.desc fun j ↦ Sigma.ι F j.val
 
 /-- The projection of `⨁_j F_j` onto the summands indexed by `{j // ¬ p j}`. -/
 def sigmaSubtypeProj : (∐ F) ⟶ ∐ fun j : {j // ¬ p j} ↦ F j :=
-  Sigma.desc fun j ↦ if h : p j then 0 else Sigma.ι (fun j : {j // ¬ p j} ↦ F j) ⟨j, h⟩
+  Limits.Sigma.desc fun j ↦ if h : p j then 0 else Sigma.ι (fun j : {j // ¬ p j} ↦ F j) ⟨j, h⟩
 
 /-- The retraction of `⨁_j F_j` onto the summands indexed by `{j // p j}`. -/
 def sigmaSubtypeRetr : (∐ F) ⟶ ∐ fun j : {j // p j} ↦ F j :=
-  Sigma.desc fun j ↦ if h : p j then Sigma.ι (fun j : {j // p j} ↦ F j) ⟨j, h⟩ else 0
+  Limits.Sigma.desc fun j ↦ if h : p j then Sigma.ι (fun j : {j // p j} ↦ F j) ⟨j, h⟩ else 0
 
 /-- The inclusion of the summands indexed by `{j // ¬ p j}` into `⨁_j F_j`. -/
 def sigmaSubtypeSect : (∐ fun j : {j // ¬ p j} ↦ F j) ⟶ ∐ F :=
-  Sigma.desc fun j ↦ Sigma.ι F j.val
+  Limits.Sigma.desc fun j ↦ Sigma.ι F j.val
 
 omit [DecidablePred p] in
 /-- The inclusion `Stacks.Chow.sigmaSubtypeIncl` restricts to the coprojection on each summand. -/
@@ -184,7 +184,7 @@ theorem shortExact_sigmaShortComplex (hE : ∀ j, (E j).ShortExact) :
   refine ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ ?_) hm he
   refine CokernelCofork.IsColimit.ofπ (f := Limits.Sigma.map fun j ↦ (E j).f)
     (Limits.Sigma.map fun j ↦ (E j).g) (sigmaMap_f_comp_sigmaMap_g E)
-    (fun {W} g' hg' ↦ Sigma.desc fun j ↦
+    (fun {W} g' hg' ↦ Limits.Sigma.desc fun j ↦
       (hE j).exact.desc (Sigma.ι (fun j ↦ (E j).X₂) j ≫ g') (hk g' hg' j))
     (fun {W} g' hg' ↦ Sigma.hom_ext _ _ fun j ↦ by
       rw [Limits.Sigma.ι_map_assoc, Sigma.ι_comp_desc, (hE j).exact.g_desc])
@@ -202,7 +202,7 @@ variable (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : �
 /-- Objects of `Coh_{≤k}(X)` with isomorphic underlying `𝒪_X`-modules have the same cycle. -/
 theorem dimensionLayerCycle_eq_of_moduleIso (M N : CoherentModulesDimLE C f k)
     (e : M.obj.obj ≅ N.obj.obj) : dimensionLayerCycle C f k M = dimensionLayerCycle C f k N := by
-  have h := congrArg (dimensionLayerCycleHom C f k) (GrothendieckGroup.of_eq_of_iso
+  have h := congrArg (dimensionLayerCycleHom C f k) (CategoryTheory.GrothendieckGroup.of_eq_of_iso
     (((lowerDimensionClass C f (k - 1) k).isoModSerre.Q).mapIso
       (dimLEIsoOfModuleIso C f k M N e)))
   simpa only [dimensionLayerCycleHom_of] using h
@@ -214,7 +214,7 @@ theorem dimensionLayerCycle_apply_of_notMem_supp (M : CoherentModulesDimLE C f k
   by_cases hd : relativeDimension C.dimensionFunction f y = k
   · rw [dimensionLayerCycle_apply_of_relativeDimension_eq C f k M hd]
     exact sheafMultiplicity_eq_zero_of_notMem_supp _ hy
-  · have hc : _root_.SheafOfModules.IsCoherent M.obj.obj :=
+  · have hc : Root.SheafOfModules.IsCoherent M.obj.obj :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent M.obj.property
     exact cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_ne C f M.obj.obj k
       M.property hd

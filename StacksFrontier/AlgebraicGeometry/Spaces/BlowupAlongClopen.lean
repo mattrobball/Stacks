@@ -33,17 +33,19 @@ disjoint from a dense set is empty.  So `Y ⟶ X` lands in `X ∖ C`.
 * [Stacks Project, Tag 083S](https://stacks.math.columbia.edu/tag/083S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An effective Cartier divisor whose set of points is open has no points.**  Its open
 complement is scheme-theoretically dense (Stacks 083S), hence dense on points.  An open set
@@ -126,3 +128,4 @@ theorem isBlowupAlong_openComplement_ι_of_isOpen (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -90,9 +90,10 @@ go through an fpqc precoverage whose universe the goal does not determine.
 * [Stacks Project, Tag 0E8L](https://stacks.math.columbia.edu/tag/0E8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -106,7 +107,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Relative
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces is *locally of finite type* when every algebraic space
@@ -121,9 +122,9 @@ abbrev IsLocallyOfFiniteType (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsLocallyOfFiniteType B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -305,7 +306,7 @@ theorem isSeparated_of_valuativeCriterionUniqueness (f : 𝒳 ⟶ 𝒴)
       (isAlgebraicSpace_yoneda B U.left.obj U.left.property _) _ hqcU hexU
   refine (prop_algebraicSpaceMap_iff B S hS (Space.universallyClosedProperty B S hS)
     U F hF).mpr ?_
-  change Space.UniversallyClosed B S hS (OverShriek.relocalizeToYoneda U.hom F)
+  change Space.UniversallyClosed B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)
   rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom F]
   exact (MorphismProperty.cancel_right_of_respectsIso (@Space.UniversallyClosed B S hS) _ _).2
     ((Space.universallyClosed_relocalize_iff B U.left.obj U.left.property S hS U.hom hF
@@ -316,3 +317,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

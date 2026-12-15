@@ -73,7 +73,7 @@ restriction being isomorphic to a bounded complex of finite locally free modules
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes
 
@@ -121,11 +121,11 @@ def derivedPullbackSigmaDescIso {I : Type u} {W : I → Scheme.{u}} {X : Scheme.
     (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (Sigma.ι W i).toLRSHom.toShHom).obj
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (Sigma.desc g).toLRSHom.toShHom).obj E) ≅
+        (Limits.Sigma.desc g).toLRSHom.toShHom).obj E) ≅
       (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (g i).toLRSHom.toShHom).obj E :=
   (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
-      (Sigma.ι W i).toLRSHom.toShHom (Sigma.desc g).toLRSHom.toShHom).app E ≪≫
+      (Sigma.ι W i).toLRSHom.toShHom (Limits.Sigma.desc g).toLRSHom.toShHom).app E ≪≫
     (eqToIso (Cohomology.DerivedPullbackAlongIso.derivedPullback_eq_of_eq
       (congrArg (fun h : W i ⟶ X => h.toLRSHom.toShHom) (Sigma.ι_comp_desc g i)))).app E
 
@@ -168,24 +168,24 @@ represents the restriction of `Lf^*E` there, so there is an isomorphism `Q(𝓚^
 theorem exists_isLocallyBoundedFiniteLocallyFree_iso_derivedPullback_sigma
     {I : Type u} {W : I → Scheme.{u}} {X : Scheme.{u}} (g : ∀ i, W i ⟶ X)
     [∀ i, CompactSpace (W i)] [∀ i, QuasiSeparatedSpace (W i)]
-    [∀ i, HasResolutionProperty (W i)]
+    [∀ i, AlgebraicGeometry.HasResolutionProperty (W i)]
     [∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i)))]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     ∃ P : CochainComplex (∐ W : Scheme.{u}).Modules ℤ,
       IsLocallyBoundedFiniteLocallyFree P ∧
         Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          (Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
+          (Limits.Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
   classical
   obtain ⟨K, k, hKflat, _, hk, _⟩ := Stacks.Cohomology.KFlatDerivedPullback.exists_kFlatResolution
     (∐ W : Scheme.{u}).toRingedSpace
     ((DerivedCategory.Q : CochainComplex (∐ W : Scheme.{u}).Modules ℤ ⥤ _).objPreimage
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (Sigma.desc g).toLRSHom.toShHom).obj E))
+        (Limits.Sigma.desc g).toLRSHom.toShHom).obj E))
   have hkIso : IsIso (DerivedCategory.Q.map k) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ k).2 hk
   have eK : DerivedCategory.Q.obj K ≅
       (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (Sigma.desc g).toLRSHom.toShHom).obj E :=
+        (Limits.Sigma.desc g).toLRSHom.toShHom).obj E :=
     asIso (DerivedCategory.Q.map k) ≪≫
       (DerivedCategory.Q : CochainComplex (∐ W : Scheme.{u}).Modules ℤ ⥤ _).objObjPreimageIso _
   have hperf : ∀ i, IsPerfect (X := (W i).toRingedSpace)
@@ -236,17 +236,17 @@ theorem hasDefinedChernClasses_of_isCompact_irreducibleComponents
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   obtain ⟨I, W, g, henv, hWdata⟩ :=
     exists_isEnvelope_sigma_of_isCompact_irreducibleComponents X hqc
-  have hnoeth : ∀ i, IsNoetherian (W i) := fun i => (hWdata i).1
+  have hnoeth : ∀ i, AlgebraicGeometry.IsNoetherian (W i) := fun i => (hWdata i).1
   have : ∀ i, CompactSpace (W i) := fun i => (hnoeth i).toCompactSpace
   have : ∀ i, QuasiSeparatedSpace (W i) := fun i => by
     have := hnoeth i
     infer_instance
-  have : ∀ i, HasResolutionProperty (W i) := fun i => (hWdata i).2.1
+  have : ∀ i, AlgebraicGeometry.HasResolutionProperty (W i) := fun i => (hWdata i).2.1
   have : ∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i))) :=
     fun i => (hWdata i).2.2
   obtain ⟨P, hP, hrep⟩ :=
     exists_isLocallyBoundedFiniteLocallyFree_iso_derivedPullback_sigma g E hE
-  exact hasDefinedChernClasses_of_envelope (Sigma.desc g) henv E P hP hrep
+  exact hasDefinedChernClasses_of_envelope (Limits.Sigma.desc g) henv E P hP hrep
 
 end Stacks.Chow
 

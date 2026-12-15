@@ -77,7 +77,7 @@ dualizing complex for `R`, pick an injective amplitude interval `[a, b]` for `ω
 theorem exists_hasInjectiveAmplitude_forall_isLE_derivedSheafHomTilde
     {ω : DerivedCategory (ModuleCat.{u} R)} (hω : Dualizing.IsDualizingComplex ω) :
     ∃ b : ℤ, ∀ (A : DerivedCategory (Spec R).Modules) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj A).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj A))) →
       A.IsGE q →
       (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op A)).obj
         ((tilde.functor R).mapDerivedCategory.obj ω)).IsLE (b - q) := by
@@ -85,7 +85,7 @@ theorem exists_hasInjectiveAmplitude_forall_isLE_derivedSheafHomTilde
   refine ⟨b, fun A q hAcoh hAq => ?_⟩
   obtain ⟨M, hM, ⟨eA⟩⟩ := exists_iso_tilde_of_isCoherent_homology R A hAcoh
   have hMq : M.IsGE q := (DerivedCategory.isGE_iff _ q).2 fun i hi =>
-    (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
+    (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
       IsZero.of_iso ((DerivedCategory.isGE_iff _ q).1 hAq i hi)
         ((DerivedCategory.homologyFunctor (Spec R).Modules i).mapIso eA)
   have :=
@@ -103,7 +103,7 @@ dualizing complex for `R`, pick an injective amplitude interval `[a, b]` for `ω
 theorem exists_hasInjectiveAmplitude_forall_isGE_derivedSheafHomTilde
     {ω : DerivedCategory (ModuleCat.{u} R)} (hω : Dualizing.IsDualizingComplex ω) :
     ∃ a : ℤ, ∀ (A : DerivedCategory (Spec R).Modules) (q : ℤ),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj A).IsCoherent) →
+      (∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj A))) →
       A.IsLE q →
       (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op A)).obj
         ((tilde.functor R).mapDerivedCategory.obj ω)).IsGE (a - q) := by
@@ -111,18 +111,18 @@ theorem exists_hasInjectiveAmplitude_forall_isGE_derivedSheafHomTilde
   refine ⟨a, fun A q hAcoh hAq => ?_⟩
   obtain ⟨M, hM, ⟨eA⟩⟩ := exists_iso_tilde_of_isCoherent_homology R A hAcoh
   have hMq : M.IsLE q := (DerivedCategory.isLE_iff _ q).2 fun i hi =>
-    (StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
+    (AlgebraicGeometry.StandardModel.isZero_homology_mapDerivedCategory_obj_iff _ M i).1 <|
       IsZero.of_iso (DerivedCategory.isZero_of_isLE _ q i hi)
         ((DerivedCategory.homologyFunctor (Spec R).Modules i).mapIso eA)
   have hRHom : ((StacksDraft.DerivedHom.derivedHomAdjunction
       (R := (R : Type u))).hom.obj (op M, ω)).IsGE (a - q) :=
     StacksDraft.DerivedHom.derivedHom_isGE_of_isLE_of_injectiveAmplitude _ M ω q a b hMq hab
-  have hiso : IsIso (affineDerivedTildeHomComparison R M ω) :=
-    isIso_affineDerivedTildeHomComparison_of_finite_homology R M ω hM
+  have hiso : IsIso (AlgebraicGeometry.affineDerivedTildeHomComparison R M ω) :=
+    AlgebraicGeometry.isIso_affineDerivedTildeHomComparison_of_finite_homology R M ω hM
       hω.finiteInjectiveDimension
   have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (tilde.functor R) _ (a - q) hRHom
   exact DerivedCategory.TStructure.t.isGE_of_iso
-    (asIso (affineDerivedTildeHomComparison R M ω) ≪≫
+    (asIso (AlgebraicGeometry.affineDerivedTildeHomComparison R M ω) ≪≫
       ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso (Iso.op eA.symm)).app
         ((tilde.functor R).mapDerivedCategory.obj ω)) (a - q)
 

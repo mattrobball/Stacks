@@ -298,7 +298,7 @@ theorem invCap_capOnChow_eq (k : ℤ) (y : chowGroup C sX (k + 1)) :
 
 /-- **Stacks 02SP in the ring of graded cap families**: `c₁(ℒ ⊗ 𝒩) = c₁(ℒ) + c₁(𝒩)`. -/
 theorem firstChernElem_tensorObj :
-    firstChernElem C sX (Scheme.Modules.tensorObj L N) =
+    firstChernElem C sX (AlgebraicGeometry.Scheme.Modules.tensorObj L N) =
       firstChernElem C sX L + firstChernElem C sX N := by
   funext k i
   match i with
@@ -417,7 +417,7 @@ theorem exists_hasQuotients_of_hasInvertibleFiltration :
 
 /-- **The braiding** `A ⊗_{𝒪_X} B ≅ B ⊗_{𝒪_X} A` of `𝒪_X`-modules on a scheme, Stacks 01CA. -/
 def tensorObjSwap (A B : X.Modules) :
-    Scheme.Modules.tensorObj A B ≅ Scheme.Modules.tensorObj B A :=
+    AlgebraicGeometry.Scheme.Modules.tensorObj A B ≅ AlgebraicGeometry.Scheme.Modules.tensorObj B A :=
   Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.toRingedSpace A B
 
 /-- **The rank of a twist by a module of rank one.** This is
@@ -427,7 +427,7 @@ theorem isFiniteLocallyFreeOfRank_tensorObj_rankOne (E L : X.Modules) (s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E L) s := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E L) s := by
   have h1 := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E L s 1
   rw [mul_one] at h1
   exact h1
@@ -439,7 +439,7 @@ theorem isFiniteLocallyFreeOfRank_tensorObj_rankOneLeft (L E : X.Modules) (s : �
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E s] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj L E) s := by
+      (AlgebraicGeometry.Scheme.Modules.tensorObj L E) s := by
   have h1 := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X L E 1 s
   rw [one_mul] at h1
   exact h1
@@ -450,7 +450,7 @@ theorem isFiniteLocallyFreeOfRank_tensorObj_mul (E F : X.Modules) (r s : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E F) (r * s) :=
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E F) (r * s) :=
   AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E F r s
 
 attribute [local instance] isFiniteLocallyFreeOfRank_tensorObj_rankOneLeft
@@ -465,21 +465,21 @@ theorem hasQuotients_tensorObj_invertible (L : X.Modules)
     ∀ (s : ℕ) (E : X.Modules) (N : Fin s → X.Modules)
       [∀ j, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (N j) 1],
       HasQuotients X s E N →
-      HasQuotients X s (Scheme.Modules.tensorObj E L)
-        (fun j => Scheme.Modules.tensorObj (N j) L) := by
+      HasQuotients X s (AlgebraicGeometry.Scheme.Modules.tensorObj E L)
+        (fun j => AlgebraicGeometry.Scheme.Modules.tensorObj (N j) L) := by
   have := isFiniteLocallyFreeOfRank_one_of_isInvertible (h := hL) L
   intro s
   induction s with
   | zero =>
       intro E N _ h
       have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero h
-      exact isZero_of_isFiniteLocallyFreeOfRank_zero (Scheme.Modules.tensorObj E L)
+      exact isZero_of_isFiniteLocallyFreeOfRank_zero (AlgebraicGeometry.Scheme.Modules.tensorObj E L)
   | succ s ih =>
       intro E N _ h
       obtain ⟨F, hF, f, g, w, hS, hrec⟩ := h
       have := hF
       obtain ⟨f', g', w', hS'⟩ := exists_shortExact_tensorModules L hL f g w hS
-      exact ⟨Scheme.Modules.tensorObj F L, inferInstance, f', g', w', hS',
+      exact ⟨AlgebraicGeometry.Scheme.Modules.tensorObj F L, inferInstance, f', g', w', hS',
         ih F (fun j => N j.succ) hrec⟩
 
 /-- **The Chern roots of an invertible twist.** If `ℰ` is filtered with invertible successive
@@ -499,18 +499,18 @@ theorem chernFamily_tensorObj_invertible_eq_prod (L : X.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (N j)] (h : HasQuotients X s E N) :
     haveI := isFiniteLocallyFreeOfRank_one_of_isInvertible (h := hL) L
-    GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E L) s =
+    GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E L) s =
       (List.ofFn fun j =>
         1 + (firstChernElem C sX (N j) + firstChernElem C sX L)).prod := by
   have := isFiniteLocallyFreeOfRank_one_of_isInvertible (h := hL) L
   have : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.tensorObj (N j) L) := fun j => isInvertible_tensorObj (N j) L
-  have hfun : (fun j : Fin s => 1 + firstChernElem C sX (Scheme.Modules.tensorObj (N j) L))
+      (AlgebraicGeometry.Scheme.Modules.tensorObj (N j) L) := fun j => isInvertible_tensorObj (N j) L
+  have hfun : (fun j : Fin s => 1 + firstChernElem C sX (AlgebraicGeometry.Scheme.Modules.tensorObj (N j) L))
       = fun j : Fin s => 1 + (firstChernElem C sX (N j) + firstChernElem C sX L) := by
     funext j
     rw [firstChernElem_tensorObj]
-  rw [chernFamily_eq_prod_of_hasQuotients C sX s (Scheme.Modules.tensorObj E L)
-    (fun j => Scheme.Modules.tensorObj (N j) L)
+  rw [chernFamily_eq_prod_of_hasQuotients C sX s (AlgebraicGeometry.Scheme.Modules.tensorObj E L)
+    (fun j => AlgebraicGeometry.Scheme.Modules.tensorObj (N j) L)
     (hasQuotients_tensorObj_invertible L hL s E N h), hfun]
 
 /-! ### Tensoring a filtration by a finite locally free module -/
@@ -534,11 +534,11 @@ theorem chernFamily_tensorObj_eq_prod :
       ∀ (s t : ℕ) (F : X.Modules)
         [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F s]
         [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-          (Scheme.Modules.tensorObj E F) t],
+          (AlgebraicGeometry.Scheme.Modules.tensorObj E F) t],
         t = r * s →
-        GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E F) t =
+        GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E F) t =
           (List.ofFn fun i =>
-            GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj (L i) F) s).prod := by
+            GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj (L i) F) s).prod := by
   intro r
   induction r with
   | zero =>
@@ -565,8 +565,8 @@ theorem chernFamily_tensorObj_eq_prod :
       exact eq_prod_ofFn_succ_of_mul
         (GenuineChern.chernFamily_eq_mul_of_shortExact C sX
           (CategoryTheory.ShortComplex.mk f' g' w') hS' (r * s) s)
-        (commute_chernFamily C sX (Scheme.Modules.tensorObj Fst F) (r * s)
-          (Scheme.Modules.tensorObj (L 0) F) s)
+        (commute_chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj Fst F) (r * s)
+          (AlgebraicGeometry.Scheme.Modules.tensorObj (L 0) F) s)
         (ih Fst (fun i => L i.succ) hrec s (r * s) F rfl) rfl
 
 /-! ### The Chern roots of a tensor product -/
@@ -589,7 +589,7 @@ theorem chernFamily_tensorObj_eq_prod_prod (r s t : ℕ) (E₁ E₂ : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E₁ E₂) t]
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t]
     (L : Fin r → X.Modules)
     [hL : ∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (L i)]
@@ -597,17 +597,17 @@ theorem chernFamily_tensorObj_eq_prod_prod (r s t : ℕ) (E₁ E₂ : X.Modules)
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (N j)]
     (h₁ : HasQuotients X r E₁ L) (h₂ : HasQuotients X s E₂ N) (ht : t = r * s) :
-    GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj E₁ E₂) t =
+    GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t =
       (List.ofFn fun i => (List.ofFn fun j =>
         1 + (firstChernElem C sX (N j) + firstChernElem C sX (L i))).prod).prod := by
   have : ∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (L i) 1 :=
     fun i => isFiniteLocallyFreeOfRank_one_of_isInvertible (h := hL i) (L i)
   have hfun : (fun i : Fin r =>
-        GenuineChern.chernFamily C sX (Scheme.Modules.tensorObj (L i) E₂) s)
+        GenuineChern.chernFamily C sX (AlgebraicGeometry.Scheme.Modules.tensorObj (L i) E₂) s)
       = fun i : Fin r => (List.ofFn fun j =>
         1 + (firstChernElem C sX (N j) + firstChernElem C sX (L i))).prod := by
     funext i
-    rw [GenuineChern.chernFamily_congr C sX (Scheme.Modules.tensorObj E₂ (L i)) s
+    rw [GenuineChern.chernFamily_congr C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₂ (L i)) s
       (tensorObjSwap (L i) E₂) rfl]
     exact chernFamily_tensorObj_invertible_eq_prod C sX (L i) (hL i) s E₂ N h₂
   rw [chernFamily_tensorObj_eq_prod C sX r E₁ L h₁ s t E₂ ht, hfun]

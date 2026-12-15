@@ -79,13 +79,13 @@ theorem isMulCoboundary₂_separableClosure_of_essFiniteType_trdeg_eq_one
 curve over an algebraically closed field, with values in the units of a separable closure, is a
 coboundary. -/
 theorem isMulCoboundary₂_separableClosure_functionField (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     (f : Gal(SeparableClosure X.functionField/X.functionField) ×
         Gal(SeparableClosure X.functionField/X.functionField) →
       (SeparableClosure X.functionField)ˣ)
     (hloc : IsLocallyConstant f) (hf : IsMulCocycle₂ f) : IsMulCoboundary₂ f :=
   isMulCoboundary₂_separableClosure_of_forall_brauer X.functionField
-    (fun _ y _ => brauerGroup_functionField_eq_one k g y) f hloc hf
+    (fun _ y _ => AlgebraicGeometry.brauerGroup_functionField_eq_one k g y) f hloc hf
 
 end Stacks.GaloisCohomology
 

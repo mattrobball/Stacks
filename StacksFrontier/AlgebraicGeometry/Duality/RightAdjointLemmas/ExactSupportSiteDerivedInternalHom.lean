@@ -58,9 +58,10 @@ both files work at `CategoryTheory.HasDerivedCategory.standard`.
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -85,10 +86,11 @@ def derivedHomSheafFromPushforwardStructureSheafSiteIso :
     S.derivedHomSheafFromPushforwardStructureSheaf ≅
       (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
         (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
   S.derivedModulePushforwardDerivedSheafHomExactSupportIso.symm ≪≫
     S.derivedSheafHomExactSupportPushforwardNatIso
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

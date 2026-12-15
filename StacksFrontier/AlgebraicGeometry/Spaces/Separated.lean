@@ -39,15 +39,17 @@ space over the terminal scheme along the lower-shriek extension of Stacks 03I5.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Separation properties relative to the base scheme -/
 
@@ -68,7 +70,7 @@ quasi-compact after every representable base change. -/
 @[stacks 02X5 "quasi_separated"]
 abbrev IsQuasiSeparatedOver (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) (diag F)
 
 /-- An algebraic space over `S` is *Zariski locally quasi-separated over `S`* when it admits a
@@ -80,39 +82,39 @@ abbrev IsZariskiLocallyQuasiSeparatedOver (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 
 /-! ### Absolute separation properties -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A presheaf on the big fppf site of `S`, viewed on the big fppf site of the terminal scheme
 `Spec ℤ` along the lower-shriek extension of Stacks 03I5. -/
 noncomputable abbrev viewOverIntegers (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
-  (OverShriek.relocalizePresheafFunctor
+    (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u :=
+  (CategoryTheory.OverShriek.relocalizePresheafFunctor
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj F
 
 /-- An algebraic space is *separated* when it is separated over the terminal scheme, that is,
 when its absolute diagonal is a closed immersion. -/
 @[stacks 03BS "part (1): separated"]
 abbrev IsAbsolutelySeparated (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  IsSeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
+  IsSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
 
 /-- An algebraic space is *locally separated* when it is locally separated over the terminal
 scheme, that is, when its absolute diagonal is an immersion. -/
 @[stacks 03BS "part (2): locally separated"]
 abbrev IsAbsolutelyLocallySeparated (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  IsLocallySeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
+  IsLocallySeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
 
 /-- An algebraic space is *quasi-separated* when it is quasi-separated over the terminal
 scheme, that is, when its absolute diagonal is quasi-compact. -/
 @[stacks 03BS "part (3): quasi-separated"]
 abbrev IsAbsolutelyQuasiSeparated (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
+  IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
 
 /-- An algebraic space is *Zariski locally quasi-separated* when its absolute form admits a
 Zariski covering by quasi-separated open subspaces. -/
 @[stacks 03BS "part (4): Zariski locally quasi-separated"]
 abbrev IsAbsolutelyZariskiLocallyQuasiSeparated
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  IsZariskiLocallyQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
+  IsZariskiLocallyQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ F)
 
 end AlgebraicGeometry.Space
 
@@ -129,3 +131,4 @@ add_to_stacks 03I5 "part (2), lower-shriek construction"
   CategoryTheory.OverShriek.relocalizePresheafFunctor
 
 end
+end Stacks

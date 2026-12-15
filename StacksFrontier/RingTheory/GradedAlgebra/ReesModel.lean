@@ -97,6 +97,7 @@ submodule of `⨁_{e ≥ 0} M·Xᵉ` rather than all of it.
   `R = ℚ` and `R' = M = ℚ[X]`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uR uB uM uS uN
@@ -840,7 +841,7 @@ lemma psi_spec (gens : Finset R') [GradedRing (reesGrading R R' gens)] (d : ℕ)
       simp only [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow] at hcc
       rw [ite_eq_right (Ne.symm hkdeg)] at hcc
       simp only [ite_true, zero_mul] at hcc
-      exact subsingleton_iff.mpr (fun a b => by
+      exact _root_.subsingleton_iff.mpr (fun a b => by
         have : (1 : R') = 0 := hcc
         calc a = a * 1 := (mul_one a).symm
           _ = a * 0 := by rw [this]
@@ -2326,3 +2327,4 @@ theorem exists_gradedAlgebra_degZeroPart_equiv
     d.eR, d.eM, d.eR_compat, d.eM_compat⟩
 
 end
+end Stacks

@@ -72,17 +72,19 @@ density being available.
 * [Stacks Project, Tag 021E](https://stacks.math.columbia.edu/tag/021E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v' u' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every point of a scheme étale over `S` lies in the image of an object of the small étale
 category of `S`: an affine open neighbourhood of the point is again étale over `S`, so its size
@@ -90,13 +92,13 @@ is at most that of `S` and in particular below the cutoff of `B`. -/
 public theorem exists_obj_mem_range (T : S.Etale) (t : T.left) :
     ∃ (V : SmallEtale B S hS) (g : (toEtaleSite B S hS).obj V ⟶ T),
       t ∈ Set.range g.left := by
-  obtain ⟨R, j, _, hj, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, _, hj, -⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (x := t) (U := ⊤) (by simp)
-  have hjf : Etale (j ≫ T.hom) := inferInstance
-  have hR : B.Contains (Spec R) :=
+  have hjf : AlgebraicGeometry.Etale (j ≫ T.hom) := inferInstance
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ T.hom)).trans_lt hS
   exact ⟨⟨CategoryTheory.Over.mk
-      (ObjectProperty.homMk (j ≫ T.hom) : B.obj (Spec R) hR ⟶ B.obj S hS), hjf⟩,
+      (ObjectProperty.homMk (j ≫ T.hom) : B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj S hS), hjf⟩,
     MorphismProperty.Over.homMk j rfl (by trivial), hj⟩
 
 /-- **The small étale category of Stacks 021B is cover dense in Mathlib's small étale site.**
@@ -107,7 +109,7 @@ public instance isCoverDense_toEtaleSite :
   is_cover T := by
     choose V g hg using exists_obj_mem_range B S hS T
     refine S.smallEtaleTopology.superset_covering ?_
-      ((Scheme.ofArrows_mem_smallEtaleTopology_iff g).2
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff g).2
         (Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 ⟨x, hg x⟩))
     rw [Sieve.generate_le_iff]
     rintro W f ⟨t⟩
@@ -124,9 +126,9 @@ public theorem topology_le_restrictedTopology :
   rw [GrothendieckTopology.mem_toPrecoverage_iff]
   refine Functor.mem_restrictedTopology_of_functorPushforward_mem ?_
   rw [← PreZeroHypercover.sieve₀_map]
-  refine (Scheme.ofArrows_mem_smallEtaleTopology_iff _).2
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff _).2
     (Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 ?_)
-  exact ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).1
+  exact ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).1
     (BigEtaleSite.IsCovering.etale hE)).1 x
 
 /-- The arrows of a covering sieve of Mathlib's small étale site are jointly surjective on
@@ -138,7 +140,7 @@ private theorem exists_mem_range_of_mem_smallEtaleTopology {U : S.Etale} (T : Si
     ∃ (W : S.Etale) (f : W ⟶ U), T f ∧ t ∈ Set.range f.left := by
   obtain ⟨ι, Z, g, rfl⟩ := T.exists_eq_ofArrows
   obtain ⟨i, ha⟩ := Set.mem_iUnion.1
-    (((Scheme.ofArrows_mem_smallEtaleTopology_iff g).1 hT) ▸ Set.mem_univ t)
+    (((AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff g).1 hT) ▸ Set.mem_univ t)
   exact ⟨Z i, g i, Sieve.ofArrows_mk _ _ i, ha⟩
 
 /-- A sieve of the small étale category of `S` whose image generates a covering sieve of
@@ -213,10 +215,11 @@ end SmallEtale
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The arrows of a covering sieve of Mathlib's small étale site are jointly surjective on
 underlying spaces: every point of `U` lies in the image of some arrow of the sieve. -/
-theorem exists_mem_range_of_sieve_mem_smallEtaleTopology {S : Scheme.{u}} {U : S.Etale}
+theorem exists_mem_range_of_sieve_mem_smallEtaleTopology {S : AlgebraicGeometry.Scheme.{u}} {U : S.Etale}
     (T : Sieve U) (hT : T ∈ S.smallEtaleTopology U) (t : U.left) :
     ∃ (W : S.Etale) (f : W ⟶ U), T f ∧ t ∈ Set.range f.left :=
   exists_mem_range_of_mem_smallEtaleTopology S T hT t
@@ -224,3 +227,4 @@ theorem exists_mem_range_of_sieve_mem_smallEtaleTopology {S : Scheme.{u}} {U : S
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

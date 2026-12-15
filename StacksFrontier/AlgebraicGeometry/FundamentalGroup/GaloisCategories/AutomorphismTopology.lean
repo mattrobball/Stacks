@@ -44,6 +44,7 @@ assertions use this same induced topology.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Topology
 
 universe u v w
@@ -167,3 +168,4 @@ public lemma isProfiniteGrp_functorAutomorphismTopology (F : C ⥤ Type w)
     h.isEmbedding.toHomeomorph.symm.totallyDisconnectedSpace⟩
 
 end CategoryTheory
+end Stacks

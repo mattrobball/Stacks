@@ -54,9 +54,10 @@ algebra here is done by stating each identity abstractly and closing the goal wi
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v v₂ u u₂
@@ -106,16 +107,17 @@ lemma Functor.comp_eqToHom_comp_map_comp_eqToHom_comp {D : Type u₂} [Category.
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **A morphism of the `j`-fold Frobenius pullbacks of two finite locally free modules, read as a
 morphism of the `j`-fold extensions of scalars of their underlying modules.** The transport is
 `AlgebraicGeometry.ι_frobeniusPullbackIter_obj`. -/
-noncomputable def frobeniusPullbackIterHom (j : ℕ) {E G : X.Vect}
+noncomputable def frobeniusPullbackIterHom (j : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX j).obj E ⟶ (frobeniusPullbackIter X p hX j).obj G) :
-    ((frobeniusExtendScalars X p hX).endoIter j).obj E.obj ⟶
-      ((frobeniusExtendScalars X p hX).endoIter j).obj G.obj :=
+    ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj E.obj ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G.obj :=
   eqToHom (ι_frobeniusPullbackIter_obj X p hX j E).symm ≫
     f.hom ≫ eqToHom (ι_frobeniusPullbackIter_obj X p hX j G)
 
@@ -124,16 +126,16 @@ noncomputable def frobeniusPullbackIterHom (j : ℕ) {E G : X.Vect}
 adjunction and the stage-`n` one**, followed by the transport
 `AlgebraicGeometry.ι_frobeniusPullbackIter_obj`. This is the inverse half of
 `AlgebraicGeometry.ι_map_frobeniusStageFunctorIterIso_hom_app`. -/
-lemma ι_map_frobeniusStageFunctorIterIso_inv_app (n j : ℕ) (E : X.Vect) :
+lemma ι_map_frobeniusStageFunctorIterIso_inv_app (n j : ℕ) (E : (AlgebraicGeometry.Scheme.Vect X)) :
     ((frobeniusStageFunctorIterIso X p hX n j).inv.app E).hom =
       (Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
             (frobeniusStageExtendScalarsAdjunction X p hX n)).inv.app E.obj ≫
         eqToHom (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
           (ι_frobeniusPullbackIter_obj X p hX j E)).symm := by
-  refine eq_inv_of_comp_eq_id ((congrArg (_ ≫ ·)
+  refine CategoryTheory.eq_inv_of_comp_eq_id ((congrArg (_ ≫ ·)
     (ι_map_frobeniusStageFunctorIterIso_hom_app X p hX n j E)).trans ?_)
     (ObjectProperty.isoHom_inv_id_hom ((frobeniusStageFunctorIterIso X p hX n j).app E))
-  exact comp_eqToHom_comp_eqToHom_comp_eq_id _ _ _ (Iso.inv_hom_id_app _ E.obj)
+  exact CategoryTheory.comp_eqToHom_comp_eqToHom_comp_eq_id _ _ _ (Iso.inv_hom_id_app _ E.obj)
 
 /-- **The comparison of Stacks Tag 0EXB on Hom-sets, read on underlying modules, is the comparison
 on all modules.** The underlying morphism of modules of
@@ -145,7 +147,7 @@ adjoints of restriction of scalars along the stage-`n` coprojection; the frames 
 `AlgebraicGeometry.ι_map_frobeniusStageFunctorIterIso_hom_app` and its inverse half, and what
 remains is to move the transport comparing the two iterates of Frobenius inside the extension of
 scalars. -/
-theorem frobeniusStageHomMap_hom (n j : ℕ) {E G : X.Vect}
+theorem frobeniusStageHomMap_hom (n j : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)}
     (f : (frobeniusPullbackIter X p hX j).obj E ⟶ (frobeniusPullbackIter X p hX j).obj G) :
     (frobeniusStageHomMap X p hX n j f).hom =
       frobeniusStageModuleHomMap X p hX n j (frobeniusPullbackIterHom X p hX j f) := by
@@ -156,9 +158,10 @@ theorem frobeniusStageHomMap_hom (n j : ℕ) {E G : X.Vect}
   exact hsplit.trans ((congrArg₂ (fun x y ↦ x ≫ ((frobeniusStageExtendScalars X p hX (n + j)).map
     f.hom ≫ y)) (ι_map_frobeniusStageFunctorIterIso_inv_app X p hX n j E)
     (ι_map_frobeniusStageFunctorIterIso_hom_app X p hX n j G)).trans
-    (Functor.comp_eqToHom_comp_map_comp_eqToHom_comp _
+    (CategoryTheory.Functor.comp_eqToHom_comp_map_comp_eqToHom_comp _
       (ι_frobeniusPullbackIter_obj X p hX j E) (ι_frobeniusPullbackIter_obj X p hX j G) _ _ _))
 
 end AlgebraicGeometry
 
 end
+end Stacks

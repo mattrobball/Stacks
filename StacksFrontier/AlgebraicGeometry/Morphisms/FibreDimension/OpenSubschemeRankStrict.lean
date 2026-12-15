@@ -62,9 +62,10 @@ point, which is what the degree induction of [Stacks, Tag 09YB] consumes.
 * [Stacks Project, Tag 09YB](https://stacks.math.columbia.edu/tag/09YB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Morphisms
 
 universe u
@@ -163,3 +164,4 @@ theorem exists_isFiniteLocallyFreeOfRank_lt_of_isOpenImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

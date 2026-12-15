@@ -59,7 +59,7 @@ variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
 /-- Restricting a section along any `f : op A ⟶ op B` and then along any `g : op B ⟶ op A` is
 the identity. -/
-public theorem map_map_eq_self (N : PresheafOfModules.{u} 𝒪) {A B : Opens X}
+public theorem _root_.Stacks.PresheafOfModules.map_map_eq_self (N : PresheafOfModules.{u} 𝒪) {A B : Opens X}
     (f : op A ⟶ op B) (g : op B ⟶ op A) (x : N.obj (op A)) : N.map g (N.map f x) = x := by
   rw [← N.map_comp_apply, show f ≫ g = 𝟙 _ from Subsingleton.elim _ _]
   exact congr($(N.presheaf.map_id (op A)) x)
@@ -96,9 +96,9 @@ public structure ChartGlueData (X : Scheme.{u}) {ι : Type u} (U : ι → X.Open
   trans_map : ∀ (i j : ι) {V W : X.Opens} (hi : V ≤ U i) (hj : V ≤ U j) (hWV : W ≤ V)
       (s : ((Scheme.Modules.pushforward (hom i)).obj (sheaf i)).val.obj (op V)),
     trans i j (hWV.trans hi) (hWV.trans hj)
-        (((Scheme.Modules.pushforward (hom i)).obj (sheaf i)).val.resLE hWV s)
-      = ((Scheme.Modules.pushforward (hom j)).obj (sheaf j)).val.resLE hWV
-          (trans i j hi hj s)
+        ((Stacks.PresheafOfModules.resLE ((Scheme.Modules.pushforward (hom i)).obj (sheaf i)).val hWV s))
+      = (Stacks.PresheafOfModules.resLE ((Scheme.Modules.pushforward (hom j)).obj (sheaf j)).val hWV
+          (trans i j hi hj s))
   /-- The cocycle condition. -/
   trans_trans : ∀ (i j k : ι) {V : X.Opens} (hi : V ≤ U i) (hj : V ≤ U j) (hk : V ≤ U k)
       (s : ((Scheme.Modules.pushforward (hom i)).obj (sheaf i)).val.obj (op V)),

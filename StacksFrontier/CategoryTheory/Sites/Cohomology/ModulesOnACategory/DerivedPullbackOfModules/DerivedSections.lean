@@ -581,8 +581,8 @@ noncomputable def dCoevaluationAdjunction :
   letI : CatCommSq ((coevaluation.{r, v', u', w} R U').mapHomologicalComplex (ComplexShape.up ℤ))
       DerivedCategory.Q DerivedCategory.Q (dCoevaluation.{r, v', u', w} R U') :=
     ⟨(coevaluation.{r, v', u', w} R U').mapDerivedCategoryFactors.symm⟩
-  exact ((coevaluationAdjunction.{r, v', u', w} R U').mapHomologicalComplex
-      (ComplexShape.up ℤ)).localization
+  exact ((CategoryTheory.Adjunction.mapHomologicalComplex (coevaluationAdjunction.{r, v', u', w} R U')
+      (ComplexShape.up ℤ))).localization
     DerivedCategory.Q
     (HomologicalComplex.quasiIso (PresheafOfModules.{max u' v' r w} R) (ComplexShape.up ℤ))
     DerivedCategory.Q

@@ -99,16 +99,16 @@ theorem closureIdeal_family_isLocallyFinite {U X : Scheme.{u}} (j : U ⟶ X) [Is
 support is the closure of a continuous image of an irreducible set, hence irreducible, and the
 reduced induced structure is reduced. -/
 theorem closureIdeal_integral {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsIntegral I.subscheme] :
-    IsIntegral (closureIdeal j I).subscheme := by
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] :
+    AlgebraicGeometry.IsIntegral (closureIdeal j I).subscheme := by
   have hIrrI : IsIrreducible (I.support : Set U) := by
     rw [← I.range_subschemeι, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ I.subscheme).image _
       I.subschemeι.continuous.continuousOn
-  have : IsReduced (closureIdeal j I).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsReduced (closureIdeal j I).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have : IrreducibleSpace (closureIdeal j I).subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X (closureIdeal j I) (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X (closureIdeal j I) (by
       rw [Scheme.IdealSheafData.range_subschemeι, closureIdeal_support]
       exact (hIrrI.image j.base j.continuous.continuousOn).closure)
   exact isIntegral_of_irreducibleSpace_of_isReduced _
@@ -116,7 +116,7 @@ theorem closureIdeal_integral {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion 
 /-- **The closure is an extension.** Intersecting the closure of a reduced closed subscheme of
 an open subscheme with that open subscheme returns the subscheme one started with. -/
 theorem closureIdeal_comap {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsReduced I.subscheme] : (closureIdeal j I).comap j = I := by
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] : (closureIdeal j I).comap j = I := by
   have hsupp : ((closureIdeal j I).comap j).support = I.support := by
     rw [Scheme.IdealSheafData.support_comap, closureIdeal_support]
     ext x
@@ -124,14 +124,14 @@ theorem closureIdeal_comap {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     rw [j.isOpenEmbedding.isOpenMap.preimage_closure_eq_closure_preimage j.continuous,
       Set.preimage_image_eq _ j.isOpenEmbedding.injective, I.support.isClosed.closure_eq]
     rfl
-  have : IsReduced (closureIdeal j I).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have : IsReduced ((closureIdeal j I).comap j).subscheme :=
+  have : AlgebraicGeometry.IsReduced (closureIdeal j I).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsReduced ((closureIdeal j I).comap j).subscheme :=
     isReduced_of_isOpenImmersion
       (((closureIdeal j I).comapIso j).hom ≫ pullback.snd j (closureIdeal j I).subschemeι)
-  rw [Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme
       ((closureIdeal j I).comap j) I.support hsupp,
-    ← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl]
+    ← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl]
 
 /-! ### The comparison morphism to the closure -/
 
@@ -139,7 +139,7 @@ theorem closureIdeal_comap {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
 ideal sheaf `I` is the fibre product of `j` with the closed immersion of the closure of `I`. -/
 @[ega "I 5.2.3"]
 noncomputable def closureSubschemeOpenIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     I.subscheme ≅ pullback j (closureIdeal j I).subschemeι :=
   eqToIso (congrArg Scheme.IdealSheafData.subscheme (closureIdeal_comap j I)).symm ≪≫
     (closureIdeal j I).comapIso j
@@ -147,25 +147,25 @@ noncomputable def closureSubschemeOpenIso {U X : Scheme.{u}} (j : U ⟶ X) [IsOp
 /-- The cartesian identification of a closed subscheme of an open subscheme with the fibre
 product is compatible with the projection to the open subscheme. -/
 private theorem closureIso_hom_fst_comp {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     (closureSubschemeOpenIso j I).hom ≫ pullback.fst j (closureIdeal j I).subschemeι =
       I.subschemeι := by
   dsimp only [closureSubschemeOpenIso, Iso.trans_hom, eqToIso.hom]
   rw [Category.assoc, Scheme.IdealSheafData.comapIso_hom_fst]
-  exact eqToHom_subscheme_comp_subschemeι I ((closureIdeal j I).comap j)
+  exact AlgebraicGeometry.eqToHom_subscheme_comp_subschemeι I ((closureIdeal j I).comap j)
     (closureIdeal_comap j I).symm
 
 /-- The comparison morphism from a reduced closed subscheme of an open subscheme to its closure
 in the ambient scheme. -/
 noncomputable def closureSubschemeOpenMap {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     I.subscheme ⟶ (closureIdeal j I).subscheme :=
   (closureSubschemeOpenIso j I).hom ≫ pullback.snd j (closureIdeal j I).subschemeι
 
 /-- The comparison morphism to the closure is an open immersion: it is the base change of the
 open immersion `j` along the closed immersion of the closure. -/
 instance closureSubschemeOpenMap_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    [IsOpenImmersion j] (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     IsOpenImmersion (closureSubschemeOpenMap j I) := by
   have : IsOpenImmersion (pullback.snd j (closureIdeal j I).subschemeι) :=
     MorphismProperty.of_isPullback
@@ -176,7 +176,7 @@ instance closureSubschemeOpenMap_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X
 subscheme, followed by the open immersion, is the comparison morphism followed by the closed
 immersion of the closure. -/
 theorem closureSubschemeOpenMap_comp_subschemeι {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    [IsOpenImmersion j] (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     closureSubschemeOpenMap j I ≫ (closureIdeal j I).subschemeι = I.subschemeι ≫ j := by
   rw [closureSubschemeOpenMap, Category.assoc, ← pullback.condition, ← Category.assoc,
     closureIso_hom_fst_comp]
@@ -184,7 +184,7 @@ theorem closureSubschemeOpenMap_comp_subschemeι {U X : Scheme.{u}} (j : U ⟶ X
 /-- The cartesian identification of a closed subscheme of an open subscheme with the fibre
 product is compatible with the projection to the open subscheme. -/
 theorem closureSubschemeOpenIso_hom_fst {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsReduced I.subscheme] :
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     (closureSubschemeOpenIso j I).hom ≫ pullback.fst j (closureIdeal j I).subschemeι =
       I.subschemeι :=
   closureIso_hom_fst_comp j I
@@ -194,9 +194,9 @@ meets that open subscheme in the integral closed subscheme with generic point `x
 theorem open_comap_vanishingIdeal_eq {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (x : U) :
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({j.base x} : Set X))).comap j =
       Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U)) := by
-  have : IsReduced
+  have : AlgebraicGeometry.IsReduced
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   convert closureIdeal_comap j
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))) using 1
   unfold closureIdeal

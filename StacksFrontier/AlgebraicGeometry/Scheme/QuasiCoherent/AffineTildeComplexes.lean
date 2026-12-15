@@ -90,14 +90,14 @@ namespace AlgebraicGeometry
 variable (R S : CommRingCat.{u}) (f : R ⟶ S)
 
 /-- Extension of scalars is additive, being a left adjoint. -/
-local instance extendScalarsSpec_additive :
+local instance _root_.Stacks.AlgebraicGeometry.extendScalarsSpec_additive :
     (ModuleCat.extendScalars.{u, u, u} f.hom).Additive :=
   (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f.hom).left_adjoint_additive
 
 /-- **Stacks 01I9 on complexes.** Degreewise, the pullback along `Spec f` of a complex of
 associated sheaves is the complex of sheaves associated to the extension of scalars. -/
 @[ega "III 6.4.4"]
-def tildePullbackComplexIso :
+def _root_.Stacks.AlgebraicGeometry.tildePullbackComplexIso :
     (tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         (Scheme.Modules.pullback (Spec.map f)).mapHomologicalComplex
           (ComplexShape.up ℤ) ≅
@@ -106,7 +106,7 @@ def tildePullbackComplexIso :
   (Functor.mapHomologicalComplexCompIso
       (Iso.refl (tilde.functor R ⋙ Scheme.Modules.pullback (Spec.map f)))
       (ComplexShape.up ℤ)) ≪≫
-    NatIso.mapHomologicalComplex (pullbackTildeIso R S f) (ComplexShape.up ℤ) ≪≫
+    NatIso.mapHomologicalComplex (Stacks.AlgebraicGeometry.pullbackTildeIso R S f) (ComplexShape.up ℤ) ≪≫
     (Functor.mapHomologicalComplexCompIso
       (Iso.refl (ModuleCat.extendScalars.{u, u, u} f.hom ⋙ tilde.functor S))
       (ComplexShape.up ℤ)).symm

@@ -30,28 +30,30 @@ approximations of Stacks 07SU satisfying that convention.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0CQ2 over `Spec ℤ`**, as `ClosedImmersionIntoFinitePresentationStatement`. -/
 theorem closedImmersionIntoFinitePresentationStatement_holds (B : BigFppfSite.{u}) :
-    ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ Scheme.{u})
+    ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal := by
   intro Y hY 𝒳 f hft hsep hYqc hYqs
   exact exists_separated_finitePresentation_closedImmersion_overIntegers B.contains_terminal Y hY 𝒳
     f hft.1
-    (isQuasiCompactStack_of_isQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal f
-      hft.2 (isQuasiCompactStack_fibredCategory.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal Y hY
+    (isQuasiCompactStack_of_isQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f
+      hft.2 (isQuasiCompactStack_fibredCategory.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y hY
         hYqc _))
     hsep hYqc hYqs
 
 /-- **Stacks 0CPZ under the chapter's convention**, as `SeparatedAtFiniteStageStatement`. -/
-theorem separatedAtFiniteStageStatement_holds (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem separatedAtFiniteStageStatement_holds (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : SeparatedAtFiniteStageStatement.{u, w} B S hS :=
   fun D hconv 𝒳₀ f₀ hqc hqs hf =>
     D.exists_isSeparated_stage_of_siteContainsBaseChangeLimits hconv 𝒳₀ f₀ hqc hqs hf
@@ -63,7 +65,7 @@ separated of finite type. Then there are an algebraic space `X` with a proper su
 algebraic spaces such that `a ≫ f` is 2-isomorphic to the 1-morphism induced by `i ≫ p`. -/
 @[stacks 0CQ8 "Chow's lemma for algebraic stacks: the commutative diagram is a 2-isomorphism \
 `a ≫ f ≅ i ≫ p` in the 2-category of algebraic stacks over S, with X and X̄ algebraic spaces"]
-theorem hasChowCover (B : BigFppfSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
+theorem hasChowCover (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
@@ -72,10 +74,11 @@ theorem hasChowCover (B : BigFppfSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
     HasChowCover.{u, w} B S hS hY f :=
   hasChowCover_of_statements B
     (closedImmersionIntoFinitePresentationStatement_holds B)
-    (finitePresentationStackDescendsStatement_holds B (⊤_ Scheme.{u}) B.contains_terminal)
-    (separatedAtFiniteStageStatement_holds B (⊤_ Scheme.{u}) B.contains_terminal)
+    (finitePresentationStackDescendsStatement_holds B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    (separatedAtFiniteStageStatement_holds B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
     hY hYqc hYqs f hsep hft
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

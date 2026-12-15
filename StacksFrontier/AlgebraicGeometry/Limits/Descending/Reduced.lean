@@ -27,6 +27,7 @@ global sections is the filtered colimit of the rings of global sections of the s
 (`AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone`); the ring-level statement then applies.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -34,6 +35,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- A filtered colimit of reduced commutative rings is reduced. -/
 @[ega "IV 5.13.2" "more general"]
@@ -63,57 +65,59 @@ theorem isReduced_filteredColimit_of_isReduced
 end CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The limit of a cofiltered diagram of reduced schemes with affine transition morphisms is
 reduced. -/
 theorem isReduced_cofilteredLimit_of_isReduced
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (E : I ⥤ Scheme.{u})
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (E.map f)]
-    (c : Cone E) (hc : IsLimit c) [∀ i, IsReduced (E.obj i)] : IsReduced c.pt := by
+    (E : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (E.map f)]
+    (c : Cone E) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsReduced (E.obj i)] : AlgebraicGeometry.IsReduced c.pt := by
   obtain ⟨i⟩ := IsCofiltered.nonempty (C := I)
-  have hπ : IsAffineHom (c.π.app i) := isAffineHom_π_app E c hc i
+  have hπ : AlgebraicGeometry.IsAffineHom (c.π.app i) := AlgebraicGeometry.isAffineHom_π_app E c hc i
   have hstalk (x : c.pt) : _root_.IsReduced (c.pt.presheaf.stalk x) := by
     obtain ⟨j, xj, hxi⟩ := (E.obj i).affineCover.exists_eq (c.π.app i x)
     let U : (E.obj i).affineOpens :=
       ⟨((E.obj i).affineCover.f j).opensRange,
-        isAffineOpen_opensRange ((E.obj i).affineCover.f j)⟩
-    let O := opensDiagram E i U
-    let oC := opensCone E c i U
-    have hoC : IsLimit oC := isLimitOpensCone E c hc i U
-    have (j : Over i) : IsAffine (O.obj j) := U.property.preimage (E.map j.hom)
+        AlgebraicGeometry.isAffineOpen_opensRange ((E.obj i).affineCover.f j)⟩
+    let O := AlgebraicGeometry.opensDiagram E i U
+    let oC := AlgebraicGeometry.opensCone E c i U
+    have hoC : IsLimit oC := AlgebraicGeometry.isLimitOpensCone E c hc i U
+    have (j : Over i) : AlgebraicGeometry.IsAffine (O.obj j) := U.property.preimage (E.map j.hom)
     have (j : Over i) : CompactSpace (O.obj j) := inferInstance
     have (j : Over i) : QuasiSeparatedSpace (O.obj j) := inferInstance
-    have (j : Over i) : IsReduced (O.obj j) := by
-      dsimp only [O, opensDiagram]
+    have (j : Over i) : AlgebraicGeometry.IsReduced (O.obj j) := by
+      dsimp only [O, AlgebraicGeometry.opensDiagram]
       infer_instance
-    let F : (Over i)ᵒᵖ ⥤ CommRingCat.{u} := O.op ⋙ Scheme.Γ
-    let q := Scheme.Γ.mapCocone oC.op
-    have hq : IsColimit q := Classical.choice (nonempty_isColimit_Γ_mapCocone O oC hoC)
+    let F : (Over i)ᵒᵖ ⥤ CommRingCat.{u} := O.op ⋙ AlgebraicGeometry.Scheme.Γ
+    let q := AlgebraicGeometry.Scheme.Γ.mapCocone oC.op
+    have hq : IsColimit q := Classical.choice (AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone O oC hoC)
     have (j : (Over i)ᵒᵖ) : _root_.IsReduced (F.obj j) := by
       change _root_.IsReduced Γ(O.obj j.unop, ⊤)
-      exact IsReduced.component_reduced ⊤
-    have : IsAffine oC.pt := Scheme.isAffine_of_isLimit oC hoC
+      exact AlgebraicGeometry.IsReduced.component_reduced ⊤
+    have : AlgebraicGeometry.IsAffine oC.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit oC hoC
     have : _root_.IsReduced Γ(oC.pt, ⊤) :=
       CommRingCat.isReduced_filteredColimit_of_isReduced F q hq
     let W : c.pt.Opens := c.π.app i ⁻¹ᵁ U
-    have : IsReduced W := isReduced_of_isAffine_isReduced oC.pt
+    have : AlgebraicGeometry.IsReduced W := AlgebraicGeometry.isReduced_of_isAffine_isReduced oC.pt
     have hxW : x ∈ c.π.app i ⁻¹ᵁ U := by
       change c.π.app i x ∈ U.val
       rw [← hxi]
       change (E.obj i).affineCover.f j xj ∈ ((E.obj i).affineCover.f j).opensRange
       exact ⟨xj, rfl⟩
     let y : W := ⟨x, hxW⟩
-    have hopen : IsOpenImmersion W.ι := by
+    have hopen : AlgebraicGeometry.IsOpenImmersion W.ι := by
       dsimp only [W]
       infer_instance
-    have hyiso : IsIso (W.ι.stalkMap y) := (IsOpenImmersion.iff_isIso_stalkMap.mp hopen).2 y
+    have hyiso : IsIso (W.ι.stalkMap y) := (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp hopen).2 y
     have : _root_.IsReduced (W.toScheme.presheaf.stalk y) :=
-      isReduced_stalk_of_isReduced W.toScheme y
+      AlgebraicGeometry.isReduced_stalk_of_isReduced W.toScheme y
     exact isReduced_of_injective (W.ι.stalkMap y).hom
       (asIso (W.ι.stalkMap y)).commRingCatIsoToRingEquiv.injective
-  exact isReduced_of_isReduced_stalk c.pt
+  exact AlgebraicGeometry.isReduced_of_isReduced_stalk c.pt
 
 end AlgebraicGeometry
 
 end
+end Stacks

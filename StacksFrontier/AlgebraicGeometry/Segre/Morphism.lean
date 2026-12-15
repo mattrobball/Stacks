@@ -109,14 +109,16 @@ cures already recorded for them:
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits TopologicalSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory Opposite Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
 namespace AlgebraicGeometry.Segre
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -174,18 +176,18 @@ theorem iSup_nonvanishingOpen_coordinateSection_eq_top (n : ℕ) :
     (coordinateGrading.{u} n) _ (Stacks.ProjectiveChart.X_mem_degree_one _ i)
 
 /-- A morphism to `ℙᴺ_ℤ` pulls the covering by the coordinate nonvanishing loci back to a cover. -/
-private theorem iSup_preimage_nonvanishingOpen_coordinateSection_eq_top {X : Scheme.{u}}
+private theorem iSup_preimage_nonvanishingOpen_coordinateSection_eq_top {X : AlgebraicGeometry.Scheme.{u}}
     (N : ℕ) (f : X ⟶ projectiveSpaceAtUniverse.{u} N) :
     (⨆ i : Fin (N + 1), f ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen
       (X := (projectiveSpaceAtUniverse.{u} N).toRingedSpace)
       (projectiveSpaceAtUniverseTwistingSheaf.{u} N 1) (coordinateSection.{u} N i)) = ⊤ :=
-  Scheme.Hom.iSup_preimage_eq_top _ (iSup_nonvanishingOpen_coordinateSection_eq_top.{u} N)
+  AlgebraicGeometry.Scheme.Hom.iSup_preimage_eq_top _ (iSup_nonvanishingOpen_coordinateSection_eq_top.{u} N)
 
 /-- The nonvanishing locus of a pulled-back coordinate section is the preimage of the
 coordinate's nonvanishing locus. -/
-private theorem nonvanishingLocus_pullback_coordinateSection {X : Scheme.{u}} (N : ℕ)
+private theorem nonvanishingLocus_pullback_coordinateSection {X : AlgebraicGeometry.Scheme.{u}} (N : ℕ)
     (f : X ⟶ projectiveSpaceAtUniverse.{u} N) (i : Fin (N + 1)) :
-    Stacks.SheafOfModules.nonvanishingLocus ((Scheme.Modules.pullback f).obj
+    Stacks.SheafOfModules.nonvanishingLocus ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (projectiveSpaceAtUniverseTwistingSheaf.{u} N 1))
       (Stacks.SheafOfModules.modulePullbackSection f.toLRSHom
         (projectiveSpaceAtUniverseTwistingSheaf.{u} N 1) (coordinateSection.{u} N i)) =
@@ -198,8 +200,8 @@ private theorem nonvanishingLocus_pullback_coordinateSection {X : Scheme.{u}} (N
       (projectiveSpaceAtUniverseTwistingSheaf.{u} N 1) (coordinateSection.{u} N i))).symm
 
 /-- The fibre product `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ`, with `Spec ℤ` realised as the terminal scheme. -/
-noncomputable abbrev segreProduct (n m : ℕ) : Scheme.{u} :=
-  pullback (terminal.from (ProjectiveSpaceZ.{u} n)) (terminal.from (ProjectiveSpaceZ.{u} m))
+noncomputable abbrev segreProduct (n m : ℕ) : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (terminal.from (ProjectiveSpaceZ.{u} n)) (terminal.from (ProjectiveSpaceZ.{u} m))
 
 /-- The first projection of `ℙⁿ_ℤ ×_{Spec ℤ} ℙᵐ_ℤ`. -/
 noncomputable def segreFst (n m : ℕ) :
@@ -217,9 +219,9 @@ noncomputable def segreModule (n m : ℕ) : (segreProduct.{u} n m).Modules :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨(((segreProduct.{u} n m).toRingedSpace)).presheaf,
         (((segreProduct.{u} n m).toRingedSpace)).IsSheaf⟩).obj
-      (((Scheme.Modules.pullback (segreFst.{u} n m)).obj
+      (((AlgebraicGeometry.Scheme.Modules.pullback (segreFst.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} n 1)))).obj
-      (((Scheme.Modules.pullback (segreSnd.{u} n m)).obj
+      (((AlgebraicGeometry.Scheme.Modules.pullback (segreSnd.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} m 1))))
 
 /-- **`pr₁^* 𝒪(1) ⊗ pr₂^* 𝒪(1)` is invertible**: a pullback of an invertible module is invertible
@@ -233,9 +235,9 @@ instance isInvertible_segreModule (n m : ℕ) : Stacks.SheafOfModules.IsInvertib
   @Stacks.SheafOfModules.tensorProduct_isInvertible _ _ _ (segreProduct.{u} n m).presheaf
     (structureSheafRing (segreProduct.{u} n
       m).toRingedSpace).property _ _
-    ((Scheme.Modules.pullback (segreFst.{u} n m)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (segreFst.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} n 1))
-    ((Scheme.Modules.pullback (segreSnd.{u} n m)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (segreSnd.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} m 1))
     (Stacks.Modules.isInvertible_pullback _ _) (Stacks.Modules.isInvertible_pullback _ _)
 
@@ -262,9 +264,9 @@ theorem nonvanishingOpen_segreSection (n m : ℕ) (i : Fin (n + 1)) (j : Fin (m 
             (projectiveSpaceAtUniverseTwistingSheaf.{u} m 1) (coordinateSection.{u} m j)) := by
   refine TopologicalSpace.Opens.ext ?_
   refine Eq.trans (Stacks.SheafOfModules.nonvanishingLocus_tensorSections
-    ((Scheme.Modules.pullback (segreFst.{u} n m)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (segreFst.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} n 1))
-    ((Scheme.Modules.pullback (segreSnd.{u} n m)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback (segreSnd.{u} n m)).obj
       (projectiveSpaceAtUniverseTwistingSheaf.{u} m 1))
     (Stacks.SheafOfModules.modulePullbackSection (segreFst.{u} n m).toLRSHom
       (projectiveSpaceAtUniverseTwistingSheaf.{u} n 1) (coordinateSection.{u} n i))
@@ -357,3 +359,4 @@ theorem hasSegreMonoZ_of_mono (h : ∀ n m : ℕ, Mono (segreMorphism.{u} n m)) 
 end AlgebraicGeometry.Segre
 
 end
+end Stacks

@@ -81,7 +81,7 @@ instance isAffine_openFibre [IsAffine V] : IsAffine (pullback (pullback.snd (�
 
 section Pushout
 
-open scoped ChangeOfRings TensorProduct
+open scoped ChangeOfRings _root_.TensorProduct
 
 variable {R R' S' P : CommRingCat.{u}} {a : R ⟶ R'} {b : R ⟶ S'} {c : R' ⟶ P} {d : S' ⟶ P}
 
@@ -126,7 +126,7 @@ end Pushout
 
 section Comparison
 
-open scoped ChangeOfRings TensorProduct
+open scoped ChangeOfRings _root_.TensorProduct
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) {T : Scheme.{u}} (t : T ⟶ S)
 

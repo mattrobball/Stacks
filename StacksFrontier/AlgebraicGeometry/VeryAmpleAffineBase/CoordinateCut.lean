@@ -185,7 +185,7 @@ theorem exists_generatesStalks_of_pullback_twistingSheaf [QuasiCompact f]
     (hS : IsAffineOpen (⊤ : S.Opens)) (E : S.Modules) [E.IsQuasicoherent]
     (α : X ⟶ AlgebraicGeometry.Proj ((symAlgebra E).grading (⊤ : S.Opens)))
     (e : L ≅ (Scheme.Modules.pullback α).obj
-      (twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) :
     ∃ (n : ℕ) (s : Fin (n + 1) → Γ(L, ⊤)), GeneratesStalks s := by
   classical
   set B := (symAlgebra E).grading (⊤ : S.Opens) with hB
@@ -199,7 +199,7 @@ theorem exists_generatesStalks_of_pullback_twistingSheaf [QuasiCompact f]
     ⟨IsOpenImmersion.lift _ α hrange, IsOpenImmersion.lift_fac _ α hrange⟩
   -- The pullback twist of the factorisation is the one the hypothesis speaks about.
   have hobj : MorphismsIntoProj.pullbackTwist B φ ((1 * 1 : ℕ) : ℤ) =
-      (Scheme.Modules.pullback α).obj (twistingSheaf B 1) := by
+      (Scheme.Modules.pullback α).obj (ProjectiveSpectrum.Proj.twistingSheaf B 1) := by
     rw [show ((1 * 1 : ℕ) : ℤ) = 1 from by norm_num, ← hφ]
   have hinv : IsInvertibleModule X (MorphismsIntoProj.pullbackTwist B φ ((1 * 1 : ℕ) : ℤ)) :=
     MorphismsIntoProj.isInvertibleModule_pullbackTwist_one B φ
@@ -481,7 +481,7 @@ def ProjCoordinateImmersion : Prop :=
     (α : X ⟶ AlgebraicGeometry.Proj ((symAlgebra E).grading (⊤ : S.Opens))),
     IsImmersion α → α ≫ projStructureHom (symAlgebra E) hS = f →
       (L ≅ (Scheme.Modules.pullback α).obj
-        (twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) →
+        (ProjectiveSpectrum.Proj.twistingSheaf ((symAlgebra E).grading (⊤ : S.Opens)) 1)) →
       ∃ (n : ℕ) (s : Fin (n + 1) → Γ(L, ⊤)), GeneratesStalks s ∧
         ∀ p : X ⟶ projectiveSpaceOver n S,
           p ≫ pullback.fst (terminal.from S)

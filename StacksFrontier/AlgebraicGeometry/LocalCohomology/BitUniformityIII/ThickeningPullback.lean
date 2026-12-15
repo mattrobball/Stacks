@@ -183,7 +183,7 @@ instance preservesFiniteColimits_thickeningPullback (n : ℕ) :
 centre element by which `a ∈ A` acts in `AlgebraicGeometry.modulesLinear` is
 `globalSmulCenter` of the global function `a` pulls back to. -/
 theorem baseRingToCenter_app_eq_globalSmulCenter (a : A) (M : (blowupScheme I).Modules) :
-    (baseRingToCenter A (Stacks.Blowup.blowUpOver I) a).app M =
+    (AlgebraicGeometry.baseRingToCenter A (Stacks.Blowup.blowUpOver I) a).app M =
       (globalSmulCenter (blowupScheme I) (pullbackCoeff I a)).app M :=
   rfl
 
@@ -194,7 +194,7 @@ theorem thickeningFactor_map_smul (n : ℕ) {M M' : ModuleCat.{u} A} (f : M ⟶ 
     (thickeningFactor I n).map (a • f) =
       (globalSmulCenter (blowupScheme I) (pullbackCoeff I a)).app _ ≫
         (thickeningFactor I n).map f := by
-  let : Linear A (blowupScheme I).Modules := modulesLinear A (Stacks.Blowup.blowUpOver I)
+  let : Linear A (blowupScheme I).Modules := AlgebraicGeometry.modulesLinear A (Stacks.Blowup.blowUpOver I)
   have : (thickeningFactor I n).Linear A :=
     linear_geometricFactorFormula A (Stacks.Blowup.blowUpOver I) (thickeningSheaf I n)
   rw [Functor.map_smul]
@@ -261,7 +261,7 @@ instance epi_quotPowMap (n : ℕ) : Epi (quotPowMap I n) :=
 Its cokernel is `A/Iⁿ` (`exact_quotPowPresentation`). -/
 def quotPowPresentation (n : ℕ) :
     ∐ (fun _ : (I ^ n : Ideal A) => ModuleCat.of A A) ⟶ ModuleCat.of A A :=
-  Sigma.desc fun k => (k : A) • 𝟙 (ModuleCat.of A A)
+  Limits.Sigma.desc fun k => (k : A) • 𝟙 (ModuleCat.of A A)
 
 /-- The `g`-th component of the presentation map is multiplication by `g`. -/
 theorem ι_quotPowPresentation (n : ℕ) (k : (I ^ n : Ideal A)) :

@@ -34,6 +34,7 @@ the local property under composition, which is recorded here as well.
 * [Stacks Project, Tag 0GBZ](https://stacks.math.columbia.edu/tag/0GBZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -41,7 +42,7 @@ namespace TopologicalRing
 universe u
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- The submodule of a product of rings cut out by requiring the coordinates in a given set to
 lie in prescribed submodules. -/
@@ -228,3 +229,4 @@ public theorem adicAndFiniteType_propertyIsStableUnderCompositionAdicStar :
 end TopologicalRing
 
 end
+end Stacks

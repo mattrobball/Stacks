@@ -41,15 +41,17 @@ weak étaleness and joint surjectivity follow from the ambient pro-étale coveri
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 098K "small-site coverings" AlgebraicGeometry.Scheme.ProEt.precoverage
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big pro-étale category over `S` in the chosen big site. -/
 @[stacks 098K "part (1), category"]
@@ -61,7 +63,7 @@ namespace BigProetaleOver
 abbrev forget : BigProetaleOver B S hS ⥤ B.Scheme := Over.forget (⟨S, hS⟩ : B.Scheme)
 
 /-- The underlying scheme of an object over `S`. -/
-abbrev toScheme : BigProetaleOver B S hS ⥤ Scheme.{u} := forget B S hS ⋙ B.inclusion
+abbrev toScheme : BigProetaleOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} := forget B S hS ⋙ B.inclusion
 
 /-- A covering in the slice is a covering of the chosen big site. -/
 @[stacks 098K "part (1), coverings"]
@@ -76,7 +78,7 @@ end BigProetaleOver
 
 /-- Objects of the chosen big site over `S` with weakly étale structure morphism. -/
 abbrev IsWeaklyEtaleOver : ObjectProperty (BigProetaleOver B S hS) :=
-  fun X ↦ WeaklyEtale (B.inclusion.map X.hom)
+  fun X ↦ AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.hom)
 
 /-- The small pro-étale category in the chosen big site. -/
 @[stacks 098K "part (2), category in a chosen big site"]
@@ -89,12 +91,12 @@ abbrev inclusion : SmallProetale B S hS ⥤ BigProetaleOver B S hS :=
   (IsWeaklyEtaleOver B S hS).ι
 
 /-- The underlying scheme of a small pro-étale object. -/
-abbrev toScheme : SmallProetale B S hS ⥤ Scheme.{u} :=
+abbrev toScheme : SmallProetale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigProetaleOver.toScheme B S hS
 
 /-- The structure map of every small pro-étale object is weakly étale. -/
 instance weaklyEtale_structureMorphism (X : SmallProetale B S hS) :
-    WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+    AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
 
 /-- Small-site coverings are those induced from the chosen big site. -/
 @[stacks 098K "part (2), coverings in a chosen big site"]
@@ -120,7 +122,7 @@ end SmallProetale
 
 /-- Objects of the chosen big site over `S` whose source scheme is affine. -/
 abbrev IsAffineOver : ObjectProperty (BigProetaleOver B S hS) :=
-  fun X ↦ IsAffine ((BigProetaleOver.toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigProetaleOver.toScheme B S hS).obj X)
 
 /-- The big affine pro-étale category over `S`. -/
 @[stacks 098K "part (3), category"]
@@ -133,12 +135,12 @@ abbrev inclusion : BigAffineProetale B S hS ⥤ BigProetaleOver B S hS :=
   (IsAffineOver B S hS).ι
 
 /-- The underlying scheme of an affine pro-étale object. -/
-abbrev toScheme : BigAffineProetale B S hS ⥤ Scheme.{u} :=
+abbrev toScheme : BigAffineProetale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigProetaleOver.toScheme B S hS
 
 /-- Every object of the affine subcategory has affine underlying scheme. -/
 instance isAffine_toScheme_obj (X : BigAffineProetale B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- Standard affine pro-étale coverings are finite chosen big coverings. -/
 @[stacks 098K "part (3), coverings"]
@@ -164,3 +166,4 @@ abbrev topology : GrothendieckTopology (BigAffineProetale B S hS) :=
 end BigAffineProetale
 
 end AlgebraicGeometry.ProEtale
+end Stacks

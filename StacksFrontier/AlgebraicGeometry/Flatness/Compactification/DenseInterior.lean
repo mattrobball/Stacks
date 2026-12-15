@@ -74,6 +74,7 @@ there when that file is next touched.
 * [Stacks Project, Tag 09WP](https://stacks.math.columbia.edu/tag/09WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -103,12 +104,13 @@ private theorem initial_of_exists_hom_of_exists_refinement
       (Or.inl ⟨(CostructuredArrow.homMk q₂ hq₂ : CostructuredArrow.mk a ⟶ j₂)⟩))
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A compactification *has dense interior* when its interior is both topologically dense and
 scheme-theoretically dense in the ambient scheme. -/
-def HasDenseInterior {S : Scheme.{u}} (X : Over S) : ObjectProperty (CompactificationOf X) :=
+def HasDenseInterior {S : AlgebraicGeometry.Scheme.{u}} (X : Over S) : ObjectProperty (CompactificationOf X) :=
   fun j =>
-    IsDominant j.immersion ∧ Scheme.Opens.IsSchemeTheoreticallyDense j.immersion.opensRange
+    AlgebraicGeometry.IsDominant j.immersion ∧ Scheme.Opens.IsSchemeTheoreticallyDense j.immersion.opensRange
 
 namespace CategoryOfCompactifications
 
@@ -118,12 +120,12 @@ variable (D : CategoryOfCompactifications.{u})
 instance compactSpace_interior : CompactSpace D.X.left := by
   obtain ⟨j, hj⟩ := D.exists_quasiCompact_compactification
   let := hj
-  let : CompactSpace j.space := QuasiCompact.compactSpace_of_compactSpace j.toBase
-  exact QuasiCompact.compactSpace_of_compactSpace j.immersion
+  let : CompactSpace j.space := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j.toBase
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j.immersion
 
 /-- The ambient scheme of a compactification is quasi-separated. -/
 instance quasiSeparatedSpace_ambient (j : D.category) : QuasiSeparatedSpace j.space :=
-  quasiSeparatedSpace_of_quasiSeparated j.toBase
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated j.toBase
 
 /-- The scheme-theoretic closure of the interior inside a compactification: the interior is an
 open subscheme of it, now dense, and it is again proper over the base. -/
@@ -131,10 +133,10 @@ def interiorClosure (j : D.category) : D.category :=
   ⟨StructuredArrow.mk (Y := Over.mk (j.immersion.imageι ≫ j.toBase))
       (Over.homMk j.immersion.toImage (by
         change j.immersion.toImage ≫ j.immersion.imageι ≫ j.toBase = D.X.hom
-        rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
         simp [CompactificationOf.immersion, CompactificationOf.toBase])),
     ⟨isOpenImmersion_toImage j.immersion (Or.inl inferInstance),
-      show IsProper (j.immersion.imageι ≫ j.toBase) from inferInstance⟩⟩
+      show AlgebraicGeometry.IsProper (j.immersion.imageι ≫ j.toBase) from inferInstance⟩⟩
 
 /-- The canonical morphism from the scheme-theoretic closure of the interior to the given
 compactification. -/
@@ -153,11 +155,11 @@ variable (j k : D.category)
 
 /-- The fibre product of the ambient schemes of two compactifications is quasi-separated. -/
 instance quasiSeparatedSpace_pullback_ambient :
-    QuasiSeparatedSpace (pullback j.toBase k.toBase : Scheme.{u}) :=
-  quasiSeparatedSpace_of_quasiSeparated (pullback.fst j.toBase k.toBase ≫ j.toBase)
+    QuasiSeparatedSpace (pullback j.toBase k.toBase : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst j.toBase k.toBase ≫ j.toBase)
 
 /-- The morphism from the interior into the fibre product of two compactifications of it. -/
-def commonRefinementMap : D.X.left ⟶ (pullback j.toBase k.toBase : Scheme.{u}) :=
+def commonRefinementMap : D.X.left ⟶ (pullback j.toBase k.toBase : AlgebraicGeometry.Scheme.{u}) :=
   pullback.lift j.immersion k.immersion
     (by simp [CompactificationOf.immersion, CompactificationOf.toBase])
 
@@ -173,16 +175,16 @@ lemma commonRefinementMap_snd :
 
 /-- The morphism into the fibre product is an immersion, because its composite with the first
 projection is the open immersion of the first compactification. -/
-instance isImmersion_commonRefinementMap : IsImmersion (commonRefinementMap D j k) := by
-  have h : IsImmersion (commonRefinementMap D j k ≫ pullback.fst j.toBase k.toBase) := by
+instance isImmersion_commonRefinementMap : AlgebraicGeometry.IsImmersion (commonRefinementMap D j k) := by
+  have h : AlgebraicGeometry.IsImmersion (commonRefinementMap D j k ≫ pullback.fst j.toBase k.toBase) := by
     rw [commonRefinementMap_fst]; infer_instance
-  exact IsImmersion.of_comp _ (pullback.fst j.toBase k.toBase)
+  exact AlgebraicGeometry.IsImmersion.of_comp _ (pullback.fst j.toBase k.toBase)
 
 /-- The interior maps to the base through the common refinement as it does directly. -/
 lemma commonRefinementMap_toImage_imageι_fst_toBase :
     (commonRefinementMap D j k).toImage ≫ (commonRefinementMap D j k).imageι ≫
       pullback.fst j.toBase k.toBase ≫ j.toBase = D.X.hom := by
-  rw [← Category.assoc, ← Category.assoc, Scheme.Hom.toImage_imageι, commonRefinementMap_fst]
+  rw [← Category.assoc, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, commonRefinementMap_fst]
   simp [CompactificationOf.immersion, CompactificationOf.toBase]
 
 /-- The common refinement of two compactifications: the scheme-theoretic interiorClosure of the
@@ -193,7 +195,7 @@ def commonRefinement : D.category :=
       (Over.homMk (commonRefinementMap D j k).toImage
         (commonRefinementMap_toImage_imageι_fst_toBase D j k)),
     ⟨isOpenImmersion_toImage (commonRefinementMap D j k) (Or.inl inferInstance),
-      show IsProper ((commonRefinementMap D j k).imageι ≫
+      show AlgebraicGeometry.IsProper ((commonRefinementMap D j k).imageι ≫
         pullback.fst j.toBase k.toBase ≫ j.toBase) from inferInstance⟩⟩
 
 /-- The projection of the common refinement to the first compactification. -/
@@ -203,7 +205,7 @@ def commonRefinementFst : commonRefinement D j k ⟶ j :=
       (Category.assoc _ _ _)) (by
     apply Over.OverMorphism.ext
     simp only [Functor.id_obj, Functor.id_map, Over.comp_left, Over.homMk_left, commonRefinement,
-      StructuredArrow.mk_hom_eq_self, ← Category.assoc, Scheme.Hom.toImage_imageι]
+      StructuredArrow.mk_hom_eq_self, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact commonRefinementMap_fst D j k))
 
 /-- The projection of the common refinement to the second compactification. -/
@@ -216,7 +218,7 @@ def commonRefinementSnd : commonRefinement D j k ⟶ k :=
         rw [Category.assoc, ← pullback.condition])) (by
     apply Over.OverMorphism.ext
     simp only [Functor.id_obj, Functor.id_map, Over.comp_left, Over.homMk_left, commonRefinement,
-      StructuredArrow.mk_hom_eq_self, ← Category.assoc, Scheme.Hom.toImage_imageι]
+      StructuredArrow.mk_hom_eq_self, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact commonRefinementMap_snd D j k))
 
 end CommonRefinement
@@ -295,3 +297,4 @@ end CategoryOfCompactifications
 end AlgebraicGeometry
 
 end
+end Stacks

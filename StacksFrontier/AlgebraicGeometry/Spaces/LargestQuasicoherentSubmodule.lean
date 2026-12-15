@@ -101,13 +101,15 @@ wrapper of `Module.Descent.isBaseChange_ker`, which this tree does not have.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section UniverseLift
 
@@ -252,8 +254,9 @@ end UniverseLift
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 /-- The direct-sum clause of Stacks 03M1 for the small étale ringed site of an algebraic space,
@@ -262,8 +265,8 @@ quasi-coherent.  The direct sum is given by its universal property, so no cocomp
 instance is assumed. -/
 def IsClosedUnderDirectSumsQuasicoherent : Prop :=
   ∀ (I : Type (max (u + 1) m)) (F : I → Modules.{u, max (u + 1) m} B S hS X hX)
-    (c : Limits.Cofan F), Limits.IsColimit c → (∀ i, (F i).IsQuasicoherentOnSite) →
-      c.pt.IsQuasicoherentOnSite
+    (c : Limits.Cofan F), Limits.IsColimit c → (∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F i))) →
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt)
 
 section Closure
 
@@ -279,20 +282,20 @@ of the composite with a monomorphism into a quasi-coherent module, and that imag
 of the cokernel projection of the composite. -/
 private theorem isQuasicoherentOnSite_imageSubobject
     {M G H : Modules.{u, max (u + 1) m} B S hS X hX}
-    [M.IsQuasicoherentOnSite] [H.IsQuasicoherentOnSite]
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)]
     (g : G ⟶ M) [Mono g] (f : H ⟶ G) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m}
       (smallEtaleRingedSite B S hS X hX).J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m}
       (smallEtaleRingedSite B S hS X hX).J
-    (imageSubobject f : Modules.{u, max (u + 1) m} B S hS X hX).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (imageSubobject f : Modules.{u, max (u + 1) m} B S hS X hX)) := by
   have := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m}
     (smallEtaleRingedSite B S hS X hX).J
   have := Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m}
     (smallEtaleRingedSite B S hS X hX).J
-  have hc : (cokernel (f ≫ g)).IsQuasicoherentOnSite :=
+  have hc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel (f ≫ g))) :=
     ObjectProperty.prop_cokernel _ (f ≫ g) ‹_› ‹_›
-  have hk : (Abelian.image (f ≫ g)).IsQuasicoherentOnSite :=
+  have hk : (Stacks.SheafOfModules.IsQuasicoherentOnSite (Abelian.image (f ≫ g))) :=
     ObjectProperty.prop_kernel _ (cokernel.π (f ≫ g)) ‹_› hc
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (Abelian.imageIsoImage (f ≫ g) ≪≫
@@ -308,11 +311,11 @@ The module universe is enlarged to contain the small étale site, which is what 
 subobject lattice small and the direct sum exist. -/
 private theorem exists_isQuasicoherentOnSite_subobject_bijective_large
     (hsum : IsClosedUnderDirectSumsQuasicoherent.{u, m} B S hS X hX)
-    (M G : Modules.{u, max (u + 1) m} B S hS X hX) [M.IsQuasicoherentOnSite]
+    (M G : Modules.{u, max (u + 1) m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)]
     (g : G ⟶ M) [Mono g] :
     ∃ P : Subobject G,
-      (P : Modules.{u, max (u + 1) m} B S hS X hX).IsQuasicoherentOnSite ∧
-        ∀ (H : Modules.{u, max (u + 1) m} B S hS X hX) [H.IsQuasicoherentOnSite],
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (P : Modules.{u, max (u + 1) m} B S hS X hX)) ∧
+        ∀ (H : Modules.{u, max (u + 1) m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)],
           Function.Bijective
             (fun f : H ⟶ (P : Modules.{u, max (u + 1) m} B S hS X hX) ↦ f ≫ P.arrow) := by
   classical
@@ -325,10 +328,10 @@ private theorem exists_isQuasicoherentOnSite_subobject_bijective_large
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, m} _
   set E := equivShrink.{max (u + 1) m} (Subobject G)
   set I := {i : Shrink.{max (u + 1) m} (Subobject G) //
-    (E.symm i : Modules.{u, max (u + 1) m} B S hS X hX).IsQuasicoherentOnSite}
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.symm i : Modules.{u, max (u + 1) m} B S hS X hX))}
   set F : I → Modules.{u, max (u + 1) m} B S hS X hX := fun i ↦ E.symm i.val
-  have hFqc (i : I) : (F i).IsQuasicoherentOnSite := i.property
-  have : (∐ F).IsQuasicoherentOnSite :=
+  have hFqc (i : I) : (Stacks.SheafOfModules.IsQuasicoherentOnSite (F i)) := i.property
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite (∐ F)) :=
     hsum I F (Limits.Cofan.mk (∐ F) (Limits.Sigma.ι F)) (Limits.coproductIsCoproduct F) hFqc
   set ψ : ∐ F ⟶ G := Sigma.desc fun i ↦ (E.symm i.val).arrow with hψ
   refine ⟨imageSubobject ψ, isQuasicoherentOnSite_imageSubobject B S hS X hX g ψ,
@@ -347,10 +350,10 @@ contains a quasi-coherent submodule through which every map from a quasi-coheren
 factors uniquely. -/
 private theorem exists_isQuasicoherentOnSite_subobject_bijective
     (hsum : IsClosedUnderDirectSumsQuasicoherent.{u, m} B S hS X hX)
-    (M : Modules.{u, m} B S hS X hX) [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    (M : Modules.{u, m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃ P : Subobject (G : Modules.{u, m} B S hS X hX),
-      (P : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite ∧
-        ∀ (H : Modules.{u, m} B S hS X hX) [H.IsQuasicoherentOnSite],
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (P : Modules.{u, m} B S hS X hX)) ∧
+        ∀ (H : Modules.{u, m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)],
           Function.Bijective
             (fun f : H ⟶ (P : Modules.{u, m} B S hS X hX) ↦ f ≫ P.arrow) := by
   classical
@@ -364,7 +367,7 @@ private theorem exists_isQuasicoherentOnSite_subobject_bijective
     (SheafOfModules.uliftForPresentationMap.{u + 1, u, u, m, u + 1} G.arrow)
   set N := SheafOfModules.monoRangeSubmodule P.arrow
   set D := SheafOfModules.submoduleOfUlift.{u + 1, u, u, m, u + 1} N
-  have hD : D.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hD : (Stacks.SheafOfModules.IsQuasicoherentOnSite D.toSheafOfModules) :=
     SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation
       (SheafOfModules.IsQuasicoherentOnSite.of_iso
         (SheafOfModules.uliftSubmoduleOfUliftIso N).symm
@@ -406,10 +409,10 @@ The three hypotheses are the clauses of Stacks 03M1 which this tree does not yet
 implementation notes. -/
 theorem existsUnique_quasicoherentSubobject_of_closure
     (hsum : IsClosedUnderDirectSumsQuasicoherent.{u, m} B S hS X hX)
-    (M : Modules.{u, m} B S hS X hX) [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    (M : Modules.{u, m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃! G' : { G' : Subobject (G : Modules.{u, m} B S hS X hX) //
-        (G' : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite },
-      ∀ (H : Modules.{u, m} B S hS X hX) [H.IsQuasicoherentOnSite],
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS X hX)) },
+      ∀ (H : Modules.{u, m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite H)],
         Function.Bijective
           (fun f : H ⟶ (G'.val : Modules.{u, m} B S hS X hX) ↦ f ≫ G'.val.arrow) := by
   obtain ⟨P, hP, hfac⟩ :=
@@ -427,11 +430,11 @@ quasi-coherent submodule contained in `G`: every quasi-coherent submodule of `G`
 in it. -/
 theorem exists_greatest_quasicoherentSubobject_of_closure
     (hsum : IsClosedUnderDirectSumsQuasicoherent.{u, m} B S hS X hX)
-    (M : Modules.{u, m} B S hS X hX) [M.IsQuasicoherentOnSite] (G : Subobject M) :
+    (M : Modules.{u, m} B S hS X hX) [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] (G : Subobject M) :
     ∃ G' : Subobject (G : Modules.{u, m} B S hS X hX),
-      (G' : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (G' : Modules.{u, m} B S hS X hX)) ∧
         ∀ K : Subobject (G : Modules.{u, m} B S hS X hX),
-          (K : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite → K ≤ G' := by
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, m} B S hS X hX)) → K ≤ G' := by
   obtain ⟨P, hfac, -⟩ :=
     existsUnique_quasicoherentSubobject_of_closure B S hS X hX hsum M G
   refine ⟨P.val, P.property, fun K hK ↦ ?_⟩
@@ -443,3 +446,4 @@ end Closure
 end AlgebraicGeometry.Space
 
 end
+end Stacks

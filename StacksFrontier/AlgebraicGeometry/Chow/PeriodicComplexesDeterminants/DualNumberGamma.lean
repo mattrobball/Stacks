@@ -43,11 +43,13 @@ equations separately.
 
 noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace DualNumber
+open scoped _root_.DualNumber
 
 universe u
 
@@ -260,3 +262,4 @@ theorem periodicGamma_unitMulT_second
   periodicGamma_unitMulT_formula k v u huv hM
 
 end DualNumber
+end Stacks

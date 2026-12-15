@@ -75,13 +75,15 @@ projection is.  Evaluating at the identity chart `Over.mk (𝟙 V)` and transpor
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- The inductive image of a presieve under a composite of functors is the iterated image. -/
 theorem map_functor_comp {C₀ : Type*} [Category C₀] {D₀ : Type*} [Category D₀]
@@ -89,14 +91,15 @@ theorem map_functor_comp {C₀ : Type*} [Category C₀] {D₀ : Type*} [Category
     R.map (F ⋙ G) = (R.map F).map G := by
   refine le_antisymm (fun Z g hg => ?_) (fun Z g hg => ?_)
   · obtain ⟨hu⟩ := hg
-    exact map_map (map_map hu)
+    exact CategoryTheory.Presieve.map_map (CategoryTheory.Presieve.map_map hu)
   · obtain ⟨hu⟩ := hg
     obtain ⟨hv⟩ := hu
-    exact map_map hv
+    exact CategoryTheory.Presieve.map_map hv
 
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Reassociation of the image of a composite under a functor, in the form in which the
 commuting triangles of the slice comparison need it. -/
@@ -112,7 +115,7 @@ theorem map_id_comp_eq {C₀ : Type*} [Category C₀] {D₀ : Type*} [Category D
     (F : C₀ ⥤ D₀) {A : C₀} {T : D₀} (c : F.obj A ⟶ T) : F.map (𝟙 A) ≫ c = c := by
   rw [F.map_id, Category.id_comp]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- An étale chart of `X` over the composite of an étale chart `V` of `Y` with an étale
@@ -128,7 +131,7 @@ noncomputable def postcompOverObj (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
       etale_comp_of_scheme B S hS Z.hom.hom.left V.obj.hom
         (MorphismProperty.of_relative_map
           (P := MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)) (F := yoneda)
           (presheaf_etale_yoneda_map B S hS Z.hom.hom.left Z.left.property
             ((smallEtalePostcomp B S hS f hf).obj V).property (CostructuredArrow.w Z.hom.hom)))
@@ -240,7 +243,7 @@ those unchanged. -/
 theorem coverPreserving_smallEtalePostcomp (f : Y ⟶ X) (hf : IsEtale B S hS f.hom) :
     CoverPreserving (topology B S hS Y.obj) (topology B S hS X.obj)
       (smallEtalePostcomp B S hS f hf) := by
-  refine coverPreserving_of_generators _ (precoverage B S hS Y.obj) _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ (precoverage B S hS Y.obj) _ ?_
   intro A R hR
   have h := precoverage_le_comap_smallEtalePostcomp B S hS f hf A hR
   rw [Precoverage.mem_comap_iff, GrothendieckTopology.mem_toPrecoverage_iff] at h
@@ -264,11 +267,11 @@ theorem coverPreserving_postcompOverInverse (f : Y ⟶ X) (hf : IsEtale B S hS f
     CoverPreserving ((topology B S hS X.obj).over ((smallEtalePostcomp B S hS f hf).obj V))
       ((topology B S hS Y.obj).over V) (postcompOverInverse B S hS f hf V) := by
   rw [over_topology_eq B S hS X.obj ((smallEtalePostcomp B S hS f hf).obj V)]
-  refine coverPreserving_of_generators _ _ _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ _ _ ?_
   intro A R hR
   rw [← Sieve.generate_map_eq_functorPushforward, over_topology_eq B S hS Y.obj V]
   refine Precoverage.generate_mem_toGrothendieck ?_
-  simp only [Precoverage.mem_comap_iff, precoverage_eq_comap, ← Presieve.map_functor_comp] at hR ⊢
+  simp only [Precoverage.mem_comap_iff, precoverage_eq_comap, ← CategoryTheory.Presieve.map_functor_comp] at hR ⊢
   exact hR
 
 /-- Postcomposition on the slice at an étale chart is continuous for the localized small étale
@@ -340,3 +343,4 @@ theorem smallEtalePostcomp_cover_lift (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

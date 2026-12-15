@@ -42,15 +42,17 @@ Frobenius on `H⁰_loc`).
 * [Stacks Project, Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) (Weil II 1.8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {s : GeometricPoint S}
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {s : GeometricPoint S}
   (a : GeometricPoint.Hom s s)
 
 /-- **The ring endomorphism of the étale local ring induced by an endomorphism `a` of the
@@ -72,11 +74,11 @@ theorem etaleLocalRingEndomorphism_ι (U : (geometricPointFiber B S hS s).Elemen
 theorem structureSheafStalkToGeometricField_comp_etaleLocalRingEndomorphism :
     (structureSheafStalkToGeometricField B S hS s).comp
         (etaleLocalRingEndomorphism B S hS a).hom =
-      (Spec.preimage a.hom).hom.comp (structureSheafStalkToGeometricField B S hS s) := by
+      (AlgebraicGeometry.Spec.preimage a.hom).hom.comp (structureSheafStalkToGeometricField B S hS s) := by
   suffices h : etaleLocalRingEndomorphism B S hS a ≫
       RingCat.ofHom (structureSheafStalkToGeometricField B S hS s) =
       RingCat.ofHom (structureSheafStalkToGeometricField B S hS s) ≫
-        RingCat.ofHom (Spec.preimage a.hom).hom from congrArg RingCat.Hom.hom h
+        RingCat.ofHom (AlgebraicGeometry.Spec.preimage a.hom).hom from congrArg RingCat.Hom.hom h
   refine colimit.hom_ext fun U => ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ RingCat.ofHom (structureSheafStalkToGeometricField B S hS s))
@@ -85,17 +87,17 @@ theorem structureSheafStalkToGeometricField_comp_etaleLocalRingEndomorphism :
   have h2 := RingHom.congr_fun (structureSheafStalkToGeometricField_ι B S hS s
     ((neighborhoodFunctor B S hS a).op.obj U)) f
   have h3 := RingHom.congr_fun (structureSheafStalkToGeometricField_ι B S hS s U) f
-  refine h2.trans (Eq.trans ?_ (congrArg (fun z => (Spec.preimage a.hom).hom z) h3.symm))
-  have key : a.hom.appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom =
-      (Scheme.ΓSpecIso (.of s.residueField)).hom ≫ Spec.preimage a.hom := by
-    conv_lhs => rw [← Spec.map_preimage a.hom]
-    exact Scheme.ΓSpecIso_naturality _
-  change (((a.hom ≫ U.unop.val.val).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom f) = _
-  rw [Scheme.Hom.comp_appTop, Category.assoc, key]
+  refine h2.trans (Eq.trans ?_ (congrArg (fun z => (AlgebraicGeometry.Spec.preimage a.hom).hom z) h3.symm))
+  have key : a.hom.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom ≫ AlgebraicGeometry.Spec.preimage a.hom := by
+    conv_lhs => rw [← AlgebraicGeometry.Spec.map_preimage a.hom]
+    exact AlgebraicGeometry.Scheme.ΓSpecIso_naturality _
+  change (((a.hom ≫ U.unop.val.val).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of s.residueField)).hom).hom f) = _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, key]
   rfl
 
 /-- Transport of a germ along an equality of points. -/
-theorem germ_eqRec_eq {X : Scheme.{u}} (V : X.Opens) {y z : X} (e : y = z) (hz : z ∈ V)
+theorem germ_eqRec_eq {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) {y z : X} (e : y = z) (hz : z ∈ V)
     (b : Γ(X, V)) :
     (e ▸ X.presheaf.germ V y (e ▸ hz) b : X.presheaf.stalk z) = X.presheaf.germ V z hz b := by
   subst e
@@ -107,9 +109,9 @@ theorem zariskiNeighborhood_point_eq (x : S) (hx : s.hom (closedPoint s.residueF
     (V : TopologicalSpace.OpenNhds x) :
     a.hom ≫ (zariskiNeighborhood B S hS s x hx V).val.val =
       (zariskiNeighborhood B S hS s x hx V).val.val := by
-  refine (cancel_mono (Scheme.Opens.ι (X := S) V.val)).1 ?_
+  refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (X := S) V.val)).1 ?_
   have h := (zariskiNeighborhood B S hS s x hx V).val.property
-  change (zariskiNeighborhood B S hS s x hx V).val.val ≫ Scheme.Opens.ι (X := S) V.val = s.hom at h
+  change (zariskiNeighborhood B S hS s x hx V).val.val ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) V.val = s.hom at h
   exact (Category.assoc _ _ _).trans ((congrArg (a.hom ≫ ·) h).trans (a.comm.trans h.symm))
 
 /-- **`θ_a` fixes the image of the ordinary local ring**: a germ of a function on a Zariski
@@ -124,12 +126,12 @@ theorem etaleLocalRingEndomorphism_comp_structureSheafStalkFromLocalRing :
   let f : (SmallEtale.toScheme B S hS).obj Z.obj ⟶ S := B.inclusion.map Z.obj.obj.hom
   let y := Z.val.val (closedPoint s.residueField)
   have hy : f y = s.hom (closedPoint s.residueField) :=
-    (Scheme.Hom.comp_apply Z.val.val f _).symm.trans
+    (AlgebraicGeometry.Scheme.Hom.comp_apply Z.val.val f _).symm.trans
       (congrArg (fun q : s.source ⟶ S => q (closedPoint s.residueField)) Z.val.property)
   have hfy : f y ∈ V := hy.symm ▸ hV
   have htop : (⊤ : ((SmallEtale.toScheme B S hS).obj Z.obj).Opens) ≤ f ⁻¹ᵁ V := by
     intro w _
-    change (Scheme.Opens.ι (X := S) V).base w ∈ V
+    change (AlgebraicGeometry.Scheme.Opens.ι (X := S) V).base w ∈ V
     exact (w : V).property
   let c : Γ((SmallEtale.toScheme B S hS).obj Z.obj, ⊤) :=
     ((SmallEtale.toScheme B S hS).obj Z.obj).presheaf.map (homOfLE htop).op (f.app V b)
@@ -141,7 +143,7 @@ theorem etaleLocalRingEndomorphism_comp_structureSheafStalkFromLocalRing :
     change (f.stalkMap y).hom (hy.symm ▸ S.presheaf.germ V _ hV b) = _
     rw [show (hy.symm ▸ S.presheaf.germ V (s.hom (closedPoint s.residueField)) hV b :
         S.presheaf.stalk (f y)) = S.presheaf.germ V (f y) hfy b from
-      germ_eqRec_eq V hy.symm hfy b, Scheme.Hom.germ_stalkMap_apply]
+      germ_eqRec_eq V hy.symm hfy b, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
     exact (TopCat.Presheaf.germ_res_apply _ (homOfLE htop) y trivial (f.app V b)).symm
   -- the neighbourhood `(Z, a ≫ p)` maps to `(Z, p)` by the identity
   let φ : (neighborhoodFunctor B S hS a).obj Z ⟶ Z :=
@@ -163,15 +165,15 @@ theorem etaleLocalRingEndomorphism_comp_structureSheafStalkFromLocalRing :
 geometric point**: the spectrum of `θ_a`. -/
 def strictHenselizationEndomorphism :
     strictHenselization B S hS s ⟶ strictHenselization B S hS s :=
-  Spec.map (CommRingCat.ofHom (etaleLocalRingEndomorphism B S hS a).hom)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (etaleLocalRingEndomorphism B S hS a).hom)
 
 /-- **The canonical lift of the geometric point to the strict henselization intertwines `a` with
 `β_a`.** -/
 theorem geometricPointToStrictHenselization_comp_strictHenselizationEndomorphism :
     geometricPointToStrictHenselization B S hS s ≫ strictHenselizationEndomorphism B S hS a =
       a.hom ≫ geometricPointToStrictHenselization B S hS s := by
-  rw [geometricPointToStrictHenselization, strictHenselizationEndomorphism, ← Spec.map_comp]
-  conv_rhs => rw [← Spec.map_preimage a.hom, ← Spec.map_comp]
+  rw [geometricPointToStrictHenselization, strictHenselizationEndomorphism, ← AlgebraicGeometry.Spec.map_comp]
+  conv_rhs => rw [← AlgebraicGeometry.Spec.map_preimage a.hom, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext x
   exact RingHom.congr_fun
@@ -182,7 +184,7 @@ theorem strictHenselizationEndomorphism_comp_toBase :
     strictHenselizationEndomorphism B S hS a ≫ strictHenselizationToBase B S hS s =
       strictHenselizationToBase B S hS s := by
   rw [strictHenselizationToBase, strictHenselizationEndomorphism, ← Category.assoc,
-    ← Spec.map_comp]
+    ← AlgebraicGeometry.Spec.map_comp]
   congr 2
   ext r
   exact RingHom.congr_fun
@@ -191,3 +193,4 @@ theorem strictHenselizationEndomorphism_comp_toBase :
 end AlgebraicGeometry
 
 end
+end Stacks

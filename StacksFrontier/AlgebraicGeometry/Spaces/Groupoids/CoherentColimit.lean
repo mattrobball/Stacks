@@ -65,6 +65,7 @@ of Stacks 07UJ.  Since the coherent submodules exhaust `ℱ` by Stacks 07UV, so 
 * [Stacks Project, Tag 07UJ](https://stacks.math.columbia.edu/tag/07UJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -72,17 +73,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Lifting into `F ∩ f_*G` -/
 
 section Intersection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **A morphism into `F` whose inverse image factors through `φ` factors through `F ∩ f_*G`.**
@@ -134,7 +136,7 @@ end Intersection
 
 namespace QuasicoherentModule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} {G : GroupoidInAlgebraicSpaces B S hS A}
 
 /-! ### Colimits detected on the underlying modules -/
@@ -246,7 +248,7 @@ submodules `ℋ'`, so `t^*ℱ` is the directed union of the `t^*ℋ'`, the inver
 left adjoint and, `t` being flat, preserving monomorphisms.  By the ascending chain condition on
 `R` the coherent `𝒦` lies in one `t^*ℋ'`, which says that `s^*ℋ ⟶ s^*ℱ` factors through
 `t^*ℋ' ⟶ s^*ℱ`; by adjunction `ℋ ⟶ ℱ` factors through `ℱ ∩ s_*t^*ℋ'`. -/
-theorem exists_le_intersectionPushforward (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_le_intersectionPushforward (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hU : IsNoetherian B S hS hZ G.objects.obj) (hR : IsNoetherian B S hS hZ G.arrows.obj)
     (ht : IsFlat B S hS G.target.hom) (M : QuasicoherentModule B S hS G)
     (H : CoherentSubobject B S hS G.objects.obj G.objects.property M.F.obj) :
@@ -260,13 +262,13 @@ theorem exists_le_intersectionPushforward (hZ : B.Contains (⊤_ Scheme.{u}))
   have := isGrothendieckAbelian_modules B S hS G.arrows.obj G.arrows.property
   have := isGrothendieckAbelian_modules B S hS G.objects.obj G.objects.property
   have : Fact (HasEtaleLocalProperty B S hS G.arrows.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hR.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hR.2.2⟩
   have : Fact (HasEtaleLocalProperty B S hS G.objects.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hU.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hU.2.2⟩
   have := preservesFiniteLimits_modulePullback_of_isFlat_hom B S hS G.target ht
-  have : M.F.obj.IsQuasicoherentOnSite := M.F.property
+  have : (SheafOfModules.IsQuasicoherentOnSite M.F.obj) := M.F.property
   let T := modulePullback B S hS G.target
-  have hTF : (T.obj M.F.obj).IsQuasicoherentOnSite :=
+  have hTF : (SheafOfModules.IsQuasicoherentOnSite (T.obj M.F.obj)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS G.target M.F.obj
       M.F.property
   -- the coherent image `𝒦` of `s^*ℋ ⟶ s^*ℱ ⟶ t^*ℱ`
@@ -291,8 +293,8 @@ theorem exists_le_intersectionPushforward (hZ : B.Contains (⊤_ Scheme.{u}))
   have hs : ∀ {i j : SmallModel.{u} I}, (i ⟶ j) → s i ≤ s j := fun {i j} g =>
     Subobject.mk_le_mk_of_comm (T.map (Subobject.underlying.map (e.inverse.map g).hom)) (by
       rw [← T.map_comp, Subobject.underlying_arrow])
-  have hqc : ∀ j, (s j : Modules.{u, u} B S hS G.arrows.obj
-      G.arrows.property).IsQuasicoherentOnSite :=
+  have hqc : ∀ j, (SheafOfModules.IsQuasicoherentOnSite (s j : Modules.{u, u} B S hS G.arrows.obj
+      G.arrows.property)) :=
     fun j => (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
       (Subobject.underlyingIso _).symm
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS G.target _
@@ -404,8 +406,8 @@ Stacks 0GPR for `f = s`, `𝒢 = t^*ℋ` and `φ : t^*ℋ ⟶ t^*ℱ ⟶ s^*ℱ`
 because `t` is flat, `s` is surjective because the unit is a section of it, and `t^*ℋ` is
 coherent as the inverse image of a coherent module onto a locally Noetherian space. -/
 theorem isCoherent_intersectionPushforward_transitionInclusion
-    (hU : HasEtaleLocalProperty B S hS G.objects.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
-    (hR : HasEtaleLocalProperty B S hS G.arrows.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hU : HasEtaleLocalProperty B S hS G.objects.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
+    (hR : HasEtaleLocalProperty B S hS G.arrows.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hs : IsFlat B S hS G.source.hom) (hsqc : IsQuasiCompact B S hS G.source.hom)
     (hsqs : IsQuasiSeparated B S hS G.source.hom) (ht : IsFlat B S hS G.target.hom)
     (M : QuasicoherentModule B S hS G)
@@ -413,7 +415,7 @@ theorem isCoherent_intersectionPushforward_transitionInclusion
     IsCoherent B S hS G.objects.obj G.objects.property
       (intersectionPushforward B S hS G.source (transitionInclusion B S hS M H.obj.arrow)) := by
   have : Fact (HasEtaleLocalProperty B S hS G.arrows.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hR⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hR⟩
   have : Mono ((modulePullback B S hS G.target).map H.obj.arrow) :=
     mono_modulePullback_target_map ht _
   have : Mono M.alpha := by have := isIso_alpha M; exact IsIso.mono_of_iso _
@@ -447,7 +449,7 @@ theorem exists_isPullback_of_isFlat (hs : IsFlat B S hS G.source.hom)
   have hc : IsLimit c :=
     (IsLimit.postcomposeInvEquiv (cospanCompIso (forget G) f g) _).symm
       (pullback.isLimit f.hom g.hom)
-  have hqc : c.pt.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite c.pt) :=
     isQuasicoherentOnSite_of_isPullback B S hS _ _ (IsPullback.of_hasPullback f.hom g.hom)
       X.F.property Y.F.property Z.F.property
   let L := liftedLimitCone (cospan f g) c hc hqc
@@ -545,7 +547,7 @@ underlying submodules of the `P ℋ` have supremum `ℱ`: every coherent `ℋ` l
 `ℱ ∩ s_*t^*ℋ'`, by `exists_le_intersectionPushforward`, and the coherent submodules exhaust `ℱ`
 by Stacks 07UV. -/
 theorem iSup_imageSubobject_eq_top_of_iso_intersectionPushforward
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hU : IsNoetherian B S hS hZ G.objects.obj) (hR : IsNoetherian B S hS hZ G.arrows.obj)
     (ht : IsFlat B S hS G.target.hom) (M : QuasicoherentModule B S hS G)
     (P : CoherentSubobject B S hS G.objects.obj G.objects.property M.F.obj → Subobject M)
@@ -559,7 +561,7 @@ theorem iSup_imageSubobject_eq_top_of_iso_intersectionPushforward
       (P H).arrow)) = ⊤ := by
   have := isGrothendieckAbelian_modules B S hS G.objects.obj G.objects.property
   have : Fact (HasEtaleLocalProperty B S hS G.objects.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hU.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hU.2.2⟩
   let I := CoherentSubobject B S hS G.objects.obj G.objects.property M.F.obj
   have : IsFiltered I := isFiltered_coherentSubobject B S hS _ _ M.F.obj
   have hHtop : (⨆ H : I, H.obj) = ⊤ := by
@@ -625,7 +627,7 @@ product of the unit `(ℱ, β) ⟶ (s_*t^*ℱ, α)` of Stacks 0GPP with `(s_*t^*
 By the description of the unit in Stacks 0GPQ its underlying module is `ℱ ∩ s_*t^*ℋ`, which is
 coherent by Stacks 0GPR. -/
 @[stacks 0GPS]
-theorem exists_filtered_diagram_isCoherent (terminal_mem : B.Contains (⊤_ Scheme.{u}))
+theorem exists_filtered_diagram_isCoherent (terminal_mem : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (objects_noetherian : IsNoetherian B S hS terminal_mem G.objects.obj)
     (arrows_noetherian : IsNoetherian B S hS terminal_mem G.arrows.obj)
     (source_flat : IsFlat B S hS G.source.hom)
@@ -672,7 +674,7 @@ theorem exists_filtered_diagram_isCoherent (terminal_mem : B.Contains (⊤_ Sche
   have := isGrothendieckAbelian_modules B S hS G.objects.obj G.objects.property
   let I := CoherentSubobject B S hS G.objects.obj G.objects.property M.F.obj
   have : Fact (HasEtaleLocalProperty B S hS G.objects.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨objects_noetherian.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨objects_noetherian.2.2⟩
   have : IsFiltered I := isFiltered_coherentSubobject B S hS _ _ M.F.obj
   have hPle : ∀ {H H' : I}, (H ⟶ H') → P H ≤ P H' := fun {H H'} g =>
     le_of_iso_intersectionPushforward source_flat target_flat H.obj.arrow H'.obj.arrow
@@ -707,3 +709,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

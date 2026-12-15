@@ -46,7 +46,8 @@ into open and closed subschemes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory hiding ConnectedComponents
+open _root_.CategoryTheory hiding ConnectedComponents
+open _root_.Stacks.CategoryTheory
 open AlgebraicGeometry Stacks.Chow
 open scoped TensorProduct
 
@@ -64,7 +65,7 @@ theorem natCard_connectedComponents_lt_of_isClopen {α : Type*} [TopologicalSpac
   have hclopen : ∀ b, IsClopen (U b) := by
     rintro (_ | _)
     exacts [hs.compl, hs]
-  have hdisj : Pairwise (Function.onFun Disjoint U) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint U) := by
     rintro (_ | _) (_ | _) h
     exacts [(h rfl).elim, disjoint_compl_left, disjoint_compl_right, (h rfl).elim]
   have hunion : ⋃ b, U b = Set.univ := Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 (by
@@ -167,7 +168,7 @@ theorem dimPart_ι_dimPartMap_apply (d : ℕ) (x : (dimPart sU d).toScheme) :
 
 /-- If `U` has constant relative dimension `d`, every point of `X_d` in the image of `j` is in
 the image of `U_d ⟶ X_d`. -/
-theorem mem_range_dimPartMap {d : ℕ} (hU : RelativeDimension sU d) {z : (dimPart sX d).toScheme}
+theorem mem_range_dimPartMap {d : ℕ} (hU : AlgebraicGeometry.RelativeDimension sU d) {z : (dimPart sX d).toScheme}
     (hz : (dimPart sX d).ι z ∈ Set.range j) : z ∈ Set.range (dimPartMap sX sU hj d) := by
   obtain ⟨x, hx⟩ := hz
   have hx' : x ∈ dimPart sU d := by
@@ -189,7 +190,7 @@ end Parts
 /-- **For `X` equidimensional of dimension `d`, the class of `α ∈ CH^p(X)` in `CH_*(X) ⊗ 𝐐` is
 the pushforward of its component `α_d` on `X_d`.** -/
 theorem codimensionToRationalChow_eq_rationalIncludePart
-    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hX : RelativeDimension X.obj.hom d)
+    {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     (p : ℤ) (α : codimensionChowGroup k X.obj.hom p) :
     codimensionToRationalChow k X.obj.hom p α =
       rationalIncludePart k X.obj.hom d
@@ -246,8 +247,8 @@ theorem codimensionToRationalChow_eq_add_of_isOpenImmersion
     [IsOpenImmersion ι₁.hom.left] [IsOpenImmersion ι₂.hom.left]
     (hcover : ∀ x, x ∈ Set.range ι₁.hom.left ∨ x ∈ Set.range ι₂.hom.left)
     (hdisj : Disjoint (Set.range ι₁.hom.left) (Set.range ι₂.hom.left)) {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hX₁ : RelativeDimension X₁.obj.hom d)
-    (hX₂ : RelativeDimension X₂.obj.hom d) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hX₁ : AlgebraicGeometry.RelativeDimension X₁.obj.hom d)
+    (hX₂ : AlgebraicGeometry.RelativeDimension X₂.obj.hom d) (p : ℤ) (α : codimensionChowGroup k X.obj.hom p) :
     codimensionToRationalChow k X.obj.hom p α =
       codimensionToRationalChow k X.obj.hom p
           (equidimensionalPushforward ι₁ d d p p (by omega)
@@ -300,8 +301,8 @@ theorem exists_clopen_split {X : (SmoothProjectiveScheme k).FullSubcategory} [No
         Nat.card (ConnectedComponents X.obj.left) ∧
       Nat.card (ConnectedComponents X₂.obj.left) <
         Nat.card (ConnectedComponents X.obj.left) ∧
-      ∀ (d : ℕ), RelativeDimension X.obj.hom d →
-        RelativeDimension X₁.obj.hom d ∧ RelativeDimension X₂.obj.hom d ∧
+      ∀ (d : ℕ), AlgebraicGeometry.RelativeDimension X.obj.hom d →
+        AlgebraicGeometry.RelativeDimension X₁.obj.hom d ∧ AlgebraicGeometry.RelativeDimension X₂.obj.hom d ∧
         ∀ (p : ℤ) (α : codimensionChowGroup k X.obj.hom p),
           codimensionToRationalChow k X.obj.hom p α =
             codimensionToRationalChow k X.obj.hom p
@@ -335,10 +336,10 @@ theorem exists_clopen_split {X : (SmoothProjectiveScheme k).FullSubcategory} [No
     Topology.natCard_connectedComponents_lt_of_isClopen (α := X.obj.left) hs.compl
       ⟨x₁, fun h ↦ h hx₁⟩,
     fun d hd ↦ ?_⟩
-  have h₁ : RelativeDimension (SmoothProjectiveScheme.clopen X U₁ hU₁).obj.hom d :=
-    RelativeDimension.comp_isOpenImmersion U₁.ι X.obj.hom hd
-  have h₂ : RelativeDimension (SmoothProjectiveScheme.clopen X U₂ hU₂).obj.hom d :=
-    RelativeDimension.comp_isOpenImmersion U₂.ι X.obj.hom hd
+  have h₁ : AlgebraicGeometry.RelativeDimension (SmoothProjectiveScheme.clopen X U₁ hU₁).obj.hom d :=
+    AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion U₁.ι X.obj.hom hd
+  have h₂ : AlgebraicGeometry.RelativeDimension (SmoothProjectiveScheme.clopen X U₂ hU₂).obj.hom d :=
+    AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion U₂.ι X.obj.hom hd
   exact ⟨h₁, h₂, codimensionToRationalChow_eq_add_of_isOpenImmersion ι₁ ι₂ hcover hdisj hd h₁ h₂⟩
 
 end Stacks.WeilCohomology

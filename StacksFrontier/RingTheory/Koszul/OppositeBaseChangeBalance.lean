@@ -78,10 +78,11 @@ comparison of the two presentations.
   is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -433,3 +434,4 @@ def oppTensorObjIso_powBaseTensorRestrictedModule (f : Fin r → R) (t N : ℕ)
 end Koszul
 
 end
+end Stacks

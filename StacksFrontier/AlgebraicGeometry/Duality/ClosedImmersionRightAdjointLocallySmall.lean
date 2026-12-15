@@ -69,7 +69,7 @@ the tag's parenthetical case, [Stacks, Tag 0684].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -101,7 +101,7 @@ other model, Brown representability needing the direct sums indexed by the morph
 The hypotheses are the tag's own, quasi-compactness of the target and pseudo-coherence of the \
 immersion; the quasi-separatedness the source also asks of the target is not needed, being \
 automatic for the closed immersion itself, which is what Tag 0A9E consumes. Nothing is carried"]
-theorem isDerivedSheafHomRightAdjoint_twistedInverseImage (hpc : PseudoCoherent i) :
+theorem isDerivedSheafHomRightAdjoint_twistedInverseImage (hpc : AlgebraicGeometry.PseudoCoherent i) :
     letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward i
     IsDerivedSheafHomRightAdjointAtModel i
       (twistedInverseImage i (isQuasicoherent_homology_derivedPushforward_of_qcqs i)) := by
@@ -122,7 +122,7 @@ theorem isDerivedSheafHomRightAdjoint_twistedInverseImage_of_noetherian
     IsDerivedSheafHomRightAdjointAtModel i
       (twistedInverseImage i (isQuasicoherent_homology_derivedPushforward_of_qcqs i)) :=
   isDerivedSheafHomRightAdjoint_twistedInverseImage i
-    ((pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance)
+    ((AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance)
 
 end Stacks.Duality
 

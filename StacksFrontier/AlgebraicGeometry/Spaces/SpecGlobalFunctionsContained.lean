@@ -41,22 +41,24 @@ defining property of its underlying object of the site.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The spectrum of a `u`-model of the global functions of an algebraic space with a surjective
 étale chart is contained in the site.** -/
 theorem contains_spec_of_globalFunctionsEquiv (X : AlgebraicSpaces B S hS)
     (V : SmallEtale B S hS X.obj) (hV : IsSurjective B S hS V.obj.hom) (A : Type u) [CommRing A]
     (e : A ≃+* globalFunctions B S hS X.obj) :
-    B.Contains (Spec (CommRingCat.of A)) :=
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
   Scheme.size_Spec_lt_of_injective_sections B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (p := CommRingCat.ofHom ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom))
     ((injective_globalFunctionsChartRestriction_of_isSurjective B S hS X V hV).comp
@@ -68,7 +70,7 @@ algebraic space with a surjective étale chart is contained in the site.** -/
 theorem contains_spec_presentationAlgebra (X : AlgebraicSpaces B S hS)
     (V : SmallEtale B S hS X.obj) (hV : IsSurjective B S hS V.obj.hom) (A : Type u) [CommRing A]
     (e : A ≃+* globalFunctions B S hS X.obj) {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A) :
-    B.Contains (Spec (CommRingCat.of (presentationAlgebra g))) :=
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g))) :=
   Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A
     (presentationAlgebra g)
     (contains_spec_of_globalFunctionsEquiv B S hS X V hV A e)
@@ -76,3 +78,4 @@ theorem contains_spec_presentationAlgebra (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

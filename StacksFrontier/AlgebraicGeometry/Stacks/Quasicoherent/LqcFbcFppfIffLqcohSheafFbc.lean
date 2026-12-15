@@ -40,9 +40,10 @@ they cut out.
 * [Stacks Project, Tag 07B6](https://stacks.math.columbia.edu/tag/07B6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w t
 
@@ -52,7 +53,7 @@ section Fibred
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The comparison map `c_φ : a_{small}^*(ℱ|_{V_ét}) ⟶ ℱ|_{U_ét}` of **Stacks 06WC** read on
 sheaves of modules is the same map in its two packagings: both
@@ -146,3 +147,4 @@ end Stack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

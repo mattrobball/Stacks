@@ -18,9 +18,10 @@ of that module whose statement the round strengthened keeps its original stateme
 strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -29,8 +30,9 @@ namespace TopologicalRing
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GCZ.** For a morphism `f : X ⟶ Y` of locally Noetherian formal algebraic spaces
 over `S`, rig-étaleness of `f` in the sense of Definition 0AQM, the condition that every
@@ -88,3 +90,4 @@ theorem isRigEtale_tfae' {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

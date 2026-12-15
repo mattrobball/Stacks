@@ -49,7 +49,7 @@ open Stacks.Divisors
 section ComponentCycle
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
   (hk : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt)) {L : X.Modules}
 
 /-- The component cycle of the first Chern class: the Weil divisor
@@ -66,7 +66,7 @@ def chernComponentCycle (hL : ∀ x : X, IsTrivializedNear L x)
 order of vanishing of `s` along `Z`. -/
 @[simp]
 theorem chernComponentCycle_genericPoint (hL : ∀ x : X, IsTrivializedNear L x)
-    (s : L.presheaf.stalk (genericPoint X)) (Z : PrimeDivisor X) :
+    (s : L.presheaf.stalk (genericPoint X)) (Z : AlgebraicGeometry.PrimeDivisor X) :
     ((chernComponentCycle C p hk hL s : CycleGroup C p k) : AlgebraicCycle X ℤ)
         Z.genericPoint = orderOfVanishing L s Z := by
   simp [chernComponentCycle]
@@ -75,7 +75,7 @@ theorem chernComponentCycle_genericPoint (hL : ∀ x : X, IsTrivializedNear L x)
 divisor. -/
 theorem chernComponentCycle_eq_zero (hL : ∀ x : X, IsTrivializedNear L x)
     (s : L.presheaf.stalk (genericPoint X)) (x : X)
-    (hx : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x) :
+    (hx : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x) :
     ((chernComponentCycle C p hk hL s : CycleGroup C p k) : AlgebraicCycle X ℤ) x = 0 :=
   weilDivisorCoeff_eq_zero _ x hx
 
@@ -93,10 +93,10 @@ locally free of rank one in the stalkwise sense `Stacks.Divisors.IsTrivializedNe
 integral closed subscheme `W ⊆ X` of delta-dimension `k + 1` it is the divisor cycle of a chosen
 nonzero meromorphic section of `L|_W`. -/
 def chernComponentCycleRule
-    (hL : ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+    (hL : ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
       ∀ x : W.subscheme, IsTrivializedNear ((Scheme.Modules.pullback W.subschemeι).obj L) x) :
     FirstChernComponentCycleRule C p k := fun W hW hDim =>
-  letI : IsIntegral W.subscheme := hW
+  letI : AlgebraicGeometry.IsIntegral W.subscheme := hW
   letI : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ p)
   chernComponentCycle C (W.subschemeι ≫ p) hDim (hL W hW)
@@ -105,7 +105,7 @@ def chernComponentCycleRule
 /-- The first Chern class component rule `Stacks.Chow.chernComponentCycleRule` for a module all of
 whose restrictions to integral closed subschemes are invertible. -/
 def chernComponentCycleRuleOfInvertible
-    (hL : ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+    (hL : ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
       AlgebraicGeometry.SheafOfModules.IsInvertible W.subscheme.presheaf
         W.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback W.subschemeι).obj L)) :
     FirstChernComponentCycleRule C p k :=

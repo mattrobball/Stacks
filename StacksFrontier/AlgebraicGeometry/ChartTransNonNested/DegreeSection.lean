@@ -315,8 +315,8 @@ public theorem pushforward_map_unit_comp_val_app_map {X Y Z : Scheme.{u}} (p : X
 sides of every statement below are of this form. -/
 public abbrev resTop {R : Type u} {σ : Type w} [CommRing R] [SetLike σ R] [AddSubgroupClass σ R]
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (m : ℤ) (T : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf 𝒜 m).val.obj (op ⊤)) : (twistingSheaf 𝒜 m).val.obj (op T) :=
-  (twistingSheaf 𝒜 m).val.map (homOfLE (le_top : T ≤ ⊤)).op t
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op ⊤)) : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op T) :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE (le_top : T ≤ ⊤)).op t
 
 variable {S : Scheme.{u}} (A : SheafGradedAlgebra S) (W U : S.Opens) (h : W ≤ U)
   (hW : IsAffineOpen W) (hU : IsAffineOpen U)
@@ -335,8 +335,8 @@ reassociation, taken at the level of variables. -/
 public theorem projInclusionTwistMap_degreeSection (k : ℕ) (c : (A.grading U) k) :
     (ProjInclusionTwist.projInclusionTwistMap A W U h hW hU (k : ℤ)).val.app (op ⊤)
         (pullbackSection (projInclusionMap A W U h hW hU)
-          (twistingSheaf (A.grading U) (k : ℤ)) (degreeSection (A.grading U) k c)) =
-      degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩ :=
   (val_app_congr
       ((ProjInclusionTwist.projInclusionTwistMap_eq A W U h hW hU (k : ℤ)).trans
         (ProjInclusionTwist.comp₃_comp _ _ _ _).symm) _ _).trans
@@ -388,14 +388,14 @@ public theorem pushNested_eq (n : ℤ) :
     pushNested A W U h hW hU n =
       (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
-                (projInclusionMap A W U h hW hU)).unit.app (twistingSheaf (A.grading U) n) ≫
+                (projInclusionMap A W U h hW hU)).unit.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
             (Scheme.Modules.pushforward (projInclusionMap A W U h hW hU)).map
               (ProjInclusionTwist.projInclusionTwistIso A W U h hW hU n).hom) ≫
         (((Scheme.Modules.pushforwardComp (projInclusionMap A W U h hW hU)
-              ((relativeProj A).chart U hU)).app (twistingSheaf (A.grading W) n)).hom ≫
+              ((relativeProj A).chart U hU)).app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)).hom ≫
           ((Scheme.Modules.pushforwardCongr
                 ((relativeProj A).chart_transition W U h hW hU)).app
-              (twistingSheaf (A.grading W) n)).hom) := by
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)).hom) := by
   refine (pushNested_def A W U h hW hU n).trans
     (unit_tail_eq (projInclusionMap A W U h hW hU) ((relativeProj A).chart U hU)
       ((relativeProj A).chart_transition W U h hW hU) _ _ _ _
@@ -415,25 +415,25 @@ public theorem pushNested_lead_degreeSection (k : ℕ) (c : (A.grading U) k)
     ((Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
                 (projInclusionMap A W U h hW hU)).unit.app
-              (twistingSheaf (A.grading U) (k : ℤ)) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)) ≫
             (Scheme.Modules.pushforward (projInclusionMap A W U h hW hU)).map
               (ProjInclusionTwist.projInclusionTwistIso A W U h hW hU
                 (k : ℤ)).hom)).val.app (op V)
         (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-          (degreeSection (A.grading U) k c)) =
-      (twistingSheaf (A.grading W) (k : ℤ)).val.map
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (k : ℤ)).val.map
           (homOfLE (le_top : projInclusionMap A W U h hW hU ⁻¹ᵁ
             ((relativeProj A).chart U hU ⁻¹ᵁ V) ≤ ⊤)).op
-        (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :=
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :=
   pushforward_map_unit_comp_val_app_map (projInclusionMap A W U h hW hU)
-    ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) (k : ℤ))
+    ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ))
     (ProjInclusionTwist.projInclusionTwistIso A W U h hW hU (k : ℤ)).hom
-    (degreeSection (A.grading U) k c)
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)
     ((val_app_congr (ProjInclusionTwist.projInclusionTwistIso_hom A W U h hW hU (k : ℤ)) _ _).trans
       (projInclusionTwistMap_degreeSection A W U h hW hU k c))
     V (homOfLE le_top) (homOfLE le_top)
     (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)) (fun _ => rfl)
-    (fun y => (twistingSheaf (A.grading W) (k : ℤ)).val.map
+    (fun y => (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (k : ℤ)).val.map
       (homOfLE (le_top : projInclusionMap A W U h hW hU ⁻¹ᵁ
         ((relativeProj A).chart U hU ⁻¹ᵁ V) ≤ ⊤)).op y) (fun _ => rfl)
 
@@ -449,15 +449,15 @@ public theorem pushNested_degreeSection (k : ℕ) (c : (A.grading U) k)
     (V : (relativeProj A).scheme.Opens) :
     (pushNested A W U h hW hU (k : ℤ)).val.app (op V)
         (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-          (degreeSection (A.grading U) k c)) =
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
       resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ V)
-        (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) := by
   refine Eq.trans (val_app_congr (pushNested_eq A W U h hW hU (k : ℤ)) _ _) ?_
   refine Eq.trans (comp_app_of _ _ V
     (pushNested_lead_degreeSection A W U h hW hU k c V)) ?_
   exact pushforwardTail_hom_val_app_map (projInclusionMap A W U h hW hU)
     ((relativeProj A).chart U hU) ((relativeProj A).chart_transition W U h hW hU)
-    (twistingSheaf (A.grading W) (k : ℤ)) V _ _ _
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) (k : ℤ)) V _ _ _
 
 /-- **Tag 01NO's twist comparison for a nested pair of affine opens, on the homogeneous global
 sections.** The statement the relative rigidity hypothesis
@@ -475,9 +475,9 @@ public theorem cmpNested_resTop_degreeSection (k : ℕ) (c : (A.grading U) k)
     (V : (relativeProj A).scheme.Opens) (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) :
     (cmpNested A W U h hW hU (k : ℤ)).app V hV
         (resTop (A.grading U) (k : ℤ) ((relativeProj A).chart U hU ⁻¹ᵁ V)
-          (degreeSection (A.grading U) k c)) =
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
       resTop (A.grading W) (k : ℤ) ((relativeProj A).chart W hW ⁻¹ᵁ V)
-        (degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :=
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k ⟨A.res h c, (A.res h).map_mem c.property⟩) :=
   (cmpNested_app A W U h hW hU (k : ℤ) V hV _).trans
     (pushNested_degreeSection A W U h hW hU k c V)
 

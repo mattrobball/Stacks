@@ -74,7 +74,9 @@ because `Cat` is.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open _root_.CategoryTheory.Bicategory
 
@@ -88,24 +90,25 @@ are the groupoids, its `1`-morphisms all functors between them, and its `2`-morp
 morphisms of functors. -/
 @[stacks 003M "the 2-category of groupoids"]
 lemma isTwoOneCategory_pith_catGroupoids :
-    IsTwoOneCategory (Pith (Bicategory.InducedBicategory Cat.{v₁, u₁}
-      (fun 𝒢 : Grpd.{v₁, u₁} ↦ Grpd.forgetToCat.obj 𝒢))) :=
-  isTwoOneCategory_pith _
+    Bicategory.IsTwoOneCategory (Pith (InducedBicategory CategoryTheory.Cat.{v₁, u₁}
+      (fun 𝒢 : CategoryTheory.Grpd.{v₁, u₁} ↦ CategoryTheory.Grpd.forgetToCat.obj 𝒢))) :=
+  Bicategory.isTwoOneCategory_pith _
 
 /-- **Stacks 003M**, the variant for categories fibred in groupoids over a fixed category: the
 `2`-category of categories fibred in groupoids over `𝒞` (Stacks 02XS) becomes a `(2,1)`-category
 once only the isomorphisms of `2`-morphisms are kept. -/
 @[stacks 003M "the 2-category of categories fibred in groupoids over a fixed category"]
-lemma isTwoOneCategory_pith_catFiberedInGroupoids (𝒞 : Type u₁) [Category.{v₁} 𝒞] :
-    IsTwoOneCategory (Pith (CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞)) :=
-  isTwoOneCategory_pith _
+lemma isTwoOneCategory_pith_catFiberedInGroupoids (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] :
+    Bicategory.IsTwoOneCategory (Pith (CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞)) :=
+  Bicategory.isTwoOneCategory_pith _
 
 /-- **Stacks 003M**, the variant for stacks: the `2`-category of stacks over a site (Stacks 02ZG)
 becomes a `(2,1)`-category once only the isomorphisms of `2`-morphisms are kept. -/
 @[stacks 003M "the 2-category of stacks"]
-lemma isTwoOneCategory_pith_basedStack (𝒞 : Type u₁) [Category.{v₁} 𝒞]
-    (J : GrothendieckTopology 𝒞) :
-    IsTwoOneCategory (Pith (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J)) :=
-  isTwoOneCategory_pith _
+lemma isTwoOneCategory_pith_basedStack (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞]
+    (J : CategoryTheory.GrothendieckTopology 𝒞) :
+    Bicategory.IsTwoOneCategory (Pith (BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J)) :=
+  Bicategory.isTwoOneCategory_pith _
 
 end CategoryTheory
+end Stacks

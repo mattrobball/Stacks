@@ -22,28 +22,30 @@ the represented step of the chart dictionary of Stacks 085L.
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_zariskiDirectImageNatTrans
 
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (τ : T' ⟶ T)
 
 /-- **The kernel of an adjoint along a morphism of schemes, on sections.**  For `f : Y ⟶ X` and
 `g : f^*A ⟶ B`, the adjoint `A ⟶ f_*B` of `g` kills a section `a` of `A` over `U` exactly when `g`
 kills the pulled-back section of `a` over `f⁻¹(U)`. -/
-theorem homEquiv_val_app_eq_zero_iff_pullbackSection {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (A : X.Modules) (B : Y.Modules) (g : (Scheme.Modules.pullback f).obj A ⟶ B) (U : X.Opens)
+theorem homEquiv_val_app_eq_zero_iff_pullbackSection {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (A : X.Modules) (B : Y.Modules) (g : (AlgebraicGeometry.Scheme.Modules.pullback f).obj A ⟶ B) (U : X.Opens)
     (a : A.val.obj (op U)) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A B g).val.app (op U) a = 0 ↔
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv A B g).val.app (op U) a = 0 ↔
       g.val.app (op (f ⁻¹ᵁ U)) (Scheme.Modules.pullbackSection f A U (f ⁻¹ᵁ U) le_rfl a) = 0 := by
   rw [Scheme.Modules.pullbackSection_homEquiv]
   have h : (homOfLE (le_rfl : f ⁻¹ᵁ U ≤ f ⁻¹ᵁ U)).op = 𝟙 (op (f ⁻¹ᵁ U)) := rfl
@@ -77,7 +79,7 @@ reading of a direct image, is the adjoint along the morphism of schemes of the c
 `τ^*(N_{Zar}) ≅ (τ^*N)_{Zar}` followed by the reading of `v`. -/
 theorem pushforward_map_homEquiv_comp_zariskiDirectImage
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {H : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
     (v : (modulePullback B S hS (representedSpaceMap B S hS τ)).obj N ⟶ H) :
     (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).map
@@ -90,11 +92,11 @@ theorem pushforward_map_homEquiv_comp_zariskiDirectImage
       ((Stacks.RingedSpace.pullbackFunctor
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map
           ((zariskiReadingIso T).app N).inv ≫
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
+        ((SmallEtale.restrictModulePullbackObjIso
             (associatedBigEtaleSite B) τ.left
             ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
             (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)).hom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          (SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
             ((representedModulePullbackIso B S hS τ
               (relativelyRepresentable_yoneda_map B S hS τ)).inv.app N) ≫
@@ -117,7 +119,7 @@ scheme.**  A section of `N` over the self-open of a Zariski open `W` is killed b
 `v : τ^*N ⟶ H` exactly when it is killed by the scheme-side adjoint of the reading of `v`. -/
 theorem homEquiv_val_app_selfOpens_eq_zero_iff
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {H : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
     (v : (modulePullback B S hS (representedSpaceMap B S hS τ)).obj N ⟶ H)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
@@ -129,11 +131,11 @@ theorem homEquiv_val_app_selfOpens_eq_zero_iff
       ((Stacks.RingedSpace.pullbackFunctor
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).map
           ((zariskiReadingIso T).app N).inv ≫
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso
+        ((SmallEtale.restrictModulePullbackObjIso
             (associatedBigEtaleSite B) τ.left
             ((representedSmallEtaleModuleEquivalence B S hS T).inverse.obj N)
             (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS T N hN)).hom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          (SmallEtale.restrictModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).map
             ((representedModulePullbackIso B S hS τ
               (relativelyRepresentable_yoneda_map B S hS τ)).inv.app N) ≫
@@ -158,7 +160,7 @@ identity.**  For a quasi-coherent `N` on `yoneda.obj T`, the Zariski reading of
 the base identification of Stacks 03DX (2), is the identity of `N_Zar`. -/
 theorem pushforward_map_zariskiReadingQuasicoherentIso_hom_comp (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).map
         (zariskiReadingQuasicoherentIso T N hN).hom ≫
       (zariskiReadingIso T).inv.app
@@ -197,7 +199,7 @@ theorem representedZariskiModulePullbackIso_trans_zariskiReadingIso_trans_mapIso
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj) ≪≫
       (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS V)).mapIso
         (modulePullbackRepresentedQuasicoherentIso B S hS g M) =
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) g.left)).mapIso
         (representedZariskiModuleQuasicoherentSchemeIso B S hS U M) ≪≫
       (representedZariskiModuleQuasicoherentSchemeIso B S hS V
@@ -208,7 +210,7 @@ theorem representedZariskiModulePullbackIso_trans_zariskiReadingIso_trans_mapIso
         ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj) ≪≫
       (SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS V)).mapIso
         (modulePullbackRepresentedQuasicoherentIso B S hS g M) =
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS V).inverse.mapIso
           (modulePullbackRepresentedQuasicoherentIso B S hS g M)) ≪≫
@@ -234,3 +236,4 @@ theorem representedZariskiModulePullbackIso_trans_zariskiReadingIso_trans_mapIso
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

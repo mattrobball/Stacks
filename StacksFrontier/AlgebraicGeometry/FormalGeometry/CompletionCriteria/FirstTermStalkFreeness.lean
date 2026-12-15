@@ -133,26 +133,26 @@ variable (S : AlgebraizationSituation.{u})
 local ring modulo that same ideal. -/
 theorem free_stalk_zero_of_isFiniteLocallyFreeAdic
     (hfree : IsFiniteLocallyFreeAdic (idealOnOpen S) F) (y : S.U.toScheme) :
-    Module.Free (S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y)
+    Module.Free (S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
       ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op 0)) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op 0)))))) := by
   by_cases hy : y ∈ (idealOnOpen S).support
   · have hqc : (F.obj.obj (op 1)).IsQuasicoherent := F.property.isQuasicoherent 1
     have h0 := free_stalk_quotient_of_isFiniteLocallyFreeAdic S F hfree 0 hy
-    rw [← pow_one (IdealSheafData.stalk (idealOnOpen S) y)]
+    rw [← pow_one (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)]
     have hZq := free_quotient_smul_top_of_free
-      (IdealSheafData.stalk (idealOnOpen S) y ^ 1)
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1)
       (Z := ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op 1)) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ 1 •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ 1 •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op 1)))))))
     exact free_quotient_of_linearEquiv _
       ((idealPowerQuotientStalkLinearEquiv (idealOnOpen S) 1 (F.obj.obj (op 1)) y).trans
         ((modulesStalkFunctor S.U.toScheme y).mapIso (C := S.U.toScheme.Modules)
           (F.property.quotientIso 0)).toLinearEquiv)
-  · rw [(IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr hy]
+  · rw [(AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support (idealOnOpen S) y).mpr hy]
     have hsub : ((⊤ : Ideal (S.U.toScheme.presheaf.stalk y)) •
         (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
           ((modulesStalkFunctor S.U.toScheme y).obj (F.obj.obj (op 0))))) = ⊤ :=
@@ -164,7 +164,7 @@ theorem free_stalk_zero_of_isFiniteLocallyFreeAdic
 
 section Localized
 
-open Stacks.AlgebraicGeometry.OpenStalkExactness AlgebraicGeometry.StructureSheaf
+open Stacks.AlgebraicGeometry.OpenStalkExactness _root_.AlgebraicGeometry.StructureSheaf
 
 variable (M : ModuleCat.{u} (CommRingCat.of S.A)) (y : S.U.toScheme)
 
@@ -337,10 +337,10 @@ theorem free_localizedModule_of_isFiniteLocallyFreeAdic (f : S.A) (hIf : S.I = I
   obtain ⟨G, hG⟩ := exists_addEquiv_localizedModule_stalk_restrict_tilde S M y
   have h1 := free_stalk_zero_of_isFiniteLocallyFreeAdic S F hfree y
   have h2 : Module.Free
-      (S.U.toScheme.presheaf.stalk y ⧸ IdealSheafData.stalk (idealOnOpen S) y)
+      (S.U.toScheme.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
       (((modulesStalkFunctor S.U.toScheme y).obj
           ((AlgebraicGeometry.tilde M).restrict S.U.ι) : Type u) ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             ((modulesStalkFunctor S.U.toScheme y).obj
               ((AlgebraicGeometry.tilde M).restrict S.U.ι))))) :=
@@ -349,7 +349,7 @@ theorem free_localizedModule_of_isFiniteLocallyFreeAdic (f : S.A) (hIf : S.I = I
         e).toLinearEquiv.symm
   have hmap : Ideal.map ((pointStalkRingEquiv S y) : S.U.toScheme.presheaf.stalk y →+*
         Localization.AtPrime (underlyingPrime S y).asIdeal)
-      (IdealSheafData.stalk (idealOnOpen S) y)
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
       = Ideal.span {algebraMap S.A (Localization.AtPrime (underlyingPrime S y).asIdeal) f} := by
     rw [stalk_idealOnOpen_eq_span_of_ideal_eq_span S f hIf, Ideal.map_span, Set.image_singleton]
     exact congrArg (fun z => Ideal.span {z}) (pointStalkRingEquiv_baseToPointStalk_apply S y f)

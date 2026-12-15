@@ -269,7 +269,7 @@ theorem quotientCompare_comm (i : ℤ) (n : ℕ)
 /-- **The comparison of the two towers is a bijection on compatible sequences** when
 `H^{i+1}(U, M̃)` is annihilated by `f ^ c`: both the kernels and the cokernels of the level maps
 are pro-zero, so `Stacks.ProZero.bijective_towerSectionsMap_of_proZero` applies. -/
-theorem bijective_towerSectionsMap_quotientCompare [IsNoetherian A M] (i j : ℤ) (hij : i + 1 = j)
+theorem bijective_towerSectionsMap_quotientCompare [_root_.IsNoetherian A M] (i j : ℤ) (hij : i + 1 = j)
     (c : ℕ) (hc : ∀ x : (complementCohomologyFunctor fam j).obj M, f ^ c • x = 0) :
     Function.Bijective (towerSectionsMap
       (adicTowerTransition (Ideal.span {f}) ((complementCohomologyFunctor fam i).obj M))
@@ -346,7 +346,7 @@ complete and `H^{i+1}(U, M̃)` is annihilated by `f ^ c`.
 The map factors as the canonical map into the compatible sequences of the `f`-adic tower of
 `H^i(U, M̃)`, which is a bijection by completeness, followed by the comparison of that tower with
 the tower `H^i(U, (M/fⁿM)̃)`, which is a bijection by the pro-zero criterion. -/
-theorem bijective_toTowerSections_of_isAdicComplete [IsNoetherian A M] (i j : ℤ)
+theorem bijective_toTowerSections_of_isAdicComplete [_root_.IsNoetherian A M] (i j : ℤ)
     (hij : i + 1 = j) (c : ℕ)
     (hcomplete : IsAdicComplete (Ideal.span {f})
       ((complementCohomologyFunctor fam i).obj M))

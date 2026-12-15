@@ -50,10 +50,11 @@ content of Tag 065X is that this family of isomorphisms commutes with the two di
 * [Stacks Project, Tag 065X](https://stacks.math.columbia.edu/tag/065X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory DifferentialGradedModule
-open scoped TensorProduct DirectSum
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -236,3 +237,4 @@ noncomputable def tensorToCochainComplexIso :
 end DifferentialGradedAlgebra
 
 end
+end Stacks

@@ -53,20 +53,22 @@ transition morphisms, and is set up in that generality first.
 * [Stacks Project, Tag 08GB](https://stacks.math.columbia.edu/tag/08GB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] NoetherianApproximation.preorder NoetherianApproximation.nonempty
   NoetherianApproximation.isDirected
 
 section ConeImage
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {J : Type*} [Category J] {F : J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hF : ∀ j, IsAlgebraicSpace B S hS (F.obj j)) (c : Cone F)
 
@@ -165,7 +167,7 @@ theorem schemeTheoreticImageSubfunctor_coneImageCone_π (j : J) :
 include hF in
 /-- The stages of the image system are quasi-separated when those of the system are, being
 closed subspaces of them (Stacks 04ZH, part (2)). -/
-theorem isAbsolutelyQuasiSeparated_coneImageStage {hZ : B.Contains (⊤_ Scheme.{u})} {j : J}
+theorem isAbsolutelyQuasiSeparated_coneImageStage {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {j : J}
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (F.obj j)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (coneImageStage c j).toFunctor :=
   isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ
@@ -176,8 +178,8 @@ end ConeImage
 
 namespace NoetherianApproximation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : NoetherianApproximation B S hS hZ X)
 
 /-- The scheme-theoretic image of the projection of `X` to the stage `j`. -/
@@ -198,23 +200,23 @@ theorem isAbsolutelyQuasiSeparated_imageStage (j : A.Iᵒᵖ) :
 inclusion into the original stage stays a closed immersion, hence of finite type, and composes
 with the structure morphism of that stage. -/
 theorem isFiniteTypeOverIntegers_imageStage (j : A.Iᵒᵖ) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ (A.imageStage j).toFunctor)) := by
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).RespectsIso :=
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have hcl : IsClosedImmersion B (⊤_ Scheme.{u}) hZ
-      ((OverShriek.relocalizePresheafFunctor g).map (A.imageStage j).ι) :=
-    OverShriek.presheaf_map_relocalize g (fun _ hk => hk) (A.isClosedSubspace_imageStage j).2
-  have h := isFiniteType_comp B (⊤_ Scheme.{u}) hZ
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g _ (A.isClosedSubspace_imageStage j).1)
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g _ (A.isAlgebraicSpace j))
-    (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _ _
-    (isFiniteType_of_isClosedImmersion B (⊤_ Scheme.{u}) hZ _ hcl) (A.isFiniteTypeOverIntegers j)
+  have hcl : IsClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (A.imageStage j).ι) :=
+    CategoryTheory.OverShriek.presheaf_map_relocalize g (fun _ hk => hk) (A.isClosedSubspace_imageStage j).2
+  have h := isFiniteType_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _ (A.isClosedSubspace_imageStage j).1)
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _ (A.isAlgebraicSpace j))
+    (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _ _
+    (isFiniteType_of_isClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hcl) (A.isFiniteTypeOverIntegers j)
   rwa [terminal.comp_from] at h
 
 /-- **The approximation by the scheme-theoretic images of the projections.** -/
@@ -239,8 +241,8 @@ end NoetherianApproximation
 
 /-- **A space with a Noetherian approximation has one whose projections are
 scheme-theoretically dominant.** -/
-theorem exists_noetherianApproximation_dominant {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem exists_noetherianApproximation_dominant {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
+    {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (h : HasNoetherianApproximation B S hS hZ X) :
     ∃ A : NoetherianApproximation B S hS hZ X,
       ∀ j, schemeTheoreticImageSubfunctor B S hS (A.π.app j) = ⊤ :=
@@ -250,3 +252,4 @@ theorem exists_noetherianApproximation_dominant {B : BigFppfSite.{u}} {S : Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

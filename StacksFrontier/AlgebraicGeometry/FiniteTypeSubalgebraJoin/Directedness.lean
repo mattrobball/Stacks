@@ -110,7 +110,7 @@ open Stacks.RelativeSpec
 universe v u
 
 /-- A subobject `S` of `A` whose arrow factors through `c : E ⟶ A` lies below the image of `c`. -/
-private theorem le_imageSubobject_of_comm {C : Type u} [Category.{v} C] [HasImages C]
+private theorem _root_.Stacks.le_imageSubobject_of_comm {C : Type u} [Category.{v} C] [HasImages C]
     {A E : C} (S : Subobject A) (c : E ⟶ A) (u : (S : C) ⟶ E)
     (hu : u ≫ c = S.arrow) : S ≤ imageSubobject c :=
   Subobject.le_mk_of_comm (u ≫ factorThruImage c) (by rw [Category.assoc, image.fac, hu])

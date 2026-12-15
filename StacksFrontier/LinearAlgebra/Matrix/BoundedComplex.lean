@@ -55,6 +55,7 @@ nonzerodivisor, `M^•` a bounded complex of finite free `A`-modules, and assume
 `I_i(M^•, f) ⬝ B = I_i(M^• ⊗_A B, g)` as ideals of `B`.
 -/
 
+namespace Stacks
 open Matrix
 
 -- Main Definition(s)
@@ -270,3 +271,4 @@ theorem pow_rank_mem_idealI (C : BoundedComplex A) (f : A) (i : ℤ) :
     rw [hsub, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
   rw [idealI, ← key]
   exact Ideal.subset_span ⟨Sum.inl, id, Sum.inl_injective, Function.injective_id, rfl⟩
+end Stacks

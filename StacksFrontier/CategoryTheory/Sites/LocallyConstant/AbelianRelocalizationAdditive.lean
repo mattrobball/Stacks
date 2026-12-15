@@ -57,9 +57,10 @@ terminal object between categories with a zero object preserves zero morphisms, 
 preadditive category the terminal object is the zero object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf
 open Stacks.Sites.AbelianPullback
 
@@ -162,3 +163,4 @@ public instance abelianSectionRelocalization_additive :
 end MorphismOfTopoi
 
 end
+end Stacks

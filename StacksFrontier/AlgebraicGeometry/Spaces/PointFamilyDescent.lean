@@ -73,15 +73,17 @@ of the domain of `AlgebraicGeometry.Space.pointHom`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 section Generic
 
@@ -229,7 +231,7 @@ into the algebraic space `Y` itself (rather than into `⟨Y.obj, Y.property⟩`)
 inverse images along scheme points. -/
 theorem presentationAtlas_map_injective_of_space {Y : AlgebraicSpaces B S hS}
     (P' : Presentation B S hS Y.obj Y.property) {G H : Modules.{u, u} B S hS Y.obj Y.property}
-    [G.IsQuasicoherentOnSite] [H.IsQuasicoherentOnSite] {φ ψ : G ⟶ H}
+    [(SheafOfModules.IsQuasicoherentOnSite G)] [(SheafOfModules.IsQuasicoherentOnSite H)] {φ ψ : G ⟶ H}
     (h : (modulePullback B S hS (X := (presentationGroupoid P').objects) (Y := Y)
       (presentationAtlas P')).map φ =
       (modulePullback B S hS (X := (presentationGroupoid P').objects) (Y := Y)
@@ -244,7 +246,7 @@ theorem presentationAtlas_map_injective_of_space {Y : AlgebraicSpaces B S hS}
 `U ⟶ X` of the atlas of a presentation are equal. -/
 private theorem eq_of_modulePullback_map_pointHom_toSpace_eq_aux
     (P : Presentation B S hS X.obj X.property) {M N : Modules.{u, u} B S hS X.obj X.property}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] {φ ψ : M ⟶ N}
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] {φ ψ : M ⟶ N}
     (h : (modulePullback B S hS (pointHom (X := X) P.toSpace)).map φ =
       (modulePullback B S hS (pointHom (X := X) P.toSpace)).map ψ) :
     φ = ψ := by
@@ -372,7 +374,7 @@ variable (P : Presentation B S hS X.obj X.property)
 point `U ⟶ X` of the atlas of a presentation are equal
 (`AlgebraicGeometry.Space.presentationAtlas_map_injective`, read along the point). -/
 theorem eq_of_modulePullback_map_pointHom_toSpace_eq {M N : Modules.{u, u} B S hS X.obj X.property}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] {φ ψ : M ⟶ N}
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] {φ ψ : M ⟶ N}
     (h : (modulePullback B S hS (pointHom (X := X) P.toSpace)).map φ =
       (modulePullback B S hS (pointHom (X := X) P.toSpace)).map ψ) :
     φ = ψ :=
@@ -389,7 +391,7 @@ variable {G H : QuasicoherentSheaves.{u, u} B S hS X.obj X.property}
 point `x`, then `c ≫ g = e` for the morphism `g` of the family.  (The form of clause (1) of
 Stacks 0D2Z, and of the compatibility with units.) -/
 theorem comp_pointFamilyDescendedHom_eq {K : Modules.{u, u} B S hS X.obj X.property}
-    [K.IsQuasicoherentOnSite] (c : K ⟶ G.obj) (e : K ⟶ H.obj)
+    [(SheafOfModules.IsQuasicoherentOnSite K)] (c : K ⟶ G.obj) (e : K ⟶ H.obj)
     (h : ∀ (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj),
       (modulePullback B S hS (pointHom x)).map c ≫ χ T x =
         (modulePullback B S hS (pointHom x)).map e) :
@@ -447,3 +449,4 @@ end Compatibilities
 end AlgebraicGeometry.Space
 
 end
+end Stacks

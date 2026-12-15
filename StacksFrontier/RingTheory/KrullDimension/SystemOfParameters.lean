@@ -244,7 +244,7 @@ local ring and let `x₁, …, x_d ∈ m` generate an ideal of definition of `R`
 `dim R/(l) + |l| = dim R`. Taking `l` to be the prefix `x₁, …, x_i` gives
 `dim R/(x₁, …, x_i) = d - i`. -/
 @[stacks 02IE, ega "0 16.2.3.1" "(ii), special case"]
-public theorem ringKrullDim_add_length_eq_ringKrullDim_of_radical_ofList_append_eq_maximalIdeal
+public theorem _root_.Stacks.ringKrullDim_add_length_eq_ringKrullDim_of_radical_ofList_append_eq_maximalIdeal
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (l l' : List R)
     (hdef : (Ideal.ofList (l ++ l')).radical = IsLocalRing.maximalIdeal R)
     (hdim : ((l.length + l'.length : ℕ) : WithBot ℕ∞) ≤ ringKrullDim R) :

@@ -41,8 +41,8 @@ The derived categories are the standard models, which is where the maps of Tag 0
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ universe u
 
 -- The statements mix the `Modules` and `ModuleSheaves` spellings of the categories of modules,
 -- which agree only at default transparency; these make them agree for unification.
-attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RingedSpace.inverseImage
 
 namespace Stacks.LineBundle
 
@@ -74,7 +74,7 @@ right triangle of [Stacks, Tag 0FUQ]: there is `δ : Ri_*(Ω^•_{Y/S}[-2]) ⟶ 
 composite with the canonical map is `Ri_*θ`, for `θ = ζ'[-2]` the untwisted map of Tag 0FU7 for
 `c₁^{dR}(𝒪_X(-Y)|_Y)`. -/
 theorem exists_comp_chain_unit_eq_map_divisorChernUntwisted
-    (hlog : f.HasLogPolesDeRhamComplex I) :
+    (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) :
     ∃ δ : (derivedPushforward (Stacks.DeRhamSmooth.relativeBase I.subschemeι f)).obj
         ((DerivedCategory.Q.obj (deRhamCochainComplex (I.subschemeι ≫ f)))⟦(-2 : ℤ)⟧) ⟶
         DerivedCategory.Q.obj (deRhamCochainComplex f),
@@ -85,12 +85,12 @@ theorem exists_comp_chain_unit_eq_map_divisorChernUntwisted
           (divisorChernUntwisted f I) := by
   have h0 := logPolesBoundary_comp_restriction_eq f I hlog
   have h1 : (inv (DerivedCategory.Q.map (divisorDeRhamIntHom f I)) ≫
-      (Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary) ≫
+      (AlgebraicGeometry.Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary) ≫
         (DerivedCategory.Q.map
-          (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
+          (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
       divisorPushforwardDerivedMap f I (divisorChernMorphism f I) := by
     rw [Category.assoc, h0, IsIso.inv_hom_id_assoc]
-  have hJ := Scheme.Hom.basePushforward_eq_modulePushforward I.subschemeι f
+  have hJ := AlgebraicGeometry.Scheme.Hom.basePushforward_eq_modulePushforward I.subschemeι f
   have ha : (RingedSpaceModuleAdjunction.modulePushforward
       (Stacks.DeRhamSmooth.relativeBase I.subschemeι f)).Additive :=
     hJ ▸ (inferInstance : (divisorPushforward f I).Additive)
@@ -101,14 +101,14 @@ theorem exists_comp_chain_unit_eq_map_divisorChernUntwisted
       (Stacks.DeRhamSmooth.relativeBase I.subschemeι f)) :=
     hJ ▸ (inferInstance : PreservesFiniteColimits (divisorPushforward f I))
   exact @StacksDraft.ExactFunctorShiftedLift.exists_comp_unitQ_eq_map_of_eq
-    (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf (I.subschemeι ≫ f))) _ _
-    (HasDerivedCategory.standard _) (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf f)) _ _
+    (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf (I.subschemeι ≫ f))) _ _
+    (HasDerivedCategory.standard _) (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf f)) _ _
     (HasDerivedCategory.standard _)
     (RingedSpaceModuleAdjunction.modulePushforward
       (Stacks.DeRhamSmooth.relativeBase I.subschemeι f)) ha hl hc
     (divisorPushforward f I) _ _ _ hJ _ _
     (divisorChernMorphism f I) (Stacks.DeRham.BlowupTriangle.chain I.subschemeι f)
-    (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I)
+    (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I)
     (divisorRestriction_heq_chain f I) _ h1
 
 end Stacks.LineBundle

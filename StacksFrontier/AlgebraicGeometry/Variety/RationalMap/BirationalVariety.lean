@@ -45,6 +45,7 @@ fully faithful and so reflects isomorphisms. The second is compared with the oth
 * [Stacks Project, Tag 0A20](https://stacks.math.columbia.edu/tag/0A20)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -62,17 +64,17 @@ structure morphism, and the one on the function field is
 noncomputable def Variety.rationalFunctionsAlgEquivFunctionField (X : Variety k) :
     letI : Algebra k (Stacks.Chow.rationalFunctions X.toScheme) :=
       ((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
     Stacks.Chow.rationalFunctions X.toScheme ≃ₐ[k] X.toScheme.functionField := by
   letI : Algebra k (Stacks.Chow.rationalFunctions X.toScheme) :=
     ((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
   refine AlgEquiv.ofCommutes
     (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).val ?_
   intro a
   change (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).val
       (((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom) a) =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom) a) =
     functionFieldAlgebraMap X a
   rw [RingHom.comp_apply, Stacks.Chow.ofSectionRingHom_apply,
     (Stacks.Chow.rationalFunctionsEquivFunctionField X.toScheme).property ⟨⊤, dense_univ⟩ _
@@ -100,13 +102,13 @@ when the varieties are birational over `k` in the sense of
 `AlgebraicGeometry.Scheme.BirationalOver`. -/
 theorem Variety.nonempty_algEquiv_functionField_iff_birationalOver (X Y : Variety k) :
     Nonempty (X.toScheme.functionField ≃ₐ[k] Y.toScheme.functionField) ↔
-      Scheme.BirationalOver X.structureMap Y.structureMap := by
+      AlgebraicGeometry.Scheme.BirationalOver X.structureMap Y.structureMap := by
   let : Algebra k (Stacks.Chow.rationalFunctions X.toScheme) :=
     ((Stacks.Chow.ofSectionRingHom X.toScheme ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop).hom).toAlgebra
   let : Algebra k (Stacks.Chow.rationalFunctions Y.toScheme) :=
     ((Stacks.Chow.ofSectionRingHom Y.toScheme ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ Y.structureMap.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ Y.structureMap.appTop).hom).toAlgebra
   refine Iff.trans ?_
     ((birationalOver_tfae_functionField k X.structureMap Y.structureMap).out 2 1)
   exact ⟨fun ⟨e⟩ => ⟨(rationalFunctionsAlgEquivFunctionField X).trans
@@ -120,7 +122,7 @@ Stacks 0A20 (2), exactly when they are birational over `k` in the sense of Mathl
 `AlgebraicGeometry.Scheme.BirationalOver`: they have isomorphic dense open subschemes over
 `Spec k`. -/
 theorem Variety.nonempty_iso_iff_birationalOver (X Y : Variety k) :
-    Nonempty (X ≅ Y) ↔ Scheme.BirationalOver X.structureMap Y.structureMap :=
+    Nonempty (X ≅ Y) ↔ AlgebraicGeometry.Scheme.BirationalOver X.structureMap Y.structureMap :=
   (nonempty_iso_iff_nonempty_algEquiv_functionField X Y).trans
     (nonempty_algEquiv_functionField_iff_birationalOver X Y)
 
@@ -157,3 +159,4 @@ theorem Variety.nonempty_iso_tfae (X Y : Variety k) :
 end AlgebraicGeometry
 
 end
+end Stacks

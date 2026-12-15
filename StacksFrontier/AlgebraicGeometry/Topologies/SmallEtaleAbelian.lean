@@ -66,9 +66,10 @@ sheaves of modules on the small étale site `u`-indexed direct sums and all `u`-
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry CategoryTheory.Limits
 
 universe u' u
 
@@ -150,3 +151,4 @@ end SmallAffineEtale
 end AlgebraicGeometry
 
 end
+end Stacks

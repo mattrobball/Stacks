@@ -42,7 +42,7 @@ read through the commutativity constraint of the derived tensor product ([Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Pretriangulated
-open Stacks.Cohomology.ModuleSections StrictlyPerfect
+open Stacks.Cohomology.ModuleSections _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -155,7 +155,7 @@ abbrev cohomologySide :
 /-- The shift sequence `n ↦ H^n(X, E^∨ ⊗^L -)` of `cohomologySide`. -/
 @[implicit_reducible]
 def cohomologyShiftSequence : (cohomologySide f E).ShiftSequence ℤ :=
-  Functor.ShiftSequence.rightComp (sections f E ⋙ H0 (Y := Y)) (forgetLift (Y := Y))
+  CategoryTheory.Functor.ShiftSequence.rightComp (sections f E ⋙ H0 (Y := Y)) (forgetLift (Y := Y))
 
 attribute [local instance] cohomologyShiftSequence
 
@@ -172,7 +172,7 @@ include hE in
 `(preadditiveCoyoneda.obj (op E)).shift i`, whose value at `N` is `E ⟶ N⟦i⟧`. -/
 def extIso (i : ℤ) :
     (cohomologySide f E).shift i ≅ (preadditiveCoyoneda.obj (op E)).shift i :=
-  Functor.shiftSequenceTransportIso _ _ (degreeZeroShiftIso f E hE) i
+  CategoryTheory.Functor.shiftSequenceTransportIso _ _ (degreeZeroShiftIso f E hE) i
 
 /-- The connecting morphisms of the left side are the images of those of `H⁰` at the image of
 the triangle under `RΓ(f⁻¹ ⊤, E^∨ ⊗^L -)`. -/
@@ -180,7 +180,7 @@ theorem cohomologySide_homologySequenceδ (T : Triangle (DerivedCategory (OXMod.
     (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
     (cohomologySide f E).homologySequenceδ T n₀ n₁ h =
       (forgetLift (Y := Y)).map ((sections f E ⋙ H0 (Y := Y)).homologySequenceδ T n₀ n₁ h) :=
-  Functor.ShiftSequence.rightComp_homologySequenceδ _ _ T n₀ n₁ h
+  CategoryTheory.Functor.ShiftSequence.rightComp_homologySequenceδ _ _ T n₀ n₁ h
 
 include hE in
 /-- **The isomorphisms `H^i(X, E^∨ ⊗^L -) ≅ Hom(E, -[i])` carry connecting morphisms to Yoneda
@@ -194,7 +194,7 @@ theorem extIso_hom_app_comp_homologySequenceδ
       (forgetLift (Y := Y)).map ((sections f E ⋙ H0 (Y := Y)).homologySequenceδ T n₀ n₁ h) ≫
         (extIso f E hE n₁).hom.app T.obj₁ := by
   rw [← cohomologySide_homologySequenceδ]
-  exact Functor.shiftSequenceTransport_app_comp_homologySequenceδ _ _ _ T n₀ n₁ h
+  exact CategoryTheory.Functor.shiftSequenceTransport_app_comp_homologySequenceδ _ _ _ T n₀ n₁ h
 
 end Stacks.Cohomology.PerfectDualExt
 

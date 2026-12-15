@@ -83,21 +83,23 @@ Tags covered: 00YK.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology
 
 universe w v u t
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {J : CategoryTheory.GrothendieckTopology C}
 
 /-- Conservativity of a family of points depends only on the family's image: if a predicate `P` on
 points and an indexed family `p` pick out the same points, then `P` is a conservative family of
 points in the sense of Mathlib's `ObjectProperty.IsConservativeFamilyOfPoints` if and only if every
 map of sheaves of sets `φ : F ⟶ G` which is an isomorphism on all the fibres `F_{p_i} ⟶ G_{p_i}`
 is an isomorphism. -/
-theorem isConservativeFamilyOfPoints_iff_of_forall_iff {ι : Type t} {p : ι → Point.{w} J}
-    {P : ObjectProperty (Point.{w} J)} (hp : ∀ q, P q ↔ ∃ i, p i = q) :
-    P.IsConservativeFamilyOfPoints ↔ ∀ {F G : Sheaf J (Type w)} (φ : F ⟶ G),
-      (∀ i, IsIso (((p i).sheafFiber (A := Type w)).map φ)) → IsIso φ := by
+theorem isConservativeFamilyOfPoints_iff_of_forall_iff {ι : Type t} {p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J}
+    {P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J)} (hp : ∀ q, P q ↔ ∃ i, p i = q) :
+    P.IsConservativeFamilyOfPoints ↔ ∀ {F G : CategoryTheory.Sheaf J (Type w)} (φ : F ⟶ G),
+      (∀ i, CategoryTheory.IsIso (((p i).sheafFiber (A := Type w)).map φ)) → CategoryTheory.IsIso φ := by
   constructor
   · intro hP F G φ hφ
     rw [hP.jointlyReflectIsomorphisms_type.isIso_iff]
@@ -117,16 +119,16 @@ arbitrary type this is Mathlib's `ObjectProperty.IsConservativeFamilyOfPoints` o
 @[stacks 00YK "(1), for a family `p : ι → J.Point` indexed by an arbitrary type, as an iff for
 Mathlib's `ObjectProperty.IsConservativeFamilyOfPoints` of its image",
   sga "4 IV 6.4.1" "conservative family"]
-theorem isConservativeFamilyOfPoints_ofObj_iff {ι : Type t} (p : ι → Point.{w} J) :
-    (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints ↔
-      ∀ {F G : Sheaf J (Type w)} (φ : F ⟶ G),
-        (∀ i, IsIso (((p i).sheafFiber (A := Type w)).map φ)) → IsIso φ :=
-  isConservativeFamilyOfPoints_iff_of_forall_iff (ObjectProperty.ofObj_iff p)
+theorem isConservativeFamilyOfPoints_ofObj_iff {ι : Type t} (p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J) :
+    (CategoryTheory.ObjectProperty.ofObj p).IsConservativeFamilyOfPoints ↔
+      ∀ {F G : CategoryTheory.Sheaf J (Type w)} (φ : F ⟶ G),
+        (∀ i, CategoryTheory.IsIso (((p i).sheafFiber (A := Type w)).map φ)) → CategoryTheory.IsIso φ :=
+  isConservativeFamilyOfPoints_iff_of_forall_iff (CategoryTheory.ObjectProperty.ofObj_iff p)
 
 /-- A predicate `P` on the points of `(C, J)` and the family `Subtype.val : Subtype P → J.Point`
 it indexes are conservative together. -/
-theorem isConservativeFamilyOfPoints_ofObj_subtypeVal_iff (P : ObjectProperty (Point.{w} J)) :
-    (ObjectProperty.ofObj (Subtype.val : Subtype P → Point.{w} J)).IsConservativeFamilyOfPoints ↔
+theorem isConservativeFamilyOfPoints_ofObj_subtypeVal_iff (P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J)) :
+    (CategoryTheory.ObjectProperty.ofObj (Subtype.val : Subtype P → CategoryTheory.GrothendieckTopology.Point.{w} J)).IsConservativeFamilyOfPoints ↔
       P.IsConservativeFamilyOfPoints :=
   (isConservativeFamilyOfPoints_ofObj_iff _).trans (isConservativeFamilyOfPoints_iff_of_forall_iff
     (fun q ↦ ⟨fun h ↦ ⟨⟨q, h⟩, rfl⟩, fun ⟨i, hi⟩ ↦ hi ▸ i.property⟩)).symm
@@ -135,45 +137,46 @@ theorem isConservativeFamilyOfPoints_ofObj_subtypeVal_iff (P : ObjectProperty (P
 of points. No smallness is required of the family; contrast
 `CategoryTheory.GrothendieckTopology.HasEnoughPoints`, which asks for a `w`-small one. -/
 @[stacks 00YK "(2)", sga "4 IV 6.4.1" "enough points"]
-def HasConservativeFamily (J : GrothendieckTopology C) : Prop :=
-  ∃ P : ObjectProperty (Point.{w} J), P.IsConservativeFamilyOfPoints
+def HasConservativeFamily (J : CategoryTheory.GrothendieckTopology C) : Prop :=
+  ∃ P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J), P.IsConservativeFamilyOfPoints
 
 /-- A conservative family of points, with no smallness condition, witnesses that the site has
 enough points in the sense of Stacks 00YK (2). -/
-theorem _root_.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily
-    {P : ObjectProperty (Point.{w} J)} (hP : P.IsConservativeFamilyOfPoints) :
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily
+    {P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J)} (hP : P.IsConservativeFamilyOfPoints) :
     HasConservativeFamily.{w} J :=
   ⟨P, hP⟩
 
 /-- Having enough points in the sense of Stacks 00YK (2) is the existence of a conservative family
 of points in Mathlib's sense, with no smallness condition. -/
-theorem hasConservativeFamily_iff_exists (J : GrothendieckTopology C) :
+theorem hasConservativeFamily_iff_exists (J : CategoryTheory.GrothendieckTopology C) :
     HasConservativeFamily.{w} J ↔
-      ∃ P : ObjectProperty (Point.{w} J), P.IsConservativeFamilyOfPoints :=
+      ∃ P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J), P.IsConservativeFamilyOfPoints :=
   Iff.rfl
 
 /-- Mathlib's `GrothendieckTopology.HasEnoughPoints.{w}` is Stacks 00YK (2) *together with*
 `w`-smallness of the conservative family: it asserts the existence of a `w`-small conservative
 family, whereas the source asks only for a conservative family. -/
-theorem hasEnoughPoints_iff_exists_small_conservativeFamily (J : GrothendieckTopology C) :
-    HasEnoughPoints.{w} J ↔
-      ∃ P : ObjectProperty (Point.{w} J), ObjectProperty.Small.{w} P ∧
+theorem hasEnoughPoints_iff_exists_small_conservativeFamily (J : CategoryTheory.GrothendieckTopology C) :
+    CategoryTheory.GrothendieckTopology.HasEnoughPoints.{w} J ↔
+      ∃ P : CategoryTheory.ObjectProperty (CategoryTheory.GrothendieckTopology.Point.{w} J), CategoryTheory.ObjectProperty.Small.{w} P ∧
         P.IsConservativeFamilyOfPoints :=
-  ⟨fun _ ↦ HasEnoughPoints.exists_objectProperty J, fun h ↦ ⟨h⟩⟩
+  ⟨fun _ ↦ CategoryTheory.GrothendieckTopology.HasEnoughPoints.exists_objectProperty J, fun h ↦ ⟨h⟩⟩
 
 /-- A site with enough points in Mathlib's sense has enough points in the sense of
 Stacks 00YK (2). -/
-theorem HasConservativeFamily.of_hasEnoughPoints (J : GrothendieckTopology C)
-    [HasEnoughPoints.{w} J] : HasConservativeFamily.{w} J :=
-  let ⟨P, _, h⟩ := HasEnoughPoints.exists_objectProperty.{w} J
+theorem HasConservativeFamily.of_hasEnoughPoints (J : CategoryTheory.GrothendieckTopology C)
+    [CategoryTheory.GrothendieckTopology.HasEnoughPoints.{w} J] : HasConservativeFamily.{w} J :=
+  let ⟨P, _, h⟩ := CategoryTheory.GrothendieckTopology.HasEnoughPoints.exists_objectProperty.{w} J
   ⟨P, h⟩
 
 /-- A conservative family of points indexed by a `w`-small type gives Mathlib's
 `GrothendieckTopology.HasEnoughPoints.{w}`, whose conservative family is required to be
 `w`-small. -/
 theorem hasEnoughPoints_of_isConservativeFamilyOfPoints_ofObj {ι : Type t} [Small.{w} ι]
-    (p : ι → Point.{w} J) (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) :
-    HasEnoughPoints.{w} J :=
-  ⟨⟨ObjectProperty.ofObj p, inferInstance, hp⟩⟩
+    (p : ι → CategoryTheory.GrothendieckTopology.Point.{w} J) (hp : (CategoryTheory.ObjectProperty.ofObj p).IsConservativeFamilyOfPoints) :
+    CategoryTheory.GrothendieckTopology.HasEnoughPoints.{w} J :=
+  ⟨⟨CategoryTheory.ObjectProperty.ofObj p, inferInstance, hp⟩⟩
 
 end CategoryTheory.GrothendieckTopology
+end Stacks

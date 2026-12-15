@@ -50,9 +50,9 @@ theorem isCoherent_restrict_of_strictModel (X : Scheme.{u}) [IsLocallyNoetherian
       (StrictlyPerfect.OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding)) ℤ}
     (hP : StrictlyPerfect.IsStrictlyPerfect P)
     (q : P ⟶ RingedSpace.restrictComplex E U) (hq : QuasiIso q) (n : ℤ) :
-    (Scheme.Modules.restrict
+    (Root.SheafOfModules.IsCoherent (Scheme.Modules.restrict
       ((DerivedCategory.homologyFunctor
-        (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) n).obj K) U.ι).IsCoherent :=
+        (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) n).obj K) U.ι)) :=
   CoherenceCriteria.isCoherent_of_isCoherent' <|
     isCoherentStacks_of_iso ((restrictModulesIsoRestrict X U).app _) <|
       isCoherentStacks_of_iso (derivedHomologyRestrictIso X U eEK q hq n)
@@ -66,7 +66,7 @@ theorem isCoherent_homology (X : Scheme.{u}) [IsLocallyNoetherian X]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
     (K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace))
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K) (n : ℤ) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       ((DerivedCategory.homologyFunctor
         (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) n).obj K) := by
   obtain ⟨E, ⟨I, U, hU, hmodels⟩, ⟨eEK⟩⟩ := hK

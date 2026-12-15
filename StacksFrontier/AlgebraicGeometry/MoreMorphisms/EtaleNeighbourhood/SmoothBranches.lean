@@ -52,11 +52,13 @@ the same stem.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The scalar tower induced by the right unitor of a tensor product. -/
 private lemma tensorProduct_rid_isScalarTower {R B : Type u} [CommSemiring R]
@@ -159,13 +161,13 @@ private theorem exists_smooth_isLocalization_of_smooth {R T A B : Type u} [CommR
 /-- **Stacks Project, Tag 0DQ2.** For a smooth morphism of schemes the local rings at a point and
 at its image have the same number of geometric branches, and the same number of branches as soon
 as the induced extension of residue fields is purely inseparable. -/
-private theorem numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth {X S : Scheme.{u}}
-    (f : X ⟶ S) [Smooth f] (x : X) :
-    _root_.numberOfGeometricBranchesOfLocalRing (X.presheaf.stalk x) =
-        _root_.numberOfGeometricBranchesOfLocalRing (S.presheaf.stalk (f.base x)) ∧
+private theorem numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.Smooth f] (x : X) :
+    numberOfGeometricBranchesOfLocalRing (X.presheaf.stalk x) =
+        numberOfGeometricBranchesOfLocalRing (S.presheaf.stalk (f.base x)) ∧
       ((f.residueFieldMap x).hom.IsPurelyInseparable →
-        _root_.numberOfBranchesOfLocalRing (X.presheaf.stalk x) =
-          _root_.numberOfBranchesOfLocalRing (S.presheaf.stalk (f.base x))) := by
+        numberOfBranchesOfLocalRing (X.presheaf.stalk x) =
+          numberOfBranchesOfLocalRing (S.presheaf.stalk (f.base x))) := by
   classical
   let s : S := f.base x
   obtain ⟨_, ⟨V, hV, rfl⟩, hsV, -⟩ :=
@@ -195,14 +197,14 @@ private theorem numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth {X S : Scheme
       (X.presheaf.germ U x hxU).hom ((f.appLE V U hUV).hom r)
     calc
       _ = (X.presheaf.germ (f ⁻¹ᵁ V) x (hUV hxU)).hom ((f.app V).hom r) :=
-        Scheme.Hom.germ_stalkMap_apply f V x hsV r
+        AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f V x hsV r
       _ = (X.presheaf.germ U x hxU).hom ((f.appLE V U hUV).hom r) := by
-        simp only [Scheme.Hom.appLE, CategoryTheory.homOfLE_leOfHom,
+        simp only [AlgebraicGeometry.Scheme.Hom.appLE, CategoryTheory.homOfLE_leOfHom,
           CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
           X.presheaf.germ_res_apply]
   let : IsScalarTower R T B := IsScalarTower.of_algebraMap_eq' hRT
   let : Algebra.Smooth R T := f.smooth_appLE hV hU hUV
-  have hres := _root_.numberOfBranches_eq_of_isLocalization_smooth A
+  have hres := numberOfBranches_eq_of_isLocalization_smooth A
     (henselizationData A).carrier (strictHenselizationData A).carrier B
     (henselizationData B).carrier (strictHenselizationData B).carrier
     (SeparableClosure (ResidueField A)) (SeparableClosure (ResidueField B))
@@ -213,7 +215,7 @@ private theorem numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth {X S : Scheme
 /-- **Stacks Project, Tag 0DQ2.** A smooth morphism of schemes preserves the number of geometric
 branches at a point. -/
 @[stacks 0DQ2 "geometric_branches"]
-public theorem numberOfGeometricBranches_eq_of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
+public theorem numberOfGeometricBranches_eq_of_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Smooth f]
     (x : X) :
     numberOfGeometricBranches X x = numberOfGeometricBranches S (f.base x) :=
   (numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth f x).1
@@ -222,10 +224,11 @@ public theorem numberOfGeometricBranches_eq_of_smooth {X S : Scheme.{u}} (f : X 
 at a point whose residue field is a purely inseparable extension of the residue field of its
 image. -/
 @[stacks 0DQ2 "branches_purely_inseparable"]
-public theorem numberOfBranches_eq_of_smooth_of_isPurelyInseparable {X S : Scheme.{u}}
-    (f : X ⟶ S) [Smooth f] (x : X)
+public theorem numberOfBranches_eq_of_smooth_of_isPurelyInseparable {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.Smooth f] (x : X)
     (h : (f.residueFieldMap x).hom.IsPurelyInseparable) :
     numberOfBranches X x = numberOfBranches S (f.base x) :=
   (numberOfBranchesOfLocalRing_stalk_eq_and_of_smooth f x).2 h
 
 end AlgebraicGeometry
+end Stacks

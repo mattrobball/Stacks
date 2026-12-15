@@ -80,16 +80,18 @@ module universe is not in reach by this route at all.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The geometric comparison of Stacks 03G2, part (3), read as a comparison of the direct images
@@ -154,3 +156,4 @@ theorem structureRingMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

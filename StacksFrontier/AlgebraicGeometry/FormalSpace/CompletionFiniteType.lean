@@ -72,9 +72,10 @@ monomorphic epimorphism is an isomorphism.
 * [Stacks Project, Tag 0ANM](https://stacks.math.columbia.edu/tag/0ANM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ w₁ w₂ u
 
@@ -425,7 +426,7 @@ private theorem weakIdealIndex_lt_cutoff_of_largeSite (𝔅 : BigFppfSite.{u})
   let Y : TopologicalRing.WeakIdealOfDefinitionIndex B → Scheme.{u} :=
     fun J ↦ Spec (.of (B ⧸ J.val))
   let X := ∐ Y
-  have hX : X.size < 𝔅.cutoff := hD
+  have hX : (AlgebraicGeometry.Scheme.size X) < 𝔅.cutoff := hD
   let U (J : TopologicalRing.WeakIdealOfDefinitionIndex B) : X.affineOpens :=
     ⟨(Sigma.ι Y J).opensRange, isAffineOpen_opensRange (Sigma.ι Y J)⟩
   have hUinj {J K : TopologicalRing.WeakIdealOfDefinitionIndex B}
@@ -456,8 +457,8 @@ private theorem weakIdealIndex_lt_cutoff_of_largeSite (𝔅 : BigFppfSite.{u})
   calc
     Cardinal.mk X.affineOpens + 1 ≤
         max (max (Cardinal.mk X.affineOpens) 1) Cardinal.aleph0 := Cardinal.add_le_max _ _
-    _ ≤ X.size := max_le (max_le X.mk_affineOpens_le_size
-      (Cardinal.one_le_aleph0.trans X.aleph0_le_size)) X.aleph0_le_size
+    _ ≤ (AlgebraicGeometry.Scheme.size X) := max_le (max_le (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
+      (Cardinal.one_le_aleph0.trans (AlgebraicGeometry.Scheme.aleph0_le_size X))) (AlgebraicGeometry.Scheme.aleph0_le_size X)
 
 variable (𝔅 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝔅.Contains S)
   {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A]
@@ -476,15 +477,15 @@ private theorem hasLargeSite_completionOver (f : B →+* A)
   let I := TopologicalRing.WeakIdealOfDefinitionIndex B
   let Y : I → Scheme.{u} := fun J ↦ Spec (.of (B ⧸ J.val))
   let X := ∐ Y
-  have hX : X.size < 𝔅.cutoff := hD
+  have hX : (AlgebraicGeometry.Scheme.size X) < 𝔅.cutoff := hD
   have hIcard : Cardinal.mk I < 𝔅.cutoff := weakIdealIndex_lt_cutoff_of_largeSite 𝔅 hD
   have hCstage (J : I) :
-      Cardinal.mk (A ⧸ TopologicalRing.extendedIdeal f J) ≤ X.size := by
-    have hbase : Cardinal.mk (B ⧸ J.val) ≤ X.size := by
+      Cardinal.mk (A ⧸ TopologicalRing.extendedIdeal f J) ≤ (AlgebraicGeometry.Scheme.size X) := by
+    have hbase : Cardinal.mk (B ⧸ J.val) ≤ (AlgebraicGeometry.Scheme.size X) := by
       let V : X.affineOpens :=
         ⟨(Sigma.ι Y J).opensRange, isAffineOpen_opensRange (Sigma.ι Y J)⟩
       have hRange : Set.range (Sigma.ι Y J) = Set.range V.val.ι := by ext x; simp [V]
-      have hYsize : (Y J).size ≤ X.size := by
+      have hYsize : (AlgebraicGeometry.Scheme.size (Y J)) ≤ (AlgebraicGeometry.Scheme.size X) := by
         rw [Scheme.size_congr (IsOpenImmersion.isoOfRangeEq (Sigma.ι Y J) V.val.ι hRange)]
         exact Scheme.size_coe_opens_le X V.val
       refine le_trans ?_ hYsize
@@ -495,7 +496,7 @@ private theorem hasLargeSite_completionOver (f : B →+* A)
     let : Algebra.FiniteType (B ⧸ J.val) (A ⧸ TopologicalRing.extendedIdeal f J) :=
       RingHom.finiteType_algebraMap.mp (baseStageMap_finiteType f hf J)
     exact (finiteType_cardinal_le_max (baseStageMap f J) inferInstance).trans
-      (max_le hbase X.aleph0_le_size)
+      (max_le hbase (AlgebraicGeometry.Scheme.aleph0_le_size X))
   have hC : Cardinal.mk C < 𝔅.cutoff := by
     refine lt_of_le_of_lt ?_ (power_lt_of_isStrongPrelimit 𝔅.aleph0_lt_cutoff
       𝔅.cutoff_isStrongPrelimit hX hIcard)
@@ -504,8 +505,8 @@ private theorem hasLargeSite_completionOver (f : B →+* A)
         Cardinal.mk_le_of_injective Subtype.val_injective
       _ = Cardinal.prod (fun J : I ↦
           Cardinal.mk (A ⧸ TopologicalRing.extendedIdeal f J)) := by rw [Cardinal.mk_pi]
-      _ ≤ Cardinal.prod (fun _ : I ↦ X.size) := Cardinal.prod_le_prod _ _ hCstage
-      _ = X.size ^ Cardinal.mk I := by rw [Cardinal.prod_const']
+      _ ≤ Cardinal.prod (fun _ : I ↦ (AlgebraicGeometry.Scheme.size X)) := Cardinal.prod_le_prod _ _ hCstage
+      _ = (AlgebraicGeometry.Scheme.size X) ^ Cardinal.mk I := by rw [Cardinal.prod_const']
   have hν : max Cardinal.aleph0 (2 ^ Cardinal.mk C) < 𝔅.cutoff :=
     max_lt 𝔅.aleph0_lt_cutoff (𝔅.cutoff_isStrongPrelimit hC)
   have hCpow : Cardinal.mk C ≤ 2 ^ Cardinal.mk C := by
@@ -708,7 +709,7 @@ private theorem hom_ext_of_pullback_colimit_ι {Q : Type w₁} [Category.{w₂} 
         (pullback.snd ψ (c.ι.app i) ≫ G.map v) ≫ c.ι.app j := by
     rw [Category.assoc, c.w v]
     exact pullback.condition
-  let m (i j : I) (v : i ⟶ j) : pullback ψ (c.ι.app i) ⟶ pullback ψ (c.ι.app j) :=
+  let m (i j : I) (v : i ⟶ j) : Limits.pullback ψ (c.ι.app i) ⟶ Limits.pullback ψ (c.ι.app j) :=
     pullback.lift (pullback.fst ψ (c.ι.app i)) (pullback.snd ψ (c.ι.app i) ≫ G.map v)
       (hlift i j v)
   have hmfst (i j : I) (v : i ⟶ j) :
@@ -718,7 +719,7 @@ private theorem hom_ext_of_pullback_colimit_ι {Q : Type w₁} [Category.{w₂} 
       m i j v ≫ pullback.snd ψ (c.ι.app j) = pullback.snd ψ (c.ι.app i) ≫ G.map v :=
     pullback.lift_snd _ _ _
   let F : I ⥤ Q :=
-    { obj i := pullback ψ (c.ι.app i)
+    { obj i := Limits.pullback ψ (c.ι.app i)
       map {i j} v := m i j v
       map_id i := by
         refine pullback.hom_ext ?_ ?_
@@ -768,7 +769,7 @@ private theorem hom_ext_of_pullback_colimit_ι {Q : Type w₁} [Category.{w₂} 
 the functor the canonical diagram of a formal spectrum is assembled from. -/
 private noncomputable abbrev siteSheaf (T : BigFppfSite.{u}) (X : Scheme.{u}) (hX : T.Contains X) :
     BigAffineFppf T X hX ⥤ Sheaf (BigFppfOver.topology T X hX) (Type (u + 1)) :=
-  BigAffineFppf.inclusion T X hX ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology T X hX)
+  BigAffineFppf.inclusion T X hX ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology T X hX)
 
 variable {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝔅.Contains S}
 
@@ -800,7 +801,7 @@ private theorem mono_formalSpectrumDiagram_map (D : QuotientSystem 𝔅 S hS A)
       ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map v))) := by
     let _ := hclosed
     infer_instance
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology 𝔅 S hS)
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying (BigFppfOver.topology 𝔅 S hS)
     (BigFppfOver.toScheme 𝔅 S hS) ((BigAffineFppf.inclusion 𝔅 S hS).map (D.diagram.map v)) hm
 
 /-- Every quotient stage of a formal spectrum includes into it as a monomorphism: the
@@ -813,7 +814,7 @@ private theorem mono_formalSpectrumInclusion [IsTopologicalRing A] [IsLinearTopo
     ⟨OrderDual.toDual ⟨hA.1.choose, hA.1.choose_spec⟩⟩
   let _ : IsDirected (OrderDual (TopologicalRing.WeakIdealOfDefinitionIndex A)) (· ≤ ·) :=
     isDirected_weakIdeals
-  exact Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D)
+  exact CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D)
     (fun _ _ v ↦ mono_formalSpectrumDiagram_map D v) J
 
 /-- The canonical diagram of a formal spectrum has a universal colimit cocone, being a
@@ -826,7 +827,7 @@ private theorem isUniversalColimit_formalSpectrum [IsTopologicalRing A]
     TopologicalRing.nonempty_weakIdealOfDefinitionIndex hA.1
   let _ : IsDirected (OrderDual (TopologicalRing.WeakIdealOfDefinitionIndex A)) (· ≤ ·) :=
     TopologicalRing.isDirected_weakIdealOfDefinitionIndex A
-  exact sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
+  exact CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (BigFppfOver.topology 𝔅 S hS)
     (formalSpectrumDiagram D)
 
 end Monos
@@ -913,10 +914,10 @@ private theorem isPullback_sheaf_stage (g : ContinuousHom D E)
     refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme 𝔅 S hS) ?_
     exact isPullback_specMap_stage f g hg J M L hMJ hLK hML hJK
   let _ : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) := by
-    dsimp only [Sheaf.sheafifiedYoneda]
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)) := by
+    dsimp only [CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
-  exact hsite.map (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))
+  exact hsite.map (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))
 
 /-- Every base change of `Spf A^ ⟶ Spf B` along a quotient stage of the base, restricted to
 a quotient stage of `A^`, factors through the stage of the kernel of the projection. -/
@@ -926,7 +927,7 @@ private theorem exists_factor_stage_pullback
     (J : TopologicalRing.WeakIdealOfDefinitionIndex B)
     (hJK : J.val ≤ Ideal.comap g.toRingHom (kerProjectionIdeal f J).val)
     (θ : (siteSheaf 𝔅 S hS).obj (E.stage (kerProjectionIdeal f J)) ⟶
-      pullback (formalSpectrumInclusion D (OrderDual.toDual J)) (formalSpectrumMap hB g))
+      Limits.pullback (formalSpectrumInclusion D (OrderDual.toDual J)) (formalSpectrumMap hB g))
     (hθfst : θ ≫ pullback.fst (formalSpectrumInclusion D (OrderDual.toDual J))
         (formalSpectrumMap hB g) =
       (siteSheaf 𝔅 S hS).map (g.stageMap J (kerProjectionIdeal f J) hJK))
@@ -1035,7 +1036,7 @@ theorem isPullback_formalSpectrumMap_kerProjection
     (J : TopologicalRing.WeakIdealOfDefinitionIndex B)
     (hJK : J.val ≤ Ideal.comap g.toRingHom (kerProjectionIdeal f J).val) :
     IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
         ((BigAffineFppf.inclusion 𝔅 S hS).map
           (g.stageMap J (kerProjectionIdeal f J) hJK)))
       (formalSpectrumInclusion E (OrderDual.toDual (kerProjectionIdeal f J)))
@@ -1102,3 +1103,4 @@ end SheafBaseChange
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

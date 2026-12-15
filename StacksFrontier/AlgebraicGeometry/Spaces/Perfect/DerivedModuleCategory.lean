@@ -40,6 +40,7 @@ above and compact (half of Stacks 09MB), and for `i` small by the t-structure, `
 * [Stacks Project, Tag 09MC](https://stacks.math.columbia.edu/tag/09MC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -54,17 +55,18 @@ attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The equi-universe model of the small étale ringed site of `X`. -/
 abbrev modelSite (X : AlgebraicSpaces B S hS) : RingedSite.{u, u, u} :=
@@ -312,3 +314,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

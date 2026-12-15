@@ -53,24 +53,24 @@ namespace AlgebraicGeometry
 
 /-- The canonical map from the restricted groupoid's arrow scheme to the restricted relation's
 arrow scheme. -/
-noncomputable def restrictionIsoHom {S : Scheme.{u}} (G : GroupoidScheme S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.restrictionIsoHom {S : Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects) :
-    restrictionArrows G g ⟶
-      PreRelation.restriction (groupoidPreRelation G) g :=
+    Stacks.AlgebraicGeometry.restrictionArrows G g ⟶
+      Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g :=
   pullback.lift
-    (prod.lift (restrictionTarget G g) (restrictionSource G g))
-    (restrictionArrowsToArrows G g) (by
-      have ht : restrictionTarget G g ≫ g =
-          restrictionArrowsToArrows G g ≫ G.target := by
-        simpa only [restrictionTarget, restrictionArrowsToArrows,
-          restrictionArrows, ← Category.assoc] using
+    (prod.lift (Stacks.AlgebraicGeometry.restrictionTarget G g) (Stacks.AlgebraicGeometry.restrictionSource G g))
+    (Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g) (by
+      have ht : Stacks.AlgebraicGeometry.restrictionTarget G g ≫ g =
+          Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g ≫ G.target := by
+        simpa only [Stacks.AlgebraicGeometry.restrictionTarget, Stacks.AlgebraicGeometry.restrictionArrowsToArrows,
+          Stacks.AlgebraicGeometry.restrictionArrows, ← Category.assoc] using
           congrArg (fun h => pullback.fst (pullback.snd g G.target)
             (pullback.fst G.source g) ≫ h)
             (pullback.condition (f := g) (g := G.target))
-      have hs : restrictionSource G g ≫ g =
-          restrictionArrowsToArrows G g ≫ G.source := by
-        simpa only [restrictionSource, restrictionArrowsToArrows,
-          restrictionArrows, ← Category.assoc] using
+      have hs : Stacks.AlgebraicGeometry.restrictionSource G g ≫ g =
+          Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g ≫ G.source := by
+        simpa only [Stacks.AlgebraicGeometry.restrictionSource, Stacks.AlgebraicGeometry.restrictionArrowsToArrows,
+          Stacks.AlgebraicGeometry.restrictionArrows, ← Category.assoc] using
           (show (pullback.snd (pullback.snd g G.target)
               (pullback.fst G.source g) ≫ pullback.snd G.source g) ≫ g =
               (pullback.fst (pullback.snd g G.target)
@@ -87,84 +87,84 @@ noncomputable def restrictionIsoHom {S : Scheme.{u}} (G : GroupoidScheme S)
                     congrArg (fun h => h ≫ G.source)
                       (pullback.condition (f := pullback.snd g G.target)
                         (g := pullback.fst G.source g)).symm)
-      simp only [groupoidPreRelation, prod.lift_map, prod.comp_lift,
+      simp only [Stacks.AlgebraicGeometry.groupoidPreRelation, prod.lift_map, prod.comp_lift,
         ht, hs])
 
 /-- The inverse map from the restricted relation's arrow scheme to the restricted groupoid's
 arrow scheme. -/
-noncomputable def restrictionIsoInv {S : Scheme.{u}} (G : GroupoidScheme S)
+noncomputable def _root_.Stacks.AlgebraicGeometry.restrictionIsoInv {S : Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.objects) :
-    PreRelation.restriction (groupoidPreRelation G) g ⟶
-      restrictionArrows G g :=
+    Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g ⟶
+      Stacks.AlgebraicGeometry.restrictionArrows G g :=
   pullback.lift
     (pullback.lift
-      (pullback.fst (prod.map g g) (groupoidPreRelation G) ≫ prod.fst)
-      (pullback.snd (prod.map g g) (groupoidPreRelation G))
+      (pullback.fst (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) ≫ prod.fst)
+      (pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G))
       (by
-        simpa only [groupoidPreRelation, Category.assoc,
+        simpa only [Stacks.AlgebraicGeometry.groupoidPreRelation, Category.assoc,
           prod.map_fst, prod.lift_fst] using
           (pullback.condition_assoc (f := prod.map g g)
-            (g := groupoidPreRelation G) prod.fst)))
+            (g := Stacks.AlgebraicGeometry.groupoidPreRelation G) prod.fst)))
     (pullback.lift
-      (pullback.snd (prod.map g g) (groupoidPreRelation G))
-      (pullback.fst (prod.map g g) (groupoidPreRelation G) ≫ prod.snd)
+      (pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G))
+      (pullback.fst (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) ≫ prod.snd)
       (by
-        simpa only [groupoidPreRelation, Category.assoc,
+        simpa only [Stacks.AlgebraicGeometry.groupoidPreRelation, Category.assoc,
           prod.map_snd, prod.lift_snd] using
           (pullback.condition_assoc (f := prod.map g g)
-            (g := groupoidPreRelation G) prod.snd).symm))
+            (g := Stacks.AlgebraicGeometry.groupoidPreRelation G) prod.snd).symm))
     (by simp only [pullback.lift_snd, pullback.lift_fst])
 
 /-- The groupoid restriction and the restriction of its associated pre-equivalence relation have
 canonically isomorphic arrow schemes. -/
-noncomputable def restrictionIso {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
+noncomputable def _root_.Stacks.AlgebraicGeometry.restrictionIso {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
     (g : U' ⟶ G.objects) :
-    restrictionArrows G g ≅
-      PreRelation.restriction (groupoidPreRelation G) g := by
-  refine ⟨restrictionIsoHom G g, restrictionIsoInv G g, ?_, ?_⟩
+    Stacks.AlgebraicGeometry.restrictionArrows G g ≅
+      Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g := by
+  refine ⟨Stacks.AlgebraicGeometry.restrictionIsoHom G g, Stacks.AlgebraicGeometry.restrictionIsoInv G g, ?_, ?_⟩
   all_goals repeat' (first | apply pullback.hom_ext | apply prod.hom_ext)
-  all_goals simp only [restrictionArrows, PreRelation.restriction,
-    Category.assoc, restrictionIsoInv, pullback.lift_fst, pullback.lift_snd,
-    pullback.lift_fst_assoc, pullback.lift_snd_assoc, restrictionIsoHom,
+  all_goals simp only [Stacks.AlgebraicGeometry.restrictionArrows, Stacks.AlgebraicGeometry.PreRelation.restriction,
+    Category.assoc, Stacks.AlgebraicGeometry.restrictionIsoInv, pullback.lift_fst, pullback.lift_snd,
+    pullback.lift_fst_assoc, pullback.lift_snd_assoc, Stacks.AlgebraicGeometry.restrictionIsoHom,
     prod.lift_fst, prod.lift_snd,
-    prod.comp_lift, groupoidPreRelation, restrictionTarget,
-    restrictionSource, restrictionArrowsToArrows,
+    prod.comp_lift, Stacks.AlgebraicGeometry.groupoidPreRelation, Stacks.AlgebraicGeometry.restrictionTarget,
+    Stacks.AlgebraicGeometry.restrictionSource, Stacks.AlgebraicGeometry.restrictionArrowsToArrows,
     pullback.condition, Category.id_comp]
 
 /-- Under the canonical comparison, the restricted relation map is the pair of target and source
 maps of the restricted groupoid. -/
-theorem restrictionIso_relation {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.restrictionIso_relation {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
     (g : U' ⟶ G.objects) :
-    (restrictionIso G g).hom ≫
-        PreRelation.restrict (groupoidPreRelation G) g =
-      prod.lift (restrictionTarget G g) (restrictionSource G g) := by
-  change restrictionIsoHom G g ≫ _ = _
+    (Stacks.AlgebraicGeometry.restrictionIso G g).hom ≫
+        Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g =
+      prod.lift (Stacks.AlgebraicGeometry.restrictionTarget G g) (Stacks.AlgebraicGeometry.restrictionSource G g) := by
+  change Stacks.AlgebraicGeometry.restrictionIsoHom G g ≫ _ = _
   exact pullback.lift_fst _ _ _
 
 /-- Under the canonical comparison, the projection to the original arrow scheme is the map from
 the restricted groupoid. -/
-theorem restrictionIso_arrows {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.restrictionIso_arrows {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
     (g : U' ⟶ G.objects) :
-    (restrictionIso G g).hom ≫
-        pullback.snd (prod.map g g) (groupoidPreRelation G) =
-      restrictionArrowsToArrows G g := by
-  change restrictionIsoHom G g ≫ _ = _
+    (Stacks.AlgebraicGeometry.restrictionIso G g).hom ≫
+        pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) =
+      Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g := by
+  change Stacks.AlgebraicGeometry.restrictionIsoHom G g ≫ _ = _
   exact pullback.lift_snd _ _ _
 
 /-- The canonical comparison is the unique isomorphism commuting with the relation map and the
 projection to the original arrow scheme. -/
-theorem restrictionIso_unique {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.restrictionIso_unique {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S}
     (g : U' ⟶ G.objects)
-    (i : restrictionArrows G g ≅
-      PreRelation.restriction (groupoidPreRelation G) g)
+    (i : Stacks.AlgebraicGeometry.restrictionArrows G g ≅
+      Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g)
     (hrelation : i.hom ≫
-        PreRelation.restrict (groupoidPreRelation G) g =
-      prod.lift (restrictionTarget G g) (restrictionSource G g))
-    (harrows : i.hom ≫ pullback.snd (prod.map g g) (groupoidPreRelation G) =
-      restrictionArrowsToArrows G g) :
-    i = restrictionIso G g :=
-  Iso.ext <| pullback.hom_ext (hrelation.trans (restrictionIso_relation G g).symm)
-    (harrows.trans (restrictionIso_arrows G g).symm)
+        Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g =
+      prod.lift (Stacks.AlgebraicGeometry.restrictionTarget G g) (Stacks.AlgebraicGeometry.restrictionSource G g))
+    (harrows : i.hom ≫ pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) =
+      Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g) :
+    i = Stacks.AlgebraicGeometry.restrictionIso G g :=
+  Iso.ext <| pullback.hom_ext (hrelation.trans (Stacks.AlgebraicGeometry.restrictionIso_relation G g).symm)
+    (harrows.trans (Stacks.AlgebraicGeometry.restrictionIso_arrows G g).symm)
 
 end AlgebraicGeometry
 
@@ -273,35 +273,35 @@ namespace AlgebraicGeometry
 restriction of `G` along `g`, its scheme of arrows is isomorphic to the restriction of the
 pre-relation of `G` along `g`, compatibly with the maps to `U' ×_S U'` and to the arrows of
 `G`. -/
-theorem exists_iso_restriction_groupoidPreRelation {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.objects) (RG : GroupoidScheme.Restriction G g) :
-    ∃ e : RG.groupoid.arrows ≅ PreRelation.restriction (groupoidPreRelation G) g,
-      e.hom ≫ PreRelation.restrict (groupoidPreRelation G) g =
-          groupoidPreRelation RG.groupoid ≫
+theorem _root_.Stacks.AlgebraicGeometry.exists_iso_restriction_groupoidPreRelation {S : Scheme.{u}} (G : GroupoidScheme S)
+    {U' : Over S} (g : U' ⟶ G.objects) (RG : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g) :
+    ∃ e : RG.groupoid.arrows ≅ Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g,
+      e.hom ≫ Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g =
+          Stacks.AlgebraicGeometry.groupoidPreRelation RG.groupoid ≫
             prod.map (eqToHom RG.objects_eq) (eqToHom RG.objects_eq) ∧
-        e.hom ≫ pullback.snd (prod.map g g) (groupoidPreRelation G) = RG.hom.mapArrows := by
-  refine ⟨eqToIso RG.arrows_eq ≪≫ restrictionIso G g, ?_, ?_⟩
-  · simp only [Iso.trans_hom, eqToIso.hom, Category.assoc, restrictionIso_relation]
+        e.hom ≫ pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) = RG.hom.mapArrows := by
+  refine ⟨eqToIso RG.arrows_eq ≪≫ Stacks.AlgebraicGeometry.restrictionIso G g, ?_, ?_⟩
+  · simp only [Iso.trans_hom, eqToIso.hom, Category.assoc, Stacks.AlgebraicGeometry.restrictionIso_relation]
     apply prod.hom_ext <;> simp [RG.target_eq, RG.source_eq]
-  · simp [restrictionIso_arrows, RG.mapArrows_eq]
+  · simp [Stacks.AlgebraicGeometry.restrictionIso_arrows, RG.mapArrows_eq]
 
 /-- The canonical arrow comparison of `exists_iso_restriction_groupoidPreRelation` is the only
 isomorphism with these two compatibilities. -/
-theorem existsUnique_iso_restriction_groupoidPreRelation {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.objects) (RG : GroupoidScheme.Restriction G g) :
-    ∃! e : RG.groupoid.arrows ≅ PreRelation.restriction (groupoidPreRelation G) g,
-      e.hom ≫ PreRelation.restrict (groupoidPreRelation G) g =
-          groupoidPreRelation RG.groupoid ≫
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_iso_restriction_groupoidPreRelation {S : Scheme.{u}} (G : GroupoidScheme S)
+    {U' : Over S} (g : U' ⟶ G.objects) (RG : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g) :
+    ∃! e : RG.groupoid.arrows ≅ Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g,
+      e.hom ≫ Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g =
+          Stacks.AlgebraicGeometry.groupoidPreRelation RG.groupoid ≫
             prod.map (eqToHom RG.objects_eq) (eqToHom RG.objects_eq) ∧
-        e.hom ≫ pullback.snd (prod.map g g) (groupoidPreRelation G) = RG.hom.mapArrows := by
-  obtain ⟨e, he⟩ := exists_iso_restriction_groupoidPreRelation G g RG
+        e.hom ≫ pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) = RG.hom.mapArrows := by
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.exists_iso_restriction_groupoidPreRelation G g RG
   exact ⟨e, he, fun e' he' => Iso.ext (pullback.hom_ext (he'.1.trans he.1.symm)
     (he'.2.trans he.2.symm))⟩
 
 /-- A morphism of groupoid schemes into a restriction of `G` is determined by its map on
 objects and by its composite, on arrows, with the morphism from the restriction to `G`. -/
-theorem GroupoidScheme.Restriction.mapArrows_ext {S : Scheme.{u}} {G : GroupoidScheme S}
-    {U' : Over S} {g : U' ⟶ G.objects} (RG : GroupoidScheme.Restriction G g)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.Restriction.mapArrows_ext {S : Scheme.{u}} {G : GroupoidScheme S}
+    {U' : Over S} {g : U' ⟶ G.objects} (RG : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g)
     {A : GroupoidScheme S} {F₁ F₂ : GroupoidScheme.Hom A RG.groupoid}
     (h₁ : F₁.mapObjects = F₂.mapObjects)
     (h₂ : F₁.mapArrows ≫ RG.hom.mapArrows = F₂.mapArrows ≫ RG.hom.mapArrows) :
@@ -314,7 +314,7 @@ theorem GroupoidScheme.Restriction.mapArrows_ext {S : Scheme.{u}} {G : GroupoidS
   rw [RG.target_eq] at ht₁ ht₂
   rw [RG.mapArrows_eq] at h₂
   refine (cancel_mono (eqToHom RG.arrows_eq)).1
-    (GroupoidScheme.restriction_hom_ext G g _ _ ?_ ?_ ?_)
+    (Stacks.AlgebraicGeometry.GroupoidScheme.restriction_hom_ext G g _ _ ?_ ?_ ?_)
   · refine (cancel_mono (eqToHom RG.objects_eq.symm)).1 ?_
     simp only [Category.assoc] at hs₁ hs₂ ⊢
     rw [hs₁, hs₂, h₁]
@@ -324,9 +324,9 @@ theorem GroupoidScheme.Restriction.mapArrows_ext {S : Scheme.{u}} {G : GroupoidS
   · simpa only [Category.assoc] using h₂
 
 /-- A groupoid scheme extending a monic pre-relation has jointly monic target and source. -/
-theorem mono_groupoidPreRelation_of_extendsRelation {S : Scheme.{u}} {R U : Over S}
-    {k : PreRelation R U} [Mono k] {A : GroupoidScheme S} (hA : ExtendsRelation k A) :
-    Mono (groupoidPreRelation A) := by
+theorem _root_.Stacks.AlgebraicGeometry.mono_groupoidPreRelation_of_extendsRelation {S : Scheme.{u}} {R U : Over S}
+    {k : PreRelation R U} [Mono k] {A : GroupoidScheme S} (hA : Stacks.AlgebraicGeometry.ExtendsRelation k A) :
+    Mono (Stacks.AlgebraicGeometry.groupoidPreRelation A) := by
   rcases A with ⟨Ao, Aa, As, At, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   rcases hA with ⟨hAo, hAa, hAs, hAt⟩
   dsimp only at hAo hAa
@@ -342,20 +342,20 @@ groupoid scheme extending the restriction of `j` along `g`, and `G` a groupoid s
 `j`. Then `A` is isomorphic, as a groupoid scheme, to any groupoid scheme realizing the
 restriction of `G` along `g`; the isomorphism is the identity of `U'` on objects and commutes
 with the maps of arrows to `R`. -/
-theorem exists_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}} {R U U' : Over S}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}} {R U U' : Over S}
     (j : PreRelation R U) [Mono j] (g : U' ⟶ U)
-    (A : GroupoidScheme S) (hA : ExtendsRelation (PreRelation.restrict j g) A)
-    (G : GroupoidScheme S) (hG : ExtendsRelation j G) (g' : U' ⟶ G.objects)
-    (hg : g' ≫ eqToHom hG.objects_eq = g) (RB : GroupoidScheme.Restriction G g') :
+    (A : GroupoidScheme S) (hA : Stacks.AlgebraicGeometry.ExtendsRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g) A)
+    (G : GroupoidScheme S) (hG : Stacks.AlgebraicGeometry.ExtendsRelation j G) (g' : U' ⟶ G.objects)
+    (hg : g' ≫ eqToHom hG.objects_eq = g) (RB : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g') :
     ∃ e : GroupoidScheme.Isomorphism A RB.groupoid,
       e.hom.mapObjects = eqToHom (hA.objects_eq.trans RB.objects_eq.symm) ∧
         e.hom.mapArrows ≫ RB.hom.mapArrows ≫ eqToHom hG.arrows_eq =
           eqToHom hA.arrows_eq ≫ pullback.snd (prod.map g g) j := by
-  have hAmono : Mono (groupoidPreRelation A) := mono_groupoidPreRelation_of_extendsRelation hA
+  have hAmono : Mono (Stacks.AlgebraicGeometry.groupoidPreRelation A) := Stacks.AlgebraicGeometry.mono_groupoidPreRelation_of_extendsRelation hA
   obtain ⟨hGo, hGa, hGs, hGt⟩ := id hG
   subst hGo hGa
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hGs hGt hg
-  have hj : groupoidPreRelation G = j := prod.hom_ext (by simp [hGt]) (by simp [hGs])
+  have hj : Stacks.AlgebraicGeometry.groupoidPreRelation G = j := prod.hom_ext (by simp [hGt]) (by simp [hGs])
   subst hj hg
   rcases A with ⟨Ao, Aa, As, At, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   obtain ⟨hAo, hAa, hAs, hAt⟩ := id hA
@@ -363,14 +363,14 @@ theorem exists_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}} {R U 
   subst hAo hAa
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hAs hAt
   subst hAs hAt
-  have key : (restrictionIso G g').inv ≫ prod.lift (restrictionTarget G g')
-      (restrictionSource G g') = PreRelation.restrict (groupoidPreRelation G) g' := by
-    rw [Iso.inv_comp_eq, restrictionIso_relation]
-  have key_arr : (restrictionIso G g').inv ≫ restrictionArrowsToArrows G g' =
-      pullback.snd (prod.map g' g') (groupoidPreRelation G) := by
-    rw [Iso.inv_comp_eq, restrictionIso_arrows]
+  have key : (Stacks.AlgebraicGeometry.restrictionIso G g').inv ≫ prod.lift (Stacks.AlgebraicGeometry.restrictionTarget G g')
+      (Stacks.AlgebraicGeometry.restrictionSource G g') = Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g' := by
+    rw [Iso.inv_comp_eq, Stacks.AlgebraicGeometry.restrictionIso_relation]
+  have key_arr : (Stacks.AlgebraicGeometry.restrictionIso G g').inv ≫ Stacks.AlgebraicGeometry.restrictionArrowsToArrows G g' =
+      pullback.snd (prod.map g' g') (Stacks.AlgebraicGeometry.groupoidPreRelation G) := by
+    rw [Iso.inv_comp_eq, Stacks.AlgebraicGeometry.restrictionIso_arrows]
   refine ⟨GroupoidScheme.Isomorphism.ofMono (eqToIso RB.objects_eq.symm)
-    ((restrictionIso G g').symm ≪≫ eqToIso RB.arrows_eq.symm) ?_ ?_, rfl, ?_⟩
+    ((Stacks.AlgebraicGeometry.restrictionIso G g').symm ≪≫ eqToIso RB.arrows_eq.symm) ?_ ?_, rfl, ?_⟩
   · simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, Category.assoc, RB.source_eq,
       eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     simpa only [Category.assoc, prod.lift_snd_assoc] using congrArg (· ≫ prod.snd ≫
@@ -385,16 +385,16 @@ theorem exists_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}} {R U 
 
 /-- The isomorphism of `exists_isomorphism_restriction_of_extendsRelation` is the only one
 with these two compatibilities. -/
-theorem existsUnique_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_isomorphism_restriction_of_extendsRelation {S : Scheme.{u}}
     {R U U' : Over S} (j : PreRelation R U) [Mono j] (g : U' ⟶ U)
-    (A : GroupoidScheme S) (hA : ExtendsRelation (PreRelation.restrict j g) A)
-    (G : GroupoidScheme S) (hG : ExtendsRelation j G) (g' : U' ⟶ G.objects)
-    (hg : g' ≫ eqToHom hG.objects_eq = g) (RB : GroupoidScheme.Restriction G g') :
+    (A : GroupoidScheme S) (hA : Stacks.AlgebraicGeometry.ExtendsRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g) A)
+    (G : GroupoidScheme S) (hG : Stacks.AlgebraicGeometry.ExtendsRelation j G) (g' : U' ⟶ G.objects)
+    (hg : g' ≫ eqToHom hG.objects_eq = g) (RB : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction G g') :
     ∃! e : GroupoidScheme.Isomorphism A RB.groupoid,
       e.hom.mapObjects = eqToHom (hA.objects_eq.trans RB.objects_eq.symm) ∧
         e.hom.mapArrows ≫ RB.hom.mapArrows ≫ eqToHom hG.arrows_eq =
           eqToHom hA.arrows_eq ≫ pullback.snd (prod.map g g) j := by
-  obtain ⟨e, he₁, he₂⟩ := exists_isomorphism_restriction_of_extendsRelation j g A hA G hG g' hg RB
+  obtain ⟨e, he₁, he₂⟩ := Stacks.AlgebraicGeometry.exists_isomorphism_restriction_of_extendsRelation j g A hA G hG g' hg RB
   refine ⟨e, ⟨he₁, he₂⟩, fun e' ⟨h₁, h₂⟩ => GroupoidScheme.Isomorphism.ext_of_hom
     (h₁.trans he₁.symm) (RB.mapArrows_ext (h₁.trans he₁.symm) ?_)⟩
   exact (cancel_mono (eqToHom hG.arrows_eq)).1
@@ -414,38 +414,38 @@ agree via the constructions of Tags 0232 and 0233.
    mutually inverse morphisms of groupoid schemes, it identifies the compositions, identities
    and inverses of the two groupoid structures. -/
 @[stacks 02VD]
-theorem restriction_groupoidScheme_agrees_restriction_preRelation {S : Scheme.{u}} :
+theorem _root_.Stacks.AlgebraicGeometry.restriction_groupoidScheme_agrees_restriction_preRelation {S : Scheme.{u}} :
     (∀ (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects),
-      ∃! e : (GroupoidScheme.restrict G g).groupoid.arrows ≅
-          PreRelation.restriction (groupoidPreRelation G) g,
-        e.hom ≫ PreRelation.restrict (groupoidPreRelation G) g =
-            groupoidPreRelation (GroupoidScheme.restrict G g).groupoid ≫
-              prod.map (eqToHom (GroupoidScheme.restrict G g).objects_eq)
-                (eqToHom (GroupoidScheme.restrict G g).objects_eq) ∧
-          e.hom ≫ pullback.snd (prod.map g g) (groupoidPreRelation G) =
-            (GroupoidScheme.restrict G g).hom.mapArrows) ∧
+      ∃! e : (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).groupoid.arrows ≅
+          Stacks.AlgebraicGeometry.PreRelation.restriction (Stacks.AlgebraicGeometry.groupoidPreRelation G) g,
+        e.hom ≫ Stacks.AlgebraicGeometry.PreRelation.restrict (Stacks.AlgebraicGeometry.groupoidPreRelation G) g =
+            Stacks.AlgebraicGeometry.groupoidPreRelation (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).groupoid ≫
+              prod.map (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).objects_eq)
+                (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).objects_eq) ∧
+          e.hom ≫ pullback.snd (prod.map g g) (Stacks.AlgebraicGeometry.groupoidPreRelation G) =
+            (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G g).hom.mapArrows) ∧
     (∀ {R U U' : Over S} (j : PreRelation R U) [IsEquivalenceRelation j.target j.source]
         (g : U' ⟶ U),
       ∃! e : GroupoidScheme.Isomorphism
-          (groupoidSchemeOfIsEquivalenceRelation (PreRelation.restrict j g))
-          (GroupoidScheme.restrict (groupoidSchemeOfIsEquivalenceRelation j)
+          (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g))
+          (Stacks.AlgebraicGeometry.GroupoidScheme.restrict (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation j)
             (g ≫ eqToHom
-              (groupoidSchemeOfIsEquivalenceRelation_extendsRelation j).objects_eq.symm)).groupoid,
+              (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation j).objects_eq.symm)).groupoid,
         e.hom.mapObjects = eqToHom
-            ((groupoidSchemeOfIsEquivalenceRelation_extendsRelation
-                (PreRelation.restrict j g)).objects_eq.trans
-              (GroupoidScheme.restrict _ _).objects_eq.symm) ∧
-          e.hom.mapArrows ≫ (GroupoidScheme.restrict _ _).hom.mapArrows ≫
-              eqToHom (groupoidSchemeOfIsEquivalenceRelation_extendsRelation j).arrows_eq =
-            eqToHom (groupoidSchemeOfIsEquivalenceRelation_extendsRelation
-                (PreRelation.restrict j g)).arrows_eq ≫ pullback.snd (prod.map g g) j) := by
-  refine ⟨fun G _ g => existsUnique_iso_restriction_groupoidPreRelation G g _, ?_⟩
+            ((Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation
+                (Stacks.AlgebraicGeometry.PreRelation.restrict j g)).objects_eq.trans
+              (Stacks.AlgebraicGeometry.GroupoidScheme.restrict _ _).objects_eq.symm) ∧
+          e.hom.mapArrows ≫ (Stacks.AlgebraicGeometry.GroupoidScheme.restrict _ _).hom.mapArrows ≫
+              eqToHom (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation j).arrows_eq =
+            eqToHom (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation
+                (Stacks.AlgebraicGeometry.PreRelation.restrict j g)).arrows_eq ≫ pullback.snd (prod.map g g) j) := by
+  refine ⟨fun G _ g => Stacks.AlgebraicGeometry.existsUnique_iso_restriction_groupoidPreRelation G g _, ?_⟩
   intro R U U' j hj g
   have : Mono j :=
     ((Stacks.Groupoids.isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation j).1 hj).1
-  exact existsUnique_isomorphism_restriction_of_extendsRelation j g _
-    (groupoidSchemeOfIsEquivalenceRelation_extendsRelation (PreRelation.restrict j g)) _
-    (groupoidSchemeOfIsEquivalenceRelation_extendsRelation j) _
+  exact Stacks.AlgebraicGeometry.existsUnique_isomorphism_restriction_of_extendsRelation j g _
+    (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation (Stacks.AlgebraicGeometry.PreRelation.restrict j g)) _
+    (Stacks.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation j) _
     (by simp) _
 
 end AlgebraicGeometry

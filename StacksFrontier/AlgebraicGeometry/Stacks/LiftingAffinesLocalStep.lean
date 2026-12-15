@@ -29,15 +29,17 @@ with the Koszul-regular sequence replaced by minimal generators lifted to the th
    `𝒳 ×_{𝒳'} T'_w` (`exists_etaleSmoothLift_of_isPullback`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Bicategory TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Bicategory _root_.TensorProduct
 
 namespace AlgebraicGeometry.Stack.LiftingAffinesLocal
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'}
 
 /-- The last step of `exists_local_etaleSmoothLift`: given the smooth chart `T'_w` of the lifted
@@ -46,17 +48,17 @@ lift. -/
 theorem exists_local_etaleSmoothLift_of_chart (hι : IsThickening ι)
     (W : AlgebraicSpaces B S hS) (x : (algebraicSpaceStackFunctor.{u, w} B S hS).obj W ⟶ 𝒳)
       (hx : AlgebraicStacks.IsSmooth B S hS x)
-    {T : BigFppfOver B S hS} (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
-    {V Yw T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+    {T : BigFppfOver B S hS} (t : CategoryTheory.yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
+    {V Yw T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
     {bw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj (Space.yonedaSpace _ _ _ V) ⟶ 𝒳'}
       {Uw : AlgebraicSpaces B S hS} {iUw : Uw ⟶ Space.yonedaSpace _ _ _ V}
     {aw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Uw ⟶ 𝒳}
       {γw : (algebraicSpaceStackFunctor.{u, w} B S hS).map iUw ≫ bw ≅ aw ≫ ι}
-    (hUw : IsTwoFibreProduct (⟨_, _, _, γw⟩ : TwoCommSq bw ι))
+    (hUw : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γw⟩ : CategoryTheory.Bicategory.TwoCommSq bw ι))
     (c : Yw ⟶ V) (hπ : Function.Surjective ((BigFppfOver.toScheme B S hS).map c).appTop.hom)
-    (eY : yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = yoneda.map c)
+    (eY : CategoryTheory.yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = CategoryTheory.yoneda.map c)
     (mT₀ : T₀ ⟶ T) [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map mT₀)]
       (κ : T₀ ⟶ Yw)
     (θ₀ : (algebraicSpaceStackFunctor.{u, w} B S hS).map
@@ -81,24 +83,24 @@ theorem exists_local_etaleSmoothLift_of_chart (hι : IsThickening ι)
     (hsm : AlgebraicStacks.IsSmooth B S hS
       ((algebraicSpaceStackFunctor.{u, w} B S hS).map
         (repHom (BigFppfOver.specObjToBase V (Localization.Away h'))) ≫ bw)) :
-    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (yoneda.map m ≫ t))
+    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t))
       (ξ : EtaleSmoothLift B S hS ι hι W x hx),
       (BigFppfOver.toScheme B S hS).map mT₀ y₀ ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) ∧
-      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (yoneda.map m ≫ t) hm := by
+      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (CategoryTheory.yoneda.map m ≫ t) hm := by
   obtain ⟨m', hm'et, ⟨y', hy'⟩, hm'κ⟩ := exists_awayQuotient_open c
     ((BigFppfOver.toScheme B S hS).map c).appTop rfl hπ κ S₁ lam hlam d hloc y₀ hd h' hh'
     (BigFppfOver.awayQuotientBase_comp ((BigFppfOver.toScheme B S hS).map c).appTop hπ S₁ h')
   let m := m' ≫ mT₀
-  have hm : Space.IsEtale B S hS (yoneda.map m ≫ t) :=
+  have hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t) :=
     Space.isEtale_comp B S hS ((Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
       ((Space.presheaf_yoneda_map_etale_iff B S hS _).2
         (by rw [Functor.map_comp]; infer_instance))) ht
-  have e1 : (ObjectProperty.homMk (yoneda.map m ≫ t) :
+  have e1 : (ObjectProperty.homMk (CategoryTheory.yoneda.map m ≫ t) :
       Space.yonedaSpace _ _ _ (BigFppfOver.specObj V
         (BigFppfOver.AwayQuotient ((BigFppfOver.toScheme B S hS).map c).appTop S₁ h')) ⟶ W) =
       repHom m' ≫ (repHom mT₀ ≫ (ObjectProperty.homMk t : Space.yonedaSpace _ _ _ T ⟶ W)) :=
     ObjectProperty.hom_ext _
-      ((congrArg (· ≫ t) (yoneda.map_comp m' mT₀)).trans (Category.assoc _ _ _))
+      ((congrArg (· ≫ t) (CategoryTheory.yoneda.map_comp m' mT₀)).trans (Category.assoc _ _ _))
   have e2 : repHom m' ≫
       (repHom κ ≫ (ObjectProperty.homMk eY.hom : Space.yonedaSpace _ _ _ Yw ⟶ Uw)) =
       repHom (BigFppfOver.specObjHom c
@@ -112,7 +114,7 @@ theorem exists_local_etaleSmoothLift_of_chart (hι : IsThickening ι)
     whiskerTwoIso' (repHom m') θ₀ ≪≫
     eqToIso (congrArg (fun f => (algebraicSpaceStackFunctor.{u, w} B S hS).map f ≫ aw) e2)
   obtain ⟨ξ, hξ⟩ := exists_etaleSmoothLift_of_isPullback hι W x hx hUw c eY heY _ _ _
-    (BigFppfOver.isPullback_yoneda_awayQuotient c hπ S₁ h') hsm (yoneda.map m ≫ t) hm ea
+    (BigFppfOver.isPullback_yoneda_awayQuotient c hπ S₁ h') hsm (CategoryTheory.yoneda.map m ≫ t) hm ea
   exact ⟨_, m, hm, ξ, ⟨y', congrArg ((BigFppfOver.toScheme B S hS).map mT₀) hy'⟩, hξ⟩
 
 /-- The fifth step of `exists_local_etaleSmoothLift`: the Jacobian chart of the lifted
@@ -120,21 +122,21 @@ presentation, and the smoothness of `T'_w` over `𝒳'`. -/
 theorem exists_local_etaleSmoothLift_of_presentation (hι : IsThickening ι)
     (W : AlgebraicSpaces B S hS) (x : (algebraicSpaceStackFunctor.{u, w} B S hS).obj W ⟶ 𝒳)
       (hx : AlgebraicStacks.IsSmooth B S hS x)
-    {T : BigFppfOver B S hS} (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
-    {V Yw T₀ E : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj E)]
+    {T : BigFppfOver B S hS} (t : CategoryTheory.yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
+    {V Yw T₀ E : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E)]
     {bw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj (Space.yonedaSpace _ _ _ V) ⟶ 𝒳'}
       (hbw : AlgebraicStacks.IsSmooth B S hS bw)
     {Uw : AlgebraicSpaces B S hS} {iUw : Uw ⟶ Space.yonedaSpace _ _ _ V}
     {aw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Uw ⟶ 𝒳}
       {γw : (algebraicSpaceStackFunctor.{u, w} B S hS).map iUw ≫ bw ≅ aw ≫ ι}
-    (hUw : IsTwoFibreProduct (⟨_, _, _, γw⟩ : TwoCommSq bw ι))
+    (hUw : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γw⟩ : CategoryTheory.Bicategory.TwoCommSq bw ι))
     (c : Yw ⟶ V) (hπ : Function.Surjective ((BigFppfOver.toScheme B S hS).map c).appTop.hom)
     (hJ : RingHom.ker ((BigFppfOver.toScheme B S hS).map c).appTop.hom ≤ nilradical
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
-    (eY : yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = yoneda.map c)
+    (eY : CategoryTheory.yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = CategoryTheory.yoneda.map c)
     (mT₀ : T₀ ⟶ T) [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map mT₀)]
       (κ : T₀ ⟶ Yw)
     (θ₀ : (algebraicSpaceStackFunctor.{u, w} B S hS).map
@@ -194,10 +196,10 @@ theorem exists_local_etaleSmoothLift_of_presentation (hι : IsThickening ι)
         ((algebraMap Γ((BigFppfOver.toScheme B S hS).obj Yw, ⊤)
           Γ((BigFppfOver.toScheme B S hS).obj T₀, ⊤)).comp
           ((BigFppfOver.toScheme B S hS).map c).appTop.hom)) :
-    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (yoneda.map m ≫ t))
+    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t))
       (ξ : EtaleSmoothLift B S hS ι hι W x hx),
       (BigFppfOver.toScheme B S hS).map mT₀ y₀ ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) ∧
-      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (yoneda.map m ≫ t) hm := by
+      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (CategoryTheory.yoneda.map m ≫ t) hm := by
   have hchart := exists_smooth_chart_of_liftedPresentation
     ((BigFppfOver.toScheme B S hS).map c).appTop.hom hπ hJ
     (((BigFppfOver.toScheme B S hS).obj T₀).isoSpec.hom y₀).asIdeal g'' f'' lam hlamB d hloc hd hrel
@@ -218,19 +220,19 @@ theorem exists_local_etaleSmoothLift_of_presentation (hι : IsThickening ι)
 theorem exists_local_etaleSmoothLift_of_factor (hι : IsThickening ι)
     (W : AlgebraicSpaces B S hS) (x : (algebraicSpaceStackFunctor.{u, w} B S hS).obj W ⟶ 𝒳)
       (hx : AlgebraicStacks.IsSmooth B S hS x)
-    {T : BigFppfOver B S hS} (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
-    {V Yw T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+    {T : BigFppfOver B S hS} (t : CategoryTheory.yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
+    {V Yw T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Yw)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
     {bw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj (Space.yonedaSpace _ _ _ V) ⟶ 𝒳'}
       (hbw : AlgebraicStacks.IsSmooth B S hS bw)
     {Uw : AlgebraicSpaces B S hS} {iUw : Uw ⟶ Space.yonedaSpace _ _ _ V}
     {aw : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Uw ⟶ 𝒳}
       {γw : (algebraicSpaceStackFunctor.{u, w} B S hS).map iUw ≫ bw ≅ aw ≫ ι}
-    (hUw : IsTwoFibreProduct (⟨_, _, _, γw⟩ : TwoCommSq bw ι))
+    (hUw : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γw⟩ : CategoryTheory.Bicategory.TwoCommSq bw ι))
     (c : Yw ⟶ V) [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map c)]
     (hcsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map c))
-    (eY : yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = yoneda.map c)
+    (eY : CategoryTheory.yoneda.obj Yw ≅ Uw.obj) (heY : eY.hom ≫ iUw.hom = CategoryTheory.yoneda.map c)
     (mT₀ : T₀ ⟶ T) [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map mT₀)]
       (εV : T₀ ⟶ V) (κ : T₀ ⟶ Yw)
     (hκ : κ ≫ c = εV)
@@ -240,13 +242,13 @@ theorem exists_local_etaleSmoothLift_of_factor (hι : IsThickening ι)
       (algebraicSpaceStackFunctor.{u, w} B S hS).map
         (repHom κ ≫ (ObjectProperty.homMk eY.hom : Space.yonedaSpace _ _ _ Yw ⟶ Uw)) ≫ aw)
     (y₀ : (BigFppfOver.toScheme B S hS).obj T₀) :
-    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (yoneda.map m ≫ t))
+    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t))
       (ξ : EtaleSmoothLift B S hS ι hι W x hx),
       (BigFppfOver.toScheme B S hS).map mT₀ y₀ ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) ∧
-      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (yoneda.map m ≫ t) hm := by
+      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (CategoryTheory.yoneda.map m ≫ t) hm := by
   classical
   have hπ : Function.Surjective ((BigFppfOver.toScheme B S hS).map c).appTop.hom :=
-    Scheme.Hom.app_surjective _ ⊤ (isAffineOpen_top _)
+    AlgebraicGeometry.Scheme.Hom.app_surjective _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
   have hJ : RingHom.ker ((BigFppfOver.toScheme B S hS).map c).appTop.hom ≤ nilradical
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     ker_le_nilradical_of_surjective _ hcsurj
@@ -256,7 +258,7 @@ theorem exists_local_etaleSmoothLift_of_factor (hι : IsThickening ι)
   have : Algebra.FinitePresentation Γ((BigFppfOver.toScheme B S hS).obj Yw, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj T₀, ⊤) :=
     RingHom.finitePresentation_algebraMap.mp
-      ((HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mp
+      ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mp
         hκlfp)
   have hlp := Algebra.exists_liftedPresentation ((BigFppfOver.toScheme B S hS).map c).appTop.hom hπ
     (((BigFppfOver.toScheme B S hS).obj T₀).isoSpec.hom y₀).asIdeal
@@ -264,18 +266,18 @@ theorem exists_local_etaleSmoothLift_of_factor (hι : IsThickening ι)
   choose d hd hloc using hloc'
   obtain ⟨y₀p, hy₀p⟩ := (Space.bijective_pointsToScheme B S hS T₀).surjective y₀
   have hchart := exists_affine_selfProduct_chart bw hbw
-    (Space.pointsMap B S hS (yoneda.obj T₀) (yoneda.map εV) y₀p)
+    (Space.pointsMap B S hS (CategoryTheory.yoneda.obj T₀) (CategoryTheory.yoneda.map εV) y₀p)
   choose R sR tR ρ hR' E eE sE tE hEaff heE hsE htE hsEsm htEsm e₀ he₀ using hchart
   have hR := hR'.some
   have := hEaff
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj E, ⊤) :=
     ((BigFppfOver.toScheme B S hS).map sE).appTop.hom.toAlgebra
-  have hsm : ∀ f : E ⟶ V, Space.IsSmooth B S hS (yoneda.map f) →
+  have hsm : ∀ f : E ⟶ V, Space.IsSmooth B S hS (CategoryTheory.yoneda.map f) →
       @Algebra.Smooth Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) _
         Γ((BigFppfOver.toScheme B S hS).obj E, ⊤) _
         ((BigFppfOver.toScheme B S hS).map f).appTop.hom.toAlgebra := fun f hf =>
-    (HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).mp
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).mp
       ((Space.isSmooth_yoneda_map_iff B S hS f).mp hf)
   have hCsm := hsm sE hsEsm
   have hτsm := hsm tE htEsm
@@ -293,7 +295,7 @@ theorem exists_local_etaleSmoothLift_of_factor (hι : IsThickening ι)
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Yw, ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj T₀, ⊤)).comp
         ((BigFppfOver.toScheme B S hS).map c).appTop.hom := by
-    rw [← hκ, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+    rw [← hκ, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
     rfl
   have hlamε : lam.comp ((BigFppfOver.toScheme B S hS).map εV).appTop.hom = algebraMap
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -339,20 +341,20 @@ theorem exists_local_etaleSmoothLift (hι : IsThickening ι)
     {U : AlgebraicSpaces B S hS} (iU : U ⟶ Space.yonedaSpace _ _ _ U') [Mono iU.hom]
     (a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳)
     {γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU ≫ b ≅ a ≫ ι}
-    (hU : IsTwoFibreProduct (⟨_, _, _, γ⟩ : TwoCommSq b ι))
-    (T : BigFppfOver B S hS) (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
+    (hU : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq b ι))
+    (T : BigFppfOver B S hS) (t : CategoryTheory.yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
     (e : Space.yonedaSpace _ _ _ T ⟶ U) (he : Space.IsLocallyOfFinitePresentation B S hS e.hom)
     (η : (algebraicSpaceStackFunctor.{u, w} B S hS).map
         (ObjectProperty.homMk t : Space.yonedaSpace _ _ _ T ⟶ W) ≫ x ≅
       (algebraicSpaceStackFunctor.{u, w} B S hS).map e ≫ a)
     (y : (BigFppfOver.toScheme B S hS).obj T) :
-    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (yoneda.map m ≫ t))
+    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t))
       (ξ : EtaleSmoothLift B S hS ι hι W x hx),
       y ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) ∧
-      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (yoneda.map m ≫ t) hm := by
+      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (CategoryTheory.yoneda.map m ≫ t) hm := by
   classical
-  let εU : T ⟶ U' := yoneda.preimage (e.hom ≫ iU.hom)
-  have hεU : yoneda.map εU = e.hom ≫ iU.hom := Functor.map_preimage _ _
+  let εU : T ⟶ U' := CategoryTheory.yoneda.preimage (e.hom ≫ iU.hom)
+  have hεU : CategoryTheory.yoneda.map εU = e.hom ≫ iU.hom := Functor.map_preimage _ _
   obtain ⟨V, ιV, T₀, mT₀, εV, hVaff, hT₀aff, hιV, hmT₀, hεsq, y₀, hy₀⟩ :=
     BigFppfOver.exists_affine_shrink εU y
   have := hVaff
@@ -367,8 +369,8 @@ theorem exists_local_etaleSmoothLift (hι : IsThickening ι)
   have := hmono
   obtain ⟨Yw, c, eY, heY, hcl, hcsurj⟩ := exists_closedSubscheme_of_isThickening iUw hthick
   have := hcl
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Yw) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map c)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Yw) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map c)
   obtain ⟨κ, hκ, hκlfp, ⟨θ₀⟩⟩ := exists_reduction_factor W x b iU a hU t e he η ιV mT₀ εV εU
     hεU hεsq hUw c eY heY
   have h := exists_local_etaleSmoothLift_of_factor hι W x hx t ht hbw hUw c hcsurj eY heY mT₀ εV
@@ -378,3 +380,4 @@ theorem exists_local_etaleSmoothLift (hι : IsThickening ι)
 end AlgebraicGeometry.Stack.LiftingAffinesLocal
 
 end
+end Stacks

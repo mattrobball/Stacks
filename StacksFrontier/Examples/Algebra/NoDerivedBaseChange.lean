@@ -48,7 +48,7 @@ naturality of these isomorphisms is assumed.
 
 open CategoryTheory TensorProduct
 open CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 universe u
 

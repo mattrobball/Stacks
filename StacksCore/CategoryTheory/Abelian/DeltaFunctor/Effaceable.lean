@@ -38,14 +38,16 @@ assumption is stated on the declarations that need it).
 
 @[expose] public section
 
+namespace Stacks
 universe v v' u u'
 
 namespace CategoryTheory.DeltaFunctor
+open scoped _root_.CategoryTheory
 
-open Limits Category
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Category
 
-variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} B]
-  [Preadditive B] (F : DeltaFunctor A B)
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] {B : Type u'} [CategoryTheory.Category.{v'} B]
+  [CategoryTheory.Preadditive B] (F : DeltaFunctor A B)
 
 /-- An effacement of `X` in degree `n + 1` for the δ-functor `F`: a monomorphism `ι : X ⟶ I`
 with `Fⁿ⁺¹(ι) = 0`. -/
@@ -54,7 +56,7 @@ structure Effacement (X : A) (n : ℕ) where
   I : A
   /-- The effacing monomorphism. -/
   ι : X ⟶ I
-  [mono : Mono ι]
+  [mono : CategoryTheory.Mono ι]
   /-- `Fⁿ⁺¹` kills the effacing monomorphism. -/
   map_ι : (F.functor (n + 1)).map ι = 0
 
@@ -74,21 +76,21 @@ variable {F} {X : A} {n : ℕ} (e : F.Effacement X n)
 
 /-- The short exact sequence `X → I → I/X` of an effacement. An `abbrev`, so that its terms
 are reducibly `X`, `e.I` and `cokernel e.ι` in every statement below. -/
-noncomputable abbrev sc : ShortComplex A :=
-  ShortComplex.mk e.ι (cokernel.π e.ι) (cokernel.condition e.ι)
+noncomputable abbrev sc : CategoryTheory.ShortComplex A :=
+  CategoryTheory.ShortComplex.mk e.ι (cokernel.π e.ι) (cokernel.condition e.ι)
 
 /-- The sequence `X → I → I/X` of an effacement is short exact. -/
 lemma sc_shortExact : e.sc.ShortExact :=
-  ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel e.ι))
+  CategoryTheory.ShortComplex.ShortExact.mk' (CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel e.ι))
     e.mono inferInstance
 
 /-- The connecting morphism of the short exact sequence of an effacement is an epimorphism. -/
-lemma epi_δ : Epi (F.δ e.sc_shortExact n) :=
+lemma epi_δ : CategoryTheory.Epi (F.δ e.sc_shortExact n) :=
   F.epi_δ_of_map_f_eq_zero e.sc_shortExact n e.map_ι
 
 /-- `δ : Fⁿ(I/X) ⟶ Fⁿ⁺¹(X)` is a cokernel of `Fⁿ(I) → Fⁿ(I/X)`, i.e.
 `Fⁿ⁺¹(X) = Coker(Fⁿ(I) → Fⁿ(I/X))` (Stacks' description in the proof of 010T). -/
-noncomputable def δIsCokernel [Balanced B] :
+noncomputable def δIsCokernel [CategoryTheory.Balanced B] :
     IsColimit (CokernelCofork.ofπ (F.δ e.sc_shortExact n) (F.map_g_δ e.sc_shortExact n)) :=
   F.δIsCokernel e.sc_shortExact n e.map_ι
 
@@ -122,7 +124,7 @@ noncomputable def scHom (f : X ⟶ Y) (t : e.I ⟶ e'.I) (w : e.ι ≫ t = f ≫
 
 section Lift
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- The lift of `η : Fⁿ ⟶ Gⁿ` to degree `n + 1` at `X`, computed with the effacement `e`:
 the descent of `η_{I/X} ≫ δ_G` along the cokernel `δ_F : Fⁿ(I/X) ⟶ Fⁿ⁺¹(X)`. -/
@@ -141,11 +143,11 @@ lemma lift_unique (k : (F.functor (n + 1)).obj X ⟶ (G.functor (n + 1)).obj X)
     (hk : F.δ e.sc_shortExact n ≫ k = η.app (cokernel e.ι) ≫ G.δ e.sc_shortExact n) :
     k = e.lift η := by
   have := e.epi_δ
-  rw [← cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift, hk]
+  rw [← CategoryTheory.cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift, hk]
 
 /-- Naturality of `δ` along a morphism `φ` of short exact sequences into the sequence of the
 effacement `e'`, expressed with the lift along `e'`. -/
-private lemma δ_comp_map_comp_lift {S : ShortComplex A} (hS : S.ShortExact) (φ : S ⟶ e'.sc) :
+private lemma δ_comp_map_comp_lift {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (φ : S ⟶ e'.sc) :
     F.δ hS n ≫ (F.functor (n + 1)).map φ.τ₁ ≫ e'.lift η =
       η.app S.X₃ ≫ G.δ hS n ≫ (G.functor (n + 1)).map φ.τ₁ := by
   have hF := F.δ_naturality hS e'.sc_shortExact φ n
@@ -158,7 +160,7 @@ effacements `e` of `X` and `e'` of `Y` commute with `f : X ⟶ Y` whenever `f` e
 lemma lift_comm (f : X ⟶ Y) (t : e.I ⟶ e'.I) (w : e.ι ≫ t = f ≫ e'.ι) :
     e.lift η ≫ (G.functor (n + 1)).map f = (F.functor (n + 1)).map f ≫ e'.lift η := by
   have := e.epi_δ
-  rw [← cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift_assoc]
+  rw [← CategoryTheory.cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift_assoc]
   exact (δ_comp_map_comp_lift η e' e.sc_shortExact (e.scHom e' f t w)).symm
 
 end Lift
@@ -174,7 +176,7 @@ noncomputable abbrev ofBiprod : F.Effacement X n where
   I := e.I ⊞ e'.I
   ι := biprod.lift e.ι (f ≫ e'.ι)
   map_ι := by
-    rw [biprod.lift_eq, Functor.map_add, Functor.map_comp, Functor.map_comp, Functor.map_comp,
+    rw [biprod.lift_eq, CategoryTheory.Functor.map_add, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       e.map_ι, e'.map_ι, zero_comp, comp_zero, zero_comp, add_zero]
 
 /-- The monomorphism of `e.ofBiprod e' f` is `biprod.lift e.ι (f ≫ e'.ι)`. -/
@@ -190,13 +192,13 @@ and `e'`, over `f`. -/
 lemma ofBiprod_ι_comp_snd : (e.ofBiprod e' f).ι ≫ biprod.snd = f ≫ e'.ι := by
   rw [ofBiprod_ι, biprod.lift_snd]
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- The lift does not depend on the effacement. -/
 lemma lift_eq (e₁ e₂ : F.Effacement X n) : e₁.lift η = e₂.lift η := by
   have h₁ := (e₁.ofBiprod e₂ (𝟙 X)).lift_comm η e₁ (𝟙 X) biprod.fst (e₁.ofBiprod_ι_comp_fst e₂ _)
   have h₂ := (e₁.ofBiprod e₂ (𝟙 X)).lift_comm η e₂ (𝟙 X) biprod.snd (e₁.ofBiprod_ι_comp_snd e₂ _)
-  simp only [Functor.map_id, comp_id, id_comp] at h₁ h₂
+  simp only [CategoryTheory.Functor.map_id, comp_id, id_comp] at h₁ h₂
   rw [← h₁, ← h₂]
 
 /-- The lifts along any effacements of `X` and `Y` commute with every `f : X ⟶ Y`. -/
@@ -209,7 +211,7 @@ end Biprod
 
 section Pushout
 
-variable {S : ShortComplex A} (hS : S.ShortExact) (e : F.Effacement S.X₁ n)
+variable {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (e : F.Effacement S.X₁ n)
 
 /-- The effacement `X₁ ⟶ pushout S.f e.ι` of the first term of a short exact sequence `S`,
 dominating `e` and receiving a morphism of short exact sequences from `S`. An `abbrev`, so that
@@ -220,7 +222,7 @@ noncomputable abbrev ofPushout : F.Effacement S.X₁ n where
   mono := by
     have := hS.mono_f
     infer_instance
-  map_ι := by rw [Functor.map_comp, e.map_ι, zero_comp]
+  map_ι := by rw [CategoryTheory.Functor.map_comp, e.map_ι, zero_comp]
 
 /-- The monomorphism of `e.ofPushout hS` is `e.ι ≫ pushout.inr S.f e.ι`. -/
 lemma ofPushout_ι : (e.ofPushout hS).ι = e.ι ≫ pushout.inr S.f e.ι := rfl
@@ -246,7 +248,7 @@ noncomputable def pushoutHom : S ⟶ (e.ofPushout hS).sc where
     exact e.ofPushout_ι_eq hS
   comm₂₃ := (CokernelCofork.IsColimit.desc' hS.gIsCokernel _ (e.f_comp_inl_comp_π hS)).property.symm
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- The compatibility of the lift with the connecting morphism of an arbitrary short exact
 sequence `S`: `δ_F ≫ lift η = η ≫ δ_G`. This is the verification Stacks omits in 010T. -/
@@ -278,9 +280,9 @@ lemma hom_ext {η γ : F ⟶ G} (h : η.app 0 = γ.app 0) : η = γ := by
   | succ n ih =>
     ext X
     have := (effacement F X n).epi_δ
-    rw [← cancel_epi (F.δ (effacement F X n).sc_shortExact n), ← η.comm, ← γ.comm, ih]
+    rw [← CategoryTheory.cancel_epi (F.δ (effacement F X n).sc_shortExact n), ← η.comm, ← γ.comm, ih]
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- The extension of `η : Fⁿ ⟶ Gⁿ` to degree `n + 1`, as a natural transformation. -/
 noncomputable def liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) :
@@ -294,7 +296,7 @@ lemma liftNatTrans_app {n : ℕ} (η : F.functor n ⟶ G.functor n) {X : A} (e :
   Effacement.lift_eq η _ e
 
 /-- The extension is compatible with the connecting morphisms. -/
-lemma δ_comp_liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) {S : ShortComplex A}
+lemma δ_comp_liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) :
     F.δ hS n ≫ (liftNatTrans η).app S.X₁ = η.app S.X₃ ≫ G.δ hS n := by
   rw [liftNatTrans_app η (effacement F S.X₁ n), Effacement.lift_δ]
@@ -324,7 +326,7 @@ end Effaceable
 
 section Universal
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- Stacks 010T: an effaceable δ-functor is universal. -/
 @[stacks 010T "an effaceable δ-functor is universal (Grothendieck's Tohoku argument)"]
@@ -337,7 +339,7 @@ theorem isUniversal_of_effaceable [F.Effaceable] : F.IsUniversal where
 `u : X ⟶ I` with `Fⁿ(u) = 0`, then `F` is universal. -/
 @[stacks 010T "literal form: monos `u : A → B` with `Fⁿ(u) = 0` for all `n > 0`, `A`"]
 theorem isUniversal_of_forall_exists_mono
-    (h : ∀ (n : ℕ) (X : A), ∃ (I : A) (u : X ⟶ I), Mono u ∧ (F.functor (n + 1)).map u = 0) :
+    (h : ∀ (n : ℕ) (X : A), ∃ (I : A) (u : X ⟶ I), CategoryTheory.Mono u ∧ (F.functor (n + 1)).map u = 0) :
     F.IsUniversal :=
   have : F.Effaceable := ⟨fun X n ↦ by
     obtain ⟨I, u, hu, hu'⟩ := h n X
@@ -348,16 +350,16 @@ end Universal
 
 /-- If `A` has enough injectives and `Fⁿ` vanishes on injectives for `n > 0`, then `F` is
 effaceable (embed `X` into the injective `Injective.under X`). -/
-theorem Effaceable.of_isZero_injective [EnoughInjectives A]
-    (h : ∀ (n : ℕ) (I : A) [Injective I], IsZero ((F.functor (n + 1)).obj I)) : F.Effaceable where
-  nonempty X n := ⟨{ I := Injective.under X, ι := Injective.ι X, map_ι := (h n _).eq_of_tgt _ _ }⟩
+theorem Effaceable.of_isZero_injective [CategoryTheory.EnoughInjectives A]
+    (h : ∀ (n : ℕ) (I : A) [CategoryTheory.Injective I], IsZero ((F.functor (n + 1)).obj I)) : F.Effaceable where
+  nonempty X n := ⟨{ I := CategoryTheory.Injective.under X, ι := CategoryTheory.Injective.ι X, map_ι := (h n _).eq_of_tgt _ _ }⟩
 
 /-- Stacks 010T for the standard source of effaceability: if `A` has enough injectives and `Fⁿ`
 vanishes on injectives for `n > 0`, then `F` is universal. This is the form used for derived
 functors and Čech cohomology. -/
 @[stacks 010T "enough injectives and `Fⁿ(I) = 0` for `I` injective, `n > 0`: universal"]
-theorem isUniversal_of_isZero_injective [Balanced B] [EnoughInjectives A]
-    (h : ∀ (n : ℕ) (I : A) [Injective I], IsZero ((F.functor (n + 1)).obj I)) : F.IsUniversal :=
+theorem isUniversal_of_isZero_injective [CategoryTheory.Balanced B] [CategoryTheory.EnoughInjectives A]
+    (h : ∀ (n : ℕ) (I : A) [CategoryTheory.Injective I], IsZero ((F.functor (n + 1)).obj I)) : F.IsUniversal :=
   have := Effaceable.of_isZero_injective F h
   isUniversal_of_effaceable F
 
@@ -369,7 +371,7 @@ variable {F} {G : DeltaFunctor A B} [F.IsUniversal]
 degree-zero component. -/
 @[stacks 010U "the isomorphism is unique: it is determined by its degree-zero component"]
 lemma iso_ext {α β : F ≅ G} (h : α.hom.app 0 = β.hom.app 0) : α = β :=
-  Iso.ext (hom_ext_zero F h)
+  CategoryTheory.Iso.ext (hom_ext_zero F h)
 
 variable [G.IsUniversal]
 
@@ -395,3 +397,4 @@ lemma isoOfIso_inv_app_zero (e : F.functor 0 ≅ G.functor 0) : (isoOfIso e).inv
 end IsUniversal
 
 end CategoryTheory.DeltaFunctor
+end Stacks

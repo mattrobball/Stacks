@@ -75,15 +75,17 @@ and it carries the bare `@[stacks 060D]`.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 /-! ### The thickening assertion with the étale extension produced from `V ⟶ Z` -/
@@ -165,7 +167,7 @@ theorem IsUniversalFirstOrderThickening.exists_etaleLocalization
       D.obj.hom.hom Z.ι :=
     AlgebraicSpaces.isPullback_hom B S hS ((spacesBaseChange B S hS jZ).isPullback D)
   -- The inverse image of `Z` along the extension is cartesian over the inclusion of `Z` too.
-  have hpre := Subfunctor.isPullback_preimage D.obj.hom.hom Z
+  have hpre := CategoryTheory.Subfunctor.isPullback_preimage D.obj.hom.hom Z
   let hk := hDpb.isoIsPullback _ _ hpre.flip
   have hksnd : hk.hom ≫ Z.fromPreimage D.obj.hom.hom = FD.obj.hom.hom :=
     hDpb.isoIsPullback_hom_snd _ _ hpre.flip
@@ -297,3 +299,4 @@ theorem etaleLocalization_commutes_universalFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

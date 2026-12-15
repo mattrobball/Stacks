@@ -25,9 +25,11 @@ subgraph.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0C86.** A numerical type with more than five components
 does not have five distinct minus-two indices with one meeting all four others. -/
@@ -101,7 +103,7 @@ public theorem not_exists_fourfold_of_five_lt_componentCount
           he14₂, he41₂, he24₂, he42₂, he34₃, he43₃]
         ring
   obtain ⟨q, hxq⟩ :=
-    (dotProduct_mulVec_eq_zero_iff_of_positive_kernel
+    (Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel
       hAsymm hAoff hmpos hAm
       (by
         intro I hIne hIproper hcut
@@ -129,3 +131,4 @@ public theorem not_exists_fourfold_of_five_lt_componentCount
   norm_num at hxh
 
 end AlgebraicGeometry.NumericalType
+end Stacks

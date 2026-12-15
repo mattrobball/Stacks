@@ -45,11 +45,13 @@ equivalence, whose unit and counit have identity components and hence are vertic
 * [Stacks Project, Tag 042X](https://stacks.math.columbia.edu/tag/042X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory.BasedCategory
 
 universe w v₁ u₁ v₂ u₂
 
@@ -69,7 +71,7 @@ attribute [local implicit_reducible] CategoryTheory.ShrinkHoms.functor
 /-- The round trip through the shrunk hom types is the identity functor. -/
 lemma shrinkHoms_functor_comp_inverse :
     ShrinkHoms.functor.{w} 𝒳.obj ⋙ ShrinkHoms.inverse.{w} 𝒳.obj = 𝟭 𝒳.obj := by
-  refine Functor.ext (fun _ => rfl) ?_
+  refine CategoryTheory.Functor.ext (fun _ => rfl) ?_
   intro x y f
   have h : (ShrinkHoms.functor.{w} 𝒳.obj ⋙ ShrinkHoms.inverse.{w} 𝒳.obj).map f = f :=
     (equivShrink (x ⟶ y)).symm_apply_apply f
@@ -79,18 +81,18 @@ lemma shrinkHoms_functor_comp_inverse :
 
 /-- The comparison functor into the shrunk category is strictly over `𝒞`. -/
 lemma shrinkHoms_functor_comp :
-    ShrinkHoms.functor.{w} 𝒳.obj ⋙ (𝒳.shrinkHoms).p = 𝒳.p := by
+    ShrinkHoms.functor.{w} 𝒳.obj ⋙ ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p = 𝒳.p := by
   change ShrinkHoms.functor.{w} 𝒳.obj ⋙ (ShrinkHoms.inverse.{w} 𝒳.obj ⋙ 𝒳.p) = 𝒳.p
   rw [← Functor.assoc, shrinkHoms_functor_comp_inverse, Functor.id_comp]
 
 /-- The comparison functor out of the shrunk category is strictly over `𝒞`. -/
 lemma shrinkHoms_inverse_comp :
-    ShrinkHoms.inverse.{w} 𝒳.obj ⋙ 𝒳.p = (𝒳.shrinkHoms).p := rfl
+    ShrinkHoms.inverse.{w} 𝒳.obj ⋙ 𝒳.p = ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p := rfl
 
 /-- The comparison functors of `CategoryTheory.ShrinkHoms`, read as an equivalence over `𝒞` in the
 sense of `CategoryTheory.Functor.IsEquivalenceOver`: unit and counit have identity components. -/
 noncomputable def shrinkHomsIsEquivalenceOver :
-    Functor.IsEquivalenceOver 𝒳.p (𝒳.shrinkHoms).p (ShrinkHoms.functor.{w} 𝒳.obj) where
+    Functor.IsEquivalenceOver 𝒳.p ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p (ShrinkHoms.functor.{w} 𝒳.obj) where
   inv := ShrinkHoms.inverse.{w} 𝒳.obj
   inv_over := shrinkHoms_inverse_comp 𝒳
   unitIso := (ShrinkHoms.equivalence.{w} 𝒳.obj).unitIso.symm
@@ -100,7 +102,7 @@ noncomputable def shrinkHomsIsEquivalenceOver :
 
 /-- **A category over `𝒞` is equivalent over `𝒞` to its shrunk category.** -/
 noncomputable def shrinkHomsEquivalenceOver :
-    StacksRepresentableCFG.EquivalenceOver 𝒳.p (𝒳.shrinkHoms).p :=
+    StacksRepresentableCFG.EquivalenceOver 𝒳.p ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p :=
   StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
     (shrinkHoms_functor_comp 𝒳) (shrinkHomsIsEquivalenceOver 𝒳)
 
@@ -115,11 +117,12 @@ lemma shrinkHomsEquivalenceOver_inv_functor :
     (shrinkHomsEquivalenceOver 𝒳).inv.functor = ShrinkHoms.inverse.{w} 𝒳.obj := rfl
 
 /-- **The shrunk category of a category fibred in groupoids is fibred in groupoids.** -/
-theorem isFiberedInGroupoids_shrinkHoms (h : 𝒳.p.IsFiberedInGroupoids) :
-    (𝒳.shrinkHoms).p.IsFiberedInGroupoids :=
+theorem isFiberedInGroupoids_shrinkHoms (h : (Functor.IsFiberedInGroupoids 𝒳.p)) :
+    (Functor.IsFiberedInGroupoids ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p) :=
   Functor.IsFiberedInGroupoids.of_isEquivalenceOver (shrinkHoms_functor_comp 𝒳)
     (shrinkHomsIsEquivalenceOver 𝒳) h
 
 end CategoryTheory.BasedCategory
 
 end
+end Stacks

@@ -76,13 +76,13 @@ This is Stacks 02R6 at the Chow situation `Stacks.Chow.fieldChowSituation k`, wh
 support of `F` is its dimension. -/
 @[stacks 0AZD "cycle identity for a coherent sheaf"]
 theorem properPushforward_coherentSheafCycle (k : Type u) [Field k]
-    (sX : X ⟶ (fieldChowSituation k).S) [IsVariety k sX]
-    (sY : Y ⟶ (fieldChowSituation k).S) [IsVariety k sY] (f : X ⟶ Y) [IsProper f]
-    (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent] (n : ℤ)
+    (sX : X ⟶ (fieldChowSituation k).S) [AlgebraicGeometry.IsVariety k sX]
+    (sY : Y ⟶ (fieldChowSituation k).S) [AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) [IsProper f]
+    (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ)
     (hFn : schemeDeltaDimension (fieldChowSituation k)
       ((reducedSupport F).subschemeι ≫ sX) ≤ (n : EInt)) :
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-    haveI := ProperCoherenceWitness.isCoherent_pushforward f F
+    haveI := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     properPushforward (fieldChowSituation k) sX sY f hf n
         (cycleAssociatedToCoherentSheaf (fieldChowSituation k) sX F n hFn) =
       cycleAssociatedToCoherentSheaf (fieldChowSituation k) sY
@@ -90,7 +90,7 @@ theorem properPushforward_coherentSheafCycle (k : Type u) [Field k]
         (schemeDeltaDimension_reducedSupport_pushforward_le
           (fieldChowSituation k) sX sY f hf F hFn) :=
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  have := ProperCoherenceWitness.isCoherent_pushforward f F
+  have := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   Stacks.Chow.properPushforward_cycleAssociatedToCoherentSheaf
     (fieldChowSituation k) sX sY f hf F n hFn
 
@@ -104,13 +104,13 @@ that module along `f`. This is Stacks 02R6, part (1), at the Chow situation
 `Stacks.Chow.fieldChowSituation k`. -/
 @[stacks 0AZD "closed subscheme"]
 theorem properPushforward_closedSubschemeCycle (k : Type u) [Field k] {Z : Scheme.{u}}
-    (sX : X ⟶ (fieldChowSituation k).S) [IsVariety k sX]
-    (sY : Y ⟶ (fieldChowSituation k).S) [IsVariety k sY] (f : X ⟶ Y) [IsProper f]
+    (sX : X ⟶ (fieldChowSituation k).S) [AlgebraicGeometry.IsVariety k sX]
+    (sY : Y ⟶ (fieldChowSituation k).S) [AlgebraicGeometry.IsVariety k sY] (f : X ⟶ Y) [IsProper f]
     (hf : f ≫ sY = sX) (i : Z ⟶ X) [IsClosedImmersion i] (n : ℤ)
     (hZ : schemeDeltaDimension (fieldChowSituation k) (i ≫ sX) ≤ (n : EInt)) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-    haveI := ProperCoherenceWitness.isCoherent_pushforward f
+    haveI := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f
       ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
     properPushforward (fieldChowSituation k) sX sY f hf n
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX i n) =
@@ -123,7 +123,7 @@ theorem properPushforward_closedSubschemeCycle (k : Type u) [Field k] {Z : Schem
             (fieldChowSituation k) sX i hZ)) :=
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  have := ProperCoherenceWitness.isCoherent_pushforward f
+  have := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f
     ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
   Stacks.Chow.properPushforward_cycleAssociatedToClosedSubscheme
     (fieldChowSituation k) sX sY f hf i n hZ

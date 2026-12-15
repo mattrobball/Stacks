@@ -41,17 +41,19 @@ birational as soon as `W` is dense in `V`.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 087G over a Noetherian affine scheme, with the centre named.** Let `V` be an object
 of the site whose underlying scheme is affine and Noetherian, let `W` be an open of it and let
@@ -59,7 +61,7 @@ of the site whose underlying scheme is affine and Noetherian, let `W` be an open
 subspace of the points over `W`. Then there is a finitely presented centre `K` on `V` with
 support `V ∖ W` such that the blowup `Bl_K V ⟶ V` factors through `f`. -/
 theorem exists_supportSet_eq_compl_blowUpObj_dominating (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (W : ((BigFppfOver.toScheme B S hS).obj V).Opens) {Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
@@ -88,13 +90,13 @@ theorem exists_supportSet_eq_compl_blowUpObj_dominating (V : BigFppfOver B S hS)
     (presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj hX C u).1 husp
   obtain ⟨g, hg⟩ : ∃ g : C ⟶ V, u ≫ φ = yoneda.map g :=
     ⟨yoneda.preimage (u ≫ φ), (yoneda.map_preimage _).symm⟩
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
     refine (isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 ?_
     rw [← hg]
     exact isLocallyOfFiniteType_comp' B S hS u φ hX hQ
       (isLocallyOfFiniteType_of_isEtale' B S hS u hue) hφp.2.1.1
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj C) := inferInstance
-  have : Flat ((BigFppfOver.toScheme B S hS).map g ∣_ W) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g ∣_ W) :=
     flat_morphismRestrict_of_isEtale W φ u hue g hg
   obtain ⟨K, hKfp, hKsupp, hKflat⟩ :=
     exists_supportSet_eq_compl_flat_strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g)
@@ -126,9 +128,9 @@ theorem exists_supportSet_eq_compl_blowUpObj_dominating (V : BigFppfOver B S hS)
     refine isQuasiCompact_isIso_comp B S hS _
       (Space.isQuasiCompact_yoneda_map_of_quasiCompact B S hS _ ?_)
     rw [toScheme_map_openSubHom B S hS]
-    exact inferInstanceAs (QuasiCompact W.ι)
+    exact inferInstanceAs (AlgebraicGeometry.QuasiCompact W.ι)
   have hqc : IsQuasiCompact B S hS (U.preimage (yoneda.map (blowUpObjHom V K))).ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage _ _) hUqc
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage _ _) hUqc
   subst hUdef
   obtain ⟨h, hh⟩ := exists_comp_eq_of_isFlat hQ hP hX φ hφp _ hU _ hqc hdense
     (isFlat_modificationSection_of_flat_strictTransformToBlowUp W hX φ u hue hus g hg K
@@ -147,7 +149,7 @@ morphism of schemes underlying `q` is proper and an isomorphism over `W`, the in
 In fact `q` is the blowup of `V` in a finitely presented centre with support `V ∖ W`, by
 `AlgebraicGeometry.Space.exists_supportSet_eq_compl_blowUpObj_dominating`. -/
 theorem exists_isProper_isIso_morphismRestrict_dominating (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (W : ((BigFppfOver.toScheme B S hS).obj V).Opens) {Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
@@ -165,31 +167,32 @@ theorem exists_isProper_isIso_morphismRestrict_dominating (V : BigFppfOver B S h
           IsBirational ((BigFppfOver.toScheme B S hS).map q)) := by
   obtain ⟨K, -, hK, h, hh⟩ := exists_supportSet_eq_compl_blowUpObj_dominating V W f hf hiso
   have hmap : (BigFppfOver.toScheme B S hS).map (blowUpObjHom V K) =
-      _root_.AlgebraicGeometry.blowUpToBase K :=
+      AlgebraicGeometry.blowUpToBase K :=
     toScheme_map_blowUpObjHom V K
-  have hpre := _root_.AlgebraicGeometry.preimage_eq_compl_support_exceptionalIdeal K W hK
+  have hpre := preimage_eq_compl_support_exceptionalIdeal K W hK
   have hstd : Scheme.Opens.IsSchemeTheoreticallyDense
-      (_root_.AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ W) := by
+      (AlgebraicGeometry.blowUpToBase K ⁻¹ᵁ W) := by
     rw [hpre]
     exact Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor
-      (_root_.AlgebraicGeometry.exceptionalIdeal K) inferInstance
+      (exceptionalIdeal K) inferInstance
   have hWsub : (W : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆
       (K.support : Set ((BigFppfOver.toScheme B S hS).obj V))ᶜ := by
     change (W : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆ K.supportSetᶜ
     rw [hK, compl_compl]
-  have hWiso := _root_.AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support K W
+  have hWiso := isIso_blowUpToBase_restrict_of_subset_compl_support K W
     hWsub
   refine ⟨blowUpObj V K, blowUpObjHom V K, h, hh, ?_⟩
   rw [hmap]
-  refine ⟨_root_.AlgebraicGeometry.isProper_blowUpToBase K, hWiso, hstd,
-    _root_.AlgebraicGeometry.dense_of_isSchemeTheoreticallyDense _ hstd, fun hWd => ?_⟩
+  refine ⟨isProper_blowUpToBase K, hWiso, hstd,
+    dense_of_isSchemeTheoreticallyDense _ hstd, fun hWd => ?_⟩
   refine isBirational_of_isIso_morphismRestrict _ W hWiso (fun x hx => ?_)
-    (fun y hy => _root_.AlgebraicGeometry.genericPoints_mem_of_dense W hWd ⟨y, hy⟩)
-  have h1 := (_root_.AlgebraicGeometry.bijOn_genericPoints_blowUpToBase K).mapsTo hx
-  have h2 : _root_.AlgebraicGeometry.blowUpToBase K x ∉ K.supportSet := h1.2
+    (fun y hy => genericPoints_mem_of_dense W hWd ⟨y, hy⟩)
+  have h1 := (bijOn_genericPoints_blowUpToBase K).mapsTo hx
+  have h2 : AlgebraicGeometry.blowUpToBase K x ∉ K.supportSet := h1.2
   rw [hK] at h2
   exact not_not.mp h2
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,6 +35,7 @@ square of `q` is a pullback, and `W` is a pullback over `F`, so the remaining sq
 too by `CategoryTheory.IsPullback.of_right`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -76,3 +77,4 @@ theorem exists_isKernelPair_restrict_of_isKernelPair {C : Type u} [Category.{v} 
 end CategoryTheory.Limits
 
 end
+end Stacks

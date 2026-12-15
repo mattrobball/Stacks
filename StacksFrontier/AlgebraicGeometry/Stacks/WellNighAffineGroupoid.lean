@@ -142,15 +142,17 @@ condition (2) of Stacks 0DUM.
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-compactness -/
 
@@ -195,8 +197,8 @@ abbrev HasAffineFiniteLocallyFreeGroupoidPresentation
         (yoneda.map s) (yoneda.map t) ⟶ yoneda.obj R)
       (hG : ∀ T, Nonempty (Deformation.PointwiseGroupoid ((yoneda.map s).app T)
         ((yoneda.map t).app T) fun p => c.app T p)),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) ∧
         Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s) ∧
           Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t) ∧
             Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -234,13 +236,13 @@ private theorem isLocallyQuasiFinite_yonedaMap_of_isFiniteLocallyFree
     {U R : BigFppfOver B S hS} (s : R ⟶ U)
     (hs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s)) :
     Space.IsLocallyQuasiFinite B S hS (yoneda.map s) := by
-  have hfin : IsFinite ((BigFppfOver.toScheme B S hS).map s) :=
+  have hfin : AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map s) :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map s)).1 hs).1
   refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
     isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite s).2 ?_
-  exact ⟨(IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).1 hfin |>.2,
-    (IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hfin |>.2⟩
+  exact ⟨(AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).1 hfin |>.2,
+    (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hfin |>.2⟩
 
 /-- The represented morphism of algebraic spaces of a finite locally free morphism of the site is
 proper: a finite morphism of schemes is proper, and properness of a morphism of the site passes
@@ -248,17 +250,17 @@ to its Yoneda image. -/
 private theorem isProper_yonedaMap_of_isFiniteLocallyFree {U R : BigFppfOver B S hS} (s : R ⟶ U)
     (hs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s)) :
     Space.IsProper B S hS (yoneda.map s) := by
-  have hfin : IsFinite ((BigFppfOver.toScheme B S hS).map s) :=
+  have hfin : AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map s) :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map s)).1 hs).1
   exact Space.isProper_yoneda_map B S hS s
-    ((IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hfin |>.1)
+    ((AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite _).1 hfin |>.1)
 
 /-- The structure morphism to the base scheme of the algebraic space represented by an affine
 object of the site is separated: it is the Yoneda image of the unique morphism of the site to the
 base object, and a morphism of schemes out of an affine scheme is separated. -/
 private theorem isSeparated_toTerminalSpace_of_isAffine (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : (schemeSpace U : AlgebraicSpaces B S hS) ⟶
       Space.terminalSpace B S hS) :
     Space.IsSeparated B S hS f.hom := by
@@ -267,7 +269,7 @@ private theorem isSeparated_toTerminalSpace_of_isAffine (U : BigFppfOver B S hS)
     (Space.baseTerminal_yonedaIsTerminal B S hS).hom_ext _ _
   rw [hf]
   refine (Space.isSeparated_yoneda_map_iff B S hS _).2 ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   infer_instance
 
 /-! ### Quasi-DM and separatedness from the presentation -/
@@ -290,7 +292,7 @@ the square of the object space makes `(t, s)` locally quasi-finite. Affineness o
 arrow schemes is not used. -/
 @[stacks 0DUM "a well-nigh affine algebraic stack is quasi-DM, read off condition (2)"]
 theorem isAbsolutelyQuasiDM_of_representedGroupoid_isFiniteLocallyFree
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (ht : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -316,7 +318,7 @@ space makes `(t, s)` proper. -/
 @[stacks 0DUM "a well-nigh affine algebraic stack is separated over the base scheme of the \
 site, read off condition (2)"]
 theorem isSeparatedOver_of_representedGroupoid_isFiniteLocallyFree
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (ht : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -342,10 +344,10 @@ stronger, and `hBase` is the one further input Stacks 0DTY needs to reach it. -/
 @[stacks 0DUM "a well-nigh affine algebraic stack is separated in the source's unqualified \
 (absolute) sense, read off condition (2)"]
 theorem isAbsolutelySeparated_of_representedGroupoid_isFiniteLocallyFree
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hBase : AlgebraicStacks.IsAbsolutelySeparated.{u, w} B S hS hZ
       (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))))
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hs : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (ht : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -390,7 +392,7 @@ theorem isWellNighAffine_of_isAffineHom {𝒳 𝒳' : AlgebraicStacks.{u, w} B S
       (⟨Over.iteratedSliceBackward U, Over.iteratedSliceBackward_forget U⟩ :
         (schemeSliceStack.{u, w} B S hS U).val.val ⥤ᵇ
           (schemeStack.{u, w} B S hS U).val.val)) with hkU
-  have hkUe : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor kU.hom) := hbe
+  have hkUe : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor kU.hom) := hbe
   have hid𝒳 : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
   have hid𝒳' : Functor.IsEquivalence (BasedFunctor.id 𝒳'.val.val).toFunctor :=
@@ -412,42 +414,42 @@ theorem isWellNighAffine_of_isAffineHom {𝒳 𝒳' : AlgebraicStacks.{u, w} B S
     (fun _ _ m => Space.IsFinitePresentation B S hS m.hom) g.hom.hom gpres.hom.hom kU.hom.hom
     (BasedFunctor.id 𝒳.val.val) (Iso.refl _) hfpbody
   -- The base change of `f` along that point, and the affine scheme representing it.
-  obtain ⟨F, hF, ⟨e⟩⟩ := hf.1 U (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-  have haff : Space.IsAffineHom B S hS (OverShriek.relocalizeToYoneda U.hom F) :=
+  obtain ⟨F, hF, ⟨e⟩⟩ := hf.1 U (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+  have haff : Space.IsAffineHom B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :=
     (prop_algebraicSpaceMap_iff B S hS (Space.affineMorphismProperty B S hS) U F hF).1
-      (hf.2 U (CatFiberedInGroupoids.homFunctor g.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom) F hF ⟨e⟩)
+      (hf.2 U (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) F hF ⟨e⟩)
   obtain ⟨W, pW, qW, hpb⟩ := haff ⟨U, hU⟩ (𝟙 (yoneda.obj U))
   set W' : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj W with hW'
-  have iW : yoneda.obj W' ≅ (OverShriek.relocalizePresheafFunctor U.hom).obj F :=
+  have iW : yoneda.obj W' ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F :=
     hpb.isoIsPullback _ _ IsPullback.of_id_fst
   -- The base-change square, and its apex read as the algebraic stack of `W`.
   set Q := twoFibreProductSquareAlgebraicStacks B S hS f g with hQ
-  have hQtfp : Bicategory.IsTwoFibreProduct Q :=
+  have hQtfp : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g
   have eQ : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories
-        ((OverShriek.relocalizePresheafFunctor U.hom).obj F ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F ⋙ typeToCat)).p :=
     (twoFibreProductSwapEquivalenceOver B S hS f.hom g.hom).symm.trans
       (relocalizeFibreEquivalence B S hS U f.hom
-        (CatFiberedInGroupoids.homFunctor g.hom) F e)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) F e)
   have eWQ : StacksRepresentableCFG.EquivalenceOver
       (schemeStack.{u, w} B S hS W').val.val.p Q.pt.val.val.p :=
-    ((PresheafOfCategories.sliceElementsEquivalenceOver W').trans
-      (PresheafOfCategories.equivalenceOverOfIso iW)).trans eQ.symm
+    ((CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W').trans
+      (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iW)).trans eQ.symm
   set kW : schemeStack.{u, w} B S hS W' ⟶ Q.pt :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       (⟨eWQ.hom.functor, eWQ.hom.w⟩ :
         (schemeStack.{u, w} B S hS W').val.val ⥤ᵇ Q.pt.val.val)) with hkW
-  have hkWe : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor kW.hom) :=
+  have hkWe : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor kW.hom) :=
     eWQ.isEquivalence_hom_functor
   -- The four properties of the presentation are inherited by `W ⟶ 𝒳'`.
   have hrepQ : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       (schemeSliceStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val g.hom f.hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom g.hom) hrepg
   have hrepkW : IsRepresentableByAlgebraicSpaces B S hS (kW ≫ Q.fst).hom.hom :=
     (isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS (kW ≫ Q.fst).hom.hom
@@ -455,7 +457,7 @@ theorem isWellNighAffine_of_isAffineHom {𝒳 𝒳' : AlgebraicStacks.{u, w} B S
   refine ⟨W', W.property, kW ≫ Q.fst, ?_, ?_, ⟨hrepkW, ?_⟩, ⟨hrepkW, ?_⟩⟩
   · exact isSurjective_comp_of_isEquivalence B S hS kW Q.fst hkWe
       (isSurjective_of_isTwoFibreProduct B S hS Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQtfp) hsurjg)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQtfp) hsurjg)
   · exact AlgebraicStacks.isFlat_comp_of_isEquivalence B S hS kW Q.fst hkWe
       (AlgebraicStacks.isFlat_baseChange B S hS g f Q hQtfp hflatg)
   · exact relativeProperty_of_equivalences B S hS
@@ -464,8 +466,8 @@ theorem isWellNighAffine_of_isAffineHom {𝒳 𝒳' : AlgebraicStacks.{u, w} B S
       (relativeProperty_baseChange.{u, u, u + 1} B S hS
         (fun _ _ m => Space.IsFinite B S hS m.hom)
         (schemeSliceStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val g.hom f.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom g.hom) hfing)
   · exact relativeProperty_of_equivalences B S hS
       (fun _ _ m => Space.IsFinitePresentation B S hS m.hom) (kW ≫ Q.fst).hom.hom Q.fst.hom.hom
@@ -473,8 +475,8 @@ theorem isWellNighAffine_of_isAffineHom {𝒳 𝒳' : AlgebraicStacks.{u, w} B S
       (relativeProperty_baseChange.{u, u, u + 1} B S hS
         (fun _ _ m => Space.IsFinitePresentation B S hS m.hom)
         (schemeSliceStack.{u, w} B S hS U).val 𝒳.val 𝒳'.val g.hom f.hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom g.hom) hfpg)
 
 /-! ### Affineness of a well-nigh affine algebraic space -/
@@ -488,23 +490,23 @@ scheme-valued point by Stacks 04SW, the algebraic space representing the base ch
 1-morphism along it is finite over `Z`, and Stacks 04SD identifies it with the fibre product of
 the induced morphism along that section. -/
 private theorem isFinite_representingMap_of_relativeFinite
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (hfin : ∀ (Z : BigFppfOver B S hS)
       (y : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒞.val.obj)
       (_hy : y ⋙ 𝒞.val.p = Over.map Z.hom)
       (T : (BigFppfOver B Z.left.obj Z.left.property)ᵒᵖ ⥤ Type u)
       (hT : IsAlgebraicSpace B Z.left.obj Z.left.property T),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map Z.hom) 𝒜.val.p 𝒞.val.p y
-          (CatFiberedInGroupoids.homFunctor a))
-        (presheafOfCategories (T ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map Z.hom) 𝒜.val.p 𝒞.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor a))
+        (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
       Space.IsFinite B S hS
         (algebraicSpaceMap B S hS Z
           ((spacesOverSmallerBaseFunctor B Z.left.obj S Z.left.property hS Z.hom).obj
@@ -512,29 +514,29 @@ private theorem isFinite_representingMap_of_relativeFinite
     Space.IsFinite B S hS (representingMap B S hS 𝒜 𝒞 F G eF eG a) := by
   intro Z hZ ξ
   obtain ⟨T, hT, ⟨eT⟩⟩ := ha Z
-    (CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
-    (CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ))
   have hpbalg : IsAlgebraicSpace B S hS
-      (pullback ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a)) :=
+      (Limits.pullback ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a)) :=
     isAlgebraicSpace_pullback B S hS ξ _ (isAlgebraicSpace_yoneda B S hS Z) hF hG
   -- the base change of the induced morphism along `ξ` is the lower-shriek extension of `T`
   have e := arrowIsoRelocalizeFibrePullbackOfPullback B S hS Z a
-    (CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
-    (CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ))
     F G eF eG ξ (representingMap_schemePointMap B S hS Z G eG ξ) _ rfl hpbalg T eT hT
   obtain ⟨iL, iR, hw⟩ :
-      ∃ (iL : (OverShriek.relocalizePresheafFunctor Z.hom).obj T ≅
-          pullback ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a))
+      ∃ (iL : (CategoryTheory.OverShriek.relocalizePresheafFunctor Z.hom).obj T ≅
+          Limits.pullback ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a))
         (iR : yoneda.obj Z ≅ yoneda.obj Z),
         iL.hom ≫ pullback.fst ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a) =
-          OverShriek.relocalizeToYoneda Z.hom T ≫ iR.hom :=
+          CategoryTheory.OverShriek.relocalizeToYoneda Z.hom T ≫ iR.hom :=
     ⟨(ObjectProperty.ι _).mapIso (Arrow.leftFunc.mapIso e.symm),
       (ObjectProperty.ι _).mapIso (Arrow.rightFunc.mapIso e.symm),
       congrArg InducedCategory.Hom.hom (Arrow.w e.inv)⟩
   -- the structural morphism of that extension is the morphism Stacks 03YK tests
   set j := (spacesOverSmallerBaseFunctorForgetIso B Z.left.obj S Z.left.property hS
       Z.hom).app ⟨T, hT⟩
-  have hstruct : j.hom ≫ OverShriek.relocalizeToYoneda Z.hom T =
+  have hstruct : j.hom ≫ CategoryTheory.OverShriek.relocalizeToYoneda Z.hom T =
       (algebraicSpaceMap B S hS Z
         ((spacesOverSmallerBaseFunctor B Z.left.obj S Z.left.property hS Z.hom).obj
             ⟨T, hT⟩)).hom := by
@@ -543,8 +545,8 @@ private theorem isFinite_representingMap_of_relativeFinite
     exact (spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B Z.left.obj S Z.left.property hS
       Z.hom ⟨T, hT⟩ W s).symm
   obtain ⟨V, p, i₀, hVaff, hpfin, hpb0⟩ :=
-    hfin Z (CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
-      (CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ)) T hT ⟨eT⟩
+    hfin Z (CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS Z G eG ξ))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS Z G eG ξ)) T hT ⟨eT⟩
       Z hZ iR.inv
   refine ⟨V, p, (i₀ ≫ j.hom ≫ iL.hom) ≫
     pullback.snd ξ (representingMap B S hS 𝒜 𝒞 F G eF eG a), hVaff, hpfin, ?_⟩
@@ -572,23 +574,23 @@ Local finite presentation of morphisms of algebraic spaces is local on the targe
 topology, so the condition on the base changes along scheme-valued points of the target is
 exactly the condition on the induced morphism. -/
 private theorem isLocallyOfFinitePresentation_representingMap_of_relativeFinitePresentation
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (hfp : ∀ (Z : BigFppfOver B S hS)
       (y : BigFppfOver B Z.left.obj Z.left.property ⥤ 𝒞.val.obj)
       (_hy : y ⋙ 𝒞.val.p = Over.map Z.hom)
       (T : (BigFppfOver B Z.left.obj Z.left.property)ᵒᵖ ⥤ Type u)
       (hT : IsAlgebraicSpace B Z.left.obj Z.left.property T),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map Z.hom) 𝒜.val.p 𝒞.val.p y
-          (CatFiberedInGroupoids.homFunctor a))
-        (presheafOfCategories (T ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map Z.hom) 𝒜.val.p 𝒞.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor a))
+        (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
       Space.IsFinitePresentation B S hS
         (algebraicSpaceMap B S hS Z
           ((spacesOverSmallerBaseFunctor B Z.left.obj S Z.left.property hS Z.hom).obj
@@ -624,22 +626,22 @@ theorem isAffineSpace_of_isWellNighAffine (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : IsWellNighAffine.{u, w} B S hS 𝒳)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Space.IsAffineSpace B S hS F := by
   obtain ⟨U, hU, gpres, hsurj, hflat, hfin, hfp⟩ := h𝒳
   obtain ⟨hrep, hfinbody⟩ := hfin
   obtain ⟨-, hfpbody⟩ := hfp
   have hUalg : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have hsurjm := isSurjective_representingMap_of_isSurjective B S hS (yoneda.obj U) F
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eF gpres hsurj
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF gpres hsurj
   have hfinm := isFinite_representingMap_of_relativeFinite B S hS gpres.hom hrep
     (yoneda.obj U) F hUalg hF
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eF hfinbody
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF hfinbody
   have hflatm := isFlat_representingMap_of_isFlat.{u, w} B S hS (yoneda.obj U) F hUalg hF
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eF gpres hflat
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF gpres hflat
   have hlfpm := isLocallyOfFinitePresentation_representingMap_of_relativeFinitePresentation
     B S hS gpres.hom hrep (yoneda.obj U) F hUalg hF
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eF hfpbody
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF hfpbody
   -- the presentation is a surjective finite locally free chart of `F`
   have hflf := (Space.isFiniteLocallyFree_presheaf_iff B S hS hUalg hF _).mpr
     ⟨hfinm, hflatm, hlfpm⟩
@@ -650,3 +652,4 @@ theorem isAffineSpace_of_isWellNighAffine (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

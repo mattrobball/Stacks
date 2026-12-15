@@ -58,15 +58,17 @@ construction.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (τ : SiteKind) (P : ObjectProperty 𝒳.val.val.obj)
 
 /-! ### The site-theoretic inputs -/
@@ -137,11 +139,11 @@ theorem prop_of_isHomLift_id (hcl : IsClosedUnderSitePullback B S hS 𝒳.val.va
 being isomorphic to `x` over the identity of `U`. -/
 theorem prop_objectMorphism_obj (hcl : IsClosedUnderSitePullback B S hS 𝒳.val.val.p P τ)
     {x : 𝒳.val.val.obj} (hx : P x) :
-    P ((CatFiberedInGroupoids.homFunctor (Bicategory.InducedBicategory.mkHom
+    P ((CategoryTheory.CatFiberedInGroupoids.homFunctor (Bicategory.InducedBicategory.mkHom
         (objectMorphism B S hS 𝒳.val (Functor.Fiber.mk (a := x) rfl)) :
           schemeStack.{u, w} B S hS (𝒳.val.val.p.obj x) ⟶ 𝒳).hom).obj
       (Over.mk (𝟙 (𝒳.val.val.p.obj x)))) := by
-  let e := Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+  let e := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
     (𝒳.val.val.p.obj x) (Functor.Fiber.mk (a := x) rfl)
   refine prop_of_isHomLift_id hcl (Functor.Fiber.fiberInclusion.map e.hom) ?_ hx
   exact (e.hom).property
@@ -237,24 +239,24 @@ The isomorphism of cohomology groups is the natural isomorphism
 @[stacks 07AK]
 theorem subsite_cohomology_comparison :
     P.ι.Full ∧ P.ι.Faithful ∧
-      P.ι.IsContinuous (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS
-        𝒳.val.val.p τ)) (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ∧
-      P.ι.IsCocontinuous (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS
-        𝒳.val.val.p τ)) (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ∧
+      P.ι.IsContinuous ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS
+        𝒳.val.val.p τ))) (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ∧
+      P.ι.IsCocontinuous ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS
+        𝒳.val.val.p τ))) (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ∧
       (haveI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
           𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl;
         Nonempty ((inclusionToposMorphism B S hS 𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids
           hcl).inverseImage ≅ P.ι.sheafPushforwardContinuous (Type (u + 1))
-            (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+            ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
             (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))) ∧
       ∀ q : ℕ,
         haveI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
           𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl;
         Nonempty (P.ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-            (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+            ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
             (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) ⋙
           Sheaf.functorH.{u + 1, u + 1, u, u + 1}
-            (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)) q ≅
+            ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))) q ≅
           Sheaf.functorH.{u + 1, u + 1, u, u + 1}
             (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) q) :=
   ⟨inferInstance, inferInstance,
@@ -269,3 +271,4 @@ theorem subsite_cohomology_comparison :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

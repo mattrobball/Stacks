@@ -82,9 +82,10 @@ Stacks 09PC, Stacks 0654 and Stacks 0E1T.
 * [The Stacks Project, Lemma 15.84.4 (0DJH)](https://stacks.math.columbia.edu/tag/0DJH)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence
 
@@ -446,3 +447,4 @@ theorem hasTorAmplitude_localization_of_isZero_homology_fibre
         Kq).symm)
 
 end PseudoCoherence
+end Stacks

@@ -53,20 +53,22 @@ is empty every rank will do, and `r = 0` is taken.
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure map of the ringed-topos morphism of `f` is an isomorphism when the structure map
 of sheaves of rings is: the two agree after forgetting commutativity. -/
@@ -107,11 +109,11 @@ theorem mem_rankLocus_iff_of_pointsMap_eq {X Y : AlgebraicSpaces B S hS} (f : X 
   obtain ⟨V, p, hp⟩ := exists_chart_point B S hS Y.obj Y.property (pointsMap B S hS X.obj f.hom x₁)
   let T := (SmallEtale.toOver B S hS Y.obj).obj V
   let c : schemeSpace T ⟶ Y := chartToSpace B S hS Y V
-  let g : pullback f c ⟶ schemeSpace T := pullback.snd f c
-  let j : pullback f c ⟶ X := pullback.fst f c
+  let g : Limits.pullback f c ⟶ schemeSpace T := pullback.snd f c
+  let j : Limits.pullback f c ⟶ X := pullback.fst f c
   have : IsIso (smallEtaleRingedToposHom B S hS g).fSharp :=
     isIso_fSharp_of_isIso_structureSharp g (hiso c)
-  let C : Set (points B S hS (pullback f c).obj) :=
+  let C : Set (points B S hS (Limits.pullback f c).obj) :=
     pointsMap B S hS _ j.hom ⁻¹' rankLocus E n
   obtain ⟨D, hD⟩ := exists_preimage_eq_of_isClopen_of_isIso_fSharp g C
     ((isClopen_rankLocus hE n).preimage (continuous_pointsMap B S hS _))
@@ -137,11 +139,11 @@ theorem exists_affine_chart_isFiniteLocallyFreeOfRank {X Y : AlgebraicSpaces B S
       IsIso (structureSharp B S hS (pullback.snd f g)))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFree E)
     (y : points B S hS Y.obj) :
-    ∃ (V : SmallEtale B S hS Y.obj) (r : ℕ), IsAffine (chartScheme V) ∧
+    ∃ (V : SmallEtale B S hS Y.obj) (r : ℕ), AlgebraicGeometry.IsAffine (chartScheme V) ∧
       y ∈ Set.range (pointsMap B S hS _ (chartToSpace B S hS Y V).hom) ∧
       RingedSite.IsFiniteLocallyFreeOfRank
-        (smallEtaleRingedSite B S hS (pullback f (chartToSpace B S hS Y V)).obj
-          (pullback f (chartToSpace B S hS Y V)).property)
+        (smallEtaleRingedSite B S hS (Limits.pullback f (chartToSpace B S hS Y V)).obj
+          (Limits.pullback f (chartToSpace B S hS Y V)).property)
         ((modulePullback B S hS (pullback.fst f (chartToSpace B S hS Y V))).obj E) r := by
   have hE' : SheafOfModules.IsFiniteLocallyFreeOnSite E :=
     Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree E hE
@@ -205,7 +207,7 @@ theorem exists_affine_chart_isFiniteLocallyFreeOfIntRank {X Y : AlgebraicSpaces 
       IsIso (structureSharp B S hS (pullback.snd f g)))
     (E : Modules.{u, u} B S hS X.obj X.property) (hE : SheafOfModules.IsFiniteLocallyFree E)
     (y : points B S hS Y.obj) :
-    ∃ (V : SmallEtale B S hS Y.obj) (r : ℕ), IsAffine (chartScheme V) ∧
+    ∃ (V : SmallEtale B S hS Y.obj) (r : ℕ), AlgebraicGeometry.IsAffine (chartScheme V) ∧
       y ∈ Set.range (pointsMap B S hS _ (chartToSpace B S hS Y V).hom) ∧
       SheafOfModules.IsFiniteLocallyFreeOfIntRank
         ((modulePullback B S hS (pullback.fst f (chartToSpace B S hS Y V))).obj E) (r : ℤ) := by
@@ -216,3 +218,4 @@ theorem exists_affine_chart_isFiniteLocallyFreeOfIntRank {X Y : AlgebraicSpaces 
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

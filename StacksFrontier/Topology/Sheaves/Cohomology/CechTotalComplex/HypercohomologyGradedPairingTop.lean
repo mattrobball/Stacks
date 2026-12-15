@@ -19,7 +19,7 @@ component of `γ`, followed by the inclusion `Kᵈ[-d] ⟶ σ^{≤d}K` of the to
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor)
 open Stacks.Cech.LinearCupProduct (ComplexPairing tensorPresheafModules)

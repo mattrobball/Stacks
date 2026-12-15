@@ -44,9 +44,10 @@ universe of the rings.
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -215,3 +216,4 @@ theorem exists_away_forall_subsingleton_localizedModule_of_baseChange {R R' : Ty
 end StacksDraft.Perfect
 
 end
+end Stacks

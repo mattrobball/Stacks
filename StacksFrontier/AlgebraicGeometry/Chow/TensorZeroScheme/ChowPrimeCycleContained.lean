@@ -80,14 +80,14 @@ include h₁ h₂ in
 /-- **`i₁^*p^*[W] = c₁(p₁^*ℒ₁) ∩ [W₁] + [W₁ ∩ W₂]`**, at cycle level, for `W` an integral closed
 subscheme of `Y` of δ-dimension `k+1` contained in `D`, where `W₁ = D₁ ⊔ p^{-1}(W)` and
 `W₂ = D₂ ⊔ p^{-1}(W)` and `D₁` does not contain `W₂`. -/
-theorem leftRule_cycle_eq_add_of_le (hWint : IsIntegral W.subscheme)
+theorem leftRule_cycle_eq_add_of_le (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    (hW₁int : IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₁int : AlgebraicGeometry.IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
     (hW₁dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₁ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
-    (hW₂int : IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₂int : AlgebraicGeometry.IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme)
     (hW₂dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₂ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
@@ -133,10 +133,10 @@ include h₁ h₂ in
 /-- **`p₁^*i^*[W]` against `p₁^*(c₁(ℒ₁|_D) ∩ [W|_D]) + p₁^*(c₁(ℒ₂|_D) ∩ [W|_D])`.** The two differ
 by a cycle rationally equivalent to zero on `D₁` witnessed inside the preimage of `W`. -/
 theorem rightRule_cycle_sub_flatPullback_isRationallyEquivalentToZeroWithin_of_le
-    (hWint : IsIntegral W.subscheme)
+    (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
@@ -196,15 +196,15 @@ include h₁ h₂ in
 and the flat pullback along `p₁` of the component cycle of `ℒ₁|_D` at `W|_D` differ by a cycle
 rationally equivalent to zero on `D₁` witnessed inside the preimage of `W`. -/
 theorem gysinRuleBranch₁_cycle_sub_flatPullback_isRationallyEquivalentToZeroWithin_of_le
-    (hW₁int : IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₁int : AlgebraicGeometry.IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
     (hW₁dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₁ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
-    (hVint : IsIntegral
+    (hVint : AlgebraicGeometry.IsIntegral
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).comap R.normalize.p₁).subscheme)
     (hVdim : Stacks.Chow.schemeDeltaDimension C
       (((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).comap R.normalize.p₁).subschemeι ≫

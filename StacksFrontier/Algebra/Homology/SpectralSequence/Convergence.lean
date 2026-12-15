@@ -120,12 +120,13 @@ Cancelling the epimorphism `cokernel.π` on the source and the monomorphism
 * [Stacks Project, Tag 012W](https://stacks.math.columbia.edu/tag/012W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CochainComplex FilteredComplexSpectralSequence
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CochainComplex FilteredComplexSpectralSequence
 
 namespace CochainComplex.Filtered
 
@@ -200,11 +201,11 @@ lemma exists_cokernelIso_sup {X : C} (W U W' : Subobject X)
   have hv : v ≫ (U ⊔ W').arrow = U.arrow := Subobject.ofLE_arrow _
   have : Mono (v ≫ (U ⊔ W').arrow) := by rw [hv]; infer_instance
   have : Epi (v ≫ cokernel.π j') :=
-    Subobject.epi_comp_cokernel_π (Y := W') j' (Subobject.ofLE_arrow _) v
+    CategoryTheory.Subobject.epi_comp_cokernel_π (Y := W') j' (Subobject.ofLE_arrow _) v
       (by simp only [hv, Subobject.mk_arrow]; exact le_rfl) le_sup_right
   have hi : (W ⊔ W') ⊓ U = W := by
     rwa [sup_inf_assoc_of_le _ hW, sup_eq_left]
-  obtain ⟨e, he⟩ := Subobject.exists_iso_cokernel_of_factors_iff j
+  obtain ⟨e, he⟩ := CategoryTheory.Subobject.exists_iso_cokernel_of_factors_iff j
     (Subobject.ofLE_arrow _) j' (Subobject.ofLE_arrow _) (𝟙 _) v
     (fun {T} g => by
       simp only [Category.id_comp, hv]
@@ -281,12 +282,12 @@ lemma inducedFilteredObject_X (K : Filtered C) (n : ℤ) :
 /-- The steps of `inducedFilteredObject`, as subobjects, are the induced filtration. -/
 @[simp]
 lemma inducedFilteredObject_subobject (K : Filtered C) (n p : ℤ) :
-    (K.inducedFilteredObject n).filtration.subobject (op p) = K.inducedFiltrationStep n p :=
-  Filtration.subobject_ofAntitone _ (K.inducedFiltrationStep_antitone n) p
+    (CategoryTheory.Filtration.subobject (K.inducedFilteredObject n).filtration (op p)) = K.inducedFiltrationStep n p :=
+  CategoryTheory.Filtration.subobject_ofAntitone _ (K.inducedFiltrationStep_antitone n) p
 
 /-- The graded piece of the induced filtration is the quotient of two of its steps. -/
 lemma gr_inducedFilteredObject (K : Filtered C) (n p : ℤ) :
-    (FilteredObject.gr p).obj (K.inducedFilteredObject n) =
+    (CategoryTheory.FilteredObject.gr p).obj (K.inducedFilteredObject n) =
       cokernel (Subobject.ofLE (K.inducedFiltrationStep n (p + 1)) (K.inducedFiltrationStep n p)
         (K.inducedFiltrationStep_antitone n (by omega : p ≤ p + 1))) :=
   rfl
@@ -369,7 +370,7 @@ filtration of `K^{n + 1}` and of `K^{n - 1}` once and for all, so the two condit
 just at one index but from it on. -/
 private lemma exists_isStableFrom (K : Filtered C) (F : ∀ (_p n : ℤ), Subobject (K.X.X n))
     (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
-    (hK : K.filtration.IsDegreewiseFinite) (p q : ℤ) :
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q : ℤ) :
     ∃ R : ℤ, IsStableFrom K F p q R := by
   obtain ⟨b, hb⟩ := exists_F_eq_bot K F hF hK (p + q + 1)
   obtain ⟨a, ha⟩ := exists_F_eq_top K F hF hK (p + q - 1)
@@ -395,7 +396,7 @@ of (012S).  The vanishing `F^{p + R}K^{n + 1} = 0` turns the preimage condition 
 `Z_R^{p,q}` into the condition that the differential vanish. -/
 lemma cycles_eq_inf_of_isStableFrom :
     Z R p (p + q) = kernelSubobject (K.X.d (p + q) (p + q + 1)) ⊓ F p (p + q) := by
-  rw [hZ R p (p + q), hR.eq_bot, Subobject.pullback_bot, inf_comm]
+  rw [hZ R p (p + q), hR.eq_bot, CategoryTheory.Subobject.pullback_bot, inf_comm]
 
 include hD in
 /-- **At a stable page the boundaries are the right-hand side of (012T)**,
@@ -408,8 +409,8 @@ lemma boundaries_eq_sup_of_isStableFrom :
         imageSubobject (K.X.d (p + q - 1) (p + q)) ⊓ F p (p + q) := by
   rw [hD R p (p + q), hZ (R - 1) (p + 1) (p + q), hZ (R - 1) (p - R + 1) (p + q - 1),
     show p + 1 + (R - 1) = p + R by omega, show p + q - 1 + 1 = p + q by omega,
-    show p - R + 1 + (R - 1) = p by omega, hR.eq_bot, hR.eq_top, Subobject.pullback_bot,
-    top_inf_eq, Abelian.Subobject.exists_pullback_eq_inf, inf_comm (F (p + 1) (p + q)),
+    show p - R + 1 + (R - 1) = p by omega, hR.eq_bot, hR.eq_top, CategoryTheory.Subobject.pullback_bot,
+    top_inf_eq, CategoryTheory.Abelian.Subobject.exists_pullback_eq_inf, inf_comm (F (p + 1) (p + q)),
     inf_comm (F p (p + q))]
 
 include hF hD in
@@ -433,7 +434,7 @@ lemma inf_cycles_le_boundaries_of_isStableFrom :
 `d^n`, which is what lets them be lifted to `Z^n(K^•)` and given a cohomology class. -/
 lemma arrow_comp_d_eq_zero_of_isStableFrom :
     (Z R p (p + q)).arrow ≫ K.X.d (p + q) (p + q + 1) = 0 :=
-  Subobject.arrow_comp_eq_zero_of_le_kernelSubobject
+  CategoryTheory.Subobject.arrow_comp_eq_zero_of_le_kernelSubobject
     (le_trans (le_of_eq (cycles_eq_inf_of_isStableFrom hZ hR)) inf_le_left)
 
 /-- The cycles at a stable page lie in the stable cycles of (012S). -/
@@ -471,7 +472,7 @@ lemma imageSubobject_homologyMap_comp_eq (K : Filtered C) (n p : ℤ) :
           (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op) n ≫
         HomologicalComplex.homologyMap (K.filtration.ι.app (op p)) n) =
       K.inducedFiltrationStep n (p + 1) := by
-  rw [← HomologicalComplex.homologyMap_comp, Filtration.diagram_map_comp_ι_app]
+  rw [← HomologicalComplex.homologyMap_comp, CategoryTheory.Filtration.diagram_map_comp_ι_app]
 
 /-- **The step `F^{p+1}H^n(K^•)` of the induced filtration lies in the step `F^pH^n(K^•)`.**
 `inducedFiltrationStep_antitone` at the single step the graded piece `gr^p` is the quotient over,
@@ -600,7 +601,7 @@ filtration of `K^{n+1}` has vanished and that of `K^{n-1}` is everything from th
 private lemma mem_hasEdgeMonoSet_and_hasEdgeEpiSet (R p q : ℤ) (hR : 0 ≤ R)
     (hb : ∀ r : ℤ, R ≤ r → F (p + r) (p + q + 1) = ⊥)
     (ha : ∀ r : ℤ, R ≤ r → F (p - r + 1) (p + q - 1) = ⊤) :
-    R ∈ E.hasEdgeMonoSet (p, q) ∧ R ∈ E.hasEdgeEpiSet (p, q) := by
+    R ∈ (CategoryTheory.SpectralSequence.hasEdgeMonoSet E (p, q)) ∧ R ∈ (CategoryTheory.SpectralSequence.hasEdgeEpiSet E (p, q)) := by
   refine ⟨⟨hR, fun r hr => ?_⟩, ⟨hR, fun r hr => ?_⟩⟩
   · -- the differentials into `(p, q)` all vanish: the source page object is zero
     have hz := isZero_page_source K F hF Z hZ D hD E hE r p q (by omega) (ha r hr)
@@ -621,34 +622,34 @@ private lemma mem_hasEdgeMonoSet_and_hasEdgeEpiSet (R p q : ℤ) (hR : 0 ≤ R)
 /-- **A stable page is a page from which all the differentials into and out of `(p, q)` vanish.**
 `mem_hasEdgeMonoSet_and_hasEdgeEpiSet` read through `IsStableFrom`. -/
 private lemma mem_hasEdgeSets_of_isStableFrom (p q R : ℤ) (hR : IsStableFrom K F p q R) :
-    R ∈ E.hasEdgeMonoSet (p, q) ∧ R ∈ E.hasEdgeEpiSet (p, q) :=
+    R ∈ (CategoryTheory.SpectralSequence.hasEdgeMonoSet E (p, q)) ∧ R ∈ (CategoryTheory.SpectralSequence.hasEdgeEpiSet E (p, q)) :=
   mem_hasEdgeMonoSet_and_hasEdgeEpiSet K F hF Z hZ D hD E hE R p q hR.zero_le hR.2.1 hR.2.2
 
 /-- **A stable page makes the infinity page at `(p, q)` a genuine page of the sequence** and not
 the fallback zero object.  This is `hasPageInfinityAt_of_isDegreewiseFinite'` with the stable page
 supplied rather than chosen. -/
 lemma hasPageInfinityAt_of_isStableFrom (p q R : ℤ) (hR : IsStableFrom K F p q R) :
-    E.HasPageInfinityAt (p, q) :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) :=
   ⟨⟨R, (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).1⟩,
     ⟨R, (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).2⟩⟩
 
 /-- At a stable page the differentials into `(p, q)` have vanished for good. -/
 lemma hasEdgeMonoAtFrom_of_isStableFrom (p q R : ℤ) (hR : IsStableFrom K F p q R)
-    [E.HasPageInfinityAt (p, q)] :
-    E.HasEdgeMonoAtFrom (p, q) R :=
-  ⟨E.rToMin_LE (p, q) R (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).1⟩
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) R) :=
+  ⟨(CategoryTheory.SpectralSequence.rToMin_LE E (p, q) R (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).1)⟩
 
 /-- At a stable page the differentials out of `(p, q)` have vanished for good. -/
 lemma hasEdgeEpiAtFrom_of_isStableFrom (p q R : ℤ) (hR : IsStableFrom K F p q R)
-    [E.HasPageInfinityAt (p, q)] :
-    E.HasEdgeEpiAtFrom (p, q) R :=
-  ⟨E.rFromMin_LE (p, q) R (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).2⟩
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) R) :=
+  ⟨(CategoryTheory.SpectralSequence.rFromMin_LE E (p, q) R (mem_hasEdgeSets_of_isStableFrom K F hF Z hZ D hD E hE p q R hR).2)⟩
 
 /-- **Degreewise finiteness makes the inclusions (012S) and (012T) equalities.**  The fourth
 conclusion of [Stacks, Tag 012W]: the stable cycles are `Ker(d^n) ∩ F^pK^n + F^{p+1}K^n` and the
 stable boundaries are `Im(d^{n-1}) ∩ F^pK^n + F^{p+1}K^n`, each presented as the bound of the
 family it is the limit of. -/
-lemma isGLB_isLUB_stable (hK : K.filtration.IsDegreewiseFinite) (p n : ℤ) :
+lemma isGLB_isLUB_stable (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p n : ℤ) :
     IsGLB (Set.range fun r : ℕ =>
         F p n ⊓ (Subobject.pullback (K.X.d n (n + 1))).obj (F (p + r) (n + 1)) ⊔ F (p + 1) n)
       (kernelSubobject (K.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) ∧
@@ -669,7 +670,7 @@ Supplying `R` is what makes the identification comparable at two filtered comple
 chosen separately at each of them is no common page, and
 `CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq` needs one.  By `IsStableFrom.mono` a
 common stable page always exists, so nothing is lost. -/
-noncomputable def pageIsoGrAt (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
+noncomputable def pageIsoGrAt (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
     (hR : IsStableFrom K F p q R) :
     (E.page R hR.zero_le).X (p, q) ≅
       cokernel (Subobject.ofLE (K.inducedFiltrationStep (p + q) (p + 1))
@@ -704,7 +705,7 @@ monomorphisms; so this equation determines `pageIsoGrAt` completely, the project
 This is the whole content of the seven-link chain as far as naturality is concerned.  Both sides
 are written in terms of `K^n`, `Z^n(K^•)` and `H^n(K^•)` only -- no stable cycles `Z_∞^{p,q}`, no
 quotient of a `Subobject.ofLE` -- and a morphism of filtered complexes acts on each of those. -/
-lemma π_pageIsoGrAt (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
+lemma π_pageIsoGrAt (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
     (hR : IsStableFrom K F p q R)
     (t : ((Z R p (p + q) : Subobject (K.X.X (p + q))) : C) ⟶ K.X.cycles (p + q))
     (ht : t ≫ K.X.iCycles (p + q) = (Z R p (p + q)).arrow)
@@ -763,9 +764,9 @@ lemma π_pageIsoGrAt (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
 /-- **Degreewise finiteness makes the spectral sequence stabilise at every bidegree.** All the
 differentials into and out of `(p, q)` vanish from some page on, so the infinity page `E_∞^{p,q}`
 is the stable page `E_{rMin}^{p,q}` and not the fallback zero object. -/
-theorem hasPageInfinityAt_of_isDegreewiseFinite' (hK : K.filtration.IsDegreewiseFinite)
+theorem hasPageInfinityAt_of_isDegreewiseFinite' (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
     (p q : ℤ) :
-    E.HasPageInfinityAt (p, q) := by
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) := by
   obtain ⟨R, hR⟩ := exists_isStableFrom K F hF hK p q
   exact hasPageInfinityAt_of_isStableFrom K F hF Z hZ D hD E hE p q R hR
 
@@ -778,13 +779,13 @@ The three instance arguments are consequences of `hR` -- see
 `hasPageInfinityAt_of_isStableFrom`, `hasEdgeMonoAtFrom_of_isStableFrom` and
 `hasEdgeEpiAtFrom_of_isStableFrom` -- and are taken as arguments only so that this definition and
 a statement about it can both name the same instances. -/
-noncomputable def pageInfinityIsoGrAt (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
-    (hR : IsStableFrom K F p q R) [E.HasPageInfinityAt (p, q)]
-    [E.HasEdgeMonoAtFrom (p, q) R] [E.HasEdgeEpiAtFrom (p, q) R] :
-    E.pageInfinity (p, q) ≅
+noncomputable def pageInfinityIsoGrAt (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
+    (hR : IsStableFrom K F p q R) [(CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom E (p, q) R)] [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom E (p, q) R)] :
+    (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
       cokernel (Subobject.ofLE (K.inducedFiltrationStep (p + q) (p + 1))
         (K.inducedFiltrationStep (p + q) p) (K.inducedFiltrationStep_succ_le (p + q) p)) :=
-  E.pageInfinityIso (p, q) R ≪≫ pageIsoGrAt K F hF Z hZ D hD E hE hK p q R hR
+  (CategoryTheory.SpectralSequence.pageInfinityIso E (p, q) R) ≪≫ pageIsoGrAt K F hF Z hZ D hD E hE hK p q R hR
 
 /-- **`E_∞^{p,q} ≅ gr^p H^{p+q}(K^•)`.**  For a filtered complex `(K^•, F)` of an abelian
 category whose filtration is finite in each degree, the infinity page of its spectral sequence at
@@ -798,9 +799,9 @@ the statement of 012W lists separately are all consequences of it, and are disch
 The isomorphism is `pageInfinityIsoGrAt` at a stable page chosen by `exists_isStableFrom`; only
 its existence is asserted, because a page chosen here is not a page chosen anywhere else. -/
 @[stacks 012W "(3), the comparison `E_∞^{p,q} ≅ gr^pH^n(K^•)` of (012V) is an isomorphism"]
-theorem nonempty_pageInfinityIso_gr' (hK : K.filtration.IsDegreewiseFinite) (p q : ℤ) :
-    Nonempty (E.pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj (K.inducedFilteredObject (p + q))) := by
+theorem nonempty_pageInfinityIso_gr' (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q : ℤ) :
+    Nonempty ((CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj (K.inducedFilteredObject (p + q))) := by
   rw [gr_inducedFilteredObject K (p + q) p]
   obtain ⟨R, hR⟩ := exists_isStableFrom K F hF hK p q
   have := hasPageInfinityAt_of_isStableFrom K F hF Z hZ D hD E hE p q R hR
@@ -816,8 +817,8 @@ end Convergence
 `hasPageInfinityAt_of_isDegreewiseFinite'` for
 `CochainComplex.Filtered.spectralSequenceFunctor`. -/
 theorem hasPageInfinityAt_of_isDegreewiseFinite (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) (p q : ℤ) :
-    (spectralSequenceFunctor.obj K).HasPageInfinityAt (p, q) :=
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q : ℤ) :
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (spectralSequenceFunctor.obj K) (p, q)) :=
   hasPageInfinityAt_of_isDegreewiseFinite' K (filtrationSubobject K) (fun _ _ => rfl)
     (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
     (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl) _
@@ -830,9 +831,9 @@ complex.**  `nonempty_pageInfinityIso_gr'` for
 @[stacks 012W "(3), for the canonical spectral sequence of a filtered complex",
   sga "4 Vbis 2.5.2" "partial"]
 theorem nonempty_pageInfinityIso_gr (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) (p q : ℤ) :
-    Nonempty ((spectralSequenceFunctor.obj K).pageInfinity (p, q) ≅
-      (FilteredObject.gr p).obj (K.inducedFilteredObject (p + q))) :=
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q : ℤ) :
+    Nonempty ((CategoryTheory.SpectralSequence.pageInfinity (spectralSequenceFunctor.obj K) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr p).obj (K.inducedFilteredObject (p + q))) :=
   nonempty_pageInfinityIso_gr' K (filtrationSubobject K) (fun _ _ => rfl)
     (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
     (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl) _
@@ -854,8 +855,8 @@ noncomputable def pageInfinityIsoGr (K : Filtered C) (F : ∀ (_p n : ℤ), Subo
     (E : CohomologicalSpectralSequence C 0)
     (hE : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
       cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
-    (hK : K.filtration.IsDegreewiseFinite) (p q : ℤ) :
-    E.pageInfinity (p, q) ≅ (FilteredObject.gr p).obj (K.inducedFilteredObject (p + q)) :=
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q : ℤ) :
+    (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅ (CategoryTheory.FilteredObject.gr p).obj (K.inducedFilteredObject (p + q)) :=
   (nonempty_pageInfinityIso_gr' K F hF Z hZ D hD E hE hK p q).some
 
 /-! ### Naturality of the convergence identification
@@ -900,11 +901,11 @@ lemma exists_inducedFiltrationStep_map {K L : Filtered C} (n p : ℤ)
           (K.inducedFiltrationStep n p).arrow ≫ f ∧
         cokernel.π (Subobject.ofLE (K.inducedFiltrationStep n (p + 1))
             (K.inducedFiltrationStep n p) (K.inducedFiltrationStep_succ_le n p)) ≫
-            (FilteredObject.gr p).map ψ =
+            (CategoryTheory.FilteredObject.gr p).map ψ =
           σ ≫ cokernel.π (Subobject.ofLE (L.inducedFiltrationStep n (p + 1))
             (L.inducedFiltrationStep n p) (L.inducedFiltrationStep_succ_le n p)) :=
   ⟨ψ.natTrans.app (op p), hf ▸ ψ.comm (op p),
-    FilteredObject.grMapπ_map (FilteredObject.succHom p) ψ⟩
+    CategoryTheory.FilteredObject.grMapπ_map (CategoryTheory.FilteredObject.succHom p) ψ⟩
 
 /-- **The map a morphism of filtered complexes induces on the pages of the canonical spectral
 sequence** is `FilteredComplexSpectralSequence.pageObjMap`, the map on the subquotients
@@ -919,7 +920,7 @@ lemma filteredSpectralSequenceMap_hom_f {K L : Filtered C} (φ : K ⟶ L) (r : �
 page.**  `pageIsoGrAt` for `CochainComplex.filteredSpectralSequence`, whose page identification
 `FilteredComplexSpectralSequence.eIso` is an identity. -/
 noncomputable def canonicalPageIsoGr (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
     (hR : IsStableFrom K (filtrationSubobject K) p q R) :
     ((filteredSpectralSequence K).page R hR.zero_le).X (p, q) ≅
       cokernel (Subobject.ofLE (K.inducedFiltrationStep (p + q) (p + 1))
@@ -934,7 +935,7 @@ identification cancelled: the class of a cycle of `K^•` lying in `F^pK^n` goes
 `gr^pH^n(K^•)` of its cohomology class. -/
 @[reassoc]
 lemma π_canonicalPageIsoGr (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
     (hR : IsStableFrom K (filtrationSubobject K) p q R)
     (t : ((cycles K.X (filtrationSubobject K) R p (p + q) : Subobject (K.X.X (p + q))) : C) ⟶
       K.X.cycles (p + q))
@@ -962,14 +963,14 @@ same statement on the infinity page.
 by definition.  Nothing more about `ψ` is used, and nothing more is available: a morphism of
 filtered objects is determined by its underlying morphism. -/
 theorem canonicalPageIsoGr_naturality {K L : Filtered C} (φ : K ⟶ L)
-    (hK : K.filtration.IsDegreewiseFinite) (hL : L.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration))
     (p q R : ℤ) (hRK : IsStableFrom K (filtrationSubobject K) p q R)
     (hRL : IsStableFrom L (filtrationSubobject L) p q R)
     (ψ : K.inducedFilteredObject (p + q) ⟶ L.inducedFilteredObject (p + q))
     (hψ : ψ.hom = HomologicalComplex.homologyMap φ.hom (p + q)) :
     ((filteredSpectralSequenceMap φ).hom R hRK.zero_le).f (p, q) ≫
         (canonicalPageIsoGr L hL p q R hRL).hom =
-      (canonicalPageIsoGr K hK p q R hRK).hom ≫ (FilteredObject.gr p).map ψ := by
+      (canonicalPageIsoGr K hK p q R hRK).hom ≫ (CategoryTheory.FilteredObject.gr p).map ψ := by
   -- the cycles of `Z_R^{p,q}`, lifted to `Z^n` and sent to `F^pH^n`, at both filtered complexes
   obtain ⟨tK, βK, htK, hβK⟩ := exists_liftCycles_toInducedFiltrationStep K (p + q) p
     (filtrationSubobject K) (fun _ _ => rfl) _
@@ -1008,7 +1009,7 @@ theorem canonicalPageIsoGr_naturality {K L : Filtered C} (φ : K ⟶ L)
     π_canonicalPageIsoGr L hL p q R hRL tL htL βL hβL, ← Category.assoc, hcls, Category.assoc,
     ← hσgr]
   exact (π_canonicalPageIsoGr_assoc K hK p q R hRK tK htK βK hβK
-    ((FilteredObject.gr p).map ψ)).symm
+    ((CategoryTheory.FilteredObject.gr p).map ψ)).symm
 
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}(K^•)` for the canonical spectral sequence, at a supplied stable
 page.**  `canonicalPageIsoGr` read on the infinity page.
@@ -1018,15 +1019,15 @@ The three instance arguments are consequences of `hR` -- see `hasPageInfinityAt_
 arguments only so that this definition and `canonicalPageInfinityIsoGr_naturality` name the same
 instances. -/
 noncomputable def canonicalPageInfinityIsoGr (K : Filtered C)
-    (hK : K.filtration.IsDegreewiseFinite) (p q R : ℤ)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (p q R : ℤ)
     (hR : IsStableFrom K (filtrationSubobject K) p q R)
-    [(filteredSpectralSequence K).HasPageInfinityAt (p, q)]
-    [(filteredSpectralSequence K).HasEdgeMonoAtFrom (p, q) R]
-    [(filteredSpectralSequence K).HasEdgeEpiAtFrom (p, q) R] :
-    (filteredSpectralSequence K).pageInfinity (p, q) ≅
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (filteredSpectralSequence K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (filteredSpectralSequence K) (p, q) R)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (filteredSpectralSequence K) (p, q) R)] :
+    (CategoryTheory.SpectralSequence.pageInfinity (filteredSpectralSequence K) (p, q)) ≅
       cokernel (Subobject.ofLE (K.inducedFiltrationStep (p + q) (p + 1))
         (K.inducedFiltrationStep (p + q) p) (K.inducedFiltrationStep_succ_le (p + q) p)) :=
-  (filteredSpectralSequence K).pageInfinityIso (p, q) R ≪≫ canonicalPageIsoGr K hK p q R hR
+  (CategoryTheory.SpectralSequence.pageInfinityIso (filteredSpectralSequence K) (p, q) R) ≪≫ canonicalPageIsoGr K hK p q R hR
 
 /-- **The convergence identification `E_∞^{p,q} ≅ gr^pH^{p+q}` of the canonical spectral sequence
 is natural in the filtered complex**, at a page stable for both.
@@ -1037,27 +1038,28 @@ stable page.  `CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq` computes 
 the infinity pages on that common page, where it is the map on the subquotients of
 [Stacks, Tag 012O], and `canonicalPageIsoGr_naturality` is the square there. -/
 theorem canonicalPageInfinityIsoGr_naturality {K L : Filtered C} (φ : K ⟶ L)
-    (hK : K.filtration.IsDegreewiseFinite) (hL : L.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration))
     (p q R : ℤ) (hRK : IsStableFrom K (filtrationSubobject K) p q R)
     (hRL : IsStableFrom L (filtrationSubobject L) p q R)
     (ψ : K.inducedFilteredObject (p + q) ⟶ L.inducedFilteredObject (p + q))
     (hψ : ψ.hom = HomologicalComplex.homologyMap φ.hom (p + q))
-    [(filteredSpectralSequence K).HasPageInfinityAt (p, q)]
-    [(filteredSpectralSequence L).HasPageInfinityAt (p, q)]
-    [(filteredSpectralSequence K).HasEdgeMonoAtFrom (p, q) R]
-    [(filteredSpectralSequence K).HasEdgeEpiAtFrom (p, q) R]
-    [(filteredSpectralSequence L).HasEdgeMonoAtFrom (p, q) R]
-    [(filteredSpectralSequence L).HasEdgeEpiAtFrom (p, q) R] :
-    SpectralSequence.Hom.mapPageInfinity (filteredSpectralSequenceMap φ) (p, q) ≫
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (filteredSpectralSequence K) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (filteredSpectralSequence L) (p, q))]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (filteredSpectralSequence K) (p, q) R)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (filteredSpectralSequence K) (p, q) R)]
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (filteredSpectralSequence L) (p, q) R)]
+    [(CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (filteredSpectralSequence L) (p, q) R)] :
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (filteredSpectralSequenceMap φ) (p, q) ≫
         (canonicalPageInfinityIsoGr L hL p q R hRL).hom =
-      (canonicalPageInfinityIsoGr K hK p q R hRK).hom ≫ (FilteredObject.gr p).map ψ := by
-  rw [SpectralSequence.Hom.mapPageInfinity_eq (filteredSpectralSequenceMap φ) (p, q) R
+      (canonicalPageInfinityIsoGr K hK p q R hRK).hom ≫ (CategoryTheory.FilteredObject.gr p).map ψ := by
+  rw [CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq (filteredSpectralSequenceMap φ) (p, q) R
       hRK.zero_le, canonicalPageInfinityIsoGr, canonicalPageInfinityIsoGr]
   simp only [Iso.trans_hom, Category.assoc, Iso.inv_hom_id_assoc]
-  exact (congrArg (fun u => ((filteredSpectralSequence K).pageInfinityIso (p, q) R).hom ≫ u)
+  exact (congrArg (fun u => ((CategoryTheory.SpectralSequence.pageInfinityIso (filteredSpectralSequence K) (p, q) R)).hom ≫ u)
     (canonicalPageIsoGr_naturality φ hK hL p q R hRK hRL ψ hψ)).trans
     (Category.assoc _ _ _).symm
 
 end CochainComplex.Filtered
 
 end
+end Stacks

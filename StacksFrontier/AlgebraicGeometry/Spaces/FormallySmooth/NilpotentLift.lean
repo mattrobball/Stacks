@@ -29,13 +29,15 @@ spectra of the quotients of the ring of global sections of `T'` by the powers of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Lifts along the spectrum of a surjection with nilpotent kernel.** Let `a : F ⟶ G` be
 formally smooth, let `A ⟶ A₀` be a surjection of algebras over a ring `R'` with `Spec R' ⟶ S`
@@ -46,12 +48,12 @@ composite of the square-zero thickening `Spec A₀ ⟶ Spec (A ⧸ K ^ (n - 1))`
 @[sga "3 III 2.5" "more general"]
 theorem FormallySmooth.exists_isLift_specOverHom_of_isNilpotent
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} {a : F ⟶ G} (ha : FormallySmooth a)
-    {R' : Type u} [CommRing R'] (s₀ : Spec (.of R') ⟶ S) (n : ℕ) :
+    {R' : Type u} [CommRing R'] (s₀ : AlgebraicGeometry.Spec (.of R') ⟶ S) (n : ℕ) :
     ∀ {A A₀ : Type u} [CommRing A] [CommRing A₀] [Algebra R' A] [Algebra R' A₀]
       [Algebra A A₀] [IsScalarTower R' A A₀],
       Function.Surjective (algebraMap A A₀) →
       RingHom.ker (algebraMap A A₀) ^ n = ⊥ →
-      ∀ (hA : B.Contains (Spec (.of A))) (hA₀ : B.Contains (Spec (.of A₀)))
+      ∀ (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀)))
         (x : F.obj (op (specOver B S hS s₀ A₀ hA₀))) (y : G.obj (op (specOver B S hS s₀ A hA))),
         a.app _ x = G.map (specOverHom B S hS s₀ hA hA₀ (IsScalarTower.toAlgHom R' A A₀)).op y →
         ∃ z, IsLift a (specOverHom B S hS s₀ hA hA₀ (IsScalarTower.toAlgHom R' A A₀)) x y z := by
@@ -59,8 +61,8 @@ theorem FormallySmooth.exists_isLift_specOverHom_of_isNilpotent
   | _ n ih =>
   intro A A₀ _ _ _ _ _ _ hπ hn hA hA₀ x y hxy
   by_cases h2 : n ≤ 2
-  · refine ha _ _ (inferInstanceAs (IsAffine (Spec (.of A₀))))
-      (inferInstanceAs (IsAffine (Spec (.of A)))) _ ?_ x y hxy
+  · refine ha _ _ (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A₀))))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))) _ ?_ x y hxy
     exact Stacks.Smooth.isFirstOrderThickening_specMap (CommRingCat.ofHom (algebraMap A A₀)) hπ
       (pow_eq_zero_of_le h2 hn)
   push Not at h2
@@ -73,7 +75,7 @@ theorem FormallySmooth.exists_isLift_specOverHom_of_isNilpotent
   have : IsScalarTower R' A₁ A₀ := IsScalarTower.of_algebraMap_eq fun r => by
     rw [IsScalarTower.algebraMap_apply R' A A₁, IsScalarTower.algebraMap_apply R' A A₀,
       IsScalarTower.algebraMap_apply A A₁ A₀]
-  have hA₁ : B.Contains (Spec (.of A₁)) :=
+  have hA₁ : B.Contains (AlgebraicGeometry.Spec (.of A₁)) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA
       ((Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective).trans (le_max_right _ _))
   have hπ₁ : Function.Surjective (algebraMap A₁ A₀) :=
@@ -106,19 +108,19 @@ an `i` is, under the identification of affine objects with spectra, the spectrum
 of rings with nilpotent kernel. -/
 theorem FormallySmooth.exists_isLift_of_isNilpotent
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} {a : F ⟶ G} (ha : FormallySmooth a)
-    {T T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
-    (hi : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
+    {T T' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (i : T ⟶ T')
+    (hi : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
     (hnil : IsNilpotent (RingHom.ker ((BigFppfOver.toScheme B S hS).map i).appTop.hom))
     (x : F.obj (op T)) (y : G.obj (op T')) (hxy : a.app (op T) x = G.map i.op y) :
     ∃ z, IsLift a i x y z := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     ((BigFppfOver.toScheme B S hS).map i).appTop.hom.toAlgebra
   have hsurj : Function.Surjective (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T', ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigFppfOver.toScheme B S hS).map i)).2
   obtain ⟨n, hn⟩ := hnil
   let eT := isoSpecOver B S hS i rfl
@@ -149,3 +151,4 @@ theorem FormallySmooth.exists_isLift_of_isNilpotent
       G.map_id, types_id_apply]
 
 end AlgebraicGeometry.Space
+end Stacks

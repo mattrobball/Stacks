@@ -44,17 +44,19 @@ spaces are morphisms in the ambient sheaf category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf on the big fppf site of `S` satisfies the *set-theoretic condition* when it has a
 two-stage presentation by representable sheaves: a representable sheaf surjects onto it, and
 another representable sheaf surjects onto the resulting kernel pair. -/
 abbrev SatisfiesSetTheoreticCondition
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) : Prop :=
   let J := BigFppfOver.topology B S hS
   ∃ (U R : BigFppfOver B S hS)
@@ -67,7 +69,7 @@ abbrev SatisfiesSetTheoreticCondition
 satisfies the set-theoretic condition and is a directed colimit of sheaves represented by affine
 schemes whose transition morphisms are thickenings. -/
 @[stacks 0AI7]
-abbrev IsAffineFormalAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev IsAffineFormalAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) : Prop :=
   SatisfiesSetTheoreticCondition B S hS X ∧
@@ -79,6 +81,7 @@ abbrev IsAffineFormalAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
             Stacks.Thickenings.IsThickening
               ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
             Nonempty (X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 end AlgebraicGeometry
+end Stacks

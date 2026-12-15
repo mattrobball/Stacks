@@ -40,16 +40,18 @@ module, so the morphism vanishes, hence `𝒢 = 0`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated Stacks.Duality
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
@@ -114,7 +116,7 @@ variable [IsNormalDomain A]
 
 section Concentration
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] [CompactSpace X]
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] [CompactSpace X]
   [QuasiSeparatedSpace X]
 
 /-- `ω_X^• = f^×(ω_A[2]^~)` for a module `ω_A`, the dualizing complex of [Stacks, Tag 0B4R]
@@ -161,7 +163,7 @@ def derivedSectionsSingleIso (G : X.Modules) (b : ℤ) :
 variable (hdim : ringKrullDim A = 2) [IsNormal X] (hf : IsModification f)
 include hdim hf
 
-omit [IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] in
+omit [AlgebraicGeometry.IsProper f] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- **The key step: a morphism `RΓ(X, 𝒢[-b]) ⟶ ω_A[2]` with `b ≤ -3` vanishes.** -/
 theorem eq_zero_of_derivedSections_single (ωA : ModuleCat.{u} A) [Module.Finite A ωA]
     (hdepth : (1 : ℕ∞) ≤ Module.depth A (IsLocalRing.maximalIdeal A) ωA)
@@ -225,12 +227,12 @@ theorem isGE_dualizingComplex (ωA : ModuleCat.{u} A) [Module.Finite A ωA]
   obtain ⟨Nb, hNb⟩ := exists_isGE_twistedInverseImage_obj f
   have hN : ((derivedTilde (CommRingCat.of A)).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)).obj.IsGE (-2) :=
-    have : ((DerivedCategory.singleFunctor (Spec (CommRingCat.of A)).Modules (-2)).obj
-        ((tilde.functor (CommRingCat.of A)).obj ωA)).IsGE (-2) := inferInstance
+    have : ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules (-2)).obj
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).obj ωA)).IsGE (-2) := inferInstance
     DerivedCategory.TStructure.t.isGE_of_iso
-      (X := (DerivedCategory.singleFunctor (Spec (CommRingCat.of A)).Modules (-2)).obj
-        ((tilde.functor (CommRingCat.of A)).obj ωA))
-      (((tilde.functor (CommRingCat.of A)).mapDerivedCategorySingleFunctor (-2)).app ωA).symm
+      (X := (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules (-2)).obj
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).obj ωA))
+      (((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategorySingleFunctor (-2)).app ωA).symm
       (-2)
   have h₀ := hNb _ (-2) hN
   suffices H : ∀ m : ℕ, (dualizingComplex f ωA).obj.IsGE (-2 - m) →
@@ -255,3 +257,4 @@ end Concentration
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

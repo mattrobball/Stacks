@@ -44,6 +44,7 @@ immersion; for an immersion it follows from
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,21 +52,22 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inverse image of a slice in a common étale neighbourhood.** -/
 public theorem exists_point_etale_pair_on_slice
-    {S T X Y Dj U V : Scheme.{u}} (fX : X ⟶ S) (gY : Y ⟶ T)
+    {S T X Y Dj U V : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ S) (gY : Y ⟶ T)
     (pj : Dj ⟶ S) (tj : Dj ⟶ T) (pU : U ⟶ Dj)
     (a : U ⟶ pullback fX pj) (b : U ⟶ pullback gY tj)
     (ha : a ≫ pullback.snd fX pj = pU) (hb : b ≫ pullback.snd gY tj = pU)
-    (hae : Etale a) (hbe : Etale b) (u : U)
+    (hae : AlgebraicGeometry.Etale a) (hbe : AlgebraicGeometry.Etale b) (u : U)
     (hares : IsIso (a.residueFieldMap u)) (hbres : IsIso (b.residueFieldMap u))
     (i : V ⟶ Dj) (v : V) (hiv : i v = pU u) (hires : IsIso (i.residueFieldMap v)) :
     ∃ w : ↥(pullback pU i),
       pullback.fst pU i w = u ∧ pullback.snd pU i w = v ∧
       ∃ (FX : pullback pU i ⟶ pullback fX (i ≫ pj))
         (FY : pullback pU i ⟶ pullback gY (i ≫ tj)),
-        Etale FX ∧ Etale FY ∧
+        AlgebraicGeometry.Etale FX ∧ AlgebraicGeometry.Etale FY ∧
           IsIso (FX.residueFieldMap w) ∧ IsIso (FY.residueFieldMap w) ∧
             FX ≫ pullback.snd fX (i ≫ pj) = pullback.snd pU i ∧
               FY ≫ pullback.snd gY (i ≫ tj) = pullback.snd pU i := by
@@ -80,11 +82,12 @@ public theorem exists_point_etale_pair_on_slice
     pullbackMapOver (pullback.snd gY tj) pU b hb i ≫ (pullbackLeftPullbackSndIso gY tj i).hom,
     inferInstance, inferInstance, ?_, ?_, ?_, ?_⟩ <;>
   first
-    | (rw [Scheme.residueFieldMap_comp]
+    | (rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
        exact IsIso.comp_isIso'
-         (Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion _ _) ‹_›)
+         (AlgebraicGeometry.Scheme.instIsIsoCommRingCatResidueFieldMapOfIsOpenImmersion _ _) ‹_›)
     | rw [Category.assoc, pullbackLeftPullbackSndIso_hom_snd, pullbackMapOver_snd]
 
 end AlgebraicGeometry
 
 end
+end Stacks

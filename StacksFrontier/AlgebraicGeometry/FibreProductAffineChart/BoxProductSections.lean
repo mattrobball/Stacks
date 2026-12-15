@@ -113,7 +113,7 @@ variable (F : X.Modules) (G : Y.Modules)
 `F` to `Spec A` and of `G` to `Spec B`. -/
 def chartPullbackExternalTensorIso :
     (Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-        (externalTensorProduct a b F G) ≅
+        (AlgebraicGeometry.externalTensorProduct a b F G) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(((Spec (CommRingCat.of (A ⊗[R] B))).toRingedSpace)).presheaf,
             (((Spec (CommRingCat.of (A ⊗[R] B))).toRingedSpace)).IsSheaf⟩).obj
@@ -138,15 +138,15 @@ variable {A' B' T : CommRingCat.{u}} (φ : A' ⟶ T) (ψ : B' ⟶ T)
 modules along `Spec φ : Spec T ⟶ Spec A'` and `Spec ψ : Spec T ⟶ Spec B'`: the tensor product
 over `T` of the two base-changed modules of sections. -/
 def tensorPullbackSectionsIso :
-    moduleSpecΓFunctor.obj (TildeTensor.modTensor
+    moduleSpecΓFunctor.obj (AlgebraicGeometry.TildeTensor.modTensor
         ((Scheme.Modules.pullback (Spec.map φ)).obj P)
         ((Scheme.Modules.pullback (Spec.map ψ)).obj Q)) ≅
       MonoidalCategory.tensorObj
         ((ModuleCat.extendScalars φ.hom).obj (moduleSpecΓFunctor.obj P))
         ((ModuleCat.extendScalars ψ.hom).obj (moduleSpecΓFunctor.obj Q)) :=
-  (TildeTensor.gammaTensorEquiv _ _).symm.toModuleIso ≪≫
-    MonoidalCategory.tensorIso (quasicoherentPullbackSectionsIso A' T φ P).symm
-      (quasicoherentPullbackSectionsIso B' T ψ Q).symm
+  (AlgebraicGeometry.TildeTensor.gammaTensorEquiv _ _).symm.toModuleIso ≪≫
+    MonoidalCategory.tensorIso (AlgebraicGeometry.quasicoherentPullbackSectionsIso A' T φ P).symm
+      (AlgebraicGeometry.quasicoherentPullbackSectionsIso B' T ψ Q).symm
 
 end Aux
 
@@ -158,7 +158,7 @@ on `X` and `G` on `Y`, the module of sections of `F ⊠ G` on the affine chart
 of sections of `F` on `Spec A` and of the module of sections of `G` on `Spec B`. -/
 def chartExternalTensorSectionsIso [F.IsQuasicoherent] [G.IsQuasicoherent] :
     moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-        (externalTensorProduct a b F G)) ≅
+        (AlgebraicGeometry.externalTensorProduct a b F G)) ≅
       MonoidalCategory.tensorObj
         ((ModuleCat.extendScalars (chartInclLeft R A B).hom).obj
           (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback u).obj F)))
@@ -175,7 +175,7 @@ sections of `F` on `Spec A` and of the module of sections of `G` on `Spec B`. -/
 def chartExternalTensorSectionsBaseIso [F.IsQuasicoherent] [G.IsQuasicoherent] :
     (ModuleCat.restrictScalars (algebraMap R (A ⊗[R] B))).obj
         (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-          (externalTensorProduct a b F G))) ≅
+          (AlgebraicGeometry.externalTensorProduct a b F G))) ≅
       MonoidalCategory.tensorObj
         ((ModuleCat.restrictScalars (algebraMap R A)).obj
           (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback u).obj F)))

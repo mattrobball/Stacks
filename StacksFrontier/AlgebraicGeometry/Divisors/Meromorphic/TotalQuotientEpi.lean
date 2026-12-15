@@ -44,26 +44,28 @@ statement does not need.
 * [Stacks Project, Tag 0930](https://stacks.math.columbia.edu/tag/0930)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Every meromorphic function is locally a fraction with unit denominator.** Given a section
 `s` of `K_X` over an open set `U` and a point `x` of `U`, there is an open `V ∋ x` inside `U` and
 regular functions `a` and `b` on `V` whose images in `K_X(V)` satisfy `s · b = a`, with the image
 of `b` a unit. This expresses `s` as `a / b` on `V`. -/
-theorem exists_isUnit_mul_toTotalQuotientSheaf_eq (X : Scheme.{u}) (U : X.Opens)
+theorem exists_isUnit_mul_toTotalQuotientSheaf_eq (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (s : ToType ((totalQuotientSheaf X.sheaf).presheaf.obj (op U))) {x : X} (hx : x ∈ U) :
     ∃ (V : X.Opens) (hVU : V ≤ U), x ∈ V ∧ ∃ a b : Γ(X, V),
-      IsUnit ((X.toTotalQuotientSheaf.hom.app (op V)).hom b) ∧
+      IsUnit (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom b) ∧
         (totalQuotientSheaf X.sheaf).presheaf.map (homOfLE hVU).op s *
-            (X.toTotalQuotientSheaf.hom.app (op V)).hom b =
-          (X.toTotalQuotientSheaf.hom.app (op V)).hom a := by
+            ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom b =
+          ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom a := by
   classical
   have hsurj : ∀ y ∈ U, ∃ (W : X.Opens) (g : W ⟶ U), Presheaf.imageSieve
       (toSheafify (Opens.grothendieckTopology X) X.presheaf.totalQuotientPresheaf) s g ∧
@@ -82,9 +84,9 @@ theorem exists_isUnit_mul_toTotalQuotientSheaf_eq (X : Scheme.{u}) (U : X.Opens)
     (X.presheaf.toTotalQuotientPresheaf.app (op V)).hom.toAlgebra
   have : IsLocalization (nonZeroDivisors Γ(X, V))
       (X.presheaf.totalQuotientPresheaf.obj (op V)) :=
-    hV.isLocalization_totalQuotientPresheaf_obj
+    (IsAffineOpen.isLocalization_totalQuotientPresheaf_obj hV)
   obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors Γ(X, V)) t
-  have hα : ∀ r : Γ(X, V), (X.toTotalQuotientSheaf.hom.app (op V)).hom r =
+  have hα : ∀ r : Γ(X, V), ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom r =
       ((toSheafify (Opens.grothendieckTopology X)
         X.presheaf.totalQuotientPresheaf).app (op V)).hom
         (algebraMap Γ(X, V) (X.presheaf.totalQuotientPresheaf.obj (op V)) r) := fun _ => rfl
@@ -104,8 +106,8 @@ theorem exists_isUnit_mul_toTotalQuotientSheaf_eq (X : Scheme.{u}) (U : X.Opens)
 homomorphisms out of `K_X(V)` which agree on the image of `𝒪_X(V)` agree on every fraction
 `a / b` with `b` a nonzerodivisor, because the image of `b` is a unit; and every meromorphic
 function is locally such a fraction. -/
-theorem epi_toTotalQuotientRingCatSheaf (X : Scheme.{u}) :
-    Epi X.toTotalQuotientRingCatSheaf := by
+theorem epi_toTotalQuotientRingCatSheaf (X : AlgebraicGeometry.Scheme.{u}) :
+    Epi (AlgebraicGeometry.Scheme.toTotalQuotientRingCatSheaf X) := by
   refine ⟨fun {Z} g h w => ?_⟩
   refine CategoryTheory.Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   obtain ⟨U⟩ := U
@@ -114,17 +116,17 @@ theorem epi_toTotalQuotientRingCatSheaf (X : Scheme.{u}) :
   obtain ⟨V, hVU, hxV, a, b, hunit, heq⟩ :=
     exists_isUnit_mul_toTotalQuotientSheaf_eq X U s hx
   refine ⟨V, hVU, hxV, ?_⟩
-  have hcarrier : X.totalQuotientRingCatSheaf.obj.map (homOfLE hVU).op s =
+  have hcarrier : (AlgebraicGeometry.Scheme.totalQuotientRingCatSheaf X).obj.map (homOfLE hVU).op s =
       (totalQuotientSheaf X.sheaf).presheaf.map (homOfLE hVU).op s := rfl
-  have hcancel : ∀ k : X.totalQuotientRingCatSheaf ⟶ Z,
+  have hcancel : ∀ k : (AlgebraicGeometry.Scheme.totalQuotientRingCatSheaf X) ⟶ Z,
       (k.hom.app (op V)).hom
           ((totalQuotientSheaf X.sheaf).presheaf.map (homOfLE hVU).op s) *
-        (k.hom.app (op V)).hom ((X.toTotalQuotientSheaf.hom.app (op V)).hom b) =
-      (k.hom.app (op V)).hom ((X.toTotalQuotientSheaf.hom.app (op V)).hom a) := fun k =>
+        (k.hom.app (op V)).hom (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom b) =
+      (k.hom.app (op V)).hom (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom a) := fun k =>
     ((k.hom.app (op V)).hom.map_mul _ _).symm.trans (congrArg _ heq)
   have hw : ∀ r : Γ(X, V), (g.hom.app (op V)).hom
-        ((X.toTotalQuotientSheaf.hom.app (op V)).hom r) =
-      (h.hom.app (op V)).hom ((X.toTotalQuotientSheaf.hom.app (op V)).hom r) := fun r =>
+        (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom r) =
+      (h.hom.app (op V)).hom (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op V)).hom r) := fun r =>
     congrArg (fun k : X.ringCatSheaf ⟶ Z => (k.hom.app (op V)).hom r) w
   rw [← NatTrans.naturality_apply g.hom (homOfLE hVU).op s,
     ← NatTrans.naturality_apply h.hom (homOfLE hVU).op s, hcarrier]
@@ -136,3 +138,4 @@ theorem epi_toTotalQuotientRingCatSheaf (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

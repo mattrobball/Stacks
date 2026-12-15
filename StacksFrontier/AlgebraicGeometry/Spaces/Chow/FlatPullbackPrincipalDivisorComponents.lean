@@ -91,9 +91,10 @@ through Lemma 0EPY are compared here on one chart.
 * [Stacks Project, Tag 02QG](https://stacks.math.columbia.edu/tag/02QG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
@@ -105,12 +106,12 @@ codimension one.** On a sober space carrying a dimension function `δ` with `δ 
 the closure of a point `x` with `δ x = n - 1` which is not a generic point has codimension one:
 a point strictly generalizing `x` has `δ`-value `n`, so it has no proper generalization itself. -/
 theorem codimension_closureSingleton_eq_one_of_dimensionFunction_le {α : Type*}
-    [TopologicalSpace α] [QuasiSober α] [T0Space α] (δ : DimensionFunction α) {n : ℤ}
+    [TopologicalSpace α] [QuasiSober α] [T0Space α] (δ : Stacks.TopologicalSpace.DimensionFunction α) {n : ℤ}
     (hle : ∀ y, δ y ≤ n) (x : α) (hx : δ x = n - 1) (hgen : ∃ y, y ⤳ x ∧ y ≠ x) :
-    codimension (IrreducibleCloseds.closureSingleton x) = 1 := by
+    codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1 := by
   let _ := specializationOrder α
-  have hxset : irreducibleSetEquivPoints (IrreducibleCloseds.closureSingleton x) = x := by
-    have h : IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
+  have hxset : irreducibleSetEquivPoints (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) = x := by
+    have h : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x :=
       IrreducibleCloseds.ext rfl
     rw [h, OrderIso.apply_symm_apply]
   rw [codimension_eq_coheight, ← Order.coheight_orderIso irreducibleSetEquivPoints, hxset]
@@ -131,6 +132,7 @@ theorem codimension_closureSingleton_eq_one_of_dimensionFunction_le {α : Type*}
     exact le_trans (by simp) hstep
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -404,7 +406,7 @@ theorem exists_primeDivisor_toIntegralClosedSubspace_eq_of_isFlat {k : ℤ}
   obtain ⟨W, hspec⟩ := exists_ambientGenericPoint_specializes D sX hX
     (Z.ambientGenericPoint D.site D.base D.base_mem)
   have hδη := W.deltaValue_ambientGenericPoint_of_isFlat D sX hX sY hY f hbase r hr hflat hintY hk
-  have hcodim : codimension (IrreducibleCloseds.closureSingleton
+  have hcodim : codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton
       (Z.ambientGenericPoint D.site D.base D.base_mem)) = 1 := by
     refine codimension_closureSingleton_eq_one_of_dimensionFunction_le d (n := k + r)
       (fun y => (hd y).symm ▸ deltaValue_le_add_of_isFlat D sX hX sY hY f hbase r hr hflat
@@ -783,7 +785,7 @@ theorem flatPullbackMap_rationalFunctionPrincipalDivisorCycle_eq_finsum_componen
     have hδη : D.deltaValue sY (pointsMap D.site D.base D.base_mem X f
         (Z.ambientGenericPoint D.site D.base D.base_mem)) = k - 1 := by omega
     obtain ⟨W₀, hW₀⟩ := (bijective_integralClosedSubspaceSupport D.site D.base D.base_mem hY.1
-      (D.isDecentSpace_of_isGood sY hY)).2 (IrreducibleCloseds.closureSingleton
+      (D.isDecentSpace_of_isGood sY hY)).2 (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton
         (pointsMap D.site D.base D.base_mem X f (Z.ambientGenericPoint D.site D.base D.base_mem)))
     have hW₀set : subspacePointSet D.site D.base D.base_mem Y W₀.subspace =
         closure {pointsMap D.site D.base D.base_mem X f
@@ -832,3 +834,4 @@ end Statement
 end AlgebraicGeometry.Space
 
 end
+end Stacks

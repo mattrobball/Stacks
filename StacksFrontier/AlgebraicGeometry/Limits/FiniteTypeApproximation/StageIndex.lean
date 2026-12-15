@@ -56,11 +56,13 @@ the inner families is used.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Order
+open scoped _root_.Order
 
 variable {I : Type u} [Preorder I] {P : I → Type v} [∀ i, Preorder (P i)]
 
@@ -88,7 +90,7 @@ variable {rel : ∀ {i i' : I}, i ≤ i' → P i → P i' → Prop}
 
 /-- The index preorder of a two-stage approximation: the disjoint union of the inner preorders,
 ordered by the outer order together with the carrying relation. -/
-def _root_.Order.StageIndex (_h : StageRel (P := P) rel) := Σ i : I, P i
+def _root_.Stacks.Order.StageIndex (_h : StageRel (P := P) rel) := Σ i : I, P i
 
 variable (h : StageRel (P := P) rel)
 
@@ -109,7 +111,7 @@ instance [Nonempty I] [∀ i, Nonempty (P i)] : Nonempty (StageIndex h) :=
   ⟨⟨Classical.arbitrary I, Classical.arbitrary _⟩⟩
 
 /-- The projection of the index preorder to the outer one. -/
-def _root_.Order.stageIndexProj : StageIndex h →o I where
+def _root_.Stacks.Order.stageIndexProj : StageIndex h →o I where
   toFun a := a.1
   monotone' _ _ hab := hab.1
 
@@ -164,7 +166,7 @@ variable {rel : ∀ {i i' : I}, i ≤ i' → P i → P i' → Prop}
 
 /-- The index preorder of a two-stage approximation with an exact carrying relation: the
 disjoint union of the inner families, ordered by the outer order together with the relation. -/
-def _root_.Order.ExactStageIndex (_h : ExactStageRel (P := P) rel) := Σ i : I, P i
+def _root_.Stacks.Order.ExactStageIndex (_h : ExactStageRel (P := P) rel) := Σ i : I, P i
 
 variable (h : ExactStageRel (P := P) rel)
 
@@ -186,7 +188,7 @@ instance [Nonempty I] [∀ i, Nonempty (P i)] : Nonempty (ExactStageIndex h) :=
   ⟨⟨Classical.arbitrary I, Classical.arbitrary _⟩⟩
 
 /-- The projection of the index preorder to the outer one. -/
-def _root_.Order.exactStageIndexProj : ExactStageIndex h →o I where
+def _root_.Stacks.Order.exactStageIndexProj : ExactStageIndex h →o I where
   toFun a := a.1
   monotone' _ _ hab := hab.1
 
@@ -214,3 +216,4 @@ end Exact
 end Order
 
 end
+end Stacks

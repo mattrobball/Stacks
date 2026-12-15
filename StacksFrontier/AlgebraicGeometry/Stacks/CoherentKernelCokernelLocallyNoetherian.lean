@@ -79,9 +79,10 @@ category is a biproduct, hence an extension of one summand by the other.
 * [Stacks Project, Tag 0GR9](https://stacks.math.columbia.edu/tag/0GR9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
@@ -281,7 +282,7 @@ theorem nonempty_abelian_cohOnSite
   have := coherentOnSiteModules_isClosedUnderKernels.{u, t} B S hS 𝒳 h𝒳
   have := coherentOnSiteModules_isClosedUnderCokernels.{u, t} B S hS 𝒳 h𝒳
   have := coherentOnSiteModules_isClosedUnderFiniteCoproducts.{u, t} B S hS 𝒳 h𝒳
-  have := ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts
+  have := CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts
     (coherentOnSiteModules.{u, t} B S hS 𝒳)
   exact ⟨inferInstance⟩
 
@@ -290,3 +291,4 @@ end Closure
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

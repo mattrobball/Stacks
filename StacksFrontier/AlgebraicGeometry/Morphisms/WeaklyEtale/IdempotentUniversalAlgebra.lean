@@ -39,6 +39,7 @@ polynomial ring by the resulting idempotency equations.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 open Algebra TensorProduct
@@ -177,3 +178,4 @@ theorem Algebra.exists_finitePresentation_algebra_universal_for_idempotents
     refine ⟨f₀.comp eUL.toAlgHom, ?_⟩
     rw [he']
     simp [eU, hf₀, Algebra.TensorProduct.map_tmul]
+end Stacks

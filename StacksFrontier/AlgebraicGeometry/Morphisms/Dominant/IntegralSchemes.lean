@@ -33,15 +33,17 @@ conditions is definitionally the image `f(x)`, as in `f.stalkMap x`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every point of `X` has affine open neighbourhoods `U ∋ x` and `V ∋ f x` with
 `U ≤ f ⁻¹ᵁ V`. -/
-public theorem Scheme.Hom.exists_affineOpens_le_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem Scheme.Hom.exists_affineOpens_le_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) :
     ∃ (U : X.affineOpens) (V : Y.affineOpens), x ∈ U.val ∧ f x ∈ V.val ∧ U.val ≤ f ⁻¹ᵁ V.val := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
@@ -52,27 +54,27 @@ public theorem Scheme.Hom.exists_affineOpens_le_preimage {X Y : Scheme.{u}} (f :
 
 /-- If `Y` is integral and the stalk map of `f` at some `x ∈ U` is injective, then so is
 `f.appLE V U`. -/
-public theorem Scheme.Hom.injective_appLE_of_injective_stalkMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsIntegral Y] {U : X.Opens} {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {x : X}
+public theorem Scheme.Hom.injective_appLE_of_injective_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] {U : X.Opens} {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {x : X}
     (hxU : x ∈ U) (hx : Function.Injective (f.stalkMap x)) :
     Function.Injective (f.appLE V U hUV) := by
   intro a b hab
-  apply germ_injective_of_isIntegral Y (f x) (show f x ∈ V from hUV hxU)
+  apply AlgebraicGeometry.germ_injective_of_isIntegral Y (f x) (show f x ∈ V from hUV hxU)
   apply hx
-  rw [Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.germ_stalkMap_apply,
+  rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply,
     ← X.presheaf.germ_res_apply (U := U) (V := f ⁻¹ᵁ V) (homOfLE hUV) x hxU,
     ← X.presheaf.germ_res_apply (U := U) (V := f ⁻¹ᵁ V) (homOfLE hUV) x hxU]
-  simpa [Scheme.Hom.appLE] using congrArg (fun z => X.presheaf.germ _ x hxU z) hab
+  simpa [AlgebraicGeometry.Scheme.Hom.appLE] using congrArg (fun z => X.presheaf.germ _ x hxU z) hab
 
 /-- The generic point of an integral scheme lies in every nonempty open. -/
-private theorem genericPoint_mem_of_nonempty {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+private theorem genericPoint_mem_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : Nonempty U) : genericPoint X ∈ U :=
   (genericPoint_spec X).mem_open_set_iff U.is_open' |>.mpr (by simpa using hU)
 
 /-- A morphism of integral schemes that is injective on sections over some pair of nonempty
 affine opens maps the generic point to the generic point. -/
-public theorem Scheme.Hom.map_genericPoint_of_injective_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] (U : X.affineOpens) (V : Y.affineOpens)
+public theorem Scheme.Hom.map_genericPoint_of_injective_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (U : X.affineOpens) (V : Y.affineOpens)
     (hU : Nonempty U.val) (hV : Nonempty V.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
     (hinj : Function.Injective (f.appLE V.val U.val hUV)) :
     f (genericPoint X) = genericPoint Y := by
@@ -81,9 +83,9 @@ public theorem Scheme.Hom.map_genericPoint_of_injective_appLE {X Y : Scheme.{u}}
   have hp : V.property.primeIdealOf ⟨f (genericPoint X), hUV hx⟩ =
       V.property.primeIdealOf ⟨genericPoint Y, hy'⟩ := by
     rw [V.property.primeIdealOf_genericPoint,
-      ← IsAffineOpen.comap_primeIdealOf_appLE V.val V.property U.val U.property hUV hx,
-      U.property.primeIdealOf_genericPoint, genericPoint_eq_bot_of_affine,
-      genericPoint_eq_bot_of_affine]
+      ← AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V.val V.property U.val U.property hUV hx,
+      U.property.primeIdealOf_genericPoint, AlgebraicGeometry.genericPoint_eq_bot_of_affine,
+      AlgebraicGeometry.genericPoint_eq_bot_of_affine]
     ext a
     change f.appLE V.val U.val hUV a ∈ (⊥ : Ideal Γ(X, U.val)) ↔
       a ∈ (⊥ : Ideal Γ(Y, V.val))
@@ -97,9 +99,9 @@ the map on sections is injective for some, or for every, pair of nonempty affine
 every, point of `X`. -/
 @[stacks 0CC1]
 public theorem tfae_isDominant_of_isIntegral
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] :
     List.TFAE [
-      IsDominant f,
+      AlgebraicGeometry.IsDominant f,
       f (genericPoint X) = genericPoint Y,
       ∃ (U : X.affineOpens) (V : Y.affineOpens)
         (_ : Nonempty U.val) (_ : Nonempty V.val)
@@ -113,7 +115,7 @@ public theorem tfae_isDominant_of_isIntegral
       ∀ x : X, Function.Injective (f.stalkMap x)] := by
   classical
   tfae_have 1 ↔ 2 := by
-    rw [isDominant_iff, denseRange_iff_closure_range]
+    rw [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range]
     refine ⟨fun h => ((genericPoint_spec X).image f.continuous).eq
       (by simpa [h] using genericPoint_spec Y), fun h => ?_⟩
     refine (Set.subset_univ _).antisymm ?_
@@ -126,21 +128,21 @@ public theorem tfae_isDominant_of_isIntegral
       inferInstanceAs (Field Y.functionField)
     have : Nontrivial (Y.presheaf.stalk (f (genericPoint X))) := h.symm ▸ inferInstance
     have : IsSimpleRing (Y.presheaf.stalk (f (genericPoint X))) := h.symm ▸ inferInstance
-    exact f.injective_appLE_of_injective_stalkMap hUV hx (RingHom.injective _)
+    exact (AlgebraicGeometry.Scheme.Hom.injective_appLE_of_injective_stalkMap f hUV hx (RingHom.injective _))
   tfae_have 4 → 3 := by
     intro h
-    obtain ⟨U, V, hxU, hxV, hUV⟩ := f.exists_affineOpens_le_preimage (Classical.arbitrary X)
+    obtain ⟨U, V, hxU, hxV, hUV⟩ := (AlgebraicGeometry.Scheme.Hom.exists_affineOpens_le_preimage f (Classical.arbitrary X))
     exact ⟨U, V, ⟨⟨_, hxU⟩⟩, ⟨⟨_, hxV⟩⟩, hUV, h U V ⟨⟨_, hxU⟩⟩ ⟨⟨_, hxV⟩⟩ hUV⟩
   tfae_have 3 → 2 := fun ⟨U, V, hU, hV, hUV, hinj⟩ =>
-    f.map_genericPoint_of_injective_appLE U V hU hV hUV hinj
+    (AlgebraicGeometry.Scheme.Hom.map_genericPoint_of_injective_appLE f U V hU hV hUV hinj)
   tfae_have 2 → 6 := by
     intro h x
-    obtain ⟨U, V, hxU, hxV, hUV⟩ := f.exists_affineOpens_le_preimage x
+    obtain ⟨U, V, hxU, hxV, hUV⟩ := (AlgebraicGeometry.Scheme.Hom.exists_affineOpens_le_preimage f x)
     apply V.property.stalkMap_injective f x hxV
     intro s hs
     have happ' : f.app V.val s = 0 :=
-      (germ_injective_of_isIntegral X x hxV)
-        (by simpa [Scheme.Hom.germ_stalkMap_apply] using hs)
+      (AlgebraicGeometry.germ_injective_of_isIntegral X x hxV)
+        (by simpa [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply] using hs)
     have happ : f.appLE V.val U.val hUV s = 0 := by
       change X.presheaf.map (homOfLE hUV).op (f.app V.val s) = 0
       rw [happ', map_zero]
@@ -149,9 +151,10 @@ public theorem tfae_isDominant_of_isIntegral
   tfae_have 6 → 5 := fun h => ⟨genericPoint X, h _⟩
   tfae_have 5 → 3 := by
     rintro ⟨x, hx⟩
-    obtain ⟨U, V, hxU, hxV, hUV⟩ := f.exists_affineOpens_le_preimage x
+    obtain ⟨U, V, hxU, hxV, hUV⟩ := (AlgebraicGeometry.Scheme.Hom.exists_affineOpens_le_preimage f x)
     exact ⟨U, V, ⟨⟨x, hxU⟩⟩, ⟨⟨f x, hxV⟩⟩, hUV,
-      f.injective_appLE_of_injective_stalkMap hUV hxU hx⟩
+      (AlgebraicGeometry.Scheme.Hom.injective_appLE_of_injective_stalkMap f hUV hxU hx)⟩
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

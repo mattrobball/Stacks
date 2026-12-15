@@ -106,21 +106,21 @@ variable {W X Y : Scheme.{u}} (f : W ⟶ X) (g : W ⟶ Y) [IsOpenImmersion f] [I
 
 /-- The colimit leg of `AlgebraicGeometry.Scheme.gluePair` at the common open subscheme is `f`
 followed by the first leg. -/
-lemma gluePair_ι_none : colimit.ι (gluePairDiagram f g) none = f ≫ gluePairInl f g :=
-  (colimit.w (gluePairDiagram f g) (WidePushoutShape.Hom.init WalkingPair.left)).symm
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePair_ι_none : colimit.ι (Stacks.AlgebraicGeometry.Scheme.gluePairDiagram f g) none = f ≫ Stacks.AlgebraicGeometry.Scheme.gluePairInl f g :=
+  (colimit.w (Stacks.AlgebraicGeometry.Scheme.gluePairDiagram f g) (WidePushoutShape.Hom.init WalkingPair.left)).symm
 
 /-- An open immersion cutting out an open subscheme has the same range as its inclusion. -/
-private theorem range_base_eq_of_opensRange_eq {M N : Scheme.{u}} (c : M ⟶ N) [IsOpenImmersion c]
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq {M N : Scheme.{u}} (c : M ⟶ N) [IsOpenImmersion c]
     {P : N.Opens} (h : c.opensRange = P) : Set.range c.base = Set.range P.ι.base := by
   rw [← Scheme.Hom.coe_opensRange, h, Scheme.Opens.range_ι]
 
 /-- A morphism whose restriction over an open subscheme of the target is, up to isomorphism, an
 open immersion cutting out exactly the preimage of that open subscheme, restricts to an
 isomorphism over it. -/
-lemma isIso_morphismRestrict_of_opensRange {G T : Scheme.{u}} (θ : G ⟶ T) (P : T.Opens)
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.isIso_morphismRestrict_of_opensRange {G T : Scheme.{u}} (θ : G ⟶ T) (P : T.Opens)
     {A : Scheme.{u}} (j : A ⟶ G) [IsOpenImmersion j] (c : A ≅ P.toScheme)
     (hj : θ ⁻¹ᵁ P = j.opensRange) (hjθ : j ≫ θ = c.hom ≫ P.ι) : IsIso (θ ∣_ P) := by
-  have hr := range_base_eq_of_opensRange_eq j hj.symm
+  have hr := Stacks.AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq j hj.symm
   have hα := IsOpenImmersion.isoOfRangeEq_hom_fac j (θ ⁻¹ᵁ P).ι hr
   have h : θ ∣_ P = (IsOpenImmersion.isoOfRangeEq j (θ ⁻¹ᵁ P).ι hr).inv ≫ c.hom := by
     rw [Iso.eq_inv_comp, ← cancel_mono P.ι, Category.assoc, morphismRestrict_ι,
@@ -133,109 +133,109 @@ section Opens
 variable {T : Scheme.{u}} (A B : T.Opens)
 
 /-- Two open subschemes of a scheme, glued along their intersection. -/
-abbrev gluePairOpens : Scheme.{u} :=
-  gluePair (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpens : Scheme.{u} :=
+  Stacks.AlgebraicGeometry.Scheme.gluePair (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
 
 /-- The leg of `AlgebraicGeometry.Scheme.gluePairOpens` coming from the first open subscheme. -/
-abbrev gluePairOpensInl : A.toScheme ⟶ gluePairOpens A B :=
-  gluePairInl (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl : A.toScheme ⟶ Stacks.AlgebraicGeometry.Scheme.gluePairOpens A B :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInl (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
 
 /-- The leg of `AlgebraicGeometry.Scheme.gluePairOpens` coming from the second open subscheme. -/
-abbrev gluePairOpensInr : B.toScheme ⟶ gluePairOpens A B :=
-  gluePairInr (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr : B.toScheme ⟶ Stacks.AlgebraicGeometry.Scheme.gluePairOpens A B :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInr (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
 
 /-- The canonical morphism from the glueing of two open subschemes to the ambient scheme. -/
-def gluePairOpensDesc : gluePairOpens A B ⟶ T :=
-  gluePairDesc (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
+def _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc : Stacks.AlgebraicGeometry.Scheme.gluePairOpens A B ⟶ T :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairDesc (T.homOfLE (inf_le_left : A ⊓ B ≤ A)) (T.homOfLE (inf_le_right : A ⊓ B ≤ B))
     A.ι B.ι (by rw [T.homOfLE_ι, T.homOfLE_ι])
 
 /-- The canonical morphism restricts to the inclusion of the first open subscheme. -/
 @[reassoc (attr := simp)]
-lemma gluePairOpensInl_desc : gluePairOpensInl A B ≫ gluePairOpensDesc A B = A.ι :=
-  gluePairInl_desc _ _ _ _ _
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl_desc : Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B ≫ Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B = A.ι :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInl_desc _ _ _ _ _
 
 /-- The canonical morphism restricts to the inclusion of the second open subscheme. -/
 @[reassoc (attr := simp)]
-lemma gluePairOpensInr_desc : gluePairOpensInr A B ≫ gluePairOpensDesc A B = B.ι :=
-  gluePairInr_desc _ _ _ _ _
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr_desc : Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B ≫ Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B = B.ι :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInr_desc _ _ _ _ _
 
 /-- The canonical morphism sends a point of the first open subscheme to itself. -/
-lemma gluePairOpensDesc_inl_apply (x : A.toScheme) :
-    gluePairOpensDesc A B (gluePairOpensInl A B x) = A.ι x := by
-  rw [← Scheme.Hom.comp_apply, gluePairOpensInl_desc]
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inl_apply (x : A.toScheme) :
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B x) = A.ι x := by
+  rw [← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl_desc]
 
 /-- The canonical morphism sends a point of the second open subscheme to itself. -/
-lemma gluePairOpensDesc_inr_apply (y : B.toScheme) :
-    gluePairOpensDesc A B (gluePairOpensInr A B y) = B.ι y := by
-  rw [← Scheme.Hom.comp_apply, gluePairOpensInr_desc]
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inr_apply (y : B.toScheme) :
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B y) = B.ι y := by
+  rw [← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr_desc]
 
 /-- A point of an open subscheme lying in a smaller open subset comes from that smaller open
 subscheme. -/
-private theorem exists_homOfLE_apply_eq {A C : T.Opens} (h : C ≤ A) (x : A.toScheme)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_homOfLE_apply_eq {A C : T.Opens} (h : C ≤ A) (x : A.toScheme)
     (hx : A.ι x ∈ (C : Set ↥T)) : ∃ w : C.toScheme, T.homOfLE h w = x := by
   obtain ⟨w, hw⟩ := C.range_ι.symm.subset hx
   exact ⟨w, A.ι.isOpenEmbedding.injective (by rw [← Scheme.Hom.comp_apply, T.homOfLE_ι, hw])⟩
 
 /-- The preimage of `A` under the canonical morphism is the image of the first leg. -/
-lemma preimage_gluePairOpensDesc_left :
-    gluePairOpensDesc A B ⁻¹ᵁ A = (gluePairOpensInl A B).opensRange := by
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.preimage_gluePairOpensDesc_left :
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B ⁻¹ᵁ A = (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B).opensRange := by
   refine TopologicalSpace.Opens.ext (subset_antisymm ?_ ?_)
   · rintro u hu
-    obtain ⟨x, rfl⟩ | ⟨y, rfl⟩ := gluePair_jointly_surjective _ _ u
+    obtain ⟨x, rfl⟩ | ⟨y, rfl⟩ := Stacks.AlgebraicGeometry.Scheme.gluePair_jointly_surjective _ _ u
     · exact ⟨x, rfl⟩
-    · have hu' : gluePairOpensDesc A B (gluePairOpensInr A B y) ∈ (A : Set ↥T) := hu
-      rw [gluePairOpensDesc_inr_apply] at hu'
-      obtain ⟨w, hy⟩ := exists_homOfLE_apply_eq (inf_le_right : A ⊓ B ≤ B) y
+    · have hu' : Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B y) ∈ (A : Set ↥T) := hu
+      rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inr_apply] at hu'
+      obtain ⟨w, hy⟩ := Stacks.AlgebraicGeometry.Scheme.exists_homOfLE_apply_eq (inf_le_right : A ⊓ B ≤ B) y
         (show B.ι y ∈ ((A ⊓ B : T.Opens) : Set ↥T) from ⟨hu', B.range_ι.subset ⟨y, rfl⟩⟩)
       exact ⟨T.homOfLE (inf_le_left : A ⊓ B ≤ A) w, by
-        rw [← Scheme.Hom.comp_apply, gluePair_condition, Scheme.Hom.comp_apply, hy]⟩
+        rw [← Scheme.Hom.comp_apply, Stacks.AlgebraicGeometry.Scheme.gluePair_condition, Scheme.Hom.comp_apply, hy]⟩
   · rintro u ⟨x, rfl⟩
-    change gluePairOpensDesc A B (gluePairOpensInl A B x) ∈ (A : Set ↥T)
-    rw [gluePairOpensDesc_inl_apply]
+    change Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B x) ∈ (A : Set ↥T)
+    rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inl_apply]
     exact A.range_ι.subset ⟨x, rfl⟩
 
 /-- The preimage of `B` under the canonical morphism is the image of the second leg. -/
-lemma preimage_gluePairOpensDesc_right :
-    gluePairOpensDesc A B ⁻¹ᵁ B = (gluePairOpensInr A B).opensRange := by
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.preimage_gluePairOpensDesc_right :
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B ⁻¹ᵁ B = (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B).opensRange := by
   refine TopologicalSpace.Opens.ext (subset_antisymm ?_ ?_)
   · rintro u hu
-    obtain ⟨x, rfl⟩ | ⟨y, rfl⟩ := gluePair_jointly_surjective _ _ u
-    · have hu' : gluePairOpensDesc A B (gluePairOpensInl A B x) ∈ (B : Set ↥T) := hu
-      rw [gluePairOpensDesc_inl_apply] at hu'
-      obtain ⟨w, hx⟩ := exists_homOfLE_apply_eq (inf_le_left : A ⊓ B ≤ A) x
+    obtain ⟨x, rfl⟩ | ⟨y, rfl⟩ := Stacks.AlgebraicGeometry.Scheme.gluePair_jointly_surjective _ _ u
+    · have hu' : Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B x) ∈ (B : Set ↥T) := hu
+      rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inl_apply] at hu'
+      obtain ⟨w, hx⟩ := Stacks.AlgebraicGeometry.Scheme.exists_homOfLE_apply_eq (inf_le_left : A ⊓ B ≤ A) x
         (show A.ι x ∈ ((A ⊓ B : T.Opens) : Set ↥T) from ⟨A.range_ι.subset ⟨x, rfl⟩, hu'⟩)
       exact ⟨T.homOfLE (inf_le_right : A ⊓ B ≤ B) w, by
-        rw [← Scheme.Hom.comp_apply, ← gluePair_condition, Scheme.Hom.comp_apply, hx]⟩
+        rw [← Scheme.Hom.comp_apply, ← Stacks.AlgebraicGeometry.Scheme.gluePair_condition, Scheme.Hom.comp_apply, hx]⟩
     · exact ⟨y, rfl⟩
   · rintro u ⟨y, rfl⟩
-    change gluePairOpensDesc A B (gluePairOpensInr A B y) ∈ (B : Set ↥T)
-    rw [gluePairOpensDesc_inr_apply]
+    change Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B y) ∈ (B : Set ↥T)
+    rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc_inr_apply]
     exact B.range_ι.subset ⟨y, rfl⟩
 
 /-- **A scheme is glued from two open subschemes covering it.** -/
-lemma isIso_gluePairOpensDesc (hAB : A ⊔ B = ⊤) : IsIso (gluePairOpensDesc A B) := by
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.isIso_gluePairOpensDesc (hAB : A ⊔ B = ⊤) : IsIso (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B) := by
   rw [← MorphismProperty.isomorphisms.iff]
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme.{u})
     (fun b : Bool ↦ bif b then A else B) (by rw [iSup_bool_eq]; exact hAB) fun b ↦ ?_
   rw [MorphismProperty.isomorphisms.iff]
   cases b
-  · exact isIso_morphismRestrict_of_opensRange _ B (gluePairOpensInr A B) (Iso.refl _)
-      (preimage_gluePairOpensDesc_right A B) (by rw [gluePairOpensInr_desc, Iso.refl_hom,
+  · exact Stacks.AlgebraicGeometry.Scheme.isIso_morphismRestrict_of_opensRange _ B (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr A B) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.Scheme.preimage_gluePairOpensDesc_right A B) (by rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr_desc, Iso.refl_hom,
         Category.id_comp])
-  · exact isIso_morphismRestrict_of_opensRange _ A (gluePairOpensInl A B) (Iso.refl _)
-      (preimage_gluePairOpensDesc_left A B) (by rw [gluePairOpensInl_desc, Iso.refl_hom,
+  · exact Stacks.AlgebraicGeometry.Scheme.isIso_morphismRestrict_of_opensRange _ A (Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl A B) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.Scheme.preimage_gluePairOpensDesc_left A B) (by rw [Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl_desc, Iso.refl_hom,
         Category.id_comp])
 
 /-- **A scheme is glued from two open subschemes covering it**, as an isomorphism. -/
-def gluePairOpensDescIso (hAB : A ⊔ B = ⊤) : gluePairOpens A B ≅ T :=
-  letI := isIso_gluePairOpensDesc A B hAB
-  asIso (gluePairOpensDesc A B)
+def _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso (hAB : A ⊔ B = ⊤) : Stacks.AlgebraicGeometry.Scheme.gluePairOpens A B ≅ T :=
+  letI := Stacks.AlgebraicGeometry.Scheme.isIso_gluePairOpensDesc A B hAB
+  asIso (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B)
 
 /-- The forward map of `AlgebraicGeometry.Scheme.gluePairOpensDescIso` is the canonical
 morphism. -/
 @[simp]
-lemma gluePairOpensDescIso_hom (hAB : A ⊔ B = ⊤) :
-    (gluePairOpensDescIso A B hAB).hom = gluePairOpensDesc A B := rfl
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso_hom (hAB : A ⊔ B = ⊤) :
+    (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso A B hAB).hom = Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B := rfl
 
 end Opens
 
@@ -246,15 +246,15 @@ variable {W' X' Y' : Scheme.{u}} (f' : W' ⟶ X') (g' : W' ⟶ Y')
 
 /-- An isomorphism of glueing data induces an isomorphism of the glueings.  Since the glueing is
 a locally directed colimit of a wide span, no cocycle condition enters. -/
-def gluePairCongr (eW : W ≅ W') (eX : X ≅ X') (eY : Y ≅ Y')
+def _root_.Stacks.AlgebraicGeometry.Scheme.gluePairCongr (eW : W ≅ W') (eX : X ≅ X') (eY : Y ≅ Y')
     (hf : f ≫ eX.hom = eW.hom ≫ f') (hg : g ≫ eY.hom = eW.hom ≫ g') :
-    gluePair f g ≅ gluePair f' g' where
-  hom := gluePairMap eW.hom eX.hom eY.hom hf hg
-  inv := gluePairMap eW.inv eX.inv eY.inv
+    Stacks.AlgebraicGeometry.Scheme.gluePair f g ≅ Stacks.AlgebraicGeometry.Scheme.gluePair f' g' where
+  hom := Stacks.AlgebraicGeometry.Scheme.gluePairMap eW.hom eX.hom eY.hom hf hg
+  inv := Stacks.AlgebraicGeometry.Scheme.gluePairMap eW.inv eX.inv eY.inv
     (by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]; exact hf.symm)
     (by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]; exact hg.symm)
-  hom_inv_id := gluePair_hom_ext f g (by simp) (by simp)
-  inv_hom_id := gluePair_hom_ext f' g' (by simp) (by simp)
+  hom_inv_id := Stacks.AlgebraicGeometry.Scheme.gluePair_hom_ext f g (by simp) (by simp)
+  inv_hom_id := Stacks.AlgebraicGeometry.Scheme.gluePair_hom_ext f' g' (by simp) (by simp)
 
 variable (iW : W ≅ W') (iX : X ≅ X') (iY : Y ≅ Y') (hf' : f ≫ iX.hom = iW.hom ≫ f')
   (hg' : g ≫ iY.hom = iW.hom ≫ g')
@@ -262,18 +262,18 @@ variable (iW : W ≅ W') (iX : X ≅ X') (iY : Y ≅ Y') (hf' : f ≫ iX.hom = i
 /-- The inverse of `AlgebraicGeometry.Scheme.gluePairCongr` on the first leg is the inverse of
 the isomorphism of first pieces followed by the first leg. -/
 @[reassoc (attr := simp)]
-lemma gluePairInl_gluePairCongr_inv :
-    gluePairInl f' g' ≫ (gluePairCongr f g f' g' iW iX iY hf' hg').inv =
-      iX.inv ≫ gluePairInl f g :=
-  gluePairInl_desc _ _ _ _ _
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairInl_gluePairCongr_inv :
+    Stacks.AlgebraicGeometry.Scheme.gluePairInl f' g' ≫ (Stacks.AlgebraicGeometry.Scheme.gluePairCongr f g f' g' iW iX iY hf' hg').inv =
+      iX.inv ≫ Stacks.AlgebraicGeometry.Scheme.gluePairInl f g :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInl_desc _ _ _ _ _
 
 /-- The inverse of `AlgebraicGeometry.Scheme.gluePairCongr` on the second leg is the inverse of
 the isomorphism of second pieces followed by the second leg. -/
 @[reassoc (attr := simp)]
-lemma gluePairInr_gluePairCongr_inv :
-    gluePairInr f' g' ≫ (gluePairCongr f g f' g' iW iX iY hf' hg').inv =
-      iY.inv ≫ gluePairInr f g :=
-  gluePairInr_desc _ _ _ _ _
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.gluePairInr_gluePairCongr_inv :
+    Stacks.AlgebraicGeometry.Scheme.gluePairInr f' g' ≫ (Stacks.AlgebraicGeometry.Scheme.gluePairCongr f g f' g' iW iX iY hf' hg').inv =
+      iY.inv ≫ Stacks.AlgebraicGeometry.Scheme.gluePairInr f g :=
+  Stacks.AlgebraicGeometry.Scheme.gluePairInr_desc _ _ _ _ _
 
 section OpensCover
 
@@ -288,41 +288,41 @@ variable {T U : Scheme.{u}} {P₁ P₂ : T.Opens} (hP : P₁ ⊔ P₂ = ⊤) {A 
 /-- **Two schemes covered by two open subschemes each are isomorphic** as soon as the two pieces
 and their overlap are isomorphic compatibly with the inclusions.  No cocycle condition enters,
 because the glueing of a pair along an open subscheme is a locally directed colimit. -/
-def isoOfOpensCover : T ≅ U :=
-  (gluePairOpensDescIso P₁ P₂ hP).symm ≪≫
-    (gluePairCongr (U.homOfLE (inf_le_left : A ⊓ B ≤ A))
+def _root_.Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover : T ≅ U :=
+  (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso P₁ P₂ hP).symm ≪≫
+    (Stacks.AlgebraicGeometry.Scheme.gluePairCongr (U.homOfLE (inf_le_left : A ⊓ B ≤ A))
       (U.homOfLE (inf_le_right : A ⊓ B ≤ B)) (T.homOfLE (inf_le_left : P₁ ⊓ P₂ ≤ P₁))
       (T.homOfLE (inf_le_right : P₁ ⊓ P₂ ≤ P₂)) δW δ₁ δ₂ h₁ h₂).symm ≪≫
-    gluePairOpensDescIso A B hAB
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso A B hAB
 
 /-- The forward map of `AlgebraicGeometry.Scheme.isoOfOpensCover`, as a composite through the
 glueings of the two covers. -/
-lemma isoOfOpensCover_hom : (isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom =
-    (gluePairOpensDescIso P₁ P₂ hP).inv ≫
-      (gluePairCongr (U.homOfLE (inf_le_left : A ⊓ B ≤ A))
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover_hom : (Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom =
+    (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso P₁ P₂ hP).inv ≫
+      (Stacks.AlgebraicGeometry.Scheme.gluePairCongr (U.homOfLE (inf_le_left : A ⊓ B ≤ A))
         (U.homOfLE (inf_le_right : A ⊓ B ≤ B)) (T.homOfLE (inf_le_left : P₁ ⊓ P₂ ≤ P₁))
         (T.homOfLE (inf_le_right : P₁ ⊓ P₂ ≤ P₂)) δW δ₁ δ₂ h₁ h₂).inv ≫
-      gluePairOpensDesc A B := rfl
+      Stacks.AlgebraicGeometry.Scheme.gluePairOpensDesc A B := rfl
 
 /-- On `P₁`, the isomorphism `AlgebraicGeometry.Scheme.isoOfOpensCover` is `δ₁⁻¹` followed by
 the inclusion of `A`. -/
-lemma ι_isoOfOpensCover_hom_left :
-    P₁.ι ≫ (isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom = δ₁.inv ≫ A.ι := by
-  have hι : P₁.ι ≫ (gluePairOpensDescIso P₁ P₂ hP).inv = gluePairOpensInl P₁ P₂ := by
-    rw [← gluePairOpensInl_desc P₁ P₂, ← gluePairOpensDescIso_hom P₁ P₂ hP, Category.assoc,
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.ι_isoOfOpensCover_hom_left :
+    P₁.ι ≫ (Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom = δ₁.inv ≫ A.ι := by
+  have hι : P₁.ι ≫ (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso P₁ P₂ hP).inv = Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl P₁ P₂ := by
+    rw [← Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl_desc P₁ P₂, ← Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso_hom P₁ P₂ hP, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
-  rw [isoOfOpensCover_hom, ← Category.assoc, hι, gluePairInl_gluePairCongr_inv_assoc,
-    gluePairOpensInl_desc]
+  rw [Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover_hom, ← Category.assoc, hι, Stacks.AlgebraicGeometry.Scheme.gluePairInl_gluePairCongr_inv_assoc,
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensInl_desc]
 
 /-- On `P₂`, the isomorphism `AlgebraicGeometry.Scheme.isoOfOpensCover` is `δ₂⁻¹` followed by
 the inclusion of `B`. -/
-lemma ι_isoOfOpensCover_hom_right :
-    P₂.ι ≫ (isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom = δ₂.inv ≫ B.ι := by
-  have hι : P₂.ι ≫ (gluePairOpensDescIso P₁ P₂ hP).inv = gluePairOpensInr P₁ P₂ := by
-    rw [← gluePairOpensInr_desc P₁ P₂, ← gluePairOpensDescIso_hom P₁ P₂ hP, Category.assoc,
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.ι_isoOfOpensCover_hom_right :
+    P₂.ι ≫ (Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover hP hAB δ₁ δ₂ δW h₁ h₂).hom = δ₂.inv ≫ B.ι := by
+  have hι : P₂.ι ≫ (Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso P₁ P₂ hP).inv = Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr P₁ P₂ := by
+    rw [← Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr_desc P₁ P₂, ← Stacks.AlgebraicGeometry.Scheme.gluePairOpensDescIso_hom P₁ P₂ hP, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
-  rw [isoOfOpensCover_hom, ← Category.assoc, hι, gluePairInr_gluePairCongr_inv_assoc,
-    gluePairOpensInr_desc]
+  rw [Stacks.AlgebraicGeometry.Scheme.isoOfOpensCover_hom, ← Category.assoc, hι, Stacks.AlgebraicGeometry.Scheme.gluePairInr_gluePairCongr_inv_assoc,
+    Stacks.AlgebraicGeometry.Scheme.gluePairOpensInr_desc]
 
 end OpensCover
 
@@ -332,7 +332,7 @@ end AlgebraicGeometry.Scheme
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}}
 
@@ -340,25 +340,25 @@ variable {X Y : Scheme.{u}}
 are.** -/
 theorem etale_gluePairDesc {W V₁ V₂ : Scheme.{u}} (i₁ : W ⟶ V₁) (i₂ : W ⟶ V₂)
     [IsOpenImmersion i₁] [IsOpenImmersion i₂] (q₁ : V₁ ⟶ Y) (q₂ : V₂ ⟶ Y) [Etale q₁] [Etale q₂]
-    (h : i₁ ≫ q₁ = i₂ ≫ q₂) : Etale (gluePairDesc i₁ i₂ q₁ q₂ h) := by
+    (h : i₁ ≫ q₁ = i₂ ≫ q₂) : Etale (AlgebraicGeometry.Scheme.gluePairDesc i₁ i₂ q₁ q₂ h) := by
   have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource
   have key : ∀ i : WidePushoutShape WalkingPair,
-      Etale (colimit.ι (gluePairDiagram i₁ i₂) i ≫ gluePairDesc i₁ i₂ q₁ q₂ h) := by
+      Etale (colimit.ι (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂) i ≫ AlgebraicGeometry.Scheme.gluePairDesc i₁ i₂ q₁ q₂ h) := by
     rintro (_ | b)
-    · rw [gluePair_ι_none, Category.assoc, gluePairInl_desc]
+    · rw [AlgebraicGeometry.Scheme.gluePair_ι_none, Category.assoc, AlgebraicGeometry.Scheme.gluePairInl_desc]
       infer_instance
     · cases b
-      · rw [show colimit.ι (gluePairDiagram i₁ i₂) (some WalkingPair.left) ≫
-            gluePairDesc i₁ i₂ q₁ q₂ h = q₁ from gluePairInl_desc i₁ i₂ q₁ q₂ h]
+      · rw [show colimit.ι (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂) (some WalkingPair.left) ≫
+            AlgebraicGeometry.Scheme.gluePairDesc i₁ i₂ q₁ q₂ h = q₁ from AlgebraicGeometry.Scheme.gluePairInl_desc i₁ i₂ q₁ q₂ h]
         infer_instance
-      · rw [show colimit.ι (gluePairDiagram i₁ i₂) (some WalkingPair.right) ≫
-            gluePairDesc i₁ i₂ q₁ q₂ h = q₂ from gluePairInr_desc i₁ i₂ q₁ q₂ h]
+      · rw [show colimit.ι (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂) (some WalkingPair.right) ≫
+            AlgebraicGeometry.Scheme.gluePairDesc i₁ i₂ q₁ q₂ h = q₂ from AlgebraicGeometry.Scheme.gluePairInr_desc i₁ i₂ q₁ q₂ h]
         infer_instance
-  have hf : ∀ i, (Scheme.IsLocallyDirected.openCover (gluePairDiagram i₁ i₂)).f i =
-      colimit.ι (gluePairDiagram i₁ i₂) i := fun _ ↦ rfl
+  have hf : ∀ i, (Scheme.IsLocallyDirected.openCover (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂)).f i =
+      colimit.ι (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂) i := fun _ ↦ rfl
   refine IsZariskiLocalAtSource.of_openCover
-    (Scheme.IsLocallyDirected.openCover (gluePairDiagram i₁ i₂)) fun i ↦ ?_
+    (Scheme.IsLocallyDirected.openCover (AlgebraicGeometry.Scheme.gluePairDiagram i₁ i₂)) fun i ↦ ?_
   rw [hf]
   exact key i
 
@@ -421,21 +421,21 @@ section Glue
 let the base change of `q : V ⟶ Y` be identified with an open subscheme `A` of a scheme `U` over
 `X`.  Then every open subscheme `C` of `U` contained in `A` is cut out by an open subscheme `Z` of
 `V`, and the base change of `Z` is identified with `C`. -/
-lemma exists_opens_overlap_iso (f : X ⟶ Y) [UniversalHomeomorphism f] {U V : Scheme.{u}}
+lemma exists_opens_overlap_iso (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] {U V : Scheme.{u}}
     (q : V ⟶ Y) {A C : U.Opens} (hC : C ≤ A) (e : pullback q f ≅ A.toScheme) :
     ∃ (Z : V.Opens) (t : pullback (Z.ι ≫ q) f ≅ C.toScheme),
       t.hom ≫ C.ι = baseChangeOver f q (Z.ι ≫ q) Z.ι rfl ≫ e.hom ≫ A.ι := by
-  have : UniversalHomeomorphism (pullback.fst q f) := by
-    rw [universalHomeomorphism_iff]
+  have : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst q f) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback q f).flip ((universalHomeomorphism_iff f).mp inferInstance)
+      (IsPullback.of_hasPullback q f).flip ((AlgebraicGeometry.universalHomeomorphism_iff f).mp inferInstance)
   obtain ⟨Z, hZ, -⟩ := exists_opens_preimage_eq_of_universalHomeomorphism
     (pullback.fst q f) ((e.hom ≫ A.ι) ⁻¹ᵁ C)
   have hrange : (baseChangeOver f q (Z.ι ≫ q) Z.ι rfl ≫ e.hom ≫ A.ι).opensRange = C := by
     rw [Scheme.Hom.opensRange_comp, opensRange_baseChangeOver, Scheme.Opens.opensRange_ι, hZ,
       Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Hom.opensRange_comp_of_isIso,
       Scheme.Opens.opensRange_ι, inf_eq_right.mpr hC]
-  exact ⟨Z, IsOpenImmersion.isoOfRangeEq _ C.ι (range_base_eq_of_opensRange_eq _ hrange),
+  exact ⟨Z, IsOpenImmersion.isoOfRangeEq _ C.ι (AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq _ hrange),
     IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _⟩
 
 /-- **Assembling an identification of a base change out of two overlapping pieces.**  Let `U` be
@@ -452,9 +452,9 @@ lemma exists_pullback_iso_of_opens (f : X ⟶ Y) {U V : Scheme.{u}} (p : U ⟶ X
     (hc₂ : U.homOfLE (inf_le_right : A ⊓ B ≤ B) ≫ c₂ = cW)
     (hp₁ : c₁ ≫ pullback.snd q f = A.ι ≫ p) (hp₂ : c₂ ≫ pullback.snd q f = B.ι ≫ p) :
     ∃ e : pullback q f ≅ U, e.hom ≫ p = pullback.snd q f := by
-  have hrr₁ := range_base_eq_of_opensRange_eq c₁ hr₁
-  have hrr₂ := range_base_eq_of_opensRange_eq c₂ hr₂
-  have hrrW := range_base_eq_of_opensRange_eq cW hrW
+  have hrr₁ := AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq c₁ hr₁
+  have hrr₂ := AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq c₂ hr₂
+  have hrrW := AlgebraicGeometry.Scheme.range_base_eq_of_opensRange_eq cW hrW
   have hf₁ := IsOpenImmersion.isoOfRangeEq_hom_fac c₁ P₁.ι hrr₁
   have hf₂ := IsOpenImmersion.isoOfRangeEq_hom_fac c₂ P₂.ι hrr₂
   have hfW := IsOpenImmersion.isoOfRangeEq_hom_fac cW (P₁ ⊓ P₂).ι hrrW
@@ -468,17 +468,17 @@ lemma exists_pullback_iso_of_opens (f : X ⟶ Y) {U V : Scheme.{u}} (p : U ⟶ X
     simp only [Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac, Scheme.homOfLE_ι, hfW, hc]
   have h₁ := hle c₁ hrr₁ inf_le_left inf_le_left hc₁
   have h₂ := hle c₂ hrr₂ inf_le_right inf_le_right hc₂
-  refine ⟨Scheme.isoOfOpensCover hP hAB (IsOpenImmersion.isoOfRangeEq c₁ P₁.ι hrr₁)
+  refine ⟨AlgebraicGeometry.Scheme.isoOfOpensCover hP hAB (IsOpenImmersion.isoOfRangeEq c₁ P₁.ι hrr₁)
     (IsOpenImmersion.isoOfRangeEq c₂ P₂.ι hrr₂)
     (IsOpenImmersion.isoOfRangeEq cW (P₁ ⊓ P₂).ι hrrW) h₁ h₂, ?_⟩
-  have := Scheme.isIso_gluePairOpensDesc P₁ P₂ hP
-  rw [← cancel_epi (Scheme.gluePairOpensDesc P₁ P₂)]
-  refine Scheme.gluePair_hom_ext _ _ ?_ ?_
-  · simp only [← Category.assoc, Scheme.gluePairOpensInl_desc]
-    rw [Scheme.ι_isoOfOpensCover_hom_left, Category.assoc, ← hp₁, ← Category.assoc,
+  have := AlgebraicGeometry.Scheme.isIso_gluePairOpensDesc P₁ P₂ hP
+  rw [← cancel_epi (AlgebraicGeometry.Scheme.gluePairOpensDesc P₁ P₂)]
+  refine AlgebraicGeometry.Scheme.gluePair_hom_ext _ _ ?_ ?_
+  · simp only [← Category.assoc, AlgebraicGeometry.Scheme.gluePairOpensInl_desc]
+    rw [AlgebraicGeometry.Scheme.ι_isoOfOpensCover_hom_left, Category.assoc, ← hp₁, ← Category.assoc,
       (Iso.inv_comp_eq _).mpr hf₁.symm]
-  · simp only [← Category.assoc, Scheme.gluePairOpensInr_desc]
-    rw [Scheme.ι_isoOfOpensCover_hom_right, Category.assoc, ← hp₂, ← Category.assoc,
+  · simp only [← Category.assoc, AlgebraicGeometry.Scheme.gluePairOpensInr_desc]
+    rw [AlgebraicGeometry.Scheme.ι_isoOfOpensCover_hom_right, Category.assoc, ← hp₂, ← Category.assoc,
       (Iso.inv_comp_eq _).mpr hf₂.symm]
 
 /-- The identification of the overlap with a base change is compatible with the projection to the
@@ -506,7 +506,7 @@ The hypotheses and the conclusion are in the elementary form consumed by
 `Stacks.Etale.essSurj_etalePullback_of_forall_exists_pullback_iso`.  Nothing is assumed about the
 overlap: it is descended from either piece, and the two descents are identified by the rigidity
 of `Stacks.Etale.exists_iso_of_pullback_iso`, so no cocycle condition has to be checked. -/
-theorem exists_etale_pullback_iso_of_sup_opens (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_sup_opens (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U : Scheme.{u}} (p : U ⟶ X) (A B : U.Opens) (hAB : A ⊔ B = ⊤)
     (h₁ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ A.toScheme),
       e.hom ≫ (A.ι ≫ p) = pullback.snd q f)
@@ -530,37 +530,37 @@ theorem exists_etale_pullback_iso_of_sup_opens (f : X ⟶ Y) [UniversalHomeomorp
       t₁.hom ≫ t₂.inv ≫ pullback.fst (Z₂.ι ≫ q₂) f := by
     rw [hdfst, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   have hcompat : Z₁.ι ≫ q₁ = (d.hom ≫ Z₂.ι) ≫ q₂ := by rw [Category.assoc]; exact hdq.symm
-  have hn₁ : gluePairInl Z₁.ι (d.hom ≫ Z₂.ι) ≫
-      gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = q₁ := gluePairInl_desc _ _ _ _ _
-  have hn₂ : gluePairInr Z₁.ι (d.hom ≫ Z₂.ι) ≫
-      gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = q₂ := gluePairInr_desc _ _ _ _ _
-  have hnW : (Z₁.ι ≫ gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) ≫
-      gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = Z₁.ι ≫ q₁ := by
+  have hn₁ : AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι) ≫
+      AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = q₁ := AlgebraicGeometry.Scheme.gluePairInl_desc _ _ _ _ _
+  have hn₂ : AlgebraicGeometry.Scheme.gluePairInr Z₁.ι (d.hom ≫ Z₂.ι) ≫
+      AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = q₂ := AlgebraicGeometry.Scheme.gluePairInr_desc _ _ _ _ _
+  have hnW : (Z₁.ι ≫ AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) ≫
+      AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat = Z₁.ι ≫ q₁ := by
     rw [Category.assoc, hn₁]
   -- the two pieces, as open subschemes of the base change of the glueing
   have hA := (Iso.inv_comp_eq e₁).mpr he₁.symm
   have hB := (Iso.inv_comp_eq e₂).mpr he₂.symm
-  refine ⟨gluePair Z₁.ι (d.hom ≫ Z₂.ι), gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat,
+  refine ⟨AlgebraicGeometry.Scheme.gluePair Z₁.ι (d.hom ≫ Z₂.ι), AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat,
     etale_gluePairDesc _ _ _ _ hcompat, ?_⟩
   obtain ⟨E, hE⟩ := exists_pullback_iso_of_opens f p
-      (gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) hAB
-      (P₁ := pullback.fst (gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) f ⁻¹ᵁ
-        (gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)).opensRange)
-      (P₂ := pullback.fst (gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) f ⁻¹ᵁ
-        (gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)).opensRange)
+      (AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) hAB
+      (P₁ := pullback.fst (AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) f ⁻¹ᵁ
+        (AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)).opensRange)
+      (P₂ := pullback.fst (AlgebraicGeometry.Scheme.gluePairDesc Z₁.ι (d.hom ≫ Z₂.ι) q₁ q₂ hcompat) f ⁻¹ᵁ
+        (AlgebraicGeometry.Scheme.gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)).opensRange)
       (by
-        change pullback.fst _ f ⁻¹ᵁ ((gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)).opensRange ⊔
-          (gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)).opensRange) = ⊤
-        rw [gluePair_opensRange_sup]
+        change pullback.fst _ f ⁻¹ᵁ ((AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)).opensRange ⊔
+          (AlgebraicGeometry.Scheme.gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)).opensRange) = ⊤
+        rw [AlgebraicGeometry.Scheme.gluePair_opensRange_sup]
         rfl)
-      (e₁.inv ≫ baseChangeOver f _ q₁ (gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) hn₁)
-      (e₂.inv ≫ baseChangeOver f _ q₂ (gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)) hn₂)
-      (t₁.inv ≫ baseChangeOver f _ (Z₁.ι ≫ q₁) (Z₁.ι ≫ gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) hnW)
+      (e₁.inv ≫ baseChangeOver f _ q₁ (AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) hn₁)
+      (e₂.inv ≫ baseChangeOver f _ q₂ (AlgebraicGeometry.Scheme.gluePairInr Z₁.ι (d.hom ≫ Z₂.ι)) hn₂)
+      (t₁.inv ≫ baseChangeOver f _ (Z₁.ι ≫ q₁) (Z₁.ι ≫ AlgebraicGeometry.Scheme.gluePairInl Z₁.ι (d.hom ≫ Z₂.ι)) hnW)
       (by rw [Scheme.Hom.opensRange_comp_of_isIso, opensRange_baseChangeOver])
       (by rw [Scheme.Hom.opensRange_comp_of_isIso, opensRange_baseChangeOver])
       (by
         rw [Scheme.Hom.opensRange_comp_of_isIso, opensRange_baseChangeOver,
-          ← gluePair_opensRange_inf]
+          ← AlgebraicGeometry.Scheme.gluePair_opensRange_inf]
         rfl)
       (by
         refine pullback.hom_ext ?_ ?_
@@ -574,7 +574,7 @@ theorem exists_etale_pullback_iso_of_sup_opens (f : X ⟶ Y) [UniversalHomeomorp
         · simp only [Category.assoc, baseChangeOver_fst]
           rw [← Category.assoc (U.homOfLE _), hkey₂]
           simp only [Category.assoc, baseChangeOver_fst_assoc]
-          rw [gluePair_condition]
+          rw [AlgebraicGeometry.Scheme.gluePair_condition]
           simp only [Category.assoc]
           rw [← Category.assoc (pullback.fst (Z₁.ι ≫ q₁) f) d.hom, hdfst']
           simp only [Category.assoc]
@@ -598,7 +598,7 @@ private theorem exists_etale_pullback_iso_opensRange (f : X ⟶ Y) {U U' : Schem
 
 /-- **The essential image of base change on étale schemes is closed under glueing along an open
 subscheme**, stated for a pair of open immersions whose images cover. -/
-theorem exists_etale_pullback_iso_of_sup_opensRange (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_sup_opensRange (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {U U₁ U₂ : Scheme.{u}} (p : U ⟶ X) (j₁ : U₁ ⟶ U) (j₂ : U₂ ⟶ U)
     [IsOpenImmersion j₁] [IsOpenImmersion j₂]
     (hj : j₁.opensRange ⊔ j₂.opensRange = ⊤)
@@ -620,17 +620,17 @@ base change along `f` of a scheme étale over `Y`, then so is the glueing of `U�
 
 Nothing is assumed about `W`: its descent is read off either piece, and the two readings are
 identified by rigidity, so there is no cocycle condition. -/
-theorem exists_etale_pullback_iso_of_gluePair (f : X ⟶ Y) [UniversalHomeomorphism f]
+theorem exists_etale_pullback_iso_of_gluePair (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
     {W U₁ U₂ : Scheme.{u}} (i₁ : W ⟶ U₁) (i₂ : W ⟶ U₂)
-    [IsOpenImmersion i₁] [IsOpenImmersion i₂] (p : gluePair i₁ i₂ ⟶ X)
+    [IsOpenImmersion i₁] [IsOpenImmersion i₂] (p : AlgebraicGeometry.Scheme.gluePair i₁ i₂ ⟶ X)
     (h₁ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U₁),
-      e.hom ≫ (gluePairInl i₁ i₂ ≫ p) = pullback.snd q f)
+      e.hom ≫ (AlgebraicGeometry.Scheme.gluePairInl i₁ i₂ ≫ p) = pullback.snd q f)
     (h₂ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U₂),
-      e.hom ≫ (gluePairInr i₁ i₂ ≫ p) = pullback.snd q f) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ gluePair i₁ i₂),
+      e.hom ≫ (AlgebraicGeometry.Scheme.gluePairInr i₁ i₂ ≫ p) = pullback.snd q f) :
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ AlgebraicGeometry.Scheme.gluePair i₁ i₂),
       e.hom ≫ p = pullback.snd q f :=
-  exists_etale_pullback_iso_of_sup_opensRange f p (gluePairInl i₁ i₂) (gluePairInr i₁ i₂)
-    (gluePair_opensRange_sup i₁ i₂) h₁ h₂
+  exists_etale_pullback_iso_of_sup_opensRange f p (AlgebraicGeometry.Scheme.gluePairInl i₁ i₂) (AlgebraicGeometry.Scheme.gluePairInr i₁ i₂)
+    (AlgebraicGeometry.Scheme.gluePair_opensRange_sup i₁ i₂) h₁ h₂
 
 end Glue
 

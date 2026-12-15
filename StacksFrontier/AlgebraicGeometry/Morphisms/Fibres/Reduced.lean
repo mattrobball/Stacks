@@ -41,6 +41,7 @@ is taken over the appropriate residue field at each point.
 * [Stacks Project, Tag 0576](https://stacks.math.columbia.edu/tag/0576)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -49,6 +50,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma nontrivial_tensor_of_free {R K L M : Type*} [CommRing R]
     [Field K] [Field L] [AddCommGroup M] [Module R M] [Algebra R K] [Algebra R L]
@@ -73,13 +75,13 @@ private lemma not_isReduced_of_nilpotent_mul_ne_zero {B : Type*} [CommRing B]
 
 private lemma isReduced_affine_fiber_iff {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] (p : PrimeSpectrum R) :
-    IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p) ↔
+    AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p) ↔
       _root_.IsReduced (p.asIdeal.Fiber S) := by
-  let h : (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p ≅
-      Spec (.of (p.asIdeal.Fiber S)) := asIso (Spec.fiberToSpecResidueFieldIso R S p).hom.left
-  have he := affine_isReduced_iff (CommRingCat.of (p.asIdeal.Fiber S))
-  exact ⟨fun hr => he.mp (ObjectProperty.prop_of_iso IsReduced h hr),
-    fun hr => ObjectProperty.prop_of_iso IsReduced h.symm (he.mpr hr)⟩
+  let h : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber p ≅
+      AlgebraicGeometry.Spec (.of (p.asIdeal.Fiber S)) := asIso (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso R S p).hom.left
+  have he := AlgebraicGeometry.affine_isReduced_iff (CommRingCat.of (p.asIdeal.Fiber S))
+  exact ⟨fun hr => he.mp (ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced h hr),
+    fun hr => ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced h.symm (he.mpr hr)⟩
 
 private lemma tensor_one_ne_zero_of_flat_quotient {R K₀ K C B D : Type*}
     [CommRing R] [Field K₀] [Field K] [CommRing C] [CommRing B]
@@ -353,9 +355,9 @@ private lemma exists_away_all_affine_fibers_not_isReduced
     {R B K : Type u} [CommRing R] [IsDomain R] [CommRing B] [Algebra R B]
     [Algebra.FiniteType R B] [Field K] [Algebra R K] [IsFractionRing R K]
     (hnr : ¬ _root_.IsReduced (K ⊗[R] B)) :
-    ∃ f : R, f ≠ 0 ∧ ∀ p : Spec (.of (Localization.Away f)),
-      ¬ IsReduced
-        ((Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away f)
+    ∃ f : R, f ≠ 0 ∧ ∀ p : AlgebraicGeometry.Spec (.of (Localization.Away f)),
+      ¬ AlgebraicGeometry.IsReduced
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away f)
           (Localization (Algebra.algebraMapSubmonoid B (Submonoid.powers f))
             ⊗[B] B)))).fiber p) := by
   obtain ⟨b, hnilFrac, hneFrac⟩ := exists_nonzero_nilpotent_fraction_lift hnr
@@ -406,10 +408,10 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
     let Sf := Localization (Algebra.algebraMapSubmonoid B (Submonoid.powers f))
     let Bf := Sf ⊗[B] B
     let : Algebra B Bf := Algebra.TensorProduct.rightAlgebra (R := B) (A := Sf) (B := B)
-    IsPullback (Spec.map (CommRingCat.ofHom (algebraMap B Bf)))
-      (Spec.map (CommRingCat.ofHom (algebraMap Rf Bf)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R B)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R Rf))) := by
+    IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B Bf)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Rf Bf)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Rf))) := by
   dsimp only
   let Rf := Localization.Away f
   let Sf := Localization (Algebra.algebraMapSubmonoid B (Submonoid.powers f))
@@ -427,12 +429,12 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
   have : IsLocalization.Away (algebraMap R B f) T :=
     IsLocalization.Away.tensor (R := R) (S := B) f Rf
   let eTB := IsLocalization.algEquiv (Submonoid.powers (algebraMap R B f)) T Bf
-  let F : Spec (.of B) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R B))
-  let jY : Spec (.of Rf) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R Rf))
-  let jX : Spec (.of Bf) ⟶ Spec (.of B) := Spec.map (CommRingCat.ofHom (algebraMap B Bf))
-  let F' : Spec (.of Bf) ⟶ Spec (.of Rf) := Spec.map (CommRingCat.ofHom (algebraMap Rf Bf))
-  let e : Spec (.of Bf) ≅ pullback F jY :=
-    Scheme.Spec.mapIso (eTB : T ≃+* Bf).toCommRingCatIso.op ≪≫ (pullbackSpecIso R B Rf).symm
+  let F : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))
+  let jY : AlgebraicGeometry.Spec (.of Rf) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Rf))
+  let jX : AlgebraicGeometry.Spec (.of Bf) ⟶ AlgebraicGeometry.Spec (.of B) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B Bf))
+  let F' : AlgebraicGeometry.Spec (.of Bf) ⟶ AlgebraicGeometry.Spec (.of Rf) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Rf Bf))
+  let e : AlgebraicGeometry.Spec (.of Bf) ≅ pullback F jY :=
+    AlgebraicGeometry.Scheme.Spec.mapIso (eTB : T ≃+* Bf).toCommRingCatIso.op ≪≫ (AlgebraicGeometry.pullbackSpecIso R B Rf).symm
   have hbase (x : R) : algebraMap B Bf (algebraMap R B x) =
       algebraMap Rf Bf (algebraMap R Rf x) := by
     change Algebra.TensorProduct.includeRight (algebraMap R B x) = _
@@ -451,18 +453,18 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
       _ = (algebraMap Rf Sf (algebraMap R Rf x)) ⊗ₜ[B] (1 : B) := by
             rw [IsScalarTower.algebraMap_apply R Rf Sf x]
   have hsq : CommSq jX F' F jY := ⟨by
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext hbase))⟩
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (RingHom.ext hbase))⟩
   change IsPullback jX F' F jY
   refine IsPullback.of_iso_pullback hsq e ?_ ?_
   all_goals
     simp only [e, Iso.trans_hom, Iso.symm_hom]
     rw [Category.assoc]
-    first | rw [pullbackSpecIso_inv_fst] | rw [pullbackSpecIso_inv_snd]
+    first | rw [AlgebraicGeometry.pullbackSpecIso_inv_fst] | rw [AlgebraicGeometry.pullbackSpecIso_inv_snd]
     simp only [Functor.mapIso_hom, Iso.op_hom]
-    change Scheme.Spec.map _ ≫ Scheme.Spec.map _ = Scheme.Spec.map _
-    rw [← Scheme.Spec.map_comp]
-    apply congrArg Scheme.Spec.map
+    change AlgebraicGeometry.Scheme.Spec.map _ ≫ AlgebraicGeometry.Scheme.Spec.map _ = AlgebraicGeometry.Scheme.Spec.map _
+    rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
+    apply congrArg AlgebraicGeometry.Scheme.Spec.map
     apply Quiver.Hom.unop_inj
     apply CommRingCat.hom_ext
   · ext b
@@ -474,26 +476,26 @@ private lemma spec_away_square_isPullback {R B : Type u} [CommRing R] [CommRing 
     rw [← IsScalarTower.algebraMap_apply R Rf T, IsScalarTower.algebraMap_apply R B T]
     exact (eTB.commutes (algebraMap R B x)).trans (hbase x)
 
-private lemma isReduced_fiber_iff_of_isPullback {P X Y Z : Scheme.{u}}
+private lemma isReduced_fiber_iff_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}}
     {i : P ⟶ X} {f' : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (hsq : IsPullback i f' f g) (y : Y) [IsIso (g.residueFieldMap y)] :
-    IsReduced (f'.fiber y) ↔ IsReduced (f.fiber (g y)) := by
+    AlgebraicGeometry.IsReduced (f'.fiber y) ↔ AlgebraicGeometry.IsReduced (f.fiber (g y)) := by
   let m := pullback.map f' (Y.fromSpecResidueField y) f
-    (Z.fromSpecResidueField (g y)) i (Spec.map (g.residueFieldMap y)) g
+    (Z.fromSpecResidueField (g y)) i (AlgebraicGeometry.Spec.map (g.residueFieldMap y)) g
     hsq.w.symm (by simp)
   have hm : IsIso m := by
-    simpa [m] using (isPullback_fiberToSpecResidueField_of_isPullback hsq y).isIso_fst_of_isIso
+    simpa [m] using (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq y).isIso_fst_of_isIso
   let e := @asIso _ _ _ _ m hm
-  exact ⟨ObjectProperty.prop_of_iso IsReduced e,
-    ObjectProperty.prop_of_iso IsReduced e.symm⟩
+  exact ⟨ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced e,
+    ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced e.symm⟩
 
 private lemma exists_open_forall_not_isReduced_fiber_affine
     {R B : Type u} [CommRing R] [IsDomain R] [CommRing B] [Algebra R B]
     [Algebra.FiniteType R B]
-    (h : ¬ IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R B))).fiber
-      (genericPoint (Spec (.of R))))) :
-    ∃ W : Set (Spec (.of R)), IsOpen W ∧ W.Nonempty ∧
-      ∀ p ∈ W, ¬ IsReduced ((Spec.map
+    (h : ¬ AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))).fiber
+      (genericPoint (AlgebraicGeometry.Spec (.of R))))) :
+    ∃ W : Set (AlgebraicGeometry.Spec (.of R)), IsOpen W ∧ W.Nonempty ∧
+      ∀ p ∈ W, ¬ AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap R B))).fiber p) := by
   let η : PrimeSpectrum R := ⊥
   have : η.asIdeal.IsPrime := η.isPrime
@@ -502,7 +504,7 @@ private lemma exists_open_forall_not_isReduced_fiber_affine
   let : Algebra R (η.asIdeal.ResidueField) := inferInstance
   have : IsFractionRing R (η.asIdeal.ResidueField) := by
     simpa [η] using (inferInstance : IsFractionRing R (⊥ : Ideal R).ResidueField)
-  have hη : genericPoint (Spec (.of R)) = η := genericPoint_eq_bot_of_affine (.of R)
+  have hη : genericPoint (AlgebraicGeometry.Spec (.of R)) = η := AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of R)
   have hnr : ¬ _root_.IsReduced (K ⊗[R] B) :=
     (isReduced_affine_fiber_iff (R := R) (S := B) η).not.mp (by simpa [hη] using h)
   obtain ⟨a, ha, hfib⟩ :=
@@ -511,77 +513,77 @@ private lemma exists_open_forall_not_isReduced_fiber_affine
   let Sf := Localization (Algebra.algebraMapSubmonoid B (Submonoid.powers a))
   let Bf := Sf ⊗[B] B
   let : Algebra B Bf := Algebra.TensorProduct.rightAlgebra (R := B) (A := Sf) (B := B)
-  let F : Spec (.of B) ⟶ Spec (.of R) :=
-    Spec.map (CommRingCat.ofHom (algebraMap R B))
-  let jY : Spec (.of Rf) ⟶ Spec (.of R) :=
-    Spec.map (CommRingCat.ofHom (algebraMap R Rf))
-  let jX : Spec (.of Bf) ⟶ Spec (.of B) :=
-    Spec.map (CommRingCat.ofHom (algebraMap B Bf))
-  let F' : Spec (.of Bf) ⟶ Spec (.of Rf) :=
-    Spec.map (CommRingCat.ofHom (algebraMap Rf Bf))
+  let F : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of R) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B))
+  let jY : AlgebraicGeometry.Spec (.of Rf) ⟶ AlgebraicGeometry.Spec (.of R) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Rf))
+  let jX : AlgebraicGeometry.Spec (.of Bf) ⟶ AlgebraicGeometry.Spec (.of B) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B Bf))
+  let F' : AlgebraicGeometry.Spec (.of Bf) ⟶ AlgebraicGeometry.Spec (.of Rf) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Rf Bf))
   have hpb : IsPullback jX F' F jY := by
     simpa [Rf, Sf, Bf, F, F', jX, jY] using
       (spec_away_square_isPullback (R := R) (B := B) a)
-  let W : (Spec (.of R)).Opens := jY.opensRange
+  let W : (AlgebraicGeometry.Spec (.of R)).Opens := jY.opensRange
   refine ⟨W, W.is_open', ?_, ?_⟩
   · have : IsDomain Rf := IsLocalization.Away.isDomain (S := Rf) ha
-    exact ⟨jY (genericPoint (Spec (.of Rf))), ⟨_, rfl⟩⟩
+    exact ⟨jY (genericPoint (AlgebraicGeometry.Spec (.of Rf))), ⟨_, rfl⟩⟩
   · intro y hy
     obtain ⟨q, hq⟩ := Set.mem_range.mp hy
     rw [← hq]
     intro hred
     exact hfib q ((isReduced_fiber_iff_of_isPullback hpb q).mpr hred)
 
-private lemma exists_affine_nonreduced_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
-    (h : ¬ IsReduced (f.fiber y)) :
-    ∃ i : X.affineCover.I₀, ¬ IsReduced ((X.affineCover.f i ≫ f).fiber y) := by
+private lemma exists_affine_nonreduced_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
+    (h : ¬ AlgebraicGeometry.IsReduced (f.fiber y)) :
+    ∃ i : X.affineCover.I₀, ¬ AlgebraicGeometry.IsReduced ((X.affineCover.f i ≫ f).fiber y) := by
   by_contra! h'
   apply h
   let 𝒰 := X.affineCover.pullback₁ (f.fiberι y)
-  have (i : 𝒰.I₀) : IsReduced (𝒰.X i) := by
+  have (i : 𝒰.I₀) : AlgebraicGeometry.IsReduced (𝒰.X i) := by
     let e : 𝒰.X i ≅ (X.affineCover.f i ≫ f).fiber y :=
       pullbackSymmetry _ _ ≪≫ pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) _
-    exact ObjectProperty.prop_of_iso IsReduced e.symm (h' i)
-  exact IsReduced.of_openCover _ 𝒰
+    exact ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced e.symm (h' i)
+  exact AlgebraicGeometry.IsReduced.of_openCover _ 𝒰
 
 private lemma exists_open_forall_not_isReduced_fiber_spec_target
-    {X : Scheme.{u}} {R : CommRingCat.{u}} [IsDomain R]
-    (f : X ⟶ Spec R) [LocallyOfFiniteType f]
-    (h : ¬ IsReduced (f.fiber (genericPoint (Spec R)))) :
-    ∃ V : Set (Spec R), IsOpen V ∧ V.Nonempty ∧
-      ∀ y ∈ V, ¬ IsReduced (f.fiber y) := by
+    {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} [IsDomain R]
+    (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (h : ¬ AlgebraicGeometry.IsReduced (f.fiber (genericPoint (AlgebraicGeometry.Spec R)))) :
+    ∃ V : Set (AlgebraicGeometry.Spec R), IsOpen V ∧ V.Nonempty ∧
+      ∀ y ∈ V, ¬ AlgebraicGeometry.IsReduced (f.fiber y) := by
   obtain ⟨i, hi⟩ := exists_affine_nonreduced_fiber f _ h
   let S := X.affineOpenCover.X i
-  let : IsOpenImmersion (X.affineCover.f i) := X.affineCover.map_prop i
-  let : LocallyOfFiniteType (X.affineCover.f i) :=
-    locallyOfFiniteType_of_isOpenImmersion _
-  let : LocallyOfFiniteType (X.affineCover.f i ≫ f) := locallyOfFiniteType_comp _ _
-  obtain ⟨φ, hφ⟩ : ∃ φ : R ⟶ S, Spec.map φ = X.affineCover.f i ≫ f :=
-    ⟨_, Spec.map_preimage _⟩
+  let : AlgebraicGeometry.IsOpenImmersion (X.affineCover.f i) := X.affineCover.map_prop i
+  let : AlgebraicGeometry.LocallyOfFiniteType (X.affineCover.f i) :=
+    AlgebraicGeometry.locallyOfFiniteType_of_isOpenImmersion _
+  let : AlgebraicGeometry.LocallyOfFiniteType (X.affineCover.f i ≫ f) := AlgebraicGeometry.locallyOfFiniteType_comp _ _
+  obtain ⟨φ, hφ⟩ : ∃ φ : R ⟶ S, AlgebraicGeometry.Spec.map φ = X.affineCover.f i ≫ f :=
+    ⟨_, AlgebraicGeometry.Spec.map_preimage _⟩
   let : Algebra R S := φ.hom.toAlgebra
-  have : LocallyOfFiniteType (Spec.map φ) :=
-    hφ.symm ▸ (inferInstance : LocallyOfFiniteType (X.affineCover.f i ≫ f))
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) :=
+    hφ.symm ▸ (inferInstance : AlgebraicGeometry.LocallyOfFiniteType (X.affineCover.f i ≫ f))
   have : Algebra.FiniteType R S :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp inferInstance
-  have hφnr : ¬ IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
-      (genericPoint (Spec R))) := by
-    change ¬ IsReduced ((Spec.map φ).fiber (genericPoint (Spec R)))
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp inferInstance
+  have hφnr : ¬ AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
+      (genericPoint (AlgebraicGeometry.Spec R))) := by
+    change ¬ AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map φ).fiber (genericPoint (AlgebraicGeometry.Spec R)))
     exact hφ ▸ hi
   obtain ⟨V, hVo, hVne, hV⟩ :=
     exists_open_forall_not_isReduced_fiber_affine (R := R) (B := S) hφnr
   refine ⟨V, hVo, hVne, ?_⟩
   intro y hy hred
   apply hV y hy
-  change IsReduced ((Spec.map φ).fiber y)
+  change AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map φ).fiber y)
   rw [hφ]
   exact isReduced_fiber_comp (X.affineCover.f i) f y
 
-private lemma exists_open_forall_not_isReduced_fiber_of_isOpenMap {X Y Z : Scheme.{u}}
+private lemma exists_open_forall_not_isReduced_fiber_of_isOpenMap {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (a : Z ⟶ Y) [∀ t, IsIso (a.residueFieldMap t)] (ha : IsOpenMap a) (ζ : Z)
-    (h : ¬ IsReduced (f.fiber (a ζ)))
-    (H : ¬ IsReduced ((pullback.snd f a).fiber ζ) →
-      ∃ V : Set Z, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, ¬ IsReduced ((pullback.snd f a).fiber y)) :
-    ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, ¬ IsReduced (f.fiber y) := by
+    (h : ¬ AlgebraicGeometry.IsReduced (f.fiber (a ζ)))
+    (H : ¬ AlgebraicGeometry.IsReduced ((pullback.snd f a).fiber ζ) →
+      ∃ V : Set Z, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, ¬ AlgebraicGeometry.IsReduced ((pullback.snd f a).fiber y)) :
+    ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧ ∀ y ∈ V, ¬ AlgebraicGeometry.IsReduced (f.fiber y) := by
   obtain ⟨V, hVo, hVne, hV⟩ := H fun hred =>
     h ((isReduced_fiber_iff_of_isPullback (IsPullback.of_hasPullback f a) ζ).mp hred)
   refine ⟨a '' V, ha _ hVo, hVne.image a, ?_⟩
@@ -590,21 +592,21 @@ private lemma exists_open_forall_not_isReduced_fiber_of_isOpenMap {X Y Z : Schem
     ((isReduced_fiber_iff_of_isPullback (IsPullback.of_hasPullback f a) t).mpr hred)
 
 private lemma exists_open_forall_not_isReduced_fiber_integral
-    {X Y : Scheme.{u}} [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (h : ¬ IsReduced (f.fiber (genericPoint Y))) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (h : ¬ AlgebraicGeometry.IsReduced (f.fiber (genericPoint Y))) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
-      ∀ y ∈ V, ¬ IsReduced (f.fiber y) := by
+      ∀ y ∈ V, ¬ AlgebraicGeometry.IsReduced (f.fiber y) := by
   obtain ⟨i, t, -⟩ := Y.affineCover.exists_eq (genericPoint Y)
   let R := Y.affineOpenCover.X i
-  let a : Spec R ⟶ Y := Y.affineCover.f i
-  have : IsOpenImmersion a := Y.affineCover.map_prop i
-  have : Nonempty (Spec R) := ⟨t⟩
-  have : IsIntegral (Spec R) := isIntegral_of_isOpenImmersion a
-  have : IsDomain R := (affine_isIntegral_iff R).mp inferInstance
-  have hη : a (genericPoint (Spec R)) = genericPoint Y :=
-    genericPoint_eq_of_isOpenImmersion a
+  let a : AlgebraicGeometry.Spec R ⟶ Y := Y.affineCover.f i
+  have : AlgebraicGeometry.IsOpenImmersion a := Y.affineCover.map_prop i
+  have : Nonempty (AlgebraicGeometry.Spec R) := ⟨t⟩
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec R) := AlgebraicGeometry.isIntegral_of_isOpenImmersion a
+  have : IsDomain R := (AlgebraicGeometry.affine_isIntegral_iff R).mp inferInstance
+  have hη : a (genericPoint (AlgebraicGeometry.Spec R)) = genericPoint Y :=
+    AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion a
   refine exists_open_forall_not_isReduced_fiber_of_isOpenMap f a a.isOpenEmbedding.isOpenMap
-    (genericPoint (Spec R)) (hη ▸ h) fun h' => ?_
+    (genericPoint (AlgebraicGeometry.Spec R)) (hη ▸ h) fun h' => ?_
   exact exists_open_forall_not_isReduced_fiber_spec_target _ h'
 
 /-- **Stacks Project, Tag 0575.** If the generic fibre of a finite type morphism to an
@@ -618,16 +620,16 @@ theorem exists_open_forall_not_isReduced_fiber
     (h : ¬ AlgebraicGeometry.IsReduced (f.fiber η)) :
     ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
       ∀ y ∈ V, ¬ AlgebraicGeometry.IsReduced (f.fiber y) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds Y)
   let a := I.subschemeι
   have ha : Function.Surjective a := by
     rw [← Set.range_eq_univ]
-    exact I.range_subschemeι.trans (Scheme.IdealSheafData.coe_support_vanishingIdeal ⊤)
+    exact I.range_subschemeι.trans (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal ⊤)
   let e : I.subscheme ≃ₜ Y := a.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective ha
   have : IrreducibleSpace I.subscheme := e.irreducibleSpace_iff.mpr inferInstance
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral I.subscheme := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   have (t : I.subscheme) : IsIso (a.residueFieldMap t) :=
-    a.isIso_residueFieldMap_of_surjectiveOnStalks t
+    (AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks a t)
   have hη' : a (genericPoint I.subscheme) = η := by
     apply IsGenericPoint.eq _ hη
     simpa only [Set.image_univ, Set.range_eq_univ.mpr ha, closure_univ] using
@@ -639,18 +641,18 @@ theorem exists_open_forall_not_isReduced_fiber
 /-- The locus of geometrically reduced fibres commutes with arbitrary base change. -/
 @[stacks 0576]
 theorem geometricallyReduced_fiber_set_eq_preimage_of_isPullback
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
     (h : IsPullback i f' f g) :
-    {y' : Y' | GeometricallyReduced (f'.fiberToSpecResidueField y')} =
-      g ⁻¹' {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
+    {y' : Y' | AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField y')} =
+      g ⁻¹' {y : Y | AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   ext y'
-  change GeometricallyReduced (f'.fiberToSpecResidueField y') ↔
-    GeometricallyReduced (f.fiberToSpecResidueField (g y'))
+  change AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField y') ↔
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (g y'))
   let : Algebra (Y.residueField (g y')) (Y'.residueField y') :=
     (g.residueFieldMap y').hom.toAlgebra
-  let hp := isPullback_fiberToSpecResidueField_of_isPullback h y'
+  let hp := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h y'
   have he : IsPullback hp.isoPullback.inv
-      (pullback.snd (f.fiberToSpecResidueField (g y')) (Spec.map (g.residueFieldMap y')))
+      (pullback.snd (f.fiberToSpecResidueField (g y')) (AlgebraicGeometry.Spec.map (g.residueFieldMap y')))
       (f'.fiberToSpecResidueField y') (𝟙 _) :=
     IsPullback.of_horiz_isIso ⟨hp.isoPullback_inv_snd.trans (Category.comp_id _).symm⟩
   exact ⟨fun hf => (geometricallyReduced_iff_baseChange_fieldExtension
@@ -660,11 +662,12 @@ theorem geometricallyReduced_fiber_set_eq_preimage_of_isPullback
 
 /-- A fibre which is geometrically reduced over the residue field at its point is reduced. -/
 theorem isReduced_fiber_of_geometricallyReduced_fiberToSpecResidueField
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
-    (h : GeometricallyReduced (f.fiberToSpecResidueField y)) :
-    IsReduced (f.fiber y) :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y : Y)
+    (h : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y)) :
+    AlgebraicGeometry.IsReduced (f.fiber y) :=
   h.geometrically_isReduced (𝟙 _) (𝟙 _) (f.fiberToSpecResidueField y) IsPullback.of_id_fst
 
 end AlgebraicGeometry
 
 end
+end Stacks

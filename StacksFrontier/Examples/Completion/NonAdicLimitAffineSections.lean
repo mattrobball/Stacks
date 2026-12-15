@@ -82,7 +82,7 @@ instance isLocallyNoetherian_puncturedSpectrum :
 hypothesis of `Stacks.Algebraization.completionQuotientSectionsEquiv`: it is what makes
 `Stacks.Examples.NonAdicLimit.formalModule` an object of the coherent modules on which the
 completion functor is defined. -/
-theorem isCoherent_formalModule : _root_.SheafOfModules.IsCoherent (formalModule k) :=
+theorem isCoherent_formalModule : Root.SheafOfModules.IsCoherent (formalModule k) :=
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent (puncturedSpectrum k)
 
 /-- `𝒪_X` as an object of the coherent modules on `X`, which is the shape

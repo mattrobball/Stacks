@@ -39,9 +39,10 @@ modules.
 * [Stacks Project, Tag 0E1Y](https://stacks.math.columbia.edu/tag/0E1Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Sheaves.RingedToposModules
 open scoped ChangeOfRings
 
@@ -50,6 +51,7 @@ universe u
 noncomputable section
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **The counit of extension and restriction of scalars of modules is `c ⊗ m ↦ c • m`.**  It is
 `S`-linear and sends `1 ⊗ m` to `m`
@@ -57,18 +59,19 @@ namespace ModuleCat
 by `ModuleCat.ExtendScalars.smul_tmul`. -/
 @[ega "III 6.3.10" "partial"]
 theorem extendRestrictScalarsAdj_counit_app_apply_tmul {R S : Type u} [CommRing R] [CommRing S]
-    (f : R →+* S) (M : ModuleCat.{u} S) (c : S) (m : (restrictScalars f).obj M) :
-    (extendRestrictScalarsAdj f).counit.app M (c ⊗ₜ[R, f] m) = c • (m : ToType M) := by
-  have h := ModuleCat.ExtendScalars.smul_tmul f (M := (restrictScalars f).obj M) c 1 m
+    (f : R →+* S) (M : ModuleCat.{u} S) (c : S) (m : (_root_.ModuleCat.restrictScalars f).obj M) :
+    (_root_.ModuleCat.extendRestrictScalarsAdj f).counit.app M (c ⊗ₜ[R, f] m) = c • (m : ToType M) := by
+  have h := ModuleCat.ExtendScalars.smul_tmul f (M := (_root_.ModuleCat.restrictScalars f).obj M) c 1 m
   rw [mul_one] at h
-  refine Eq.trans (congrArg (fun t => (extendRestrictScalarsAdj f).counit.app M t) h.symm) ?_
-  refine Eq.trans (((extendRestrictScalarsAdj f).counit.app M).hom.map_smul c _) ?_
+  refine Eq.trans (congrArg (fun t => (_root_.ModuleCat.extendRestrictScalarsAdj f).counit.app M t) h.symm) ?_
+  refine Eq.trans (((_root_.ModuleCat.extendRestrictScalarsAdj f).counit.app M).hom.map_smul c _) ?_
   exact congrArg (fun t : ToType M => c • t)
-    (extendRestrictScalarsAdj_counit_app_apply_one_tmul f M m)
+    (_root_.ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul f M m)
 
 end ModuleCat
 
 namespace Opens
+open scoped _root_.Opens
 
 variable {X : TopCat.{u}} (x : X)
   [(Opens.grothendieckTopology X).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -80,7 +83,7 @@ of abelian groups of the sheaf of modules with its stalk.  In particular it does
 the sheaf of rings the module is taken over. -/
 theorem sheafStalkFunctorIso_hom_app_apply
     (M : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf B))
-    (m : (Stacks.Sheaves.StalkPullback.sheafStalk (pointGrothendieckTopology x) B.obj
+    (m : (Stacks.Sheaves.StalkPullback.sheafStalk (Opens.pointGrothendieckTopology x) B.obj
       (Stacks.commRingSheafToRingSheaf B).property).obj M) :
     (sheafStalkFunctorIso x B).hom.app M m = pointFiberStalkHom x M.val.presheaf m := rfl
 
@@ -90,7 +93,7 @@ against its inverse, the middle map is the identity on carriers, and the compari
 `Opens.pointFiberStalkHom` of the same presheaf. -/
 theorem restrictScalarsStalkFunctorIso_hom_app_sheafStalkFunctorIso_hom_app
     (M : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf C))
-    (η : (Stacks.Sheaves.StalkPullback.sheafStalk (pointGrothendieckTopology x) B.obj
+    (η : (Stacks.Sheaves.StalkPullback.sheafStalk (Opens.pointGrothendieckTopology x) B.obj
       (Stacks.commRingSheafToRingSheaf B).property).obj
         ((SheafOfModules.restrictScalars.{u}
           (commRingSheafMap (Opens.grothendieckTopology X) b.hom
@@ -144,7 +147,7 @@ theorem stalkFunctor_map_towerCounit_apply
     (M : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf C))
     (ξ : (ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).obj
+              (Opens.pointGrothendieckTopology x))).obj
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
               (Stacks.commRingSheafToRingSheaf B) x ⋙
             ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x B).hom).obj
@@ -164,13 +167,13 @@ theorem stalkFunctor_map_towerCounit_apply
               (Stacks.commRingSheafToRingSheaf C).property)).obj M) ξ) =
       (ModuleCat.extendRestrictScalarsAdj
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).counit.app
+              (Opens.pointGrothendieckTopology x))).counit.app
           ((AlgebraicGeometry.SheafOfModules.stalkFunctor
                 (Stacks.commRingSheafToRingSheaf C) x ⋙
               ModuleCat.restrictScalars.{u} (commRingFiberStalkHom x C).hom).obj M)
         ((ModuleCat.extendScalars
             (Stacks.SitePointBaseChange.stalkRingHom b.hom
-              (pointGrothendieckTopology x))).map
+              (Opens.pointGrothendieckTopology x))).map
           ((restrictScalarsStalkFunctorIso x B C b).hom.app M) ξ) := by
   refine Eq.trans (congrArg (fun ψ => ψ
     ((extendScalarsStalkFunctorIso x B C b).inv.app _ ξ))
@@ -179,11 +182,11 @@ theorem stalkFunctor_map_towerCounit_apply
   refine congrArg (fun ζ =>
       (ModuleCat.extendRestrictScalarsAdj
         (Stacks.SitePointBaseChange.stalkRingHom b.hom
-          (pointGrothendieckTopology x))).counit.app _ ζ) ?_
+          (Opens.pointGrothendieckTopology x))).counit.app _ ζ) ?_
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine congrArg (fun ζ => (ModuleCat.extendScalars
       (Stacks.SitePointBaseChange.stalkRingHom b.hom
-        (pointGrothendieckTopology x))).map
+        (Opens.pointGrothendieckTopology x))).map
       ((restrictScalarsStalkFunctorIso x B C b).hom.app M) ζ) ?_
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _).symm ?_
   refine Eq.trans (congrArg (fun ψ => ψ ξ)
@@ -195,3 +198,4 @@ end Opens
 end
 
 end
+end Stacks

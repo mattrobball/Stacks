@@ -63,16 +63,18 @@ compatibility of the chart isomorphism with the two chart projections, which is 
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The composition law as a 2-isomorphism -/
 
@@ -120,9 +122,9 @@ spaces: a morphism of algebraic spaces is a morphism of the underlying fppf shea
 them are equal as soon as those are. -/
 theorem hom_ext_of_surjectiveEtale_atlas {X Y : AlgebraicSpaces B S hS}
     {U : BigFppfOver B S hS} (p : schemeSpace U ⟶ X)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p.hom)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p.hom)
     (a b : X ⟶ Y) (h : p ≫ a = p ≫ b) : a = b :=
   ObjectProperty.hom_ext _ <| hom_ext_of_etale_atlas B S hS X.property.isSheaf Y.property.isSheaf
@@ -153,3 +155,4 @@ theorem eq_of_twoIso_of_schemeSource
 end AlgebraicGeometry.Space
 
 end
+end Stacks

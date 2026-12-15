@@ -37,13 +37,15 @@ morphism `k : X' ⟶ V` from an affine scheme, an isomorphism in `CategoryTheory
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0F9U, step 2: the displayed chain of isomorphisms.** Let `p : T₁ ⟶ V` and
 `q : T' ⟶ Y'` be affine-space bundles in the sense of Stacks 0F82, of relative dimensions `n₁`
@@ -56,16 +58,16 @@ A^{n'}_{T₁ ×_V V'} ≅ T₁ ×_V V' ×_{Y'} T' ≅ A^{n₁}_{V' ×_{Y'} T'}
 ```
 -/
 theorem exists_iso_over_affineSpace_of_affineSpaceBundles {n₁ n' : ℕ}
-    {V V' Y' T₁ T' : Scheme.{u}}
+    {V V' Y' T₁ T' : AlgebraicGeometry.Scheme.{u}}
     (p : T₁ ⟶ V) (q : T' ⟶ Y') (v : V' ⟶ V) (y : V' ⟶ Y')
-    (hT₁ : IsAffine T₁) (hT' : IsAffine T')
-    (hv : IsAffineHom v) (hy : IsAffineHom y)
-    (hp : ∀ (X' : Scheme.{u}) (_ : IsAffine X') (k : X' ⟶ V),
+    (hT₁ : AlgebraicGeometry.IsAffine T₁) (hT' : AlgebraicGeometry.IsAffine T')
+    (hv : AlgebraicGeometry.IsAffineHom v) (hy : AlgebraicGeometry.IsAffineHom y)
+    (hp : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (k : X' ⟶ V),
       Nonempty (Over.mk (pullback.fst k p) ≅
-        Over.mk (AffineSpace.over (ULift.{u} (Fin n₁)) X').hom))
-    (hq : ∀ (X' : Scheme.{u}) (_ : IsAffine X') (k : X' ⟶ Y'),
+        Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n₁)) X').hom))
+    (hq : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (k : X' ⟶ Y'),
       Nonempty (Over.mk (pullback.fst k q) ≅
-        Over.mk (AffineSpace.over (ULift.{u} (Fin n')) X').hom)) :
+        Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n')) X').hom)) :
     Nonempty
       ((Over.mk ((𝔸(ULift.{u} (Fin n'); pullback p v) ↘ pullback p v) ≫
           pullback.snd p v) : Over V') ≅
@@ -90,16 +92,16 @@ theorem exists_iso_over_affineSpace_of_affineSpaceBundles {n₁ n' : ℕ}
 /-- **Stacks 0F9U, step 2: the displayed chain, on total spaces.** The underlying schemes of
 `AlgebraicGeometry.exists_iso_over_affineSpace_of_affineSpaceBundles`, with the compatibility
 over `V'` forgotten. -/
-theorem exists_iso_affineSpace_of_affineSpaceBundles {n₁ n' : ℕ} {V V' Y' T₁ T' : Scheme.{u}}
+theorem exists_iso_affineSpace_of_affineSpaceBundles {n₁ n' : ℕ} {V V' Y' T₁ T' : AlgebraicGeometry.Scheme.{u}}
     (p : T₁ ⟶ V) (q : T' ⟶ Y') (v : V' ⟶ V) (y : V' ⟶ Y')
-    (hT₁ : IsAffine T₁) (hT' : IsAffine T')
-    (hv : IsAffineHom v) (hy : IsAffineHom y)
-    (hp : ∀ (X' : Scheme.{u}) (_ : IsAffine X') (k : X' ⟶ V),
+    (hT₁ : AlgebraicGeometry.IsAffine T₁) (hT' : AlgebraicGeometry.IsAffine T')
+    (hv : AlgebraicGeometry.IsAffineHom v) (hy : AlgebraicGeometry.IsAffineHom y)
+    (hp : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (k : X' ⟶ V),
       Nonempty (Over.mk (pullback.fst k p) ≅
-        Over.mk (AffineSpace.over (ULift.{u} (Fin n₁)) X').hom))
-    (hq : ∀ (X' : Scheme.{u}) (_ : IsAffine X') (k : X' ⟶ Y'),
+        Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n₁)) X').hom))
+    (hq : ∀ (X' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine X') (k : X' ⟶ Y'),
       Nonempty (Over.mk (pullback.fst k q) ≅
-        Over.mk (AffineSpace.over (ULift.{u} (Fin n')) X').hom)) :
+        Over.mk (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin n')) X').hom)) :
     Nonempty (𝔸(ULift.{u} (Fin n'); pullback p v) ≅
       𝔸(ULift.{u} (Fin n₁); pullback y q)) :=
   (exists_iso_over_affineSpace_of_affineSpaceBundles p q v y hT₁ hT' hv hy hp hq).map
@@ -108,3 +110,4 @@ theorem exists_iso_affineSpace_of_affineSpaceBundles {n₁ n' : ℕ} {V V' Y' T�
 end AlgebraicGeometry
 
 end
+end Stacks

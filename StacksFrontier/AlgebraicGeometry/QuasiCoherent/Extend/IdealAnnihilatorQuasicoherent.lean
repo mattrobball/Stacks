@@ -52,10 +52,11 @@ spelling the goal uses and composed with `congrArg` or inside a `calc`.
 * [Stacks Project, Tag 01PO](https://stacks.math.columbia.edu/tag/01PO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry Scheme.Modules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry Scheme.Modules
 
 universe u
 
@@ -560,3 +561,4 @@ theorem mem_range_stalk_annihilatorSubsheaf_iff [I.IsQuasicoherent] [I.IsFiniteT
 end AlgebraicGeometry
 
 end
+end Stacks

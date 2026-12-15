@@ -52,16 +52,18 @@ No hypothesis on `ℐ` is used: not finite type, not global generation.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -427,3 +429,4 @@ end Complete
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

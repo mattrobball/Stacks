@@ -53,17 +53,19 @@ and `AlgebraicGeometry.BoundedCoherentDerived` are used here; it is named in eac
 * [Stacks Project, Tag 0A89](https://stacks.math.columbia.edu/tag/0A89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Duality
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Dual
 
-variable {U : Scheme.{u}} [IsNoetherian U]
+variable {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian U]
   (ω : @DerivedCategory U.Modules _ _ (HasDerivedCategory.standard U.Modules))
   (hω : letI := HasDerivedCategory.standard U.Modules; IsDualizingComplex ω)
 
@@ -119,7 +121,7 @@ def schemeDerivedDualShiftIso
     (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.SheafOfModules.ringedSite U.sheaf).O))
   RingedSite.derivedSheafHomSourceShiftIso (Stacks.SheafOfModules.ringedSite U.sheaf) E ω i
 
-omit [IsNoetherian U] in
+omit [AlgebraicGeometry.IsNoetherian U] in
 /-- `R𝓗om(E[i], ω) ≅ R𝓗om(E, ω)[-i]` is natural in `E`. -/
 theorem schemeDerivedDualShiftIso_hom_naturality
     {E E' : @DerivedCategory U.Modules _ _ (HasDerivedCategory.standard U.Modules)}
@@ -192,8 +194,8 @@ end Dual
 
 section Linear
 
-variable {k : Type u} [Field k] {U : Scheme.{u}} [IsNoetherian U]
-  (p : U ⟶ Spec (CommRingCat.of k))
+variable {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian U]
+  (p : U ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
   (ω : @DerivedCategory U.Modules _ _ (HasDerivedCategory.standard U.Modules))
   (hω : letI := HasDerivedCategory.standard U.Modules; IsDualizingComplex ω)
 
@@ -255,7 +257,7 @@ def openDualityCohomologyShiftIso (K : BoundedCoherentDerived U) (i : ℤ) :
         ((derivedGlobalSectionsOver p).commShiftIso i).app K.obj) ≪≫
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).shiftIso i 0 i (add_zero i)).app _
 
-omit [IsNoetherian U] in
+omit [AlgebraicGeometry.IsNoetherian U] in
 /-- `H^0(U, K[i]) ≅ H^i(U, K)` is natural in `K`. -/
 theorem openDualityCohomologyShiftIso_hom_naturality {K K' : BoundedCoherentDerived U}
     (α : K ⟶ K') (i : ℤ) :
@@ -301,7 +303,7 @@ theorem openDualityCohomologyShiftIso_hom_naturality {K K' : BoundedCoherentDeri
     ((_ ≫= (Category.assoc _ _ _)).trans ((_ ≫= (_ ≫= h3)).trans
       ((Category.assoc _ _ _).symm.trans (Category.assoc _ _ _).symm))))
 
-omit [IsNoetherian U] in
+omit [AlgebraicGeometry.IsNoetherian U] in
 /-- `H^0(U, K[i]) ≅ H^i(U, K)` is natural in `K`, for the inverse. -/
 theorem openDualityCohomologyShiftIso_inv_naturality {K K' : BoundedCoherentDerived U}
     (α : K ⟶ K') (i : ℤ) :
@@ -316,7 +318,7 @@ theorem openDualityCohomologyShiftIso_inv_naturality {K K' : BoundedCoherentDeri
   rw [Iso.comp_inv_eq, Category.assoc, openDualityCohomologyShiftIso_hom_naturality,
     Iso.inv_hom_id_assoc]
 
-omit [IsNoetherian U] in
+omit [AlgebraicGeometry.IsNoetherian U] in
 /-- `H^0(U, E) = Hom(𝒪_U, E)` is natural in `E`: the map induced by `φ` on `H^0` is
 postcomposition with `φ`. -/
 theorem structureSheafHomLinearEquiv_symm_naturality
@@ -365,7 +367,7 @@ end Linear
 
 section Structure
 
-variable {U : Scheme.{u}} [IsNoetherian U]
+variable {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian U]
   (ω : @DerivedCategory U.Modules _ _ (HasDerivedCategory.standard U.Modules))
   (hω : letI := HasDerivedCategory.standard U.Modules; IsDualizingComplex ω)
 
@@ -385,8 +387,8 @@ end Structure
 
 section Main
 
-variable {k : Type u} [Field k] {U : Scheme.{u}} [IsNoetherian U]
-  (p : U ⟶ Spec (CommRingCat.of k))
+variable {k : Type u} [Field k] {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian U]
+  (p : U ⟶ AlgebraicGeometry.Spec (CommRingCat.of k))
   (ω : @DerivedCategory U.Modules _ _ (HasDerivedCategory.standard U.Modules))
   (hω : letI := HasDerivedCategory.standard U.Modules; IsDualizingComplex ω)
 
@@ -462,3 +464,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

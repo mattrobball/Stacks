@@ -46,7 +46,8 @@ use the standard API of `CategoryTheory.Over` directly.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -174,3 +175,4 @@ public abbrev deformationCategory
 end FiniteProjectiveRepresentation
 
 end Deformation.Examples
+end Stacks

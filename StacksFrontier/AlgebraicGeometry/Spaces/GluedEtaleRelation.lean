@@ -72,19 +72,21 @@ being glued using joint monicity.
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Lifting a pair of morphisms along a jointly monic pair of morphisms of schemes is local on
 the source: if `x₁ : T ⟶ V₁` and `x₂ : T ⟶ V₂` lift through `p₁ : R ⟶ V₁` and `p₂ : R ⟶ V₂` on
 a neighbourhood of every point of `T`, then they lift globally. The local lifts glue because they
 agree on overlaps by joint monicity. -/
-theorem exists_lift_of_jointlyMono₂_of_forall {R V₁ V₂ T : Scheme.{u}} (p₁ : R ⟶ V₁)
+theorem exists_lift_of_jointlyMono₂_of_forall {R V₁ V₂ T : AlgebraicGeometry.Scheme.{u}} (p₁ : R ⟶ V₁)
     (p₂ : R ⟶ V₂) [JointlyMono₂ p₁ p₂] (x₁ : T ⟶ V₁) (x₂ : T ⟶ V₂)
     (H : ∀ x : T, ∃ U : T.Opens, x ∈ U ∧
       ∃ f : U.toScheme ⟶ R, f ≫ p₁ = U.ι ≫ x₁ ∧ f ≫ p₂ = U.ι ≫ x₂) :
@@ -93,7 +95,7 @@ theorem exists_lift_of_jointlyMono₂_of_forall {R V₁ V₂ T : Scheme.{u}} (p�
   let 𝒰 : T.OpenCover :=
     { I₀ := T, X x := U x, f x := (U x).ι
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨fun x ↦ ⟨x, by simpa using hxU x⟩, inferInstance⟩ }
   have hglue : ∀ x y, pullback.fst (𝒰.f x) (𝒰.f y) ≫ f x =
       pullback.snd (𝒰.f x) (𝒰.f y) ≫ f y := by
@@ -106,26 +108,26 @@ theorem exists_lift_of_jointlyMono₂_of_forall {R V₁ V₂ T : Scheme.{u}} (p�
 
 /-- A morphism into the target of an open immersion `a` lifts through `a` on every open of its
 source which it maps into the image of `a`. -/
-private lemma exists_comp_eq_ι_comp {A R T : Scheme.{u}} (a : A ⟶ R) [IsOpenImmersion a]
+private lemma exists_comp_eq_ι_comp {A R T : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ R) [AlgebraicGeometry.IsOpenImmersion a]
     (φ : T ⟶ R) (U : T.Opens) (hU : U ≤ φ ⁻¹ᵁ a.opensRange) :
     ∃ u : U.toScheme ⟶ A, u ≫ a = U.ι ≫ φ := by
-  refine ⟨IsOpenImmersion.lift a (U.ι ≫ φ) ?_, IsOpenImmersion.lift_fac _ _ _⟩
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift a (U.ι ≫ φ) ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨y, rfl⟩
   exact hU y.property
 
 section Pushout
 
-variable {X Y W R : Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} [IsOpenImmersion f] [IsOpenImmersion g]
+variable {X Y W R : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y} [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
   {a : X ⟶ R} {b : Y ⟶ R}
 
 /-- A property of morphisms of schemes which is local on the source holds for a morphism out of
 the glueing of two schemes along a common open as soon as it holds on the two charts. -/
-theorem IsZariskiLocalAtSource.of_isPushout {Q : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtSource Q] (h : IsPushout f g a b) {Z : Scheme.{u}} {φ : R ⟶ Z}
+theorem IsZariskiLocalAtSource.of_isPushout {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtSource Q] (h : IsPushout f g a b) {Z : AlgebraicGeometry.Scheme.{u}} {φ : R ⟶ Z}
     (ha : Q (a ≫ φ)) (hb : Q (b ≫ φ)) : Q φ := by
   have := isOpenImmersion_inl_of_isPushout h
   have := isOpenImmersion_inr_of_isPushout h
-  refine IsZariskiLocalAtSource.of_iSup_eq_top
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top
     (fun i : Bool ↦ bif i then a.opensRange else b.opensRange) ?_ ?_
   · refine top_unique fun x _ ↦ ?_
     rw [iSup_bool_eq]
@@ -133,9 +135,9 @@ theorem IsZariskiLocalAtSource.of_isPushout {Q : MorphismProperty Scheme.{u}}
     · exact Or.inl ⟨y, rfl⟩
     · exact Or.inr ⟨y, rfl⟩
   · rintro (_ | _)
-    · simpa only [Bool.cond_false, ← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
+    · simpa only [Bool.cond_false, ← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
         Q.cancel_left_of_respectsIso] using hb
-    · simpa only [Bool.cond_true, ← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
+    · simpa only [Bool.cond_true, ← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc,
         Q.cancel_left_of_respectsIso] using ha
 
 /-- The glueing of two quasi-compact schemes along a common open is quasi-compact. -/
@@ -149,17 +151,17 @@ end Pushout
 
 section GluedRelation
 
-variable {V W P R : Scheme.{u}} {j : W ⟶ V} {s₀ t₀ : P ⟶ W} {δ : W ⟶ P}
+variable {V W P R : AlgebraicGeometry.Scheme.{u}} {j : W ⟶ V} {s₀ t₀ : P ⟶ W} {δ : W ⟶ P}
   {a : V ⟶ R} {b : P ⟶ R}
 
 /-- The glueing of `V` and `P` along the open immersions `j : W ⟶ V` and `δ : W ⟶ P`, mapped to
 `V` by the identity on `V` and by `q ≫ j` on `P` for an étale retraction `q` of `δ`, is étale over
 `V`. -/
-theorem etale_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] {q : P ⟶ W} [Etale q]
+theorem etale_of_isPushout [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion δ] {q : P ⟶ W} [AlgebraicGeometry.Etale q]
     (hR : IsPushout j δ a b) {s : R ⟶ V} (hsa : a ≫ s = 𝟙 V) (hsb : b ≫ s = q ≫ j) :
-    Etale s := by
-  have : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
+    AlgebraicGeometry.Etale s := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
   exact IsZariskiLocalAtSource.of_isPushout hR (by rw [hsa]; infer_instance)
     (by rw [hsb]; infer_instance)
 
@@ -167,12 +169,12 @@ theorem etale_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] {q : P ⟶ W
 `V` by the identity on `V` and by `q ≫ j` on `P`, is quasi-compact over `V` as soon as `j` and `q`
 are: the inverse image of a quasi-compact open `K` of `V` is the union of `K` in the first chart
 and of `q⁻¹(j⁻¹(K))` in the second. -/
-theorem quasiCompact_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] [QuasiCompact j]
-    {q : P ⟶ W} [QuasiCompact q] (hR : IsPushout j δ a b) {s : R ⟶ V} (hsa : a ≫ s = 𝟙 V)
-    (hsb : b ≫ s = q ≫ j) : QuasiCompact s := by
-  have ha : ∀ y, s (a y) = y := fun y ↦ by rw [← Scheme.Hom.comp_apply, hsa]; rfl
+theorem quasiCompact_of_isPushout [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion δ] [AlgebraicGeometry.QuasiCompact j]
+    {q : P ⟶ W} [AlgebraicGeometry.QuasiCompact q] (hR : IsPushout j δ a b) {s : R ⟶ V} (hsa : a ≫ s = 𝟙 V)
+    (hsb : b ≫ s = q ≫ j) : AlgebraicGeometry.QuasiCompact s := by
+  have ha : ∀ y, s (a y) = y := fun y ↦ by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsa]; rfl
   have hb : ∀ z, s (b z) = j (q z) := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, hsb, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsb, AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine ⟨fun K hK hc ↦ ?_⟩
   have hpre : s ⁻¹' K = a '' K ∪ b '' (q ⁻¹' (j ⁻¹' K)) := by
     ext x
@@ -185,12 +187,12 @@ theorem quasiCompact_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] [Quas
       · simpa [Set.mem_preimage, hb] using hz
   rw [hpre]
   exact (hc.image a.continuous).union
-    ((QuasiCompact.isCompact_preimage (f := q) _ (hK.preimage j.continuous)
-      (QuasiCompact.isCompact_preimage (f := j) K hK hc)).image b.continuous)
+    ((AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := q) _ (hK.preimage j.continuous)
+      (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := j) K hK hc)).image b.continuous)
 
 /-- If `(t₀, s₀)` is a jointly monic pair on `W` with common section `δ`, then the pair
 `(t, s)` obtained by glueing it with the identity relation of `V` along `W` is jointly monic. -/
-theorem jointlyMono₂_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] [JointlyMono₂ t₀ s₀]
+theorem jointlyMono₂_of_isPushout [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion δ] [JointlyMono₂ t₀ s₀]
     (hδs : δ ≫ s₀ = 𝟙 W) (hδt : δ ≫ t₀ = 𝟙 W) (hR : IsPushout j δ a b) {s t : R ⟶ V}
     (hsa : a ≫ s = 𝟙 V) (hsb : b ≫ s = s₀ ≫ j) (hta : a ≫ t = 𝟙 V) (htb : b ≫ t = t₀ ≫ j) :
     JointlyMono₂ t s := by
@@ -198,7 +200,7 @@ theorem jointlyMono₂_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] [Jo
   have := isOpenImmersion_inr_of_isPushout hR
   -- A point of the first chart and a point of the second chart with the same image under
   -- `t` and `s` are equal.
-  have key : ∀ {U : Scheme.{u}} (u : U ⟶ V) (v : U ⟶ P),
+  have key : ∀ {U : AlgebraicGeometry.Scheme.{u}} (u : U ⟶ V) (v : U ⟶ P),
       u = v ≫ t₀ ≫ j → u = v ≫ s₀ ≫ j → u ≫ a = v ≫ b := by
     intro U u v hut hus
     have hst : v ≫ s₀ = v ≫ t₀ := by
@@ -209,7 +211,7 @@ theorem jointlyMono₂_of_isPushout [IsOpenImmersion j] [IsOpenImmersion δ] [Jo
         (by rw [Category.assoc, Category.assoc, hδs, Category.comp_id, hst])
     rw [hv, Category.assoc, ← hR.w, hut]
     simp only [Category.assoc]
-  refine ⟨fun T φ ψ h₁ h₂ ↦ Scheme.hom_ext_of_forall _ _ fun x ↦ ?_⟩
+  refine ⟨fun T φ ψ h₁ h₂ ↦ AlgebraicGeometry.Scheme.hom_ext_of_forall _ _ fun x ↦ ?_⟩
   have hU : ∀ (φ ψ : T ⟶ R) (r : R ⟶ V) (U : T.Opens), φ ≫ r = ψ ≫ r →
       U.ι ≫ φ ≫ r = U.ι ≫ ψ ≫ r := fun _ _ _ _ h ↦ by rw [h]
   -- The mixed case: `φ x` lies in the first chart and `ψ x` in the second.
@@ -257,12 +259,12 @@ open immersion, let `(t₀, s₀) : P ⟶ W` be an étale equivalence relation o
 `δ`, and let `R` be the glueing of `V` and `P` along `W`, that is a pushout of `j` and `δ`. Then
 the morphisms `s, t : R ⟶ V` which are the identity on `V` and `s₀ ≫ j`, resp. `t₀ ≫ j`, on `P`
 form an equivalence relation `(t, s)` on `V`. -/
-theorem isEquivalenceRelation_of_isPushout [IsOpenImmersion j] [Etale s₀]
+theorem isEquivalenceRelation_of_isPushout [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.Etale s₀]
     [IsEquivalenceRelation t₀ s₀] (hδs : δ ≫ s₀ = 𝟙 W) (hδt : δ ≫ t₀ = 𝟙 W)
     (hR : IsPushout j δ a b) {s t : R ⟶ V} (hsa : a ≫ s = 𝟙 V) (hsb : b ≫ s = s₀ ≫ j)
     (hta : a ≫ t = 𝟙 V) (htb : b ≫ t = t₀ ≫ j) :
     IsEquivalenceRelation t s := by
-  have : IsOpenImmersion δ := isOpenImmersion_of_section_of_etale s₀ δ hδs
+  have : AlgebraicGeometry.IsOpenImmersion δ := isOpenImmersion_of_section_of_etale s₀ δ hδs
   have := isOpenImmersion_inl_of_isPushout hR
   have := isOpenImmersion_inr_of_isPushout hR
   obtain ⟨e⟩ := ‹IsEquivalenceRelation t₀ s₀›.nonempty_equivalenceRelation
@@ -327,12 +329,12 @@ theorem isEquivalenceRelation_of_isPushout [IsOpenImmersion j] [Etale s₀]
 conclusions: in the situation of `AlgebraicGeometry.isEquivalenceRelation_of_isPushout`, with
 `s₀` and `t₀` étale, the maps `s` and `t` are étale and `(t, s)` is an equivalence relation on
 `V`. -/
-theorem etale_and_isEquivalenceRelation_of_isPushout [IsOpenImmersion j] [Etale s₀] [Etale t₀]
+theorem etale_and_isEquivalenceRelation_of_isPushout [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.Etale s₀] [AlgebraicGeometry.Etale t₀]
     [IsEquivalenceRelation t₀ s₀] (hδs : δ ≫ s₀ = 𝟙 W) (hδt : δ ≫ t₀ = 𝟙 W)
     (hR : IsPushout j δ a b) {s t : R ⟶ V} (hsa : a ≫ s = 𝟙 V) (hsb : b ≫ s = s₀ ≫ j)
     (hta : a ≫ t = 𝟙 V) (htb : b ≫ t = t₀ ≫ j) :
-    Etale s ∧ Etale t ∧ IsEquivalenceRelation t s := by
-  have : IsOpenImmersion δ := isOpenImmersion_of_section_of_etale s₀ δ hδs
+    AlgebraicGeometry.Etale s ∧ AlgebraicGeometry.Etale t ∧ IsEquivalenceRelation t s := by
+  have : AlgebraicGeometry.IsOpenImmersion δ := isOpenImmersion_of_section_of_etale s₀ δ hδs
   exact ⟨etale_of_isPushout hR hsa hsb, etale_of_isPushout hR hta htb,
     isEquivalenceRelation_of_isPushout hδs hδt hR hsa hsb hta htb⟩
 
@@ -340,7 +342,7 @@ end GluedRelation
 
 section Construction
 
-variable {V W P : Scheme.{u}} (j : W ⟶ V) [IsOpenImmersion j] (δ : W ⟶ P) [IsOpenImmersion δ]
+variable {V W P : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion j] (δ : W ⟶ P) [AlgebraicGeometry.IsOpenImmersion δ]
 
 /-- For open immersions `j : W ⟶ V` and `δ : W ⟶ P` and a retraction `q` of `δ`, the morphism
 from the glueing `pushout j δ` of `V` and `P` along `W` to `V` which is the identity on `V` and
@@ -363,14 +365,14 @@ lemma inr_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) :
   pushout.inr_desc _ _ _
 
 /-- The map `AlgebraicGeometry.gluedRelationMap` is étale when the retraction `q` is. -/
-instance etale_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) [Etale q] :
-    Etale (gluedRelationMap j δ q hq) :=
+instance etale_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) [AlgebraicGeometry.Etale q] :
+    AlgebraicGeometry.Etale (gluedRelationMap j δ q hq) :=
   etale_of_isPushout (IsPushout.of_hasPushout j δ) (inl_gluedRelationMap j δ q hq)
     (inr_gluedRelationMap j δ q hq)
 
 /-- The map `AlgebraicGeometry.gluedRelationMap` is quasi-compact when `j` and `q` are. -/
-instance quasiCompact_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) [QuasiCompact j]
-    [QuasiCompact q] : QuasiCompact (gluedRelationMap j δ q hq) :=
+instance quasiCompact_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) [AlgebraicGeometry.QuasiCompact j]
+    [AlgebraicGeometry.QuasiCompact q] : AlgebraicGeometry.QuasiCompact (gluedRelationMap j δ q hq) :=
   quasiCompact_of_isPushout (IsPushout.of_hasPushout j δ) (inl_gluedRelationMap j δ q hq)
     (inr_gluedRelationMap j δ q hq)
 
@@ -378,7 +380,7 @@ instance quasiCompact_gluedRelationMap (q : P ⟶ W) (hq : δ ≫ q = 𝟙 W) [Q
 `pushout j δ`: if `(t₀, s₀)` is an étale equivalence relation on `W` with diagonal `δ`, then the
 glued maps `gluedRelationMap j δ t₀ _` and `gluedRelationMap j δ s₀ _` form an étale
 equivalence relation on `V`. -/
-theorem isEquivalenceRelation_gluedRelationMap {s₀ t₀ : P ⟶ W} [Etale s₀]
+theorem isEquivalenceRelation_gluedRelationMap {s₀ t₀ : P ⟶ W} [AlgebraicGeometry.Etale s₀]
     [IsEquivalenceRelation t₀ s₀] (hδs : δ ≫ s₀ = 𝟙 W) (hδt : δ ≫ t₀ = 𝟙 W) :
     IsEquivalenceRelation (gluedRelationMap j δ t₀ hδt) (gluedRelationMap j δ s₀ hδs) :=
   isEquivalenceRelation_of_isPushout hδs hδt (IsPushout.of_hasPushout j δ)
@@ -392,11 +394,11 @@ instance compactSpace_pushout_of_isOpenImmersion [CompactSpace V] [CompactSpace 
 
 /-- The glueing of two schemes locally of finite type (over the terminal scheme `Spec ℤ`) along
 a common open is locally of finite type. -/
-instance locallyOfFiniteType_terminal_from_pushout [LocallyOfFiniteType (terminal.from V)]
-    [LocallyOfFiniteType (terminal.from P)] :
-    LocallyOfFiniteType (terminal.from (pushout j δ)) := by
-  have : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
+instance locallyOfFiniteType_terminal_from_pushout [AlgebraicGeometry.LocallyOfFiniteType (terminal.from V)]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from P)] :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from (pushout j δ)) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (Q := RingHom.FiniteType)
   exact IsZariskiLocalAtSource.of_isPushout (IsPushout.of_hasPushout j δ)
     (by rw [terminal.comp_from]; infer_instance) (by rw [terminal.comp_from]; infer_instance)
@@ -406,3 +408,4 @@ end Construction
 end AlgebraicGeometry
 
 end
+end Stacks

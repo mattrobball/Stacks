@@ -56,8 +56,8 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 products `a * b` and `b * a`, sections of the twists indexed by `i + j` and by `j + i`, have the
 same value at every point. -/
 public theorem absoluteTwistProduct_apply_comm (i j : ℤ)
-    (V : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 i).val.obj (op V))
-    (b : (twistingSheaf 𝒜 j).val.obj (op V)) (x : V) :
+    (V : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)) (x : V) :
     (absoluteTwistProduct 𝒜 i j V a b).val x = (absoluteTwistProduct 𝒜 j i V b a).val x :=
   ((absoluteTwistProduct_apply 𝒜 i j V a b x).trans (mul_comm (a.val x) (b.val x))).trans
     (absoluteTwistProduct_apply 𝒜 j i V b a x).symm
@@ -67,18 +67,18 @@ variable {𝒜}
 /-- If the fibre homomorphisms fix the constant fraction `c / 1` at every point, the family fixes
 the homogeneous global section `degreeSection 𝒜 k c`. -/
 private theorem app_degreeSection_eq_of_fibreHom
-    {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
-    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ModuleFiber (M := S) 𝒜 x →+* ModuleFiber (M := S) 𝒜 x)
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
+    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x →+* ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x)
     (hα : ∀ (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-      (s : (twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
+      (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
       ((α n).val.app (op V) s).val x = φ x.val (s.val x))
     (k : ℕ) (c : 𝒜 k)
     (hc : ∀ x : ProjectiveSpectrum.top 𝒜,
       φ x (LocalizedModule.mk (c : S) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) =
         LocalizedModule.mk (c : S) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) :
-    (α (k : ℤ)).val.app (op ⊤) (degreeSection 𝒜 k c) = degreeSection 𝒜 k c := by
+    (α (k : ℤ)).val.app (op ⊤) (ProjectiveSpectrum.Proj.degreeSection 𝒜 k c) = ProjectiveSpectrum.Proj.degreeSection 𝒜 k c := by
   refine Subtype.ext (funext fun x => ?_)
-  refine Eq.trans (hα (k : ℤ) ⊤ (degreeSection 𝒜 k c) x) ?_
+  refine Eq.trans (hα (k : ℤ) ⊤ (ProjectiveSpectrum.Proj.degreeSection 𝒜 k c) x) ?_
   refine Eq.trans (congrArg (φ x.val) (degreeSection_apply 𝒜 k c x)) ?_
   exact (hc x.val).trans (degreeSection_apply 𝒜 k c x).symm
 
@@ -87,10 +87,10 @@ multiplicative: if in every integer degree, over every open and on every section
 image at a point is the image of the value under one ring homomorphism of the localization at that
 point, then the family is multiplicative. -/
 public theorem isMultiplicative_of_fibreHom
-    {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
-    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ModuleFiber (M := S) 𝒜 x →+* ModuleFiber (M := S) 𝒜 x)
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
+    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x →+* ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x)
     (hα : ∀ (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-      (s : (twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
+      (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
       ((α n).val.app (op V) s).val x = φ x.val (s.val x)) :
     IsMultiplicative α := by
   intro i j V a b
@@ -106,10 +106,10 @@ public theorem isMultiplicative_of_fibreHom
 homogeneous global sections as soon as its fibre homomorphisms fix the constant fractions `c / 1`.
 -/
 public theorem fixesDegreeSections_of_fibreHom
-    {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n}
-    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ModuleFiber (M := S) 𝒜 x →+* ModuleFiber (M := S) 𝒜 x)
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n}
+    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x →+* ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x)
     (hα : ∀ (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-      (s : (twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
+      (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
       ((α n).val.app (op V) s).val x = φ x.val (s.val x))
     (hfix : ∀ (k : ℕ) (c : 𝒜 k) (x : ProjectiveSpectrum.top 𝒜),
       φ x (LocalizedModule.mk (c : S) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) =
@@ -127,10 +127,10 @@ omit [AddSubgroupClass σ' R'] [GradedRing ℬ] in
 homogeneous global sections attached to the images of a graded ring homomorphism `ψ`, as soon as
 its fibre homomorphisms fix the constant fractions `ψ c / 1`. -/
 public theorem fixesResDegreeSections_of_fibreHom
-    {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n} (ψ : ℬ →+*ᵍ 𝒜)
-    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ModuleFiber (M := S) 𝒜 x →+* ModuleFiber (M := S) 𝒜 x)
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n} (ψ : ℬ →+*ᵍ 𝒜)
+    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x →+* ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x)
     (hα : ∀ (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-      (s : (twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
+      (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
       ((α n).val.app (op V) s).val x = φ x.val (s.val x))
     (hfix : ∀ (k : ℕ) (c : ℬ k) (x : ProjectiveSpectrum.top 𝒜),
       φ x (LocalizedModule.mk (ψ (c : R')) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) =
@@ -143,16 +143,16 @@ omit [AddSubgroupClass σ' R'] [GradedRing ℬ] in
 the constant fractions `ψ c / 1`, for a graded ring homomorphism `ψ` satisfying
 `Stacks.AlgebraicGeometry.RelativeTwistRigidity.Generates`, is the identity. -/
 public theorem eq_id_of_fibreHom
-    {α : ∀ n : ℤ, twistingSheaf 𝒜 n ⟶ twistingSheaf 𝒜 n} {ψ : ℬ →+*ᵍ 𝒜}
-    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ModuleFiber (M := S) 𝒜 x →+* ModuleFiber (M := S) 𝒜 x)
+    {α : ∀ n : ℤ, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n} {ψ : ℬ →+*ᵍ 𝒜}
+    (φ : ∀ x : ProjectiveSpectrum.top 𝒜, ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x →+* ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒜 x)
     (hα : ∀ (n : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-      (s : (twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
+      (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) (x : V),
       ((α n).val.app (op V) s).val x = φ x.val (s.val x))
     (hgen : RelativeTwistRigidity.Generates ψ)
     (hfix : ∀ (k : ℕ) (c : ℬ k) (x : ProjectiveSpectrum.top 𝒜),
       φ x (LocalizedModule.mk (ψ (c : R')) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl)) =
         LocalizedModule.mk (ψ (c : R')) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl))
-    (n : ℤ) : α n = 𝟙 (twistingSheaf 𝒜 n) :=
+    (n : ℤ) : α n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) :=
   RelativeTwistRigidity.eq_id (isMultiplicative_of_fibreHom φ hα) hgen
     (fixesResDegreeSections_of_fibreHom ψ φ hα hfix) n
 

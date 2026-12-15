@@ -84,9 +84,9 @@ classes is [Stacks, Tag 09M1], not used here, so no `@[stacks 09IS]` attribute i
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -134,7 +134,7 @@ theorem isIso_of_isIso_derivedRestrict {X : Scheme.{u}} {E F : DerivedCategory X
   have h' : IsIso ((DerivedCategory.homologyFunctor _ n).map ((derivedRestrict (j i)).map φ)) :=
     inferInstance
   exact (NatIso.isIso_map_iff
-    ((Scheme.Modules.restrictFunctor (j i)).mapDerivedCategoryHomologyIso n) φ).1 h'
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor (j i)) n)) φ).1 h'
 
 /-- An object of `D(𝒪_X)` which vanishes on each member of a jointly surjective family of open
 immersions vanishes. -/
@@ -183,7 +183,7 @@ def baseChangeIso {X Y U V : Scheme.{u}} (f : X ⟶ Y) (i : U ⟶ X) (j : V ⟶ 
   let e : Stacks.Duality.derivedPushforward f ⋙ Rj ≅ Ri ⋙ Stacks.Duality.derivedPushforward g :=
     @Stacks.Cohomology.derivedPushforwardRestrictIso _ _ _ _
       f.toLRSHom.toShHom i.toLRSHom.toShHom j.toLRSHom.toShHom g.toLRSHom.toShHom
-      _ _ (isPullback_toShHom i g f j h) _ _ _ _
+      _ _ (AlgebraicGeometry.isPullback_toShHom i g f j h) _ _ _ _
       (Stacks.Duality.derivedPushforward f) (Stacks.Duality.derivedPushforward g) Ri Rj
       (Stacks.Duality.derivedPushforwardUnit f) (Stacks.Duality.derivedPushforwardUnit g)
       αi αj hfR hgR hiR hjR
@@ -279,12 +279,12 @@ variable {A : Type u} [CommRing A]
 /-- The Koszul complex of a finite sequence is a compact object of `D(A)`: it is built from `A`
 in degree zero by finitely many cones of multiplication maps ([Stacks, Tag 0629]). -/
 theorem isCompactObject_derivedKoszul : ∀ {r : ℕ} (f : Fin r → A),
-    IsCompactObject.{u} (derivedKoszul f)
+    CategoryTheory.IsCompactObject.{u} (derivedKoszul f)
   | 0, f => by
       have := Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory (ModuleCat.{u} A)
-      have : IsCompactObject.{u} (ModuleCat.of A A) :=
+      have : CategoryTheory.IsCompactObject.{u} (ModuleCat.of A A) :=
         StacksDraft.Perfect.isCompactObject_regularModule
-      exact isCompactObject_of_iso (KoszulTensorVanishing.koszul_empty_iso_single f)
+      exact CategoryTheory.isCompactObject_of_iso (KoszulTensorVanishing.koszul_empty_iso_single f)
         (StacksDraft.Perfect.isCompactObject_derived_single _ 0)
   | r + 1, f => by
       have := Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory (ModuleCat.{u} A)
@@ -292,26 +292,26 @@ theorem isCompactObject_derivedKoszul : ∀ {r : ℕ} (f : Fin r → A),
         ⟨Fin.init f, f (Fin.last r), Fin.snoc_init_self f⟩
       obtain ⟨b, c, hT⟩ := exists_derivedKoszul_snoc_triangle g a
       have h := isCompactObject_derivedKoszul g
-      exact isCompactObject_obj₃ _ hT h h
+      exact CategoryTheory.isCompactObject_obj₃ _ hT h h
 
 /-- Derived sheafification carries compact objects of `D(R)` to compact objects of
 `D_QCoh(𝒪_{Spec R})`, being an equivalence ([Stacks, Tag 06Z0]). Stated at an opaque `R`, where
 instance synthesis finds the equivalence. -/
 theorem isCompactObject_derivedTilde_obj (R : CommRingCat.{u})
-    (X : DerivedCategory (ModuleCat.{u} R)) (hX : IsCompactObject.{u} X) :
-    IsCompactObject.{u} ((derivedTilde R).obj X) :=
-  (isCompactObject_iff_isCompactObject_obj (derivedTilde R) _).mp hX
+    (X : DerivedCategory (ModuleCat.{u} R)) (hX : CategoryTheory.IsCompactObject.{u} X) :
+    CategoryTheory.IsCompactObject.{u} ((AlgebraicGeometry.derivedTilde R).obj X) :=
+  (CategoryTheory.isCompactObject_iff_isCompactObject_obj (AlgebraicGeometry.derivedTilde R) _).mp hX
 
 /-- The Koszul complex of a finite sequence in `A`, as an object of `D_QCoh(𝒪_{Spec A})`: the
 derived sheafification of the Koszul complex of `D(A)`. Its underlying object is
 `Stacks.Koszul.Truncation.koszulObject f`, by `koszulQC_obj_iso`. -/
 abbrev koszulQC {r : ℕ} (f : Fin r → A) :
     Stacks.Duality.quasiCoherentDerivedCategory (Spec (CommRingCat.of A)) :=
-  (derivedTilde (CommRingCat.of A)).obj (derivedKoszul f)
+  (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj (derivedKoszul f)
 
 /-- The underlying object of `koszulQC f` is the sheafified Koszul complex. -/
 def koszulQC_obj_iso {r : ℕ} (f : Fin r → A) : (koszulQC f).obj ≅ koszulObject f :=
-  (derivedTildeCompι (CommRingCat.of A)).app _ ≪≫
+  (AlgebraicGeometry.derivedTildeCompι (CommRingCat.of A)).app _ ≪≫
     ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors).app _
 
 /-- An object of `D(𝒪_{Spec A})` receiving no nonzero morphism from the shifts of `koszulQC f`
@@ -326,13 +326,13 @@ private theorem eq_zero_of_forall_hom_koszulQC_eq_zero {r : ℕ} (f : Fin r → 
 /-- The sheafified Koszul complex is compact in `D_QCoh(𝒪_{Spec A})`: derived sheafification is an
 equivalence `D(A) ≌ D_QCoh(𝒪_{Spec A})` ([Stacks, Tag 06Z0]). -/
 theorem isCompactObject_koszulQC {r : ℕ} (f : Fin r → A) :
-    IsCompactObject.{u} (koszulQC f) :=
+    CategoryTheory.IsCompactObject.{u} (koszulQC f) :=
   isCompactObject_derivedTilde_obj _ _ (isCompactObject_derivedKoszul f)
 
 /-- The sheafified Koszul complex restricts to zero on `D(f₁) ∪ … ∪ D(f_r)`. -/
 theorem isZero_restrictedDerivedRestrict_koszulQC {r : ℕ} (f : Fin r → A) :
     IsZero ((restrictedDerivedRestrict (openComplement f).ι).obj (koszulQC f)) :=
-  isZero_fullSubcategory_of_isZero_obj
+  CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
     ((Stacks.Koszul.OpenComplement.isZero_derivedRestrict_koszulObject f).of_iso
       ((derivedRestrict (openComplement f).ι).mapIso (koszulQC_obj_iso f)))
 
@@ -367,9 +367,9 @@ to `W`, whose right adjoint `Rj_*` is fully faithful and commutes with direct su
 kernel of restriction is detected by the Koszul complex ([Stacks, Tag 09IR]). -/
 theorem exists_isCompactObject_restrict_iso_biprod_shift {r : ℕ} (f : Fin r → A)
     (P : Stacks.Duality.quasiCoherentDerivedCategory (openComplement f).toScheme)
-    (hP : IsCompactObject.{u} P) :
+    (hP : CategoryTheory.IsCompactObject.{u} P) :
     ∃ Q : Stacks.Duality.quasiCoherentDerivedCategory (Spec (CommRingCat.of A)),
-      IsCompactObject.{u} Q ∧
+      CategoryTheory.IsCompactObject.{u} Q ∧
         Nonempty ((restrictedDerivedRestrict (openComplement f).ι).obj Q ≅ P ⊞ P⟦(1 : ℤ)⟧) := by
   have : ∀ α : Type u, PreservesColimitsOfShape (Discrete α)
       (Stacks.Duality.quasiCoherentDerivedPushforward (openComplement f).ι
@@ -381,15 +381,15 @@ theorem exists_isCompactObject_restrict_iso_biprod_shift {r : ℕ} (f : Fin r �
       (Spec (CommRingCat.of A))
   let K : PUnit.{u + 1} → Stacks.Duality.quasiCoherentDerivedCategory (Spec (CommRingCat.of A)) :=
     fun _ => koszulQC f
-  have hK : ∀ i, IsCompactObject.{u} (K i) := fun _ => isCompactObject_koszulQC f
+  have hK : ∀ i, CategoryTheory.IsCompactObject.{u} (K i) := fun _ => isCompactObject_koszulQC f
   let G₀ : PUnit.{u + 1} → Stacks.Duality.quasiCoherentDerivedCategory (Spec (CommRingCat.of A)) :=
     fun _ => G
-  have hG₀ : ∀ i, IsCompactObject.{u} (G₀ i) := fun _ => hG
-  have hgen' : (ofObj G₀).IsWeakTriangulatedGenerator := by
-    change (ofObj fun _ : PUnit.{u + 1} => G).IsWeakTriangulatedGenerator
+  have hG₀ : ∀ i, CategoryTheory.IsCompactObject.{u} (G₀ i) := fun _ => hG
+  have hgen' : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj G₀)) := by
+    change (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj fun _ : PUnit.{u + 1} => G))
     rw [Stacks.Duality.AffineGeneration.ofObj_const_eq_singleton]
     exact hgen
-  exact exists_isCompactObject_iso_biprod_shift
+  exact CategoryTheory.Pretriangulated.exists_isCompactObject_iso_biprod_shift
     (restrictedDerivedRestrictAdjunction (openComplement f).ι) K hK
     (fun _ => isZero_restrictedDerivedRestrict_koszulQC f)
     (fun E hE => isIso_unit_of_forall_hom_koszulQC_eq_zero f E fun n g => hE PUnit.unit n g)
@@ -482,9 +482,9 @@ theorem isZero_derivedRestrict_comp_of_isZero {W₀ U₀ V₀ : Scheme.{u}} (a :
         ((DerivedCategory.homologyFunctor Y.Modules n).obj E))) :=
     h₂.of_iso (e₂.symm ≪≫ e₃ ≪≫ e₁)
   refine h₃.of_iso ?_
-  exact ((Scheme.Modules.restrictFunctor a).mapDerivedCategoryHomologyIso n).app _ ≪≫
+  exact ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor a) n)).app _ ≪≫
     (Scheme.Modules.restrictFunctor a).mapIso
-      (((Scheme.Modules.restrictFunctor p).mapDerivedCategoryHomologyIso n).app E)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor p) n)).app E)
 
 omit [QuasiSeparatedSpace Y] [CompactSpace Y] [CompactSpace U] [QuasiSeparatedSpace U] in
 /-- Two open immersions covering `Y` jointly detect isomorphisms of `D(𝒪_Y)`. -/
@@ -530,7 +530,7 @@ theorem isIso_unit_of_isZero_restrict (N : Stacks.Duality.quasiCoherentDerivedCa
     (DerivedCategoryB.derivedCategoryB (A := Spec (CommRingCat.of A) |>.Modules)
       (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).ι.map_isZero hN
   refine isIso_of_isIso_derivedRestrict₂ jU jV _ ?_ ?_ hcov
-  · exact isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jU) N.obj
+  · exact CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit (derivedRestrictPushforwardAdjunction jU) N.obj
       inferInstance
   · have : (Stacks.Duality.derivedPushforward (openComplement f).ι).IsRightAdjoint :=
       inferInstance
@@ -552,9 +552,9 @@ induction over an affine cover; `Stacks.Duality.QcqsGeneration.isCompactlyGenera
 this statement with the index type forgotten. -/
 theorem exists_compact_generators_option_of_step {ι : Type u}
     (P : ι → Stacks.Duality.quasiCoherentDerivedCategory U)
-    (hPc : ∀ i, IsCompactObject.{u} (P i)) (hPgen : (ofObj P).IsWeakTriangulatedGenerator) :
+    (hPc : ∀ i, CategoryTheory.IsCompactObject.{u} (P i)) (hPgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj P))) :
     ∃ E : Option ι → Stacks.Duality.quasiCoherentDerivedCategory Y,
-      (∀ o, IsCompactObject.{u} (E o)) ∧ (ofObj E).IsWeakTriangulatedGenerator := by
+      (∀ o, CategoryTheory.IsCompactObject.{u} (E o)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E)) := by
   -- the four adjunctions
   let adjU := restrictedDerivedRestrictAdjunction jU
   let adjV := restrictedDerivedRestrictAdjunction jV
@@ -618,8 +618,8 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
       IsZero ((restrictedDerivedRestrict jV).obj N) → IsIso (adjU.unit.app N) :=
     fun N hN => isIso_unit_of_isZero_restrict jU jV f iU hsq hcov N hN
   -- the lifts and the glued objects
-  have hPW : ∀ i, IsCompactObject.{u} ((restrictedDerivedRestrict iU).obj (P i)) := fun i =>
-    isCompactObject_map_of_adjunction adjU' (hPc i)
+  have hPW : ∀ i, CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict iU).obj (P i)) := fun i =>
+    CategoryTheory.isCompactObject_map_of_adjunction adjU' (hPc i)
   choose Q hQc hQ using fun i => exists_isCompactObject_restrict_iso_biprod_shift f
     ((restrictedDerivedRestrict iU).obj (P i)) (hPW i)
   let φ : ∀ i, (restrictedDerivedRestrict iU).obj (P i ⊞ (P i)⟦(1 : ℤ)⟧) ≅
@@ -627,9 +627,9 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
     (restrictedDerivedRestrict iU).mapBiprod _ _ ≪≫
       biprod.mapIso (Iso.refl _) (((restrictedDerivedRestrict iU).commShiftIso (1 : ℤ)).app _) ≪≫
       (hQ i).some.symm
-  choose R hRU hRV using fun i => exists_glue adjU adjV adjV' βVU βUV
+  choose R hRU hRV using fun i => CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV' βVU βUV
     (P i ⊞ (P i)⟦(1 : ℤ)⟧) (Q i) (φ i)
-  obtain ⟨K', hK'U, hK'V⟩ := exists_glue adjU adjV adjV' βVU βUV 0 (koszulQC f)
+  obtain ⟨K', hK'U, hK'V⟩ := CategoryTheory.Pretriangulated.exists_glue adjU adjV adjV' βVU βUV 0 (koszulQC f)
     (((restrictedDerivedRestrict iU).map_isZero (isZero_zero _)).iso
       (isZero_restrictedDerivedRestrict_koszulQC f))
   have hK'U0 : IsZero ((restrictedDerivedRestrict jU).obj K') :=
@@ -638,25 +638,25 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
   · -- compactness
     cases o with
     | none =>
-      exact isCompactObject_of_isCompactObject_restrict adjU adjV hker K'
-        (isCompactObject_of_iso hK'U.some
-          (isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory U)))
-        (isCompactObject_of_iso hK'V.some (isCompactObject_koszulQC f))
+      exact CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV hker K'
+        (CategoryTheory.isCompactObject_of_iso hK'U.some
+          (CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory U)))
+        (CategoryTheory.isCompactObject_of_iso hK'V.some (isCompactObject_koszulQC f))
     | some i =>
-      exact isCompactObject_of_isCompactObject_restrict adjU adjV hker (R i)
-        (isCompactObject_of_iso (hRU i).some
-          (isCompactObject_biprod (hPc i) (isCompactObject_shift (hPc i) 1)))
-        (isCompactObject_of_iso (hRV i).some (hQc i))
+      exact CategoryTheory.Pretriangulated.isCompactObject_of_isCompactObject_restrict adjU adjV hker (R i)
+        (CategoryTheory.isCompactObject_of_iso (hRU i).some
+          (CategoryTheory.isCompactObject_biprod (hPc i) (CategoryTheory.isCompactObject_shift (hPc i) 1)))
+        (CategoryTheory.isCompactObject_of_iso (hRV i).some (hQc i))
   · -- generation
     intro E hE
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hE
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hE
     -- Step 1: `E|_{Spec A}` is right orthogonal to the Koszul complex
     have h1 : ∀ (n : ℤ) (g : (koszulQC f)⟦n⟧ ⟶ (restrictedDerivedRestrict jV).obj E), g = 0 := by
       intro n g
       obtain ⟨N, π, δ, hT⟩ := distinguished_cocone_triangle (adjV.unit.app E)
       have hNV : IsZero ((restrictedDerivedRestrict jV).obj N) :=
         Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict jV).map_distinguished _ hT)
-          (isIso_map_unit_of_isIso_counit adjV E inferInstance)
+          (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjV E inferInstance)
       have hK'n : IsZero ((restrictedDerivedRestrict jU).obj (K'⟦n⟧)) :=
         ((shiftFunctor _ n).map_isZero hK'U0).of_iso
           (((restrictedDerivedRestrict jU).commShiftIso n).app K')
@@ -676,10 +676,10 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
       obtain ⟨C, g₂, g₃, hT⟩ := distinguished_cocone_triangle (adjU.unit.app E)
       have hCU : IsZero ((restrictedDerivedRestrict jU).obj C) :=
         Triangle.isZero₃_of_isIso₁ _ ((restrictedDerivedRestrict jU).map_distinguished _ hT)
-          (isIso_map_unit_of_isIso_counit adjU E inferInstance)
+          (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adjU E inferInstance)
       have hE1 : ((ObjectProperty.singleton (koszulQC f)).shiftClosure ℤ).rightOrthogonal
           ((restrictedDerivedRestrict jV).obj E) := by
-        rw [rightOrthogonal_shiftClosure_ofObj_iff]
+        rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
         intro _ n g
         exact h1 n g
       have hE2 : ((ObjectProperty.singleton (koszulQC f)).shiftClosure ℤ).rightOrthogonal
@@ -687,16 +687,16 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
             (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs jU)).obj
               ((restrictedDerivedRestrict jU).obj E))) :=
         ObjectProperty.prop_of_iso _ (βVU _).symm
-          (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adjV'
+          (CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adjV'
             (isZero_restrictedDerivedRestrict_koszulQC f) _)
       have hC : ((ObjectProperty.singleton (koszulQC f)).shiftClosure ℤ).rightOrthogonal
           ((restrictedDerivedRestrict jV).obj C) :=
         ObjectProperty.ext_of_isTriangulatedClosed₃ _ _
           ((restrictedDerivedRestrict jV).map_distinguished _ hT) hE1 hE2
-      rw [rightOrthogonal_shiftClosure_ofObj_iff] at hC
+      rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hC
       have hC' := (forall_hom_shift_eq_zero_iff _ _ _).1 (fun n g => hC PUnit.unit n g)
       have hCV : IsZero ((restrictedDerivedRestrict jV).obj C) := by
-        refine isZero_fullSubcategory_of_isZero_obj
+        refine CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
           (isZero_of_forall_hom_koszulObject_eq_zero f _
               ((restrictedDerivedRestrict jV).obj C).property
             ?_ fun n g => ?_)
@@ -704,7 +704,7 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
             ((DerivedCategoryB.derivedCategoryB (A := U.Modules)
               (SheafOfModules.isQuasicoherent U.ringCatSheaf)).ι.map_isZero hCU)
         · exact eq_zero_of_forall_hom_koszulQC_eq_zero f hC' n g
-      have hC0 : IsZero C := isZero_fullSubcategory_of_isZero_obj
+      have hC0 : IsZero C := CategoryTheory.ObjectProperty.isZero_fullSubcategory_of_isZero_obj
         (isZero_of_isZero_derivedRestrict₂ jU jV
           ((DerivedCategoryB.derivedCategoryB (A := U.Modules)
             (SheafOfModules.isQuasicoherent U.ringCatSheaf)).ι.map_isZero hCU)
@@ -715,7 +715,7 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
     -- Step 3: `E|_U = 0`
     have h3 : IsZero ((restrictedDerivedRestrict jU).obj E) := by
       refine hPgen _ ?_
-      rw [rightOrthogonal_shiftClosure_ofObj_iff]
+      rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
       intro i n g
       have hz := eq_zero_of_isIso_unit adjU h2 (fun g' => hE (some i) n g')
       obtain ⟨e⟩ := hRU i
@@ -740,8 +740,8 @@ an object `E` right orthogonal to them has `E|_{Spec A}` right orthogonal to `K`
 `E ⟶ Rj_{U,*}(E|_U)` vanishes on `Spec A` by [Stacks, Tag 09IR]; then `E ≅ Rj_{U,*}(E|_U)`, and
 `E|_U` is right orthogonal to every `P`, hence zero. -/
 theorem isCompactlyGenerated_of_step
-    (hU : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U)) :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
+    (hU : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U)) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
   obtain ⟨ι, P, hPc, hPgen⟩ := hU
   obtain ⟨E, hEc, hEgen⟩ := exists_compact_generators_option_of_step jU jV f iU hsq hcov P hPc hPgen
   exact ⟨Option ι, E, hEc, hEgen⟩
@@ -763,9 +763,9 @@ theorem exists_compact_generators_option_of_step' {Y : Scheme.{u}} [QuasiSeparat
     (hW : W = openComplement f) (iU : W.toScheme ⟶ U) [IsOpenImmersion iU]
     (hsq : IsPullback iU W.ι jU jV) (hcov : ∀ y : Y, (∃ x, jU x = y) ∨ (∃ x, jV x = y))
     {ι : Type u} (P : ι → Stacks.Duality.quasiCoherentDerivedCategory U)
-    (hPc : ∀ i, IsCompactObject.{u} (P i)) (hPgen : (ofObj P).IsWeakTriangulatedGenerator) :
+    (hPc : ∀ i, CategoryTheory.IsCompactObject.{u} (P i)) (hPgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj P))) :
     ∃ E : Option ι → Stacks.Duality.quasiCoherentDerivedCategory Y,
-      (∀ o, IsCompactObject.{u} (E o)) ∧ (ofObj E).IsWeakTriangulatedGenerator := by
+      (∀ o, CategoryTheory.IsCompactObject.{u} (E o)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E)) := by
   subst hW
   exact exists_compact_generators_option_of_step jU jV f iU hsq hcov P hPc hPgen
 
@@ -777,8 +777,8 @@ theorem isCompactlyGenerated_of_step' {Y : Scheme.{u}} [QuasiSeparatedSpace Y] [
     {r : ℕ} (f : Fin r → A) {W : (Spec (CommRingCat.of A)).Opens} (hW : W = openComplement f)
     (iU : W.toScheme ⟶ U) [IsOpenImmersion iU] (hsq : IsPullback iU W.ι jU jV)
     (hcov : ∀ y : Y, (∃ x, jU x = y) ∨ (∃ x, jV x = y))
-    (hU : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U)) :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
+    (hU : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U)) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
   obtain ⟨ι, P, hPc, hPgen⟩ := hU
   obtain ⟨E, hEc, hEgen⟩ :=
     exists_compact_generators_option_of_step' jU jV f hW iU hsq hcov P hPc hPgen
@@ -797,9 +797,9 @@ theorem exists_compact_generators_option_of_cover {Y : Scheme.{u}} [QuasiSeparat
     (jV : Spec (CommRingCat.of A) ⟶ Y) [IsOpenImmersion jV]
     (hcov : ∀ y : Y, y ∈ U ∨ (∃ x, jV x = y)) {ι : Type u}
     (P : ι → Stacks.Duality.quasiCoherentDerivedCategory U.toScheme)
-    (hPc : ∀ i, IsCompactObject.{u} (P i)) (hPgen : (ofObj P).IsWeakTriangulatedGenerator) :
+    (hPc : ∀ i, CategoryTheory.IsCompactObject.{u} (P i)) (hPgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj P))) :
     ∃ E : Option ι → Stacks.Duality.quasiCoherentDerivedCategory Y,
-      (∀ o, IsCompactObject.{u} (E o)) ∧ (ofObj E).IsWeakTriangulatedGenerator := by
+      (∀ o, CategoryTheory.IsCompactObject.{u} (E o)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E)) := by
   have : CompactSpace U.toScheme := isCompact_iff_compactSpace.mp hUc
   have : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
   have hc := jV.isCompact_preimage hUc
@@ -832,8 +832,8 @@ theorem isCompactlyGenerated_of_cover {Y : Scheme.{u}} [QuasiSeparatedSpace Y] [
     (U : Y.Opens) (hUc : IsCompact (U : Set Y)) {A : Type u} [CommRing A]
     (jV : Spec (CommRingCat.of A) ⟶ Y) [IsOpenImmersion jV]
     (hcov : ∀ y : Y, y ∈ U ∨ (∃ x, jV x = y))
-    (hU : IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U.toScheme)) :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
+    (hU : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory U.toScheme)) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y) := by
   obtain ⟨ι, P, hPc, hPgen⟩ := hU
   obtain ⟨E, hEc, hEgen⟩ := exists_compact_generators_option_of_cover U hUc jV hcov P hPc hPgen
   exact ⟨Option ι, E, hEc, hEgen⟩
@@ -848,7 +848,7 @@ theorem exists_finite_compact_generators_of_affineCover : ∀ (n : ℕ) (Y : Sch
     [QuasiSeparatedSpace Y] (V : Fin n → Y.Opens), (∀ i, IsAffineOpen (V i)) →
     (⨆ i, V i) = ⊤ →
     ∃ (ι : Type u) (_ : Finite ι) (E : ι → Stacks.Duality.quasiCoherentDerivedCategory Y),
-      (∀ i, IsCompactObject.{u} (E i)) ∧ (ofObj E).IsWeakTriangulatedGenerator
+      (∀ i, CategoryTheory.IsCompactObject.{u} (E i)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E))
   | 0, Y, _, V, _, hcov => by
       have : IsEmpty Y := ⟨fun y => by
         have hy : y ∈ (⊤ : Y.Opens) := trivial
@@ -856,7 +856,7 @@ theorem exists_finite_compact_generators_of_affineCover : ∀ (n : ℕ) (Y : Sch
         simp at hy⟩
       have h : ∃ (ι : Type u) (_ : Finite ι) (E : ι → (DerivedCategoryB.derivedCategoryB
             (SheafOfModules.isQuasicoherent Y.ringCatSheaf)).FullSubcategory),
-          (∀ i, IsCompactObject.{u} (E i)) ∧ (ofObj E).IsWeakTriangulatedGenerator := by
+          (∀ i, CategoryTheory.IsCompactObject.{u} (E i)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E)) := by
         obtain ⟨P, hc, hg⟩ :=
           AffineGeneration.exists_isCompactObject_isWeakTriangulatedGenerator_of_isAffine Y
         exact ⟨PUnit.{u + 1}, inferInstance, fun _ => P, fun _ => hc, by
@@ -905,7 +905,7 @@ theorem exists_finite_compact_generators_of_affineCover : ∀ (n : ℕ) (Y : Sch
 theorem isCompactlyGenerated_of_affineCover : ∀ (n : ℕ) (Y : Scheme.{u})
     [QuasiSeparatedSpace Y] (V : Fin n → Y.Opens), (∀ i, IsAffineOpen (V i)) →
     (⨆ i, V i) = ⊤ →
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y)
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory Y)
   | 0, Y, _, V, _, hcov => by
       have : IsEmpty Y := ⟨fun y => by
         have hy : y ∈ (⊤ : Y.Opens) := trivial
@@ -932,7 +932,7 @@ The proof is the source's: induction over a finite affine cover,
 theorem exists_finite_compact_generators (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
     ∃ (ι : Type u) (_ : Finite ι) (E : ι → Stacks.Duality.quasiCoherentDerivedCategory X),
-      (∀ i, IsCompactObject.{u} (E i)) ∧ (ofObj E).IsWeakTriangulatedGenerator := by
+      (∀ i, CategoryTheory.IsCompactObject.{u} (E i)) ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj E)) := by
   obtain ⟨s, hs, hX⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens
     (U := (⊤ : X.Opens))).mp (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
   let t := hs.toFinset
@@ -956,7 +956,7 @@ The proof is the source's: induction over a finite affine cover, the inductive s
 `Stacks.Duality.QcqsGeneration.exists_finite_compact_generators`. -/
 theorem isCompactlyGenerated_quasiCoherentDerivedCategory (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
-    IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) := by
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{u} (Stacks.Duality.quasiCoherentDerivedCategory X) := by
   obtain ⟨ι, -, E, hEc, hEgen⟩ := exists_finite_compact_generators X
   exact ⟨ι, E, hEc, hEgen⟩
 

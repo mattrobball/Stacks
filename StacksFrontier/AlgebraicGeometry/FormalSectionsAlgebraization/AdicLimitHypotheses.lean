@@ -69,7 +69,7 @@ Serre's condition `(S_{s+1})`, or the dimension of `V(𝔞)` is at most `2` in t
 source's footnote: some dimension function on `Spec(A)` varies by at most `2` on `V(𝔞)`. -/
 public def SourceSerreOrDimensionHypothesis (A : Type u) [CommRing A] (I a : Ideal A)
     (F : (complementZeroLocus A a : Scheme).Modules) (s : ℕ) : Prop :=
-  SheafHasPropertySk (opensOffVanishing A I a).toScheme
+  AlgebraicGeometry.SheafHasPropertySk (opensOffVanishing A I a).toScheme
       ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F) (s + 1) ∨
     VanishingLocusDimensionAtMostTwo A a
 
@@ -156,8 +156,8 @@ public theorem algebraizationHypotheses_of_sourceHypotheses (s : ℕ)
     obtain ⟨q, hq⟩ := hne
     exact ⟨q, hq, PrimeSpectrum.zeroLocus_anti_mono (SetLike.coe_subset_coe.2 hIa) hq⟩
   have hM := sourceDepthHypothesis_of_sourceSheafDepthHypothesis hIa e s h2
-  obtain ⟨δ', hδ'⟩ : ∃ δ' : DimensionFunction (PrimeSpectrum A),
-      ¬ SheafHasPropertySk (opensOffVanishing A I a).toScheme
+  obtain ⟨δ', hδ'⟩ : ∃ δ' : TopologicalSpace.DimensionFunction (PrimeSpectrum A),
+      ¬ AlgebraicGeometry.SheafHasPropertySk (opensOffVanishing A I a).toScheme
         ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F) (s + 1) →
         ∀ x z : PrimeSpectrum A, a ≤ x.asIdeal → a ≤ z.asIdeal → δ' x ≤ δ' z + 2 := by
     rcases h3 with h3 | ⟨δ, hδ⟩
@@ -188,7 +188,7 @@ public theorem algebraizationHypotheses_of_sourceHypotheses (s : ℕ)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M)) :=
       fun h => absurd (add_one_le_enatToEInt_of_lt h) (not_le.2 hdlt)
-    by_cases hS : SheafHasPropertySk (opensOffVanishing A I a).toScheme
+    by_cases hS : AlgebraicGeometry.SheafHasPropertySk (opensOffVanishing A I a).toScheme
         ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F) (s + 1)
     · left
       let x : (complementZeroLocus A a : Scheme) :=
@@ -197,8 +197,8 @@ public theorem algebraizationHypotheses_of_sourceHypotheses (s : ℕ)
         (mem_opensOffVanishing A I a x).2 hpI
       let x' : (opensOffVanishing A I a).toScheme := ⟨x, hxW⟩
       have hk := min_supportDim_le_depth_of_sheafHasPropertySk _ (s + 1) hS x'
-      have hdep := Scheme.Modules.depth_stalk_restrict (opensOffVanishing A I a).ι F x'
-      have hsd := Scheme.Modules.supportDim_stalk_restrict (opensOffVanishing A I a).ι F x'
+      have hdep := AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict (opensOffVanishing A I a).ι F x'
+      have hsd := AlgebraicGeometry.Scheme.Modules.supportDim_stalk_restrict (opensOffVanishing A I a).ι F x'
       have hdep' := depth_stalk_eq_depth_localizedModule_of_iso e
         ((opensOffVanishing A I a).ι.base x') p rfl
       have hsd' := supportDim_stalk_eq_supportDim_localizedModule_of_iso e

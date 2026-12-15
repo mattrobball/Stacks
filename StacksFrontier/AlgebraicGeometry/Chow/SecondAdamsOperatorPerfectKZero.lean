@@ -85,14 +85,14 @@ namespace AlgebraicGeometry
 variable (X : Scheme.{u})
 
 /-- If `2` is a unit of `Γ(X, 𝒪_X)`, it is a unit in every ring of sections of `𝒪_X`. -/
-theorem isUnit_two_presheaf_obj (h2 : IsUnit (2 : Γ(X, ⊤))) (U : (TopologicalSpace.Opens X)ᵒᵖ) :
+theorem _root_.Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj (h2 : IsUnit (2 : Γ(X, ⊤))) (U : (TopologicalSpace.Opens X)ᵒᵖ) :
     IsUnit (2 : X.toRingedSpace.sheaf.obj.obj U) := by
   have h := h2.map (X.presheaf.map (homOfLE le_top : U.unop ⟶ ⊤).op).hom
   rwa [map_ofNat] at h
 
 section Model
 
-variable [HasDerivedCategory.{d} (Mod X.toRingedSpace.sheaf)]
+variable [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.toRingedSpace.sheaf)]
 
 /-- `D_perf(𝒪_X)`: the perfect objects of `D(𝒪_X)`, read at the spelling
 `Stacks.SheafOfModules.DerivedMonoidal.DerivedModules` of `D(𝒪_X)` on which its symmetric
@@ -103,27 +103,27 @@ local notation "𝒟ₚ" => ObjectProperty.FullSubcategory
 /-- The perfect objects of `D(𝒪_X)` form a triangulated subcategory (Tag 08CR), read at the
 spelling `Stacks.SheafOfModules.DerivedMonoidal.DerivedModules` of `D(𝒪_X)` on which its
 symmetric monoidal structure is defined. -/
-instance isTriangulated_isPerfect_derivedModules :
+instance _root_.Stacks.AlgebraicGeometry.isTriangulated_isPerfect_derivedModules :
     (show ObjectProperty (DerivedModules X.toRingedSpace.sheaf) from
       fun K => IsPerfect (X := X.toRingedSpace) K).IsTriangulated :=
   Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect X.toRingedSpace
 
 /-- The perfect objects of `D(𝒪_X)` are closed under isomorphism, read at the spelling
 `Stacks.SheafOfModules.DerivedMonoidal.DerivedModules` of `D(𝒪_X)`. -/
-instance isClosedUnderIsomorphisms_isPerfect_derivedModules :
+instance _root_.Stacks.AlgebraicGeometry.isClosedUnderIsomorphisms_isPerfect_derivedModules :
     (show ObjectProperty (DerivedModules X.toRingedSpace.sheaf) from
       fun K => IsPerfect (X := X.toRingedSpace) K).IsClosedUnderIsomorphisms :=
   Stacks.Cohomology.PerfectComplexes.isClosedUnderIsomorphisms_isPerfect
 
 /-- The first summand of a perfect biproduct is perfect. -/
-theorem isPerfect_of_biprod_fst (K L : DerivedModules X.toRingedSpace.sheaf)
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_of_biprod_fst (K L : DerivedModules X.toRingedSpace.sheaf)
     (h : IsPerfect (X := X.toRingedSpace) (K ⊞ L : DerivedModules X.toRingedSpace.sheaf)) :
     IsPerfect (X := X.toRingedSpace) K :=
   (Stacks.Cohomology.TorAmplitude.isPerfect_of_biprod K L h).1
 
 /-- The derived tensor product of two perfect objects is perfect, for the tensor product of the
 symmetric monoidal structure of [Stacks, Tag 0FPT]. -/
-theorem isPerfect_tensorObj :
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_tensorObj :
     letI := derivedMonoidal X.toRingedSpace.sheaf
     ∀ K L : DerivedModules X.toRingedSpace.sheaf, IsPerfect (X := X.toRingedSpace) K →
       IsPerfect (X := X.toRingedSpace) L →
@@ -132,9 +132,9 @@ theorem isPerfect_tensorObj :
     (ObjectProperty.prop_of_iso
       (show ObjectProperty (DerivedModules X.toRingedSpace.sheaf) from
         fun K => IsPerfect (X := X.toRingedSpace) K)
-      (RingedSpace.derivedTensorObjIso X.toRingedSpace
+      (Stacks.AlgebraicGeometry.RingedSpace.derivedTensorObjIso X.toRingedSpace
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.toRingedSpace.sheaf) K L)
-      (RingedSpace.isPerfect_derivedTensorProduct X.toRingedSpace
+      (Stacks.AlgebraicGeometry.RingedSpace.isPerfect_derivedTensorProduct X.toRingedSpace
         (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.toRingedSpace.sheaf)
         K L hK hL))
 
@@ -145,11 +145,11 @@ invertible: the additive endomorphism sending the class of a perfect object `L` 
   additive endomorphism; its value on classes is `secondAdamsPerfect_cls`, and its \
   well-definedness (additivity along distinguished triangles) is \
   `secondAdamsPerfect_distinguished`"]
-def secondAdamsPerfect (h2 : IsUnit (2 : Γ(X, ⊤))) :
-    K0 𝒟ₚ →+ K0 𝒟ₚ :=
+def _root_.Stacks.AlgebraicGeometry.secondAdamsPerfect (h2 : IsUnit (2 : Γ(X, ⊤))) :
+    Stacks.CategoryTheory.Pretriangulated.K0 𝒟ₚ →+ Stacks.CategoryTheory.Pretriangulated.K0 𝒟ₚ :=
   secondAdamsOperator X.toRingedSpace.sheaf
     (fun K : DerivedModules X.toRingedSpace.sheaf => IsPerfect (X := X.toRingedSpace) K)
-    (isUnit_two_presheaf_obj X h2) (isPerfect_of_biprod_fst X) (isPerfect_tensorObj X)
+    (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2) (Stacks.AlgebraicGeometry.isPerfect_of_biprod_fst X) (Stacks.AlgebraicGeometry.isPerfect_tensorObj X)
 
 /-- For a perfect object `L` of `D(𝒪_X)`, with `2` invertible on `X`, the idempotents `(𝟙 + σ)/2`
 and `(𝟙 - σ)/2` of the switch `σ` of `L ⊗^L L` split, and the objects splitting them — the
@@ -157,10 +157,10 @@ invariants `(L ⊗^L L)^+` and the anti-invariants `(L ⊗^L L)^-` — are perfe
 are taken. -/
 @[stacks 0FEK "the invariants (L ⊗^L L)^+ and the anti-invariants (L ⊗^L L)^- of the switch on \
   the derived tensor square of a perfect object exist, and are perfect for every choice"]
-theorem exists_switchSplittings_perfect (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟ₚ) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_switchSplittings_perfect (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟ₚ) :
     letI := derivedMonoidal X.toRingedSpace.sheaf
     letI := derivedSymmetric X.toRingedSpace.sheaf
-    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (isUnit_two_presheaf_obj X h2)
+    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
     Nonempty (IdempotentSplitting
         (invariantIdempotent ((β_ L.obj L.obj).hom : L.obj ⊗ L.obj ⟶ _))) ∧
       Nonempty (IdempotentSplitting
@@ -173,8 +173,8 @@ theorem exists_switchSplittings_perfect (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟
           IsPerfect (X := X.toRingedSpace) s.obj) :=
   exists_switchSplittings X.toRingedSpace.sheaf
     (fun K : DerivedModules X.toRingedSpace.sheaf => IsPerfect (X := X.toRingedSpace) K)
-    (isUnit_two_presheaf_obj X h2)
-    (isPerfect_of_biprod_fst X) (isPerfect_tensorObj X) L
+    (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
+    (Stacks.AlgebraicGeometry.isPerfect_of_biprod_fst X) (Stacks.AlgebraicGeometry.isPerfect_tensorObj X) L
 
 /-- For a scheme `X` on which `2` is invertible and a perfect object `L` of `D(𝒪_X)`, the second
 Adams operator sends the class of `L` to the class of the invariants minus the class of the
@@ -182,21 +182,21 @@ anti-invariants of the switch on `L ⊗^L L`, for any choice of the two (which e
 by `exists_switchSplittings_perfect`). -/
 @[stacks 0FEK "ψ²([L]) = [(L ⊗^L L)^+] - [(L ⊗^L L)^-] for every perfect L and every choice of \
   the invariants and the anti-invariants of the switch"]
-theorem secondAdamsPerfect_cls (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟ₚ) :
+theorem _root_.Stacks.AlgebraicGeometry.secondAdamsPerfect_cls (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟ₚ) :
     letI := derivedMonoidal X.toRingedSpace.sheaf
     letI := derivedSymmetric X.toRingedSpace.sheaf
-    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (isUnit_two_presheaf_obj X h2)
+    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
     ∀ (sp : IdempotentSplitting
         (invariantIdempotent ((β_ L.obj L.obj).hom : L.obj ⊗ L.obj ⟶ _)))
       (sm : IdempotentSplitting
         (antiInvariantIdempotent ((β_ L.obj L.obj).hom : L.obj ⊗ L.obj ⟶ _)))
       (hp : IsPerfect (X := X.toRingedSpace) sp.obj) (hm : IsPerfect (X := X.toRingedSpace) sm.obj),
-      secondAdamsPerfect X h2 (K0.cls L) = K0.cls (⟨sp.obj, hp⟩ : 𝒟ₚ) -
-        K0.cls (⟨sm.obj, hm⟩ : 𝒟ₚ) :=
+      Stacks.AlgebraicGeometry.secondAdamsPerfect X h2 (Stacks.CategoryTheory.Pretriangulated.K0.cls L) = Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sp.obj, hp⟩ : 𝒟ₚ) -
+        Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sm.obj, hm⟩ : 𝒟ₚ) :=
   secondAdamsOperator_cls X.toRingedSpace.sheaf
     (fun K : DerivedModules X.toRingedSpace.sheaf => IsPerfect (X := X.toRingedSpace) K)
-    (isUnit_two_presheaf_obj X h2)
-    (isPerfect_of_biprod_fst X) (isPerfect_tensorObj X) L
+    (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
+    (Stacks.AlgebraicGeometry.isPerfect_of_biprod_fst X) (Stacks.AlgebraicGeometry.isPerfect_tensorObj X) L
 
 /-- For a distinguished triangle `L₁ ⟶ L₂ ⟶ L₃ ⟶ L₁[1]` of `D_perf(𝒪_X)`, `2` being invertible on
 `X`, and for any choices `sᵢ^±` of the invariants and the anti-invariants of the switch on
@@ -207,11 +207,11 @@ theorem secondAdamsPerfect_cls (h2 : IsUnit (2 : Γ(X, ⊤))) (L : 𝒟ₚ) :
 in `K₀(D_perf(𝒪_X))`. -/
 @[stacks 0FEK "well-definedness on K₀: [(L ⊗^L L)^+] - [(L ⊗^L L)^-] is additive along \
   distinguished triangles of D_perf(𝒪_X), for every choice of invariants and anti-invariants"]
-theorem secondAdamsPerfect_distinguished (h2 : IsUnit (2 : Γ(X, ⊤)))
+theorem _root_.Stacks.AlgebraicGeometry.secondAdamsPerfect_distinguished (h2 : IsUnit (2 : Γ(X, ⊤)))
     (T : Triangle 𝒟ₚ) (hT : T ∈ distTriang _) :
     letI := derivedMonoidal X.toRingedSpace.sheaf
     letI := derivedSymmetric X.toRingedSpace.sheaf
-    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (isUnit_two_presheaf_obj X h2)
+    haveI := isIso_two_smul_id X.toRingedSpace.sheaf (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
     ∀ (sp₁ : IdempotentSplitting
         (invariantIdempotent ((β_ T.obj₁.obj T.obj₁.obj).hom : T.obj₁.obj ⊗ T.obj₁.obj ⟶ _)))
       (sm₁ : IdempotentSplitting
@@ -230,16 +230,16 @@ theorem secondAdamsPerfect_distinguished (h2 : IsUnit (2 : Γ(X, ⊤)))
       (hm₂ : IsPerfect (X := X.toRingedSpace) sm₂.obj)
       (hp₃ : IsPerfect (X := X.toRingedSpace) sp₃.obj)
       (hm₃ : IsPerfect (X := X.toRingedSpace) sm₃.obj),
-      K0.cls (⟨sp₂.obj, hp₂⟩ : 𝒟ₚ) -
-          K0.cls (⟨sm₂.obj, hm₂⟩ : 𝒟ₚ) =
-        (K0.cls (⟨sp₁.obj, hp₁⟩ : 𝒟ₚ) -
-          K0.cls (⟨sm₁.obj, hm₁⟩ : 𝒟ₚ)) +
-        (K0.cls (⟨sp₃.obj, hp₃⟩ : 𝒟ₚ) -
-          K0.cls (⟨sm₃.obj, hm₃⟩ : 𝒟ₚ)) :=
+      Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sp₂.obj, hp₂⟩ : 𝒟ₚ) -
+          Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sm₂.obj, hm₂⟩ : 𝒟ₚ) =
+        (Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sp₁.obj, hp₁⟩ : 𝒟ₚ) -
+          Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sm₁.obj, hm₁⟩ : 𝒟ₚ)) +
+        (Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sp₃.obj, hp₃⟩ : 𝒟ₚ) -
+          Stacks.CategoryTheory.Pretriangulated.K0.cls (⟨sm₃.obj, hm₃⟩ : 𝒟ₚ)) :=
   secondAdams_distinguished X.toRingedSpace.sheaf
     (fun K : DerivedModules X.toRingedSpace.sheaf => IsPerfect (X := X.toRingedSpace) K)
-    (isUnit_two_presheaf_obj X h2)
-    (isPerfect_of_biprod_fst X) (isPerfect_tensorObj X) T hT
+    (Stacks.AlgebraicGeometry.isUnit_two_presheaf_obj X h2)
+    (Stacks.AlgebraicGeometry.isPerfect_of_biprod_fst X) (Stacks.AlgebraicGeometry.isPerfect_tensorObj X) T hT
 
 end Model
 
@@ -247,8 +247,8 @@ end Model
 of [Stacks, Tag 0FDG]: `secondAdamsPerfect` at the standard model of the derived category. -/
 @[stacks 0FEK "ψ² on K₀(X) = PerfectKZero X of Tag 0FDG: `secondAdamsPerfect` at the standard \
   model of D(𝒪_X) that PerfectKZero is defined with"]
-def perfectKZeroSecondAdams (h2 : IsUnit (2 : Γ(X, ⊤))) : PerfectKZero X →+ PerfectKZero X :=
-  @secondAdamsPerfect X (HasDerivedCategory.standard _) h2
+def _root_.Stacks.AlgebraicGeometry.perfectKZeroSecondAdams (h2 : IsUnit (2 : Γ(X, ⊤))) : Stacks.AlgebraicGeometry.PerfectKZero X →+ Stacks.AlgebraicGeometry.PerfectKZero X :=
+  @Stacks.AlgebraicGeometry.secondAdamsPerfect X (HasDerivedCategory.standard _) h2
 
 end AlgebraicGeometry
 

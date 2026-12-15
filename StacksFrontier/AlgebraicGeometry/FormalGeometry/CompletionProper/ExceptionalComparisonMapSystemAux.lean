@@ -95,7 +95,7 @@ private def coherentAdicInverseSystem {X : Scheme.{u}} [IsLocallyNoetherian X]
   I := I
   system := G.obj
   isQuasicoherent n := by
-    have _ : (G.obj.obj n).IsCoherent := G.property.1 n.unop
+    have _ : (Root.SheafOfModules.IsCoherent (G.obj.obj n)) := G.property.1 n.unop
     exact isQuasicoherent_of_isCoherent (G.obj.obj n)
   quotientIso n := (G.property.2.2 n).choose
   quotientIso_hom_comp n := (G.property.2.2 n).choose_spec

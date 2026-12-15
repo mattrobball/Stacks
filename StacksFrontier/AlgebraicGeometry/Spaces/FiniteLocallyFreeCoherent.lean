@@ -313,11 +313,11 @@ needed, and the finite-type and finite-presentation consequences of Stacks 03DL 
 well.  It subsumes `SheafOfModules.hasGlobalPresentation_unit`, which is the case `n = 1` at
 `m = w`, and `SheafOfModules.hasGlobalPresentation_of_isZero`, which is the case `n = 0`;
 neither is re-derived from it here, since both live upstream. -/
-theorem hasFiniteGlobalPresentation_of_isFiniteFree {M : SheafOfModules.{m} R}
-    (h : SheafOfModules.IsFiniteFree R M) : M.HasFiniteGlobalPresentation := by
+theorem _root_.Stacks.SheafOfModules.hasFiniteGlobalPresentation_of_isFiniteFree {M : SheafOfModules.{m} R}
+    (h : Stacks.SheafOfModules.IsFiniteFree R M) : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M) := by
   obtain ⟨n, N, ι, ⟨hc⟩, e, he⟩ := h
   let L : SheafOfModules.{w} R ⥤ SheafOfModules.{max u v w m} R :=
-    SheafOfModules.uliftForPresentationFunctor.{u, v, w, w, max u v m} (R := R)
+    Stacks.SheafOfModules.uliftForPresentationFunctor.{u, v, w, w, max u v m} (R := R)
   have hpb : PreservesBiproduct (fun _ : Fin n => SheafOfModules.unit R) L :=
     preservesBiproduct_of_preservesProduct L
   have hpc : PreservesColimit
@@ -326,7 +326,7 @@ theorem hasFiniteGlobalPresentation_of_isFiniteFree {M : SheafOfModules.{m} R}
   have hcol : IsColimit (Cofan.mk (L.obj N) (fun i => L.map (ι i))) :=
     Cofan.isColimitMapCoconeEquiv _ _ (Cofan.mk N ι) (isColimitOfPreserves _ hc)
   let Mup : SheafOfModules.{max u v w m} R :=
-    SheafOfModules.uliftForPresentation.{u, v, w, m, max u v w} M
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, w, m, max u v w} M
   have bIso : L.obj N ≅ Mup := by
     refine (SheafOfModules.fullyFaithfulForget R).preimageIso (PresheafOfModules.isoMk ?_ ?_)
     · exact fun X => (ULift.moduleEquiv.trans ((e X).trans ULift.moduleEquiv.symm)).toModuleIso
@@ -346,18 +346,18 @@ presentation, by `SheafOfModules.hasFiniteGlobalPresentation_of_isFiniteFree`.
 Quasi-coherence (Stacks 03DL(6)) and finite type (Stacks 03DL(5)) then follow through the
 existing instances `SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite` and
 `SheafOfModules.isFiniteTypeOnSite_of_isFinitePresentationOnSite`. -/
-theorem isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite {M : SheafOfModules.{m} R}
-    (h : SheafOfModules.IsFiniteLocallyFreeOnSite M) : M.IsFinitePresentationOnSite where
+theorem _root_.Stacks.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite {M : SheafOfModules.{m} R}
+    (h : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) where
   locally_hasFiniteGlobalPresentation U := by
     obtain ⟨I, V, f, hf, hfree⟩ := h U
-    exact ⟨I, V, f, hf, fun i => hasFiniteGlobalPresentation_of_isFiniteFree (hfree i)⟩
+    exact ⟨I, V, f, hf, fun i => Stacks.SheafOfModules.hasFiniteGlobalPresentation_of_isFiniteFree (hfree i)⟩
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-! ### The base change comparison of a module trivialized on a slice -/
 
@@ -372,15 +372,15 @@ charts, read as objects of the slice over `A`, are computed by
 `Stacks.SheafOfModules.exists_finsuppEquiv_of_isColimit_cofan`, and the resulting
 identifications are fed to
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppEquiv`. -/
-theorem bijective_sectionsBaseChange_of_isFiniteFree_over {M : Modules.{u, m} B S hS F hF}
-    {A A' : (smallEtaleRingedSite B S hS F hF).C}
-    (hA : SheafOfModules.IsFiniteFree
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isFiniteFree_over {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF}
+    {A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C}
+    (hA : Stacks.SheafOfModules.IsFiniteFree
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A)
         (M.over A))
     (f : A' ⟶ A) :
-    Function.Bijective (sectionsBaseChange M f) := by
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f) := by
   obtain ⟨n, ψ, hnat⟩ := Stacks.SheafOfModules.exists_finsuppEquiv_of_isFiniteFree hA
-  refine bijective_sectionsBaseChange_of_finsuppEquiv f (ψ (op (Over.mk (𝟙 A))))
+  refine Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_finsuppEquiv f (ψ (op (Over.mk (𝟙 A))))
     (ψ (op (Over.mk f))) (fun x i => ?_)
   exact hnat ((Over.homMk f (by simp) : Over.mk f ⟶ Over.mk (𝟙 A)).op) x i
 
@@ -392,26 +392,26 @@ over that chart**, in the sectionwise sense of Stacks 03DL(5).
 The generators are the preimages under the trivialization of the tautological finitely supported
 families, and the covering sieve witnessing generation over any chart is the maximal one: the
 coefficients of a section are read off by the trivialization at that chart. -/
-theorem exists_generates_of_isFiniteFree_over {M : Modules.{u, m} B S hS F hF}
-    {A : (smallEtaleRingedSite B S hS F hF).C}
-    (hA : SheafOfModules.IsFiniteFree
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generates_of_isFiniteFree_over {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF}
+    {A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C}
+    (hA : Stacks.SheafOfModules.IsFiniteFree
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A)
         (M.over A)) :
     ∃ (n : ℕ) (s : Fin n → M.val.obj (op A)),
-      PresheafOfModules.Generates (smallEtaleRingedSite B S hS F hF).J M.val s := by
+      Stacks.PresheafOfModules.Generates (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J M.val s := by
   classical
   obtain ⟨n, ψ, hnat⟩ := Stacks.SheafOfModules.exists_finsuppEquiv_of_isFiniteFree hA
   have hmap : ∀ (W₁ W₂ : (Over A)ᵒᵖ) (gg : W₁ ⟶ W₂) (z : (M.over A).val.obj W₁),
       ψ W₂ ((M.over A).val.map gg z)
         = Finsupp.mapRange
             ((((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS F hF).O)).over A).obj.map gg)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A).obj.map gg)
             (map_zero _) (ψ W₁ z) :=
     fun _ _ gg z => Finsupp.ext fun j =>
       (hnat gg z j).trans Finsupp.mapRange_apply.symm
   refine ⟨n, fun i => (ψ (op (Over.mk (𝟙 A)))).symm (Finsupp.single i 1), ?_⟩
   intro V f t
-  refine ⟨⊤, (smallEtaleRingedSite B S hS F hF).J.top_mem V, fun W g _ => ?_⟩
+  refine ⟨⊤, (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.top_mem V, fun W g _ => ?_⟩
   set A' : (Over A)ᵒᵖ := op (Over.mk (𝟙 A))
   set W' : (Over A)ᵒᵖ := op (Over.mk (g ≫ f))
   set u₁ : A' ⟶ W' :=
@@ -444,17 +444,17 @@ theorem exists_generates_of_isFiniteFree_over {M : Modules.{u, m} B S hS F hF}
 sense of Stacks 03DL(5).  The covering family is the family of all charts trivializing the
 module, which covers because the trivializing charts of any chart do.  No Noetherian hypothesis
 is used. -/
-theorem isFiniteType_of_isFiniteLocallyFreeOnSite (M : Modules.{u, m} B S hS F hF)
-    (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val := by
-  refine ⟨{A : (smallEtaleRingedSite B S hS F hF).C //
-      SheafOfModules.IsFiniteFree
-        (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteType_of_isFiniteLocallyFreeOnSite (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J M.val := by
+  refine ⟨{A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C //
+      Stacks.SheafOfModules.IsFiniteFree
+        (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A)
           (M.over A)},
-    Subtype.val, ?_, fun A => exists_generates_of_isFiniteFree_over A.property⟩
+    Subtype.val, ?_, fun A => Stacks.AlgebraicGeometry.Space.exists_generates_of_isFiniteFree_over A.property⟩
   intro Z
   obtain ⟨I, V, f, hcov, hfree⟩ := hflf Z
-  refine (smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hcov
+  refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hcov
   refine le_trans (Sieve.ofArrows_le_ofObjects V f) (Sieve.ofObjects_mono ?_)
   rintro X ⟨i, rfl⟩
   exact ⟨⟨V i, hfree i⟩, rfl⟩
@@ -473,11 +473,11 @@ which `AlgebraicGeometry.Space.exists_covering_through_noetherianAffine` produce
 second spelling of the conjunction; they discharge two of the hypotheses by a projection each; the
 third component discharges the localized base change hypothesis through
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isFiniteFree_over`. -/
-abbrev IsNoetherianAffineFreeChart (M : Modules.{u, m} B S hS F hF)
-    (A : (smallEtaleRingedSite B S hS F hF).C) : Prop :=
-  IsNoetherianAffineChart B S hS F A ∧
-    SheafOfModules.IsFiniteFree
-      (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over A)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.IsNoetherianAffineFreeChart (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) : Prop :=
+  Stacks.AlgebraicGeometry.Space.IsNoetherianAffineChart B S hS F A ∧
+    Stacks.SheafOfModules.IsFiniteFree
+      (((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).over A)
         (M.over A)
 
 /-- **Every étale chart of a locally Noetherian algebraic space is covered by charts which are
@@ -489,28 +489,28 @@ those is then covered by Noetherian affine charts, which is
 over a trivializing chart is itself trivializing, by
 `Stacks.SheafOfModules.isFiniteFree_over_of_le`.  The two steps are combined by transitivity of
 the topology. -/
-theorem exists_covering_through_noetherianAffineFree
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, m} B S hS F hF) (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite M)
-    (W : (smallEtaleRingedSite B S hS F hF).C) :
-    ∃ Sv : Sieve W, Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
-          IsNoetherianAffineFreeChart M A ∧ h = l ≫ mm := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffineFree
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M)
+    (W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    ∃ Sv : Sieve W, Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
+          Stacks.AlgebraicGeometry.Space.IsNoetherianAffineFreeChart M A ∧ h = l ≫ mm := by
   classical
   let Sv : Sieve W :=
-    { arrows := fun Y h => ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
-        IsNoetherianAffineFreeChart M A ∧ h = l ≫ mm
+    { arrows := fun Y h => ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (mm : A ⟶ W),
+        Stacks.AlgebraicGeometry.Space.IsNoetherianAffineFreeChart M A ∧ h = l ≫ mm
       downward_closed := by
         rintro Y Z h ⟨A, l, mm, hA, rfl⟩ gg
         exact ⟨A, gg ≫ l, mm, hA, by simp⟩ }
   refine ⟨Sv, ?_, fun Y h hh => hh⟩
   obtain ⟨I, V, f, hcov, hfree⟩ := hflf W
-  refine (smallEtaleRingedSite B S hS F hF).J.transitive hcov Sv ?_
+  refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.transitive hcov Sv ?_
   intro Z gz hgz
   obtain ⟨i, az, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hgz
-  obtain ⟨Sz, hSz, hfac⟩ := exists_covering_through_noetherianAffine B S hS F hF Fact.out Z
-  refine (smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hSz
+  obtain ⟨Sz, hSz, hfac⟩ := Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffine B S hS F hF Fact.out Z
+  refine (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.superset_covering ?_ hSz
   intro Y k hk
   obtain ⟨A, l, mm, hA, hleft⟩ := hfac k hk
   refine ⟨A, l, mm ≫ (az ≫ f i),
@@ -529,15 +529,15 @@ sections only between the charts of the covering, and the covering produced by
 `AlgebraicGeometry.Space.exists_covering_through_noetherianAffineFree` consists of charts
 trivializing `M`, where
 `AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isFiniteFree_over` supplies it. -/
-theorem isCoherentOnSite_of_isFiniteLocallyFreeOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, m} B S hS F hF) (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    SheafOfModules.IsCoherentOnSite M :=
-  isCoherentOnSite_of_isCartesian B S hS F hF M (IsNoetherianAffineFreeChart M)
-    (exists_covering_through_noetherianAffineFree M hflf)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isFiniteLocallyFreeOnSite
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    Stacks.SheafOfModules.IsCoherentOnSite M :=
+  Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isCartesian B S hS F hF M (Stacks.AlgebraicGeometry.Space.IsNoetherianAffineFreeChart M)
+    (Stacks.AlgebraicGeometry.Space.exists_covering_through_noetherianAffineFree M hflf)
     (fun _ hA => hA.1.1) (fun _ hA => hA.1.2)
-    (fun _ _ hA _ ff => bijective_sectionsBaseChange_of_isFiniteFree_over hA.2 ff)
-    (isFiniteType_of_isFiniteLocallyFreeOnSite M hflf)
+    (fun _ _ hA _ ff => Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isFiniteFree_over hA.2 ff)
+    (Stacks.AlgebraicGeometry.Space.isFiniteType_of_isFiniteLocallyFreeOnSite M hflf)
 
 /-- **A finite locally free module on a locally Noetherian algebraic space is coherent.**  This
 is the last assertion of Stacks 07UB for a finite locally free module, at an arbitrary module
@@ -548,13 +548,13 @@ Quasi-coherence is `SheafOfModules.isQuasicoherentOnSite_of_isFiniteLocallyFreeO
 not use local Noetherianity; coherence on the site is
 `AlgebraicGeometry.Space.isCoherentOnSite_of_isFiniteLocallyFreeOnSite`, and that is where local
 Noetherianity enters. -/
-theorem isCoherent_of_isFiniteLocallyFreeOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, m} B S hS F hF) (hflf : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    IsCoherent B S hS F hF M :=
-  have := SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hflf
-  { __ := SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite M
-    __ := isCoherentOnSite_of_isFiniteLocallyFreeOnSite M hflf }
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_of_isFiniteLocallyFreeOnSite
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) (hflf : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  have := Stacks.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hflf
+  { __ := Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite M
+    __ := Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isFiniteLocallyFreeOnSite M hflf }
 
 /-- **Stacks 07UB, finite locally free modules.**  A finite locally free module on a locally
 Noetherian algebraic space is coherent, as an instance.
@@ -564,12 +564,12 @@ freeness supplied by instance search through `Fact`, which is how the predicate 
 and not a class — can be an instance hypothesis.  The same wrapping is used by the locally
 Noetherian hypothesis of `AlgebraicGeometry.Space.isCoherent_structureSheaf`. -/
 @[stacks 07UB "finite locally free modules"]
-instance isCoherent_of_fact_isFiniteLocallyFreeOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (M : Modules.{u, m} B S hS F hF)
-    [Fact (SheafOfModules.IsFiniteLocallyFreeOnSite M)] :
-    IsCoherent B S hS F hF M :=
-  isCoherent_of_isFiniteLocallyFreeOnSite M Fact.out
+instance _root_.Stacks.AlgebraicGeometry.Space.isCoherent_of_fact_isFiniteLocallyFreeOnSite
+    [Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    [Fact (Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite M)] :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  Stacks.AlgebraicGeometry.Space.isCoherent_of_isFiniteLocallyFreeOnSite M Fact.out
 
 end AlgebraicGeometry.Space
 

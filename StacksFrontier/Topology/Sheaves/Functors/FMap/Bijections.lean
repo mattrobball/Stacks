@@ -57,6 +57,7 @@ identification `(f_* F)(V) = F(f⁻¹(V))`.  The bijection `S₃ ↔ S₄` sends
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u
@@ -413,3 +414,4 @@ theorem equiv_S2_S4_naturality_G
     (TopCat.Sheaf.pullbackPushforwardAdjunction (Type u) f).homEquiv_naturality_left β b,
     TopCat.Sheaf.comp_app]
   rfl
+end Stacks

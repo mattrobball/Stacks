@@ -71,17 +71,19 @@ model; that fixes the model in the last section only.
 * [Stacks Project, Tag 0F1G](https://stacks.math.columbia.edu/tag/0F1G)
 -/
 
+namespace Stacks
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-! ### Stalks at a geometric point -/
 
@@ -95,26 +97,26 @@ identification `sheafEquiv` of the two sheaf categories, is the stalk functor of
 site at that point**, for sheaves with values in any category with enough limits and
 colimits. -/
 def sheafEquivFunctorCompSheafFiberIso :
-    (sheafEquiv B X hX A).functor ⋙ (Scheme.pointSmallEtale s.hom).sheafFiber ≅
+    (sheafEquiv B X hX A).functor ⋙ (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber ≅
       (geometricPointSitePoint B X hX s).sheafFiber :=
   sheafFiberIsoOfAdjOfFiberIso (geometricPointSitePoint B X hX s)
-    (Scheme.pointSmallEtale s.hom) (toEtaleSite B X hX) (toEtaleSiteFiberIso B X hX s)
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom) (toEtaleSite B X hX) (toEtaleSiteFiberIso B X hX s)
     (sheafEquiv B X hX A).toAdjunction
 
 /-- **The stalk of [Stacks, Tag 040R] of a sheaf on the bounded site is the stalk at
 `Scheme.pointSmallEtale s.hom` of the corresponding sheaf on `X_étale`.** -/
 def etaleStalkIsoSheafFiber (F : Sheaf (topology B X hX) A) :
     etaleStalk B X hX s F.obj ≅
-      (Scheme.pointSmallEtale s.hom).sheafFiber.obj ((sheafEquiv B X hX A).functor.obj F) :=
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber.obj ((sheafEquiv B X hX A).functor.obj F) :=
   ((sheafEquivFunctorCompSheafFiberIso B X hX A s).app F).symm
 
 /-- **The stalk of [Stacks, Tag 040R] of the restriction of a sheaf on `X_étale` to the bounded
 site is its stalk at `Scheme.pointSmallEtale s.hom`.** -/
 def etaleStalkSheafEquivInverseIso (F : Sheaf X.smallEtaleTopology A) :
     etaleStalk B X hX s ((sheafEquiv B X hX A).inverse.obj F).obj ≅
-      (Scheme.pointSmallEtale s.hom).sheafFiber.obj F :=
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber.obj F :=
   etaleStalkIsoSheafFiber B X hX A s _ ≪≫
-    (Scheme.pointSmallEtale s.hom).sheafFiber.mapIso ((sheafEquiv B X hX A).counitIso.app F)
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber.mapIso ((sheafEquiv B X hX A).counitIso.app F)
 
 end Stalks
 
@@ -181,7 +183,7 @@ def etaleStalkHomologyIso (s : GeometricPoint X) (q : ℤ)
     etaleStalk B X hX s
         ((DerivedCategory.homologyFunctor (Sheaf (topology B X hX) AddCommGrpCat.{u + 1}) q).obj
           ((sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse.mapDerivedCategory.obj Q)).obj ≅
-      (Scheme.pointSmallEtale s.hom).sheafFiber.obj
+      (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).sheafFiber.obj
         ((DerivedCategory.homologyFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) q).obj
           Q) :=
   (geometricPointSitePoint B X hX s).sheafFiber.mapIso (homologySheafEquivInverseIso B X hX q Q) ≪≫
@@ -272,11 +274,11 @@ abelian sheaves on `X.smallEtaleTopology` whose cohomology sheaves have vanishin
 geometric points of `X` lying over non-closed points. Then `Q` is zero if and only if all its
 hypercohomology groups `H^q(X_étale, Q)` vanish. -/
 theorem isZero_iff_forall_isZero_hypercohomology_of_closedPointSupport
-    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    (K : Type u) [Field K] [IsSepClosed K] (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (Q : DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}))
     (hQ : ∀ (p : GeometricPoint X) (q : ℤ), ¬ IsClosed ({p.hom default} : Set X) →
-      IsZero ((Scheme.pointSmallEtale p.hom).sheafFiber.obj
+      IsZero ((AlgebraicGeometry.Scheme.pointSmallEtale p.hom).sheafFiber.obj
         ((DerivedCategory.homologyFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
           q).obj Q))) :
     IsZero Q ↔
@@ -294,3 +296,4 @@ end GlobalSections
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

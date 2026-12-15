@@ -84,15 +84,17 @@ and **Stacks 06PL** is `AlgebraicGeometry.Stack.isAlgebraicStack_quotientStack_t
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w u₁ v₁
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Two sections of a binary product of presheaves of types agree as soon as their two
@@ -200,10 +202,10 @@ private theorem isLocallySurjective_pullbackSnd_comp_of_isIso
   have hc' : pullback.fst k t ≫ inv a ≫ a ≫ k = pullback.snd k t ≫ t := by
     rw [IsIso.inv_hom_id_assoc]
     exact pullback.condition
-  set φ : pullback (a ≫ k) t ⟶ pullback k t :=
+  set φ : Limits.pullback (a ≫ k) t ⟶ Limits.pullback k t :=
     pullback.lift (pullback.fst (a ≫ k) t ≫ a) (pullback.snd (a ≫ k) t) (by
       rw [Category.assoc]; exact hc) with hφ
-  set ψ : pullback k t ⟶ pullback (a ≫ k) t :=
+  set ψ : Limits.pullback k t ⟶ Limits.pullback (a ≫ k) t :=
     pullback.lift (pullback.fst k t ≫ inv a) (pullback.snd k t) (by
       rw [Category.assoc]; exact hc') with hψ
   have hf1 : φ ≫ pullback.fst k t = pullback.fst (a ≫ k) t ≫ a := by
@@ -279,9 +281,9 @@ theorem isAlgebraicStack_quotientStack_of_restriction
     (htargetFP : Space.IsLocallyOfFinitePresentation C S hS G'.target.hom) :
     IsAlgebraicStack.{u, w} C S hS (quotientStack G) := by
   obtain ⟨E⟩ := (quotientStackMap_isEquivalenceOver_iff f).mpr ⟨hrestriction, hsaturation⟩
-  have e : BasedCategory.Equivalence (quotientStack G') (quotientStack G) :=
-    (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-      (quotientStackMap f).w E).toBasedEquivalence
+  have e : CategoryTheory.BasedCategory.Equivalence (quotientStack G') (quotientStack G) :=
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
+      (quotientStackMap f).w E))
   exact (isAlgebraicStack_iff_of_equivalence C S hS e).mp
     (isAlgebraicStack_quotientStack_of_flat G' hsource htarget hsourceFP htargetFP)
 
@@ -334,3 +336,4 @@ theorem isAlgebraicStack_quotientStack_of_restrictionAlong
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

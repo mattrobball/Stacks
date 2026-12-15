@@ -36,96 +36,98 @@ The identification of `k` with the residue field of `Spec k` uses that the under
 `AlgebraicGeometry.stalkClosedPointIso` identifies the stalk with `k`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map from `k` to the stalk of `Spec k` at the closed point, presented as the inverse of
 `AlgebraicGeometry.Scheme.ΓSpecIso` followed by the germ at the closed point, is the inverse of
 `AlgebraicGeometry.stalkClosedPointIso`. -/
 private lemma ΓSpecIso_inv_germ_closedPoint (k : Type u) [Field k]
-    (h : closedPoint (CommRingCat.of k) ∈ (⊤ : (Spec (.of k)).Opens)) :
-    (Scheme.ΓSpecIso (.of k)).inv ≫
-        (Spec (.of k)).presheaf.germ ⊤ (closedPoint (CommRingCat.of k)) h =
-      (stalkClosedPointIso (CommRingCat.of k)).inv := by
-  rw [← ΓSpecIso_hom_stalkClosedPointIso_inv, Iso.inv_hom_id_assoc]
+    (h : closedPoint (CommRingCat.of k) ∈ (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (closedPoint (CommRingCat.of k)) h =
+      (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of k)).inv := by
+  rw [← AlgebraicGeometry.ΓSpecIso_hom_stalkClosedPointIso_inv, Iso.inv_hom_id_assoc]
 
 /-- The map from `k` to the stalk of `Spec k` at any point is bijective: the space `Spec k` has a
 single point, which is the closed point of the local ring `k`. -/
-private lemma bijective_ΓSpecIso_inv_germ (k : Type u) [Field k] (s : Spec (.of k))
-    (h : s ∈ (⊤ : (Spec (.of k)).Opens)) :
+private lemma bijective_ΓSpecIso_inv_germ (k : Type u) [Field k] (s : AlgebraicGeometry.Spec (.of k))
+    (h : s ∈ (⊤ : (AlgebraicGeometry.Spec (.of k)).Opens)) :
     Function.Bijective
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).presheaf.germ ⊤ s h).hom := by
-  have : Subsingleton (Spec (.of k)) := by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ s h).hom := by
+  have : Subsingleton (AlgebraicGeometry.Spec (.of k)) := by
     change Subsingleton (PrimeSpectrum k)
     infer_instance
   obtain rfl : s = closedPoint (CommRingCat.of k) := Subsingleton.elim _ _
   rw [ΓSpecIso_inv_germ_closedPoint]
-  exact ConcreteCategory.bijective_of_isIso (stalkClosedPointIso (CommRingCat.of k)).inv
+  exact ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of k)).inv
 
 /-- The identification of `k` with the residue field of `Spec k` at its unique point is
 bijective. -/
 public theorem bijective_algebraMap_residueField_spec_self
-    (k : Type u) [Field k] (s : Spec (.of k)) :
-    letI : Algebra k ((Spec (.of k)).residueField s) :=
-      (((Spec (.of k)).residue s).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫
-          (Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
-    Function.Bijective (algebraMap k ((Spec (.of k)).residueField s)) := by
-  let : Algebra k ((Spec (.of k)).residueField s) :=
-    (((Spec (.of k)).residue s).hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
-        (Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
+    (k : Type u) [Field k] (s : AlgebraicGeometry.Spec (.of k)) :
+    letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField s) :=
+      (((AlgebraicGeometry.Spec (.of k)).residue s).hom.comp
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+          (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
+    Function.Bijective (algebraMap k ((AlgebraicGeometry.Spec (.of k)).residueField s)) := by
+  let : Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField s) :=
+    (((AlgebraicGeometry.Spec (.of k)).residue s).hom.comp
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+        (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
   refine ⟨RingHom.injective _, ?_⟩
   rw [RingHom.algebraMap_toAlgebra]
   simp only [RingHom.coe_comp]
-  exact ((Spec (.of k)).residue_surjective s).comp
+  exact ((AlgebraicGeometry.Spec (.of k)).residue_surjective s).comp
     (bijective_ΓSpecIso_inv_germ k s (by simp)).surjective
 
 /-- Global evaluation at `x` of the pullback of a global function on `Spec k` is the image under
 the residue field map of `f` of its evaluation at `f x`, written out in terms of germs and
 residue maps. -/
-private lemma residue_germ_appTop_eq (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+private lemma residue_germ_appTop_eq (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     (X.residue x).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
           X.presheaf.germ ⊤ x (by simp)).hom =
       (f.residueFieldMap x).hom.comp
-        ((((Spec (.of k)).residue (f.base x)).hom.comp
-          ((Scheme.ΓSpecIso (.of k)).inv ≫
-            (Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)).hom)) := by
-  have key : (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+        ((((AlgebraicGeometry.Spec (.of k)).residue (f.base x)).hom.comp
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+            (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)).hom)) := by
+  have key : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp) ≫ X.residue x =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp) ≫
-        (Spec (.of k)).residue (f.base x) ≫ f.residueFieldMap x := by
-    rw [Scheme.germ_residue, Scheme.germ_residue_assoc, Scheme.Γevaluation_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp) ≫
+        (AlgebraicGeometry.Spec (.of k)).residue (f.base x) ≫ f.residueFieldMap x := by
+    rw [AlgebraicGeometry.Scheme.germ_residue, AlgebraicGeometry.Scheme.germ_residue_assoc, AlgebraicGeometry.Scheme.Γevaluation_naturality]
   simpa only [CommRingCat.hom_comp, RingHom.comp_assoc] using congrArg CommRingCat.Hom.hom key
 
 /-- The algebra structure of the residue field of `Spec k` at `s` over `k`, through the germ. -/
-private abbrev baseResidueFieldAlgebra (k : Type u) [Field k] (s : Spec (.of k)) :
-    Algebra k ((Spec (.of k)).residueField s) :=
-  (((Spec (.of k)).residue s).hom.comp
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
+private abbrev baseResidueFieldAlgebra (k : Type u) [Field k] (s : AlgebraicGeometry.Spec (.of k)) :
+    Algebra k ((AlgebraicGeometry.Spec (.of k)).residueField s) :=
+  (((AlgebraicGeometry.Spec (.of k)).residue s).hom.comp
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ s (by simp)).hom).toAlgebra
 
 /-- The algebra structure of the residue field of `X` at `x` over `k`, through global sections. -/
-private abbrev residueFieldAlgebra (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+private abbrev residueFieldAlgebra (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (x : X) : Algebra k (X.residueField x) :=
-  ((X.residue x).hom.comp ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+  ((X.residue x).hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
     X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
 
 /-- The base field, the residue field of the base at `f x` and the residue field at `x` form a
 scalar tower. -/
-private lemma isScalarTower_base_residueField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+private lemma isScalarTower_base_residueField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     letI := baseResidueFieldAlgebra k (f.base x)
     letI := residueFieldAlgebra k f x
-    letI : Algebra ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
+    letI : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    IsScalarTower k ((Spec (.of k)).residueField (f.base x)) (X.residueField x) := by
+    IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) := by
   let := baseResidueFieldAlgebra k (f.base x)
   let := residueFieldAlgebra k f x
   let := (f.residueFieldMap x).hom.toAlgebra
@@ -136,57 +138,58 @@ private lemma isScalarTower_base_residueField (k : Type u) [Field k] {X : Scheme
 /-- **The residue field at a point of a `k`-scheme is separable over the residue field of the base
 if and only if it is separable over `k`**, the two residue field extensions being the same. -/
 public theorem isSeparable_residueField_base_iff
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     letI instk : Algebra k (X.residueField x) :=
-      ((X.residue x).hom.comp ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((X.residue x).hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
-    letI instR : Algebra ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
+    letI instR : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    (Algebra.IsSeparable ((Spec (.of k)).residueField (f.base x)) (X.residueField x) ↔
+    (Algebra.IsSeparable ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) ↔
       Algebra.IsSeparable k (X.residueField x)) := by
   let := baseResidueFieldAlgebra k (f.base x)
   let := residueFieldAlgebra k f x
   let := (f.residueFieldMap x).hom.toAlgebra
-  have : IsScalarTower k ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
+  have : IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
     isScalarTower_base_residueField k f x
   have hbij : Function.Bijective
-      (algebraMap k ((Spec (.of k)).residueField (f.base x))) :=
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x))) :=
     bijective_algebraMap_residueField_spec_self k (f.base x)
-  have : Algebra.IsSeparable k ((Spec (.of k)).residueField (f.base x)) :=
+  have : Algebra.IsSeparable k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) :=
     Algebra.IsSeparable.of_bijective_algebraMap hbij
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
-  · exact Algebra.IsSeparable.trans k ((Spec (.of k)).residueField (f.base x)) (X.residueField x)
+  · exact Algebra.IsSeparable.trans k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x)
   · exact Algebra.isSeparable_tower_top_of_isSeparable k
-      ((Spec (.of k)).residueField (f.base x)) (X.residueField x)
+      ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x)
 
 /-- **The residue field at a point of a `k`-scheme is a finite module over the residue field of
 the base if and only if it is finite over `k`**, the two residue field extensions being the
 same. -/
 public theorem finite_residueField_base_iff
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     letI instk : Algebra k (X.residueField x) :=
-      ((X.residue x).hom.comp ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((X.residue x).hom.comp ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom).toAlgebra
-    letI instR : Algebra ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
+    letI instR : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    (Module.Finite ((Spec (.of k)).residueField (f.base x)) (X.residueField x) ↔
+    (Module.Finite ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) ↔
       Module.Finite k (X.residueField x)) := by
   let := baseResidueFieldAlgebra k (f.base x)
   let := residueFieldAlgebra k f x
   let := (f.residueFieldMap x).hom.toAlgebra
-  have : IsScalarTower k ((Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
+  have : IsScalarTower k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x) :=
     isScalarTower_base_residueField k f x
   have hbij : Function.Bijective
-      (algebraMap k ((Spec (.of k)).residueField (f.base x))) :=
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x))) :=
     bijective_algebraMap_residueField_spec_self k (f.base x)
-  have : Module.Finite k ((Spec (.of k)).residueField (f.base x)) :=
+  have : Module.Finite k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) :=
     Module.Finite.of_surjective
-      (Algebra.linearMap k ((Spec (.of k)).residueField (f.base x))) hbij.surjective
+      (Algebra.linearMap k ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x))) hbij.surjective
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
-  · exact Module.Finite.trans ((Spec (.of k)).residueField (f.base x)) (X.residueField x)
+  · exact Module.Finite.trans ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x)
   · exact Module.Finite.of_restrictScalars_finite k
-      ((Spec (.of k)).residueField (f.base x)) (X.residueField x)
+      ((AlgebraicGeometry.Spec (.of k)).residueField (f.base x)) (X.residueField x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

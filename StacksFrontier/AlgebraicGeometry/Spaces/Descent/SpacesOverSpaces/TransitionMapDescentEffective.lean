@@ -25,18 +25,20 @@ Stacks 0ADT between descent data and sheaves over `T`.
 * [Stacks Project, Tag 0ADT](https://stacks.math.columbia.edu/tag/0ADT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {ι : Type v} {U : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {f : ∀ i, U i ⟶ T} {Y : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {g : ∀ i, Y i ⟶ U i}
-  {Ψ : ∀ i j, pullback (g i ≫ f i) (f j) ⟶ Y j}
+  {Ψ : ∀ i j, Limits.pullback (g i ≫ f i) (f j) ⟶ Y j}
 
 /-- **Gluing along transition maps.** For an fppf covering `{fᵢ : Uᵢ ⟶ T}`, algebraic spaces
 `gᵢ : Yᵢ ⟶ Uᵢ` of finite type and transition maps `Ψᵢⱼ : Yᵢ ×_T Uⱼ ⟶ Yⱼ` over `Uⱼ` satisfying the
@@ -71,11 +73,11 @@ theorem exists_glued_of_transitions (hcov : IsFppfCovering B S hS U f)
   let Z : Over T := Over.mk (a ≫ g i ≫ f i)
   let v : Z ⟶ (Over.map (f i)).obj (D.obj i) := Over.homMk a rfl
   let y : Z ⟶ Over.mk (f j) := Over.homMk b hab.symm
-  have hlift : ∀ {A Bb : ι → Over T} {p : ∀ i, A i ⟶ Bb i} (t : FamilyTransport A Bb p) {i j : ι}
+  have hlift : ∀ {A Bb : ι → Over T} {p : ∀ i, A i ⟶ Bb i} (t : CategoryTheory.FamilyTransport A Bb p) {i j : ι}
       {Z : Over T} (v : Z ⟶ A i) (y : Z ⟶ Bb j),
       prod.lift v y ≫ (t.gluing i j).hom.left ≫ prod.snd = t.move v y := by
     intro A Bb p t i j Z v y
-    rw [FamilyTransport.gluing_hom, prod.lift_snd, t.comp_move, prod.lift_fst, prod.lift_snd]
+    rw [CategoryTheory.FamilyTransport.gluing_hom, prod.lift_snd, t.comp_move, prod.lift_fst, prod.lift_snd]
   let F := (E.inverse.obj D).obj
   let w := v ≫ (Over.map (f i)).map (κ.hom i)
   have h1 : D.transport.move v y = (transitionTransport hΨ hself hcomp).move v y :=
@@ -96,3 +98,4 @@ theorem exists_glued_of_transitions (hcov : IsFppfCovering B S hS U f)
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

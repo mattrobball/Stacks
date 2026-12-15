@@ -81,9 +81,10 @@ equivalence, and which is what keeps the localization of the localization inside
 * [Stacks Project, Tag 04IR](https://stacks.math.columbia.edu/tag/04IR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -181,7 +182,7 @@ noncomputable def relocalizationObjectTriangleInverseImageIso (s : G ⟶ F) :
         (localizationEquivalence X G).inverse) ≪≫
     Functor.isoWhiskerRight (localizationInverseImageIso X F)
       (Over.pullback s ⋙ (localizationEquivalence X G).inverse) ≪≫
-    Functor.isoWhiskerRight (toOverCompPullbackIso s) (localizationEquivalence X G).inverse ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.toOverCompPullbackIso s) (localizationEquivalence X G).inverse ≪≫
     Functor.isoWhiskerRight (localizationInverseImageIso X G).symm
       (localizationEquivalence X G).inverse ≪≫
     Functor.isoWhiskerLeft (X.sheafLocalizationMorphism G).toToposHom.inverseImage
@@ -280,3 +281,4 @@ noncomputable def relocalizationShriekAdjunction (s : G ⟶ F) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

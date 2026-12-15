@@ -96,9 +96,10 @@ a hypothesis — it does not. That is why the module universe is kept free here.
 * [Stacks Project, Tag 06WM](https://stacks.math.columbia.edu/tag/06WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -112,7 +113,7 @@ noncomputable abbrev locallyQuasicoherentModules
     (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
     (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :=
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :=
   ObjectProperty.FullSubcategory
     (fun F : SheafOfModules.{m}
         (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)) =>
@@ -128,7 +129,7 @@ theorem hasColimits_locallyQuasicoherentModules
     (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
     (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hclosed : ∀ (K : Type (max u v w m)) [Category.{max u v w m} K],
       ObjectProperty.IsClosedUnderColimitsOfShape
         (fun F : SheafOfModules.{max u v w m}
@@ -155,7 +156,7 @@ theorem preservesColimits_locallyQuasicoherentInclusion
     (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
     (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hclosed : ∀ (K : Type (max u v w m)) [Category.{max u v w m} K],
       ObjectProperty.IsClosedUnderColimitsOfShape
         (fun F : SheafOfModules.{max u v w m}
@@ -187,3 +188,4 @@ theorem preservesColimits_locallyQuasicoherentInclusion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

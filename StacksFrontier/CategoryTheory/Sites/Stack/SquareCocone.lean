@@ -69,13 +69,15 @@ applicable to a comparison functor that is fully faithful only at flat base chan
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒞)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒞)
 
 /-- A *span* of `p` over the pair `f : U ⟶ V`, `g : U ⟶ W`: morphisms `α : u ⟶ x` and
 `β : u ⟶ y` lying over `f` and `g`. -/
@@ -143,51 +145,52 @@ end CategoryTheory.Functor
 /-! ### Lifts and fill-ins in a category fibred in groupoids -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒞}
 
 /-- The converse of `CategoryTheory.Functor.fibreHom_of_isHomLift_id`. -/
 lemma isHomLift_id_of_fibreHom {V : 𝒞} {a b : 𝒳} {ha : p.obj a = V} {hb : p.obj b = V}
     {φ : a ⟶ b} (h : FibreHom p a b ha hb φ) : p.IsHomLift (𝟙 V) φ := by
   have := h
-  refine IsHomLift.of_fac' p (𝟙 V) φ ha hb ?_
-  simpa using IsHomLift.fac' p (eqToHom ha ≫ eqToHom hb.symm) φ
+  refine CategoryTheory.IsHomLift.of_fac' p (𝟙 V) φ ha hb ?_
+  simpa using CategoryTheory.IsHomLift.fac' p (CategoryTheory.eqToHom ha ≫ CategoryTheory.eqToHom hb.symm) φ
 
 namespace IsFiberedInGroupoids
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (IsFiberedInGroupoids p))
 include hp
 
 /-- In a category fibred in groupoids a morphism lying over an isomorphism of the base is an
 isomorphism. -/
-lemma isIso_of_isHomLift_isIso {R S : 𝒞} (f : R ⟶ S) [IsIso f] {a b : 𝒳} (φ : a ⟶ b)
-    [p.IsHomLift f φ] : IsIso φ := by
+lemma isIso_of_isHomLift_isIso {R S : 𝒞} (f : R ⟶ S) [CategoryTheory.IsIso f] {a b : 𝒳} (φ : a ⟶ b)
+    [p.IsHomLift f φ] : CategoryTheory.IsIso φ := by
   have := hp.isStronglyCartesian_homLift f φ
-  exact IsStronglyCartesian.isIso_of_base_isIso p f φ
+  exact CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso p f φ
 
 /-- The fill-in of a category fibred in groupoids: a morphism `φ' : a' ⟶ b` over `g ≫ f`
 factors uniquely through any morphism `φ : a ⟶ b` over `f`, by a morphism over `g`. -/
 noncomputable def fill {R R' S : 𝒞} {f : R ⟶ S} {g : R' ⟶ R} {f' : R' ⟶ S} (hf' : f' = g ≫ f)
     {a a' b : 𝒳} (φ : a ⟶ b) [p.IsHomLift f φ] (φ' : a' ⟶ b) [p.IsHomLift f' φ'] : a' ⟶ a :=
   haveI := hp.isStronglyCartesian_homLift f φ
-  IsStronglyCartesian.map p f φ hf' φ'
+  CategoryTheory.Functor.IsStronglyCartesian.map p f φ hf' φ'
 
 lemma fill_isHomLift {R R' S : 𝒞} {f : R ⟶ S} {g : R' ⟶ R} {f' : R' ⟶ S} (hf' : f' = g ≫ f)
     {a a' b : 𝒳} (φ : a ⟶ b) [p.IsHomLift f φ] (φ' : a' ⟶ b) [p.IsHomLift f' φ'] :
     p.IsHomLift g (hp.fill hf' φ φ') := by
   have := hp.isStronglyCartesian_homLift f φ
-  exact IsStronglyCartesian.map_isHomLift p f φ hf' φ'
+  exact CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p f φ hf' φ'
 
 @[reassoc (attr := simp)]
 lemma fill_fac {R R' S : 𝒞} {f : R ⟶ S} {g : R' ⟶ R} {f' : R' ⟶ S} (hf' : f' = g ≫ f)
     {a a' b : 𝒳} (φ : a ⟶ b) [p.IsHomLift f φ] (φ' : a' ⟶ b) [p.IsHomLift f' φ'] :
     hp.fill hf' φ φ' ≫ φ = φ' := by
   have := hp.isStronglyCartesian_homLift f φ
-  exact IsStronglyCartesian.fac p f φ hf' φ'
+  exact CategoryTheory.Functor.IsStronglyCartesian.fac p f φ hf' φ'
 
 /-- Two morphisms over the same base morphism into the source of a morphism of a category
 fibred in groupoids agree as soon as their composites with it agree. -/
@@ -195,7 +198,7 @@ lemma hom_ext {R R' S : 𝒞} {f : R ⟶ S} (g : R' ⟶ R) {a a' b : 𝒳} (φ :
     [p.IsHomLift f φ] {ψ ψ' : a' ⟶ a} [p.IsHomLift g ψ] [p.IsHomLift g ψ']
     (h : ψ ≫ φ = ψ' ≫ φ) : ψ = ψ' := by
   have := hp.isStronglyCartesian_homLift f φ
-  exact IsStronglyCartesian.ext p f φ g h
+  exact CategoryTheory.Functor.IsStronglyCartesian.ext p f φ g h
 
 /-- `hom_ext` for two morphisms lying over equal base morphisms. -/
 private lemma hom_ext_of_eq {R R' S : 𝒞} {f : R ⟶ S} {g g' : R' ⟶ R} (hgg : g = g') {a a' b : 𝒳}
@@ -215,7 +218,7 @@ end IsFiberedInGroupoids
 
 section Glue
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **Morphisms out of an object glue along a covering family.** Let `p` be a stack in groupoids,
 let `e k : V₁ k ⟶ V` be a covering family with fibre products `V₂ k l = V₁ k ×_V V₁ l`, and let
@@ -223,10 +226,10 @@ let `e k : V₁ k ⟶ V` be a covering family with fibre products `V₂ k l = V�
 agree on the overlaps is `r k ≫ ζ` for exactly one morphism `ζ : x ⟶ z` over `m`. Agreement on
 the overlaps is asked for every pair of morphisms into `x₁ k` and `x₁ l` over the two projections
 which agree in `x`, so no choice of restriction enters the statement. -/
-theorem IsStackInGroupoids.existsUnique_hom_of_cover (hp : p.IsStackInGroupoids.{w} J)
-    {V Z : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : Sieve.ofArrows V₁ e ∈ J V)
+theorem IsStackInGroupoids.existsUnique_hom_of_cover (hp : (IsStackInGroupoids.{w} p J))
+    {V Z : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : CategoryTheory.Sieve.ofArrows V₁ e ∈ J V)
     {V₂ : I → I → 𝒞} (π₁ : ∀ k l, V₂ k l ⟶ V₁ k) (π₂ : ∀ k l, V₂ k l ⟶ V₁ l)
-    (hV₂ : ∀ k l, IsPullback (π₁ k l) (π₂ k l) (e k) (e l)) (m : V ⟶ Z) {x z : 𝒳}
+    (hV₂ : ∀ k l, CategoryTheory.IsPullback (π₁ k l) (π₂ k l) (e k) (e l)) (m : V ⟶ Z) {x z : 𝒳}
     (hx : p.obj x = V) {x₁ : I → 𝒳} (r : ∀ k, x₁ k ⟶ x) [∀ k, p.IsHomLift (e k) (r k)]
     (hz : p.obj z = Z) (ζ₁ : ∀ k, x₁ k ⟶ z) [∀ k, p.IsHomLift (e k ≫ m) (ζ₁ k)]
     (hζ : ∀ k l (x₂ : 𝒳) (r₁ : x₂ ⟶ x₁ k) (r₂ : x₂ ⟶ x₁ l), p.IsHomLift (π₁ k l) r₁ →
@@ -234,9 +237,9 @@ theorem IsStackInGroupoids.existsUnique_hom_of_cover (hp : p.IsStackInGroupoids.
     ∃! ζ : x ⟶ z, p.IsHomLift m ζ ∧ ∀ k, r k ≫ ζ = ζ₁ k := by
   have hg := hp.isFiberedInGroupoids
   have : p.IsFibered := hg.isFibered
-  have hx₁ : ∀ k, p.obj (x₁ k) = V₁ k := fun k => IsHomLift.domain_eq p (e k) (r k)
+  have hx₁ : ∀ k, p.obj (x₁ k) = V₁ k := fun k => CategoryTheory.IsHomLift.domain_eq p (e k) (r k)
   obtain ⟨y, c, hc⟩ := hg.exists_lift' m z hz
-  have hy : p.obj y = V := IsHomLift.domain_eq p m c
+  have hy : p.obj y = V := CategoryTheory.IsHomLift.domain_eq p m c
   let xr : ∀ k, Restriction p (e k) x hx := fun k =>
     Restriction.ofCartesian (hx₁ k) hx (r k) (hg.isStronglyCartesian_homLift (e k) (r k))
   let yr : ∀ k, Restriction p (e k) y hy := fun k => Restriction.ofIsFiberedInGroupoids p hg _ y hy
@@ -285,11 +288,11 @@ theorem IsStackInGroupoids.existsUnique_hom_of_cover (hp : p.IsStackInGroupoids.
       have : p.IsHomLift (e l) (yr l).hom := hyr l
       refine hg.hom_ext (f := e l ≫ m) (π₂ k l) ((yr l).hom ≫ c) ?_
       calc (γ ≫ l₂) ≫ (yr l).hom ≫ c = γ ≫ (yrij k l).hom ≫ c := by
-            rw [Category.assoc, reassoc_of% hl₂r]
-        _ = (γ ≫ l₁) ≫ (yr k).hom ≫ c := by rw [Category.assoc, reassoc_of% hl₁r]
-        _ = k₁ ≫ ζ₁ k := by rw [hγ₁, Category.assoc, hφfac]
+            rw [CategoryTheory.Category.assoc, reassoc_of% hl₂r]
+        _ = (γ ≫ l₁) ≫ (yr k).hom ≫ c := by rw [CategoryTheory.Category.assoc, reassoc_of% hl₁r]
+        _ = k₁ ≫ ζ₁ k := by rw [hγ₁, CategoryTheory.Category.assoc, hφfac]
         _ = k₂ ≫ ζ₁ l := hkζ
-        _ = (k₂ ≫ φ l) ≫ (yr l).hom ≫ c := by rw [Category.assoc, hφfac]
+        _ = (k₂ ≫ φ l) ≫ (yr l).hom ≫ c := by rw [CategoryTheory.Category.assoc, hφfac]
     exact ⟨γ, fibreHom_of_isHomLift_id _ _ hγ, hγ₁, hγ₂⟩
   obtain ⟨g, ⟨hgF, -, hgfac⟩, hguniq⟩ := hp.isom_isSheaf x y hx hy V₁ e he V₂ π₁ π₂ hV₂ xr yr
     xrij yrij φ (fun k => fibreHom_of_isHomLift_id _ _ (hφ k))
@@ -311,15 +314,15 @@ theorem IsStackInGroupoids.existsUnique_hom_of_cover (hp : p.IsStackInGroupoids.
       have h₁ : p.IsHomLift (e k) (r k ≫ g') := inferInstance
       have h₂ : p.IsHomLift (e k) (φ k ≫ (yr k).hom) := inferInstance
       refine hg.hom_ext (f := m) (e k) c ?_
-      rw [Category.assoc, hg'fac, hrζ', Category.assoc, hφfac]
+      rw [CategoryTheory.Category.assoc, hg'fac, hrζ', CategoryTheory.Category.assoc, hφfac]
     rw [← hg'fac, this]
 
 /-- **Morphisms out of an object are determined locally.** Two morphisms `x ⟶ z` over the same
 base morphism which agree after composing with each `r k` of a covering family are equal. -/
-theorem IsStackInGroupoids.hom_ext_of_cover (hp : p.IsStackInGroupoids.{w} J)
-    {V Z : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : Sieve.ofArrows V₁ e ∈ J V)
+theorem IsStackInGroupoids.hom_ext_of_cover (hp : (IsStackInGroupoids.{w} p J))
+    {V Z : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : CategoryTheory.Sieve.ofArrows V₁ e ∈ J V)
     {V₂ : I → I → 𝒞} (π₁ : ∀ k l, V₂ k l ⟶ V₁ k) (π₂ : ∀ k l, V₂ k l ⟶ V₁ l)
-    (hV₂ : ∀ k l, IsPullback (π₁ k l) (π₂ k l) (e k) (e l)) (m : V ⟶ Z) {x z : 𝒳}
+    (hV₂ : ∀ k l, CategoryTheory.IsPullback (π₁ k l) (π₂ k l) (e k) (e l)) (m : V ⟶ Z) {x z : 𝒳}
     (hx : p.obj x = V) {x₁ : I → 𝒳} (r : ∀ k, x₁ k ⟶ x) [∀ k, p.IsHomLift (e k) (r k)]
     (hz : p.obj z = Z) {ζ ζ' : x ⟶ z} [p.IsHomLift m ζ] [p.IsHomLift m ζ']
     (h : ∀ k, r k ≫ ζ = r k ≫ ζ') : ζ = ζ' := by
@@ -329,7 +332,7 @@ theorem IsStackInGroupoids.hom_ext_of_cover (hp : p.IsStackInGroupoids.{w} J)
   exact (huniq ζ ⟨inferInstance, fun _ => rfl⟩).trans
     (huniq ζ' ⟨inferInstance, fun k => (h k).symm⟩).symm
 
-lemma _root_.CategoryTheory.Functor.isHomLift_id_id' {R : 𝒞} {a : 𝒳} (ha : p.obj a = R) :
+lemma _root_.Stacks.CategoryTheory.Functor.isHomLift_id_id' {R : 𝒞} {a : 𝒳} (ha : p.obj a = R) :
     p.IsHomLift (𝟙 R) (𝟙 a) := by
   subst ha; infer_instance
 
@@ -341,12 +344,12 @@ projections — the identification of the two restrictions to the overlap — su
 condition, which is asked for every object over a triple overlap mapping compatibly to the three
 `t`'s. Then there is an object `x` over `V` receiving morphisms `ζ k : z k ⟶ x` over `e k` which
 agree on the overlaps. -/
-theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
-    {V : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : Sieve.ofArrows V₁ e ∈ J V)
+theorem IsStackInGroupoids.exists_glue (hp : (IsStackInGroupoids.{w} p J))
+    {V : 𝒞} {I : Type w} {V₁ : I → 𝒞} (e : ∀ k, V₁ k ⟶ V) (he : CategoryTheory.Sieve.ofArrows V₁ e ∈ J V)
     {V₂ : I → I → 𝒞} (π₁ : ∀ k l, V₂ k l ⟶ V₁ k) (π₂ : ∀ k l, V₂ k l ⟶ V₁ l)
-    (hV₂ : ∀ k l, IsPullback (π₁ k l) (π₂ k l) (e k) (e l))
+    (hV₂ : ∀ k l, CategoryTheory.IsPullback (π₁ k l) (π₂ k l) (e k) (e l))
     {V₃ : I → I → I → 𝒞} (s₁₂ : ∀ k l m, V₃ k l m ⟶ V₂ k l) (s₂₃ : ∀ k l m, V₃ k l m ⟶ V₂ l m)
-    (hV₃ : ∀ k l m, IsPullback (s₁₂ k l m) (s₂₃ k l m) (π₂ k l) (π₁ l m))
+    (hV₃ : ∀ k l m, CategoryTheory.IsPullback (s₁₂ k l m) (s₂₃ k l m) (π₂ k l) (π₁ l m))
     (s₁₃ : ∀ k l m, V₃ k l m ⟶ V₂ k m)
     (hs₁₃₁ : ∀ k l m, s₁₃ k l m ≫ π₁ k m = s₁₂ k l m ≫ π₁ k l)
     (hs₁₃₂ : ∀ k l m, s₁₃ k l m ≫ π₂ k m = s₂₃ k l m ≫ π₂ l m)
@@ -361,7 +364,7 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
       ∀ k l, ρ k l ≫ ζ k = σ k l ≫ ζ l := by
   have hg := hp.isFiberedInGroupoids
   have : p.IsFibered := hg.isFibered
-  have ht : ∀ k l, p.obj (t k l) = V₂ k l := fun k l => IsHomLift.domain_eq p (π₁ k l) (ρ k l)
+  have ht : ∀ k l, p.obj (t k l) = V₂ k l := fun k l => CategoryTheory.IsHomLift.domain_eq p (π₁ k l) (ρ k l)
   let xrij : ∀ k l, Restriction p (π₁ k l) (z k) (hz k) := fun k l =>
     Restriction.ofCartesian (ht k l) (hz k) (ρ k l) (hg.isStronglyCartesian_homLift _ _)
   let xrji : ∀ k l, Restriction p (π₂ k l) (z l) (hz l) := fun k l =>
@@ -433,14 +436,14 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
     have := hαik k l m
     have := hcjk k l m
     have h := hcocycle k l m _ (cij k l m) (αij k l m ≫ cjk k l m) (cik k l m) (hcij k l m)
-      inferInstance (hcik k l m) (by rw [Category.assoc, ecjk, ← eαij, Category.assoc, ecji])
+      inferInstance (hcik k l m) (by rw [CategoryTheory.Category.assoc, ecjk, ← eαij, CategoryTheory.Category.assoc, ecji])
       (by rw [ecij, ecik])
     refine hg.hom_ext (f := q₃ k l m) (𝟙 _) (wk k l m).hom ?_
     calc αik k l m ≫ (wk k l m).hom = cik k l m ≫ σ k m := by
-          rw [← ecki, ← Category.assoc, eαik]
+          rw [← ecki, ← CategoryTheory.Category.assoc, eαik]
       _ = (αij k l m ≫ cjk k l m) ≫ σ l m := h.symm
       _ = (αij k l m ≫ αjk k l m) ≫ (wk k l m).hom := by
-          rw [← eαjk, ← eckj]; simp only [Category.assoc]
+          rw [← eαjk, ← eckj]; simp only [CategoryTheory.Category.assoc]
   let D : DescentDatum p V₁ e V₂ π₁ π₂ hV₂ V₃ s₁₂ s₂₃ hV₃ q₁ q₂ q₃
       (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ _ _ => rfl) :=
     { x := z
@@ -449,7 +452,7 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
       xrji := xrji
       φ := fun k l => 𝟙 (t k l)
       φ_fibreHom := fun k l => fibreHom_of_isHomLift_id _ _ (isHomLift_id_id' (ht k l))
-      φ_iso := fun k l => IsIso.id (t k l)
+      φ_iso := fun k l => CategoryTheory.IsIso.id (t k l)
       wi := wi
       wj := wj
       wk := wk
@@ -458,16 +461,16 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
       αik := αik
       αij_restr := fun k l m => by
         change αij k l m ≫ cji k l m = cij k l m ≫ 𝟙 _
-        rw [eαij, Category.comp_id]
+        rw [eαij, CategoryTheory.Category.comp_id]
       αjk_restr := fun k l m => by
         change αjk k l m ≫ ckj k l m = cjk k l m ≫ 𝟙 _
-        rw [eαjk, Category.comp_id]
+        rw [eαjk, CategoryTheory.Category.comp_id]
       s₁₃ := s₁₃
       hs₁₃₁ := hs₁₃₁
       hs₁₃₂ := hs₁₃₂
       αik_restr := fun k l m => by
         change αik k l m ≫ cki k l m = cik k l m ≫ 𝟙 _
-        rw [eαik, Category.comp_id]
+        rw [eαik, CategoryTheory.Category.comp_id]
       cocycle := hcoc }
   obtain ⟨x, hx, xr, ψ, hψF, hψiso, hov⟩ := hp.effective_descent V₁ e he V₂ π₁ π₂ hV₂ V₃
     s₁₂ s₂₃ hV₃ q₁ q₂ q₃ (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ _ _ => rfl) D
@@ -486,7 +489,7 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
       congr 1
       have := Restriction.compTo_hom p (π₁ k l) (𝟙 _) (by simp) (Restriction.id p (z k) (hz k))
         (xrij k l)
-      simp only [Restriction.id, Category.comp_id] at this
+      simp only [Restriction.id, CategoryTheory.Category.comp_id] at this
       exact this.symm
     have e₂ : ψjr ≫ σ k l =
         Restriction.compTo p (π₂ k l) (e l) (hV₂ k l).w (xr l) xrij' ≫ ψ l := by
@@ -496,23 +499,23 @@ theorem IsStackInGroupoids.exists_glue (hp : p.IsStackInGroupoids.{w} J)
       congr 1
       have := Restriction.compTo_hom p (π₂ k l) (𝟙 _) (by simp) (Restriction.id p (z l) (hz l))
         (xrji k l)
-      simp only [Restriction.id, Category.comp_id] at this
+      simp only [Restriction.id, CategoryTheory.Category.comp_id] at this
       exact this.symm
-    have e₃ : ψir = ψjr := (Category.comp_id ψir).symm.trans h₃
+    have e₃ : ψir = ψjr := (CategoryTheory.Category.comp_id ψir).symm.trans h₃
     let a : xrij'.pt ⟶ t k l := ψir
     let b : xrij'.pt ⟶ t k l := ψjr
     have ea : a ≫ ρ k l = Restriction.compTo p (π₁ k l) (e k) rfl (xr k) xrij' ≫ ψ k := e₁
     have eb : b ≫ σ k l = Restriction.compTo p (π₂ k l) (e l) (hV₂ k l).w (xr l) xrij' ≫ ψ l :=
       e₂
     have eab : a = b := e₃
-    have : IsIso a := hir
+    have : CategoryTheory.IsIso a := hir
     have key : a ≫ ρ k l ≫ CategoryTheory.inv (ψ k) ≫ (xr k).hom =
         a ≫ σ k l ≫ CategoryTheory.inv (ψ l) ≫ (xr l).hom := by
       calc a ≫ ρ k l ≫ CategoryTheory.inv (ψ k) ≫ (xr k).hom = xrij'.hom := by
-            rw [reassoc_of% ea, IsIso.hom_inv_id_assoc, Restriction.compTo_hom]
+            rw [reassoc_of% ea, CategoryTheory.IsIso.hom_inv_id_assoc, Restriction.compTo_hom]
         _ = a ≫ σ k l ≫ CategoryTheory.inv (ψ l) ≫ (xr l).hom := by
-            rw [eab, reassoc_of% eb, IsIso.hom_inv_id_assoc, Restriction.compTo_hom]
-    exact (cancel_epi a).1 key
+            rw [eab, reassoc_of% eb, CategoryTheory.IsIso.hom_inv_id_assoc, Restriction.compTo_hom]
+    exact (CategoryTheory.cancel_epi a).1 key
 
 end Glue
 
@@ -521,7 +524,7 @@ end Glue
 section Pull
 
 /-- A commutative square of the base, recorded as its four morphisms and its commutativity. -/
-structure BaseSquare (𝒞 : Type u₁) [Category.{v₁} 𝒞] where
+structure BaseSquare (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] where
   /-- The initial corner. -/
   U : 𝒞
   /-- The first middle corner. -/
@@ -556,10 +559,10 @@ def BaseSquare.Hom.comp {S T R : BaseSquare 𝒞} (a : S.Hom T) (b : T.Hom R) : 
   aV := a.aV ≫ b.aV
   aW := a.aW ≫ b.aW
   aZ := a.aZ ≫ b.aZ
-  wf := by rw [reassoc_of% a.wf, b.wf, Category.assoc]
-  wg := by rw [reassoc_of% a.wg, b.wg, Category.assoc]
-  wi := by rw [reassoc_of% a.wi, b.wi, Category.assoc]
-  wj := by rw [reassoc_of% a.wj, b.wj, Category.assoc]
+  wf := by rw [reassoc_of% a.wf, b.wf, CategoryTheory.Category.assoc]
+  wg := by rw [reassoc_of% a.wg, b.wg, CategoryTheory.Category.assoc]
+  wi := by rw [reassoc_of% a.wi, b.wi, CategoryTheory.Category.assoc]
+  wj := by rw [reassoc_of% a.wj, b.wj, CategoryTheory.Category.assoc]
 
 /-- A morphism of spans lying over a morphism of squares. -/
 structure SquareSpan.Hom {S T : BaseSquare 𝒞} (a : S.Hom T) (s : SquareSpan p S.f S.g)
@@ -576,7 +579,7 @@ structure SquareSpan.Hom {S T : BaseSquare 𝒞} (a : S.Hom T) (s : SquareSpan p
 attribute [instance] SquareSpan.Hom.isHomLift_mu SquareSpan.Hom.isHomLift_mx
   SquareSpan.Hom.isHomLift_my
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (IsFiberedInGroupoids p))
 include hp
 
 /-- **Pulling a cocone back along a morphism of spans.** Given a morphism of spans `m : s ⟶ t`
@@ -586,7 +589,7 @@ theorem SquareSpan.exists_pull {S T : BaseSquare 𝒞} {a : S.Hom T} {s : Square
     {t : SquareSpan p T.f T.g} (m : SquareSpan.Hom a s t) (c : t.Cocone T.i T.j) :
     ∃ (c' : s.Cocone S.i S.j) (ζ : c'.z ⟶ c.z), p.IsHomLift a.aZ ζ ∧
       c'.ξ ≫ ζ = m.mx ≫ c.ξ ∧ c'.η ≫ ζ = m.my ≫ c.η := by
-  have hz : p.obj c.z = T.Z := IsHomLift.codomain_eq p T.i c.ξ
+  have hz : p.obj c.z = T.Z := CategoryTheory.IsHomLift.codomain_eq p T.i c.ξ
   obtain ⟨z', ζ, hζ⟩ := hp.exists_lift' a.aZ c.z hz
   have h₁ : p.IsHomLift (S.i ≫ a.aZ) (m.mx ≫ c.ξ) := by rw [a.wi]; infer_instance
   have h₂ : p.IsHomLift (S.j ≫ a.aZ) (m.my ≫ c.η) := by rw [a.wj]; infer_instance
@@ -598,16 +601,16 @@ theorem SquareSpan.exists_pull {S T : BaseSquare 𝒞} {a : S.Hom T} {s : Square
   have eη : η' ≫ ζ = m.my ≫ c.η := hp.fill_fac _ _ _
   refine ⟨⟨z', ξ', η', hξ', hη', ?_⟩, ζ, hζ, eξ, eη⟩
   refine hp.hom_ext_of_eq (f := a.aZ) S.w ζ ?_
-  rw [Category.assoc, eξ, Category.assoc, eη, reassoc_of% m.comm_α, reassoc_of% m.comm_β,
+  rw [CategoryTheory.Category.assoc, eξ, CategoryTheory.Category.assoc, eη, reassoc_of% m.comm_α, reassoc_of% m.comm_β,
     c.w]
 
 /-- **Restricting a span along a morphism of squares.** Over any morphism of squares into the
 square of a span there is a span with a morphism to it. -/
 theorem SquareSpan.exists_restrict {S T : BaseSquare 𝒞} (a : S.Hom T)
     (t : SquareSpan p T.f T.g) : ∃ (s : SquareSpan p S.f S.g), Nonempty (SquareSpan.Hom a s t) := by
-  have hu : p.obj t.u = T.U := IsHomLift.domain_eq p T.f t.α
-  have hx : p.obj t.x = T.V := IsHomLift.codomain_eq p T.f t.α
-  have hy : p.obj t.y = T.W := IsHomLift.codomain_eq p T.g t.β
+  have hu : p.obj t.u = T.U := CategoryTheory.IsHomLift.domain_eq p T.f t.α
+  have hx : p.obj t.x = T.V := CategoryTheory.IsHomLift.codomain_eq p T.f t.α
+  have hy : p.obj t.y = T.W := CategoryTheory.IsHomLift.codomain_eq p T.g t.β
   obtain ⟨u', mu, hmu⟩ := hp.exists_lift' a.aU t.u hu
   obtain ⟨x', mx, hmx⟩ := hp.exists_lift' a.aV t.x hx
   obtain ⟨y', my, hmy⟩ := hp.exists_lift' a.aW t.y hy
@@ -643,10 +646,10 @@ theorem SquareSpan.Hom.exists_factor {S T R : BaseSquare 𝒞} {a : S.Hom T} {b 
   have emy : my ≫ h₁.my = h₀.my := hp.fill_fac _ _ _
   have hα : s.α ≫ mx = mu ≫ t.α := by
     refine hp.hom_ext_of_eq (f := b.aV) a.wf h₁.mx ?_
-    rw [Category.assoc, emx, Category.assoc, h₁.comm_α, reassoc_of% emu, h₀.comm_α]
+    rw [CategoryTheory.Category.assoc, emx, CategoryTheory.Category.assoc, h₁.comm_α, reassoc_of% emu, h₀.comm_α]
   have hβ : s.β ≫ my = mu ≫ t.β := by
     refine hp.hom_ext_of_eq (f := b.aW) a.wg h₁.my ?_
-    rw [Category.assoc, emy, Category.assoc, h₁.comm_β, reassoc_of% emu, h₀.comm_β]
+    rw [CategoryTheory.Category.assoc, emy, CategoryTheory.Category.assoc, h₁.comm_β, reassoc_of% emu, h₀.comm_β]
   exact ⟨⟨mu, mx, my, hmu, hmx, hmy, hα, hβ⟩, emu, emx, emy⟩
 
 end Pull
@@ -655,7 +658,7 @@ end Pull
 
 section Local
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **Existence of cocones is local on the terminal corner.** Let `p` be a stack in groupoids and
 let `Q` be a commutative square of the base. Let `c k : Q₁ k ⟶ Q` be a family of morphisms of
@@ -664,24 +667,24 @@ squares are fibre products and triple overlaps `Q₃ k l m` whose terminal corne
 product of the two double overlaps. If every restriction of a span `s` over `Q` to a `Q₁ k` has
 a cocone, and cocones over the double and triple overlaps are unique up to unique isomorphism,
 then `s` has a cocone. The covering may depend on `s`. -/
-theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{w} J)
+theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : (IsStackInGroupoids.{w} p J))
     (Q : BaseSquare 𝒞) {I : Type w} (Q₁ : I → BaseSquare 𝒞) (c : ∀ k, (Q₁ k).Hom Q)
-    (hcU : Sieve.ofArrows _ (fun k => (c k).aU) ∈ J Q.U)
-    (hcV : Sieve.ofArrows _ (fun k => (c k).aV) ∈ J Q.V)
-    (hcW : Sieve.ofArrows _ (fun k => (c k).aW) ∈ J Q.W)
-    (hcZ : Sieve.ofArrows _ (fun k => (c k).aZ) ∈ J Q.Z)
+    (hcU : CategoryTheory.Sieve.ofArrows _ (fun k => (c k).aU) ∈ J Q.U)
+    (hcV : CategoryTheory.Sieve.ofArrows _ (fun k => (c k).aV) ∈ J Q.V)
+    (hcW : CategoryTheory.Sieve.ofArrows _ (fun k => (c k).aW) ∈ J Q.W)
+    (hcZ : CategoryTheory.Sieve.ofArrows _ (fun k => (c k).aZ) ∈ J Q.Z)
     (Q₂ : I → I → BaseSquare 𝒞) (d₁ : ∀ k l, (Q₂ k l).Hom (Q₁ k))
     (d₂ : ∀ k l, (Q₂ k l).Hom (Q₁ l)) (hd : ∀ k l, (d₁ k l).comp (c k) = (d₂ k l).comp (c l))
-    (hU : ∀ k l, IsPullback (d₁ k l).aU (d₂ k l).aU (c k).aU (c l).aU)
-    (hV : ∀ k l, IsPullback (d₁ k l).aV (d₂ k l).aV (c k).aV (c l).aV)
-    (hW : ∀ k l, IsPullback (d₁ k l).aW (d₂ k l).aW (c k).aW (c l).aW)
-    (hZ : ∀ k l, IsPullback (d₁ k l).aZ (d₂ k l).aZ (c k).aZ (c l).aZ)
+    (hU : ∀ k l, CategoryTheory.IsPullback (d₁ k l).aU (d₂ k l).aU (c k).aU (c l).aU)
+    (hV : ∀ k l, CategoryTheory.IsPullback (d₁ k l).aV (d₂ k l).aV (c k).aV (c l).aV)
+    (hW : ∀ k l, CategoryTheory.IsPullback (d₁ k l).aW (d₂ k l).aW (c k).aW (c l).aW)
+    (hZ : ∀ k l, CategoryTheory.IsPullback (d₁ k l).aZ (d₂ k l).aZ (c k).aZ (c l).aZ)
     (Q₃ : I → I → I → BaseSquare 𝒞) (e₁₂ : ∀ k l m, (Q₃ k l m).Hom (Q₂ k l))
     (e₂₃ : ∀ k l m, (Q₃ k l m).Hom (Q₂ l m)) (e₁₃ : ∀ k l m, (Q₃ k l m).Hom (Q₂ k m))
     (he₁ : ∀ k l m, (e₁₂ k l m).comp (d₂ k l) = (e₂₃ k l m).comp (d₁ l m))
     (he₂ : ∀ k l m, (e₁₃ k l m).comp (d₁ k m) = (e₁₂ k l m).comp (d₁ k l))
     (he₃ : ∀ k l m, (e₁₃ k l m).comp (d₂ k m) = (e₂₃ k l m).comp (d₂ l m))
-    (hZ₃ : ∀ k l m, IsPullback (e₁₂ k l m).aZ (e₂₃ k l m).aZ (d₂ k l).aZ (d₁ l m).aZ)
+    (hZ₃ : ∀ k l m, CategoryTheory.IsPullback (e₁₂ k l m).aZ (e₂₃ k l m).aZ (d₂ k l).aZ (d₁ l m).aZ)
     (s : SquareSpan p Q.f Q.g)
     (hloc : ∀ k (s' : SquareSpan p (Q₁ k).f (Q₁ k).g), SquareSpan.Hom (c k) s' s →
       Nonempty (s'.Cocone (Q₁ k).i (Q₁ k).j))
@@ -716,14 +719,14 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
     · rw [θ.comm_ξ_assoc, eσx]
     · rw [θ.comm_η_assoc, eσy]
   choose s₂ g₁ g₂ h₂ T ρ σ eg₁x eg₁y eg₂x eg₂y hρ hσ eρx eρy eσx eσy using step₂
-  have hz : ∀ k, p.obj (C k).z = (Q₁ k).Z := fun k => IsHomLift.codomain_eq p (Q₁ k).i (C k).ξ
+  have hz : ∀ k, p.obj (C k).z = (Q₁ k).Z := fun k => CategoryTheory.IsHomLift.codomain_eq p (Q₁ k).i (C k).ξ
   have : ∀ k l, p.IsHomLift (d₁ k l).aZ (ρ k l) := hρ
   have : ∀ k l, p.IsHomLift (d₂ k l).aZ (σ k l) := hσ
   -- associativity of the composite morphisms of squares into `Q`
   have hassoc : ∀ {S T R P : BaseSquare 𝒞} (a : S.Hom T) (b : T.Hom R) (c' : R.Hom P),
       (a.comp b).comp c' = a.comp (b.comp c') := by
     intro S T R P a b c'
-    ext <;> simp [Category.assoc]
+    ext <;> simp [CategoryTheory.Category.assoc]
   -- the cocycle condition
   have hcoc : ∀ k l m (r : 𝒳) (m₁₂ : r ⟶ (T k l).z) (m₂₃ : r ⟶ (T l m).z)
       (m₁₃ : r ⟶ (T k m).z), p.IsHomLift (e₁₂ k l m).aZ m₁₂ →
@@ -761,22 +764,22 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
     -- the three ways from the triple-overlap span to the members agree
     have exl : (f₁₂.mx ≫ (g₂ k l).mx) = f₂₃.mx ≫ (g₁ l m).mx := by
       refine hg.hom_ext_of_eq (f := (c l).aV) hV₁ (h₁ l).mx ?_
-      rw [Category.assoc, eg₂x, ef₁₂x, Category.assoc, eg₁x, ef₂₃x]
+      rw [CategoryTheory.Category.assoc, eg₂x, ef₁₂x, CategoryTheory.Category.assoc, eg₁x, ef₂₃x]
     have eyl : (f₁₂.my ≫ (g₂ k l).my) = f₂₃.my ≫ (g₁ l m).my := by
       refine hg.hom_ext_of_eq (f := (c l).aW) hW₁ (h₁ l).my ?_
-      rw [Category.assoc, eg₂y, ef₁₂y, Category.assoc, eg₁y, ef₂₃y]
+      rw [CategoryTheory.Category.assoc, eg₂y, ef₁₂y, CategoryTheory.Category.assoc, eg₁y, ef₂₃y]
     have exk : (f₁₂.mx ≫ (g₁ k l).mx) = f₁₃.mx ≫ (g₁ k m).mx := by
       refine hg.hom_ext_of_eq (f := (c k).aV) hV₂.symm (h₁ k).mx ?_
-      rw [Category.assoc, eg₁x, ef₁₂x, Category.assoc, eg₁x, ef₁₃x]
+      rw [CategoryTheory.Category.assoc, eg₁x, ef₁₂x, CategoryTheory.Category.assoc, eg₁x, ef₁₃x]
     have eyk : (f₁₂.my ≫ (g₁ k l).my) = f₁₃.my ≫ (g₁ k m).my := by
       refine hg.hom_ext_of_eq (f := (c k).aW) hW₂.symm (h₁ k).my ?_
-      rw [Category.assoc, eg₁y, ef₁₂y, Category.assoc, eg₁y, ef₁₃y]
+      rw [CategoryTheory.Category.assoc, eg₁y, ef₁₂y, CategoryTheory.Category.assoc, eg₁y, ef₁₃y]
     have exm : (f₂₃.mx ≫ (g₂ l m).mx) = f₁₃.mx ≫ (g₂ k m).mx := by
       refine hg.hom_ext_of_eq (f := (c m).aV) hV₃.symm (h₁ m).mx ?_
-      rw [Category.assoc, eg₂x, ef₂₃x, Category.assoc, eg₂x, ef₁₃x]
+      rw [CategoryTheory.Category.assoc, eg₂x, ef₂₃x, CategoryTheory.Category.assoc, eg₂x, ef₁₃x]
     have eym : (f₂₃.my ≫ (g₂ l m).my) = f₁₃.my ≫ (g₂ k m).my := by
       refine hg.hom_ext_of_eq (f := (c m).aW) hW₃.symm (h₁ m).my ?_
-      rw [Category.assoc, eg₂y, ef₂₃y, Category.assoc, eg₂y, ef₁₃y]
+      rw [CategoryTheory.Category.assoc, eg₂y, ef₂₃y, CategoryTheory.Category.assoc, eg₂y, ef₁₃y]
     -- the legs of a cocone with vertex `r`, read off through `r ⟶ z k`
     have hμ : p.IsHomLift ((e₁₂ k l m).aZ ≫ (d₁ k l).aZ) (m₁₂ ≫ ρ k l) := inferInstance
     have hξk : p.IsHomLift ((Q₃ k l m).i ≫ ((e₁₂ k l m).aZ ≫ (d₁ k l).aZ))
@@ -800,28 +803,28 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
     -- `ξr ≫ m₁₂` and `ηr ≫ m₁₂` are the pulled-back legs of the `(k, l)` cocone
     have eξ₁₂ : ξr ≫ m₁₂ = f₁₂.mx ≫ (T k l).ξ := by
       refine hg.hom_ext_of_eq (f := (d₁ k l).aZ) (e₁₂ k l m).wi (ρ k l) ?_
-      rw [Category.assoc, eξr, Category.assoc, eρx]
+      rw [CategoryTheory.Category.assoc, eξr, CategoryTheory.Category.assoc, eρx]
     have eη₁₂ : ηr ≫ m₁₂ = f₁₂.my ≫ (T k l).η := by
       refine hg.hom_ext_of_eq (f := (d₁ k l).aZ) (e₁₂ k l m).wj (ρ k l) ?_
-      rw [Category.assoc, eηr, Category.assoc, eρy]
+      rw [CategoryTheory.Category.assoc, eηr, CategoryTheory.Category.assoc, eρy]
     have eξ₂₃ : ξr ≫ m₂₃ = f₂₃.mx ≫ (T l m).ξ := by
       refine hg.hom_ext_of_eq (f := (d₁ l m).aZ) (e₂₃ k l m).wi (ρ l m) ?_
-      rw [Category.assoc, ← h₁₂, reassoc_of% eξ₁₂, eσx, Category.assoc, eρx,
+      rw [CategoryTheory.Category.assoc, ← h₁₂, reassoc_of% eξ₁₂, eσx, CategoryTheory.Category.assoc, eρx,
         reassoc_of% exl]
     have eη₂₃ : ηr ≫ m₂₃ = f₂₃.my ≫ (T l m).η := by
       refine hg.hom_ext_of_eq (f := (d₁ l m).aZ) (e₂₃ k l m).wj (ρ l m) ?_
-      rw [Category.assoc, ← h₁₂, reassoc_of% eη₁₂, eσy, Category.assoc, eρy,
+      rw [CategoryTheory.Category.assoc, ← h₁₂, reassoc_of% eη₁₂, eσy, CategoryTheory.Category.assoc, eρy,
         reassoc_of% eyl]
     have eξ₁₃ : ξr ≫ m₁₃ = f₁₃.mx ≫ (T k m).ξ := by
       refine hg.hom_ext_of_eq (f := (d₁ k m).aZ) (e₁₃ k l m).wi (ρ k m) ?_
-      rw [Category.assoc, ← h₁₃, eξr, Category.assoc, eρx, reassoc_of% exk]
+      rw [CategoryTheory.Category.assoc, ← h₁₃, eξr, CategoryTheory.Category.assoc, eρx, reassoc_of% exk]
     have eη₁₃ : ηr ≫ m₁₃ = f₁₃.my ≫ (T k m).η := by
       refine hg.hom_ext_of_eq (f := (d₁ k m).aZ) (e₁₃ k l m).wj (ρ k m) ?_
-      rw [Category.assoc, ← h₁₃, eηr, Category.assoc, eρy, reassoc_of% eyk]
+      rw [CategoryTheory.Category.assoc, ← h₁₃, eηr, CategoryTheory.Category.assoc, eρy, reassoc_of% eyk]
     -- the cocone with vertex `r`
     have hwr : (s₃).α ≫ ξr = (s₃).β ≫ ηr := by
       refine hg.hom_ext_of_eq (f := (e₁₂ k l m).aZ ≫ (d₁ k l).aZ) (Q₃ k l m).w (m₁₂ ≫ ρ k l) ?_
-      rw [Category.assoc, eξr, Category.assoc, eηr, reassoc_of% f₁₂.comm_α,
+      rw [CategoryTheory.Category.assoc, eξr, CategoryTheory.Category.assoc, eηr, reassoc_of% f₁₂.comm_α,
         reassoc_of% (g₁ k l).comm_α, (C k).w, ← reassoc_of% (g₁ k l).comm_β,
         ← reassoc_of% f₁₂.comm_β]
     let R : (s₃).Cocone (Q₃ k l m).i (Q₃ k l m).j := ⟨r, ξr, ηr, hξr, hηr, hwr⟩
@@ -832,7 +835,7 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
         (inferInstance : p.IsHomLift ((e₂₃ k l m).aV ≫ (d₂ l m).aV) _),
         (inferInstance : p.IsHomLift ((e₂₃ k l m).aW ≫ (d₂ l m).aW) _),
         by rw [reassoc_of% f₂₃.comm_α, (g₂ l m).comm_α,
-          Category.assoc], by rw [reassoc_of% f₂₃.comm_β, (g₂ l m).comm_β, Category.assoc]⟩
+          CategoryTheory.Category.assoc], by rw [reassoc_of% f₂₃.comm_β, (g₂ l m).comm_β, CategoryTheory.Category.assoc]⟩
     obtain ⟨Wc, ω, hω, eωx, eωy⟩ := SquareSpan.exists_pull hg fm (C m)
     have : p.IsHomLift ((e₂₃ k l m).aZ ≫ (d₂ l m).aZ) ω := hω
     have hμa : p.IsHomLift ((e₂₃ k l m).aZ ≫ (d₂ l m).aZ) (m₂₃ ≫ σ l m) := inferInstance
@@ -851,13 +854,13 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
       intro ε hε hεω
       have : p.IsHomLift ((Q₃ k l m).i) (ξr ≫ ε) := inferInstance
       refine hg.hom_ext (f := (e₂₃ k l m).aZ ≫ (d₂ l m).aZ) ((Q₃ k l m).i) ω ?_
-      rw [Category.assoc, hεω, eωx]
+      rw [CategoryTheory.Category.assoc, hεω, eωx]
     have hηω : ∀ ε : r ⟶ Wc.z, p.IsHomLift (𝟙 (Q₃ k l m).Z) ε →
         ηr ≫ ε ≫ ω = fm.my ≫ (C m).η → ηr ≫ ε = Wc.η := by
       intro ε hε hεω
       have : p.IsHomLift ((Q₃ k l m).j) (ηr ≫ ε) := inferInstance
       refine hg.hom_ext (f := (e₂₃ k l m).aZ ≫ (d₂ l m).aZ) ((Q₃ k l m).j) ω ?_
-      rw [Category.assoc, hεω, eωy]
+      rw [CategoryTheory.Category.assoc, hεω, eωy]
     have hab : εa = εb := (huniq₃ k l m s₃ R Wc).2 ⟨εa, hεa,
       hξω εa hεa (by rw [eεa, reassoc_of% eξ₂₃, eσx]; simp [fm]),
       hηω εa hεa (by rw [eεa, reassoc_of% eη₂₃, eσy]; simp [fm])⟩ ⟨εb, hεb,
@@ -878,9 +881,9 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
     isHomLift_of_eq (n := (Q₁ k).i ≫ (c k).aZ) inferInstance (c k).wi
   have hlegy : ∀ k, p.IsHomLift ((c k).aW ≫ Q.j) ((C k).η ≫ ζ k) := fun k =>
     isHomLift_of_eq (n := (Q₁ k).j ≫ (c k).aZ) inferInstance (c k).wj
-  have hx : p.obj s.x = Q.V := IsHomLift.codomain_eq p Q.f s.α
-  have hy : p.obj s.y = Q.W := IsHomLift.codomain_eq p Q.g s.β
-  have hu : p.obj s.u = Q.U := IsHomLift.domain_eq p Q.f s.α
+  have hx : p.obj s.x = Q.V := CategoryTheory.IsHomLift.codomain_eq p Q.f s.α
+  have hy : p.obj s.y = Q.W := CategoryTheory.IsHomLift.codomain_eq p Q.g s.β
+  have hu : p.obj s.u = Q.U := CategoryTheory.IsHomLift.domain_eq p Q.f s.α
   obtain ⟨ξ, ⟨hξ, eξ⟩, -⟩ := hp.existsUnique_hom_of_cover (fun k => (c k).aV) hcV
     (fun k l => (d₁ k l).aV) (fun k l => (d₂ k l).aV) hV Q.i hx (fun k => (h₁ k).mx) hzZ
     (fun k => (C k).ξ ≫ ζ k) (by
@@ -892,8 +895,8 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
       have et₂ : t ≫ (g₂ k l).mx = r₂ := by
         have : p.IsHomLift (d₂ k l).aV (t ≫ (g₂ k l).mx) := inferInstance
         refine hg.hom_ext (f := (c l).aV) (d₂ k l).aV (h₁ l).mx ?_
-        rw [Category.assoc, eg₂x, ← eg₁x, ← hr, ← et, Category.assoc]
-      rw [← et, ← et₂, Category.assoc, ← reassoc_of% eρx, hζρσ, Category.assoc,
+        rw [CategoryTheory.Category.assoc, eg₂x, ← eg₁x, ← hr, ← et, CategoryTheory.Category.assoc]
+      rw [← et, ← et₂, CategoryTheory.Category.assoc, ← reassoc_of% eρx, hζρσ, CategoryTheory.Category.assoc,
         ← reassoc_of% eσx])
   obtain ⟨η, ⟨hη, eη⟩, -⟩ := hp.existsUnique_hom_of_cover (fun k => (c k).aW) hcW
     (fun k l => (d₁ k l).aW) (fun k l => (d₂ k l).aW) hW Q.j hy (fun k => (h₁ k).my) hzZ
@@ -906,8 +909,8 @@ theorem IsStackInGroupoids.nonempty_cocone_of_cover (hp : p.IsStackInGroupoids.{
       have et₂ : t ≫ (g₂ k l).my = r₂ := by
         have : p.IsHomLift (d₂ k l).aW (t ≫ (g₂ k l).my) := inferInstance
         refine hg.hom_ext (f := (c l).aW) (d₂ k l).aW (h₁ l).my ?_
-        rw [Category.assoc, eg₂y, ← eg₁y, ← hr, ← et, Category.assoc]
-      rw [← et, ← et₂, Category.assoc, ← reassoc_of% eρy, hζρσ, Category.assoc,
+        rw [CategoryTheory.Category.assoc, eg₂y, ← eg₁y, ← hr, ← et, CategoryTheory.Category.assoc]
+      rw [← et, ← et₂, CategoryTheory.Category.assoc, ← reassoc_of% eρy, hζρσ, CategoryTheory.Category.assoc,
         ← reassoc_of% eσy])
   refine ⟨⟨z, ξ, η, hξ, hη, ?_⟩⟩
   -- the two composites out of `u` agree, as they do after restriction to the covering of `U`
@@ -938,9 +941,9 @@ noncomputable abbrev BaseSquare.baseChange (Q : BaseSquare 𝒞) {Z' : 𝒞} (h 
   W := pullback Q.j h
   Z := Z'
   f := pullback.lift (pullback.fst _ _ ≫ Q.f) (pullback.snd _ _)
-    (by rw [Category.assoc, pullback.condition])
+    (by rw [CategoryTheory.Category.assoc, pullback.condition])
   g := pullback.lift (pullback.fst _ _ ≫ Q.g) (pullback.snd _ _)
-    (by rw [Category.assoc, ← Q.w, pullback.condition])
+    (by rw [CategoryTheory.Category.assoc, ← Q.w, pullback.condition])
   i := pullback.snd _ _
   j := pullback.snd _ _
   w := (pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm
@@ -961,11 +964,11 @@ noncomputable abbrev BaseSquare.baseChangeHom (Q : BaseSquare 𝒞) {Z' : 𝒞} 
 noncomputable abbrev BaseSquare.baseChangeMap (Q : BaseSquare 𝒞) {Z₁ Z₂ : 𝒞} {h : Z₁ ⟶ Q.Z}
     {h' : Z₂ ⟶ Q.Z} (t : Z₂ ⟶ Z₁) (ht : t ≫ h = h') : (Q.baseChange h').Hom (Q.baseChange h) where
   aU := pullback.lift (pullback.fst (Q.f ≫ Q.i) h') (pullback.snd (Q.f ≫ Q.i) h' ≫ t)
-    (pullback.condition.trans (by rw [← ht]; exact (Category.assoc _ _ _).symm))
+    (pullback.condition.trans (by rw [← ht]; exact (CategoryTheory.Category.assoc _ _ _).symm))
   aV := pullback.lift (pullback.fst Q.i h') (pullback.snd Q.i h' ≫ t)
-    (pullback.condition.trans (by rw [← ht]; exact (Category.assoc _ _ _).symm))
+    (pullback.condition.trans (by rw [← ht]; exact (CategoryTheory.Category.assoc _ _ _).symm))
   aW := pullback.lift (pullback.fst Q.j h') (pullback.snd Q.j h' ≫ t)
-    (pullback.condition.trans (by rw [← ht]; exact (Category.assoc _ _ _).symm))
+    (pullback.condition.trans (by rw [← ht]; exact (CategoryTheory.Category.assoc _ _ _).symm))
   aZ := t
   wf := by apply pullback.hom_ext <;> simp
   wg := by apply pullback.hom_ext <;> simp
@@ -981,7 +984,7 @@ lemma BaseSquare.baseChangeMap_comp_baseChangeMap (Q : BaseSquare 𝒞) {Z₁ Z�
     {h : Z₁ ⟶ Q.Z} {h' : Z₂ ⟶ Q.Z} {h'' : Z₃ ⟶ Q.Z} (t : Z₂ ⟶ Z₁) (ht : t ≫ h = h')
     (t' : Z₃ ⟶ Z₂) (ht' : t' ≫ h' = h'') (t'' : Z₃ ⟶ Z₁) (ht'' : t' ≫ t = t'') :
     (Q.baseChangeMap t' ht').comp (Q.baseChangeMap t ht) =
-      Q.baseChangeMap t'' (by rw [← ht'', Category.assoc, ht, ht']) := by
+      Q.baseChangeMap t'' (by rw [← ht'', CategoryTheory.Category.assoc, ht, ht']) := by
   subst ht''
   ext <;> simp
 
@@ -993,26 +996,26 @@ lemma BaseSquare.baseChangeMap_congr (Q : BaseSquare 𝒞) {Z₁ Z₂ : 𝒞} {h
 /-- Base change along the projections of a fibre product of two morphisms into `Z` is the
 fibre product of the two base changes, at any object over `Z`. -/
 lemma isPullback_lift_fst {A Z Z₁ Z₂ Z₁₂ : 𝒞} (a : A ⟶ Z) {e₁ : Z₁ ⟶ Z} {e₂ : Z₂ ⟶ Z}
-    {π₁ : Z₁₂ ⟶ Z₁} {π₂ : Z₁₂ ⟶ Z₂} (hπ : IsPullback π₁ π₂ e₁ e₂) {h : Z₁₂ ⟶ Z}
+    {π₁ : Z₁₂ ⟶ Z₁} {π₂ : Z₁₂ ⟶ Z₂} (hπ : CategoryTheory.IsPullback π₁ π₂ e₁ e₂) {h : Z₁₂ ⟶ Z}
     (hh₁ : π₁ ≫ e₁ = h) (hh₂ : π₂ ≫ e₂ = h) :
-    IsPullback
+    CategoryTheory.IsPullback
       (pullback.lift (pullback.fst a h) (pullback.snd a h ≫ π₁)
-        (by rw [Category.assoc, hh₁, pullback.condition]) : pullback a h ⟶ pullback a e₁)
+        (by rw [CategoryTheory.Category.assoc, hh₁, pullback.condition]) : pullback a h ⟶ pullback a e₁)
       (pullback.lift (pullback.fst a h) (pullback.snd a h ≫ π₂)
-        (by rw [Category.assoc, hh₂, pullback.condition]) : pullback a h ⟶ pullback a e₂)
+        (by rw [CategoryTheory.Category.assoc, hh₂, pullback.condition]) : pullback a h ⟶ pullback a e₂)
       (pullback.fst a e₁) (pullback.fst a e₂) := by
   subst hh₁
-  have hS₁ : IsPullback
+  have hS₁ : CategoryTheory.IsPullback
       (pullback.lift (pullback.fst a (π₁ ≫ e₁)) (pullback.snd a (π₁ ≫ e₁) ≫ π₁)
-        (by rw [Category.assoc, pullback.condition]) : pullback a (π₁ ≫ e₁) ⟶ pullback a e₁)
+        (by rw [CategoryTheory.Category.assoc, pullback.condition]) : pullback a (π₁ ≫ e₁) ⟶ pullback a e₁)
       (pullback.snd a (π₁ ≫ e₁)) (pullback.snd a e₁) π₁ :=
-    IsPullback.of_right (by simpa using IsPullback.of_hasPullback a (π₁ ≫ e₁)) (by simp)
-      (IsPullback.of_hasPullback a e₁)
+    CategoryTheory.IsPullback.of_right (by simpa using CategoryTheory.IsPullback.of_hasPullback a (π₁ ≫ e₁)) (by simp)
+      (CategoryTheory.IsPullback.of_hasPullback a e₁)
   have hbig := hS₁.paste_vert hπ
-  refine IsPullback.of_bot ?_ (by simp) (IsPullback.of_hasPullback a e₂)
+  refine CategoryTheory.IsPullback.of_bot ?_ (by simp) (CategoryTheory.IsPullback.of_hasPullback a e₂)
   have e₁' : pullback.snd a e₁ ≫ e₁ = pullback.fst a e₁ ≫ a := pullback.condition.symm
   have e₂' : pullback.lift (pullback.fst a (π₁ ≫ e₁)) (pullback.snd a (π₁ ≫ e₁) ≫ π₂)
-      (pullback.condition.trans (by rw [Category.assoc, hh₂])) ≫ pullback.snd a e₂ =
+      (pullback.condition.trans (by rw [CategoryTheory.Category.assoc, hh₂])) ≫ pullback.snd a e₂ =
         pullback.snd a (π₁ ≫ e₁) ≫ π₂ := by simp
   rw [e₂', ← e₁']
   exact hbig
@@ -1020,31 +1023,31 @@ lemma isPullback_lift_fst {A Z Z₁ Z₂ Z₁₂ : 𝒞} (a : A ⟶ Z) {e₁ : Z
 /-- The square formed by the first map of a base change and the first map of the square is
 cartesian. -/
 lemma BaseSquare.isPullback_baseChange_f (Q : BaseSquare 𝒞) {Z' : 𝒞} (h : Z' ⟶ Q.Z) :
-    IsPullback (Q.baseChange h).f (Q.baseChangeHom h).aU (Q.baseChangeHom h).aV Q.f :=
-  IsPullback.of_right (by simpa using (IsPullback.of_hasPullback (Q.f ≫ Q.i) h).flip)
-    (by simp) (IsPullback.of_hasPullback Q.i h).flip
+    CategoryTheory.IsPullback (Q.baseChange h).f (Q.baseChangeHom h).aU (Q.baseChangeHom h).aV Q.f :=
+  CategoryTheory.IsPullback.of_right (by simpa using (CategoryTheory.IsPullback.of_hasPullback (Q.f ≫ Q.i) h).flip)
+    (by simp) (CategoryTheory.IsPullback.of_hasPullback Q.i h).flip
 
 /-- The square formed by the second map of a base change and the second map of the square is
 cartesian. -/
 lemma BaseSquare.isPullback_baseChange_g (Q : BaseSquare 𝒞) {Z' : 𝒞} (h : Z' ⟶ Q.Z) :
-    IsPullback (Q.baseChange h).g (Q.baseChangeHom h).aU (Q.baseChangeHom h).aW Q.g :=
-  IsPullback.of_right (by simpa [Q.w] using (IsPullback.of_hasPullback (Q.f ≫ Q.i) h).flip)
-    (by simp) (IsPullback.of_hasPullback Q.j h).flip
+    CategoryTheory.IsPullback (Q.baseChange h).g (Q.baseChangeHom h).aU (Q.baseChangeHom h).aW Q.g :=
+  CategoryTheory.IsPullback.of_right (by simpa [Q.w] using (CategoryTheory.IsPullback.of_hasPullback (Q.f ≫ Q.i) h).flip)
+    (by simp) (CategoryTheory.IsPullback.of_hasPullback Q.j h).flip
 
 /-- The square formed by the third map of a base change and the base change map is cartesian. -/
 lemma BaseSquare.isPullback_baseChange_i (Q : BaseSquare 𝒞) {Z' : 𝒞} (h : Z' ⟶ Q.Z) :
-    IsPullback (Q.baseChange h).i (Q.baseChangeHom h).aV h Q.i :=
-  (IsPullback.of_hasPullback Q.i h).flip
+    CategoryTheory.IsPullback (Q.baseChange h).i (Q.baseChangeHom h).aV h Q.i :=
+  (CategoryTheory.IsPullback.of_hasPullback Q.i h).flip
 
 /-- The square formed by the fourth map of a base change and the base change map is cartesian. -/
 lemma BaseSquare.isPullback_baseChange_j (Q : BaseSquare 𝒞) {Z' : 𝒞} (h : Z' ⟶ Q.Z) :
-    IsPullback (Q.baseChange h).j (Q.baseChangeHom h).aW h Q.j :=
-  (IsPullback.of_hasPullback Q.j h).flip
+    CategoryTheory.IsPullback (Q.baseChange h).j (Q.baseChangeHom h).aW h Q.j :=
+  (CategoryTheory.IsPullback.of_hasPullback Q.j h).flip
 
 /-- The base change of a covering family along any morphism is a covering family. -/
-lemma ofArrows_pullback_fst_mem {J : GrothendieckTopology 𝒞} {A Z : 𝒞} (a : A ⟶ Z) {I : Type*}
-    {Z₁ : I → 𝒞} (e : ∀ k, Z₁ k ⟶ Z) (he : Sieve.ofArrows Z₁ e ∈ J Z) :
-    Sieve.ofArrows (fun k => pullback a (e k)) (fun k => pullback.fst a (e k)) ∈ J A := by
+lemma ofArrows_pullback_fst_mem {J : CategoryTheory.GrothendieckTopology 𝒞} {A Z : 𝒞} (a : A ⟶ Z) {I : Type*}
+    {Z₁ : I → 𝒞} (e : ∀ k, Z₁ k ⟶ Z) (he : CategoryTheory.Sieve.ofArrows Z₁ e ∈ J Z) :
+    CategoryTheory.Sieve.ofArrows (fun k => pullback a (e k)) (fun k => pullback.fst a (e k)) ∈ J A := by
   refine J.superset_covering ?_ (J.pullback_stable a he)
   rintro T g ⟨Y, t, _, ⟨k⟩, ht⟩
   exact ⟨_, pullback.lift g t ht.symm, _, ⟨k⟩, by simp⟩
@@ -1053,10 +1056,10 @@ lemma ofArrows_pullback_fst_mem {J : GrothendieckTopology 𝒞} {A Z : 𝒞} (a 
 `CategoryTheory.Functor.IsStackInGroupoids.nonempty_cocone_of_cover` in which the covering of
 the square is the base change of a covering family `τ k : Z₁ k ⟶ Q.Z` of its terminal corner, and
 the double and triple overlaps are the base changes along the fibre products of that family. -/
-theorem IsStackInGroupoids.nonempty_cocone_of_baseChange {J : GrothendieckTopology 𝒞}
-    (hp : p.IsStackInGroupoids.{w} J)
+theorem IsStackInGroupoids.nonempty_cocone_of_baseChange {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (hp : (IsStackInGroupoids.{w} p J))
     (Q : BaseSquare 𝒞) {I : Type w} {Z₁ : I → 𝒞} (τ : ∀ k, Z₁ k ⟶ Q.Z)
-    (hτ : Sieve.ofArrows Z₁ τ ∈ J Q.Z) (s : SquareSpan p Q.f Q.g)
+    (hτ : CategoryTheory.Sieve.ofArrows Z₁ τ ∈ J Q.Z) (s : SquareSpan p Q.f Q.g)
     (hloc : ∀ k (s' : SquareSpan p (Q.baseChange (τ k)).f (Q.baseChange (τ k)).g),
       SquareSpan.Hom (Q.baseChangeHom (τ k)) s' s →
       Nonempty (s'.Cocone (Q.baseChange (τ k)).i (Q.baseChange (τ k)).j))
@@ -1088,23 +1091,23 @@ theorem IsStackInGroupoids.nonempty_cocone_of_baseChange {J : GrothendieckTopolo
   have hs₂₃ : ∀ k l m, s₂₃ k l m ≫ h₂ l m = h₃ k l m := fun k l m => by
     have hc : s₁₂ k l m ≫ π₂ k l = s₂₃ k l m ≫ π₁ l m := pullback.condition
     change s₂₃ k l m ≫ π₁ l m ≫ τ l = s₁₂ k l m ≫ π₁ k l ≫ τ k
-    rw [← Category.assoc, ← hc, Category.assoc, hh₂]
+    rw [← CategoryTheory.Category.assoc, ← hc, CategoryTheory.Category.assoc, hh₂]
   let s₁₃ : ∀ k l m, P₃ k l m ⟶ P₂ k m := fun k l m =>
     pullback.lift (s₁₂ k l m ≫ π₁ k l) (s₂₃ k l m ≫ π₂ l m)
-      (by rw [Category.assoc, Category.assoc, hh₂ l m]; exact (hs₂₃ k l m).symm)
+      (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hh₂ l m]; exact (hs₂₃ k l m).symm)
   have hs₁₃ : ∀ k l m, s₁₃ k l m ≫ h₂ k m = h₃ k l m := fun k l m => by
     simp only [s₁₃, h₂, h₃]
-    rw [pullback.lift_fst_assoc, Category.assoc]
+    rw [pullback.lift_fst_assoc, CategoryTheory.Category.assoc]
   refine hp.nonempty_cocone_of_cover Q (fun k => Q.baseChange (τ k))
     (fun k => Q.baseChangeHom (τ k)) (ofArrows_pullback_fst_mem _ τ hτ)
     (ofArrows_pullback_fst_mem _ τ hτ) (ofArrows_pullback_fst_mem _ τ hτ) hτ
     (fun k l => Q.baseChange (h₂ k l)) (fun k l => Q.baseChangeMap (π₁ k l) rfl)
     (fun k l => Q.baseChangeMap (π₂ k l) (hh₂ k l))
     (fun k l => by rw [Q.baseChangeMap_comp_baseChangeHom, Q.baseChangeMap_comp_baseChangeHom])
-    (fun k l => isPullback_lift_fst _ (IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
-    (fun k l => isPullback_lift_fst _ (IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
-    (fun k l => isPullback_lift_fst _ (IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
-    (fun k l => IsPullback.of_hasPullback (τ k) (τ l))
+    (fun k l => isPullback_lift_fst _ (CategoryTheory.IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
+    (fun k l => isPullback_lift_fst _ (CategoryTheory.IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
+    (fun k l => isPullback_lift_fst _ (CategoryTheory.IsPullback.of_hasPullback (τ k) (τ l)) rfl (hh₂ k l))
+    (fun k l => CategoryTheory.IsPullback.of_hasPullback (τ k) (τ l))
     (fun k l m => Q.baseChange (h₃ k l m)) (fun k l m => Q.baseChangeMap (s₁₂ k l m) rfl)
     (fun k l m => Q.baseChangeMap (s₂₃ k l m) (hs₂₃ k l m))
     (fun k l m => Q.baseChangeMap (s₁₃ k l m) (hs₁₃ k l m))
@@ -1120,7 +1123,7 @@ theorem IsStackInGroupoids.nonempty_cocone_of_baseChange {J : GrothendieckTopolo
       rw [Q.baseChangeMap_comp_baseChangeMap _ _ _ _ _ rfl,
         Q.baseChangeMap_comp_baseChangeMap _ _ _ _ _ rfl]
       exact Q.baseChangeMap_congr (pullback.lift_snd _ _ _))
-    (fun k l m => IsPullback.of_hasPullback (π₂ k l) (π₁ l m)) s hloc huniq₂ huniq₃
+    (fun k l m => CategoryTheory.IsPullback.of_hasPullback (π₂ k l) (π₁ l m)) s hloc huniq₂ huniq₃
 
 end BaseChange
 
@@ -1140,7 +1143,7 @@ def BaseSquare.Hom.id (Q : BaseSquare 𝒞) : Q.Hom Q where
   wi := by simp
   wj := by simp
 
-variable {𝒲 : Type*} [Category 𝒲] {q : 𝒲 ⥤ 𝒞} {F : 𝒲 ⥤ 𝒳} (hF : F ⋙ p = q)
+variable {𝒲 : Type*} [CategoryTheory.Category 𝒲] {q : 𝒲 ⥤ 𝒞} {F : 𝒲 ⥤ 𝒳} (hF : F ⋙ p = q)
 include hF
 
 /-- The image of a span along a functor over the base. -/
@@ -1174,35 +1177,36 @@ section Slice
 /-- **Spans in a slice have cocones at pushout squares.** For the forgetful functor of the slice
 over an object `T`, a span over the two first maps of a pushout square has a cocone. -/
 theorem SquareSpan.nonempty_cocone_over_forget {T : 𝒞} {U V W Z : 𝒞} {f : U ⟶ V} {g : U ⟶ W}
-    {i : V ⟶ Z} {j : W ⟶ Z} (hpush : IsPushout f g i j)
-    (s : SquareSpan (Over.forget T) f g) : Nonempty (s.Cocone i j) := by
-  have hu : s.u.left = U := IsHomLift.domain_eq (Over.forget T) f s.α
-  have hx : s.x.left = V := IsHomLift.codomain_eq (Over.forget T) f s.α
-  have hy : s.y.left = W := IsHomLift.codomain_eq (Over.forget T) g s.β
-  have eα : s.α.left = eqToHom hu ≫ f ≫ eqToHom hx.symm := by
-    simpa using IsHomLift.fac' (Over.forget T) f s.α
-  have eβ : s.β.left = eqToHom hu ≫ g ≫ eqToHom hy.symm := by
-    simpa using IsHomLift.fac' (Over.forget T) g s.β
-  let dx : V ⟶ T := eqToHom hx.symm ≫ s.x.hom
-  let dy : W ⟶ T := eqToHom hy.symm ≫ s.y.hom
+    {i : V ⟶ Z} {j : W ⟶ Z} (hpush : CategoryTheory.IsPushout f g i j)
+    (s : SquareSpan (CategoryTheory.Over.forget T) f g) : Nonempty (s.Cocone i j) := by
+  have hu : s.u.left = U := CategoryTheory.IsHomLift.domain_eq (CategoryTheory.Over.forget T) f s.α
+  have hx : s.x.left = V := CategoryTheory.IsHomLift.codomain_eq (CategoryTheory.Over.forget T) f s.α
+  have hy : s.y.left = W := CategoryTheory.IsHomLift.codomain_eq (CategoryTheory.Over.forget T) g s.β
+  have eα : s.α.left = CategoryTheory.eqToHom hu ≫ f ≫ CategoryTheory.eqToHom hx.symm := by
+    simpa using CategoryTheory.IsHomLift.fac' (CategoryTheory.Over.forget T) f s.α
+  have eβ : s.β.left = CategoryTheory.eqToHom hu ≫ g ≫ CategoryTheory.eqToHom hy.symm := by
+    simpa using CategoryTheory.IsHomLift.fac' (CategoryTheory.Over.forget T) g s.β
+  let dx : V ⟶ T := CategoryTheory.eqToHom hx.symm ≫ s.x.hom
+  let dy : W ⟶ T := CategoryTheory.eqToHom hy.symm ≫ s.y.hom
   have hd : f ≫ dx = g ≫ dy := by
-    have h₁ := Over.w s.α
-    have h₂ := Over.w s.β
+    have h₁ := CategoryTheory.Over.w s.α
+    have h₂ := CategoryTheory.Over.w s.β
     rw [eα] at h₁
     rw [eβ] at h₂
-    simp only [Category.assoc] at h₁ h₂
+    simp only [CategoryTheory.Category.assoc] at h₁ h₂
     have := h₁.trans h₂.symm
-    simpa [dx, dy] using (eqToHom hu.symm ≫= this)
-  let z : Over T := Over.mk (hpush.desc dx dy hd)
-  let ξ : s.x ⟶ z := Over.homMk (eqToHom hx ≫ i) (by simp [z, dx])
-  let η : s.y ⟶ z := Over.homMk (eqToHom hy ≫ j) (by simp [z, dy])
+    simpa [dx, dy] using (CategoryTheory.eqToHom hu.symm ≫= this)
+  let z : CategoryTheory.Over T := CategoryTheory.Over.mk (hpush.desc dx dy hd)
+  let ξ : s.x ⟶ z := CategoryTheory.Over.homMk (CategoryTheory.eqToHom hx ≫ i) (by simp [z, dx])
+  let η : s.y ⟶ z := CategoryTheory.Over.homMk (CategoryTheory.eqToHom hy ≫ j) (by simp [z, dy])
   refine ⟨⟨z, ξ, η, ?_, ?_, ?_⟩⟩
-  · exact IsHomLift.of_fac' _ i ξ hx rfl (by simp [ξ])
-  · exact IsHomLift.of_fac' _ j η hy rfl (by simp [η])
+  · exact CategoryTheory.IsHomLift.of_fac' _ i ξ hx rfl (by simp [ξ])
+  · exact CategoryTheory.IsHomLift.of_fac' _ j η hy rfl (by simp [η])
   · ext
-    simp only [Over.comp_left, ξ, η, Over.homMk_left, eα, eβ, Category.assoc, eqToHom_trans_assoc,
-      eqToHom_refl, Category.id_comp, hpush.w]
+    simp only [CategoryTheory.Over.comp_left, ξ, η, CategoryTheory.Over.homMk_left, eα, eβ, CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc,
+      CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp, hpush.w]
 
 end Slice
 
 end CategoryTheory.Functor
+end Stacks

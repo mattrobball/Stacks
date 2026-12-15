@@ -47,18 +47,18 @@ tensoring with an invertible object of `D(𝒪_X)`: there is an invertible `L` w
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedTensor Opposite
+open _root_.Stacks.CochainComplex.DerivedTensor Opposite
 open AlgebraicGeometry
 
 universe u
 
-open scoped AlgebraicGeometry.StandardDerivedModuleCat
+open scoped _root_.Stacks.AlgebraicGeometry.StandardDerivedModuleCat
 
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
 
@@ -71,8 +71,8 @@ tensor products to tensor products and the unit to the unit, objectwise. -/
 theorem isInvertible_obj_of_tensorIso {C D : Type*} [Category C] [Category D]
     [MonoidalCategory C] [MonoidalCategory D] (F : C ⥤ D)
     (t : ∀ A B : C, F.obj (A ⊗ B) ≅ F.obj A ⊗ F.obj B) (e : F.obj (𝟙_ C) ≅ 𝟙_ D)
-    {J : C} (hJ : MonoidalCategory.IsInvertible J) :
-    MonoidalCategory.IsInvertible (F.obj J) := by
+    {J : C} (hJ : CategoryTheory.MonoidalCategory.IsInvertible J) :
+    CategoryTheory.MonoidalCategory.IsInvertible (F.obj J) := by
   obtain ⟨d⟩ := hJ
   exact ⟨{ inv := F.obj d.inv
            isoLeft := (t J d.inv).symm ≪≫ F.mapIso d.isoLeft ≪≫ e
@@ -109,32 +109,32 @@ part (2). -/
 def derivedTildeTensorIso (R : CommRingCat.{u}) (K L : DObj (R : Type u)) :
     letI := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
     letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-      (specCommRingSheaf R)
-    (tildeDS R).obj (K ⊗ L) ≅ (tildeDS R).obj K ⊗ (tildeDS R).obj L := by
+      (AlgebraicGeometry.specCommRingSheaf R)
+    (AlgebraicGeometry.tildeDS R).obj (K ⊗ L) ≅ (AlgebraicGeometry.tildeDS R).obj K ⊗ (AlgebraicGeometry.tildeDS R).obj L := by
   letI := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-    (specCommRingSheaf R)
-  exact (tildeDS R).mapIso (((canonicalDerivedMonoidalTensorIso.{u, u} (R : Type u)).app K).app L
+    (AlgebraicGeometry.specCommRingSheaf R)
+  exact (AlgebraicGeometry.tildeDS R).mapIso (((canonicalDerivedMonoidalTensorIso.{u, u} (R : Type u)).app K).app L
     ≪≫ derivedTensorGeneralCompare (R : Type u)
       (canonicalDerivedTensorProductGeneral.{u, u} (R : Type u))
       (canonicalDerivedTensorProduct (R : Type u)).toGeneral K L) ≪≫
-    (affineDerivedTensorIso R K L).symm
+    (AlgebraicGeometry.affineDerivedTensorIso R K L).symm
 
 /-- **Derived sheafification carries the unit of `D(R)` to the unit of `D(𝒪_{Spec R})`**: the
 sheaf associated to `R` in degree zero is the structure sheaf in degree zero. -/
 def derivedTildeUnitIso (R : CommRingCat.{u}) :
     letI := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
     letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-      (specCommRingSheaf R)
-    (tildeDS R).obj (𝟙_ (DObj (R : Type u))) ≅ 𝟙_ (DerivedCategory (SpecModules R)) := by
+      (AlgebraicGeometry.specCommRingSheaf R)
+    (AlgebraicGeometry.tildeDS R).obj (𝟙_ (DObj (R : Type u))) ≅ 𝟙_ (DerivedCategory (AlgebraicGeometry.SpecModules R)) := by
   letI := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-    (specCommRingSheaf R)
-  exact (tildeDS R).mapIso (canonicalDerivedMonoidalUnitIso.{u, u} (R : Type u) ≪≫
+    (AlgebraicGeometry.specCommRingSheaf R)
+  exact (AlgebraicGeometry.tildeDS R).mapIso (canonicalDerivedMonoidalUnitIso.{u, u} (R : Type u) ≪≫
       (DerivedCategory.singleFunctor (ModuleCat.{u} (R : Type u)) 0).mapIso
         (ULift.moduleEquiv : ULift.{u} (R : Type u) ≃ₗ[(R : Type u)] (R : Type u)).toModuleIso) ≪≫
     ((tilde.functor R).mapDerivedCategorySingleFunctor 0).app (ModuleCat.of (R : Type u) R) ≪≫
-    (DerivedCategory.singleFunctor (SpecModules R) 0).mapIso tildeSelf
+    (DerivedCategory.singleFunctor (AlgebraicGeometry.SpecModules R) 0).mapIso tildeSelf
 
 /-! ### The affine case of Tag 0ATP -/
 
@@ -146,18 +146,18 @@ theorem exists_isInvertible_tensor_iso_derivedTilde (R : CommRingCat.{u}) [IsNoe
     {ω ω' : DObj (R : Type u)}
     (hω : Dualizing.IsDualizingComplex ω) (hω' : Dualizing.IsDualizingComplex ω') :
     letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-      (specCommRingSheaf R)
-    ∃ L : DerivedCategory (SpecModules R), MonoidalCategory.IsInvertible L ∧
-      Nonempty ((tildeDS R).obj ω' ≅ (tildeDS R).obj ω ⊗ L) := by
+      (AlgebraicGeometry.specCommRingSheaf R)
+    ∃ L : DerivedCategory (AlgebraicGeometry.SpecModules R), CategoryTheory.MonoidalCategory.IsInvertible L ∧
+      Nonempty ((AlgebraicGeometry.tildeDS R).obj ω' ≅ (AlgebraicGeometry.tildeDS R).obj ω ⊗ L) := by
   let _ := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   let _ := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-    (specCommRingSheaf R)
+    (AlgebraicGeometry.specCommRingSheaf R)
   let d := StacksDraft.DerivedHom.derivedHomAdjunctionOverRing (R : Type u)
   let J := d.hom.obj (op ω, ω')
-  refine ⟨(tildeDS R).obj J,
-    isInvertible_obj_of_tensorIso (tildeDS R) (derivedTildeTensorIso R)
+  refine ⟨(AlgebraicGeometry.tildeDS R).obj J,
+    isInvertible_obj_of_tensorIso (AlgebraicGeometry.tildeDS R) (derivedTildeTensorIso R)
       (derivedTildeUnitIso R) (Dualizing.isInvertible_derivedHom.{u, u} (R : Type u) hω hω'),
-    ⟨(tildeDS R).mapIso
+    ⟨(AlgebraicGeometry.tildeDS R).mapIso
         (Dualizing.dualizingIsoTensorDerivedHom.{u, u} (R : Type u) hω hω' ≪≫
           (Dualizing.monoidalTensorIso.{u, u} (R : Type u) ω J).symm) ≪≫
       derivedTildeTensorIso R ω J⟩⟩
@@ -178,16 +178,16 @@ product of `D(R)` to that of `D(𝒪_{Spec R})` on objects
 of `D(𝒪_{Spec R})`. -/
 def derivedTildeEvaluationTensorMap (R : CommRingCat.{u}) (ω ω' : DObj (R : Type u)) :
     letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-      (specCommRingSheaf R)
-    (tildeDS R).obj ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing (R : Type u)).hom.obj
-        (op ω, ω')) ⊗ (tildeDS R).obj ω ⟶ (tildeDS R).obj ω' :=
+      (AlgebraicGeometry.specCommRingSheaf R)
+    (AlgebraicGeometry.tildeDS R).obj ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing (R : Type u)).hom.obj
+        (op ω, ω')) ⊗ (AlgebraicGeometry.tildeDS R).obj ω ⟶ (AlgebraicGeometry.tildeDS R).obj ω' :=
   letI := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-    (specCommRingSheaf R)
+    (AlgebraicGeometry.specCommRingSheaf R)
   (derivedTildeTensorIso R
       ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing (R : Type u)).hom.obj (op ω, ω'))
       ω).inv ≫
-    (tildeDS R).map (Dualizing.evaluationTensorMap.{u, u} (A := (R : Type u)) ω ω')
+    (AlgebraicGeometry.tildeDS R).map (Dualizing.evaluationTensorMap.{u, u} (A := (R : Type u)) ω ω')
 
 /-- **The evaluation morphism of two dualizing complexes is an isomorphism on `Spec R`.** Let `R`
 be a Noetherian ring and let `ω`, `ω'` be dualizing complexes for `R`. Then the image
@@ -202,7 +202,7 @@ theorem isIso_derivedTildeEvaluationTensorMap_of_isDualizingComplex (R : CommRin
     IsIso (derivedTildeEvaluationTensorMap R ω ω') := by
   let := canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   let := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal
-    (specCommRingSheaf R)
+    (AlgebraicGeometry.specCommRingSheaf R)
   have : IsIso (Dualizing.evaluationTensorMap.{u, u} (A := (R : Type u)) ω ω') :=
     Dualizing.isIso_evaluationTensorMap_of_isDualizingComplex.{u, u} ω ω' hω hω'
   change IsIso (_ ≫ _)

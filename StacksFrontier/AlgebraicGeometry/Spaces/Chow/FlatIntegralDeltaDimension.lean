@@ -22,13 +22,15 @@ is `|X|`, and `|Y|` has a single irreducible component, which `f` meets because 
 * [Stacks Project, Tag 0EP5](https://stacks.math.columbia.edu/tag/0EP5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -78,3 +80,4 @@ theorem deltaDimensionClosed_univ_eq_add_of_isFlat (sX : X ⟶ D.space) (hX : D.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

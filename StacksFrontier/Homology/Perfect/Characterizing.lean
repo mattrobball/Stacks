@@ -81,7 +81,8 @@ follows from the existence of K-injective resolutions.
 * [Stacks Project, Tag 07LT](https://stacks.math.columbia.edu/tag/07LT)
 -/
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 open scoped DirectSum
 
@@ -469,8 +470,8 @@ out of the separator into any cohomology module, hence vanishing cohomology. -/
 theorem isWeakTriangulatedGenerator_single_of_projective_separator
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
     (P : C) [Projective P] (hP : IsSeparator P) :
-    (ObjectProperty.singleton
-      ((DerivedCategory.singleFunctor C 0).obj P)).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      ((DerivedCategory.singleFunctor C 0).obj P))) := by
   intro K hK
   let L := DerivedCategory.Q.objPreimage K
   let e := DerivedCategory.Q.objObjPreimageIso K
@@ -516,7 +517,7 @@ section TermwiseCoproduct
 
 variable (A : Type u) [Category.{v} A] [Abelian A]
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- The degree-`n` part of a coproduct of cochain complexes is the coproduct of the degree-`n`
 parts. -/
@@ -604,7 +605,7 @@ private noncomputable def homotopyCoproductDesc {J : Type*}
     (inj : ∀ j, (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K j) ⟶ P) :
     (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (∐ K) ⟶ P :=
   (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
-    (Sigma.desc (fun j => (HomotopyCategory.quotient A (ComplexShape.up ℤ)).preimage
+    (Limits.Sigma.desc (fun j => (HomotopyCategory.quotient A (ComplexShape.up ℤ)).preimage
       (inj j : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (K j)
         ⟶ (HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj P.as)))
 
@@ -696,7 +697,7 @@ public theorem injective_directSumToHom
   classical
   have hp (j : J) (x : ⨁ i, (P ⟶ E i)) :
       DirectSum.toAddMonoid (fun i => Preadditive.rightComp P (Sigma.ι E i)) x ≫
-        Sigma.desc (Pi.single j (𝟙 (E j))) = x j := by
+        Limits.Sigma.desc (Pi.single j (𝟙 (E j))) = x j := by
     induction x using DirectSum.induction_on with
     | zero => simp
     | add x y hx hy => simp [Preadditive.add_comp, hx, hy]
@@ -714,7 +715,7 @@ public theorem injective_directSumToHom
 /-- The regular module is a compact object of the category of `R`-modules: a homomorphism out of
 `R` is determined by the image of `1`, which lies in a finite subsum. -/
 public theorem isCompactObject_regularModule {R : Type u} [Ring R] :
-    IsCompactObject.{u} (ModuleCat.of R R) := by
+    CategoryTheory.IsCompactObject.{u} (ModuleCat.of R R) := by
   classical
   constructor
   intro J _ E _
@@ -749,8 +750,8 @@ theorem isSeparator_regularModule {R : Type u} [Ring R] :
 /-- The regular module in degree zero is a weak generator of `D(R)`. -/
 public theorem isWeakTriangulatedGenerator_regularModule
     {R : Type u} [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)] :
-    (ObjectProperty.singleton ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-      (ModuleCat.of R R))).IsWeakTriangulatedGenerator :=
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
+      (ModuleCat.of R R)))) :=
   isWeakTriangulatedGenerator_single_of_projective_separator _ isSeparator_regularModule
 
 /-- A projective object placed in a single degree gives a K-projective complex. -/
@@ -787,14 +788,14 @@ theorem nonempty_smallDerivedCategory
 /-- A morphism out of a compact object into an arbitrary colimit cofan factors through a finite
 subsum. -/
 public theorem exists_sum_cofan_of_isCompactObject
-    {C : Type*} [Category C] [Preadditive C] (P : C) [IsCompactObject.{w} P]
+    {C : Type*} [Category C] [Preadditive C] (P : C) [CategoryTheory.IsCompactObject.{w} P]
     {J : Type w} {E : J → C} {S : C} (ι : ∀ j, E j ⟶ S)
     (hc : IsColimit (Cofan.mk S ι)) (f : P ⟶ S) :
     ∃ (s : Finset J) (a : ∀ j, P ⟶ E j), ∑ j ∈ s, a j ≫ ι j = f := by
   classical
   have : HasCoproduct E := ⟨⟨_, hc⟩⟩
   let e := (coproductIsCoproduct E).coconePointUniqueUpToIso hc
-  obtain ⟨x, hx⟩ := (IsCompactObject.bijective_toAddMonoid_rightComp_sigmaι E).surjective
+  obtain ⟨x, hx⟩ := (CategoryTheory.IsCompactObject.bijective_toAddMonoid_rightComp_sigmaι E).surjective
     (f ≫ e.inv)
   refine ⟨x.support, fun j => x j, ?_⟩
   have hx' : ∑ j ∈ x.support, x j ≫ Sigma.ι E j = f ≫ e.inv := by
@@ -815,7 +816,7 @@ theorem isCompactObject_of_map_injective
     {D : Type*} [Category D] [Preadditive D]
     (F : C ⥤ D) [F.Additive] [∀ J : Type w, PreservesColimitsOfShape (Discrete J) F]
     (P : C) (hF : ∀ Y, Function.Injective (F.map : (P ⟶ Y) → _))
-    [IsCompactObject.{w} (F.obj P)] : IsCompactObject.{w} P := by
+    [CategoryTheory.IsCompactObject.{w} (F.obj P)] : CategoryTheory.IsCompactObject.{w} P := by
   classical
   constructor
   intro J _ E _
@@ -826,7 +827,7 @@ theorem isCompactObject_of_map_injective
     (isColimitMapCoconeCofanMkEquiv F E (Sigma.ι E))
       (isColimitOfPreserves F (coproductIsCoproduct E))
   obtain ⟨s, a, ha⟩ := exists_sum_cofan_of_isCompactObject (F.obj P) ι hc (F.map f)
-  let p (j : J) : (∐ E) ⟶ E j := Sigma.desc (Pi.single j (𝟙 (E j)))
+  let p (j : J) : (∐ E) ⟶ E j := Limits.Sigma.desc (Pi.single j (𝟙 (E j)))
   have hproj (j : J) (hj : j ∈ s) : F.map f ≫ F.map (p j) = a j := by
     rw [← ha, Preadditive.sum_comp]
     have hterm (i : J) : (a i ≫ ι i) ≫ F.map (p j) =
@@ -856,7 +857,7 @@ takes the compactness of the source explicitly: both are in scope in files that 
 namespace, so a shared bare name would make their call sites ambiguous. -/
 theorem isCompactObject_of_iso_of_preadditive
     {C : Type*} [Category C] [Preadditive C] {P Q : C}
-    [IsCompactObject.{w} P] (e : P ≅ Q) : IsCompactObject.{w} Q := by
+    [CategoryTheory.IsCompactObject.{w} P] (e : P ≅ Q) : CategoryTheory.IsCompactObject.{w} Q := by
   classical
   constructor
   intro J _ E _
@@ -873,12 +874,12 @@ theorem isCompactObject_of_iso_of_preadditive
 functor in that degree is faithful on maps out of it. -/
 theorem isCompactObject_cochain_single
     {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
-    [HasCoproducts.{w} C] (P : C) [IsCompactObject.{w} P] (n : ℤ) :
-    IsCompactObject.{w} ((CochainComplex.singleFunctor C n).obj P) := by
-  have : IsCompactObject.{w} (((CochainComplex.singleFunctor C n).obj P).X n) :=
+    [HasCoproducts.{w} C] (P : C) [CategoryTheory.IsCompactObject.{w} P] (n : ℤ) :
+    CategoryTheory.IsCompactObject.{w} ((CochainComplex.singleFunctor C n).obj P) := by
+  have : CategoryTheory.IsCompactObject.{w} (((CochainComplex.singleFunctor C n).obj P).X n) :=
     isCompactObject_of_iso_of_preadditive
       (HomologicalComplex.singleObjXSelf (.up ℤ) n P).symm
-  have : IsCompactObject.{w} ((HomologicalComplex.eval C (.up ℤ) n).obj
+  have : CategoryTheory.IsCompactObject.{w} ((HomologicalComplex.eval C (.up ℤ) n).obj
       ((CochainComplex.singleFunctor C n).obj P)) := this
   exact isCompactObject_of_map_injective (HomologicalComplex.eval C (.up ℤ) n) _
     fun _ _ _ hfg => HomologicalComplex.from_single_hom_ext hfg
@@ -891,7 +892,7 @@ theorem isCompactObject_map_of_map_surjective
     (F : C ⥤ D) [F.Additive] [F.EssSurj]
     [∀ J : Type w, PreservesColimitsOfShape (Discrete J) F]
     (P : C) (hF : ∀ Y, Function.Surjective (F.map : (P ⟶ Y) → _))
-    [IsCompactObject.{w} P] : IsCompactObject.{w} (F.obj P) := by
+    [CategoryTheory.IsCompactObject.{w} P] : CategoryTheory.IsCompactObject.{w} (F.obj P) := by
   classical
   constructor
   intro J _ E _
@@ -931,8 +932,8 @@ public theorem isCompactObject_derived_single
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
     [EnoughInjectives C] [HasProductsOfShape ℕ C]
     [HasExactLimitsOfShape (Discrete ℕ) C] [HasCoproducts.{v} C]
-    (P : C) [Projective P] [IsCompactObject.{v} P] (n : ℤ) :
-    IsCompactObject.{v} ((DerivedCategory.singleFunctor C n).obj P) := by
+    (P : C) [Projective P] [CategoryTheory.IsCompactObject.{v} P] (n : ℤ) :
+    CategoryTheory.IsCompactObject.{v} ((DerivedCategory.singleFunctor C n).obj P) := by
   -- `HasCoproducts` is a class since mathlib4#46107: build it from the degreewise
   -- coproducts of complexes, which instance search finds from those of `C`.
   have : HasCoproducts.{v} (CochainComplex C ℤ) := ⟨fun _ => inferInstance⟩
@@ -1009,11 +1010,11 @@ theorem triangEnvelope_eq_isCompactObject_of_equivalence
     [HasCoproducts.{v} D]
     (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.IsTriangulated]
     [e.inverse.CommShift ℤ] [e.inverse.IsTriangulated]
-    (P : C) (Q : D) (i : e.functor.obj P ≅ Q) [IsCompactObject.{v} Q]
-    (hQ : (ObjectProperty.singleton Q).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton P).triangEnvelope = IsCompactObject.{v} := by
+    (P : C) (Q : D) (i : e.functor.obj P ≅ Q) [CategoryTheory.IsCompactObject.{v} Q]
+    (hQ : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton Q))) :
+    (ObjectProperty.singleton P).triangEnvelope = CategoryTheory.IsCompactObject.{v} := by
   have hD :=
-    (isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+    (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       Q
       |>.mp hQ).1
   ext X
@@ -1089,7 +1090,7 @@ and a weak generator, along the comparison equivalence. -/
 theorem triangEnvelope_eq_isCompactObject_regularModule
     {R : Type u} [Ring R] :
     (ObjectProperty.singleton ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-      (ModuleCat.of R R))).triangEnvelope = IsCompactObject.{u} := by
+      (ModuleCat.of R R))).triangEnvelope = CategoryTheory.IsCompactObject.{u} := by
   let h₁ := HasDerivedCategory.standard (ModuleCat.{u} R)
   let h₂ := (nonempty_smallDerivedCategory (C := ModuleCat.{u} R)).some
   let := h₂
@@ -1113,8 +1114,8 @@ theorem triangEnvelope_eq_isCompactObject_regularModule
   let := e.commShiftInverse ℤ
   have : e.CommShift ℤ := e.commShift_of_functor ℤ
   have : e.IsTriangulated := Equivalence.IsTriangulated.mk' e inferInstance
-  have : IsCompactObject.{u} (ModuleCat.of R R) := isCompactObject_regularModule
-  have : IsCompactObject.{u} Q := isCompactObject_derived_single _ 0
+  have : CategoryTheory.IsCompactObject.{u} (ModuleCat.of R R) := isCompactObject_regularModule
+  have : CategoryTheory.IsCompactObject.{u} Q := isCompactObject_derived_single _ 0
   have i : e.functor.obj P ≅ Q :=
     (derivedEquivalenceCompQIso h₁ h₂).app
       ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))
@@ -1127,11 +1128,12 @@ coproducts, referring neither to a representing complex nor to the ring. -/
 @[stacks 07LT]
 theorem isPerfect_iff_isCompactObject
     {R : Type u} [Ring R] (K : DerivedCategory (ModuleCat.{u} R)) :
-    IsPerfect K ↔ IsCompactObject.{u} K := by
+    IsPerfect K ↔ CategoryTheory.IsCompactObject.{u} K := by
   rw [show (IsPerfect : ObjectProperty (DerivedCategory (ModuleCat.{u} R))) =
-    IsCompactObject.{u} from isPerfect_eq_triangEnvelope_singleton_regularModule.trans
+    CategoryTheory.IsCompactObject.{u} from isPerfect_eq_triangEnvelope_singleton_regularModule.trans
       triangEnvelope_eq_isCompactObject_regularModule]
 
 end Compactness
 
 end StacksDraft.Perfect
+end Stacks

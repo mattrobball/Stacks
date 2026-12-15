@@ -42,6 +42,7 @@ inclusion is equivariant.
 inertia group, localization, integral closure, maximal ideal
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open IsLocalRing
@@ -107,6 +108,7 @@ theorem Ideal.exists_isMaximal_comap_eq_of_isLocalization
 /-! ### Inertia at a prime of the integral closure -/
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 /-- Let `A` be a domain with fraction field `K`, let `L / K` be algebraic, and let `A_p` be a
 localization of `A` at a prime `p`, also with fraction field `K`. For a prime `q` of
@@ -164,3 +166,4 @@ theorem exists_isMaximal_inertia_eq_of_isLocalization
 end IsIntegralClosure
 
 end
+end Stacks

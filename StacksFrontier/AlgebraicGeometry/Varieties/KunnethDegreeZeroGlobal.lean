@@ -71,16 +71,18 @@ structure on `A` enters only inside proofs, so no statement here mentions it.
 * [Stacks Project, Tag 0FXZ](https://stacks.math.columbia.edu/tag/0FXZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing tensorBase sectionsOverBase)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -118,27 +120,27 @@ end TensorPairing
 
 /-! ### Degree-zero cohomology of derived sections over `Spec k` -/
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}}
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`H⁰RΓ(V, N)`**, over `A = Γ(Spec k, 𝒪)`, for a scheme `c : V ⟶ Spec k` over a field and
 `N ∈ D(𝒪_V)`: the degree-zero cohomology of the derived sections of `N` over `V`, with scalars
 restricted along `c^♯` to the functions on the base. -/
-abbrev degreeZeroSections {V : Scheme.{u}} (c : V ⟶ Spec (.of k))
+abbrev degreeZeroSections {V : AlgebraicGeometry.Scheme.{u}} (c : V ⟶ AlgebraicGeometry.Spec (.of k))
     (N : DerivedCategory V.Modules) :
-    ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace) :=
-  (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) 0).obj
+    ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace) :=
+  (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) 0).obj
     ((sectionsOverBase c.toLRSHom.toShHom).obj N)
 
 /-- The canonical global cup product of Cohomology, Section 0FKU, on `Spec k`: the one at which
 `Stacks.Cohomology.DerivedKunneth.isIso_kunnethGlobalMapScheme` is stated. -/
 abbrev canonicalGlobalCupProduct :
-    Stacks.Cohomology.GlobalKunneth.GlobalCupProduct (Spec (.of k)).toRingedSpace :=
+    Stacks.Cohomology.GlobalKunneth.GlobalCupProduct (AlgebraicGeometry.Spec (.of k)).toRingedSpace :=
   Stacks.Cohomology.DerivedGlobalCupProduct.globalCupProduct
     (Stacks.Cohomology.DerivedSectionsLeftAdjoint.onePointComparisonOnARingedSpace
-      (Spec (.of k)).toRingedSpace)
+      (AlgebraicGeometry.Spec (.of k)).toRingedSpace)
 
 /-- `Lp^*K ⊗^𝐋_{𝒪_W} Lq^*M` on `W = X ×_k Y`. -/
-abbrev boxDerived (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+abbrev boxDerived (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules) :
     DerivedCategory (Limits.pullback f g).Modules :=
   ((derivedTensorProductFunctor (Limits.pullback f g).toRingedSpace.sheaf).obj
@@ -155,7 +157,7 @@ abbrev boxDerived (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
 for `A = Γ(Spec k, 𝒪)`: the cohomology product of [Stacks, Tag 068H] in degree zero, given by
 tensoring cocycles, followed by `H⁰` of the global Künneth morphism of [Stacks, Tag 0G7V] at the
 canonical global cup product. -/
-def degreeZeroKunnethMap (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+def degreeZeroKunnethMap (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules) :
     degreeZeroSections k f K ⊗ degreeZeroSections k g M ⟶
       degreeZeroSections k (Limits.pullback.fst f g ≫ f) (boxDerived k f g K M) :=
@@ -163,7 +165,7 @@ def degreeZeroKunnethMap (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
       ((sectionsOverBase f.toLRSHom.toShHom).obj K)
       ((sectionsOverBase g.toLRSHom.toShHom).obj M) 0 0).map ≫
     (DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) (0 + 0)).map
+        (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) (0 + 0)).map
       (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme f g
         (canonicalGlobalCupProduct k) K M)
 
@@ -177,15 +179,15 @@ is an isomorphism. The global Künneth morphism is invertible by the second conc
 [Stacks, Tag 0FLQ], and the cohomology product in degree zero by
 `CochainComplex.Kunneth.isIso_cohomologyTensorProduct_map_zero`, applied over the field
 `Γ(Spec k, 𝒪)`. -/
-theorem isIso_degreeZeroKunnethMap (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+theorem isIso_degreeZeroKunnethMap (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
     (hK : IsQCohAll K) (hM : IsQCohAll M)
     (hK₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase f.toLRSHom.toShHom).obj K)))
     (hM₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase g.toLRSHom.toShHom).obj M))) :
     IsIso (degreeZeroKunnethMap k f g K M) := by
   have hglob := Stacks.Cohomology.DerivedKunneth.isIso_kunnethGlobalMapScheme f g
@@ -202,7 +204,7 @@ theorem isIso_degreeZeroKunnethMap (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of
 
 /-- `H⁰RΓ(V, N)` as a `k`-vector space: `degreeZeroSections` with scalars restricted along
 `k ≅ Γ(Spec k, 𝒪)`. -/
-abbrev degreeZeroSectionsField {V : Scheme.{u}} (c : V ⟶ Spec (.of k))
+abbrev degreeZeroSectionsField {V : AlgebraicGeometry.Scheme.{u}} (c : V ⟶ AlgebraicGeometry.Spec (.of k))
     (N : DerivedCategory V.Modules) : ModuleCat.{u} k :=
   (ModuleCat.restrictScalars.{u} (gammaSectionsInv k)).obj (degreeZeroSections k c N)
 
@@ -215,15 +217,15 @@ under the hypotheses of `AlgebraicGeometry.isIso_degreeZeroKunnethMap`. It is
 the ring isomorphism `k ≅ A = Γ(Spec k, 𝒪)`, which is invertible by
 `Stacks.ModuleCat.RingIsoTransport.isIso_baseChange`, followed by the `A`-linear map. Its value
 at a pure tensor is `AlgebraicGeometry.degreeZeroKunnethLinearEquiv_tmul`. -/
-def degreeZeroKunnethLinearEquiv (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+def degreeZeroKunnethLinearEquiv (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
     (hK : IsQCohAll K) (hM : IsQCohAll M)
     (hK₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase f.toLRSHom.toShHom).obj K)))
     (hM₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase g.toLRSHom.toShHom).obj M))) :
     (degreeZeroSectionsField k f K ⊗[k] degreeZeroSectionsField k g M) ≃ₗ[k]
       degreeZeroSectionsField k (Limits.pullback.fst f g ≫ f) (boxDerived k f g K M) :=
@@ -236,41 +238,41 @@ def degreeZeroKunnethLinearEquiv (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k
 /-- **The degree-zero Künneth isomorphism at a pure tensor** is the degree-zero Künneth map at
 the same pure tensor over `Γ(Spec k, 𝒪)`, which is the cohomology product `[x] ⊗ [y] ↦ [x ⊗ y]`
 followed by `H⁰` of the global Künneth morphism. -/
-theorem degreeZeroKunnethLinearEquiv_tmul (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+theorem degreeZeroKunnethLinearEquiv_tmul (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
     (hK : IsQCohAll K) (hM : IsQCohAll M)
     (hK₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase f.toLRSHom.toShHom).obj K)))
     (hM₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase g.toLRSHom.toShHom).obj M)))
     (x : degreeZeroSectionsField k f K) (y : degreeZeroSectionsField k g M) :
     degreeZeroKunnethLinearEquiv k f g K M hK hM hK₀ hM₀ (x ⊗ₜ[k] y) =
       (degreeZeroKunnethMap k f g K M).hom
-        (x ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] y) :=
+        (x ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] y) :=
   rfl
 
 /-- **The degree-zero Künneth pairing**: the additive extension to formal integral combinations
 of pairs of `(x, y) ↦ μ(x ⊗ y)`, where `μ` is `AlgebraicGeometry.degreeZeroKunnethMap`. -/
-def degreeZeroKunnethPairing (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+def degreeZeroKunnethPairing (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules) :
     FreeAddCommGroup (degreeZeroSectionsField k f K × degreeZeroSectionsField k g M) →+
       degreeZeroSectionsField k (Limits.pullback.fst f g ≫ f) (boxDerived k f g K M) :=
   FreeAddCommGroup.lift fun xy =>
     (degreeZeroKunnethMap k f g K M).hom
-      (xy.1 ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] xy.2)
+      (xy.1 ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] xy.2)
 
 /-- The degree-zero Künneth pairing sends the generator `(x, y)` to the degree-zero Künneth map
 applied to `x ⊗ y`. -/
 @[simp]
-theorem degreeZeroKunnethPairing_of (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+theorem degreeZeroKunnethPairing_of (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
     (xy : degreeZeroSectionsField k f K × degreeZeroSectionsField k g M) :
     degreeZeroKunnethPairing k f g K M (FreeAddCommGroup.of xy) =
       (degreeZeroKunnethMap k f g K M).hom
-        (xy.1 ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] xy.2) :=
+        (xy.1 ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] xy.2) :=
   FreeAddCommGroup.lift_apply_of _ _
 
 /-- **The global Künneth formula over a field in degree zero, on elements.** Let `k` be a field,
@@ -284,15 +286,15 @@ degrees. Then the canonical pairing
 exhibits its target as `H⁰RΓ(X, K) ⊗_k H⁰RΓ(Y, M)`: every element of the target is an integral
 combination of products, and a combination of products vanishes exactly when the
 `k`-bilinearity relations force it to. -/
-theorem isTensorPairing_degreeZeroKunnethPairing (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
+theorem isTensorPairing_degreeZeroKunnethPairing (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
     (hK : IsQCohAll K) (hM : IsQCohAll M)
     (hK₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase f.toLRSHom.toShHom).obj K)))
     (hM₀ : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase g.toLRSHom.toShHom).obj M))) :
     IsTensorPairing k (degreeZeroSectionsField k f K) (degreeZeroSectionsField k g M)
       (degreeZeroKunnethPairing k f g K M) :=
@@ -302,3 +304,4 @@ theorem isTensorPairing_degreeZeroKunnethPairing (f : X ⟶ Spec (.of k)) (g : Y
 end AlgebraicGeometry
 
 end
+end Stacks

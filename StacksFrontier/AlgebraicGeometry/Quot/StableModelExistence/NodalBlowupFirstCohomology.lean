@@ -346,7 +346,7 @@ theorem isZero_Hgroup_one_blowUp_nodalModelOriginPoint {π : R}
   exact (Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff e _ 1).mp
     ((isZero_Hgroup_one_nodalModelBlowup π hn).of_iso
       ((Hfunctor (nodalModelBlowup R π n).ringCatSheaf ⊤ 1).mapIso
-        (Scheme.Modules.pullbackUnitIso e.hom)))
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso e.hom)))
 
 end Stacks
 

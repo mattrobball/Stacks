@@ -133,15 +133,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 section Source
@@ -340,10 +342,10 @@ assumed, no square appears, and the identification of Stacks 03LW has left the c
 what remains is one statement about the direct image along `p_U` and the direct image along
 `f`. -/
 theorem bijective_modulePullbackChartBaseChange_of_compCorrespondence (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hco : ModuleFMapEtaleSourceCompCorrespondence B S hS (chartToSpace B S hS X d.U) f
       (isEtale_chartToSpace B S hS X d.U)) :
     letI := chartDiagramAlgebra B S hS f d
@@ -358,3 +360,4 @@ theorem bijective_modulePullbackChartBaseChange_of_compCorrespondence (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

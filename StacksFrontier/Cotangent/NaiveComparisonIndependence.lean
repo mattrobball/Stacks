@@ -44,7 +44,7 @@ universe u v
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -176,7 +176,7 @@ components of the two evaluations differ by the homotopy composed with `d`. -/
 theorem evalConeHomotopy_snd :
     (Cochain.ofHom (evalCone A B E s)).comp
         (CochainComplex.mappingCone.snd (conormalToCotangentComplex A B)) (zero_add 0) =
-      δ (-1) 0 (0 : Cochain (Algebra.Extension.naiveComplex E) (cotangentComplex A B) (-1)) +
+      δ (-1) 0 (0 : Cochain (Algebra.Extension.naiveComplex E) (CommAlgCat.cotangentComplex A B) (-1)) +
         (evalHomotopyCochain A B E s t).comp
           (Cochain.ofHom (conormalToCotangentComplex A B)) (zero_add 0) +
         (Cochain.ofHom (evalCone A B E t)).comp

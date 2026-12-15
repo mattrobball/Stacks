@@ -32,19 +32,21 @@ direction is right t-exactness of the derived pullback
   `K ∈ D^{≤ n}` if and only if every `Lgᵢ^*K ∈ D^{≤ n}`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Vanishing of a module is local along a jointly surjective family of étale morphisms.** A
 module on `X` whose pullbacks along a family of étale morphisms `gᵢ : Zᵢ ⟶ X`, jointly surjective
@@ -103,3 +105,4 @@ theorem isLE_iff_forall_isLE_smallEtaleDerivedModulePullback_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

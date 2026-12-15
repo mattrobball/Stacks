@@ -106,23 +106,23 @@ variable {R : CommRingCat.{u}}
 /-- The zero locus of a single global function on `Spec R`, written as the zero locus of the
 principal ideal it generates: the closed subset on which the quotient defining a strict transform
 over a blowup chart is taken. -/
-public abbrev principalZeroLocus (R : CommRingCat.{u}) (a : R) : Set (Spec R) :=
+public abbrev _root_.Stacks.AlgebraicGeometry.principalZeroLocus (R : CommRingCat.{u}) (a : R) : Set (Spec R) :=
   (Spec R).zeroLocus (U := ⊤) (Ideal.span {(Scheme.ΓSpecIso R).inv a} : Set Γ(Spec R, ⊤))
 
 /-- The zero locus of `a` is the complement of its basic open. -/
-public lemma principalZeroLocus_eq_compl (a : R) :
-    principalZeroLocus R a =
+public lemma _root_.Stacks.AlgebraicGeometry.principalZeroLocus_eq_compl (a : R) :
+    Stacks.AlgebraicGeometry.principalZeroLocus R a =
       (((Spec R).basicOpen ((Scheme.ΓSpecIso R).inv a)) : Set (Spec R))ᶜ := by
-  rw [principalZeroLocus, Scheme.zeroLocus_span, Scheme.zeroLocus_singleton]
+  rw [Stacks.AlgebraicGeometry.principalZeroLocus, Scheme.zeroLocus_span, Scheme.zeroLocus_singleton]
 
 /-- The zero locus of `a` is closed. -/
-public lemma isClosed_principalZeroLocus (a : R) : IsClosed (principalZeroLocus R a) :=
+public lemma _root_.Stacks.AlgebraicGeometry.isClosed_principalZeroLocus (a : R) : IsClosed (Stacks.AlgebraicGeometry.principalZeroLocus R a) :=
   (Spec R).zeroLocus_isClosed _
 
 /-- The complement of the zero locus of `a` is retrocompact: it is the basic open of `a`. -/
-public lemma isRetrocompact_compl_principalZeroLocus (a : R) :
-    IsRetrocompact (principalZeroLocus R a)ᶜ := by
-  rw [principalZeroLocus_eq_compl, compl_compl]
+public lemma _root_.Stacks.AlgebraicGeometry.isRetrocompact_compl_principalZeroLocus (a : R) :
+    IsRetrocompact (Stacks.AlgebraicGeometry.principalZeroLocus R a)ᶜ := by
+  rw [Stacks.AlgebraicGeometry.principalZeroLocus_eq_compl, compl_compl]
   exact isRetrocompact_basicOpen _
 
 /-- **The sections supported on a principal zero locus are the torsion for the powers of its
@@ -133,15 +133,15 @@ This is the affine-open description of [Stacks, Tag 07ZP] at the ideal `(a)`, wh
 generated; the passage from a power of the ideal to a power of the element is
 `Ideal.span_singleton_pow`. -/
 @[stacks 07ZP "the sections supported on V(a) are the a-power torsion"]
-public lemma mem_supportedSectionsSubmodule_zeroLocus_span_singleton_iff
+public lemma _root_.Stacks.AlgebraicGeometry.mem_supportedSectionsSubmodule_zeroLocus_span_singleton_iff
     (F : (Spec R).Modules) [F.IsQuasicoherent] (a : R) (s : Γ(F, ⊤)) :
-    s ∈ (supportedSectionsSubmodule (principalZeroLocus R a) F).toSubmodule.obj (op ⊤) ↔
+    s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (Stacks.AlgebraicGeometry.principalZeroLocus R a) F).toSubmodule.obj (op ⊤) ↔
       ∃ n : ℕ, a ^ n • s = 0 := by
   have hsmul (n : ℕ) : ((Scheme.ΓSpecIso R).inv a) ^ n • s = a ^ n • s := by
     rw [Scheme.Modules.smul_Spec_def]
     simp only [Opens.leTop, homOfLE_refl, op_id, (Spec R).presheaf.map_id,
       CommRingCat.id_apply, ← map_pow]
-  rw [mem_supportedSectionsSubmodule_iff_exists_pow_le_annihilator (principalZeroLocus R a) F
+  rw [Stacks.AlgebraicGeometry.mem_supportedSectionsSubmodule_iff_exists_pow_le_annihilator (Stacks.AlgebraicGeometry.principalZeroLocus R a) F
     (isAffineOpen_top (Spec R))
     (Submodule.fg_span (Set.finite_singleton ((Scheme.ΓSpecIso R).inv a))) rfl s]
   constructor
@@ -157,27 +157,27 @@ public lemma mem_supportedSectionsSubmodule_zeroLocus_span_singleton_iff
 /-- **The global sections of the supported-sections submodule are the torsion submodule.** The
 image in `Γ(F)` of the global sections of the submodule of sections supported on `V(a)` is the
 submodule of elements killed by a power of `a`. -/
-public lemma range_moduleSpecΓFunctor_map_supportedSectionsι_zeroLocus
+public lemma _root_.Stacks.AlgebraicGeometry.range_moduleSpecΓFunctor_map_supportedSectionsι_zeroLocus
     (F : (Spec R).Modules) [F.IsQuasicoherent] (a : R) :
     LinearMap.range
-        (moduleSpecΓFunctor.map (supportedSectionsι (principalZeroLocus R a) F)).hom =
+        (moduleSpecΓFunctor.map (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) F)).hom =
       Submodule.torsion' R (moduleSpecΓFunctor.obj F) (Submonoid.powers a) := by
   refine Submodule.ext fun m ↦ ?_
   have hmem : m ∈ LinearMap.range
-        (moduleSpecΓFunctor.map (supportedSectionsι (principalZeroLocus R a) F)).hom ↔
-      m ∈ (supportedSectionsSubmodule (principalZeroLocus R a) F).toSubmodule.obj (op ⊤) := by
+        (moduleSpecΓFunctor.map (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) F)).hom ↔
+      m ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (Stacks.AlgebraicGeometry.principalZeroLocus R a) F).toSubmodule.obj (op ⊤) := by
     rw [LinearMap.mem_range]
     exact ⟨fun ⟨x, hx⟩ ↦ hx ▸ x.property, fun hm ↦ ⟨⟨m, hm⟩, rfl⟩⟩
-  exact hmem.trans ((mem_supportedSectionsSubmodule_zeroLocus_span_singleton_iff F a m).trans
+  exact hmem.trans ((Stacks.AlgebraicGeometry.mem_supportedSectionsSubmodule_zeroLocus_span_singleton_iff F a m).trans
     (Stacks.mem_torsion'_powers_iff a m).symm)
 
 /-- The submodule of sections supported on a principal zero locus is quasi-coherent: the zero
 locus is closed and its complement, a basic open, is retrocompact. -/
-public instance isQuasicoherent_supportedSectionsObj_principalZeroLocus
+public instance _root_.Stacks.AlgebraicGeometry.isQuasicoherent_supportedSectionsObj_principalZeroLocus
     (F : (Spec R).Modules) [F.IsQuasicoherent] (a : R) :
-    (supportedSectionsObj (principalZeroLocus R a) F).IsQuasicoherent :=
-  supportedSectionsSubmodule_isQuasicoherent _ (isClosed_principalZeroLocus a)
-    (isRetrocompact_compl_principalZeroLocus a) F
+    (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (Stacks.AlgebraicGeometry.principalZeroLocus R a) F).IsQuasicoherent :=
+  Stacks.AlgebraicGeometry.supportedSectionsSubmodule_isQuasicoherent _ (Stacks.AlgebraicGeometry.isClosed_principalZeroLocus a)
+    (Stacks.AlgebraicGeometry.isRetrocompact_compl_principalZeroLocus a) F
 
 /-- **The quotient by the sections supported on a principal zero locus.** For a quasi-coherent
 module `F` on `Spec R` and `a : R`, the quotient of `F` by the sections supported on `V(a)` is the
@@ -186,16 +186,16 @@ module attached to the quotient of `Γ(F)` by its `a`-power torsion.
 This is the geometric form of the module the ring-level [Stacks, Tag 0810] produces: on a blowup
 chart the inverse image of the centre is generated by one element, and the strict transform of
 [Stacks, Tag 080D] is the quotient by the sections supported on its zero locus. -/
-public def supportedQuotientZeroLocusTildeIso (F : (Spec R).Modules) [F.IsQuasicoherent]
+public def _root_.Stacks.AlgebraicGeometry.supportedQuotientZeroLocusTildeIso (F : (Spec R).Modules) [F.IsQuasicoherent]
     (a : R) :
-    cokernel (supportedSectionsι (principalZeroLocus R a) F) ≅
+    cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) F) ≅
       tilde (ModuleCat.of R (moduleSpecΓFunctor.obj F ⧸
         Submodule.torsion' R (moduleSpecΓFunctor.obj F) (Submonoid.powers a))) := by
-  rw [← range_moduleSpecΓFunctor_map_supportedSectionsι_zeroLocus F a]
+  rw [← Stacks.AlgebraicGeometry.range_moduleSpecΓFunctor_map_supportedSectionsι_zeroLocus F a]
   exact (asIso (Scheme.Modules.fromTildeΓ
-      (cokernel (supportedSectionsι (principalZeroLocus R a) F)))).symm ≪≫
-    (tilde.functor R).mapIso ((cokernelSpecΓIso
-      (supportedSectionsι (principalZeroLocus R a) F)).symm ≪≫
+      (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) F)))).symm ≪≫
+    (tilde.functor R).mapIso ((Stacks.AlgebraicGeometry.cokernelSpecΓIso
+      (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) F)).symm ≪≫
         ModuleCat.cokernelIsoRangeQuotient _)
 
 /-- **The quotient of `M^~` by the sections supported on a principal zero locus**, with the answer
@@ -204,10 +204,10 @@ written in terms of `M` itself: it is `(M / a`-power torsion`)^~`.
 This is the identification the affine engine of [Stacks, Tag 0810] needs: its output module is
 the quotient of the base change by its `a`-power torsion, and this says that quotient is the
 strict transform of [Stacks, Tag 080D] read on the chart. -/
-public def tildeSupportedQuotientZeroLocusIso (M : ModuleCat.{u} R) (a : R) :
-    cokernel (supportedSectionsι (principalZeroLocus R a) (tilde M)) ≅
+public def _root_.Stacks.AlgebraicGeometry.tildeSupportedQuotientZeroLocusIso (M : ModuleCat.{u} R) (a : R) :
+    cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Stacks.AlgebraicGeometry.principalZeroLocus R a) (tilde M)) ≅
       tilde (ModuleCat.of R (M ⧸ Submodule.torsion' R M (Submonoid.powers a))) :=
-  supportedQuotientZeroLocusTildeIso (tilde M) a ≪≫
+  Stacks.AlgebraicGeometry.supportedQuotientZeroLocusTildeIso (tilde M) a ≪≫
     (tilde.functor R).mapIso
       (Stacks.quotientTorsionPowersEquiv a
         ((tilde.toTildeΓNatIso (R := R)).app M).toLinearEquiv).symm.toModuleIso

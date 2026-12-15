@@ -32,17 +32,19 @@ Stacks 0GI5.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If the second projection of a pullback square is an isomorphism, maps into its base factor
 lift uniquely through the first leg. -/
@@ -140,8 +142,8 @@ uniquely through `p_i` along `V_j ⟶ V_i`. -/
 theorem exists_stage_existsUnique_lift_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
     (hNoeth : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (E.obj i), ⊤))
     {Z : Set (points B S hS (yoneda.obj (E.obj i)))} (hZ : IsClosed Z)
     {Yk : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hYk : IsAlgebraicSpace B S hS Yk)
@@ -158,17 +160,17 @@ theorem exists_stage_existsUnique_lift_of_isLimit
   let T := BigFppfOver.toScheme B S hS
   let V := E.obj i
   let X := T.obj V
-  have : IsAffine X := hE i
+  have : AlgebraicGeometry.IsAffine X := hE i
   obtain ⟨Iid, hI⟩ := exists_ideal_mem_iff_mem_zeroLocus B S hS V hZ
   obtain ⟨gens, hgens⟩ := (IsNoetherian.noetherian Iid : Iid.FG)
   have hmem : ∀ f ∈ gens, f ∈ Iid := fun f hf => hgens ▸ Ideal.subset_span hf
   let O : gens → BigFppfOver B S hS := fun f => opensObject B S hS V (X.basicOpen f.val)
   let ι : ∀ f, O f ⟶ V := fun f => opensObjectι B S hS V (X.basicOpen f.val)
-  have hO : ∀ f, IsAffine (T.obj (O f)) := fun f => (isAffineOpen_top X).basicOpen f.val
+  have hO : ∀ f, AlgebraicGeometry.IsAffine (T.obj (O f)) := fun f => (AlgebraicGeometry.isAffineOpen_top X).basicOpen f.val
   have hιo : ∀ f, AlgebraicGeometry.IsOpenImmersion (T.map (ι f)) := fun f => by
     rw [toScheme_map_opensObjectι]
     exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (X.basicOpen f.val).ι)
-  have hιf : ∀ f, LocallyOfFinitePresentation (T.map (ι f)) := fun f => by
+  have hιf : ∀ f, AlgebraicGeometry.LocallyOfFinitePresentation (T.map (ι f)) := fun f => by
     have := hιo f
     infer_instance
   have hιZ : ∀ f, Set.range (pointsMap B S hS _ (yoneda.map (ι f))) ⊆ Zᶜ := fun f =>
@@ -219,10 +221,10 @@ theorem exists_stage_existsUnique_lift_of_isLimit
   let F := Tm hiO
   -- unique lifts over `V_j ×_{V_i} D(f)`
   have hstage : ∀ f (W : BigFppfOver B S hS)
-      (w : yoneda.obj W ⟶ yoneda.obj (pullback (E.map F) (ι f))),
+      (w : yoneda.obj W ⟶ yoneda.obj (Limits.pullback (E.map F) (ι f))),
       ∃! y : yoneda.obj W ⟶ Yk, y ≫ pk = w ≫ yoneda.map (pullback.snd (E.map F) (ι f) ≫ ι f) := by
     intro f W w
-    let m : pullback (E.map F) (ι f) ⟶ pullback (E.map (kf f).hom) (ι f) :=
+    let m : Limits.pullback (E.map F) (ι f) ⟶ Limits.pullback (E.map (kf f).hom) (ι f) :=
       pullback.lift (pullback.fst _ _ ≫ E.map (Tm (hjO f))) (pullback.snd _ _) (by
         rw [Category.assoc, ← E.map_comp, htf f]
         exact pullback.condition)
@@ -235,7 +237,7 @@ theorem exists_stage_existsUnique_lift_of_isLimit
     exact (isIso_pullback_fst_iff_existsUnique _ pk).1 (hkf f) W (w ≫ yoneda.map m)
   refine ⟨j, F, fun W t ht => ?_⟩
   let φ := t ≫ E.map F
-  let Tf : gens → BigFppfOver B S hS := fun f => pullback φ (ι f)
+  let Tf : gens → BigFppfOver B S hS := fun f => Limits.pullback φ (ι f)
   let pf : ∀ f, Tf f ⟶ W := fun f => pullback.fst φ (ι f)
   -- the basic opens cover `W`
   have hcov : Sieve.ofArrows Tf pf ∈ BigFppfOver.topology B S hS W := by
@@ -254,11 +256,11 @@ theorem exists_stage_existsUnique_lift_of_isLimit
           Homeomorph.apply_symm_apply]
       have hy2 : T.map φ y ∉ X.zeroLocus ((gens : Set Γ(X, ⊤))) := by
         have hg' : Ideal.span (gens : Set Γ(X, ⊤)) = Iid := hgens
-        rwa [← Scheme.zeroLocus_span, hg']
-      rw [Scheme.mem_zeroLocus_iff] at hy2
+        rwa [← AlgebraicGeometry.Scheme.zeroLocus_span, hg']
+      rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hy2
       push Not at hy2
       obtain ⟨f, hf, hyf⟩ := hy2
-      obtain ⟨z, hz⟩ : T.map φ y ∈ Set.range (X.basicOpen f).ι := by rwa [Scheme.Opens.range_ι]
+      obtain ⟨z, hz⟩ : T.map φ y ∈ Set.range (X.basicOpen f).ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
       obtain ⟨w, hw⟩ := Artin.ContractionSituation.exists_toScheme_map_pullback_fst_eq φ
         (ι ⟨f, hf⟩) (y := y) (z := z) hz.symm
       exact ⟨⟨f, hf⟩, w, hw⟩
@@ -266,7 +268,7 @@ theorem exists_stage_existsUnique_lift_of_isLimit
   have huniqf : ∀ f (W' : BigFppfOver B S hS) (r : W' ⟶ Tf f),
       ∃! y : yoneda.obj W' ⟶ Yk, y ≫ pk = yoneda.map (r ≫ pf f ≫ φ) := by
     intro f W' r
-    let wf : Tf f ⟶ pullback (E.map F) (ι f) :=
+    let wf : Tf f ⟶ Limits.pullback (E.map F) (ι f) :=
       pullback.lift (pullback.fst φ (ι f) ≫ t) (pullback.snd φ (ι f)) (by
         rw [Category.assoc]
         exact pullback.condition)
@@ -319,8 +321,8 @@ isomorphism over `V_j ∖ Z`. -/
 theorem exists_stage_isIso_openSubspace_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt)) (i : I)
     (hNoeth : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj (E.obj i), ⊤))
     {Z : Set (points B S hS (yoneda.obj (E.obj i)))} (hZ : IsClosed Z)
     {Yk : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hYk : IsAlgebraicSpace B S hS Yk)
@@ -359,3 +361,4 @@ theorem exists_stage_isIso_openSubspace_of_isLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

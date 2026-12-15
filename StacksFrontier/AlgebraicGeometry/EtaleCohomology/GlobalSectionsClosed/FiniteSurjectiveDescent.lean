@@ -786,7 +786,7 @@ private theorem etaleGlobalPullback_injective_of_finite_surjective
     calc
       (terminal X.Etale).hom (pullback.fst (terminal X.Etale).hom f (g.left z)) =
           f (pullback.snd (terminal X.Etale).hom f (g.left z)) :=
-        congrArg (fun q : pullback (terminal X.Etale).hom f ⟶ X => q (g.left z))
+        congrArg (fun q : Limits.pullback (terminal X.Etale).hom f ⟶ X => q (g.left z))
           pullback.condition
       _ = f ((terminal Y.Etale).hom z) := congrArg f
         (congrArg (fun q : (terminal Y.Etale).left ⟶ Y => q z) g.w)
@@ -1096,8 +1096,8 @@ private lemma descentComparisonMap_covers_fiber {X Y : Scheme.{u}} (f : Y ⟶ X)
       pullback.fst ((smallEtaleBaseChange f).obj U).hom (pullback.fst f f)
         ((descentComparisonMap f U V k).left w) = z := by
   let q := pullback.fst U.hom f
-  let P := pullback q (k.left ≫ q)
-  let a : P ⟶ pullback U.hom f := pullback.fst q (k.left ≫ q)
+  let P := Limits.pullback q (k.left ≫ q)
+  let a : P ⟶ Limits.pullback U.hom f := pullback.fst q (k.left ≫ q)
   let b : P ⟶ V.left := pullback.snd q (k.left ≫ q)
   have hc1 : pullback.fst U.hom f ≫ (U.hom : U.left ⟶ X) = pullback.snd U.hom f ≫ f :=
     pullback.condition
@@ -1110,8 +1110,8 @@ private lemma descentComparisonMap_covers_fiber {X Y : Scheme.{u}} (f : Y ⟶ X)
       _ = b ≫ V.hom ≫ f := (Category.assoc _ _ _).trans
           (congrArg (b ≫ ·) ((Category.assoc _ _ _).trans (smallEtale_baseChange_fst_comp f k)))
       _ = (b ≫ V.hom) ≫ f := (Category.assoc _ _ _).symm
-  let r : P ⟶ pullback f f := pullback.lift (a ≫ pullback.snd U.hom f) (b ≫ V.hom) hab
-  let l : P ⟶ pullback V.hom (pullback.snd f f) :=
+  let r : P ⟶ Limits.pullback f f := pullback.lift (a ≫ pullback.snd U.hom f) (b ≫ V.hom) hab
+  let l : P ⟶ Limits.pullback V.hom (pullback.snd f f) :=
     pullback.lift b r (pullback.lift_snd _ _ _).symm
   have hl : l ≫ (descentComparisonMap f U V k).left ≫
       pullback.fst ((smallEtaleBaseChange f).obj U).hom (pullback.fst f f) = a := by
@@ -1152,7 +1152,7 @@ private lemma descentComparisonMap_covers_fiber {X Y : Scheme.{u}} (f : Y ⟶ X)
               (pullback.lift_snd b r (pullback.lift_snd _ _ _).symm)
         _ = a ≫ pullback.snd U.hom f := pullback.lift_fst _ _ _
   obtain ⟨w, hw, _⟩ := Scheme.Pullback.exists_preimage_pullback (f := q) (g := k.left ≫ q) z v hz
-  exact ⟨l w, (congrArg (fun h : P ⟶ pullback U.hom f => h w) hl).trans hw⟩
+  exact ⟨l w, (congrArg (fun h : P ⟶ Limits.pullback U.hom f => h w) hl).trans hw⟩
 
 private abbrev globalSectionAt {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
@@ -1529,7 +1529,7 @@ private theorem smallEtale_unit_terminal_injective
         (congrArg (fun q : W.left ⟶ X => q w) f.w).symm
       _ = U.hom (pullback.fst U.hom i (g.left x)) := congrArg U.hom hw
       _ = i (pullback.snd U.hom i (g.left x)) :=
-        congrArg (fun q : pullback U.hom i ⟶ X => q (g.left x)) pullback.condition
+        congrArg (fun q : Limits.pullback U.hom i ⟶ X => q (g.left x)) pullback.condition
       _ = i ((terminal Z.Etale).hom x) :=
         congrArg i (congrArg (fun q : (terminal Z.Etale).left ⟶ Z => q x) g.w)
       _ = i z := congrArg i hx)
@@ -1816,7 +1816,7 @@ private theorem etale_section_eq_on_open_neighbourhood
       W.hom w = U.ι (f.left w) := (congrArg (fun q : W.left ⟶ X => q w) f.w).symm
       _ = U.ι (pullback.fst U.ι i (g.left x)) := congrArg U.ι hw
       _ = i (pullback.snd U.ι i (g.left x)) :=
-        congrArg (fun q : pullback U.ι i ⟶ X => q (g.left x)) pullback.condition
+        congrArg (fun q : Limits.pullback U.ι i ⟶ X => q (g.left x)) pullback.condition
       _ = i (V.hom x) := congrArg i (congrArg (fun q : V.left ⟶ Z => q x) g.w)
   · apply etaleSheaf_map_injective_of_surjective F q
     let : Mono ((AlgebraicGeometry.opensToEtale X).obj U).hom := inferInstanceAs (Mono U.ι)
@@ -2156,7 +2156,7 @@ private theorem etalePullbackSquareIso_section {X Y Z : Scheme.{u}}
     (f : Y ⟶ X) (i : Z ⟶ X)
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
     {U : X.Etale} {V : Z.Etale} {V' : Y.Etale}
-    {W : (pullback f i).Etale}
+    {W : (Limits.pullback f i).Etale}
     (a : V ⟶ (smallEtaleBaseChange i).obj U)
     (b : W ⟶ (smallEtaleBaseChange (pullback.snd f i)).obj V)
     (a' : V' ⟶ (smallEtaleBaseChange f).obj U)
@@ -2254,7 +2254,7 @@ private theorem finiteRefinement_local_section_agrees
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
     (t : ((smallEtaleInverseImage i).obj F).obj.obj
       (Opposite.op (terminal Z.Etale)))
-    (h : terminal (pullback f i).Etale ⟶
+    (h : terminal (Limits.pullback f i).Etale ⟶
       (smallEtaleBaseChange (pullback.snd f i)).obj (terminal Z.Etale))
     {U : X.Etale} (s : F.obj.obj (Opposite.op U))
     (hs : pullbackSection i F (𝟙 _) s =
@@ -2305,7 +2305,7 @@ private theorem finiteRefinement_local_section_agrees_on
     (F : Sheaf X.smallEtaleTopology (Type (max (u + 1) v)))
     (t : ((smallEtaleInverseImage i).obj F).obj.obj
       (Opposite.op (terminal Z.Etale)))
-    (h : terminal (pullback f i).Etale ⟶
+    (h : terminal (Limits.pullback f i).Etale ⟶
       (smallEtaleBaseChange (pullback.snd f i)).obj (terminal Z.Etale))
     {U : X.Etale} (s : F.obj.obj (Opposite.op U))
     (hs : pullbackSection i F (𝟙 _) s =
@@ -2313,7 +2313,7 @@ private theorem finiteRefinement_local_section_agrees_on
         (terminal.from ((smallEtaleBaseChange i).obj U)).op t)
     (W : Y.Opens) (g : W.toScheme ⟶ U.left)
     (hg : W.ι ≫ f = g ≫ U.hom)
-    {V : (pullback f i).Etale}
+    {V : (Limits.pullback f i).Etale}
     (q : V ⟶ (smallEtaleBaseChange (pullback.fst f i)).obj
       ((AlgebraicGeometry.opensToEtale Y).obj W))
     (hV : V ⟶
@@ -2963,7 +2963,7 @@ private theorem exists_finite_lift_of_global_section
     (t₀ : ((smallEtaleInverseImage i).obj F).obj.obj
       (Opposite.op (terminal Z.Etale))) :
     ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsFinite f ∧ Surjective f ∧
-      ∃ (h : terminal (pullback f i).Etale ⟶
+      ∃ (h : terminal (Limits.pullback f i).Etale ⟶
           (smallEtaleBaseChange (pullback.snd f i)).obj (terminal Z.Etale))
         (sY : ((smallEtaleInverseImage f).obj F).obj.obj
           (Opposite.op ((AlgebraicGeometry.opensToEtale Y).obj ⊤))),
@@ -2971,7 +2971,7 @@ private theorem exists_finite_lift_of_global_section
           ((smallEtaleInverseImage f).obj F)
           (opensEtaleBaseChangeMap (pullback.fst f i) ⊤) sY =
         ((etalePullbackSquareIso f i).hom.app F).hom.app
-          (Opposite.op ((AlgebraicGeometry.opensToEtale (pullback f i)).obj ⊤))
+          (Opposite.op ((AlgebraicGeometry.opensToEtale (Limits.pullback f i)).obj ⊤))
           (pullbackSection (pullback.snd f i)
             ((smallEtaleInverseImage i).obj F)
             (terminal.from _ ≫ h) t₀) := by
@@ -2983,7 +2983,7 @@ private theorem exists_finite_lift_of_global_section
   let := hf
   let := hsur
   have hZar' := hFinite f
-  let P := pullback f i
+  let P := Limits.pullback f i
   let i' : P ⟶ Y := pullback.fst f i
   let p : P ⟶ Z := pullback.snd f i
   let F' := (smallEtaleInverseImage f).obj F
@@ -3109,7 +3109,7 @@ private theorem exists_relative_finite_lift
   obtain ⟨s, hs⟩ := (etaleGlobalEvaluationTop_bijective _).2 sY
   refine ⟨Y, f, hf, hsur, s, ?_⟩
   have he : etaleGlobalPullback (pullback.fst f i) _ s =
-      (etaleGlobalSections (pullback f i)).map ((etalePullbackSquareIso f i).hom.app F)
+      (etaleGlobalSections (Limits.pullback f i)).map ((etalePullbackSquareIso f i).hom.app F)
         (etaleGlobalPullback (pullback.snd f i) _ t) := by
     apply (etaleGlobalEvaluationTop_bijective _).1
     rw [etaleGlobalEvaluationTop_pullback, hs]
@@ -3121,22 +3121,22 @@ private theorem exists_relative_finite_lift
     rw [heval]
     have hmap := pullbackSection_map (pullback.snd f i)
       ((smallEtaleInverseImage i).obj F) h
-      (etaleTopIso (pullback f i)).hom ((etaleGlobalEvaluation _).hom t)
+      (etaleTopIso (Limits.pullback f i)).hom ((etaleGlobalEvaluation _).hom t)
     rw [hmap]
-    have htop : (etaleTopIso (pullback f i)).hom = terminal.from _ :=
+    have htop : (etaleTopIso (Limits.pullback f i)).hom = terminal.from _ :=
       terminal.hom_ext _ _
     rw [htop]
     exact hsY
   dsimp only [relativeGlobalSectionsMap, types_comp_apply]
   rw [he]
-  refine (Functor.map_comp_apply (etaleGlobalSections.{u, w} (pullback f i))
+  refine (Functor.map_comp_apply (etaleGlobalSections.{u, w} (Limits.pullback f i))
     ((etalePullbackSquareIso.{u, w} f i).hom.app F)
     ((etalePullbackCompIso.{u, w} f (pullback.fst f i)
       (pullback.fst f i ≫ f) rfl).hom.app F)
     (etaleGlobalPullback.{u, w} (pullback.snd f i)
       ((smallEtaleInverseImage i).obj F) t)).symm.trans ?_
   exact congrArg
-    (fun φ => (etaleGlobalSections.{u, w} (pullback f i)).map φ
+    (fun φ => (etaleGlobalSections.{u, w} (Limits.pullback f i)).map φ
       (etaleGlobalPullback.{u, w} (pullback.snd f i)
         ((smallEtaleInverseImage i).obj F) t))
     (etalePullbackSquareIso_hom_comp.{u, w} f i F)
@@ -3154,7 +3154,7 @@ private theorem relative_finite_lift_base_change
         (relativeGlobalSectionsMap f k p hp F s) =
       relativeGlobalSectionsMap i (pullback.snd p i) (pullback.fst p i ≫ p)
         pullback.condition F t := by
-  let l : pullback p i ⟶ pullback f i :=
+  let l : Limits.pullback p i ⟶ Limits.pullback f i :=
     pullback.lift (pullback.fst p i ≫ k) (pullback.snd p i)
       (by rw [Category.assoc, ← hp, pullback.condition])
   have hlf : l ≫ pullback.fst f i = pullback.fst p i ≫ k := pullback.lift_fst _ _ _
@@ -3229,7 +3229,7 @@ private theorem finite_lift_section_eq
     etaleGlobalPullback i F sX = t := by
   apply etaleGlobalPullback_injective_of_finite_surjective (pullback.snd f i) _
   apply (ConcreteCategory.bijective_of_isIso
-    ((etaleGlobalSections (pullback f i)).map
+    ((etaleGlobalSections (Limits.pullback f i)).map
       ((etalePullbackCompIso i (pullback.snd f i) (pullback.fst f i ≫ f)
         pullback.condition).hom.app F))).1
   change relativeGlobalSectionsMap i (pullback.snd f i)

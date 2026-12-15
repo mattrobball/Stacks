@@ -29,7 +29,9 @@ discrete valuation ring is expressed by Mathlib's `IsDiscreteValuationRing` pred
 
 @[expose] public section
 
+namespace Stacks
 namespace Ring
+open scoped _root_.Ring
 
 /-- The delta invariant of a ring vanishes if and only if the ring is integrally closed. -/
 private lemma deltaInvariant_eq_zero_iff_isIntegrallyClosed
@@ -97,3 +99,4 @@ public lemma deltaInvariant_eq_zero_iff_isDiscreteValuationRing
     exact deltaInvariant_eq_zero_iff_isIntegrallyClosed.mpr h5.2.2.2.1
 
 end Ring
+end Stacks

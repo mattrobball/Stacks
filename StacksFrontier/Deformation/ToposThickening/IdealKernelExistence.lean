@@ -87,9 +87,10 @@ because it receives a quasi-isomorphism from one that does.
 * [Stacks Project, Tag 08M4](https://stacks.math.columbia.edu/tag/08M4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap)
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
@@ -527,3 +528,4 @@ end Canonical
 end Deformation.ComplexLift
 
 end
+end Stacks

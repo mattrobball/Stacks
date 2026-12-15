@@ -124,27 +124,27 @@ quasi-coherent. -/
 instance VirtualNormalBundle.isQuasicoherent_dualSheaf (N : VirtualNormalBundle i) :
     (dualSheaf N.bundle).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.InternalHomModules.isQuasicoherent_dualSheaf N.bundle
-    (SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree N.bundle N.isFiniteLocallyFree)
+    (AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree N.bundle N.isFiniteLocallyFree)
 
 /-- The vector bundle `N = 𝐕(𝒩^∨) = Spec_Z(Sym(𝒩^∨))` of a virtual normal bundle `𝒩` for an
 immersion `i : Z ⟶ X`. This is the scheme over `Z` whose flat pullback the relation of Stacks
 0FBK divides by. -/
 def VirtualNormalBundle.totalSpace (N : VirtualNormalBundle i)
-    [(Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
+    [(AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
     Scheme.{u} :=
-  Scheme.Modules.vectorBundle Z (dualSheaf N.bundle)
+  AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf N.bundle)
 
 /-- The projection `p : N = 𝐕(𝒩^∨) ⟶ Z` of the vector bundle of a virtual normal bundle. -/
 def VirtualNormalBundle.projection (N : VirtualNormalBundle i)
-    [(Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
+    [(AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
     N.totalSpace ⟶ Z :=
-  Scheme.Modules.vectorBundleToBase Z (dualSheaf N.bundle)
+  AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf N.bundle)
 
 /-- The projection of the vector bundle of a virtual normal bundle is an affine morphism. -/
 instance VirtualNormalBundle.isAffineHom_projection (N : VirtualNormalBundle i)
-    [(Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
+    [(AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent] :
     IsAffineHom N.projection :=
-  Scheme.Modules.isAffineHom_vectorBundleToBase Z (dualSheaf N.bundle)
+  AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase Z (dualSheaf N.bundle)
 
 end TotalSpace
 
@@ -209,7 +209,7 @@ section GysinClass
 variable (C : ChowSituation.{u}) (G : GysinSystem C) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] {i : Z ⟶ X} [IsImmersion i]
   [LocallyOfFiniteType i] (hi : i ≫ sX = sZ) (N : VirtualNormalBundle i)
-  [(Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent]
+  [(AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (dualSheaf N.bundle)).IsQuasicoherent]
   [LocallyOfFiniteType N.projection] (hpp : ProperPushforwardDescends C) (p q : ℤ)
   {flat : BivariantClass C G (N.projection ≫ sZ) sZ N.projection rfl p}
   {b : BivariantClass C G (N.projection ≫ sZ) sX (N.projection ≫ i)

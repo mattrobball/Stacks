@@ -126,10 +126,10 @@ truncation cone and an inclusion D+(g) <= D+(f) of standard opens of P"]
 theorem basicOpen_sigmaMulPsi_le_of_basicOpen_le {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (hg : g ∈ 𝒜 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f) :
-    ProjectiveSpectrum.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 g) ≤
-      ProjectiveSpectrum.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f) := by
-  have h : AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 g) ≤
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f) := by
+    ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 g) ≤
+      ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) := by
+  have h : AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 g) ≤
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) := by
     rw [sigmaMulPsi, sigmaMulPsi, ← openUInL_inf_basicOpen 𝒜 f d hf hd,
       ← openUInL_inf_basicOpen 𝒜 g e hg he]
     exact inf_le_inf_left _ (basicOpen_psi_le 𝒜 hf hd hg he hfg)
@@ -150,7 +150,7 @@ theorem puncturedConeTwistAwayHom_degreeZeroRingMap (m : ℤ) {d e : ℕ} (hf : 
       (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     puncturedConeTwistAwayHom 𝒜 m e hg he
         (((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE hfg).op).hom s) =
-      ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (sigmaMulPsi 𝒜 f) (sigmaMulPsi 𝒜 g)
+      ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) (sigmaMulPsi 𝒜 g)
         ⟨d, hd, sigmaMulPsi_mem_grading 𝒜 d hf⟩ ⟨e, he, sigmaMulPsi_mem_grading 𝒜 e hg⟩
         (basicOpen_sigmaMulPsi_le_of_basicOpen_le 𝒜 hf hd hg he hfg)
         (puncturedConeTwistAwayHom 𝒜 m d hf hd s) := by

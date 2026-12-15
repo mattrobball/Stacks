@@ -56,13 +56,15 @@ equation can be distributed over it by `map_sub` and `map_add`.
 * [Stacks Project, Tag 09JN](https://stacks.math.columbia.edu/tag/09JN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum
+open _root_.CategoryTheory _root_.DirectSum
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -171,7 +173,7 @@ over `U`.** Its underlying map is the component of the homotopy on each summand,
 grading by one because that component does, and its homotopy equation is the homotopy equation
 of the sheaf-level homotopy evaluated on sections. -/
 def sections (h : Homotopy f g) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.Homotopy (sectionMap f U) (sectionMap g U) where
+    Stacks.DifferentialGradedModule.Homotopy (sectionMap f U) (sectionMap g U) where
   toLinearMap :=
     { toFun := h.sectionsAdd U
       map_add' := map_add _
@@ -203,7 +205,7 @@ end Homotopy
 /-- **Taking sections over `U` carries homotopic morphisms to homotopic homomorphisms.** -/
 theorem Homotopic.sections {M N : DifferentialGradedModule.{t, a, a} A} {f g : M ⟶ N}
     (h : Homotopic f g) (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.Homotopic (sectionMap f U) (sectionMap g U) :=
+    Stacks.DifferentialGradedModule.Homotopic (sectionMap f U) (sectionMap g U) :=
   ⟨h.some.sections U⟩
 
 /-! ### The functor on homotopy categories -/
@@ -213,11 +215,11 @@ followed by the homotopy quotient descends through the homotopy quotient of the 
 because taking sections preserves homotopies. -/
 def sectionHomotopyFunctor (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ) :
     HomotopyCategory.{t, a, a} A ⥤
-      _root_.DifferentialGradedModule.HomotopyCategory (A.sectionAlgebra U) :=
+      Stacks.DifferentialGradedModule.HomotopyCategory (A.sectionAlgebra U) :=
   CategoryTheory.Quotient.lift
     (fun {M N : DifferentialGradedModule.{t, a, a} A} (f g : M ⟶ N) ↦ Homotopic f g)
     (sectionModuleFunctor A U ⋙
-      _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U))
+      Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U))
     (fun _ _ _ _ hh ↦ CategoryTheory.Quotient.sound _ (Homotopic.sections hh U))
 
 /-- The functor on homotopy categories is the descent of the section functor: composing it with
@@ -225,7 +227,7 @@ the homotopy quotient gives back the section functor followed by the homotopy qu
 def sectionHomotopyFunctorIso (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ) :
     HomotopyCategory.quotient.{t, a, a} A ⋙ sectionHomotopyFunctor A U ≅
       sectionModuleFunctor A U ⋙
-        _root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) :=
+        Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U) :=
   CategoryTheory.Quotient.lift.isLift _ _ _
 
 /-- The functor on homotopy categories sends the homotopy class of a morphism of sheaves of
@@ -233,7 +235,7 @@ differential graded modules to the homotopy class of its map on sections. -/
 theorem sectionHomotopyFunctor_map_quotient_map {M N : DifferentialGradedModule.{t, a, a} A}
     (U : Cᵒᵖ) (f : M ⟶ N) :
     (sectionHomotopyFunctor A U).map ((HomotopyCategory.quotient A).map f) =
-      (_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
+      (Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).map
         (sectionMap f U) :=
   rfl
 
@@ -242,3 +244,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

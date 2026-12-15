@@ -22,9 +22,10 @@ Two homomorphisms with the same underlying algebra homomorphism are equal, so th
 axioms reduce to the ones for `AlgHom`. The identity and the composition are the ones the
 library already has; only their assembly is new.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -74,3 +75,4 @@ theorem toCochainComplexFunctor_map {A B : DifferentialGradedAlgebra.{u, u} R} (
 end DifferentialGradedAlgebra
 
 end
+end Stacks

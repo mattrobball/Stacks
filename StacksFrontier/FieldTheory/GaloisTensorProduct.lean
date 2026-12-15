@@ -35,6 +35,7 @@ Let `K/k` be a finite Galois extension with group `G = K ≃ₐ[k] K`.  Then the
 * [Stacks Project, Tag 0CDR](https://stacks.math.columbia.edu/tag/0CDR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -44,6 +45,7 @@ open scoped TensorProduct
 universe u
 
 namespace IsGalois
+open scoped _root_.IsGalois
 
 /-- The `K`-algebra map `K ⊗[k] K →ₐ[K] K` which is the identity on the left factor and the
 `k`-algebra automorphism `σ` on the right factor. -/
@@ -136,3 +138,4 @@ end IsGalois
 end
 
 end
+end Stacks

@@ -40,15 +40,17 @@ point over the irreducible components through it.
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {T V : Scheme.{u}}
+variable {T V : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The branches of a closed subscheme cut out by components of the ambient scheme are branches
 of the ambient scheme.** Let `h : T ⟶ V` be a closed immersion of schemes such that the image of
@@ -64,7 +66,7 @@ of `C` because `h` is a closed embedding; and that image is an irreducible compo
 through `h t` by hypothesis. The minimal prime of `𝒪_{V, h t}` attached to that component is
 carried to the same point (`AlgebraicGeometry.exists_mem_minimalPrimes_fromSpecStalk_eq`), and
 `Spec 𝒪_{V, h t} ⟶ V` is injective, so the contraction *is* that minimal prime. -/
-theorem comap_stalkMap_mem_minimalPrimes (h : T ⟶ V) [IsClosedImmersion h]
+theorem comap_stalkMap_mem_minimalPrimes (h : T ⟶ V) [AlgebraicGeometry.IsClosedImmersion h]
     (himg : ∀ C ∈ irreducibleComponents T, (h : T → V) '' C ∈ irreducibleComponents V)
     (t : T) (J : Ideal (T.presheaf.stalk t)) (hJ : J ∈ minimalPrimes (T.presheaf.stalk t)) :
     Ideal.comap (h.stalkMap t).hom J ∈ minimalPrimes (V.presheaf.stalk (h t)) := by
@@ -96,3 +98,4 @@ theorem comap_stalkMap_mem_minimalPrimes (h : T ⟶ V) [IsClosedImmersion h]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -55,15 +55,17 @@ surjective proper morphism, Stacks 0GFW. Neither statement is available in this 
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical restriction map from `f_*f⁻¹F` to `(p ≫ f)_*(p ≫ f)⁻¹F`: apply `f_*` to the
 adjunction unit of `p`, then compare the direct and inverse images of the composite `p ≫ f`
@@ -194,3 +196,4 @@ theorem homEquiv_symm_comp_smallToposDescentMap {P Y X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

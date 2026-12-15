@@ -105,13 +105,13 @@ comparison `G(V) ⟶ (f⁻¹G)(U)` over such an object, which is Tag 0A3H in the
 the source's own argument and is `smallEtaleSectionsComparisonIsIso`, proved from Tag 0EZK and
 the small-étale instance of Tag 03EF. The globalization from sections to sheaves is Tag 0H6Y."]
 theorem preservesLimitsOfShape_smallEtaleInverseImage_of_geometricallyReduced
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f]
+    [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f]
     (I : Type w) :
     PreservesLimitsOfShape (Discrete I) (smallEtaleInverseImage.{u, max v w} f) := by
   classical
   let H := smallEtaleInverseImage.{u, max v w} f
   let J := smallEtaleTopology X
-  have hEnough : J.HasEnoughObjects (HasFlatConnectedFactorization f) :=
+  have hEnough : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J (HasFlatConnectedFactorization f)) :=
     hasEnoughObjects_hasFlatConnectedFactorization f
   have hpi : ∀ F : I → Sheaf (smallEtaleTopology S) (Type (max (u + 1) (max v w))),
       IsIso (piComparison H F) := by
@@ -139,9 +139,9 @@ theorem preservesLimitsOfShape_smallEtaleInverseImage_of_geometricallyReduced
       change Function.Bijective ((sectionsOver.{u, max v w} U).map (piComparison H F))
       rw [← isIso_iff_bijective]
       exact hfirst
-    have hInj := Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ hEnough
+    have hInj := CategoryTheory.Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ hEnough
       (fun {_} hU => (hsection hU).injective)
-    have hSurj := Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ hEnough
+    have hSurj := CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ hEnough
       (fun {_} hU => (hsection hU).surjective)
     exact (Sheaf.isLocallyBijective_iff_isIso (piComparison H F)).mp ⟨hInj, hSurj⟩
   let : ∀ F : I → Sheaf (smallEtaleTopology S) (Type (max (u + 1) (max v w))),
@@ -191,10 +191,10 @@ private lemma smallEtaleBaseChange_map_left_snd {A B : Scheme.{u}} (p : A ⟶ B)
 pullback of `p ≫ f` along `g`, compatibly with the projections. -/
 private lemma exists_pullbackIso_of_isPullback (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T)
     (g : T ⟶ S) (sq : IsPullback h e f g) {W : Scheme.{u}} (p : W ⟶ X) :
-    ∃ i : pullback h p ≅ pullback (p ≫ f) g,
+    ∃ i : Limits.pullback h p ≅ Limits.pullback (p ≫ f) g,
       i.hom ≫ pullback.fst (p ≫ f) g = pullback.snd h p ∧
         i.hom ≫ pullback.snd (p ≫ f) g = pullback.fst h p ≫ e := by
-  let eY : Y ≅ pullback f g := sq.isoPullback
+  let eY : Y ≅ Limits.pullback f g := sq.isoPullback
   let m := pullback.map h p (pullback.fst f g) p eY.hom (𝟙 W) (𝟙 X)
     (by rw [Category.comp_id]; exact sq.isoPullback_hom_fst.symm) (by simp)
   have hm_snd : m ≫ pullback.snd (pullback.fst f g) p = pullback.snd h p :=
@@ -224,15 +224,15 @@ changes along `g : T ⟶ S` to a morphism `W ×_S T ⟶ V ×_S T` with the same 
 private lemma exists_pullback_map_quasiCompact_geometricallyConnected {W V : Scheme.{u}}
     (a : W ⟶ S) (b : V ⟶ S) (k : W ⟶ V) (hk : k ≫ b = a) (g : T ⟶ S)
     [QuasiCompact k] [GeometricallyConnected k] :
-    ∃ kTZ : pullback a g ⟶ pullback b g,
+    ∃ kTZ : Limits.pullback a g ⟶ Limits.pullback b g,
       kTZ ≫ pullback.fst b g = pullback.fst a g ≫ k ∧
         kTZ ≫ pullback.snd b g = pullback.snd a g ∧
           QuasiCompact kTZ ∧ GeometricallyConnected kTZ := by
-  let eCommon : pullback a g ≅ pullback (k ≫ b) g := pullback.congrHom hk.symm rfl
-  let eWCommon : pullback (pullback.fst b g) k ≅ pullback (k ≫ b) g :=
+  let eCommon : Limits.pullback a g ≅ Limits.pullback (k ≫ b) g := pullback.congrHom hk.symm rfl
+  let eWCommon : Limits.pullback (pullback.fst b g) k ≅ Limits.pullback (k ≫ b) g :=
     pullbackSymmetry (pullback.fst b g) k ≪≫ pullbackRightPullbackFstIso b g k
-  let eZ : pullback a g ≅ pullback (pullback.fst b g) k := eCommon ≪≫ eWCommon.symm
-  let kTZ : pullback a g ⟶ pullback b g := eZ.hom ≫ pullback.fst (pullback.fst b g) k
+  let eZ : Limits.pullback a g ≅ Limits.pullback (pullback.fst b g) k := eCommon ≪≫ eWCommon.symm
+  let kTZ : Limits.pullback a g ⟶ Limits.pullback b g := eZ.hom ≫ pullback.fst (pullback.fst b g) k
   have heZ_U : eZ.hom ≫ pullback.snd (pullback.fst b g) k = pullback.fst a g := by
     simp only [pullback.congrHom, pullback.map, Category.comp_id, Iso.trans_symm, Iso.trans_hom,
       Iso.symm_hom, Category.assoc, pullbackSymmetry_inv_comp_snd,
@@ -521,7 +521,7 @@ site. -/
 private def sectionsOverIso {A : Scheme.{u}} {U V : A.Etale} (i : U ≅ V) :
     sectionsOver.{u, v} U ≅ sectionsOver.{u, v} V :=
   Functor.isoWhiskerLeft (sheafToPresheaf (smallEtaleTopology A) (Type (max (u + 1) v)))
-    ((evaluation A.Etaleᵒᵖ (Type (max (u + 1) v))).mapIso i.symm.op)
+    ((CategoryTheory.evaluation A.Etaleᵒᵖ (Type (max (u + 1) v))).mapIso i.symm.op)
 
 private lemma pushforwardSectionsOver_hom_app {A B : Scheme.{u}} (p : B ⟶ A) (U : A.Etale)
     (F : Sheaf (smallEtaleTopology B) (Type (max (u + 1) v))) :
@@ -876,7 +876,7 @@ object carrying a flat quasi-compact factorization with geometrically connected 
 Tag 0H6Y."]
 theorem isIso_smallEtaleSetBaseChange_of_flat_geometricallyReduced (f : X ⟶ S) (h : Y ⟶ X)
     (e : Y ⟶ T) (g : T ⟶ S) (sq : IsPullback h e f g)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f]
+    [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f]
     (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) :
     IsIso ((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F) :=
   isIso_smallEtaleSetBaseChange_of_hasEnoughObjects f h e g sq F
@@ -907,7 +907,7 @@ theorem isIso_smallEtaleSetBaseChange_of_isOpenMap_connectedFibreOpens (f : X �
     (hsplit : ∀ U : X.Etale, IsAffine U.left →
       ∃ (n : ℕ) (V : Fin n → Scheme.{u}) (j : ∀ a, V a ⟶ X)
         (_ : ∀ a, IsOpenImmersion (j a)) (i : U.left ≅ ∐ V),
-        i.hom ≫ Sigma.desc j = U.hom)
+        i.hom ≫ Limits.Sigma.desc j = U.hom)
     (hconn : ∀ s : S, ∀ W : (f.fiber s).Opens, W ≠ ⊥ → ConnectedSpace W.toScheme)
     (F : Sheaf (smallEtaleTopology T) (Type (max (u + 1) v))) :
     IsIso ((smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm).app F) := by

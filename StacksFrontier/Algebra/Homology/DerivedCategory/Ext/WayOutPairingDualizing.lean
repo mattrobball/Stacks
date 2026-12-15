@@ -25,34 +25,36 @@ For a morphism `φ : D' ⟶ D` and a trace `t` on `Ext^N(O, D)`, the trace `t �
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w v u
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
-  {O D D' : C} {N : ℕ} {A : Type*} [AddCommGroup A] (t : Ext O D N →+ A) (φ : D' ⟶ D)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [CategoryTheory.HasExt.{w} C]
+  {O D D' : C} {N : ℕ} {A : Type*} [AddCommGroup A] (t : CategoryTheory.Abelian.Ext O D N →+ A) (φ : D' ⟶ D)
 
 /-- The trace `z ↦ t (φ_* z)` on `Ext^N(O, D')` induced by `φ : D' ⟶ D`. -/
-def pullbackTrace : Ext O D' N →+ A :=
-  t.comp (AddMonoidHom.mk' (fun z => z.comp (mk₀ φ) (add_zero N))
-    (fun z z' => by simp [Ext.add_comp]))
+def pullbackTrace : CategoryTheory.Abelian.Ext O D' N →+ A :=
+  t.comp (AddMonoidHom.mk' (fun z => z.comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero N))
+    (fun z z' => by simp [CategoryTheory.Abelian.Ext.add_comp]))
 
 /-- The trace `pullbackTrace t φ` sends `z` to `t (φ_* z)`. -/
-lemma pullbackTrace_apply (z : Ext O D' N) :
-    pullbackTrace t φ z = t (z.comp (mk₀ φ) (add_zero N)) :=
+lemma pullbackTrace_apply (z : CategoryTheory.Abelian.Ext O D' N) :
+    pullbackTrace t φ z = t (z.comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero N)) :=
   rfl
 
 /-- **Duality along a change of dualizing object.**  If `φ : D' ⟶ D` induces bijections
 `Ext^j(F, D') → Ext^j(F, D)`, then duality holds at `F` for `(D', t ∘ φ_*)` if and only if it
 holds for `(D, t)`. -/
 theorem isDualityPerfect_pullbackTrace_iff (F : C)
-    (hφ : ∀ j : ℕ, Function.Bijective (fun y : Ext F D' j => y.comp (mk₀ φ) (add_zero j))) :
+    (hφ : ∀ j : ℕ, Function.Bijective (fun y : CategoryTheory.Abelian.Ext F D' j => y.comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero j))) :
     IsDualityPerfect O D' N (pullbackTrace t φ) F ↔ IsDualityPerfect O D N t F := by
   refine forall_congr' fun i => forall_congr' fun j => forall_congr' fun h => ?_
-  let β : Ext F D' j ≃+ Ext F D j := AddEquiv.ofBijective
-    (AddMonoidHom.mk' (fun y => y.comp (mk₀ φ) (add_zero j)) (fun y y' => by simp [Ext.add_comp]))
+  let β : CategoryTheory.Abelian.Ext F D' j ≃+ CategoryTheory.Abelian.Ext F D j := AddEquiv.ofBijective
+    (AddMonoidHom.mk' (fun y => y.comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero j)) (fun y y' => by simp [CategoryTheory.Abelian.Ext.add_comp]))
     (hφ j)
-  let pre : (Ext F D j →+ A) ≃ (Ext F D' j →+ A) :=
+  let pre : (CategoryTheory.Abelian.Ext F D j →+ A) ≃ (CategoryTheory.Abelian.Ext F D' j →+ A) :=
     { toFun ψ := ψ.comp β.toAddMonoidHom
       invFun ψ := ψ.comp β.symm.toAddMonoidHom
       left_inv ψ := by ext; simp
@@ -61,9 +63,10 @@ theorem isDualityPerfect_pullbackTrace_iff (F : C)
       dualityPairing O D' N (pullbackTrace t φ) F h := by
     funext x
     ext y
-    change t (x.comp (y.comp (mk₀ φ) (add_zero j)) h) = t ((x.comp y h).comp (mk₀ φ) (add_zero N))
-    rw [comp_assoc_of_third_deg_zero]
+    change t (x.comp (y.comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero j)) h) = t ((x.comp y h).comp (CategoryTheory.Abelian.Ext.mk₀ φ) (add_zero N))
+    rw [CategoryTheory.Abelian.Ext.comp_assoc_of_third_deg_zero]
   rw [← key]
   exact Function.Bijective.of_comp_iff' pre.bijective _
 
 end CategoryTheory.Abelian.Ext
+end Stacks

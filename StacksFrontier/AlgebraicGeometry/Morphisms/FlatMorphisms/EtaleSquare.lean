@@ -48,7 +48,8 @@ functor used is `AlgebraicGeometry.Scheme.Modules.pullback`, which is by definit
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -105,3 +106,4 @@ public theorem isFlatOver_restrict_of_flatOnPreimage
     (morphismRestrict_ι f U).symm x (hflat x.val x.property)
 
 end AlgebraicGeometry
+end Stacks

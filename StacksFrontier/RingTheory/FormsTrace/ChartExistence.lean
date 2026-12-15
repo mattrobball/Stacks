@@ -53,7 +53,7 @@ The proof is the passage to the limit in the proof of Proposition 0FLC:
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra MvPolynomial
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra MvPolynomial
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -67,13 +67,13 @@ section CarrierHom
 variable {R₁ R₂ R₃ : Type u} [CommRing R₁] [CommRing R₂] [CommRing R₃]
 
 /-- The identification of the algebras of two equal tables. -/
-def carrierCast {R : Type u} [CommRing R] {m m' : FiniteFreeAlgebra R d} (h : m = m') :
+def carrierCast {R : Type u} [CommRing R] {m m' : AlgebraicGeometry.FiniteFreeAlgebra R d} (h : m = m') :
     Carrier m →+* Carrier m' :=
   h ▸ RingHom.id _
 
 /-- The identification `carrierCast h` of the algebras of two equal tables preserves the
 coordinates. -/
-theorem carrierCast_apply {R : Type u} [CommRing R] {m m' : FiniteFreeAlgebra R d} (h : m = m')
+theorem carrierCast_apply {R : Type u} [CommRing R] {m m' : AlgebraicGeometry.FiniteFreeAlgebra R d} (h : m = m')
     (x : Carrier m) (k : Fin d) : carrierCast h x k = x k := by
   subst h; rfl
 
@@ -120,7 +120,7 @@ theorem isPushout_carrier_of_coord [Algebra R₁ R₂] {c₁ : universalRing d �
     (hB : ∀ (x : Carrier (tableOfHom c₁)) (k : Fin d),
       algebraMap (Carrier (tableOfHom c₁)) (Carrier (tableOfHom c₂)) x k = algebraMap R₁ R₂ (x k)) :
     Algebra.IsPushout R₁ (Carrier (tableOfHom c₁)) R₂ (Carrier (tableOfHom c₂)) := by
-  refine isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
+  refine AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
   refine Carrier.ext fun k => ?_
   have hterm : ∀ i : Fin d,
       (algebraMap R₁ R₂ ((Carrier.basis (tableOfHom c₁)).repr x i) •

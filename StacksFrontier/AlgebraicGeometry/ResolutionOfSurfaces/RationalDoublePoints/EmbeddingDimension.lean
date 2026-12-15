@@ -138,19 +138,21 @@ three given above with `eE` in place of it.
 * [Stacks Project, Tag 0ATX](https://stacks.math.columbia.edu/tag/0ATX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing (CotangentSpace ResidueField maximalIdeal)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing (CotangentSpace ResidueField maximalIdeal)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
-  [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))]
+  [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))]
 
 /-! ### The degree of every integer twist -/
 
@@ -300,7 +302,7 @@ public theorem finrank_cotangentSpace_eq_three_of_finrank_cohomologyOverField_ne
 
 /-! ### The two readings of the embedding dimension -/
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **`dim_κ(𝔪ⁿ/𝔪ⁿ⁺¹) = 2n + 1` for every `n` is equivalent to `dim_κ(𝔪/𝔪²) = 3`.**
 
 The graded dimensions are `n · (dim_κ(𝔪/𝔪²) − 1) + 1` unconditionally
@@ -344,11 +346,11 @@ public theorem finrank_cotangentSpace_eq_three_of_exceptionalDualizingIso
     (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : ωA ≅ ModuleCat.of S.A S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX))
     (eE : exceptionalDualizingModule S.A ωX ≅ Stacks.Duality.dualizingSheafOverField
       (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
       (cohenMacaulayCurveSituationExceptionalDivisor S).f) :
@@ -377,11 +379,11 @@ section Discharged
 variable (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : ωA ≅ ModuleCat.of S.A S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (G : SheafOfModules.GeneratingSections
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX))
     (eE : exceptionalDualizingModule S.A ωX ≅ Stacks.Duality.dualizingSheafOverField
       (X := (cohenMacaulayCurveSituationExceptionalDivisor S).X)
       (cohenMacaulayCurveSituationExceptionalDivisor S).f)
@@ -429,3 +431,4 @@ end Discharged
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

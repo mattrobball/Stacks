@@ -104,18 +104,20 @@ not instances; they are supplied here as local instances, as
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
   AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A locally quasi-finite representable 1-morphism is locally of finite type.** Local
 quasi-finiteness of a morphism of algebraic spaces is local finite type together with a
@@ -158,9 +160,9 @@ theorem discreteTopology_points_fibre_of_isLocallyQuasiFinite
     DiscreteTopology
       (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.val
         (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.property) := by
-  have hQ : Bicategory.IsTwoFibreProduct
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS f g).underlying.swap :=
-    Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_underlying_algebraicStacks B S hS _
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g))
   obtain ⟨F, hF, ⟨eF⟩⟩ :=
@@ -172,7 +174,7 @@ theorem discreteTopology_points_fibre_of_isLocallyQuasiFinite
     (Space.locallyQuasiFiniteProperty B S hS) f.hom hf h
     (schemeFibredCategory B S hS K) g.hom
     (twoFibreProductSquareAlgebraicStacks B S hS f g).underlying.swap hQ F (yoneda.obj K) hF
-    (isAlgebraicSpace_yoneda B S hS K) eF (PresheafOfCategories.sliceElementsEquivalenceOver K)
+    (isAlgebraicSpace_yoneda B S hS K) eF (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver K)
   have hdF : DiscreteTopology (Space.points B S hS F) :=
     Space.discreteTopology_points_of_isLocallyQuasiFinite B S hS hF hK _ hm
   exact ((isHomeomorph_spacePointMap_representing B S hS F hF
@@ -188,8 +190,8 @@ theorem isLocallyOfFiniteType_and_discreteTopology_of_isLocallyQuasiFinite
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (h : IsLocallyQuasiFinite B S hS f.hom) :
     AlgebraicStacks.IsLocallyOfFiniteType B S hS f ∧
-      ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-        (toBase : Spec (.of k) ⟶ S)
+      ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
         (g : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴),
         DiscreteTopology
           (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.val
@@ -197,7 +199,7 @@ theorem isLocallyOfFiniteType_and_discreteTopology_of_isLocallyQuasiFinite
   ⟨isLocallyOfFiniteType_of_isLocallyQuasiFinite B S hS f hf h,
     fun k _ _hk _toBase g =>
       discreteTopology_points_fibre_of_isLocallyQuasiFinite B S hS f hf h _
-        (inferInstanceAs (Subsingleton (Spec (CommRingCat.of k)))) g⟩
+        (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)))) g⟩
 
 /-- **The field-valued fibres of a base change along a scheme atlas are fibres of `f`.** Let
 `a : U ⟶ 𝒴` be a 1-morphism out of an object of the site, let `V` represent the apex of the
@@ -211,8 +213,8 @@ The point `p` names a morphism `Spec(k) ⟶ U` of the site, hence a field-valued
 question is a representing presheaf of it by **Stacks 04SD**. -/
 theorem discreteTopology_points_pullback_representingMap
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (hfib : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (toBase : Spec (.of k) ⟶ S)
+    (hfib : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (g : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴),
       DiscreteTopology
         (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.val
@@ -220,16 +222,16 @@ theorem discreteTopology_points_pullback_representingMap
     (U : BigFppfOver B S hS) (a : schemeFibredCategory B S hS U ⟶ 𝒴.val)
     (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
     (eV : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt.val.p
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (p : Space.FieldValuedPoint B S hS (yoneda.obj U)) :
     DiscreteTopology (Space.points B S hS
       (Limits.pullback (yonedaEquiv.symm p.value)
         (representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
           (schemeFibredCategory B S hS U) V (yoneda.obj U) eV
-          (PresheafOfCategories.sliceElementsEquivalenceOver U)
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd))) := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd))) := by
   classical
   let _ := p.field
   set K : BigFppfOver B S hS :=
@@ -238,62 +240,62 @@ theorem discreteTopology_points_pullback_representingMap
   set c := schemeFibredCategoryMap B S hS b with hcdef
   set gK : schemeStack.{u, w} B S hS K ⟶ 𝒴 :=
     Bicategory.InducedBicategory.mkHom (c ≫ a) with hgKdef
-  have hD := CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+  have hD := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
     f.hom a c (c ≫ a) (Iso.refl _)
   have hdD := discreteTopology_points_congr B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS f gK).underlying
-    (CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} f.hom a c (c ≫ a) (Iso.refl _))
+    (CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} f.hom a c (c ≫ a) (Iso.refl _))
     (isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f gK))
     hD (hfib p.carrier p.contained p.toBase gK)
   have hdD' : DiscreteTopology (points B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c).pt.val
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c).pt.val
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom a).snd c).pt.property) := hdD
   obtain ⟨T, hT, ⟨eT⟩⟩ :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (schemeFibredCategory B S hS K) (schemeFibredCategory B S hS U)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
-      c (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
+      c (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       (isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS b) ⟨V, hV, ⟨eV⟩⟩
   have hdT : DiscreteTopology (Space.points B S hS T) :=
     ((isHomeomorph_spacePointMap_representing B S hS T hT
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c).pt
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c).pt
       eT).homeomorph _).symm.discreteTopology
   let _ : (twoFibreProductStructureFunctor B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
       (schemeFibredCategory B S hS K) (schemeFibredCategory B S hS U)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd
       c).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom a).snd c).pt.property.isFibered
   have eT' : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
         (schemeFibredCategory B S hS K) (schemeFibredCategory B S hS U)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c)
-      (presheafOfCategories (T ⋙ typeToCat)).p := eT
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p := eT
   have hiso := fibreProductIsoRepresenting B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).pt
     (schemeFibredCategory B S hS K) (schemeFibredCategory B S hS U)
     V (yoneda.obj K) (yoneda.obj U) eV
-    (PresheafOfCategories.sliceElementsEquivalenceOver K)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c T eT'
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver K)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).snd c T eT'
   rw [hcdef, representingMap_schemeFibredCategoryMap] at hiso
   have hyb : (yonedaEquiv.symm b : yoneda.obj K ⟶ yoneda.obj U) = yoneda.map b := by
     apply yonedaEquiv.injective
     rw [Equiv.apply_symm_apply, yonedaEquiv_yoneda_map]
   rw [hyb]
   exact Space.discreteTopology_points_of_isIso B S hS (Limits.pullbackSymmetry _ _).hom
-    (Space.discreteTopology_points_of_isIso B S hS (Presheaf.fibreProductIsoPullback _ _).hom
+    (Space.discreteTopology_points_of_isIso B S hS (CategoryTheory.Presheaf.fibreProductIsoPullback _ _).hom
       (Space.discreteTopology_points_of_isIso B S hS hiso.inv hdT))
 
 /-- **Stacks 06UA, the implication (2) ⟹ (1).** A 1-morphism of algebraic stacks over `S` which is
@@ -309,8 +311,8 @@ theorem isLocallyQuasiFinite_of_isLocallyOfFiniteType_of_discreteTopology
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
-    (hfib : ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (toBase : Spec (.of k) ⟶ S)
+    (hfib : ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (g : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴),
       DiscreteTopology
         (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.val
@@ -318,21 +320,21 @@ theorem isLocallyQuasiFinite_of_isLocallyOfFiniteType_of_discreteTopology
     IsLocallyQuasiFinite B S hS f.hom := by
   classical
   obtain ⟨U, a, harep, hess⟩ := exists_atlas_localEssSurj.{u, w} B S hS 𝒴
-  have hCswap : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a)
+  have hCswap : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a)
   obtain ⟨V, hV, ⟨eV⟩⟩ :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       𝒳.val 𝒴.val (schemeFibredCategory B S hS U) f.hom a
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap
       hCswap hf (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U)
   refine hasRelativeProperty_of_prop_representingMap_of_localEssSurj B S hS
     (Space.locallyQuasiFiniteProperty B S hS) 𝒳.val 𝒴.val (schemeFibredCategory B S hS U)
     f.hom a hf hess
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap hCswap
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap hCswap
     V (yoneda.obj U) hV (isAlgebraicSpace_yoneda B S hS U) eV
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) ?_
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) ?_
   have hP : Space.IsSmoothLocalOnSourceAndTarget B S hS
       (fun _ _ q => Space.IsLocallyOfFiniteType B S hS q) :=
     Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType B S hS
@@ -345,9 +347,9 @@ theorem isLocallyQuasiFinite_of_isLocallyOfFiniteType_of_discreteTopology
     𝒳.property 𝒴.property f.hom hf).1 hft
   have hmft := prop_representingMap_of_hasRelativeProperty.{u, u + 1} B S hS _ f.hom hf hrel
     (schemeFibredCategory B S hS U) a
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap hCswap
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom a).swap hCswap
     V (yoneda.obj U) hV (isAlgebraicSpace_yoneda B S hS U) eV
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
   exact (Space.isLocallyQuasiFinite_iff_forall_discreteTopology_fibre B S hS hV
     (isAlgebraicSpace_yoneda B S hS U) _ hmft).2
     (fun p => discreteTopology_points_pullback_representingMap B S hS f hfib U a V hV eV p)
@@ -364,8 +366,8 @@ theorem isLocallyQuasiFinite_iff_isLocallyOfFiniteType_and_discreteTopology
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom) :
     IsLocallyQuasiFinite B S hS f.hom ↔
       (AlgebraicStacks.IsLocallyOfFiniteType B S hS f ∧
-        ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-          (toBase : Spec (.of k) ⟶ S)
+        ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+          (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
           (g : schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴),
           DiscreteTopology
             (points B S hS (twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val.val
@@ -377,3 +379,4 @@ theorem isLocallyQuasiFinite_iff_isLocallyOfFiniteType_and_discreteTopology
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

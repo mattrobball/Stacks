@@ -42,11 +42,11 @@ namespace Dualizing
 For a bijective ring map `φ : A → B` of Noetherian local rings, restriction of scalars along `φ`
 is extension of scalars along `φ⁻¹`, a flat local map carrying the maximal ideal onto the maximal
 ideal, so [Stacks, Tag 0AWD] applies. -/
-theorem isNormalizedDualizingComplex_restrictScalars_of_bijective {A B : Type u} [CommRing A]
+theorem _root_.Stacks.Dualizing.isNormalizedDualizingComplex_restrictScalars_of_bijective {A B : Type u} [CommRing A]
     [CommRing B] [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     (φ : A →+* B) (hφ : Function.Bijective φ) (M : DerivedCategory (ModuleCat.{u} B))
-    (hM : IsNormalizedDualizingComplex.{u, u} M) :
-    IsNormalizedDualizingComplex.{u, u}
+    (hM : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} M) :
+    Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u}
       ((ModuleCat.restrictScalars.{u} φ).mapDerivedCategory.obj M) := by
   let e : A ≃+* B := RingEquiv.ofBijective φ hφ
   let : Algebra B A := e.symm.toRingHom.toAlgebra
@@ -55,14 +55,14 @@ theorem isNormalizedDualizingComplex_restrictScalars_of_bijective {A B : Type u}
   have : IsLocalHom (algebraMap B A) := IsLocalHom.of_surjective _ e.symm.surjective
   have hmax : (IsLocalRing.maximalIdeal B).map (algebraMap B A) = IsLocalRing.maximalIdeal A :=
     IsLocalRing.map_ringEquiv_maximalIdeal e.symm
-  have h := isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u} hmax M hM
+  have h := Stacks.Dualizing.isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u} hmax M hM
   let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (algebraMap B A)) :=
-    extendScalars_preservesFiniteLimits_of_flat' _ hflat
+    Stacks.extendScalars_preservesFiniteLimits_of_flat' _ hflat
   have eF : ModuleCat.extendScalars.{u, u, u} (algebraMap B A) ≅
       ModuleCat.restrictScalars.{u} φ :=
     Stacks.Duality.extendScalarsSymmIsoRestrictScalars e ≪≫
       ModuleCat.restrictScalarsCongr (by ext; rfl)
-  exact (isNormalizedDualizingComplex_congr.{u, u}
+  exact (Stacks.Dualizing.isNormalizedDualizingComplex_congr.{u, u}
     ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ eF).app M)).mp h
 
 end Dualizing

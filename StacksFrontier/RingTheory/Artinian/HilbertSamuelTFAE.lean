@@ -79,14 +79,14 @@ open Stacks.Artinian.Characterizations
 
 /-- A nonzero commutative ring is Artinian if and only if it is Noetherian of Krull dimension
 `0`. -/
-theorem isArtinianRing_iff_isNoetherianRing_and_ringKrullDim_eq_zero (R : Type*) [CommRing R]
+theorem _root_.Stacks.isArtinianRing_iff_isNoetherianRing_and_ringKrullDim_eq_zero (R : Type*) [CommRing R]
     [Nontrivial R] : IsArtinianRing R ↔ IsNoetherianRing R ∧ ringKrullDim R = 0 :=
   isArtinianRing_iff_isNoetherianRing_krullDimLE_zero.trans
     (and_congr_right' ringKrullDimZero_iff_ringKrullDim_eq_zero)
 
 /-- Item (2) of Tag 00KJ read with the literal `dim(R) = 0` is false: the zero ring is Artinian,
 but its Krull dimension is `⊥ = -∞`. -/
-theorem not_forall_isArtinianRing_imp_ringKrullDim_eq_zero :
+theorem _root_.Stacks.not_forall_isArtinianRing_imp_ringKrullDim_eq_zero :
     ¬ ∀ (R : Type) [CommRing R], IsArtinianRing R → ringKrullDim R = 0 := by
   intro h
   have h0 := h PUnit inferInstance
@@ -108,7 +108,7 @@ ring (`isArtinianRing_iff_isNoetherianRing_and_ringKrullDim_eq_zero`) and the co
 the zero ring, whose dimension is `-∞` by Topology, Definition 0055. In (7), `d(R_i)` is
 `Module.hilbertSamuelDegree` of Definition 00KA. A finite product of local rings is a finite
 index type and a ring isomorphism `R ≃+* ∀ i, S i`."]
-theorem isArtinianRing_tfae_hilbertSamuelDegree (R : Type u) [CommRing R] :
+theorem _root_.Stacks.isArtinianRing_tfae_hilbertSamuelDegree (R : Type u) [CommRing R] :
     List.TFAE
       [ IsArtinianRing R,
         IsNoetherianRing R ∧ Ring.KrullDimLE 0 R,
@@ -121,7 +121,7 @@ theorem isArtinianRing_tfae_hilbertSamuelDegree (R : Type u) [CommRing R] :
             Nonempty (R ≃+* ∀ i, S i),
         ∃ (ι : Type u) (_ : Finite ι) (S : ι → Type u) (_ : ∀ i, CommRing (S i))
           (_ : ∀ i, IsLocalRing (S i)),
-          (∀ i, IsNoetherianRing (S i) ∧ Module.hilbertSamuelDegree (S i) (S i) = 0) ∧
+          (∀ i, IsNoetherianRing (S i) ∧ Stacks.Module.hilbertSamuelDegree (S i) (S i) = 0) ∧
             Nonempty (R ≃+* ∀ i, S i),
         ∃ (ι : Type u) (_ : Finite ι) (S : ι → Type u) (_ : ∀ i, CommRing (S i))
           (_ : ∀ i, IsLocalRing (S i)),
@@ -146,15 +146,15 @@ theorem isArtinianRing_tfae_hilbertSamuelDegree (R : Type u) [CommRing R] :
       fun S _ _ ↦ and_congr_right' (krullDimLE_zero_iff_ringKrullDim_eq_zero S).symm
   have e7 : (∃ (ι : Type u) (_ : Finite ι) (S : ι → Type u) (_ : ∀ i, CommRing (S i))
       (_ : ∀ i, IsLocalRing (S i)),
-      (∀ i, IsNoetherianRing (S i) ∧ Module.hilbertSamuelDegree (S i) (S i) = 0) ∧
+      (∀ i, IsNoetherianRing (S i) ∧ Stacks.Module.hilbertSamuelDegree (S i) (S i) = 0) ∧
         Nonempty (R ≃+* ∀ i, S i)) =
       (∃ (ι : Type u) (_ : Finite ι) (S : ι → Type u) (_ : ∀ i, CommRing (S i))
         (_ : ∀ i, IsLocalRing (S i)), (∀ i, IsFiniteLength (S i) (S i)) ∧
           Nonempty (R ≃+* ∀ i, S i)) :=
     propext <| exists_pi_isLocalRing_congr
-      (fun S _ _ ↦ IsNoetherianRing S ∧ Module.hilbertSamuelDegree S S = 0)
+      (fun S _ _ ↦ IsNoetherianRing S ∧ Stacks.Module.hilbertSamuelDegree S S = 0)
       (fun S _ _ ↦ IsFiniteLength S S)
       fun S _ _ ↦ (isArtinianRing_iff_isNoetherianRing_and_hilbertSamuelDegree_eq_zero S).symm.trans
         (isArtinianRing_iff_isFiniteLength S)
   rw [e5, e6, e7]
-  exact isArtinianRing_tfae R
+  exact Stacks.isArtinianRing_tfae R

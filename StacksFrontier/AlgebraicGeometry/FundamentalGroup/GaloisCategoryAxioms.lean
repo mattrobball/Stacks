@@ -48,6 +48,6 @@ are one constant.
 
 namespace Stacks.FundamentalGroup
 
-export CategoryTheory (IsGaloisCategory isInitial_iff_isEmpty_fiber)
+export _root_.Stacks.CategoryTheory (IsGaloisCategory isInitial_iff_isEmpty_fiber)
 
 end Stacks.FundamentalGroup

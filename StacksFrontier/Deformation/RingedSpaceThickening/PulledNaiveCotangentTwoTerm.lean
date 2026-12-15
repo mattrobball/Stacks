@@ -59,11 +59,12 @@ category is known sends instance search off with the universes of the ringed spa
   the naive cotangent complex.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
 open Stacks.SheafOfModules (towerExtendScalars inverseImageMiddleRing ringedSpaceStructureMap
   inverseImageBaseRingOnMiddle canonicalConormalSequence pulledNaiveCotangentComplex)
 
@@ -90,7 +91,7 @@ def NaiveCotangentTwoTerm.ofIso (P : NaiveCotangentTwoTerm single) {Z : D} (e : 
   obj := Z
   incl := P.incl ≫ e.inv
   proj := e.hom ≫ P.proj
-  distinguished := mk_mem_distTriang_of_iso_obj₃ _ P.distinguished e
+  distinguished := CategoryTheory.Pretriangulated.mk_mem_distTriang_of_iso_obj₃ _ P.distinguished e
 
 namespace NaiveCotangentTwoTerm
 
@@ -217,3 +218,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

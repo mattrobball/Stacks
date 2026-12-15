@@ -57,6 +57,7 @@ derived global sections of a space over `Spec A`, respectively over `Spec Aₙ`.
 * [Stacks Project, Tag 0DIP](https://stacks.math.columbia.edu/tag/0DIP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
@@ -73,12 +74,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -86,8 +88,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 affine. -/
 instance isAffine_toScheme_limitBaseObject (F : ℕᵒᵖ ⥤ CommRingCat.{u}) (B : BigFppfSite.{u})
     (hS : B.Contains (limitBase F)) :
-    IsAffine ((BigFppfOver.toScheme B (limitBase F) hS).obj (limitBaseObject F B hS)) :=
-  inferInstanceAs (IsAffine (limitBase F))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (limitBase F) hS).obj (limitBaseObject F B hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (limitBase F))
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -348,7 +350,7 @@ theorem isIso_etaleStageSections_map_coheratorLimitPullbackMap
   have hT₂ := (derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
     (D.etaleStageBaseProjection j n)).map_distinguished _ hT₁
   have hz := isZero_etaleStageSections_of_isZero hj n Z hZq hZ
-  have h := Functor.isIso_map_mor₁_of_isZero_map_obj₃
+  have h := CategoryTheory.Functor.isIso_map_mor₁_of_isZero_map_obj₃
     (representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
       (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)) _ hT₂ hz
   exact h
@@ -477,3 +479,5 @@ end Coherator
 end SeparatedDerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

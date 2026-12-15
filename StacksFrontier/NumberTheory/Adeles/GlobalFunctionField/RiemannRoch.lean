@@ -31,7 +31,7 @@ open Polynomial IntermediateField WithZero
 universe u
 
 /-- For subgroups `H ⊓ B ≤ H ⊓ B'`: `#(H ⊓ B') = #(H ⊓ B) · [H ⊓ B' : H ⊓ B]`. -/
-public theorem AddSubgroup.card_inf_eq_card_inf_mul_relIndex {G : Type*} [AddGroup G]
+public theorem _root_.Stacks.AddSubgroup.card_inf_eq_card_inf_mul_relIndex {G : Type*} [AddGroup G]
     (H : AddSubgroup G) {B B' : AddSubgroup G} (hB : B ≤ B') :
     Nat.card ↥(H ⊓ B') = Nat.card ↥(H ⊓ B) * (H ⊓ B).relIndex (H ⊓ B') := by
   have hHB : H ⊓ B ≤ H ⊓ B' := inf_le_inf_left _ hB
@@ -40,7 +40,7 @@ public theorem AddSubgroup.card_inf_eq_card_inf_mul_relIndex {G : Type*} [AddGro
 
 /-- For subgroups `H` and `B ≤ B'` of an abelian group:
 `[B' : B] = [H ⊓ B' : H ⊓ B] · [H ⊔ B' : H ⊔ B]`. -/
-public theorem AddSubgroup.relIndex_eq_relIndex_inf_mul_relIndex_sup {G : Type*} [AddCommGroup G]
+public theorem _root_.Stacks.AddSubgroup.relIndex_eq_relIndex_inf_mul_relIndex_sup {G : Type*} [AddCommGroup G]
     (H : AddSubgroup G) {B B' : AddSubgroup G} (hB : B ≤ B') :
     B.relIndex B' = (H ⊓ B).relIndex (H ⊓ B') * (H ⊔ B).relIndex (H ⊔ B') := by
   set C := H ⊓ B'
@@ -65,17 +65,17 @@ public theorem AddSubgroup.relIndex_eq_relIndex_inf_mul_relIndex_sup {G : Type*}
 
 /-- An index identity for subgroups `H` and `B ≤ B'` of an abelian group:
 `#(H ⊓ B') · [G : H ⊔ B] = [B' : B] · #(H ⊓ B) · [G : H ⊔ B']`. -/
-public theorem AddSubgroup.card_inf_mul_index_sup {G : Type*} [AddCommGroup G]
+public theorem _root_.Stacks.AddSubgroup.card_inf_mul_index_sup {G : Type*} [AddCommGroup G]
     (H : AddSubgroup G) {B B' : AddSubgroup G} (hB : B ≤ B') :
     Nat.card ↥(H ⊓ B') * (H ⊔ B).index = B.relIndex B' * Nat.card ↥(H ⊓ B) * (H ⊔ B').index := by
-  rw [AddSubgroup.card_inf_eq_card_inf_mul_relIndex H hB,
+  rw [Stacks.AddSubgroup.card_inf_eq_card_inf_mul_relIndex H hB,
     ← AddSubgroup.relIndex_mul_index (sup_le_sup_left hB _),
-    AddSubgroup.relIndex_eq_relIndex_inf_mul_relIndex_sup H hB]
+    Stacks.AddSubgroup.relIndex_eq_relIndex_inf_mul_relIndex_sup H hB]
   ring
 
 /-- If `G` is the directed union of subgroups `X ⊇ C` with `[X : C] ≤ M` (and finite), then
 `[G : C] ≤ M`. -/
-public theorem AddSubgroup.index_le_of_forall_finset {G : Type*} [AddGroup G] (C : AddSubgroup G)
+public theorem _root_.Stacks.AddSubgroup.index_le_of_forall_finset {G : Type*} [AddGroup G] (C : AddSubgroup G)
     (M : ℕ) (hdir : ∀ s : Finset G, ∃ X : AddSubgroup G, C ≤ X ∧ (∀ g ∈ s, g ∈ X) ∧
       C.relIndex X ≠ 0 ∧ C.relIndex X ≤ M) :
     C.index ≠ 0 ∧ C.index ≤ M := by

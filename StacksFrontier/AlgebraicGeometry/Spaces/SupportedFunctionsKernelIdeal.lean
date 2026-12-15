@@ -61,17 +61,19 @@ above the base-changed chart vanishes
 * [Stacks Project, Tag 0859](https://stacks.math.columbia.edu/tag/0859)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `s` be a regular function on an étale chart `U` of `W` supported on the closed set `T`,
 and let `p : a ⟶ U` be a morphism of the site, not necessarily étale over `W`, such that no point
@@ -84,7 +86,7 @@ theorem eq_zero_of_sectionSupportedIn_of_range_subset_compl
       (SheafOfModules.unit (structureRingSheaf B S hS W)) U s)
     {a : BigFppfOver B S hS} (p : a ⟶ (SmallEtale.toOver B S hS W.obj).obj U)
     (hp : Set.range (pointsMap B S hS (yoneda.obj a) (yoneda.map p ≫ U.obj.hom)) ⊆ Tᶜ) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom s = 0 := by
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom s = 0 := by
   obtain ⟨U₀, i, hioi, hirange⟩ := exists_openSubchart B S hS W U
     (pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS W.obj).obj U)) U.obj.hom ⁻¹' Tᶜ)
     (hT.isOpen_compl.preimage ((pointTopologyFamily B S hS).continuous
@@ -124,10 +126,10 @@ theorem eq_zero_of_sectionSupportedIn_of_range_subset_compl
   exact ker_le_ker_comp B S hS p' ((SmallEtale.toOver B S hS W.obj).map i) hzero
 
 private theorem gamma_map_comp_apply {T₁ T₂ T₃ : BigFppfOver B S hS} (m : T₁ ⟶ T₂) (n : T₂ ⟶ T₃)
-    (x : ToType (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₃)))) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom x =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom x) := by
+    (x : ToType (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T₃)))) :
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (m ≫ n)).op).hom x =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom x) := by
   rw [Functor.map_comp, op_comp, Functor.map_comp]
   rfl
 
@@ -146,11 +148,11 @@ theorem sectionSupportedIn_gamma_map_of_comp_eq
     (hk : yoneda.map k ≫ U.obj.hom = V.obj.hom ≫ n.hom) :
     SectionSupportedIn B S hS W'.obj W'.property (pointsMap B S hS W'.obj n.hom ⁻¹' T)
       (SheafOfModules.unit (structureRingSheaf B S hS W')) V
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s) := by
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom s) := by
   refine sectionSupportedIn_of_restrict_eq_zero_of_imageInOpen B S hS W' _
     (hT.preimage ((pointTopologyFamily B S hS).continuous W'.property W.property n.hom)) _ V _
     fun V₀ i hi => ?_
-  have h0 : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have h0 : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS W'.obj).map i ≫ k)).op).hom s = 0 := by
     refine eq_zero_of_sectionSupportedIn_of_range_subset_compl B S hS W T hT U s hs _ ?_
     rintro y ⟨z, rfl⟩
@@ -190,3 +192,4 @@ theorem supportedSectionsSubmodule_le_kernelIdealSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

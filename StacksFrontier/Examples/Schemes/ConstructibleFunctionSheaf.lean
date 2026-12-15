@@ -368,14 +368,14 @@ private lemma constructibleFunctionQuotient_nontrivial_spec
     ⟨(⊥ : PrimeSpectrum R), hf⟩ ⟨x, not_not_intro hx⟩
 
 private lemma exists_nonzero_constructibleFunctionQuotient
-    (B : BigEtaleSite.{u}) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) :
     ∃ X : B.Scheme, Nontrivial (ConstructibleFunctionQuotient X.obj) := by
   let R := ULift.{u} ℤ
   let q : R →+* ZMod 2 := (Int.castRingHom (ZMod 2)).comp ULift.ringEquiv.toRingHom
   let x : PrimeSpectrum R := PrimeSpectrum.comap q ⊥
   have hX : B.Contains (Spec (.of R)) := by
-    change (Spec (.of R)).size < B.cutoff
-    rw [Scheme.size_Spec]
+    change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     simpa [R] using B.aleph0_lt_cutoff
   refine ⟨B.obj (Spec (.of R)) hX,
     constructibleFunctionQuotient_nontrivial_spec R 2 ?_ x ?_⟩
@@ -619,7 +619,7 @@ private lemma constructibleFunctionQuotientSmallSheaf_spec_field_isZero
   exact Function.Injective.subsingleton (f := ULift.up.{u + 1}) ULift.up_injective
 
 private lemma exists_nonzero_constructibleFunctionQuotientSmallSheaf
-    (B : BigEtaleSite.{u}) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) :
     ∃ X : B.Scheme, ¬ IsZero (constructibleFunctionQuotientSmallSheaf.obj.obj
       (Opposite.op X.obj)) := by
   obtain ⟨X, hX⟩ := exists_nonzero_constructibleFunctionQuotient B
@@ -636,7 +636,7 @@ private lemma exists_nonzero_constructibleFunctionQuotientSmallSheaf
     (Opposite.op X.obj)) inferInstance
 
 private lemma isSheaf_restrict_bigEtaleSite
-    (B : BigEtaleSite.{u}) {A : Type*} [Category A]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {A : Type*} [Category A]
     (F : Sheaf Scheme.etaleTopology.{u} A) :
     Presheaf.IsSheaf B.topology (B.inclusion.op ⋙ F.obj) := by
   let : CreatesLimitsOfShape WalkingCospan B.inclusion :=
@@ -646,7 +646,7 @@ private lemma isSheaf_restrict_bigEtaleSite
           (E.map WalkingCospan.Hom.inr)
         exact createsLimitFullSubcategoryInclusion' D
           ((IsLimit.postcomposeInvEquiv (diagramIsoCospan E) t).symm (limit.isLimit _))
-          (Scheme.size_pullback_lt _ _ (D.obj .left).property (D.obj .right).property) }
+          (AlgebraicGeometry.Scheme.size_pullback_lt _ _ (D.obj .left).property (D.obj .right).property) }
   have : HasPullbacks B.Scheme :=
     hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape B.inclusion
   have : PreservesLimitsOfShape WalkingCospan B.inclusion := inferInstance
@@ -657,7 +657,7 @@ private lemma isSheaf_restrict_bigEtaleSite
   have hle : B.precoverage ≤ K := by
     intro X R hR
     obtain ⟨𝒰, rfl, h𝒰⟩ := (B.mem_precoverage_iff).mp hR
-    have h := BigEtaleSite.IsCovering.etale h𝒰
+    have h := AlgebraicGeometry.BigEtaleSite.IsCovering.etale h𝒰
     change 𝒰.presieve₀.map B.inclusion ∈ Scheme.etalePrecoverage _
     change (𝒰.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _ at h
     simpa only [PreZeroHypercover.presieve₀_map] using h
@@ -665,7 +665,7 @@ private lemma isSheaf_restrict_bigEtaleSite
     (B.inclusion.op_comp_isSheaf K.toGrothendieck Scheme.etaleTopology F)
 
 private noncomputable def constructibleFunctionQuotientBigEtaleSheaf
-    (B : BigEtaleSite.{u}) : Sheaf B.topology AddCommGrpCat.{u} :=
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) : Sheaf B.topology AddCommGrpCat.{u} :=
   ⟨B.inclusion.op ⋙ constructibleFunctionQuotientSmallSheaf.obj,
     isSheaf_restrict_bigEtaleSite B constructibleFunctionQuotientSmallSheaf⟩
 
@@ -808,14 +808,14 @@ private lemma exists_finite_affine_etale_refinement
     fun i => inferInstanceAs (IsAffine ((𝒰.X i.val.1).affineCover.X i.val.2)),
     fun i => R.val.downward_closed (h𝒰 _ _ ⟨i.val.1⟩) ((𝒰.X i.val.1).affineCover.f i.val.2)⟩
 
-attribute [local instance] isLocallySurjective_toSheafify isLocallyInjective_toSheafify
+attribute [local instance] AlgebraicGeometry.isLocallySurjective_toSheafify AlgebraicGeometry.isLocallyInjective_toSheafify
 
 private theorem limitPreserving_sheafify_of_cover_descent
     {C : Type z} [Category.{z'} C] [HasPullbacks C]
     (T : C ⥤ Scheme.{u}) [PreservesLimitsOfShape WalkingCospan T]
     (J : GrothendieckTopology C)
-    (hdesc : AffineCoversDescend.{u, w, w'} T J)
-    (hfin : FiniteAffineRefinements T J)
+    (hdesc : AlgebraicGeometry.AffineCoversDescend.{u, w, w'} T J)
+    (hfin : AlgebraicGeometry.FiniteAffineRefinements T J)
     (F : Cᵒᵖ ⥤ Type v) [UnivLE.{max z z', v}]
     (hF : AlgebraicGeometry.LimitPreserving.{u, v, w, w', z} T F) :
     AlgebraicGeometry.LimitPreserving.{u, v, w, w', z} T (J.sheafify F) := by
@@ -823,13 +823,13 @@ private theorem limitPreserving_sheafify_of_cover_descent
   let η := J.toSheafify F
   have hG : Presieve.IsSheaf J G :=
     (isSheaf_iff_isSheaf_of_type J G).mp (J.sheafify_isSheaf F)
-  have hη : ImagesEventuallyEqual.{u, v, w, w'} T η :=
-    images_eventually_equal_of_locally_injective T J hdesc η hG hF
-  have hinj : ImagesEventuallyEqual.{u, v, w, w'} T (𝟙 G) :=
-    images_eventually_equal_of_locally_surjective T J hfin η hG hη
+  have hη : AlgebraicGeometry.ImagesEventuallyEqual.{u, v, w, w'} T η :=
+    AlgebraicGeometry.images_eventually_equal_of_locally_injective T J hdesc η hG hF
+  have hinj : AlgebraicGeometry.ImagesEventuallyEqual.{u, v, w, w'} T (𝟙 G) :=
+    AlgebraicGeometry.images_eventually_equal_of_locally_surjective T J hfin η hG hη
   intro I _ _ D c hc hD hC
-  exact isColimit_mapCocone_of_exists_of_eventually_eq G D c
-    (exists_sheaf_section_at_stage T J hdesc η hG hF hinj D c hc hD hC)
+  exact AlgebraicGeometry.isColimit_mapCocone_of_exists_of_eventually_eq G D c
+    (AlgebraicGeometry.exists_sheaf_section_at_stage T J hdesc η hG hF hinj D c hc hD hC)
     (hinj I D c hc hD hC)
 
 /-- The `ULift`-reindexed presieve of an étale cover generates a covering sieve. -/
@@ -841,7 +841,7 @@ private lemma generate_reindex_mem_toGrothendieck {X : Scheme.{u}}
   exact Precoverage.generate_mem_toGrothendieck 𝒱.mem₀
 
 private theorem finiteAffineRefinements_etale :
-    FiniteAffineRefinements (𝟭 Scheme.{u}) Scheme.etaleTopology := by
+    AlgebraicGeometry.FiniteAffineRefinements (𝟭 Scheme.{u}) Scheme.etaleTopology := by
   intro X hX R
   let : IsAffine X := hX
   obtain ⟨𝒱, hfin, haff, hR⟩ := exists_finite_affine_etale_refinement X R
@@ -853,7 +853,7 @@ private theorem finiteAffineRefinements_etale :
   · exact generate_reindex_mem_toGrothendieck 𝒱
 
 private theorem affineCoversDescend_etale [UnivLE.{max v w, u}] :
-    AffineCoversDescend.{u, v, w} (𝟭 Scheme.{u}) Scheme.etaleTopology := by
+    AlgebraicGeometry.AffineCoversDescend.{u, v, w} (𝟭 Scheme.{u}) Scheme.etaleTopology := by
   classical
   intro I _ _ D c hc hD hC R
   let : IsAffine c.pt := hC
@@ -1005,29 +1005,29 @@ private lemma isBasis_preimage_isAffineOpenGen {I : Type v} [Category.{w} I]
   obtain ⟨_, ⟨V, hV : IsAffineOpen V, rfl⟩, hxV, -⟩ :=
     (D.obj i).isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (c.π.app i x)) isOpen_univ
-  have (j : Over i) : IsAffine ((EventualLimit.preimageDiagram D i V).obj j) := hV.preimage _
-  have (j : (Over i)ᵒᵖ) : IsAffine ((EventualLimit.preimageDiagram D i V).op.obj j).unop :=
+  have (j : Over i) : IsAffine ((AlgebraicGeometry.EventualLimit.preimageDiagram D i V).obj j) := hV.preimage _
+  have (j : (Over i)ᵒᵖ) : IsAffine ((AlgebraicGeometry.EventualLimit.preimageDiagram D i V).op.obj j).unop :=
     hV.preimage _
-  have : PreservesColimit (EventualLimit.preimageDiagram D i V).op Scheme.Γ :=
-    AlgebraicGeometry.preservesColimit_Γ (D := (EventualLimit.preimageDiagram D i V).op)
-  have hΓ : IsColimit (Scheme.Γ.mapCocone (EventualLimit.preimageCone D c i V).op) :=
-    isColimitOfPreserves Scheme.Γ (EventualLimit.isLimitPreimageCone D c hc i V).op
+  have : PreservesColimit (AlgebraicGeometry.EventualLimit.preimageDiagram D i V).op Scheme.Γ :=
+    AlgebraicGeometry.preservesColimit_Γ (D := (AlgebraicGeometry.EventualLimit.preimageDiagram D i V).op)
+  have hΓ : IsColimit (Scheme.Γ.mapCocone (AlgebraicGeometry.EventualLimit.preimageCone D c i V).op) :=
+    isColimitOfPreserves Scheme.Γ (AlgebraicGeometry.EventualLimit.isLimitPreimageCone D c hc i V).op
   obtain ⟨r, hrU, hxr⟩ := IsAffineOpen.exists_basicOpen_le
-    (Scheme.isAffine_of_isLimit _ (EventualLimit.isLimitPreimageCone D c hc i V)) (V := U)
+    (Scheme.isAffine_of_isLimit _ (AlgebraicGeometry.EventualLimit.isLimitPreimageCone D c hc i V)) (V := U)
     ⟨x, hxU⟩ hxV
   obtain ⟨j, s, hs⟩ := jointly_surjective_of_isColimit_commRing
-    ((EventualLimit.preimageDiagram D i V).op ⋙ Scheme.Γ)
-    (Scheme.Γ.mapCocone (EventualLimit.preimageCone D c i V).op)
+    ((AlgebraicGeometry.EventualLimit.preimageDiagram D i V).op ⋙ Scheme.Γ)
+    (Scheme.Γ.mapCocone (AlgebraicGeometry.EventualLimit.preimageCone D c i V).op)
     hΓ ((c.π.app i ⁻¹ᵁ V).topIso.inv r)
   obtain ⟨s, rfl⟩ := (D.map j.unop.hom ⁻¹ᵁ V).topIso.symm.commRingCatIsoToRingEquiv.surjective s
   have h : c.π.app j.unop.left ⁻¹ᵁ D.map j.unop.hom ⁻¹ᵁ V = c.π.app i ⁻¹ᵁ V :=
     congr($(c.w j.unop.hom) ⁻¹ᵁ V)
   have hres : r = (c.π.app j.unop.left).appLE (D.map j.unop.hom ⁻¹ᵁ V)
       (c.π.app i ⁻¹ᵁ V) h.ge s := by
-    convert! show r = ((topIso _).inv ≫ ((EventualLimit.preimageCone D c i V).π.app j.unop).appTop ≫
+    convert! show r = ((topIso _).inv ≫ ((AlgebraicGeometry.EventualLimit.preimageCone D c i V).π.app j.unop).appTop ≫
       (topIso _).hom) s from
       (c.π.app i ⁻¹ᵁ V).topIso.commRingCatIsoToRingEquiv.symm_apply_eq.mp hs.symm using 3
-    simp only [EventualLimit.preimageCone]
+    simp only [AlgebraicGeometry.EventualLimit.preimageCone]
     exact appLE_eq_topIso_inv_comp_resLE_appTop _ _ _ _
   refine ⟨_, ⟨j.unop.left, _, (hV.preimage _).basicOpen s, rfl⟩, ?_⟩
   simp only [Functor.const_obj_obj, Scheme.preimage_basicOpen] at hres ⊢
@@ -1202,7 +1202,8 @@ private lemma exists_constructible_preimage_empty_of_affine_limit
   obtain ⟨j, a, ha⟩ :=
     SpectralLimits.exists_map_preimage_subset_of_preimage_limit_π_subset F
       hspectral (fun a => (D.map a).isSpectralMap) i S ∅
-      hS.isClosed_constructibleTopology
+      (@Stacks.Topology.IsConstructible.isClosed_constructibleTopology
+        (D.obj i) inferInstance (hspectral i) S hS)
       (@isOpen_empty (D.obj i) (constructibleTopology (D.obj i))) fun x hx =>
         h.subset (show e.inv x ∈ (c.π.app i) ⁻¹' S from
           Set.mem_preimage.mpr (by rw [he x]; exact hx))
@@ -1320,7 +1321,7 @@ private theorem limitPreserving_constructibleFunctionQuotientPresheaf
       (𝟭 Scheme.{u})
       (constructibleFunctionQuotientPresheaf ⋙ forget AddCommGrpCat.{u}) := by
   intro I _ _ D c hc hD hC
-  apply isColimit_mapCocone_of_exists_of_eventually_eq
+  apply AlgebraicGeometry.isColimit_mapCocone_of_exists_of_eventually_eq
   · intro x
     induction x using Quotient.inductionOn with
     | h f =>
@@ -1348,7 +1349,7 @@ private theorem limitPreserving_constructibleFunctionQuotientPresheaf_ulift
   intro I _ _ D c hc hD hC
   obtain ⟨h⟩ := limitPreserving_constructibleFunctionQuotientPresheaf
     hcon hloc I D c hc hD hC
-  apply isColimit_mapCocone_of_exists_of_eventually_eq
+  apply AlgebraicGeometry.isColimit_mapCocone_of_exists_of_eventually_eq
   · intro x
     obtain ⟨i, y, hy⟩ := Types.jointly_surjective_of_isColimit h x.down
     exact ⟨i.unop, ULift.up y, congrArg ULift.up hy⟩
@@ -1374,7 +1375,7 @@ private theorem limitPreserving_constructibleFunctionQuotientSheaf_of_typeSheafi
   exact ⟨IsColimit.mapCoconeEquiv e hcol⟩
 
 private lemma limitPreserving_bigEtaleSheaf_of_limitPreserving_sheafification
-    (B : BigEtaleSite.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
     (h : AlgebraicGeometry.LimitPreserving.{u, u + 1, v, w, u + 1, u}
       (𝟭 Scheme.{u}) (constructibleFunctionQuotientSheaf.obj ⋙
         forget AddCommGrpCat.{u + 1})) :
@@ -1389,10 +1390,10 @@ private lemma limitPreserving_bigEtaleSheaf_of_limitPreserving_sheafification
     (IsColimit.mapCoconeEquiv e.symm hcol)⟩
 
 private theorem limitPreserving_bigEtaleSheaf_of_descent
-    (B : BigEtaleSite.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hcon : ConstructibleFunctionDescent.{u, v, w})
     (hloc : LocallyConstantFunctionDescent.{u, v, w})
-    (hcover : AffineCoversDescend.{u, v, w}
+    (hcover : AlgebraicGeometry.AffineCoversDescend.{u, v, w}
       (𝟭 Scheme.{u}) Scheme.etaleTopology) :
     AlgebraicGeometry.LimitPreserving.{u, u, v, w, u + 1, u}
       B.inclusion ((constructibleFunctionQuotientBigEtaleSheaf B).obj ⋙
@@ -1410,7 +1411,7 @@ private theorem limitPreserving_bigEtaleSheaf_of_descent
     (plusPlusIsoSheafify Scheme.etaleTopology (Type (u + 1)) P) hcol⟩
 
 private theorem limitPreserving_constructibleFunctionQuotientBigEtaleSheaf
-    (B : BigEtaleSite.{u}) [UnivLE.{max v w, u}] :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) [UnivLE.{max v w, u}] :
     AlgebraicGeometry.LimitPreserving.{u, u, v, w, u + 1, u}
       B.inclusion ((constructibleFunctionQuotientBigEtaleSheaf B).obj ⋙
         forget AddCommGrpCat.{u}) :=
@@ -1421,7 +1422,7 @@ private theorem limitPreserving_constructibleFunctionQuotientBigEtaleSheaf
 and whose restriction maps along thickenings are isomorphisms. -/
 @[stacks 05LH]
 public theorem exists_nonzero_limitPreserving_sheaf_vanishing_on_fields
-    (B : BigEtaleSite.{u}) [UnivLE.{max v w, u}] :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) [UnivLE.{max v w, u}] :
     ∃ G : Sheaf B.topology AddCommGrpCat.{u},
       (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))),
         IsZero (G.obj.obj (Opposite.op (B.obj (Spec (.of k)) hk)))) ∧

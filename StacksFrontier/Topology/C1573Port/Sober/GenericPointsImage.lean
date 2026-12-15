@@ -24,6 +24,7 @@ For the inverse-limit topology on a space `X`, the infimum of the topologies ind
   paragraph.
 -/
 
+namespace Stacks
 namespace C1573
 end C1573
 
@@ -33,7 +34,7 @@ open Topology
 
 section
 
-open _root_.C1573
+open _root_.Stacks.C1573
 variable {X : Type*} [TopologicalSpace X]
 
 /-- **Generic points of irreducible components are incomparable.** In a `T₀` space, a generic
@@ -86,7 +87,7 @@ theorem C1573.dense_preimage_of_finite_of_closure_eq_univ {Y : Type*} [Topologic
 
 end
 
-open _root_.C1573
+open _root_.Stacks.C1573
 /-- **Specialization in an inverse-limit topology.** If the topology of `X` is the infimum of the
 topologies induced by maps `p i : X ⟶ Y i`, then `y` specializes to `x` as soon as every `p i y`
 specializes to `p i x`. -/
@@ -101,3 +102,5 @@ theorem C1573.specializes_of_forall_specializes_of_eq_iInf_induced {X : Type*} {
   refine le_iInf fun i => (iInf_le _ i).trans ?_
   rw [nhds_induced, nhds_induced]
   exact Filter.comap_mono (h i)
+end
+end Stacks

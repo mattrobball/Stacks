@@ -22,15 +22,17 @@ consumes.
   carried forward along an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An isomorphism of algebraic spaces is flat at every point: it is étale, and an étale
@@ -65,3 +67,4 @@ public theorem isGeometricallyUnibranch_of_isIso (hF : IsAlgebraicSpace B S hS F
 end AlgebraicGeometry.Space
 
 end
+end Stacks

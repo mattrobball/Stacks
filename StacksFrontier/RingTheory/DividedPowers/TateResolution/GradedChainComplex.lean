@@ -63,11 +63,13 @@ because the homology is the cokernel of the map from the term one degree up.
 * [Stacks Project, Tag 09PK](https://stacks.math.columbia.edu/tag/09PK)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -344,3 +346,4 @@ public theorem gradedChainComplexHomologyEquiv_symm_apply (n : ℕ)
 end DividedPowers.TateResolution
 
 end
+end Stacks

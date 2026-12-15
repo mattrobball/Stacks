@@ -122,7 +122,7 @@ flat module `Y`, `∑_{k ≤ j} φ (⋀^k (I 0 × ⋯ × I (j - 1)) ⊗ Y) = φ 
 theorem sum_exteriorPower_idealPi_tensor (m : ℕ)
     (hinj : ∀ j, j < m → Function.Injective (mulMap I j)) :
     ∀ (j : ℕ), j ≤ m → ∀ (Y : Type u) [AddCommGroup Y] [Module B Y] [Module.Finite B Y]
-      [Module.Flat B Y], ∑ k ∈ range (j + 1), φ.toFun (⋀[B]^k (idealPi I j) ⊗[B] Y) =
+      [Module.Flat B Y], ∑ k ∈ Finset.range (j + 1), φ.toFun (⋀[B]^k (idealPi I j) ⊗[B] Y) =
         φ.toFun (Y ⊗[B] (B ⧸ partialSup I j)) := by
   intro j
   induction j with
@@ -153,7 +153,7 @@ theorem sum_exteriorPower_idealPi_tensor (m : ℕ)
     have htop : φ.toFun (⋀[B]^(j + 1) (idealPi I j) ⊗[B] Y) = 0 := by
       have := subsingleton_exteriorPower_idealPi I j (j + 1) (by omega)
       exact φ.eq_zero_of_subsingleton _
-    have hsumY : ∑ k ∈ range (j + 1), φ.toFun (⋀[B]^(k + 1) (idealPi I j) ⊗[B] Y) +
+    have hsumY : ∑ k ∈ Finset.range (j + 1), φ.toFun (⋀[B]^(k + 1) (idealPi I j) ⊗[B] Y) +
         φ.toFun (⋀[B]^0 (idealPi I j) ⊗[B] Y) = φ.toFun (Y ⊗[B] (B ⧸ partialSup I j)) := by
       rw [← sum_range_succ' (fun k => φ.toFun (⋀[B]^k (idealPi I j) ⊗[B] Y)) (j + 1),
         sum_range_succ, htop, add_zero]

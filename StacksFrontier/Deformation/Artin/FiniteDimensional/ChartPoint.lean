@@ -25,7 +25,8 @@ is locally of finite type over `k` (Stacks 0478). Separability of `l/k` is not n
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -63,7 +64,7 @@ theorem finite_residueField_of_isClosed_of_field {k : Type u} [Field k] {X : Sch
     simp only [Scheme.Γevaluation, Scheme.evaluation, Category.assoc]
   exact finite_of_finite_type_of_isJacobsonRing _ _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **A chart point from a scheme lift at a point.** Let `f : (Sch/V) ⟶ 𝒳` be a 1-morphism and
 `x₀` an object of `𝒳` over `Spec k`, and suppose `x₀` lifts along `f` after a morphism
@@ -71,17 +72,17 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `m`. Then every point `t` of `T` gives, for `l = κ(t)`, an object `u₀` of `(Sch/V)` lying over
 `Spec l` and an arrow `f(u₀) ⟶ x₀` lying over `Spec l ⟶ Spec k`. -/
 theorem exists_chart_point_of_lift
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (V : BigFppfOver B S hS) (f : Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (V : AlgebraicGeometry.BigFppfOver B S hS) (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
     (x₀ : 𝒳.val.obj)
     (hx₀ : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (T : B.Schemes) (m : T ⟶ (𝒳.val.p.obj x₀).left)
-    (z : (Stack.schemeFibredCategory B S hS V).val.obj)
-    (φ : (CatFiberedInGroupoids.homFunctor f).obj z ⟶ x₀)
+    (z : (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.obj)
+    (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z ⟶ x₀)
     (hφ : 𝒳.val.p.IsHomLift
-      (Over.homMk m rfl : (Over.mk (m ≫ (𝒳.val.p.obj x₀).hom) : BigFppfOver B S hS) ⟶
+      (Over.homMk m rfl : (Over.mk (m ≫ (𝒳.val.p.obj x₀).hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶
         𝒳.val.p.obj x₀) φ)
     (t : B.inclusion.obj T) :
     letI : Algebra k ((B.inclusion.obj T).residueField t) :=
@@ -94,10 +95,10 @@ theorem exists_chart_point_of_lift
       (_hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
         Over.mk (Spec.map (CommRingCat.ofHom
           (algebraMap Λ ((B.inclusion.obj T).residueField t))) ≫ iΛ))
-      (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CatFiberedInGroupoids.homFunctor f).obj u₀) =
+      (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) =
         Over.mk (Spec.map (CommRingCat.ofHom
           (algebraMap Λ ((B.inclusion.obj T).residueField t))) ≫ iΛ))
-      (η : (CatFiberedInGroupoids.homFunctor f).obj u₀ ⟶ x₀),
+      (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀ ⟶ x₀),
       eqToHom (congrArg Over.left hxₗ).symm ≫ ((𝒳.val.p ⋙ Over.post B.inclusion).map η).left ≫
         eqToHom (congrArg Over.left hx₀) =
           Spec.map (CommRingCat.ofHom (algebraMap k ((B.inclusion.obj T).residueField t))) := by
@@ -112,17 +113,17 @@ theorem exists_chart_point_of_lift
   let algΛl : Algebra Λ l := ((algebraMap k l).comp (algebraMap Λ k)).toAlgebra
   have : IsScalarTower Λ k l := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hspec : Spec.map (CommRingCat.ofHom (algebraMap k l)) = X.fromSpecResidueField t ≫ g :=
-    SpecMap_algebraMap_residueField g t
+    AlgebraicGeometry.SpecMap_algebraMap_residueField g t
   have hl : B.Contains (Spec (.of l)) := B.residueField_spec_contains T.property t
   let jT : B.obj hl ⟶ T := B.inclusion.preimage (X.fromSpecResidueField t)
   have hjT : B.inclusion.map jT = X.fromSpecResidueField t := B.inclusion.map_preimage _
   -- the base of `z`
-  have hz : z.left = (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) :=
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p f) z).symm.trans
+  have hz : z.left = (Over.mk (m ≫ U.hom) : AlgebraicGeometry.BigFppfOver B S hS) :=
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) z).symm.trans
       (IsHomLift.domain_eq 𝒳.val.p
-        (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) φ)
-  let L : BigFppfOver B S hS := Over.mk (jT ≫ m ≫ U.hom)
-  let a₀ : L ⟶ (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) := Over.homMk jT rfl
+        (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶ U) φ)
+  let L : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (jT ≫ m ≫ U.hom)
+  let a₀ : L ⟶ (Over.mk (m ≫ U.hom) : AlgebraicGeometry.BigFppfOver B S hS) := Over.homMk jT rfl
   let a' : L ⟶ z.left := a₀ ≫ eqToHom hz.symm
   let u₀ : Over V := Over.mk (a' ≫ z.hom)
   let ψ : u₀ ⟶ z := Over.homMk a' rfl
@@ -142,19 +143,19 @@ theorem exists_chart_point_of_lift
   have hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) :=
     congrArg Over.mk hbase
-  have hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CatFiberedInGroupoids.homFunctor f).obj u₀) =
+  have hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ) :=
     (congrArg (Over.post B.inclusion).obj
-      (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p f) u₀)).trans hu₀
-  refine ⟨u₀, hu₀, hxₗ, (CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ, ?_⟩
+      (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) u₀)).trans hu₀
+  refine ⟨u₀, hu₀, hxₗ, (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ, ?_⟩
   have hψ₀ : (Over.forget V).IsHomLift a₀ ψ :=
     (IsHomLift.lift_comp_eqToHom_iff (p := Over.forget V) a₀ ψ hz.symm).mp
       (IsHomLift.map (p := Over.forget V) ψ)
-  have hψ₁ : 𝒳.val.p.IsHomLift a₀ ((CatFiberedInGroupoids.homFunctor f).map ψ) :=
-    PresheafOfCategories.isHomLift_map_of_comp (CatFiberedInGroupoids.homFunctor_comp_p f) a₀ ψ hψ₀
+  have hψ₁ : 𝒳.val.p.IsHomLift a₀ ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ψ) :=
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) a₀ ψ hψ₀
   have hη := IsHomLift.fac' 𝒳.val.p
-    (a₀ ≫ (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U))
-    ((CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ)
+    (a₀ ≫ (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : AlgebraicGeometry.BigFppfOver B S hS) ⟶ U))
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map ψ ≫ φ)
   rw [Functor.comp_map, hη]
   simp only [Over.post_map, Over.homMk_left, Over.comp_left, Over.eqToHom_left,
     Functor.map_comp, eqToHom_map, Category.assoc, eqToHom_trans_assoc, a₀]
@@ -167,21 +168,21 @@ along every scheme-valued point (the presentation clause of Stacks 026O), and le
 object of `𝒳` over `Spec k`. Then for some finite extension `l/k` there are an object `u₀` of
 `(Sch/V)` lying over `Spec l` and an arrow `f(u₀) ⟶ x₀` lying over `Spec l ⟶ Spec k`. -/
 theorem exists_finite_extension_chart_point
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (V : BigFppfOver B S hS) (f : Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
-    (hf : Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hprop : ∀ (W : BigFppfOver B S hS)
-      (yv : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (V : AlgebraicGeometry.BigFppfOver B S hS) (f : AlgebraicGeometry.Stack.schemeFibredCategory B S hS V ⟶ 𝒳)
+    (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
+    (hprop : ∀ (W : AlgebraicGeometry.BigFppfOver B S hS)
+      (yv : AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.obj)
       (_hyv : yv ⋙ 𝒳.val.p = Over.map W.hom)
-      (F : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
-      (hF : IsAlgebraicSpace B W.left.obj W.left.property F),
+      (F : (AlgebraicGeometry.BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)
+      (hF : AlgebraicGeometry.IsAlgebraicSpace B W.left.obj W.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map W.hom) (Stack.schemeFibredCategory B S hS V).val.p
-          𝒳.val.p yv (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
-      (let h := (algebraicSpaceMap B S hS W
-        ((spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
-       Space.IsSurjective B S hS h ∧ Space.IsSmooth B S hS h))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map W.hom) (AlgebraicGeometry.Stack.schemeFibredCategory B S hS V).val.p
+          𝒳.val.p yv (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+      (let h := (AlgebraicGeometry.algebraicSpaceMap B S hS W
+        ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B W.left.obj S W.left.property hS W.hom).obj ⟨F, hF⟩)).hom
+       AlgebraicGeometry.Space.IsSurjective B S hS h ∧ AlgebraicGeometry.Space.IsSmooth B S hS h))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
     (x₀ : 𝒳.val.obj)
     (hx₀ : (𝒳.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -191,20 +192,20 @@ theorem exists_finite_extension_chart_point
       ∃ (u₀ : Over V)
         (_hu₀ : (Over.forget V ⋙ Over.post B.inclusion).obj u₀ =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-        (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CatFiberedInGroupoids.homFunctor f).obj u₀) =
+        (hxₗ : (𝒳.val.p ⋙ Over.post B.inclusion).obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀) =
           Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ l)) ≫ iΛ))
-        (η : (CatFiberedInGroupoids.homFunctor f).obj u₀ ⟶ x₀),
+        (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj u₀ ⟶ x₀),
         eqToHom (congrArg Over.left hxₗ).symm ≫ ((𝒳.val.p ⋙ Over.post B.inclusion).map η).left ≫
           eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l)) := by
   classical
   let U := 𝒳.val.p.obj x₀
   let y : 𝒳.val.p.Fiber U := ⟨x₀, rfl⟩
   obtain ⟨T, m, -, hlfp, hsurj, z, φ, hφ⟩ :=
-    Stack.exists_scheme_lift_of_isSurjective_isFlat_isLocallyOfFinitePresentation B S hS f hf
+    AlgebraicGeometry.Stack.exists_scheme_lift_of_isSurjective_isFlat_isLocallyOfFinitePresentation B S hS f hf
       (fun W yv hyv F hF he => by
         obtain ⟨hs, hsm⟩ := hprop W yv hyv F hF he
-        exact ⟨hs, Space.isFlat_of_isSmooth B S hS _ hsm,
-          Space.isLocallyOfFinitePresentation_of_isSmooth B S hS hsm⟩) U y
+        exact ⟨hs, AlgebraicGeometry.Space.isFlat_of_isSmooth B S hS _ hsm,
+          AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_isSmooth B S hS hsm⟩) U y
   have hU : B.inclusion.obj U.left = Spec (.of k) := congrArg Over.left hx₀
   let X : Scheme.{u} := B.inclusion.obj T
   let g : X ⟶ Spec (.of k) := B.inclusion.map m ≫ eqToHom hU
@@ -226,3 +227,4 @@ theorem exists_finite_extension_chart_point
     hu₀, hxₗ, η, hη⟩
 
 end Deformation.Artin
+end Stacks

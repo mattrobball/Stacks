@@ -66,9 +66,10 @@ natural; an arbitrary object of `D_QCoh(𝒪_X)` is isomorphic to such an object
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite
 
 universe u v
 
@@ -368,3 +369,4 @@ end QCoh
 end Koszul.DerivedSystem
 
 end
+end Stacks

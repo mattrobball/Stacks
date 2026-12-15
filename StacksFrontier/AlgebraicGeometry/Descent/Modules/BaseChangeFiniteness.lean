@@ -37,6 +37,7 @@ general by shrinking `M` — which is legitimate because finite generation is al
 * [Stacks Project, Tag 08XD](https://stacks.math.columbia.edu/tag/08XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -44,6 +45,7 @@ universe u v
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- Finite generation descends and ascends along a universally injective ring map. -/
 @[stacks 08XD "finite",
@@ -231,3 +233,4 @@ theorem finitePresentation_iff_baseChange_of_universallyInjective
 end Module
 
 end
+end Stacks

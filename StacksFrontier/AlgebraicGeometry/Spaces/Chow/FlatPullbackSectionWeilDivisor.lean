@@ -49,13 +49,15 @@ of `X_i` in `X`.
 * [Stacks Project, Tag 02QG](https://stacks.math.columbia.edu/tag/02QG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -121,3 +123,4 @@ theorem flatPullbackMap_sectionWeilDivisor_eq_componentDivisorSum :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

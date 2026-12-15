@@ -93,13 +93,14 @@ extensions, rather than allowing arbitrary additive extensions.  The completed h
 * [Stacks Project, Tag 07KQ](https://stacks.math.columbia.edu/tag/07KQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
 
 section PresheafPresentation
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory Opposite Simplicial
 
 universe u
 
@@ -170,7 +171,7 @@ end PresheafPresentation
 
 section ExteriorPower
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u
 
@@ -451,7 +452,7 @@ end ExteriorPower
 
 section BaseChange
 
-open CategoryTheory Opposite Simplicial TensorProduct
+open _root_.CategoryTheory Opposite Simplicial TensorProduct
 
 universe u
 
@@ -752,7 +753,7 @@ end BaseChange
 
 section Completion
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v u' v'
 
@@ -811,7 +812,7 @@ public def Hom.toNatTrans {A : CosimplicialObject CommRingCat.{u}}
 public structure Homotopy {A : CosimplicialObject CommRingCat.{u}}
     {K M : SemilinearCosimplicialModule.{u, v} A} (φ ψ : Hom K M) where
   /-- The homotopy of the underlying cosimplicial abelian groups. -/
-  homotopy : CosimplicialObject.Homotopy φ.toNatTrans ψ.toNatTrans
+  homotopy : CategoryTheory.CosimplicialObject.Homotopy φ.toNatTrans ψ.toNatTrans
   /-- Every component of the homotopy is linear in its cosimplicial degree. -/
   linear (n : SimplexCategory) (α : (Δ[1] : SSet.{0}).obj (op n))
       (r : A.obj n) (x : K.obj n) :
@@ -895,7 +896,7 @@ public structure Homotopy {A : CosimplicialObject CommRingCat.{u}} {I : Cosimpli
     {K M : SemilinearCosimplicialModule.{u, v} A} {Khat : Completion I K} {Mhat : Completion I M}
     (φ ψ : Hom Khat Mhat) where
   /-- The homotopy of underlying cosimplicial abelian groups. -/
-  homotopy : CosimplicialObject.Homotopy φ.hom ψ.hom
+  homotopy : CategoryTheory.CosimplicialObject.Homotopy φ.hom ψ.hom
   /-- Every component is linear over the completed ring in that degree. -/
   linear (n : SimplexCategory) (α : (Δ[1] : SSet.{0}).obj (op n))
       (r : AdicCompletion (I.obj n) (A.obj n)) (x : Khat.obj.obj n) :
@@ -1057,14 +1058,14 @@ private noncomputable def completedHomotopy
       (completedHom I φ Khat Mhat) (completedHom I ψ Khat Mhat) := by
   let c (n : SimplexCategory) (α : (Δ[1] : SSet.{0}).obj (op n)) :=
     AddCommGrpCat.ofHom (completedComponent Khat Mhat n (homotopyLinearMap h n α))
-  have hex : ∃ H : Khat.obj ⟶ Mhat.obj.power Δ[1], ∀ n, H.app n = Pi.lift (c n) :=
-    (CosimplicialObject.exists_hom_power_iff c).mpr (by
+  have hex : ∃ H : Khat.obj ⟶ (CategoryTheory.CosimplicialObject.power Mhat.obj Δ[1]), ∀ n, H.app n = Pi.lift (c n) :=
+    (CategoryTheory.CosimplicialObject.exists_hom_power_iff c).mpr (by
         intro n m f α
         ext x
         let orig (n : SimplexCategory) (α : (Δ[1] : SSet.{0}).obj (op n)) :
             K.toCosimplicialObject.obj n ⟶ M.toCosimplicialObject.obj n :=
           AddCommGrpCat.ofHom (homotopyLinearMap h n α).toAddHom
-        have hnat := (CosimplicialObject.exists_hom_power_iff
+        have hnat := (CategoryTheory.CosimplicialObject.exists_hom_power_iff
           (U := K.toCosimplicialObject) (V := M.toCosimplicialObject) (K := Δ[1])
           orig).mp
             ⟨h.homotopy.h, fun n =>
@@ -1150,3 +1151,4 @@ end Completion
 end Crystalline
 
 end
+end Stacks

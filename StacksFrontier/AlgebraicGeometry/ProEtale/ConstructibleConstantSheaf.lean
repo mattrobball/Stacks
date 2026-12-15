@@ -34,35 +34,38 @@ being final, and over a nonempty member of a trivializing covering of `Z` the co
   constructible constant sheaf on a nonempty scheme is finite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.ProEt
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A covering sieve of an object of the small pro-étale site is jointly surjective on underlying
 schemes. -/
 theorem exists_mem_range_of_mem_topology {U : X.ProEt} {S : Sieve U}
-    (hS : S ∈ Scheme.ProEt.topology X U) (x : U.left) :
+    (hS : S ∈ AlgebraicGeometry.Scheme.ProEt.topology X U) (x : U.left) :
     ∃ (V : X.ProEt) (g : V ⟶ U), S g ∧ x ∈ Set.range g.left := by
-  let : (Scheme.ProEt.precoverage X).IsStableUnderComposition := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
-  let : (Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
-  let : (Scheme.ProEt.precoverage X).HasIsos := by
-    dsimp [Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderComposition := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).IsStableUnderBaseChange := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
+  let : (AlgebraicGeometry.Scheme.ProEt.precoverage X).HasIsos := by
+    dsimp [AlgebraicGeometry.Scheme.ProEt.precoverage]; infer_instance
   obtain ⟨R, hR, hRS⟩ := Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition.mp hS
-  let q := Scheme.ProEt.forget X ⋙ Over.forget X
-  have hR' : Presieve.map q R ∈ Scheme.precoverage @WeaklyEtale U.left :=
-    Scheme.propQCPrecoverage_le_precoverage _ hR
+  let q := AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X
+  have hR' : Presieve.map q R ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale U.left :=
+    AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage _ hR
   obtain ⟨Y, g, hg, hx⟩ :=
-    (Presieve.mem_comap_jointlySurjectivePrecoverage_iff Scheme.forget).1 hR'.1 x
+    (Presieve.mem_comap_jointlySurjectivePrecoverage_iff AlgebraicGeometry.Scheme.forget).1 hR'.1 x
   obtain ⟨V, rfl, g', hg', hgg'⟩ := Presieve.map_iff.1 hg
   have hgg : g'.left = g := hgg'.trans (Category.id_comp _)
   refine ⟨V, g', hRS _ _ hg', ?_⟩
@@ -72,14 +75,14 @@ theorem exists_mem_range_of_mem_topology {U : X.ProEt} {S : Sieve U}
 /-- The empty sieve does not cover an object of the small pro-étale site whose underlying scheme
 is nonempty. -/
 theorem bot_notMem_topology_of_nonempty {V : X.ProEt} (x : V.left) :
-    (⊥ : Sieve V) ∉ Scheme.ProEt.topology X V := fun h => by
+    (⊥ : Sieve V) ∉ AlgebraicGeometry.Scheme.ProEt.topology X V := fun h => by
   obtain ⟨W, g, hg, -⟩ := exists_mem_range_of_mem_topology h x
   exact hg
 
 /-- The slice of the small pro-étale site over an object with a point is not sheaf theoretically
 empty: its final object is not covered by the empty sieve. -/
 theorem exists_bot_notMem_over {V : X.ProEt} (y : V.left) :
-    ∃ U : Over V, (⊥ : Sieve U) ∉ (Scheme.ProEt.topology X).over V U := by
+    ∃ U : Over V, (⊥ : Sieve U) ∉ (AlgebraicGeometry.Scheme.ProEt.topology X).over V U := by
   refine ⟨Over.mk (𝟙 V), fun h => bot_notMem_topology_of_nonempty y ?_⟩
   rw [GrothendieckTopology.mem_over_iff] at h
   simpa using h
@@ -88,38 +91,38 @@ end Scheme.ProEt
 
 namespace ProEtale
 
-local instance hasSheafify_proEt_over_moduleCat' (R : Type v) [CommRing R] {Y : Scheme.{u}}
+local instance hasSheafify_proEt_over_moduleCat' (R : Type v) [CommRing R] {Y : AlgebraicGeometry.Scheme.{u}}
     (U : Y.ProEt) :
-    HasSheafify ((Scheme.ProEt.topology Y).over U) (ModuleCat.{max (u + 1) v w} R) :=
+    HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology Y).over U) (ModuleCat.{max (u + 1) v w} R) :=
   hasSheafify_moduleCat.{u + 1, u, max v w, v} _ _
 
 local instance wEqualsLocallyBijective_proEt_over_moduleCat (R : Type v) [CommRing R]
-    {Y : Scheme.{u}} (U : Y.ProEt) :
-    ((Scheme.ProEt.topology Y).over U).WEqualsLocallyBijective (ModuleCat.{max (u + 1) v w} R) :=
+    {Y : AlgebraicGeometry.Scheme.{u}} (U : Y.ProEt) :
+    ((AlgebraicGeometry.Scheme.ProEt.topology Y).over U).WEqualsLocallyBijective (ModuleCat.{max (u + 1) v w} R) :=
   Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, max v w, v} _ R
 
 /-- Constructibility of a pro-étale sheaf of modules is invariant under isomorphism. -/
-instance isClosedUnderIsomorphisms_isConstructibleModuleSheaf' (X : Scheme.{u})
+instance isClosedUnderIsomorphisms_isConstructibleModuleSheaf' (X : AlgebraicGeometry.Scheme.{u})
     (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ] :
     ObjectProperty.IsClosedUnderIsomorphisms (IsConstructibleModuleSheaf'.{u, v, w} X Λ) where
   of_iso e hF U := by
     obtain ⟨s, hs⟩ := hF U
     exact ⟨s, fun i ↦ ObjectProperty.prop_of_iso _ (Functor.mapIso _ e) (hs i)⟩
 
-variable {Z X : Scheme.{u}} (g : Z ⟶ X) (Λ : Type v) [CommRing Λ]
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) (Λ : Type v) [CommRing Λ]
 
 /-- **The inverse image of a constant sheaf of modules is constant.** Pro-étale base change
 preserves the final object, so it is a final functor, and inverse image along a final continuous
 functor carries constant sheaves to constant sheaves. -/
 def proetaleModuleInverseImageConstantSheafIso (M : ModuleCat.{max (u + 1) v w} Λ) :
     (proetaleModuleInverseImage.{u, v, w} g Λ).obj
-        ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)).obj M) ≅
-      (constantSheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)).obj M :=
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)).obj M) ≅
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)).obj M :=
   ((Functor.sheafPullbackConstruction.sheafPullbackIso (Scheme.proetaleBaseChange g)
-      (ModuleCat.{max (u + 1) v w} Λ) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).app _).symm ≪≫
+      (ModuleCat.{max (u + 1) v w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).app _).symm ≪≫
     Stacks.ConstantSheaf.sheafPullbackConstantSheafIsoOfFinal (Scheme.proetaleBaseChange g)
-      (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ) M
+      (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ) M
 
 /-- **The value of a constructible constant sheaf is finite.** On a nonempty scheme `X`, over a
 Noetherian ring `Λ`, a `Λ`-module whose constant sheaf on `X_proét` is constructible is a finite
@@ -127,7 +130,7 @@ Noetherian ring `Λ`, a `Λ`-module whose constant sheaf on `X_proét` is constr
 theorem finite_of_isConstructibleModuleSheaf'_constantSheaf [IsNoetherianRing Λ] [Nonempty X]
     (M : ModuleCat.{max (u + 1) v w} Λ)
     (hM : IsConstructibleModuleSheaf'.{u, v, w} X Λ
-      ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)).obj M)) :
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)).obj M)) :
     Module.Finite Λ M := by
   obtain ⟨x⟩ := ‹Nonempty X›
   obtain ⟨U, hU, hxU, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
@@ -138,12 +141,12 @@ theorem finite_of_isConstructibleModuleSheaf'_constantSheaf [IsNoetherianRing Λ
     exact hxU
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
   obtain ⟨z, -⟩ := hi
-  let JZ := Scheme.ProEt.topology (s.piece i)
+  let JZ := AlgebraicGeometry.Scheme.ProEt.topology (s.piece i)
   have hc := ObjectProperty.prop_of_iso _
     (proetaleModuleInverseImageConstantSheafIso.{u, v, w} (s.inclusion i) Λ M) (hs i)
-  obtain ⟨I, V, f, hf, hV⟩ := hc (Scheme.ProEt.mk (𝟙 (s.piece i)))
+  obtain ⟨I, V, f, hf, hV⟩ := hc (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 (s.piece i)))
   obtain ⟨W, g', hg', ⟨w', -⟩⟩ := Scheme.ProEt.exists_mem_range_of_mem_topology hf
-    (show (Scheme.ProEt.mk (𝟙 (s.piece i))).left from z)
+    (show (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 (s.piece i))).left from z)
   obtain ⟨j, h, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg'
   obtain ⟨E, hE, ⟨e⟩⟩ := hV j
   have : Module.Finite Λ E := (ModuleCat.isFG_iff _).mp hE
@@ -159,3 +162,4 @@ end ProEtale
 end AlgebraicGeometry
 
 end
+end Stacks

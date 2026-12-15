@@ -78,9 +78,10 @@ unspecified isomorphism that statement's existential leaves.
 * [Stacks Project, Tag 0ALI](https://stacks.math.columbia.edu/tag/0ALI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ w₁ w₂ u
 
@@ -177,7 +178,7 @@ quotient stages of `B`; naturality is
 noncomputable def kerProjectionStageProjection (g : ContinuousHom D E)
     (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f) :
     kerProjectionDiagram f ⋙ formalSpectrumDiagram E ⟶ formalSpectrumDiagram D where
-  app J := (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+  app J := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
     ((BigAffineFppf.inclusion 𝔅 S hS).map
       (g.stageMap (OrderDual.ofDual J) (kerProjectionIdeal f (OrderDual.ofDual J))
         (le_comap_kerProjectionIdeal f g hg (OrderDual.ofDual J))))
@@ -193,14 +194,14 @@ noncomputable def kerProjectionStageProjection (g : ContinuousHom D E)
         (le_comap_kerProjectionIdeal f g hg (OrderDual.ofDual K))
         (le_comap_kerProjectionIdeal f g hg (OrderDual.ofDual J))
     have h1 := congrArg (BigAffineFppf.inclusion 𝔅 S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map hsq
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map hsq
     have hL := (BigAffineFppf.inclusion 𝔅 S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map_comp
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map_comp
         (E.diagram.map ((kerProjectionDiagram f).map t))
         (g.stageMap (OrderDual.ofDual K) (kerProjectionIdeal f (OrderDual.ofDual K))
           (le_comap_kerProjectionIdeal f g hg (OrderDual.ofDual K)))
     have hR := (BigAffineFppf.inclusion 𝔅 S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map_comp
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map_comp
         (g.stageMap (OrderDual.ofDual J) (kerProjectionIdeal f (OrderDual.ofDual J))
           (le_comap_kerProjectionIdeal f g hg (OrderDual.ofDual J)))
         (D.diagram.map t)
@@ -232,7 +233,7 @@ noncomputable def kerProjectionStageBaseChangeNatIso
     (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f) :
     kerProjectionDiagram f ⋙ formalSpectrumDiagram E ≅
       stageBaseChangeDiagram D (formalSpectrumMap hB g) :=
-  natIsoBaseChangeDiagram _ _ (kerProjectionStageProjection f g hg)
+  CategoryTheory.Limits.natIsoBaseChangeDiagram _ _ (kerProjectionStageProjection f g hg)
     (fun J ↦ formalSpectrumInclusion E
       (OrderDual.toDual (kerProjectionIdeal f (OrderDual.ofDual J))))
     (fun t ↦ colimit.w (formalSpectrumDiagram E) ((kerProjectionDiagram f).map t))
@@ -263,3 +264,4 @@ end KerProjection
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

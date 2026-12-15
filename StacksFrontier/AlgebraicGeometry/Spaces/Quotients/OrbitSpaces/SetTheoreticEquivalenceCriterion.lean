@@ -96,15 +96,17 @@ be an algebraic space and how two morphisms into it are compared.
 * [Stacks Project, Tag 049X](https://stacks.math.columbia.edu/tag/049X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -156,7 +158,7 @@ private theorem isAlgebraicSpace_prod_left {A C : Over B.obj}
 site is determined by its two components. -/
 private theorem pullback_app_ext {X Y Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z)
     (g : Y ⟶ Z) (T : BigFppfOver site S hS)
-    {x y : (pullback f g).obj (Opposite.op T)}
+    {x y : (Limits.pullback f g).obj (Opposite.op T)}
     (hfst : (pullback.fst f g).app (Opposite.op T) x =
       (pullback.fst f g).app (Opposite.op T) y)
     (hsnd : (pullback.snd f g).app (Opposite.op T) x =
@@ -189,19 +191,19 @@ private theorem existsUnique_lift_of_isRadicial
     {X Y : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace site S hS X) (hY : IsAlgebraicSpace site S hS Y)
     (f : X ⟶ Y) (hf : IsRadicial site S hS hX hY f)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (g : yoneda.obj (fieldObject (hS := hS) k hk b) ⟶ Y)
-    (hne : Nonempty (points site S hS (pullback g f))) :
+    (hne : Nonempty (points site S hS (Limits.pullback g f))) :
     ∃! a : yoneda.obj (fieldObject (hS := hS) k hk b) ⟶ X, a ≫ f = g := by
   classical
   let T : BigFppfOver site S hS := fieldObject (hS := hS) k hk b
-  let P := pullback g f
+  let P := Limits.pullback g f
   let hP : IsAlgebraicSpace site S hS P :=
     isAlgebraicSpace_pullback site S hS g f (isAlgebraicSpace_yoneda site S hS T) hX hY
   let _ : TopologicalSpace (points site S hS P) := pointTopology site S hS P
   let Z := reducedClosedSubspace site S hS P hP Set.univ isClosed_univ
-  have eT : (BigFppfOver.toScheme site S hS).obj T ≅ Spec (.of k) := Iso.refl _
+  have eT : (BigFppfOver.toScheme site S hS).obj T ≅ AlgebraicGeometry.Spec (.of k) := Iso.refl _
   have hzne : Nonempty (points site S hS Z.toFunctor) := by
     obtain ⟨p⟩ := hne
     have hp : p ∈ Set.range (pointsMap site S hS Z.toFunctor Z.ι) := by
@@ -209,10 +211,10 @@ private theorem existsUnique_lift_of_isRadicial
       trivial
     exact ⟨hp.choose⟩
   have hredField : HasEtaleLocalProperty site S hS (yoneda.obj T)
-      (fun V : Scheme.{u} => IsReduced V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V) :=
     (exists_atlas_iff_of_representable site S hS (yoneda.obj T)
-      (fun V : Scheme.{u} => IsReduced V) T (Iso.refl _)).2
-        (by change IsReduced (Spec (.of k)); infer_instance)
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V) T (Iso.refl _)).2
+        (by change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k)); infer_instance)
   have liftZ : ∀ p : yoneda.obj T ⟶ P, ∃ r : yoneda.obj T ⟶ Z.toFunctor, r ≫ Z.ι = p :=
     fun p ↦ (exists_lift_closedSubspace_iff_pointsMap_range_subset site S hS hP
       (isAlgebraicSpace_yoneda site S hS T) Z
@@ -250,8 +252,8 @@ private theorem injective_app_of_isRadicial
     {X Y : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace site S hS X) (hY : IsAlgebraicSpace site S hS Y)
     (f : X ⟶ Y) (hf : IsRadicial site S hS hX hY f)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S) :
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S) :
     Function.Injective (f.app (Opposite.op (fieldObject (hS := hS) k hk b))) := by
   intro x y hxy
   let T : BigFppfOver site S hS := fieldObject (hS := hS) k hk b
@@ -261,7 +263,7 @@ private theorem injective_app_of_isRadicial
     rw [yonedaEquiv_symm_naturality_right]
     exact congrArg yonedaEquiv.symm hxy.symm
   have hcond : 𝟙 (yoneda.obj T) ≫ g = yonedaEquiv.symm x ≫ f := by simpa using hx.symm
-  have hne : Nonempty (points site S hS (pullback g f)) :=
+  have hne : Nonempty (points site S hS (Limits.pullback g f)) :=
     ⟨FieldValuedPoint.class site S hS _
       { carrier := k
         contained := hk
@@ -301,13 +303,13 @@ private theorem injective_app_of_universallyInjective_of_large
     (f : X ⟶ Y) (hf : UniversallyInjective site S hS f)
     (V : BigFppfOver site S hS) (pV : yoneda.obj V ⟶ X)
     (hpVsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) pV)
     (hpVetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) pV)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (hlarge : Cardinal.aleph0 ⊔
       (⨆ v : (BigFppfOver.toScheme site S hS).obj V,
         Cardinal.mk (((BigFppfOver.toScheme site S hS).obj V).residueField v)) <
@@ -315,17 +317,17 @@ private theorem injective_app_of_universallyInjective_of_large
     Function.Injective (f.app (Opposite.op (fieldObject (hS := hS) k hk b))) := by
   intro x y hxy
   let T : BigFppfOver site S hS := fieldObject (hS := hS) k hk b
-  have hP : IsAlgebraicSpace site S hS (pullback f f) :=
+  have hP : IsAlgebraicSpace site S hS (Limits.pullback f f) :=
     isAlgebraicSpace_pullback site S hS f f hX hX hY
   have hcomp : yonedaEquiv.symm x ≫ f = yonedaEquiv.symm y ≫ f := by
     rw [yonedaEquiv_symm_naturality_right, yonedaEquiv_symm_naturality_right, hxy]
-  obtain ⟨z, hzfst, hzsnd⟩ : ∃ z : (pullback f f).obj (Opposite.op T),
+  obtain ⟨z, hzfst, hzsnd⟩ : ∃ z : (Limits.pullback f f).obj (Opposite.op T),
       (pullback.fst f f).app (Opposite.op T) z = x ∧
         (pullback.snd f f).app (Opposite.op T) z = y := by
     refine ⟨yonedaEquiv (pullback.lift (yonedaEquiv.symm x) (yonedaEquiv.symm y) hcomp), ?_, ?_⟩ <;>
       simp only [← yonedaEquiv_comp, pullback.lift_fst, pullback.lift_snd, Equiv.apply_symm_apply]
   obtain ⟨ξ, hξ⟩ := isSurjective_diagonal_of_universallyInjective site S hS hX f hf
-    (FieldValuedPoint.class site S hS (pullback f f)
+    (FieldValuedPoint.class site S hS (Limits.pullback f f)
       { carrier := k, contained := hk, toBase := b, value := z })
   obtain ⟨r, hr, -⟩ := exists_lift_of_large_field site S hS hX hP (pullback.diagonal f)
     V pV hpVsurj hpVetale k hk b hlarge ξ z hξ
@@ -344,8 +346,8 @@ an equivalence relation; by **Stacks 0491** the image of the pre-relation on poi
 contains the image of the diagonal, which is all of the points of `Y`. -/
 private theorem isSurjective_of_surjective_app_of_large {X Y : AlgebraicSpaces site S hS}
     (f : X ⟶ Y) (κ : Cardinal.{u}) (hκ : κ < site.cutoff)
-    (hf : ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-      (b : Spec (.of k) ⟶ S), κ < Cardinal.mk k →
+    (hf : ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+      (b : AlgebraicGeometry.Spec (.of k) ⟶ S), κ < Cardinal.mk k →
       Function.Surjective (f.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)))) :
     IsSurjective site S hS f.hom := by
   let V : Over Y := Over.mk (𝟙 Y)
@@ -386,11 +388,11 @@ variable {R U : Over B}
 `R(k) ⟶ U(k) × U(k)` on the arrows over `k` is injective, and the relation the arrows present
 over `k` cut out on one fibre of `U(k)` is an equivalence relation. -/
 noncomputable abbrev PreRelation.HasGeometricEquivalence (j : PreRelation R U)
-    (k : Type u) [Field k] (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))) : Prop :=
   Function.Injective ((presheafPreRelation j).left.app
       (Opposite.op (fieldObject (hS := hS) k hk b))) ∧
-    Equivalence ((presheafPreRelation j).GeometricRel k hk b β)
+    _root_.Equivalence ((presheafPreRelation j).GeometricRel k hk b β)
 
 /-- **Stacks 049X, conditions (1) and (2).** A pre-relation of algebraic spaces is a
 set-theoretic equivalence relation exactly when it is universally injective and its image on
@@ -420,7 +422,7 @@ theorem isSetTheoreticEquivalenceRelation_iff_exists_hasGeometricEquivalence
     (j : PreRelation R U) :
     IsSetTheoreticEquivalenceRelation (presheafPreRelation j) ↔
       ∃ κ : Cardinal.{u}, κ < site.cutoff ∧ ∀ (k : Type u) [Field k] [IsAlgClosed k]
-        (hk : site.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+        (hk : site.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
         (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))),
         κ < Cardinal.mk k → j.HasGeometricEquivalence k hk b β := by
   have hTgt : IsAlgebraicSpace site S hS
@@ -479,8 +481,8 @@ private theorem geometricRel_of_setTheoreticRel_of_isRadicial {R' U' : Over B.ob
     (j : PreRelation R' U') (hR : IsAlgebraicSpace site S hS R'.left)
     (hU : IsAlgebraicSpace site S hS U'.left)
     (hrad : IsRadicial site S hS hR (isAlgebraicSpace_prod_left hU hU) j.left)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U'.left.obj (Opposite.op (fieldObject (hS := hS) k hk b)) //
       U'.hom.app (Opposite.op (fieldObject (hS := hS) k hk b)) v = β})
@@ -514,7 +516,7 @@ private theorem geometricRel_of_setTheoreticRel_of_isRadicial {R' U' : Over B.ob
       exact congrArg yonedaEquiv.symm hp.symm
   have hcompat : yoneda.map t ≫ g = yonedaEquiv.symm p.value ≫ j.left :=
     prod_left_hom_ext (hc _ _ _ hfst gfst hpt) (hc _ _ _ hsnd gsnd hps)
-  have hne : Nonempty (points site S hS (pullback g j.left)) :=
+  have hne : Nonempty (points site S hS (Limits.pullback g j.left)) :=
     ⟨FieldValuedPoint.class site S hS _
       { carrier := p.carrier
         contained := p.contained
@@ -548,8 +550,8 @@ theorem isSetTheoreticEquivalenceRelation_iff_hasGeometricEquivalence
       IsLocallySeparated site S hS (presheafPreRelation j).left ∨
       IsQuasiSeparated site S hS (presheafPreRelation j).left) :
     IsSetTheoreticEquivalenceRelation (presheafPreRelation j) ↔
-      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (Spec (.of k)))
-        (b : Spec (.of k) ⟶ S)
+      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : site.Contains (AlgebraicGeometry.Spec (.of k)))
+        (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
         (β : B.obj.obj (Opposite.op (fieldObject (hS := hS) k hk b))),
         j.HasGeometricEquivalence k hk b β := by
   constructor
@@ -582,3 +584,4 @@ theorem isSetTheoreticEquivalenceRelation_iff_hasGeometricEquivalence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

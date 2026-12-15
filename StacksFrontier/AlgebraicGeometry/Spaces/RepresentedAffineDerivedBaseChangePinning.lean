@@ -34,17 +34,19 @@ exhaust the heartbeat budget.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -54,9 +56,9 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 attribute [local instance] additive_extendScalars_ofRingHom
   additive_pullbackModules_ofRepresentedSpaceMap additive_associated_ofAffineRepresentable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- **The pinning equation of the affine derived base change morphism, with every whiskering
@@ -101,3 +103,4 @@ theorem representedAffineDerivedBaseChangeHom_fac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

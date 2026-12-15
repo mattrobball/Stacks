@@ -15,15 +15,17 @@ followed by `g`, is a surjective étale atlas of `F`
 coproduct, so that a bound on its size passes to the atlas of `F`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A surjective étale atlas of the coproduct of an open covering is one of the covered
 space.** -/
@@ -36,22 +38,22 @@ theorem atlas_comp_of_open_cover
     (hcoprod : IsColimit (Cofan.mk G ι))
     (g : G.obj ⟶ F)
     (hopen : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ((ι i).hom ≫ g))
     (hsurj : Presheaf.IsLocallySurjective
       (BigFppfOver.topology B S hS) g)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ G.obj)
     (hfSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hfEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f ≫ g) ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f ≫ g) := by
   classical
   let J := BigFppfOver.topology B S hS
@@ -70,33 +72,33 @@ theorem atlas_comp_of_open_cover
         (hqUniv i)
   -- the pieces of the atlas are surjective étale charts of the members
   have hfiEtale : ∀ i, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf (fᵢ i) := fun i => by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf (fᵢ i) := fun i => by
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf.IsStableUnderBaseChange :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (hUi i) hfEtale
   -- and the composite with the inclusion of the member is étale over `F`
   have hlocalEtale : ∀ i, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf
       (yoneda.map (q i) ≫ f ≫ g) := fun i => by
     have hcomp : fᵢ i ≫ (ι i).hom ≫ g = yoneda.map (q i) ≫ f ≫ g := by
       simpa only [Category.assoc] using congrArg (fun k => k ≫ g) (hUi i).w.symm
     rw [← hcomp]
     have ho : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).presheaf ((ι i).hom ≫ g) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).presheaf ((ι i).hom ≫ g) :=
       MorphismProperty.relative_monotone (fun _ _ k hk => by
-        have _ : IsOpenImmersion (Tfun.map k) := hk
-        exact (inferInstance : Etale (Tfun.map k))) _ (hopen i)
+        have _ : AlgebraicGeometry.IsOpenImmersion (Tfun.map k) := hk
+        exact (inferInstance : AlgebraicGeometry.Etale (Tfun.map k))) _ (hopen i)
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).IsStableUnderComposition := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).IsStableUnderComposition := by
       refine ⟨fun {_ _ _} a b ha hb => ?_⟩
-      change Etale (Tfun.map (a ≫ b))
+      change AlgebraicGeometry.Etale (Tfun.map (a ≫ b))
       rw [Functor.map_comp]
-      have _ : Etale (Tfun.map a) := ha
-      have _ : Etale (Tfun.map b) := hb
+      have _ : AlgebraicGeometry.Etale (Tfun.map a) := ha
+      have _ : AlgebraicGeometry.Etale (Tfun.map b) := hb
       infer_instance
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         Tfun).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ _ _ (hfiEtale i) ho
@@ -110,10 +112,10 @@ theorem atlas_comp_of_open_cover
     Functor.relativelyRepresentable.of_diag hdiag _
   refine ⟨?_, ?_⟩
   · exact Space.presheafSurjective_of_relativelyRepresentable (f ≫ g) hfgRep hfgLoc
-  · have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  · have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have _ : (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun).RespectsIso :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun).RespectsIso :=
       MorphismProperty.RespectsIso.inverseImage _ _
     refine MorphismProperty.relative_of_snd hfgRep fun T t => ?_
     set V := hfgRep.pullback t
@@ -124,10 +126,10 @@ theorem atlas_comp_of_open_cover
     have hsq : ∀ i, IsPullback (Tfun.map (pullback.fst (q i) r))
         (Tfun.map (pullback.snd (q i) r)) (Tfun.map (q i)) (Tfun.map r) := fun i =>
       (IsPullback.of_hasPullback (q i) r).map Tfun
-    have hbOpen : ∀ i, IsOpenImmersion (Tfun.map (pullback.snd (q i) r)) := fun i =>
+    have hbOpen : ∀ i, AlgebraicGeometry.IsOpenImmersion (Tfun.map (pullback.snd (q i) r)) := fun i =>
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @IsOpenImmersion.{u}) (hsq i) (hqOpen i)
-    have hbEtale : ∀ i, Etale (Tfun.map (pullback.snd (q i) r ≫ p)) := fun i => by
+        (P := @AlgebraicGeometry.IsOpenImmersion.{u}) (hsq i) (hqOpen i)
+    have hbEtale : ∀ i, AlgebraicGeometry.Etale (Tfun.map (pullback.snd (q i) r ≫ p)) := fun i => by
       have hpb : IsPullback (yoneda.map (pullback.fst (q i) r))
           (yoneda.map (pullback.snd (q i) r) ≫ yoneda.map p)
           (yoneda.map (q i) ≫ (f ≫ g)) t :=
@@ -140,30 +142,30 @@ theorem atlas_comp_of_open_cover
       rw [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion]
       obtain ⟨i, y, hy⟩ := hqCov (Tfun.map r x)
       obtain ⟨c, hc⟩ : x ∈ Set.range (pullback.snd (Tfun.map (q i)) (Tfun.map r)) :=
-        (IsOpenImmersion.range_pullbackSnd (Tfun.map (q i)) (Tfun.map r)).ge ⟨y, hy⟩
+        (AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd (Tfun.map (q i)) (Tfun.map r)).ge ⟨y, hy⟩
       refine ⟨i, (hsq i).isoPullback.inv c, ?_⟩
       calc (Tfun.map (pullback.snd (q i) r)) ((hsq i).isoPullback.inv c)
           = (pullback.snd (Tfun.map (q i)) (Tfun.map r))
             ((hsq i).isoPullback.hom ((hsq i).isoPullback.inv c)) := by
-            simpa only [← Scheme.Hom.comp_apply, Category.assoc] using
+            simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc] using
               congrArg (fun φ : Tfun.obj (pullback (q i) r) ⟶ Tfun.obj V =>
                 φ ((hsq i).isoPullback.inv c)) (hsq i).isoPullback_hom_snd.symm
         _ = (pullback.snd (Tfun.map (q i)) (Tfun.map r)) c := by simp
         _ = x := hc
-    have _ : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
-    refine IsZariskiLocalAtSource.of_iSup_eq_top
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top
       (fun i : I => (Tfun.map (pullback.snd (q i) r)).opensRange) hbCover fun i => ?_
     set e : ((Tfun.map (pullback.snd (q i) r)).opensRange).toScheme ≅
         Tfun.obj (pullback (q i) r) :=
-      IsOpenImmersion.isoOfRangeEq ((Tfun.map (pullback.snd (q i) r)).opensRange).ι
+      AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((Tfun.map (pullback.snd (q i) r)).opensRange).ι
         (Tfun.map (pullback.snd (q i) r)) (by simp)
     have hfac : e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p) =
         ((Tfun.map (pullback.snd (q i) r)).opensRange).ι ≫ Tfun.map p := by
       rw [Functor.map_comp, ← Category.assoc]
       exact congrArg (fun y => y ≫ Tfun.map p)
-        (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
-    have hcomp : Etale (e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p)) := by
+        (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
+    have hcomp : AlgebraicGeometry.Etale (e.hom ≫ Tfun.map (pullback.snd (q i) r ≫ p)) := by
       have _ := hbEtale i
       infer_instance
     rwa [hfac] at hcomp
@@ -171,3 +173,4 @@ theorem atlas_comp_of_open_cover
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

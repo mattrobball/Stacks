@@ -22,15 +22,17 @@ Three pieces of bookkeeping for the proof of Stacks 0GUN.
   (`AlgebraicGeometry.Space.isFinite_isEtale_pullback_fst_of_preimage_eq_range`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A square over a chart of an open subspace is a square over the open subspace.** -/
 theorem isPullback_lift_pullback_fst {X F Z U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -79,11 +81,11 @@ theorem isFinite_isEtale_pullback_fst_of_preimage_eq_range {X : (BigFppfOver B S
     (m : W ⟶ Z) (hm : Mono (yoneda.map m))
     (hC : C.val.preimage φ = Subfunctor.range (yoneda.map m))
     (hfin : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map (m ≫ π)))
-    (het : Etale ((BigFppfOver.toScheme B S hS).map (m ≫ π))) :
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (m ≫ π))) :
     IsFinite B S hS (pullback.fst U.ι (C.val.ι ≫ q)) ∧
       IsEtale B S hS (pullback.fst U.ι (C.val.ι ≫ q)) := by
   have big : IsPullback (C.val.fromPreimage φ) ((C.val.preimage φ).ι ≫ yoneda.map π) (C.val.ι ≫ q)
-      (u₀ ≫ U.ι) := (Subfunctor.isPullback_preimage φ C.val).paste_vert hsq
+      (u₀ ≫ U.ι) := (CategoryTheory.Subfunctor.isPullback_preimage φ C.val).paste_vert hsq
   have sq := isPullback_lift_pullback_fst B S hS (C.val.ι ≫ q) U u₀ _ _ big
   -- The chart of `C` over `U₀` is `W`.
   have hinv : inv (Subfunctor.toRange (yoneda.map m)) ≫ yoneda.map m =
@@ -108,7 +110,7 @@ theorem isFinite_isEtale_pullback_fst_of_preimage_eq_range {X : (BigFppfOver B S
   have hsnd : pullback.snd (pullback.fst U.ι (C.val.ι ≫ q)) u₀ =
       sq.isoPullback.inv ≫ e.hom ≫ yoneda.map (m ≫ π) := by
     rw [← he, sq.isoPullback_inv_snd]
-  have hCalg : IsAlgebraicSpace B S hS (pullback U.ι (C.val.ι ≫ q)) :=
+  have hCalg : IsAlgebraicSpace B S hS (Limits.pullback U.ι (C.val.ι ≫ q)) :=
     isAlgebraicSpace_pullback B S hS _ _ hU.1 C.property.1 hX
   refine ⟨isFinite_of_surjectiveEtaleChart B S hS hCalg hU.1 _ hu₀s hu₀e ?_,
     isEtale_of_isEtale_pullback_snd B S hS hU.1 _ u₀
@@ -129,3 +131,4 @@ theorem isFinite_isEtale_pullback_fst_of_preimage_eq_range {X : (BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

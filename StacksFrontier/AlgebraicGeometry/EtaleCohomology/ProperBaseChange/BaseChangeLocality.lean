@@ -42,8 +42,8 @@ opens are — which they are by
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -84,18 +84,18 @@ invertible is invertible: its cohomology sheaves are, the inverse images being e
 theorem isIso_of_isIso_etaleAbelianDerivedInverseImage_map {X : Scheme.{u}} {ι : Type*}
     {U : ι → Scheme.{u}} (j : ∀ i, U i ⟶ X) [∀ i, Etale (j i)]
     (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (j i))
-    {K L : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    {K L : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     (φ : K ⟶ L) (h : ∀ i, IsIso ((etaleAbelianDerivedInverseImage.{u, v} (j i)).map φ)) :
     IsIso φ :=
   haveI (i : ι) : HasSheafify (U i).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
+    AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} _
   by
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_isIso_etaleAbelianInverseImage_of_coversTop _ j
     (coversTop_smallEtaleObj_of_jointlySurjective j hsurj) fun i => ?_
-  exact ((etaleAbelianInverseImage.{u, v} (j i)).isIso_mapDerivedCategory_map_iff φ).1 (h i) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleAbelianInverseImage.{u, v} (j i)) φ)).1 (h i) n
 
 /-- The inverse image of a torsion sheaf along an étale morphism is torsion: it is restriction,
 and restriction along the cocontinuous functor `smallEtaleCompose j` preserves torsion. -/
@@ -107,7 +107,7 @@ theorem torsionSheafProperty_etaleAbelianInverseImage_of_etale {U X : Scheme.{u}
   (Stacks.Torsion.torsionSheafProperty.{max (u + 1) v} U.smallEtaleTopology).prop_of_iso
     ((etaleAbelianInverseImageRestrictionIso.{u, v} j).app F).symm
     (Stacks.Torsion.torsionSheafProperty_sheafPushforwardContinuous
-      (Scheme.Etale.smallEtaleCompose j) F hF)
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) F hF)
 
 /-- **The localization on the base.** If cohomology commutes with base change for the
 restriction of `f` over every affine open of the target, then it does so for `f`. -/

@@ -65,14 +65,16 @@ applied once.
 * [Stacks Project, Tag 01VH](https://stacks.math.columbia.edu/tag/01VH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Étale descent of invertibility and of relative ampleness, for schemes.** Let
 
@@ -95,15 +97,15 @@ The unconditional [Stacks, Tag 0D35],
 `AlgebraicGeometry.Space.isRelativelyAmple_iff_isRelativelyAmple_baseChange_etale`, does not use
 it. -/
 def RelativeAmpleEtaleDescentOfSchemes : Prop :=
-  ∀ {W T W' T' : Scheme.{u}} {c : W' ⟶ W} {q' : W' ⟶ T'} {q : W ⟶ T} {a : T' ⟶ T},
-    IsPullback c q' q a → Surjective a → Etale a →
+  ∀ {W T W' T' : AlgebraicGeometry.Scheme.{u}} {c : W' ⟶ W} {q' : W' ⟶ T'} {q : W ⟶ T} {a : T' ⟶ T},
+    IsPullback c q' q a → AlgebraicGeometry.Surjective a → AlgebraicGeometry.Etale a →
     ∀ (M : W.Modules) (M' : W'.Modules) (hM' : Stacks.Ample.IsInvertibleModule W' M'),
       (M' ≅ pullbackModule c M) →
       @Stacks.RelativeAmple.IsRelativelyAmple _ _ q' M' hM' →
         ∃ hM : Stacks.Ample.IsInvertibleModule W M,
           @Stacks.RelativeAmple.IsRelativelyAmple _ _ q M hM
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -142,8 +144,8 @@ theorem isRelativelyAmple_of_baseChange_etale
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
     (U₀ V₀ : BigFppfOver B S hS) (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
     (hX : X.obj.IsRepresentable)
     (hN : IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L)) :
     IsRelativelyAmple B S hS f L := by
@@ -197,8 +199,8 @@ theorem isRelativelyAmple_iff_baseChange_etale
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
     (U₀ V₀ : BigFppfOver B S hS) (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
     (hX : X.obj.IsRepresentable) :
     IsRelativelyAmple B S hS f L ↔
       IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L) :=
@@ -208,3 +210,4 @@ theorem isRelativelyAmple_iff_baseChange_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

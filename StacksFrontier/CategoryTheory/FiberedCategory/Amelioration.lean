@@ -45,7 +45,8 @@ construction for all hom universes. The construction itself is carried out in th
 -/
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -123,8 +124,8 @@ lemma Functor.IsFibered.comp_equivalence_inverse (e : 𝒮 ≌ 𝒯) (r₀ : �
   obtain ⟨b₀, φ₀, hφ₀⟩ := Functor.IsPreFibered.exists_isCartesian' (p := r₀)
     (a := e.inverse.obj a) (f := (f : R ⟶ r₀.obj (e.inverse.obj a)))
   have h₁ : (e.inverse ⋙ r₀).IsStronglyCartesian f (e.functor.map φ₀) :=
-    e.isStronglyCartesian_map_functor (e.inverse ⋙ r₀) hr
-      (f : R ⟶ r₀.obj (e.inverse.obj a)) φ₀ inferInstance
+    (Equivalence.isStronglyCartesian_map_functor e (e.inverse ⋙ r₀) hr
+      (f : R ⟶ r₀.obj (e.inverse.obj a)) φ₀ inferInstance)
   have h₂ : (e.inverse ⋙ r₀).IsHomLift (𝟙 (r₀.obj (e.inverse.obj a))) (eqToHom (hobj a)) :=
     IsHomLift.eqToHom_codomain_lift_id (hobj a) rfl
   refine ⟨e.functor.obj b₀, e.functor.map φ₀ ≫ eqToHom (hobj a), ?_⟩
@@ -729,15 +730,15 @@ theorem exists_amelioration_uliftHom
   have scr : ∀ {R S' : C} (f : R ⟶ S')
       {a b : ULiftHom.{max v₁ v₂ v₃} (ULift.{max u₁ v₁ v₂} S)} (φ : a ⟶ b),
       (e.inverse ⋙ pS).IsStronglyCartesian f φ → pS.IsStronglyCartesian f (e.inverse.map φ) :=
-    e.symm.isStronglyCartesian_map_functor pS rfl
+    (Equivalence.isStronglyCartesian_map_functor e.symm pS rfl)
   refine ⟨ULiftHom.{max v₁ v₂ v₃} (ULift.{max u₁ v₁ v₂} S), inst2, e.inverse ⋙ pS,
     Functor.IsFibered.comp_equivalence_inverse e pS hpSe fun _ => rfl, uS ⋙ e.functor,
     e.inverse ⋙ vS, e.inverse ⋙ wS, ?_, ?_, ?_, h4, ?_, ?_, ?_,
     Functor.IsFibered.comp_equivalence_inverse e vS rfl fun _ => rfl⟩
   · refine ⟨h1.comp_eq, ?_⟩
     intro R S' f a b φ hφ
-    exact e.isStronglyCartesian_map_functor (e.inverse ⋙ pS) hpSe f (uS.map φ)
-      (h1.map_isStronglyCartesian f φ hφ)
+    exact (Equivalence.isStronglyCartesian_map_functor e (e.inverse ⋙ pS) hpSe f (uS.map φ)
+      (h1.map_isStronglyCartesian f φ hφ))
   · refine ⟨?_, ?_⟩
     · rw [Functor.assoc, h2.comp_eq]
     · intro R S' f a b φ hφ
@@ -800,3 +801,4 @@ theorem Functor.IsFibered.exists_amelioration
     ⟨Amelioration.retractAdjIncl⟩ (Amelioration.proj_isFibered hF)
 
 end CategoryTheory
+end Stacks

@@ -41,17 +41,19 @@ and `AlgebraicGeometry.Space.isEtale_of_presheaf_etale`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-! ### The test along a covering family of étale charts -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -82,23 +84,23 @@ theorem universallyClosed_of_etale_covering_family
     (h : ∀ i, UniversallyClosed B S hS (pullback.fst (φ i) f)) :
     UniversallyClosed B S hS f := by
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   intro Z hZ g
-  have hZi (i : I) : IsAlgebraicSpace B S hS (pullback g (φ i)) :=
+  have hZi (i : I) : IsAlgebraicSpace B S hS (Limits.pullback g (φ i)) :=
     isAlgebraicSpace_pullback B S hS g (φ i) hZ (isAlgebraicSpace_yoneda B S hS (V i)) hY
   -- each base change of a member of the family is again étale
   have hietale (i : I) : IsEtale B S hS (pullback.fst g (φ i)) :=
     isEtale_of_presheaf_etale B S hS (hbc.of_isPullback
       (IsPullback.of_hasPullback g (φ i)).flip (presheaf_etale_of_isEtale B S hS (hetale i)))
   refine isClosedMap_of_isOpenMap_family_cartesian
-    (pointsMap B S hS (pullback g f) (pullback.fst g f))
-    (fun i ↦ pointsMap B S hS (pullback (pullback.fst g (φ i)) (pullback.fst g f))
+    (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f))
+    (fun i ↦ pointsMap B S hS (Limits.pullback (pullback.fst g (φ i)) (pullback.fst g f))
       (pullback.snd (pullback.fst g (φ i)) (pullback.fst g f)))
-    (fun i ↦ pointsMap B S hS (pullback (pullback.fst g (φ i)) (pullback.fst g f))
+    (fun i ↦ pointsMap B S hS (Limits.pullback (pullback.fst g (φ i)) (pullback.fst g f))
       (pullback.fst (pullback.fst g (φ i)) (pullback.fst g f)))
-    (fun i ↦ pointsMap B S hS (pullback g (φ i)) (pullback.fst g (φ i)))
+    (fun i ↦ pointsMap B S hS (Limits.pullback g (φ i)) (pullback.fst g (φ i)))
     (fun _ d ↦ pointsMap_apply_comm B S hS pullback.condition.symm d)
     (fun i c w hcw ↦ exists_points_of_isPullback B S hS
       (IsPullback.of_hasPullback (pullback.fst g (φ i)) (pullback.fst g f)).flip c w hcw)
@@ -108,7 +110,7 @@ theorem universallyClosed_of_etale_covering_family
     (fun z ↦ ?_)
     (fun i ↦ isClosedMorphism_pullback_fst_of_comm B S hS f g (φ i)
       (pullback.fst g (φ i)) (pullback.snd g (φ i)) pullback.condition
-      (h i (pullback g (φ i)) (hZi i) (pullback.snd g (φ i))))
+      (h i (Limits.pullback g (φ i)) (hZi i) (pullback.snd g (φ i))))
   -- the base changes of the members jointly cover the points of the test space
   obtain ⟨i, y, hy⟩ := hcov (pointsMap B S hS Z g z)
   obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS
@@ -116,3 +118,4 @@ theorem universallyClosed_of_etale_covering_family
   exact ⟨i, w, hw⟩
 
 end AlgebraicGeometry.Space
+end Stacks

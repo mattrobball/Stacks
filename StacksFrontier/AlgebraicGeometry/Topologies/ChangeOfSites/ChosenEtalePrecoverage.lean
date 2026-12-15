@@ -38,20 +38,22 @@ own, and étaleness is multiplicative.
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of schemes is a one-member étale covering family. -/
 public lemma schemeEtalePrecoverage_hasIsos :
-    Precoverage.HasIsos Scheme.etalePrecoverage.{u} := ⟨by
+    Precoverage.HasIsos AlgebraicGeometry.Scheme.etalePrecoverage.{u} := ⟨by
   intro X Y f hf
-  change Presieve.singleton f ∈ Scheme.etalePretopology Y
-  exact Scheme.etalePretopology.has_isos f⟩
+  change Presieve.singleton f ∈ AlgebraicGeometry.Scheme.etalePretopology Y
+  exact AlgebraicGeometry.Scheme.etalePretopology.has_isos f⟩
 
 /-- Étale covering families of schemes are stable under composition, étaleness being
 multiplicative. -/
@@ -83,16 +85,17 @@ is the hypothesis `AlgebraicGeometry.Stack.isContinuous_ι_etaleTopology` and it
 sibling take, for the chosen étale precoverage. -/
 theorem map_mem_schemeEtalePrecoverage_of_mem_etalePrecoverage (B : BigFppfSite.{u})
     ⦃V : B.Schemes⦄ (R : Presieve V) (hR : R ∈ etalePrecoverage B V) :
-    R.map B.inclusion ∈ Scheme.etalePrecoverage (B.inclusion.obj V) := by
+    R.map B.inclusion ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj V) := by
   rw [etalePrecoverage_eq_comap B, Precoverage.mem_comap_iff] at hR
   exact hR
 
 /-- **Every member of a chosen étale covering family is étale.** -/
 theorem etale_of_mem_etalePrecoverage (B : BigFppfSite.{u}) ⦃V : B.Schemes⦄ (R : Presieve V)
     (hR : R ∈ etalePrecoverage B V) ⦃W : B.Schemes⦄ (g : W ⟶ V) (hg : R g) :
-    Etale (B.inclusion.map g) :=
+    AlgebraicGeometry.Etale (B.inclusion.map g) :=
   (map_mem_schemeEtalePrecoverage_of_mem_etalePrecoverage B R hR).2 (Presieve.map_map hg)
 
 end AlgebraicGeometry
 
 end
+end Stacks

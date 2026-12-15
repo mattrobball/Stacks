@@ -69,6 +69,7 @@ compatibilities proved here, and so applies to either realization of the canonic
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -76,12 +77,13 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits CanonicalDatum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CanonicalDatum
 
 section Coordinates
 
-variable {ι : Type v} {S : Scheme.{u}} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
 
 /-- The gluing isomorphism of a descent datum, read on the literal fibre products of schemes, is
 the conjugate of the gluing isomorphism in `Over S` by the identifications of the products in
@@ -96,7 +98,7 @@ lemma gluingPullbackIso_hom_eq (D : DescentData f) (i j : ι) :
 the second projection of the fibre product `X i ×_S V j`, followed by a map `k`, to the first
 projection of `V i ×_S X j` followed by a map `k'` exactly when the same holds for the second and
 first projections of the products in `Over S`. -/
-lemma gluingPullbackIso_hom_snd_comp_iff (D : DescentData f) (i j : ι) {T : Scheme.{u}}
+lemma gluingPullbackIso_hom_snd_comp_iff (D : DescentData f) (i j : ι) {T : AlgebraicGeometry.Scheme.{u}}
     (k : (D.obj j).left ⟶ T) (k' : (D.obj i).left ⟶ T) :
     ((D.gluingPullbackIso i j).hom ≫ pullback.snd (f i) ((D.obj j).hom ≫ f j) ≫ k =
         pullback.fst ((D.obj i).hom ≫ f i) (f j) ≫ k') ↔
@@ -120,7 +122,7 @@ lemma gluingPullbackIso_hom_snd_comp_iff (D : DescentData f) (i j : ι) {T : Sch
 
 end Coordinates
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) (U : Over S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : Over S)
 
 /-- The sole component of the canonical descent datum of `U` relative to `f` is the fibre product
 `U ×_S X`, viewed as a scheme over `X`. -/
@@ -138,7 +140,7 @@ lemma canonicalFunctor_map_hom {U V : Over S} (g : U ⟶ V) :
 
 /-- The gluing isomorphism of the trivial descent datum of `U` relative to `𝟙 S` exchanges the
 two projections: it is the braiding of `U` with the terminal object `Over.mk (𝟙 S)`. -/
-lemma trivialFunctor_gluingPullbackIso_hom_snd (S : Scheme.{u}) (U : Over S) :
+lemma trivialFunctor_gluingPullbackIso_hom_snd (S : AlgebraicGeometry.Scheme.{u}) (U : Over S) :
     (((trivialFunctor S).obj U).gluingPullbackIso () ()).hom ≫
         pullback.snd (𝟙 S) (U.hom ≫ 𝟙 S) = pullback.fst (U.hom ≫ 𝟙 S) (𝟙 S) := by
   rw [← Category.comp_id (pullback.snd _ _), ← Category.comp_id (pullback.fst _ _)]
@@ -154,7 +156,7 @@ lemma canonicalFunctor_gluingPullbackIso_hom_snd_fst :
           pullback.fst U.hom f =
       pullback.fst ((((canonicalFunctor f).obj U).obj ()).hom ≫ f) f ≫
         pullback.fst U.hom f := by
-  have hid : ∀ {T : Scheme.{u}} (m : ((Over.pullback f).obj U).left ⟶ T),
+  have hid : ∀ {T : AlgebraicGeometry.Scheme.{u}} (m : ((Over.pullback f).obj U).left ⟶ T),
       ((pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)).objIso
         ((trivialFunctor S).obj U)).hom.left ≫ m = m :=
     fun m ↦ Category.id_comp m
@@ -202,10 +204,10 @@ lemma canonicalFunctor_gluing_snd_structureMap :
 
 /-- Two maps into an open subscheme agree on inverse images of opens when they agree after the
 inclusion of the open subscheme. -/
-private lemma preimage_comp_preimage_eq {A B C E : Scheme.{u}}
+private lemma preimage_comp_preimage_eq {A B C E : AlgebraicGeometry.Scheme.{u}}
     (a : A ⟶ B) (b : B ⟶ C) (c : C ⟶ E) (d : A ⟶ C) (h : a ≫ b ≫ c = d ≫ c) (V : E.Opens) :
     a ⁻¹ᵁ (b ⁻¹ᵁ (c ⁻¹ᵁ V)) = d ⁻¹ᵁ (c ⁻¹ᵁ V) := by
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage,
     Category.assoc, h]
 
 /-- **The inverse image of an open subscheme of `U` is an invariant open of the canonical descent
@@ -224,7 +226,7 @@ section Fpqc
 covering is the inverse image of a unique open subscheme of `U`.** This is the application of
 Stacks 03N0 inside the proof of Stacks 0AP4. -/
 theorem canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens
-    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ Scheme.fpqcPrecoverage S)
+    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (W : (pullback U.hom f).Opens)
     (hW : ((canonicalFunctor f).obj U).IsInvariantOpens fun _ ↦ W) :
     ∃! U' : U.left.Opens, pullback.fst U.hom f ⁻¹ᵁ U' = W := by
@@ -241,16 +243,16 @@ theorem canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens
 determines a unique open subscheme of `U`** with the same inverse image in `U ×_S X`. This is the
 step of Stacks 0AP4 which produces the opens `U_{ij} ⊆ U_i`. -/
 theorem canonicalFunctor_existsUnique_preimage_eq_opensRange
-    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ Scheme.fpqcPrecoverage S)
+    (hf : Presieve.ofArrows (fun _ : Unit ↦ X) (fun _ ↦ f) ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     {E : DescentData (fun _ : Unit ↦ f)} (φ : E ⟶ (canonicalFunctor f).obj U)
-    [IsOpenImmersion (φ.hom ()).left] :
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left] :
     ∃! U' : U.left.Opens,
       pullback.fst U.hom f ⁻¹ᵁ U' = (φ.hom ()).left.opensRange := by
-  have : ∀ i : Unit, IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
+  have : ∀ i : Unit, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left := fun _ ↦ ‹_›
   exact canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens f U hf _
     (isInvariantOpens_opensRange φ)
 
-variable [Surjective f] [QuasiCompact f] [Flat f]
+variable [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Flat f]
 
 /-- **An invariant open of the canonical descent datum of `U` relative to a surjective
 quasi-compact flat morphism is the inverse image of a unique open subscheme of `U`.** -/
@@ -265,7 +267,7 @@ theorem canonicalFunctor_existsUnique_preimage_eq_of_isInvariantOpens_of_flat
 determines a unique open subscheme of `U`,** for a surjective quasi-compact flat morphism. -/
 theorem canonicalFunctor_existsUnique_preimage_eq_opensRange_of_flat
     {E : DescentData (fun _ : Unit ↦ f)} (φ : E ⟶ (canonicalFunctor f).obj U)
-    [IsOpenImmersion (φ.hom ()).left] :
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom ()).left] :
     ∃! U' : U.left.Opens,
       pullback.fst U.hom f ⁻¹ᵁ U' = (φ.hom ()).left.opensRange :=
   canonicalFunctor_existsUnique_preimage_eq_opensRange f U
@@ -287,3 +289,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

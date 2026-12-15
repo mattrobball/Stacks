@@ -37,27 +37,27 @@ stalk `ℚ_ℓ ⊗ F_x̄` of an ℓ-adic sheaf, as used for the point side of th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Abelian AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.ZModPrimePower
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-! ### Lifting bases along `ℤ/pⁿ⁺²ℤ → ℤ/pⁿ⁺¹ℤ` -/
 
@@ -163,7 +163,7 @@ end Lifting
 
 section FlatStalk
 
-variable (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj)
+variable (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- `ℤ/ℓⁿ⁺¹ℤ` is a local ring, being a quotient of `ℤ_ℓ`. -/
 theorem zmod_pow_succ_isLocalRing (n : ℕ) : IsLocalRing (ZMod (ℓ ^ (n + 1))) := by
@@ -255,7 +255,7 @@ def LAdicSheaf.flatLevelTrivialization
 
 /-- The finite-level stalks of an ℓ-adic sheaf with flat levels are flat. -/
 theorem LAdicSheaf.isPowExact_finiteLevelStalk_of_powExact (n : ℕ)
-    (hn : PowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n)) :
+    (hn : CategoryTheory.Abelian.PowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n)) :
     IsPowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n) := by
   intro a ha x hx
   let S := Submodule.span (ZMod (ℓ ^ (n + 1))) {x}
@@ -280,7 +280,7 @@ theorem LAdicSheaf.isPowExact_finiteLevelStalk_of_powExact (n : ℕ)
 of an endomorphism `a` of the geometric point on `ℚ_ℓ ⊗ F_x̄` is an ℓ-adic integer whose reductions
 modulo `ℓⁿ⁺¹` are the traces of `a` on the finite-level stalks `F_{n, x̄}`. -/
 theorem LAdicSheaf.exists_trace_rationalStalkEnd_of_flat
-    (hF : ∀ n, IsPowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n)) (a : GeometricPoint.Hom s s) :
+    (hF : ∀ n, IsPowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n)) (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     ∃ t : ℤ_[ℓ], LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkEnd B X ℓ F a) = (t : ℚ_[ℓ]) ∧
       ∀ n, PadicInt.toZModPow (n + 1) t =
         LinearMap.trace (ZMod (ℓ ^ (n + 1))) _ (finiteLevelStalkEnd B X ℓ F a n).hom := by
@@ -326,22 +326,22 @@ theorem LAdicSheaf.exists_trace_rationalStalkEnd_of_flat
 
 /-- **The finite-level stalks of an ℓ-adic sheaf with flat levels are flat**: the stalk functor is
 exact. -/
-theorem LAdicSheaf.isPowExact_finiteLevelStalk (n : ℕ) (hn : PowExact ℓ (n + 1) (F.level n)) :
+theorem LAdicSheaf.isPowExact_finiteLevelStalk (n : ℕ) (hn : CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) :
     IsPowExact ℓ (n + 1) (finiteLevelStalk B X ℓ F s n) := by
   have : AB5OfSize.{u, u} (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     AlgebraicGeometry.aB5OfSize_moduleCat_of_univLE.{u, u + 1, 0} (ZMod (ℓ ^ (n + 1)))
   have : Limits.HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0}
   exact LAdicSheaf.isPowExact_finiteLevelStalk_of_powExact F s n <|
-    hn.map (etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s)
-    (zmodSheaf_nsmul_id (SmallEtale.topology B X.obj X.property) (ℓ ^ (n + 1)) (F.level n))
+    hn.map (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s)
+    (zmodSheaf_nsmul_id (topology B X.obj X.property) (ℓ ^ (n + 1)) (F.level n))
 
 end FlatStalk
 
 /-! ### Isogeny invariance -/
 
 /-- Multiplication by `k` on an ℓ-adic sheaf acts on the stalks by multiplication by `k`. -/
-theorem LAdicSheaf.stalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj) (k : ℕ) :
+theorem LAdicSheaf.stalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj) (k : ℕ) :
     LAdicSheaf.stalkMap (k • 𝟙 F) s = k • LinearMap.id := by
   induction k with
   | zero => rw [zero_nsmul, zero_nsmul, LAdicSheaf.stalkMap_zero]
@@ -349,7 +349,7 @@ theorem LAdicSheaf.stalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : GeometricPoin
 
 /-- Multiplication by `k` on an ℓ-adic sheaf acts on the rational stalks by multiplication by
 `k`. -/
-theorem LAdicSheaf.rationalStalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj)
+theorem LAdicSheaf.rationalStalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj)
     (k : ℕ) :
     LAdicSheaf.rationalStalkMap (k • 𝟙 F) s = (k : ℚ_[ℓ]) • LinearMap.id := by
   refine LinearMap.ext fun x => ?_
@@ -365,7 +365,7 @@ theorem LAdicSheaf.rationalStalkMap_nsmul_id (F : LAdicSheaf B X ℓ) (s : Geome
 isogeny.** -/
 theorem LAdicSheaf.trace_rationalStalkEnd_of_isogeny {F G : LAdicSheaf B X ℓ} (φ : F ⟶ G)
     (ψ : G ⟶ F) (N : ℕ) (h₁ : φ ≫ ψ = (ℓ ^ N) • 𝟙 F) (h₂ : ψ ≫ φ = (ℓ ^ N) • 𝟙 G)
-    {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
+    {s : AlgebraicGeometry.GeometricPoint X.obj} (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkEnd B X ℓ F a) =
       LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkEnd B X ℓ G a) := by
   have hc : ((ℓ ^ N : ℕ) : ℚ_[ℓ]) ≠ 0 :=
@@ -398,7 +398,7 @@ theorem LAdicSheaf.trace_rationalStalkEnd_of_isogeny {F G : LAdicSheaf B X ℓ} 
 the rational stalk `ℚ_ℓ ⊗ F_x̄` is an ℓ-adic integer whose reduction modulo `ℓⁿ⁺¹` is the trace of
 `a` on the level-`n` stalk of the torsion-free model `F'` of `F`. -/
 theorem LAdicSheaf.exists_trace_rationalStalkEnd_torsionFreeModel (F : LAdicSheaf B X ℓ)
-    {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
+    {s : AlgebraicGeometry.GeometricPoint X.obj} (a : AlgebraicGeometry.GeometricPoint.Hom s s) :
     ∃ t : ℤ_[ℓ], LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkEnd B X ℓ F a) = (t : ℚ_[ℓ]) ∧
       ∀ n, PadicInt.toZModPow (n + 1) t = LinearMap.trace (ZMod (ℓ ^ (n + 1))) _
         (finiteLevelStalkEnd B X ℓ (LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBound F))

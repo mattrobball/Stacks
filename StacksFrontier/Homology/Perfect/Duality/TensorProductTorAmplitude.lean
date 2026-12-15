@@ -32,10 +32,11 @@ Let `A` be a ring. This file proves that the derived tensor product of two perfe
 * [Stacks Project, Tag 0H81](https://stacks.math.columbia.edu/tag/0H81)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex
-  HomologicalComplex
+open _root_.CategoryTheory MonoidalCategory _root_.CochainComplex CochainComplex.HomComplex
+  _root_.HomologicalComplex
 
 universe u v w
 
@@ -156,7 +157,7 @@ theorem isPerfect_derivedTensorProduct
   let : Q.IsStrictlyGE c := hQge
   let : Q.IsStrictlyLE d := hQle
   let (j : ℤ) : Module.Projective (ULift.{v} R) (Q.X j) := hQproj j
-  have hQflat : Q.KFlat := kFlatOfFlat Q d
+  have hQflat : (Stacks.CochainComplex.KFlat Q) := kFlatOfFlat Q d
   have hterms := tensor_X_finite_projective P Q a b c d hPfin hPproj hQfin hQproj
   refine ⟨HomologicalComplex.tensorObj P Q, a + c, b + d,
     tensor_isStrictlyGE P Q a c, TotalTensorComplex.tensor_isStrictlyLE P Q b d,
@@ -253,3 +254,4 @@ end TorAmplitude
 end StacksDraft.Perfect
 
 end
+end Stacks

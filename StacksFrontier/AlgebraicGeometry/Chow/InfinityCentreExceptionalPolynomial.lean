@@ -55,7 +55,7 @@ affine open, and glues them (Stacks 01LH) along the gluing problem of `E` over t
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open AssociatedGraded
+open _root_.Stacks.AssociatedGraded
 
 universe u
 

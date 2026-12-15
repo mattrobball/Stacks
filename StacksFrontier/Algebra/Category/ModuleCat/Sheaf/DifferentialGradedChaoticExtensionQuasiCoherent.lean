@@ -32,16 +32,18 @@ coprojection into the filtered colimit being a quasi-isomorphism.
 * [Stacks Project, Definition 24.33.1 (Tag 0GZ9)](https://stacks.math.columbia.edu/tag/0GZ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
-open DifferentialGradedModule (forgetToCochainComplex acyclic' toHomotopyCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
+open _root_.Stacks.DifferentialGradedModule (forgetToCochainComplex acyclic' toHomotopyCategory
   quasiIsomorphisms')
-open DifferentialGraded.Bimodule (tensorCompFunctor regular plainTranspose)
+open _root_.Stacks.DifferentialGraded.Bimodule (tensorCompFunctor regular plainTranspose)
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -58,7 +60,7 @@ module `X` over `A(V)` orthogonal on the left to the acyclic modules and a quasi
 `q : X ⟶ M(V)`, the comparison map `M(V) ⊗^𝐋_{A(V)} A(U) ⟶ M(U)` is invertible exactly when the
 plain transpose `X ⊗_{A(V)} A(U) ⟶ M(U)` of `x ↦ q(x)|_U` is a quasi-isomorphism. -/
 theorem isIso_sectionComparison_iff_of_quasiIso (M : DifferentialGradedModule.{u, u, u} B)
-    {U V : Cᵒᵖ} (a : V ⟶ U) {X : _root_.DifferentialGradedModule.{u, u, u} (B.sectionAlgebra V)}
+    {U V : Cᵒᵖ} (a : V ⟶ U) {X : Stacks.DifferentialGradedModule.{u, u, u} (B.sectionAlgebra V)}
     (hX : (acyclic' (B.sectionAlgebra V)).leftOrthogonal
       ((toHomotopyCategory (B.sectionAlgebra V)).obj X))
     (q : X ⟶ M.sectionModule V) (hq : QuasiIso ((forgetToCochainComplex _).map q)) :
@@ -68,7 +70,7 @@ theorem isIso_sectionComparison_iff_of_quasiIso (M : DifferentialGradedModule.{u
   let ψ := B.sectionRestriction a
   let Q := (quasiIsomorphisms' (B.sectionAlgebra V)).Q
   have hQq : IsIso (Q.map ((toHomotopyCategory (B.sectionAlgebra V)).map q)) :=
-    (_root_.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff _ q).2 hq
+    (Stacks.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff _ q).2 hq
   have key : (sectionBaseChange B a).map (Q.map ((toHomotopyCategory _).map q)) ≫
       sectionComparison M a =
       (DifferentialGraded.Bimodule.derivedTensorFunctorCounit (regular ψ)).app
@@ -90,7 +92,7 @@ theorem isIso_sectionComparison_iff_of_quasiIso (M : DifferentialGradedModule.{u
     (regular ψ) _ hX
   rw [← isIso_comp_left_iff ((sectionBaseChange B a).map (Q.map ((toHomotopyCategory _).map q))),
     key, isIso_comp_left_iff, isIso_comp_left_iff,
-    _root_.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff]
+    Stacks.DifferentialGradedModule.isIso_q_map_toHomotopyCategory_map_iff]
 
 end Chaotic
 
@@ -134,7 +136,7 @@ theorem SectionSystem.isIso_sectionComparison_realize_iff (X : SectionSystem B) 
       plainTranspose (B.sectionRestriction a) (X.restr a) ≫ (X.sectionsIso U).inv := by
     refine Eq.trans ?_ (DifferentialGraded.Bimodule.plainTranspose_naturality_right _ _ _)
     congr 1
-    exact _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x =>
+    exact Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x =>
       X.sectionsIso_inv_sectionModuleRestriction_apply a x)
   rw [e, Functor.map_comp]
   have : QuasiIso ((forgetToCochainComplex (B.sectionAlgebra U)).map (X.sectionsIso U).inv) :=
@@ -261,7 +263,7 @@ theorem isQCModule_extension {M : DifferentialGradedModule.{u, u, u} (A.restrict
   let Z := alongOf F A M
   have hι {W : Cᵒᵖ} (c : StructuredArrow W.unop F) :
       QuasiIso ((forgetToCochainComplex (A.sectionAlgebra W)).map
-        (_root_.DifferentialGradedModule.FilteredColimit.ι (diagram Z W) (Opposite.op c) ≫
+        (Stacks.DifferentialGradedModule.FilteredColimit.ι (diagram Z W) (Opposite.op c) ≫
           ((extSystem Z).sectionsIso W).inv)) := by
     have hinv : QuasiIso ((forgetToCochainComplex (A.sectionAlgebra W)).map
         ((extSystem Z).sectionsIso W).inv) := quasiIso_of_isIso _
@@ -275,14 +277,14 @@ theorem isQCModule_extension {M : DifferentialGradedModule.{u, u, u} (A.restrict
     (DifferentialGraded.Bimodule.leftOrthogonal_tensorCompFunctor_obj
       (A.sectionRestriction b.hom.op) (hZg (Opposite.op b.right))) _ hq).2 ?_
   have e : plainTranspose (A.sectionRestriction a)
-      ((_root_.DifferentialGradedModule.FilteredColimit.ι (diagram Z V) (Opposite.op b) ≫
+      ((Stacks.DifferentialGradedModule.FilteredColimit.ι (diagram Z V) (Opposite.op b) ≫
         ((extSystem Z).sectionsIso V).inv) ≫ (extSystem Z).realize.sectionModuleRestriction a) =
       plainTranspose (A.sectionRestriction a) (restrLeg Z a b) ≫
-        (_root_.DifferentialGradedModule.FilteredColimit.ι (diagram Z U)
+        (Stacks.DifferentialGradedModule.FilteredColimit.ι (diagram Z U)
           (Opposite.op (pre F a b)) ≫ ((extSystem Z).sectionsIso U).inv) := by
     refine Eq.trans ?_ (DifferentialGraded.Bimodule.plainTranspose_naturality_right _ _ _)
     congr 1
-    refine _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun z => ?_)
+    refine Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun z => ?_)
     exact (SectionSystem.sectionsIso_inv_sectionModuleRestriction_apply (extSystem Z) a
       (germ Z b z)).trans
         (congrArg ((extSystem Z).sectionsIso U).inv.toFun (extSystem_restrFun_germ Z a b z))
@@ -305,3 +307,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

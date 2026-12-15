@@ -18,7 +18,8 @@ public import StacksFrontier.AlgebraicGeometry.Simplicial.ComponentRingedTopos.C
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -28,10 +29,10 @@ variable (C : SimplicialSite.{u}) (O : Sheaf (situation C).totalTopology RingCat
 
 /-- **Stacks 0D7M in case (A), with Mathlib's pullback along the transitions.** -/
 theorem isQuasicoherentOnSite_iff_isIso_transitionA (F : SheafOfModules.{u} O) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       (∀ (n m : SimplexCategory) (ψ : n ⟶ m), IsIso (transitionA C O ψ F)) ∧
         ∀ n : SimplexCategory,
-          (((situation C).componentModuleRestriction O n).obj F).IsQuasicoherentOnSite :=
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite (((situation C).componentModuleRestriction O n).obj F)) :=
   ⟨fun hF => ⟨fun _ _ ψ => isIso_transitionA_of_isQuasicoherentOnSite C O ψ F hF,
       SimplicialSiteSituation.CartesianSlice.isQuasicoherentOnSite_componentModuleRestriction
         (situation C) O F hF⟩,
@@ -59,10 +60,11 @@ theorem isCartesianModule_iff_isIso_transitionA
 theorem isQuasicoherentOnSite_iff_isCartesianModule_caseA
     (P : Sheaf (situation C).totalTopology CommRingCat.{u})
     (F : SheafOfModules.{u} ((situation C).totalRingSheaf P)) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       (situation C).IsCartesianModule P F ∧
-        ∀ n : SimplexCategory, ((situation C).componentModule P F n).IsQuasicoherentOnSite :=
+        ∀ n : SimplexCategory, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((situation C).componentModule P F n)) :=
   (isQuasicoherentOnSite_iff_isIso_transitionA C (Stacks.SheafOfModules.Tensor.ringSheaf P) F).trans
     (and_congr_left' (isCartesianModule_iff_isIso_transitionA C P F).symm)
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

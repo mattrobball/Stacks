@@ -81,17 +81,19 @@ composite of morphisms of sheaves by unfolding them, which exhausts the heartbea
   this presentation.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- The morphism of small étale topoi of the inclusion of a closed subspace. -/
@@ -111,7 +113,7 @@ noncomputable local instance (priority := high)
 /-- The sections over `U` of the direct image along `i` of the inverse image along `i`. -/
 noncomputable abbrev directInverseSections (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) : Type u :=
-  (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
+  (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).obj
     ((subspaceToposHom B S hS X Z).pushforward.obj
       ((subspaceToposHom B S hS X Z).inverseImage.obj G))
 
@@ -123,8 +125,8 @@ noncomputable def ringDirectInverseSection
     (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (z : ToType ((directImageInverseImageStructureSheaf B S hS
       (subspaceInclusion B S hS X Z)).obj.obj U)) :
-    directInverseSections B S hS X Z U (Sheaf.ringSheaf Rt) :=
-  (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+    directInverseSections B S hS X Z U (CategoryTheory.Sheaf.ringSheaf Rt) :=
+  (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
     ((subspaceToposHom B S hS X Z).pushforward.map
       ((subspaceToposHom B S hS X Z).inverseImage.map
         ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map t))) z
@@ -195,7 +197,7 @@ theorem pushforwardInverseImageCommRing_val_app
         (subspaceToposHom B S hS X Z).inverseImage
         ((Stacks.forgetCommRingSheaf.{u, u + 1, u} (SmallEtale.topology B S hS X.obj)).map h))
   exact congrArg
-    (fun m ↦ (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m z) key
+    (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m z) key
 
 /-! ### The counit, and the inverse-image form of the structure map on sections -/
 
@@ -461,3 +463,4 @@ theorem directImageInverseImageIdealIota_map {U V : (SmallEtale B S hS X.obj)ᵒ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

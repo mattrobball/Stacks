@@ -59,9 +59,10 @@ assertion of Stacks 0A0Q for the universally closed `f₁`
 * [Stacks Project, Tag 03MO](https://stacks.math.columbia.edu/tag/03MO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -87,10 +88,11 @@ theorem Algebra.bijective_algebraMap_of_bijective_smul {R M : Type*} [CommRing R
     exact ⟨c * b, by simp only; rw [he, Algebra.smul_def, map_mul]⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **An algebra sheaf whose underlying module is free of rank one has bijective structure
@@ -130,7 +132,7 @@ end AlgebraSheaf
 
 section StructureMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {X T : AlgebraicSpaces B S hS}
 
@@ -183,7 +185,7 @@ theorem isIso_fSharp_of_isPullback_of_isFlat {X T X' T' : AlgebraicSpaces B S hS
     IsIso (smallEtaleRingedToposHom B S hS h').fSharp := by
   have hbc := isIso_moduleBaseChangeMap_app_of_isFlat sq hqc hqs hg
     (SheafOfModules.unit (structureRingSheaf B S hS X))
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
   exact isIso_fSharp_of_iso_unit h'
     ((modulePullbackUnitIso B S hS g).symm ≪≫
       (modulePullback B S hS g).mapIso (unitIsoModulePushforwardOfIsIsoFSharp h) ≪≫
@@ -198,7 +200,7 @@ section FlatBaseChange
 
 /-- The base change of a universally closed morphism of algebraic spaces is universally closed. -/
 private theorem universallyClosed_of_isPullback_of_universallyClosed
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y X₁ Y₁ : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y₁ ⟶ Y} {f₁ : X₁ ⟶ Y₁} {g' : X₁ ⟶ X}
     (sq : IsPullback g' f₁ f g) (huc : UniversallyClosed B S hS f.hom) :
     UniversallyClosed B S hS f₁.hom :=
@@ -206,7 +208,7 @@ private theorem universallyClosed_of_isPullback_of_universallyClosed
     f.hom g.hom huc
     (sq.map (ObjectProperty.ι _)).flip
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
 
@@ -269,7 +271,7 @@ end FlatBaseChange
 
 section Stein
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **Stacks 0A19 (Stein factorization).**  Let `f : X ⟶ Y` be a universally closed and
@@ -350,3 +352,4 @@ end Stein
 end AlgebraicGeometry.Space
 
 end
+end Stacks

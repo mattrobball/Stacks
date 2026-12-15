@@ -41,13 +41,15 @@ lives, rather than at every scheme.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The forward direction of the descent-data bridge, relative to an equivalence relation.**
 Let `g : X ⟶ S` be a morphism of schemes and `pₛ : V ⟶ X` a scheme over `X`, and let `R` be an
@@ -62,11 +64,11 @@ two generalized points of `V` over `X ×_S X ×_S X`, defined on the left-associ
 product, which are related by `R` and agree after `pₛ` are equal. This is
 `AlgebraicGeometry.exists_transition_of_pullbackIso` with the invariant morphism `b` replaced
 by `R`; that statement is the case where `R` is equality after composing with `b`. -/
-theorem exists_transition_of_pullbackIso_of_rel {T₀ X₀ V₀ : Scheme.{u}} (g : X₀ ⟶ T₀)
-    (pₛ : V₀ ⟶ X₀) (R : ∀ {Z : Scheme.{u}}, (Z ⟶ V₀) → (Z ⟶ V₀) → Prop)
-    (hRcomp : ∀ {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (a₁ a₂ : Z ⟶ V₀), R a₁ a₂ → R (k ≫ a₁) (k ≫ a₂))
-    (hRsymm : ∀ {Z : Scheme.{u}} (a₁ a₂ : Z ⟶ V₀), R a₁ a₂ → R a₂ a₁)
-    (hRtrans : ∀ {Z : Scheme.{u}} (a₁ a₂ a₃ : Z ⟶ V₀), R a₁ a₂ → R a₂ a₃ → R a₁ a₃)
+theorem exists_transition_of_pullbackIso_of_rel {T₀ X₀ V₀ : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ T₀)
+    (pₛ : V₀ ⟶ X₀) (R : ∀ {Z : AlgebraicGeometry.Scheme.{u}}, (Z ⟶ V₀) → (Z ⟶ V₀) → Prop)
+    (hRcomp : ∀ {Z Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (a₁ a₂ : Z ⟶ V₀), R a₁ a₂ → R (k ≫ a₁) (k ≫ a₂))
+    (hRsymm : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (a₁ a₂ : Z ⟶ V₀), R a₁ a₂ → R a₂ a₁)
+    (hRtrans : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (a₁ a₂ a₃ : Z ⟶ V₀), R a₁ a₂ → R a₂ a₃ → R a₁ a₃)
     (Θ : pullback (pₛ ≫ g) g ≅ pullback g (pₛ ≫ g))
     (hΘ1 : Θ.hom ≫ pullback.fst g (pₛ ≫ g) = pullback.fst (pₛ ≫ g) g ≫ pₛ)
     (hΘ2 : Θ.hom ≫ pullback.snd g (pₛ ≫ g) ≫ pₛ = pullback.snd (pₛ ≫ g) g)
@@ -76,8 +78,8 @@ theorem exists_transition_of_pullbackIso_of_rel {T₀ X₀ V₀ : Scheme.{u}} (g
       R a₁.left a₂.left → a₁.left ≫ pₛ = a₂.left ≫ pₛ → a₁ = a₂) :
     ∃ φ : Over.mk (prod.map (structureMap g (Over.mk pₛ)) (𝟙 (Over.mk g))) ≅
         Over.mk (prod.map (𝟙 (Over.mk g)) (structureMap g (Over.mk pₛ))),
-      (prod.map φ.hom.left (𝟙 (Over.mk g)) ≫ prodMapLastTwo φ.hom.left =
-        prodMapFirstThird φ.hom.left) ∧
+      (prod.map φ.hom.left (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo φ.hom.left =
+        CategoryTheory.Limits.prodMapFirstThird φ.hom.left) ∧
       ∀ {Z : Over T₀} (v : Z ⟶ (Over.map g).obj (Over.mk pₛ)) (x : Z ⟶ Over.mk g),
         R (gluingAction (Over.mk pₛ) φ.hom.left v x).left v.left := by
   have hA1 : (Over.prodLeftIsoPullback ((Over.map g).obj (Over.mk pₛ)) (Over.mk g)).hom ≫
@@ -169,9 +171,9 @@ theorem exists_transition_of_pullbackIso_of_rel {T₀ X₀ V₀ : Scheme.{u}} (g
   have hB1' := gluingAction_cocycleRhs_fst (Over.mk pₛ) φ v₀ x₀ y₀ h1
   have hA2' := gluingAction_cocycleLhs_snd (Over.mk pₛ) φ v₀ x₀ y₀
   have hB2' := gluingAction_cocycleRhs_snd (Over.mk pₛ) φ v₀ x₀ y₀
-  rw [hv₀, hx₀, hy₀, prodLift_triple_eq_id, Category.id_comp] at hA1' hB1' hA2' hB2'
+  rw [hv₀, hx₀, hy₀, CategoryTheory.Limits.prodLift_triple_eq_id, Category.id_comp] at hA1' hB1' hA2' hB2'
   refine ⟨Over.isoMk (Over.isoMk e hover) hw, ?_, ?_⟩
-  · change prod.map φ (𝟙 (Over.mk g)) ≫ prodMapLastTwo φ = prodMapFirstThird φ
+  · change prod.map φ (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo φ = CategoryTheory.Limits.prodMapFirstThird φ
     refine prod.hom_ext ?_ ?_
     · rw [Category.assoc, hA1', hB1']
     · rw [Category.assoc, hA2', hB2', hact]
@@ -188,12 +190,12 @@ product of `X ×_S W₀` over `W₀` are related by `R`.
 
 This is `AlgebraicGeometry.DescentData.exists_descent_of_isEffective` with the invariant
 morphism `b` replaced by `R`; no property of `R` is needed. -/
-theorem exists_descent_of_isEffective_of_rel {S X : Scheme.{u}} {g : X ⟶ S}
-    (D : DescentDatum g) (R : ∀ {Z : Scheme.{u}}, (Z ⟶ D.over.left) → (Z ⟶ D.over.left) → Prop)
+theorem exists_descent_of_isEffective_of_rel {S X : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ S}
+    (D : DescentDatum g) (R : ∀ {Z : AlgebraicGeometry.Scheme.{u}}, (Z ⟶ D.over.left) → (Z ⟶ D.over.left) → Prop)
     (hb : ∀ {Z : Over S} (v : Z ⟶ (Over.map g).obj D.over) (x : Z ⟶ Over.mk g),
       R (D.act v x).left v.left)
     (hEff : DescentData.IsEffective D) :
-    ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
+    ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ D.over.left),
       α₀.hom ≫ D.over.hom = pullback.fst g w₀ ∧
       R (pullback.snd (pullback.snd g w₀) (pullback.snd g w₀) ≫ α₀.hom)
         (pullback.fst (pullback.snd g w₀) (pullback.snd g w₀) ≫ α₀.hom) := by
@@ -286,3 +288,4 @@ end DescentData
 end AlgebraicGeometry
 
 end
+end Stacks

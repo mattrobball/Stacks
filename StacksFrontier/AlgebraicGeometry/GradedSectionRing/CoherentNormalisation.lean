@@ -87,7 +87,7 @@ the exponent, so it is an induction with `rfl` in each case.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u w
 

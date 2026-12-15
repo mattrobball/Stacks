@@ -68,9 +68,10 @@ The derived category of `A`-modules is taken at the standard model, as in
 * [Stacks Project, Tag 0A7Q](https://stacks.math.columbia.edu/tag/0A7Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -276,3 +277,4 @@ theorem nonempty_iso_dualizingDerivedHom_residueFieldSingle
 end Dualizing
 
 end
+end Stacks

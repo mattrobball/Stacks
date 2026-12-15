@@ -34,13 +34,15 @@ complexes and quasi-isomorphisms, and identifies the higher direct images.
 * [Stacks Project, Tag 07K7](https://stacks.math.columbia.edu/tag/07K7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {Y Z : B.Scheme}
 
@@ -82,7 +84,7 @@ def etalePushforwardModSheafEquivIso (h : Y ⟶ Z) :
 torsion**, on the small étale sites of a big étale site: `h_*` carries every quasi-isomorphism
 from such a complex to a K-injective complex to a quasi-isomorphism. -/
 theorem quasiIso_etalePushforwardMod_map_of_rightAcyclic (h : Y ⟶ Z)
-    [IsProper (B.inclusion.map h)] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     {P J : CochainComplex (ModuleSheaf.{u, u, u} B Y Λ) ℤ}
     (hP : ∀ (i : ℤ) (p : ℕ), 0 < p →
       IsZero (((etalePushforwardMod B Λ h).rightDerived p).obj (P.X i)))
@@ -107,7 +109,7 @@ theorem quasiIso_etalePushforwardMod_map_of_rightAcyclic (h : Y ⟶ Z)
   have hP' : ∀ (i : ℤ) (p : ℕ), 0 < p → IsZero ((Hm.rightDerived p).obj
       (((EY.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).X i)) :=
     fun i p hp ↦ (EZ.functor.map_isZero (hP i p hp)).of_iso
-      ((Functor.rightDerivedSquareIsoOfExact Hb EZ.functor EY.functor Hm Φ p).app (P.X i)).symm
+      ((CategoryTheory.Functor.rightDerivedSquareIsoOfExact Hb EZ.functor EY.functor Hm Φ p).app (P.X i)).symm
   have hm' : QuasiIso (((EY.functor ⋙ Hm).mapHomologicalComplex (ComplexShape.up ℤ)).map s) :=
     Stacks.EtaleCohomology.quasiIso_etaleModuleDirectImage_map_of_rightAcyclic Λ
       (B.inclusion.map h) m hm hΛ hP'
@@ -124,3 +126,4 @@ theorem quasiIso_etalePushforwardMod_map_of_rightAcyclic (h : Y ⟶ Z)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

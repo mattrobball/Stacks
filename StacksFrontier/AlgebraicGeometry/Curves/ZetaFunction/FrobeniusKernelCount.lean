@@ -24,8 +24,8 @@ on `J(k)` has `deg R(F)` elements. The degree is a norm form `R ↦ N(R mod χ)`
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -71,7 +71,7 @@ theorem endPolyEval_comp_eq_aeval {C : Type*} [Category C] [CartesianMonoidalCat
     rfl
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p]
-  {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g] [IsProper g]
+  {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g] [IsProper g]
   (hdim : topologicalKrullDim X ≤ 1) (n : ℕ) (hn : 0 < n) (Ψ : X ⟶ X)
   (hΨ : Ψ ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius k p n)))
 
@@ -80,56 +80,56 @@ include hn hΨ in
 `J` of dimension `genus g` with `J(k) ≅ Pic⁰(X)` and a homomorphism `F : J ⟶ J` which is `Ψ^*`
 on `J(k)` and kills tangent vectors at the identity. -/
 theorem exists_jacobianFrobenius_data :
-    ∃ (A : Over (Spec (.of k))) (_ : GrpObj A) (_ : IsAbelianVariety k A)
-      (E : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A) ≃+ picardDegreeZero k g hdim)
+    ∃ (A : Over (Spec (.of k))) (_ : GrpObj A) (_ : AlgebraicGeometry.IsAbelianVariety k A)
+      (E : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A) ≃+ AlgebraicGeometry.picardDegreeZero k g hdim)
       (F : A ⟶ A) (_ : IsMonHom F),
-      Stacks.Groupoids.abelianVarietyDimension A = genus g ∧
+      Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus g ∧
       (∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ A,
         (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
             (E (Additive.ofMul (x ≫ F))).val =
           Stacks.Picard.schemePullbackClass Ψ
             ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
               (E (Additive.ofMul x)).val)) ∧
-      ∀ (s : Spec (.of k)) (v : DottedTangentArrow A.hom ((η[A]).left s)),
+      ∀ (s : Spec (.of k)) (v : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s)),
         (Over.homMk v.val v.property.2 :
-          Over.mk (dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ F = 1 := by
+          Over.mk (AlgebraicGeometry.dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ F = 1 := by
   let S₀ : Set Scheme.{u} := {X, Spec (.of k)}
   have : Small.{u} S₀ := by dsimp [S₀]; infer_instance
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing S₀
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing S₀
   have hX : B.Contains X := hB X (by simp [S₀])
   have hk : B.Contains (Spec (.of k)) := hB _ (by simp [S₀])
   let f : B.obj hX ⟶ B.obj hk := ObjectProperty.homMk g
-  have : IsCurve k (B.inclusion.map f) := ‹IsCurve k g›
+  have : AlgebraicGeometry.IsCurve k (B.inclusion.map f) := ‹AlgebraicGeometry.IsCurve k g›
   have : Smooth (B.inclusion.map f) := ‹Smooth g›
   have : IsProper (B.inclusion.map f) := ‹IsProper g›
   have : IrreducibleSpace X := inferInstance
-  have : GeometricallyIrreducible (B.inclusion.map f) :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
-  have hproj : IsProjective (B.inclusion.map f) :=
-    (isProjectiveVariety_iff_isProjective k g).1
-      ((isProjectiveVariety_iff_isProjectiveMorphism k g).2
-        (isProjectiveMorphism_of_isProper_of_isCurve k g))
-  have : IsProjectiveVariety k (B.inclusion.map f) :=
-    (isProjectiveVariety_iff_isProjective k g).2 hproj
+  have : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
+  have hproj : AlgebraicGeometry.IsProjective (B.inclusion.map f) :=
+    (AlgebraicGeometry.isProjectiveVariety_iff_isProjective k g).1
+      ((AlgebraicGeometry.isProjectiveVariety_iff_isProjectiveMorphism k g).2
+        (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k g))
+  have : AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f) :=
+    (AlgebraicGeometry.isProjectiveVariety_iff_isProjective k g).2 hproj
   have : Nonempty X := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.RigidifiedPicard.exists_section_of_smooth_of_isSepClosed k g
   have := Stacks.RigidifiedPicard.isRepresentable_picardFunctor_of_isSepClosed k B hX hk f
-    (isProjectiveMorphism_of_isProper_of_isCurve k g)
+    (AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k g)
   have := Stacks.PicardFunctor.isAbelianVariety_jacobian B hX hk f σ hσ
   have hS : IsInCharacteristic (Spec (.of k)) p :=
-    isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
+    AlgebraicGeometry.isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   have hΨ' : Ψ ≫ B.inclusion.map f =
-      B.inclusion.map f ≫ absoluteFrobeniusPow (Spec (.of k)) p hS n := by
-    rw [← specMap_eq_absoluteFrobeniusPow (iterateFrobenius k p n) p n hS
+      B.inclusion.map f ≫ AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hS n := by
+    rw [← AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (iterateFrobenius k p n) p n hS
       (fun a => iterateFrobenius_def p n a)]
     exact hΨ
   set A := (Stacks.PicardFunctor.jacobianGrp B hX hk f σ hσ).X
-  have : SmoothOfRelativeDimension (genus (B.inclusion.map f)) A.hom :=
+  have : SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom :=
     Stacks.PicardFunctor.smoothOfRelativeDimension_picardSchemeDegreeComponent B hX hk f σ hσ 0
   have : Nonempty A.left := ⟨(η[A]).left (IsLocalRing.closedPoint k)⟩
-  have hdimA : Stacks.Groupoids.abelianVarietyDimension A = genus g := by
-    have h1 := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
-      (genus (B.inclusion.map f)) A.hom
+  have hdimA : Stacks.Groupoids.abelianVarietyDimension A = AlgebraicGeometry.genus g := by
+    have h1 := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
+      (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom
     have h2 := Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension A
     rw [h1] at h2
     exact_mod_cast h2.symm
@@ -143,7 +143,7 @@ theorem exists_jacobianFrobenius_data :
 /-- `Pic⁰(X)` in the model `Stacks.Picard.ofScheme` is `picardDegreeZero` in the model
 `schemePicard`. -/
 def picardDegreeZeroModelAddEquiv :
-    (Stacks.Picard.picardDegree g hdim).ker ≃+ picardDegreeZero k g hdim :=
+    (Stacks.Picard.picardDegree g hdim).ker ≃+ AlgebraicGeometry.picardDegreeZero k g hdim :=
   (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).addSubgroupMap _ |>.trans
     (AddEquiv.addSubgroupCongr (by
       ext y
@@ -160,13 +160,13 @@ omit [IsAlgClosed k] [Smooth g] in
 /-- In `schemePicard X`, `picardDegreeZeroModelAddEquiv` sends `y` to its image under
 `Stacks.GluePicard.picardModelAddEquiv`. -/
 theorem coe_picardDegreeZeroModelAddEquiv (y : (Stacks.Picard.picardDegree g hdim).ker) :
-    ((picardDegreeZeroModelAddEquiv g hdim y : picardDegreeZero k g hdim) : schemePicard X) =
+    ((picardDegreeZeroModelAddEquiv g hdim y : AlgebraicGeometry.picardDegreeZero k g hdim) : AlgebraicGeometry.schemePicard X) =
       Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace y := rfl
 
 omit [IsAlgClosed k] [Smooth g] in
 /-- In `Stacks.Picard.ofScheme X`, the inverse of `picardDegreeZeroModelAddEquiv` sends `z` to
 the image of `z` under the inverse of `Stacks.GluePicard.picardModelAddEquiv`. -/
-theorem coe_picardDegreeZeroModelAddEquiv_symm (z : picardDegreeZero k g hdim) :
+theorem coe_picardDegreeZeroModelAddEquiv_symm (z : AlgebraicGeometry.picardDegreeZero k g hdim) :
     (((picardDegreeZeroModelAddEquiv g hdim).symm z : (Stacks.Picard.picardDegree g hdim).ker) :
         Stacks.Picard.ofScheme X) =
       (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm z.val := by
@@ -180,13 +180,13 @@ and `Pic⁰(X)[ℓ^N] ≅ (ℤ/ℓ^N)^{2g}` for every prime `ℓ ≠ p`. -/
 theorem exists_normForm_natCard_ker_twistedFrobenius
     (u : (Stacks.Picard.picardDegree g hdim).ker →+ (Stacks.Picard.picardDegree g hdim).ker)
     (hu : ∀ c, (u c : Stacks.Picard.ofScheme X) = Stacks.Picard.schemePullbackClass Ψ c) :
-    ∃ χ : ℚ[X], χ.Monic ∧ χ.natDegree = 2 * genus g ∧
+    ∃ χ : ℚ[X], χ.Monic ∧ χ.natDegree = 2 * AlgebraicGeometry.genus g ∧
       0 ≤ Stacks.Polynomial.normForm χ Polynomial.X ∧
       (∀ R : ℤ[X], ¬ (p : ℤ) ∣ R.coeff 0 →
         (Nat.card (aeval (Stacks.Picard.asEnd u) R).ker : ℚ) = Stacks.Polynomial.normForm χ R) ∧
       ∀ ℓ N : ℕ, ℓ.Prime → (ℓ : k) ≠ 0 →
         Nonempty (Submodule.torsionBy ℤ (Stacks.Picard.picardDegree g hdim).ker ((ℓ : ℤ) ^ N) ≃+
-          (Fin (2 * genus g) → ZMod (ℓ ^ N))) := by
+          (Fin (2 * AlgebraicGeometry.genus g) → ZMod (ℓ ^ N))) := by
   obtain ⟨A, _, _, E, F, _, hdimA, hpts, htan⟩ := exists_jacobianFrobenius_data p g hdim n hn Ψ hΨ
   have : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
   let E' : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A) ≃+ (Stacks.Picard.picardDegree g hdim).ker :=

@@ -34,9 +34,10 @@ source cites Stacks 07X8 here).
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
@@ -72,12 +73,13 @@ theorem FormalBase.nonempty_truncation {S : AlgebraicGeometry.Scheme.{u}} (A : F
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 open LocallyNoetherianOver Deformation.Artin
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- The value of Artin's functor on a morphism of the locally Noetherian site is transport of
@@ -237,3 +239,4 @@ theorem exists_effective_of_Z_eq_empty (A : FormalBase S)
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

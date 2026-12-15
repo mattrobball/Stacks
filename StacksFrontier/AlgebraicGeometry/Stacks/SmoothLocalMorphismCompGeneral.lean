@@ -109,25 +109,27 @@ cartesian square of presheaves is used for.
 * [Stacks Project, Tag 06FP](https://stacks.math.columbia.edu/tag/06FP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Precomposing with the inverse comparison `equivalenceOverInvMap` does not change the
 induced morphism of representing presheaves. -/
 private theorem representingMap_equivalenceOverInvMap_comp
-    {𝒳 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p) (c : 𝒳 ⟶ 𝒞) :
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) (c : 𝒳 ⟶ 𝒞) :
     representingMap B S hS (fibredCategory B S hS F) 𝒞 F G
         (StacksRepresentableCFG.EquivalenceOver.refl _) eG
         (equivalenceOverInvMap B S hS F eF ≫ c) =
@@ -176,7 +178,7 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
       (_hZ : IsAlgebraicSpace B S hS Z₀) (p : X₀ ⟶ Y₀) (q : Y₀ ⟶ Z₀),
       P p → P q → P (p ≫ q))
     [(spaceProperty B S hS P).IsStableUnderBaseChange]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS P f)
     (hg : HasPropertyOnSomeSmoothDiagram B S hS P g) :
@@ -191,10 +193,10 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
   obtain ⟨U₁, V₁, hU₁, hV₁, a₁, b₁, h₁, ⟨η₁⟩, ha₁, ha₁surj, hb₁, hPh₁⟩ := hf
   obtain ⟨U₂, V₂, hU₂, hV₂, a₂, b₂, h₂, ⟨η₂⟩, ha₂, ha₂surj, hb₂, hPh₂⟩ := hg
   -- the one 2-fibre product: `U₂ ×_𝒴 V₁`, over a cospan with both legs representable
-  set R : Bicategory.TwoCommSq a₂ b₁ :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a₂ b₁ with hRdef
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} a₂ b₁
+  set R : CategoryTheory.Bicategory.TwoCommSq a₂ b₁ :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} a₂ b₁ with hRdef
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} a₂ b₁
   -- the first projection is the base change of `b₁`, hence smooth (Stacks 045C)
   have hRfstRep : IsRepresentableByAlgebraicSpaces B S hS R.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
@@ -209,18 +211,18 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
   have hRsndRep : IsRepresentableByAlgebraicSpaces B S hS R.snd.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       (fibredCategory B S hS U₂) 𝒴 (fibredCategory B S hS V₁) a₂ b₁ R.swap
-      (Bicategory.isTwoFibreProduct_swap hR) ha₂.1
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) ha₂.1
   have hRsndSm : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) R.snd hRsndRep :=
     hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) (fibredCategory B S hS U₂) 𝒴
-      (fibredCategory B S hS V₁) a₂ b₁ R.swap (Bicategory.isTwoFibreProduct_swap hR)
+      (fibredCategory B S hS V₁) a₂ b₁ R.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR)
       ha₂.1 ha₂.2
   have hRsndSu : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) R.snd hRsndRep :=
     hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) (fibredCategory B S hS U₂) 𝒴
-      (fibredCategory B S hS V₁) a₂ b₁ R.swap (Bicategory.isTwoFibreProduct_swap hR) ha₂.1
+      (fibredCategory B S hS V₁) a₂ b₁ R.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) ha₂.1
       ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS
         a₂ ha₂.1).1 ha₂surj)
   -- the apex is representable by an algebraic space, by Stacks 0300
@@ -228,7 +230,7 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
     B S hS (fibredCategory B S hS V₁) 𝒴 (fibredCategory B S hS U₂) b₁ a₂ R hR hb₁.1
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS U₂ hU₂)
   set eW : StacksRepresentableCFG.EquivalenceOver R.pt.val.p
-    (presheafOfCategories (W ⋙ typeToCat)).p := eW₀ with heWdef
+    (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p := eW₀ with heWdef
   set ι : fibredCategory B S hS W ⟶ R.pt := equivalenceOverInvMap B S hS W eW with hιdef
   -- the two projections, read as morphisms of algebraic spaces
   set nfst : W ⟶ U₂ := representingMap B S hS R.pt (fibredCategory B S hS U₂) W U₂ eW
@@ -271,7 +273,7 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
       (by rw [representingMap_associatedMap]; exact hqASm)
   have hqAmSu : IsSurjectiveOnObjects B S hS
       (fibredCategory B S hS (pullback nsnd h₁)).val.p (fibredCategory B S hS U₁).val.p
-      (CatFiberedInGroupoids.homFunctor (associatedMap B S hS qA).val) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS qA).val) :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS
       (associatedMap B S hS qA).val hqARep).2
       ((hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS
@@ -326,12 +328,13 @@ theorem hasPropertyOnSomeSmoothDiagram_comp_of_precomp
       Bicategory.associator ((associatedMap B S hS qA).val ≫ a₁) f g⟩
   · exact isSurjectiveOnObjects_comp B S hS
       (fibredCategory B S hS (pullback nsnd h₁)).val.p (fibredCategory B S hS U₁).val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor (associatedMap B S hS qA).val)
-      (CatFiberedInGroupoids.homFunctor a₁)
-      (CatFiberedInGroupoids.homFunctor_comp_p a₁) hqAmSu ha₁surj
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (associatedMap B S hS qA).val)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a₁)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a₁) hqAmSu ha₁surj
   · exact hcomp hA hW hV₂ pA (nfst ≫ h₂) hPpA
       (hprecomp hW hU₂ hV₂ nfst h₂ hnfstSm hPh₂)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

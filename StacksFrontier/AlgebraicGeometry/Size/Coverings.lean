@@ -71,7 +71,8 @@ the coproduct is then Stacks 000Q.
 
 @[expose] public section
 
-open CategoryTheory Cardinal TopologicalSpace
+namespace Stacks
+open CategoryTheory _root_.Cardinal TopologicalSpace
 
 namespace Cardinal
 
@@ -94,6 +95,7 @@ private lemma prod_fin_le {n : ℕ} {κ : Cardinal} (hκ : ℵ₀ ≤ κ) (f : F
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An **fpqc covering** of a scheme `T`: a family of morphisms `g j : Y j ⟶ T` such that
 every `g j` is flat and every affine open of `T` is a finite union of images of affine
@@ -102,28 +104,28 @@ opens of the `Y j`, each such image contained in the given affine open.
 This is Stacks 03L7 (Topologies, Definition 34.9.1). Mathlib's fpqc topology,
 `AlgebraicGeometry.Scheme.fpqcPrecoverage`, uses an equivalent but differently phrased
 condition; the two are not identified here. -/
-structure IsFpqcCovering {T : Scheme} {J : Type*} (Y : J → Scheme)
+structure IsFpqcCovering {T : AlgebraicGeometry.Scheme} {J : Type*} (Y : J → AlgebraicGeometry.Scheme)
     (g : ∀ j, Y j ⟶ T) : Prop where
   /-- Each morphism in the family is flat. -/
-  flat : ∀ j, Flat (g j)
+  flat : ∀ j, AlgebraicGeometry.Flat (g j)
   /-- Each affine open `U` of `T` is a finite union `U = ⋃ i, g (a i) '' V i` of images of
   affine opens `V i` of members of the family, all of those images lying inside `U`. -/
-  covers : ∀ U : T.Opens, IsAffineOpen U →
+  covers : ∀ U : T.Opens, AlgebraicGeometry.IsAffineOpen U →
     ∃ (n : ℕ) (a : Fin n → J) (V : ∀ i : Fin n, (Y (a i)).Opens),
-      (∀ i, IsAffineOpen (V i)) ∧
+      (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
       (∀ i, ((g (a i)) '' (V i : Set (Y (a i))) : Set T) ⊆ (U : Set T)) ∧
       ((U : Set T) =
         ⋃ i : Fin n, ((g (a i)) '' (V i : Set (Y (a i))) : Set T))
 
 /-- A compact subset of an open `W` of a scheme is covered by finitely many affine opens
 that are themselves contained in `W`. -/
-lemma exists_affineOpens_cover_of_isCompact (X : Scheme) (K : Set X)
+lemma exists_affineOpens_cover_of_isCompact (X : AlgebraicGeometry.Scheme) (K : Set X)
     (hK : IsCompact K) (W : X.Opens) (hKW : K ⊆ (W : Set X)) :
     ∃ (m : ℕ) (A : Fin m → X.affineOpens),
       (∀ j, (A j).val ≤ W) ∧ K ⊆ ⋃ j : Fin m, ((A j).val : Set X) := by
   have hcov : K ⊆ ⋃ A ∈ {A : X.affineOpens | A.val ≤ W}, (A.val : Set X) := fun x hx => by
     obtain ⟨s, ⟨A, hAaff, rfl⟩, hxs, hsW⟩ :=
-      (Scheme.isBasis_affineOpens X).mem_nhds_iff.mp (W.isOpen.mem_nhds (hKW hx))
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens X).mem_nhds_iff.mp (W.isOpen.mem_nhds (hKW hx))
     exact Set.mem_biUnion (x := (⟨A, hAaff⟩ : X.affineOpens)) hsW hxs
   obtain ⟨B, hBW, hBfin, hBcov⟩ := hK.elim_finite_subcover_image (fun A _ => A.val.isOpen) hcov
   set t := hBfin.toFinset
@@ -134,18 +136,18 @@ lemma exists_affineOpens_cover_of_isCompact (X : Scheme) (K : Set X)
 
 /-- If `h ≫ f = g`, then `f` carries the image of a point under `h` to its image under
 `g`. -/
-private lemma base_apply_of_comp_eq {X Y Z : Scheme} {f : X ⟶ Y} {h : Z ⟶ X} {g : Z ⟶ Y}
+private lemma base_apply_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme} {f : X ⟶ Y} {h : Z ⟶ X} {g : Z ⟶ Y}
     (hh : h ≫ f = g) (v : Z) : f.base (h.base v) = g.base v := by rw [← hh]; rfl
 
 /-- If every `g (a i)` maps `V i` into an open `U` of `Y` and `h j ≫ f = g j`, then the
 images of the `V i` under the `h (a i)` all lie in `f ⁻¹ᵁ U`. -/
-private lemma iUnion_image_subset_preimage {X Y : Scheme} (f : X ⟶ Y) {J : Type*}
-    {Y' : J → Scheme} {g : ∀ j, Y' j ⟶ Y} {h : ∀ j, Y' j ⟶ X} (hh : ∀ j, h j ≫ f = g j)
+private lemma iUnion_image_subset_preimage {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) {J : Type*}
+    {Y' : J → AlgebraicGeometry.Scheme} {g : ∀ j, Y' j ⟶ Y} {h : ∀ j, Y' j ⟶ X} (hh : ∀ j, h j ≫ f = g j)
     {n : ℕ} {a : Fin n → J} {V : ∀ i : Fin n, (Y' (a i)).Opens} {U : Y.Opens}
     (hVsub : ∀ i, ((g (a i)) '' (V i : Set (Y' (a i))) : Set Y) ⊆ (U : Set Y)) :
     (⋃ i : Fin n, ((h (a i)) '' (V i : Set (Y' (a i))) : Set X)) ⊆ (f ⁻¹ᵁ U : Set X) :=
   Set.iUnion_subset fun i x ⟨v, hv, hvx⟩ => by
-    rw [SetLike.mem_coe, Scheme.Hom.mem_preimage]
+    rw [SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.mem_preimage]
     have hbase : f.base x = (g (a i)).base v := by
       rw [← hvx]; exact base_apply_of_comp_eq (hh (a i)) v
     rw [hbase]
@@ -153,10 +155,10 @@ private lemma iUnion_image_subset_preimage {X Y : Scheme} (f : X ⟶ Y) {J : Typ
 
 /-- The stalk map of a flat morphism of schemes is injective at every point: it is a flat
 local homomorphism of local rings, hence faithfully flat. -/
-private lemma stalkMap_injective_of_flat {Y Z : Scheme} (g : Z ⟶ Y) (hg : Flat g) (v : Z) :
+private lemma stalkMap_injective_of_flat {Y Z : AlgebraicGeometry.Scheme} (g : Z ⟶ Y) (hg : AlgebraicGeometry.Flat g) (v : Z) :
     Function.Injective (ConcreteCategory.hom (g.stalkMap v)) := by
-  have : Flat g := hg
-  have hflat : (g.stalkMap v).hom.Flat := Flat.stalkMap g v
+  have : AlgebraicGeometry.Flat g := hg
+  have hflat : (g.stalkMap v).hom.Flat := AlgebraicGeometry.Flat.stalkMap g v
   let := (g.stalkMap v).hom.toAlgebra
   have : IsLocalHom (algebraMap (↑(Y.presheaf.stalk (g.base v))) (↑(Z.presheaf.stalk v))) := by
     rw [RingHom.algebraMap_toAlgebra]
@@ -167,8 +169,8 @@ private lemma stalkMap_injective_of_flat {Y Z : Scheme} (g : Z ⟶ Y) (hg : Flat
 /-- Under the hypotheses of Stacks 0AHK, an affine open `U ⊆ Y` has a finite cover of
 `f ⁻¹ᵁ U` by affine opens of `X` such that every point of `U` is the image of a point of one
 of them at which the stalk map of `f` is injective. -/
-private lemma exists_affineOpens_cover_fpqc {X Y : Scheme} (f : X ⟶ Y)
-    {J : Type*} (Y' : J → Scheme) (g : ∀ j, Y' j ⟶ Y)
+private lemma exists_affineOpens_cover_fpqc {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    {J : Type*} (Y' : J → AlgebraicGeometry.Scheme) (g : ∀ j, Y' j ⟶ Y)
     (hcov : IsFpqcCovering Y' g)
     (h : ∀ j, Y' j ⟶ X) (hh : ∀ j, h j ≫ f = g j) (U : Y.affineOpens) :
     ∃ (m : ℕ) (A : Fin m → X.affineOpens), (∀ j, (A j).val ≤ f ⁻¹ᵁ U.val) ∧
@@ -188,7 +190,7 @@ private lemma exists_affineOpens_cover_fpqc {X Y : Scheme} (f : X ⟶ Y)
   have hcomp_inj : Function.Injective (ConcreteCategory.hom ((h (a i) ≫ f).stalkMap v)) := by
     rw [hh (a i)]; exact stalkMap_injective_of_flat (g (a i)) (hcov.flat (a i)) v
   rw [show (h (a i) ≫ f).stalkMap v = f.stalkMap ((h (a i)).base v) ≫ (h (a i)).stalkMap v from
-    Scheme.Hom.stalkMap_comp (h (a i)) f v] at hcomp_inj
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp (h (a i)) f v] at hcomp_inj
   exact (show Function.Injective (ConcreteCategory.hom ((h (a i)).stalkMap v) ∘
     ConcreteCategory.hom (f.stalkMap ((h (a i)).base v))) from hcomp_inj).of_comp
 
@@ -199,8 +201,8 @@ subsets of the affine opens of `X`.
 An affine open `U ⊆ Y` is sent to a finite set of affine opens of `X`, contained in
 `f ⁻¹ᵁ U` and covering the quasi-compact set `⋃ i, h (a i) '' V i`, whose image under `f`
 is therefore exactly `U`; so `U` is recoverable from its finite set. -/
-private lemma mk_affineOpens_le_mk_finset_affineOpens {X Y : Scheme} (f : X ⟶ Y)
-    {J : Type*} (Y' : J → Scheme) (g : ∀ j, Y' j ⟶ Y)
+private lemma mk_affineOpens_le_mk_finset_affineOpens {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    {J : Type*} (Y' : J → AlgebraicGeometry.Scheme) (g : ∀ j, Y' j ⟶ Y)
     (hcov : IsFpqcCovering Y' g)
     (h : ∀ j, Y' j ⟶ X) (hh : ∀ j, h j ≫ f = g j) :
     #Y.affineOpens ≤ #(Finset X.affineOpens) := by
@@ -233,8 +235,8 @@ into a finite product of section rings of `X` over affine opens contained in `f 
 The affine opens are obtained by covering the quasi-compact set `⋃ i, h (a i) '' V i`.
 Injectivity is the fpqc descent step: the stalk maps of the flat morphisms `g (a i)` are
 faithfully flat, hence injective, and they factor through the stalk maps of `f`. -/
-private lemma exists_affineOpens_mk_sections_le_prod {X Y : Scheme} (f : X ⟶ Y)
-    {J : Type*} (Y' : J → Scheme) (g : ∀ j, Y' j ⟶ Y)
+private lemma exists_affineOpens_mk_sections_le_prod {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    {J : Type*} (Y' : J → AlgebraicGeometry.Scheme) (g : ∀ j, Y' j ⟶ Y)
     (hcov : IsFpqcCovering Y' g)
     (h : ∀ j, Y' j ⟶ X) (hh : ∀ j, h j ≫ f = g j)
     (U : Y.affineOpens) :
@@ -258,9 +260,9 @@ private lemma exists_affineOpens_mk_sections_le_prod {X Y : Scheme} (f : X ⟶ Y
         ((ConcreteCategory.hom (f.appLE U.val (W j).val (hWle j))) r) =
       (ConcreteCategory.hom (f.stalkMap x))
         ((ConcreteCategory.hom (Y.presheaf.germ U.val (f.base x) hy)) r) := fun r => by
-    unfold Scheme.Hom.appLE
+    unfold AlgebraicGeometry.Scheme.Hom.appLE
     simp only [CommRingCat.comp_apply]
-    rw [TopCat.Presheaf.germ_res_apply, Scheme.Hom.germ_stalkMap_apply]
+    rw [TopCat.Presheaf.germ_res_apply, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
   apply hf_stalk_inj
   change (ConcreteCategory.hom (f.stalkMap x))
       ((ConcreteCategory.hom (Y.presheaf.germ U.val (f.base x) hy)) s) =
@@ -271,34 +273,34 @@ private lemma exists_affineOpens_mk_sections_le_prod {X Y : Scheme} (f : X ⟶ Y
 /-- Under the hypotheses of Stacks 0AHK, the supremum of `#Γ(Y, U)` over affine opens `U`
 of `Y` is bounded by `X.size`: each such cardinal embeds into a finite product of
 `#Γ(X, W i)`, and a finite product of cardinals `≤ X.size` is `≤ X.size`. -/
-private lemma iSup_mk_sections_le_size {X Y : Scheme} (f : X ⟶ Y)
-    {J : Type*} (Y' : J → Scheme) (g : ∀ j, Y' j ⟶ Y)
+private lemma iSup_mk_sections_le_size {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    {J : Type*} (Y' : J → AlgebraicGeometry.Scheme) (g : ∀ j, Y' j ⟶ Y)
     (hcov : IsFpqcCovering Y' g)
     (h : ∀ j, Y' j ⟶ X) (hh : ∀ j, h j ≫ f = g j) :
-    (⨆ U : Y.affineOpens, #Γ(Y, U.val)) ≤ X.size :=
+    (⨆ U : Y.affineOpens, #Γ(Y, U.val)) ≤ (AlgebraicGeometry.Scheme.size X) :=
   ciSup_le' fun U => by
     obtain ⟨n, W, hle⟩ := exists_affineOpens_mk_sections_le_prod f Y' g hcov h hh U
-    exact hle.trans (prod_fin_le X.aleph0_le_size _ fun i => X.mk_sections_le_size (W i))
+    exact hle.trans (Stacks.Cardinal.prod_fin_le (AlgebraicGeometry.Scheme.aleph0_le_size X) _ fun i => (AlgebraicGeometry.Scheme.mk_sections_le_size X (W i)))
 
 /-- **Stacks 0AHK.** Let `f : X ⟶ Y` be a morphism of schemes. If there is an fpqc
 covering `{g j : Y' j ⟶ Y}` of `Y` such that every `g j` factors through `f`, then
 `Y.size ≤ X.size`. -/
 @[stacks 0AHK]
-theorem Scheme.size_le_of_fpqc_factorsThrough {X Y : Scheme} (f : X ⟶ Y)
-    {J : Type*} (Y' : J → Scheme) (g : ∀ j, Y' j ⟶ Y)
+theorem Scheme.size_le_of_fpqc_factorsThrough {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    {J : Type*} (Y' : J → AlgebraicGeometry.Scheme) (g : ∀ j, Y' j ⟶ Y)
     (hcov : IsFpqcCovering Y' g)
     (hfac : ∀ j, ∃ h : Y' j ⟶ X, h ≫ f = g j) :
     Scheme.size Y ≤ Scheme.size X := by
   choose h hh using hfac
-  refine max_le X.aleph0_le_size (max_le ?_ (iSup_mk_sections_le_size f Y' g hcov h hh))
+  refine max_le (aleph0_le_size X) (max_le ?_ (iSup_mk_sections_le_size f Y' g hcov h hh))
   calc #Y.affineOpens
       ≤ #(Finset X.affineOpens) := mk_affineOpens_le_mk_finset_affineOpens f Y' g hcov h hh
-    _ ≤ max ℵ₀ #X.affineOpens := mk_finset_le_max_aleph0 _
-    _ ≤ X.size := max_le X.aleph0_le_size X.mk_affineOpens_le_size
+    _ ≤ max ℵ₀ #X.affineOpens := Stacks.Cardinal.mk_finset_le_max_aleph0 _
+    _ ≤ (size X) := max_le (aleph0_le_size X) (mk_affineOpens_le_size X)
 
 end AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal TopologicalSpace
+open AlgebraicGeometry _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal _root_.Cardinal TopologicalSpace
 
 universe w v u
 
@@ -395,7 +397,7 @@ lemma exists_small_refinement (X : Scheme.{u}) (𝒞 : FppfCovering.{v} X) :
       rw [hVcov ⟨W, hW⟩]; exact htW
     obtain ⟨k, x, hxV, hxt⟩ := Set.mem_iUnion.mp htU
     exact ⟨⟨⟨W, hW⟩, k⟩, ⟨x, hxV⟩, hxt⟩
-  · exact Cardinal.mk_sigma_fin_le n X.aleph0_le_size X.mk_affineOpens_le_size
+  · exact Cardinal.mk_sigma_fin_le n (AlgebraicGeometry.Scheme.aleph0_le_size X) (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
   · rintro ⟨U, k⟩
     have := 𝒞.flat (a U k)
     have := 𝒞.lfp (a U k)
@@ -411,4 +413,5 @@ theorem exists_fppf_refinement_schemeSize_le (X : Scheme.{u}) (𝒞 : FppfCoveri
       𝒲.IsRefinement 𝒞 ∧ Scheme.size (∐ 𝒲.X) ≤ Scheme.size X := by
   obtain ⟨𝒲, href, hcard, hsize⟩ := exists_small_refinement X 𝒞
   exact ⟨𝒲, href,
-    schemeSize_coproduct_le 𝒲.X (Scheme.size X) X.aleph0_le_size hcard hsize⟩
+    schemeSize_coproduct_le 𝒲.X (Scheme.size X) (AlgebraicGeometry.Scheme.aleph0_le_size X) hcard hsize⟩
+end Stacks

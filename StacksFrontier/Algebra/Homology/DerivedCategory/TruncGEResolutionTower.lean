@@ -387,9 +387,9 @@ theorem bijective_mapDerivedCategory_map_Q_of_isKInjective
     Function.Bijective (F.mapDerivedCategory.map : (X ⟶ DerivedCategory.Q.obj I) → _) := by
   let X' := DerivedCategory.Qh.objPreimage X
   let Y' := (HomotopyCategory.quotient C (.up ℤ)).obj I
-  refine F.mapDerivedCategory.bijective_map_of_iso
+  refine (CategoryTheory.Functor.bijective_map_of_iso F.mapDerivedCategory
     (DerivedCategory.Qh.objObjPreimageIso X)
-    ((DerivedCategory.quotientCompQhIso C).app I) ?_
+    ((DerivedCategory.quotientCompQhIso C).app I)) ?_
   have hQ' : Function.Bijective (DerivedCategory.Qh.map :
       ((F.mapHomotopyCategory (.up ℤ)).obj X' ⟶ (F.mapHomotopyCategory (.up ℤ)).obj Y') → _) :=
     CochainComplex.IsKInjective.Qh_map_bijective _ ((F.mapHomologicalComplex (.up ℤ)).obj I)
@@ -419,9 +419,9 @@ theorem bijective_mapDerivedCategory_map_of_truncGEConvergent
     (hconv : TruncGEConvergent (DerivedCategory.Q.obj K)) :
     Function.Bijective (F.mapDerivedCategory.map : (X ⟶ DerivedCategory.Q.obj K) → _) := by
   obtain ⟨I, γ, hγ, hI, hFI⟩ := exists_quasiIso_isKInjective_map_isKInjective F K hconv
-  exact F.mapDerivedCategory.bijective_map_of_iso (Iso.refl X)
+  exact (CategoryTheory.Functor.bijective_map_of_iso F.mapDerivedCategory (Iso.refl X)
     (asIso (DerivedCategory.Q.map γ)).symm
-    (bijective_mapDerivedCategory_map_Q_of_isKInjective F X I)
+    (bijective_mapDerivedCategory_map_Q_of_isKInjective F X I))
 
 end Map
 

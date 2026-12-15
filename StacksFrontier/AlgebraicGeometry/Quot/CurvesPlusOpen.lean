@@ -76,19 +76,21 @@ set of non-smooth points over the given point, its inclusion being injective on 
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a monomorphism `i : Y ⟶ X` of presheaves whose image on points is `R` and a morphism
 `h : X ⟶ T`, the fibre of `i ≫ h` over a point `t` is finite exactly when the set of points of `R`
@@ -211,7 +213,7 @@ theorem exists_isClosedSubspace_nonSmooth (X : CurveFamily B hZ) :
         {x : Space.points B integerBase hZ X.total.obj |
           ¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom x} ∧
       Space.HasEtaleLocalProperty B integerBase hZ Z.toFunctor
-        (fun Y : Scheme.{u} => IsReduced Y) ∧
+        (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
       Space.IsProper B integerBase hZ (Z.ι ≫ X.toBase.hom) := by
   have hN : IsClosed {x : Space.points B integerBase hZ X.total.obj |
       ¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom x} :=
@@ -336,3 +338,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

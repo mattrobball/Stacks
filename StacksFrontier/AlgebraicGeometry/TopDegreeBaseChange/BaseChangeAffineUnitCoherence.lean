@@ -146,7 +146,7 @@ lemma adjunctionTensorMap_unitObj_left_comp (H : C)
           (lB (L.obj H)).hom) = L.map (lA H).hom) :
     A.map (((adj.unit.app eC ≫ R.map ν.hom) ×ₘ 𝟙 H :
           ((eC, H) : C × C) ⟶ (R.obj eD, H))) ≫
-        adjunctionTensorMap adj A B α eD H ≫ R.map (lB (L.obj H)).hom =
+        CategoryTheory.adjunctionTensorMap adj A B α eD H ≫ R.map (lB (L.obj H)).hom =
       (lA H).hom ≫ adj.unit.app H := by
   have hsplit : (((adj.unit.app eC ≫ R.map ν.hom) ×ₘ 𝟙 H) :
         ((eC, H) : C × C) ⟶ (R.obj eD, H)) =
@@ -154,11 +154,11 @@ lemma adjunctionTensorMap_unitObj_left_comp (H : C)
     apply Prod.ext <;> simp
   have hnat : A.map ((R.map ν.hom ×ₘ 𝟙 H :
           ((R.obj (L.obj eC), H) : C × C) ⟶ (R.obj eD, H))) ≫
-        adjunctionTensorMap adj A B α eD H =
-      adjunctionTensorMap adj A B α (L.obj eC) H ≫
+        CategoryTheory.adjunctionTensorMap adj A B α eD H =
+      CategoryTheory.adjunctionTensorMap adj A B α (L.obj eC) H ≫
         R.map (B.map ((ν.hom ×ₘ 𝟙 (L.obj H) :
           ((L.obj eC, L.obj H) : D × D) ⟶ (eD, L.obj H)))) := by
-    have h := adjunctionTensorMap_natural adj A B α ν.hom (𝟙 H)
+    have h := CategoryTheory.adjunctionTensorMap_natural adj A B α ν.hom (𝟙 H)
     rw [L.map_id] at h
     exact h
   rw [hsplit, A.map_comp, Category.assoc, reassoc_of% hnat, ← R.map_comp,
@@ -308,7 +308,7 @@ lemma tensorSheaf_map_comp_left (X : Scheme.{u}) {A A' A'' B : X.Modules} (a : A
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).map
         (((a ≫ a') ×ₘ 𝟙 B : ((A, B) : _ × _) ⟶ (A'', B))) :=
-  (bifunctor_map_comp_left (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+  (CategoryTheory.bifunctor_map_comp_left (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)) a a' (𝟙 B)).symm
 
 /-- **The projection-formula morphism at the structure sheaf of the source is the unit of
@@ -327,7 +327,7 @@ lemma projectionFormula_unitObj_unit {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
             ((_root_.SheafOfModules.unit (structureRingSheaf Y), H) : _ × _) ⟶
               ((pushforwardFunctor f).obj
                 (_root_.SheafOfModules.unit (structureRingSheaf X)), H))) ≫
-        adjunctionTensorMap (pullbackAdjunction f)
+        CategoryTheory.adjunctionTensorMap (pullbackAdjunction f)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨Y.presheaf, Y.IsSheaf⟩)) (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.presheaf, X.IsSheaf⟩))
@@ -354,7 +354,7 @@ lemma projectionFormula_unitToPushforwardUnit {S T : Scheme.{u}} (k : T ⟶ S) (
           ((Scheme.Modules.unitToPushforwardUnit k ×ₘ 𝟙 H :
             ((Scheme.unitModule S, H) : _ × _) ⟶
               ((Scheme.Modules.pushforward k).obj (Scheme.unitModule T), H))) ≫
-        (adjunctionTensorMap (pullbackAdjunction k.toLRSHom.toShHom)
+        (CategoryTheory.adjunctionTensorMap (pullbackAdjunction k.toLRSHom.toShHom)
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                 ⟨S.toRingedSpace.presheaf,
                   S.toRingedSpace.IsSheaf⟩))
@@ -489,7 +489,7 @@ lemma projectionFormulaMap_eq_adjunctionTensorMap {S T : Scheme.{u}} (k : T ⟶ 
     (F : S.Modules) :
     ProjectionFormula.projectionFormulaMap k
         (_root_.SheafOfModules.unit (structureRingSheaf T.toRingedSpace)) F =
-      adjunctionTensorMap (pullbackAdjunction k.toLRSHom.toShHom)
+      CategoryTheory.adjunctionTensorMap (pullbackAdjunction k.toLRSHom.toShHom)
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨S.toRingedSpace.presheaf, S.toRingedSpace.IsSheaf⟩))
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor

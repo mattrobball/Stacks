@@ -19,19 +19,21 @@ they are conjugate by an infinitesimal automorphism `ψ` of `ξ u`
 `ψ ≫ ζ''` is then compatible with the descent arrow of `x'` and glues to the isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 /-- A morphism that is the identity up to `eqToHom`s and commutes with `t` past `ψ` makes
 `ψ` invisible after `t`. -/
-theorem _root_.CategoryTheory.comp_eq_of_eqToHom_id_comp {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_of_eqToHom_id_comp {𝒞 : Type*} [Category 𝒞]
     {X X' Y W W' : 𝒞} (m : X ⟶ X') (t : X ⟶ W) (t' : X' ⟶ W') (ψ : W ⟶ W')
     (p : X = Y) (q : Y = X') (hm : m = eqToHom p ≫ 𝟙 Y ≫ eqToHom q) (h : m ≫ t' = t ≫ ψ) :
     t ≫ ψ = eqToHom (p.trans q) ≫ t' := by
@@ -43,7 +45,7 @@ theorem _root_.CategoryTheory.comp_eq_of_eqToHom_id_comp {𝒞 : Type*} [Categor
 /-- **Conjugate descent arrows.** If `R'' = M₀⁻¹ ≫ R' ≫ M₁` (up to `eqToHom`s) where `M₀`, `M₁`
 are the pullbacks of `ψ` along `t₀`, `t₁`, and `R''` is compatible with `ζ`, then `R'` is
 compatible with `ψ ≫ ζ`. -/
-theorem _root_.CategoryTheory.comp_conj_fac {𝒞 : Type*} [Category 𝒞] {X₀ X₁ W Z : 𝒞}
+theorem _root_.Stacks.CategoryTheory.comp_conj_fac {𝒞 : Type*} [Category 𝒞] {X₀ X₁ W Z : 𝒞}
     (R'' R' : X₀ ⟶ X₁) (M₀ : X₀ ⟶ X₀) [hM₀ : IsIso M₀] (M₁ : X₁ ⟶ X₁) (p₁ p₂ : X₀ = X₀)
     (p₃ p₄ : X₁ = X₁) (t₀ : X₀ ⟶ W) (t₁ : X₁ ⟶ W) (ψ : W ⟶ W) (ζ : W ⟶ Z)
     (hc : R'' = eqToHom p₁ ≫ (inv M₀ ≫ eqToHom p₂ ≫ (R' ≫ eqToHom p₃ ≫ M₁)) ≫ eqToHom p₄)
@@ -56,9 +58,9 @@ theorem _root_.CategoryTheory.comp_conj_fac {𝒞 : Type*} [Category 𝒞] {X₀
   rw [e₁, ← Category.assoc t₀, ← n₀, Category.assoc, ← hf]
   simp
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -101,7 +103,7 @@ theorem exists_fac_of_conj (u : P.obj →ₐ[ringOf B S hS T'] (descNerve T' hC 
   change t = (vₗ _ C' 0).comp u at ht
   subst hs ht
   refine ⟨φ, l, ?_, ?_⟩
-  · exact (comp_eq_of_eqToHom_id_comp _ _ _ φ _ _ (Arr.hom_eq_of_eq hred)
+  · exact (CategoryTheory.comp_eq_of_eqToHom_id_comp _ _ _ φ _ _ (Arr.hom_eq_of_eq hred)
       (Arr.map_hom_fac (qC hC I hI) (⟨_, _, φ, l⟩ : Arr a ι (descNerve T' hC 0)))).trans
       ((congrArg (· ≫ _) (eqToHom_refl _ _)).trans (Category.id_comp _))
   · let η' : Arr a ι (descNerve T' hC 0) := ⟨_, _, φ, l⟩
@@ -116,7 +118,7 @@ theorem exists_fac_of_conj (u : P.obj →ₐ[ringOf B S hS T'] (descNerve T' hC 
           eqToHom _ := Arr.hom_eq_of_eq (C := descNerve T' hC 1) (congrArg Subtype.val heq)
     have hf : (liftArr (hA := hA) u ζ'').hom ≫ trans a ι h₁ η'.tgt ≫ ζ'' =
         trans a ι h₀ η'.tgt ≫ ζ'' := liftArr_fac (hA := hA) u ζ''
-    exact comp_conj_fac (liftArr (hA := hA) u ζ'').hom (liftArr (hA := hA) u ζ').hom
+    exact CategoryTheory.comp_conj_fac (liftArr (hA := hA) u ζ'').hom (liftArr (hA := hA) u ζ').hom
       (Arr.map a ι h₀ η').hom (hM₀ := Arr.isIso_hom (Arr.map a ι h₀ η')) (Arr.map a ι h₁ η').hom
       _ _ _ _ (trans a ι h₀ η'.tgt) (trans a ι h₁ η'.tgt) φ ζ'' hc' n₀ n₁ hf
 
@@ -136,7 +138,7 @@ variable (hA hC I hI) in
 (`c ≫ φ = trans qC u ≫ ζ` for `ζ : ξ u ⟶ x` over `Spec C' ⟶ Spec A'`) are isomorphic as lifts:
 there is `θ : x' ⟶ x''` over the identity of `Spec A'` with `φ' ≫ θ = φ''`. -/
 theorem exists_iso_of_chartLift
-    (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     [Module.FaithfullyFlat (ringOf B S hS T') C'] [Algebra.FinitePresentation (ringOf B S hS T') C']
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     {Q : Type u} [CommRing Q] [Algebra (ringOf B S hS T') Q]
@@ -206,3 +208,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

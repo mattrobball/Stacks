@@ -130,20 +130,20 @@ lemma bijective_cofanMap_of_homAddEquiv (K : D) (L : E) (T : D ⥤ E)
     (e : ∀ M : D, (K ⟶ M) ≃+ (L ⟶ T.obj M))
     (he : ∀ {M N : D} (f : K ⟶ M) (g : M ⟶ N), e N (f ≫ g) = e M f ≫ T.map g)
     {I : Type*} [DecidableEq I] {A : I → D} {S : D} (j : ∀ i, A i ⟶ S)
-    (h : Function.Bijective (cofanMap L fun i => T.map (j i))) :
-    Function.Bijective (cofanMap K j) := by
-  have hsq : ∀ x, (e S) (cofanMap K j x) =
-      cofanMap L (fun i => T.map (j i))
+    (h : Function.Bijective (CategoryTheory.cofanMap L fun i => T.map (j i))) :
+    Function.Bijective (CategoryTheory.cofanMap K j) := by
+  have hsq : ∀ x, (e S) (CategoryTheory.cofanMap K j x) =
+      CategoryTheory.cofanMap L (fun i => T.map (j i))
         (DirectSum.map (fun i => (e (A i)).toAddMonoidHom) x) := by
     intro x
     induction x using DirectSum.induction_on with
     | zero => simp
-    | of i f => simp [cofanMap_of, he f (j i)]
+    | of i f => simp [CategoryTheory.cofanMap_of, he f (j i)]
     | add x y hx hy => simp only [map_add, hx, hy]
-  have hcomp : Function.Bijective ((e S) ∘ (cofanMap K j)) := by
-    rw [show ((e S) ∘ (cofanMap K j)) = (cofanMap L fun i => T.map (j i)) ∘
+  have hcomp : Function.Bijective ((e S) ∘ (CategoryTheory.cofanMap K j)) := by
+    rw [show ((e S) ∘ (CategoryTheory.cofanMap K j)) = (CategoryTheory.cofanMap L fun i => T.map (j i)) ∘
         DirectSum.map (fun i => (e (A i)).toAddMonoidHom) from funext hsq]
-    exact h.comp (bijective_directSumMap _ fun i => (e (A i)).bijective)
+    exact h.comp (CategoryTheory.bijective_directSumMap _ fun i => (e (A i)).bijective)
   exact (Function.Bijective.of_comp_iff' (e S).bijective _).1 hcomp
 
 omit [Preadditive D] in
@@ -153,10 +153,10 @@ is bijective as soon as the compactness map against the coproduct inclusions of 
 lemma bijective_cofanMap_map_sigmaι (L : E) (T : D ⥤ E) {I : Type*} [DecidableEq I] (A : I → D)
     [HasCoproduct A] [PreservesColimit (Discrete.functor A) T]
     [HasCoproduct fun i => T.obj (A i)]
-    (h : Function.Bijective (cofanMap L (Limits.Sigma.ι fun i => T.obj (A i)))) :
-    Function.Bijective (cofanMap L fun i => T.map (Limits.Sigma.ι A i)) := by
+    (h : Function.Bijective (CategoryTheory.cofanMap L (Limits.Sigma.ι fun i => T.obj (A i)))) :
+    Function.Bijective (CategoryTheory.cofanMap L fun i => T.map (Limits.Sigma.ι A i)) := by
   have hc := isColimitOfHasCoproductOfPreservesColimit T A
-  refine bijective_cofanMap_of_iso L _ _ (fun i => Iso.refl _)
+  refine CategoryTheory.bijective_cofanMap_of_iso L _ _ (fun i => Iso.refl _)
     ((coproductIsCoproduct fun i => T.obj (A i)).coconePointUniqueUpToIso hc) (fun i => ?_) h
   simpa using
     (coproductIsCoproduct fun i => T.obj (A i)).comp_coconePointUniqueUpToIso_hom hc ⟨i⟩
@@ -169,8 +169,8 @@ private lemma bijective_cofanMap_sigmaι_of_homAddEquiv (K : D) (L : E) (T : D �
     {I : Type*} [DecidableEq I] (A : I → D) [HasCoproduct A]
     [PreservesColimit (Discrete.functor A) T]
     (h : ∀ [HasCoproduct fun i => T.obj (A i)],
-      Function.Bijective (cofanMap L (Limits.Sigma.ι fun i => T.obj (A i)))) :
-    Function.Bijective (cofanMap K (Limits.Sigma.ι A)) := by
+      Function.Bijective (CategoryTheory.cofanMap L (Limits.Sigma.ι fun i => T.obj (A i)))) :
+    Function.Bijective (CategoryTheory.cofanMap K (Limits.Sigma.ι A)) := by
   have : HasCoproduct fun i => T.obj (A i) :=
     ⟨⟨⟨_, isColimitOfHasCoproductOfPreservesColimit T A⟩⟩⟩
   exact bijective_cofanMap_of_homAddEquiv K L T e he _ (bijective_cofanMap_map_sigmaι L T A h)
@@ -179,10 +179,10 @@ private lemma bijective_cofanMap_sigmaι_of_homAddEquiv (K : D) (L : E) (T : D �
 `(K ⟶ -) ≃+ (L ⟶ T(-))` compatibly with postcomposition, `L` is compact and `T` preserves the
 coproducts being tested, then `K` is compact. -/
 lemma isCompactObject_of_homAddEquiv (K : D) (L : E) (T : D ⥤ E)
-    [∀ I : Type w, PreservesColimitsOfShape (Discrete I) T] (hL : IsCompactObject.{w} L)
+    [∀ I : Type w, PreservesColimitsOfShape (Discrete I) T] (hL : CategoryTheory.IsCompactObject.{w} L)
     (e : ∀ M : D, (K ⟶ M) ≃+ (L ⟶ T.obj M))
     (he : ∀ {M N : D} (f : K ⟶ M) (g : M ⟶ N), e N (f ≫ g) = e M f ≫ T.map g) :
-    IsCompactObject.{w} K := by
+    CategoryTheory.IsCompactObject.{w} K := by
   classical
   constructor
   intro I _ A _
@@ -197,7 +197,7 @@ section RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 -- Sheaves of modules on a ringed site have enough injectives: the registration of the module
 -- proving Stacks 094D is scoped to its own file, so it is reinstated here.
@@ -292,7 +292,7 @@ theorem isCompactObject_of_reduction (X₀ : X.C)
     (he : ∀ {N N' : DerivedCategory
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))} (f : K ⟶ N) (g : N ⟶ N'),
       e N' (f ≫ g) = e N f ≫ T.map g) :
-    IsCompactObject.{w} K :=
+    CategoryTheory.IsCompactObject.{w} K :=
   isCompactObject_of_homAddEquiv K _ T
     (CompactExtensionByZero.isCompactObject_singleFunctor_extensionByZeroUnit X X₀ hcd hsums)
     e he
@@ -385,7 +385,7 @@ theorem isCompactObject_of_isPerfect (X₀ : X.C)
             ∀ {N N' : DerivedCategory
                 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
               (f : K ⟶ N) (g : N ⟶ N'), e N' (f ≫ g) = e N f ≫ T.map g) :
-    IsCompactObject.{w} K := by
+    CategoryTheory.IsCompactObject.{w} K := by
   obtain ⟨T, hT, e, he⟩ := hreduce hK
   exact isCompactObject_of_reduction X X₀ K hcd hsums T e he
 

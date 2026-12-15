@@ -79,7 +79,7 @@ variable {X : Scheme.{u}}
 
 /-- The germ map `𝒪_{X, ξ} → 𝒪_{Z, η_Z} = R(Z)` of the closed immersion of an integral closed
 subscheme `Z` at its generic point, with that point named through an equality `ι(η_Z) = ξ`. -/
-private abbrev restrictScalarHom (W : X.IdealSheafData) [IsIntegral W.subscheme] {ξ : X}
+private abbrev restrictScalarHom (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] {ξ : X}
     (hξ : W.subschemeι.base (genericPoint W.subscheme) = ξ) :
     X.presheaf.stalk ξ ⟶ W.subscheme.presheaf.stalk (genericPoint W.subscheme) :=
   hξ ▸ W.subschemeι.stalkMap (genericPoint W.subscheme)
@@ -87,7 +87,7 @@ private abbrev restrictScalarHom (W : X.IdealSheafData) [IsIntegral W.subscheme]
 /-- **The restriction of a germ to the component is its residue.** The germ map of the closed
 immersion of `Z` at the generic point, read in the residue field of `Z` there and transported
 to `κ(ξ)`, is the residue map of `𝒪_{X, ξ}`. -/
-private theorem residue_restrictScalarHom (W : X.IdealSheafData) [IsIntegral W.subscheme]
+private theorem residue_restrictScalarHom (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     {ξ : X} (hξ : W.subschemeι.base (genericPoint W.subscheme) = ξ)
     (u : X.presheaf.stalk ξ) :
     (RingEquiv.ofBijective
@@ -128,7 +128,7 @@ end Residue
 
 section Restrict
 
-variable {X : Scheme.{u}} (W : X.IdealSheafData) [IsIntegral W.subscheme] (L : X.Modules)
+variable {X : Scheme.{u}} (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 omit [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] in
@@ -160,11 +160,11 @@ private theorem restrictStalk_germ {ξ : X}
 /-- **The divisor of the restriction of a trivializing germ vanishes at a point of `Z` where it
 trivializes.** The restriction of the germ generates the restricted module there, so the constant
 `1` is a coordinate of it and its order of vanishing is zero. -/
-private theorem orderOfVanishing_restrictStalk_germ_eq_zero [IsIntegral X]
+private theorem orderOfVanishing_restrictStalk_germ_eq_zero [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [IsLocallyNoetherian W.subscheme] {ξ : X}
     (hξ : W.subschemeι.base (genericPoint W.subscheme) = ξ) (V : X.Opens) (hξV : ξ ∈ V)
     (t : Γ(L, V)) (ht : ∀ (y : X) (hy : y ∈ V), IsStalkBasis L y (L.presheaf.germ V y hy t))
-    (Y : PrimeDivisor W.subscheme) (hYV : W.subschemeι.base Y.genericPoint ∈ V) :
+    (Y : AlgebraicGeometry.PrimeDivisor W.subscheme) (hYV : W.subschemeι.base Y.genericPoint ∈ V) :
     orderOfVanishing (restrictModule W L) (restrictStalk W L hξ (L.presheaf.germ V ξ hξV t))
         Y = 0 := by
   have hcoord : IsCoordinateAt (restrictModule W L) Y.genericPoint
@@ -182,11 +182,11 @@ If the chosen generator `s` of `L_ξ` and the germ at `ξ` of a section triviali
 point `x` of `Z` differ by the unit `u`, then the order of vanishing of `s|_Z` at a prime divisor
 of `Z` through `x` is minus the order of vanishing of `u|_Z` there: the trivializing germ
 restricts to a generator, so its own divisor vanishes there. -/
-private theorem orderOfVanishing_restrictStalk_eq_neg_ord [IsIntegral X]
+private theorem orderOfVanishing_restrictStalk_eq_neg_ord [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [IsLocallyNoetherian W.subscheme] {ξ : X}
     (hξ : W.subschemeι.base (genericPoint W.subscheme) = ξ) (V : X.Opens) (hξV : ξ ∈ V)
     (t : Γ(L, V)) (ht : ∀ (y : X) (hy : y ∈ V), IsStalkBasis L y (L.presheaf.germ V y hy t))
-    (Y : PrimeDivisor W.subscheme) (hYV : W.subschemeι.base Y.genericPoint ∈ V)
+    (Y : AlgebraicGeometry.PrimeDivisor W.subscheme) (hYV : W.subschemeι.base Y.genericPoint ∈ V)
     {s : L.presheaf.stalk ξ} (hs : IsStalkBasis L ξ s)
     {u : X.presheaf.stalk ξ} (hu : IsUnit u)
     (hmu : L.presheaf.germ V ξ hξV t = u • s) :
@@ -211,7 +211,7 @@ end Restrict
 
 section OrdAt
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- The order of vanishing at `x` of a unit of `κ(ξ)`, read as a rational function on the integral
 closed subscheme `Z_ξ` through the identification `κ(ξ) = R(Z_ξ)`. -/
@@ -221,7 +221,7 @@ private def ordAt (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
     ((functionFieldIntegralComponentEquiv ξ).symm
       (T : IsLocalRing.ResidueField (X.presheaf.stalk ξ))) (pointClosurePoint ξ hmem)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- A unit of `κ(ξ)` is a nonzero rational function on `Z_ξ`. -/
 private theorem functionFieldIntegralComponentEquiv_symm_ne_zero (ξ : X)
     (T : (IsLocalRing.ResidueField (X.presheaf.stalk ξ))ˣ) :
@@ -229,7 +229,7 @@ private theorem functionFieldIntegralComponentEquiv_symm_ne_zero (ξ : X)
         (T : IsLocalRing.ResidueField (X.presheaf.stalk ξ)) ≠ 0 :=
   fun h ↦ T.ne_zero ((functionFieldIntegralComponentEquiv ξ).symm.injective (by rw [h, map_zero]))
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The order of vanishing on `Z_ξ` is additive. -/
 private theorem ordAt_mul (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
     (T T' : (IsLocalRing.ResidueField (X.presheaf.stalk ξ))ˣ) :
@@ -238,7 +238,7 @@ private theorem ordAt_mul (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
   exact Scheme.ord_mul (functionFieldIntegralComponentEquiv_symm_ne_zero ξ T)
     (functionFieldIntegralComponentEquiv_symm_ne_zero ξ T')
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The order of vanishing on `Z_ξ` of an inverse is the negative of the order of vanishing. -/
 private theorem ordAt_inv (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
     (T : (IsLocalRing.ResidueField (X.presheaf.stalk ξ))ˣ) :
@@ -246,7 +246,7 @@ private theorem ordAt_inv (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
   simp only [ordAt, Units.val_inv_eq_inv_val, map_inv₀]
   exact Scheme.ord_inv _ _
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The order of vanishing on `Z_ξ` of a power is the multiple of the order of vanishing. -/
 private theorem ordAt_pow (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
     (T : (IsLocalRing.ResidueField (X.presheaf.stalk ξ))ˣ) (n : ℕ) :
@@ -254,7 +254,7 @@ private theorem ordAt_pow (ξ : X) {x : X} (hmem : x ∈ closure ({ξ} : Set X))
   simp only [ordAt, Units.val_pow_eq_pow_val, map_pow]
   exact Scheme.ord_pow _ _ n
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Away from codimension one on `Z_ξ` the order of vanishing is zero. -/
 private theorem ordAt_eq_zero_of_coheight_ne_one (ξ : X) {x : X}
     (hmem : x ∈ closure ({ξ} : Set X)) (hz : coheight (pointClosurePoint ξ hmem) ≠ 1)
@@ -262,7 +262,7 @@ private theorem ordAt_eq_zero_of_coheight_ne_one (ξ : X) {x : X}
   simp only [ordAt]
   exact Scheme.ord_eq_zero_of_coheight_neq_one hz _
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- The image in `R(Z_ξ)` of a germ at `ξ` is the rational function its residue names. -/
 private theorem functionFieldIntegralComponentEquiv_symm_residue (ξ : X)
     (u : X.presheaf.stalk ξ) :
@@ -288,25 +288,25 @@ private theorem ordAt_residue_eq_neg_restrictedWeilDivisorAt (C : ChowSituation.
     ordAt ξ hmem
         (Units.map (IsLocalRing.residue (X.presheaf.stalk ξ)).toMonoidHom hu.unit) =
       -weilDivisorAlgebraicCycle (restrictedWeilDivisorAt C p ξ s) (pointClosurePoint ξ hmem) := by
-  have hYgen : (PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1).genericPoint =
+  have hYgen : (AlgebraicGeometry.PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1).genericPoint =
       pointClosurePoint ξ hmem :=
-    PrimeDivisor.genericPoint_ofCoheightOne _ _
+    AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne _ _
   have hYV : (integralComponentAt ξ).subschemeι.base
-      (PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1).genericPoint ∈ V := by
+      (AlgebraicGeometry.PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1).genericPoint ∈ V := by
     rw [hYgen, subschemeι_pointClosurePoint]
     exact hxV
   have h1 : weilDivisorAlgebraicCycle (restrictedWeilDivisorAt C p ξ s)
         (pointClosurePoint ξ hmem) =
       orderOfVanishing (restrictModule (integralComponentAt ξ) L)
         (restrictStalk (integralComponentAt ξ) L (genericPointOf_integralComponentAt ξ) s)
-        (PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1) := by
+        (AlgebraicGeometry.PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1) := by
     have h := weilDivisorCoeff_genericPoint (restrictedWeilDivisorAt C p ξ s).val
-      (PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1)
+      (AlgebraicGeometry.PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1)
     rw [hYgen] at h
     exact h
   have h2 := orderOfVanishing_restrictStalk_eq_neg_ord (integralComponentAt ξ) L
     (genericPointOf_integralComponentAt ξ) V hξV t ht
-    (PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1) hYV hs hu hmu
+    (AlgebraicGeometry.PrimeDivisor.ofCoheightOne (pointClosurePoint ξ hmem) hz1) hYV hs hu hmu
   have hval : ((Units.map (IsLocalRing.residue (X.presheaf.stalk ξ)).toMonoidHom hu.unit :
         (IsLocalRing.ResidueField (X.presheaf.stalk ξ))ˣ) :
       IsLocalRing.ResidueField (X.presheaf.stalk ξ)) =
@@ -322,7 +322,7 @@ end OrdAt
 
 section Symbol
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **Stacks 0EAN at a codimension-one point.** The tame symbol of a unit `u` of `B_ξ` against a
 nonzero rational function `g` is the residue of `u` raised to `ord_{B_ξ}(g)`, so the order of
@@ -379,7 +379,7 @@ end Symbol
 
 section Local
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- A sum over an index type whose terms vanish outside a subtype is the sum over that
 subtype. -/
@@ -389,7 +389,7 @@ theorem finsum_eq_finsum_subtype {ι : Type u} {P : ι → Prop} (h : ι → ℤ
   rw [finsum_subtype_eq_finsum_cond]
   exact finsum_congr fun i ↦ by by_cases hP : P i <;> simp [hP, hvanish]
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- The pushforward of a cycle on the component at `ξ` vanishes at a point that `ξ` does not
 specialize to. -/
 private theorem closedSubschemeCyclePushforward_eq_zero_of_not_specializes
@@ -455,7 +455,7 @@ end Local
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N) (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p]

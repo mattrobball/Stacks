@@ -166,7 +166,7 @@ which the simplicial ringed topoi of Stacks 0D72 live. -/
 
 section DerivedPushforwardOfModules
 
-variable (X Y : RingedSite.{u, u, u})
+variable (X Y : AlgebraicGeometry.RingedSite.{u, u, u})
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -179,11 +179,11 @@ variable (X Y : RingedSite.{u, u, u})
 omit [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})] in
 /-- K-injective resolutions compute the derived direct image of sheaves of modules along a
 morphism of ringed topoi pointwise. -/
-theorem hasPointwiseRightDerivedFunctor_pushforwardOnHomotopy (f : RingedToposHom X Y) :
+theorem hasPointwiseRightDerivedFunctor_pushforwardOnHomotopy (f : AlgebraicGeometry.RingedToposHom X Y) :
     (pushforwardOnHomotopy.{u, u, u, u, u, u} f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} _
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective X)).1
 
@@ -191,7 +191,7 @@ attribute [local instance] hasPointwiseRightDerivedFunctor_pushforwardOnHomotopy
 
 /-- The canonical comparison from the degreewise direct image of sheaves of modules into the
 derived direct image `Rf_*`. -/
-abbrev derivedPushforwardUnit (f : RingedToposHom X Y) :
+abbrev derivedPushforwardUnit (f : AlgebraicGeometry.RingedToposHom X Y) :
     pushforwardOnHomotopy.{u, u, u, u, u, u} f ⟶
       DerivedCategory.Qh ⋙ derivedPushforward.{u, u, u, u, u, u} f :=
   (pushforwardOnHomotopy.{u, u, u, u, u, u} f).totalRightDerivedUnit DerivedCategory.Qh
@@ -201,13 +201,13 @@ abbrev derivedPushforwardUnit (f : RingedToposHom X Y) :
 omit [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})] in
 /-- A K-injective complex of sheaves of modules computes the derived direct image: on it the
 canonical comparison `f_* I ⟶ Rf_* I` is invertible. -/
-theorem isIso_derivedPushforwardUnit_app_of_isKInjective (f : RingedToposHom X Y)
+theorem isIso_derivedPushforwardUnit_app_of_isKInjective (f : AlgebraicGeometry.RingedToposHom X Y)
     (I : CochainComplex (SheafOfModules.{u} (SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hI : I.IsKInjective) :
     IsIso ((derivedPushforwardUnit X Y f).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} _
       (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.exists_quasiIso_isKInjective X)).2
     DerivedCategory.Qh (derivedPushforward.{u, u, u, u, u, u} f)
@@ -226,7 +226,7 @@ namespace SimplicialSiteSituation
 
 /-! ### Pullback of sheaves of modules to a simplicial component is exact -/
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
   (n : SimplexCategory)
 
 /-- **Pullback of sheaves of modules to the simplicial component of degree `n` is left exact.**
@@ -240,61 +240,61 @@ modules preserves finite limits and reflects isomorphisms, hence reflects finite
 This is the source's observation that `g_n^* = g_n^{-1}` is exact, which is what makes `Lg_n^*`
 computable on any representative complex. -/
 @[stacks 0DH1 "exactness of the pullback of modules to a component", sga "4 IV 13.7" "special case"]
-theorem componentPullbackModules_preservesFiniteLimits :
-    PreservesFiniteLimits (componentRingedToposHom S O n).toModulesHom.pullbackModules := by
-  have := Sheaf.moduleSheafFunctor_preservesFiniteLimits
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteLimits :
+    PreservesFiniteLimits (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules := by
+  have := Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.totalRingedTopos O).J))
         (S.totalRingedTopos O).O)
-  have := Sheaf.moduleSheafFunctor_preservesFiniteLimits
+  have := Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.componentRingedTopos O n).J))
         (S.componentRingedTopos O n).O)
-  have := (componentRingedToposHom S O n).toToposHom.preservesFiniteLimits
-  have : PreservesFiniteLimits ((componentRingedToposHom S O n).toModulesHom.pullbackModules ⋙
-      Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf
+  have := (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toToposHom.preservesFiniteLimits
+  have : PreservesFiniteLimits ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules ⋙
+      Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf
           (J := (S.componentRingedTopos O n).J))
         (S.componentRingedTopos O n).O)) :=
-    preservesFiniteLimits_of_natIso (componentPullbackUnderlyingIso S O n).symm
+    preservesFiniteLimits_of_natIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackUnderlyingIso S O n).symm
   exact preservesFiniteLimits_of_reflects_of_preserves _
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf
         (J := (S.componentRingedTopos O n).J))
       (S.componentRingedTopos O n).O))
 
 /-- **Pullback of sheaves of modules to the simplicial component of degree `n` is right exact**,
 being a left adjoint. This is the finite case of Stacks 03DC part (2). -/
 @[stacks 0DH1 "exactness of the pullback of modules to a component"]
-theorem componentPullbackModules_preservesFiniteColimits :
-    PreservesFiniteColimits (componentRingedToposHom S O n).toModulesHom.pullbackModules := by
-  have := RingedToposHom.pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, u, u}
-    (componentRingedToposHom S O n)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteColimits :
+    PreservesFiniteColimits (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules := by
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_preservesColimitsOfSize.{_, _, _, _, _, _, u, u}
+    (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n)
   exact PreservesColimitsOfSize.preservesFiniteColimits _
 
-attribute [local instance] componentPullbackModules_preservesFiniteLimits
-  componentPullbackModules_preservesFiniteColimits
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteLimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteColimits
 
 /-- `Lg_n^*`: pullback of sheaves of modules to the simplicial component of degree `n`, read on
 unbounded derived categories. The pullback being exact, this is the degreewise pullback and no
 resolution is involved. -/
-abbrev derivedComponentPullbackModules :
+abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.derivedComponentPullbackModules :
     DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.totalRingedTopos O).J))
         (S.totalRingedTopos O).O)) ⥤
       DerivedCategory (SheafOfModules.{u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.componentRingedTopos O n).J))
         (S.componentRingedTopos O n).O)) :=
-  (componentRingedToposHom S O n).toModulesHom.pullbackModules.mapDerivedCategory
+  (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.mapDerivedCategory
 
 end SimplicialSiteSituation
 
 attribute [local instance]
-  SimplicialSiteSituation.componentPullbackModules_preservesFiniteLimits
-  SimplicialSiteSituation.componentPullbackModules_preservesFiniteColimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteLimits
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModules_preservesFiniteColimits
 
 namespace CocontinuousSimplicialSite.RingedMorphism
 
-variable {C C' : CocontinuousSimplicialSite.{u}}
+variable {C C' : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u}}
   {O : Sheaf C.situation.totalTopology CommRingCat.{u}}
   {O' : Sheaf C'.situation.totalTopology CommRingCat.{u}}
-  (h : RingedMorphism C C' ((Stacks.SheafOfModules.Tensor.ringSheaf
+  (h : Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism C C' ((Stacks.SheafOfModules.Tensor.ringSheaf
       (J := C.situation.totalTopology)) O)
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := C'.situation.totalTopology)) O'))
   (n : SimplexCategory)
@@ -303,7 +303,7 @@ variable {C C' : CocontinuousSimplicialSite.{u}}
 
 /-- `Rh_{total,*}`: the unbounded derived direct image of sheaves of modules along the morphism
 of total ringed topoi of Stacks 0DH0. -/
-abbrev derivedTotalPushforwardModules :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModules :
     DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J))
         (C.situation.totalRingedTopos O).O)) ⥤
@@ -314,14 +314,14 @@ abbrev derivedTotalPushforwardModules :
 
 /-- The canonical comparison from the degreewise direct image along the total morphism into
 `Rh_{total,*}`. -/
-abbrev derivedTotalPushforwardModulesUnit :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModulesUnit :
     pushforwardOnHomotopy.{u, u, u, u, u, u} h.totalRingedToposHom ⟶
-      DerivedCategory.Qh ⋙ derivedTotalPushforwardModules h :=
+      DerivedCategory.Qh ⋙ Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModules h :=
   derivedPushforwardUnit _ _ h.totalRingedToposHom
 
 /-- `Rh_{n,*}`: the unbounded derived direct image of sheaves of modules along the morphism of
 component ringed topoi of simplicial degree `n` of Stacks 0DH0. -/
-abbrev derivedComponentPushforwardModules :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules :
     DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
             (C.situation.componentRingedTopos O n).O)) ⥤
@@ -333,45 +333,45 @@ abbrev derivedComponentPushforwardModules :
 
 /-- The canonical comparison from the degreewise direct image in simplicial degree `n` into
 `Rh_{n,*}`. -/
-abbrev derivedComponentPushforwardModulesUnit :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesUnit :
     pushforwardOnHomotopy.{u, u, u, u, u, u} (h.componentRingedToposHom n) ⟶
-      DerivedCategory.Qh ⋙ derivedComponentPushforwardModules h n :=
+      DerivedCategory.Qh ⋙ Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n :=
   derivedPushforwardUnit _ _ (h.componentRingedToposHom n)
 
 /-! ### The two sides of the source's identity as right derived functors -/
 
 /-- The comparison from the degreewise direct image along the total morphism followed by the
 degreewise pullback to the component of degree `n`, into `Rh_{total,*}` followed by `Lg'_n^*`. -/
-def derivedTotalPushforwardRestrictModulesUnit :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit :
     h.totalRingedToposHom.pushforwardModules.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
-      DerivedCategory.Qh ⋙ (derivedTotalPushforwardModules h ⋙
+      DerivedCategory.Qh ⋙ (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModules h ⋙
         C'.situation.derivedComponentPullbackModules O' n) :=
   Functor.whiskerLeft
       (h.totalRingedToposHom.pushforwardModules.mapHomotopyCategory (ComplexShape.up ℤ))
       (C'.situation.componentRingedToposHom O' n
         ).toModulesHom.pullbackModules.mapDerivedCategoryFactorsh.inv ≫
-    Functor.whiskerRight (derivedTotalPushforwardModulesUnit h)
+    Functor.whiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModulesUnit h)
       (C'.situation.derivedComponentPullbackModules O' n)
 
 /-- The comparison from the degreewise pullback to the component of degree `n` followed by the
 degreewise direct image of that degree, into `Lg_n^*` followed by `Rh_{n,*}`. -/
-def derivedRestrictTotalPushforwardModulesUnit :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit :
     (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙
         (h.componentRingedToposHom n).pushforwardModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ (C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h n) :=
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n) :=
   Functor.whiskerLeft
       ((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules.mapHomotopyCategory
         (ComplexShape.up ℤ))
-      (derivedComponentPushforwardModulesUnit h n) ≫
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesUnit h n) ≫
     Functor.whiskerRight
       ((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
         |>.mapDerivedCategoryFactorsh).inv
-      (derivedComponentPushforwardModules h n)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n)
 
 /-- **Pullback to a component of a K-injective complex of modules computes `Rh_{n,*}`.** This is
 the source's reduction to abelian sheaves through Stacks 0D6J: forgetting the module structure
@@ -382,20 +382,20 @@ cocontinuous functor of degree `n`, and at the underlying complex of `g_n^* I`, 
 restriction of the underlying complex of `I` (`componentPullbackModulesToSheafIso`) and so
 computes the abelian `Rh_{n,*}` by the argument of Stacks 0D97
 (`Morphism.isIso_derivedAbelianPushforwardUnit_app_abelianComponent`). -/
-theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
     (I : CochainComplex (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J))
       (C.situation.totalRingedTopos O).O)) ℤ) (hI : I.IsKInjective) :
-    IsIso ((derivedComponentPushforwardModulesUnit h n).app
+    IsIso ((Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesUnit h n).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
             |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) := by
   let : (h.hom.hom.app (Opposite.op n)).toFunctor.IsCocontinuous
-      (topologyOfCoverings (C.coverage (Opposite.op n)))
-      (topologyOfCoverings (C'.coverage (Opposite.op n))) :=
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n))) :=
     h.hom.isCocontinuous (Opposite.op n)
   have := hI
-  have := Morphism.additive_abelianComponentPushforward h.hom n
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.additive_abelianComponentPushforward h.hom n
   let ι : ((SheafOfModules.toSheaf
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
           (C.situation.componentRingedTopos O n).O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -406,16 +406,16 @@ theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
             (J := (C.situation.totalRingedTopos O).J))
           (C.situation.totalRingedTopos O).O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun i => (SimplicialSiteSituation.componentPullbackModulesToSheafIso C.situation O n).app
+      (fun i => (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesToSheafIso C.situation O n).app
         (I.X i))
-      (fun i j _ => ((SimplicialSiteSituation.componentPullbackModulesToSheafIso C.situation O
+      (fun i j _ => ((Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesToSheafIso C.situation O
         n).hom.naturality (I.d i j)).symm)
-  have h3 := @Morphism.isIso_derivedAbelianPushforwardUnit_app_abelianComponent _ _ h.hom n
+  have h3 := @Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isIso_derivedAbelianPushforwardUnit_app_abelianComponent _ _ h.hom n
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J))
         (C.situation.totalRingedTopos O).O) I hI
   have hab : IsIso ((Stacks.Cohomology.CocontinuousForgetModule.derivedAbelianPushforwardUnit
-      (topologyOfCoverings (C.coverage (Opposite.op n)))
-      (topologyOfCoverings (C'.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n)))
       (h.hom.hom.app (Opposite.op n)).toFunctor).app
         (((SheafOfModules.toSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := (C.situation.componentRingedTopos O n).J))
@@ -430,8 +430,8 @@ theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (h.componentRingedToposHom n).pushforwardModules
     ((h.hom.hom.app (Opposite.op n)).toFunctor.sheafPushforwardCocontinuous Ab.{u}
-      (topologyOfCoverings (C.coverage (Opposite.op n)))
-      (topologyOfCoverings (C'.coverage (Opposite.op n))))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n))))
     (SheafOfModules.toSheaf.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (J := (C.situation.componentRingedTopos O n).J))
       (C.situation.componentRingedTopos O n).O))
@@ -455,20 +455,20 @@ theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
     (inferInstance : (SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C'.situation.componentRingedTopos O' n).J))
       (C'.situation.componentRingedTopos O' n).O)).ReflectsIsomorphisms)
-    (componentPushforwardModulesToSheafIso h n) (derivedComponentPushforwardModules h n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.componentPushforwardModulesToSheafIso h n) (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n)
     (Stacks.Cohomology.CocontinuousForgetModule.derivedAbelianPushforward
-      (topologyOfCoverings (C.coverage (Opposite.op n)))
-      (topologyOfCoverings (C'.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n)))
       (h.hom.hom.app (Opposite.op n)).toFunctor)
-    (derivedComponentPushforwardModulesUnit h n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesUnit h n)
     (Stacks.Cohomology.CocontinuousForgetModule.derivedAbelianPushforwardUnit
-      (topologyOfCoverings (C.coverage (Opposite.op n)))
-      (topologyOfCoverings (C'.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n)))
       (h.hom.hom.app (Opposite.op n)).toFunctor) _
     (fun I' hI' => have := hI'
       @abelianPushforwardUnit_isIso_at_underlying_kInjective
-        _ _ _ _ (topologyOfCoverings (C.coverage (Opposite.op n)))
-        (topologyOfCoverings (C'.coverage (Opposite.op n)))
+        _ _ _ _ (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (Opposite.op n)))
+        (Stacks.CategoryTheory.topologyOfCoverings (C'.coverage (Opposite.op n)))
         (h.hom.hom.app (Opposite.op n)).toFunctor (h.hom.isCocontinuous (Opposite.op n)) _ _ _
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
           (C.situation.componentRingedTopos O n).O) I' hI')
@@ -478,10 +478,10 @@ theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
 image along the total morphism followed by the degreewise pullback to the component of degree
 `n`: the comparison for the direct image is invertible on a K-injective complex, and the one for
 the pullback is invertible everywhere because the pullback is exact. -/
-theorem isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
-    (derivedTotalPushforwardModules h ⋙
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModules h ⋙
         C'.situation.derivedComponentPullbackModules O' n).IsRightDerivedFunctor
-      (derivedTotalPushforwardRestrictModulesUnit h n)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit h n)
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := (C.situation.totalRingedTopos O).J))
@@ -489,7 +489,7 @@ theorem isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
   apply Stacks.Cohomology.Localization.rightDerived_of_kInjectives
   intro I hI
   have := isIso_derivedPushforwardUnit_app_of_isKInjective _ _ h.totalRingedToposHom I hI
-  rw [derivedTotalPushforwardRestrictModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app]
   infer_instance
 
@@ -498,19 +498,19 @@ component of degree `n` followed by the degreewise direct image of that degree: 
 exact, so its comparison is invertible everywhere, and the pullback of a K-injective complex
 computes `Rh_{n,*}` by
 `isIso_derivedComponentPushforwardModulesUnit_app_componentPullback`. -/
-theorem isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit :
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit :
     (C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h n).IsRightDerivedFunctor
-      (derivedRestrictTotalPushforwardModulesUnit h n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n).IsRightDerivedFunctor
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit h n)
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := (C.situation.totalRingedTopos O).J))
           (C.situation.totalRingedTopos O).O)) (ComplexShape.up ℤ)) := by
   apply Stacks.Cohomology.Localization.rightDerived_of_kInjectives
   intro I hI
-  rw [derivedRestrictTotalPushforwardModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app]
-  exact IsIso.comp_isIso' (isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
+  exact IsIso.comp_isIso' (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
     h n I hI) inferInstance
 
 /-! ### Stacks 0DH1 -/
@@ -518,7 +518,7 @@ theorem isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit :
 /-- The module-level identity of Stacks 0DH0 read on unbounded homotopy categories: the canonical
 comparison `componentPushforwardModulesIso` of the two underived composites around the
 degreewise square, applied degreewise to complexes. -/
-def homotopyComponentPushforwardModulesIso :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.homotopyComponentPushforwardModulesIso :
     h.totalRingedToposHom.pushforwardModules.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ≅
@@ -526,7 +526,7 @@ def homotopyComponentPushforwardModulesIso :
           (ComplexShape.up ℤ) ⋙
         (h.componentRingedToposHom n).pushforwardModules.mapHomotopyCategory
           (ComplexShape.up ℤ) :=
-  Functor.mapHomotopyCategoryCompIso (componentPushforwardModulesIso h n) (ComplexShape.up ℤ) ≪≫
+  Functor.mapHomotopyCategoryCompIso (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.componentPushforwardModulesIso h n) (ComplexShape.up ℤ) ≪≫
     (Functor.mapHomotopyCategoryCompIso
       (Iso.refl ((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
         (h.componentRingedToposHom n).pushforwardModules)) (ComplexShape.up ℤ)).symm
@@ -545,51 +545,51 @@ being identified by the canonical comparison of Stacks 0DH0, `componentPushforwa
 The isomorphism is the induced comparison of the two right derived functors, pinned down by
 `derivedComponentPushforwardModulesIso_fac`. -/
 @[stacks 0DH1 "case (B)"]
-def derivedComponentPushforwardModulesIso :
-    derivedTotalPushforwardModules h ⋙
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesIso :
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardModules h ⋙
         C'.situation.derivedComponentPullbackModules O' n ≅
       C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h n :=
-  have := isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h n
-  have := isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h n
-  Functor.rightDerivedNatIso _ _ (derivedTotalPushforwardRestrictModulesUnit h n)
-    (derivedRestrictTotalPushforwardModulesUnit h n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModules h n :=
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h n
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h n
+  Functor.rightDerivedNatIso _ _ (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit h n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit h n)
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
           (J := (C.situation.totalRingedTopos O).J))
         (C.situation.totalRingedTopos O).O)) (ComplexShape.up ℤ))
-    (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h n) DerivedCategory.Qh)
+    (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.homotopyComponentPushforwardModulesIso h n) DerivedCategory.Qh)
 
 /-- **Stacks 0DH1**, the isomorphism is the canonical one. Composing the canonical comparison
 into the first right derived functor with the isomorphism gives the canonical underived
 comparison of Stacks 0DH0, applied degreewise to complexes, followed by the canonical comparison
 into the second. Since a morphism out of a right derived functor is determined by that
 identity, this pins the isomorphism down completely. -/
-theorem derivedComponentPushforwardModulesIso_fac :
-    derivedTotalPushforwardRestrictModulesUnit h n ≫
-        Functor.whiskerLeft DerivedCategory.Qh (derivedComponentPushforwardModulesIso h n).hom =
-      (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h n)
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesIso_fac :
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit h n ≫
+        Functor.whiskerLeft DerivedCategory.Qh (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedComponentPushforwardModulesIso h n).hom =
+      (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.homotopyComponentPushforwardModulesIso h n)
             DerivedCategory.Qh).hom ≫
-        derivedRestrictTotalPushforwardModulesUnit h n :=
-  have := isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h n
-  have := isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h n
-  Functor.rightDerivedNatTrans_fac _ _ (derivedTotalPushforwardRestrictModulesUnit h n)
-    (derivedRestrictTotalPushforwardModulesUnit h n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit h n :=
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h n
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h n
+  Functor.rightDerivedNatTrans_fac _ _ (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedTotalPushforwardRestrictModulesUnit h n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.derivedRestrictTotalPushforwardModulesUnit h n)
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
           (J := (C.situation.totalRingedTopos O).J))
         (C.situation.totalRingedTopos O).O)) (ComplexShape.up ℤ))
-    (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h n)
+    (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.RingedMorphism.homotopyComponentPushforwardModulesIso h n)
       DerivedCategory.Qh).hom
 
 end CocontinuousSimplicialSite.RingedMorphism
 
 namespace CocontinuousSimplicialSite.Morphism
 
-variable {C C' : CocontinuousSimplicialSite.{u}}
+variable {C C' : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u}}
   {O : Sheaf C.situation.totalTopology CommRingCat.{u}}
   {O' : Sheaf C'.situation.totalTopology CommRingCat.{u}}
-  (h : Morphism C C')
+  (h : Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism C C')
   (φ : h.totalInverseImageRing ((Stacks.SheafOfModules.Tensor.ringSheaf
       (J := C'.situation.totalTopology) O')) ⟶
     (Stacks.SheafOfModules.Tensor.ringSheaf (J := C.situation.totalTopology) O))
@@ -599,7 +599,7 @@ variable {C C' : CocontinuousSimplicialSite.{u}}
 
 /-- `Rh_{total,*}`: the unbounded derived direct image of sheaves of modules along the morphism
 of total ringed topoi of Stacks 0DH0. -/
-abbrev derivedTotalPushforwardModules :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules :
     DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J)
             (C.situation.totalRingedTopos O).O))) ⥤
@@ -610,14 +610,14 @@ abbrev derivedTotalPushforwardModules :
 
 /-- The canonical comparison from the degreewise direct image along the total morphism into
 `Rh_{total,*}`. -/
-abbrev derivedTotalPushforwardModulesUnit :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModulesUnit :
     pushforwardOnHomotopy.{u, u, u, u, u, u} (h.totalRingedToposHom φ) ⟶
-      DerivedCategory.Qh ⋙ derivedTotalPushforwardModules h φ :=
+      DerivedCategory.Qh ⋙ Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules h φ :=
   derivedPushforwardUnit _ _ (h.totalRingedToposHom φ)
 
 /-- `Rh_{n,*}`: the unbounded derived direct image of sheaves of modules along the morphism of
 component ringed topoi of simplicial degree `n` of Stacks 0DH0. -/
-abbrev derivedComponentPushforwardModules :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules :
     DerivedCategory (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J)
             (C.situation.componentRingedTopos O n).O))) ⥤
@@ -628,54 +628,54 @@ abbrev derivedComponentPushforwardModules :
 
 /-- The canonical comparison from the degreewise direct image in simplicial degree `n` into
 `Rh_{n,*}`. -/
-abbrev derivedComponentPushforwardModulesUnit :
+abbrev _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesUnit :
     pushforwardOnHomotopy.{u, u, u, u, u, u} ((h.componentRingedToposHom φ) n) ⟶
-      DerivedCategory.Qh ⋙ derivedComponentPushforwardModules h φ n :=
+      DerivedCategory.Qh ⋙ Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n :=
   derivedPushforwardUnit _ _ ((h.componentRingedToposHom φ) n)
 
 /-! ### The two sides of the source's identity as right derived functors -/
 
 /-- The comparison from the degreewise direct image along the total morphism followed by the
 degreewise pullback to the component of degree `n`, into `Rh_{total,*}` followed by `Lg'_n^*`. -/
-def derivedTotalPushforwardRestrictModulesUnit :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit :
     (h.totalRingedToposHom φ).pushforwardModules.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
-      DerivedCategory.Qh ⋙ (derivedTotalPushforwardModules h φ ⋙
+      DerivedCategory.Qh ⋙ (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules h φ ⋙
         C'.situation.derivedComponentPullbackModules O' n) :=
   Functor.whiskerLeft
       ((h.totalRingedToposHom φ).pushforwardModules.mapHomotopyCategory (ComplexShape.up ℤ))
       (C'.situation.componentRingedToposHom O' n
         ).toModulesHom.pullbackModules.mapDerivedCategoryFactorsh.inv ≫
-    Functor.whiskerRight (derivedTotalPushforwardModulesUnit h φ)
+    Functor.whiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModulesUnit h φ)
       (C'.situation.derivedComponentPullbackModules O' n)
 
 /-- The comparison from the degreewise pullback to the component of degree `n` followed by the
 degreewise direct image of that degree, into `Lg_n^*` followed by `Rh_{n,*}`. -/
-def derivedRestrictTotalPushforwardModulesUnit :
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit :
     (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙
         ((h.componentRingedToposHom φ) n).pushforwardModules.mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ (C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h φ n) :=
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n) :=
   Functor.whiskerLeft
       ((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules.mapHomotopyCategory
         (ComplexShape.up ℤ))
-      (derivedComponentPushforwardModulesUnit h φ n) ≫
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesUnit h φ n) ≫
     Functor.whiskerRight
       ((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
         |>.mapDerivedCategoryFactorsh).inv
-      (derivedComponentPushforwardModules h φ n)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n)
 
 /-- `Rh_{total,*}` followed by `Lg'_n^*` is a right derived functor of the degreewise direct
 image along the total morphism followed by the degreewise pullback to the component of degree
 `n`: the comparison for the direct image is invertible on a K-injective complex, and the one for
 the pullback is invertible everywhere because the pullback is exact. -/
-theorem isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
-    (derivedTotalPushforwardModules h φ ⋙
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules h φ ⋙
         C'.situation.derivedComponentPullbackModules O' n).IsRightDerivedFunctor
-      (derivedTotalPushforwardRestrictModulesUnit h φ n)
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit h φ n)
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := (C.situation.totalRingedTopos O).J) (C.situation.totalRingedTopos O).O)))
@@ -683,7 +683,7 @@ theorem isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit :
   apply Stacks.Cohomology.Localization.rightDerived_of_kInjectives
   intro I hI
   have := isIso_derivedPushforwardUnit_app_of_isKInjective _ _ (h.totalRingedToposHom φ) I hI
-  rw [derivedTotalPushforwardRestrictModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app]
   infer_instance
 
@@ -692,7 +692,7 @@ component of degree `n` followed by the degreewise direct image of that degree: 
 exact, so its comparison is invertible everywhere, and by the hypothesis `hK` — Stacks 09WH for
 sheaves of modules — it carries a K-injective complex to a K-injective complex, so the
 comparison for the direct image of degree `n` is invertible there. -/
-theorem isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit
     (hK : ∀ I : CochainComplex (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J)
             (C.situation.totalRingedTopos O).O))) ℤ,
@@ -701,15 +701,15 @@ theorem isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit
           (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
               |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
     (C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h φ n).IsRightDerivedFunctor
-      (derivedRestrictTotalPushforwardModulesUnit h φ n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n).IsRightDerivedFunctor
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit h φ n)
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
             (J := (C.situation.totalRingedTopos O).J) (C.situation.totalRingedTopos O).O)))
               (ComplexShape.up ℤ)) := by
   apply Stacks.Cohomology.Localization.rightDerived_of_kInjectives
   intro I hI
-  rw [derivedRestrictTotalPushforwardModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
+  rw [Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.whiskerRight_app]
   exact IsIso.comp_isIso' (isIso_derivedPushforwardUnit_app_of_isKInjective _ _
     (h.componentRingedToposHom φ n) _ (hK I hI)) inferInstance
@@ -718,7 +718,7 @@ theorem isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit
 
 /-- The module-level comparison of Stacks 0DH0 read on unbounded homotopy categories: the two
 underived composites around the degreewise square, applied degreewise to complexes. -/
-def homotopyComponentPushforwardModulesIso
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.homotopyComponentPushforwardModulesIso
     (e : (h.totalRingedToposHom φ).pushforwardModules ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules ≅
       (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
@@ -751,7 +751,7 @@ The hypothesis `e` is the last assertion of Stacks 0DH0 at the level of sheaves 
 `hK` is Stacks 09WH for sheaves of modules; see the implementation notes of this file for why
 both are deferred. -/
 @[stacks 0DH1 "case (B)"]
-def derivedComponentPushforwardModulesIso
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIso
     (e : (h.totalRingedToposHom φ).pushforwardModules ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules ≅
       (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
@@ -763,26 +763,26 @@ def derivedComponentPushforwardModulesIso
         CochainComplex.IsKInjective
           (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
               |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    derivedTotalPushforwardModules h φ ⋙
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules h φ ⋙
         C'.situation.derivedComponentPullbackModules O' n ≅
       C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h φ n :=
-  have := isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h φ n
-  have := isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h φ n hK
-  Functor.rightDerivedNatIso _ _ (derivedTotalPushforwardRestrictModulesUnit h φ n)
-    (derivedRestrictTotalPushforwardModulesUnit h φ n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n :=
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h φ n
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h φ n hK
+  Functor.rightDerivedNatIso _ _ (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit h φ n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit h φ n)
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
           (J := (C.situation.totalRingedTopos O).J) (C.situation.totalRingedTopos O).O)))
             (ComplexShape.up ℤ))
-    (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h φ n e) DerivedCategory.Qh)
+    (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.homotopyComponentPushforwardModulesIso h φ n e) DerivedCategory.Qh)
 
 /-- **Stacks 0DH1**, the isomorphism is the canonical one. Composing the canonical comparison
 into the first right derived functor with the isomorphism gives the underived comparison
 followed by the canonical comparison into the second. Since a morphism out of a right derived
 functor is determined by that identity, this pins the isomorphism down completely. -/
 @[stacks 0DH1 "case (B), the canonical comparison"]
-theorem derivedComponentPushforwardModulesIso_fac
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIso_fac
     (e : (h.totalRingedToposHom φ).pushforwardModules ⋙
         (C'.situation.componentRingedToposHom O' n).toModulesHom.pullbackModules ≅
       (C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules ⋙
@@ -794,21 +794,21 @@ theorem derivedComponentPushforwardModulesIso_fac
         CochainComplex.IsKInjective
           (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
               |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    derivedTotalPushforwardRestrictModulesUnit h φ n ≫
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit h φ n ≫
         Functor.whiskerLeft DerivedCategory.Qh
-          (derivedComponentPushforwardModulesIso h φ n e hK).hom =
-      (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h φ n e)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIso h φ n e hK).hom =
+      (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.homotopyComponentPushforwardModulesIso h φ n e)
             DerivedCategory.Qh).hom ≫
-        derivedRestrictTotalPushforwardModulesUnit h φ n :=
-  have := isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h φ n
-  have := isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h φ n hK
-  Functor.rightDerivedNatTrans_fac _ _ (derivedTotalPushforwardRestrictModulesUnit h φ n)
-    (derivedRestrictTotalPushforwardModulesUnit h φ n)
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit h φ n :=
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedTotalPushforwardRestrictModulesUnit h φ n
+  have := Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.isRightDerivedFunctor_derivedRestrictTotalPushforwardModulesUnit h φ n hK
+  Functor.rightDerivedNatTrans_fac _ _ (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit h φ n)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit h φ n)
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
           (J := (C.situation.totalRingedTopos O).J) (C.situation.totalRingedTopos O).O)))
             (ComplexShape.up ℤ))
-    (Functor.isoWhiskerRight (homotopyComponentPushforwardModulesIso h φ n e)
+    (Functor.isoWhiskerRight (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.homotopyComponentPushforwardModulesIso h φ n e)
       DerivedCategory.Qh).hom
 
 /-! ### Stacks 0DH1 over the canonical comparison of the degreewise square
@@ -833,7 +833,7 @@ canonical one of
 rather than an arbitrary isomorphism. The only hypothesis is `hK`, Stacks 09WH for sheaves of
 modules; see the implementation notes of this file. -/
 @[stacks 0DH1 "case (B), over the canonical comparison of the degreewise square"]
-def derivedComponentPushforwardModulesIsoOfSquare
+def _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIsoOfSquare
     (hK : ∀ I : CochainComplex (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J)
             (C.situation.totalRingedTopos O).O))) ℤ,
@@ -841,11 +841,11 @@ def derivedComponentPushforwardModulesIsoOfSquare
         CochainComplex.IsKInjective
           (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
               |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    derivedTotalPushforwardModules h φ ⋙
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardModules h φ ⋙
         C'.situation.derivedComponentPullbackModules O' n ≅
       C.situation.derivedComponentPullbackModules O n ⋙
-        derivedComponentPushforwardModules h φ n :=
-  derivedComponentPushforwardModulesIso h φ n (componentPushforwardModulesIso h φ n) hK
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModules h φ n :=
+  Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIso h φ n (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.componentPushforwardModulesIso h φ n) hK
 
 /-- **Stacks 0DH1**, case (B) over the canonical comparison: the isomorphism is pinned by the
 canonical comparison of the degreewise square. Composing the canonical comparison into the
@@ -855,7 +855,7 @@ functor. Since a morphism out of a right derived functor is determined by that i
 determines the isomorphism completely from the square of ringed topoi. -/
 @[stacks 0DH1 "case (B), the canonical comparison of the degreewise square pins the
   isomorphism"]
-theorem derivedComponentPushforwardModulesIsoOfSquare_fac
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIsoOfSquare_fac
     (hK : ∀ I : CochainComplex (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.totalRingedTopos O).J)
             (C.situation.totalRingedTopos O).O))) ℤ,
@@ -863,14 +863,14 @@ theorem derivedComponentPushforwardModulesIsoOfSquare_fac
         CochainComplex.IsKInjective
           (((C.situation.componentRingedToposHom O n).toModulesHom.pullbackModules
               |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
-    derivedTotalPushforwardRestrictModulesUnit h φ n ≫
+    Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedTotalPushforwardRestrictModulesUnit h φ n ≫
         Functor.whiskerLeft DerivedCategory.Qh
-          (derivedComponentPushforwardModulesIsoOfSquare h φ n hK).hom =
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIsoOfSquare h φ n hK).hom =
       (Functor.isoWhiskerRight
-            (homotopyComponentPushforwardModulesIso h φ n
-              (componentPushforwardModulesIso h φ n)) DerivedCategory.Qh).hom ≫
-        derivedRestrictTotalPushforwardModulesUnit h φ n :=
-  derivedComponentPushforwardModulesIso_fac h φ n (componentPushforwardModulesIso h φ n) hK
+            (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.homotopyComponentPushforwardModulesIso h φ n
+              (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.componentPushforwardModulesIso h φ n)) DerivedCategory.Qh).hom ≫
+        Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedRestrictTotalPushforwardModulesUnit h φ n :=
+  Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.derivedComponentPushforwardModulesIso_fac h φ n (Stacks.CategoryTheory.CocontinuousSimplicialSite.Morphism.componentPushforwardModulesIso h φ n) hK
 
 end CocontinuousSimplicialSite.Morphism
 

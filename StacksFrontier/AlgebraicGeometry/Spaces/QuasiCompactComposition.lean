@@ -37,15 +37,17 @@ Algebraicity of the source of the composite is not used, so it is not assumed.
 * [Stacks Project, Tag 03HG](https://stacks.math.columbia.edu/tag/03HG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Representable quasi-compact morphisms -/
 
@@ -56,7 +58,7 @@ along a morphism from a quasi-compact algebraic space has quasi-compact source. 
 theorem isQuasiCompact_of_presheaf_quasiCompact
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsQuasiCompact B S hS f := by
   intro Z _ hZqc g
@@ -68,7 +70,7 @@ theorem isQuasiCompact_of_presheaf_quasiCompact
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqA hasurj)
     ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sqA haet') ?_
   exact (isQuasiCompactSpace_yoneda_obj B S hS
-      (@QuasiCompact.compactSpace_of_compactSpace _ _ _ (hf.property_snd (a ≫ g)) hWc)).of_iso
+      (@AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ _ (hf.property_snd (a ≫ g)) hWc)).of_iso
     B S hS ((IsPullback.of_hasPullback (a ≫ g) f).flip.isoIsPullback _ _
       (hf.rep.isPullback (a ≫ g))).symm
 
@@ -91,3 +93,4 @@ theorem IsQuasiCompact.comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,17 +54,19 @@ only require quasi-compactness and quasi-separatedness.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A factorization of `f` whose second map is a universal homeomorphism. -/
 public structure UniversalHomeomorphismFactorization
-    {Y X : Scheme.{u}} (f : Y ⟶ X) where
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) where
   /-- The intermediate scheme. -/
-  middle : Scheme.{u}
+  middle : AlgebraicGeometry.Scheme.{u}
   /-- The map from the source to the intermediate scheme. -/
   toMiddle : Y ⟶ middle
   /-- The universal homeomorphism to the target. -/
@@ -76,7 +78,7 @@ public structure UniversalHomeomorphismFactorization
 
 namespace UniversalHomeomorphismFactorization
 
-variable {Y X : Scheme.{u}} {f : Y ⟶ X}
+variable {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
 
 /-- A morphism of factorizations is a morphism of their intermediate schemes
 compatible with both maps in the factorization. -/
@@ -106,9 +108,9 @@ end UniversalHomeomorphismFactorization
 
 /-- A factorization of `f` whose second map is a universal homeomorphism and
 induces isomorphisms on all residue fields. -/
-public structure SubintegralFactorization {Y X : Scheme.{u}} (f : Y ⟶ X) where
+public structure SubintegralFactorization {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) where
   /-- The intermediate scheme. -/
-  middle : Scheme.{u}
+  middle : AlgebraicGeometry.Scheme.{u}
   /-- The map from the source to the intermediate scheme. -/
   toMiddle : Y ⟶ middle
   /-- The subintegral map to the target. -/
@@ -122,7 +124,7 @@ public structure SubintegralFactorization {Y X : Scheme.{u}} (f : Y ⟶ X) where
 
 namespace SubintegralFactorization
 
-variable {Y X : Scheme.{u}} {f : Y ⟶ X}
+variable {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
 
 /-- A morphism of factorizations is a morphism of their intermediate schemes
 compatible with both maps in the factorization. -/
@@ -151,8 +153,8 @@ end SubintegralFactorization
 namespace UniversalHomeomorphismFactorization
 
 /-- Compose the first leg of a factorization with the normalization map. -/
-public def ofNormalization {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f]
+public def ofNormalization {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (A : UniversalHomeomorphismFactorization f.fromNormalization) :
     UniversalHomeomorphismFactorization f where
   middle := A.middle
@@ -164,12 +166,12 @@ public def ofNormalization {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- Initiality among universal-homeomorphism factorizations passes from the
 relative normalization to the original morphism. -/
 public noncomputable def isInitial_ofNormalization
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (A : UniversalHomeomorphismFactorization f.fromNormalization)
     (hA : Limits.IsInitial A) :
     Limits.IsInitial (ofNormalization f A) := by
   refine Limits.IsInitial.ofUniqueHom (fun B => ?_) (fun B m => ?_)
-  · have : IsIntegralHom B.toBase :=
+  · have : AlgebraicGeometry.IsIntegralHom B.toBase :=
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         B.toBase).mp B.universalHomeomorphism |>.1
     let k := f.normalizationDesc B.toMiddle B.toBase B.fac.symm
@@ -189,7 +191,7 @@ public noncomputable def isInitial_ofNormalization
           simp [B', α.toMiddle_hom]
         _ = B.toMiddle := hk₁
     · exact α.hom_toBase
-  · have : IsIntegralHom B.toBase :=
+  · have : AlgebraicGeometry.IsIntegralHom B.toBase :=
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         B.toBase).mp B.universalHomeomorphism |>.1
     let k := f.normalizationDesc B.toMiddle B.toBase B.fac.symm
@@ -219,7 +221,7 @@ public noncomputable def isInitial_ofNormalization
           simpa [Category.assoc] using msrc
         _ = f.toNormalization ≫ k := hk₁.symm
     have hcomp : A.toMiddle ≫ mhom = k :=
-      Scheme.Hom.normalization.hom_ext (f := f)
+      AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f)
         (f₁ := A.toMiddle ≫ mhom) (f₂ := k) B.toBase hpre hbase hk₂
     let hm' : A ⟶ B' := ⟨mhom, hcomp, mbase⟩
     have heq : hm' = α := hA.hom_ext hm' α
@@ -232,8 +234,8 @@ namespace SubintegralFactorization
 
 /-- Compose the first leg of a residue-field-preserving factorization with the
 normalization map. -/
-public def ofNormalization {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f]
+public def ofNormalization {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (A : SubintegralFactorization f.fromNormalization) :
     SubintegralFactorization f where
   middle := A.middle
@@ -246,12 +248,12 @@ public def ofNormalization {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- Initiality among universal homeomorphisms inducing residue-field
 isomorphisms passes from the relative normalization to the original morphism. -/
 public noncomputable def isInitial_ofNormalization
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (A : SubintegralFactorization f.fromNormalization)
     (hA : Limits.IsInitial A) :
     Limits.IsInitial (ofNormalization f A) := by
   refine Limits.IsInitial.ofUniqueHom (fun B => ?_) (fun B m => ?_)
-  · have : IsIntegralHom B.toBase :=
+  · have : AlgebraicGeometry.IsIntegralHom B.toBase :=
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         B.toBase).mp B.universalHomeomorphism |>.1
     let k := f.normalizationDesc B.toMiddle B.toBase B.fac.symm
@@ -268,7 +270,7 @@ public noncomputable def isInitial_ofNormalization
     refine ⟨α.hom, ?_, α.hom_toBase⟩
     · change f.toNormalization ≫ A.toMiddle ≫ α.hom = B.toMiddle
       simp [B', α.toMiddle_hom, hk₁]
-  · have : IsIntegralHom B.toBase :=
+  · have : AlgebraicGeometry.IsIntegralHom B.toBase :=
       (universalHomeomorphism_iff_integral_universallyInjective_surjective
         B.toBase).mp B.universalHomeomorphism |>.1
     let k := f.normalizationDesc B.toMiddle B.toBase B.fac.symm
@@ -299,7 +301,7 @@ public noncomputable def isInitial_ofNormalization
           simpa [Category.assoc] using msrc
         _ = f.toNormalization ≫ k := hk₁.symm
     have hcomp : A.toMiddle ≫ mhom = k :=
-      Scheme.Hom.normalization.hom_ext (f := f)
+      AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f)
         (f₁ := A.toMiddle ≫ mhom) (f₂ := k) B.toBase hpre hbase hk₂
     let hm' : A ⟶ B' := ⟨mhom, hcomp, mbase⟩
     have heq : hm' = α := hA.hom_ext hm' α
@@ -309,3 +311,4 @@ public noncomputable def isInitial_ofNormalization
 end SubintegralFactorization
 
 end AlgebraicGeometry
+end Stacks

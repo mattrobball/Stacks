@@ -118,7 +118,7 @@ def gradedTildeSectionSystem :
     rw [eval_mul_gradedTildePullbackSection A 𝒜 f b' b V]
     exact castHom_gradedTildePullbackSection A 𝒜 f (Nat.add_comm _ _) _ _ (mul_comm _ _) _ V
 
-variable (F : _root_.SheafOfModules.GradedModule.{u, u, u}
+variable (F : SheafOfModules.GradedModule.{u, u, u}
     (Stacks.Conormal.gradedPullback f (gradedTildeOf A 𝒜))) (p : ℕ)
 
 /-- **The degreewise graded `B`-module `⨁_{n ≥ 0} H^p(X, Fₙ)` of [Stacks, Tag 0897].** A

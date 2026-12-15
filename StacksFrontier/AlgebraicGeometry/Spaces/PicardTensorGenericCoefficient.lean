@@ -72,22 +72,24 @@ Two statements here generalise statements proved only in a special case:
 * [Stacks Project, Tag 0EN6](https://stacks.math.columbia.edu/tag/0EN6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of a chart whose image contains a point of `|X|` has a member whose image
 contains it.**  A covering sieve is jointly surjective on the points of the underlying schemes
@@ -227,7 +229,7 @@ theorem PrimeDivisor.exists_sieve_isUnit_mul_genericStalkCoefficient_restrict
   exact ⟨v, _, rfl, hv⟩
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **A meromorphic function on `Spec(𝒪_{U, u})` is the image of a unit as soon as it is one on a
@@ -245,7 +247,7 @@ theorem PrimeDivisor.exists_isUnit_eq_algebraMap_of_chart
         (op (Z.genericStalkChart B S hS hX hdec)))
     (W : SmallEtale B S hS (Z.genericStalkSpace B S hS hX hdec).obj)
     (k : W ⟶ Z.genericStalkChart B S hS hX hdec)
-    (hWaff : IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W))
+    (hWaff : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W))
     (w : smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W)
     (hw : (Z.genericStalkChartMap B S hS hX hdec W k).base w =
       IsLocalRing.closedPoint (Z.genericStalkRing B S hS hX hdec))
@@ -360,7 +362,7 @@ theorem PrimeDivisor.exists_isUnit_genericStalkCoefficient_meromorphicSectionTen
     (L N : Modules.{u, u} B S hS X hX)
     (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
     (hNinv : IsInvertibleModule (B := B) ⟨X, hX⟩ N)
-    (hLqc : L.IsQuasicoherentOnSite) (hNqc : N.IsQuasicoherentOnSite)
+    (hLqc : (SheafOfModules.IsQuasicoherentOnSite L)) (hNqc : (SheafOfModules.IsQuasicoherentOnSite N))
     (s : MeromorphicSection.{u, u} B S hS X hX L)
     (t : MeromorphicSection.{u, u} B S hS X hX N)
     (hsreg : IsRegularMeromorphicSection.{u, u} B S hS X hX L s)
@@ -607,3 +609,4 @@ theorem PrimeDivisor.exists_isUnit_genericStalkCoefficient_meromorphicSectionTen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -66,16 +66,18 @@ type.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 021P in the big fppf category over `S`.** A covering sieve of an object `U` of the big
 fppf category over `S` whose underlying scheme is affine is refined by a chosen covering family
@@ -95,7 +97,7 @@ theorem BigFppfOver.exists_finite_affine_covering_refinement
       BigFppfOver.IsCovering B S hS ⟨U, Q⟩ ∧ Q.presieve₀ ≤ R.arrows := by
   have hRbase : (Sieve.overEquiv U) R ∈ B.topology ((BigFppfOver.forget B S hS).obj U) := by
     rwa [GrothendieckTopology.mem_over_iff] at hR
-  have hTaff : IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
+  have hTaff : AlgebraicGeometry.IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
   obtain ⟨Q, hQcover, hQstd, hQle⟩ :=
     exists_standardFppf_refinement B (T := (BigFppfOver.forget B S hS).obj U)
       (R := Sieve.overEquiv U R) hRbase
@@ -106,7 +108,7 @@ theorem BigFppfOver.exists_finite_affine_covering_refinement
 
 namespace Stack
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The class of covering families of the big fppf category over `S` which are finite with affine
 sources and are chosen covering families — asked only of the families whose target is affine.
@@ -185,9 +187,9 @@ theorem hasFiniteCoverRefinementsFrom_fppfTopology
     exact ⟨fun ⟨i, a, h⟩ => ⟨e.symm i, a, h⟩,
       fun ⟨i, a, h⟩ => ⟨e i, by rw [e.symm_apply_apply]; exact ⟨a, h⟩⟩⟩
   have hup : Sieve.ofArrows E.X E.f ∈ fppfTopology B S hS 𝒳 x := by
-    rw [fppfTopology, associatedTopology, Functor.inheritedTopology_eq]
+    rw [fppfTopology, associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     have hBcover : Sieve.ofArrows (fun i => 𝒳.val.p.obj (E.X i))
@@ -210,3 +212,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

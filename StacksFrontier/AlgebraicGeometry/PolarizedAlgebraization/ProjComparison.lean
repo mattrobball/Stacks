@@ -143,7 +143,7 @@ theorem projComparison_toBase :
 relative twist of `Proj_{Spec R}(B̃)` is the `n`-th twist of `Proj B`. -/
 def twistComparison (n : ℤ) :
     (Scheme.Modules.pullback (projComparison 𝒢)).obj
-        (relativeTwist (specSheafGradedAlgebra 𝒢) n) ≅ twistingSheaf 𝒢 n :=
+        (relativeTwist (specSheafGradedAlgebra 𝒢) n) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒢 n :=
   haveI := Stacks.ProjTwistComparison.isIso_twistMap_of_comp_eq_id (globalSectionsHom 𝒢)
     (irrelevant_le_map_globalSectionsHom 𝒢) n (globalSectionsInv 𝒢) (globalSectionsHom_comp 𝒢)
     (globalSectionsInv_comp 𝒢)

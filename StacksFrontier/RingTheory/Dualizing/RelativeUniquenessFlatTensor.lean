@@ -29,7 +29,8 @@ and the second half of this file is the purely monoidal core of that comparison.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe u
 
@@ -46,8 +47,8 @@ lemma isIso_πStupidTrunc_whiskerRight_f (X Y : CochainComplex (ModuleCat.{u} R)
   let s : ∀ i : ℤ, Q.X i ⟶ X.X i := fun i =>
     if h : i ≤ m then (X.stupidTruncXIso (ComplexShape.embeddingUpIntLE m) (i := (m - i).toNat)
       (by simp only [ComplexShape.embeddingUpIntLE_f]; omega)).hom else 0
-  have hπ (i : ℤ) (hi : i ≤ m) := X.πStupidTrunc_f_eq (ComplexShape.embeddingUpIntLE m)
-    (i := (m - i).toNat) (i' := i) (by simp only [ComplexShape.embeddingUpIntLE_f]; omega)
+  have hπ (i : ℤ) (hi : i ≤ m) := (HomologicalComplex.πStupidTrunc_f_eq X (ComplexShape.embeddingUpIntLE m)
+    (i := (m - i).toNat) (i' := i) (by simp only [ComplexShape.embeddingUpIntLE_f]; omega))
   have hs : ∀ i, i ≤ m → (X.πStupidTrunc (ComplexShape.embeddingUpIntLE m)).f i ≫ s i = 𝟙 _ := by
     intro i hi
     simp [s, hπ i hi, hi]
@@ -210,3 +211,4 @@ theorem quasiIso_core (D D' P : CochainComplex (ModuleCat.{u} R) ℤ) [∀ n, Mo
   infer_instance
 
 end Dualizing.FlatTensor
+end Stacks

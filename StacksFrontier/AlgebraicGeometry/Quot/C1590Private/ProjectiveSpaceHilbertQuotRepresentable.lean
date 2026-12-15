@@ -29,30 +29,30 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
 
-open ProjectiveQuot ProjectiveQuotOverSpace
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace
 
 universe u
 
-variable {B : BigFppfSite.{u}} {n : ℕ} {U : BigFppfOver B integerBase B.contains_integerBase}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ} {U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The site `BigFppfOver B integerBase _` has binary products. -/
-local instance : HasBinaryProducts (BigFppfOver B integerBase B.contains_integerBase) :=
+local instance _root_.Stacks.AlgebraicGeometry.C1590Private.instHasBinaryProductsBigFppfOverIntegerBase : HasBinaryProducts (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase) :=
   hasBinaryProducts_of_hasTerminal_and_pullbacks _
 
 /-- `pairsPresheaf` is functorial in the presheaf on schemes. -/
-def pairsPresheafMapIso {S S' : Scheme.{u}ᵒᵖ ⥤ Type (u + 1)} (e : S ≅ S') :
-    pairsPresheaf U S ≅ pairsPresheaf U S' :=
+def _root_.Stacks.AlgebraicGeometry.C1590Private.pairsPresheafMapIso {S S' : Scheme.{u}ᵒᵖ ⥤ Type (u + 1)} (e : S ≅ S') :
+    Stacks.AlgebraicGeometry.C1590Private.pairsPresheaf U S ≅ Stacks.AlgebraicGeometry.C1590Private.pairsPresheaf U S' :=
   NatIso.ofComponents (fun T => (Equiv.prodCongr (Equiv.refl _)
     (e.app (Opposite.op ((𝒯).obj T.unop))).toEquiv).toIso) fun g => by
       ext p
       exact Prod.ext rfl (types_congr_hom (e.hom.naturality ((𝒯).map g.unop).op) p.2)
 
 /-- **`T ↦ Hom(T, U) × Hom(T, X)` is represented by `U × X`**, for a scheme `X` of the site. -/
-def pairsPresheafYonedaIso {X : Scheme.{u}} (hX : B.Contains X) :
-    pairsPresheaf U (yoneda.obj X ⋙ uliftFunctor.{u + 1}) ≅
-      yoneda.obj (U ⨯ CurveFamily.ofScheme (hZ := B.contains_integerBase) X hX) ⋙
+def _root_.Stacks.AlgebraicGeometry.C1590Private.pairsPresheafYonedaIso {X : Scheme.{u}} (hX : B.Contains X) :
+    Stacks.AlgebraicGeometry.C1590Private.pairsPresheaf U (yoneda.obj X ⋙ uliftFunctor.{u + 1}) ≅
+      yoneda.obj (U ⨯ Stacks.AlgebraicGeometry.CurveFamily.ofScheme (hZ := B.contains_integerBase) X hX) ⋙
         uliftFunctor.{u + 1} :=
   NatIso.ofComponents (fun T => Equiv.toIso
     { toFun := fun p => ULift.up (prod.lift p.1 ((homOfSchemeEquiv hX T.unop).symm p.2.down))
@@ -79,12 +79,12 @@ def pairsPresheafYonedaIso {X : Scheme.{u}} (hX : B.Contains X) :
       exact congrArg _ ((homOfSchemeEquiv hX T.unop).apply_symm_apply p.2.down).symm
 
 /-- A family with Hilbert polynomial `P` is in particular a family of quotients. -/
-theorem mem_families_of_mem_hilbertFamilies {r : ℕ} {T : Scheme.{u}} {P : Polynomial ℚ}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.mem_families_of_mem_hilbertFamilies {r : ℕ} {T : Scheme.{u}} {P : Polynomial ℚ}
     {K : Subobject (freeModule n r T)} (h : K ∈ hilbertFamilies n r P T) : K ∈ families n r T :=
   h.1
 
 /-- Rebuilding a pair from its two members, in the presence of a left inverse. -/
-theorem apply_pair_eq {X : Type*} {α : Type*} {β : Type*} {q : β → Prop}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.apply_pair_eq {X : Type*} {α : Type*} {β : Type*} {q : β → Prop}
     (f : X → α × Subtype q) (g : α × Subtype q → X) (hgf : ∀ a, g (f a) = a) (a : X) :
     g ((f a).1, ⟨(f a).2.val, (f a).2.property⟩) = a :=
   hgf a
@@ -92,87 +92,87 @@ theorem apply_pair_eq {X : Type*} {α : Type*} {β : Type*} {q : β → Prop}
 variable (P : Polynomial ℚ)
 
 /-- `Quot^P` of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U` at one scheme of the site. -/
-def hilbertSubfunctorPairsEquiv (T : (BigFppfOver B integerBase B.contains_integerBase)ᵒᵖ) :
-    (hilbertSubfunctor (projectiveSpaceFrame n U) P).toFunctor.obj T ≃
+def _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorPairsEquiv (T : (Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase)ᵒᵖ) :
+    (hilbertSubfunctor (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) P).toFunctor.obj T ≃
       (T.unop ⟶ U) × hilbertFamilies n 1 P ((𝒯).obj T.unop) where
-  toFun x := (((quotPairsIso (n := n) (U := U)).hom.app T x.val).1,
-    ⟨((quotPairsIso (n := n) (U := U)).hom.app T x.val).2.val,
-      (mem_hilbertSubfunctor_iff_quotPairsIso P T x.val).1 x.property⟩)
-  invFun p := ⟨(quotPairsIso (n := n) (U := U)).inv.app T
-      ((p.1, ⟨p.2.val, mem_families_of_mem_hilbertFamilies p.2.property⟩) :
+  toFun x := (((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).hom.app T x.val).1,
+    ⟨((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).hom.app T x.val).2.val,
+      (Stacks.AlgebraicGeometry.C1590Private.mem_hilbertSubfunctor_iff_quotPairsIso P T x.val).1 x.property⟩)
+  invFun p := ⟨(Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).inv.app T
+      ((p.1, ⟨p.2.val, Stacks.AlgebraicGeometry.C1590Private.mem_families_of_mem_hilbertFamilies p.2.property⟩) :
         (T.unop ⟶ U) × families n 1 ((𝒯).obj T.unop)),
-    (mem_hilbertSubfunctor_iff_quotPairsIso P T _).2 (by
-      have h := Iso.inv_hom_id_app_apply (quotPairsIso (n := n) (U := U)) T
-        ((p.1, ⟨p.2.val, mem_families_of_mem_hilbertFamilies p.2.property⟩) :
+    (Stacks.AlgebraicGeometry.C1590Private.mem_hilbertSubfunctor_iff_quotPairsIso P T _).2 (by
+      have h := Iso.inv_hom_id_app_apply (Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)) T
+        ((p.1, ⟨p.2.val, Stacks.AlgebraicGeometry.C1590Private.mem_families_of_mem_hilbertFamilies p.2.property⟩) :
           (T.unop ⟶ U) × families n 1 ((𝒯).obj T.unop))
-      have h' : (((quotPairsIso (n := n) (U := U)).hom.app T
-          ((quotPairsIso (n := n) (U := U)).inv.app T
-            ((p.1, ⟨p.2.val, mem_families_of_mem_hilbertFamilies p.2.property⟩) :
+      have h' : (((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).hom.app T
+          ((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).inv.app T
+            ((p.1, ⟨p.2.val, Stacks.AlgebraicGeometry.C1590Private.mem_families_of_mem_hilbertFamilies p.2.property⟩) :
               (T.unop ⟶ U) × families n 1 ((𝒯).obj T.unop)))).2.val :
             Subobject (freeModule n 1 ((𝒯).obj T.unop))) = p.2.val :=
         congrArg (fun z => z.2.val) h
       rw [h']
       exact p.2.property)⟩
-  left_inv x := Subtype.ext (apply_pair_eq (β := Subobject (freeModule n 1 ((𝒯).obj T.unop)))
+  left_inv x := Subtype.ext (Stacks.AlgebraicGeometry.C1590Private.apply_pair_eq (β := Subobject (freeModule n 1 ((𝒯).obj T.unop)))
     (q := fun K => K ∈ families n 1 ((𝒯).obj T.unop))
-    ((quotPairsIso (n := n) (U := U)).hom.app T) ((quotPairsIso (n := n) (U := U)).inv.app T)
-    (Iso.hom_inv_id_app_apply (quotPairsIso (n := n) (U := U)) T) x.val)
+    ((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).hom.app T) ((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).inv.app T)
+    (Iso.hom_inv_id_app_apply (Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)) T) x.val)
   right_inv p := by
-    have h := Iso.inv_hom_id_app_apply (quotPairsIso (n := n) (U := U)) T
-      ((p.1, ⟨p.2.val, mem_families_of_mem_hilbertFamilies p.2.property⟩) :
+    have h := Iso.inv_hom_id_app_apply (Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)) T
+      ((p.1, ⟨p.2.val, Stacks.AlgebraicGeometry.C1590Private.mem_families_of_mem_hilbertFamilies p.2.property⟩) :
         (T.unop ⟶ U) × families n 1 ((𝒯).obj T.unop))
     exact Prod.ext (congrArg Prod.fst h :) (Subtype.ext (congrArg (fun q => q.2.val) h :))
 
 /-- `Quot^P` of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U` is `T ↦ Hom(T, U) × Quot^P_{𝒪/ℙⁿ/ℤ}(T)`. -/
-def hilbertSubfunctorPairsIso :
-    (hilbertSubfunctor (projectiveSpaceFrame n U) P).toFunctor ≅
-      pairsPresheaf U (hilbertFunctor.{u} n 1 P) :=
-  NatIso.ofComponents (fun T => (hilbertSubfunctorPairsEquiv P T).toIso) fun {T T'} g => by
+def _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorPairsIso :
+    (hilbertSubfunctor (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) P).toFunctor ≅
+      Stacks.AlgebraicGeometry.C1590Private.pairsPresheaf U (hilbertFunctor.{u} n 1 P) :=
+  NatIso.ofComponents (fun T => (Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorPairsEquiv P T).toIso) fun {T T'} g => by
     ext x
-    have h := types_congr_hom ((quotPairsIso (n := n) (U := U)).hom.naturality g) x.val
+    have h := types_congr_hom ((Stacks.AlgebraicGeometry.C1590Private.quotPairsIso (n := n) (U := U)).hom.naturality g) x.val
     exact Prod.ext (congrArg Prod.fst h :) (Subtype.ext (congrArg (fun q => q.2.val) h :))
 
 variable (n) in
 /-- The scheme `Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}` representing `AlgebraicGeometry.ProjectiveQuot.hilbertFunctor`
 (the scheme-level Stacks 0DPA), chosen once and for all. -/
-def hilbertQuotScheme : Scheme.{u} :=
+def _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertQuotScheme : Scheme.{u} :=
   (exists_isProper_iso_hilbertFunctor.{u} n 1 le_rfl P).choose
 
 variable (n) in
 /-- `Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}` is proper over `Spec ℤ`. -/
-theorem isProper_hilbertQuotScheme : IsProper (terminal.from (hilbertQuotScheme.{u} n P)) :=
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.isProper_hilbertQuotScheme : IsProper (terminal.from (Stacks.AlgebraicGeometry.C1590Private.hilbertQuotScheme.{u} n P)) :=
   (exists_isProper_iso_hilbertFunctor.{u} n 1 le_rfl P).choose_spec.1
 
 variable (n) in
 /-- The functor `Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}` is represented by `hilbertQuotScheme n P`. -/
-def hilbertQuotSchemeIso :
-    hilbertFunctor.{u} n 1 P ≅ yoneda.obj (hilbertQuotScheme n P) ⋙ uliftFunctor.{u + 1} :=
+def _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertQuotSchemeIso :
+    hilbertFunctor.{u} n 1 P ≅ yoneda.obj (Stacks.AlgebraicGeometry.C1590Private.hilbertQuotScheme n P) ⋙ uliftFunctor.{u + 1} :=
   (exists_isProper_iso_hilbertFunctor.{u} n 1 le_rfl P).choose_spec.2.some
 
 variable (B n) in
 /-- `Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}` lies in the site, being proper over `Spec ℤ`. -/
-theorem contains_hilbertQuotScheme : B.Contains (hilbertQuotScheme n P) :=
-  contains_of_isProper_terminal_from B (isProper_hilbertQuotScheme n P)
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.contains_hilbertQuotScheme : B.Contains (Stacks.AlgebraicGeometry.C1590Private.hilbertQuotScheme n P) :=
+  contains_of_isProper_terminal_from B (Stacks.AlgebraicGeometry.C1590Private.isProper_hilbertQuotScheme n P)
 
 variable (B n) in
 /-- `Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}`, as an object of the site. -/
-abbrev hilbertQuotSite : BigFppfOver B integerBase B.contains_integerBase :=
-  CurveFamily.ofScheme (hZ := B.contains_integerBase) (hilbertQuotScheme n P)
-    (contains_hilbertQuotScheme B n P)
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertQuotSite : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
+  Stacks.AlgebraicGeometry.CurveFamily.ofScheme (hZ := B.contains_integerBase) (Stacks.AlgebraicGeometry.C1590Private.hilbertQuotScheme n P)
+    (Stacks.AlgebraicGeometry.C1590Private.contains_hilbertQuotScheme B n P)
 
 /-- **`Quot^P` of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U` is represented by `U × Quot^P_{𝒪/ℙⁿ_ℤ/ℤ}`.** -/
-def hilbertSubfunctorReprIso :
-    (hilbertSubfunctor (projectiveSpaceFrame n U) P).toFunctor ≅
-      yoneda.obj (U ⨯ hilbertQuotSite B n P) ⋙ uliftFunctor.{u + 1} :=
-  hilbertSubfunctorPairsIso P ≪≫ pairsPresheafMapIso (hilbertQuotSchemeIso n P) ≪≫
-    pairsPresheafYonedaIso (contains_hilbertQuotScheme B n P)
+def _root_.Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorReprIso :
+    (hilbertSubfunctor (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) P).toFunctor ≅
+      yoneda.obj (U ⨯ Stacks.AlgebraicGeometry.C1590Private.hilbertQuotSite B n P) ⋙ uliftFunctor.{u + 1} :=
+  Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorPairsIso P ≪≫ Stacks.AlgebraicGeometry.C1590Private.pairsPresheafMapIso (Stacks.AlgebraicGeometry.C1590Private.hilbertQuotSchemeIso n P) ≪≫
+    Stacks.AlgebraicGeometry.C1590Private.pairsPresheafYonedaIso (Stacks.AlgebraicGeometry.C1590Private.contains_hilbertQuotScheme B n P)
 
 /-- **`Quot^P` of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U` is represented by an object of the site.** -/
-theorem exists_iso_hilbertSubfunctor :
-    ∃ V : BigFppfOver B integerBase B.contains_integerBase,
-      Nonempty ((hilbertSubfunctor (projectiveSpaceFrame n U) P).toFunctor ≅
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.exists_iso_hilbertSubfunctor :
+    ∃ V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase,
+      Nonempty ((hilbertSubfunctor (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) P).toFunctor ≅
         yoneda.obj V ⋙ uliftFunctor.{u + 1}) :=
-  ⟨_, ⟨hilbertSubfunctorReprIso P⟩⟩
+  ⟨_, ⟨Stacks.AlgebraicGeometry.C1590Private.hilbertSubfunctorReprIso P⟩⟩
 
 end AlgebraicGeometry.C1590Private
 

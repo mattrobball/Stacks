@@ -51,30 +51,32 @@ covering indexed by its set of arrows; the stages of that closure play the role 
 
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family of morphisms with fixed target in a full subcategory `P` of schemes is a ph covering
 (Stacks 0DBG) if its image in the category of schemes is a ph covering. -/
-public abbrev IsPHCoveringIn (P : ObjectProperty Scheme.{u})
+public abbrev IsPHCoveringIn (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
     (𝒰 : Covering.{u + 1, u, u} P.FullSubcategory) : Prop :=
   IsPHCovering (𝒰.2.map P.ι).X (𝒰.2.map P.ι).f
 
-variable {P : ObjectProperty Scheme.{u}}
+variable {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
 
 /-- Being a ph covering only depends on the morphisms of the family. -/
-private lemma isPHCovering_of_eq {T : Scheme.{u}} {I : Type u} {X : I → Scheme.{u}}
+private lemma isPHCovering_of_eq {T : AlgebraicGeometry.Scheme.{u}} {I : Type u} {X : I → AlgebraicGeometry.Scheme.{u}}
     {f g : ∀ i, X i ⟶ T} (h : IsPHCovering X f) (hfg : ∀ i, f i = g i) : IsPHCovering X g := by
   obtain rfl : f = g := funext hfg
   exact h
 
 /-- Composing a ph covering with the identification of its target with an equal scheme gives a
 ph covering. -/
-private lemma isPHCovering_comp_eqToHom {T T' : Scheme.{u}} (e : T = T') {I : Type u}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} (h : IsPHCovering X f) :
+private lemma isPHCovering_comp_eqToHom {T T' : AlgebraicGeometry.Scheme.{u}} (e : T = T') {I : Type u}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} (h : IsPHCovering X f) :
     IsPHCovering X (fun i => f i ≫ eqToHom e) := by
   subst e
   simpa using h
@@ -87,14 +89,14 @@ public theorem IsPHCoveringIn.of_combEquiv {𝒰 𝒱 : Covering.{u + 1, u, u} P
   obtain ⟨hUW, hc⟩ := h
   change U = W at hUW
   cases hUW
-  change PreZeroHypercover.CombinatoriallyEquivalent E F at hc
+  change CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F at hc
   obtain ⟨⟨α, hX, hf⟩, ⟨β, hY, hg⟩⟩ := hc
   refine IsPHCovering.of_hom (E := E.map P.ι) (F := F.map P.ι) h𝒰
     ⟨α, fun i => eqToHom (congrArg P.ι.obj (hX i)), fun i => ?_⟩ fun j => ?_
   · change eqToHom _ ≫ P.ι.map (F.f (α i)) = P.ι.map (E.f i)
     rw [hf i, Functor.map_comp, eqToHom_map]
-  · have : LocallyOfFiniteType (P.ι.map (E.f (β j))) := h𝒰.1 (β j)
-    change LocallyOfFiniteType (P.ι.map (F.f j))
+  · have : AlgebraicGeometry.LocallyOfFiniteType (P.ι.map (E.f (β j))) := h𝒰.1 (β j)
+    change AlgebraicGeometry.LocallyOfFiniteType (P.ι.map (F.f j))
     rw [hg j, Functor.map_comp, eqToHom_map]
     infer_instance
 
@@ -127,13 +129,13 @@ public theorem isPHCoveringIn_baseChange [HasPullbacks P.FullSubcategory]
     (h𝒰 : IsPHCoveringIn P 𝒰) {V : P.FullSubcategory} (g : V ⟶ 𝒰.1) :
     IsPHCoveringIn P (𝒰.baseChange g) := by
   have h := isPHCovering_pullback h𝒰 (P.ι.map g)
-  refine IsPHCovering.of_hom (E := ⟨𝒰.2.I₀, fun i => pullback (P.ι.map (𝒰.2.f i)) (P.ι.map g),
+  refine IsPHCovering.of_hom (E := ⟨𝒰.2.I₀, fun i => Limits.pullback (P.ι.map (𝒰.2.f i)) (P.ι.map g),
       fun i => pullback.snd _ _⟩) h
     ⟨id, fun i => (PreservesPullback.iso P.ι (𝒰.2.f i) g).inv,
       fun i => PreservesPullback.iso_inv_snd P.ι (𝒰.2.f i) g⟩ fun i => ?_
-  change LocallyOfFiniteType (P.ι.map (pullback.snd (𝒰.2.f i) g))
+  change AlgebraicGeometry.LocallyOfFiniteType (P.ι.map (pullback.snd (𝒰.2.f i) g))
   rw [← PreservesPullback.iso_hom_snd]
-  have : LocallyOfFiniteType (P.ι.map (𝒰.2.f i)) := h𝒰.1 i
+  have : AlgebraicGeometry.LocallyOfFiniteType (P.ι.map (𝒰.2.f i)) := h𝒰.1 i
   infer_instance
 
 /-- The closure step for coverings preserves the property of consisting of ph coverings. -/
@@ -175,11 +177,11 @@ what the stages `V_α` provide in Stacks 000J and 000X is that the objects and t
 @[stacks 0DBJ]
 public structure StacksBigPHSite where
   /-- The chosen set of schemes. -/
-  S₀ : Set Scheme.{u}
+  S₀ : Set AlgebraicGeometry.Scheme.{u}
   /-- `S₀` is a set. -/
   small_S₀ : Small.{u} S₀
   /-- The chosen set of ph coverings among the schemes of `S₀`. -/
-  Cov₀ : Set (Covering.{u + 1, u, u} Scheme.{u})
+  Cov₀ : Set (Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u})
   /-- `Cov₀` is a set. -/
   small_Cov₀ : Small.{u} Cov₀
   /-- Every member of `Cov₀` is a ph covering. -/
@@ -202,13 +204,13 @@ public instance : Small.{u} B.S₀ := B.small_S₀
 public instance : Small.{u} B.Cov₀ := B.small_Cov₀
 
 /-- The objects of the underlying category `Sch_α` of a big ph site. -/
-public abbrev objects : ObjectProperty Scheme.{u} := bigSchemeCategory B.S₀ B.ordinal
+public abbrev objects : ObjectProperty AlgebraicGeometry.Scheme.{u} := bigSchemeCategory B.S₀ B.ordinal
 
 /-- The underlying category `Sch_α` of a big ph site. -/
 public abbrev Schemes : Type (u + 1) := B.objects.FullSubcategory
 
 /-- The inclusion of the underlying category of a big ph site into the category of schemes. -/
-public abbrev inclusion : B.Schemes ⥤ Scheme.{u} := B.objects.ι
+public abbrev inclusion : B.Schemes ⥤ AlgebraicGeometry.Scheme.{u} := B.objects.ι
 
 /-- The objects of the underlying category of a big ph site form a set. -/
 public instance small_objects : ObjectProperty.Small.{u} B.objects :=
@@ -225,7 +227,7 @@ public instance preservesPullbacks_inclusion :
   preservesPullbacks_bigSchemeCategory_ι B.aleph0_lt_cof_ordinal
 
 /-- Every scheme of `S₀` is an object of the underlying category. -/
-public theorem objects_of_mem_S₀ {X : Scheme.{u}} (hX : X ∈ B.S₀) : B.objects X :=
+public theorem objects_of_mem_S₀ {X : AlgebraicGeometry.Scheme.{u}} (hX : X ∈ B.S₀) : B.objects X :=
   bigSchemeCategory_of_mem hX
 
 /-- A member of `Cov₀`, regarded as a family of morphisms of the underlying category. -/
@@ -271,9 +273,9 @@ public theorem isPHCoveringIn_of_mem_Cov {𝒰 : Covering.{u + 1, u, u} B.Scheme
   · exact h𝒱.of_combEquiv (Covering.combEquiv_ofArrows 𝒱)
 
 /-- **Stacks 000X (1).** Every member of `Cov₀` is a covering of the big ph site. -/
-public theorem exists_mem_Cov_of_mem_Cov₀ {𝒰 : Covering.{u + 1, u, u} Scheme.{u}}
+public theorem exists_mem_Cov_of_mem_Cov₀ {𝒰 : Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u}}
     (h : 𝒰 ∈ B.Cov₀) : ∃ 𝒱 ∈ B.Cov,
-      (⟨B.inclusion.obj 𝒱.1, 𝒱.2.map B.inclusion⟩ : Covering.{u + 1, u, u} Scheme.{u}) = 𝒰 :=
+      (⟨B.inclusion.obj 𝒱.1, 𝒱.2.map B.inclusion⟩ : Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u}) = 𝒰 :=
   ⟨B.liftCov₀ ⟨𝒰, h⟩, Covering.le_closure _ (Or.inl ⟨_, rfl⟩), rfl⟩
 
 /-- **Stacks 000X (2).** The coverings of a big ph site satisfy the axioms of a site (Stacks
@@ -310,10 +312,11 @@ public theorem generate_mem_topology_of_isPHCoveringIn {𝒰 : Covering.{u + 1, 
   obtain ⟨V, F⟩ := 𝒱
   change U = V at hUV
   cases hUV
-  change PreZeroHypercover.CombinatoriallyEquivalent E F at hE
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hE]
+  change CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E F at hE
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hE]
   exact B.generate_mem_topology h𝒱
 
 end StacksBigPHSite
 
 end AlgebraicGeometry
+end Stacks

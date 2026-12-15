@@ -117,25 +117,25 @@ theorem numberOfBranchesOfLocalRing_eq_encard_minimalPrimes_adicCompletion
   let : CommRing H := Dh.commRing
   let : IsLocalRing H := Dh.isLocalRing
   let : Algebra A H := Dh.algebra
-  let : IsHenselization A (ResidueField A) H := Dh.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) H := Dh.isHenselization
   let DhatH := henselizationData Ahat
   let Hhat := DhatH.carrier
   let : CommRing Hhat := DhatH.commRing
   let : IsLocalRing Hhat := DhatH.isLocalRing
   let : Algebra Ahat Hhat := DhatH.algebra
-  let : IsHenselization Ahat (ResidueField Ahat) Hhat := DhatH.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization Ahat (ResidueField Ahat) Hhat := DhatH.isHenselization
   let Dsh := strictHenselizationData A
   let Sh := Dsh.carrier
   let : CommRing Sh := Dsh.commRing
   let : IsLocalRing Sh := Dsh.isLocalRing
   let : Algebra A Sh := Dsh.algebra
-  let : IsHenselization A (SeparableClosure (ResidueField A)) Sh := Dsh.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (SeparableClosure (ResidueField A)) Sh := Dsh.isHenselization
   let DhatSh := strictHenselizationData Ahat
   let HhatSh := DhatSh.carrier
   let : CommRing HhatSh := DhatSh.commRing
   let : IsLocalRing HhatSh := DhatSh.isLocalRing
   let : Algebra Ahat HhatSh := DhatSh.algebra
-  let : IsHenselization Ahat (SeparableClosure (ResidueField Ahat)) HhatSh :=
+  let : Stacks.IsLocalRing.IsHenselization Ahat (SeparableClosure (ResidueField Ahat)) HhatSh :=
     DhatSh.isHenselization
   have hbranches : numberOfBranchesOfLocalRing A = numberOfBranchesOfLocalRing Ahat :=
     calc
@@ -147,7 +147,7 @@ theorem numberOfBranchesOfLocalRing_eq_encard_minimalPrimes_adicCompletion
           (SeparableClosure (ResidueField Ahat)) hdim).2
       _ = numberOfBranchesOfLocalRing Ahat :=
         (numberOfBranches_eq_numberOfGeometricBranches_of_sepClosed Ahat).symm
-  let : IsHenselization Ahat (ResidueField Ahat) Ahat := isHenselization_self Ahat
+  let : Stacks.IsLocalRing.IsHenselization Ahat (ResidueField Ahat) Ahat := isHenselization_self Ahat
   obtain ⟨eH⟩ := exists_algEquiv_of_isHenselization Ahat Hhat Ahat
     (ResidueField Ahat) (ResidueField Ahat) AlgEquiv.refl
   rw [hbranches, numberOfBranchesOfLocalRing_eq_encard_minimalPrimes]
@@ -166,7 +166,7 @@ private theorem isRegularLocalRing_of_isField (A : Type v) [CommRing A] [IsLocal
 /-- **A reduced Noetherian local ring of dimension at most one which is not regular has
 dimension exactly one.**  A reduced local ring of dimension zero is a field, hence regular. -/
 theorem ringKrullDim_eq_one_of_not_isRegularLocalRing (A : Type v) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] [IsReduced A] (hle : ringKrullDim A ≤ (1 : WithBot ℕ∞))
+    [IsNoetherianRing A] [_root_.IsReduced A] (hle : ringKrullDim A ≤ (1 : WithBot ℕ∞))
     (hsing : ¬ IsRegularLocalRing A) : ringKrullDim A = 1 := by
   have hne0 : ringKrullDim A ≠ 0 := by
     intro hdim
@@ -190,7 +190,7 @@ open Stacks.Curves
 
 /-- The coefficient map of the multicross ring, in the form the equality case of Tag 0C1V states
 its compatibility. -/
-private theorem algebraMap_multicross_eq (k : Type u) [Field k] (n : ℕ) :
+private theorem _root_.Stacks.Ring.algebraMap_multicross_eq (k : Type u) [Field k] (n : ℕ) :
     (algebraMap k ↥(multicross k n)) =
       (RingHom.pi fun _ : Fin n ↦ PowerSeries.C).codRestrict (multicross k n) (by
         intro a
@@ -199,62 +199,62 @@ private theorem algebraMap_multicross_eq (k : Type u) [Field k] (n : ℕ) :
 
 /-- If the completion of a one-dimensional Noetherian local ring with separably closed residue
 field is the `n`-branch multicross ring, the ring has `n` branches. -/
-private theorem numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross
+private theorem _root_.Stacks.Ring.numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross
     {k : Type u} [Field k] (A : Type v) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [IsSepClosed (ResidueField A)] (hdim : ringKrullDim A = 1) {n : ℕ}
     (e : AdicCompletion (maximalIdeal A) A ≃+* ↥(multicross k n)) :
-    numberOfBranchesOfLocalRing A = (n : ℕ∞) := by
+    Stacks.numberOfBranchesOfLocalRing A = (n : ℕ∞) := by
   rw [numberOfBranchesOfLocalRing_eq_encard_minimalPrimes_adicCompletion A hdim,
-    encard_minimalPrimes_eq_of_ringEquiv e, encard_minimalPrimes_multicross]
+    Stacks.encard_minimalPrimes_eq_of_ringEquiv e, encard_minimalPrimes_multicross]
 
 /-- **The completion of a reduced one-dimensional Nagata local algebra over a separably closed
 field, with residue field the base field, is a multicross ring with at least two branches if and
 only if its delta invariant is the number of branches minus one and it has at least two
 branches.** -/
-theorem nonempty_adicCompletion_algEquiv_multicross_iff
+theorem _root_.Stacks.Ring.nonempty_adicCompletion_algEquiv_multicross_iff
     (k : Type u) (A : Type v) [Field k] [IsSepClosed k] [CommRing A] [Algebra k A]
-    [IsLocalRing A] [IsReduced A] (hNagata : IsNagataRing A)
+    [IsLocalRing A] [_root_.IsReduced A] (hNagata : Stacks.IsNagataRing A)
     (hdim : ringKrullDim A = 1) (hres : Nonempty (ResidueField A ≃ₐ[k] k)) :
     (∃ n : ℕ, 2 ≤ n ∧
         Nonempty (AdicCompletion (maximalIdeal A) A ≃ₐ[k] ↥(multicross k n))) ↔
-      (Ring.deltaInvariant A = numberOfBranchesOfLocalRing A - 1 ∧
-        2 ≤ numberOfBranchesOfLocalRing A) := by
+      (Stacks.Ring.deltaInvariant A = Stacks.numberOfBranchesOfLocalRing A - 1 ∧
+        2 ≤ Stacks.numberOfBranchesOfLocalRing A) := by
   let : IsNoetherianRing A := hNagata.isNoetherianRing
   let : IsSepClosed (ResidueField A) :=
-    IsSepClosed.of_ringEquiv (Classical.choice hres).toRingEquiv
+    Stacks.IsSepClosed.of_ringEquiv (Classical.choice hres).toRingEquiv
   constructor
   · rintro ⟨n, hn, ⟨e⟩⟩
-    have hcount := numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross A hdim e.toRingEquiv
+    have hcount := Stacks.Ring.numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross A hdim e.toRingEquiv
     have hcompat : e.toRingEquiv.toRingHom.comp
         (algebraMap k (AdicCompletion (maximalIdeal A) A)) = algebraMap k ↥(multicross k n) :=
       RingHom.ext fun a => e.commutes a
-    refine ⟨deltaInvariant_eq_numberOfBranches_sub_one_of_adicCompletion_algEquiv_multicross
-      k A hNagata hdim hres n hcount e.toRingEquiv (hcompat.trans (algebraMap_multicross_eq k n)),
+    refine ⟨Stacks.Ring.deltaInvariant_eq_numberOfBranches_sub_one_of_adicCompletion_algEquiv_multicross
+      k A hNagata hdim hres n hcount e.toRingEquiv (hcompat.trans (Stacks.Ring.algebraMap_multicross_eq k n)),
       ?_⟩
     rw [hcount]
     exact_mod_cast hn
   · rintro ⟨heq, hge2⟩
     obtain ⟨n, hcount, e, he⟩ :=
-      adicCompletion_algEquiv_multicross_of_deltaInvariant_eq k A hNagata hdim hres heq
+      Stacks.Ring.adicCompletion_algEquiv_multicross_of_deltaInvariant_eq k A hNagata hdim hres heq
     refine ⟨n, ?_, ⟨AlgEquiv.ofCommutes e fun a => ?_⟩⟩
     · rw [hcount] at hge2
       exact_mod_cast hge2
-    · rw [algebraMap_multicross_eq k n]
+    · rw [Stacks.Ring.algebraMap_multicross_eq k n]
       exact DFunLike.congr_fun he a
 
 /-- **The equality of the delta invariant with the number of branches minus one forces at least
 two branches at a point which is not regular.**  With fewer branches the equality case of
 Tag 0C1V presents the completion as the one-branch multicross ring, which is regular. -/
-theorem two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing
+theorem _root_.Stacks.Ring.two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing
     (k : Type u) (A : Type v) [Field k] [IsSepClosed k] [CommRing A] [Algebra k A]
-    [IsLocalRing A] [IsReduced A] (hNagata : IsNagataRing A)
+    [IsLocalRing A] [_root_.IsReduced A] (hNagata : Stacks.IsNagataRing A)
     (hdim : ringKrullDim A = 1) (hres : Nonempty (ResidueField A ≃ₐ[k] k))
     (hsing : ¬ IsRegularLocalRing A)
-    (heq : Ring.deltaInvariant A = numberOfBranchesOfLocalRing A - 1) :
-    2 ≤ numberOfBranchesOfLocalRing A := by
+    (heq : Stacks.Ring.deltaInvariant A = Stacks.numberOfBranchesOfLocalRing A - 1) :
+    2 ≤ Stacks.numberOfBranchesOfLocalRing A := by
   let : IsNoetherianRing A := hNagata.isNoetherianRing
   obtain ⟨n, hcount, e, -⟩ :=
-    adicCompletion_algEquiv_multicross_of_deltaInvariant_eq k A hNagata hdim hres heq
+    Stacks.Ring.adicCompletion_algEquiv_multicross_of_deltaInvariant_eq k A hNagata hdim hres heq
   rw [hcount]
   by_contra hlt
   have hn2 : ¬ 2 ≤ n := fun h => hlt (by exact_mod_cast h)
@@ -265,14 +265,14 @@ theorem two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing
     rw [map_zero, map_one] at h
     exact one_ne_zero h.symm
   · let : IsRegularLocalRing ↥(multicross k 1) := isRegularLocalRing_multicross_one k
-    exact hsing (isRegularLocalRing_iff_adicCompletion_maximalIdeal.mpr
+    exact hsing (Stacks.isRegularLocalRing_iff_adicCompletion_maximalIdeal.mpr
       (IsRegularLocalRing.of_ringEquiv e.symm))
 
 /-- **An integrally closed domain has delta invariant zero**: the canonical map to the integral
 closure in the fraction field is already surjective. -/
 @[sga "7 X 2.24" "more general"]
-theorem deltaInvariant_eq_zero_of_isIntegrallyClosed (A : Type v) [CommRing A] [IsDomain A]
-    [IsIntegrallyClosed A] : deltaInvariant A = 0 := by
+theorem _root_.Stacks.Ring.deltaInvariant_eq_zero_of_isIntegrallyClosed (A : Type v) [CommRing A] [IsDomain A]
+    [IsIntegrallyClosed A] : Stacks.Ring.deltaInvariant A = 0 := by
   have hrange :
       LinearMap.range (Algebra.linearMap A ↥(integralClosure A (FractionRing A))) = ⊤ := by
     refine LinearMap.range_eq_top.mpr fun y => ?_
@@ -285,34 +285,34 @@ invariant zero and a single branch, and its completion is not a multicross ring 
 two branches.**  So the numerical equality of clause (2) of Stacks 0C1X holds at such a ring
 while the multicross condition of clause (1) fails. -/
 @[sga "7 X 2.24" "more general"]
-theorem deltaInvariant_eq_sub_one_and_not_multicross_of_isRegularLocalRing
+theorem _root_.Stacks.Ring.deltaInvariant_eq_sub_one_and_not_multicross_of_isRegularLocalRing
     (k : Type u) (A : Type v) [Field k] [CommRing A] [Algebra k A] [IsRegularLocalRing A]
     [IsSepClosed (ResidueField A)] (hdim : ringKrullDim A = 1) :
-    (deltaInvariant A = numberOfBranchesOfLocalRing A - 1 ∧
-        numberOfBranchesOfLocalRing A = 1) ∧
+    (Stacks.Ring.deltaInvariant A = Stacks.numberOfBranchesOfLocalRing A - 1 ∧
+        Stacks.numberOfBranchesOfLocalRing A = 1) ∧
       ¬ ∃ n : ℕ, 2 ≤ n ∧
         Nonempty (AdicCompletion (maximalIdeal A) A ≃ₐ[k] ↥(multicross k n)) := by
   have hregdimA : IsRegularLocalRing A ∧ ringKrullDim A = 1 := ⟨inferInstance, hdim⟩
-  obtain ⟨-, -, hdomA, hicA, -⟩ := ((isDiscreteValuationRing_tfae A).out 3 5).mp hregdimA
+  obtain ⟨-, -, hdomA, hicA, -⟩ := ((Stacks.isDiscreteValuationRing_tfae A).out 3 5).mp hregdimA
   let : IsDomain A := hdomA
   let : IsIntegrallyClosed A := hicA
   have hregHat : IsRegularLocalRing (AdicCompletion (maximalIdeal A) A) :=
-    isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp inferInstance
+    Stacks.isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp inferInstance
   have hdimHat : ringKrullDim (AdicCompletion (maximalIdeal A) A) = 1 :=
-    (IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal (A := A)).trans hdim
+    (Stacks.IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal (A := A)).trans hdim
   have hregdimHat : IsRegularLocalRing (AdicCompletion (maximalIdeal A) A) ∧
       ringKrullDim (AdicCompletion (maximalIdeal A) A) = 1 := ⟨hregHat, hdimHat⟩
   obtain ⟨-, -, hdomHat, -, -⟩ :=
-    ((isDiscreteValuationRing_tfae (AdicCompletion (maximalIdeal A) A)).out 3 5).mp hregdimHat
+    ((Stacks.isDiscreteValuationRing_tfae (AdicCompletion (maximalIdeal A) A)).out 3 5).mp hregdimHat
   let : IsDomain (AdicCompletion (maximalIdeal A) A) := hdomHat
-  have hbranch : numberOfBranchesOfLocalRing A = 1 := by
+  have hbranch : Stacks.numberOfBranchesOfLocalRing A = 1 := by
     rw [numberOfBranchesOfLocalRing_eq_encard_minimalPrimes_adicCompletion A hdim,
       IsDomain.minimalPrimes_eq_singleton_bot, Set.encard_singleton]
   refine ⟨⟨?_, hbranch⟩, ?_⟩
-  · rw [deltaInvariant_eq_zero_of_isIntegrallyClosed A, hbranch]
+  · rw [Stacks.Ring.deltaInvariant_eq_zero_of_isIntegrallyClosed A, hbranch]
     simp
   · rintro ⟨n, hn, ⟨e⟩⟩
-    have hcount := numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross A hdim e.toRingEquiv
+    have hcount := Stacks.Ring.numberOfBranchesOfLocalRing_eq_of_ringEquiv_multicross A hdim e.toRingEquiv
     rw [hbranch] at hcount
     have hn1 : n = 1 := by exact_mod_cast hcount.symm
     omega
@@ -320,17 +320,17 @@ theorem deltaInvariant_eq_sub_one_and_not_multicross_of_isRegularLocalRing
 /-- **The completion of a reduced one-dimensional Nagata local algebra over a separably closed
 field, with residue field the base field, which is not regular is a multicross ring with at
 least two branches if and only if its delta invariant is the number of branches minus one.** -/
-theorem nonempty_adicCompletion_algEquiv_multicross_iff_of_not_isRegularLocalRing
+theorem _root_.Stacks.Ring.nonempty_adicCompletion_algEquiv_multicross_iff_of_not_isRegularLocalRing
     (k : Type u) (A : Type v) [Field k] [IsSepClosed k] [CommRing A] [Algebra k A]
-    [IsLocalRing A] [IsReduced A] (hNagata : IsNagataRing A)
+    [IsLocalRing A] [_root_.IsReduced A] (hNagata : Stacks.IsNagataRing A)
     (hdim : ringKrullDim A = 1) (hres : Nonempty (ResidueField A ≃ₐ[k] k))
     (hsing : ¬ IsRegularLocalRing A) :
     (∃ n : ℕ, 2 ≤ n ∧
         Nonempty (AdicCompletion (maximalIdeal A) A ≃ₐ[k] ↥(multicross k n))) ↔
-      Ring.deltaInvariant A = numberOfBranchesOfLocalRing A - 1 := by
-  rw [nonempty_adicCompletion_algEquiv_multicross_iff k A hNagata hdim hres]
+      Stacks.Ring.deltaInvariant A = Stacks.numberOfBranchesOfLocalRing A - 1 := by
+  rw [Stacks.Ring.nonempty_adicCompletion_algEquiv_multicross_iff k A hNagata hdim hres]
   exact and_iff_left_of_imp
-    (two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing k A hNagata hdim
+    (Stacks.Ring.two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing k A hNagata hdim
       hres hsing)
 
 end Ring
@@ -352,7 +352,7 @@ private theorem nagata_and_residueField_of_isClosed
       Nonempty (ResidueField (X.presheaf.stalk x) ≃ₐ[k] k) := by
   intro kToStalk
   let : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
-  exact ⟨isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x,
+  exact ⟨AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x,
     ⟨(AlgEquiv.ofBijective (Algebra.ofId k (ResidueField (X.presheaf.stalk x)))
       ⟨(algebraMap k (ResidueField (X.presheaf.stalk x))).injective,
         surjective_evaluation_of_isAlgClosed k (X ↘ Spec (.of k)) x hx⟩).symm⟩⟩
@@ -369,16 +369,16 @@ number of branches is `1`, so (2) holds while (1) fails because Definition 0C1W 
 `n ≥ 2`.  The tag sits on `Stacks.Curves.isMulticrossSingularity_tfae`, which adds clause (3). -/
 theorem isMulticrossSingularity_iff_deltaInvariant_eq_and_two_le_numberOfBranches
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [IsReduced X] (x : X)
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X] (x : X)
     (hx : IsClosed ({x} : Set X)) (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
     IsMulticrossSingularity k X x ↔
-      (Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1 ∧
-        2 ≤ numberOfBranches X x) := by
+      (Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1 ∧
+        2 ≤ AlgebraicGeometry.numberOfBranches X x) := by
   let kToStalk : k →+* X.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
       X.presheaf.germ ⊤ x trivial).hom
   let : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
-  let : IsReduced (X.presheaf.stalk x) :=
+  let : _root_.IsReduced (X.presheaf.stalk x) :=
     AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   obtain ⟨hNagata, hres⟩ := nagata_and_residueField_of_isClosed k X x hx
   rw [isMulticrossSingularity_iff_of_isClosed k X x hx]
@@ -396,22 +396,22 @@ number of branches is `1`, so (2) holds while (1) fails because Definition 0C1W 
 `n ≥ 2`.  The tag sits on `Stacks.Curves.isMulticrossSingularity_tfae`, which adds clause (3). -/
 theorem isMulticrossSingularity_iff_deltaInvariant_eq_of_not_isRegularLocalRing
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [IsReduced X]
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [AlgebraicGeometry.IsReduced X]
     (hX : topologicalKrullDim X = 1) (x : X) (hx : IsClosed ({x} : Set X))
     (hsing : ¬ IsRegularLocalRing (X.presheaf.stalk x)) :
     IsMulticrossSingularity k X x ↔
-      Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1 := by
+      Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1 := by
   let kToStalk : k →+* X.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
       X.presheaf.germ ⊤ x trivial).hom
   let : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
-  let : IsReduced (X.presheaf.stalk x) :=
+  let : _root_.IsReduced (X.presheaf.stalk x) :=
     AlgebraicGeometry.isReduced_stalk_of_isReduced X x
   obtain ⟨hNagata, hres⟩ := nagata_and_residueField_of_isClosed k X x hx
   let : IsNoetherianRing (X.presheaf.stalk x) := hNagata.isNoetherianRing
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 :=
     ringKrullDim_eq_one_of_not_isRegularLocalRing (X.presheaf.stalk x)
-      (hX ▸ ringKrullDim_stalk_le_topologicalKrullDim x) hsing
+      (hX ▸ AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x) hsing
   rw [isMulticrossSingularity_iff_deltaInvariant_eq_and_two_le_numberOfBranches k X x hx hdim]
   exact and_iff_left_of_imp fun heq =>
     Ring.two_le_numberOfBranches_of_deltaInvariant_eq_of_not_isRegularLocalRing k
@@ -427,8 +427,8 @@ theorem deltaInvariant_eq_and_not_isMulticrossSingularity_of_isRegularLocalRing
     [LocallyOfFiniteType (X ↘ Spec (.of k))] (x : X) (hx : IsClosed ({x} : Set X))
     (hreg : IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
-    (Ring.deltaInvariant (X.presheaf.stalk x) = numberOfBranches X x - 1 ∧
-        numberOfBranches X x = 1) ∧
+    (Ring.deltaInvariant (X.presheaf.stalk x) = AlgebraicGeometry.numberOfBranches X x - 1 ∧
+        AlgebraicGeometry.numberOfBranches X x = 1) ∧
       ¬ IsMulticrossSingularity k X x := by
   let kToStalk : k →+* X.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫

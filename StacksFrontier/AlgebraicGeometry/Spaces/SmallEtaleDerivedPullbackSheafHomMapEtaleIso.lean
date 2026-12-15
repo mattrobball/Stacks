@@ -21,13 +21,15 @@ comparison of internal Homs along `a^*` of
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category: the derived functors this file uses (derived
 pullback, pushforward, tensor product and internal Hom on ringed sites and topoi) are stated
@@ -38,7 +40,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The map of Stacks 08JF along an étale morphism is invertible.** For `a : X' ⟶ X` étale
 and `M`, `K` in `D(𝒪_X)`, `La^*R𝓗om(M, K) ⟶ R𝓗om(La^*M, La^*K)` is an isomorphism. -/
@@ -52,3 +54,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_isEtale {X X' : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

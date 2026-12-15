@@ -62,11 +62,11 @@ bounded above complex of flat modules.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance]
-  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+  Stacks.AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
@@ -79,11 +79,11 @@ universe u
 namespace AlgebraicGeometry.Space
 
 attribute [local instance high] HasDerivedCategory.standard
-attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
-  (ψ : A →+* (SpacesEtale.structurePresheaf B S hS X).obj (op (SpacesEtale.idObj B S hS X)))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
+  (ψ : A →+* (Stacks.AlgebraicGeometry.Space.SpacesEtale.structurePresheaf B S hS X).obj (op (Stacks.AlgebraicGeometry.Space.SpacesEtale.idObj B S hS X)))
 
 /-- **`T_ψ(C)` is K-flat** for `C` a bounded above complex of flat `A`-modules: `T_ψ(C)` is then
 bounded above with flat terms, and a bounded above complex of flat sheaves of modules is K-flat
@@ -93,20 +93,20 @@ This is the single-complex counterpart of
 `AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_colimit`, and it is what lets the
 structure sheaf `𝒪_X = T_ψ(A)` and an arbitrary colimit-presented complex be treated by the one
 isomorphism `AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat`. -/
-theorem kFlat_spacesEtaleModelPointTensor_of_isStrictlyLE
+theorem _root_.Stacks.AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_of_isStrictlyLE
     (C : CochainComplex (ModuleCat.{u} A) ℤ) (b : ℤ) (hb : C.IsStrictlyLE b)
     (hflat : ∀ i : ℤ, Module.Flat A (C.X i)) :
-    CochainComplex.KFlatBifunctor.KFlat
+    Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (spacesEtaleModelRingedTopos B S hS X).O)
-      (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C) :=
-  have := isStrictlyLE_spacesEtaleModelPointTensor_mapHomologicalComplex B S hS ψ C b hb
-  CochainComplex.KFlatBifunctor.kFlat_of_isStrictlyLE _ _ b
+  have := Stacks.AlgebraicGeometry.Space.isStrictlyLE_spacesEtaleModelPointTensor_mapHomologicalComplex B S hS ψ C b hb
+  Stacks.CochainComplex.KFlatBifunctor.kFlat_of_isStrictlyLE _ _ b
     (Stacks.SheafOfModules.KFlatResolution.hF_sheafTensor _)
     (Stacks.SheafOfModules.KFlatResolution.hexact_sheafOfModules _)
     fun q => Stacks.SheafOfModules.KFlatResolution.kFlat_single_of_isFlat _ _
-      (isFlat_spacesEtaleModelPointTensor_mapHomologicalComplex_X B S hS ψ C hflat q) q
+      (Stacks.AlgebraicGeometry.Space.isFlat_spacesEtaleModelPointTensor_mapHomologicalComplex_X B S hS ψ C hflat q) q
 
 /-- **The structure sheaf is the point tensor of the single complex `A`**, in the derived
 category: `T_ψ` carries `A` to `𝒪_X` (`spacesEtaleModelPointTensorObjSelfIso`) and commutes with
@@ -115,43 +115,43 @@ placing a module in a single degree.
 This is the first argument of the affine leaf of Stacks 09RI, read as a point tensor, which is
 what puts it inside the naturality square of
 `AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat_hom_naturality`. -/
-def pointTensorSingleSelfIso :
-    DerivedCategory.Q.obj (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+def _root_.Stacks.AlgebraicGeometry.Space.pointTensorSingleSelfIso :
+    DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
       ((HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of A A))) ≅
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-          (spacesEtaleModelRingedTopos B S hS X).O)) 0).obj
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)) 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (spacesEtaleModelRingedTopos B S hS X).O)) :=
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)) :=
   DerivedCategory.Q.mapIso
-      ((HomologicalComplex.singleMapHomologicalComplex (spacesEtaleModelPointTensor B S hS ψ)
+      ((HomologicalComplex.singleMapHomologicalComplex (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ)
           (ComplexShape.up ℤ) 0).app (ModuleCat.of A A) ≪≫
         (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).mapIso
-          (spacesEtaleModelPointTensorObjSelfIso B S hS ψ)) ≪≫
+          (Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensorObjSelfIso B S hS ψ)) ≪≫
     ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _).symm
 
 /-- **The point tensor of the single complex `A` is K-flat with flat terms**, so the derived
 pullback of the structure sheaf is covered by
 `AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat`. -/
-theorem kFlat_spacesEtaleModelPointTensor_single :
-    CochainComplex.KFlatBifunctor.KFlat
+theorem _root_.Stacks.AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_single :
+    Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (spacesEtaleModelRingedTopos B S hS X).O)
-      (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).obj
           (ModuleCat.of A A))) :=
-  kFlat_spacesEtaleModelPointTensor_of_isStrictlyLE B S hS ψ _ 0
+  Stacks.AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_of_isStrictlyLE B S hS ψ _ 0
     (inferInstanceAs (CochainComplex.IsStrictlyLE
       ((HomologicalComplex.single (ModuleCat.{u} A) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of A A)) 0))
-    (HomologicalComplex.flat_single_obj_X (ModuleCat.of A A) (ComplexShape.up ℤ) 0)
+    (Stacks.HomologicalComplex.flat_single_obj_X (ModuleCat.of A A) (ComplexShape.up ℤ) 0)
 
-variable {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) {A' : Type u} [CommRing A']
-  (ψ' : A' →+* (SpacesEtale.structurePresheaf B S hS X').obj (op (SpacesEtale.idObj B S hS X')))
-  (α : A →+* A') (hψ : ∀ a, globalFunctionsMap B S hS g (ψ a) = ψ' (α a))
+variable {X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : X' ⟶ X) {A' : Type u} [CommRing A']
+  (ψ' : A' →+* (Stacks.AlgebraicGeometry.Space.SpacesEtale.structurePresheaf B S hS X').obj (op (Stacks.AlgebraicGeometry.Space.SpacesEtale.idObj B S hS X')))
+  (α : A →+* A') (hψ : ∀ a, Stacks.AlgebraicGeometry.Space.globalFunctionsMap B S hS g (ψ a) = ψ' (α a))
 
 include hψ in
 /-- **`Lg^* T_ψ(C) ≅ T_{ψ'}(A' ⊗_A C)` whenever `T_ψ(C)` is K-flat with flat terms**, which is
@@ -164,45 +164,45 @@ Nothing at all is assumed about `C`.  Both of the computations already in the tr
 (`AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfColimit_eq`), and a bounded above
 complex of flat modules satisfies the hypothesis by
 `AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_of_isStrictlyLE`. -/
-def derivedPullbackPointTensorIsoOfKFlat (C : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hKF : CochainComplex.KFlatBifunctor.KFlat
+def _root_.Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat (C : CochainComplex (ModuleCat.{u} A) ℤ)
+    (hKF : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (spacesEtaleModelRingedTopos B S hS X).O)
-      (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C))
-    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (spacesEtaleModelRingedTopos B S hS X).O)
-      ((((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+    (hflat : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
+      (O := (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      ((((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C).X i)) :
-    (derivedPullback (spacesEtaleModelHom B S hS g)).obj (DerivedCategory.Q.obj
-        (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+    (derivedPullback (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g)).obj (DerivedCategory.Q.obj
+        (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C)) ≅
-      DerivedCategory.Q.obj (((spacesEtaleModelPointTensor B S hS ψ').mapHomologicalComplex
+      DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ').mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (((ModuleCat.extendScalars.{u, u, u} α).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C)) :=
   letI : (ModuleCat.extendScalars.{u, u, u} α).Additive :=
     Adjunction.left_adjoint_additive (ModuleCat.extendRestrictScalarsAdj α)
-  Stacks.Sheaves.DerivedPullback.flatPullbackIso (spacesEtaleModelHom B S hS g)
-      (isMorphismOfSites_spacesEtaleModelHom B S hS g) _ hKF hflat ≪≫
+  Stacks.Sheaves.DerivedPullback.flatPullbackIso (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g)
+      (Stacks.AlgebraicGeometry.Space.isMorphismOfSites_spacesEtaleModelHom B S hS g) _ hKF hflat ≪≫
     DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso (F := spacesEtaleModelPointTensor B S hS ψ)
-        (G := (spacesEtaleModelHom B S hS g).pullbackTopos)
-        (H := ModuleCat.extendScalars.{u, u, u} α ⋙ spacesEtaleModelPointTensor B S hS ψ')
-        (spacesEtaleModelToPointPullbackCompIso B S hS g ψ ψ' α hψ) (ComplexShape.up ℤ)).app C)
+      ((Functor.mapHomologicalComplexCompIso (F := Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ)
+        (G := (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g).pullbackTopos)
+        (H := ModuleCat.extendScalars.{u, u, u} α ⋙ Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ')
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelToPointPullbackCompIso B S hS g ψ ψ' α hψ) (ComplexShape.up ℤ)).app C)
 
 include hψ in
 /-- **The colimit computation of the derived pullback of a point tensor is the K-flat one.**  The
 two definitions have the same body; the K-flatness and flatness arguments are `Prop`s, so the
 ones `AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfColimit` supplies and the ones
 passed here are interchangeable. -/
-theorem derivedPullbackPointTensorIsoOfColimit_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfColimit_eq
     (D : ℕ ⥤ CochainComplex (ModuleCat.{u} A) ℤ)
     (hLE : ∀ n : ℕ, ∃ b : ℤ, CochainComplex.IsStrictlyLE (D.obj n) b)
     (hflat : ∀ (n : ℕ) (i : ℤ), Module.Flat A ((D.obj n).X i)) :
-    derivedPullbackPointTensorIsoOfColimit B S hS ψ D g ψ' α hψ hLE hflat =
-      derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ (colimit D)
-        (kFlat_spacesEtaleModelPointTensor_colimit B S hS ψ D hLE hflat)
-        (isFlat_spacesEtaleModelPointTensor_colimit_X B S hS ψ D hflat) :=
+    Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfColimit B S hS ψ D g ψ' α hψ hLE hflat =
+      Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ (colimit D)
+        (Stacks.AlgebraicGeometry.Space.kFlat_spacesEtaleModelPointTensor_colimit B S hS ψ D hLE hflat)
+        (Stacks.AlgebraicGeometry.Space.isFlat_spacesEtaleModelPointTensor_colimit_X B S hS ψ D hflat) :=
   rfl
 
 include hψ in
@@ -218,47 +218,47 @@ of flat modules and the other an arbitrary colimit-presented complex.
 
 The proof is `Stacks.Sheaves.DerivedPullback.flatPullbackIso_naturality` followed by naturality
 of the termwise comparison `g^* T_ψ ≅ T_{ψ'} ∘ (A' ⊗_A -)`. -/
-theorem derivedPullbackPointTensorIsoOfKFlat_hom_naturality
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat_hom_naturality
     {C C' : CochainComplex (ModuleCat.{u} A) ℤ} (v : C ⟶ C')
-    (hKF : CochainComplex.KFlatBifunctor.KFlat
+    (hKF : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (spacesEtaleModelRingedTopos B S hS X).O)
-      (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C))
-    (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (spacesEtaleModelRingedTopos B S hS X).O)
-      ((((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+    (hflat : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
+      (O := (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      ((((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C).X i))
-    (hKF' : CochainComplex.KFlatBifunctor.KFlat
+    (hKF' : Stacks.CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        (spacesEtaleModelRingedTopos B S hS X).O)
-      (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C'))
-    (hflat' : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (spacesEtaleModelRingedTopos B S hS X).O)
-      ((((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+    (hflat' : ∀ i : ℤ, Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
+      (O := (Stacks.AlgebraicGeometry.Space.spacesEtaleModelRingedTopos B S hS X).O)
+      ((((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C').X i)) :
-    (derivedPullback (spacesEtaleModelHom B S hS g)).map (DerivedCategory.Q.map
-        (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
+    (derivedPullback (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g)).map (DerivedCategory.Q.map
+        (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex
           (ComplexShape.up ℤ)).map v)) ≫
-        (derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ C' hKF' hflat').hom =
-      (derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ C hKF hflat).hom ≫
-        DerivedCategory.Q.map (((spacesEtaleModelPointTensor B S hS ψ').mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ C' hKF' hflat').hom =
+      (Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat B S hS ψ g ψ' α hψ C hKF hflat).hom ≫
+        DerivedCategory.Q.map (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ').mapHomologicalComplex
           (ComplexShape.up ℤ)).map (((ModuleCat.extendScalars.{u, u, u} α).mapHomologicalComplex
             (ComplexShape.up ℤ)).map v)) := by
   let _ : (ModuleCat.extendScalars.{u, u, u} α).Additive :=
     Adjunction.left_adjoint_additive (ModuleCat.extendRestrictScalarsAdj α)
-  simp only [derivedPullbackPointTensorIsoOfKFlat, Iso.trans_hom, Functor.mapIso_hom]
+  simp only [Stacks.AlgebraicGeometry.Space.derivedPullbackPointTensorIsoOfKFlat, Iso.trans_hom, Functor.mapIso_hom]
   rw [reassoc_of% (Stacks.Sheaves.DerivedPullback.flatPullbackIso_naturality
-    (spacesEtaleModelHom B S hS g) (isMorphismOfSites_spacesEtaleModelHom B S hS g)
-    (((spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex (ComplexShape.up ℤ)).map v)
+    (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g) (Stacks.AlgebraicGeometry.Space.isMorphismOfSites_spacesEtaleModelHom B S hS g)
+    (((Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ).mapHomologicalComplex (ComplexShape.up ℤ)).map v)
     hKF hKF' hflat hflat')]
   rw [Category.assoc, cancel_epi, ← Functor.map_comp, ← Functor.map_comp]
   exact congrArg DerivedCategory.Q.map ((Functor.mapHomologicalComplexCompIso
-    (F := spacesEtaleModelPointTensor B S hS ψ)
-    (G := (spacesEtaleModelHom B S hS g).pullbackTopos)
-    (H := ModuleCat.extendScalars.{u, u, u} α ⋙ spacesEtaleModelPointTensor B S hS ψ')
-    (spacesEtaleModelToPointPullbackCompIso B S hS g ψ ψ' α hψ)
+    (F := Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ)
+    (G := (Stacks.AlgebraicGeometry.Space.spacesEtaleModelHom B S hS g).pullbackTopos)
+    (H := ModuleCat.extendScalars.{u, u, u} α ⋙ Stacks.AlgebraicGeometry.Space.spacesEtaleModelPointTensor B S hS ψ')
+    (Stacks.AlgebraicGeometry.Space.spacesEtaleModelToPointPullbackCompIso B S hS g ψ ψ' α hψ)
       (ComplexShape.up ℤ)).hom.naturality v)
 
 end AlgebraicGeometry.Space

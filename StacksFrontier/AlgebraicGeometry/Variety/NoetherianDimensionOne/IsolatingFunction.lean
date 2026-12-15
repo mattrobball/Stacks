@@ -36,6 +36,7 @@ zero locus in `V` of a section `f` is written as the relative complement of `X.b
 in `V`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
@@ -238,7 +239,7 @@ lemma IsAffineOpen.exists_finset_isolating_primeIdealOf {X : Scheme.{u}} {U V : 
   refine ⟨t.image Subtype.val, fun b hb => ?_, fun q hq hbs => ?_⟩
   · obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hb
     by_contra hbnot
-    have hxj := (hV.fromSpec_mem_basicOpen_iff j.val (hV.primeIdealOf ⟨x, hxV⟩)).mpr hbnot
+    have hxj := ((fromSpec_mem_basicOpen_iff hV j.val (hV.primeIdealOf ⟨x, hxV⟩))).mpr hbnot
     rw [hV.fromSpec_primeIdealOf] at hxj
     have hxW : x ∈ ((U ⊓ V : X.Opens) : Set X) := j.property hxj
     exact hx.2 hxW.1
@@ -251,7 +252,7 @@ lemma IsAffineOpen.exists_finset_isolating_primeIdealOf {X : Scheme.{u}} {U V : 
       obtain ⟨j, hjD⟩ := Set.mem_iUnion.mp (ht (show hV.fromSpec y ∈ ((U ⊓ V : X.Opens) : Set X)
         from ⟨hyU, hyV⟩))
       obtain ⟨hjt, hjD⟩ := Set.mem_iUnion.mp hjD
-      exact (hV.fromSpec_mem_basicOpen_iff _ y).mp hjD (hbs _ (Finset.mem_image_of_mem _ hjt))
+      exact ((fromSpec_mem_basicOpen_iff hV _ y)).mp hjD (hbs _ (Finset.mem_image_of_mem _ hjt))
     have hyx : hV.fromSpec y ∈ (V : Set X) ∩ (U : Set X)ᶜ := ⟨hyV, hyU⟩
     rw [hVC] at hyx
     exact congrArg PrimeSpectrum.asIdeal (hV.fromSpec.isOpenEmbedding.injective
@@ -273,15 +274,15 @@ lemma IsAffineOpen.basicOpen_sdiff_basicOpen_map_eq_singleton {X : Scheme.{u}} {
     have hq : q ∈ (PrimeSpectrum.zeroLocus ({a} : Set Γ(X, V)) ∩ PrimeSpectrum.basicOpen g :
         Set (PrimeSpectrum Γ(X, V))) :=
       mem_zeroLocus_singleton_inter_basicOpen_iff.mpr
-        ⟨by_contra fun ha => hya ⟨hyg, (hV.fromSpec_mem_basicOpen_iff a q).mpr ha⟩,
-          (hV.fromSpec_mem_basicOpen_iff g q).mp hyg⟩
+        ⟨by_contra fun ha => hya ⟨hyg, ((fromSpec_mem_basicOpen_iff hV a q)).mpr ha⟩,
+          ((fromSpec_mem_basicOpen_iff hV g q)).mp hyg⟩
     rw [h, Set.mem_singleton_iff] at hq
     rw [hq]
     exact Set.mem_singleton _
   · rintro rfl
     have hp := mem_zeroLocus_singleton_inter_basicOpen_iff.mp (h ▸ Set.mem_singleton p)
-    exact ⟨(hV.fromSpec_mem_basicOpen_iff g p).mpr hp.2,
-      fun hpa => (hV.fromSpec_mem_basicOpen_iff a p).mp hpa.2 hp.1⟩
+    exact ⟨((fromSpec_mem_basicOpen_iff hV g p)).mpr hp.2,
+      fun hpa => ((fromSpec_mem_basicOpen_iff hV a p)).mp hpa.2 hp.1⟩
 
 /-- A point of a discrete retrocompact complement whose local ring is Noetherian of Krull
 dimension at most one can be isolated on an affine neighbourhood both from the rest of the
@@ -300,7 +301,7 @@ lemma exists_isAffineOpen_isolating_point
             ∃ f : Γ(X, V), (V : Set X) \ (X.basicOpen f : Set X) = {x} := by
   classical
   obtain ⟨V₀, hV₀, hxV₀, hV₀C, -⟩ := exists_isAffineOpen_inter_compl_eq_singleton X U x hx
-  obtain ⟨s, hs, hsep⟩ := hV₀.exists_finset_isolating_primeIdealOf hU hxV₀ hV₀C
+  obtain ⟨s, hs, hsep⟩ := (AlgebraicGeometry.IsAffineOpen.exists_finset_isolating_primeIdealOf hV₀ hU hxV₀ hV₀C)
   let p : Ideal Γ(X, V₀) := (hV₀.primeIdealOf ⟨x, hxV₀⟩).asIdeal
   let R : Type _ := X.presheaf.stalk x
   let : Algebra Γ(X, V₀) R := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxV₀⟩
@@ -313,13 +314,14 @@ lemma exists_isAffineOpen_isolating_point
   have hP : hV₀.fromSpec ⟨p, inferInstance⟩ = x := hV₀.fromSpec_primeIdealOf ⟨x, hxV₀⟩
   have hxg : x ∈ X.basicOpen g := by
     rw [← hP]
-    exact (hV₀.fromSpec_mem_basicOpen_iff g _).mpr hg
+    exact ((AlgebraicGeometry.IsAffineOpen.fromSpec_mem_basicOpen_iff hV₀ g _)).mpr hg
   refine ⟨X.basicOpen g, hV₀.basicOpen g, hxg, Set.Subset.antisymm ?_
     (Set.singleton_subset_iff.mpr ⟨hxg, hx⟩), X.presheaf.map (homOfLE (X.basicOpen_le g)).op a,
-    by rw [hV₀.basicOpen_sdiff_basicOpen_map_eq_singleton hzero, hP]⟩
+    by rw [(AlgebraicGeometry.IsAffineOpen.basicOpen_sdiff_basicOpen_map_eq_singleton hV₀ hzero), hP]⟩
   exact (Set.inter_subset_inter_left _
     (X.basicOpen_le g : (X.basicOpen g : Set X) ⊆ V₀)).trans hV₀C.subset
 
 end AlgebraicGeometry
 
 end
+end Stacks

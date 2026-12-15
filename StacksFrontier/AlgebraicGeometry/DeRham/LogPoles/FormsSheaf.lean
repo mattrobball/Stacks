@@ -91,28 +91,30 @@ degreewise short exactness of 0FMW a stalkwise statement over this middle term.
 * [Stacks Project, Tag 0FMV](https://stacks.math.columbia.edu/tag/0FMV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
 
 /-- The subsheaf `𝒦^p ⊆ Ω^p_{X/S}` of relative `p`-forms whose restriction to the closed
 subscheme cut out by `I` vanishes. -/
 def formRestrictionKernel (p : ℕ) :
     (relativeDifferentialForms f (p : ℤ)).Submodule :=
-  _root_.SheafOfModules.Submodule.ker (formRestriction I.subschemeι f (p : ℤ))
+  SheafOfModules.Submodule.ker (formRestriction I.subschemeι f (p : ℤ))
 
 /-- A local `p`-form lies in `𝒦^p` exactly when it restricts to zero on the divisor. -/
 theorem mem_formRestrictionKernel (p : ℕ) (U : (X.Opens)ᵒᵖ)
     (ω : (relativeDifferentialForms f (p : ℤ)).val.obj U) :
     ω ∈ (formRestrictionKernel f I p).obj U ↔
       PresheafOfModules.Hom.app (formRestriction I.subschemeι f (p : ℤ)).val U ω = 0 :=
-  _root_.SheafOfModules.Submodule.mem_ker _ _ _
+  SheafOfModules.Submodule.mem_ker _ _ _
 
 /-- The sheaf `𝒦^p` of forms vanishing on the divisor, as a sheaf of `𝒪_X`-modules. -/
 abbrev formRestrictionKernelSheaf (p : ℕ) : X.Modules :=
@@ -131,3 +133,4 @@ def logPolesForms (p : ℕ) : X.Modules :=
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

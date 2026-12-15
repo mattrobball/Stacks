@@ -45,6 +45,7 @@ the first from injectivity of `Spec eA` together with
 spectrum, ring isomorphism, étale at a point, closed point
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,6 +55,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
   (φ : A →+* B) (φ' : A' →+* B') (eA : A ≃+* A') (eB : B ≃+* B')
@@ -62,9 +64,9 @@ variable {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing 
 sides are isomorphisms. -/
 theorem specMap_comp_eq_of_ringEquiv_square
     (hcomm : φ'.comp eA.toRingHom = eB.toRingHom.comp φ) :
-    Spec.map (CommRingCat.ofHom φ') ≫ Spec.map (CommRingCat.ofHom eA.toRingHom) =
-      Spec.map (CommRingCat.ofHom eB.toRingHom) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ') ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     hcomm]
 
 /-- **Étaleness at a point is carried across a square of ring isomorphisms.** If `φ' ∘ eA = eB ∘ φ`
@@ -76,14 +78,14 @@ statement about the points above a closed point it says nothing about where `x` 
 a transport at an arbitrary point. -/
 theorem etaleAt_specMap_of_ringEquiv_square
     (hcomm : φ'.comp eA.toRingHom = eB.toRingHom.comp φ)
-    {x : Spec (.of B)} {y : Spec (.of B')}
-    (hy : (Spec.map (CommRingCat.ofHom eB.toRingHom)).base y = x)
-    (h : EtaleAt (Spec.map (CommRingCat.ofHom φ')) y) :
-    EtaleAt (Spec.map (CommRingCat.ofHom φ)) x := by
+    {x : AlgebraicGeometry.Spec (.of B)} {y : AlgebraicGeometry.Spec (.of B')}
+    (hy : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom)).base y = x)
+    (h : EtaleAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ')) y) :
+    EtaleAt (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x := by
   have : IsIso (CommRingCat.ofHom eA.toRingHom) := eA.toCommRingCatIso.isIso_hom
   have : IsIso (CommRingCat.ofHom eB.toRingHom) := eB.toCommRingCatIso.isIso_hom
-  have hmain := etaleAt_of_isIso_square (Spec.map (CommRingCat.ofHom eB.toRingHom))
-    (Spec.map (CommRingCat.ofHom eA.toRingHom))
+  have hmain := etaleAt_of_isIso_square (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom))
     (specMap_comp_eq_of_ringEquiv_square φ φ' eA eB hcomm) h
   rwa [hy] at hmain
 
@@ -96,31 +98,31 @@ This is the forward transfer of the chosen point in the descent of [Stacks Proje
 point is chosen on the tensor product presentation of the new base ring and used on the invariant
 ring of the base-changed groupoid, which the canonical map of Tag 03BK identifies with it. -/
 theorem exists_point_specMap_of_ringEquiv_square [IsLocalRing A] [IsLocalRing A']
-    (hcomm : φ'.comp eA.toRingHom = eB.toRingHom.comp φ) (x : Spec (.of B))
-    (hx : (Spec.map (CommRingCat.ofHom φ)).base x =
-      (IsLocalRing.closedPoint A : Spec (.of A))) :
-    ∃ y : Spec (.of B'), (Spec.map (CommRingCat.ofHom eB.toRingHom)).base y = x ∧
-      (Spec.map (CommRingCat.ofHom φ')).base y =
-        (IsLocalRing.closedPoint A' : Spec (.of A')) := by
+    (hcomm : φ'.comp eA.toRingHom = eB.toRingHom.comp φ) (x : AlgebraicGeometry.Spec (.of B))
+    (hx : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).base x =
+      (IsLocalRing.closedPoint A : AlgebraicGeometry.Spec (.of A))) :
+    ∃ y : AlgebraicGeometry.Spec (.of B'), (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom)).base y = x ∧
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ')).base y =
+        (IsLocalRing.closedPoint A' : AlgebraicGeometry.Spec (.of A')) := by
   have : IsIso (CommRingCat.ofHom eA.toRingHom) := eA.toCommRingCatIso.isIso_hom
   have : IsIso (CommRingCat.ofHom eB.toRingHom) := eB.toCommRingCatIso.isIso_hom
-  have hvinj : Function.Injective (Spec.map (CommRingCat.ofHom eA.toRingHom)).base := by
+  have hvinj : Function.Injective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom)).base := by
     intro a b hab
-    have h3 : (inv (Spec.map (CommRingCat.ofHom eA.toRingHom))).base
-        ((Spec.map (CommRingCat.ofHom eA.toRingHom)).base a) =
-        (inv (Spec.map (CommRingCat.ofHom eA.toRingHom))).base
-        ((Spec.map (CommRingCat.ofHom eA.toRingHom)).base b) := by rw [hab]
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, IsIso.hom_inv_id] at h3
+    have h3 : (inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom))).base
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom)).base a) =
+        (inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom))).base
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom)).base b) := by rw [hab]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.hom_inv_id] at h3
     simpa using h3
-  have hB : (Spec.map (CommRingCat.ofHom eB.toRingHom)).base
-      ((inv (Spec.map (CommRingCat.ofHom eB.toRingHom))).base x) = x := by
-    rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+  have hB : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom)).base
+      ((inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom))).base x) = x := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
     rfl
-  refine ⟨(inv (Spec.map (CommRingCat.ofHom eB.toRingHom))).base x, hB, hvinj ?_⟩
+  refine ⟨(inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eB.toRingHom))).base x, hB, hvinj ?_⟩
   rw [specMap_base_closedPoint_of_ringEquiv eA,
-    ← Scheme.Hom.comp_apply (Spec.map (CommRingCat.ofHom φ'))
-      (Spec.map (CommRingCat.ofHom eA.toRingHom)),
-    specMap_comp_eq_of_ringEquiv_square φ φ' eA eB hcomm, Scheme.Hom.comp_apply, hB]
+    ← AlgebraicGeometry.Scheme.Hom.comp_apply (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ'))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom eA.toRingHom)),
+    specMap_comp_eq_of_ringEquiv_square φ φ' eA eB hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply, hB]
   exact hx
 
 end AlgebraicGeometry
@@ -128,3 +130,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

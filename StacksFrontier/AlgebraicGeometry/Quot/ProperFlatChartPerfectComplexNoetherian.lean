@@ -22,17 +22,19 @@ the connecting map of the cotangent `Ext` functors.
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -41,8 +43,8 @@ open Deformation.Artin
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
@@ -66,3 +68,4 @@ theorem exists_isPerfect_iso_cotangentExt_boundaryMap_of_isNoetherianRing [IsNoe
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

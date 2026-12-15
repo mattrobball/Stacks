@@ -37,9 +37,11 @@ blowup lying over an affine open of the base is
 * [Stacks Project, Tag 01OG](https://stacks.math.columbia.edu/tag/01OG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace Opposite
 
@@ -49,7 +51,7 @@ universe u
 carrying a commutative, nonnegatively graded, quasi-coherent algebra over its structure
 sheaf. -/
 @[sga "2 XII 4.2" "partial"]
-public noncomputable abbrev reesSituation {X : Scheme.{u}} (I : X.IdealSheafData) :
+public noncomputable abbrev reesSituation {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     Stacks.RelativeProj.Situation.{u} where
   base := X
   algebra := (reesAlgebraData I).algebra
@@ -60,7 +62,7 @@ public noncomputable abbrev reesSituation {X : Scheme.{u}} (I : X.IdealSheafData
 /-- **Stacks Project, Tag 01OG.** The blowup of `X` in the quasi-coherent ideal `I`: the
 relative `Proj` of the Rees algebra `⨁ₙ Iⁿ`. -/
 @[stacks 01OG "blowup morphism", ega "II 8.1.3" "qcoh ideal case", ega "IV 19.4.1" "X'=Proj(⊕J^n)"]
-public noncomputable abbrev blowUp {X : Scheme.{u}} (I : X.IdealSheafData) : Scheme.{u} :=
+public noncomputable abbrev blowUp {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) : AlgebraicGeometry.Scheme.{u} :=
   (reesSituation I).relativeProj
 
 /-- **Stacks Project, Tag 01OG.** The blowup morphism: the structure morphism of the blowup of
@@ -68,23 +70,24 @@ public noncomputable abbrev blowUp {X : Scheme.{u}} (I : X.IdealSheafData) : Sch
 @[stacks 01OG "blowup morphism",
   ega "II 8.1.3" "qcoh ideal case",
   ega "IV 19.4.1" "structural morphism f"]
-public noncomputable abbrev blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData) :
+public noncomputable abbrev blowUpToBase {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     blowUp I ⟶ X :=
   (reesSituation I).relativeProjToBase
 
 /-- The inverse-image ideal defining the exceptional divisor. -/
 @[stacks 01OG "exceptional ideal sheaf"]
-public noncomputable abbrev exceptionalIdeal {X : Scheme.{u}} (I : X.IdealSheafData) :
+public noncomputable abbrev exceptionalIdeal {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     (blowUp I).IdealSheafData :=
   I.comap (blowUpToBase I)
 
 /-- **Stacks Project, Tag 01OG.** The exceptional divisor is the inverse image of the
 closed subscheme cut out by `I`. -/
 @[stacks 01OG "exceptional divisor scheme", ega "IV 19.4.1" "Y'=f^{-1}(Y)", sga "7 XVIII 2.1"]
-public noncomputable abbrev exceptionalDivisor {X : Scheme.{u}} (I : X.IdealSheafData) :
-    Scheme.{u} :=
+public noncomputable abbrev exceptionalDivisor {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
+    AlgebraicGeometry.Scheme.{u} :=
   (exceptionalIdeal I).subscheme
 
 end AlgebraicGeometry
 
 end
+end Stacks

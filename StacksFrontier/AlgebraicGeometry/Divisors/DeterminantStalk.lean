@@ -63,7 +63,7 @@ is an input to, and it is not proved here.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open SheafOfModules.SymPresentation (valHom)
+open _root_.Stacks.SheafOfModules.SymPresentation (valHom)
 
 universe u
 
@@ -92,63 +92,63 @@ variable {X : Scheme.{u}} {F F' : X.Modules}
 
 /-- **Tag 01CH for the exterior power of a module on a scheme**: the stalk at `x` of `⋀^r F` is
 `⋀^r` of the stalk of `F`, at the `modStalk` spelling. -/
-public def exteriorPowerModStalkEquiv (F : X.Modules) (r : ℕ) (x : X) :=
-  SheafOfModules.exteriorPowerStalkEquiv (exteriorAlgebra F) (exteriorGenerator F)
-    (isExteriorAlgebra_exteriorAlgebra F) r x
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv (F : X.Modules) (r : ℕ) (x : X) :=
+  Stacks.SheafOfModules.exteriorPowerStalkEquiv (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra F) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F) r x
 
 section Naturality
 
-variable (f : F ⟶ F') (r : ℕ) (x : X) (q : modStalk (exteriorPower F (r : ℤ)) x)
+variable (f : F ⟶ F') (r : ℕ) (x : X) (q : modStalk (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)) x)
 
 /-- **The stalk of `⋀^r f` is `⋀^r` of the stalk map of `f`**, at the `stalkHom` spelling of the
 stalk map. This is `Stacks.SheafOfModules.exteriorPowerStalkEquiv_naturality` read through
 `stalkHom_eq_stalkMapL`. -/
-public theorem exteriorPowerModStalkEquiv_stalkHom_exteriorPowerMap :
-    exteriorPowerModStalkEquiv F' r x (stalkHom (exteriorPowerMap f (r : ℤ)) x q)
-      = exteriorPower.map r (stalkHom f x) (exteriorPowerModStalkEquiv F r x q) := by
-  refine Eq.trans (congrArg (exteriorPowerModStalkEquiv F' r x)
-    (stalkHom_eq_stalkMapL (exteriorPowerMap f (r : ℤ)) x q)) ?_
-  refine Eq.trans (SheafOfModules.exteriorPowerStalkEquiv_naturality
-    (isExteriorAlgebra_exteriorAlgebra F) (isExteriorAlgebra_exteriorAlgebra F') f r x q) ?_
-  exact congrArg (fun k => exteriorPower.map r k (exteriorPowerModStalkEquiv F r x q))
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv_stalkHom_exteriorPowerMap :
+    Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F' r x (stalkHom (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap f (r : ℤ)) x q)
+      = exteriorPower.map r (stalkHom f x) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F r x q) := by
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F' r x)
+    (stalkHom_eq_stalkMapL (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap f (r : ℤ)) x q)) ?_
+  refine Eq.trans (Stacks.SheafOfModules.exteriorPowerStalkEquiv_naturality
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F) (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F') f r x q) ?_
+  exact congrArg (fun k => exteriorPower.map r k (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F r x q))
     (LinearMap.ext fun m => (stalkHom_eq_stalkMapL f x m).symm)
 
 end Naturality
 
 /-- **The stalk of the determinant module `(⋀^r F)^∨∨`** at `x` is the double `𝒪_{X,x}`-dual of
 `⋀^r (F_x)`: Tag 01CP at `⋀^r F` and at its dual, composed with Tag 01CH. -/
-public def detStalkEquiv (F : X.Modules) (r : ℕ) (x : X)
-    [(exteriorPower F (r : ℤ)).IsFinitePresentation]
-    [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation] :
-    modStalk (reflexiveHull (exteriorPower F (r : ℤ))) x ≃ₗ[ringStalk X.sheaf x]
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.detStalkEquiv (F : X.Modules) (r : ℕ) (x : X)
+    [(Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)).IsFinitePresentation]
+    [(dualSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))).IsFinitePresentation] :
+    modStalk (reflexiveHull (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))) x ≃ₗ[ringStalk X.sheaf x]
       Module.Dual (ringStalk X.sheaf x) (Module.Dual (ringStalk X.sheaf x)
         (⋀[ringStalk X.sheaf x]^r (modStalk F x))) :=
-  (dualEvalEquiv (exteriorPower F (r : ℤ)) x).trans
-    (exteriorPowerModStalkEquiv F r x).dualMap.dualMap
+  (dualEvalEquiv (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)) x).trans
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F r x).dualMap.dualMap
 
 section Det
 
 variable (f : F ⟶ F') (r : ℕ) (x : X)
-  [(exteriorPower F (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F (r : ℤ))).IsFinitePresentation]
-  [(exteriorPower F' (r : ℤ)).IsFinitePresentation]
-  [(dualSheaf (exteriorPower F' (r : ℤ))).IsFinitePresentation]
-  (Phi : modStalk (reflexiveHull (exteriorPower F (r : ℤ))) x)
+  [(Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)).IsFinitePresentation]
+  [(dualSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))).IsFinitePresentation]
+  [(Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ)).IsFinitePresentation]
+  [(dualSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F' (r : ℤ))).IsFinitePresentation]
+  (Phi : modStalk (reflexiveHull (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ))) x)
 
 /-- **The stalk of the determinant comparison map `σ(f, r)` of [Stacks, Tag 0B3T] is the double
 transpose of `⋀^r` of the stalk map of `f`.** Read through `detStalkEquiv` at `F` and at `F'`,
 the stalk at `x` of `σ(f, r) : (⋀^r F)^∨∨ ⟶ (⋀^r F')^∨∨` is the double `𝒪_{X,x}`-linear
 transpose of `⋀^r (f_x)`. -/
-public theorem detStalkEquiv_stalkHom_detMap :
-    detStalkEquiv F' r x (stalkHom (detMap f (r : ℤ)) x Phi)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.detStalkEquiv_stalkHom_detMap :
+    Stacks.AlgebraicGeometry.Scheme.Modules.detStalkEquiv F' r x (stalkHom (Stacks.AlgebraicGeometry.Scheme.Modules.detMap f (r : ℤ)) x Phi)
       = Module.Dual.transpose (Module.Dual.transpose (exteriorPower.map r (stalkHom f x)))
-          (detStalkEquiv F r x Phi) := by
-  have key := dualEvalEquiv_stalkHom_doubleDualMap (exteriorPowerMap f (r : ℤ)) x Phi
+          (Stacks.AlgebraicGeometry.Scheme.Modules.detStalkEquiv F r x Phi) := by
+  have key := dualEvalEquiv_stalkHom_doubleDualMap (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerMap f (r : ℤ)) x Phi
   refine LinearMap.ext fun psi => ?_
-  refine (DFunLike.congr_fun key ((exteriorPowerModStalkEquiv F' r x).dualMap psi)).trans ?_
-  exact congrArg (dualEvalEquiv (exteriorPower F (r : ℤ)) x Phi)
+  refine (DFunLike.congr_fun key ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv F' r x).dualMap psi)).trans ?_
+  exact congrArg (dualEvalEquiv (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (r : ℤ)) x Phi)
     (LinearMap.ext fun q =>
-      congrArg psi (exteriorPowerModStalkEquiv_stalkHom_exteriorPowerMap f r x q))
+      congrArg psi (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPowerModStalkEquiv_stalkHom_exteriorPowerMap f r x q))
 
 end Det
 

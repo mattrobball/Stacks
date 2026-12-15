@@ -53,6 +53,7 @@ listing exactly the four properties of `closure {z} ∩ V` that the argument use
 subsequent rewriting away from the intersection's definitional unfolding.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -201,7 +202,7 @@ public theorem exists_le_topologicalKrullDimAt_of_specializes [QuasiSober T] {W 
   obtain ⟨C, hCirr, hzC, hCV, hWVC⟩ :
       ∃ C : Set T, IsIrreducible C ∧ z ∈ C ∧ C ⊆ V ∧ W ∩ V ⊆ C :=
     ⟨closure {z} ∩ V, ⟨⟨z, subset_closure rfl, hzV⟩,
-        isIrreducible_singleton.closure.isPreirreducible.inter_of_isOpen hVopen⟩,
+        (IsPreirreducible.inter_of_isOpen isIrreducible_singleton.closure.isPreirreducible hVopen)⟩,
       ⟨subset_closure rfl, hzV⟩, Set.inter_subset_right,
       fun w hw => ⟨specializes_iff_closure_subset.mp hz (hWV hw), hw.2⟩⟩
   have hCdim : topologicalKrullDim ↥C ≤ (n : WithBot ℕ∞) :=
@@ -220,7 +221,7 @@ public theorem exists_le_topologicalKrullDimAt_of_specializes [QuasiSober T] {W 
   have hxCW : x ∈ C ∩ W := ⟨hxC, hxW⟩
   calc topologicalKrullDimAt ↥W ⟨x, hxW⟩
       = topologicalKrullDimAt ↥(C ∩ W) ⟨x, hxCW⟩ :=
-        hopenemb.topologicalKrullDimAt_eq ⟨x, hxCW⟩
+        (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hopenemb ⟨x, hxCW⟩)
     _ ≤ topologicalKrullDim ↥(C ∩ W) := topologicalKrullDimAt_le_topologicalKrullDim _
     _ ≤ ((n - 1 : ℕ) : WithBot ℕ∞) := hdrop
 
@@ -241,9 +242,9 @@ public theorem topologicalKrullDimAt_subtype_eq_of_isMax [QuasiSober T] {x : T}
       rw [Set.range_inclusion]
       exact hVopen.preimage continuous_subtypeVal⟩
   calc topologicalKrullDimAt ↥W ⟨x, hxW⟩
-      = topologicalKrullDimAt ↥V ⟨x, hxV⟩ := hembW.topologicalKrullDimAt_eq ⟨x, hxV⟩
+      = topologicalKrullDimAt ↥V ⟨x, hxV⟩ := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hembW ⟨x, hxV⟩)
     _ = topologicalKrullDimAt T x :=
-      (hVopen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq ⟨x, hxV⟩).symm
+      ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hVopen.isOpenEmbedding_subtypeVal ⟨x, hxV⟩)).symm
 
 /-- **A proper nonempty closed subset of an irreducible space is not a union of irreducible
 components.** An irreducible space has exactly one irreducible component, the whole space, which
@@ -291,3 +292,4 @@ public theorem exists_specializes_forall_specializes_imp_eq [QuasiSober T] [T0Sp
     exact congrArg Subtype.val (hw'.antisymm hback).eq
 
 end
+end Stacks

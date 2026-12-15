@@ -71,9 +71,10 @@ inclusion `j` is never used.
 * [Stacks Project, Tag 09ZY](https://stacks.math.columbia.edu/tag/09ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
@@ -113,9 +114,9 @@ theorem isQuasiSeparated_iff_isQuasiSeparated_of_isClosedImmersion_square
     (hi : IsClosedImmersion B S hS i) (hisurj : IsSurjective B S hS i)
     (hj : IsClosedImmersion B S hS j) (hw : a ≫ j = i ≫ b) :
     IsQuasiSeparated B S hS a ↔ IsQuasiSeparated B S hS b := by
-  have hXX : IsAlgebraicSpace B S hS (pullback a a) :=
+  have hXX : IsAlgebraicSpace B S hS (Limits.pullback a a) :=
     isAlgebraicSpace_pullback B S hS a a hX hX hY
-  have hX'X' : IsAlgebraicSpace B S hS (pullback b b) :=
+  have hX'X' : IsAlgebraicSpace B S hS (Limits.pullback b b) :=
     isAlgebraicSpace_pullback B S hS b b hX' hX' hY'
   constructor
   · intro ha
@@ -160,3 +161,4 @@ end Thickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

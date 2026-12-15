@@ -27,15 +27,17 @@ isomorphism over `U`.
 * [Stacks Project, Tag 0CNG](https://stacks.math.columbia.edu/tag/0CNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 0CP1.** Let `S` be a quasi-compact and quasi-separated scheme, let
 `W ⊆ S` be a quasi-compact open subscheme and let `U ⊆ W` be a quasi-compact open subscheme.
@@ -49,9 +51,9 @@ The two results [Stacks, Tag 081T] uses are supplied by
 @[stacks 0CP1 "the full statement, under the source's hypotheses (1)-(3)"]
 theorem exists_isAdmissibleBlowup_extending_section_of_qcqs [CompactSpace S]
     [QuasiSeparatedSpace S] (W : S.Opens) (U : W.toScheme.Opens) (hW : IsCompact (W : Set S))
-    (hU : IsCompact (U : Set W.toScheme)) (f : X ⟶ W.toScheme) [IsProper f]
+    (hU : IsCompact (U : Set W.toScheme)) (f : X ⟶ W.toScheme) [AlgebraicGeometry.IsProper f]
     (s : U.toScheme ⟶ X) (hs : s ≫ f = U.ι) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ S),
       Stacks.Blowup.IsAdmissibleBlowup (W.ι ''ᵁ U) b ∧
         ∃ s' : (b ⁻¹ᵁ W).toScheme ⟶ X,
           s' ≫ f = b ∣_ W ∧
@@ -62,8 +64,8 @@ theorem exists_isAdmissibleBlowup_extending_section_of_qcqs [CompactSpace S]
   have hqIso : IsIso ((s.imageι ≫ f) ∣_ U) := by
     have hpb : IsIso (pullback.snd (s.imageι ≫ f) U.ι) :=
       isIso_pullback_snd_imageι_comp_of_section f U (hU.isRetrocompact U.is_open') s hs
-    refine (isIso_comp_left_iff (pullbackRestrictIsoRestrict (s.imageι ≫ f) U).hom _).mp ?_
-    rw [pullbackRestrictIsoRestrict_hom_morphismRestrict]
+    refine (isIso_comp_left_iff (AlgebraicGeometry.pullbackRestrictIsoRestrict (s.imageι ≫ f) U).hom _).mp ?_
+    rw [AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     exact hpb
   exact exists_isAdmissibleBlowup_extending_section W U hW hU f s hs
     (cartierBoundaryReduction U hU)
@@ -72,3 +74,4 @@ theorem exists_isAdmissibleBlowup_extending_section_of_qcqs [CompactSpace S]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -101,7 +101,7 @@ def fiberCycleAddEquiv
         (pullback.snd f g) t r := by
   classical
   let f' := pullback.snd f g
-  let j := restrictedFiberMap
+  let j := AlgebraicGeometry.restrictedFiberMap
     f f' (pullback.fst f g) g pullback.condition t
   haveI : IsIso j := @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g t hres
   let sX := f'.fiberToSpecResidueField t
@@ -246,10 +246,10 @@ theorem fiberCycleAddEquiv_apply
       FiberCycleGroup
         (pullback.snd f g) t r) : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (c : AlgebraicCycle (f.fiber (g t)) ℤ)
-        (restrictedFiberMap f
+        (AlgebraicGeometry.restrictedFiberMap f
           (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) := by
   classical
-  let j := restrictedFiberMap f
+  let j := AlgebraicGeometry.restrictedFiberMap f
     (pullback.snd f g) (pullback.fst f g) g pullback.condition t
   have : IsIso j := @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ f g t hres
   change (AlgebraicCycle.map (asIso j).inv (fun _ => 0) (fun _ => 0) c.val) x =
@@ -308,7 +308,7 @@ theorem baseChangeFamilyOfCyclesAddEquiv_apply
     ((baseChangeFamilyOfCyclesAddEquiv f g hg hres r α) t :
       AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
         (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
             pullback.condition t x) := by
   change ((fiberCycleAddEquiv f g t (hres t) r (familyReindexAddEquiv f g hg r α t) :
     FiberCycleGroup (pullback.snd f g) t r) :
@@ -376,13 +376,13 @@ times the multiplicity of `x` in the inverse image of the reduced closure of tha
 def baseChangeFamilyCoeff (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶ S) (r : ℕ)
     (α : FamilyOfCycles f r) (t : S') (x : (pullback.snd f g).fiber t) : ℤ :=
   (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
     closedSubschemeCycleCoeff (fieldChowSituation ↥(S'.residueField t))
       ((pullback.snd f g).fiberToSpecResidueField t)
       (((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
-        ({restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x} :
+        ({AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x} :
           Set (f.fiber (g t))))).comap
-        (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+        (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
           pullback.condition t)).subschemeι) (r : ℤ) x
 
 /-- The coefficient function of a base-changed family has locally finite support. -/
@@ -391,7 +391,7 @@ theorem baseChangeFamilyCoeff_locallyFiniteSupport (f : X ⟶ S) [LocallyOfFinit
     LocallyFiniteSupport (baseChangeFamilyCoeff f g r α t) :=
   locallyFiniteSupport_mul_comapClosureCoeff (fieldChowSituation ↥(S'.residueField t))
     ((pullback.snd f g).fiberToSpecResidueField t)
-    (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) (r : ℤ)
+    (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) (r : ℤ)
     (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
 
 /-- A point carrying a nonzero coefficient of a base-changed family has relative dimension `r`
@@ -405,7 +405,7 @@ theorem relativeDimension_of_baseChangeFamilyCoeff_ne_zero (f : X ⟶ S) [Locall
     (fieldChowSituation ↥(S'.residueField t))
     ((pullback.snd f g).fiberToSpecResidueField t) _ (r : ℤ) x
     (right_ne_zero_of_mul (a := (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x)) hx)
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x)) hx)
 
 /-- The base change along an arbitrary morphism `g : S' ⟶ S` of a family of `r`-cycles on the
 fibres of `X/S`: the cycle on the fibre over `t` is the base change of the cycle over `g t` along
@@ -424,13 +424,13 @@ theorem baseChangeFamily_apply (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶
     (α : FamilyOfCycles f r) (t : S') (x : (pullback.snd f g).fiber t) :
     (baseChangeFamily f g r α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ)
-          (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
+          (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t x) *
         closedSubschemeCycleCoeff (fieldChowSituation ↥(S'.residueField t))
           ((pullback.snd f g).fiberToSpecResidueField t)
           (((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
-            ({restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            ({AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
                 pullback.condition t x} : Set (f.fiber (g t))))).comap
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
               pullback.condition t)).subschemeι) (r : ℤ) x :=
   rfl
 
@@ -656,7 +656,7 @@ lemma pullbackPoint_generic_in_pointClosure
         dsimp [c]
         rw [WithBot.coe_eq_top]
         exact (Cardinal.toENat_lt_top.mpr (trdeg_lt_aleph0 _ _)).ne
-      exact add_right_cancel_of_ne_top_of_ne_bot hcTop WithBot.coe_ne_bot
+      exact AlgebraicGeometry.add_right_cancel_of_ne_top_of_ne_bot hcTop WithBot.coe_ne_bot
         (by simpa using hdim')
     have hspecFiber : zFiber ⤳ yFiber :=
       ((q'.fiberHomeo (q' y)).symm.isInducing.specializes_iff).mpr <|
@@ -668,7 +668,7 @@ lemma pullbackPoint_generic_in_pointClosure
         (subtype_specializes_iff _ _).2 (by simpa [d, d'] using hspecFiber)
     have hzFiber : zFiber = yFiber := by
       simpa [d, d'] using congrArg (ψ.fiberι (ψ yFiber))
-        (eq_of_specializes_of_ringKrullDim_stalk_eq_zero hspecD hzero)
+        (AlgebraicGeometry.eq_of_specializes_of_ringKrullDim_stalk_eq_zero hspecD hzero)
     have hzyPoint : z' = y := by
       simpa [yFiber, zFiber] using congrArg (q'.fiberι (q' y)) hzFiber
     apply J.subschemeι.isEmbedding.injective
@@ -683,18 +683,18 @@ private theorem exists_fiber_point_coeff_ne_zero_aux (f : X ⟶ S)
     (hx : relativeDimension (fieldChowSituation ↥(S.residueField (g t))).dimensionFunction
       (f.fiberToSpecResidueField (g t)) x = (r : ℤ)) :
     ∃ y : (pullback.snd f g).fiber t,
-      restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y = x ∧
+      AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y = x ∧
         closedSubschemeCycleCoeff (fieldChowSituation ↥(S'.residueField t))
           ((pullback.snd f g).fiberToSpecResidueField t)
           (((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
             ({x} : Set (f.fiber (g t))))).comap
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
               pullback.condition t)).subschemeι) (r : ℤ) y ≠ 0 := by
   classical
   let f' := pullback.snd f g
   let q := f.fiberToSpecResidueField (g t)
   let q' := f'.fiberToSpecResidueField t
-  let m := restrictedFiberMap f f' (pullback.fst f g) g pullback.condition t
+  let m := AlgebraicGeometry.restrictedFiberMap f f' (pullback.fst f g) g pullback.condition t
   let φ := Spec.map (g.residueFieldMap t)
   have hq : LocallyOfFiniteType q := by
     change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (g t)))
@@ -758,12 +758,12 @@ theorem exists_fiber_point_closedSubschemeCycleCoeff_ne_zero (f : X ⟶ S)
     (hx : relativeDimension (fieldChowSituation ↥(S.residueField (g t))).dimensionFunction
       (f.fiberToSpecResidueField (g t)) x = (r : ℤ)) :
     ∃ y : (pullback.snd f g).fiber t,
-      restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y = x ∧
+      AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t y = x ∧
         closedSubschemeCycleCoeff (fieldChowSituation ↥(S'.residueField t))
           ((pullback.snd f g).fiberToSpecResidueField t)
           (((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
             ({x} : Set (f.fiber (g t))))).comap
-            (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+            (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
               pullback.condition t)).subschemeι) (r : ℤ) y ≠ 0 :=
   exists_fiber_point_coeff_ne_zero_aux f g r t x hx
 

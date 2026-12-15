@@ -105,26 +105,26 @@ its complement into the complementary curve by a closed immersion.** The interse
 closed subscheme of that closure, so its immersion into the ambient scheme factors through
 `complementaryCurveι C`, and the contraction undoes that factor. -/
 theorem isClosedImmersion_intersectionWithComplementaryCurveι_comp
-    {c : X ⟶ complementaryCurve C}
-    (hc : complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C)) :
-    IsClosedImmersion ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c) := by
-  have hle : complementaryCurveIdeal C ≤ intersectionWithComplementaryCurveIdeal C := le_sup_right
-  have hι : (intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c =
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.complementaryCurveι C ≫ c = 𝟙 (AlgebraicGeometry.complementaryCurve C)) :
+    IsClosedImmersion ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c) := by
+  have hle : AlgebraicGeometry.complementaryCurveIdeal C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C := le_sup_right
+  have hι : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ c =
       Scheme.IdealSheafData.inclusion hle := by
     rw [← Scheme.IdealSheafData.inclusion_subschemeι hle, Category.assoc, hc, Category.comp_id]
   rw [hι]
-  exact Scheme.IdealSheafData.isClosedImmersion_inclusion _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.isClosedImmersion_inclusion _
 
 /-- **A contraction carries the difference-of-restrictions map of [Stacks, Tag 0C4J] to an
 epimorphism.** The map `𝒪_C ⊞ 𝒪_{X'} ⟶ 𝒪_{C ∩ X'}` is already surjective on the first summand
 alone, by functions restricted from the ambient curve, and the direct image of that witness is
 still a witness because the intersection is carried into `X'` by a closed immersion. -/
-theorem epi_pushforward_map_biprodToIntersection {c : X ⟶ complementaryCurve C}
-    (hc : complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C)) :
+theorem epi_pushforward_map_biprodToIntersection {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.complementaryCurveι C ≫ c = 𝟙 (AlgebraicGeometry.complementaryCurve C)) :
     Epi ((Scheme.Modules.pushforward c).map
-      (Scheme.IdealSheafData.biprodToIntersection C (complementaryCurveIdeal C))) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C))) :=
   have := isClosedImmersion_intersectionWithComplementaryCurveι_comp hc
-  Scheme.IdealSheafData.epi_pushforward_map_biprodToIntersection C (complementaryCurveIdeal C) c
+  AlgebraicGeometry.Scheme.IdealSheafData.epi_pushforward_map_biprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C) c
 
 /-- **A contraction carries the difference-of-restrictions map of [Stacks, Tag 0C4J] to an
 epimorphism in degree zero of the derived functor.** This is the shape in which the long exact
@@ -132,14 +132,14 @@ sequence of higher direct images consumes it. The zeroth right derived functor o
 is the direct image itself, the latter being left exact, and the comparison is natural, so this
 is `Stacks.Curves.epi_pushforward_map_biprodToIntersection` conjugated by an isomorphism. -/
 theorem epi_rightDerived_zero_pushforward_map_biprodToIntersection
-    {c : X ⟶ complementaryCurve C}
-    (hc : complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C)) :
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.complementaryCurveι C ≫ c = 𝟙 (AlgebraicGeometry.complementaryCurve C)) :
     Epi (((Scheme.Modules.pushforward c).rightDerived 0).map
-      (Scheme.IdealSheafData.biprodToIntersection C (complementaryCurveIdeal C))) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C))) := by
   have := epi_pushforward_map_biprodToIntersection hc
   rw [← NatIso.naturality_2
     (Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroIso c)
-    (Scheme.IdealSheafData.biprodToIntersection C (complementaryCurveIdeal C))]
+    (AlgebraicGeometry.Scheme.IdealSheafData.biprodToIntersection C (AlgebraicGeometry.complementaryCurveIdeal C))]
   exact epi_comp' (IsIso.epi_of_iso _) (epi_comp' this (IsIso.epi_of_iso _))
 
 end Epi
@@ -150,10 +150,10 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 /-- **A rational tail of a scheme proper over `k` has `H ¹(C, 𝒪_C) = 0`.** The tail has genus
 zero by definition, and it is proper over `k` because it is a closed subscheme of `X`; so
 `AlgebraicGeometry.isZero_Hgroup_unit_one_of_genus_eq_zero` applies. -/
-public theorem isZero_Hgroup_unit_one_rationalTail (hC : IsRationalTail k X C) :
+public theorem isZero_Hgroup_unit_one_rationalTail (hC : AlgebraicGeometry.IsRationalTail k X C) :
     Limits.IsZero (Hgroup C.subscheme.ringCatSheaf ⊤ 1
       (SheafOfModules.unit C.subscheme.ringCatSheaf)) :=
-  isZero_Hgroup_unit_one_of_genus_eq_zero k (C.subschemeι ≫ (X ↘ Spec (.of k)))
+  AlgebraicGeometry.isZero_Hgroup_unit_one_of_genus_eq_zero k (C.subschemeι ≫ (X ↘ Spec (.of k)))
     hC.genus_eq_zero
 
 omit [IsProper (X ↘ Spec (.of k))] in
@@ -161,14 +161,14 @@ omit [IsProper (X ↘ Spec (.of k))] in
 clause of `AlgebraicGeometry.IsContractionOfRationalTail` factors `C ⟶ X ⟶ X'` through the
 spectrum of the residue field at the attaching point, whose underlying space is a single
 point. -/
-public theorem base_const_of_isContractionOfRationalTail {hC : IsRationalTail k X C}
-    {c : X ⟶ complementaryCurve C} (hc : IsContractionOfRationalTail hC c)
+public theorem base_const_of_isContractionOfRationalTail {hC : AlgebraicGeometry.IsRationalTail k X C}
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C} (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c)
     (u v : C.subscheme) :
     (C.subschemeι ≫ c).base u = (C.subschemeι ≫ c).base v := by
   obtain ⟨-, p, -, hp⟩ := hc
   rw [hp]
-  change p.base ((canonicalMapToAttachingPoint hC).base u) =
-    p.base ((canonicalMapToAttachingPoint hC).base v)
+  change p.base ((AlgebraicGeometry.canonicalMapToAttachingPoint hC).base u) =
+    p.base ((AlgebraicGeometry.canonicalMapToAttachingPoint hC).base v)
   congr 1
   exact Subsingleton.elim _ _
 
@@ -180,8 +180,8 @@ so the statement is the vanishing of the first higher direct image along `c` of 
 `𝒪_X`-module. It is the tail summand of the reduction of the `R ¹ c_* 𝒪_X = 0` clause of
 [Stacks, Tag 0E3H] through that sequence. -/
 public theorem isZero_rightDerived_one_pushforward_structureSheaf_rationalTail
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       ((Scheme.Modules.pushforward C.subschemeι).obj
         (SheafOfModules.unit C.subscheme.ringCatSheaf))) :=
@@ -200,14 +200,14 @@ affine for a trivial reason, and the collapse of
 `Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp` applies with
 [Stacks, Tag 01XC] at both legs. No cohomological input about `X'` is needed. -/
 public theorem isZero_rightDerived_one_pushforward_structureSheaf_complementaryCurve
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf (complementaryCurveIdeal C))) := by
-  have : IsAffineHom (complementaryCurveι C ≫ c) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C))) := by
+  have : IsAffineHom (AlgebraicGeometry.complementaryCurveι C ≫ c) := by
     rw [hc.1]; infer_instance
   exact Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp
-    (complementaryCurveι C) c (SheafOfModules.unit (complementaryCurve C).ringCatSheaf)
+    (AlgebraicGeometry.complementaryCurveι C) c (SheafOfModules.unit (AlgebraicGeometry.complementaryCurve C).ringCatSheaf)
     1 Nat.one_pos
 
 /-- **`R ¹ c_*(𝒪_C ⊞ 𝒪_{X'}) = 0` for a contraction `c` of a rational tail.**
@@ -224,16 +224,16 @@ of `CategoryTheory.ShortComplex.Splitting.ofHasBinaryBiproduct`, to which the lo
 sequence's own `Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂` applies: no
 additivity of the derived functor on biproducts has to be arranged separately. -/
 public theorem isZero_rightDerived_one_pushforward_biprod_structureSheaves
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf C ⊞
-        Scheme.IdealSheafData.closedSubschemeStructureSheaf (complementaryCurveIdeal C))) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf C ⊞
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C))) :=
   Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂
     (ShortComplex.Splitting.ofHasBinaryBiproduct
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf C)
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-        (complementaryCurveIdeal C))).shortExact
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf C)
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
+        (AlgebraicGeometry.complementaryCurveIdeal C))).shortExact
     (Scheme.Modules.pushforward c) 1
     (isZero_rightDerived_one_pushforward_structureSheaf_rationalTail hc)
     (isZero_rightDerived_one_pushforward_structureSheaf_complementaryCurve hc)
@@ -256,13 +256,13 @@ instead is `Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_succ_X₁_of
 surjectivity it asks for is
 `Stacks.Curves.epi_rightDerived_zero_pushforward_map_biprodToIntersection`. -/
 public theorem isZero_rightDerived_one_pushforward_schemeTheoreticUnion
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-        (C ⊓ complementaryCurveIdeal C))) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
+        (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C))) := by
   obtain ⟨hz, hSE⟩ :=
-    Scheme.IdealSheafData.unionIntersection_shortExact C (complementaryCurveIdeal C)
+    AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact C (AlgebraicGeometry.complementaryCurveIdeal C)
   exact Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_succ_X₁_of_epi hSE
     (Scheme.Modules.pushforward c) 0
     (epi_rightDerived_zero_pushforward_map_biprodToIntersection hc.1)
@@ -285,14 +285,14 @@ public theorem isZero_rightDerived_one_pushforward_ambientStructureSheaf
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
-      (Scheme.IdealSheafData.ambientStructureSheaf X)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.ambientStructureSheaf X)) :=
   (isZero_rightDerived_one_pushforward_schemeTheoreticUnion hc).of_iso
     (((Scheme.Modules.pushforward c).rightDerived 1).mapIso
-      ((Scheme.IdealSheafData.closedSubschemeStructureSheafBotIso X).symm ≪≫
-        eqToIso (congrArg Scheme.IdealSheafData.closedSubschemeStructureSheaf
+      ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheafBotIso X).symm ≪≫
+        eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
           (tail_inf_complementaryCurveIdeal_eq_bot k X hdim hnodal C hC).symm)))
 
 end Stacks.Curves

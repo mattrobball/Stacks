@@ -264,7 +264,7 @@ variable {S}
 
 /-- The endomorphism algebra sheaf `End(E)` of a sheaf of `𝒪_S`-modules: the internal hom
 `Hom_{𝒪_S}(E, E)` with composition as multiplication. -/
-abbrev endAlgebra (E : ModuleSheaf S) : AlgebraSheaf S := MonoidalClosed.internalEnd E
+abbrev endAlgebra (E : ModuleSheaf S) : AlgebraSheaf S := CategoryTheory.MonoidalClosed.internalEnd E
 
 /-- The canonical map of `𝒪_S`-algebras `End(E) ⊗ End(F) ⟶ End(E ⊗ F)`, the external tensor
 product of endomorphisms. It is an isomorphism when `E` and `F` are dualizable; see the
@@ -272,7 +272,7 @@ implementation notes of `StacksFrontier.CategoryTheory.Monoidal.InternalEndMonoi
 @[sga "5 IIIB 5.12" "special case"]
 abbrev endAlgebraTensorHom (E F : ModuleSheaf S) :
     endAlgebra E ⊗ endAlgebra F ⟶ endAlgebra (E ⊗ F) :=
-  MonoidalClosed.tensorInternalEndHom E F
+  CategoryTheory.MonoidalClosed.tensorInternalEndHom E F
 
 /-- **A finite locally free sheaf of `𝒪_S`-modules admits a dual**, Tag 0FNY. -/
 theorem nonempty_hasRightDual_of_isFiniteLocallyFree {E : ModuleSheaf S}
@@ -287,8 +287,8 @@ theorem isIso_tensorInternalEnd_of_isFiniteLocallyFree {E F : ModuleSheaf S}
       (J := Opens.grothendieckTopology S) E)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (C := Opens S)
       (J := Opens.grothendieckTopology S) F) :
-    IsIso (MonoidalClosed.tensorInternalEnd E F) :=
-  MonoidalClosed.isIso_tensorInternalEnd_of_nonempty_hasRightDual E F
+    IsIso (CategoryTheory.MonoidalClosed.tensorInternalEnd E F) :=
+  CategoryTheory.MonoidalClosed.isIso_tensorInternalEnd_of_nonempty_hasRightDual E F
     (nonempty_hasRightDual_of_isFiniteLocallyFree hE)
     (nonempty_hasRightDual_of_isFiniteLocallyFree hF)
 
@@ -301,12 +301,12 @@ def endAlgebraTensorIso {E F : ModuleSheaf S}
       (J := Opens.grothendieckTopology S) F) :
     endAlgebra E ⊗ endAlgebra F ≅ endAlgebra (E ⊗ F) :=
   letI := isIso_tensorInternalEnd_of_isFiniteLocallyFree hE hF
-  MonoidalClosed.tensorInternalEndIso E F
+  CategoryTheory.MonoidalClosed.tensorInternalEndIso E F
 
 /-- **An isomorphism of sheaves of modules induces an isomorphism of their endomorphism
 algebra sheaves**, by conjugation. -/
 def endAlgebraCongr {E F : ModuleSheaf S} (e : E ≅ F) : endAlgebra E ≅ endAlgebra F :=
-  MonoidalClosed.internalEndCongr e
+  CategoryTheory.MonoidalClosed.internalEndCongr e
 
 variable (S)
 
@@ -487,7 +487,7 @@ theorem IsSimilar.tensor {A A' B B' : AlgebraSheaf S} (h₁ : IsSimilar A A')
 
 /-- **Similarity of sheaves of `𝒪_S`-algebras is an equivalence relation.** -/
 theorem isSimilar_equivalence (S : Scheme.{u}) :
-    Equivalence (IsSimilar (S := S)) where
+    _root_.Equivalence (IsSimilar (S := S)) where
   refl := IsSimilar.refl
   symm := IsSimilar.symm
   trans := IsSimilar.trans
@@ -593,7 +593,7 @@ theorem nonempty_endAlgebraPullbackIso {T S : Scheme.{u}} (φ : T ⟶ S) (E : Mo
       (C := Opens S) (J := Opens.grothendieckTopology S) E) :
     Nonempty ((algebraPullback φ).obj (endAlgebra E) ≅
       endAlgebra ((modulePullback φ).obj E)) :=
-  MonoidalClosed.nonempty_internalEndFunctorIso (modulePullback φ) E
+  CategoryTheory.MonoidalClosed.nonempty_internalEndFunctorIso (modulePullback φ) E
     (nonempty_hasRightDual_of_isFiniteLocallyFree hE)
 
 /-- **The pullback of a matrix algebra is a matrix algebra**, `φ^* Mat_d(𝒪_S) ≅ Mat_d(𝒪_T)` as
@@ -686,7 +686,7 @@ def azumayaSetoid (S : Scheme.{u}) : Setoid (Azumaya S) where
 `𝒪_S`-algebras for the equivalence of `IsSimilar`. The operation induced by the tensor product
 is `BrauerGroup.mul`. -/
 @[stacks 0A2J "the Brauer group"]
-def BrauerGroup (S : Scheme.{u}) : Type (u + 1) := Quotient (azumayaSetoid S)
+def BrauerGroup (S : Scheme.{u}) : Type (u + 1) := _root_.Quotient (azumayaSetoid S)
 
 /-- The class of an Azumaya `𝒪_S`-algebra in the Brauer group. -/
 def brauerClass {S : Scheme.{u}} (A : Azumaya S) : BrauerGroup S := Quotient.mk _ A

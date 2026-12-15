@@ -145,7 +145,7 @@ def pushforwardCompToSheafIso :
 δ-functor of the higher direct images of abelian sheaves, precomposed with the exact forgetful
 functor to abelian sheaves. -/
 @[sga "4 XII 3.1" "special case"]
-def toSheafDelta : DeltaFunctor (SheafOfModules.{u} OC) (Sheaf J AddCommGrpCat.{u}) :=
+def toSheafDelta : CategoryTheory.DeltaFunctor (SheafOfModules.{u} OC) (Sheaf J AddCommGrpCat.{u}) :=
   (Stacks.Cohomology.HigherDirectImageDelta.higherDirectImageDeltaFunctor J K
     AddCommGrpCat.{u} u).precomp (SheafOfModules.toSheaf.{u} OC)
 
@@ -159,7 +159,7 @@ theorem toSheafDelta_functor (p : ℕ) :
 /-- **The δ-functor `F ↦ R^p (forget ⋙ f_*^ab)(F)`** on sheaves of `O_𝒞`-modules: the right
 derived functors of the single additive functor `Mod(O_𝒞) ⥤ Ab(𝒟)` sending a module sheaf to the
 direct image of its underlying abelian sheaf. -/
-def compositeDelta : DeltaFunctor (SheafOfModules.{u} OC) (Sheaf J AddCommGrpCat.{u}) :=
+def compositeDelta : CategoryTheory.DeltaFunctor (SheafOfModules.{u} OC) (Sheaf J AddCommGrpCat.{u}) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (SheafOfModules.toSheaf.{u} OC ⋙ u.sheafPushforwardContinuous AddCommGrpCat.{u} J K)
 
@@ -174,14 +174,14 @@ theorem compositeDelta_functor (p : ℕ) :
 `R^(q+1) f_*^ab` kill the underlying abelian sheaf of an injective sheaf of `O_𝒞`-modules, which
 is the higher-direct-image form of the acyclicity behind [Stacks, Tag 03FD]. -/
 theorem isUniversal_toSheafDelta : (toSheafDelta J K u OC).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
     Stacks.Cohomology.ModuleInjectiveHigherDirectImage.isZero_higherDirectImage_toSheaf_succ
       J K u OC I q
 
 /-- **`compositeDelta` is universal** ([Stacks, Tag 010S]): the higher right derived functors of
 any additive functor vanish on injective objects. -/
 theorem isUniversal_compositeDelta : (compositeDelta J K u OC).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
     Functor.isZero_rightDerived_obj_injective_succ _ q I
 
 /-- The two δ-functors agree in degree zero: both direct images are left exact, so both zeroth
@@ -197,7 +197,7 @@ in degree zero, and the isomorphism extending `deltaZeroIso` is unique. -/
 def deltaIso : toSheafDelta J K u OC ≅ compositeDelta J K u OC :=
   haveI := isUniversal_toSheafDelta J K u OC
   haveI := isUniversal_compositeDelta J K u OC
-  DeltaFunctor.IsUniversal.isoOfIso (deltaZeroIso J K u OC)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (deltaZeroIso J K u OC)
 
 /-- **The forgetful functor to abelian sheaves commutes with deriving the abelian direct image**:
 `forget ⋙ R^p f_*^ab ≅ R^p(forget ⋙ f_*^ab)`. This is the degree-`p` component of `deltaIso`. -/
@@ -233,7 +233,7 @@ theorem toSheafCompRightDerivedIso_zero :
     toSheafCompRightDerivedIso J K u OC 0 = deltaZeroIso J K u OC := by
   have := isUniversal_toSheafDelta J K u OC
   have := isUniversal_compositeDelta J K u OC
-  exact Iso.ext (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaZeroIso J K u OC))
+  exact Iso.ext (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaZeroIso J K u OC))
 
 /-! ### The comparison on a site whose objects need not be small
 
@@ -309,7 +309,7 @@ def pushforwardCompToSheafIso :
 need not be small: the universal δ-functor of the higher direct images of abelian sheaves,
 precomposed with the exact forgetful functor to abelian sheaves. -/
 @[sga "4 XII 3.1" "special case"]
-def toSheafDelta : DeltaFunctor (SheafOfModules.{max u₁ v₁} OC)
+def toSheafDelta : CategoryTheory.DeltaFunctor (SheafOfModules.{max u₁ v₁} OC)
     (Sheaf J AddCommGrpCat.{max u₁ v₁}) :=
   (Stacks.Cohomology.HigherDirectImageDelta.higherDirectImageDeltaFunctor J K
     AddCommGrpCat.{max u₁ v₁} u).precomp (SheafOfModules.toSheaf.{max u₁ v₁} OC)
@@ -324,7 +324,7 @@ theorem toSheafDelta_functor (p : ℕ) :
 /-- **The δ-functor `F ↦ R^p (forget ⋙ f_*^ab)(F)`** on sheaves of `O_𝒞`-modules, on a site whose
 objects need not be small: the right derived functors of the single additive functor sending a
 module sheaf to the direct image of its underlying abelian sheaf. -/
-def compositeDelta : DeltaFunctor (SheafOfModules.{max u₁ v₁} OC)
+def compositeDelta : CategoryTheory.DeltaFunctor (SheafOfModules.{max u₁ v₁} OC)
     (Sheaf J AddCommGrpCat.{max u₁ v₁}) :=
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (SheafOfModules.toSheaf.{max u₁ v₁} OC ⋙
@@ -343,7 +343,7 @@ variable [HasExt.{max u₁ v₁} (Sheaf K AddCommGrpCat.{max u₁ v₁})]
 `R^(q+1) f_*^ab` kill the underlying abelian sheaf of an injective sheaf of `O_𝒞`-modules, which
 is `Stacks.Cohomology.InjectiveModuleSheafAcyclicity.isZero_higherDirectImage_toSheaf_succ`. -/
 theorem isUniversal_toSheafDelta : (toSheafDelta J K u OC).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
     Stacks.Cohomology.InjectiveModuleSheafAcyclicity.isZero_higherDirectImage_toSheaf_succ.{v₁}
       J K u OC I q
 
@@ -351,7 +351,7 @@ omit [HasExt.{max u₁ v₁} (Sheaf K AddCommGrpCat.{max u₁ v₁})] in
 /-- **`compositeDelta` is universal** ([Stacks, Tag 010S]): the higher right derived functors of
 any additive functor vanish on injective objects. -/
 theorem isUniversal_compositeDelta : (compositeDelta J K u OC).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun q I _ ↦
     Functor.isZero_rightDerived_obj_injective_succ _ q I
 
 omit [HasExt.{max u₁ v₁} (Sheaf K AddCommGrpCat.{max u₁ v₁})] in
@@ -368,7 +368,7 @@ in degree zero, and the isomorphism extending `deltaZeroIso` is unique. -/
 def deltaIso : toSheafDelta J K u OC ≅ compositeDelta J K u OC :=
   have := isUniversal_toSheafDelta J K u OC
   have := isUniversal_compositeDelta J K u OC
-  DeltaFunctor.IsUniversal.isoOfIso (deltaZeroIso J K u OC)
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (deltaZeroIso J K u OC)
 
 /-- **The forgetful functor to abelian sheaves commutes with deriving the abelian direct image**,
 on a site whose objects need not be small: `forget ⋙ R^p f_*^ab ≅ R^p(forget ⋙ f_*^ab)`. -/
@@ -401,7 +401,7 @@ theorem toSheafCompRightDerivedIso_zero :
     toSheafCompRightDerivedIso J K u OC 0 = deltaZeroIso J K u OC := by
   have := isUniversal_toSheafDelta J K u OC
   have := isUniversal_compositeDelta J K u OC
-  exact Iso.ext (DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaZeroIso J K u OC))
+  exact Iso.ext (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero (deltaZeroIso J K u OC))
 
 end AnySite
 

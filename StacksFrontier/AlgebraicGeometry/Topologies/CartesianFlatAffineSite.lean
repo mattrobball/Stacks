@@ -107,7 +107,7 @@ theorem faithfullyFlat_rings (hQ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), Q f → Flat
   have := hg.finite
   have : ∀ i, Flat (L.map (g i)) := fun i => hQ _ (hg.mem i)
   have : IsAffine (unop (L.op.obj (op X))) := inferInstanceAs (IsAffine (L.obj X))
-  exact Scheme.faithfullyFlat_pi_appTop (U := L.obj X) (fun i => L.obj (W i))
+  exact AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop (U := L.obj X) (fun i => L.obj (W i))
     (fun i => L.map (g i)) hg.surj
 
 /-- A fibre product square carried by `L` to a fibre product square becomes a pushout square of
@@ -293,9 +293,9 @@ private theorem exists_cover_hasGlobalPresentation
     (hJ : HasCoverRefinements.{w} L Q J)
     (M : SheafOfModules.{max u₁ v₁ u m}
       (⟨rings L ⋙ forget₂ CommRingCat RingCat, hR⟩ : Sheaf J RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite) (V : C) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (V : C) :
     ∃ (I : Type w) (W : I → C) (g : ∀ i, W i ⟶ V), IsCover L Q g ∧
-      ∀ i, (M.over (W i)).HasGlobalPresentation := by
+      ∀ i, (SheafOfModules.HasGlobalPresentation (M.over (W i))) := by
   obtain ⟨I₀, W₀, g₀, hcover₀, hpres₀⟩ := hM.locally_hasGlobalPresentation V
   obtain ⟨I, W, g, hg, hgS⟩ := hJ _ hcover₀
   refine ⟨I, W, g, hg, fun i => ?_⟩
@@ -363,7 +363,7 @@ theorem isIso_restrictionBaseChange_over_of_hasGlobalPresentation
     (hJ : HasCoverRefinements.{w} L Q J)
     (M : SheafOfModules.{max u₁ v₁ u m}
       (⟨rings L ⋙ forget₂ CommRingCat RingCat, hR⟩ : Sheaf J RingCat.{u}))
-    (U : C) (hM : (M.over U).HasGlobalPresentation) {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
+    (U : C) (hM : (SheafOfModules.HasGlobalPresentation (M.over U))) {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{max u₁ v₁, v₁, u, max u₁ v₁ u m}
       (R := (Over.forget U).op ⋙ rings L) (M.over U).val f) :=
   isIso_restrictionBaseChange_of_hasGlobalPresentation.{max u₁ v₁, v₁, u, m}
@@ -378,7 +378,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_flat
     (hJ : HasCoverRefinements.{w} L Q J) (hcov : CoversAreCovering.{w} L Q J)
     (M : SheafOfModules.{max u₁ v₁ u m}
       (⟨rings L ⋙ forget₂ CommRingCat RingCat, hR⟩ : Sheaf J RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite) {U V : C} (f : U ⟶ V) (hflat : Flat (L.map f)) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : C} (f : U ⟶ V) (hflat : Flat (L.map f)) :
     IsIso (restrictionBaseChange.{u₁, v₁, u, max u₁ v₁ m} M.val f.op) := by
   obtain ⟨I, W, g, hg, hpres⟩ := exists_cover_hasGlobalPresentation.{w, m, u, u₁, v₁} hR hJ M hM V
   refine isIso_restrictionBaseChange_of_isCover.{w, max u₁ v₁ m, u, u₁, v₁} hQ hL hcov M.val
@@ -393,7 +393,7 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
     (hJ : HasCoverRefinements.{w} L Q J) (hcov : CoversAreCovering.{w} L Q J)
     (M : SheafOfModules.{max u₁ v₁ u m}
       (⟨rings L ⋙ forget₂ CommRingCat RingCat, hR⟩ : Sheaf J RingCat.{u}))
-    (hM : M.IsQuasicoherentOnSite) {U V : C} (f : U ⟶ V) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {U V : C} (f : U ⟶ V) :
     IsIso (restrictionBaseChange.{u₁, v₁, u, max u₁ v₁ m} M.val f.op) := by
   obtain ⟨I, W, g, hg, hpres⟩ := exists_cover_hasGlobalPresentation.{w, m, u, u₁, v₁} hR hJ M hM V
   have := hg.finite

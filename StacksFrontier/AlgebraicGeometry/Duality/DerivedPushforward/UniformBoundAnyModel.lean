@@ -119,7 +119,7 @@ theorem isIso_derivedPushforwardUnit_app_of_isKInjective
     (I : CochainComplex X.Modules ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedPushforwardUnit.{w} f).app
       ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, w, w, u + 1, u + 1, u + 1}
       (homotopyPushforward.{w} f)
       (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X)).2

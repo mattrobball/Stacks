@@ -96,11 +96,11 @@ variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- A morphism of schemes is the image of a morphism in a big étale site containing both. -/
 private theorem exists_bigEtaleSite_map_eq {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    ∃ (B : BigEtaleSite.{u}) (hX : B.Contains X) (hY : B.Contains Y)
+    ∃ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X) (hY : B.Contains Y)
       (fb : B.obj X hX ⟶ B.obj Y hY), B.inclusion.map fb = f := by
-  have hX : (BigEtaleSite.ofSet {X, Y}).Contains X := BigEtaleSite.contains_ofSet _ (by simp)
-  have hY : (BigEtaleSite.ofSet {X, Y}).Contains Y := BigEtaleSite.contains_ofSet _ (by simp)
-  exact ⟨_, hX, hY, (BigEtaleSite.ofSet {X, Y}).inclusion.preimage f, Functor.map_preimage _ _⟩
+  have hX : (AlgebraicGeometry.BigEtaleSite.ofSet {X, Y}).Contains X := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  have hY : (AlgebraicGeometry.BigEtaleSite.ofSet {X, Y}).Contains Y := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  exact ⟨_, hX, hY, (AlgebraicGeometry.BigEtaleSite.ofSet {X, Y}).inclusion.preimage f, Functor.map_preimage _ _⟩
 
 /-- **Stacks 095Q for sheaves of modules, in the model `EtaleModules`.** Let `f : X ⟶ Y` be a
 surjective morphism of quasi-compact quasi-separated schemes, `Λ` a Noetherian ring and `ℱ` a
@@ -118,23 +118,23 @@ theorem isConstructibleEtaleModule_of_inverseImage_of_surjective {X Y : Scheme.{
   obtain ⟨B, hX, hY, fb, hfb⟩ := exists_bigEtaleSite_map_eq f
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hY]
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hX] at hF
-  refine (isConstructibleModuleSheaf_pullback_iff_of_surjective B Λ fb ‹CompactSpace Y›
+  refine (AlgebraicGeometry.isConstructibleModuleSheaf_pullback_iff_of_surjective B Λ fb ‹CompactSpace Y›
     ‹QuasiSeparatedSpace Y› ‹CompactSpace X› ‹QuasiSeparatedSpace X›
     (by rw [hfb]; exact f.surjective) _).2 ?_
-  refine isConstructibleModuleSheaf_congr.{u, u + 1, u + 1} B Λ _
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr.{u, u + 1, u + 1} B Λ _
     (etaleModuleToBoundedSiteInverseImageIso.{u, u + 1} Λ B fb F).symm ?_
   rw [hfb]
   exact hF
 
 /-- **The direct image of the model `EtaleModules` is the bounded direct image**, conjugated by
 the transport to the small étale site of Tag 021B. -/
-def etaleModuleToBoundedSiteDirectImageIso (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
+def etaleModuleToBoundedSiteDirectImageIso (B : AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
     (G : EtaleModules.{u, u + 1} Λ T.obj) :
     (etaleModuleToBoundedSite.{u, u + 1} Λ B S.property).obj
         ((etaleModuleDirectImage.{u, u + 1} Λ (B.inclusion.map f)).obj G) ≅
       (B.smallPushforward f (ModuleCat.{u + 1} Λ)).obj
         ((etaleModuleToBoundedSite.{u, u + 1} Λ B T.property).obj G) :=
-  (SmallEtale.toEtaleSitePushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ)).app G
+  (AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f (ModuleCat.{u + 1} Λ)).app G
 
 /-- **Stacks 095H for sheaves of modules, in the model `EtaleModules`.** Let `p : T ⟶ S` be a
 finite étale morphism of schemes, `Λ` a Noetherian ring and `ℱ` a constructible sheaf of
@@ -152,9 +152,9 @@ theorem isConstructibleEtaleModule_etaleModuleDirectImage_of_finite_of_etale {S 
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hT] at hF
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hS]
   rw [← hpb]
-  refine isConstructibleModuleSheaf_congr.{u, u + 1, u + 1} B Λ _
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr.{u, u + 1, u + 1} B Λ _
     (etaleModuleToBoundedSiteDirectImageIso Λ B pb F).symm ?_
-  exact isConstructibleModuleSheaf_pushforward B pb Λ _ hF
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_pushforward B pb Λ _ hF
 
 /-! ### Finite base change for sheaves of modules -/
 
@@ -233,17 +233,17 @@ private theorem isConstructibleEtaleModule_inverseImage_directImage {X X' Y Y' :
 
 /-- Stacks 095R over an affine base. -/
 private theorem isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite_of_isAffine
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [IsAffine Y] (hfp : FinitePresentation f)
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [IsAffine Y] (hfp : AlgebraicGeometry.FinitePresentation f)
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     IsConstructibleEtaleModule Λ ((etaleModuleDirectImage.{u, u + 1} Λ f).obj F) := by
   have : IsAffine X := isAffine_of_isAffineHom f
   obtain ⟨Y', _, g, hg, -, Z', i, hi, hfin, het⟩ :=
-    exists_surjective_affine_baseChange_thickening_finiteEtale_general f hfp
+    AlgebraicGeometry.exists_surjective_affine_baseChange_thickening_finiteEtale_general f hfp
   have := hi.1
   have : IsFinite (i ≫ pullback.snd f g) := hfin
   have : Etale (i ≫ pullback.snd f g) := het
   have : Surjective g := hg
-  have : UniversalHomeomorphism i :=
+  have : AlgebraicGeometry.UniversalHomeomorphism i :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective i hi.2
   have := isIso_etaleModuleInverseImageAdj_unit_of_universalHomeomorphism.{u, u + 1} Λ i
   refine isConstructibleEtaleModule_of_inverseImage_of_surjective Λ g _ ?_
@@ -273,7 +273,7 @@ The coefficient ring lives in `Type (u + 1)`, the universe of the library's Stac
 for sheaves of modules. -/
 @[stacks 095R "sheaves of modules over a Noetherian ring"]
 theorem isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsFinite f] (hfp : FinitePresentation f) (F : EtaleModules.{u, u + 1} Λ X)
+    (f : X ⟶ Y) [IsFinite f] (hfp : AlgebraicGeometry.FinitePresentation f) (F : EtaleModules.{u, u + 1} Λ X)
     (hF : IsConstructibleEtaleModule Λ F) :
     IsConstructibleEtaleModule Λ ((etaleModuleDirectImage.{u, u + 1} Λ f).obj F) := by
   let 𝒰 := Y.affineCover
@@ -285,7 +285,7 @@ theorem isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite {X Y : Sch
   refine isConstructibleEtaleModule_inverseImage_directImage Λ
     (IsPullback.of_hasPullback f (𝒰.f k)) F ?_
   exact isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite_of_isAffine Λ _
-    (FinitePresentation.of_isPullback (IsPullback.of_hasPullback f (𝒰.f k)) hfp) _
+    (AlgebraicGeometry.FinitePresentation.of_isPullback (IsPullback.of_hasPullback f (𝒰.f k)) hfp) _
     (isConstructibleEtaleModule_etaleModuleInverseImage Λ _ F hF)
 
 end FiniteDirectImage
@@ -298,34 +298,34 @@ variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **Stacks 09BH (3), subsheaves, in the model `EtaleModules`.** On a Noetherian scheme a
 subsheaf of a constructible sheaf of `Λ`-modules is constructible. -/
-theorem isConstructibleEtaleModule_of_mono {X : Scheme.{u}} [IsNoetherian X]
+theorem isConstructibleEtaleModule_of_mono {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {G F : EtaleModules.{u, u + 1} Λ X} (i : G ⟶ F) [Mono i]
     (hF : IsConstructibleEtaleModule Λ F) : IsConstructibleEtaleModule Λ G := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  have : IsNoetherian (B.obj X hX).obj := ‹IsNoetherian X›
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  have : AlgebraicGeometry.IsNoetherian (B.obj X hX).obj := ‹AlgebraicGeometry.IsNoetherian X›
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hX] at hF ⊢
   -- an equivalence is a right adjoint; instance search finds this `Mono` too, but slowly
   have : Mono ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map i) :=
     (Functor.preservesMonomorphisms_of_adjunction
       (etaleModuleToBoundedSite.{u, u + 1} Λ B hX).asEquivalence.symm.toAdjunction).preserves i
-  exact isConstructibleModuleSheaf_of_mono B (B.obj X hX) Λ
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_of_mono B (B.obj X hX) Λ
     ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map i) hF
 
 /-- **Stacks 09BH (3), quotient sheaves, in the model `EtaleModules`.** On a Noetherian scheme a
 quotient of a constructible sheaf of `Λ`-modules is constructible. -/
-theorem isConstructibleEtaleModule_of_epi {X : Scheme.{u}} [IsNoetherian X]
+theorem isConstructibleEtaleModule_of_epi {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {G Q : EtaleModules.{u, u + 1} Λ X} (p : G ⟶ Q) [Epi p]
     (hG : IsConstructibleEtaleModule Λ G) : IsConstructibleEtaleModule Λ Q := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  have : IsNoetherian (B.obj X hX).obj := ‹IsNoetherian X›
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  have : AlgebraicGeometry.IsNoetherian (B.obj X hX).obj := ‹AlgebraicGeometry.IsNoetherian X›
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hX] at hG ⊢
   -- an equivalence is a left adjoint; instance search finds this `Epi` too, but slowly
   have : Epi ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map p) :=
     (Functor.preservesEpimorphisms_of_adjunction
       (etaleModuleToBoundedSite.{u, u + 1} Λ B hX).adjunction).preserves p
-  exact isConstructibleModuleSheaf_of_epi B (B.obj X hX) Λ
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_of_epi B (B.obj X hX) Λ
     ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map p) hG
 
 end StrongSerre

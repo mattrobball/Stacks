@@ -76,11 +76,12 @@ the bridge `valuationRing_of_isValuationRing` between `IsValuationRing` and Math
 * [Stacks Project, Tag 07E8](https://stacks.math.columbia.edu/tag/07E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 universe u
 
@@ -322,10 +323,10 @@ private theorem relativelyRepresentable_and_isThickening_formalSpectrumInclusion
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     (D : QuotientSystem B S hS A) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (formalSpectrumInclusion D (OrderDual.toDual J)) ∧
     (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
@@ -349,7 +350,7 @@ private theorem relativelyRepresentable_and_isThickening_formalSpectrumInclusion
         ((BigAffineFppf.toScheme B S hS).map (d.map f)) :=
     fun _ _ f => isThickening_toScheme_map_diagram D (eI.inverse.map f)
   let H := BigAffineFppf.inclusion B S hS
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let K₀ := formalSpectrumDiagram D
   let K := d ⋙ H ⋙ G
   have hw : eI.functor ⋙ K ≅ K₀ := by
@@ -382,7 +383,7 @@ theorem isRelativelyRepresentable_residueField
     (D : QuotientSystem B S hS A) :
     let J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
       ⟨maximalIdeal A, isWeakIdealOfDefinition_maximalIdeal π hadic hrad⟩
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (formalSpectrumInclusion D (OrderDual.toDual J)) :=
   (relativelyRepresentable_and_isThickening_formalSpectrumInclusion
     ⟨maximalIdeal A, isWeakIdealOfDefinition_maximalIdeal π hadic hrad⟩ D).1
@@ -399,7 +400,7 @@ theorem isThickening_residueField
     let J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
       ⟨maximalIdeal A, isWeakIdealOfDefinition_maximalIdeal π hadic hrad⟩
     (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
@@ -435,3 +436,4 @@ theorem not_isIdealOfDefinition_maximalIdeal
 end AlgebraicGeometry.FormalSpace.WeakIdealOfDefinitionExample
 
 end
+end Stacks

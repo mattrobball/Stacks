@@ -53,13 +53,15 @@ The resulting homotopy is produced through
 * [The Stacks Project, Lemma 20.46.5 (08C7)](https://stacks.math.columbia.edu/tag/08C7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive TopologicalSpace
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {E F : CochainComplex C ℤ}
 
@@ -131,20 +133,21 @@ theorem nonempty_homotopy_zero_of_exists_lift (α : E ⟶ F) (a b : ℤ)
   -- Past the lower end of the range of `E` the identity holds in every degree.
   obtain ⟨h, hh⟩ := key (b - a + 1).toNat
   have hall : ∀ p : ℤ, IsNullHomotopyAt α h p := fun p => hh p (by omega)
-  refine ⟨(HomComplex.Cochain.equivHomotopy α 0).symm
-    ⟨HomComplex.Cochain.mk fun p q hpq => h p q (by omega), ?_⟩⟩
-  rw [HomComplex.Cochain.ofHom_zero, add_zero]
+  refine ⟨(_root_.CochainComplex.HomComplex.Cochain.equivHomotopy α 0).symm
+    ⟨_root_.CochainComplex.HomComplex.Cochain.mk fun p q hpq => h p q (by omega), ?_⟩⟩
+  rw [_root_.CochainComplex.HomComplex.Cochain.ofHom_zero, add_zero]
   ext p
-  rw [HomComplex.Cochain.ofHom_v,
-    HomComplex.δ_v (-1) 0 (by omega) _ p p (add_zero p) (p - 1) (p + 1) rfl rfl]
-  simp only [HomComplex.Cochain.mk_v, Int.negOnePow_zero, one_smul]
+  rw [_root_.CochainComplex.HomComplex.Cochain.ofHom_v,
+    _root_.CochainComplex.HomComplex.δ_v (-1) 0 (by omega) _ p p (add_zero p) (p - 1) (p + 1) rfl rfl]
+  simp only [_root_.CochainComplex.HomComplex.Cochain.mk_v, Int.negOnePow_zero, one_smul]
   exact hall p (p - 1) (p + 1) (by omega) rfl
 
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- If the `i`-th cohomology sheaf of a complex `ℱ` of `𝒪_X`-modules vanishes then
 `ℱ^{i-1} ⟶ Z^i(ℱ)` is an epimorphism: the cohomology sheaf is its cokernel. -/
@@ -185,3 +188,4 @@ theorem exists_local_factorization_of_isZero_homology
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

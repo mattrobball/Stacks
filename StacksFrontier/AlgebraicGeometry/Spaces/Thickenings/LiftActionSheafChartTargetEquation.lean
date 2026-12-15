@@ -52,15 +52,17 @@ isomorphisms that the general comparison composes, and this is an interior step 
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -89,3 +91,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

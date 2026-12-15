@@ -10,12 +10,13 @@ with shifts, the identification of the principal Koszul tower with the mapping-c
 and the resulting comparison of an arbitrary completion with the derived limit.
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v
 
@@ -166,7 +167,7 @@ end Shift
 
 section PrincipalTower
 
-open CochainComplex CochainComplex.HomComplex KoszulCoefficientTower
+open _root_.CochainComplex CochainComplex.HomComplex KoszulCoefficientTower
 
 variable {A : Type u} [CommRing A]
 
@@ -419,11 +420,11 @@ private lemma principalStageIso_transition (f : A)
   rw [coefficientKoszulTower_transition_f]
   apply coefficient_ext C t
   · simp only [Category.assoc, principalConeMapTerm_empty, coefficientTransition_empty]
-    rw [mappingCone.map_f_snd_v]
+    rw [Stacks.CochainComplex.mappingCone.map_f_snd_v]
     simp
   · simp only [Category.assoc, principalConeMapTerm_singleton, coefficientTransition_singleton,
       comp_units_smul, comp_smul]
-    rw [mappingCone.map_f_fst_v]
+    rw [Stacks.CochainComplex.mappingCone.map_f_fst_v]
     change (t + 1).negOnePow •
         ((mappingCone.fst (f ^ (n + 2) • 𝟙 C)).val.v t (t + 1) rfl ≫
           (f • 𝟙 (C.X (t + 1)))) = _
@@ -587,3 +588,4 @@ end CompletionSequences
 end
 
 end
+end Stacks

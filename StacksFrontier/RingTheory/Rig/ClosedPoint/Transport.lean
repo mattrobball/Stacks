@@ -38,6 +38,7 @@ found by instance search and the statement needs no `letI`.
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -79,3 +80,4 @@ end
 end Rig
 
 end
+end Stacks

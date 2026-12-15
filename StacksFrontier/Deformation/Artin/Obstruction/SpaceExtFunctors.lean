@@ -74,9 +74,10 @@ This is the topos on which [Stacks Project, Tag 08V5] applies verbatim, through
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w t u
 
@@ -101,7 +102,7 @@ theorem small_shiftedHom_singleFunctor [LocallySmall.{w} C] [EnoughInjectives C]
     CochainComplex.isKInjective_of_injective _ 0
   let e : ((DerivedCategory.singleFunctor C 0).obj G)⟦n⟧ ≅
       DerivedCategory.Q.obj (R.cochainComplex⟦n⟧) :=
-    (shiftFunctor _ n).mapIso (Functor.singleIsoResolution R) ≪≫
+    (shiftFunctor _ n).mapIso (CategoryTheory.Functor.singleIsoResolution R) ≪≫
       (DerivedCategory.Q.commShiftIso n).symm.app R.cochainComplex
   have hchain : Small.{w} (K ⟶ R.cochainComplex⟦n⟧) :=
     small_of_injective (f := fun φ : K ⟶ R.cochainComplex⟦n⟧ => φ.f)
@@ -110,7 +111,7 @@ theorem small_shiftedHom_singleFunctor [LocallySmall.{w} C] [EnoughInjectives C]
       (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (R.cochainComplex⟦n⟧)) :=
     small_of_surjective (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map_surjective
   exact small_of_injective (f := fun φ =>
-      (Functor.derivedHomAddEquivOfIsKInjective K (R.cochainComplex⟦n⟧)).symm (φ ≫ e.hom))
+      (CategoryTheory.Functor.derivedHomAddEquivOfIsKInjective K (R.cochainComplex⟦n⟧)).symm (φ ≫ e.hom))
     (fun φ ψ h => by simpa [cancel_mono] using h)
 
 end Smallness
@@ -233,13 +234,14 @@ end ModuleFunctor
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening Deformation.ToposThickening.RingedToposExtensionProblem
 open Stacks.Cohomology.SiteModules
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The `Type u` model of the small étale ringed topos of `X`**, as the transport of
 `(X_étale, 𝒪_X)` along the comparison with the small model of its site: a
@@ -260,7 +262,7 @@ abbrev modelRingedToposHom : RingedToposHom (modelTopos X) (smallEtaleRingedTopo
 
 /-- The sheaves of `𝒪_X`-modules on the model, the coefficients of `L_{X/Y}`. -/
 abbrev modelModules (X : AlgebraicSpaces B S hS) :=
-  Sheaf.targetModules.{u, u, u} (modelTopos X).J (modelTopos X).O
+  CategoryTheory.Sheaf.targetModules.{u, u, u} (modelTopos X).J (modelTopos X).O
 
 /-- **The canonical map `L_{X/Y} ⟶ NL_{X/Y}`** on the model, Tag 08US for the structure map of
 `modelRingedToposHom f`. Precomposition with it is
@@ -412,7 +414,7 @@ end Connecting
 section Flat
 
 variable {T : BigFppfOver B S hS} (g : X ⟶ schemeSpace T) (hflat : IsFlat B S hS g.hom)
-  (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
 
 omit [HasDerivedCategory.{t} (modelModules X)] in
 include hflat hT in
@@ -451,3 +453,4 @@ end Flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -74,11 +74,12 @@ product of Hom groups is the only place where preservation of countable products
 -/
 
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated Limits Opposite
 
 universe v u
 
@@ -214,7 +215,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated Limits Opposite
 
 universe v u
 
@@ -410,7 +411,7 @@ public theorem hom_into_isDerivedLimit_shortExact
     {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => F.obj (op n)] (K L : D)
-    (hK : Pretriangulated.IsDerivedLimit F K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     ∃ (t : DerivedLimitTriangle F K) (S : MilnorSequence L F K t),
       ∀ (G : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => G.obj (op n)] (M : D)
         (tG : DerivedLimitTriangle G M) (a : t.triangle ⟶ tG.triangle)
@@ -458,7 +459,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated Limits Opposite
 
 universe v u
 
@@ -471,7 +472,7 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Pread
 naturality. -/
 public theorem hom_into_isDerivedLimit_shortExact_basic
     (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => F.obj (op n)] (K L : D)
-    (hK : Pretriangulated.IsDerivedLimit F K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     ∃ (i : cokernel (Rlim.delta (shiftedHomSystem L F)) ⟶
         (preadditiveCoyoneda.obj (op L)).obj K)
       (q : (preadditiveCoyoneda.obj (op L)).obj K ⟶ limit (homSystem L F))
@@ -491,7 +492,7 @@ section
 
 noncomputable section
 
-open CategoryTheory Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory Limits _root_.CategoryTheory.Pretriangulated
 open CategoryTheory.Pretriangulated.Opposite
 
 namespace Rlim.Hom
@@ -667,7 +668,7 @@ Here `R¹ lim` is written as the cokernel of `1 - shift` on the product of the i
 public theorem shortExact_map_from_isHomotopyColimit
     {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    (F : ℕ ⥤ D) [HasCoproduct F.obj] (K L : D) (hK : IsHomotopyColimit F K) :
+    (F : ℕ ⥤ D) [HasCoproduct F.obj] (K L : D) (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
     let A₀ : ℕᵒᵖ ⥤ AddCommGrpCat.{v} := F.op ⋙ preadditiveYoneda.obj L
     let A₁ : ℕᵒᵖ ⥤ AddCommGrpCat.{v} := F.op ⋙ preadditiveYoneda.obj (L⟦(-1 : ℤ)⟧)
     let P₁ : AddCommGrpCat.{v} := ∏ᶜ fun n : ℕ ↦ A₁.obj (Opposite.op n)
@@ -698,7 +699,7 @@ the maps identified through a defining triangle is `shortExact_map_from_isHomoto
 public theorem exists_shortExact_map_from_isHomotopyColimit
     {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    (F : ℕ ⥤ D) [HasCoproduct F.obj] (K L : D) (hK : IsHomotopyColimit F K) :
+    (F : ℕ ⥤ D) [HasCoproduct F.obj] (K L : D) (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
     let A₀ : ℕᵒᵖ ⥤ AddCommGrpCat.{v} := F.op ⋙ preadditiveYoneda.obj L
     let A₁ : ℕᵒᵖ ⥤ AddCommGrpCat.{v} := F.op ⋙ preadditiveYoneda.obj (L⟦(-1 : ℤ)⟧)
     let P₁ : AddCommGrpCat.{v} := ∏ᶜ fun n : ℕ ↦ A₁.obj (Opposite.op n)
@@ -717,3 +718,4 @@ end Rlim.Hom
 end
 
 end
+end Stacks

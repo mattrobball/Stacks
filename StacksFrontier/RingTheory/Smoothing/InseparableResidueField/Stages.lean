@@ -45,7 +45,7 @@ module docstring there describes the whole development.
 
 namespace Stacks.Smoothing
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 /-! ### Freeness from a basis which works over two base fields -/
 

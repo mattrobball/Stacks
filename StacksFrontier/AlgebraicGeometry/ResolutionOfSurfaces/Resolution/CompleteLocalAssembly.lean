@@ -46,23 +46,25 @@ rings, which are isomorphic along the stalk maps of the normalization.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A chain of normalized blowups transports along an isomorphism of normal bases.** For an
 isomorphism `e : S ≅ S'` of normal schemes, a chain of normalized blowups of `S` is, up to an
 isomorphism of the total spaces commuting with `e`, a chain of normalized blowups of `S'`. Over a
 normal base the normalization step is an isomorphism, and each normalized blowup transports along
 an isomorphism of the scheme being blown up. -/
-theorem NormalizedBlowUpChain.exists_of_iso {S S' : Scheme.{u}} [IsNormal S] [IsNormal S']
+theorem NormalizedBlowUpChain.exists_of_iso {S S' : AlgebraicGeometry.Scheme.{u}} [IsNormal S] [IsNormal S']
     (e : S ≅ S')
     {hS : ∀ U : S.Opens, IsCompact (U : Set S) → (irreducibleComponents U).Finite}
     (hS' : ∀ U : S'.Opens, IsCompact (U : Set S') → (irreducibleComponents U).Finite)
-    {X : Scheme.{u}} {f : X ⟶ S} (hchain : NormalizedBlowUpChain S hS X f) :
-    ∃ (Z : Scheme.{u}) (q : Z ⟶ S'), NormalizedBlowUpChain S' hS' Z q ∧
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hchain : NormalizedBlowUpChain S hS X f) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ S'), NormalizedBlowUpChain S' hS' Z q ∧
       ∃ d : X ≅ Z, d.hom ≫ q = f ≫ e.hom := by
   induction hchain with
   | normalization hproper =>
@@ -87,30 +89,30 @@ theorem NormalizedBlowUpChain.exists_of_iso {S S' : Scheme.{u}} [IsNormal S] [Is
     obtain ⟨m, hm⟩ :=
       exists_isPullback_normalizedBlowUp_comap d.hom hZfin hX (d.hom x) hz x hx hideal
     have : IsIso m :=
-      (MorphismProperty.IsStableUnderBaseChange.isomorphisms Scheme).of_isPullback hm.flip
-        (show MorphismProperty.isomorphisms Scheme d.hom from inferInstance)
+      (MorphismProperty.IsStableUnderBaseChange.isomorphisms AlgebraicGeometry.Scheme).of_isPullback hm.flip
+        (show MorphismProperty.isomorphisms AlgebraicGeometry.Scheme d.hom from inferInstance)
     have hmw : m ≫ (Stacks.Blowup.normalizedBlowUp Z hZfin (d.hom x) hz ≫ q) =
         (Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f) ≫ e.hom := by
       rw [← Category.assoc, hm.w, Category.assoc, hd]
       simp only [Category.assoc]
-    have hproper' : IsProper ((Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f) ≫ e.hom) := by
+    have hproper' : AlgebraicGeometry.IsProper ((Stacks.Blowup.normalizedBlowUp X hX x hx ≫ f) ≫ e.hom) := by
       have := hproper
       infer_instance
     exact ⟨_, _, hchain.blowUp hZfin (d.hom x) hz
-      ((MorphismProperty.cancel_left_of_respectsIso (P := @IsProper) m _).mp (hmw ▸ hproper')),
+      ((MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper) m _).mp (hmw ▸ hproper')),
       asIso m, hmw⟩
 
 /-- **A resolution by normalized blowups transports along an isomorphism of normal schemes.** -/
-theorem HasResolutionByNormalizedBlowUps.of_iso {S S' : Scheme.{u}} [IsNormal S] [IsNormal S']
-    [IsLocallyNoetherian S'] (e : S ≅ S') (h : HasResolutionByNormalizedBlowUps S) :
+theorem HasResolutionByNormalizedBlowUps.of_iso {S S' : AlgebraicGeometry.Scheme.{u}} [IsNormal S] [IsNormal S']
+    [AlgebraicGeometry.IsLocallyNoetherian S'] (e : S ≅ S') (h : HasResolutionByNormalizedBlowUps S) :
     HasResolutionByNormalizedBlowUps S' := by
   obtain ⟨hS, X, f, hchain, hreg⟩ := h
   have hS' : ∀ U : S'.Opens, IsCompact (U : Set S') → (irreducibleComponents U).Finite :=
     finite_irreducibleComponents_of_smooth e.inv hS
   obtain ⟨Z, q, hchainZ, d, -⟩ := hchain.exists_of_iso e hS'
   refine ⟨hS', Z, q, hchainZ, ?_⟩
-  have : IsProper q := hchainZ.isProper
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian q
+  have : AlgebraicGeometry.IsProper q := hchainZ.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   exact isRegular_of_iso d.symm hreg
 
 /-- **A modification preserves dimension.** A modification of a locally Noetherian integral
@@ -118,12 +120,12 @@ scheme has the same dimension as its target: at most, by the dimension inequalit
 transcendence degree zero, the function fields being equal; at least, because a proper surjective
 morphism lifts specializations. -/
 @[sga "6 X 1.4" "(iv), special case"]
-theorem topologicalKrullDim_eq_of_isModification {X Y : Scheme.{u}} [IsIntegral Y]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsModification f) :
+theorem topologicalKrullDim_eq_of_isModification {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : IsModification f) :
     topologicalKrullDim X = topologicalKrullDim Y := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsProper f := hf.isProper
-  have : IsDominant f := hf.isBirational.isDominant
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsDominant f := hf.isBirational.isDominant
   refine le_antisymm ?_ ?_
   · let := (functionFieldMap f).toAlgebra
     have : Algebra.IsAlgebraic Y.functionField X.functionField := ⟨fun x => by
@@ -137,7 +139,7 @@ theorem topologicalKrullDim_eq_of_isModification {X Y : Scheme.{u}} [IsIntegral 
 
 /-- A point lies in the singular locus exactly when its image under an isomorphism does: the
 stalk maps of an isomorphism are isomorphisms of local rings. -/
-theorem mem_singularLocus_iff_of_isIso {X Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e] (x : X) :
+theorem mem_singularLocus_iff_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ⟶ Y) [IsIso e] (x : X) :
     e x ∈ singularLocus Y ↔ x ∈ singularLocus X := by
   simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
   refine not_congr ⟨fun h => ?_, fun h => ?_⟩
@@ -156,46 +158,46 @@ with its normalization), which is a resolution of singularities of `X`
 (`AlgebraicGeometry.exists_resolution_of_hasResolutionByNormalizedBlowUps`); composed with the
 modification `f` it is a resolution of `Spec A`. -/
 theorem exists_isResolution_of_isModification_of_singularLocus (A : Type u) [CommRing A]
-    [IsNoetherianRing A] [IsDomain A] {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A))
+    [IsNoetherianRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (hf : IsModification f) (hdimA : ringKrullDim A = 2)
     (hsing : (singularLocus X).Finite)
     (hloc : ∀ x ∈ singularLocus X,
-      HasResolutionByNormalizedBlowUps (Spec (.of (X.presheaf.stalk x)))) :
-    ∃ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of A)), IsResolution g := by
-  have : IsIntegral X := hf.source_isIntegral
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of (X.presheaf.stalk x)))) :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution g := by
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have hX := finite_irreducibleComponents_of_isCompact X
   have hdim : topologicalKrullDim X = 2 := by
     rw [topologicalKrullDim_eq_of_isModification f hf, ← hdimA]
     exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A
   have hiso := Scheme.isIso_normalization_of_isNormal X hX
   set ν := Scheme.normalization X hX
-  have hsingN : (singularLocus (X.normalizationScheme hX)).Finite := by
-    rw [show singularLocus (X.normalizationScheme hX) = ν ⁻¹' singularLocus X from
+  have hsingN : (singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme X hX))).Finite := by
+    rw [show singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) = ν ⁻¹' singularLocus X from
       Set.ext fun y => (mem_singularLocus_iff_of_isIso ν y).symm]
     exact hsing.preimage ν.isEmbedding.injective.injOn
-  have hlocN : ∀ y : X.normalizationScheme hX, y ∈ singularLocus (X.normalizationScheme hX) →
+  have hlocN : ∀ y : (AlgebraicGeometry.Scheme.normalizationScheme X hX), y ∈ singularLocus ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) →
       HasResolutionByNormalizedBlowUps
-        (Spec (.of ((X.normalizationScheme hX).presheaf.stalk y))) := by
+        (AlgebraicGeometry.Spec (.of (((AlgebraicGeometry.Scheme.normalizationScheme X hX)).presheaf.stalk y))) := by
     intro y hy
     have hx := (mem_singularLocus_iff_of_isIso ν y).mpr hy
-    have : IsNormal (X.normalizationScheme hX) := Scheme.isNormal_normalizationScheme X hX
-    have : IsLocallyNoetherian (X.normalizationScheme hX) :=
-      LocallyOfFiniteType.isLocallyNoetherian ν
-    have : Flat (X.fromSpecStalk (ν y)) := flat_fromSpecStalk X (ν y)
-    have : Flat ((X.normalizationScheme hX).fromSpecStalk y) :=
-      flat_fromSpecStalk (X.normalizationScheme hX) y
-    have hn1 : IsNormal (Spec (.of (X.presheaf.stalk (ν y)))) :=
+    have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) := Scheme.isNormal_normalizationScheme X hX
+    have : AlgebraicGeometry.IsLocallyNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ν
+    have : AlgebraicGeometry.Flat (X.fromSpecStalk (ν y)) := flat_fromSpecStalk X (ν y)
+    have : AlgebraicGeometry.Flat (((AlgebraicGeometry.Scheme.normalizationScheme X hX)).fromSpecStalk y) :=
+      flat_fromSpecStalk ((AlgebraicGeometry.Scheme.normalizationScheme X hX)) y
+    have hn1 : IsNormal (AlgebraicGeometry.Spec (.of (X.presheaf.stalk (ν y)))) :=
       isNormal_of_flat_preimmersion (X.fromSpecStalk (ν y))
-    have : IsNormal (Spec (.of ((X.normalizationScheme hX).presheaf.stalk y))) :=
-      isNormal_of_flat_preimmersion ((X.normalizationScheme hX).fromSpecStalk y)
-    have : IsLocallyNoetherian (Spec (.of ((X.normalizationScheme hX).presheaf.stalk y))) :=
-      isLocallyNoetherian_Spec.mpr inferInstance
+    have : IsNormal (AlgebraicGeometry.Spec (.of (((AlgebraicGeometry.Scheme.normalizationScheme X hX)).presheaf.stalk y))) :=
+      isNormal_of_flat_preimmersion (((AlgebraicGeometry.Scheme.normalizationScheme X hX)).fromSpecStalk y)
+    have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (((AlgebraicGeometry.Scheme.normalizationScheme X hX)).presheaf.stalk y))) :=
+      AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
     exact @HasResolutionByNormalizedBlowUps.of_iso _ _ hn1 _ _
-      (Scheme.Spec.mapIso (asIso (ν.stalkMap y)).op).symm (hloc (ν y) hx)
+      (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (ν.stalkMap y)).op).symm (hloc (ν y) hx)
   have hres := hasResolutionByNormalizedBlowUps_of_local X hX hdim inferInstance hsingN hlocN
   obtain ⟨Z, g, hg⟩ := exists_resolution_of_hasResolutionByNormalizedBlowUps X hdim hres
   exact ⟨Z, g ≫ f, hg.isModification.comp hf, hg.source_isRegular⟩
@@ -212,3 +214,4 @@ theorem isReductionToRationalSingularitiesPossible_of_definesRationalSingularity
   simp
 
 end AlgebraicGeometry
+end Stacks

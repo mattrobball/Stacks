@@ -55,7 +55,7 @@ universe u
 
 /-- **The structure map of a localization of a field at a prime is surjective**: every element of
 the localization is a fraction with invertible denominator. -/
-theorem IsLocalization.AtPrime.surjective_algebraMap_of_field {R : Type*} [Field R]
+theorem _root_.Stacks.IsLocalization.AtPrime.surjective_algebraMap_of_field {R : Type*} [Field R]
     (S : Type*) [CommRing S] [Algebra R S] (p : Ideal R) [p.IsPrime]
     [IsLocalization.AtPrime S p] : Function.Surjective (algebraMap R S) := by
   intro y
@@ -69,12 +69,12 @@ theorem IsLocalization.AtPrime.surjective_algebraMap_of_field {R : Type*} [Field
 
 /-- **The residue field of a field at a prime is the field itself**, in the sense that the
 structure map onto it is surjective. -/
-theorem Ideal.surjective_algebraMap_residueField_of_field {R : Type*} [Field R]
+theorem _root_.Stacks.Ideal.surjective_algebraMap_residueField_of_field {R : Type*} [Field R]
     (p : Ideal R) [p.IsPrime] : Function.Surjective (algebraMap R p.ResidueField) := by
   rw [IsScalarTower.algebraMap_eq R (Localization.AtPrime p) p.ResidueField]
   simp only [RingHom.coe_comp]
   refine Function.Surjective.comp ?_
-    (IsLocalization.AtPrime.surjective_algebraMap_of_field _ p)
+    (Stacks.IsLocalization.AtPrime.surjective_algebraMap_of_field _ p)
   rw [IsLocalRing.ResidueField.algebraMap_eq]
   exact Ideal.Quotient.mk_surjective
 
@@ -82,7 +82,7 @@ namespace AlgebraicGeometry
 
 /-- **Every element of the residue field of a point of `Spec k`, for `k` a field, is the class of
 a constant.** -/
-theorem surjective_residue_germ_Spec_of_field {R : Type u} [Field R]
+theorem _root_.Stacks.AlgebraicGeometry.surjective_residue_germ_Spec_of_field {R : Type u} [Field R]
     (x : Spec (CommRingCat.of R)) :
     Function.Surjective fun r : R =>
       ((Spec (CommRingCat.of R)).residue x).hom
@@ -92,7 +92,7 @@ theorem surjective_residue_germ_Spec_of_field {R : Type u} [Field R]
   have : x.asIdeal.IsPrime := x.isPrime
   have h := (CategoryTheory.ConcreteCategory.bijective_of_isIso
     (Scheme.Spec.residueFieldIso (CommRingCat.of R) x).inv).2.comp
-    (Ideal.surjective_algebraMap_residueField_of_field x.asIdeal)
+    (Stacks.Ideal.surjective_algebraMap_residueField_of_field x.asIdeal)
   exact fun y => let ⟨r, hr⟩ := h y
     ⟨r, (CategoryTheory.ConcreteCategory.congr_hom
       (Scheme.Spec.algebraMap_residueFieldIso_inv (CommRingCat.of R) x) r).symm.trans hr⟩
@@ -103,14 +103,14 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
 open Stacks.ImmersionEvaluationSurjective in
 /-- **At a closed point of a scheme locally of finite type over an algebraically closed field
 the residue field is the base field**: every residue is the residue of a constant. -/
-theorem surjective_residue_baseGerm [LocallyOfFiniteType f] {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.surjective_residue_baseGerm [LocallyOfFiniteType f] {x : X}
     (hx : IsClosed ({x} : Set X)) :
     Function.Surjective fun c : k => X.residue x (baseGerm f x c) := by
   have : LocallyOfFiniteType (f ≫ 𝟙 (Spec (CommRingCat.of k))) := by
     rw [Category.comp_id]; infer_instance
-  have : IsIso (f.residueFieldMap x) := isIso_residueFieldMap_of_isClosed f (𝟙 _) x hx
+  have : IsIso (f.residueFieldMap x) := Stacks.AlgebraicGeometry.isIso_residueFieldMap_of_isClosed f (𝟙 _) x hx
   have h := (CategoryTheory.ConcreteCategory.bijective_of_isIso (f.residueFieldMap x)).2.comp
-    (surjective_residue_germ_Spec_of_field (f x))
+    (Stacks.AlgebraicGeometry.surjective_residue_germ_Spec_of_field (f x))
   exact fun y => let ⟨c, hc⟩ := h y
     ⟨c, (Scheme.evaluation_naturality_apply f (V := ⊤) x trivial _).symm.trans hc⟩
 
@@ -118,10 +118,10 @@ open Stacks.ImmersionEvaluationSurjective in
 /-- **A closed point of a scheme locally of finite type over an algebraically closed field is
 `k`-rational**, in the form the evaluation statement consumes: every element of the stalk agrees
 with a constant modulo the maximal ideal. -/
-theorem exists_sub_baseGerm_mem_maximalIdeal [LocallyOfFiniteType f] {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.exists_sub_baseGerm_mem_maximalIdeal [LocallyOfFiniteType f] {x : X}
     (hx : IsClosed ({x} : Set X)) (a : X.presheaf.stalk x) :
     ∃ c : k, a - baseGerm f x c ∈ maximalIdeal (X.presheaf.stalk x) := by
-  obtain ⟨c, hc⟩ := surjective_residue_baseGerm f hx (X.residue x a)
+  obtain ⟨c, hc⟩ := Stacks.AlgebraicGeometry.surjective_residue_baseGerm f hx (X.residue x a)
   refine ⟨c, ?_⟩
   rw [← IsLocalRing.residue_eq_zero_iff]
   change X.residue x (a - baseGerm f x c) = 0

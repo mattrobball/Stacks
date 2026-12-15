@@ -17,6 +17,7 @@ maps out of `B̂₁` agreeing on `B₁` are equal (`Crystalline.completedAlgHom_
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -26,7 +27,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -34,14 +35,14 @@ namespace Crystalline
 
 section Completion
 
-variable (p : ℕ) [Fact p.Prime] (A : Type u) [CommRing A] [Algebra (IntegersAtPrime p) A]
+variable (p : ℕ) [Fact p.Prime] (A : Type u) [CommRing A] [Algebra (DividedPowers.IntegersAtPrime p) A]
   {B₁ : Type u} [CommRing B₁] [Algebra A B₁] {J₁ : Ideal B₁} (h₁ : DividedPowers J₁)
   (hp₁ : IsNilpotent (Ideal.Quotient.mk J₁ (p : B₁)))
   {B₂ : Type u} [CommRing B₂] [Algebra A B₂] {J₂ : Ideal B₂} (h₂ : DividedPowers J₂)
   (hp₂ : IsNilpotent (Ideal.Quotient.mk J₂ (p : B₂)))
 
-local notation "B̂₁" => AdicCompletion (pAdicIdeal (A := B₁) p) B₁
-local notation "B̂₂" => AdicCompletion (pAdicIdeal (A := B₂) p) B₂
+local notation "B̂₁" => AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁
+local notation "B̂₂" => AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂
 
 omit [Fact (Nat.Prime p)] in
 /-- **Two ring maps out of `B̂₁` into a `p`-adic completion agreeing on `B₁` are equal.** -/
@@ -51,7 +52,7 @@ theorem completedRingHom_ext {φ ψ : B̂₁ →+* B̂₂}
     (g := ψ.toAddMonoidHom) h
   exact RingHom.ext fun x ↦ DFunLike.congr_fun this x
 
-omit [Fact (Nat.Prime p)] [Algebra (IntegersAtPrime p) A] in
+omit [Fact (Nat.Prime p)] [Algebra (DividedPowers.IntegersAtPrime p) A] in
 /-- **Two algebra maps out of `B̂₁` into a `p`-adic completion agreeing on `B₁` are equal.** -/
 theorem completedAlgHom_ext {φ ψ : B̂₁ →ₐ[A] B̂₂}
     (h : ∀ b, φ (AdicCompletion.of _ B₁ b) = ψ (AdicCompletion.of _ B₁ b)) : φ = ψ :=
@@ -63,12 +64,12 @@ theorem exists_completedDPAlgHom (f : B₁ →ₐ[A] B̂₂)
     ∃ φ : B̂₁ →ₐ[A] B̂₂,
       IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
         φ.toRingHom ∧ ∀ b, φ (AdicCompletion.of _ B₁ b) = f b := by
-  let : Algebra (IntegersAtPrime p) B₁ :=
-    ((algebraMap A B₁).comp (algebraMap (IntegersAtPrime p) A)).toAlgebra
-  let : Algebra (IntegersAtPrime p) B̂₂ :=
-    ((algebraMap A B̂₂).comp (algebraMap (IntegersAtPrime p) A)).toAlgebra
-  obtain ⟨g, hg⟩ := exists_dPMorphism_from_completion J₁ h₁ (completionIdeal J₂ p hp₂)
-    (completionDividedPowers p h₂ hp₂) p hp₁ (isNilpotent_mk_completionIdeal J₂ p hp₂)
+  let : Algebra (DividedPowers.IntegersAtPrime p) B₁ :=
+    ((algebraMap A B₁).comp (algebraMap (DividedPowers.IntegersAtPrime p) A)).toAlgebra
+  let : Algebra (DividedPowers.IntegersAtPrime p) B̂₂ :=
+    ((algebraMap A B̂₂).comp (algebraMap (DividedPowers.IntegersAtPrime p) A)).toAlgebra
+  obtain ⟨g, hg⟩ := DividedPowers.exists_dPMorphism_from_completion J₁ h₁ (DividedPowers.completionIdeal J₂ p hp₂)
+    (completionDividedPowers p h₂ hp₂) p hp₁ (DividedPowers.isNilpotent_mk_completionIdeal J₂ p hp₂)
     ⟨f.toRingHom, hf.ideal_comp, hf.dpow_comp⟩
   have hgof : ∀ b, g (AdicCompletion.of _ B₁ b) = f b := fun b ↦ by
     have := congrArg (fun r : B₁ →+* B̂₂ ↦ r b) hg
@@ -110,3 +111,4 @@ end Completion
 end Crystalline
 
 end
+end Stacks

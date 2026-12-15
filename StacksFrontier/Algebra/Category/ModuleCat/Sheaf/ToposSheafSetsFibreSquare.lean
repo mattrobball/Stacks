@@ -49,7 +49,7 @@ theorem isPullback_terminal_of_sections {M A B : Sheaf J (Type w)} (k : M ⟶ A)
     (z : ⊤_ (Sheaf J (Type w)) ⟶ B) (hcomm : k ≫ g = terminal.from M ≫ z)
     (hinj : ∀ (U : Cᵒᵖ) (m m' : M.obj.obj U), k.hom.app U m = k.hom.app U m' → m = m')
     (hsurj : ∀ (U : Cᵒᵖ) (a : A.obj.obj U),
-      g.hom.app U a = z.hom.app U (Sheaf.terminalSheafSection J U) →
+      g.hom.app U a = z.hom.app U (CategoryTheory.Sheaf.terminalSheafSection J U) →
         ∃ m : M.obj.obj U, k.hom.app U m = a) :
     IsPullback k (terminal.from M) g z := by
   classical
@@ -59,7 +59,7 @@ theorem isPullback_terminal_of_sections {M A B : Sheaf J (Type w)} (k : M ⟶ A)
     refine hsurj U _ ?_
     have h : g.hom.app U (s.fst.hom.app U x) = z.hom.app U (s.snd.hom.app U x) :=
       congrArg (fun q : s.pt ⟶ B ↦ q.hom.app U x) s.condition
-    exact h.trans (congrArg (z.hom.app U) (Sheaf.eq_terminalSheafSection _))
+    exact h.trans (congrArg (z.hom.app U) (CategoryTheory.Sheaf.eq_terminalSheafSection _))
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hcomm
     (fun s ↦ ⟨{ app := fun U ↦ ↾fun x ↦ (key s U x).choose
                 naturality := by
@@ -72,10 +72,10 @@ theorem isPullback_terminal_of_sections {M A B : Sheaf J (Type w)} (k : M ⟶ A)
                     (key s U x).choose_spec, NatTrans.naturality_apply s.fst.hom p x] }⟩)
     (fun s ↦ ?_) (fun s ↦ Subsingleton.elim (α := s.pt ⟶ ⊤_ (Sheaf J (Type w))) _ _)
     (fun s m hfst _ ↦ ?_))
-  · refine Sheaf.hom_ext_sections fun U x ↦ ?_
+  · refine CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ ?_
     change k.hom.app U ((key s U x).choose) = s.fst.hom.app U x
     exact (key s U x).choose_spec
-  · refine Sheaf.hom_ext_sections fun U x ↦ ?_
+  · refine CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ ?_
     change m.hom.app U x = (key s U x).choose
     refine hinj U _ _ ?_
     rw [(key s U x).choose_spec]

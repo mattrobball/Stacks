@@ -54,15 +54,17 @@ algebraic space.
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of presheaves which is representable by objects of the site and surjective
 after every represented base change is surjective on points.** A point of the target is a
@@ -107,8 +109,8 @@ theorem exists_affine_etale_charts_of_isAlgebraicSpaceULift
     (hX : Space.IsAlgebraicSpaceULift.{u + 1} B S hS X) :
     ∃ (I : Type (u + 1)) (U₀ : I → BigFppfOver B S hS)
       (u₀ : ∀ k, uliftYoneda.{u + 1}.obj (U₀ k) ⟶ X),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (U₀ k))) ∧
-      (∀ k, Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) (u₀ k)) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U₀ k))) ∧
+      (∀ k, Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) (u₀ k)) ∧
       ∀ x : Space.pointsULift.{u + 1} B S hS X,
         ∃ (k : I) (z : Space.pointsULift.{u + 1} B S hS (uliftYoneda.{u + 1}.obj (U₀ k))),
           Space.pointsMapULift B S hS _ (u₀ k) z = x := by
@@ -119,10 +121,10 @@ theorem exists_affine_etale_charts_of_isAlgebraicSpaceULift
   let V (i : c.I₀) : BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (c.f i ≫ B.inclusion.map U.hom) : B.obj (hc i) ⟶ B.obj hS)
   let π (i : c.I₀) : V i ⟶ U := Over.homMk (ObjectProperty.homMk (c.f i)) rfl
-  have hπet (i : c.I₀) : Etale ((BigFppfOver.toScheme B S hS).map (π i)) :=
-    inferInstanceAs (Etale (c.f i))
+  have hπet (i : c.I₀) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (π i)) :=
+    inferInstanceAs (AlgebraicGeometry.Etale (c.f i))
   refine ⟨ULift.{u + 1} c.I₀, fun k ↦ V k.down, fun k ↦ uliftYoneda.{u + 1}.map (π k.down) ≫ f,
-    fun k ↦ inferInstanceAs (IsAffine (c.X k.down)), fun k ↦ ?_, fun x ↦ ?_⟩
+    fun k ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (c.X k.down)), fun k ↦ ?_, fun x ↦ ?_⟩
   · exact MorphismProperty.comp_mem _ _ _
       (Space.relative_uliftYoneda_map B S hS _ _ (hπet k.down)) hfe
   · obtain ⟨pU, hpU⟩ := surjective_pointsMapULift_of_relative_surjective B S hS f hfs x
@@ -147,9 +149,9 @@ variable {Λ : Type*} [Preorder Λ] (E : Λ ⥤ FppfSheaf B S hS)
 represented by an affine object of the site
 (`AlgebraicGeometry.FormalSpace.exists_isAffine_iso_thickeningChart_obj`). -/
 theorem isAffineFormalAlgebraicSpace_thickeningChart_obj
-    {U₀ : BigFppfOver B S hS} (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    {U₀ : BigFppfOver B S hS} (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (u₀ : uliftYoneda.{u + 1}.obj U₀ ⟶ (E.obj o).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) (j : Λ) :
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) (j : Λ) :
     IsAffineFormalAlgebraicSpace B S hS
       ((thickeningChart B S hS E hthick o ho u₀ halg hu₀).obj j) := by
   obtain ⟨T, hT, ⟨e⟩⟩ :=
@@ -168,10 +170,10 @@ change of the corresponding transition of `E` (the transported charts are equifi
 `E`), read along the sheafified Yoneda embedding as Stacks 0GVM asks. -/
 theorem relative_isThickening_thickeningChart_map
     {C₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (u₀ : C₀ ⟶ (E.obj o).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀) ⦃i j : Λ⦄ (g : i ⟶ j) :
-    MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀) ⦃i j : Λ⦄ (g : i ⟶ j) :
+    MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
       ((thickeningChart B S hS E hthick o ho u₀ halg hu₀).map g) := by
   let J := BigFppfOver.topology B S hS
@@ -179,15 +181,15 @@ theorem relative_isThickening_thickeningChart_map
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have h1 : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
       (F.map ((thickeningChart B S hS E hthick o ho u₀ halg hu₀).map g)) :=
     MorphismProperty.of_isPullback
       ((thickeningChartπ_equifibered B S hS E hthick o ho u₀ halg hu₀ g).map F).flip (hthick g)
-  exact (Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) F _ _).mp
+  exact (Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) F _ _).mp
     (relative_of_natIso (sheafifiedYonedaPresheafIso B S hS).symm _ _ h1)
 
 include hthick in
@@ -201,16 +203,16 @@ for representable étale families
 concludes. -/
 theorem isLocallySurjective_sigmaDesc_thickeningChartπ_app
     {I : Type (u + 1)} (U₀ : I → BigFppfOver B S hS)
-    (hU₀ : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (U₀ k)))
+    (hU₀ : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U₀ k)))
     (u₀ : ∀ k, uliftYoneda.{u + 1}.obj (U₀ k) ⟶ (E.obj o).obj)
-    (hu₀ : ∀ k, Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) (u₀ k))
+    (hu₀ : ∀ k, Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) (u₀ k))
     (hpts : ∀ x : Space.pointsULift.{u + 1} B S hS (E.obj o).obj,
       ∃ (k : I) (z : Space.pointsULift.{u + 1} B S hS (uliftYoneda.{u + 1}.obj (U₀ k))),
         Space.pointsMapULift B S hS _ (u₀ k) z = x)
     (j : Λ) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     Sheaf.IsLocallySurjective
-      (Sigma.desc fun k ↦ (thickeningChartπ B S hS E hthick o ho (u₀ k) halg (hu₀ k)).app j) := by
+      (Limits.Sigma.desc fun k ↦ (thickeningChartπ B S hS E hthick o ho (u₀ k) halg (hu₀ k)).app j) := by
   refine isLocallySurjective_sigmaDesc_of_jointly_surjective_points B S hS _
     (fun k ↦ isAffineFormalAlgebraicSpace_thickeningChart_obj B S hS E hthick o ho halg
       (hU₀ k) (u₀ k) (hu₀ k) j)
@@ -221,20 +223,20 @@ theorem isLocallySurjective_sigmaDesc_thickeningChartπ_app
       (E.map (homOfLE (ho j))).hom :=
     MorphismProperty.relative_monotone (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
       (P := MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (fun _ _ _ hf ↦ ⟨hf.2⟩) _ (hthick _)
   obtain ⟨x₀, hx₀⟩ := surjective_pointsMapULift_presheaf_of_relative_surjective B S hS _ hsurj x
   obtain ⟨k, z, hz⟩ := hpts x₀
-  refine ⟨k, Space.pointsMapULift B S hS _ (monoPushforward.unit _ (u₀ k)) z, ?_⟩
+  refine ⟨k, Space.pointsMapULift B S hS _ (CategoryTheory.monoPushforward.unit _ (u₀ k)) z, ?_⟩
   calc Space.pointsMapULift B S hS _
           ((thickeningChartπ B S hS E hthick o ho (u₀ k) halg (hu₀ k)).app j).hom
-          (Space.pointsMapULift B S hS _ (monoPushforward.unit _ (u₀ k)) z)
-      = Space.pointsMapULift B S hS _ (monoPushforward.unit _ (u₀ k) ≫
-          monoPushforward.π (E.map (homOfLE (ho j))).hom (u₀ k)) z := by
+          (Space.pointsMapULift B S hS _ (CategoryTheory.monoPushforward.unit _ (u₀ k)) z)
+      = Space.pointsMapULift B S hS _ (CategoryTheory.monoPushforward.unit _ (u₀ k) ≫
+          CategoryTheory.monoPushforward.π (E.map (homOfLE (ho j))).hom (u₀ k)) z := by
         rw [Space.pointsMapULift_comp, thickeningChartπ_app_hom]; rfl
     _ = Space.pointsMapULift B S hS _ (E.map (homOfLE (ho j))).hom
           (Space.pointsMapULift B S hS _ (u₀ k) z) := by
-        rw [monoPushforward.unit_π, Space.pointsMapULift_comp]; rfl
+        rw [CategoryTheory.monoPushforward.unit_π, Space.pointsMapULift_comp]; rfl
     _ = x := by rw [hz, hx₀]
 
 section Colimit
@@ -250,9 +252,9 @@ variable {Λ : Type (u + 1)} [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ 
 0GVM), as soon as it maps to a sheaf satisfying the set-theoretic condition of Stacks 0AIS by a
 morphism representable by algebraic spaces. -/
 theorem isAffineFormalAlgebraicSpace_colimit_thickeningChart
-    {U₀ : BigFppfOver B S hS} (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    {U₀ : BigFppfOver B S hS} (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (u₀ : uliftYoneda.{u + 1}.obj U₀ ⟶ (E.obj o).obj)
-    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@Etale) u₀)
+    (hu₀ : Space.HasSchemePropertyULift.{u + 1} B S hS (@AlgebraicGeometry.Etale) u₀)
     {Z : FppfSheaf B S hS} (hZset : SatisfiesSetTheoreticCondition B S hS Z)
     (Φ : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
@@ -275,3 +277,4 @@ end Colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

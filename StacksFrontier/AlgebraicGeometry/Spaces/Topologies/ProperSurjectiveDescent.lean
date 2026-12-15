@@ -52,9 +52,10 @@ granted it for proper surjective morphisms *of schemes* of the site.
 * [Stacks Project, Tag 0GFT](https://stacks.math.columbia.edu/tag/0GFT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t w v v' u u'
 
@@ -77,6 +78,7 @@ theorem Presieve.isSeparatedFor_of_cover {C : Type u} [Category.{v} C] (P : Cᵒ
     h₂ _ hb]
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
   (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
@@ -92,14 +94,14 @@ def IsHomSeparatedFor {S : C} (R : Sieve S) : Prop :=
 variable {F} in
 /-- A prestack for a sieve is separated for it. -/
 theorem IsPrestackFor.isHomSeparatedFor {S : C} {R : Sieve S} (h : F.IsPrestackFor R.arrows) :
-    F.IsHomSeparatedFor R :=
+    (Pseudofunctor.IsHomSeparatedFor F R) :=
   fun _ M N a ↦ ((F.isPrestackFor_iff_isSheafFor' R).mp h M N a).isSeparatedFor
 
 /-- **Separatedness for a sieve is local on the base.** -/
 theorem isHomSeparatedFor_of_cover {Y : C} {I : Type t} {Z : I → C} (g : ∀ i, Z i ⟶ Y)
     (R : Sieve Y) (hg : F.IsPrestackFor (Sieve.ofArrows Z g).arrows)
-    (hloc : ∀ i, F.IsHomSeparatedFor (R.pullback (g i))) :
-    F.IsHomSeparatedFor R := by
+    (hloc : ∀ i, (Pseudofunctor.IsHomSeparatedFor F (R.pullback (g i)))) :
+    (Pseudofunctor.IsHomSeparatedFor F R) := by
   intro S₀ M N a
   have h := (F.isPrestackFor_iff_isSheafFor' _).mp hg M N a
   refine Presieve.isSeparatedFor_of_cover (F.presheafHom M N)
@@ -122,13 +124,13 @@ theorem isPrestackFor_of_cover_of_isHomSeparatedFor {Y : C} {I : Type t} {Z : I 
     (hg' : ∀ {T : C} (t : T ⟶ Y), F.IsPrestackFor
       ((Sieve.ofArrows Z g).pullback t).arrows)
     (hloc : ∀ i, F.IsPrestackFor (R.pullback (g i)).arrows)
-    (hpair : ∀ i j, F.IsHomSeparatedFor (R.pullback (sq i j).p)) :
+    (hpair : ∀ i j, (Pseudofunctor.IsHomSeparatedFor F (R.pullback (sq i j).p))) :
     F.IsPrestackFor R.arrows := by
   rw [F.isPrestackFor_iff_isSheafFor]
   intro M N
   apply Presieve.isSheafFor_of_cover (F.presheafHom M N)
     (fun i ↦ (Over.homMk (g i) : Over.mk (g i) ⟶ Over.mk (𝟙 Y)))
-    (fun i j ↦ (sq i j).over)
+    (fun i j ↦ (Limits.ChosenPullback.over (sq i j)))
   · rw [Presieve.isSheafFor_iff_generate]
     have h := (F.isPrestackFor_iff_isSheafFor' _).mp hg M N (𝟙 Y)
     convert h using 1
@@ -161,7 +163,7 @@ contained in `R`, and `R₁` restricted along every arrow of `R` is a sieve for 
 separated, then `F` is a prestack for `R`. -/
 theorem isPrestackFor_of_le {Y : C} {R₁ R : Sieve Y} (hle : R₁ ≤ R)
     (h₁ : F.IsPrestackFor R₁.arrows)
-    (hsep : ∀ ⦃T : C⦄ (t : T ⟶ Y), R t → F.IsHomSeparatedFor (R₁.pullback t)) :
+    (hsep : ∀ ⦃T : C⦄ (t : T ⟶ Y), R t → (Pseudofunctor.IsHomSeparatedFor F (R₁.pullback t))) :
     F.IsPrestackFor R.arrows := by
   rw [F.isPrestackFor_iff_isSheafFor]
   intro M N
@@ -178,8 +180,9 @@ end Pseudofunctor
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The scheme case of full faithfulness of descent along a proper surjection.** For every
 morphism `m : W ⟶ V` of the big fppf site of `S` whose underlying morphism of schemes is proper
@@ -213,7 +216,7 @@ include hg in
 étale covering. -/
 theorem isPrestackFor_ofArrows_of_isEtaleCovering :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor (Sieve.ofArrows Ycov g).arrows :=
-  Pseudofunctor.isPrestackFor_of_equivalence _ g
+  CategoryTheory.Pseudofunctor.isPrestackFor_of_equivalence _ g
     (SpacesEtale.isEquivalence_toDescentData_spacesEtalePseudofunctor_of_isEtaleCovering
       B S hS Ycov g hg)
 
@@ -224,7 +227,7 @@ theorem isPrestackFor_ofArrows_pullback_of_isEtaleCovering
     {T : AlgebraicSpaces B S hS} (t : T ⟶ X) :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor
       ((Sieve.ofArrows Ycov g).pullback t).arrows :=
-  Pseudofunctor.isPrestackFor_pullback_of_equivalence _ g t
+  CategoryTheory.Pseudofunctor.isPrestackFor_pullback_of_equivalence _ g t
     (fun i ↦ (spacesChosenPullback B S hS t (g i)).pullback)
     (fun i ↦ (spacesChosenPullback B S hS t (g i)).p₁)
     (fun i ↦ (spacesChosenPullback B S hS t (g i)).p₂)
@@ -237,22 +240,22 @@ end Cover
 the pseudofunctor of spaces-étale inverse images is a prestack after restriction along every
 morphism from an affine scheme of the site is a sieve for which it is a prestack. -/
 theorem isPrestackFor_of_forall_affine {X : AlgebraicSpaces B S hS} (R : Sieve X)
-    (h : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (h : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ b : schemeSpace U ⟶ X,
         (spacesEtalePseudofunctor B S hS).IsPrestackFor (R.pullback b).arrows) :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor R.arrows := by
   have hsep : ∀ {T : AlgebraicSpaces B S hS} (p : T ⟶ X),
-      (spacesEtalePseudofunctor B S hS).IsHomSeparatedFor (R.pullback p) := by
+      (CategoryTheory.Pseudofunctor.IsHomSeparatedFor (spacesEtalePseudofunctor B S hS) (R.pullback p)) := by
     intro T p
     obtain ⟨W, c, hWaff, -, -, hcov⟩ := exists_isEtaleCovering_affine B S hS T.obj T.property
-    refine Pseudofunctor.isHomSeparatedFor_of_cover _
+    refine CategoryTheory.Pseudofunctor.isHomSeparatedFor_of_cover _
       (fun x ↦ (ObjectProperty.homMk (c x) : schemeSpace (W x) ⟶ T)) _
       (isPrestackFor_ofArrows_of_isEtaleCovering _ hcov) fun x ↦ ?_
     rw [← Sieve.pullback_comp]
-    exact (h (W x) (hWaff x) _).isHomSeparatedFor
+    exact (CategoryTheory.Pseudofunctor.IsPrestackFor.isHomSeparatedFor (h (W x) (hWaff x) _))
   obtain ⟨W, b, hWaff, -, -, hcov⟩ := exists_isEtaleCovering_affine B S hS X.obj X.property
   let g : ∀ x, schemeSpace (W x) ⟶ X := fun x ↦ ObjectProperty.homMk (b x)
-  exact Pseudofunctor.isPrestackFor_of_cover_of_isHomSeparatedFor _ g
+  exact CategoryTheory.Pseudofunctor.isPrestackFor_of_cover_of_isHomSeparatedFor _ g
     (fun i j ↦ spacesChosenPullback B S hS (g i) (g j)) R
     (isPrestackFor_ofArrows_of_isEtaleCovering g hcov)
     (fun t ↦ isPrestackFor_ofArrows_pullback_of_isEtaleCovering g hcov t)
@@ -329,7 +332,7 @@ theorem isPrestackFor_ofArrows_pullback_of_isProper_of_isAffine
     (H : ProperSurjectivePrestackOverSchemes B S hS)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hp : IsProper B S hS f.hom) (hs : IsSurjective B S hS f.hom)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (b : schemeSpace U ⟶ X) :
     (spacesEtalePseudofunctor B S hS).IsPrestackFor
       ((Sieve.ofArrows (fun _ : Unit ↦ Y) (fun _ ↦ f)).pullback b).arrows := by
@@ -355,32 +358,32 @@ theorem isPrestackFor_ofArrows_pullback_of_isProper_of_isAffine
   have hmProper : _root_.AlgebraicGeometry.IsProper
       ((BigFppfOver.toScheme B S hS).map m) := by
     have hpre : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m) := by
       rw [hm]
       exact (presheaf_isProper_iff B S hS (ρ ≫ q.hom)
         (isAlgebraicSpace_yoneda B S hS V) (isAlgebraicSpace_yoneda B S hS U)
         (by rw [← hm]; exact Functor.relativelyRepresentable.map yoneda m)).mp hcompProper
     exact MorphismProperty.of_relative_map (F := yoneda) (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) hpre
   have hmSurj : _root_.AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map m) := by
     have hpre : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map m) := by
       rw [hm]
       exact (presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U) V (ρ ≫ q.hom)).mpr hcompSurj
     exact MorphismProperty.of_relative_map (F := yoneda) (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) hpre
   let φ : schemeSpace V ⟶ schemeSpace U := schemeSpaceMap m
   have hφ : φ = (ObjectProperty.homMk ρ : schemeSpace V ⟶ Qs) ≫ q :=
     ObjectProperty.hom_ext _ hm
   have hrep : RepresentablyProperSurjective B S hS φ.hom :=
     representablyProperSurjective_yoneda_map B S hS m hmProper hmSurj
-  refine Pseudofunctor.isPrestackFor_of_le _ (R₁ := Sieve.ofArrows (fun _ : Unit ↦ _)
+  refine CategoryTheory.Pseudofunctor.isPrestackFor_of_le _ (R₁ := Sieve.ofArrows (fun _ : Unit ↦ _)
     (fun _ ↦ φ)) ?_ (H m hmProper hmSurj) ?_
   · rw [Sieve.ofArrows, Sieve.generate_le_iff]
     rintro _ _ ⟨⟩
@@ -389,7 +392,7 @@ theorem isPrestackFor_ofArrows_pullback_of_isProper_of_isAffine
       Sieve.downward_closed _ (Sieve.ofArrows_mk _ _ ()) _
     rwa [← hφ] at hmem
   · intro T t _
-    refine Pseudofunctor.IsPrestackFor.isHomSeparatedFor
+    refine CategoryTheory.Pseudofunctor.IsPrestackFor.isHomSeparatedFor
       (isPrestackFor_of_forall_affine _ fun U' _ b' ↦ ?_)
     rw [← Sieve.pullback_comp]
     exact isPrestackFor_ofArrows_pullback_of_representablyProperSurjective H φ hrep U' (b' ≫ t)
@@ -416,3 +419,4 @@ theorem isPrestackFor_of_isProper_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

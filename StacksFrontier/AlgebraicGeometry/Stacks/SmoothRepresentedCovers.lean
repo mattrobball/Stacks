@@ -61,13 +61,15 @@ Stacks 0GR3 (and therefore of Stacks 07AV) needs.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Closure under representable covers, abstractly.** If `Pz` is a property of 1-morphisms of
 algebraic stacks which is stable under precomposition with smooth ones, and images of the
@@ -80,15 +82,15 @@ private theorem isClosedUnderRepresentableCovers_of_comp
     (hcomp : ∀ {𝒜 𝒵 𝒲 : AlgebraicStacks.{u, w} B S hS} (e : 𝒜 ⟶ 𝒵) (z : 𝒵 ⟶ 𝒲),
       AlgebraicStacks.IsSmooth B S hS e → Pz z → Pz (e ≫ z))
     (hobj : ∀ {D : BigFppfOver B S hS} (g : schemeStack.{u, w} B S hS D ⟶ 𝒳), Pz g →
-      P ((CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D)))) :
+      P ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D)))) :
     haveI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
       𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl
     IsClosedUnderRepresentableCovers.{u + 1}
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
-      (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)) P.ι
+      ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))) P.ι
       (fun F => ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (z : 𝒯 ⟶ 𝒳),
-        (CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ Pz z ∧
-          Nonempty (F ≅ componentPresheaf (CatFiberedInGroupoids.homFunctor z.hom))) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ Pz z ∧
+          Nonempty (F ≅ componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom))) := by
   have := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
     𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl
   have := isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
@@ -96,23 +98,23 @@ private theorem isClosedUnderRepresentableCovers_of_comp
   have hgen := @generatesCovering_of_isClosedUnderSitePullback B S hS 𝒳 τ P hcl
   intro F hF
   obtain ⟨𝒯, z, hfaith, hzsm, ⟨eF⟩⟩ := hF
-  set zf := CatFiberedInGroupoids.homFunctor z.hom with hzf
+  set zf := CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom with hzf
   have hz : zf ⋙ 𝒳.val.val.p = 𝒯.val.val.p := z.hom.hom.w
   obtain ⟨D, e, hesm, hesurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒯
   have : (schemeStack.{u, w} B S hS D).val.val.p.Faithful :=
     inferInstanceAs (Over.forget D).Faithful
   have hy := hobj (e ≫ z) (hcomp e z hesm hzsm)
-  let E₀ := componentPresheafIsoOfIsTerminal (CatFiberedInGroupoids.homFunctor e.hom ⋙ zf)
+  let E₀ := componentPresheafIsoOfIsTerminal (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom ⋙ zf)
     (Over.mkIdTerminal (X := D))
   have := isLocallySurjective_componentPresheafMap_atlas τ hgen zf hz e hesm hesurj
-  let t := E₀.inv ≫ componentPresheafMap zf (CatFiberedInGroupoids.homFunctor e.hom) ≫ eF.inv
+  let t := E₀.inv ≫ componentPresheafMap zf (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ≫ eF.inv
   have ht : Presheaf.IsLocallySurjective
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) t := inferInstance
   refine ⟨⟨_, hy⟩, t, ht, Presheaf.isLocallySurjective_whisker
-    (P.ι.inheritedTopology (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ))
+    ((CategoryTheory.Functor.inheritedTopology P.ι (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)))
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) P.ι t, fun r => ?_⟩
   obtain ⟨E, -⟩ := exists_tuplePresheaf_iso_cechTower zf hz e (r + 1)
-  have hfaithT : (CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom).Faithful :=
+  have hfaithT : (CategoryTheory.CatFiberedInGroupoids.homFunctor (cechTower B S hS e (r + 1)).2.hom).Faithful :=
     have := faithful_cechTower e (r + 1)
     Functor.Faithful.of_comp_eq (cechTower B S hS e (r + 1)).2.hom.hom.w
   exact ⟨_, ⟨(cechTower B S hS e (r + 1)).1, (cechTower B S hS e (r + 1)).2 ≫ z,
@@ -127,8 +129,8 @@ categories. -/
 def SmoothRepresented (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (F : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (z : 𝒯 ⟶ 𝒳),
-    (CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsSmooth B S hS z ∧
-      Nonempty (F ≅ componentPresheaf (CatFiberedInGroupoids.homFunctor z.hom))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsSmooth B S hS z ∧
+      Nonempty (F ≅ componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom))
 
 namespace LisseEtale
 
@@ -139,7 +141,7 @@ smooth object of `𝒳`. -/
 theorem smoothObject_obj_of_isSmooth {D : BigFppfOver B S hS}
     (g : schemeStack.{u, w} B S hS D ⟶ 𝒳) (hg : AlgebraicStacks.IsSmooth B S hS g) :
     smoothObject.{u, w} B S hS 𝒳
-      ((CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
   smoothObject_map.{u, w} B S hS g hg
     ⟨Over.mk (𝟙 D), smoothObject_schemeStack_id.{u, w} B S hS D⟩
 
@@ -160,8 +162,8 @@ theorem isClosedUnderRepresentableCovers_smoothRepresented :
       (isClosedUnderSitePullback_smoothObject 𝒳)
     IsClosedUnderRepresentableCovers.{u + 1}
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
-      ((smoothObject.{u, w} B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale))
+      ((CategoryTheory.Functor.inheritedTopology (smoothObject.{u, w} B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)))
       (smoothObject.{u, w} B S hS 𝒳).ι (SmoothRepresented 𝒳) := by
   exact isClosedUnderRepresentableCovers_of_comp 𝒳 .etale (smoothObject.{u, w} B S hS 𝒳)
     (isClosedUnderSitePullback_smoothObject 𝒳) (fun z => AlgebraicStacks.IsSmooth B S hS z)
@@ -173,32 +175,33 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The cartesian slice datum of an object of an algebraic stack**, carried by the 1-morphism
 `y : (Sch/V) ⟶ 𝒴` of the 2-Yoneda lemma: its functor is assembled from the chosen strongly
 cartesian lifts of `y`, which form its cone to `y`. -/
 noncomputable def objectMorphismSliceDatum (𝒴 : AlgebraicStacks.{u, w} B S hS)
-    (y : 𝒴.val.val.obj) : 𝒴.val.val.p.CartesianSliceDatum y where
-  sliceMor := Functor.TwoYoneda.liftFunctor 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (y : 𝒴.val.val.obj) : (CategoryTheory.Functor.CartesianSliceDatum 𝒴.val.val.p y) where
+  sliceMor := CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
     (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl)
-  cone W := (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+  cone W := (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
     (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl) W).φ
   cone_naturality {W W'} h := Functor.IsStronglyCartesian.fac 𝒴.val.val.p W'.hom
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl) W').φ (Over.w h).symm
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl) W).φ
-  cone_isStronglyCartesian W := (Functor.TwoYoneda.chosenLift 𝒴.val.val.p
+  cone_isStronglyCartesian W := (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p
     𝒴.val.isFiberedInGroupoids (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl)
       W).isStronglyCartesian
   sliceMor_map_isHomLift {W W'} h := Functor.IsStronglyCartesian.map_isHomLift 𝒴.val.val.p W'.hom
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl) W').φ (Over.w h).symm
-    (Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
       (𝒴.val.val.p.obj y) (Functor.Fiber.mk (a := y) rfl) W).φ
 
 /-- The presheaf `x ↦ Hom_𝒴(f(x), y)` is represented by the projection to `𝒳` of the 2-fibre
@@ -207,14 +210,14 @@ whenever `Pz` holds for all base changes of `y`. -/
 private theorem exists_homPresheaf_twoFibreProduct_fst {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (y : 𝒴.val.val.obj)
     (Pz : ∀ {𝒜 𝒵 : AlgebraicStacks.{u, w} B S hS}, (𝒜 ⟶ 𝒵) → Prop)
-    (hbc : ∀ Q : Bicategory.TwoCommSq f (Bicategory.InducedBicategory.mkHom
+    (hbc : ∀ Q : CategoryTheory.Bicategory.TwoCommSq f (Bicategory.InducedBicategory.mkHom
         (objectMorphism B S hS 𝒴.val (Functor.Fiber.mk (a := y) rfl)) :
           schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y) ⟶ 𝒴),
-      Bicategory.IsTwoFibreProduct Q → Pz Q.fst) :
+      CategoryTheory.Bicategory.IsTwoFibreProduct Q → Pz Q.fst) :
     ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (z : 𝒯 ⟶ 𝒳),
-      (CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ Pz z ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ Pz z ∧
         Nonempty (f.hom.hom.toFunctor.op ⋙ uliftYoneda.{u + 1}.obj y ≅
-          componentPresheaf (CatFiberedInGroupoids.homFunctor z.hom)) := by
+          componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom)) := by
   have : (schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y)).val.val.p.Faithful :=
     inferInstanceAs (Over.forget _).Faithful
   let yMor : schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y) ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom
@@ -247,10 +250,11 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The presheaves on `𝒳` represented by algebraic stacks flat over `𝒳`.** A presheaf of sets
 on the site of `𝒳` belongs to the class when it is isomorphic to the presheaf of components
@@ -259,8 +263,8 @@ categories. -/
 def FlatRepresentedUpToIso (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (F : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∃ (𝒯 : AlgebraicStacks.{u, w} B S hS) (z : 𝒯 ⟶ 𝒳),
-    (CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS z ∧
-      Nonempty (F ≅ componentPresheaf (CatFiberedInGroupoids.homFunctor z.hom))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom).Faithful ∧ AlgebraicStacks.IsFlat B S hS z ∧
+      Nonempty (F ≅ componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor z.hom))
 
 /-- A presheaf equal to the presheaf of components of a faithful flat 1-morphism
 (`AlgebraicGeometry.Stack.FlatRepresented`) is in particular isomorphic to one. -/
@@ -278,7 +282,7 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 object of `𝒳`. -/
 theorem flatObject_obj_of_isFlat {D : BigFppfOver B S hS}
     (g : schemeStack.{u, w} B S hS D ⟶ 𝒳) (hg : AlgebraicStacks.IsFlat B S hS g) :
-    flatObject B S hS 𝒳.val ((CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
+    flatObject B S hS 𝒳.val ((CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj (Over.mk (𝟙 D))) :=
   flatObject_map B S hS g hg ⟨Over.mk (𝟙 D), flatObject_schemeStack_id.{u, w} B S hS D⟩
 
 /-- **The presheaves represented by algebraic stacks flat over `𝒳` are closed under
@@ -293,8 +297,8 @@ theorem isClosedUnderRepresentableCovers_flatRepresented :
       (FlatFppf.isClosedUnderSitePullback B S hS 𝒳)
     IsClosedUnderRepresentableCovers.{u + 1}
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
-      ((objectProperty B S hS 𝒳).ι.inheritedTopology
-        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (objectProperty B S hS 𝒳).ι
+        (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)))
       (objectProperty B S hS 𝒳).ι (FlatRepresentedUpToIso 𝒳) := by
   exact isClosedUnderRepresentableCovers_of_comp 𝒳 .fppf (objectProperty B S hS 𝒳)
     (FlatFppf.isClosedUnderSitePullback B S hS 𝒳) (fun z => AlgebraicStacks.IsFlat B S hS z)
@@ -315,3 +319,4 @@ theorem flatRepresented_homPresheaf {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} 
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

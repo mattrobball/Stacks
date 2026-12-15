@@ -82,7 +82,7 @@ theorem imageSieveOfHom_mem_of_isColimit [HasSheafify J AddCommGrpCat.{m}]
   have hker := Abelian.monoIsKernelOfCokernel (f := (LocalImage.localImage a).ι) _
     (cokernelIsCokernel (LocalImage.localImage a).ι)
   have hx' : Hom.app (cokernel.π (LocalImage.localImage a).ι).val X x = 0 := by
-    rw [← hd, comp_val_app_apply, hx, map_zero]
+    rw [← hd, Root.SheafOfModules.comp_val_app_apply, hx, map_zero]
   obtain ⟨y, hy⟩ := exists_app_eq_of_isLimit
     (cokernel.condition (LocalImage.localImage a).ι) hker X x hx'
   refine (LocalImage.mem_localImage a x).1 ?_
@@ -95,7 +95,7 @@ section Coordinates
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 /-- A morphism out of the universe-lifted structure sheaf is determined by its value at `1`. -/
 theorem liftUnit_hom_app {T : SheafOfModules.{max u v w} R} (φ : liftUnit R ⟶ T) (X : Cᵒᵖ)
@@ -128,7 +128,7 @@ theorem liftUnitVal_π_powMk (n : ℕ) (X : Cᵒᵖ) (c : Fin n → R.obj.obj X)
       (Hom.app (biproduct.ι (fun _ : Fin n ↦ liftUnit R) j).val X (liftUnitOf (c j)))
       = if j = i then liftUnitOf (c i) else 0 := by
     intro j
-    rw [← comp_val_app_apply]
+    rw [← Root.SheafOfModules.comp_val_app_apply]
     by_cases hj : j = i
     · subst hj
       rw [biproduct.ι_π_self, ite_eq_left rfl]
@@ -166,7 +166,7 @@ section Extraction
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 /-- The coefficient matrix of a morphism between finite coproducts of copies of the
 universe-lifted structure sheaf: the `i`-th coefficient of the image of the `k`-th generator. -/
@@ -206,7 +206,7 @@ theorem hom_liftPow_powMk {p n : ℕ} (φ : liftPow R p ⟶ liftPow R n) (X : C�
       = powMk R n X (fun i ↦ ∑ k, d k * liftPowCoeff φ X k i) := by
   rw [powMk_sum Finset.univ n X (fun k i ↦ d k * liftPowCoeff φ X k i), powMk_def, map_sum]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
-  rw [← comp_val_app_apply, liftUnit_hom_app, ← powMk_liftPowCoeff, smul_powMk]
+  rw [← Root.SheafOfModules.comp_val_app_apply, liftUnit_hom_app, ← powMk_liftPowCoeff, smul_powMk]
 
 /-- **The section-level reading of a finite global presentation.**  A sheaf of modules carrying
 a finite global presentation in the sense of Stacks 03DE(7) — a cokernel of a map between finite
@@ -217,8 +217,8 @@ sections and generate all relations locally.
 This is the converse of `SheafOfModules.hasFiniteGlobalPresentation_of_sections`: the three
 conclusions are its three hypotheses. -/
 theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfModules.{w} R)
-    (h : N.HasFiniteGlobalPresentation) :
-    ∃ (n p : ℕ) (σ : Fin n → N.sections) (ρ : Fin p → Fin n → (unit R).sections),
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation N)) :
+    ∃ (n p : ℕ) (σ : Fin n → N.sections) (ρ : Fin p → Fin n → (_root_.SheafOfModules.unit R).sections),
       (∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, unitVal ((ρ k i).eval X) • (σ i).eval X = 0) ∧
       (∀ (V : C) (x : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
         ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ c : Fin n → R.obj.obj (op B),
@@ -228,7 +228,7 @@ theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfMod
           ∃ d : Fin p → R.obj.obj (op B), ∀ i,
             ∑ k, d k * unitVal ((ρ k i).eval (op B)) = R.obj.map g.op (τ i)) := by
   have hsh : HasSheafify J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
   have hlb : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
   obtain ⟨n, p, P, Q, iP, iQ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
@@ -246,7 +246,7 @@ theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfMod
           (liftUnitOf (1 : R.obj.obj X))
         rw [liftUnit_map_one] at hnat
         exact congrArg ULift.down hnat.symm)
-  let ρ : Fin p → Fin n → (unit R).sections := fun k i =>
+  let ρ : Fin p → Fin n → (_root_.SheafOfModules.unit R).sections := fun k i =>
     PresheafOfModules.sectionsMk (fun X => liftPowCoeff c X k i)
       (fun {X Y} f => liftPowCoeff_map c f k i)
   have hqd : powDesc N σ = q := by
@@ -272,7 +272,7 @@ theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfMod
     rw [hab, comp_zero]
   refine ⟨n, p, σ, ρ, fun k X => ?_, fun V x => ?_, fun V τ hτ => ?_⟩
   · have h0 : Hom.app q.val X (powMk R n X (liftPowCoeff c X k)) = 0 := by
-      rw [powMk_liftPowCoeff, ← comp_val_app_apply,
+      rw [powMk_liftPowCoeff, ← Root.SheafOfModules.comp_val_app_apply,
         show (biproduct.ι (fun _ : Fin p ↦ liftUnit R) k ≫ c) ≫ q = 0 from by
           rw [Category.assoc, hcz, comp_zero]]
       rfl
@@ -293,7 +293,7 @@ theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfMod
     rw [← powMk_coord n (op B) t, powDesc_val_app_powMk] at ht'
     exact congrArg ULift.down ht'
   · have hx : Hom.app b.val (op V) (Hom.app eP.hom.val (op V) (powMk R n (op V) τ)) = 0 := by
-      rw [← comp_val_app_apply, show eP.hom ≫ b = powDesc N σ from hqd.symm,
+      rw [← Root.SheafOfModules.comp_val_app_apply, show eP.hom ≫ b = powDesc N σ from hqd.symm,
         powDesc_val_app_powMk, hτ]
       rfl
     refine ⟨LocalImage.imageSieveOfHom a (Hom.app eP.hom.val (op V) (powMk R n (op V) τ)),
@@ -304,16 +304,16 @@ theorem exists_sections_relations_of_hasFiniteGlobalPresentation (N : SheafOfMod
       (Hom.app eQ.inv.val (op B) z)), fun i => ?_⟩
     have e1 : Hom.app eP.inv.val (op B) (Hom.app a.val (op B) z)
         = powMk R n (op B) (fun i => R.obj.map g.op (τ i)) := by
-      rw [hz, PresheafOfModules.naturality_apply eP.inv.val g.op, ← comp_val_app_apply,
+      rw [hz, PresheafOfModules.naturality_apply eP.inv.val g.op, ← Root.SheafOfModules.comp_val_app_apply,
         eP.hom_inv_id, ← powMk_restrict g.op τ]
       rfl
     have e2 : Hom.app eP.inv.val (op B) (Hom.app a.val (op B) z)
         = powMk R n (op B) (fun i => ∑ k,
           liftUnitVal (Hom.app (biproduct.π (fun _ : Fin p ↦ liftUnit R) k).val (op B)
             (Hom.app eQ.inv.val (op B) z)) * liftPowCoeff c (op B) k i) := by
-      rw [← comp_val_app_apply,
+      rw [← Root.SheafOfModules.comp_val_app_apply,
         show a ≫ eP.inv = eQ.inv ≫ c from (Iso.inv_hom_id_assoc eQ (a ≫ eP.inv)).symm,
-        comp_val_app_apply]
+        Root.SheafOfModules.comp_val_app_apply]
       conv_lhs => rw [← powMk_coord p (op B) (Hom.app eQ.inv.val (op B) z)]
       rw [hom_liftPow_powMk]
     exact (powMk_coeff_eq (e1.symm.trans e2) i).symm
@@ -324,7 +324,7 @@ section Sections
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 /-- **Section-level finite presentation data over an object.**  Finitely many sections of `M`
 over `Z` generating `M` on the slice site at `Z`, together with finitely many vectors of
@@ -346,7 +346,7 @@ def HasSectionsPresentation (J : GrothendieckTopology C) (M : SheafOfModules.{w}
 the slice site at `Z`. -/
 theorem hasFiniteGlobalPresentation_over_of_hasSectionsPresentation {M : SheafOfModules.{w} R}
     {Z : C} (h : HasSectionsPresentation J M Z) :
-    (M.over Z).HasFiniteGlobalPresentation := by
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z)) := by
   obtain ⟨n, p, s, r, hr, hs, hrel⟩ := h
   exact hasFiniteGlobalPresentation_over_of_generates M Z s r hr hs hrel
 
@@ -363,7 +363,7 @@ private theorem exists_sieve_of_mem_over {Z W : C} (f : W ⟶ Z) {T : Sieve (Ove
 the restriction of `M` to the slice site at `Z` has a finite global presentation, then `M`
 carries section-level finite presentation data over `Z`. -/
 theorem hasSectionsPresentation_of_hasFiniteGlobalPresentation (M : SheafOfModules.{w} R) (Z : C)
-    (h : (M.over Z).HasFiniteGlobalPresentation) : HasSectionsPresentation J M Z := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z))) : HasSectionsPresentation J M Z := by
   obtain ⟨n, p, σ, ρ, hρ, hgen, hrel⟩ :=
     exists_sections_relations_of_hasFiniteGlobalPresentation (M.over Z) h
   have hσ : ∀ (i : Fin n) {W : C} (f : W ⟶ Z), (σ i).eval (op (Over.mk f))
@@ -405,7 +405,7 @@ section Middle
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
-open _root_.SheafOfModules Sectionwise
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules Sectionwise
 
 /-- A morphism of presheaves of modules carries a linear combination of sections to the
 combination of the images. -/
@@ -483,14 +483,14 @@ theorem hasSectionsPresentation_of_data {X₁ X₂ X₃ : SheafOfModules.{w} R}
     {ι : X₁ ⟶ X₂} {pr : X₂ ⟶ X₃} (hz : ι ≫ pr = 0) (hι : IsLimit (KernelFork.ofι ι hz))
     {Z : C} {n₁ q₁ n₃ q₃ : ℕ}
     (s₁ : Fin n₁ → X₁.val.obj (op Z)) (r₁ : Fin q₁ → Fin n₁ → R.obj.obj (op Z))
-    (hr₁ : ∀ k, ∑ i, r₁ k i • s₁ i = 0) (hs₁ : Generates J X₁.val s₁)
+    (hr₁ : ∀ k, ∑ i, r₁ k i • s₁ i = 0) (hs₁ : Stacks.PresheafOfModules.Generates J X₁.val s₁)
     (hrel₁ : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n₁ → R.obj.obj (op V)),
       (∑ i, τ i • X₁.val.restrictₛₗ hV.op (s₁ i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ d : Fin q₁ → R.obj.obj (op B), ∀ i,
           ∑ k, d k * R.obj.map (g ≫ hV).op (r₁ k i) = R.obj.map g.op (τ i))
     (s₃ : Fin n₃ → X₃.val.obj (op Z)) (r₃ : Fin q₃ → Fin n₃ → R.obj.obj (op Z))
-    (hs₃ : Generates J X₃.val s₃)
+    (hs₃ : Stacks.PresheafOfModules.Generates J X₃.val s₃)
     (hrel₃ : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n₃ → R.obj.obj (op V)),
       (∑ i, τ i • X₃.val.restrictₛₗ hV.op (s₃ i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
@@ -525,7 +525,7 @@ theorem hasSectionsPresentation_of_data {X₁ X₂ X₃ : SheafOfModules.{w} R}
       rw [hom_app_sum_smul pr.val (op V), map_zero, Fin.sum_univ_add] at h0
       have hzero : ∀ i : Fin n₁,
           Hom.app pr.val (op Z) (Hom.app ι.val (op Z) (s₁ i)) = 0 := fun i => by
-        rw [← comp_val_app_apply, hz]
+        rw [← Root.SheafOfModules.comp_val_app_apply, hz]
         rfl
       have hnat : ∀ x, Hom.app pr.val (op V) (X₂.val.restrictₛₗ hV.op x)
           = X₃.val.restrictₛₗ hV.op (Hom.app pr.val (op Z) x) := fun x =>
@@ -610,14 +610,14 @@ theorem exists_sieve_hasSectionsPresentation_of_lifts {X₁ X₂ X₃ : SheafOfM
     {ι : X₁ ⟶ X₂} {pr : X₂ ⟶ X₃} (hz : ι ≫ pr = 0) (hι : IsLimit (KernelFork.ofι ι hz))
     {Z : C} {n₁ q₁ n₃ q₃ : ℕ}
     (s₁ : Fin n₁ → X₁.val.obj (op Z)) (r₁ : Fin q₁ → Fin n₁ → R.obj.obj (op Z))
-    (hr₁ : ∀ k, ∑ i, r₁ k i • s₁ i = 0) (hs₁ : Generates J X₁.val s₁)
+    (hr₁ : ∀ k, ∑ i, r₁ k i • s₁ i = 0) (hs₁ : Stacks.PresheafOfModules.Generates J X₁.val s₁)
     (hrel₁ : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n₁ → R.obj.obj (op V)),
       (∑ i, τ i • X₁.val.restrictₛₗ hV.op (s₁ i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ d : Fin q₁ → R.obj.obj (op B), ∀ i,
           ∑ k, d k * R.obj.map (g ≫ hV).op (r₁ k i) = R.obj.map g.op (τ i))
     (s₃ : Fin n₃ → X₃.val.obj (op Z)) (r₃ : Fin q₃ → Fin n₃ → R.obj.obj (op Z))
-    (hr₃ : ∀ k, ∑ i, r₃ k i • s₃ i = 0) (hs₃ : Generates J X₃.val s₃)
+    (hr₃ : ∀ k, ∑ i, r₃ k i • s₃ i = 0) (hs₃ : Stacks.PresheafOfModules.Generates J X₃.val s₃)
     (hrel₃ : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n₃ → R.obj.obj (op V)),
       (∑ i, τ i • X₃.val.restrictₛₗ hV.op (s₃ i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
@@ -687,8 +687,8 @@ locally surjective and the outer terms are of finite presentation, then so is th
 theorem isFinitePresentationOnSite_middle {X₁ X₂ X₃ : SheafOfModules.{w} R}
     {ι : X₁ ⟶ X₂} {pr : X₂ ⟶ X₃} (hz : ι ≫ pr = 0) (hι : IsLimit (KernelFork.ofι ι hz))
     (hp : PresheafOfModules.IsLocallySurjective J pr.val)
-    (h₁ : X₁.IsFinitePresentationOnSite) (h₃ : X₃.IsFinitePresentationOnSite) :
-    X₂.IsFinitePresentationOnSite := by
+    (h₁ : (IsFinitePresentationOnSite X₁)) (h₃ : (IsFinitePresentationOnSite X₃)) :
+    (IsFinitePresentationOnSite X₂) := by
   constructor
   intro U
   refine ⟨{ V : Over U // HasSectionsPresentation J X₂ V.left }, fun i => i.val.left,
@@ -714,17 +714,17 @@ presentation, then so is the middle term. -/
 theorem isFinitePresentationOnSite_X₂_of_kernel_cokernel {X₁ X₂ X₃ : SheafOfModules.{w} R}
     {φ : X₁ ⟶ X₂} {ψ : X₂ ⟶ X₃} (hz : φ ≫ ψ = 0)
     (hφ : IsLimit (KernelFork.ofι φ hz)) (hψ : IsColimit (CokernelCofork.ofπ ψ hz))
-    (h₁ : X₁.IsFinitePresentationOnSite) (h₃ : X₃.IsFinitePresentationOnSite) :
-    X₂.IsFinitePresentationOnSite :=
+    (h₁ : (IsFinitePresentationOnSite X₁)) (h₃ : (IsFinitePresentationOnSite X₃)) :
+    (IsFinitePresentationOnSite X₂) :=
   isFinitePresentationOnSite_middle hz hφ (isLocallySurjective_of_isColimit hz hψ) h₁ h₃
 
 /-- **Stacks 01BY (4) for finite presentation on a site, for a short exact sequence.**  When the
 category of sheaves of modules is balanced, the middle term of a short exact sequence whose outer
 terms are of finite presentation is of finite presentation. -/
-theorem isFinitePresentationOnSite_X₂_of_shortExact [Balanced (SheafOfModules.{w} R)]
+theorem isFinitePresentationOnSite_X₂_of_shortExact [CategoryTheory.Balanced (SheafOfModules.{w} R)]
     {T : ShortComplex (SheafOfModules.{w} R)} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsFinitePresentationOnSite) (h₃ : T.X₃.IsFinitePresentationOnSite) :
-    T.X₂.IsFinitePresentationOnSite :=
+    (h₁ : (IsFinitePresentationOnSite T.X₁)) (h₃ : (IsFinitePresentationOnSite T.X₃)) :
+    (IsFinitePresentationOnSite T.X₂) :=
   isFinitePresentationOnSite_X₂_of_kernel_cokernel T.zero hT.fIsKernel hT.gIsCokernel h₁ h₃
 
 end Middle

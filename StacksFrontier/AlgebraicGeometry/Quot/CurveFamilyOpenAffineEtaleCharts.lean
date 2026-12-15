@@ -32,13 +32,15 @@ at-worst-nodal morphism of schemes of relative dimension one.
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -64,8 +66,8 @@ theorem exists_affine_etale_charts_of_isPullback {X : CurveFamily B hZ}
     (h : IsPullback p₁ f₁ X.toBase (schemeSpaceMap t)) :
     ∃ (I : Type u) (T Z : I → BigFppfOver B integerBase hZ) (φ : ∀ i, T i ⟶ V)
       (q : ∀ i, Z i ⟶ T i) (p : ∀ i, schemeSpace (Z i) ⟶ X₁),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (T i))) ∧
-      (∀ i, Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (T i))) ∧
+      (∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (φ i))) ∧
       (∀ i, IsPullback (p i) (schemeSpaceMap (q i)) f₁ (schemeSpaceMap (φ i))) ∧
       (∀ i, IsAtWorstNodalOfRelativeDimensionOne
         ((BigFppfOver.toScheme B integerBase hZ).map (q i))) ∧
@@ -76,7 +78,7 @@ theorem exists_affine_etale_charts_of_isPullback {X : CurveFamily B hZ}
   choose T₀ Z₀ φ₀ q₀ p₀ hφ₀ hmem hsq₀ using C1590Private.hasEtaleLocalSchemeCharts B hZ G
   choose t₀ ht₀ using hmem
   choose A hA htA _ using fun u : 𝒯.obj V =>
-    exists_isAffineOpen_mem_and_subset (X := 𝒯.obj (T₀ u)) (x := t₀ u) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := 𝒯.obj (T₀ u)) (x := t₀ u) (U := ⊤) trivial
   have hAc : ∀ u, B.Contains (A u).toScheme := fun u =>
     B.contains_of_mono (A u).ι (T₀ u).left.property
   let T : 𝒯.obj V → BigFppfOver B integerBase hZ := fun u =>
@@ -90,15 +92,15 @@ theorem exists_affine_etale_charts_of_isPullback {X : CurveFamily B hZ}
       (IsPullback.of_hasPullback (q₀ u) (ι u))).paste_horiz (hsq₀ u)
     exact (congrArg (IsPullback (schemeSpaceMap (pullback.fst (q₀ u) (ι u)) ≫ p₀ u)
       (schemeSpaceMap (pullback.snd (q₀ u) (ι u))) f₁) (schemeSpaceMap_comp (ι u) (φ₀ u))).mpr this
-  have hφ : ∀ u, Etale (𝒯.map (ι u ≫ φ₀ u)) := by
+  have hφ : ∀ u, AlgebraicGeometry.Etale (𝒯.map (ι u ≫ φ₀ u)) := by
     intro u
-    have : Etale (𝒯.map (φ₀ u)) := hφ₀ u
+    have : AlgebraicGeometry.Etale (𝒯.map (φ₀ u)) := hφ₀ u
     rw [Functor.map_comp]
-    change Etale ((A u).ι ≫ 𝒯.map (φ₀ u))
+    change AlgebraicGeometry.Etale ((A u).ι ≫ 𝒯.map (φ₀ u))
     infer_instance
-  refine ⟨𝒯.obj V, T, fun u => pullback (q₀ u) (ι u), fun u => ι u ≫ φ₀ u,
+  refine ⟨𝒯.obj V, T, fun u => Limits.pullback (q₀ u) (ι u), fun u => ι u ≫ φ₀ u,
     fun u => pullback.snd (q₀ u) (ι u), fun u => schemeSpaceMap (pullback.fst (q₀ u) (ι u)) ≫ p₀ u,
-    fun u => (hA u : IsAffine (A u).toScheme), hφ, hsq, fun u => ?_, ?_⟩
+    fun u => (hA u : AlgebraicGeometry.IsAffine (A u).toScheme), hφ, hsq, fun u => ?_, ?_⟩
   · exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget _).1
       ((Space.isAtWorstNodalOfRelativeDimensionOne_isStableUnderBaseChange B integerBase
@@ -119,7 +121,7 @@ theorem exists_affine_etale_charts_of_isPullback {X : CurveFamily B hZ}
         (Space.pointsMap B integerBase hZ _ (yoneda.map (ι u ≫ φ₀ u)) a)
       rw [Space.pointsToScheme_pointsMap_yoneda, ha]
       change u = 𝒯.map (φ₀ u) ((A u).ι ⟨t₀ u, htA u⟩)
-      rw [Scheme.Opens.ι_apply]
+      rw [AlgebraicGeometry.Scheme.Opens.ι_apply]
       exact (ht₀ u).symm
     obtain ⟨w, hw, -⟩ := Space.exists_points_of_isPullback B integerBase hZ
       (AlgebraicSpaces.isPullback_hom B integerBase hZ (hsq u)) x a hab
@@ -130,3 +132,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

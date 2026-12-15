@@ -81,7 +81,7 @@ re-derived.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.SheafOfModules.TensorStalkRingedSpace RingedSpaceModuleAdjunction
+open Stacks.SheafOfModules.TensorStalkRingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open IsLocalRing (maximalIdeal)
 open scoped TensorProduct
 

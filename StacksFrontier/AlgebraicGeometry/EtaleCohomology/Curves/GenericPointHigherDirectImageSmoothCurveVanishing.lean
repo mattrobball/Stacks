@@ -81,11 +81,11 @@ curve hypothesis is enough. -/
 @[stacks 03RJ]
 theorem isZero_rightDerived_genericPointDirectImage_multiplicativeSheaf_smoothCurve
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [Smooth g] (q : ℕ) (hq : 1 ≤ q) :
+    [AlgebraicGeometry.IsCurve k g] [Smooth g] (q : ℕ) (hq : 1 ≤ q) :
     IsZero (((etaleAbelianDirectImage.{u, u + 1} (genericPointInclusion X)).rightDerived q).obj
       (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField))) := by
-  let := functionFieldAlgebra k g
-  have hK := trdeg_functionField_eq_one k g
+  let := AlgebraicGeometry.functionFieldAlgebra k g
+  have hK := AlgebraicGeometry.trdeg_functionField_eq_one k g
   refine isZero_rightDerived_etaleAbelianDirectImage_multiplicativeSheaf_of_field
     ↥X.functionField (genericPointInclusion X) q hq fun L _ _ _ _ ↦ ?_
   let : Algebra k L :=

@@ -127,7 +127,7 @@ def exactPairingIhomUnit (F : Mod R)
       (dualSheaf R.obj (isSheaf_ringSheaf R) F) :=
     exactPairingDualSheafOfLocalSummand R.obj (isSheaf_ringSheaf R) F hF
   exactPairingCongrRight
-    (rightDualIsoIhomUnit F (dualSheaf R.obj (isSheaf_ringSheaf R) F)).symm
+    (CategoryTheory.rightDualIsoIhomUnit F (dualSheaf R.obj (isSheaf_ringSheaf R) F)).symm
 
 /-- **The terms of the candidate dual complex are the dual sheaves of [Stacks, Tag 0FNY].**
 `𝒢^{-n} ≅ SheafHom(ℱ^n, 𝒪)`, with the right-hand side in the `Stacks.SheafOfModules.dualSheaf`
@@ -156,7 +156,7 @@ def ihomUnitXIsoDualSheaf (K : CochainComplex (Mod R) ℤ) (n : ℤ)
       (dualSheaf R.obj (isSheaf_ringSheaf R) (K.X n)) :=
     exactPairingDualSheafOfLocalSummand R.obj (isSheaf_ringSheaf R) (K.X n) hK
   (ihomUnitXIso R K n).trans
-    (rightDualIsoIhomUnit (K.X n) (dualSheaf R.obj (isSheaf_ringSheaf R) (K.X n))).symm
+    (CategoryTheory.rightDualIsoIhomUnit (K.X n) (dualSheaf R.obj (isSheaf_ringSheaf R) (K.X n))).symm
 
 /-- **The degreewise duality on the candidate dual complex.** For every `n`, the degree `-n`
 term of `𝒢^• = (ihom ℱ^•).obj (𝟙_)` is a left dual of `ℱ^n`, as soon as `ℱ^n` is locally a direct

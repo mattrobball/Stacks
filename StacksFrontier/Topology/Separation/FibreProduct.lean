@@ -15,6 +15,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 /-- The fibre product `X ×_Z Y` of two maps `f : X → Z` and `g : Y → Z`, realised as the
 subset of `X × Y` consisting of the pairs `(x, y)` with `f x = g y`. -/
 @[ega "I 3.4.2"]
@@ -30,3 +31,4 @@ theorem fibreProduct_isClosed
     [T2Space Z] {f : X → Z} {g : Y → Z} (hf : Continuous f) (hg : Continuous g) :
     IsClosed (fibreProduct f g) :=
   isClosed_eq (hf.comp continuous_fst) (hg.comp continuous_snd)
+end Stacks

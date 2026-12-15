@@ -103,18 +103,20 @@ corner moves its affine reduction consumes, and the tag belongs on the three-way
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The derived localization of the derived sections over an affine open, at a point of `X`
 presented through an equality of points.** For `i : Spec A ⟶ X` an open immersion, `w` a point of
@@ -128,11 +130,11 @@ followed by the germ comparison of `i` at `w`.
 
 This is `AlgebraicGeometry.derivedStalkAffineSectionsRestrictIso` with the point of `X` left
 free: substituting the equality makes the specialization isomorphism the identity. -/
-public def derivedStalkAffineSectionsCongrIso {A : CommRingCat.{u}} {X : Scheme.{u}}
-    (i : Spec A ⟶ X) [IsOpenImmersion i] (w : Spec A) (z : X) (hz : z = i w)
+public def derivedStalkAffineSectionsCongrIso {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    (i : AlgebraicGeometry.Spec A ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] (w : AlgebraicGeometry.Spec A) (z : X) (hz : z = i w)
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
-    (ε : ToType ((Spec A).presheaf.stalk w) →+* ToType (X.presheaf.stalk z))
+    (ε : ToType ((AlgebraicGeometry.Spec A).presheaf.stalk w) →+* ToType (X.presheaf.stalk z))
     (k₁ : ∀ t, ε (((X.presheaf.stalkCongr (.of_eq hz)).hom ≫ i.stalkMap w).hom t) = t)
     (k₂ : ∀ v, ((X.presheaf.stalkCongr (.of_eq hz)).hom ≫ i.stalkMap w).hom (ε v) = v) :
     (totalDerivedExtensionScalars.{u, u, u} (specGermRingHom A w)).functor.obj
@@ -148,8 +150,8 @@ public def derivedStalkAffineSectionsCongrIso {A : CommRingCat.{u}} {X : Scheme.
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
-  (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (K : DerivedCategory X.Modules)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+  (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A') (K : DerivedCategory X.Modules)
 
 /-- **The derived sections of a chart, localized at a point of `Spec 𝒪_X(U)`, are the derived
 stalk at `g' x'`.** For `K` with quasi-coherent cohomology sheaves,
@@ -166,12 +168,12 @@ the same local ring as the chart's `ch.toStalkA` and so as
 public def germDerivedStalkSectionsIso
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     (totalDerivedExtensionScalars.{u, u, u}
-          (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+          (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
         ((affineDerivedSections ch.incU).obj K) ≅
       (ModuleCat.restrictScalars.{u, u, u} (ch.stalkCompAIso y).inv.hom).mapDerivedCategory.obj
         ((derivedStalkFunctor (g' (ch.incU' y))).obj K) :=
   haveI := ch.isOpenImmersion_incU
-  derivedStalkAffineSectionsCongrIso ch.incU (Spec.map ch.c y) (g' (ch.incU' y))
+  derivedStalkAffineSectionsCongrIso ch.incU (AlgebraicGeometry.Spec.map ch.c y) (g' (ch.incU' y))
     (ch.apply_g'_incU' y) K hK (ch.stalkCompAIso y).inv.hom
     (commRingCatIso_inv_hom_apply (ch.stalkCompAIso y))
     (commRingCatIso_hom_inv_apply (ch.stalkCompAIso y))
@@ -188,20 +190,20 @@ This is the form in which the `𝒪_X(U)` corner of
 public def restrictGermDerivedStalkSectionsIso
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     (ModuleCat.restrictScalars.{u}
-          (specGermRingHom ch.A (Spec.map ch.c y))).mapDerivedCategory.obj
+          (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).mapDerivedCategory.obj
         ((totalDerivedExtensionScalars.{u, u, u}
-            (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+            (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
           ((affineDerivedSections ch.incU).obj K)) ≅
       (ModuleCat.restrictScalars.{u} (ch.toStalkA y)).mapDerivedCategory.obj
         ((derivedStalkFunctor (g' (ch.incU' y))).obj K) :=
   (ModuleCat.restrictScalars.{u}
-        (specGermRingHom ch.A (Spec.map ch.c y))).mapDerivedCategory.mapIso
+        (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).mapDerivedCategory.mapIso
       (ch.germDerivedStalkSectionsIso y K hK) ≪≫
     (RingTheory.TorIndependence.mapDerivedCategoryCompNatIso
       (ModuleCat.restrictScalars.{u} (ch.stalkCompAIso y).inv.hom)
-      (ModuleCat.restrictScalars.{u} (specGermRingHom ch.A (Spec.map ch.c y)))
+      (ModuleCat.restrictScalars.{u} (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)))
       (ModuleCat.restrictScalars.{u} (ch.toStalkA y))
-      (ModuleCat.restrictScalarsComp'.{u} (specGermRingHom ch.A (Spec.map ch.c y))
+      (ModuleCat.restrictScalarsComp'.{u} (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))
         (ch.stalkCompAIso y).inv.hom (ch.toStalkA y) rfl).symm).app
       ((derivedStalkFunctor (g' (ch.incU' y))).obj K)
 
@@ -291,12 +293,12 @@ public def germBaseChangeCohomologyIso (n : ℤ) :
     letI := ch.b.hom.toAlgebra
     letI := (ch.toStalkR' y).toAlgebra
     letI := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-    letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-    letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+    letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+    letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
     haveI : IsScalarTower ch.R ch.A
-        (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+        (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
       IsScalarTower.of_algebraMap_eq' rfl
-    (ModuleCat.extendScalars.{u, u, u} (specGermRingHom ch.A (Spec.map ch.c y))).obj
+    (ModuleCat.extendScalars.{u, u, u} (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).obj
         ((ModuleCat.restrictScalars.{u}
             (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
               (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
@@ -305,24 +307,24 @@ public def germBaseChangeCohomologyIso (n : ℤ) :
             ((affineDerivedSections ch.incU).obj K) n)) ≅
       (ModuleCat.restrictScalars.{u}
           (RingTheory.TorIndependence.includeLeftRingHom
-            ch.R (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
+            ch.R (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))
             (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
         (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
           (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
           ((totalDerivedExtensionScalars.{u, u, u}
-              (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+              (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
             ((affineDerivedSections ch.incU).obj K)) n) :=
   letI := ch.a.hom.toAlgebra
   letI := ch.b.hom.toAlgebra
   letI := (ch.toStalkR' y).toAlgebra
   letI := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-  letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+  letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+  letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
   haveI : IsScalarTower ch.R ch.A
-      (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+      (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
     IsScalarTower.of_algebraMap_eq' rfl
   RingTheory.TorIndependence.localizedBaseChangeCohomologyIso
-    (flat_specGermRingHom ch.A (Spec.map ch.c y)) n
+    (flat_specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)) n
     ((affineDerivedSections ch.incU).obj K)
 
 /-- **The `𝒪_X(U)` corner move is equivariant for `𝒪_{S', f' x'}`.** On the generators
@@ -338,31 +340,31 @@ Stacks 0DJ8 needs this second half of the linearity as well. It is
 `RingTheory.TorIndependence.localizedBaseChangeCohomologyComparison_app_includeRight_smul` at the
 chart's algebra structures. -/
 public theorem germBaseChangeCohomologyIso_hom_includeRight_smul (n : ℤ)
-    (x : ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
+    (x : ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))
     (r : ToType (S'.presheaf.stalk (f' (ch.incU' y)))) :
     letI := ch.a.hom.toAlgebra
     letI := ch.b.hom.toAlgebra
     letI := (ch.toStalkR' y).toAlgebra
     letI := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-    letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-    letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+    letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+    letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
     haveI : IsScalarTower ch.R ch.A
-        (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+        (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
       IsScalarTower.of_algebraMap_eq' rfl
     ∀ m : RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
         ((affineDerivedSections ch.incU).obj K) n,
       (ch.germBaseChangeCohomologyIso y K n).hom.hom
           (x • (show (ModuleCat.extendScalars.{u, u, u}
-              (specGermRingHom ch.A (Spec.map ch.c y))).obj
+              (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).obj
                 ((ModuleCat.restrictScalars.{u}
                     (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
                       (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
                   (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
                     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                     ((affineDerivedSections ch.incU).obj K) n)) from
-            (1 : ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
-              ⊗ₜ[ch.A, specGermRingHom ch.A (Spec.map ch.c y)]
+            (1 : ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))
+              ⊗ₜ[ch.A, specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)]
               (show (ModuleCat.restrictScalars.{u}
                   (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
                     (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
@@ -372,32 +374,32 @@ public theorem germBaseChangeCohomologyIso_hom_includeRight_smul (n : ℤ)
                 (Algebra.TensorProduct.includeRight r :
                   ch.A ⊗[ch.R] ToType (S'.presheaf.stalk (f' (ch.incU' y)))) • m))) =
         (Algebra.TensorProduct.includeRight r :
-              ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)) ⊗[ch.R]
+              ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)) ⊗[ch.R]
                 ToType (S'.presheaf.stalk (f' (ch.incU' y)))) •
           (show RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
               (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
               ((totalDerivedExtensionScalars.{u, u, u}
-                  (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+                  (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
                 ((affineDerivedSections ch.incU).obj K)) n from
             (ch.germBaseChangeCohomologyIso y K n).hom.hom
               (x • (show (ModuleCat.extendScalars.{u, u, u}
-                  (specGermRingHom ch.A (Spec.map ch.c y))).obj
+                  (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).obj
                     ((ModuleCat.restrictScalars.{u}
                         (RingTheory.TorIndependence.includeLeftRingHom ch.R ch.A
                           (ToType (S'.presheaf.stalk (f' (ch.incU' y)))))).obj
                       (RingTheory.TorIndependence.baseChangeCohomology (R := ch.R)
                         (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
                         ((affineDerivedSections ch.incU).obj K) n)) from
-                (1 : ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))
-                  ⊗ₜ[ch.A, specGermRingHom ch.A (Spec.map ch.c y)] m))) := by
+                (1 : ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))
+                  ⊗ₜ[ch.A, specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)] m))) := by
   let := ch.a.hom.toAlgebra
   let := ch.b.hom.toAlgebra
   let := (ch.toStalkR' y).toAlgebra
   let := ((ch.toStalkR' y).comp ch.b.hom).toAlgebra
-  let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-  let := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+  let := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+  let := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
   have : IsScalarTower ch.R ch.A
-      (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+      (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
     IsScalarTower.of_algebraMap_eq' rfl
   intro m
   exact RingTheory.TorIndependence.localizedBaseChangeCohomologyComparison_app_includeRight_smul
@@ -408,3 +410,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -87,9 +87,10 @@ extension `A[Ω_{A/Λ}]` lies in the site — is not a hypothesis of the tag: it
 * [Stacks Project, Tag 07XQ](https://stacks.math.columbia.edu/tag/07XQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -97,9 +98,9 @@ namespace Deformation.Artin
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-variable {hp : p.IsFiberedInGroupoids} {hRS : SatisfiesRSStar B S hS p hp}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+variable {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} {hRS : SatisfiesRSStar B S hS p hp}
 
 /-! ### The assumptions of Stacks 07YN at one object of the fibred category -/
 
@@ -152,7 +153,7 @@ public theorem exists_isOpen_isVersalAt_of_naiveObstructionTheory [IsLocallyNoet
     (hversal : IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u₀ P.point
       P.overScheme_eq) :
     ∃ V : Set (Spec (.of P.ring)), IsOpen V ∧ u₀ ∈ V ∧
-      ∀ u ∈ V, IsFiniteTypePoint u →
+      ∀ u ∈ V, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt (Over.mk P.obj.alg.toScheme) (p ⋙ Over.post B.inclusion) u P.point
           P.overScheme_eq := by
   refine exists_isOpen_isVersalAt_of_naiveObstructionAt hp hRS P hΩ (N.complex P).obj (N.xi P)
@@ -180,10 +181,10 @@ public theorem isOpenVersality_of_naiveObstructionTheory [IsLocallyNoetherian S]
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} Q.ring) n).obj ((N c).complex Q).obj))
     (U : Over S) (hUft : LocallyOfFiniteType U.hom) (x : X)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left)
-    (hu₀ : IsFiniteTypePoint u₀)
+    (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx) :
     ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-      ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+      ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   subst hx
   have : LocallyOfFiniteType (B.inclusion.map (p.obj x).hom) := hUft
@@ -227,17 +228,18 @@ public theorem isOpenVersality_of_naiveObstructionTheory [IsLocallyNoetherian S]
 
 /-- The conclusion of `Deformation.Artin.isOpenVersality_of_naiveObstructionTheory` is the
 predicate `Deformation.Artin.IsOpenVersality` of Stacks 07XQ, written out. -/
-example (hq : (p ⋙ Over.post B.inclusion).IsFiberedInGroupoids) :
+example (hq : (CategoryTheory.Functor.IsFiberedInGroupoids (p ⋙ Over.post B.inclusion))) :
     IsOpenVersality (p ⋙ Over.post B.inclusion) hq =
       ∀ (U : Over S), LocallyOfFiniteType U.hom →
         ∀ (x : X) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-          IsFiniteTypePoint u₀ →
+          AlgebraicGeometry.IsFiniteTypePoint u₀ →
           IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
           ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-            ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+            ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
               IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx :=
   rfl
 
 end Deformation.Artin
 
 end
+end Stacks

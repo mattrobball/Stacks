@@ -20,7 +20,7 @@ the traces of its powers. Hence the geometric Frobenius `π_y^*` on the stalk of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -60,16 +60,16 @@ end TracePow
 
 section SheafFamily
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
 
 /-- **`Tr((π_y^*)^n | (ℱ_ρ)_ȳ) = Tr(ρ(F_y)^n)`** for the geometric Frobenius `π_y^*` on the
 rational stalk of the sheaf `ℱ_ρ` of a continuous representation at a closed point `y` and the

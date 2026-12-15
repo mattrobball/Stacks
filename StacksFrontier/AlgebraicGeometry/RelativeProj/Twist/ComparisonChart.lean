@@ -82,11 +82,11 @@ variable {A B C : Type u} {σ τ ρ : Type u}
 section ChartDesc
 
 variable {X : Scheme.{u}} (f₂ : AlgebraicGeometry.Proj 𝒜 ⟶ X) [IsOpenImmersion f₂]
-  {N₀ : X.Modules} (e₂ : N₀.restrict f₂ ≅ twistingSheaf 𝒜 n)
+  {N₀ : X.Modules} (e₂ : N₀.restrict f₂ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   {f₁ : AlgebraicGeometry.Proj ℬ ⟶ X} [IsOpenImmersion f₁]
   (hl : f₁ = AlgebraicGeometry.Proj.map φ hφ ≫ f₂)
-  (e₁ : N₀.restrict f₁ ≅ twistingSheaf ℬ n)
-  (hν : (Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
+  (e₁ : N₀.restrict f₁ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
+  (hν : (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
           (AlgebraicGeometry.Proj.map φ hφ) hl).hom ≫ twistMap φ hφ n
       = (((Scheme.Modules.restrictFunctorIsoPullback f₁).app N₀).symm ≪≫ e₁).hom)
   {hm : AlgebraicGeometry.Proj 𝒞 ⟶ X}
@@ -105,12 +105,12 @@ the two chart descriptions pulled back along `hm`, and in
 `Stacks.ProjTwistComparison.twistMap_comp_of_eq`, which relates the two chart comparisons. The two
 relations are inverse to each other on it, so composing them gives the identity. -/
 public theorem twistMap_comp_pullbackChartDesc (hc : χ = ψ.comp φ) :
-    (Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
           (AlgebraicGeometry.Proj.map χ hχ) hfac₂).hom ≫ twistMap χ hχ n
-      = (Scheme.Modules.pullbackIsoOfRestrictIso f₁ e₁
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₁ e₁
           (AlgebraicGeometry.Proj.map ψ hψ) hfac₁).hom ≫ twistMap ψ hψ n := by
   have hmap := twistMap_comp_of_eq φ hφ ψ hψ hχ n hc
-  have hiso := Scheme.Modules.pullbackIsoOfRestrictIso_refine f₂ e₂
+  have hiso := AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_refine f₂ e₂
     (AlgebraicGeometry.Proj.map φ hφ) hl e₁ (twistMap φ hφ n) hν
     (AlgebraicGeometry.Proj.map ψ hψ)
     (Stacks.ProjModuleComparison.projMapComp φ hφ ψ hψ χ hχ hc) hfac₂ hfac₁
@@ -133,10 +133,10 @@ public theorem map_twistMap_comp_eq (hc : χ = ψ.comp φ) :
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map (twistMap φ hφ n)
         ≫ twistMap ψ hψ n
       = (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ)
-            (AlgebraicGeometry.Proj.map φ hφ)).hom.app (twistingSheaf 𝒜 n)
+            (AlgebraicGeometry.Proj.map φ hφ)).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
         ≫ (Scheme.Modules.pullbackCongr
             (Stacks.ProjModuleComparison.projMapComp φ hφ ψ hψ χ hχ hc)).hom.app
-            (twistingSheaf 𝒜 n)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
         ≫ twistMap χ hχ n :=
   (((whisker_eq _ (whisker_eq _
       (twistMap_comp_of_eq φ hφ ψ hψ hχ n hc).symm)).trans
@@ -149,13 +149,13 @@ section MemberNested
 
 variable {X' Y : Scheme.{u}} {M₀ : Y.Modules} (r : X' ⟶ Y)
   (d : AlgebraicGeometry.Proj 𝒜 ⟶ Y) [IsOpenImmersion d]
-  (eB : M₀.restrict d ≅ twistingSheaf 𝒜 n)
+  (eB : M₀.restrict d ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
   {N' : X'.Modules}
   (c₂ : AlgebraicGeometry.Proj ℬ ⟶ X') [IsOpenImmersion c₂]
-  (e'₂ : N'.restrict c₂ ≅ twistingSheaf ℬ n)
+  (e'₂ : N'.restrict c₂ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
   {c₁ : AlgebraicGeometry.Proj 𝒞 ⟶ X'} [IsOpenImmersion c₁]
   (hkc : AlgebraicGeometry.Proj.map ψ hψ ≫ c₂ = c₁)
-  (e'₁ : N'.restrict c₁ ≅ twistingSheaf 𝒞 n)
+  (e'₁ : N'.restrict c₁ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n)
   (hfac₂ : c₂ ≫ r = AlgebraicGeometry.Proj.map φ hφ ≫ d)
   (hfac₁ : c₁ ≫ r = AlgebraicGeometry.Proj.map χ hχ ≫ d)
 
@@ -166,7 +166,7 @@ twisting sheaves.
 This is `AlgebraicGeometry.Scheme.Modules.chartMember_pullback_eq` with its hypothesis `hmm`
 discharged by `Stacks.ProjTwistComparison.map_twistMap_comp_eq`. -/
 public theorem twistMap_chartMember_pullback_eq
-    (hν : (Scheme.Modules.pullbackIsoOfRestrictIso c₂ e'₂
+    (hν : (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso c₂ e'₂
           (AlgebraicGeometry.Proj.map ψ hψ) hkc.symm).hom ≫ twistMap ψ hψ n
       = (((Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
     (hc : χ = ψ.comp φ) :
@@ -175,18 +175,18 @@ public theorem twistMap_chartMember_pullback_eq
             ((Scheme.Modules.pullback r).obj M₀)
         ≫ (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map
             ((Scheme.Modules.pullbackComp c₂ r).hom.app M₀
-              ≫ (Scheme.Modules.pullbackIsoOfRestrictIso d eB
+              ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso d eB
                   (AlgebraicGeometry.Proj.map φ hφ) hfac₂).hom
               ≫ twistMap φ hφ n
               ≫ (((Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
         ≫ (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ) c₂).hom.app N'
         ≫ (Scheme.Modules.pullbackCongr hkc).hom.app N'
       = (Scheme.Modules.pullbackComp c₁ r).hom.app M₀
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso d eB
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso d eB
             (AlgebraicGeometry.Proj.map χ hχ) hfac₁).hom
         ≫ twistMap χ hχ n
         ≫ (((Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).inv :=
-  Scheme.Modules.chartMember_pullback_eq r d eB c₂ e'₂
+  AlgebraicGeometry.Scheme.Modules.chartMember_pullback_eq r d eB c₂ e'₂
     (AlgebraicGeometry.Proj.map ψ hψ) hkc e'₁
     (AlgebraicGeometry.Proj.map φ hφ) hfac₂
     (Stacks.ProjModuleComparison.projMapComp φ hφ ψ hψ χ hχ hc) hfac₁

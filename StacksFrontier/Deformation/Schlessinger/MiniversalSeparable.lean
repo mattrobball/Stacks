@@ -53,15 +53,16 @@ whose module structures are restricted along the residue map, and the ordinary
 used by Tag 06T6 with the functional form `Deformation.derivationToTangent`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
 universe u v w uF vF
 
-open Polynomial
+open _root_.Polynomial
 
 /-- A `Λ`-derivation of `k` vanishes when `k` is separable over the image field of `Λ`. -/
 public theorem derivation_eq_zero_of_residueImageField_separable
@@ -463,3 +464,4 @@ public theorem existsUnique_derivationDifferentialGraph
 end Deformation
 
 end
+end Stacks

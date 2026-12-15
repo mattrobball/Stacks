@@ -160,7 +160,7 @@ section Flat
 -- sheaf-condition composition that `AlgebraicGeometry.SheafOfModules.IsFlat` is stated through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -188,7 +188,7 @@ a second statement necessary here rather than a reuse. The transport is made alo
 `Stacks.SheafOfModules.Tensor.sheafTensor`, whose exactness flatness is read off by
 `Stacks.SheafOfModules.exactFunctor_sheafTensorFlip_of_isFlat`, and not along
 `AlgebraicGeometry.SheafOfModules.sheafTensorRight` directly. -/
-theorem isFlat_of_iso_freeUniverse {M N : RingedSite.Modules.{u, v, w} X} (e : M ≅ N)
+theorem isFlat_of_iso_freeUniverse {M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (e : M ≅ N)
     (h : AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) M) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) N :=
   isFlat_of_exactFunctor_sheafTensorFlip X.O N
@@ -206,7 +206,7 @@ monomorphisms. A monomorphism tensored with `M` restricts, by the comparison
 monomorphism tensored with the restriction of `M`, which is a monomorphism by the hypothesis; and
 monomorphy is local. -/
 theorem isFlat_of_coversTop {ι : Type*} {V : ι → X.C} (hV : X.J.CoversTop V)
-    (M : RingedSite.Modules.{u, v, w} X)
+    (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (hM : ∀ i, AlgebraicGeometry.SheafOfModules.IsFlat.{v, max u v, w, w}
       (O := (X.over (V i)).O) (M.over (V i))) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) M := by
@@ -238,7 +238,7 @@ theorem isFlat_of_coversTop {ι : Type*} {V : ι → X.C} (hV : X.J.CoversTop V)
       exact @Functor.map_mono _ _ _ _ ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u v,
         v, w, w, w} (X.O.over (V i))).flip.obj (M.over (V i))) inferInstance _ _
         (g.over (V i)) hmg
-    exact mono_of_mono_sq _ (RingedSite.sheafTensorOverIso_naturality_left X (V i) g M) hslice
+    exact mono_of_mono_sq _ (AlgebraicGeometry.RingedSite.sheafTensorOverIso_naturality_left X (V i) g M) hslice
   exact Stacks.Sites.AbelianLowerShriek.exactFunctor_of_preservesMonomorphisms _
 
 /-- **Flatness of a sheaf of modules descends along a covering of a terminal object.** If the
@@ -253,7 +253,7 @@ object. -/
 @[sga "6 I 5.5" "First assertion of 5.5"]
 theorem isFlat_of_ofArrows_of_isTerminal {U : X.C} (hU : IsTerminal U)
     {ι : Type*} {V : ι → X.C} (f : ∀ i, V i ⟶ U) (hcov : Sieve.ofArrows V f ∈ X.J U)
-    (M : RingedSite.Modules.{u, v, w} X)
+    (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (hM : ∀ i, AlgebraicGeometry.SheafOfModules.IsFlat.{v, max u v, w, w}
       (O := (X.over (V i)).O) (M.over (V i))) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) M :=

@@ -390,8 +390,8 @@ This is part (2) of [Stacks, Tag 015C], whose statement in this repository is ph
 indexings. It is the form a consumer holding a vanishing statement needs in order to use the
 results that are stated with `CategoryTheory.Functor.rightAcyclic`. -/
 lemma rightAcyclic_iff_acyclic [HasDerivedCategory.{w} D] [HasDerivedCategory.{w'} E]
-    (A : D) : T.rightAcyclic A ↔ acyclic T A := by
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T A).2 inferInstance]
+    (A : D) : (CategoryTheory.Functor.rightAcyclic T A) ↔ acyclic T A := by
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus T A).2 inferInstance]
   refine ⟨fun h n hn => ?_, fun h i hi => ?_⟩
   · exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff T n A).2
       (h n (by exact_mod_cast hn))
@@ -407,7 +407,7 @@ lemma acyclic_shortExact (S : ShortComplex D) (hS : S.ShortExact)
     acyclic T S.X₃ ∧ (S.map T).ShortExact := by
   let _ := HasDerivedCategory.standard D
   let _ := HasDerivedCategory.standard E
-  obtain ⟨h₃, hse⟩ := (Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).2.1
+  obtain ⟨h₃, hse⟩ := (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact T S hS).2.1
     ((rightAcyclic_iff_acyclic T S.X₁).2 h₁) ((rightAcyclic_iff_acyclic T S.X₂).2 h₂)
   exact ⟨(rightAcyclic_iff_acyclic T S.X₃).1 h₃, hse⟩
 
@@ -420,13 +420,13 @@ to homotopy, so nothing below depends on the choice. -/
 @[ega "0 11.5.2.2" "partial", ega "0 12.1.4"]
 noncomputable def descOfResolution (ε : (CochainComplex.single₀ D).obj X ⟶ K) [QuasiIso ε]
     (J : InjectiveResolution X) : K ⟶ J.cocomplex :=
-  (InjectiveResolution.exists_desc_of_quasiIso (𝟙 X) J ε).choose
+  (CategoryTheory.InjectiveResolution.exists_desc_of_quasiIso (𝟙 X) J ε).choose
 
 omit [EnoughInjectives D] [T.Additive] [PreservesFiniteLimits T] in
 /-- `descOfResolution` preserves the augmentation. -/
 lemma comp_descOfResolution (ε : (CochainComplex.single₀ D).obj X ⟶ K) [QuasiIso ε]
     (J : InjectiveResolution X) : ε ≫ descOfResolution (D := D) ε J = J.ι := by
-  have h := (InjectiveResolution.exists_desc_of_quasiIso (𝟙 X) J ε).choose_spec
+  have h := (CategoryTheory.InjectiveResolution.exists_desc_of_quasiIso (𝟙 X) J ε).choose_spec
   rw [descOfResolution]
   simpa using h
 
@@ -449,7 +449,7 @@ noncomputable def isoRightDerivedObjOfAcyclicOfDesc (J : InjectiveResolution X)
     (T.rightDerived n).obj X ≅
       (HomologicalComplex.homologyFunctor E (ComplexShape.up ℕ) n).obj
         ((T.mapHomologicalComplex (ComplexShape.up ℕ)).obj K) :=
-  InjectiveResolution.isoRightDerivedObjOfQuasiIso T (acyclic T) (exists_mono_acyclic T)
+  CategoryTheory.InjectiveResolution.isoRightDerivedObjOfQuasiIso T (acyclic T) (exists_mono_acyclic T)
     (fun S hS h₁ h₂ => acyclic_shortExact T S hS h₁ h₂) J ε β hβ hK
     (fun q => have := J.injective q; acyclic_of_injective T _) n
 
@@ -565,7 +565,7 @@ lemma objIsoOfAcyclicImage_hom_naturality {C D E : Type*} [Category* C] [Categor
   have hβ : mapι G I ≫ β = J.ι := comp_descOfResolution (mapι G I) J
   have hβ' : mapι G I' ≫ β' = J'.ι := comp_descOfResolution (mapι G I') J'
   have hh : Nonempty (Homotopy ((G.mapHomologicalComplex _).map φ ≫ β') (β ≫ ψ)) := by
-    refine InjectiveResolution.nonempty_descHomotopy_of_quasiIso J' (mapι G I) ?_
+    refine CategoryTheory.InjectiveResolution.nonempty_descHomotopy_of_quasiIso J' (mapι G I) ?_
     rw [← Category.assoc, mapι_naturality, Category.assoc, hβ', ← Category.assoc, hβ,
       InjectiveResolution.desc_commutes]
   have hH := (T.mapHomotopy hh.some).homologyMap_eq n

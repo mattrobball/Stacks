@@ -115,8 +115,8 @@ theorem isIso_app_Q_obj_colimit (φ : L ⟶ R) (S : ℕ ⥤ CochainComplex A ℤ
   intro i
   let H := DerivedCategory.homologyFunctor B i
   have := preservesColimitsOfShape_discrete_nat_homologyFunctor (B := B) i
-  obtain ⟨eL, heL⟩ := exists_iso_colimit_of_isHomotopyColimit _ H pL qL hTL
-  obtain ⟨eR, heR⟩ := exists_iso_colimit_of_isHomotopyColimit _ H pR qR hTR
+  obtain ⟨eL, heL⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit _ H pL qL hTL
+  obtain ⟨eR, heR⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit _ H pR qR hTR
   let α : ((S ⋙ DerivedCategory.Q) ⋙ L) ⋙ H ⟶ ((S ⋙ DerivedCategory.Q) ⋙ R) ⋙ H :=
     Functor.whiskerRight (Functor.whiskerLeft (S ⋙ DerivedCategory.Q) φ) H
   have : ∀ n, IsIso (α.app n) := fun n => by

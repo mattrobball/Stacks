@@ -66,13 +66,15 @@ change from the smooth `f`.
 * [Stacks Project, Tag 0555](https://stacks.math.columbia.edu/tag/0555)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -81,13 +83,13 @@ variable (D : FreeAtGenericPointsSituation.{u})
 /-! ### The hypotheses of Stacks 05UE after a base change -/
 
 /-- The base change of the smooth family of the situation is smooth. -/
-instance smooth_baseChangeMap (T : Over D.S) : Smooth (D.baseChangeMap T) :=
+instance smooth_baseChangeMap (T : Over D.S) : AlgebraicGeometry.Smooth (D.baseChangeMap T) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
 
 /-- Every fibre of a base change of the family is geometrically irreducible. -/
 theorem geometricallyIrreducibleFibers_baseChangeMap (T : Over D.S) (t : T.left) :
-    GeometricallyIrreducible ((D.baseChangeMap T).fiberToSpecResidueField t) :=
-  (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber (D.baseChangeMap T)).mp
+    AlgebraicGeometry.GeometricallyIrreducible ((D.baseChangeMap T).fiberToSpecResidueField t) :=
+  (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber (D.baseChangeMap T)).mp
     (D.geometricallyIrreducible_baseChangeMap T) t
 
 /-- Relative dimension `d` is inherited by the base change of the family. -/
@@ -96,14 +98,14 @@ theorem relativeDimension_baseChangeMap {d : ℕ} (hd : RelativeDimension D.f d)
   RelativeDimension.of_isPullback (IsPullback.of_hasPullback D.f T.hom) hd
 
 /-- The base change of the family is affine when `X` and `S` are, hence quasi-compact. -/
-instance isAffineHom_baseChangeMap [IsAffine D.X] [IsAffine D.S] (T : Over D.S) :
-    IsAffineHom (D.baseChangeMap T) :=
+instance isAffineHom_baseChangeMap [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S] (T : Over D.S) :
+    AlgebraicGeometry.IsAffineHom (D.baseChangeMap T) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback D.f T.hom) inferInstance
 
 /-- The base change of the family is of finite presentation when `X` and `S` are affine: it is
 locally of finite presentation because `f` is smooth, and quasi-compact and quasi-separated
 because it is an affine morphism. -/
-theorem finitePresentation_baseChangeMap [IsAffine D.X] [IsAffine D.S] (T : Over D.S) :
+theorem finitePresentation_baseChangeMap [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S] (T : Over D.S) :
     FinitePresentation (D.baseChangeMap T) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -144,7 +146,7 @@ theorem isFlatInDimensionsGEAfterBaseChange_iff (d : ℕ) (T : Over D.S) :
 flat over `T` in dimensions `≥ d`, then every point `t` of `T` lies in the image of the locus
 where `F_T` is free of some rank `r`; equivalently `F_T` is free of rank `r` near the generic
 point of the fibre `X_t`. -/
-theorem exists_mem_baseRankLocus [IsAffine D.X] [IsAffine D.S] [D.F.IsFinitePresentation]
+theorem exists_mem_baseRankLocus [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S] [D.F.IsFinitePresentation]
     {d : ℕ} (hd : RelativeDimension D.f d) (T : Over D.S)
     (hflat : (D.toFlatDimensionSituation d).IsFlatInDimensionsGEAfterBaseChange T)
     (t : T.left) : ∃ r : ℕ, t ∈ D.baseRankLocus r T := by
@@ -156,7 +158,7 @@ theorem exists_mem_baseRankLocus [IsAffine D.X] [IsAffine D.S] [D.F.IsFinitePres
   refine ⟨r, (D.baseChangeMap T).fiberι t ξ, hr, ?_⟩
   have hmem : (D.baseChangeMap T).fiberι t ξ ∈ Set.range ((D.baseChangeMap T).fiberι t) :=
     ⟨ξ, rfl⟩
-  rwa [Scheme.Hom.range_fiberι] at hmem
+  rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hmem
 
 /-- **The converse direction of Stacks Project, Tag 05UE, over an arbitrary `T`.** If every
 point of `T` lies in the image of the free-rank locus for some rank, then `F_T` is flat over
@@ -175,7 +177,7 @@ theorem isFlatInDimensionsGEAfterBaseChange_of_forall_exists_mem_baseRankLocus
 /-- **Stacks Project, Tag 05UE, over an arbitrary `T`.** A value of the functor `F_d` is
 nonempty exactly when the images of the free-rank loci cover `T`. -/
 theorem isFlatInDimensionsGEAfterBaseChange_iff_forall_exists_mem_baseRankLocus
-    [IsAffine D.X] [IsAffine D.S] [D.F.IsFinitePresentation] {d : ℕ}
+    [AlgebraicGeometry.IsAffine D.X] [AlgebraicGeometry.IsAffine D.S] [D.F.IsFinitePresentation] {d : ℕ}
     (hd : RelativeDimension D.f d) (T : Over D.S) :
     (D.toFlatDimensionSituation d).IsFlatInDimensionsGEAfterBaseChange T ↔
       ∀ t : T.left, ∃ r : ℕ, t ∈ D.baseRankLocus r T :=
@@ -196,3 +198,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

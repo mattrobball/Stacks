@@ -131,7 +131,7 @@ theorem essentiallySmall_subobject_cardinality_le (κ : Cardinal.{w}) :
     let S : Subobject P := kernelSubobject f
     let e : cokernel S.arrow ≅ M :=
       cokernel.mapIso (f := (kernelSubobject f).arrow) (kernel.ι f) (kernelSubobjectIso f)
-        (Iso.refl _) (by simp) ≪≫ (Abelian.isoCokernelKernel f).symm
+        (Iso.refl _) (by simp) ≪≫ (CategoryTheory.Abelian.isoCokernelKernel f).symm
     exact ⟨_, ⟨S, rfl⟩, ⟨e.symm⟩⟩
   exact ObjectProperty.EssentiallySmall.of_le hle
 

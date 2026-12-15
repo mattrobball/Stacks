@@ -29,15 +29,17 @@ the pullback `F_K`, then its image `x` in `X` is weakly associated to `F`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y Y' : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -60,13 +62,13 @@ pullback of `F`, then its image in `X` is weakly associated to `F`. -/
 theorem isWeaklyAssociatedPoint_of_fieldBaseChange (k K : Type u) [Field k] [Field K]
     [Algebra k K] (Tk Tk' : BigFppfOver B S hS) (gk : Tk' ⟶ Tk)
     (f : X ⟶ Y) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (π : X' ⟶ X) (sq : IsPullback π f' f g)
-    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ Spec (CommRingCat.of k))
-    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ Spec (CommRingCat.of K))
+    (ek : (BigFppfOver.toScheme B S hS).obj Tk ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
+    (eK : (BigFppfOver.toScheme B S hS).obj Tk' ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (hgk : (BigFppfOver.toScheme B S hS).map gk =
-      eK.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
+      eK.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ ek.inv)
     (eY : Y.obj ≅ yoneda.obj Tk) (eY' : Y'.obj ≅ yoneda.obj Tk')
     (hg : g.hom ≫ eY.hom = eY'.hom ≫ yoneda.map gk)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (y : points B S hS X'.obj)
     (hy : IsWeaklyAssociatedPoint B S hS X' ((modulePullback B S hS π).obj F) y) :
     IsWeaklyAssociatedPoint B S hS X F (pointsMap B S hS X'.obj π.hom y) := by
@@ -77,7 +79,7 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange (k K : Type u) [Field k] [Fie
   have hφhom : φ.hom = a := rfl
   have hφ : IsEtale B S hS φ.hom := hφhom ▸ ha
   set V' : AlgebraicSpaces B S hS :=
-    ⟨pullback φ.hom π.hom,
+    ⟨Limits.pullback φ.hom π.hom,
         isAlgebraicSpace_pullback B S hS φ.hom π.hom V.property X'.property X.property⟩
   set p : V' ⟶ V := ObjectProperty.homMk (pullback.fst φ.hom π.hom)
   set q : V' ⟶ X' := ObjectProperty.homMk (pullback.snd φ.hom π.hom)
@@ -108,3 +110,4 @@ theorem isWeaklyAssociatedPoint_of_fieldBaseChange (k K : Type u) [Field k] [Fie
 end AlgebraicGeometry.Space
 
 end
+end Stacks

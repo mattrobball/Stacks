@@ -59,14 +59,16 @@ with `Ideal.mk_ker`, and two pushout squares over one span are identified by
 isomorphism, which is where `CategoryTheory.ConcreteCategory.isIso_iff_bijective` is used.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
-open AlgebraicGeometry.FormalSpace.CartesianColimit (isPushout_of_surjective_of_ker_eq)
+open _root_.CategoryTheory Limits
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (isPushout_of_surjective_of_ker_eq)
 
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **The comparison isomorphism of a pushout along a surjection with the literal quotient.**
 In a pushout square whose edge `f : R ⟶ S` is surjective, the opposite corner `U` is
@@ -131,3 +133,4 @@ theorem ker_eq_map_ker_of_isPushout_of_surjective
 end CommRingCat
 
 end
+end Stacks

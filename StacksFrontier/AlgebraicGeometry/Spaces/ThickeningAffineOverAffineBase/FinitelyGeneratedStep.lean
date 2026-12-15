@@ -25,13 +25,15 @@ then `AlgebraicGeometry.Space.exists_iso_yoneda_of_presentationLift` applies ove
 * `AlgebraicGeometry.Space.exists_isFiniteOrderThickening_isAffineSpace_pullback`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MvPolynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of an extended ideal lies in the extension of a finitely generated subideal. -/
 theorem exists_fg_le_of_mem_map {R R' : Type*} [CommRing R] [CommRing R'] (f : R →+* R')
@@ -76,7 +78,7 @@ theorem isUnit_of_isUnit_map_of_ker_nil {R R' : Type*} [CommRing R] [CommRing R'
     rwa [add_sub_cancel] at this
   exact isUnit_of_mul_isUnit_left this
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Roots of the relations over a nil surjection give a lift of the localized quotient.**  If
 `v` is a root of the relations `g'` over `E`, and `v` reduces to the generators of a submersive
@@ -106,7 +108,7 @@ theorem exists_liftOfRoots {P C₀ D₀ E : Type u} [CommRing P] [CommRing C₀]
     have hjac := Algebra.LocalizedQuotient.quotToAlgHom_jac g' P₀.map P₀.map_inj P₀ hrel'' rfl
     rw [← hy, Algebra.LocalizedQuotient.quotToAlgHom_mk] at hjac
     rw [← hy, Algebra.LocalizedQuotient.quotLift_mk, aeval_def, RingHom.algebraMap_toAlgebra,
-      MvPolynomial.hom_eval₂, hθ₀, funext hfv]
+      MvPolynomial.hom_eval₂, hθ₀, _root_.funext hfv]
     have := P₀.jacobian_isUnit
     rwa [← hjac, aeval_def] at this
   refine ⟨(Algebra.LocalizedQuotient.liftOfRoots g' P₀.map P₀.map_inj v hv' hu).toRingHom,
@@ -126,8 +128,8 @@ theorem appTop_comp_appTop_of_comp_eq {X Y Z V : BigFppfOver B S hS} {a : V ⟶ 
       ((BigFppfOver.toScheme B S hS).map c).appTop.hom =
     ((BigFppfOver.toScheme B S hS).map b).appTop.hom.comp
       ((BigFppfOver.toScheme B S hS).map d).appTop.hom := by
-  rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop,
-    ← Scheme.Hom.comp_appTop, ← Functor.map_comp, ← Functor.map_comp, h]
+  rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, ← Functor.map_comp, h]
 
 /-- Global sections of a composite, applied to an element. -/
 private theorem appTop_map_comp_apply {X Y Z : BigFppfOver B S hS} (a : X ⟶ Y) (b : Y ⟶ Z)
@@ -135,7 +137,7 @@ private theorem appTop_map_comp_apply {X Y Z : BigFppfOver B S hS} (a : X ⟶ Y)
     ((BigFppfOver.toScheme B S hS).map (a ≫ b)).appTop x =
       ((BigFppfOver.toScheme B S hS).map a).appTop
         (((BigFppfOver.toScheme B S hS).map b).appTop x) := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
 
 /-- The first projection of a chart level is compatible with a morphism of charts on global
 sections. -/
@@ -168,7 +170,7 @@ theorem isPullback_thin_level {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {x₀ : yoneda.obj O₀ ⟶ U} {y₀ : yoneda.obj O₀ ⟶ yoneda.obj T₀}
     (hx₀ : IsPullback x₀ y₀ π (yoneda.map k)) :
     IsPullback (pullback.lift x₀ (y₀ ≫ yoneda.map j) (by rw [hx₀.w, Category.assoc,
-        ← Functor.map_comp, hj]) : yoneda.obj O₀ ⟶ pullback π (yoneda.map ι)) y₀
+        ← Functor.map_comp, hj]) : yoneda.obj O₀ ⟶ Limits.pullback π (yoneda.map ι)) y₀
       (pullback.snd π (yoneda.map ι)) (yoneda.map j) := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
   rwa [pullback.lift_fst, ← Functor.map_comp, hj]
@@ -178,11 +180,11 @@ thickening through a closed subobject `T'` of the base, the base changes to `T'`
 of the thin point form again a thin square. -/
 theorem thin_level {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T₀ T T' O₀ W : BigFppfOver B S hS}
     {k : T₀ ⟶ T} {j : T₀ ⟶ T'} {ι : T' ⟶ T} (hj : j ≫ ι = k) {π : U ⟶ yoneda.obj T}
-    (e₀ : pullback π (yoneda.map k) ≅ yoneda.obj O₀) (w : yoneda.obj W ⟶ U)
+    (e₀ : Limits.pullback π (yoneda.map k) ≅ yoneda.obj O₀) (w : yoneda.obj W ⟶ U)
     (c₀ : levelChart π w k ⟶ O₀) (hc₀y : yoneda.map c₀ = levelChartMap π w k ≫ e₀.hom)
     (hsq₀ : IsPullback (yoneda.map (pullback.fst (levelChartBase π w) k)) (yoneda.map c₀) w
       (e₀.inv ≫ pullback.fst π (yoneda.map k))) :
-    ∃ (x₀' : yoneda.obj O₀ ⟶ pullback π (yoneda.map ι)) (ι₀ : levelChart π w k ⟶ levelChart π w ι),
+    ∃ (x₀' : yoneda.obj O₀ ⟶ Limits.pullback π (yoneda.map ι)) (ι₀ : levelChart π w k ⟶ levelChart π w ι),
       IsPullback x₀' (e₀.inv ≫ pullback.snd π (yoneda.map k)) (pullback.snd π (yoneda.map ι))
         (yoneda.map j) ∧
       IsPullback (yoneda.map ι₀) (yoneda.map c₀) (levelChartMap π w ι) x₀' ∧
@@ -209,20 +211,20 @@ theorem thin_level {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T₀ T T' O₀ W
 /-- The presentation step at a closed level of the base, given the thin data at the level. -/
 theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) {T₀ T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     (π : U ⟶ yoneda.obj T) {O₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj O₀)]
-    (e₀ : pullback π (yoneda.map k) ≅ yoneda.obj O₀) {W R : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)] (w : yoneda.obj W ⟶ U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O₀)]
+    (e₀ : Limits.pullback π (yoneda.map k) ≅ yoneda.obj O₀) {W R : BigFppfOver B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)] (w : yoneda.obj W ⟶ U)
     (hws : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
     (hwe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
     {s t : R ⟶ W} (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (c₀ : levelChart π w k ⟶ O₀)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (levelChart π w k))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (levelChart π w k))]
     {τ σ : Type} [Finite τ] [Finite σ]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (levelChart π w k), ⊤)]
@@ -243,7 +245,7 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
     (hq : ∀ i, ((BigFppfOver.toScheme B S hS).map (pullback.fst (levelChartBase π w) k)).appTop
       (q i) = P₀.val i)
     (K : Ideal (affineBaseRing B S hS T)) {T' : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (ι : T' ⟶ T)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] (ι : T' ⟶ T)
     [_root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι)]
     (hιK : K ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map ι).appTop.hom)
     (he1 : ∀ c, ((BigFppfOver.toScheme B S hS).map s).appTop (p c) -
@@ -253,7 +255,7 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
       p) q (g j) ∈ K.map ((BigFppfOver.toScheme B S hS).map (levelChartBase π w)).appTop.hom)
     {j : T₀ ⟶ T'}
     (hjth : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map j))
-    {x₀' : yoneda.obj O₀ ⟶ pullback π (yoneda.map ι)}
+    {x₀' : yoneda.obj O₀ ⟶ Limits.pullback π (yoneda.map ι)}
     (hx₀'s : IsSurjective B S hS x₀')
     (hx₀'f : x₀' ≫ pullback.fst π (yoneda.map ι) =
       e₀.inv ≫ pullback.fst π (yoneda.map k))
@@ -263,8 +265,8 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
     (hι₀'f : ι₀' ≫ pullback.fst (levelChartBase π w) ι =
       pullback.fst (levelChartBase π w) k)
     (hUK₀ : IsAffineSpace B S hS
-      (pullback (pullback.snd π (yoneda.map ι)) (yoneda.map j))) :
-    IsAffineSpace B S hS (pullback π (yoneda.map ι)) := by
+      (Limits.pullback (pullback.snd π (yoneda.map ι)) (yoneda.map j))) :
+    IsAffineSpace B S hS (Limits.pullback π (yoneda.map ι)) := by
   classical
   have hUK := isAlgebraicSpace_pullback B S hS π (yoneda.map ι) hU
     (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS T)
@@ -276,11 +278,11 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hWKsch := (IsPullback.of_hasPullback (levelChartBase π w)
     ι).map (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     (levelChart π w ι)) := .of_isPullback hWKsch
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map k) := hk.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
   -- the data at the level `T_K`
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = pullback.snd π (yoneda.map ι) := ⟨_, rfl⟩
   obtain ⟨wK, hwK⟩ : ∃ wK, wK = levelChartMap π w ι := ⟨_, rfl⟩
@@ -315,7 +317,7 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
     apply MvPolynomial.ringHom_ext
     · intro r
       simp only [RingHom.comp_apply, MvPolynomial.map_C, coefSpecialization, eval₂Hom_C]
-      rw [← hbase₀, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hqK]
+      rw [← hbase₀, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, hqK]
     · intro c
       simp only [RingHom.comp_apply, MvPolynomial.map_X, coefSpecialization, eval₂Hom_X']
   have hrel' : ∀ j, (g' j).map (coefSpecialization B S hS ρ x₀' coef) = P₀.relation j := by
@@ -432,22 +434,22 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts_aux {U : (BigFppfOver B S 
 the equations of the thin chart modulo `K`, then the base change of `U` to `T_K` is affine. -/
 theorem isAffineSpace_pullback_quotientLevel_of_lifts {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) {T₀ T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
     (π : U ⟶ yoneda.obj T) {O₀ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj O₀)]
-    (e₀ : pullback π (yoneda.map k) ≅ yoneda.obj O₀) {W R : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R)] (w : yoneda.obj W ⟶ U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O₀)]
+    (e₀ : Limits.pullback π (yoneda.map k) ≅ yoneda.obj O₀) {W R : BigFppfOver B S hS}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R)] (w : yoneda.obj W ⟶ U)
     (hws : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
     (hwe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
     {s t : R ⟶ W} (hR : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (c₀ : levelChart π w k ⟶ O₀) (hc₀y : yoneda.map c₀ = levelChartMap π w k ≫ e₀.hom)
     (hsq₀ : IsPullback (yoneda.map (pullback.fst (levelChartBase π w) k)) (yoneda.map c₀) w
       (e₀.inv ≫ pullback.fst π (yoneda.map k)))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj (levelChart π w k))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (levelChart π w k))]
     {τ σ : Type} [Finite τ] [Finite σ]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (levelChart π w k), ⊤)]
@@ -474,7 +476,7 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts {U : (BigFppfOver B S hS)�
         K.map ((BigFppfOver.toScheme B S hS).map (levelChartBase π (yoneda.map s ≫ w))).appTop.hom)
     (he2 : ∀ j, eval₂ (eval₂Hom ((BigFppfOver.toScheme B S hS).map (levelChartBase π w)).appTop.hom
       p) q (g j) ∈ K.map ((BigFppfOver.toScheme B S hS).map (levelChartBase π w)).appTop.hom) :
-    IsAffineSpace B S hS (pullback π (yoneda.map (quotientLevelι B S hS T K))) := by
+    IsAffineSpace B S hS (Limits.pullback π (yoneda.map (quotientLevelι B S hS T K))) := by
   classical
   obtain ⟨j, hj⟩ := exists_factor_quotientLevelι B S hS T K k hKI
   obtain ⟨x₀', ι₀', hx₀', hsq₀', hx₀'f, hι₀'f, hι₀'s⟩ :=
@@ -484,25 +486,25 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts {U : (BigFppfOver B S hS)�
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hWKsch := (IsPullback.of_hasPullback (levelChartBase π w)
     (quotientLevelι B S hS T K)).map (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     (levelChart π w (quotientLevelι B S hS T K))) := .of_isPullback hWKsch
   -- the factor `j` is a thickening
   have hkci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map k) :=
     hk.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
   have hjci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j) := by
     have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j ≫
         (BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K)) := by
       rwa [← Functor.map_comp, hj]
-    exact IsClosedImmersion.of_comp_isClosedImmersion _
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _
       ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K))
   have hjsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map j) := by
     intro y
     obtain ⟨x, hx⟩ := hk.2 ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K) y)
     have hinj := ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K)).isClosedEmbedding
     refine ⟨x, hinj.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hj, hx]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hj, hx]
   have hjth : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map j) :=
     ⟨hjci, hjsurj⟩
   -- the thin point at the level is surjective
@@ -517,10 +519,10 @@ theorem isAffineSpace_pullback_quotientLevel_of_lifts {U : (BigFppfOver B S hS)�
       IsPullback.of_map_of_faithful (ObjectProperty.ι _) hx₀'.flip
     exact isSurjective_of_isPullback B S hS sq (isSurjective_yoneda_map B S hS j ⟨hjsurj⟩)
   have hUK₀ : IsAffineSpace B S hS
-      (pullback (pullback.snd π (yoneda.map (quotientLevelι B S hS T K))) (yoneda.map j)) :=
+      (Limits.pullback (pullback.snd π (yoneda.map (quotientLevelι B S hS T K))) (yoneda.map j)) :=
     ⟨O₀, inferInstance, ⟨hx₀'.isoPullback.symm⟩⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (quotientLevel B S hS T K)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (quotientLevel B S hS T K)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K))
   exact isAffineSpace_pullback_quotientLevel_of_lifts_aux B S hS hU k hk π e₀ w hws hwe hR c₀
     hc₀ P₀ hcard coef g hrel p hp q hq K (quotientLevelι B S hS T K)
     (ker_appTop_quotientLevelι B S hS T K).ge he1 he2 hjth hx₀'s hx₀'f hsq₀' hι₀'f hUK₀
@@ -531,16 +533,16 @@ algebraic space over an affine object `T` of the site whose base change to a thi
 `T₀ ⟶ T` factors. -/
 theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
-    {T₀ T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
+    {T₀ T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (pullback π (yoneda.map k))) :
+    (π : U ⟶ yoneda.obj T) (hU₀ : IsAffineSpace B S hS (Limits.pullback π (yoneda.map k))) :
     ∃ (T' : BigFppfOver B S hS) (ι : T' ⟶ T),
       Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map ι) ∧
-      IsAffineSpace B S hS (pullback π (yoneda.map ι)) := by
+      IsAffineSpace B S hS (Limits.pullback π (yoneda.map ι)) := by
   classical
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map k) := hk.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hU₀alg := hU₀.isAlgebraicSpace
   have hfst := isSurjective_pullback_fst_yoneda B S hS hU k ⟨hk.2⟩ π
@@ -554,8 +556,8 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
   set t := hws.rep.snd w
   have hU₀' := hU₀
   obtain ⟨O₀, hO₀, ⟨e₀⟩⟩ := hU₀'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj O₀) := hO₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O₀) := hO₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
   -- the thin point and the thin chart over `T₀`
   set x₀ : yoneda.obj O₀ ⟶ U := e₀.inv ≫ pullback.fst π (yoneda.map k)
   set W₀ := levelChart π w k
@@ -568,7 +570,7 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
       (by simp [hc₀y]) (by simp) (by simp [x₀])
   have hW₀sch := (IsPullback.of_hasPullback (levelChartBase π w) k).map
     (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) := .of_isPullback hW₀sch
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) := .of_isPullback hW₀sch
   -- the kernel pair of the chart is affine
   set R₀ := levelChart π (yoneda.map s ≫ w) k
   have hR₀y : IsPullback (yoneda.map (levelKernelMap π w s rfl k))
@@ -582,18 +584,18 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
   have : PreservesLimit (cospan c₀ c₀) (BigFppfOver.toScheme B S hS) :=
     PreservesLimitsOfShape.preservesLimit
   have hR₀sch := (IsPullback.of_map_of_faithful yoneda hR₀y).map (BigFppfOver.toScheme B S hS)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj R₀) := .of_isPullback hR₀sch
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R₀) := .of_isPullback hR₀sch
   have hR₀T := (IsPullback.of_hasPullback (levelChartBase π (yoneda.map s ≫ w)) k).map
     (BigFppfOver.toScheme B S hS)
   have hRthick : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map
       (pullback.fst (levelChartBase π (yoneda.map s ≫ w)) k)) := by
-    have hsu : Surjective ((BigFppfOver.toScheme B S hS).map k) := ⟨hk.2⟩
+    have hsu : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) := ⟨hk.2⟩
     exact ⟨MorphismProperty.of_isPullback hR₀T.flip inferInstance,
-      (MorphismProperty.of_isPullback (P := @Surjective) hR₀T.flip hsu).surj⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hws.rep.pullback w)) :=
+      (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hR₀T.flip hsu).surj⟩
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hws.rep.pullback w)) :=
     Stacks.Thickenings.isAffine_of_isThickening hRthick
   -- the presentation of the thin chart
-  have hc₀et : Etale ((BigFppfOver.toScheme B S hS).map c₀) :=
+  have hc₀et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c₀) :=
     hwe.property x₀ (yoneda.map ι₀) c₀ hsq₀
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤) :=
@@ -601,7 +603,7 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
   have : Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj O₀, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤) := by
     rw [← RingHom.etale_algebraMap]
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp hc₀et
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp hc₀et
   obtain ⟨τ, σ, hτ, hσ, P₀, F, hF, coef, g, hcard, hrel⟩ := exists_generic_presentation
     (D₀ := Γ((BigFppfOver.toScheme B S hS).obj W₀, ⊤))
     ((BigFppfOver.toScheme B S hS).map (levelChartBase π x₀)).appTop.hom
@@ -659,7 +661,7 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
         ((BigFppfOver.toScheme B S hS).map (levelKernelMap π w t hR.w.symm k)).appTop
         (((BigFppfOver.toScheme B S hS).map c₀).appTop (coef c)) := by
       have h := congrArg (fun f ↦ ((BigFppfOver.toScheme B S hS).map f).appTop (coef c)) hst₀
-      simpa only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h
+      simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h
     exact (map_sub ρR _ _).trans (sub_eq_zero.mpr (hs'.trans (hc.trans ht'.symm)))
   have he1 : ∀ c, ((BigFppfOver.toScheme B S hS).map s).appTop (p c) -
       ((BigFppfOver.toScheme B S hS).map t).appTop (p c) ∈ I.map
@@ -671,7 +673,7 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
     refine hρWker ▸ RingHom.mem_ker.mpr ?_
     change ρW (eval₂ θt q (g j)) = 0
     rw [MvPolynomial.hom_eval₂, hρθt]
-    have hq' : (fun i ↦ ρW (q i)) = P₀.val := funext hq
+    have hq' : (fun i ↦ ρW (q i)) = P₀.val := _root_.funext hq
     rw [hq', ← MvPolynomial.eval₂_map, show MvPolynomial.map
       (coefSpecialization B S hS π x₀ coef) (g j) = P₀.relation j from hrel j, ← aeval_def]
     exact P₀.aeval_val_relation j
@@ -704,3 +706,4 @@ theorem exists_isFiniteOrderThickening_isAffineSpace_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

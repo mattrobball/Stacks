@@ -56,45 +56,45 @@ namespace AlgebraicGeometry
 
 /-- The canonical graded-algebra identification on an affine closed-immersion
 chart, specified by its values on representatives. -/
-structure AffineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
+structure _root_.Stacks.AlgebraicGeometry.AffineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (U : X.affineOpens)
     (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) where
   /-- The equivalence in each nonnegative degree. -/
   equiv (n : ℕ) :
-    AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n ≃+
+    Stacks.AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n ≃+
       ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.obj
         (op (i ⁻¹ᵁ U.val))
   /-- The map is the quotient of the canonical local map of Tag 0630. -/
-  map_mk (n : ℕ) (a : AssociatedGraded.power (M := Γ(X, U))
+  map_mk (n : ℕ) (a : Stacks.AssociatedGraded.power (M := Γ(X, U))
       (Stacks.Conormal.chartIdeal i U) n) :
-    equiv n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a) =
+    equiv n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a) =
       (Stacks.Conormal.conormalAlgebra i).localMap U hU n
         ⟨(a : Γ(X, U)), by simpa using a.property⟩
   /-- Products of homogeneous classes correspond to products of sections. -/
   map_mul (n m : ℕ)
-      (a : AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n)
-      (b : AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) m) :
-    equiv (n + m) (AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i U) a b) =
+      (a : Stacks.AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n)
+      (b : Stacks.AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) m) :
+    equiv (n + m) (Stacks.AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i U) a b) =
       ((Stacks.Conormal.conormalAlgebra i).algebra.mul (n : ℤ) (m : ℤ)).app
         (op (i ⁻¹ᵁ U.val)) (equiv n a) (equiv m b)
   /-- The degree-zero unit is respected. -/
   map_one :
-    equiv 0 (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) 0
-      (⟨1, by simp [AssociatedGraded.power]⟩ :
-        AssociatedGraded.power (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) 0)) =
+    equiv 0 (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) 0
+      (⟨1, by simp [Stacks.AssociatedGraded.power]⟩ :
+        Stacks.AssociatedGraded.power (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) 0)) =
       (Stacks.Conormal.conormalAlgebra i).algebra.one.eval (op (i ⁻¹ᵁ U.val))
   /-- The equivalence is linear over the quotient map on chart sections. -/
   map_smul (n : ℕ) (r : Γ(X, U))
-      (a : AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n) :
+      (a : Stacks.AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n) :
     equiv n (r • a) =
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from (i.app U).hom r) • equiv n a
 
 /-- The degree-`n` identification `Iⁿ/Iⁿ⁺¹ ≃ 𝒞_{Z/X,n}(i⁻¹U)` on an affine closed-immersion
 chart, induced by the canonical local map of Tag 0630. -/
-noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
+noncomputable def _root_.Stacks.AlgebraicGeometry.degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (U : X.affineOpens)
     (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) (n : ℕ) :
-    AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n ≃+
+    Stacks.AssociatedGraded.piece (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n ≃+
       ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.obj
         (op (i ⁻¹ᵁ U.val)) := by
   let R := Γ(X, U)
@@ -103,10 +103,10 @@ noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
   let T := TObj.carrier
   letI : AddCommGroup T := TObj.isAddCommGroup
   let f := (Stacks.Conormal.conormalAlgebra i).localMap U hU n
-  let M := AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) n
+  let M := Stacks.AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) n
   let ePow : M ≃ₗ[R] ↥(Stacks.Conormal.chartIdeal i U ^ n) := {
-    toFun x := ⟨x.val, by simpa only [M, AssociatedGraded.ring_power_eq] using x.property⟩
-    invFun x := ⟨x.val, by simpa only [M, AssociatedGraded.ring_power_eq] using x.property⟩
+    toFun x := ⟨x.val, by simpa only [M, Stacks.AssociatedGraded.ring_power_eq] using x.property⟩
+    invFun x := ⟨x.val, by simpa only [M, Stacks.AssociatedGraded.ring_power_eq] using x.property⟩
     left_inv _ := rfl
     right_inv _ := rfl
     map_add' _ _ := rfl
@@ -114,7 +114,7 @@ noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
   }
   let e : M →+ T := f.comp ePow.toAddEquiv.toAddMonoidHom
   let P : Submodule R M :=
-    (AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) (n + 1)).comap
+    (Stacks.AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) (n + 1)).comap
       (Submodule.subtype M)
   let K : Submodule R M := {
     carrier := {x | e x = 0}
@@ -141,8 +141,8 @@ noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
     change f (ePow x) = 0 ↔ _
     rw [(Stacks.Conormal.conormalAlgebra i).localMap_eq_zero_iff U hU n (ePow x)]
     change (x : R) ∈ _ ↔
-      (x : R) ∈ AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) (n + 1)
-    simp only [AssociatedGraded.ring_power_eq]
+      (x : R) ∈ Stacks.AssociatedGraded.power (M := R) (Stacks.Conormal.chartIdeal i U) (n + 1)
+    simp only [Stacks.AssociatedGraded.ring_power_eq]
   have hsurj : Function.Surjective e := by
     intro y
     obtain ⟨a, ha⟩ := (Stacks.Conormal.conormalAlgebra i).localMap_surjective U hU n y
@@ -150,7 +150,7 @@ noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
     change f (ePow (ePow.symm a)) = y
     rw [LinearEquiv.apply_symm_apply]
     exact ha
-  let eqKer : (AssociatedGraded.piece (M := R) (Stacks.Conormal.chartIdeal i U) n) ≃ₗ[R]
+  let eqKer : (Stacks.AssociatedGraded.piece (M := R) (Stacks.Conormal.chartIdeal i U) n) ≃ₗ[R]
       (M ⧸ K) := by
     have hid : Submodule.map (LinearEquiv.refl R M).toLinearMap P = K := by
       rw [← hker]
@@ -169,10 +169,10 @@ noncomputable def degreeEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
   exact eqKer.toAddEquiv.trans eqG
 
 /-- `degreeEquiv` sends the class of a representative to its canonical local section. -/
-theorem degreeEquiv_mk {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
+theorem _root_.Stacks.AlgebraicGeometry.degreeEquiv_mk {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
     (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-    (n : ℕ) (a : AssociatedGraded.power (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n) :
-    degreeEquiv i U hU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a) =
+    (n : ℕ) (a : Stacks.AssociatedGraded.power (M := Γ(X, U)) (Stacks.Conormal.chartIdeal i U) n) :
+    Stacks.AlgebraicGeometry.degreeEquiv i U hU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a) =
       (Stacks.Conormal.conormalAlgebra i).localMap U hU n
         ⟨(a : Γ(X, U)), by simpa using a.property⟩ := by
   rfl
@@ -180,30 +180,30 @@ theorem degreeEquiv_mk {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
 /-- The homogeneous sections of the conormal algebra on an affine closed-immersion chart are
 canonically the quotients `I^n/I^(n+1)`, compatibly with multiplication, unit, and scalars. -/
 @[stacks 0633 "conormal_algebra_affine_sections"]
-noncomputable def affineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
+noncomputable def _root_.Stacks.AlgebraicGeometry.affineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (U : X.affineOpens)
     (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl)) :
-    AffineSectionsEquiv i U hU := {
-      equiv := degreeEquiv i U hU
+    Stacks.AlgebraicGeometry.AffineSectionsEquiv i U hU := {
+      equiv := Stacks.AlgebraicGeometry.degreeEquiv i U hU
       map_mk := by
         intro n a
-        exact degreeEquiv_mk i U hU n a
+        exact Stacks.AlgebraicGeometry.degreeEquiv_mk i U hU n a
       map_mul := by
         intro n m a b
         induction a using Submodule.Quotient.induction_on with
         | _ a =>
           induction b using Submodule.Quotient.induction_on with
           | _ b =>
-            change degreeEquiv i U hU (n + m)
-                (AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i U)
-                  (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a)
-                  (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) m b)) = _
-            rw [AssociatedGraded.homogeneousSMul_mk, degreeEquiv_mk]
+            change Stacks.AlgebraicGeometry.degreeEquiv i U hU (n + m)
+                (Stacks.AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i U)
+                  (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a)
+                  (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) m b)) = _
+            rw [Stacks.AssociatedGraded.homogeneousSMul_mk, Stacks.AlgebraicGeometry.degreeEquiv_mk]
             change _ = ((Stacks.Conormal.conormalAlgebra i).algebra.mul (n : ℤ) (m : ℤ)).app
               (op (i ⁻¹ᵁ U.val))
-              (degreeEquiv i U hU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a))
-              (degreeEquiv i U hU m (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) m b))
-            rw [degreeEquiv_mk, degreeEquiv_mk]
+              (Stacks.AlgebraicGeometry.degreeEquiv i U hU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a))
+              (Stacks.AlgebraicGeometry.degreeEquiv i U hU m (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) m b))
+            rw [Stacks.AlgebraicGeometry.degreeEquiv_mk, Stacks.AlgebraicGeometry.degreeEquiv_mk]
             let a' : ↥(Stacks.Conormal.chartIdeal i U ^ n) :=
               ⟨(a : Γ(X, U)), by simpa using a.property⟩
             let b' : ↥(Stacks.Conormal.chartIdeal i U ^ m) :=
@@ -215,19 +215,19 @@ noncomputable def affineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
             have hc : (c' : Γ(X, U)) = (a' : Γ(X, U)) * (b' : Γ(X, U)) := rfl
             exact (Stacks.Conormal.conormalAlgebra i).localMap_mul U hU n m a' b' c' hc
       map_one := by
-        rw [degreeEquiv_mk]
+        rw [Stacks.AlgebraicGeometry.degreeEquiv_mk]
         exact (Stacks.Conormal.conormalAlgebra i).localMap_one U hU ⟨1, by simp⟩ rfl
       map_smul := by
         intro n r a
         induction a using Submodule.Quotient.induction_on with
         | _ a =>
-          change degreeEquiv i U hU n (r • Submodule.Quotient.mk a) = _
+          change Stacks.AlgebraicGeometry.degreeEquiv i U hU n (r • Submodule.Quotient.mk a) = _
           rw [← Submodule.Quotient.mk_smul]
-          change degreeEquiv i U hU n
-              (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n (r • a)) =
+          change Stacks.AlgebraicGeometry.degreeEquiv i U hU n
+              (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n (r • a)) =
             (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from (i.app U).hom r) •
-              degreeEquiv i U hU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a)
-          rw [degreeEquiv_mk, degreeEquiv_mk]
+              Stacks.AlgebraicGeometry.degreeEquiv i U hU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i U) n a)
+          rw [Stacks.AlgebraicGeometry.degreeEquiv_mk, Stacks.AlgebraicGeometry.degreeEquiv_mk]
           let a' : ↥(Stacks.Conormal.chartIdeal i U ^ n) :=
             ⟨(a : Γ(X, U)), by simpa using a.property⟩
           let b' : ↥(Stacks.Conormal.chartIdeal i U ^ n) :=
@@ -242,7 +242,7 @@ noncomputable def affineSectionsEquiv {Z X : Scheme.{u}} (i : Z ⟶ X)
 
 /-- An immersion restricts to a closed immersion over every open contained in one in which its
 image is closed. -/
-lemma closedImmersion_resLE_of_range_closed {Z X : Scheme.{u}}
+lemma _root_.Stacks.AlgebraicGeometry.closedImmersion_resLE_of_range_closed {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] (U V : X.Opens) (hVU : V ≤ U)
     (hU : IsClosed (Set.range (i.resLE U (i ⁻¹ᵁ U) le_rfl))) :
     IsClosedImmersion (i.resLE V (i ⁻¹ᵁ V) le_rfl) := by
@@ -265,22 +265,22 @@ lemma closedImmersion_resLE_of_range_closed {Z X : Scheme.{u}}
     (morphismRestrictRestrict i U W ≪≫ morphismRestrictEq i himage)).mp hrestrict
 
 /-- The standard identification `Iⁿ ⊗_R R/I ≅ Iⁿ/Iⁿ⁺¹`. -/
-noncomputable def tensorPowerQuotientEquiv {R : Type*} [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv {R : Type*} [CommRing R]
     (I : Ideal R) (n : ℕ) :
     TensorProduct (R := R) ↥(I ^ n) (R ⧸ I) ≃ₗ[R]
-      AssociatedGraded.piece (M := R) I n := by
-  let e : ↥(I ^ n) ≃ₗ[R] ↥(AssociatedGraded.power (M := R) I n) := {
-    toFun x := ⟨x.val, by simpa only [AssociatedGraded.ring_power_eq] using x.property⟩
-    invFun x := ⟨x.val, by simpa only [AssociatedGraded.ring_power_eq] using x.property⟩
+      Stacks.AssociatedGraded.piece (M := R) I n := by
+  let e : ↥(I ^ n) ≃ₗ[R] ↥(Stacks.AssociatedGraded.power (M := R) I n) := {
+    toFun x := ⟨x.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using x.property⟩
+    invFun x := ⟨x.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using x.property⟩
     left_inv _ := rfl
     right_inv _ := rfl
     map_add' _ _ := rfl
     map_smul' _ _ := rfl
   }
   let P : Submodule R ↥(I ^ n) := I • ⊤
-  let Q : Submodule R ↥(AssociatedGraded.power (M := R) I n) :=
-    (AssociatedGraded.power (M := R) I (n + 1)).comap
-      (Submodule.subtype (AssociatedGraded.power (M := R) I n))
+  let Q : Submodule R ↥(Stacks.AssociatedGraded.power (M := R) I n) :=
+    (Stacks.AssociatedGraded.power (M := R) I (n + 1)).comap
+      (Submodule.subtype (Stacks.AssociatedGraded.power (M := R) I n))
   have hmap : Submodule.map e.toLinearMap P = Q := by
     ext y
     constructor
@@ -289,18 +289,18 @@ noncomputable def tensorPowerQuotientEquiv {R : Type*} [CommRing R]
       have hval : (x : R) = (y : R) := congrArg Subtype.val hxy
       rw [Submodule.mem_smul_top_iff] at hx
       dsimp [Q]
-      change (y : R) ∈ AssociatedGraded.power (M := R) I (n + 1)
-      rw [AssociatedGraded.ring_power_eq, ← hval]
+      change (y : R) ∈ Stacks.AssociatedGraded.power (M := R) I (n + 1)
+      rw [Stacks.AssociatedGraded.ring_power_eq, ← hval]
       change (x : R) ∈ I ^ (n + 1)
       simpa [Ideal.smul_eq_mul, pow_succ, Ideal.mul_comm, Ideal.mul_assoc] using hx
     · intro hy
       apply Submodule.mem_map.mpr
-      refine ⟨⟨y.val, by simpa only [AssociatedGraded.ring_power_eq] using y.property⟩, ?_, ?_⟩
+      refine ⟨⟨y.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using y.property⟩, ?_, ?_⟩
       · rw [Submodule.mem_smul_top_iff]
         change (y : R) ∈ I • (I ^ n : Ideal R)
         dsimp [Q] at hy
-        change (y : R) ∈ AssociatedGraded.power (M := R) I (n + 1) at hy
-        rw [AssociatedGraded.ring_power_eq] at hy
+        change (y : R) ∈ Stacks.AssociatedGraded.power (M := R) I (n + 1) at hy
+        rw [Stacks.AssociatedGraded.ring_power_eq] at hy
         simpa [Ideal.smul_eq_mul, pow_succ, Ideal.mul_comm, Ideal.mul_assoc] using hy
       · ext
         rfl
@@ -309,7 +309,7 @@ noncomputable def tensorPowerQuotientEquiv {R : Type*} [CommRing R]
 
 /-- A surjective ring map presents its target as the quotient of its source by its kernel,
 as a linear equivalence of `R`-modules. -/
-noncomputable def quotientKerLinearEquiv {R S : Type*} [CommRing R] [CommRing S]
+noncomputable def _root_.Stacks.AlgebraicGeometry.quotientKerLinearEquiv {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Surjective f) :
     letI : Algebra R S := f.toAlgebra
     (R ⧸ RingHom.ker f) ≃ₗ[R] S := by
@@ -330,14 +330,14 @@ noncomputable def quotientKerLinearEquiv {R S : Type*} [CommRing R] [CommRing S]
   rfl
 
 /-- The inverse of `quotientKerLinearEquiv` sends an element to the class of any preimage. -/
-theorem quotientKerLinearEquiv_symm_apply {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.AlgebraicGeometry.quotientKerLinearEquiv_symm_apply {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (hf : Function.Surjective f) (r : R) :
-    (quotientKerLinearEquiv f hf).symm (f r) = Ideal.Quotient.mk (RingHom.ker f) r := by
+    (Stacks.AlgebraicGeometry.quotientKerLinearEquiv f hf).symm (f r) = Ideal.Quotient.mk (RingHom.ker f) r := by
   change (RingHom.quotientKerEquivOfSurjective hf).symm (f r) = _
   exact RingHom.quotientKerEquivOfSurjective_symm_apply hf r
 
 /-- Tensoring with a fixed module on the left turns a linear equivalence into one. -/
-noncomputable def tensorRightLinearEquiv {R M A B : Type*} [CommRing R]
+noncomputable def _root_.Stacks.AlgebraicGeometry.tensorRightLinearEquiv {R M A B : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A]
     [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B) :
     TensorProduct R M A ≃ₗ[R] TensorProduct R M B := by
@@ -348,7 +348,7 @@ noncomputable def tensorRightLinearEquiv {R M A B : Type*} [CommRing R]
 
 /-- Over an affine open on which an immersion restricts to a closed immersion, the map on
 sections is surjective. -/
-lemma app_surjective_of_closedRestriction {Z X : Scheme.{u}}
+lemma _root_.Stacks.AlgebraicGeometry.app_surjective_of_closedRestriction {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] (V : X.affineOpens)
     (hclosed : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)) :
     Function.Surjective ((i.app V).hom) := by
@@ -364,7 +364,7 @@ lemma app_surjective_of_closedRestriction {Z X : Scheme.{u}}
 
 /-- The pullback identification `Iⁿ ⊗_{Γ(X,U)} Γ(Z, i⁻¹U) ≃ 𝒞_{Z/X,n}(i⁻¹U)` on an affine
 closed-immersion chart. -/
-noncomputable def pullbackEquiv {Z X : Scheme.{u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.pullbackEquiv {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] (V : X.affineOpens)
     (hclosed : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)) (n : ℕ) :
     letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V.val) := (i.app V).hom.toAlgebra
@@ -376,106 +376,106 @@ noncomputable def pullbackEquiv {Z X : Scheme.{u}}
   let S := Γ(Z, i ⁻¹ᵁ V.val)
   let φ : R →+* S := (i.app V).hom
   letI : Algebra R S := φ.toAlgebra
-  have hsurj : Function.Surjective φ := app_surjective_of_closedRestriction i V hclosed
-  let e := quotientKerLinearEquiv φ hsurj
-  let eTensor := tensorRightLinearEquiv (M := ↥(Stacks.Conormal.chartIdeal i V ^ n)) e.symm
+  have hsurj : Function.Surjective φ := Stacks.AlgebraicGeometry.app_surjective_of_closedRestriction i V hclosed
+  let e := Stacks.AlgebraicGeometry.quotientKerLinearEquiv φ hsurj
+  let eTensor := Stacks.AlgebraicGeometry.tensorRightLinearEquiv (M := ↥(Stacks.Conormal.chartIdeal i V ^ n)) e.symm
   exact (eTensor.trans
-      (tensorPowerQuotientEquiv (Stacks.Conormal.chartIdeal i V) n)).toAddEquiv.trans
-    ((affineSectionsEquiv i V hclosed).equiv n)
+      (Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv (Stacks.Conormal.chartIdeal i V) n)).toAddEquiv.trans
+    ((Stacks.AlgebraicGeometry.affineSectionsEquiv i V hclosed).equiv n)
 
 /-- `tensorPowerQuotientEquiv` on a pure tensor. -/
-theorem tensorPowerQuotientEquiv_tmul {R : Type*} [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv_tmul {R : Type*} [CommRing R]
     (I : Ideal R) (n : ℕ) (a : ↥(I ^ n)) (r : R) :
-    tensorPowerQuotientEquiv I n (a ⊗ₜ[R] Ideal.Quotient.mk I r) =
-      r • AssociatedGraded.mk I n
-        ⟨a.val, by simpa only [AssociatedGraded.ring_power_eq] using a.property⟩ := by
-  simp [tensorPowerQuotientEquiv, Submodule.Quotient.equiv_apply,
+    Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv I n (a ⊗ₜ[R] Ideal.Quotient.mk I r) =
+      r • Stacks.AssociatedGraded.mk I n
+        ⟨a.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using a.property⟩ := by
+  simp [Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv, Submodule.Quotient.equiv_apply,
     Submodule.mapQ_apply, TensorProduct.tensorQuotEquivQuotSMul_tmul_mk]
   congr 1
 
 /-- `tensorRightLinearEquiv` on a pure tensor. -/
-theorem tensorRightLinearEquiv_tmul {R M A B : Type*} [CommRing R]
+theorem _root_.Stacks.AlgebraicGeometry.tensorRightLinearEquiv_tmul {R M A B : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A]
     [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B) (x : M) (a : A) :
-    tensorRightLinearEquiv (M := M) e (x ⊗ₜ[R] a) = x ⊗ₜ[R] e a := by
-  simp [tensorRightLinearEquiv]
+    Stacks.AlgebraicGeometry.tensorRightLinearEquiv (M := M) e (x ⊗ₜ[R] a) = x ⊗ₜ[R] e a := by
+  simp [Stacks.AlgebraicGeometry.tensorRightLinearEquiv]
 
 /-- `pullbackEquiv` on a pure tensor: it is the scalar action of the section on the canonical
 local section of the representative. -/
-theorem pullbackEquiv_tmul {Z X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.pullbackEquiv_tmul {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] (V : X.affineOpens)
     (hclosed : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)) (n : ℕ)
     (a : ↥(Stacks.Conormal.chartIdeal i V ^ n)) (s : Γ(Z, i ⁻¹ᵁ V.val)) :
     letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V.val) := (i.app V).hom.toAlgebra
-    pullbackEquiv i V hclosed n (a ⊗ₜ[Γ(X, V)] s) =
+    Stacks.AlgebraicGeometry.pullbackEquiv i V hclosed n (a ⊗ₜ[Γ(X, V)] s) =
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from s) •
         (Stacks.Conormal.conormalAlgebra i).localMap V hclosed n a := by
   let R := Γ(X, V)
   let S := Γ(Z, i ⁻¹ᵁ V.val)
   let φ : R →+* S := (i.app V).hom
   let _ : Algebra R S := φ.toAlgebra
-  have hsurj : Function.Surjective φ := app_surjective_of_closedRestriction i V hclosed
+  have hsurj : Function.Surjective φ := Stacks.AlgebraicGeometry.app_surjective_of_closedRestriction i V hclosed
   obtain ⟨r, rfl⟩ := hsurj s
-  change (affineSectionsEquiv i V hclosed).equiv n
-      (tensorPowerQuotientEquiv (Stacks.Conormal.chartIdeal i V) n
-        (tensorRightLinearEquiv (M := ↥(Stacks.Conormal.chartIdeal i V ^ n))
-          (quotientKerLinearEquiv φ hsurj).symm (a ⊗ₜ[R] φ r))) = _
-  rw [tensorRightLinearEquiv_tmul, quotientKerLinearEquiv_symm_apply,
-    tensorPowerQuotientEquiv_tmul]
-  rw [(affineSectionsEquiv i V hclosed).map_smul,
-    (affineSectionsEquiv i V hclosed).map_mk]
+  change (Stacks.AlgebraicGeometry.affineSectionsEquiv i V hclosed).equiv n
+      (Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv (Stacks.Conormal.chartIdeal i V) n
+        (Stacks.AlgebraicGeometry.tensorRightLinearEquiv (M := ↥(Stacks.Conormal.chartIdeal i V ^ n))
+          (Stacks.AlgebraicGeometry.quotientKerLinearEquiv φ hsurj).symm (a ⊗ₜ[R] φ r))) = _
+  rw [Stacks.AlgebraicGeometry.tensorRightLinearEquiv_tmul, Stacks.AlgebraicGeometry.quotientKerLinearEquiv_symm_apply,
+    Stacks.AlgebraicGeometry.tensorPowerQuotientEquiv_tmul]
+  rw [(Stacks.AlgebraicGeometry.affineSectionsEquiv i V hclosed).map_smul,
+    (Stacks.AlgebraicGeometry.affineSectionsEquiv i V hclosed).map_mk]
 
 /-- Both canonical identifications of the sections of the conormal algebra, on every affine
 open contained in an open in which the image of the immersion is closed. -/
-structure ClosedOpenIdentifications {Z X : Scheme.{u}} (i : Z ⟶ X)
+structure _root_.Stacks.AlgebraicGeometry.ClosedOpenIdentifications {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsImmersion i] (U : X.Opens) where
   /-- Over each such affine open the immersion restricts to a closed immersion. -/
   closed (V : X.affineOpens) (hVU : V.val ≤ U) :
     IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)
   /-- The associated-graded identification on each chart. -/
   quotient (V : X.affineOpens) (hVU : V.val ≤ U) (n : ℕ) :
-    AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n ≃+
+    Stacks.AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n ≃+
       ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.obj
         (op (i ⁻¹ᵁ V.val))
   /-- It sends the class of a representative to its canonical local section. -/
   quotient_mk (V : X.affineOpens) (hVU : V.val ≤ U) (n : ℕ)
-      (a : AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n) :
-    quotient V hVU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) n a) =
+      (a : Stacks.AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n) :
+    quotient V hVU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) n a) =
       (Stacks.Conormal.conormalAlgebra i).localMap V (closed V hVU) n
         ⟨(a : Γ(X, V)), by simpa using a.property⟩
   /-- It is multiplicative. -/
   quotient_mul (V : X.affineOpens) (hVU : V.val ≤ U) (n m : ℕ)
-      (a : AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n)
-      (b : AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) m) :
+      (a : Stacks.AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n)
+      (b : Stacks.AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) m) :
     quotient V hVU (n + m)
-        (AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i V) a b) =
+        (Stacks.AssociatedGraded.homogeneousSMul (Stacks.Conormal.chartIdeal i V) a b) =
       ((Stacks.Conormal.conormalAlgebra i).algebra.mul (n : ℤ) (m : ℤ)).app
         (op (i ⁻¹ᵁ V.val)) (quotient V hVU n a) (quotient V hVU m b)
   /-- It sends the class of `1` to the graded unit. -/
   quotient_one (V : X.affineOpens) (hVU : V.val ≤ U) :
-    quotient V hVU 0 (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) 0
-      (⟨1, by simp [AssociatedGraded.power]⟩ :
-        AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) 0)) =
+    quotient V hVU 0 (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) 0
+      (⟨1, by simp [Stacks.AssociatedGraded.power]⟩ :
+        Stacks.AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) 0)) =
       (Stacks.Conormal.conormalAlgebra i).algebra.one.eval (op (i ⁻¹ᵁ V.val))
   /-- It is linear over the map on sections of the immersion. -/
   quotient_smul (V : X.affineOpens) (hVU : V.val ≤ U) (n : ℕ)
       (r : Γ(X, V))
-      (a : AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n) :
+      (a : Stacks.AssociatedGraded.piece (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n) :
     quotient V hVU n (r • a) =
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from (i.app V).hom r) •
         quotient V hVU n a
   /-- It commutes with restriction between charts. -/
   quotient_restrict (V W : X.affineOpens) (hVU : V.val ≤ U) (hWU : W.val ≤ U)
       (hWV : W.val ≤ V.val) (n : ℕ)
-      (a : AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n)
-      (b : AssociatedGraded.power (M := Γ(X, W)) (Stacks.Conormal.chartIdeal i W) n)
+      (a : Stacks.AssociatedGraded.power (M := Γ(X, V)) (Stacks.Conormal.chartIdeal i V) n)
+      (b : Stacks.AssociatedGraded.power (M := Γ(X, W)) (Stacks.Conormal.chartIdeal i W) n)
       (hab : (b : Γ(X, W)) =
         X.presheaf.map (homOfLE hWV).op (a : Γ(X, V))) :
     ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.map
         (homOfLE (show i ⁻¹ᵁ W.val ≤ i ⁻¹ᵁ V.val from by
           intro x hx; exact hWV hx)).op
-        (quotient V hVU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) n a)) =
-      quotient W hWU n (AssociatedGraded.mk (Stacks.Conormal.chartIdeal i W) n b)
+        (quotient V hVU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i V) n a)) =
+      quotient W hWU n (Stacks.AssociatedGraded.mk (Stacks.Conormal.chartIdeal i W) n b)
   /-- The pullback identification on each chart. -/
   pullback (V : X.affineOpens) (hVU : V.val ≤ U) (n : ℕ) :
     letI : Algebra Γ(X, V) Γ(Z, i ⁻¹ᵁ V.val) := (i.app V).hom.toAlgebra;
@@ -540,15 +540,15 @@ structure ClosedOpenIdentifications {Z X : Scheme.{u}} (i : Z ⟶ X)
 /-- Both canonical identifications of the conormal algebra on an open where the immersion is
 closed. -/
 @[stacks 0633 "conormal_algebra_on_closed_open"]
-noncomputable def conormalAlgebra_on_closed_open
+noncomputable def _root_.Stacks.AlgebraicGeometry.conormalAlgebra_on_closed_open
     {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
     (U : X.Opens)
     (hU : IsClosed (Set.range (i.resLE U (i ⁻¹ᵁ U) le_rfl))) :
-    ClosedOpenIdentifications i U := by
+    Stacks.AlgebraicGeometry.ClosedOpenIdentifications i U := by
   let closedFn := fun (V : X.affineOpens) (hVU : V.val ≤ U) =>
-    closedImmersion_resLE_of_range_closed i U V.val hVU hU
+    Stacks.AlgebraicGeometry.closedImmersion_resLE_of_range_closed i U V.val hVU hU
   let affineFn := fun (V : X.affineOpens) (hVU : V.val ≤ U) =>
-    affineSectionsEquiv i V
+    Stacks.AlgebraicGeometry.affineSectionsEquiv i V
       (closedFn V hVU)
   refine {
     closed := closedFn
@@ -558,7 +558,7 @@ noncomputable def conormalAlgebra_on_closed_open
     quotient_one := ?_
     quotient_smul := ?_
     quotient_restrict := ?_
-    pullback := fun V hVU n => pullbackEquiv i V (closedFn V hVU) n
+    pullback := fun V hVU n => Stacks.AlgebraicGeometry.pullbackEquiv i V (closedFn V hVU) n
     pullback_tmul := ?_
     pullback_mul := ?_
     pullback_one := ?_
@@ -575,9 +575,9 @@ noncomputable def conormalAlgebra_on_closed_open
     exact (affineFn V hVU).map_smul n r a
   · intro V W hVU hWU hWV n a b hab
     let a' : ↥(Stacks.Conormal.chartIdeal i V ^ n) :=
-      ⟨a.val, by simpa only [AssociatedGraded.ring_power_eq] using a.property⟩
+      ⟨a.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using a.property⟩
     let b' : ↥(Stacks.Conormal.chartIdeal i W ^ n) :=
-      ⟨b.val, by simpa only [AssociatedGraded.ring_power_eq] using b.property⟩
+      ⟨b.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using b.property⟩
     have hab' : (b' : Γ(X, W)) =
         X.presheaf.map (homOfLE hWV).op (a' : Γ(X, V)) := by
       simpa only [a', b'] using hab
@@ -585,9 +585,9 @@ noncomputable def conormalAlgebra_on_closed_open
     exact (Stacks.Conormal.conormalAlgebra i).localMap_naturality V W hWV
       (by intro x hx; exact hWV hx) (closedFn V hVU) (closedFn W hWU) n a' b' hab'
   · intro V hVU n a s
-    exact pullbackEquiv_tmul i V (closedFn V hVU) n a s
+    exact Stacks.AlgebraicGeometry.pullbackEquiv_tmul i V (closedFn V hVU) n a s
   · intro V hVU n m a b c hc s t
-    rw [pullbackEquiv_tmul, pullbackEquiv_tmul, pullbackEquiv_tmul]
+    rw [Stacks.AlgebraicGeometry.pullbackEquiv_tmul, Stacks.AlgebraicGeometry.pullbackEquiv_tmul, Stacks.AlgebraicGeometry.pullbackEquiv_tmul]
     rw [(Stacks.Conormal.conormalAlgebra i).localMap_mul V (closedFn V hVU)
       n m a b c hc]
     rw [(Stacks.Conormal.conormalAlgebra i).algebra.mul n m |>.map_smul_left,
@@ -598,18 +598,18 @@ noncomputable def conormalAlgebra_on_closed_open
     exact (smul_smul (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from s)
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from t) _).symm
   · intro V hVU
-    rw [pullbackEquiv_tmul]
+    rw [Stacks.AlgebraicGeometry.pullbackEquiv_tmul]
     change (1 : Z.ringCatSheaf.obj.obj
       (op (i ⁻¹ᵁ V.val))) • _ = _
     simpa only [one_smul] using
       (Stacks.Conormal.conormalAlgebra i).localMap_one V (closedFn V hVU)
         ⟨1, by simp⟩ (by simp)
   · intro V hVU n r s a
-    rw [pullbackEquiv_tmul, pullbackEquiv_tmul]
+    rw [Stacks.AlgebraicGeometry.pullbackEquiv_tmul, Stacks.AlgebraicGeometry.pullbackEquiv_tmul]
     exact (smul_smul (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from s)
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from a) _).symm
   · intro V W hVU hWU hWV n a b hab s t hst
-    rw [pullbackEquiv_tmul, pullbackEquiv_tmul]
+    rw [Stacks.AlgebraicGeometry.pullbackEquiv_tmul, Stacks.AlgebraicGeometry.pullbackEquiv_tmul]
     let r : Z.ringCatSheaf.obj.obj
         (op (i ⁻¹ᵁ V.val)) := s
     change ((Stacks.Conormal.conormalAlgebra i).algebra.piece (n : ℤ)).val.map

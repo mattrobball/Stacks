@@ -300,7 +300,7 @@ universe v₁ v₂ w₁ w₂
 /-- **The cohomology sheaves of the image of a complex under an exact functor**: for an exact
 functor `F` of abelian categories, `H^p(F X) ≅ F(H^p X)` on the derived categories, `F` acting
 degreewise. -/
-theorem _root_.CategoryTheory.Functor.nonempty_homology_mapDerivedCategory_obj_iso
+theorem _root_.Stacks.CategoryTheory.Functor.nonempty_homology_mapDerivedCategory_obj_iso
     {A : Type w₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory A]
     {B : Type w₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory B]
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]

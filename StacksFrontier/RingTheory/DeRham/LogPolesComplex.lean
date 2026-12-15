@@ -134,7 +134,7 @@ theorem shortExact_logPolesSequence {t : R}
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (hsplit : ∃ r : Ω[R⁄A] →ₗ[R] R,
       r ∘ₗ LinearMap.toSpanSingleton R Ω[R⁄A] (KaehlerDifferential.D A R t) = LinearMap.id) :
-    (ShortComplex.mk (X₁ := deRhamComplex A R) (X₂ := deRhamComplexLogPoles ht)
+    (ShortComplex.mk (X₁ := KaehlerDifferential.deRhamComplex A R) (X₂ := deRhamComplexLogPoles ht)
       (logIncl ht) (logResidue ht hsplit) (logIncl_comp_logResidue ht hsplit)).ShortExact :=
   shortExact_logShortComplex ht hsplit
 
@@ -200,12 +200,12 @@ theorem wedgeLeft_dlogUnit_wedgeLeft_D (u : Rˣ) (p : ℕ) (ξ : ⋀[R]^p (Ω[R�
 Leibniz rule for the closed one-form `dlog u`, deduced from the rule for the exact one-form `du`
 together with `dlog u ∧ dlog u = 0`. -/
 theorem deRhamDifferential_wedgeLeft_dlogUnit (u : Rˣ) (p : ℕ) (ξ : ⋀[R]^p (Ω[R⁄A])) :
-    deRhamDifferential (A := A) (p + 1)
+    KaehlerDifferential.deRhamDifferential (A := A) (p + 1)
         (exteriorPower.wedgeLeft (dlogUnit A u) p ξ) =
-      -exteriorPower.wedgeLeft (dlogUnit A u) (p + 1) (deRhamDifferential (A := A) p ξ) := by
+      -exteriorPower.wedgeLeft (dlogUnit A u) (p + 1) (KaehlerDifferential.deRhamDifferential (A := A) p ξ) := by
   rw [dlogUnit, exteriorPower.wedgeLeft_smul, LinearMap.smul_apply,
-    deRhamDifferential_smul, wedgeLeft_dlogUnit_wedgeLeft_D, zero_add,
-    deRhamDifferential_wedgeLeft_D, exteriorPower.wedgeLeft_smul, LinearMap.smul_apply,
+    KaehlerDifferential.deRhamDifferential_smul, wedgeLeft_dlogUnit_wedgeLeft_D, zero_add,
+    KaehlerDifferential.deRhamDifferential_wedgeLeft_D, exteriorPower.wedgeLeft_smul, LinearMap.smul_apply,
     smul_neg]
 
 /-! ### The comparison of the pair models of two equations of one divisor -/
@@ -301,8 +301,8 @@ def logComplexUnitHom {t s : R} (u : Rˣ) (hs : s = (u : R) * t)
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^0 (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
         have hpair : logPairUnit A u 0
-              (deRhamDifferential (A := A) 0 ω, (0 : ⋀[R]^0 (Ω[R⁄A]))) =
-            (deRhamDifferential (A := A) 0 ω, (0 : ⋀[R]^0 (Ω[R⁄A]))) := by
+              (KaehlerDifferential.deRhamDifferential (A := A) 0 ω, (0 : ⋀[R]^0 (Ω[R⁄A]))) =
+            (KaehlerDifferential.deRhamDifferential (A := A) 0 ω, (0 : ⋀[R]^0 (Ω[R⁄A]))) := by
           rw [logPairUnit_apply]
           simp
         change (logFormsUnitMap (A := A) u hs 1).hom (((logComplex hs').d 0 1).hom ω) =

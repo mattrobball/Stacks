@@ -70,20 +70,20 @@ universe u w r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
 
 /-- **The truncation of a constructible flat resolution at the bottom of the Tor window.**
@@ -100,55 +100,55 @@ change of coefficients being exact; above `a` its terms are those of `L` and bel
 vanish. The projection `L ⟶ τ_{≥ a}L` is a quasi-isomorphism because `L` has no cohomology below
 `a`. -/
 public theorem exists_flatConstructibleRepresentative_of_isFlat_cokernel
-    (hSerre : (isConstructibleModuleSheafProperty.{u, w, r} B X Λ).IsWeakSerreClass)
+    (hSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ)))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) (a b : ℤ)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) (a b : ℤ)
     (L : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
     (hLE : L.IsStrictlyLE b)
-    (hLterm : ∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (L.X i))
+    (hLterm : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (L.X i))
     (hab : a ≤ b) (e : DerivedCategory.Q.obj L ≅ K) (hGE : K.IsGE a)
     (hcok : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) w r, max (u + 1) w r}
-      (O := (constantCoefficientRingedSite.{u, w, r} B X Λ).O)
-      (cokernel ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).map
+      (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).O)
+      (cokernel ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).map
         (L.d (a - 1) a)))) :
     ∃ F : CochainComplex
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ,
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ,
       F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-      (∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
+      (∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (F.X i)) ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) w r,
-        max (u + 1) w r} (O := (constantCoefficientRingedSite.{u, w, r} B X Λ).O)
-        ((moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).obj (F.X i))) ∧
+        max (u + 1) w r} (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).O)
+        ((AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ).obj (F.X i))) ∧
       Nonempty (DerivedCategory.Q.obj F ≅ K) := by
   have := hSerre
   have := hLE
-  set P := isConstructibleModuleSheafProperty.{u, w, r} B X Λ with hP
-  set Φ := moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ with hΦ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ with hP
+  set Φ := AlgebraicGeometry.moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ with hΦ
   have hLGE : L.IsGE a := (DerivedCategory.isGE_Q_obj_iff L a).1
     (DerivedCategory.TStructure.t.isGE_of_iso e.symm a)
   let _ : L.IsGE a := hLGE
-  let Q : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ) → Prop := fun M =>
+  let Q : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ) → Prop := fun M =>
     P M ∧ AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, max (u + 1) w r, max (u + 1) w r}
-      (O := (constantCoefficientRingedSite.{u, w, r} B X Λ).O) (Φ.obj M)
+      (O := (AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ).O) (Φ.obj M)
   have hQiso : ∀ {M N}, (M ≅ N) → Q N → Q M := fun e hN =>
     ⟨P.prop_of_iso e.symm hN.1, Stacks.SheafOfModules.isFlat_of_iso_freeUniverse
-      (X := constantCoefficientRingedSite.{u, w, r} B X Λ) (Φ.mapIso e.symm) hN.2⟩
+      (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ) (Φ.mapIso e.symm) hN.2⟩
   have hQzero : ∀ M, IsZero M → Q M := fun M hM =>
     ⟨P.prop_of_isZero hM, Stacks.SheafOfModules.DerivedTensorProduct.isFlat_of_isZero
-      (Y := constantCoefficientRingedSite.{u, w, r} B X Λ) _ (Φ.map_isZero hM)⟩
+      (Y := AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ) _ (Φ.map_isZero hM)⟩
   have hLQ : ∀ i : ℤ, Q (L.X i) := fun i =>
-    ⟨isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hLterm i),
-      isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
+    ⟨AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hLterm i),
+      AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_isConstructibleFlatModuleSheaf B X Λ
         (L.X i) (hLterm i)⟩
   have eOpCoker : L.opcycles a ≅
-      (cokernel (L.d (a - 1) a) : Sheaf (SmallEtale.topology B X.obj X.property)
+      (cokernel (L.d (a - 1) a) : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{w} Λ)) :=
     IsColimit.coconePointUniqueUpToIso
       (L.opcyclesIsCokernel (a - 1) a (by simp)) (colimit.isColimit _)
   have hCokQ : Q (cokernel (L.d (a - 1) a)) :=
     ⟨P.prop_cokernel (L.d (a - 1) a) (hLQ (a - 1)).1 (hLQ a).1,
       Stacks.SheafOfModules.isFlat_of_iso_freeUniverse
-        (X := constantCoefficientRingedSite.{u, w, r} B X Λ)
+        (X := AlgebraicGeometry.constantCoefficientRingedSite.{u, w, r} B X Λ)
         (PreservesCokernel.iso Φ (L.d (a - 1) a)).symm hcok⟩
   have hLEtrunc : (L.truncGE a).IsStrictlyLE b := by
     rw [CochainComplex.isStrictlyLE_iff]

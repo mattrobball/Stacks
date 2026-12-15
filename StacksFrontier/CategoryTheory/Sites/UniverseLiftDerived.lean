@@ -64,9 +64,9 @@ variable {A A' B B' : Type*} [Category* A] [Category* A'] [Category* B] [Categor
 injective objects, an exact functor `L' : B ⥤ B'` and additive functors `G : A ⥤ B`,
 `G' : A' ⥤ B'` with `G ⋙ L' ≅ L ⋙ G'`, the right derived functors satisfy
 `Rᵠ G ⋙ L' ≅ L ⋙ Rᵠ G'`. -/
-def rightDerivedIsoOfSquare (sq : G ⋙ L' ≅ L ⋙ G') (q : ℕ) :
+def _root_.Stacks.CategoryTheory.Functor.rightDerivedIsoOfSquare (sq : G ⋙ L' ≅ L ⋙ G') (q : ℕ) :
     G.rightDerived q ⋙ L' ≅ L ⋙ G'.rightDerived q :=
-  (G.rightDerivedCompIso L' q).symm ≪≫ rightDerivedIsoOfNatIso sq q ≪≫
+  ((Stacks.CategoryTheory.Functor.rightDerivedCompIso G L' q)).symm ≪≫ Stacks.CategoryTheory.Functor.rightDerivedIsoOfNatIso sq q ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso L G' q
 
 end CategoryTheory.Functor
@@ -132,7 +132,7 @@ def rightDerivedSheafPushforwardContinuousULiftIso (q : ℕ) :
       uliftSheafFunctor.{s, t} K ⋙
         (F.sheafPushforwardContinuous AddCommGrpCat.{max t s} J K).rightDerived q :=
   have : (uliftSheafFunctor.{s, t} J).PreservesHomology := Functor.preservesHomologyOfExact _
-  Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{s, t} K)
+  CategoryTheory.Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{s, t} K)
     (F.sheafPushforwardContinuous AddCommGrpCat.{t} J K)
     (F.sheafPushforwardContinuous AddCommGrpCat.{max t s} J K) (uliftSheafFunctor.{s, t} J)
     (sheafPushforwardContinuousULiftIso J K F) q
@@ -177,7 +177,7 @@ def rightDerivedSectionsVanishingOutsideULiftIso (q : ℕ) :
       uliftSheafFunctor.{s, t} J ⋙
         (Stacks.Sites.SupportedSections.sectionsVanishingOutside.{max t s} J f).rightDerived q :=
   have : AddCommGrpCat.uliftFunctor.{s, t}.PreservesHomology := Functor.preservesHomologyOfExact _
-  Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{s, t} J)
+  CategoryTheory.Functor.rightDerivedIsoOfSquare (uliftSheafFunctor.{s, t} J)
     (Stacks.Sites.SupportedSections.sectionsVanishingOutside.{t} J f)
     (Stacks.Sites.SupportedSections.sectionsVanishingOutside.{max t s} J f)
     AddCommGrpCat.uliftFunctor.{s, t} (sectionsVanishingOutsideULiftIso J f) q

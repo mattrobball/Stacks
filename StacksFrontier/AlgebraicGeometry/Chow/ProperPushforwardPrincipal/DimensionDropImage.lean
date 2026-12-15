@@ -43,7 +43,7 @@ namespace Stacks.Chow
 
 /-- The residue degree of `genericFibreCurveToSpec p` at a point `z` of the generic fibre curve
 equals the residue degree of `p` at the image of `z` in `X`. -/
-theorem residueDegree_genericFibreCurveToSpec {X Y : Scheme.{u}} (p : X ⟶ Y) [IsIntegral X]
+theorem residueDegree_genericFibreCurveToSpec {X Y : Scheme.{u}} (p : X ⟶ Y) [AlgebraicGeometry.IsIntegral X]
     (z : (genericFibreCurve p).subscheme) :
     (genericFibreCurveToSpec p).residueDegree z =
       p.residueDegree ((genericFibreCurveι p).base z) := by
@@ -61,7 +61,7 @@ theorem residueDegree_genericFibreCurveToSpec {X Y : Scheme.{u}} (p : X ⟶ Y) [
 is zero. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_isDominant
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] {n : ℤ}
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = ((n - 1 : ℤ) : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX) (g : X.functionField) :
@@ -82,18 +82,18 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_isDominant
   have _ : IsLocallyNoetherian (genericFibreCurve p).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (genericFibreCurveToSpec p)
   have hgenY : p.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have hyrel : relativeDimension C.dimensionFunction sY (genericPoint Y) = n - 1 :=
     WithBotTop.coe_injective ((schemeDeltaDimension_eq_genericPoint C sY).symm.trans hnY)
   have hdim1 : schemeDeltaDimension
       (fieldChowSituation ↥(Y.residueField (p.base (genericPoint X))))
       (genericFibreCurveToSpec p) = (1 : EInt) :=
     schemeDeltaDimension_genericFibreCurve_eq_one p C sX sY hp hnX hnY
-  have hgD : dominantFunctionFieldMap (genericFibreCurveι p) g ≠ 0 := fun h ↦
-    hg ((dominantFunctionFieldMap (genericFibreCurveι p)).injective (by rw [h, map_zero]))
+  have hgD : AlgebraicGeometry.dominantFunctionFieldMap (genericFibreCurveι p) g ≠ 0 := fun h ↦
+    hg ((AlgebraicGeometry.dominantFunctionFieldMap (genericFibreCurveι p)).injective (by rw [h, map_zero]))
   obtain ⟨u, hu⟩ : ∃ u : (rationalFunctions (genericFibreCurve p).subscheme)ˣ,
       (rationalFunctionsEquivFunctionField (genericFibreCurve p).subscheme).val ↑u =
-        dominantFunctionFieldMap (genericFibreCurveι p) g :=
+        AlgebraicGeometry.dominantFunctionFieldMap (genericFibreCurveι p) g :=
     ⟨Units.mapEquiv
       (rationalFunctionsEquivFunctionField (genericFibreCurve p).subscheme).val.symm.toMulEquiv
       (isUnit_iff_ne_zero.mpr hgD).unit, by simp⟩
@@ -114,7 +114,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_isDominant
       (principalDivisorCycle
         (fieldChowSituation ↥(Y.residueField (p.base (genericPoint X))))
         (genericFibreCurveToSpec p) hdim1
-        (dominantFunctionFieldMap (genericFibreCurveι p) g))).val
+        (AlgebraicGeometry.dominantFunctionFieldMap (genericFibreCurveι p) g))).val
       ((genericFibreCurveToSpec p).base
         (genericPoint (genericFibreCurve p).subscheme)) = 0 := by
     rw [h02RU]
@@ -145,13 +145,13 @@ scheme-theoretic image of `p` does not have delta-dimension `n` then the proper 
 principal divisor of any rational function on `X` vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_schemeDeltaDimension_image_ne
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] {n : ℤ}
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (p : X ⟶ Y) [IsProper p] (hp : p ≫ sY = sX)
     (hne : schemeDeltaDimension C (p.imageι ≫ sY) ≠ (n : EInt))
     (g : X.functionField) :
     properPushforward C sX sY p hp (n - 1) (principalDivisorCycle C sX hnX g) = 0 := by
-  have _ : IsIntegral p.image := isIntegral_image p
+  have _ : AlgebraicGeometry.IsIntegral p.image := isIntegral_image p
   have _ : IsProper p.toImage := isProper_toImage p
   have hfactor : p.toImage ≫ (p.imageι ≫ sY) = sX := by
     rw [← Category.assoc, p.toImage_imageι, hp]

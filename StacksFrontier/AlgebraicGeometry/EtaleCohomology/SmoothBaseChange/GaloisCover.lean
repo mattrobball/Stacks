@@ -54,7 +54,7 @@ structure group.** Let a finite additive group `M` act on an object `X` of a Gal
 by `m ↦ α m`, simply transitively on the fibre of `X`, and let `a` be a point of that fibre. Then
 `X` has a connected subobject `A`, whose fibre contains a point over `a`, which is Galois and
 whose automorphism group has order dividing `|M|`. -/
-theorem exists_isGalois_of_torsor {M : Type*} [AddGroup M] [Finite M] (X : C) (α : M → (X ⟶ X))
+theorem _root_.Stacks.CategoryTheory.PreGaloisCategory.exists_isGalois_of_torsor {M : Type*} [AddGroup M] [Finite M] (X : C) (α : M → (X ⟶ X))
     (hα : ∀ m m', α (m + m') = α m ≫ α m') (hα0 : α 0 = 𝟙 X)
     (htors : ∀ a b : F.obj X, ∃! m : M, F.map (α m) a = b) (a : F.obj X) :
     ∃ (A : C) (i : A ⟶ X) (c : F.obj A), Mono i ∧ F.map i c = a ∧ IsGalois A ∧
@@ -136,7 +136,7 @@ end CategoryTheory.PreGaloisCategory
 namespace Stacks.EtaleCohomology
 
 open _root_.AlgebraicGeometry
-open CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory.PreGaloisCategory
 
 variable {Y : Scheme.{u}}
 
@@ -146,13 +146,13 @@ of `Z` over `Y` acts transitively on the geometric fibre of `Z` at every geometr
 Its *group* is that automorphism group, `Aut (Over.mk p)`. -/
 def IsGaloisCover {Z : Scheme.{u}} (p : Z ⟶ Y) : Prop :=
   IsFinite p ∧ Etale p ∧ ConnectedSpace Z ∧
-    ∀ (y : GeometricPoint Y) (a b : {s : y.source ⟶ Z // s ≫ p = y.hom}),
+    ∀ (y : AlgebraicGeometry.GeometricPoint Y) (a b : {s : y.source ⟶ Z // s ≫ p = y.hom}),
       ∃ σ : Aut (Over.mk p), a.val ≫ σ.asIso.hom.left = b.val
 
 /-- The automorphisms of a finite étale cover in `FÉt_Y` are its automorphisms over `Y`. -/
-def autEquivOverAut (A : FiniteEtaleOver Y) : (A ≅ A) ≃ Aut (Over.mk A.hom) :=
+def autEquivOverAut (A : AlgebraicGeometry.FiniteEtaleOver Y) : (A ≅ A) ≃ Aut (Over.mk A.hom) :=
   (Functor.FullyFaithful.ofFullyFaithful
-    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤ Y)).isoEquiv.trans
+    (MorphismProperty.Over.forget (AlgebraicGeometry.finiteEtale : MorphismProperty Scheme.{u}) ⊤ Y)).isoEquiv.trans
     Aut.isoEquiv.symm
 
 /-- **A connected component of a torsor is a Galois cover.** Let `Y` be connected, let `x` be a
@@ -160,30 +160,30 @@ geometric point of `Y`, and let a finite additive group `M` act on a finite éta
 `Y`, simply transitively on the geometric fibre at `x`, and let `a` be a point of that fibre. Then
 `V` has a connected component `A` through `a` which is a Galois cover of `Y` whose group has order
 dividing `|M|`. -/
-theorem exists_isGaloisCover_of_torsor [ConnectedSpace Y] (x : GeometricPoint Y) {M : Type*}
-    [AddGroup M] [Finite M] (V : FiniteEtaleOver Y) (α : M → (V ⟶ V))
+theorem exists_isGaloisCover_of_torsor [ConnectedSpace Y] (x : AlgebraicGeometry.GeometricPoint Y) {M : Type*}
+    [AddGroup M] [Finite M] (V : AlgebraicGeometry.FiniteEtaleOver Y) (α : M → (V ⟶ V))
     (hα : ∀ m m', α (m + m') = α m ≫ α m') (hα0 : α 0 = 𝟙 V)
-    (htors : ∀ a b : finiteEtaleFiber x V, ∃! m : M, (finiteEtaleFiberFunctor x).map (α m) a = b)
-    (a : finiteEtaleFiber x V) :
-    ∃ (A : FiniteEtaleOver Y) (i : A ⟶ V) (c : finiteEtaleFiber x A), Mono i ∧
+    (htors : ∀ a b : AlgebraicGeometry.finiteEtaleFiber x V, ∃! m : M, (AlgebraicGeometry.finiteEtaleFiberFunctor x).map (α m) a = b)
+    (a : AlgebraicGeometry.finiteEtaleFiber x V) :
+    ∃ (A : AlgebraicGeometry.FiniteEtaleOver Y) (i : A ⟶ V) (c : AlgebraicGeometry.finiteEtaleFiber x A), Mono i ∧
       c.val ≫ i.left = a.val ∧ IsGaloisCover A.hom ∧ Nat.card (Aut
           (Over.mk A.hom)) ∣ Nat.card M := by
-  let : GaloisCategory (FiniteEtaleOver Y) :=
-    IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
-  let : IsGaloisCategory (finiteEtaleFiberFintypeFunctor Y x ⋙ FintypeCat.incl) :=
-    finiteEtaleFiberFunctor_isGaloisCategory Y x
-  let : FiberFunctor (finiteEtaleFiberFintypeFunctor Y x) :=
-    IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor Y x)
-  obtain ⟨A, i, c, hi, hc, hgal, hcard⟩ := exists_isGalois_of_torsor
-    (finiteEtaleFiberFintypeFunctor Y x) V α hα hα0 htors a
+  let : GaloisCategory (AlgebraicGeometry.FiniteEtaleOver Y) :=
+    CategoryTheory.IsGaloisCategory.toGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFunctor x)
+  let : CategoryTheory.IsGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y x ⋙ FintypeCat.incl) :=
+    AlgebraicGeometry.finiteEtaleFiberFunctor_isGaloisCategory Y x
+  let : FiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y x) :=
+    CategoryTheory.IsGaloisCategory.fiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y x)
+  obtain ⟨A, i, c, hi, hc, hgal, hcard⟩ := CategoryTheory.PreGaloisCategory.exists_isGalois_of_torsor
+    (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y x) V α hα hα0 htors a
   refine ⟨A, i, c, hi, congrArg Subtype.val hc, ⟨A.prop.1, A.prop.2,
-    connectedSpace_left_of_isConnected A inferInstance, fun z a b => ?_⟩, ?_⟩
-  · let : IsGaloisCategory (finiteEtaleFiberFintypeFunctor Y z ⋙ FintypeCat.incl) :=
-      finiteEtaleFiberFunctor_isGaloisCategory Y z
-    let : FiberFunctor (finiteEtaleFiberFintypeFunctor Y z) :=
-      IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor Y z)
-    have := (isGalois_iff_pretransitive (finiteEtaleFiberFintypeFunctor Y z) A).1 hgal
-    obtain ⟨σ, hσ⟩ := this.exists_smul_eq (a : finiteEtaleFiber z A) (b : finiteEtaleFiber z A)
+    AlgebraicGeometry.connectedSpace_left_of_isConnected A inferInstance, fun z a b => ?_⟩, ?_⟩
+  · let : CategoryTheory.IsGaloisCategory (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y z ⋙ FintypeCat.incl) :=
+      AlgebraicGeometry.finiteEtaleFiberFunctor_isGaloisCategory Y z
+    let : FiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y z) :=
+      CategoryTheory.IsGaloisCategory.fiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y z)
+    have := (isGalois_iff_pretransitive (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y z) A).1 hgal
+    obtain ⟨σ, hσ⟩ := this.exists_smul_eq (a : AlgebraicGeometry.finiteEtaleFiber z A) (b : AlgebraicGeometry.finiteEtaleFiber z A)
     exact ⟨autEquivOverAut A σ.asIso, congrArg Subtype.val hσ⟩
   · rw [← Nat.card_congr (Aut.isoEquiv.trans (autEquivOverAut A))]
     exact hcard

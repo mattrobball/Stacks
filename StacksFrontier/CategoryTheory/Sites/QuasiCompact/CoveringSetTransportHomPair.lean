@@ -21,9 +21,10 @@ This condition transports along `e`.
 * [Stacks Project, Tag 0GMS](https://stacks.math.columbia.edu/tag/0GMS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -61,3 +62,4 @@ theorem exists_covering_hom_pair_inverse {ι : Type*} {W W' : C'} {V : ι → C}
 end CategoryTheory
 
 end
+end Stacks

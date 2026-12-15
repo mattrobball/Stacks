@@ -39,44 +39,46 @@ support is exactly `X \ U`.
 * [Stacks Project, Tag 0EGJ](https://stacks.math.columbia.edu/tag/0EGJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private alias affine_inclusion_of_affine_diagonal :=
   Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen
 
-private noncomputable def componentSupport {X : Scheme.{u}} {B : Set X}
+private noncomputable def componentSupport {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) (C : irreducibleComponents B) : IrreducibleCloseds X :=
   ⟨Subtype.val '' (C : Set B), C.property.1.image _ continuous_subtypeVal.continuousOn,
     hB.isClosedEmbedding_subtypeVal.isClosedMap _
       (isClosed_of_mem_irreducibleComponents _ C.property)⟩
 
-private noncomputable def componentIdeal {X : Scheme.{u}} {B : Set X}
+private noncomputable def componentIdeal {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) (C : irreducibleComponents B) : X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     ⟨componentSupport hB C, (componentSupport hB C).isClosed⟩
 
-private lemma componentIdeal_support {X : Scheme.{u}} {B : Set X}
+private lemma componentIdeal_support {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) (C : irreducibleComponents B) :
     ((componentIdeal hB C).support : Set X) = (componentSupport hB C : Set X) := by
-  simp [componentIdeal, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  simp [componentIdeal, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 open Stacks.AlgebraicGeometry.IrreducibleDevissage in
-private lemma componentIdeal_isIntegral {X : Scheme.{u}} {B : Set X}
+private lemma componentIdeal_isIntegral {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) (C : irreducibleComponents B) :
-    IsIntegral (componentIdeal hB C).subscheme := by
+    AlgebraicGeometry.IsIntegral (componentIdeal hB C).subscheme := by
   unfold componentIdeal
   exact isIntegral_subscheme_vanishingIdeal_of_isIrreducible _
     (componentSupport hB C).isIrreducible'
 
-private lemma componentIdeal_genericPoint_closure {X : Scheme.{u}} {B : Set X}
+private lemma componentIdeal_genericPoint_closure {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) (C : irreducibleComponents B)
-    [IsIntegral (componentIdeal hB C).subscheme] :
+    [AlgebraicGeometry.IsIntegral (componentIdeal hB C).subscheme] :
     closure ({(componentIdeal hB C).subschemeι
                 (_root_.genericPoint (componentIdeal hB C).subscheme)} : Set X) =
         (componentSupport hB C : Set X) := by
@@ -84,7 +86,7 @@ private lemma componentIdeal_genericPoint_closure {X : Scheme.{u}} {B : Set X}
   rw [← Set.image_singleton, I.subschemeι.isClosedEmbedding.closure_image_eq,
     genericPoint_closure, Set.image_univ, I.range_subschemeι, componentIdeal_support]
 
-private lemma componentSupport_genericPoint_closure {X : Scheme.{u}} {B : Set X}
+private lemma componentSupport_genericPoint_closure {X : AlgebraicGeometry.Scheme.{u}} {B : Set X}
     (hB : IsClosed B) [QuasiSober B] (C : irreducibleComponents B) :
     closure ({((genericPoints.ofComponent C).val : X)} : Set X) =
       (componentSupport hB C : Set X) := by
@@ -95,8 +97,8 @@ private lemma componentSupport_genericPoint_closure {X : Scheme.{u}} {B : Set X}
 attribute [local instance] specializationOrder in
 private lemma codimension_closureSingleton_eq_coheight {X : Type u}
     [TopologicalSpace X] [QuasiSober X] [T0Space X] (x : X) :
-    codimension (IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
-  rw [codimension_eq_coheight, show IrreducibleCloseds.closureSingleton x =
+    codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
+  rw [codimension_eq_coheight, show Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x =
     (irreducibleSetEquivPoints (α := X)).symm x from IrreducibleCloseds.ext rfl]
   exact Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm x
 
@@ -105,9 +107,9 @@ scheme with affine diagonal is the support of an effective Cartier divisor if it
 rings along the complement are UFDs. -/
 @[stacks 0EGJ, stacks 0BCW "the separated case, where the diagonal is affine"]
 theorem exists_effectiveCartierDivisor_compl_affineOpen
-    (X : Scheme.{u}) [IsNoetherian X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (U : X.Opens) (hU : IsAffineOpen U) (hDense : Dense (U : Set X))
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hDense : Dense (U : Set X))
     (hUFD : ∀ x : X, x ∉ U → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     ∃ I : X.IdealSheafData,
       IsEffectiveCartierDivisor I ∧
@@ -123,14 +125,14 @@ theorem exists_effectiveCartierDivisor_compl_affineOpen
   have hdiv (C : K) : IsEffectiveCartierDivisor (componentIdeal hB C) := by
     have := componentIdeal_isIntegral hB C
     apply isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
-    · rw [show IrreducibleCloseds.closureSingleton ((componentIdeal hB C).subschemeι
+    · rw [show Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton ((componentIdeal hB C).subschemeι
           (_root_.genericPoint (componentIdeal hB C).subscheme)) =
-          IrreducibleCloseds.closureSingleton ((genericPoints.ofComponent C).val : X) from
+          Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton ((genericPoints.ofComponent C).val : X) from
         IrreducibleCloseds.ext ((componentIdeal_genericPoint_closure hB C).trans
           (componentSupport_genericPoint_closure hB C).symm),
         codimension_closureSingleton_eq_coheight]
       have h : (Order.coheight ((genericPoints.ofComponent C).val : X) : WithBot ℕ∞) = 1 := by
-        rw [← ringKrullDim_stalk_eq_coheight]
+        rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
         exact ringKrullDim_stalk_at_genericPoint_compl_affineOpenImmersion_eq_one X U C.property
           (genericPoints.isGenericPoint_ofComponent C) (Or.inl hDense)
       exact_mod_cast h
@@ -144,7 +146,7 @@ theorem exists_effectiveCartierDivisor_compl_affineOpen
     induction s using Finset.induction_on with
     | empty => simp
     | @insert C s hCs ih =>
-      rw [Finset.prod_insert hCs, Scheme.IdealSheafData.support_mul, Closeds.coe_sup, ih]
+      rw [Finset.prod_insert hCs, AlgebraicGeometry.Scheme.IdealSheafData.support_mul, Closeds.coe_sup, ih]
       ext x
       simp
   have hI_support_set : ((∏ C : K, componentIdeal hB C).support : Set X) =
@@ -170,3 +172,4 @@ theorem exists_effectiveCartierDivisor_compl_affineOpen
 end AlgebraicGeometry
 
 end
+end Stacks

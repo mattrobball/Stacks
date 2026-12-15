@@ -51,6 +51,7 @@ towers, and this file is elementary. The step is a few lines of `IsColimit.hom_e
 out once, in a private lemma below.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -58,6 +59,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [CommRing R] {D : Type*} [Category* D] {F G : ModuleCat.{u} R ⥤ D}
 
@@ -69,17 +71,17 @@ variable (M : ModuleCat.{u} R)
 
 /-- The canonical surjection onto `M` from the free module on the elements of `M`: it sends the
 generator indexed by `m` to `m`. -/
-def freePresentationπ : (free R).obj ↥M ⟶ M := freeDesc (TypeCat.ofHom (id : ↥M → ↥M))
+def freePresentationπ : (_root_.ModuleCat.free R).obj ↥M ⟶ M := _root_.ModuleCat.freeDesc (TypeCat.ofHom (id : ↥M → ↥M))
 
 /-- `ModuleCat.freePresentationπ` sends the generator indexed by `m` to `m`. -/
 @[simp]
-theorem freePresentationπ_freeMk (m : M) : freePresentationπ M (freeMk m) = m :=
-  freeDesc_apply _ _
+theorem freePresentationπ_freeMk (m : M) : freePresentationπ M (_root_.ModuleCat.freeMk m) = m :=
+  _root_.ModuleCat.freeDesc_apply _ _
 
 /-- The canonical map `ModuleCat.freePresentationπ M` is an epimorphism. -/
 instance epi_freePresentationπ : Epi (freePresentationπ M) := by
   rw [ModuleCat.epi_iff_surjective]
-  exact fun m => ⟨freeMk m, freePresentationπ_freeMk M m⟩
+  exact fun m => ⟨_root_.ModuleCat.freeMk m, freePresentationπ_freeMk M m⟩
 
 /-- **The two-step free presentation of a module.** The right-hand map is the canonical surjection
 `ModuleCat.freePresentationπ` from the free module on the elements of `M`, and the left-hand map
@@ -87,11 +89,11 @@ is the free module on the elements of its kernel, mapping the generator indexed 
 that relation. It is exact at the middle (`ModuleCat.freePresentation_exact`) with epimorphic
 right-hand map, so `M` is the cokernel of a map between free modules. -/
 def freePresentation : ShortComplex (ModuleCat.{u} R) where
-  X₁ := (free R).obj ↥(LinearMap.ker (freePresentationπ M).hom)
-  X₂ := (free R).obj ↥M
+  X₁ := (_root_.ModuleCat.free R).obj ↥(LinearMap.ker (freePresentationπ M).hom)
+  X₂ := (_root_.ModuleCat.free R).obj ↥M
   X₃ := M
-  f := freeDesc (TypeCat.ofHom fun k : ↥(LinearMap.ker (freePresentationπ M).hom) =>
-    (k : ↥((free R).obj ↥M)))
+  f := _root_.ModuleCat.freeDesc (TypeCat.ofHom fun k : ↥(LinearMap.ker (freePresentationπ M).hom) =>
+    (k : ↥((_root_.ModuleCat.free R).obj ↥M)))
   g := freePresentationπ M
   zero := by
     ext k
@@ -114,7 +116,7 @@ elements of `M` which dies in `M` is a relation, hence the image of its own gene
 theorem freePresentation_exact : (freePresentation M).Exact := by
   rw [ShortComplex.moduleCat_exact_iff]
   intro x hx
-  exact ⟨freeMk ⟨x, LinearMap.mem_ker.mpr hx⟩, freeDesc_apply _ _⟩
+  exact ⟨_root_.ModuleCat.freeMk ⟨x, LinearMap.mem_ker.mpr hx⟩, _root_.ModuleCat.freeDesc_apply _ _⟩
 
 end Presentation
 
@@ -138,8 +140,8 @@ at every free module: a free module is a coproduct of copies of `R`
 determined on the images of its inclusions by naturality. -/
 theorem eq_app_free_of_eq_app_self [∀ ι : Type u, PreservesColimitsOfShape (Discrete ι) F]
     (h : Φ.app (ModuleCat.of R R) = Ψ.app (ModuleCat.of R R)) (X : Type u) :
-    Φ.app ((free R).obj X) = Ψ.app ((free R).obj X) :=
-  eq_app_pt_of_isColimit_of_forall_eq Φ Ψ (finsuppCoconeIsColimit R R X) fun _ => h
+    Φ.app ((_root_.ModuleCat.free R).obj X) = Ψ.app ((_root_.ModuleCat.free R).obj X) :=
+  eq_app_pt_of_isColimit_of_forall_eq Φ Ψ (_root_.ModuleCat.finsuppCoconeIsColimit R R X) fun _ => h
 
 /-- **Two natural transformations out of `ModuleCat.{u} R` which agree at `ModuleCat.of R R` are
 equal.** Every module is the cokernel of a map between free modules
@@ -184,3 +186,4 @@ end Ext
 end ModuleCat
 
 end
+end Stacks

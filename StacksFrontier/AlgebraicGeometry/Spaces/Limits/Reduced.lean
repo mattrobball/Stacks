@@ -51,13 +51,15 @@ fixed chart.
 * [Stacks Project, Tag 0CUI](https://stacks.math.columbia.edu/tag/0CUI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The size of a cofiltered limit of schemes with affine transition morphisms, bounded by
 any one cardinal `b` which is infinite, bounds the slice of the index category at some stage
@@ -69,30 +71,30 @@ slice at `j`, so `b * b = b` bounds everything. Which hypotheses make `b` availa
 only thing the two forms below differ in. -/
 private theorem size_cofilteredLimit_le
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (E : J ⥤ Scheme.{u})
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom (E.map f)]
+    (E : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (E.map f)]
     (c : Cone E) (hc : IsLimit c) (j : J) {b : Cardinal.{u}}
     (hb0 : Cardinal.aleph0 ≤ b) (hbJ : Cardinal.mk (Over j) ≤ b)
-    (hbE : ∀ k, (E.obj k).size ≤ b) : c.pt.size ≤ b := by
+    (hbE : ∀ k, (AlgebraicGeometry.Scheme.size (E.obj k)) ≤ b) : (AlgebraicGeometry.Scheme.size c.pt) ≤ b := by
   classical
-  have hπ : IsAffineHom (c.π.app j) := AlgebraicGeometry.isAffineHom_π_app E c hc j
-  have : Nonempty (E.obj j).affineOpens := ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+  have hπ : AlgebraicGeometry.IsAffineHom (c.π.app j) := AlgebraicGeometry.isAffineHom_π_app E c hc j
+  have : Nonempty (E.obj j).affineOpens := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
   refine (Scheme.size_le_of_iSup_eq_top
     (fun U : (E.obj j).affineOpens => c.π.app j ⁻¹ᵁ U.val)
-    ((c.π.app j).iSup_preimage_eq_top (iSup_affineOpens_eq_top _))).trans ?_
+    ((c.π.app j).iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top _))).trans ?_
   refine max_le ((Scheme.mk_affineOpens_le_size _).trans (hbE j)) (ciSup_le' fun U => ?_)
   let O := AlgebraicGeometry.opensDiagram E j U
   let oC := AlgebraicGeometry.opensCone E c j U
   have hoC : IsLimit oC := AlgebraicGeometry.isLimitOpensCone E c hc j U
-  have (k : Over j) : IsAffine (O.obj k) := U.property.preimage (E.map k.hom)
+  have (k : Over j) : AlgebraicGeometry.IsAffine (O.obj k) := U.property.preimage (E.map k.hom)
   have (k : Over j) : CompactSpace (O.obj k) := inferInstance
   have (k : Over j) : QuasiSeparatedSpace (O.obj k) := inferInstance
-  have : IsAffine oC.pt := Scheme.isAffine_of_isLimit oC hoC
-  change oC.pt.size ≤ b
+  have : AlgebraicGeometry.IsAffine oC.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit oC hoC
+  change (AlgebraicGeometry.Scheme.size oC.pt) ≤ b
   rw [Scheme.size_of_isAffine]
   refine max_le hb0 ?_
-  let F : (Over j)ᵒᵖ ⥤ CommRingCat.{u} := O.op ⋙ Scheme.Γ
-  let q := Scheme.Γ.mapCocone oC.op
+  let F : (Over j)ᵒᵖ ⥤ CommRingCat.{u} := O.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let q := AlgebraicGeometry.Scheme.Γ.mapCocone oC.op
   have hq : IsColimit q := Classical.choice
     (AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone O oC hoC)
   have hqT := isColimitOfPreserves (forget CommRingCat) hq
@@ -107,7 +109,7 @@ private theorem size_cofilteredLimit_le
   calc
     _ ≤ Cardinal.sum (fun _ : (Over j)ᵒᵖ => b) := Cardinal.sum_le_sum _ _ (fun k => by
       change Cardinal.mk Γ(O.obj k.unop, ⊤) ≤ b
-      exact (Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩).trans
+      exact (Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans
         ((Scheme.size_coe_opens_le _ _).trans (hbE k.unop.left)))
     _ = Cardinal.mk ((Over j)ᵒᵖ) * b := Cardinal.sum_const' _ _
     _ ≤ b * b := mul_le_mul'
@@ -120,12 +122,12 @@ cofinality of that cutoff, is again below the cutoff. -/
 private theorem size_cofilteredLimit_lt
     (B : AlgebraicGeometry.BigFppfSite.{u})
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (E : J ⥤ Scheme.{u})
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom (E.map f)]
+    (E : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (E.map f)]
     (c : Cone E) (hc : IsLimit c)
     (hJ : Cardinal.mk J < B.cutoff.ord.cof)
     (hH : ∀ j k : J, Cardinal.mk (j ⟶ k) < B.cutoff.ord.cof)
-    (hE : ∀ j, (E.obj j).size < B.cutoff) : c.pt.size < B.cutoff := by
+    (hE : ∀ j, (AlgebraicGeometry.Scheme.size (E.obj j)) < B.cutoff) : (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff := by
   classical
   obtain ⟨j⟩ := IsCofiltered.nonempty (C := J)
   refine (size_cofilteredLimit_le E c hc j (le_max_left _ _)
@@ -144,12 +146,12 @@ bounded by one cardinal `μ` below it. Incomparable with
 private theorem size_cofilteredLimit_lt_of_size_le
     (B : AlgebraicGeometry.BigFppfSite.{u})
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (E : J ⥤ Scheme.{u})
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom (E.map f)]
+    (E : J ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom (E.map f)]
     (c : Cone E) (hc : IsLimit c) {ν μ : Cardinal.{u}}
     (hJ : Cardinal.mk J < B.cutoff) (hν : ν < B.cutoff)
     (hH : ∀ j k : J, Cardinal.mk (j ⟶ k) ≤ ν) (hμ : μ < B.cutoff)
-    (hE : ∀ j, (E.obj j).size ≤ μ) : c.pt.size < B.cutoff := by
+    (hE : ∀ j, (AlgebraicGeometry.Scheme.size (E.obj j)) ≤ μ) : (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff := by
   classical
   obtain ⟨j⟩ := IsCofiltered.nonempty (C := J)
   refine (size_cofilteredLimit_le E c hc j (le_max_left _ _)
@@ -162,18 +164,18 @@ private theorem size_cofilteredLimit_lt_of_size_le
 site with affine transition morphisms whose underlying limit of schemes has size below the
 cutoff. -/
 private theorem preservesLimit_toScheme_of_sizeBelow
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type u} [Category.{u} J] [IsCofiltered J]
     (E : J ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f))]
     (hsize : ∀ (c : Cone (AlgebraicGeometry.underlyingDiagram E)), IsLimit c →
-      c.pt.size < B.cutoff) :
+      (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff) :
     PreservesLimit E (AlgebraicGeometry.BigFppfOver.toScheme B S hS) := by
   let E' := E ⋙ AlgebraicGeometry.BigFppfOver.forget B S hS
-  have : IsConnected J := IsCofiltered.isConnected _
-  have : ∀ {j k : J} (f : j ⟶ k), IsAffineHom ((E' ⋙ B.inclusion).map f) :=
-    fun {_ _} f => (inferInstance : IsAffineHom
+  have : CategoryTheory.IsConnected J := IsCofiltered.isConnected _
+  have : ∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom ((E' ⋙ B.inclusion).map f) :=
+    fun {_ _} f => (inferInstance : AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f)))
   have : HasLimit (E' ⋙ B.inclusion) := inferInstance
   let : CreatesLimit E' B.inclusion := createsLimitFullSubcategoryInclusion E'
@@ -186,17 +188,17 @@ private theorem preservesLimit_toScheme_of_sizeBelow
 site with affine transition morphisms, indexed by a category with fewer objects and morphisms
 than the cofinality of the site's cutoff. -/
 private theorem preservesLimit_toScheme
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type u} [Category.{u} J] [IsCofiltered J]
     (E : J ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f))]
     (hJ : Cardinal.mk J < B.cutoff.ord.cof)
     (hH : ∀ j k : J, Cardinal.mk (j ⟶ k) < B.cutoff.ord.cof) :
     PreservesLimit E (AlgebraicGeometry.BigFppfOver.toScheme B S hS) :=
   have : ∀ {j k : J} (f : j ⟶ k),
-      IsAffineHom ((AlgebraicGeometry.underlyingDiagram E).map f) :=
-    fun {_ _} f => (inferInstance : IsAffineHom
+      AlgebraicGeometry.IsAffineHom ((AlgebraicGeometry.underlyingDiagram E).map f) :=
+    fun {_ _} f => (inferInstance : AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f)))
   preservesLimit_toScheme_of_sizeBelow B S hS E fun _ hc =>
     size_cofilteredLimit_lt B (AlgebraicGeometry.underlyingDiagram E) _ hc hJ hH
@@ -206,18 +208,18 @@ private theorem preservesLimit_toScheme
 asked to have fewer objects than the cutoff with all its morphism types bounded by one
 cardinal `ν` below it, and the stages to have sizes bounded by one cardinal `μ` below it. -/
 private theorem preservesLimit_toScheme_of_size_le
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {J : Type u} [Category.{u} J] [IsCofiltered J]
     (E : J ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    [∀ {j k : J} (f : j ⟶ k), IsAffineHom
+    [∀ {j k : J} (f : j ⟶ k), AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f))]
     {ν μ : Cardinal.{u}} (hJ : Cardinal.mk J < B.cutoff) (hν : ν < B.cutoff)
     (hH : ∀ j k : J, Cardinal.mk (j ⟶ k) ≤ ν) (hμ : μ < B.cutoff)
-    (hE : ∀ j, ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (E.obj j)).size ≤ μ) :
+    (hE : ∀ j, (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (E.obj j))) ≤ μ) :
     PreservesLimit E (AlgebraicGeometry.BigFppfOver.toScheme B S hS) :=
   have : ∀ {j k : J} (f : j ⟶ k),
-      IsAffineHom ((AlgebraicGeometry.underlyingDiagram E).map f) :=
-    fun {_ _} f => (inferInstance : IsAffineHom
+      AlgebraicGeometry.IsAffineHom ((AlgebraicGeometry.underlyingDiagram E).map f) :=
+    fun {_ _} f => (inferInstance : AlgebraicGeometry.IsAffineHom
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map f)))
   preservesLimit_toScheme_of_sizeBelow B S hS E fun _ hc =>
     size_cofilteredLimit_lt_of_size_le B (AlgebraicGeometry.underlyingDiagram E) _ hc hJ hν hH
@@ -229,23 +231,23 @@ private theorem mk_hom_over_le {C : Type u} [Category.{u} C] {i : C} (j k : Over
   Cardinal.mk_le_of_injective (f := fun f : j ⟶ k => f.left) fun _ _ h => Over.OverMorphism.ext h
 
 private theorem affineData_of_isAffineHom
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F)
     (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
     (hf : AlgebraicGeometry.Space.IsAffineHom B S hS f) :
     yoneda.relativelyRepresentable f ∧
-      (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f :=
   ((AlgebraicGeometry.Space.isAffineHom_tfae_of_isAlgebraicSpace B S hS f hF hG).out 2 1
     (a := AlgebraicGeometry.Space.IsAffineHom B S hS f)
     (b := yoneda.relativelyRepresentable f ∧
-      (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f)).mp hf
 
 private theorem relativelyRepresentable_of_isAffineHom
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F)
@@ -267,8 +269,8 @@ private theorem isPullback_map_of_pullbacks {C : Type u} [Category.{u} C]
 /-- A base change of a morphism of presheaves satisfying a scheme property stable under base
 change satisfies that property. -/
 private theorem presheaf_of_isPullback
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {P : MorphismProperty Scheme.{u}}
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [(MorphismProperty.inverseImage P
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange]
     {X Y Z W : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -280,18 +282,18 @@ private theorem presheaf_of_isPullback
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback h hg
 
 private theorem isReduced_of_etale_chart
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : AlgebraicGeometry.IsAlgebraicSpace B S hS F)
     (hred : AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F
-      (fun X : Scheme.{u} => IsReduced X))
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X))
     (U : AlgebraicGeometry.BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f) :
-    IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) :=
   (AlgebraicGeometry.Space.exists_atlas_iff_forall_etale B S hS F
-    (fun X : Scheme.{u} => IsReduced X) hF).mp hred U f hf
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) hF).mp hred U f hf
 
 /-- The common core of the two forms below. The cardinality hypotheses of either form are
 used for exactly two things: the projections from the limit are relatively representable
@@ -301,14 +303,14 @@ second is stated for an arbitrary such system of base changes, together with the
 squares that exhibit it as one, because that is what lets the cofinality-free form below
 bound its stages uniformly. -/
 private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLimit
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hD : ∀ i, AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
       AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
     (hReduced : ∀ i, AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (D.obj i)
-      (fun X : Scheme.{u} => IsReduced X))
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X))
     (hrelπ : ∀ i : I, yoneda.relativelyRepresentable (limit.π D i))
     (hpres : ∀ (i : I) (U₀ : AlgebraicGeometry.BigFppfOver B S hS)
       (f₀ : yoneda.obj U₀ ⟶ D.obj i) (E : Over i ⥤ AlgebraicGeometry.BigFppfOver B S hS)
@@ -319,7 +321,7 @@ private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLim
         ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map q))) →
       PreservesLimit E (AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :
     AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (limit D)
-      (fun X : Scheme.{u} => IsReduced X) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) := by
   classical
   obtain ⟨i⟩ := IsCofiltered.nonempty (C := I)
   obtain ⟨U₀, f₀, hsurj₀, hetale₀, hred₀⟩ := hReduced i
@@ -405,11 +407,11 @@ private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLim
               rw [Category.assoc, bmap_snd', bmap_snd'] }
   have hEtale (j : Over i) :
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (pd j) := by
     have := Space.etale_inverseImage_isStableUnderBaseChange B S hS
     exact presheaf_of_isPullback B S hS ((hrel j.hom).isPullback f₀).flip hetale₀
-  have hredV (j : Over i) : IsReduced
+  have hredV (j : Over i) : AlgebraicGeometry.IsReduced
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (V j)) :=
     isReduced_of_etale_chart B S hS (hD j.left) (hReduced j.left) (V j) (pd j) (hEtale j)
   have hpbMap {j k : Over i} (q : j ⟶ k) :
@@ -434,7 +436,7 @@ private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLim
       _root_.AlgebraicGeometry.IsAffineHom
         ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (E.map q)) :=
     hAffineE
-  have : ∀ j : Over i, IsReduced
+  have : ∀ j : Over i, AlgebraicGeometry.IsReduced
       ((E ⋙ AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj j) := hredV
   have hrelL := hrelπ i
   let W := hrelL.pullback f₀
@@ -474,17 +476,17 @@ private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLim
       _root_.AlgebraicGeometry.IsAffineHom
         ((E ⋙ AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) :=
     fun {_ _} q => hAffineE q
-  have hWred : IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) :=
+  have hWred : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W) :=
     isReduced_cofilteredLimit_of_isReduced
       (E ⋙ AlgebraicGeometry.BigFppfOver.toScheme B S hS) _
       (isLimitOfPreserves (AlgebraicGeometry.BigFppfOver.toScheme B S hS) hcE)
   refine ⟨W, hrelL.fst f₀, ?_, ?_, hWred⟩
-  · have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  · have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange := by
       refine ⟨?_⟩
       intro X Y Y' T f g f' g' hs hg
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @Surjective) (hs.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)) hg
+        (P := @AlgebraicGeometry.Surjective) (hs.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)) hg
     exact presheaf_of_isPullback B S hS (hrelL.isPullback f₀).flip hsurj₀
   · exact presheaf_of_isPullback B S hS (hrelL.isPullback f₀).flip hetale₀
 
@@ -492,7 +494,7 @@ private theorem Space.isReduced_limit_of_relativelyRepresentable_of_preservesLim
 transition morphisms is reduced. -/
 @[stacks 0CUI]
 public theorem Space.isReduced_limit
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hSize : Cardinal.mk I < B.cutoff.ord.cof)
@@ -501,9 +503,9 @@ public theorem Space.isReduced_limit
     (hAffine : ∀ {i j : I} (f : i ⟶ j),
       AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
     (hReduced : ∀ i, AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (D.obj i)
-      (fun X : Scheme.{u} => IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)) :
     AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (limit D)
-      (fun X : Scheme.{u} => IsReduced X) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) := by
   refine Space.isReduced_limit_of_relativelyRepresentable_of_preservesLimit B S hS D hD
     hAffine hReduced (fun i => relativelyRepresentable_of_isAffineHom B S hS (limit.π D i)
       (AlgebraicGeometry.Space.isAlgebraicSpace_limit B S hS D hSize hHomSize hD hAffine)
@@ -528,7 +530,7 @@ monomorphically to `U₀` and `AlgebraicGeometry.Space.monoSizeBound B S hS U₀
 them at once, whatever the cardinality of the slice indexing them. The two hypotheses are
 incomparable, and `@[stacks 0CUI]` stays on the form carrying the source's own one. -/
 public theorem Space.isReduced_limit_of_mono
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {ν : Cardinal.{u}}
     (hSize : Cardinal.mk I < B.cutoff) (hν : ν < B.cutoff)
@@ -538,9 +540,9 @@ public theorem Space.isReduced_limit_of_mono
       AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
     (hMono : ∀ {i j : I} (f : i ⟶ j), Mono (D.map f))
     (hReduced : ∀ i, AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (D.obj i)
-      (fun X : Scheme.{u} => IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)) :
     AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (limit D)
-      (fun X : Scheme.{u} => IsReduced X) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) := by
   refine Space.isReduced_limit_of_relativelyRepresentable_of_preservesLimit B S hS D hD
     hAffine hReduced (fun i => AlgebraicGeometry.Space.relativelyRepresentable_limitπ_of_mono
       B S hS D hSize hν hHomSize hD hAffine hMono i) ?_
@@ -561,7 +563,7 @@ relatively representable by
 system of base changes of the stages along a chart `f₀ : yoneda U₀ ⟶ D i` is bounded by the
 cardinal that hypothesis attaches to `f₀`. -/
 public theorem Space.isReduced_limit_of_baseChangeSizeBounded
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {ν : Cardinal.{u}}
     (hSize : Cardinal.mk I < B.cutoff) (hν : ν < B.cutoff)
@@ -571,9 +573,9 @@ public theorem Space.isReduced_limit_of_baseChangeSizeBounded
       AlgebraicGeometry.Space.IsAffineHom B S hS (D.map f))
     (hB : AlgebraicGeometry.Space.BaseChangeSizeBounded B S hS D)
     (hReduced : ∀ i, AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (D.obj i)
-      (fun X : Scheme.{u} => IsReduced X)) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)) :
     AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (limit D)
-      (fun X : Scheme.{u} => IsReduced X) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) := by
   refine Space.isReduced_limit_of_relativelyRepresentable_of_preservesLimit B S hS D hD
     hAffine hReduced (fun i =>
       AlgebraicGeometry.Space.relativelyRepresentable_limitπ_of_baseChangeSizeBounded
@@ -588,3 +590,4 @@ public theorem Space.isReduced_limit_of_baseChangeSizeBounded
 end AlgebraicGeometry
 
 end
+end Stacks

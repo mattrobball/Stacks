@@ -93,6 +93,7 @@ the general base change of a candidate is not stated here.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -100,8 +101,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The two-out-of-three property of universal homeomorphisms, named so that its components are
 reached by projection.  Instance search finds
@@ -110,7 +112,7 @@ its parents `CategoryTheory.MorphismProperty.IsStableUnderComposition` and
 `CategoryTheory.MorphismProperty.HasOfPostcompProperty`, so both are taken from here. -/
 theorem hasTwoOutOfThreeProperty_universalHomeomorphism :
     MorphismProperty.HasTwoOutOfThreeProperty
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) :=
+      (@UniversalHomeomorphism.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   universalHomeomorphism_hasTwoOutOfThreeProperty
 
 /-- Being a seminormalization candidate over `X` means exactly being a universal homeomorphism
@@ -136,44 +138,44 @@ theorem isIso_residueFieldMap (hY : IsSeminormalizationCandidate X Y) (y : Y.lef
   ((isSeminormalizationCandidate_iff Y).mp hY).2 y
 
 /-- The structure morphism of a seminormalization candidate is integral. -/
-theorem isIntegralHom (hY : IsSeminormalizationCandidate X Y) : IsIntegralHom Y.hom :=
+theorem isIntegralHom (hY : IsSeminormalizationCandidate X Y) : AlgebraicGeometry.IsIntegralHom Y.hom :=
   ((universalHomeomorphism_iff_integral_universallyInjective_surjective Y.hom).mp
     hY.universalHomeomorphism).1
 
 /-- The structure morphism of a seminormalization candidate is affine. -/
-theorem isAffineHom (hY : IsSeminormalizationCandidate X Y) : IsAffineHom Y.hom :=
-  (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hY.isIntegralHom).2
+theorem isAffineHom (hY : IsSeminormalizationCandidate X Y) : AlgebraicGeometry.IsAffineHom Y.hom :=
+  (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hY.isIntegralHom).2
 
 /-- Over an affine scheme, the source of a seminormalization candidate is affine. -/
-theorem isAffine [IsAffine X] (hY : IsSeminormalizationCandidate X Y) : IsAffine Y.left := by
+theorem isAffine [AlgebraicGeometry.IsAffine X] (hY : IsSeminormalizationCandidate X Y) : AlgebraicGeometry.IsAffine Y.left := by
   have := hY.isAffineHom
-  exact isAffine_of_isAffineHom Y.hom
+  exact AlgebraicGeometry.isAffine_of_isAffineHom Y.hom
 
 /-- A universal homeomorphism inducing isomorphisms on residue fields onto the source of a
 seminormalization candidate over `X` is again a seminormalization candidate over `X`. -/
-theorem comp {Z : Scheme.{u}} (hY : IsSeminormalizationCandidate X Y) (g : Z ⟶ Y.left)
+theorem comp {Z : AlgebraicGeometry.Scheme.{u}} (hY : IsSeminormalizationCandidate X Y) (g : Z ⟶ Y.left)
     (hg : UniversalHomeomorphism g) (hgres : ∀ z : Z, IsIso (g.residueFieldMap z)) :
     IsSeminormalizationCandidate X (Over.mk (g ≫ Y.hom)) := by
   refine (isSeminormalizationCandidate_iff (Over.mk (g ≫ Y.hom))).mpr ⟨?_, fun z => ?_⟩
   · exact hasTwoOutOfThreeProperty_universalHomeomorphism.comp_mem g Y.hom hg
       hY.universalHomeomorphism
   · change IsIso ((g ≫ Y.hom).residueFieldMap z)
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (hY.isIso_residueFieldMap (g.base z)) (hgres z)
 
 end IsSeminormalizationCandidate
 
 /-- If `g ≫ h` and `h` induce isomorphisms on residue fields at `g a` and `a`, so does `g`. -/
-private theorem isIso_residueFieldMap_of_comp {A B C : Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C) (a : A)
+private theorem isIso_residueFieldMap_of_comp {A B C : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C) (a : A)
     (hh : IsIso (h.residueFieldMap (g.base a))) (hgh : IsIso ((g ≫ h).residueFieldMap a)) :
     IsIso (g.residueFieldMap a) := by
-  rw [Scheme.residueFieldMap_comp] at hgh
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hgh
   exact (isIso_comp_left_iff (h.residueFieldMap (g.base a)) (g.residueFieldMap a)).mp hgh
 
 /-- The base change of a seminormalization candidate over `X` along an open immersion into `X`
 is a seminormalization candidate over the open subscheme. -/
-theorem isSeminormalizationCandidate_pullback {U : Scheme.{u}} (f : U ⟶ X)
-    [IsOpenImmersion f] (Y : SeminormalizationCategory X) :
+theorem isSeminormalizationCandidate_pullback {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion f] (Y : SeminormalizationCategory X) :
     IsSeminormalizationCandidate U (Over.mk (pullback.fst f Y.obj.hom)) := by
   refine (isSeminormalizationCandidate_iff (Over.mk (pullback.fst f Y.obj.hom))).mpr
     ⟨⟨?_⟩, fun z => ?_⟩
@@ -183,7 +185,7 @@ theorem isSeminormalizationCandidate_pullback {U : Scheme.{u}} (f : U ⟶ X)
         Y.property).universally_isHomeomorph
   · change IsIso ((pullback.fst f Y.obj.hom).residueFieldMap z)
     refine isIso_residueFieldMap_of_comp _ f z inferInstance ?_
-    rw [pullback.condition, Scheme.residueFieldMap_comp]
+    rw [pullback.condition, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
       (IsSeminormalizationCandidate.isIso_residueFieldMap Y.property
         ((pullback.snd f Y.obj.hom).base z)) inferInstance
@@ -192,7 +194,7 @@ namespace SeminormalizationCategory
 
 /-- The base change of a seminormalization candidate over `X` along an open immersion `f : U ⟶ X`,
 as an object of the seminormalization category of `U`. -/
-noncomputable def restrict {U : Scheme.{u}} (f : U ⟶ X) [IsOpenImmersion f]
+noncomputable def restrict {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f]
     (Y : SeminormalizationCategory X) : SeminormalizationCategory U :=
   ⟨Over.mk (pullback.fst f Y.obj.hom), isSeminormalizationCandidate_pullback f Y⟩
 
@@ -220,3 +222,4 @@ end SeminormalizationCategory
 end AlgebraicGeometry
 
 end
+end Stacks

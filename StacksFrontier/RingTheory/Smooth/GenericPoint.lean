@@ -109,26 +109,26 @@ presentation (00FG). Separability of the possibly transcendental extension `L/K`
 `Algebra.IsTranscendentalSeparable`, Definition 030O (2), not `Algebra.IsSeparable`. The fraction
 fields are abstract, pinned by `IsFractionRing`, and the source's injectivity of `R → S` is implied
 by the compatible `K`-algebra structure on `L` rather than assumed. See the module docstring."]
-public theorem Algebra.smoothAt_bot_iff_isTranscendentalSeparable (R S K L : Type*)
+public theorem _root_.Stacks.Algebra.smoothAt_bot_iff_isTranscendentalSeparable (R S K L : Type*)
     [CommRing R] [CommRing S] [Field K] [Field L] [IsDomain R] [IsDomain S]
     [Algebra R S] [Algebra.FiniteType R S] [Algebra R K] [IsFractionRing R K]
     [Algebra S L] [IsFractionRing S L] [Algebra R L] [Algebra K L]
     [IsScalarTower R S L] [IsScalarTower R K L] :
-    Algebra.SmoothAt R S (⊥ : Ideal S) ↔ Algebra.IsTranscendentalSeparable K L := by
-  refine ⟨fun h ↦ (Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).1
-    (Algebra.isSmoothAt_of_smoothAt R S h), fun hsep ↦ ?_⟩
+    Stacks.Algebra.SmoothAt R S (⊥ : Ideal S) ↔ Algebra.IsTranscendentalSeparable K L := by
+  refine ⟨fun h ↦ (Stacks.Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).1
+    (Stacks.Algebra.isSmoothAt_of_smoothAt R S h), fun hsep ↦ ?_⟩
   have hinj : Function.Injective (algebraMap R S) := by
     refine Function.Injective.of_comp (f := algebraMap S L) ?_
     rw [← RingHom.coe_comp, ← IsScalarTower.algebraMap_eq, IsScalarTower.algebraMap_eq R K L,
       RingHom.coe_comp]
     exact (algebraMap K L).injective.comp (IsFractionRing.injective R K)
-  obtain ⟨f, g, hf, hg, hfp⟩ := GenericFinitePresentation.generic_finite_presentation hinj
+  obtain ⟨f, g, hf, hg, hfp⟩ := Stacks.GenericFinitePresentation.generic_finite_presentation hinj
   have : Algebra.FinitePresentation R (Localization.Away (algebraMap R S f * g)) := by
-    rw [← RingHom.finitePresentation_algebraMap, ← Localization.awayMapMul_comp_algebraMap f g]
+    rw [← RingHom.finitePresentation_algebraMap, ← Stacks.Localization.awayMapMul_comp_algebraMap f g]
     exact hfp.comp
       (RingHom.finitePresentation_algebraMap.2 (IsLocalization.Away.finitePresentation f))
   exact Stacks.Smooth.GenericPointSmoothAt.smoothAt_of_isSmoothAt_of_finitePresentation_away ⊥
-    ((Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).2 hsep)
+    ((Stacks.Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).2 hsep)
     (h := algebraMap R S f * g)
     (by simpa using mul_ne_zero ((map_ne_zero_iff _ hinj).2 hf) hg)
 

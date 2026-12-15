@@ -131,6 +131,7 @@ Leray step at the end, where `Stacks.Cohomology.RightDerivedEdgeIso.edgeAppIso` 
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -140,7 +141,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 namespace Crystalline
 
@@ -352,9 +353,9 @@ theorem isZero_rightDerived_abelianSheafPushforward_of_surjective
     intro B
     refine (isZero_rightDerivedLevelLimit_of_surjective (uniformLevelSystem B) 𝓖 (h𝓖 B) n
       hn).of_iso ?_
-    exact ((Functor.rightDerivedCompIso (abelianSheafPushforward.{u, v, w} s)
+    exact ((CategoryTheory.Functor.rightDerivedCompIso (abelianSheafPushforward.{u, v, w} s)
         (completedSheafSections s B) n).app 𝓖).symm ≪≫
-      (Functor.rightDerivedIsoOfNatIso (pushforwardCompSectionsIso.{u, v, w} s B) n).app 𝓖
+      (CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardCompSectionsIso.{u, v, w} s B) n).app 𝓖
   have hfun : IsZero ((completedAbelianSheafEquivalence.{u, v, w} s).functor.obj
       (((abelianSheafPushforward.{u, v, w} s).rightDerived n).obj 𝓖)) :=
     (Functor.isZero_iff _).2 key
@@ -404,7 +405,7 @@ def lerayPushforwardRightDerivedSectionsIso
   Stacks.Cohomology.RightDerivedEdgeIso.edgeAppIso (abelianSheafPushforward.{u, v, w} s)
       (Sheaf.Γ (completedChaoticTopology.{u, v, w} s) Ab.{max u v (w + 1)}) 𝓖 j
       (fun q hq _ => isZero_rightDerived_abelianSheafPushforward_of_surjective 𝓖 h𝓖 q hq) ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (gammaCompAbelianSheafPushforwardIso.{u, v, w} s) j).app 𝓖
 
 /-- **The Leray degeneration read as sheaf cohomology**: for an abelian sheaf `𝓖` on `𝒞` whose
@@ -689,3 +690,4 @@ theorem isIso_computesCohomologyMapsWholeSpaceSystemOfAbelianSurjective
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

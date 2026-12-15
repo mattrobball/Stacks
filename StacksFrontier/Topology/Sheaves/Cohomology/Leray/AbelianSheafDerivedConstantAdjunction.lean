@@ -225,7 +225,7 @@ the terminal open `⊤`. The right adjoint is not exact and is not claimed to be
 is, and `CategoryTheory.Adjunction.derived` asks exactness of neither. -/
 def derivedConstantAbelianSheafAdjunction :
     derivedConstantAbelianSheaf X ⊣ derivedSectionsUnbounded X ⊤ :=
-  (Adjunction.mapHomologicalComplexAdjunction
+  (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       (constantSheafAdj (Opens.grothendieckTopology X) AddCommGrpCat.{u}
         (T := (⊤ : Opens X)) isTerminalTop) (ComplexShape.up ℤ)).derived
     (HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.up ℤ))
@@ -240,7 +240,7 @@ theorem derivedConstantAbelianSheafAdjunction_unit_fac
     (derivedConstantAbelianSheafAdjunction X).unit.app (DerivedCategory.Q.obj K) ≫
         (derivedSectionsUnbounded X ⊤).map
           ((derivedConstantAbelianSheafFactors X).hom.app K) =
-      DerivedCategory.Q.map ((Adjunction.mapHomologicalComplexAdjunction
+      DerivedCategory.Q.map ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (constantSheafAdj (Opens.grothendieckTopology X) AddCommGrpCat.{u}
             (T := (⊤ : Opens X)) isTerminalTop) (ComplexShape.up ℤ)).unit.app K) ≫
         (derivedSectionsUnboundedUnit X ⊤).app

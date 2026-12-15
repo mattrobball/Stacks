@@ -109,6 +109,7 @@ that one.  What remains, and is deliberately not stated here under any weaker fo
 * [Stacks Project, Tag 07KH](https://stacks.math.columbia.edu/tag/07KH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -118,7 +119,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -282,3 +283,5 @@ theorem hasSurjectiveLevelRestrictions_wholeSpaceSystem
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

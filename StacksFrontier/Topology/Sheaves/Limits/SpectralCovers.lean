@@ -29,6 +29,7 @@ spaces of a quasi-compact open `Vⱼ` of a component.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace DirectedColimitOfSheaves
 
 universe v u
@@ -85,3 +86,4 @@ theorem hasFiniteCompactCofinalCovers_comapProj (j : J) (V : Opens (D.F.obj j))
   hasFiniteCompactCofinalCovers_of_isCompact _ (D.isCompact_comapProj j V hV)
 
 end SpectralDiagram
+end Stacks

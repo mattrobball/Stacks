@@ -19,6 +19,7 @@ the isomorphism.
   any ideal containing `I`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- If the map `R ⧸ I → S ⧸ I S` induced by a ring map `f : R → S` is bijective, then so is the
@@ -45,3 +46,4 @@ public theorem Ideal.quotientMap_bijective_of_le {R S : Type*} [CommRing R] [Com
     simpa using congrArg (Ideal.Quotient.factor (Ideal.map_mono hIK)) hr
 
 end
+end Stacks

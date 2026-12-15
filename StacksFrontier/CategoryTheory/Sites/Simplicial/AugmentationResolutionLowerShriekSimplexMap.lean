@@ -72,7 +72,7 @@ motive at.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.SimplicialSiteSituation
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
 universe u
@@ -143,35 +143,35 @@ end Stacks.CategoryTheory
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-open SemiRepresentable
+open _root_.Stacks.CategoryTheory.SemiRepresentable
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   (K : SimplicialObject (FormalCoproduct.{u} C)) [J.toCoverage.HasPullbacks]
 
 /-- **The transition of the restrictions of an abelian sheaf of the form `a_!W`, against the unit
 of `a_! ⊣ a^{-1}`.** -/
-theorem fiberTransitionAb_comp_restrictAb_map_augmentationUnit {m n : SimplexCategory}
-    (φ : m ⟶ n) (W : Sheaf (situation J K).totalTopology Ab.{u}) :
-    ((situation J K).fiberTransitionAb' φ).app W ≫
-        ((situation J K).restrictAb n).map
-          ((augmentationAbelianLowerShriekAdjunction J K).unit.app W) =
-      ((situation J K).transitionInverseImageAb φ).map
-          (((situation J K).restrictAb m).map
-            ((augmentationAbelianLowerShriekAdjunction J K).unit.app W)) ≫
-        (situationTransitionInverseImageAbIso J K φ).hom.app
-            (((situation J K).restrictAb m).obj
-              (((totalForget K).sheafPushforwardContinuous AddCommGrpCat.{u}
-                ((situation J K).totalTopology) J).obj
-                ((augmentationAbelianLowerShriek J K).obj W))) ≫
-          (augmentationTransitionRestrictionIso J K φ).hom.app
-            ((augmentationAbelianLowerShriek J K).obj W) := by
-  refine Eq.trans (((situation J K).fiberTransitionAb' φ).naturality
-    ((augmentationAbelianLowerShriekAdjunction J K).unit.app W)).symm ?_
-  exact congrArg (fun g => ((situation J K).transitionInverseImageAb φ).map
-      (((situation J K).restrictAb m).map
-        ((augmentationAbelianLowerShriekAdjunction J K).unit.app W)) ≫ g)
-    (fiberTransitionAb_augmentationTransitionRestrictionIso J K φ
-      ((augmentationAbelianLowerShriek J K).obj W))
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.fiberTransitionAb_comp_restrictAb_map_augmentationUnit {m n : SimplexCategory}
+    (φ : m ⟶ n) (W : Sheaf (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).totalTopology Ab.{u}) :
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).fiberTransitionAb' φ).app W ≫
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb n).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app W) =
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).transitionInverseImageAb φ).map
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb m).map
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app W)) ≫
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationTransitionInverseImageAbIso J K φ).hom.app
+            (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb m).obj
+              (((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalForget K).sheafPushforwardContinuous AddCommGrpCat.{u}
+                ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).totalTopology) J).obj
+                ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj W))) ≫
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj W) := by
+  refine Eq.trans (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).fiberTransitionAb' φ).naturality
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app W)).symm ?_
+  exact congrArg (fun g => ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).transitionInverseImageAb φ).map
+      (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb m).map
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app W)) ≫ g)
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.fiberTransitionAb_augmentationTransitionRestrictionIso J K φ
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj W))
 
 
 variable (G : Sheaf J Ab.{u})
@@ -182,120 +182,120 @@ variable {m n : ℕ} (φ : ⦋m⦌ ⟶ ⦋n⦌)
 
 /-- **The `φ`-labelled summand of the resolution of Stacks 0D78, read through the restrictions
 along the localization functors.** -/
-theorem componentSheafSummand_comp_restrictAb_map_degIso_slice :
-    componentSheafSummand' (situation J K)
-          ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-            (situationAugmentation J K)).obj G) φ ≫
-        ((situation J K).restrictAb ⦋n⦌).map
-          ((Augmentation.degIso' (situation J K) (Cat.of C) J (situationAugmentation J K) G m).hom ≫
-            (SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-                ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-                    (situationAugmentation J K) G ⦋m⦌).inv ≫
-                  (situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G) ≫
-              (augmentationAbelianLowerShriekAdjunction J K).unit.app
-                ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-                  (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                    ((situation J K).componentTopology ⦋m⦌) J).obj G))) =
-      (situationComponentInverseImageSliceIso J K ⦋n⦌).hom.app G ≫
-        (sliceAbelianRestrictionCompIso J K φ).inv.app G ≫
-          ((componentTransitionFunctor J K φ).sheafPushforwardContinuous AddCommGrpCat.{u}
-              ((situation J K).componentTopology ⦋n⦌)
-              ((situation J K).componentTopology ⦋m⦌)).map
-            ((((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-                (augmentationAbelianLowerShriekAdjunction J K)).unit.app
-              (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                ((situation J K).componentTopology ⦋m⦌) J).obj G)) ≫
-            (augmentationTransitionRestrictionIso J K φ).hom.app
-              ((augmentationAbelianLowerShriek J K).obj
-                ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-                  (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                    ((situation J K).componentTopology ⦋m⦌) J).obj G))) := by
-  have : IsIso (((situation J K).fiberTransitionAb' φ).app
-      ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-        (situationAugmentation J K)).obj G)) :=
-    isIso_fiberTransitionAb_app_of_isCartesianAbSheaf' (situation J K) _
-      (Augmentation.isCartesianAbSheaf_totalInverseImageAb (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G) φ
-  have hu := ((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.naturality
-    ((situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.componentSheafSummand_comp_restrictAb_map_degIso_slice :
+    componentSheafSummand' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+            (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G) φ ≫
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋n⦌).map
+          ((Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G m).hom ≫
+            (componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+                ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+                    (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋m⦌).inv ≫
+                  (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G) ≫
+              (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app
+                ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+                  (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) =
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋n⦌).hom.app G ≫
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.componentTransitionFunctor J K φ).sheafPushforwardContinuous AddCommGrpCat.{u}
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌)
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌)).map
+            ((((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+                (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app
+              (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)) ≫
+            (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj
+                ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+                  (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) := by
+  have : IsIso (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).fiberTransitionAb' φ).app
+      ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G)) :=
+    isIso_fiberTransitionAb_app_of_isCartesianAbSheaf' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) _
+      (Augmentation.isCartesianAbSheaf_totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G) φ
+  have hu := ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.naturality
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G)
   simp only [CategoryTheory.Functor.id_map, Functor.comp_map] at hu
-  have hnat := ((situation J K).fiberTransitionAb' φ).naturality
-    ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-      ((situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G))
+  have hnat := ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).fiberTransitionAb' φ).naturality
+    ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G))
   simp only [Functor.comp_map] at hnat
-  have hinner : ((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.app
-          (((situation J K).restrictAb ⦋m⦌).obj
-            ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-              (situationAugmentation J K)).obj G)) ≫
-        ((situation J K).restrictAb ⦋m⦌).map
-            ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-              ((situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G)) ≫
-          ((situation J K).restrictAb ⦋m⦌).map
-            ((augmentationAbelianLowerShriekAdjunction J K).unit.app
-              ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-                (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                  ((situation J K).componentTopology ⦋m⦌) J).obj G))) =
-      (situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
-        (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-            (augmentationAbelianLowerShriekAdjunction J K)).unit.app
-          (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-            ((situation J K).componentTopology ⦋m⦌) J).obj G) := by
-    have hcomp : (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-            (augmentationAbelianLowerShriekAdjunction J K)).unit.app
-          (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-            ((situation J K).componentTopology ⦋m⦌) J).obj G) =
-        ((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.app
-            (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-              ((situation J K).componentTopology ⦋m⦌) J).obj G) ≫
-          ((situation J K).restrictAb ⦋m⦌).map
-            ((augmentationAbelianLowerShriekAdjunction J K).unit.app
-              ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-                (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                  ((situation J K).componentTopology ⦋m⦌) J).obj G))) :=
+  have hinner : ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.app
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋m⦌).obj
+            ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+              (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G)) ≫
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋m⦌).map
+            ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G)) ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋m⦌).map
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app
+              ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+                (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                  ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) =
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
+        (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+            (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G) := by
+    have hcomp : (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+            (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G) =
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).unit.app
+            (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G) ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋m⦌).map
+            ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app
+              ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+                (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                  ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) :=
       Adjunction.comp_unit_app _ _ _
     rw [hcomp, ← reassoc_of% hu]
-  rw [← cancel_epi (((situation J K).fiberTransitionAb' φ).app
-    ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-      (situationAugmentation J K)).obj G))]
+  rw [← cancel_epi (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).fiberTransitionAb' φ).app
+    ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G))]
   refine Eq.trans (b :=
-    ((situation J K).transitionInverseImageAb φ).map
-        ((situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
-          (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-              (augmentationAbelianLowerShriekAdjunction J K)).unit.app
-            (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-              ((situation J K).componentTopology ⦋m⦌) J).obj G)) ≫
-      (situationTransitionInverseImageAbIso J K φ).hom.app
-          (((situation J K).restrictAb ⦋m⦌).obj
-            (((totalForget K).sheafPushforwardContinuous AddCommGrpCat.{u}
-              ((situation J K).totalTopology) J).obj
-              ((augmentationAbelianLowerShriek J K).obj
-                ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-                  (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                    ((situation J K).componentTopology ⦋m⦌) J).obj G))))) ≫
-        (augmentationTransitionRestrictionIso J K φ).hom.app
-          ((augmentationAbelianLowerShriek J K).obj
-            ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-              (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-                ((situation J K).componentTopology ⦋m⦌) J).obj G)))) ?_ ?_
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).transitionInverseImageAb φ).map
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+              (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app
+            (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)) ≫
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationTransitionInverseImageAbIso J K φ).hom.app
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋m⦌).obj
+            (((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalForget K).sheafPushforwardContinuous AddCommGrpCat.{u}
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).totalTopology) J).obj
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj
+                ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+                  (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))))) ≫
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj
+            ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+              (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+                ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))) ?_ ?_
   · rw [← Category.assoc,
-      ← componentSumFormulaLeg_comp_restrictAb_map_componentLowerShriekMap (situation J K)
-        ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-          (situationAugmentation J K)).obj G) φ,
+      ← componentSumFormulaLeg_comp_restrictAb_map_componentLowerShriekMap (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+        ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G) φ,
       Category.assoc, ← Functor.map_comp, ← Category.assoc,
       Augmentation.componentLowerShriekMap_comp_degIso_hom', ← Category.assoc, ← Functor.map_comp,
       Iso.hom_inv_id_assoc, componentSumFormulaLeg_app', Functor.map_comp, Category.assoc,
-      ← reassoc_of% hnat, fiberTransitionAb_comp_restrictAb_map_augmentationUnit,
+      ← reassoc_of% hnat, Stacks.CategoryTheory.SimplicialSemiRepresentable.fiberTransitionAb_comp_restrictAb_map_augmentationUnit,
       ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Category.assoc, hinner]
   · refine Eq.symm ?_
-    rw [reassoc_of% (fiberTransitionAb_situationComponentInverseImageSliceIso J K φ G),
-      reassoc_of% ((sliceAbelianRestrictionCompIso J K φ).hom_inv_id_app G),
+    rw [reassoc_of% (Stacks.CategoryTheory.SimplicialSemiRepresentable.fiberTransitionAb_situationComponentInverseImageSliceIso J K φ G),
+      reassoc_of% ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).hom_inv_id_app G),
       ← Functor.map_comp_assoc,
-      ← reassoc_of% ((situationTransitionInverseImageAbIso J K φ).hom.naturality
-        ((situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
-          (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-              (augmentationAbelianLowerShriekAdjunction J K)).unit.app
-            (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-              ((situation J K).componentTopology ⦋m⦌) J).obj G)))]
+      ← reassoc_of% ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationTransitionInverseImageAbIso J K φ).hom.naturality
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K ⦋m⦌).hom.app G ≫
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+              (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app
+            (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+              ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))]
     exact rfl
 
 end Goal
@@ -306,212 +306,212 @@ variable {m n : ℕ} (φ : ⦋m⦌ ⟶ ⦋n⦌)
 
 /-- **The comparison `r_{φ!}a_!g_{m!} ≅ a_!g_{n!}` is the conjugate of the comparison of the
 restrictions along the two factorizations of `j_n` through the total site.** -/
-theorem conjugateEquiv_symm_augmentationTransitionRestrictionIso :
-    (conjugateEquiv ((transitionAbelianLowerShriekAdjunction J K φ).comp (((situation J
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.conjugateEquiv_symm_augmentationTransitionRestrictionIso :
+    (conjugateEquiv ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).comp (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
       K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))) (((situation J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))) (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
           K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))).symm (augmentationTransitionRestrictionIso
-          J K φ).hom = (augmentationTransitionAbelianLowerShriekIso J K φ).inv :=
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))).symm (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso
+          J K φ).hom = (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionAbelianLowerShriekIso J K φ).inv :=
   (Equiv.symm_apply_eq _).mpr
-    (Adjunction.conjugateEquiv_leftAdjointCompIso_inv (transitionAbelianLowerShriekAdjunction J K φ)
-      (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)) (((situation J
+    (Adjunction.conjugateEquiv_leftAdjointCompIso_inv (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ)
+      (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)) (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
           K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)) (augmentationTransitionRestrictionIso J K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K
           φ)).symm
 
 /-- The transpose along `j_{n!} ⊣ j_n^{-1}` of the comparison `r_{φ!}a_!g_{m!} ≅ a_!g_{n!}`
 followed by a morphism is the transpose along `r_{φ!}a_!g_{m!} ⊣ a^{-1}g_m^{-1}r_φ^{-1}` of that
 morphism, corrected by the comparison of the restrictions. -/
-theorem homEquiv_augmentationTransitionAbelianLowerShriekIso_inv_comp
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_augmentationTransitionAbelianLowerShriekIso_inv_comp
     {Y : Sheaf J AddCommGrpCat.{u}}
-    (f : (augmentationAbelianLowerShriek J K).obj ((SimplicialSiteSituation.componentLowerShriekAb
-      (situation J K) ⦋m⦌).obj ((transitionAbelianLowerShriek J K φ).obj (((sliceForget K (op
+    (f : (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj ((componentLowerShriekAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).obj (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
       ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G))) ⟶ Y) :
-    (((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).homEquiv (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G))) ⟶ Y) :
+    (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).homEquiv (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) Y
-          ((augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) Y
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) ≫ f) =
-      ((transitionAbelianLowerShriekAdjunction J K φ).comp (((situation J
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) ≫ f) =
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).comp (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
         K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))).homEquiv (((sliceForget K (op
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))).homEquiv (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) Y f ≫
-          (augmentationTransitionRestrictionIso J K φ).hom.app Y := by
-  refine Eq.trans (congrArg (fun g => (((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).homEquiv (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) Y f ≫
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app Y := by
+  refine Eq.trans (congrArg (fun g => (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).homEquiv (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) Y (g ≫ f)) ?_)
-    (Stacks.CategoryTheory.homEquiv_conjugate ((transitionAbelianLowerShriekAdjunction J K φ).comp
-      (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))) (((situation J
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) Y (g ≫ f)) ?_)
+    (Stacks.CategoryTheory.homEquiv_conjugate ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).comp
+      (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))) (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
           K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)) (augmentationTransitionRestrictionIso J K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K
           φ).hom f)
-  exact congrArg (fun t => NatTrans.app t (((sliceForget K (op ⦋n⦌)).sheafPushforwardContinuous
+  exact congrArg (fun t => NatTrans.app t (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋n⦌)).sheafPushforwardContinuous
     AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G))
-    (conjugateEquiv_symm_augmentationTransitionRestrictionIso J K φ).symm
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G))
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.conjugateEquiv_symm_augmentationTransitionRestrictionIso J K φ).symm
 
 /-- The transpose along `j_{n!} ⊣ j_n^{-1}` of the `a_!`-image of a transpose along
 `g_{n!} ⊣ g_n^{-1}`, followed by the `a_!g_{m!}`-image of a morphism on the component of degree
 `m`. -/
-theorem homEquiv_map_lowerShriek_counit_comp :
-    (((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).homEquiv _ _
-        ((augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-          (situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_map_lowerShriek_counit_comp :
+    (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).homEquiv _ _
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of
           C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (situation J K)
-          ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-        (situationAugmentation J K)).obj G) φ ≫ ((situation J K).restrictAb ⦋n⦌).map
-          (Augmentation.degIso' (situation J K) (Cat.of C) J (situationAugmentation J K) G m).hom) ≫
-          ((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).counit.app
-          (Augmentation.resolutionTerm (situation J K) (Cat.of C) J (situationAugmentation J K) G
-          m)) ≫ (augmentationAbelianLowerShriek J K).map
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-          ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋m⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G) φ ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋n⦌).map
+          (Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G m).hom) ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).counit.app
+          (Augmentation.resolutionTerm (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G
+          m)) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+          ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋m⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋m⦌).hom.app G)))) =
-      ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (situation J K)
-          ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-        (situationAugmentation J K)).obj G) φ ≫ ((situation J K).restrictAb ⦋n⦌).map
-          (Augmentation.degIso' (situation J K) (Cat.of C) J (situationAugmentation J K) G m).hom) ≫
-          ((situation J K).restrictAb ⦋n⦌).map ((SimplicialSiteSituation.componentLowerShriekAb
-          (situation J K) ⦋m⦌).map ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of
+      ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G) φ ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋n⦌).map
+          (Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G m).hom) ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋n⦌).map ((componentLowerShriekAb
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of
           C) J
-        (situationAugmentation J K) G ⦋m⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
-          ⦋m⦌).hom.app G)) ≫ (augmentationAbelianLowerShriekAdjunction J K).unit.app
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj (((sliceForget K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋m⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
+          ⦋m⦌).hom.app G)) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K).unit.app
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K
           (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))) :=
-  Stacks.CategoryTheory.homEquiv_comp_map_counit_comp ((situation J
-    K).componentLowerShriekAbAdjunction' ⦋n⦌) (augmentationAbelianLowerShriekAdjunction J K)
-    ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (situation J K)
-          ((Augmentation.totalInverseImageAb (situation J K) (Cat.of C) J
-        (situationAugmentation J K)).obj G) φ ≫ ((situation J K).restrictAb ⦋n⦌).map
-          (Augmentation.degIso' (situation J K) (Cat.of C) J (situationAugmentation J K) G m).hom)
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-          ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋m⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) :=
+  Stacks.CategoryTheory.homEquiv_comp_map_counit_comp ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
+    K).componentLowerShriekAbAdjunction' ⦋n⦌) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)
+    ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ componentSheafSummand' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G) φ ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).restrictAb ⦋n⦌).map
+          (Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G m).hom)
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+          ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋m⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋m⦌).hom.app G)))
 
 /-- The transpose along `r_{φ!}a_!g_{m!} ⊣ a^{-1}g_m^{-1}r_φ^{-1}` of the `a_!g_{m!}`-image of the
 reindexing of `j_n^{-1}𝒢` into `r_φ^{-1}j_m^{-1}𝒢` followed by the counit of
 `r_{φ!} ⊣ r_φ^{-1}`. -/
-theorem homEquiv_transitionComp_map_lowerShriek_transition :
-    ((transitionAbelianLowerShriekAdjunction J K φ).comp (((situation J
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_transitionComp_map_lowerShriek_transition :
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).comp (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
       K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))).homEquiv _ _
-          ((augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-          (situation J K) ⦋m⦌).map ((transitionAbelianLowerShriek J K φ).map
-          ((sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫
-          (transitionAbelianLowerShriekAdjunction J K φ).counit.app (((sliceForget K (op
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))).homEquiv _ _
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)))) =
-      (sliceAbelianRestrictionCompIso J K φ).inv.app G ≫ ((componentTransitionFunctor J K
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))) =
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.componentTransitionFunctor J K
         φ).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) ((situation J K).componentTopology ⦋m⦌)).map
-          ((((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).unit.app (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌)).map
+          ((((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)) := by
-  refine Eq.trans (Stacks.CategoryTheory.homEquiv_comp_apply (transitionAbelianLowerShriekAdjunction
-    J K φ) (((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K))
-    ((augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-      (situation J K) ⦋m⦌).map ((transitionAbelianLowerShriek J K φ).map
-      ((sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫ (transitionAbelianLowerShriekAdjunction J
-      K φ).counit.app (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
-  refine Eq.trans (congrArg ((transitionAbelianLowerShriekAdjunction J K φ).homEquiv _ _)
-    (Stacks.CategoryTheory.homEquiv_left_adjoint_map (((situation J
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)) := by
+  refine Eq.trans (Stacks.CategoryTheory.homEquiv_comp_apply (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction
+    J K φ) (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K))
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J
+      K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
+  refine Eq.trans (congrArg ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).homEquiv _ _)
+    (Stacks.CategoryTheory.homEquiv_left_adjoint_map (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
       K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)) ((transitionAbelianLowerShriek J K φ).map
-          ((sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫
-          (transitionAbelianLowerShriekAdjunction J K φ).counit.app (((sliceForget K (op
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)) ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)))) ?_
-  refine Eq.trans (congrArg ((transitionAbelianLowerShriekAdjunction J K φ).homEquiv _ _)
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))) ?_
+  refine Eq.trans (congrArg ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).homEquiv _ _)
     (Category.assoc _ _ _)) ?_
-  refine Eq.trans (Adjunction.homEquiv_naturality_left (transitionAbelianLowerShriekAdjunction J K
-    φ) ((sliceAbelianRestrictionCompIso J K φ).inv.app G) _) ?_
-  exact congrArg (fun g => (sliceAbelianRestrictionCompIso J K φ).inv.app G ≫ g)
-    (Stacks.CategoryTheory.homEquiv_counit_app_comp (transitionAbelianLowerShriekAdjunction J K φ)
-      ((((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).unit.app (((sliceForget K (op
+  refine Eq.trans (Adjunction.homEquiv_naturality_left (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K
+    φ) ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G) _) ?_
+  exact congrArg (fun g => (Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G ≫ g)
+    (Stacks.CategoryTheory.homEquiv_counit_app_comp (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ)
+      ((((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)))
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))
 
 /-- The transpose along `j_{n!} ⊣ j_n^{-1}` of the right-hand side of the simplex-map
 comparison. -/
-theorem homEquiv_map_lowerShriek_augmentationTransition :
-    (((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).homEquiv
-          ((Augmentation.componentInverseImageAb (situation J K) (Cat.of C) J
-          (situationAugmentation J K) ⦋n⦌).obj G) ((augmentationAbelianLowerShriek J K).obj
-            ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj (((sliceForget
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_map_lowerShriek_augmentationTransition :
+    (((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).homEquiv
+          ((Augmentation.componentInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) ⦋n⦌).obj G) ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj
+            ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget
             K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)))
-        ((augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-          (situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of
           C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
-          ⦋n⦌).hom.app G))) ≫ (augmentationTransitionAbelianLowerShriekIso J K φ).inv.app
-          (((sliceForget K (op ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (augmentationAbelianLowerShriek J K).map
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-          ((transitionAbelianLowerShriek J K φ).map ((sliceAbelianRestrictionCompIso J K φ).inv.app
-          G) ≫ (transitionAbelianLowerShriekAdjunction J K φ).counit.app (((sliceForget K (op
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
+          ⦋n⦌).hom.app G))) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionAbelianLowerShriekIso J K φ).inv.app
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app
+          G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G)))) =
-      ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
-          ⦋n⦌).hom.app G)) ≫ ((sliceAbelianRestrictionCompIso J K φ).inv.app G ≫
-          ((componentTransitionFunctor J K φ).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) ((situation J K).componentTopology ⦋m⦌)).map
-          ((((situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).unit.app (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G)))) =
+      ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
+          ⦋n⦌).hom.app G)) ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G ≫
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.componentTransitionFunctor J K φ).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌)).map
+          ((((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋m⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).unit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))) ≫
-        (augmentationTransitionRestrictionIso J K φ).hom.app ((augmentationAbelianLowerShriek J
-          K).obj ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).obj
-          (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))) := by
-  refine Eq.trans (Stacks.CategoryTheory.homEquiv_comp_naturality_left ((situation J
-    K).componentLowerShriekAbAdjunction' ⦋n⦌) (augmentationAbelianLowerShriekAdjunction J K)
-    ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) ≫
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J
+          K).obj ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj
+          (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) := by
+  refine Eq.trans (Stacks.CategoryTheory.homEquiv_comp_naturality_left ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J
+    K).componentLowerShriekAbAdjunction' ⦋n⦌) (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)
+    ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋n⦌).hom.app G))
-    ((augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((sliceForget K (op
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
       ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (augmentationAbelianLowerShriek J K).map
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-          ((transitionAbelianLowerShriek J K φ).map ((sliceAbelianRestrictionCompIso J K φ).inv.app
-          G) ≫ (transitionAbelianLowerShriekAdjunction J K φ).counit.app (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app
+          G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
-  refine congrArg (fun g => ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
+  refine congrArg (fun g => ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋n⦌).hom.app G)) ≫ g) ?_
-  refine Eq.trans (homEquiv_augmentationTransitionAbelianLowerShriekIso_inv_comp J K G φ
-    ((augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-      (situation J K) ⦋m⦌).map ((transitionAbelianLowerShriek J K φ).map
-      ((sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫ (transitionAbelianLowerShriekAdjunction J
-      K φ).counit.app (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
-  exact congrArg (fun g => g ≫ (augmentationTransitionRestrictionIso J K φ).hom.app
-    ((augmentationAbelianLowerShriek J K).obj ((SimplicialSiteSituation.componentLowerShriekAb
-    (situation J K) ⦋m⦌).obj (((sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))))
-    (homEquiv_transitionComp_map_lowerShriek_transition J K G φ)
+  refine Eq.trans (Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_augmentationTransitionAbelianLowerShriekIso_inv_comp J K G φ
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J
+      K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))))) ?_
+  exact congrArg (fun g => g ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionRestrictionIso J K φ).hom.app
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).obj ((componentLowerShriekAb
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).obj (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))))
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_transitionComp_map_lowerShriek_transition J K G φ)
 
 /-- **The simplex maps of the resolution of Stacks 0D78 after extension by zero along the
 augmentation.** For a simplex map `φ : ⦋m⦌ ⟶ ⦋n⦌` the `a_!`-image of the structure map of the
@@ -532,38 +532,38 @@ with the complex of Stacks 01GE needs.
 Both sides are morphisms out of `a_!g_{n!}(a_n^{-1}𝒢)`, so they are equal as soon as their
 transposes along `j_{n!} ⊣ j_n^{-1}` are, and those are
 `homEquiv_map_lowerShriek_counit_comp` and `homEquiv_map_lowerShriek_augmentationTransition`. -/
-theorem map_degIso_inv_comp_barSimplicial_map_comp_degIso_hom_slice :
-    (augmentationAbelianLowerShriek J K).map
-          ((Augmentation.degIso' (situation J K) (Cat.of C) J (situationAugmentation J K) G n).inv ≫
-            ((barSimplicial' (situation J K)).obj ((Augmentation.totalInverseImageAb (situation J K)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.map_degIso_inv_comp_barSimplicial_map_comp_degIso_hom_slice :
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map
+          ((Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G n).inv ≫
+            ((barSimplicial' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)).obj ((Augmentation.totalInverseImageAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
               (Cat.of C) J
-        (situationAugmentation J K)).obj G)).map φ.op ≫ (Augmentation.degIso' (situation J K)
-          (Cat.of C) J (situationAugmentation J K) G m).hom) ≫
-        (augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-          (situation J K) ⦋m⦌).map ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).obj G)).map φ.op ≫ (Augmentation.degIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G m).hom) ≫
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+          (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of
           C) J
-        (situationAugmentation J K) G ⦋m⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋m⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋m⦌).hom.app G))) =
-      (augmentationAbelianLowerShriek J K).map ((SimplicialSiteSituation.componentLowerShriekAb
-        (situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C)
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map ((componentLowerShriekAb
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋n⦌).map ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C)
         J
-        (situationAugmentation J K) G ⦋n⦌).inv ≫ ((situationComponentInverseImageSliceIso J K
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situationComponentInverseImageSliceIso J K
           ⦋n⦌).hom.app G))) ≫
-        (augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((sliceForget K (op
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationTransitionAbelianLowerShriekIso J K φ).inv.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋n⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (augmentationAbelianLowerShriek J K).map
-          ((SimplicialSiteSituation.componentLowerShriekAb (situation J K) ⦋m⦌).map
-          ((transitionAbelianLowerShriek J K φ).map ((sliceAbelianRestrictionCompIso J K φ).inv.app
-          G) ≫ (transitionAbelianLowerShriekAdjunction J K φ).counit.app (((sliceForget K (op
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋n⦌) J).obj G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriek J K).map
+          ((componentLowerShriekAb (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) ⦋m⦌).map
+          ((Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriek J K φ).map ((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceAbelianRestrictionCompIso J K φ).inv.app
+          G) ≫ (Stacks.CategoryTheory.SimplicialSemiRepresentable.transitionAbelianLowerShriekAdjunction J K φ).counit.app (((Stacks.CategoryTheory.SimplicialSemiRepresentable.sliceForget K (op
           ⦋m⦌)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        ((situation J K).componentTopology ⦋m⦌) J).obj G))) := by
-  refine ((((situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
-        (augmentationAbelianLowerShriekAdjunction J K)).homEquiv _ _).injective ?_
+        ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentTopology ⦋m⦌) J).obj G))) := by
+  refine ((((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K).componentLowerShriekAbAdjunction' ⦋n⦌).comp
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentationAbelianLowerShriekAdjunction J K)).homEquiv _ _).injective ?_
   rw [Augmentation.degIso_inv_comp_barSimplicial_map_comp_degIso_hom,
-    homEquiv_map_lowerShriek_counit_comp, homEquiv_map_lowerShriek_augmentationTransition]
-  have h := congrArg ((componentRestrictionAbInverseImageIso' (situation J K) (Cat.of C) J
-    (situationAugmentation J K) G ⦋n⦌).inv ≫ ·)
-    (componentSheafSummand_comp_restrictAb_map_degIso_slice J K G φ)
+    Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_map_lowerShriek_counit_comp, Stacks.CategoryTheory.SimplicialSemiRepresentable.homEquiv_map_lowerShriek_augmentationTransition]
+  have h := congrArg ((componentRestrictionAbInverseImageIso' (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K) (Cat.of C) J
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K) G ⦋n⦌).inv ≫ ·)
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.componentSheafSummand_comp_restrictAb_map_degIso_slice J K G φ)
   simpa only [Category.assoc, Functor.map_comp] using h
 
 end SimplexMap

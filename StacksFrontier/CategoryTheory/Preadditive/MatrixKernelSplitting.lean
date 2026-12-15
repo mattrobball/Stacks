@@ -30,14 +30,16 @@ corresponding morphism, and this kernel is preserved by every additive functor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory.Limits
 
 universe v u w
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C] (O : C)
-  {R : Type w} [CommRing R] (ψ : R →+* End O)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [HasFiniteBiproducts C] (O : C)
+  {R : Type w} [CommRing R] (ψ : R →+* CategoryTheory.End O)
 
 /-- The `n`-fold biproduct `O^n`. -/
 abbrev freeObjMatrixKernelSplitting (n : ℕ) : C := ⨁ fun _ : Fin n => O
@@ -64,7 +66,7 @@ theorem matrixHom_ext_matrixKernelSplitting {m n : ℕ}
     (h : ∀ j i, biproduct.ι _ j ≫ f ≫ biproduct.π _ i = biproduct.ι _ j ≫ g ≫ biproduct.π _ i) :
     f = g :=
   biproduct.hom_ext' _ _ fun j => biproduct.hom_ext _ _ fun i => by
-    simpa only [Category.assoc] using h j i
+    simpa only [CategoryTheory.Category.assoc] using h j i
 
 /-- **Matrix multiplication is composition**, in the opposite order. -/
 theorem matrixHom_mul_matrixKernelSplitting {l m n : ℕ} (M : Matrix (Fin l) (Fin m) R)
@@ -72,20 +74,20 @@ theorem matrixHom_mul_matrixKernelSplitting {l m n : ℕ} (M : Matrix (Fin l) (F
     matrixHomMatrixKernelSplitting O ψ (M * N) =
       matrixHomMatrixKernelSplitting O ψ N ≫ matrixHomMatrixKernelSplitting O ψ M := by
   refine matrixHom_ext_matrixKernelSplitting fun j i => ?_
-  rw [ι_matrixHom_π_matrixKernelSplitting, Matrix.mul_apply, map_sum, End.sum_asHom, Category.assoc,
-    ← Category.assoc, matrixHomMatrixKernelSplitting, biproduct.ι_matrix,
+  rw [ι_matrixHom_π_matrixKernelSplitting, Matrix.mul_apply, map_sum, CategoryTheory.End.sum_asHom, CategoryTheory.Category.assoc,
+    ← CategoryTheory.Category.assoc, matrixHomMatrixKernelSplitting, biproduct.ι_matrix,
     matrixHomMatrixKernelSplitting, biproduct.matrix_π, biproduct.lift_desc]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [map_mul, End.mul_asHom]
+  rw [map_mul, CategoryTheory.End.mul_asHom]
 
 /-- The identity matrix gives the identity morphism. -/
 theorem matrixHom_one_matrixKernelSplitting {n : ℕ} :
     matrixHomMatrixKernelSplitting O ψ (1 : Matrix (Fin n) (Fin n) R) = 𝟙 _ := by
   refine matrixHom_ext_matrixKernelSplitting fun j i => ?_
-  rw [ι_matrixHom_π_matrixKernelSplitting, Category.id_comp, biproduct.ι_π, Matrix.one_apply]
+  rw [ι_matrixHom_π_matrixKernelSplitting, CategoryTheory.Category.id_comp, biproduct.ι_π, Matrix.one_apply]
   by_cases h : i = j
   · subst h
-    simp [End.one_asHom]
+    simp [CategoryTheory.End.one_asHom]
   · rw [ite_eq_right h, dite_eq_right (Ne.symm h), map_zero]
     rfl
 
@@ -100,7 +102,7 @@ theorem matrixHom_add_matrixKernelSplitting {m n : ℕ} (M N : Matrix (Fin m) (F
     matrixHomMatrixKernelSplitting O ψ (M + N) =
       matrixHomMatrixKernelSplitting O ψ M + matrixHomMatrixKernelSplitting O ψ N := by
   refine matrixHom_ext_matrixKernelSplitting fun j i => ?_
-  simp [Preadditive.add_comp, Preadditive.comp_add]
+  simp [CategoryTheory.Preadditive.add_comp, CategoryTheory.Preadditive.comp_add]
 
 /-- A matrix is determined by its morphism when `ψ` is injective. -/
 theorem matrixHom_injective_matrixKernelSplitting (hψ : Function.Injective ψ) {m n : ℕ} :
@@ -110,7 +112,7 @@ theorem matrixHom_injective_matrixKernelSplitting (hψ : Function.Injective ψ) 
   apply hψ
   have := ι_matrixHom_π_matrixKernelSplitting (ψ := ψ) M j i
   rw [h, ι_matrixHom_π_matrixKernelSplitting] at this
-  exact End.homEquiv.injective this.symm
+  exact CategoryTheory.End.homEquiv.injective this.symm
 
 /-- **A free kernel splitting gives a kernel.** If `V U = 1`, `A U = 0` and `W A + U V = 1`, then
 `U : O^r ⟶ O^n` is a kernel of `A : O^n ⟶ O^m`. -/
@@ -120,13 +122,13 @@ def isLimitKernelForkOfSplittingMatrixKernelSplitting {K P Q : C} {u : K ⟶ P} 
     IsLimit (KernelFork.ofι u h₂) :=
   KernelFork.IsLimit.ofι _ _ (fun x _ => x ≫ v)
     (fun x hx => by
-      rw [Category.assoc, ← add_zero (x ≫ v ≫ u), ← zero_comp (f := w), ← hx, Category.assoc,
-        ← Preadditive.comp_add, add_comm, h₃, Category.comp_id])
-    (fun x hx m hm => by rw [← hm, Category.assoc, h₁, Category.comp_id])
+      rw [CategoryTheory.Category.assoc, ← add_zero (x ≫ v ≫ u), ← zero_comp (f := w), ← hx, CategoryTheory.Category.assoc,
+        ← CategoryTheory.Preadditive.comp_add, add_comm, h₃, CategoryTheory.Category.comp_id])
+    (fun x hx m hm => by rw [← hm, CategoryTheory.Category.assoc, h₁, CategoryTheory.Category.comp_id])
 
 /-- **An additive functor preserves the kernel of a free kernel splitting**: the three identities
 survive. -/
-def isLimitMapKernelForkOfSplittingMatrixKernelSplitting {D : Type*} [Category D] [Preadditive D]
+def isLimitMapKernelForkOfSplittingMatrixKernelSplitting {D : Type*} [CategoryTheory.Category D] [CategoryTheory.Preadditive D]
     (F : C ⥤ D)
     [F.Additive] {K P Q : C} {u : K ⟶ P} {v : P ⟶ K} {w : Q ⟶ P} {d : P ⟶ Q}
     (h₁ : u ≫ v = 𝟙 K) (h₂ : u ≫ d = 0) (h₃ : d ≫ w + v ≫ u = 𝟙 P) :
@@ -139,10 +141,10 @@ def isLimitMapKernelForkOfSplittingMatrixKernelSplitting {D : Type*} [Category D
 /-- **A free kernel splitting of `A` makes `O^r` a kernel of the morphism of `A`**, through the
 morphism of the first matrix of the splitting; any additive functor preserves it. -/
 theorem exists_isLimit_kernelFork_of_hasFreeKernelSplitting_matrixKernelSplitting {m n r : ℕ}
-    {A : Matrix (Fin m) (Fin n) R} (h : A.HasFreeKernelSplittingKernelRankStratum r) :
+    {A : Matrix (Fin m) (Fin n) R} (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A r)) :
     ∃ (u : freeObjMatrixKernelSplitting O r ⟶ freeObjMatrixKernelSplitting O n)
       (hu : u ≫ matrixHomMatrixKernelSplitting O ψ A = 0),
-      ∀ {D : Type u} [Category.{v} D] [Preadditive D] (F : C ⥤ D) [F.Additive],
+      ∀ {D : Type u} [CategoryTheory.Category.{v} D] [CategoryTheory.Preadditive D] (F : C ⥤ D) [F.Additive],
         Nonempty (IsLimit (KernelFork.ofι (f := F.map (matrixHomMatrixKernelSplitting O ψ A))
           (F.map u) (by rw [← F.map_comp, hu, F.map_zero]))) := by
   obtain ⟨U, V, W, h₁, h₂, h₃⟩ := h
@@ -162,13 +164,13 @@ theorem exists_matrixHom_eq_matrixKernelSplitting (hψ : Function.Surjective ψ)
     (f : freeObjMatrixKernelSplitting O n ⟶ freeObjMatrixKernelSplitting O m) :
     ∃ M : Matrix (Fin m) (Fin n) R, matrixHomMatrixKernelSplitting O ψ M = f := by
   choose c hc using fun (i : Fin m) (j : Fin n) =>
-    hψ (End.of (biproduct.ι (fun _ : Fin n => O) j ≫ f ≫ biproduct.π (fun _ : Fin m => O) i))
+    hψ (CategoryTheory.End.of (biproduct.ι (fun _ : Fin n => O) j ≫ f ≫ biproduct.π (fun _ : Fin m => O) i))
   exact ⟨Matrix.of c, matrixHom_ext_matrixKernelSplitting fun j i => by
     rw [ι_matrixHom_π_matrixKernelSplitting, Matrix.of_apply, hc]⟩
 
 /-- **A monomorphism `O^r ⟶ O^n` has injective matrix**, when `ψ : R → End O` is injective. -/
 theorem injective_mulVec_of_mono_matrixKernelSplitting (hψ : Function.Injective ψ) {n r : ℕ}
-    (J : Matrix (Fin n) (Fin r) R) [Mono (matrixHomMatrixKernelSplitting O ψ J)] :
+    (J : Matrix (Fin n) (Fin r) R) [CategoryTheory.Mono (matrixHomMatrixKernelSplitting O ψ J)] :
     Function.Injective J.mulVec := by
   intro x y hxy
   let X : Matrix (Fin r) (Fin 1) R := Matrix.of fun i _ => x i
@@ -178,7 +180,7 @@ theorem injective_mulVec_of_mono_matrixKernelSplitting (hψ : Function.Injective
     have := congrFun hxy i
     simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct, X, Y] using this
   have hm : matrixHomMatrixKernelSplitting O ψ X = matrixHomMatrixKernelSplitting O ψ Y := by
-    rw [← cancel_mono (matrixHomMatrixKernelSplitting O ψ J),
+    rw [← CategoryTheory.cancel_mono (matrixHomMatrixKernelSplitting O ψ J),
       ← matrixHom_mul_matrixKernelSplitting, ← matrixHom_mul_matrixKernelSplitting, hXY]
   have := matrixHom_injective_matrixKernelSplitting hψ hm
   funext i
@@ -194,7 +196,7 @@ theorem mul_eq_zero_of_matrixHom_comp_matrixKernelSplitting (hψ : Function.Inje
 
 section Functor
 
-variable {D : Type*} [Category D] [Preadditive D] [HasFiniteBiproducts D] (F : C ⥤ D)
+variable {D : Type*} [CategoryTheory.Category D] [CategoryTheory.Preadditive D] [HasFiniteBiproducts D] (F : C ⥤ D)
   [F.Additive] {O' : D} (e : F.obj O ≅ O')
 
 /-- An additive functor carries `O^n` to `O'^n` when it carries `O` to `O'`. -/
@@ -205,7 +207,7 @@ def freeObjMapIsoMatrixKernelSplitting (n : ℕ) :
 /-- **An additive functor carries the morphism of a matrix to the morphism of the image
 matrix**, for any ring map `θ` compatible with conjugation by `e`. -/
 theorem freeObjMapIso_inv_map_matrixHom_matrixKernelSplitting {R' : Type*} [CommRing R']
-    (ψ' : R' →+* End O')
+    (ψ' : R' →+* CategoryTheory.End O')
     (θ : R →+* R') (hθ : ∀ a, (ψ' (θ a)).asHom = e.inv ≫ F.map (ψ a).asHom ≫ e.hom)
     {m n : ℕ} (M : Matrix (Fin m) (Fin n) R) :
     (freeObjMapIsoMatrixKernelSplitting F e n).inv ≫
@@ -214,8 +216,8 @@ theorem freeObjMapIso_inv_map_matrixHom_matrixKernelSplitting {R' : Type*} [Comm
       matrixHomMatrixKernelSplitting O' ψ' (M.map θ) := by
   have key := Functor.mapBiproduct_inv_map_matrix F
     (fun (j : Fin n) (i : Fin m) => (ψ (M i j)).asHom)
-  simp only [freeObjMapIsoMatrixKernelSplitting, Iso.trans_inv, Iso.trans_hom, biproduct.mapIso_inv,
-    biproduct.mapIso_hom, Category.assoc, matrixHomMatrixKernelSplitting]
+  simp only [freeObjMapIsoMatrixKernelSplitting, CategoryTheory.Iso.trans_inv, CategoryTheory.Iso.trans_hom, biproduct.mapIso_inv,
+    biproduct.mapIso_hom, CategoryTheory.Category.assoc, matrixHomMatrixKernelSplitting]
   rw [reassoc_of% key]
   refine biproduct.hom_ext' _ _ fun j => biproduct.hom_ext _ _ fun i => ?_
   simp [hθ]
@@ -224,7 +226,7 @@ end Functor
 
 section Central
 
-variable (η : End (𝟭 C)) {x : R} (hη : η.asHom.app O = (ψ x).asHom)
+variable (η : CategoryTheory.End (𝟭 C)) {x : R} (hη : η.asHom.app O = (ψ x).asHom)
 include hη
 
 /-- **An endomorphism of the identity functor acting on `O` as `ψ x` acts on `O^n` as the scalar
@@ -250,7 +252,7 @@ theorem app_kernel_matrixHom_eq_zero_matrixKernelSplitting {m n : ℕ} {A : Matr
     [HasKernel (matrixHomMatrixKernelSplitting O ψ A)] {N : Matrix (Fin n) (Fin m) R}
     (hN : N * A = x • (1 : Matrix (Fin n) (Fin n) R)) :
     η.asHom.app (kernel (matrixHomMatrixKernelSplitting O ψ A)) = 0 := by
-  rw [← cancel_mono (kernel.ι (matrixHomMatrixKernelSplitting O ψ A)), zero_comp]
+  rw [← CategoryTheory.cancel_mono (kernel.ι (matrixHomMatrixKernelSplitting O ψ A)), zero_comp]
   have hnat : η.asHom.app (kernel (matrixHomMatrixKernelSplitting O ψ A)) ≫
         kernel.ι (matrixHomMatrixKernelSplitting O ψ A) =
       kernel.ι (matrixHomMatrixKernelSplitting O ψ A) ≫
@@ -262,3 +264,4 @@ theorem app_kernel_matrixHom_eq_zero_matrixKernelSplitting {m n : ℕ} {A : Matr
 end Central
 
 end CategoryTheory
+end Stacks

@@ -42,6 +42,7 @@ submodule, which is what lets a prime filtration reduce the statement to the cas
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe uR uA uB uM uN
@@ -585,3 +586,4 @@ theorem Module.exists_flat_localizedModule_coker
     (IsLocalizedModule.isBaseChange (Submonoid.powers f) (Localization.Away f)
       (LocalizedModule.mkLinearMap (Submonoid.powers f)
         (N ⧸ LinearMap.range (φ.restrictScalars R)))).equiv.symm
+end Stacks

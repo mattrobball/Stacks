@@ -128,7 +128,7 @@ open Stacks.Cohomology.GlobalKunneth (baseSections tensorBase)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cech.ModuleCupProduct (CoeffRing totalCechComplexFunctorA)
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
 open scoped CategoryTheory.Prod
 
 universe u
@@ -142,11 +142,11 @@ attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 complex**, for complexes `X`, `Y`, `Z` of `R`-modules and a cochain map
 `Tot(X ⊗_R Y) ⟶ Z`.  The source of `cup` is written with `Stacks.Cech.CupProduct.tensorModules`,
 the spelling of the Čech cup product of [Stacks, Tag 07MB] and of the naive cup product. -/
-def canonicalDerivedToTensorComp (R : Type u) [CommRing R]
+def _root_.Stacks.CochainComplex.DerivedTensor.ToTotal.canonicalDerivedToTensorComp (R : Type u) [CommRing R]
     (X Y Z : CochainComplex (ModuleCat.{u} R) ℤ)
     (cup : HomologicalComplex.mapBifunctor X Y (Stacks.Cech.CupProduct.tensorModules R) (up ℤ) ⟶
       Z) :
-    (Functor.uncurry.obj (CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor R)).obj
+    (Functor.uncurry.obj (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProductFunctor R)).obj
         (DerivedCategory.Q.obj X, DerivedCategory.Q.obj Y) ⟶ DerivedCategory.Q.obj Z :=
   (canonicalDerivedToTensorNatTrans R).app (X, Y) ≫ DerivedCategory.Q.map cup
 
@@ -154,7 +154,7 @@ end CochainComplex.DerivedTensor.ToTotal
 
 namespace Stacks.Cech.CupProductSquare
 
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp)
 
 attribute [local instance] HasDerivedCategory.standard
 

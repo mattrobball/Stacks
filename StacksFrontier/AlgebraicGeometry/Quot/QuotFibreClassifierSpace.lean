@@ -34,17 +34,19 @@ of the 2-fibre product.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace HomSituation
 
@@ -58,13 +60,13 @@ theorem epi_toModuleHom_moduleHomOver_map {T : s.SchemesOver} {Z : Over s.X}
     (hw : Epi w) :
     Epi (s.toModuleHom (ConcreteCategory.hom ((moduleHomOver hc s.F s.G).map m) w)) := by
   have e : s.toModuleHom (ConcreteCategory.hom ((moduleHomOver hc s.F s.G).map m) w) =
-      Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w := by
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w := by
     rw [moduleHomOver_map]
     rfl
   have := Functor.preservesEpimorphisms_of_adjunction
     (modulePullbackAdjunction B S hS m.unop.left)
-  have h2 : Epi (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w) :=
-    (Functor.epi_conjHom_iff _ _).2 (Functor.map_epi _ _)
+  have h2 : Epi (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w) :=
+    (CategoryTheory.Functor.epi_conjHom_iff _ _).2 (Functor.map_epi _ _)
   rw [e]
   exact h2
 
@@ -75,7 +77,7 @@ theorem epi_of_epi_toModuleHom_moduleHomOver_map {T : s.SchemesOver} {Z : Over s
     (hw : Epi (s.toModuleHom (ConcreteCategory.hom ((moduleHomOver hc s.F s.G).map m) w))) :
     Epi w := by
   have e : s.toModuleHom (ConcreteCategory.hom ((moduleHomOver hc s.F s.G).map m) w) =
-      Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w := by
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)) w := by
     rw [moduleHomOver_map]
     rfl
   rw [e] at hw
@@ -99,7 +101,7 @@ theorem epi_pullMapOf {T' T : SchemesOver D.Y} (h : T' ⟶ T)
   rw [pullMapOf_def]
   have := Functor.preservesEpimorphisms_of_adjunction
     (modulePullbackAdjunction B S hS (D.relativeMap h))
-  exact epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison h).app D.F) _ (asIso α)
+  exact CategoryTheory.epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison h).app D.F) _ (asIso α)
     (Functor.map_epi _ _)
 
 /-- The homomorphism of inverse images attached to a surjection is a surjection. -/
@@ -109,7 +111,7 @@ theorem epi_homOfPullMap {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (ψ : (modulePullback B S hS (D.relativeMap h)).obj G ≅ M)
     (v : D.baseChangeModule T' ⟶ M) (hv : Epi v) : Epi (D.homOfPullMap h ψ v) := by
   rw [homOfPullMap_def]
-  exact epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison h).app D.F).symm v ψ.symm hv
+  exact CategoryTheory.epi_iso_hom_comp_comp_iso_hom ((D.baseChangeComparison h).app D.F).symm v ψ.symm hv
 
 variable {V : BigFppfOver B S hS}
   (y : (Stack.schemeFibredCategory B S hS V).val ⥤ᵇ D.toCoherentSituation.coherentCFG.val)
@@ -167,7 +169,7 @@ theorem fibreMapHom_base_left {P' P : (D.fibreProduct y).val.obj} (m : P' ⟶ P)
   have h' : (D.fibreMapHom y m.a).base.left =
       eqToHom (Functor.congr_obj y.w P'.x) ≫ m.a.left ≫
         eqToHom (Functor.congr_obj y.w P.x).symm := Functor.congr_hom y.w m.a
-  rw [h', TwoFibreProductOver.Hom.hbase_eq m]
+  rw [h', CategoryTheory.TwoFibreProductOver.Hom.hbase_eq m]
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
   rfl
 
@@ -248,3 +250,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,11 +64,11 @@ so its global sections are a quotient of the cokernel of `σ₀`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open InverseSequence Stacks.AdicSystem Stacks.Algebraization
+open _root_.Stacks.InverseSequence Stacks.AdicSystem Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -130,7 +130,7 @@ private theorem isCoherentAdicSystem_adicQuotientTower_comp_affineTilde
       (adicQuotientMap_surjective I N (Nat.le_succ n)) (ker_adicQuotientMap_succ I N n)
     exact ⟨e, he⟩
 
-variable [IsNoetherian W]
+variable [AlgebraicGeometry.IsNoetherian W]
 
 /-- **A module-level adic replacement on an affine scheme lifts to `Coh(W, 𝒥)`.** Let `W` be a
 Noetherian affine scheme, `𝒥` an ideal sheaf on `W` with global ideal `I`, `(ℱₙ)` an object of
@@ -149,17 +149,17 @@ The object is `𝒩ₙ = (M/I^{n+1}M)^~`, and `e` and `σ` are the unique lifts 
 composed with the unit `M/I^{n+1}M ≅ Γ(W, 𝒩ₙ)`. -/
 public theorem exists_coherentAdicSystem_of_affineAdicReplacement
     (J : W.IdealSheafData) (F : CoherentAdicSystems J) (P : ℕᵒᵖ ⥤ W.Modules)
-    [∀ n, (P.obj n).IsCoherent] (τ : F.obj ⟶ P)
+    [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (τ : F.obj ⟶ P)
     (M : Type u) [AddCommGroup M] [Module Γ(W, ⊤) M]
     (hfin : ∀ n : ℕ, Module.Finite Γ(W, ⊤)
       (M ⧸ (J.ideal ⟨⊤, isAffineOpen_top W⟩ ^ (n + 1) • (⊤ : Submodule Γ(W, ⊤) M))))
-    (e₀ : ProIso (P ⋙ moduleGlobalSections W)
+    (e₀ : ProIso (P ⋙ AlgebraicGeometry.moduleGlobalSections W)
       (adicQuotientTower (J.ideal ⟨⊤, isAffineOpen_top W⟩) M))
-    (σ₀ : (F.obj ⋙ moduleGlobalSections W) ⟶
+    (σ₀ : (F.obj ⋙ AlgebraicGeometry.moduleGlobalSections W) ⟶
       adicQuotientTower (J.ideal ⟨⊤, isAffineOpen_top W⟩) M)
     (hσ₀ : ∀ n : ℕ,
-      (moduleGlobalSections W).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
-        (moduleGlobalSections W).map
+      (AlgebraicGeometry.moduleGlobalSections W).map (τ.app (op (e₀.α n))) ≫ e₀.φ n =
+        (AlgebraicGeometry.moduleGlobalSections W).map
           (F.obj.map (homOfLE (e₀.αle n)).op) ≫ σ₀.app (op n)) :
     ∃ (N : CoherentAdicSystems J) (e : ProIso P N.obj) (σ : F ⟶ N),
       (∀ n : ℕ, τ.app (op (e.α n)) ≫ e.φ n = F.obj.map (homOfLE (e.αle n)).op ≫ σ.hom.app (op n)) ∧
@@ -174,7 +174,7 @@ public theorem exists_coherentAdicSystem_of_affineAdicReplacement
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top W⟩
   have hJ : J = Scheme.IdealSheafData.ofIdealTop (J.ideal ⟨⊤, isAffineOpen_top W⟩) :=
     eq_ofIdealTop_ideal J
-  let E := moduleGlobalSections W
+  let E := AlgebraicGeometry.moduleGlobalSections W
   let Q := adicQuotientTower (J.ideal ⟨⊤, isAffineOpen_top W⟩) M
   let T : ℕᵒᵖ ⥤ W.Modules := Q ⋙ affineTilde W
   have hT : IsCoherentAdicSystem J T := by
@@ -184,7 +184,7 @@ public theorem exists_coherentAdicSystem_of_affineAdicReplacement
   let N : CoherentAdicSystems J := ⟨T, hT⟩
   have hTq : ∀ n, (T.obj n).IsQuasicoherent := fun n => affineTilde_quasicoherent W _
   have hPq : ∀ n, (P.obj n).IsQuasicoherent := fun n => isQuasicoherent_of_isCoherent _
-  have hFc : ∀ n, (F.obj.obj n).IsCoherent := fun n => F.property.1 n.unop
+  have hFc : ∀ n, (Root.SheafOfModules.IsCoherent (F.obj.obj n)) := fun n => F.property.1 n.unop
   have hFq : ∀ n, (F.obj.obj n).IsQuasicoherent := fun n => isQuasicoherent_of_isCoherent _
   let v : ∀ n : ℕᵒᵖ, Q.obj n ≅ E.obj (T.obj n) := fun n => affineTildeSectionsIso W (Q.obj n)
   have hv : ∀ {n n' : ℕᵒᵖ} (g : n ⟶ n'), Q.map g ≫ (v n').hom = (v n).hom ≫ E.map (T.map g) :=
@@ -274,10 +274,11 @@ public theorem exists_coherentAdicSystem_of_affineAdicReplacement
     exact (congrArg (· ≫ (v (op n)).hom) (hσ₀ n)).trans (Category.assoc _ _ _)
   · -- the kernel
     refine idealPowerMultiple_kernel_obj_eq_bot_of_termwise J J σ c (fun n => ?_) n
-    have : (N.obj.obj (op n)).IsCoherent := hT.1 n
-    have : (kernel (σ.hom.app (op n))).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (N.obj.obj (op n))) := hT.1 n
+    have : (Root.SheafOfModules.IsCoherent (kernel (σ.hom.app (op n)))) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _
-    have : (kernel (σ.hom.app (op n))).IsQuasicoherent := isQuasicoherent_of_isCoherent _
+    have : (kernel (σ.hom.app (op n))).IsQuasicoherent :=
+      Stacks.isQuasicoherent_of_isCoherent (kernel (σ.hom.app (op n)))
     have : PreservesFiniteLimits E :=
       _root_.SheafOfModules.Finite.evaluationPreservesFiniteLimits W.ringCatSheaf (op ⊤)
     have hinj : Function.Injective (E.map (kernel.ι (σ.hom.app (op n)))).hom :=
@@ -292,10 +293,11 @@ public theorem exists_coherentAdicSystem_of_affineAdicReplacement
     exact h0
   · -- the cokernel
     refine idealPowerMultiple_cokernel_obj_eq_bot_of_termwise J J σ c (fun n => ?_) n
-    have : (T.obj (op n)).IsCoherent := hT.1 n
-    have : (cokernel (σ.hom.app (op n))).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (T.obj (op n))) := hT.1 n
+    have : (Root.SheafOfModules.IsCoherent (cokernel (σ.hom.app (op n)))) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel _
-    have : (cokernel (σ.hom.app (op n))).IsQuasicoherent := isQuasicoherent_of_isCoherent _
+    have : (cokernel (σ.hom.app (op n))).IsQuasicoherent :=
+      Stacks.isQuasicoherent_of_isCoherent (cokernel (σ.hom.app (op n)))
     have hsurj := Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen W
       (cokernel.π (σ.hom.app (op n))) ⊤ (isAffineOpen_top W)
     refine hann c _ fun a ha y => ?_

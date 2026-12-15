@@ -18,7 +18,8 @@ public import StacksFrontier.AlgebraicGeometry.Simplicial.QuasicoherentCartesian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -110,3 +111,4 @@ theorem sliceTransitionModules_app_over (F : SheafOfModules.{u} ((situation C).t
   exact (Equiv.apply_symm_apply _ _).trans (homEquiv_beckChevalleyB_comp C P φ b F).symm
 
 end CategoryTheory.CocontinuousSimplicialSite.CartesianSlice
+end Stacks

@@ -78,15 +78,17 @@ and the unconditional (1) ⟹ (2) is in
 * [Stacks Project, Tag 06UE](https://stacks.math.columbia.edu/tag/06UE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` *has a locally quasi-finite flat cover by an algebraic space*
 when there is an algebraic stack representable by an algebraic space with a surjective, flat,
@@ -136,7 +138,7 @@ theorem isQuasiDMOver_of_isRepresentableByAlgebraicSpace
         (Stack.schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).property h𝒱
         (Stack.structureMorphism B S hS 𝒱).hom))
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 06UE, (1) ⟹ (2).** If `f : 𝒳 ⟶ 𝒴` is quasi-DM then every base change of `f` along
 an algebraic space over `𝒴` has a locally quasi-finite flat cover by an algebraic space.
@@ -215,3 +217,4 @@ theorem isQuasiDM_tfae_hasQuasiFiniteFlatSpaceCover
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

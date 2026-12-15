@@ -48,13 +48,15 @@ morphism is the inclusion of the preimage.
 * [Stacks Project, Tag 0BGZ](https://stacks.math.columbia.edu/tag/0BGZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C]
 
@@ -135,7 +137,7 @@ theorem isIso_pullback_map_toSubfunctor_iff {D : Type*} [Category.{u} D]
   have hL : IsPullback (pullback.fst (snd₀ ≫ U₀.ι) c) L snd₀ (pullback.fst U₀.ι c) :=
     IsPullback.of_bot (by rw [hLsnd]; exact IsPullback.of_hasPullback _ _) hLfst.symm
       (IsPullback.of_hasPullback U₀.ι c)
-  let e : pullback U₀.ι c ≅ (U₀.preimage c).toFunctor :=
+  let e : Limits.pullback U₀.ι c ≅ (U₀.preimage c).toFunctor :=
     (IsPullback.of_hasPullback U₀.ι c).isoIsPullback _ _ hV
   have he₁ : e.hom ≫ U₀.fromPreimage c = pullback.fst U₀.ι c :=
     IsPullback.isoIsPullback_hom_fst _ _ (IsPullback.of_hasPullback U₀.ι c) hV
@@ -166,14 +168,15 @@ theorem isIso_pullback_map_toSubfunctor_iff {D : Type*} [Category.{u} D]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (Zs : AlgebraicSpaces B S hS) (hdec : IsDecentSpace B S hS Zs.obj) (z : points B S hS Zs.obj)
   (hz : IsClosed ({z} : Set (points B S hS Zs.obj)))
   (E : ElementaryEtaleNeighborhood B S hS Zs.obj Zs.property z)
-  (hEaff : IsAffine E.scheme.left.obj)
+  (hEaff : AlgebraicGeometry.IsAffine E.scheme.left.obj)
   (hEu : ∀ y : points B S hS (yoneda.obj E.scheme),
     pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = z →
       y = presheafPoint B S hS E.scheme E.point E.residueField_contained)
@@ -280,3 +283,4 @@ theorem isFinitePresentation_iff_pullback_single {M : Over Zs.obj}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

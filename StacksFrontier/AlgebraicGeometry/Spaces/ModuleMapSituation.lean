@@ -76,15 +76,17 @@ base change at the test scheme itself.
 * [Stacks Project, Tag 04U8](https://stacks.math.columbia.edu/tag/04U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The standing situation -/
 
@@ -103,9 +105,9 @@ structure ModuleMapSituation where
   /-- The target module of the map. -/
   G : Modules.{u, m} B S hS X.obj X.property
   /-- The source module is quasi-coherent. -/
-  quasicoherent_F : F.IsQuasicoherentOnSite
+  quasicoherent_F : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- The target module is quasi-coherent. -/
-  quasicoherent_G : G.IsQuasicoherentOnSite
+  quasicoherent_G : (SheafOfModules.IsQuasicoherentOnSite G)
   /-- The map of modules whose base-change loci are studied. -/
   u : F ⟶ G
 
@@ -386,3 +388,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

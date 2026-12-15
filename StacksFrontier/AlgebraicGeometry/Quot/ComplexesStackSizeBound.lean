@@ -45,6 +45,7 @@ the first half of condition (1), is used.
   bound on the pseudo-coherent objects of `D(𝒪_{X_T})`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -54,18 +55,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe d u z
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base change of the standing morphism to an affine test scheme is quasi-compact**: the
 standing morphism is proper, hence quasi-compact, and an affine scheme is quasi-compact. -/
 theorem isQuasiCompactSpace_space (D : ComplexesSituation B S hS) (T : SchemesOver D.Y)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
     IsQuasiCompactSpace B S hS (D.space T).obj :=
   isQuasiCompactSpace_pullback_of_isQuasiCompact_pullback_snd B S hS D.f.hom D.X.property
     D.Y.property
@@ -77,16 +79,16 @@ scheme.**  The chart maps to the test scheme by a morphism locally of finite pre
 projection of the base change is locally of finite presentation on every étale chart. -/
 theorem size_chartScheme_le (D : ComplexesSituation B S hS) (T : SchemesOver D.Y)
     (U₀ : SmallEtale B S hS (D.space T).obj) [CompactSpace (chartScheme U₀)] :
-    (chartScheme U₀).size ≤ ((BigFppfOver.toScheme B S hS).obj T.left).size := by
+    (AlgebraicGeometry.Scheme.size (chartScheme U₀)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)) := by
   let h : U₀.obj.left ⟶ T.left :=
     Yoneda.fullyFaithful.preimage (U₀.obj.hom ≫ (D.projection T).hom)
   have hh : yoneda.map h = U₀.obj.hom ≫ (D.projection T).hom := Yoneda.fullyFaithful.map_preimage _
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 T.left)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 T.left)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 T.left)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
     D.projection_isLocallyOfFinitePresentation T U₀.obj.left T.left U₀.obj.hom
       (yoneda.map (𝟙 T.left)) h U₀.property hid
       (by rw [CategoryTheory.Functor.map_id]; exact (Category.comp_id (yoneda.map h)).trans hh)
@@ -99,30 +101,30 @@ category.  The base change `X_T` is quasi-compact, so it has an affine chart cov
 affine charts bounded by `2 ^ size T`, and
 `AlgebraicGeometry.RingedSite.exists_family_iso_of_isPseudoCoherent` applies. -/
 theorem exists_family_iso_of_isPseudoCoherent_space (D : ComplexesSituation B S hS)
-    (T : SchemesOver D.Y) [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
+    (T : SchemesOver D.Y) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
     [hD : HasDerivedCategory.{d} (Modules.{u, u} B S hS (D.space T).obj (D.space T).property)] :
     ∃ (Cd : Type u) (F : Cd →
         DerivedCategory (Modules.{u, u} B S hS (D.space T).obj (D.space T).property)),
       #Cd ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        ((BigFppfOver.toScheme B S hS).obj T.left).size ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)) ∧
       ∀ E, (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property).IsPseudoCoherent E →
         ∃ a : Cd, Nonempty (F a ≅ E) := by
   have hqc := D.isQuasiCompactSpace_space T
   obtain ⟨U₀, hU₀, hcov⟩ := SmallEtale.exists_affineObject_coversTop B S hS _ (D.space
       T).property hqc
-  have : IsAffine (chartScheme U₀) := hU₀
+  have : AlgebraicGeometry.IsAffine (chartScheme U₀) := hU₀
   have hU₀size := D.size_chartScheme_le T U₀
   obtain ⟨ι, c, hdense, hι, hc⟩ := SmallEtale.exists_denseAffineFamily U₀ hcov
-  set σ := ((BigFppfOver.toScheme B S hS).obj T.left).size with hσdef
+  set σ := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)) with hσdef
   have hσ : ℵ₀ ≤ σ := Scheme.aleph0_le_size _
   have hν : ℵ₀ ≤ (2 : Cardinal.{u}) ^ σ := hσ.trans (Cardinal.cantor σ).le
   have hσle : σ ≤ 2 ^ σ := (Cardinal.cantor σ).le
   have hΓ : ∀ i, #Γ(chartScheme (c i), ⊤) ≤ σ := fun i => by
     obtain ⟨haff, f, hf⟩ := hc i
-    exact ((chartScheme (c i)).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans
+    exact ((AlgebraicGeometry.Scheme.mk_sections_le_size (chartScheme (c i)) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans
       ((Scheme.size_le_of_locallyOfFiniteType f).trans hU₀size)
   have hΓ₀ : #Γ(chartScheme U₀, ⊤) ≤ σ :=
-    ((chartScheme U₀).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans hU₀size
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size (chartScheme U₀) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans hU₀size
   refine RingedSite.exists_family_iso_of_isPseudoCoherent
     (smallEtaleRingedSite B S hS (D.space T).obj (D.space T).property) c (hc := hdense) hν ?_ ?_ ?_
   · refine hι.trans ?_
@@ -130,7 +132,7 @@ theorem exists_family_iso_of_isPseudoCoherent_space (D : ComplexesSituation B S 
       Cardinal.power_le_power_left two_ne_zero (max_le hσ hΓ₀)
     exact (mul_le_mul' hν this).trans (Cardinal.mul_eq_self hν).le
   · intro i j
-    have : IsAffine (chartScheme (c j)) := (hc j).1
+    have : AlgebraicGeometry.IsAffine (chartScheme (c j)) := (hc j).1
     refine (Cardinal.mk_le_of_injective
       (SmallEtale.chartSchemeMap_injective (W := c i) (W' := c j))).trans ?_
     refine (Scheme.mk_hom_le_of_isAffine _ _).trans ?_
@@ -197,22 +199,22 @@ theorem nonempty_iso_fiber_of_iso (D : ComplexesSituation B S hS) {U : BigFppfOv
 classes. -/
 theorem exists_mk_quotient_fiber_le (D : ComplexesSituation B S hS) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧
-      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = Spec (.of k) →
+      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = AlgebraicGeometry.Spec (.of k) →
         Cardinal.lift.{u, u + 1}
-            (Cardinal.mk (Quotient (isIsomorphicSetoid ((complexesFunctor D).Fiber U)))) ≤
+            (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid ((complexesFunctor D).Fiber U)))) ≤
           Cardinal.lift.{u + 1, u}
             ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-              max ((BigFppfOver.toScheme B S hS).obj U).size μ) := by
+              max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) μ) := by
   obtain ⟨U', a, ha_s, ha_e⟩ := D.Y.property.exists_atlas
-  refine ⟨((BigFppfOver.toScheme B S hS).obj U').size, U'.left.property, fun U k _ hk => ?_⟩
-  set sU := ((BigFppfOver.toScheme B S hS).obj U).size with hsU
-  set μ := ((BigFppfOver.toScheme B S hS).obj U').size with hμ
-  have e : (BigFppfOver.toScheme B S hS).obj U = Spec (.of k) := hk
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by rw [e]; infer_instance
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U')), U'.left.property, fun U k _ hk => ?_⟩
+  set sU := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) with hsU
+  set μ := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U')) with hμ
+  have e : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec (.of k) := hk
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by rw [e]; infer_instance
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj U) := by rw [e]; infer_instance
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj U) := by rw [e]; infer_instance
   let G := {T : SchemesOver D.Y // T.left = U}
-  have hTaff : ∀ T : G, IsAffine ((BigFppfOver.toScheme B S hS).obj T.val.left) := fun T => by
+  have hTaff : ∀ T : G, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.val.left) := fun T => by
     rw [T.property]
     infer_instance
   -- The model of the derived category is the one `AlgebraicGeometry.Space.derivedModules`
@@ -233,7 +235,7 @@ theorem exists_mk_quotient_fiber_le (D : ComplexesSituation B S hS) :
     obtain ⟨e₂⟩ := (hF ⟨T₁, ha₂⟩ E₂ h₂₁.1).choose_spec
     exact nonempty_iso_fiber_of_iso D h₁₁ h₁₂ h₂₁ h₂₂ ha₁ ha₂
       (e₁.symm ≪≫ eqToIso (congrArg (F ⟨T₁, ha₁⟩) hc') ≪≫ e₂)
-  have hinj : Function.Injective (fun q : Quotient (isIsomorphicSetoid
+  have hinj : Function.Injective (fun q : _root_.Quotient (isIsomorphicSetoid
       ((complexesFunctor D).Fiber U)) => code q.out) := by
     intro q₁ q₂ h
     rw [← Quotient.out_eq q₁, ← Quotient.out_eq q₂]
@@ -285,15 +287,15 @@ limit; the spectrum of a polynomial ring over `Λ` in that many variables is an 
 over `S` of at least that size.  If `Λ` is the zero ring there are no objects `Spec k` over
 `S` at all. -/
 theorem exists_isSizeBounded (Λ : Type u) [CommRing Λ]
-    {hΛ : B.Contains (Spec (CommRingCat.of Λ))} (D : ComplexesSituation B _ hΛ) :
+    {hΛ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ))} (D : ComplexesSituation B _ hΛ) :
     ∃ T : BigFppfOver B _ hΛ,
       ∀ (U : BigFppfOver B _ hΛ) (k : Type u) [Field k],
-        U.left.obj = Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B _ hΛ U →
+        U.left.obj = AlgebraicGeometry.Spec (.of k) → Deformation.Artin.IsFiniteTypeOver B _ hΛ U →
         Cardinal.lift.{u, u + 1}
-            (Cardinal.mk (Quotient (isIsomorphicSetoid ((complexesFunctor D).Fiber U)))) ≤
-          Cardinal.lift.{u + 1, u} T.left.obj.size := by
+            (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid ((complexesFunctor D).Fiber U)))) ≤
+          Cardinal.lift.{u + 1, u} (AlgebraicGeometry.Scheme.size T.left.obj) := by
   obtain ⟨μ, hμ, hb⟩ := D.exists_mk_quotient_fiber_le
-  set σ := (Spec (CommRingCat.of Λ)).size with hσ
+  set σ := (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of Λ))) with hσ
   set β : Cardinal.{u} := (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max σ μ
     with hβ
   have hβlt : β < B.cutoff :=
@@ -302,9 +304,9 @@ theorem exists_isSizeBounded (Λ : Type u) [CommRing Λ]
   by_cases hΛ0 : Subsingleton Λ
   · refine ⟨Over.mk (𝟙 _), fun U k _ hk _ => ?_⟩
     exfalso
-    have : IsEmpty (Spec (CommRingCat.of Λ)) := PrimeSpectrum.isEmpty_iff_subsingleton.2 hΛ0
+    have : IsEmpty (AlgebraicGeometry.Spec (CommRingCat.of Λ)) := PrimeSpectrum.isEmpty_iff_subsingleton.2 hΛ0
     obtain ⟨x⟩ : Nonempty U.left.obj := by rw [hk]; infer_instance
-    exact (this.false : (Spec (CommRingCat.of Λ) : Type u) → False) ((B.inclusion.map U.hom).base x)
+    exact (this.false : (AlgebraicGeometry.Spec (CommRingCat.of Λ) : Type u) → False) ((B.inclusion.map U.hom).base x)
   have : Nontrivial Λ := not_subsingleton_iff_nontrivial.1 hΛ0
   let R := MvPolynomial β.out Λ
   have hΛσ : #Λ ≤ σ := by rw [hσ, Scheme.size_Spec]; exact le_max_right _ _
@@ -313,28 +315,30 @@ theorem exists_isSizeBounded (Λ : Type u) [CommRing Λ]
     rw [Cardinal.mk_out]
     exact max_le (max_le ((hΛσ.trans (le_max_right _ _)).trans (le_max_right _ _))
       ((le_max_left _ _).trans (le_max_right _ _))) (le_max_left _ _)
-  have hRcont : B.Contains (Spec (CommRingCat.of R)) := by
-    change (Spec (CommRingCat.of R)).size < B.cutoff
+  have hRcont : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) < B.cutoff
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (hRle.trans_lt (max_lt B.aleph0_lt_cutoff (max_lt hβlt hΛ)))
-  refine ⟨siteObject B _ hΛ hRcont (Spec.map (CommRingCat.ofHom (algebraMap Λ R))),
+  refine ⟨siteObject B _ hΛ hRcont (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ R))),
     fun U k _ hk hft => ?_⟩
-  have : LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
-  have : QuasiCompact (B.inclusion.map U.hom) := hft.2
-  have hU : ((BigFppfOver.toScheme B _ hΛ).obj U).size ≤ σ :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map U.hom) := hft.2
+  have hU : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B _ hΛ).obj U)) ≤ σ :=
     Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (B.inclusion.map U.hom)
   refine (hb U k hk).trans (Cardinal.lift_le.2 ?_)
   calc (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-        max ((BigFppfOver.toScheme B _ hΛ).obj U).size μ ≤ β :=
+        max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B _ hΛ).obj U)) μ ≤ β :=
         Cardinal.power_le_power_left two_ne_zero (Cardinal.power_le_power_left two_ne_zero
           (Cardinal.power_le_power_left two_ne_zero (max_le_max hU le_rfl)))
     _ ≤ #R := by
       rw [← Cardinal.mk_out β]
       exact Cardinal.mk_le_of_injective (MvPolynomial.X_injective (σ := β.out) (R := Λ))
-    _ ≤ (Spec (CommRingCat.of R)).size := by
+    _ ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of R))) := by
       rw [Scheme.size_Spec]
       exact le_max_right _ _
 
 end Fibre
 
 end AlgebraicGeometry.Space.ComplexesSituation
+end
+end Stacks

@@ -45,15 +45,15 @@ The stalk functors are exact, so the derived stalk of `φ` computes, in each deg
 the morphism of cohomology sheaves `H^n(φ)`; the geometric points form a conservative family of
 points of the small étale site, so each `H^n(φ)` is an isomorphism, and a morphism of the derived
 category inducing isomorphisms on all cohomology objects is an isomorphism. -/
-theorem _root_.AlgebraicGeometry.hasDerivedStalkConservativity :
-    HasDerivedStalkConservativity.{u} := by
+theorem _root_.Stacks.AlgebraicGeometry.hasDerivedStalkConservativity :
+    AlgebraicGeometry.HasDerivedStalkConservativity.{u} := by
   intro Z M N φ h
   rw [DerivedCategory.isIso_iff]
   intro n
   refine (isIso_iff_forall_isIso_smallEtaleStalkAb _).2 fun z => ?_
   have := h z
   exact (NatIso.isIso_map_iff
-    (Functor.mapDerivedCategoryHomologyFunctorIso (smallEtaleStalkAb z.hom) n) φ).mp
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (smallEtaleStalkAb z.hom) n) φ).mp
       (by rw [Functor.comp_map]; infer_instance)
 
 end Stacks.EtaleCohomology

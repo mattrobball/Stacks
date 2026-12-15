@@ -52,7 +52,7 @@ open Stacks.AlgebraicGeometry.ProperCohomologyFinite
 universe u v
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] hasFiniteBiproducts_modules
+attribute [local instance] Stacks.AlgebraicGeometry.hasFiniteBiproducts_modules
 
 namespace Stacks.ProjCoherentCohomologyFinite
 
@@ -62,7 +62,7 @@ section Abstract
 
 variable {S : Type u} [CommRing S] {σ : Type v} [SetLike σ S] [AddSubgroupClass σ S]
 variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
-  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)]
+  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)]
 
 /-- For `Proj 𝒜 ⟶ Spec R` proper with `R` Noetherian, if the tensor powers of `𝒪(1)` are the
 twisting sheaves, if every quasi-coherent module of finite type is a quotient of a finite direct
@@ -72,21 +72,21 @@ theorem forall_moduleFinite_cohomology_of_twists
     (R : Type u) [CommRing R] [IsNoetherianRing R]
     (f : AlgebraicGeometry.Proj 𝒜 ⟶ Spec (.of R)) [IsProper f]
     (htw : ∀ n : ℤ,
-      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) n ≅
-        twistingSheaf 𝒜 n)
+      Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) n ≅
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
     (hamp : Stacks.AmpleGlobalGeneration.IsQuotientOfNegativeTwists
-      (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
-    (hTcoh : ∀ d : ℤ, _root_.SheafOfModules.IsCoherent (twistingSheaf 𝒜 d))
+      (AlgebraicGeometry.Proj 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
+    (hTcoh : ∀ d : ℤ, Root.SheafOfModules.IsCoherent (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d))
     (hTfin : ∀ (d : ℤ) (q : ℕ), Module.Finite R
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom).obj
         (((moduleGlobalSections (AlgebraicGeometry.Proj 𝒜)).rightDerived q).obj
-          (twistingSheaf 𝒜 d)))) :
-    ∀ G : (AlgebraicGeometry.Proj 𝒜).Modules, _root_.SheafOfModules.IsCoherent G →
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)))) :
+    ∀ G : (AlgebraicGeometry.Proj 𝒜).Modules, Root.SheafOfModules.IsCoherent G →
       ∀ q : ℕ, Module.Finite R
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom).obj
           (((moduleGlobalSections (AlgebraicGeometry.Proj 𝒜)).rightDerived q).obj G)) :=
   AlgebraicGeometry.forall_moduleFinite_cohomology_ringBase_of_epi_coproduct
-    R f (fun d : ℤ => twistingSheaf 𝒜 d) hTcoh hTfin
+    R f (fun d : ℤ => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) hTcoh hTfin
     fun G hG =>
       Stacks.AlgebraicGeometry.Tag0B5QAmpleRoute.exists_epi_coproduct_twistingSheaf_of_isCoherent
         𝒜 htw hamp G hG
@@ -126,7 +126,7 @@ theorem isProper_projToSpecCoeff (n : ℕ) : IsProper (projToSpecCoeff R n) := b
 theorem forall_moduleFinite_cohomology_projectiveSpace [IsNoetherianRing R] (m : ℕ) :
     ∀ G : (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R)).Modules,
-      _root_.SheafOfModules.IsCoherent G → ∀ q : ℕ, Module.Finite R
+      Root.SheafOfModules.IsCoherent G → ∀ q : ℕ, Module.Finite R
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of R)).inv ≫
             (projToSpecCoeff R (m + 1)).appTop).hom).obj
           (((moduleGlobalSections (AlgebraicGeometry.Proj
@@ -142,9 +142,9 @@ theorem forall_moduleFinite_cohomology_projectiveSpace [IsNoetherianRing R] (m :
     (Stacks.AmpleLocalGeneration.isQuotientOfNegativeTwists_of_isAmple
       (X := AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R))
-      (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R) 1)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R) 1)
       (Stacks.ProjectiveSpace.isAmple_twistingSheaf_one R (m + 1)))
-    (fun d => isCoherent_twistingSheaf_polyGrading R (m + 1) d)
+    (fun d => AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistingSheaf_polyGrading R (m + 1) d)
     (fun d q => Stacks.ProjectiveSpace.Cohomology.moduleFinite_twistCohomology_succ R m d q)
 
 /-- The higher direct images `R^q f_* 𝒢` of a coherent module `𝒢` along the structure morphism
@@ -152,9 +152,9 @@ theorem forall_moduleFinite_cohomology_projectiveSpace [IsNoetherianRing R] (m :
 theorem forall_isCoherent_rightDerived_projectiveSpace [IsNoetherianRing R] (m : ℕ) :
     ∀ G : (AlgebraicGeometry.Proj
         (MvPolynomial.homogeneousSubmodule (Fin (m + 1 + 1)) R)).Modules,
-      _root_.SheafOfModules.IsCoherent G → ∀ q : ℕ,
-        (((Scheme.Modules.pushforward (projToSpecCoeff R (m + 1))).rightDerived q).obj
-          G).IsCoherent := by
+      Root.SheafOfModules.IsCoherent G → ∀ q : ℕ,
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (projToSpecCoeff R (m + 1))).rightDerived q).obj
+          G)) := by
   intro G hG q
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   exact isCoherent_rightDerived_of_moduleFinite_cohomology_ringBase

@@ -33,6 +33,7 @@ fibre `Ly^*E` lies in `D^{≤ a}` at every field-valued point `y : Spec k ⟶ Y`
 * [Stacks Project, Tag 068V](https://stacks.math.columbia.edu/tag/068V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -47,28 +48,29 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open scoped Stacks.StandardDerivedModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ChartModel
 
 private theorem isQuasicoherent_tilde_functor_obj (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
-    ((tilde.functor R).obj M).IsQuasicoherent :=
+    ((AlgebraicGeometry.tilde.functor R).obj M).IsQuasicoherent :=
   inferInstance
 
 private theorem isZero_tilde_functor_obj_iff (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
-    IsZero ((tilde.functor R).obj M) ↔ IsZero M :=
-  ⟨fun h => IsZero.of_full_of_faithful_of_isZero (tilde.functor R) _ h,
+    IsZero ((AlgebraicGeometry.tilde.functor R).obj M) ↔ IsZero M :=
+  ⟨fun h => IsZero.of_full_of_faithful_of_isZero (AlgebraicGeometry.tilde.functor R) _ h,
     fun h => Functor.map_isZero _ h⟩
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (g : B.obj hA ⟶ B.obj hS)
 
 /-- The cohomology of the chart model `ε^*(P~)` is `ε^*` of the sheaf associated with the
@@ -76,22 +78,22 @@ cohomology of `P`. -/
 def homologyChartModelIso (P : CochainComplex (ModuleCat.{u} A) ℤ) (i : ℤ) :
     (DerivedCategory.homologyFunctor _ i).obj
       ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)).obj
-        ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj
             (specFppfOver B S hS hA g))).hom).mapDerivedCategory.obj (DerivedCategory.Q.obj P))) ≅
       (representedAssociatedModule B S hS (specFppfOver B S hS hA g)
         (isAlgebraicSpace_yoneda B S hS _)).obj
-        ((tilde.functor (CommRingCat.of A)).obj (P.homology i)) :=
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).obj (P.homology i)) :=
   haveI := AlgebraicGeometry.tilde.preservesFiniteLimits (CommRingCat.of A)
   let G := representedAssociatedModule B S hS (specFppfOver B S hS hA g)
     (isAlgebraicSpace_yoneda B S hS _)
   let eX := chartModelTildeIso B S hS hA g P ≪≫
-    ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P).symm
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app P).symm
   (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso G i).app _ ≪≫
     G.mapIso ((DerivedCategory.homologyFunctor _ i).mapIso eX ≪≫
       (StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
-        (tilde.functor (CommRingCat.of A)) i).app _ ≪≫
-      (tilde.functor (CommRingCat.of A)).mapIso
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) i).app _ ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapIso
         ((DerivedCategory.homologyFunctorFactors _ i).app P))
 
 /-- **`ε^*((-)~)` reflects vanishing of cohomology.** If the `i`-th cohomology sheaf of the chart
@@ -100,7 +102,7 @@ theorem isZero_homology_of_isZero_homology_chartModel (P : CochainComplex (Modul
     (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)).obj
-        ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj
             (specFppfOver B S hS hA g))).hom).mapDerivedCategory.obj (DerivedCategory.Q.obj P))))) :
     IsZero (P.homology i) :=
@@ -114,7 +116,7 @@ theorem isZero_homology_chartModel_of_isZero_homology (P : CochainComplex (Modul
     (i : ℤ) (h : IsZero (P.homology i)) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA g)).obj
-        ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (Iso.refl ((BigFppfOver.toScheme B S hS).obj
             (specFppfOver B S hS hA g))).hom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj P)))) := by
@@ -141,7 +143,7 @@ private theorem isLE_of_isLE_of_isZero_homology_imp {C D : Type*} [Category* C] 
 points.** Let `φ : h_{Spec A} ⟶ Y` be étale and `E ∈ D(𝒪_Y)` pseudo-coherent with
 `Ly^*E ∈ D^{≤ a}` at every field-valued point `y` of `Y`. Then `φ^*E ∈ D^{≤ a}`. -/
 theorem isLE_etaleModulePullback_of_forall_fieldValuedPoint_isLE {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (g : B.obj hA ⟶ B.obj hS)
     (φ : (schemeSpace (specFppfOver B S hS hA g) :
       AlgebraicSpaces B S hS) ⟶ Y) (hφ : IsEtale B S hS φ.hom)
     (E : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
@@ -162,10 +164,10 @@ theorem isLE_etaleModulePullback_of_forall_fieldValuedPoint_isLE {A : Type u} [C
         (algebraMap A p.asIdeal.ResidueField)).obj P).homology i) := by
     intro p i hi
     let κ := p.asIdeal.ResidueField
-    have hκ : B.Contains (Spec (CommRingCat.of κ)) :=
+    have hκ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of κ)) :=
       BigFppfSite.contains_spec_residueField_atPrime B hA p.asIdeal
     let gκ : B.obj hκ ⟶ B.obj hS :=
-      (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A κ))) :
+      (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A κ))) :
         B.obj hκ ⟶ B.obj hA) ≫ g
     let j := specFppfOverMap B S hS hA g hκ gκ rfl
     have := hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy B S hS
@@ -199,8 +201,8 @@ theorem isLE_etaleModulePullback_of_forall_fieldValuedPoint_isLE {A : Type u} [C
     (isZero_homology_of_forall_isZero_homology_extendScalars_residueField_of_lt
       P hP a hfib i hi).of_iso ((DerivedCategory.homologyFunctorFactors _ i).app P)
   have hmodel := isLE_of_isLE_of_isZero_homology_imp (Z := (representedDerivedAssociatedModule B S
-      hS (specFppfOver B S hS hA g)).obj ((tilde.functor (CommRingCat.of A) ⋙
-        Scheme.Modules.restrictFunctor (Iso.refl ((BigFppfOver.toScheme B S hS).obj
+      hS (specFppfOver B S hS hA g)).obj ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (Iso.refl ((BigFppfOver.toScheme B S hS).obj
           (specFppfOver B S hS hA g))).hom).mapDerivedCategory.obj (DerivedCategory.Q.obj P)))
     hPLE fun i hi ↦ isZero_homology_chartModel_of_isZero_homology hA g P i
       (hi.of_iso ((DerivedCategory.homologyFunctorFactors _ i).app P).symm)
@@ -231,3 +233,4 @@ theorem isLE_of_isPseudoCoherent_of_forall_fieldValuedPoint_isLE (Y : AlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

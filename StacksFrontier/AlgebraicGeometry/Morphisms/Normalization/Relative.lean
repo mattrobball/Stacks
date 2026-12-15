@@ -57,11 +57,13 @@ target.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 add_to_stacks 035I "integral" AlgebraicGeometry.Scheme.Hom.instIsIntegralHomFromNormalization
 
@@ -83,8 +85,8 @@ add_to_stacks 035I "universal_property"
 
 /-- A factorization of `f` through a scheme integral over the target factors through the
 relative normalization. -/
-private theorem exists_normalization_desc {X Y T : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f]
-    [QuasiSeparated f] (j : Y ⟶ T) (q : T ⟶ X) [IsIntegralHom q] (h : j ≫ q = f) :
+private theorem exists_normalization_desc {X Y T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (j : Y ⟶ T) (q : T ⟶ X) [AlgebraicGeometry.IsIntegralHom q] (h : j ≫ q = f) :
     ∃ b : f.normalization ⟶ T, f.toNormalization ≫ b = j ∧ b ≫ q = f.fromNormalization :=
   ⟨_, f.toNormalization_normalizationDesc j q h.symm, f.normalizationDesc_comp j q h.symm⟩
 
@@ -93,10 +95,10 @@ universal property of relative normalization if and only if it is uniquely isomo
 to the relative normalization, compatibly with both maps of the factorization. -/
 @[stacks 035I "universal_property"]
 theorem normalization_universalProperty_iff_existsUnique_iso
-    {X Y Z : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    (i : Y ⟶ Z) (p : Z ⟶ X) [IsIntegralHom p] (hip : i ≫ p = f) :
-    (∀ (T : Scheme.{u}) (j : Y ⟶ T) (q : T ⟶ X),
-      IsIntegralHom q → j ≫ q = f →
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (i : Y ⟶ Z) (p : Z ⟶ X) [AlgebraicGeometry.IsIntegralHom p] (hip : i ≫ p = f) :
+    (∀ (T : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ T) (q : T ⟶ X),
+      AlgebraicGeometry.IsIntegralHom q → j ≫ q = f →
         ∃! k : Z ⟶ T, i ≫ k = j ∧ k ≫ q = p) ↔
       ∃! e : Z ≅ f.normalization,
         i ≫ e.hom = f.toNormalization ∧ e.hom ≫ f.fromNormalization = p := by
@@ -110,7 +112,7 @@ theorem normalization_universalProperty_iff_existsUnique_iso
       · rw [← Category.assoc, ha.1, hb₁]
       · rw [Category.assoc, hb₂, ha.2]
     have hba : b ≫ a = 𝟙 f.normalization := by
-      refine normalization.hom_ext (f := f) _ _ f.fromNormalization ?_ ?_ (by simp)
+      refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) _ _ f.fromNormalization ?_ ?_ (by simp)
       · rw [← Category.assoc, hb₁, ha.1, Category.comp_id]
       · rw [Category.assoc, ha.2, hb₂]
     exact ⟨⟨a, b, hab, hba⟩, ha, fun e he => Iso.ext (ha_unique e.hom he)⟩
@@ -122,7 +124,7 @@ theorem normalization_universalProperty_iff_existsUnique_iso
     have he_inv₁ : f.toNormalization ≫ e.inv = i := by simp [← he.1, Category.assoc]
     have he_inv₂ : e.inv ≫ p = f.fromNormalization := by simp [← he.2, ← Category.assoc]
     have hk' : e.inv ≫ k = b := by
-      refine normalization.hom_ext (f := f) _ _ q ?_ ?_ hb₂
+      refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) _ _ q ?_ ?_ hb₂
       · rw [← Category.assoc, he_inv₁, hk.1, hb₁]
       · rw [Category.assoc, hk.2, he_inv₂]
     rw [← hk', Iso.hom_inv_id_assoc]
@@ -131,10 +133,10 @@ theorem normalization_universalProperty_iff_existsUnique_iso
 intermediate scheme integral over it. -/
 @[stacks 035I "normalization_over_intermediate"]
 theorem normalizationDesc_universalProperty
-    {X Y Z : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    (g : Y ⟶ Z) (p : Z ⟶ X) [IsIntegralHom p] (H : f = g ≫ p) :
-    ∀ (T : Scheme.{u}) (j : Y ⟶ T) (q : T ⟶ Z),
-      IsIntegralHom q → j ≫ q = g →
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (g : Y ⟶ Z) (p : Z ⟶ X) [AlgebraicGeometry.IsIntegralHom p] (H : f = g ≫ p) :
+    ∀ (T : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ T) (q : T ⟶ Z),
+      AlgebraicGeometry.IsIntegralHom q → j ≫ q = g →
         ∃! k : f.normalization ⟶ T,
           f.toNormalization ≫ k = j ∧
             k ≫ q = f.normalizationDesc g p H := by
@@ -142,13 +144,13 @@ theorem normalizationDesc_universalProperty
   obtain ⟨b, hb₁, hb₂⟩ := exists_normalization_desc f j (q ≫ p)
     (by simpa only [← Category.assoc, hjq] using H.symm)
   refine ⟨b, ⟨hb₁, ?_⟩, fun l hl => ?_⟩
-  · refine normalization.hom_ext (f := f) _ _ p ?_ ?_ (f.normalizationDesc_comp g p H)
+  · refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) _ _ p ?_ ?_ (f.normalizationDesc_comp g p H)
     · simp only [← Category.assoc, f.toNormalization_normalizationDesc, hb₁, hjq]
     · simpa only [Category.assoc] using hb₂
-  · refine normalization.hom_ext (f := f) _ _ (q ≫ p) (hl.1.trans hb₁.symm) ?_ hb₂
+  · refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) _ _ (q ≫ p) (hl.1.trans hb₁.symm) ?_ hb₂
     simpa only [← Category.assoc, hl.2] using f.normalizationDesc_comp g p H
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- The normalization of `f.normalization` in `X` is canonically isomorphic to
 `f.normalization`. -/
@@ -166,17 +168,18 @@ instance normalization_fromNormalization_isIso :
   have hh₁ : f.toNormalization ≫ h = g.toNormalization :=
     f.toNormalization_normalizationDesc g.toNormalization q hfactor
   have h_inv_hom : h ≫ g.fromNormalization = 𝟙 f.normalization := by
-    refine normalization.hom_ext (f := f) _ _ f.fromNormalization ?_ ?_ (by simp)
+    refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) _ _ f.fromNormalization ?_ ?_ (by simp)
     · simp only [← Category.assoc, hh₁, g.toNormalization_fromNormalization,
         Category.comp_id]
       rfl
     · simpa only [Category.assoc] using
         f.normalizationDesc_comp g.toNormalization q hfactor
   have h_hom_inv : g.fromNormalization ≫ h = 𝟙 g.normalization := by
-    refine normalization.hom_ext (f := g) _ _ g.fromNormalization ?_ ?_ (by simp)
+    refine AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := g) _ _ g.fromNormalization ?_ ?_ (by simp)
     · simpa only [← Category.assoc, g.toNormalization_fromNormalization,
         Category.comp_id] using hh₁
     · simp only [Category.assoc, h_inv_hom, Category.comp_id]
   exact ⟨h, h_hom_inv, h_inv_hom⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

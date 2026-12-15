@@ -31,6 +31,7 @@ limit of the members requires; the sequence version is taken at `ULift.{u} ℕ`.
 * [Stacks Project, Tag 01YW](https://stacks.math.columbia.edu/tag/01YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,16 +39,17 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {U : Scheme.{u}} {ι : Type u} [Preorder ι]
+variable {U : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Preorder ι]
 
 /-- The inverse system of the members of an antitone family of opens of `U`, indexed by the
 opposite of the index preorder, with the inclusions as transition morphisms. -/
 private noncomputable def descendingOpensDiagram (V : ι → U.Opens) (hV : Antitone V) :
-    ιᵒᵖ ⥤ Scheme.{u} where
-  obj i := (V i.unop : Scheme.{u})
+    ιᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj i := (V i.unop : AlgebraicGeometry.Scheme.{u})
   map {_ _} f := U.homOfLE (hV (leOfHom f.unop))
-  map_id _ := Scheme.homOfLE_rfl _ _
+  map_id _ := AlgebraicGeometry.Scheme.homOfLE_rfl _ _
   map_comp {_ _ _} _ _ := (U.homOfLE_homOfLE _ _).symm
 
 /-- The open immersion of a member of the system into `U`. -/
@@ -61,15 +63,15 @@ private theorem descendingOpensDiagram_map_ι (V : ι → U.Opens) (hV : Antiton
 
 private theorem range_descendingOpensDiagramι (V : ι → U.Opens) (hV : Antitone V) (i : ι) :
     Set.range (descendingOpensDiagramι V hV (Opposite.op i)).base = (V i : Set U) :=
-  Scheme.Opens.range_ι (V i)
+  AlgebraicGeometry.Scheme.Opens.range_ι (V i)
 
 /-- A nonempty family of nonempty affine opens of a scheme `U`, antitone in a directed index
 preorder, has a point of `U` in every member. -/
 theorem exists_mem_of_directed_isAffineOpen [Nonempty ι] [IsDirected ι (· ≤ ·)]
-    (V : ι → U.Opens) (hanti : Antitone V) (haff : ∀ i, IsAffineOpen (V i))
+    (V : ι → U.Opens) (hanti : Antitone V) (haff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i))
     (hne : ∀ i, (V i : Set U).Nonempty) : ∃ x : U, ∀ i, x ∈ V i := by
   classical
-  have hiA : ∀ i : ιᵒᵖ, IsAffine ((descendingOpensDiagram V hanti).obj i) :=
+  have hiA : ∀ i : ιᵒᵖ, AlgebraicGeometry.IsAffine ((descendingOpensDiagram V hanti).obj i) :=
     fun i => haff i.unop
   have hcpt : ∀ i : ιᵒᵖ, CompactSpace ((descendingOpensDiagram V hanti).obj i) := fun i => by
     have := hiA i; infer_instance
@@ -77,13 +79,13 @@ theorem exists_mem_of_directed_isAffineOpen [Nonempty ι] [IsDirected ι (· ≤
     obtain ⟨x, hx⟩ := hne i.unop
     exact ⟨⟨x, hx⟩⟩
   have hah : ∀ {i j : ιᵒᵖ} (f : i ⟶ j),
-      IsAffineHom ((descendingOpensDiagram V hanti).map f) := by
+      AlgebraicGeometry.IsAffineHom ((descendingOpensDiagram V hanti).map f) := by
     intro i j f
-    have h₁ : IsAffine ((V i.unop : Scheme.{u})) := haff i.unop
-    have h₂ : IsAffine ((V j.unop : Scheme.{u})) := haff j.unop
-    exact inferInstanceAs (IsAffineHom (U.homOfLE (hanti (leOfHom f.unop))))
+    have h₁ : AlgebraicGeometry.IsAffine ((V i.unop : AlgebraicGeometry.Scheme.{u})) := haff i.unop
+    have h₂ : AlgebraicGeometry.IsAffine ((V j.unop : AlgebraicGeometry.Scheme.{u})) := haff j.unop
+    exact inferInstanceAs (AlgebraicGeometry.IsAffineHom (U.homOfLE (hanti (leOfHom f.unop))))
   set c := (affineLimitCone (descendingOpensDiagram V hanti)).cone with hc
-  obtain ⟨z⟩ := Scheme.nonempty_of_isLimit (descendingOpensDiagram V hanti) c
+  obtain ⟨z⟩ := AlgebraicGeometry.Scheme.nonempty_of_isLimit (descendingOpensDiagram V hanti) c
     (affineLimitCone (descendingOpensDiagram V hanti)).isLimit
   have hconst : ∀ {i j : ιᵒᵖ} (_ : i ⟶ j),
       c.π.app i ≫ descendingOpensDiagramι V hanti i
@@ -104,7 +106,7 @@ theorem exists_mem_of_directed_isAffineOpen [Nonempty ι] [IsDirected ι (· ≤
 /-- A descending sequence of nonempty affine opens of a scheme has a point of the scheme in
 every member. -/
 theorem exists_mem_iInter_of_antitone_isAffineOpen (V : ℕ → U.Opens) (hanti : Antitone V)
-    (haff : ∀ n, IsAffineOpen (V n)) (hne : ∀ n, (V n : Set U).Nonempty) :
+    (haff : ∀ n, AlgebraicGeometry.IsAffineOpen (V n)) (hne : ∀ n, (V n : Set U).Nonempty) :
     ∃ x : U, ∀ n, x ∈ V n := by
   obtain ⟨x, hx⟩ := exists_mem_of_directed_isAffineOpen (ι := ULift.{u} ℕ)
     (fun i => V i.down) (fun _ _ h => hanti h) (fun i => haff i.down) fun i => hne i.down
@@ -113,15 +115,16 @@ theorem exists_mem_iInter_of_antitone_isAffineOpen (V : ℕ → U.Opens) (hanti 
 /-- A descending sequence of nonempty affine opens of a scheme `U` has a point `x` of `U`
 such that `U.fromSpecResidueField x` factors through every member. -/
 theorem exists_fromSpecResidueField_factorsThrough_of_antitone_isAffineOpen (V : ℕ → U.Opens)
-    (hanti : Antitone V) (haff : ∀ n, IsAffineOpen (V n)) (hne : ∀ n, (V n : Set U).Nonempty) :
-    ∃ x : U, ∀ n, ∃ g : Spec (U.residueField x) ⟶ (V n : Scheme.{u}),
+    (hanti : Antitone V) (haff : ∀ n, AlgebraicGeometry.IsAffineOpen (V n)) (hne : ∀ n, (V n : Set U).Nonempty) :
+    ∃ x : U, ∀ n, ∃ g : AlgebraicGeometry.Spec (U.residueField x) ⟶ (V n : AlgebraicGeometry.Scheme.{u}),
       g ≫ (V n).ι = U.fromSpecResidueField x := by
   obtain ⟨x, hx⟩ := exists_mem_iInter_of_antitone_isAffineOpen V hanti haff hne
-  refine ⟨x, fun n => ⟨IsOpenImmersion.lift (V n).ι (U.fromSpecResidueField x) ?_, ?_⟩⟩
-  · rw [Scheme.range_fromSpecResidueField, Scheme.Opens.range_ι]
+  refine ⟨x, fun n => ⟨AlgebraicGeometry.IsOpenImmersion.lift (V n).ι (U.fromSpecResidueField x) ?_, ?_⟩⟩
+  · rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact Set.singleton_subset_iff.2 (hx n)
-  · exact IsOpenImmersion.lift_fac _ _ _
+  · exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

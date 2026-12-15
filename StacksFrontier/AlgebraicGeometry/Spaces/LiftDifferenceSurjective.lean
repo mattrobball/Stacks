@@ -229,94 +229,94 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sites
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y T : AlgebraicSpaces B S hS} (b : Y ⟶ T)
-  {A : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}}
-  {q : A ⟶ structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
-  {X : AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Modules B S hS X.obj X.property)
-  {E : SquareZeroValues ((modulePushforward B S hS a).obj C)}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {Y T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (b : Y ⟶ T)
+  {A : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}}
+  {q : A ⟶ Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y} [Sheaf.IsLocallySurjective q]
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : X ⟶ Y) (C : Stacks.AlgebraicGeometry.Space.Modules B S hS X.obj X.property)
+  {E : SquareZeroValues ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C)}
   (f : A ⟶ E.ambient)
-  (ι_smul : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V)
-    (m : ((modulePushforward B S hS a).obj C).val.obj V),
+  (ι_smul : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (x : A.obj.obj V)
+    (m : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C).val.obj V),
     E.ι (@HSMul.hSMul
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj V)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj V)
       _ _ _ (q.hom.app V x) m) = f.hom.app V x * E.ι m)
-  (θ : (modulePullback B S hS a).obj (sheafOfDifferentials B S hS b) ⟶ C)
+  (θ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶ C)
 
 /-- **The derivation attached to `θ` by Equation [Stacks Project, Tag 0619]**, as a family
 indexed by an *explicit* argument.  The bundled `PresheafOfModules.Derivation'` has its index
 implicit, and leaving it to unification against the sections of the structure sheaf of the small
 étale site is a `whnf` timeout; pinning it here spends that defeq once. -/
-noncomputable def derivationFamilyOfHom (V : (SmallEtale B S hS Y.obj)ᵒᵖ) :
-    (structureRingSheaf B S hS Y).obj.obj V →+
-      ((modulePushforward B S hS a).obj C).val.obj V :=
-  (derivationDirectImageEquiv B S hS a b C θ).d (X := V)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) :
+    (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V →+
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C).val.obj V :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ).d (X := V)
 
 /-- The Leibniz rule for `AlgebraicGeometry.Space.derivationFamilyOfHom`. -/
-theorem derivationFamilyOfHom_mul (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_mul (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
     (s t : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O).obj.obj
       V) :
-    derivationFamilyOfHom B S hS b a C θ V (s * t) =
-      s • derivationFamilyOfHom B S hS b a C θ V t +
-        t • derivationFamilyOfHom B S hS b a C θ V s :=
-  (derivationDirectImageEquiv B S hS a b C θ).d_mul s t
+    Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V (s * t) =
+      s • Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V t +
+        t • Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V s :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ).d_mul s t
 
 /-- `AlgebraicGeometry.Space.derivationFamilyOfHom` commutes with restriction. -/
-theorem derivationFamilyOfHom_map (V W : (SmallEtale B S hS Y.obj)ᵒᵖ) (h : V ⟶ W)
-    (s : (structureRingSheaf B S hS Y).obj.obj V) :
-    derivationFamilyOfHom B S hS b a C θ W ((structureRingSheaf B S hS Y).obj.map h s) =
-      ((modulePushforward B S hS a).obj C).val.map h
-        (derivationFamilyOfHom B S hS b a C θ V s) :=
-  (derivationDirectImageEquiv B S hS a b C θ).d_map h s
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_map (V W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (h : V ⟶ W)
+    (s : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V) :
+    Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ W ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.map h s) =
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C).val.map h
+        (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V s) :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ).d_map h s
 
 /-- `AlgebraicGeometry.Space.derivationFamilyOfHom` kills the sections read from the base. -/
-theorem derivationFamilyOfHom_app (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V) :
-    derivationFamilyOfHom B S hS b a C θ V
-      ((structureSharpInverseImage B S hS b).hom.app V s) = 0 :=
-  (derivationDirectImageEquiv B S hS a b C θ).d_app s
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_app (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V) :
+    Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V
+      ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0 :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS a b C θ).d_app s
 
 /-- The pair of lifts attached to an `𝒪_X`-linear map `θ : a^*Ω_{Y/T} ⟶ C` and a lift `f`: the
 second member is `f − ι ∘ D ∘ q` for `D = d_{Y/T} ∘ θ` the `𝒪_T`-derivation of `𝒪_Y` attached to
 `θ` by Equation [Stacks Project, Tag 0619]. -/
-noncomputable def liftDifferenceDataOfHom : LiftDifferenceData q E :=
-  derivationActionData (J := SmallEtale.topology B S hS Y.obj) (A := A)
-    (O := structureRingSheaf B S hS Y) (q := q)
-    (M := (modulePushforward B S hS a).obj C) E f
-    (derivationFamilyOfHom B S hS b a C θ)
-    (derivationFamilyOfHom_mul B S hS b a C θ)
-    (derivationFamilyOfHom_map B S hS b a C θ) ι_smul
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom : LiftDifferenceData q E :=
+  derivationActionData (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (A := A)
+    (O := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) (q := q)
+    (M := (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C) E f
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ)
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_mul B S hS b a C θ)
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_map B S hS b a C θ) ι_smul
 
 omit [Sheaf.IsLocallySurjective q] in
 /-- The first map of `AlgebraicGeometry.Space.liftDifferenceDataOfHom` is the given lift. -/
-theorem liftDifferenceDataOfHom_f :
-    (liftDifferenceDataOfHom B S hS b a C f ι_smul θ).f = f := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_f :
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ).f = f := rfl
 
 /-- The descent of the difference of `AlgebraicGeometry.Space.liftDifferenceDataOfHom` is the
 derivation attached to `θ`. -/
-private theorem liftDifferenceDataOfHom_descend_apply
-    (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y).obj.obj V) :
-    (liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation.descend t =
-      derivationFamilyOfHom B S hS b a C θ V t :=
-  derivationActionData_descend (J := SmallEtale.topology B S hS Y.obj) (A := A)
-    (O := structureRingSheaf B S hS Y) (q := q)
-    (M := (modulePushforward B S hS a).obj C) E f
-    (derivationFamilyOfHom B S hS b a C θ)
-    (derivationFamilyOfHom_mul B S hS b a C θ)
-    (derivationFamilyOfHom_map B S hS b a C θ) ι_smul V t
+private theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_apply
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ) (t : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj V) :
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation.descend t =
+      Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ V t :=
+  derivationActionData_descend (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (A := A)
+    (O := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) (q := q)
+    (M := (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a).obj C) E f
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom B S hS b a C θ)
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_mul B S hS b a C θ)
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_map B S hS b a C θ) ι_smul V t
 
 /-- The descended difference of `AlgebraicGeometry.Space.liftDifferenceDataOfHom` kills the
 sections read from the base: the derivation attached to `θ` does, which is the field `d_app` of
 Equation [Stacks Project, Tag 0619]. -/
-theorem liftDifferenceDataOfHom_descend_eq_zero
-    (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (s : (inverseImageStructureSheaf B S hS b).obj.obj V) :
-    (liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation.descend
-      ((structureSharpInverseImage B S hS b).hom.app V s) = 0 :=
-  (liftDifferenceDataOfHom_descend_apply B S hS b a C f ι_smul θ V _).trans
-    (derivationFamilyOfHom_app B S hS b a C θ V s)
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_eq_zero
+    (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V) :
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation.descend
+      ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0 :=
+  (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_apply B S hS b a C f ι_smul θ V _).trans
+    (Stacks.AlgebraicGeometry.Space.derivationFamilyOfHom_app B S hS b a C θ V s)
 
 /-- **The descended difference of the modified pair is the given linear map.**  For every
 `𝒪_X`-linear map `θ : a^*Ω_{Y/T} ⟶ C` the pair of lifts
@@ -326,30 +326,30 @@ With `AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_eq_zero_iff` — wh
 lifts with the same descended difference have the same comorphism — this is the bijectivity of
 the correspondence of [Stacks Project, Tag 0618] at the level of comorphisms, for the pairs of
 lifts with a fixed first member. -/
-theorem liftDifferenceDifferentialsHom_liftDifferenceDataOfHom :
-    liftDifferenceDifferentialsHom B S hS b a C
-        (liftDifferenceDataOfHom B S hS b a C f ι_smul θ)
-        (liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ) = θ := by
-  refine (eq_descendedDifferentialsHom B S hS b a C
-    (liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation
-    (liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ) θ ?_).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_liftDifferenceDataOfHom :
+    Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C
+        (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ)
+        (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ) = θ := by
+  refine (Stacks.AlgebraicGeometry.Space.eq_descendedDifferentialsHom B S hS b a C
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ).toQuotientDerivation
+    (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ) θ ?_).symm
   apply PresheafOfModulesOfCommRing.Derivation.ext
   ext V t
-  exact (liftDifferenceDataOfHom_descend_apply B S hS b a C f ι_smul θ V t).symm
+  exact (Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_apply B S hS b a C f ι_smul θ V t).symm
 
 include ι_smul in
 /-- **Every `𝒪_X`-linear map `a^*Ω_{Y/T} ⟶ C` is the descended difference of a pair of lifts
 whose first member is the given one.**  This is the existence half of
 [Stacks Project, Tag 0618] at the level of comorphisms: the correspondence `g ↦ θ` is onto. -/
-theorem exists_liftDifferenceData_liftDifferenceDifferentialsHom_eq :
-    ∃ (L : LiftDifferenceData q E) (hz : ∀ (V : (SmallEtale B S hS Y.obj)ᵒᵖ)
-        (s : (inverseImageStructureSheaf B S hS b).obj.obj V),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_liftDifferenceData_liftDifferenceDifferentialsHom_eq :
+    ∃ (L : LiftDifferenceData q E) (hz : ∀ (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+        (s : (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS b).obj.obj V),
         L.toQuotientDerivation.descend
-          ((structureSharpInverseImage B S hS b).hom.app V s) = 0),
-      L.f = f ∧ liftDifferenceDifferentialsHom B S hS b a C L hz = θ :=
-  ⟨liftDifferenceDataOfHom B S hS b a C f ι_smul θ,
-    liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ, rfl,
-    liftDifferenceDifferentialsHom_liftDifferenceDataOfHom B S hS b a C f ι_smul θ⟩
+          ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom.app V s) = 0),
+      L.f = f ∧ Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom B S hS b a C L hz = θ :=
+  ⟨Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom B S hS b a C f ι_smul θ,
+    Stacks.AlgebraicGeometry.Space.liftDifferenceDataOfHom_descend_eq_zero B S hS b a C f ι_smul θ, rfl,
+    Stacks.AlgebraicGeometry.Space.liftDifferenceDifferentialsHom_liftDifferenceDataOfHom B S hS b a C f ι_smul θ⟩
 
 end AlgebraicGeometry.Space
 

@@ -81,7 +81,7 @@ def finitePushforwardCoherent :
   ObjectProperty.lift _
     ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι ⋙ Scheme.Modules.pushforward π)
     fun F ↦
-      have : _root_.SheafOfModules.IsCoherent F.obj :=
+      have : Root.SheafOfModules.IsCoherent F.obj :=
         AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
       AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent
         (Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite
@@ -114,10 +114,10 @@ epimorphism. -/
 instance preservesEpimorphisms_finitePushforwardCoherent :
     (finitePushforwardCoherent π).PreservesEpimorphisms where
   preserves {A B} q hq := by
-    have _hA : _root_.SheafOfModules.IsCoherent
+    have _hA : Root.SheafOfModules.IsCoherent
         ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι.obj A) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent A.property
-    have _hB : _root_.SheafOfModules.IsCoherent
+    have _hB : Root.SheafOfModules.IsCoherent
         ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι.obj B) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent B.property
     have hqA : ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι.obj A).IsQuasicoherent :=
@@ -128,7 +128,7 @@ instance preservesEpimorphisms_finitePushforwardCoherent :
       ObjectProperty.preservesEpimorphisms_ι_of_isNormalMonoCategory _
     have hpush : Epi ((Scheme.Modules.pushforward π).map
         ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι.map q)) :=
-      @epi_pushforward_map_of_isAffineHom _ _ π _ _ _ hqA hqB
+      @AlgebraicGeometry.epi_pushforward_map_of_isAffineHom _ _ π _ _ _ hqA hqB
         ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).ι.map q) (hι.preserves q)
     have hrefl : (Stacks.SheafOfModules.coherentModules Y.ringCatSheaf).ι.ReflectsEpimorphisms :=
       Functor.reflectsEpimorphisms_of_faithful _
@@ -161,18 +161,18 @@ theorem shortExact_map_finitePushforwardCoherent
 morphism. -/
 @[stacks 0FDR "the induced homomorphism `K₀(Coh(X)) → K₀(Coh(Y))`"]
 def finitePushforwardCoherentHom :
-    GrothendieckGroup (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) →+
-      GrothendieckGroup (Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf) :=
-  GrothendieckGroup.map (finitePushforwardCoherent π)
+    CategoryTheory.GrothendieckGroup (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) →+
+      CategoryTheory.GrothendieckGroup (Stacks.SheafOfModules.CoherentModules Y.ringCatSheaf) :=
+  CategoryTheory.GrothendieckGroup.map (finitePushforwardCoherent π)
     (shortExact_map_finitePushforwardCoherent π)
 
 /-- The homomorphism on Grothendieck groups sends the class of a coherent module to the class of
 its direct image. -/
 theorem finitePushforwardCoherentHom_of
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    finitePushforwardCoherentHom π (GrothendieckGroup.of F) =
-      GrothendieckGroup.of ((finitePushforwardCoherent π).obj F) :=
-  GrothendieckGroup.map_of _ _ F
+    finitePushforwardCoherentHom π (CategoryTheory.GrothendieckGroup.of F) =
+      CategoryTheory.GrothendieckGroup.of ((finitePushforwardCoherent π).obj F) :=
+  CategoryTheory.GrothendieckGroup.map_of _ _ F
 
 end Coherent
 
@@ -189,9 +189,9 @@ theorem coherentModulesDimLE_finitePushforward (C : ChowSituation.{u}) (sX : X �
     have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     coherentModulesDimLE C sY k ((finitePushforwardCoherent π).obj F) := by
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  have hc : _root_.SheafOfModules.IsCoherent F.obj :=
+  have hc : Root.SheafOfModules.IsCoherent F.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
-  have hp : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj) :=
+  have hp : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite π F.obj
   exact schemeDeltaDimension_reducedSupport_pushforward_le C sX sY π hπ F.obj hF
 
@@ -259,9 +259,9 @@ morphism. -/
 def finitePushforwardDimLEHom (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π] (hπ : π ≫ sY = sX)
     (k : ℤ) :
-    GrothendieckGroup (CoherentModulesDimLE C sX k) →+
-      GrothendieckGroup (CoherentModulesDimLE C sY k) :=
-  GrothendieckGroup.map (finitePushforwardDimLE C sX sY π hπ k)
+    CategoryTheory.GrothendieckGroup (CoherentModulesDimLE C sX k) →+
+      CategoryTheory.GrothendieckGroup (CoherentModulesDimLE C sY k) :=
+  CategoryTheory.GrothendieckGroup.map (finitePushforwardDimLE C sX sY π hπ k)
     (shortExact_map_finitePushforwardDimLE C sX sY π hπ k)
 
 /-- The homomorphism on Grothendieck groups sends the class of a module of support dimension at
@@ -269,9 +269,9 @@ most `k` to the class of its direct image. -/
 theorem finitePushforwardDimLEHom_of (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π]
     (hπ : π ≫ sY = sX) (k : ℤ) (F : CoherentModulesDimLE C sX k) :
-    finitePushforwardDimLEHom C sX sY π hπ k (GrothendieckGroup.of F) =
-      GrothendieckGroup.of ((finitePushforwardDimLE C sX sY π hπ k).obj F) :=
-  GrothendieckGroup.map_of _ _ F
+    finitePushforwardDimLEHom C sX sY π hπ k (CategoryTheory.GrothendieckGroup.of F) =
+      CategoryTheory.GrothendieckGroup.of ((finitePushforwardDimLE C sX sY π hπ k).obj F) :=
+  CategoryTheory.GrothendieckGroup.map_of _ _ F
 
 /-! ### The induced homomorphism on the Grothendieck group of a dimension layer -/
 
@@ -279,9 +279,9 @@ theorem finitePushforwardDimLEHom_of (C : ChowSituation.{u}) (sX : X ⟶ C.S)
 def dimensionLayerFinitePushforwardAux (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π]
     (hπ : π ≫ sY = sX) (k : ℤ) :
-    GrothendieckGroup (CoherentModulesDimLE C sX k) →+
-      GrothendieckGroup (coherentDimensionQuotient C sY (k - 1) k) :=
-  (GrothendieckGroup.map (lowerDimensionClass C sY (k - 1) k).isoModSerre.Q
+    CategoryTheory.GrothendieckGroup (CoherentModulesDimLE C sX k) →+
+      CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C sY (k - 1) k) :=
+  (CategoryTheory.GrothendieckGroup.map (lowerDimensionClass C sY (k - 1) k).isoModSerre.Q
         (shortExact_map_q_lowerDimensionClass C sY k)).comp
     (finitePushforwardDimLEHom C sX sY π hπ k)
 
@@ -291,13 +291,13 @@ theorem dimensionLayerFinitePushforwardAux_comp_map_ι (C : ChowSituation.{u}) (
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π]
     (hπ : π ≫ sY = sX) (k : ℤ) :
     (dimensionLayerFinitePushforwardAux C sX sY π hπ k).comp
-        (GrothendieckGroup.map (lowerDimensionClass C sX (k - 1) k).ι
+        (CategoryTheory.GrothendieckGroup.map (lowerDimensionClass C sX (k - 1) k).ι
           (shortExact_map_ι_lowerDimensionClass C sX k)) = 0 := by
-  refine GrothendieckGroup.hom_ext fun G ↦ ?_
-  rw [AddMonoidHom.comp_apply, GrothendieckGroup.map_of, ObjectProperty.ι_obj,
+  refine CategoryTheory.GrothendieckGroup.hom_ext fun G ↦ ?_
+  rw [AddMonoidHom.comp_apply, CategoryTheory.GrothendieckGroup.map_of, ObjectProperty.ι_obj,
     dimensionLayerFinitePushforwardAux, AddMonoidHom.comp_apply, finitePushforwardDimLEHom_of,
-    GrothendieckGroup.map_of, AddMonoidHom.zero_apply]
-  exact GrothendieckGroup.of_eq_zero_of_isZero
+    CategoryTheory.GrothendieckGroup.map_of, AddMonoidHom.zero_apply]
+  exact CategoryTheory.GrothendieckGroup.of_eq_zero_of_isZero
     ((ObjectProperty.SerreClassLocalization.isZero_obj_iff
       (lowerDimensionClass C sY (k - 1) k).isoModSerre.Q (lowerDimensionClass C sY (k - 1) k) _).2
       (coherentModulesDimLE_finitePushforward C sX sY π hπ (k - 1) G.obj.obj G.property))
@@ -309,8 +309,8 @@ direct image along a finite morphism. -/
 def dimensionLayerFinitePushforwardHom (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π]
     (hπ : π ≫ sY = sX) (k : ℤ) :
-    GrothendieckGroup (coherentDimensionQuotient C sX (k - 1) k) →+
-      GrothendieckGroup (coherentDimensionQuotient C sY (k - 1) k) :=
+    CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C sX (k - 1) k) →+
+      CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C sY (k - 1) k) :=
   (QuotientAddGroup.lift _ (dimensionLayerFinitePushforwardAux C sX sY π hπ k)
         ((AddMonoidHom.range_le_ker_iff _ _).2
           (dimensionLayerFinitePushforwardAux_comp_map_ι C sX sY π hπ k))).comp
@@ -323,16 +323,16 @@ theorem dimensionLayerFinitePushforwardHom_of (C : ChowSituation.{u}) (sX : X �
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (π : X ⟶ Y) [IsFinite π]
     (hπ : π ≫ sY = sX) (k : ℤ) (F : CoherentModulesDimLE C sX k) :
     dimensionLayerFinitePushforwardHom C sX sY π hπ k
-        (GrothendieckGroup.of ((lowerDimensionClass C sX (k - 1) k).isoModSerre.Q.obj F)) =
-      GrothendieckGroup.of ((lowerDimensionClass C sY (k - 1) k).isoModSerre.Q.obj
+        (CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C sX (k - 1) k).isoModSerre.Q.obj F)) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C sY (k - 1) k).isoModSerre.Q.obj
         ((finitePushforwardDimLE C sX sY π hπ k).obj F)) := by
   have h : (dimensionLayerGrothendieckGroupEquiv C sX k).symm
-      (GrothendieckGroup.of ((lowerDimensionClass C sX (k - 1) k).isoModSerre.Q.obj F)) =
-      QuotientAddGroup.mk (GrothendieckGroup.of F) :=
-    ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv_symm_of_obj _ _ _ _ F
+      (CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C sX (k - 1) k).isoModSerre.Q.obj F)) =
+      QuotientAddGroup.mk (CategoryTheory.GrothendieckGroup.of F) :=
+    CategoryTheory.ObjectProperty.SerreClassLocalization.grothendieckGroupEquiv_symm_of_obj _ _ _ _ F
   rw [dimensionLayerFinitePushforwardHom, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
     h, QuotientAddGroup.lift_mk, dimensionLayerFinitePushforwardAux, AddMonoidHom.comp_apply,
-    finitePushforwardDimLEHom_of, GrothendieckGroup.map_of]
+    finitePushforwardDimLEHom_of, CategoryTheory.GrothendieckGroup.map_of]
 
 /-! ### Commutativity with the cycle class homomorphism -/
 
@@ -347,15 +347,15 @@ theorem properPushforwardHom_comp_dimensionLayerCycleHom (C : ChowSituation.{u})
         (dimensionLayerFinitePushforwardHom C sX sY π hπ k) := by
   have hLN : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   refine (AddMonoidHom.cancel_right
-    (ObjectProperty.SerreClassLocalization.grothendieckGroup_map_surjective
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.grothendieckGroup_map_surjective
       (lowerDimensionClass C sX (k - 1) k).isoModSerre.Q (lowerDimensionClass C sX (k - 1) k)
-      (shortExact_map_q_lowerDimensionClass C sX k))).1 (GrothendieckGroup.hom_ext fun F ↦ ?_)
+      (shortExact_map_q_lowerDimensionClass C sX k))).1 (CategoryTheory.GrothendieckGroup.hom_ext fun F ↦ ?_)
   rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply,
-    AddMonoidHom.comp_apply, GrothendieckGroup.map_of, dimensionLayerCycleHom_of,
+    AddMonoidHom.comp_apply, CategoryTheory.GrothendieckGroup.map_of, dimensionLayerCycleHom_of,
     dimensionLayerFinitePushforwardHom_of, dimensionLayerCycleHom_of, properPushforwardHom_apply]
-  have hc : _root_.SheafOfModules.IsCoherent F.obj.obj :=
+  have hc : Root.SheafOfModules.IsCoherent F.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent F.obj.property
-  have hp : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj.obj) :=
+  have hp : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward π).obj F.obj.obj) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite π
       F.obj.obj
   exact properPushforward_cycleAssociatedToCoherentSheaf C sX sY π hπ F.obj.obj k F.property
@@ -366,7 +366,7 @@ target. -/
 @[stacks 0FDR "commutativity of the left-hand square of the diagram, for `Y` Noetherian"]
 theorem dimensionLayerFinitePushforwardHom_comp_cycleDimensionLayerHom (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (π : X ⟶ Y) [IsFinite π] [IsNoetherian Y] (hπ : π ≫ sY = sX) (k : ℤ) :
+    (π : X ⟶ Y) [IsFinite π] [AlgebraicGeometry.IsNoetherian Y] (hπ : π ≫ sY = sX) (k : ℤ) :
     (dimensionLayerFinitePushforwardHom C sX sY π hπ k).comp (cycleDimensionLayerHom C sX k) =
       (cycleDimensionLayerHom C sY k).comp (properPushforwardHom C sX sY π hπ k) := by
   refine AddMonoidHom.ext fun c ↦ ?_
@@ -384,7 +384,7 @@ attached to `c`. -/
 @[stacks 0FDR "the left-hand square of the diagram on a cycle, for `Y` Noetherian"]
 theorem dimensionLayerFinitePushforwardHom_cycleDimensionLayerHom (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (π : X ⟶ Y) [IsFinite π] [IsNoetherian Y] (hπ : π ≫ sY = sX) (k : ℤ)
+    (π : X ⟶ Y) [IsFinite π] [AlgebraicGeometry.IsNoetherian Y] (hπ : π ≫ sY = sX) (k : ℤ)
     (c : CycleGroup C sX k) :
     dimensionLayerFinitePushforwardHom C sX sY π hπ k (cycleDimensionLayerHom C sX k c) =
       cycleDimensionLayerHom C sY k (properPushforwardHom C sX sY π hπ k c) :=

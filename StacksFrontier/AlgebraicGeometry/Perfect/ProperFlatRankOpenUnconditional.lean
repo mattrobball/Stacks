@@ -32,13 +32,15 @@ that.
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B9S].** Let `π : Y ⟶ T` be proper and of finite presentation, `ℱ` an
 `𝒪_Y`-module of finite presentation flat over `T`, `i` an integer and `r` a natural number. There
@@ -47,13 +49,13 @@ is an open `U ⊆ T` such that a morphism `h : T' ⟶ T` factors through `U` exa
 base change `π' : Y' ⟶ T'` of `π` along `h` (any cartesian square). -/
 @[stacks 0B9S "the rank r is a natural number: no module is locally free of negative rank, so \
 for r < 0 the source's open is empty"]
-theorem exists_opens_factorsThrough_iff_hasDerivedPushforwardRank {Y T : Scheme.{u}}
-    (π : Y ⟶ T) (hfp : FinitePresentation π) [IsProper π] (F : Y.Modules)
+theorem exists_opens_factorsThrough_iff_hasDerivedPushforwardRank {Y T : AlgebraicGeometry.Scheme.{u}}
+    (π : Y ⟶ T) (hfp : FinitePresentation π) [AlgebraicGeometry.IsProper π] (F : Y.Modules)
     (hF : F.IsFinitePresentation) (hflat : IsFlatOver π.toLRSHom.toShHom F) (i : ℤ) (r : ℕ) :
-    ∃ U : T.Opens, ∀ {Y' T' : Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
+    ∃ U : T.Opens, ∀ {Y' T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) (π' : Y' ⟶ T') (h' : Y' ⟶ Y),
       IsPullback h' π' π h →
       ((∃ g : T' ⟶ U.toScheme, g ≫ U.ι = h) ↔
-        HasDerivedPushforwardRank π' ((Scheme.Modules.pullback h').obj F) i r) :=
+        HasDerivedPushforwardRank π' ((AlgebraicGeometry.Scheme.Modules.pullback h').obj F) i r) :=
   exists_opens_factorsThrough_iff_of_baseChange
     (perfectDerivedPushforward_of_baseChange baseChangeDerivedPushforward)
     baseChangeDerivedPushforward π hfp F hF hflat i r
@@ -61,3 +63,4 @@ theorem exists_opens_factorsThrough_iff_hasDerivedPushforwardRank {Y T : Scheme.
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

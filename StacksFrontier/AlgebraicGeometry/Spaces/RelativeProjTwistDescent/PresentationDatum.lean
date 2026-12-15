@@ -43,11 +43,12 @@ turns into `𝒪_P(n)` (Stacks 084D).
 * [Stacks Project, Tag 01NR](https://stacks.math.columbia.edu/tag/01NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -454,3 +455,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

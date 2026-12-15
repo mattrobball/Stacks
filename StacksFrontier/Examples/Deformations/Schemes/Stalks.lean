@@ -48,6 +48,7 @@ points; the proofs then have to identify two proofs of the same equality of poin
 * [Stacks Project, Tag 0DZM](https://stacks.math.columbia.edu/tag/0DZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
@@ -238,3 +239,4 @@ theorem stalkBaseMap_transport
 end Deformation.Examples
 
 end
+end Stacks

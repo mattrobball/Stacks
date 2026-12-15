@@ -39,9 +39,10 @@ postcomposition with the morphism itself.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian _root_.HomologicalComplex
 open StacksDraft.DerivedHom.HomModuleBaseChange
 
 universe u
@@ -57,7 +58,7 @@ public theorem Adjunction.mapHomologicalComplex_unit_app_single
     {A B : Type*} [Category A] [Abelian A] [Category B] [Abelian B]
     {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive] (adj : F ⊣ G)
     {ι : Type*} (c : ComplexShape ι) [DecidableEq ι] (j : ι) (N : A) :
-    (adj.mapHomologicalComplex c).unit.app ((single A c j).obj N) ≫
+    ((mapHomologicalComplex adj c)).unit.app ((single A c j).obj N) ≫
         (G.mapHomologicalComplex c).map
             ((singleMapHomologicalComplex F c j).hom.app N) ≫
           (singleMapHomologicalComplex G c j).hom.app (F.obj N) =
@@ -110,7 +111,7 @@ public theorem comp_Q_map_single_map_unit_eq_zero
   rw [unit_app_Q_eq F comparison ((single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj N),
     ← Category.assoc] at h0
   have hz := zero_of_comp_mono _ h0
-  rw [← Adjunction.mapHomologicalComplex_unit_app_single
+  rw [← CategoryTheory.Adjunction.mapHomologicalComplex_unit_app_single
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R S)) (ComplexShape.up ℤ) 0 N]
   simp only [Functor.map_comp, ← Category.assoc, hz, Limits.zero_comp]
 
@@ -149,7 +150,7 @@ public theorem ext_comp_mk₀_unit_eq_zero
     [F.IsLeftDerivedFunctor comparison
       (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ))]
     [F.CommShift ℤ]
-    {M N : ModuleCat.{u} R} {n : ℕ} (x : Ext.{u} M N n)
+    {M N : ModuleCat.{u} R} {n : ℕ} (x : Abelian.Ext.{u} M N n)
     (hx : F.map x.hom = 0) :
     x.comp (Ext.mk₀ ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap R S)).unit.app N))
       (add_zero n) = 0 := by
@@ -179,3 +180,4 @@ public theorem ext_comp_mk₀_unit_eq_zero
 end StacksDraft.DerivedHom.SingleBaseChange
 
 end
+end Stacks

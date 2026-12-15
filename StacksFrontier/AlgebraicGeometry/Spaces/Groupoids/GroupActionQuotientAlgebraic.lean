@@ -47,13 +47,15 @@ sheafified; it is already part of the statement of
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 02Z2.** Let a group `G` act on an object `V` of the big fppf site of `S` so that
 no nonidentity element fixes a point of `V` and acts trivially on its residue field. Then the
@@ -64,7 +66,7 @@ This is `AlgebraicGeometry.Space.isAlgebraicSpace_actionQuotient` with its desce
 discharged by
 `AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft`. -/
 @[stacks 02Z2 "the quotient is an algebraic space"]
-theorem isAlgebraicSpace_actionQuotient_unconditional {S : Scheme.{u}} (G : Type v) [Group G]
+theorem isAlgebraicSpace_actionQuotient_unconditional {S : AlgebraicGeometry.Scheme.{u}} (G : Type v) [Group G]
     [Small.{u} G] (B : BigFppfSite.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (a : G →* Aut (underlyingOver B hS V))
@@ -76,3 +78,4 @@ theorem isAlgebraicSpace_actionQuotient_unconditional {S : Scheme.{u}} (G : Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

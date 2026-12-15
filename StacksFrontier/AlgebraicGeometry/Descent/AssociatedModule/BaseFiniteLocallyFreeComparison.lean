@@ -90,17 +90,19 @@ attribute's clause string records the direction proved.
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite free cofan of `𝓕|_V` gives a finite free cofan of `(𝓕^a)|_{(Sch/V)_τ}`.**  The
 localized associated-module functor of each of the five big sites preserves colimits, being a
@@ -163,7 +165,7 @@ public theorem isFiniteLocallyFreeOnSite_baseAssociatedModule_of_isFiniteLocally
       ((baseAssociatedModule B S hS τ).obj 𝓕) := by
   obtain ⟨I, V, hV, hfree⟩ :=
     (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-      S.zariskiRingedSite 𝓕).1 h
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕).1 h
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
     (baseRingedSite B S hS τ) ((baseAssociatedModule B S hS τ).obj 𝓕)).2
       ⟨ULift.{u + 1} I, fun i => (opensToBig B S hS).obj (V i.down),
@@ -175,3 +177,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

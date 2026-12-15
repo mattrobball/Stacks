@@ -64,13 +64,15 @@ functoriality of `HomologicalComplex.extendMap`, naturality of the Moore compari
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- **Being a quasi-isomorphism transports along an equality of morphisms.** Stated for two
 morphisms which are *variables*, so that the motive is always type-correct; a `rw` of an equality
@@ -93,10 +95,10 @@ complex**, in the `hom` direction: this is
 inverted. -/
 theorem mapHomologicalComplexExtendIso_hom_naturality {L : HomologicalComplex C c} (φ : K ⟶ L)
     (e : c.Embedding c') :
-    extendMap ((F.mapHomologicalComplex c).map φ) e ≫
+    _root_.HomologicalComplex.extendMap ((F.mapHomologicalComplex c).map φ) e ≫
         (mapHomologicalComplexExtendIso F L e).hom =
       (mapHomologicalComplexExtendIso F K e).hom ≫
-        (F.mapHomologicalComplex c').map (extendMap φ e) := by
+        (F.mapHomologicalComplex c').map (_root_.HomologicalComplex.extendMap φ e) := by
   rw [← cancel_epi (mapHomologicalComplexExtendIso F K e).inv, Iso.inv_hom_id_assoc,
     ← Category.assoc, ← mapHomologicalComplexExtendIso_inv_naturality, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
@@ -175,6 +177,7 @@ end
 end AlgebraicTopology
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) {ι : Type*} (c : ComplexShape ι)
 
@@ -186,13 +189,13 @@ commuting squares are the original ones together with
 noncomputable def shortComplexExtendScalarsAdjoint
     {P : ShortComplex (HomologicalComplex (ModuleCat.{u} R) c)}
     {Q : ShortComplex (HomologicalComplex (ModuleCat.{u} S) c)}
-    (φ : P ⟶ Q.map ((restrictScalars f).mapHomologicalComplex c)) :
-    P.map ((extendScalars f).mapHomologicalComplex c) ⟶ Q where
-  τ₁ := ((extendScalars f).mapHomologicalComplex c).map φ.τ₁ ≫
+    (φ : P ⟶ Q.map ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c)) :
+    P.map ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c) ⟶ Q where
+  τ₁ := ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₁ ≫
     extendRestrictScalarsAdjCounitComplex f c Q.X₁
-  τ₂ := ((extendScalars f).mapHomologicalComplex c).map φ.τ₂ ≫
+  τ₂ := ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₂ ≫
     extendRestrictScalarsAdjCounitComplex f c Q.X₂
-  τ₃ := ((extendScalars f).mapHomologicalComplex c).map φ.τ₃ ≫
+  τ₃ := ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₃ ≫
     extendRestrictScalarsAdjCounitComplex f c Q.X₃
   comm₁₂ := by
     have h := φ.comm₁₂
@@ -211,9 +214,9 @@ noncomputable def shortComplexExtendScalarsAdjoint
 theorem shortComplexExtendScalarsAdjoint_τ₂
     {P : ShortComplex (HomologicalComplex (ModuleCat.{u} R) c)}
     {Q : ShortComplex (HomologicalComplex (ModuleCat.{u} S) c)}
-    (φ : P ⟶ Q.map ((restrictScalars f).mapHomologicalComplex c)) :
+    (φ : P ⟶ Q.map ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c)) :
     (shortComplexExtendScalarsAdjoint f c φ).τ₂ =
-      ((extendScalars f).mapHomologicalComplex c).map φ.τ₂ ≫
+      ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₂ ≫
         extendRestrictScalarsAdjCounitComplex f c Q.X₂ :=
   rfl
 
@@ -223,9 +226,9 @@ theorem shortComplexExtendScalarsAdjoint_τ₂
 theorem shortComplexExtendScalarsAdjoint_τ₁
     {P : ShortComplex (HomologicalComplex (ModuleCat.{u} R) c)}
     {Q : ShortComplex (HomologicalComplex (ModuleCat.{u} S) c)}
-    (φ : P ⟶ Q.map ((restrictScalars f).mapHomologicalComplex c)) :
+    (φ : P ⟶ Q.map ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c)) :
     (shortComplexExtendScalarsAdjoint f c φ).τ₁ =
-      ((extendScalars f).mapHomologicalComplex c).map φ.τ₁ ≫
+      ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₁ ≫
         extendRestrictScalarsAdjCounitComplex f c Q.X₁ :=
   rfl
 
@@ -235,9 +238,9 @@ theorem shortComplexExtendScalarsAdjoint_τ₁
 theorem shortComplexExtendScalarsAdjoint_τ₃
     {P : ShortComplex (HomologicalComplex (ModuleCat.{u} R) c)}
     {Q : ShortComplex (HomologicalComplex (ModuleCat.{u} S) c)}
-    (φ : P ⟶ Q.map ((restrictScalars f).mapHomologicalComplex c)) :
+    (φ : P ⟶ Q.map ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c)) :
     (shortComplexExtendScalarsAdjoint f c φ).τ₃ =
-      ((extendScalars f).mapHomologicalComplex c).map φ.τ₃ ≫
+      ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map φ.τ₃ ≫
         extendRestrictScalarsAdjCounitComplex f c Q.X₃ :=
   rfl
 
@@ -249,19 +252,19 @@ into `AlgebraicTopology.extendMooreMap`. -/
 theorem extendMap_extendScalars_extendMooreMap_comp_counit
     {X : SimplicialObject (ModuleCat.{u} R)} {Y : SimplicialObject (ModuleCat.{u} S)}
     (α : X ⟶ ((SimplicialObject.whiskering (ModuleCat.{u} S) (ModuleCat.{u} R)).obj
-      (restrictScalars f)).obj Y)
+      (_root_.ModuleCat.restrictScalars f)).obj Y)
     {ι' : Type*} {c' : ComplexShape ι'} (e : (ComplexShape.down ℕ).Embedding c') :
     HomologicalComplex.extendMap
-        (((extendScalars f).mapHomologicalComplex (ComplexShape.down ℕ)).map
+        (((_root_.ModuleCat.extendScalars f).mapHomologicalComplex (ComplexShape.down ℕ)).map
               ((alternatingFaceMapComplex (ModuleCat.{u} R)).map α ≫
                 (alternatingFaceMapComplexCompMapHomologicalComplexIso
-                  (restrictScalars f)).inv.app Y) ≫
+                  (_root_.ModuleCat.restrictScalars f)).inv.app Y) ≫
             extendRestrictScalarsAdjCounitComplex f (ComplexShape.down ℕ)
               ((alternatingFaceMapComplex (ModuleCat.{u} S)).obj Y)) e =
-      (HomologicalComplex.mapHomologicalComplexExtendIso (extendScalars f)
+      (HomologicalComplex.mapHomologicalComplexExtendIso (_root_.ModuleCat.extendScalars f)
           ((alternatingFaceMapComplex (ModuleCat.{u} R)).obj X) e).hom ≫
-        (((extendScalars f).mapHomologicalComplex c').map
-            (AlgebraicTopology.extendMooreMap (restrictScalars f) e α) ≫
+        (((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c').map
+            (AlgebraicTopology.extendMooreMap (_root_.ModuleCat.restrictScalars f) e α) ≫
           extendRestrictScalarsAdjCounitComplex f c'
             ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} S) e).obj Y)) :=
   extendMap_comp_extendRestrictScalarsAdjCounitComplex f (ComplexShape.down ℕ) e _
@@ -273,12 +276,12 @@ carries an isomorphism to one. -/
 theorem isIso_extendScalars_extendMooreMap_comp_counit
     {X : SimplicialObject (ModuleCat.{u} R)} {Y : SimplicialObject (ModuleCat.{u} S)}
     (α : X ⟶ ((SimplicialObject.whiskering (ModuleCat.{u} S) (ModuleCat.{u} R)).obj
-      (restrictScalars f)).obj Y)
+      (_root_.ModuleCat.restrictScalars f)).obj Y)
     {ι' : Type*} {c' : ComplexShape ι'} (e : (ComplexShape.down ℕ).Embedding c')
-    (h : ∀ n : SimplexCategoryᵒᵖ, IsIso ((extendScalars f).map (α.app n) ≫
-      (extendRestrictScalarsAdj f).counit.app (Y.obj n))) :
-    IsIso (((extendScalars f).mapHomologicalComplex c').map
-        (AlgebraicTopology.extendMooreMap (restrictScalars f) e α) ≫
+    (h : ∀ n : SimplexCategoryᵒᵖ, IsIso ((_root_.ModuleCat.extendScalars f).map (α.app n) ≫
+      (_root_.ModuleCat.extendRestrictScalarsAdj f).counit.app (Y.obj n))) :
+    IsIso (((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c').map
+        (AlgebraicTopology.extendMooreMap (_root_.ModuleCat.restrictScalars f) e α) ≫
       extendRestrictScalarsAdjCounitComplex f c'
         ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} S) e).obj Y)) := by
   refine @IsIso.of_isIso_fac_left _ _ _ _ _ _ _ _ (Iso.isIso_hom _) ?_
@@ -294,13 +297,13 @@ consumers instantiate it at the naturality square of the comparison of [Stacks, 
 theorem extendScalars_comp_counit_naturality
     {K K' : HomologicalComplex (ModuleCat.{u} R) c}
     {L L' : HomologicalComplex (ModuleCat.{u} S) c} (a : K ⟶ K')
-    (b : K' ⟶ ((restrictScalars f).mapHomologicalComplex c).obj L')
-    (a' : K ⟶ ((restrictScalars f).mapHomologicalComplex c).obj L) (b' : L ⟶ L')
-    (h : a ≫ b = a' ≫ ((restrictScalars f).mapHomologicalComplex c).map b') :
-    ((extendScalars f).mapHomologicalComplex c).map a ≫
-        (((extendScalars f).mapHomologicalComplex c).map b ≫
+    (b : K' ⟶ ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c).obj L')
+    (a' : K ⟶ ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c).obj L) (b' : L ⟶ L')
+    (h : a ≫ b = a' ≫ ((_root_.ModuleCat.restrictScalars f).mapHomologicalComplex c).map b') :
+    ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map a ≫
+        (((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map b ≫
           extendRestrictScalarsAdjCounitComplex f c L') =
-      (((extendScalars f).mapHomologicalComplex c).map a' ≫
+      (((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c).map a' ≫
           extendRestrictScalarsAdjCounitComplex f c L) ≫ b' := by
   rw [← Category.assoc, ← Functor.map_comp, h, Functor.map_comp, Category.assoc,
     extendRestrictScalarsAdjCounitComplex_naturality, ← Category.assoc]
@@ -311,20 +314,21 @@ of scalars along a flat map preserves finite limits (`extendScalars_preservesFin
 and finite colimits (it is a left adjoint). -/
 theorem shortExact_map_extendScalars_of_flat (hf : f.Flat)
     {P : ShortComplex (HomologicalComplex (ModuleCat.{u} R) c)} (hP : P.ShortExact) :
-    (P.map ((extendScalars f).mapHomologicalComplex c)).ShortExact := by
-  have : PreservesFiniteLimits (extendScalars.{u, u, u} f) :=
+    (P.map ((_root_.ModuleCat.extendScalars f).mapHomologicalComplex c)).ShortExact := by
+  have : PreservesFiniteLimits (_root_.ModuleCat.extendScalars.{u, u, u} f) :=
     extendScalars_preservesFiniteLimits_of_flat'.{u, u} f hf
-  have : PreservesColimitsOfSize.{0, 0} (extendScalars.{u, u, u} f) :=
-    (extendRestrictScalarsAdj.{u, u, u} f).leftAdjoint_preservesColimits
-  have : PreservesFiniteColimits (extendScalars.{u, u, u} f) :=
+  have : PreservesColimitsOfSize.{0, 0} (_root_.ModuleCat.extendScalars.{u, u, u} f) :=
+    (_root_.ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).leftAdjoint_preservesColimits
+  have : PreservesFiniteColimits (_root_.ModuleCat.extendScalars.{u, u, u} f) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   rw [HomologicalComplex.shortExact_iff_degreewise_shortExact] at hP ⊢
   intro i
-  exact (hP i).map_of_exact (extendScalars f)
+  exact (hP i).map_of_exact (_root_.ModuleCat.extendScalars f)
 
 end ModuleCat
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **The functoriality map of [Stacks, Tag 08PN] on the cotangent complexes is the induced map
 of the simplicial functoriality map.** Both `CommAlgCat.squareCotangentComplexMap` and
@@ -340,3 +344,4 @@ theorem extendMooreMap_squareCotangentSimplicialMap {A A' : Type u} [CommRing A]
 end CommAlgCat
 
 end
+end Stacks

@@ -68,13 +68,15 @@ meromorphic section (`AlgebraicGeometry.Space.chowClass_sectionWeilDivisor`).
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -109,7 +111,7 @@ theorem PrimeDivisor.exists_closedSubspaceComponentImage_of_map_ne_top
       closedSubspaceComponentImage D sX hX Y.val Y.property Zc =
         Z.toIntegralClosedSubspace D.site D.base D.base_mem := by
   set U := Z.genericChart D.site D.base D.base_mem hX.1 hint.2.1 with hU
-  have : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj
       (Z.genericEtaleChart D.site D.base D.base_mem hX.1 hint.2.1).obj.left) :=
     Z.isAffine_genericChart D.site D.base D.base_mem hX.1 hint.2.1
   -- the marked point lies in the zero locus of the defining ideal
@@ -117,9 +119,9 @@ theorem PrimeDivisor.exists_closedSubspaceComponentImage_of_map_ne_top
       (Z.genericEtaleChart D.site D.base D.base_mem hX.1 hint.2.1).obj.left).zeroLocus
         {k | k ∈ definingIdealAt D.site D.base D.base_mem ⟨X, hX.1⟩ Y
           (op (Z.genericEtaleChart D.site D.base D.base_mem hX.1 hint.2.1))} := by
-    refine (Scheme.mem_zeroLocus_iff _ _ _).2 fun k hk hku => hne ?_
+    refine (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).2 fun k hk hku => hne ?_
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hk)
-      ((Scheme.mem_basicOpen _ k U.point trivial).1 hku)
+      ((AlgebraicGeometry.Scheme.mem_basicOpen _ k U.point trivial).1 hku)
   have hrange := range_rep_snd_eq_zeroLocus_definingIdealAt D.site D.base D.base_mem ⟨X, hX.1⟩ Y
     (Z.genericEtaleChart D.site D.base D.base_mem hX.1 hint.2.1)
   have hz' : U.point ∈ Set.range ((BigFppfOver.toScheme D.site D.base D.base_mem).map
@@ -405,3 +407,4 @@ theorem sectionWeilDivisor_eq_zeroSchemeCycle_and_weilDivisorOfInvertibleSheaf_e
 end AlgebraicGeometry.Space
 
 end
+end Stacks

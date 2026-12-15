@@ -46,11 +46,13 @@ index sets of the source carry no universe constraint.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
 
@@ -67,7 +69,7 @@ include hP
 /-- A local property is stable under composition with a principal localization of the
 target. -/
 theorem stableUnderCompositionWithLocalizationAwayTarget :
-    StableUnderCompositionWithLocalizationAwayTarget P := by
+    RingHom.StableUnderCompositionWithLocalizationAwayTarget P := by
   intro R S T _ _ _ _ s _ f hf
   have := isLocalization_away_one_self R
   have := hP.compPrincipalLocalizations (R := R) (A := S) (Rf := R) (Aa := T) (1 : R) s f hf
@@ -76,18 +78,18 @@ theorem stableUnderCompositionWithLocalizationAwayTarget :
 /-- A local property is stable under composition with a principal localization of the
 source. -/
 theorem stableUnderCompositionWithLocalizationAwaySource :
-    StableUnderCompositionWithLocalizationAwaySource P := by
+    RingHom.StableUnderCompositionWithLocalizationAwaySource P := by
   intro R Rr T _ _ _ _ r _ f hf
   have := isLocalization_away_one_self T
   have := hP.compPrincipalLocalizations (R := R) (A := T) (Rf := Rr) (Aa := T) r (1 : T) f hf
   rwa [Algebra.algebraMap_self, RingHom.id_comp] at this
 
 /-- A local property descends along an arbitrary spanning family of the target. -/
-theorem ofLocalizationSpanTarget : OfLocalizationSpanTarget P :=
+theorem ofLocalizationSpanTarget : RingHom.OfLocalizationSpanTarget P :=
   (RingHom.ofLocalizationSpanTarget_iff_finite @P).mpr hP.ofLocalizationFiniteSpanTarget
 
 /-- A local property can be checked after localizing the source on a spanning family. -/
-theorem ofLocalizationSpan : OfLocalizationSpan P := by
+theorem ofLocalizationSpan : RingHom.OfLocalizationSpan P := by
   intro R S _ _ f s hs H
   refine hP.ofLocalizationSpanTarget f (f '' s)
     (by rw [← Ideal.map_span, hs, Ideal.map_top]) ?_
@@ -100,7 +102,7 @@ theorem ofLocalizationSpan : OfLocalizationSpan P := by
     IsLocalization.map_comp] at this
 
 /-- A local property in the sense of the Stacks Project is local in Mathlib's sense. -/
-theorem propertyIsLocal : PropertyIsLocal P where
+theorem propertyIsLocal : RingHom.PropertyIsLocal P where
   localizationAwayPreserves := hP.localizationAwayPreserves
   ofLocalizationSpanTarget := hP.ofLocalizationSpanTarget
   ofLocalizationSpan := hP.ofLocalizationSpan
@@ -149,7 +151,7 @@ variable {X S : Scheme.{u}}
 theorem appLE_of_locallyOfType (hP : RingHom.StacksPropertyIsLocal P) {f : X ⟶ S}
     (hf : locallyOfType P f) (V : S.affineOpens) (U : X.affineOpens) (e : U.val ≤ f ⁻¹ᵁ V.val) :
     P (f.appLE V U e).hom :=
-  have := hP.hasRingHomProperty
+  have := (_root_.Stacks.AlgebraicGeometry.RingHom.StacksPropertyIsLocal.hasRingHomProperty hP)
   HasRingHomProperty.appLE (locallyOfType P) f hf V U e
 
 /-- If `f` is locally of type `P` for a local property `P`, then so is its restriction
@@ -158,7 +160,7 @@ theorem appLE_of_locallyOfType (hP : RingHom.StacksPropertyIsLocal P) {f : X ⟶
 theorem locallyOfType_resLE (hP : RingHom.StacksPropertyIsLocal P) {f : X ⟶ S}
     (hf : locallyOfType P f) (V : S.Opens) (U : X.Opens) (e : U ≤ f ⁻¹ᵁ V) :
     locallyOfType P (f.resLE V U e) :=
-  have := hP.hasRingHomProperty
+  have := (_root_.Stacks.AlgebraicGeometry.RingHom.StacksPropertyIsLocal.hasRingHomProperty hP)
   IsZariskiLocalAtSource.resLE e hf
 
 /-- For a local property `P`, being locally of type `P` can be checked on all pairs of affine
@@ -173,7 +175,7 @@ theorem locallyOfType_tfae (hP : RingHom.StacksPropertyIsLocal P) (f : X ⟶ S) 
       ∃ 𝒱 : Set S.affineOpens, (⨆ V ∈ 𝒱, V.val) = ⊤ ∧ ∀ V ∈ 𝒱, ∃ 𝒰 : Set X.affineOpens,
         (⨆ U ∈ 𝒰, U.val) = f ⁻¹ᵁ V.val ∧ ∀ U ∈ 𝒰, ∃ e : U.val ≤ f ⁻¹ᵁ V.val,
             P (f.appLE V U e).hom] := by
-  have := hP.hasRingHomProperty
+  have := (_root_.Stacks.AlgebraicGeometry.RingHom.StacksPropertyIsLocal.hasRingHomProperty hP)
   have : (locallyOfType P).RespectsRight @IsOpenImmersion :=
     have := HasRingHomProperty.respects_isOpenImmersion (P := locallyOfType P)
       hP.stableUnderCompositionWithLocalizationAwaySource
@@ -243,7 +245,7 @@ type `P` is locally of type `P`. -/
 theorem locallyOfType_comp (hP : RingHom.StacksPropertyIsLocal P)
     (hPc : RingHom.StableUnderComposition P) {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : locallyOfType P f) (hg : locallyOfType P g) : locallyOfType P (f ≫ g) :=
-  have := hP.hasRingHomProperty
+  have := (_root_.Stacks.AlgebraicGeometry.RingHom.StacksPropertyIsLocal.hasRingHomProperty hP)
   have := HasRingHomProperty.stableUnderComposition (P := locallyOfType P) hPc
   (locallyOfType P).comp_mem f g hf hg
 
@@ -293,3 +295,4 @@ theorem smooth_tfae_and_resLE (f : X ⟶ S) :
   ⟨smooth_tfae f, fun hf U V e ↦ smooth_resLE hf V U e⟩
 
 end AlgebraicGeometry
+end Stacks

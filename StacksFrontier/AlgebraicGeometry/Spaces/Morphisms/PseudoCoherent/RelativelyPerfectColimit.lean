@@ -62,6 +62,7 @@ The derived categories are the model `CategoryTheory.HasDerivedCategory.standard
 * [Stacks Project, Tag 0DI8](https://stacks.math.columbia.edu/tag/0DI8)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -71,11 +72,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -98,8 +100,8 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
 
 namespace RelativeDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-! ### The structure morphisms of the base changes -/
@@ -222,7 +224,7 @@ def RelativelyPerfectColimit : Prop :=
         ∃ (j : D.LaterIndex) (h : i.val ≤ j.val)
           (ψ : ((smallEtaleDerivedPullbackData B S hS).pull (D.sourceTransition h)).obj E ⟶
             ((smallEtaleDerivedPullbackData B S hS).pull (D.sourceTransition h)).obj E'),
-          φ = Functor.conjHom (D.projectionComparison h) ψ) ∧
+          φ = CategoryTheory.Functor.conjHom (D.projectionComparison h) ψ) ∧
     (∀ (i : D.LaterIndex) (E E' : derivedModules B S hS (D.stageSource i)),
       D.IsStagePerfect i E → D.IsStagePerfect i E' →
       ∀ ψ ψ' : E ⟶ E',
@@ -237,3 +239,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

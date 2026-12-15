@@ -60,17 +60,17 @@ theorem derivedSheafHomComposition_structureSheaf_whiskerRight_comp_derivedSheaf
     (K : DerivedCategory (StructureSheafModules Rc)) :
     (letI := derivedMonoidalStructure Rc
     derivedSheafHomComposition Rc K
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K ▷ K ≫
         derivedSheafHomCounit Rc K K =
       (α_ (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
           (derivedDual Rc K) K).hom ≫
         (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K ◁
           derivedDualEvaluation Rc K) ≫
           derivedSheafHomCounit Rc
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) K) := by
-  have h := compositionApplicationLaw Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc)) K
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K) := by
+  have h := compositionApplicationLaw Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K
   unfold CompositionApplicationLaw at h
   rw [derivedSheafHomCounit_structureSheaf_eq_derivedDualEvaluation] at h
   exact h
@@ -130,7 +130,7 @@ theorem derivedDual_isLeftDual (hK : Stacks.Cohomology.PerfectComplexes.IsPerfec
       derivedDualCoevaluation X.sheaf K
           (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect X K hK) ≫
           derivedTensorDualToSheafHom X.sheaf K K =
-        RingedSite.derivedIdentitySection (ringedSite X.sheaf) K ∧
+        AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite X.sheaf) K ∧
       derivedDualCoevaluation X.sheaf K
           (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect X K hK) ▷ K ≫
           (α_ K (derivedDual X.sheaf K) K).hom ≫ K ◁ derivedDualEvaluation X.sheaf K =
@@ -153,7 +153,7 @@ in one section ring (`Stacks.SheafOfModules.not_isZero_derivedStructureSheaf`), 
 `Spec ℤ` (`Stacks.SheafOfModules.OnSpace.not_isZero_derivedStructureSheaf_specULiftInt`). -/
 theorem isPerfect_derivedStructureSheaf_space :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X)
-      (RingedSite.derivedStructureSheaf (ringedSite X.sheaf)) :=
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite X.sheaf)) :=
   Stacks.Cohomology.PerfectComplexes.isPerfect_of_ringedSite X _
     (isPerfect_derivedStructureSheaf X.sheaf)
 

@@ -52,9 +52,10 @@ a scalar `a` to the cochain `a • 𝟙`.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -238,3 +239,4 @@ end OverRing
 end Dualizing
 
 end
+end Stacks

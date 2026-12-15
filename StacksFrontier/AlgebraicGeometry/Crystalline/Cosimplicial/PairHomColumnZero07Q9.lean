@@ -36,6 +36,7 @@ is used in the proof of [Stacks, Lemma 60.22.4, Tag 07Q9].
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,9 +48,9 @@ attribute [local instance high]
 
 universe u v w
 
-open CategoryTheory AlgebraicTopology
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicTopology
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -91,7 +92,7 @@ theorem formsZeroEquiv_formsMap07Q9 (b : ℕ) (omega : E.forms p 0 b) :
         adicCompletionMapₛₗ
           (exteriorPower.zeroEquiv (D.carrier b)
             (dividedPowerDifferentials (A := A) (D.dividedPowers b))).toLinearMap
-          (le_of_eq (Ideal.map_id (pAdicIdeal (A := D.carrier b) p))) x :=
+          (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D.carrier b) p))) x :=
     fun _ _ => adicCompletionMap_eq_mapₛₗ _ _ _
   rw [e E', e E]
   exact hleft.symm.trans hright
@@ -125,8 +126,8 @@ theorem carrierMap07Q9_app_down (n : SimplexCategory)
     (F.carrierMap07Q9.app n x).down = F.app n.len x.down :=
   rfl
 
-variable [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
-  [∀ b, IsAdicComplete (pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)]
+variable [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
+  [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p) (W'.carrier b)]
 
 /-- **Through the identifications of the columns zero with the modules, the induced map of the
 columns zero is the component of the morphism.**  This is
@@ -168,3 +169,4 @@ end CosimplicialCompletedPair.Hom
 end Crystalline
 
 end
+end Stacks

@@ -46,9 +46,10 @@ The zero case of the induction is the empty biproduct, which is a zero object be
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StrictlyPerfect
 
 universe d u
 
@@ -88,8 +89,9 @@ public theorem isZero_biproduct_of_isEmpty {J : Type*} [Finite J] [IsEmpty J] (f
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **A binary direct sum of `m`-pseudo-coherent objects is `m`-pseudo-coherent.**
 
@@ -116,11 +118,11 @@ public theorem isPseudoCoherentFrom_biproduct (m : ℤ) :
   induction n with
   | zero =>
     exact fun f _ =>
-      (isPseudoCoherent_of_isZero (isZero_biproduct_of_isEmpty f)).isPseudoCoherentFrom m
+      (isPseudoCoherent_of_isZero (CategoryTheory.Limits.isZero_biproduct_of_isEmpty f)).isPseudoCoherentFrom m
   | succ n ih =>
     intro f hf
     exact (isPseudoCoherentFrom_biprod m (hf 0) (ih _ fun i => hf i.succ)).ofIso
-      (biproductFinSuccIso n f).symm
+      (CategoryTheory.Limits.biproductFinSuccIso n f).symm
 
 /-- **The `n`-fold direct sum of an `m`-pseudo-coherent object is `m`-pseudo-coherent.**
 
@@ -134,3 +136,4 @@ public theorem isPseudoCoherentFrom_biproduct_const (m : ℤ)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

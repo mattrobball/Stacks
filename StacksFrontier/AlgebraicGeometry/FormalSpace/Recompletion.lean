@@ -89,13 +89,15 @@ subset of `|X_red|` and closedness is carried only where the source carries it.
 * [Stacks Project, Tag 0GVT](https://stacks.math.columbia.edu/tag/0GVT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C) {A : Type u₂}
   [Category.{v₂} A]
@@ -122,8 +124,9 @@ private theorem isoSheafify_inv_comp {P Q : Cᵒᵖ ⥤ A} (hP : Presheaf.IsShea
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The completion of a sheaf of large sets along a set of its points -/
 
@@ -211,7 +214,7 @@ theorem completionSheafULiftInclusion_hom (X : FormalSpace.FppfSheaf B S hS)
     (completionSheafULiftInclusion B S hS X T).hom =
       (BigFppfOver.topology B S hS).sheafifyLift
         (completionSubfunctorULift B S hS X.obj T).ι X.property :=
-  (BigFppfOver.topology B S hS).sheafifyMap_comp_isoSheafify_inv X.property _
+  (CategoryTheory.GrothendieckTopology.sheafifyMap_comp_isoSheafify_inv (BigFppfOver.topology B S hS) X.property _)
 
 /-- The morphism of completion subfunctors induced by a morphism `f : X' ⟶ X` of presheaves of
 `Type (u + 1)` which carries the set `T'` of points of the source into the set `T` of points
@@ -299,18 +302,19 @@ theorem isPullback_completionSheafMapULift {X' X : FormalSpace.FppfSheaf B S hS}
   · rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp]
     rfl
   · exact Sheaf.hom_ext
-      (((BigFppfOver.topology B S hS).sheafifyMap_comp_isoSheafify_inv
-          X.property f.hom).trans
-        ((BigFppfOver.topology B S hS).isoSheafify_inv_comp
-          X'.property X.property f.hom).symm)
+      (((CategoryTheory.GrothendieckTopology.sheafifyMap_comp_isoSheafify_inv (BigFppfOver.topology B S hS)
+          X.property f.hom)).trans
+        ((CategoryTheory.GrothendieckTopology.isoSheafify_inv_comp (BigFppfOver.topology B S hS)
+          X'.property X.property f.hom)).symm)
   · rw [Iso.refl_hom, Category.id_comp]
     rfl
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The reduction of a morphism -/
 
@@ -426,3 +430,4 @@ theorem isPullback_completionAlongMap {X' X Xred' Xred : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

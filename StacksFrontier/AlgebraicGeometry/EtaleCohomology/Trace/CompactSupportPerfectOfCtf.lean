@@ -43,11 +43,11 @@ attribute [local instance] HasDerivedCategory.standard etaleModuleInverseImage_p
 
 /-- **`RΓ_c(X_k̄, K)` is perfect** for a compactification `j : X ⟶ X̄` by a projective curve and
 `K` with `j_! K ∈ D_ctf(X̄, Λ)`. -/
-theorem isPerfect_compactSupportFrobeniusCohomology_of_isCtf (B : BigEtaleSite.{u})
+theorem isPerfect_compactSupportFrobeniusCohomology_of_isCtf (B : AlgebraicGeometry.BigEtaleSite.{u})
     (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-    {f : X ⟶ Spec (.of k)} (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+    {f : X ⟶ Spec (.of k)} (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
     [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (hB : B.Contains j.space)
-    (hcurve : IsCurve k j.toBase) (hproj : IsProjective j.toBase)
+    (hcurve : AlgebraicGeometry.IsCurve k j.toBase) (hproj : AlgebraicGeometry.IsProjective j.toBase)
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ X))
     (hK : IsCtf.{u, r} B ⟨j.space, hB⟩ Λ (DerivedCategory.Q.obj
       ((etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapCochainComplexPlus.obj K).obj)) :
@@ -60,16 +60,16 @@ theorem isPerfect_compactSupportFrobeniusCohomology_of_isCtf (B : BigEtaleSite.{
   exact ((etaleModuleDerivedGlobalSectionsCompIso.{u, r} Λ
       (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).app _).symm ≪≫
     (etaleModuleDerivedGlobalSections.{u, r} Λ _).mapIso
-      ((Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, r} Λ
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleInverseImage.{u, r} Λ
         (fieldBaseChangeProj (Over.mk j.toBase) kbar))).app L).symm
 
 /-- **`RΓ_c(X_k̄, K)` is perfect for `K ∈ D_ctf(X, Λ)`**, `X` quasi-compact over `k`, and a
 compactification `j : X ⟶ X̄` by a projective curve. -/
 theorem isPerfect_compactSupportFrobeniusCohomology_of_isCtf_of_isProjective
-    (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
-    {X : B.Scheme} {f : X.obj ⟶ Spec (.of k)} [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
+    {X : B.Scheme} {f : X.obj ⟶ Spec (.of k)} [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
-    (hB : B.Contains j.space) (hcurve : IsCurve k j.toBase) (hproj : IsProjective j.toBase)
+    (hB : B.Contains j.space) (hcurve : AlgebraicGeometry.IsCurve k j.toBase) (hproj : AlgebraicGeometry.IsProjective j.toBase)
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Q.obj K.obj)) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -85,11 +85,11 @@ theorem isPerfect_compactSupportFrobeniusCohomology_of_isCtf_of_isProjective
   let i : (Scheme.IdealSheafData.vanishingIdeal C).subscheme ⟶ j.space :=
     (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
   have hZB : B.Contains (Scheme.IdealSheafData.vanishingIdeal C).subscheme :=
-    Scheme.size_lt_of_isClosedImmersion i hB
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i hB
   let ii : (⟨_, hZB⟩ : B.Scheme) ⟶ Xb := ObjectProperty.homMk i
   have : IsClosedImmersion (B.inclusion.map ii) := inferInstanceAs (IsClosedImmersion i)
   have hrange : Set.range i.base = (Set.range j.immersion.base)ᶜ :=
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   have hij : Set.range (B.inclusion.map jj).base = (Set.range (B.inclusion.map ii).base)ᶜ := by
     change Set.range j.immersion.base = (Set.range i.base)ᶜ
     rw [hrange, compl_compl]

@@ -98,9 +98,10 @@ about the glueing functor being fully faithful.
 * [Stacks Project, Tag 0F9T](https://stacks.math.columbia.edu/tag/0F9T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -109,8 +110,8 @@ namespace BeauvilleLaszlo.Space
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance (priority := high) hasPullback_presheaf_beauvilleLaszloGlueingFullyFaithful
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -118,9 +119,9 @@ private instance (priority := high) hasPullback_presheaf_beauvilleLaszloGlueingF
 
 /-- Affine algebraic spaces over `Spec R` which are glueable for the pair `(g, f)`. -/
 abbrev affineGlueableSpaces {R : Type u} {R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R))) :
-    ObjectProperty (AlgebraicSpaces B (Spec (.of R)) hX) :=
+    ObjectProperty (AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) :=
   fun Y => AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX Y.obj ∧
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y
 
@@ -132,11 +133,11 @@ algebraic spaces — in the application, the glueing functor of Stacks 0F9N.
 The natural isomorphism is part of the data: the bare existence of an equivalence between the
 two subcategories says nothing about the glueing functor. -/
 structure AffineGlueingEquivalenceSpec {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U) (hX' : B.Contains X')
     (hX : B.Contains (Spec (.of R)))
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
-    (F : AlgebraicSpaces B (Spec (.of R)) hX ⥤ GlueingData B U' U X' hU' hU hX' gU gX') where
+    (F : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX ⥤ GlueingData B U' U X' hU' hU hX' gU gX') where
   /-- The equivalence between the two full subcategories. -/
   equivalence : (affineGlueableSpaces g f B hX).FullSubcategory ≌
     (affineComponents B U' U X' hU' hU hX' gU gX').FullSubcategory
@@ -147,36 +148,36 @@ structure AffineGlueingEquivalenceSpec {R R' : Type u} [CommRing R] [CommRing R'
 
 /-- The inclusion of algebraic spaces into presheaves preserves fibre products: the fibre
 product of algebraic spaces is the presheaf fibre product. -/
-private theorem spaces_inclusion_preservesPullback (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {Y Z T : AlgebraicSpaces B S hS} (f : Y ⟶ T) (g : Z ⟶ T) :
-    PreservesLimit (cospan f g) (ObjectProperty.ι (IsAlgebraicSpace B S hS)) := by
+private theorem spaces_inclusion_preservesPullback (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {Y Z T : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ T) (g : Z ⟶ T) :
+    PreservesLimit (cospan f g) (ObjectProperty.ι (AlgebraicGeometry.IsAlgebraicSpace B S hS)) := by
   apply preservesLimit_of_preserves_limit_cone
-    (AlgebraicSpaces.isPullback_fiberProduct B S hS f g).isLimit
+    (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS f g).isLimit
   exact (isLimitMapConePullbackConeEquiv _
-    (AlgebraicSpaces.isPullback_fiberProduct B S hS f g).w).symm
+    (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS f g).w).symm
       (IsPullback.of_hasPullback f.hom g.hom).isLimit
 
 attribute [local instance] spaces_inclusion_preservesPullback
 
 /-- Base change of algebraic spaces carries a cartesian square to a cartesian square: on
 presheaves it is restriction along a functor, which is computed pointwise. -/
-private theorem baseChange_isPullback (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem baseChange_isPullback (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {V W Y Z : AlgebraicSpaces B T hT}
+    {V W Y Z : AlgebraicGeometry.AlgebraicSpaces B T hT}
     {p : V ⟶ W} {q : V ⟶ Y} {a : W ⟶ Z} {b : Y ⟶ Z} (sq : IsPullback p q a b) :
     let F := baseChange B S T hS hT g
     IsPullback (F.map p) (F.map q) (F.map a) (F.map b) := by
   let F := baseChange B S T hS hT g
   change IsPullback (F.map p) (F.map q) (F.map a) (F.map b)
-  apply IsPullback.of_map (ObjectProperty.ι (IsAlgebraicSpace B S hS))
+  apply IsPullback.of_map (ObjectProperty.ι (AlgebraicGeometry.IsAlgebraicSpace B S hS))
     (by simpa only [F.map_comp] using F.congr_map sq.w)
-  exact (sq.map (ObjectProperty.ι (IsAlgebraicSpace B T hT))).map
-    (OverShriek.relocalizeRestrict g)
+  exact (sq.map (ObjectProperty.ι (AlgebraicGeometry.IsAlgebraicSpace B T hT))).map
+    (CategoryTheory.OverShriek.relocalizeRestrict g)
 
 /-- Base change of algebraic spaces preserves fibre products. -/
-private theorem baseChange_preservesPullback (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem baseChange_preservesPullback (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {V W Z : AlgebraicSpaces B T hT} (a : V ⟶ Z) (b : W ⟶ Z) :
+    {V W Z : AlgebraicGeometry.AlgebraicSpaces B T hT} (a : V ⟶ Z) (b : W ⟶ Z) :
     PreservesLimit (cospan a b) (baseChange B S T hS hT g) := by
   apply preservesLimit_of_preserves_limit_cone (IsPullback.of_hasPullback a b).isLimit
   exact (isLimitMapConePullbackConeEquiv _ (pullback.condition (f := a) (g := b))).symm
@@ -193,15 +194,15 @@ property. The representing object over `S` is the one over `T` read as an object
 through the chosen factorization. -/
 private theorem exists_restrict_representable_pullback {C : Type*} [Category.{u} C] {S T : C}
     (g : S ⟶ T) {F G : (Over T)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (A : Over S)
-    (a : yoneda.obj A ⟶ (OverShriek.relocalizeRestrict g).obj G) (Q : MorphismProperty C)
+    (a : yoneda.obj A ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj G) (Q : MorphismProperty C)
     (h : ∃ (W : Over T) (p : yoneda.obj W ⟶ F) (q : W ⟶ (Over.map g).obj A),
       IsPullback p (yoneda.map q) f
         (yonedaEquiv.symm
-          (yonedaEquiv (F := (OverShriek.relocalizeRestrict g).obj G) a)) ∧ Q q.left) :
-    ∃ (W : Over S) (p : yoneda.obj W ⟶ (OverShriek.relocalizeRestrict g).obj F) (q : W ⟶ A),
-      IsPullback p (yoneda.map q) ((OverShriek.relocalizeRestrict g).map f) a ∧ Q q.left := by
+          (yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict g).obj G) a)) ∧ Q q.left) :
+    ∃ (W : Over S) (p : yoneda.obj W ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj F) (q : W ⟶ A),
+      IsPullback p (yoneda.map q) ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) a ∧ Q q.left := by
   let H := Over.map g
-  let L := OverShriek.relocalizeRestrict g
+  let L := CategoryTheory.OverShriek.relocalizeRestrict g
   obtain ⟨W, p, q, sq, hq⟩ := h
   let W' : Over S := Over.mk (q.left ≫ A.hom)
   let e : H.obj W' ≅ W := Over.isoMk (Iso.refl _) (by
@@ -270,10 +271,10 @@ private theorem exists_restrict_representable_pullback {C : Type*} [Category.{u}
 
 /-- Affineness of a morphism of algebraic spaces is relative representability for the inclusion
 of the big affine fppf site. -/
-private theorem isAffineHom_iff_relativelyRepresentable (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
+private theorem isAffineHom_iff_relativelyRepresentable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
     AlgebraicGeometry.Space.IsAffineHom B S hS f ↔
-      (BigAffineFppf.inclusion B S hS ⋙ yoneda).relativelyRepresentable f := by
+      (AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙ yoneda).relativelyRepresentable f := by
   constructor
   · intro h A a
     obtain ⟨W, p, q, sq⟩ := h A a
@@ -284,16 +285,16 @@ private theorem isAffineHom_iff_relativelyRepresentable (B : BigFppfSite.{u}) (S
 
 /-- Base change along a morphism of bases takes an affine morphism of algebraic spaces to an
 affine morphism. -/
-private theorem isAffineHom_restrict (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem isAffineHom_restrict (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {F G : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
+    {F G : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsAffineHom B T hT f) :
-    AlgebraicGeometry.Space.IsAffineHom B S hS ((OverShriek.relocalizeRestrict g).map f) := by
+    AlgebraicGeometry.Space.IsAffineHom B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   intro A a
   let Q : MorphismProperty B.Schemes := fun W _ _ ↦ IsAffine W.obj
   obtain ⟨W, p, q, sq, hW⟩ := exists_restrict_representable_pullback g f A.obj a Q (by
     obtain ⟨W, p, q, sq⟩ := hf ⟨(Over.map g).obj A.obj, A.property⟩
-      (yonedaEquiv.symm (yonedaEquiv (F := (OverShriek.relocalizeRestrict g).obj G) a))
+      (yonedaEquiv.symm (yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict g).obj G) a))
     exact ⟨W.obj, p, q, sq, W.property⟩)
   exact ⟨⟨W, hW⟩, p, q, sq⟩
 
@@ -305,9 +306,9 @@ attribute [local instance] site_hasBinaryProducts
 
 /-- Over an affine base, affineness of an object of the big fppf site is stable under binary
 products, because a fibre product of affine schemes over an affine scheme is affine. -/
-private theorem affineOver_closed_binaryProducts (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem affineOver_closed_binaryProducts (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) [IsAffine S] :
-    (IsAffineOver B S hS).IsClosedUnderLimitsOfShape (Discrete WalkingPair) := by
+    (AlgebraicGeometry.IsAffineOver B S hS).IsClosedUnderLimitsOfShape (Discrete WalkingPair) := by
   constructor
   rintro V ⟨h⟩
   let c := (Cone.postcompose (diagramIsoPair h.diag).hom).obj h.toLimitPresentation.cone
@@ -328,9 +329,9 @@ attribute [local instance] affineOver_closed_binaryProducts
 
 /-- A morphism from an affine scheme of the site to an algebraic space with affine diagonal is
 affine: it is a base change of the diagonal along the product of itself with the identity. -/
-private theorem isAffineHom_of_affineSource_of_affineDiagonal (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S] (A : BigAffineFppf B S hS)
-    {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : yoneda.obj A.obj ⟶ G)
+private theorem isAffineHom_of_affineSource_of_affineDiagonal (B : AlgebraicGeometry.BigFppfSite.{u})
+    (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S] (A : AlgebraicGeometry.BigAffineFppf B S hS)
+    {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : yoneda.obj A.obj ⟶ G)
     (hG : AlgebraicGeometry.Space.IsAffineHom B S hS (diag G)) :
     AlgebraicGeometry.Space.IsAffineHom B S hS f := by
   rw [isAffineHom_iff_relativelyRepresentable] at hG ⊢
@@ -340,67 +341,67 @@ private theorem isAffineHom_of_affineSource_of_affineDiagonal (B : BigFppfSite.{
 
 /-- A morphism of presheaves all of whose represented base changes are étale is étale in the
 sense of Stacks 03FR. -/
-private theorem isEtale_of_etalePresheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
+private theorem isEtale_of_etalePresheaf (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf f) :
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f) :
     AlgebraicGeometry.Space.IsEtale B S hS f := by
   let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B S hS)
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   let : P.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   intro W p hp
   exact MorphismProperty.comp_mem P.presheaf p f hp hf
 
 /-- An étale morphism out of a representable presheaf has all its represented base changes
 étale. -/
-private theorem etalePresheaf_of_isEtale_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (W : BigFppfOver B S hS)
-    {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : yoneda.obj W ⟶ G)
+private theorem etalePresheaf_of_isEtale_yoneda (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) (W : AlgebraicGeometry.BigFppfOver B S hS)
+    {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : yoneda.obj W ⟶ G)
     (hf : AlgebraicGeometry.Space.IsEtale B S hS f) :
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf f := by
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f := by
   let : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply (by simpa using hf W (𝟙 _))
   apply MorphismProperty.relative.of_exists
   intro A a
   refine ⟨A, a, 𝟙 _, ?_, ?_⟩
   · simpa using (IsPullback.of_id_snd (f := a))
-  · change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 A))
+  · change Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 A))
     rw [CategoryTheory.Functor.map_id]
     infer_instance
 
 /-- Base change along a morphism of bases preserves the property that every represented base
 change of a morphism of presheaves is étale. -/
-private theorem etalePresheaf_restrict (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem etalePresheaf_restrict (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {F G : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
+    {F G : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B T hT)).presheaf f) :
+      (AlgebraicGeometry.BigFppfOver.toScheme B T hT)).presheaf f) :
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf
-      ((OverShriek.relocalizeRestrict g).map f) := by
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
   let : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative.of_exists
   intro A a
   let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) B.inclusion
   obtain ⟨W, p, q, sq, hq⟩ := exists_restrict_representable_pullback g f A a Q (by
     let a₀ : yoneda.obj ((Over.map g).obj A) ⟶ G :=
-      yonedaEquiv.symm (yonedaEquiv (F := (OverShriek.relocalizeRestrict g).obj G) a)
+      yonedaEquiv.symm (yonedaEquiv (F := (CategoryTheory.OverShriek.relocalizeRestrict g).obj G) a)
     exact ⟨hf.rep.pullback a₀, hf.rep.fst a₀, hf.rep.snd a₀,
       hf.rep.isPullback a₀, hf.property_snd a₀⟩)
   exact ⟨W, p, q, sq, hq⟩
 
 /-- Étaleness of a morphism of algebraic spaces is invariant under isomorphism of arrows. -/
-private theorem isEtale_of_arrowIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G} {f' : F' ⟶ G'}
+private theorem isEtale_of_arrowIso (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F G F' G' : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G} {f' : F' ⟶ G'}
     (e : Arrow.mk f ≅ Arrow.mk f') (hf : AlgebraicGeometry.Space.IsEtale B S hS f) :
     AlgebraicGeometry.Space.IsEtale B S hS f' := by
   let P := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B S hS)).presheaf
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf
   intro W a ha
   have h₁ : P (a ≫ e.inv.left) := MorphismProperty.RespectsIso.postcomp P e.inv.left a ha
   have h₂ : P (a ≫ e.inv.left ≫ f) := hf W _ h₁
@@ -414,10 +415,10 @@ private theorem isEtale_of_arrowIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
   simpa only [Category.assoc, he] using h₃
 
 /-- Étaleness of a morphism of algebraic spaces respects isomorphisms. -/
-private theorem isEtale_respectsIso (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isEtale_respectsIso (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
     MorphismProperty.RespectsIso
-      (fun {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) ↦
+      (fun {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) ↦
         AlgebraicGeometry.Space.IsEtale B S hS f) := by
   apply MorphismProperty.RespectsIso.of_respects_arrow_iso
   intro f g e hf
@@ -433,10 +434,10 @@ private theorem map_property_of_natIso {C : Type*} [Category C] {D : Type*} [Cat
   (P.arrow_mk_iso_iff (Arrow.isoMk (e.app X) (e.app Y) (e.hom.naturality f).symm)).mpr h
 
 /-- A component of the glueing triple of an affine morphism is affine. -/
-private theorem component_isAffineHom (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem component_isAffineHom (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (K : AlgebraicSpaces B T hT ⥤ AlgebraicSpaces B S hS) (e : K ≅ baseChange B S T hS hT g)
-    {Y Z : AlgebraicSpaces B T hT} (f : Y ⟶ Z)
+    (K : AlgebraicGeometry.AlgebraicSpaces B T hT ⥤ AlgebraicGeometry.AlgebraicSpaces B S hS) (e : K ≅ baseChange B S T hS hT g)
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B T hT} (f : Y ⟶ Z)
     (hf : AlgebraicGeometry.Space.IsAffineHom B T hT f.hom) :
     AlgebraicGeometry.Space.IsAffineHom B S hS (K.map f).hom := by
   rw [isAffineHom_iff_relativelyRepresentable]
@@ -445,12 +446,12 @@ private theorem component_isAffineHom (B : BigFppfSite.{u}) (S T : Scheme.{u})
     (isAffineHom_restrict B S T hS hT g f.hom hf)
 
 /-- A component of the glueing triple of an étale morphism is étale. -/
-private theorem component_isEtale (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem component_isEtale (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (K : AlgebraicSpaces B T hT ⥤ AlgebraicSpaces B S hS) (e : K ≅ baseChange B S T hS hT g)
-    {Y Z : AlgebraicSpaces B T hT} (f : Y ⟶ Z)
+    (K : AlgebraicGeometry.AlgebraicSpaces B T hT ⥤ AlgebraicGeometry.AlgebraicSpaces B S hS) (e : K ≅ baseChange B S T hS hT g)
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B T hT} (f : Y ⟶ Z)
     (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B T hT)).presheaf f.hom) :
+      (AlgebraicGeometry.BigFppfOver.toScheme B T hT)).presheaf f.hom) :
     AlgebraicGeometry.Space.IsEtale B S hS (K.map f).hom := by
   apply isEtale_of_etalePresheaf
   apply map_property_of_natIso _ (CategoryTheory.Functor.isoWhiskerRight e (ObjectProperty.ι _)) f
@@ -460,11 +461,11 @@ private theorem component_isEtale (B : BigFppfSite.{u}) (S T : Scheme.{u})
 
 /-- A field-valued point of a base change is a field-valued point of the original space, read
 over the larger base. -/
-private noncomputable def fieldPointToBase (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private noncomputable def fieldPointToBase (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS
-      ((OverShriek.relocalizeRestrict g).obj F)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
     AlgebraicGeometry.Space.FieldValuedPoint B T hT F where
   carrier := p.carrier
   contained := p.contained
@@ -472,11 +473,11 @@ private noncomputable def fieldPointToBase (B : BigFppfSite.{u}) (S T : Scheme.{
   value := p.value
 
 /-- Reading a field-valued point of a base change over the larger base preserves domination. -/
-private theorem dominates_fieldPointToBase (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem dominates_fieldPointToBase (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
     {p q : AlgebraicGeometry.Space.FieldValuedPoint B S hS
-      ((OverShriek.relocalizeRestrict g).obj F)}
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)}
     (h : AlgebraicGeometry.Space.FieldValuedPoint.Dominates B S hS _ p q) :
     AlgebraicGeometry.Space.FieldValuedPoint.Dominates B T hT F
       (fieldPointToBase B S T hS hT g F p) (fieldPointToBase B S T hS hT g F q) := by
@@ -484,10 +485,10 @@ private theorem dominates_fieldPointToBase (B : BigFppfSite.{u}) (S T : Scheme.{
   exact ⟨(Over.map g).map a, ha⟩
 
 /-- The map on points induced by reading a base change over the larger base. -/
-private noncomputable def pointsToBase (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private noncomputable def pointsToBase (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
-    AlgebraicGeometry.Space.points B S hS ((OverShriek.relocalizeRestrict g).obj F) →
+    (F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
+    AlgebraicGeometry.Space.points B S hS ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) →
       AlgebraicGeometry.Space.points B T hT F :=
   Quot.map (fieldPointToBase B S T hS hT g F) (by
     intro p q h
@@ -497,21 +498,21 @@ private noncomputable def pointsToBase (B : BigFppfSite.{u}) (S T : Scheme.{u})
       dominates_fieldPointToBase B S T hS hT g F hq⟩)
 
 /-- Reading points of a base change over the larger base is natural in the space. -/
-private theorem pointsToBase_naturality (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem pointsToBase_naturality (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {F G : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
+    {F G : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (p : AlgebraicGeometry.Space.points B S hS
-      ((OverShriek.relocalizeRestrict g).obj F)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
     pointsToBase B S T hS hT g G
         (AlgebraicGeometry.Space.pointsMap B S hS _
-          ((OverShriek.relocalizeRestrict g).map f) p) =
+          ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) p) =
       AlgebraicGeometry.Space.pointsMap B T hT F f (pointsToBase B S T hS hT g F p) := by
   induction p using Quot.inductionOn
   rfl
 
 /-- The map on points of a composite of morphisms of presheaves, applied to a point. -/
-private theorem pointsMap_apply_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (g : G ⟶ H)
+private theorem pointsMap_apply_comp (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {F G H : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) (g : G ⟶ H)
     (p : AlgebraicGeometry.Space.points B S hS F) :
     AlgebraicGeometry.Space.pointsMap B S hS F (f ≫ g) p =
       AlgebraicGeometry.Space.pointsMap B S hS G g
@@ -520,15 +521,15 @@ private theorem pointsMap_apply_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
   rfl
 
 /-- The map on points of the identity is the identity, applied to a point. -/
-private theorem pointsMap_apply_id (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : AlgebraicGeometry.Space.points B S hS F) :
+private theorem pointsMap_apply_id (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : AlgebraicGeometry.Space.points B S hS F) :
     AlgebraicGeometry.Space.pointsMap B S hS F (𝟙 F) p = p := by
   induction p using Quot.inductionOn
   rfl
 
 /-- The map on points of a composite of morphisms of algebraic spaces, applied to a point. -/
-private theorem pointsMap_apply_comp_space (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
+private theorem pointsMap_apply_comp_space (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {X Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (p : AlgebraicGeometry.Space.points B S hS X.obj) :
     AlgebraicGeometry.Space.pointsMap B S hS _ (f ≫ g).hom p =
       AlgebraicGeometry.Space.pointsMap B S hS _ g.hom
@@ -537,17 +538,17 @@ private theorem pointsMap_apply_comp_space (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- A point of the base change of a space covered by a family lifts to the base change of a
 member of that family. -/
-private theorem exists_restricted_cover_point (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem exists_restricted_cover_point (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT) {I : Type (u + 1)}
-    {F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (X : I → (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
+    {F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (X : I → (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
     (f : ∀ i, X i ⟶ F)
     (hc : (⋃ i, Set.range (AlgebraicGeometry.Space.pointsMap B T hT (X i) (f i))) = Set.univ)
     (p : AlgebraicGeometry.Space.points B S hS
-      ((OverShriek.relocalizeRestrict g).obj F)) :
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F)) :
     ∃ i, ∃ q : AlgebraicGeometry.Space.points B S hS
-      ((OverShriek.relocalizeRestrict g).obj (X i)),
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (X i)),
       AlgebraicGeometry.Space.pointsMap B S hS _
-        ((OverShriek.relocalizeRestrict g).map (f i)) q = p := by
+        ((CategoryTheory.OverShriek.relocalizeRestrict g).map (f i)) q = p := by
   induction p using Quot.inductionOn with
   | _ p =>
     let px := fieldPointToBase B S T hS hT g F p
@@ -574,13 +575,13 @@ private theorem exists_restricted_cover_point (B : BigFppfSite.{u}) (S T : Schem
             apply ObjectProperty.hom_ext
             exact hs.symm)
       let rs : AlgebraicGeometry.Space.FieldValuedPoint B S hS
-          ((OverShriek.relocalizeRestrict g).obj F) :=
+          ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) :=
         { carrier := r.carrier
           contained := r.contained
           toBase := s
           value := F.map e.hom.op r.value }
       let qs : AlgebraicGeometry.Space.FieldValuedPoint B S hS
-          ((OverShriek.relocalizeRestrict g).obj (X i)) :=
+          ((CategoryTheory.OverShriek.relocalizeRestrict g).obj (X i)) :=
         { carrier := r.carrier
           contained := r.contained
           toBase := s
@@ -588,7 +589,7 @@ private theorem exists_restricted_cover_point (B : BigFppfSite.{u}) (S T : Schem
       refine ⟨i, qs.class B S hS _, ?_⟩
       have hval :
           (AlgebraicGeometry.Space.FieldValuedPoint.map B S hS _
-            ((OverShriek.relocalizeRestrict g).map (f i)) qs).value = rs.value := by
+            ((CategoryTheory.OverShriek.relocalizeRestrict g).map (f i)) qs).value = rs.value := by
         change F.map b.op ((f i).app (op q.siteObject) q.value) = r.value at hb
         change (f i).app _ ((X i).map e.hom.op ((X i).map b.op q.value)) =
           F.map e.hom.op r.value
@@ -601,15 +602,15 @@ private theorem exists_restricted_cover_point (B : BigFppfSite.{u}) (S T : Schem
           _ = F.map e.hom.op r.value := congrArg (F.map e.hom.op) hb
       have hclass :
           (AlgebraicGeometry.Space.FieldValuedPoint.map B S hS _
-            ((OverShriek.relocalizeRestrict g).map (f i)) qs).class B S hS _ =
+            ((CategoryTheory.OverShriek.relocalizeRestrict g).map (f i)) qs).class B S hS _ =
             rs.class B S hS _ := by
         apply (AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_iff B S hS _ _ _).mpr
         refine ⟨rs, ?_, AlgebraicGeometry.Space.FieldValuedPoint.dominates_refl B S hS _ rs⟩
         refine ⟨𝟙 rs.siteObject, ?_⟩
-        change ((OverShriek.relocalizeRestrict g).obj F).map (𝟙 _)
+        change ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F).map (𝟙 _)
           (AlgebraicGeometry.Space.FieldValuedPoint.map B S hS _
-            ((OverShriek.relocalizeRestrict g).map (f i)) qs).value = rs.value
-        rw [((OverShriek.relocalizeRestrict g).obj F).map_id]
+            ((CategoryTheory.OverShriek.relocalizeRestrict g).map (f i)) qs).value = rs.value
+        rw [((CategoryTheory.OverShriek.relocalizeRestrict g).obj F).map_id]
         exact hval
       have hdom : AlgebraicGeometry.Space.FieldValuedPoint.Dominates B S hS _ rs p := by
         let m : rs.siteObject ⟶ p.siteObject := Over.homMk a.left rfl
@@ -630,20 +631,20 @@ private theorem exists_restricted_cover_point (B : BigFppfSite.{u}) (S T : Schem
 
 /-- A field-valued point of a space over `T` whose structure map factors through `S` comes from
 a point of the base change to `S`. -/
-private theorem exists_restricted_point_of_base_factorization (B : BigFppfSite.{u})
+private theorem exists_restricted_point_of_base_factorization (B : AlgebraicGeometry.BigFppfSite.{u})
     (S T : Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B T hT F)
     (s : Spec (.of p.carrier) ⟶ S) (hs : s ≫ g.hom = p.toBase) :
     ∃ q : AlgebraicGeometry.Space.points B S hS
-      ((OverShriek.relocalizeRestrict g).obj F),
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F),
       pointsToBase B S T hS hT g F q = p.class B T hT F := by
   let e : (Over.map g).obj (Over.mk (⟨s⟩ : B.obj p.contained ⟶ B.obj hS)) ≅
       p.siteObject := Over.isoMk (Iso.refl _) (by
         apply ObjectProperty.hom_ext
         exact hs.symm)
   let q : AlgebraicGeometry.Space.FieldValuedPoint B S hS
-      ((OverShriek.relocalizeRestrict g).obj F) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F) :=
     { carrier := p.carrier
       contained := p.contained
       toBase := s
@@ -658,16 +659,16 @@ private theorem exists_restricted_point_of_base_factorization (B : BigFppfSite.{
 
 /-- A point of a component of the glueing triple of `V` lifts to a component of the triple of
 one of the fibre products with a member of a covering of the target. -/
-private theorem exists_component_cover_point (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem exists_component_cover_point (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT) {J : Type (u + 1)}
-    {V Z : AlgebraicSpaces B T hT} (A : J → AlgebraicSpaces B T hT) (b : ∀ j, A j ⟶ Z)
+    {V Z : AlgebraicGeometry.AlgebraicSpaces B T hT} (A : J → AlgebraicGeometry.AlgebraicSpaces B T hT) (b : ∀ j, A j ⟶ Z)
     (hc : (⋃ j, Set.range (AlgebraicGeometry.Space.pointsMap B T hT (A j).obj (b j).hom)) =
       Set.univ)
-    {D : Type*} [Category D] (F : AlgebraicSpaces B T hT ⥤ D)
-    (O : D ⥤ AlgebraicSpaces B S hS) (e : F ⋙ O ≅ baseChange B S T hS hT g)
+    {D : Type*} [Category D] (F : AlgebraicGeometry.AlgebraicSpaces B T hT ⥤ D)
+    (O : D ⥤ AlgebraicGeometry.AlgebraicSpaces B S hS) (e : F ⋙ O ≅ baseChange B S T hS hT g)
     (m : F.obj V ⟶ F.obj Z) (P : J → D) (p : ∀ j, P j ⟶ F.obj (A j)) (q : ∀ j, P j ⟶ F.obj V)
     (sq : ∀ j, IsPullback (O.map (p j)) (O.map (q j)) (O.map (F.map (b j))) (O.map m))
-    (L : J → AlgebraicSpaces B T hT) (el : ∀ j, F.obj (L j) ≅ P j) (l : ∀ j, L j ⟶ V)
+    (L : J → AlgebraicGeometry.AlgebraicSpaces B T hT) (el : ∀ j, F.obj (L j) ≅ P j) (l : ∀ j, L j ⟶ V)
     (hl : ∀ j, F.map (l j) = (el j).hom ≫ q j)
     (v : AlgebraicGeometry.Space.points B S hS (O.obj (F.obj V)).obj) :
     ∃ j, ∃ w : AlgebraicGeometry.Space.points B S hS (O.obj (F.obj (L j))).obj,
@@ -720,16 +721,16 @@ private theorem exists_component_cover_point (B : BigFppfSite.{u}) (S T : Scheme
 
 /-- A point of the base change of `V` lies in the image of one of the morphisms `L j ⟶ V`
 produced by the affine equivalence, as a point of `V` itself. -/
-private theorem exists_global_cover_point_of_component (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem exists_global_cover_point_of_component (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT) {J : Type (u + 1)}
-    {V Z : AlgebraicSpaces B T hT} (A : J → AlgebraicSpaces B T hT) (b : ∀ j, A j ⟶ Z)
+    {V Z : AlgebraicGeometry.AlgebraicSpaces B T hT} (A : J → AlgebraicGeometry.AlgebraicSpaces B T hT) (b : ∀ j, A j ⟶ Z)
     (hc : (⋃ j, Set.range (AlgebraicGeometry.Space.pointsMap B T hT (A j).obj (b j).hom)) =
       Set.univ)
-    {D : Type*} [Category D] (F : AlgebraicSpaces B T hT ⥤ D)
-    (O : D ⥤ AlgebraicSpaces B S hS) (e : F ⋙ O ≅ baseChange B S T hS hT g)
+    {D : Type*} [Category D] (F : AlgebraicGeometry.AlgebraicSpaces B T hT ⥤ D)
+    (O : D ⥤ AlgebraicGeometry.AlgebraicSpaces B S hS) (e : F ⋙ O ≅ baseChange B S T hS hT g)
     (m : F.obj V ⟶ F.obj Z) (P : J → D) (p : ∀ j, P j ⟶ F.obj (A j)) (q : ∀ j, P j ⟶ F.obj V)
     (sq : ∀ j, IsPullback (O.map (p j)) (O.map (q j)) (O.map (F.map (b j))) (O.map m))
-    (L : J → AlgebraicSpaces B T hT) (el : ∀ j, F.obj (L j) ≅ P j) (l : ∀ j, L j ⟶ V)
+    (L : J → AlgebraicGeometry.AlgebraicSpaces B T hT) (el : ∀ j, F.obj (L j) ≅ P j) (l : ∀ j, L j ⟶ V)
     (hl : ∀ j, F.map (l j) = (el j).hom ≫ q j)
     (v : AlgebraicGeometry.Space.points B S hS
       ((baseChange B S T hS hT g).obj V).obj) :
@@ -819,7 +820,7 @@ private alias glueingData_hom_ext := BeauvilleLaszlo.Space.hom_ext_of_overU_of_o
 
 /-- Two morphisms of cartesian glueing triples with a common target have a fibre product,
 computed componentwise. -/
-private theorem exists_glueingData_pullback (B : BigFppfSite.{u}) (U' U X' : Scheme.{u})
+private theorem exists_glueingData_pullback (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' : Scheme.{u})
     (hU' : B.Contains U') (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     {D E T : GlueingData B U' U X' hU' hU hX' gU gX'} (a : D ⟶ T) (b : E ⟶ T) :
@@ -830,9 +831,9 @@ private theorem exists_glueingData_pullback (B : BigFppfSite.{u}) (U' U X' : Sch
       IsPullback p.hom.right q.hom.right a.hom.right b.hom.right := by
   let L := baseChange B U' U hU' hU gU
   let M := baseChange B U' X' hU' hX' gX'
-  let P₀ := pullback a.hom.left.left b.hom.left.left
-  let PU := pullback a.hom.left.right b.hom.left.right
-  let PX := pullback a.hom.right b.hom.right
+  let P₀ := Limits.pullback a.hom.left.left b.hom.left.left
+  let PU := Limits.pullback a.hom.left.right b.hom.left.right
+  let PX := Limits.pullback a.hom.right b.hom.right
   let tU : P₀ ⟶ L.obj PU :=
     pullback.map _ _ _ _ D.obj.left.hom E.obj.left.hom T.obj.left.hom
       a.hom.left.w b.hom.left.w ≫
@@ -903,24 +904,24 @@ private theorem hom_ext_of_iso {C : Type*} [Category C] {D : Type*} [Category D]
 
 /-- A morphism into a sheaf on the big fppf site of `S` is determined by its values on the
 affine objects of the site, which are cover dense. -/
-private theorem hom_ext_of_affine (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) {a b : F ⟶ G}
-    (h : ∀ A : BigAffineFppf B S hS, a.app (op A.obj) = b.app (op A.obj)) : a = b := by
+private theorem hom_ext_of_affine (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hG : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) G) {a b : F ⟶ G}
+    (h : ∀ A : AlgebraicGeometry.BigAffineFppf B S hS, a.app (op A.obj) = b.app (op A.obj)) : a = b := by
   have := Functor.IsDenseSubsite.isCoverDense
-    (BigAffineFppf.topology B S hS) (BigFppfOver.topology B S hS)
-    (BigAffineFppf.inclusion B S hS)
+    (AlgebraicGeometry.BigAffineFppf.topology B S hS) (AlgebraicGeometry.BigFppfOver.topology B S hS)
+    (AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
   ext T x
-  apply Functor.IsCoverDense.ext (BigAffineFppf.inclusion B S hS) ⟨G, hG⟩ T.unop
+  apply Functor.IsCoverDense.ext (AlgebraicGeometry.BigAffineFppf.inclusion B S hS) ⟨G, hG⟩ T.unop
   intro A k
   exact (a.naturality_apply k.op x).symm.trans
     ((ConcreteCategory.congr_hom (h A) (F.map k.op x)).trans (b.naturality_apply k.op x))
 
 /-- Two morphisms out of the base change of `Y` which agree after base changing an fpqc
 covering of `Y` are equal. -/
-private theorem baseChange_hom_ext_of_fpqcCovering (B : BigFppfSite.{u}) (S T : Scheme.{u})
+private theorem baseChange_hom_ext_of_fpqcCovering (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT)
-    {I : Type v} {V : I → AlgebraicSpaces B T hT} {Y Z : AlgebraicSpaces B T hT}
+    {I : Type v} {V : I → AlgebraicGeometry.AlgebraicSpaces B T hT} {Y Z : AlgebraicGeometry.AlgebraicSpaces B T hT}
     (p : ∀ i, V i ⟶ Y)
     (hp : AlgebraicGeometry.Space.IsFpqcCovering B T hT (fun i ↦ (p i).hom))
     {a b : (baseChange B S T hS hT g).obj Y ⟶ (baseChange B S T hS hT g).obj Z}
@@ -928,16 +929,16 @@ private theorem baseChange_hom_ext_of_fpqcCovering (B : BigFppfSite.{u}) (S T : 
       (baseChange B S T hS hT g).map (p i) ≫ b) : a = b := by
   let H := Over.map g
   let F := baseChange B S T hS hT g
-  let Qₛ := BigFppfOver.toScheme B S hS
+  let Qₛ := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   apply ObjectProperty.hom_ext
   apply hom_ext_of_affine B S hS (F.obj Z).property.isSheaf
   intro A
   ext x
   change Y.obj.obj (op (H.obj A.obj)) at x
-  let A' : BigAffineFppf B T hT := ⟨H.obj A.obj, A.property⟩
+  let A' : AlgebraicGeometry.BigAffineFppf B T hT := ⟨H.obj A.obj, A.property⟩
   obtain ⟨E, _, hE, hlift⟩ := hp.2 A' (yonedaEquiv.symm x)
   choose ix l hl using hlift
-  let W (j : E.I₀) : BigFppfOver B S hS := Over.mk ((E.f j).hom.left ≫ A.obj.hom)
+  let W (j : E.I₀) : AlgebraicGeometry.BigFppfOver B S hS := Over.mk ((E.f j).hom.left ≫ A.obj.hom)
   let r (j : E.I₀) : W j ⟶ A.obj := Over.homMk (E.f j).hom.left rfl
   let e (j : E.I₀) : H.obj (W j) ≅ (E.X j).obj :=
     Over.isoMk (Iso.refl _) (by
@@ -951,12 +952,12 @@ private theorem baseChange_hom_ext_of_fpqcCovering (B : BigFppfSite.{u}) (S T : 
   have hcover : Presieve.ofArrows W r ∈ K A.obj := by
     rw [Scheme.fpqcPrecoverage.mem_comap_iff]
     simpa only [PreZeroHypercover.presieve₀, Presieve.map_ofArrows, W, r, Qₛ, A', H,
-      BigAffineFppf.toScheme, BigAffineFppf.inclusion, BigFppfOver.toScheme,
-      BigFppfOver.forget, Functor.comp_obj, Functor.comp_map, Over.map_obj_left, Over.mk_left,
+      AlgebraicGeometry.BigAffineFppf.toScheme, AlgebraicGeometry.BigAffineFppf.inclusion, AlgebraicGeometry.BigFppfOver.toScheme,
+      AlgebraicGeometry.BigFppfOver.forget, Functor.comp_obj, Functor.comp_map, Over.map_obj_left, Over.mk_left,
       ObjectProperty.ι_obj, ObjectProperty.ι_map, Over.forget_obj, Over.forget_map,
       Over.homMk_left] using hE
   have hsheaf := (isSheaf_iff_isSheaf_of_type K.toGrothendieck (F.obj Z).obj).mp
-    (IsAlgebraicSpace.isSheaf_fpqc (F.obj Z).property)
+    (AlgebraicGeometry.IsAlgebraicSpace.isSheaf_fpqc (F.obj Z).property)
   have hs := (Presieve.IsSheaf.isSheafFor_of_mem_precoverage hsheaf hcover).isSeparatedFor
   have hrestr (j : E.I₀) :
       (F.obj Z).obj.map (r j).op (a.hom.app (op A.obj) x) =
@@ -986,13 +987,13 @@ private theorem baseChange_hom_ext_of_fpqcCovering (B : BigFppfSite.{u}) (S T : 
 
 /-- Two morphisms of glueing triples which agree after restricting along an fpqc covering of
 the source are equal. -/
-private theorem glueingFunctor_hom_ext_of_fpqcCovering (B : BigFppfSite.{u})
+private theorem glueingFunctor_hom_ext_of_fpqcCovering (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' X : Scheme.{u}) (hU' : B.Contains U') (hU : B.Contains U) (hX' : B.Contains X')
     (hX : B.Contains X) (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
     (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
     (hcomm : gU ≫ jU = gX' ≫ jX')
     (F : GlueingFunctorSpec B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm)
-    {I : Type*} {V : I → AlgebraicSpaces B X hX} {Y Z : AlgebraicSpaces B X hX}
+    {I : Type*} {V : I → AlgebraicGeometry.AlgebraicSpaces B X hX} {Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX}
     (p : ∀ i, V i ⟶ Y)
     (hp : AlgebraicGeometry.Space.IsFpqcCovering B X hX (fun i ↦ (p i).hom))
     {a b : F.functor.obj Y ⟶ F.functor.obj Z}
@@ -1023,8 +1024,8 @@ private theorem map_surjective_of_equivalence {C : Type*} [Category C] {D : Type
 
 /-- Affineness of an algebraic space is invariant under isomorphism in the category of
 algebraic spaces. -/
-private theorem isAffineSpace_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {Y Z : AlgebraicSpaces B S hS} (e : Y ≅ Z)
+private theorem isAffineSpace_of_iso (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} (e : Y ≅ Z)
     (hY : AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj) :
     AlgebraicGeometry.Space.IsAffineSpace B S hS Z.obj := by
   obtain ⟨W, hW, ⟨eW⟩⟩ := hY
@@ -1032,8 +1033,8 @@ private theorem isAffineSpace_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- The source of a cartesian square whose right-hand leg is affine and whose lower right-hand
 corner is an affine algebraic space is an affine algebraic space. -/
-private theorem isAffineSpace_of_isPullback_of_isAffineHom (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P Y Z T : AlgebraicSpaces B S hS}
+private theorem isAffineSpace_of_isPullback_of_isAffineHom (B : AlgebraicGeometry.BigFppfSite.{u})
+    (S : Scheme.{u}) (hS : B.Contains S) {P Y Z T : AlgebraicGeometry.AlgebraicSpaces B S hS}
     {p : P ⟶ Y} {q : P ⟶ Z} {f : Y ⟶ T} {g : Z ⟶ T} (sq : IsPullback p q f g)
     (hf : AlgebraicGeometry.Space.IsAffineHom B S hS f.hom)
     (hZ : AlgebraicGeometry.Space.IsAffineSpace B S hS Z.obj) :
@@ -1065,8 +1066,8 @@ private theorem exists_span_of_equivalence {C : Type*} [Category C] {D : Type*} 
 
 /-- An algebraic space étale over a glueable algebraic space is glueable. -/
 private theorem isGlueable_of_isEtale {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
-    {Y Z : AlgebraicSpaces B (Spec (.of R)) hX} (p : Y ⟶ Z)
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p : Y ⟶ Z)
     (hp : AlgebraicGeometry.Space.IsEtale B (Spec (.of R)) hX p.hom)
     (hZ : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y := by
@@ -1078,19 +1079,19 @@ private theorem isGlueable_of_isEtale {R R' : Type u} [CommRing R] [CommRing R']
 /-- The fibre product of a glueable algebraic space with an algebraic space étale over the
 common target is glueable. -/
 private theorem isGlueable_fibreProduct_of_isEtale {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
-    {V W Y : AlgebraicSpaces B (Spec (.of R)) hX} (p : V ⟶ Y) (q : W ⟶ Y)
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u}) (hX : B.Contains (Spec (.of R)))
+    {V W Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX} (p : V ⟶ Y) (q : W ⟶ Y)
     (hq : AlgebraicGeometry.Space.IsEtale B (Spec (.of R)) hX q.hom)
     (hV : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX V) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX
-      (AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q) := by
-  let fst : AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q ⟶ V :=
+      (AlgebraicGeometry.AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q) := by
+  let fst : AlgebraicGeometry.AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q ⟶ V :=
     ObjectProperty.homMk (pullback.fst p.hom q.hom)
-  let snd : AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q ⟶ W :=
+  let snd : AlgebraicGeometry.AlgebraicSpaces.fiberProduct B (Spec (.of R)) hX p q ⟶ W :=
     ObjectProperty.homMk (pullback.snd p.hom q.hom)
   exact isGlueable_of_isEtale g f B hX fst
     (AlgebraicGeometry.Space.isEtale_of_isPullback B (Spec (.of R)) hX snd fst q p
-      (AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of R)) hX p q).flip hq) hV
+      (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of R)) hX p q).flip hq) hV
 
 /-! ### Descending a morphism along an étale covering -/
 
@@ -1098,27 +1099,27 @@ private theorem isGlueable_fibreProduct_of_isEtale {R R' : Type u} [CommRing R] 
 functor `F` are the restrictions of a single morphism `F.obj Y ⟶ F.obj Z`, descends to a
 morphism `Y ⟶ Z` with that image, provided `F` is injective on the relevant hom-sets of fibre
 products and morphisms out of `F.obj Y` are determined by their restrictions. -/
-private theorem exists_lift_of_etaleCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {D : Type*} [Category D] (F : AlgebraicSpaces B S hS ⥤ D)
-    {Y Z : AlgebraicSpaces B S hS} {I : Type*} {V : I → AlgebraicSpaces B S hS}
+private theorem exists_lift_of_etaleCovering (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {D : Type*} [Category D] (F : AlgebraicGeometry.AlgebraicSpaces B S hS ⥤ D)
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B S hS} {I : Type*} {V : I → AlgebraicGeometry.AlgebraicSpaces B S hS}
     (p : ∀ i, V i ⟶ Y)
     (hcover : AlgebraicGeometry.Space.IsEtaleCovering B S hS (fun i ↦ (V i).obj)
       (fun i ↦ (p i).hom))
     (α : F.obj Y ⟶ F.obj Z) (a : ∀ i, V i ⟶ Z) (ha : ∀ i, F.map (a i) = F.map (p i) ≫ α)
     (hinj : ∀ i j, Function.Injective
-      (F.map (X := AlgebraicSpaces.fiberProduct B S hS (p i) (p j)) (Y := Z)))
+      (F.map (X := AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS (p i) (p j)) (Y := Z)))
     (hext : ∀ β γ : F.obj Y ⟶ F.obj Z,
       (∀ i, F.map (p i) ≫ β = F.map (p i) ≫ γ) → β = γ) :
     ∃ f : Y ⟶ Z, F.map f = α := by
   have hcompat (i j : I) :
       (ObjectProperty.homMk (pullback.fst (p i).hom (p j).hom) :
-        AlgebraicSpaces.fiberProduct B S hS (p i) (p j) ⟶ V i) ≫ a i =
+        AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS (p i) (p j) ⟶ V i) ≫ a i =
       (ObjectProperty.homMk (pullback.snd (p i).hom (p j).hom) :
-        AlgebraicSpaces.fiberProduct B S hS (p i) (p j) ⟶ V j) ≫ a j := by
+        AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS (p i) (p j) ⟶ V j) ≫ a j := by
     apply hinj i j
     rw [F.map_comp, F.map_comp, ha i, ha j,
       ← Category.assoc, ← Category.assoc, ← F.map_comp, ← F.map_comp]
-    rw [(AlgebraicSpaces.isPullback_fiberProduct B S hS (p i) (p j)).w]
+    rw [(AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS (p i) (p j)).w]
   obtain ⟨f, hf, _⟩ := AlgebraicGeometry.Space.existsUnique_desc_of_fpqcCovering B S hS p
     (AlgebraicGeometry.Space.isFpqcCovering_of_isEtaleCovering B S hS
       (fun i ↦ (V i).obj) (fun i ↦ (p i).hom) hcover) Z a hcompat
@@ -1141,7 +1142,7 @@ Stacks 0F9Q, the equivalence of the affine case, as `E`, and Stacks 0F9R for the
 "étale", as `hEtale`. -/
 theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiagonal
     (R R' : Type u) [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-    (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+    (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R))) :
@@ -1170,7 +1171,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
             AlgebraicGeometry.Space.IsEtale B X' hX'
               ((overX' B U' U X' hU' hU hX' gU gX').map
                 ((ObjectProperty.ι _).map (E.equivalence.functor.map h))).hom)) →
-      ∀ (Y Z : AlgebraicSpaces B X hX),
+      ∀ (Y Z : AlgebraicGeometry.AlgebraicSpaces B X hX),
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y →
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z →
       AlgebraicGeometry.Space.IsAffineHom B X hX (diag Z.obj) →
@@ -1182,7 +1183,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
     B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).functor
   intro α
   classical
-  have hAffine {V W : AlgebraicSpaces B X hX}
+  have hAffine {V W : AlgebraicGeometry.AlgebraicSpaces B X hX}
       (hV : AlgebraicGeometry.Space.IsAffineSpace B X hX V.obj ∧
         AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX V)
       (hW : AlgebraicGeometry.Space.IsAffineSpace B X hX W.obj ∧
@@ -1191,14 +1192,14 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
     map_surjective_of_equivalence _ _ F E.equivalence E.functorIso hV hW
   obtain ⟨I, W, p, hcover, hW⟩ :=
     (AlgebraicGeometry.Space.exists_etaleCovering_iff_isGlueable g f hglue B hX Y).mpr hY
-  let V (i : I) : AlgebraicSpaces B X hX :=
+  let V (i : I) : AlgebraicGeometry.AlgebraicSpaces B X hX :=
     ⟨yoneda.obj (W i), hcover.source_isAlgebraicSpace i⟩
   let q (i : I) : V i ⟶ Y := ObjectProperty.homMk (p i)
   have hV (i : I) : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (V i) :=
     isGlueable_of_isEtale g f B hX (q i) (hcover.etale i) hY
   have hAV (i : I) : AlgebraicGeometry.Space.IsAffineSpace B X hX (V i).obj :=
     ⟨W i, (hW i).1, ⟨Iso.refl _⟩⟩
-  have hdesc {Y' : AlgebraicSpaces B X hX} {I' : Type (u + 1)} {V' : I' → AlgebraicSpaces B X hX}
+  have hdesc {Y' : AlgebraicGeometry.AlgebraicSpaces B X hX} {I' : Type (u + 1)} {V' : I' → AlgebraicGeometry.AlgebraicSpaces B X hX}
       (q' : ∀ i, V' i ⟶ Y')
       (hc : AlgebraicGeometry.Space.IsEtaleCovering B X hX (fun i ↦ (V' i).obj)
         (fun i ↦ (q' i).hom))
@@ -1221,7 +1222,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
   · refine hdesc q hcover hV α fun i ↦ ?_
     obtain ⟨J, T, t, hTcover, hT⟩ :=
       (AlgebraicGeometry.Space.exists_etaleCovering_iff_isGlueable g f hglue B hX Z).mpr hZ
-    let A (j : J) : AlgebraicSpaces B X hX :=
+    let A (j : J) : AlgebraicGeometry.AlgebraicSpaces B X hX :=
       ⟨yoneda.obj (T j), hTcover.source_isAlgebraicSpace j⟩
     let b (j : J) : A j ⟶ Z := ObjectProperty.homMk (t j)
     have hA (j : J) : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (A j) :=
@@ -1237,13 +1238,13 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
         refine ⟨(Ideal.quotEquivOfEq hdom.symm).trans
           ((RingEquiv.ofBijective _ (hglue.1 1 Nat.one_pos)).trans
             (Ideal.quotEquivOfEq hcod)), fun r ↦ ?_⟩
-        simp [_root_.BeauvilleLaszlo.quotientPowMap]
+        simp [quotientPowMap]
       exact existsUnique_lift_of_quotientEquiv g f e he a ha
     let G := beauvilleLaszloGlueingSpaces B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm
     let OU := overU B U' U X' hU' hU hX' gU gX'
     let OM := overU' B U' U X' hU' hU hX' gU gX'
     let OX := overX' B U' U X' hU' hU hX' gU gX'
-    have hFimage (Y : AlgebraicSpaces B X hX)
+    have hFimage (Y : AlgebraicGeometry.AlgebraicSpaces B X hX)
         (hY : AlgebraicGeometry.Space.IsAffineSpace B X hX Y.obj ∧
           AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y) :
         AlgebraicGeometry.Space.IsAffineSpace B U hU (OU.obj (F.obj Y)).obj ∧
@@ -1280,7 +1281,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
       rw [F.map_comp, hpL j, hqL j, Category.assoc, hcond j, Category.assoc]
     have hbEt (j : J) : (MorphismProperty.inverseImage
         (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B X hX)).presheaf (b j).hom :=
+        (AlgebraicGeometry.BigFppfOver.toScheme B X hX)).presheaf (b j).hom :=
       etalePresheaf_of_isEtale_yoneda B X hX (T j) (t j) (hTcover.etale j)
     have hqEt (j : J) :
         AlgebraicGeometry.Space.IsEtale B U hU (OU.map (F.map (qL j))).hom ∧
@@ -1293,7 +1294,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
       have htX := AlgebraicGeometry.Space.isEtale_of_isPullback B X' hX' _ _ _ _ (hDX j)
         (component_isEtale B X' X hX' hX jX' _ G.overX'Iso (b j) (hbEt j))
       have htransfer (S₀ : Scheme.{u}) (hS₀ : B.Contains S₀)
-          (O : GlueingData B U' U X' hU' hU hX' gU gX' ⥤ AlgebraicSpaces B S₀ hS₀)
+          (O : GlueingData B U' U X' hU' hU hX' gU gX' ⥤ AlgebraicGeometry.AlgebraicSpaces B S₀ hS₀)
           (ht : AlgebraicGeometry.Space.IsEtale B S₀ hS₀ (O.map (dV j)).hom) :
           AlgebraicGeometry.Space.IsEtale B S₀ hS₀ (O.map (F.map (qL j))).hom := by
         let e : Arrow.mk (O.map (F.map (qL j))).hom ≅ Arrow.mk (O.map (dV j)).hom :=
@@ -1367,3 +1368,4 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

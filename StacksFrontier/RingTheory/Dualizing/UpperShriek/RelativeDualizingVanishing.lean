@@ -80,9 +80,10 @@ functor and so preserves lower bounds, and the shift by `n` moves the bound to `
 * [Stacks Project, Tag 0BZK](https://stacks.math.columbia.edu/tag/0BZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -322,3 +323,4 @@ theorem subsingleton_localizedModule_homology_relativeDualizingComplex_ofSurject
 end Dualizing
 
 end
+end Stacks

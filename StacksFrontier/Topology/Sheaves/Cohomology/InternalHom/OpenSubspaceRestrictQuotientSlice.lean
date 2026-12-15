@@ -23,7 +23,7 @@ identification is compatible with the quotient maps.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

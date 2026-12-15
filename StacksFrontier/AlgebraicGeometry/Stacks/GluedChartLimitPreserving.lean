@@ -36,15 +36,17 @@ morphisms of algebraic spaces is fppf, hence étale, local on the source (**Stac
 * [Stacks Project, Tag 06EV](https://stacks.math.columbia.edu/tag/06EV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Limit preservation on objects descends from the summands to a 1-morphism out of a
 coproduct of objects of the site.** Let `W` be an object of the big fppf site over `S` which is,
@@ -61,7 +63,7 @@ it descends along the summand inclusions by
 morphisms of algebraic spaces being fppf — hence, by **Stacks 0DFC**, étale — local on the
 source. -/
 theorem isLimitPreservingOnObjects_of_isColimit_of_forall
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {I : Type u}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {I : Type u}
     (Z : I → BigFppfOver B S hS) (W : BigFppfOver B S hS) (jj : ∀ i, Z i ⟶ W)
     (hW : IsColimit (Cofan.mk ((BigFppfOver.toScheme B S hS).obj W)
       (fun i => (BigFppfOver.toScheme B S hS).map (jj i))))
@@ -93,3 +95,4 @@ theorem isLimitPreservingOnObjects_of_isColimit_of_forall
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

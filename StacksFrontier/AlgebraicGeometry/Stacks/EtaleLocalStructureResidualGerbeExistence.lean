@@ -66,18 +66,20 @@ of `|U|`.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open EtaleLocalStructure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DU5.** Let `𝒳` be an algebraic stack over `S` which is quasi-DM (Stacks 050D) with
 separated diagonal `Δ_{𝒳/S}` (Stacks 04XB), and let `x ∈ |𝒳|` be a point which can be represented
@@ -113,18 +115,18 @@ theorem exists_etale_quotientStack_residualGerbeMap (𝒳 : AlgebraicStacks.{u, 
         ∀ (P : ObjectProperty 𝒰.val.val.obj) (Q : ObjectProperty 𝒳.val.val.obj)
           (hv : IsResidualGerbeAt B S hS 𝒰 v P)
           (hx : IsResidualGerbeAt B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS g v) Q),
-          Nonempty (Functor.IsEquivalenceOver
+          Nonempty (CategoryTheory.Functor.IsEquivalenceOver
             (fullSubcategoryAlgebraicStack 𝒰 P hv.2.choose).val.val.p
             (fullSubcategoryAlgebraicStack 𝒳 Q hx.2.choose).val.val.p
-            (CatFiberedInGroupoids.homFunctor
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (residualGerbeMap B S hS g hv.2.choose hx.2.choose
                 (map_mem_of_isResidualGerbeAt B S hS g v _ rfl hv hx)).hom))) ∧
       (IsRepresentableByAlgebraicSpaces B S hS g.hom.hom ∧ IsEtale B S hS g) ∧
       ∃ (G : GroupoidScheme S) (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-        (hP : B.Contains (pullback G.source G.target).left),
-        IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
-        IsFinite G.source.left ∧ Flat G.source.left ∧ LocallyOfFinitePresentation G.source.left ∧
-        IsFinite G.target.left ∧ Flat G.target.left ∧ LocallyOfFinitePresentation G.target.left ∧
+        (hP : B.Contains (Limits.pullback G.source G.target).left),
+        AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
+        AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧
+        AlgebraicGeometry.IsFinite G.target.left ∧ AlgebraicGeometry.Flat G.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   classical
@@ -147,7 +149,7 @@ theorem exists_etale_quotientStack_residualGerbeMap (𝒳 : AlgebraicStacks.{u, 
   -- the quotient chart of `𝒳'` with the representation of its self-intersection retained
   obtain ⟨K, chart, eR, γ, hsq, hchart, hs, ht, hpt⟩ :=
     exists_chartGroupoid_relationSquare_of_isSurjective (imageChart f hflat hlfp)
-      (@isAffineOpen_top _ hU) (isSurjective_imageChart f hflat hlfp)
+      (@AlgebraicGeometry.isAffineOpen_top _ hU) (isSurjective_imageChart f hflat hlfp)
       (isFlat_imageChart f hflat hlfp) (isLocallyOfFinitePresentation_imageChart f hflat hlfp)
       (isLocallyQuasiFinite_imageChart f hflat hlfp hlqf) hQ' hΔ'
   -- the point of the object scheme of the chart lying over `x`
@@ -173,3 +175,4 @@ theorem exists_etale_quotientStack_residualGerbeMap (𝒳 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

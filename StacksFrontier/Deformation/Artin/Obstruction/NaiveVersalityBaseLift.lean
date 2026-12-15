@@ -54,9 +54,10 @@ the action of `C'` on the ideal `Ker fC`, and the `A`-action it is compared with
 * [Stacks Project, Tag 06H0](https://stacks.math.columbia.edu/tag/06H0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -66,9 +67,9 @@ universe u v w
 
 section BaseLift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type v} [Category.{w} F] (p : F ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   {Λ A C C' k : Type u} [CommRing Λ] [CommRing A] [CommRing C] [CommRing C'] [Field k]
   [Algebra Λ A] [Algebra Λ C] [Algebra Λ C'] [Algebra A k]
   (iΛ : Spec (CommRingCat.of Λ) ⟶ S)
@@ -144,3 +145,4 @@ end BaseLift
 end Deformation.Artin
 
 end
+end Stacks

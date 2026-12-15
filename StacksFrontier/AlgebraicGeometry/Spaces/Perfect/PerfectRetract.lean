@@ -44,6 +44,7 @@ associated object of its derived sections, which has a strictly perfect model.
 * [Stacks Project, Tag 08GA](https://stacks.math.columbia.edu/tag/08GA)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -54,16 +55,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A retract of an object satisfying a property closed under kernels and isomorphisms satisfies
 it: the retract is the kernel of the complementary idempotent. -/
@@ -115,7 +117,7 @@ theorem derivedCategoryB_of_retract (X : AlgebraicSpaces B S hS)
 /-- A bounded complex of retracts of finite free modules is strictly perfect. -/
 theorem isStrictlyPerfect_of_isRetractOfFiniteFree (Y : AlgebraicSpaces B S hS)
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree
       (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)) (P.X j))
     (a b : ℤ) (ha : P.IsStrictlyGE a) (hb : P.IsStrictlyLE b) :
     IsStrictlyPerfect.{u + 1, u, u, u}
@@ -164,7 +166,7 @@ theorem isPerfect_of_retract (X : AlgebraicSpaces B S hS)
     exact ⟨W', k', k'' ≫ h ≫ g', ⟨hW', hV.chartRestriction k''⟩, by
       rw [← hfac, Category.assoc]⟩
   · obtain ⟨hWa, hWmod⟩ := hW
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
       hWa
     let U₀ := (SmallEtale.toOver B S hS X.obj).obj W
     let p := chartToSpace B S hS X W
@@ -235,3 +237,4 @@ theorem perfectProperty_inverseImage_isTriangulated_isStableUnderRetracts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,4 +18,4 @@ this file records the Stacks tag it realizes.
 -/
 
 add_to_stacks 0DKT
-  AlgebraicGeometry.Space.isPerfectRelativeToCanonical_smallEtaleDerivedModulePullback
+  Stacks.AlgebraicGeometry.Space.isPerfectRelativeToCanonical_smallEtaleDerivedModulePullback

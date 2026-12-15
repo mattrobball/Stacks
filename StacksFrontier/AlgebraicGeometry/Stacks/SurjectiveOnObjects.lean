@@ -57,22 +57,24 @@ over the composite because the second 1-morphism is strictly over the site.
 * [Stacks Project, Tag 06D6](https://stacks.math.columbia.edu/tag/06D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u uX uY uZ vX vY vZ v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the big fppf site over `S` whose underlying scheme is the spectrum of a
 field. -/
 def IsFieldObject (U : BigFppfOver B S hS) : Prop :=
   ∃ (k : Type u) (hk : Field k),
     letI : Field k := hk
-    Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k))
+    Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k))
 
 /-- **Stacks 06D4.** A 1-morphism of categories over the big fppf site of `S` is *surjective on
 objects* when every object over the spectrum of a field acquires a lift after passing to a field
@@ -92,43 +94,43 @@ surjective on objects then so is the second projection `𝒳 ×_𝒴 𝒵 ⟶ �
 any `q : 𝒵 ⟶ 𝒴`. -/
 @[stacks 06D5]
 theorem isSurjectiveOnObjects_twoFibreProductSnd
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (BigFppfOver B S hS))
     (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
     (h : IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)) :
     IsSurjectiveOnObjects B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare p q).pt.val.p 𝒵.val.p
-      (CatFiberedInGroupoids.homFunctor
-        (CatFiberedInGroupoids.twoFibreProductSquare p q).snd) := by
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare p q).pt.val.p 𝒵.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare p q).snd) := by
   intro U hU z hz
-  have hzq : 𝒴.val.p.obj ((CatFiberedInGroupoids.homFunctor q).obj z) = U :=
+  have hzq : 𝒴.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).obj z) = U :=
     (BasedFunctor.w_obj q.hom z).trans hz
   obtain ⟨V, hV, f, x, hx, α, hα⟩ :=
-    h U hU ((CatFiberedInGroupoids.homFunctor q).obj z) hzq
-  let : 𝒵.val.p.IsFiberedInGroupoids := 𝒵.isFiberedInGroupoids
+    h U hU ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).obj z) hzq
+  let : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.val.p) := 𝒵.isFiberedInGroupoids
   let : 𝒵.val.p.IsFibered := 𝒵.isFiberedInGroupoids.isFibered
   let z' : 𝒵.val.obj := Functor.IsPreFibered.pullbackObj hz f
   let b : z' ⟶ z := Functor.IsPreFibered.pullbackMap hz f
-  let : 𝒴.val.p.IsHomLift f ((CatFiberedInGroupoids.homFunctor q).map b) :=
+  let : 𝒴.val.p.IsHomLift f ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map b) :=
     BasedFunctor.preserves_isHomLift q.hom f b
-  let : 𝒴.val.p.IsStronglyCartesian f ((CatFiberedInGroupoids.homFunctor q).map b) :=
-    CatFiberedInGroupoids.isStronglyCartesian_map q f b
+  let : 𝒴.val.p.IsStronglyCartesian f ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map b) :=
+    CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map q f b
   let : 𝒴.val.p.IsHomLift f α := hα
   let : 𝒴.val.p.IsStronglyCartesian f α :=
     𝒴.isFiberedInGroupoids.isStronglyCartesian_homLift f α
   have hbase : f = (Iso.refl V).hom ≫ f := by simp
   have hevertical : 𝒴.val.p.IsHomLift (𝟙 V)
       (Functor.IsStronglyCartesian.domainIsoOfBaseIso 𝒴.val.p hbase
-        ((CatFiberedInGroupoids.homFunctor q).map b) α).hom := by
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map b) α).hom := by
     change 𝒴.val.p.IsHomLift (Iso.refl V).hom _
     infer_instance
-  let W : TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p) (CatFiberedInGroupoids.homFunctor q) :=
+  let W : CategoryTheory.TwoFibreProductOver 𝒳.val.p 𝒵.val.p 𝒴.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p) (CategoryTheory.CatFiberedInGroupoids.homFunctor q) :=
     { base := V, x := x, y := z', hx := hx
       hy := Functor.IsPreFibered.pullbackObj_proj hz f
       iso := Functor.IsStronglyCartesian.domainIsoOfBaseIso 𝒴.val.p hbase
-        ((CatFiberedInGroupoids.homFunctor q).map b) α
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor q).map b) α
       vertical := hevertical }
   refine ⟨V, hV, f, W, rfl, b, ?_⟩
   change 𝒵.val.p.IsHomLift f b
@@ -149,10 +151,11 @@ theorem isSurjectiveOnObjects_comp
   obtain ⟨W, hW, g, y, hy, β, hβ⟩ := hGsurj U hU z hz
   obtain ⟨V, hV, f, x, hx, α, hα⟩ := hFsurj W hW y hy
   let : pY.IsHomLift f α := hα
-  let : pZ.IsHomLift f (G.map α) := Functor.isHomLift_map_of_comp_eq hG f α
+  let : pZ.IsHomLift f (G.map α) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hG f α
   let : pZ.IsHomLift g β := hβ
   exact ⟨V, hV, f ≫ g, x, hx, G.map α ≫ β, inferInstance⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

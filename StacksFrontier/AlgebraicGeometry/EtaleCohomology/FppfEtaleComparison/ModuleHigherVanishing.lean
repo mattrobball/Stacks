@@ -109,7 +109,7 @@ public theorem isZero_moduleSheafification_of_locallyZero
     (P : PresheafOfModules.{uMod} O𝒟.obj)
     (h : ∀ (V : Dsite) (x : ToType (P.presheaf.obj (op V))),
       Presheaf.equalizerSieve (F := P.presheaf) (X := op V) x 0 ∈ J𝒟 V) :
-    IsZero ((moduleSheafification O𝒟).obj P) := by
+    IsZero ((Root.moduleSheafification O𝒟).obj P) := by
   refine isZero_of_isZero_toSheaf O𝒟 (IsZero.of_iso ?_
     ((PresheafOfModules.sheafificationCompToSheaf (𝟙 O𝒟.obj)).app P))
   exact SheafifiedHigherDirectImage.isZero_presheafToSheaf_of_locallyZero J𝒟 P.presheaf h
@@ -174,10 +174,10 @@ public theorem rightAcyclic_pushforward_of_presieve (F : SheafOfModules.{uMod} O
     (h : ∀ p : ℕ, 0 < p → ∀ V : Dsite, ∃ R : Presieve V, Sieve.generate R ∈ J𝒟 V ∧
       ∀ ⦃W : Dsite⦄ (g : W ⟶ V), R g →
         IsZero (((SheafOfModules.evaluation O𝒞 (op (u.obj W))).rightDerived p).obj F)) :
-    (SheafOfModules.pushforward.{uMod} φ).rightAcyclic F := by
-  have : (moduleSheafification O𝒟 : PresheafOfModules.{uMod} O𝒟.obj ⥤ _).Additive :=
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.pushforward.{uMod} φ) F) := by
+  have : (Root.moduleSheafification O𝒟 : PresheafOfModules.{uMod} O𝒟.obj ⥤ _).Additive :=
     sheafification_additive O𝒟
-  refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (SheafOfModules.pushforward.{uMod} φ) F).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, by omega⟩

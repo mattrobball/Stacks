@@ -126,7 +126,7 @@ because every `H^i(Kₙ)` vanishes, and the left one — the cokernel of the Mil
 `∏ₙ H^{i-1}(Kₙ)` — because the degree-`(i-1)` system is Mittag-Leffler. -/
 public theorem isLE_of_isDerivedLimit_of_isMittagLeffler
     (E : ℕᵒᵖ ⥤ DerivedCategory AddCommGrpCat.{m}) [HasProduct fun n : ℕ ↦ E.obj ⟨n⟩]
-    (L : DerivedCategory AddCommGrpCat.{m}) (hL : IsDerivedLimit E L) (d : ℤ)
+    (L : DerivedCategory AddCommGrpCat.{m}) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit E L) (d : ℤ)
     (hE : ∀ n : ℕ, (E.obj ⟨n⟩).IsLE d)
     (hML : ∀ i : ℤ, ((E ⋙ DerivedCategory.homologyFunctor AddCommGrpCat.{m} i) ⋙
       forget AddCommGrpCat.{m}).IsMittagLeffler) :

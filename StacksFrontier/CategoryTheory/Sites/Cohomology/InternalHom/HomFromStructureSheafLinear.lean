@@ -26,14 +26,16 @@ section to multiplication by that section
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open scoped IsMulCommutative
 
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
   {R₁ R₂ : Type*} [Ring R₁] [Ring R₂] [Linear R₁ C] [Linear R₂ C]
@@ -43,13 +45,13 @@ are transported along the localization `Q`, which is linear for each, and every 
 is isomorphic to the class of a complex. -/
 theorem smul_id_eq_smul_id_of_forall (r₁ : R₁) (r₂ : R₂) (h : ∀ B : C, r₁ • 𝟙 B = r₂ • 𝟙 B)
     (N : DerivedCategory C) : r₁ • 𝟙 N = r₂ • 𝟙 N := by
-  have hB : r₁ • 𝟙 (Q.objPreimage N) = r₂ • 𝟙 (Q.objPreimage N) := by
+  have hB : r₁ • 𝟙 (_root_.DerivedCategory.Q.objPreimage N) = r₂ • 𝟙 (_root_.DerivedCategory.Q.objPreimage N) := by
     ext n
     simp only [HomologicalComplex.smul_f_apply, HomologicalComplex.id_f]
     exact h _
-  have hQ : r₁ • 𝟙 (Q.obj (Q.objPreimage N)) = r₂ • 𝟙 (Q.obj (Q.objPreimage N)) := by
-    rw [← Q.map_id, ← Functor.Linear.map_smul, ← Functor.Linear.map_smul, hB]
-  simpa using (Q.objObjPreimageIso N).inv ≫= hQ =≫ (Q.objObjPreimageIso N).hom
+  have hQ : r₁ • 𝟙 (_root_.DerivedCategory.Q.obj (_root_.DerivedCategory.Q.objPreimage N)) = r₂ • 𝟙 (_root_.DerivedCategory.Q.obj (_root_.DerivedCategory.Q.objPreimage N)) := by
+    rw [← _root_.DerivedCategory.Q.map_id, ← Functor.Linear.map_smul, ← Functor.Linear.map_smul, hB]
+  simpa using (_root_.DerivedCategory.Q.objObjPreimageIso N).inv ≫= hQ =≫ (_root_.DerivedCategory.Q.objObjPreimageIso N).hom
 
 end DerivedCategory
 
@@ -147,3 +149,4 @@ end Linear
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -84,7 +84,7 @@ transparency; `invHomCancel₁` through `comp_map_id` exist for that purpose onl
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite
 
 universe u v w z g
@@ -155,7 +155,7 @@ omit [HasSheafify X.J AddCommGrpCat.{z}] [X.J.WEqualsLocallyBijective AddCommGrp
   [IsGrothendieckAbelian.{g} (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))] in
 private lemma epi_of_sections_epi_on_cover
     {M N : SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : M ⟶ N)
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hf : ∀ U, B U → Epi ((sectionsFunctor.{u, v, w, z} X U).map f)) : Epi f := by
   let T := SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let φ := T.map f
@@ -164,7 +164,7 @@ private lemma epi_of_sections_epi_on_cover
     (AddCommGrpCat.epi_iff_surjective ((sectionsFunctor.{u, v, w, z} X U).map f)).mp (hf U hU)
   have hl : Presheaf.IsLocallySurjective X.J
       ((sheafToPresheaf X.J AddCommGrpCat.{z}).map φ) :=
-    Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective X.J _ hB hsurj
+    CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective X.J _ hB hsurj
   let _ : Sheaf.IsLocallySurjective φ := hl
   have : Epi φ := Sheaf.epi_of_isLocallySurjective φ
   refine ⟨fun g h hgh => ?_⟩
@@ -176,7 +176,7 @@ omit [IsGrothendieckAbelian.{g}
   (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))] in
 private lemma exact_of_sections_exact_on_cover
     (S : ShortComplex (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hS : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -203,7 +203,7 @@ product complex in positive degrees supplied by testing it on the covering class
 private def productInjectiveResolutionOnCover
     (M : ℕ → SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (I : ∀ n, InjectiveResolution (M n))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -215,12 +215,12 @@ private def productInjectiveResolutionOnCover
   CategoryTheory.productInjectiveResolution M I fun q hq =>
     exact_of_sections_exact_on_cover X _ B hB fun U hU =>
       (HomologicalComplex.exactAt_iff_isZero_homology _ _).mpr
-        (isZero_homology_mapHomologicalComplex_productResolution
+        (CategoryTheory.isZero_homology_mapHomologicalComplex_productResolution
           (sectionsFunctor.{u, v, w, z} X U) M I q (fun n => hcoh U hU n q hq))
 
 private lemma isZero_cohomology_product_on_cover
     (M : ℕ → SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -235,7 +235,7 @@ private lemma isZero_cohomology_product_on_cover
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (op U);
     IsZero (((sectionsFunctor.{u, v, w, z} X U).rightDerived p).obj (∏ᶜ M)) := by
   let I := fun n => InjectiveResolution.of (M n)
-  exact (isZero_homology_mapHomologicalComplex_productResolution
+  exact (CategoryTheory.isZero_homology_mapHomologicalComplex_productResolution
     (sectionsFunctor.{u, v, w, z} X U) M I p
     (fun n => hcoh U hU n p hp)).of_iso
       ((productInjectiveResolutionOnCover X M I B hB hcoh).isoRightDerivedObj
@@ -252,7 +252,7 @@ variable [HasSheafify X.J AddCommGrpCat.{z}]
 
 private lemma preservesProduct_single_of_acyclic_cover
     (M : ℕ → SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -269,28 +269,28 @@ private lemma preservesProduct_single_of_acyclic_cover
   let T := E ⋙ DerivedCategory.Q
   let J := fun n => (I n).cocomplex
   let S := fun n => (CochainComplex.single₀ A).obj (M n)
-  have : PreservesLimitsOfShape (Discrete ℕ) E := preservesProducts_extend
+  have : PreservesLimitsOfShape (Discrete ℕ) E := CategoryTheory.preservesProducts_extend
   have : ∀ n, CochainComplex.IsKInjective ((E.obj ∘ J) n) := by
     intro n
     change CochainComplex.IsKInjective (I n).cochainComplex
     exact CochainComplex.isKInjective_of_injective _ 0
   have : PreservesLimit (Discrete.functor (E.obj ∘ J)) DerivedCategory.Q :=
-    preservesProduct_Q_of_isKInjective _
+    CategoryTheory.preservesProduct_Q_of_isKInjective _
   have : PreservesLimit (Discrete.functor J) T := by
     have : PreservesLimit (Discrete.functor J ⋙ E) DerivedCategory.Q :=
       preservesLimit_of_iso_diagram _ (Discrete.compNatIsoDiscrete J E).symm
     exact comp_preservesLimit _ _
-  have : IsIso (T.map (productResolutionMap M I)) := by
-    have : QuasiIso (productResolutionMap M I) :=
+  have : IsIso (T.map (CategoryTheory.productResolutionMap M I)) := by
+    have : QuasiIso (CategoryTheory.productResolutionMap M I) :=
       (productInjectiveResolutionOnCover X M I B hB hcoh).quasiIso
     change IsIso (DerivedCategory.Q.map
-      (HomologicalComplex.extendMap (productResolutionMap M I) ComplexShape.embeddingUpNat))
+      (HomologicalComplex.extendMap (CategoryTheory.productResolutionMap M I) ComplexShape.embeddingUpNat))
     infer_instance
-  have hη : productResolutionMap M I =
+  have hη : CategoryTheory.productResolutionMap M I =
       piComparison (CochainComplex.single₀ A) M ≫ Limits.Pi.map (fun n => (I n).ι) := by
     apply Pi.hom_ext
     intro n
-    simp [productResolutionMap, piComparison_comp_π_assoc]
+    simp [CategoryTheory.productResolutionMap, piComparison_comp_π_assoc]
     rfl
   have : IsIso (T.map (Limits.Pi.map (fun n => (I n).ι))) := by
     have hi : IsIso (T.map (piComparison (CochainComplex.single₀ A) M) ≫
@@ -334,16 +334,16 @@ omit [HasSheafify X.J AddCommGrpCat.{z}] [X.J.WEqualsLocallyBijective AddCommGrp
 private lemma epi_sectionsFunctor_inverseLimitSequence_g
     (F : ℕᵒᵖ ⥤ SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (h : Epi (Rlim.delta (sectionsSystem.{u, v, w, z} X F U))) :
-    Epi ((sectionsFunctor.{u, v, w, z} X U).map (inverseLimitSequence F).g) := by
+    Epi ((sectionsFunctor.{u, v, w, z} X U).map (CategoryTheory.inverseLimitSequence F).g) := by
   let G := sectionsFunctor.{u, v, w, z} X U
   have hdiff : Epi (Pi.lift (fun n : ℕ => Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n -
       Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) (n + 1) ≫
         (F ⋙ G).map (homOfLE (Nat.le_succ n)).op)) := by
     rw [← Rlim.delta_eq_lift (F ⋙ G)]
     exact h
-  have : Epi (G.map (inverseLimitSequence F).g ≫
+  have : Epi (G.map (CategoryTheory.inverseLimitSequence F).g ≫
       piComparison G (fun n : ℕ => F.obj ⟨n⟩)) := by
-    rw [map_inverseLimitSequence_g]
+    rw [CategoryTheory.map_inverseLimitSequence_g]
     change Epi (piComparison G _ ≫ Pi.lift (fun n : ℕ =>
       Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n -
         Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) (n + 1) ≫
@@ -355,11 +355,11 @@ omit [IsGrothendieckAbelian.{g}
   (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))] in
 private lemma inverseLimitSequence_shortExact_of_cover
     (F : ℕᵒᵖ ⥤ SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (h : ∀ U, B U → Epi (Rlim.delta (sectionsSystem.{u, v, w, z} X F U))) :
-    (inverseLimitSequence F).ShortExact where
-  exact := (inverseLimitSequence_exact_and_mono F).1
-  mono_f := (inverseLimitSequence_exact_and_mono F).2
+    (CategoryTheory.inverseLimitSequence F).ShortExact where
+  exact := (CategoryTheory.inverseLimitSequence_exact_and_mono F).1
+  mono_f := (CategoryTheory.inverseLimitSequence_exact_and_mono F).2
   epi_g := epi_of_sections_epi_on_cover X _ B hB fun U hU =>
     epi_sectionsFunctor_inverseLimitSequence_g X F U (h U hU)
 
@@ -370,7 +370,7 @@ system. -/
 @[stacks 0BKY "ordinary limit is a derived limit"]
 theorem isDerivedLimit_single_limit_of_acyclic_cover
     (F : ℕᵒᵖ ⥤ SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -383,7 +383,7 @@ theorem isDerivedLimit_single_limit_of_acyclic_cover
     ∃ h : HasProduct (fun n : ℕ =>
         (F ⋙ DerivedCategory.singleFunctor
           (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj ⟨n⟩),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
         _ _ _ _ _ _
         (F ⋙ DerivedCategory.singleFunctor
@@ -399,23 +399,23 @@ theorem isDerivedLimit_single_limit_of_acyclic_cover
   have : HasProduct (fun n : ℕ => G.obj (M n)) :=
     hasLimit_of_iso (Discrete.compNatIsoDiscrete M G)
   refine ⟨inferInstance, ?_⟩
-  let S := inverseLimitSequence F
+  let S := CategoryTheory.inverseLimitSequence F
   have hS : S.ShortExact := inverseLimitSequence_shortExact_of_cover X F B hB fun U hU =>
     (Preadditive.epi_iff_isZero_cokernel _).2 (hlimOne U hU)
   let e := PreservesProduct.iso G M
   let d := Pi.lift (fun n : ℕ => Pi.π (fun n : ℕ => G.obj (M n)) n -
     Pi.π (fun n : ℕ => G.obj (M n)) (n + 1) ≫
       G.map (F.map (homOfLE (Nat.le_succ n)).op))
-  have he : G.map S.g ≫ e.hom = e.hom ≫ d := map_inverseLimitSequence_g F G
+  have he : G.map S.g ≫ e.hom = e.hom ≫ d := CategoryTheory.map_inverseLimitSequence_g F G
   refine ⟨G.map S.f ≫ e.hom, e.inv ≫ hS.singleδ, ?_⟩
-  apply isomorphic_distinguished _ hS.singleTriangle_distinguished
+  apply Pretriangulated.isomorphic_distinguished _ hS.singleTriangle_distinguished
   refine Triangle.isoMk _ _ (Iso.refl _) e.symm e.symm ?_ ?_ ?_
-  · exact homInvCancelId (G.map S.f) e
+  · exact CategoryTheory.homInvCancelId (G.map S.f) e
   · dsimp
     apply (cancel_mono e.hom).mp
-    exact (invHomCancel₃ d e).trans (((Category.assoc e.inv (G.map S.g) e.hom).trans
+    exact (CategoryTheory.invHomCancel₃ d e).trans (((Category.assoc e.inv (G.map S.g) e.hom).trans
       ((congrArg (fun m => e.inv ≫ m) he).trans (Iso.inv_hom_id_assoc e d))).symm)
-  · exact comp_map_id _ _
+  · exact CategoryTheory.comp_map_id _ _
 
 end Cover3
 
@@ -436,7 +436,7 @@ cohomology on every member of the covering class. -/
 @[stacks 0BKY "acyclicity of the ordinary limit"]
 theorem isZero_cohomology_limit_of_acyclic_cover
     (F : ℕᵒᵖ ⥤ SheafOfModules.{z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hcoh : ∀ U, B U →
       letI : (SheafOfModules.evaluation.{z}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).Additive :=
@@ -452,7 +452,7 @@ theorem isZero_cohomology_limit_of_acyclic_cover
       Stacks.SheafOfModules.evaluationAdditive.{z}
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (op U);
     IsZero (((sectionsFunctor.{u, v, w, z} X U).rightDerived p).obj (limit F)) := by
-  let S := inverseLimitSequence F
+  let S := CategoryTheory.inverseLimitSequence F
   have hDelta (V : X.C) (hV : B V) :
       Epi (Rlim.delta (sectionsSystem.{u, v, w, z} X F V)) :=
     (Preadditive.epi_iff_isZero_cokernel _).2 (hlimOne V hV)

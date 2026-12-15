@@ -74,15 +74,17 @@ presheaf of `Type u` is the condition on the presheaf itself, by
 * [Stacks Project, Tag 0AIQ](https://stacks.math.columbia.edu/tag/0AIQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme-valued point of an fppf sheaf with representable relative products is
 representable by algebraic spaces.
@@ -97,7 +99,7 @@ theorem isRepresentableByAlgebraicSpacesULift_of_hasRepresentableRelativeProduct
     (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj) :
     Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS ξ := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let e := Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
+  let e := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
   let ξ₀ : (GrothendieckTopology.uliftYoneda.{u + 1} (BigFppfOver.topology B S hS)).obj U ⟶ Y :=
     ObjectProperty.homMk ξ
   have h := isRepresentableByAlgebraicSpacesULift_hom_of_relativelyRepresentable B S hS
@@ -142,3 +144,4 @@ theorem isRepresentableByAlgebraicSpacesULift_of_isAlgebraicSpaceULift_of_isAffi
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

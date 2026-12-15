@@ -100,14 +100,16 @@ rings is characterised by its action on germs of global chart sections.
 * [Stacks Project, Tag 0993](https://stacks.math.columbia.edu/tag/0993)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of a tensor product along isomorphisms of its three rings -/
 
@@ -183,24 +185,24 @@ theorem weaklyEtale_of_comp_ringEquiv {A A' T T' : Type*} [CommRing A] [CommRing
 /-- The morphism of fibre products induced by a weakly étale morphism of cospans is weakly
 étale: it factors as the base change of the diagonal of the weakly étale map of the two
 targets followed by the base change of the two weakly étale maps of the legs. -/
-theorem weaklyEtale_pullbackMap {U V W X Y Z : Scheme.{u}}
+theorem weaklyEtale_pullbackMap {U V W X Y Z : AlgebraicGeometry.Scheme.{u}}
     (p : U ⟶ W) (q : V ⟶ W) (f : X ⟶ Z) (g : Y ⟶ Z)
     (a : U ⟶ X) (b : V ⟶ Y) (c : W ⟶ Z)
     (ha : p ≫ c = a ≫ f) (hb : q ≫ c = b ≫ g)
-    [WeaklyEtale a] [WeaklyEtale b] [WeaklyEtale c] :
-    WeaklyEtale (pullback.map p q f g a b c ha hb) := by
-  have hmul : MorphismProperty.IsStableUnderComposition (@WeaklyEtale.{u}) :=
+    [AlgebraicGeometry.WeaklyEtale a] [AlgebraicGeometry.WeaklyEtale b] [AlgebraicGeometry.WeaklyEtale c] :
+    AlgebraicGeometry.WeaklyEtale (pullback.map p q f g a b c ha hb) := by
+  have hmul : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.WeaklyEtale.{u}) :=
     (inferInstance :
-      MorphismProperty.IsMultiplicative (@WeaklyEtale.{u})).toIsStableUnderComposition
+      MorphismProperty.IsMultiplicative (@AlgebraicGeometry.WeaklyEtale.{u})).toIsStableUnderComposition
   let j := pullback.mapDesc p q c
   let k := pullback.map (p ≫ c) (q ≫ c) f g a b (𝟙 Z)
     (by simpa using ha) (by simpa using hb)
-  have hj : WeaklyEtale j :=
-    MorphismProperty.of_isPullback (P := @WeaklyEtale)
+  have hj : AlgebraicGeometry.WeaklyEtale j :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.WeaklyEtale)
       (pullback_map_diagonal_isPullback p q c) inferInstance
-  have hk : WeaklyEtale k :=
-    MorphismProperty.pullbackMap (P := @WeaklyEtale)
-      (inferInstance : WeaklyEtale a) (inferInstance : WeaklyEtale b) ha hb
+  have hk : AlgebraicGeometry.WeaklyEtale k :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.WeaklyEtale)
+      (inferInstance : AlgebraicGeometry.WeaklyEtale a) (inferInstance : AlgebraicGeometry.WeaklyEtale b) ha hb
   have heq : pullback.map p q f g a b c ha hb = j ≫ k := by
     apply pullback.hom_ext <;>
       simp [j, k, pullback.mapDesc, pullback.map, Category.assoc]
@@ -213,7 +215,7 @@ theorem weaklyEtale_pullbackMap {U V W X Y Z : Scheme.{u}}
 has all four vertical morphisms weakly étale, then so is the comparison morphism from the upper
 corner of the bottom face to the fibre product of its two legs. -/
 theorem weaklyEtale_pullbackLift_of_cartesian_cube
-    {X Y Y' X' U V V' U' : Scheme.{u}}
+    {X Y Y' X' U V V' U' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (h : IsPullback g' f' f g)
     (p : U ⟶ V) (q : V' ⟶ V) (r : U' ⟶ U) (s : U' ⟶ V')
@@ -221,12 +223,12 @@ theorem weaklyEtale_pullbackLift_of_cartesian_cube
     (hp : p ≫ b = a ≫ f) (hq : q ≫ b = c ≫ g)
     (hr : r ≫ a = d ≫ g') (hs : s ≫ c = d ≫ f')
     (hrs : r ≫ p = s ≫ q)
-    [WeaklyEtale a] [WeaklyEtale b] [WeaklyEtale c] [WeaklyEtale d] :
-    WeaklyEtale (pullback.lift r s hrs) := by
+    [AlgebraicGeometry.WeaklyEtale a] [AlgebraicGeometry.WeaklyEtale b] [AlgebraicGeometry.WeaklyEtale c] [AlgebraicGeometry.WeaklyEtale d] :
+    AlgebraicGeometry.WeaklyEtale (pullback.lift r s hrs) := by
   let j := pullback.map p q f g a c b hp hq ≫ h.isoPullback.inv
-  have hj : WeaklyEtale j := by
+  have hj : AlgebraicGeometry.WeaklyEtale j := by
     have := weaklyEtale_pullbackMap p q f g a c b hp hq
-    change WeaklyEtale (pullback.map p q f g a c b hp hq ≫ h.isoPullback.inv)
+    change AlgebraicGeometry.WeaklyEtale (pullback.map p q f g a c b hp hq ≫ h.isoPullback.inv)
     infer_instance
   have hcomp : pullback.lift r s hrs ≫ j = d := by
     apply h.hom_ext
@@ -234,11 +236,11 @@ theorem weaklyEtale_pullbackLift_of_cartesian_cube
         pullback.lift_fst_assoc] using hr
     · simpa [j, pullback.map, Category.assoc, pullback.lift_snd,
         pullback.lift_snd_assoc] using hs
-  have hcj : WeaklyEtale (pullback.lift r s hrs ≫ j) := by
+  have hcj : AlgebraicGeometry.WeaklyEtale (pullback.lift r s hrs ≫ j) := by
     rw [hcomp]
     infer_instance
   have := hj
-  exact WeaklyEtale.of_comp _ j
+  exact AlgebraicGeometry.WeaklyEtale.of_comp _ j
 
 /-- **Weak étaleness of a tensor product of rings over a cartesian cube.** Let a cartesian
 square of schemes be covered by a square of affine schemes whose four comparison morphisms are
@@ -251,35 +253,35 @@ cube, which `AlgebraicGeometry.Space.weaklyEtale_pullbackLift_of_cartesian_cube`
 theorem tensorProductMap_weaklyEtale_of_cartesian_cube
     (R A C T : Type u) [CommRing R] [CommRing A] [CommRing C] [CommRing T]
     [Algebra R A] [Algebra R C]
-    {X Y Y' X' : Scheme.{u}}
+    {X Y Y' X' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (h : IsPullback g' f' f g)
-    (a : Spec (.of A) ⟶ X) (b : Spec (.of R) ⟶ Y)
-    (c : Spec (.of C) ⟶ Y') (d : Spec (.of T) ⟶ X')
-    (hp : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b = a ≫ f)
-    (hq : Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ b = c ≫ g)
+    (a : AlgebraicGeometry.Spec (.of A) ⟶ X) (b : AlgebraicGeometry.Spec (.of R) ⟶ Y)
+    (c : AlgebraicGeometry.Spec (.of C) ⟶ Y') (d : AlgebraicGeometry.Spec (.of T) ⟶ X')
+    (hp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b = a ≫ f)
+    (hq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ b = c ≫ g)
     (φ : A ⊗[R] C →+* T)
-    (hr : Spec.map (CommRingCat.ofHom
+    (hr : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (φ.comp Algebra.TensorProduct.includeLeftRingHom)) ≫ a = d ≫ g')
-    (hs : Spec.map (CommRingCat.ofHom
+    (hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (φ.comp Algebra.TensorProduct.includeRight.toRingHom)) ≫ c = d ≫ f')
-    [WeaklyEtale a] [WeaklyEtale b] [WeaklyEtale c] [WeaklyEtale d] :
+    [AlgebraicGeometry.WeaklyEtale a] [AlgebraicGeometry.WeaklyEtale b] [AlgebraicGeometry.WeaklyEtale c] [AlgebraicGeometry.WeaklyEtale d] :
     @Algebra.WeaklyEtale (A ⊗[R] C) T _ _ φ.toAlgebra := by
-  let p := Spec.map (CommRingCat.ofHom (algebraMap R A))
-  let q := Spec.map (CommRingCat.ofHom (algebraMap R C))
-  let e := pullbackSpecIso R A C
-  let k := Spec.map (CommRingCat.ofHom φ) ≫ e.inv
-  let r := Spec.map (CommRingCat.ofHom
+  let p := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C))
+  let e := AlgebraicGeometry.pullbackSpecIso R A C
+  let k := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ e.inv
+  let r := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (φ.comp Algebra.TensorProduct.includeLeftRingHom))
-  let s := Spec.map (CommRingCat.ofHom
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (φ.comp Algebra.TensorProduct.includeRight.toRingHom))
   have hk₁ : k ≫ pullback.fst p q = r := by
-    change (Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ pullback.fst p q = r
-    rw [Category.assoc, pullbackSpecIso_inv_fst, ← Spec.map_comp]
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ pullback.fst p q = r
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst, ← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hk₂ : k ≫ pullback.snd p q = s := by
-    change (Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ pullback.snd p q = s
-    rw [Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp]
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ pullback.snd p q = s
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp]
     rfl
   have hrs : r ≫ p = s ≫ q := by
     calc
@@ -290,12 +292,12 @@ theorem tensorProductMap_weaklyEtale_of_cartesian_cube
     apply pullback.hom_ext
     · rw [hk₁, pullback.lift_fst]
     · rw [hk₂, pullback.lift_snd]
-  have hwk : WeaklyEtale k := by
+  have hwk : AlgebraicGeometry.WeaklyEtale k := by
     rw [hk]
     exact weaklyEtale_pullbackLift_of_cartesian_cube h p q r s a b c d hp hq hr hs hrs
-  have heq : Spec.map (CommRingCat.ofHom φ) = k ≫ e.hom := by
-    change Spec.map (CommRingCat.ofHom φ) =
-      (Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ e.hom
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) = k ≫ e.hom := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ e.inv) ≫ e.hom
     rw [Category.assoc, e.inv_hom_id, Category.comp_id]
   refine (weaklyEtale_specMap_iff (CommRingCat.ofHom φ)).mp ?_
   rw [heq]
@@ -308,19 +310,19 @@ theorem tensorProductMap_weaklyEtale_of_cartesian_cube
 theorem tensorProductMap_flat_of_cartesian_cube
     (R A C T : Type u) [CommRing R] [CommRing A] [CommRing C] [CommRing T]
     [Algebra R A] [Algebra R C]
-    {X Y Y' X' : Scheme.{u}}
+    {X Y Y' X' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (h : IsPullback g' f' f g)
-    (a : Spec (.of A) ⟶ X) (b : Spec (.of R) ⟶ Y)
-    (c : Spec (.of C) ⟶ Y') (d : Spec (.of T) ⟶ X')
-    (hp : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b = a ≫ f)
-    (hq : Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ b = c ≫ g)
+    (a : AlgebraicGeometry.Spec (.of A) ⟶ X) (b : AlgebraicGeometry.Spec (.of R) ⟶ Y)
+    (c : AlgebraicGeometry.Spec (.of C) ⟶ Y') (d : AlgebraicGeometry.Spec (.of T) ⟶ X')
+    (hp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b = a ≫ f)
+    (hq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ b = c ≫ g)
     (φ : A ⊗[R] C →+* T)
-    (hr : Spec.map (CommRingCat.ofHom
+    (hr : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (φ.comp Algebra.TensorProduct.includeLeftRingHom)) ≫ a = d ≫ g')
-    (hs : Spec.map (CommRingCat.ofHom
+    (hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (φ.comp Algebra.TensorProduct.includeRight.toRingHom)) ≫ c = d ≫ f')
-    [WeaklyEtale a] [WeaklyEtale b] [WeaklyEtale c] [WeaklyEtale d] :
+    [AlgebraicGeometry.WeaklyEtale a] [AlgebraicGeometry.WeaklyEtale b] [AlgebraicGeometry.WeaklyEtale c] [AlgebraicGeometry.WeaklyEtale d] :
     φ.Flat := by
   let : Algebra (A ⊗[R] C) T := φ.toAlgebra
   have hw : Algebra.WeaklyEtale (A ⊗[R] C) T :=
@@ -329,7 +331,7 @@ theorem tensorProductMap_flat_of_cartesian_cube
 
 /-! ### Pointed cartesian squares of étale charts -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site whose set-theoretic image lies in the range of an open
 immersion of the site factors through that open immersion. -/
@@ -339,13 +341,13 @@ theorem exists_lift_of_range_subset {U V W : BigFppfOver B S hS} (j : V ⟶ U) (
       Set.range ((BigFppfOver.toScheme B S hS).map j)) :
     ∃ l : W ⟶ V, l ≫ j = k := by
   let H := BigFppfOver.toScheme B S hS
-  let l := IsOpenImmersion.lift (H.map j) (H.map k) hk
+  let l := AlgebraicGeometry.IsOpenImmersion.lift (H.map j) (H.map k) hk
   let a : W.left ⟶ V.left := B.inclusion.preimage l
   have ha : a ≫ j.left = k.left := by
     apply B.inclusion.map_injective
     change B.inclusion.map (B.inclusion.preimage l) ≫ H.map j = H.map k
     rw [Functor.map_preimage]
-    exact IsOpenImmersion.lift_fac _ _ _
+    exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   exact ⟨Over.homMk a (by rw [← j.w, ← Category.assoc, ha, k.w]), Over.OverMorphism.ext ha⟩
 
 /-- Every small étale neighbourhood of a geometric point is refined, inside any prescribed
@@ -355,12 +357,12 @@ theorem exists_affine_refinement {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
     (O : (neighborhoodChartScheme V).Opens) (hx : chartPoint B S hS X V ∈ O) :
     ∃ (W : SmallEtaleNeighborhood x) (j : W.chart.obj.left ⟶ V.chart.obj.left),
-      IsAffine (neighborhoodChartScheme W) ∧
+      AlgebraicGeometry.IsAffine (neighborhoodChartScheme W) ∧
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       W.chart.obj.hom = yoneda.map j ≫ V.chart.obj.hom ∧
       W.point ≫ j = V.point ∧
       Set.range ((BigFppfOver.toScheme B S hS).map j) ⊆ O := by
-  obtain ⟨W, hW, hxW, hWO⟩ := exists_isAffineOpen_mem_and_subset hx
+  obtain ⟨W, hW, hxW, hWO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
   refine ⟨chartOpenNeighborhood B S hS V W hxW, chartOpenOverι B S hS V.chart W, hW,
     inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion W.ι), rfl,
     chartOpenNeighborhood_point_comp B S hS V W hxW, ?_⟩
@@ -422,15 +424,15 @@ theorem exists_pointedChartSquare {X Y X' Y' : AlgebraicSpaces B S hS}
         ((BigFppfOver.toScheme B S hS).map C.p)
         ((BigFppfOver.toScheme B S hS).map C.q) := by
   let H := BigFppfOver.toScheme B S hS
-  let PE := MorphismProperty.inverseImage (@Etale.{u}) H
-  let PS := MorphismProperty.inverseImage (@Surjective.{u}) H
-  have hetmul : MorphismProperty.IsStableUnderComposition (@Etale.{u}) :=
-    (inferInstance : MorphismProperty.IsMultiplicative (@Etale.{u})).toIsStableUnderComposition
+  let PE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) H
+  let PS := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) H
+  have hetmul : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale.{u}) :=
+    (inferInstance : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Etale.{u})).toIsStableUnderComposition
   have hPEbc : PE.IsStableUnderBaseChange := by
     constructor
     intro _ _ _ _ _ _ _ _ hsq hf
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Etale) (hsq.map H) hf
+      (P := @AlgebraicGeometry.Etale) (hsq.map H) hf
   have hPEcomp : PE.IsStableUnderComposition := .inverseImage H
   have hPEpre : PE.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange PE
@@ -498,12 +500,12 @@ theorem exists_pointedChartSquare {X Y X' Y' : AlgebraicSpaces B S hS}
 
 /-- If `a ≫ p = b ≫ j` with `j` sent to an open immersion, then every point in the image of `a`
 lies in the preimage under `p` of the range of `j`. -/
-private theorem map_apply_mem_preimage_opensRange {𝒞 : Type*} [Category 𝒞] (F : 𝒞 ⥤ Scheme.{u})
+private theorem map_apply_mem_preimage_opensRange {𝒞 : Type*} [Category 𝒞] (F : 𝒞 ⥤ AlgebraicGeometry.Scheme.{u})
     {T A B C : 𝒞} (a : T ⟶ A) (b : T ⟶ B) (p : A ⟶ C) (j : B ⟶ C)
     [_root_.AlgebraicGeometry.IsOpenImmersion (F.map j)] (h : a ≫ p = b ≫ j) (z : F.obj T) :
     F.map a z ∈ F.map p ⁻¹ᵁ (F.map j).opensRange :=
   ⟨F.map b z, by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← F.map_comp, ← F.map_comp, h]⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← F.map_comp, ← F.map_comp, h]⟩
 
 /-- A morphism of refined charts lying over a morphism of the original charts carries a lift of
 a point to a lift of its image, as soon as the target refinement is a monomorphism. -/
@@ -532,10 +534,10 @@ theorem exists_affine_pointedChartSquare {X Y X' Y' : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     (h : IsPullback g' f' f g) (x : GeometricPoint B S hS X'.obj) :
     ∃ C : PointedChartSquare B S hS f g g' f' x,
-      IsAffine (neighborhoodChartScheme C.U) ∧
-      IsAffine (neighborhoodChartScheme C.V) ∧
-      IsAffine (neighborhoodChartScheme C.V') ∧
-      WeaklyEtale (pullback.lift (f := (BigFppfOver.toScheme B S hS).map C.p)
+      AlgebraicGeometry.IsAffine (neighborhoodChartScheme C.U) ∧
+      AlgebraicGeometry.IsAffine (neighborhoodChartScheme C.V) ∧
+      AlgebraicGeometry.IsAffine (neighborhoodChartScheme C.V') ∧
+      AlgebraicGeometry.WeaklyEtale (pullback.lift (f := (BigFppfOver.toScheme B S hS).map C.p)
         (g := (BigFppfOver.toScheme B S hS).map C.q)
         ((BigFppfOver.toScheme B S hS).map C.r)
         ((BigFppfOver.toScheme B S hS).map C.s)
@@ -608,19 +610,19 @@ theorem exists_affine_pointedChartSquare {X Y X' Y' : AlgebraicSpaces B S hS}
 /-- The canonical morphism from the strict henselization of a scheme at a geometric point acts
 on global sections by the ordinary-to-étale germ map, read through the identification of the
 global sections of a spectrum with the ring. -/
-theorem strictHenselizationToBase_appTop (E : BigEtaleSite.{u}) (X : Scheme.{u})
-    (hX : E.Contains X) (x : _root_.AlgebraicGeometry.GeometricPoint X) :
+theorem strictHenselizationToBase_appTop (E : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
+    (hX : E.Contains X) (x : AlgebraicGeometry.GeometricPoint X) :
     (strictHenselizationToBase E X hX x).appTop ≫
-        (Scheme.ΓSpecIso (.of ↥(_root_.AlgebraicGeometry.etaleLocalRing E X hX x))).hom =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of ↥(AlgebraicGeometry.etaleLocalRing E X hX x))).hom =
       X.presheaf.germ ⊤ (x.hom (closedPoint x.residueField)) trivial ≫
         CommRingCat.ofHom (structureSheafStalkFromLocalRing E X hX x) := by
-  simp only [strictHenselizationToBase, Scheme.Hom.comp_appTop,
-    Scheme.fromSpecStalk_appTop, Category.assoc]
-  simp only [homOfLE_refl, op_id, Scheme.ΓSpecIso_naturality]
-  rw [(Spec (X.presheaf.stalk (x.hom (closedPoint x.residueField)))).presheaf.map_id]
+  simp only [strictHenselizationToBase, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    AlgebraicGeometry.Scheme.fromSpecStalk_appTop, Category.assoc]
+  simp only [homOfLE_refl, op_id, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
+  rw [(AlgebraicGeometry.Spec (X.presheaf.stalk (x.hom (closedPoint x.residueField)))).presheaf.map_id]
   simp only [Category.id_comp]
   exact congrArg (X.presheaf.germ ⊤ (x.hom (closedPoint x.residueField)) trivial ≫ ·)
-    ((Scheme.ΓSpecIso (X.presheaf.stalk
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk
       (x.hom (closedPoint x.residueField)))).inv_hom_id_assoc
       (CommRingCat.ofHom (structureSheafStalkFromLocalRing E X hX x)))
 
@@ -646,19 +648,19 @@ theorem spec_etaleLocalRingGerm_comp {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
         (((BigFppfOver.toScheme B S hS).map k).appTop a))
     (E : BigEtaleSite.{u}) (hU : E.Contains (neighborhoodChartScheme U))
     (hV : E.Contains (neighborhoodChartScheme V))
-    [IsAffine (neighborhoodChartScheme V)] :
-    Spec.map (CommRingCat.ofHom ((etaleLocalRingEquivChart hF U E hU).val.toRingHom.comp
+    [AlgebraicGeometry.IsAffine (neighborhoodChartScheme V)] :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((etaleLocalRingEquivChart hF U E hU).val.toRingHom.comp
           (ψ.comp (etaleLocalRingEquivChart hG V E hV).val.symm.toRingHom))) ≫
         strictHenselizationToBase E (neighborhoodChartScheme V) hV (chartGeometricPoint V) =
       strictHenselizationToBase E (neighborhoodChartScheme U) hU (chartGeometricPoint U) ≫
         (BigFppfOver.toScheme B S hS).map k := by
   let eU := (etaleLocalRingEquivChart hF U E hU).val
   let eV := (etaleLocalRingEquivChart hG V E hV).val
-  apply ext_of_isAffine
-  apply (cancel_mono (Scheme.ΓSpecIso (.of ↥(_root_.AlgebraicGeometry.etaleLocalRing E
+  apply AlgebraicGeometry.ext_of_isAffine
+  apply (cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso (.of ↥(AlgebraicGeometry.etaleLocalRing E
     (neighborhoodChartScheme U) hU (chartGeometricPoint U)))).hom).mp
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Category.assoc,
-    Scheme.ΓSpecIso_naturality, ← Category.assoc, strictHenselizationToBase_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality, ← Category.assoc, strictHenselizationToBase_appTop]
   simp only [Category.assoc]
   rw [strictHenselizationToBase_appTop]
   apply ConcreteCategory.hom_ext
@@ -697,8 +699,8 @@ theorem spec_etaleLocalRingMap_comp {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hx : U.point ≫ k = V.point)
     (E : BigEtaleSite.{u}) (hU : E.Contains (neighborhoodChartScheme U))
     (hV : E.Contains (neighborhoodChartScheme V))
-    [IsAffine (neighborhoodChartScheme V)] :
-    Spec.map (CommRingCat.ofHom ((etaleLocalRingEquivChart hF U E hU).val.toRingHom.comp
+    [AlgebraicGeometry.IsAffine (neighborhoodChartScheme V)] :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((etaleLocalRingEquivChart hF U E hU).val.toRingHom.comp
           ((etaleLocalRingMap hF f x).comp
             (etaleLocalRingEquivChart hG V E hV).val.symm.toRingHom))) ≫
         strictHenselizationToBase E (neighborhoodChartScheme V) hV (chartGeometricPoint V) =
@@ -877,14 +879,14 @@ theorem cartesian_etaleStalk_tensor_weaklyEtale {X' X Y' Y : AlgebraicSpaces B S
   let γs := eU'.toRingHom.comp (γ.comp eU.symm.toRingHom)
   let δs := eU'.toRingHom.comp (δ.comp eV'.symm.toRingHom)
   let instαs : Algebra
-      ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
+      ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
         (chartGeometricPoint C.V))
-      ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U) cU
+      ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U) cU
         (chartGeometricPoint C.U)) := αs.toAlgebra
   let instβs : Algebra
-      ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
+      ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
         (chartGeometricPoint C.V))
-      ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V') cV'
+      ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V') cV'
         (chartGeometricPoint C.V')) := βs.toAlgebra
   have hαs : ∀ r, eU (algebraMap _ _ r) = algebraMap _ _ (eV r) := by
     intro r
@@ -919,24 +921,24 @@ theorem cartesian_etaleStalk_tensor_weaklyEtale {X' X Y' Y : AlgebraicSpaces B S
     (chartGeometricPoint C.V')
   let sd := strictHenselizationToBase E (neighborhoodChartScheme C.U') cU'
     (chartGeometricPoint C.U')
-  have wa : WeaklyEtale sa := weaklyEtale_strictHenselizationToBase E _ cU _
-  have wb : WeaklyEtale sb := weaklyEtale_strictHenselizationToBase E _ cV _
-  have wc : WeaklyEtale sc := weaklyEtale_strictHenselizationToBase E _ cV' _
-  have wd : WeaklyEtale sd := weaklyEtale_strictHenselizationToBase E _ cU' _
-  have hp : Spec.map (CommRingCat.ofHom αs) ≫ sb =
+  have wa : AlgebraicGeometry.WeaklyEtale sa := weaklyEtale_strictHenselizationToBase E _ cU _
+  have wb : AlgebraicGeometry.WeaklyEtale sb := weaklyEtale_strictHenselizationToBase E _ cV _
+  have wc : AlgebraicGeometry.WeaklyEtale sc := weaklyEtale_strictHenselizationToBase E _ cV' _
+  have wd : AlgebraicGeometry.WeaklyEtale sd := weaklyEtale_strictHenselizationToBase E _ cU' _
+  have hp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom αs) ≫ sb =
       sa ≫ (BigFppfOver.toScheme B S hS).map C.p :=
     spec_etaleLocalRingMap_comp B S hS X.property Y.property f.hom (geometricPointMap g'.hom x')
       C.U C.V C.p C.hp C.pp E cU cV
-  have hq : Spec.map (CommRingCat.ofHom βs) ≫ sb =
+  have hq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom βs) ≫ sb =
       sc ≫ (BigFppfOver.toScheme B S hS).map C.q :=
     spec_etaleLocalRingGerm_comp B S hS Y'.property Y.property C.V' C.V C.q β
       (fun a => etaleLocalRingMap_comp_eqToHom_germ B S hS (g' ≫ f) f' g hpb.w x'
         C.V' C.V C.q C.hq C.pq a) E cV' cV
-  have hr : Spec.map (CommRingCat.ofHom γs) ≫ sa =
+  have hr : AlgebraicGeometry.Spec.map (CommRingCat.ofHom γs) ≫ sa =
       sd ≫ (BigFppfOver.toScheme B S hS).map C.r :=
     spec_etaleLocalRingMap_comp B S hS X'.property X.property g'.hom x' C.U' C.U C.r C.hr C.pr E
       cU' cU
-  have hs : Spec.map (CommRingCat.ofHom δs) ≫ sc =
+  have hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom δs) ≫ sc =
       sd ≫ (BigFppfOver.toScheme B S hS).map C.s :=
     spec_etaleLocalRingMap_comp B S hS X'.property Y'.property f'.hom x' C.U' C.V' C.s C.hs C.ps E
       cU' cV'
@@ -946,7 +948,7 @@ theorem cartesian_etaleStalk_tensor_weaklyEtale {X' X Y' Y : AlgebraicSpaces B S
     ((BigFppfOver.toScheme B S hS).map C.r) ((BigFppfOver.toScheme B S hS).map C.s)
     (by simpa only [Functor.map_comp] using
       congrArg (BigFppfOver.toScheme B S hS).map C.comm)
-  have wj : WeaklyEtale j := hC
+  have wj : AlgebraicGeometry.WeaklyEtale j := hC
   have hj₁ : j ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map C.p)
       ((BigFppfOver.toScheme B S hS).map C.q) = (BigFppfOver.toScheme B S hS).map C.r :=
     pullback.lift_fst _ _ _
@@ -955,13 +957,13 @@ theorem cartesian_etaleStalk_tensor_weaklyEtale {X' X Y' Y : AlgebraicSpaces B S
     pullback.lift_snd _ _ _
   have hwe : @Algebra.WeaklyEtale _ _ _ _ τs.toAlgebra :=
     tensorProductMap_weaklyEtale_of_cartesian_cube
-    ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
+    ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V) cV
       (chartGeometricPoint C.V))
-    ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U) cU
+    ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U) cU
       (chartGeometricPoint C.U))
-    ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V') cV'
+    ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.V') cV'
       (chartGeometricPoint C.V'))
-    ↥(_root_.AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U') cU'
+    ↥(AlgebraicGeometry.etaleLocalRing E (neighborhoodChartScheme C.U') cU'
       (chartGeometricPoint C.U'))
     (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map C.p)
       ((BigFppfOver.toScheme B S hS).map C.q))
@@ -1012,3 +1014,4 @@ theorem cartesian_etaleStalk_tensor_flat {X' X Y' Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

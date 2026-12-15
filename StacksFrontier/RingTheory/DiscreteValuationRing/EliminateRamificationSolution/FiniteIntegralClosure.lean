@@ -20,8 +20,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- Finiteness of integral closure descends along a faithfully flat extension. -/
 private theorem finite_integralClosure_of_faithfullyFlat
@@ -684,7 +684,7 @@ theorem isTranscendentalSeparable_of_injective_tensorProduct
   exact ((Algebra.isTranscendentalSeparable_tfae K L (ringExpChar K)).out 4 1).mp
     (show Algebra.IsGeometricallyReduced K L from inferInstance)
 
-open IsDiscreteValuationRing in
+open _root_.IsDiscreteValuationRing in
 /-- Finiteness of a semilocal normalization can be checked on its canonical localizations. -/
 theorem finite_integralClosure_of_isLocalized_maximal
     (R T : Type*) [CommRing R] [CommRing T] [Algebra R T]
@@ -698,7 +698,7 @@ theorem finite_integralClosure_of_isLocalized_maximal
   let Tₚ (p : Ideal R) [p.IsMaximal] := Localization (Algebra.algebraMapSubmonoid T p.primeCompl)
   let Cₚ (p : Ideal R) [p.IsMaximal] := integralClosure (Localization.AtPrime p) (Tₚ p)
   let f (p : Ideal R) [p.IsMaximal] : C →ₐ[R] Cₚ p :=
-    integralClosureMapOfScalarTower (S := Localization.AtPrime p)
+    Stacks.IsDiscreteValuationRing.integralClosureMapOfScalarTower (S := Localization.AtPrime p)
       (IsScalarTower.toAlgHom R T (Tₚ p))
   let (p : Ideal R) [p.IsMaximal] : Algebra C (Cₚ p) := (f p).toAlgebra
   have (p : Ideal R) [p.IsMaximal] : IsScalarTower R C (Cₚ p) :=

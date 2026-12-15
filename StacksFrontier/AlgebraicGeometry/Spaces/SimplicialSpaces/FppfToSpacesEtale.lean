@@ -51,15 +51,17 @@ inclusion of the spaces-étale site into the slice.
 * [Stacks Project, Tag 0DFC](https://stacks.math.columbia.edu/tag/0DFC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Topos.AbelianPushforward
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Topos.AbelianPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (Y : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (Y : AlgebraicSpaces B S hS)
 
 /-- **An étale covering is an fppf covering.** A jointly point-surjective family of the
 spaces-étale site of `Y` generates a covering sieve of the fppf site of `Y`, by Stacks 0DFC. -/
@@ -100,9 +102,9 @@ instance spacesEtaleInclusion_isContinuous_fppf :
 of `Y` is a morphism of sites `(Spaces/Y)_fppf → Y_{spaces, étale}`: it is continuous and
 preserves the final object and fibre products. -/
 theorem spacesEtaleInclusion_isMorphismOfSites_fppf :
-    (SpacesEtale.inclusion B S hS Y).IsMorphismOfSites (SpacesEtale.topology B S hS Y)
-      ((fppfTopology B S hS).over Y) :=
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.final_isTerminal B S hS Y)
+    (CategoryTheory.Functor.IsMorphismOfSites (SpacesEtale.inclusion B S hS Y) (SpacesEtale.topology B S hS Y)
+      ((fppfTopology B S hS).over Y)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.final_isTerminal B S hS Y)
     Over.mkIdTerminal
 
 /-- **Section 0DGE.** The morphism of topoi `a_Y : Sh((Spaces/Y)_fppf) → Sh(Y_étale)`. -/
@@ -129,7 +131,7 @@ abbrev fppfSpacesEtaleAbelianDirectImage :
 abbrev fppfSpacesEtaleAbelianInverseImage :
     Sheaf (SpacesEtale.topology B S hS Y) AddCommGrpCat.{u + 1} ⥤
       Sheaf ((fppfTopology B S hS).over Y) AddCommGrpCat.{u + 1} :=
-  Sites.abelianInverseImage (fppfSpacesEtaleMorphism Y)
+  CategoryTheory.Sites.abelianInverseImage (fppfSpacesEtaleMorphism Y)
 
 /-- The adjunction `a_Y^{-1} ⊣ a_{Y,*}` on abelian sheaves. -/
 abbrev fppfSpacesEtaleAbelianAdjunction :
@@ -155,3 +157,4 @@ def FppfSpacesEtaleAcyclic : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

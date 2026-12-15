@@ -346,13 +346,13 @@ theorem preservesInjectiveObjects_sheafLocalizationInverseImage
     (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{v}] (K : Sheaf J (Type v)) :
     letI : (CostructuredArrow.proj yoneda K.obj).IsContinuous
         ((CostructuredArrow.proj yoneda K.obj).restrictedTopology J) J :=
-      (K.property.exists_sheafEquivalence_costructuredArrow_yoneda).2.2.choose
+      ((CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda K.property)).2.2.choose
     ((CostructuredArrow.proj yoneda K.obj).sheafPushforwardContinuous AddCommGrpCat.{v}
         ((CostructuredArrow.proj yoneda K.obj).restrictedTopology J)
         J).PreservesInjectiveObjects :=
   let : (CostructuredArrow.proj yoneda K.obj).IsContinuous
       ((CostructuredArrow.proj yoneda K.obj).restrictedTopology J) J :=
-    (K.property.exists_sheafEquivalence_costructuredArrow_yoneda).2.2.choose
+    ((CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda K.property)).2.2.choose
   preservesInjectiveObjects_sheafPushforwardContinuous K.obj J
 
 end SheafOfSets

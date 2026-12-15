@@ -44,9 +44,10 @@ larger site.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -92,7 +93,7 @@ theorem inclusionOver_full_and_faithful_sheafPullback :
       hasLimitsOfShape_of_essentiallySmall.{u} _ _
     change HasLimit (StructuredArrow.proj Y i.op ⋙ F)
     infer_instance
-  exact Functor.full_and_faithful_sheafPullback i (Type u) J K
+  exact CategoryTheory.Functor.full_and_faithful_sheafPullback i (Type u) J K
 
 /-- Inverse image along the inclusion of localized big fppf sites, as a functor from the
 algebraic spaces over `S` defined using the smaller site to the set-valued sheaves on the
@@ -131,3 +132,4 @@ theorem changeBigSiteSheafPullback_fullyFaithful :
 end AlgebraicGeometry
 
 end
+end Stacks

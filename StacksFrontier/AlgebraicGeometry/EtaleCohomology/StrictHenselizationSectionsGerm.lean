@@ -134,129 +134,129 @@ namespace AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 section General
 
-variable {T : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ strictHenselization B S hS s)
-  (cond : p ≫ f = q ≫ strictHenselizationToBase B S hS s)
+variable {T : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ Stacks.AlgebraicGeometry.strictHenselization B S hS s)
+  (cond : p ≫ f = q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)
 
 /-- The morphism `T ⟶ X ×_S W` over `X` into the base change of an étale neighbourhood `W` of
 `s`, induced by the canonical morphism from the strict henselization to `W`. -/
-def sectionsLift (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
+def _root_.Stacks.AlgebraicGeometry.sectionsLift (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
     T ⟶ ((smallEtaleBaseChange f).obj W).left :=
-  pullback.lift (q ≫ strictHenselizationNeighborhoodLift B S hS s W v) p (by
-    rw [Category.assoc, strictHenselizationNeighborhoodLift_comp]
+  pullback.lift (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s W v) p (by
+    rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp]
     exact cond.symm)
 
 /-- The lift `sectionsLift` composed with the structure morphism `X ×_S W ⟶ X` is `p`. -/
 @[reassoc (attr := simp)]
-theorem sectionsLift_hom (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
-    sectionsLift B hS f s p q cond W v ≫ ((smallEtaleBaseChange f).obj W).hom = p :=
+theorem _root_.Stacks.AlgebraicGeometry.sectionsLift_hom (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
+    Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v ≫ ((smallEtaleBaseChange f).obj W).hom = p :=
   pullback.lift_snd _ _ _
 
 /-- The lift `sectionsLift` composed with the projection `X ×_S W ⟶ W` is the composite of `q`
 with the canonical morphism from the strict henselization to `W`. -/
 @[reassoc (attr := simp)]
-theorem sectionsLift_fst (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
-    sectionsLift B hS f s p q cond W v ≫ pullback.fst W.hom f =
-      q ≫ strictHenselizationNeighborhoodLift B S hS s W v :=
+theorem _root_.Stacks.AlgebraicGeometry.sectionsLift_fst (W : S.Etale) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
+    Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v ≫ pullback.fst W.hom f =
+      q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s W v :=
   pullback.lift_fst _ _ _
 
 /-- The lifts into the base changes are compatible with morphisms of étale neighbourhoods. -/
-theorem sectionsLift_comp_map {W V : S.Etale} (m : W ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.sectionsLift_comp_map {W V : S.Etale} (m : W ⟶ V)
     (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
-    sectionsLift B hS f s p q cond W v ≫ ((smallEtaleBaseChange f).map m).left =
-      sectionsLift B hS f s p q cond V ((Scheme.pointSmallEtale s.hom).fiber.map m v) := by
+    Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v ≫ ((smallEtaleBaseChange f).map m).left =
+      Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond V ((Scheme.pointSmallEtale s.hom).fiber.map m v) := by
   have e : ((smallEtaleBaseChange f).map m).left =
       pullback.lift (pullback.fst W.hom f ≫ m.left) (pullback.snd W.hom f) (by
         rw [Category.assoc, MorphismProperty.Over.w m, pullback.condition]) := rfl
   rw [e]
   apply pullback.hom_ext
-  · calc _ = sectionsLift B hS f s p q cond W v ≫ (pullback.fst W.hom f ≫ m.left) :=
+  · calc _ = Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v ≫ (pullback.fst W.hom f ≫ m.left) :=
           (Category.assoc _ _ _).trans (congrArg _ (pullback.lift_fst _ _ _))
-      _ = (q ≫ strictHenselizationNeighborhoodLift B S hS s W v) ≫ m.left :=
+      _ = (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s W v) ≫ m.left :=
           (Category.assoc _ _ _).symm.trans
-            (congrArg (· ≫ m.left) (sectionsLift_fst B hS f s p q cond W v))
-      _ = q ≫ strictHenselizationNeighborhoodLift B S hS s V
+            (congrArg (· ≫ m.left) (Stacks.AlgebraicGeometry.sectionsLift_fst B hS f s p q cond W v))
+      _ = q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B S hS s V
             ((Scheme.pointSmallEtale s.hom).fiber.map m v) := by
-          rw [Category.assoc, strictHenselizationNeighborhoodLift_comp_left]
-      _ = _ := (sectionsLift_fst B hS f s p q cond V _).symm
-  · calc _ = sectionsLift B hS f s p q cond W v ≫ pullback.snd W.hom f :=
+          rw [Category.assoc, Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp_left]
+      _ = _ := (Stacks.AlgebraicGeometry.sectionsLift_fst B hS f s p q cond V _).symm
+  · calc _ = Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v ≫ pullback.snd W.hom f :=
           (Category.assoc _ _ _).trans (congrArg _ (pullback.lift_snd _ _ _))
-      _ = p := sectionsLift_hom B hS f s p q cond W v
-      _ = _ := (sectionsLift_hom B hS f s p q cond V _).symm
+      _ = p := Stacks.AlgebraicGeometry.sectionsLift_hom B hS f s p q cond W v
+      _ = _ := (Stacks.AlgebraicGeometry.sectionsLift_hom B hS f s p q cond V _).symm
 
 /-- The map from sections of `f_*F` over an étale neighbourhood `W` of `s` to `Γ(T, p⁻¹F)`: a
 section of `f_*F` over `W`, which is a section of `F` over `X ×_S W`, is restricted along
 `T ⟶ X ×_S W`. These are the germ-level maps of
 `AlgebraicGeometry.pushforwardStalkToSectionsAb`. -/
-abbrev pushforwardSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : S.Etale)
+abbrev _root_.Stacks.AlgebraicGeometry.pushforwardSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : S.Etale)
     (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
     ((smallEtalePushforwardAb f).obj F).obj.obj (op W) ⟶
       (smallEtalePullbackAb p ⋙ Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1}).obj F :=
   (smallEtaleSectionsPullbackAb p ((smallEtaleBaseChange f).obj W)
-    (sectionsLift B hS f s p q cond W v) (sectionsLift_hom B hS f s p q cond W v)).app F
+    (Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v) (Stacks.AlgebraicGeometry.sectionsLift_hom B hS f s p q cond W v)).app F
 
 /-- The maps `pushforwardSectionsStage` are compatible with the restriction maps of `f_*F` along
 morphisms of étale neighbourhoods of `s`. -/
-theorem map_comp_pushforwardSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
+theorem _root_.Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage (F : Sheaf (smallEtaleTopology X) Ab.{u + 1})
     {W V : S.Etale} (m : W ⟶ V) (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
     ((smallEtalePushforwardAb f).obj F).obj.map m.op ≫
-        pushforwardSectionsStage B hS f s p q cond F W v =
-      pushforwardSectionsStage B hS f s p q cond F V
+        Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F W v =
+      Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F V
         ((Scheme.pointSmallEtale s.hom).fiber.map m v) := by
   have h := map_comp_smallEtaleSectionsPullbackAb p ((smallEtaleBaseChange f).obj W)
-    (sectionsLift B hS f s p q cond W v) ((smallEtaleBaseChange f).map m)
-    (sectionsLift_hom B hS f s p q cond W v)
-    (by rw [sectionsLift_comp_map, sectionsLift_hom])
+    (Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v) ((smallEtaleBaseChange f).map m)
+    (Stacks.AlgebraicGeometry.sectionsLift_hom B hS f s p q cond W v)
+    (by rw [Stacks.AlgebraicGeometry.sectionsLift_comp_map, Stacks.AlgebraicGeometry.sectionsLift_hom])
   exact (NatTrans.congr_app h F).trans (NatTrans.congr_app (smallEtaleSectionsPullbackAb_congr p
-    _ _ _ _ (sectionsLift_comp_map B hS f s p q cond m v)) F)
+    _ _ _ _ (Stacks.AlgebraicGeometry.sectionsLift_comp_map B hS f s p q cond m v)) F)
 
 /-- **The canonical map `(f_*F)_s ⟶ Γ(T, p⁻¹F)`**, for a scheme `T` over `X` and over the strict
 henselization at `s`, compatibly over `S`: on the germ at `s` of a section of `f_*F` over an étale
 neighbourhood `W`, which is a section of `F` over `X ×_S W`, it is the restriction of that section
 along `T ⟶ X ×_S W`. -/
-def pushforwardStalkToSectionsAb :
+def _root_.Stacks.AlgebraicGeometry.pushforwardStalkToSectionsAb :
     smallEtalePushforwardAb f ⋙ smallEtaleStalkAb s.hom ⟶
       smallEtalePullbackAb p ⋙ Sheaf.Γ (smallEtaleTopology T) Ab.{u + 1} where
   app F := (Scheme.pointSmallEtale s.hom).presheafFiberDesc
-    (pushforwardSectionsStage B hS f s p q cond F)
-    (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond F m v)
+    (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F)
+    (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond F m v)
   naturality F G α := by
     apply (Scheme.pointSmallEtale s.hom).presheafFiber_hom_ext
     intro W v
     change (Scheme.pointSmallEtale s.hom).toPresheafFiber W v _ ≫
         ((Scheme.pointSmallEtale s.hom).presheafFiber.map ((smallEtalePushforwardAb f).map α).hom ≫
           (Scheme.pointSmallEtale s.hom).presheafFiberDesc
-            (pushforwardSectionsStage B hS f s p q cond G)
-            (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond G m v)) =
+            (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond G)
+            (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond G m v)) =
       (Scheme.pointSmallEtale s.hom).toPresheafFiber W v _ ≫
         ((Scheme.pointSmallEtale s.hom).presheafFiberDesc
-            (pushforwardSectionsStage B hS f s p q cond F)
-            (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond F m v) ≫ _)
+            (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F)
+            (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond F m v) ≫ _)
     rw [(Scheme.pointSmallEtale s.hom).toPresheafFiber_naturality_assoc,
       (Scheme.pointSmallEtale s.hom).toPresheafFiber_presheafFiberDesc
-        (pushforwardSectionsStage B hS f s p q cond G)
-        (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond G m v),
+        (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond G)
+        (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond G m v),
       (Scheme.pointSmallEtale s.hom).toPresheafFiber_presheafFiberDesc_assoc
-        (pushforwardSectionsStage B hS f s p q cond F)
-        (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond F m v)]
+        (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F)
+        (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond F m v)]
     exact (smallEtaleSectionsPullbackAb p ((smallEtaleBaseChange f).obj W)
-      (sectionsLift B hS f s p q cond W v) (sectionsLift_hom B hS f s p q cond W v)).naturality α
+      (Stacks.AlgebraicGeometry.sectionsLift B hS f s p q cond W v) (Stacks.AlgebraicGeometry.sectionsLift_hom B hS f s p q cond W v)).naturality α
 
 /-- **The map `(f_*F)_s ⟶ Γ(T, p⁻¹F)` on germs.** -/
 @[reassoc]
-theorem toPresheafFiber_comp_pushforwardStalkToSectionsAb_app
+theorem _root_.Stacks.AlgebraicGeometry.toPresheafFiber_comp_pushforwardStalkToSectionsAb_app
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : S.Etale)
     (v : (Scheme.pointSmallEtale s.hom).fiber.obj W) :
     (Scheme.pointSmallEtale s.hom).toPresheafFiber W v ((smallEtalePushforwardAb f).obj F).obj ≫
-        (pushforwardStalkToSectionsAb B hS f s p q cond).app F =
-      pushforwardSectionsStage B hS f s p q cond F W v :=
+        (Stacks.AlgebraicGeometry.pushforwardStalkToSectionsAb B hS f s p q cond).app F =
+      Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F W v :=
   (Scheme.pointSmallEtale s.hom).toPresheafFiber_presheafFiberDesc
-    (pushforwardSectionsStage B hS f s p q cond F)
-    (fun _ _ m v => map_comp_pushforwardSectionsStage B hS f s p q cond F m v) W v
+    (Stacks.AlgebraicGeometry.pushforwardSectionsStage B hS f s p q cond F)
+    (fun _ _ m v => Stacks.AlgebraicGeometry.map_comp_pushforwardSectionsStage B hS f s p q cond F m v) W v
 
 end General
 

@@ -66,15 +66,17 @@ for morphisms of algebraic spaces.
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 050W.** The composite of two quasi-compact 1-morphisms of algebraic stacks over `S`
 is quasi-compact.
@@ -102,11 +104,11 @@ recognised 2-fibre product `P` identifies it with a 2-fibre product of the cospa
 the base change of `f` along `k ≫ g` is another, and it is quasi-compact by hypothesis. -/
 @[stacks 050V]
 theorem isQuasiCompactMorphism_baseChange {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct P) (hf : IsQuasiCompactMorphism B S hS f) :
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hf : IsQuasiCompactMorphism B S hS f) :
     IsQuasiCompactMorphism B S hS P.fst := by
   intro 𝒵 k h𝒵
-  have hswap : Bicategory.IsTwoFibreProduct P.swap := Bicategory.isTwoFibreProduct_swap hP
+  have hswap : CategoryTheory.Bicategory.IsTwoFibreProduct P.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hP
   have hcmp :
       ((canonicalPreHomAlgebraicStacks B S hS f g P.swap).hom).hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hswap
@@ -115,14 +117,14 @@ theorem isQuasiCompactMorphism_baseChange {𝒳 𝒴 𝒴' : AlgebraicStacks.{u,
   have hcancel := isTwoFibreProduct_cancelSndEquivSquareAlgebraicStacks B S hS f g
     (canonicalPreHomAlgebraicStacks B S hS f g P.swap).hom k (k ≫ g) (Iso.refl _) hcmp
   have houter := isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (k ≫ g) f))
     hcancel (hf 𝒵 (k ≫ g) h𝒵)
   have houter' : IsQuasiCompactStack.{u, w} B S hS
       (twoFibreProductAlgebraicStack B S hS P.fst k).val
       (twoFibreProductAlgebraicStack B S hS P.fst k).property := houter
   exact isQuasiCompactStack_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.fst k))
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k P.fst) houter'
 
@@ -155,13 +157,13 @@ theorem isQuasiCompactMorphism_of_comp_of_isSurjective
     (isSurjective_of_isTwoFibreProduct B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS k q).snd f).swap
-      (Bicategory.isTwoFibreProduct_swap hinner) hf)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hinner) hf)
 
 variable {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The graph of `f : 𝒳 ⟶ 𝒴` as a 2-commutative square over the cospan `(g, f ≫ g)`: the apex is
 `𝒳`, the leg to `𝒴` is `f`, the leg to `𝒳` is the identity, and the filler is the identity. -/
-def graphSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) : Bicategory.TwoCommSq g (f ≫ g) where
+def graphSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) : CategoryTheory.Bicategory.TwoCommSq g (f ≫ g) where
   pt := 𝒳
   fst := f
   snd := 𝟙 𝒳
@@ -205,3 +207,4 @@ theorem isQuasiCompactMorphism_of_comp_of_isQuasiSeparated (f : 𝒳 ⟶ 𝒴) (
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

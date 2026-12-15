@@ -44,6 +44,7 @@ essentially of finite type over the perfect field `ℚ`, hence formally smooth o
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open WittVector
 
 universe u
@@ -180,3 +181,4 @@ theorem exists_wittTwo_lift (R : Type u) [CommRing R] [Algebra.FinitePresentatio
 end GenericSmoothness
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

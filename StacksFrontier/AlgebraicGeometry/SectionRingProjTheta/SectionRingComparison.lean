@@ -74,14 +74,14 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.isLocalization_sheafify Stacks.SheafInternalHom.monoidalCategory
   Stacks.SheafInternalHom.braidedCategory
 
-variable (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
   [AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- Post-composition with an isomorphism, as an additive isomorphism of the groups of morphisms
 out of the monoidal unit. -/
-def postcompAddEquiv {A B : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (e : A ≅ B) :
-    (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ A) ≃+
-      (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ B) where
+def postcompAddEquiv {A B : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (e : A ≅ B) :
+    (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ A) ≃+
+      (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ B) where
   toFun f := f ≫ e.hom
   invFun g := g ≫ e.inv
   left_inv f := by simp
@@ -204,7 +204,7 @@ theorem mem_sectionRingGrading_of_mem_summand {n : ℕ} {x : Stacks.GradedSectio
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 

@@ -57,6 +57,7 @@ existing presentation by the restricted power series ring of Tag 0ANU.
 * [Stacks Project, Tag 0GBW](https://stacks.math.columbia.edu/tag/0GBW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -780,3 +781,4 @@ public theorem adicFiniteType_tfae (φ : A →+* B)
 end Rig
 
 end
+end Stacks

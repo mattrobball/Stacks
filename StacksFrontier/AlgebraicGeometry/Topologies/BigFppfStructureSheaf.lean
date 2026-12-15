@@ -34,9 +34,10 @@ localization at an object `S`.
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.AlgebraicGeometry CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -45,7 +46,7 @@ namespace AlgebraicGeometry
 /-- The affine line is an object of every big fppf site. -/
 theorem contains_affineLineOverInt (B : BigFppfSite.{u}) :
     B.Contains Stacks.Sites.affineLineOverInt.{u} := by
-  have hZ : (Spec (CommRingCat.of (ULift.{u} ℤ))).size < B.cutoff := by
+  have hZ : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} ℤ)))) < B.cutoff := by
     rw [Scheme.size_Spec]
     simpa using B.aleph0_lt_cutoff
   exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
@@ -134,3 +135,4 @@ end AlgebraicGeometry
 add_to_stacks 04HS "big fppf structure sheaf" AlgebraicGeometry.BigFppfOver.structureSheaf
 
 end
+end Stacks

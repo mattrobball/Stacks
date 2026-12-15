@@ -41,13 +41,15 @@ induced by an endomorphism of the module (`AlgebraicGeometry.cohomologyOverField
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeFiniteness
+open scoped _root_.AlgebraicGeometry
 
 /-- A map `A` of abelian groups with `e₁ ≫ A = B ≫ e₂` is surjective as soon as `B` and `e₂` are:
 the image of `A` contains that of `e₂ ∘ B`. -/
@@ -107,7 +109,7 @@ end Abelian
 
 section Module
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A map `A` of abelian groups with `A ≫ e.hom = f.hom ≫ B` is surjective when `B` is and `e`, `f`
 are isomorphisms. -/
@@ -144,9 +146,9 @@ theorem surjective_hrestrict_of_topologicalKrullDim_le [CompactSpace Y]
 
 /-- Restricting a global function of `Y` to `U.ι ''ᵁ V` is restricting its restriction to `U` to
 `V`, read through the identification `Γ(U, V) = Γ(Y, U.ι ''ᵁ V)`. -/
-theorem restrictTop_image_eq (U : Y.Opens) (a : Γ(Y, ⊤)) (V : (U : Scheme).Opens) :
+theorem restrictTop_image_eq (U : Y.Opens) (a : Γ(Y, ⊤)) (V : (U : AlgebraicGeometry.Scheme).Opens) :
     restrictTop a (U.ι ''ᵁ V) = (U.ι.appIso V).inv (restrictTop (U.ι.appTop a) V) := by
-  rw [Scheme.Opens.ι_appIso]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appIso]
   exact congrArg (fun φ => (ConcreteCategory.hom φ) a)
     (show Y.presheaf.map (homOfLE (le_top : U.ι ''ᵁ V ≤ ⊤)).op =
         Y.presheaf.map (homOfLE (le_top : U.ι ''ᵁ ⊤ ≤ ⊤)).op ≫
@@ -157,31 +159,31 @@ theorem restrictTop_image_eq (U : Y.Opens) (a : Γ(Y, ⊤)) (V : (U : Scheme).Op
 /-- **Restriction to an open subscheme carries multiplication by a global function to
 multiplication by its restriction.** -/
 theorem restrictFunctor_map_globalSmul (U : Y.Opens) (a : Γ(Y, ⊤)) (G : Y.Modules) :
-    (Scheme.Modules.restrictFunctor U.ι).map (globalSmul a G) =
-      globalSmul (U.ι.appTop a) ((Scheme.Modules.restrictFunctor U.ι).obj G) := by
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (globalSmul a G) =
+      globalSmul (U.ι.appTop a) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) := by
   ext V x
   refine (globalSmul_app a G (U.ι ''ᵁ V) x).trans (Eq.trans ?_
-    (globalSmul_app (U.ι.appTop a) ((Scheme.Modules.restrictFunctor U.ι).obj G) V x).symm)
+    (globalSmul_app (U.ι.appTop a) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) V x).symm)
   rw [restrictTop_image_eq U a V]
   exact (ModuleCat.restrictScalars.smul_def _ _ _).symm
 
 /-- The scalar `c ∈ k` seen on an open subscheme `U` through `U ⟶ Y ⟶ Spec k` is the
 restriction to `U` of the scalar seen on `Y`. -/
-theorem baseScalarSection_comp_ι (k : Type u) [Field k] (g : Y ⟶ Spec (.of k)) (U : Y.Opens)
+theorem baseScalarSection_comp_ι (k : Type u) [Field k] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (U : Y.Opens)
     (c : k) : baseScalarSection k (U.ι ≫ g) c = U.ι.appTop (baseScalarSection k g c) := by
-  have e : (U.ι ≫ g).appLE ⊤ ⊤ (Scheme.Hom.preimage_top _).ge =
-      g.appLE ⊤ ⊤ (Scheme.Hom.preimage_top _).ge ≫ U.ι.app ⊤ := by
-    rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
+  have e : (U.ι ≫ g).appLE ⊤ ⊤ (AlgebraicGeometry.Scheme.Hom.preimage_top _).ge =
+      g.appLE ⊤ ⊤ (AlgebraicGeometry.Scheme.Hom.preimage_top _).ge ≫ U.ι.app ⊤ := by
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     rfl
-  exact congrArg (fun φ => (CommRingCat.Hom.hom ((Scheme.ΓSpecIso (.of k)).inv ≫ φ)) c) e
+  exact congrArg (fun φ => (CommRingCat.Hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ φ)) c) e
 
 /-- **Restriction to an open subscheme carries multiplication by a scalar to multiplication by
 the same scalar.** -/
 theorem restrictFunctor_map_globalSmul_baseScalarSection (k : Type u) [Field k]
-    (g : Y ⟶ Spec (.of k)) (U : Y.Opens) (G : Y.Modules) (c : k) :
-    (Scheme.Modules.restrictFunctor U.ι).map (globalSmul (baseScalarSection k g c) G) =
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (U : Y.Opens) (G : Y.Modules) (c : k) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (globalSmul (baseScalarSection k g c) G) =
       globalSmul (baseScalarSection k (U.ι ≫ g) c)
-        ((Scheme.Modules.restrictFunctor U.ι).obj G) := by
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) := by
   rw [baseScalarSection_comp_ι, restrictFunctor_map_globalSmul]
 
 /-- The restriction maps of module cohomology are natural in the module, read on a class. -/
@@ -199,29 +201,29 @@ theorem hfunctorRestrictNatIso_naturality_apply (U : Y.Opens) (n : ℕ) {F F' : 
     (ψ : F ⟶ F') (z : Hgroup Y.ringCatSheaf U n F) :
     (Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U n).hom.app F'
         ((Hfunctor Y.ringCatSheaf U n).map ψ z) =
-      (Scheme.Modules.restrictFunctor U.ι ⋙ Hfunctor (U : Scheme).ringCatSheaf ⊤ n).map ψ
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ Hfunctor (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ n).map ψ
         ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U n).hom.app F z) :=
   NatTrans.naturality_apply
     (Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U n).hom ψ z
 
-variable (k : Type u) [Field k] (g : Y ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Multiplication by `c ∈ k` on `H^d(U, 𝒢|_U)`, read in the group spelling of the cohomology of
 `𝒢` over the open `U`, is the map induced by multiplication by `c` on `𝒢`. -/
 theorem restrictFunctor_hfunctor_map_globalSmul (U : Y.Opens) (G : Y.Modules) (d : ℕ) (c : k)
-    (w : Hgroup (U : Scheme).ringCatSheaf ⊤ d ((Scheme.Modules.restrictFunctor U.ι).obj G)) :
-    (Scheme.Modules.restrictFunctor U.ι ⋙ Hfunctor (U : Scheme).ringCatSheaf ⊤ d).map
+    (w : Hgroup (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ d ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G)) :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ Hfunctor (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ d).map
         (globalSmul (baseScalarSection k g c) G) w =
-      cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g) ((Scheme.Modules.restrictFunctor U.ι).obj G) d
+      cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d
         (c • (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-          ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm w) := by
-  change (Hfunctor (U : Scheme).ringCatSheaf ⊤ d).map
-    ((Scheme.Modules.restrictFunctor U.ι).map (globalSmul (baseScalarSection k g c) G)) w = _
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm w) := by
+  change (Hfunctor (U : AlgebraicGeometry.Scheme).ringCatSheaf ⊤ d).map
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map (globalSmul (baseScalarSection k g c) G)) w = _
   rw [restrictFunctor_map_globalSmul_baseScalarSection k g U G c]
   have hn := cohomologyOverFieldAddEquivHgroup_naturality k (U.ι ≫ g)
-    (globalSmul (baseScalarSection k (U.ι ≫ g) c) ((Scheme.Modules.restrictFunctor U.ι).obj G)) d
+    (globalSmul (baseScalarSection k (U.ι ≫ g) c) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G)) d
     ((cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-      ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm w)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm w)
   rw [cohomologyOverFieldMap_globalSmul, AddEquiv.apply_symm_apply] at hn
   exact hn.symm
 
@@ -230,9 +232,9 @@ theorem restrictFunctor_hfunctor_map_globalSmul (U : Y.Opens) (G : Y.Modules) (d
 followed by [Stacks, Tag 01E1], both read through the comparison of [Stacks, Tag 01F1]. -/
 def cohomologyRestrictHom (U : Y.Opens) (G : Y.Modules) (d : ℕ) :
     cohomologyOverField k g G d →+
-      cohomologyOverField k (U.ι ≫ g) ((Scheme.Modules.restrictFunctor U.ι).obj G) d :=
+      cohomologyOverField k (U.ι ≫ g) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d :=
   (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-      ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm.toAddMonoidHom.comp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm.toAddMonoidHom.comp
     (((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U d).hom.app G).hom.comp
       ((Hrestrict Y.ringCatSheaf (le_top : U ≤ ⊤) d G).hom.comp
         (cohomologyOverFieldAddEquivHgroup k g G d).toAddMonoidHom))
@@ -244,7 +246,7 @@ theorem cohomologyRestrictHom_apply (U : Y.Opens) (G : Y.Modules) (d : ℕ)
     (x : cohomologyOverField k g G d) :
     cohomologyRestrictHom k g U G d x =
       (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-        ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm
         ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U d).hom.app G
           (Hrestrict Y.ringCatSheaf (le_top : U ≤ ⊤) d G
             (cohomologyOverFieldAddEquivHgroup k g G d x))) :=
@@ -266,19 +268,19 @@ theorem cohomologyRestrictHom_smul (U : Y.Opens) (G : Y.Modules) (d : ℕ) (c : 
     ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U d).hom.app G
       (Hrestrict Y.ringCatSheaf (le_top : U ≤ ⊤) d G (cohomologyOverFieldAddEquivHgroup k g G d x)))
   exact (congrArg (fun z => (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-      ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm
       ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U d).hom.app G z))
         h2).trans
     ((congrArg (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-      ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm h3).trans
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm h3).trans
       ((congrArg (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-        ((Scheme.Modules.restrictFunctor U.ι).obj G) d).symm h4).trans
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d).symm h4).trans
         (AddEquiv.symm_apply_apply _ _)))
 
 /-- `cohomologyRestrictHom` as a `k`-linear map. -/
 def cohomologyRestrictLinearMap (U : Y.Opens) (G : Y.Modules) (d : ℕ) :
     cohomologyOverField k g G d →ₗ[k]
-      cohomologyOverField k (U.ι ≫ g) ((Scheme.Modules.restrictFunctor U.ι).obj G) d where
+      cohomologyOverField k (U.ι ≫ g) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d where
   toFun := cohomologyRestrictHom k g U G d
   map_add' := (cohomologyRestrictHom k g U G d).map_add
   map_smul' := cohomologyRestrictHom_smul k g U G d
@@ -293,7 +295,7 @@ theorem surjective_cohomologyRestrictHom [CompactSpace Y] [QuasiSeparatedSpace Y
   obtain ⟨z, hz⟩ := (ConcreteCategory.bijective_of_isIso
       ((Stacks.Cohomology.SchemeOpenRestriction.hfunctorRestrictNatIso Y U d).app G).hom).2
       (cohomologyOverFieldAddEquivHgroup k (U.ι ≫ g)
-        ((Scheme.Modules.restrictFunctor U.ι).obj G) d y)
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d y)
   obtain ⟨w, rfl⟩ := surjective_hrestrict_of_topologicalKrullDim_le G d hdim U hU z
   refine ⟨(cohomologyOverFieldAddEquivHgroup k g G d).symm w, ?_⟩
   rw [cohomologyRestrictHom_apply, AddEquiv.apply_symm_apply]
@@ -313,7 +315,7 @@ theorem finiteDimensional_cohomologyOverField_restrict [CompactSpace Y] [QuasiSe
     (G : Y.Modules) (d : ℕ) (hdim : topologicalKrullDim Y ≤ (d : WithBot ℕ∞)) (U : Y.Opens)
     (hU : IsCompact (U : Set Y)) (hfin : FiniteDimensional k (cohomologyOverField k g G d)) :
     FiniteDimensional k
-      (cohomologyOverField k (U.ι ≫ g) ((Scheme.Modules.restrictFunctor U.ι).obj G) d) :=
+      (cohomologyOverField k (U.ι ≫ g) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G) d) :=
   Module.Finite.of_surjective (cohomologyRestrictLinearMap k g U G d)
     (surjective_cohomologyRestrictHom k g U hU G d hdim)
 
@@ -322,3 +324,4 @@ end Module
 end AlgebraicGeometry.TopDegreeFiniteness
 
 end
+end Stacks

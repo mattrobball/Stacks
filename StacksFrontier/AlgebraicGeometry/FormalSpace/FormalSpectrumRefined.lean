@@ -28,9 +28,9 @@ namespace AlgebraicGeometry.FormalSpace
 universe u
 
 
-attribute [local instance] sheaf_hasColimits
+attribute [local instance] Stacks.AlgebraicGeometry.FormalSpace.sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A]
 
 variable {C : Type u} [CommRing C] [TopologicalSpace C]

@@ -51,15 +51,17 @@ its implications rather than the implication.
 * [Stacks Project, Tag 061K](https://stacks.math.columbia.edu/tag/061K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Step (I) of the implication from smoothness of Stacks 04AM, for a smooth morphism of
 algebraic spaces.**  Every infinitesimal lifting problem of a smooth morphism of algebraic
@@ -85,3 +87,4 @@ theorem formallySmoothEtaleLocally_of_isSmooth {X Y : (BigFppfOver B S hS)ᵒᵖ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

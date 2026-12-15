@@ -44,9 +44,10 @@ of modules of that component.
 * [Stacks Project, Tag 07TH](https://stacks.math.columbia.edu/tag/07TH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
 
@@ -195,3 +196,4 @@ end HomOfFamily
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

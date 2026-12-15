@@ -422,13 +422,15 @@ Nothing about germs, nor about the structure sheaf, enters the target half at al
 * [Stacks Project, Tag 04LW](https://stacks.math.columbia.edu/tag/04LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -445,7 +447,7 @@ proof-irrelevant sheaf condition, so this is `rfl`; it is stated because the rig
 reaches a goal spelled through `AlgebraicGeometry.SheafOfModules.underlyingRingSheafOfSite`,
 for which `Stacks.SheafOfModules.Tensor.ringSheaf` is an `abbrev`, and so does not look like
 the left-hand side. -/
-theorem setStructureSheaf_eq_forgetRing_O (S : Scheme.{u}) (hS : B.Contains S) :
+theorem setStructureSheaf_eq_forgetRing_O (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     setStructureSheaf B S hS =
       (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)).forgetRing.obj
         (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)).O :=
@@ -493,7 +495,7 @@ theorem isSubterminal_inverseImage_openRepresentableSheaf (X Y : B.Scheme)
       ((presheafToSheaf (SmallEtale.topology B Y.obj Y.property) (Type u)).obj
         (openRepresentable'.{u, u} B Y.obj Y.property V))) :=
   let := g.toToposHom.preservesFiniteLimits
-  (isSubterminal_openRepresentableSheaf.{u, u} B Y.obj Y.property V).map
+  (CategoryTheory.IsSubterminal.map (isSubterminal_openRepresentableSheaf.{u, u} B Y.obj Y.property V))
     Limits.terminalIsTerminal _
 
 /-- **The target half of the Zariski gluing of Stacks 04I7.** For an open subscheme `V` of the
@@ -567,7 +569,7 @@ theorem isSubterminal_pushforward_openRepresentableSheaf (X Y : B.Scheme)
         (openRepresentable'.{u, u} B X.obj X.property W))) :=
   let : Limits.PreservesLimitsOfSize g.toToposHom.pushforward :=
     g.toToposHom.adj.rightAdjoint_preservesLimits
-  (isSubterminal_openRepresentableSheaf.{u, u} B X.obj X.property W).map
+  (CategoryTheory.IsSubterminal.map (isSubterminal_openRepresentableSheaf.{u, u} B X.obj X.property W))
     Limits.terminalIsTerminal _
 
 /-- **The direct-image counterpart of the target half of the Zariski gluing.** For an open
@@ -730,14 +732,14 @@ form in which the covering step
 covering — and from the compatibility stated on `W j ⊓ W k` rather than on the categorical
 pullback of `(W j).ι` and `(W k).ι`, the two being identified by
 `AlgebraicGeometry.isPullback_opens_inf`. -/
-theorem existsUnique_schemeHom_of_iSup_opens_eq_top {X Y : Scheme.{u}} {ι : Type*}
+theorem existsUnique_schemeHom_of_iSup_opens_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
     (W : ι → X.Opens) (hW : ⨆ j, W j = ⊤) (f : ∀ j, (W j).toScheme ⟶ Y)
     (hf : ∀ j k, X.homOfLE (inf_le_left : W j ⊓ W k ≤ W j) ≫ f j =
       X.homOfLE (inf_le_right : W j ⊓ W k ≤ W k) ≫ f k) :
     ∃! a : X ⟶ Y, ∀ j, (W j).ι ≫ a = f j := by
   have hf' : ∀ j k, Limits.pullback.fst ((W j).ι) ((W k).ι) ≫ f j =
       Limits.pullback.snd ((W j).ι) ((W k).ι) ≫ f k := fun j k => by
-    rw [← cancel_epi (isPullback_opens_inf (W j) (W k)).isoPullback.hom, ← Category.assoc,
+    rw [← cancel_epi (AlgebraicGeometry.isPullback_opens_inf (W j) (W k)).isoPullback.hom, ← Category.assoc,
       CategoryTheory.IsPullback.isoPullback_hom_fst, ← Category.assoc,
       CategoryTheory.IsPullback.isoPullback_hom_snd]
     exact hf j k
@@ -796,7 +798,7 @@ def Clause04I7 : Prop :=
 /-- **The existence clause of Stacks 04I6**: `AlgebraicGeometry.Clause04I7` restricted to two
 *affine* schemes, which is the generality at which the source states it. -/
 def Clause04I6 : Prop :=
-  ∀ (X Y : B.Scheme), IsAffine (B.inclusion.obj X) → IsAffine (B.inclusion.obj Y) →
+  ∀ (X Y : B.Scheme), AlgebraicGeometry.IsAffine (B.inclusion.obj X) → AlgebraicGeometry.IsAffine (B.inclusion.obj Y) →
     ∀ g : RingedToposHom
       (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)),
@@ -837,3 +839,4 @@ theorem existsUnique_schemeHom_twoIso_of_clause04I7 (hB : Clause04I7 B) {X Y : B
 end AlgebraicGeometry
 
 end
+end Stacks

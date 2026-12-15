@@ -145,7 +145,7 @@ the class of a cycle presented as `α = ∑ n_j [W_j]` its value is the class of
 coefficients are `∑ n_j` times the component cycles of the `W_j`. -/
 theorem firstChernClassCapOnChow_finsum
     (h : FirstChernClassCapFactorsThroughRationalEquivalence C p k chern) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

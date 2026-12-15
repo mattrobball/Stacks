@@ -64,9 +64,10 @@ together with the weak ideal of definition it corresponds to, which is not an id
 * [Stacks Project, Tag 0CB8](https://stacks.math.columbia.edu/tag/0CB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
@@ -98,7 +99,7 @@ theorem isThickening_residueField_and_not_isIdealOfDefinition [IsDomain A]
     let J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
       ⟨maximalIdeal A, isWeakIdealOfDefinition_maximalIdeal π hadic hrad⟩
     (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
@@ -110,6 +111,7 @@ theorem isThickening_residueField_and_not_isIdealOfDefinition [IsDomain A]
 end AlgebraicGeometry.FormalSpace.WeakIdealOfDefinitionExample
 
 namespace PadicComplexInt
+open scoped _root_.PadicComplexInt
 
 open AlgebraicGeometry.FormalSpace AlgebraicGeometry.FormalSpace.WeakIdealOfDefinitionExample
 
@@ -140,16 +142,16 @@ definition. -/
 spectrum of the ring of integers of ℂ_[p] whose weak ideal of definition is not an ideal of \
 definition; the formal spectrum is taken over a big fppf site through its presentation `D`"]
 theorem isThickening_residueField_not_from_idealOfDefinition
-    {B : BigFppfSite.{0}} {S : Scheme.{0}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{0}} {S : Scheme.{0}} {hS : B.Contains S}
     (D : QuotientSystem B S hS (PadicComplexInt p)) :
     let J : { I : Ideal (PadicComplexInt p) // TopologicalRing.IsWeakIdealOfDefinition I } :=
       ⟨maximalIdeal (PadicComplexInt p),
         (isWeakIdealOfDefinition_maximalIdeal_and_not_isIdealOfDefinition p).1⟩
     (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{0})
-        (BigFppfOver.toScheme B S hS)))
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS)))
       (formalSpectrumInclusion D (OrderDual.toDual J)) ∧
       ¬ TopologicalRing.IsIdealOfDefinition J.val :=
   isThickening_residueField_and_not_isIdealOfDefinition (p : PadicComplexInt p)
@@ -240,9 +242,9 @@ no power of `𝔪` lies inside `(p)`. -/
 formal scheme à la EGA with a weak ideal of definition that is not an ideal of definition"]
 theorem exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn
     (q : ℕ) [Fact (Nat.Prime q)] :
-    ∃ (X : LTRS.{0}) (_ : IsFormalScheme X) (I : LocallyTopologicallyRingedSpace.IdealSheaf X),
-      I.IsWeakIdealOfDefinitionOn (IsAffineFormalOpen X) ∧
-        ¬ I.IsIdealOfDefinitionOn (IsAffineFormalOpen X) :=
+    ∃ (X : AlgebraicGeometry.LTRS.{0}) (_ : AlgebraicGeometry.IsFormalScheme X) (I : IdealSheaf X),
+      I.IsWeakIdealOfDefinitionOn (AlgebraicGeometry.IsAffineFormalOpen X) ∧
+        ¬ I.IsIdealOfDefinitionOn (AlgebraicGeometry.IsAffineFormalOpen X) :=
   exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn_of_nilradical
     (PadicComplexInt q ⧸ Ideal.span ({(q : PadicComplexInt q)} : Set (PadicComplexInt q)))
     (nilradical_pow_ne_bot_quotient_span_p q)
@@ -250,3 +252,4 @@ theorem exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn
 end PadicComplexInt
 
 end
+end Stacks

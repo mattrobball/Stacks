@@ -45,15 +45,17 @@ first result below, and Stacks 0CPI is the second result applied to that form.
 * [Stacks Project, Tag 086D](https://stacks.math.columbia.edu/tag/086D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks in presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -106,7 +108,7 @@ proof is the source's: `X` is replaced by the scheme-theoretic image `Z` of `s`,
 `Z ⟶ W` is an isomorphism over `U` (Stacks 0CP3); Stacks 087G gives a `U`-admissible blowup
 `W' ⟶ W` dominating `Z`, and Stacks 086D extends it to a `U`-admissible blowup of `Y`. -/
 theorem exists_isAdmissibleBlowup_extension_of_isProper_of_section
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdom : ∀ (X A : AlgebraicSpaces B S hS) (f : X ⟶ A) (U : OpenSubspaces B S hS A.obj),
       IsQuasiCompactSpace B S hS A.obj → IsAbsolutelyQuasiSeparated B S hS hZ A.obj →
       IsQuasiCompactSpace B S hS U.val.toFunctor → IsProper B S hS f.hom →
@@ -130,7 +132,7 @@ theorem exists_isAdmissibleBlowup_extension_of_isProper_of_section
   let Wsp := openSubspace B S hS Y W
   let U' : OpenSubspaces B S hS Wsp.obj := openSubspaceRestrict B S hS Y W U
   have hUle : U.val ≤ Subfunctor.range W.val.ι := by rwa [Subfunctor.range_ι]
-  have : IsIso (U.val.fromPreimage W.val.ι) := Subfunctor.isIso_fromPreimage_of_le_range _ _ hUle
+  have : IsIso (U.val.fromPreimage W.val.ι) := CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_range _ _ hUle
   set e : U'.val.toFunctor ≅ U.val.toFunctor := asIso (U.val.fromPreimage W.val.ι)
   have heι : e.hom ≫ Subfunctor.homOfLe hUW = U'.val.ι := by
     ext T x
@@ -207,3 +209,4 @@ theorem exists_isAdmissibleBlowup_extension_of_isProper_of_section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

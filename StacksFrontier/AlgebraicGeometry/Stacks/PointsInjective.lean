@@ -24,9 +24,10 @@ Tag 04ZZ.
 * [Stacks Project, Tag 0500](https://stacks.math.columbia.edu/tag/0500)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -38,17 +39,17 @@ public theorem pointsMap_injective_of_fullyFaithful
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴)
-    [Functor.Full (CatFiberedInGroupoids.homFunctor f.hom)]
-    [Functor.Faithful (CatFiberedInGroupoids.homFunctor f.hom)] :
+    [Functor.Full (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)]
+    [Functor.Faithful (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)] :
     Function.Injective
       (pointsMap B S hS 𝒳.val.val
         (Classical.choose 𝒳.property) (Classical.choose 𝒴.property) f.hom.hom) := by
-  let G := CatFiberedInGroupoids.homFunctor f.hom
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom
   let pX := 𝒳.val.val.p
   let pY := 𝒴.val.val.p
-  have hG : G ⋙ pY = pX := CatFiberedInGroupoids.homFunctor_comp_p f.hom
-  have hX : pX.IsFiberedInGroupoids := Classical.choose 𝒳.property
-  have hY : pY.IsFiberedInGroupoids := Classical.choose 𝒴.property
+  have hG : G ⋙ pY = pX := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom
+  have hX : (CategoryTheory.Functor.IsFiberedInGroupoids pX) := Classical.choose 𝒳.property
+  have hY : (CategoryTheory.Functor.IsFiberedInGroupoids pY) := Classical.choose 𝒴.property
   intro a b hab
   refine Quotient.inductionOn₂ a b ?_ hab
   intro x y hxy
@@ -68,7 +69,7 @@ public theorem pointsMap_injective_of_fullyFaithful
       obj := z
       over := hz }
   have hGχ : pY.IsHomLift fx (G.map χ) :=
-    (Functor.isHomLift_map_iff_of_comp_eq pX pY G hG fx χ).2 hχ
+    (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq pX pY G hG fx χ).2 hχ
   have hφ : pY.IsHomLift fx φ :=
     IsHomLift.of_fac pY fx φ r.over ((Functor.congr_obj hG x.obj).trans x.over) rfl
   have hcartχ : pY.IsStronglyCartesian fx (G.map χ) := hY.isStronglyCartesian_homLift fx _
@@ -91,3 +92,4 @@ public theorem pointsMap_injective_of_fullyFaithful
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

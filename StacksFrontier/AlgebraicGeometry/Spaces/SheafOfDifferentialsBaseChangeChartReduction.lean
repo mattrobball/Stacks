@@ -89,19 +89,21 @@ any comparison between independently chosen charts.
   along a morphism, which is what the tower is built from.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The last statement Stacks 05ZC needed.**  For morphisms `k : U' ⟶ U`, `r : U ⟶ V`,
 `r' : U' ⟶ V'`, `l : V' ⟶ V` of schemes of the big fppf site over `S` forming a commutative
@@ -201,3 +203,4 @@ theorem isIso_biprodDesc_of_isPullback_of_schemeSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

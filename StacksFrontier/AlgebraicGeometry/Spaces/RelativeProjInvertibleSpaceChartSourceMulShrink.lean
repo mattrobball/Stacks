@@ -49,9 +49,10 @@ instance exceeds its budget).
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -60,6 +61,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -74,7 +76,7 @@ section Bridge
 same square over a site `B₂ = B₁`, for heterogeneously equal leaves.  The square has the shape of
 the hypothesis `hσ` of `AlgebraicGeometry.Space.mul_of_factor_squares`. -/
 theorem modulePullbackTensorIso_inv_comp_map_comp_eq_of_site_heq {B₁ B₂ : BigFppfSite.{u}}
-    (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
+    (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
     {hS₂ : B₂.Contains S₂}
     {Z₁ X₁ : AlgebraicSpaces B₁ S₁ hS₁} {h₁ : Z₁ ⟶ X₁}
     {Ti₁ Tj₁ Tk₁ : Modules.{u, u} B₁ S₁ hS₁ X₁.obj X₁.property} {μ₁ : Ti₁ ⊗ Tj₁ ⟶ Tk₁}
@@ -333,3 +335,4 @@ end RelativeProjSituation.InvertibleTwistingRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

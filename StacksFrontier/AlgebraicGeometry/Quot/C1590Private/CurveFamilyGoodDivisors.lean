@@ -58,11 +58,13 @@ finitely many ratios `t / 1_E` of global sections `t` of `𝒪_V(E)` by the cano
 * [Stacks Project, Tag 0B5T](https://stacks.math.columbia.edu/tag/0B5T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,8 +72,8 @@ universe u
 affine, `H¹(X, 𝒪_X(E)) = 0`, and `Γ(U, 𝒪_X)` is generated as a ring by the restrictions of the
 global functions together with finitely many ratios `f` of global sections `t` of `𝒪_X(E)` by
 the canonical section `1_E`, that is, `t|_U = f • 1_E|_U`. -/
-def IsGoodDivisor (X : Scheme.{u}) (E : X.IdealSheafData) : Prop :=
-  Stacks.Divisors.IsEffectiveCartierDivisor E ∧ IsAffineOpen E.support.compl ∧
+def IsGoodDivisor (X : AlgebraicGeometry.Scheme.{u}) (E : X.IdealSheafData) : Prop :=
+  Stacks.Divisors.IsEffectiveCartierDivisor E ∧ AlgebraicGeometry.IsAffineOpen E.support.compl ∧
     IsZero (Hgroup X.ringCatSheaf ⊤ 1 (Stacks.Divisors.divisorSheaf E)) ∧
     ∃ (n : ℕ) (f : Fin n → Γ(X, E.support.compl)),
       (∀ i, ∃ t : Γ(Stacks.Divisors.divisorSheaf E, ⊤),
@@ -85,7 +87,7 @@ def IsGoodDivisor (X : Scheme.{u}) (E : X.IdealSheafData) : Prop :=
 
 /-- An effective Cartier divisor `E` of a scheme `X` is *ample* when its invertible sheaf
 `𝒪_X(E)` is ample. -/
-def IsAmpleDivisor (X : Scheme.{u}) (E : X.IdealSheafData) : Prop :=
+def IsAmpleDivisor (X : AlgebraicGeometry.Scheme.{u}) (E : X.IdealSheafData) : Prop :=
   ∃ _ : Stacks.Divisors.IsEffectiveCartierDivisor E,
     haveI := Stacks.Divisors.isInvertible_divisorSheaf E
     Stacks.Ample.IsAmple X (Stacks.Divisors.divisorSheaf E)
@@ -94,7 +96,7 @@ def IsAmpleDivisor (X : Scheme.{u}) (E : X.IdealSheafData) : Prop :=
 at any associated point cuts out an effective Cartier divisor `E` whose support is the vanishing
 locus of the section, and `𝒪_X(E)` is identified with the module carrying `1_E` to the
 section. -/
-theorem exists_divisor_of_nonvanishing {X : Scheme.{u}} [IsLocallyNoetherian X] (N : X.Modules)
+theorem exists_divisor_of_nonvanishing {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (N : X.Modules)
     [Stacks.Ample.IsInvertibleModule X N] (δ : Γ(N, ⊤))
     (hAss : Stacks.Divisors.schemeAssociatedPoints X ⊆ Stacks.Ample.nonvanishingLocus N δ) :
     ∃ (E : X.IdealSheafData) (e : Stacks.Divisors.divisorSheaf E ≅ N),
@@ -152,7 +154,7 @@ theorem isClosed_singleton_of_ne_genericPoint {X : Type*} [TopologicalSpace X] [
 
 /-- On a Noetherian scheme of dimension at most one, a closed subset containing no associated
 point is finite. -/
-theorem finite_of_isClosed_of_disjoint_schemeAssociatedPoints {X : Scheme.{u}} [IsNoetherian X]
+theorem finite_of_isClosed_of_disjoint_schemeAssociatedPoints {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1) {Z : Set X} (hZ : IsClosed Z)
     (hAss : Disjoint Z (Stacks.Divisors.schemeAssociatedPoints X)) : Z.Finite := by
   have hcl : ∀ z ∈ Z, IsClosed ({z} : Set X) := fun z hz =>
@@ -179,9 +181,9 @@ theorem finite_of_isClosed_of_disjoint_schemeAssociatedPoints {X : Scheme.{u}} [
 `H¹(X, 𝒪_X(E)) = 0` and `Γ(U, 𝒪_X)` is generated as a ring by the restrictions of the global
 functions together with a finite family `g` of ratios of global sections of `𝒪_X(E)` by the
 canonical section `1_E`. -/
-theorem isGoodDivisor_of_eq {X : Scheme.{u}} (E : X.IdealSheafData)
+theorem isGoodDivisor_of_eq {X : AlgebraicGeometry.Scheme.{u}} (E : X.IdealSheafData)
     (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) (U : X.Opens)
-    (hU : E.support.compl = U) (haff : IsAffineOpen U)
+    (hU : E.support.compl = U) (haff : AlgebraicGeometry.IsAffineOpen U)
     (hH : IsZero (Hgroup X.ringCatSheaf ⊤ 1 (Stacks.Divisors.divisorSheaf E)))
     {ι : Type*} [Finite ι] (g : ι → Γ(X, U))
     (hg : ∀ i, ∃ t : Γ(Stacks.Divisors.divisorSheaf E, ⊤),
@@ -199,13 +201,13 @@ theorem isGoodDivisor_of_eq {X : Scheme.{u}} (E : X.IdealSheafData)
 /-- The ring of functions on an affine open of a scheme locally of finite type over an affine
 scheme is generated, over the restrictions of the global functions, by finitely many
 elements. -/
-theorem exists_finite_closure_eq_top {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (U : X.Opens) (hU : IsAffineOpen U) :
+theorem exists_finite_closure_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ (κ : Type u) (_ : Finite κ) (g : κ → Γ(X, U)),
       Subring.closure (Set.range (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) ∪
         Set.range g) = ⊤ := by
-  have hft := HasRingHomProperty.appLE @LocallyOfFiniteType f inferInstance
-    ⟨⊤, isAffineOpen_top Y⟩ ⟨U, hU⟩ le_top
+  have hft := AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType f inferInstance
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩ ⟨U, hU⟩ le_top
   let := (f.appLE ⊤ U le_top).hom.toAlgebra
   have : Algebra.FiniteType Γ(Y, ⊤) Γ(X, U) := hft
   obtain ⟨S, hS⟩ := this.out
@@ -235,13 +237,13 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 /-- Let `X` be proper over a Noetherian ring and of dimension at most one, and let `T ⊆ X` be
 finite. Then `X` carries a good effective Cartier divisor `E` with finite support disjoint from
 `T` whose invertible sheaf `𝒪_X(E)` is ample. -/
-theorem exists_isGoodDivisor_isAmpleDivisor {X : Scheme.{u}} {R : Type u} [CommRing R]
-    [IsNoetherianRing R] (f : X ⟶ Spec (.of R)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem exists_isGoodDivisor_isAmpleDivisor {X : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R]
+    [IsNoetherianRing R] (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     {T : Set X} (hT : T.Finite) :
     ∃ E : X.IdealSheafData, IsGoodDivisor X E ∧ IsAmpleDivisor X E ∧ (E.support : Set X).Finite ∧
       Disjoint T E.support := by
   classical
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have : X.IsSeparated := Scheme.IsSeparated.of_isSeparated f
   obtain ⟨L, hLinv, hLamp⟩ :=
     Stacks.AmpleNoetherianDimensionOne.exists_isAmple_of_isNoetherian_of_topologicalKrullDim_le_one
@@ -249,7 +251,7 @@ theorem exists_isGoodDivisor_isAmpleDivisor {X : Scheme.{u}} {R : Type u} [CommR
   have : Stacks.Ample.IsInvertibleModule X L := hLinv
   have hL : Stacks.Ample.IsAmple X L := (Stacks.AmpleBridge.isAmple_iff_isAmple X L).2 hLamp
   obtain ⟨m₀, hm₀⟩ := Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.twistAcyclicityOverAffineBase
-    X (Spec (.of R)) f inferInstance inferInstance inferInstance L hL
+    X (AlgebraicGeometry.Spec (.of R)) f inferInstance inferInstance inferInstance L hL
   set L' := Stacks.Ample.tensorPowModule X L ((m₀ + 1 : ℕ) : ℤ) with hL'def
   have hL' : Stacks.Ample.IsAmple X L' :=
     Stacks.AmplePositivePower.isAmple_tensorPowModule_of_isAmple L (m₀ + 1) (by omega) hL
@@ -312,8 +314,8 @@ theorem exists_isGoodDivisor_isAmpleDivisor {X : Scheme.{u}} {R : Type u} [CommR
 /-- Let `X` be proper over a Noetherian ring and of dimension at most one, and let `T ⊆ X` be
 finite. Then `X` carries a good effective Cartier divisor with finite support disjoint from
 `T`. -/
-theorem exists_isGoodDivisor {X : Scheme.{u}} {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (f : X ⟶ Spec (.of R)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) {T : Set X}
+theorem exists_isGoodDivisor {X : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R] [IsNoetherianRing R]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) {T : Set X}
     (hT : T.Finite) :
     ∃ E : X.IdealSheafData, IsGoodDivisor X E ∧ (E.support : Set X).Finite ∧
       Disjoint T E.support :=
@@ -338,7 +340,7 @@ def FibreGoodDivisorPair
       ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData → Prop) : Prop :=
   ∀ (X : CurveFamily B hZ)
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-    (_ : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (_ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value)),
     ∃ E₁ E₂ : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData,
@@ -366,7 +368,7 @@ theorem topologicalKrullDim_le_one_of_isPullback {X : CurveFamily B hZ}
       (schemeSpaceMap (𝟙 K)) := by
     have : IsIso (schemeSpaceMap (𝟙 K)) := by rw [hid]; infer_instance
     exact IsPullback.of_horiz_isIso ⟨by rw [hid, Category.id_comp, Category.comp_id]⟩
-  have het : Etale ((BigFppfOver.toScheme B integerBase hZ).map (𝟙 K)) := by
+  have het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map (𝟙 K)) := by
     rw [CategoryTheory.Functor.map_id]; infer_instance
   have hfib := Y.topologicalKrullDim_fiber_toScheme_map_le_of_isPullback (p := 𝟙 _)
     (q := v) sq het k
@@ -396,7 +398,7 @@ theorem fibreGoodDivisorPair_isAmple : FibreGoodDivisorPair B hZ
   intro X P _ V v q hq
   rw [yonedaEquiv_symm_value] at hq
   have h := isPullback_homMk_of_isPullback _ v q hq
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
     X.isProper_toScheme_map_of_isPullback_schemeSpaceMap h
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj P.siteObject) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum P.carrier))
@@ -417,3 +419,4 @@ theorem fibreGoodDivisorPair : FibreGoodDivisorPair B hZ (IsGoodFibreDivisor B h
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

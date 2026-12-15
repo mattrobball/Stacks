@@ -36,25 +36,27 @@ component is ascribed at that type once and used everywhere through that ascript
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A jointly surjective family of morphisms of affine schemes induces a family of ring maps on
 global sections which is jointly surjective on prime spectra. -/
-public lemma exists_comap_appTop_eq {R : Scheme.{u}} [IsAffine R] {I : Type v}
-    {T : I → Scheme.{u}} [∀ i, IsAffine (T i)] (g : ∀ i, T i ⟶ R)
+public lemma exists_comap_appTop_eq {R : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine R] {I : Type v}
+    {T : I → AlgebraicGeometry.Scheme.{u}} [∀ i, AlgebraicGeometry.IsAffine (T i)] (g : ∀ i, T i ⟶ R)
     (hg : (⋃ i, Set.range (g i)) = Set.univ) (p : PrimeSpectrum Γ(R, ⊤)) :
     ∃ (i : I) (q : PrimeSpectrum Γ(T i, ⊤)), PrimeSpectrum.comap ((g i).appTop.hom) q = p := by
   have hx : R.isoSpec.inv.base p ∈ ⋃ i, Set.range (g i) := hg ▸ trivial
   obtain ⟨i, z, hz⟩ := Set.mem_iUnion.mp hx
   refine ⟨i, (T i).isoSpec.hom.base z, ?_⟩
-  have hnat := congrArg (fun k : Scheme.Hom (T i) (Spec Γ(R, ⊤)) ↦ k.base z)
-    (Scheme.isoSpec_hom_naturality (g i))
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, Scheme.Hom.comp_apply,
-    Spec.map_base] at hnat
+  have hnat := congrArg (fun k : AlgebraicGeometry.Scheme.Hom (T i) (AlgebraicGeometry.Spec Γ(R, ⊤)) ↦ k.base z)
+    (AlgebraicGeometry.Scheme.isoSpec_hom_naturality (g i))
+  rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    AlgebraicGeometry.Spec.map_base] at hnat
   change PrimeSpectrum.comap ((g i).appTop.hom) ((T i).isoSpec.hom.base z) =
     R.isoSpec.hom.base ((g i).base z) at hnat
   rw [hz] at hnat
@@ -70,54 +72,55 @@ subschemes of members of the covering, compatibly with the maps to the ambient s
 induced map from the sections of `V` to the finite product of the coordinate rings of the
 covering members is faithfully flat. -/
 @[sga "3 VIB 11.9.1" "partial"]
-public theorem exists_standardFpqcCovering_over_affineOpen {S : Scheme.{u}}
-    (U : PreZeroHypercover.{v} S) (hU : U.presieve₀ ∈ Scheme.fpqcPrecoverage S)
+public theorem exists_standardFpqcCovering_over_affineOpen {S : AlgebraicGeometry.Scheme.{u}}
+    (U : PreZeroHypercover.{v} S) (hU : U.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (V : S.affineOpens) :
-    ∃ (n : ℕ) (A : Fin n → CommRingCat.{u}) (g : ∀ k, Spec (A k) ⟶ V.val.toScheme)
-      (a : Fin n → U.I₀) (t : ∀ k, Spec (A k) ⟶ U.X (a k)),
-      (∀ k, Flat (g k)) ∧
+    ∃ (n : ℕ) (A : Fin n → CommRingCat.{u}) (g : ∀ k, AlgebraicGeometry.Spec (A k) ⟶ V.val.toScheme)
+      (a : Fin n → U.I₀) (t : ∀ k, AlgebraicGeometry.Spec (A k) ⟶ U.X (a k)),
+      (∀ k, AlgebraicGeometry.Flat (g k)) ∧
       (⋃ k, Set.range (g k)) = Set.univ ∧
-      (∀ k, IsOpenImmersion (t k)) ∧
+      (∀ k, AlgebraicGeometry.IsOpenImmersion (t k)) ∧
       (∀ k, t k ≫ U.f (a k) = g k ≫ V.val.ι) ∧
       (RingHom.pi fun k ↦ (g k).appTop.hom).FaithfullyFlat := by
   classical
-  have hVaff : IsAffine (V.val.toScheme) := V.property
+  have hVaff : AlgebraicGeometry.IsAffine (V.val.toScheme) := V.property
   obtain ⟨W, refinement, hWfin, -, hWopen⟩ :=
     exists_finite_affineCover_flat_refinement_over_affineOpen U hU V
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin W.I₀
-  have hjs : Scheme.JointlySurjective (Scheme.precoverage (@Flat.{u})) :=
-    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@Flat.{u})
+  have hjs : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u})) :=
+    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@AlgebraicGeometry.Flat.{u})
   have hcov : (⋃ k : Fin n, Set.range (W.f (e.symm k))) = Set.univ :=
-    (W.reindex e.symm).cover.iUnion_range
-  have hhopen : ∀ k : Fin n, @IsOpenImmersion (Spec (W.X (e.symm k)))
+    ((AlgebraicGeometry.Scheme.AffineCover.reindex W e.symm)).cover.iUnion_range
+  have hhopen : ∀ k : Fin n, @AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec (W.X (e.symm k)))
       (pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) (refinement.h₀ (e.symm k)) :=
     fun k ↦ hWopen (e.symm k)
   have hheq : ∀ k : Fin n,
       (refinement.h₀ (e.symm k) :
-          Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫
+          AlgebraicGeometry.Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫
         pullback.fst V.val.ι (U.f (refinement.s₀ (e.symm k))) = W.f (e.symm k) :=
     fun k ↦ refinement.w₀ (e.symm k)
   refine ⟨n, fun k ↦ W.X (e.symm k), fun k ↦ W.f (e.symm k),
     fun k ↦ refinement.s₀ (e.symm k),
     fun k ↦ (refinement.h₀ (e.symm k) :
-        Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫
+        AlgebraicGeometry.Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫
       pullback.snd V.val.ι (U.f (refinement.s₀ (e.symm k))),
     fun k ↦ W.map_prop _, hcov, fun k ↦ ?_, fun k ↦ ?_, ?_⟩
-  · exact @IsOpenImmersion.comp (Spec (W.X (e.symm k)))
+  · exact @AlgebraicGeometry.IsOpenImmersion.comp (AlgebraicGeometry.Spec (W.X (e.symm k)))
       (pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) (U.X (refinement.s₀ (e.symm k)))
       (refinement.h₀ (e.symm k)) (pullback.snd V.val.ι (U.f (refinement.s₀ (e.symm k))))
       (hhopen k) inferInstance
   · exact (Category.assoc _ _ _).trans
       ((congrArg (fun m ↦ (refinement.h₀ (e.symm k) :
-          Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫ m)
+          AlgebraicGeometry.Spec (W.X (e.symm k)) ⟶ pullback V.val.ι (U.f (refinement.s₀ (e.symm k)))) ≫ m)
           pullback.condition.symm).trans
         ((Category.assoc _ _ _).symm.trans (congrArg (fun m ↦ m ≫ V.val.ι) (hheq k))))
   · have hflat : ∀ k : Fin n, ((W.f (e.symm k)).appTop.hom).Flat := fun k ↦ by
-      have : Flat (W.f (e.symm k)) := W.map_prop _
-      exact Scheme.Hom.flat_appTop (W.f (e.symm k))
+      have : AlgebraicGeometry.Flat (W.f (e.symm k)) := W.map_prop _
+      exact AlgebraicGeometry.Scheme.Hom.flat_appTop (W.f (e.symm k))
     exact RingHom.FaithfullyFlat.pi
-      (S := fun k ↦ (Γ(Spec (W.X (e.symm k)), ⊤) : Type u))
+      (S := fun k ↦ (Γ(AlgebraicGeometry.Spec (W.X (e.symm k)), ⊤) : Type u))
       (fun k ↦ (W.f (e.symm k)).appTop.hom) hflat
       (exists_comap_appTop_eq (fun k ↦ W.f (e.symm k)) hcov)
 
 end AlgebraicGeometry
+end Stacks

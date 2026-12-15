@@ -48,9 +48,10 @@ times that of `StacksFrontier.Deformation.Artin.Obstruction.FieldCohomology`.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -58,10 +59,10 @@ namespace Deformation.Artin
 
 section BaseChangeTangent
 
-open CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
   (hA : B.Contains (Spec (.of A))) (hA' : B.Contains (Spec (.of A')))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS')
@@ -73,8 +74,8 @@ variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A')
   (φ : M ⟶ M') (φ' : N ⟶ N')
   (hcompat : ∀ m : (M.obj : Type u), ψ' (φ.hom.hom m) = φ'.hom.hom (ψ m))
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hbij : Function.Bijective ψ) (hbij' : Function.Bijective ψ')
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
 
@@ -88,9 +89,9 @@ public def tangentBaseChangeEquiv :
     ((tangentFunctor A B S hS toS hA p x hx hp hRS).functor.obj M :
         Type max (u + 1) v w) ≃
       ((tangentFunctor A' B S hS toS' hA' p
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property
           hp hRS).functor.obj N : Type max (u + 1) v w) :=
   let : p.IsFibered := hp.isFibered
@@ -108,9 +109,9 @@ public theorem liftEquiv_tangentBaseChangeEquiv
         Type max (u + 1) v w)) :
     letI : p.IsFibered := hp.isFibered
     (tangentFunctor A' B S hS toS' hA' p
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property
           hp hRS).liftEquiv N
         (tangentBaseChangeEquiv f B S hS toS toS' hA hA' hf M N ψ hψ p hp hRS hbij x hx z) =
@@ -135,14 +136,14 @@ public theorem tangentBaseChangeEquiv_map
     tangentBaseChangeEquiv f B S hS toS toS' hA hA' hf M' N' ψ' hψ' p hp hRS hbij' x hx
         ((tangentFunctor A B S hS toS hA p x hx hp hRS).functor.map φ z) =
       (tangentFunctor A' B S hS toS' hA' p
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property
           hp hRS).functor.map φ'
         (tangentBaseChangeEquiv f B S hS toS toS' hA hA' hf M N ψ hψ p hp hRS hbij x hx z) := by
   let : p.IsFibered := hp.isFibered
-  set x₀ := ((Functor.chosenPullbacks p).pullbackFunctor
+  set x₀ := ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
     (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩ with hx₀def
   set T' := tangentFunctor A' B S hS toS' hA' p x₀.val x₀.property hp hRS with hT'def
   refine (T'.liftEquiv N').injective ?_
@@ -231,9 +232,9 @@ public theorem tangentBaseChangeEquiv_add
   have nsum := tangentBaseChangeEquiv_map f B S hS toS toS' hA hA' hf P M Q N ω hω ψ hψ
     (fstP + sndP) (fstQ + sndQ) hcsum p hp hRS hbijω hbij x hx t
   have hga : ∀ b : ((tangentFunctor A' B S hS toS' hA' p
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
-        (((Functor.chosenPullbacks p).pullbackFunctor
+        (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property
         hp hRS).functor.obj Q : Type max (u + 1) v w),
       (tangentFunctor A' B S hS toS' hA' p _ _ hp hRS).functor.map (fstQ + sndQ) b =
@@ -249,3 +250,4 @@ end BaseChangeTangent
 end Deformation.Artin
 
 end
+end Stacks

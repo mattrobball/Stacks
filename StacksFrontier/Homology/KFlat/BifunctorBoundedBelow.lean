@@ -65,11 +65,13 @@ target is `G` itself.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {B : Type*} [Category B] [Preadditive B]
   {J : Type*} [Category J] [HasColimitsOfShape J B]
@@ -88,7 +90,7 @@ the index by construction. -/
 theorem isStrictlyGE_of_isColimit {Dg : J ⥤ CochainComplex B ℤ} (c : Cocone Dg)
     (hc : IsColimit c) (a : ℤ) (hGE : ∀ j, (Dg.obj j).IsStrictlyGE a) :
     c.pt.IsStrictlyGE a := by
-  rw [isStrictlyGE_iff]
+  rw [_root_.CochainComplex.isStrictlyGE_iff]
   intro i hi
   rw [IsZero.iff_id_eq_zero]
   refine (isColimitOfPreserves (HomologicalComplex.eval B (ComplexShape.up ℤ) i) hc).hom_ext
@@ -99,6 +101,7 @@ theorem isStrictlyGE_of_isColimit {Dg : J ⥤ CochainComplex B ℤ} (c : Cocone 
 end CochainComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Preadditive A] [Preadditive B] [HasZeroObject B] [HasBinaryBiproducts B] [Abelian D]
@@ -136,6 +139,7 @@ theorem kFlat_isStrictlyGE_of_isColimit {Dg : J ⥤ CochainComplex B ℤ} (c : C
 end CochainComplex.KFlatBifunctor
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 section Truncation
 
@@ -194,3 +198,4 @@ end Truncation
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

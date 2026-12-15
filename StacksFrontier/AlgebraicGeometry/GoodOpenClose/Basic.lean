@@ -85,7 +85,7 @@ variable {p q : S} {e d : ℕ}
 trivialization on the site of opens of `Proj S`. -/
 def ratioTriv (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ} (hc : (n : ℤ) * d = c) :
     Stacks.SheafDescent.Trivialization (AlgebraicGeometry.Proj 𝒮).presheaf
-      (twistingSheaf 𝒮 c).val (AlgebraicGeometry.Proj.basicOpen 𝒮 (p * q)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val (AlgebraicGeometry.Proj.basicOpen 𝒮 (p * q)) :=
   Stacks.SheafDescent.Trivialization.ofIso _ (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property
     (ratioOverIsoUnit 𝒮 hp hq hc)
 
@@ -93,9 +93,9 @@ def ratioTriv (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ} (hc : (n
 the standard opens `D₊(fg)` with `deg f = deg g + d`. -/
 theorem isInvertible_pullback_twistingSheaf_of_le_ratioLocus
     {U : (AlgebraicGeometry.Proj 𝒮).Opens} (hU : U ≤ ProjShared.ratioLocus 𝒮 d) (n : ℤ) :
-    SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback U.ι).obj (twistingSheaf 𝒮 ((d : ℤ) * n))) :=
-  isInvertible_pullback_of_trivializing_cover U (twistingSheaf 𝒮 ((d : ℤ) * n))
+    Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+      ((Scheme.Modules.pullback U.ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n))) :=
+  isInvertible_pullback_of_trivializing_cover U (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n))
     (ratioCover 𝒮 d U) (iSup_ratioCover 𝒮 hU) (ratioOpen 𝒮 d) (fun _ => le_rfl)
     fun i => ratioTriv 𝒮 i.2.1.property i.2.2.property (mul_comm (n : ℤ) (d : ℤ))
 

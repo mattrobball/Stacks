@@ -37,18 +37,20 @@ a category of abelian sheaves on a small site is Grothendieck abelian.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An integral domain `A` **defines a rational singularity** if the first cohomology of the
 structure sheaf of every normal modification of `Spec A` vanishes. -/
 @[stacks 0B4N "defines_rational_singularity"]
 noncomputable abbrev DefinesRationalSingularity
     (A : Type u) [CommRing A] [IsDomain A] : Prop :=
-  ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (CommRingCat.of A)),
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)),
     IsModification f →
       letI : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
         IsGrothendieckAbelian.enoughInjectives
@@ -59,3 +61,4 @@ noncomputable abbrev DefinesRationalSingularity
           (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat)).obj X.sheaf) 1)
 
 end AlgebraicGeometry
+end Stacks

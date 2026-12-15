@@ -99,6 +99,7 @@ having two entries.
 * [StackProject 07DU](https://stacks.math.columbia.edu/tag/07DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -120,3 +121,4 @@ public def IsLocalRing.IsSystemOfParameters {R : Type*} [CommRing R] [IsLocalRin
   (Ideal.ofList rs).radical = maximalIdeal R ∧ ringKrullDim R = rs.length
 
 end
+end Stacks

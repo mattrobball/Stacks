@@ -119,7 +119,7 @@ theorem isZero_tensorObj_etaleModules_of_isZero_left {S : Scheme.{u}}
     {M : EtaleModules.{u, 0} Λ S} (N : EtaleModules.{u, 0} Λ S) (hM : IsZero M) :
     IsZero (M ⊗ N) := by
   have : PreservesColimitsOfSize.{u, u + 1} (MonoidalCategory.tensorRight N) :=
-    Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1, u, u + 1, 0} N
+    CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1, u, u + 1, 0} N
   have : PreservesFiniteColimits (MonoidalCategory.tensorRight N) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have : PreservesColimitsOfShape (Discrete WalkingPair) (MonoidalCategory.tensorRight N) :=
@@ -144,7 +144,7 @@ instance isIso_etaleModuleExtensionByZero_δ (A B : EtaleModules.{u, 0} Λ U) :
     ⟨(Set.range j.base)ᶜ, j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
   let i := (Scheme.IdealSheafData.vanishingIdeal Zc).subschemeι
   have hij : Set.range j.base = (Set.range i.base)ᶜ := by
-    rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
     exact (compl_compl _).symm
   let I := etaleModuleInverseImage.{u, 0} Λ i
   have : IsIso (J.map (δ L A B)) := by
@@ -241,7 +241,7 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
     (A B : EtaleModules.{u, 0} (ZMod N) U) [ExactPairing B A]
     (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ T) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-      (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod N)))
       ((etaleModuleInverseImage.{u, 0} (ZMod N) g₁).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod N) g₂).obj
@@ -249,7 +249,7 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
       ((etaleModuleInverseImage.{u, 0} (ZMod N) g₁).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod N) g₂).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj B))) ≫
-      (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod N))).map
         (inverseImageConstantPairing g₁ N
           (inverseImageConstantPairing g₂ N (extensionByZeroPairing N j (ε_ B A))))).hom) := by
@@ -258,7 +258,7 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
   let I₂ := etaleModuleInverseImage.{u, 0} (ZMod N) g₂
   let I₁ := etaleModuleInverseImage.{u, 0} (ZMod N) g₁
   let G := L ⋙ I₂ ⋙ I₁
-  let Ψ := ((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+  let Ψ := ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
     (A := ModuleCat.{u + 1} (ZMod N))
   let c₂ := inverseImageEtaleModuleConstantSheafIso.{u, 0} (ZMod N)
     (ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N))) g₂
@@ -273,9 +273,9 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
     change IsIso ((I₂ ⋙ I₁).map (δ L P Q) ≫ (I₁.map (δ I₂ _ _) ≫ δ I₁ _ _))
     infer_instance
   let : G.Monoidal := (Functor.CoreMonoidal.ofOplaxMonoidal G).toMonoidal
-  let : ExactPairing (G.obj B) (G.obj A) := ExactPairing.map G B A
+  let : ExactPairing (G.obj B) (G.obj A) := CategoryTheory.ExactPairing.map G B A
   let : ExactPairing (Ψ.obj (G.obj B)) (Ψ.obj (G.obj A)) :=
-    ExactPairing.map Ψ (G.obj B) (G.obj A)
+    CategoryTheory.ExactPairing.map Ψ (G.obj B) (G.obj A)
   -- the unit isomorphism of the target
   let iT : 𝟙_ (EtaleModules.{u, 0} (ZMod N) T) ≅
       Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) T.smallEtaleTopology :=
@@ -292,7 +292,7 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
         I₁.map_id]
     have hηG : @Functor.OplaxMonoidal.η _ _ _ _ _ _ G Functor.Monoidal.toOplaxMonoidal =
         I₁.map (I₂.map (η L)) ≫ I₁.map (η I₂) ≫ η I₁ := rfl
-    rw [ExactPairing.map_evaluation, hμG, hηG]
+    rw [CategoryTheory.ExactPairing.map_evaluation, hμG, hηG]
     change μ I₁ _ _ ≫ I₁.map (μ I₂ _ _ ≫ I₂.map (inv (δ L A B) ≫ L.map (ε_ B A) ≫ η L) ≫
         c₂.hom) ≫ c₁.hom =
       ((μ I₁ _ _ ≫ I₁.map (μ I₂ _ _ ≫ I₂.map (inv (δ L A B)))) ≫
@@ -305,7 +305,7 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
       Ψ.map (inverseImageConstantPairing g₁ N
         (inverseImageConstantPairing g₂ N (extensionByZeroPairing N j (ε_ B A)))) =
       ε_ (Ψ.obj (G.obj B)) (Ψ.obj (G.obj A)) ≫ iT'.hom := by
-    rw [key, ExactPairing.map_evaluation Ψ (G.obj B) (G.obj A)]
+    rw [key, CategoryTheory.ExactPairing.map_evaluation Ψ (G.obj B) (G.obj A)]
     simp only [iT', Iso.trans_hom, Functor.Monoidal.εIso_hom, Functor.mapIso_hom,
       Category.assoc, Functor.Monoidal.η_ε_assoc, Functor.map_comp]
   change Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ Ψ (G.obj A) (G.obj B) ≫

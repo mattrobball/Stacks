@@ -33,8 +33,8 @@ object `F ⊕ F[1]` is the restriction of a perfect complex on `X`. Both are ded
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -50,7 +50,7 @@ variable {C C' D D' : Type*} [Category C] [Category C'] [Category D] [Category D
 `R ⋙ Θ ≅ Φ ⋙ R'`. If every morphism `R' O' ⟶ R' (Φ H)` is, after precomposition with `R' b'` for
 a suitable `b' : I' ⟶ O'`, the image of a morphism `I' ⟶ Φ H`, then the same holds for
 `R O ⟶ R H` for any `O` with `Φ O ≅ O'`. -/
-theorem exists_map_comp_eq_map_of_equivalence (Φ : C ⥤ C') [Φ.Full] [Φ.Faithful] [Φ.EssSurj]
+theorem _root_.Stacks.CategoryTheory.Functor.exists_map_comp_eq_map_of_equivalence (Φ : C ⥤ C') [Φ.Full] [Φ.Faithful] [Φ.EssSurj]
     (R : C ⥤ D) (R' : C' ⥤ D') (Θ : D ⥤ D') [Θ.Full] [Θ.Faithful] (κ : R ⋙ Θ ≅ Φ ⋙ R')
     (O : C) (O' : C') (ω : Φ.obj O ≅ O') (P : C → Prop) (P' : C' → Prop)
     (hP : ∀ I, P' (Φ.obj I) → P I) (hP' : ∀ {I J : C'}, (I ≅ J) → P' I → P' J) (H : C)
@@ -141,7 +141,7 @@ theorem exists_isPerfect_lift_of_structureSheaf_spec {A : CommRingCat.{u}} (U : 
   obtain ⟨I, hI, β, γ, hβ, hγ⟩ := exists_isPerfect_lift_of_structureSheaf U hU H hH
     (ψ.hom.app _ ≫ a ≫ ψ.inv.app _)
   exact ⟨I, β, γ, hI, (NatIso.isIso_map_iff ψ β).mp hβ,
-    Functor.map_comp_eq_map_of_iso _ _ ψ β a γ (by simpa only [Category.assoc] using hγ)⟩
+    CategoryTheory.Functor.map_comp_eq_map_of_iso _ _ ψ β a γ (by simpa only [Category.assoc] using hγ)⟩
 
 /-- Let `X` be an affine scheme, `U ⊆ X` a quasi-compact open and `H` an object of
 `D_QCoh(𝒪_X)`. Every morphism `𝒪_U ⟶ H|_U` is `c|_U ∘ (b|_U)⁻¹` for a perfect object `I` and
@@ -173,7 +173,7 @@ theorem exists_isPerfect_lift_of_structureSheaf_of_isAffine (X : Scheme.{u}) [Is
   have hU' : IsCompact (U' : Set (Spec Γ(X, ⊤))) := by
     change IsCompact (e.hom.base '' (U : Set X))
     exact hU.image e.hom.base.hom.continuous
-  exact Functor.exists_map_comp_eq_map_of_equivalence Φ (derivedRestrict U.ι)
+  exact CategoryTheory.Functor.exists_map_comp_eq_map_of_equivalence Φ (derivedRestrict U.ι)
     (derivedRestrict U'.ι) Θ κ _ _ (derivedRestrictStructureSheafIso e.inv)
     (fun I => Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) I)
     (fun I => Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1}
@@ -181,7 +181,7 @@ theorem exists_isPerfect_lift_of_structureSheaf_of_isAffine (X : Scheme.{u}) [Is
     (isPerfect_of_isPerfect_derivedRestrict_iso e)
     (fun i hI => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1} i hI) H
     (exists_isPerfect_lift_of_structureSheaf_spec U' hU' (Φ.obj H)
-      (fun i => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hH i)) a
+      (fun i => AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hH i)) a
 
 /-- Quasi-coherence of the `i`-th cohomology transports along an isomorphism in the derived
 category. -/
@@ -200,7 +200,7 @@ theorem isQuasicoherent_homology_of_derivedRestrict_iso {A B : Scheme.{u}} (e : 
       ((derivedRestrict e.inv).obj H)).IsQuasicoherent) (i : ℤ) :
     ((DerivedCategory.homologyFunctor A.Modules i).obj H).IsQuasicoherent :=
   isQuasicoherent_homology_of_iso ((derivedRestrictCompIso e).app H)
-    (isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.hom hH i)
+    (AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.hom hH i)
 
 /-- On an affine scheme, the derived internal Hom `R𝓗om(E, E')` out of a perfect object `E` into
 an object `E'` with quasi-coherent cohomology has quasi-coherent cohomology. -/
@@ -218,13 +218,13 @@ theorem isQuasicoherent_homology_derivedSheafHom_of_isAffine (X : Scheme.{u}) [I
     (Stacks.SheafOfModules.derivedSheafHomSchemeIsoIso e.inv E E').symm ?_
   exact Stacks.DerivedQCoh.OpenLift.isQuasicoherent_homology_derivedSheafHom_of_isPerfect
     Γ(X, ⊤) _ _ (isPerfect_derivedRestrict_of_isIso e.inv E hE)
-    (fun j => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hE' j) i
+    (fun j => AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hE' j) i
 
 end Stacks.DerivedQCoh
 
 namespace Stacks.DerivedQCoh.OpenLift
 
-open CategoryTheory.MonoidalCategory Stacks.SheafOfModules Stacks.DerivedQCoh
+open _root_.CategoryTheory.MonoidalCategory Stacks.SheafOfModules Stacks.DerivedQCoh
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
 open Stacks.Duality.OpenImmersion (derivedRestrict)
 
@@ -251,16 +251,16 @@ theorem exists_isPerfect_derivedTensor_lift_of_isAffine (X : Scheme.{u}) [IsAffi
     (E E' : DerivedCategory (SheafOfModules X.ringCatSheaf))
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) E)
     (hE' : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E').IsQuasicoherent)
-    (α : (derivedRestrict U.ι).obj E ⟶ (derivedRestrict U.ι).obj E') :
+    (α : (Duality.OpenImmersion.derivedRestrict U.ι).obj E ⟶ (Duality.OpenImmersion.derivedRestrict U.ι).obj E') :
     letI := derivedMonoidalStructure X.sheaf
     ∃ (I : DerivedCategory (SheafOfModules X.ringCatSheaf))
       (b : I ⟶ 𝟙_ (DerivedCategory (SheafOfModules X.ringCatSheaf))) (γ : E ⊗ I ⟶ E'),
       Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) I ∧
-      IsIso ((derivedRestrict U.ι).map b) ∧
+      IsIso ((Duality.OpenImmersion.derivedRestrict U.ι).map b) ∧
       Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace)
         (E ⊗ I : DerivedCategory (SheafOfModules X.ringCatSheaf)) ∧
-      IsIso ((derivedRestrict U.ι).map (E ◁ b ≫ (ρ_ E).hom)) ∧
-      (derivedRestrict U.ι).map (E ◁ b ≫ (ρ_ E).hom) ≫ α = (derivedRestrict U.ι).map γ := by
+      IsIso ((Duality.OpenImmersion.derivedRestrict U.ι).map (E ◁ b ≫ (ρ_ E).hom)) ∧
+      (Duality.OpenImmersion.derivedRestrict U.ι).map (E ◁ b ≫ (ρ_ E).hom) ≫ α = (Duality.OpenImmersion.derivedRestrict U.ι).map γ := by
   let := derivedMonoidalStructure X.sheaf
   let := derivedSymmetricStructure X.sheaf
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal ((ringedSite X.sheaf).O.over U)
@@ -273,7 +273,7 @@ theorem exists_isPerfect_derivedTensor_lift_of_isAffine (X : Scheme.{u}) [IsAffi
   have hEs : (ringedSite X.sheaf).IsPerfect E :=
     Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect _ E hE
   let := exactPairingDerivedDual X.sheaf E hEs
-  let R := derivedRestrict U.ι
+  let R := Duality.OpenImmersion.derivedRestrict U.ι
   let F := 𝟭 (DerivedCategory (SheafOfModules X.ringCatSheaf)) ⋙
     (restriction (ringedSite X.sheaf) U).mapDerivedCategory
   let Φ := ((Scheme.Modules.overEquiv U).functor).mapDerivedCategory
@@ -285,31 +285,31 @@ theorem exists_isPerfect_derivedTensor_lift_of_isAffine (X : Scheme.{u}) [IsAffi
     intro i
     exact isQuasicoherent_homology_of_iso (asIso (derivedTensorDualToSheafHom X.sheaf E E')).symm
       (isQuasicoherent_homology_derivedSheafHom_of_isAffine X E E' hE hE' i)
-  obtain ⟨I, b, γ₀, ⟨hI, hb⟩, hγ₀⟩ := exists_map_whiskerRight_leftUnitor_comp_eq_map F E
+  obtain ⟨I, b, γ₀, ⟨hI, hb⟩, hγ₀⟩ := CategoryTheory.exists_map_whiskerRight_leftUnitor_comp_eq_map F E
     (derivedDual X.sheaf E) E'
     (fun I b => Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1}
       (X := X.toRingedSpace) I ∧ IsIso (R.map b))
     (Φ.preimage (ri.hom.app E ≫ α ≫ ri.inv.app E')) (fun a => by
       obtain ⟨I, β, c, hI, hβ, hc⟩ := exists_isPerfect_lift_of_structureSheaf_of_isAffine X U hU
         H hH (ri.inv.app (𝟙_ _) ≫ Φ.map a ≫ ri.hom.app H)
-      exact ⟨I, β, c, ⟨hI, hβ⟩, Functor.map_comp_eq_map_of_natIso F Φ hΦ.faithful R ri β a c hc⟩)
+      exact ⟨I, β, c, ⟨hI, hβ⟩, CategoryTheory.Functor.map_comp_eq_map_of_natIso F Φ hΦ.faithful R ri β a c hc⟩)
   have hβ : E ◁ b ≫ (ρ_ E).hom = (β_ E I).hom ≫ b ▷ E ≫ (λ_ E).hom := by
     rw [← braiding_leftUnitor, BraidedCategory.braiding_naturality_right_assoc]
-  have hFb : IsIso (F.map b) := Functor.isIso_map_of_natIso F Φ hΦ.full hΦ.faithful R ri b hb
+  have hFb : IsIso (F.map b) := CategoryTheory.Functor.isIso_map_of_natIso F Φ hΦ.full hΦ.faithful R ri b hb
   have hFβ : IsIso (F.map (E ◁ b ≫ (ρ_ E).hom)) := by
     rw [Functor.map_comp, Functor.Monoidal.map_whiskerLeft]
     infer_instance
-  have hRβ : IsIso (R.map (E ◁ b ≫ (ρ_ E).hom)) := Functor.isIso_map_of_natIso' F Φ R ri _ hFβ
+  have hRβ : IsIso (R.map (E ◁ b ≫ (ρ_ E).hom)) := CategoryTheory.Functor.isIso_map_of_natIso' F Φ R ri _ hFβ
   refine ⟨I, b, (β_ E I).hom ≫ γ₀, hI, hb,
     AlgebraicGeometry.RingedSpace.isPerfect_derivedTensor (X := X.toRingedSpace) E I hE hI,
     hRβ, ?_⟩
-  refine Functor.map_comp_eq_map_of_natIso' F Φ hΦ.full R ri _ α _ ?_
+  refine CategoryTheory.Functor.map_comp_eq_map_of_natIso' F Φ hΦ.full R ri _ α _ ?_
   refine (congrArg (fun t => F.map t ≫ Φ.preimage (ri.hom.app E ≫ α ≫ ri.inv.app E')) hβ).trans ?_
   refine ((congrArg (· ≫ Φ.preimage (ri.hom.app E ≫ α ≫ ri.inv.app E'))
     (F.map_comp _ _)).trans (Category.assoc _ _ _)).trans ?_
   exact (congrArg (fun t => F.map (β_ E I).hom ≫ t) hγ₀).trans (F.map_comp _ _).symm
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- Let `X` be an affine scheme, `U ⊆ X` a quasi-compact open and `E` a perfect object of
 `D(𝒪_X)`. For every decomposition `b : A ⊞ B ≅ E|_U` there are a perfect object `E₁ ≅ E ⊗^L I`
 of `D(𝒪_X)`, a morphism `γ : E₁ ⟶ E` and an identification `a : A ⊞ B ≅ E₁|_U` in which `γ|_U`
@@ -335,9 +335,9 @@ theorem exists_isPerfect_derivedTensor_restrict_eq_biprod_map_id_zero_of_isAffin
       (_ : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) E₁)
       (_ : ∃ I : DerivedCategory (SheafOfModules X.ringCatSheaf),
         Nonempty (E₁ ≅ ((Stacks.SheafOfModules.derivedTensor X.sheaf).obj E).obj I))
-      (β γ : E₁ ⟶ E), IsIso ((derivedRestrict U.ι).map β) →
-      (derivedRestrict U.ι).map β ≫ ψ.hom.app E ≫ α' ≫ ψ.inv.app E =
-        (derivedRestrict U.ι).map γ →
+      (β γ : E₁ ⟶ E), IsIso ((Duality.OpenImmersion.derivedRestrict U.ι).map β) →
+      (Duality.OpenImmersion.derivedRestrict U.ι).map β ≫ ψ.hom.app E ≫ α' ≫ ψ.inv.app E =
+        (Duality.OpenImmersion.derivedRestrict U.ι).map γ →
       ∃ (E₁ : DerivedCategory (SheafOfModules X.ringCatSheaf)) (γ : E₁ ⟶ E)
         (a : A' ⊞ B ≅ R'.obj E₁),
         Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace) E₁ ∧
@@ -347,12 +347,12 @@ theorem exists_isPerfect_derivedTensor_restrict_eq_biprod_map_id_zero_of_isAffin
     let := Stacks.SheafOfModules.derivedMonoidalStructure X.sheaf
     obtain ⟨I, b₀, γ, -, -, hEI, hβ, hγ⟩ :=
       exists_isPerfect_derivedTensor_lift_of_isAffine X U hU E E hE
-        (fun i => PerfectApproximation.isQuasicoherent_homology_of_isPerfect X E hE i)
+        (fun i => AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X E hE i)
         (ψ.hom.app E ≫ α' ≫ ψ.inv.app E)
     exact key _ hEI ⟨I, ⟨Iso.refl _⟩⟩ _ γ hβ hγ
   intro E₁ hE₁ hE₁I β γ hβ hγ
   have hβ' : IsIso (R'.map β) := (NatIso.isIso_map_iff ψ β).mp hβ
-  have hγ' : R'.map β ≫ α' = R'.map γ := Functor.map_comp_eq_map_of_iso _ R' ψ β α' γ hγ
+  have hγ' : R'.map β ≫ α' = R'.map γ := CategoryTheory.Functor.map_comp_eq_map_of_iso _ R' ψ β α' γ hγ
   refine ⟨E₁, γ, b ≪≫ (asIso (R'.map β)).symm, hE₁, hE₁I, ?_⟩
   exact (Category.assoc _ _ _).trans ((congrArg (b.hom ≫ ·)
     ((congrArg ((asIso (R'.map β)).inv ≫ ·) hγ'.symm).trans

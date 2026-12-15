@@ -103,13 +103,15 @@ carries no attribute either.
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -163,7 +165,7 @@ other. -/
 def idealMapFactorThru :
     ((f.toModulesHom.pullbackModules).obj I.toSheafOfModules) ⟶
       (inverseImageIdealSheaf f I).toSheafOfModules :=
-  (inverseImageIdealSheaf f I).factorThru (inverseImageIdealMap f I)
+  (SheafOfModules.Submodule.factorThru (inverseImageIdealSheaf f I) (inverseImageIdealMap f I))
     fun _ m ↦ Stacks.SheafOfModules.ImageSubsheaf.apply_mem_imageSubmodule
       (inverseImageIdealMap f I) m
 
@@ -172,7 +174,7 @@ inclusion `ℐ' ⟶ 𝒪'`, is the canonical map `inverseImageIdealMap f I`. -/
 @[simp]
 theorem idealMapFactorThru_ι :
     idealMapFactorThru f I ≫ (inverseImageIdealSheaf f I).ι = inverseImageIdealMap f I :=
-  (inverseImageIdealSheaf f I).factorThru_ι (inverseImageIdealMap f I) _
+  (SheafOfModules.Submodule.factorThru_ι (inverseImageIdealSheaf f I) (inverseImageIdealMap f I) _)
 
 section Minimality
 
@@ -213,3 +215,4 @@ end Minimality
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

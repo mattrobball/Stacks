@@ -43,11 +43,13 @@ of `w` and `π ^ e₁`, not the discrete valuation ring structure.
 
 @[expose] public section
 
+namespace Stacks
 universe uB uK
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial
+open _root_.Polynomial
 
 private lemma valuation_eval₂_eq_pow_of_monic_of_one_lt
     {B : Type uB} {K : Type uK} [CommRing B] [IsDomain B]
@@ -268,3 +270,4 @@ theorem add_mul_correction_sModEq
     ring_nf
 
 end IsDiscreteValuationRing
+end Stacks

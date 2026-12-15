@@ -47,7 +47,8 @@ with its quantified structures as readily as to the canonical ones of a residue 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -90,3 +91,4 @@ public theorem isEssentialSurjection_powQuotientMap_of_bijective
   exact Deformation.Artin.differentialsBaseChangeMap_bijective_powQuotient hφ n hn hbij
 
 end Deformation.ArtinianLocalAlgCat
+end Stacks

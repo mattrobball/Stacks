@@ -89,9 +89,9 @@ localization modulo `ϖ` is a local ring of the special fibre
 (`AlgebraicGeometry.isReduced_quotient_localization_of_isReduced_fiber`), and membership in
 `(ϖ)` is local. -/
 theorem isReduced_quotient_of_isReduced_fiber [IsDiscreteValuationRing R] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of R)) [IsReduced (p.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))]
+    (p : X ⟶ Spec (.of R)) [AlgebraicGeometry.IsReduced (p.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))]
     {ϖ : R} (hϖ : Irreducible ϖ) (U : X.affineOpens) :
-    IsReduced (Γ(X, U) ⧸
+    _root_.IsReduced (Γ(X, U) ⧸
       Ideal.span {X.presheaf.map (homOfLE le_top).op (globalFunctionOfBase p ϖ)}) := by
   let A := Γ(X, U)
   have hU : IsAffineOpen (U : X.Opens) := U.property
@@ -115,10 +115,10 @@ theorem isReduced_quotient_of_isReduced_fiber [IsDiscreteValuationRing R] {X : S
       have hne : y.asIdeal ≠ ⊥ := fun h => hϖ.ne_zero (by rwa [h] at hmem)
       exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
         (Ring.DimensionLEOne.maximalOfPrime hne y.isPrime))
-    have : IsReduced ((Spec.map (CommRingCat.ofHom ψ.hom)).fiber y) := by
+    have : AlgebraicGeometry.IsReduced ((Spec.map (CommRingCat.ofHom ψ.hom)).fiber y) := by
       rw [hy]
-      exact isReduced_fiber_of_isOpenImmersion_comp hU.fromSpec p _ he.symm _
-    have hred := isReduced_quotient_localization_of_isReduced_fiber ψ.hom y q rfl hy ϖ hϖ
+      exact AlgebraicGeometry.isReduced_fiber_of_isOpenImmersion_comp hU.fromSpec p _ he.symm _
+    have hred := AlgebraicGeometry.isReduced_quotient_localization_of_isReduced_fiber ψ.hom y q rfl hy ϖ hϖ
     rw [← Ideal.Quotient.eq_zero_iff_mem]
     refine IsNilpotent.eq_zero ⟨n, ?_⟩
     rw [← map_pow, ← map_pow, Ideal.Quotient.eq_zero_iff_mem]
@@ -178,12 +178,12 @@ proper and an isomorphism over the dense generic fibre. -/
 theorem surjective_blowUpToBase_point {X : Scheme.{u}} [IsLocallyNoetherian X]
     (p : X ⟶ Spec (.of R)) [Flat p] (z : X) (hz : IsClosed ({z} : Set X))
     (hpz : p z = IsLocalRing.closedPoint (CommRingCat.of R)) :
-    Surjective (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))) := by
+    Surjective (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))) := by
   set I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)
-  set b := blowUpToBase I
+  set b := AlgebraicGeometry.blowUpToBase I
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have hmem : (X.basicOpen (globalFunctionOfBase p ϖ) : Set X) ⊆ Set.range b.base := fun x hx =>
-    exists_blowUpToBase_eq_of_notMem_support I
+    AlgebraicGeometry.exists_blowUpToBase_eq_of_notMem_support I
       (basicOpen_subset_compl_support_vanishingIdeal p hϖ hz hpz hx)
   exact (surjective_iff b).mpr (Set.range_eq_univ.mp (Set.eq_univ_of_univ_subset
     ((dense_basicOpen_globalFunctionOfBase p hϖ.ne_zero).closure_eq ▸
@@ -197,20 +197,20 @@ which is dense, so `b` is surjective, and `Γ(X, U)/(ϖ)` is reduced for every a
 (`Stacks.Models.isIso_unitToPushforwardObjUnit_of_isReduced_quotient`). -/
 theorem isIso_unitToPushforwardObjUnit_blowUpToBase_point {X : Scheme.{u}}
     [IsLocallyNoetherian X] (p : X ⟶ Spec (.of R)) [Flat p]
-    [IsReduced (p.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))] (z : X)
+    [AlgebraicGeometry.IsReduced (p.fiber (IsLocalRing.closedPoint (CommRingCat.of R)))] (z : X)
     (hz : IsClosed ({z} : Set X)) (hpz : p z = IsLocalRing.closedPoint (CommRingCat.of R))
-    [Flat (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)) ≫ p)] :
-    IsIso (SheafOfModules.unitToPushforwardObjUnit (blowUpToBase
+    [Flat (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)) ≫ p)] :
+    IsIso (SheafOfModules.unitToPushforwardObjUnit (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X))).toRingCatSheafHom) := by
   set I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X)
-  set b := blowUpToBase I
+  set b := AlgebraicGeometry.blowUpToBase I
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have : Surjective b := surjective_blowUpToBase_point p z hz hpz
   exact isIso_unitToPushforwardObjUnit_of_isReduced_quotient b (globalFunctionOfBase p ϖ)
     (eq_zero_of_mul_eq_zero_of_flat p hϖ.ne_zero)
     (fun V c hc => eq_zero_of_mul_eq_zero_of_flat (b ≫ p) hϖ.ne_zero V c
       (by rwa [globalFunctionOfBase, Scheme.Hom.comp_appTop]))
-    (isIso_blowUpToBase_restrict_of_subset_compl_support I _
+    (AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support I _
       (basicOpen_subset_compl_support_vanishingIdeal p hϖ hz hpz))
     (isReduced_quotient_of_isReduced_fiber p hϖ)
 

@@ -181,13 +181,13 @@ private theorem restrictedFiberMap_asFiber_of_fiberι_eq {X S U V : Scheme.{u}} 
     [LocallyOfFiniteType f] (fU : U ⟶ V) [LocallyOfFiniteType fU] (j : U ⟶ X)
     [IsOpenImmersion j] (i : V ⟶ S) [IsOpenImmersion i] (h : j ≫ f = fU ≫ i) (u : U)
     (x : f.fiber (i (fU u))) (hx : f.fiberι (i (fU u)) x = j u) :
-    restrictedFiberMap f fU j i h (fU u) (fU.asFiber u) = x := by
+    AlgebraicGeometry.restrictedFiberMap f fU j i h (fU u) (fU.asFiber u) = x := by
   apply (f.fiberι (i (fU u))).isEmbedding.injective
   calc
-    f.fiberι (i (fU u)) (restrictedFiberMap f fU j i h (fU u) (fU.asFiber u))
+    f.fiberι (i (fU u)) (AlgebraicGeometry.restrictedFiberMap f fU j i h (fU u) (fU.asFiber u))
         = j (fU.fiberι (fU u) (fU.asFiber u)) :=
       congrArg (fun q : fU.fiber (fU u) ⟶ X => q (fU.asFiber u))
-        (restrictedFiberMap_fiberι f fU j i h (fU u))
+        (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h (fU u))
     _ = j u := by rw [Scheme.Hom.fiberι_asFiber]
     _ = f.fiberι (i (fU u)) x := hx.symm
 
@@ -228,7 +228,7 @@ end Stacks.Chow
 
 namespace Stacks.Chow
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-!
 ### Flat pullback detects effectivity
@@ -376,7 +376,7 @@ private theorem relativeDimension_eq_add_of_pullbackIso (C : ChowSituation.{u})
     (hbase : h ≫ sY = sT) (e : ℕ) (hrel : AlgebraicGeometry.RelativeDimension h e)
     (i : W ⟶ Y) [IsClosedImmersion i] [IrreducibleSpace W] (y : Y)
     (hy : i.base (genericPoint W) = y) (ι : Z ⟶ T) [IsClosedImmersion ι]
-    (φ : Z ≅ pullback h i) (hφ : φ.hom ≫ pullback.fst h i = ι) (ξ : genericPoints Z) :
+    (φ : Z ≅ Limits.pullback h i) (hφ : φ.hom ≫ pullback.fst h i = ι) (ξ : genericPoints Z) :
     relativeDimension C.dimensionFunction sT (ι.base ξ.val) =
       relativeDimension C.dimensionFunction sY y + (e : ℤ) := by
   -- The two structure morphisms of the inverse image agree.
@@ -388,7 +388,7 @@ private theorem relativeDimension_eq_add_of_pullbackIso (C : ChowSituation.{u})
       _ = (φ.hom ≫ pullback.fst h i) ≫ h ≫ sY := by simp
       _ = ι ≫ sT := by rw [hφ, hbase]
   have hmain := deltaDimension_irreducibleComponent_pullback_snd_comp C sY h e hrel i
-    ⟨closure ({φ.hom.base ξ.val} : Set (pullback h i : Scheme.{u})),
+    ⟨closure ({φ.hom.base ξ.val} : Set (Limits.pullback h i : Scheme.{u})),
         (genericPointsIso φ ξ).property⟩
   rw [deltaDimension_eq_of_isGenericPoint C (pullback.snd h i ≫ i ≫ sY) _ (φ.hom.base ξ.val)
       isGenericPoint_closure,
@@ -553,15 +553,15 @@ theorem isEffectiveFamily_iff_forall_flatPullback {X S : Scheme.{u}} (f : X ⟶ 
     (β : ∀ i, FamilyOfCycles (g i ≫ f) (r + e))
     (hβ : ∀ (i : Idx) (s : S) (x : (g i ≫ f).fiber s),
       (β i s : AlgebraicCycle ((g i ≫ f).fiber s) ℤ) x =
-        (α s : AlgebraicCycle (f.fiber s) ℤ) ((f.fiberMap (g i) s).base x) *
+        (α s : AlgebraicCycle (f.fiber s) ℤ) (((AlgebraicGeometry.Scheme.Hom.fiberMap f (g i) s)).base x) *
           flatPullbackWeight (fieldChowSituation (S.residueField s))
-            ((g i ≫ f).fiberToSpecResidueField s) (f.fiberMap (g i) s)
+            ((g i ≫ f).fiberToSpecResidueField s) ((AlgebraicGeometry.Scheme.Hom.fiberMap f (g i) s))
             ((r : ℤ) + (e : ℤ)) x) :
     IsEffectiveFamily f r α ↔ ∀ i, IsEffectiveFamily (g i ≫ f) (r + e) (β i) :=
-  isEffectiveFamily_iff_forall f α (fun i => g i ≫ f) (fun i s => f.fiberMap (g i) s)
-    (fun i s => f.fiberMap_fiberToSpecResidueField (g i) s)
-    (fun i s => Scheme.Hom.relativeDimension_fiberMap f (g i) s e (hrel i))
-    (fun s x => f.surjective_fiberMap_of_forall_exists g hsurj s x) β hβ
+  isEffectiveFamily_iff_forall f α (fun i => g i ≫ f) (fun i s => (AlgebraicGeometry.Scheme.Hom.fiberMap f (g i) s))
+    (fun i s => (AlgebraicGeometry.Scheme.Hom.fiberMap_fiberToSpecResidueField f (g i) s))
+    (fun i s => AlgebraicGeometry.Scheme.Hom.relativeDimension_fiberMap f (g i) s e (hrel i))
+    (fun s x => (AlgebraicGeometry.Scheme.Hom.surjective_fiberMap_of_forall_exists f g hsurj s x)) β hβ
 
 /-!
 ### Base change detects effectivity

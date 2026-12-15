@@ -60,17 +60,19 @@ between objects with affine underlying schemes which it strictly generalizes.
 * [Stacks Project, Tag 03KY](https://stacks.math.columbia.edu/tag/03KY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SeparationLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- The big fppf category over `S` has binary products: a binary product in a slice is a fibre
 product over the base, and the big fppf category has fibre products by Stacks 021U.
@@ -84,14 +86,14 @@ over the base.** Its structure morphism is a morphism of the site whose target i
 object, and the underlying morphism of schemes is separated because its source is a separated
 scheme. -/
 theorem isSeparatedOver_yoneda_obj (U : BigFppfOver B S hS)
-    (hU : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U)) :
     IsSeparatedOver B S hS (yoneda.obj U) := by
   have hterminal : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hS)))) :=
     IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal
   refine (isSeparatedOver_iff_isSeparated_of_isTerminal B S hS hterminal
     (yoneda.map (Over.homMk U.hom (by simp) : U ⟶ Over.mk (𝟙 (B.obj hS))))).2 ?_
   refine (isSeparated_yoneda_map_iff B S hS _).2 ?_
-  have : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := hU
   infer_instance
 
 /-- **Stacks 03FZ, first assertion.** An étale morphism to an algebraic space from an object of
@@ -101,7 +103,7 @@ theorem isSeparated_of_isEtale_of_scheme_isSeparated
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS)
-    (hU : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X) (_hf : IsEtale B S hS f) :
     IsSeparated B S hS f :=
   isSeparated_of_isSeparatedOver B S hS (isSeparatedOver_yoneda_obj B S hS U hU) f
@@ -115,26 +117,26 @@ theorem isSeparated_scheme_pullback
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS)
-    (hU : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X) (_hf : IsEtale B S hS f) :
-    Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj
       ((hX.diagonal_representable.of_diag f).pullback f)) := by
   set hrep := hX.diagonal_representable.of_diag f
   have hstable : ((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbase : IsSeparated B S hS (yoneda.map (hrep.snd f)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.diagonal)
       (hrep.isPullback f)
       (isSeparated_of_isEtale_of_scheme_isSeparated B S hS X hX U hU f _hf)
   have hproj : _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B S hS).map (hrep.snd f)) :=
     (isSeparated_yoneda_map_iff B S hS _).1 hbase
-  have : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) := hU
   exact ⟨by
     rw [← terminal.comp_from ((BigFppfOver.toScheme B S hS).map (hrep.snd f))]
     infer_instance⟩
@@ -142,3 +144,4 @@ theorem isSeparated_scheme_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

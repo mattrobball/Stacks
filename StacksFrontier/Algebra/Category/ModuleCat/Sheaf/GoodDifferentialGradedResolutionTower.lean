@@ -89,13 +89,15 @@ file reaches `DifferentialGradedGoodResolutionDataConstruction.lean`, which impo
 * [Stacks Project, Tag 0FSG](https://stacks.math.columbia.edu/tag/0FSG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -104,7 +106,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-! ### One step of the tower -/
 
@@ -120,7 +122,7 @@ theorem exists_towerStep {M P : DifferentialGradedModule.{t, m, m} A} (τ : P �
       (RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded Q) ∧
           RelativeTensor.IsKFlat Q) ∧
         i ≫ σ = τ ∧
-          ∀ (n : ℤ) (Z : SheafOfModules.{m} (toRingCat J Osharp))
+          ∀ (n : ℤ) (Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))
             (g : Z ⟶ P.complex.homology n),
             g ≫ HomologicalComplex.homologyMap τ.toHomologicalComplex n = 0 →
               g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0 :=
@@ -158,7 +160,7 @@ theorem exists_flat_quasiIso (M : DifferentialGradedModule.{t, m, m} A) :
       RelativeTensor.IsKFlat p.1}
   have step : ∀ r : Stage, ∃ (r' : Stage) (i : r.val.1 ⟶ r'.val.1),
       i ≫ r'.val.2 = r.val.2 ∧
-        ∀ (n : ℤ) (Z : SheafOfModules.{m} (toRingCat J Osharp))
+        ∀ (n : ℤ) (Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))
           (g : Z ⟶ (r.val.1).complex.homology n),
           g ≫ HomologicalComplex.homologyMap r.val.2.toHomologicalComplex n = 0 →
             g ≫ HomologicalComplex.homologyMap i.toHomologicalComplex n = 0 := by
@@ -185,3 +187,4 @@ theorem exists_flat_quasiIso (M : DifferentialGradedModule.{t, m, m} A) :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

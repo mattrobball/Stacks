@@ -124,16 +124,16 @@ variable {X : Scheme.{u}}
 quasi-coherent module `L`. Over an affine open the sections of `𝓘^n N` are `𝓘(U)^n N(U)`
 (`AlgebraicGeometry.idealPowerSub_obj_affine`), which lie both in `N(U)` and in
 `𝓘(U)^n L(U)`. -/
-lemma idealPowerSub_le_inf (I : X.IdealSheafData) (n : ℕ) {L : X.Modules} (N : L.Submodule)
+lemma _root_.Stacks.AlgebraicGeometry.idealPowerSub_le_inf (I : X.IdealSheafData) (n : ℕ) {L : X.Modules} (N : L.Submodule)
     (hL : L.IsQuasicoherent) (hN : (subMod N).IsQuasicoherent) :
-    idealPowerSub I n N ≤ Stacks.Algebraization.idealPowerMultiple I n L ⊓ N :=
+    Stacks.AlgebraicGeometry.idealPowerSub I n N ≤ Stacks.Algebraization.idealPowerMultiple I n L ⊓ N :=
   Stacks.Algebraization.submodule_le_of_affine _ _ fun U => by
-    have h1 : secs (idealPowerSub I n N) U.val = I.ideal U ^ n • secs N U.val :=
-      idealPowerSub_obj_affine I n N hN U
-    have h2 : secs (Stacks.Algebraization.idealPowerMultiple I n L ⊓ N) U.val =
-        I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(L, U.val)) ⊓ secs N U.val := by
-      rw [secs_inf, secs_idealPowerMultiple I n L hL U]
-    change secs (idealPowerSub I n N) U.val ≤ secs _ U.val
+    have h1 : Stacks.AlgebraicGeometry.secs (Stacks.AlgebraicGeometry.idealPowerSub I n N) U.val = I.ideal U ^ n • Stacks.AlgebraicGeometry.secs N U.val :=
+      Stacks.AlgebraicGeometry.idealPowerSub_obj_affine I n N hN U
+    have h2 : Stacks.AlgebraicGeometry.secs (Stacks.Algebraization.idealPowerMultiple I n L ⊓ N) U.val =
+        I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(L, U.val)) ⊓ Stacks.AlgebraicGeometry.secs N U.val := by
+      rw [Stacks.AlgebraicGeometry.secs_inf, Stacks.AlgebraicGeometry.secs_idealPowerMultiple I n L hL U]
+    change Stacks.AlgebraicGeometry.secs (Stacks.AlgebraicGeometry.idealPowerSub I n N) U.val ≤ Stacks.AlgebraicGeometry.secs _ U.val
     rw [h1, h2]
     exact le_inf (Submodule.smul_mono le_rfl le_top) Submodule.smul_le_right
 
@@ -232,7 +232,7 @@ of [Stacks, Tag 0G2H]: the inclusion of `𝓘^n L ⊓ N` factors through that of
 `n ≥ c`, and `n = m + c` turns `𝓘^{n - c} N` into `𝓘^m N`. -/
 theorem exists_mk₀_submoduleHomOfLE_inf_comp_eq_zero
     [_root_.AlgebraicGeometry.IsNoetherian X] [HasExt.{w} X.Modules] (I : X.IdealSheafData)
-    {L : X.Modules} (N : L.Submodule) (hL : L.IsCoherent) (hN : (subMod N).IsQuasicoherent)
+    {L : X.Modules} (N : L.Submodule) (hL : (Root.SheafOfModules.IsCoherent L)) (hN : (subMod N).IsQuasicoherent)
     {F : X.Modules} {i : ℕ} (θ : Ext.{w} (subMod N) F i) {m : ℕ}
     (hm : (Ext.mk₀ (submoduleι (idealPowerMultiple I m (subMod N)))).comp θ (zero_add i) = 0) :
     ∃ n : ℕ, m ≤ n ∧ (Ext.mk₀ (submoduleHomOfLE (inf_le_right :

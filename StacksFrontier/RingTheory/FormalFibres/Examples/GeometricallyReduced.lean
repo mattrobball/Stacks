@@ -82,23 +82,23 @@ open scoped TensorProduct
 
 universe u v w
 
-private noncomputable def fiberMap
+private noncomputable def _root_.Stacks.fiberMap_private
     (A : Type u) (B : Type v) (C : Type w) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     (p : Ideal A) [p.IsPrime] : p.Fiber B →ₐ[p.ResidueField] p.Fiber C :=
   Algebra.TensorProduct.lTensor p.ResidueField (IsScalarTower.toAlgHom A B C)
 
-private theorem fiberMap_injective
+private theorem _root_.Stacks.fiberMap_injective
     (A : Type u) (B : Type v) (C : Type w) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [Module.FaithfullyFlat B C] (p : Ideal A) [p.IsPrime] :
-    Function.Injective (fiberMap A B C p) := by
+    Function.Injective (Stacks.fiberMap_private A B C p) := by
   let : Algebra B (p.Fiber B) := Algebra.TensorProduct.includeRight.toRingHom.toAlgebra
   intro x y h
   let e := Algebra.IsPushout.cancelBaseChangeAlg A p.ResidueField B (p.Fiber B) C
-  have he : e.symm.toAlgHom.comp (fiberMap A B C p) =
+  have he : e.symm.toAlgHom.comp (Stacks.fiberMap_private A B C p) =
       Algebra.TensorProduct.includeLeft := by
-    simpa [e, fiberMap] using
+    simpa [e, Stacks.fiberMap_private] using
       (Algebra.IsPushout.cancelBaseChange_symm_comp_lTensor A B C p.ResidueField)
   have hleft : x ⊗ₜ[B] (1 : C) = y ⊗ₜ[B] (1 : C) := by
     have hh := congrArg e.symm h
@@ -112,7 +112,7 @@ private theorem fiberMap_injective
     (p.Fiber B)
   simpa using congrArg (TensorProduct.comm B (p.Fiber B) C) hleft
 
-private theorem Algebra.IsGeometricallyReduced.of_faithfullyFlat
+private theorem _root_.Stacks.Algebra.IsGeometricallyReduced.of_faithfullyFlat
     {k A B : Type*} [Field k] [CommRing A] [CommRing B]
     [Algebra k A] [Algebra k B] [Algebra A B] [IsScalarTower k A B]
     [Module.FaithfullyFlat A B] [Algebra.IsGeometricallyReduced k B] :
@@ -120,7 +120,7 @@ private theorem Algebra.IsGeometricallyReduced.of_faithfullyFlat
   Algebra.IsGeometricallyReduced.of_injective
     (IsScalarTower.toAlgHom k A B) (FaithfulSMul.algebraMap_injective A B)
 
-private theorem isReduced_of_geometricallyReduced_localizations
+private theorem _root_.Stacks.isReduced_of_geometricallyReduced_localizations
     (k : Type u) (R : Type v) [Field k] [CommRing R] [Algebra k R]
     (h : ∀ (p : Ideal R) [p.IsPrime],
       Algebra.IsGeometricallyReduced k (Localization.AtPrime p)) : IsReduced R := by
@@ -128,14 +128,14 @@ private theorem isReduced_of_geometricallyReduced_localizations
   have := h p
   exact Algebra.isReduced_of_isGeometricallyReduced k
 
-private theorem geometricReducedness_of_geometricLocalizations
+private theorem _root_.Stacks.geometricReducedness_of_geometricLocalizations
     (k : Type u) (R : Type v) [Field k] [CommRing R] [Algebra k R]
     [IsNoetherianRing R]
     (h : ∀ (p : Ideal R) [p.IsPrime],
       Algebra.IsGeometricallyReduced k (Localization.AtPrime p)) :
     Algebra.IsGeometricallyReduced k R := by
   classical
-  have : IsReduced R := isReduced_of_geometricallyReduced_localizations k R h
+  have : IsReduced R := Stacks.isReduced_of_geometricallyReduced_localizations k R h
   let ι := {p : Ideal R // p ∈ minimalPrimes R}
   have : Finite ι := (minimalPrimes.finite_of_isNoetherianRing R).to_subtype
   let : Fintype ι := Fintype.ofFinite ι
@@ -172,7 +172,7 @@ private theorem geometricReducedness_of_geometricLocalizations
   exact (Algebra.isGeometricallyReduced_field_iff k R).mpr
     (isReduced_of_injective _ hinj)
 
-private theorem geometricReducedness_localizes
+private theorem _root_.Stacks.geometricReducedness_localizes
     (k : Type u) (R : Type v) [Field k] [CommRing R] [Algebra k R]
     [Algebra.IsGeometricallyReduced k R] (p : Ideal R) [p.IsPrime] :
     Algebra.IsGeometricallyReduced k (Localization.AtPrime p) := by
@@ -206,16 +206,16 @@ private theorem geometricReducedness_localizes
       (M.map (Algebra.TensorProduct.includeRight (R := k) (A := L)))
       (L ⊗[k] T) hred)
 
-private theorem geometricReducedness_iff_geometricLocalizations
+private theorem _root_.Stacks.geometricReducedness_iff_geometricLocalizations
     (k : Type u) (R : Type v) [Field k] [CommRing R] [Algebra k R]
     [IsNoetherianRing R] :
     (∀ (p : Ideal R) [p.IsPrime],
       Algebra.IsGeometricallyReduced k (Localization.AtPrime p)) ↔
       Algebra.IsGeometricallyReduced k R :=
-  ⟨geometricReducedness_of_geometricLocalizations k R,
-    fun _ p _ ↦ geometricReducedness_localizes k R p⟩
+  ⟨Stacks.geometricReducedness_of_geometricLocalizations k R,
+    fun _ p _ ↦ Stacks.geometricReducedness_localizes k R p⟩
 
-private theorem geometricReducedness_baseChange_of_allFields
+private theorem _root_.Stacks.geometricReducedness_baseChange_of_allFields
     (k : Type u) (k' : Type v) (R : Type w)
     [Field k] [Field k'] [CommRing R] [Algebra k k'] [Algebra k R]
     (h : ∀ (L : Type v) [Field L] [Algebra k L], IsReduced (L ⊗[k] R)) :
@@ -226,7 +226,7 @@ private theorem geometricReducedness_baseChange_of_allFields
       (Algebra.TensorProduct.cancelBaseChange k k' k' (AlgebraicClosure k') R)
       (AlgEquiv.injective _))
 
-private theorem geometricReducedness_fibers_descend
+private theorem _root_.Stacks.geometricReducedness_fibers_descend
     (A : Type u) (B : Type v) (C : Type w)
     [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
@@ -238,16 +238,16 @@ private theorem geometricReducedness_fibers_descend
       Algebra.IsGeometricallyReduced p.ResidueField (p.Fiber B) := by
   intro p hp
   have := h p
-  exact Algebra.IsGeometricallyReduced.of_injective (fiberMap A B C p)
-    (fiberMap_injective A B C p)
+  exact Algebra.IsGeometricallyReduced.of_injective (Stacks.fiberMap_private A B C p)
+    (Stacks.fiberMap_injective A B C p)
 
 /-- Reducedness after field extension is independent of the universe of the extension. -/
-private theorem isReduced_tensorProduct_field
+private theorem _root_.Stacks.isReduced_tensorProduct_field
     (k : Type u) (K : Type v) (R : Type w)
     [Field k] [Field K] [CommRing R] [Algebra k K] [Algebra k R]
     [Algebra.IsGeometricallyReduced k R] : IsReduced (K ⊗[k] R) := by
   have hsmall : ∀ (L : Type u) [Field L] [Algebra k L], IsReduced (L ⊗[k] R) :=
-    ((Algebra.isGeometricallyReduced_tfae k (ringExpChar k) R
+    ((Stacks.Algebra.isGeometricallyReduced_tfae k (ringExpChar k) R
       (perfectClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 6 5).mp
       ‹Algebra.IsGeometricallyReduced k R›
   suffices IsReduced (R ⊗[k] K) from
@@ -268,17 +268,17 @@ private theorem isReduced_tensorProduct_field
     (Module.Flat.lTensor_preserves_injective_linearMap _
       ((FaithfulSMul.algebraMap_injective T (FractionRing T)).comp e.symm.injective))
 
-private theorem geometricReducedness_baseChange_algebraic
+private theorem _root_.Stacks.geometricReducedness_baseChange_algebraic
     (k : Type u) (k' : Type v) (R : Type w)
     [Field k] [Field k'] [CommRing R] [Algebra k k'] [Algebra k R]
     [Algebra.IsAlgebraic k k']
     (h : Algebra.IsGeometricallyReduced k R) :
     Algebra.IsGeometricallyReduced k' (k' ⊗[k] R) :=
-  geometricReducedness_baseChange_of_allFields k k' R
-    fun L _ _ ↦ isReduced_tensorProduct_field k L R
+  Stacks.geometricReducedness_baseChange_of_allFields k k' R
+    fun L _ _ ↦ Stacks.isReduced_tensorProduct_field k L R
 
 /-- A finite extension of the residue field preserves Noetherianness of a fibre. -/
-theorem isNoetherianRing_finite_extension_fiber
+theorem _root_.Stacks.isNoetherianRing_finite_extension_fiber
     (A : Type u) (C : Type v) [CommRing A] [CommRing C]
     [Algebra A C] [IsNoetherianRing C] (p : Ideal A) [p.IsPrime]
     (K : Type w) [Field K] [Algebra p.ResidueField K]
@@ -293,7 +293,7 @@ theorem isNoetherianRing_finite_extension_fiber
     (Algebra.TensorProduct.comm p.ResidueField (p.Fiber C) K).toRingEquiv
 
 /-- Fibres of a base change of a map with geometrically reduced fibres are reduced. -/
-private theorem isReduced_fiber_baseChange
+private theorem _root_.Stacks.isReduced_fiber_baseChange
     (B : Type u) (C : Type v) (D : Type w)
     [CommRing B] [CommRing C] [CommRing D] [Algebra B C] [Algebra B D]
     (q : Ideal B) [q.IsPrime] (Q : Ideal D) [Q.IsPrime] [Q.LiesOver q]
@@ -306,14 +306,14 @@ private theorem isReduced_fiber_baseChange
       ((Ideal.ResidueField.mapₐ q Q (Algebra.ofId B D)
         (Ideal.over_def Q q)).commutes x).symm
   have : IsReduced (Q.ResidueField ⊗[q.ResidueField] q.Fiber C) :=
-    isReduced_tensorProduct_field q.ResidueField Q.ResidueField (q.Fiber C)
+    Stacks.isReduced_tensorProduct_field q.ResidueField Q.ResidueField (q.Fiber C)
   exact isReduced_of_injective
     ((Algebra.TensorProduct.cancelBaseChange B D D Q.ResidueField C).toRingEquiv.trans
       (Algebra.TensorProduct.cancelBaseChange B q.ResidueField q.ResidueField
         Q.ResidueField C).symm.toRingEquiv) (RingEquiv.injective _)
 
 /-- Reducedness ascends under base change of a flat map with geometrically reduced fibres. -/
-private theorem isReduced_of_flat_geometricFibres_baseChange
+private theorem _root_.Stacks.isReduced_of_flat_geometricFibres_baseChange
     (B : Type u) (C : Type v) (D : Type w)
     [CommRing B] [CommRing C] [CommRing D]
     [Algebra B C] [Algebra B D] [Module.Flat B C]
@@ -321,17 +321,17 @@ private theorem isReduced_of_flat_geometricFibres_baseChange
     (hgeo : ∀ (q : Ideal B) [q.IsPrime],
       Algebra.IsGeometricallyReduced q.ResidueField (q.Fiber C)) :
     IsReduced (D ⊗[B] C) := by
-  apply isReduced_of_flat_of_isReduced_fiber (R := D)
+  apply Stacks.isReduced_of_flat_of_isReduced_fiber (R := D)
   intro Q _
   let q : Ideal B := Q.comap (algebraMap B D)
   have : q.IsPrime := inferInstance
   have : Q.LiesOver q := ⟨rfl⟩
   have : Algebra.IsGeometricallyReduced q.ResidueField (q.Fiber C) := hgeo q
-  exact isReduced_fiber_baseChange B C D q Q
+  exact Stacks.isReduced_fiber_baseChange B C D q Q
 
 /-- Geometrically reduced fibres are preserved by composition of flat maps of Noetherian
 rings. -/
-private theorem geometricReducedness_fibers_comp
+private theorem _root_.Stacks.geometricReducedness_fibers_comp
     (A : Type u) (B : Type v) (C : Type w)
     [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
@@ -342,7 +342,7 @@ private theorem geometricReducedness_fibers_comp
       Algebra.IsGeometricallyReduced q.ResidueField (q.Fiber C))
     (p : Ideal A) [p.IsPrime] :
     Algebra.IsGeometricallyReduced p.ResidueField (p.Fiber C) := by
-  apply ((Algebra.isGeometricallyReduced_tfae p.ResidueField
+  apply ((Stacks.Algebra.isGeometricallyReduced_tfae p.ResidueField
     (ringExpChar p.ResidueField) (p.Fiber C)
     (perfectClosure p.ResidueField (AlgebraicClosure p.ResidueField))
     (AlgebraicClosure p.ResidueField)).out 1 6).mp
@@ -352,9 +352,9 @@ private theorem geometricReducedness_fibers_comp
   have : IsScalarTower A p.ResidueField K :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsNoetherianRing (K ⊗[p.ResidueField] p.Fiber B) :=
-    isNoetherianRing_finite_extension_fiber A B p K
+    Stacks.isNoetherianRing_finite_extension_fiber A B p K
   have : IsNoetherianRing (K ⊗[p.ResidueField] p.Fiber C) :=
-    isNoetherianRing_finite_extension_fiber A C p K
+    Stacks.isNoetherianRing_finite_extension_fiber A C p K
   let eB := Algebra.TensorProduct.cancelBaseChange A p.ResidueField p.ResidueField K B
   let eC := Algebra.TensorProduct.cancelBaseChange A p.ResidueField p.ResidueField K C
   have : IsNoetherianRing (K ⊗[A] B) :=
@@ -374,7 +374,7 @@ private theorem geometricReducedness_fibers_comp
   have : IsNoetherianRing ((B ⊗[A] K) ⊗[B] C) :=
     isNoetherianRing_of_ringEquiv _ eBC.symm
   have : IsReduced ((B ⊗[A] K) ⊗[B] C) :=
-    isReduced_of_flat_geometricFibres_baseChange B C (B ⊗[A] K) hC
+    Stacks.isReduced_of_flat_geometricFibres_baseChange B C (B ⊗[A] K) hC
   have : IsReduced (K ⊗[A] C) := isReduced_of_injective eBC.symm eBC.symm.injective
   exact isReduced_of_injective eC (AlgEquiv.injective _)
 
@@ -382,7 +382,7 @@ private theorem geometricReducedness_fibers_comp
 base change by a finitely generated field extension, detection on local rings, ascent along a
 regular map, faithfully flat descent, and separable algebraic extension of the base field. -/
 @[stacks 0BIW, ega "IV 7.5.3" "(viii) reduced", ega "IV 7.9.7" "partial"]
-public theorem geometricReducedness_satisfies_formalFibre_properties :
+public theorem _root_.Stacks.geometricReducedness_satisfies_formalFibre_properties :
     (∀ (k : Type u) (k' : Type v) (R : Type w) [Field k] [Field k'] [CommRing R]
       [Algebra k k'] [Algebra k R] [Algebra.EssFiniteType k k'] [IsNoetherianRing R],
       Algebra.IsGeometricallyReduced k R →
@@ -400,7 +400,7 @@ public theorem geometricReducedness_satisfies_formalFibre_properties :
       (∀ (p : Ideal A) [p.IsPrime],
         Algebra.IsGeometricallyReduced p.ResidueField (p.Fiber B)) →
       (∀ (q : Ideal B) [q.IsPrime],
-        Algebra.IsGeometricallyRegular q.ResidueField (q.Fiber C)) →
+        Stacks.Algebra.IsGeometricallyRegular q.ResidueField (q.Fiber C)) →
       ∀ (p : Ideal A) [p.IsPrime],
         Algebra.IsGeometricallyReduced p.ResidueField (p.Fiber C)) ∧
     (∀ (A : Type u) (B : Type v) (C : Type w)
@@ -419,17 +419,17 @@ public theorem geometricReducedness_satisfies_formalFibre_properties :
       Algebra.IsGeometricallyReduced k R → Algebra.IsGeometricallyReduced k' R) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro k k' R _ _ _ _ _ _ _ _
-    exact geometricReducedness_baseChange_of_allFields k k' R
-      (fun L _ _ ↦ isReduced_tensorProduct_field k L R)
-  · exact geometricReducedness_iff_geometricLocalizations
+    exact Stacks.geometricReducedness_baseChange_of_allFields k k' R
+      (fun L _ _ ↦ Stacks.isReduced_tensorProduct_field k L R)
+  · exact Stacks.geometricReducedness_iff_geometricLocalizations
   · intro A B C _ _ _ _ _ _ _ _ _ _ _ _ hB hC
-    apply geometricReducedness_fibers_comp A B C hB
+    apply Stacks.geometricReducedness_fibers_comp A B C hB
     intro q _
     have := hC q
-    exact Algebra.isGeometricallyReduced_of_isGeometricallyRegular q.ResidueField (q.Fiber C)
-  · exact geometricReducedness_fibers_descend
+    exact Stacks.Algebra.isGeometricallyReduced_of_isGeometricallyRegular q.ResidueField (q.Fiber C)
+  · exact Stacks.geometricReducedness_fibers_descend
   · intro k k' R _ _ _ _ _ _ _ _ _ h
-    exact (Algebra.isGeometricallyReduced_iff_of_isSeparable k k' R).mp h
+    exact (Stacks.Algebra.isGeometricallyReduced_iff_of_isSeparable k k' R).mp h
 
 end
 

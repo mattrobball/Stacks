@@ -43,10 +43,11 @@ specialised to the polynomial ring `A[F]` and mapped to its completion.
   `S` and the lift `Ẽ` of `qdata` are images of the polynomial families `fPoly`, `SPoly`, `EtPoly`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
-open scoped Matrix
+open _root_.MvPolynomial
+open scoped _root_.Matrix
 
 universe u
 
@@ -405,3 +406,4 @@ end NormalBundle
 end Rig
 
 end
+end Stacks

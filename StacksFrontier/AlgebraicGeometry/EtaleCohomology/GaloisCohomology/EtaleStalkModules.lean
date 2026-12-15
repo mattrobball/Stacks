@@ -90,9 +90,10 @@ this comparison consumes; see that module's documentation for both gaps.
 * [Stacks Project, Tag 04JR](https://stacks.math.columbia.edu/tag/04JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -102,12 +103,12 @@ namespace CategoryTheory
 equivariant map carries an invariant element to an invariant element. -/
 def addInvariantsFunctor (G : Type*) [Monoid G] :
     Action AddCommGrpCat.{w} G ⥤ AddCommGrpCat.{w} where
-  obj M := AddCommGrpCat.of M.addInvariants
+  obj M := AddCommGrpCat.of (_root_.Stacks.CategoryTheory.Action.addInvariants M)
   map {M N} f := AddCommGrpCat.ofHom
     { toFun := fun x => ⟨ConcreteCategory.hom f.hom x.val, fun σ => by
         have h := ConcreteCategory.congr_hom (f.comm σ) x.val
         simp only [ConcreteCategory.comp_apply] at h
-        rw [← h, (M.mem_addInvariants x.val).1 x.property σ]⟩
+        rw [← h, ((_root_.Stacks.CategoryTheory.Action.mem_addInvariants M) x.val).1 x.property σ]⟩
       map_zero' := Subtype.ext (map_zero _)
       map_add' := fun _ _ => Subtype.ext (map_add _ _ _) }
   map_id M := by ext x; rfl
@@ -115,7 +116,7 @@ def addInvariantsFunctor (G : Type*) [Monoid G] :
 
 /-- The invariants functor acts on an invariant element by the underlying equivariant map. -/
 theorem addInvariantsFunctor_map_coe {G : Type*} [Monoid G]
-    {M N : Action AddCommGrpCat.{w} G} (f : M ⟶ N) (x : ↥M.addInvariants) :
+    {M N : Action AddCommGrpCat.{w} G} (f : M ⟶ N) (x : ↥(_root_.Stacks.CategoryTheory.Action.addInvariants M)) :
     (ConcreteCategory.hom ((addInvariantsFunctor.{w} G).map f) x).val =
       ConcreteCategory.hom f.hom x.val := rfl
 
@@ -136,10 +137,11 @@ theorem continuousGModuleEquivContinuousGAddCommGrp_comp_invariants
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **A morphism of abelian étale sheaves carries the germ of a section to the germ of its
 image.**  The stalk is a colimit over the pointed étale neighbourhoods and the germ is a colimit
@@ -159,17 +161,17 @@ theorem abelianEtaleStalkFunctor_map_germ
 
 end Germ
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- Read in the abelian stalk, the additive germ of a global section is its germ at the final
 pointed étale neighbourhood. -/
 theorem etaleGaloisModuleAddEquivStalk_globalSectionAbelianGerm
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v})
-    (t : (F.obj.obj (op (SmallEtale.final B (Spec (.of K)) hK)) : _)) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v})
+    (t : (F.obj.obj (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) : _)) :
     etaleGaloisModuleAddEquivStalk.{u, v} B K hK sbar F
         (etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F t) =
-      abelianEtaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F
+      abelianEtaleStalkGerm.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar F
         (finalPointedNeighborhood B K hK sbar) t := by
   rw [etaleGlobalSectionAbelianGerm_apply.{u, v} B K hK sbar F t]
   exact etaleGaloisModuleAddEquivStalk_germ.{u, v} B K hK sbar F
@@ -178,10 +180,10 @@ theorem etaleGaloisModuleAddEquivStalk_globalSectionAbelianGerm
 /-- **Taking germs at the geometric point, as a natural transformation** from the global sections
 of an abelian étale sheaf over a field to the Galois invariants of its module of Tag 04JQ. -/
 def etaleGlobalSectionsNatTrans :
-    (sheafSections (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
-        (op (SmallEtale.final B (Spec (.of K)) hK)) ⟶
+    (sheafSections (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
+        (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) ⟶
       (abelianEtaleStalkEquivalence.{u, v} B K hK sbar).functor ⋙
-        continuousGAddCommGrpInvariants.{u, max u v}
+        CategoryTheory.continuousGAddCommGrpInvariants.{u, max u v}
           (GeometricPoint.absoluteGaloisGroup sbar) where
   app F := AddCommGrpCat.ofHom
     ((etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F).codRestrict
@@ -192,9 +194,9 @@ def etaleGlobalSectionsNatTrans :
     apply Subtype.ext
     change etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F'
         (ConcreteCategory.hom
-          (((sheafToPresheaf _ _).map φ).app (op (SmallEtale.final B (Spec (.of K)) hK))) t) =
+          (((sheafToPresheaf _ _).map φ).app (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK))) t) =
       ConcreteCategory.hom
-        ((ContinuousGAddCommGrp.forget (GeometricPoint.absoluteGaloisGroup sbar)).map
+        ((CategoryTheory.ContinuousGAddCommGrp.forget (GeometricPoint.absoluteGaloisGroup sbar)).map
           ((abelianEtaleStalkEquivalence.{u, v} B K hK sbar).functor.map φ))
         (etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F t)
     have hnat := NatTrans.naturality_apply
@@ -202,17 +204,17 @@ def etaleGlobalSectionsNatTrans :
       (etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F t)
     refine (etaleGaloisModuleAddEquivStalk.{u, v} B K hK sbar F').injective ?_
     exact (etaleGaloisModuleAddEquivStalk_globalSectionAbelianGerm.{u, v} B K hK sbar F' _).trans
-      (((abelianEtaleStalkFunctor_map_germ.{u, v} B (Spec (.of K)) hK sbar φ
+      (((abelianEtaleStalkFunctor_map_germ.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar φ
             (finalPointedNeighborhood B K hK sbar) t).symm.trans
           (congrArg (ConcreteCategory.hom
-              ((abelianEtaleStalkFunctor.{u, v} B (Spec (.of K)) hK sbar).map φ))
+              ((abelianEtaleStalkFunctor.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK sbar).map φ))
             (etaleGaloisModuleAddEquivStalk_globalSectionAbelianGerm.{u, v}
               B K hK sbar F t).symm)).trans hnat.symm)
 
 /-- The germ comparison is an isomorphism at each abelian sheaf: this is Tag 04JM for the
 underlying sheaf of sets. -/
 instance isIso_etaleGlobalSectionsNatTrans_app
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}) :
     IsIso ((etaleGlobalSectionsNatTrans.{u, v} B K hK sbar).app F) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   exact bijective_etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F
@@ -223,18 +225,18 @@ isomorphic functors to abelian groups, by taking germs at the geometric point. -
 @[stacks 03QU "part (2), as a natural isomorphism of functors, in the abelian-group encoding of \
 discrete Galois modules"]
 def etaleGlobalSectionsIsoInvariants :
-    (sheafSections (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
-        (op (SmallEtale.final B (Spec (.of K)) hK)) ≅
+    (sheafSections (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
+        (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) ≅
       (abelianEtaleStalkEquivalence.{u, v} B K hK sbar).functor ⋙
-        continuousGAddCommGrpInvariants.{u, max u v}
+        CategoryTheory.continuousGAddCommGrpInvariants.{u, max u v}
           (GeometricPoint.absoluteGaloisGroup sbar) :=
   haveI := NatIso.isIso_of_isIso_app (etaleGlobalSectionsNatTrans.{u, v} B K hK sbar)
   asIso (etaleGlobalSectionsNatTrans.{u, v} B K hK sbar)
 
 /-- The functorial comparison of Tag 03QU part (2) is taking germs at the geometric point. -/
 theorem etaleGlobalSectionsIsoInvariants_hom_app_coe
-    (F : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v})
-    (t : (F.obj.obj (op (SmallEtale.final B (Spec (.of K)) hK)) : _)) :
+    (F : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v})
+    (t : (F.obj.obj (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) : _)) :
     (ConcreteCategory.hom ((etaleGlobalSectionsIsoInvariants.{u, v} B K hK sbar).hom.app F)
         t).val = etaleGlobalSectionAbelianGerm.{u, v} B K hK sbar F t := rfl
 
@@ -243,10 +245,10 @@ cohomology.**  Abelian sheaves on the small étale site of the spectrum of a fie
 discrete modules over the absolute Galois group in which Tag 04JR takes its coefficients. -/
 @[sga "4 VIII 2.2" "partial"]
 def etaleContinuousGModuleEquivalence :
-    Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v} ≌
+    Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v} ≌
       ContinuousGModule.{u, max u v} (GeometricPoint.absoluteGaloisGroup sbar) :=
   (abelianEtaleStalkEquivalence.{u, v} B K hK sbar).trans
-    (continuousGModuleEquivContinuousGAddCommGrp.{u, max u v}
+    (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max u v}
       (GeometricPoint.absoluteGaloisGroup sbar)).symm
 
 /-- **Stacks Project, Tag 03QU, part (2), as an isomorphism of functors, in the vocabulary of
@@ -255,8 +257,8 @@ continuous group cohomology.**  Global sections of an abelian étale sheaf over 
 @[stacks 03QU "part (2), as a natural isomorphism of functors, in the coefficient category of \
 continuousGroupCohomology"]
 def etaleGlobalSectionsIsoContinuousGModuleInvariants :
-    (sheafSections (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
-        (op (SmallEtale.final B (Spec (.of K)) hK)) ≅
+    (sheafSections (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}).obj
+        (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) ≅
       (etaleContinuousGModuleEquivalence.{u, v} B K hK sbar).functor ⋙
         continuousGModuleInvariants.{u, max u v}
           (GeometricPoint.absoluteGaloisGroup sbar) :=
@@ -264,9 +266,9 @@ def etaleGlobalSectionsIsoContinuousGModuleInvariants :
     Functor.isoWhiskerLeft (abelianEtaleStalkEquivalence.{u, v} B K hK sbar).functor
         ((Functor.leftUnitor _).symm ≪≫
           Functor.isoWhiskerRight
-            (continuousGModuleEquivContinuousGAddCommGrp.{u, max u v}
+            (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max u v}
               (GeometricPoint.absoluteGaloisGroup sbar)).counitIso.symm
-            (continuousGAddCommGrpInvariants.{u, max u v}
+            (CategoryTheory.continuousGAddCommGrpInvariants.{u, max u v}
               (GeometricPoint.absoluteGaloisGroup sbar)) ≪≫
           Functor.associator _ _ _) ≪≫
       (Functor.associator _ _ _).symm
@@ -279,12 +281,12 @@ abelian-group encoding of discrete Galois modules.  This is
 rewritten as global sections. -/
 @[stacks 03QU "part (2), as an isomorphism of functors on the global sections functor"]
 def etaleGammaIsoGaloisInvariants
-    [HasSheafify (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}] :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v} ≅
+    [HasSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}] :
+    Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v} ≅
       (abelianEtaleStalkEquivalence.{u, v} B K hK sbar).functor ⋙
-        continuousGAddCommGrpInvariants.{u, max u v}
+        CategoryTheory.continuousGAddCommGrpInvariants.{u, max u v}
           (GeometricPoint.absoluteGaloisGroup sbar) :=
-  Sheaf.ΓNatIsoSheafSections _ _ (SmallEtale.finalIsTerminal B (Spec (.of K)) hK) ≪≫
+  Sheaf.ΓNatIsoSheafSections _ _ (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of K)) hK) ≪≫
     etaleGlobalSectionsIsoInvariants.{u, v} B K hK sbar
 
 /-- **Stacks Project, Tag 03QU, part (2), functorially and in the module encoding, for the global
@@ -293,12 +295,12 @@ small étale site of the spectrum of a field is the stalk equivalence of Tag 04J
 functor of `G`-invariants of discrete modules over the absolute Galois group. -/
 @[stacks 03QU "part (2), as an isomorphism of functors with the module invariants"]
 def etaleGammaIsoContinuousGModuleInvariants
-    [HasSheafify (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v}] :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max u v} ≅
+    [HasSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v}] :
+    Sheaf.Γ (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max u v} ≅
       (etaleContinuousGModuleEquivalence.{u, v} B K hK sbar).functor ⋙
         continuousGModuleInvariants.{u, max u v}
           (GeometricPoint.absoluteGaloisGroup sbar) :=
-  Sheaf.ΓNatIsoSheafSections _ _ (SmallEtale.finalIsTerminal B (Spec (.of K)) hK) ≪≫
+  Sheaf.ΓNatIsoSheafSections _ _ (SmallEtale.finalIsTerminal B (AlgebraicGeometry.Spec (.of K)) hK) ≪≫
     etaleGlobalSectionsIsoContinuousGModuleInvariants.{u, v} B K hK sbar
 
 add_to_stacks 04JQ "the stalk equivalence in the coefficient category of continuous group \
@@ -307,3 +309,4 @@ cohomology" AlgebraicGeometry.etaleContinuousGModuleEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

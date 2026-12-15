@@ -97,13 +97,13 @@ public theorem mem_opensOffVanishing (x : (complementZeroLocus A a : Scheme)) :
 /-- Condition (3)(a): the restriction of `F` to `U ∖ V(I)` satisfies Serre's
 condition `(S₁)`, where `U = Spec(A) ∖ V(𝔞)`. -/
 public def IsSerreOneOffVanishing : Prop :=
-  SheafHasPropertySk (opensOffVanishing A I a).toScheme
+  AlgebraicGeometry.SheafHasPropertySk (opensOffVanishing A I a).toScheme
     ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj F) 1
 
 /-- Condition (3)(b): the dimension of `V(𝔞)` is at most `2`, in the sense that some dimension
 function on `Spec(A)` takes values on `V(𝔞)` whose maximum and minimum differ by at most `2`. -/
 public def VanishingLocusDimensionAtMostTwo : Prop :=
-  ∃ δ : DimensionFunction (PrimeSpectrum A),
+  ∃ δ : TopologicalSpace.DimensionFunction (PrimeSpectrum A),
     ∀ x z : PrimeSpectrum A, a ≤ x.asIdeal → a ≤ z.asIdeal → δ x ≤ δ z + 2
 
 /-- Condition (2): let `x` be an associated point of `F` whose prime does not
@@ -139,7 +139,7 @@ public structure FormalSectionsHypotheses [IsNoetherianRing A] : Prop where
 @[stacks 0EIF "REDUCED, not proved: the conclusion holds exactly when every formal section is \
 realized on one neighbourhood. Injectivity is proved outright here; the realization half is NOT \
 proved and NOT assumed — it is the right-hand side of this equivalence. See the coverage note"]
-public theorem isIso_comparisonMap_iff_realized [IsNoetherianRing A] [F.IsCoherent] :
+public theorem isIso_comparisonMap_iff_realized [IsNoetherianRing A] [(Root.SheafOfModules.IsCoherent F)] :
     IsIso (comparisonMap A I a F) ↔
       ∀ s : ToType (limit (formalSections A I a F)),
         ∃ (V : OpensNearVanishing A I a) (t : ToType ((sectionsNearVanishing A I a F).obj V)),

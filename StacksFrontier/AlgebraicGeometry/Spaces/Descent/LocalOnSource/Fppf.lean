@@ -47,15 +47,17 @@ than found by instance synthesis.
 * [Stacks Project, Tag 06EW](https://stacks.math.columbia.edu/tag/06EW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06EV.** Being locally of finite presentation, for a morphism of algebraic spaces
 over `S`, is local on the source for the fppf topology. -/
@@ -66,7 +68,7 @@ instance isLocallyOfFinitePresentation_isLocalAtSource_fppf :
         IsLocallyOfFinitePresentation B S hS f.hom)
       (Topology.fppf.precoverage.{u, v} B S hS) := by
   let : MorphismProperty.IsLocalAtSource
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (Topology.schemePrecoverage .fppf) := locallyOfFinitePresentation_isLocalAtSource
   exact Topology.isLocalAtSource_of_schemes B S hS .fppf
     (Topology.hasCoveringStability_fppf B S hS) _
@@ -75,3 +77,4 @@ instance isLocallyOfFinitePresentation_isLocalAtSource_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -90,14 +90,14 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 section Exact
 
@@ -196,8 +196,8 @@ end Exact
 
 section Descent
 
-variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
-  (hf : SheafOfModules.IsFlatMapULift.{w, w, w} (StacksPullbackFactorization.auxHomH f).fSharp)
+variable (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+  (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{w, w, w} (StacksPullbackFactorization.auxHomH f).fSharp)
 
 include hmos hf
 
@@ -228,7 +228,7 @@ theorem isIso_derivedUnit_app_of_isIso_homology :
   intro K hK hH
   obtain ⟨a, hGE⟩ := hK
   refine exists_isTriangulated_adjunction f ?_
-  exact NatTrans.isIso_app_of_isGE (derivedPullbackPushforwardAdjunctionOfExact f).unit
+  exact CategoryTheory.NatTrans.isIso_app_of_isGE (derivedPullbackPushforwardAdjunctionOfExact f).unit
     (fun _ _ h ↦ h)
     (fun L m h ↦ isGE_derivedPushforward_obj f _ m (isGE_derivedPullback_obj f L m h)) K a hGE hH
 
@@ -258,7 +258,7 @@ theorem isIso_derivedCounit_app_of_isIso_homology :
   intro K hK hH
   obtain ⟨a, hGE⟩ := hK
   refine exists_isTriangulated_adjunction f ?_
-  exact NatTrans.isIso_app_of_isGE (derivedPullbackPushforwardAdjunctionOfExact f).counit
+  exact CategoryTheory.NatTrans.isIso_app_of_isGE (derivedPullbackPushforwardAdjunctionOfExact f).counit
     (fun L m h ↦ isGE_derivedPullback_obj f _ m (isGE_derivedPushforward_obj f L m h))
     (fun _ _ h ↦ h) K a hGE hH
 

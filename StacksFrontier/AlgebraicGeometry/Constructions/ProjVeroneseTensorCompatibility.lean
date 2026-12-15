@@ -198,10 +198,10 @@ public def veroneseTensorSheafMap (d : ℕ) (hd : 0 < d) :
       (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)
     letI := tensorGrading_gradedSMul (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)
-    ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
         (tensorGrading (S := veroneseSubring 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)) ⟶
-      ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) := by
   letI := veroneseGradingGradedRing 𝒮 d hd
   letI := tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
@@ -254,10 +254,10 @@ public def veroneseTensorSquareLeft (d : ℕ) (hd : 0 < d) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))) ⟶
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))) ⟶
       (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d)) := by
   letI := veroneseGradingGradedRing 𝒮 d hd
   letI := tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
@@ -277,10 +277,10 @@ public def veroneseTensorSquareRight (d : ℕ) (hd : 0 < d) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))) ⟶
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))) ⟶
       (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d)) := by
   letI := veroneseGradingGradedRing 𝒮 d hd
   letI := tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
@@ -295,20 +295,20 @@ public def veroneseTensorSquareRight (d : ℕ) (hd : 0 < d) :
   exact ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
       (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩)).map
-      (X := (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨,
-        ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))
+      (X := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨,
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))
       (Y := ((Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d)),
         (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒩 d))))
       ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom,
         (associatedModuleSheafVeroneseIso 𝒮 𝒩 d hd).hom)) ≫
     (veronesePullbackTensorIso 𝒮 d hd
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d))
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒩 d))).inv ≫
     (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).map
       (associatedModuleSheafTensorMap (veroneseGrading 𝒮 d)
@@ -366,27 +366,27 @@ left edge both describe exactly these values. -/
 public theorem veroneseTensorCompatibility_iff_tmul (d : ℕ) (hd : 0 < d) :
     VeroneseTensorCompatibility 𝒮 𝒨 𝒩 d hd ↔
       ∀ (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
-        (x : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj U)
-        (y : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩).val.obj U),
+        (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj U)
+        (y : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩).val.obj U),
         ((veroneseTensorSquareLeft 𝒮 𝒨 𝒩 d hd).val.app U).hom
             (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
               (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
               (x ⊗ₜ[(_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf.obj U] y)) =
           ((veroneseTensorSquareRight 𝒮 𝒨 𝒩 d hd).val.app U).hom
             (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
               (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
               (x ⊗ₜ[(_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf.obj U] y)) := by
   constructor
   · intro h U x y
     exact congrArg (fun φ => (φ.val.app U).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
         (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩) U
         (x ⊗ₜ[(_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf.obj U] y))) h
   · intro h
     exact Stacks.SheafOfModules.TensorStalkRingedSpace.hom_ext_toTensorSheafSection
@@ -397,7 +397,7 @@ public theorem veroneseTensorCompatibility_iff_tmul (d : ℕ) (hd : 0 < d) :
 /-- Restriction of a pure tensor inside the *presheaf* tensor product: the restriction maps of
 `presheafTensor` are the tensor product of the restriction maps of the two factors. -/
 public theorem presheafTensor_map_tmul (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    (F G : SheafOfModules.{u} (_root_.structureSheafRing X))
+    (F G : SheafOfModules.{u} (structureSheafRing X))
     {U V : Opens X.carrier} (hUV : V ≤ U)
     (x : F.val.obj (op U)) (y : G.val.obj (op U)) :
     (((PresheafOfModules.tensorObj (O := (X).presheaf) (F.val) (G.val))).map
@@ -412,7 +412,7 @@ sheafified tensor product that `toTensorSheafSection` attaches to `x ⊗ y` rest
 attached to the pure tensor of the restrictions, because `toTensorSheafSection` is a component of
 the sheafification unit and hence natural. -/
 public theorem toTensorSheafSection_restrict (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    (F G : SheafOfModules.{u} (_root_.structureSheafRing X))
+    (F G : SheafOfModules.{u} (structureSheafRing X))
     {U V : Opens X.carrier} (hUV : V ≤ U)
     (x : F.val.obj (op U)) (y : G.val.obj (op U)) :
     (((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨((X)).presheaf,
@@ -449,7 +449,7 @@ objects carry enough `letI`-bound instances that elaborating this argument at th
 heartbeat allowance of a single declaration. -/
 public theorem tensorSheaf_hom_ext_onBasis_tmul
     (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    (F G T : SheafOfModules.{u} (_root_.structureSheafRing X))
+    (F G T : SheafOfModules.{u} (structureSheafRing X))
     (p q : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨((X)).presheaf,
         ((X)).IsSheaf⟩).obj (F)).obj (G)) ⟶ T)
     {ι : Type*} (W : ι → Opens X.carrier) (hW : Opens.IsBasis (Set.range W))
@@ -495,16 +495,16 @@ public theorem associatedModuleSheafVeroneseIso_hom_standardOpen
     let U := Proj.basicOpen (veroneseGrading 𝒮 d) vf
     let V := Proj.basicOpen 𝒮 f
     let h : i.hom ⁻¹ᵁ U = V := veroneseProjIso_basicOpen 𝒮 d hd f he hf
-    let N := ProjectiveSpectrum.Proj.associatedModuleSheaf
+    let N := AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf
       (veroneseGrading 𝒮 d) (veroneseModuleGrading 𝒮 𝒨 d)
-    let s := (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+    let s := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
       (veroneseGrading 𝒮 d) (veroneseModuleGrading 𝒮 𝒨 d)
       (show vf ∈ veroneseGrading 𝒮 d e from by
         change f ^ d ∈ 𝒮 (e * d)
         rw [mul_comm e d]
         simpa only [nsmul_eq_mul, Nat.cast_id] using SetLike.pow_mem_graded d hf) he).symm z
     ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom.val.app (.op V))
-        ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
           (veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd z)) =
       h ▸ ((Scheme.Modules.pullbackPushforwardAdjunction i.hom).unit.app N).val.app
         (.op U) s := by
@@ -514,7 +514,7 @@ public theorem associatedModuleSheafVeroneseIso_hom_standardOpen
   exact (congrArg
       (fun t => ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom.val.app
         (.op (Proj.basicOpen 𝒮 f))) t)
-      ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨
           hf he).symm_apply_eq.mpr
         (associatedModuleSheafVeroneseIso_standardOpen 𝒮 𝒨 d hd f he hf z).symm)).trans
     (moduleSheafIso_hom_app_inv_app (associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd) _)
@@ -578,7 +578,7 @@ public theorem exists_degreeZeroFraction {A : Type u} {P : Type u} {ς : Type*} 
     [SetLike.GradedSMul 𝒜 ℒ] (f : A) {c : ℕ} (hf : f ∈ 𝒜 c)
     (z : GradedModuleDegreeZeroLocalization 𝒜 ℒ f) :
     ∃ (n : ℕ) (m : P) (hm : m ∈ ℒ (n • (c : ℤ))),
-      z = ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n m hm := by
+      z = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n m hm := by
   obtain ⟨n, m, hm, hz⟩ :=
     (mem_gradedModuleDegreeZeroLocalization_iff 𝒜 ℒ f c hf z.val).mp z.property
   exact ⟨n, m, hm, Subtype.ext hz⟩
@@ -629,7 +629,7 @@ public theorem modulesPullbackUnit_naturality {X Y : Scheme.{u}} (g : X ⟶ Y)
 assertion (1) lands in `h ▸ (pullback unit)` for `h : i⁻¹ D₊(f ᵈ) = D₊(f)`, while Tag 01CD is
 described over `i⁻¹ D₊(f ᵈ)`; moving the pure tensor of two such sections across `h` is this. -/
 public theorem toTensorSheafSection_cast (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    (F G : SheafOfModules.{u} (_root_.structureSheafRing X))
+    (F G : SheafOfModules.{u} (structureSheafRing X))
     {W V : Opens X.carrier} (hWV : W = V)
     (a : F.val.obj (op W)) (b : G.val.obj (op W)) :
     Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X F G (op V)
@@ -656,12 +656,12 @@ public theorem veroneseTensorSheafMap_standardOpen (d : ℕ) (hd : 0 < d) (f : S
     letI := tensorGrading_gradedSMul (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)
     ∀ hvf : veronesePower 𝒮 d f hf ∈ veroneseGrading 𝒮 d k,
-    ∀ s : (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    ∀ s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (tensorGrading (S := veroneseSubring 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d))).val.obj
           (op (ProjectiveSpectrum.basicOpen (veroneseGrading 𝒮 d)
             (veronesePower 𝒮 d f hf))),
-    ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf he
           ((veroneseTensorSheafMap 𝒮 𝒨 𝒩 d hd).val.app _ s) :
         GradedModuleDegreeZeroLocalization (veroneseGrading 𝒮 d)
@@ -671,7 +671,7 @@ public theorem veroneseTensorSheafMap_standardOpen (d : ℕ) (hd : 0 < d) (f : S
             (veroneseSubmodule 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d)) =
       LocalizedModule.map (Submonoid.powers (veronesePower 𝒮 d f hf))
         (veroneseTensorMap 𝒮 𝒨 𝒩 d)
-        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
           (tensorGrading (S := veroneseSubring 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)) hvf he s :
           GradedModuleDegreeZeroLocalization (veroneseGrading 𝒮 d)
@@ -717,9 +717,9 @@ public theorem veroneseModuleAwayEquiv_degreeZeroFraction (d : ℕ) (hd : 0 < d)
     letI := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
     ∀ hvf : veronesePower 𝒮 d f hf ∈ veroneseGrading 𝒮 d e,
     veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd
-        (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 𝒨 d) hvf p mb hmb) =
-      ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
         (mem_of_mem_veroneseModuleGrading 𝒮 𝒨 d p e hmb) := by
   let := veroneseGradingGradedRing 𝒮 d hd
   let := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
@@ -736,8 +736,8 @@ public theorem veroneseTensorSquareLeft_app (d : ℕ) (hd : 0 < d)
     (z : ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)))).val.obj U) :
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)))).val.obj U) :
     letI := veroneseGradingGradedRing 𝒮 d hd
     letI := tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
     letI := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 𝒩
@@ -755,8 +755,8 @@ public theorem veroneseTensorSquareRight_app (d : ℕ) (hd : 0 < d)
     (z : ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
         (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
-        ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)))).val.obj U) :
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)))).val.obj U) :
     letI := veroneseGradingGradedRing 𝒮 d hd
     letI := tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
     letI := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 𝒩
@@ -773,20 +773,20 @@ public theorem veroneseTensorSquareRight_app (d : ℕ) (hd : 0 < d)
                 (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d) ≫
               veroneseTensorSheafMap 𝒮 𝒨 𝒩 d hd)).val.app U).hom
         (((veronesePullbackTensorIso 𝒮 d hd
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒨 d))
-              (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒩 d))).inv.val.app U).hom
           (((((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
               ⟨(((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
               (((_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩)).map
-      (X := (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨,
-        ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))
+      (X := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨,
+        AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩))
       (Y := ((Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d)),
         (Scheme.Modules.pullback (veroneseProjIso 𝒮 d hd).hom).obj
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒩 d))))
       ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom,
         (associatedModuleSheafVeroneseIso 𝒮 𝒩 d hd).hom))).val.app U).hom z)) :=
@@ -809,24 +809,24 @@ public theorem associatedModuleSheafVeroneseIso_hom_degreeZeroFraction (d : ℕ)
     letI := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
     ∀ hvf : veronesePower 𝒮 d f hf ∈ veroneseGrading 𝒮 d e,
     ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom.val.app (op (Proj.basicOpen 𝒮 f)))
-        ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
-          (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
             (mem_of_mem_veroneseModuleGrading 𝒮 𝒨 d p e hmb))) =
       veroneseProjIso_basicOpen 𝒮 d hd f he hf ▸
         Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d))
           (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 𝒨 d) hvf he).symm
-            (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 𝒨 d) hvf p mb hmb)) := by
   let := veroneseGradingGradedRing 𝒮 d hd
   let := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
   intro hvf
   refine Eq.trans (congrArg (fun t => ((associatedModuleSheafVeroneseIso 𝒮 𝒨 d hd).hom.val.app
         (op (Proj.basicOpen 𝒮 f)))
-      ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm t))
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm t))
     (veroneseModuleAwayEquiv_degreeZeroFraction 𝒮 𝒨 d hd f hf p mb hmb hvf).symm) ?_
   exact associatedModuleSheafVeroneseIso_hom_standardOpen 𝒮 𝒨 d hd f he hf _
 
@@ -839,8 +839,8 @@ public theorem degreeZeroFraction_congr {A : Type u} {P : Type u} {ς : Type*} {
     [SetLike.GradedSMul 𝒜 ℒ] {f : A} {c : ℕ} (hf : f ∈ 𝒜 c) {n n' : ℕ} {m m' : P}
     (hn : n = n') (hm : m = m')
     (h1 : m ∈ ℒ (n • (c : ℤ))) (h2 : m' ∈ ℒ (n' • (c : ℤ))) :
-    ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n m h1 =
-      ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n' m' h2 := by
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n m h1 =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 ℒ hf n' m' h2 := by
   subst hn
   subst hm
   rfl
@@ -873,23 +873,23 @@ public theorem veroneseTensorSquareLeft_standardOpen (d : ℕ) (hd : 0 < d) (f :
     ((veroneseTensorSquareLeft 𝒮 𝒨 𝒩 d hd).val.app (op (Proj.basicOpen 𝒮 f))).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
           (op (Proj.basicOpen 𝒮 f))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
                 (mem_of_mem_veroneseModuleGrading 𝒮 𝒨 d p e hmb)) ⊗ₜ
-            (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf (q * d) (nb : N)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf he).symm
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf (q * d) (nb : N)
                 (mem_of_mem_veroneseModuleGrading 𝒮 𝒩 d q e hnb)))) =
       veroneseProjIso_basicOpen 𝒮 d hd f he hf ▸
         Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d))
           (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf he).symm
-            (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf (p + q)
               (veroneseTensorMap 𝒮 𝒨 𝒩 d (mb ⊗ₜ[veroneseSubring 𝒮 d] nb))
               (veroneseTensorMap_mem_veroneseModuleGrading 𝒮 𝒨 𝒩 d ((p + q) • (e : ℤ))
@@ -916,7 +916,7 @@ public theorem veroneseTensorSquareLeft_standardOpen (d : ℕ) (hd : 0 < d) (f :
         (nb : N) (mem_of_mem_veroneseModuleGrading 𝒮 𝒩 d q e hnb))) ?_
   refine Eq.trans (congrArg (fun t => ((associatedModuleSheafVeroneseIso 𝒮
         (tensorGrading (S := S) 𝒨 𝒩) d hd).hom.val.app (op (Proj.basicOpen 𝒮 f))).hom
-        ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮
           (tensorGrading (S := S) 𝒨 𝒩) hf he).symm t))
       (degreeZeroFraction_congr 𝒮 (tensorGrading (S := S) 𝒨 𝒩) hf (add_mul p q d).symm
         (veroneseTensorMap_tmul 𝒮 𝒨 𝒩 d mb nb).symm
@@ -987,7 +987,7 @@ exhausts the heartbeat allowance of a single declaration. The Veronese instance 
 applied to the two halves of `associatedModuleSheafVeroneseIso_hom_degreeZeroFraction`. -/
 public theorem tensorSheafMap_app_toTensorSheafSection_cast
     (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
-    (F G F' G' : SheafOfModules.{u} (_root_.structureSheafRing X))
+    (F G F' G' : SheafOfModules.{u} (structureSheafRing X))
     (φ : F ⟶ F') (ψ : G ⟶ G') {W V : Opens X.carrier} (h : W = V)
     (x : F.val.obj (op V)) (y : G.val.obj (op V))
     (a : F'.val.obj (op W)) (b : G'.val.obj (op W))
@@ -1037,15 +1037,15 @@ public theorem veroneseTensorSheafMap_degreeZeroFraction (d : ℕ) (hd : 0 < d) 
       (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d) (k • (e : ℤ)),
     ((veroneseTensorSheafMap 𝒮 𝒨 𝒩 d hd).val.app
           (op (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)))).hom
-        ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
             (tensorGrading (S := veroneseSubring 𝒮 d)
               (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)) hvf he).symm
-          (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
             (tensorGrading (S := veroneseSubring 𝒮 d)
               (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d)) hvf k w hw)) =
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf he).symm
-        (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf k
           (veroneseTensorMap 𝒮 𝒨 𝒩 d w)
           (veroneseTensorMap_mem_veroneseModuleGrading 𝒮 𝒨 𝒩 d (k • (e : ℤ)) w hw)) := by
@@ -1090,22 +1090,22 @@ public theorem veroneseTensorUpstairs_standardOpen (d : ℕ) (hd : 0 < d) (f : S
           (op (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)))).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (_root_.AlgebraicGeometry.Proj (veroneseGrading 𝒮 d)).toRingedSpace
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒨 d))
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 𝒩 d))
           (op (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒨 d) hvf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒨 d) hvf p mb hmb) ⊗ₜ
-            (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒩 d) hvf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
                 (veroneseModuleGrading 𝒮 𝒩 d) hvf q nb hnb))) =
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf he).symm
-        (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf (p + q)
           (veroneseTensorMap 𝒮 𝒨 𝒩 d (mb ⊗ₜ[veroneseSubring 𝒮 d] nb))
           (veroneseTensorMap_mem_veroneseModuleGrading 𝒮 𝒨 𝒩 d ((p + q) • (e : ℤ))
@@ -1160,23 +1160,23 @@ public theorem veroneseTensorSquareRight_standardOpen (d : ℕ) (hd : 0 < d) (f 
     ((veroneseTensorSquareRight 𝒮 𝒨 𝒩 d hd).val.app (op (Proj.basicOpen 𝒮 f))).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
           (op (Proj.basicOpen 𝒮 f))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
                 (mem_of_mem_veroneseModuleGrading 𝒮 𝒨 d p e hmb)) ⊗ₜ
-            (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf he).symm
-              (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf (q * d) (nb : N)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf he).symm
+              (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf (q * d) (nb : N)
                 (mem_of_mem_veroneseModuleGrading 𝒮 𝒩 d q e hnb)))) =
       veroneseProjIso_basicOpen 𝒮 d hd f he hf ▸
         Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
             (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d))
           (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf))
-          ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
+          ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf he).symm
-            (ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (veroneseGrading 𝒮 d)
               (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d) hvf (p + q)
               (veroneseTensorMap 𝒮 𝒨 𝒩 d (mb ⊗ₜ[veroneseSubring 𝒮 d] nb))
               (veroneseTensorMap_mem_veroneseModuleGrading 𝒮 𝒨 𝒩 d ((p + q) • (e : ℤ))
@@ -1202,9 +1202,9 @@ public theorem veroneseTensorSquareRight_standardOpen (d : ℕ) (hd : 0 < d) (f 
                 (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d) ≫
               veroneseTensorSheafMap 𝒮 𝒨 𝒩 d hd)).val.app (op (Proj.basicOpen 𝒮 f))).hom
         (((veronesePullbackTensorIso 𝒮 d hd
-                (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+                (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
                   (veroneseModuleGrading 𝒮 𝒨 d))
-                (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+                (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
                   (veroneseModuleGrading 𝒮 𝒩 d))).inv.val.app
             (op (Proj.basicOpen 𝒮 f))).hom w))
     (tensorSheafMap_app_toTensorSheafSection_cast
@@ -1216,11 +1216,11 @@ public theorem veroneseTensorSquareRight_standardOpen (d : ℕ) (hd : 0 < d) (f 
       (associatedModuleSheafVeroneseIso_hom_degreeZeroFraction 𝒮 𝒩 d hd f he hf q nb hnb
         hvf))) ?_
   refine (pullbackMap_schemePullbackTensorIso_inv_cast (veroneseProjIso 𝒮 d hd).hom
-    (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒨 d))
-    (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 𝒩 d))
-    (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
       (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d))
     (associatedModuleSheafTensorMap (veroneseGrading 𝒮 d)
         (veroneseModuleGrading 𝒮 𝒨 d) (veroneseModuleGrading 𝒮 𝒩 d) ≫
@@ -1229,7 +1229,7 @@ public theorem veroneseTensorSquareRight_standardOpen (d : ℕ) (hd : 0 < d) (f 
     (veroneseProjIso_basicOpen 𝒮 d hd f he hf) _ _).trans ?_
   exact congrArg (fun t => veroneseProjIso_basicOpen 𝒮 d hd f he hf ▸
       Stacks.Tag01VSPullbackTensor.modulesPullbackUnit (veroneseProjIso 𝒮 d hd).hom
-        (ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf (veroneseGrading 𝒮 d)
           (veroneseModuleGrading 𝒮 (tensorGrading (S := S) 𝒨 𝒩) d))
         (Proj.basicOpen (veroneseGrading 𝒮 d) (veronesePower 𝒮 d f hf)) t)
     (veroneseTensorUpstairs_standardOpen 𝒮 𝒨 𝒩 d hd f he hf p q mb hmb nb hnb hvf)
@@ -1240,12 +1240,12 @@ public theorem veroneseTensorSquareRight_standardOpen (d : ℕ) (hd : 0 < d) (f 
 whose numerator `m` lies in `M⁽ᵈ⁾` with Veronese-degree `p`. -/
 private theorem exists_eq_symm_degreeZeroFraction (d : ℕ) (hd : 0 < d) (f : S) {e : ℕ}
     (he : 0 < e) (hf : f ∈ 𝒮 e)
-    (x : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
       (op (Proj.basicOpen 𝒮 f))) :
     ∃ (p : ℕ) (mb : veroneseSubmodule 𝒮 𝒨 d)
       (hmb : mb ∈ veroneseModuleGrading 𝒮 𝒨 d (p • (e : ℤ))),
-      x = (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
-        (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
+      x = (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf (p * d) (mb : M)
           (mem_of_mem_veroneseModuleGrading 𝒮 𝒨 d p e hmb)) := by
   let := veroneseGradingGradedRing 𝒮 d hd
   let := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd
@@ -1253,11 +1253,11 @@ private theorem exists_eq_symm_degreeZeroFraction (d : ℕ) (hd : 0 < d) (f : S)
   obtain ⟨p, mb, hmb, hz⟩ := exists_degreeZeroFraction (veroneseGrading 𝒮 d)
     (veroneseModuleGrading 𝒮 𝒨 d) (veronesePower 𝒮 d f hf) hvf
     ((veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd).symm
-      (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he x))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he x))
   refine ⟨p, mb, hmb, ?_⟩
-  exact ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
+  exact ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
         𝒮 𝒨 hf he).symm_apply_apply x).symm.trans
-      (congrArg (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
+      (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf he).symm
         ((((veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd).apply_symm_apply _).symm.trans
             (congrArg (veroneseModuleAwayEquiv 𝒮 d 𝒨 f hf hd) hz)).trans
           (veroneseModuleAwayEquiv_degreeZeroFraction 𝒮 𝒨 d hd f hf p mb hmb hvf)))
@@ -1270,21 +1270,21 @@ numerator in `M⁽ᵈ⁾` and its exponent in `dℕ`; so the two chart computati
 they return the same value. -/
 public theorem veroneseTensorCompatibility_chart (d : ℕ) (hd : 0 < d) (f : S) {e : ℕ}
     (he : 0 < e) (hf : f ∈ 𝒮 e)
-    (x : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨).val.obj
       (op (Proj.basicOpen 𝒮 f)))
-    (y : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩).val.obj
+    (y : (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩).val.obj
       (op (Proj.basicOpen 𝒮 f))) :
     ((veroneseTensorSquareLeft 𝒮 𝒨 𝒩 d hd).val.app (op (Proj.basicOpen 𝒮 f))).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
           (op (Proj.basicOpen 𝒮 f)) (x ⊗ₜ y)) =
       ((veroneseTensorSquareRight 𝒮 𝒨 𝒩 d hd).val.app (op (Proj.basicOpen 𝒮 f))).hom
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
           (_root_.AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
-          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒩)
           (op (Proj.basicOpen 𝒮 f)) (x ⊗ₜ y)) := by
   let := veroneseGradingGradedRing 𝒮 d hd
   let := veroneseModuleGradingDecomposition 𝒮 𝒨 d hd

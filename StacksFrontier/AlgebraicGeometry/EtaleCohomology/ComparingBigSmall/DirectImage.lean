@@ -40,11 +40,13 @@ category of `S` followed by pullback along `f`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w w' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -119,3 +121,4 @@ public noncomputable def bigEtaleRestrictionPushforwardIso :
   (bigSmallEtalePushforwardCommIso B T S f).symm
 
 end AlgebraicGeometry
+end Stacks

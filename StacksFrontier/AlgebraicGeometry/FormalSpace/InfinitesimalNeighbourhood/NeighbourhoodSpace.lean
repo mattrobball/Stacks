@@ -33,17 +33,19 @@ stages `Spec(A/𝔞)` are reduced, so `W_0` is a reduction of `W`.
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe w u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable {W Wred : FppfSheaf B S hS} (i : Wred ⟶ W)
 
@@ -72,7 +74,7 @@ private theorem range_comp_of_isIso {C : Type*} [Category C] {F G H : C ⥤ Type
 
 /-- Relative representability by `uliftYoneda` of the pullback of a property along `toScheme`
 respects isomorphisms. -/
-private theorem respectsIso_relative_uliftYoneda_inverseImage (P : MorphismProperty Scheme.{u}) :
+private theorem respectsIso_relative_uliftYoneda_inverseImage (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     (MorphismProperty.relative uliftYoneda.{u + 1}
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS))).RespectsIso :=
   (MorphismProperty.relative_isStableUnderBaseChange (F := uliftYoneda.{u + 1})
@@ -86,9 +88,9 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
     Space.IsRepresentableThickeningULift.{u + 1} B S hS (reductionNeighbourhoodι i k).hom ∧
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS (reductionNeighbourhoodSheaf i k).obj ∧
       (k = 0 → Space.HasEtaleLocalPropertyULift.{u + 1} B S hS
-        (reductionNeighbourhoodSheaf i k).obj (fun T : Scheme.{u} => IsReduced T)) ∧
+        (reductionNeighbourhoodSheaf i k).obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) ∧
       Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (reductionNeighbourhoodSheaf i k).obj
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
   classical
   let J := BigFppfOver.topology B S hS
   obtain ⟨I, c, hcover⟩ := exists_presentedEtaleCharts hW
@@ -106,7 +108,7 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
     (sheafificationIso (Rsp j)).hom ≫ stageIncl (c j).system ((c j).powStage k)
   have hjj (j : I) : Space.IsRepresentableThickeningULift.{u + 1} B S hS (jj j).hom := by
     have := respectsIso_relative_uliftYoneda_inverseImage (B := B) (S := S) (hS := hS)
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     exact MorphismProperty.RespectsIso.precomp _ (sheafificationIso (Rsp j)).hom.hom _
       (isRepresentableThickeningULift_stageIncl (c j).weaklyAdmissible (c j).system _)
   have hjjmono (j : I) : Mono (jj j).hom :=
@@ -155,8 +157,8 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
       rw [hz']
       exact hxy.symm
     · rw [NatTrans.naturality_apply, hz']
-  have hcoverR : Sheaf.IsLocallySurjective (Sigma.desc kk) := by
-    refine (Sheaf.isLocallySurjective_sigmaDesc_iff kk).2 fun T x => ?_
+  have hcoverR : Sheaf.IsLocallySurjective (Limits.Sigma.desc kk) := by
+    refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff kk).2 fun T x => ?_
     have hx : x.val ∈ ((⨆ j, Subfunctor.range (jj j ≫ f j).hom).sheafify J).obj (op T) :=
       heq ▸ x.property
     refine ⟨_, hx, fun V g hg => ?_⟩
@@ -169,18 +171,18 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
       hcover hjj
   have halg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS R.obj :=
     isAlgebraicSpaceULift_of_reduced_etale_cover B S hS ι hιmono hW.1 Xi Rsp Ti
-      (fun j => inferInstanceAs (IsAffine (Spec _))) (fun j => Iso.refl _) f kk jj hsq hf
+      (fun j => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))) (fun j => Iso.refl _) f kk jj hsq hf
       hcoverR hιthick
   have hnoeth : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS R.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) := by
     obtain ⟨U, p, hps, hpe⟩ := halg.exists_atlas
     refine ⟨U, p, hps, hpe, ?_⟩
     let C := BigFppfOver B S hS
     let Y := uliftYoneda.{u + 1} (C := C)
     let q := BigFppfOver.toScheme B S hS
     let P : MorphismProperty C :=
-      MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u}) q
-    let : MorphismProperty.RespectsIso (@Etale.{u}) := .mk _
+      MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) q
+    let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) := .mk _
       (fun e f hf => by have := hf; infer_instance)
       (fun e f hf => by have := hf; infer_instance)
     let : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
@@ -194,18 +196,18 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
     let Vj (j : I) : C := (hgi j).rep.pullback p
     let pj (j : I) : Vj j ⟶ U := (hgi j).rep.snd p
     let rj (j : I) : Vj j ⟶ Ti j := Y.preimage ((hgi j).rep.fst p)
-    have hpj (j : I) : Etale (q.map (pj j)) := (hgi j).property_snd p
-    have hrj (j : I) : Etale (q.map (rj j)) := by
+    have hpj (j : I) : AlgebraicGeometry.Etale (q.map (pj j)) := (hgi j).property_snd p
+    have hrj (j : I) : AlgebraicGeometry.Etale (q.map (rj j)) := by
       refine hpe.2 (gi j) (Y.map (pj j)) (rj j) ?_
       rw [Y.map_preimage]
       exact ((hgi j).rep.isPullback p).flip
     have hVj (j : I) : _root_.AlgebraicGeometry.IsLocallyNoetherian (q.obj (Vj j)) := by
       have : _root_.AlgebraicGeometry.IsLocallyNoetherian (q.obj (Ti j)) := by
         change _root_.AlgebraicGeometry.IsLocallyNoetherian
-          (Spec (.of ((c j).ring ⧸ topologicalNilradical (c j).ring ^ (k + 1))))
+          (AlgebraicGeometry.Spec (.of ((c j).ring ⧸ topologicalNilradical (c j).ring ^ (k + 1))))
         infer_instance
       have := hrj j
-      exact LocallyOfFiniteType.isLocallyNoetherian (q.map (rj j))
+      exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (q.map (rj j))
     have hpoint : ∀ x : q.obj U, ∃ j, x ∈ Set.range (q.map (pj j)) := by
       have hmem := family_imageSieve_mem J Rsp R kk hcoverR U (uliftYonedaEquiv p)
       rw [GrothendieckTopology.mem_over_iff] at hmem
@@ -213,7 +215,7 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
       have hEF := B.isFppfCovering_of_isCovering hE
       rw [AlgebraicGeometry.IsFppfCovering, Precoverage.mem_comap_iff,
         PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
-        Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hEF
+        AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hEF
       intro x
       obtain ⟨l, y, hy⟩ := hEF.1 x
       let T : C := Over.mk (E.f l ≫ U.hom)
@@ -238,15 +240,15 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
       rw [← Functor.map_comp, hab]
       exact hy
     choose idx hidx using hpoint
-    exact ObjectProperty.of_presieve (K := Scheme.etalePrecoverage)
-      ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2
+    exact ObjectProperty.of_presieve (K := AlgebraicGeometry.Scheme.etalePrecoverage)
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2
         ⟨fun x => ⟨x, hidx x⟩, fun x => hpj (idx x)⟩)
       (by rintro _ _ ⟨x⟩; exact hVj (idx x))
   refine ⟨hιthick, halg, fun hk0 => ?_, hnoeth⟩
   subst hk0
   obtain ⟨T, atlas, hs, he⟩ := halg.exists_atlas
-  have hTired (j : I) : IsReduced ((BigFppfOver.toScheme B S hS).obj (Ti j)) := by
-    change IsReduced (Spec (.of ((c j).ring ⧸ topologicalNilradical (c j).ring ^ (0 + 1))))
+  have hTired (j : I) : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (Ti j)) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of ((c j).ring ⧸ topologicalNilradical (c j).ring ^ (0 + 1))))
     have : _root_.IsReduced ((c j).ring ⧸ topologicalNilradical (c j).ring ^ (0 + 1)) :=
       (Ideal.isRadical_iff_quotient_reduced _).mp
         (by simpa using TopologicalRing.topologicalNilradical_isRadical (B := (c j).ring))
@@ -257,10 +259,10 @@ private theorem reductionNeighbourhood_main (hW : IsLocallyNoetherian B S hS W)
     Subfunctor.homOfLe heq.le
   have : IsIso e := by
     refine ⟨Subfunctor.homOfLe heq.ge, ?_, ?_⟩ <;> ext <;> rfl
-  have hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (atlas ≫ e) := by
     have := respectsIso_relative_uliftYoneda_inverseImage (B := B) (S := S) (hS := hS)
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     exact MorphismProperty.RespectsIso.postcomp _ e atlas he
   exact isReduced_of_isEtale_into_sheafified_iSup_range B S hS W.obj Ti hTired
     (fun j => (jj j ≫ f j).hom) T (atlas ≫ e) hpe
@@ -291,9 +293,10 @@ locally Noetherian scheme. -/
 theorem hasEtaleLocalPropertyULift_isLocallyNoetherian_reductionNeighbourhood
     (hW : IsLocallyNoetherian B S hS W) (hred : IsReduction B S hS W Wred i) (k : ℕ) :
     Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (reductionNeighbourhoodSheaf i k).obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
   (reductionNeighbourhood_main hW hred k).2.2.2
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

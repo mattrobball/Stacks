@@ -33,7 +33,7 @@ namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 section StandardModel
 
@@ -66,7 +66,7 @@ namespace Stacks.DeRham.GysinProjection
 
 universe u
 
-open Stacks.DeRham.CohomologicalGysin DerivedCategory
+open Stacks.DeRham.CohomologicalGysin _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 section StandardModel
 

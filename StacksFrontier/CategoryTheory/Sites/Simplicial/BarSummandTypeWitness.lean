@@ -55,9 +55,10 @@ No tag attribute is placed: nothing here is a statement of the Stacks project.
 * [Stacks Project, Tag 0D78](https://stacks.math.columbia.edu/tag/0D78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 
 universe u
@@ -109,3 +110,4 @@ def barSummandSideB {m n : SimplexCategory} (φ : m ⟶ n) (G : Sheaf J Ab.{u}) 
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

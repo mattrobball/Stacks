@@ -41,11 +41,13 @@ first-leg one conjugated by `CategoryTheory.Bicategory.TwoCommSq.PreHom.swap`, e
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -72,3 +74,4 @@ theorem TwoCommSq.PreHom.reindexSnd_hom (θ : g ≅ g') {T : TwoCommSq f g'} {S 
 end CategoryTheory.Bicategory
 
 end
+end Stacks

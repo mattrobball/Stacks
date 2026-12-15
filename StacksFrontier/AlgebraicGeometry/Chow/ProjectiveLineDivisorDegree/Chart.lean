@@ -65,13 +65,13 @@ omit [IsLocallyNoetherian P] in
 identification of the function field of `Spec k[T]` with `RatFunc k`. -/
 theorem chartFunctionFieldEquiv_apply (h : P.functionField) :
     chartFunctionFieldEquiv k j h
-      = ratFuncEquivFunctionField k (dominantFunctionFieldMap j h) := rfl
+      = ratFuncEquivFunctionField k (AlgebraicGeometry.dominantFunctionFieldMap j h) := rfl
 
 omit [IsLocallyNoetherian P] in
 /-- The function-field map of the chart undoes `Stacks.Chow.chartFunctionFieldEquiv`: it carries
 the rational function with a prescribed reading in the chart to that reading. -/
 theorem dominantFunctionFieldMap_chartFunctionFieldEquiv_symm (y : RatFunc k) :
-    dominantFunctionFieldMap j ((chartFunctionFieldEquiv k j).symm y)
+    AlgebraicGeometry.dominantFunctionFieldMap j ((chartFunctionFieldEquiv k j).symm y)
       = (ratFuncEquivFunctionField k).symm y := by
   have h : (chartFunctionFieldEquiv k j).symm y
       = (functionFieldEquiv_openImmersion j).symm ((ratFuncEquivFunctionField k).symm y) := rfl
@@ -102,7 +102,7 @@ theorem finsum_mem_range_ord_mul_residueDegree (c : P ⟶ Spec (CommRingCat.of k
     rw [← Set.image_univ]
     exact (Scheme.Hom.isOpenEmbedding j).injective.injOn.bijOn_image
   have hpoint : ∀ y : specPolynomial k, y ∈ (Set.univ : Set (specPolynomial k)) →
-      (specPolynomial k).ord (dominantFunctionFieldMap j h) y
+      (specPolynomial k).ord (AlgebraicGeometry.dominantFunctionFieldMap j h) y
           * ((specPolynomialOver k).residueDegree y : ℤ)
         = P.ord h (j.base y) * (c.residueDegree (j.base y) : ℤ) := by
     intro y _
@@ -110,12 +110,12 @@ theorem finsum_mem_range_ord_mul_residueDegree (c : P ⟶ Spec (CommRingCat.of k
       ← residueDegree_isOpenImmersion_comp j c y, hj]
   calc (∑ᶠ x ∈ Set.range j.base, P.ord h x * (c.residueDegree x : ℤ))
       = ∑ᶠ y ∈ (Set.univ : Set (specPolynomial k)),
-          (specPolynomial k).ord (dominantFunctionFieldMap j h) y
+          (specPolynomial k).ord (AlgebraicGeometry.dominantFunctionFieldMap j h) y
             * ((specPolynomialOver k).residueDegree y : ℤ) :=
         (finsum_mem_eq_of_bijOn j.base hbij hpoint).symm
-    _ = ∑ᶠ y : specPolynomial k, (specPolynomial k).ord (dominantFunctionFieldMap j h) y
+    _ = ∑ᶠ y : specPolynomial k, (specPolynomial k).ord (AlgebraicGeometry.dominantFunctionFieldMap j h) y
             * ((specPolynomialOver k).residueDegree y : ℤ) := finsum_mem_univ _
-    _ = (ratFuncEquivFunctionField k (dominantFunctionFieldMap j h)).intDegree :=
+    _ = (ratFuncEquivFunctionField k (AlgebraicGeometry.dominantFunctionFieldMap j h)).intDegree :=
         finsum_ord_mul_residueDegree_specPolynomial k _
           (((_root_.map_ne_zero _).2 hh))
     _ = (chartFunctionFieldEquiv k j h).intDegree := rfl

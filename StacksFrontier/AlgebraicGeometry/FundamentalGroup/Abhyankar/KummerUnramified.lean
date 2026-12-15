@@ -25,12 +25,14 @@ Abhyankar's lemma ([Stacks, Tag 0BRM]).
 
 @[expose] public noncomputable section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- **Abhyankar's lemma at a dominating discrete valuation ring.** Let `O → O'` be discrete
 valuation rings with fraction fields `K → K''`, `K''/K` finite separable and `O'` integral over
@@ -125,3 +127,4 @@ theorem isUnramifiedWithRespectTo_of_tensor
   exact IsDiscreteValuationRing.IsUnramifiedWithRespectTo.of_ringEquiv σ hσ hunr
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

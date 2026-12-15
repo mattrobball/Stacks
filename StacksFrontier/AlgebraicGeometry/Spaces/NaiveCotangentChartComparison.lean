@@ -62,16 +62,18 @@ so is the restriction of `𝒦` to `V`; the charts carrying an affine chart diag
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite Algebra
-  TensorProduct Stacks.Cohomology.SiteModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite _root_.Algebra _root_.CategoryTheory.Algebra
+  _root_.TensorProduct _root_.Algebra.TensorProduct Stacks.Cohomology.SiteModules
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### The ring of global functions of the slice at `V` -/
@@ -392,8 +394,8 @@ abbrev chartKernelSlice : _root_.SheafOfModules.{u + 1} (chartSliceRingSheaf B S
 
 /-- The global section of `𝒦|_V` attached to an element of `H`. -/
 def chartKernelGlobalSection (h : chartH1 B S hS f d) : (chartKernelSlice B S hS f d).sections :=
-  (chartKernelSlice B S hS f d).val.sectionsOfIsTerminal (chartTopIsTerminal B S hS f d)
-    (chartKernelSection B S hS f d h)
+  (PresheafOfModules.sectionsOfIsTerminal (chartKernelSlice B S hS f d).val (chartTopIsTerminal B S hS f d)
+    (chartKernelSection B S hS f d h))
 
 /-- The value of `chartKernelGlobalSection h` at a chart `U` over `V` is the restriction of
 `chartKernelSection h` to `U`. -/
@@ -504,8 +506,8 @@ theorem chartTensorToLocal_injective (U : Over d.U) :
 
 /-! ### Local bijectivity of the comparison -/
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 include hU hW in
 /-- **Local injectivity of the comparison**: an element of `𝒪_X(U) ⊗_Γ H` killed by the
@@ -534,7 +536,7 @@ theorem chartTensorVanishingSieve_mem_of_chartKernelPresheafHom (U : Over d.U)
     (chartTensorVanishingSieve_mem B S hS f d hU hW V _ h2)
   intro W k hk
   change chartRestrictTensor B S hS f d (k ≫ g) t' = 0
-  rwa [Point.restrictTensor_comp]
+  rwa [CategoryTheory.GrothendieckTopology.Point.restrictTensor_comp]
 
 /-- The differential of `NL_{X/Y}` vanishes on the image of `𝒦` in the conormal sheaf. -/
 theorem naiveCotangentKernelι_d (U : SmallEtale B S hS X.obj)
@@ -670,7 +672,7 @@ def chartKernelSliceIso :
 include hU hW in
 /-- `𝒦|_V` has a global presentation. -/
 theorem hasGlobalPresentation_chartKernelSlice :
-    (chartKernelSlice B S hS f d).HasGlobalPresentation :=
+    (SheafOfModules.HasGlobalPresentation (chartKernelSlice B S hS f d)) :=
   SheafOfModules.HasGlobalPresentation.of_iso (chartKernelSliceIso B S hS f d hU hW)
     (hasGlobalPresentation_sectionTensor_of_isTerminal (O := chartSliceRing B S hS f d)
       (chartTopIsTerminal B S hS f d) (chartH1GlobalModule B S hS f d))
@@ -678,8 +680,9 @@ theorem hasGlobalPresentation_chartKernelSlice :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The chart diagram carried by a chart of `X` with an affine chart diagram over `f`. -/
@@ -695,7 +698,7 @@ def chartDiagramOfHasAffineChartDiagram {W : SmallEtale B S hS X.obj}
 (`AlgebraicGeometry.Space.hasGlobalPresentation_chartKernelSlice`), and those charts cover `X`
 (`AlgebraicGeometry.Space.mem_topology_of_hasAffineChartDiagram`). -/
 theorem isQuasicoherentOnSite_naiveCotangentKernel :
-    (naiveCotangentKernel B S hS f).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (naiveCotangentKernel B S hS f)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation _
     (I := {W : SmallEtale B S hS X.obj // HasAffineChartDiagram B S hS f W}) (W := Subtype.val)
     (fun U => mem_topology_of_hasAffineChartDiagram B S hS f U _
@@ -714,8 +717,9 @@ noncomputable def naiveCotangentComplexHomologyNegOneIso :
 
 /-- **The degree `-1` cohomology sheaf of `NL_{X/Y}` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_homology_negOne_naiveCotangentComplex :
-    ((naiveCotangentComplex B S hS f).homology (-1)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((naiveCotangentComplex B S hS f).homology (-1))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (naiveCotangentComplexHomologyNegOneIso B S hS f).symm
     (isQuasicoherentOnSite_naiveCotangentKernel B S hS f)
 
 end AlgebraicGeometry.Space
+end Stacks

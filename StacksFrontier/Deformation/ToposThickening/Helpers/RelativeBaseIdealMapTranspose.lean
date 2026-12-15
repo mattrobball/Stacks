@@ -29,10 +29,11 @@ instance arguments were found in other contexts.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe v u w v' u' vS uS vS' uS'
@@ -192,7 +193,7 @@ theorem relBasePullbackIdealIso_conj_comp_map_idealMap_comp_incl
     (MorphismOfThickenings.ofFirstOrderThickenings i₁ (relBaseThickening t₁ f'₁) f₁
         (relBaseRight f'₁) hi₁ (relBaseThickeningFirstOrderThickening (f' := f'₁) ht₁)
         comm₁).idealMap ≫ hi₁.idealOfThickening.incl ≫ s' := by
-  refine eqToHom_comp_comp_eqToHom_comp_map_comp_map_eq_of_eq J hν' e₁ _ e₁' _ _
+  refine CategoryTheory.eqToHom_comp_comp_eqToHom_comp_map_comp_map_eq_of_eq J hν' e₁ _ e₁' _ _
     (relBasePullbackIdealIso_hom_comp_pullbackUnitStructureMap t₁ f'₁ ht₁) e₂ _ e₂' _ _
     (relBasePullbackIdealIso_hom_comp_pullbackUnitStructureMap t₂ f'₂ ht₂) ?_ ?_ hs
   · exact ofFirstOrderThickenings_relBase_idealMap_comp_incl ht₁ hi₁ comm₁
@@ -346,7 +347,7 @@ theorem isoConjugateMap_comp_map_idealMap_comp_incl_of_heq
     (ehτ₁ : HEq hτ₁ (relBaseThickeningFirstOrderThickening (f' := f'₁) ht₁))
     (eτ₂ : τ₂ = relBaseThickening t₂ f'₂) (eσ₂ : σ₂ = relBaseRight f'₂)
     (ehτ₂ : HEq hτ₂ (relBaseThickeningFirstOrderThickening (f' := f'₂) ht₂))
-    (hν : HEq ν (isoConjugateMap J' Z₁ ρ₁ c₁ ν' c₂ ρ₂ Z₂))
+    (hν : HEq ν (CategoryTheory.isoConjugateMap J' Z₁ ρ₁ c₁ ν' c₂ ρ₂ Z₂))
     (hF₁ : F₁ = (pullbackModules (relBaseRight f'₁).toModulesHom).obj
       (relBaseThickeningFirstOrderThickening (f' := f'₁) ht₁).idealOfThickening.I)
     (hF'₁ : F'₁ = (pullbackModules (relBaseRight f'₁).toRingedToposModulesHom).obj
@@ -388,3 +389,4 @@ end Transpose
 end Deformation.ToposThickening
 
 end
+end Stacks

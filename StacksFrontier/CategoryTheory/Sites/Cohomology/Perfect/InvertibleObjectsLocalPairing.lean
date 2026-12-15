@@ -27,9 +27,10 @@ step of the proof of `(1) ⟹ (2)` of Stacks 0FPY which turns the isomorphism
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
@@ -141,8 +142,8 @@ abbrev unitSec {T : Y.C} (a : (Y.O.obj.obj (op T) : Type u)) :
 
 /-- **A module isomorphic to the image of an idempotent global section acting on `O` is freely
 generated over the corners by one section.** -/
-theorem exists_gen_of_iso_splitObj {G : Mod Y.O} (s : GlobalSection Y) (hs : s * s = s)
-    (ψ : G ≅ splitObj (C := Mod Y.O) (smulHom s (SheafOfModules.unit _))) (T : Y.C) :
+theorem exists_gen_of_iso_splitObj {G : Stacks.SheafOfModules.DerivedMonoidal.Mod Y.O} (s : GlobalSection Y) (hs : s * s = s)
+    (ψ : G ≅ splitObj (C := Stacks.SheafOfModules.DerivedMonoidal.Mod Y.O) (smulHom s (SheafOfModules.unit _))) (T : Y.C) :
     ∃ t : G.val.obj (op T), ∀ ⦃W : Y.C⦄ (g : W ⟶ T),
       Function.Bijective fun c : {a : (Y.O.obj.obj (op W) : Type u) // s.val (op W) * a = a} =>
         ringSec c.val • (G.val.map g.op t : G.val.obj (op W)) := by
@@ -200,3 +201,4 @@ end Gen
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

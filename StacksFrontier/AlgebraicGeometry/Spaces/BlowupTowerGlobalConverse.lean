@@ -124,13 +124,15 @@ hypothesis beyond those of the source, and carries the `@[stacks 0BHF]` attribut
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -146,7 +148,7 @@ theorem isPullback_comp_iso_corner {C : Type*} [Category C] {P' P Q Z Z' : C} {r
   have h2 := h.paste_horiz ht
   rwa [Category.comp_id] at h2
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ClosedPointNeighborhoods
 
@@ -311,8 +313,8 @@ theorem exists_step
       (pullback.fst (st.baseProj j) b' ≫ st.baseNbhd j) (b' ≫ st.tower.proj)
       (D.toSpaceHom j) := fun j =>
     D.isPullback_comp_of_isPullback (st.isPullback_base j) (IsPullback.of_hasPullback _ _)
-  have key : ∀ j, ∃ (l : Yl j ⟶ pullback (st.baseProj j) b') (F : BlowupFactorization B S hS
-      (pointsMap B S hS (pullback (st.baseProj j) b').obj
+  have key : ∀ j, ∃ (l : Yl j ⟶ Limits.pullback (st.baseProj j) b') (F : BlowupFactorization B S hS
+      (pointsMap B S hS (Limits.pullback (st.baseProj j) b').obj
           (pullback.fst (st.baseProj j) b' ≫ st.baseNbhd j).hom ⁻¹'
         ({D.neighborhoodPoint j} : Set (points B S hS (D.neighborhoodSpace j).obj))) l),
       l ≫ pullback.fst (st.baseProj j) b' ≫ st.baseNbhd j = g j ∧
@@ -346,7 +348,7 @@ theorem exists_step
   refine ⟨{ space := Z'
             tower := BlowupTower.step st.tower b' w hw hb
             centersOver := htcent
-            base := fun j => pullback (st.baseProj j) b'
+            base := fun j => Limits.pullback (st.baseProj j) b'
             baseProj := fun j => pullback.snd (st.baseProj j) b'
             baseNbhd := fun j => pullback.fst (st.baseProj j) b' ≫ st.baseNbhd j
             isPullback_base := nsq
@@ -500,3 +502,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,8 +39,8 @@ identity `StacksDraft.DerivedStalkTargetChase.targetComponentChase`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -50,13 +50,13 @@ namespace StacksDraft.DerivedStalkTargetChase
 variable {C : Type*} [Category C] {D : Type*} [Category D]
 
 /-- `f ≫ 𝟙 ≫ g ≫ 𝟙 = f ≫ g`. -/
-theorem comp_id_comp₂ {a b c : C} (f : a ⟶ b) (g : b ⟶ c) :
+theorem _root_.Stacks.StacksDraft.DerivedStalkTargetChase.comp_id_comp₂ {a b c : C} (f : a ⟶ b) (g : b ⟶ c) :
     f ≫ CategoryStruct.id b ≫ g ≫ CategoryStruct.id c = f ≫ g := by
   simp
 
 /-- If `ψ = u ≫ F.map A`, `A ≫ B ≫ G = H ≫ E` and `u ≫ F.map H = x ≫ y`, then
 `ψ ≫ F.map B ≫ F.map G = x ≫ y ≫ F.map E`. -/
-theorem targetComponentChase (F : C ⥤ D) {m n₁ n₂ n₃ p : C}
+theorem _root_.Stacks.StacksDraft.DerivedStalkTargetChase.targetComponentChase (F : C ⥤ D) {m n₁ n₂ n₃ p : C}
     (A : m ⟶ n₁) (B : n₁ ⟶ n₂) (G : n₂ ⟶ n₃) (H : m ⟶ p) (E : p ⟶ n₃)
     {O₀ N : D} (ψ : O₀ ⟶ F.obj n₁) (u : O₀ ⟶ F.obj m) (x : O₀ ⟶ N) (y : N ⟶ F.obj p)
     (h₀ : ψ = u ≫ F.map A) (hc : A ≫ B ≫ G = H ≫ E) (hnat : u ≫ F.map H = x ≫ y) :

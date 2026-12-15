@@ -84,13 +84,15 @@ what makes it a set.
 * [Stacks Project, Tag 079K](https://stacks.math.columbia.edu/tag/079K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w a t v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -199,7 +201,7 @@ monomorphism is an order embedding. -/
 private lemma imageSubobject_le_of_comp_mono {X X' Y Z : E} (f : X ⟶ Y) (g : X' ⟶ Y) (i : Y ⟶ Z)
     [Mono i] (h : imageSubobject (f ≫ i) ≤ imageSubobject (g ≫ i)) :
     imageSubobject f ≤ imageSubobject g := by
-  rwa [Subobject.imageSubobject_comp_eq_exists, Subobject.imageSubobject_comp_eq_exists,
+  rwa [CategoryTheory.Subobject.imageSubobject_comp_eq_exists, CategoryTheory.Subobject.imageSubobject_comp_eq_exists,
     Subobject.exists_le_exists_iff_of_mono] at h
 
 /-- At a degree where the ambient complex is exact, every morphism killed by the next
@@ -242,7 +244,7 @@ section ColimitTools
 universe y x z
 
 /-- A colimit of a sequence whose transition maps `k ⟶ k + 1` all vanish is zero. -/
-lemma _root_.CategoryTheory.Limits.IsColimit.isZero_pt_of_map_succ_eq_zero
+lemma _root_.Stacks.CategoryTheory.Limits.IsColimit.isZero_pt_of_map_succ_eq_zero
     {D : Type x} [Category.{y} D] [HasZeroMorphisms D] {G : ULift.{z} ℕ ⥤ D} {c : Cocone G}
     (hc : IsColimit c)
     (h : ∀ (k : ULift.{z} ℕ) (hk : k ≤ ULift.up (k.down + 1)), G.map (homOfLE hk) = 0) :
@@ -506,7 +508,7 @@ private lemma iSup_imageSubobject_hom_f (n : ℤ) :
     rw [← h1, Category.assoc, hgh, Category.assoc]
   have hepif : Epi (e.toHomologicalComplex.f n) := epi_toHomologicalComplex_f e n
   refine top_le_iff.1 ?_
-  rw [← Subobject.imageSubobject_eq_top_of_epi (e.toHomologicalComplex.f n)]
+  rw [← CategoryTheory.Subobject.imageSubobject_eq_top_of_epi (e.toHomologicalComplex.f n)]
   refine imageSubobject_le _ (Cofan.IsColimit.desc (coproductIsColimit_degree A _ n)
     (fun i => factorThruImageSubobject ((hom M i).toHomologicalComplex.f n) ≫
       Subobject.ofLE _ _ (le_iSup
@@ -530,9 +532,9 @@ private lemma cyc_le_iSup_bdry (hM : M.complex.Acyclic) (G : Subobject M) (n : �
     cyc M G n ≤ ⨆ i : HomIdx.{w, a, t, v, u} M, bdry M i n := by
   have hb : imageSubobject (M.complex.d n (n + 1)) =
       ⨆ i : HomIdx.{w, a, t, v, u} M, bdry M i n := by
-    rw [← Subobject.exists_obj_top (M.complex.d n (n + 1)), ← iSup_imageSubobject_hom_f M n,
+    rw [← CategoryTheory.Subobject.exists_obj_top (M.complex.d n (n + 1)), ← iSup_imageSubobject_hom_f M n,
       Stacks.Injectives.exists_obj_iSup]
-    exact iSup_congr fun i => (Subobject.imageSubobject_comp_eq_exists _ _).symm
+    exact iSup_congr fun i => (CategoryTheory.Subobject.imageSubobject_comp_eq_exists _ _).symm
   rw [cyc, ← hb]
   refine imageSubobject_le_boundaries n (hM (n + 1)) _ ?_
   rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc,
@@ -750,7 +752,7 @@ private lemma acyclic_genTop (hM : M.complex.Acyclic) (i₀ : HomIdx.{w, a, t, v
   have hc := isColimitOfPreserves (toCochainComplex.{t, a, max u v a w} A ⋙
     HomologicalComplex.homologyFunctor (SheafOfModules.{max u v a w} R)
       (ComplexShape.up ℤ) (n + 1)) hcB
-  exact hc.isZero_pt_of_map_succ_eq_zero fun k _ =>
+  exact (CategoryTheory.Limits.IsColimit.isZero_pt_of_map_succ_eq_zero hc) fun k _ =>
     homologyMap_ofLE_eq_zero M (gen_mono M (sig_subset_succ M hM i₀ k.down)) n
       (sig_step M hM i₀ k.down n)
 
@@ -843,3 +845,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

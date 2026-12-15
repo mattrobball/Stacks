@@ -33,17 +33,19 @@ source of the given diagram.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The size of a presenting ring -/
 
@@ -166,7 +168,7 @@ theorem hasPropertyOnAffineChartMap_sigmaDesc
     {σ : Type (u + 1)} [Finite σ] (W : σ → FppfSheaf B S hS) {V : FppfSheaf B S hS}
     (h : ∀ s, W s ⟶ V) (hW : ∀ s, IsChartOfClass B S hS C (W s))
     (hV : IsChartOfClass B S hS C V) (hh : ∀ s, HasPropertyOnAffineChartMap B S hS C P (h s)) :
-    HasPropertyOnAffineChartMap B S hS C P (Sigma.desc h) := by
+    HasPropertyOnAffineChartMap B S hS C P (Limits.Sigma.desc h) := by
   classical
   obtain ⟨A, _, _, _, _, hCA, D, ⟨eV⟩⟩ := hV
   have hAw := hCw A hCA
@@ -189,8 +191,8 @@ theorem hasPropertyOnAffineChartMap_sigmaDesc
     (Sigma.whiskerEquiv e fun k ↦ eW (e k)).symm ≪≫ Θ
   have hpiw := TopologicalRing.isWeaklyAdmissible_pi R' hR'w
   obtain ⟨g, hg, -⟩ := existsUnique_continuousHom_formalSpectrumMap_eq hAw hpiw
-    (Ψ.inv ≫ Sigma.desc h ≫ eV.hom)
-  have hgt : Sigma.desc h = Ψ.hom ≫ formalSpectrumMap hAw g ≫ eV.inv := by
+    (Ψ.inv ≫ Limits.Sigma.desc h ≫ eV.hom)
+  have hgt : Limits.Sigma.desc h = Ψ.hom ≫ formalSpectrumMap hAw g ≫ eV.inv := by
     rw [hg]
     simp
   refine hasPropertyOnAffineChartMap_of_presentation B S hS C P hCw hsrc htgt _ hCA
@@ -426,8 +428,8 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_afterSourceCover_of_isLocal
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hpd, hpd'⟩ := coproductsRepresentableEtale B S hS σ W U₀ p hσ hWcover.2.1
   exact hasPropertyOnAffineChartMap_of_surjectiveChartSquare_of_presentation B S hS C P
-    hES hCw hCcompl hsrc htgt hP τ (Sigma.desc p)
-    (Sigma.desc fun s ↦ m s ≫ c s) (𝟙 _) (pres hU₀c) (pres hV₀c)
+    hES hCw hCcompl hsrc htgt hP τ (Limits.Sigma.desc p)
+    (Limits.Sigma.desc fun s ↦ m s ≫ c s) (𝟙 _) (pres hU₀c) (pres hV₀c)
     (isAffineFormalAlgebraicSpace_sigma B S hS W hWcover.1) hV₀
     ⟨hpd, hpd'⟩ (isRepresentableEtale_iso_hom B S hS (Iso.refl _)) hWcover.2.2
     (Sigma.hom_ext _ _ fun s ↦ by simp [hsq₂]) hσP
@@ -435,3 +437,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_afterSourceCover_of_isLocal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

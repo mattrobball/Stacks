@@ -72,12 +72,13 @@ the choice of special-fibre object part of its specification.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Differential of a morphism of predeformation categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w u₁ v₁ u₂ v₂
 
 
@@ -108,7 +109,7 @@ end
 /-! ### Tangent space at a point of a cofibered category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 
@@ -132,7 +133,7 @@ end
 /-! ### Differential at a point of a cofibered category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 universe u v w u₁ v₁ u₂ v₂
@@ -189,7 +190,7 @@ end
 /-! ### The derivation map to the tangent space -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -421,3 +422,4 @@ theorem derivationToTangentSpace_naturality
 end
 
 end Deformation
+end Stacks

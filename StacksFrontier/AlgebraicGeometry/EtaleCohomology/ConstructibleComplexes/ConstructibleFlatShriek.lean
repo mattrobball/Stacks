@@ -123,10 +123,10 @@ public theorem isFiniteProjectiveLocallyConstant_composeAndSheafify_free
     infer_instance
   · change Module.Projective R (E →₀ R)
     infer_instance
-  · exact ((Sheaf.constantSheafComposeAndSheafifyFreeIso (J.over (V i)) R
+  · exact ((CategoryTheory.Sheaf.constantSheafComposeAndSheafifyFreeIso (J.over (V i)) R
         Over.mkIdTerminal).app E).symm ≪≫
       (Sheaf.composeAndSheafify (J.over (V i)) (ModuleCat.free R)).mapIso e ≪≫
-      ((Sheaf.composeAndSheafifyFreeOverPullbackIso J R (V i)).app F).symm
+      ((CategoryTheory.Sheaf.composeAndSheafifyFreeOverPullbackIso J R (V i)).app F).symm
 
 section Sigma
 
@@ -265,26 +265,26 @@ namespace AlgebraicGeometry
 /-- **Local constancy with finite projective values survives inverse image along any morphism of
 a big étale site.** This is the flat refinement of
 `AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback`. -/
-public theorem isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback (B : BigEtaleSite.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
     (R : Type r) [Ring R]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
-      ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} R)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (X : B.Scheme) (V : SmallEtale B X.obj X.property),
-      HasWeakSheafify ((SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} R)]
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} R)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (X : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{w} R)]
     {S T : B.Scheme} (g : T ⟶ S)
-    (H : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{w} R))
+    (H : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{w} R))
     (hH : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant R
-      (SmallEtale.topology B S.obj S.property) H) :
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) H) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant R
-      (SmallEtale.topology B T.obj T.property)
-      (((smallEtaleBaseChange B g).sheafPullback (ModuleCat.{w} R)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).obj H) := by
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{w} R)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj H) := by
   intro U
   obtain ⟨I, W, f, hcov, hc⟩ :=
-    exists_trivializing_cover_smallEtaleSheafPullback B (ModuleCat.{w} R) g H
+    Stacks.AlgebraicGeometry.exists_trivializing_cover_smallEtaleSheafPullback B (ModuleCat.{w} R) g H
       (fun E ↦ Module.Finite R E ∧ Module.Projective R E)
       (fun V ↦ by
         obtain ⟨I, V', f', hcov', hc'⟩ := hH V
@@ -299,43 +299,43 @@ attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFinite
 
 /-- **Flat constructibility is closed under finite direct sums.** The ring `Λ` need not be
 commutative or Noetherian, and nothing is assumed of `X`. -/
-public theorem isConstructibleFlatModuleSheaf_sigma (B : BigEtaleSite.{u}) (X : B.Scheme)
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (Λ : Type r) [Ring Λ]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property)
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property)
         (G : (Over V)ᵒᵖ ⥤ ModuleCat.{w} Λ),
       (Over.forget V).op.HasPointwiseRightKanExtension G]
-    [∀ (T : B.Scheme) (V V' : SmallEtale B T.obj T.property) (f : V' ⟶ V)
+    [∀ (T : B.Scheme) (V V' : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property) (f : V' ⟶ V)
         (G : (Over V')ᵒᵖ ⥤ ModuleCat.{w} Λ),
       (Over.map f).op.HasPointwiseRightKanExtension G]
     [∀ T : B.Scheme,
-      HasSheafify (SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)]
-    {n : ℕ} (F : Fin n → Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
-    (hF : ∀ j, IsConstructibleFlatModuleSheaf B X Λ (F j)) :
-    IsConstructibleFlatModuleSheaf B X Λ (∐ F) := by
+      HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{w} Λ)]
+    {n : ℕ} (F : Fin n → Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+    (hF : ∀ j, Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (F j)) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (∐ F) := by
   intro U
-  obtain ⟨s, hs⟩ := exists_stratification_isStratifiedSheaf_forall B X
+  obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.exists_stratification_isStratifiedSheaf_forall B X
     (fun T H ↦ Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B T.obj T.property) H)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) H)
     (fun _ _ _ e h ↦ Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _ e h)
-    (fun _ _ g _ H h ↦ isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ g H h)
+    (fun _ _ g _ H h ↦ Stacks.AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ g H h)
     hF U
   refine ⟨s, fun k ↦ ?_⟩
-  set G := (smallEtaleBaseChange B (s.inclusion k)).sheafPullback (ModuleCat.{w} Λ)
-    (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B (s.piece k).obj (s.piece k).property)
+  set G := (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion k)).sheafPullback (ModuleCat.{w} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece k).obj (s.piece k).property)
   have : PreservesColimitsOfSize.{0, 0} G :=
-    ((smallEtaleBaseChange B (s.inclusion k)).sheafAdjunctionContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B (s.piece k).obj
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion k)).sheafAdjunctionContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece k).obj
         (s.piece k).property)).leftAdjoint_preservesColimits
   have hsum := Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_sigma
-    (SmallEtale.topology B (s.piece k).obj (s.piece k).property) Λ
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece k).obj (s.piece k).property) Λ
     (fun j ↦ G.obj (F j)) (fun j ↦ hs k j)
   refine Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _ ?_ hsum
   let e : Discrete.functor F ⋙ G ≅ Discrete.functor fun j ↦ G.obj (F j) :=
@@ -344,36 +344,36 @@ public theorem isConstructibleFlatModuleSheaf_sigma (B : BigEtaleSite.{u}) (X : 
 
 section Generator
 
-attribute [local instance] isRightAdjoint_sheafPushforwardContinuous_type_uliftSmallEtale
+attribute [local instance] Stacks.AlgebraicGeometry.isRightAdjoint_sheafPushforwardContinuous_type_uliftSmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- **Flat constructibility transfers across the copower module sheaf functor.** The copower
 module sheaf by a finite free `Λ`-module on a constructible sheaf of sets on `X_étale` is a flat
 constructible sheaf of `Λ`-modules. This is the flat refinement of
 `AlgebraicGeometry.isConstructibleModuleSheaf_composeAndSheafify_copower`. -/
-public theorem isConstructibleFlatModuleSheaf_composeAndSheafify_copower
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_composeAndSheafify_copower
     (M : ModuleCat.{max (u + 1) r} Λ) [Module.Finite Λ M] [Module.Free Λ M]
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type max (u + 1) r))
-    (hF : IsConstructibleFiniteSheaf B X F) :
-    IsConstructibleFlatModuleSheaf B X Λ
-      ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
-        (ModuleCat.copower M)).obj F) := by
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type max (u + 1) r))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleFiniteSheaf B X F) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ
+      ((Sheaf.composeAndSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.ModuleCat.copower M)).obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   refine ⟨s, fun i ↦ ?_⟩
   refine Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _
-    ((Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
-      (SmallEtale.topology B X.obj X.property) M
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
-      (smallEtaleBaseChange B (s.inclusion i))).app F).symm ?_
+    ((Stacks.CategoryTheory.Sheaf.composeAndSheafifyModuleCopowerSheafPullbackIso
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) M
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i))).app F).symm ?_
   exact Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_composeAndSheafify_copower _ Λ M _
     (hs i)
 
@@ -394,39 +394,39 @@ No `@[stacks 03S8]` attribute is attached: the source asserts constructibility o
 `j_{U!}\underline{\Lambda}_U`, which is
 `AlgebraicGeometry.isConstructibleModuleSheaf_moduleShriekConstant` and carries the tag, and
 leaves its flatness unstated. This is the extra statement, not a second proof of the tag. -/
-public theorem isConstructibleFlatModuleSheaf_moduleShriekConstant
-    [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (U : SmallEtale B X.obj X.property)
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_moduleShriekConstant
+    [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
-    IsConstructibleFlatModuleSheaf B X Λ (moduleShriekConstant.{u, r, r} B X Λ U) := by
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (Stacks.AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ U) := by
   intro V
-  obtain ⟨s, hs⟩ := isConstructibleFlatModuleSheaf_composeAndSheafify_copower B X Λ
+  obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_composeAndSheafify_copower B X Λ
     (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)) _
-    (isConstructibleFiniteSheaf_sheafifiedUliftYoneda_of_qcqs.{r} B X U) V
+    (Stacks.AlgebraicGeometry.isConstructibleFiniteSheaf_sheafifiedUliftYoneda_of_qcqs.{r} B X U) V
   refine ⟨s, fun i ↦ ?_⟩
   exact Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr Λ _
-    (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).mapIso
-        (moduleShriekConstantIsoCopower B X Λ U).symm) (hs i)
+    (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{max (u + 1) r} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).mapIso
+        (Stacks.AlgebraicGeometry.moduleShriekConstantIsoCopower B X Λ U).symm) (hs i)
 
 /-- **A finite direct sum of extensions by zero of constant free rank-one module sheaves at
 affine objects is flat constructible**, for a commutative ring in an arbitrary universe. -/
-public theorem isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] {n : ℕ}
-    (U : Fin n → SmallEtale B X.obj X.property)
-    (hU : ∀ j, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) :
-    IsConstructibleFlatModuleSheaf B X Λ
-      (∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j)) := by
+    (U : Fin n → Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (hU : ∀ j, IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j))) :
+    Stacks.AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ
+      (∐ fun j ↦ Stacks.AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j)) := by
   have : ∀ T : B.Scheme,
-      HasSheafify (SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ) :=
-    fun T ↦ SmallEtale.hasSheafify_moduleCat.{u, r, r} B T Λ
-  refine isConstructibleFlatModuleSheaf_sigma B X Λ _ fun j ↦ ?_
-  have hA : IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j)) := hU j
+      HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) r} Λ) :=
+    fun T ↦ Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B T Λ
+  refine Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma B X Λ _ fun j ↦ ?_
+  have hA : IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j)) := hU j
   have hc : CompactSpace (U j).obj.left.obj :=
-    inferInstanceAs (CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U j)))
+    inferInstanceAs (CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j)))
   have hq : QuasiSeparatedSpace (U j).obj.left.obj :=
-    inferInstanceAs (QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U j)))
-  exact isConstructibleFlatModuleSheaf_moduleShriekConstant B X Λ (U j)
+    inferInstanceAs (QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j)))
+  exact Stacks.AlgebraicGeometry.isConstructibleFlatModuleSheaf_moduleShriekConstant B X Λ (U j)
 
 end Generator
 

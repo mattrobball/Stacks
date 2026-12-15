@@ -63,9 +63,10 @@ categories.
 * [Stacks Project, Tag 0AU0](https://stacks.math.columbia.edu/tag/0AU0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -140,3 +141,4 @@ public def compactificationShriek {jX' : 𝒟 ⥤ 𝒞} (A₁ : DeligneSystemAss
 end CategoryTheory
 
 end
+end Stacks

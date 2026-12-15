@@ -33,15 +33,17 @@ transparency.
   comparison isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
 universe v u
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C]
 
 /-! ### Rewriting factors of a composite -/
 
@@ -83,7 +85,7 @@ composite. -/
 lemma comp_comp_eq_of_eq_comp_inv {W X X' Y : C} (i : X' ≅ Y) (a : W ⟶ X) (b : X ⟶ X')
     {cr : X ⟶ Y} {k : W ⟶ Y} (hb : b = cr ≫ i.inv) (hk : a ≫ cr = k) :
     (a ≫ b) ≫ i.hom = k := by
-  simp only [hb, assoc, Iso.inv_hom_id, comp_id, hk]
+  simp only [hb, assoc, CategoryTheory.Iso.inv_hom_id, comp_id, hk]
 
 /-! ### Transporting commuting squares -/
 
@@ -155,3 +157,4 @@ lemma braiding_transport {O O' P P' Z Z' : C} (r : O ≅ P) (r' : O' ≅ P')
 end CategoryTheory
 
 end
+end Stacks

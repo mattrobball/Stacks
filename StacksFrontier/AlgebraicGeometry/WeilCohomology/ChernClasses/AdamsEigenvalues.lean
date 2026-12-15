@@ -56,8 +56,8 @@ theorem nsmul_mul_degreeOneFactor {A : Type*} [Ring A] (a x : A) {i j n : ℕ}
 section
 
 variable {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-  (κ : ∀ {X Y : C}, (X ⟶ Y) → (VectorBundleKZero (S.obj Y) →+* VectorBundleKZero (S.obj X)))
-  (ψ : ∀ X : C, VectorBundleKZero (S.obj X) →+* VectorBundleKZero (S.obj X))
+  (κ : ∀ {X Y : C}, (X ⟶ Y) → (AlgebraicGeometry.VectorBundleKZero (S.obj Y) →+* AlgebraicGeometry.VectorBundleKZero (S.obj X)))
+  (ψ : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* AlgebraicGeometry.VectorBundleKZero (S.obj X))
 
 end
 

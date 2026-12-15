@@ -142,9 +142,9 @@ the nonnegative twist algebra to the pullback of functions along the cone projec
 theorem coneTotalMap_structureMap (U : Opens (ProjectiveSpectrum.top 𝒜))
     (r : (AlgebraicGeometry.Proj 𝒜).ringCatSheaf.obj.obj (op U)) :
     coneTotalMap 𝒜 U ((nonnegTwistPresheafAlgebra 𝒜).structureMap (op U) r) =
-      ((pi 𝒜).c.app (op U)).hom r := by
+      ((ProjAndSpecTruncation.pi 𝒜).c.app (op U)).hom r := by
   have key : coneTotalMap 𝒜 U ((nonnegTwistPresheafAlgebra 𝒜).structureMap (op U) r) =
-      (pi 𝒜).app U r * coneTotalMap 𝒜 U 1 :=
+      (ProjAndSpecTruncation.pi 𝒜).app U r * coneTotalMap 𝒜 U 1 :=
     map_smul (ConcreteCategory.hom ((coneTwistDirectSumHom 𝒜).app (op U))) r
       (1 : (nonnegTwistPresheafAlgebra 𝒜).Total (op U))
   rw [key, coneTotalMap_one, mul_one]
@@ -169,9 +169,9 @@ theorem coneUngradedSheafIso_totalUnit (U : (Opens (ProjectiveSpectrum.top 𝒜)
 @[stacks 0EKG "the identification pi_* O_L = the nonnegative twist algebra, as sheaves of \
 commutative algebras over the structure sheaf of P, for the cone of the truncation algebra"]
 def coneAlgebraSheafIso :
-    nonnegTwistAlgebraSheaf 𝒜 ≅ pushforwardAlgebra (pi 𝒜) :=
+    nonnegTwistAlgebraSheaf 𝒜 ≅ pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜) :=
   Under.isoMk
-    (Stacks.CommRingSheaf.isoMk (pushforwardAlgebra (pi 𝒜)).right
+    (Stacks.CommRingSheaf.isoMk (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜)).right
       ((nonnegTwistAlgebra 𝒜).mul_comm_ungradedSheaf (heq_nonnegTwistMul_comm 𝒜))
       (coneUngradedSheafIso 𝒜))
     (by
@@ -188,7 +188,7 @@ structure sheaf of P"]
 instance isQuasicoherent_nonnegTwistAlgebraSheaf :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent (nonnegTwistAlgebraSheaf 𝒜) :=
   Stacks.RelativeSpec.AlgebraSheaf.isQuasicoherent_of_iso (coneAlgebraSheafIso 𝒜).symm
-    (isQuasicoherent_pushforwardAlgebra (pi 𝒜))
+    (isQuasicoherent_pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜))
 
 /-- **`L = Spec_P(⨁_{m ≥ 0} 𝒪_P(m))`**: the cone is, over `P = Proj A`, the relative spectrum of
 the algebra of nonnegative twists. This is the presentation on the right of the diagram of
@@ -197,14 +197,14 @@ the algebra of nonnegative twists. This is the presentation on the right of the 
 @[stacks 0EKG "L is, over P, the relative spectrum of the nonnegative twist algebra, for the \
 cone of the truncation algebra", ega "II 8.7.3" "partial"]
 def coneRelativeSpecTwistAlgebraIso :
-    Over.mk (pi 𝒜) ≅ Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜)) :=
-  relativeSpecIsoOfAlgebraIso (pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜) (coneAlgebraSheafIso 𝒜).symm
+    Over.mk (ProjAndSpecTruncation.pi 𝒜) ≅ Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜)) :=
+  relativeSpecIsoOfAlgebraIso (ProjAndSpecTruncation.pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜) (coneAlgebraSheafIso 𝒜).symm
 
 /-- The presentation of the cone as a relative spectrum is one over `P`. -/
 theorem coneRelativeSpecTwistAlgebraIso_hom_left_comp :
     (coneRelativeSpecTwistAlgebraIso 𝒜).hom.left ≫
         relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜) =
-      pi 𝒜 :=
+      ProjAndSpecTruncation.pi 𝒜 :=
   Over.w (coneRelativeSpecTwistAlgebraIso 𝒜).hom
 
 /-- **The map `L ⟶ Spec_P(⨁_{m ≥ 0} 𝒪_P(m))` of the diagram is exhibited**: it is the morphism
@@ -213,14 +213,14 @@ glued, over the standard opens of `P`, out of the identification
 twist algebra. -/
 theorem coneRelativeSpecTwistAlgebraIso_hom :
     (coneRelativeSpecTwistAlgebraIso 𝒜).hom =
-      toRelativeSpecOfAlgebraIso (pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜)
+      toRelativeSpecOfAlgebraIso (ProjAndSpecTruncation.pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜)
         (coneAlgebraSheafIso 𝒜).symm :=
   rfl
 
 /-- **The map `Spec_P(⨁_{m ≥ 0} 𝒪_P(m)) ⟶ L` of the diagram is exhibited** in the same way. -/
 theorem coneRelativeSpecTwistAlgebraIso_inv :
     (coneRelativeSpecTwistAlgebraIso 𝒜).inv =
-      fromRelativeSpecOfAlgebraIso (pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜)
+      fromRelativeSpecOfAlgebraIso (ProjAndSpecTruncation.pi 𝒜) (nonnegTwistAlgebraSheaf 𝒜)
         (coneAlgebraSheafIso 𝒜).symm :=
   rfl
 

@@ -50,17 +50,17 @@ universe u
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
   (F : Stacks.Coherent.CoherentAdicSystems I) (T : Set X) (hT : StableUnderSpecialization T)
 
 /-- Every term of an object of `Coh(X, ℐ)` is coherent. -/
-instance isCoherent_coherentAdicSystems_obj (n : ℕᵒᵖ) : (F.obj.obj n).IsCoherent :=
+instance isCoherent_coherentAdicSystems_obj (n : ℕᵒᵖ) : (Root.SheafOfModules.IsCoherent (F.obj.obj n)) :=
   F.property.1 n.unop
 
 /-- The map from the subsheaf of sections of `ℱ_k` supported in `T` to `ℱ_n`, for `n ≤ k`. -/
 def supportedImageMap {n k : ℕ} (h : n ≤ k) :
-    kernel (toDepthOneQuotient X T hT (F.obj.obj (op k))) ⟶ F.obj.obj (op n) :=
-  kernel.ι (toDepthOneQuotient X T hT (F.obj.obj (op k))) ≫ F.obj.map (homOfLE h).op
+    kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))) ⟶ F.obj.obj (op n) :=
+  kernel.ι (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))) ≫ F.obj.map (homOfLE h).op
 
 /-- The adic inverse system underlying an object of `Coh(X, ℐ)`. -/
 abbrev toAdicInverseSystem : AdicInverseSystem.{u} where
@@ -73,9 +73,9 @@ abbrev toAdicInverseSystem : AdicInverseSystem.{u} where
 
 /-- The map on sections over `U` of `supportedImageMap`, valued in the tower of sections. -/
 def supportedSectionsMap (U : X.Opens) {n k : ℕ} (h : n ≤ k) :
-    Γ(kernel (toDepthOneQuotient X T hT (F.obj.obj (op k))), U) →ₗ[Γ(X, U)]
+    Γ(kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))), U) →ₗ[Γ(X, U)]
       (sectionsTower F U).obj (op n) :=
-  Scheme.Modules.sectionsLinearMap (supportedImageMap F T hT h) U
+  AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (supportedImageMap F T hT h) U
 
 section Affine
 
@@ -125,19 +125,19 @@ instance (n : ℕ) : Module.Finite Γ(X, U.val) ((sectionsTower F U.val).obj (op
 the image of the sections with support in `T`. -/
 theorem range_sectionsLinearMap_supportedImageMap {n k : ℕ} (h : n ≤ k) :
     LinearMap.range (supportedSectionsMap F T hT U.val h) =
-      (sectionsWithSupportIn Γ(X, U.val) (U.property.primesOf T)
+      (sectionsWithSupportIn Γ(X, U.val) ((AlgebraicGeometry.IsAffineOpen.primesOf U.property T))
         ((sectionsTower F U.val).obj (op k))).map (towerMap (sectionsTower F U.val) h) := by
   have : (F.obj.obj (op k)).IsQuasicoherent := F.property.isQuasicoherent k
   let E : X.Modules ⥤ ModuleCat.{u} Γ(X,
       U.val) := SheafOfModules.evaluation X.ringCatSheaf (op U.val)
   have : E.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have : PreservesFiniteLimits E := SheafOfModules.Finite.evaluationPreservesFiniteLimits _ _
-  have hker := Stacks.Coherent.range_map_kernel_ι E (toDepthOneQuotient X T hT (F.obj.obj (op k)))
-  have hφ := ker_sectionsLinearMap_eq_sectionsWithSupportIn T
-    (toDepthOneQuotient X T hT (F.obj.obj (op k)))
-    (depthOneQuotient_spec X T hT (F.obj.obj (op k))) U.property
-  have hmem : ∀ w, w ∈ LinearMap.range (E.map (kernel.ι (toDepthOneQuotient X T hT
-      (F.obj.obj (op k))))).hom ↔ w ∈ sectionsWithSupportIn Γ(X, U.val) (U.property.primesOf T)
+  have hker := Stacks.Coherent.range_map_kernel_ι E (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))
+  have hφ := AlgebraicGeometry.ker_sectionsLinearMap_eq_sectionsWithSupportIn T
+    (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))
+    (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op k))) U.property
+  have hmem : ∀ w, w ∈ LinearMap.range (E.map (kernel.ι (AlgebraicGeometry.toDepthOneQuotient X T hT
+      (F.obj.obj (op k))))).hom ↔ w ∈ sectionsWithSupportIn Γ(X, U.val) ((AlgebraicGeometry.IsAffineOpen.primesOf U.property T))
         ((sectionsTower F U.val).obj (op k)) := fun w => by
     rw [hker]
     exact Submodule.ext_iff.mp hφ w
@@ -161,24 +161,24 @@ theorem exists_affine_stabilization (hTY : T ⊆ I.support)
       ∀ n, ∃ m₀, n ≤ m₀ ∧ ∀ m (h : n ≤ m), m₀ ≤ m →
         LinearMap.range (supportedSectionsMap F T hT U.val h) = Λ n := by
   have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
-  have hTI : ∀ q ∈ U.property.primesOf T, I.ideal U ≤ q.asIdeal := by
+  have hTI : ∀ q ∈ (AlgebraicGeometry.IsAffineOpen.primesOf U.property T), I.ideal U ≤ q.asIdeal := by
     intro q hq a ha
-    have hyU := U.property.fromSpec_mem q
+    have hyU := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem U.property q)
     have hJ := (Stacks.Divisors.stalk_le_maximalIdeal_iff_mem_support I _).mpr (hTY hq)
     have hga : (X.presheaf.germ U.val _ hyU).hom a ∈ maximalIdeal (X.presheaf.stalk _) :=
-      hJ (by rw [IdealSheafData.stalk_eq_map_germ I _ U hyU]; exact Ideal.mem_map_of_mem _ ha)
+      hJ (by rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I _ U hyU]; exact Ideal.mem_map_of_mem _ ha)
     have := comap_le_primeIdealOf U.property hyU (maximalIdeal _) (Ideal.mem_comap.mpr hga)
-    rwa [U.property.primeIdealOf_fromSpec _ (U.property.fromSpec_mem q)] at this
-  have hloc : ∀ q ∈ U.property.primesOf T, LocalTorsionProZeroAt (I.ideal U) (sectionsTower F
+    rwa [(AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec U.property _ ((AlgebraicGeometry.IsAffineOpen.fromSpec_mem U.property q)))] at this
+  have hloc : ∀ q ∈ (AlgebraicGeometry.IsAffineOpen.primesOf U.property T), LocalTorsionProZeroAt (I.ideal U) (sectionsTower F
       U.val) q := by
     intro q hq
-    have := localTorsionProZeroAt_sectionsTower F U.property (U.property.fromSpec_mem q) (hTY
+    have := localTorsionProZeroAt_sectionsTower F U.property ((AlgebraicGeometry.IsAffineOpen.fromSpec_mem U.property q)) (hTY
         hq) (h6 _ hq)
-    rwa [U.property.primeIdealOf_fromSpec _ (U.property.fromSpec_mem q)] at this
+    rwa [(AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec U.property _ ((AlgebraicGeometry.IsAffineOpen.fromSpec_mem U.property q)))] at this
   obtain ⟨Λ, c, hann, hstab⟩ := exists_sectionsWithSupportIn_map_eq (I.ideal U)
     (sectionsTower F U.val) (towerMap_sectionsTower_succ_surjective F U)
-    (ker_towerMap_sectionsTower_succ F U) (U.property.primesOf T)
-    (U.property.stableUnderSpecialization_primesOf hT) hTI hloc
+    (ker_towerMap_sectionsTower_succ F U) ((AlgebraicGeometry.IsAffineOpen.primesOf U.property T))
+    ((AlgebraicGeometry.IsAffineOpen.stableUnderSpecialization_primesOf U.property hT)) hTI hloc
   refine ⟨Λ, c, hann, fun n => ?_⟩
   obtain ⟨m₀, hnm₀, hm₀⟩ := hstab n
   refine ⟨m₀, hnm₀, fun m h hm => ?_⟩
@@ -196,26 +196,28 @@ its sections.** -/
 theorem range_stalk_supportedImageMap {n k : ℕ} (h : n ≤ k) :
     LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom =
       germSpan F hy n (LinearMap.range (supportedSectionsMap F T hT U h)) := by
-  have : (depthOneQuotient X T hT (F.obj.obj (op k))).IsCoherent :=
-    (depthOneQuotient_spec X T hT (F.obj.obj (op k))).1
-  have : (kernel (toDepthOneQuotient X T hT (F.obj.obj (op k)))).IsCoherent :=
-    AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _
-  have : (kernel (toDepthOneQuotient X T hT (F.obj.obj (op k)))).IsQuasicoherent :=
-    (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
+  have : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.depthOneQuotient X T hT (F.obj.obj (op k)))) :=
+    (AlgebraicGeometry.depthOneQuotient_spec X T hT (F.obj.obj (op k))).1
+  have hKernelCoherent : Root.SheafOfModules.IsCoherent
+      (kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))) :=
+    AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (X := X) _
+  have : (kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).IsQuasicoherent :=
+    (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
+      X _ hKernelCoherent).1
   apply le_antisymm
   · rintro _ ⟨w, rfl⟩
     obtain ⟨s, c, hc, hcs⟩ := exists_germ_smul_eq_germ
-      (kernel (toDepthOneQuotient X T hT (F.obj.obj (op k)))) hU hy w
+      (kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))) hU hy w
     rw [mem_germSpan_iff F hU hy n]
     refine ⟨_, ⟨s, rfl⟩, c, hc, ?_⟩
     have hcs' : ((X.presheaf.germ U y hy).hom c • w :
-        (modulesStalkFunctor X y).obj (kernel (toDepthOneQuotient X T hT (F.obj.obj (op k))))) =
-        (kernel (toDepthOneQuotient X T hT (F.obj.obj (op k)))).presheaf.germ U y hy s := hcs
+        (modulesStalkFunctor X y).obj (kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k))))) =
+        (kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).presheaf.germ U y hy s := hcs
     rw [← map_smul, hcs', modulesStalkFunctor_map_germ]
     rfl
   · rw [germSpan, Submodule.span_le]
     rintro _ ⟨_, ⟨s, rfl⟩, rfl⟩
-    refine ⟨(kernel (toDepthOneQuotient X T hT (F.obj.obj (op k)))).presheaf.germ U y hy s, ?_⟩
+    refine ⟨(kernel (AlgebraicGeometry.toDepthOneQuotient X T hT (F.obj.obj (op k)))).presheaf.germ U y hy s, ?_⟩
     rw [modulesStalkFunctor_map_germ]
     rfl
 
@@ -225,7 +227,7 @@ theorem smul_eq_zero_of_mem_germSpan {n c : ℕ}
     (W : Submodule Γ(X, U) ((sectionsTower F U).obj (op n)))
     (hW : ∀ a ∈ I.ideal ⟨U, hU⟩ ^ c, ∀ x ∈ W, a • x = 0)
     {v : (modulesStalkFunctor X y).obj (F.obj.obj (op n))} (hv : v ∈ germSpan F hy n W)
-    {a : X.presheaf.stalk y} (ha : a ∈ IdealSheafData.stalk I y ^ c) : a • v = 0 := by
+    {a : X.presheaf.stalk y} (ha : a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c) : a • v = 0 := by
   obtain ⟨w, hw, c₀, hc₀, hc₀w⟩ := (mem_germSpan_iff F hU hy n W v).mp hv
   have hle : I.ideal ⟨U, hU⟩ ^ c ≤ (Ideal.torsionOf (X.presheaf.stalk y) _ v).comap
       (X.presheaf.germ U y hy).hom := by
@@ -237,9 +239,9 @@ theorem smul_eq_zero_of_mem_germSpan {n c : ℕ}
       exact map_zero _
     rw [← hu, smul_comm] at h0
     exact u.isUnit.smul_eq_zero.mp h0
-  have hJc : IdealSheafData.stalk I y ^ c ≤ Ideal.torsionOf (X.presheaf.stalk y) _ v := by
+  have hJc : AlgebraicGeometry.IdealSheafData.stalk I y ^ c ≤ Ideal.torsionOf (X.presheaf.stalk y) _ v := by
     refine (le_of_eq ?_).trans (Ideal.map_le_iff_le_comap.mpr hle)
-    rw [Ideal.map_pow, ← IdealSheafData.stalk_eq_map_germ I y ⟨U, hU⟩ hy]
+    rw [Ideal.map_pow, ← AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I y ⟨U, hU⟩ hy]
   exact (Ideal.mem_torsionOf_iff _ a).mp (hJc ha)
 
 end Stalk
@@ -256,7 +258,7 @@ theorem exists_stalk_range_supportedImageMap_eq (hTY : T ⊆ I.support)
       (∀ n m (h : n ≤ m), μ n ≤ m → ∀ y : X,
         LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT h)).hom =
           LinearMap.range ((modulesStalkFunctor X y).map (supportedImageMap F T hT (hμ n))).hom) ∧
-      (∀ n (y : X), ∀ a ∈ IdealSheafData.stalk I y ^ c,
+      (∀ n (y : X), ∀ a ∈ AlgebraicGeometry.IdealSheafData.stalk I y ^ c,
         ∀ v ∈ LinearMap.range ((modulesStalkFunctor X y).map
           (supportedImageMap F T hT (hμ n))).hom, a • v = 0) := by
   classical

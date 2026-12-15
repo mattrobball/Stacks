@@ -48,19 +48,19 @@ theorem subsingleton_H_of_injective {X : Scheme.{u}}
 
 /-- **The vanishing input of Stacks 03Q9.** For `f` quasi-compact and quasi-separated and `I`
 injective on `X_étale`, `H^q(X ×_Y Spec 𝒪^{sh}_{Y,s}, p⁻¹I) = 0` for `q > 0`. -/
-theorem subsingleton_H_strictHenselization_of_injective (B : BigEtaleSite.{u}) {X Y : Scheme.{u}}
-    (hY : B.Contains Y) (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (s : GeometricPoint Y)
+theorem subsingleton_H_strictHenselization_of_injective (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}}
+    (hY : B.Contains Y) (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (s : AlgebraicGeometry.GeometricPoint Y)
     (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) [Injective I] (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-      (strictHenselizationBaseChangeToSource B hY f s)).obj I) q) := by
-  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := exists_directed_nbhd B Y hY s
-  let N := nbhdSystem B Y hY s G a₀
-  let E : (nbhdIndex a₀)ᵒᵖ ⥤ Scheme.{u} := N ⋙ Scheme.Etale.forget Y ⋙ Over.forget Y
-  let c := nbhdCone B Y hY s G a₀
-  have hc : IsLimit c := nbhdConeIsLimit B Y hY s G a₀
-  have : ∀ {i j : (nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom (E.map a) := fun a =>
+      (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I) q) := by
+  obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := AlgebraicGeometry.exists_directed_nbhd B Y hY s
+  let N := AlgebraicGeometry.nbhdSystem B Y hY s G a₀
+  let E : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ ⥤ Scheme.{u} := N ⋙ Scheme.Etale.forget Y ⋙ Over.forget Y
+  let c := AlgebraicGeometry.nbhdCone B Y hY s G a₀
+  have hc : IsLimit c := AlgebraicGeometry.nbhdConeIsLimit B Y hY s G a₀
+  have : ∀ {i j : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), IsAffineHom (E.map a) := fun a =>
     inferInstanceAs (IsAffineHom (N.map a).left)
-  have : ∀ {i j : (nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), Etale (E.map a) := fun a =>
+  have : ∀ {i j : (AlgebraicGeometry.nbhdIndex a₀)ᵒᵖ} (a : i ⟶ j), Etale (E.map a) := fun a =>
     inferInstanceAs (Etale (N.map a).left)
   -- the base change `W = V_⊥ ×_Y X` and the restricted system `X ×_Y V_i`
   let v₀ : E.obj (op ⊥) ⟶ Y := (N.obj (op ⊥)).hom
@@ -77,12 +77,12 @@ theorem subsingleton_H_strictHenselization_of_injective (B : BigEtaleSite.{u}) {
   have : QuasiSeparatedSpace (D.obj (op ⊥)) :=
     quasiSeparatedSpace_of_quasiSeparated (rsnd E ι ⊥ ≫ ι)
   -- the limit of the restricted system is the base change to the strict henselization
-  have hπ : c.π.app (op ⊥) ≫ v₀ = strictHenselizationToBase B Y hY s :=
-    nbhdCone_π_comp_hom B Y hY s G a₀ _
-  let e : cD.pt ≅ strictHenselizationBaseChange B hY f s :=
+  have hπ : c.π.app (op ⊥) ≫ v₀ = AlgebraicGeometry.strictHenselizationToBase B Y hY s :=
+    AlgebraicGeometry.nbhdCone_π_comp_hom B Y hY s G a₀ _
+  let e : cD.pt ≅ AlgebraicGeometry.strictHenselizationBaseChange B hY f s :=
     pullbackRightPullbackFstIso v₀ f (c.π.app (op ⊥)) ≪≫
       pullback.congrHom hπ rfl ≪≫ pullbackSymmetry _ _
-  have he : rsndL E c ι ≫ w = e.hom ≫ strictHenselizationBaseChangeToSource B hY f s := by
+  have he : rsndL E c ι ≫ w = e.hom ≫ AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s := by
     simp only [e, Iso.trans_hom, Category.assoc, pullbackSymmetry_hom_comp_fst,
       pullback.congrHom_hom]
     rw [pullback.lift_snd, Category.comp_id, pullbackRightPullbackFstIso_hom_snd]

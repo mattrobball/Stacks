@@ -27,11 +27,13 @@ of `a` through the leg `AlgebraicGeometry.smallEtaleStageLeg`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u iu
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -156,3 +158,4 @@ theorem unit_comp_map_smallEtaleStageRealization {X Y Z : B.Scheme} (f : X ⟶ Y
     ← (smallEtaleSheafAdjunction B A f).unit_naturality_assoc]
 
 end AlgebraicGeometry
+end Stacks

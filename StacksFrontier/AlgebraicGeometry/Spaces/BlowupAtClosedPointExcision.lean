@@ -42,17 +42,19 @@ covering of `X` by `X ∖ {x₁, …, xₙ}` and the neighbourhoods, where the l
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A smaller subfunctor is carried isomorphically onto its preimage as soon as a larger one
 is.** On sections, `T.fromPreimage f` is the restriction of the bijection `Q.fromPreimage f` to
@@ -159,7 +161,7 @@ isomorphism as base change along the inclusion of `U`. -/
 theorem isIso_pullback_snd_of_isIso_fromPreimage {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : Y ⟶ X) (U : Subfunctor X) (h : IsIso (U.fromPreimage f)) :
     IsIso (pullback.snd f U.ι) := by
-  have sq := (Subfunctor.isPullback_preimage f U).flip
+  have sq := (CategoryTheory.Subfunctor.isPullback_preimage f U).flip
   rw [← sq.isoPullback_inv_snd]
   infer_instance
 
@@ -436,20 +438,20 @@ theorem existsUnique_lift_of_coverPullbackObj
     change γ k ≫ (w.hom ≫ a.hom) = _
     rw [← Category.assoc, hγ k, Category.assoc, ← D.coverPullbackHom_comp_hom M k]
     rfl
-  obtain ⟨φ, hφ, -⟩ := Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top _
+  obtain ⟨φ, hφ, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top _
     (D.coverPullbackHom M) (D.sheafify_iSup_range_coverPullbackHom_eq_top M) hWsheaf γ
     (fun A k k' c d h => app_eq_of_coverPullbackHom_app_eq (M' := Over.mk (w.hom ≫ a.hom)) hwa
       hWsheaf D.exists_diagonalComplement_openAwayFromSinglePoint γ hγ' A k k' c d h)
   refine ⟨ObjectProperty.homMk φ, ?_, fun m hm => ?_⟩
   · apply ObjectProperty.hom_ext
-    refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom M)
+    refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom M)
       (D.sheafify_iSup_range_coverPullbackHom_eq_top M)
       ((isSheaf_iff_isSheaf_of_type _ _).1 G.property.isSheaf) fun k => ?_
     change D.coverPullbackHom M k ≫ φ ≫ w.hom = D.coverPullbackHom M k ≫ y.hom
     rw [← Category.assoc, hφ k, hγ k]
   · apply ObjectProperty.hom_ext
     have hm' : m.hom ≫ w.hom = y.hom := congrArg (fun m => m.hom) hm
-    refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom M)
+    refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom M)
       (D.sheafify_iSup_range_coverPullbackHom_eq_top M) hWsheaf fun k => ?_
     change D.coverPullbackHom M k ≫ m.hom = D.coverPullbackHom M k ≫ φ
     rw [hφ k]
@@ -582,3 +584,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

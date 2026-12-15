@@ -153,7 +153,7 @@ derived pushforward `Rε_*K` to the chaotic site is cartesian, that is
 `RΓ(V, K) ⊗^L_{O(V)} O(U) ⟶ RΓ(U, K)` is invertible for every `U ⟶ V`. This is
 `Stacks.ModulesOnACategory.ChaoticComparison.IsCartesianPushforward` at the canonical base-change
 datum of the commutative structure sheaf, with modules in the universe of the site. -/
-abbrev IsCartesianPushforwardOn (Z : RingedSite.{u, u, u})
+abbrev IsCartesianPushforwardOn (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     ObjectProperty (DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) :=
@@ -161,7 +161,7 @@ abbrev IsCartesianPushforwardOn (Z : RingedSite.{u, u, u})
     (baseChangeDataOfComm.{u, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj
       Stacks.TerminalBaseChange.CommSections.mul_comm)
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -174,7 +174,7 @@ private theorem isZero_mapDerivedCategory_obj_iff_homology {A : Type u₁} [Cate
     IsZero (F.mapDerivedCategory.obj K) ↔
       ∀ n : ℤ, IsZero (F.obj ((DerivedCategory.homologyFunctor A n).obj K)) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
-  exact forall_congr' fun n ↦ ((F.mapDerivedCategoryHomologyIso n).app K).isZero_iff
+  exact forall_congr' fun n ↦ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K).isZero_iff
 
 /-- If the direct image `f_* L` along a cocontinuous morphism of ringed sites vanishes, then the
 derived sections `RΓ(u y, L)` vanish for every object `y` of the target: by
@@ -196,7 +196,7 @@ theorem isZero_rGamma_of_isZero_pushforward [f.u.IsCocontinuous Y.J X.J]
   have h2 : IsZero ((dInverseImage.{u, u, u, u, u} f.u
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj).obj
         ((derivedEpsilonPushforward.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj L)) :=
-    (DerivedCategory.isZero_iff_forall_isZero_homology _).2 fun n ↦ _root_.isZero_of_faithful
+    (DerivedCategory.isZero_iff_forall_isZero_homology _).2 fun n ↦ isZero_of_faithful
       (PresheafOfModules.restrictScalars.{u} f.toRingedToposSiteHom.fSharpPresheaf)
       ((isZero_mapDerivedCategory_obj_iff_homology _ _).1 h1 n)
   refine (isZero_mapDerivedCategory_obj_iff_homology
@@ -277,7 +277,7 @@ end ModelObj
 attribute [local instance] derivedEpsilonPushforwardCommShift in
 /-- The 0GZS subcategory is a triangulated subcategory: it is the preimage under the
 triangulated functor `Rε_*` of the triangulated subcategory `QC(O)` (Stacks 0GYW). -/
-instance isTriangulated_isCartesianPushforwardOn (Z : RingedSite.{u, u, u})
+instance isTriangulated_isCartesianPushforwardOn (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     (IsCartesianPushforwardOn Z).IsTriangulated :=
   haveI := derivedEpsilonPushforward_isTriangulated.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
@@ -287,7 +287,7 @@ instance isTriangulated_isCartesianPushforwardOn (Z : RingedSite.{u, u, u})
       (derivedEpsilonPushforward.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))).IsTriangulated
 
 /-- The 0GZS subcategory is closed under isomorphisms. -/
-instance isClosedUnderIsomorphisms_isCartesianPushforwardOn (Z : RingedSite.{u, u, u})
+instance isClosedUnderIsomorphisms_isCartesianPushforwardOn (Z : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     (IsCartesianPushforwardOn Z).IsClosedUnderIsomorphisms :=
   inferInstanceAs (ObjectProperty.inverseImage (IsQC.{u} (baseChangeDataOfComm.{u, u, u, u}
@@ -328,7 +328,7 @@ section Slice
 
 /-- The canonical base-change datum of the restriction `O_x` of the structure sheaf of a ringed
 site to the slice over an object `x`. -/
-abbrev baseChangeDataOver (Z : RingedSite.{u, u, u}) (x : Z.C) :
+abbrev baseChangeDataOver (Z : AlgebraicGeometry.RingedSite.{u, u, u}) (x : Z.C) :
     BaseChangeData.{u} (overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj x) :=
   baseChangeDataOfComm.{u, u, u, u} (overRingPresheaf
     (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj x)
@@ -337,13 +337,13 @@ abbrev baseChangeDataOver (Z : RingedSite.{u, u, u}) (x : Z.C) :
 
 /-- The derived pullback `Lp^* : D(O(x)) ⥤ D(O_x)` along the morphism of chaotic sites
 `(C/x, O_x) ⟶ (pt, O_x(t))` given by a terminal object `t` of the slice `C/x`. -/
-abbrev slicePullback (Z : RingedSite.{u, u, u}) (x : Z.C) {t : Over x} (ht : IsTerminal t) :=
+abbrev slicePullback (Z : AlgebraicGeometry.RingedSite.{u, u, u}) (x : Z.C) {t : Over x} (ht : IsTerminal t) :=
   (morphismOfSites.{u} (overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj x)
     (comm_overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj x
       Stacks.TerminalBaseChange.CommSections.mul_comm)
     ht).Lpullback
 
-variable (Z : RingedSite.{u, u, u}) [HasSheafify Z.J AddCommGrpCat.{u}]
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u}) [HasSheafify Z.J AddCommGrpCat.{u}]
   [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{u}]
   [∀ U : Z.C, (Z.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -468,7 +468,7 @@ def restrictionTildeStdIso (K : DerivedCategory (SheafOfModules.{u}
     (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard _) _ _ _
         (HasDerivedCategory.standard _) (sheafRestriction.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) y) _ _ _).obj K ≅
-      (tilde (Z := Y.over y) (Over.mkIdTerminal (X := y))).obj
+      (ModulesOnACategory.TildePullback.tilde (Z := Y.over y) (Over.mkIdTerminal (X := y))).obj
           ((RGamma.{u} (overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj y)
             (op (Over.mk (𝟙 y)))).obj
             ((derivedEpsilonPushforward.{u} (overRingSheaf
@@ -535,10 +535,10 @@ def restrictionDerivedPullbackStdIso (K : DerivedCategory (SheafOfModules.{u}
         (HasDerivedCategory.standard _) (sheafRestriction.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (f.u.obj y)) _ _ _).obj
         ((@DerivedPullbackPushforwardAdjunction.derivedPullback _ _ _ _ _ _ f.toRingedToposSiteHom
-          (_) (_) (RingedSite.derivedPullbackHasLeftDerived f)).obj
+          (_) (_) (AlgebraicGeometry.RingedSite.derivedPullbackHasLeftDerived f)).obj
           ((grothendieckModelEquiv.{u}
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).inverse.obj K)) ≅
-      (tilde (Z := X.over (f.u.obj y)) (localizedTerminal f y)).obj
+      (ModulesOnACategory.TildePullback.tilde (Z := X.over (f.u.obj y)) (localizedTerminal f y)).obj
         ((ModuleCat.restrictScalars.{u}
           (inv (structureMapAt (f.localized y) (Over.mk (𝟙 y)))).hom).mapDerivedCategory.obj
           ((RGamma.{u} (overRingPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj y)
@@ -550,7 +550,7 @@ def restrictionDerivedPullbackStdIso (K : DerivedCategory (SheafOfModules.{u}
   (f.nonempty_derivedPullbackLocalizedIso_of_noFiniteLimits y K).some.symm ≪≫
     (@DerivedPullbackPushforwardAdjunction.derivedPullback _ _ _ _ _ _
       (f.localized y).toRingedToposSiteHom (_) (_)
-      (RingedSite.derivedPullbackHasLeftDerived (f.localized y))).mapIso
+      (AlgebraicGeometry.RingedSite.derivedPullbackHasLeftDerived (f.localized y))).mapIso
         (restrictionTildeStdIso K hK y) ≪≫
     (derivedPullbackTildeIsoOfIsIso (f.localized y) (Over.mkIdTerminal (X := y))
       (localizedTerminal f y)).app _

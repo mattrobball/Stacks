@@ -46,13 +46,15 @@ than instances specific to the pro-étale topology.
 * [Stacks Project, Tag 098S](https://stacks.math.columbia.edu/tag/098S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -89,12 +91,12 @@ public noncomputable def bigProetaleMorphism :
   { pushforward := (Over.map f).sheafPushforwardCocontinuous
       (Type (u + 1)) (BigProetaleOver.topology B T.obj T.property)
       (BigProetaleOver.topology B S.obj S.property)
-    inverseImage := (Over.map f).sheafPullbackCocontinuous
+    inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (Over.map f)
       (Type (u + 1)) (BigProetaleOver.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)
-    adj := (Over.map f).sheafAdjunctionPullbackCocontinuous
+      (BigProetaleOver.topology B S.obj S.property))
+    adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map f)
       (Type (u + 1)) (BigProetaleOver.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)
+      (BigProetaleOver.topology B S.obj S.property))
     preservesFiniteLimits := by infer_instance }
 
 /-- Lower shriek is left adjoint to inverse image. -/
@@ -104,15 +106,15 @@ public noncomputable def bigProetaleLowerShriekAdjunction :
       (BigProetaleOver.topology B T.obj T.property)
       (BigProetaleOver.topology B S.obj S.property) ⊣
         (bigProetaleMorphism B T S f).inverseImage :=
-  (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1))
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1))
       (BigProetaleOver.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)).ofNatIsoLeft
+      (BigProetaleOver.topology B S.obj S.property))).ofNatIsoLeft
       (Functor.sheafPullbackConstruction.sheafPullbackIso (Over.map f)
         (Type (u + 1)) (BigProetaleOver.topology B T.obj T.property)
         (BigProetaleOver.topology B S.obj S.property)).symm).ofNatIsoRight
-    ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
       (Type (u + 1)) (BigProetaleOver.topology B T.obj T.property)
-      (BigProetaleOver.topology B S.obj S.property)).symm
+      (BigProetaleOver.topology B S.obj S.property))).symm
 
 /-- Lower shriek preserves fibre products. -/
 @[stacks 098S "lower shriek preserves fibre products"]
@@ -121,7 +123,7 @@ public instance bigProetaleLowerShriek_preservesPullbacks :
       ((Over.map f).sheafPullback (Type (u + 1))
         (BigProetaleOver.topology B T.obj T.property)
         (BigProetaleOver.topology B S.obj S.property)) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigProetaleOver.topology B T.obj T.property)
     (BigProetaleOver.topology B S.obj S.property) (I := WalkingCospan)
 
@@ -132,10 +134,11 @@ public instance bigProetaleLowerShriek_preservesEqualizers :
       ((Over.map f).sheafPullback (Type (u + 1))
         (BigProetaleOver.topology B T.obj T.property)
         (BigProetaleOver.topology B S.obj S.property)) :=
-  Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
+  CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (Over.map f)
     (BigProetaleOver.topology B T.obj T.property)
     (BigProetaleOver.topology B S.obj S.property) (I := WalkingParallelPair)
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

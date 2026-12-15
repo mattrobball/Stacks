@@ -178,8 +178,8 @@ public lemma isGeometricallyRegular_fiber_of_isLocalization
 
 end Stacks.FormalFibres
 
-private lemma fibersHave_of_isLocalization
-    (P : RingMapProperty.{u, max u v})
+private lemma _root_.Stacks.fibersHave_of_isLocalization
+    (P : Stacks.RingMapProperty.{u, max u v})
     {R T S : Type u} [CommRing R] [CommRing T] [CommRing S]
     [Algebra R T] [Algebra R S] [Algebra T S] [IsScalarTower R T S]
     (M : Submonoid R) [IsLocalization M T]
@@ -207,7 +207,7 @@ private lemma fibersHave_of_isLocalization
 Noetherian rings whose formal fibres over `A` have `P` for `B` and all of whose fibres over `B`
 are geometrically regular, the formal fibres over `A` have `P` for `C` as well. The target
 universe `max u v` is the one in which the fibres live. -/
-public abbrev RegularAscent (P : RingMapProperty.{u, max u v}) : Prop :=
+public abbrev _root_.Stacks.RegularAscent (P : Stacks.RingMapProperty.{u, max u v}) : Prop :=
   ∀ (A B C : Type u)
     [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
@@ -216,7 +216,7 @@ public abbrev RegularAscent (P : RingMapProperty.{u, max u v}) : Prop :=
     (∀ p : PrimeSpectrum A,
       P.Holds.{u, u, 0, v} (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B))) →
     (∀ q : PrimeSpectrum B,
-      Algebra.IsGeometricallyRegular q.asIdeal.ResidueField (q.asIdeal.Fiber C)) →
+      Stacks.Algebra.IsGeometricallyRegular q.asIdeal.ResidueField (q.asIdeal.Fiber C)) →
     ∀ p : PrimeSpectrum A,
       P.Holds.{u, u, 0, v} (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber C))
 
@@ -225,7 +225,7 @@ Noetherian rings with `B` flat over `A` and `C` faithfully flat over `B`, if the
 over `A` have `P` for `C` then they have `P` for `B` as well. The target universe `max u v` is
 the one in which the fibres live. -/
 @[ega "IV 7.3.4" "special case"]
-public abbrev FaithfullyFlatDescent (P : RingMapProperty.{u, max u v}) : Prop :=
+public abbrev _root_.Stacks.FaithfullyFlatDescent (P : Stacks.RingMapProperty.{u, max u v}) : Prop :=
   ∀ (A B C : Type u)
     [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
@@ -236,12 +236,12 @@ public abbrev FaithfullyFlatDescent (P : RingMapProperty.{u, max u v}) : Prop :=
     ∀ p : PrimeSpectrum A,
       P.Holds.{u, u, 0, v} (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B))
 
-private lemma formalFibersHaveAt_localization
-    (P : RingMapProperty.{u, max u v})
-    (hC : RegularAscent P) (hD : FaithfullyFlatDescent P)
+private lemma _root_.Stacks.formalFibersHaveAt_localization
+    (P : Stacks.RingMapProperty.{u, max u v})
+    (hC : Stacks.RegularAscent P) (hD : Stacks.FaithfullyFlatDescent P)
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (hA : FormalFibersHaveAt.{u, 0, v} P A) (p : PrimeSpectrum A) :
-    FormalFibersHaveAt.{u, 0, v} P (Localization.AtPrime p.asIdeal) := by
+    (hA : Stacks.FormalFibersHaveAt.{u, 0, v} P A) (p : PrimeSpectrum A) :
+    Stacks.FormalFibersHaveAt.{u, 0, v} P (Localization.AtPrime p.asIdeal) := by
   let B := AdicCompletion (maximalIdeal A) A
   let : Module.FaithfullyFlat A B := Module.FaithfullyFlat.of_flat_of_isLocalHom
   obtain ⟨q, hq⟩ := (PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := A) (B := B)) p
@@ -257,33 +257,33 @@ private lemma formalFibersHaveAt_localization
   have hBq := hC A B Bq ((Stacks.FormalFibres.formalFibersHaveAt_iff P A).mp hA)
     (Stacks.FormalFibres.isGeometricallyRegular_fiber_of_isLocalization
       q.asIdeal.primeCompl)
-  have hreg := (isGRing_of_isPrecomplete_maximalIdeal B).2 q.asIdeal
-  rw [isRegularRingHom_algebraMap_iff] at hreg
+  have hreg := (Stacks.isGRing_of_isPrecomplete_maximalIdeal B).2 q.asIdeal
+  rw [Stacks.isRegularRingHom_algebraMap_iff] at hreg
   have hT := hC A Bq T hBq (fun r => (hreg.2 r.asIdeal).2)
-  have hpT := @fibersHave_of_isLocalization P A Ap T _ _ _ _ _ _ hApt
+  have hpT := @Stacks.fibersHave_of_isLocalization P A Ap T _ _ _ _ _ _ hApt
     p.asIdeal.primeCompl _ hT
   let f : Ap →+* Bq := algebraMap Ap Bq
   let D := AdicCompletion (maximalIdeal Ap) Ap
-  let g : D →+* T := adicCompletionMap f (maximalIdeal Ap) (maximalIdeal Bq)
+  let g : D →+* T := Stacks.adicCompletionMap f (maximalIdeal Ap) (maximalIdeal Bq)
     (map_maximalIdeal_le f)
   let : Algebra D T := g.toAlgebra
   let hAdt : IsScalarTower Ap D T := IsScalarTower.of_algebraMap_eq'
-    (adicCompletionMap_comp_algebraMap f _ _ _).symm
+    (Stacks.adicCompletionMap_comp_algebraMap f _ _ _).symm
   let : Module.Flat D T := (RingHom.flat_algebraMap_iff).mp
-    ((adicCompletionMap_flat_iff f).mpr
+    ((Stacks.adicCompletionMap_flat_iff f).mpr
       (RingHom.flat_algebraMap_iff.mpr inferInstance))
   let : IsLocalHom (algebraMap D T) := Stacks.FormalFibres.adicCompletionMap_isLocalHom f
   let : Module.FaithfullyFlat D T := Module.FaithfullyFlat.of_flat_of_isLocalHom
   exact (Stacks.FormalFibres.formalFibersHaveAt_iff P Ap).mpr
     (@hD Ap D T _ _ _ _ _ _ hAdt _ _ _ _ _ hpT)
 
-private lemma isPRingAt_of_formalFibersHaveAt_maximal
-    (P : RingMapProperty.{u, max u v})
-    (hC : RegularAscent P) (hD : FaithfullyFlatDescent P)
+private lemma _root_.Stacks.isPRingAt_of_formalFibersHaveAt_maximal
+    (P : Stacks.RingMapProperty.{u, max u v})
+    (hC : Stacks.RegularAscent P) (hD : Stacks.FaithfullyFlatDescent P)
     (R : Type u) [CommRing R] [IsNoetherianRing R]
     (h : ∀ (m : Ideal R) [m.IsMaximal],
-      FormalFibersHaveAt.{u, 0, v} P (Localization.AtPrime m)) :
-    IsPRingAt.{u, 0, v} P R := by
+      Stacks.FormalFibersHaveAt.{u, 0, v} P (Localization.AtPrime m)) :
+    Stacks.IsPRingAt.{u, 0, v} P R := by
   refine ⟨inferInstance, fun p => ?_⟩
   obtain ⟨m, hm, hpm⟩ := p.asIdeal.exists_le_maximal p.isPrime.ne_top
   let : m.IsMaximal := hm
@@ -299,15 +299,15 @@ private lemma isPRingAt_of_formalFibersHaveAt_maximal
   let e : Aq ≃+* Localization.AtPrime p.asIdeal :=
     (IsLocalization.algEquiv p.asIdeal.primeCompl Aq (Localization.AtPrime p.asIdeal)).toRingEquiv
   exact Stacks.FormalFibres.formalFibersHaveAt_of_ringEquiv.{u, u, 0, v} P e
-    (formalFibersHaveAt_localization P hC hD A (h m) ⟨q, inferInstance⟩)
+    (Stacks.formalFibersHaveAt_localization P hC hD A (h m) ⟨q, inferInstance⟩)
 
 /-- For a property of ring maps satisfying ascent through regular maps and
 faithfully flat descent, a Noetherian ring is a `P`-ring exactly when the formal fibres of its
 localizations at maximal ideals have `P`. -/
 @[stacks 0BIU]
-public theorem isPRing_iff_formalFibersHave_localization_maximal
+public theorem _root_.Stacks.isPRing_iff_formalFibersHave_localization_maximal
     {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (P : RingMapProperty.{max u v, max u v w})
+    (P : Stacks.RingMapProperty.{max u v, max u v w})
     (hC : ∀ (A B C : Type (max u v))
       [CommRing A] [CommRing B] [CommRing C]
       [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
@@ -316,7 +316,7 @@ public theorem isPRing_iff_formalFibersHave_localization_maximal
       (∀ p : PrimeSpectrum A,
         P.Holds (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B))) →
       (∀ q : PrimeSpectrum B,
-        Algebra.IsGeometricallyRegular q.asIdeal.ResidueField (q.asIdeal.Fiber C)) →
+        Stacks.Algebra.IsGeometricallyRegular q.asIdeal.ResidueField (q.asIdeal.Fiber C)) →
       ∀ p : PrimeSpectrum A,
         P.Holds (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber C)))
     (hD : ∀ (A B C : Type (max u v))
@@ -328,9 +328,9 @@ public theorem isPRing_iff_formalFibersHave_localization_maximal
         P.Holds (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber C))) →
       ∀ p : PrimeSpectrum A,
         P.Holds (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B))) :
-    IsPRingAt.{u, v, w} P R ↔
+    Stacks.IsPRingAt.{u, v, w} P R ↔
       ∀ (m : Ideal R) [m.IsMaximal],
-        FormalFibersHaveAt.{u, v, w} P
+        Stacks.FormalFibersHaveAt.{u, v, w} P
           (Localization.AtPrime m) := by
   constructor
   · exact fun h m hm ↦ h.2 ⟨m, hm.isPrime⟩
@@ -340,13 +340,13 @@ public theorem isPRing_iff_formalFibersHave_localization_maximal
     let : IsNoetherianRing R' :=
       isNoetherianRing_of_surjective R R' e.symm.toRingHom e.symm.surjective
     have h' : ∀ (m : Ideal R') [m.IsMaximal],
-        FormalFibersHaveAt.{max u v, 0, w} P (Localization.AtPrime m) := by
+        Stacks.FormalFibersHaveAt.{max u v, 0, w} P (Localization.AtPrime m) := by
       intro m hm
       let m₀ : Ideal R := m.comap e.symm.toRingHom
       let : m₀.IsMaximal := Ideal.comap_isMaximal_of_surjective _ e.symm.surjective
       exact Stacks.FormalFibres.formalFibersHaveAt_of_ringEquiv.{u, max u v, 0, w} P
         (Localization.localRingEquiv m₀ m e.symm rfl) (h m₀)
-    have hR' := isPRingAt_of_formalFibersHaveAt_maximal P hC hD R' h'
+    have hR' := Stacks.isPRingAt_of_formalFibersHaveAt_maximal P hC hD R' h'
     refine ⟨inferInstance, fun p => ?_⟩
     let p' : PrimeSpectrum R' := PrimeSpectrum.comap e.toRingHom p
     exact Stacks.FormalFibres.formalFibersHaveAt_of_ringEquiv.{max u v, u, 0, w} P
@@ -379,13 +379,13 @@ open scoped TensorProduct
 
 universe u
 
-private theorem fibers_congr
-    (P : RingMapProperty.{u, u})
+private theorem _root_.Stacks.fibers_congr
+    (P : Stacks.RingMapProperty.{u, u})
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] [IsNoetherianRing S] [IsNoetherianRing T]
     (e : S ≃ₐ[R] T) :
-    FibersHaveProperty (fun f ↦ P f) R S →
-      FibersHaveProperty (fun f ↦ P f) R T := by
+    Stacks.FibersHaveProperty (fun f ↦ P f) R S →
+      Stacks.FibersHaveProperty (fun f ↦ P f) R T := by
   intro h p hp
   let ep : p.Fiber S ≃ₐ[p.ResidueField] p.Fiber T :=
     Algebra.TensorProduct.congr (AlgEquiv.refl) e
@@ -393,11 +393,11 @@ private theorem fibers_congr
   ext
   simp [ep]
 
-private theorem formalFibersHave_to_fibersHaveProperty
-    (P : RingMapProperty.{u, u})
+private theorem _root_.Stacks.formalFibersHave_to_fibersHaveProperty
+    (P : Stacks.RingMapProperty.{u, u})
     {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    (h : FormalFibersHave P R) :
-    FibersHaveProperty (fun f ↦ P f) R
+    (h : Stacks.FormalFibersHave P R) :
+    Stacks.FibersHaveProperty (fun f ↦ P f) R
       (AdicCompletion (maximalIdeal R) R) := by
   intro p hp
   let e : AdicCompletion (maximalIdeal R) R ⊗[R] p.ResidueField ≃+*
@@ -413,13 +413,13 @@ private theorem formalFibersHave_to_fibersHaveProperty
   exact P.respectsIso.1 _ e (h ⟨p, hp⟩)
 
 /-- The projection of the image of `a : A` in the `I`-adic completion to `A ⧸ I` is its class. -/
-private theorem evalOneₐ_algebraMap {A : Type u} [CommRing A] (I : Ideal A) (a : A) :
+private theorem _root_.Stacks.evalOneₐ_algebraMap {A : Type u} [CommRing A] (I : Ideal A) (a : A) :
     AdicCompletion.evalOneₐ I (algebraMap A (AdicCompletion I A) a) = Ideal.Quotient.mk I a :=
   rfl
 
 /-- The kernel of the projection of the `I`-adic completion to `A ⧸ I` lies in any ideal `q`
 containing the image of `I`. -/
-private theorem ker_evalOneₐ_le_of_map_le {A : Type u} [CommRing A] [IsNoetherianRing A]
+private theorem _root_.Stacks.ker_evalOneₐ_le_of_map_le {A : Type u} [CommRing A] [IsNoetherianRing A]
     (I : Ideal A) (q : Ideal (AdicCompletion I A)) (h : I.map (algebraMap A _) ≤ q) :
     RingHom.ker (AdicCompletion.evalOneₐ I).toRingHom ≤ q := by
   rw [AdicCompletion.ker_evalOneₐ_eq_map I I.fg_of_isNoetherianRing]
@@ -517,21 +517,21 @@ public theorem localized_completion_bridge
 
 end Stacks.FormalFibres
 
-private theorem completion_fibers_of_localization
-    (P : RingMapProperty.{u, u})
+private theorem _root_.Stacks.completion_fibers_of_localization
+    (P : Stacks.RingMapProperty.{u, u})
     (hdescent : ∀ {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
       [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
       [IsNoetherianRing R] [IsNoetherianRing S] [IsNoetherianRing T]
       [Module.Flat R S] [Module.FaithfullyFlat S T],
-      FibersHaveProperty (fun f ↦ P f) R T →
-        FibersHaveProperty (fun f ↦ P f) R S)
+      Stacks.FibersHaveProperty (fun f ↦ P f) R T →
+        Stacks.FibersHaveProperty (fun f ↦ P f) R S)
     {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (hA : IsPRing P A) (I : Ideal A)
+    (hA : Stacks.IsPRing P A) (I : Ideal A)
     (q : Ideal (AdicCompletion I A)) [q.IsMaximal] :
     let p := q.under A
     letI : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
       Localization.AtPrime.algebraOfLiesOver p q
-    FibersHaveProperty (fun f ↦ P f)
+    Stacks.FibersHaveProperty (fun f ↦ P f)
       (Localization.AtPrime p) (Localization.AtPrime q) := by
   dsimp only
   let p := q.under A
@@ -542,13 +542,13 @@ private theorem completion_fibers_of_localization
   let : Algebra R S := Localization.AtPrime.algebraOfLiesOver p q
   have hb := Stacks.FormalFibres.localized_completion_bridge I q
   let : Module.Flat R S := hb.1
-  obtain ⟨e, he⟩ := exists_adicCompletion_ringEquiv_of_flat
+  obtain ⟨e, he⟩ := Stacks.exists_adicCompletion_ringEquiv_of_flat
     (A := R) (B := S) (maximalIdeal R).fg_of_isNoetherianRing hb.2.1 hb.2.2
   let T := AdicCompletion (maximalIdeal S) S
   let : Algebra R T := ((algebraMap S T).comp (algebraMap R S)).toAlgebra
   let : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have hff : Module.FaithfullyFlat S T :=
-    AdicCompletion.faithfullyFlat_of_le_ringJacobson
+    Stacks.AdicCompletion.faithfullyFlat_of_le_ringJacobson
       (maximalIdeal S) (by rw [IsLocalRing.ringJacobson_eq_maximalIdeal])
   let : Module.FaithfullyFlat S T := hff
   let e' : AdicCompletion (maximalIdeal R) R ≃ₐ[R] T :=
@@ -556,31 +556,31 @@ private theorem completion_fibers_of_localization
   have hTower : IsScalarTower R S T := inferInstance
   exact @hdescent R S T inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance hTower inferInstance inferInstance inferInstance hb.1 hff
-    (fibers_congr P e' (formalFibersHave_to_fibersHaveProperty P (hA.2 ⟨p, inferInstance⟩)))
+    (Stacks.fibers_congr P e' (Stacks.formalFibersHave_to_fibersHaveProperty P (hA.2 ⟨p, inferInstance⟩)))
 
 /-- If `A` is a `P`-ring, `P` is local for localization, and `P` descends
 along faithfully flat maps in flat towers of Noetherian rings, then all fibres of the map from
 `A` to its completion along any ideal have property `P`. -/
 @[stacks 0BK9, ega "IV 7.4.6"]
-public theorem fibersHaveProperty_adicCompletion_of_isPRing
-    (P : RingMapProperty.{u, u})
-    (hlocal : IsLocalForLocalization (fun f => P f))
+public theorem _root_.Stacks.fibersHaveProperty_adicCompletion_of_isPRing
+    (P : Stacks.RingMapProperty.{u, u})
+    (hlocal : Stacks.IsLocalForLocalization (fun f => P f))
     (hdescent : ∀ {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
       [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
       [IsNoetherianRing R] [IsNoetherianRing S] [IsNoetherianRing T]
       [Module.Flat R S] [Module.FaithfullyFlat S T],
-      FibersHaveProperty (fun f => P f) R T →
-        FibersHaveProperty (fun f => P f) R S)
+      Stacks.FibersHaveProperty (fun f => P f) R T →
+        Stacks.FibersHaveProperty (fun f => P f) R S)
     {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (hA : IsPRing P A) (I : Ideal A) :
-    FibersHaveProperty (fun f => P f) A (AdicCompletion I A) := by
-  let hPiso : RespectsIsomorphisms (fun f => P f) :=
+    (hA : Stacks.IsPRing P A) (I : Ideal A) :
+    Stacks.FibersHaveProperty (fun f => P f) A (AdicCompletion I A) := by
+  let hPiso : Stacks.RespectsIsomorphisms (fun f => P f) :=
     ⟨fun f e h ↦ P.respectsIso.1 f e h, fun f e h ↦ P.respectsIso.2 f e h⟩
-  rw [(fibersHaveProperty_iff_localizations_at_primes_and_maximals
+  rw [(Stacks.fibersHaveProperty_iff_localizations_at_primes_and_maximals
     (fun f => P f) hPiso hlocal A (AdicCompletion I A)).1,
-    (fibersHaveProperty_iff_localizations_at_primes_and_maximals
+    (Stacks.fibersHaveProperty_iff_localizations_at_primes_and_maximals
     (fun f => P f) hPiso hlocal A (AdicCompletion I A)).2]
-  exact fun q hq ↦ completion_fibers_of_localization P hdescent hA I q
+  exact fun q hq ↦ Stacks.completion_fibers_of_localization P hdescent hA I q
 
 end
 

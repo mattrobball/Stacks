@@ -58,6 +58,7 @@ along the isomorphism `ι`.
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -69,11 +70,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
@@ -82,17 +84,17 @@ attribute [local instance] isGrothendieckAbelian_modules
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_NumericalTensorPowerProductsBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_NumericalTensorPowerProductsBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_NumericalTensorPowerProductsBaseChange B S hS).has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D₀ : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D₀ : CoherentSituation B S hS)
   {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ D₀.Y)
 
 namespace CoherentSituation
@@ -214,3 +216,4 @@ end NumericalSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

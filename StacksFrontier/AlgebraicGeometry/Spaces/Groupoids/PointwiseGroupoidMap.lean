@@ -33,12 +33,14 @@ spaces, and the two groupoids in presheaves need not be the groupoids of points 
 * [Stacks Project, Tag 06KB](https://stacks.math.columbia.edu/tag/06KB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
+open _root_.CategoryTheory CategoryTheory.Pseudofunctor Opposite Deformation
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -116,11 +118,12 @@ noncomputable def pointwiseMapData {𝒢 ℋ : GroupoidInFunctors.{u, v, w} 𝒞
 groupoids in presheaves.** -/
 noncomputable def pointwiseMap {𝒢 ℋ : GroupoidInFunctors.{u, v, w} 𝒞ᵒᵖ}
     (f : GroupoidInFunctors.Hom 𝒢 ℋ) :
-    BasedFunctor (presheafOfGroupoids (evaluationGroupoidFunctor 𝒢))
-      (presheafOfGroupoids (evaluationGroupoidFunctor ℋ)) where
+    BasedFunctor (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor 𝒢))
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor ℋ)) where
   toFunctor := CoGrothendieck.map (pointwiseMapData f).val
   w := CoGrothendieck.map_comp_forget (pointwiseMapData f).val
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

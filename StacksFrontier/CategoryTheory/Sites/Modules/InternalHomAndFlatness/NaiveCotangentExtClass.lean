@@ -190,7 +190,7 @@ private lemma exists_shortExact_representing_extOne [HasExt D] [HasDerivedCatego
       (hS : (ShortComplex.mk i p h).ShortExact),
       Abelian.Ext.homEquiv hS.extClass = ξ := by
   obtain ⟨H, i, p, h, hS, hh⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum D M G).1
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum D M G).1
       ((Abelian.Ext.homEquiv (X := M) (Y := G)).symm ξ)
   refine ⟨H, i, p, h, hS, ?_⟩
   rw [hh]
@@ -482,7 +482,7 @@ end Derivations
 section FreeModule
 
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite
   derivationsFunctor)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
@@ -617,7 +617,7 @@ polynomial presentation `α : E ⟶ B`: the class in `Ext¹_B(NL(α), G)` of the
 `NL(α)` to the sheaf `G` placed in degree `-1` which is `f` in degree `-1`. -/
 noncomputable def presentationConormalExtClass
     (f : (presentationConormalSequence.{v, u, max w u v, w} J A B a E α).X₁ ⟶ G) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1 :=
   DerivedCategory.Q.map (HomologicalComplex.mkHomToSingle
@@ -663,7 +663,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{max w u v} RingCat.{max w u v})]
 /-- A first Ext class of `NL(α)` whose restriction to the degree `0` term vanishes is the class
 of a homomorphism out of the conormal sheaf. -/
 private lemma exists_conormalHom_of_restriction_eq_zero
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1)
     (hξ : DerivedCategory.Q.map
@@ -694,7 +694,7 @@ end ExtClass
 section Existence
 
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{max w u v}]
@@ -713,7 +713,7 @@ is a map of sheaves of sets `α : E ⟶ B` presenting `B` over `A` for which `ξ
 out of the conormal sheaf of the presentation, with `α` itself locally
 surjective, as the source's construction `ℰ = ℬ ×_Ω ℋ` gives it. -/
 theorem exists_locallySurjective_presentation_conormalExtClass
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (naiveCotangentComplex.{v, u, max w u v, w} J A B a))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1) :
     ∃ (E : Sheaf J (Type (max w u v))) (α : E.obj ⟶ underlyingPresheaf J B)
@@ -902,7 +902,7 @@ is a map of sheaves of sets `α : E ⟶ B` presenting `B` over `A` for which `ξ
 out of the conormal sheaf of the presentation. -/
 @[stacks 08UJ]
 theorem exists_presentation_conormalExtClass
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (naiveCotangentComplex.{v, u, max w u v, w} J A B a))
       ((DerivedCategory.singleFunctor _ 0).obj G) 1) :
     ∃ (E : Sheaf J (Type (max w u v))) (α : E.obj ⟶ underlyingPresheaf J B)

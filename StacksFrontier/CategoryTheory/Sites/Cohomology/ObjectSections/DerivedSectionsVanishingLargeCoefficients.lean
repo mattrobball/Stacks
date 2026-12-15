@@ -94,7 +94,7 @@ theorem isZero_rightDerived_evaluation_of_isZero_rightDerived_sheafSections
   have : PreservesFiniteColimits (SheafOfModules.toSheaf.{max u v t} R) :=
     toSheaf_preservesFiniteColimits J R
   have hA : ∀ m, 0 < m → IsZero (((SheafOfModules.toSheaf R).rightDerived m).obj F) :=
-    fun m hm => (SheafOfModules.toSheaf R).isZero_rightDerived_of_exact F m hm
+    fun m hm => (CategoryTheory.Functor.isZero_rightDerived_of_exact (SheafOfModules.toSheaf R) F m hm)
   have hGT : ∀ Z : SheafOfModules.{max u v t} R, Injective Z →
       Stacks.RightDerivedComp.acyclic ((sheafSections J AddCommGrpCat.{max u v t}).obj (op U))
         ((SheafOfModules.toSheaf R).obj Z) := fun Z hZ m hm =>

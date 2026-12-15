@@ -36,7 +36,7 @@ splitting principle and Bertini's theorem of the source by Grassmannians.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
 
 universe u
 
@@ -72,8 +72,8 @@ namespace GrassmannianTowerEmbedding
 variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {f : X ⟶ Y}
 
 /-- The classes of `K₀(Vect(X))` that extend to the top of the tower. -/
-def Extends (T : GrassmannianTowerEmbedding f) (x : VectorBundleKZero X.obj.left) : Prop :=
-  ∃ y : VectorBundleKZero T.W.obj.left, pullbackRingHom T.j.hom.left y = x
+def Extends (T : GrassmannianTowerEmbedding f) (x : AlgebraicGeometry.VectorBundleKZero X.obj.left) : Prop :=
+  ∃ y : AlgebraicGeometry.VectorBundleKZero T.W.obj.left, pullbackRingHom T.j.hom.left y = x
 
 /-- `T'` refines `T`: its embedding lifts that of `T`. -/
 def Refines (T' T : GrassmannianTowerEmbedding f) : Prop :=
@@ -92,7 +92,7 @@ theorem Refines.trans {T'' T' T : GrassmannianTowerEmbedding f} (h₁ : T''.Refi
 
 /-- A class extending to `T` extends to every refinement of `T`. -/
 theorem Extends.of_refines {T' T : GrassmannianTowerEmbedding f} (h : T'.Refines T)
-    {x : VectorBundleKZero X.obj.left} (hx : T.Extends x) : T'.Extends x := by
+    {x : AlgebraicGeometry.VectorBundleKZero X.obj.left} (hx : T.Extends x) : T'.Extends x := by
   obtain ⟨ρ, hρ⟩ := h
   obtain ⟨y, rfl⟩ := hx
   refine ⟨pullbackRingHom ρ.hom.left y, ?_⟩
@@ -105,14 +105,14 @@ theorem extends_zero (T : GrassmannianTowerEmbedding f) : T.Extends 0 :=
   ⟨0, map_zero _⟩
 
 /-- A sum of classes extending to the top of the tower extends to it. -/
-theorem Extends.add {T : GrassmannianTowerEmbedding f} {x x' : VectorBundleKZero X.obj.left}
+theorem Extends.add {T : GrassmannianTowerEmbedding f} {x x' : AlgebraicGeometry.VectorBundleKZero X.obj.left}
     (hx : T.Extends x) (hx' : T.Extends x') : T.Extends (x + x') := by
   obtain ⟨y, rfl⟩ := hx
   obtain ⟨y', rfl⟩ := hx'
   exact ⟨y + y', map_add _ _ _⟩
 
 /-- The negative of a class extending to the top of the tower extends to it. -/
-theorem Extends.neg {T : GrassmannianTowerEmbedding f} {x : VectorBundleKZero X.obj.left}
+theorem Extends.neg {T : GrassmannianTowerEmbedding f} {x : AlgebraicGeometry.VectorBundleKZero X.obj.left}
     (hx : T.Extends x) : T.Extends (-x) := by
   obtain ⟨y, rfl⟩ := hx
   exact ⟨-y, map_neg _ _⟩
@@ -136,17 +136,17 @@ theorem exists_refines_extends_of_rank (T : GrassmannianTowerEmbedding f) (E : X
     rwa [Nat.sub_sub_self (by omega : r ≤ m)]
   have := hφ
   have := hQ'
-  obtain ⟨g, hg⟩ := Grassmannian.exists_pullbackRingHom_universalClass_eq_classOf
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.Grassmannian.exists_pullbackRingHom_universalClass_eq_classOf
     (k := m - r) Q φ
   set G := SmoothProjectiveScheme.grassmannian k (m - r) m
   let g' : X.obj.left ⟶ G.obj.left :=
     pullback.lift (f := terminal.from (Spec (.of k)))
-      (g := terminal.from (Grassmannian.scheme.{u} (m - r) m)) X.obj.hom g
+      (g := terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} (m - r) m)) X.obj.hom g
       (terminal.hom_ext _ _)
   have hg'G : g' ≫ G.obj.hom = X.obj.hom := pullback.lift_fst _ _ _
-  let τ : G.obj.left ⟶ Grassmannian.scheme.{u} (m - r) m :=
+  let τ : G.obj.left ⟶ AlgebraicGeometry.Grassmannian.scheme.{u} (m - r) m :=
     pullback.snd (terminal.from (Spec (.of k)))
-      (terminal.from (Grassmannian.scheme.{u} (m - r) m))
+      (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} (m - r) m))
   have hg'q : g' ≫ τ = g := pullback.lift_snd _ _ _
   let hl : X.obj.left ⟶ Limits.pullback T.W.obj.hom G.obj.hom :=
     pullback.lift T.j.hom.left g' (by rw [Over.w T.j.hom, hg'G])
@@ -163,7 +163,7 @@ theorem exists_refines_extends_of_rank (T : GrassmannianTowerEmbedding f) (E : X
     ⟨fst T.W G, hhfst⟩, ?_⟩
   · rw [← Category.assoc, hhfst, T.fac]
   refine ⟨pullbackRingHom (pullback.snd T.W.obj.hom G.obj.hom ≫ τ)
-      (Grassmannian.universalClass.{u} (m - r) m) *
+      (AlgebraicGeometry.Grassmannian.universalClass.{u} (m - r) m) *
     pullbackRingHom (pullback.fst T.W.obj.hom G.obj.hom) β, ?_⟩
   change pullbackRingHom hl _ = _
   rw [map_mul, ← pullbackRingHom_comp_apply, ← pullbackRingHom_comp_apply, ← Category.assoc,
@@ -171,9 +171,9 @@ theorem exists_refines_extends_of_rank (T : GrassmannianTowerEmbedding f) (E : X
 
 /-- **Every class extends to some refinement**, for `X` connected. -/
 theorem exists_refines_extends [ConnectedSpace X.obj.left] (T : GrassmannianTowerEmbedding f)
-    (x : VectorBundleKZero X.obj.left) :
+    (x : AlgebraicGeometry.VectorBundleKZero X.obj.left) :
     ∃ T' : GrassmannianTowerEmbedding f, T'.Refines T ∧ T'.Extends x := by
-  have : IsIntegral X.obj.left :=
+  have : AlgebraicGeometry.IsIntegral X.obj.left :=
     Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (k := k) X.obj.hom
   obtain ⟨p, rfl⟩ := QuotientAddGroup.mk'_surjective _ x
   induction p using FreeAddCommGroup.induction_on generalizing T with
@@ -185,13 +185,13 @@ theorem exists_refines_extends [ConnectedSpace X.obj.left] (T : GrassmannianTowe
           (R := X.obj.left.ringCatSheaf) M := ⟨hM.exists_isFiniteLocallyFreeData⟩
       obtain ⟨x₀⟩ : Nonempty X.obj.left := inferInstance
       obtain ⟨r, hr⟩ : ∃ r : ℕ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-          M r := ⟨_, Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M _ x₀ rfl⟩
+          M r := ⟨_, AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M _ x₀ rfl⟩
       rcases Nat.eq_zero_or_pos r with rfl | hr0
-      · exact ⟨T, .refl T, 0, (map_zero _).trans (VectorBundleKZero.classOf_eq_zero_of_isZero
+      · exact ⟨T, .refl T, 0, (map_zero _).trans (classOf_eq_zero_of_isZero
           (@Stacks.Chow.isZero_of_isFiniteLocallyFreeOfRank_zero _ _ hr)).symm⟩
       · exact exists_refines_extends_of_rank T M r hr0
     · exact ⟨T, .refl T, 0, (map_zero _).trans
-        (VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M hM).symm⟩
+        (classOf_eq_zero_of_not_isFiniteLocallyFree M hM).symm⟩
   | neg p hp =>
     obtain ⟨T', hT', hx⟩ := hp T
     exact ⟨T', hT', by simpa only [map_neg] using hx.neg⟩
@@ -213,7 +213,7 @@ Grassmannian bundles `π : W ⟶ Y` and a closed immersion `j : X ⟶ W` with `j
 `x = j^*y` for some `y ∈ K₀(Vect(W))`. -/
 theorem exists_grassmannianTowerEmbedding {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (f : X ⟶ Y) [IsClosedImmersion f.hom.left] [ConnectedSpace X.obj.left]
-    (x : VectorBundleKZero X.obj.left) :
+    (x : AlgebraicGeometry.VectorBundleKZero X.obj.left) :
     ∃ T : GrassmannianTowerEmbedding f, T.Extends x :=
   ((GrassmannianTowerEmbedding.ofClosedImmersion f).exists_refines_extends x).imp fun _ h => h.2
 

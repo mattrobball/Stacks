@@ -61,6 +61,7 @@ is the hypothesis of Stacks 037A rather than the dense hypothesis used here.)
 
 @[expose] public section
 
+namespace Stacks
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The irreducible-valued strengthening of
@@ -89,8 +90,8 @@ theorem irreducibleSpace_of_isOpenMap_of_dense_isIrreducible_fiber
     (hfib : Dense {y : Y | IsIrreducible (f ⁻¹' {y})}) :
     IrreducibleSpace X := by
   have h : IsIrreducible (Set.univ : Set X) := by
-    have h' := (IrreducibleSpace.isIrreducible_univ Y).preimage_of_dense_isIrreducible_fiber
-      f hfopen (by rw [Set.univ_inter]; exact fun y _ ↦ hfib y)
+    have h' := (Stacks.IsIrreducible.preimage_of_dense_isIrreducible_fiber (IrreducibleSpace.isIrreducible_univ Y)
+      f hfopen (by rw [Set.univ_inter]; exact fun y _ ↦ hfib y))
     rwa [Set.preimage_univ] at h'
   rw [irreducibleSpace_def, Set.top_eq_univ]
   exact h
@@ -108,3 +109,4 @@ theorem irreducibleSpace_of_continuous_of_dense_isIrreducible_fiber
     (hfib : Dense {y : Y | IsIrreducible (f ⁻¹' {y})}) :
     IrreducibleSpace X :=
   irreducibleSpace_of_isOpenMap_of_dense_isIrreducible_fiber hfopen hfib
+end Stacks

@@ -84,7 +84,7 @@ public theorem fiberDimensionAt_eq_relativeDimensionAt
        Algebra.relativeDimensionAt Γ(S, V.val) (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal) := by
   have _ : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   have _ : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
-  have hopen := fiberDimensionAt_eq_of_open_square
+  have hopen := AlgebraicGeometry.fiberDimensionAt_eq_of_open_square
     U.property.fromSpec f (Spec.map (f.appLE V.val U.val hUV)) V.property.fromSpec
     (IsAffineOpen.SpecMap_appLE_fromSpec f V.property U.property hUV).symm (U.property.primeIdealOf
         ⟨x, hxU⟩)

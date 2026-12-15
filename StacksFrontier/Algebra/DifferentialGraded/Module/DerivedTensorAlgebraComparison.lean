@@ -80,9 +80,10 @@ universe, so the three algebras are taken at `DifferentialGradedAlgebra.{u, u}`.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -605,3 +606,4 @@ def derivedTensorBaseChangeComparison :
 end DifferentialGraded
 
 end
+end Stacks

@@ -32,6 +32,7 @@ cardinals of Stacks 000J and 000U.
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal Ordinal
 
 universe u
@@ -109,3 +110,4 @@ theorem power_le_two_power {μ a b : Cardinal.{u}}
   power_le_two_power_of_le hμ ha hb
 
 end Cardinal
+end Stacks

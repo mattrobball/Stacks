@@ -38,24 +38,26 @@ other give an affine fibre product.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A fibre product of two affine schemes over a separated base is affine.** A morphism from an
 affine scheme to a separated scheme is an affine morphism, and an affine morphism on one leg with
 an affine scheme on the other has affine fibre product. -/
-theorem isAffine_pullback_of_isSeparated_base {A A' V : Scheme.{u}}
-    (a : A ⟶ V) (a' : A' ⟶ V) (hA : IsAffine A) (hA' : IsAffine A')
-    (hV : V.IsSeparated) : IsAffine (pullback a a') := by
-  have _ : IsAffine A := hA
-  have _ : IsAffine A' := hA'
+theorem isAffine_pullback_of_isSeparated_base {A A' V : AlgebraicGeometry.Scheme.{u}}
+    (a : A ⟶ V) (a' : A' ⟶ V) (hA : AlgebraicGeometry.IsAffine A) (hA' : AlgebraicGeometry.IsAffine A')
+    (hV : V.IsSeparated) : AlgebraicGeometry.IsAffine (Limits.pullback a a') := by
+  have _ : AlgebraicGeometry.IsAffine A := hA
+  have _ : AlgebraicGeometry.IsAffine A' := hA'
   have _ : V.IsSeparated := hV
-  have _ : IsAffineHom a :=
+  have _ : AlgebraicGeometry.IsAffineHom a :=
     Stacks.AffineFromUniversallyClosed.isAffineHom_of_isAffine_of_isSeparated a
   infer_instance
 
@@ -67,12 +69,13 @@ supply: the components of the relation triple are fibre products over the quasi-
 what lets Stacks 0F9Q be applied a second time — does not follow from base change along the
 square. A quasi-affine scheme is separated, so this is
 `AlgebraicGeometry.isAffine_pullback_of_isSeparated_base`. -/
-theorem isAffine_pullback_of_isQuasiAffine_base {A A' V : Scheme.{u}}
-    (a : A ⟶ V) (a' : A' ⟶ V) (hA : IsAffine A) (hA' : IsAffine A')
-    (hV : V.IsQuasiAffine) : IsAffine (pullback a a') :=
+theorem isAffine_pullback_of_isQuasiAffine_base {A A' V : AlgebraicGeometry.Scheme.{u}}
+    (a : A ⟶ V) (a' : A' ⟶ V) (hA : AlgebraicGeometry.IsAffine A) (hA' : AlgebraicGeometry.IsAffine A')
+    (hV : V.IsQuasiAffine) : AlgebraicGeometry.IsAffine (Limits.pullback a a') :=
   have _ : V.IsQuasiAffine := hV
   isAffine_pullback_of_isSeparated_base a a' hA hA' inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

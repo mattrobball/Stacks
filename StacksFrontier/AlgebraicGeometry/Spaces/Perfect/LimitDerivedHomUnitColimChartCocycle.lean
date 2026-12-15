@@ -50,15 +50,17 @@ comparison the composition law is
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z : AlgebraicSpaces B S hS}
 
@@ -76,13 +78,13 @@ Both sides are restriction of a section along the same morphism of the model of 
 theorem moduleSheafFunctor_map_spacesEtaleModelPushforwardComp_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
         (spacesEtaleModelStructureSheaf B S hS Z))).map
         ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M) =
       (smallModelBaseChangeRestrictionComp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS X))).obj M) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The base change of the models, read on the spaces-étale site: the comparison of
 `AlgebraicGeometry.Space.smallModelBaseChange` with
@@ -215,19 +217,19 @@ theorem smallModelBaseChangeRestrictionComparison_cocycle (f : X ⟶ Y) (g : Y �
         (equivSmallModel.{u} (SpacesEtale B S hS Z)).functor
         (smallModelBaseChangeComp B S hS f g)) (Type u)
         (SpacesEtale.topology B S hS Z) (smallModelTopology B S hS X) :=
-    Iso.ext (Functor.whiskerRight_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
+    Iso.ext (CategoryTheory.Functor.whiskerRight_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
   have h2 : Functor.isoWhiskerLeft (smallModelBaseChangeRestriction B S hS f)
         (smallModelBaseChangeRestrictionComparison B S hS g) =
       Functor.sheafPushforwardContinuousIso (Functor.isoWhiskerRight
         (smallModelBaseChangeComparison B S hS g) (smallModelBaseChange B S hS f)) (Type u)
         (SpacesEtale.topology B S hS Z) (smallModelTopology B S hS X) :=
-    Iso.ext (Functor.whiskerLeft_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
+    Iso.ext (CategoryTheory.Functor.whiskerLeft_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
   have h3 : Functor.isoWhiskerRight (smallModelBaseChangeRestrictionComparison B S hS f)
         (spacesDirectImage B S hS g) =
       Functor.sheafPushforwardContinuousIso (Functor.isoWhiskerLeft
         (spacesBaseChange B S hS g).functor (smallModelBaseChangeComparison B S hS f)) (Type u)
         (SpacesEtale.topology B S hS Z) (smallModelTopology B S hS X) :=
-    Iso.ext (Functor.whiskerRight_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
+    Iso.ext (CategoryTheory.Functor.whiskerRight_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
   have h4 : Functor.isoWhiskerLeft (smallModelComparisonRestriction B S hS X)
         (spacesBaseChange_pushforward_compTypeU B S hS f g) =
       Functor.sheafPushforwardContinuousIso (Functor.isoWhiskerRight
@@ -237,16 +239,16 @@ theorem smallModelBaseChangeRestrictionComparison_cocycle (f : X ⟶ Y) (g : Y �
     have hpc : spacesBaseChange_pushforward_compTypeU B S hS f g =
         Functor.sheafPushforwardContinuousIso (spacesBaseChange_comp B S hS f g) (Type u)
           (SpacesEtale.topology B S hS Z) (SpacesEtale.topology B S hS X) :=
-      Iso.ext (Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _)
+      Iso.ext (CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq _ _ _ _ _)
     rw [hpc]
-    exact Iso.ext (Functor.whiskerLeft_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
+    exact Iso.ext (CategoryTheory.Functor.whiskerLeft_sheafPushforwardContinuousIso_hom _ _ _ _ _ _)
   refine Eq.trans ?_ (Eq.trans (congrArg (fun e => Functor.sheafPushforwardContinuousIso e
       (Type u) (SpacesEtale.topology B S hS Z) (smallModelTopology B S hS X))
     (smallModelBaseChangeComparison_cocycle B S hS f g)) ?_)
-  · rw [h1, Functor.sheafPushforwardContinuousIso_trans]
+  · rw [h1, CategoryTheory.Functor.sheafPushforwardContinuousIso_trans]
     rfl
-  · rw [h2, h3, h4, Functor.sheafPushforwardContinuousIso_trans,
-      Functor.sheafPushforwardContinuousIso_trans]
+  · rw [h2, h3, h4, CategoryTheory.Functor.sheafPushforwardContinuousIso_trans,
+      CategoryTheory.Functor.sheafPushforwardContinuousIso_trans]
     rfl
 
 /-- `AlgebraicGeometry.Space.smallModelBaseChangeRestrictionComparison_cocycle` at a sheaf. -/
@@ -414,12 +416,12 @@ into the chart functor, is restriction along the composition isomorphism of the 
 theorem moduleSheafFunctor_map_spacesEtaleModelChartModules_map_pushforwardComp (f : X ⟶ Y)
     (g : Y ⟶ Z) (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((spacesEtaleModelChartModules B S hS Z).map
           ((spacesEtaleModelPushforwardComp B S hS f g).hom.app M)) =
       (spacesEtaleModelChartRestriction B S hS Z).map
         ((smallModelBaseChangeRestrictionComp B S hS f g).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
             (spacesEtaleModelStructureSheaf B S hS X))).obj M)) :=
   congrArg (spacesEtaleModelChartRestriction B S hS Z).map
     (moduleSheafFunctor_map_spacesEtaleModelPushforwardComp_hom_app B S hS f g M)
@@ -432,24 +434,25 @@ theorem spacesEtaleModelChartDirectImageIso_cocycle_moduleSheaf (f : X ⟶ Y) (g
       (spacesEtaleModelStructureSheaf B S hS X))) :
     (spacesEtaleModelChartRestriction B S hS Z).map
           ((smallModelBaseChangeRestrictionComp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
               (spacesEtaleModelStructureSheaf B S hS X))).obj M)) ≫
         (spacesEtaleModelChartDirectImageIso B S hS (f ≫ g)).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
             (spacesEtaleModelStructureSheaf B S hS X))).obj M) =
       (spacesEtaleModelChartDirectImageIso B S hS g).hom.app
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
             (spacesEtaleModelStructureSheaf B S hS Y))).obj
             ((spacesEtaleModelHom B S hS f).pushforwardTopos.obj M)) ≫
         (smallToposMorphismTypeU B S hS g).pushforward.map
             ((spacesEtaleModelChartDirectImageIso B S hS f).hom.app
-              ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+              ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
                 (spacesEtaleModelStructureSheaf B S hS X))).obj M)) ≫
           (smallToposMorphismTypeU_comp B S hS f g).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj
               ((spacesEtaleModelChartModules B S hS X).obj M)) :=
   spacesEtaleModelChartDirectImageIso_cocycle B S hS f g _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

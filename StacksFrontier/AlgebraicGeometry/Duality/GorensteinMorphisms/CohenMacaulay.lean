@@ -23,20 +23,22 @@ of the fibre at each point of the source, being a Gorenstein local ring, is Cohe
 * [Stacks Project, Tag 0C06](https://stacks.math.columbia.edu/tag/0C06)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Stacks Project, Tag 0C06.** A morphism with locally Noetherian fibres that is Gorenstein
 at a point of its source is Cohen--Macaulay at that point. -/
 public theorem isCohenMacaulayAt_of_isGorensteinAt
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) {x : X} (h : IsGorensteinAt f hf x) :
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) {x : X} (h : IsGorensteinAt f hf x) :
     IsCohenMacaulayAt f hf x :=
   let := hf (f x)
   ⟨h.1, Dualizing.IsGorensteinLocalRing.isCohenMacaulayLocalRing _ h.2⟩
@@ -44,10 +46,11 @@ public theorem isCohenMacaulayAt_of_isGorensteinAt
 /-- **Stacks Project, Tag 0C06.** A Gorenstein morphism is Cohen--Macaulay. -/
 @[stacks 0C06]
 public theorem isCohenMacaulay_of_isGorenstein
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (h : IsGorenstein f hf) :
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (h : IsGorenstein f hf) :
     IsCohenMacaulay f hf :=
   fun x => isCohenMacaulayAt_of_isGorensteinAt f hf (h x)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

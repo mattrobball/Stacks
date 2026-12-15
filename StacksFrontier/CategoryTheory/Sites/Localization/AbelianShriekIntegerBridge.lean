@@ -204,7 +204,7 @@ def jShriekUnitIsoFreeAbelianSheaf :
       (ModuleCat.{u} (ULift.{u} ℤ))
     (abelianLocalizationShriek J F).obj (𝟙_ _) ≅
       (sheafIntegerModuleEquivalence J).inverse.obj
-        ((Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F)) := by
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F)) := by
   let := Sheaf.monoidalCategory (localizationTopology J F)
     (ModuleCat.{u} (ULift.{u} ℤ))
   exact (sheafIntegerModuleEquivalence J).unitIso.app
@@ -257,7 +257,7 @@ def jShriekPullbackIsoFreeAbelianSheafTensor
     (abelianLocalizationShriek J F).obj
         ((abelianLocalizationInverseImage J F).obj H) ≅
       (sheafIntegerModuleEquivalence J).inverse.obj
-        ((Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F)) ⊗ H := by
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj ((sheafToPresheaf J (Type u)).obj F)) ⊗ H := by
   let := Sheaf.monoidalCategory J (ModuleCat.{u} (ULift.{u} ℤ))
   let := Sheaf.monoidalCategory (localizationTopology J F)
     (ModuleCat.{u} (ULift.{u} ℤ))

@@ -57,9 +57,10 @@ than `Hom_𝒜(H⁰(Z), G)` itself, so that the map is literally the conjugate
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u t
 
@@ -77,7 +78,7 @@ noncomputable def derivedHomologyZeroIsoCokernel (M : CochainComplex C ℤ)
     (hM : IsZero (M.X 1)) :
     (DerivedCategory.homologyFunctor C 0).obj (DerivedCategory.Q.obj M) ≅
       cokernel (M.d (-1) 0) :=
-  (DerivedCategory.homologyFunctorFactors C 0).app M ≪≫ M.homologyZeroIsoCokernel hM
+  (DerivedCategory.homologyFunctorFactors C 0).app M ≪≫ (CochainComplex.homologyZeroIsoCokernel M hM)
 
 /-! ### `Ext` out of an object living in degrees `≤ 0` -/
 
@@ -92,7 +93,7 @@ variable (Z : DerivedCategory C) [Z.IsLE 0] {W : C}
 /-- Taking `H⁰` sends a class in `Ext⁰_𝒜(Z, G)` to a map `W ⟶ G`, read through the chosen
 identification `e : H⁰(Z) ≅ W` and through `H⁰(G[0]) ≅ G`.  It is additive. -/
 noncomputable def extZeroHom :
-    DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0 →+ (W ⟶ G) :=
+    CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0 →+ (W ⟶ G) :=
   AddMonoidHom.mk'
     (fun ξ => e.inv ≫ ((DerivedCategory.homologyFunctor C 0).shiftMap ξ 0 0 (by omega)) ≫
       (singleHomologyZeroIso G).hom)
@@ -103,12 +104,12 @@ noncomputable def extZeroHom :
         rw [Functor.shiftMap, Functor.map_add, Preadditive.add_comp]
         rfl
       rw [hadd]
-      exact Preadditive.comp_add_comp_assoc _ _ _ _
+      exact CategoryTheory.Preadditive.comp_add_comp_assoc _ _ _ _
 
 omit [Z.IsLE 0] in
 /-- `extZeroHom` is the map on `H⁰`, conjugated by `e : H⁰(Z) ≅ W` and `H⁰(G[0]) ≅ G`. -/
 theorem extZeroHom_apply
-    (ξ : DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
+    (ξ : CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
     extZeroHom Z e G ξ =
       e.inv ≫ (DerivedCategory.homologyFunctor C 0).shiftMap ξ 0 0 (by omega) ≫
         (singleHomologyZeroIso G).hom :=
@@ -125,12 +126,12 @@ theorem extZeroHom_bijective : Function.Bijective (extZeroHom Z e G) :=
 `e : H⁰(Z) ≅ W`: an `Ext⁰`-class `Z ⟶ G[0]` out of an object living in degrees `≤ 0` is determined
 by, and determines, the map it induces on `H⁰`. -/
 noncomputable def extZeroAddEquiv :
-    DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0 ≃+ (W ⟶ G) :=
+    CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0 ≃+ (W ⟶ G) :=
   AddEquiv.ofBijective _ (extZeroHom_bijective Z e G)
 
 /-- `extZeroAddEquiv` sends a class `ξ` to `extZeroHom Z e G ξ`. -/
 @[simp] theorem extZeroAddEquiv_apply
-    (ξ : DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
+    (ξ : CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
     extZeroAddEquiv Z e G ξ = extZeroHom Z e G ξ :=
   rfl
 
@@ -142,7 +143,7 @@ under the two chosen identifications `e'` and `e` of the `H⁰`s.  Then precompo
 theorem extZeroHom_comp_left {Z' : DerivedCategory C} [Z'.IsLE 0] {W' : C}
     (e' : (DerivedCategory.homologyFunctor C 0).obj Z' ≅ W') (u : Z' ⟶ Z) (w : W' ⟶ W)
     (hw : (DerivedCategory.homologyFunctor C 0).map u ≫ e.hom = e'.hom ≫ w)
-    (ξ : DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
+    (ξ : CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
     extZeroHom Z' e' G (u ≫ ξ) = w ≫ extZeroHom Z e G ξ := by
   have hshift : (DerivedCategory.homologyFunctor C 0).shiftMap (u ≫ ξ) 0 0 (by omega) =
       (DerivedCategory.homologyFunctor C 0).map u ≫
@@ -177,13 +178,13 @@ theorem extZeroHom_comp_left {Z' : DerivedCategory C} [Z'.IsLE 0] {W' : C}
 theorem extZeroAddEquiv_comp_left {Z' : DerivedCategory C} [Z'.IsLE 0] {W' : C}
     (e' : (DerivedCategory.homologyFunctor C 0).obj Z' ≅ W') (u : Z' ⟶ Z) (w : W' ⟶ W)
     (hw : (DerivedCategory.homologyFunctor C 0).map u ≫ e.hom = e'.hom ≫ w)
-    (ξ : DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
+    (ξ : CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) 0) :
     extZeroAddEquiv Z' e' G (u ≫ ξ) = w ≫ extZeroAddEquiv Z e G ξ :=
   extZeroHom_comp_left Z e G e' u w hw ξ
 
 /-- `Ext^i_𝒜(Z, G)` vanishes in negative degrees. -/
 theorem ext_eq_zero_of_neg {i : ℤ} (hi : i < 0)
-    (ξ : DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) i) : ξ = 0 := by
+    (ξ : CategoryTheory.DerivedCategory.Ext Z ((DerivedCategory.singleFunctor C 0).obj G) i) : ξ = 0 := by
   have hzero : IsZero ((DerivedCategory.homologyFunctor C i).obj
       ((DerivedCategory.singleFunctor C 0).obj G)) :=
     DerivedCategory.isZero_of_isGE _ 0 i hi
@@ -194,3 +195,4 @@ theorem ext_eq_zero_of_neg {i : ℤ} (hi : i < 0)
 end StacksDraft.ExtZero
 
 end
+end Stacks

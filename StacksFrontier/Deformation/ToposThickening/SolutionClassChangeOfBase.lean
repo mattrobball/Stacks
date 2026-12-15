@@ -51,10 +51,11 @@ The proof is a chain of four steps.
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
@@ -69,7 +70,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [(forget CommRingCat.{u}).ReflectsIsomorphisms]
   {A O : Sheaf J CommRingCat.{u}}
   [HasDerivedCategory.{t} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))]
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)}
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)}
 
 omit [HasWeakSheafify J CommRingCat.{u}] [J.HasSheafCompose (forget CommRingCat.{u})]
   [(forget CommRingCat.{u}).ReflectsIsomorphisms] in
@@ -84,9 +85,9 @@ theorem canonicalNaiveComparison_comp_extClass_of_hom {a a' : A ⟶ O} (ha : a =
     (halg : P.algebraMap ≫ h = R.algebraMap)
     (hker : ∀ (U : Cᵒᵖ) (m : M.val.obj U),
       h.hom.app U (P.incl m) = R.incl ((φ.val.app U m) : N.val.obj U)) :
-    DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} J a') ≫ extClass R =
-      DerivedCategory.Q.map (eqToHom (congrArg (Sheaf.cotangentComplex.{u, u, u} J) ha.symm)) ≫
-        DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} J a) ≫
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} J a') ≫ extClass R =
+      DerivedCategory.Q.map (eqToHom (congrArg (CategoryTheory.Sheaf.cotangentComplex.{u, u, u} J) ha.symm)) ≫
+        DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} J a) ≫
           extOneMap φ (extClass P) := by
   subst ha
   rw [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp]
@@ -103,7 +104,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [X.J.HasSheafCompose (forget CommRingCat.{u})] [(forget CommRingCat.{u}).ReflectsIsomorphisms]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
   (S : RingedToposExtensionProblem X B)
 
 omit [X.J.HasSheafCompose (forget CommRingCat.{u})]
@@ -120,9 +121,9 @@ theorem towerCotangentChangeOfBase_comp_neg_extClass (Q : S.CompatibleFirstOrder
     (halg : Q.baseMap ≫ h = S.baseReductionInverseImage ≫ E₁.algebraMap)
     (hker : ∀ (U : X.Cᵒᵖ) (m : S.G.val.obj U),
       h.hom.app U (Q.kernelInclusion.val.app U m) = E₁.incl ((π.val.app U m) : G₁.val.obj U)) :
-    DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage) ≫
-        (-(DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+        (-(DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
             S.f.fSharpInverseImage) ≫ AlgebraExtension.extClass E₁)) =
       S.solutionCotangentClass Q ≫ ((DerivedCategory.singleFunctor _ 0).map π)⟦(1 : ℤ)⟧' := by
   let Q' := (S.solutionEquivSquareZero Q).val
@@ -134,19 +135,19 @@ theorem towerCotangentChangeOfBase_comp_neg_extClass (Q : S.CompatibleFirstOrder
       exact halg)
     hker
   have hB1 := AlgebraExtension.extClass_restrictAlong S.baseReductionInverseImage E₁
-  have e₁ : DerivedCategory.Q.map (Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
+  have e₁ : DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentChangeOfBase.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage) ≫
-        (-(DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+        (-(DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
             S.f.fSharpInverseImage) ≫ AlgebraExtension.extClass E₁)) =
-      -(DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+      -(DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
           (S.baseReductionInverseImage ≫ S.f.fSharpInverseImage)) ≫
         AlgebraExtension.extClass (E₁.restrictAlong S.baseReductionInverseImage)) := by
     rw [Preadditive.comp_neg, ← Functor.map_comp_assoc,
-      Sheaf.towerCotangentChangeOfBase_comp_canonicalNaiveComparison, Functor.map_comp,
+      CategoryTheory.Sheaf.towerCotangentChangeOfBase_comp_canonicalNaiveComparison, Functor.map_comp,
       Category.assoc, hB1]
   refine e₁.trans ((congrArg Neg.neg hB3).trans ?_)
   rw [solutionCotangentClass, solutionNaiveClass_eq_neg_extClass]
-  have key : ∀ {P₁ P₂ P₃ P₄ P₅ : DerivedCategory (Sheaf.targetModules.{u, u, u} X.J X.O)}
+  have key : ∀ {P₁ P₂ P₃ P₄ P₅ : DerivedCategory (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)}
       (a : P₁ ⟶ P₂) (b : P₂ ⟶ P₃) (c : P₃ ⟶ P₄) (d : P₄ ⟶ P₅),
       -(a ≫ b ≫ c ≫ d) = (a ≫ b ≫ (-c)) ≫ d := by
     intros
@@ -163,7 +164,7 @@ This is condition (iv) of [Stacks, Tag 07YY] at the level of extension problems.
 theorem canonicalObstructionClass_eq_neg_extClass_comp_singleδ
     {G₂ G₁ : SheafOfModules.{u} ((sheafCompose X.J (forget₂ CommRingCat.{u} RingCat.{u})).obj X.O)}
     (k : S.G ⟶ G₂) (π : G₂ ⟶ G₁) (hzero : k ≫ π = 0)
-    (hSq : (ShortComplex.mk (C := Sheaf.targetModules.{u, u, u} X.J X.O) k π hzero).ShortExact)
+    (hSq : (ShortComplex.mk (C := CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O) k π hzero).ShortExact)
     (Q : (S.mapTarget k).CompatibleFirstOrderThickening)
     (E₁ : AlgebraExtension (J := X.J) S.f.fSharpInverseImage G₁)
     (h : Q.extension ⟶ E₁.extension) (hred : h ≫ E₁.reduction = Q.reduction)
@@ -172,7 +173,7 @@ theorem canonicalObstructionClass_eq_neg_extClass_comp_singleδ
       h.hom.app U (Q.kernelInclusion.val.app U m) = E₁.incl ((π.val.app U m) : G₁.val.obj U)) :
     S.canonicalObstructionClass =
       ShiftedHom.comp (a := (1 : ℤ))
-        (-(DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
+        (-(DerivedCategory.Q.map (CategoryTheory.Sheaf.canonicalNaiveComparison.{u, u, u} X.J
             S.f.fSharpInverseImage) ≫ AlgebraExtension.extClass E₁))
         hSq.singleδ (show (1 : ℤ) + 1 = 2 by norm_num) :=
   S.canonicalObstructionClass_eq_comp_singleδ k π hzero hSq
@@ -183,3 +184,4 @@ theorem canonicalObstructionClass_eq_neg_extClass_comp_singleδ
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

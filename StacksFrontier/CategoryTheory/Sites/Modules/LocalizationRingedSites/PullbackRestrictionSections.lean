@@ -122,7 +122,7 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -143,7 +143,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 map.** The four-field morphism of the modules development attached to the two-field localization
 morphism of ringed topoi and the localization morphism of the modules development have the same
 structure map in inverse-image form, at the level of sheaves of rings. -/
-theorem fSharpInverseImage_toModulesHom_localizationRingedToposHom :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.fSharpInverseImage_toModulesHom_localizationRingedToposHom :
     (X.localizationRingedToposHom U).toModulesHom.fSharpInverseImage =
       (X.localizationMorphism U).fSharpInverseImage :=
   ((X.localizationRingedToposHom U).fSharpInverseImageRing_eq_ringFsharpInverseImage).trans
@@ -158,7 +158,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The two presentations of the localization morphism have the same structure map, read as a
 morphism of presheaves of commutative rings.** -/
-theorem fSharpCommRing_toModulesHom_localizationRingedToposHom :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.fSharpCommRing_toModulesHom_localizationRingedToposHom :
     fSharpCommRing (X.localizationRingedToposHom U).toModulesHom =
       fSharpCommRing (X.localizationMorphism U) := by
   refine NatTrans.ext (funext fun Z ↦ ?_)
@@ -176,7 +176,7 @@ theorem fSharpCommRing_toModulesHom_localizationRingedToposHom :
 rings**, given by `inverseImageStructureCommRing (X.localizationMorphism U)`. It is
 definitionally equal to the image of `Stacks.SheafOfModules.Tensor.ringSheaf X.O` under
 `inverseImageRingFunctor (X.overMorphismOfTopoi U)`. -/
-def localizationInverseImageRingSheaf : Sheaf (X.over U).ringedTopos.J RingCat.{u} :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageRingSheaf : Sheaf (X.over U).ringedTopos.J RingCat.{u} :=
   commRingSheaf (X.over U).ringedTopos.J
     (inverseImageStructureCommRing (X.localizationMorphism U))
     (Stacks.SheafOfModules.isSheaf_inverseImageStructureCommRing (X.localizationMorphism U))
@@ -184,32 +184,32 @@ def localizationInverseImageRingSheaf : Sheaf (X.over U).ringedTopos.J RingCat.{
 /-- Restriction of scalars along the structure map of the localization,
 `AlgebraicGeometry.RingedSite.localizationRestrictScalars`, with its target written as
 `localizationInverseImageRingSheaf`. -/
-def localizationRestrictScalarsFolded :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationRestrictScalarsFolded :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O) ⥤
-      SheafOfModules.{u} (localizationInverseImageRingSheaf X U) :=
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageRingSheaf X U) :=
   X.localizationRestrictScalars U
 
 /-- Underlying sheaves of sets for modules over the inverse image of the structure sheaf along
 the localization at `U`, stated at `localizationInverseImageRingSheaf`. -/
-def localizationModuleForgetInverse :
-    SheafOfModules.{u} (localizationInverseImageRingSheaf X U) ⥤
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetInverse :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageRingSheaf X U) ⥤
       Sheaf (X.over U).ringedTopos.J (Type u) :=
-  moduleSheafFunctor (localizationInverseImageRingSheaf X U)
+  Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.RingedSite.localizationInverseImageRingSheaf X U)
 
 /-- Underlying sheaves of sets for modules over the structure sheaf of the localized ringed
 site, in the spelling in which `AlgebraicGeometry.RingedSite.localizationRestrictScalars` and
 `SheafOfModules.overFunctor` state their source. -/
-def localizationModuleForgetSlice :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetSlice :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O) ⥤
       Sheaf (X.over U).ringedTopos.J (Type u) :=
-  moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)
+  Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)
 
 /-- Underlying sheaves of sets for modules over the structure sheaf of the ringed topos of the
 localized ringed site. -/
-def localizationModuleForgetTarget :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.localizationModuleForgetTarget :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).ringedTopos.O) ⥤
       Sheaf (X.over U).ringedTopos.J (Type u) :=
-  moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).ringedTopos.O)
+  Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).ringedTopos.O)
 
 end AlgebraicGeometry.RingedSite
 

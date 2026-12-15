@@ -48,7 +48,7 @@ of the derived category is independent.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.TorAmplitude.FlatRepresentative
 
@@ -73,15 +73,15 @@ theorem hasTorAmplitude_of_flat_representative
     (hzero : ∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K.X i))
     (e : DerivedCategory.Q.obj K ≅ E) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X E a b := by
-  have hKflat := RingedSpace.KFlatDerivedPullback.kFlat_of_boundedAbove_of_flat X K
+  have hKflat := AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.kFlat_of_boundedAbove_of_flat X K
     ⟨b, (CochainComplex.isStrictlyLE_iff K b).2 fun i hi =>
       hzero i (by simp only [Set.mem_Icc]; omega)⟩ hflat
   intro F i hi
   exact ((CochainComplex.KFlatBifunctor.isZero_homology_mapBifunctor_single
       (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf) K F i (hzero i hi)).of_iso
-    ((DerivedCategory.homologyFunctorFactors (RingedSpace.KFlatDerivedPullback.Modules X) i).app
+    ((DerivedCategory.homologyFunctorFactors (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) i).app
       _)).of_iso
-    ((DerivedCategory.homologyFunctor (RingedSpace.KFlatDerivedPullback.Modules X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) i).mapIso
       ((((Stacks.Cohomology.TorAmplitude.derTensor X).tensor.mapIso e).app _).symm ≪≫
         (Stacks.Cohomology.TorAmplitude.derTensor X).comparisonLeft K _ hKflat))
 

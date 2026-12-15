@@ -49,6 +49,7 @@ restriction Stacks 05FQ carries in this repository.
 * [Stacks Project, Tag 05U7](https://stacks.math.columbia.edu/tag/05U7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -56,6 +57,7 @@ open IsLocalRing
 universe u v w
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- **Universal injectivity at one test module from a free cover of the source.** -/
 theorem rTensor_injective_of_free_cover
@@ -141,3 +143,4 @@ theorem universallyInjective_of_free_cover_of_forall_finset
 end Module.Flat
 
 end
+end Stacks

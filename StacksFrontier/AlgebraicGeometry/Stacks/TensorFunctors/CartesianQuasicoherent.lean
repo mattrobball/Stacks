@@ -24,14 +24,16 @@ quasi-coherence as cartesianness on affine objects (Stacks 03DX on the affine sl
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A sheaf of modules cartesian on affine objects has, on the slice at an affine object, the
 base-change property of the sections of its universe lift**, in the form
@@ -64,7 +66,7 @@ affine object.** -/
 theorem hasGlobalPresentation_over_of_isCartesianOnAffines
     (N : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
     (hN : IsCartesianOnAffines hp N.val) {x : 𝒳} (hx : IsAffineOver B S hS (p.obj x)) :
-    (N.over x).HasGlobalPresentation := by
+    (SheafOfModules.HasGlobalPresentation (N.over x)) := by
   have hcov : Sieve.ofArrows (fun _ : PUnit.{1} => (Over.mk (𝟙 x) : Over x))
       (fun _ => 𝟙 _) ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
         (Over.mk (𝟙 x)) := by
@@ -83,9 +85,10 @@ theorem hasGlobalPresentation_over_of_isCartesianOnAffines
 /-- **A sheaf of modules cartesian on affine objects is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_of_isCartesianOnAffines
     (N : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hN : IsCartesianOnAffines hp N.val) : N.IsQuasicoherentOnSite :=
+    (hN : IsCartesianOnAffines hp N.val) : (SheafOfModules.IsQuasicoherentOnSite N) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation N
     (coversTop_affineObj B S hS p hp)
     (fun i => hasGlobalPresentation_over_of_isCartesianOnAffines hp N hN i.property)
 
 end AlgebraicGeometry.FibredSite
+end Stacks

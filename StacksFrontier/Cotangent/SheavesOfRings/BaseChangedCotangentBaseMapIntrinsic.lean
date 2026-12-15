@@ -32,11 +32,13 @@ states that it is the degreewise extension of scalars along `h` of the change-of
 * [Stacks Project, Tag 08SZ](https://stacks.math.columbia.edu/tag/08SZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -93,3 +95,4 @@ theorem baseChangedCotangentBaseMapIntrinsic :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

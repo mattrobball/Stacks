@@ -84,9 +84,10 @@ about it.
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Ordinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Ordinal
 
 universe u
 
@@ -120,10 +121,11 @@ theorem exists_cofinal_family_mk_eq_cof {κ : Cardinal.{u}} (hlim : Order.IsSucc
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of `ℤ` has size below any cardinal above `ℵ₀`. -/
 private theorem size_spec_ulift_int_lt {κ : Cardinal.{u}} (h : ℵ₀ < κ) :
-    (Spec (CommRingCat.of (ULift.{u} ℤ))).size < κ := by
+    (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) < κ := by
   rw [Scheme.size_Spec]
   exact (max_le le_rfl Cardinal.mk_le_aleph0).trans_lt h
 
@@ -144,18 +146,18 @@ cutoff by `AlgebraicGeometry.Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit` 
 bound a cofinal family. -/
 theorem BigFppfSite.exists_family_not_contains_sigma_of_cof_lt (B : BigFppfSite.{u})
     (hsing : B.cutoff.ord.cof < B.cutoff) :
-    ∃ (I : Type u) (Z : I → Scheme.{u}), #I = B.cutoff.ord.cof ∧ #I < B.cutoff ∧
+    ∃ (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u}), #I = B.cutoff.ord.cof ∧ #I < B.cutoff ∧
       (∀ i, B.Contains (Z i)) ∧ ¬ B.Contains (∐ Z) := by
   classical
   obtain ⟨I, ν, hI, hν, hcofinal⟩ :=
     Cardinal.exists_cofinal_family_mk_eq_cof B.cutoff_isStrongPrelimit.isSuccPrelimit
   have hbase := size_spec_ulift_int_lt B.aleph0_lt_cutoff
   choose T hT using fun i : I =>
-    BigFppfOver.exists_size_ge B (Spec (CommRingCat.of (ULift.{u} ℤ))) hbase inferInstance
-      (max (Spec (CommRingCat.of (ULift.{u} ℤ))).size (ν i)) (le_max_left _ _)
+    BigFppfOver.exists_size_ge B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hbase inferInstance
+      (max (Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) (ν i)) (le_max_left _ _)
       (max_lt hbase (hν i))
-  let Z : I → Scheme.{u} := fun i =>
-    (BigFppfOver.toScheme B (Spec (CommRingCat.of (ULift.{u} ℤ))) hbase).obj (T i)
+  let Z : I → AlgebraicGeometry.Scheme.{u} := fun i =>
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hbase).obj (T i)
   refine ⟨I, Z, hI, hI.trans_lt hsing, fun i => (T i).left.property, fun hsigma => ?_⟩
   obtain ⟨i, hi⟩ := hcofinal _
     (Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit hsigma)
@@ -170,7 +172,7 @@ This is `AlgebraicGeometry.BigFppfSite.exists_family_not_contains_sigma_of_cof_l
 contrapositively: a singular cutoff has a family indexed by its cofinality — a cardinal below
 the cutoff — violating the closure. -/
 theorem BigFppfSite.isRegular_cutoff_of_contains_sigma (B : BigFppfSite.{u})
-    (h : ∀ (I : Type u) (Z : I → Scheme.{u}), #I < B.cutoff →
+    (h : ∀ (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u}), #I < B.cutoff →
       (∀ i, B.Contains (Z i)) → B.Contains (∐ Z)) :
     B.cutoff.IsRegular := by
   refine ⟨B.aleph0_lt_cutoff.le, ?_⟩
@@ -187,7 +189,7 @@ The forward implication is `AlgebraicGeometry.BigFppfSite.contains_sigma_of_lt_c
 cofinality of a regular cardinal being the cardinal itself; the converse is
 `AlgebraicGeometry.BigFppfSite.isRegular_cutoff_of_contains_sigma`. -/
 theorem BigFppfSite.isRegular_cutoff_iff_contains_sigma (B : BigFppfSite.{u}) :
-    B.cutoff.IsRegular ↔ ∀ (I : Type u) (Z : I → Scheme.{u}), #I < B.cutoff →
+    B.cutoff.IsRegular ↔ ∀ (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u}), #I < B.cutoff →
       (∀ i, B.Contains (Z i)) → B.Contains (∐ Z) :=
   ⟨fun hreg _ Z hI hZ => B.contains_sigma_of_lt_cof (by rwa [hreg.cof_ord]) Z hZ,
     B.isRegular_cutoff_of_contains_sigma⟩
@@ -201,7 +203,7 @@ This is the price of the field whose absence
 the site under coproducts indexed below the cutoff is not a missing lemma but a large cardinal
 assumption. -/
 theorem BigFppfSite.isInaccessible_cutoff_of_contains_sigma (B : BigFppfSite.{u})
-    (h : ∀ (I : Type u) (Z : I → Scheme.{u}), #I < B.cutoff →
+    (h : ∀ (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u}), #I < B.cutoff →
       (∀ i, B.Contains (Z i)) → B.Contains (∐ Z)) :
     Cardinal.IsInaccessible B.cutoff :=
   B.isInaccessible_cutoff_of_isRegular (B.isRegular_cutoff_of_contains_sigma h)
@@ -216,12 +218,12 @@ So the failure of closure is realized, not merely permitted: no appeal to the ax
 fppf site can discharge a containment whose index type is only known to be below the
 cutoff. -/
 theorem exists_bigFppfSite_family_not_contains_sigma :
-    ∃ (B : BigFppfSite.{u}) (I : Type u) (Z : I → Scheme.{u}), #I < B.cutoff ∧
+    ∃ (B : BigFppfSite.{u}) (I : Type u) (Z : I → AlgebraicGeometry.Scheme.{u}), #I < B.cutoff ∧
       (∀ i, B.Contains (Z i)) ∧ ¬ B.Contains (∐ Z) := by
   obtain ⟨B, hcut, -⟩ := BigFppfSite.exists_cutoff_eq singularCutoff.{u}
     aleph0_lt_singularCutoff isStrongPrelimit_singularCutoff
     (cof_ord_singularCutoff.{u} ▸ Cardinal.aleph0_lt_aleph_one)
-    {Spec (CommRingCat.of (ULift.{u} ℤ))}
+    {AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))}
     (by rintro X rfl; exact size_spec_ulift_int_lt aleph0_lt_singularCutoff)
   have hsing : B.cutoff.ord.cof < B.cutoff := by
     rw [hcut, cof_ord_singularCutoff]
@@ -232,3 +234,4 @@ theorem exists_bigFppfSite_family_not_contains_sigma :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,11 +44,13 @@ faithfulness of the inclusions.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A pullback square over the image of `f` and `g` in the base commutes over the slice base. -/
 private theorem over_hom_comp_eq_of_isPullback {C : Type*} [Category C] {T : C} {A U V : Over T}
@@ -67,7 +69,7 @@ private theorem isPullback_over_homMk {C : Type*} [Category C] {T : C} {A U V : 
 /-- **Stacks 021C, small étale site.** The étale covering families on the
 small étale category of a scheme satisfy the axioms of a site. -/
 @[stacks 021C "small_etale_site"]
-public lemma SmallEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+public lemma SmallEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsSite (SmallEtale.IsCovering B S hS) := by
   refine ⟨?_, ?_, ?_⟩
   · intro U V f _
@@ -85,13 +87,13 @@ public lemma SmallEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Sch
     obtain ⟨P, p₁, p₂, hpb, hcov⟩ :=
       B.coverings_isSite.2.2 E h𝒰 V.obj.left g.hom.left
     dsimp [E, PreZeroHypercover.map] at P p₁ p₂ hpb hcov
-    have hEtale (i : 𝒰.2.I₀) : Etale (B.inclusion.map (p₂ i)) :=
-      ((Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp (by
-        simpa only [AlgebraicGeometry.IsEtaleCovering, Scheme.etalePrecoverage,
+    have hEtale (i : 𝒰.2.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (p₂ i)) :=
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp (by
+        simpa only [AlgebraicGeometry.IsEtaleCovering, AlgebraicGeometry.Scheme.etalePrecoverage,
           PreZeroHypercover.presieve₀, PreZeroHypercover.map] using hcov.1)).2 i
     let Q (i : 𝒰.2.I₀) : SmallEtale B S hS :=
       ⟨Over.mk (p₂ i ≫ V.obj.hom), by
-        change Etale (B.inclusion.map (p₂ i ≫ V.obj.hom))
+        change AlgebraicGeometry.Etale (B.inclusion.map (p₂ i ≫ V.obj.hom))
         rw [Functor.map_comp]
         have := hEtale i
         infer_instance⟩
@@ -109,7 +111,7 @@ public lemma SmallEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Sch
 affine objects over `S` satisfy the site axioms. -/
 @[stacks 021C "big_affine_etale_site"]
 public lemma BigAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u})
+    (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsSite (BigAffineEtale.IsCovering B S hS) := by
   let K := BigAffineEtale.inclusion B S hS ⋙ BigEtaleOver.forget B S hS
   have cover_iff (E : Covering (BigAffineEtale B S hS)) :
@@ -120,7 +122,7 @@ public lemma BigAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
       PreZeroHypercover.map, Functor.comp_map, K]
   refine ⟨?_, ?_, ?_⟩
   · intro U V f inst
-    have : IsAffine (B.inclusion.obj (K.obj U)) := U.property
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj U)) := U.property
     have h := BigEtaleSite.isStandardEtaleCovering_singleton B (K.map f)
     simpa [BigAffineEtale.IsCovering, BigEtaleOver.IsStandardEtaleCovering,
       BigEtaleOver.IsCovering, BigEtaleSite.IsStandardEtaleCovering,
@@ -139,7 +141,7 @@ public lemma BigAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
       PreZeroHypercover.pushforward] using hc
   · intro E hE V g
     have hE' := (cover_iff E).mp hE
-    have : IsAffine (B.inclusion.obj (K.obj V)) := V.property
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj V)) := V.property
     obtain ⟨P, π₁, π₂, hpb, hcov⟩ :=
       BigEtaleSite.isStandardEtaleCovering_baseChange B
         ⟨K.obj E.1, E.2.map K⟩ hE' (K.obj V) (K.map g)
@@ -161,7 +163,7 @@ public lemma BigAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- A covering of the small affine étale category is sent to a standard étale covering. -/
 private theorem isStandardEtaleCovering_of_smallAffineEtale
-    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : Covering (SmallAffineEtale B S hS)) (hE : SmallAffineEtale.IsCovering B S hS E) :
     BigEtaleSite.IsStandardEtaleCovering B
       ⟨(SmallAffineEtale.inclusion B S hS ⋙ SmallEtale.inclusion B S hS ⋙
@@ -175,13 +177,13 @@ private theorem isStandardEtaleCovering_of_smallAffineEtale
 the small affine étale category of a scheme satisfy the axioms of a site. -/
 @[stacks 021C "small_affine_etale_site"]
 public theorem SmallAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsSite (SmallAffineEtale.IsCovering B S hS) := by
   refine ⟨?_, ?_, ?_⟩
   · intro U V f _
     change B.IsCovering _ ∧ Finite PUnit
     constructor
-    · have : IsAffine (B.inclusion.obj
+    · have : AlgebraicGeometry.IsAffine (B.inclusion.obj
             ((SmallAffineEtale.inclusion B S hS ⋙
               SmallEtale.inclusion B S hS ⋙
               BigEtaleOver.forget B S hS).obj U)) :=
@@ -217,27 +219,27 @@ public theorem SmallAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
       SmallEtale.inclusion B S hS ⋙
       BigEtaleOver.forget B S hS
     have hstdE := isStandardEtaleCovering_of_smallAffineEtale B S hS E hE
-    have : IsAffine (B.inclusion.obj (G.obj V)) :=
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (G.obj V)) :=
       SmallAffineEtale.isAffine_toScheme_obj B S hS V
     obtain ⟨P, p₁, p₂, hp, hstdP⟩ :=
       BigEtaleSite.isStandardEtaleCovering_baseChange B
         ⟨G.obj E.1, E.2.map G⟩ hstdE (G.obj V) (G.map g)
     dsimp only [PreZeroHypercover.map] at P p₁ p₂ hp
-    have hetale (i : E.2.I₀) : Etale (B.inclusion.map (p₂ i)) := by
+    have hetale (i : E.2.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (p₂ i)) := by
       apply MorphismProperty.IsStableUnderBaseChange.of_isPullback (hp i)
-      have : Etale (B.inclusion.map E.1.obj.obj.hom) := E.1.obj.property
-      have hc : Etale (B.inclusion.map (G.map (E.2.f i)) ≫
+      have : AlgebraicGeometry.Etale (B.inclusion.map E.1.obj.obj.hom) := E.1.obj.property
+      have hc : AlgebraicGeometry.Etale (B.inclusion.map (G.map (E.2.f i)) ≫
           B.inclusion.map E.1.obj.obj.hom) := by
         rw [← B.inclusion.map_comp,
           show G.map (E.2.f i) ≫ E.1.obj.obj.hom = (E.2.X i).obj.obj.hom by simp [G]]
         exact (E.2.X i).obj.property
-      exact Etale.of_comp (B.inclusion.map (G.map (E.2.f i)))
+      exact AlgebraicGeometry.Etale.of_comp (B.inclusion.map (G.map (E.2.f i)))
         (B.inclusion.map E.1.obj.obj.hom)
     let Q₀ (i : E.2.I₀) : BigEtaleOver B S hS :=
       Over.mk (p₂ i ≫ V.obj.obj.hom)
-    have hQ₀ (i : E.2.I₀) : Etale (B.inclusion.map (Q₀ i).hom) := by
+    have hQ₀ (i : E.2.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (Q₀ i).hom) := by
       have := hetale i
-      change Etale ((B.inclusion.map (p₂ i)) ≫
+      change AlgebraicGeometry.Etale ((B.inclusion.map (p₂ i)) ≫
         B.inclusion.map V.obj.obj.hom)
       infer_instance
     let Q₁ (i : E.2.I₀) : SmallEtale B S hS := ⟨Q₀ i, hQ₀ i⟩
@@ -257,3 +259,4 @@ public theorem SmallAffineEtale.isSite (B : AlgebraicGeometry.BigEtaleSite.{u})
       congr 1
 
 end AlgebraicGeometry
+end Stacks

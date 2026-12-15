@@ -23,6 +23,7 @@ localization of `X`, a description of its kernel and of its image.
 * `Rig.SquareZeroLift.redMap`: the map `B ⧸ N B → B' ⧸ N B'` induced by an algebra map.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -335,3 +336,4 @@ end Theta
 end Rig.SquareZeroLift
 
 end
+end Stacks

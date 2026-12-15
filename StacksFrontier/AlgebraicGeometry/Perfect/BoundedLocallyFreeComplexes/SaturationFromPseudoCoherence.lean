@@ -91,7 +91,7 @@ not read off the value.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u d d'
@@ -142,7 +142,7 @@ theorem isSaturated_isPerfect_of_pseudoCoherent_summands
     (hconv : ∀ E : DerivedCategory (OXMod.{u} X),
       AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent (X := X) E →
         Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension X E → IsPerfect E) :
-    ObjectProperty.IsSaturated
+    CategoryTheory.ObjectProperty.IsSaturated
       (fun K : DerivedCategory (OXMod.{u} X) => IsPerfect K) :=
   isSaturated_isPerfect_of_biprod (isPerfect_of_biprod_of_pseudoCoherent_summands hPC hconv)
 
@@ -167,8 +167,8 @@ theorem perfectDerivedProperty_isSaturated_of_pseudoCoherent_summands (X : Schem
         Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension.{u, u + 1, u + 1}
           X.toRingedSpace E →
           IsPerfect (X := X.toRingedSpace) E) :
-    (show ObjectProperty (DerivedCategory X.Modules) from
-      fun K => IsPerfect (X := X.toRingedSpace) K).IsSaturated :=
+    (CategoryTheory.ObjectProperty.IsSaturated (show ObjectProperty (DerivedCategory X.Modules) from
+      fun K => IsPerfect (X := X.toRingedSpace) K)) :=
   @isSaturated_isPerfect_of_pseudoCoherent_summands.{u, u + 1, u + 1} X.toRingedSpace
     inferInstance inferInstance hPC hconv
 

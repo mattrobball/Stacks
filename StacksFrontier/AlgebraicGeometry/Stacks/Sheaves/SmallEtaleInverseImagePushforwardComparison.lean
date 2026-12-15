@@ -45,9 +45,10 @@ injective.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w' t s t' s'
 
@@ -59,7 +60,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 /-- The comparison map of **Stacks 06W2** commutes with postcomposition by a functor `K`: on each
 small étale object both are restriction of the presheaf along the same arrow of `𝒳`. -/
 theorem restrictionPushforwardComparison_comp {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     {A : Type t} [Category.{s} A] {A' : Type t'} [Category.{s'} A'] (F : 𝒳ᵒᵖ ⥤ A)
     (K : A ⥤ A') :
     restrictionPushforwardComparison B E h S hS p hp φ (F ⋙ K) =
@@ -76,9 +77,9 @@ theorem restrictionPushforwardComparison_comp {𝒳 : Type v} [Category.{w} 𝒳
 of the sheaf: on each small étale object both are restriction along the unique comparison arrow of
 `AlgebraicGeometry.Stack.existsUnique_inverseImageComparisonLift`. -/
 theorem restrictToSmallEtaleInverseImageIso_hom_uliftFunctor {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) (y : 𝒴)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) (y : 𝒴)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t)) :
     (restrictToSmallEtaleInverseImageIso B E h S hS p hp G hGp hG y
         ((sheafCompose (associatedTopology B S hS p (etaleTopology B))
@@ -105,9 +106,9 @@ for sheaves with values in `Type (max (u + 1) t)` only. It is deduced from that 
 to the universe lift of `F`; see the implementation notes of this file. -/
 theorem inverseImageIso_hom_comp_restrictionPushforwardComparison
     {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
-    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
-    (hG : (G ⋙ p).IsFibredOneMorphism p G) {y' y : 𝒴} (ψ : y' ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (CategoryTheory.Functor.IsFiberedInGroupoids (G ⋙ p)))
+    (hG : (CategoryTheory.Functor.IsFibredOneMorphism (G ⋙ p) p G)) {y' y : 𝒴} (ψ : y' ⟶ y)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t)) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
@@ -189,3 +190,4 @@ theorem inverseImageIso_hom_comp_restrictionPushforwardComparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

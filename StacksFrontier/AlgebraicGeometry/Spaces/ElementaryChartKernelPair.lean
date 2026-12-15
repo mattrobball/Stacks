@@ -40,21 +40,21 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-local notation "F" => BigFppfOver.toScheme B S hS
+local notation "F" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- The data of an étale chart `f : V ⟶ X` which is an isomorphism off an open subspace: the
 kernel pair `R`, the subfunctor `U` with inverse image the open `W ⊆ V`, and the subfunctor
 `T` on the complementary points over which `f` is an isomorphism. -/
-structure ElementaryChart (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS) where
+structure _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) where
   /-- The chart. -/
   f : yoneda.obj V ⟶ X
   /-- The chart is étale. -/
   etale_f : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f
+    (@Etale.{u} : MorphismProperty Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f
   /-- The object representing the kernel pair. -/
-  R : BigFppfOver B S hS
+  R : Stacks.AlgebraicGeometry.BigFppfOver B S hS
   /-- The first projection of the kernel pair. -/
   s : R ⟶ V
   /-- The second projection of the kernel pair. -/
@@ -64,11 +64,11 @@ structure ElementaryChart (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFp
   /-- The open part of the target. -/
   U : Subfunctor X
   /-- Its inverse image in `V`. -/
-  W : BigFppfOver B S hS
+  W : Stacks.AlgebraicGeometry.BigFppfOver B S hS
   /-- The open immersion `W ⟶ V`. -/
   j : W ⟶ V
   /-- `j` is an open immersion. -/
-  isOpenImmersion_j : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)
+  isOpenImmersion_j : AlgebraicGeometry.IsOpenImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)
   /-- The induced morphism `W ⟶ U`. -/
   p : yoneda.obj W ⟶ U.toFunctor
   /-- `W` is the inverse image of `U` under `f`. -/
@@ -76,8 +76,8 @@ structure ElementaryChart (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFp
   /-- The complementary part of the target. -/
   T : Subfunctor X
   /-- The points of `T` are the complement of the points of `U`. -/
-  range_T : Set.range (pointsMap B S hS T.toFunctor T.ι) =
-    (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ
+  range_T : Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS T.toFunctor T.ι) =
+    (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι))ᶜ
   /-- The inclusion `T ⟶ X` is relatively representable. -/
   rep_T : yoneda.relativelyRepresentable T.ι
   /-- The base change `V ×_X T ⟶ T` of `f` is an isomorphism. -/
@@ -85,72 +85,72 @@ structure ElementaryChart (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFp
 
 namespace ElementaryChart
 
-variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS}
-  (E : ElementaryChart X V)
+variable {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  (E : Stacks.AlgebraicGeometry.Space.ElementaryChart X V)
 
-attribute [instance] isOpenImmersion_j isIso_fst
+attribute [instance] Stacks.AlgebraicGeometry.Space.ElementaryChart.isOpenImmersion_j Stacks.AlgebraicGeometry.Space.ElementaryChart.isIso_fst
 
 /-- The diagonal `V ⟶ R`. -/
-noncomputable def Δ : V ⟶ E.R := kernelPairLift B S hS E.isPullback (𝟙 V) (𝟙 V) rfl
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ : V ⟶ E.R := Stacks.AlgebraicGeometry.Space.kernelPairLift B S hS E.isPullback (𝟙 V) (𝟙 V) rfl
 
 /-- The diagonal is a section of the first projection. -/
 @[reassoc (attr := simp)]
-theorem Δ_s : E.Δ ≫ E.s = 𝟙 V := kernelPairLift_fst _ _ _ _ _ _ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_s : E.Δ ≫ E.s = 𝟙 V := Stacks.AlgebraicGeometry.Space.kernelPairLift_fst _ _ _ _ _ _ _
 
 /-- The diagonal is a section of the second projection. -/
 @[reassoc (attr := simp)]
-theorem Δ_t : E.Δ ≫ E.t = 𝟙 V := kernelPairLift_snd _ _ _ _ _ _ _
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_t : E.Δ ≫ E.t = 𝟙 V := Stacks.AlgebraicGeometry.Space.kernelPairLift_snd _ _ _ _ _ _ _
 
 /-- The first projection `s : R ⟶ V` of the kernel pair is étale. -/
-theorem etale_map_s : Etale ((F).map E.s) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.etale_map_s : Etale ((F).map E.s) :=
   E.etale_f.property E.f (yoneda.map E.t) E.s E.isPullback.flip
 
 /-- The diagonal is an open immersion, being a section of the étale morphism `s`. -/
-instance isOpenImmersion_Δ : AlgebraicGeometry.IsOpenImmersion ((F).map E.Δ) := by
+instance _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.isOpenImmersion_Δ : AlgebraicGeometry.IsOpenImmersion ((F).map E.Δ) := by
   have := E.etale_map_s
-  exact isOpenImmersion_of_comp_eq_id_of_etale ((F).map E.s) ((F).map E.Δ)
-    (by rw [← (F).map_comp, Δ_s, (F).map_id])
+  exact Stacks.AlgebraicGeometry.isOpenImmersion_of_comp_eq_id_of_etale ((F).map E.s) ((F).map E.Δ)
+    (by rw [← (F).map_comp, Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_s, (F).map_id])
 
 /-- A point of `V` maps into `U` exactly when its scheme point lies in `W`. -/
-theorem mem_range_U_iff (v : points B S hS (yoneda.obj V)) :
-    pointsMap B S hS _ E.f v ∈ Set.range (pointsMap B S hS E.U.toFunctor E.U.ι) ↔
-      pointsToScheme B S hS V v ∈ Set.range ((F).map E.j) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.mem_range_U_iff (v : Stacks.AlgebraicGeometry.Space.points B S hS (yoneda.obj V)) :
+    Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ E.f v ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS E.U.toFunctor E.U.ι) ↔
+      Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS V v ∈ Set.range ((F).map E.j) := by
   constructor
   · rintro ⟨x, hx⟩
-    obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS E.isPullback_W v x hx.symm
-    refine ⟨pointsToScheme B S hS E.W w, ?_⟩
-    rw [← hw, pointsToScheme_pointsMap_yoneda]
+    obtain ⟨w, hw, -⟩ := Stacks.AlgebraicGeometry.Space.exists_points_of_isPullback B S hS E.isPullback_W v x hx.symm
+    refine ⟨Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS E.W w, ?_⟩
+    rw [← hw, Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda]
   · rintro ⟨y, hy⟩
-    obtain ⟨w, rfl⟩ := (pointsEquivScheme B S hS E.W).surjective y
-    have hv : v = pointsMap B S hS _ (yoneda.map E.j) w := by
-      apply injective_pointsToScheme B S hS V
-      rw [pointsToScheme_pointsMap_yoneda, ← hy]
+    obtain ⟨w, rfl⟩ := (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS E.W).surjective y
+    have hv : v = Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map E.j) w := by
+      apply Stacks.AlgebraicGeometry.Space.injective_pointsToScheme B S hS V
+      rw [Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, ← hy]
       rfl
-    refine ⟨pointsMap B S hS _ E.p w, ?_⟩
-    rw [hv, ← pointsMap_comp_apply, ← pointsMap_comp_apply, E.isPullback_W.w]
+    refine ⟨Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ E.p w, ?_⟩
+    rw [hv, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, E.isPullback_W.w]
 
 /-- The two projections of the kernel pair have the same inverse image of `W`. -/
-theorem map_s_mem_iff (x : (F).obj E.R) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.map_s_mem_iff (x : (F).obj E.R) :
     (F).map E.s x ∈ Set.range ((F).map E.j) ↔ (F).map E.t x ∈ Set.range ((F).map E.j) := by
-  obtain ⟨w, rfl⟩ := (pointsEquivScheme B S hS E.R).surjective x
-  change (F).map E.s (pointsToScheme B S hS _ w) ∈ _ ↔ (F).map E.t (pointsToScheme B S hS _ w) ∈ _
-  rw [← pointsToScheme_pointsMap_yoneda, ← pointsToScheme_pointsMap_yoneda, ← E.mem_range_U_iff,
-    ← E.mem_range_U_iff, ← pointsMap_comp_apply, ← pointsMap_comp_apply, E.isPullback.w]
+  obtain ⟨w, rfl⟩ := (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS E.R).surjective x
+  change (F).map E.s (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ w) ∈ _ ↔ (F).map E.t (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ w) ∈ _
+  rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, ← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, ← E.mem_range_U_iff,
+    ← E.mem_range_U_iff, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, E.isPullback.w]
 
 /-- A point of `R` lying over the complement of `U` is on the diagonal. -/
-theorem mem_range_Δ_of_not_mem (x : (F).obj E.R)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.mem_range_Δ_of_not_mem (x : (F).obj E.R)
     (hx : (F).map E.s x ∉ Set.range ((F).map E.j)) : x ∈ Set.range ((F).map E.Δ) := by
-  obtain ⟨w, rfl⟩ := (pointsEquivScheme B S hS E.R).surjective x
-  change pointsToScheme B S hS _ w ∈ _
-  replace hx : (F).map E.s (pointsToScheme B S hS _ w) ∉ Set.range ((F).map E.j) := hx
+  obtain ⟨w, rfl⟩ := (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS E.R).surjective x
+  change Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ w ∈ _
+  replace hx : (F).map E.s (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ w) ∉ Set.range ((F).map E.j) := hx
   set g : yoneda.obj E.R ⟶ X := yoneda.map E.s ≫ E.f with hg
-  have hw : pointsMap B S hS _ g w ∈ Set.range (pointsMap B S hS E.T.toFunctor E.T.ι) := by
-    rw [E.range_T, hg, pointsMap_comp_apply]
+  have hw : Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ g w ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS E.T.toFunctor E.T.ι) := by
+    rw [E.range_T, hg, Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply]
     intro hmem
-    exact hx (by rw [← pointsToScheme_pointsMap_yoneda]; exact (E.mem_range_U_iff _).mp hmem)
-  have hpre : w ∈ pointsMap B S hS _ g ⁻¹' Set.range (pointsMap B S hS E.T.toFunctor E.T.ι) :=
+    exact hx (by rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda]; exact (E.mem_range_U_iff _).mp hmem)
+  have hpre : w ∈ Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ g ⁻¹' Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS E.T.toFunctor E.T.ι) :=
     hw
-  rw [preimage_range_pointsMap_eq_range_pointsMap_snd B S hS E.rep_T g] at hpre
+  rw [Stacks.AlgebraicGeometry.Space.preimage_range_pointsMap_eq_range_pointsMap_snd B S hS E.rep_T g] at hpre
   obtain ⟨z, rfl⟩ := hpre
   set σ := E.rep_T.snd g
   -- the two components of `σ` agree, because `f` is an isomorphism over `T`
@@ -167,15 +167,15 @@ theorem mem_range_Δ_of_not_mem (x : (F).obj E.R)
       rw [← cancel_mono (pullback.fst E.T.ι E.f), pullback.lift_fst, pullback.lift_fst]
     simpa only [pullback.lift_snd] using congrArg (· ≫ pullback.snd E.T.ι E.f) h₁
   have hσ : σ = (σ ≫ E.s) ≫ E.Δ :=
-    kernelPair_hom_ext B S hS E.isPullback _ _ (by rw [Category.assoc, Δ_s, Category.comp_id])
-      (by rw [Category.assoc, Δ_t, Category.comp_id, hst])
+    Stacks.AlgebraicGeometry.Space.kernelPair_hom_ext B S hS E.isPullback _ _ (by rw [Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_s, Category.comp_id])
+      (by rw [Category.assoc, Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_t, Category.comp_id, hst])
   have hFσ : (F).map σ = (F).map (σ ≫ E.s) ≫ (F).map E.Δ := by rw [← (F).map_comp, ← hσ]
-  refine ⟨(F).map (σ ≫ E.s) (pointsToScheme B S hS _ z), ?_⟩
-  rw [pointsToScheme_pointsMap_yoneda, hFσ]
+  refine ⟨(F).map (σ ≫ E.s) (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ z), ?_⟩
+  rw [Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, hFσ]
   rfl
 
 /-- **The scheme `V ×_X V` is the union of the diagonal and of `W ×_U W`.** -/
-theorem opensRange_sup_preimage_eq_top :
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.opensRange_sup_preimage_eq_top :
     ((F).map E.Δ).opensRange ⊔ (F).map E.s ⁻¹ᵁ ((F).map E.j).opensRange = ⊤ := by
   ext x
   simp only [TopologicalSpace.Opens.coe_sup, Set.mem_union,
@@ -186,17 +186,17 @@ theorem opensRange_sup_preimage_eq_top :
 /-- **Two morphisms with the same image in `X` are locally equal or both factor through `W`.**
 Let `a, b : Y ⟶ V` have the same composite with `f`. Every point of `Y` has an open
 neighbourhood on which either `a` and `b` agree, or both factor through the open `W ⊆ V`. -/
-theorem exists_eq_or_factor {Y : BigFppfOver B S hS} (a b : Y ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Space.ElementaryChart.exists_eq_or_factor {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (a b : Y ⟶ V)
     (h : yoneda.map a ≫ E.f = yoneda.map b ≫ E.f) (y : (F).obj Y) :
     ∃ O : ((F).obj Y).Opens, y ∈ O ∧
       (O.ι ≫ (F).map a = O.ι ≫ (F).map b ∨
         ∃ a' b' : O.toScheme ⟶ (F).obj E.W,
           a' ≫ (F).map E.j = O.ι ≫ (F).map a ∧ b' ≫ (F).map E.j = O.ι ≫ (F).map b) := by
-  set c : Y ⟶ E.R := kernelPairLift B S hS E.isPullback a b h with hcdef
+  set c : Y ⟶ E.R := Stacks.AlgebraicGeometry.Space.kernelPairLift B S hS E.isPullback a b h with hcdef
   have hcs : (F).map c ≫ (F).map E.s = (F).map a := by
-    rw [← (F).map_comp, hcdef, kernelPairLift_fst]
+    rw [← (F).map_comp, hcdef, Stacks.AlgebraicGeometry.Space.kernelPairLift_fst]
   have hct : (F).map c ≫ (F).map E.t = (F).map b := by
-    rw [← (F).map_comp, hcdef, kernelPairLift_snd]
+    rw [← (F).map_comp, hcdef, Stacks.AlgebraicGeometry.Space.kernelPairLift_snd]
   have hy : (F).map c y ∈ (((F).map E.Δ).opensRange ⊔
       (F).map E.s ⁻¹ᵁ ((F).map E.j).opensRange : ((F).obj E.R).Opens) := by
     rw [E.opensRange_sup_preimage_eq_top]
@@ -209,7 +209,7 @@ theorem exists_eq_or_factor {Y : BigFppfOver B S hS} (a b : Y ⟶ V)
     refine ⟨O, hy, Or.inl ?_⟩
     rw [← hcs, ← hct, ← Category.assoc, ← Category.assoc,
       ← IsOpenImmersion.lift_fac ((F).map E.Δ) (O.ι ≫ (F).map c) H, Category.assoc,
-      Category.assoc, ← (F).map_comp, ← (F).map_comp, Δ_s, Δ_t]
+      Category.assoc, ← (F).map_comp, ← (F).map_comp, Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_s, Stacks.AlgebraicGeometry.Space.ElementaryChart.Δ_t]
   · set O : ((F).obj Y).Opens := (F).map c ⁻¹ᵁ ((F).map E.s ⁻¹ᵁ ((F).map E.j).opensRange)
     have Ha : Set.range (O.ι ≫ (F).map a) ⊆ Set.range ((F).map E.j) := by
       rintro _ ⟨z, rfl⟩

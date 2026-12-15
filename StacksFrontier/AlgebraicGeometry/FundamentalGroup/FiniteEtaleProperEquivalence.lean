@@ -71,15 +71,17 @@ Noetherian ring and Artin approximation over a Noetherian G-ring.  No part of th
 * [Stacks Project, Tag 04DH](https://stacks.math.columbia.edu/tag/04DH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X X₀ : Scheme.{u}}
+variable {X X₀ : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Elementary facts about morphisms of finite étale covers -/
 
@@ -110,11 +112,11 @@ theorem surjective_left_of_forall_exists_specializes (g : X₀ ⟶ X)
     {A B : FiniteEtaleOver X} (f : A ⟶ B)
     (hsurj : Function.Surjective ((finiteEtaleBaseChange g).map f).left.base) :
     Function.Surjective f.left.base := by
-  have hBfin : IsFinite B.hom := B.prop.1
-  have hfet : Etale f.left := (finiteEtale_left f).2
+  have hBfin : AlgebraicGeometry.IsFinite B.hom := B.prop.1
+  have hfet : AlgebraicGeometry.Etale f.left := (finiteEtale_left f).2
   have hopen : IsOpen (Set.range f.left.base) := f.left.isOpenMap.isOpen_range
   have hsub : (B.hom.base ⁻¹' Set.range g.base) ⊆ Set.range f.left.base := by
-    rw [← Scheme.Pullback.range_fst]
+    rw [← AlgebraicGeometry.Scheme.Pullback.range_fst]
     rintro _ ⟨y, rfl⟩
     obtain ⟨z, hz⟩ := hsurj y
     refine ⟨(pullback.fst A.hom g).base z, ?_⟩
@@ -123,7 +125,7 @@ theorem surjective_left_of_forall_exists_specializes (g : X₀ ⟶ X)
       congrArg (fun k => k.base z) (finiteEtaleBaseChange_map_left_fst g f)
     rw [← h, hz]
   intro b
-  obtain ⟨b', hb', hspec⟩ := B.hom.isClosedMap.exists_specializes_mem_preimage hsp b
+  obtain ⟨b', hb', hspec⟩ := (IsClosedMap.exists_specializes_mem_preimage B.hom.isClosedMap hsp b)
   exact hspec.mem_open hopen (hsub hb')
 
 /-- If every point of `X` specializes into the image of `g`, a morphism of finite étale covers of
@@ -134,14 +136,14 @@ theorem isIso_left_of_isIso_map (g : X₀ ⟶ X)
     IsIso f.left := by
   have := faithful_finiteEtaleBaseChange_of_forall_exists_specializes g hsp
   have hmono : Mono f := (finiteEtaleBaseChange g).mono_of_mono_map inferInstance
-  have : IsOpenImmersion f.left := mono_finiteEtale_isOpenImmersion f
+  have : AlgebraicGeometry.IsOpenImmersion f.left := mono_finiteEtale_isOpenImmersion f
   have hiso : IsIso ((finiteEtaleBaseChange g).map f).left :=
     (MorphismProperty.Over.forget finiteEtale ⊤ X₀ ⋙ CategoryTheory.Over.forget X₀).map_isIso
       ((finiteEtaleBaseChange g).map f)
   have hs : Function.Surjective f.left.base :=
     surjective_left_of_forall_exists_specializes g hsp f
-      ((isIso_iff_isOpenImmersion_and_surjective _).1 hiso).2.surj
-  exact (isIso_iff_isOpenImmersion_and_surjective f.left).2 ⟨inferInstance, ⟨hs⟩⟩
+      ((AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).1 hiso).2.surj
+  exact (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective f.left).2 ⟨inferInstance, ⟨hs⟩⟩
 
 /-- **Base change to the closed fibre reflects isomorphisms of finite étale covers.** If every
 point of `X` specializes into the image of `g`, then a morphism of finite étale covers of `X`
@@ -166,7 +168,7 @@ definitional equality `((finiteEtaleBaseChange g).obj A).left = pullback A.hom g
 
 section Graph
 
-variable {U V : Scheme.{u}} (g : X₀ ⟶ X) (u : U ⟶ X) (v : V ⟶ X)
+variable {U V : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ X) (u : U ⟶ X) (v : V ⟶ X)
   (ψ : pullback u g ⟶ pullback v g) (hψ : ψ ≫ pullback.snd v g = pullback.snd u g)
 
 /-- The morphism `(pr₁, ψ ≫ pr₁) : U ×_X X₀ ⟶ U ×_X V` attached to a morphism `ψ` of base
@@ -351,7 +353,7 @@ section Descent
 
 /-- `W ×_P (P ×_X X₀) ≅ W ×_X X₀` carries an identification of `W ×_P (P ×_X X₀)` with a cover
 `Q` of `P ×_X X₀` into one of `Q` with `W ×_X X₀` over `X₀`. -/
-theorem pullbackRightPullbackFstIso_inv_comp_comp {P Q W : Scheme.{u}} (g : X₀ ⟶ X) (p : P ⟶ X)
+theorem pullbackRightPullbackFstIso_inv_comp_comp {P Q W : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ X) (p : P ⟶ X)
     (ww : W ⟶ P) (ql : Q ⟶ pullback p g) (qh : Q ⟶ X₀)
     (hq : ql ≫ pullback.snd p g = qh) (ηl : pullback ww (pullback.fst p g) ⟶ Q)
     (hη : ηl ≫ ql = pullback.snd ww (pullback.fst p g)) :
@@ -362,7 +364,7 @@ theorem pullbackRightPullbackFstIso_inv_comp_comp {P Q W : Scheme.{u}} (g : X₀
 /-- Under that identification, the base change along `g` of `W ⟶ P` becomes the structure
 morphism `Q ⟶ P ×_X X₀` of the cover.  The morphism `m` is the base change of `W ⟶ P`,
 described by its two components. -/
-theorem eq_pullbackRightPullbackFstIso_inv_comp_comp {P Q W : Scheme.{u}} (g : X₀ ⟶ X)
+theorem eq_pullbackRightPullbackFstIso_inv_comp_comp {P Q W : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ X)
     (p : P ⟶ X) (ww : W ⟶ P) (ql : Q ⟶ pullback p g)
     (ηl : pullback ww (pullback.fst p g) ⟶ Q)
     (hη : ηl ≫ ql = pullback.snd ww (pullback.fst p g))
@@ -408,20 +410,20 @@ theorem finiteEtaleBaseChangeEssSurjOver_of_essSurj (P : FiniteEtaleOver X)
   · exact finiteEtaleBaseChange_map_left_snd g _
 
 /-- Base change along an isomorphism is essentially surjective on finite étale covers. -/
-theorem essSurj_finiteEtaleBaseChange_of_isIso {Y₁ Y₂ : Scheme.{u}} (θ : Y₁ ⟶ Y₂) [IsIso θ] :
+theorem essSurj_finiteEtaleBaseChange_of_isIso {Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (θ : Y₁ ⟶ Y₂) [IsIso θ] :
     (finiteEtaleBaseChange θ).EssSurj := by
   constructor
   intro Q
   have hθ : finiteEtale θ := ⟨inferInstance, inferInstance⟩
   have hiso : IsIso (pullback.fst (Q.hom ≫ θ) θ) :=
-    (MorphismProperty.isomorphisms Scheme).pullback_fst _ _ (inferInstanceAs (IsIso θ))
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).pullback_fst _ _ (inferInstanceAs (IsIso θ))
   exact ⟨MorphismProperty.Over.mk ⊤ (Q.hom ≫ θ) (finiteEtale.comp_mem _ _ Q.prop hθ),
     ⟨MorphismProperty.Over.isoMk (@asIso _ _ _ _ (pullback.fst (Q.hom ≫ θ) θ) hiso)
       ((cancel_mono θ).1 ((Category.assoc _ _ _).trans pullback.condition))⟩⟩
 
 /-- Essential surjectivity of base change is unchanged by precomposing the base-change morphism
 with an isomorphism. -/
-theorem essSurj_finiteEtaleBaseChange_comp_of_isIso {Y₁ Y₂ P : Scheme.{u}} (θ : Y₁ ⟶ Y₂)
+theorem essSurj_finiteEtaleBaseChange_comp_of_isIso {Y₁ Y₂ P : AlgebraicGeometry.Scheme.{u}} (θ : Y₁ ⟶ Y₂)
     [IsIso θ] (g₂ : Y₂ ⟶ P) (h : (finiteEtaleBaseChange g₂).EssSurj) :
     (finiteEtaleBaseChange (θ ≫ g₂)).EssSurj := by
   have h₂ : (MorphismProperty.Over.pullback finiteEtale ⊤ g₂).EssSurj := h
@@ -433,9 +435,9 @@ theorem essSurj_finiteEtaleBaseChange_comp_of_isIso {Y₁ Y₂ P : Scheme.{u}} (
 of `isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj` is the
 essential-surjectivity half of Tag 0GS2 for another proper scheme over the same henselian pair. -/
 @[ega "III 2.6.2.5" "Properness of Z' over Y"]
-theorem isProper_comp_of_finiteEtaleOver {S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    (P : FiniteEtaleOver X) : IsProper (P.hom ≫ f) := by
-  have : IsFinite P.hom := P.prop.1
+theorem isProper_comp_of_finiteEtaleOver {S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    (P : FiniteEtaleOver X) : AlgebraicGeometry.IsProper (P.hom ≫ f) := by
+  have : AlgebraicGeometry.IsFinite P.hom := P.prop.1
   infer_instance
 
 /-- **Stacks Project, Tag 0GS2, granted essential surjectivity.** If `(A, I)` is a henselian
@@ -450,20 +452,21 @@ hypothesis is literally the conclusion's own base-change functor with `f` replac
 fullness from essential surjectivity, are proved unconditionally. -/
 theorem isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj
     (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
     (hes : ∀ P : FiniteEtaleOver X,
       (finiteEtaleBaseChange (pullback.fst (P.hom ≫ f)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).EssSurj) :
     (finiteEtaleBaseChange
       (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence := by
   refine isEquivalence_finiteEtaleBaseChange_of_essSurjOver _
     (exists_specializes_mem_range_pullback_fst_of_isProper A hI.le_jacobson f) fun P => ?_
   refine finiteEtaleBaseChangeEssSurjOver_of_essSurj _ P ?_
   rw [← pullbackRightPullbackFstIso_hom_fst f
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) P.hom]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) P.hom]
   exact essSurj_finiteEtaleBaseChange_comp_of_isIso _ _ (hes P)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,7 +49,7 @@ converse below is consumed by the proof of [Stacks Project, Tag 09MW].
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample (IsInvertibleModule tensorPowModule)
 open Stacks.AmpleClosedImmersion (SectionsLiftAfterPower)
 
@@ -106,7 +106,7 @@ theorem isAmple_of_isAmple_modulePullback {Z X : Scheme.{u}} (i : Z ⟶ X) [IsCl
     Stacks.Ample.IsAmple X L := by
   have : CompactSpace Z := h.compactSpace
   have : Z.IsSeparated := isSeparated_of_isAmple _ h
-  have : X.IsSeparated := Scheme.isSeparated_of_surjective_universallyClosed i
+  have : X.IsSeparated := AlgebraicGeometry.Scheme.isSeparated_of_surjective_universallyClosed i
   exact Stacks.AmpleSurjectiveThickening.isAmple_of_isAmple_modulePullback i L
     (sectionsLiftAfterPower_of_isLocallyNoetherian i L) h
 

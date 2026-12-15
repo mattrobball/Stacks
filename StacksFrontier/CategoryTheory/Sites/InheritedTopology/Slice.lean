@@ -71,11 +71,13 @@ conditions are matched by `CategoryTheory.Functor.isStronglyCartesian_of_comp_fo
 * [Stacks Project, Tag 02XR](https://stacks.math.columbia.edu/tag/02XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ u₂ u₃ v₁ v₂ v₃
 
@@ -122,7 +124,7 @@ lemma isStronglyCartesian_overForget_comp_iff (p : C ⥤ D) (U : C) {X Y : Over 
       simpa [ZU, ψU, Functor.comp_map] using
         (IsHomLift.eq_of_isHomLift p (g ≫ p.map f.left) ψ).symm
     obtain ⟨χ, ⟨hχ, hχf⟩, hχuniq⟩ :=
-      IsStronglyCartesian.universal_property (Over.forget U ⋙ p)
+      Functor.IsStronglyCartesian.universal_property (Over.forget U ⋙ p)
         (p.map f.left) f (g := g) (g ≫ p.map f.left) rfl ψU
     have hχp : p.IsHomLift g χ.left := by
       apply IsHomLift.of_fac' _ _ _ rfl rfl
@@ -145,8 +147,8 @@ lemma isStronglyCartesian_overForget_comp_iff (p : C ⥤ D) (U : C) {X Y : Over 
 /-- The precoverage `C/U` inherits through `Over.forget U ⋙ p` is the one inherited by `C` along
 `p`, pulled back along the forgetful functor. -/
 private lemma sliceInheritedPrecoverage_eq (p : C ⥤ D) (U : C) (J : GrothendieckTopology D) :
-    (Over.forget U ⋙ p).inheritedPrecoverage J.toPrecoverage =
-      (p.inheritedPrecoverage J.toPrecoverage).comap (Over.forget U) := by
+    (inheritedPrecoverage (Over.forget U ⋙ p) J.toPrecoverage) =
+      ((inheritedPrecoverage p J.toPrecoverage)).comap (Over.forget U) := by
   ext X R
   rw [Precoverage.mem_comap_iff]
   have hmap : R.map (Over.forget U ⋙ p) = (R.map (Over.forget U)).map p :=
@@ -220,7 +222,7 @@ lemma cartesianPresieve_map_generate [p.IsFibered] {X : C}
 /-- The inherited precoverage of a fibred category, as a coverage: a pullback of an inherited
 covering is refined by the cartesian arrows over its image. -/
 def inheritedCoverage [p.IsFibered] (J : GrothendieckTopology D) : Coverage C where
-  toPrecoverage := p.inheritedPrecoverage J.toPrecoverage
+  toPrecoverage := (inheritedPrecoverage p J.toPrecoverage)
   pullback := by
     intro X Y f R hR
     let S := (Sieve.generate (R.map p)).pullback (p.map f)
@@ -232,9 +234,9 @@ def inheritedCoverage [p.IsFibered] (J : GrothendieckTopology D) : Coverage C wh
       rcases hb with ⟨hv⟩
       rename_i V v
       have := hR.1 v hv
-      refine ⟨V, IsStronglyCartesian.map p (p.map v) v
+      refine ⟨V, Functor.IsStronglyCartesian.map p (p.map v) v
         (f' := p.map (g ≫ f)) (by simpa using hab.symm) (g ≫ f), v, hv, ?_⟩
-      exact IsStronglyCartesian.fac p (p.map v) v _ _
+      exact Functor.IsStronglyCartesian.fac p (p.map v) v _ _
 
 private lemma over_coverage_eq (K : Coverage C) (X : C) :
     K.toPrecoverage.toGrothendieck.over X =
@@ -272,14 +274,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- The topology the slice projection `C/U ⥤ D/p(U)` inherits from the localized base topology is
 the localization at `U` of the topology `C` inherits from `D`. -/
 lemma inheritedTopology_overPost (p : C ⥤ D) [p.IsFibered] (J : GrothendieckTopology D) (U : C) :
-    (Over.post p : Over U ⥤ Over (p.obj U)).inheritedTopology (J.over (p.obj U)) =
-      (p.inheritedTopology J).over U := by
+    (inheritedTopology (Over.post p : Over U ⥤ Over (p.obj U)) (J.over (p.obj U))) =
+      ((inheritedTopology p J)).over U := by
   rw [Functor.inheritedTopology_eq,
-    show p.inheritedTopology J = (inheritedCoverage p J).toPrecoverage.toGrothendieck from rfl,
+    show (inheritedTopology p) J = (inheritedCoverage p J).toPrecoverage.toGrothendieck from rfl,
     over_coverage_eq]
   congr 1
-  change (Over.post p).inheritedPrecoverage (J.over (p.obj U)).toPrecoverage =
-    (p.inheritedPrecoverage J.toPrecoverage).comap (Over.forget U)
+  change (inheritedPrecoverage (Over.post p) (J.over (p.obj U)).toPrecoverage) =
+    ((inheritedPrecoverage p J.toPrecoverage)).comap (Over.forget U)
   rw [← sliceInheritedPrecoverage_eq]
   ext X R
   change _ ∧ _ ↔ _ ∧ _
@@ -299,15 +301,15 @@ inheriting along `p` from the localization of that topology at `U`.
 stronger hypothesis that `p` is fibred in groupoids. -/
 lemma inheritedTopology_comp_overForget' {X : Type u₃} [Category.{v₃} X] (U : D) (p : X ⥤ Over U)
     [p.IsFibered] (J : GrothendieckTopology D) :
-    (p ⋙ Over.forget U).inheritedTopology J = p.inheritedTopology (J.over U) := by
+    (inheritedTopology (p ⋙ Over.forget U) J) = (inheritedTopology p (J.over U)) := by
   let q := p ⋙ Over.forget U
   let : q.IsFibered := Functor.IsFibered.comp_functor p (Over.forget U)
   have hgen (Y : X) (R : Presieve Y) :
       Sieve.generate (R.map q) =
         Sieve.generate (Presieve.functorPushforward (Over.forget U) (R.map p)) := by
     rw [generate_functorPushforward_eq, presieve_map_comp_functor]
-  have hpre : q.inheritedPrecoverage J.toPrecoverage =
-      p.inheritedPrecoverage (J.over U).toPrecoverage := by
+  have hpre : (inheritedPrecoverage q J.toPrecoverage) =
+      (inheritedPrecoverage p (J.over U).toPrecoverage) := by
     ext Y R
     change _ ∧ _ ↔ _ ∧ _
     refine and_congr (forall₃_congr fun Z f hf => ?_) ?_
@@ -321,19 +323,20 @@ lemma inheritedTopology_comp_overForget' {X : Type u₃} [Category.{v₃} X] (U 
 at `U` of the topology `C` inherits from `D`. -/
 lemma inheritedTopology_overForget_comp (p : C ⥤ D) [p.IsFibered] (J : GrothendieckTopology D)
     (U : C) :
-    (Over.forget U ⋙ p).inheritedTopology J = (p.inheritedTopology J).over U := by
+    (inheritedTopology (Over.forget U ⋙ p) J) = ((inheritedTopology p J)).over U := by
   let q : Over U ⥤ Over (p.obj U) := Over.post p
   have : q.IsFibered := isFibered_overPost p U
   calc
-    (Over.forget U ⋙ p).inheritedTopology J =
-        (q ⋙ Over.forget (p.obj U)).inheritedTopology J := by
+    (inheritedTopology (Over.forget U ⋙ p)) J =
+        (inheritedTopology (q ⋙ Over.forget (p.obj U)) J) := by
           rw [Over.post_forget_eq_forget_comp]
-    _ = q.inheritedTopology (J.over (p.obj U)) :=
+    _ = (inheritedTopology q (J.over (p.obj U))) :=
       inheritedTopology_comp_overForget' (p.obj U) q J
-    _ = (p.inheritedTopology J).over U := inheritedTopology_overPost p J U
+    _ = ((inheritedTopology p J)).over U := inheritedTopology_overPost p J U
 
 end InheritedTopology
 
 end CategoryTheory.Functor
 
 end
+end Stacks

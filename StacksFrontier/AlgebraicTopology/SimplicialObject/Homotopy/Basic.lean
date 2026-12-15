@@ -52,15 +52,17 @@ part (1), as the source itself observes: the chains of the source are the constr
 * [Stacks, Tag 019K](https://stacks.math.columbia.edu/tag/019K)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.SSet
 
 universe w v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] {U V : SimplicialObject C}
   [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m]
@@ -76,7 +78,7 @@ Given simplicial objects `U`, `V` of a category `C` for which the product
 equivalently, `h_{m, m + 1} = a_m` and `h_{m, 0} = b_m` in the notation of [Stacks, Tag 019L]. -/
 @[stacks 019K "item (1): a homotopy from a to b; item (2) is `Homotopic`",
   sga "4 Vbis 3.0.2"]
-public def IsHomotopy (h : U.copower Δ[1] ⟶ V) (a b : U ⟶ V) : Prop :=
+public def IsHomotopy (h : (Functor.copower U Δ[1]) ⟶ V) (a b : U ⟶ V) : Prop :=
   (∀ m, Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m) (stdSimplex.const 1 0 m) ≫
       h.app m = a.app m) ∧
   (∀ m, Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m) (stdSimplex.const 1 1 m) ≫
@@ -92,7 +94,7 @@ step, and `Relation.EqvGen.refl`, `Relation.EqvGen.symm`, `Relation.EqvGen.trans
 chain, the reversal of a chain and the concatenation of two chains. -/
 @[stacks 019K "item (2): a and b are homotopic, in the same homotopy class"]
 public def Homotopic (a b : U ⟶ V) : Prop :=
-  Relation.EqvGen (fun a b : U ⟶ V ↦ ∃ h : U.copower (Δ[1] : SSet.{w}) ⟶ V, IsHomotopy h a b) a b
+  Relation.EqvGen (fun a b : U ⟶ V ↦ ∃ h : (Functor.copower U (Δ[1] : SSet.{w})) ⟶ V, IsHomotopy h a b) a b
 
 /-- Being homotopic is an equivalence relation on the morphisms `U ⟶ V`. -/
 public theorem homotopic_equivalence : _root_.Equivalence fun a b : U ⟶ V ↦ Homotopic.{w} a b :=
@@ -149,33 +151,35 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Simplicial Opposite SSet
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Simplicial Opposite _root_.SSet
 
 universe w v u
 
 namespace SSet.stdSimplex
+open scoped _root_.SSet.stdSimplex
 
 /-- The `n`-simplex `objMk₁ 0` of `Δ[1]` is the constant simplex of value `1`. -/
-lemma objMk₁_zero (n : ℕ) : objMk₁.{w} (0 : Fin (n + 2)) = const 1 1 (op ⦋n⦌) := by
+lemma objMk₁_zero (n : ℕ) : stdSimplex.objMk₁.{w} (0 : Fin (n + 2)) = stdSimplex.const 1 1 (op ⦋n⦌) := by
   ext j
-  simp [objMk₁_apply, const]
+  simp [stdSimplex.objMk₁_apply, stdSimplex.const]
 
 /-- The `n`-simplex `objMk₁ (Fin.last (n + 1))` of `Δ[1]` is the constant simplex of value `0`. -/
-lemma objMk₁_last (n : ℕ) : objMk₁.{w} (Fin.last (n + 1)) = const 1 0 (op ⦋n⦌) := by
+lemma objMk₁_last (n : ℕ) : stdSimplex.objMk₁.{w} (Fin.last (n + 1)) = stdSimplex.const 1 0 (op ⦋n⦌) := by
   ext j
-  simp [objMk₁_apply, const]
+  simp [stdSimplex.objMk₁_apply, stdSimplex.const]
 
 /-- The morphism of `SimplexCategory` underlying the simplex `objMk₁ i` of `Δ[1]` is
 `SimplexCategory.toMk₁ i`. -/
 lemma objEquiv_objMk₁ {n : ℕ} (i : Fin (n + 2)) :
-    objEquiv (objMk₁.{w} i) = SimplexCategory.toMk₁ i := by
+    stdSimplex.objEquiv (stdSimplex.objMk₁.{w} i) = SimplexCategory.toMk₁ i := by
   ext j : 3
-  rw [objEquiv_toOrderHom_apply, objMk₁_apply]
+  rw [stdSimplex.objEquiv_toOrderHom_apply, stdSimplex.objMk₁_apply]
   exact (SimplexCategory.toMk₁_apply i j).symm
 
 end SSet.stdSimplex
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -185,7 +189,7 @@ variable {U V : SimplicialObject C} [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{
 
 /-- The component `h_{n, i} : U_n ⟶ V_n` of `h : U × Δ[1] ⟶ V`, the restriction of `h_n` to the
 summand `U_n · α^n_i` indexed by the `n`-simplex `α^n_i = stdSimplex.objMk₁ i` of `Δ[1]`. -/
-noncomputable def homotopyComponent (h : U.copower Δ[1] ⟶ V) (n : ℕ) (i : Fin (n + 2)) :
+noncomputable def homotopyComponent (h : (Functor.copower U Δ[1]) ⟶ V) (n : ℕ) (i : Fin (n + 2)) :
     U.obj (op ⦋n⦌) ⟶ V.obj (op ⦋n⦌) :=
   Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj (op ⦋n⦌) => U.obj (op ⦋n⦌)) (stdSimplex.objMk₁ i) ≫
     h.app _
@@ -194,7 +198,7 @@ noncomputable def homotopyComponent (h : U.copower Δ[1] ⟶ V) (n : ℕ) (i : F
 a simplex `x` of `Δ[1]` is the corresponding structure map of `U` followed by the restriction of
 `h` to the summand indexed by the image of `x`. -/
 @[reassoc]
-lemma ι_comp_app_comp_map (h : U.copower Δ[1] ⟶ V) {m m' : SimplexCategoryᵒᵖ} (φ : m ⟶ m')
+lemma ι_comp_app_comp_map (h : (Functor.copower U Δ[1]) ⟶ V) {m m' : SimplexCategoryᵒᵖ} (φ : m ⟶ m')
     (x : (Δ[1] : SSet.{w}).obj m) :
     Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m) x ≫ h.app m ≫ V.map φ =
       U.map φ ≫ Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m' => U.obj m') (Δ[1].map φ x) ≫
@@ -203,7 +207,7 @@ lemma ι_comp_app_comp_map (h : U.copower Δ[1] ⟶ V) {m m' : SimplexCategory�
 
 /-- A face map of `V` after the restriction of `h` to the summand indexed by `x` is the face map of
 `U` followed by the restriction of `h` to the summand indexed by the image of `x`. -/
-private lemma ι_comp_app_comp_δ (h : U.copower Δ[1] ⟶ V) {n : ℕ} (j : Fin (n + 2))
+private lemma ι_comp_app_comp_δ (h : (Functor.copower U Δ[1]) ⟶ V) {n : ℕ} (j : Fin (n + 2))
     (x : (Δ[1] : SSet.{w}).obj (op ⦋n + 1⦌)) :
     Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj (op ⦋n + 1⦌) => U.obj (op ⦋n + 1⦌)) x ≫ h.app _ ≫
         V.δ j =
@@ -215,7 +219,7 @@ private lemma ι_comp_app_comp_δ (h : U.copower Δ[1] ⟶ V) {n : ℕ} (j : Fin
 /-- A degeneracy map of `V` after the restriction of `h` to the summand indexed by `x` is the
 degeneracy map of `U` followed by the restriction of `h` to the summand indexed by the image of
 `x`. -/
-private lemma ι_comp_app_comp_σ (h : U.copower Δ[1] ⟶ V) {n : ℕ} (j : Fin (n + 1))
+private lemma ι_comp_app_comp_σ (h : (Functor.copower U Δ[1]) ⟶ V) {n : ℕ} (j : Fin (n + 1))
     (x : (Δ[1] : SSet.{w}).obj (op ⦋n⦌)) :
     Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj (op ⦋n⦌) => U.obj (op ⦋n⦌)) x ≫ h.app _ ≫ V.σ j =
       U.σ j ≫ Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj (op ⦋n + 1⦌) => U.obj (op ⦋n + 1⦌))
@@ -258,13 +262,13 @@ The components `h_{n, i}` of a homotopy `h : U × Δ[1] ⟶ V` from `a` to `b` s
 @[stacks 019L]
 theorem htpy_forward {U V : SimplicialObject C}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m] (a b : U ⟶ V)
-    (h : U.copower Δ[1] ⟶ V) (hh : IsHomotopy h a b) :
+    (h : (Functor.copower U Δ[1]) ⟶ V) (hh : IsHomotopy h a b) :
     HtpyRel a b (homotopyComponent h) where
   bdry₀ n := by
-    rw [homotopyComponent, stdSimplex.objMk₁_zero]
+    rw [homotopyComponent, Stacks.SSet.stdSimplex.objMk₁_zero]
     exact hh.2 _
   bdry₁ n := by
-    rw [homotopyComponent, stdSimplex.objMk₁_last]
+    rw [homotopyComponent, Stacks.SSet.stdSimplex.objMk₁_last]
     exact hh.1 _
   face_gt n j i hij := by
     rw [homotopyComponent, homotopyComponent, Category.assoc, ι_comp_app_comp_δ,
@@ -284,7 +288,7 @@ lemma htpy_converse_unique {U V : SimplicialObject C}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m]
     (hc : ∀ (n : ℕ), Fin (n + 2) →
       (U.obj (op (SimplexCategory.mk n)) ⟶ V.obj (op (SimplexCategory.mk n))))
-    (h h' : U.copower Δ[1] ⟶ V)
+    (h h' : (Functor.copower U Δ[1]) ⟶ V)
     (hcomp : ∀ (n : ℕ) (i : Fin (n + 2)), homotopyComponent h n i = hc n i)
     (hcomp' : ∀ (n : ℕ) (i : Fin (n + 2)), homotopyComponent h' n i = hc n i) :
     h = h' := by
@@ -410,9 +414,9 @@ lemma htpy_converse_exists {U V : SimplicialObject C}
     (hc : ∀ (n : ℕ), Fin (n + 2) →
       (U.obj (op (SimplexCategory.mk n)) ⟶ V.obj (op (SimplexCategory.mk n))))
     (hrel : HtpyRel a b hc) :
-    ∃ h : U.copower Δ[1] ⟶ V,
+    ∃ h : (Functor.copower U Δ[1]) ⟶ V,
       IsHomotopy h a b ∧ (∀ (n : ℕ) (i : Fin (n+2)), homotopyComponent h n i = hc n i) := by
-  let happ : ∀ (m : SimplexCategoryᵒᵖ), (U.copower Δ[1]).obj m ⟶ V.obj m :=
+  let happ : ∀ (m : SimplexCategoryᵒᵖ), ((Functor.copower U Δ[1])).obj m ⟶ V.obj m :=
     fun m => Sigma.desc fun x : (Δ[1] : SSet.{w}).obj m =>
       hc m.unop.len (SimplexCategory.toMk₁Equiv.symm (stdSimplex.objEquiv x))
   have key : ∀ (m : SimplexCategoryᵒᵖ) (x : (Δ[1] : SSet.{w}).obj m),
@@ -420,7 +424,7 @@ lemma htpy_converse_exists {U V : SimplicialObject C}
         = hc m.unop.len (SimplexCategory.toMk₁Equiv.symm (stdSimplex.objEquiv x)) :=
     fun m x => Sigma.ι_comp_desc _ _
   have hnat : ∀ {m m' : SimplexCategoryᵒᵖ} (φ : m ⟶ m'),
-      (U.copower Δ[1]).map φ ≫ happ m' = happ m ≫ V.map φ := by
+      ((Functor.copower U Δ[1])).map φ ≫ happ m' = happ m ≫ V.map φ := by
     intro m m' φ
     refine Sigma.hom_ext _ _ fun x => ?_
     rw [Functor.copower_map, Sigma.ι_comp_map'_assoc, key, ← Category.assoc, key]
@@ -429,15 +433,15 @@ lemma htpy_converse_exists {U V : SimplicialObject C}
   have hι : ∀ (n : ℕ) (i : Fin (n + 2)),
       Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj (op ⦋n⦌) => U.obj (op ⦋n⦌)) (stdSimplex.objMk₁ i) ≫
         happ (op ⦋n⦌) = hc n i := fun n i => by
-    rw [key, stdSimplex.objEquiv_objMk₁, toMk₁Equiv_symm_toMk₁]
+    rw [key, Stacks.SSet.stdSimplex.objEquiv_objMk₁, toMk₁Equiv_symm_toMk₁]
   refine ⟨{ app := happ, naturality := fun _ _ => hnat }, ⟨fun m => ?_, fun m => ?_⟩, hι⟩
   · induction m using Opposite.rec with | op m => ?_
     induction m using SimplexCategory.rec with | _ n => ?_
-    rw [← stdSimplex.objMk₁_last]
+    rw [← Stacks.SSet.stdSimplex.objMk₁_last]
     exact (hι n _).trans (hrel.bdry₁ n)
   · induction m using Opposite.rec with | op m => ?_
     induction m using SimplexCategory.rec with | _ n => ?_
-    rw [← stdSimplex.objMk₁_zero]
+    rw [← Stacks.SSet.stdSimplex.objMk₁_zero]
     exact (hι n _).trans (hrel.bdry₀ n)
 
 /-- **Stacks 019L**.
@@ -450,7 +454,7 @@ theorem htpy_converse {U V : SimplicialObject C}
     (hc : ∀ (n : ℕ), Fin (n + 2) →
       (U.obj (op (SimplexCategory.mk n)) ⟶ V.obj (op (SimplexCategory.mk n))))
     (hrel : HtpyRel a b hc) :
-    ∃! h : U.copower Δ[1] ⟶ V,
+    ∃! h : (Functor.copower U Δ[1]) ⟶ V,
       IsHomotopy h a b ∧ (∀ (n : ℕ) (i : Fin (n+2)), homotopyComponent h n i = hc n i) := by
   obtain ⟨h, hhom, hcomp⟩ := htpy_converse_exists a b hc hrel
   refine ExistsUnique.intro h ⟨hhom, hcomp⟩ ?_
@@ -521,11 +525,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SSet
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial SSet _root_.SSet
 
 universe w v v' u u' t t'
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 section Copower
 
@@ -537,7 +542,7 @@ variable {J : Type t} [Category.{t'} J] {C : Type u} [Category.{v} C] {V W : J �
 `∐_{u ∈ X j} V j ⟶ W j` with components the `κ j u`. -/
 private noncomputable def copowerDesc (κ : ∀ j, X.obj j → (V.obj j ⟶ W.obj j))
     (hκ : ∀ ⦃i j : J⦄ (f : i ⟶ j) (u : X.obj i), V.map f ≫ κ j (X.map f u) = κ i u ≫ W.map f) :
-    V.copower X ⟶ W where
+    (Functor.copower V X) ⟶ W where
   app j := Limits.Sigma.desc (κ j)
   naturality _ _ f := by
     apply Sigma.hom_ext
@@ -561,7 +566,7 @@ variable {D : Type u'} [Category.{v'} D] (F : C ⥤ D)
 from the copower of `V ⋙ F` to the image of the copower of `V`, in degree `j` the morphism
 `∐_{u ∈ X j} F(V j) ⟶ F(∐_{u ∈ X j} V j)` with components the `F(ι_u)`. It exists for every `F`,
 and is an isomorphism exactly when `F` preserves the coproducts in question. -/
-private noncomputable def copowerComparison : (V ⋙ F).copower X ⟶ V.copower X ⋙ F :=
+private noncomputable def copowerComparison : (Functor.copower (V ⋙ F) X) ⟶ (Functor.copower V X) ⋙ F :=
   copowerDesc (fun j u => F.map (Sigma.ι (fun _ : X.obj j => V.obj j) u))
     fun {_ _} f u => (F.map_comp _ _).symm.trans
       ((congrArg F.map (Sigma.ι_comp_map' (f := fun _ : X.obj _ => V.obj _)
@@ -577,7 +582,7 @@ private lemma ι_comp_copowerComparison_app (j : J) (u : X.obj j) :
 /-- The image of a morphism `k : V.copower X ⟶ W` out of a copower, transported along the
 comparison morphism to a morphism `(V ⋙ F).copower X ⟶ W ⋙ F`, restricts on the summand
 indexed by `u` to `F` applied to the restriction of `k` to that summand. -/
-private lemma ι_comp_copowerComparison_comp_whiskerRight_app (k : V.copower X ⟶ W) (j : J)
+private lemma ι_comp_copowerComparison_comp_whiskerRight_app (k : (Functor.copower V X) ⟶ W) (j : J)
     (u : X.obj j) :
     Sigma.ι (fun _ : X.obj j => (V ⋙ F).obj j) u ≫
         (copowerComparison F ≫ Functor.whiskerRight k F).app j =
@@ -604,8 +609,8 @@ products with `Δ[1]` is required. -/
 public theorem IsHomotopy.exists_whiskerRight {U V : SimplicialObject C}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m] (F : C ⥤ D)
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => (U ⋙ F).obj m]
-    {a b : U ⟶ V} {k : U.copower Δ[1] ⟶ V} (hk : IsHomotopy k a b) :
-    ∃ l : (U ⋙ F).copower Δ[1] ⟶ V ⋙ F,
+    {a b : U ⟶ V} {k : (Functor.copower U Δ[1]) ⟶ V} (hk : IsHomotopy k a b) :
+    ∃ l : (Functor.copower (U ⋙ F) Δ[1]) ⟶ V ⋙ F,
       (∀ (m : SimplexCategoryᵒᵖ) (α : (Δ[1] : SSet.{w}).obj m),
           Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m => (U ⋙ F).obj m) α ≫ l.app m =
             F.map (Sigma.ι (fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m) α ≫ k.app m)) ∧
@@ -676,7 +681,7 @@ public theorem HtpyHomotopic.map {U V : SimplicialObject C} {a b : U ⟶ V}
 satisfying the relations of [Stacks, Tag 019L]. -/
 public theorem exists_isHomotopy_iff_exists_htpyRel {U V : SimplicialObject C}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m] (a b : U ⟶ V) :
-    (∃ h : U.copower (Δ[1] : SSet.{w}) ⟶ V, IsHomotopy h a b) ↔ ∃ hc, HtpyRel a b hc :=
+    (∃ h : (Functor.copower U (Δ[1] : SSet.{w})) ⟶ V, IsHomotopy h a b) ↔ ∃ hc, HtpyRel a b hc :=
   ⟨fun ⟨h, hh⟩ => ⟨_, htpy_forward a b h hh⟩,
     fun ⟨hc, hr⟩ => (htpy_converse_exists a b hc hr).imp fun _ h => h.1⟩
 
@@ -686,9 +691,9 @@ public theorem exists_isHomotopy_iff_exists_htpyRel {U V : SimplicialObject C}
 public theorem eqvGen_isHomotopy_iff_htpyHomotopic {U V : SimplicialObject C}
     [∀ m, HasCoproduct fun _ : (Δ[1] : SSet.{w}).obj m => U.obj m] (a b : U ⟶ V) :
     Relation.EqvGen
-        (fun a b : U ⟶ V => ∃ h : U.copower (Δ[1] : SSet.{w}) ⟶ V, IsHomotopy h a b) a b ↔
+        (fun a b : U ⟶ V => ∃ h : (Functor.copower U (Δ[1] : SSet.{w})) ⟶ V, IsHomotopy h a b) a b ↔
       HtpyHomotopic a b := by
-  have : (fun a b : U ⟶ V => ∃ h : U.copower (Δ[1] : SSet.{w}) ⟶ V, IsHomotopy h a b) =
+  have : (fun a b : U ⟶ V => ∃ h : (Functor.copower U (Δ[1] : SSet.{w})) ⟶ V, IsHomotopy h a b) =
       fun a b => ∃ hc, HtpyRel a b hc :=
     funext fun a => funext fun b => propext (exists_isHomotopy_iff_exists_htpyRel a b)
   rw [this, HtpyHomotopic]
@@ -703,10 +708,10 @@ the same sense, with `F(U) × Δ[1]` formed in `D`. -/
 public theorem eqvGen_isHomotopy_whiskerRight [HasFiniteCoproducts C] [HasFiniteCoproducts D]
     {U V : SimplicialObject C} (F : C ⥤ D) {a b : U ⟶ V}
     (h : Relation.EqvGen
-      (fun a b : U ⟶ V => ∃ k : U.copower (Δ[1] : SSet.{w}) ⟶ V, IsHomotopy k a b) a b) :
+      (fun a b : U ⟶ V => ∃ k : (Functor.copower U (Δ[1] : SSet.{w})) ⟶ V, IsHomotopy k a b) a b) :
     Relation.EqvGen
       (fun a b : U ⋙ F ⟶ V ⋙ F =>
-        ∃ l : (U ⋙ F).copower (Δ[1] : SSet.{w}) ⟶ V ⋙ F, IsHomotopy l a b)
+        ∃ l : (Functor.copower (U ⋙ F) (Δ[1] : SSet.{w})) ⟶ V ⋙ F, IsHomotopy l a b)
       (Functor.whiskerRight a F) (Functor.whiskerRight b F) := by
   rw [eqvGen_isHomotopy_iff_htpyHomotopic] at h ⊢
   exact h.map F
@@ -742,11 +747,12 @@ section
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable (C : Type u) [Category.{v} C]
 
@@ -764,8 +770,8 @@ equivalence, that is, when `∃ a : U ⟶ V, homotopyEquivalences C a`. -/
   `Relation.EqvGen fun f g => Nonempty (Homotopy f g)` as in 019S"]
 public def homotopyEquivalences : MorphismProperty (SimplicialObject C) :=
   fun U V a => ∃ b : V ⟶ U,
-    Relation.EqvGen (fun f g : U ⟶ U => Nonempty (Homotopy f g)) (a ≫ b) (𝟙 U) ∧
-      Relation.EqvGen (fun f g : V ⟶ V => Nonempty (Homotopy f g)) (b ≫ a) (𝟙 V)
+    Relation.EqvGen (fun f g : U ⟶ U => Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) (a ≫ b) (𝟙 U) ∧
+      Relation.EqvGen (fun f g : V ⟶ V => Nonempty (CategoryTheory.SimplicialObject.Homotopy f g)) (b ≫ a) (𝟙 V)
 
 end CategoryTheory.SimplicialObject
 
@@ -812,17 +818,18 @@ stated here — and `CategoryTheory.Quotient.functor` is the canonical functor
 
 section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable (C : Type u) [Category.{v} C]
 
 /-- The equivalence closure of a relation is functorial: a map `F` carrying `r` into `s` carries
 the equivalence relation generated by `r` into the one generated by `s`. -/
-public theorem _root_.Relation.EqvGen.map {α β : Type*} {r : α → α → Prop} {s : β → β → Prop}
+public theorem _root_.Stacks.Relation.EqvGen.map {α β : Type*} {r : α → α → Prop} {s : β → β → Prop}
     (F : α → β) (hF : ∀ a a', r a a' → s (F a) (F a')) {a a' : α}
     (h : Relation.EqvGen r a a') : Relation.EqvGen s (F a) (F a') := by
   induction h with
@@ -843,7 +850,7 @@ morphisms. -/
 @[stacks 08RJ]
 public theorem congruence_homotopic :
     Congruence fun (U V : SimplicialObject C) (a a' : U ⟶ V) ↦
-      Relation.EqvGen (fun a a' : U ⟶ V ↦ Nonempty (Homotopy a a')) a a' :=
+      Relation.EqvGen (fun a a' : U ⟶ V ↦ Nonempty (CategoryTheory.SimplicialObject.Homotopy a a')) a a' :=
   { equivalence := Relation.EqvGen.equivalence _
     comp_left := fun f => Relation.EqvGen.map (f ≫ ·) fun _ _ ⟨H⟩ => ⟨H.precomp f⟩
     comp_right := fun g => Relation.EqvGen.map (· ≫ g) fun _ _ ⟨H⟩ => ⟨H.postcomp g⟩ }
@@ -851,3 +858,4 @@ public theorem congruence_homotopic :
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

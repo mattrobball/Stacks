@@ -48,15 +48,17 @@ unconditional. Stability under base change and under composition are Mathlib ins
 * [Stacks Project, Tag 04ZY](https://stacks.math.columbia.edu/tag/04ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04ZY.** A composite of monomorphisms of algebraic stacks over `S` (**Stacks 04ZW**)
@@ -78,7 +80,9 @@ end
 -- `isMonomorphism_fst_twoFibreProductSquareAlgebraicStacks`, registered here, in the semantic
 -- module for permanence of monomorphisms, rather than restated.
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 04ZX AlgebraicStacks.isMonomorphism_fst_twoFibreProductSquareAlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

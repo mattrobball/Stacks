@@ -85,6 +85,7 @@ identities.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -92,22 +93,23 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section PullbackComp
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` preserves the projection to `X`. -/
-lemma pullbackCompObjIso_hom_left_snd (W : Over S) {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
+lemma pullbackCompObjIso_hom_left_snd (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S)
     (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjIso W a g b hw).hom.left ≫ pullback.snd W.hom b =
       pullback.snd (pullback.snd W.hom g) a := by
   simpa only [Over.pullback_obj_hom] using Over.w (pullbackCompObjIso W a g b hw).hom
 
 /-- The identification of `(W ×_S Y) ×_Y X` with `W ×_S X` is natural in `W`. -/
-lemma pullbackCompObjIso_naturality {X Y : Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S) (b : X ⟶ S)
+lemma pullbackCompObjIso_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (g : Y ⟶ S) (b : X ⟶ S)
     (hw : a ≫ g = b) {W W' : Over S} (k : W ⟶ W') :
     (Over.pullback a).map ((Over.pullback g).map k) ≫ (pullbackCompObjIso W' a g b hw).hom =
       (pullbackCompObjIso W a g b hw).hom ≫ (Over.pullback b).map k := by
@@ -137,11 +139,11 @@ lemma pullbackFunctor_map_hom (F : MorphismOfSchemeFamilies.{u})
   simp only [pulledBackDatumObjIso, eqToIso.hom, eqToHom_refl] at h
   exact h.symm
 
-variable {S : Scheme.{u}} {U V : PreZeroHypercover.{u} S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U V : PreZeroHypercover.{u} S}
 
 /-- The component at `i` of the identification of the pullback along a refinement of the
 canonical descent datum of `W` with the canonical descent datum of `W`. -/
-lemma pullbackFunctorCanonicalObjIso_hom_hom (α : U.HomOver V (𝟙 S)) (W : Over S) (i : U.I₀) :
+lemma pullbackFunctorCanonicalObjIso_hom_hom (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) (W : Over S) (i : U.I₀) :
     ((pullbackFunctorCanonicalObjIso α W).hom).hom i =
       (refinementCanonicalObjIso α W i).hom := by
   simp [pullbackFunctorCanonicalObjIso, pulledBackCanonicalDatumIso,
@@ -150,7 +152,7 @@ lemma pullbackFunctorCanonicalObjIso_hom_hom (α : U.HomOver V (𝟙 S)) (W : Ov
 /-- **The canonical-descent-datum functors are identified along a refinement.** Pulling the
 canonical descent datum relative to `𝒱` back along a refinement of `𝒱` by `𝒰` is, naturally in
 the scheme over the base, the canonical descent datum relative to `𝒰`. -/
-def pullbackFunctorCanonicalIso (α : U.HomOver V (𝟙 S)) :
+def pullbackFunctorCanonicalIso (α : (CategoryTheory.PreZeroHypercover.HomOver U V (𝟙 S))) :
     (canonicalFamilyDescentFunctor V.f).functor ⋙ (pullbackFunctor (ofRefinement α)).functor ≅
       (canonicalFamilyDescentFunctor U.f).functor :=
   NatIso.ofComponents (pullbackFunctorCanonicalObjIso α) fun {W W'} g ↦
@@ -172,11 +174,11 @@ attribute [local implicit_reducible] MorphismOfSchemeFamilies.pullbackFunctor
 
 /-- The component at `i` of the canonical descent datum of a morphism of schemes over the base
 is its base change along the `i`-th member of the family. -/
-lemma canonicalFamilyDescentFunctor_map_hom {I : Type*} {T : Scheme.{u}} {Z : I → Scheme.{u}}
+lemma canonicalFamilyDescentFunctor_map_hom {I : Type*} {T : AlgebraicGeometry.Scheme.{u}} {Z : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, Z i ⟶ T) {W W' : Over T} (g : W ⟶ W') (i : I) :
     ((canonicalFamilyDescentFunctor f).functor.map g).hom i = (Over.pullback (f i)).map g := rfl
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The one-member family consisting of the identity of `S`, indexed by `PUnit` in the universe of
 the schemes. -/
@@ -202,7 +204,7 @@ variable {S}
 
 /-- A family of morphisms with target `S` refines the one-member family of the identity
 of `S`. -/
-def toIdFamilyHom (𝒰 : PreZeroHypercover.{u} S) : 𝒰.HomOver (idFamily S) (𝟙 S) where
+def toIdFamilyHom (𝒰 : PreZeroHypercover.{u} S) : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 (idFamily S) (𝟙 S)) where
   s₀ _ := ⟨⟩
   h₀ i := 𝒰.f i
   w₀ _ := by simp
@@ -213,7 +215,7 @@ namespace DescentData
 fpqc topology over an arbitrary base, the canonical-descent-datum functor from the schemes over the
 base to the descent data relative to `𝒰` is fully faithful. -/
 theorem canonicalFamilyDescentFunctor_fullyFaithful_of_fpqc {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) :
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Nonempty (canonicalFamilyDescentFunctor 𝒰.f).functor.FullyFaithful := by
   obtain ⟨hP⟩ := pullbackFunctor_fullyFaithful_of_fpqcRefiningFamily (toIdFamilyHom 𝒰) h𝒰
   exact ⟨Functor.FullyFaithful.ofIso ((canonicalIdFamilyFullyFaithful S).comp hP)
@@ -223,7 +225,7 @@ theorem canonicalFamilyDescentFunctor_fullyFaithful_of_fpqc {𝒰 : PreZeroHyper
 morphism between the canonical descent data of two schemes over the base is the canonical datum
 of exactly one morphism of schemes over the base. -/
 theorem existsUnique_canonicalFamilyDatum_hom {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {W W' : Over S}
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {W W' : Over S}
     (φ : (canonicalFamilyDescentFunctor 𝒰.f).functor.obj W ⟶
       (canonicalFamilyDescentFunctor 𝒰.f).functor.obj W') :
     ∃! ψ : W ⟶ W', (canonicalFamilyDescentFunctor 𝒰.f).functor.map ψ = φ := by
@@ -234,7 +236,7 @@ theorem existsUnique_canonicalFamilyDatum_hom {𝒰 : PreZeroHypercover.{u} S}
 data relative to a covering family for the fpqc topology are isomorphic are isomorphic over the
 base. -/
 theorem nonempty_iso_of_canonicalFamilyDatum_iso {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {W W' : Over S}
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {W W' : Over S}
     (e : (canonicalFamilyDescentFunctor 𝒰.f).functor.obj W ≅
       (canonicalFamilyDescentFunctor 𝒰.f).functor.obj W') :
     Nonempty (W ≅ W') :=
@@ -244,7 +246,7 @@ theorem nonempty_iso_of_canonicalFamilyDatum_iso {𝒰 : PreZeroHypercover.{u} S
 family for the fpqc topology are equal. -/
 @[sga "3 X 4.3" "Injectivity"]
 theorem eq_of_canonicalFamilyDatum_map_eq {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) {W W' : Over S}
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) {W W' : Over S}
     {ψ₁ ψ₂ : W ⟶ W'}
     (h : (canonicalFamilyDescentFunctor 𝒰.f).functor.map ψ₁ =
       (canonicalFamilyDescentFunctor 𝒰.f).functor.map ψ₂) : ψ₁ = ψ₂ :=
@@ -254,7 +256,7 @@ theorem eq_of_canonicalFamilyDatum_map_eq {𝒰 : PreZeroHypercover.{u} S}
 `U` of `S` whose canonical descent data relative to the restriction to `U` of a covering family
 for the fpqc topology are isomorphic are isomorphic over `U`. -/
 theorem nonempty_iso_of_restrictBase_canonicalFamilyDatum_iso {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (U : S.Opens)
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (U : S.Opens)
     {W W' : Over U.toScheme}
     (e : (canonicalFamilyDescentFunctor (PreZeroHypercover.restrictBase 𝒰 U).f).functor.obj W ≅
       (canonicalFamilyDescentFunctor (PreZeroHypercover.restrictBase 𝒰 U).f).functor.obj W') :
@@ -267,7 +269,7 @@ over an open `U` of `S` with the same canonical datum relative to the restrictio
 covering family for the fpqc topology are equal. -/
 @[sga "3 X 4.3" "Injectivity clause"]
 theorem eq_of_restrictBase_canonicalFamilyDatum_map_eq {𝒰 : PreZeroHypercover.{u} S}
-    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (U : S.Opens)
+    (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (U : S.Opens)
     {W W' : Over U.toScheme} {ψ₁ ψ₂ : W ⟶ W'}
     (h : (canonicalFamilyDescentFunctor (PreZeroHypercover.restrictBase 𝒰 U).f).functor.map ψ₁ =
       (canonicalFamilyDescentFunctor (PreZeroHypercover.restrictBase 𝒰 U).f).functor.map ψ₂) :
@@ -280,12 +282,13 @@ end DescentData
 end FullyFaithful
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- A gluing datum relative to an open cover of a base scheme `S` in which the transition
 morphisms are given only over the double overlaps: an open cover `{base i}` of `S`, a scheme
 `obj i` over each `base i`, and transition morphisms over the base between the preimages of
 `base j` in `obj i` and of `base i` in `obj j`. -/
-structure RelativeGlueCore (S : Scheme.{u}) where
+structure RelativeGlueCore (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The index type of the cover of the base. -/
   J : Type u
   /-- The `i`-th member of the open cover of the base. -/
@@ -293,7 +296,7 @@ structure RelativeGlueCore (S : Scheme.{u}) where
   /-- The members of `base` cover the base. -/
   iSup_base : ⨆ i, base i = ⊤
   /-- The scheme living over the `i`-th member of the cover. -/
-  obj : J → Scheme.{u}
+  obj : J → AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of `obj i`, as a morphism to the base. -/
   proj : ∀ i, obj i ⟶ S
   /-- The structure morphism of `obj i` factors through `base i`. -/
@@ -305,13 +308,13 @@ structure RelativeGlueCore (S : Scheme.{u}) where
 
 namespace RelativeGlueCore
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism which factors through an open of its target has that open as its whole
 preimage. -/
-lemma preimage_comp_ι_eq_top {X : Scheme.{u}} {U : S.Opens} (p : X ⟶ U.toScheme) :
+lemma preimage_comp_ι_eq_top {X : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} (p : X ⟶ U.toScheme) :
     (p ≫ U.ι) ⁻¹ᵁ U = ⊤ := by
-  rw [Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self, Scheme.Hom.preimage_top]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, AlgebraicGeometry.Scheme.Hom.preimage_top]
 
 /-- A relative gluing datum whose pieces are presented as schemes over the members of the open
 cover of the base: the structure morphism of the `i`-th piece is its structure morphism over
@@ -347,7 +350,7 @@ def tripleMap (i j k : C.J) :
 lemma tripleMap_ι_proj (i j k : C.J) :
     C.tripleMap i j k ≫ (C.overlap j i).ι ≫ C.proj j =
       (C.overlap i j ⊓ C.overlap i k).ι ≫ C.proj i := by
-  rw [tripleMap, Category.assoc, C.t_over i j, ← Category.assoc, Scheme.homOfLE_ι]
+  rw [tripleMap, Category.assoc, C.t_over i j, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- The restricted transition morphism lands in the triple overlap inside `obj j`: a point of
 `obj i` over `base j ⊓ base k` is carried to a point of `obj j` over the same member of the
@@ -355,21 +358,21 @@ cover of the base. -/
 lemma range_tripleMap_ι (i j k : C.J) :
     Set.range (C.tripleMap i j k ≫ (C.overlap j i).ι) ⊆
       Set.range (C.overlap j k ⊓ C.overlap j i).ι := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨x, rfl⟩
   have hx : (C.overlap i j ⊓ C.overlap i k).ι x ∈ C.overlap i j ⊓ C.overlap i k :=
-    (Scheme.Opens.range_ι _).le ⟨x, rfl⟩
-  refine ⟨?_, (Scheme.Opens.range_ι _).le
-    ⟨C.tripleMap i j k x, (Scheme.Hom.comp_apply _ _ _).symm⟩⟩
+    (AlgebraicGeometry.Scheme.Opens.range_ι _).le ⟨x, rfl⟩
+  refine ⟨?_, (AlgebraicGeometry.Scheme.Opens.range_ι _).le
+    ⟨C.tripleMap i j k x, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩⟩
   change C.proj j ((C.tripleMap i j k ≫ (C.overlap j i).ι) x) ∈ C.base k
-  rw [← Scheme.Hom.comp_apply, Category.assoc, C.tripleMap_ι_proj i j k, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, C.tripleMap_ι_proj i j k, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact hx.2
 
 /-- The transition morphism on triple overlaps, built from the transition on double overlaps
 by restriction. -/
 def t' (i j k : C.J) :
     (C.overlap i j ⊓ C.overlap i k).toScheme ⟶ (C.overlap j k ⊓ C.overlap j i).toScheme :=
-  IsOpenImmersion.lift (C.overlap j k ⊓ C.overlap j i).ι
+  AlgebraicGeometry.IsOpenImmersion.lift (C.overlap j k ⊓ C.overlap j i).ι
     (C.tripleMap i j k ≫ (C.overlap j i).ι) (C.range_tripleMap_ι i j k)
 
 /-- The transition morphism on triple overlaps, followed by the inclusion of the triple
@@ -378,14 +381,14 @@ overlap, is the restricted transition morphism. -/
 lemma t'_ι (i j k : C.J) :
     C.t' i j k ≫ (C.overlap j k ⊓ C.overlap j i).ι =
       C.tripleMap i j k ≫ (C.overlap j i).ι :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- On triple overlaps the constructed transition morphism restricts the one on double
 overlaps. -/
 lemma t'_fac (i j k : C.J) :
     C.t' i j k ≫ (C.obj j).homOfLE inf_le_right =
       (C.obj i).homOfLE inf_le_left ≫ C.t i j := by
-  rw [← cancel_mono (C.overlap j i).ι, Category.assoc, Scheme.homOfLE_ι, C.t'_ι, tripleMap,
+  rw [← cancel_mono (C.overlap j i).ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, C.t'_ι, tripleMap,
     Category.assoc]
 
 /-- **The transitions on double overlaps suffice.** A relative gluing datum whose transition
@@ -429,3 +432,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

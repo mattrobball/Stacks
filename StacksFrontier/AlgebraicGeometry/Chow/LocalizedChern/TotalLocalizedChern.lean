@@ -63,7 +63,7 @@ Data of a localized Chern class which differ only in the object and the cutoff a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -273,7 +273,7 @@ takes the classes on `X` to those on `Y`
 (`Stacks.Chow.LocalizedChernData.localizedGradingRestriction_totalLocalizedChern`), and it is
 injective since `f` is an envelope (Stacks 0GUC). -/
 theorem totalLocalizedChern_snd_eq_of_isEnvelope {Y : Scheme.{u}} (f : Y ⟶ D.X)
-    [LocallyOfFiniteType f] (hf : IsEnvelope f) (n : {n : ℤ // ((p₁ + p₃ : ℕ) : ℤ) ≤ n})
+    [LocallyOfFiniteType f] (hf : AlgebraicGeometry.IsEnvelope f) (n : {n : ℤ // ((p₁ + p₃ : ℕ) : ℤ) ≤ n})
     (hY : (totalLocalizedChern (D := (D.withObject E₂ (p₁ + p₃) h₂ r₂).pullback f)
         (d₂.derivedPullback f)
         (D.isFiniteLocallyFreeOfRankLTOnComplement_withObject r₂).pullback).2 n =

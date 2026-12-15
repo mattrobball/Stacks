@@ -29,15 +29,17 @@ and its sections lie in the universe `u + 1`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -57,9 +59,9 @@ theorem isCartesianOnAffineCharts_smallEtaleInternalHom_of_isCoherent
 sections over an affine étale chart**, for a quasi-coherent sheaf of ideals and coherent `M`,
 `N`. -/
 theorem surjective_val_app_smallEtaleInternalHomAdicQuotient_π
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Function.Surjective
       ((cokernel.π (idealPowerSubsheaf B S hS F hF 𝓘 k
         (smallEtaleInternalHom B S hS F hF M N)).ι).val.app (op V)) :=
@@ -70,9 +72,9 @@ theorem surjective_val_app_smallEtaleInternalHomAdicQuotient_π
 /-- **The kernel of that projection on the sections over an affine étale chart is
 `𝓘(V) ^ k · 𝓗om_{𝒪_F}(M, N)(V)`.** -/
 theorem ker_val_app_smallEtaleInternalHomAdicQuotient_π
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     LinearMap.ker
         ((cokernel.π (idealPowerSubsheaf B S hS F hF 𝓘 k
           (smallEtaleInternalHom B S hS F hF M N)).ι).val.app (op V)).hom =
@@ -86,3 +88,4 @@ theorem ker_val_app_smallEtaleInternalHomAdicQuotient_π
 end AlgebraicGeometry.Space
 
 end
+end Stacks

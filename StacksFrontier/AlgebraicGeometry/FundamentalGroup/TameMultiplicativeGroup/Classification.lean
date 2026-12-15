@@ -21,13 +21,15 @@ that of `k₀^{(m')}`, and this image is integrally closed in `𝔽_{m'!}(t_{m'}
 * `AlgebraicGeometry.TameMultiplicativeGroup.exists_forall_mem_range_towerPoint`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial IntermediateField
+open _root_.CategoryTheory _root_.Polynomial _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] integralClosureAlgebraOfBase
 
@@ -170,9 +172,9 @@ include hfin hfu hψ in
 generic point factors through the base point `k₀^{(m)}` of a layer of the Kummer tower. -/
 theorem exists_forall_mem_range_towerPoint
     (h₀ : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
     (h₁ : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartInfty k)
-      (Spec.map (CommRingCat.ofHom φ))) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     ∃ m, ∀ c, ψ c ∈ (towerPoint k m).range := by
   obtain ⟨m, H₀, H₁⟩ := exists_level_forall_isUnramifiedAt φ hfin hfu ψ hψ h₀ h₁
   obtain ⟨m', -, H⟩ := exists_forall_mem_levelField φ hfin hfu ψ hψ m H₀ H₁
@@ -183,3 +185,4 @@ end Cover
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

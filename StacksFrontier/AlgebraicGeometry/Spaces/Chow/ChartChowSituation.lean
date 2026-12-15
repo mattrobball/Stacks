@@ -60,13 +60,15 @@ chart that the defining atlas of an algebraic space supplies.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -92,7 +94,7 @@ scheme sense of Stacks 02J8: the space is universally catenary by Stacks 0ED8, a
 theorem isUniversallyCatenary_chartScheme_of_isGood :
     @Scheme.IsUniversallyCatenary (chartScheme V)
       (isLocallyNoetherian_chartScheme_of_isGood D sX hX V) :=
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V.obj.left) :=
     isLocallyNoetherian_chartScheme_of_isGood D sX hX V
   isUniversallyCatenary_chart_of_isUniversallyCatenary D.site D.base D.base_mem hX.1
@@ -105,9 +107,9 @@ This is `AlgebraicGeometry.Space.exists_dimensionFunction_comp_chart` at the dim
 `AlgebraicGeometry.Space.deltaDimensionFunction` of Stacks 0EDN. -/
 theorem exists_dimensionFunction_deltaValue_chartScheme
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom) :
-    ∃ d : DimensionFunction (chartScheme V),
+    ∃ d : TopologicalSpace.DimensionFunction (chartScheme V),
       ∀ v, d v = D.deltaValue sX (chartSchemeToPoints D.site D.base D.base_mem X V v) :=
   let ⟨d, hd⟩ := exists_dimensionFunction_comp_chart D.site D.base D.base_mem hs V.property
     hX.1 (isDecentSpace_of_isGood D sX hX) (isUniversallyCatenary_of_isGood D sX hX)
@@ -126,7 +128,7 @@ space.** The chart scheme of a surjective étale chart `φ : h_V ⟶ X` of a goo
 Stacks 02J8, and the dimension function `δ_{X/B} ∘ φ` of Stacks 0EDN. -/
 def chartChowSituation
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom) :
     Stacks.Chow.ChowSituation.{u} where
   S := chartScheme V
@@ -136,7 +138,7 @@ def chartChowSituation
 
 variable
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme D.site D.base D.base_mem))) V.obj.hom)
 
 /-- The base scheme of the situation on the chart is the chart scheme. -/
@@ -210,3 +212,4 @@ theorem atlasChowSituation_dimensionFunction_apply
 end AlgebraicGeometry.Space
 
 end
+end Stacks

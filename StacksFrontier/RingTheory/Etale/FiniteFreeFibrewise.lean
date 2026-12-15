@@ -39,6 +39,7 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 * [Stacks Project, Tag 02GU](https://stacks.math.columbia.edu/tag/02GU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -101,6 +102,7 @@ theorem exists_notMem_mul_eq_zero_of_free {A S : Type*} [CommRing A] [CommRing S
   exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (hcoord i))
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 variable {B B' C C' : Type*} [CommRing B] [CommRing B'] [CommRing C] [CommRing C']
   [Algebra B C] [Algebra B B'] [Algebra B' C'] (ρ : C →+* C') {r : ℕ}
@@ -131,7 +133,7 @@ theorem bijective_lift_of_coordinates
   set μ := Algebra.TensorProduct.lift (Algebra.ofId B' C') (algHomOfLiesOver ρ hρ)
     fun _ _ => Commute.all _ _
   let e : B' ⊗[B] (Fin r → B) ≃ₗ[B'] (Fin r → B') :=
-    TensorProduct.piScalarRight B B' B' (Fin r)
+    _root_.Algebra.TensorProduct.piScalarRight B B' B' (Fin r)
   let t : B' ⊗[B] (Fin r → B) ≃ₗ[B'] B' ⊗[B] C := LinearEquiv.baseChange B B' _ _ θ
   have key : ∀ x, μ (t x) = θ' (e x) := by
     intro x
@@ -153,6 +155,7 @@ theorem bijective_lift_of_coordinates
 end Algebra.TensorProduct
 
 namespace Algebra.Etale
+open scoped _root_.Algebra _root_.Algebra.Etale
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- **A finite free algebra with formally unramified fibres is étale.** If `C` is a finite free
@@ -182,3 +185,4 @@ theorem of_free_of_forall_residueField {B : Type u} {C : Type v} [CommRing B] [C
 end Algebra.Etale
 
 end
+end Stacks

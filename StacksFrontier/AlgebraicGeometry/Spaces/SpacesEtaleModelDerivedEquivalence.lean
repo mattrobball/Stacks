@@ -20,20 +20,22 @@ morphism `X ⟶ (pt, R)` and its derived pullback and pushforward live.
   `D((X_{spaces,étale})_model, 𝒪_X) ≌ D(𝒪_X)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The derived equivalence of the spaces-étale model with `𝒪_X`-modules**, induced by the
 exact equivalence `AlgebraicGeometry.Space.spacesEtaleModelModulesEquiv`. -/
@@ -59,3 +61,4 @@ def spacesEtaleModelDerivedEquiv :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

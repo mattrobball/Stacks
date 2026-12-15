@@ -37,7 +37,7 @@ universe v u r
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable (Λ : Type r) [CommRing Λ] (X : Scheme.{u})
 
@@ -72,7 +72,7 @@ monoidal** for the tensor product over `Λ`. -/
 theorem isMonoidal_W_smallEtale_module :
     (X.smallEtaleTopology.W (A := ModuleCat.{max (u + 1) r} Λ)).IsMonoidal := by
   have : GrothendieckTopology.HasEnoughPoints.{max (u + 1) r} X.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology X
+    AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology X
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty.{max (u + 1) r}
       X.smallEtaleTopology
@@ -105,7 +105,7 @@ noncomputable abbrev etaleModuleTensor :
 /-- **The tensor product of étale sheaves of `Λ`-modules is additive in each variable.** -/
 instance etaleModuleMonoidalPreadditive : MonoidalPreadditive (EtaleModules.{u, r} Λ X) :=
   letI := isMonoidal_W_smallEtale_module.{u, r} Λ X
-  Sheaf.monoidalPreadditive X.smallEtaleTopology
+  CategoryTheory.Sheaf.monoidalPreadditive X.smallEtaleTopology
 
 /-- Étale sheaves of `Λ`-modules have all small colimits indexed by categories in `Type`. -/
 instance etaleModules_hasColimitsOfSize_zero : HasColimitsOfSize.{0, 0} (EtaleModules.{u, r} Λ X) :=

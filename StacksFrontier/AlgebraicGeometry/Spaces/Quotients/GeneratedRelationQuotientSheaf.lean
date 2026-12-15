@@ -63,17 +63,19 @@ generated relation.
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Presheaves
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 
 /-- A morphism out of a quotient sheaf is determined by its restriction to `U`: it and any
@@ -90,7 +92,7 @@ private theorem quotientSheaf_hom_ext (j : PreRelation R U)
 
 end Presheaves
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- Two morphisms `a` and `b` that the endpoint maps of a pre-relation `r` restrict to along `i`
@@ -247,3 +249,4 @@ theorem isIso_quotientSheafToAllPaths (P : PathConstruction j) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

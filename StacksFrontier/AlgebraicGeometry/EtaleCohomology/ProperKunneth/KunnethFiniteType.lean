@@ -72,13 +72,13 @@ theorem isIso_etaleKunnethCompositeMap_zmod_of_finiteType (n : ℕ) (hn : 0 < n)
     (K : DerivedCategory (EtaleModules.{u, 0} (ZMod n) Y)) :
     IsIso (etaleKunnethCompositeMap.{u, 0} (ZMod n) f g (pullback.fst f g) (pullback.snd f g)
       pullback.condition E K) := by
-  have : CompactSpace Y := Scheme.compactSpace_of_finiteType k g
-  have : QuasiSeparatedSpace Y := Scheme.quasiSeparatedSpace_of_finiteType k g
-  have hk : Scheme.etaleCohomologicalDimension (Spec (.of k)) < ⊤ :=
-    (Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed k).trans_lt ENat.top_pos
+  have : CompactSpace Y := AlgebraicGeometry.Scheme.compactSpace_of_finiteType k g
+  have : QuasiSeparatedSpace Y := AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_finiteType k g
+  have hk : AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of k)) < ⊤ :=
+    (AlgebraicGeometry.Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed k).trans_lt ENat.top_pos
   exact isIso_etaleKunnethCompositeMap_zmod_of_etaleCohomologicalDimension_lt_top n hn k f g
-    (Scheme.Hom.etaleCohomologicalDimension_lt_top_of_isSepClosed g
-      (Scheme.etaleCohomologicalDimension_lt_top_of_finiteType k g hk)) E K
+    (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_isSepClosed g
+      (AlgebraicGeometry.Scheme.etaleCohomologicalDimension_lt_top_of_finiteType k g hk)) E K
 
 end Stacks.EtaleCohomology
 

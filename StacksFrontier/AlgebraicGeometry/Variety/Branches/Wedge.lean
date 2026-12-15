@@ -26,6 +26,7 @@ same residue.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 universe u v
@@ -68,3 +69,4 @@ public def IsWedge (A : Type u) {n : ℕ} (B : Fin (n + 1) → Type v)
     Nonempty (A ≃+* wedgeSubring B e)
 
 end IsLocalRing
+end Stacks

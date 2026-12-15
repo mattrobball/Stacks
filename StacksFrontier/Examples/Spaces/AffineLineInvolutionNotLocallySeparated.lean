@@ -61,9 +61,10 @@ part 2), fed by the algebraicity of the quotient,
 * [Stacks Project, Tag 04ZI](https://stacks.math.columbia.edu/tag/04ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open Stacks.Examples.AffineOverAlgebraicSpace
 
 universe u
@@ -174,3 +175,4 @@ theorem not_isAbsolutelyLocallySeparated_involutionQuotient (hchar : (2 : k) ≠
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

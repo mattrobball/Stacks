@@ -18,18 +18,20 @@ make the two maps invertible together.
 * `AlgebraicGeometry.Space.isIso_geometricStalkBaseChangeCohomologyMap_iff_of_iso`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingTheory.TorIndependence
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X X' Y Y' : AlgebraicSpaces B S hS}
 
@@ -91,3 +93,4 @@ theorem isIso_geometricStalkBaseChangeCohomologyMap_iff_of_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

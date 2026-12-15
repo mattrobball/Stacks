@@ -28,11 +28,13 @@ module which is free of rank one at every prime is invertible.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct IsLocalRing
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Tensor products of fields with the same kernel do not vanish.** For fields `K` and `L`
 which are `R`-algebras with the same kernel, `K ⊗_R L` is not the zero ring. -/
@@ -80,7 +82,7 @@ theorem nontrivial_residueField_tensorProduct_of_comap_eq :
 `B ⊗_R k`, then `κ(B) ⊗_B M` has dimension one over `κ(B)`. -/
 theorem finrank_residueField_tensorProduct_eq_one (M : Type u) [AddCommGroup M] [Module B M]
     [Module.Invertible (B ⊗[R] k) ((B ⊗[R] k) ⊗[B] M)] :
-    finrank (ResidueField B) (ResidueField B ⊗[B] M) = 1 := by
+    Module.finrank (ResidueField B) (ResidueField B ⊗[B] M) = 1 := by
   have := nontrivial_residueField_tensorProduct_of_comap_eq hk
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (ResidueField B ⊗[R] k)
   let F := (ResidueField B ⊗[R] k) ⧸ m
@@ -100,7 +102,7 @@ theorem finrank_residueField_tensorProduct_eq_one (M : Type u) [AddCommGroup M] 
     AlgebraTensorModule.cancelBaseChange B (B ⊗[R] k) F F M
   let e₂ : F ⊗[ResidueField B] (ResidueField B ⊗[B] M) ≃ₗ[F] F ⊗[B] M :=
     AlgebraTensorModule.cancelBaseChange B (ResidueField B) F F M
-  have h₁ : finrank F (F ⊗[B ⊗[R] k] ((B ⊗[R] k) ⊗[B] M)) = 1 :=
+  have h₁ : Module.finrank F (F ⊗[B ⊗[R] k] ((B ⊗[R] k) ⊗[B] M)) = 1 :=
     Module.Invertible.finrank_eq_one _ _
   rw [← Module.finrank_baseChange (R := F), e₂.finrank_eq, ← e₁.finrank_eq, h₁]
 
@@ -179,7 +181,7 @@ theorem nonempty_linearEquiv_of_isLocalRing_of_invertible_baseChange (M : Type u
     rw [not_subsingleton_iff_nontrivial, ← not_subsingleton_iff_nontrivial,
       ← subsingleton_tensorProduct (R := B) (M := K), not_subsingleton_iff_nontrivial] at hK
     obtain ⟨w, hw⟩ := exists_ne (0 : ResidueField B ⊗[B] K)
-    obtain ⟨f, hf⟩ := Projective.exists_dual_ne_zero (ResidueField B) hw
+    obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero (ResidueField B) hw
     have hfs : Function.Surjective f := fun c => ⟨(c / f w) • w, by
       rw [map_smul, smul_eq_mul, div_mul_cancel₀ c hf]⟩
     let g : K →ₗ[R] ResidueField B :=
@@ -260,3 +262,4 @@ theorem invertible_of_forall_nonempty_linearEquiv_localizedModule {A M : Type u}
   rfl
 
 end Module
+end Stacks

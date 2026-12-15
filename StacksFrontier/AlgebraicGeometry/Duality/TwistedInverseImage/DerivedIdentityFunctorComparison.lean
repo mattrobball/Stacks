@@ -45,9 +45,10 @@ All in the namespace `CategoryTheory`.
   `DerivedCategory.Q` and the one lifted through `DerivedCategory.Qh`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
@@ -252,3 +253,4 @@ end
 end CategoryTheory
 
 end
+end Stacks

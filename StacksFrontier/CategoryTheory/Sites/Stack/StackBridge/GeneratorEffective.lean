@@ -30,24 +30,27 @@ required by effectivity follows by the cocycle condition once more.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 
 namespace SieveDescentDatum
 
 section General
 
-variable {U : 𝒞} {R : Sieve U} (D : SieveDescentDatum p R)
+variable {U : 𝒞} {R : CategoryTheory.Sieve U} (D : SieveDescentDatum p R)
 
 /-- `CategoryTheory.Functor.SieveDescentDatum.iso_pullback` with the two composite base morphisms
 named: the base change along `γ` of the gluing isomorphism at `(ε, ε')`, read through the
@@ -59,7 +62,7 @@ lemma iso_pullback' ⦃V W Z Z' : 𝒞⦄ ⦃f : V ⟶ U⦄ (hf : R f) ⦃g : W 
     (pullbackFiberCompIso' (D.obj f hf) ε γ m hm).inv ≫
         (pullbackFiberIso (D.iso hf hg ε ε' heq) γ).hom ≫
         (pullbackFiberCompIso' (D.obj g hg) ε' γ m' hm').hom =
-      (D.iso hf hg m m' (by rw [← hm, ← hm', Category.assoc, Category.assoc, heq])).hom := by
+      (D.iso hf hg m m' (by rw [← hm, ← hm', CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, heq])).hom := by
   subst hm hm'
   exact D.iso_pullback hf hg ε ε' heq γ
 
@@ -69,23 +72,23 @@ and a morphism `ζ` out of the object at `f`. It is the gluing isomorphism at `(
 followed by the chosen cartesian lift of `ε ≫ a` and by `ζ`. -/
 lemma pullbackMap_comp_glue ⦃V W Z : 𝒞⦄ ⦃f : V ⟶ U⦄ (hf : R f) ⦃g : W ⟶ U⦄ (hg : R g)
     (a : W ⟶ V) (ha : a ≫ f = g) {t : 𝒳} (ζ : (D.obj f hf).val ⟶ t) (ε : Z ⟶ W) :
-    IsPreFibered.pullbackMap (D.obj g hg).property ε ≫
-        Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv ≫
-        Fiber.fiberInclusion.map
-          (D.iso hg hf (𝟙 W) a (by rw [Category.id_comp, ha])).hom ≫
-        IsPreFibered.pullbackMap (D.obj f hf).property a ≫ ζ =
-      Fiber.fiberInclusion.map
-          (D.iso hg hf ε (ε ≫ a) (by rw [Category.assoc, ha])).hom ≫
-        IsPreFibered.pullbackMap (D.obj f hf).property (ε ≫ a) ≫ ζ := by
-  have h₁ : IsPreFibered.pullbackMap (D.obj g hg).property ε ≫
-      Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv =
-        Fiber.fiberInclusion.map
-            (pullbackFiberCompIso' (D.obj g hg) (𝟙 W) ε ε (Category.comp_id ε)).inv ≫
-          IsPreFibered.pullbackMap (pullbackFiber p (D.obj g hg) (𝟙 W)).property ε := by
+    CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε ≫
+        CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv ≫
+        CategoryTheory.Functor.Fiber.fiberInclusion.map
+          (D.iso hg hf (𝟙 W) a (by rw [CategoryTheory.Category.id_comp, ha])).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property a ≫ ζ =
+      CategoryTheory.Functor.Fiber.fiberInclusion.map
+          (D.iso hg hf ε (ε ≫ a) (by rw [CategoryTheory.Category.assoc, ha])).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property (ε ≫ a) ≫ ζ := by
+  have h₁ : CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε ≫
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv =
+        CategoryTheory.Functor.Fiber.fiberInclusion.map
+            (pullbackFiberCompIso' (D.obj g hg) (𝟙 W) ε ε (CategoryTheory.Category.comp_id ε)).inv ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p (D.obj g hg) (𝟙 W)).property ε := by
     rw [← pullbackFiberHom_pullbackFiberIdIso_inv_eq, pullbackFiberHom_fac]
-  rw [← D.iso_pullback' hg hf (𝟙 W) a (by rw [Category.id_comp, ha]) ε ε (Category.comp_id ε)
+  rw [← D.iso_pullback' hg hf (𝟙 W) a (by rw [CategoryTheory.Category.id_comp, ha]) ε ε (CategoryTheory.Category.comp_id ε)
     (ε ≫ a) rfl]
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberIso_hom]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, pullbackFiberIso_hom]
   rw [reassoc_of% h₁, ← pullbackFiberHom_fac_assoc, pullbackFiberCompIso'_hom_fac_assoc]
 
 /-- Switching the factorization: if morphisms `ζ`, `ζ'` out of the objects of `D` at `f` and `f'`
@@ -95,20 +98,20 @@ lemma iso_comp_pullbackMap_eq ⦃V V' W Z : 𝒞⦄ ⦃f : V ⟶ U⦄ (hf : R f)
     (hf' : R f') ⦃g : W ⟶ U⦄ (hg : R g) (ε : Z ⟶ W) (b : Z ⟶ V) (c : Z ⟶ V')
     (hb : ε ≫ g = b ≫ f) (hc : ε ≫ g = c ≫ f') {t : 𝒳} (ζ : (D.obj f hf).val ⟶ t)
     (ζ' : (D.obj f' hf').val ⟶ t)
-    (h : Fiber.fiberInclusion.map (D.iso hf hf' b c (hb.symm.trans hc)).hom ≫
-        IsPreFibered.pullbackMap (D.obj f' hf').property c ≫ ζ' =
-      IsPreFibered.pullbackMap (D.obj f hf).property b ≫ ζ) :
-    Fiber.fiberInclusion.map (D.iso hg hf ε b hb).hom ≫
-        IsPreFibered.pullbackMap (D.obj f hf).property b ≫ ζ =
-      Fiber.fiberInclusion.map (D.iso hg hf' ε c hc).hom ≫
-        IsPreFibered.pullbackMap (D.obj f' hf').property c ≫ ζ' := by
-  rw [← h, ← D.cocycle hg hf hf' ε b c hb (hb.symm.trans hc) hc, Functor.map_comp,
-    Category.assoc]
+    (h : CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hf' b c (hb.symm.trans hc)).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f' hf').property c ≫ ζ' =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property b ≫ ζ) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hg hf ε b hb).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property b ≫ ζ =
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hg hf' ε c hc).hom ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f' hf').property c ≫ ζ' := by
+  rw [← h, ← D.cocycle hg hf hf' ε b c hb (hb.symm.trans hc) hc, CategoryTheory.Functor.map_comp,
+    CategoryTheory.Category.assoc]
 
 end General
 
 variable {U : 𝒞} {I : Type w} {V : I → 𝒞} {f : ∀ i, V i ⟶ U}
-  (D : SieveDescentDatum p (Sieve.ofArrows V f))
+  (D : SieveDescentDatum p (CategoryTheory.Sieve.ofArrows V f))
 
 /-- **A descent datum relative to the sieve generated by a family is effective from its
 generators.** Cartesian morphisms `ζ i` from the objects of `D` at the members `f i` of the family
@@ -121,45 +124,45 @@ of `a_g` and by `ζ i_g`; its pullback along any `ε` is computed by
 `CategoryTheory.Functor.SieveDescentDatum.pullbackMap_comp_glue`, and the compatibility follows
 from the cocycle condition and the compatibility on generators. -/
 theorem isEffective_of_generators_of_pairwise_compat (a : p.Fiber U)
-    (ζ : ∀ i, (D.obj (f i) (Sieve.ofArrows_mk V f i)).val ⟶ a.val)
+    (ζ : ∀ i, (D.obj (f i) (CategoryTheory.Sieve.ofArrows_mk V f i)).val ⟶ a.val)
     (hcart : ∀ i, p.IsCartesian (f i) (ζ i))
     (hglue : ∀ (i j : I) ⦃Z : 𝒞⦄ (b : Z ⟶ V i) (b' : Z ⟶ V j) (h : b ≫ f i = b' ≫ f j),
-      Fiber.fiberInclusion.map
-            (D.iso (Sieve.ofArrows_mk V f i) (Sieve.ofArrows_mk V f j) b b' h).hom ≫
-          IsPreFibered.pullbackMap (D.obj (f j) (Sieve.ofArrows_mk V f j)).property b' ≫ ζ j =
-        IsPreFibered.pullbackMap (D.obj (f i) (Sieve.ofArrows_mk V f i)).property b ≫ ζ i) :
+      CategoryTheory.Functor.Fiber.fiberInclusion.map
+            (D.iso (CategoryTheory.Sieve.ofArrows_mk V f i) (CategoryTheory.Sieve.ofArrows_mk V f j) b b' h).hom ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (f j) (CategoryTheory.Sieve.ofArrows_mk V f j)).property b' ≫ ζ j =
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (f i) (CategoryTheory.Sieve.ofArrows_mk V f i)).property b ≫ ζ i) :
     D.IsEffective := by
-  have hfac : ∀ (W : 𝒞) (g : W ⟶ U), (Sieve.ofArrows V f).arrows g →
+  have hfac : ∀ (W : 𝒞) (g : W ⟶ U), (CategoryTheory.Sieve.ofArrows V f).arrows g →
       ∃ (i : I) (c : W ⟶ V i), c ≫ f i = g :=
     fun _ _ hg => exists_factorization_of_ofArrows hg
   choose idx c hc using hfac
   refine ⟨a, fun W g hg =>
-    Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv ≫
-      Fiber.fiberInclusion.map (D.iso hg (Sieve.ofArrows_mk V f (idx W g hg)) (𝟙 W)
-        (c W g hg) (by rw [Category.id_comp, hc])).hom ≫
-      IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (Sieve.ofArrows_mk V f _)).property
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso (D.obj g hg)).inv ≫
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hg (CategoryTheory.Sieve.ofArrows_mk V f (idx W g hg)) (𝟙 W)
+        (c W g hg) (by rw [CategoryTheory.Category.id_comp, hc])).hom ≫
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (CategoryTheory.Sieve.ofArrows_mk V f _)).property
         (c W g hg) ≫ ζ (idx W g hg), fun W g hg => ?_, fun W W' Z g hg g' hg' ε ε' heq => ?_⟩
   · set e := (pullbackFiberIdIso (D.obj g hg)).symm ≪≫
-      D.iso hg (Sieve.ofArrows_mk V f (idx W g hg)) (𝟙 W) (c W g hg)
-        (by rw [Category.id_comp, hc]) with he
-    have h₁ : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.mapIso e).hom := e.hom.property
+      D.iso hg (CategoryTheory.Sieve.ofArrows_mk V f (idx W g hg)) (𝟙 W) (c W g hg)
+        (by rw [CategoryTheory.Category.id_comp, hc]) with he
+    have h₁ : p.IsHomLift (𝟙 W) (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso e).hom := e.hom.property
     have h₂ : p.IsCartesian (c W g hg)
-        (IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (Sieve.ofArrows_mk V f _)).property
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (CategoryTheory.Sieve.ofArrows_mk V f _)).property
           (c W g hg)) :=
-      IsPreFibered.pullbackMap.IsCartesian _ _
+      CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have h₃ := hcart (idx W g hg)
     have h : p.IsCartesian (c W g hg ≫ f (idx W g hg))
-        ((Fiber.fiberInclusion.mapIso e).hom ≫
-          IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (Sieve.ofArrows_mk V f _)).property
+        ((CategoryTheory.Functor.Fiber.fiberInclusion.mapIso e).hom ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj (f (idx W g hg)) (CategoryTheory.Sieve.ofArrows_mk V f _)).property
             (c W g hg) ≫ ζ (idx W g hg)) :=
       inferInstance
     rw [hc] at h
-    simpa [he, Functor.map_comp, Category.assoc] using h
+    simpa [he, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc] using h
   · dsimp only
     rw [D.pullbackMap_comp_glue _ hg' (c W' g' hg') (hc W' g' hg'),
-      D.pullbackMap_comp_glue _ hg (c W g hg) (hc W g hg), ← Category.assoc, ← Functor.map_comp,
-      D.cocycle hg hg' (Sieve.ofArrows_mk V f (idx W' g' hg')) ε ε' (ε' ≫ c W' g' hg') heq
-        (by rw [Category.assoc, hc]) (by rw [Category.assoc, hc, heq])]
+      D.pullbackMap_comp_glue _ hg (c W g hg) (hc W g hg), ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp,
+      D.cocycle hg hg' (CategoryTheory.Sieve.ofArrows_mk V f (idx W' g' hg')) ε ε' (ε' ≫ c W' g' hg') heq
+        (by rw [CategoryTheory.Category.assoc, hc]) (by rw [CategoryTheory.Category.assoc, hc, heq])]
     exact (D.iso_comp_pullbackMap_eq _ _ hg ε _ _ _ _ _ _
       (hglue (idx W g hg) (idx W' g' hg') _ _ _)).symm
 
@@ -168,3 +171,4 @@ end SieveDescentDatum
 end Functor
 
 end CategoryTheory
+end Stacks

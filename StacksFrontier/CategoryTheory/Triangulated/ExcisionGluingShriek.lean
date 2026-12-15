@@ -58,6 +58,7 @@ enter.  The extension is then corrected on `V` by a morphism out of `Y`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
@@ -193,7 +194,7 @@ theorem exists_glue_of_shriekExcision [IsIso adjU.unit] [IsIso adjP.unit] [∀ A
     have := adjP.unit.naturality c.hom
     dsimp at this
     rw [reassoc_of% this, ← Functor.map_comp, ← Functor.map_comp, c.hom_inv_id,
-      Functor.map_id, Functor.map_id, comp_id]
+      CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, comp_id]
   have h3 : bU.map (aU.map ι) ≫ κ.hom.app E = κ.hom.app (sU.obj A) ≫ bV.map (aV.map ι) :=
     κ.hom.naturality ι
   have h4 : bV.map (adjP.counit.app B ≫ b) =
@@ -236,7 +237,7 @@ theorem exists_hom_of_shriekExcision [bU.PreservesZeroMorphisms] [IsIso adjU.uni
         κ.hom.app (sU.obj (aU.obj F)) ≫ bV.map (aV.map (adjU.counit.app F)) :=
       κ.hom.naturality (adjU.counit.app F)
     rw [reassoc_of% (hγ (aU.obj F)), ← reassoc_of% h2, ← Functor.map_comp_assoc,
-      adjU.right_triangle_components, Functor.map_id, id_comp, hagree]
+      adjU.right_triangle_components, CategoryTheory.Functor.map_id, id_comp, hagree]
   have key : aV.map ψU = aV.map (adjU.counit.app F) ≫ φV := by
     apply (cancel_epi (γ.app (aU.obj F))).1
     apply (adjP.homEquiv _ _).injective
@@ -281,3 +282,4 @@ theorem exists_hom_of_shriekExcision [bU.PreservesZeroMorphisms] [IsIso adjU.uni
 end Shriek
 
 end CategoryTheory.Pretriangulated
+end Stacks

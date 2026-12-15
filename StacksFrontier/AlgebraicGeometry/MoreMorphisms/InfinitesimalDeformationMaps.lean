@@ -52,8 +52,8 @@ structure morphisms `X' ⟶ S` and `Y' ⟶ S` enter, through condition (1).
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
-open Stacks.Immersion RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open Stacks.Immersion _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -74,7 +74,7 @@ def restrictConormalSheafMap [IsImmersion i] [IsImmersion j] (a : X ⟶ Y)
   (modulePullbackComp (i ⁻¹ᵁ V).ι.toLRSHom.toShHom a.toLRSHom.toShHom).hom.app
       (immersionConormalSheaf j) ≫
     (modulePullback (i ⁻¹ᵁ V).ι.toLRSHom.toShHom).map A ≫
-    (RingedSpace.modulePullbackRestrictIso X.toSheafedSpace (i ⁻¹ᵁ V)).hom.app
+    (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso X.toSheafedSpace (i ⁻¹ᵁ V)).hom.app
       (immersionConormalSheaf i) ≫
     (conormalSheafSelfRestrictIso i V).hom ≫ (conormalSheafSelfIso (i ∣_ V)).hom
 

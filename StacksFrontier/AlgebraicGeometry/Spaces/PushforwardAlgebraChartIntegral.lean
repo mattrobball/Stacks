@@ -33,15 +33,17 @@ direct image of an integral morphism is integral is
 * [Stacks Project, Tag 0GUM](https://stacks.math.columbia.edu/tag/0GUM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The structure-algebra map of `f_* 𝒪_X` on an étale chart `V` of `Y`** is the map on global
@@ -77,3 +79,4 @@ theorem exists_iso_comp_toScheme_map_snd (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

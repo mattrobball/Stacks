@@ -97,11 +97,11 @@ of `j_!j^*M` vanishes (Stacks 08GU).
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
-attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -116,10 +116,10 @@ namespace IPowerTorsion
 universe v₀ w₀
 
 /-- A module over `S` which is `IS`-power torsion is `I`-power torsion over `R`. -/
-theorem isIPowerTorsion_of_isIPowerTorsion_map {R : Type u} {S : Type v₀} [CommRing R]
+theorem _root_.Stacks.IPowerTorsion.isIPowerTorsion_of_isIPowerTorsion_map {R : Type u} {S : Type v₀} [CommRing R]
     [CommRing S] [Algebra R S] (I : Ideal R) (N : Type w₀) [AddCommGroup N] [Module S N]
-    [Module R N] [IsScalarTower R S N] (hN : IsIPowerTorsion S N (I.map (algebraMap R S))) :
-    IsIPowerTorsion R N I := by
+    [Module R N] [IsScalarTower R S N] (hN : Stacks.IsIPowerTorsion S N (I.map (algebraMap R S))) :
+    Stacks.IsIPowerTorsion R N I := by
   intro m
   obtain ⟨n, hn, h⟩ := hN m
   refine ⟨n, hn, fun a ha ↦ ?_⟩
@@ -129,7 +129,7 @@ theorem isIPowerTorsion_of_isIPowerTorsion_map {R : Type u} {S : Type v₀} [Com
   exact Ideal.mem_map_of_mem _ ha
 
 /-- The action map `N ⊗_R S ⟶ N`, `n ⊗ s ↦ s • n`, of an `S`-module. -/
-noncomputable def actionMap (R : Type u) (S : Type v₀) [CommRing R] [CommRing S] [Algebra R S]
+noncomputable def _root_.Stacks.IPowerTorsion.actionMap (R : Type u) (S : Type v₀) [CommRing R] [CommRing S] [Algebra R S]
     (N : Type w₀) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N] :
     TensorProduct R N S →ₗ[R] N :=
   TensorProduct.lift (LinearMap.mk₂ R (fun (n : N) (s : S) ↦ s • n)
@@ -138,9 +138,9 @@ noncomputable def actionMap (R : Type u) (S : Type v₀) [CommRing R] [CommRing 
 
 /-- The action map sends `n ⊗ s` to `s • n`. -/
 @[simp]
-theorem actionMap_tmul (R : Type u) (S : Type v₀) [CommRing R] [CommRing S] [Algebra R S]
+theorem _root_.Stacks.IPowerTorsion.actionMap_tmul (R : Type u) (S : Type v₀) [CommRing R] [CommRing S] [Algebra R S]
     (N : Type w₀) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
-    (n : N) (s : S) : actionMap R S N (n ⊗ₜ s) = s • n :=
+    (n : N) (s : S) : Stacks.IPowerTorsion.actionMap R S N (n ⊗ₜ s) = s • n :=
   rfl
 
 /-- **A flat map bijective modulo `I` acts bijectively on `IS`-power torsion modules.** Let
@@ -148,16 +148,16 @@ theorem actionMap_tmul (R : Type u) (S : Type v₀) [CommRing R] [CommRing S] [A
 `S`-module `N` which is `IS`-power torsion the action map `N ⊗_R S ⟶ N` is bijective. It is
 Stacks 05E9, which says that `N ⟶ N ⊗_R S`, `n ↦ n ⊗ 1`, is bijective for the `I`-power torsion
 `R`-module `N`, and the action map is a left inverse of that map. -/
-theorem bijective_actionMap_of_isIPowerTorsion (R : Type u) (S : Type v₀) [CommRing R]
+theorem _root_.Stacks.IPowerTorsion.bijective_actionMap_of_isIPowerTorsion (R : Type u) (S : Type v₀) [CommRing R]
     [CommRing S] [Algebra R S] (I : Ideal R) (hflat : Module.Flat R S)
     (hq : Function.Bijective
       (Ideal.quotientMap (I.map (algebraMap R S)) (algebraMap R S) Ideal.le_comap_map))
     (N : Type (max u v₀ w₀)) [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
-    (hN : IsIPowerTorsion S N (I.map (algebraMap R S))) :
-    Function.Bijective (actionMap R S N) := by
-  have hg := (baseChange_bijective_iff_quotientMap_bijective.{u, v₀, w₀} R S I hflat).2 hq N
-    (isIPowerTorsion_of_isIPowerTorsion_map I N hN)
-  have hleft : ∀ n : N, actionMap R S N ((TensorProduct.mk R N S).flip 1 n) = n := fun n ↦ by
+    (hN : Stacks.IsIPowerTorsion S N (I.map (algebraMap R S))) :
+    Function.Bijective (Stacks.IPowerTorsion.actionMap R S N) := by
+  have hg := (Stacks.IPowerTorsion.baseChange_bijective_iff_quotientMap_bijective.{u, v₀, w₀} R S I hflat).2 hq N
+    (Stacks.IPowerTorsion.isIPowerTorsion_of_isIPowerTorsion_map I N hN)
+  have hleft : ∀ n : N, Stacks.IPowerTorsion.actionMap R S N ((TensorProduct.mk R N S).flip 1 n) = n := fun n ↦ by
     simp
   refine ⟨fun x y hxy ↦ ?_, fun n ↦ ⟨_, hleft n⟩⟩
   obtain ⟨a, rfl⟩ := hg.2 x
@@ -175,7 +175,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -194,7 +194,7 @@ isomorphism exactly when the composite `Lf^*(f_*I) ⟶ f^*(f_*I) ⟶ I` of the c
 Stacks 06YY with the degreewise counit of Stacks 03D7 is one. This is Stacks 0FPI
 (`Stacks.Cohomology.DerivedPullbackOfToposHom.derivedAdjunction_counit_fac`) together with the
 fact that `f_*I ⟶ Rf_*I` is invertible for K-injective `I`. -/
-theorem isIso_derivedAdjunction_counit_app_iff_of_isKInjective (f : RingedToposHom X Y)
+theorem isIso_derivedAdjunction_counit_app_iff_of_isKInjective (f : AlgebraicGeometry.RingedToposHom X Y)
     (I : CochainComplex (SheafOfModules.{w} (SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     [I.IsKInjective] :
     IsIso ((derivedAdjunction f).counit.app
@@ -216,16 +216,16 @@ end CounitAtKInjective
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪`-modules of the small étale ringed topos of an algebraic space form a Grothendieck
 abelian category at universe `u`: this is `AlgebraicGeometry.Space.isGrothendieckAbelian_modules`
 in the spelling of the module categories of the ringed topos. -/
-theorem isGrothendieckAbelian_ringedToposModules (Y : AlgebraicSpaces B S hS) :
-    IsGrothendieckAbelian.{u} (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) :=
-  isGrothendieckAbelian_modules B S hS Y.obj Y.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isGrothendieckAbelian_ringedToposModules (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) :
+    IsGrothendieckAbelian.{u} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) :=
+  Stacks.AlgebraicGeometry.Space.isGrothendieckAbelian_modules B S hS Y.obj Y.property
 
-attribute [local instance] isGrothendieckAbelian_ringedToposModules in
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isGrothendieckAbelian_ringedToposModules in
 open Stacks.Cohomology.DerivedPullbackOfToposHom in
 /-- **The statement of Stacks 0AEU**, with the finite presentation of `Z ⟶ X` added. For every
 morphism `f : Y ⟶ X` of algebraic spaces over `S` and every finitely presented closed subspace
@@ -235,201 +235,201 @@ the counit `Lf^*Rf_*Q ⟶ Q` of the derived adjunction is an isomorphism for eve
 
 Without the finite presentation of `Z ⟶ X` the assertion is false: see the implementation notes
 of this file for a counterexample over a valuation ring with divisible value group. -/
-def SupportedDerivedCounitIsIso : Prop :=
-  ∀ {Y X : AlgebraicSpaces B S hS} (f : Y ⟶ X) (Z : Subfunctor X.obj)
-    (_ : IsClosedSubspace B S hS Z) (_ : IsFinitePresentation B S hS Z.ι)
+def _root_.Stacks.AlgebraicGeometry.Space.SupportedDerivedCounitIsIso : Prop :=
+  ∀ {Y X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Y ⟶ X) (Z : Subfunctor X.obj)
+    (_ : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS Z) (_ : Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS Z.ι)
     (_ : IsIso (Z.fromPreimage f.hom))
-    (_ : ∀ y : points B S hS (Z.preimage f.hom).toFunctor,
-      IsFlatAt B S hS f.hom
-        (pointsMap B S hS (Z.preimage f.hom).toFunctor (Z.preimage f.hom).ι y))
-    (Q : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property)
-    (_ : CohomologySupportedOn B S hS Y.obj Y.property
-      (Set.range (pointsMap B S hS (Z.preimage f.hom).toFunctor (Z.preimage f.hom).ι)) Q.obj),
-    IsIso ((derivedAdjunction (smallEtaleRingedToposHom B S hS f)).counit.app Q.obj)
+    (_ : ∀ y : Stacks.AlgebraicGeometry.Space.points B S hS (Z.preimage f.hom).toFunctor,
+      Stacks.AlgebraicGeometry.Space.IsFlatAt B S hS f.hom
+        (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (Z.preimage f.hom).toFunctor (Z.preimage f.hom).ι y))
+    (Q : Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property)
+    (_ : Stacks.AlgebraicGeometry.Space.CohomologySupportedOn B S hS Y.obj Y.property
+      (Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (Z.preimage f.hom).toFunctor (Z.preimage f.hom).ι)) Q.obj),
+    IsIso ((derivedAdjunction (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).counit.app Q.obj)
 
 /-! ### Reduction to geometric stalks -/
 
 /-- **A morphism of the derived category of modules on the small étale site is an isomorphism
 exactly when it is one on the geometric stalks of every cohomology sheaf.** It holds in any model
 of the derived category and over an arbitrary sheaf of rings. -/
-theorem isIso_iff_forall_isIso_geometricModuleStalk_homology
-    (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
-    (R : Sheaf (SmallEtale.topology B S hS X) RingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_iff_forall_isIso_geometricModuleStalk_homology
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (R : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X) RingCat.{u})
     [HasDerivedCategory (SheafOfModules.{u} R)]
     {E F : DerivedCategory (SheafOfModules.{u} R)} (φ : E ⟶ F) :
-    IsIso φ ↔ ∀ (n : ℤ) (x : GeometricPoint B S hS X),
-      IsIso ((geometricModuleStalkFunctor B S hS X hX R x).map
+    IsIso φ ↔ ∀ (n : ℤ) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X),
+      IsIso ((Stacks.AlgebraicGeometry.Space.geometricModuleStalkFunctor B S hS X hX R x).map
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} R) n).map φ)) := by
   refine ⟨fun _ n x ↦ inferInstance, fun h ↦ ?_⟩
   rw [DerivedCategory.isIso_iff]
-  exact fun n ↦ isIso_of_isIso_geometricModuleStalk B S hS X hX R _ (h n)
+  exact fun n ↦ Stacks.AlgebraicGeometry.Space.isIso_of_isIso_geometricModuleStalk B S hS X hX R _ (h n)
 
 /-! ### Sections supported off an open subspace -/
 
 section OpenSubspace
 
-variable {Y : AlgebraicSpaces B S hS} (V : Subfunctor Y.obj) (hV : IsOpenSubspace B S hS V)
+variable {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (V : Subfunctor Y.obj) (hV : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS V)
 
 /-- Restriction of modules to an open subspace, `j^*`. -/
-abbrev openSubspaceRestriction :
-    Modules.{u, u} B S hS Y.obj Y.property ⥤
-      Modules.{u, u} B S hS (openSubspaceSpace B S hS V hV).obj (openSubspaceSpace B S hS V
+abbrev _root_.Stacks.AlgebraicGeometry.Space.openSubspaceRestriction :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property ⥤
+      Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V hV).obj (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V
           hV).property :=
-  etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS V hV)
-    (isEtale_openSubspaceHom B S hS V hV)
+  Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV)
 
 /-- Extension by zero from an open subspace, `j_!`. -/
-abbrev openSubspaceShriek :
-    Modules.{u, u} B S hS (openSubspaceSpace B S hS V hV).obj (openSubspaceSpace B S hS V
+abbrev _root_.Stacks.AlgebraicGeometry.Space.openSubspaceShriek :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V hV).obj (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V
         hV).property ⥤
-      Modules.{u, u} B S hS Y.obj Y.property :=
-  etaleModuleLowerShriek B S hS (openSubspaceHom B S hS V hV)
-    (isEtale_openSubspaceHom B S hS V hV)
+      Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property :=
+  Stacks.AlgebraicGeometry.Space.etaleModuleLowerShriek B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV)
 
 /-- `j_! ⊣ j^*` for an open subspace. -/
-abbrev openSubspaceShriekAdjunction :
-    openSubspaceShriek B S hS V hV ⊣ openSubspaceRestriction B S hS V hV :=
-  etaleModuleLowerShriekAdjunction B S hS (openSubspaceHom B S hS V hV)
-    (isEtale_openSubspaceHom B S hS V hV)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction :
+    Stacks.AlgebraicGeometry.Space.openSubspaceShriek B S hS V hV ⊣ Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV :=
+  Stacks.AlgebraicGeometry.Space.etaleModuleLowerShriekAdjunction B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV)
 
 /-- `j^* ⊣ j_*` for an open subspace. -/
-abbrev openSubspacePushforwardAdjunction :
-    openSubspaceRestriction B S hS V hV ⊣ modulePushforward B S hS (openSubspaceHom B S hS V hV) :=
-  etaleModulePullbackAdjunction B S hS (openSubspaceHom B S hS V hV)
-    (isEtale_openSubspaceHom B S hS V hV)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction :
+    Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV ⊣ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV) :=
+  Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV)
 
 /-- Restriction to an open subspace is additive, being a right adjoint. -/
-theorem additive_openSubspaceRestriction_hV : (openSubspaceRestriction B S hS V hV).Additive :=
-  have : (openSubspaceRestriction B S hS V hV).IsRightAdjoint :=
-    (openSubspaceShriekAdjunction B S hS V hV).isRightAdjoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_openSubspaceRestriction_hV : (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).Additive :=
+  have : (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).IsRightAdjoint :=
+    (Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV).isRightAdjoint
   Functor.additive_of_preserves_binary_products _
 
-attribute [local instance] AlgebraicGeometry.Space.additive_openSubspaceRestriction_hV
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_openSubspaceRestriction_hV
 
 /-- Direct image along the inclusion of an open subspace is additive, being a right adjoint. -/
-theorem additive_modulePushforward_openSubspaceHom :
-    (modulePushforward B S hS (openSubspaceHom B S hS V hV)).Additive :=
-  have : (modulePushforward B S hS (openSubspaceHom B S hS V hV)).IsRightAdjoint :=
-    (openSubspacePushforwardAdjunction B S hS V hV).isRightAdjoint
+theorem _root_.Stacks.AlgebraicGeometry.Space.additive_modulePushforward_openSubspaceHom :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)).Additive :=
+  have : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)).IsRightAdjoint :=
+    (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV).isRightAdjoint
   Functor.additive_of_preserves_binary_products _
 
-attribute [local instance] AlgebraicGeometry.Space.additive_modulePushforward_openSubspaceHom
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_modulePushforward_openSubspaceHom
 
 /-- Restriction to an open subspace is exact: it has both adjoints, so it preserves finite
 limits. -/
-private theorem preservesFiniteLimits_openSubspaceRestriction_hV :
-    PreservesFiniteLimits (openSubspaceRestriction B S hS V hV) :=
-  have : (openSubspaceRestriction B S hS V hV).IsRightAdjoint :=
-    (openSubspaceShriekAdjunction B S hS V hV).isRightAdjoint
+private theorem _root_.Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_openSubspaceRestriction_hV :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV) :=
+  have : (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).IsRightAdjoint :=
+    (Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV).isRightAdjoint
   ⟨fun _ _ _ ↦ inferInstance⟩
 
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_openSubspaceRestriction_hV
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_openSubspaceRestriction_hV
 
 /-- **The counit `j_!j^*M ⟶ M` of extension by zero from an open subspace is a monomorphism.**
 At a geometric point of the open subspace the point has exactly one lift and the counit is
 invertible on stalks; at any other geometric point the stalk of `j_!j^*M` vanishes. -/
-theorem mono_openSubspaceShriekCounit (M : Modules.{u, u} B S hS Y.obj Y.property) :
-    Mono ((openSubspaceShriekAdjunction B S hS V hV).counit.app M) := by
-  refine (SheafOfModules.toSheaf (etaleRingSheaf B S hS Y)).mono_of_mono_map ?_
-  refine (((isConservativeFamilyOfPoints_etaleSitePoint B S hS Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_openSubspaceShriekCounit (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    Mono ((Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV).counit.app M) := by
+  refine (SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.etaleRingSheaf B S hS Y)).mono_of_mono_map ?_
+  refine (((Stacks.AlgebraicGeometry.Space.isConservativeFamilyOfPoints_etaleSitePoint B S hS Y.obj
     Y.property).jointlyReflectMonomorphisms AddCommGrpCat.{u}).mono_iff _).2 fun Φ ↦ ?_
   obtain ⟨Φ, hΦ⟩ := Φ
   obtain ⟨x, rfl⟩ := (ObjectProperty.ofObj_iff _ Φ).1 hΦ
-  change Mono ((etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
-    ((SheafOfModules.toSheaf (etaleRingSheaf B S hS Y)).map
-      ((openSubspaceShriekAdjunction B S hS V hV).counit.app M)))
-  have hiff := nonempty_geometricPointLift_ι_iff_mem_range_pointsMap B S hS Y.property V hV x
-  by_cases hx : x.image ∈ Set.range (pointsMap B S hS V.toFunctor V.ι)
+  change Mono ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
+    ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.etaleRingSheaf B S hS Y)).map
+      ((Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV).counit.app M)))
+  have hiff := Stacks.AlgebraicGeometry.Space.nonempty_geometricPointLift_ι_iff_mem_range_pointsMap B S hS Y.property V hV x
+  by_cases hx : x.image ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS V.toFunctor V.ι)
   · have hne := hiff.2 hx
-    have : Subsingleton (GeometricPointLift B S hS (openSubspaceHom B S hS V hV).hom x) :=
-      subsingleton_geometricPointLift_of_mono B S hS V.ι inferInstance x
-    have : Unique (GeometricPointLift B S hS (openSubspaceHom B S hS V hV).hom x) :=
+    have : Subsingleton (Stacks.AlgebraicGeometry.Space.GeometricPointLift B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV).hom x) :=
+      Stacks.AlgebraicGeometry.Space.subsingleton_geometricPointLift_of_mono B S hS V.ι inferInstance x
+    have : Unique (Stacks.AlgebraicGeometry.Space.GeometricPointLift B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV).hom x) :=
       uniqueOfSubsingleton hne.some
-    have := isIso_sheafFiber_toSheaf_etaleModuleCounit B S hS (openSubspaceHom B S hS V hV)
-      (isEtale_openSubspaceHom B S hS V hV) x M
-      (EtaleShriekStalk.isIso_sheafFiber_counit_of_unique B S hS _
-        (isEtale_openSubspaceHom B S hS V hV) x _)
+    have := Stacks.AlgebraicGeometry.Space.isIso_sheafFiber_toSheaf_etaleModuleCounit B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+      (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV) x M
+      (Stacks.AlgebraicGeometry.Space.EtaleShriekStalk.isIso_sheafFiber_counit_of_unique B S hS _
+        (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV) x _)
     infer_instance
-  · have : IsEmpty (GeometricPointLift B S hS (openSubspaceHom B S hS V hV).hom x) :=
+  · have : IsEmpty (Stacks.AlgebraicGeometry.Space.GeometricPointLift B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV).hom x) :=
       not_nonempty_iff.1 fun h ↦ hx (hiff.1 h)
     refine IsZero.mono ?_ _
-    exact isZero_sheafFiber_toSheaf_etaleModuleShriek B S hS (openSubspaceHom B S hS V hV)
-      (isEtale_openSubspaceHom B S hS V hV) x _
-      (EtaleShriekStalk.isZero_sheafFiber_restriction_shriek_of_isEmpty B S hS _
-        (isEtale_openSubspaceHom B S hS V hV) x
-        ((SheafOfModules.toSheaf (etaleRingSheaf B S hS Y)).obj M))
+    exact Stacks.AlgebraicGeometry.Space.isZero_sheafFiber_toSheaf_etaleModuleShriek B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV)
+      (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV) x _
+      (Stacks.AlgebraicGeometry.Space.EtaleShriekStalk.isZero_sheafFiber_restriction_shriek_of_isEmpty B S hS _
+        (Stacks.AlgebraicGeometry.Space.isEtale_openSubspaceHom B S hS V hV) x
+        ((SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Space.etaleRingSheaf B S hS Y)).obj M))
 
 /-- Restriction to an open subspace is a left inverse of the direct image: the counit
 `j^*j_* ⟶ 𝟭` is invertible
 (`AlgebraicGeometry.Space.isIso_etaleModulePullbackAdjunction_counit`). -/
-theorem isIso_openSubspacePushforwardAdjunction_counit
-    (N : Modules.{u, u} B S hS (openSubspaceSpace B S hS V hV).obj
-      (openSubspaceSpace B S hS V hV).property) :
-    IsIso ((openSubspacePushforwardAdjunction B S hS V hV).counit.app N) :=
-  isIso_etaleModulePullbackAdjunction_counit B S hS (openSubspaceHom B S hS V hV) hV.2 N
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_openSubspacePushforwardAdjunction_counit
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V hV).obj
+      (Stacks.AlgebraicGeometry.Space.openSubspaceSpace B S hS V hV).property) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV).counit.app N) :=
+  Stacks.AlgebraicGeometry.Space.isIso_etaleModulePullbackAdjunction_counit B S hS (Stacks.AlgebraicGeometry.Space.openSubspaceHom B S hS V hV) hV.2 N
 
 /-- **Sections supported off an open subspace**, `Γ_W M = ker(M ⟶ j_*j^*M)` for the inclusion
 `j : V ⟶ Y` of an open subspace and `W` its closed complement. -/
-abbrev sectionsOffOpen :
-    Modules.{u, u} B S hS Y.obj Y.property ⥤ Modules.{u, u} B S hS Y.obj Y.property :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.sectionsOffOpen :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property ⥤ Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property :=
   Stacks.Injectives.SectionsKilledByRestriction.sections
-    (openSubspacePushforwardAdjunction B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV)
 
 /-- **`Γ_W M` restricts to zero on the open subspace**, the counit `j^*j_* ⟶ 𝟭` being
 invertible. -/
-theorem isZero_openSubspaceRestriction_sectionsOffOpen (M : Modules.{u, u} B S hS Y.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_openSubspaceRestriction_sectionsOffOpen (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj
     Y.property) :
-    IsZero ((openSubspaceRestriction B S hS V hV).obj ((sectionsOffOpen B S hS V hV).obj M)) :=
+    IsZero ((Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).obj ((Stacks.AlgebraicGeometry.Space.sectionsOffOpen B S hS V hV).obj M)) :=
   Stacks.Injectives.SectionsKilledByRestriction.isZero_map_sections
-    (openSubspacePushforwardAdjunction B S hS V hV)
-    (isIso_openSubspacePushforwardAdjunction_counit B S hS V hV) M
+    (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.isIso_openSubspacePushforwardAdjunction_counit B S hS V hV) M
 
 /-- **A complex whose cohomology sheaves restrict to zero on an open subspace restricts to an
 acyclic complex**: restriction is exact, so it commutes with cohomology. -/
-theorem acyclic_openSubspaceRestriction_of_isZero
-    (K : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-    (hK : ∀ n, IsZero ((openSubspaceRestriction B S hS V hV).obj (K.homology n))) :
-    (((openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj K).Acyclic := fun n ↦ by
-  have : (openSubspaceRestriction B S hS V hV).IsLeftAdjoint :=
-    (openSubspacePushforwardAdjunction B S hS V hV).isLeftAdjoint
-  have : PreservesFiniteColimits (openSubspaceRestriction B S hS V hV) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.acyclic_openSubspaceRestriction_of_isZero
+    (K : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) ℤ)
+    (hK : ∀ n, IsZero ((Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).obj (K.homology n))) :
+    (((Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj K).Acyclic := fun n ↦ by
+  have : (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).IsLeftAdjoint :=
+    (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV).isLeftAdjoint
+  have : PreservesFiniteColimits (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV) :=
     ⟨fun _ _ _ ↦ inferInstance⟩
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
-  exact (hK n).of_iso ((StacksDraft.DerivedCategoryHomology.mapHomologicalComplexHomologyIso
-    (openSubspaceRestriction B S hS V hV) _ n).app K)
+  exact (hK n).of_iso ((Stacks.StacksDraft.DerivedCategoryHomology.mapHomologicalComplexHomologyIso
+    (Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV) _ n).app K)
 
 /-- **`Γ_W` carries K-injective complexes to K-injective complexes.** It has the exact left
 adjoint `M ↦ coker(j_!j^*M ⟶ M)`. -/
-theorem isKInjective_sectionsOffOpen
-    (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isKInjective_sectionsOffOpen
+    (I : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective] :
     CochainComplex.IsKInjective
-      (((sectionsOffOpen B S hS V hV).mapHomologicalComplex _).obj I) :=
+      (((Stacks.AlgebraicGeometry.Space.sectionsOffOpen B S hS V hV).mapHomologicalComplex _).obj I) :=
   Stacks.Injectives.SectionsKilledByRestriction.isKInjective_sections
-    (openSubspaceShriekAdjunction B S hS V hV) (openSubspacePushforwardAdjunction B S hS V hV)
-    (mono_openSubspaceShriekCounit B S hS V hV) I
+    (Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV) (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.mono_openSubspaceShriekCounit B S hS V hV) I
 
 /-- The restriction `j^*I` of a K-injective complex to an open subspace is K-injective
 (Stacks 070G: `j^*` has the exact left adjoint `j_!`). -/
-theorem isKInjective_openSubspaceRestriction
-    (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective] :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isKInjective_openSubspaceRestriction
+    (I : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective] :
     CochainComplex.IsKInjective
-      (((openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj I) :=
+      (((Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj I) :=
   Stacks.Injectives.isKInjective_mapHomologicalComplex_of_adjunction _ _
-    (openSubspaceShriekAdjunction B S hS V hV) I
+    (Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV) I
 
 /-- **`Γ_W I ⟶ I` is a quasi-isomorphism** for a K-injective complex `I` with injective terms
 whose restriction to the open subspace `V` is acyclic, for instance one whose cohomology sheaves
 are supported on the closed complement `W`. -/
-theorem quasiIso_sectionsOffOpen_ι
-    (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective]
+theorem _root_.Stacks.AlgebraicGeometry.Space.quasiIso_sectionsOffOpen_ι
+    (I : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) ℤ) [I.IsKInjective]
     [∀ n, Injective (I.X n)]
-    (hI : (((openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj I).Acyclic) :
+    (hI : (((Stacks.AlgebraicGeometry.Space.openSubspaceRestriction B S hS V hV).mapHomologicalComplex _).obj I).Acyclic) :
     QuasiIso (Stacks.Injectives.SectionsKilledByRestriction.sectionsShortComplex
-      (openSubspacePushforwardAdjunction B S hS V hV) I).f :=
+      (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV) I).f :=
   Stacks.Injectives.SectionsKilledByRestriction.quasiIso_sectionsι
-    (openSubspaceShriekAdjunction B S hS V hV) (openSubspacePushforwardAdjunction B S hS V hV)
-    (mono_openSubspaceShriekCounit B S hS V hV) I
-    (isKInjective_openSubspaceRestriction B S hS V hV I) hI
+    (Stacks.AlgebraicGeometry.Space.openSubspaceShriekAdjunction B S hS V hV) (Stacks.AlgebraicGeometry.Space.openSubspacePushforwardAdjunction B S hS V hV)
+    (Stacks.AlgebraicGeometry.Space.mono_openSubspaceShriekCounit B S hS V hV) I
+    (Stacks.AlgebraicGeometry.Space.isKInjective_openSubspaceRestriction B S hS V hV I) hI
 
 end OpenSubspace
 

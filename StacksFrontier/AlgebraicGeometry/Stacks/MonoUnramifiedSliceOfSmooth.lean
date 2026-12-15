@@ -88,21 +88,23 @@ construction of **Stacks 06N3**, not any whole tag.
 * [Stacks Project, Theorem 101.21.6 (Tag 06N3)](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The unramifiedness criterion of **Stacks 02GF** for a slice, with the image point of the
 slice's point taken as a variable and the identification as a `subst`-able hypothesis. This is
 `Stacks.AlgebraicGeometry.unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk` at the shape
 `Stacks.AlgebraicGeometry.quasiFiniteAt_comp_of_isRegular_fiberStalk` has. -/
 private theorem unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk_point
-    {X S Z : Scheme.{u}} (ι : Z ⟶ X) [IsPreimmersion ι] (f : X ⟶ S)
-    [LocallyOfFiniteType (ι ≫ f)] (z : Z) (x : X) (hx : ι z = x)
+    {X S Z : AlgebraicGeometry.Scheme.{u}} (ι : Z ⟶ X) [AlgebraicGeometry.IsPreimmersion ι] (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType (ι ≫ f)] (z : Z) (x : X) (hx : ι z = x)
     {r : ℕ} (h : Fin r → X.presheaf.stalk x)
     (hzero : ∀ k, (ι.stalkMap z).hom (hx.symm ▸ h k) = 0)
     (hgen : Ideal.ofList
@@ -118,7 +120,7 @@ private theorem unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk_point
     hzero hgen hsep
 
 /-- `appLE` on `⊤` only depends on the morphism, up to equality of morphisms. -/
-private theorem appLE_top_congr_of_eq {W U : Scheme.{u}} (V : U.Opens) (x : Γ(U, V))
+private theorem appLE_top_congr_of_eq {W U : AlgebraicGeometry.Scheme.{u}} (V : U.Opens) (x : Γ(U, V))
     {f g : W ⟶ U} (h : f = g) (e : (⊤ : W.Opens) ≤ f ⁻¹ᵁ V) (e' : (⊤ : W.Opens) ≤ g ⁻¹ᵁ V) :
     (f.appLE V ⊤ e).hom x = (g.appLE V ⊤ e').hom x := by
   subst h
@@ -126,12 +128,12 @@ private theorem appLE_top_congr_of_eq {W U : Scheme.{u}} (V : U.Opens) (x : Γ(U
 
 /-- Pulling back a section over `V` along `g` after restricting along `f` is the pullback along
 `g ≫ f`. -/
-private theorem appTop_appLE_apply {W Y U : Scheme.{u}} (g : W ⟶ Y) (f : Y ⟶ U) (V : U.Opens)
+private theorem appTop_appLE_apply {W Y U : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ Y) (f : Y ⟶ U) (V : U.Opens)
     (e : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ V) (e' : (⊤ : W.Opens) ≤ (g ≫ f) ⁻¹ᵁ V) (x : Γ(U, V)) :
     g.appTop.hom ((f.appLE V ⊤ e).hom x) = ((g ≫ f).appLE V ⊤ e').hom x := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
-    (Scheme.Hom.appLE_comp_appLE g f V ⊤ (g ⁻¹ᵁ ⊤) e le_rfl)) x
+    (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE g f V ⊤ (g ⁻¹ᵁ ⊤) e le_rfl)) x
 
 /-- **The slicing step of the étale chart construction, with an unramified slice.** Let
 `a, b : R ⟶ U` with `b` smooth and let `r₀ : R` be a point at which the maximal ideal of
@@ -150,31 +152,31 @@ in place of that of **Stacks 06LC**: it generates the maximal ideal of the fibre
 local ring of the fibre of the slice is `κ(r₀)` and
 `Stacks.AlgebraicGeometry.unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk` applies where
 only quasi-finiteness was available. See the module documentation. -/
-theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R U : Scheme.{u}}
-    (a b : R ⟶ U) [Smooth b] (r₀ : R)
+theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R U : AlgebraicGeometry.Scheme.{u}}
+    (a b : R ⟶ U) [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hmap : Ideal.map ((b.fiberι (b r₀) ≫ a).stalkMap (b.asFiber r₀)).hom
           (maximalIdeal (U.presheaf.stalk ((b.fiberι (b r₀) ≫ a) (b.asFiber r₀))))
         = maximalIdeal ((b.fiber (b r₀)).presheaf.stalk (b.asFiber r₀))) :
     ∃ (d : ℕ) (V : U.Opens) (hrV : a r₀ ∈ V) (s : Fin d → Γ(U, V)),
-      IsAffineOpen V ∧
+      AlgebraicGeometry.IsAffineOpen V ∧
         (∀ i, U.presheaf.germ V (a r₀) hrV (s i) ∈
           maximalIdeal (U.presheaf.stalk (a r₀))) ∧
-        ∃ (W : Scheme.{u}) (jW : W ⟶ R) (_ : IsOpenImmersion jW) (w : W)
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (jW : W ⟶ R) (_ : AlgebraicGeometry.IsOpenImmersion jW) (w : W)
             (hWV : (⊤ : W.Opens) ≤ (jW ≫ a) ⁻¹ᵁ V) (c : Fin d → Γ(W, ⊤)),
-          IsAffine W ∧ jW w = r₀ ∧
+          AlgebraicGeometry.IsAffine W ∧ jW w = r₀ ∧
             (∀ i, c i = ((jW ≫ a).appLE V ⊤ hWV).hom (s i)) ∧
-            Flat ((Scheme.IdealSheafData.ofIdealTop
+            AlgebraicGeometry.Flat ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                 (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) ∧
-            LocallyOfFinitePresentation ((Scheme.IdealSheafData.ofIdealTop
+            AlgebraicGeometry.LocallyOfFinitePresentation ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                 (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) ∧
             ((letI := (b.residueFieldMap r₀).hom.toAlgebra;
                 Module.Finite (U.residueField (b r₀)) (R.residueField r₀) ∧
                   Algebra.IsSeparable (U.residueField (b r₀)) (R.residueField r₀)) →
-              ∀ t₀ : (Scheme.IdealSheafData.ofIdealTop
+              ∀ t₀ : (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subscheme,
-                (Scheme.IdealSheafData.ofIdealTop
+                (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subschemeι t₀ = w →
-                UnramifiedAt ((Scheme.IdealSheafData.ofIdealTop
+                UnramifiedAt ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
                   (Ideal.ofList (List.ofFn c))).subschemeι ≫ jW ≫ b) t₀) := by
   classical
   obtain ⟨d, t, hmem, -, hreg, hgen⟩ :=
@@ -192,12 +194,12 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R 
       = (ι'.stalkMap r₀').hom ((a.stalkMap r₀).hom (t i)) := by
     intro i
     have h2 : (U.presheaf.germ V ((ι' ≫ a) r₀') hrV) (s i) = t i := hs i
-    have hgs := Scheme.Hom.germ_stalkMap_apply (ι' ≫ a) V r₀' hrV (s i)
+    have hgs := AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (ι' ≫ a) V r₀' hrV (s i)
     have hres := (a ⁻¹ᵁ V).toScheme.presheaf.germ_res_apply (homOfLE hle) r₀' trivial
       ((ι' ≫ a).app V (s i))
     have hfinal : ((ι' ≫ a).stalkMap r₀').hom (t i)
         = (ι'.stalkMap r₀').hom ((a.stalkMap r₀).hom (t i)) := by
-      rw [Scheme.Hom.stalkMap_comp]
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       rfl
     calc (a ⁻¹ᵁ V).toScheme.presheaf.germ ⊤ r₀' trivial (c₀ i)
         = (a ⁻¹ᵁ V).toScheme.presheaf.germ ((ι' ≫ a) ⁻¹ᵁ V) r₀' hrV
@@ -211,7 +213,7 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R 
     (fun i => (a.stalkMap r₀).hom (t i)) hreg
   -- cut the slice
   have hflatAt : IsFlatAt (ι' ≫ b).toLRSHom.toShHom r₀' :=
-    (Flat.iff_flat_stalkMap (ι' ≫ b)).1 inferInstance r₀'
+    (AlgebraicGeometry.Flat.iff_flat_stalkMap (ι' ≫ b)).1 inferInstance r₀'
   obtain ⟨W, j, hj, w, hWaff, hjw, hflat, hlfp⟩ :=
     Stacks.AlgebraicGeometry.exists_affineOpenImmersion_flat_zeroScheme_of_isRegular_fiber
       (ι' ≫ b) r₀' c₀ hflatAt
@@ -220,7 +222,7 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R 
         rw [hgerm i])
   have _ := hj
   set cW : Fin d → Γ(W, ⊤) := fun i => j.appTop (c₀ i) with hcW
-  set D : W.IdealSheafData := Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cW))
+  set D : W.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cW))
     with hDdef
   have hWV : (⊤ : W.Opens) ≤ ((j ≫ ι') ≫ a) ⁻¹ᵁ V := fun x _ => hle (x := j x) trivial
   have hjw' : (j ≫ ι') w = r₀ := by
@@ -238,16 +240,16 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth {R 
     exact hlfp
   -- the slice is unramified over `U` along `b` at the point above `w`
   · intro hsep t₀ ht₀
-    have : IsAffine W := hWaff
+    have : AlgebraicGeometry.IsAffine W := hWaff
     have hx : (D.subschemeι ≫ j ≫ ι') t₀ = r₀ := by
       change ι' (j (D.subschemeι t₀)) = r₀
       rw [ht₀, hjw]
       rfl
     rw [show D.subschemeι ≫ (j ≫ ι') ≫ b = (D.subschemeι ≫ j ≫ ι') ≫ b from
       (Category.assoc _ _ _).symm]
-    have : LocallyOfFinitePresentation ((D.subschemeι ≫ j ≫ ι') ≫ b) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((D.subschemeι ≫ j ≫ ι') ≫ b) := by
       simpa only [Category.assoc] using hlfp
-    have : LocallyOfFiniteType ((D.subschemeι ≫ j ≫ ι') ≫ b) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType ((D.subschemeι ≫ j ≫ ι') ≫ b) := inferInstance
     refine unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk_point
       (D.subschemeι ≫ j ≫ ι') b t₀ r₀ hx (fun k => (a.stalkMap r₀).hom (t k)) ?_ hgen hsep
     intro k
@@ -305,33 +307,33 @@ is the zero scheme in `W` of the pullbacks of the `s_i`. Since `V` is affine,
 `Stacks.AlgebraicGeometry.comap_ofIdealTop` identifies `Ts` with the base change of `Zs` along
 `W ⟶ V`, which makes `kk` a base change of a smooth morphism, surjective onto the piece of `Zs`
 over the image of `W`; that identification is the fibre product square in the conclusion. -/
-theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}}
-    (a b : R ⟶ U) [Smooth a] [Smooth b] (r₀ : R)
+theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : AlgebraicGeometry.Scheme.{u}}
+    (a b : R ⟶ U) [AlgebraicGeometry.Smooth a] [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hmap : Ideal.map ((b.fiberι (b r₀) ≫ a).stalkMap (b.asFiber r₀)).hom
           (maximalIdeal (U.presheaf.stalk ((b.fiberι (b r₀) ≫ a) (b.asFiber r₀))))
         = maximalIdeal ((b.fiber (b r₀)).presheaf.stalk (b.asFiber r₀))) :
-    ∃ (Zs Ts : Scheme.{u}) (ιZ : Zs ⟶ U) (j : Ts ⟶ R) (kk : Ts ⟶ Zs) (t₀ : Ts),
+    ∃ (Zs Ts : AlgebraicGeometry.Scheme.{u}) (ιZ : Zs ⟶ U) (j : Ts ⟶ R) (kk : Ts ⟶ Zs) (t₀ : Ts),
       Mono ιZ ∧ Mono j ∧ kk ≫ ιZ = j ≫ a ∧
-        Flat kk ∧ LocallyOfFinitePresentation kk ∧ Function.Surjective kk.base ∧
-        Flat (j ≫ b) ∧ LocallyOfFinitePresentation (j ≫ b) ∧ j t₀ = r₀ ∧
+        AlgebraicGeometry.Flat kk ∧ AlgebraicGeometry.LocallyOfFinitePresentation kk ∧ Function.Surjective kk.base ∧
+        AlgebraicGeometry.Flat (j ≫ b) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (j ≫ b) ∧ j t₀ = r₀ ∧
         ((letI := (b.residueFieldMap r₀).hom.toAlgebra;
             Module.Finite (U.residueField (b r₀)) (R.residueField r₀) ∧
               Algebra.IsSeparable (U.residueField (b r₀)) (R.residueField r₀)) →
           UnramifiedAt (j ≫ b) t₀) ∧
-        ∃ (W : Scheme.{u}) (jW : W ⟶ R) (jT : Ts ⟶ W), IsOpenImmersion jW ∧ jT ≫ jW = j ∧
+        ∃ (W : AlgebraicGeometry.Scheme.{u}) (jW : W ⟶ R) (jT : Ts ⟶ W), AlgebraicGeometry.IsOpenImmersion jW ∧ jT ≫ jW = j ∧
           IsPullback jT kk (jW ≫ a) ιZ := by
   classical
   obtain ⟨d, V, hrV, s, hVaff, hmem, W, jW, hjW, w, hWV, cf, hWaff, hjw, hcf, hflat, hlfp,
       hun⟩ :=
     exists_isOpenImmersion_flat_zeroScheme_pullback_unramified_of_smooth a b r₀ hmap
   have := hjW
-  have : IsAffine V.toScheme := hVaff
+  have : AlgebraicGeometry.IsAffine V.toScheme := hVaff
   have hVtop : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun x _ => x.property
   -- factor `jW ≫ a` through the affine open `V`
   set gV : W ⟶ V.toScheme := W.topIso.inv ≫ (jW ≫ a).resLE V ⊤ hWV with hgVdef
   have hgV : gV ≫ V.ι = jW ≫ a := by
     exact topIso_inv_resLE_comp_ι _ _ _
-  have hgVsmooth : Smooth gV := by rw [hgVdef]; infer_instance
+  have hgVsmooth : AlgebraicGeometry.Smooth gV := by rw [hgVdef]; infer_instance
   -- the functions cutting the slice, read on the affine open `V`
   set sV : Fin d → Γ(V.toScheme, ⊤) := fun i => (V.ι.appLE V ⊤ hVtop).hom (s i) with hsVdef
   have hWV2 : (⊤ : W.Opens) ≤ (gV ≫ V.ι) ⁻¹ᵁ V := by rw [hgV]; exact hWV
@@ -341,9 +343,9 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
     exact appTop_appLE_apply gV V.ι V hVtop hWV2 (s i)
   -- the zero scheme downstairs and its pullback upstairs
   set D : V.toScheme.IdealSheafData :=
-    Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn sV)) with hDdef
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn sV)) with hDdef
   have hcomap : D.comap gV =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cf)) := by
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList (List.ofFn cf)) := by
     rw [hDdef, Stacks.AlgebraicGeometry.comap_ofIdealTop gV (Ideal.ofList (List.ofFn sV))]
     congr 1
     rw [show (Ideal.ofList (List.ofFn sV)) = Ideal.span {x | x ∈ List.ofFn sV} from rfl,
@@ -363,7 +365,7 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hf
     have hbo : W.basicOpen (cf i) = ⊤ ⊓ (jW ≫ a) ⁻¹ᵁ U.basicOpen (s i) := by
       rw [hcf i]
-      exact Scheme.basicOpen_appLE (jW ≫ a) ⊤ V hWV (s i)
+      exact AlgebraicGeometry.Scheme.basicOpen_appLE (jW ≫ a) ⊤ V hWV (s i)
     have hnot : (jW ≫ a) w ∉ U.basicOpen (s i) := by
       have hru : (jW ≫ a) w = a r₀ := by
         change a (jW w) = a r₀
@@ -378,7 +380,7 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
     rw [hcomap]
     exact mem_support_ofIdealTop_of_germ_mem_maximalIdeal w (List.ofFn cf) hgerm
   have hwrange : w ∈ Set.range (D.comap gV).subschemeι := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact hwmem
   obtain ⟨t₀, ht₀⟩ := hwrange
   -- the covering morphism from the slice upstairs to the slice downstairs
@@ -386,9 +388,9 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
     (D.comapIso gV).hom ≫ pullback.snd gV D.subschemeι with hkkfulldef
   have hkkι : kkfull ≫ D.subschemeι = (D.comap gV).subschemeι ≫ gV := by
     rw [hkkfulldef, Category.assoc, ← pullback.condition, ← Category.assoc,
-      Scheme.IdealSheafData.comapIso_hom_fst]
-  have hkkflat : Flat kkfull := by rw [hkkfulldef]; infer_instance
-  have hkklfp : LocallyOfFinitePresentation kkfull := by rw [hkkfulldef]; infer_instance
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
+  have hkkflat : AlgebraicGeometry.Flat kkfull := by rw [hkkfulldef]; infer_instance
+  have hkklfp : AlgebraicGeometry.LocallyOfFinitePresentation kkfull := by rw [hkkfulldef]; infer_instance
   have hkkιpt : ∀ t, gV ((D.comap gV).subschemeι t) = D.subschemeι (kkfull t) := fun t => by
     change ((D.comap gV).subschemeι ≫ gV) t = (kkfull ≫ D.subschemeι) t
     rw [hkkι]
@@ -398,7 +400,7 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
       rw [Iso.inv_hom_id]
       rfl⟩
   have hrangekk : Set.range kkfull.base = D.subschemeι.base ⁻¹' Set.range gV.base := by
-    rw [← Scheme.Pullback.range_snd (f := gV) (g := D.subschemeι)]
+    rw [← AlgebraicGeometry.Scheme.Pullback.range_snd (f := gV) (g := D.subschemeι)]
     refine Set.Subset.antisymm (fun x hx => ?_) (fun x hx => ?_)
     · obtain ⟨t, rfl⟩ := hx
       exact ⟨(D.comapIso gV).hom t, by rw [hkkfulldef]; rfl⟩
@@ -440,7 +442,7 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
   · -- the slice upstairs is the base change of the slice downstairs along `W ⟶ U`
     refine ⟨W, jW, (D.comap gV).subschemeι, hjW, rfl, ?_⟩
     have hs : IsPullback (D.comap gV).subschemeι kkfull gV D.subschemeι :=
-      isPullback_of_isClosedImmersion _ _ _ _ hkkι.symm (by simp)
+      AlgebraicGeometry.isPullback_of_isClosedImmersion _ _ _ _ hkkι.symm (by simp)
     have hsOz : IsPullback (D.comap gV).subschemeι kk gV (Oz.ι ≫ D.subschemeι) :=
       isPullback_of_mono_restrict hs hkkfac
     have hfin := isPullback_comp_mono hsOz V.ι
@@ -450,3 +452,4 @@ theorem exists_mono_flat_surjective_slice_unramified_of_smooth {R U : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

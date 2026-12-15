@@ -53,7 +53,7 @@ it from `Epi b` where those instances are available.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.AlgebraicGeometry
 open Stacks.PresheafOfModules.InternalHom
 
 universe v u

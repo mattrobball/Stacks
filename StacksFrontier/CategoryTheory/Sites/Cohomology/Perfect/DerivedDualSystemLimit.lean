@@ -78,11 +78,13 @@ every file of the derived internal Hom cluster.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -153,11 +155,11 @@ theorem derivedHom_isDerivedLimit_tensorDual
     (F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (K E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hF : ∀ n : ℕ, X.IsPerfect (F.obj n))
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit
         (tensorDerivedDualSystem X (Stacks.SheafOfModules.canonicalDerivedTensorProduct X) F E)
       (((derivedSheafHomBifunctor X).obj (op K)).obj E) :=
-  IsDerivedLimit.of_natIso
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso
     (NatIso.ofComponents
         (fun n ↦ derivedDualTensorSheafHomIso X (F.obj n.unop) E (hF n.unop))
         (fun {n m} g ↦ derivedDualTensorSheafHomIso_naturality_dual X (hF n.unop) (hF m.unop) E
@@ -167,3 +169,4 @@ theorem derivedHom_isDerivedLimit_tensorDual
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

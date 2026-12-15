@@ -39,28 +39,30 @@ to the unit at the final object for the closed immersion `V ×_X Z ⟶ V` of aff
 * [Stacks Project, Tag 0987](https://stacks.math.columbia.edu/tag/0987)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **The unit at an object specializing into its closed fibre.** Let `i : Z ⟶ X` be a closed
 immersion and let `V` be an affine weakly contractible object of `X_proétale` all of whose points
 specialize into `V ×_X Z`. Then for every abelian sheaf `F` on `X_proétale` the unit
 `F ⟶ i_* i^{-1} F` is invertible on sections over `V`: `F(V) = (i^{-1} F)(V ×_X Z)`. -/
-theorem isIso_proetaleUnit_app_of_specializes {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (V : X.ProEt) [IsAffine V.left]
-    (hV : (Scheme.ProEt.topology X).IsWeaklyContractible V)
-    (hspec : ∀ x : V.left, ∃ z : (pullback V.hom i : Scheme.{u}),
+theorem isIso_proetaleUnit_app_of_specializes {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (V : X.ProEt) [AlgebraicGeometry.IsAffine V.left]
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology X) V))
+    (hspec : ∀ x : V.left, ∃ z : (pullback V.hom i : AlgebraicGeometry.Scheme.{u}),
       Specializes x ((pullback.fst V.hom i).base z))
-    (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     IsIso (((Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).unit.app F).hom.app (op V)) := by
-  have _ : IsAffine ((𝟭 Scheme).obj V.left) := ‹IsAffine V.left›
-  have _ : IsClosedImmersion (pullback.fst V.hom i) := inferInstance
-  have _ : IsAffine (pullback V.hom i) := isAffine_of_isAffineHom (pullback.fst V.hom i)
+  have _ : AlgebraicGeometry.IsAffine ((𝟭 AlgebraicGeometry.Scheme).obj V.left) := ‹AlgebraicGeometry.IsAffine V.left›
+  have _ : AlgebraicGeometry.IsClosedImmersion (pullback.fst V.hom i) := inferInstance
+  have _ : AlgebraicGeometry.IsAffine (pullback V.hom i) := AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst V.hom i)
   refine isIso_proetaleUnit_app_of_isIso_baseChange.{u, v} i V F ?_
   exact isIso_proetaleUnit_app_top.{u, v} (pullback.fst V.hom i)
     (Scheme.ProEt.isWContractible_globalSections_of_isWeaklyContractible V hV)
@@ -73,10 +75,10 @@ immersion onto the complement of its image, and assume `j` quasi-compact. For ev
 `0 → j_! j^{-1} F → F → i_* i^{-1} F → 0`,
 whose maps are the counit of `j_! ⊣ j^{-1}` and the unit of `i^{-1} ⊣ i_*`, is short exact. -/
 @[stacks 09AH]
-theorem shortExact_openClosedShortComplex {Z U X : Scheme.{u}} (i : Z ⟶ X) (j : U ⟶ X)
-    [IsClosedImmersion i] [IsOpenImmersion j] [QuasiCompact j]
+theorem shortExact_openClosedShortComplex {Z U X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (j : U ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
-    (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     (openClosedShortComplex.{u, v} i j hij F).ShortExact :=
   shortExact_openClosedShortComplex_of_isIso_unit_app.{u, v} i j hij
     (fun V _ hVw hspec G ↦ isIso_proetaleUnit_app_of_specializes.{u, v} i V hVw hspec G) F
@@ -84,3 +86,4 @@ theorem shortExact_openClosedShortComplex {Z U X : Scheme.{u}} (i : Z ⟶ X) (j 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

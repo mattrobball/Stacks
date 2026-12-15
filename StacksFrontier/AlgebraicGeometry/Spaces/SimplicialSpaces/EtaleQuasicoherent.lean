@@ -28,15 +28,17 @@ to the site of degree `n`, is quasi-coherent; the site of degree `n` is the stri
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.SimplicialSiteSituation
+open _root_.CategoryTheory CategoryTheory.SimplicialSiteSituation
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
 /-- **Section 0DE7, quasi-coherent modules on `U_étale`.** A sheaf of modules `𝓕` over the
@@ -46,12 +48,13 @@ structure sheaf `𝒪` of the small étale site of a simplicial algebraic space 
 `U_étale`. -/
 theorem isQuasicoherentOnSite_iff_isCartesianModule_etale
     (F : SheafOfModules.{u + 1} ((etaleSituation A).totalRingSheaf (etaleStructureSheaf A))) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       (etaleSituation A).IsCartesianModule (etaleStructureSheaf A) F ∧
         ∀ n : SimplexCategory,
-          ((etaleSituation A).componentModule (etaleStructureSheaf A) F n).IsQuasicoherentOnSite :=
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite ((etaleSituation A).componentModule (etaleStructureSheaf A) F n)) :=
   isQuasicoherentOnSite_iff_isCartesianModule_and_isQuasicoherentOnSite_componentModule _ _ F
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,11 +29,12 @@ Hence `θ_b = θ_a ≫ c·`.
   of the conormal module turns `θ · c` into `(θ ≫ μ) · (a ≫ c)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.structureRingSheaf_isMulCommutative
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -91,10 +92,10 @@ namespace Deformation.Examples
 attribute [local irreducible] modulePullback
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -123,7 +124,7 @@ theorem spaceSelfArrowMap_comp_spaceRetraction (j : xε.val ⟶ xε.val) (hj0 : 
 theorem spaceSelfArrowMap_comp_spaceTotalToBase (j : xε.val ⟶ xε.val) :
     spaceSelfArrowMap B hΛ hSpec X hX toK j ≫ spaceTotalToBase B hΛ hSpec xε.val.left =
       spaceTotalToBase B hΛ hSpec xε.val.left ≫
-        schemeSpaceMap (spaceBaseOverMap B hΛ hSpec j.left.base) :=
+        AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec j.left.base) :=
   ObjectProperty.hom_ext _ j.left.cartesian.w
 
 /-- **Pushing a fibre automorphism forward along a self-arrow, on total spaces**:
@@ -173,7 +174,7 @@ theorem spaceAutToHom_pushforwardAutomorphism
     rw [hJπ]; exact spaceRetractionSpecial_spec B hΛ hSpec X hX toK i
   have hmove := comp_derivationMove_top_of_conormalMap_eq B (Spec (.of Λ)) hΛ
     (X := spaceTotalSpace B hΛ hSpec xε.val.left) (W := spaceOf B hΛ X hX)
-    (T := schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
+    (T := AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
     (spaceSpecialSubspace B hΛ hSpec xε.val.left xε.val.hom.base) hG
     (spaceStructureMap B hΛ hSpec X hX toK)
     (spaceRetractionSpecial B hΛ hSpec X hX toK i) (spaceRetraction B hΛ hSpec X hX toK i)
@@ -200,8 +201,8 @@ theorem spaceAutToHom_pushforwardAutomorphism
           (congrArg (· ≫ spaceStructureMap B hΛ hSpec X hX toK) hJπ) rfl rfl
 
 /-- `modulePullbackHomAddEquivOfIso` sends a map `f` to its pullback `α^*f`. -/
-theorem modulePullbackHomAddEquivOfIso_apply' {Y Y' : AlgebraicSpaces B (Spec (.of Λ)) hΛ}
-    (α : Y' ≅ Y) (M N : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property) (f : M ⟶ N) :
+theorem modulePullbackHomAddEquivOfIso_apply' {Y Y' : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ}
+    (α : Y' ≅ Y) (M N : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property) (f : M ⟶ N) :
     modulePullbackHomAddEquivOfIso B hΛ α M N f =
       (modulePullback B (Spec (.of Λ)) hΛ α.hom).map f :=
   rfl
@@ -215,9 +216,9 @@ theorem homAddEquivOfIso_apply' {C : Type*} [Category C] [Preadditive C] {M M' N
 `θ ↦ (α^*)⁻¹(src ≫ θ ≫ tgt)` of conjugation by isomorphisms and the inverse of `α^*`, a map
 `θ ≫ μ` goes to the image of `θ` followed by `ν`, as soon as `μ ≫ tgt = tgt ≫ α^*ν`. -/
 theorem homAddEquivOfIso_trans_modulePullbackHomAddEquivOfIso_symm_comp
-    {Y Y' : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (α : Y' ≅ Y)
-    {M N : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property}
-    {M' C : Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y'.obj Y'.property}
+    {Y Y' : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (α : Y' ≅ Y)
+    {M N : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y.obj Y.property}
+    {M' C : AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of Λ)) hΛ Y'.obj Y'.property}
     (src : (modulePullback B (Spec (.of Λ)) hΛ α.hom).obj M ≅ M')
     (tgt : C ≅ (modulePullback B (Spec (.of Λ)) hΛ α.hom).obj N)
     (θ : M' ⟶ C) (μ : C ⟶ C) (ν : N ⟶ N)
@@ -237,10 +238,10 @@ omit hSpec in
 is pulling back its image. -/
 theorem pullbackToGlobalFunctions_comp_spaceBaseOverMap
     (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-    (Y : AlgebraicSpaces B (Spec (.of Λ)) hΛ) {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k}
-    (q : Y ⟶ schemeSpace (spaceBaseOver B hΛ hSpec A')) (φ : A ⟶ A') (a : A) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ) {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k}
+    (q : Y ⟶ AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec A')) (φ : A ⟶ A') (a : A) :
     pullbackToGlobalFunctions B (Spec (.of Λ)) hΛ Y (spaceBaseOver B hΛ hSpec A)
-        (q ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec φ))
+        (q ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec φ))
         ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a) =
       pullbackToGlobalFunctions B (Spec (.of Λ)) hΛ Y (spaceBaseOver B hΛ hSpec A') q
         ((Scheme.ΓSpecIso (CommRingCat.of A')).inv.hom (φ.hom a)) := by
@@ -266,7 +267,7 @@ theorem familySpecialBaseFunction_eq_pullbackToGlobalFunctions (c' : xε.val.lef
         (spaceSpecialSubspace B hΛ hSpec xε.val.left xε.val.hom.base) ≫
         spaceTotalToBase B hΛ hSpec xε.val.left =
       ((spaceSpecialIso B hΛ hSpec X hX toK i).hom ≫ spaceStructureMap B hΛ hSpec X hX toK) ≫
-        schemeSpaceMap (spaceBaseOverMap B hΛ hSpec xε.val.hom.base) := by
+        AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec xε.val.hom.base) := by
     apply ObjectProperty.hom_ext
     refine (spacePointSpecial_ι_comp_toBase B hΛ hSpec X hX toK xε.val).trans ?_
     refine congrArg (· ≫ yoneda.map (spaceBaseOverMap B hΛ hSpec xε.val.hom.base)) ?_
@@ -411,3 +412,4 @@ theorem exists_mul_of_eq {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (h : A = A'
 end Deformation.Examples
 
 end
+end Stacks

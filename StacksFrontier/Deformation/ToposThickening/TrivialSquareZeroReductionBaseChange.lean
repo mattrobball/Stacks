@@ -29,9 +29,10 @@ with the map of ideal parts `- ⊗^L M ⟶ - ⊗^L N` induced by `φ`.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe d d' d₀ u
 
@@ -97,3 +98,4 @@ theorem sqZeroExtReductionBaseChange_idealMap :
 end Deformation.ComplexLift
 
 end
+end Stacks

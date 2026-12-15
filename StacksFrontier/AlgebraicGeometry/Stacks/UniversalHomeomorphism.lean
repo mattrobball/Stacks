@@ -50,15 +50,17 @@ topology the existence statement of Stacks 04XL chooses.
 * [Stacks Project, Tag 0CI7](https://stacks.math.columbia.edu/tag/0CI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CI7.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` is a *universal
 homeomorphism* if for every 1-morphism `g : 𝒵 ⟶ 𝒴` of algebraic stacks over `S` and every
@@ -66,8 +68,8 @@ homeomorphism* if for every 1-morphism `g : 𝒵 ⟶ 𝒴` of algebraic stacks o
 homeomorphism. -/
 @[stacks 0CI7]
 abbrev UniversalHomeomorphism {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
-  ∀ (𝒵 : AlgebraicStacks.{u, w} B S hS) (g : 𝒵 ⟶ 𝒴) (P : Bicategory.TwoCommSq g f),
-    Bicategory.IsTwoFibreProduct P →
+  ∀ (𝒵 : AlgebraicStacks.{u, w} B S hS) (g : 𝒵 ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f),
+    CategoryTheory.Bicategory.IsTwoFibreProduct P →
       @IsHomeomorph _ _ (pointTopology B S hS P.pt.val) (pointTopology B S hS 𝒵.val)
         (AlgebraicStacks.pointsMap B S hS P.fst)
 
@@ -84,3 +86,4 @@ theorem universallyInjective_of_universalHomeomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

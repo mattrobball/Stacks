@@ -59,11 +59,12 @@ the reduction lives in that universe because it is a subring of the field `K`, w
 * [Stacks Project, Tag 07PT](https://stacks.math.columbia.edu/tag/07PT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing _root_.TensorProduct
 
 namespace IsLocalRing.HasApproximationProperty
 
@@ -267,3 +268,4 @@ theorem isGRing_of_core {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianR
 end IsLocalRing.HasApproximationProperty
 
 end
+end Stacks

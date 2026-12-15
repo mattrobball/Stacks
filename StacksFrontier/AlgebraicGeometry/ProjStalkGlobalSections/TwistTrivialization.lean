@@ -138,10 +138,10 @@ local instance fiberModule (x : ProjectiveSpectrum.top 𝒮) :
 /-- The degree-zero part of the localization of the twist `S(d)` at `x` is spanned by the single
 fractions `m / s` with `s` homogeneous of some degree `j` and `m` of degree `j + d`. -/
 theorem degreeZeroModuleAt_twistGrading_eq_span (d : ℤ) (x : ProjectiveSpectrum.top 𝒮) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x =
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x =
       Submodule.span (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
         {z | ∃ (j : ℕ) (m : S) (s : x.asHomogeneousIdeal.toIdeal.primeCompl),
-          m ∈ integerGrading 𝒮 ((j : ℤ) + d) ∧ (s : S) ∈ 𝒮 j ∧
+          m ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 ((j : ℤ) + d) ∧ (s : S) ∈ 𝒮 j ∧
             z = LocalizedModule.mk m s} := rfl
 
 /-- Multiplication by an element of the localization of `S` at the homogeneous prime of `x`, as
@@ -212,12 +212,12 @@ suffices to check it on the spanning fractions. -/
 private theorem mulFiber_mem_of_forall (d d' : ℤ) (x : ProjectiveSpectrum.top 𝒮)
     (u : Localization x.asHomogeneousIdeal.toIdeal.primeCompl)
     (h : ∀ (j : ℕ) (m : S) (s : x.asHomogeneousIdeal.toIdeal.primeCompl),
-      m ∈ integerGrading 𝒮 ((j : ℤ) + d) → (s : S) ∈ 𝒮 j →
+      m ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 ((j : ℤ) + d) → (s : S) ∈ 𝒮 j →
         mulFiber 𝒮 x u (LocalizedModule.mk m s) ∈
-          degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d') x)
+          degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d') x)
     {z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x}
-    (hz : z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :
-    mulFiber 𝒮 x u z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d') x := by
+    (hz : z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :
+    mulFiber 𝒮 x u z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d') x := by
   rw [degreeZeroModuleAt_twistGrading_eq_span] at hz
   exact (Submodule.map_span_le _ _ _).mpr
     (by rintro _ ⟨j, m, s, hm, hs, rfl⟩; exact h j m s hm hs) ⟨z, hz, rfl⟩
@@ -228,16 +228,16 @@ of the degrees of numerator and denominator by exactly `k`. -/
 theorem powFiber_smul_mem_degreeZeroModuleAt (hf : f ∈ 𝒮 1) (k : ℕ) (d : ℤ)
     (x : ProjectiveSpectrum.top 𝒮)
     {z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x}
-    (hz : z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :
+    (hz : z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :
     mulFiber 𝒮 x (powFiber 𝒮 f k x) z ∈
-      degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (d + k)) x := by
+      degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (d + k)) x := by
   have hfk : f ^ k ∈ 𝒮 k := by
     simpa using ProjTrivialization.pow_toNat_mem 𝒮 hf k
   refine mulFiber_mem_of_forall 𝒮 d (d + k) x _ ?_ hz
   intro j m s hm hs
   rw [powFiber, mulFiber_mk, one_mul, degreeZeroModuleAt_twistGrading_eq_span]
   refine Submodule.subset_span ⟨j, f ^ k * m, s, ?_, hs, rfl⟩
-  have h := mul_mem_integerGrading 𝒮 hfk hm
+  have h := ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒮 hfk hm
   rwa [show (k : ℤ) + ((j : ℤ) + d) = (j : ℤ) + (d + k) by ring] at h
 
 /-- **Division by `f ^ k` lowers the twist by `k`.** For `f` homogeneous of degree one outside
@@ -246,9 +246,9 @@ the homogeneous prime of `x`, multiplying the denominator of a degree-zero fract
 theorem powFiberInv_smul_mem_degreeZeroModuleAt (hf : f ∈ 𝒮 1) (k : ℕ) (d : ℤ)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal)
     {z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x}
-    (hz : z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (d + k)) x) :
+    (hz : z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (d + k)) x) :
     mulFiber 𝒮 x (powFiberInv 𝒮 f k hx) z ∈
-      degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x := by
+      degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x := by
   have hfk : f ^ k ∈ 𝒮 k := by
     simpa using ProjTrivialization.pow_toNat_mem 𝒮 hf k
   refine mulFiber_mem_of_forall 𝒮 (d + k) d x _ ?_ hz
@@ -266,9 +266,9 @@ becomes a unit in the localization there, while raising the numerator's degree b
 difference of the degrees of numerator and denominator by exactly `k`. -/
 noncomputable def mulPowTwistEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) (k : ℕ) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x
       ≃ₗ[HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal]
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (d + k)) x :=
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (d + k)) x :=
   LinearEquiv.ofLinearMap
     ((mulFiber 𝒮 x (powFiber 𝒮 f k x)).restrict
       (fun _ hz => powFiber_smul_mem_degreeZeroModuleAt 𝒮 hf k d x hz))
@@ -288,7 +288,7 @@ noncomputable def mulPowTwistEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.t
 theorem mulPowTwistEquiv_mk (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) (d : ℤ) (k : ℕ) {m : S}
     {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
-    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :
+    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :
     (mulPowTwistEquiv 𝒮 hf hx d k ⟨LocalizedModule.mk m s, hz⟩ :
         ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) =
       LocalizedModule.mk (f ^ k * m) s := by
@@ -322,7 +322,7 @@ theorem injective_toFiber (x : ProjectiveSpectrum.top 𝒮) :
 `1 / 1`**, hence free of rank one: a fraction `m / s` with `m` and `s` homogeneous of the same
 degree is itself a scalar, and conversely every scalar is such a fraction. -/
 theorem range_toFiber (x : ProjectiveSpectrum.top 𝒮) :
-    LinearMap.range (toFiber 𝒮 x) = degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 0) x := by
+    LinearMap.range (toFiber 𝒮 x) = degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x := by
   rw [toFiber, ← LinearMap.span_singleton_eq_range,
     degreeZeroModuleAt_twistGrading_eq_span]
   refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
@@ -334,8 +334,8 @@ theorem range_toFiber (x : ProjectiveSpectrum.top 𝒮) :
       (SetLike.one_mem_graded 𝒮)
   · rintro w ⟨j, m, s, hm, hs, rfl⟩
     have hmS : m ∈ 𝒮 j := by
-      rw [show (j : ℤ) + 0 = ((j : ℕ) : ℤ) by ring, integerGrading_natCast] at hm
-      simpa only [mem_homogeneousSubmodule] using hm
+      rw [show (j : ℤ) + 0 = ((j : ℕ) : ℤ) by ring, ProjectiveSpectrum.Proj.integerGrading_natCast] at hm
+      simpa only [ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] using hm
     refine Submodule.mem_span_singleton.mpr
       ⟨HomogeneousLocalization.mk ⟨j, ⟨m, hmS⟩, ⟨(s : S), hs⟩, s.property⟩, ?_⟩
     change mulFiber 𝒮 x
@@ -349,18 +349,18 @@ theorem range_toFiber (x : ProjectiveSpectrum.top 𝒮) :
 noncomputable def degreeZeroModuleAtZeroEquiv (x : ProjectiveSpectrum.top 𝒮) :
     HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal
       ≃ₗ[HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal]
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 0) x :=
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x :=
   (LinearEquiv.ofInjective (toFiber 𝒮 x) (injective_toFiber 𝒮 x)).trans
     (LinearEquiv.ofEq _ _ (range_toFiber 𝒮 x))
 
 /-- The inverse identification is pinned down by its value in the localization: a degree-zero
 element of the untwisted fibre is the fraction it already is. -/
 theorem val_degreeZeroModuleAtZeroEquiv_symm (x : ProjectiveSpectrum.top 𝒮)
-    (w : degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 0) x) :
+    (w : degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x) :
     HomogeneousLocalization.val ((degreeZeroModuleAtZeroEquiv 𝒮 x).symm w) =
       (w : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) :=
   (toFiber_apply 𝒮 x _).symm.trans
-    (congrArg (fun z : degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 0) x =>
+    (congrArg (fun z : degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 0) x =>
       (z : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x))
       ((degreeZeroModuleAtZeroEquiv 𝒮 x).apply_symm_apply w))
 
@@ -370,7 +370,7 @@ multiplication by a degree-one element `f` outside the homogeneous prime of `x`.
 the statement that the stalk of `𝒪(-1)` at `x` is the stalk of `𝒪` at `x`. -/
 noncomputable def twistMinusOneEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (-1)) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x
       ≃ₗ[HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal]
         HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal :=
   ((mulPowTwistEquiv 𝒮 hf hx (-1) 1).trans
@@ -381,7 +381,7 @@ degree-zero fraction `m / s` of `S(-1)` is sent to the degree-zero fraction `f m
 theorem val_twistMinusOneEquiv_mk (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal) {m : S}
     {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
-    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (-1)) x) :
+    (hz : LocalizedModule.mk m s ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x) :
     HomogeneousLocalization.val
         (twistMinusOneEquiv 𝒮 hf hx ⟨LocalizedModule.mk m s, hz⟩) =
       Localization.mk (f * m) s := by
@@ -396,7 +396,7 @@ theorem val_twistMinusOneEquiv_mk (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.to
 `S(-1)` whose fraction is `m / s` is sent to the degree-zero fraction `f m / s`. -/
 theorem val_twistMinusOneEquiv (hf : f ∈ 𝒮 1) {x : ProjectiveSpectrum.top 𝒮}
     (hx : f ∉ x.asHomogeneousIdeal)
-    (w : degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (-1)) x) {m : S}
+    (w : degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x) {m : S}
     {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
     (hw : (w : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) =
       LocalizedModule.mk m s) :
@@ -411,7 +411,7 @@ identification `AlgebraicGeometry.Proj.stalkIso'` of that stalk with the local r
 noncomputable local instance stalkModuleDegreeZeroModuleAt (d : ℤ)
     (x : ProjectiveSpectrum.top 𝒮) :
     Module ((ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x)
-      (degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 d) x) :=
+      (degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) x) :=
   Module.compHom _ (Proj.stalkIso' 𝒮 x).toRingHom
 
 /-- The identification of the degree-zero part of `S(-1)` at `x` with the local ring at `x`,
@@ -419,7 +419,7 @@ read over the structure-sheaf stalk: the stalk acts on both sides through
 `AlgebraicGeometry.Proj.stalkIso'`. -/
 noncomputable def twistMinusOneStalkLinearEquiv (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal) :
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 (-1)) x
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x where
   toFun z := (Proj.stalkIso' 𝒮 x).symm (twistMinusOneEquiv 𝒮 hf hx z)
@@ -441,10 +441,10 @@ multiplication by a degree-one element `f` of `S` outside the homogeneous prime 
 a unit of the local ring there and raises the twist from `-1` to `0`. -/
 noncomputable def twistingSheafMinusOneStalkEquiv (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal) :
-    associatedModuleSheafStalk 𝒮 (twistGrading (S := S) 𝒮 (-1)) x
+    associatedModuleSheafStalk 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x
       ≃ₗ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x]
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.stalk x :=
-  (associatedModuleSheafStalkLinearEquiv 𝒮 (twistGrading (S := S) 𝒮 (-1)) x).trans
+  (associatedModuleSheafStalkLinearEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x).trans
     (twistMinusOneStalkLinearEquiv 𝒮 hf hx)
 
 /-- **The computation rule at a stalk**: if a section `a` of `𝒪(-1)` over a neighbourhood of `x`
@@ -454,22 +454,22 @@ theorem val_twistingSheafMinusOneStalkEquiv_germ (hf : f ∈ 𝒮 1)
     {x : ProjectiveSpectrum.top 𝒮} (hx : f ∉ x.asHomogeneousIdeal)
     (U : Opens (ProjectiveSpectrum.top 𝒮)) (hxU : x ∈ U)
     (a : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮
-      (twistGrading (S := S) 𝒮 (-1))).val.obj (op U))
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1))).val.obj (op U))
     {m : S} {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
     (ha : ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
-        (twistGrading (S := S) 𝒮 (-1)) U).toFun a).val ⟨x, hxU⟩ = LocalizedModule.mk m s) :
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) U).toFun a).val ⟨x, hxU⟩ = LocalizedModule.mk m s) :
     HomogeneousLocalization.val (Proj.stalkIso' 𝒮 x
         (twistingSheafMinusOneStalkEquiv 𝒮 hf hx
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 (-1)) x U hxU a))) =
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x U hxU a))) =
       Localization.mk (f * m) s := by
   have h : twistingSheafMinusOneStalkEquiv 𝒮 hf hx
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 (-1)) x U hxU a) =
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x U hxU a) =
       (Proj.stalkIso' 𝒮 x).symm (twistMinusOneEquiv 𝒮 hf hx
-        (associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 (-1)) x
-          (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 (-1)) x U hxU a))) := rfl
+        (associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x
+          (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x U hxU a))) := rfl
   rw [h, RingEquiv.apply_symm_apply]
   exact val_twistMinusOneEquiv 𝒮 hf hx _
-    ((associatedModuleSheafStalkEquiv_germ 𝒮 (twistGrading (S := S) 𝒮 (-1)) x U hxU a).trans ha)
+    ((associatedModuleSheafStalkEquiv_germ 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (-1)) x U hxU a).trans ha)
 
 /-! ### Degree-one elements outside a point -/
 

@@ -76,7 +76,7 @@ sequence. The identification of the degree-`n` component with `Hⁿ(G(-))` is pa
 since that is what identifies the δ-functor; it holds by `rfl`. -/
 def deltaFunctorOfExactCochainComplex (G : A ⥤ CochainComplex B ℕ)
     (hG : exactFunctor A (CochainComplex B ℕ) G) :
-    { F : DeltaFunctor A B //
+    { F : CategoryTheory.DeltaFunctor A B //
       ∀ n : ℕ, F.functor n = G ⋙ HomologicalComplex.homologyFunctor B (up ℕ) n } :=
   letI : G.Additive := exactFunctor_le_additiveFunctor A (CochainComplex B ℕ) G hG
   letI : PreservesFiniteLimits G := ((exactFunctor_iff G).1 hG).1
@@ -98,7 +98,7 @@ short exact sequence of Čech complexes produced by the exactness of Stacks 01EJ
 def presheafCechCohomologyDeltaFunctor
     (R : (Opens X)ᵒᵖ ⥤ RingCat.{r}) (U : Opens X) {ι : Type w}
     (obj : ι → Opens X) (le : ∀ i, obj i ≤ U) :
-    { F : DeltaFunctor (PresheafOfModules.{max v w} R)
+    { F : CategoryTheory.DeltaFunctor (PresheafOfModules.{max v w} R)
         (ModuleCat.{max v w} (R.obj (op U))) //
       ∀ n : ℕ, F.functor n =
         CechExactFunctor.presheafCechComplexFunctor R U obj le ⋙

@@ -76,7 +76,7 @@ open AlgebraicGeometry Stacks.Groupoids
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
+attribute [local instance] Stacks.AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
 
 namespace Stacks.Groupoids.GroupoidScheme
 
@@ -89,7 +89,7 @@ instance flat_comp_source [Flat G.source.left] : Flat (G.comp.left ≫ G.source.
       (pullback.snd G.source G.target).left ≫ G.source.left := by
     rw [← Over.comp_left, ← Over.comp_left, G.source_comp]
   have : Flat (pullback.snd G.source G.target).left :=
-    overFibreProduct_snd _ _ inferInstance
+    AlgebraicGeometry.overFibreProduct_snd _ _ inferInstance
   rw [h]
   infer_instance
 
@@ -100,7 +100,7 @@ instance flat_comp_target [Flat G.target.left] : Flat (G.comp.left ≫ G.target.
       (pullback.fst G.source G.target).left ≫ G.target.left := by
     rw [← Over.comp_left, ← Over.comp_left, G.target_comp]
   have : Flat (pullback.fst G.source G.target).left :=
-    overFibreProduct_fst _ _ inferInstance
+    AlgebraicGeometry.overFibreProduct_fst _ _ inferInstance
   rw [h]
   infer_instance
 

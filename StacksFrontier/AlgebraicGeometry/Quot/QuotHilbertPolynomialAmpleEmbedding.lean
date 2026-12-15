@@ -68,13 +68,15 @@ This file carries out every step except the last, over each affine scheme `W` ov
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot ProjectiveQuotOverSpace Stacks.AmpleProjectiveImmersion
 
@@ -92,7 +94,7 @@ theorem exists_closedImmersion_projectiveSite_of_isRelativelyAmple
     {X Y : AlgebraicSpaces B integerBase ℤS} {f : X ⟶ Y} (hf : IsProper B integerBase ℤS f.hom)
     {L : Modules.{u, u} B integerBase ℤS X.obj X.property} (hL : IsRelativelyAmple B
         integerBase ℤS f L)
-    (W U : BigFppfOver B integerBase ℤS) (hW : IsAffine ((𝒯).obj W))
+    (W U : BigFppfOver B integerBase ℤS) (hW : AlgebraicGeometry.IsAffine ((𝒯).obj W))
     (ξ : yoneda.obj W ⟶ Y.obj) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ W)
     (hsq : IsPullback p (yoneda.map q) f.hom ξ) :
     ∃ _ : Stacks.Ample.IsInvertibleModule ((𝒯).obj U) (baseChangeModule B integerBase ℤS L U p),
@@ -101,7 +103,7 @@ theorem exists_closedImmersion_projectiveSite_of_isRelativelyAmple
         i ≫ projectiveSiteStructure B n W = q ∧
         Nonempty (Stacks.Ample.tensorPowModule ((𝒯).obj U)
             (baseChangeModule B integerBase ℤS L U p) (d : ℤ) ≅
-          (Scheme.Modules.pullback ((𝒯).map i)).obj
+          (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).obj
             (projectiveSpaceTwistingSheaf n ((𝒯).obj W))) := by
   obtain ⟨hinv, hamp⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hL W U hW ξ p q hsq
   have hsq' := isPullback_homMk B integerBase ℤS X.property (isAlgebraicSpace_yoneda B
@@ -151,7 +153,7 @@ adjoint of the Zariski reading `AlgebraicGeometry.Space.representedZariskiModule
 abbrev associatedSpaceModule (U : BigFppfOver B integerBase ℤS) :
     ((𝒯).obj U).Modules ⥤
       Modules.{u, u} B integerBase ℤS (yoneda.obj U) (isAlgebraicSpace_yoneda B integerBase ℤS U) :=
-  _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) ((𝒯).obj U)
+  SmallEtale.associatedModule (associatedBigEtaleSite B) ((𝒯).obj U)
       U.left.property ⋙
     (representedSpaceModulesEquivalence B integerBase ℤS U).functor
 
@@ -160,7 +162,7 @@ abbrev associatedSpaceModule (U : BigFppfOver B integerBase ℤS) :
 def associatedSpaceModuleReadingIso (U : BigFppfOver B integerBase ℤS)
     (N : Modules.{u, u} B integerBase ℤS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B integerBase ℤS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     (associatedSpaceModule U).obj (representedZariskiModule B integerBase ℤS U N) ≅ N :=
   @asIso _ _ _ _ ((zariskiAdjunction B U).counit.app N) (isIso_zariskiAdjunction_counit_app U N hN)
 
@@ -171,18 +173,18 @@ along the morphism of algebraic spaces represented by `i : U ⟶ ℙⁿ_W` is th
 def modulePullbackProjectiveSiteIso {U W : BigFppfOver B integerBase ℤS} {n : ℕ}
     (i : U ⟶ projectiveSite B n W)
     (M : Modules.{u, u} B integerBase ℤS (productSpace n (schemeSpace W)).obj
-      (productSpace n (schemeSpace W)).property) (hM : M.IsQuasicoherentOnSite)
+      (productSpace n (schemeSpace W)).property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (eM : (isoReading (projectiveSiteProductIso n W)).obj M ≅
       projectiveSpaceTwistingSheaf n ((𝒯).obj W)) :
     (modulePullback B integerBase ℤS
         (schemeSpaceMap i ≫ (projectiveSiteProductIso n W).hom)).obj M ≅
       (associatedSpaceModule U).obj
-        ((Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W))) :=
   let N := (modulePullback B integerBase ℤS (projectiveSiteProductIso n W).hom).obj M
-  have hN : N.IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B integerBase ℤS _ M hM
-  have hN' : ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS i)).obj
-      N).IsQuasicoherentOnSite :=
+  have hN' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B integerBase ℤS (representedSpaceMap B integerBase ℤS i)).obj
+      N)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B integerBase ℤS _ N hN
   ((modulePullbackCompIso B integerBase ℤS (schemeSpaceMap i)
       (projectiveSiteProductIso n W).hom).app M).symm ≪≫
@@ -190,7 +192,7 @@ def modulePullbackProjectiveSiteIso {U W : BigFppfOver B integerBase ℤS} {n : 
     (associatedSpaceModule U).mapIso
       ((representedZariskiModulePullbackIso B integerBase ℤS i
           (Functor.relativelyRepresentable.map yoneda i) N hN).symm ≪≫
-        (Scheme.Modules.pullback ((𝒯).map i)).mapIso eM)
+        (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).mapIso eM)
 
 /-- **The tensor powers of a quasi-coherent invertible module on `h_U` are the associated modules
 of the tensor powers of its reading on `U`** (Stacks 01CU on both sides, Stacks 03DX). -/
@@ -200,7 +202,7 @@ def invertibleTensorPowerAssociatedIso (U : BigFppfOver B integerBase ℤS)
     [hM₀ : Stacks.SheafOfModules.IsInvertible (structurePresheaf B integerBase ℤS (yoneda.obj U))
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B integerBase ℤS
         (yoneda.obj U) (isAlgebraicSpace_yoneda B integerBase ℤS U)).O)).property M₀]
-    (hqc : M₀.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite M₀))
     [hN : Stacks.Ample.IsInvertibleModule ((𝒯).obj U)
       (restrictToChartScheme B integerBase ℤS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B integerBase ℤS U) M₀ (idEtaleChart B integerBase ℤS U))]
@@ -233,7 +235,7 @@ theorem isFiniteTypeOnSite_modulePushforward_representedSpaceMap
     [_root_.AlgebraicGeometry.IsClosedImmersion ((𝒯).map g)]
     (F : Modules.{u, u} B integerBase ℤS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B integerBase ℤS U))
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F) :
     SheafOfModules.IsFiniteTypeOnSite
       ((modulePushforward B integerBase ℤS (representedSpaceMap B integerBase ℤS g)).obj F) := by
   have hci : IsClosedImmersion B integerBase ℤS (representedSpaceMap B integerBase ℤS g).hom :=
@@ -250,7 +252,7 @@ theorem isFiniteTypeOnSite_modulePushforward_representedSpaceMap
       (U := idEtaleChart B integerBase ℤS U))
     (isFiniteType_restrictToChart B integerBase ℤS (schemeSpace U) F hqc hft
       (idEtaleChart B integerBase ℤS U))
-  let r := _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left
+  let r := SmallEtale.schemeHom (associatedBigEtaleSite B) g.left
   have : _root_.AlgebraicGeometry.IsClosedImmersion r := ‹_›
   have hPqc := Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom r N hNqc
   have hPft := @Stacks.AlgebraicGeometry.PushforwardCoherent.isFiniteType_pushforward_of_isFinite
@@ -304,7 +306,7 @@ theorem isRepresentedProper_canonicalBaseChanged_of_projectiveChart
     (hiq : i ≫ projectiveSiteStructure B n W = q)
     (e : Stacks.Ample.tensorPowModule ((𝒯).obj U) (baseChangeModule B integerBase ℤS L U x)
         (d : ℤ) ≅
-      (Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W)))
+      (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map i)).obj (projectiveSpaceTwistingSheaf n ((𝒯).obj W)))
     (M : Modules.{u, u} B integerBase ℤS (productSpace n (schemeSpace W)).obj
       (productSpace n (schemeSpace W)).property)
     [hM : Stacks.SheafOfModules.IsInvertible
@@ -315,7 +317,7 @@ theorem isRepresentedProper_canonicalBaseChanged_of_projectiveChart
     (eM : (isoReading (projectiveSiteProductIso n W)).obj M ≅
       projectiveSpaceTwistingSheaf n ((𝒯).obj W))
     (h : ∀ (G : Modules.{u, u} B integerBase ℤS (productSpace n (schemeSpace W)).obj
-        (productSpace n (schemeSpace W)).property) (hG : G.IsQuasicoherentOnSite),
+        (productSpace n (schemeSpace W)).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)),
       SheafOfModules.IsFiniteTypeOnSite G →
         (situation n (schemeSpace W) G hG).IsRepresentedProper
           ((situation n (schemeSpace W) G hG).hilbertPolynomialQuot M (hL := hM)
@@ -372,7 +374,7 @@ theorem isRepresentedProper_canonicalBaseChanged_of_projectiveChart
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B integerBase ℤS
         (yoneda.obj U) (isAlgebraicSpace_yoneda B integerBase ℤS U)).O)).property M₀ :=
     isInvertible_modulePullback B integerBase ℤS x' L
-  have hM₀qc : M₀.IsQuasicoherentOnSite :=
+  have hM₀qc : (SheafOfModules.IsQuasicoherentOnSite M₀) :=
     isQuasicoherentOnSite_modulePullback_of_isInvertible x' L hL
   let κ := projectiveSiteProductIso n W
   let π₁ : schemeSpace U ⟶ productSpace n (schemeSpace W) := schemeSpaceMap i ≫ κ.hom
@@ -385,7 +387,7 @@ theorem isRepresentedProper_canonicalBaseChanged_of_projectiveChart
     change (schemeSpaceMap i ≫ κ.hom) ≫ productSnd n (schemeSpace W) = schemeSpaceMap q
     rw [Category.assoc, projectiveSiteProductIso_hom_productSnd, ← hiq]
     exact ObjectProperty.hom_ext _ (yoneda.map_comp _ _).symm
-  have hMqc : M.IsQuasicoherentOnSite :=
+  have hMqc : (SheafOfModules.IsQuasicoherentOnSite M) :=
     isQuasicoherentOnSite_of_isInvertible B integerBase ℤS _ M
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hM)
   let eL : (modulePullback B integerBase ℤS π₁).obj M ≅
@@ -394,12 +396,12 @@ theorem isRepresentedProper_canonicalBaseChanged_of_projectiveChart
     modulePullbackProjectiveSiteIso i M hMqc eM ≪≫ (associatedSpaceModule U).mapIso e.symm ≪≫
       (invertibleTensorPowerAssociatedIso U M₀ (hM₀ := hM₀) hM₀qc (hN := hN) (d : ℤ)).symm
   let FU := (modulePushforward B integerBase ℤS ι.hom).obj DW.F
-  have hFUqc : FU.IsQuasicoherentOnSite :=
+  have hFUqc : (SheafOfModules.IsQuasicoherentOnSite FU) :=
     isQuasicoherentOnSite_modulePushforward_of_isIso B integerBase ℤS ι.symm DW.F DW.quasicoherent
   have hFUft : SheafOfModules.IsFiniteTypeOnSite FU :=
     isFiniteTypeOnSite_modulePushforward_hom ι
       (isFiniteTypeOnSite_modulePullback B integerBase ℤS _ D.F hFft)
-  have hG : ((modulePushforward B integerBase ℤS π₁).obj FU).IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B integerBase ℤS π₁).obj FU)) :=
     isQuasicoherentOnSite_modulePushforward_of_isClosedImmersion B integerBase ℤS π₁ hπ₁ FU hFUqc
   have hGft : SheafOfModules.IsFiniteTypeOnSite ((modulePushforward B integerBase ℤS π₁).obj FU) :=
     Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
@@ -454,9 +456,9 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRelativelyAmple_of
     (eM : ∀ (n : ℕ) (W : BigFppfOver B integerBase ℤS),
       (isoReading (projectiveSiteProductIso n W)).obj (M n W) ≅
         projectiveSpaceTwistingSheaf n ((𝒯).obj W))
-    (h : ∀ (n : ℕ) (W : BigFppfOver B integerBase ℤS), IsAffine ((𝒯).obj W) →
+    (h : ∀ (n : ℕ) (W : BigFppfOver B integerBase ℤS), AlgebraicGeometry.IsAffine ((𝒯).obj W) →
       ∀ (G : Modules.{u, u} B integerBase ℤS (productSpace n (schemeSpace W)).obj
-        (productSpace n (schemeSpace W)).property) (hG : G.IsQuasicoherentOnSite),
+        (productSpace n (schemeSpace W)).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)),
       SheafOfModules.IsFiniteTypeOnSite G → ∀ (P' : ℤ → ℤ) (p' : Polynomial ℚ),
         (∀ m : ℤ, p'.eval (m : ℚ) = (P' m : ℚ)) →
         (situation n (schemeSpace W) G hG).IsRepresentedProper
@@ -479,7 +481,7 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRelativelyAmple_of
 situation of Stacks 0DPB over `h_W`. -/
 theorem baseSpaceIso_situationFrame (n : ℕ) (W : BigFppfOver B integerBase ℤS)
     (G : Modules.{u, u} B integerBase ℤS (productSpace n (schemeSpace W)).obj
-      (productSpace n (schemeSpace W)).property) (hG : G.IsQuasicoherentOnSite) :
+      (productSpace n (schemeSpace W)).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     baseSpaceIso (situationFrame n (schemeSpace W) G hG) (Iso.refl _) =
       projectiveSiteProductIso n W := by
   ext1
@@ -508,13 +510,13 @@ def isoReadingTwistingModuleIso (n : ℕ) (W : BigFppfOver B integerBase ℤS) :
   let O := projectiveSpaceTwistingSheaf n ((𝒯).obj (siteBase B))
   have hO : O.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage.isQuasicoherent_twistOver n _ 1
-  have hbase : (twistingModuleBase B n).IsQuasicoherentOnSite :=
+  have hbase : (SheafOfModules.IsQuasicoherentOnSite (twistingModuleBase B n)) :=
     isQuasicoherentOnSite_of_isInvertible B integerBase ℤS _ _
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _
         (isInvertible_twistingModuleBase B n))
   haveI := isIso_zariskiAdjunction_unit_app (projectiveSiteBase B n) O hO
   ((representedSpaceModulesEquivalence B integerBase ℤS (projectiveSite B n W)).inverse ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((𝒯).obj (projectiveSite B n W)) (projectiveSite B n W).left.property).mapIso
       ((modulePullbackCompIso B integerBase ℤS (projectiveSiteProductIso n W).hom
           (productFst n (schemeSpace W))).app (twistingModuleBase B n) ≪≫
@@ -522,10 +524,11 @@ def isoReadingTwistingModuleIso (n : ℕ) (W : BigFppfOver B integerBase ℤS) :
           (twistingModuleBase B n)) hg)) ≪≫
     (representedZariskiModulePullbackIso B integerBase ℤS g
       (Functor.relativelyRepresentable.map yoneda g) _ hbase).symm ≪≫
-    (Scheme.Modules.pullback ((𝒯).map g)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback ((𝒯).map g)).mapIso
       (asIso ((zariskiAdjunction B (projectiveSiteBase B n)).unit.app O)).symm ≪≫
     ProjectiveQuot.twistingSheafPullbackIso n ((𝒯).map (toSiteBase B W)) 1
 
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

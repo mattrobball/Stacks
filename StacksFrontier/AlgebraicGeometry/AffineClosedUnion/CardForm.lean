@@ -82,7 +82,7 @@ covering hypothesis written as surjectivity of
 `CategoryTheory.Limits.Sigma.desc`. The tag itself has no reducedness hypothesis; it holds
 without one as
 `Stacks.AffineClosedUnion.isAffine_of_surjective_sigmaDesc_unconditional`. -/
-theorem isAffine_of_surjective_sigmaDesc [IsReduced X] [Finite ι] (f : ∀ i, Z i ⟶ X)
+theorem isAffine_of_surjective_sigmaDesc [AlgebraicGeometry.IsReduced X] [Finite ι] (f : ∀ i, Z i ⟶ X)
     [∀ i, IsAffine (Z i)] [∀ i, IsClosedImmersion (f i)]
     [hsurj : Surjective (Sigma.desc f)] : IsAffine X :=
   have : Small.{u} ι := inferInstance

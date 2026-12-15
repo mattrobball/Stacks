@@ -17,9 +17,11 @@ wherever the `I`-adic completion is computed through the quotients `R / (π ^ n)
   so `π a` is divisible by `π ^ (n + 1)` exactly when `a` is divisible by `π ^ n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- The `n`-th step `I ^ n • ⊤` of the adic filtration of `R` by a principal ideal `I = (π)`,
 as a submodule of `R`, is the ideal `(π ^ n)`. -/
@@ -43,3 +45,4 @@ theorem mul_mem_span_pow_succ_iff {R : Type*} [CommRing R] {π : R}
 end Module
 
 end
+end Stacks

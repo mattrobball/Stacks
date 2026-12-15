@@ -66,17 +66,19 @@ isomorphism, `W` an algebraic space.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -89,10 +91,10 @@ for a morphism `π : W₀ ⟶ W` to an algebraic space. Then some `w₁ : V ⟶ 
 `X'₁` and to `π ∘ ŵ₀` on `V_{/T₁}`. -/
 theorem exists_morToModificationCompletion_eq_of_affine_chart
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
-    (V W₀ : BigFppfOver B S hS) (O : S.Opens) (hO : IsAffineOpen O)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V W₀ : BigFppfOver B S hS) (O : S.Opens) (hO : AlgebraicGeometry.IsAffineOpen O)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀)]
     (hVO : Set.range (B.inclusion.map V.hom).base ⊆ (O : Set S))
     (hWO : Set.range (B.inclusion.map W₀.hom).base ⊆ (O : Set S))
     {X'₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX'₁ : IsAlgebraicSpace B S hS X'₁)
@@ -108,7 +110,7 @@ theorem exists_morToModificationCompletion_eq_of_affine_chart
     ∃ w₁ : yoneda.obj V ⟶ W, morToModificationCompletion B S hS f₁ T₁ W w₁ =
       (w'₁, ŵ₀ ≫ Functor.whiskerRight π uliftFunctor.{u + 1}) := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   obtain ⟨I, hTI⟩ := exists_ideal_mem_iff_mem_zeroLocus B S hS V hT₁
   obtain ⟨h, hh⟩ := exists_adicCompletionObj_hom_app_eq B S hS V W₀ I hTI O hO hVO hWO π ŵ₀
   have hX'h : ∀ {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g₁ : Z ⟶ X'₁)
@@ -117,7 +119,7 @@ theorem exists_morToModificationCompletion_eq_of_affine_chart
     fun g₁ g₂ hg => comp_eq_comp_of_isProper_of_adicCompletionObj B S hS hX'₁ hW V I hTI f₁ hf₁
       w'₁ _ hcompat h hh g₁ g₂ hg
   have hκ := toScheme_map_adicCompletionObjHom B S hS V I
-  have hÂ : B.Contains (Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))) :=
+  have hÂ : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))) :=
     (adicCompletionObj B S hS V I).left.property
   refine exists_morToModificationCompletion_eq_of_flat_cover B S hS hW V hT₁ f₁ hfU₁ w'₁ _ hcompat
     (adicCompletionObjHom B S hS V I) ?_ ?_ ?_ h hh hX'h ?_
@@ -131,7 +133,7 @@ theorem exists_morToModificationCompletion_eq_of_affine_chart
   · intro Zo z₁ z₂ hz
     exact yoneda_map_comp_eq_of_comp_eq_of_flat_spectrum B S hS hX'₁ hW V I hTI f₁ hf₁ hfU₁ w'₁ _
       (adicCompletionObjHom B S hS V I)
-      (Iso.refl _ : _ ≅ Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))
+      (Iso.refl _ : _ ≅ AlgebraicGeometry.Spec (.of (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))
       (by rw [hκ]; exact (Category.id_comp _).symm)
       (BigFppfSite.contains_spec_tensorProduct B hÂ hÂ) h hh hX'h Zo z₁ z₂ hz
 
@@ -144,7 +146,7 @@ theorem exists_morToModificationCompletion_eq
     {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hW : IsAlgebraicSpace B S hS W)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) (hfproper : IsProper B S hS f)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι))
@@ -174,7 +176,7 @@ theorem morToModificationCompletion_codRestrict_bijective
     {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hW : IsAlgebraicSpace B S hS W)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) (hfproper : IsProper B S hS f)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι)) :
@@ -195,3 +197,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

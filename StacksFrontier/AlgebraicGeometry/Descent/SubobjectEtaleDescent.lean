@@ -72,15 +72,17 @@ piece.
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A Cartesian square of schemes between objects of the site lifts morphisms of the site.**
 Let `k, w, i, q` be morphisms of the big fppf category over `S` whose underlying square of
@@ -126,10 +128,10 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
 /-- The first projection of the pullback of a morphism `s` along the surjective étale `q` is
 surjective and étale on underlying schemes. -/
 private theorem surjective_and_etale_map_pullback_fst
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) {T : BigFppfOver B S hS} (s : T ⟶ a) :
-    Surjective ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) :=
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) {T : BigFppfOver B S hS} (s : T ⟶ a) :
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) :=
   have sq := ((IsPullback.of_hasPullback s q).map (BigFppfOver.toScheme B S hS)).flip
   ⟨MorphismProperty.of_isPullback sq hqs, MorphismProperty.of_isPullback sq hqe⟩
 
@@ -137,8 +139,8 @@ private theorem surjective_and_etale_map_pullback_fst
 along the surjective étale `q` is identified with `yoneda.obj v` over `yoneda.obj c` and
 `k ≫ i = w ≫ q`. -/
 private theorem range_pullback_snd_le_range_yoneda_map (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {b v : BigFppfOver B S hS} {i : b ⟶ a} [Mono i] {k : v ⟶ b} {w : v ⟶ c}
     (hcomm : k ≫ i = w ≫ q) (e : A ≅ yoneda.obj v) (he : e.hom ≫ yoneda.map w = r) :
     Subfunctor.range (pullback.snd f h) ≤ Subfunctor.range (yoneda.map i) := by
@@ -170,8 +172,8 @@ private theorem range_pullback_snd_le_range_yoneda_map (sq : IsPullback m r f (y
 is locally surjective, when the base change of `f` along `q` is identified with `yoneda.obj v`
 and the square of `k, w, i, q` is Cartesian on underlying schemes. -/
 private theorem isLocallySurjective_of_comp_eq_pullback_snd (sq : CommSq m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {b v : BigFppfOver B S hS} {i : b ⟶ a} [Mono i] {k : v ⟶ b} {w : v ⟶ c}
     (csq : IsPullback ((BigFppfOver.toScheme B S hS).map k)
       ((BigFppfOver.toScheme B S hS).map w) ((BigFppfOver.toScheme B S hS).map i)
@@ -235,14 +237,14 @@ the datum is a monomorphism, and locally surjective because the Cartesian square
 section of `yoneda.obj b` over a base change of the chart; both presheaves are sheaves, so `l`
 is an isomorphism by `CategoryTheory.Sheaf.isLocallyBijective_iff_isIso`. -/
 theorem presheaf_pullback_snd_of_isPullback_of_le_monomorphisms
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    (hPmono : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    (hPmono : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y)
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {b v : BigFppfOver B S hS} {i : b ⟶ a} {k : v ⟶ b} {w : v ⟶ c}
     (hi : P ((BigFppfOver.toScheme B S hS).map i))
     (csq : IsPullback ((BigFppfOver.toScheme B S hS).map k)
@@ -303,14 +305,14 @@ The hypothesis `H` asks for exactly the geometric content of the descent: a cand
 descended object and the verification that it restricts to the given one. Everything else is
 `AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback_of_le_monomorphisms`. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_exists_isPullback
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    (hPmono : P ≤ MorphismProperty.monomorphisms Scheme.{u})
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    (hPmono : P ≤ MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -331,3 +333,4 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_exists_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

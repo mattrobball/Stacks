@@ -67,9 +67,9 @@ namespace Stacks.Flatness
 
 /-- The morphism `Spec 𝒪_{U,u} ⟶ S` attached to an étale neighbourhood `U` of a point of `S` is
 flat: it is `Spec` of a localization followed by an étale, hence flat, morphism. -/
-theorem flat_fromSpecStalk_comp_toBase {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s) :
+theorem flat_fromSpecStalk_comp_toBase {S : Scheme.{u}} {s : S} (U : AlgebraicGeometry.EtaleNeighborhood S s) :
     Flat (U.scheme.fromSpecStalk U.point ≫ U.toBase) :=
-  have : Flat (U.scheme.fromSpecStalk U.point) := flat_fromSpecStalk U.scheme U.point
+  have : Flat (U.scheme.fromSpecStalk U.point) := AlgebraicGeometry.flat_fromSpecStalk U.scheme U.point
   inferInstance
 
 /-- **Stacks Project, Tag 05I7, from Stacks Project, Tag 05I5.** Let `f : X ⟶ S` be locally of
@@ -86,11 +86,11 @@ flat local homomorphism of local rings that the stalk map is
 theorem finitePresentation_stalk_of_isFlatOverAt
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     Module.FinitePresentation (ToType (X.presheaf.stalk x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) := by
-  have h05I5 : ExistsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u} :=
-    @existsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u}
+  have h05I5 : AlgebraicGeometry.ExistsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u} :=
+    @AlgebraicGeometry.existsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u}
   obtain ⟨U, -, V, v, hfibre, hfp, -⟩ := h05I5 f F x hflat
   have : Flat (U.scheme.fromSpecStalk U.point ≫ U.toBase) := flat_fromSpecStalk_comp_toBase U
   set b : Spec (U.scheme.presheaf.stalk U.point) ⟶ S :=

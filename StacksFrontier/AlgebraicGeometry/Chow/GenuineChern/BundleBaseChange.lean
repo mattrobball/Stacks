@@ -192,7 +192,7 @@ theorem isPullback_baseChangeHom :
 /-- **The base-change isomorphism** `𝐏(E') ≅ X' ×_X 𝐏(E)`. -/
 def baseChangeIso :
     relativeProj (situationSheafGradedAlgebra E' hqc').toGradedAlgebra ≅
-      pullback g (relativeProjToBase (situationSheafGradedAlgebra E hqc).toGradedAlgebra) :=
+      Limits.pullback g (relativeProjToBase (situationSheafGradedAlgebra E hqc).toGradedAlgebra) :=
   (isPullback_baseChangeHom g E hqc E' hqc' hE).isoPullback
 
 /-- The base-change isomorphism `𝐏(E') ≅ X' ×_X 𝐏(E)` followed by the first projection is the
@@ -253,7 +253,7 @@ theorem baseChangeGradedHom_of (W : X.AffineZariskiSite) (W' : X'.AffineZariskiS
       DirectSum.of ((situationSheafGradedAlgebra E' hqc').sectionPieces W'.toOpens) n
         (((Stacks.RelativeProj.symmetricSituationPullbackHom g E E' hE).app (n : ℤ)).val.app
           (Opposite.op W'.toOpens)
-          (Scheme.Modules.pullbackSection g ((symSituation E).algebra.piece (n : ℤ)) W.toOpens
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((symSituation E).algebra.piece (n : ℤ)) W.toOpens
             W'.toOpens h a)) := by
   change situationSectionRingHomInv E' hqc' W'.toOpens
       (Stacks.RelativeProj.Situation.sectionRingBaseChange (s := symSituation E)

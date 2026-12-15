@@ -121,7 +121,7 @@ noncomputable def kernelCompIsoOfFactorsThrough {K Y Z : A} (ι : K ⟶ Y) [Mono
 `g`, then its lift `l` into the pullback of `f` along `g` is a kernel of the first projection. -/
 noncomputable def isLimitKernelForkPullbackFst {K W Y Z : A} (f : W ⟶ Z) (g : Y ⟶ Z)
     {a : K ⟶ Y} {ha : a ≫ g = 0} (hker : IsLimit (KernelFork.ofι a ha)) [Mono a]
-    (l : K ⟶ pullback f g) (hl₁ : l ≫ pullback.fst f g = 0)
+    (l : K ⟶ Limits.pullback f g) (hl₁ : l ≫ pullback.fst f g = 0)
     (hl₂ : l ≫ pullback.snd f g = a) : IsLimit (KernelFork.ofι l hl₁) :=
   have : Mono l := mono_of_mono_fac hl₂
   KernelFork.IsLimit.ofι' _ _ fun {_} k hk =>
@@ -135,7 +135,7 @@ noncomputable def isLimitKernelForkPullbackFst {K W Y Z : A} (f : W ⟶ Z) (g : 
 /-- The kernel of the second projection of the pullback of `f` along `g` is the kernel of `f`. -/
 noncomputable def isLimitKernelForkPullbackSnd {K W Y Z : A} {f : W ⟶ Z} (g : Y ⟶ Z)
     {i : K ⟶ W} {hi : i ≫ f = 0} (hker : IsLimit (KernelFork.ofι i hi)) [Mono i]
-    (j : K ⟶ pullback f g) (hj₁ : j ≫ pullback.fst f g = i)
+    (j : K ⟶ Limits.pullback f g) (hj₁ : j ≫ pullback.fst f g = i)
     (hj₂ : j ≫ pullback.snd f g = 0) : IsLimit (KernelFork.ofι j hj₂) :=
   have : Mono j := mono_of_mono_fac hj₁
   KernelFork.IsLimit.ofι' _ _ fun {_} k hk =>
@@ -483,7 +483,7 @@ is of finite type as soon as the sub-object is: it is an extension of the finite
 that sub-object. -/
 theorem isFiniteType_pullback_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)}
     (hS : S.ShortExact) [S.X₁.IsFiniteType] {I : Type u} [Finite I] (ψ : free I ⟶ S.X₃) :
-    (pullback ψ S.g).IsFiniteType := by
+    (Limits.pullback ψ S.g).IsFiniteType := by
   have hepi : Epi S.g := hS.epi_g
   have hmono : Mono S.f := hS.mono_f
   have hw : (0 : S.X₁ ⟶ free I) ≫ ψ = S.f ≫ S.g := by rw [zero_comp, S.zero]
@@ -632,7 +632,7 @@ theorem isCoherent_X₃_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)} 
   intro U I hI ψ
   have hT := shortExact_over hS U
   have hX₁ : (S.X₁.over U).IsFiniteType := isFiniteType_over_of_isFiniteType U
-  have hQ : (pullback ψ (S.g.over U)).IsFiniteType :=
+  have hQ : (Limits.pullback ψ (S.g.over U)).IsFiniteType :=
     isFiniteType_pullback_of_shortExact hT ψ
   have hj : pullback.lift (kernel.ι ψ) (0 : kernel ψ ⟶ S.X₂.over U) (by simp) ≫
       pullback.snd ψ (S.g.over U) = 0 := pullback.lift_snd _ _ _
@@ -682,7 +682,7 @@ category of all sheaves of modules: they contain the zero object, are closed und
 and are closed under kernels, cokernels and extensions. -/
 @[stacks 01BY "coherent_weak_serre"]
 instance coherentModules_isWeakSerreClass :
-    ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{u} R => IsCoherent M) where
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun M : SheafOfModules.{u} R => IsCoherent M) where
 
 end RingedSpace
 

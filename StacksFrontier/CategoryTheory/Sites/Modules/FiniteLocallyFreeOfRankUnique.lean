@@ -72,7 +72,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}}
   [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -83,9 +83,9 @@ ringed site over which the structure ring is nonzero, such that every covering s
 member of `P` contains an arrow out of a member of `P`. If a sheaf of modules is finite locally
 free of rank `r'` (Stacks 0409) and its restriction to a member `U` of `P` is a coproduct of `r`
 copies of the structure sheaf, then `r = r'`. -/
-theorem IsFiniteLocallyFreeOfRank.eq_of_isColimit_cofan_over
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank.eq_of_isColimit_cofan_over
     {F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} {r r' : ℕ}
-    (h' : IsFiniteLocallyFreeOfRank X F r') (P : X.C → Prop)
+    (h' : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r') (P : X.C → Prop)
     (hP : ∀ U, P U → ∀ S ∈ X.J U, ∃ (W : X.C) (g : W ⟶ U), S g ∧ P W)
     (hnt : ∀ U, P U → Nontrivial (X.O.obj.obj (op U))) {U : X.C} (hU : P U)
     (hfree : ∃ ι : ∀ _ : Fin r, SheafOfModules.unit
@@ -114,9 +114,9 @@ member of `P` contains an arrow out of a member of `P` (for the small étale sit
 the nonempty étale schemes). If a sheaf of modules is finite locally free both of rank `r` and
 of rank `r'` (Stacks 0409) and `P` has a member, then `r = r'`. -/
 @[sga "6 I 6.10" "more general"]
-theorem IsFiniteLocallyFreeOfRank.rank_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank.rank_eq
     {F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} {r r' : ℕ}
-    (h : IsFiniteLocallyFreeOfRank X F r) (h' : IsFiniteLocallyFreeOfRank X F r')
+    (h : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r) (h' : Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X F r')
     (P : X.C → Prop) (hP : ∀ U, P U → ∀ S ∈ X.J U, ∃ (W : X.C) (g : W ⟶ U), S g ∧ P W)
     (hnt : ∀ U, P U → Nontrivial (X.O.obj.obj (op U))) {U : X.C} (hU : P U) : r = r' := by
   obtain ⟨I, V, f, hf, hfree⟩ := h U

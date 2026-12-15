@@ -59,7 +59,7 @@ morphism of its relative spectrum (`Stacks.AffineAlgebraEquivalence.pushforwardA
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.AffineAlgebraEquivalence AlgebraicGeometry.Scheme.QuasicoherentAlgebra
+open Stacks.AffineAlgebraEquivalence _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 
 universe u
 

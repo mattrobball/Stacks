@@ -60,28 +60,30 @@ only then are the two base changes composed. No equality of schemes is transport
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### The two summands of a binary coproduct as an open cover -/
 
 /-- **The two summands of a binary coproduct of schemes are an open cover of it**, in the
 `Bool`-indexed shape that `AlgebraicGeometry.DescentDatum.isEtaleEffective_of_isOpenCover`
 consumes. -/
-theorem iSup_cond_opensRange_coprod_inl_inr (W W' : Scheme.{u}) :
+theorem iSup_cond_opensRange_coprod_inl_inr (W W' : AlgebraicGeometry.Scheme.{u}) :
     (⨆ c : Bool, cond c (coprod.inl : W ⟶ W ⨿ W').opensRange
       (coprod.inr : W' ⟶ W ⨿ W').opensRange) = ⊤ := by
   rw [iSup_bool_eq]
-  exact (isCompl_opensRange_inl_inr W W').sup_eq_top
+  exact (AlgebraicGeometry.isCompl_opensRange_inl_inr W W').sup_eq_top
 
 namespace DescentDatum
 
-variable {S X W W' : Scheme.{u}}
+variable {S X W W' : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Base change to the image of an open immersion of the base -/
 
@@ -90,11 +92,11 @@ base change along the open immersion.** For `j : T ⟶ W` an open immersion and 
 datum based changed along `w` and then restricted to the image of `j` is étale effective exactly
 when the datum based changed along `j ≫ w` is. -/
 theorem isEtaleEffective_changeDatum_opensRange_comp {f : X ⟶ S} (D : DescentDatum f)
-    [Etale D.over.hom] (w : W ⟶ S) {T : Scheme.{u}} (j : T ⟶ W) [IsOpenImmersion j] :
+    [AlgebraicGeometry.Etale D.over.hom] (w : W ⟶ S) {T : AlgebraicGeometry.Scheme.{u}} (j : T ⟶ W) [AlgebraicGeometry.IsOpenImmersion j] :
     ((D.changeDatum w).baseDatum j.opensRange).IsEtaleEffective ↔
       (D.changeDatum (j ≫ w)).IsEtaleEffective := by
   have hj : j.isoOpensRange.hom ≫ j.opensRange.ι ≫ w = j ≫ w := by
-    rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
   exact (isEtaleEffective_changeDatum_comp_iff D).trans
     ((isEtaleEffective_changeDatum_iso_comp_iff D (j.opensRange.ι ≫ w) j.isoOpensRange).symm.trans
       (isEtaleEffective_changeDatum_of_eq D hj))
@@ -108,11 +110,11 @@ base changed datum; over each summand open the base changed datum is the base ch
 original along the corresponding coprojection composed with `coprod.desc a b`, which is the
 corresponding morphism itself. The full faithfulness hypotheses of Tag 0BTM hold because the
 projection of the base changed datum is again surjective and integral. -/
-theorem isEtaleEffective_changeDatum_coprod_desc {f : X ⟶ S} [Surjective f] [IsIntegralHom f]
-    (D : DescentDatum f) [Etale D.over.hom] (a : W ⟶ S) (b : W' ⟶ S)
+theorem isEtaleEffective_changeDatum_coprod_desc {f : X ⟶ S} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
+    (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] (a : W ⟶ S) (b : W' ⟶ S)
     (ha : (D.changeDatum a).IsEtaleEffective) (hb : (D.changeDatum b).IsEtaleEffective) :
     (D.changeDatum (coprod.desc a b)).IsEtaleEffective := by
-  have hff := fun {T : Scheme.{u}} (U : T ⟶ W ⨿ W') ↦
+  have hff := fun {T : AlgebraicGeometry.Scheme.{u}} (U : T ⟶ W ⨿ W') ↦
     fullyFaithful_etaleDescentFunctor_baseChange_of_isIntegralHom
       (pullback.snd f (coprod.desc a b)) U
   refine isEtaleEffective_of_isOpenCover (D.changeDatum (coprod.desc a b))
@@ -131,10 +133,10 @@ out of a binary coproduct gives étale effectivity of the datum itself.** This i
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_changeDatum_coprod_desc` fed into the
 fpqc-locality of étale effectivity in the base,
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_of_isEtaleEffective_changeDatum`. -/
-theorem isEtaleEffective_of_isEtaleEffective_changeDatum_coprod_desc (f : X ⟶ S) [Surjective f]
-    [IsIntegralHom f] (a : W ⟶ S) (b : W' ⟶ S) [Flat (coprod.desc a b)]
-    [Surjective (coprod.desc a b)] [QuasiCompact (coprod.desc a b)] (D : DescentDatum f)
-    [Etale D.over.hom] (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom)
+theorem isEtaleEffective_of_isEtaleEffective_changeDatum_coprod_desc (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.IsIntegralHom f] (a : W ⟶ S) (b : W' ⟶ S) [AlgebraicGeometry.Flat (coprod.desc a b)]
+    [AlgebraicGeometry.Surjective (coprod.desc a b)] [AlgebraicGeometry.QuasiCompact (coprod.desc a b)] (D : DescentDatum f)
+    [AlgebraicGeometry.Etale D.over.hom] (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom)
     (ha : (D.changeDatum a).IsEtaleEffective) (hb : (D.changeDatum b).IsEtaleEffective) :
     D.IsEtaleEffective :=
   isEtaleEffective_of_isEtaleEffective_changeDatum f (coprod.desc a b) D hqc hsep
@@ -145,3 +147,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

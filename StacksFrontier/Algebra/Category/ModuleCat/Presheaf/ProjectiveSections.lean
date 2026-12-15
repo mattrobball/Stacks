@@ -58,11 +58,13 @@ The quasi-isomorphism statements are in the full generality of `PresheafOfModule
 
 @[expose] public section
 
+namespace Stacks
 universe v v₁ u₁ u
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -72,7 +74,7 @@ section Isomorphisms
 is.** -/
 lemma isIso_iff_isIso_app {M N : PresheafOfModules.{v} R} (f : M ⟶ N) :
     IsIso f ↔ ∀ X, IsIso (f.app X) := by
-  refine ⟨fun _ X ↦ inferInstanceAs (IsIso ((evaluation R X).map f)), fun h ↦ ?_⟩
+  refine ⟨fun _ X ↦ inferInstanceAs (IsIso ((_root_.PresheafOfModules.evaluation R X).map f)), fun h ↦ ?_⟩
   refine ⟨⟨{ app := fun X ↦ inv (f.app X)
              naturality := fun {X Y} i ↦ ?_ }, ?_, ?_⟩⟩
   · have := h X
@@ -92,29 +94,29 @@ section Projective
 underlying presheaf of sets of `P`; it is the counit of the adjunction
 `PresheafOfModules.freeAdjunction`, written out. -/
 noncomputable def fromFreeUnderlying (P : PresheafOfModules.{u} R) :
-    freeObj (R := R) (P.presheaf ⋙ forget Ab) ⟶ P :=
-  freeObjDesc (𝟙 (P.presheaf ⋙ forget Ab))
+    _root_.PresheafOfModules.freeObj (R := R) (P.presheaf ⋙ forget Ab) ⟶ P :=
+  _root_.PresheafOfModules.freeObjDesc (𝟙 (P.presheaf ⋙ forget Ab))
 
 /-- **Every presheaf of modules is a quotient of a free one**: the free presheaf of modules on
 the underlying presheaf of sets of `P` maps onto `P`. -/
-instance epi_fromFreeUnderlying (P : PresheafOfModules.{u} R) : Epi P.fromFreeUnderlying :=
-  epi_of_surjective (fun _ x ↦ ⟨ModuleCat.freeMk x, ModuleCat.freeDesc_apply _ x⟩)
+instance epi_fromFreeUnderlying (P : PresheafOfModules.{u} R) : Epi (Stacks.PresheafOfModules.fromFreeUnderlying P) :=
+  _root_.PresheafOfModules.epi_of_surjective (fun _ x ↦ ⟨ModuleCat.freeMk x, ModuleCat.freeDesc_apply _ x⟩)
 
 /-- The sections of the free presheaf of modules on a presheaf of sets form a free, hence
 projective, module over the sections of the presheaf of rings. -/
 instance projective_freeObj_obj (F : Cᵒᵖ ⥤ Type u) (X : Cᵒᵖ) :
-    Projective ((freeObj (R := R) F).obj X) :=
+    Projective ((_root_.PresheafOfModules.freeObj (R := R) F).obj X) :=
   inferInstanceAs (Projective ((ModuleCat.free (R.obj X)).obj (F.obj X)))
 
 /-- **The sections of a projective presheaf of modules are projective**: if `P` is projective in
 `PresheafOfModules R`, then `P.obj X` is a projective object of `ModuleCat (R.obj X)`. -/
 instance categoricalProjective_obj (P : PresheafOfModules.{u} R) [Projective P] (X : Cᵒᵖ) :
     Projective (P.obj X) :=
-  Retract.projective (Y := (freeObj (R := R) (P.presheaf ⋙ forget Ab)).obj X)
-    { i := (Projective.factorThru (𝟙 P) P.fromFreeUnderlying).app X
-      r := P.fromFreeUnderlying.app X
-      retract := congrArg (fun φ ↦ Hom.app φ X)
-        (Projective.factorThru_comp (𝟙 P) P.fromFreeUnderlying) }
+  Retract.projective (Y := (_root_.PresheafOfModules.freeObj (R := R) (P.presheaf ⋙ forget Ab)).obj X)
+    { i := (Projective.factorThru (𝟙 P) (Stacks.PresheafOfModules.fromFreeUnderlying P)).app X
+      r := (Stacks.PresheafOfModules.fromFreeUnderlying P).app X
+      retract := congrArg (fun φ ↦ _root_.PresheafOfModules.Hom.app φ X)
+        (Projective.factorThru_comp (𝟙 P) (Stacks.PresheafOfModules.fromFreeUnderlying P)) }
 
 end Projective
 
@@ -125,12 +127,12 @@ its evaluation at every object is.** -/
 lemma quasiIso_shortComplex_iff_evaluation
     {S₁ S₂ : ShortComplex (PresheafOfModules.{v} R)} (f : S₁ ⟶ S₂) :
     ShortComplex.QuasiIso f ↔
-      ∀ (X : Cᵒᵖ), ShortComplex.QuasiIso ((evaluation.{v} R X).mapShortComplex.map f) :=
+      ∀ (X : Cᵒᵖ), ShortComplex.QuasiIso ((_root_.PresheafOfModules.evaluation.{v} R X).mapShortComplex.map f) :=
   ⟨fun _ _ ↦ inferInstance, fun hf ↦ by
     rw [ShortComplex.quasiIso_iff, isIso_iff_isIso_app]
     exact fun X ↦ ((MorphismProperty.isomorphisms (ModuleCat (R.obj X))).arrow_mk_iso_iff
       (((Functor.mapArrowFunctor _ _).mapIso
-        (ShortComplex.homologyFunctorIso (evaluation.{v} R X))).app (Arrow.mk f))).1
+        (ShortComplex.homologyFunctorIso (_root_.PresheafOfModules.evaluation.{v} R X))).app (Arrow.mk f))).1
           ((ShortComplex.quasiIso_iff _).1 (hf X))⟩
 
 variable {ι : Type*} {c : ComplexShape ι}
@@ -140,7 +142,7 @@ variable {ι : Type*} {c : ComplexShape ι}
 degree `i` exactly when its evaluation at every object is.** -/
 lemma quasiIsoAt_iff_evaluation (f : K₁ ⟶ K₂) (i : ι) :
     QuasiIsoAt f i ↔ ∀ (X : Cᵒᵖ),
-      QuasiIsoAt (((evaluation.{v} R X).mapHomologicalComplex c).map f) i := by
+      QuasiIsoAt (((_root_.PresheafOfModules.evaluation.{v} R X).mapHomologicalComplex c).map f) i := by
   simp only [quasiIsoAt_iff, quasiIso_shortComplex_iff_evaluation]
   rfl
 
@@ -150,10 +152,11 @@ of presheaves of modules which is a quasi-isomorphism over every object of the s
 quasi-isomorphism. -/
 lemma quasiIso_iff_evaluation (f : K₁ ⟶ K₂) :
     QuasiIso f ↔ ∀ (X : Cᵒᵖ),
-      QuasiIso (((evaluation.{v} R X).mapHomologicalComplex c).map f) := by
+      QuasiIso (((_root_.PresheafOfModules.evaluation.{v} R X).mapHomologicalComplex c).map f) := by
   simp only [quasiIso_iff, quasiIsoAt_iff_evaluation]
   tauto
 
 end QuasiIso
 
 end PresheafOfModules
+end Stacks

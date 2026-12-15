@@ -39,16 +39,18 @@ Stacks 03DW, 01XB and 0BKZ enter), and from it:
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every object of the derived category of `𝒪`-modules on the small étale site of `S` is the
 image of a K-injective complex. -/
@@ -82,8 +84,8 @@ theorem isQuasicoherentOnSite_homology_of_qhObjIso
     {I : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ}
     {E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS))}
     (e : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I) ≅ E)
-    (hE : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj E).IsQuasicoherentOnSite) (m : ℤ) :
-    (I.homology m).IsQuasicoherentOnSite :=
+    (hE : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj E))) (m : ℤ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (I.homology m)) :=
   (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (structureSheaf B S hS)).prop_of_iso
     (homologyIsoOfQhObjIso B S hS e m) (hE m)
 
@@ -94,8 +96,8 @@ private theorem isIso_app_of_isKInjective_of_isQuasicoherentOnSite
     {D : Type*} [Category D]
     {F G : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)) ⥤ D} (τ : F ⟶ G)
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj E).IsQuasicoherentOnSite)
-    (h : ∀ I : CochainComplex _ ℤ, I.IsKInjective → (∀ m, (I.homology m).IsQuasicoherentOnSite) →
+    (hE : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj E)))
+    (h : ∀ I : CochainComplex _ ℤ, I.IsKInjective → (∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (I.homology m))) →
       IsIso (τ.app (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I)))) :
     IsIso (τ.app E) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := exists_isKInjective_iso B S hS E
@@ -111,7 +113,7 @@ variable [HasDerivedCategory.{w₁} (SheafOfModules.{u} S.ringCatSheaf)]
 `Rε_*` is an isomorphism at `E`. -/
 theorem isIso_derivedRestrictModuleHomologyComparison_app
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj E).IsQuasicoherentOnSite) (q : ℤ) :
+    (hE : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj E))) (q : ℤ) :
     IsIso ((derivedHomologyComparison (restrictModuleOfSheaf B S hS) (derivedRestrictModule B S hS)
       (derivedRestrictModuleUnit B S hS) (exists_quasiIso_isKInjective B S hS) q).app E) := by
   refine isIso_app_of_isKInjective_of_isQuasicoherentOnSite B S hS _ E hE fun I hI hqc => ?_
@@ -122,7 +124,7 @@ theorem isIso_derivedRestrictModuleHomologyComparison_app
 `H^m(Rε_* E) ≅ ε_* H^m(E)` is quasi-coherent. -/
 theorem isQuasicoherent_homology_derivedRestrictModule
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj E).IsQuasicoherentOnSite) (m : ℤ) :
+    (hE : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj E))) (m : ℤ) :
     ((DerivedCategory.homologyFunctor _ m).obj
       ((derivedRestrictModule B S hS).obj E)).IsQuasicoherent := by
   have := isIso_derivedRestrictModuleHomologyComparison_app B S hS E hE m
@@ -138,10 +140,10 @@ complexes, whose effect on `H^q` is the comparison `H^q(ε_* I) ⟶ ε_* H^q(I)`
 at the quasi-coherent `H^q(I)`. -/
 theorem isIso_derivedAssociatedModuleAdjunction_counit_app
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj E).IsQuasicoherentOnSite) :
+    (hE : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj E))) :
     IsIso ((derivedAssociatedModuleAdjunction B S hS).counit.app E) := by
   refine isIso_app_of_isKInjective_of_isQuasicoherentOnSite B S hS _ E hE fun I hI hqc => ?_
-  let c := (Adjunction.mapHomologicalComplexAdjunction (associatedModuleOfSheafAdjunction B S hS)
+  let c := (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (associatedModuleOfSheafAdjunction B S hS)
     (ComplexShape.up ℤ)).counit.app I
   have hQ : IsIso (DerivedCategory.Q.map c) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso, quasiIso_iff]
@@ -158,12 +160,12 @@ theorem isIso_derivedAssociatedModuleAdjunction_counit_app
     (G₀ := associatedModuleOfSheaf B S hS)
   let := Stacks.Cohomology.SupportedComplexes.isLeftDerivedFunctor_mapDerivedCategory_comp_of_exact
     (G₀ := associatedModuleOfSheaf B S hS) (derivedRestrictModule B S hS)
-  let := Functor.isRightDerivedFunctor_comp_of_coresolutions
+  let := CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) (derivedRestrictModuleUnit B S hS)
     (associatedModuleOfSheaf B S hS).mapDerivedCategory
     (Stacks.Cohomology.SupportedComplexes.exists_quasiIso_qh_map_bijective
       (exists_quasiIso_isKInjective B S hS))
-  have hfac := (Adjunction.mapHomotopyCategoryAdjunction (associatedModuleOfSheafAdjunction B S hS)
+  have hfac := (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (associatedModuleOfSheafAdjunction B S hS)
     (ComplexShape.up ℤ)).derivedε_fac_app (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (associatedModuleOfSheaf B S hS).mapDerivedCategoryFactorsh.hom
     (derivedRestrictModuleUnit B S hS) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)
@@ -179,8 +181,8 @@ theorem isIso_derivedAssociatedModuleAdjunction_unit_app
     (F : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
     (hF : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj F).IsQuasicoherent) :
     IsIso ((derivedAssociatedModuleAdjunction B S hS).unit.app F) := by
-  have hGF : ∀ m, ((DerivedCategory.homologyFunctor _ m).obj
-      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj F)).IsQuasicoherentOnSite :=
+  have hGF : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ m).obj
+      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj F))) :=
     fun m => (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).prop_of_iso
       ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
@@ -223,3 +225,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

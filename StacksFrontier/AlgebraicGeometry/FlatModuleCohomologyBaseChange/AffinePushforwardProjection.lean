@@ -67,7 +67,7 @@ intersections, which are affine as soon as `X` has affine diagonal, and whose co
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
@@ -219,8 +219,8 @@ theorem rightAcyclic_totalCoefficients_pushforward (H : IsPullback g' f' f g)
     [AlgebraicGeometry.IsAffineHom (i ≫ f)]
     (G : SheafOfModules.{u} (structureSheafRing S'.toRingedSpace)) (hG : G.IsQuasicoherent)
     (M : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) (hM : M.IsQuasicoherent) :
-    (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj ((modulePushforward i.toLRSHom.toShHom).obj M)) := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj ((modulePushforward i.toLRSHom.toShHom).obj M))) := by
   obtain ⟨hi', hif'⟩ := isAffineHom_of_stacked H Hi
   have hMk : ((modulePullback k'.toLRSHom.toShHom).obj M).IsQuasicoherent :=
     AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ M
@@ -261,7 +261,7 @@ theorem rightAcyclic_totalCoefficients_pushforward (H : IsPullback g' f' f g)
       @Stacks.AlgebraicGeometry.ProjectionFormula.projectionFormulaIso
         Z' X' i' ((modulePullback k'.toLRSHom.toShHom).obj M)
         ((modulePullback f'.toLRSHom.toShHom).obj G) hpf
-  exact (modulePushforward f'.toLRSHom.toShHom).rightAcyclic.prop_of_iso e.symm
+  exact (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)).prop_of_iso e.symm
     (Stacks.AlgebraicGeometry.RelativeCechAcyclic.rightAcyclic_pushforward_comp i' f' tensorModule)
 
 end Stacked

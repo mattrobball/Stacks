@@ -120,7 +120,7 @@ theorem exists_cycleGroup_finsum (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
 
@@ -199,7 +199,7 @@ end KeyFormulaSituation
 
 section Comparison
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] {k : ℤ}

@@ -72,10 +72,11 @@ complex in degree `a` is the shift by `-a` of the single complex in degree `0`, 
 isomorphism of the single functors, and `F` commutes with shifts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -568,3 +569,4 @@ theorem extremalDegrees_eq_zero_of_iso (X Y : DerivedCategory C) (a b c d : ℤ)
 end StacksDraft.ExtremalDegrees
 
 end
+end Stacks

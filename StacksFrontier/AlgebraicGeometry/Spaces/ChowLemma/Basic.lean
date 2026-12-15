@@ -52,15 +52,17 @@ the lemma itself as propositions, and proves closure properties of the conclusio
 * [Stacks Project, Tag 01VW](https://stacks.math.columbia.edu/tag/01VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- There is an object `X'` of the big fppf site over `S` — that is, a scheme over `S` inside the
 site — and a morphism from the presheaf it represents to `X` which is proper and surjective, such
@@ -75,13 +77,13 @@ fppf site and every algebraic space `X` over `Spec A` whose structure morphism
 `X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))` is separated and of finite type, `X` has a Chow scheme
 cover. -/
 def ChowLemmaForSpaces : Prop :=
-  ∀ (A : CommRingCat.{u}) (hA : B.Contains (Spec A))
-    (X : (BigFppfOver B (Spec A) hA)ᵒᵖ ⥤ Type u),
-    IsAlgebraicSpace B (Spec A) hA X →
+  ∀ (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec A) hA)ᵒᵖ ⥤ Type u),
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec A) hA X →
     ∀ f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))),
-    IsSeparated B (Spec A) hA f →
-    IsFiniteType B (Spec A) hA f →
-    HasChowSchemeCover B (Spec A) hA X
+    IsSeparated B (AlgebraicGeometry.Spec A) hA f →
+    IsFiniteType B (AlgebraicGeometry.Spec A) hA f →
+    HasChowSchemeCover B (AlgebraicGeometry.Spec A) hA X
 
 /-- If `g : Y ⟶ X` is a proper surjective morphism of algebraic spaces over `S` and `Y` has a Chow
 scheme cover, then so does `X`. -/
@@ -141,9 +143,9 @@ theorem exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact [CompactSpa
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (hf : IsQuasiCompact B S hS f) :
     ∃ (W : BigFppfOver B S hS) (c : yoneda.obj W ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf c ∧
         IsEtale B S hS c :=
   (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X hX).1
@@ -152,3 +154,4 @@ theorem exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact [CompactSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

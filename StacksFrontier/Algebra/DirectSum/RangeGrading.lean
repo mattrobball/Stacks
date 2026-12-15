@@ -29,7 +29,9 @@ each piece with the corresponding summand.
 
 @[expose] public section
 
+namespace Stacks
 namespace DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -107,6 +109,7 @@ theorem of_eq_of_heq {i j : ι} {a : V i} {b : V j} (e : i = j) (h : HEq a b) :
 end DirectSum
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -119,3 +122,4 @@ theorem of_sub_smul (i : ι) (a b : V i) (r : R) :
   simp only [← DirectSum.lof_eq_of R, map_sub, map_smul]
 
 end DirectSum
+end Stacks

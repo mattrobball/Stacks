@@ -40,15 +40,17 @@ them is provided by `AlgebraicGeometry.exists_isContained_containing`.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable {B' : BigFppfSite.{u}} (hS' : B'.Contains S)
 
@@ -117,3 +119,4 @@ noncomputable def thickeningQuotientPresentation :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

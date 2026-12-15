@@ -28,24 +28,26 @@ under the closed immersion into one common affine open of `X`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0ECI.** The standing situation for a pushout along a
 closed immersion and an integral morphism. -/
 @[stacks 0ECI]
 structure PushoutAlongClosedImmersionAndIntegralSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The scheme into which the closed immersion maps. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The target of the integral morphism. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The common source of the two morphisms. -/
-  Z : Scheme.{u}
+  Z : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of `X` over `S`. -/
   pX : X ⟶ S
   /-- The structure morphism of `Y` over `S`. -/
@@ -61,12 +63,12 @@ structure PushoutAlongClosedImmersionAndIntegralSituation where
   /-- The morphism `j` is over `S`. -/
   j_over : j ≫ pY = pZ
   /-- The morphism `i` is a closed immersion. -/
-  [isClosedImmersion_i : IsClosedImmersion i]
+  [isClosedImmersion_i : AlgebraicGeometry.IsClosedImmersion i]
   /-- The morphism `j` is integral. -/
-  [isIntegralHom_j : IsIntegralHom j]
+  [isIntegralHom_j : AlgebraicGeometry.IsIntegralHom j]
   /-- Each fibre of `j` maps under `i` into a common affine open of `X`. -/
   fiber_preimage_subset_affine :
-    ∀ y : Y, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ z : Z, j z = y → i z ∈ U
+    ∀ y : Y, ∃ U : X.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ z : Z, j z = y → i z ∈ U
 
 namespace PushoutAlongClosedImmersionAndIntegralSituation
 
@@ -75,3 +77,4 @@ attribute [instance] isClosedImmersion_i isIntegralHom_j
 end PushoutAlongClosedImmersionAndIntegralSituation
 
 end AlgebraicGeometry
+end Stacks

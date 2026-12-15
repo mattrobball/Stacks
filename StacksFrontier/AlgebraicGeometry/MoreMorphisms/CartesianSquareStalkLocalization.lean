@@ -130,10 +130,11 @@ the other matches the shape of `stalk_isLocalization_of_isPullback` above.  The 
   naive cotangent complex, which consumes this statement at every point of `X'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
+open _root_.AlgebraicGeometry
 open Stacks.SheafOfModules (ringedSpaceStructureMap inverseImageBaseRing inverseImageMiddleRing
   inverseImageFirstRingMap)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf)
@@ -325,7 +326,7 @@ theorem exists_isLocalization_of_source_ringEquiv {T T' S : Type*} [CommRing T] 
 
 section Naturality
 
-open TopCat.Presheaf
+open _root_.TopCat.Presheaf
 
 -- as in `StacksFrontier.AlgebraicGeometry.SheafifyStalk.Basic`: `TopCat.Presheaf.stalk` is a `def`,
 -- so the domain of the stalk comparison and the stalk functor applied to the inverse image are
@@ -583,3 +584,4 @@ end InverseImage
 end AlgebraicGeometry.BaseChangeStalk
 
 end
+end Stacks

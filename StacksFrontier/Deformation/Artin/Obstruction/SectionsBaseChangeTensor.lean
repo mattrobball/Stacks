@@ -51,9 +51,10 @@ the term formed over the base `A`.
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -95,7 +96,7 @@ def baseChangeSheafIso :
 def tildePushforwardIso (M : ModuleCat.{u} A) :
     (Scheme.Modules.pushforward (Spec.map φ)).obj ((tilde.functor A).obj M) ≅
       (tilde.functor A').obj ((ModuleCat.restrictScalars φ.hom).obj M) :=
-  (pushforwardTildeIso A' A φ).app M
+  (AlgebraicGeometry.pushforwardTildeIso A' A φ).app M
 
 /-- Affine base change at the base-change square, `π_{A'}^* (Spec φ)_* N ≅ i_* π_A^* N`, for a
 quasi-coherent `N`. -/
@@ -113,17 +114,17 @@ def affineBaseChangeIso (N : (Spec A).Modules) [N.IsQuasicoherent] :
 `i_*G ⊗ 𝓕_{A'} ≅ i_*(G ⊗ i^*𝓕_{A'})`. -/
 def immersionProjectionFormulaIso
     (hi : IsClosedImmersion (baseChangeMap q (quotHom φ t)))
-    (G : (pullback (quotOver φ t).hom q).Modules) :
+    (G : (Limits.pullback (quotOver φ t).hom q).Modules) :
     letI := hi
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(((pullback (Over.mk t).hom q).toRingedSpace)).presheaf,
-        (((pullback (Over.mk t).hom q).toRingedSpace)).IsSheaf⟩))).obj
+      ⟨(((Limits.pullback (Over.mk t).hom q).toRingedSpace)).presheaf,
+        (((Limits.pullback (Over.mk t).hom q).toRingedSpace)).IsSheaf⟩))).obj
         ((Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).obj G,
           (Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕) ≅
       (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).obj
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨(((pullback (quotOver φ t).hom q).toRingedSpace)).presheaf,
-            (((pullback (quotOver φ t).hom q).toRingedSpace)).IsSheaf⟩))).obj
+          ⟨(((Limits.pullback (quotOver φ t).hom q).toRingedSpace)).presheaf,
+            (((Limits.pullback (quotOver φ t).hom q).toRingedSpace)).IsSheaf⟩))).obj
           (G, (Scheme.Modules.pullback (baseChangeMap q (quotHom φ t))).obj
             ((Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕))) :=
   letI := hi
@@ -149,8 +150,8 @@ def Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso
   letI := hi
   eqToIso (tensorSheafFunctor_obj_eq (pullback.fst (Over.mk t).hom q) _ _) ≪≫
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨(((pullback (Over.mk t).hom q).toRingedSpace)).presheaf,
-        (((pullback (Over.mk t).hom q).toRingedSpace)).IsSheaf⟩))).mapIso
+      ⟨(((Limits.pullback (Over.mk t).hom q).toRingedSpace)).presheaf,
+        (((Limits.pullback (Over.mk t).hom q).toRingedSpace)).IsSheaf⟩))).mapIso
       (Iso.prod ((Scheme.Modules.pullback (pullback.fst (Over.mk t).hom q)).mapIso
           (tildePushforwardIso φ M).symm ≪≫
         affineBaseChangeIso φ t q ((tilde.functor A).obj M)) (Iso.refl _)) ≪≫
@@ -158,8 +159,8 @@ def Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso
       (pullback.fst (quotOver φ t).hom q)).obj ((tilde.functor A).obj M)) ≪≫
     (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).mapIso
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨(((pullback (quotOver φ t).hom q).toRingedSpace)).presheaf,
-          (((pullback (quotOver φ t).hom q).toRingedSpace)).IsSheaf⟩))).mapIso
+        ⟨(((Limits.pullback (quotOver φ t).hom q).toRingedSpace)).presheaf,
+          (((Limits.pullback (quotOver φ t).hom q).toRingedSpace)).IsSheaf⟩))).mapIso
         (Iso.prod (Iso.refl _) (baseChangeSheafIso φ t q 𝓕))) ≪≫
     (Scheme.Modules.pushforward (baseChangeMap q (quotHom φ t))).mapIso
       (eqToIso (tensorSheafFunctor_obj_eq (pullback.fst (quotOver φ t).hom q) _ M)).symm
@@ -169,3 +170,4 @@ end BaseChangeTensor
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

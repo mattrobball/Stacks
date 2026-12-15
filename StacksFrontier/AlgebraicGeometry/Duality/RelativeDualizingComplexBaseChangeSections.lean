@@ -25,10 +25,11 @@ relative dualizing complex for `R → A`, then `RΓ(X', L(g')^*K)` is one for `R
 * `AlgebraicGeometry.Scheme.Hom.DiagonalOpen.nonempty_diagonalExactSupport_baseChange_iso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open CochainComplex.DerivedExtensionScalars
 
@@ -38,20 +39,21 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The base change of a flat, locally of finite presentation morphism is again one. -/
-private theorem flat_and_locallyOfFinitePresentation_of_isPullback {X S S' X' : Scheme.{u}}
-    {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (hpb : IsPullback g' f' f g) [Flat f]
-    [LocallyOfFinitePresentation f] : Flat f' ∧ LocallyOfFinitePresentation f' :=
-  ⟨MorphismProperty.of_isPullback (P := @Flat) hpb ‹_›,
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb ‹_›⟩
+private theorem flat_and_locallyOfFinitePresentation_of_isPullback {X S S' X' : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] : AlgebraicGeometry.Flat f' ∧ AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+  ⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb ‹_›,
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb ‹_›⟩
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  (hpb : IsPullback g' f' f g) [IsAffine X] [IsAffine S] [IsAffine S']
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  (hpb : IsPullback g' f' f g) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
 
 include hpb in
 /-- The base change `X'` of the affine scheme `X` along a morphism of affine schemes is affine. -/
-theorem isAffine_of_isPullback : IsAffine X' := .of_isPullback hpb
+theorem isAffine_of_isPullback : AlgebraicGeometry.IsAffine X' := .of_isPullback hpb
 
 include hpb in
 /-- The pushout square of global sections, with the structure maps `f.appLE ⊤ ⊤`. -/
@@ -66,7 +68,7 @@ theorem isPushout_appLE_of_isPullback :
   have h₁ : CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)) = f.appTop := appLE_top_top f le_top
   have h₂ : CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(S', ⊤)) = g.appTop := appLE_top_top g le_top
   rw [h₁, h₂]
-  exact isPushout_appTop_of_isPullback hpb
+  exact AlgebraicGeometry.isPushout_appTop_of_isPullback hpb
 
 include hpb in
 /-- **`A ⊗_R R' ≅ Γ(X', ⊤)`** as rings: both are the pushout of `R ⟶ A` and `R ⟶ R'`. -/
@@ -139,13 +141,13 @@ theorem nonempty_derivedSections_baseChange_iso (K : DerivedCategory X.Modules)
   obtain ⟨eK'⟩ := nonempty_derivedPullback_isoSpec_inv_iso _ hK'
   let c : (derivedPullback X'.isoSpec.inv.toLRSHom.toShHom).obj
       (DiagonalOpen.baseChangeComplex g' K) ≅
-      (tilde.functor Γ(X', ⊤)).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor Γ(X', ⊤)).mapDerivedCategory.obj
         ((totalDerivedExtensionScalars.{u, u, u} g'.appTop.hom).functor.obj
           ((derivedSectionsUnbounded X ⊤).obj K)) :=
     Scheme.derivedPullbackCompObj X'.isoSpec.inv g' K ≪≫
-      Scheme.derivedPullbackCongrObj (Scheme.isoSpec_inv_naturality g').symm K ≪≫
-      (Scheme.derivedPullbackCompObj (Spec.map g'.appTop) X.isoSpec.inv K).symm ≪≫
-      (derivedPullback (Spec.map g'.appTop).toLRSHom.toShHom).mapIso eK ≪≫
+      Scheme.derivedPullbackCongrObj (AlgebraicGeometry.Scheme.isoSpec_inv_naturality g').symm K ≪≫
+      (Scheme.derivedPullbackCompObj (AlgebraicGeometry.Spec.map g'.appTop) X.isoSpec.inv K).symm ≪≫
+      (derivedPullback (AlgebraicGeometry.Spec.map g'.appTop).toLRSHom.toShHom).mapIso eK ≪≫
       (StandardModel.affinePullbackComparison Γ(X, ⊤) Γ(X', ⊤) g'.appTop).app
         ((derivedSectionsUnbounded X ⊤).obj K)
   exact ⟨(StandardModel.mapDerivedCategoryFullyFaithful Γ(X', ⊤)).preimageIso (eK'.symm ≪≫ c)⟩
@@ -153,23 +155,23 @@ theorem nonempty_derivedSections_baseChange_iso (K : DerivedCategory X.Modules)
 include hpb in
 /-- **Stacks 0E2F (2) read on `Γ(X', ⊤)`.** If `K_A` is a relative dualizing complex for
 `Γ(S, ⊤) → Γ(X, ⊤)`, then `K_A ⊗ᴸ_A Γ(X', ⊤)` is one for `Γ(S', ⊤) → Γ(X', ⊤)`. -/
-theorem isRelativeDualizingComplex_baseChange_sections [Flat f] [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_baseChange_sections [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (KA : DerivedCategory (ModuleCat.{u} Γ(X, ⊤)))
     (hKA : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
       letI : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-        moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       letI : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-        algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       Dualizing.IsRelativeDualizingComplex Γ(S, ⊤) Γ(X, ⊤) KA) :
     haveI := isAffine_of_isPullback hpb
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-    haveI : LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback
-      (P := @LocallyOfFinitePresentation) hpb (inferInstance : LocallyOfFinitePresentation f)
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' := MorphismProperty.of_isPullback
+      (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
     letI : Algebra Γ(S', ⊤) Γ(X', ⊤) := (f'.appLE ⊤ ⊤ le_top).hom.toAlgebra
     letI : Module.Flat Γ(S', ⊤) Γ(X', ⊤) :=
-      moduleFlat_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+      moduleFlat_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
     letI : Algebra.FinitePresentation Γ(S', ⊤) Γ(X', ⊤) :=
-      algebraFinitePresentation_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+      algebraFinitePresentation_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
     Dualizing.IsRelativeDualizingComplex Γ(S', ⊤) Γ(X', ⊤)
       ((totalDerivedExtensionScalars.{u, u, u} g'.appTop.hom).functor.obj KA) := by
   have := isAffine_of_isPullback hpb
@@ -178,13 +180,13 @@ theorem isRelativeDualizingComplex_baseChange_sections [Flat f] [LocallyOfFinite
   let := affineSectionsAlgebra g
   let := affineSectionsAlgebra f'
   let : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-    moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   let : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-    algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   let : Module.Flat Γ(S', ⊤) Γ(X', ⊤) :=
-    moduleFlat_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+    moduleFlat_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
   let : Algebra.FinitePresentation Γ(S', ⊤) Γ(X', ⊤) :=
-    algebraFinitePresentation_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+    algebraFinitePresentation_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
   let : Module.Flat Γ(S', ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)) :=
     Dualizing.flat_baseChange Γ(S, ⊤) Γ(X, ⊤) Γ(S', ⊤)
   let : Algebra.FinitePresentation Γ(S', ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)) :=
@@ -211,16 +213,16 @@ theorem isRelativeDualizingComplex_baseChange_sections [Flat f] [LocallyOfFinite
 include hpb in
 /-- **`R ℰom(𝒪_{X'}, L pr₁^*L(g')^*K|_{W'}) ≅ 𝒪_{X'}[0]`** on every diagonal open `W'` of `f'`,
 when `RΓ(X, K)` is a relative dualizing complex for `Γ(S, ⊤) → Γ(X, ⊤)`. -/
-theorem DiagonalOpen.nonempty_diagonalExactSupport_baseChange_iso [Flat f]
-    [LocallyOfFinitePresentation f] (D' : DiagonalOpen f') (K : DerivedCategory X.Modules)
+theorem DiagonalOpen.nonempty_diagonalExactSupport_baseChange_iso [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (D' : DiagonalOpen f') (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
     (hK' : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X'.Modules i).obj
       (DiagonalOpen.baseChangeComplex g' K)).IsQuasicoherent)
     (hKA : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
       letI : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-        moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       letI : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-        algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       Dualizing.IsRelativeDualizingComplex Γ(S, ⊤) Γ(X, ⊤) ((derivedSectionsUnbounded X ⊤).obj K)) :
     Nonempty (D'.diagonalExactSupport (DiagonalOpen.baseChangeComplex g' K) ≅
       structureSingle X') := by
@@ -230,13 +232,14 @@ theorem DiagonalOpen.nonempty_diagonalExactSupport_baseChange_iso [Flat f]
   have hR := isRelativeDualizingComplex_baseChange_sections hpb _ hKA
   let : Algebra Γ(S', ⊤) Γ(X', ⊤) := (f'.appLE ⊤ ⊤ le_top).hom.toAlgebra
   let : Module.Flat Γ(S', ⊤) Γ(X', ⊤) :=
-    moduleFlat_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+    moduleFlat_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
   let : Algebra.FinitePresentation Γ(S', ⊤) Γ(X', ⊤) :=
-    algebraFinitePresentation_appLE f' (isAffineOpen_top S') (isAffineOpen_top X') le_top rfl
+    algebraFinitePresentation_appLE f' (AlgebraicGeometry.isAffineOpen_top S') (AlgebraicGeometry.isAffineOpen_top X') le_top rfl
   have hR' := Dualizing.isRelativeDualizingComplex_of_iso _ _ hR eΓ.symm
-  exact D'.nonempty_diagonalExactSupport_iso_of_top (isAffineOpen_top X') (isAffineOpen_top S')
+  exact D'.nonempty_diagonalExactSupport_iso_of_top (AlgebraicGeometry.isAffineOpen_top X') (AlgebraicGeometry.isAffineOpen_top S')
     le_top rfl _ hK' hR'
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

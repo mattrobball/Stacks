@@ -68,9 +68,9 @@ abbrev coh (X : Scheme.{u}) (p : ℕ) : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) :
 
 /-- **A global function acts on cohomology through its action on the module.** -/
 theorem rightDerived_map_globalSmul (a : Γ(X, ⊤)) (M : X.Modules) (p : ℕ)
-    (x : ↥((coh X p).obj M)) : ((coh X p).map (globalSmul a M)).hom x = a • x := by
-  have h : (coh X p).map (globalSmul a M) = a • 𝟙 _ := by
-    rw [globalSmul_eq_smul_id, CategoryTheory.Functor.map_smul]
+    (x : ↥((coh X p).obj M)) : ((coh X p).map (AlgebraicGeometry.globalSmul a M)).hom x = a • x := by
+  have h : (coh X p).map (AlgebraicGeometry.globalSmul a M) = a • 𝟙 _ := by
+    rw [AlgebraicGeometry.globalSmul_eq_smul_id, CategoryTheory.Functor.map_smul]
     exact congrArg (a • ·) (CategoryTheory.Functor.map_id _ M)
   rw [h]
   rfl
@@ -132,10 +132,10 @@ private theorem isQuasicoherent_toSheafOfModules_idealPowerMultiple (n : ℕ) [F
 generators of `ℐ`.** -/
 theorem exists_eq_sum_smul_of_drop_eq_zero [F.IsQuasicoherent] {r : ℕ} (a : Fin r → Γ(X, ⊤))
     (hgen : ∀ U : X.affineOpens,
-      I.ideal U ≤ Ideal.span (Set.range fun i => restrictTop (a i) U.val))
+      I.ideal U ≤ Ideal.span (Set.range fun i => AlgebraicGeometry.restrictTop (a i) U.val))
     {k : ℕ} (hk : 1 ≤ k) (U : X.affineOpens) (t : Γ(idealPowerQuotient I k F, U.val))
     (ht : (idealPowerQuotientDrop I hk F).app U.val t = 0) :
-    ∃ c : Fin r → Γ(idealPowerQuotient I k F, U.val), t = ∑ i, restrictTop (a i) U.val • c i := by
+    ∃ c : Fin r → Γ(idealPowerQuotient I k F, U.val), t = ∑ i, AlgebraicGeometry.restrictTop (a i) U.val • c i := by
   have := isQuasicoherent_toSheafOfModules_idealPowerMultiple I F k
   obtain ⟨s, rfl⟩ : ∃ s : Γ(F, U.val), (quotπ I F k).app U.val s = t :=
     Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen X (quotπ I F k) U.val U.property t
@@ -163,10 +163,10 @@ by global functions `a₁, …, a_r` which kill `ℱ / ℐ ℱ` and whose ideal 
 theorem surjective_rightDerived_zero_map_idealPowerQuotientDrop [F.IsQuasicoherent]
     {r : ℕ} (a : Fin r → Γ(X, ⊤))
     (hgen : ∀ U : X.affineOpens,
-      I.ideal U ≤ Ideal.span (Set.range fun i => restrictTop (a i) U.val))
-    (hkill₁ : ∀ i, globalSmul (a i) (idealPowerQuotient I 1 F) = 0)
+      I.ideal U ≤ Ideal.span (Set.range fun i => AlgebraicGeometry.restrictTop (a i) U.val))
+    (hkill₁ : ∀ i, AlgebraicGeometry.globalSmul (a i) (idealPowerQuotient I 1 F) = 0)
     {k : ℕ} (hk : 1 ≤ k)
-    (hkill : ∀ x ∈ Ideal.span (Set.range a) ^ k, globalSmul x (idealPowerQuotient I k F) = 0)
+    (hkill : ∀ x ∈ Ideal.span (Set.range a) ^ k, AlgebraicGeometry.globalSmul x (idealPowerQuotient I k F) = 0)
     (h2 : ∀ (K : X.Modules) (ι : K ⟶ ⨁ fun _ : Fin r => idealPowerQuotient I k F), Mono ι →
       IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 2).obj K))
     (h1 : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived 1).obj
@@ -186,10 +186,10 @@ theorem surjective_rightDerived_zero_map_idealPowerQuotientDrop [F.IsQuasicohere
   let S₁ := ShortComplex.mk (kernel.ι d) d (kernel.condition d)
   have hS₁ : S₁.ShortExact := { exact := ShortComplex.exact_kernel d }
   -- Multiplication by the generators.
-  let Φ : (⨁ fun _ : Fin r => Qk) ⟶ Qk := biproduct.desc fun i => globalSmul (a i) Qk
+  let Φ : (⨁ fun _ : Fin r => Qk) ⟶ Qk := biproduct.desc fun i => AlgebraicGeometry.globalSmul (a i) Qk
   have hΦd : Φ ≫ d = 0 := by
     refine biproduct.hom_ext' _ _ fun i => ?_
-    rw [biproduct.ι_desc_assoc, comp_zero, ← comp_globalSmul, hkill₁, comp_zero]
+    rw [biproduct.ι_desc_assoc, comp_zero, ← AlgebraicGeometry.comp_globalSmul, hkill₁, comp_zero]
   let Φ' : (⨁ fun _ : Fin r => Qk) ⟶ kernel d := kernel.lift d Φ hΦd
   have hΦ' : Φ' ≫ kernel.ι d = Φ := kernel.lift_ι d Φ hΦd
   -- `Φ'` is onto `𝒩`, checked on the sections over affine opens.
@@ -206,7 +206,7 @@ theorem surjective_rightDerived_zero_map_idealPowerQuotientDrop [F.IsQuasicohere
     refine Stacks.AlgebraicGeometry.QcohLimits.injective_app_kernel_ι d V ?_
     rw [← comp_app_apply, hΦ', hc, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← comp_app_apply, biproduct.ι_desc, globalSmul_app]
+    rw [← comp_app_apply, biproduct.ι_desc, AlgebraicGeometry.globalSmul_app]
   -- The short exact sequence `0 ⟶ 𝒦 ⟶ ℱ_k ^{⊕ r} ⟶ 𝒩 ⟶ 0`.
   let S₂ := ShortComplex.mk (kernel.ι Φ') Φ' (kernel.condition Φ')
   have hS₂ : S₂.ShortExact := { exact := ShortComplex.exact_kernel Φ' }

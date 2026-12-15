@@ -50,9 +50,10 @@ to normalise them first.
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category
+open _root_.CategoryTheory CategoryTheory.Category
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -148,3 +149,4 @@ theorem mateEquiv_conj_vertical {G' : A ⥤ C} {H' : B ⥤ D} (adj₁ : L₁ ⊣
 end CategoryTheory
 
 end
+end Stacks

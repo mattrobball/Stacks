@@ -169,7 +169,7 @@ def compComparison (αF : Ft ⋙ Q₂ ⟶ Q₁ ⋙ RF) (αG : Gt ⋙ Q₃ ⟶ Q�
     (αP : Pt ⋙ Q₃ ⟶ Q₁ ⋙ RP) (d : Ft ⋙ Gt ≅ Pt) [RP.IsRightDerivedFunctor αP W₁] :
     RP ⟶ RF ⋙ RG :=
   RP.rightDerivedDesc αP W₁ (RF ⋙ RG)
-    (Functor.whiskerRight d.inv Q₃ ≫ Functor.rightDerivedCompUnit αF αG)
+    (Functor.whiskerRight d.inv Q₃ ≫ CategoryTheory.Functor.rightDerivedCompUnit αF αG)
 
 /-- The comparison `RP ⟶ RF ⋙ RG`, precomposed with the unit of `RP`, is
 `Pt X ≅ Gt (Ft X) ⟶ RG (Ft X) ⟶ RG (RF X)`. -/
@@ -179,8 +179,8 @@ lemma compComparison_fac_app (αF : Ft ⋙ Q₂ ⟶ Q₁ ⋙ RF) (αG : Gt ⋙ Q
     αP.app X ≫ (compComparison W₁ αF αG αP d).app (Q₁.obj X) =
       Q₃.map (d.inv.app X) ≫ αG.app (Ft.obj X) ≫ RG.map (αF.app X) := by
   have h := RP.rightDerived_fac_app αP W₁ (RF ⋙ RG)
-    (Functor.whiskerRight d.inv Q₃ ≫ Functor.rightDerivedCompUnit αF αG) X
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.rightDerivedCompUnit_app] at h
+    (Functor.whiskerRight d.inv Q₃ ≫ CategoryTheory.Functor.rightDerivedCompUnit αF αG) X
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, CategoryTheory.Functor.rightDerivedCompUnit_app] at h
   exact h
 
 end Comparison
@@ -416,7 +416,7 @@ lemma homotopySquareIso_hom_app (e : F' ⋙ L ≅ K ⋙ F) (X : HomotopyCategory
   simp only [Iso.refl_inv, NatTrans.mapHomologicalComplex_id, NatTrans.id_app,
     CategoryTheory.Functor.map_id] at h'
   simp only [homotopySquareIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    mapHomotopyCategoryCompIso_hom_app, h']
+    CategoryTheory.mapHomotopyCategoryCompIso_hom_app, h']
   exact Category.comp_id _
 
 variable {G' : C₃ ⥤ C₅} {G : C₄ ⥤ C₆} {M : C₅ ⥤ C₆} {P' : C₁ ⥤ C₅} {P : C₂ ⥤ C₆}
@@ -435,7 +435,7 @@ lemma homotopySquareIso_vertical_paste (e₁ : F' ⋙ L ≅ K ⋙ F) (e₂ : G' 
         (G.mapHomotopyCategory c).map ((homotopySquareIso c e₁).hom.app X) ≫
         (Functor.mapHomotopyCategoryCompIso d c).hom.app ((K.mapHomotopyCategory c).obj X) := by
   obtain ⟨X, rfl⟩ := HomotopyCategory.quotient_obj_surjective X
-  simp only [homotopySquareIso_hom_app, mapHomotopyCategoryCompIso_hom_app,
+  simp only [homotopySquareIso_hom_app, CategoryTheory.mapHomotopyCategoryCompIso_hom_app,
     HomotopyCategory.quotient_obj_as]
   change (HomotopyCategory.quotient C₆ c).map ((M.mapHomologicalComplex c).map
         ((NatTrans.mapHomologicalComplex d'.hom c).app X)) ≫

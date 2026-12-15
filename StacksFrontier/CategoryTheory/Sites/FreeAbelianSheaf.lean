@@ -31,11 +31,13 @@ sheaf on the representable presheaf `h_X` is written `ℤ_X^♯`.
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 open CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -65,3 +67,4 @@ noncomputable abbrev freeAbelianSheafYoneda [HasWeakSheafify J AddCommGrpCat.{v}
   freeAbelianSheafObj J (yoneda.obj X)
 
 end CategoryTheory.Presheaf
+end Stacks

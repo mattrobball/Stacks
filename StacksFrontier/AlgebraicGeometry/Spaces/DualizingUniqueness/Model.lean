@@ -15,13 +15,15 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleLocallyRinged
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 04KH on the equi-universe model**: the model of the small étale ringed site of an
@@ -37,3 +39,4 @@ theorem smallEtaleModelRingedSite_isLocallyRinged :
     (smallEtaleRingedSite_isLocallyRinged B S hS F hF)
 
 end AlgebraicGeometry.Space
+end Stacks

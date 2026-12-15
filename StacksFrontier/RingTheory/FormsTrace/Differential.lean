@@ -98,11 +98,11 @@ def DegreeOneD (Θ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄ℤ] →ₗ[A] ⋀[A]^p Ω[A�
 theorem IsFormsTrace.deRhamDifferential_smul_formsMap
     {Θ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄ℤ] →ₗ[A] ⋀[A]^p Ω[A⁄ℤ]} (hΘ : IsFormsTrace A B Θ)
     (hW : IsWedgeLinear A B Θ) (h1 : DegreeOneD Θ) (p : ℕ) (b : B) (ω : ⋀[A]^p Ω[A⁄ℤ]) :
-    Θ (p + 1) (deRhamDifferential p (b • formsMap A B p ω)) =
-      deRhamDifferential p (Θ p (b • formsMap A B p ω)) := by
-  rw [hΘ, deRhamDifferential_smul (A := ℤ), map_add,
+    Θ (p + 1) (KaehlerDifferential.deRhamDifferential p (b • formsMap A B p ω)) =
+      KaehlerDifferential.deRhamDifferential p (Θ p (b • formsMap A B p ω)) := by
+  rw [hΘ, KaehlerDifferential.deRhamDifferential_smul (A := ℤ), map_add,
     IsWedgeLinear.apply_wedgeLeft_D_formsMap hW (h1 b), ← formsMap_deRhamDifferential, hΘ,
-    deRhamDifferential_smul (A := ℤ)]
+    KaehlerDifferential.deRhamDifferential_smul (A := ℤ)]
 
 /-- Given the degree-one instance `Θ¹(d b) = d Trace(b)` and wedge-linearity, `Θ` commutes with
 `d` on combinations of pulled back forms. -/
@@ -110,7 +110,7 @@ theorem IsFormsTrace.deRhamDifferential_of_mem_pulledBackSpan
     {Θ : ∀ p : ℕ, ⋀[B]^p Ω[B⁄ℤ] →ₗ[A] ⋀[A]^p Ω[A⁄ℤ]} (hΘ : IsFormsTrace A B Θ)
     (hW : IsWedgeLinear A B Θ) (h1 : DegreeOneD Θ)
     {p : ℕ} {x : ⋀[B]^p Ω[B⁄ℤ]} (hx : x ∈ pulledBackSpan A B p) :
-    Θ (p + 1) (deRhamDifferential p x) = deRhamDifferential p (Θ p x) := by
+    Θ (p + 1) (KaehlerDifferential.deRhamDifferential p x) = KaehlerDifferential.deRhamDifferential p (Θ p x) := by
   obtain ⟨c, rfl⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hx
   rw [map_finsuppSum, map_finsuppSum, map_finsuppSum, map_finsuppSum]
   exact Finsupp.sum_congr fun ω _ => hΘ.deRhamDifferential_smul_formsMap hW h1 p _ ω
@@ -125,9 +125,9 @@ theorem IsFormsTrace.commutesWithD_of_isNiceElement {h : A} (hh : IsNiceElement 
   set a : A := (h ^ N) ^ p
   have key := hΘ.deRhamDifferential_of_mem_pulledBackSpan hW h1 (hN p η)
   have hsmul : a • η = algebraMap A B a • η := (algebraMap_smul B a η).symm
-  rw [hsmul, deRhamDifferential_smul (A := ℤ), map_add, ← KaehlerDifferential.map_D ℤ ℤ A B,
+  rw [hsmul, KaehlerDifferential.deRhamDifferential_smul (A := ℤ), map_add, ← KaehlerDifferential.map_D ℤ ℤ A B,
     hW.apply_wedgeLeft_map, algebraMap_smul, map_smul, ← hsmul, map_smul,
-    deRhamDifferential_smul (A := ℤ)] at key
+    KaehlerDifferential.deRhamDifferential_smul (A := ℤ)] at key
   refine (hh.regular (p + 1)).pow (N * p) ?_
   change h ^ (N * p) • _ = h ^ (N * p) • _
   rw [pow_mul]

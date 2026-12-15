@@ -102,9 +102,10 @@ subset of `𝐏(V)` being the cone over its image.
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -240,7 +241,7 @@ Taking `j` the factorization of a closed immersion `X ⟶ 𝐏(V)` and `I` the i
 case `j = 𝟙` is `Stacks.IdealSheaf.closureIdeal_comap`. -/
 public theorem comap_closureIdeal_projection_comp (W : Submodule k V) {X : Scheme.{u}}
     (j : X ⟶ (projectionDomain k V W).toScheme)
-    (I : (projectionDomain k V W).toScheme.IdealSheafData) [IsReduced I.subscheme] :
+    (I : (projectionDomain k V W).toScheme.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     (Stacks.IdealSheaf.closureIdeal (projectionDomain k V W).ι I).comap
         (j ≫ (projectionDomain k V W).ι) = I.comap j := by
   rw [Scheme.IdealSheafData.comap_comp,
@@ -296,3 +297,4 @@ public theorem projectionCone_eq_projectionPreimage (p : projectiveSpaceOfModule
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

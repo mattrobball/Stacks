@@ -105,11 +105,11 @@ def unliftCochainComp {q : ℕ} (c : Cochain (liftIndexFamily.{s} Y) P q)
 
 /-- A Čech cochain for the family, read as a Čech cochain for the lifted family. -/
 def liftCochain {q : ℕ} (c : Cochain Y P q) : Cochain (liftIndexFamily.{s} Y) P q :=
-  mk (liftIndexFamily.{s} Y) P (liftCochainComp Y P c)
+  BasisCycles.mk (liftIndexFamily.{s} Y) P (liftCochainComp Y P c)
 
 /-- A Čech cochain for the lifted family, read as a Čech cochain for the family. -/
 def unliftCochain {q : ℕ} (c : Cochain (liftIndexFamily.{s} Y) P q) : Cochain Y P q :=
-  mk Y P (unliftCochainComp Y P c)
+  BasisCycles.mk Y P (unliftCochainComp Y P c)
 
 /-- The components of a lifted cochain. -/
 @[simp]

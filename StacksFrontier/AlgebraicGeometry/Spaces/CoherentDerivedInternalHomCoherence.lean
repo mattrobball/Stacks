@@ -164,25 +164,25 @@ This is `Stacks.SheafOfModules.isFiniteType_kerObj_cokernelπ` with the universe
 sections independent of the universe of the sections of the sheaf of rings. -/
 public theorem isFiniteType_kerObj_cokernelπ' {M N : SheafOfModules.{m} R} (φ : M ⟶ N)
     (hM : PresheafOfModules.IsFiniteType J M.val) :
-    PresheafOfModules.IsFiniteType J (_root_.SheafOfModules.kerObj (cokernel.π φ)).val := by
-  let e : _root_.SheafOfModules.kerObj (cokernel.π φ) ≅ kernel (cokernel.π φ) :=
-    (_root_.SheafOfModules.kerIsLimit (cokernel.π φ)).conePointUniqueUpToIso
+    PresheafOfModules.IsFiniteType J (kerObj (cokernel.π φ)).val := by
+  let e : kerObj (cokernel.π φ) ≅ kernel (cokernel.π φ) :=
+    (kerIsLimit (cokernel.π φ)).conePointUniqueUpToIso
       (limit.isLimit (parallelPair (cokernel.π φ) 0))
-  have hι : e.hom ≫ kernel.ι (cokernel.π φ) = _root_.SheafOfModules.kerIota (cokernel.π φ) :=
+  have hι : e.hom ≫ kernel.ι (cokernel.π φ) = kerIota (cokernel.π φ) :=
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
-  have hfac : _root_.SheafOfModules.kerLift φ (cokernel.condition φ) ≫ e.hom
+  have hfac : kerLift φ (cokernel.condition φ) ≫ e.hom
       = Abelian.factorThruImage φ := by
     rw [← cancel_mono (kernel.ι (cokernel.π φ)), Category.assoc, hι,
-      _root_.SheafOfModules.kerLift_comp, kernel.lift_ι]
-  have hepi : Epi (_root_.SheafOfModules.kerLift φ (cokernel.condition φ)) := by
-    have h1 : _root_.SheafOfModules.kerLift φ (cokernel.condition φ)
+      kerLift_comp, kernel.lift_ι]
+  have hepi : Epi (kerLift φ (cokernel.condition φ)) := by
+    have h1 : kerLift φ (cokernel.condition φ)
         = Abelian.factorThruImage φ ≫ e.inv := by
       rw [← hfac, Category.assoc, e.hom_inv_id, Category.comp_id]
     rw [h1]
     exact epi_comp' (Abelian.instEpiFactorThruImage φ) (IsIso.epi_of_iso e.inv)
   exact isFiniteType_of_locallySurjective
-    (_root_.SheafOfModules.kerLift φ (cokernel.condition φ)).val
-    (exists_cover_preimage_of_epi' (_root_.SheafOfModules.kerLift φ (cokernel.condition φ))) hM
+    (kerLift φ (cokernel.condition φ)).val
+    (exists_cover_preimage_of_epi' (kerLift φ (cokernel.condition φ))) hM
 
 /-- **Stacks 01BY(3) for cokernels on a site, at an independent module universe.** The cokernel
 of a map of coherent sheaves of modules is coherent.
@@ -190,9 +190,9 @@ of a map of coherent sheaves of modules is coherent.
 This is `Stacks.SheafOfModules.isCoherentOnSite_cokernel` with the universe of the module
 sections independent of the universe of the sections of the sheaf of rings. -/
 public theorem isCoherentOnSite_cokernel' {M N : SheafOfModules.{m} R} (φ : M ⟶ N)
-    (hM : _root_.SheafOfModules.IsCoherentOnSite M)
-    (hN : _root_.SheafOfModules.IsCoherentOnSite N) :
-    _root_.SheafOfModules.IsCoherentOnSite (cokernel φ) := by
+    (hM : IsCoherentOnSite M)
+    (hN : IsCoherentOnSite N) :
+    IsCoherentOnSite (cokernel φ) := by
   classical
   refine ⟨isFiniteType_presheaf_cokernel' φ hN.isFiniteType, ?_⟩
   intro U n t
@@ -219,10 +219,10 @@ public theorem isCoherentOnSite_cokernel' {M N : SheafOfModules.{m} R} (φ : M �
   obtain ⟨i, ⟨a⟩⟩ := (Sieve.mem_ofObjects_iff A g).mp hg.2
   obtain ⟨q, l, hl⟩ := hgenL i
   exact isFiniteType_relations_of_lift (cokernel.π φ).val
-    (_root_.SheafOfModules.kerSubmodule (cokernel.π φ)).toSubmodule
-    (_root_.SheafOfModules.mem_kerSubmodule (cokernel.π φ))
+    (Root.SheafOfModules.kerSubmodule (cokernel.π φ)).toSubmodule
+    (mem_kerSubmodule (cokernel.π φ))
     _ t' ht'
-    (fun k ↦ (_root_.SheafOfModules.kerObj (cokernel.π φ)).val.restrictₛₗ a.op (l k))
+    (fun k ↦ (kerObj (cokernel.π φ)).val.restrictₛₗ a.op (l k))
     (generates_restrict a l hl) hN.kernel_isFiniteType
 
 /-! ### Cohomology of a complex of coherent sheaves of modules -/
@@ -231,8 +231,8 @@ public theorem isCoherentOnSite_cokernel' {M N : SheafOfModules.{m} R} (φ : M �
 In degree `n` they are the kernel of the differential `Mⁿ ⟶ Mⁿ⁺¹`, so this is the kernel clause
 of Stacks 01BY(3). -/
 public theorem isCoherentOnSite_cycles (M : CochainComplex (SheafOfModules.{m} R) ℤ)
-    (h : ∀ i, _root_.SheafOfModules.IsCoherentOnSite (M.X i)) (n : ℤ) :
-    _root_.SheafOfModules.IsCoherentOnSite (M.cycles n) :=
+    (h : ∀ i, IsCoherentOnSite (M.X i)) (n : ℤ) :
+    IsCoherentOnSite (M.cycles n) :=
   isCoherentOnSite_of_iso
     (IsLimit.conePointUniqueUpToIso (kernelIsKernel (M.d n (n + 1)))
       (M.cyclesIsKernel n (n + 1) (CochainComplex.next ℤ n)))
@@ -243,8 +243,8 @@ coherent.** In degree `n` it is the cokernel of the map `Mⁿ⁻¹ ⟶ Zⁿ` to 
 the cokernel clause of Stacks 01BY(3) applied to two coherent sheaves, the second of them
 coherent by `Stacks.SheafOfModules.isCoherentOnSite_cycles`. -/
 public theorem isCoherentOnSite_homology (M : CochainComplex (SheafOfModules.{m} R) ℤ)
-    (h : ∀ i, _root_.SheafOfModules.IsCoherentOnSite (M.X i)) (n : ℤ) :
-    _root_.SheafOfModules.IsCoherentOnSite (M.homology n) :=
+    (h : ∀ i, IsCoherentOnSite (M.X i)) (n : ℤ) :
+    IsCoherentOnSite (M.homology n) :=
   isCoherentOnSite_of_iso
     (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel (M.toCycles (n - 1) n))
       (M.homologyIsCokernel (n - 1) n (CochainComplex.prev ℤ n)))
@@ -255,15 +255,15 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 -- Sheafification of presheaves of abelian groups with sections in `max (u + 1) m`, and the
 -- identification of the morphisms it inverts, on the small étale site: these make
 -- `𝒪_X`-modules with sections in that universe an abelian category.
-attribute [local instance] hasSheafify_smallEtaleRingedSite
-  wEqualsLocallyBijective_smallEtaleRingedSite hasSheafify_smallEtaleRingedSite_over
-  wEqualsLocallyBijective_smallEtaleRingedSite_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedSite
+  Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedSite Stacks.AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedSite_over
+  Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedSite_over
 
 /-- **The cohomology of a complex of coherent `𝒪_X`-modules on an algebraic space is coherent**,
 at the module universe `max (u + 1) m` in which the internal Hom complex of two complexes of
@@ -271,10 +271,10 @@ at the module universe `max (u + 1) m` in which the internal Hom complex of two 
 
 Coherence is coherence on the small étale site (Stacks 01BW); see the implementation notes for
 why the module universe admits no other reading. -/
-public theorem isCoherentOnSite_homology_of_forall_isCoherentOnSite
-    (M : CochainComplex (Modules.{u, max (u + 1) m} B S hS F hF) ℤ)
-    (h : ∀ i, SheafOfModules.IsCoherentOnSite (M.X i)) (n : ℤ) :
-    SheafOfModules.IsCoherentOnSite (M.homology n) :=
+public theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_forall_isCoherentOnSite
+    (M : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) ℤ)
+    (h : ∀ i, Stacks.SheafOfModules.IsCoherentOnSite (M.X i)) (n : ℤ) :
+    Stacks.SheafOfModules.IsCoherentOnSite (M.homology n) :=
   Stacks.SheafOfModules.isCoherentOnSite_homology M h n
 
 /-- **Coherence of the cohomology of a complex of `𝒪_X`-modules follows from coherence of the
@@ -286,18 +286,18 @@ This is strictly weaker a hypothesis than coherence of the terms of `M` itself, 
 form a chart-local description of `M` supplies. The two halves are Stacks 07UB, through
 `AlgebraicGeometry.Space.isCoherentOnSite_homology_of_forall_affine_restrict`, and the kernel
 and cokernel clauses of Stacks 01BY(3) on the slice. -/
-public theorem isCoherentOnSite_homology_of_forall_affine_restrict_terms
-    (M : CochainComplex (Modules.{u, max (u + 1) m} B S hS F hF) ℤ) (n : ℤ)
-    (h : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
-      ∀ i, SheafOfModules.IsCoherentOnSite
+public theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_forall_affine_restrict_terms
+    (M : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) ℤ) (n : ℤ)
+    (h : ∀ U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C,
+      IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).obj U)) →
+      ∀ i, Stacks.SheafOfModules.IsCoherentOnSite
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-          ((smallEtaleRingedSite B S hS F hF).over U).O))
-        ((RingedSite.restrictComplex (smallEtaleRingedSite B S hS F hF) M U).X i)) :
-    SheafOfModules.IsCoherentOnSite (M.homology n) :=
-  isCoherentOnSite_homology_of_forall_affine_restrict B S hS F hF M n fun U hU =>
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).over U).O))
+        ((Stacks.AlgebraicGeometry.RingedSite.restrictComplex (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF) M U).X i)) :
+    Stacks.SheafOfModules.IsCoherentOnSite (M.homology n) :=
+  Stacks.AlgebraicGeometry.Space.isCoherentOnSite_homology_of_forall_affine_restrict B S hS F hF M n fun U hU =>
     Stacks.SheafOfModules.isCoherentOnSite_homology
-      (RingedSite.restrictComplex (smallEtaleRingedSite B S hS F hF) M U) (h U hU) n
+      (Stacks.AlgebraicGeometry.RingedSite.restrictComplex (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF) M U) (h U hU) n
 
 end AlgebraicGeometry.Space
 

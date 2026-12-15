@@ -85,6 +85,7 @@ are untouched.
 * [Stacks Project, Tag 07JB](https://stacks.math.columbia.edu/tag/07JB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -94,7 +95,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -257,7 +258,7 @@ instance wholeSpaceSectionsIsAdicComplete (n : SimplexCategory) :
     (M := wholeSpaceSections hp Fc n)
     (wholeSpaceSections_smul_envelopeRingEquiv hp Fc n)
     (DividedPowers.pAdicIdeal (A := ((wholeSpaceSystemEnvelope hp n.len).ring : Type u)) S.p)
-  rwa [_root_.Crystalline.pAdicIdeal_map_ringHom] at key
+  rwa [pAdicIdeal_map_ringHom] at key
 
 /-- **The component of an element of `M(n)` at the level `e`.** -/
 def wholeSpaceSectionsVal {n : SimplexCategory} (m : wholeSpaceSections hp Fc n) (e : ℕ) :
@@ -468,3 +469,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

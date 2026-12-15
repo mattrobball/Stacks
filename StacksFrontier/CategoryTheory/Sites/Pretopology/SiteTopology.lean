@@ -42,7 +42,8 @@ in 00VH.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w t
 
@@ -146,3 +147,4 @@ theorem exists_topology_and_isSheaf_iff (h : IsSite IsCov) :
   ⟨h.topology, fun _ => h.mem_topology_iff, h.isSheaf_topology_iff_isLimit⟩
 
 end IsSite
+end Stacks

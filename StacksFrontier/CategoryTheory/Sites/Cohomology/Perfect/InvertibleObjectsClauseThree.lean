@@ -87,9 +87,10 @@ comparison appears for it.
 * [Stacks Project, Tag 04EU](https://stacks.math.columbia.edu/tag/04EU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d e
@@ -103,7 +104,7 @@ section ClauseOne
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Mod X.O)]
+  [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- **Clause (1) of Stacks 0FPY.** `M` is an invertible object of `D(O)`: there is an object `N`
 of `D(O)` with `M ⊗^L N ≅ O` and `N ⊗^L M ≅ O`, the tensor product being the derived tensor
@@ -113,7 +114,7 @@ Stacks 0FFN, for the symmetric monoidal structure of Stacks 0FPT. This is the cl
 implication between clauses"]
 def IsInvertibleObject (M : DerivedModules X.O) : Prop :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-  MonoidalCategory.IsInvertible M
+  CategoryTheory.MonoidalCategory.IsInvertible M
 
 /-- **Clause (1) of Stacks 0FPY supplies the input of Stacks 0FPV.** An object of `D(O)` which
 is invertible for the derived tensor product admits a left dual there: its tensor inverse is
@@ -129,7 +130,7 @@ theorem exists_exactPairing_of_isInvertibleObject (M : DerivedModules X.O)
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
     ∃ N : DerivedModules X.O, Nonempty (CategoryTheory.ExactPairing M N) :=
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-  MonoidalCategory.IsInvertible.exists_exactPairing hM
+  CategoryTheory.MonoidalCategory.IsInvertible.exists_exactPairing hM
 
 end ClauseOne
 
@@ -154,7 +155,7 @@ variable [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
 attribute [local instance] Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
 
-variable [HasDerivedCategory.{d} (Mod X.O)]
+variable [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 /-- **Clause (3) of Stacks 0FPY.** Every object `U` of the site has a covering `{U_i → U}` and
 for each `i` an integer `n_i` such that `M|_{U_i}` is represented by an invertible
@@ -271,7 +272,7 @@ variable {X : RingedSite.{u, u, u}}
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (Mod X.O)]
+  [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.O)]
 
 attribute [local instance] Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
@@ -314,3 +315,4 @@ end Implication
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

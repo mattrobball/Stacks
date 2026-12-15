@@ -117,7 +117,7 @@ budget at every call site which specializes the coefficient module. Consumers us
 isomorphism, never as a formula. -/
 @[irreducible] public def extOneCokernelHenselizationBaseChangeEquiv :
     extOneCokernel k Bh (Bh ⊗[B] N) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           (naiveCotangentBaseChangeCochainComplex.{uk, uB, max uB uN} k B Bh))
         (henselizationExtCoefficient.{uk, uB, uN} B N Bh) 1 :=

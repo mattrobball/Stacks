@@ -57,6 +57,7 @@ The smooth base change statement of Tag 03GV is the Mathlib instance
 * [Stacks Project, Tag 035E](https://stacks.math.columbia.edu/tag/035E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -64,21 +65,23 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y₁ Y₂ X₁ X₂ : Scheme.{u}}
+variable {Y₁ Y₂ X₁ X₂ : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical morphism of relative normalizations attached to the identity square is the
 identity. -/
-theorem normalizationMap_id (f : Y₁ ⟶ X₁) [QuasiCompact f] [QuasiSeparated f] :
+theorem normalizationMap_id (f : Y₁ ⟶ X₁) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     normalizationMap f f (𝟙 Y₁) (𝟙 X₁) (by simp) = 𝟙 f.normalization :=
   (normalizationMap_unique f f (𝟙 Y₁) (𝟙 X₁) (by simp) (𝟙 _) (by simp) (by simp)).symm
 
 /-- Canonical morphisms of relative normalizations attached to mutually inverse squares compose to
 the identity. -/
 private theorem normalizationMap_comp_normalizationMap_eq_id (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
-    [QuasiCompact f₁] [QuasiSeparated f₁] [QuasiCompact f₂] [QuasiSeparated f₂]
+    [AlgebraicGeometry.QuasiCompact f₁] [AlgebraicGeometry.QuasiSeparated f₁] [AlgebraicGeometry.QuasiCompact f₂] [AlgebraicGeometry.QuasiSeparated f₂]
     {gY : Y₂ ⟶ Y₁} {gX : X₂ ⟶ X₁} {gY' : Y₁ ⟶ Y₂} {gX' : X₁ ⟶ X₂}
     (sq : gY ≫ f₁ = f₂ ≫ gX) (sq' : gY' ≫ f₂ = f₁ ≫ gX')
     (hY : gY ≫ gY' = 𝟙 Y₂) (hX : gX ≫ gX' = 𝟙 X₂) :
@@ -94,7 +97,7 @@ private theorem normalizationMap_comp_normalizationMap_eq_id (f₁ : Y₁ ⟶ X�
 /-- The canonical morphism of relative normalizations attached to a square whose two horizontal
 legs are isomorphisms is an isomorphism. -/
 theorem isIso_normalizationMap (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
-    [QuasiCompact f₁] [QuasiSeparated f₁] [QuasiCompact f₂] [QuasiSeparated f₂]
+    [AlgebraicGeometry.QuasiCompact f₁] [AlgebraicGeometry.QuasiSeparated f₁] [AlgebraicGeometry.QuasiCompact f₂] [AlgebraicGeometry.QuasiSeparated f₂]
     (gY : Y₂ ⟶ Y₁) (gX : X₂ ⟶ X₁) [IsIso gY] [IsIso gX] (sq : gY ≫ f₁ = f₂ ≫ gX) :
     IsIso (normalizationMap f₁ f₂ gY gX sq) := by
   have sq' : inv gY ≫ f₂ = f₁ ≫ inv gX := by
@@ -108,13 +111,13 @@ theorem isIso_normalizationMap (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
 
 end Scheme.Hom
 
-open Scheme.Hom
+open Scheme.Hom _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y W XW : Scheme.{u}}
+variable {X Y W XW : AlgebraicGeometry.Scheme.{u}}
 
 /-- Mathlib's smooth base change comparison, composed with the projection to the normalization
 of the base, is the canonical morphism of Tag 035J attached to the chosen cartesian square. -/
-theorem normalizationPullback_comp_fst (g : X ⟶ Y) [QuasiCompact g] [QuasiSeparated g]
+theorem normalizationPullback_comp_fst (g : X ⟶ Y) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
     (w : W ⟶ Y) :
     g.normalizationPullback w ≫ pullback.fst g.fromNormalization w =
       normalizationMap g (pullback.snd g w) (pullback.fst g w) w pullback.condition :=
@@ -131,9 +134,9 @@ Tag 035J.
 
 This is Mathlib's `IsIso (g.normalizationPullback w)`, which is the statement for the chosen
 pullback, transported along the isomorphism of the source of the square with that pullback. -/
-theorem isPullback_normalizationMap_of_smooth (g : X ⟶ Y) [QuasiCompact g] [QuasiSeparated g]
-    (w : W ⟶ Y) [Smooth w] {a : XW ⟶ X} {p : XW ⟶ W}
-    [QuasiCompact p] [QuasiSeparated p] (sq : IsPullback a p g w) :
+theorem isPullback_normalizationMap_of_smooth (g : X ⟶ Y) [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+    (w : W ⟶ Y) [AlgebraicGeometry.Smooth w] {a : XW ⟶ X} {p : XW ⟶ W}
+    [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] (sq : IsPullback a p g w) :
     IsPullback (normalizationMap g p a w sq.w) p.fromNormalization g.fromNormalization w := by
   -- the comparison of the arbitrary square with the chosen pullback
   have hsnd : sq.isoPullback.inv ≫ p = pullback.snd g w ≫ 𝟙 W := by
@@ -173,3 +176,4 @@ theorem isPullback_normalizationMap_of_smooth (g : X ⟶ Y) [QuasiCompact g] [Qu
 end AlgebraicGeometry
 
 end
+end Stacks

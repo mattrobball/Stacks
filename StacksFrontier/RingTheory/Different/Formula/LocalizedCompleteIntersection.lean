@@ -124,7 +124,7 @@ instance isRelativeGlobalCompleteIntersection_localizedCompleteIntersection
       (algebraMap P.Ring (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range f)) h)
       (localizedQuotient A n h f) := hloc
   have : Algebra.IsRelativeGlobalCompleteIntersection A (localizedQuotient A n h f) :=
-    .of_card_eq (P.localizationAwayComp h (localizedQuotient A n h f)) (by simp)
+    .of_card_eq ((Algebra.Presentation.localizationAwayComp P h (localizedQuotient A n h f))) (by simp)
   exact Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv e
 
 /-- **Stacks Project, Tag 0BWD (1).** A quotient of `A[x_1, …, x_n, 1/h]` by `n` equations is

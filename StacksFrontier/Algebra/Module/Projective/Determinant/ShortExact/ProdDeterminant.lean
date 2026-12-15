@@ -27,6 +27,7 @@ properties for finite projective modules and constructs the equivalence
   image of `ker f ⊗ ker g` is the intersection of the kernels of `f ⊗ B` and `A ⊗ g`.
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 /-! ### The determinant of a short exact sequence -/
@@ -698,3 +699,4 @@ private noncomputable def determinantSubmodule_prodEquiv
 end
 
 end ProjectiveDeterminant
+end Stacks

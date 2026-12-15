@@ -35,6 +35,7 @@ is the direct form of the source's claim and is what later use sites rewrite wit
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.ProEtale
@@ -145,3 +146,4 @@ theorem closedPoints_pullback (S : ProfiniteBaseChangeOfComponentMap.{u})
         S.toX.hom.continuous).isClosedMap_subtypeVal {a} ha
 
 end AlgebraicGeometry.ProEtale
+end Stacks

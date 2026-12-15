@@ -44,7 +44,7 @@ variable {C : Type u₁} [Category.{v₁} C] (O : Cᵒᵖ ⥤ RingCat.{r₁})
 
 /-- The restriction map of `M` along an isomorphism `g : A ≅ B` of `Cᵒᵖ`, as an `O(A)`-linear
 isomorphism `M(A) ≅ M(B)` when `M(B)` is read through `O(g)`. -/
-noncomputable def evaluationIsoOfIsoApp {A B : Cᵒᵖ} (g : A ≅ B) (M : PresheafOfModules.{t} O) :
+noncomputable def _root_.Stacks.PresheafOfModules.evaluationIsoOfIsoApp {A B : Cᵒᵖ} (g : A ≅ B) (M : PresheafOfModules.{t} O) :
     M.obj A ≅ (ModuleCat.restrictScalars (O.map g.hom).hom).obj (M.obj B) :=
   LinearEquiv.toModuleIso (R := O.obj A) (X₁ := M.obj A)
     (X₂ := (ModuleCat.restrictScalars (O.map g.hom).hom).obj (M.obj B))
@@ -61,9 +61,9 @@ noncomputable def evaluationIsoOfIsoApp {A B : Cᵒᵖ} (g : A ≅ B) (M : Presh
 /-- Evaluating a presheaf of modules at isomorphic objects: along `g : A ≅ B` in `Cᵒᵖ`, the
 restriction maps along `g` are isomorphisms `M(A) ≅ M(B)`, linear over `O(g)`, natural in
 `M`. -/
-noncomputable def evaluationIsoOfIso {A B : Cᵒᵖ} (g : A ≅ B) :
+noncomputable def _root_.Stacks.PresheafOfModules.evaluationIsoOfIso {A B : Cᵒᵖ} (g : A ≅ B) :
     evaluation.{t} O A ≅ evaluation.{t} O B ⋙ ModuleCat.restrictScalars (O.map g.hom).hom :=
-  NatIso.ofComponents (evaluationIsoOfIsoApp O g) fun φ ↦ by
+  NatIso.ofComponents (Stacks.PresheafOfModules.evaluationIsoOfIsoApp O g) fun φ ↦ by
     ext x
     exact (PresheafOfModules.naturality_apply φ g.hom x).symm
 
@@ -76,11 +76,11 @@ variable {C : Type u₁} [Category.{v₁} C]
 /-- **Evaluating a sheaf of modules at isomorphic objects of the site.** Along an isomorphism
 `g : A ≅ B` of `Cᵒᵖ` the restriction maps give isomorphisms `M(A) ≅ M(B)`, semilinear over the
 ring map `R(g)`, naturally in `M`. -/
-noncomputable def evaluationIsoOfIso {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r₁})
+noncomputable def _root_.Stacks.SheafOfModules.evaluationIsoOfIso {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r₁})
     {A B : Cᵒᵖ} (g : A ≅ B) :
     evaluation.{t} R A ≅ evaluation.{t} R B ⋙ ModuleCat.restrictScalars (R.obj.map g.hom).hom :=
   Functor.isoWhiskerLeft (SheafOfModules.forget.{t} R)
-    (PresheafOfModules.evaluationIsoOfIso R.obj g)
+    (Stacks.PresheafOfModules.evaluationIsoOfIso R.obj g)
 
 end SheafOfModules
 

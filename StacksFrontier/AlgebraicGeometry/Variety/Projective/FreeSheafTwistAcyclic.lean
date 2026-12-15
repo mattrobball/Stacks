@@ -43,13 +43,14 @@ For a commutative ring `R`, a dimension `n`, a rank `r` and a degree `b ≥ 0`,
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Ample (unitModule)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver twistZeroIsoUnit twistOverMulIso)
 open Stacks.AlgebraicGeometry.ProjTwistFunctor (projectiveTwistFunctor)
@@ -58,6 +59,7 @@ open Stacks.RelativeVeryAmple (tensorModulesMapIso)
 universe v v' u u'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
@@ -76,11 +78,11 @@ theorem isZero_obj_of_isColimit_of_additive {C : Type u} [Category.{v} C] [Pread
 /-- The `b`-th twist of the structure sheaf of `ℙⁿ_R` is `𝒪(b)`: `𝒪 ⊗ 𝒪(b) ≅ 𝒪(b)`. -/
 def projectiveTwistUnitIso (R : Type u) [CommRing R] (n : ℕ) (b : ℤ) :
     projectiveTwist n (unitModule (projectiveSpaceOverRing n (CommRingCat.of R))) b ≅
-      twistOver n (Spec (CommRingCat.of R)) b :=
+      twistOver n (AlgebraicGeometry.Spec (CommRingCat.of R)) b :=
   tensorModulesMapIso (projectiveSpaceOverRing n (CommRingCat.of R))
-      (twistZeroIsoUnit n (Spec (CommRingCat.of R))).symm (Iso.refl _) ≪≫
-    twistOverMulIso n (Spec (CommRingCat.of R)) 0 b ≪≫
-    eqToIso (congrArg (twistOver n (Spec (CommRingCat.of R))) (zero_add b))
+      (twistZeroIsoUnit n (AlgebraicGeometry.Spec (CommRingCat.of R))).symm (Iso.refl _) ≪≫
+    twistOverMulIso n (AlgebraicGeometry.Spec (CommRingCat.of R)) 0 b ≪≫
+    eqToIso (congrArg (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of R))) (zero_add b))
 
 /-- `Hⁱ(ℙⁿ_R, 𝒪(b)) = 0` for `b ≥ 0` and `i > 0`, with `𝒪(b)` the `b`-th twist of the structure
 sheaf. -/
@@ -102,9 +104,9 @@ abbrev freeModules (R : Type u) [CommRing R] (n r : ℕ) :
 /-- For `R` Noetherian, the free module of rank `r` on `ℙⁿ_R` is coherent. -/
 @[sga "6 I 3.6" "special case"]
 instance isCoherent_freeModules (R : Type u) [CommRing R] [IsNoetherianRing R] (n r : ℕ) :
-    (freeModules R n r).IsCoherent :=
-  haveI : IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of R)) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (CommRingCat.of R))
+    (Root.SheafOfModules.IsCoherent (freeModules R n r)) :=
+  haveI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (CommRingCat.of R)) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (CommRingCat.of R))
   CoherentAbelian.isCoherent_of_stacksIsCoherent
     (Stacks.SheafOfModules.isCoherent_sigma _ fun _ ↦
       CoherentAbelian.stacksIsCoherent_of_isCoherent
@@ -132,3 +134,4 @@ theorem isZero_Hgroup_projectiveTwist_freeModules (R : Type u) [CommRing R] (n r
 end AlgebraicGeometry
 
 end
+end Stacks

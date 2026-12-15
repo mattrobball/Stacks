@@ -57,7 +57,7 @@ public theorem isIso_piComparison_cohomology_zero {I : Type x}
   have key : IsIso (piComparison (Abelian.extFunctorObj.{w'}
       ((yoneda ⋙ (Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free ⋙
         presheafToSheaf J AddCommGrpCat).obj U) 0) F) :=
-    Abelian.isIso_piComparison_extFunctorObj_zero F _
+    CategoryTheory.Abelian.isIso_piComparison_extFunctorObj_zero F _
   exact key
 
 /-- **Degree-one cohomology of a product of abelian sheaves injects into the product**: for a
@@ -82,7 +82,7 @@ public theorem mono_piComparison_cohomology_one {I : Type x}
   have key : Mono (piComparison (Abelian.extFunctorObj.{w'}
       ((yoneda ⋙ (Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free ⋙
         presheafToSheaf J AddCommGrpCat).obj U) 1) F) :=
-    Abelian.mono_piComparison_extFunctorObj_one F _
+    CategoryTheory.Abelian.mono_piComparison_extFunctorObj_one F _
   exact key
 
 end Stacks.Cohomology.SheafProducts

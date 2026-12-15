@@ -57,9 +57,10 @@ rather than an isomorphism, as it already is for **Stacks 06W6**.
 * [Stacks Project, Tag 07AU](https://stacks.math.columbia.edu/tag/07AU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SubsitePushforward
 
@@ -185,7 +186,7 @@ section TwoFibreProduct
 
 variable (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳)
   {Q : ObjectProperty 𝒴} (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj))
-  (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+  (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
   (y : Q.FullSubcategory) (ℋ 𝒢 : (P.FullSubcategory)ᵒᵖ ⥤ Type w)
   [∀ G : (P.FullSubcategory)ᵒᵖ ⥤ Type w,
     (subsiteFunctor f P hPQ).op.HasPointwiseRightKanExtension G]
@@ -237,10 +238,11 @@ end TwoFibreProduct
 end CategoryTheory.SubsitePushforward
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace FlatFppf
 
@@ -259,7 +261,7 @@ right Kan extension along `f'`. -/
 theorem primedPushforwardSectionsEquiv_apply
     (s : ((primedSiteFunctor B S hS f hf).op.ran.obj ℋ).obj (op y))
     (T : primedTwoFibreProduct B S hS f y) :
-    ((Presheaf.globalSectionsEquivSections ((primedProjection B S hS f y).op ⋙ ℋ))
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections ((primedProjection B S hS f y).op ⋙ ℋ))
         (primedPushforwardSectionsEquiv B S hS f hf y ℋ s)).val (op T) =
       ((primedSiteFunctor B S hS f hf).op.ranCounit.app ℋ).app
           (op ((primedProjection B S hS f y).obj T))
@@ -267,7 +269,7 @@ theorem primedPushforwardSectionsEquiv_apply
           (ObjectProperty.homMk (P := flatObject B S hS 𝒴.val)
             (T.obj.iso.inv ≫
               (ambientChoiceOfPullbacks B S hS 𝒴).map T.obj.x.hom ⟨y.obj, rfl⟩)).op s) :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv_apply 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv_apply 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ s T
 
@@ -278,7 +280,7 @@ theorem primedPushforwardSectionsEquiv_naturality (η : ℋ ⟶ 𝒢)
         (((primedSiteFunctor B S hS f hf).op.ran.map η).app (op y) s) =
       primedPushforwardSectionsEquiv B S hS f hf y ℋ s ≫
         Functor.whiskerLeft (primedProjection B S hS f y).op η :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv_naturality 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv_naturality 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ 𝒢 η s
 
@@ -301,7 +303,7 @@ right Kan extension along `f'`. -/
 theorem primedPushforwardSectionsEquiv_apply
     (s : ((primedSiteFunctor.{u, w} B S hS f hf).op.ran.obj ℋ).obj (op y))
     (T : primedTwoFibreProduct B S hS f y) :
-    ((Presheaf.globalSectionsEquivSections ((primedProjection B S hS f y).op ⋙ ℋ))
+    ((CategoryTheory.Presheaf.globalSectionsEquivSections ((primedProjection B S hS f y).op ⋙ ℋ))
         (primedPushforwardSectionsEquiv B S hS f hf y ℋ s)).val (op T) =
       ((primedSiteFunctor.{u, w} B S hS f hf).op.ranCounit.app ℋ).app
           (op ((primedProjection B S hS f y).obj T))
@@ -309,7 +311,7 @@ theorem primedPushforwardSectionsEquiv_apply
           (ObjectProperty.homMk (P := smoothObject.{u, w} B S hS 𝒴)
             (T.obj.iso.inv ≫
               (ambientChoiceOfPullbacks B S hS 𝒴).map T.obj.x.hom ⟨y.obj, rfl⟩)).op s) :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv_apply 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv_apply 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ s T
 
@@ -320,7 +322,7 @@ theorem primedPushforwardSectionsEquiv_naturality (η : ℋ ⟶ 𝒢)
         (((primedSiteFunctor.{u, w} B S hS f hf).op.ran.map η).app (op y) s) =
       primedPushforwardSectionsEquiv B S hS f hf y ℋ s ≫
         Functor.whiskerLeft (primedProjection B S hS f y).op η :=
-  SubsitePushforward.subsitePushforwardSectionsEquiv_naturality 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.SubsitePushforward.subsitePushforwardSectionsEquiv_naturality 𝒳.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳) (smoothObject_map.{u, w} B S hS f hf)
     𝒴.val.isFiberedInGroupoids f.hom.hom.w (ambientChoiceOfPullbacks B S hS 𝒴) y ℋ 𝒢 η s
 
@@ -329,3 +331,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

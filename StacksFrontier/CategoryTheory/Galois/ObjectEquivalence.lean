@@ -30,6 +30,7 @@ Galois condition for `X`, gives transitivity of `Aut (G.obj X)`.
   categories carries Galois objects to Galois objects.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Limits
@@ -37,8 +38,9 @@ open CategoryTheory.Limits
 universe u₁ u₂ v₁
 
 namespace CategoryTheory.PreGaloisCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.PreGaloisCategory
 
-variable {C : Type u₁} [Category.{u₂, u₁} C] {D : Type v₁} [Category.{u₂, v₁} D]
+variable {C : Type u₁} [CategoryTheory.Category.{u₂, u₁} C] {D : Type v₁} [CategoryTheory.Category.{u₂, v₁} D]
 
 /-- **An equivalence of categories carries connected objects to connected objects.** An initial
 `G.obj X` would make `X` initial, since an equivalence reflects colimits; and a monomorphism
@@ -46,18 +48,18 @@ variable {C : Type u₁} [Category.{u₂, u₁} C] {D : Type v₁} [Category.{u�
 isomorphism, a monomorphism into `X` from a non-initial object, hence an isomorphism — and an
 equivalence reflects isomorphisms. -/
 theorem isConnected_obj_of_isEquivalence (G : C ⥤ D) [G.IsEquivalence] (X : C)
-    [IsConnected X] : IsConnected (G.obj X) where
-  notInitial h := IsConnected.notInitial (X := X) (IsInitial.isInitialOfObj G X h)
+    [CategoryTheory.PreGaloisCategory.IsConnected X] : CategoryTheory.PreGaloisCategory.IsConnected (G.obj X) where
+  notInitial h := CategoryTheory.PreGaloisCategory.IsConnected.notInitial (X := X) (IsInitial.isInitialOfObj G X h)
   noTrivialComponent Y i hmi hY := by
-    have : Mono i := hmi
+    have : CategoryTheory.Mono i := hmi
     obtain ⟨ψ⟩ : Nonempty (G.asEquivalence.inverse.obj (G.obj X) ≅ X) :=
       ⟨(G.asEquivalence.unitIso.app X).symm⟩
-    have : Mono (G.asEquivalence.inverse.map i) := inferInstance
-    have : IsIso (G.asEquivalence.inverse.map i ≫ ψ.hom) :=
-      IsConnected.noTrivialComponent _ _ fun hi ↦
+    have : CategoryTheory.Mono (G.asEquivalence.inverse.map i) := inferInstance
+    have : CategoryTheory.IsIso (G.asEquivalence.inverse.map i ≫ ψ.hom) :=
+      CategoryTheory.PreGaloisCategory.IsConnected.noTrivialComponent _ _ fun hi ↦
         hY (IsInitial.isInitialOfObj G.asEquivalence.inverse Y hi)
-    have : IsIso (G.asEquivalence.inverse.map i) := IsIso.of_isIso_comp_right _ ψ.hom
-    exact isIso_of_reflects_iso i G.asEquivalence.inverse
+    have : CategoryTheory.IsIso (G.asEquivalence.inverse.map i) := CategoryTheory.IsIso.of_isIso_comp_right _ ψ.hom
+    exact CategoryTheory.isIso_of_reflects_iso i G.asEquivalence.inverse
 
 /-- **An equivalence of Galois categories carries Galois objects to Galois objects.** Both halves
 of the Galois condition are preserved: connectedness by
@@ -65,16 +67,16 @@ of the Galois condition are preserved: connectedness by
 of the automorphism group on a fibre because, `F` being a fibre functor on the target, `G ⋙ F` is
 a fibre functor on the source with the same fibre, on which `CategoryTheory.Functor.mapAut`
 realizes every automorphism of `X` as one of `G.obj X`. -/
-theorem isGalois_obj_of_isEquivalence [GaloisCategory C] [GaloisCategory D] (G : C ⥤ D)
-    [G.IsEquivalence] (X : C) [IsGalois X] : IsGalois (G.obj X) := by
-  have : IsConnected (G.obj X) := isConnected_obj_of_isEquivalence G X
-  obtain ⟨F, hF⟩ := GaloisCategory.hasFiberFunctor D
+theorem isGalois_obj_of_isEquivalence [CategoryTheory.GaloisCategory C] [CategoryTheory.GaloisCategory D] (G : C ⥤ D)
+    [G.IsEquivalence] (X : C) [CategoryTheory.PreGaloisCategory.IsGalois X] : CategoryTheory.PreGaloisCategory.IsGalois (G.obj X) := by
+  have : CategoryTheory.PreGaloisCategory.IsConnected (G.obj X) := isConnected_obj_of_isEquivalence G X
+  obtain ⟨F, hF⟩ := CategoryTheory.GaloisCategory.hasFiberFunctor D
   have := hF
-  have : FiberFunctor (G ⋙ F) :=
+  have : CategoryTheory.PreGaloisCategory.FiberFunctor (G ⋙ F) :=
     { preservesQuotientsByFiniteGroups := fun _ _ _ ↦ inferInstance }
-  have hpre : MulAction.IsPretransitive (Aut X) ((G ⋙ F).obj X) :=
-    isPretransitive_of_isGalois (G ⋙ F) X
-  rw [isGalois_iff_pretransitive F]
+  have hpre : MulAction.IsPretransitive (CategoryTheory.Aut X) ((G ⋙ F).obj X) :=
+    CategoryTheory.PreGaloisCategory.isPretransitive_of_isGalois (G ⋙ F) X
+  rw [CategoryTheory.PreGaloisCategory.isGalois_iff_pretransitive F]
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨σ, hσ⟩ := hpre.exists_smul_eq x y
   exact ⟨G.mapAut X σ, hσ⟩
@@ -82,3 +84,4 @@ theorem isGalois_obj_of_isEquivalence [GaloisCategory C] [GaloisCategory D] (G :
 end CategoryTheory.PreGaloisCategory
 
 end
+end Stacks

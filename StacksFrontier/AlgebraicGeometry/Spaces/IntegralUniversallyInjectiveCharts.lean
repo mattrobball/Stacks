@@ -36,15 +36,17 @@ the chart-level statements for an integral universally injective morphism are pr
 * [Stacks Project, Tag 04DW](https://stacks.math.columbia.edu/tag/04DW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site of `S` which is injective on the points of the represented
 presheaves is injective on the points of the underlying schemes, the two point sets being
@@ -109,3 +111,4 @@ theorem isClosedEmbedding_toScheme_map_snd (hY : IsAlgebraicSpace B S hS Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

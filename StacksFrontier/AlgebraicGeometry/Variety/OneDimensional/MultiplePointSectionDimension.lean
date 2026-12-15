@@ -96,14 +96,16 @@ case, and it is neither that clause nor Tag 0A27.
 * [Stacks Project, Tag 0B8Y](https://stacks.math.columbia.edu/tag/0B8Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The degree of `𝒪_X(D)` as a function of `D` -/
 
@@ -112,8 +114,8 @@ the alternating sum of the dimensions of `Hⁿ(X, 𝒪_X(D))` minus the same sum
 sheaf. This is the body of `AlgebraicGeometry.invertibleCurveDegree` at
 `Stacks.Divisors.modulesInvertibleSheaf D`, with the invertibility instance — which that
 definition does not use — removed, so that the divisor can be rewritten inside it. -/
-noncomputable def divisorInvertibleDegree (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (D : X.IdealSheafData) : ℤ :=
+noncomputable def divisorInvertibleDegree (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (D : X.IdealSheafData) : ℤ :=
   (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
       (Module.finrank k (cohomologyOverField k f (modulesInvertibleSheaf D) n) : ℤ)) -
     (∑ᶠ n : ℕ, (-1 : ℤ) ^ n *
@@ -122,8 +124,8 @@ noncomputable def divisorInvertibleDegree (k : Type u) [Field k] {X : Scheme.{u}
 
 /-- `Stacks.Divisors.modulesInvertibleSheaf D` has `AlgebraicGeometry.divisorInvertibleDegree` as
 its degree: the two definitions have the same body. -/
-theorem invertibleCurveDegree_eq_divisorInvertibleDegree (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem invertibleCurveDegree_eq_divisorInvertibleDegree (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (D : X.IdealSheafData)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (modulesInvertibleSheaf D)] :
     invertibleCurveDegree k f hdim (modulesInvertibleSheaf D) =
@@ -143,11 +145,11 @@ cohomology on `D`, and
 `AlgebraicGeometry.finrank_cohomologyOverField_pushforward_of_isClosedImmersion` moves it
 to `X`. -/
 theorem finrank_cohomologyOverField_zero_eq_divisorInvertibleDegree (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X]
     (hdim : topologicalKrullDim X ≤ 1) (D : X.IdealSheafData) [IsEffectiveCartierDivisor D] :
     (Module.finrank k (cohomologyOverField k f
-        ((Scheme.Modules.pushforward D.subschemeι).obj
-          ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D))) 0) : ℤ) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D))) 0) : ℤ) =
       divisorInvertibleDegree k f D := by
   rw [← invertibleCurveDegree_eq_divisorInvertibleDegree k f hdim,
     invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme k f hdim
@@ -169,8 +171,8 @@ The sum of divisors is the product of their ideal sheaves, and
 locally free sheaves, which is
 `AlgebraicGeometry.curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one`
 ([Stacks, Tag 0AYX]) at the two ranks equal to one. -/
-theorem divisorInvertibleDegree_mul (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem divisorInvertibleDegree_mul (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (D D' : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D)
     (hD' : IsEffectiveCartierDivisor D') :
     divisorInvertibleDegree k f (D * D') =
@@ -203,8 +205,8 @@ at `D^{n+1} · D`; the multiples are effective Cartier divisors by
 `Stacks.Divisors.isEffectiveCartierDivisor_pow`, the remark following [Stacks, Tag 01WT]. The
 statement is at `n + 1` rather than at `n` because at `n = 0` the divisor is empty and the
 right-hand side is `0`, which is true but is not what the induction produces. -/
-theorem divisorInvertibleDegree_pow_succ (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+theorem divisorInvertibleDegree_pow_succ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (D : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D) (n : ℕ) :
     divisorInvertibleDegree k f (D ^ (n + 1)) =
       (n + 1 : ℤ) * divisorInvertibleDegree k f D := by
@@ -225,8 +227,8 @@ This is part (2) of [Stacks, Tag 0B40],
 `AlgebraicGeometry.invertibleCurveDegree_pos_of_nonempty_zeroScheme`, at the canonical section
 `1_D`: that section is nonzero because `X` is integral and its zero scheme is `D`, so the
 hypothesis of a nonempty zero scheme is the hypothesis that `D` has a point. -/
-theorem one_le_divisorInvertibleDegree (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIntegral X] (hdim : topologicalKrullDim X ≤ 1)
+theorem one_le_divisorInvertibleDegree (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral X] (hdim : topologicalKrullDim X ≤ 1)
     (D : X.IdealSheafData) (hD : IsEffectiveCartierDivisor D) (hne : Nonempty D.subscheme) :
     1 ≤ divisorInvertibleDegree k f D := by
   have := hD
@@ -261,30 +263,30 @@ lies in the support of its own reduced structure
 (`AlgebraicGeometry.supportSet_vanishingIdeal_singleton`), which is the range of the inclusion of
 that subscheme, so the divisor `y` has a point. -/
 theorem succ_le_finrank_cohomologyOverField_multiplePoint (k : Type u) [Field k]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k)) [IsLocallyNoetherian Y] [IsIntegral Y]
-    (hq : IsProper q) (hc : IsCurve k q) {y : Y} (hy : IsClosed ({y} : Set Y))
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y]
+    (hq : AlgebraicGeometry.IsProper q) (hc : IsCurve k q) {y : Y} (hy : IsClosed ({y} : Set Y))
     [IsDiscreteValuationRing (Y.presheaf.stalk y)] (N : ℕ) :
     N + 1 ≤ Module.finrank k (cohomologyOverField k q
-      ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y) ^ (N + 1)).subschemeι).obj
-        ((Scheme.Modules.pullback (Scheme.IdealSheafData.vanishingIdeal
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
               (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y) ^ (N + 1)).subschemeι).obj
-          (modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal
+          (modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
             (⟨{y}, hy⟩ : TopologicalSpace.Closeds Y) ^ (N + 1))))) 0) := by
   have := hq
   have hdim : topologicalKrullDim Y ≤ 1 := le_of_eq hc.topologicalKrullDim_eq_one
   have hD : IsEffectiveCartierDivisor
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)) :=
     isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing hy
   have hmem : y ∈ Set.range
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).subschemeι.base := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
-    change y ∈ (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).supportSet
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).subschemeι.base := by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+    change y ∈ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)).supportSet
     rw [supportSet_vanishingIdeal_singleton hy]
     rfl
   obtain ⟨z, -⟩ := hmem
   have key := finrank_cohomologyOverField_zero_eq_divisorInvertibleDegree k q hdim
-    (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1))
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) ^ (N + 1))
   rw [divisorInvertibleDegree_pow_succ k q hdim _ hD N] at key
   have h1 := one_le_divisorInvertibleDegree k q hdim _ hD ⟨z⟩
   have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℤ) ≤ N + 1)
@@ -294,3 +296,4 @@ theorem succ_le_finrank_cohomologyOverField_multiplePoint (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

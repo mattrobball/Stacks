@@ -173,13 +173,13 @@ namespace AlgebraicGeometry.SmallEtale
 
 open Stacks.DerivedQCoh
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-coherence of `𝒪`-modules on the small étale site of `S`, at the module universe of the
 structure sheaf: the object property cutting out `QCoh(S_étale, 𝒪)`, and through
 `DerivedCategoryB.derivedCategoryB` also `D_QCoh(S_étale, 𝒪)`. -/
-abbrev qcohOnSite : ObjectProperty (SheafOfModules.{u} (structureSheaf B S hS)) :=
-  SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (structureSheaf B S hS)
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite : ObjectProperty (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) :=
+  Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
 
 /-! ### `QCoh(S_étale, 𝒪)` as a weak Serre subcategory -/
 
@@ -188,25 +188,25 @@ section WeakSerre
 /-- **Stacks 06VE (5) and (10) at `τ = étale`, as a weak Serre class.**  Quasi-coherence of
 `𝒪`-modules on the small étale site of `S` is a weak Serre class in the sense of Stacks 0754: it
 is closed under kernels, cokernels and extensions. -/
-instance isWeakSerreClass_qcohOnSite : (qcohOnSite B S hS).IsWeakSerreClass where
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isWeakSerreClass_qcohOnSite : (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)) where
 
 /-- The inclusion `QCoh(S_étale, 𝒪) ⥤ Mod(S_étale, 𝒪)` is left exact. -/
-instance preservesFiniteLimits_ι_qcohOnSite :
-    PreservesFiniteLimits (qcohOnSite B S hS).ι :=
-  preservesFiniteLimits_ι_of_isWeakSerreClass _
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_ι_qcohOnSite :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι :=
+  Stacks.CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion `QCoh(S_étale, 𝒪) ⥤ Mod(S_étale, 𝒪)` is right exact. -/
-instance preservesFiniteColimits_ι_qcohOnSite :
-    PreservesFiniteColimits (qcohOnSite B S hS).ι :=
-  preservesFiniteColimits_ι_of_isWeakSerreClass _
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_ι_qcohOnSite :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι :=
+  Stacks.CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- The five-term formulation of `isWeakSerreClass_qcohOnSite`, the form in which Stacks 06UP
 consumes it: in an exact sequence of five `𝒪`-modules on `S_étale` whose four outer terms are
 quasi-coherent, the middle term is quasi-coherent. -/
-theorem isWeakSerre_qcohOnSite : WeakSerre.IsWeakSerre (qcohOnSite B S hS) := by
-  refine ⟨inferInstance, (qcohOnSite B S hS).exists_prop_of_isWeakSerreClass,
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isWeakSerre_qcohOnSite : Stacks.WeakSerre.IsWeakSerre (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS) := by
+  refine ⟨inferInstance, (Stacks.CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)),
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact prop_mid_of_exact₄ ((qcohOnSite B S hS).prop_obj₂_of_exact)
+  exact Stacks.CategoryTheory.ObjectProperty.prop_mid_of_exact₄ ((Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)))
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
 end WeakSerre
@@ -215,27 +215,27 @@ end WeakSerre
 
 section Comparison
 
-variable [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
+variable [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- `D_QCoh(S_étale, 𝒪)` is a strictly full saturated triangulated subcategory of
 `D(S_étale, 𝒪)`, by Stacks 06UP applied to the weak Serre subcategory of quasi-coherent
 `𝒪`-modules on `S_étale`. -/
-instance isTriangulated_derivedQcohOnSite :
-    (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).IsTriangulated :=
-  DerivedCategoryB.derivedCategoryB_isTriangulated _ (isWeakSerre_qcohOnSite B S hS)
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isTriangulated_derivedQcohOnSite :
+    (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).IsTriangulated :=
+  Stacks.DerivedCategoryB.derivedCategoryB_isTriangulated _ (Stacks.AlgebraicGeometry.SmallEtale.isWeakSerre_qcohOnSite B S hS)
 
-variable [HasDerivedCategory.{w} (qcohOnSite B S hS).FullSubcategory]
+variable [HasDerivedCategory.{w} (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory]
 
 /-- The derived functor of the inclusion of the quasi-coherent `𝒪`-modules of `S_étale` has
 quasi-coherent cohomology in every degree: the inclusion is exact, so it commutes with
 cohomology. -/
-theorem derivedQcohOnSiteComparison_mem
-    (K : DerivedCategory (qcohOnSite B S hS).FullSubcategory) :
-    DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)
-      ((qcohOnSite B S hS).ι.mapDerivedCategory.obj K) := fun n =>
-  (qcohOnSite B S hS).prop_of_iso
-    ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (qcohOnSite B S hS).ι n).app K).symm
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedQcohOnSiteComparison_mem
+    (K : DerivedCategory (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory) :
+    Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι.mapDerivedCategory.obj K) := fun n =>
+  (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).prop_of_iso
+    ((Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+      (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι n).app K).symm
     ((DerivedCategory.homologyFunctor _ n).obj K).property
 
 /-- The comparison functor `D(QCoh(S_étale, 𝒪)) ⥤ D_QCoh(S_étale, 𝒪)`: the derived functor of
@@ -245,11 +245,11 @@ complexes with quasi-coherent cohomology.
 No `@[stacks]` attribute: this is the small étale analogue of Stacks 06VT, i.e. the situation of
 Stacks 08F1 for the small étale site of a scheme rather than of an algebraic space, the same
 reason `AlgebraicGeometry.Space.quasicoherentDerivedComparison` is untagged. -/
-def derivedQcohOnSiteComparison :
-    DerivedCategory (qcohOnSite B S hS).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory :=
-  (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).lift
-    (qcohOnSite B S hS).ι.mapDerivedCategory (derivedQcohOnSiteComparison_mem B S hS)
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedQcohOnSiteComparison :
+    DerivedCategory (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory ⥤
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory :=
+  (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).lift
+    (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι.mapDerivedCategory (Stacks.AlgebraicGeometry.SmallEtale.derivedQcohOnSiteComparison_mem B S hS)
 
 end Comparison
 
@@ -261,48 +261,48 @@ section Abelian
 hypothesis: composed with the additive and faithful inclusion of `QCoh(S_étale, 𝒪)` it is
 `AlgebraicGeometry.SmallEtale.associatedModuleQcoh`, which is additive because `ε^*` and the
 inclusion of `QCoh(𝒪_S)` are. -/
-instance additive_associatedModuleQcohOnSite :
-    (associatedModuleQcohOnSite B S hS).Additive :=
-  have h : (associatedModuleQcoh B S hS).Additive := inferInstance
-  have : (associatedModuleQcohOnSite B S hS ⋙ (qcohOnSite B S hS).ι).Additive := h
-  Functor.additive_of_comp_faithful _ (qcohOnSite B S hS).ι
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.additive_associatedModuleQcohOnSite :
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).Additive :=
+  have h : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS).Additive := inferInstance
+  have : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS ⋙ (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι).Additive := h
+  Functor.additive_of_comp_faithful _ (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι
 
-variable (hsurj : QuasicoherentIsEssImageAssociatedModule B S hS)
+variable (hsurj : Stacks.AlgebraicGeometry.SmallEtale.QuasicoherentIsEssImageAssociatedModule B S hS)
 
 /-- **Stacks 03DX (2) at `τ = étale`, bundled.**  Over essential surjectivity, `𝓕 ↦ 𝓕^a` is an
 equivalence `QCoh(𝒪_S) ≌ QCoh(S_étale, 𝒪)`. -/
-def associatedModuleQcohOnSiteEquivalence :
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSiteEquivalence :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ≌
-      (qcohOnSite B S hS).FullSubcategory :=
-  have := isEquivalence_associatedModuleQcohOnSite B S hS hsurj
-  (associatedModuleQcohOnSite B S hS).asEquivalence
+      (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite B S hS hsurj
+  (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).asEquivalence
 
 include hsurj in
 /-- The corestricted functor `ε^* : QCoh(𝒪_S) ⥤ QCoh(S_étale, 𝒪)` is left exact: being an
 equivalence it preserves all limits. -/
-theorem preservesFiniteLimits_associatedModuleQcohOnSite :
-    PreservesFiniteLimits (associatedModuleQcohOnSite B S hS) :=
-  have := isEquivalence_associatedModuleQcohOnSite B S hS hsurj
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModuleQcohOnSite :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS) :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite B S hS hsurj
   inferInstance
 
 include hsurj in
 /-- The corestricted functor `ε^* : QCoh(𝒪_S) ⥤ QCoh(S_étale, 𝒪)` is right exact: being an
 equivalence it preserves all colimits. -/
-theorem preservesFiniteColimits_associatedModuleQcohOnSite :
-    PreservesFiniteColimits (associatedModuleQcohOnSite B S hS) :=
-  have := isEquivalence_associatedModuleQcohOnSite B S hS hsurj
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_associatedModuleQcohOnSite :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS) :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleQcohOnSite B S hS hsurj
   inferInstance
 
 variable [HasDerivedCategory.{w} (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory]
-  [HasDerivedCategory.{w} (qcohOnSite B S hS).FullSubcategory]
+  [HasDerivedCategory.{w} (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory]
 
 /-- The functor `D(QCoh(𝒪_S)) ⥤ D(QCoh(S_étale, 𝒪))` induced by the exact corestricted `ε^*`. -/
-def associatedModuleDerivedQcoh :
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedModuleDerivedQcoh :
     DerivedCategory (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      DerivedCategory (qcohOnSite B S hS).FullSubcategory :=
-  have := preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
-  have := preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
-  (associatedModuleQcohOnSite B S hS).mapDerivedCategory
+      DerivedCategory (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
+  (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS).mapDerivedCategory
 
 include hsurj in
 /-- **Stacks 03DX (2) at `τ = étale`, derived.**  `ε^*` induces an equivalence of the derived
@@ -312,18 +312,18 @@ categories of the abelian categories of quasi-coherent modules,
 The only input beyond the functor and its full faithfulness is the essential surjectivity
 witness `hsurj`, which `AlgebraicGeometry.SmallEtale.quasicoherentIsEssImageAssociatedModule`
 supplies; an equivalence of abelian categories is automatically exact. -/
-theorem isEquivalence_associatedModuleDerivedQcoh :
-    (associatedModuleDerivedQcoh.{w} B S hS hsurj).IsEquivalence := by
-  have hL := preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
-  have hC := preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
-  have : (associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor.Additive :=
-    additive_associatedModuleQcohOnSite B S hS
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleDerivedQcoh :
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleDerivedQcoh.{w} B S hS hsurj).IsEquivalence := by
+  have hL := Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
+  have hC := Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
+  have : (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor.Additive :=
+    Stacks.AlgebraicGeometry.SmallEtale.additive_associatedModuleQcohOnSite B S hS
   have : PreservesFiniteLimits
-    (associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor := hL
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor := hL
   have : PreservesFiniteColimits
-    (associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor := hC
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSiteEquivalence B S hS hsurj).functor := hC
   exact Stacks.DerivedQCoh.isEquivalence_mapDerivedCategory
-    (associatedModuleQcohOnSiteEquivalence B S hS hsurj)
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSiteEquivalence B S hS hsurj)
 
 end Abelian
 
@@ -332,35 +332,35 @@ end Abelian
 section Derived
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- **Stacks 03DV (2) at `τ = étale`, derived.**  `ε^*` carries a complex of `𝒪_S`-modules with
 quasi-coherent cohomology to a complex of `𝒪`-modules on `S_étale` with quasi-coherent
 cohomology: `ε^*` is exact, so `Hⁿ(ε^* K) ≅ ε^*(Hⁿ K)`, and `ε^*` preserves quasi-coherence. -/
-theorem derivedAssociatedModule_mem
-    (K : (DerivedCategoryB.derivedCategoryB
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_mem
+    (K : (Stacks.DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory) :
-    DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)
-      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj K.obj) := fun n =>
-  (qcohOnSite B S hS).prop_of_iso
-    ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-      (associatedModuleOfSheaf B S hS) n).app K.obj).symm
-    (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS
+    Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj K.obj) := fun n =>
+  (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).prop_of_iso
+    ((Stacks.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS) n).app K.obj).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS
       ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} S.ringCatSheaf) n).obj K.obj) (K.property n))
 
 /-- **The functor of Stacks 071Q**: `ε^* : D_QCoh(𝒪_S) ⥤ D_QCoh(S_étale, 𝒪)`, the derived
 functor of the exact `ε^*` corestricted to the complexes with quasi-coherent cohomology on both
 sides. -/
-def derivedAssociatedModule :
-    (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule :
+    (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory :=
-  (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).lift
-    ((DerivedCategoryB.derivedCategoryB
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory :=
+  (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).lift
+    ((Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι ⋙
-      (associatedModuleOfSheaf B S hS).mapDerivedCategory)
-    (derivedAssociatedModule_mem B S hS)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory)
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_mem B S hS)
 
 end Derived
 
@@ -369,10 +369,10 @@ end Derived
 section Equivalence
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
   [HasDerivedCategory.{w} (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory]
-  [HasDerivedCategory.{w} (qcohOnSite B S hS).FullSubcategory]
-  (hsurj : QuasicoherentIsEssImageAssociatedModule B S hS)
+  [HasDerivedCategory.{w} (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).FullSubcategory]
+  (hsurj : Stacks.AlgebraicGeometry.SmallEtale.QuasicoherentIsEssImageAssociatedModule B S hS)
 
 /-- The two derived functors induced by `ε^*` are intertwined by the comparison functors of
 Stacks 06VT: the square whose rows are the derived functors of `ε^*` on `D(QCoh)` and on
@@ -381,25 +381,25 @@ Stacks 06VT: the square whose rows are the derived functors of `ε^*` on `D(QCoh
 The inclusion of `D_QCoh(S_étale, 𝒪)` is fully faithful, so it is enough to check the square
 after composing with it; there both sides are the derived functor of
 `AlgebraicGeometry.SmallEtale.associatedModuleQcoh`. -/
-def derivedQuasicoherentComparisonSquare :
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedQuasicoherentComparisonSquare :
     Stacks.AlgebraicGeometry.QuasicoherentDerived.derivedQuasicoherentComparison.{w} S ⋙
-        derivedAssociatedModule.{w} B S hS ≅
-      associatedModuleDerivedQcoh.{w} B S hS hsurj ⋙ derivedQcohOnSiteComparison.{w} B S hS :=
-  have : PreservesFiniteLimits (associatedModuleQcohOnSite B S hS) :=
-    preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
-  have : PreservesFiniteColimits (associatedModuleQcohOnSite B S hS) :=
-    preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
+        Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS ≅
+      Stacks.AlgebraicGeometry.SmallEtale.associatedModuleDerivedQcoh.{w} B S hS hsurj ⋙ Stacks.AlgebraicGeometry.SmallEtale.derivedQcohOnSiteComparison.{w} B S hS :=
+  have : PreservesFiniteLimits (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS) :=
+    Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModuleQcohOnSite B S hS hsurj
+  have : PreservesFiniteColimits (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS) :=
+    Stacks.AlgebraicGeometry.SmallEtale.preservesFiniteColimits_associatedModuleQcohOnSite B S hS hsurj
   Functor.fullyFaithfulCancelRight
-    (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).ι
+    (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).ι
     (mapDerivedCategoryCompIso (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι
-        (associatedModuleOfSheaf B S hS) (associatedModuleQcoh B S hS) (Iso.refl _) ≪≫
-      (mapDerivedCategoryCompIso (associatedModuleQcohOnSite B S hS) (qcohOnSite B S hS).ι
-        (associatedModuleQcoh B S hS) (Iso.refl _)).symm)
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS) (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS) (Iso.refl _) ≪≫
+      (mapDerivedCategoryCompIso (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcohOnSite B S hS) (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS).ι
+        (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS) (Iso.refl _)).symm)
 
 variable
   [(Stacks.AlgebraicGeometry.QuasicoherentDerived.derivedQuasicoherentComparison.{w}
     S).IsEquivalence]
-  [(derivedQcohOnSiteComparison.{w} B S hS).IsEquivalence]
+  [(Stacks.AlgebraicGeometry.SmallEtale.derivedQcohOnSiteComparison.{w} B S hS).IsEquivalence]
 
 include hsurj in
 /-- **The equivalence of Stacks 071Q, through `D(QCoh)`.**  If the comparison functors
@@ -410,26 +410,26 @@ include hsurj in
 
 This is weaker than Stacks 071Q, whose statement for every scheme is
 `AlgebraicGeometry.SmallEtale.derivedAssociatedModule_isEquivalence`. -/
-theorem isEquivalence_derivedAssociatedModule :
-    (derivedAssociatedModule.{w} B S hS).IsEquivalence := by
-  have := isEquivalence_associatedModuleDerivedQcoh.{w} B S hS hsurj
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_derivedAssociatedModule :
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS).IsEquivalence := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_associatedModuleDerivedQcoh.{w} B S hS hsurj
   have : (Stacks.AlgebraicGeometry.QuasicoherentDerived.derivedQuasicoherentComparison.{w} S ⋙
-      derivedAssociatedModule.{w} B S hS).IsEquivalence :=
+      Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS).IsEquivalence :=
     Functor.isEquivalence_of_iso
-      (derivedQuasicoherentComparisonSquare.{w} B S hS hsurj).symm
+      (Stacks.AlgebraicGeometry.SmallEtale.derivedQuasicoherentComparisonSquare.{w} B S hS hsurj).symm
   exact Functor.isEquivalence_of_comp_left
     (Stacks.AlgebraicGeometry.QuasicoherentDerived.derivedQuasicoherentComparison.{w} S)
-    (derivedAssociatedModule.{w} B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS)
 
 /-- The equivalence of `isEquivalence_derivedAssociatedModule`, bundled, with functor `ε^*`.  The
 bundled equivalence of Stacks 071Q for every scheme is
 `AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh`. -/
-def derivedAssociatedModuleEquivalence :
-    (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalence :
+    (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory ≌
-      (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory :=
-  have := isEquivalence_derivedAssociatedModule.{w} B S hS hsurj
-  (derivedAssociatedModule.{w} B S hS).asEquivalence
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.isEquivalence_derivedAssociatedModule.{w} B S hS hsurj
+  (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS).asEquivalence
 
 end Equivalence
 
@@ -438,78 +438,78 @@ end Equivalence
 section Unconditional
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
-  [HasDerivedCategory.{w} (SheafOfModules.{u} (structureSheaf B S hS))]
+  [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- `Rε_* : D_QCoh(S_étale, 𝒪) ⥤ D_QCoh(𝒪_S)`: the derived direct image along `ε`, corestricted
 to the complexes with quasi-coherent cohomology on both sides.  It lands there because
 `H^q(Rε_* E) = ε_* H^q(E)` is quasi-coherent for `E` with quasi-coherent cohomology. -/
-def derivedRestrictModuleQcoh :
-    (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModuleQcoh :
+    (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory ⥤
+      (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory :=
-  (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).lift
-    ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).ι ⋙ derivedRestrictModule B S hS)
-    (fun E n => isQuasicoherent_homology_derivedRestrictModule B S hS
+  (Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).lift
+    ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).ι ⋙ Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModule B S hS)
+    (fun E n => Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_homology_derivedRestrictModule B S hS
       E.obj E.property n)
 
 /-- `ε^* ⊣ Rε_*` on the derived categories with quasi-coherent cohomology: the restriction of
 `AlgebraicGeometry.SmallEtale.derivedAssociatedModuleAdjunction` to the two full subcategories. -/
-def derivedAssociatedModuleQcohAdjunction :
-    derivedAssociatedModule.{w} B S hS ⊣ derivedRestrictModuleQcoh.{w} B S hS :=
-  (derivedAssociatedModuleAdjunction B S hS).restrictFullyFaithful
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction :
+    Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS ⊣ Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModuleQcoh.{w} B S hS :=
+  (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleAdjunction B S hS).restrictFullyFaithful
     (ObjectProperty.fullyFaithfulι _) (ObjectProperty.fullyFaithfulι _)
     (ObjectProperty.liftCompιIso _ _ _).symm (ObjectProperty.liftCompιIso _ _ _).symm
 
 /-- The unit of `ε^* ⊣ Rε_*` on `D_QCoh(𝒪_S)` is an isomorphism. -/
-instance isIso_derivedAssociatedModuleQcohAdjunction_unit_app
-    (X : (DerivedCategoryB.derivedCategoryB
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_derivedAssociatedModuleQcohAdjunction_unit_app
+    (X : (Stacks.DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory) :
-    IsIso ((derivedAssociatedModuleQcohAdjunction.{w} B S hS).unit.app X) := by
-  have : IsIso ((DerivedCategoryB.derivedCategoryB
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).unit.app X) := by
+  have : IsIso ((Stacks.DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι.map
-        ((derivedAssociatedModuleQcohAdjunction.{w} B S hS).unit.app X)) := by
+        ((Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).unit.app X)) := by
     refine (congrArg (fun f => IsIso f) (Adjunction.map_restrictFullyFaithful_unit_app
-      (derivedAssociatedModuleAdjunction B S hS) (ObjectProperty.fullyFaithfulι _)
+      (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleAdjunction B S hS) (ObjectProperty.fullyFaithfulι _)
       (ObjectProperty.fullyFaithfulι _) (ObjectProperty.liftCompιIso _ _ _).symm
       (ObjectProperty.liftCompιIso _ _ _).symm X)).mpr ?_
-    refine IsIso.comp_isIso' (isIso_derivedAssociatedModuleAdjunction_unit_app B S hS X.obj
+    refine IsIso.comp_isIso' (Stacks.AlgebraicGeometry.SmallEtale.isIso_derivedAssociatedModuleAdjunction_unit_app B S hS X.obj
       X.property) (IsIso.comp_isIso' ?_ ?_)
     · exact @Functor.map_isIso _ _ _ _ _ _ _ _ (Iso.isIso_hom (Iso.app
-        ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).liftCompιIso
-        ((DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι ⋙
-          (associatedModuleOfSheaf B S hS).mapDerivedCategory)
-          (derivedAssociatedModule_mem B S hS)).symm X))
+        ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).liftCompιIso
+        ((Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι ⋙
+          (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory)
+          (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_mem B S hS)).symm X))
     · exact Iso.isIso_hom (Iso.app
-        ((DerivedCategoryB.derivedCategoryB
+        ((Stacks.DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent S.ringCatSheaf)).liftCompιIso
-        ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).ι ⋙ derivedRestrictModule B S hS)
+        ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).ι ⋙ Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModule B S hS)
         (fun E n =>
-          isQuasicoherent_homology_derivedRestrictModule B S hS E.obj E.property n)).symm _)
+          Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_homology_derivedRestrictModule B S hS E.obj E.property n)).symm _)
   exact (ObjectProperty.fullyFaithfulι _).isIso_of_isIso_map _
 
 /-- The counit of `ε^* ⊣ Rε_*` on `D_QCoh(S_étale, 𝒪)` is an isomorphism. -/
-instance isIso_derivedAssociatedModuleQcohAdjunction_counit_app
-    (E : (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory) :
-    IsIso ((derivedAssociatedModuleQcohAdjunction.{w} B S hS).counit.app E) := by
-  have : IsIso ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).ι.map
-      ((derivedAssociatedModuleQcohAdjunction.{w} B S hS).counit.app E)) := by
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_derivedAssociatedModuleQcohAdjunction_counit_app
+    (E : (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory) :
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).counit.app E) := by
+  have : IsIso ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).ι.map
+      ((Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).counit.app E)) := by
     refine (congrArg (fun f => IsIso f) (Adjunction.map_restrictFullyFaithful_counit_app
-      (derivedAssociatedModuleAdjunction B S hS) (ObjectProperty.fullyFaithfulι _)
+      (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleAdjunction B S hS) (ObjectProperty.fullyFaithfulι _)
       (ObjectProperty.fullyFaithfulι _) (ObjectProperty.liftCompιIso _ _ _).symm
       (ObjectProperty.liftCompιIso _ _ _).symm E)).mpr ?_
     refine IsIso.comp_isIso' ?_ (IsIso.comp_isIso' ?_
-      (isIso_derivedAssociatedModuleAdjunction_counit_app B S hS E.obj E.property))
+      (Stacks.AlgebraicGeometry.SmallEtale.isIso_derivedAssociatedModuleAdjunction_counit_app B S hS E.obj E.property))
     · exact Iso.isIso_inv (Iso.app
-        ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).liftCompιIso
-        ((DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι ⋙
-          (associatedModuleOfSheaf B S hS).mapDerivedCategory)
-          (derivedAssociatedModule_mem B S hS)).symm _)
+        ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).liftCompιIso
+        ((Stacks.DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf)).ι ⋙
+          (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory)
+          (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_mem B S hS)).symm _)
     · exact @Functor.map_isIso _ _ _ _ _ _ _ _ (Iso.isIso_inv (Iso.app
-        ((DerivedCategoryB.derivedCategoryB
+        ((Stacks.DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent S.ringCatSheaf)).liftCompιIso
-        ((DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).ι ⋙ derivedRestrictModule B S hS)
+        ((Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).ι ⋙ Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModule B S hS)
         (fun E n =>
-          isQuasicoherent_homology_derivedRestrictModule B S hS E.obj E.property n)).symm E))
+          Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_homology_derivedRestrictModule B S hS E.obj E.property n)).symm E))
   exact (ObjectProperty.fullyFaithfulι _).isIso_of_isIso_map _
 
 /-- **Stacks 071Q.**  For a scheme `S`, the functor `ε^* : D_QCoh(𝒪_S) ⟶ D_QCoh(S_étale, 𝒪)`
@@ -521,30 +521,30 @@ cohomology, where its unit and counit are isomorphisms because `H^q(Rε_* E) = �
 `E` with quasi-coherent cohomology (Stacks 03DW, 01XB and 0BKZ) and `ε^*` and `ε_*` are mutually
 inverse on quasi-coherent modules (Stacks 03DX). -/
 @[stacks 071Q]
-theorem derivedAssociatedModule_isEquivalence :
-    (derivedAssociatedModule.{w} B S hS).IsEquivalence :=
-  (derivedAssociatedModuleQcohAdjunction.{w} B S hS).toEquivalence.isEquivalence_functor
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule_isEquivalence :
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS).IsEquivalence :=
+  (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).toEquivalence.isEquivalence_functor
 
 /-- **Stacks 071Q**, bundled: the equivalence `D_QCoh(𝒪_S) ≌ D_QCoh(S_étale, 𝒪)` with functor
 `ε^*` and quasi-inverse `Rε_*`. -/
-def derivedAssociatedModuleEquivalenceQcoh :
-    (DerivedCategoryB.derivedCategoryB
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh :
+    (Stacks.DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).FullSubcategory ≌
-      (DerivedCategoryB.derivedCategoryB (qcohOnSite B S hS)).FullSubcategory :=
-  (derivedAssociatedModuleQcohAdjunction.{w} B S hS).toEquivalence
+      (Stacks.DerivedCategoryB.derivedCategoryB (Stacks.AlgebraicGeometry.SmallEtale.qcohOnSite B S hS)).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleQcohAdjunction.{w} B S hS).toEquivalence
 
 /-- The functor of `derivedAssociatedModuleEquivalenceQcoh` is `ε^*`. -/
 @[simp]
-lemma derivedAssociatedModuleEquivalenceQcoh_functor :
-    (derivedAssociatedModuleEquivalenceQcoh.{w} B S hS).functor =
-      derivedAssociatedModule.{w} B S hS :=
+lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh_functor :
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh.{w} B S hS).functor =
+      Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModule.{w} B S hS :=
   rfl
 
 /-- The inverse of `derivedAssociatedModuleEquivalenceQcoh` is `Rε_*`. -/
 @[simp]
-lemma derivedAssociatedModuleEquivalenceQcoh_inverse :
-    (derivedAssociatedModuleEquivalenceQcoh.{w} B S hS).inverse =
-      derivedRestrictModuleQcoh.{w} B S hS :=
+lemma _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh_inverse :
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedAssociatedModuleEquivalenceQcoh.{w} B S hS).inverse =
+      Stacks.AlgebraicGeometry.SmallEtale.derivedRestrictModuleQcoh.{w} B S hS :=
   rfl
 
 end Unconditional

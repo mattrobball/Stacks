@@ -51,6 +51,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open Set Topology
@@ -108,3 +109,4 @@ theorem mk_le_mk_set_set_of_denseRange
     (f : X → Y) (hf : Continuous f) (hd : DenseRange f) :
     Cardinal.mk Y ≤ Cardinal.mk (Set (Set X)) :=
   Cardinal.mk_le_of_injective (injective_closureImageOpens f hf hd)
+end Stacks

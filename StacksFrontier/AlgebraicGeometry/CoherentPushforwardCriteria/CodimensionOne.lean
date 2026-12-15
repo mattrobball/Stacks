@@ -51,6 +51,7 @@ instance on an integral scheme, so no localization has to be constructed here.
 * [Stacks Project, Tag 02IZ](https://stacks.math.columbia.edu/tag/02IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -58,6 +59,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A domain whose fraction field is a finite module over it is a field: the fraction field is
 then integral over the domain, and an integral extension of a domain is a field only if the
@@ -71,7 +73,7 @@ private theorem isField_of_finite_fractionRing (A K : Type u) [CommRing A] [IsDo
 /-- A point of an irreducible scheme other than the generic point is a *strict* specialization of
 the generic point. The order on the points of a scheme is specialization, and a scheme is `T0`, so
 the two specializations between `y` and the generic point would make them equal. -/
-theorem lt_genericPoint {X : Scheme.{u}} [IrreducibleSpace X] {y : X}
+theorem lt_genericPoint {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] {y : X}
     (hy : y ≠ genericPoint X) : y < genericPoint X :=
   ⟨genericPoint_specializes y, fun h =>
     hy (inseparable_iff_specializes_and.mpr ⟨h, genericPoint_specializes y⟩).eq⟩
@@ -79,7 +81,7 @@ theorem lt_genericPoint {X : Scheme.{u}} [IrreducibleSpace X] {y : X}
 /-- **The local ring at a non-generic point of an irreducible scheme has dimension at least
 one.** The generic point is a strict specialization of `y`, so the coheight of `y` is at least
 one, and that coheight is the Krull dimension of the local ring by [Stacks, Tag 02IZ]. -/
-theorem one_le_ringKrullDim_stalk {X : Scheme.{u}} [IrreducibleSpace X] {y : X}
+theorem one_le_ringKrullDim_stalk {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] {y : X}
     (hy : y ≠ genericPoint X) : (1 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk y) := by
   have hco : (1 : ℕ∞) ≤ Order.coheight y :=
     le_trans (by simp) (Order.coheight_add_one_le (lt_genericPoint hy))
@@ -89,7 +91,7 @@ theorem one_le_ringKrullDim_stalk {X : Scheme.{u}} [IrreducibleSpace X] {y : X}
 /-- **A non-generic point whose local ring has dimension at most one has dimension exactly
 one.** This is the form in which the codimension hypothesis of [Stacks, Tag 0AWC] is used: the
 hypothesis there is an inequality, while the completion argument needs an equality. -/
-theorem ringKrullDim_stalk_eq_one {X : Scheme.{u}} [IrreducibleSpace X] {y : X}
+theorem ringKrullDim_stalk_eq_one {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X] {y : X}
     (hy : y ≠ genericPoint X) (h : ringKrullDim (X.presheaf.stalk y) ≤ 1) :
     ringKrullDim (X.presheaf.stalk y) = 1 :=
   le_antisymm h (one_le_ringKrullDim_stalk hy)
@@ -100,7 +102,7 @@ the local ring at a point other than the generic point.
 This is the closing step of the first paragraph of the cited remark, where the module of sections
 of the direct image is identified with the function field of the closure of an associated point
 and has to fail to be finite. -/
-theorem not_module_finite_functionField {X : Scheme.{u}} [IsIntegral X] {y : X}
+theorem not_module_finite_functionField {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {y : X}
     (hy : y ≠ genericPoint X) :
     ¬ Module.Finite (X.presheaf.stalk y) X.functionField := by
   intro h
@@ -113,7 +115,7 @@ theorem not_module_finite_functionField {X : Scheme.{u}} [IsIntegral X] {y : X}
 /-- The contrapositive of `AlgebraicGeometry.not_module_finite_functionField`: a point of an
 integral scheme whose local ring has the function field as a finite module is the generic
 point. -/
-theorem eq_genericPoint_of_module_finite_functionField {X : Scheme.{u}} [IsIntegral X] {y : X}
+theorem eq_genericPoint_of_module_finite_functionField {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {y : X}
     (h : Module.Finite (X.presheaf.stalk y) X.functionField) : y = genericPoint X := by
   by_contra hy
   exact not_module_finite_functionField hy h
@@ -121,3 +123,4 @@ theorem eq_genericPoint_of_module_finite_functionField {X : Scheme.{u}} [IsInteg
 end AlgebraicGeometry
 
 end
+end Stacks

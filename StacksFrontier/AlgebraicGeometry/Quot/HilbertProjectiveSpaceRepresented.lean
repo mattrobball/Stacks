@@ -28,80 +28,80 @@ This is the target of the embedding of `Mor^{P, ℳ}_T(Z, X)` in the proof of St
 * `AlgebraicGeometry.Space.exists_mono_hilbertPolynomialSubfunctor_productSnd`.
 -/
 
-attribute [local instance] AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
+attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isInvertible_twistingModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.ProjectiveQuotOverSpace
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
 local notation "ℤS" => B.contains_integerBase
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase ℤS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase ℤS
 
 /-- The projective frame of `Y × ℙⁿ_ℤ ⟶ Y` on the Quot situation of its structure sheaf. -/
-abbrev productStructureFrame (n : ℕ) (Y : AlgebraicSpaces B integerBase ℤS) :
+abbrev _root_.Stacks.AlgebraicGeometry.Space.productStructureFrame (n : ℕ) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) :
     ProjectiveFrame B n
-      (structureSheafQuotSituation (productSnd n Y) (isFinitePresentation_productSnd n Y)) :=
+      (Stacks.AlgebraicGeometry.Space.structureSheafQuotSituation (productSnd n Y) (isFinitePresentation_productSnd n Y)) :=
   ⟨productFst n Y, isPullback_productSpace n Y⟩
 
 /-- `𝒪(1)` on `Y × ℙⁿ_ℤ`, the twisting module of the projective frame. -/
-abbrev productTwistingModule (n : ℕ) (Y : AlgebraicSpaces B integerBase ℤS) :
-    Modules.{u, u} B integerBase ℤS (ProjectiveQuotOverSpace.productSpace n Y).obj
-      (ProjectiveQuotOverSpace.productSpace n Y).property :=
-  twistingModule (productStructureFrame n Y)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.productTwistingModule (n : ℕ) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B Stacks.AlgebraicGeometry.integerBase ℤS (productSpace n Y).obj
+      (productSpace n Y).property :=
+  twistingModule (Stacks.AlgebraicGeometry.Space.productStructureFrame n Y)
 
 /-- `𝒪(1)` on `Y × ℙⁿ_ℤ` is an invertible module. -/
-theorem isInvertible_productTwistingModule (n : ℕ) (Y : AlgebraicSpaces B integerBase ℤS) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isInvertible_productTwistingModule (n : ℕ) (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase ℤS) :
     Stacks.SheafOfModules.IsInvertible
-      (structurePresheaf B integerBase ℤS (ProjectiveQuotOverSpace.productSpace n Y).obj)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B Stacks.AlgebraicGeometry.integerBase ℤS (productSpace n Y).obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B integerBase ℤS (ProjectiveQuotOverSpace.productSpace n Y).obj
-          (ProjectiveQuotOverSpace.productSpace n
-              Y).property).O)).property (productTwistingModule n Y) :=
-  isInvertible_twistingModule (productStructureFrame n Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B Stacks.AlgebraicGeometry.integerBase ℤS (productSpace n Y).obj
+          (productSpace n
+              Y).property).O)).property (Stacks.AlgebraicGeometry.Space.productTwistingModule n Y) :=
+  isInvertible_twistingModule (Stacks.AlgebraicGeometry.Space.productStructureFrame n Y)
 
-attribute [local instance] AlgebraicGeometry.Space.isInvertible_productTwistingModule
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isInvertible_productTwistingModule
 
 /-- **`Hilb^{P, 𝒪(1)}_{(T × ℙⁿ)/T}` is represented by a scheme proper over `T`**, for `T` affine
 and `P` numerical: the corresponding subfunctor of any model of the Hilbert functor is the image of
 a monomorphism from `h_H`, with `H` proper over `T`, lying over `T`. -/
-theorem exists_mono_hilbertPolynomialSubfunctor_productSnd (n : ℕ)
-    (T : BigFppfOver B integerBase ℤS) [IsAffine ((𝒯).obj T)]
-    (MP : HilbertPresheafModel (productSnd n (schemeSpace T))) {P : ℤ → ℤ} {p : Polynomial ℚ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mono_hilbertPolynomialSubfunctor_productSnd (n : ℕ)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS) [IsAffine ((𝒯).obj T)]
+    (MP : Stacks.AlgebraicGeometry.Space.HilbertPresheafModel (productSnd n (Stacks.AlgebraicGeometry.schemeSpace T))) {P : ℤ → ℤ} {p : Polynomial ℚ}
     (hP : ∀ m : ℤ, p.eval (m : ℚ) = (P m : ℚ)) :
-    ∃ (H : BigFppfOver B integerBase ℤS) (ξ : yoneda.obj H ⟶ MP.presheaf) (qH : H ⟶ T),
+    ∃ (H : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS) (ξ : yoneda.obj H ⟶ MP.presheaf) (qH : H ⟶ T),
       Mono ξ ∧
-      (∀ (T' : BigFppfOver B integerBase ℤS) (w : MP.presheaf.obj (Opposite.op T')),
+      (∀ (T' : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS) (w : MP.presheaf.obj (Opposite.op T')),
         w ∈ Set.range (ξ.app (Opposite.op T')) ↔
-          MP.familyEquiv T' w ∈ (hilbertPolynomialSubfunctor (productSnd n (schemeSpace T))
-            (isFinitePresentation_productSnd n (schemeSpace T))
-            (productTwistingModule n (schemeSpace T)) P).obj (Opposite.op T')) ∧
+          MP.familyEquiv T' w ∈ (Stacks.AlgebraicGeometry.Space.hilbertPolynomialSubfunctor (productSnd n (Stacks.AlgebraicGeometry.schemeSpace T))
+            (isFinitePresentation_productSnd n (Stacks.AlgebraicGeometry.schemeSpace T))
+            (Stacks.AlgebraicGeometry.Space.productTwistingModule n (Stacks.AlgebraicGeometry.schemeSpace T)) P).obj (Opposite.op T')) ∧
       ξ ≫ MP.toBase = yoneda.map qH ∧ _root_.AlgebraicGeometry.IsProper ((𝒯).map qH) := by
-  let f := productSnd n (schemeSpace T)
-  let hf := isFinitePresentation_productSnd n (schemeSpace T)
-  let D := structureSheafQuotSituation f hf
-  let E := productStructureFrame n (schemeSpace T)
+  let f := productSnd n (Stacks.AlgebraicGeometry.schemeSpace T)
+  let hf := isFinitePresentation_productSnd n (Stacks.AlgebraicGeometry.schemeSpace T)
+  let D := Stacks.AlgebraicGeometry.Space.structureSheafQuotSituation f hf
+  let E := Stacks.AlgebraicGeometry.Space.productStructureFrame n (Stacks.AlgebraicGeometry.schemeSpace T)
   obtain ⟨H, e, q', hcomm, hprop⟩ :=
     isRepresentedProper_hilbertPolynomialQuot_twistingModule_of_affine D E (W := T) (Iso.refl _)
-      (isFiniteTypeOnSite_unit_structureRingSheaf B integerBase ℤS
-        (ProjectiveQuotOverSpace.productSpace n (schemeSpace T))) hP
+      (Stacks.AlgebraicGeometry.Space.isFiniteTypeOnSite_unit_structureRingSheaf B Stacks.AlgebraicGeometry.integerBase ℤS
+        (productSpace n (Stacks.AlgebraicGeometry.schemeSpace T))) hP
   let qH : H ⟶ T := Yoneda.fullyFaithful.preimage q'
   have hqH : yoneda.map qH = q' := Yoneda.fullyFaithful.map_preimage q'
   let Q := D.hilbertPolynomialQuot (twistingModule E) P
-  let ι0 := hilbertPresheafIsoQuotSitePresheaf f hf
+  let ι0 := Stacks.AlgebraicGeometry.Space.hilbertPresheafIsoQuotSitePresheaf f hf
   let ξ : yoneda.obj H ⟶ MP.presheaf := MP.mapFrom (e.hom ≫ Q.ι ≫ ι0.inv)
-  have hξ : ∀ (T' : BigFppfOver B integerBase ℤS) (g : (yoneda.obj H).obj (Opposite.op T')),
+  have hξ : ∀ (T' : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase ℤS) (g : (yoneda.obj H).obj (Opposite.op T')),
       MP.familyEquiv T' (ξ.app (Opposite.op T') g) =
         ι0.inv.app _ (Q.ι.app _ (e.hom.app _ (ULift.up g))) := fun T' g =>
     types_congr_hom (MP.iso.inv_hom_id_app (Opposite.op T'))
       ((e.hom ≫ Q.ι ≫ ι0.inv).app (Opposite.op T') (ULift.up g))
-  refine ⟨H, ξ, qH, ?_, fun T' w => ?_, ?_, (isProper_yoneda_map_iff B integerBase ℤS qH).1
+  refine ⟨H, ξ, qH, ?_, fun T' w => ?_, ?_, (Stacks.AlgebraicGeometry.Space.isProper_yoneda_map_iff B Stacks.AlgebraicGeometry.integerBase ℤS qH).1
     (hqH ▸ hprop)⟩
   · rw [NatTrans.mono_iff_mono_app]
     refine fun T' => (mono_iff_injective _).2 fun a b hab => ?_
@@ -123,11 +123,11 @@ theorem exists_mono_hilbertPolynomialSubfunctor_productSnd (n : ℕ)
       exact Iso.hom_inv_id_app_apply ι0 _ _
   · ext T' g
     refine (MP.toBase_mapFrom_app_apply _ T' g).trans ?_
-    have hbase : ι0.inv ≫ hilbertPresheafToBase f = D.quotSitePresheafToBase := by
-      rw [← hilbertPresheafIsoQuotSitePresheaf_hom_comp_quotSitePresheafToBase f hf]
+    have hbase : ι0.inv ≫ Stacks.AlgebraicGeometry.Space.hilbertPresheafToBase f = D.quotSitePresheafToBase := by
+      rw [← Stacks.AlgebraicGeometry.Space.hilbertPresheafIsoQuotSitePresheaf_hom_comp_quotSitePresheafToBase f hf]
       exact Iso.inv_hom_id_assoc ι0 _
     have h1 := congrArg ULift.down (types_congr_hom (NatTrans.congr_app hbase T' :
-      (ι0.inv ≫ hilbertPresheafToBase f).app T' = D.quotSitePresheafToBase.app T')
+      (ι0.inv ≫ Stacks.AlgebraicGeometry.Space.hilbertPresheafToBase f).app T' = D.quotSitePresheafToBase.app T')
         (Q.ι.app _ (e.hom.app _ (ULift.up g))))
     have h2 := congrArg ULift.down (types_congr_hom (NatTrans.congr_app hcomm T' :
       (e.hom ≫ Q.ι ≫ D.quotSitePresheafToBase).app T' =

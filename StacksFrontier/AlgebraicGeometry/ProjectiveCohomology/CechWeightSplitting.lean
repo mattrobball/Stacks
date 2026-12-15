@@ -142,7 +142,7 @@ abbrev chartIndices {n p : ℕ} (x : Fin (p + 1) → ULift.{u} (Fin (n + 1))) :
 /-- The presheaf of abelian groups of sections of the twist `𝒪(d)` on `Proj R[T₀, …, Tₙ]`. -/
 abbrev twistSections :
     ((AlgebraicGeometry.Proj (polyGrading R n)).Opens)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+  abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
 
 /-- **The Čech complex of `𝒪(d)` for the `n + 1` standard coordinate charts of
 `Proj R[T₀, …, Tₙ]`**, the complex whose homology is the cohomology computed by
@@ -153,7 +153,7 @@ abbrev cechTwistComplex :
         (SectionRing (AlgebraicGeometry.Proj (polyGrading R n)).ringCatSheaf ⊤)) ℕ :=
   cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
 
 /-- The raw component of a Čech cochain of `𝒪(d)` at a tuple. -/
 abbrev twistRawcomp {p : ℕ} (s : ToType ((cechTwistComplex R n d).X p))
@@ -162,7 +162,7 @@ abbrev twistRawcomp {p : ℕ} (s : ToType ((cechTwistComplex R n d).X p))
       (iSup_basicOpenXAtUniverse_eq_top R n).symm) x).left)) :=
   rawcomp (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s x
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s x
 
 /-- The component of a Čech cochain of `𝒪(d)` at a tuple, as a section over the intersection
 of the charts selected by that tuple. -/
@@ -171,14 +171,14 @@ abbrev twistMcomp {p : ℕ} (s : ToType ((cechTwistComplex R n d).X p))
     ToType ((twistSections R n d).obj (op (inter (basicOpenXAtUniverse R n) x))) :=
   mcomp (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s x
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s x
 
 /-- The differential of the Čech complex of `𝒪(d)`, on elements. -/
 abbrev cechTwistD {p : ℕ} (s : ToType ((cechTwistComplex R n d).X p)) :
     ToType ((cechTwistComplex R n d).X (p + 1)) :=
   md (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s
 
 /-! ### The intersections of the standard charts are standard opens -/
 
@@ -264,7 +264,7 @@ theorem cechTwistComp_add {p : ℕ} (s t : ToType ((cechTwistComplex R n d).X p)
     (Eq.trans (congrArg (res (twistSections R n d) (interCoverObject_left_eq R n x).ge)
       (map_add (ConcreteCategory.hom (π (coverObject (basicOpenXAtUniverse R n)
         (iSup_basicOpenXAtUniverse_eq_top R n).symm)
-        (sectionsPresheaf ⊤ (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p x))
+        (sectionsPresheaf ⊤ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p x))
         s t))
       (map_add _ _ _))) ?_
   exact map_add _ _ _
@@ -288,7 +288,7 @@ theorem cechTwist_ext {p : ℕ} (s t : ToType ((cechTwistComplex R n d).X p))
     (h : ∀ x, cechTwistComp R n d s x = cechTwistComp R n d t x) : s = t :=
   mcech_ext (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s t fun x =>
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s t fun x =>
     have h2 : res (twistSections R n d) (inter_basicOpenXAtUniverse R n x).ge
           (twistMcomp R n d s x) =
         res (twistSections R n d) (inter_basicOpenXAtUniverse R n x).ge
@@ -310,7 +310,7 @@ def cechTwistMk {p : ℕ}
     ToType ((cechTwistComplex R n d).X p) :=
   mmk (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)
     fun x => res (twistSections R n d) (inter_basicOpenXAtUniverse R n x).le
       ((sectionsTwistProdXEquivWeightSpan R (chartIndices x) d).symm (g x))
 
@@ -325,7 +325,7 @@ theorem cechTwistComp_cechTwistMk {p : ℕ}
           (res (twistSections R n d) (inter_basicOpenXAtUniverse R n x).ge z))
         (mcomp_mmk (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
           (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) _ x)).trans
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) _ x)).trans
       ((congrArg (sectionsTwistProdXEquivWeightSpan R (chartIndices x) d)
           ((res_res (twistSections R n d) (inter_basicOpenXAtUniverse R n x).ge
               (inter_basicOpenXAtUniverse R n x).le _).trans
@@ -376,7 +376,7 @@ theorem res_twistRawcomp_cechTwistD {p : ℕ} (s : ToType ((cechTwistComplex R n
     (res (twistSections R n d) (interCoverObject_left_eq R n y).ge)
     (rawcomp_md (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
       (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s y)) ?_
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) s y)) ?_
   refine Eq.trans (res_sum (twistSections R n d)
     (interCoverObject_left_eq R n y).ge Finset.univ _) ?_
   refine Finset.sum_congr rfl fun a _ => ?_

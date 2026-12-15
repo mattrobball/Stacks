@@ -89,6 +89,7 @@ topological space (in the sense of Definition 7, with the properties (a) and (b)
 (3) If $X$ is Noetherian, then $X'$ is a Noetherian spectral space.
 -/
 
+namespace Stacks
 open TopologicalSpace
 
 universe u v
@@ -422,3 +423,4 @@ theorem UniversalSoberMap.noetherianSpectralSpace
   have : PrespectralSpace X := instPrespectralSpaceOfNoetherianSpace
   have : QuasiSeparatedSpace X := NoetherianSpace.to_quasiSeparatedSpace
   exact c.spectralSpace
+end Stacks

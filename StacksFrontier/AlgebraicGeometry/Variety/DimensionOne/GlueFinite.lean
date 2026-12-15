@@ -58,7 +58,9 @@ morphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace Subring
+open scoped _root_.Subring
 
 open CategoryTheory
 
@@ -831,3 +833,4 @@ lemma existsUnique_range_comap_gluedSubringInclusion
     ha0 hba (mem_of_mem_jacobson_bot hbRad hqjmax)
 
 end Subring
+end Stacks

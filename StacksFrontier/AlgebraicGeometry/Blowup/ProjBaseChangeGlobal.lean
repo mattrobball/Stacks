@@ -119,7 +119,7 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
 `Spec (Away ℬ (f s)) ⟶ Spec (Away 𝒜 s)`, the two chart immersions and `Proj.map f` is cartesian.
 This is the statement that `D₊(f s)` is the preimage of `D₊(s)` under `Proj.map f`, in the form
 needed to check a statement about `Proj.map f` chart by chart. -/
-theorem isPullback_awayι_map (f : 𝒜 →+*ᵍ ℬ) (hf : ℬ₊ ≤ 𝒜₊.map f) {i : ℕ} (hi : 0 < i) (s : A)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isPullback_awayι_map (f : 𝒜 →+*ᵍ ℬ) (hf : ℬ₊ ≤ 𝒜₊.map f) {i : ℕ} (hi : 0 < i) (s : A)
     (hs : s ∈ 𝒜 i) :
     IsPullback (Spec.map (ofHom (Away.map f s))) (awayι ℬ (f s) (map_mem f hs) hi)
       (awayι 𝒜 s hs hi) (Proj.map f hf) :=
@@ -138,21 +138,21 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
   {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ]
 
 /-- If `f.comp g` is the identity then `Proj.map f` followed by `Proj.map g` is the identity. -/
-private theorem map_comp_map_eq_id {f : 𝒜 →+*ᵍ ℬ} (hf : ℬ₊ ≤ 𝒜₊.map f) {g : ℬ →+*ᵍ 𝒜}
+private theorem _root_.Stacks.AlgebraicGeometry.Proj.map_comp_map_eq_id {f : 𝒜 →+*ᵍ ℬ} (hf : ℬ₊ ≤ 𝒜₊.map f) {g : ℬ →+*ᵍ 𝒜}
     (hg : 𝒜₊ ≤ ℬ₊.map g) (h : f.comp g = GradedRingHom.id ℬ) :
     Proj.map f hf ≫ Proj.map g hg = 𝟙 _ := by
   rw [← map_comp g f hg hf]
-  exact (map_congr h _ (by simp)).trans map_id
+  exact (Stacks.AlgebraicGeometry.Proj.map_congr h _ (by simp)).trans map_id
 
 /-- **A graded ring homomorphism with a two-sided graded inverse induces an isomorphism of
 projective spectra.** Mathlib's `AlgebraicGeometry.Proj.map_comp` and
 `AlgebraicGeometry.Proj.map_id` make `Proj.map` a functor, so this is functoriality applied to an
 isomorphism; the inverse is given as data because Mathlib has no bundled isomorphism of graded
 rings. -/
-theorem isIso_map {f : 𝒜 →+*ᵍ ℬ} (hf : ℬ₊ ≤ 𝒜₊.map f) {g : ℬ →+*ᵍ 𝒜} (hg : 𝒜₊ ≤ ℬ₊.map g)
+theorem _root_.Stacks.AlgebraicGeometry.Proj.isIso_map {f : 𝒜 →+*ᵍ ℬ} (hf : ℬ₊ ≤ 𝒜₊.map f) {g : ℬ →+*ᵍ 𝒜} (hg : 𝒜₊ ≤ ℬ₊.map g)
     (hfg : g.comp f = GradedRingHom.id 𝒜) (hgf : f.comp g = GradedRingHom.id ℬ) :
     IsIso (Proj.map f hf) := by
-  exact ⟨Proj.map g hg, map_comp_map_eq_id hf hg hgf, map_comp_map_eq_id hg hf hfg⟩
+  exact ⟨Proj.map g hg, Stacks.AlgebraicGeometry.Proj.map_comp_map_eq_id hf hg hgf, Stacks.AlgebraicGeometry.Proj.map_comp_map_eq_id hg hf hfg⟩
 
 end IsIso
 
@@ -166,7 +166,7 @@ section OpensRange
 that equality. The instance `IsOpenImmersion iU` is not a real hypothesis — it follows from the
 square by `CategoryTheory.MorphismProperty.of_isPullback` — but it is needed to form
 `Scheme.Hom.opensRange iU` in the statement. -/
-theorem opensRange_eq_preimage_of_isPullback {X Y U V : Scheme.{u}} {g : X ⟶ Y} {f' : U ⟶ V}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback {X Y U V : Scheme.{u}} {g : X ⟶ Y} {f' : U ⟶ V}
     {iU : U ⟶ X} {iV : V ⟶ Y} [IsOpenImmersion iV] [IsOpenImmersion iU]
     (H : IsPullback f' iU iV g) : iU.opensRange = g ⁻¹ᵁ iV.opensRange := by
   have h := IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H ⊤
@@ -191,7 +191,7 @@ theorem isPullback_awayι_map {d : ℕ} {a : A} (ha : a ∈ 𝒜 d) (hd : 0 < d)
     IsPullback (Spec.map (ofHom (awayMap 𝒜 S a)))
       (Proj.awayι (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) (tmul_one_mem 𝒜 S ha) hd)
       (Proj.awayι 𝒜 a ha hd) (map 𝒜 S) :=
-  Proj.isPullback_awayι_map (includeRight 𝒜 S) (irrelevant_le_map 𝒜 S) hd a ha
+  AlgebraicGeometry.Proj.isPullback_awayι_map (includeRight 𝒜 S) (irrelevant_le_map 𝒜 S) hd a ha
 
 /-- The chart-local form of `Stacks.ProjBaseChange.isPullback_map_toSpecZero`, stated for the
 categorical pullback of `Stacks.ProjBaseChange.map` along a chart immersion of `Proj A`. This is
@@ -288,7 +288,7 @@ theorem opensRange_map :
     (map 𝒜 S).opensRange =
       (Proj.toSpecZero 𝒜 ≫ Spec.map (ofHom (algebraMap R ↥(𝒜 0)))) ⁻¹ᵁ
         (Spec.map (ofHom (algebraMap R S))).opensRange :=
-  Proj.opensRange_eq_preimage_of_isPullback (isPullback_map_Spec 𝒜 S).flip
+  AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback (isPullback_map_Spec 𝒜 S).flip
 
 end OpenImmersion
 
@@ -308,7 +308,7 @@ include hfe in
 followed by a graded isomorphism `S ⊗[R] 𝒜 ≅ ℬ` induces on projective spectra the base-change
 morphism of `Stacks.ProjBaseChange.map` preceded by an isomorphism. -/
 theorem map_eq_comp_of_baseChange : Proj.map f hf = Proj.map e he ≫ map 𝒜 S := by
-  refine (Proj.map_congr hfe hf
+  refine (AlgebraicGeometry.Proj.map_congr hfe hf
     (irrelevant_le_map_comp (irrelevant_le_map 𝒜 S) he)).trans ?_
   exact Proj.map_comp (includeRight 𝒜 S) e (irrelevant_le_map 𝒜 S) he
 
@@ -325,7 +325,7 @@ theorem isPullback_map_of_baseChange :
         Spec.map (ofHom (algebraMap S ↥(grading 𝒜 S 0))))
       (Proj.toSpecZero 𝒜 ≫ Spec.map (ofHom (algebraMap R ↥(𝒜 0))))
       (Spec.map (ofHom (algebraMap R S))) := by
-  have hiso := Proj.isIso_map he he' hee' he'e
+  have hiso := AlgebraicGeometry.Proj.isIso_map he he' hee' he'e
   have hcomp := map_eq_comp_of_baseChange 𝒜 S hf he hfe
   refine (isPullback_map_Spec 𝒜 S).of_iso (asIso (Proj.map e he)).symm (Iso.refl _) (Iso.refl _)
     (Iso.refl _) ?_ ?_ ?_ ?_
@@ -355,7 +355,7 @@ theorem opensRange_map_of_baseChange [IsOpenImmersion (Proj.map f hf)] :
     (Proj.map f hf).opensRange =
       (Proj.toSpecZero 𝒜 ≫ Spec.map (ofHom (algebraMap R ↥(𝒜 0)))) ⁻¹ᵁ
         (Spec.map (ofHom (algebraMap R S))).opensRange :=
-  Proj.opensRange_eq_preimage_of_isPullback
+  AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback
     (isPullback_map_of_baseChange 𝒜 S hf he he' hee' he'e hfe).flip
 
 end Transport

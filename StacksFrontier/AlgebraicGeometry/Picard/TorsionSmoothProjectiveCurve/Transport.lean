@@ -71,10 +71,10 @@ at most one over `k`, and `J` a commutative group scheme over `k` with an identi
 theorem nonempty_torsionBy_ofScheme_addEquiv_pi_zmod_of_addEquiv_points
     (J : Over (Spec (.of k))) [GrpObj J] [IsCommMonObj J]
     (e : ofSchemeDegreeZero k f hdim ≃+ Additive (𝟙_ (Over (Spec (.of k))) ⟶ J))
-    (hJ : Stacks.Groupoids.abelianVarietyDimension J = genus f) (n : ℕ) (hn : n ≠ 0)
+    (hJ : Stacks.Groupoids.abelianVarietyDimension J = AlgebraicGeometry.genus f) (n : ℕ) (hn : n ≠ 0)
     (htors : Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (Spec (.of k))) ⟶ J)) (n : ℤ)
       ≃+ (Fin (2 * Stacks.Groupoids.abelianVarietyDimension J) → ZMod n))) :
-    Nonempty (Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+ (Fin (2 * genus f) → ZMod n)) := by
+    Nonempty (Submodule.torsionBy ℤ (ofScheme X) (n : ℤ) ≃+ (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)) := by
   obtain ⟨t⟩ := htors
   rw [← hJ]
   exact ⟨(torsionByOfSchemeAddEquivPoints f hdim e (by exact_mod_cast hn)).trans t⟩
@@ -86,11 +86,11 @@ theorem nonempty_torsionBy_ofScheme_addEquiv_pi_zmod_of_addEquiv_points
 theorem exists_rank_torsionBy_ofScheme_prime_pow_of_addEquiv_points
     (J : Over (Spec (.of k))) [GrpObj J] [IsCommMonObj J]
     (e : ofSchemeDegreeZero k f hdim ≃+ Additive (𝟙_ (Over (Spec (.of k))) ⟶ J))
-    (hJ : Stacks.Groupoids.abelianVarietyDimension J = genus f) (p : ℕ) (hp : 0 < p)
+    (hJ : Stacks.Groupoids.abelianVarietyDimension J = AlgebraicGeometry.genus f) (p : ℕ) (hp : 0 < p)
     (htors : ∃ r : ℕ, r ≤ Stacks.Groupoids.abelianVarietyDimension J ∧ ∀ m : ℕ, 1 ≤ m →
       Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (Spec (.of k))) ⟶ J)) ((p : ℤ) ^ m)
         ≃+ (Fin r → ZMod (p ^ m)))) :
-    ∃ r : ℕ, r ≤ genus f ∧ ∀ m : ℕ, 1 ≤ m →
+    ∃ r : ℕ, r ≤ AlgebraicGeometry.genus f ∧ ∀ m : ℕ, 1 ≤ m →
       Nonempty (Submodule.torsionBy ℤ (ofScheme X) ((p : ℤ) ^ m) ≃+ (Fin r → ZMod (p ^ m))) := by
   obtain ⟨r, hr, h⟩ := htors
   refine ⟨r, hJ ▸ hr, fun m hm => ?_⟩

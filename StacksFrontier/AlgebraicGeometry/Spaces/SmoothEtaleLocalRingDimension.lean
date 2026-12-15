@@ -69,15 +69,17 @@ image of the maximal ideal of `𝒪_{Y, f(x̄)}`, written with `Ideal.jacobson` 
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The étale local ring `𝒪_{X_{f(x̄)}, x̄}` of the fibre of `f : X ⟶ Y` through a geometric
@@ -141,12 +143,12 @@ This is the first of the three dimension identities comparing two smooth charts 
 theorem ringKrullDim_etaleLocalRing_eq_add_closedFibre_of_isSmooth
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsSmooth B S hS f)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : GeometricPoint B S hS X) :
     ringKrullDim (etaleLocalRing B S hS X x) =
       ringKrullDim (etaleLocalRing B S hS Y (geometricPointMap f x)) +
         ringKrullDim (closedFibreEtaleLocalRing B S hS hX f x) := by
-  have hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+  have hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hX hY f
       (isLocallyOfFiniteType_of_isSmooth B S hS hf) hN
   exact ringKrullDim_etaleLocalRing_eq_add_closedFibre_of_isFlat B S hS hX hY f
@@ -157,3 +159,4 @@ theorem ringKrullDim_etaleLocalRing_eq_add_closedFibre_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,15 +34,17 @@ target entering the adjunction bijection unrestricted.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The right adjoint on a morphism is the adjunction bijection of that morphism preceded by
 the counit.**  This is the right triangle identity of
@@ -58,7 +60,7 @@ theorem restrictModule_map_eq_homEquiv (G G' : SheafOfModules.{u} (structureShea
 /-- **Restriction to the small Zariski site is bijective on morphisms out of a quasi-coherent
 `𝒪`-module of the small étale site.** -/
 theorem bijective_restrictModule_map (G G' : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     Function.Bijective ((restrictModule B S hS).map : (G ⟶ G') → _) := by
   have hiso : IsIso ((associatedModuleAdjunction B S hS).counit.app G) :=
     isIso_counit B S hS G hG (isQuasicoherent_restrictModule B S hS G hG)
@@ -79,3 +81,4 @@ theorem bijective_restrictModule_map (G G' : SheafOfModules.{u} (structureSheaf 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

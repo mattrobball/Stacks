@@ -216,7 +216,7 @@ public theorem isEquivalence_completionFunctor_of_exists_epi [IsProper f]
     (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨hff⟩ := fullyFaithful_completionFunctor A I f hFF
   let _ := hff.full
   let _ := hff.faithful
@@ -289,13 +289,13 @@ properness is most directly available, through
 `AlgebraicGeometry.isProper_of_isProjectiveMorphism`. -/
 public theorem isEquivalence_completionFunctor_of_isProjectiveMorphism
     (hf : AlgebraicGeometry.IsProjectiveMorphism f) :
-    letI : IsProper f := isProper_of_isProjectiveMorphism f hf
+    letI : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     (∀ 𝓕 : Stacks.Coherent.CoherentAdicSystems (baseIdealSheaf A I f),
         ∃ (P : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
           (p : (completionFunctor X (baseIdealSheaf A I f)).obj P ⟶ 𝓕), Epi p) →
       (completionFunctor X (baseIdealSheaf A I f)).IsEquivalence := by
-  let _ : IsProper f := isProper_of_isProjectiveMorphism f hf
+  let _ : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hf
   exact fun hGen => isEquivalence_completionFunctor_of_forall_exists_epi A I f hGen
 
 end Projective

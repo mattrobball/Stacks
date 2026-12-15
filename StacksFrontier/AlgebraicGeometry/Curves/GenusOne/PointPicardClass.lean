@@ -16,22 +16,25 @@ has an invertible sheaf `𝒪_X(x)` and a class `[𝒪_X(x)]` in `Pic(X) = Stack
 * `AlgebraicGeometry.IsCurve.pointPicardClass`: the class `[𝒪_X(x)]` of a closed point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.IsCurve
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
 
 /-- **The Picard class `[𝒪_X(x)]` of a closed point `x` of a smooth curve**: the class of the
 invertible sheaf of the reduced point, an effective Cartier divisor. -/
 def pointPicardClass {x : X} (hx : IsClosed ({x} : Set X)) : Stacks.Picard.ofScheme X :=
   letI := isEffectiveCartierDivisor_vanishingIdeal_closure_singleton k f hx
-  Stacks.Divisors.picardClass (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
+  Stacks.Divisors.picardClass (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)))
 
 end AlgebraicGeometry.IsCurve
 
 end
+end Stacks

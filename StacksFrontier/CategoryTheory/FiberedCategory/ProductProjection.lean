@@ -41,25 +41,27 @@ projection along which `Δ × C` is fibred over a site `C` in Stacks 09D0.
 * [Stacks Project, Tag 09D0](https://stacks.math.columbia.edu/tag/09D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {C : Type u₂} [Category.{v₂} C]
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {C : Type u₂} [CategoryTheory.Category.{v₂} C]
 
 /-- A morphism of `D × C` with invertible first component is strongly cartesian for the second
 projection. -/
-private theorem Prod.snd_isStronglyCartesian_of_isIso_fst {X Y : D × C} (φ : Y ⟶ X) [IsIso φ.1] :
+private theorem Prod.snd_isStronglyCartesian_of_isIso_fst {X Y : D × C} (φ : Y ⟶ X) [CategoryTheory.IsIso φ.1] :
     (CategoryTheory.Prod.snd D C).IsStronglyCartesian φ.2 φ := by
-  have _ : (CategoryTheory.Prod.snd D C).IsHomLift φ.2 φ := IsHomLift.map _ φ
+  have _ : (CategoryTheory.Prod.snd D C).IsHomLift φ.2 φ := CategoryTheory.IsHomLift.map _ φ
   refine { universal_property' := fun {a'} g φ' _ => ?_ }
-  have hg : g ≫ φ.2 = (CategoryTheory.Prod.snd D C).map φ' := IsHomLift.eq_of_isHomLift _ _ _
-  refine ⟨(φ'.1 ≫ inv φ.1, g), ⟨IsHomLift.of_fac _ _ _ rfl rfl (by simp),
+  have hg : g ≫ φ.2 = (CategoryTheory.Prod.snd D C).map φ' := CategoryTheory.IsHomLift.eq_of_isHomLift _ _ _
+  refine ⟨(φ'.1 ≫ CategoryTheory.inv φ.1, g), ⟨CategoryTheory.IsHomLift.of_fac _ _ _ rfl rfl (by simp),
     Prod.ext (by simp) hg⟩, ?_⟩
   rintro χ ⟨_, hχ⟩
-  refine Prod.ext ?_ (IsHomLift.eq_of_isHomLift _ g χ).symm
+  refine Prod.ext ?_ (CategoryTheory.IsHomLift.eq_of_isHomLift _ g χ).symm
   rw [← (congrArg _root_.Prod.fst hχ : χ.1 ≫ φ.1 = φ'.1)]
   simp
 
@@ -75,24 +77,24 @@ instance Prod.snd_isStronglyCartesian_id (a : D × C) {V : C} (b : V ⟶ a.2) :
 first component. -/
 private theorem Prod.isIso_fst_of_isStronglyCartesian {X Y : D × C} (φ : Y ⟶ X)
     [(CategoryTheory.Prod.snd D C).IsStronglyCartesian
-      ((CategoryTheory.Prod.snd D C).map φ) φ] : IsIso φ.1 := by
+      ((CategoryTheory.Prod.snd D C).map φ) φ] : CategoryTheory.IsIso φ.1 := by
   have _ : (CategoryTheory.Prod.snd D C).IsHomLift
       (𝟙 Y.2 ≫ (CategoryTheory.Prod.snd D C).map φ)
       ((𝟙 X.1, φ.2) : ((X.1, Y.2) : D × C) ⟶ X) :=
-    IsHomLift.of_fac _ _ _ rfl rfl (by simp)
+    CategoryTheory.IsHomLift.of_fac _ _ _ rfl rfl (by simp)
   obtain ⟨χ, ⟨hχlift, hχ⟩, -⟩ :=
-    Functor.IsStronglyCartesian.universal_property'
+    CategoryTheory.Functor.IsStronglyCartesian.universal_property'
       (p := CategoryTheory.Prod.snd D C) (φ := φ) (a' := ((X.1, Y.2) : D × C))
       ((CategoryTheory.Prod.snd D C).map φ) (𝟙 Y.2)
       ((𝟙 X.1, φ.2) : ((X.1, Y.2) : D × C) ⟶ X)
   have h1 : χ.1 ≫ φ.1 = 𝟙 X.1 := congrArg _root_.Prod.fst hχ
   have _ : (CategoryTheory.Prod.snd D C).IsHomLift (𝟙 Y.2) (𝟙 Y) :=
-    IsHomLift.of_fac _ _ _ rfl rfl (by simp)
+    CategoryTheory.IsHomLift.of_fac _ _ _ rfl rfl (by simp)
   have _ : (CategoryTheory.Prod.snd D C).IsHomLift (𝟙 Y.2)
       ((φ.1 ≫ χ.1, 𝟙 Y.2) : Y ⟶ Y) :=
-    IsHomLift.of_fac _ _ _ rfl rfl (by simp)
+    CategoryTheory.IsHomLift.of_fac _ _ _ rfl rfl (by simp)
   have h2 : ((φ.1 ≫ χ.1, 𝟙 Y.2) : Y ⟶ Y) = 𝟙 Y :=
-    Functor.IsStronglyCartesian.ext (CategoryTheory.Prod.snd D C)
+    CategoryTheory.Functor.IsStronglyCartesian.ext (CategoryTheory.Prod.snd D C)
       ((CategoryTheory.Prod.snd D C).map φ) φ (𝟙 Y.2)
       (Prod.ext (by simpa using congrArg (fun k => φ.1 ≫ k) h1) (by simp))
   exact ⟨χ.1, congrArg _root_.Prod.fst h2, h1⟩
@@ -110,16 +112,17 @@ This is what identifies the covering families of the topology that `D × C` inhe
 isomorphism in the first coordinate, for `{b i}` a covering of `U`. -/
 theorem Prod.isStronglyCartesian_snd_iff_isIso_fst {X Y : D × C} (φ : Y ⟶ X) :
     (CategoryTheory.Prod.snd D C).IsStronglyCartesian
-      ((CategoryTheory.Prod.snd D C).map φ) φ ↔ IsIso φ.1 :=
+      ((CategoryTheory.Prod.snd D C).map φ) φ ↔ CategoryTheory.IsIso φ.1 :=
   ⟨fun _ => Prod.isIso_fst_of_isStronglyCartesian φ,
     fun _ => Prod.snd_isStronglyCartesian_of_isIso_fst φ⟩
 
 /-- **The second projection of a product category is a fibred category.** The cartesian lift of
 `b : V ⟶ U` at an object `(d, U)` is `(𝟙 d, b) : (d, V) ⟶ (d, U)`. -/
 instance Prod.snd_isFibered : (CategoryTheory.Prod.snd D C).IsFibered :=
-  Functor.IsFibered.of_exists_isStronglyCartesian fun a _ f =>
+  CategoryTheory.Functor.IsFibered.of_exists_isStronglyCartesian fun a _ f =>
     ⟨_, _, Prod.snd_isStronglyCartesian_id a f⟩
 
 end CategoryTheory
 
 end
+end Stacks

@@ -113,7 +113,7 @@ compactification `f = f̄ ∘ j`. Then `Rf_!` commutes with direct sums. -/
 commutes with direct sums. The base declarations of (2) assume the proper case (Tag 0F0D); here \
 it is proved"]
 theorem preservesColimitsOfShape_derivedLowerShriekUnbounded
-    (j : CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
     (I : Type (max (u + 1) r)) :
     PreservesColimitsOfShape (Discrete I) (derivedLowerShriekUnbounded.{u, r} f j Λ) := by
   have := preservesColimitsOfShape_etaleModuleDerivedExtensionByZeroUnbounded Λ j.immersion I
@@ -141,14 +141,14 @@ here they are proved"]
 theorem preservesColimit_derivedLowerShriek_of_isGE {X Y : Scheme.{u}} {f : X ⟶ Y}
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (j : CompactificationOf (Over.mk f)) {I : Type (max (u + 1) r)}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {I : Type (max (u + 1) r)}
     (K : I → DerivedCategory.Plus (EtaleModules.{u, r} Λ X)) (a : ℤ) (hK : ∀ i, (K i).IsGE a) :
     PreservesColimit (Discrete.functor K) (derivedLowerShriek.{u, r} f j Λ) := by
   have := quasiCompact_of_isProper j.toBase
   have := quasiSeparated_of_isProper j.toBase
   exact DerivedUpperShriek.preservesColimit_derivedLowerShriek_of_isGE j Λ K a hK
     (etaleModuleDerivedExtensionByZeroAdj.{u, r} Λ j.immersion)
-    (fun b M hM ↦ have := hM; Functor.isGE_rightDerivedFunctorPlus_obj _ M b)
+    (fun b M hM ↦ have := hM; CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ M b)
     (fun L hL ↦ preservesColimit_etaleModuleDerivedDirectImage_of_isGE Λ j.toBase
       (fun p ↦ preservesColimitsOfShape_discrete_rightDerived_etaleModuleDirectImage_univ Λ
         j.toBase p I) L a hL)
@@ -166,7 +166,7 @@ def etaleModuleDerivedExtensionByZeroUnboundedCommShift {U X : Scheme.{u}} (j : 
 /-- The commutation with the shift of `Rf_! = Rf̄_* ∘ Rj_!`, composed from those of its two
 factors. -/
 @[instance_reducible]
-def derivedLowerShriekUnboundedCommShift (j : CompactificationOf (Over.mk f)) :
+def derivedLowerShriekUnboundedCommShift (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekUnbounded.{u, r} f j Λ).CommShift ℤ :=
   letI := etaleModuleDerivedExtensionByZeroUnboundedCommShift.{u, r} Λ j.immersion
   letI := etaleModuleDerivedDirectImageUnboundedCommShift.{u, r} Λ j.toBase
@@ -174,7 +174,7 @@ def derivedLowerShriekUnboundedCommShift (j : CompactificationOf (Over.mk f)) :
     etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase).CommShift ℤ)
 
 /-- `Rf_! = Rf̄_* ∘ Rj_!` is a triangulated functor. -/
-theorem derivedLowerShriekUnbounded_isTriangulated (j : CompactificationOf (Over.mk f)) :
+theorem derivedLowerShriekUnbounded_isTriangulated (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     letI := derivedLowerShriekUnboundedCommShift.{u, r} Λ j
     (derivedLowerShriekUnbounded.{u, r} f j Λ).IsTriangulated := by
   let := etaleModuleDerivedExtensionByZeroUnboundedCommShift.{u, r} Λ j.immersion
@@ -197,7 +197,7 @@ This is the source's proof: `Rf_!` is exact and commutes with direct sums ([Stac
 so Brown representability ([Stacks, Tag 0F5Y]) gives the right adjoint. -/
 @[sga "4 XVIII 0.1" "partial"]
 theorem isLeftAdjoint_derivedLowerShriekUnbounded
-    (j : CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     (derivedLowerShriekUnbounded.{u, r} f j Λ).IsLeftAdjoint := by
   let := derivedLowerShriekUnboundedCommShift.{u, r} Λ j
   have := derivedLowerShriekUnbounded_isTriangulated.{u, r} Λ j
@@ -220,13 +220,13 @@ compactification", sga "4 XVII 3.2.6" "(i), special case"]
 theorem isLeftAdjoint_derivedLowerShriekUnbounded_of_compactification (f : X ⟶ Y)
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      ∀ j : CompactificationOf (Over.mk f),
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      ∀ j : AlgebraicGeometry.CompactificationOf (Over.mk f),
         (derivedLowerShriekUnbounded.{u, r} f j Λ).IsLeftAdjoint :=
-  ⟨hasCompactification_of_compactSpace_quasiSeparatedSpace f,
+  ⟨AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f,
     fun j ↦ isLeftAdjoint_derivedLowerShriekUnbounded Λ j hΛ⟩
 
-variable (j : CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
+variable (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
 
 /-- `Rf^! : D(Y_étale, Λ) ⟶ D(X_étale, Λ)`, the right adjoint of the derived lower shriek
 `Rf_! = Rf̄_* ∘ Rj_!` of a compactification, provided by [Stacks, Tag 0G2C]. -/

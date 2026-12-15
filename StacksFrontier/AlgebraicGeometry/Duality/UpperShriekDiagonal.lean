@@ -30,7 +30,7 @@ in `D_QCoh(𝒪_X)`, which is the computation of the proof of [Stacks, Tag 0E9W]
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -42,10 +42,10 @@ namespace Stacks.Duality
 
 namespace DiagonalUpperShriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- `X ×_Y X` as an object of `FTS S`, over `S` through the first projection. -/
-abbrev productFTS : FTS S := FTS.mk (pullback.fst f.left f.left ≫ X.hom)
+abbrev productFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (pullback.fst f.left f.left ≫ X.hom)
 
 /-- The first projection `X ×_Y X ⟶ X` in `FTS S`. -/
 abbrev fstHom : productFTS f ⟶ X := MorphismProperty.Over.homMk (pullback.fst f.left f.left) rfl
@@ -66,10 +66,10 @@ theorem isPullback_fst_snd :
   IsPullback.of_hasPullback f.left f.left
 
 /-- The fibre product `X ×_Y X` is Noetherian. -/
-instance isNoetherian_pullback : IsNoetherian (pullback f.left f.left) :=
-  FTS.isNoetherian (productFTS f)
+instance isNoetherian_pullback : AlgebraicGeometry.IsNoetherian (Limits.pullback f.left f.left) :=
+  AlgebraicGeometry.FTS.isNoetherian (productFTS f)
 
-variable (D : f.left.DiagonalOpen)
+variable (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f.left))
 
 /-- The inclusion `W ⟶ X ×_Y X` is an open immersion. -/
 instance isOpenImmersion_ι : IsOpenImmersion D.ι := D.isOpenImmersion
@@ -78,7 +78,7 @@ instance isOpenImmersion_ι : IsOpenImmersion D.ι := D.isOpenImmersion
 instance isClosedImmersion_diag : IsClosedImmersion D.diag := D.isClosedImmersion
 
 /-- The open `W ⊆ X ×_Y X` as an object of `FTS S`. -/
-abbrev openFTS : FTS S := FTS.mk (D.ι ≫ pullback.fst f.left f.left ≫ X.hom)
+abbrev openFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (D.ι ≫ pullback.fst f.left f.left ≫ X.hom)
 
 /-- The open immersion `W ⟶ X ×_Y X` in `FTS S`. -/
 abbrev ιHom : openFTS f D ⟶ productFTS f := MorphismProperty.Over.homMk D.ι rfl
@@ -128,8 +128,8 @@ end DiagonalUpperShriek
 
 open DiagonalUpperShriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left)) (D : f.left.DiagonalOpen) [Flat f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f.left)) [Flat f.left]
 
 /-- `Lpr₁^*(f^!𝒪_Y) ≅ pr₂^!𝒪_X` on `X ×_Y X`, for the base change compactification of `pr₂`:
 the flat base change isomorphism of [Stacks, Tag 0E9U] at `𝒪_Y`, followed by `Lf^*𝒪_Y ≅ 𝒪_X`. -/
@@ -146,7 +146,7 @@ def pullbackFstUpperShriekIso :
       (ObjectProperty.isoMk _ (derivedPullbackStructureSheafIso f.left))
 
 /-- The compactification of `pr₂|_W` restricted from the base change compactification of `pr₂`. -/
-abbrev sndRestrictCompactification : CompactificationOf (Over.mk (sndRestrict f D).left) :=
+abbrev sndRestrictCompactification : AlgebraicGeometry.CompactificationOf (Over.mk (sndRestrict f D).left) :=
   (baseChangeCompactification (isPullback_fst_snd f) j).precompOpen (ιHom f D).left
 
 /-- `Lp^*(f^!𝒪_Y) ≅ q^!𝒪_X` on `W`, `p = pr₁|_W`, `q = pr₂|_W`. -/

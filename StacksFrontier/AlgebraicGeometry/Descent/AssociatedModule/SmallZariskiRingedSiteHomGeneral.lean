@@ -59,15 +59,17 @@ underlying space is a `RingedSite.{u, u, u}`.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure sheaf of the small Zariski ringed site -/
 
@@ -90,8 +92,9 @@ public theorem smallZariskiRingedSite_ringSheaf :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The site condition -/
 
@@ -114,7 +117,7 @@ the space of `S` into the small Zariski site of `S`: over an open `U` it is the 
 of the sections of `𝒪_S` over `U` with the global functions of the open subscheme `U`, that
 is, `AlgebraicGeometry.smallZariskiCommStructureIso` read as a morphism into the pushforward. -/
 public def commStructureMap :
-    S.zariskiRingedSite.O ⟶
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).O ⟶
       ((opensToSmallZariski B S hS).sheafPushforwardContinuous CommRingCat.{u}
         (Opens.grothendieckTopology ↥S) (topology B S hS)).obj
           (smallZariskiRingedSite B S hS).O :=
@@ -132,7 +135,7 @@ sites at independent object universes: the inclusion of the opens of the space o
 small Zariski site, a morphism of sites at the universe of the structure rings, together with
 the identification of the sections of `𝒪_S` over an open with the functions on it. -/
 public def toOpensRingedSiteHom :
-    RingedSite.HomGeneral (smallZariskiRingedSite B S hS) S.zariskiRingedSite where
+    RingedSite.HomGeneral (smallZariskiRingedSite B S hS) (AlgebraicGeometry.Scheme.zariskiRingedSite S) where
   u := opensToSmallZariski B S hS
   isMorphismOfSites := opensToSmallZariski_isMorphismOfSites B S hS
   fsharp := commStructureMap B S hS
@@ -152,7 +155,7 @@ public theorem toOpensRingedSiteHom_fsharp :
 `τ = Zariski`. -/
 public abbrev toOpensToposHom :
     MorphismOfTopoi (Sheaf (smallZariskiRingedSite B S hS).J (Type u))
-      (Sheaf S.zariskiRingedSite.J (Type u)) :=
+      (Sheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).J (Type u)) :=
   (toOpensRingedSiteHom B S hS).toposHom
 
 /-! ### The pullback of modules along it -/
@@ -169,3 +172,4 @@ public theorem pullbackToposGeneral_toOpensRingedSiteHom :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

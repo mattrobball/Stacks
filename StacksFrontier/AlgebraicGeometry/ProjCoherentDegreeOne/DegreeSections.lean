@@ -134,21 +134,21 @@ theorem isLocallyNoetherian_proj : IsLocallyNoetherian (AlgebraicGeometry.Proj �
 /-- **The direct image of the structure sheaf of `Proj A` is coherent on `ℙⁿ_{A₀}`**, by
 [Stacks, Tag 087T]. -/
 theorem isCoherent_pushforward_unit :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward (projMap 𝒜 x hx hgen)).obj
         (SheafOfModules.unit (AlgebraicGeometry.Proj 𝒜).ringCatSheaf)) :=
   have := isLocallyNoetherian_proj 𝒜 x hgen
-  have : _root_.SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (SheafOfModules.unit (AlgebraicGeometry.Proj 𝒜).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (AlgebraicGeometry.Proj 𝒜)
-  isCoherent_pushforward_of_isClosedImmersion (projMap 𝒜 x hx hgen)
+  AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (projMap 𝒜 x hx hgen)
     (SheafOfModules.unit (AlgebraicGeometry.Proj 𝒜).ringCatSheaf)
 
 /-- **The ideal sheaf of `Proj A` inside `ℙⁿ_{A₀}` is coherent**, being the kernel of a map of
 coherent modules. -/
 theorem isCoherent_kernel_quotientMap :
-    _root_.SheafOfModules.IsCoherent (kernel (quotientMap 𝒜 x hx hgen)) :=
-  have : _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent (kernel (quotientMap 𝒜 x hx hgen)) :=
+  have : Root.SheafOfModules.IsCoherent
       (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading 𝒜 (m + 1))).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit
       (AlgebraicGeometry.Proj (polyGrading 𝒜 (m + 1)))
@@ -175,7 +175,7 @@ theorem exists_forall_surjective_twistedSectionsAddHom :
 degree `q`; the image of that polynomial under the evaluation map is the required homogeneous
 element of `A`. -/
 theorem exists_forall_surjective_degreeSection :
-    ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → Function.Surjective (degreeSection 𝒜 q) := by
+    ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → Function.Surjective (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 q) := by
   have := isClosedImmersion_projMap 𝒜 x hx hgen
   obtain ⟨q₀, hq₀⟩ := exists_forall_surjective_twistedSectionsAddHom 𝒜 x hx hgen
   refine ⟨q₀.toNat, fun q hq => ?_⟩

@@ -35,15 +35,17 @@ is **cartesian**.
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The comparison morphism is an isomorphism -/
@@ -57,8 +59,8 @@ theorem isIso_residueFibreComparison {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hp : IsFinite B S hS p)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (x : points B S hS X)
     (hdim : localRingDimension B S hS (pointsMap B S hS X p x) = 0)
     (hfib : ∀ y y' : points B S hS X, pointsMap B S hS X p y = pointsMap B S hS X p x →
@@ -69,7 +71,7 @@ theorem isIso_residueFibreComparison {p : X ⟶ Y}
     (hg : yoneda.map g ≫ residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X p x) =
       residueFieldMorphism B S hS X hdecX x ≫ p) :
     IsIso (residueFibreComparison B S hS hrep hdecX hdecY x g hg) := by
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X p x)))) :=
     isAffine_toScheme_obj_pullback_fieldMorphism B S hS hrep
       (residueFieldRepresentative B S hS Y hdecY (pointsMap B S hS X p x)).val hp
@@ -127,8 +129,8 @@ theorem isPullback_residueFieldMorphism {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hp : IsFinite B S hS p)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (x : points B S hS X)
     (hdim : localRingDimension B S hS (pointsMap B S hS X p x) = 0)
     (hfib : ∀ y y' : points B S hS X, pointsMap B S hS X p y = pointsMap B S hS X p x →
@@ -151,8 +153,8 @@ theorem exists_isPullback_residueFieldMorphism {p : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable p) (hp : IsFinite B S hS p)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y)
-    (hredX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsReduced T))
-    (hredY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsReduced T))
+    (hredX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (hredY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
     (x : points B S hS X)
     (hdim : localRingDimension B S hS (pointsMap B S hS X p x) = 0)
     (hfib : ∀ y y' : points B S hS X, pointsMap B S hS X p y = pointsMap B S hS X p x →
@@ -169,3 +171,4 @@ theorem exists_isPullback_residueFieldMorphism {p : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

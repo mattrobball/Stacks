@@ -84,9 +84,10 @@ of `StacksFrontier.AlgebraicGeometry.Spaces.Chow.EffectiveCartierComponentDeltaD
 * [Stacks Project, Tag 0EPZ](https://stacks.math.columbia.edu/tag/0EPZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -98,10 +99,10 @@ closed subsets onto the points. -/
 private theorem codimension_closureSingleton_eq_coheight {α : Type*} [TopologicalSpace α]
     [QuasiSober α] [T0Space α] (x : α) :
     letI := specializationOrder α
-    codimension (IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = Order.coheight x := by
   let _ := specializationOrder α
   rw [codimension_eq_coheight,
-    show IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x from
+    show TopologicalSpace.IrreducibleCloseds.closureSingleton x = irreducibleSetEquivPoints.symm x from
       IrreducibleCloseds.ext rfl, Order.coheight_orderIso]
 
 /-- On an irreducible sober space carrying a dimension function `δ`, the closure of a point `x`
@@ -115,8 +116,8 @@ hence must be the generic point itself; and the closure of `x` is a proper subse
 space because `δ` separates `x` from the generic point. -/
 theorem codimension_closureSingleton_eq_one_iff_dimensionFunction {α : Type*}
     [TopologicalSpace α] [QuasiSober α] [T0Space α] [IrreducibleSpace α]
-    (δ : DimensionFunction α) (x : α) :
-    codimension (IrreducibleCloseds.closureSingleton x) = 1 ↔
+    (δ : TopologicalSpace.DimensionFunction α) (x : α) :
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x) = 1 ↔
       δ x = δ (genericPoint α) - 1 := by
   let _ := specializationOrder α
   have hηmax : Order.coheight (genericPoint α) = 0 :=
@@ -134,7 +135,7 @@ theorem codimension_closureSingleton_eq_one_iff_dimensionFunction {α : Type*}
       intro y hy
       exact Order.coheight_eq_zero.mp
         (Order.lt_one_iff.mp (by simpa using Order.coheight_le_coe_iff.mp hcoh.le y hy))
-    have himm : IsImmediateSpecialization (genericPoint α) x := by
+    have himm : TopologicalSpace.IsImmediateSpecialization (genericPoint α) x := by
       refine ⟨genericPoint_specializes x, Ne.symm hxη, fun z _ hzx => ?_⟩
       by_cases hz : z = x
       · exact Or.inr hz
@@ -167,6 +168,7 @@ theorem codimension_closureSingleton_eq_one_iff_dimensionFunction {α : Type*}
 /-! ### Prime divisors of an integral good algebraic space -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -191,7 +193,7 @@ threads one bundle through many steps. -/
 theorem isPrimeDivisor_tfae_of_isIntegralSpace (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
     (hX : D.IsGood sX) (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X) :
@@ -209,7 +211,7 @@ theorem isPrimeDivisor_tfae_of_isIntegralSpace (D : BaseSpaceDimensionSituation.
       IsGenericPoint ξ (subspacePointSet D.site D.base D.base_mem X Z.subspace) :=
     ⟨_, isGenericPoint_pointsMap_genericPoint D.site D.base D.base_mem hX.1 Z⟩
   have hsupp : integralClosedSubspaceSupport D.site D.base D.base_mem hX.1 Z =
-      IrreducibleCloseds.closureSingleton ξ :=
+      TopologicalSpace.IrreducibleCloseds.closureSingleton ξ :=
     IrreducibleCloseds.ext hgen.symm
   have hZd : deltaDimension D sX Z = d ξ :=
     (deltaDimension_eq_of_isGenericPoint D sX hX.1 Z ξ hgen).trans (hd ξ).symm
@@ -266,3 +268,4 @@ theorem isPrimeDivisor_tfae (D : BaseSpaceDimensionSituation.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

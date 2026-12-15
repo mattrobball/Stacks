@@ -32,15 +32,17 @@ the presieve of the family is then
 * [Stacks Project, Tag 03MR](https://stacks.math.columbia.edu/tag/03MR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (s : HomSituation B S hS)
 
 /-- **Stacks 08JV.**  In Situation 08JT the relative Hom functor `Hom(F, G)`, sending a scheme
 `T` over the base to `Hom_{𝒪_{X_T}}(F_T, G_T)`, satisfies the sheaf property for the fpqc
@@ -62,3 +64,4 @@ theorem isSheaf_homFunctor_fpqc :
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

@@ -187,7 +187,7 @@ universe v' u' u
 attribute [local instance]
   Stacks.EtaleCohomology.BaseChangeAlgebraSystem.isDenseSubsite_smallAffineEtaleInclusion
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
   [IsAffine S.obj] [IsAffine T.obj] (A : Type u') [Category.{v'} A]
 
 /-- **Restriction to the small affine étale site has the same direct image along base change.**
@@ -199,40 +199,40 @@ Both direct images are restriction along a base change functor of sites, so this
 `AlgebraicGeometry.smallAffineEtaleBaseChange_comp_inclusion` — the equality of the two composites
 of site functors — read on sheaves, restriction along a composite being the composite of the
 restrictions up to the canonical comparison. -/
-def inclusionPushforwardBaseChangeIso :
-    (smallEtaleBaseChange B f).sheafPushforwardContinuous A
-          (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) ⋙
-        (inclusion B S.obj S.property).sheafPushforwardContinuous A
-          (topology B S.obj S.property) (SmallEtale.topology B S.obj S.property) ≅
-      (inclusion B T.obj T.property).sheafPushforwardContinuous A
-          (topology B T.obj T.property) (SmallEtale.topology B T.obj T.property) ⋙
-        (smallAffineEtaleBaseChange B f).sheafPushforwardContinuous A
-          (topology B S.obj S.property) (topology B T.obj T.property) := by
-  have hc : (inclusion B S.obj S.property ⋙ smallEtaleBaseChange B f).IsContinuous
-      (topology B S.obj S.property) (SmallEtale.topology B T.obj T.property) :=
-    Functor.isContinuous_comp _ _ _ (SmallEtale.topology B S.obj S.property) _
-  exact Functor.sheafPushforwardContinuousComp' (F := inclusion B S.obj S.property)
-      (G := smallEtaleBaseChange B f) (Iso.refl _) _ _ _ _ ≪≫
-    (Functor.sheafPushforwardContinuousComp' (F := smallAffineEtaleBaseChange B f)
-      (G := inclusion B T.obj T.property)
-      (eqToIso (smallAffineEtaleBaseChange_comp_inclusion B f)) _ _ _ _).symm
+def _root_.Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPushforwardBaseChangeIso :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) ⋙
+        (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S.obj S.property).sheafPushforwardContinuous A
+          (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) ≅
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B T.obj T.property).sheafPushforwardContinuous A
+          (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) ⋙
+        (Stacks.AlgebraicGeometry.smallAffineEtaleBaseChange B f).sheafPushforwardContinuous A
+          (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) := by
+  have hc : (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S.obj S.property ⋙ Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).IsContinuous
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) :=
+    Functor.isContinuous_comp _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) _
+  exact Functor.sheafPushforwardContinuousComp' (F := Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S.obj S.property)
+      (G := Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) (Iso.refl _) _ _ _ _ ≪≫
+    (Functor.sheafPushforwardContinuousComp' (F := Stacks.AlgebraicGeometry.smallAffineEtaleBaseChange B f)
+      (G := Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B T.obj T.property)
+      (eqToIso (Stacks.AlgebraicGeometry.smallAffineEtaleBaseChange_comp_inclusion B f)) _ _ _ _).symm
 
 section Pullback
 
 variable
-  {LE : Sheaf (SmallEtale.topology B S.obj S.property) A ⥤
-    Sheaf (SmallEtale.topology B T.obj T.property) A}
-  {LA : Sheaf (topology B S.obj S.property) A ⥤ Sheaf (topology B T.obj T.property) A}
-  {ES : Sheaf (topology B S.obj S.property) A ⥤ Sheaf (SmallEtale.topology B S.obj S.property) A}
-  {ET : Sheaf (topology B T.obj T.property) A ⥤ Sheaf (SmallEtale.topology B T.obj T.property) A}
-  (adjE : LE ⊣ (smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property))
-  (adjA : LA ⊣ (smallAffineEtaleBaseChange B f).sheafPushforwardContinuous A
-      (topology B S.obj S.property) (topology B T.obj T.property))
-  (adjS : ES ⊣ (inclusion B S.obj S.property).sheafPushforwardContinuous A
-      (topology B S.obj S.property) (SmallEtale.topology B S.obj S.property))
-  (adjT : ET ⊣ (inclusion B T.obj T.property).sheafPushforwardContinuous A
-      (topology B T.obj T.property) (SmallEtale.topology B T.obj T.property))
+  {LE : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A ⥤
+    Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A}
+  {LA : Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) A ⥤ Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) A}
+  {ES : Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) A ⥤ Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A}
+  {ET : Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) A ⥤ Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A}
+  (adjE : LE ⊣ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property))
+  (adjA : LA ⊣ (Stacks.AlgebraicGeometry.smallAffineEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property))
+  (adjS : ES ⊣ (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S.obj S.property).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property))
+  (adjT : ET ⊣ (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B T.obj T.property).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property))
 
 /-- **Restriction to the small affine étale site has the same inverse image along base change.**
 The left adjoint of restriction to the small affine étale site of `S`, followed by inverse image
@@ -243,21 +243,21 @@ affine étale sites followed by the left adjoint of restriction to the small aff
 This is `AlgebraicGeometry.SmallAffineEtale.inclusionPushforwardBaseChangeIso` read on left
 adjoints: the two composites of direct images are isomorphic, hence the two composites of their
 left adjoints are, canonically. -/
-def inclusionPullbackBaseChangeIso : ES ⋙ LE ≅ LA ⋙ ET :=
+def _root_.Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPullbackBaseChangeIso : ES ⋙ LE ≅ LA ⋙ ET :=
   Adjunction.leftAdjointUniq
-    ((adjS.comp adjE).ofNatIsoRight (inclusionPushforwardBaseChangeIso B f A))
+    ((adjS.comp adjE).ofNatIsoRight (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPushforwardBaseChangeIso B f A))
     (adjA.comp adjT)
 
 /-- **The comparison of inverse images is the one whose conjugate is the comparison of direct
 images.** Conjugation under the two composite adjunctions is a bijection, so this equation
 determines `AlgebraicGeometry.SmallAffineEtale.inclusionPullbackBaseChangeIso` completely, and in
 particular makes it independent of which left adjoints of the four direct images were chosen. -/
-theorem conjugateEquiv_inclusionPullbackBaseChangeIso_hom :
+theorem _root_.Stacks.AlgebraicGeometry.SmallAffineEtale.conjugateEquiv_inclusionPullbackBaseChangeIso_hom :
     conjugateEquiv (adjA.comp adjT) (adjS.comp adjE)
-        (inclusionPullbackBaseChangeIso B f A adjE adjA adjS adjT).hom =
-      (inclusionPushforwardBaseChangeIso B f A).inv :=
+        (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPullbackBaseChangeIso B f A adjE adjA adjS adjT).hom =
+      (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPushforwardBaseChangeIso B f A).inv :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom
-    (adjS.comp adjE) (inclusionPushforwardBaseChangeIso B f A) (adjA.comp adjT)
+    (adjS.comp adjE) (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPushforwardBaseChangeIso B f A) (adjA.comp adjT)
 
 end Pullback
 
@@ -276,18 +276,18 @@ of `AlgebraicGeometry.SmallAffineEtale.inclusionPullbackBaseChangeIso` in which 
 adjoints of the restrictions are the quasi-inverses of the equivalences
 `Stacks.EtaleCohomology.BaseChangeAlgebraSystem.restrictToAffineEtale` are, by Stacks 04HR on
 sheaves. -/
-def inclusionEquivPullbackBaseChangeIso
-    {LE : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1}}
-    {LA : Sheaf (topology B S.obj S.property) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (topology B T.obj T.property) AddCommGrpCat.{u + 1}}
-    (adjE : LE ⊣ (smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property))
-    (adjA : LA ⊣ (smallAffineEtaleBaseChange B f).sheafPushforwardContinuous
-      AddCommGrpCat.{u + 1} (topology B S.obj S.property) (topology B T.obj T.property)) :
+def _root_.Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionEquivPullbackBaseChangeIso
+    {LE : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1}}
+    {LA : Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) AddCommGrpCat.{u + 1} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property) AddCommGrpCat.{u + 1}}
+    (adjE : LE ⊣ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property))
+    (adjA : LA ⊣ (Stacks.AlgebraicGeometry.smallAffineEtaleBaseChange B f).sheafPushforwardContinuous
+      AddCommGrpCat.{u + 1} (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B T.obj T.property)) :
     (restrictToAffineEtale B S.obj S.property).asEquivalence.inverse ⋙ LE ≅
       LA ⋙ (restrictToAffineEtale B T.obj T.property).asEquivalence.inverse :=
-  inclusionPullbackBaseChangeIso B f AddCommGrpCat.{u + 1} adjE adjA
+  Stacks.AlgebraicGeometry.SmallAffineEtale.inclusionPullbackBaseChangeIso B f AddCommGrpCat.{u + 1} adjE adjA
     (restrictToAffineEtale B S.obj S.property).asEquivalence.symm.toAdjunction
     (restrictToAffineEtale B T.obj T.property).asEquivalence.symm.toAdjunction
 
@@ -299,7 +299,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v u
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : Iᵒᵖ ⥤ Scheme.{max u v}} {c : Limits.Cone D}
@@ -448,7 +448,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v' u' v u
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
 attribute [local instance] isDenseSubsite_levelFunctor

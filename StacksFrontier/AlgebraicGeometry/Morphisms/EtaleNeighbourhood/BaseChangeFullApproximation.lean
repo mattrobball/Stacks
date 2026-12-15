@@ -42,9 +42,10 @@ agreement is what identifies the two readings of the statement that the map
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing
 
 universe u
 
@@ -56,7 +57,7 @@ of the maximal ideal of the local ring at the point. -/
 theorem maximalIdeal_pow_le_comap_stalkHomAt {A B : Scheme.{u}} {a : A} {b : B}
     (m : A ⟶ B) (hm : m a = b) (N : ℕ) :
     maximalIdeal (B.presheaf.stalk b) ^ N ≤
-      Ideal.comap (m.stalkHomAt hm) (maximalIdeal (A.presheaf.stalk a) ^ N) := by
+      Ideal.comap ((AlgebraicGeometry.Scheme.Hom.stalkHomAt m hm)) (maximalIdeal (A.presheaf.stalk a) ^ N) := by
   rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow]
   exact Ideal.pow_right_mono (IsLocalRing.map_maximalIdeal_le _) N
 
@@ -83,7 +84,7 @@ theorem snd_eq_closedPoint_of_fst_eq
     {s : S} {t : T} {y : Y} (hy : g y = t) (ht : h t = s)
     (σ : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
-    (hσbase : σ.comp (h.stalkHomAt ht) =
+    (hσbase : σ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt h ht)) =
       algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (b : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
@@ -119,13 +120,13 @@ theorem snd_eq_closedPoint_of_fst_eq
       (pullback.snd g b yσ).asIdeal := by
     rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_le_iff_le_comap]
     intro a ha
-    have h1 : h.stalkHomAt ht a ∈ maximalIdeal (T.presheaf.stalk t) := by
-      rw [← IsLocalRing.maximalIdeal_comap (h.stalkHomAt ht)] at ha
+    have h1 : (AlgebraicGeometry.Scheme.Hom.stalkHomAt h ht a) ∈ maximalIdeal (T.presheaf.stalk t) := by
+      rw [← IsLocalRing.maximalIdeal_comap ((AlgebraicGeometry.Scheme.Hom.stalkHomAt h ht))] at ha
       exact ha
     rw [← hcomap] at h1
     have h3 : algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)) a =
-        σ (h.stalkHomAt ht a) := (RingHom.congr_fun hσbase a).symm
+        σ ((AlgebraicGeometry.Scheme.Hom.stalkHomAt h ht a)) := (RingHom.congr_fun hσbase a).symm
     rw [Ideal.mem_comap, h3]
     exact h1
   refine PrimeSpectrum.ext ?_
@@ -138,7 +139,7 @@ a map of `𝒪_{S, s}`-algebras, read as an identity of morphisms of schemes. -/
 theorem specMapSigma_comp_eq {S T : Scheme.{u}} (hT : T ⟶ S) {s : S} {t : T} (ht : hT t = s)
     (σ : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
-    (hσbase : σ.comp (hT.stalkHomAt ht) =
+    (hσbase : σ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt hT ht)) =
       algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (b : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
@@ -150,10 +151,10 @@ theorem specMapSigma_comp_eq {S T : Scheme.{u}} (hT : T ⟶ S) {s : S} {t : T} (
         S.fromSpecStalk s := by
   subst ht
   have key : T.fromSpecStalk t ≫ hT =
-      Spec.map (CommRingCat.ofHom (hT.stalkHomAt (rfl : hT t = hT t))) ≫
+      Spec.map (CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Hom.stalkHomAt hT (rfl : hT t = hT t)))) ≫
         S.fromSpecStalk (hT t) := by
-    have h1 : hT.stalkHomAt (rfl : hT t = hT t) = (hT.stalkMap t).hom := by
-      simp [Scheme.Hom.stalkHomAt]
+    have h1 : (AlgebraicGeometry.Scheme.Hom.stalkHomAt hT (rfl : hT t = hT t)) = (hT.stalkMap t).hom := by
+      simp [AlgebraicGeometry.Scheme.Hom.stalkHomAt]
     rw [h1, CommRingCat.ofHom_hom]
     exact (Scheme.SpecMap_stalkMap_fromSpecStalk hT).symm
   rw [hb, Category.assoc, key, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
@@ -166,7 +167,7 @@ theorem pullback_fst_comp_eq {S T Y : Scheme.{u}} (hT : T ⟶ S) (g : Y ⟶ T) {
     (ht : hT t = s)
     (σ : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
-    (hσbase : σ.comp (hT.stalkHomAt ht) =
+    (hσbase : σ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt hT ht)) =
       algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (b : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
@@ -190,7 +191,7 @@ theorem stalkHomAt_pullback_fst_comp {S T Y : Scheme.{u}} [IsLocallyNoetherian S
     (ht : hT t = s)
     (σ : T.presheaf.stalk t →+*
       AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
-    (hσbase : σ.comp (hT.stalkHomAt ht) =
+    (hσbase : σ.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt hT ht)) =
       algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))
     (b : Spec (CommRingCat.of (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
@@ -200,10 +201,10 @@ theorem stalkHomAt_pullback_fst_comp {S T Y : Scheme.{u}} [IsLocallyNoetherian S
     (hyσ : pullback.fst g b yσ = y)
     (hvσ : pullback.snd g b yσ =
       closedPoint (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))) :
-    (pullback.fst g b ≫ g ≫ hT).stalkHomAt
+    (AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.fst g b ≫ g ≫ hT)
         (show (pullback.fst g b ≫ g ≫ hT) yσ = s by
-          change hT (g (pullback.fst g b yσ)) = s; rw [hyσ, hy, ht]) =
-      ((pullback.snd g b).stalkHomAt hvσ).comp
+          change hT (g (pullback.fst g b yσ)) = s; rw [hyσ, hy, ht])) =
+      ((AlgebraicGeometry.Scheme.Hom.stalkHomAt (pullback.snd g b) hvσ)).comp
         ((stalkClosedPointIso (CommRingCat.of
             (AdicCompletion (maximalIdeal (S.presheaf.stalk s))
               (S.presheaf.stalk s)))).inv.hom.comp
@@ -224,7 +225,7 @@ theorem stalkHomAt_pullback_fst_comp {S T Y : Scheme.{u}} [IsLocallyNoetherian S
         (closedPoint _)) = s
     rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
   have hcongr : ∀ {X Z : Scheme.{u}} {x : X} {z : Z} (m m' : X ⟶ Z), m = m' →
-      ∀ (h : m x = z) (h' : m' x = z), m.stalkHomAt h = m'.stalkHomAt h' := by
+      ∀ (h : m x = z) (h' : m' x = z), (AlgebraicGeometry.Scheme.Hom.stalkHomAt m h) = (AlgebraicGeometry.Scheme.Hom.stalkHomAt m' h') := by
     intro X Z x z m m' hmm' h h'
     subst hmm'
     rfl
@@ -238,9 +239,10 @@ theorem stalkHomAt_pullback_fst_comp {S T Y : Scheme.{u}} [IsLocallyNoetherian S
             S.fromSpecStalk s) (pullback.snd g b yσ) = s
         rw [hvσ]
         exact hc),
-    Scheme.Hom.stalkHomAt_comp (pullback.snd g b) _ hvσ hc,
+    AlgebraicGeometry.Scheme.Hom.stalkHomAt_comp (pullback.snd g b) _ hvσ hc,
     stalkHomAt_specMap_fromSpecStalk _ hloc hc, CommRingCat.hom_ofHom]
 
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

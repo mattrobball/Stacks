@@ -28,7 +28,7 @@ bound the construction of [Stacks, Section 0G07] uses.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open TopologicalSpace RingedSpaceModuleAdjunction ExtensionByZeroModules
+open TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 
 universe u
@@ -70,14 +70,14 @@ a closed subset of an affine open of the first factor**, for `S` affine. -/
 theorem isZero_homology_derivedPushforward_pullback_snd {X S : Scheme.{u}} (f : X ⟶ S)
     (g : Y ⟶ S) [IsAffine S] {U : X.Opens} (hU : IsAffineOpen U) {Z : Set X} (hZ : IsClosed Z)
     (hZU : Z ⊆ U)
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)))
+    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)))
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)) i).obj
+      (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)) i).obj
         E).IsQuasicoherent)
     (hE : Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn
-      (structureSheafRing (pullback f g).toRingedSpace) ((pullback.fst f g).base ⁻¹' Z) E) {i : ℤ}
+      (structureSheafRing (Limits.pullback f g).toRingedSpace) ((pullback.fst f g).base ⁻¹' Z) E) {i : ℤ}
     (h : IsZero ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (pullback f g).toRingedSpace)) i).obj E)) :
+      (SheafOfModules.{u} (structureSheafRing (Limits.pullback f g).toRingedSpace)) i).obj E)) :
     IsZero ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) i).obj
       ((derivedPushforward (pullback.snd f g).toLRSHom.toShHom).obj E)) :=

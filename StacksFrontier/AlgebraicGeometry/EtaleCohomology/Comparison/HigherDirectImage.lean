@@ -63,19 +63,19 @@ namespace Stacks.HigherDirectImage
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- The small étale topology of the source of `f`. -/
-public abbrev JX := SmallEtale.topology B X.obj X.property
+public abbrev JX := AlgebraicGeometry.SmallEtale.topology B X.obj X.property
 
 /-- The small étale topology of the target of `f`. -/
-public abbrev JY := SmallEtale.topology B Y.obj Y.property
+public abbrev JY := AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property
 
 /-- Direct image of abelian sheaves along `f`, for the small étale topologies. -/
 public abbrev pushforward :
     Sheaf (JX B (X := X)) AddCommGrpCat.{w} ⥤
       Sheaf (JY B (Y := Y)) AddCommGrpCat.{w} :=
-  (smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{w}
+  (AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{w}
     (JY B (Y := Y)) (JX B (X := X))
 
 /-- Sections over all étale base changes `X ×_Y V`, with their actual restriction maps. -/
@@ -92,20 +92,20 @@ public instance preimageSectionsPresheaf_additive :
   map_add := by intros; rfl
 
 /-- The ordinary sections functor on the fibre product `X ×_Y V`. -/
-public abbrev sectionsOnPreimage (V : SmallEtale B Y.obj Y.property) :
+public abbrev sectionsOnPreimage (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     Sheaf (JX B (X := X)) AddCommGrpCat.{w} ⥤ AddCommGrpCat.{w} :=
   sheafToPresheaf (JX B (X := X)) AddCommGrpCat.{w} ⋙
-    (evaluation _ AddCommGrpCat.{w}).obj (Opposite.op ((smallEtaleBaseChange B f).obj V))
+    (evaluation _ AddCommGrpCat.{w}).obj (Opposite.op ((AlgebraicGeometry.smallEtaleBaseChange B f).obj V))
 
 /-- Sections over a fixed fibre product are additive in the sheaf. -/
-public instance sectionsOnPreimage_additive (V : SmallEtale B Y.obj Y.property) :
+public instance sectionsOnPreimage_additive (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     (sectionsOnPreimage.{u, w} B f V).Additive where
   map_add := by intros; rfl
 
 /-- Restriction of sections along a morphism of étale `Y`-schemes. -/
-public def sectionsRestriction {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
+public def sectionsRestriction {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
     sectionsOnPreimage.{u, w} B f V ⟶ sectionsOnPreimage.{u, w} B f U where
-  app F := F.obj.map ((smallEtaleBaseChange B f).map g).op
+  app F := F.obj.map ((AlgebraicGeometry.smallEtaleBaseChange B f).map g).op
   naturality _ _ h := (h.hom.naturality _).symm
 
 variable [HasSheafify (JX B (X := X)) AddCommGrpCat.{w}]
@@ -135,7 +135,7 @@ canonical homology-of-evaluation comparison, using the same injective resolution
 sides. -/
 public def preimageCohomologyPresheafEvaluationIso
     (F : Sheaf (JX B (X := X)) AddCommGrpCat.{w})
-    (V : SmallEtale B Y.obj Y.property) (p : ℕ) :
+    (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) (p : ℕ) :
     (preimageCohomologyPresheaf B f F p).obj (Opposite.op V) ≅
       ((sectionsOnPreimage B f V).rightDerived p).obj F :=
   Stacks.DerivedFunctor.rightDerivedEvaluationIso (preimageSectionsPresheaf B f)
@@ -165,7 +165,7 @@ public structure HigherDirectImageComparison (p : ℕ) where
   app_eq (F) : iso.app F = higherDirectImageSheafificationIso B f F p
   /-- The restriction maps of the cohomology presheaf are the derived restriction maps of
   sections over the fibre products. -/
-  restriction (F) {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
+  restriction (F) {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
     (preimageCohomologyPresheaf B f F p).map g.op ≫
         (preimageCohomologyPresheafEvaluationIso B f F U p).hom =
       (preimageCohomologyPresheafEvaluationIso B f F V p).hom ≫
@@ -182,7 +182,7 @@ public abbrev homotopyPushforward :=
   (pushforward.{u, w} B f).mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- Sections over `X ×_Y V` on the homotopy category, localized to the derived category. -/
-public abbrev homotopySectionsOnPreimage (V : SmallEtale B Y.obj Y.property) :=
+public abbrev homotopySectionsOnPreimage (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :=
   (sectionsOnPreimage.{u, w} B f V).mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- The total right derived functor of the presheaf of sections over the étale base changes. -/
@@ -211,13 +211,13 @@ public abbrev preimageHypercohomologyPresheaf
 /-- Derived sections over a fibre product, obtained by evaluating the derived presheaf of
 sections at `V`. The universal property of this evaluation is part of
 `DerivedPushforwardComparison`. -/
-public abbrev evaluatedDerivedSections (V : SmallEtale B Y.obj Y.property) :=
+public abbrev evaluatedDerivedSections (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :=
   derivedPreimageSectionsPresheaf.{u, w} B f ⋙
     ((evaluation _ AddCommGrpCat.{w}).obj (Opposite.op V)).mapDerivedCategory
 
 /-- The unit exhibiting the evaluated derived presheaf of sections as a candidate for the
 derived functor of sections over `X ×_Y V`. -/
-public def evaluatedDerivedSectionsUnit (V : SmallEtale B Y.obj Y.property) :
+public def evaluatedDerivedSectionsUnit (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     homotopySectionsOnPreimage.{u, w} B f V ⟶
       DerivedCategory.Qh ⋙ evaluatedDerivedSections B f V :=
   (Stacks.DerivedFunctor.postcompHomotopyIso (preimageSectionsPresheaf B f)
@@ -231,7 +231,7 @@ public def evaluatedDerivedSectionsUnit (V : SmallEtale B Y.obj Y.property) :
 /-- Evaluation of the hypercohomology presheaf is homology of the evaluated derived
 sections. -/
 public def preimageHypercohomologyPresheafEvaluationIso
-    (V : SmallEtale B Y.obj Y.property) (i : ℤ) :
+    (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) (i : ℤ) :
     derivedPreimageSectionsPresheaf.{u, w} B f ⋙ DerivedCategory.homologyFunctor _ i ⋙
         (evaluation _ AddCommGrpCat.{w}).obj (Opposite.op V) ≅
       evaluatedDerivedSections B f V ⋙ DerivedCategory.homologyFunctor _ i :=
@@ -243,7 +243,7 @@ public def preimageHypercohomologyPresheafEvaluationIso
 /-- Restriction on hypercohomology, obtained by deriving the restriction of sections with
 respect to the specified evaluation units. -/
 public def hypercohomologyRestriction
-    {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
+    {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     (hV : (evaluatedDerivedSections.{u, w} B f V).IsRightDerivedFunctor
       (evaluatedDerivedSectionsUnit B f V)
       (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ)))
@@ -288,13 +288,13 @@ public structure DerivedPushforwardComparison : Prop where
   /-- The canonical comparison is an isomorphism. -/
   isIso : IsIso (derivedSheafificationComparison.{u, w} B f)
   /-- Evaluation at `V` is the total right derived functor of sections over `X ×_Y V`. -/
-  evaluation (V : SmallEtale B Y.obj Y.property) :
+  evaluation (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     (evaluatedDerivedSections B f V).IsRightDerivedFunctor
       (evaluatedDerivedSectionsUnit B f V)
       (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ))
   /-- The restriction maps of the hypercohomology presheaf are the derived restriction maps of
   sections. -/
-  restriction {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V) (i : ℤ)
+  restriction {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V) (i : ℤ)
       (K : DerivedCategory (Sheaf (JX B (X := X)) AddCommGrpCat.{w})) :
     (preimageHypercohomologyPresheaf B f K i).map g.op ≫
         (preimageHypercohomologyPresheafEvaluationIso B f U i).hom.app K =
@@ -444,7 +444,7 @@ sections over the fibre products: both are the derived functor of restriction of
 read through the evaluation comparison. -/
 private lemma preimageCohomologyPresheafEvaluationIso_naturality
     (F : Sheaf (JX B (X := X)) AddCommGrpCat.{w})
-    {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V) (p : ℕ) :
+    {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V) (p : ℕ) :
     (preimageCohomologyPresheaf B f F p).map g.op ≫
         (preimageCohomologyPresheafEvaluationIso B f F U p).hom =
       (preimageCohomologyPresheafEvaluationIso B f F V p).hom ≫

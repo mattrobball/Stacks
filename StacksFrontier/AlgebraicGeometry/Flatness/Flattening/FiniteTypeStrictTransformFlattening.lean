@@ -61,43 +61,45 @@ form of the tag.
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The direct image of a restriction along `i ∣_ V` is the restriction of the direct image
 along `i`. -/
-private def pushforwardRestrictIso {X X' : Scheme.{u}} (i : X ⟶ X') (V : X'.Opens)
+private def pushforwardRestrictIso {X X' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') (V : X'.Opens)
     (M : X.Modules) :
-    (Scheme.Modules.pushforward (i ∣_ V)).obj
-        ((Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj M) ≅
-      (Scheme.Modules.pullback V.ι).obj ((Scheme.Modules.pushforward i).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward (i ∣_ V)).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj M) :=
   ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso i V).app M).symm ≪≫
-    (Scheme.Modules.restrictFunctorIsoPullback V.ι).app _
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app _
 
 /-- For a closed immersion `i : X ⟶ X'` and `p : X' ⟶ S` locally of finite presentation, if
 `i ≫ p` is locally of finite presentation over an open `U ⊆ S`, then `i_* 𝒪_X` is of finite
 presentation over `p⁻¹(U)`. -/
 theorem isFinitePresentation_pullback_pushforward_unit_of_isClosedImmersion
-    {X X' S : Scheme.{u}} (i : X ⟶ X') (p : X' ⟶ S) [IsClosedImmersion i]
-    [LocallyOfFinitePresentation p] (U : S.Opens) [LocallyOfFinitePresentation ((i ≫ p) ∣_ U)] :
-    ((Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pushforward i).obj
+    {X X' S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') (p : X' ⟶ S) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.LocallyOfFinitePresentation p] (U : S.Opens) [AlgebraicGeometry.LocallyOfFinitePresentation ((i ≫ p) ∣_ U)] :
+    ((AlgebraicGeometry.Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
       (SheafOfModules.unit X.ringCatSheaf))).IsFinitePresentation := by
   set OX : X.Modules := SheafOfModules.unit X.ringCatSheaf
   set V : X'.Opens := p ⁻¹ᵁ U
-  have hcompU : LocallyOfFinitePresentation ((i ∣_ V) ≫ (p ∣_ U)) := by
-    have hloc : LocallyOfFinitePresentation ((i ≫ p) ∣_ U) := inferInstance
-    rwa [morphismRestrict_comp] at hloc
+  have hcompU : AlgebraicGeometry.LocallyOfFinitePresentation ((i ∣_ V) ≫ (p ∣_ U)) := by
+    have hloc : AlgebraicGeometry.LocallyOfFinitePresentation ((i ≫ p) ∣_ U) := inferInstance
+    rwa [AlgebraicGeometry.morphismRestrict_comp] at hloc
   have hiVFP : FinitePresentation (i ∣_ V) :=
     ⟨locallyOfFinitePresentation_of_comp (i ∣_ V) (p ∣_ U), inferInstance, inferInstance⟩
-  set OXV := (Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj OX
+  set OXV := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj OX
   have hOXVfp : OXV.IsFinitePresentation :=
     (SheafOfModules.isFinitePresentation (i ⁻¹ᵁ V).toScheme.ringCatSheaf).prop_of_iso
-      (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι).symm inferInstance
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι).symm inferInstance
   exact (SheafOfModules.isFinitePresentation V.toScheme.ringCatSheaf).prop_of_iso
     (pushforwardRestrictIso i V OX)
     ((isFinitePresentation_iff_pushforward_isFinitePresentation (i ∣_ V) hiVFP OXV).1 hOXVfp)
@@ -105,20 +107,20 @@ theorem isFinitePresentation_pullback_pushforward_unit_of_isClosedImmersion
 /-- For a closed immersion `i : X ⟶ X'` and `p : X' ⟶ S`, if `i ≫ p` is flat over an open
 `U ⊆ S`, then `i_* 𝒪_X` is flat over `U` on `p⁻¹(U)`. -/
 theorem isFlatOver_pullback_pushforward_unit_of_isClosedImmersion
-    {X X' S : Scheme.{u}} (i : X ⟶ X') (p : X' ⟶ S) [IsClosedImmersion i] (U : S.Opens)
-    [Flat ((i ≫ p) ∣_ U)] :
-    IsFlatOver (p ∣_ U).toLRSHom.toShHom ((Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj
-      ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf))) := by
+    {X X' S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') (p : X' ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] (U : S.Opens)
+    [AlgebraicGeometry.Flat ((i ≫ p) ∣_ U)] :
+    IsFlatOver (p ∣_ U).toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback (p ⁻¹ᵁ U).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (SheafOfModules.unit X.ringCatSheaf))) := by
   set OX : X.Modules := SheafOfModules.unit X.ringCatSheaf
   set V : X'.Opens := p ⁻¹ᵁ U
-  set OXV := (Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj OX
+  set OXV := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (i ⁻¹ᵁ V).ι).obj OX
   have hres : IsFlatOver ((i ≫ p) ∣_ U).toLRSHom.toShHom
       (SheafOfModules.unit ((i ≫ p) ⁻¹ᵁ U).toScheme.ringCatSheaf) := fun z ↦
-    (isFlatOverAt_unit_iff_isFlatAt ((i ≫ p) ∣_ U) z).2 (Flat.stalkMap ((i ≫ p) ∣_ U) z)
-  rw [morphismRestrict_comp] at hres
+    (isFlatOverAt_unit_iff_isFlatAt ((i ≫ p) ∣_ U) z).2 (AlgebraicGeometry.Flat.stalkMap ((i ≫ p) ∣_ U) z)
+  rw [AlgebraicGeometry.morphismRestrict_comp] at hres
   have hbase : IsFlatOver ((i ∣_ V) ≫ (p ∣_ U)).toLRSHom.toShHom OXV :=
     (isFlatOver_iff_of_moduleIso ((i ∣_ V) ≫ (p ∣_ U)).toLRSHom.toShHom
-      (Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι)).2 hres
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (i ⁻¹ᵁ V).ι)).2 hres
   exact (isFlatOver_iff_of_moduleIso (p ∣_ U).toLRSHom.toShHom (pushforwardRestrictIso i V OX)).1
     ((isFlatOver_pushforward_iff (i ∣_ V) (p ∣_ U) OXV).1 hbase)
 
@@ -129,20 +131,20 @@ presentation. Then there is a centre `I` on `S`, finitely presented and supporte
 — so the blowup of `S` in `I` is a `U`-admissible blowup — along which the strict transform of
 `X` is flat over the blowup. -/
 theorem exists_isAdmissibleBlowup_flat_strictTransform_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (U : S.Opens) (hU : IsCompact (U : Set S))
-    [Flat (f ∣_ U)] [LocallyOfFinitePresentation (f ∣_ U)] :
+    [AlgebraicGeometry.Flat (f ∣_ U)] [AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ U)] :
     ∃ I : S.IdealSheafData, FinitePresentation I.subschemeι ∧
       Disjoint (U : Set S) (I.support : Set S) ∧
         Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase I) ∧
-          Flat (strictTransformToBlowUp f I) := by
-  have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have _ : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+          AlgebraicGeometry.Flat (strictTransformToBlowUp f I) := by
+  have _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have _ : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨X', p, i, ⟨_, _, _⟩, _, rfl⟩ := exists_finitePresentation_closedImmersion f
-  have _ : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace p
+  have _ : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
   set OX : X.Modules := SheafOfModules.unit X.ringCatSheaf
-  set F : X'.Modules := (Scheme.Modules.pushforward i).obj OX
+  set F : X'.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj OX
   have _ : F.IsFiniteType := (isFiniteType_iff_pushforward_isFiniteType i OX).1 inferInstance
   obtain ⟨K, hKfp, hKdisj, hKadm, -, hKflat⟩ :=
     exists_isAdmissibleBlowup_isFlatOver_strictTransformSheaf_of_affineCharts p F U hU
@@ -163,3 +165,4 @@ theorem exists_isAdmissibleBlowup_flat_strictTransform_of_locallyOfFiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

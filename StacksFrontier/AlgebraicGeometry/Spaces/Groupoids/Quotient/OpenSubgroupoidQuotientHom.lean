@@ -50,11 +50,13 @@ does not see the difference between `[U/P]` and `[U/R]`.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -77,6 +79,7 @@ theorem map_surjective_of_iso_comp {A : Type u₁} [Category.{v₁} A] {A' : Typ
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
@@ -130,10 +133,11 @@ theorem evaluation_map_surjective {C : Type u} [Category.{v} C]
 end Deformation.GroupoidInFunctors.Hom
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The 2-isomorphism of Stacks 046Q, read as a natural isomorphism of the underlying functors:
@@ -149,7 +153,7 @@ noncomputable def quotientStackMapCommutesIso {G H : GroupoidInAlgebraicSpaces C
 conjugated by the 2-isomorphism of Stacks 046Q. This is naturality of that 2-isomorphism. -/
 theorem quotientStackMap_map_pointwiseToQuotientStack {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H)
-    {X Y : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
+    {X Y : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
     (f : X ⟶ Y) :
     (quotientStackMap φ).toFunctor.map ((pointwiseToQuotientStack G).map f) =
       (quotientStackMapCommutesIso φ).inv.app X ≫
@@ -167,7 +171,7 @@ Stacks 044X the image of a unique arrow of the pointwise groupoid fibration, whi
 `g : T ⟶ T'` together with an arrow of the groupoid of points over `T` from `x` to `g^* y`. -/
 theorem quotientStackMap_map_surjective {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H)
-    {X Y : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
+    {X Y : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
     (h : ∀ g : X.base ⟶ Y.base, ∀ b : H.arrows.obj.obj (op X.base),
       H.toGroupoidInFunctors.source.app (op X.base) b =
           φ.toGroupoidHom.mapObjects.app (op X.base) X.fiber →
@@ -180,8 +184,8 @@ theorem quotientStackMap_map_surjective {G H : GroupoidInAlgebraicSpaces C S hS 
     Function.Surjective ((quotientStackMap φ).toFunctor.map :
       ((pointwiseToQuotientStack G).obj X ⟶ (pointwiseToQuotientStack G).obj Y) → _) := by
   have hfull : (pointwiseToQuotientStack H).Full := (fullyFaithfulPointwiseToQuotientStack H).full
-  refine Functor.map_surjective_of_iso_comp _ _ _ _ (quotientStackMapCommutesIso φ) ?_
-  refine CoGrothendieck.map_map_surjective (quotientPointwiseMapData φ).val ?_
+  refine CategoryTheory.Functor.map_surjective_of_iso_comp _ _ _ _ (quotientStackMapCommutesIso φ) ?_
+  refine CategoryTheory.Pseudofunctor.CoGrothendieck.map_map_surjective (quotientPointwiseMapData φ).val ?_
   intro g
   rw [(quotientPointwiseMapData φ).property.1]
   exact φ.toGroupoidHom.evaluation_map_surjective (op X.base) _ _ (h g)
@@ -211,7 +215,7 @@ theorem quotientStackMap_map_pointwiseToQuotientStackFiber
 of `[φ]` (`AlgebraicGeometry.Stack.faithful_quotientStackMap_of_mono`). -/
 theorem quotientStackMap_map_bijective {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H) (hmono : Mono φ.toGroupoidHom.mapArrows)
-    {X Y : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
+    {X Y : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj}
     (h : ∀ g : X.base ⟶ Y.base, ∀ b : H.arrows.obj.obj (op X.base),
       H.toGroupoidInFunctors.source.app (op X.base) b =
           φ.toGroupoidHom.mapObjects.app (op X.base) X.fiber →
@@ -254,3 +258,4 @@ theorem quotientStackFiberHomEquiv_map (G : GroupoidInAlgebraicSpaces C S hS B)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

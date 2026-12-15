@@ -169,42 +169,42 @@ section Comp
 variable (p : ℕ) [Fact p.Prime] {X Y W : Scheme.{u}}
 
 /-- The components of `AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso`, written out. -/
-lemma frobeniusStageExtendScalarsPullbackIso_hom_app (f : X ⟶ Y)
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ)
-        (N : _root_.SheafOfModules.{u} Y.ringSheafOnOpens) :
-    (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app N =
-      (_root_.SheafOfModules.pullbackComp.{u} (frobeniusStageStructureMap Y p hY n)
-          (frobeniusColimitStructureSheafHom p f hX hY)).hom.app N ≫
+        (N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens Y)) :
+    (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app N =
+      (_root_.SheafOfModules.pullbackComp.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)).hom.app N ≫
         (eqToIso (congrArg (fun φ => _root_.SheafOfModules.pullback.{u} φ)
-          (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))).hom.app N ≫
-          (_root_.SheafOfModules.pullbackComp.{u} f.ringSheafOnOpensHom
-            (frobeniusStageStructureMap X p hX n)).inv.app N := rfl
+          (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))).hom.app N ≫
+          (_root_.SheafOfModules.pullbackComp.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)
+            (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)).inv.app N := rfl
 
 /-- **The stage bridge as one contraction followed by the inverse of another.**  The composite
 `𝒪_Y ⟶ f_*(colim_F 𝒪_X)` both contractions are read at is `ι_Y ≫ c_f`, at the site functor of
 `f`; the transport along the stage formula that the bridge carries becomes the second
 contraction's transport. -/
-lemma frobeniusStageExtendScalarsPullbackIso_hom_app_eq (f : X ⟶ Y)
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app_eq (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ)
-        (N : _root_.SheafOfModules.{u} Y.ringSheafOnOpens) :
-    (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app N =
+        (N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens Y)) :
+    (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app N =
       (pullbackCompOfEq.{u} (Fc := Opens.map f.base)
-          (frobeniusStageStructureMap Y p hY n) (frobeniusColimitStructureSheafHom p f hX hY)
-          (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY) rfl
+          (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n) (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
           HEq.rfl).hom.app N ≫
         (pullbackCompOfEq.{u} (Fc := Opens.map f.base)
-          f.ringSheafOnOpensHom (frobeniusStageStructureMap X p hX n)
-          (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY) rfl
-          (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
+          (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
+          (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
             n))).inv.app N := by
-  rw [frobeniusStageExtendScalarsPullbackIso_hom_app]
+  rw [Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app]
   simp only [pullbackCompOfEq, Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app,
     Category.assoc, eqToIso.hom, eqToIso.inv]
   rfl
 
 /-- The algebra behind `AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp`, in an
 arbitrary category: three pentagon identities telescope. -/
-lemma frobeniusStageExtendScalarsPullbackIso_comp_aux {E E' D : Type*} [Category E]
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_aux {E E' D : Type*} [Category E]
     [Category E'] [Category D] (F : E ⥤ D) (G : E' ⥤ D)
     {e₀ e₁ e₂ : E} {e₅ e₆ : E'} {d₀ d₃ d₇ : D}
     {k₁ : e₀ ⟶ e₁} {i₁ : e₂ ⟶ e₁} {i₁' : e₁ ⟶ e₂} {k₂ : F.obj e₂ ⟶ d₃} {i₂ : G.obj e₅ ⟶ d₃}
@@ -223,176 +223,176 @@ lemma frobeniusStageExtendScalarsPullbackIso_comp_aux {E E' D : Type*} [Category
 
 /-- The stage formula of `f ≫ g`, read through the composition of the canonical morphisms of
 Frobenius colimits: `ι_W ≫ c_{f ≫ g} = (ι_W ≫ c_g) ≫ g_*(c_f)`. -/
-lemma frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp (f : X ⟶ Y) (g : Y ⟶ W)
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp (f : X ⟶ Y) (g : Y ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
     (n : ℕ) :
-    frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW =
-      (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW) ≫
-        (g.ringSheafPushforward).map (frobeniusColimitStructureSheafHom p f hX hY) := by
-  rw [frobeniusColimitStructureSheafHom_comp p f g hX hY hW]
+    Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW =
+      (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) ≫
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) := by
+  rw [Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom_comp p f g hX hY hW]
   exact (Category.assoc _ _ _).symm
 
 /-- The stage formula of `f ≫ g`, read through the stage formula of `g`:
 `ι_W ≫ c_{f ≫ g} = ρ_g ≫ g_*(ι_Y ≫ c_f)`. -/
-lemma frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' (f : X ⟶ Y) (g : Y ⟶ W)
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' (f : X ⟶ Y) (g : Y ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
     (n : ℕ) :
-    frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW =
-      g.ringSheafOnOpensHom ≫ (g.ringSheafPushforward).map
-        (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY) := by
-  rw [frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW,
-    frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW n, Category.assoc,
+    Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) ≫ ((Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map
+        (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) := by
+  rw [Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW,
+    Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW n, Category.assoc,
     ← Functor.map_comp]
 
 section CompPieces
 
 variable (f : X ⟶ Y) (g : Y ⟶ W)
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
-  (n : ℕ) (N : _root_.SheafOfModules.{u} W.ringSheafOnOpens)
+  (n : ℕ) (N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens W))
 
 set_option maxHeartbeats 1600000 in
 -- elaborating the large `pullbackCompOfEq` statement and unifying it with
 -- `pullbackCompOfEq_assoc_app` (many `rfl`/`HEq` arguments) is heavy
 /-- The pentagon of the chain `(ι_W, c_g, c_f)`. -/
-lemma frobeniusStageExtendScalarsPullbackIso_comp_pentagon₁ :
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₁ :
     (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base)
-          (frobeniusColimitStructureSheafHom p g hY hW)
-          (frobeniusColimitStructureSheafHom p f hX hY)
-          (frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-          (heq_of_eq (frobeniusColimitStructureSheafHom_comp p f g hX hY hW))).hom.app
-        ((_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap W p hW n)).obj N) ≫
-        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (frobeniusStageStructureMap W p hW n)
-          (frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
-          (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+          (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom_comp p f g hX hY hW))).hom.app
+        ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)).obj N) ≫
+        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
           HEq.rfl).hom.app N =
-      (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hX hY)).map
-          ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) (frobeniusStageStructureMap W p hW n)
-              (frobeniusColimitStructureSheafHom p g hY hW)
-              (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW) rfl
+      (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)).map
+          ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)
+              (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+              (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) rfl
               HEq.rfl).hom.app N) ≫ (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW)
-            (frobeniusColimitStructureSheafHom p f hX hY)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-            (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+            (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW
                 n))).hom.app N :=
   pullbackCompOfEq_assoc_app.{u} (Fab := Opens.map g.base)
     (Gbc := Opens.map (f ≫ g).base) (Fabc := Opens.map (f ≫ g).base)
-    (frobeniusStageStructureMap W p hW n) (frobeniusColimitStructureSheafHom p g hY hW)
-        (frobeniusColimitStructureSheafHom p f hX hY) (frobeniusColimitι W p hW n ≫
-          frobeniusColimitStructureSheafHom p g hY hW) (frobeniusColimitStructureSheafHom p (f ≫ g)
-          hX hW) (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
-        rfl rfl rfl rfl HEq.rfl (heq_of_eq (frobeniusColimitStructureSheafHom_comp p f g hX hY hW))
-        HEq.rfl (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX
+    (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n) (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫
+          Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g)
+          hX hW) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
+        rfl rfl rfl rfl HEq.rfl (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom_comp p f g hX hY hW))
+        HEq.rfl (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX
             hY hW n)) N
 
 /-- The pentagon of the chain `(ρ_g, ι_Y, c_f)`. -/
-lemma frobeniusStageExtendScalarsPullbackIso_comp_pentagon₂ :
-    (pullbackCompOfEq.{u} (Fc := Opens.map f.base) (frobeniusStageStructureMap Y p hY n)
-          (frobeniusColimitStructureSheafHom p f hX hY)
-          (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY) rfl
-          HEq.rfl).hom.app ((_root_.SheafOfModules.pullback.{u} g.ringSheafOnOpensHom).obj N) ≫
-        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) g.ringSheafOnOpensHom
-          (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY)
-          (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-          (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₂ :
+    (pullbackCompOfEq.{u} (Fc := Opens.map f.base) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
+          HEq.rfl).hom.app ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)).obj N) ≫
+        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+          (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
               n))).hom.app N =
-      (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hX hY)).map
-          ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) g.ringSheafOnOpensHom
-              (frobeniusStageStructureMap Y p hY n) (frobeniusColimitι W p hW n ≫
-                frobeniusColimitStructureSheafHom p g hY hW) rfl
-              (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW
+      (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)).map
+          ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+              (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫
+                Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) rfl
+              (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW
                   n))).hom.app N) ≫ (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW)
-            (frobeniusColimitStructureSheafHom p f hX hY)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-            (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+            (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX hY hW
                 n))).hom.app N :=
   pullbackCompOfEq_assoc_app.{u} (Fab := Opens.map g.base)
     (Gbc := Opens.map f.base) (Fabc := Opens.map (f ≫ g).base)
-    g.ringSheafOnOpensHom (frobeniusStageStructureMap Y p hY n)
-        (frobeniusColimitStructureSheafHom p f hX hY) (frobeniusColimitι W p hW n ≫
-          frobeniusColimitStructureSheafHom p g hY hW) (frobeniusColimitι Y p hY n ≫
-          frobeniusColimitStructureSheafHom p f hX hY) (frobeniusColimitι W p hW n ≫
-          frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl rfl rfl rfl
-        (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW n)) HEq.rfl
-        (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
-            n)) (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫
+          Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫
+          Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫
+          Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl rfl rfl rfl
+        (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW n)) HEq.rfl
+        (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
+            n)) (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp p f g hX
             hY hW n)) N
 
 /-- The pentagon of the chain `(ρ_g, ρ_f, ι_X)`. -/
-lemma frobeniusStageExtendScalarsPullbackIso_comp_pentagon₃ :
-    (pullbackCompOfEq.{u} (Fc := Opens.map f.base) f.ringSheafOnOpensHom
-          (frobeniusStageStructureMap X p hX n) (frobeniusColimitι Y p hY n ≫
-            frobeniusColimitStructureSheafHom p f hX hY) rfl
-          (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
-              n))).hom.app ((_root_.SheafOfModules.pullback.{u} g.ringSheafOnOpensHom).obj N) ≫
-        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) g.ringSheafOnOpensHom
-          (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY)
-          (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-          (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₃ :
+    (pullbackCompOfEq.{u} (Fc := Opens.map f.base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)
+          (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n) (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫
+            Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
+          (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
+              n))).hom.app ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)).obj N) ≫
+        (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+          (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+          (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
               n))).hom.app N =
-      (_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap X p hX n)).map
-          ((pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) g.ringSheafOnOpensHom
-              f.ringSheafOnOpensHom (f ≫ g).ringSheafOnOpensHom rfl HEq.rfl).hom.app N) ≫
-          (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (f ≫ g).ringSheafOnOpensHom
-            (frobeniusStageStructureMap X p hX n) (frobeniusColimitι W p hW n ≫
-              frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-            (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
+      (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)).map
+          ((pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+              (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g)) rfl HEq.rfl).hom.app N) ≫
+          (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g))
+            (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫
+              Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+            (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
                 n))).hom.app N :=
   pullbackCompOfEq_assoc_app.{u} (Fab := Opens.map (f ≫ g).base)
     (Gbc := Opens.map f.base) (Fabc := Opens.map (f ≫ g).base)
-    g.ringSheafOnOpensHom f.ringSheafOnOpensHom (frobeniusStageStructureMap X p hX n)
-        (f ≫ g).ringSheafOnOpensHom (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom
-          p f hX hY) (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX
+    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g)) (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom
+          p f hX hY) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX
           hW) rfl rfl rfl rfl HEq.rfl (heq_of_eq
-          (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
-        (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
-            n)) (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
+          (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY n))
+        (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom_comp' p f g hX hY hW
+            n)) (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
             n)) N
 
 /-- The three pentagons telescope. -/
-lemma frobeniusStageExtendScalarsPullbackIso_comp_telescope :
-    (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hX hY)).map
-        ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) (frobeniusStageStructureMap W p hW n)
-            (frobeniusColimitStructureSheafHom p g hY hW)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW) rfl
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_telescope :
+    (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)).map
+        ((pullbackCompOfEq.{u} (Fc := Opens.map g.base) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) rfl
             HEq.rfl).hom.app N ≫ (pullbackCompOfEq.{u} (Fc := Opens.map g.base)
-            g.ringSheafOnOpensHom (frobeniusStageStructureMap Y p hY n)
-            (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p g hY hW) rfl
-            (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW
+            (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)
+            (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW) rfl
+            (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p g hY hW
                 n))).inv.app N) ≫
-        ((pullbackCompOfEq.{u} (Fc := Opens.map f.base) (frobeniusStageStructureMap Y p hY n)
-                (frobeniusColimitStructureSheafHom p f hX hY)
-                (frobeniusColimitι Y p hY n ≫ frobeniusColimitStructureSheafHom p f hX hY) rfl
-                HEq.rfl).hom.app ((_root_.SheafOfModules.pullback.{u} g.ringSheafOnOpensHom).obj
-                N) ≫ (pullbackCompOfEq.{u} (Fc := Opens.map f.base) f.ringSheafOnOpensHom
-                (frobeniusStageStructureMap X p hX n) (frobeniusColimitι Y p hY n ≫
-                  frobeniusColimitStructureSheafHom p f hX hY) rfl
-                (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
-                    n))).inv.app ((_root_.SheafOfModules.pullback.{u} g.ringSheafOnOpensHom).obj
-                N)) ≫ (_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap X p hX n)).map
-            ((pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) g.ringSheafOnOpensHom
-                f.ringSheafOnOpensHom (f ≫ g).ringSheafOnOpensHom rfl HEq.rfl).hom.app N) =
+        ((pullbackCompOfEq.{u} (Fc := Opens.map f.base) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)
+                (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+                (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
+                HEq.rfl).hom.app ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)).obj
+                N) ≫ (pullbackCompOfEq.{u} (Fc := Opens.map f.base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n) (Stacks.AlgebraicGeometry.frobeniusColimitι Y p hY n ≫
+                  Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY) rfl
+                (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hX hY
+                    n))).inv.app ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)).obj
+                N)) ≫ (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)).map
+            ((pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+                (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g)) rfl HEq.rfl).hom.app N) =
       (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base)
-            (frobeniusColimitStructureSheafHom p g hY hW)
-            (frobeniusColimitStructureSheafHom p f hX hY)
-            (frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-            (heq_of_eq (frobeniusColimitStructureSheafHom_comp p f g hX hY hW))).hom.app
-          ((_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap W p hW n)).obj N) ≫
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p g hY hW)
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)
+            (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+            (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom_comp p f g hX hY hW))).hom.app
+          ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)).obj N) ≫
           ((pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base)
-              (frobeniusStageStructureMap W p hW n) (frobeniusColimitStructureSheafHom p (f ≫ g) hX
-                hW) (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
-              rfl HEq.rfl).hom.app N ≫ (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (f ≫
-                g).ringSheafOnOpensHom (frobeniusStageStructureMap X p hX n)
-              (frobeniusColimitι W p hW n ≫ frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
-              (heq_of_eq (frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
+              (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n) (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX
+                hW) (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW)
+              rfl HEq.rfl).hom.app N ≫ (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫
+                g)) (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)
+              (Stacks.AlgebraicGeometry.frobeniusColimitι W p hW n ≫ Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p (f ≫ g) hX hW) rfl
+              (heq_of_eq (Stacks.AlgebraicGeometry.frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p (f ≫ g) hX hW
                   n))).inv.app N) :=
-  frobeniusStageExtendScalarsPullbackIso_comp_aux (_root_.SheafOfModules.pullback.{u}
-        (frobeniusColimitStructureSheafHom p f hX hY))
-      (_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap X p hX n))
-    (frobeniusStageExtendScalarsPullbackIso_comp_pentagon₁ p f g hX hY hW n N)
-    (frobeniusStageExtendScalarsPullbackIso_comp_pentagon₂ p f g hX hY hW n N)
-    (frobeniusStageExtendScalarsPullbackIso_comp_pentagon₃ p f g hX hY hW n N)
+  Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_aux (_root_.SheafOfModules.pullback.{u}
+        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY))
+      (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n))
+    (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₁ p f g hX hY hW n N)
+    (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₂ p f g hX hY hW n N)
+    (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_pentagon₃ p f g hX hY hW n N)
     (Iso.inv_hom_id_app _ _) (Iso.inv_hom_id_app _ _) (Iso.hom_inv_id_app _ _)
 
 end CompPieces
@@ -402,27 +402,27 @@ end CompPieces
 the transition functor of `f`, followed by the bridge of `f` and the composition comparison of
 the inverse images, is the composition comparison of the transition functors followed by the
 bridge of `f ≫ g`: the family of stage bridges is a pseudonatural transformation. -/
-theorem frobeniusStageExtendScalarsPullbackIso_comp (f : X ⟶ Y) (g : Y ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp (f : X ⟶ Y) (g : Y ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
-    (n : ℕ) (N : _root_.SheafOfModules.{u} W.ringSheafOnOpens) :
-    (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hX hY)).map
-        ((frobeniusStageExtendScalarsPullbackIso p g hY hW n).hom.app N) ≫
-      (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app
-          ((_root_.SheafOfModules.pullback.{u} g.ringSheafOnOpensHom).obj N) ≫
-        (_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap X p hX n)).map
-            ((_root_.SheafOfModules.pullbackComp.{u} g.ringSheafOnOpensHom
-                f.ringSheafOnOpensHom).hom.app N) =
-      (frobeniusColimitPullbackComp p f g hX hY hW).hom.app
-          ((_root_.SheafOfModules.pullback.{u} (frobeniusStageStructureMap W p hW n)).obj N) ≫
-        (frobeniusStageExtendScalarsPullbackIso p (f ≫ g) hX hW n).hom.app N := by
-  have hKm : _root_.SheafOfModules.pullbackComp.{u} g.ringSheafOnOpensHom f.ringSheafOnOpensHom =
-      (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) g.ringSheafOnOpensHom
-        f.ringSheafOnOpensHom (f ≫ g).ringSheafOnOpensHom rfl HEq.rfl) :=
-    (pullbackCompOfEq_self.{u} g.ringSheafOnOpensHom f.ringSheafOnOpensHom).symm
-  rw [hKm, frobeniusStageExtendScalarsPullbackIso_hom_app_eq p (f ≫ g) hX hW n N,
-    frobeniusStageExtendScalarsPullbackIso_hom_app_eq p g hY hW n N,
-    frobeniusStageExtendScalarsPullbackIso_hom_app_eq p f hX hY n]
-  exact frobeniusStageExtendScalarsPullbackIso_comp_telescope p f g hX hY hW n N
+    (n : ℕ) (N : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens W)) :
+    (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)).map
+        ((Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p g hY hW n).hom.app N) ≫
+      (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom.app
+          ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)).obj N) ≫
+        (_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)).map
+            ((_root_.SheafOfModules.pullbackComp.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+                (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).hom.app N) =
+      (Stacks.AlgebraicGeometry.frobeniusColimitPullbackComp p f g hX hY hW).hom.app
+          ((_root_.SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.frobeniusStageStructureMap W p hW n)).obj N) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p (f ≫ g) hX hW n).hom.app N := by
+  have hKm : _root_.SheafOfModules.pullbackComp.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) =
+      (pullbackCompOfEq.{u} (Fc := Opens.map (f ≫ g).base) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (f ≫ g)) rfl HEq.rfl) :=
+    (pullbackCompOfEq_self.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom g) (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).symm
+  rw [hKm, Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app_eq p (f ≫ g) hX hW n N,
+    Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app_eq p g hY hW n N,
+    Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_hom_app_eq p f hX hY n]
+  exact Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp_telescope p f g hX hY hW n N
 
 /-- **The stage functor's commutation with the transition functors is compatible with
 composition**, on the finite locally free modules: for `g : X ⟶ Y` and `h : Y ⟶ W`, the
@@ -431,18 +431,18 @@ carried along the transition functor of `g`, followed by the one of `g`, conjuga
 composition comparisons of the transition functors and of the restrictions of vector bundles.
 This is `AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp` on the full
 subcategories. -/
-theorem frobeniusStageFunctorPullbackIso_comp (g : X ⟶ Y) (h : Y ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_comp (g : X ⟶ Y) (h : Y ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
-    (n : ℕ) (E : W.Vect) :
-    (frobeniusColimitVectorBundlesPullbackComp p g h hX hY hW).hom.app
-          ((frobeniusStageFunctor W p hW n).obj E) ≫
-        (frobeniusStageFunctorPullbackIso p (g ≫ h) hX hW n).hom.app E =
-      (frobeniusColimitVectorBundlesPullback p g hX hY).map
-          ((frobeniusStageFunctorPullbackIso p h hY hW n).hom.app E) ≫
-        (frobeniusStageFunctorPullbackIso p g hX hY n).hom.app ((Scheme.Vect.pullback h).obj E) ≫
-          (frobeniusStageFunctor X p hX n).map ((Scheme.Vect.pullbackComp g h).hom.app E) := by
+    (n : ℕ) (E : (Stacks.AlgebraicGeometry.Scheme.Vect W)) :
+    (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullbackComp p g h hX hY hW).hom.app
+          ((Stacks.AlgebraicGeometry.frobeniusStageFunctor W p hW n).obj E) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p (g ≫ h) hX hW n).hom.app E =
+      (Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p g hX hY).map
+          ((Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p h hY hW n).hom.app E) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p g hX hY n).hom.app ((Stacks.AlgebraicGeometry.Scheme.Vect.pullback h).obj E) ≫
+          (Stacks.AlgebraicGeometry.frobeniusStageFunctor X p hX n).map ((Stacks.AlgebraicGeometry.Scheme.Vect.pullbackComp g h).hom.app E) := by
   apply ObjectProperty.hom_ext
-  exact (frobeniusStageExtendScalarsPullbackIso_comp p g h hX hY hW n E.obj).symm
+  exact (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso_comp p g h hX hY hW n E.obj).symm
 
 end Comp
 
@@ -455,14 +455,14 @@ variable (p : ℕ) [Fact p.Prime] {X E : Scheme.{u}}
 
 /-- The bridge of [Stacks, Tag 0EXD] at two equal morphisms differs by the two transports along
 the equality. -/
-lemma frobeniusStageFunctorPullbackIso_congr {m m' : E ⟶ X} (h : m = m') (n : ℕ) (N : X.Vect) :
-    (eqToIso (congrArg (fun m : E ⟶ X => frobeniusColimitVectorBundlesPullback p m hE hX)
-        h)).hom.app ((frobeniusStageFunctor X p hX n).obj N) ≫
-        (frobeniusStageFunctorPullbackIso p m' hE hX n).hom.app N =
-      (frobeniusStageFunctorPullbackIso p m hE hX n).hom.app N ≫
-        (frobeniusStageFunctor E p hE n).map ((Scheme.Vect.pullbackCongr h).hom.app N) := by
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso_congr {m m' : E ⟶ X} (h : m = m') (n : ℕ) (N : (Stacks.AlgebraicGeometry.Scheme.Vect X)) :
+    (eqToIso (congrArg (fun m : E ⟶ X => Stacks.AlgebraicGeometry.frobeniusColimitVectorBundlesPullback p m hE hX)
+        h)).hom.app ((Stacks.AlgebraicGeometry.frobeniusStageFunctor X p hX n).obj N) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p m' hE hX n).hom.app N =
+      (Stacks.AlgebraicGeometry.frobeniusStageFunctorPullbackIso p m hE hX n).hom.app N ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageFunctor E p hE n).map ((Stacks.AlgebraicGeometry.Scheme.Vect.pullbackCongr h).hom.app N) := by
   subst h
-  have h1 : (Scheme.Vect.pullbackCongr (rfl : m = m)).hom.app N = 𝟙 _ := by
+  have h1 : (Stacks.AlgebraicGeometry.Scheme.Vect.pullbackCongr (rfl : m = m)).hom.app N = 𝟙 _ := by
     apply ObjectProperty.hom_ext
     simp [Scheme.Modules.pullbackCongr]
   rw [h1]

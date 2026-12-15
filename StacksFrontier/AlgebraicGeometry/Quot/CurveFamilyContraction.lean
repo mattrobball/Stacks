@@ -71,14 +71,16 @@ Stacks 0D3D). The registration goes on a declaration from which those too have c
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,14 +110,14 @@ theorem isPullback_of_isPullback_toScheme_map {A C D E : BigFppfOver B integerBa
   IsPullback.of_map (𝒯) w H
 
 /-- A scheme of the big fppf site, as an object over the spectrum of the integers. -/
-def ofScheme (W : Scheme.{u}) (hW : B.Contains W) : BigFppfOver B integerBase hZ :=
-  Over.mk (⟨specULiftZIsTerminal.from W⟩ : B.obj hW ⟶ B.obj hZ)
+def ofScheme (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) : BigFppfOver B integerBase hZ :=
+  Over.mk (⟨AlgebraicGeometry.specULiftZIsTerminal.from W⟩ : B.obj hW ⟶ B.obj hZ)
 
 /-- A morphism of schemes between objects of the big fppf site over the spectrum of the
 integers, as a morphism of the site. -/
 def homOfScheme {A A' : BigFppfOver B integerBase hZ} (g : (𝒯).obj A ⟶ (𝒯).obj A') :
     A ⟶ A' :=
-  Over.homMk ⟨g⟩ (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+  Over.homMk ⟨g⟩ (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- `homOfScheme` has the given morphism of schemes as its underlying morphism. -/
 @[simp]
@@ -123,12 +125,12 @@ theorem toScheme_map_homOfScheme {A A' : BigFppfOver B integerBase hZ}
     (g : (𝒯).obj A ⟶ (𝒯).obj A') : (𝒯).map (homOfScheme g) = g := rfl
 
 /-- `ofScheme` has the given scheme as its underlying scheme. -/
-theorem toScheme_obj_ofScheme (W : Scheme.{u}) (hW : B.Contains W) :
+theorem toScheme_obj_ofScheme (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) :
     (𝒯).obj (ofScheme (hZ := hZ) W hW) = W := rfl
 
 /-- The big fppf site contains the fibre products of its schemes. -/
-theorem contains_pullback {W₁ W₂ W₃ : Scheme.{u}} (a : W₁ ⟶ W₃) (b : W₂ ⟶ W₃)
-    (h₁ : B.Contains W₁) (h₂ : B.Contains W₂) : B.Contains (pullback a b) :=
+theorem contains_pullback {W₁ W₂ W₃ : AlgebraicGeometry.Scheme.{u}} (a : W₁ ⟶ W₃) (b : W₂ ⟶ W₃)
+    (h₁ : B.Contains W₁) (h₂ : B.Contains W₂) : B.Contains (Limits.pullback a b) :=
   Scheme.size_pullback_lt a b h₁ h₂
 
 /-- **A base change of a morphism over `Z` is a base change of the morphism.** If `X'` and `Y'`
@@ -156,9 +158,9 @@ theorem exists_isPullback_baseChange_chart {X Y S₀ : AlgebraicSpaces B integer
     (h₁ : T₁ ⟶ U) (hcomm : schemeSpaceMap h₁ ≫ φ = schemeSpaceMap t₁ ≫ h)
     {X' Y' : AlgebraicSpaces B integerBase hZ} {pX' : X' ⟶ X} {c' : X' ⟶ Y'} {pY' : Y' ⟶ Y}
     {fY' : Y' ⟶ schemeSpace T} (cX' : IsPullback pX' c' c pY') (sqY' : IsPullback pY' fY' g h) :
-    let hY₁ : B.Contains (pullback ((𝒯).map qY) ((𝒯).map h₁)) :=
+    let hY₁ : B.Contains (Limits.pullback ((𝒯).map qY) ((𝒯).map h₁)) :=
       contains_pullback _ _ ZY.left.property T₁.left.property
-    let hX₁ : B.Contains (pullback ((𝒯).map γ) (pullback.fst ((𝒯).map qY) ((𝒯).map h₁))) :=
+    let hX₁ : B.Contains (Limits.pullback ((𝒯).map γ) (pullback.fst ((𝒯).map qY) ((𝒯).map h₁))) :=
       contains_pullback _ _ ZX.left.property hY₁
     ∃ (a₁ : schemeSpace (ofScheme (hZ := hZ) _ hX₁) ⟶ X')
       (b₁ : schemeSpace (ofScheme (hZ := hZ) _ hY₁) ⟶ Y'),
@@ -216,10 +218,10 @@ theorem isPullback_comp_eqToHom_of_isPullback {C : Type*} [Category C] {P X' Y' 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange Space in
 /-- `Space.isStructureContraction_schemeSpaceMap_iff` for a morphism of schemes read as a
 morphism of the site by `homOfScheme`. -/
-theorem isStructureContraction_homOfScheme_iff {W W' : Scheme.{u}} {hW : B.Contains W}
-    {hW' : B.Contains W'} (g : W ⟶ W') [QuasiCompact g] [IsSeparated g]
+theorem isStructureContraction_homOfScheme_iff {W W' : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
+    {hW' : B.Contains W'} (g : W ⟶ W') [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.IsSeparated g]
     (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
       (_hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
       (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
       (k : ℕ),
@@ -232,16 +234,16 @@ theorem isStructureContraction_homOfScheme_iff {W W' : Scheme.{u}} {hW : B.Conta
             (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
         (representedAssociatedModule B integerBase hZ T
           (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-          (((Scheme.Modules.pushforward
+          (((AlgebraicGeometry.Scheme.Modules.pushforward
             ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived k).obj F))) :
     IsStructureContraction B integerBase hZ
         (schemeSpaceMap (homOfScheme (A := ofScheme W hW) (A' := ofScheme W' hW') g)) ↔
       IsIso (Scheme.Modules.unitToPushforwardUnit g) ∧
         IsZero (firstDirectImageStructureSheaf g) := by
-  have : QuasiCompact ((𝒯).map (homOfScheme (A := ofScheme W hW) (A' := ofScheme W' hW') g)) :=
-    ‹QuasiCompact g›
-  have : IsSeparated ((𝒯).map (homOfScheme (A := ofScheme W hW) (A' := ofScheme W' hW') g)) :=
-    ‹IsSeparated g›
+  have : AlgebraicGeometry.QuasiCompact ((𝒯).map (homOfScheme (A := ofScheme W hW) (A' := ofScheme W' hW') g)) :=
+    ‹AlgebraicGeometry.QuasiCompact g›
+  have : AlgebraicGeometry.IsSeparated ((𝒯).map (homOfScheme (A := ofScheme W hW) (A' := ofScheme W' hW') g)) :=
+    ‹AlgebraicGeometry.IsSeparated g›
   exact Space.isStructureContraction_schemeSpaceMap_iff _ h071N
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange Space in
@@ -254,7 +256,7 @@ The input `h071N` is the separated case of Stacks 071N. -/
 theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
     (hb : Y.base = X.base) (c : X.total ⟶ Y.total)
     (hc : c ≫ Y.toBase ≫ eqToHom (congrArg schemeSpace hb) = X.toBase)
-    {U : BigFppfOver B integerBase hZ} (φ : U ⟶ X.base) (hφ : Etale ((𝒯).map φ))
+    {U : BigFppfOver B integerBase hZ} (φ : U ⟶ X.base) (hφ : AlgebraicGeometry.Etale ((𝒯).map φ))
     (u : U.left.obj)
     (hs : Space.IsStructureContraction B integerBase hZ
       (Space.structureContractionBaseChange B integerBase hZ c hc
@@ -265,7 +267,7 @@ theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
     (pY : schemeSpace ZY ⟶ Y.total) (qY : ZY ⟶ U)
     (sqY : IsPullback pY (schemeSpaceMap qY) Y.toBase (schemeSpaceMap (φ ≫ eqToHom hb.symm)))
     (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
       (_hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
       (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
       (k : ℕ),
@@ -278,7 +280,7 @@ theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
             (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
         (representedAssociatedModule B integerBase hZ T
           (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-          (((Scheme.Modules.pushforward
+          (((AlgebraicGeometry.Scheme.Modules.pushforward
             ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived k).obj F))) :
     ∃ W : X.base.left.obj.Opens, φ.left.hom u ∈ W ∧
       ∀ (T : BigFppfOver B integerBase hZ) (h : T ⟶ X.base),
@@ -309,20 +311,20 @@ theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
     .of_bot (by rwa [hγ, sqYg.lift_snd, hc]) (by rw [hγ, sqYg.lift_fst]) sqYg
   -- the scheme data of Stacks 0E7L
   have hfq : ((𝒯).map γ) ≫ ((𝒯).map qY) = (𝒯).map qX := by rw [← Functor.map_comp, hγq]
-  have : LocallyOfFinitePresentation (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
     rw [hfq]; exact X.locallyOfFinitePresentation_toScheme_map_of_isPullback sqX
-  have : LocallyOfFinitePresentation ((𝒯).map qY) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((𝒯).map qY) :=
     Y.locallyOfFinitePresentation_toScheme_map_of_isPullback sqY
-  have : IsProper ((𝒯).map qY) :=
+  have : AlgebraicGeometry.IsProper ((𝒯).map qY) :=
     Y.isProper_toScheme_map_of_isPullback_schemeSpaceMap sqY
-  have : IsProper (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
+  have : AlgebraicGeometry.IsProper (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
     rw [hfq]; exact X.isProper_toScheme_map_of_isPullback_schemeSpaceMap sqX
-  have : IsProper ((𝒯).map γ) := IsProper.of_comp ((𝒯).map γ) ((𝒯).map qY)
-  have : Flat (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
+  have : AlgebraicGeometry.IsProper ((𝒯).map γ) := AlgebraicGeometry.IsProper.of_comp ((𝒯).map γ) ((𝒯).map qY)
+  have : AlgebraicGeometry.Flat (((𝒯).map γ) ≫ ((𝒯).map qY)) := by
     rw [hfq]; exact X.flat_toScheme_map_of_isPullback sqX
   have hflat : ∀ x, (((𝒯).map γ) ≫ ((𝒯).map qY)) x = u →
       IsFlatAt (((𝒯).map γ) ≫ ((𝒯).map qY)).toLRSHom.toShHom x :=
-    fun x _ ↦ Flat.stalkMap (((𝒯).map γ) ≫ ((𝒯).map qY)) x
+    fun x _ ↦ AlgebraicGeometry.Flat.stalkMap (((𝒯).map γ) ≫ ((𝒯).map qY)) x
   have hdim : ∀ y : ((𝒯).map qY).fiber u,
       topologicalKrullDim ((Stacks.Flatness.fiberHom ((𝒯).map γ) ((𝒯).map qY) u).fiber y) ≤
         ((1 : ℕ) : WithBot ℕ∞) :=
@@ -358,7 +360,7 @@ theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
       hfib.2 hfib.1
   refine ⟨⟨((𝒯).map φ).base '' U₀, ((𝒯).map φ).isOpenMap _ U₀.isOpen⟩, ⟨u, huU₀, rfl⟩, ?_⟩
   intro T h hh X' Y' pX' fX' pY' fY' c' sqX' sqY' hc₁ hc₂
-  have hT₁ : B.Contains (pullback ((𝒯).map h) (U₀.ι ≫ (𝒯).map φ)) :=
+  have hT₁ : B.Contains (Limits.pullback ((𝒯).map h) (U₀.ι ≫ (𝒯).map φ)) :=
     contains_pullback _ _ T.left.property (Scheme.size_lt_of_isOpenImmersion U₀.ι U.left.property)
   let T₁ : BigFppfOver B integerBase hZ := ofScheme _ hT₁
   let t₁ : T₁ ⟶ T := homOfScheme (pullback.fst ((𝒯).map h) (U₀.ι ≫ (𝒯).map φ))
@@ -382,9 +384,9 @@ theorem exists_isOpen_isStructureContraction_of_chart (X Y : CurveFamily B hZ)
   have hsu : Space.IsSurjective B integerBase hZ (schemeSpaceMap t₁).hom := by
     refine Space.isSurjective_yoneda_map B integerBase hZ t₁ ⟨fun t ↦ ?_⟩
     obtain ⟨v, hv, hvt⟩ := hh t
-    obtain ⟨w, rfl⟩ : v ∈ Set.range U₀.ι := by rw [Scheme.Opens.range_ι]; exact hv
-    obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := (𝒯).map h)
-      (g := U₀.ι ≫ (𝒯).map φ) t w (by rw [Scheme.Hom.comp_apply]; exact hvt.symm)
+    obtain ⟨w, rfl⟩ : v ∈ Set.range U₀.ι := by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hv
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := (𝒯).map h)
+      (g := U₀.ι ≫ (𝒯).map φ) t w (by rw [AlgebraicGeometry.Scheme.Hom.comp_apply]; exact hvt.symm)
     exact ⟨z, hz⟩
   exact Space.isStructureContraction_of_isPullback_of_isSurjective H₁
     (Space.isEtale_of_isPullback B integerBase hZ _ _ _ _ H₂.flip het)
@@ -403,7 +405,7 @@ Stacks 0E6F) and the separated case of Stacks 071N (`h071N`). -/
 theorem exists_isOpen_isStructureContraction_of_isSmoothLocallyPolarized
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
       (_hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
       (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
       (k : ℕ),
@@ -416,7 +418,7 @@ theorem exists_isOpen_isStructureContraction_of_isSmoothLocallyPolarized
             (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
         (representedAssociatedModule B integerBase hZ T
           (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-          (((Scheme.Modules.pushforward
+          (((AlgebraicGeometry.Scheme.Modules.pushforward
             ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived k).obj F)))
     (X Y : CurveFamily B hZ) (hb : Y.base = X.base) (c : X.total ⟶ Y.total)
     (hc : c ≫ Y.toBase ≫ eqToHom (congrArg schemeSpace hb) = X.toBase) (s : X.base.left.obj)
@@ -456,3 +458,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

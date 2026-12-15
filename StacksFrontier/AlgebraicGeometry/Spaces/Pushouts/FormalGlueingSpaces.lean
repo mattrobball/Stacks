@@ -74,31 +74,33 @@ inclusion of the full subcategory of algebraic spaces.
 * [Stacks Project, Tag 0AF5](https://stacks.math.columbia.edu/tag/0AF5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
 private instance (priority := high) hasPullbacks_presheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 private instance (priority := high) hasPullback_presheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf B S hS).has_limit _
 
 private instance (priority := high) hasPullbacksAlong_presheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
     HasPullbacksAlong f :=
   fun h ↦ hasPullback_presheaf h f
@@ -310,3 +312,4 @@ instance reflectsIsomorphisms_formalGlueingFunctor
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

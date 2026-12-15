@@ -33,6 +33,7 @@ sheaf property for the fpqc topology on the schemes over `X`.
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -42,7 +43,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 universe u
@@ -51,6 +52,7 @@ universe u
 /-! ### Transporting the sheaf condition along a functor -/
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 universe w
 
@@ -191,18 +193,19 @@ end RelKer
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local irreducible] modulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Flatness of the morphisms of represented algebraic spaces -/
 
 /-- The morphism of represented algebraic spaces of a flat morphism of schemes is flat. -/
 theorem isFlat_schemeSpaceFunctor_map {U V : BigFppfOver B S hS} (h : U ⟶ V)
-    (hh : Flat ((BigFppfOver.toScheme B S hS).map h)) :
+    (hh : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h)) :
     IsFlat B S hS ((schemeSpaceFunctor B S hS).map h).hom :=
   (isFlat_iff_presheaf B S hS (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
     (Functor.relativelyRepresentable.map yoneda h)).2
@@ -223,7 +226,7 @@ variable {X : AlgebraicSpaces B S hS} (P₀ : CochainComplex (toposModules B S h
 include hK e in
 /-- A complex representing a pseudo-coherent object has quasi-coherent cohomology. -/
 theorem isQuasicoherentOnSite_homology_of_isPseudoCoherentObject (j : ℤ) :
-    (P₀.homology j).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (P₀.homology j)) := by
   obtain ⟨K', hK', ⟨e'⟩⟩ := hK
   have h := isQuasicoherentOnSite_homology_of_isPseudoCoherentFrom_unconditional B S hS X.obj
     X.property K
@@ -237,8 +240,8 @@ include hP₀ hK e in
 algebraic spaces has quasi-coherent cohomology. -/
 theorem isQuasicoherentOnSite_homology_pull_of_isPseudoCoherentObject {Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (n : ℤ) :
-    (((((toposModulePullbackData B S hS).pull f).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj P₀).homology n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (((((toposModulePullbackData B S hS).pull f).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj P₀).homology n)) :=
   isQuasicoherentOnSite_homology_modulePullback_of_isKFlat B S hS f P₀ hP₀
     (isQuasicoherentOnSite_homology_of_isPseudoCoherentObject P₀ hK e) n
 
@@ -288,17 +291,17 @@ theorem gluesModuleHomAlongFpqcCovering_topos {I : Type (u + 1)} {X W : Algebrai
     {Zi : I → AlgebraicSpaces B S hS} (w : W ⟶ X) (c : ∀ i, Zi i ⟶ W) (q : ∀ i, Zi i ⟶ X)
     (hq : ∀ i, c i ≫ w = q i) (hc : IsFpqcCovering B S hS (fun i ↦ (c i).hom))
     (F G : toposModules B S hS X)
-    (hF : (((toposModulePullbackData B S hS).pull w).obj F).IsQuasicoherentOnSite)
-    (hG : (((toposModulePullbackData B S hS).pull w).obj G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull w).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull w).obj G)))
     (α : ∀ i, ((toposModulePullbackData B S hS).pull (q i)).obj F ⟶
       ((toposModulePullbackData B S hS).pull (q i)).obj G)
-    (hα : ∀ i j, Functor.conjHom ((toposModulePullbackData B S hS).triangle
+    (hα : ∀ i j, CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (rfl : overlapFst c i j ≫ q i = _)) (α i) =
-      Functor.conjHom ((toposModulePullbackData B S hS).triangle
+      CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (overlapSnd_comp_eq w c q hq i j)) (α j)) :
     ∃! β : ((toposModulePullbackData B S hS).pull w).obj F ⟶
         ((toposModulePullbackData B S hS).pull w).obj G,
-      ∀ i, Functor.conjHom ((toposModulePullbackData B S hS).triangle (hq i)) β = α i :=
+      ∀ i, CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle (hq i)) β = α i :=
   gluesModuleHomAlongFpqcCovering.{u, u + 1} (B := B) (S := S) (hS := hS) w c q hq hc F G hF hG α hα
 
 variable {Y₀ : BigFppfOver B S hS}
@@ -318,19 +321,19 @@ variable {I : Type (u + 1)}
 covering of the identity test scheme, agreeing on the overlaps, come from a unique homomorphism
 over the identity test scheme. -/
 theorem existsUnique_relHomMap_eq (A G : toposModules B S hS ((schemeSpaceFunctor B S hS).obj Y₀))
-    (hA : (((toposModulePullbackData B S hS).pull
+    (hA : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull
       ((schemesOverCone ((schemeSpaceFunctor B S hS).obj Y₀)).leg (idTest Y₀))).obj
-        A).IsQuasicoherentOnSite)
-    (hG : (((toposModulePullbackData B S hS).pull
+        A)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull
       ((schemesOverCone ((schemeSpaceFunctor B S hS).obj Y₀)).leg (idTest Y₀))).obj
-        G).IsQuasicoherentOnSite)
+        G)))
     (hg : IsFpqcCovering B S hS fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom)
     (α : ∀ i, (toposModulePullbackData B S hS).relHomObj
       (schemesOverCone ((schemeSpaceFunctor B S hS).obj Y₀)) A G (U i))
-    (hα : ∀ i j, Functor.conjHom ((toposModulePullbackData B S hS).triangle
+    (hα : ∀ i j, CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (rfl : overlapFst (fun i => (schemeSpaceFunctor B S hS).map (g i).left) i j ≫
           (U i).hom = _)) (α i) =
-      Functor.conjHom ((toposModulePullbackData B S hS).triangle
+      CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (overlapSnd_comp_eq (𝟙 _) (fun i => (schemeSpaceFunctor B S hS).map (g i).left)
           (fun i => (U i).hom) (fun i => CostructuredArrow.w (g i)) i j)) (α j)) :
     ∃! β : (toposModulePullbackData B S hS).relHomObj
@@ -364,10 +367,10 @@ theorem conjHom_overlap_eq_of_relHomMap_eq
             (pullback.fst (g i).left (g j).left) ≫ (U i).hom) :
               CostructuredArrow (schemeSpaceFunctor B S hS)
                 ((schemeSpaceFunctor B S hS).obj Y₀)) ⟶ U j) (α j)) :
-    Functor.conjHom ((toposModulePullbackData B S hS).triangle
+    CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (rfl : overlapFst (fun i => (schemeSpaceFunctor B S hS).map (g i).left) i j ≫
           (U i).hom = _)) (α i) =
-      Functor.conjHom ((toposModulePullbackData B S hS).triangle
+      CategoryTheory.Functor.conjHom ((toposModulePullbackData B S hS).triangle
         (overlapSnd_comp_eq (𝟙 _) (fun i => (schemeSpaceFunctor B S hS).map (g i).left)
           (fun i => (U i).hom) (fun i => CostructuredArrow.w (g i)) i j)) (α j) := by
   let D := toposModulePullbackData B S hS
@@ -390,15 +393,15 @@ theorem conjHom_overlap_eq_of_relHomMap_eq
       overlapFst c i j ≫ (U i).hom := by rw [he₁]
   have hba₂ : (e ≫ (schemeSpaceFunctor B S hS).map p₂) ≫ (U j).hom =
       overlapFst c i j ≫ (U i).hom := by rw [Category.assoc, h₂]; exact hb
-  calc Functor.conjHom (D.triangle (rfl : overlapFst c i j ≫ (U i).hom = _)) (α i)
-      = Functor.conjHom (D.triangle hba₁) (α i) :=
+  calc CategoryTheory.Functor.conjHom (D.triangle (rfl : overlapFst c i j ≫ (U i).hom = _)) (α i)
+      = CategoryTheory.Functor.conjHom (D.triangle hba₁) (α i) :=
         D.conjHom_triangle_congr he₁.symm rfl hba₁ (α i)
-    _ = Functor.conjHom (D.triangle hb) (Functor.conjHom (D.triangle
+    _ = CategoryTheory.Functor.conjHom (D.triangle hb) (CategoryTheory.Functor.conjHom (D.triangle
           (rfl : (schemeSpaceFunctor B S hS).map p₁ ≫ (U i).hom = _)) (α i)) :=
         (D.conjHom_triangle_triangle hD rfl hb hba₁ (α i)).symm
-    _ = Functor.conjHom (D.triangle hb) (Functor.conjHom (D.triangle h₂) (α j)) :=
-        congrArg (Functor.conjHom (D.triangle hb)) (hL h₂)
-    _ = Functor.conjHom (D.triangle hba₂) (α j) :=
+    _ = CategoryTheory.Functor.conjHom (D.triangle hb) (CategoryTheory.Functor.conjHom (D.triangle h₂) (α j)) :=
+        congrArg (CategoryTheory.Functor.conjHom (D.triangle hb)) (hL h₂)
+    _ = CategoryTheory.Functor.conjHom (D.triangle hba₂) (α j) :=
         D.conjHom_triangle_triangle hD h₂ hb hba₂ (α j)
     _ = _ := D.conjHom_triangle_congr he₂ hba₂ _ (α j)
 
@@ -406,12 +409,12 @@ theorem conjHom_overlap_eq_of_relHomMap_eq
 and `ker d` quasi-coherent, the functor `(c : Z → Y₀) ↦ {α : c^*A ⟶ c^*Q | α ≫ c^*d = 0}`
 satisfies the sheaf condition for every fpqc covering of `Y₀`. -/
 theorem isSheafFor_relKerFunctor_of_kernel
-    (hA : (((toposModulePullbackData B S hS).pull
+    (hA : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull
       ((schemesOverCone ((schemeSpaceFunctor B S hS).obj Y₀)).leg (idTest Y₀))).obj
-        A).IsQuasicoherentOnSite)
-    (hM : (((toposModulePullbackData B S hS).pull
+        A)))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite (((toposModulePullbackData B S hS).pull
       ((schemesOverCone ((schemeSpaceFunctor B S hS).obj Y₀)).leg (idTest Y₀))).obj
-        (kernel d)).IsQuasicoherentOnSite)
+        (kernel d))))
     (hg : IsFpqcCovering B S hS fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom) :
     Presieve.IsSheafFor ((toposModulePullbackData B S hS).relKerFunctor
       (toposModulePullbackData_isCoherent B S hS)
@@ -519,16 +522,16 @@ theorem isSheafFor_degreeZeroSectionsFunctor {T : SchemesOver X} {J : Type (u + 
       exact (CostructuredArrow.w (g i)).symm)
   have hw : ∀ i, (eU i).hom ≫ g i = (CostructuredArrow.map T.hom).map (g' i) ≫ eT.hom :=
     fun i => CostructuredArrow.hom_ext _ _ (by simp [eU, eT, g'])
-  have hd : (kernel (Pk.fromOpcycles 0 1)).IsQuasicoherentOnSite :=
+  have hd : (SheafOfModules.IsQuasicoherentOnSite (kernel (Pk.fromOpcycles 0 1))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       (IsLimit.conePointUniqueUpToIso (Pk.homologyIsKernel 0 1 (by simp))
         (limit.isLimit _))
       (isQuasicoherentOnSite_homology_pull_of_isPseudoCoherentObject P₀ hP₀ hK e T.hom 0)
-  exact Presieve.isSheafFor_ofArrows_of_natIso (CostructuredArrow.map T.hom)
+  exact CategoryTheory.Presieve.isSheafFor_ofArrows_of_natIso (CostructuredArrow.map T.hom)
     (degreeZeroSectionsPrecompIso T.hom P₀) eT g g' eU hw
     (isSheafFor_relKerFunctor_of_kernel (SheafOfModules.unit _) (Pk.fromOpcycles 0 1) g'
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
-        (SheafOfModules.isQuasicoherentOnSite_unit _))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hd) hg)
 
 include hP₀ hK e in
@@ -550,3 +553,4 @@ end Sheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

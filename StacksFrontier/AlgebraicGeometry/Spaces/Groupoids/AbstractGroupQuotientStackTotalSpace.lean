@@ -43,9 +43,10 @@ sections of the group acting on it, with no local triviality and no representabi
 * [Stacks Project, Tag 046J](https://stacks.math.columbia.edu/tag/046J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t₀ w₀ v₀ u₀ t z w u
 
@@ -65,11 +66,12 @@ public theorem PseudoTorsor.small_presheaf_obj_of_small {C : Type u₀} [Categor
       fun x _ _ => (h ⟨x⟩).elim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A presheaf is an algebraic space in the large value universe exactly when any presheaf of
 `Type u` whose universe lift is isomorphic to it is. -/
 private theorem isAlgebraicSpaceULift_iff_of_iso_comp_uliftFunctor
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max t u)}
     (e : F ⋙ uliftFunctor.{t} ≅ G) :
     Space.IsAlgebraicSpaceULift.{t} B S hS G ↔ IsAlgebraicSpace B S hS F :=
@@ -78,7 +80,7 @@ private theorem isAlgebraicSpaceULift_iff_of_iso_comp_uliftFunctor
     fun h => Space.isAlgebraicSpaceULift_of_iso B S hS e
       ((Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS F).mpr h)⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {G : Type w} [Group G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
 
 namespace AbstractGroupQuotientStack
@@ -147,7 +149,7 @@ bound. Its sections over an object are the points of the constant group scheme `
 `AlgebraicGeometry.constantGroupSheafRepresentedByConstantGroupScheme_bigFppf`, which is clause
 (5) of Stacks 0371; and the points of a scheme over `S` on an object of the site form a hom-set
 of `Scheme.{u}`, so they already lie in the value universe of the site. -/
-public theorem small_bigConstantGroupSheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem small_bigConstantGroupSheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (Gabs : Type (max (u + 1) z)) [Small.{u} Gabs] [Group Gabs]
     [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{max (u + 1) z}] :
     FunctorToTypes.Small.{u} (bigConstantGroupSheaf B S hS Gabs).presheaf := by
@@ -161,7 +163,7 @@ public theorem small_bigConstantGroupSheaf (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- The total space of a torsor under the constant sheaf of groups is pointwise `u`-small, with
 no hypothesis beyond the source's cardinality bound. -/
-public theorem small_totalPresheaf_bigConstantGroupSheaf {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public theorem small_totalPresheaf_bigConstantGroupSheaf {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Gabs : Type (max (u + 1) z)} [Small.{u} Gabs] [Group Gabs]
     [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{max (u + 1) z}]
     (T : SheafOfGroups.Torsors.{t} (bigConstantGroupSheaf B S hS Gabs)) :
@@ -175,7 +177,7 @@ equivalence and not a reduction: the large value universe of
 nothing, and what remains to prove is exactly the `Type u`-valued right-hand side, which is the
 shape Stacks 046J applies in. -/
 public theorem isAlgebraicTotalSpaceOfConstantSheafTorsor_iff {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {Gabs : Type (max (u + 1) z)} [Small.{u} Gabs]
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Gabs : Type (max (u + 1) z)} [Small.{u} Gabs]
     [Group Gabs] [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{max (u + 1) z}] :
     IsAlgebraicTotalSpaceOfConstantSheafTorsor.{t} (B := B) (S := S) (hS := hS) (G := Gabs) ↔
       ∀ T : SheafOfGroups.Torsors.{max t (u + 1)} (bigConstantGroupSheaf B S hS Gabs),
@@ -190,3 +192,4 @@ end AbstractGroupQuotientStack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -240,7 +240,7 @@ locally Noetherian scheme, and its stalk at `x` is that span. -/
 theorem exists_isCoherent_submodule_stalkSubmodule_eq [IsAffine X] [IsLocallyNoetherian X]
     (F : X.Modules) [F.IsQuasicoherent] (x : X)
     (P : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) (hP : P.FG) :
-    ∃ G : F.Submodule, _root_.SheafOfModules.IsCoherent G.toSheafOfModules ∧
+    ∃ G : F.Submodule, Root.SheafOfModules.IsCoherent G.toSheafOfModules ∧
       stalkSubmodule G x = P := by
   classical
   obtain ⟨T, hT⟩ := hP
@@ -276,9 +276,9 @@ module `F` is the stalk at `x` of a coherent submodule of `F`.
 The stalk of a coherent module is a finite module over the local ring at the point, which is
 Noetherian, so every submodule of the stalk is finitely generated. -/
 theorem exists_isCoherent_submodule_stalkSubmodule_eq_of_isCoherent [IsAffine X]
-    [IsLocallyNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (x : X)
+    [IsLocallyNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (x : X)
     (P : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) :
-    ∃ G : F.Submodule, _root_.SheafOfModules.IsCoherent G.toSheafOfModules ∧
+    ∃ G : F.Submodule, Root.SheafOfModules.IsCoherent G.toSheafOfModules ∧
       stalkSubmodule G x = P := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -421,7 +421,7 @@ theorem exists_isQuasicoherent_submodule_restrictTo_eq {F : X.Modules} [F.IsQuas
     ∃ M : F.Submodule, (M.toSheafOfModules : X.Modules).IsQuasicoherent ∧
       restrictTo W.ι M = G₀ := by
   obtain ⟨H, hHqc, e, he⟩ := AlgebraicGeometry.exists_quasicoherentSubobject_restrict W.ι F
-    (G₀.toSubobject)
+    ((SheafOfModules.Submodule.toSubobject G₀))
     (SubmoduleRelativeLocality.isQuasicoherent_of_iso (toSubobjectIso G₀).symm hqc)
   refine ⟨ofSubobject H,
     SubmoduleRelativeLocality.isQuasicoherent_of_iso (ofSubobjectIso H) hHqc, ?_⟩
@@ -452,9 +452,9 @@ submodule of `F` restricting to it; a quasi-coherent submodule of a coherent mod
 Noetherian scheme is coherent, and its stalk at `x` is the given submodule because the comparison
 is bijective. -/
 theorem exists_isCoherent_submodule_stalkSubmodule_eq_of_isLocallyNoetherian
-    [IsLocallyNoetherian X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (x : X)
+    [IsLocallyNoetherian X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (x : X)
     (P : Submodule (X.presheaf.stalk x) (F.presheaf.stalk x)) :
-    ∃ G : F.Submodule, _root_.SheafOfModules.IsCoherent G.toSheafOfModules ∧
+    ∃ G : F.Submodule, Root.SheafOfModules.IsCoherent G.toSheafOfModules ∧
       stalkSubmodule G x = P := by
   obtain ⟨V, hVaff, hxV⟩ : ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V := by
     obtain ⟨-, ⟨W, hWaff, rfl⟩, hxW, -⟩ :=
@@ -462,16 +462,16 @@ theorem exists_isCoherent_submodule_stalkSubmodule_eq_of_isLocallyNoetherian
     exact ⟨W, hWaff, hxW⟩
   obtain ⟨y, rfl⟩ : ∃ y : V.toScheme, y.val = x := ⟨⟨x, hxV⟩, rfl⟩
   have : IsAffine V.toScheme := hVaff
-  have : (F.restrict V.ι).IsCoherent := AlgebraicGeometry.Modules.isCoherent_restrict F V
+  have : (Root.SheafOfModules.IsCoherent (F.restrict V.ι)) := AlgebraicGeometry.Modules.isCoherent_restrict F V
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨G₀, hG₀coh, hG₀⟩ :=
     exists_isCoherent_submodule_stalkSubmodule_eq_of_isCoherent (F.restrict V.ι) y
       (Submodule.comap (restrictStalkSemilinear V F y) P)
   obtain ⟨M, hMqc, hM⟩ := exists_isQuasicoherent_submodule_restrictTo_eq
     inferInstance G₀ (isQuasicoherent_of_isCoherent _)
-  have hMc : _root_.SheafOfModules.IsCoherent (M.toSheafOfModules : X.Modules) :=
+  have hMc : Root.SheafOfModules.IsCoherent (M.toSheafOfModules : X.Modules) :=
     @Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_of_mono_of_isQuasicoherent X _ F
-      (M.toSheafOfModules : X.Modules) ‹F.IsCoherent› hMqc
+      (M.toSheafOfModules : X.Modules) ‹(Root.SheafOfModules.IsCoherent F)› hMqc
       (Stacks.AlgebraicGeometry.Tag01PFAffineExtend.submoduleι M)
       (Stacks.AlgebraicGeometry.Tag01PFAffineExtend.mono_submoduleι M)
   refine ⟨M, hMc, ?_⟩

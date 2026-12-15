@@ -67,15 +67,17 @@ because a power of the latter lies in the former.
 * [Stacks Project, Tag 0806](https://stacks.math.columbia.edu/tag/0806)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The universal property of blowing up, Stacks tag 0806, as a unique factorization.**  A
 morphism `f : Y ⟶ X` along which the inverse image of the centre is an effective Cartier divisor
@@ -84,7 +86,7 @@ factors through the blowup in exactly one way.  This is the terminality statemen
 @[stacks 0806 "the terminality of the blowup read as a unique factorization: a morphism along \
 which the inverse image of the centre is an effective Cartier divisor factors through the blowup \
 in exactly one way"]
-theorem existsUnique_lift_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData) {Y : Scheme.{u}}
+theorem existsUnique_lift_blowUpToBase {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {Y : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) (hf : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap f)) :
     ∃! k : Y ⟶ blowUp I, k ≫ blowUpToBase I = f := by
   obtain ⟨hc, ⟨ht⟩⟩ := Stacks.Blowup.isTerminal_blowUp I
@@ -133,7 +135,7 @@ theorem isPrincipal_finset_prod {A : Type*} [CommRing A] {ι : Type*} (s : Finse
 /-- **The equation of an arbitrary chart of the pulled-back triple and the equation of the
 pulled-back chart over the same open generate the same ideal**, namely the ideal of `h⁻¹D` there:
 the first by the chart's own defining property, the second by part (1) of Stacks tag 0F8T. -/
-theorem span_singleton_eq_span_singleton_pullback (C : AffineChart S) {Y : Scheme.{u}}
+theorem span_singleton_eq_span_singleton_pullback (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D)
     (C' : AffineChart (S.pullback h hD))
     (hV : ((C'.U : (S.pullback h hD).X.Opens) : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens)) :
@@ -150,7 +152,7 @@ This is the direction opposite to `isPrincipal_determinantalIdeal_of_eq_appLE`, 
 universal property of Stacks tag 0GTY needs: the hypothesis is on the chart that
 goodness of `h` supplies, and the conclusion is about the chart the tag's centre is built from. -/
 theorem isPrincipal_pullback_determinantalIdeal_of_chart (C : AffineChart S)
-    {Y : Scheme.{u}} (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D)
+    {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D)
     (C' : AffineChart (S.pullback h hD))
     (hV : ((C'.U : (S.pullback h hD).X.Opens) : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens))
     (i : ℤ) (hp : (C'.determinantalIdeal i).IsPrincipal) :
@@ -179,7 +181,7 @@ of that chart are the extensions `I_i(M^•, f)B` by part (2) of Stacks tag 0F8T
 which is the ideal of the inverse image of the centre on `V`, is therefore principal, and it
 contains a power of the image of `f`, which is a nonzerodivisor, so its generator is one too. -/
 theorem isEffectiveCartierDivisor_comap_blowupCentreIdealSheaf (C : AffineChart S)
-    {Y : Scheme.{u}} (b : Y ⟶ (C.U : S.X.Opens).toScheme)
+    {Y : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ (C.U : S.X.Opens).toScheme)
     (hgood : S.IsGoodOver (b ≫ (C.U : S.X.Opens).ι)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (C.blowupCentreIdealSheaf.comap b) := by
   classical
@@ -189,18 +191,18 @@ theorem isEffectiveCartierDivisor_comap_blowupCentreIdealSheaf (C : AffineChart 
   have hle : S.D.comap (b ≫ (C.U : S.X.Opens).ι) ^
       ((∑ i ∈ C.complex.bounded.toFinset, C.complex.rank i) + 1) ≤
       C.blowupCentreIdealSheaf.comap b := by
-    rw [Scheme.IdealSheafData.comap_comp, ← Stacks.IdealSheaf.comap_pow]
-    exact Scheme.IdealSheafData.comap_mono b C.pow_comap_D_le_blowupCentreIdealSheaf
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← Stacks.IdealSheaf.comap_pow]
+    exact AlgebraicGeometry.Scheme.IdealSheafData.comap_mono b C.pow_comap_D_le_blowupCentreIdealSheaf
   -- so the support of the inverse image of the centre lies in that of the inverse image of `D`
   have hsupp : (C.blowupCentreIdealSheaf.comap b).support ≤
       (S.D.comap (b ≫ (C.U : S.X.Opens).ι)).support :=
-    le_trans (Scheme.IdealSheafData.support_antitone hle)
-      (le_of_eq (Scheme.IdealSheafData.support_pow_succ _ _))
+    le_trans (AlgebraicGeometry.Scheme.IdealSheafData.support_antitone hle)
+      (le_of_eq (AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ _ _))
   refine Stacks.CartierAffineLocalConverse.isEffectiveCartierDivisor_of_affineLocal _
     fun y hy => ?_
   obtain ⟨C', hyC', hC'⟩ := hgood.isGoodTriple y
-    (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr
-      (hsupp (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hy)))
+    (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr
+      (hsupp (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hy)))
   set V : Y.affineOpens :=
     ⟨((C'.U : (S.pullback (b ≫ (C.U : S.X.Opens).ι) hgood.pullbackDefined).X.Opens) : Y.Opens),
       C'.U.property⟩ with hVdef
@@ -245,7 +247,7 @@ blowing up, Stacks tag 0806, applies. -/
 @[stacks 0GTY "clause (2) over an affine chart: a morphism to the chart whose composite with the \
 inclusion of the chart is good for the triple factors uniquely through the blowing up of the \
 chart in the product of its determinantal ideals, which is what `b` restricts to there"]
-theorem existsUnique_lift_chartBlowup (C : AffineChart S) {Y : Scheme.{u}}
+theorem existsUnique_lift_chartBlowup (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}}
     (b : Y ⟶ (C.U : S.X.Opens).toScheme)
     (hgood : S.IsGoodOver (b ≫ (C.U : S.X.Opens).ι)) :
     ∃! k : Y ⟶ blowUp C.blowupCentreIdealSheaf,
@@ -260,3 +262,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

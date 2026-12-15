@@ -81,47 +81,47 @@ namespace AlgebraicGeometry
 
 /-- **The normalization morphism of a reduced scheme locally of finite type over a field is
 injective on sections over every open.** -/
-theorem injective_app_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.injective_app_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsReduced X] (U : X.Opens) :
-    Function.Injective ((normalizationOverField k p).app U).hom := by
-  let f := Scheme.fromGenericPointResidueFields X
-  let hX := finite_irreducibleComponents_of_locallyOfFiniteType k p
-  let : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
-  let : QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields X
+    Function.Injective ((Stacks.AlgebraicGeometry.normalizationOverField k p).app U).hom := by
+  let f := Stacks.AlgebraicGeometry.Scheme.fromGenericPointResidueFields X
+  let hX := Stacks.AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k p
+  let : QuasiCompact f := Stacks.AlgebraicGeometry.Scheme.quasiCompactFromGenericPointResidueFields X hX
+  let : QuasiSeparated f := Stacks.AlgebraicGeometry.Scheme.quasiSeparatedFromGenericPointResidueFields X
   exact Stacks.AlgebraicGeometry.Normalization.injective_fromNormalization_app f U
 
 /-- **`𝒪_X ⊂ ν_*𝒪_{X^ν}` for the normalization of a reduced scheme locally of finite type over a
 field**, as a monomorphism of `CommRingCat`-valued algebra sheaves: clause (2) of
 [Stacks, Tag 0C1R]. -/
-theorem mono_hom_pushforwardAlgebra_normalizationOverField (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.mono_hom_pushforwardAlgebra_normalizationOverField (k : Type u) [Field k]
     {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsReduced X] :
-    Mono (Stacks.AffineAlgebraEquivalence.pushforwardAlgebra (normalizationOverField k p)).hom := by
-  have := isFinite_normalizationOverField k p
+    Mono (Stacks.AffineAlgebraEquivalence.pushforwardAlgebra (Stacks.AlgebraicGeometry.normalizationOverField k p)).hom := by
+  have := Stacks.AlgebraicGeometry.isFinite_normalizationOverField k p
   exact Stacks.GlueSquishFactor.mono_hom_pushforwardAlgebra_of_forall_injective_app _
-    (injective_app_normalizationOverField k p)
+    (Stacks.AlgebraicGeometry.injective_app_normalizationOverField k p)
 
 /-- **The normalization of a reduced algebraic scheme over an algebraically closed field is an
 almost isomorphism in the sense of [Stacks, Tag 0C1L], granted that it is an isomorphism away
 from finitely many points.** -/
 @[ega "IV 7.8.6" "(ii), special case"]
-theorem isAlmostIso_normalizationOverField_of_exists_isIso (k : Type u) [Field k] [IsAlgClosed k]
+theorem _root_.Stacks.AlgebraicGeometry.isAlmostIso_normalizationOverField_of_exists_isIso (k : Type u) [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p]
     [IsReduced X]
-    (hU : ∃ U : X.Opens, Set.Finite ((U : Set X)ᶜ) ∧ IsIso (normalizationOverField k p ∣_ U)) :
+    (hU : ∃ U : X.Opens, Set.Finite ((U : Set X)ᶜ) ∧ IsIso (Stacks.AlgebraicGeometry.normalizationOverField k p ∣_ U)) :
     Stacks.GlueSquishFactor.IsAlmostIso
-      (Over.homMk (normalizationOverField k p) rfl :
-        Over.mk (normalizationOverField k p ≫ p) ⟶ Over.mk p) := by
-  have := isFinite_normalizationOverField k p
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, hU⟩, mono_hom_pushforwardAlgebra_normalizationOverField k p⟩
-  · change LocallyOfFiniteType (normalizationOverField k p ≫ p)
+      (Over.homMk (Stacks.AlgebraicGeometry.normalizationOverField k p) rfl :
+        Over.mk (Stacks.AlgebraicGeometry.normalizationOverField k p ≫ p) ⟶ Over.mk p) := by
+  have := Stacks.AlgebraicGeometry.isFinite_normalizationOverField k p
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, hU⟩, Stacks.AlgebraicGeometry.mono_hom_pushforwardAlgebra_normalizationOverField k p⟩
+  · change LocallyOfFiniteType (Stacks.AlgebraicGeometry.normalizationOverField k p ≫ p)
     infer_instance
-  · change QuasiCompact (normalizationOverField k p ≫ p)
+  · change QuasiCompact (Stacks.AlgebraicGeometry.normalizationOverField k p ≫ p)
     infer_instance
   · change LocallyOfFiniteType p
     infer_instance
   · change QuasiCompact p
     infer_instance
-  · change IsFinite (normalizationOverField k p)
+  · change IsFinite (Stacks.AlgebraicGeometry.normalizationOverField k p)
     infer_instance
 
 end AlgebraicGeometry

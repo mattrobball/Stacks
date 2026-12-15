@@ -52,9 +52,10 @@ the tensor product sheaf are taken at its ringed-space spelling
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -64,8 +65,9 @@ attribute [local instance 20000] _root_.Stacks.Cohomology.TorAmplitude.hasDerive
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
 
 /-- **A section of `𝓘^n` times a section of `𝓜` is a section of `𝓘^n 𝓜`**, over any open. Over
 an affine open `W` the sections of `𝓘^n` are `𝓘(W)^n`, so the product lies in `𝓘(W)^n 𝓜(W)`,
@@ -571,3 +573,4 @@ public lemma idealPowerResolutionNatTrans_app {F : CochainComplex X.Modules ℤ}
 end AlgebraicGeometry
 
 end
+end Stacks

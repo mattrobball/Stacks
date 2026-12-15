@@ -10,18 +10,21 @@ For a scheme `X` and an open `U` of `X`, the functor taking a sheaf of modules o
 of opens of `X` to its sections over `U` is additive.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 attribute [local instance] HasDerivedCategory.standard
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 universe u
 
-theorem sectionsOverObjectAdditive (X : Scheme.{u}) (U : X.Opens) :
+theorem sectionsOverObjectAdditive (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     (Stacks.Cohomology.Localization.sectionsOverObject (schemeOpensRingedSite X) U).Additive := by
-  dsimp [Stacks.Cohomology.Localization.sectionsOverObject, SheafOfModules.evaluation]
+  dsimp [Stacks.Cohomology.Localization.sectionsOverObject, _root_.SheafOfModules.evaluation]
   infer_instance
 
 end AlgebraicGeometry
 end
+end Stacks

@@ -74,9 +74,10 @@ argument order [Stacks, Tag 0E23] uses: `Z` and `X'` over `X`, with `i : Z ⟶ X
 * [Stacks Project, Tag 08IA](https://stacks.math.columbia.edu/tag/08IA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance] HasDerivedCategory.standard
@@ -84,15 +85,16 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Duality
+open scoped _root_.AlgebraicGeometry
 
-variable {Z' X' Z X : Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
+variable {Z' X' Z X : AlgebraicGeometry.Scheme.{u}} {i' : Z' ⟶ X'} {g : Z' ⟶ Z} {f : X' ⟶ X} {i : Z ⟶ X}
 
 /-- The comparison between the two models of `Ri_*` for a closed immersion of schemes: the derived
 functor of the exact pushforward of modules, and the total right derived functor of its action on
 homotopy categories. This is
 `Stacks.ClosedImmersion.exists_closedImmersionDerivedPushforwardComparison` with the existential
 discharged; only its existence is used. -/
-def closedImmersionPushforwardComparison (i : Z ⟶ X) [IsClosedImmersion i] :
+def closedImmersionPushforwardComparison (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     (modulePushforward i.toLRSHom.toShHom).mapDerivedCategory ≅
       derivedPushforward i.toLRSHom.toShHom :=
   (Stacks.ClosedImmersion.exists_closedImmersionDerivedPushforwardComparison i).choose
@@ -104,8 +106,8 @@ of schemes with `i` a closed immersion and `Z`, `X'` tor independent over `X`, t
 This is `Stacks.Cohomology.ClosedImmersionBaseChange.derivedBaseChangeSquareIsoOfKFlatEq`
 conjugated on both legs by `AlgebraicGeometry.Duality.closedImmersionPushforwardComparison`, and
 turned around: that result is stated as `Ri_* ⋙ Lf^* ≅ Lg^* ⋙ Ri'_*`. -/
-def derivedBaseChangeIso (sq : IsPullback i' g f i) [IsClosedImmersion i]
-    [IsClosedImmersion i'] (htor : TorIndependent i f)
+def derivedBaseChangeIso (sq : IsPullback i' g f i) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsClosedImmersion i'] (htor : TorIndependent i f)
     (hkflat : Stacks.Cohomology.ClosedImmersionBaseChange.DerivedStalkBaseChangeEqKFlat sq) :
     derivedPullback g.toLRSHom.toShHom ⋙
         (modulePushforward i'.toLRSHom.toShHom).mapDerivedCategory ≅
@@ -119,3 +121,4 @@ def derivedBaseChangeIso (sq : IsPullback i' g f i) [IsClosedImmersion i]
 end AlgebraicGeometry.Duality
 
 end
+end Stacks

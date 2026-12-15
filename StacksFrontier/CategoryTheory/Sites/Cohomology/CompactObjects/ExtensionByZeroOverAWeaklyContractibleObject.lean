@@ -70,7 +70,7 @@ namespace Stacks.Cohomology.CompactExtensionByZero
 
 universe u
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -83,7 +83,7 @@ Evaluation of a sheaf of modules at `U` is, by definition, the sections at `U` o
 abelian sheaf, so the statement follows from the abelian-sheaf form of Stacks 0946 part (1) and
 the right exactness of the passage to the underlying abelian sheaf, because `forget₂` reflects
 finite colimits. -/
-theorem exact_evaluation_of_isWeaklyContractible (hU : X.J.IsWeaklyContractible U) :
+theorem exact_evaluation_of_isWeaklyContractible (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U)) :
     exactFunctor (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U)))
       (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)) := by
@@ -110,7 +110,7 @@ theorem exact_evaluation_of_isWeaklyContractible (hU : X.J.IsWeaklyContractible 
   exact (exactFunctor_iff _).2 ⟨inferInstance, inferInstance⟩
 
 /-- The higher right derived functors of evaluation at a weakly contractible object vanish. -/
-private theorem isZero_rightDerived_evaluation_obj (hU : X.J.IsWeaklyContractible U) {p : ℕ}
+private theorem isZero_rightDerived_evaluation_obj (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U)) {p : ℕ}
     (hp : 0 < p) (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (op U)).rightDerived p).obj M) :=
@@ -124,7 +124,7 @@ sums.** For `U` quasi-compact and weakly contractible, every `R ᵖ Γ(U, -)` on
 In degree zero this is Stacks 0935 part (2), transported from the underlying abelian sheaves. In
 positive degrees the functor is itself zero, by exactness of `Γ(U, -)`. -/
 theorem preservesCoproducts_rightDerived_evaluation
-    (hU : X.J.IsQuasiCompactObject U) (hU' : X.J.IsWeaklyContractible U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) (hU' : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U))
     (p : ℕ) (I : Type u) :
     PreservesColimitsOfShape (Discrete I)
       ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).rightDerived
@@ -172,8 +172,8 @@ dimension, and together with quasi-compactness it makes every `R ᵖ Γ(U, -)` c
 sums. -/
 @[stacks 094E]
 theorem isCompactObject_singleFunctor_extensionByZeroUnit_of_isWeaklyContractible
-    (hU : X.J.IsQuasiCompactObject U) (hU' : X.J.IsWeaklyContractible U) :
-    IsCompactObject.{u}
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) (hU' : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U)) :
+    CategoryTheory.IsCompactObject.{u}
       ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj
         ((SheafOfModules.pullback.{u} (F := Over.forget U)

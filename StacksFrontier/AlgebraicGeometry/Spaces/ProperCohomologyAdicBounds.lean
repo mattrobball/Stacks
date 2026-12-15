@@ -75,21 +75,23 @@ results are provided here for use by the Grothendieck existence theorem for alge
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))))
@@ -222,12 +224,12 @@ theorem bijective_adicCompletion_of_of_finite {R : Type u} [CommRing R] [IsNoeth
 
 section Proper
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
 
 variable [IsNoetherianRing A]
-  (hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
-  (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+  (hX : IsProper B (AlgebraicGeometry.Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+  (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
       X.property F]
   (I : Ideal A) (p : ℕ)
 
@@ -251,10 +253,10 @@ theorem exists_range_cohomologyIdealPowerTr_le (q : ℕ) :
 include hX in
 /-- `Iⁿ F` is coherent on the proper, hence Noetherian, algebraic space `X`. -/
 theorem isCoherent_idealMultiple_of_isProper (J : Ideal A) :
-    IsCoherent B (Spec (.of A)) hA X.obj X.property (idealMultiple
+    IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (idealMultiple
         (baseRingHom A B hA X.obj X.property) F J) := by
-  have : Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨(isNoetherian_of_isProper_toBase A X hX).2.2⟩
   exact isCoherent_idealMultiple (baseRingHom A B hA X.obj X.property) F J inferInstance
 
@@ -396,3 +398,4 @@ end Proper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

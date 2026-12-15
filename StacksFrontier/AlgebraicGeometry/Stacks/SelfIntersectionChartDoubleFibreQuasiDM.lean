@@ -129,27 +129,29 @@ registration sits on
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of the fibre under `b` over `b r₀` determined by `r₀` maps to `b r₀` under the
 composite of `fiberι` and `a`, when `a r₀ = b r₀`. -/
-private theorem comp_fiberι_asFiber_eq {Rs Us : Scheme.{u}} (a b : Rs ⟶ Us) (r₀ : Rs)
+private theorem comp_fiberι_asFiber_eq {Rs Us : AlgebraicGeometry.Scheme.{u}} (a b : Rs ⟶ Us) (r₀ : Rs)
     (hab : a r₀ = b r₀) : (b.fiberι (b r₀) ≫ a) (b.asFiber r₀) = b r₀ := by
   change a (b.fiberι (b r₀) (b.asFiber r₀)) = b r₀
-  rw [Scheme.Hom.fiberι_asFiber]
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   exact hab
 
 /-- **A point of a relation whose double fibre is discrete is an isolated point of that double
 fibre.** -/
-theorem isIsolatedPoint_asFiber_of_discreteTopology {Rs Us : Scheme.{u}} (a b : Rs ⟶ Us)
+theorem isIsolatedPoint_asFiber_of_discreteTopology {Rs Us : AlgebraicGeometry.Scheme.{u}} (a b : Rs ⟶ Us)
     (r₀ : Rs) (hab : a r₀ = b r₀)
     (hd : DiscreteTopology ((b.fiberι (b r₀) ≫ a).fiber (b r₀))) :
     IsIsolatedPoint ((b.fiberι (b r₀) ≫ a).asFiber (b.asFiber r₀)) := by
@@ -161,7 +163,7 @@ theorem isIsolatedPoint_asFiber_of_discreteTopology {Rs Us : Scheme.{u}} (a b : 
 
 /-- **A point of a relation whose double fibre is discrete, and whose image under the second leg
 is a closed point, is closed in its fibre under that leg.** -/
-theorem isClosed_asFiber_of_discreteTopology {Rs Us : Scheme.{u}} (a b : Rs ⟶ Us)
+theorem isClosed_asFiber_of_discreteTopology {Rs Us : AlgebraicGeometry.Scheme.{u}} (a b : Rs ⟶ Us)
     (r₀ : Rs) (hab : a r₀ = b r₀)
     (hd : DiscreteTopology ((b.fiberι (b r₀) ≫ a).fiber (b r₀)))
     (hclosed : IsClosed ({b r₀} : Set Us)) :
@@ -185,14 +187,14 @@ theorem locallyOfFiniteType_inf_locallyQuasiFinite_sitePullbackSnd
     (f₁ f₂ : Fp ⟶ yoneda.obj U) (v : V ⟶ U) (c : yoneda.obj R ⟶ Fp)
     (aleg bleg : R ⟶ U) (hya : yoneda.map aleg = c ≫ f₁) (hyb : yoneda.map bleg = c ≫ f₂)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (pK : Kp ⟶ Fp) (qK : Kp ⟶ yoneda.obj V) (hKpb : IsPullback pK qK f₂ (yoneda.map v))
     (pG : Gp ⟶ yoneda.obj V) (qG : Gp ⟶ Kp)
     (hGpb : IsPullback pG qG (yoneda.map v) (pK ≫ f₁))
     (hGsp : IsAlgebraicSpace B S hS Gp)
     (hpGlqf : Space.IsLocallyQuasiFinite B S hS pG) :
-    ((@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((BigFppfOver.toScheme B S hS).map
         (sitePullbackSnd B S hS (sitePullbackFst B S hS bleg v ≫ aleg) v)) := by
   have hWy := yoneda.map_isPullback (isPullback_sitePullback B S hS bleg v)
@@ -211,7 +213,7 @@ theorem locallyOfFiniteType_inf_locallyQuasiFinite_sitePullbackSnd
     rw [hκ₀snd]
     exact hWy
   have hκ₀et : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (hKpb.lift (yoneda.map (sitePullbackFst B S hS bleg v) ≫ c)
         (yoneda.map (sitePullbackSnd B S hS bleg v)) hcomm₀) :=
@@ -262,7 +264,7 @@ theorem locallyOfFiniteType_inf_locallyQuasiFinite_sitePullbackSnd
       (Space.isLocallyQuasiFinite_of_isEtale B S hS hGsp
         (Space.isEtale_of_presheaf_etale B S hS hκ₁et)) hpGlqf
   refine (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-    (P := (@LocallyOfFiniteType.{u} ⊓ @LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     AlgebraicGeometry.isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite
     (sitePullbackSnd B S hS (sitePullbackFst B S hS bleg v ≫ aleg) v)).1 ?_
   rw [← hκ₁snd]
@@ -273,21 +275,21 @@ section Chart
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (U : BigFppfOver B S hS) (p : schemeStack.{u, w} B S hS U ⟶ 𝒳)
-  (P : Bicategory.TwoCommSq p p)
+  (P : CategoryTheory.Bicategory.TwoCommSq p p)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 include eF in
 /-- **The presheaf-level double fibre of a field-valued point of a quasi-DM stack is locally
 quasi-finite over that point.** -/
 theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
     (h𝒳 : IsQuasiDMOver B S hS 𝒳)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (v : (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ U)
     (hvimm : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map v)) :
     ∃ (Kp Gp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (pK : Kp ⟶ F)
@@ -323,13 +325,13 @@ theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
     (isAlgebraicSpace_yoneda B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
       (isAlgebraicSpace_yoneda B S hS U) P.snd
     (schemeStackMap.{u, w} B S hS v)
-  have hTzero : Bicategory.IsTwoFibreProduct (AlgebraicStacks.twoFibreProductSquare B S hS P.snd
+  have hTzero : CategoryTheory.Bicategory.IsTwoFibreProduct (AlgebraicStacks.twoFibreProductSquare B S hS P.snd
       (schemeStackMap.{u, w} B S hS v)) :=
     AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS P.snd _
   -- the second base change: `(V ×_𝒳 U) ×_U V` along the first leg
-  have hZ₁ : Bicategory.IsTwoFibreProduct (P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
+  have hZ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct (P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
       P.snd (schemeStackMap.{u, w} B S hS v))) :=
-    Bicategory.isTwoFibreProduct_paste hP hTzero
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hP hTzero
   obtain ⟨Gp, eG, hGsp, hGpb⟩ := exists_representation_isPullback_twoFibreProductSquare
     B S hS (𝒜 := schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
       (ℬ := (AlgebraicStacks.twoFibreProductSquare B S hS P.snd
@@ -342,7 +344,7 @@ theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
       (isAlgebraicSpace_yoneda B S hS U)
     (schemeStackMap.{u, w} B S hS v) ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd
       (schemeStackMap.{u, w} B S hS v)).fst ≫ P.fst)
-  have hTone : Bicategory.IsTwoFibreProduct (AlgebraicStacks.twoFibreProductSquare B S hS
+  have hTone : CategoryTheory.Bicategory.IsTwoFibreProduct (AlgebraicStacks.twoFibreProductSquare B S hS
       (schemeStackMap.{u, w} B S hS v)
       ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd (schemeStackMap.{u, w} B S hS v)).fst ≫
         P.fst)) :=
@@ -350,12 +352,12 @@ theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
       ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd (schemeStackMap.{u, w} B S hS v)).fst ≫
       P.fst)
   -- the pasted square is a 2-fibre product of the cospan of the field-valued point
-  have hZ₂ : Bicategory.IsTwoFibreProduct ((P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
+  have hZ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct ((P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
       P.snd (schemeStackMap.{u, w} B S hS v))).pasteFst
       (AlgebraicStacks.twoFibreProductSquare B S hS (schemeStackMap.{u, w} B S hS v)
       ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd (schemeStackMap.{u, w} B S hS v)).fst ≫
         P.fst))) :=
-    Bicategory.isTwoFibreProduct_pasteFst (P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst (P.paste (AlgebraicStacks.twoFibreProductSquare B S hS
       P.snd (schemeStackMap.{u, w} B S hS v))) hZ₁ (AlgebraicStacks.twoFibreProductSquare B S hS
       (schemeStackMap.{u, w} B S hS v)
       ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd (schemeStackMap.{u, w} B S hS v)).fst ≫
@@ -370,10 +372,10 @@ theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
         (schemeStackMap.{u, w} B S hS v)
       ((AlgebraicStacks.twoFibreProductSquare B S hS P.snd (schemeStackMap.{u, w} B S hS v)).fst ≫
         P.fst))).pt.val.property
-    (CatFiberedInGroupoids.homFunctor (Quotient.out (hZ₂.from
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (Quotient.out (hZ₂.from
       (AlgebraicStacks.twoFibreProductSquare B S hS (schemeStackMap.{u, w} B S hS v ≫ p)
       (schemeStackMap.{u, w} B S hS v ≫ p)))).hom.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (Quotient.out
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (Quotient.out
       (hZ₂.from (AlgebraicStacks.twoFibreProductSquare B S hS (schemeStackMap.{u, w} B S hS v ≫ p)
       (schemeStackMap.{u, w} B S hS v ≫ p)))).hom.hom)
     (isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hKsqp hZ₂
@@ -405,7 +407,7 @@ theorem exists_isPullback_isLocallyQuasiFinite_doubleFibre
     (isAlgebraicSpace_yoneda B S hS U) hrmZlft
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS))) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of k) : Type u))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k) : Type u))
   have hpGlqf := (Space.isLocallyQuasiFinite_iff_dimension_le_zero B S hS hGsp hsub _
     hpGlft).mpr hdim
   have hrmZeq : representingMap B S hS (AlgebraicStacks.twoFibreProductSquare B S hS P.snd
@@ -434,21 +436,21 @@ include eF in
 locally quasi-finite over the field-valued point.** -/
 theorem locallyQuasiFinite_doubleFibre_sitePullback
     (h𝒳 : IsQuasiDMOver B S hS 𝒳)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (v : (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ U)
     (hvimm : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map v)) :
-    LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
         (sitePullbackSnd B S hS
           (sitePullbackFst B S hS (chartLeg B S hS U p P F eF R c P.snd) v ≫
             chartLeg B S hS U p P F eF R c P.fst) v)) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
         (sitePullbackSnd B S hS
           (sitePullbackFst B S hS (chartLeg B S hS U p P F eF R c P.snd) v ≫
             chartLeg B S hS U p P F eF R c P.fst) v)) := by
@@ -469,11 +471,11 @@ include eF in
 point whose two images agree and are closed.** -/
 theorem discreteTopology_doubleFibre_chartLeg
     (h𝒳 : IsQuasiDMOver B S hS 𝒳)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (r₀ : (BigFppfOver.toScheme B S hS).obj R)
     (hclosed : IsClosed ({(BigFppfOver.toScheme B S hS).map
@@ -485,14 +487,14 @@ theorem discreteTopology_doubleFibre_chartLeg
       (BigFppfOver.toScheme B S hS).map
         (chartLeg B S hS U p P F eF R c P.fst)).fiber
       ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀)) := by
-  have hk : B.Contains (Spec (((BigFppfOver.toScheme B S hS).obj U).residueField
+  have hk : B.Contains (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj U).residueField
       ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀))) :=
     B.residueField_spec_contains U.left.property
       ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀)
   have _ : AlgebraicGeometry.IsClosedImmersion
       (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField
       ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀)) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hclosed
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hclosed
   obtain ⟨hlqf, hlft⟩ := locallyQuasiFinite_doubleFibre_sitePullback B S hS U p P F eF R c
     h𝒳 hP hplft hF hc
     (IsLocalRing.ResidueField ↑(((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
@@ -510,7 +512,7 @@ theorem discreteTopology_doubleFibre_chartLeg
       (BigFppfOver.siteObjectOver B S hS U hk
         (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField
           ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀)))) :=
-    inferInstanceAs (Subsingleton (Spec (((BigFppfOver.toScheme B S hS).obj U).residueField
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj U).residueField
       ((BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.snd) r₀)) : Type u))
   exact (@locallyQuasiFinite_iff_discreteTopology_of_subsingleton _ _
     ((BigFppfOver.toScheme B S hS).map
@@ -531,11 +533,11 @@ include eF in
 stack.** -/
 theorem isIsolatedPoint_asFiber_chartLeg_of_isQuasiDM
     (h𝒳 : IsQuasiDMOver B S hS 𝒳)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (r₀ : (BigFppfOver.toScheme B S hS).obj R)
     (hab : (BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.fst) r₀ =
@@ -560,11 +562,11 @@ include eF in
 at a general quasi-DM stack.** -/
 theorem isClosed_asFiber_chartLeg_of_isQuasiDM
     (h𝒳 : IsQuasiDMOver B S hS 𝒳)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hplft : AlgebraicStacks.IsLocallyOfFiniteType B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (r₀ : (BigFppfOver.toScheme B S hS).obj R)
     (hab : (BigFppfOver.toScheme B S hS).map (chartLeg B S hS U p P F eF R c P.fst) r₀ =
@@ -591,7 +593,7 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS p p).pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (R : BigFppfOver B S hS) (c : yoneda.obj R ⟶ F)
 
 include eF in
@@ -612,10 +614,10 @@ theorem exists_point_isIsolatedPoint_isClosed_asFiber_chartLeg_of_isQuasiDM
     (hp : AlgebraicStacks.IsSmooth B S hS p)
     (hF : IsAlgebraicSpace B S hS F)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (hcsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (u : (BigFppfOver.toScheme B S hS).obj U)
     (hu : IsClosed ({u} : Set ((BigFppfOver.toScheme B S hS).obj U))) :
@@ -664,3 +666,4 @@ end CanonicalSquare
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

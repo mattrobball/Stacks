@@ -32,9 +32,10 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe d d' d₀ v' u u'
 
@@ -445,3 +446,4 @@ end SqZeroExt
 end Deformation.ComplexLift
 
 end
+end Stacks

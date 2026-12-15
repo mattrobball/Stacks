@@ -61,25 +61,27 @@ be supplied by hand because the composite functor is not found by instance searc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace ConcreteCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace ConcreteCategory
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The comparison map at a generic point -/
 
 /-- The submonoid presheaf of sections that are nonzerodivisors in every stalk. -/
-abbrev regularSubmonoidPresheaf (X : Scheme.{u}) : X.presheaf.SubmonoidPresheaf :=
+abbrev regularSubmonoidPresheaf (X : AlgebraicGeometry.Scheme.{u}) : X.presheaf.SubmonoidPresheaf :=
   X.presheaf.submonoidPresheafOfStalk fun y ↦ nonZeroDivisors (X.presheaf.stalk y)
 
 /-- The localization of the structure presheaf at its regular sections is the presheaf of total
 quotient rings. -/
-lemma localizationPresheaf_regularSubmonoidPresheaf (X : Scheme.{u}) :
+lemma localizationPresheaf_regularSubmonoidPresheaf (X : AlgebraicGeometry.Scheme.{u}) :
     (regularSubmonoidPresheaf X).localizationPresheaf = X.presheaf.totalQuotientPresheaf := rfl
 
 /-- A section that is a nonzerodivisor in every stalk becomes invertible on the spectrum of the
@@ -91,34 +93,34 @@ lemma isUnit_fromSpecStalk_app (η : genericPoints X) (U : X.Opens)
   · have h1 : IsUnit ((X.presheaf.germ U η.val hmem).hom s) :=
       isUnit_of_mem_nonZeroDivisors_stalk_of_mem_genericPoints η.property
         (Submonoid.mem_iInf.mp hs ⟨η.val, hmem⟩)
-    rw [Scheme.fromSpecStalk_app hmem]
+    rw [AlgebraicGeometry.Scheme.fromSpecStalk_app hmem]
     simp only [CommRingCat.comp_apply]
-    exact (h1.map (Scheme.ΓSpecIso (X.presheaf.stalk η.val)).inv.hom).map _
+    exact (h1.map (AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk η.val)).inv.hom).map _
   · have hbot : X.fromSpecStalk η.val ⁻¹ᵁ U = ⊥ := fromSpecStalk_preimage_eq_bot η.property hmem
-    have hsub : Subsingleton Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
+    have hsub : Subsingleton Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
       rw [hbot]
       infer_instance
     rw [Subsingleton.elim (((X.fromSpecStalk η.val).app U).hom s)
-      (1 : Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))]
+      (1 : Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))]
     exact isUnit_one
 
 /-- The structure sheaf of the spectrum of the local ring at a point, pushed forward to `X`
 along the canonical morphism. -/
-def stalkSpecPushforward (X : Scheme.{u}) (x : X) : TopCat.Sheaf CommRingCat.{u} X :=
+def stalkSpecPushforward (X : AlgebraicGeometry.Scheme.{u}) (x : X) : TopCat.Sheaf CommRingCat.{u} X :=
   (TopCat.Sheaf.pushforward CommRingCat (X.fromSpecStalk x).base).obj
-    (Spec (X.presheaf.stalk x)).sheaf
+    (AlgebraicGeometry.Spec (X.presheaf.stalk x)).sheaf
 
 /-- The sections of `stalkSpecPushforward X x` over `U` are the sections of the structure sheaf
 of `Spec 𝒪_{X, x}` over the preimage of `U`. -/
-lemma stalkSpecPushforward_presheaf_obj (X : Scheme.{u}) (x : X) (U : (Opens X)ᵒᵖ) :
+lemma stalkSpecPushforward_presheaf_obj (X : AlgebraicGeometry.Scheme.{u}) (x : X) (U : (Opens X)ᵒᵖ) :
     (stalkSpecPushforward X x).presheaf.obj U =
-      Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U.unop) := rfl
+      Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U.unop) := rfl
 
 /-- The underlying ring hom of the comparison map on an open: the localization of the sections
 over that open at its regular sections, mapped to the sections of the pushforward. -/
 def toStalkSpecPushforwardAppHom (η : genericPoints X) (U : (Opens X)ᵒᵖ) :
     ((regularSubmonoidPresheaf X).localizationPresheaf.obj U : Type u) →+*
-      Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U.unop) :=
+      Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U.unop) :=
   IsLocalization.lift (M := (regularSubmonoidPresheaf X).obj U)
     fun y ↦ isUnit_fromSpecStalk_app η U.unop y.val y.property
 
@@ -165,14 +167,14 @@ def toStalkSpecPushforwardPresheaf (η : genericPoints X) :
 
 /-- The canonical morphism of sheaves of rings from the structure sheaf to the pushforward of
 the structure sheaf of the spectrum of the local ring at a point. -/
-def toStalkSpecPushforwardStructure (X : Scheme.{u}) (x : X) :
+def toStalkSpecPushforwardStructure (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     X.sheaf ⟶ stalkSpecPushforward X x :=
   ObjectProperty.homMk (X.fromSpecStalk x).c
 
 /-- The comparison map from the sheaf of meromorphic functions to the pushforward of the
 structure sheaf of the spectrum of the local ring at a generic point. -/
 def toStalkSpecPushforwardSheaf (η : genericPoints X) :
-    X.totalQuotientSheaf ⟶ stalkSpecPushforward X η.val :=
+    (AlgebraicGeometry.Scheme.totalQuotientSheaf X) ⟶ stalkSpecPushforward X η.val :=
   ObjectProperty.homMk (CategoryTheory.sheafifyLift (Opens.grothendieckTopology X)
     (toStalkSpecPushforwardPresheaf η) (stalkSpecPushforward X η.val).property)
 
@@ -193,16 +195,16 @@ lemma toSheafify_comp_toStalkSpecPushforwardSheaf_hom (η : genericPoints X) :
 
 /-- The sheaf-level comparison map is a map of `𝒪_X`-algebras. -/
 lemma toTotalQuotientSheaf_comp_toStalkSpecPushforwardSheaf (η : genericPoints X) :
-    X.toTotalQuotientSheaf ≫ toStalkSpecPushforwardSheaf η =
+    (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X) ≫ toStalkSpecPushforwardSheaf η =
       toStalkSpecPushforwardStructure X η.val := by
   apply CategoryTheory.Sheaf.hom_ext
-  have e1 : X.toTotalQuotientSheaf.hom ≫ (toStalkSpecPushforwardSheaf η).hom =
+  have e1 : (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom ≫ (toStalkSpecPushforwardSheaf η).hom =
       X.presheaf.toTotalQuotientPresheaf ≫
         (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
           X.presheaf.totalQuotientPresheaf ≫ (toStalkSpecPushforwardSheaf η).hom) := by
     rw [Scheme.toTotalQuotientSheaf_hom]
     exact Category.assoc _ _ _
-  change X.toTotalQuotientSheaf.hom ≫ (toStalkSpecPushforwardSheaf η).hom =
+  change (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom ≫ (toStalkSpecPushforwardSheaf η).hom =
     (X.fromSpecStalk η.val).c
   rw [e1, toSheafify_comp_toStalkSpecPushforwardSheaf_hom]
   exact NatTrans.ext <| funext <| toLocalizationPresheaf_app_comp_toStalkSpecPushforwardApp η
@@ -260,18 +262,18 @@ lemma algebraSheafAsModuleMap_app_apply {K L : TopCat.Sheaf CommRingCat.{u} X}
 
 /-- The sheaf of meromorphic functions, regarded as an `𝒪_X`-module through the canonical
 map from the structure sheaf to the sheaf of total quotient rings. -/
-abbrev meromorphicFunctions (X : Scheme.{u}) : X.Modules :=
-  algebraSheafAsModule X.toTotalQuotientSheaf
+abbrev meromorphicFunctions (X : AlgebraicGeometry.Scheme.{u}) : X.Modules :=
+  algebraSheafAsModule (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X)
 
 /-- The structure sheaf of the spectrum of the stalk at a generic point, pushed forward
 along the canonical morphism to `X` as an `𝒪_X`-module. -/
-abbrev genericPointStalkModule (X : Scheme.{u}) (η : genericPoints X) : X.Modules :=
-  (Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
-    (SheafOfModules.unit (Spec (X.presheaf.stalk η.val)).ringCatSheaf)
+abbrev genericPointStalkModule (X : AlgebraicGeometry.Scheme.{u}) (η : genericPoints X) : X.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+    (SheafOfModules.unit (AlgebraicGeometry.Spec (X.presheaf.stalk η.val)).ringCatSheaf)
 
 /-- The generic-point contribution at `η` is the `𝒪_X`-module associated with the canonical
 morphism `toStalkSpecPushforwardStructure X η.1`. -/
-lemma genericPointStalkModule_eq (X : Scheme.{u}) (η : genericPoints X) :
+lemma genericPointStalkModule_eq (X : AlgebraicGeometry.Scheme.{u}) (η : genericPoints X) :
     genericPointStalkModule X η =
       algebraSheafAsModule (toStalkSpecPushforwardStructure X η.val) := rfl
 
@@ -279,7 +281,7 @@ lemma genericPointStalkModule_eq (X : Scheme.{u}) (η : genericPoints X) :
 contribution at `η`. -/
 def toGenericPointStalkModule (η : genericPoints X) :
     meromorphicFunctions X ⟶ genericPointStalkModule X η :=
-  algebraSheafAsModuleMap X.toTotalQuotientSheaf (toStalkSpecPushforwardStructure X η.val)
+  algebraSheafAsModuleMap (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X) (toStalkSpecPushforwardStructure X η.val)
     (toStalkSpecPushforwardSheaf η) (toTotalQuotientSheaf_comp_toStalkSpecPushforwardSheaf η)
 
 /-- On sections over an open, `toGenericPointStalkModule η` is the map of sections induced by
@@ -292,11 +294,11 @@ lemma toGenericPointStalkModule_app_apply (η : genericPoints X) (U : (Opens X)�
 /-! ### Sections of a product -/
 
 /-- Evaluating an `𝒪_X`-module on an open set. -/
-abbrev modulesSectionsFunctor (X : Scheme.{u}) (U : X.Opens) : X.Modules ⥤ Ab.{u} :=
-  Scheme.Modules.toPresheaf X ⋙ (evaluation ((Opens X)ᵒᵖ) Ab.{u}).obj (Opposite.op U)
+abbrev modulesSectionsFunctor (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) : X.Modules ⥤ Ab.{u} :=
+  AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ (evaluation ((Opens X)ᵒᵖ) Ab.{u}).obj (Opposite.op U)
 
 /-- Evaluating a sheaf of rings on an open set. -/
-abbrev ringSheafSectionsFunctor (X : Scheme.{u}) (U : X.Opens) :
+abbrev ringSheafSectionsFunctor (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     TopCat.Sheaf CommRingCat.{u} X ⥤ CommRingCat.{u} :=
   TopCat.Sheaf.forget CommRingCat.{u} X ⋙
     (evaluation ((Opens X)ᵒᵖ) CommRingCat.{u}).obj (Opposite.op U)
@@ -305,7 +307,7 @@ abbrev ringSheafSectionsFunctor (X : Scheme.{u}) (U : X.Opens) :
 def modulesSectionsPiEquiv {ι : Type u} (M : ι → X.Modules) (U : X.Opens) :
     ToType ((modulesSectionsFunctor X U).obj (∏ᶜ M)) ≃
       ∀ i, ToType ((modulesSectionsFunctor X U).obj (M i)) := by
-  have h1 : PreservesLimitsOfShape (Discrete ι) (Scheme.Modules.toPresheaf X) := inferInstance
+  have h1 : PreservesLimitsOfShape (Discrete ι) (AlgebraicGeometry.Scheme.Modules.toPresheaf X) := inferInstance
   have h2 : PreservesLimitsOfShape (Discrete ι)
       ((evaluation ((Opens X)ᵒᵖ) Ab.{u}).obj (Opposite.op U)) := inferInstance
   exact (Equiv.ofBijective _ (ConcreteCategory.bijective_of_isIso
@@ -317,7 +319,7 @@ projection `Pi.π M i`. -/
 lemma modulesSectionsPiEquiv_apply {ι : Type u} (M : ι → X.Modules) (U : X.Opens)
     (x : ToType ((modulesSectionsFunctor X U).obj (∏ᶜ M))) (i : ι) :
     modulesSectionsPiEquiv M U x i = (modulesSectionsFunctor X U).map (Pi.π M i) x := by
-  have h1 : PreservesLimitsOfShape (Discrete ι) (Scheme.Modules.toPresheaf X) := inferInstance
+  have h1 : PreservesLimitsOfShape (Discrete ι) (AlgebraicGeometry.Scheme.Modules.toPresheaf X) := inferInstance
   have h2 : PreservesLimitsOfShape (Discrete ι)
       ((evaluation ((Opens X)ᵒᵖ) Ab.{u}).obj (Opposite.op U)) := inferInstance
   change Limits.Concrete.productEquiv _
@@ -352,3 +354,5 @@ lemma ringSheafSectionsPiEquiv_apply {ι : Type u} (L : ι → TopCat.Sheaf Comm
     PreservesProduct.iso_hom, piComparison_comp_π]
 
 end AlgebraicGeometry
+end
+end Stacks

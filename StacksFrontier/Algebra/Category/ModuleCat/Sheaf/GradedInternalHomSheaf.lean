@@ -73,15 +73,17 @@ source is called `L`.
 * [Stacks Project, Tag 0FR3](https://stacks.math.columbia.edu/tag/0FR3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped TensorProduct
 
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Construction
 
@@ -969,3 +971,4 @@ end CompositionCompatibility
 end SheafOfModules
 
 end
+end Stacks

@@ -60,10 +60,11 @@ retraction by a local homomorphism is local.
 * [Stacks Project, Tag 07IW](https://stacks.math.columbia.edu/tag/07IW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -272,19 +273,19 @@ public def firstOrderThickeningMapApp (g : A ⟶ B)
     (firstOrderThickeningPresheaf B.thickening.target S.S.scheme B.toBase.hom).obj W ⟶
       (firstOrderThickeningPresheaf A.thickening.target S.S.scheme A.toBase.hom).obj
         (op (ambientHom g ⁻¹ᵁ W.unop)) :=
-  sqZeroExtLift (dpDifferentialsModules A.thickening.target S.S.scheme A.toBase.hom)
-    ((sqZeroExtProj
+  PresheafOfModules.sqZeroExtLift (dpDifferentialsModules A.thickening.target S.S.scheme A.toBase.hom)
+    ((PresheafOfModules.sqZeroExtProj
         (dpDifferentialsModules B.thickening.target S.S.scheme B.toBase.hom)).app W ≫
       (ambientHom g).app W.unop)
-    (AddMonoidHom.mk' (fun x => (dpDifferentialsMapSheaf g).app W.unop (sqZeroExtSnd x))
-      (fun x y => map_add _ (sqZeroExtSnd x) (sqZeroExtSnd y)))
+    (AddMonoidHom.mk' (fun x => (dpDifferentialsMapSheaf g).app W.unop (PresheafOfModules.sqZeroExtSnd x))
+      (fun x y => map_add _ (PresheafOfModules.sqZeroExtSnd x) (PresheafOfModules.sqZeroExtSnd y)))
     (fun a b =>
-      (map_add _ (sqZeroExtFst a • sqZeroExtSnd b) (sqZeroExtFst b • sqZeroExtSnd a)).trans
+      (map_add _ (PresheafOfModules.sqZeroExtFst a • PresheafOfModules.sqZeroExtSnd b) (PresheafOfModules.sqZeroExtFst b • PresheafOfModules.sqZeroExtSnd a)).trans
         (congrArg₂ (· + ·)
           (Scheme.Modules.Hom.app_smul (dpDifferentialsMapSheaf g)
-            (sqZeroExtFst a) (sqZeroExtSnd b))
+            (PresheafOfModules.sqZeroExtFst a) (PresheafOfModules.sqZeroExtSnd b))
           (Scheme.Modules.Hom.app_smul (dpDifferentialsMapSheaf g)
-            (sqZeroExtFst b) (sqZeroExtSnd a))))
+            (PresheafOfModules.sqZeroExtFst b) (PresheafOfModules.sqZeroExtSnd a))))
 
 /-- The first component of the map on sections is the map on sections of the ambient
 morphism. -/
@@ -292,16 +293,16 @@ morphism. -/
 public theorem firstOrderThickeningMapApp_fst (g : A ⟶ B)
     (W : (Opens ↑B.thickening.target.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf B.thickening.target S.S.scheme B.toBase.hom).obj W)) :
-    sqZeroExtFst ((firstOrderThickeningMapApp g W).hom x) =
-      (ambientHom g).app W.unop (sqZeroExtFst x) := rfl
+    PresheafOfModules.sqZeroExtFst ((firstOrderThickeningMapApp g W).hom x) =
+      (ambientHom g).app W.unop (PresheafOfModules.sqZeroExtFst x) := rfl
 
 /-- The second component of the map on sections is the map on divided power differentials. -/
 @[simp]
 public theorem firstOrderThickeningMapApp_snd (g : A ⟶ B)
     (W : (Opens ↑B.thickening.target.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf B.thickening.target S.S.scheme B.toBase.hom).obj W)) :
-    sqZeroExtSnd ((firstOrderThickeningMapApp g W).hom x) =
-      (dpDifferentialsMapSheaf g).app W.unop (sqZeroExtSnd x) := rfl
+    PresheafOfModules.sqZeroExtSnd ((firstOrderThickeningMapApp g W).hom x) =
+      (dpDifferentialsMapSheaf g).app W.unop (PresheafOfModules.sqZeroExtSnd x) := rfl
 
 /-- **The map on the structure sheaves of the first-order universal thickenings**, as a morphism
 of presheaves of commutative rings over the map of underlying spaces. -/
@@ -310,9 +311,9 @@ public def firstOrderThickeningMapPresheaf (g : A ⟶ B) :
       (ambientHom g).base _*
         firstOrderThickeningPresheaf A.thickening.target S.S.scheme A.toBase.hom where
   app W := firstOrderThickeningMapApp g W
-  naturality _ _ i := CommRingCat.hom_ext (RingHom.ext fun x => sqZeroExt_ext
-    (ambientHom_app_map g i.unop (sqZeroExtFst x)).symm
-    (dpDifferentialsMapSheaf_naturality g i.unop (sqZeroExtSnd x)).symm)
+  naturality _ _ i := CommRingCat.hom_ext (RingHom.ext fun x => PresheafOfModules.sqZeroExt_ext
+    (ambientHom_app_map g i.unop (PresheafOfModules.sqZeroExtFst x)).symm
+    (dpDifferentialsMapSheaf_naturality g i.unop (PresheafOfModules.sqZeroExtSnd x)).symm)
 
 /-! ### The morphism of schemes -/
 
@@ -398,7 +399,7 @@ public theorem firstOrderThickeningMapApp_isDPMorphism (g : A ⟶ B)
     fun _ hx => mem_ideal_of_isDPMorphism (g.targetHom.compatible U) hx
   refine ⟨Ideal.map_le_iff_le_comap.mpr fun x hx => hmem x hx, ?_⟩
   intro n x hx
-  have hb : sqZeroExtFst x ∈ B.thickening.target.ideal.obj (op U) := hx
+  have hb : PresheafOfModules.sqZeroExtFst x ∈ B.thickening.target.ideal.obj (op U) := hx
   match n with
   | 0 =>
       exact (firstOrderThickeningDividedPowers_dpow_zero _ _ _ _ (hmem x hx)).trans
@@ -409,14 +410,14 @@ public theorem firstOrderThickeningMapApp_isDPMorphism (g : A ⟶ B)
       refine (firstOrderThickeningDividedPowers_dpow_succ _ _ _ _ k (hmem x hx)).trans ?_
       refine Eq.trans ?_ (congrArg (fun z => (firstOrderThickeningMapApp g (op U)).hom z)
         (firstOrderThickeningDividedPowers_dpow_succ _ _ _ _ k hx).symm)
-      refine sqZeroExt_ext (g.targetHom.dpow_comp U (sqZeroExtFst x) hb) ?_
+      refine PresheafOfModules.sqZeroExt_ext (g.targetHom.dpow_comp U (PresheafOfModules.sqZeroExtFst x) hb) ?_
       exact (congrArg
           (fun r : Γ(A.thickening.target.scheme, ambientHom g ⁻¹ᵁ U) =>
-            r • dpDifferentialsMapApp g U (sqZeroExtSnd x))
-          (g.targetHom.dpow_comp U (sqZeroExtFst x) hb)).trans
+            r • dpDifferentialsMapApp g U (PresheafOfModules.sqZeroExtSnd x))
+          (g.targetHom.dpow_comp U (PresheafOfModules.sqZeroExtFst x) hb)).trans
         (Scheme.Modules.Hom.app_smul (dpDifferentialsMapSheaf g)
-          ((B.thickening.target.dividedPowers.dividedPowers (op U)).dpow k (sqZeroExtFst x))
-          (sqZeroExtSnd x)).symm
+          ((B.thickening.target.dividedPowers.dividedPowers (op U)).dpow k (PresheafOfModules.sqZeroExtFst x))
+          (PresheafOfModules.sqZeroExtSnd x)).symm
 
 /-- **The morphism of divided power schemes `(T_A', J_A', δ_A') ⟶ (T_B', J_B', δ_B')`** between
 the first-order universal thickenings. -/
@@ -444,7 +445,7 @@ public theorem firstOrderThickeningSchemeMap_comp_projHom (g : A ⟶ B) :
         firstOrderThickeningProjHom B.thickening.target S.S.scheme B.toBase.hom =
       firstOrderThickeningProjHom A.thickening.target S.S.scheme A.toBase.hom ≫ ambientHom g := by
   refine scheme_hom_ext_of_heq rfl fun W x => ?_
-  exact heq_of_eq (sqZeroExt_ext rfl
+  exact heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl
     (map_zero (ConcreteCategory.hom ((dpDifferentialsMapSheaf g).app W.unop))))
 
 /-- **The map of first-order thickenings commutes with the second projection.**  This is the
@@ -456,7 +457,7 @@ public theorem firstOrderThickeningSchemeMap_comp_P₁Hom (g : A ⟶ B) :
         firstOrderThickeningP₁Hom B.thickening.target S.S.scheme B.toBase.hom =
       firstOrderThickeningP₁Hom A.thickening.target S.S.scheme A.toBase.hom ≫ ambientHom g := by
   refine scheme_hom_ext_of_heq rfl fun W x => ?_
-  exact heq_of_eq (sqZeroExt_ext rfl (dpDifferentialsMapSheaf_sheafApp g W.unop x))
+  exact heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl (dpDifferentialsMapSheaf_sheafApp g W.unop x))
 
 /-- **The morphism of `CRIS(X/S)` between the first-order universal thickenings** induced by a
 morphism `g` of `CRIS(X/S)`: the functoriality datum of [Stacks, Tag 07J2]. -/
@@ -515,8 +516,8 @@ public theorem firstOrderThickeningSiteMap_id (A : Thickening S) :
   apply Thickening.Hom.ext
   · rfl
   · apply DividedPowerScheme.Hom.ext
-    refine scheme_hom_ext_of_heq rfl fun W x => heq_of_eq (sqZeroExt_ext rfl ?_)
-    change (dpDifferentialsMapSheaf (𝟙 A)).app W.unop (sqZeroExtSnd x) = _
+    refine scheme_hom_ext_of_heq rfl fun W x => heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl ?_)
+    change (dpDifferentialsMapSheaf (𝟙 A)).app W.unop (PresheafOfModules.sqZeroExtSnd x) = _
     rw [dpDifferentialsMapSheaf_id]
     rfl
 
@@ -542,8 +543,8 @@ public theorem firstOrderThickeningSiteMap_comp {C : Thickening S} (g : A ⟶ B)
   apply Thickening.Hom.ext
   · rfl
   · apply DividedPowerScheme.Hom.ext
-    refine scheme_hom_ext_of_heq rfl fun W x => heq_of_eq (sqZeroExt_ext rfl ?_)
-    change (dpDifferentialsMapSheaf (g ≫ h)).app W.unop (sqZeroExtSnd x) = _
+    refine scheme_hom_ext_of_heq rfl fun W x => heq_of_eq (PresheafOfModules.sqZeroExt_ext rfl ?_)
+    change (dpDifferentialsMapSheaf (g ≫ h)).app W.unop (PresheafOfModules.sqZeroExtSnd x) = _
     rw [dpDifferentialsMapSheaf_comp]
     rfl
 
@@ -552,3 +553,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

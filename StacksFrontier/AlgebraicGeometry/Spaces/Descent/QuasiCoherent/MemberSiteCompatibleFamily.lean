@@ -127,15 +127,17 @@ explain: the element-level form of the sheaf condition is not available at these
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -580,3 +582,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

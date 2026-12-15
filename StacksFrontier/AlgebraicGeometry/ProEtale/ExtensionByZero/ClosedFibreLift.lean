@@ -32,40 +32,42 @@ the lift of the final object of the site of `Z` along `i` is the final object of
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The map on global sections of the identity of an object of a big pro-étale site is the
 identity. -/
 lemma inclusion_map_id_appTop (B : BigProetaleSite.{u}) (S : B.Scheme) :
     (B.inclusion.map (𝟙 S)).appTop = 𝟙 Γ(S.obj, ⊤) := by
-  rw [CategoryTheory.Functor.map_id, Scheme.Hom.id_appTop]
+  rw [CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
   rfl
 
 namespace AffineIndEtaleProetale
 
 /-- The identity of `S`, the final object of the small pro-étale site of `S`, as an object of
 the affine ind-étale pro-étale site of `S`. -/
-def terminalObj (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+def terminalObj (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     AffineIndEtaleProetale B S :=
-  ⟨smallIdentity B S.obj S.property, ‹IsAffine S.obj›, by
+  ⟨smallIdentity B S.obj S.property, ‹AlgebraicGeometry.IsAffine S.obj›, by
     rw [show (B.inclusion.map (smallIdentity B S.obj S.property).obj.hom).appTop =
         𝟙 Γ(S.obj, ⊤) from inclusion_map_id_appTop B _]
     exact ObjectProperty.le_ind _ _ (RingHom.Etale.of_bijective Function.bijective_id)⟩
 
 /-- The underlying object of the small pro-étale site of the final object of the affine
 ind-étale pro-étale site of `S` is the identity of `S`. -/
-lemma inclusion_obj_terminalObj (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+lemma inclusion_obj_terminalObj (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     (inclusion B S).obj (terminalObj B S) = smallIdentity B S.obj S.property :=
   rfl
 
 /-- The identity of `S` is the final object of the affine ind-étale pro-étale site of `S`. -/
-def terminalObj_isTerminal (B : BigProetaleSite.{u}) (S : B.Scheme) [IsAffine S.obj] :
+def terminalObj_isTerminal (B : BigProetaleSite.{u}) (S : B.Scheme) [AlgebraicGeometry.IsAffine S.obj] :
     IsTerminal (terminalObj B S) :=
   IsTerminal.ofUniqueHom
     (fun _ ↦ (inclusion B S).preimage ((smallIdentity_isTerminal B S.obj S.property).from _))
@@ -87,7 +89,7 @@ def rebaseIndEtaleAlongIso_obj_indEtaleAlgebraSelf {A R : Type u} [CommRing A] [
 /-- The global sections of the final object of the affine ind-étale pro-étale site of `S` are
 `Γ(S, ⊤)`, as an ind-étale algebra over itself. -/
 lemma globalSections_obj_terminalObj (B : BigProetaleSite.{u}) (S : B.Scheme)
-    [IsAffine S.obj] :
+    [AlgebraicGeometry.IsAffine S.obj] :
     (affineIndEtaleGlobalSections B S).obj (AffineIndEtaleProetale.terminalObj B S) =
       op (indEtaleAlgebraSelf Γ(S.obj, ⊤)) := by
   refine congrArg op (ObjectProperty.FullSubcategory.ext ?_)
@@ -103,7 +105,7 @@ ideal of `Γ(X, ⊤)` cutting out `Z`. If `Γ(X, ⊤)` is w-contractible and `I`
 Jacobson radical, then the lift along `i` carries the final object of the affine ind-étale
 pro-étale site of `Z` to the final object of that of `X`. -/
 def affineIndEtaleLift_obj_terminalObj_iso (B : BigProetaleSite.{u}) {Z X : B.Scheme}
-    (i : Z ⟶ X) [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (hA : ProetaleWContractible.IsWContractible.{u, u} Γ(X.obj, ⊤))
     (hI : (affineClosedImmersionRingData B i).1 ≤ Ring.jacobson Γ(X.obj, ⊤)) :
     (affineIndEtaleLift B i).obj (terminalObj B Z) ≅ terminalObj B X := by
@@ -124,3 +126,4 @@ end AffineIndEtaleProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

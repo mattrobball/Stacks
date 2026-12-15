@@ -98,10 +98,10 @@ this is Tag 0BDA. -/
 theorem nonempty_iso_unitModule_spec (E : Type u) [Field E] (L : (Spec (.of E)).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible (Spec (.of E)).presheaf
       (Spec (.of E)).ringCatSheaf.property L) :
-    Nonempty (L ≅ Scheme.unitModule (Spec (.of E))) := by
+    Nonempty (L ≅ AlgebraicGeometry.Scheme.unitModule (Spec (.of E))) := by
   have hsub := Stacks.ProjectiveSpace.PicardChart.subsingleton_picardGroup_spectrum E
   have hU : Stacks.SheafOfModules.IsInvertible (Spec (.of E)).presheaf
-      (Spec (.of E)).ringCatSheaf.property (Scheme.unitModule (Spec (.of E))) :=
+      (Spec (.of E)).ringCatSheaf.property (AlgebraicGeometry.Scheme.unitModule (Spec (.of E))) :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible (Spec (.of E)).presheaf
       (Spec (.of E)).ringCatSheaf.property (SheafOfModules.unit (Spec (.of E)).ringCatSheaf))
   exact (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ hL hU).1 (Subsingleton.elim _ _)
@@ -127,20 +127,20 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k
 /-- **The `K`-rational point of the base change induced by a `k`-rational point.** It is the
 given point in the `X`-coordinate and the identity in the `Spec K` coordinate, so it is a
 section of the structure morphism `X_K ⟶ Spec K`. -/
-def baseChangePoint : Spec (.of K) ⟶ SchemeOver.baseChange k K X :=
-  pullback.lift (spectrumMap k K ≫ pt) (𝟙 (Spec (.of K)))
+def baseChangePoint : Spec (.of K) ⟶ AlgebraicGeometry.SchemeOver.baseChange k K X :=
+  pullback.lift (AlgebraicGeometry.spectrumMap k K ≫ pt) (𝟙 (Spec (.of K)))
     (by rw [Category.assoc, hpt, Category.comp_id, Category.id_comp])
 
 /-- The `X`-coordinate of the induced point is the given point composed with `Spec K ⟶ Spec k`. -/
 @[simp]
 lemma baseChangePoint_comp_fst :
-    baseChangePoint X pt hpt ≫ pullback.fst X.hom (spectrumMap k K) = spectrumMap k K ≫ pt :=
+    baseChangePoint X pt hpt ≫ pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K) = AlgebraicGeometry.spectrumMap k K ≫ pt :=
   pullback.lift_fst _ _ _
 
 /-- The induced point is a section of the structure morphism of the base change. -/
 @[simp]
 lemma baseChangePoint_comp_snd :
-    baseChangePoint X pt hpt ≫ pullback.snd X.hom (spectrumMap k K) = 𝟙 (Spec (.of K)) :=
+    baseChangePoint X pt hpt ≫ pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K) = 𝟙 (Spec (.of K)) :=
   pullback.lift_snd _ _ _
 
 /-- **The induced point is equivariant**: the twist `id_X × Spec(σ)` moves it by `Spec σ`. This
@@ -148,10 +148,10 @@ is what makes the normalisation of a family of isomorphisms at the point compati
 Galois action. -/
 lemma baseChangePoint_comp_galoisTwist (σ : K ≃ₐ[k] K) :
     baseChangePoint X pt hpt ≫ galoisTwist k K X σ =
-      specMapAlgAut k K σ ≫ baseChangePoint X pt hpt := by
+      AlgebraicGeometry.specMapAlgAut k K σ ≫ baseChangePoint X pt hpt := by
   apply pullback.hom_ext
   · rw [Category.assoc, galoisTwist_comp_fst, baseChangePoint_comp_fst, Category.assoc,
-      baseChangePoint_comp_fst, ← Category.assoc, specMapAlgAut_comp_structureMap]
+      baseChangePoint_comp_fst, ← Category.assoc, AlgebraicGeometry.specMapAlgAut_comp_structureMap]
   · rw [Category.assoc, galoisTwist_comp_snd, ← Category.assoc, baseChangePoint_comp_snd,
       Category.id_comp, Category.assoc, baseChangePoint_comp_snd, Category.comp_id]
 
@@ -202,24 +202,24 @@ descent datum, and Tag 0CDR in its invertible form
 it. -/
 theorem exists_isInvertible_pullback_iso_of_forall_nonempty_iso_galoisTwist
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
-      (pullback.snd X.hom (spectrumMap k K)).appTop))
+      (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K)).appTop))
     (pt : Spec (.of k) ⟶ X.left) (hpt : pt ≫ X.hom = 𝟙 (Spec (.of k)))
-    (L : (SchemeOver.baseChange k K X).Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible (SchemeOver.baseChange k K X).presheaf
-      (SchemeOver.baseChange k K X).ringCatSheaf.property L)
+    (L : (AlgebraicGeometry.SchemeOver.baseChange k K X).Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.SchemeOver.baseChange k K X).presheaf
+      (AlgebraicGeometry.SchemeOver.baseChange k K X).ringCatSheaf.property L)
     (hiso : ∀ σ : K ≃ₐ[k] K,
       Nonempty (L ≅ (Scheme.Modules.pullback (galoisTwist k K X σ)).obj L)) :
     ∃ N : X.left.Modules,
       Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property N ∧
         Nonempty ((Scheme.Modules.pullback
-          (pullback.fst X.hom (spectrumMap k K))).obj N ≅ L) := by
+          (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K))).obj N ≅ L) := by
   classical
   have hs := baseChangePoint_comp_snd (K := K) X pt hpt
-  have hc : IsIso (pullback.snd X.hom (spectrumMap k K)).toLRSHom.toHom.c :=
+  have hc : IsIso (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K)).toLRSHom.toHom.c :=
     isIso_c_of_isIso_appTop_spec K _ hΓ
   have hLinst : Stacks.SheafOfModules.IsInvertible
-      (pullback X.hom (spectrumMap k K)).presheaf
-      (pullback X.hom (spectrumMap k K)).ringCatSheaf.property L := hL
+      (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k K)).presheaf
+      (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k K)).ringCatSheaf.property L := hL
   -- the trivialisation of the restriction to the rational point
   obtain ⟨t⟩ := nonempty_iso_unitModule_spec K
     ((Scheme.Modules.pullback (baseChangePoint X pt hpt)).obj L)
@@ -229,16 +229,16 @@ theorem exists_isInvertible_pullback_iso_of_forall_nonempty_iso_galoisTwist
       b : L ≅ (Scheme.Modules.pullback (galoisTwist k K X σ)).obj L,
       (Scheme.Modules.pullback (baseChangePoint X pt hpt)).mapIso b =
         twistNormalizedIso (baseChangePoint X pt hpt) (galoisTwist k K X σ)
-          (specMapAlgAut k K σ) (baseChangePoint X pt hpt ≫ galoisTwist k K X σ) rfl
+          (AlgebraicGeometry.specMapAlgAut k K σ) (baseChangePoint X pt hpt ≫ galoisTwist k K X σ) rfl
           (baseChangePoint_comp_galoisTwist X pt hpt σ).symm L t := by
     intro σ
     have : Stacks.SheafOfModules.IsInvertible
-        (pullback X.hom (spectrumMap k K)).presheaf
-        (pullback X.hom (spectrumMap k K)).ringCatSheaf.property
+        (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k K)).presheaf
+        (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap k K)).ringCatSheaf.property
         ((Scheme.Modules.pullback (galoisTwist k K X σ)).obj L) :=
       isInvertible_pullback_obj _ _ hL
     obtain ⟨e⟩ := hiso σ
-    exact existsUnique_sectionPullback_mapIso (pullback.snd X.hom (spectrumMap k K))
+    exact existsUnique_sectionPullback_mapIso (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K))
       (baseChangePoint X pt hpt) hs _ _ e _
   choose φ hφ hφuniq using hnorm
   -- the normalised family is a Galois descent datum
@@ -250,12 +250,12 @@ theorem exists_isInvertible_pullback_iso_of_forall_nonempty_iso_galoisTwist
       φ := φ
       cocycle := fun σ τ => (hφuniq (σ * τ) _
         (twistNormalizedIso_mul (baseChangePoint X pt hpt) (galoisTwist k K X σ)
-          (galoisTwist k K X τ) (galoisTwist k K X (σ * τ)) (specMapAlgAut k K σ)
-          (specMapAlgAut k K τ) (specMapAlgAut k K (σ * τ))
+          (galoisTwist k K X τ) (galoisTwist k K X (σ * τ)) (AlgebraicGeometry.specMapAlgAut k K σ)
+          (AlgebraicGeometry.specMapAlgAut k K τ) (AlgebraicGeometry.specMapAlgAut k K (σ * τ))
           (baseChangePoint X pt hpt ≫ galoisTwist k K X σ)
           (baseChangePoint X pt hpt ≫ galoisTwist k K X τ)
           (baseChangePoint X pt hpt ≫ galoisTwist k K X (σ * τ))
-          (galoisTwist_mul k K X σ τ).symm (specMapAlgAut_mul k K σ τ).symm rfl
+          (galoisTwist_mul k K X σ τ).symm (AlgebraicGeometry.specMapAlgAut_mul k K σ τ).symm rfl
           (baseChangePoint_comp_galoisTwist X pt hpt σ).symm rfl
           (baseChangePoint_comp_galoisTwist X pt hpt τ).symm rfl
           (baseChangePoint_comp_galoisTwist X pt hpt (σ * τ)).symm L t (φ σ) (φ τ)
@@ -270,18 +270,18 @@ base.** The module statement
 chosen representative of the class. -/
 theorem exists_schemePullbackClass_eq_of_galoisFixed
     (hΓ : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
-      (pullback.snd X.hom (spectrumMap k K)).appTop))
+      (pullback.snd X.hom (AlgebraicGeometry.spectrumMap k K)).appTop))
     (pt : Spec (.of k) ⟶ X.left) (hpt : pt ≫ X.hom = 𝟙 (Spec (.of k)))
-    (y : ofScheme (SchemeOver.baseChange k K X)) (hy : y ∈ galoisFixedClasses k K X) :
+    (y : ofScheme (AlgebraicGeometry.SchemeOver.baseChange k K X)) (hy : y ∈ galoisFixedClasses k K X) :
     ∃ x : ofScheme X.left,
-      schemePullbackClass (pullback.fst X.hom (spectrumMap k K)) x = y := by
+      schemePullbackClass (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K)) x = y := by
   obtain ⟨N, hNinv, ⟨e⟩⟩ :=
     exists_isInvertible_pullback_iso_of_forall_nonempty_iso_galoisTwist X hΓ pt hpt
-      (picardRepresentative (SchemeOver.baseChange k K X).toRingedSpace y).obj
-      (picardRepresentative (SchemeOver.baseChange k K X).toRingedSpace y).property
+      (picardRepresentative (AlgebraicGeometry.SchemeOver.baseChange k K X).toRingedSpace y).obj
+      (picardRepresentative (AlgebraicGeometry.SchemeOver.baseChange k K X).toRingedSpace y).property
       fun σ => nonempty_iso_pullback_of_schemePullbackClass_eq (galoisTwist k K X σ) y (hy σ)
   exact ⟨picardClass X.left.presheaf (structureIsSheaf X.left.toRingedSpace) N hNinv,
-    (eq_schemePullbackClass_classOf (pullback.fst X.hom (spectrumMap k K)) y N hNinv e.symm).symm⟩
+    (eq_schemePullbackClass_classOf (pullback.fst X.hom (AlgebraicGeometry.spectrumMap k K)) y N hNinv e.symm).symm⟩
 
 end Descent
 

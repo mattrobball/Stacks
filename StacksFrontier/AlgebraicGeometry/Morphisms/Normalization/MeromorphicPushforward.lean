@@ -44,16 +44,19 @@ reduced `X` the normalization is the relative spectrum of the integral closure o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 open Stacks.AlgebraicGeometry.GenericPointProduct Stacks.AlgebraicGeometry.GenericPointSheaf
 
@@ -61,19 +64,19 @@ open Stacks.AlgebraicGeometry.GenericPointProduct Stacks.AlgebraicGeometry.Gener
 
 /-- A section of `𝒪_X` whose germs are nonzerodivisors becomes a unit in `f_* 𝒪_Y`, where
 `f : Y ⟶ X` is the canonical morphism from the generic-point residue spectrum. -/
-theorem isUnit_fromGenericPointResidueFields_app (U : (Opens X)ᵒᵖ)
+theorem isUnit_fromGenericPointResidueFields_app (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ)
     (y : (nzdSubmonoidPresheaf X).obj U) :
     IsUnit ((fromGenericPointResidueFields X).app U.unop y.val) := by
   refine (genericPointResidueSpectrum X).toRingedSpace.isUnit_of_isUnit_germ _ _
     fun s hs ↦ ?_
   change IsUnit ((genericPointResidueSpectrum X).presheaf.germ _ s hs _)
-  rw [← Scheme.Hom.germ_stalkMap_apply (fromGenericPointResidueFields X) U.unop s hs]
+  rw [← AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (fromGenericPointResidueFields X) U.unop s hs]
   exact .map _ <| isUnit_of_mem_nonZeroDivisors_stalk
     (mem_genericPoints_fromGenericPointResidueFields X s) (Submonoid.mem_iInf.mp y.property ⟨_, hs⟩)
 
 /-- The component over an open `U` of the comparison from the presheaf of total quotient rings
 to `f_* 𝒪_Y`: the extension of `f^♯` along the objectwise localization. -/
-def totalQuotientToGenericPointPushforwardApp (U : (Opens X)ᵒᵖ) :
+def totalQuotientToGenericPointPushforwardApp (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) :
     X.presheaf.totalQuotientPresheaf.obj U ⟶
       ((fromGenericPointResidueFields X).base _* (genericPointResidueSpectrum X).presheaf).obj U :=
   CommRingCat.ofHom (IsLocalization.lift (M := (nzdSubmonoidPresheaf X).obj U)
@@ -84,7 +87,7 @@ def totalQuotientToGenericPointPushforwardApp (U : (Opens X)ᵒᵖ) :
 /-- On the image of a section `r` of `𝒪_X` in the total quotient presheaf, the comparison over
 `U` agrees with `f^♯` applied to `r`. -/
 @[simp]
-theorem totalQuotientToGenericPointPushforwardApp_apply (U : (Opens X)ᵒᵖ)
+theorem totalQuotientToGenericPointPushforwardApp_apply (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ)
     (r : X.presheaf.obj U) :
     totalQuotientToGenericPointPushforwardApp X U (X.presheaf.toTotalQuotientPresheaf.app U r) =
       (fromGenericPointResidueFields X).c.app U r :=
@@ -106,9 +109,9 @@ def totalQuotientToGenericPointPushforward :
 /-- On an affine open of a reduced scheme whose quasi-compact opens have finitely many
 irreducible components, the comparison from the total quotient presheaf to `f_* 𝒪_Y` is an
 isomorphism. -/
-theorem isIso_totalQuotientToGenericPointPushforward_app [IsReduced X]
+theorem isIso_totalQuotientToGenericPointPushforward_app [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsIso ((totalQuotientToGenericPointPushforward X).app (op U)) := by
   classical
   have : Finite (genericPoints (U : Set X)) :=
@@ -140,7 +143,7 @@ theorem isIso_totalQuotientToGenericPointPushforward_app [IsReduced X]
 /-- The comparison morphism from the sheaf of total quotient rings of `X` to `f_* 𝒪_Y`, the
 sheafification of `AlgebraicGeometry.Scheme.totalQuotientToGenericPointPushforward`. -/
 def totalQuotientSheafToGenericPointPushforward :
-    X.totalQuotientSheaf.presheaf ⟶
+    (totalQuotientSheaf X).presheaf ⟶
       (fromGenericPointResidueFields X).base _* (genericPointResidueSpectrum X).presheaf :=
   sheafifyLift (Opens.grothendieckTopology X) (totalQuotientToGenericPointPushforward X)
     ((TopCat.Sheaf.pushforward CommRingCat (fromGenericPointResidueFields X).base).obj
@@ -149,7 +152,7 @@ def totalQuotientSheafToGenericPointPushforward :
 /-- The comparison morphism `𝒦_X ⟶ f_* 𝒪_Y` is a morphism of `𝒪_X`-algebras. -/
 @[reassoc (attr := simp)]
 theorem toTotalQuotientSheaf_comp_totalQuotientSheafToGenericPointPushforward :
-    X.toTotalQuotientSheaf.hom ≫ totalQuotientSheafToGenericPointPushforward X =
+    (toTotalQuotientSheaf X).hom ≫ totalQuotientSheafToGenericPointPushforward X =
       (fromGenericPointResidueFields X).c := by
   ext U r
   have h := ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_sheafifyLift
@@ -161,7 +164,7 @@ theorem toTotalQuotientSheaf_comp_totalQuotientSheafToGenericPointPushforward :
 
 /-- On a reduced scheme whose quasi-compact opens have finitely many irreducible components, the
 comparison morphism `𝒦_X ⟶ f_* 𝒪_Y` is an isomorphism. -/
-theorem isIso_totalQuotientSheafToGenericPointPushforward [IsReduced X]
+theorem isIso_totalQuotientSheafToGenericPointPushforward [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     IsIso (totalQuotientSheafToGenericPointPushforward X) :=
   isIso_sheafifyLift_of_isIso_basis
@@ -175,11 +178,11 @@ components, and let `f : Y ⟶ X` be the canonical morphism from the coproduct o
 residue fields at the generic points of `X`. Then the sheaf of meromorphic functions of `X` is
 `f_* 𝒪_Y`, as a sheaf of `𝒪_X`-algebras. -/
 @[stacks 035E "K_X = f_* O_Y for X reduced", ega "II 6.3.6" "special case"]
-theorem exists_totalQuotientSheaf_iso_pushforward [IsReduced X]
+theorem exists_totalQuotientSheaf_iso_pushforward [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∃ e : X.totalQuotientSheaf.presheaf ≅
+    ∃ e : (totalQuotientSheaf X).presheaf ≅
         (fromGenericPointResidueFields X).base _* (genericPointResidueSpectrum X).presheaf,
-      X.toTotalQuotientSheaf.hom ≫ e.hom = (fromGenericPointResidueFields X).c :=
+      (toTotalQuotientSheaf X).hom ≫ e.hom = (fromGenericPointResidueFields X).c :=
   let := isIso_totalQuotientSheafToGenericPointPushforward X hX
   ⟨asIso (totalQuotientSheafToGenericPointPushforward X),
     toTotalQuotientSheaf_comp_totalQuotientSheafToGenericPointPushforward X⟩
@@ -201,3 +204,4 @@ add_to_stacks 035E "for X reduced, the normalization is the relative spectrum of
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

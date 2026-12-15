@@ -41,7 +41,7 @@ Both are, up to isomorphisms of the tensor powers, the inverse image of `y` alon
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.RingedSpace Stacks.TensorPowerPullback RingedSpaceModuleAdjunction
+open Stacks.RingedSpace Stacks.TensorPowerPullback _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullbackLocalMul (restrictPowSection hom_app_inv_app)

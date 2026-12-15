@@ -41,18 +41,20 @@ first stage fused into one, so that the base is shrunk once rather than twice.
 * [Stacks Project, Tag 05HM](https://stacks.math.columbia.edu/tag/05HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 05HM (3), first pass.** A prescribed open neighbourhood of `x` contains the source
 open of a shrinking plan of a pointed dévissage chain at `x`. -/
-lemma exists_shrinkingPlan_source {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+lemma exists_shrinkingPlan_source {S X : AlgebraicGeometry.Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) (hfx : f x = s) (U : X.Opens)
     (hx : x ∈ U) :
@@ -98,8 +100,8 @@ namespace NonemptyCompleteDevissageAt
 /-- **Stacks 05HM, source shrinking.** A complete dévissage of `F/X/S` at `x` admits a standard
 shrinking whose source open lies inside any prescribed open neighbourhood of `x`. -/
 @[stacks 05HM "source_shrinking"]
-theorem exists_standardShrinking_source {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem exists_standardShrinking_source {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : NonemptyCompleteDevissageAt f F x) (U : X.Opens) (hx : x ∈ U) :
     ∃ E : NonemptyCompleteDevissageAt.StandardShrinking f F x D, E.X' ≤ U := by
   obtain ⟨S', X', W, hXU, ⟨A⟩⟩ := exists_shrinkingPlan_source D.pointed rfl U hx
@@ -109,7 +111,7 @@ theorem exists_standardShrinking_source {X S : Scheme.{u}} (f : X ⟶ S) (F : X.
   have hft : (F.restrict X'.ι).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict X'.ι F
   have hpt : f.resLE S' X' hXS ⟨x, hx'⟩ = (⟨f x, hs⟩ : S'.toScheme) :=
-    Subtype.ext (Scheme.Hom.coe_resLE_apply f hXS ⟨x, hx'⟩)
+    Subtype.ext (AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f hXS ⟨x, hx'⟩)
   obtain ⟨chain', P', h, -⟩ :
       ∃ chain' : DevissageChain (f.resLE S' X' hXS ⟨x, hx'⟩) X'.toScheme (f.resLE S' X' hXS)
         (F.restrict X'.ι) hlf hqc hft,
@@ -141,3 +143,4 @@ end NonemptyCompleteDevissageAt
 end AlgebraicGeometry
 
 end
+end Stacks

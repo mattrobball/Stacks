@@ -30,13 +30,15 @@ In namespace `AlgebraicGeometry.CurveFamily`:
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -46,7 +48,7 @@ namespace CurveFamily
 theorem hasVanishingFieldFibreCohomologyAboveOne (X : CurveFamily B hZ) :
     Space.HasVanishingFieldFibreCohomologyAboveOne B integerBase hZ X.toBase :=
   fun p _ hq => isZero_rightDerived_globalSectionsFunctor_fiberProduct_fieldValuedPoint X p _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hq
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hq
 
 /-- `k = H⁰(X_k, 𝒪)` on the fibres over fields, formed in the site over `Spec k`. -/
 theorem hasBijectiveFieldFibreGlobalFunctions_of_hasBijectiveGlobalFunctionsOnFieldFibres
@@ -81,3 +83,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

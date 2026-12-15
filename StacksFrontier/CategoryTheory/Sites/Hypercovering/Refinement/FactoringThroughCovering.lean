@@ -48,8 +48,8 @@ private theorem constPowerMap_matching_prop_pos
     P
       (pullback.lift
         (f := (((SimplicialObject.coskAdj n).unit.app
-          (((SimplicialObject.const (E)).obj Y).power
-            (simplexPowerIndex.{w} k))).app
+          ((CategoryTheory.SimplicialObject.power ((SimplicialObject.const (E)).obj Y)
+            (simplexPowerIndex.{w} k)))).app
             (Opposite.op (SimplexCategory.mk (n + 1)))))
         (g := (((SimplicialObject.Truncated.cosk n).map
           ((SimplicialObject.truncation n).map (constPowerMap u (simplexPowerIndex.{w} k)))).app
@@ -57,8 +57,8 @@ private theorem constPowerMap_matching_prop_pos
         ((constPowerMap u (simplexPowerIndex.{w} k)).app
           (Opposite.op (SimplexCategory.mk (n + 1))))
         (((SimplicialObject.coskAdj n).unit.app
-          (((SimplicialObject.const (E)).obj Z).power
-            (simplexPowerIndex.{w} k))).app
+          ((CategoryTheory.SimplicialObject.power ((SimplicialObject.const (E)).obj Z)
+            (simplexPowerIndex.{w} k)))).app
             (Opposite.op (SimplexCategory.mk (n + 1))))
         (NatTrans.congr_app ((SimplicialObject.coskAdj n).unit.naturality
           (constPowerMap u (simplexPowerIndex.{w} k)))
@@ -68,8 +68,8 @@ private theorem constPowerMap_matching_prop_pos
       Fintype ((simplexPowerIndex.{w} k).obj r.unop) := fun _ => Fintype.ofFinite _
   let D := E
   let U : CosimplicialObject (Type w) := simplexPowerIndex.{w} k
-  let PZ : SimplicialObject D := ((SimplicialObject.const D).obj Z).power U
-  let PY : SimplicialObject D := ((SimplicialObject.const D).obj Y).power U
+  let PZ : SimplicialObject D := (CategoryTheory.SimplicialObject.power ((SimplicialObject.const D).obj Z) U)
+  let PY : SimplicialObject D := (CategoryTheory.SimplicialObject.power ((SimplicialObject.const D).obj Y) U)
   let b : PZ ⟶ PY := constPowerMap u U
   change P
       (pullback.lift
@@ -86,7 +86,7 @@ private theorem constPowerMap_matching_prop_pos
   let : ∀ F : SimplicialObject.Truncated D n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F :=
     fun F =>
-      (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+      (CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := D)).2 (fun _ => inferInstance) n hpos F
   obtain ⟨S, e, he, hnat⟩ :=
     power_cosk_unit_isProjection (D := D) k n hpos
@@ -109,7 +109,7 @@ private theorem constPowerMap_matching_prop_pos
       BinaryFan.mk_pt, BinaryFan.mk_fst, Category.assoc, Fan.mk_pt, Fan.mk_π_app]
     rw [Equiv.sumCompl_apply_inl]
   have hunit (W : E) :
-      (((SimplicialObject.coskAdj n).unit.app (((SimplicialObject.const D).obj W).power U)).app
+      (((SimplicialObject.coskAdj n).unit.app ((CategoryTheory.SimplicialObject.power ((SimplicialObject.const D).obj W) U))).app
         dN) ≫ (e W).hom =
         (piSplitIso eSum (fun _ : α => W)).hom ≫ prod.fst := by
     rw [← hRestr W]

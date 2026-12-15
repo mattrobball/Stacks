@@ -106,9 +106,10 @@ chart local ring gets the hypothesis from
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
@@ -184,10 +185,11 @@ theorem finsum_eq_finsum_finsum_fiber_of_surjective {α β M : Type*} [AddCommMo
         exact Finset.sum_congr rfl fun b _ => (finsum_eq_sum_of_fintype _).symm
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -402,3 +404,4 @@ end FlatAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

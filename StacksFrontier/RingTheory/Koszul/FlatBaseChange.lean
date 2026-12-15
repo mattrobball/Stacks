@@ -10,6 +10,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Flat base change of Koszul regularity
@@ -610,3 +611,4 @@ public theorem isWeaklyRegular_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
   exact e.map_mul r x
 
 end Koszul
+end Stacks

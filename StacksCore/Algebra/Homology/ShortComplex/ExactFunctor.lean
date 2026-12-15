@@ -10,6 +10,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Exact Functors -/
 
+namespace Stacks
 add_to_stacks 010N "part 2"
   CategoryTheory.Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
 add_to_stacks 010N "part 3"
@@ -20,15 +21,15 @@ add_to_stacks 010N "part 4" CategoryTheory.Functor.exact_tfae
 
 universe w u v
 
-open CategoryTheory Preadditive Limits ShortComplex Opposite
+open _root_.CategoryTheory Preadditive Limits ShortComplex Opposite
 
 variable {C : Type*} [Category* C] [Abelian C] (S : ShortComplex C)
 
 lemma map_homLeft_f_apply (N : C) (φ : N ⟶ S.X₁) :
-    (S.map (preadditiveCoyoneda.obj (op N))).f φ = φ ≫ S.f := rfl
+    (S.map (preadditiveCoyoneda.obj (Opposite.op N))).f φ = φ ≫ S.f := rfl
 
 lemma map_homLeft_g_apply (N : C) (ψ : N ⟶ S.X₂) :
-    (S.map (preadditiveCoyoneda.obj (op N))).g ψ = ψ ≫ S.g := rfl
+    (S.map (preadditiveCoyoneda.obj (Opposite.op N))).g ψ = ψ ≫ S.g := rfl
 
 lemma map_homRight_f_apply (N : C) (φ : S.X₃ ⟶ N) :
     (S.op.map (preadditiveYoneda.obj N)).f φ = S.g ≫ φ := rfl
@@ -38,8 +39,8 @@ lemma map_homRight_g_apply (N : C) (ψ : S.X₂ ⟶ N) :
 
 @[stacks 05AA "part 2"]
 lemma exact_iff_homLeft : S.Exact ∧ Mono S.f ↔ ∀ N : C,
-    (S.map (preadditiveCoyoneda.obj (op N))).Exact ∧
-    Mono (S.map (preadditiveCoyoneda.obj (op N))).f := by
+    (S.map (preadditiveCoyoneda.obj (Opposite.op N))).Exact ∧
+    Mono (S.map (preadditiveCoyoneda.obj (Opposite.op N))).f := by
   refine ⟨fun ⟨hS, hSf⟩ N ↦ ⟨hS.map_of_mono_of_preservesKernel _ hSf inferInstance,
     AddCommGrpCat.mono_iff_injective _|>.2 fun φ1 φ2 h ↦ ?_⟩, fun h ↦ ⟨?_,
     mono_iff_cancel_zero _ |>.2 fun N g hg ↦ ?_⟩⟩
@@ -61,7 +62,9 @@ lemma exact_iff_homRight : S.Exact ∧ Epi S.g ↔ ∀ N : C,
     Mono (S.op.map (preadditiveYoneda.obj N)).f :=
   (and_congr S.exact_op_iff (op_mono_iff S.g)).symm.trans
     ((exact_iff_homLeft S.op).trans
-      ⟨fun h N ↦ (exact_and_mono_f_iff_of_iso (S.op.mapNatIso (PreadditiveCoyoneda.objOpOp N))).1
-        (h (op N)),
+      ⟨fun h N ↦ (exact_and_mono_f_iff_of_iso (S.op.mapNatIso (CategoryTheory.PreadditiveCoyoneda.objOpOp N))).1
+        (h (Opposite.op N)),
       fun h N ↦ (exact_and_mono_f_iff_of_iso
-        (S.op.mapNatIso (PreadditiveCoyoneda.objOpOp N.unop))).2 (h N.unop)⟩)
+        (S.op.mapNatIso (CategoryTheory.PreadditiveCoyoneda.objOpOp N.unop))).2 (h N.unop)⟩)
+end
+end Stacks

@@ -67,15 +67,17 @@ extensionality is the pullback square defining `V`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 
 /-- A morphism of schemes from the underlying scheme of an object `Z` of the site into the
@@ -100,7 +102,7 @@ theorem toScheme_map_comp_structure {Z V : BigFppfOver B S hS} (s : Z ⟶ V) :
 up to isomorphism, the underlying scheme of an object of the site, with legs the images of
 morphisms of the site. This is the fact that the canonical functor to schemes preserves fibre
 products. -/
-theorem exists_iso_of_isPullback_toScheme {Z : Scheme.{u}} {P₁ P₂ P : BigFppfOver B S hS}
+theorem exists_iso_of_isPullback_toScheme {Z : AlgebraicGeometry.Scheme.{u}} {P₁ P₂ P : BigFppfOver B S hS}
     {l₁ : Z ⟶ (BigFppfOver.toScheme B S hS).obj P₁} {l₂ : Z ⟶ (BigFppfOver.toScheme B S hS).obj P₂}
     (x : P₁ ⟶ P) (y : P₂ ⟶ P)
     (h : IsPullback l₁ l₂ ((BigFppfOver.toScheme B S hS).map x)
@@ -108,7 +110,7 @@ theorem exists_iso_of_isPullback_toScheme {Z : Scheme.{u}} {P₁ P₂ P : BigFpp
     ∃ (Z' : BigFppfOver B S hS) (e : (BigFppfOver.toScheme B S hS).obj Z' ≅ Z) (m₁ : Z' ⟶ P₁)
       (m₂ : Z' ⟶ P₂), e.hom ≫ l₁ = (BigFppfOver.toScheme B S hS).map m₁ ∧
         e.hom ≫ l₂ = (BigFppfOver.toScheme B S hS).map m₂ :=
-  ⟨pullback x y,
+  ⟨Limits.pullback x y,
     ((IsPullback.of_hasPullback x y).map (BigFppfOver.toScheme B S hS)).isoIsPullback _ _ h,
     pullback.fst x y, pullback.snd x y, IsPullback.isoIsPullback_hom_fst _ _ _ _,
     IsPullback.isoIsPullback_hom_snd _ _ _ _⟩
@@ -119,7 +121,7 @@ object `V` of the site, are related when they lie over the same point of `S` and
 morphism `z` into `Z` out of the underlying scheme of an object `Z'` of the site through which
 both become morphisms `s₁ s₂ : Z' ⟶ V` of the site, the two composites with `q` agree. -/
 def ChartRel {V : BigFppfOver B S hS} {U : FppfSheaf B S hS} (q : (fppfYoneda B S hS).obj V ⟶ U)
-    {Z : Scheme.{u}}
+    {Z : AlgebraicGeometry.Scheme.{u}}
     (a₁ a₂ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V) : Prop :=
   a₁ ≫ B.inclusion.map V.hom = a₂ ≫ B.inclusion.map V.hom ∧
     ∀ (Z' : BigFppfOver B S hS) (z : (BigFppfOver.toScheme B S hS).obj Z' ⟶ Z) (s₁ s₂ : Z' ⟶ V),
@@ -132,20 +134,20 @@ section ChartRel
 variable {V : BigFppfOver B S hS} {U : FppfSheaf B S hS} (q : (fppfYoneda B S hS).obj V ⟶ U)
 
 /-- `ChartRel q` is stable under precomposition with a morphism of schemes `k : Z₂ ⟶ Z`. -/
-theorem ChartRel.comp {Z Z₂ : Scheme.{u}} (k : Z₂ ⟶ Z)
+theorem ChartRel.comp {Z Z₂ : AlgebraicGeometry.Scheme.{u}} (k : Z₂ ⟶ Z)
     {a₁ a₂ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V}
     (h : ChartRel q a₁ a₂) : ChartRel q (k ≫ a₁) (k ≫ a₂) := by
   refine ⟨by rw [Category.assoc, Category.assoc, h.1], fun Z' z s₁ s₂ h₁ h₂ ↦ ?_⟩
   exact h.2 Z' (z ≫ k) s₁ s₂ (by rw [h₁, Category.assoc]) (by rw [h₂, Category.assoc])
 
 /-- `ChartRel q` is symmetric. -/
-theorem ChartRel.symm {Z : Scheme.{u}} {a₁ a₂ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V}
+theorem ChartRel.symm {Z : AlgebraicGeometry.Scheme.{u}} {a₁ a₂ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V}
     (h : ChartRel q a₁ a₂) :
     ChartRel q a₂ a₁ :=
   ⟨h.1.symm, fun Z' z s₁ s₂ h₁ h₂ ↦ (h.2 Z' z s₂ s₁ h₂ h₁).symm⟩
 
 /-- `ChartRel q` is transitive. -/
-theorem ChartRel.trans {Z : Scheme.{u}} {a₁ a₂ a₃ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V}
+theorem ChartRel.trans {Z : AlgebraicGeometry.Scheme.{u}} {a₁ a₂ a₃ : Z ⟶ (BigFppfOver.toScheme B S hS).obj V}
     (h : ChartRel q a₁ a₂) (h' : ChartRel q a₂ a₃) : ChartRel q a₁ a₃ := by
   refine ⟨h.1.trans h'.1, fun Z' z s₁ s₃ h₁ h₃ ↦ ?_⟩
   obtain ⟨s₂, h₂⟩ := exists_hom_of_toScheme (z ≫ a₂) (by
@@ -171,12 +173,12 @@ of sheaves into an isomorphism of the site. Nothing is assumed of `U`. -/
 theorem exists_gluingIso_of_isPullback_chart (sq : IsPullback q ((fppfYoneda B S hS).map p) u c)
     (hcc : (fppfYoneda B S hS).map (pullback.fst f f) ≫ c =
       (fppfYoneda B S hS).map (pullback.snd f f) ≫ c) :
-    ∃ θ : pullback p (pullback.fst f f) ≅ pullback (pullback.snd f f) p,
+    ∃ θ : Limits.pullback p (pullback.fst f f) ≅ Limits.pullback (pullback.snd f f) p,
       θ.hom ≫ pullback.fst (pullback.snd f f) p = pullback.snd p (pullback.fst f f) ∧
       (fppfYoneda B S hS).map (θ.hom ≫ pullback.snd (pullback.snd f f) p) ≫ q =
         (fppfYoneda B S hS).map (pullback.fst p (pullback.fst f f)) ≫ q := by
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  have _ := Sheaf.preservesFiniteLimits_sheafifiedYoneda (BigFppfOver.topology B S hS)
+  have _ := CategoryTheory.Sheaf.preservesFiniteLimits_sheafifiedYoneda (BigFppfOver.topology B S hS)
   have sqQ : IsPullback ((fppfYoneda B S hS).map (pullback.fst p (pullback.fst f f)) ≫ q)
       ((fppfYoneda B S hS).map (pullback.snd p (pullback.fst f f))) u
       ((fppfYoneda B S hS).map (pullback.fst f f) ≫ c) :=
@@ -214,26 +216,26 @@ algebraic space `U` (Stacks 023Q, read through
 `AlgebraicGeometry.FormalSpace.isSheaf_fpqc_of_isAffineFormalAlgebraicSpace`); composing with `u`
 gives `x`. -/
 theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
-    (hfs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hff : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hfq : QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
+    (hfs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfq : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
     {X U : FppfSheaf B S hS} (hU : IsAffineFormalAlgebraicSpace B S hS U) (u : U ⟶ X)
     {c : (fppfYoneda B S hS).obj T' ⟶ X}
     (hcc : (fppfYoneda B S hS).map (pullback.fst f f) ≫ c =
       (fppfYoneda B S hS).map (pullback.snd f f) ≫ c)
     {V : BigFppfOver B S hS} {p : V ⟶ T'} {q : (fppfYoneda B S hS).obj V ⟶ U}
     (sq : IsPullback q ((fppfYoneda B S hS).map p) u c)
-    (hpe : Etale ((BigFppfOver.toScheme B S hS).map p))
+    (hpe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
     (hps : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p)) :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ T) (x : (fppfYoneda B S hS).obj W ⟶ X),
-      Etale ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) ∧
       (fppfYoneda B S hS).map (pullback.snd f w) ≫ x =
         (fppfYoneda B S hS).map (pullback.fst f w) ≫ c ∧
       (BigFppfOver.toScheme B S hS).map f '' Set.range ((BigFppfOver.toScheme B S hS).map p) ⊆
         Set.range ((BigFppfOver.toScheme B S hS).map w) := by
   classical
   have _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  have _ := Sheaf.preservesFiniteLimits_sheafifiedYoneda (BigFppfOver.topology B S hS)
+  have _ := CategoryTheory.Sheaf.preservesFiniteLimits_sheafifiedYoneda (BigFppfOver.topology B S hS)
   have := hfs
   have := hff
   have := hfq
@@ -416,9 +418,9 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
       ((BigFppfOver.toScheme B S hS).map f) w₀ := by
     rw [← hwmap]
     exact (IsPullback.of_hasPullback f w).map (BigFppfOver.toScheme B S hS)
-  let e : (BigFppfOver.toScheme B S hS).obj (pullback f w) ≅
-      pullback ((BigFppfOver.toScheme B S hS).map f) w₀ := hPB.isoPullback
-  let β : (BigFppfOver.toScheme B S hS).obj (pullback f w) ≅
+  let e : (BigFppfOver.toScheme B S hS).obj (Limits.pullback f w) ≅
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map f) w₀ := hPB.isoPullback
+  let β : (BigFppfOver.toScheme B S hS).obj (Limits.pullback f w) ≅
       (BigFppfOver.toScheme B S hS).obj V := e ≪≫ α₀
   have hβeq : β.hom = e.hom ≫ α₀.hom := rfl
   have hβ : β.hom ≫ (BigFppfOver.toScheme B S hS).map p =
@@ -427,18 +429,18 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
     change e.hom ≫ α₀.hom ≫ D.over.hom = _
     rw [hα₀]
     exact hPB.isoPullback_hom_fst
-  let βS : (pullback f w).left ≅ V.left := B.inclusion.preimageIso β
+  let βS : (Limits.pullback f w).left ≅ V.left := B.inclusion.preimageIso β
   have hβS : B.inclusion.map βS.hom = β.hom := B.inclusion.map_preimage _
   have hleft : βS.hom ≫ p.left = (pullback.fst f w).left :=
     B.inclusion.map_injective (by rwa [Functor.map_comp, hβS])
-  let α : pullback f w ≅ V := Over.isoMk βS (by
+  let α : Limits.pullback f w ≅ V := Over.isoMk βS (by
     rw [← Over.w p, ← Category.assoc, hleft, Over.w])
   have hαmap : (BigFppfOver.toScheme B S hS).map α.hom = β.hom := hβS
   have hαp : α.hom ≫ p = pullback.fst f w :=
     (BigFppfOver.toScheme B S hS).map_injective (by rwa [Functor.map_comp, hαmap])
   -- the invariance of `T' ×_T W ≅ V ⟶ U`, read in the site
-  set k : pullback f w ⟶ W := pullback.snd f w with hk
-  set m : pullback ((BigFppfOver.toScheme B S hS).map f) w₀ ⟶ W₀ :=
+  set k : Limits.pullback f w ⟶ W := pullback.snd f w with hk
+  set m : Limits.pullback ((BigFppfOver.toScheme B S hS).map f) w₀ ⟶ W₀ :=
     pullback.snd ((BigFppfOver.toScheme B S hS).map f) w₀ with hm
   have hek : e.hom ≫ m = (BigFppfOver.toScheme B S hS).map k := hPB.isoPullback_hom_snd
   have hkk : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.fst k k))
@@ -450,14 +452,14 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
       ((BigFppfOver.toScheme B S hS).map (pullback.snd k k) ≫ e.hom) m m :=
     hkk.of_iso (Iso.refl _) e e (Iso.refl _) (by simp) (by simp)
       (by simpa using hek.symm) (by simpa using hek.symm)
-  let d : (BigFppfOver.toScheme B S hS).obj (pullback k k) ≅ pullback m m := hmm.isoPullback
+  let d : (BigFppfOver.toScheme B S hS).obj (Limits.pullback k k) ≅ Limits.pullback m m := hmm.isoPullback
   have hd₁ : d.hom ≫ pullback.fst m m =
       (BigFppfOver.toScheme B S hS).map (pullback.fst k k) ≫ e.hom := hmm.isoPullback_hom_fst
   have hd₂ : d.hom ≫ pullback.snd m m =
       (BigFppfOver.toScheme B S hS).map (pullback.snd k k) ≫ e.hom := hmm.isoPullback_hom_snd
   have hqinv : (fppfYoneda B S hS).map (pullback.snd k k ≫ α.hom) ≫ q =
       (fppfYoneda B S hS).map (pullback.fst k k ≫ α.hom) ≫ q := by
-    refine hrel.2 (pullback k k) d.hom _ _ ?_ ?_
+    refine hrel.2 (Limits.pullback k k) d.hom _ _ ?_ ?_
     · rw [Functor.map_comp, hαmap, hβeq, ← Category.assoc, ← hd₂, Category.assoc]
     · rw [Functor.map_comp, hαmap, hβeq, ← Category.assoc, ← hd₁, Category.assoc]
   -- `k` is surjective, flat and quasi-compact, so `U` satisfies the sheaf condition for it
@@ -465,29 +467,29 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
       ((BigFppfOver.toScheme B S hS).map k) ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map w) :=
     (IsPullback.of_hasPullback f w).map (BigFppfOver.toScheme B S hS)
-  have hbc : ∀ {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange],
+  have hbc : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange],
       P ((BigFppfOver.toScheme B S hS).map f) → P ((BigFppfOver.toScheme B S hS).map k) :=
     fun h ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq h
-  have : Surjective ((BigFppfOver.toScheme B S hS).map k) := hbc hfs
-  have : Flat ((BigFppfOver.toScheme B S hS).map k) := hbc hff
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map k) := hbc hfq
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map k) := hbc hfs
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k) := hbc hff
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map k) := hbc hfq
   have hR : Presieve.singleton k ∈
-      Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) W := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) W := by
     rw [Precoverage.mem_comap_iff, ← Presieve.ofArrows_pUnit.{0}, Presieve.map_ofArrows,
       Presieve.ofArrows_pUnit]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _
   have hUk : Presieve.IsSheafFor U.obj (Presieve.singleton k) :=
     (Presieve.isSheafFor_iff_generate _).2
       (((isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_fpqc_of_isAffineFormalAlgebraicSpace hU)) _
         (Precoverage.generate_mem_toGrothendieck hR))
   -- the descent of `T' ×_T W ≅ V ⟶ U` along `k`, Stacks 023Q
-  set b' : (fppfYoneda B S hS).obj (pullback f w) ⟶ U :=
+  set b' : (fppfYoneda B S hS).obj (Limits.pullback f w) ⟶ U :=
     (fppfYoneda B S hS).map α.hom ≫ q with hb'
   obtain ⟨t, ht, -⟩ := Presieve.isSheafFor_singleton.mp hUk
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) b') fun {Z} p₁ p₂ hp ↦ by
-      rw [← Sheaf.sectionEquiv_map_comp, ← Sheaf.sectionEquiv_map_comp]
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) b') fun {Z} p₁ p₂ hp ↦ by
+      rw [← CategoryTheory.Sheaf.sectionEquiv_map_comp, ← CategoryTheory.Sheaf.sectionEquiv_map_comp]
       congr 1
-      obtain ⟨l, hl₁, hl₂⟩ : ∃ l : Z ⟶ pullback k k,
+      obtain ⟨l, hl₁, hl₂⟩ : ∃ l : Z ⟶ Limits.pullback k k,
           l ≫ pullback.fst k k = p₁ ∧ l ≫ pullback.snd k k = p₂ :=
         ⟨pullback.lift p₁ p₂ hp, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
       have h := congrArg ((fppfYoneda B S hS).map l ≫ ·) hqinv
@@ -495,22 +497,22 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
       simp only [Functor.map_comp, Category.assoc] at h ⊢
       exact h.symm
   set b : (fppfYoneda B S hS).obj W ⟶ U :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t with hbdef
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm t with hbdef
   have hb : (fppfYoneda B S hS).map k ≫ b = b' := by
-    refine (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
-    rw [Sheaf.sectionEquiv_map_comp, hbdef, Equiv.apply_symm_apply, ht]
+    refine (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
+    rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, hbdef, Equiv.apply_symm_apply, ht]
   refine ⟨W, w, b ≫ u, ?_, ?_, ?_⟩
   · -- étaleness descends along `f`, Stacks 02VN
-    have : IsZariskiLocalAtTarget (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
-    have hfstet : Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst f w)) := by
+    have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+    have hfstet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst f w)) := by
       rw [← hαp, Functor.map_comp]
       infer_instance
-    have hQf : (@Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u})
+    have hQf : (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
         ((BigFppfOver.toScheme B S hS).map f) := ⟨⟨hfs, hff⟩, hfq⟩
     exact MorphismProperty.of_isPullback_of_descendsAlong
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-      (Q := (@Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       hsq hQf hfstet
   · rw [← Category.assoc, hb, hb', Category.assoc, sq.w, ← Category.assoc, ← Functor.map_comp,
       hαp]
@@ -518,11 +520,12 @@ theorem exists_descended_section_of_chart {T T' : BigFppfOver B S hS} (f : T' �
     refine ⟨(BigFppfOver.toScheme B S hS).map k ((BigFppfOver.toScheme B S hS).map α.inv v), ?_⟩
     have hv : (BigFppfOver.toScheme B S hS).map (pullback.fst f w)
         ((BigFppfOver.toScheme B S hS).map α.inv v) = (BigFppfOver.toScheme B S hS).map p v := by
-      rw [← hαp, ← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc,
+      rw [← hαp, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc,
         Iso.inv_hom_id, Category.id_comp]
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← pullback.condition, Functor.map_comp,
-      Scheme.Hom.comp_apply, hv]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← pullback.condition, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hv]
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

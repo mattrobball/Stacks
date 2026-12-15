@@ -126,10 +126,11 @@ right-hand side.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf AlgebraicGeometry Opposite PresheafOfModules
-  TopologicalSpace Stacks.SheafOfModules.PushforwardSheafification
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+  _root_.TopologicalSpace Stacks.SheafOfModules.PushforwardSheafification
 open Stacks.Cohomology.HigherDirectImage (restrictToOpen)
 
 universe w v u v' u'
@@ -151,6 +152,7 @@ theorem hom_app_congr_fun {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### The multiplication of a pushed-forward sheaf of graded algebras, at a variable site -/
 
@@ -172,9 +174,9 @@ produces a graded algebra over
 product — hence `SheafOfModules.GradedAlgebra.mulPresheaf` — needs a sheaf of commutative rings;
 this is the ascription that reconciles the two, made once and abstractly. See the implementation
 notes for what happens when it is made at each use instead. -/
-abbrev pushforwardCommAlg (A : GradedAlgebra.{w, w} (toRingCat Jt Osharp)) :
+abbrev pushforwardCommAlg (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp)) :
     GradedAlgebra.{w, w}
-      (toRingCat Js (Stacks.SheafOfModules.pushforwardCommRingSheaf Js G (Osharp := Osharp))) :=
+      (CategoryTheory.Sheaf.toRingCat Js (Stacks.SheafOfModules.pushforwardCommRingSheaf Js G (Osharp := Osharp))) :=
   GradedAlgebra.pushforwardAlg.{w, w} Js G A
 
 /-- **The bilinear multiplication of a pushed-forward sheaf of graded algebras, on an arbitrary
@@ -187,9 +189,9 @@ the 664,347 the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Modules.TensorOpenSubspaceMulCrossing` record for the same
 identification written out at an open subspace. Everything else in this file is two applications
 of this one lemma. -/
-theorem mulPresheaf_pushforwardAlg_app (A : GradedAlgebra.{w, w} (toRingCat Jt Osharp))
+theorem mulPresheaf_pushforwardAlg_app (A : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Jt Osharp))
     (i j : ℤ) (V : Csᵒᵖ)
-    (z : (tensorObj ((pushforwardCommAlg Js G A).piece i).val
+    (z : (Stacks.PresheafOfModules.tensorObj ((pushforwardCommAlg Js G A).piece i).val
       ((pushforwardCommAlg Js G A).piece j).val).obj V) :
     PresheafOfModules.Hom.app (mulPresheaf (pushforwardCommAlg Js G A) i j) V z =
       PresheafOfModules.Hom.app (mulPresheaf A i j) (G.op.obj V) z :=
@@ -212,7 +214,7 @@ variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
 `CategoryTheory.Over.forget`, which is the functor of sites
 `SheafOfModules.GradedAlgebra.over` is the pushforward along. -/
 theorem mulPresheaf_over_app (W : (Over U)ᵒᵖ)
-    (y : (tensorObj (O := (X.sheaf.over U).obj)
+    (y : (Stacks.PresheafOfModules.tensorObj (O := (X.sheaf.over U).obj)
       ((A.over U).piece i).val ((A.over U).piece j).val).obj W) :
     PresheafOfModules.Hom.app (mulPresheaf (Osharp := X.sheaf.over U) (A.over U) i j) W y =
       PresheafOfModules.Hom.app (mulPresheaf A i j) (op W.unop.left) y :=
@@ -224,7 +226,7 @@ slice site.** This is `SheafOfModules.GradedAlgebra.mulPresheaf_pushforwardAlg_a
 `Stacks.SheafOfModules.openSubspaceSiteFunctor`, the outer of the two pushforwards
 `SheafOfModules.openSubspaceAlg` is built along. -/
 theorem mulPresheaf_openSubspacePushforward_app (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj
+    (z : (Stacks.PresheafOfModules.tensorObj
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
         (Osharp := X.sheaf.over U) (A.over U)).piece i).val
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
@@ -243,7 +245,7 @@ same open as the image of `V` under `U.isOpenEmbedding.functor` costs 20,569 hea
 and that is `SheafOfModules.GradedAlgebra.mulPresheaf_openSubspacePushforward_app_image`
 below. -/
 theorem mulPresheaf_openSubspacePushforward_app_siteFunctor (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj
+    (z : (Stacks.PresheafOfModules.tensorObj
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
         (Osharp := X.sheaf.over U) (A.over U)).piece i).val
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
@@ -269,7 +271,7 @@ time, and the content of each is
 `SheafOfModules.GradedAlgebra.mulPresheaf_pushforwardAlg_app`, a `rfl` proved once at a variable
 site. -/
 theorem mulPresheaf_openSubspacePushforward_app_image (V : (Opens ↥U)ᵒᵖ)
-    (z : (tensorObj
+    (z : (Stacks.PresheafOfModules.tensorObj
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
         (Osharp := X.sheaf.over U) (A.over U)).piece i).val
       ((pushforwardCommAlg (Opens.grothendieckTopology ↥U) (openSubspaceSiteFunctor U)
@@ -355,3 +357,4 @@ end RingedSpace
 end SheafOfModules
 
 end
+end Stacks

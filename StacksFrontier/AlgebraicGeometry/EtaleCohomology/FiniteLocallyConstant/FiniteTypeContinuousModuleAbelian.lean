@@ -99,7 +99,7 @@ namespace ModuleCat
 variable (R : Type u) [Ring R]
 
 /-- The zero module is finitely generated. -/
-instance containsZero_isFG : (ModuleCat.isFG.{w} R).ContainsZero where
+instance _root_.Stacks.ModuleCat.containsZero_isFG : (ModuleCat.isFG.{w} R).ContainsZero where
   exists_zero := by
     refine ⟨0, isZero_zero _, (ModuleCat.isFG_iff _).mpr ?_⟩
     have : Subsingleton ((0 : ModuleCat.{w} R) : Type w) :=
@@ -107,7 +107,7 @@ instance containsZero_isFG : (ModuleCat.isFG.{w} R).ContainsZero where
     infer_instance
 
 /-- Over a Noetherian ring a submodule of a finitely generated module is finitely generated. -/
-instance isClosedUnderSubobjects_isFG [IsNoetherianRing R] :
+instance _root_.Stacks.ModuleCat.isClosedUnderSubobjects_isFG [IsNoetherianRing R] :
     (ModuleCat.isFG.{w} R).IsClosedUnderSubobjects where
   prop_of_mono {X Y} f _ hY := by
     have hY' : Module.Finite R (Y : Type w) := hY
@@ -115,7 +115,7 @@ instance isClosedUnderSubobjects_isFG [IsNoetherianRing R] :
       (ModuleCat.Hom.hom f) ((ModuleCat.mono_iff_injective f).mp inferInstance))
 
 /-- A quotient of a finitely generated module is finitely generated. -/
-instance isClosedUnderQuotients_isFG : (ModuleCat.isFG.{w} R).IsClosedUnderQuotients where
+instance _root_.Stacks.ModuleCat.isClosedUnderQuotients_isFG : (ModuleCat.isFG.{w} R).IsClosedUnderQuotients where
   prop_of_epi {X Y} f _ hX := by
     have hX' : Module.Finite R (X : Type w) := hX
     exact (ModuleCat.isFG_iff Y).mpr (Module.Finite.of_surjective
@@ -123,7 +123,7 @@ instance isClosedUnderQuotients_isFG : (ModuleCat.isFG.{w} R).IsClosedUnderQuoti
 
 /-- A finite product of finitely generated modules is finitely generated: the product is the
 module of sections of the family, and `Module.Finite.pi` applies. -/
-instance isClosedUnderFiniteProducts_isFG :
+instance _root_.Stacks.ModuleCat.isClosedUnderFiniteProducts_isFG :
     (ModuleCat.isFG.{w} R).IsClosedUnderFiniteProducts where
   isClosedUnderLimitsOfShape J _ := ⟨by
     rintro X ⟨p⟩

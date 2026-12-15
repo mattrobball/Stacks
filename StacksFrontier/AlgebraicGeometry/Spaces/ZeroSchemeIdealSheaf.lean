@@ -87,9 +87,10 @@ advantage is that no sheafification has to be computed.  By
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
@@ -125,8 +126,9 @@ theorem Ideal.mem_map_span_range_dual {A C M : Type*} [CommRing A] [CommRing C]
   simpa using key
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
 
 /-! ### Base change of the evaluation ideal between affine charts -/
@@ -149,8 +151,8 @@ functionals; finite presentation of the sections over the larger chart and flatn
 restriction map are what that needs. -/
 theorem sectionEvaluationIdealAt_le_map {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
     (hbc : Function.Bijective (sectionsBaseChange L f))
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (hfp : Module.FinitePresentation (chartRing B S hS X.obj X.property U) (L.val.obj (op U))) :
     sectionEvaluationChartIdeal B S hS X L s V ≤
       Ideal.map (chartRestrict (hF := X.property) f) (sectionEvaluationChartIdeal B S hS X L
@@ -191,14 +193,14 @@ and the evaluation ideal has the same extension as the evaluation ideal in every
 `Ideal.eq_of_le_of_forall_map_le` identifies the two. -/
 theorem mem_sectionEvaluationIdealAt_of_sieve (hL : IsCartesianOnAffineCharts L)
     (hfp : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
       Module.FinitePresentation (chartRing B S hS X.obj X.property W) (L.val.obj (op W)))
     {V : SmallEtale B S hS X.obj}
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {T : Sieve V} (hT : T ∈ SmallEtale.topology B S hS X.obj V)
     (a : chartRing B S hS X.obj X.property V)
     (h : ∀ (W : SmallEtale B S hS X.obj) (g : W ⟶ V), T g →
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
       chartRestrict (hF := X.property) g a ∈ sectionEvaluationChartIdeal B S hS X L s W) :
     a ∈ sectionEvaluationChartIdeal B S hS X L s V := by
   classical
@@ -233,7 +235,7 @@ theorem mem_sectionEvaluationIdealAt_of_sieve (hL : IsCartesianOnAffineCharts L)
 def zeroSchemeIdealAt (U : (SmallEtale B S hS X.obj)ᵒᵖ) :
     Ideal (ToType ((structureRingSheaf B S hS X).obj.obj U)) where
   carrier := {a | ∀ (V : SmallEtale B S hS X.obj)
-    (_ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (g : U ⟶ op V),
     ((structureRingSheaf B S hS X).obj.map g).hom a ∈ sectionEvaluationIdealAt B S hS X L s V}
   add_mem' {a b} ha hb := fun V hV g => by
@@ -252,7 +254,7 @@ theorem mem_zeroSchemeIdealAt_iff (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (a : ToType ((structureRingSheaf B S hS X).obj.obj U)) :
     a ∈ zeroSchemeIdealAt B S hS X L s U ↔
       ∀ (V : SmallEtale B S hS X.obj)
-        (_ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+        (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
         (g : U ⟶ op V),
         ((structureRingSheaf B S hS X).obj.map g).hom a ∈
           sectionEvaluationIdealAt B S hS X L s V :=
@@ -273,7 +275,7 @@ theorem zeroSchemeIdealAt_map {U V : (SmallEtale B S hS X.obj)ᵒᵖ} (f : U ⟶
 `AlgebraicGeometry.Space.zeroSchemeIdealAt` is contained in the evaluation ideal: this is its
 defining condition read at the identity of the chart. -/
 theorem zeroSchemeIdealAt_le_sectionEvaluationIdealAt (W : SmallEtale B S hS X.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     zeroSchemeIdealAt B S hS X L s (op W) ≤ sectionEvaluationChartIdeal B S hS X L s W := by
   intro a ha
   have h := ha W hW (𝟙 (op W))
@@ -282,7 +284,7 @@ theorem zeroSchemeIdealAt_le_sectionEvaluationIdealAt (W : SmallEtale B S hS X.o
 
 variable (hL : IsCartesianOnAffineCharts L)
     (hfp : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
       Module.FinitePresentation (chartRing B S hS X.obj X.property W) (L.val.obj (op W)))
 
 include hL hfp in
@@ -318,7 +320,7 @@ include hL in
 containment is the condition at the identity of the chart, and the other is that the evaluation
 ideal restricts into the evaluation ideal between affine charts. -/
 theorem zeroSchemeIdealAt_eq_sectionEvaluationIdealAt (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     zeroSchemeIdealAt B S hS X L s (op U) = sectionEvaluationChartIdeal B S hS X L s U := by
   refine le_antisymm (zeroSchemeIdealAt_le_sectionEvaluationIdealAt B S hS X L s U hU)
     fun a ha V hV g => ?_
@@ -338,7 +340,7 @@ def zeroSchemeIdealSheaf : (SheafOfModules.unit (structureRingSheaf B S hS X)).S
 include hL hfp in
 /-- The sections of the sheaf of ideals over an affine étale chart are the evaluation ideal. -/
 theorem chartIdeal_zeroSchemeIdealSheaf (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     chartIdeal B S hS X (zeroSchemeIdealSheaf B S hS X L s hL hfp) U =
       sectionEvaluationChartIdeal B S hS X L s U :=
   zeroSchemeIdealAt_eq_sectionEvaluationIdealAt B S hS X L s hL U hU
@@ -360,7 +362,7 @@ include hL hfp in
 /-- **The sheaf of ideals of Stacks 0845 is quasi-coherent**, by the converse implication of
 Descent, Proposition 03DX(2). -/
 theorem isQuasicoherentOnSite_zeroSchemeIdealSheaf :
-    (zeroSchemeIdealSheaf B S hS X L s hL hfp).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (zeroSchemeIdealSheaf B S hS X L s hL hfp).toSheafOfModules) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_zeroSchemeIdealSheaf B S hS X L s hL hfp)
 
@@ -370,7 +372,7 @@ every affine étale chart.**  The sheaf of ideals of Stacks 0845 is quasi-cohere
 surjectivity half of Stacks 03MB cuts out a closed subspace by it. -/
 theorem exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isCartesian :
     ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U := by
   obtain ⟨Z, hZ⟩ := exists_definingIdealAt_eq_of_isQuasicoherentOnSite B S hS X _
     (isQuasicoherentOnSite_zeroSchemeIdealSheaf B S hS X L s hL hfp)
@@ -392,9 +394,9 @@ theorem exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property L) :
     ∃ Z : ClosedSubspaces B S hS X.obj, ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
       definingIdealAt B S hS X Z (op U) = sectionEvaluationIdealAt B S hS X L s U := by
-  have hqc : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertible B S hS X L hinv
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite L) := isQuasicoherentOnSite_of_isInvertible B S hS X L hinv
   exact exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isCartesian B S hS X L s
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property L hqc)
     (module_finitePresentation_sections_of_isFinitePresentationOnSite L hqc
@@ -404,3 +406,4 @@ theorem exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

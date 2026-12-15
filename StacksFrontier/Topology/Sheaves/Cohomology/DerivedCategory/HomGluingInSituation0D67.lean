@@ -46,7 +46,7 @@ models of modules on an open is fully faithful on unbounded derived categories.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 

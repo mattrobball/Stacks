@@ -56,7 +56,7 @@ the punctured spectrum `Spec A ∖ {𝔪}` of `A` is trivial. -/
 @[stacks 0F2H, sga "2 XI 3.13" "XI.3.13(i)"]
 theorem subsingleton_picardGroup_puncturedSpectrum (A : Type u) [CommRing A]
     [IsRegularLocalRing A] :
-    Subsingleton (Stacks.Divisors.puncturedSpectrum A).toScheme.picardGroup := by
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup (Stacks.Divisors.puncturedSpectrum A).toScheme) := by
   have : IsDomain A := IsRegularLocalRing.isDomain A
   have : UniqueFactorizationMonoid A := IsRegularLocalRing.uniqueFactorizationMonoid A
   exact subsingleton_picardGroup_open_spectrum A (Stacks.Divisors.puncturedSpectrum A)
@@ -68,12 +68,12 @@ theorem isTrivial_of_isInvertible_puncturedSpectrum (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (L : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatIsSheaf L) :
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum A).toScheme) L) :
     Stacks.SheafOfModules.IsTrivial
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatIsSheaf L := by
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Stacks.Divisors.puncturedSpectrum A).toScheme) L := by
   have := subsingleton_picardGroup_puncturedSpectrum A
-  exact (Scheme.picardClass_eq_zero_iff _ L hL).1 (Subsingleton.elim _ _)
+  exact (AlgebraicGeometry.Scheme.picardClass_eq_zero_iff _ L hL).1 (Subsingleton.elim _ _)
 
 end Stacks.PicardUFD
 

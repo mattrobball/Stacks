@@ -39,7 +39,7 @@ open CategoryTheory AlgebraicGeometry
 
 /-- **A unit component computed from one transpose**: if the transpose of `e⁻¹ : E ⟶ L P` is
 `i⁻¹ ≫ u`, then `i ≫ q ≫ η_Q = u ≫ R(e ≫ L q)` for every `q : P ⟶ Q`. -/
-theorem CategoryTheory.Adjunction.hom_comp_comp_unit_app_eq_of_homEquiv_inv {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.hom_comp_comp_unit_app_eq_of_homEquiv_inv {C D : Type*}
     [Category C] [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) {U P : C} {E : D}
     (i : U ≅ P) {Q : C} (q : P ⟶ Q) (u : U ⟶ R.obj E) (e : E ≅ L.obj P)
     (h : adj.homEquiv _ _ e.inv = i.inv ≫ u) :
@@ -56,7 +56,7 @@ open Stacks.SheafOfModules.ChangeOfRings Stacks.Sheaves.FinitePresentation
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -92,27 +92,27 @@ open Stacks.Sheaves.RingedToposModules Stacks.SheafOfModules.ChangeOfRings
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The pullback of a global section of an `𝒪_Y`-module, on the unit section**: for
 `f : X ⟶ Y` and `t : 𝒪_Y ⟶ N`, the composite `f⁻¹𝒪_Y = f⁻¹1 ⟶ f⁻¹N ⟶ f^*N` of `f⁻¹t` with the
 unit `c` of extension of scalars along `f♯` is `f♯` followed by `f^*t`
 (`AlgebraicGeometry.Space.modulePullbackGlobalSection`). -/
-theorem inverseImageModulesUnitIso_hom_comp_map_comp_extendScalarsFSharpAdjunction_unit
-    (f : X ⟶ Y) {N : Modules.{u, u} B S hS Y.obj Y.property}
-    (t : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶ N) :
-    (inverseImageModulesUnitIso (smallEtaleRingedToposModulesHom B S hS f)).hom ≫
-        (inverseImageModules (smallEtaleRingedToposModulesHom B S hS f).toToposHom
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O)).map t ≫
-        (extendScalarsFSharpAdjunction B S hS f).unit.app
-          ((inverseImageModules (smallEtaleRingedToposModulesHom B S hS f).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O)).obj N) =
-      unitToRestrictScalarsUnit (smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.inverseImageModulesUnitIso_hom_comp_map_comp_extendScalarsFSharpAdjunction_unit
+    (f : X ⟶ Y) {N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property}
+    (t : SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y) ⟶ N) :
+    (inverseImageModulesUnitIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f)).hom ≫
+        (inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).toToposHom
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)).map t ≫
+        (Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS f).unit.app
+          ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)).obj N) =
+      unitToRestrictScalarsUnit (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage ≫
         (SheafOfModules.restrictScalars
-          (smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage).map
-          (modulePullbackGlobalSection B S hS f t) :=
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f).fSharpInverseImage).map
+          (Stacks.AlgebraicGeometry.Space.modulePullbackGlobalSection B S hS f t) :=
   inverseImageModulesUnitIso_hom_comp_map_comp_fSharpAdjunction_unit
-    (smallEtaleRingedToposModulesHom B S hS f) t
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f) t
 
 end AlgebraicGeometry.Space

@@ -84,7 +84,7 @@ namespace Stacks.RelativeCech
 equalizers: the lift of the equalizer of the images is an equalizer. -/
 public lemma hasEqualizers_of_faithful_isFiberedInGroupoids
     {D E : Type*} [Category D] [Category E] (P : D ⥤ E) [P.Faithful]
-    (hP : P.IsFiberedInGroupoids) [HasEqualizers E] : HasEqualizers D := by
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) [HasEqualizers E] : HasEqualizers D := by
   have : ∀ {A B : D} {g h : A ⟶ B}, HasLimit (parallelPair g h) := by
     intro A B g h
     obtain ⟨y, e, he⟩ := hP.exists_lift (equalizer.ι (P.map g) (P.map h)) A rfl
@@ -273,7 +273,7 @@ private lemma hasPageInfinityAt_of_finite_page
     (E : CohomologicalSpectralSequence A r₀) (hr₀ : r₀ ≤ 1)
     (h : ∀ n : ℤ,
       {p : ℤ | ¬ IsZero ((E.page 1 hr₀).X (p, n - p))}.Finite)
-    (p q : ℤ) : E.HasPageInfinityAt (p, q) := by
+    (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E (p, q)) := by
   obtain ⟨b₀, hb₀⟩ := (h (p + q - 1)).bddBelow
   obtain ⟨b₁, hb₁⟩ := (h (p + q + 1)).bddAbove
   have hmem (n i j : ℤ) (hij : i + j = n) (hn : ¬ IsZero ((E.page 1 hr₀).X (i, j))) :
@@ -294,7 +294,7 @@ private lemma hasPageInfinityAt_of_finite_page
             by_contra hn
             have := hb₀ (hmem (p + q - 1) _ _ (by omega) hn)
             omega
-          exact (SpectralSequence.isZero_page_of_le E hr₀ _ hz r
+          exact (CategoryTheory.SpectralSequence.isZero_page_of_le E hr₀ _ hz r
             (by omega) (by omega)).eq_of_src _ _
         · exact (E.page r).shape _ _ hrel }
   · intro r hr
@@ -310,7 +310,7 @@ private lemma hasPageInfinityAt_of_finite_page
             by_contra hn
             have := hb₁ (hmem (p + q + 1) _ _ (by omega) hn)
             omega
-          exact (SpectralSequence.isZero_page_of_le E hr₀ _ hz r
+          exact (CategoryTheory.SpectralSequence.isZero_page_of_le E hr₀ _ hz r
             (by omega) (by omega)).eq_of_tgt _ _
         · exact (E.page r).shape _ _ hrel }
 
@@ -354,7 +354,7 @@ private lemma nonempty_cokernel_inf_iso_of_le_sup {C : Type*} [Category* C] [Abe
     rw [inf_comm U H]
     exact le_inf hHU inf_le_right
   obtain ⟨e⟩ := nonempty_cokernel_sup_iso U (D ⊓ U) H inf_le_right hHU'
-  exact ⟨e ≪≫ Subobject.cokernelOfLEIsoOfEq (sup_le_sup_right inf_le_right H) inf_le_right
+  exact ⟨e ≪≫ CategoryTheory.Subobject.cokernelOfLEIsoOfEq (sup_le_sup_right inf_le_right H) inf_le_right
     hstable rfl⟩
 
 private lemma homologyMap_filtration_ι_comp
@@ -365,7 +365,7 @@ private lemma homologyMap_filtration_ι_comp
       HomologicalComplex.homologyMap (N.filtration.ι.app (op p')) n := by
   rw [← HomologicalComplex.homologyMap_comp]
   congr 1
-  exact N.filtration.diagram_map_comp_ι_app (homOfLE hp).op
+  exact (CategoryTheory.Filtration.diagram_map_comp_ι_app N.filtration (homOfLE hp).op)
 
 private lemma imageSubobject_homologyMap_filtration_ι_le
     {A : Type*} [Category A] [Abelian A] (N : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ)
@@ -463,34 +463,34 @@ private lemma nonempty_pageInfinity_iso_stable
       IsZero ((N.filtration.obj (op p)).homology n))
     (hisoN : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       IsIso (HomologicalComplex.homologyMap (N.filtration.ι.app (op p)) n))
-    (p q : ℤ) (h₀ : (CochainComplex.filteredSpectralSequence N).HasPageInfinityAt (p, q))
-    (h₁ : ((CochainComplex.filteredSpectralSequence N).restrictPages 1
-      (by omega)).HasPageInfinityAt (p, q)) :
+    (p q : ℤ) (h₀ : (CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence N) (p, q)))
+    (h₁ : (CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.restrictPages (CochainComplex.filteredSpectralSequence N) 1
+      (by omega))) (p, q))) :
     let F := CochainComplex.filtrationSubobject N
     let n := p + q
-    Nonempty (((CochainComplex.filteredSpectralSequence N).restrictPages 1
-        (by omega)).pageInfinity (p, q) ≅
+    Nonempty ((CategoryTheory.SpectralSequence.pageInfinity ((CategoryTheory.SpectralSequence.restrictPages (CochainComplex.filteredSpectralSequence N) 1
+        (by omega))) (p, q)) ≅
       cokernel (Subobject.ofLE
         ((imageSubobject (N.X.d (n - 1) n) ⊓ F p n ⊔ F (p + 1) n) ⊓
           (kernelSubobject (N.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n))
         (kernelSubobject (N.X.d n (n + 1)) ⊓ F p n ⊔ F (p + 1) n) inf_le_right)) := by
   intro F n
   let E0 := CochainComplex.filteredSpectralSequence N
-  let E1 := E0.restrictPages 1 (by omega)
-  have : E0.HasPageInfinityAt (p, q) := h₀
-  have : E1.HasPageInfinityAt (p, q) := h₁
-  let R := max (E0.rMin (p, q)) (E1.rMin (p, q))
-  have hR0 : E0.rMin (p, q) ≤ R := le_max_left _ _
-  have hR1 : E1.rMin (p, q) ≤ R := le_max_right _ _
+  let E1 := (CategoryTheory.SpectralSequence.restrictPages E0 1 (by omega))
+  have : (CategoryTheory.SpectralSequence.HasPageInfinityAt E0 (p, q)) := h₀
+  have : (CategoryTheory.SpectralSequence.HasPageInfinityAt E1 (p, q)) := h₁
+  let R := max ((CategoryTheory.SpectralSequence.rMin E0 (p, q))) ((CategoryTheory.SpectralSequence.rMin E1 (p, q)))
+  have hR0 : (CategoryTheory.SpectralSequence.rMin E0 (p, q)) ≤ R := le_max_left _ _
+  have hR1 : (CategoryTheory.SpectralSequence.rMin E1 (p, q)) ≤ R := le_max_right _ _
   obtain ⟨b, hb⟩ := hzeroN (n + 1)
   obtain ⟨a, ha⟩ := hisoN n
   let S := max R (max (b - p) (p + 1 - a))
-  have hS0 : E0.rMin (p, q) ≤ S := le_trans hR0 (le_max_left _ _)
-  have hS1 : E1.rMin (p, q) ≤ S := le_trans hR1 (le_max_left _ _)
+  have hS0 : (CategoryTheory.SpectralSequence.rMin E0 (p, q)) ≤ S := le_trans hR0 (le_max_left _ _)
+  have hS1 : (CategoryTheory.SpectralSequence.rMin E1 (p, q)) ≤ S := le_trans hR1 (le_max_left _ _)
   have hSb : b ≤ p + S := by dsimp [S]; omega
   have hSa : p - S + 1 ≤ a := by dsimp [S]; omega
   have hSpos : 1 ≤ S := by
-    have h : 1 ≤ E1.rMin (p, q) := by simpa using E1.LE_rMin (p, q)
+    have h : 1 ≤ (CategoryTheory.SpectralSequence.rMin E1 (p, q)) := by simpa using (CategoryTheory.SpectralSequence.LE_rMin E1 (p, q))
     omega
   have : Mono (HomologicalComplex.homologyMap
       (N.filtration.ι.app (op (p + S))) (n + 1)) := (hb (p + S) hSb).mono _
@@ -504,10 +504,10 @@ private lemma nonempty_pageInfinity_iso_stable
         (FilteredComplexSpectralSequence.cycles N.X F S p n) inf_le_right) :=
     FilteredComplexSpectralSequence.eIso N.X F (CochainComplex.filtrationSubobject_antitone N)
       S p q n (by omega) rfl
-  have hpageEq : (E1.page R ((E1.LE_rMin (p, q)).trans hR1)).X (p, q) =
-      (E0.page R ((E0.LE_rMin (p, q)).trans hR0)).X (p, q) := rfl
-  exact ⟨E1.pageInfinityIso (p, q) R ≪≫ eqToIso hpageEq ≪≫
-    (E0.pageInfinityIso (p, q) R).symm ≪≫ E0.pageInfinityIso (p, q) S ≪≫ hEStable ≪≫
+  have hpageEq : (E1.page R (((CategoryTheory.SpectralSequence.LE_rMin E1 (p, q))).trans hR1)).X (p, q) =
+      (E0.page R (((CategoryTheory.SpectralSequence.LE_rMin E0 (p, q))).trans hR0)).X (p, q) := rfl
+  exact ⟨(CategoryTheory.SpectralSequence.pageInfinityIso E1 (p, q) R) ≪≫ eqToIso hpageEq ≪≫
+    ((CategoryTheory.SpectralSequence.pageInfinityIso E0 (p, q) R)).symm ≪≫ (CategoryTheory.SpectralSequence.pageInfinityIso E0 (p, q) S) ≪≫ hEStable ≪≫
       eStablePage⟩
 
 private lemma filteredSpectralSequence_abutsTo
@@ -518,7 +518,7 @@ private lemma filteredSpectralSequence_abutsTo
     (hisoN : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       IsIso (HomologicalComplex.homologyMap (N.filtration.ι.app (op p)) n)) :
     Stacks.RelativeLeray.AbutsTo
-      ((CochainComplex.filteredSpectralSequence N).restrictPages 1 (by omega))
+      ((CategoryTheory.SpectralSequence.restrictPages (CochainComplex.filteredSpectralSequence N) 1 (by omega)))
       (fun n => N.X.homology n) := by
   let F := CochainComplex.filtrationSubobject N
   let Z := FilteredComplexSpectralSequence.cycles N.X F
@@ -536,14 +536,14 @@ private lemma filteredSpectralSequence_abutsTo
     CochainComplex.isBounded_and_converges_of_eventually_isZero_of_eventually_isIso
       N F (fun _ _ => rfl) Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) FH
       (fun _ _ => rfl) E0 hE hzeroN hisoN
-  let E1 := E0.restrictPages 1 (by omega)
+  let E1 := (CategoryTheory.SpectralSequence.restrictPages E0 1 (by omega))
   have hpageFinite1 : ∀ n : ℤ,
       {p : ℤ | ¬ IsZero ((E1.page 1).X (p, n - p))}.Finite := hpageFinite
   have hFHanti : ∀ n p p' : ℤ, p ≤ p' → FH n p' ≤ FH n p := fun n _ _ hp =>
     imageSubobject_homologyMap_filtration_ι_le N hp n
-  have hInfinity0 (p q : ℤ) : E0.HasPageInfinityAt (p, q) :=
+  have hInfinity0 (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E0 (p, q)) :=
     hasPageInfinityAt_of_finite_page E0 (by omega) hpageFinite p q
-  have hInfinity1 (p q : ℤ) : E1.HasPageInfinityAt (p, q) :=
+  have hInfinity1 (p q : ℤ) : (CategoryTheory.SpectralSequence.HasPageInfinityAt E1 (p, q)) :=
     hasPageInfinityAt_of_finite_page E1 (by omega) hpageFinite1 p q
   refine ⟨hInfinity1, FH, hFHanti, hfinite, fun p q => ?_⟩
   let n := p + q
@@ -564,7 +564,7 @@ private lemma filteredSpectralSequence_abutsTo
   obtain ⟨eInfinity⟩ :=
     nonempty_pageInfinity_iso_stable N hzeroN hisoN p q (hInfinity0 p q) (hInfinity1 p q)
   exact ⟨eInfinity ≪≫ eStable ≪≫ (imagePrecompCokernelIso transition inclusion).symm ≪≫
-    Subobject.cokernelOfLEIsoOfEq hPQ (hFHanti n p (p + 1) (by omega)) hP' hQ'⟩
+    CategoryTheory.Subobject.cokernelOfLEIsoOfEq hPQ (hFHanti n p (p + 1) (by omega)) hP' hQ'⟩
 
 end FilteredAbutment
 
@@ -577,10 +577,10 @@ private lemma totalFiltration₁_eventually_isZero
     (K : HomologicalComplex₂ A (.up ℤ) (.up ℤ)) [K.HasTotal (.up ℤ)]
     (hK : ∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((K.X i).X j)) :
     ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-      IsZero ((K.totalFiltration₁.filtration.obj (op p)).homology n) := by
+      IsZero (((HomologicalComplex₂.totalFiltration₁ K).filtration.obj (op p)).homology n) := by
   intro n
   refine ⟨n + 1, fun p hp => ?_⟩
-  have he : K.totalProjector (fun i (_ : ℤ) => p ≤ i) n = 0 := by
+  have he : (HomologicalComplex₂.totalProjector K (fun i (_ : ℤ) => p ≤ i) n) = 0 := by
     apply HomologicalComplex₂.total.hom_ext
     intro i j hij
     rw [HomologicalComplex₂.ι_totalProjector, comp_zero]
@@ -588,7 +588,7 @@ private lemma totalFiltration₁_eventually_isZero
     · exact (hK i j (Or.inr (by change i + j = n at hij; omega))).eq_of_src _ _
     · rfl
   apply ShortComplex.isZero_homology_of_isZero_X₂
-  change IsZero (imageSubobject (K.totalProjector (fun i (_ : ℤ) => p ≤ i) n) : A)
+  change IsZero (imageSubobject ((HomologicalComplex₂.totalProjector K (fun i (_ : ℤ) => p ≤ i) n)) : A)
   exact IsZero.of_mono_eq_zero _
     (zero_of_epi_comp _ ((imageSubobject_arrow_comp _).trans he))
 
@@ -597,23 +597,23 @@ private lemma totalFiltration₁_eventually_isIso
     (K : HomologicalComplex₂ A (.up ℤ) (.up ℤ)) [K.HasTotal (.up ℤ)]
     (hK : ∀ i j : ℤ, i < 0 ∨ j < 0 → IsZero ((K.X i).X j)) :
     ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
-      IsIso (HomologicalComplex.homologyMap (K.totalFiltration₁.filtration.ι.app (op p)) n) := by
+      IsIso (HomologicalComplex.homologyMap ((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (op p)) n) := by
   intro n
   refine ⟨0, fun p hp => ?_⟩
-  have hi (m : ℤ) : IsIso ((K.totalFiltration₁.filtration.ι.app (op p)).f m) := by
-    have he : K.totalProjector (fun i (_ : ℤ) => p ≤ i) m = 𝟙 _ := by
+  have hi (m : ℤ) : IsIso (((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (op p)).f m) := by
+    have he : (HomologicalComplex₂.totalProjector K (fun i (_ : ℤ) => p ≤ i) m) = 𝟙 _ := by
       apply HomologicalComplex₂.total.hom_ext
       intro i j hij
       rw [HomologicalComplex₂.ι_totalProjector, Category.comp_id]
       split_ifs with hi
       · rfl
       · exact (hK i j (Or.inl (by omega))).eq_of_src _ _
-    change IsIso (imageSubobject (K.totalProjector (fun i (_ : ℤ) => p ≤ i) m)).arrow
-    have : Epi (imageSubobject (K.totalProjector (fun i (_ : ℤ) => p ≤ i) m)).arrow :=
+    change IsIso (imageSubobject ((HomologicalComplex₂.totalProjector K (fun i (_ : ℤ) => p ≤ i) m))).arrow
+    have : Epi (imageSubobject ((HomologicalComplex₂.totalProjector K (fun i (_ : ℤ) => p ≤ i) m))).arrow :=
       epi_of_epi_fac ((imageSubobject_arrow_comp _).trans he)
     exact isIso_of_mono_of_epi _
   have := HomologicalComplex.Hom.isIso_of_components
-    (K.totalFiltration₁.filtration.ι.app (op p))
+    ((HomologicalComplex₂.totalFiltration₁ K).filtration.ι.app (op p))
   infer_instance
 
 private lemma exists_firstQuadrant_doubleComplex_spectralSequence
@@ -624,7 +624,7 @@ private lemma exists_firstQuadrant_doubleComplex_spectralSequence
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ (K.X p).homology q)) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
       Stacks.RelativeLeray.AbutsTo E (fun n => (K.total (.up ℤ)).homology n) := by
-  let T := K.totalFiltration₁
+  let T := (HomologicalComplex₂.totalFiltration₁ K)
   let F := CochainComplex.filtrationSubobject T
   let Z := FilteredComplexSpectralSequence.cycles T.X F
   let D := FilteredComplexSpectralSequence.boundaries T.X F
@@ -646,9 +646,9 @@ private lemma exists_firstQuadrant_doubleComplex_spectralSequence
     rw [FilteredComplexSpectralSequence.spectralSequence_d,
       FilteredComplexSpectralSequence.eIso_inv_rfl, Category.id_comp,
       ← Category.assoc, FilteredComplexSpectralSequence.π_comp_pageMap, Category.assoc]
-  obtain ⟨_, ⟨β, _⟩, _⟩ := K.exists_iso_pages_totalFiltration₁ F (fun _ _ => rfl)
-    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ
-  exact ⟨E.restrictPages 1 (by omega), fun p q => ⟨β p q⟩,
+  obtain ⟨_, ⟨β, _⟩, _⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₁ K F (fun _ _ => rfl)
+    Z (fun _ _ _ => rfl) D (fun _ _ _ => rfl) E e hδ)
+  exact ⟨(CategoryTheory.SpectralSequence.restrictPages E 1 (by omega)), fun p q => ⟨β p q⟩,
     fun p q hpq => (β p q).isZero_iff.mpr
       (ShortComplex.isZero_homology_of_isZero_X₂ _ (hK p q hpq)),
     filteredSpectralSequence_abutsTo T

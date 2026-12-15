@@ -62,11 +62,13 @@ applies. The identification sends a quadruple `(c, (x, y, χ), (ξ₁, ξ₂))` 
 * [Stacks Project, Tag 04Z7](https://stacks.math.columbia.edu/tag/04Z7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -154,7 +156,7 @@ second component. -/
 /-- The filler of the square of relative diagonals: on an object `x` of `C'` both `Δ_p (a x)`
 and `(a ×_α a) (Δ_u x)` are the triple `(a x, a x, 𝟙)`. -/
 def diagonalSquareFiller : a ⋙ diagonal p ≅ diagonal u ⋙ mapDiagonal a u p b α :=
-  NatIso.ofComponents (fun _ => mkIso (Iso.refl _) (Iso.refl _) (by simp))
+  NatIso.ofComponents (fun _ => CategoricalPullback.mkIso (Iso.refl _) (Iso.refl _) (by simp))
     (fun _ => by apply CategoricalPullback.hom_ext <;> simp)
 
 /-- The first component of the filler of the square of relative diagonals at `x` is the
@@ -181,13 +183,13 @@ def diagonalComparison : C' ⥤ (diagonal p) ⊡ (mapDiagonal a u p b α) :=
 /-- The first component of the compatibility condition on a morphism of the target of `B`. -/
 lemma diagonalTarget_fst_eq {t t' : (diagonal p) ⊡ (mapDiagonal a u p b α)} (m : t ⟶ t') :
     m.fst ≫ t'.iso.hom.fst = t.iso.hom.fst ≫ a.map m.snd.fst := by
-  simpa only [comp_fst, diagonal_map_fst, mapDiagonal_map_fst] using
+  simpa only [CategoricalPullback.comp_fst, diagonal_map_fst, mapDiagonal_map_fst] using
     congrArg CategoricalPullback.Hom.fst m.w
 
 /-- The second component of the compatibility condition on a morphism of the target of `B`. -/
 lemma diagonalTarget_snd_eq {t t' : (diagonal p) ⊡ (mapDiagonal a u p b α)} (m : t ⟶ t') :
     m.fst ≫ t'.iso.hom.snd = t.iso.hom.snd ≫ a.map m.snd.snd := by
-  simpa only [comp_snd, diagonal_map_snd, mapDiagonal_map_snd] using
+  simpa only [CategoricalPullback.comp_snd, diagonal_map_snd, mapDiagonal_map_snd] using
     congrArg CategoricalPullback.Hom.snd m.w
 
 /-- The compatibility condition on the filler of an object of the target of `B`, written out. -/
@@ -212,7 +214,7 @@ target of `B`: the pair `(ξ₁⁻¹ ≫ ξ₂, χ)`, read as an isomorphism `A 
 noncomputable def diagonalTargetIso (t : (diagonal p) ⊡ (mapDiagonal a u p b α)) :
     (squareComparison a u p b α).obj t.snd.fst ≅
       (squareComparison a u p b α).obj t.snd.snd :=
-  mkIso ((asIso t.iso.hom.fst).symm ≪≫ asIso t.iso.hom.snd) t.snd.iso
+  CategoricalPullback.mkIso ((asIso t.iso.hom.fst).symm ≪≫ asIso t.iso.hom.snd) t.snd.iso
     (diagonalTarget_w a u p b α t)
 
 /-- The first component of `diagonalTargetIso` at `(c, (x, y, χ), (ξ₁, ξ₂))` is `ξ₁⁻¹ ≫ ξ₂`. -/
@@ -247,9 +249,9 @@ noncomputable def diagonalTargetToPullback :
       snd := m.snd.snd
       w := by
         apply CategoricalPullback.hom_ext
-        · simpa only [comp_fst, squareComparison_map_fst, diagonalTargetIso_hom_fst] using
+        · simpa only [CategoricalPullback.comp_fst, squareComparison_map_fst, diagonalTargetIso_hom_fst] using
             diagonalTarget_map_fst a u p b α m
-        · simpa only [comp_snd, squareComparison_map_snd, diagonalTargetIso_hom_snd] using
+        · simpa only [CategoricalPullback.comp_snd, squareComparison_map_snd, diagonalTargetIso_hom_snd] using
             m.snd.w }
   map_id t := by apply CategoricalPullback.hom_ext <;> simp
   map_comp f g := by apply CategoricalPullback.hom_ext <;> simp
@@ -285,14 +287,14 @@ second component of the second component of `m`. -/
 lemma squarePullback_fst_eq
     {s s' : (squareComparison a u p b α) ⊡ (squareComparison a u p b α)} (m : s ⟶ s') :
     a.map m.fst ≫ s'.iso.hom.fst = s.iso.hom.fst ≫ a.map m.snd := by
-  simpa only [comp_fst, squareComparison_map_fst] using
+  simpa only [CategoricalPullback.comp_fst, squareComparison_map_fst] using
     congrArg CategoricalPullback.Hom.fst m.w
 
 /-- The second component of the compatibility condition on a morphism of `C' ×_{A} C'`. -/
 lemma squarePullback_snd_eq
     {s s' : (squareComparison a u p b α) ⊡ (squareComparison a u p b α)} (m : s ⟶ s') :
     u.map m.fst ≫ s'.iso.hom.snd = s.iso.hom.snd ≫ u.map m.snd := by
-  simpa only [comp_snd, squareComparison_map_snd] using
+  simpa only [CategoricalPullback.comp_snd, squareComparison_map_snd] using
     congrArg CategoricalPullback.Hom.snd m.w
 
 /-- The filler of an object of `C' ×_{A} C'`, read in `D`. -/
@@ -310,14 +312,14 @@ lemma squarePullback_iso_w
 def squarePullbackSndIso
     (s : (squareComparison a u p b α) ⊡ (squareComparison a u p b α)) :
     u.obj s.fst ≅ u.obj s.snd :=
-  Iso.mk s.iso.hom.snd s.iso.inv.snd (by simp [← comp_snd]) (by simp [← comp_snd])
+  Iso.mk s.iso.hom.snd s.iso.inv.snd (by simp [← CategoricalPullback.comp_snd]) (by simp [← CategoricalPullback.comp_snd])
 
 /-- The structural isomorphism `a x ≅ a y` underlying an object `(x, y, (ψ₁, ψ₂))` of
 `C' ×_{A} C'`. -/
 def squarePullbackFstIso
     (s : (squareComparison a u p b α) ⊡ (squareComparison a u p b α)) :
     a.obj s.fst ≅ a.obj s.snd :=
-  Iso.mk s.iso.hom.fst s.iso.inv.fst (by simp [← comp_fst]) (by simp [← comp_fst])
+  Iso.mk s.iso.hom.fst s.iso.inv.fst (by simp [← CategoricalPullback.comp_fst]) (by simp [← CategoricalPullback.comp_fst])
 
 /-- The quasi-inverse of `CategoryTheory.Limits.CategoricalPullback.diagonalTargetToPullback`:
 the triple `(x, y, (ψ₁, ψ₂))` goes to the quadruple `(a x, (x, y, ψ₂), (𝟙, ψ₁))`. -/
@@ -328,7 +330,7 @@ def pullbackToDiagonalTarget :
   obj s :=
     { fst := a.obj s.fst
       snd := { fst := s.fst, snd := s.snd, iso := squarePullbackSndIso a u p b α s }
-      iso := mkIso (Iso.refl _) (squarePullbackFstIso a u p b α s) (by
+      iso := CategoricalPullback.mkIso (Iso.refl _) (squarePullbackFstIso a u p b α s) (by
         simp only [mapDiagonal_obj_iso, squarePullbackSndIso, squarePullbackFstIso,
           diagonal_obj_iso, Iso.trans_hom, Iso.symm_hom, Iso.refl_hom, Functor.map_id,
           Functor.mapIso_hom, Category.id_comp]
@@ -344,7 +346,7 @@ def pullbackToDiagonalTarget :
       w := by
         apply CategoricalPullback.hom_ext
         · simp
-        · simpa only [comp_snd, diagonal_map_snd, mapDiagonal_map_snd, mkIso_hom_snd,
+        · simpa only [CategoricalPullback.comp_snd, diagonal_map_snd, mapDiagonal_map_snd, CategoricalPullback.mkIso_hom_snd,
             squarePullbackFstIso] using squarePullback_fst_eq a u p b α m }
   map_id s := by
     apply CategoricalPullback.hom_ext
@@ -426,13 +428,13 @@ noncomputable def diagonalTargetUnitIso :
     𝟭 ((diagonal p) ⊡ (mapDiagonal a u p b α)) ≅
       diagonalTargetToPullback a u p b α ⋙ pullbackToDiagonalTarget a u p b α :=
   NatIso.ofComponents
-    (fun t => mkIso (asIso t.iso.hom.fst)
-      (mkIso (Iso.refl _) (Iso.refl _) (by simp)) (by
+    (fun t => CategoricalPullback.mkIso (asIso t.iso.hom.fst)
+      (CategoricalPullback.mkIso (Iso.refl _) (Iso.refl _) (by simp)) (by
         apply CategoricalPullback.hom_ext <;> simp))
     (fun {t t'} m => by
       apply CategoricalPullback.hom_ext
-      · simpa only [Functor.id_map, comp_fst, asIso_hom, Functor.comp_map,
-          diagonalTargetToPullback_map_fst, pullbackToDiagonalTarget_map_fst, mkIso_hom_fst]
+      · simpa only [Functor.id_map, CategoricalPullback.comp_fst, asIso_hom, Functor.comp_map,
+          diagonalTargetToPullback_map_fst, pullbackToDiagonalTarget_map_fst, CategoricalPullback.mkIso_hom_fst]
           using diagonalTarget_fst_eq a u p b α m
       · apply CategoricalPullback.hom_ext <;> simp)
 
@@ -443,7 +445,7 @@ noncomputable def diagonalTargetCounitIso :
     pullbackToDiagonalTarget a u p b α ⋙ diagonalTargetToPullback a u p b α ≅
       𝟭 ((squareComparison a u p b α) ⊡ (squareComparison a u p b α)) :=
   NatIso.ofComponents
-    (fun _ => mkIso (Iso.refl _) (Iso.refl _) (by
+    (fun _ => CategoricalPullback.mkIso (Iso.refl _) (Iso.refl _) (by
       apply CategoricalPullback.hom_ext <;> simp))
     (fun _ => by apply CategoricalPullback.hom_ext <;> simp)
 
@@ -463,7 +465,7 @@ noncomputable def diagonalComparisonIso :
     diagonalComparison a u p b α ⋙ diagonalTargetToPullback a u p b α ≅
       diagonal (squareComparison a u p b α) :=
   NatIso.ofComponents
-    (fun _ => mkIso (Iso.refl _) (Iso.refl _) (by
+    (fun _ => CategoricalPullback.mkIso (Iso.refl _) (Iso.refl _) (by
       apply CategoricalPullback.hom_ext <;> simp [diagonalComparison]))
     (fun _ => by apply CategoricalPullback.hom_ext <;> simp [diagonalComparison])
 
@@ -500,3 +502,4 @@ theorem fullyFaithful_squareComparison_iff [IsGroupoid C] [IsGroupoid D'] :
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

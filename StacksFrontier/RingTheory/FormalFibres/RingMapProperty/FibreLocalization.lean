@@ -32,6 +32,7 @@ public import StacksFrontier.RingTheory.AdicCompletion.QuasiFinite
 public import StacksFrontier.RingTheory.GeometricallyRegular.Defs
 public import StacksFrontier.RingTheory.Kaehler.SmoothRingMapsInTheNoetherianCase
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -322,7 +323,7 @@ end Pointwise
 
 section SourceLocalization
 
-open Algebra
+open _root_.Algebra _root_.TensorProduct.Algebra
 
 variable {R T S : Type*} [CommRing R] [CommRing T] [CommRing S]
   [Algebra R T] [Algebra R S] [Algebra T S] [IsScalarTower R T S]
@@ -650,3 +651,4 @@ end
 end
 
 end
+end Stacks

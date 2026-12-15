@@ -39,15 +39,17 @@ the pullback of `𝓛` to it is ample over `T` by the scheme case, Stacks 0D2P
 * [Stacks Project, Tag 0D3C](https://stacks.math.columbia.edu/tag/0D3C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D3C.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S`, `𝓛` an invertible
 `𝒪_X`-module and `{gᵢ : Yᵢ ⟶ Y}` an fpqc covering, with base changes `fᵢ : Xᵢ ⟶ Yᵢ` of `f` and
@@ -103,3 +105,4 @@ theorem isRelativelyAmple_iff_forall_isRelativelyAmple_of_isFpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

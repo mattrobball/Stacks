@@ -48,12 +48,13 @@ of closure under composition.
 * [The Stacks Project, Lemma 37.60.2 (0681)](https://stacks.math.columbia.edu/tag/0681)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.TopologicalSpace CochainComplex.DerivedTensor
 open StacksDraft.TorAmplitude
 open StacksDraft.TorAmplitude.FaithfullyFlat
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -81,7 +82,7 @@ private theorem perfectRingMap_comp
   have hRAcan := hRA (canonicalCertifiedDerivedTensoring R)
   have hABcan := hAB (canonicalCertifiedDerivedTensoring A)
   refine ⟨hRAcan.1.trans hABcan.1, ?_⟩
-  change ∃ a b : ℤ, HasTorAmplitude D.tensor D.comparison D.isLeftDerived
+  change ∃ a b : ℤ, StacksDraft.TorAmplitude.HasTorAmplitude D.tensor D.comparison D.isLeftDerived
     ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R B)) a b
   let TA := canonicalDerivedTensorProduct A
   obtain ⟨a, b, hRAamp⟩ := hRAcan.2
@@ -143,18 +144,18 @@ private theorem perfectRingMap_comp
 
 /-- **Stacks Project, Tag 0689.** A composition of perfect morphisms of schemes is perfect. -/
 @[stacks 0689, instance]
-public theorem perfect_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public theorem perfect_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [Perfect f] [Perfect g] : Perfect (f ≫ g) := by
-  have : LocallyOfFiniteType (f ≫ g) := locallyOfFiniteType_comp f g
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ g) := AlgebraicGeometry.locallyOfFiniteType_comp f g
   obtain ⟨J, V, hVcover, hVaffine, hVpreimage⟩ :=
     (exists_affine_openCover_perfect_iff_forall g).mpr (Perfect.perfect_appLE (f := g))
   have hcover :
       ∃ (J : Type u) (V : J → Z.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = (f ≫ g) ⁻¹ᵁ (V j)),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i,
                 let q := ((f ≫ g).appLE (V j) (U i) ((le_iSup U i).trans hU.le)).hom
                 letI := q.toAlgebra
@@ -194,7 +195,7 @@ public theorem perfect_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
             (g.appLE (V j) (W k.1) (hW k.1)).hom).toAlgebra :=
       congrArg (fun φ : Γ(Z, V j) →+* Γ(X, U k) => φ.toAlgebra)
         (congrArg CommRingCat.Hom.hom
-          (Scheme.Hom.appLE_comp_appLE f g (V j) (W k.1) (U k) (hW k.1) hX).symm)
+          (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE f g (V j) (W k.1) (U k) (hW k.1) hX).symm)
     intro q Dcert
     rw [hAlg]
     exact perfectRingMap_comp (hWperfect k.1) (Perfect.perfect_appLE (f := f)
@@ -213,21 +214,22 @@ public instance Perfect.isStableUnderComposition :
 /-- Precomposing a perfect morphism of schemes with an étale morphism leaves it perfect, an
 étale morphism being flat and locally of finite presentation and hence perfect. -/
 public theorem Perfect.respectsLeft_etale :
-    MorphismProperty.RespectsLeft (@Perfect.{u}) (@Etale.{u}) where
+    MorphismProperty.RespectsLeft (@Perfect.{u}) (@AlgebraicGeometry.Etale.{u}) where
   precomp i hi f hf :=
-    let : Etale i := hi
+    let : AlgebraicGeometry.Etale i := hi
     let : Perfect f := hf
     inferInstance
 
 /-- Postcomposing a perfect morphism of schemes with an étale morphism leaves it perfect, an
 étale morphism being flat and locally of finite presentation and hence perfect. -/
 public theorem Perfect.respectsRight_etale :
-    MorphismProperty.RespectsRight (@Perfect.{u}) (@Etale.{u}) where
+    MorphismProperty.RespectsRight (@Perfect.{u}) (@AlgebraicGeometry.Etale.{u}) where
   postcomp i hi f hf :=
-    let : Etale i := hi
+    let : AlgebraicGeometry.Etale i := hi
     let : Perfect f := hf
     inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,6 +47,7 @@ public import StacksFrontier.Algebra.Module.DepthRegularElement
 
 @[expose] public section
 
+namespace Stacks
 universe u v w x
 
 /-!
@@ -2790,3 +2791,4 @@ monoid, which is more general than the source's formulation over a domain; a lin
 isomorphism exactly when its underlying function is bijective, so the two agree. -/
 
 add_to_stacks 0AUZ Module.IsReflexive
+end Stacks

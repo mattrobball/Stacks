@@ -155,15 +155,17 @@ assumed, and are not registered as a global instance.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A short exact sequence of abelian sheaves on the small étale site of an algebraic space
@@ -181,20 +183,20 @@ The proof is Cohomology on Sites, Lemma 03F8 applied to the cofinal system of fi
 covering families of the chart, whose first Čech cohomology group for the first term vanishes
 by `AlgebraicGeometry.Space.isZero_cechCohomology_succ_of_isQuasicoherentOnSite`. -/
 theorem surjective_app_of_shortExact_of_isQuasicoherentOnSite
-    {K : Modules.{u, u} B S hS F hF} (hK : K.IsQuasicoherentOnSite)
+    {K : Modules.{u, u} B S hS F hF} (hK : (SheafOfModules.IsQuasicoherentOnSite K))
     (T : ShortComplex (Sheaf (SmallEtale.topology B S hS F) AddCommGrpCat.{u}))
     (hT : T.ShortExact)
     (hT₁ : T.X₁ = (SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS F hF).O)).obj K)
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective
       (((sheafToPresheaf (SmallEtale.topology B S hS F) AddCommGrpCat.{u}).map T.g).app
         (op W)) := by
   have hfl : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   have hprod : ∀ E : PreZeroHypercover.{u} W,
       E ∈ {E : PreZeroHypercover.{u} W | Finite E.I₀ ∧
-          (∀ i, IsAffine
+          (∀ i, AlgebraicGeometry.IsAffine
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
           E.sieve₀ ∈ SmallEtale.topology B S hS F W} →
       ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
@@ -202,7 +204,7 @@ theorem surjective_app_of_shortExact_of_isQuasicoherentOnSite
   exact Stacks.CechSite.surjective_on_sections_of_isZero_cechCohomology.{u, u, u + 1, u}
     (SmallEtale.topology B S hS F) T hT W
     {E : PreZeroHypercover.{u} W | Finite E.I₀ ∧
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (E.X i))) ∧
       E.sieve₀ ∈ SmallEtale.topology B S hS F W}
     (fun _ hE ↦ hE.2.2)
@@ -213,3 +215,4 @@ theorem surjective_app_of_shortExact_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

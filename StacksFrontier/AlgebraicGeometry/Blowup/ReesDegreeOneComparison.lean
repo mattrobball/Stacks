@@ -50,9 +50,10 @@ in `reesDegreeOne_eq_of`, stated once so that no later proof depends on it.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial TopologicalSpace Opposite
+open _root_.CategoryTheory Polynomial TopologicalSpace Opposite
 open Stacks.Blowup (reesGrading reesDegOne sheafRestrict sheafRestrict_mem_ideal
   reesRestrict reesRestrict_reesDegOne coe_reesDegOne)
 open Stacks.RelativeProj
@@ -60,8 +61,9 @@ open Stacks.RelativeProj
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The degree-one generator attached to `a ∈ I(U)`, written with
 `AlgebraicGeometry.reesPieceEquiv` rather than with the underlying field of
@@ -120,15 +122,15 @@ preimage, under the Tag 01NO chart transition, of the standard open of the degre
 theorem projInclusionMap_preimage_basicOpen_reesDegreeOne {U V : X.affineOpens} (h : U ≤ V)
     (a : I.ideal V) :
     Situation.projInclusionMap (reesSituation I) U.val V.val h U.property V.property ⁻¹ᵁ
-        Proj.basicOpen ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val =
-      Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+        AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val =
+      AlgebraicGeometry.Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
         (reesDegreeOne I U ⟨(sheafRestrict h).hom (a : Γ(X, V.val)),
           sheafRestrict_mem_ideal I h a⟩).val := by
   rw [show Situation.projInclusionMap (reesSituation I) U.val V.val h U.property V.property =
-        Proj.map (Situation.gradedSectionRestriction (reesSituation I) U.val V.val h)
+        AlgebraicGeometry.Proj.map (Situation.gradedSectionRestriction (reesSituation I) U.val V.val h)
           (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U.val V.val h
             U.property V.property) from rfl,
-    Proj.map_preimage_basicOpen, gradedSectionRestriction_reesDegreeOne]
+    AlgebraicGeometry.Proj.map_preimage_basicOpen, gradedSectionRestriction_reesDegreeOne]
 
 /-- **The cross identity of two degree-one Rees generators**: `a⁽⁰⁾·a'⁽¹⁾` and `a'⁽⁰⁾·a⁽¹⁾` are
 both the monomial `(a·a')·T` of the graded section ring. This is what makes the comparison of
@@ -160,3 +162,4 @@ theorem sectionRingBaseMap_mul_reesDegreeOne_comm (U : X.affineOpens)
 end AlgebraicGeometry
 
 end
+end Stacks

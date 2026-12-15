@@ -35,7 +35,8 @@ transition coherence of the strict system of a derived pullback.
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+namespace Stacks
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
   (hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
     hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom)
 
@@ -50,7 +51,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 
 universe u
 
@@ -176,6 +177,7 @@ theorem componentPushforwardTransition_app_hom_app_comp_ranCounit (C : Simplicia
 
 end CategoryTheory.SimplicialSiteSituation
 namespace CategoryTheory.TwoSquare
+open scoped _root_.CategoryTheory.TwoSquare
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ v₇ u₁ u₂ u₃ u₄ u₅ u₆ u₇
 
@@ -287,8 +289,9 @@ theorem transition_paste_of_comparisons {C : Type u₁} {D : Type u₂} [Categor
 end CategoryTheory.TwoSquare
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-- The morphism `(n, V ×_{X_m} X_n) ⟶ (m, V)` of `X_{spaces,étale}` attached to `φ : [m] ⟶ [n]`
@@ -334,7 +337,7 @@ theorem componentRealizeSquare_comp_transition {m n : SimplexCategory} (φ : m �
     (c : (strictSituation X).component m) :
     (componentRealizeSquare X n).app ((componentStrictTransition X φ).obj c) ≫
         (componentTotalComparison X).map
-          ((SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ).app
+          ((CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ).app
             c) =
       (degreeInclusion X n).map ((componentStrictTransitionRealizeIso X φ).hom.app c) ≫
         (degreeTransitionSquare X φ).app ((componentRealize X m).obj c) ≫
@@ -364,18 +367,18 @@ theorem strictDegreeTwoIso_comp_componentTransition {m n : SimplexCategory} (φ 
           ((strictComponentTransitionTwoIso X φ).e.inv.app G) := by
   refine ObjectProperty.hom_ext _ ?_
   refine Functor.hom_ext_of_isRightKanExtension _
-    ((SimplicialSiteSituation.componentFunctor (strictSituation X) m).op.ranCounit.app _) _ _ ?_
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) m).op.ranCounit.app _) _ _ ?_
   refine NatTrans.ext (funext fun c ↦ ?_)
-  have key := TwoSquare.ranBaseChange_transition_paste (componentRealizeSquare X n)
+  have key := CategoryTheory.TwoSquare.ranBaseChange_transition_paste (componentRealizeSquare X n)
     (componentRealizeSquare X m) (degreeTransitionSquare X φ)
-    (SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ)
+    (CategoryTheory.SimplicialSiteSituation.continuousInclusionTransition (strictSimplicialSite X) φ)
     (componentStrictTransitionRealizeIso X φ) G.obj
     (((strictSituation X).componentPushforwardTransition φ).app
       ((strictComponentRingedToposHom X n).toToposHom.pushforward.obj G)).hom
-    (fun c ↦ SimplicialSiteSituation.componentPushforwardTransition_app_hom_app_comp_ranCounit
+    (fun c ↦ CategoryTheory.SimplicialSiteSituation.componentPushforwardTransition_app_hom_app_comp_ranCounit
       (strictSimplicialSite X) φ _ c) (componentRealizeSquare_comp_transition X φ) c.unop
   have hn := congr_app
-    ((SimplicialSiteSituation.componentFunctor (strictSituation X) m).op.ranCounit.naturality
+    ((CategoryTheory.SimplicialSiteSituation.componentFunctor (strictSituation X) m).op.ranCounit.naturality
       ((strictComponentTransitionTwoIso X φ).e.inv.app G).hom) c
   refine key.trans ?_
   exact congrArg (fun x ↦ _ ≫ _ ≫ x) hn.symm
@@ -611,7 +614,7 @@ theorem augmentation_map_degreeTransition_comp {m n : SimplexCategory} (φ : m �
         (augmentationTransitionTwoIso a φ).e.hom.app G =
       (augmentationDegreeTwoIso a n).e.hom.app G := by
   refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun V ↦ ?_))
-  have key := TwoSquare.ranBaseChange_augmentation_paste (degreeExchangeSquare a m)
+  have key := CategoryTheory.TwoSquare.ranBaseChange_augmentation_paste (degreeExchangeSquare a m)
     (degreeExchangeSquare a n) (degreeTransitionSquare X φ) G.obj V.unop
     (eqToHom (congrArg (fun t ↦ (spacesBaseChange B S hS t).functor.obj V.unop)
           (augmentation_map_comp_app a φ).symm) ≫
@@ -717,7 +720,7 @@ the degree transition `τ_φ`. -/
 theorem strictTransitionSetsIdentity {m n : SimplexCategory} (φ : m ⟶ n) :
     StrictTransitionSetsIdentity a φ := by
   refine ⟨fun G ↦ ?_⟩
-  exact TwoSquare.transition_paste_of_comparisons
+  exact CategoryTheory.TwoSquare.transition_paste_of_comparisons
     (strictAugmentationRingedToposHom a).toToposHom.pushforward
     ((augmentationDegreeTwoIso a n).e.app G)
     ((augmentationDegreeTwoIso a m).e.app
@@ -746,11 +749,12 @@ end Augmentation
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)} {Z : AlgebraicSpaces B S hS}
   (a : X ⟶ (Functor.const _).obj Z)
 
@@ -808,3 +812,5 @@ theorem strictAugmentationDegreeDerivedIso_transition_app {m n : SimplexCategory
       (strictTransitionSheafIdentity_of_setsIdentity a φ (strictTransitionSetsIdentity a φ))) K
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

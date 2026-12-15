@@ -82,7 +82,7 @@ needs in order to exist.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -120,7 +120,7 @@ A coproduct of sheaves of modules is the sheafification of the objectwise direct
 section of `SheafOfModules.free I` is only locally a finite sum of tautological sections; over a
 quasi-compact object the covering witnessing that can be refined by a finite one, and the
 finitely many finite supports have a finite union. -/
-theorem bijective_freeSectionsMap (I : Type u) (W : C) (hW : J.IsQuasiCompactObject W) :
+theorem bijective_freeSectionsMap (I : Type u) (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     Function.Bijective (freeSectionsMap (R := R) I (op W)).hom := by
   classical
   have hpres := sheafOfModules_sections_preserves_coproducts J R W hW I
@@ -160,13 +160,13 @@ theorem bijective_freeSectionsMap (I : Type u) (W : C) (hW : J.IsQuasiCompactObj
 
 /-- The comparison map of `Stacks.Sites.freeSectionsMap` is an isomorphism over a quasi-compact
 object of the site. -/
-theorem isIso_freeSectionsMap (I : Type u) (W : C) (hW : J.IsQuasiCompactObject W) :
+theorem isIso_freeSectionsMap (I : Type u) (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     IsIso (freeSectionsMap (R := R) I (op W)) :=
   (ConcreteCategory.isIso_iff_bijective _).2 (bijective_freeSectionsMap I W hW)
 
 /-- The sections of `SheafOfModules.free I` over a quasi-compact object `W` of the site,
 identified with the finitely supported `I`-indexed families of sections of `R` over `W`. -/
-noncomputable def freeSectionsIso (I : Type u) (W : C) (hW : J.IsQuasiCompactObject W) :
+noncomputable def freeSectionsIso (I : Type u) (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) :
     ModuleCat.of (R.obj.obj (op W)) (I →₀ (R.obj.obj (op W))) ≅
       (free (R := R) I).val.obj (op W) :=
   haveI := isIso_freeSectionsMap (R := R) I W hW
@@ -176,8 +176,8 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- Presheaves of abelian groups on the small étale ringed site of `F` have sheafification.
 
@@ -185,13 +185,13 @@ The content is `AlgebraicGeometry.Space.SmallEtale.instHasSheafify`; this restat
 projection `.J` of `AlgebraicGeometry.Space.smallEtaleRingedSite`, which instance search does not
 unfold.  It is the unsliced companion of
 `AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over`. -/
-theorem smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat :
-    HasWeakSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u} := by
-  change HasWeakSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat :
+    HasWeakSheafify (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u} := by
+  change HasWeakSheafify (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) AddCommGrpCat.{u}
   infer_instance
 
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 
 /-- **An étale chart of an algebraic space whose underlying scheme is affine is a quasi-compact
 object of the small étale site.**
@@ -200,13 +200,13 @@ Quasi-compactness of an object of a site is Stacks 090H: every covering family o
 by a covering family factoring through only finitely many of the original's members.  Here the
 refinement is the finite affine one of
 `AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_refinement`. -/
-theorem isQuasiCompactObject_of_isAffine (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
-    (SmallEtale.topology B S hS F).IsQuasiCompactObject W := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) :
+    (Stacks.CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) W) := by
   classical
   intro 𝒰 h𝒰
   obtain ⟨ι, hι, V, f, -, hle, hcov⟩ :=
-    SmallEtale.exists_finite_affine_refinement B S hS F W hW 𝒰.sieve₀ h𝒰
+    Stacks.AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_refinement B S hS F W hW 𝒰.sieve₀ h𝒰
   let E₀ : PreZeroHypercover.{0} W := ⟨ι, V, f⟩
   let 𝒱 : PreZeroHypercover.{u + 1} W :=
     E₀.restrictIndex (Equiv.ulift.{u + 1, 0} (α := ι))
@@ -229,24 +229,24 @@ direct sum, and the objects of the small étale site of `F` include infinite dis
 affine charts, over which the two differ.  Affineness enters only through quasi-compactness of
 the chart as an object of the site,
 `AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine`. -/
-theorem bijective_freeSectionsMap_of_isAffine (I : Type u)
-    (W : (smallEtaleRingedSite B S hS F hF).C)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_freeSectionsMap_of_isAffine (I : Type u)
+    (W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) :
     Function.Bijective (Stacks.Sites.freeSectionsMap
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))
       I (op W)).hom :=
-  Stacks.Sites.bijective_freeSectionsMap I W (isQuasiCompactObject_of_isAffine B S hS F W hW)
+  Stacks.Sites.bijective_freeSectionsMap I W (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine B S hS F W hW)
 
 /-- The sections of a free `𝒪_F`-module over an affine étale chart `W` of the algebraic
 space `F`, identified with the finitely supported `I`-indexed families of elements of the ring
 `𝒪_F(W)` of regular functions on the chart. -/
-noncomputable def freeSectionsIsoOfIsAffine (I : Type u)
-    (W : (smallEtaleRingedSite B S hS F hF).C)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
-    ModuleCat.of (chartRing B S hS F hF W) (I →₀ chartRing B S hS F hF W) ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.freeSectionsIsoOfIsAffine (I : Type u)
+    (W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
+    (hW : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W)) :
+    ModuleCat.of (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W) (I →₀ Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF W) ≅
       (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS F hF).O)) I).val.obj (op W) :=
-  Stacks.Sites.freeSectionsIso I W (isQuasiCompactObject_of_isAffine B S hS F W hW)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)) I).val.obj (op W) :=
+  Stacks.Sites.freeSectionsIso I W (Stacks.AlgebraicGeometry.Space.isQuasiCompactObject_of_isAffine B S hS F W hW)
 
 end AlgebraicGeometry.Space
 

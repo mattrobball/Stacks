@@ -122,15 +122,17 @@ adds only the empty stratum.
 * [Stacks Project, Tag 0B37](https://stacks.math.columbia.edu/tag/0B37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.TopologicalSpace StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {T : Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The locus on which every member of a family `F` of finite locally free modules indexed by
 the integers has a prescribed rank `ρ`. -/
@@ -201,6 +203,7 @@ theorem exists_free_nbhd_of_mem_rankStratumSet (F : ℤ → T.Modules)
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -215,19 +218,19 @@ sheaves of `M` are finite locally free, so this is the module whose rank the ran
 Stacks tag 0F8Y prescribe. -/
 def locallyFreeLocusCohomologySheaf (S : ComplexAndDivisorSituation.{u, d}) (n : ℤ) :
     S.locallyFreeLocus.toScheme.Modules :=
-  (Scheme.Modules.restrictFunctor S.locallyFreeLocus.ι).obj (S.cohomologySheaf n)
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor S.locallyFreeLocus.ι).obj (S.cohomologySheaf n)
 
 /-- The derived restriction `Li^*Q` of the object `Q = Lη_{ℐ'}Lb^*M` of Stacks tag 0F8U along a
 morphism `j : T ⟶ X'`, formed in the standard model of `D(𝒪_T)`. -/
-def etaDerivedPullbackRestrict (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}}
-    (b : X' ⟶ S.X) (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : Scheme.{u}}
+def etaDerivedPullbackRestrict (S : ComplexAndDivisorSituation.{u, d}) {X' : AlgebraicGeometry.Scheme.{u}}
+    (b : X' ⟶ S.X) (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : AlgebraicGeometry.Scheme.{u}}
     (j : T ⟶ X') : DerivedCategory T.Modules :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
     j.toLRSHom.toShHom).obj (S.etaDerivedPullbackObject b hb)
 
 /-- The cohomology sheaf `H^n(Li^*Q)` of the derived restriction of `Q = Lη_{ℐ'}Lb^*M`. -/
-def etaDerivedPullbackRestrictHomology (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}}
-    (b : X' ⟶ S.X) (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : Scheme.{u}}
+def etaDerivedPullbackRestrictHomology (S : ComplexAndDivisorSituation.{u, d}) {X' : AlgebraicGeometry.Scheme.{u}}
+    (b : X' ⟶ S.X) (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : AlgebraicGeometry.Scheme.{u}}
     (j : T ⟶ X') (n : ℤ) : T.Modules :=
   (DerivedCategory.homologyFunctor T.Modules n).obj (S.etaDerivedPullbackRestrict b hb j)
 
@@ -257,8 +260,8 @@ subscheme `W` built from AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus
 morphism tag 0GTY produces see \
 AlgebraicGeometry.ComplexAndDivisorSituation.exists_isClopen_rankStratum_goodBlowupToBase"]
 theorem exists_isClopen_rankStratum_etaDerivedPullback
-    (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}} (b : X' ⟶ S.X)
-    (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : Scheme.{u}}
+    (S : ComplexAndDivisorSituation.{u, d}) {X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ S.X)
+    (hb : Stacks.Divisors.IsPullbackDefined b S.D) {T : AlgebraicGeometry.Scheme.{u}}
     (i : T ⟶ (S.D.comap b).subscheme) (ρ : ℤ → ℕ)
     (hQ : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (S.etaDerivedPullbackRestrictHomology b hb (i ≫ (S.D.comap b).subschemeι) n))
@@ -299,3 +302,4 @@ theorem exists_isClopen_rankStratum_etaDerivedPullback
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

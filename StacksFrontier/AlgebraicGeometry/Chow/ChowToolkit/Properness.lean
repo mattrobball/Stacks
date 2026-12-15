@@ -89,7 +89,7 @@ theorem isClosedMap_of_locallyFinite_cover {A B : Type*} [TopologicalSpace A]
 member containing a point is a neighbourhood of it meeting no other member. -/
 theorem locallyFinite_of_disjoint_open_cover {X : Type*} [TopologicalSpace X] {I : Type*}
     (U : I → Set X) (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x, ∃ i, x ∈ U i)
-    (hdisjoint : Pairwise fun i j ↦ Disjoint (U i) (U j)) :
+    (hdisjoint : _root_.Pairwise fun i j ↦ Disjoint (U i) (U j)) :
     LocallyFinite U := by
   intro x
   obtain ⟨i, hi⟩ := hcover x
@@ -110,7 +110,7 @@ change and composition.
 
 This is the step that makes the diagonal of `f` closed when `X` is covered by closed subschemes
 proper over `Y`; see `AlgebraicGeometry.isProper_of_locallyFinite_open_closed_cover`. -/
-theorem isClosed_range_comp_diagonal_of_isClosedImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_range_comp_diagonal_of_isClosedImmersion {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Z ⟶ X) [IsClosedImmersion g] [IsSeparated (g ≫ f)] :
     IsClosed (Set.range (g ≫ pullback.diagonal f)) := by
   have : MorphismProperty.IsStableUnderComposition @IsClosedImmersion.{u} :=
@@ -137,7 +137,7 @@ base proper, which is how chapter 42 of the Stacks Project produces proper morph
 locally finite collections of proper ones. See the module documentation of
 `StacksFrontier.AlgebraicGeometry.Chow.ChowToolkit.Properness` for the shape of the proof. -/
 @[ega "II 5.4.5" "special case"]
-theorem isProper_of_locallyFinite_open_closed_cover {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isProper_of_locallyFinite_open_closed_cover {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] {I : Type u} {Z : I → Scheme.{u}} (j : ∀ i, Z i ⟶ X)
     [∀ i, IsOpenImmersion (j i)] [∀ i, IsClosedImmersion (j i)] [∀ i, IsProper (j i ≫ f)]
     (hcover : ∀ x : X, ∃ i, x ∈ Set.range (j i))
@@ -148,7 +148,7 @@ theorem isProper_of_locallyFinite_open_closed_cover {X Y : Scheme.{u}} (f : X �
     constructor
     refine IsClosedImmersion.of_isPreimmersion _ ?_
     have hclosed (i : I) : IsClosed (Set.range (j i ≫ pullback.diagonal f)) :=
-      isClosed_range_comp_diagonal_of_isClosedImmersion f (j i)
+      Stacks.AlgebraicGeometry.isClosed_range_comp_diagonal_of_isClosedImmersion f (j i)
     have hlocal : LocallyFinite fun i ↦ Set.range (j i ≫ pullback.diagonal f) := by
       refine (hjfinite.preimage_continuous (pullback.fst f f).continuous).subset fun i ↦ ?_
       rintro _ ⟨x, rfl⟩

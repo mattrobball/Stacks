@@ -109,13 +109,15 @@ comparison of the two inverse images of a composite.  That is exactly how
   `G|_{U_étale} = a^*G`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v w v₂ u₂ u
 
 namespace PresheafOfModulesOfCommRing.Derivation'
+open scoped _root_.PresheafOfModulesOfCommRing _root_.PresheafOfModulesOfCommRing.Derivation'
 
 variable {E : Type u₂} [Category.{v₂} E] {S₁ S₂ R : Eᵒᵖ ⥤ CommRingCat.{w}}
   {M N : PresheafOfModules.{v} (R ⋙ forget₂ CommRingCat.{w} RingCat.{w})}
@@ -160,8 +162,9 @@ lemma precompBase_precompBase (e : S₂ ⟶ S₁) (h : e ≫ a₁ = a₂) (e' : 
 end PresheafOfModulesOfCommRing.Derivation'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 section SharpIso
@@ -200,7 +203,7 @@ def sharpIsoHom
       structureSharpInverseImage B S hS q) :
     sheafOfDifferentials B S hS p ⟶ sheafOfDifferentials B S hS q :=
   (differentialsHomEquiv B S hS p (sheafOfDifferentials B S hS q)).symm
-    ((universalDerivation B S hS q).precompBase e.inv.hom (sharpFactorInv B S hS p q e he))
+    ((PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS q)) e.inv.hom (sharpFactorInv B S hS p q e he)))
 
 /-- The backward comparison `Ω_{X/Z} ⟶ Ω_{X/Y}`: the morphism through which the universal
 `Y`-derivation `d_{X/Y}`, read as a `Z`-derivation along `e.hom`, factors. -/
@@ -209,14 +212,14 @@ def sharpIsoInv
       structureSharpInverseImage B S hS q) :
     sheafOfDifferentials B S hS q ⟶ sheafOfDifferentials B S hS p :=
   (differentialsHomEquiv B S hS q (sheafOfDifferentials B S hS p)).symm
-    ((universalDerivation B S hS p).precompBase e.hom.hom (sharpFactorHom B S hS p q e he))
+    ((PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS p)) e.hom.hom (sharpFactorHom B S hS p q e he)))
 
 /-- The defining property of the forward comparison. -/
 lemma postcomp_sharpIsoHom
     (he : e.hom ≫ structureSharpInverseImage B S hS p =
       structureSharpInverseImage B S hS q) :
     (universalDerivation B S hS p).postcomp (sharpIsoHom B S hS p q e he).val =
-      (universalDerivation B S hS q).precompBase e.inv.hom (sharpFactorInv B S hS p q e he) :=
+      (PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS q)) e.inv.hom (sharpFactorInv B S hS p q e he)) :=
   (differentialsHomEquiv B S hS p (sheafOfDifferentials B S hS q)).apply_symm_apply _
 
 /-- The defining property of the backward comparison. -/
@@ -224,7 +227,7 @@ lemma postcomp_sharpIsoInv
     (he : e.hom ≫ structureSharpInverseImage B S hS p =
       structureSharpInverseImage B S hS q) :
     (universalDerivation B S hS q).postcomp (sharpIsoInv B S hS p q e he).val =
-      (universalDerivation B S hS p).precompBase e.hom.hom (sharpFactorHom B S hS p q e he) :=
+      (PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS p)) e.hom.hom (sharpFactorHom B S hS p q e he)) :=
   (differentialsHomEquiv B S hS q (sheafOfDifferentials B S hS p)).apply_symm_apply _
 
 /-- **Stacks 04CU, the étale-base step.**  If the structure maps of `p : X ⟶ Y` and `q : X ⟶ Z`
@@ -292,7 +295,7 @@ lemma universalDerivation_sheafOfDifferentialsIsoOfSharpIso
         ((universalDerivation B S hS p).d x) =
       (universalDerivation B S hS q).d x := by
   have h := (differentialsHomEquiv B S hS p (sheafOfDifferentials B S hS q)).apply_symm_apply
-    ((universalDerivation B S hS q).precompBase e.inv.hom (sharpFactorInv B S hS p q e he))
+    ((PresheafOfModulesOfCommRing.Derivation'.precompBase (D := (universalDerivation B S hS q)) e.inv.hom (sharpFactorInv B S hS p q e he)))
   exact PresheafOfModulesOfCommRing.Derivation.congr_d h x
 
 end SharpIso
@@ -358,3 +361,4 @@ noncomputable def sheafOfDifferentialsEtaleLocalizationIso (f : X ⟶ Y) (a : U 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

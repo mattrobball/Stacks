@@ -94,9 +94,10 @@ the degree-two hypothesis needs the passage from separation of closed points to 
 * [Stacks Project, Tag 0B2B](https://stacks.math.columbia.edu/tag/0B2B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Ample (IsInvertibleModule)
 open Stacks.Tag01VMVeryAmple (IsRelativelyVeryAmple twistOne)
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
@@ -105,6 +106,7 @@ open Stacks.Tag01VMRelativeVeryAmple (symAlgebra)
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dual-number point -/
 
@@ -117,18 +119,18 @@ private theorem eps_ne_zero (κ : Type u) [CommRing κ] [Nontrivial κ] :
 contains the nilpotent `ε`, and the only ideal of `κ[ε]` containing `ε` which is neither zero
 nor the whole ring is `(ε)`. -/
 theorem subsingleton_spec_dualNumber (κ : Type u) [Field κ] :
-    Subsingleton (Spec (.of (DualNumber κ))) := by
+    Subsingleton (AlgebraicGeometry.Spec (.of (DualNumber κ))) := by
   refine ⟨fun z w => ?_⟩
   apply PrimeSpectrum.ext
-  have hmem : ∀ v : Spec (.of (DualNumber κ)),
+  have hmem : ∀ v : AlgebraicGeometry.Spec (.of (DualNumber κ)),
       (DualNumber.eps : DualNumber κ) ∈ v.asIdeal := by
     intro v
     refine v.isPrime.mem_of_pow_mem 2 ?_
     rw [DualNumber.eps_pow_two]
     exact Ideal.zero_mem _
-  have hne : ∀ v : Spec (.of (DualNumber κ)), v.asIdeal ≠ ⊥ := fun v hv =>
+  have hne : ∀ v : AlgebraicGeometry.Spec (.of (DualNumber κ)), v.asIdeal ≠ ⊥ := fun v hv =>
     eps_ne_zero κ (by simpa only [hv, Ideal.mem_bot] using hmem v)
-  have hspan : ∀ v : Spec (.of (DualNumber κ)),
+  have hspan : ∀ v : AlgebraicGeometry.Spec (.of (DualNumber κ)),
       v.asIdeal = Ideal.span {(DualNumber.eps : DualNumber κ)} := by
     intro v
     rcases DualNumber.ideal_trichotomy v.asIdeal with hb | hs | ht
@@ -145,7 +147,7 @@ def dualNumberInclusion (κ : Type u) [CommRing κ] :
 
 /-- The structure morphism of the dual-number point is the spectrum of the inclusion. -/
 theorem specMap_dualNumberInclusion (κ : Type u) [CommRing κ] :
-    Spec.map (dualNumberInclusion κ) = dualNumberToBase κ := rfl
+    AlgebraicGeometry.Spec.map (dualNumberInclusion κ) = dualNumberToBase κ := rfl
 
 /-- The projection `κ[ε] ⟶ κ`, as a morphism of `CommRingCat`. This is the ring map whose
 spectrum is `AlgebraicGeometry.dualNumberClosedPoint`. -/
@@ -154,20 +156,20 @@ def dualNumberProjection (κ : Type u) [CommRing κ] :
   CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom
 
 /-- The closed-point inclusion of the dual-number point is the spectrum of the projection. -/
-theorem specMap_dualNumberProjection {X : Scheme.{u}} (x : X) :
-    Spec.map (dualNumberProjection ↑(X.residueField x)) = dualNumberClosedPoint X x := rfl
+theorem specMap_dualNumberProjection {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    AlgebraicGeometry.Spec.map (dualNumberProjection ↑(X.residueField x)) = dualNumberClosedPoint X x := rfl
 
 /-- A global function on `Spec R` coming from `R` is zero only if it was. -/
 theorem ΓSpecIso_inv_eq_zero_iff {R : CommRingCat.{u}} (r : R) :
-    (Scheme.ΓSpecIso R).inv r = 0 ↔ r = 0 := by
-  have hinj : Function.Injective (Scheme.ΓSpecIso R).inv :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).injective
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).inv r = 0 ↔ r = 0 := by
+  have hinj : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso R).inv :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).injective
   exact ⟨fun h => hinj (h.trans (map_zero _).symm), fun h => h ▸ map_zero _⟩
 
 /-- Pulling a global function back along `Spec φ` is applying `φ`. -/
 theorem appTop_specMap_ΓSpecIso_inv {R S : CommRingCat.{u}} (φ : R ⟶ S) (r : R) :
-    (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv r) = (Scheme.ΓSpecIso S).inv (φ r) :=
-  (congrArg (fun t : R ⟶ Γ(Spec S, ⊤) => t.hom r) (Scheme.ΓSpecIso_inv_naturality φ)).symm
+    (AlgebraicGeometry.Spec.map φ).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r) = (AlgebraicGeometry.Scheme.ΓSpecIso S).inv (φ r) :=
+  (congrArg (fun t : R ⟶ Γ(AlgebraicGeometry.Spec S, ⊤) => t.hom r) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ)).symm
 
 /-- The dual numbers over a commutative ring are free of rank two, the isomorphism being the
 pair of coordinates. -/
@@ -190,32 +192,32 @@ section Unit
 
 /-- The isomorphism `f^* 𝒪_Y ≅ 𝒪_X` carries the pullback of a global section of `𝒪_Y` to its
 pullback as a function. -/
-theorem pullbackUnitIso_pullbackSectionTop {X Y : Scheme.{u}} (g : X ⟶ Y) (a : Γ(Y, ⊤)) :
+theorem pullbackUnitIso_pullbackSectionTop {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (a : Γ(Y, ⊤)) :
     (Scheme.Modules.pullbackUnitIso g).hom.val.app (op ⊤)
         (pullbackSectionTop g (Scheme.unitModule Y) a) = g.appTop a := by
-  have h := (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_unit
+  have h := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_unit
     (f := (Scheme.Modules.pullbackUnitIso g).hom)
   rw [Scheme.Modules.pullbackUnitIso_homEquiv] at h
   exact (congrArg (fun t => t.val.app (op ⊤) a) h).symm
 
 /-- A global section of `𝒪_Y` vanishes along `g` exactly when its pullback as a function is
 zero. -/
-theorem vanishesAlong_unitModule_iff {X Y : Scheme.{u}} (g : X ⟶ Y) (a : Γ(Y, ⊤)) :
+theorem vanishesAlong_unitModule_iff {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (a : Γ(Y, ⊤)) :
     VanishesAlong g (L := Scheme.unitModule Y) a ↔ g.appTop a = 0 := by
   rw [← pullbackUnitIso_pullbackSectionTop g a]
   exact (map_eq_zero_iff _ (Scheme.Modules.hom_app_injective
     (Scheme.Modules.pullbackUnitIso g) (op ⊤))).symm
 
 /-- The component of an isomorphism of modules undoes the component of its inverse. -/
-theorem Scheme.Modules.hom_app_inv_app {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
-    (U : (Opens X)ᵒᵖ) (s : N.val.obj U) : e.hom.val.app U (e.inv.val.app U s) = s := by
+theorem Scheme.Modules.hom_app_inv_app {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+    (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) (s : N.val.obj U) : e.hom.val.app U (e.inv.val.app U s) = s := by
   have h := congrArg (fun t => t.val.app U s) e.inv_hom_id
   change e.hom.val.app U (e.inv.val.app U s) = s at h
   exact h
 
 /-- **A global section of a trivialized module vanishes along `g` exactly when the function it
 comes from pulls back to zero.** -/
-theorem vanishesAlong_isoUnit_iff {X Y : Scheme.{u}} (g : X ⟶ Y) {M : Y.Modules}
+theorem vanishesAlong_isoUnit_iff {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {M : Y.Modules}
     (e : M ≅ Scheme.unitModule Y) (c : Γ(Y, ⊤)) :
     VanishesAlong g (e.inv.val.app (op ⊤) c) ↔ g.appTop c = 0 := by
   have hnat := pullbackSectionTop_naturality g e.hom (e.inv.val.app (op ⊤) c)
@@ -225,12 +227,12 @@ theorem vanishesAlong_isoUnit_iff {X Y : Scheme.{u}} (g : X ⟶ Y) {M : Y.Module
     pullbackSectionTop g (Scheme.unitModule Y) c = 0
   rw [← hnat]
   exact (map_eq_zero_iff _ (Scheme.Modules.hom_app_injective
-    ((Scheme.Modules.pullback g).mapIso e) (op ⊤))).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).mapIso e) (op ⊤))).symm
 
 /-- **A trivializable module has a nonzero global section vanishing along `g` whenever the
 structure sheaf does.** Transporting a global function along `M ≅ 𝒪_Y` turns a nonzero function
 with zero pullback into a nonzero section of `M` vanishing along `g`. -/
-theorem exists_ne_zero_vanishesAlong_of_isoUnit {X Y : Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules)
+theorem exists_ne_zero_vanishesAlong_of_isoUnit {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules)
     (e : M ≅ Scheme.unitModule Y) (a : Γ(Y, ⊤)) (ha : a ≠ 0) (hga : g.appTop a = 0) :
     ∃ s : M.val.obj (op ⊤), s ≠ 0 ∧ VanishesAlong g s :=
   ⟨e.inv.val.app (op ⊤) a,
@@ -247,21 +249,21 @@ sections of `Spec A` is carried to the one given by `ψ` by `Γ(Spec A, ⊤) ≅
 theorem finrank_sections_specMap {k A : Type u} [Field k] [CommRing A]
     (ψ : CommRingCat.of k ⟶ CommRingCat.of A) :
     letI : Algebra k A := ψ.hom.toAlgebra
-    letI : Algebra k Γ(Spec (.of A), ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map ψ).appTop).hom.toAlgebra
-    Module.finrank k Γ(Spec (.of A), ⊤) = Module.finrank k A := by
+    letI : Algebra k Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec.map ψ).appTop).hom.toAlgebra
+    Module.finrank k Γ(AlgebraicGeometry.Spec (.of A), ⊤) = Module.finrank k A := by
   let : Algebra k A := ψ.hom.toAlgebra
-  let : Algebra k Γ(Spec (.of A), ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map ψ).appTop).hom.toAlgebra
-  have hnat := Scheme.ΓSpecIso_inv_naturality ψ
-  let e : Γ(Spec (.of A), ⊤) ≃ₐ[k] A :=
-    AlgEquiv.ofCommutes (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
+  let : Algebra k Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec.map ψ).appTop).hom.toAlgebra
+  have hnat := AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality ψ
+  let e : Γ(AlgebraicGeometry.Spec (.of A), ⊤) ≃ₐ[k] A :=
+    AlgEquiv.ofCommutes (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
       fun r => by
-        have hr : algebraMap k Γ(Spec (.of A), ⊤) r = (Scheme.ΓSpecIso (.of A)).inv (ψ r) := by
+        have hr : algebraMap k Γ(AlgebraicGeometry.Spec (.of A), ⊤) r = (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv (ψ r) := by
           rw [RingHom.algebraMap_toAlgebra]
-          exact (congrArg (fun t : CommRingCat.of k ⟶ Γ(Spec (.of A), ⊤) => t.hom r) hnat).symm
+          exact (congrArg (fun t : CommRingCat.of k ⟶ Γ(AlgebraicGeometry.Spec (.of A), ⊤) => t.hom r) hnat).symm
         rw [hr]
-        change (Scheme.ΓSpecIso (.of A)).hom ((Scheme.ΓSpecIso (.of A)).inv (ψ r)) = _
+        change (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv (ψ r)) = _
         rw [← CommRingCat.comp_apply, Iso.inv_hom_id]
         rfl
   exact e.toLinearEquiv.finrank_eq
@@ -296,23 +298,23 @@ theorem finrank_dualNumber_of_bijective {k κ : Type u} [Field k] [Field κ]
 
 section ClosedImmersion
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The local ring of `X` at a closed point surjects onto the dual numbers of the residue
 field along a nonzero tangent vector.** Writing `θ` as a derivation `D` of the local ring, the
 element `r + ℓ·(c - q)` with `D c ≠ 0` has prescribed image, the ground field mapping onto the
 residue field because it is algebraically closed. -/
-theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem surjective_dottedStalkHom (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hx : IsClosed ({x} : Set X)) (θ : DottedTangentArrow p x) (hθ : θ ≠ 0) :
     Function.Surjective (dottedStalkHom p x θ).hom := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
   let e : k ≃+* X.residueField x :=
     RingEquiv.ofBijective (algebraMap k (X.residueField x))
       (bijective_algebraMap_residueField_of_isClosed p x hx)
   let R := X.presheaf.stalk x
   let α : k →+* R :=
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.presheaf.Γgerm x).hom)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.presheaf.Γgerm x).hom)
   let : Module (X.presheaf.stalk x) (X.residueField x) :=
     Module.compHom _ (X.residue x).hom
   let : SMulCommClass (X.residueField x) (X.presheaf.stalk x) (X.residueField x) := ⟨by
@@ -323,13 +325,13 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
   have hres (r : k) : X.residue x (α r) = e r := rfl
   have hbase (r : k) : D.val (α r) = 0 := by
     have hα : α r = p.stalkMap x
-        ((Spec (.of k)).presheaf.germ ⊤ (p x) (by trivial)
-          ((Scheme.ΓSpecIso (.of k)).inv r)) := by
+        ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (p x) (by trivial)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv r)) := by
       change X.presheaf.germ ⊤ x trivial
-          (p.appTop ((Scheme.ΓSpecIso (.of k)).inv r)) = _
+          (p.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv r)) = _
       symm
-      exact Scheme.Hom.germ_stalkMap_apply p ⊤ x (by trivial)
-        ((Scheme.ΓSpecIso (.of k)).inv r)
+      exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply p ⊤ x (by trivial)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv r)
     rw [hα]
     exact D.property _
   have hDne : D ≠ 0 := by
@@ -381,30 +383,30 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
 /-- **The structure morphism of the dual-number point of a closed point is the spectrum of
 `k ≅ κ(x) ⟶ κ(x)[ε]`.** Both triangles of the tangent diagram are used: the arrow lies over the
 base, and the residue field at a closed point is the base field. -/
-theorem dottedTangentArrow_comp_eq_specMap (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem dottedTangentArrow_comp_eq_specMap (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hx : IsClosed ({x} : Set X)) (θ : DottedTangentArrow p x) :
-    θ.val ≫ p = Spec.map (((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x) ≫
+    θ.val ≫ p = AlgebraicGeometry.Spec.map (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x) ≫
       dualNumberInclusion ↑(X.residueField x)) := by
-  have h1 : θ.val ≫ p = Spec.map (dualNumberInclusion ↑(X.residueField x)) ≫
-      Spec.map (p.residueFieldMap x) ≫ (Spec (.of k)).fromSpecResidueField (p.base x) :=
+  have h1 : θ.val ≫ p = AlgebraicGeometry.Spec.map (dualNumberInclusion ↑(X.residueField x)) ≫
+      AlgebraicGeometry.Spec.map (p.residueFieldMap x) ≫ (AlgebraicGeometry.Spec (.of k)).fromSpecResidueField (p.base x) :=
     θ.property.2
-  rw [h1, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
-    ← SpecMap_residueFieldIsoBase_inv p x hx, ← Spec.map_comp,
+  rw [h1, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+    ← AlgebraicGeometry.SpecMap_residueFieldIsoBase_inv p x hx, ← AlgebraicGeometry.Spec.map_comp,
     residueFieldIsoBase_inv_eq p x hx]
 
 /-- **The dual-number point of a closed point is zero-dimensional of degree two over the base
 field.** Its space is a single point, and its ring of global sections is `κ(x)[ε]`, which is
 two-dimensional over `κ(x)` and hence over `k`, the residue field at a closed point being the
 base field. -/
-theorem isZeroDimensionalOfDegree_dottedTangentArrow (p : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X))
+theorem isZeroDimensionalOfDegree_dottedTangentArrow (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) (hx : IsClosed ({x} : Set X))
     (θ : DottedTangentArrow p x) : IsZeroDimensionalOfDegree (θ.val ≫ p) 2 := by
-  let : Subsingleton (Spec (.of (DualNumber (X.residueField x)))) :=
+  let : Subsingleton (AlgebraicGeometry.Spec (.of (DualNumber (X.residueField x)))) :=
     subsingleton_spec_dualNumber _
   have hbij : Function.Bijective
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom := by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom := by
     let : Algebra k ↑(X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
     have h := bijective_algebraMap_residueField_of_isClosed p x hx
     rwa [RingHom.algebraMap_toAlgebra] at h
   rw [dottedTangentArrow_comp_eq_specMap p x hx θ]
@@ -414,9 +416,9 @@ theorem isZeroDimensionalOfDegree_dottedTangentArrow (p : X ⟶ Spec (.of k))
 
 /-- A morphism out of a one-point scheme which is surjective on stalks and lands in a closed
 point is a closed immersion: its underlying map is a closed embedding. -/
-theorem isClosedImmersion_of_source_subsingleton {Z : Scheme.{u}} (i : Z ⟶ X)
+theorem isClosedImmersion_of_source_subsingleton {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
     [Subsingleton Z] [Nonempty Z] (x : X) (hi : ∀ z : Z, i z = x)
-    (hx : IsClosed ({x} : Set X)) (hs : SurjectiveOnStalks i) : IsClosedImmersion i := by
+    (hx : IsClosed ({x} : Set X)) (hs : AlgebraicGeometry.SurjectiveOnStalks i) : AlgebraicGeometry.IsClosedImmersion i := by
   let := hs
   have hclosedMap : IsClosedMap i.base := by
     intro s _
@@ -435,14 +437,14 @@ theorem isClosedImmersion_of_source_subsingleton {Z : Scheme.{u}} (i : Z ⟶ X)
 /-- **A nonzero tangent vector at a closed point is a closed immersion of the dual-number
 point.** The local ring surjects onto `κ(x)[ε]`, so the corresponding morphism of spectra is a
 closed immersion, and the tangent arrow factors through it. -/
-theorem isClosedImmersion_dottedTangentArrow (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem isClosedImmersion_dottedTangentArrow (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hx : IsClosed ({x} : Set X)) (θ : DottedTangentArrow p x) (hθ : θ ≠ 0) :
-    IsClosedImmersion θ.val := by
-  let : Subsingleton (Spec (.of (DualNumber (X.residueField x)))) :=
+    AlgebraicGeometry.IsClosedImmersion θ.val := by
+  let : Subsingleton (AlgebraicGeometry.Spec (.of (DualNumber (X.residueField x)))) :=
     subsingleton_spec_dualNumber (X.residueField x)
-  let : IsClosedImmersion (Spec.map (dottedStalkHom p x θ)) :=
-    IsClosedImmersion.spec_of_surjective _ (surjective_dottedStalkHom p x hx θ hθ)
-  have hcomp : SurjectiveOnStalks θ.val := by
+  let : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (dottedStalkHom p x θ)) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (surjective_dottedStalkHom p x hx θ hθ)
+  have hcomp : AlgebraicGeometry.SurjectiveOnStalks θ.val := by
     rw [← dottedStalkHom_spec p x θ]
     infer_instance
   refine isClosedImmersion_of_source_subsingleton θ.val x (fun z => ?_) hx hcomp
@@ -456,31 +458,31 @@ omit [IsAlgClosed k] in
 /-- **Restriction of the sections of an invertible module along a tangent vector to the closed
 point is not injective.** On the dual-number point, which is the spectrum of a local ring, the
 pulled-back module is trivial, so `ε` gives a nonzero section killed by restriction. -/
-theorem not_injective_pullbackSectionTop_dualNumberClosedPoint (p : X ⟶ Spec (.of k))
+theorem not_injective_pullbackSectionTop_dualNumberClosedPoint (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     (x : X) (L : X.Modules) [IsInvertibleModule X L] (θ : DottedTangentArrow p x) :
     ¬ Function.Injective (pullbackSectionTop (dualNumberClosedPoint X x)
-      ((Scheme.Modules.pullback θ.val).obj L)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback θ.val).obj L)) := by
   obtain ⟨e⟩ := Stacks.PicardUFD.isTrivial_of_isInvertible_spec
-    (DualNumber ↑(X.residueField x)) ((Scheme.Modules.pullback θ.val).obj L)
-  have ha : (Scheme.ΓSpecIso (.of (DualNumber ↑(X.residueField x)))).inv
+    (DualNumber ↑(X.residueField x)) ((AlgebraicGeometry.Scheme.Modules.pullback θ.val).obj L)
+  have ha : (AlgebraicGeometry.Scheme.ΓSpecIso (.of (DualNumber ↑(X.residueField x)))).inv
       (DualNumber.eps : DualNumber ↑(X.residueField x)) ≠ 0 := by
     rw [Ne, ΓSpecIso_inv_eq_zero_iff]
     exact eps_ne_zero _
   have hga : (dualNumberClosedPoint X x).appTop
-      ((Scheme.ΓSpecIso (.of (DualNumber ↑(X.residueField x)))).inv
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (DualNumber ↑(X.residueField x)))).inv
         (DualNumber.eps : DualNumber ↑(X.residueField x))) = 0 := by
     rw [← specMap_dualNumberProjection x, appTop_specMap_ΓSpecIso_inv,
       show dualNumberProjection ↑(X.residueField x)
         (DualNumber.eps : DualNumber ↑(X.residueField x)) = 0 from
         DualNumber.fst_eps, map_zero]
   obtain ⟨s, hs0, hsv⟩ := exists_ne_zero_vanishesAlong_of_isoUnit (dualNumberClosedPoint X x)
-    ((Scheme.Modules.pullback θ.val).obj L) e _ ha hga
+    ((AlgebraicGeometry.Scheme.Modules.pullback θ.val).obj L) e _ ha hga
   exact fun hinj => hs0 (hinj (hsv.trans (map_zero _).symm))
 
 /-- **Every nonzero tangent vector at a closed point of `X` is a fat degree-two point of `X`.**
 The dual-number point is a closed immersion, it is zero-dimensional of degree two over `k`, and
 restriction of the sections of `ℒ` along it to the closed point is not injective. -/
-theorem hasDegreeTwoFatPoints (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem hasDegreeTwoFatPoints (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (L : X.Modules) [IsInvertibleModule X L] : HasDegreeTwoFatPoints p L :=
   fun x hx θ hθ => ⟨isClosedImmersion_dottedTangentArrow p x hx θ hθ,
     isZeroDimensionalOfDegree_dottedTangentArrow p x hx θ,
@@ -493,7 +495,7 @@ end ClosedImmersion
 
 section PointPairs
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The product of two copies of a field is two-dimensional over it. -/
 theorem finrank_prod_self (k : Type u) [Field k] :
@@ -511,7 +513,7 @@ theorem finrank_prod_self (k : Type u) [Field k] :
 
 /-- The spectrum of the product of two copies of a field is discrete. -/
 instance discreteTopology_spec_prod_self (k : Type u) [Field k] :
-    DiscreteTopology (Spec (.of (k × k))) :=
+    DiscreteTopology (AlgebraicGeometry.Spec (.of (k × k))) :=
   PrimeSpectrum.primeSpectrumProdHomeo.symm.discreteTopology
 
 /-- The product of two copies of a field has finitely many maximal ideals. -/
@@ -521,71 +523,71 @@ instance finite_maximalSpectrum_prod_self (k : Type u) [Field k] :
 
 /-- **The degree-two subscheme carried by an ordered pair of distinct closed points**: the
 disjoint union of the two rational points, which is the spectrum of `k × k`. -/
-def twoPointSubscheme (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] {x y : X}
+def twoPointSubscheme (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] {x y : X}
     (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set X)) :
-    Spec (.of (k × k)) ⟶ X :=
-  inv (coprodSpec k k) ≫ Limits.coprod.desc (pointOfClosedPoint p x hx)
-    (pointOfClosedPoint p y hy)
+    AlgebraicGeometry.Spec (.of (k × k)) ⟶ X :=
+  inv (AlgebraicGeometry.coprodSpec k k) ≫ Limits.coprod.desc (AlgebraicGeometry.pointOfClosedPoint p x hx)
+    (AlgebraicGeometry.pointOfClosedPoint p y hy)
 
 /-- The first of the two points of the two-point subscheme. -/
-def firstTwoPoint (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] {x : X}
+def firstTwoPoint (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] {x : X}
     (hx : IsClosed ({x} : Set X)) :
-    Spec (.of (X.residueField x)) ⟶ Spec (.of (k × k)) :=
-  Spec.map (CommRingCat.ofHom (RingHom.fst k k) ≫ (residueFieldIsoBase p x hx).inv)
+    AlgebraicGeometry.Spec (.of (X.residueField x)) ⟶ AlgebraicGeometry.Spec (.of (k × k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.fst k k) ≫ (AlgebraicGeometry.residueFieldIsoBase p x hx).inv)
 
 /-- The second of the two points of the two-point subscheme. -/
-def secondTwoPoint (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] {y : X}
+def secondTwoPoint (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] {y : X}
     (hy : IsClosed ({y} : Set X)) :
-    Spec (.of (X.residueField y)) ⟶ Spec (.of (k × k)) :=
-  Spec.map (CommRingCat.ofHom (RingHom.snd k k) ≫ (residueFieldIsoBase p y hy).inv)
+    AlgebraicGeometry.Spec (.of (X.residueField y)) ⟶ AlgebraicGeometry.Spec (.of (k × k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.snd k k) ≫ (AlgebraicGeometry.residueFieldIsoBase p y hy).inv)
 
-variable (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] {x y : X}
+variable (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] {x y : X}
   (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set X))
 
 /-- The first point of the two-point subscheme lies over the residue-field point of `x`. -/
 theorem firstTwoPoint_comp :
     firstTwoPoint p hx ≫ twoPointSubscheme p hx hy = X.fromSpecResidueField x := by
-  rw [firstTwoPoint, twoPointSubscheme, Spec.map_comp, ← coprodSpec_inl, Category.assoc,
-    Category.assoc, IsIso.hom_inv_id_assoc, Limits.coprod.inl_desc, pointOfClosedPoint,
-    ← Category.assoc, ← Spec.map_comp, Iso.hom_inv_id, Spec.map_id]
+  rw [firstTwoPoint, twoPointSubscheme, AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.coprodSpec_inl, Category.assoc,
+    Category.assoc, IsIso.hom_inv_id_assoc, Limits.coprod.inl_desc, AlgebraicGeometry.pointOfClosedPoint,
+    ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Iso.hom_inv_id, AlgebraicGeometry.Spec.map_id]
   exact Category.id_comp _
 
 /-- The second point of the two-point subscheme lies over the residue-field point of `y`. -/
 theorem secondTwoPoint_comp :
     secondTwoPoint p hy ≫ twoPointSubscheme p hx hy = X.fromSpecResidueField y := by
-  rw [secondTwoPoint, twoPointSubscheme, Spec.map_comp, ← coprodSpec_inr, Category.assoc,
-    Category.assoc, IsIso.hom_inv_id_assoc, Limits.coprod.inr_desc, pointOfClosedPoint,
-    ← Category.assoc, ← Spec.map_comp, Iso.hom_inv_id, Spec.map_id]
+  rw [secondTwoPoint, twoPointSubscheme, AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.coprodSpec_inr, Category.assoc,
+    Category.assoc, IsIso.hom_inv_id_assoc, Limits.coprod.inr_desc, AlgebraicGeometry.pointOfClosedPoint,
+    ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, Iso.hom_inv_id, AlgebraicGeometry.Spec.map_id]
   exact Category.id_comp _
 
 /-- The two-point subscheme is a closed subscheme when the two points are distinct. -/
 theorem isClosedImmersion_twoPointSubscheme (hxy : x ≠ y) :
-    IsClosedImmersion (twoPointSubscheme p hx hy) := by
-  have h : ∀ {z : X} (hz : IsClosed ({z} : Set X)), IsClosedImmersion (pointOfClosedPoint p z hz) :=
-    fun hz => isClosedImmersion_of_comp_eq_id p _ (pointOfClosedPoint_comp p _ hz)
+    AlgebraicGeometry.IsClosedImmersion (twoPointSubscheme p hx hy) := by
+  have h : ∀ {z : X} (hz : IsClosed ({z} : Set X)), AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.pointOfClosedPoint p z hz) :=
+    fun hz => AlgebraicGeometry.isClosedImmersion_of_comp_eq_id p _ (AlgebraicGeometry.pointOfClosedPoint_comp p _ hz)
   have := h hx
   have := h hy
-  have : IsClosedImmersion (Limits.coprod.desc (pointOfClosedPoint p x hx)
-      (pointOfClosedPoint p y hy)) := by
+  have : AlgebraicGeometry.IsClosedImmersion (Limits.coprod.desc (AlgebraicGeometry.pointOfClosedPoint p x hx)
+      (AlgebraicGeometry.pointOfClosedPoint p y hy)) := by
     refine isClosedImmersion_coprodDesc _ _ (Set.disjoint_left.mpr ?_)
     rintro _ ⟨z, rfl⟩ ⟨w, hw⟩
-    simp only [pointOfClosedPoint_apply] at hw
+    simp only [AlgebraicGeometry.pointOfClosedPoint_apply] at hw
     exact hxy hw.symm
-  exact inferInstanceAs (IsClosedImmersion (inv (coprodSpec k k) ≫ _))
+  exact inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (inv (AlgebraicGeometry.coprodSpec k k) ≫ _))
 
 /-- The structure morphism of the two-point subscheme is the diagonal `k ⟶ k × k`. -/
 theorem twoPointSubscheme_comp :
     twoPointSubscheme p hx hy ≫ p =
-      Spec.map (CommRingCat.ofHom (algebraMap k (k × k))) := by
-  apply (cancel_epi (coprodSpec k k)).mp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (k × k))) := by
+  apply (cancel_epi (AlgebraicGeometry.coprodSpec k k)).mp
   simp only [twoPointSubscheme, Category.assoc, IsIso.hom_inv_id_assoc]
   apply Limits.coprod.hom_ext
-  · rw [Limits.coprod.inl_desc_assoc, pointOfClosedPoint_comp, ← Category.assoc,
-      coprodSpec_inl, ← Spec.map_comp]
-    exact (Spec.map_id _).symm
-  · rw [Limits.coprod.inr_desc_assoc, pointOfClosedPoint_comp, ← Category.assoc,
-      coprodSpec_inr, ← Spec.map_comp]
-    exact (Spec.map_id _).symm
+  · rw [Limits.coprod.inl_desc_assoc, AlgebraicGeometry.pointOfClosedPoint_comp, ← Category.assoc,
+      AlgebraicGeometry.coprodSpec_inl, ← AlgebraicGeometry.Spec.map_comp]
+    exact (AlgebraicGeometry.Spec.map_id _).symm
+  · rw [Limits.coprod.inr_desc_assoc, AlgebraicGeometry.pointOfClosedPoint_comp, ← Category.assoc,
+      AlgebraicGeometry.coprodSpec_inr, ← AlgebraicGeometry.Spec.map_comp]
+    exact (AlgebraicGeometry.Spec.map_id _).symm
 
 /-- The two-point subscheme is zero-dimensional of degree two over `k`. -/
 theorem isZeroDimensionalOfDegree_twoPointSubscheme :
@@ -600,7 +602,7 @@ subscheme carrying a section of `ℒ` which vanishes at the first point and not 
 The subscheme is the disjoint union of the two rational points, the spectrum of `k × k`, whose
 Picard group is trivial because it has finitely many maximal ideals; the idempotent `(0, 1)` is
 the required section. -/
-theorem hasDegreeTwoPointPairs (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+theorem hasDegreeTwoPointPairs (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (L : X.Modules) [IsInvertibleModule X L] : HasDegreeTwoPointPairs p L := by
   intro x y hx hy hxy
   refine ⟨_, twoPointSubscheme p hx hy, firstTwoPoint p hx, secondTwoPoint p hy,
@@ -608,10 +610,10 @@ theorem hasDegreeTwoPointPairs (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
     isZeroDimensionalOfDegree_twoPointSubscheme p hx hy,
     firstTwoPoint_comp p hx hy, secondTwoPoint_comp p hx hy, ?_⟩
   obtain ⟨e₀⟩ := Stacks.PicardUFD.isTrivial_of_isInvertible_spec (k × k)
-    ((Scheme.Modules.pullback (twoPointSubscheme p hx hy)).obj L)
-  let e : (Scheme.Modules.pullback (twoPointSubscheme p hx hy)).obj L ≅
-    Scheme.unitModule (Spec (.of (k × k))) := e₀
-  refine ⟨e.inv.val.app (op ⊤) ((Scheme.ΓSpecIso (.of (k × k))).inv ((0, 1) : k × k)), ?_, ?_⟩
+    ((AlgebraicGeometry.Scheme.Modules.pullback (twoPointSubscheme p hx hy)).obj L)
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback (twoPointSubscheme p hx hy)).obj L ≅
+    Scheme.unitModule (AlgebraicGeometry.Spec (.of (k × k))) := e₀
+  refine ⟨e.inv.val.app (op ⊤) ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (k × k))).inv ((0, 1) : k × k)), ?_, ?_⟩
   · rw [vanishesAlong_isoUnit_iff, firstTwoPoint, appTop_specMap_ΓSpecIso_inv]
     simp
   · rw [vanishesAlong_isoUnit_iff, secondTwoPoint, appTop_specMap_ΓSpecIso_inv]
@@ -623,7 +625,7 @@ end PointPairs
 
 section VeryAmple
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0E8T](https://stacks.math.columbia.edu/tag/0E8T), with the classification of
 the degree-two subschemes proved.** Let `k` be algebraically closed, let `X` be proper over `k`
@@ -644,12 +646,12 @@ zero-dimensional subschemes into point pairs and fat points PROVED; what is stil
 assumed is the Tag 0FCY morphism to 𝐏(E) with its twist identification, inherited from \
 Tag 0E8S, and completeness of the linear system it realizes"]
 theorem isRelativelyVeryAmple_of_surjectsOnDegreeTwo_of_complete
-    {E : (Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent]
-    (p : X ⟶ Spec (CommRingCat.of k)) [IsProper p]
+    {E : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules} [E.IsQuasicoherent]
+    (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [AlgebraicGeometry.IsProper p]
     (i : X ⟶ (relativeProj (symAlgebra E)).scheme)
     (h : i ≫ (relativeProj (symAlgebra E)).toBase = p)
     {L : X.Modules} [IsInvertibleModule X L]
-    (e : (Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistOne E) ≅ L)
     {V : Type v} {t : V → (twistOne E).val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, e.hom.val.app (op ⊤) (pullbackSectionTop i (twistOne E) (t v)) = ψ v)
     (hfull : Function.Surjective ψ) (hsurj : SurjectsOnDegreeTwo p L) :
@@ -667,14 +669,14 @@ This is the criterion of [Stacks, Tag 0E8S](https://stacks.math.columbia.edu/tag
 separation conditions supplied from the degree-two hypothesis of Tag 0E8T; the target is
 arbitrary, so a morphism to any separated `k`-scheme realizing the complete linear system of `ℒ`
 may be fed to it. -/
-theorem isClosedImmersion_of_surjectsOnDegreeTwo {Y : Scheme.{u}} (f : X ⟶ Y)
-    (p : X ⟶ Spec (CommRingCat.of k)) (q : Y ⟶ Spec (CommRingCat.of k)) (hfq : f ≫ q = p)
-    [IsProper p] [IsSeparated q] {M : Y.Modules} {L : X.Modules} [IsInvertibleModule X L]
-    (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+theorem isClosedImmersion_of_surjectsOnDegreeTwo {Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (q : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) (hfq : f ≫ q = p)
+    [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.IsSeparated q] {M : Y.Modules} {L : X.Modules} [IsInvertibleModule X L]
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
     (hfull : Function.Surjective ψ) (hsurj : SurjectsOnDegreeTwo p L) :
-    IsClosedImmersion f :=
+    AlgebraicGeometry.IsClosedImmersion f :=
   isClosedImmersion_of_separatesClosedPoints_of_separatesTangentVectors f p q hfq θ htψ
     (separatesClosedPoints_of_surjectsOnDegreeTwo p hsurj (hasDegreeTwoPointPairs p L) hfull)
     (separatesTangentVectors_of_surjectsOnDegreeTwo p hsurj (hasDegreeTwoFatPoints p L) hfull)
@@ -684,3 +686,4 @@ end VeryAmple
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,13 +41,15 @@ the cohomological dimension of the localization.
 * [Stacks Project, Tag 06DI](https://stacks.math.columbia.edu/tag/06DI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- In this import closure two global instances make unrelated searches time out: every
 -- `IsIntegral Y` goal is sent through `IsVariety.toIsIntegral` over all fields and morphisms, and
@@ -71,14 +73,14 @@ private theorem natCast_le_trdeg_of_le_ringKrullDim {K T : Type u} [Field K] [Co
 
 section Chart
 
-variable (B : BigEtaleSite.{u}) {Y : Scheme.{u}} (hS : B.Contains Y) {R : CommRingCat.{u}}
-  (ιV : Spec R ⟶ Y) [IsOpenImmersion ιV] (s : GeometricPoint Y) (y' : Spec R)
+variable (B : BigEtaleSite.{u}) {Y : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains Y) {R : CommRingCat.{u}}
+  (ιV : AlgebraicGeometry.Spec R ⟶ Y) [AlgebraicGeometry.IsOpenImmersion ιV] (s : GeometricPoint Y) (y' : AlgebraicGeometry.Spec R)
   (hy : ιV y' = s.hom (IsLocalRing.closedPoint s.residueField))
 
 /-- The identification of the stalk of an affine chart at `y'` with the stalk of `Y` at the image
 `s` of a geometric point, when the two points agree. -/
 def affineChartStalkIso :
-    (Spec R).presheaf.stalk y' ≅
+    (AlgebraicGeometry.Spec R).presheaf.stalk y' ≅
       Y.presheaf.stalk (s.hom (IsLocalRing.closedPoint s.residueField)) :=
   (asIso (ιV.stalkMap y')).symm ≪≫ Y.presheaf.stalkCongr (Inseparable.of_eq hy)
 
@@ -87,27 +89,27 @@ of `Y` at a geometric point lying over the point `y'` of the chart: localization
 identification with the stalk of `Y`, and the map to the strict henselization. -/
 def chartToEtaleLocalRing : R →+* ↥(etaleLocalRing B Y hS s) :=
   (structureSheafStalkFromLocalRing B Y hS s).comp
-    (((Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ y' trivial ≫
+    (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.germ ⊤ y' trivial ≫
       (affineChartStalkIso ιV s y' hy).hom).hom)
 
 /-- **The canonical morphism from the strict henselization factors through an affine chart.** -/
 theorem spec_chartToEtaleLocalRing_comp :
-    Spec.map (CommRingCat.ofHom (chartToEtaleLocalRing B hS ιV s y' hy)) ≫ ιV =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartToEtaleLocalRing B hS ιV s y' hy)) ≫ ιV =
       strictHenselizationToBase B Y hS s := by
   have h3 : Y.fromSpecStalk (ιV y') =
-      Spec.map (asIso (ιV.stalkMap y')).inv ≫ (Spec R).fromSpecStalk y' ≫ ιV := by
-    rw [← Scheme.SpecMap_stalkMap_fromSpecStalk ιV (x := y'), ← Category.assoc, ← Spec.map_comp,
-      asIso_inv, IsIso.hom_inv_id, Spec.map_id, Category.id_comp]
+      AlgebraicGeometry.Spec.map (asIso (ιV.stalkMap y')).inv ≫ (AlgebraicGeometry.Spec R).fromSpecStalk y' ≫ ιV := by
+    rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk ιV (x := y'), ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+      asIso_inv, IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id, Category.id_comp]
   have hφ : CommRingCat.ofHom (chartToEtaleLocalRing B hS ιV s y' hy) =
-      ((Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ y' trivial) ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).presheaf.germ ⊤ y' trivial) ≫
         (asIso (ιV.stalkMap y')).inv ≫
         Y.presheaf.stalkSpecializes (Inseparable.of_eq hy).ge ≫
           CommRingCat.ofHom (structureSheafStalkFromLocalRing B Y hS s) := rfl
   rw [hφ, strictHenselizationToBase,
-    ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := Y) (Inseparable.of_eq hy).ge, h3,
-    Spec.fromSpecStalk_eq]
-  simp only [Spec.map_comp, Category.assoc]
-  conv_rhs => rw [← Category.assoc, ← Spec.map_comp]
+    ← AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := Y) (Inseparable.of_eq hy).ge, h3,
+    AlgebraicGeometry.Spec.fromSpecStalk_eq]
+  simp only [AlgebraicGeometry.Spec.map_comp, Category.assoc]
+  conv_rhs => rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- The ring map `φ` contracts the maximal ideal of the étale local ring to the prime `y'`. -/
@@ -122,16 +124,16 @@ theorem comap_chartToEtaleLocalRing_maximalIdeal :
 
 /-- The base change of `j` to the strict henselization has image the basic open of `φ(t)`, when
 `j` is the basic open `D(t)` in the chart. -/
-private theorem range_strictHenselizationBaseChangeToStrictHenselization_of_chart {X : Scheme.{u}}
-    (j : X ⟶ Y) (t : R) (ht : ∀ p : Spec R, ιV p ∈ Set.range j ↔ t ∉ p.asIdeal) :
+private theorem range_strictHenselizationBaseChangeToStrictHenselization_of_chart {X : AlgebraicGeometry.Scheme.{u}}
+    (j : X ⟶ Y) (t : R) (ht : ∀ p : AlgebraicGeometry.Spec R, ιV p ∈ Set.range j ↔ t ∉ p.asIdeal) :
     Set.range (strictHenselizationBaseChangeToStrictHenselization B hS j s) =
-      Set.range (Spec.map (CommRingCat.ofHom (algebraMap ↥(etaleLocalRing B Y hS s)
+      Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥(etaleLocalRing B Y hS s)
         (Localization.Away (chartToEtaleLocalRing B hS ιV s y' hy t))))) := by
   change Set.range (pullback.snd j (strictHenselizationToBase B Y hS s)) = _
-  rw [Scheme.Pullback.range_snd]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
   ext p
   simp only [Set.mem_preimage]
-  rw [← spec_chartToEtaleLocalRing_comp B hS ιV s y' hy, Scheme.Hom.comp_apply, ht]
+  rw [← spec_chartToEtaleLocalRing_comp B hS ιV s y' hy, AlgebraicGeometry.Scheme.Hom.comp_apply, ht]
   change t ∉ (PrimeSpectrum.comap (chartToEtaleLocalRing B hS ιV s y' hy) p).asIdeal ↔
     p ∈ Set.range (PrimeSpectrum.comap (algebraMap ↥(etaleLocalRing B Y hS s)
       (Localization.Away (chartToEtaleLocalRing B hS ιV s y' hy t))))
@@ -142,12 +144,12 @@ private theorem range_strictHenselizationBaseChangeToStrictHenselization_of_char
 variable [IsDomain R] [IsIntegrallyClosed R]
 
 /-- The `R`-algebra structure on the stalk of `Spec R` at `y'`. -/
-local instance : Algebra R ((Spec R).presheaf.stalk y') :=
-  (StructureSheaf.toStalk R y').hom.toAlgebra
+local instance : Algebra R ((AlgebraicGeometry.Spec R).presheaf.stalk y') :=
+  (AlgebraicGeometry.StructureSheaf.toStalk R y').hom.toAlgebra
 
 /-- The stalk of `Spec R` at `y'` is the localization of `R` at the prime `y'`. -/
-local instance : IsLocalization.AtPrime ((Spec R).presheaf.stalk y') y'.asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk R y'
+local instance : IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk y') y'.asIdeal :=
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R y'
 
 include ιV y' hy in
 /-- The local ring of `Y` at the image of `y'` is a normal domain, being a localization of the
@@ -158,9 +160,9 @@ theorem isDomain_and_isIntegrallyClosed_stalk_of_chart :
   let e := (affineChartStalkIso ιV s y' hy).commRingCatIsoToRingEquiv
   have hle : y'.asIdeal.primeCompl ≤ nonZeroDivisors R :=
     y'.asIdeal.primeCompl_le_nonZeroDivisors
-  have : IsDomain ((Spec R).presheaf.stalk y') :=
+  have : IsDomain ((AlgebraicGeometry.Spec R).presheaf.stalk y') :=
     IsLocalization.isDomain_of_le_nonZeroDivisors (M := y'.asIdeal.primeCompl) _ hle
-  have : IsIntegrallyClosed ((Spec R).presheaf.stalk y') :=
+  have : IsIntegrallyClosed ((AlgebraicGeometry.Spec R).presheaf.stalk y') :=
     isIntegrallyClosed_of_isLocalization _ _ hle
   exact ⟨e.symm.injective.isDomain _, IsIntegrallyClosed.of_equiv e⟩
 
@@ -188,23 +190,23 @@ theorem injective_and_isAlgebraic_chartToEtaleLocalRing :
   have : Module.FaithfullyFlat S O :=
     IsLocalRing.IsHenselization.faithfullyFlat (L := ResidueField O)
   have hφ : chartToEtaleLocalRing B hS ιV s y' hy =
-      (algebraMap S O).comp ((e : (Spec R).presheaf.stalk y' →+* S).comp
-        (algebraMap R ((Spec R).presheaf.stalk y'))) := rfl
+      (algebraMap S O).comp ((e : (AlgebraicGeometry.Spec R).presheaf.stalk y' →+* S).comp
+        (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk y'))) := rfl
   refine ⟨?_, ?_⟩
   · rw [hφ]
     exact (FaithfulSMul.algebraMap_injective S O).comp
       (e.injective.comp (IsLocalization.injective _ y'.asIdeal.primeCompl_le_nonZeroDivisors))
   · let := (chartToEtaleLocalRing B hS ιV s y' hy).toAlgebra
-    let : Algebra R S := ((e : (Spec R).presheaf.stalk y' →+* S).comp
-      (algebraMap R ((Spec R).presheaf.stalk y'))).toAlgebra
+    let : Algebra R S := ((e : (AlgebraicGeometry.Spec R).presheaf.stalk y' →+* S).comp
+      (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk y'))).toAlgebra
     have : IsScalarTower R S O := .of_algebraMap_eq' hφ
     have hRS : Algebra.IsAlgebraic R S := by
-      have := IsLocalization.isAlgebraic (R := R) (S := (Spec R).presheaf.stalk y')
+      have := IsLocalization.isAlgebraic (R := R) (S := (AlgebraicGeometry.Spec R).presheaf.stalk y')
         y'.asIdeal.primeCompl
       refine ⟨fun x => ?_⟩
       obtain ⟨x, rfl⟩ := e.surjective x
-      let f : (Spec R).presheaf.stalk y' →ₐ[R] S :=
-        { (e : (Spec R).presheaf.stalk y' →+* S) with commutes' := fun _ => rfl }
+      let f : (AlgebraicGeometry.Spec R).presheaf.stalk y' →ₐ[R] S :=
+        { (e : (AlgebraicGeometry.Spec R).presheaf.stalk y' →+* S) with commutes' := fun _ => rfl }
       exact (Algebra.IsAlgebraic.isAlgebraic x).algHom f
     have hSO : Algebra.IsAlgebraic S O :=
       isAlgebraic_of_isHenselization S O (ResidueField O) (FractionRing S)
@@ -214,7 +216,7 @@ end Chart
 
 section Interlude
 
-open Stacks.EtaleCohomology AlgebraicGeometry.Scheme
+open Stacks.EtaleCohomology _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -231,16 +233,16 @@ The stalk formula for higher direct images (Stacks 03Q9) enters as
 public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_chart
     {K : Type u} [Field K] {R : CommRingCat.{u}} [IsDomain R] [IsIntegrallyClosed R]
     [Algebra K R] [Algebra.FiniteType K R] (d : ℕ) (hR : Algebra.trdeg K R ≤ d)
-    {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j] [QuasiCompact j]
-    (ιV : Spec R ⟶ Y) [IsOpenImmersion ιV] (t : R) (ht0 : t ≠ 0)
-    (ht : ∀ p : Spec R, ιV p ∈ Set.range j ↔ t ∉ p.asIdeal)
-    (s : GeometricPoint Y) (y' : Spec R)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
+    (ιV : AlgebraicGeometry.Spec R ⟶ Y) [AlgebraicGeometry.IsOpenImmersion ιV] (t : R) (ht0 : t ≠ 0)
+    (ht : ∀ p : AlgebraicGeometry.Spec R, ιV p ∈ Set.range j ↔ t ∉ p.asIdeal)
+    (s : GeometricPoint Y) (y' : AlgebraicGeometry.Spec R)
     (hy : ιV y' = s.hom (IsLocalRing.closedPoint s.residueField))
     (hty : t ∈ y'.asIdeal) (a m : ℕ)
     (ha' : (a : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ y'.asIdeal)) (hd : d ≤ a + 1 + m)
-    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Z : Scheme.{u}⦄ [IsAffine Z] (g : Z ⟶ Spec (.of E))
-      [LocallyOfFiniteType g], topologicalKrullDim Z ≤ m →
-        etaleCohomologicalDimension Z ≤ m + etaleCohomologicalDimension (Spec (.of E)))
+    (hIH : ∀ ⦃E : Type u⦄ [Field E] ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ [AlgebraicGeometry.IsAffine Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of E))
+      [AlgebraicGeometry.LocallyOfFiniteType g], topologicalKrullDim Z ≤ m →
+        AlgebraicGeometry.Scheme.etaleCohomologicalDimension Z ≤ m + AlgebraicGeometry.Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of E)))
     (F : Sheaf X.smallEtaleTopology Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) (q : ℕ) (hq : m + 1 < q) :
     IsZero ((smallEtaleStalkAb s.hom).obj
@@ -267,12 +269,12 @@ public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_chart
   have hFa : (a : Cardinal) ≤ Algebra.trdeg K Fl := by
     have hcomap := comap_chartToEtaleLocalRing_maximalIdeal B hS ιV s y' hy
     let ρ₀ : R →ₐ[K] ResidueField O :=
-      { toRingHom := (residue O).comp φ, commutes' := fun _ => rfl }
+      { toRingHom := (IsLocalRing.residue O).comp φ, commutes' := fun _ => rfl }
     have hρ₀ : ∀ r ∈ y'.asIdeal, ρ₀ r = 0 := fun r hr =>
       (residue_eq_zero_iff _).2 (by rwa [← hcomap] at hr)
     let ρ := Ideal.Quotient.liftₐ y'.asIdeal ρ₀ hρ₀
     have hρ : Function.Injective ρ := RingHom.lift_injective_of_ker_le_ideal y'.asIdeal
-      (f := (residue O).comp φ) hρ₀ fun r hr => by
+      (f := (IsLocalRing.residue O).comp φ) hρ₀ fun r hr => by
         rw [← hcomap]; exact (residue_eq_zero_iff _).1 hr
     -- Noether normalization: `R/y'` is finite over a polynomial ring `K[t₁, …, tₖ] ⊆ R/y'`, so
     -- `dim(R/y') = k ≤ trdeg_K(R/y')`
@@ -285,9 +287,9 @@ public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_chart
   have hf0 : f ≠ 0 := fun h => ht0 (hφinj (h.trans (map_zero φ).symm))
   have hcd := Scheme.etaleCohomologicalDimension_spec_away_le ψ a m hFa htrO f hf hf0 hIH
   -- the base change of `j` to the strict henselization is `Spec O_f`
-  let e := IsOpenImmersion.isoOfRangeEq
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq
     (strictHenselizationBaseChangeToStrictHenselization B hS j s)
-    (Spec.map (CommRingCat.ofHom (algebraMap O (Localization.Away f))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap O (Localization.Away f))))
     (range_strictHenselizationBaseChangeToStrictHenselization_of_chart B hS ιV s y' hy j t ht)
   let G := (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS j s)).obj F
   have hG : Stacks.Torsion.torsionSheafProperty _ G :=
@@ -296,7 +298,7 @@ public theorem isZero_stalk_rightDerived_smallEtalePushforwardAb_of_chart
         (strictHenselizationBaseChangeToSource B hS j s)).app F).symm
       (torsionSheafProperty_etaleAbelianInverseImage.{u, 0} _ F hF)
   exact (sheafHSmallEtalePushforwardAddEquiv e.hom G q).toEquiv.subsingleton_congr.2
-    (isEtaleCohomologyBound_etaleCohomologicalDimension _ _
+    (AlgebraicGeometry.Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension _ _
       (torsionSheafProperty_smallEtaleDirectImageAb.{0} e.hom G hG) q
       (lt_of_le_of_lt hcd (by exact_mod_cast hq)))
 
@@ -305,3 +307,4 @@ end Interlude
 end AlgebraicGeometry
 
 end
+end Stacks

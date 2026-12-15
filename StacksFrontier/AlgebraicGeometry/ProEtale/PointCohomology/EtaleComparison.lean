@@ -26,7 +26,8 @@ locally constant equivariant functions on geometric points with values in `N`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology
 
 universe u r w
 
@@ -86,25 +87,25 @@ def discSheafFunctor : Rep.{w} Λ (galoisGroup K) ⥤
 /-- On an étale object every equivariant function on geometric points is a section of the
 discrete sheaf: geometric points of an object of finite type are discrete on affine objects. -/
 lemma mem_contSections_of_etale (N : Rep.{w} Λ (galoisGroup K)) (U : (base K).Etale)
-    (f : GeomPt K ((base K).etaleToProetale.obj U) → N)
+    (f : GeomPt K ((Scheme.etaleToProetale (base K)).obj U) → N)
     (hf : ∀ (g : galoisGroup K) φ, f (g • φ) = N.ρ g (f φ)) :
     letI : TopologicalSpace N := ⊥
     haveI : DiscreteTopology N := ⟨rfl⟩
     haveI : ContinuousConstSMul Λ N := ⟨fun _ ↦ continuous_of_discreteTopology⟩
-    f ∈ contSections Λ N.ρ ((base K).etaleToProetale.obj U) := by
+    f ∈ contSections Λ N.ρ ((Scheme.etaleToProetale (base K)).obj U) := by
   let : TopologicalSpace N := ⊥
   have : DiscreteTopology N := ⟨rfl⟩
   have : ContinuousConstSMul Λ N := ⟨fun _ ↦ continuous_of_discreteTopology⟩
   refine ⟨hf, fun A a hA ↦ ?_⟩
   have := hA
-  have : Etale (GeomPt.strHom ((base K).etaleToProetale.obj U)) := U.prop
+  have : Etale (GeomPt.strHom ((Scheme.etaleToProetale (base K)).obj U)) := U.prop
   exact GeomPt.continuous_comp_map_of_locallyOfFiniteType a f
 
 variable (Λ) in
 /-- **On the étale site the discrete sheaf is the presheaf of equivariant functions.** -/
 def presheafFunctorIsoDisc : presheafFunctor K Λ ≅ discSheafFunctor Λ ⋙
     sheafToPresheaf (Scheme.ProEt.topology (base K)) (ModuleCat.{max (u + 1) r w} Λ) ⋙
-      (Functor.whiskeringLeft _ _ _).obj (base K).etaleToProetale.op :=
+      (Functor.whiskeringLeft _ _ _).obj (Scheme.etaleToProetale (base K)).op :=
   NatIso.ofComponents (fun N ↦ NatIso.ofComponents (fun U ↦ LinearEquiv.toModuleIso
     { toFun a := ⟨⟨a.down.val, mem_contSections_of_etale N U.unop a.down.val a.down.property⟩⟩
       invFun b := ⟨⟨b.down.val, b.down.property.1⟩⟩
@@ -117,7 +118,7 @@ def presheafFunctorIsoDisc : presheafFunctor K Λ ≅ discSheafFunctor Λ ⋙
 
 variable (K) in
 /-- The inclusion of the small étale site of `Spec K` into its small pro-étale site. -/
-abbrev etaleInc : (base K).Etale ⥤ (base K).ProEt := (base K).etaleToProetale
+abbrev etaleInc : (base K).Etale ⥤ (base K).ProEt := (Scheme.etaleToProetale (base K))
 
 section LanElements
 
@@ -394,7 +395,7 @@ def etaleSheafIsoDisc : etaleSheaf K Λ ≅ discSheafFunctor.{u, r, w} Λ ⋙ ep
       (presheafToSheaf (base K).smallEtaleTopology (ModuleCat.{max (u + 1) r w} Λ)) ≪≫
     (Iso.refl _ : (discSheafFunctor.{u, r, w} Λ ⋙ sheafToPresheaf (Scheme.ProEt.topology (base K))
         (ModuleCat.{max (u + 1) r w} Λ) ⋙ (Functor.whiskeringLeft _ _ _).obj
-          (base K).etaleToProetale.op) ⋙
+          (Scheme.etaleToProetale (base K)).op) ⋙
         presheafToSheaf (base K).smallEtaleTopology (ModuleCat.{max (u + 1) r w} Λ) ≅
       (discSheafFunctor.{u, r, w} Λ ⋙ epsDirect.{u, r, w} K Λ) ⋙
         (sheafToPresheaf (base K).smallEtaleTopology (ModuleCat.{max (u + 1) r w} Λ) ⋙
@@ -412,3 +413,4 @@ def proetaleSheafIsoDisc : proetaleSheaf K Λ ≅ discSheafFunctor.{u, r, w} Λ 
     Functor.associator _ _ _ ≪≫ inverseImageDirectImageDiscIso Λ
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

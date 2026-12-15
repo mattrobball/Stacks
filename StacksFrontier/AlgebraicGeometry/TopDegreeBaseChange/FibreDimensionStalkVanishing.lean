@@ -66,7 +66,7 @@ theorem isZero_stalk_rightDerivedPlus_of_topologicalKrullDim_fiber_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (y : Y) (d : ℕ)
     (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).presheaf.stalk y) :=
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F).presheaf.stalk y) :=
   isZero_stalk_rightDerivedPlus_of_cohomology_vanishing f y d hdim
     (cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le d) F i hi
 
@@ -93,11 +93,11 @@ theorem exists_isAffineOpen_topDegreeBaseChange_of_topologicalKrullDim_fiber_le
       CompactSpace V.toScheme ∧ QuasiSeparatedSpace V.toScheme ∧
       (∀ (i : ℤ), (d : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)) ∧
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)) ∧
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (i : ℤ), (d : ℤ) < i → ∀ (F' : X'.Modules), F'.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F')) ∧
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F')) ∧
       (∀ {X' Y' : Scheme.{u}} (g' : X' ⟶ (f ⁻¹ᵁ V).toScheme) (f' : X' ⟶ Y')
           (g : Y' ⟶ V.toScheme), IsPullback g' f' (f ∣_ V) g →
         ∀ (F' : SheafOfModules.{u} (structureSheafRing X'.toRingedSpace)), F'.IsQuasicoherent →

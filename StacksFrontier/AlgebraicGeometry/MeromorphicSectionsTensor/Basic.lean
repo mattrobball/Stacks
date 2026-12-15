@@ -104,7 +104,7 @@ theorem isQuasicoherent_meromorphicSections
       (R := Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf) F := hF
   exact (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     (meromorphicSectionsIsoTensor X F)
-    (_root_.AlgebraicGeometry.tensor_isQC X.toRingedSpace (meromorphicFunctions X) F)
+    (tensor_isQC X.toRingedSpace (meromorphicFunctions X) F)
 
 end Stacks.AlgebraicGeometry.MeromorphicSectionsTensor
 

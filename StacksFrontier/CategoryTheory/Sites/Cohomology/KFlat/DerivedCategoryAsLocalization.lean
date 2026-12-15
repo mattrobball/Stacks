@@ -95,7 +95,7 @@ theorem kFlatLocalizer_isLocalizedEquivalence :
   obtain ⟨hsat, hcompat⟩ :=
     quasiIso_isSaturated_and_isCompatibleWithTriangulation.{c, u, u} X.O
   let _ := hcompat
-  exact (isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
+  exact (CategoryTheory.ObjectProperty.isSaturated_and_isCompatibleWithTriangulation_inverseImage_ι_and_isLocalizedEquivalence
     (kFlatObjects.{c, u, u} X.O)
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ))

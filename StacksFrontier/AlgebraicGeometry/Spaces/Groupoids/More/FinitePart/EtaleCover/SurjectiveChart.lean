@@ -13,9 +13,10 @@ in algebraically closed fields, and the main result
 04QG.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -50,8 +51,8 @@ local instance (priority := high) hasPullback_presheaf_surjectiveChart
   (hasPullbacks_presheaf_surjectiveChart B S hS).has_limit _
 
 private theorem pairwise_disjoint_preimage_subtype {P Q : Scheme.{u}} (k : P ⟶ Q)
-    {I : Type*} {D : I → Q.Opens} (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
-    (J : Set I) : Pairwise (fun i j : J ↦ Disjoint (k ⁻¹ᵁ D i.val) (k ⁻¹ᵁ D j.val)) := by
+    {I : Type*} {D : I → Q.Opens} (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)))
+    (J : Set I) : _root_.Pairwise (fun i j : J ↦ Disjoint (k ⁻¹ᵁ D i.val) (k ⁻¹ᵁ D j.val)) := by
   intro i j hij
   apply TopologicalSpace.Opens.coe_disjoint.mp
   have h := TopologicalSpace.Opens.coe_disjoint.mpr (hD (Subtype.coe_injective.ne hij))
@@ -64,27 +65,27 @@ private theorem exists_site_chart_family_of_etale_decomposition
     (a : U ⟶ (BigFppfOver.toScheme B S hS).obj Y)
     [Etale a] (u : U)
     {I : Type u} [Finite I]
-    (D : I → (pullback ((BigFppfOver.toScheme B S hS).map f) a).Opens)
-    (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
+    (D : I → (Limits.pullback ((BigFppfOver.toScheme B S hS).map f) a).Opens)
+    (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j)))
     (hfin : ∀ i, IsFinite ((D i).ι ≫
       pullback.snd ((BigFppfOver.toScheme B S hS).map f) a)) :
     ∃ (V : BigFppfOver B S hS) (b : V ⟶ Y)
       (j : (BigFppfOver.toScheme B S hS).obj V ⟶ U)
       (v : (BigFppfOver.toScheme B S hS).obj V)
-      (k : (BigFppfOver.toScheme B S hS).obj (pullback b f) ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map f) a),
+      (k : (BigFppfOver.toScheme B S hS).obj (Limits.pullback b f) ⟶
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map f) a),
       IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsOpenImmersion j ∧ j v = u ∧
       j ≫ a = (BigFppfOver.toScheme B S hS).map b ∧
       Etale ((BigFppfOver.toScheme B S hS).map b) ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤
-        ((BigFppfOver.toScheme B S hS).obj Y).size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) ∧
       k ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map f) a =
         (BigFppfOver.toScheme B S hS).map (pullback.snd b f) ∧
       k ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map f) a =
         (BigFppfOver.toScheme B S hS).map (pullback.fst b f) ≫ j ∧
       (∀ J : Set I, ∃ (W : BigFppfOver B S hS)
-        (h : W ⟶ pullback b f)
+        (h : W ⟶ Limits.pullback b f)
         (z : Space.FiniteOpenSubspace B S hS (schemeSpaceMap f)
           (schemeSpace V))
         (p : yoneda.obj V ⟶
@@ -101,15 +102,15 @@ private theorem exists_site_chart_family_of_etale_decomposition
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         ∃ (e : (BigFppfOver.toScheme B S hS).obj W ≅
           ∐ fun i : J ↦ ((k ⁻¹ᵁ D i.val)).toScheme),
-          e.hom ≫ Sigma.desc (fun i : J ↦ (k ⁻¹ᵁ D i.val).ι) =
+          e.hom ≫ Limits.Sigma.desc (fun i : J ↦ (k ⁻¹ᵁ D i.val).ι) =
             (BigFppfOver.toScheme B S hS).map h) := by
   let q := BigFppfOver.toScheme B S hS
   obtain ⟨V, b, j, v, k, hV, hj, hv, hb, hbe, hsize, hk, sq⟩ :=
     exists_site_pullback_neighborhood B S hS f a u
   refine ⟨V, b, j, v, k, hV, hj, hv, hb, hbe, hsize, hk, sq.w, ?_⟩
   intro J
-  let E : J → (q.obj (pullback b f)).Opens := fun i ↦ k ⁻¹ᵁ D i.val
-  have hE : Pairwise (fun i j ↦ Disjoint (E i) (E j)) :=
+  let E : J → (q.obj (Limits.pullback b f)).Opens := fun i ↦ k ⁻¹ᵁ D i.val
+  have hE : _root_.Pairwise (fun i j ↦ Disjoint (E i) (E j)) :=
     pairwise_disjoint_preimage_subtype k hD J
   have hEfin (i : J) : IsFinite ((E i).ι ≫ q.map (pullback.fst b f)) :=
     isFinite_preimage_open_of_isPullback k (q.map (pullback.fst b f))
@@ -163,17 +164,17 @@ private theorem schemeChart_pullback_isRepresentable
     (hf_sep : Space.IsSeparated B S hS f.hom)
     (hf_lqf : Space.IsLocallyQuasiFinite B S hS f.hom)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) :
-    (pullback f.hom g).IsRepresentable := by
+    (Limits.pullback f.hom g).IsRepresentable := by
   let hV : IsAlgebraicSpace B S hS (yoneda.obj V) :=
     isAlgebraicSpace_yoneda B S hS V
-  let hP : IsAlgebraicSpace B S hS (pullback f.hom g) :=
+  let hP : IsAlgebraicSpace B S hS (Limits.pullback f.hom g) :=
     isAlgebraicSpace_pullback B S hS f.hom g X.property hV Y.property
   let Vsp : AlgebraicSpaces B S hS := ⟨yoneda.obj V, hV⟩
   let gsp : Vsp ⟶ Y := ObjectProperty.homMk g
   have hprops := separated_and_locallyQuasiFinite_pullback B S hS f gsp
     hf_sep hf_lqf
   exact Space.isRepresentable_of_locallyQuasiFinite_separated B S hS
-    (pullback f.hom g) (yoneda.obj V) hP hV (pullback.snd f.hom g)
+    (Limits.pullback f.hom g) (yoneda.obj V) hP hV (pullback.snd f.hom g)
     inferInstance hprops.2 hprops.1
 
 private theorem exists_presheaf_cover_of_isPullback
@@ -329,14 +330,14 @@ private theorem algebraicClosure_spec_mem
     (hX : B.Contains X) (x : X) :
     B.Contains (Spec (.of (AlgebraicClosure (X.residueField x)))) := by
   let K := X.residueField x
-  have hfield : Cardinal.mk K ≤ X.size := by
-    have hs : (Spec (.of K)).size ≤ X.size :=
+  have hfield : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size X) := by
+    have hs : (AlgebraicGeometry.Scheme.size (Spec (.of K))) ≤ (AlgebraicGeometry.Scheme.size X) :=
       Scheme.size_le_of_mono_quasiCompact (X.fromSpecResidueField x)
     rw [Scheme.size_Spec] at hs
     exact (le_max_right _ _).trans hs
-  have hcard : Cardinal.mk (AlgebraicClosure K) ≤ X.size :=
+  have hcard : Cardinal.mk (AlgebraicClosure K) ≤ (AlgebraicGeometry.Scheme.size X) :=
     (Algebra.IsAlgebraic.cardinalMk_le_max K (AlgebraicClosure K)).trans
-      (max_le hfield X.aleph0_le_size)
+      (max_le hfield (AlgebraicGeometry.Scheme.aleph0_le_size X))
   exact Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (CommRingCat.of (AlgebraicClosure K)) hX
     (hcard.trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
@@ -345,8 +346,8 @@ private theorem algebraicClosure_spec_mem
 identified with `yoneda.obj W` via `j : W ⟶ pullback b f`. -/
 private theorem iso_comp_subfunctor_ι_comp_projections
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y U W : BigFppfOver B S hS} (f : X ⟶ Y) (b : U ⟶ Y) (j : W ⟶ pullback b f)
-    {Z : Subfunctor (pullback (yoneda.map b) (yoneda.map f))} (i : yoneda.obj W ≅ Z.toFunctor)
+    {X Y U W : BigFppfOver B S hS} (f : X ⟶ Y) (b : U ⟶ Y) (j : W ⟶ Limits.pullback b f)
+    {Z : Subfunctor (Limits.pullback (yoneda.map b) (yoneda.map f))} (i : yoneda.obj W ≅ Z.toFunctor)
     (hi : yoneda.map j ≫ ((IsPullback.of_hasPullback b f).map yoneda).isoPullback.hom =
       i.hom ≫ Z.ι) :
     i.hom ≫ Z.ι ≫ pullback.fst (yoneda.map b) (yoneda.map f) =
@@ -368,7 +369,7 @@ private theorem exists_open_representation_of_finite_part
     (z : Space.FiniteOpenSubspace B S hS
       (schemeSpaceMap f) (schemeSpace U))
     (hz : z.toBase = schemeSpaceMap b) :
-    ∃ (W : BigFppfOver B S hS) (j : W ⟶ pullback b f),
+    ∃ (W : BigFppfOver B S hS) (j : W ⟶ Limits.pullback b f),
       IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) ∧
       IsFinite ((BigFppfOver.toScheme B S hS).map
         (j ≫ pullback.fst b f)) ∧
@@ -384,7 +385,7 @@ private theorem exists_open_representation_of_finite_part
   obtain ⟨W, p, e, _, hfinite, he, hopen⟩ :=
     exists_finite_representation_of_affine_base B S hS U hU z
   let i := ((IsPullback.of_hasPullback b f).map yoneda).isoPullback
-  let j : W ⟶ pullback b f :=
+  let j : W ⟶ Limits.pullback b f :=
     yoneda.preimage (e.hom ≫ z.subspace.ι ≫ i.inv)
   have hj : yoneda.map j ≫ i.hom = e.hom ≫ z.subspace.ι := by
     simp [j]
@@ -417,8 +418,8 @@ private theorem isFinite_opensRange_projection
 
 private theorem opensRange_sigma_desc_opens
     {X : Scheme.{u}} {I : Type u} (D : I → X.Opens)
-    [IsOpenImmersion (Sigma.desc fun i ↦ (D i).ι)] :
-    (Sigma.desc fun i ↦ (D i).ι).opensRange = ⨆ i, D i := by
+    [IsOpenImmersion (Limits.Sigma.desc fun i ↦ (D i).ι)] :
+    (Limits.Sigma.desc fun i ↦ (D i).ι).opensRange = ⨆ i, D i := by
   ext
   simp [(sigmaMk _).symm.exists_congr_left, ← Scheme.Hom.comp_apply,
     Scheme.Opens.exists_toScheme]
@@ -483,10 +484,10 @@ private theorem isBaseChange_of_represented_open_pullback
     {X Y U U' W W' : BigFppfOver B S hS}
     (f : X ⟶ Y) (b : U ⟶ Y) (b' : U' ⟶ Y) (l : U' ⟶ U)
     (hl : l ≫ b = b')
-    (L : pullback b' f ⟶ pullback b f)
+    (L : Limits.pullback b' f ⟶ Limits.pullback b f)
     (hLfst : L ≫ pullback.fst b f = pullback.fst b' f ≫ l)
     (hLsnd : L ≫ pullback.snd b f = pullback.snd b' f)
-    (j : W ⟶ pullback b f) (j' : W' ⟶ pullback b' f)
+    (j : W ⟶ Limits.pullback b f) (j' : W' ⟶ Limits.pullback b' f)
     [Mono j] [Mono j'] (m : W' ⟶ W) (sq : IsPullback m j' j L)
     (z : Space.FiniteOpenSubspace B S hS
       (schemeSpaceMap f)
@@ -588,7 +589,7 @@ private theorem exists_chart_of_site_coproduct
 
 private theorem isFinite_preimage_isoPullback_inv_opensRange
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y U W : BigFppfOver B S hS} (f : X ⟶ Y) (b : U ⟶ Y) (j : W ⟶ pullback b f)
+    {X Y U W : BigFppfOver B S hS} (f : X ⟶ Y) (b : U ⟶ Y) (j : W ⟶ Limits.pullback b f)
     [IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j)]
     (hj : IsFinite ((BigFppfOver.toScheme B S hS).map (j ≫ pullback.fst b f))) :
     IsFinite ((((IsPullback.of_hasPullback b f).map
@@ -613,22 +614,22 @@ private theorem exists_pullback_map_of_lift
     (j : (BigFppfOver.toScheme B S hS).obj V ⟶ E)
     (l : (BigFppfOver.toScheme B S hS).obj R ⟶ E)
     (hl : (BigFppfOver.toScheme B S hS).map lV ≫ j = l)
-    (k : (BigFppfOver.toScheme B S hS).obj (pullback b f) ⟶
-      pullback ((BigFppfOver.toScheme B S hS).map f) a)
+    (k : (BigFppfOver.toScheme B S hS).obj (Limits.pullback b f) ⟶
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map f) a)
     (hk : k ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map f) a =
       (BigFppfOver.toScheme B S hS).map (pullback.snd b f))
     (hksnd : k ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map f) a =
       (BigFppfOver.toScheme B S hS).map (pullback.fst b f) ≫ j)
-    (k' : pullback ((BigFppfOver.toScheme B S hS).map b')
+    (k' : Limits.pullback ((BigFppfOver.toScheme B S hS).map b')
       ((BigFppfOver.toScheme B S hS).map f) ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map f) a)
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map f) a)
     (hk' : k' ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map f) a =
       pullback.snd ((BigFppfOver.toScheme B S hS).map b')
         ((BigFppfOver.toScheme B S hS).map f))
     (hk'snd : k' ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map f) a =
       pullback.fst ((BigFppfOver.toScheme B S hS).map b')
         ((BigFppfOver.toScheme B S hS).map f) ≫ l) :
-    ∃ L : pullback b' f ⟶ pullback b f,
+    ∃ L : Limits.pullback b' f ⟶ Limits.pullback b f,
       L ≫ pullback.fst b f = pullback.fst b' f ≫ lV ∧
       L ≫ pullback.snd b f = pullback.snd b' f ∧
       (BigFppfOver.toScheme B S hS).map L ≫ k =
@@ -648,17 +649,17 @@ private theorem exists_pullback_map_of_lift
       ((IsPullback.of_hasPullback b' f).map (BigFppfOver.toScheme B S hS)).isoPullback_hom_fst]
 
 private theorem isOpenImmersion_of_iso_sigma_opens {X Y : Scheme.{u}} {I : Type u}
-    (D : I → Y.Opens) (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j))) (φ : X ⟶ Y)
-    (e : X ≅ ∐ fun i ↦ (D i).toScheme) (he : e.hom ≫ Sigma.desc (fun i ↦ (D i).ι) = φ) :
+    (D : I → Y.Opens) (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j))) (φ : X ⟶ Y)
+    (e : X ≅ ∐ fun i ↦ (D i).toScheme) (he : e.hom ≫ Limits.Sigma.desc (fun i ↦ (D i).ι) = φ) :
     IsOpenImmersion φ := by
   have := isOpenImmersion_sigmaDesc_opens D hD
   subst he
   exact IsOpenImmersion.comp e.hom _
 
 private theorem opensRange_of_iso_sigma_opens {X Y : Scheme.{u}} {I : Type u}
-    (D : I → Y.Opens) (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j))) (φ : X ⟶ Y)
+    (D : I → Y.Opens) (hD : _root_.Pairwise (fun i j ↦ Disjoint (D i) (D j))) (φ : X ⟶ Y)
     [IsOpenImmersion φ] (e : X ≅ ∐ fun i ↦ (D i).toScheme)
-    (he : e.hom ≫ Sigma.desc (fun i ↦ (D i).ι) = φ) :
+    (he : e.hom ≫ Limits.Sigma.desc (fun i ↦ (D i).ι) = φ) :
     φ.opensRange = ⨆ i, D i := by
   have := isOpenImmersion_sigmaDesc_opens D hD
   subst he
@@ -680,7 +681,7 @@ private theorem preimage_iSup_preimage_of_comp_eq {P P' Q R : Scheme.{u}}
 algebraic spaces has a surjective étale scheme cover that is étale over the
 target. -/
 @[stacks 04QG]
-theorem _root_.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenSubspacePresheaf
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenSubspacePresheaf
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf_sep : Space.IsSeparated B S hS f.hom)
@@ -719,7 +720,7 @@ theorem _root_.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenS
   let C := Σ a : A, Set (I a)
   have hC : Cardinal.mk C ≤ κ :=
     cardinal_mk_finite_piece_choices_le A I κ hκ hA
-  have hVsize (c : C) : (q.obj (V c.1)).size ≤ κ :=
+  have hVsize (c : C) : (AlgebraicGeometry.Scheme.size (q.obj (V c.1))) ≤ κ :=
     (hsize c.1).trans hYsize
   obtain ⟨T, ι, eT, heT, _⟩ :=
     exists_site_coproduct_of_uniform_bound B S hS (fun c : C ↦ V c.1)
@@ -784,9 +785,9 @@ theorem _root_.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenS
   obtain ⟨L, hLfst, hLsnd, hLk⟩ := exists_pullback_map_of_lift B S hS f' (b a₀) bΩ
     (E a₀).toBase lV' hlV'b (j a₀) l hlV (k a₀) (hk a₀) (hksnd a₀) kΩ hkΩfst hkΩsnd
   let c : C := ⟨a₀, J⟩
-  let Dc : J → (q.obj (pullback (b a₀) f')).Opens :=
+  let Dc : J → (q.obj (Limits.pullback (b a₀) f')).Opens :=
     fun i ↦ k a₀ ⁻¹ᵁ D a₀ i.val
-  have hDc : Pairwise (fun i j ↦ Disjoint (Dc i) (Dc j)) :=
+  have hDc : _root_.Pairwise (fun i j ↦ Disjoint (Dc i) (Dc j)) :=
     pairwise_disjoint_preimage_subtype (k a₀) (hdisj a₀) J
   have hcOpen : IsOpenImmersion (q.map (h c)) :=
     isOpenImmersion_of_iso_sigma_opens Dc hDc _ (ep c) (he c)
@@ -819,3 +820,4 @@ theorem _root_.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenS
 end AlgebraicGeometry.FinitePartChart
 
 end
+end Stacks

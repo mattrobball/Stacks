@@ -62,13 +62,15 @@ neither `AlgebraicGeometry.RingedToposHom.inverseImageIdealSheaf` nor its functo
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
+open scoped _root_.AlgebraicGeometry
 
 section UnitComparison
 
@@ -182,3 +184,4 @@ end Ideal
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 end
+end Stacks

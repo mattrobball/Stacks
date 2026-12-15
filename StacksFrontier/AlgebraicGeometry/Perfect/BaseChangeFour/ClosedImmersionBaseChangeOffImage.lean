@@ -90,7 +90,7 @@ does not use Tor independence.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -154,7 +154,7 @@ theorem isZero_derivedStalkFunctor_of_isZero {X : Scheme.{u}} (x : X)
           (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj E)) :=
       IsZero.of_iso h2 (AlgebraicGeometry.restrictScalarsStalkObjIso x _).symm
     exact IsZero.of_iso h3
-      (((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).mapDerivedCategoryHomologyIso n).app E)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor X x) n)).app E)
   have hiso : IsIso (0 : Y ⟶ Y) := by
     rw [DerivedCategory.isIso_iff]
     intro n

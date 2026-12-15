@@ -82,32 +82,34 @@ functor, which is
 * [Stacks Project, Tag 04FX](https://stacks.math.columbia.edu/tag/04FX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
 /-- A point of an étale neighbourhood whose composite with a morphism `g` is the tautological lift
 of `y` is carried by `g` to `y`. -/
-private theorem geometricPointOfEtalePointLift_base_of_comp_eq {S : Scheme.{u}}
+private theorem geometricPointOfEtalePointLift_base_of_comp_eq {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) {U W : SmallEtale B S hS} (y : (SmallEtale.toScheme B S hS).obj U)
     (g : W ⟶ U)
     (r : (geometricPointOfEtalePoint B S hS U y).source ⟶ (SmallEtale.toScheme B S hS).obj W)
     (h : r ≫ (SmallEtale.toScheme B S hS).map g = (geometricPointOfEtalePointLift B S hS U y).val) :
     ((SmallEtale.toScheme B S hS).map g).base (r.base default) = y := by
-  have hbase := congrArg (fun k : Scheme.Hom _ _ => k.base default) h
-  simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hbase
+  have hbase := congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ => k.base default) h
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hbase
   exact hbase.trans (geometricPointOfEtalePointLift_base B S hS U y)
 
 /-- Base change along a closed immersion is cover dense: every étale scheme over the closed
 subscheme is covered by base changes of étale schemes over the ambient scheme. -/
 public instance smallEtaleBaseChange_isCoverDense {Z X : B.Scheme} (i : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map i)] :
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (smallEtaleBaseChange B i).IsCoverDense (SmallEtale.topology B Z.obj Z.property) := by
   refine ⟨fun U => ?_⟩
   apply SmallEtale.mem_topology_of_jointlySurjective
@@ -162,7 +164,7 @@ private lemma liftAlongBaseChange_baseChange (W : SmallEtale B X.obj X.property)
 a morphism between two base changes of pointed étale neighbourhoods becomes the base change of a
 morphism after restricting along a common pointed étale neighbourhood. -/
 private theorem pullbackNeighborhoodFunctor_exists_map_comp_eq
-    [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     {U V : (geometricPointFiber B X.obj X.property (s.map (B.inclusion.map i))).Elements}
     (f : (pullbackNeighborhoodFunctor B i s).obj U ⟶ (pullbackNeighborhoodFunctor B i s).obj V) :
     ∃ (W : (geometricPointFiber B X.obj X.property (s.map (B.inclusion.map i))).Elements)
@@ -187,7 +189,7 @@ private theorem pullbackNeighborhoodFunctor_exists_map_comp_eq
 /-- Base change along a closed immersion is locally full: a morphism over `Z` between the base
 changes of two étale schemes over `X` agrees, on a covering of its source, with the base change
 of a morphism over `X`. -/
-public instance smallEtaleBaseChange_isLocallyFull [IsClosedImmersion (B.inclusion.map i)] :
+public instance smallEtaleBaseChange_isLocallyFull [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] :
     (smallEtaleBaseChange B i).IsLocallyFull (SmallEtale.topology B Z.obj Z.property) := by
   refine ⟨fun {U V} f => ?_⟩
   apply SmallEtale.mem_topology_of_jointlySurjective
@@ -237,7 +239,7 @@ end LocallyFull
 
 section FullyFaithful
 
-variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+variable {Z X : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /- **Stacks 04CA, part (2).** Direct image of abelian sheaves along a closed immersion is full and
 faithful by Mathlib's instances for a cover-dense, locally full functor, fed by
@@ -281,7 +283,7 @@ end FullyFaithful
 /-- The stalk at a geometric point, as a functor on the abelian sheaves of the small étale
 site: a sheaf is restricted along the projection from the category of pointed étale
 neighbourhoods and the colimit is taken there. -/
-public abbrev etaleStalkFunctorAbelian (S : Scheme.{u}) (hS : B.Contains S)
+public abbrev etaleStalkFunctorAbelian (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) :
     Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1} :=
   sheafToPresheaf _ _ ⋙ etaleStalkPresheafFunctor B S hS s AddCommGrpCat.{u + 1}
@@ -302,7 +304,7 @@ public def smallEtalePullbackStalkIsoAbelian {S T : B.Scheme} (f : T ⟶ S)
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   letI : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -313,7 +315,7 @@ public def smallEtalePullbackStalkIsoAbelian {S T : B.Scheme} (f : T ⟶ S)
   let eFiber : geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)) ≅
       u ⋙ geometricPointFiber B T.obj T.property x :=
     geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso
     (C := SmallEtale B S.obj S.property)
     (P := geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)))
     (Q := u ⋙ geometricPointFiber B T.obj T.property x) eFiber
@@ -330,7 +332,7 @@ public def smallEtalePullbackStalkIsoAbelian {S T : B.Scheme} (f : T ⟶ S)
       (u ⋙ geometricPointFiber B T.obj T.property x).Elementsᵒᵖ AddCommGrpCat.{u + 1} :=
     hasColimitsOfShape_of_finallySmall _ _
   let eStalk := Functor.isoWhiskerLeft (sheafToPresheaf J AddCommGrpCat.{u + 1})
-    (CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients
+    (CategoryTheory.CategoryOfElements.presheafColimIsoOfNatIsoOfCoefficients
       (A := AddCommGrpCat.{u + 1}) eFiber)
   let eComap := q.sheafFiberComapIso u hcover AddCommGrpCat.{u + 1}
   change (u.sheafPullback AddCommGrpCat.{u + 1} J K ⋙ q.sheafFiber) ≅ p.sheafFiber
@@ -339,24 +341,24 @@ public def smallEtalePullbackStalkIsoAbelian {S T : B.Scheme} (f : T ⟶ S)
 /-- A point of a scheme with values in a field lifts through a closed immersion as soon as its
 image lies in the range of that immersion: the base change of the immersion along the point is
 a surjective closed immersion onto the spectrum of the field, hence an isomorphism. -/
-private lemma exists_lift_of_isClosedImmersion {Ω : Type u} [Field Ω] {W Y : Scheme.{u}}
-    (f : W ⟶ Y) [IsClosedImmersion f] (a : Spec (.of Ω) ⟶ Y)
+private lemma exists_lift_of_isClosedImmersion {Ω : Type u} [Field Ω] {W Y : AlgebraicGeometry.Scheme.{u}}
+    (f : W ⟶ Y) [AlgebraicGeometry.IsClosedImmersion f] (a : AlgebraicGeometry.Spec (.of Ω) ⟶ Y)
     (ha : a (IsLocalRing.closedPoint Ω) ∈ Set.range f) :
-    ∃ b : Spec (.of Ω) ⟶ W, b ≫ f = a := by
+    ∃ b : AlgebraicGeometry.Spec (.of Ω) ⟶ W, b ≫ f = a := by
   let q := pullback.snd f a
-  have : Surjective q := ⟨fun z => by
+  have : AlgebraicGeometry.Surjective q := ⟨fun z => by
     have hz : a z ∈ Set.range f := (Subsingleton.elim z (IsLocalRing.closedPoint Ω)) ▸ ha
     change z ∈ Set.range q
-    rw [Scheme.Pullback.range_snd f a]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd f a]
     exact hz⟩
-  have : IsIso q := isIso_of_isClosedImmersion_of_surjective q
+  have : IsIso q := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective q
   refine ⟨inv q ≫ pullback.fst f a, ?_⟩
   rw [Category.assoc, pullback.condition]
   exact IsIso.inv_hom_id_assoc q a
 
 section EssentialImage
 
-variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+variable {Z X : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- **Stacks 04FX, the half away from the closed subscheme, for abelian sheaves.** The direct
 image along a closed immersion of an abelian sheaf on the small étale site of the closed
@@ -465,3 +467,4 @@ end EssentialImage
 end AlgebraicGeometry
 
 end
+end Stacks

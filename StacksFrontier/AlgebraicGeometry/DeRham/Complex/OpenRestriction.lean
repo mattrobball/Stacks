@@ -38,19 +38,21 @@ other does.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Tag01VSPullbackTensor
 open Stacks.Cohomology.SupportedComplexes (abelianRestrictOpen)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' : Scheme.{u}} (U : X.Opens) (a : X ⟶ S) (a' : U.toScheme ⟶ S') (t : S' ⟶ S)
+variable {X S S' : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (a : X ⟶ S) (a' : U.toScheme ⟶ S') (t : S' ⟶ S)
   (hcomm : U.ι ≫ a = a' ≫ t)
 
 /-- A morphism of modules commutes with restriction of sections along `V ≤ W`. -/
-private theorem modules_hom_app_presheaf_map {Y : Scheme.{u}} {M N : Y.Modules} (φ : M ⟶ N)
+private theorem modules_hom_app_presheaf_map {Y : AlgebraicGeometry.Scheme.{u}} {M N : Y.Modules} (φ : M ⟶ N)
     {V W : Y.Opens} (h : V ≤ W) (z : Γ(M, W)) :
     φ.app V (M.presheaf.map (homOfLE h).op z) = N.presheaf.map (homOfLE h).op (φ.app W z) :=
   ConcreteCategory.congr_hom (φ.mapPresheaf.naturality (homOfLE h).op) z
@@ -60,17 +62,17 @@ private theorem modules_hom_app_presheaf_map {Y : Scheme.{u}} {M N : Y.Modules} 
 under the unit of `ι^* ⊣ ι_*`, restricted from `ι⁻¹(ι(W))` to `W`. -/
 theorem restrictFunctorIsoPullback_hom_app_app (M : X.Modules) (W : U.toScheme.Opens)
     (x : Γ(M, U.ι ''ᵁ W)) :
-    Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app M) W x =
-      ((Scheme.Modules.pullback U.ι).obj M).presheaf.map
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app M) W x =
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj M).presheaf.map
         (homOfLE (U.ι.preimage_image_eq W).ge).op (modulesPullbackUnit U.ι M (U.ι ''ᵁ W) x) := by
   let O := U.ι ''ᵁ W
-  let ψ := (Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app M
+  let ψ := (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app M
   let z : Γ(M.restrict U.ι, U.ι ⁻¹ᵁ O) :=
-    Scheme.Modules.Hom.app ((Scheme.Modules.restrictAdjunction U.ι).unit.app M) O x
-  have h1 : Scheme.Modules.Hom.app ψ (U.ι ⁻¹ᵁ O) z = modulesPullbackUnit U.ι M O x :=
-    ConcreteCategory.congr_hom (congrArg (fun φ => Scheme.Modules.Hom.app φ O)
-      (Adjunction.unit_leftAdjointUniq_hom_app (Scheme.Modules.restrictAdjunction U.ι)
-        (Scheme.Modules.pullbackPushforwardAdjunction U.ι) M)) x
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι).unit.app M) O x
+  have h1 : AlgebraicGeometry.Scheme.Modules.Hom.app ψ (U.ι ⁻¹ᵁ O) z = modulesPullbackUnit U.ι M O x :=
+    ConcreteCategory.congr_hom (congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ O)
+      (Adjunction.unit_leftAdjointUniq_hom_app (AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι)
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι) M)) x
   have hge := (U.ι.preimage_image_eq W).ge
   have h3 : (M.restrict U.ι).presheaf.map (homOfLE hge).op z = x := by
     change M.presheaf.map (homOfLE (U.ι.image_mono hge)).op
@@ -89,28 +91,28 @@ restriction is the inverse image along the open immersion `U ⟶ X`, followed by
 `ι^*Ω^n_{X/S} ⟶ Ω^n_{U/S'}`. -/
 def restrictFormsIso (n : ℤ) :
     (relativeDifferentialForms a n).restrict U.ι ≅ relativeDifferentialForms a' n :=
-  (Scheme.Modules.restrictFunctorIsoPullback U.ι).app _ ≪≫
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app _ ≪≫
     @asIso _ _ _ _ (relativeDifferentialFormsMap U.ι a a' t hcomm n) (hiso n)
 
 /-- **`restrictFormsIso` on sections is the pullback of forms**: a form over `ι(W)` is carried to
 its pullback along `U ⟶ X`, restricted from `ι⁻¹(ι(W))` to `W`. -/
 theorem restrictFormsIso_hom_app (n : ℤ) (W : U.toScheme.Opens)
     (x : Γ(relativeDifferentialForms a n, U.ι ''ᵁ W)) :
-    Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso n).hom W x =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso n).hom W x =
       (relativeDifferentialForms a' n).presheaf.map (homOfLE (U.ι.preimage_image_eq W).ge).op
         (relativeDifferentialFormsPullback U.ι a a' t hcomm n (U.ι ''ᵁ W) x) := by
-  change Scheme.Modules.Hom.app (relativeDifferentialFormsMap U.ι a a' t hcomm n) W
-      (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app _) W x) = _
+  change AlgebraicGeometry.Scheme.Modules.Hom.app (relativeDifferentialFormsMap U.ι a a' t hcomm n) W
+      (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app _) W x) = _
   rw [restrictFunctorIsoPullback_hom_app_app]
   exact modules_hom_app_presheaf_map _ (U.ι.preimage_image_eq W).ge _
 
 /-- **`restrictFormsIso` commutes with the de Rham differentials.** -/
 theorem restrictFormsIso_hom_app_deRham_d (p : ℕ) (W : U.toScheme.Opens)
     (x : Γ(relativeDifferentialForms a (p : ℤ), U.ι ''ᵁ W)) :
-    Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso ((p + 1 : ℕ) : ℤ)).hom W
+    AlgebraicGeometry.Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso ((p + 1 : ℕ) : ℤ)).hom W
         (((deRhamComplex a).d p (p + 1)).val.app (op (U.ι ''ᵁ W)) x) =
       ((deRhamComplex a').d p (p + 1)).val.app (op W)
-        (Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso (p : ℤ)).hom W x) := by
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (restrictFormsIso U a a' t hcomm hiso (p : ℤ)).hom W x) := by
   have hd := deRhamComplex_d_relativeDifferentialFormsPullback U.ι a a' t hcomm p
     (U.ι ''ᵁ W) x
   have hnat := PresheafOfModules.naturality_apply ((deRhamComplex a').d p (p + 1)).val
@@ -163,3 +165,4 @@ theorem functor_map_restrict_deRham_d_eq_zero_iff {E : Type*} [Category* E]
     exact (Iso.cancel_iso_hom_right _ _ e₁).1 (h0.trans zero_comp.symm)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

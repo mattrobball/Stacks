@@ -80,15 +80,15 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 modules**: the degree-one generator `Ω_{X/S} ⟶ ⋀¹Ω_{X/S}`, an isomorphism, followed by the
 comparison `AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso` of [Stacks, Tag 01F1]. -/
 def hodgeCohomologyOneIsoComponent :
-    Scheme.Hom.hodgeCohomologyOne f ≅
+    AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne f ≅
       (forget₂ (ModuleCat.{u} _) AddCommGrpCat.{u}).obj
-        (SheafOfModules.hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) 1 1) :=
+        (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 1 1) :=
   ((sectionsFunctor X.carrier ⊤).rightDerived 1).mapIso
       ((_root_.SheafOfModules.toSheaf X.ringCatSheaf).mapIso
-        (@asIso _ _ _ _ (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f))
-          (Scheme.Hom.isIso_exteriorGenerator_relativeDifferentials f))) ≪≫
-    SheafOfModules.hodgeComponentAbelianIso (Scheme.Hom.deRhamAlgebras f)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) 1 1 1 rfl
+        (@asIso _ _ _ _ (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
+          (AlgebraicGeometry.Scheme.Hom.isIso_exteriorGenerator_relativeDifferentials f))) ≪≫
+    AlgebraicGeometry.SheafOfModules.hodgeComponentAbelianIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) 1 1 1 rfl
 
 /-- **The Hodge first Chern class in the module realization**
 `c₁^{Hodge} : Pic(X) ⟶ H¹(X, Ω¹_{X/S}) ⊂ H²_{Hodge}(X/S)`: the Hodge first Chern class
@@ -96,14 +96,14 @@ def hodgeCohomologyOneIsoComponent :
 identification `hodgeCohomologyOneIsoComponent`. -/
 def hodgeFirstChernClassModule :
     Stacks.Picard.ofScheme X →+
-      SheafOfModules.hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras f) 1 1 :=
-  (hodgeCohomologyOneIsoComponent f).hom.hom.comp (Scheme.Hom.hodgeFirstChernClass f)
+      AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f) 1 1 :=
+  (hodgeCohomologyOneIsoComponent f).hom.hom.comp (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f)
 
 /-- **The module-realization class is the Hodge first Chern class read through the
 identification** `H¹(X, Ω_{X/S}) ≅ H¹(X, Ω¹_{X/S})`. -/
 theorem hodgeFirstChernClassModule_apply (c : Stacks.Picard.ofScheme X) :
     hodgeFirstChernClassModule f c =
-      (hodgeCohomologyOneIsoComponent f).hom.hom (Scheme.Hom.hodgeFirstChernClass f c) :=
+      (hodgeCohomologyOneIsoComponent f).hom.hom (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c) :=
   rfl
 
 /-- **The identification carries the module-realization class back to the Hodge first Chern
@@ -111,7 +111,7 @@ class** of the abelian realization. -/
 theorem hodgeCohomologyOneIsoComponent_inv_hodgeFirstChernClassModule
     (c : Stacks.Picard.ofScheme X) :
     (hodgeCohomologyOneIsoComponent f).inv.hom (hodgeFirstChernClassModule f c) =
-      Scheme.Hom.hodgeFirstChernClass f c :=
+      AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c :=
   ConcreteCategory.congr_hom (hodgeCohomologyOneIsoComponent f).hom_inv_id _
 
 /-- The module-realization class on the class of an invertible `𝒪_X`-module, in the spelling of
@@ -121,11 +121,11 @@ identification. -/
 theorem hodgeFirstChernClassModule_picardClassOf (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     hodgeFirstChernClassModule f (Stacks.WeilCohomology.picardClassOf X L hL) =
-      (hodgeCohomologyOneIsoComponent f).hom.hom (Scheme.Hom.hodgeFirstChernClass f
+      (hodgeCohomologyOneIsoComponent f).hom.hom (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f
         (Stacks.SheafOfModules.picardClass X.toRingedSpace.presheaf
           (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace) L
           ((Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-            X.presheaf X.ringCatIsSheaf L).mpr hL))) :=
+            X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L).mpr hL))) :=
   rfl
 
 /-- **The module-realization Hodge first Chern class commutes with pullback** along a
@@ -137,11 +137,11 @@ theorem hodgeFirstChernClassModule_schemePullbackClassHom {X' S' : Scheme.{u}} (
     (f' : X' ⟶ S') (h : S' ⟶ S) (hcomm : g ≫ f = f' ≫ h) (c : Stacks.Picard.ofScheme X) :
     hodgeFirstChernClassModule f' (Stacks.Picard.schemePullbackClassHom g c) =
       (hodgeCohomologyOneIsoComponent f').hom.hom
-        ((Scheme.Hom.hodgeCohomologyOnePullback g f f' h hcomm).hom
+        ((AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback g f f' h hcomm).hom
           ((hodgeCohomologyOneIsoComponent f).inv.hom (hodgeFirstChernClassModule f c))) := by
   rw [hodgeCohomologyOneIsoComponent_inv_hodgeFirstChernClassModule,
     hodgeFirstChernClassModule_apply,
-    Scheme.Hom.hodgeFirstChernClass_schemePullbackClassHom g f f' h hcomm]
+    AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass_schemePullbackClassHom g f f' h hcomm]
 
 end Stacks.HodgeWeil
 

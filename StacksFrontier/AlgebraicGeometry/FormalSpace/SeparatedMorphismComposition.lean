@@ -64,11 +64,13 @@ condition, as `AlgebraicGeometry.FormalSpace.isQuasiCompactULift_mapDesc`.
 * [Stacks Project, Tag 0GHW](https://stacks.math.columbia.edu/tag/0GHW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,7 +84,7 @@ theorem diagonal_comp_eq_mapDesc {C : Type*} [Category* C] [HasPullbacks C] {X Y
     simp only [Category.assoc, pullback.mapDesc, pullback.map, Category.comp_id,
       pullback.lift_fst, pullback.lift_snd, pullback.diagonal_fst, pullback.diagonal_snd]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ARR** for a relative diagonal condition, which is the uniform shape of the two
 separation axioms of Stacks 0ARN: if `P` is a property of morphisms of schemes stable under
@@ -93,15 +95,15 @@ because it is a base change of the relative diagonal of the second morphism.
 
 No hypothesis that the sheaves involved are formal algebraic spaces is needed, as the relative
 diagonal condition itself needs none. -/
-theorem hasRelativeDiagonal_comp (P : MorphismProperty Scheme.{u})
+theorem hasRelativeDiagonal_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderComposition] {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : HasRelativeDiagonal B S hS P f) (hg : HasRelativeDiagonal B S hS P g) :
     HasRelativeDiagonal B S hS P (f ≫ g) := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : (fppfYoneda B S hS).Full :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : (fppfYoneda B S hS).Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   let Q := MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)
   let R := Q.relative (fppfYoneda B S hS)
   let _ : R.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition Q
@@ -139,13 +141,14 @@ composition of quasi-compact morphisms of schemes is taken from Mathlib"]
 theorem hasRelativeDiagonal_quasiCompact_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y)
     (g : Y ⟶ Z)
     (hf : HasRelativeDiagonal B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) f)
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f)
     (hg : HasRelativeDiagonal B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) g) :
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g) :
     HasRelativeDiagonal B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) (f ≫ g) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (f ≫ g) :=
   hasRelativeDiagonal_comp B S hS _ f g hf hg
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

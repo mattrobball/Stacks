@@ -52,6 +52,7 @@ phrased as a homomorphism satisfying a property rather than as an equality of pr
 * [Stacks Project, Tag 0FQQ](https://stacks.math.columbia.edu/tag/0FQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -163,3 +164,4 @@ theorem homPresentationShiftIso_apply (P : DifferentialGradedModule B) (k : ℤ)
 end DifferentialGradedModule
 
 end
+end Stacks

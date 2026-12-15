@@ -46,7 +46,7 @@ API requires; the Grothendieck-abelian witness keeps its own universe, as in Tag
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HypercohomologyEdge
 
 namespace Stacks.Cohomology.AcyclicOpen
@@ -60,7 +60,7 @@ its opens: the members of the basis contained in an open `U` generate a covering
 because every point of `U` lies in such a member. -/
 theorem hasEnoughObjects_of_isBasis {X : TopCat.{u}} {B : Set (Opens X)}
     (hB : Opens.IsBasis B) :
-    (Opens.grothendieckTopology X).HasEnoughObjects (fun U ↦ U ∈ B) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (Opens.grothendieckTopology X) (fun U ↦ U ∈ B)) := by
   intro U
   refine ⟨{V : Opens X // V ∈ B ∧ V ≤ U}, fun i ↦ i.val, fun i ↦ homOfLE i.property.2, ?_,
     fun i ↦ i.property.1⟩

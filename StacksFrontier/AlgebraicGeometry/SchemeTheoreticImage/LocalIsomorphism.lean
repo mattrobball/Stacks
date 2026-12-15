@@ -43,13 +43,15 @@ source's induction from one stage of the chain of projections to the next.
 * [Stacks Project, Tag 0B1Q](https://stacks.math.columbia.edu/tag/0B1Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
@@ -63,7 +65,7 @@ The restriction of `f.toImage` is a closed immersion by cancelling the closed im
 at the target; a dominant closed immersion has dense closed image, hence is surjective, and a
 surjective closed immersion into a reduced scheme is an isomorphism. -/
 @[ega "I 9.5.10" "special case"]
-public theorem isIso_morphismRestrict_toImage (f : X ⟶ Y) [QuasiCompact f] [IsReduced X]
+public theorem isIso_morphismRestrict_toImage (f : X ⟶ Y) [QuasiCompact f] [AlgebraicGeometry.IsReduced X]
     (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) :
     IsIso (f.toImage ∣_ f.imageι ⁻¹ᵁ R) := by
   have h1 : IsClosedImmersion (f.imageι ∣_ R) :=
@@ -84,7 +86,7 @@ public theorem isIso_morphismRestrict_toImage (f : X ⟶ Y) [QuasiCompact f] [Is
   exact isIso_of_isClosedImmersion_of_surjective _
 
 /-- The inverse image of `R` under `f.imageι`, pulled back along `f.toImage`, is `f ⁻¹ᵁ R`. -/
-private theorem preimage_toImage_imageι (f : X ⟶ Y) [QuasiCompact f] [IsReduced X]
+private theorem preimage_toImage_imageι (f : X ⟶ Y) [QuasiCompact f] [AlgebraicGeometry.IsReduced X]
     (R : Y.Opens) : f.toImage ⁻¹ᵁ (f.imageι ⁻¹ᵁ R) = f ⁻¹ᵁ R := by
   rw [← Scheme.Hom.comp_preimage, f.toImage_imageι]
 
@@ -94,7 +96,7 @@ open.** In the situation of
 at every point `x` of `X` with `f x ∈ R`: on the open `f ⁻¹ᵁ R` it is an isomorphism followed by
 the inclusion of an open, both of which are étale. -/
 public theorem etaleAt_toImage_of_isClosedImmersion_morphismRestrict (f : X ⟶ Y) [QuasiCompact f]
-    [IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {x : X} (hx : f.base x ∈ R) :
+    [AlgebraicGeometry.IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {x : X} (hx : f.base x ∈ R) :
     EtaleAt f.toImage x := by
   have := isIso_morphismRestrict_toImage f R h
   rw [etaleAt_iff_exists_open]
@@ -115,7 +117,7 @@ the chosen points nonsingular on the image at each stage: the regularity needed 
 generic-projection lemma at a stage comes from the local isomorphism established at that same
 stage, not from étaleness at the next one. -/
 public theorem mem_regularLocus_toImage_of_isClosedImmersion_morphismRestrict (f : X ⟶ Y)
-    [QuasiCompact f] [IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {y : X}
+    [QuasiCompact f] [AlgebraicGeometry.IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {y : X}
     (hy : f.base y ∈ R) (hreg : y ∈ regularLocus X) :
     f.toImage.base y ∈ regularLocus f.image :=
   (isRegularLocalRing_stalk_iff_of_etaleAt f.toImage
@@ -160,7 +162,7 @@ form which composes along the chain, and it is what makes the chosen point of `Z
 component of `π^{-1}(π(Z))` other than `Z` at the stages where the projection is injective near
 the point — all of them but the last. -/
 public theorem exists_isOpen_forall_inter_preimage_image_subset_toImage (f : X ⟶ Y)
-    [QuasiCompact f] [IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {x : X}
+    [QuasiCompact f] [AlgebraicGeometry.IsReduced X] (R : Y.Opens) (h : IsClosedImmersion (f ∣_ R)) {x : X}
     (hx : f.base x ∈ R) :
     ∃ V : Set X, IsOpen V ∧ x ∈ V ∧
       ∀ S : Set X, V ∩ f.toImage.base ⁻¹' (f.toImage.base '' S) ⊆ S := by
@@ -176,3 +178,4 @@ public theorem exists_isOpen_forall_inter_preimage_image_subset_toImage (f : X �
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

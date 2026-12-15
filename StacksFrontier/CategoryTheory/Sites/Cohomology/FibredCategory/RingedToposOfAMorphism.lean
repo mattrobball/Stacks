@@ -87,12 +87,12 @@ expensive. Left exactness is the instance
   sga "4 IV 4.6.1" "more general",
   sga "4 IV 4.7" "special case",
   sga "4 IV 4.9.1"]
-noncomputable def morphismOfTopoiOfCocontinuous {A : Type ua}
+noncomputable def _root_.Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous {A : Type ua}
     [Category.{va} A] {B : Type ub} [Category.{vb} B]
     (F : A ⥤ B) (JA : GrothendieckTopology A) (JB : GrothendieckTopology B)
     [F.IsContinuous JA JB] [F.IsCocontinuous JA JB]
     [∀ (G : Aᵒᵖ ⥤ Type ww), F.op.HasPointwiseRightKanExtension G] :
-    MorphismOfTopoi (Sheaf JA (Type ww)) (Sheaf JB (Type ww)) where
+    Stacks.MorphismOfTopoi (Sheaf JA (Type ww)) (Sheaf JB (Type ww)) where
   pushforward := F.sheafPushforwardCocontinuous (Type ww) JA JB
   inverseImage := F.sheafPushforwardContinuous (Type ww) JA JB
   adj := F.sheafAdjunctionCocontinuous (Type ww) JA JB
@@ -106,21 +106,21 @@ variable {A : Type ua} [Category.{va} A] {B : Type ub} [Category.{vb} B]
   [∀ (G : Aᵒᵖ ⥤ Type ww), F.op.HasPointwiseRightKanExtension G]
 
 /-- The inverse image of `morphismOfTopoiOfCocontinuous` is restriction along `F.op`. -/
-@[simp] theorem morphismOfTopoiOfCocontinuous_inverseImage :
-    (morphismOfTopoiOfCocontinuous F JA JB).inverseImage =
+@[simp] theorem _root_.Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous_inverseImage :
+    (Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous F JA JB).inverseImage =
       F.sheafPushforwardContinuous (Type ww) JA JB :=
   rfl
 
 /-- The direct image of `morphismOfTopoiOfCocontinuous` is the right Kan extension along
 `F.op`. -/
-@[simp] theorem morphismOfTopoiOfCocontinuous_pushforward :
-    (morphismOfTopoiOfCocontinuous F JA JB).pushforward =
+@[simp] theorem _root_.Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous_pushforward :
+    (Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous F JA JB).pushforward =
       F.sheafPushforwardCocontinuous (Type ww) JA JB :=
   rfl
 
 /-- The adjunction of `morphismOfTopoiOfCocontinuous` is the canonical one. -/
-@[simp] theorem morphismOfTopoiOfCocontinuous_adj :
-    (morphismOfTopoiOfCocontinuous F JA JB).adj =
+@[simp] theorem _root_.Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous_adj :
+    (Stacks.CategoryTheory.Functor.morphismOfTopoiOfCocontinuous F JA JB).adj =
       F.sheafAdjunctionCocontinuous (Type ww) JA JB :=
   rfl
 
@@ -155,7 +155,7 @@ structure MorphismSituation.{a₀, a₁, a₂, b₀, b₁, b₂, c} where
   /-- The source's structure functor is a fibred category. -/
   [p'Fibered : p'.IsFibered]
   /-- `u` is a 1-morphism of fibred categories over the base. -/
-  isFibredOneMorphism : p'.IsFibredOneMorphism p u
+  isFibredOneMorphism : (CategoryTheory.Functor.IsFibredOneMorphism p' p u)
 
 attribute [instance] MorphismSituation.totalCategory MorphismSituation.sourceCategory
   MorphismSituation.pFibered MorphismSituation.p'Fibered
@@ -167,10 +167,10 @@ section Topologies
 variable (S : MorphismSituation.{u₀, u₁, u₂, v₀, v₁, v₂, ww})
 
 /-- The topology on the target fibred category inherited from the base site. -/
-abbrev totalTopology : GrothendieckTopology S.total := S.p.inheritedTopology S.base.J
+abbrev totalTopology : GrothendieckTopology S.total := (CategoryTheory.Functor.inheritedTopology S.p S.base.J)
 
 /-- The topology on the source fibred category inherited from the base site. -/
-abbrev sourceTopology : GrothendieckTopology S.source := S.p'.inheritedTopology S.base.J
+abbrev sourceTopology : GrothendieckTopology S.source := (CategoryTheory.Functor.inheritedTopology S.p' S.base.J)
 
 /-- The target's structure functor is continuous for the inherited topologies. -/
 theorem pContinuous : S.p.IsContinuous S.totalTopology S.base.J :=

@@ -122,13 +122,15 @@ and compares a single length with a product of two lengths by Algebra, Lemma 10.
 * [Stacks Project, Tag 0EPA](https://stacks.math.columbia.edu/tag/0EPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -180,7 +182,7 @@ positive. -/
 theorem closedSubspaceMultiplicity_pos (Y : Subfunctor X)
     (hY : IsClosedSubspace D.site D.base D.base_mem Y)
     (hNloc : HasEtaleLocalProperty D.site D.base D.base_mem Y.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hdec : IsDecentSpace D.site D.base D.base_mem Y.toFunctor)
     (W : IntegralClosedSubspace D.site D.base D.base_mem Y.toFunctor)
     (hW : W.ambientGenericPoint D.site D.base D.base_mem ∈
@@ -368,3 +370,4 @@ theorem closedSubspaceCycle_coe_eq_finsum (sX : X ⟶ D.space) (hX : D.IsGood sX
 end AlgebraicGeometry.Space
 
 end
+end Stacks

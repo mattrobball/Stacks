@@ -16,6 +16,7 @@ Formation of the initial subintegral factorization commutes with restriction to 
 subscheme of the target (Stacks Project, Tag 0H3N, part (3)).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -23,32 +24,33 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
-open Limits Scheme.AffineZariskiSite
+open Limits _root_.AlgebraicGeometry.Scheme.AffineZariskiSite
 
 attribute [local instance] relativeSeminormalizationGlueData_isLocallyDirected
 
 /-- The relative seminormalization of a dominant map of commutative rings. -/
 public noncomputable def chartRing (A B : CommRingCat.{u}) (g : A ⟶ B)
-    (hg : IsDominant (Spec.map g)) : CommRingCat.{u} :=
+    (hg : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g)) : CommRingCat.{u} :=
   letI := g.hom.toAlgebra
   CommRingCat.of (relativeSeminormalization A B hg)
 
 /-- The inclusion of the relative seminormalization of a dominant map of rings into the
 target of that map. -/
 public noncomputable def chartRingInclusion (A B : CommRingCat.{u}) (g : A ⟶ B)
-    (hg : IsDominant (Spec.map g)) : chartRing A B g hg ⟶ B :=
+    (hg : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g)) : chartRing A B g hg ⟶ B :=
   letI := g.hom.toAlgebra
   CommRingCat.ofHom (relativeSeminormalization A B hg).val.toRingHom
 
 /-- Two descriptions of one chart, over equal opens of the source, have the same relative
 seminormalization. -/
-public noncomputable def chartRingCongr {Z : Scheme.{u}} (A : CommRingCat.{u})
+public noncomputable def chartRingCongr {Z : AlgebraicGeometry.Scheme.{u}} (A : CommRingCat.{u})
     {V W : Z.Opens} (e : V = W) (g : A ⟶ Γ(Z, V)) (g' : A ⟶ Γ(Z, W))
     (h : g ≫ Z.presheaf.map (eqToHom e.symm).op = g')
-    (hg : IsDominant (Spec.map g)) (hg' : IsDominant (Spec.map g')) :
+    (hg : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g)) (hg' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g')) :
     chartRing A _ g hg ≅ chartRing A _ g' hg' := by
   subst e
   have hgg : g = g' := by simpa using h
@@ -57,10 +59,10 @@ public noncomputable def chartRingCongr {Z : Scheme.{u}} (A : CommRingCat.{u})
 
 /-- The comparison of two descriptions of one chart is compatible with the inclusions into the
 sections of the source. -/
-public theorem chartRingCongr_hom_inclusion {Z : Scheme.{u}} (A : CommRingCat.{u})
+public theorem chartRingCongr_hom_inclusion {Z : AlgebraicGeometry.Scheme.{u}} (A : CommRingCat.{u})
     {V W : Z.Opens} (e : V = W) (g : A ⟶ Γ(Z, V)) (g' : A ⟶ Γ(Z, W))
     (h : g ≫ Z.presheaf.map (eqToHom e.symm).op = g')
-    (hg : IsDominant (Spec.map g)) (hg' : IsDominant (Spec.map g')) :
+    (hg : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g)) (hg' : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g')) :
     (chartRingCongr A e g g' h hg hg').hom ≫ chartRingInclusion A _ g' hg' =
       chartRingInclusion A _ g hg ≫ Z.presheaf.map (eqToHom e.symm).op := by
   subst e
@@ -71,7 +73,7 @@ public theorem chartRingCongr_hom_inclusion {Z : Scheme.{u}} (A : CommRingCat.{u
 /-- The chart diagram map is the inclusion of the chart ring, up to the identification of the
 charts with relative seminormalizations. -/
 public theorem relativeSeminormalizationDiagram_map_inclusion
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f] [IsDominant f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsDominant f]
     {V W : X.AffineZariskiSite} (i : V ⟶ W) :
     (relativeSeminormalizationDiagram f).map i.op ≫
         chartRingInclusion Γ(X, V.val) _ (f.app V.val)
@@ -83,11 +85,11 @@ public theorem relativeSeminormalizationDiagram_map_inclusion
 
 /-- The chart ring inclusion is a monomorphism. -/
 public theorem mono_chartRingInclusion (A B : CommRingCat.{u}) (g : A ⟶ B)
-    (hg : IsDominant (Spec.map g)) : Mono (chartRingInclusion A B g hg) :=
+    (hg : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map g)) : Mono (chartRingInclusion A B g hg) :=
   ConcreteCategory.mono_of_injective _ Subtype.val_injective
 
-variable {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens) [IsDominant (f ∣_ U)]
+variable {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens) [AlgebraicGeometry.IsDominant (f ∣_ U)]
 
 /-- An affine open of an open subscheme of `X`, viewed as an affine open of `X`. -/
 public abbrev affineImage (V : U.toScheme.AffineZariskiSite) : X.AffineZariskiSite :=
@@ -97,7 +99,7 @@ public lemma affineImage_mono : Monotone (affineImage U) := by
   rintro V W ⟨r, hr⟩
   refine ⟨r, ?_⟩
   change X.basicOpen r = U.ι ''ᵁ V.val
-  simpa [Scheme.image_basicOpen, Scheme.Opens.ι_appIso] using!
+  simpa [AlgebraicGeometry.Scheme.image_basicOpen, AlgebraicGeometry.Scheme.Opens.ι_appIso] using!
     congrArg (fun Q => U.ι ''ᵁ Q) hr
 
 /-- An arrow of the small affine site of the open subscheme induces an inclusion of the
@@ -112,9 +114,9 @@ public noncomputable def chartRestrictionIso (V : U.toScheme.AffineZariskiSite) 
     (relativeSeminormalizationDiagram f).obj (.op (affineImage U V)) ≅
       (relativeSeminormalizationDiagram (f ∣_ U)).obj (.op V) :=
   chartRingCongr Γ(X, U.ι ''ᵁ V.val)
-    (image_morphismRestrict_preimage f U V.val).symm
+    (AlgebraicGeometry.image_morphismRestrict_preimage f U V.val).symm
     (f.app (U.ι ''ᵁ V.val)) ((f ∣_ U).app V.val)
-    (morphismRestrict_app f U V.val).symm
+    (AlgebraicGeometry.morphismRestrict_app f U V.val).symm
     (affineChart_app_isDominant f _ (V.property.image_of_isOpenImmersion U.ι))
     (affineChart_app_isDominant (f ∣_ U) V.val V.property)
 
@@ -124,7 +126,7 @@ public theorem chartRestrictionIso_hom_inclusion (V : U.toScheme.AffineZariskiSi
           (affineChart_app_isDominant (f ∣_ U) V.val V.property) =
       chartRingInclusion Γ(X, U.ι ''ᵁ V.val) _ (f.app (U.ι ''ᵁ V.val))
           (affineChart_app_isDominant f _ (V.property.image_of_isOpenImmersion U.ι)) ≫
-        Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V.val)).op :=
+        Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U V.val)).op :=
   chartRingCongr_hom_inclusion ..
 
 /-- A morphism into the chart ring of the restricted morphism is determined by its composite
@@ -134,7 +136,7 @@ private theorem comp_chartRestrictionIso_hom_eq (V : U.toScheme.AffineZariskiSit
     {b : T ⟶ (relativeSeminormalizationDiagram (f ∣_ U)).obj (.op V)}
     (h : (a ≫ chartRingInclusion Γ(X, U.ι ''ᵁ V.val) _ (f.app (U.ι ''ᵁ V.val))
           (affineChart_app_isDominant f _ (V.property.image_of_isOpenImmersion U.ι))) ≫
-        Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V.val)).op =
+        Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U V.val)).op =
       b ≫ chartRingInclusion Γ(U.toScheme, V.val) _ ((f ∣_ U).app V.val)
         (affineChart_app_isDominant (f ∣_ U) V.val V.property)) :
     a ≫ (chartRestrictionIso f U V).hom = b := by
@@ -160,7 +162,7 @@ public theorem chartRestrictionIso_naturality
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (eq_whisker (chartRestrictionIso_hom_inclusion f U W) _).trans ?_
   refine (Category.assoc _ _ _).trans (Eq.symm (whisker_eq _ ?_))
-  simp only [Scheme.Opens.toScheme_presheaf_map]
+  simp only [AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_map]
   refine (Y.presheaf.map_comp _ _).symm.trans (Eq.trans ?_ (Y.presheaf.map_comp _ _))
   rfl
 
@@ -170,24 +172,24 @@ public noncomputable def relativeSeminormalizationRestriction :
     relativeSeminormalizationMiddle (f ∣_ U) ⟶ relativeSeminormalizationMiddle f := by
   refine colimit.desc _
     { pt := _
-      ι.app V := Spec.map (chartRestrictionIso f U V).hom ≫
+      ι.app V := AlgebraicGeometry.Spec.map (chartRestrictionIso f U V).hom ≫
         (relativeSeminormalizationOpenCover f).f (affineImage U V)
       ι.naturality := ?_ }
   intro V W i
   dsimp
   rw [Category.comp_id]
-  change Spec.map ((relativeSeminormalizationDiagram (f ∣_ U)).map i.op) ≫ _ ≫ _ = _
-  refine (Spec.map_comp_assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun g => Spec.map g ≫ (relativeSeminormalizationOpenCover f).f
+  change AlgebraicGeometry.Spec.map ((relativeSeminormalizationDiagram (f ∣_ U)).map i.op) ≫ _ ≫ _ = _
+  refine (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).symm.trans ?_
+  refine (congrArg (fun g => AlgebraicGeometry.Spec.map g ≫ (relativeSeminormalizationOpenCover f).f
     (affineImage U W)) (chartRestrictionIso_naturality f U i).symm).trans ?_
-  refine (Spec.map_comp_assoc _ _ _).trans ?_
+  refine (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).trans ?_
   exact whisker_eq _ (colimit.w (relativeSeminormalizationGlueData f).functor
     (homOfLE (affineImage_le U i)))
 
 public theorem ι_relativeSeminormalizationRestriction (V : U.toScheme.AffineZariskiSite) :
     (relativeSeminormalizationOpenCover (f ∣_ U)).f V ≫
         relativeSeminormalizationRestriction f U =
-      Spec.map (chartRestrictionIso f U V).hom ≫
+      AlgebraicGeometry.Spec.map (chartRestrictionIso f U V).hom ≫
         (relativeSeminormalizationOpenCover f).f (affineImage U V) :=
   colimit.ι_desc _ _
 
@@ -195,13 +197,13 @@ public theorem chartRestrictionIso_comp_base (V : U.toScheme.AffineZariskiSite) 
     (relativeSeminormalizationDiagramMap f).app (.op (affineImage U V)) ≫
         (chartRestrictionIso f U V).hom =
       (relativeSeminormalizationDiagramMap (f ∣_ U)).app (.op V) := by
-  exact comp_chartRestrictionIso_hom_eq f U V (morphismRestrict_app f U V.val).symm
+  exact comp_chartRestrictionIso_hom_eq f U V (AlgebraicGeometry.morphismRestrict_app f U V.val).symm
 
 public theorem relativeSeminormalizationOpenCover_comp_toBase
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f] [IsDominant f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsDominant f]
     (V : X.AffineZariskiSite) :
     (relativeSeminormalizationOpenCover f).f V ≫ relativeSeminormalizationToBase f =
-      Spec.map ((relativeSeminormalizationDiagramMap f).app (.op V)) ≫ V.property.fromSpec :=
+      AlgebraicGeometry.Spec.map ((relativeSeminormalizationDiagramMap f).app (.op V)) ≫ V.property.fromSpec :=
   relativeSeminormalizationOpenCover_toBase f V
 
 /-- Over one chart, the comparison morphism is compatible with the two structure maps to the
@@ -214,10 +216,10 @@ public theorem ι_relativeSeminormalizationRestriction_comp
         relativeSeminormalizationToBase (f ∣_ U) ≫ U.ι := by
   have hid : U.ι.appLE (U.ι ''ᵁ V.val) V.val (U.ι.preimage_image_eq V.val).ge =
       𝟙 Γ(X, U.ι ''ᵁ V.val) :=
-    (Scheme.Opens.ι_appLE ..).trans (X.presheaf.map_id _)
+    (AlgebraicGeometry.Scheme.Opens.ι_appLE ..).trans (X.presheaf.map_id _)
   have hfs : (V.property.image_of_isOpenImmersion U.ι).fromSpec = V.property.fromSpec ≫ U.ι :=
-    ((eq_whisker (congrArg Spec.map hid) _).trans
-        ((eq_whisker (Spec.map_id _) _).trans (Category.id_comp _))).symm.trans
+    ((eq_whisker (congrArg AlgebraicGeometry.Spec.map hid) _).trans
+        ((eq_whisker (AlgebraicGeometry.Spec.map_id _) _).trans (Category.id_comp _))).symm.trans
       ((V.property.image_of_isOpenImmersion U.ι).SpecMap_appLE_fromSpec U.ι V.property
         (U.ι.preimage_image_eq V.val).ge)
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -225,8 +227,8 @@ public theorem ι_relativeSeminormalizationRestriction_comp
   refine (Category.assoc _ _ _).trans ?_
   refine (whisker_eq _ (relativeSeminormalizationOpenCover_comp_toBase f
     (affineImage U V))).trans ?_
-  refine (Spec.map_comp_assoc _ _ _).symm.trans ?_
-  refine (eq_whisker (congrArg Spec.map (chartRestrictionIso_comp_base f U V)) _).trans
+  refine (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).symm.trans ?_
+  refine (eq_whisker (congrArg AlgebraicGeometry.Spec.map (chartRestrictionIso_comp_base f U V)) _).trans
     (Eq.symm ?_)
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (eq_whisker (relativeSeminormalizationOpenCover_comp_toBase (f ∣_ U) V) _).trans ?_
@@ -240,12 +242,12 @@ public theorem relativeSeminormalizationRestriction_comp :
   intro V
   exact ι_relativeSeminormalizationRestriction_comp f U V
 
-omit [QuasiCompact f] [QuasiSeparated f] [IsDominant f] [IsDominant (f ∣_ U)] in
+omit [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.IsDominant (f ∣_ U)] in
 public theorem opens_ι_appLE_eq_map_eqToHom (V : U.toScheme.AffineZariskiSite)
     (hVW : (f ∣_ U) ⁻¹ᵁ V.val ≤ (f ⁻¹ᵁ U).ι ⁻¹ᵁ (f ⁻¹ᵁ (U.ι ''ᵁ V.val))) :
     (f ⁻¹ᵁ U).ι.appLE (f ⁻¹ᵁ (U.ι ''ᵁ V.val)) ((f ∣_ U) ⁻¹ᵁ V.val) hVW =
-      Y.presheaf.map (eqToHom (image_morphismRestrict_preimage f U V.val)).op := by
-  rw [Scheme.Opens.ι_appLE]
+      Y.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage f U V.val)).op := by
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appLE]
   rfl
 
 public theorem ι_relativeSeminormalizationFromSource_restriction
@@ -254,40 +256,40 @@ public theorem ι_relativeSeminormalizationFromSource_restriction
         relativeSeminormalizationRestriction f U =
       ((f ∣_ U) ⁻¹ᵁ V.val).ι ≫ (f ⁻¹ᵁ U).ι ≫ relativeSeminormalizationFromSource f := by
   have hVW : (f ∣_ U) ⁻¹ᵁ V.val ≤ (f ⁻¹ᵁ U).ι ⁻¹ᵁ (f ⁻¹ᵁ (U.ι ''ᵁ V.val)) := by
-    rw [← image_morphismRestrict_preimage f U V.val, Scheme.Hom.preimage_image_eq]
+    rw [← AlgebraicGeometry.image_morphismRestrict_preimage f U V.val, AlgebraicGeometry.Scheme.Hom.preimage_image_eq]
   refine (relativeSeminormalizationFromSource_chart_assoc (f ∣_ U) V _).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (whisker_eq _ (ι_relativeSeminormalizationRestriction f U V)).trans ?_
   refine (eq_whisker (show affineSemiNormalizationFromSource (f ∣_ U) V.val V.property =
-    ((f ∣_ U) ⁻¹ᵁ V.val).toSpecΓ ≫ Spec.map (chartRingInclusion Γ(U.toScheme, V.val) _
+    ((f ∣_ U) ⁻¹ᵁ V.val).toSpecΓ ≫ AlgebraicGeometry.Spec.map (chartRingInclusion Γ(U.toScheme, V.val) _
       ((f ∣_ U).app V.val) (affineChart_app_isDominant (f ∣_ U) V.val V.property)) from rfl)
           _).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (whisker_eq _ (Spec.map_comp_assoc _ _ _).symm).trans ?_
-  refine (whisker_eq _ (eq_whisker (congrArg Spec.map
+  refine (whisker_eq _ (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).symm).trans ?_
+  refine (whisker_eq _ (eq_whisker (congrArg AlgebraicGeometry.Spec.map
     (chartRestrictionIso_hom_inclusion f U V)) _)).trans ?_
-  refine (whisker_eq _ (Spec.map_comp_assoc _ _ _)).trans ?_
-  refine (whisker_eq _ (eq_whisker (congrArg Spec.map
+  refine (whisker_eq _ (AlgebraicGeometry.Spec.map_comp_assoc _ _ _)).trans ?_
+  refine (whisker_eq _ (eq_whisker (congrArg AlgebraicGeometry.Spec.map
     (opens_ι_appLE_eq_map_eqToHom f U V hVW).symm) _)).trans ?_
-  refine (Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc ..).trans ?_
+  refine (AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc ..).trans ?_
   refine (whisker_eq _ ((Category.assoc _ _ _).symm.trans
     (relativeSeminormalizationFromSource_chart f (affineImage U V)).symm)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (eq_whisker (Scheme.Hom.resLE_comp_ι ..) _).trans ?_
+  refine (eq_whisker (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ..) _).trans ?_
   exact Category.assoc _ _ _
 
 public theorem relativeSeminormalizationFromSource_restriction :
     relativeSeminormalizationFromSource (f ∣_ U) ≫
         relativeSeminormalizationRestriction f U =
       (f ⁻¹ᵁ U).ι ≫ relativeSeminormalizationFromSource f := by
-  apply Scheme.Cover.hom_ext ((f ⁻¹ᵁ U).toScheme.openCoverOfIsOpenCover _
-    (.comap (iSup_affineOpens_eq_top U.toScheme) (f ∣_ U).base.hom))
+  apply AlgebraicGeometry.Scheme.Cover.hom_ext ((f ⁻¹ᵁ U).toScheme.openCoverOfIsOpenCover _
+    (.comap (AlgebraicGeometry.iSup_affineOpens_eq_top U.toScheme) (f ∣_ U).base.hom))
   intro V
   exact ι_relativeSeminormalizationFromSource_restriction f U V
 
 public theorem relativeSeminormalizationToBase_isHomeomorph :
     IsHomeomorph (relativeSeminormalizationToBase f).base :=
-  MorphismProperty.universally_le (topologically @IsHomeomorph) _
+  MorphismProperty.universally_le (AlgebraicGeometry.topologically @IsHomeomorph) _
     (relativeSeminormalizationToBase_universalHomeomorphism f).universally_isHomeomorph
 
 public theorem relativeSeminormalizationRestriction_injective :
@@ -296,28 +298,28 @@ public theorem relativeSeminormalizationRestriction_injective :
   apply (relativeSeminormalizationToBase_isHomeomorph (f ∣_ U)).injective
   apply U.ι.injective
   have h := congrArg (fun z => relativeSeminormalizationToBase f z) hxy
-  simpa only [← Scheme.Hom.comp_apply, relativeSeminormalizationRestriction_comp] using h
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply, relativeSeminormalizationRestriction_comp] using h
 
 /-- Each chart of the restricted glued seminormalization maps into the glued seminormalization
 by an open immersion. -/
 public theorem isOpenImmersion_ι_relativeSeminormalizationRestriction
     (V : U.toScheme.AffineZariskiSite) :
-    IsOpenImmersion ((relativeSeminormalizationOpenCover (f ∣_ U)).f V ≫
+    AlgebraicGeometry.IsOpenImmersion ((relativeSeminormalizationOpenCover (f ∣_ U)).f V ≫
       relativeSeminormalizationRestriction f U) := by
-  have hspec : IsOpenImmersion (Spec.map (chartRestrictionIso f U V).hom) := by
-    have : IsIso (Spec.map (chartRestrictionIso f U V).hom) :=
-      ⟨Spec.map (chartRestrictionIso f U V).inv,
-        by rw [← Spec.map_comp, Iso.inv_hom_id, Spec.map_id],
-        by rw [← Spec.map_comp, Iso.hom_inv_id, Spec.map_id]⟩
+  have hspec : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (chartRestrictionIso f U V).hom) := by
+    have : IsIso (AlgebraicGeometry.Spec.map (chartRestrictionIso f U V).hom) :=
+      ⟨AlgebraicGeometry.Spec.map (chartRestrictionIso f U V).inv,
+        by rw [← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id],
+        by rw [← AlgebraicGeometry.Spec.map_comp, Iso.hom_inv_id, AlgebraicGeometry.Spec.map_id]⟩
     infer_instance
-  have hcov : IsOpenImmersion ((relativeSeminormalizationOpenCover f).f (affineImage U V)) :=
+  have hcov : AlgebraicGeometry.IsOpenImmersion ((relativeSeminormalizationOpenCover f).f (affineImage U V)) :=
     (relativeSeminormalizationOpenCover f).map_prop (affineImage U V)
   rw [ι_relativeSeminormalizationRestriction]
-  exact MorphismProperty.comp_mem @IsOpenImmersion _ _ hspec hcov
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.IsOpenImmersion _ _ hspec hcov
 
 public theorem relativeSeminormalizationRestriction_isOpenImmersion :
-    IsOpenImmersion (relativeSeminormalizationRestriction f U) :=
-  IsOpenImmersion.of_openCover_source _ (relativeSeminormalizationOpenCover (f ∣_ U))
+    AlgebraicGeometry.IsOpenImmersion (relativeSeminormalizationRestriction f U) :=
+  AlgebraicGeometry.IsOpenImmersion.of_openCover_source _ (relativeSeminormalizationOpenCover (f ∣_ U))
     (relativeSeminormalizationRestriction_injective f U)
     (isOpenImmersion_ι_relativeSeminormalizationRestriction f U)
 
@@ -326,9 +328,9 @@ attribute [local instance] relativeSeminormalizationRestriction_isOpenImmersion
 public theorem relativeSeminormalizationRestriction_isPullback :
     IsPullback (relativeSeminormalizationRestriction f U)
       (relativeSeminormalizationToBase (f ∣_ U)) (relativeSeminormalizationToBase f) U.ι := by
-  apply (IsOpenImmersion.isPullback _ _ _ _
+  apply (AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _
     (relativeSeminormalizationRestriction_comp f U) ?_).flip
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   ext x
   change relativeSeminormalizationToBase f x ∈ U ↔
     x ∈ Set.range (relativeSeminormalizationRestriction f U)
@@ -339,12 +341,12 @@ public theorem relativeSeminormalizationRestriction_isPullback :
     refine ⟨y, (relativeSeminormalizationToBase_isHomeomorph f).injective ?_⟩
     change (relativeSeminormalizationRestriction f U ≫
       relativeSeminormalizationToBase f) y = _
-    rw [relativeSeminormalizationRestriction_comp, Scheme.Hom.comp_apply, hy]
+    rw [relativeSeminormalizationRestriction_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hy]
     rfl
   · rintro ⟨y, rfl⟩
     change (relativeSeminormalizationRestriction f U ≫
       relativeSeminormalizationToBase f) y ∈ U
-    rw [relativeSeminormalizationRestriction_comp, Scheme.Hom.comp_apply]
+    rw [relativeSeminormalizationRestriction_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact (relativeSeminormalizationToBase (f ∣_ U) y).property
 
 /-- Two comparison morphisms exhibiting the restricted factorization as a base change agree. -/
@@ -361,7 +363,7 @@ public theorem subintegralFactorization_comparison_unique
       (f ⁻¹ᵁ U).ι ≫ (seminormalizationFactorization f).toMiddle) : h₀ = h₁ := by
   let F := seminormalizationFactorization f
   let FU := seminormalizationFactorization (f ∣_ U)
-  have : IsOpenImmersion h₀ := MorphismProperty.of_isPullback hp₀.flip inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion h₀ := MorphismProperty.of_isPullback hp₀.flip inferInstance
   let k := hp₀.lift h₁ FU.toBase hp₁.w
   have hk₀ : k ≫ h₀ = h₁ := hp₀.lift_fst _ _ _
   have hk₁ : k ≫ FU.toBase = FU.toBase := hp₀.lift_snd _ _ _
@@ -379,7 +381,7 @@ public theorem subintegralFactorization_comparison_unique
     _ = h₁ := hk₀
 
 /-- The intermediate schemes of isomorphic subintegral factorizations are isomorphic. -/
-public noncomputable def subintegralFactorizationMiddleIso {Y X : Scheme.{u}} {f : Y ⟶ X}
+public noncomputable def subintegralFactorizationMiddleIso {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
     {F G : SubintegralFactorization f} (e : F ≅ G) : F.middle ≅ G.middle where
   hom := e.hom.hom
   inv := e.inv.hom
@@ -394,9 +396,9 @@ factorization of `f ∣_ U` is the restriction of the intermediate scheme of the
 `f`, by a unique morphism compatible with both legs. -/
 @[stacks 0H3N "part (3), compatibility with restriction to opens"]
 public theorem existsUnique_isPullback_seminormalizationFactorization_restrict
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    [IsDominant f] (U : X.Opens) :
-    letI : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict (‹IsDominant f›) U
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [AlgebraicGeometry.IsDominant f] (U : X.Opens) :
+    letI : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (‹AlgebraicGeometry.IsDominant f›) U
     ∃! h : (seminormalizationFactorization (f ∣_ U)).middle ⟶
         (seminormalizationFactorization f).middle,
       IsPullback h (seminormalizationFactorization (f ∣_ U)).toBase
@@ -404,7 +406,7 @@ public theorem existsUnique_isPullback_seminormalizationFactorization_restrict
         (seminormalizationFactorization (f ∣_ U)).toMiddle ≫ h =
           (f ⁻¹ᵁ U).ι ≫ (seminormalizationFactorization f).toMiddle := by
   classical
-  let : IsDominant (f ∣_ U) := IsZariskiLocalAtTarget.restrict (‹IsDominant f›) U
+  let : AlgebraicGeometry.IsDominant (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (‹AlgebraicGeometry.IsDominant f›) U
   let F := seminormalizationFactorization f
   let FU := seminormalizationFactorization (f ∣_ U)
   let e := (relativeSeminormalizationFactorizationIsInitial f).uniqueUpToIso
@@ -442,3 +444,4 @@ public theorem existsUnique_isPullback_seminormalizationFactorization_restrict
 end AlgebraicGeometry
 
 end
+end Stacks

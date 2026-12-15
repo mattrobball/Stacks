@@ -49,13 +49,15 @@ above its morphisms.
 * [Stacks Project, Tag 03Q5](https://stacks.math.columbia.edu/tag/03Q5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -74,16 +76,16 @@ constant sheaf on its group of global sections surjects onto it. -/
 @[stacks 0F1F]
 public theorem subsingleton_sheafH_and_epi_counit_of_supportSheaf_subset_closedPoints
     (B : BigEtaleSite.{u}) (K : Type u) [Field K] [IsSepClosed K] (X : B.Scheme)
-    (f : X.obj ⟶ Spec (.of K)) [LocallyOfFiniteType f] [QuasiCompact f]
+    (f : X.obj ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : SmallEtaleAbelianSheaf B X)
     (hF : supportSheaf B X.obj X.property F ⊆ {x : X.obj | IsClosed ({x} : Set X.obj)}) :
     (∀ q : ℕ, 0 < q → Subsingleton (Sheaf.H.{u + 1, u + 1} F q)) ∧
       Epi ((constantSheafΓAdj (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.{u + 1}).counit.app F) := by
-  have : IsLocallyNoetherian X.obj := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X.obj := { toIsLocallyNoetherian := inferInstance }
-  have : QuasiSeparatedSpace X.obj := IsLocallyNoetherian.quasiSeparatedSpace
+  have : AlgebraicGeometry.IsLocallyNoetherian X.obj := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X.obj := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X.obj := { toIsLocallyNoetherian := inferInstance }
+  have : QuasiSeparatedSpace X.obj := AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
   obtain ⟨I, hI, hfilt, D, ι, ⟨hcolim⟩, hD⟩ :=
     exists_isFilteredColimit_isClosed_support_abelian B X _
       (stableUnderSpecialization_setOf_isClosed_singleton X.obj) F hF
@@ -128,3 +130,4 @@ public theorem subsingleton_sheafH_and_epi_counit_of_supportSheaf_subset_closedP
 end AlgebraicGeometry
 
 end
+end Stacks

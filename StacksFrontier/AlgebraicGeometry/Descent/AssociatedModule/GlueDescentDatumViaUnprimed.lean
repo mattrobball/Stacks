@@ -180,9 +180,9 @@ end Stacks
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-variable {I : Type w} (X : I → BigFppfOver B S hS)
+variable {I : Type w} (X : I → Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-! ### The family of schemes, pinned -/
 
@@ -192,82 +192,82 @@ naming it is that `objScheme` is an `abbrev`, so a family built directly from it
 lambda, and every lemma about descent data instantiated at such a family is re-checked by
 unfolding it — through `AlgebraicGeometry.BigFppfOver.toScheme` — inside categories of sheaves of
 modules.  See the implementation notes for the measurement. -/
-public noncomputable def memberScheme (i : I) : Scheme.{u} := objScheme B S hS (X i)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberScheme (i : I) : Scheme.{u} := Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i)
 
 /-- **The structure morphism of a member of the family, under a name of its own**: the morphism
 `AlgebraicGeometry.BigFppfOver.objHom` of the member, read as a morphism out of
 `AlgebraicGeometry.BigFppfOver.memberScheme`.  This is the family of morphisms relative to which
 the descent datum of Stacks 03DX (1) is a descent datum. -/
-public noncomputable def memberStructureHom (i : I) : memberScheme B S hS X i ⟶ S :=
-  objHom B S hS (X i)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom (i : I) : Stacks.AlgebraicGeometry.BigFppfOver.memberScheme B S hS X i ⟶ S :=
+  Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (X i)
 
 /-- **The family of structure morphisms of the members, as a covering family of `S`.**  It is
 `AlgebraicGeometry.BigFppfOver.objHypercover` with its two families pinned, which is the shape in
 which `AlgebraicGeometry.QuasicoherentDescentData` consumes a covering family without re-checking
 the laws of the datum through the unfolding of `objScheme`. -/
-public noncomputable def memberHypercover : PreZeroHypercover.{w} S :=
-  ⟨I, memberScheme B S hS X, memberStructureHom B S hS X⟩
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover : PreZeroHypercover.{w} S :=
+  ⟨I, Stacks.AlgebraicGeometry.BigFppfOver.memberScheme B S hS X, Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X⟩
 
 /-- **The pinned family generates the same presieve of `S`** as
 `AlgebraicGeometry.BigFppfOver.objHypercover` does: the two differ only in the names the two
 families are written with.  So the hypothesis that the structure morphisms of the members are an
 fpqc covering family of `S` is the same hypothesis on either. -/
-public theorem memberHypercover_presieve₀ :
-    (memberHypercover B S hS X).presieve₀ = (objHypercover B S hS X).presieve₀ := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover_presieve₀ :
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover B S hS X).presieve₀ = (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS X).presieve₀ := rfl
 
 /-- **The fibre product of two members of the family, read as a chosen pullback of the pinned
 structure morphisms.**  It is `AlgebraicGeometry.BigFppfOver.memberChosenPullback`, restated at
 `AlgebraicGeometry.BigFppfOver.memberStructureHom`. -/
-public noncomputable def memberChosenPullbackPin (i j : I) :
-    ChosenPullback (memberStructureHom B S hS X i) (memberStructureHom B S hS X j) :=
-  memberChosenPullback B S hS X i j
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin (i j : I) :
+    ChosenPullback (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i) (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X j) :=
+  Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback B S hS X i j
 
 /-- **The threefold fibre product of three members of the family, read as a chosen threefold
 wide pullback of the pinned structure morphisms.**  It is
 `AlgebraicGeometry.BigFppfOver.memberChosenPullback₃`, restated at
 `AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin`. -/
-public noncomputable def memberChosenPullback₃Pin (i₁ i₂ i₃ : I) :
-    ChosenPullback₃ (memberChosenPullbackPin B S hS X i₁ i₂)
-      (memberChosenPullbackPin B S hS X i₂ i₃) (memberChosenPullbackPin B S hS X i₁ i₃) :=
-  memberChosenPullback₃ B S hS X i₁ i₂ i₃
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin (i₁ i₂ i₃ : I) :
+    ChosenPullback₃ (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X i₁ i₂)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X i₂ i₃) (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X i₁ i₃) :=
+  Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃ B S hS X i₁ i₂ i₃
 
-variable (G : SheafOfModules.{u} (structureSheaf B S hS))
-  (F : ∀ i, (objScheme B S hS (X i)).Modules)
+variable (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+  (F : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i)).Modules)
   (hF : ∀ i, (F i).IsQuasicoherent)
-  (e : ∀ i, (associatedModule B (objScheme B S hS (X i))
-    (contains_objScheme B S hS (X i))).obj (F i) ≅ (objRestrict B S hS (X i)).obj G)
+  (e : ∀ i, (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (X i))
+    (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (X i))).obj (F i) ≅ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS (X i)).obj G)
 
 /-! ### The two laws at the pinned chosen pullbacks -/
 
 /-- **The identity law of the descent datum at the pinned chosen pullbacks.**  This is
 `AlgebraicGeometry.BigFppfOver.memberHom_self_law`, whose statement it is after the structure
 morphisms of the members have been renamed. -/
-public theorem memberHomSelfPin (i : I) :
-    pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-      (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e)
-      (memberStructureHom B S hS X i) (𝟙 (memberScheme B S hS X i))
-      (𝟙 (memberScheme B S hS X i)) (Category.id_comp _) (Category.id_comp _) = 𝟙 _ :=
-  memberHom_self_law B S hS G X F hF e i
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberHomSelfPin (i : I) :
+    pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+      (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i) (𝟙 (Stacks.AlgebraicGeometry.BigFppfOver.memberScheme B S hS X i))
+      (𝟙 (Stacks.AlgebraicGeometry.BigFppfOver.memberScheme B S hS X i)) (Category.id_comp _) (Category.id_comp _) = 𝟙 _ :=
+  Stacks.AlgebraicGeometry.BigFppfOver.memberHom_self_law B S hS G X F hF e i
 
 /-- **A transition of the chosen-pullback datum is the transition isomorphism of Stacks 03DX (1)**
 at any pair of morphisms `(a₁, a₂)` that factors through the fibre product of the members. -/
-private theorem pullHom'_pin_eq_transitionIso
-    {i₁ i₂ : I} {Z : BigFppfOver B S hS} (m : Z ⟶ memberProd B S hS X i₁ i₂)
-    {a₁ : Z ⟶ X i₁} (ha₁ : m ≫ memberProdFst B S hS X i₁ i₂ = a₁)
-    {a₂ : Z ⟶ X i₂} (ha₂ : m ≫ memberProdSnd B S hS X i₁ i₂ = a₂)
-    (q : objScheme B S hS Z ⟶ S)
-    (hf₁ : objHomOver B S hS a₁ ≫ memberStructureHom B S hS X i₁ = q)
-    (hf₂ : objHomOver B S hS a₂ ≫ memberStructureHom B S hS X i₂ = q) :
-    pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-        (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e) q
-        (objHomOver B S hS a₁) (objHomOver B S hS a₂) hf₁ hf₂ =
-      (transitionIso B S hS G a₁ a₂ (hF i₁) (e i₁) (hF i₂) (e i₂)).hom :=
-  (pullHom'_eq_pullHom (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-      (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e) q _ _
-      (objHomOver B S hS m) hf₁ hf₂ (by subst ha₁; rfl) (by subst ha₂; rfl)).trans
-    (pullHom_eq_transitionIso B S hS G (localComparisonPseudonatural B S hS G) m
-      (memberProdFst B S hS X i₁ i₂)
-      (memberProdSnd B S hS X i₁ i₂) ha₁ ha₂ (hF i₁) (e i₁) (hF i₂) (e i₂))
+private theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.pullHom'_pin_eq_transitionIso
+    {i₁ i₂ : I} {Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : Z ⟶ Stacks.AlgebraicGeometry.BigFppfOver.memberProd B S hS X i₁ i₂)
+    {a₁ : Z ⟶ X i₁} (ha₁ : m ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i₁ i₂ = a₁)
+    {a₂ : Z ⟶ X i₂} (ha₂ : m ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i₁ i₂ = a₂)
+    (q : Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z ⟶ S)
+    (hf₁ : Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₁ ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i₁ = q)
+    (hf₂ : Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₂ ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i₂ = q) :
+    pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+        (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e) q
+        (Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₁) (Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₂) hf₁ hf₂ =
+      (Stacks.AlgebraicGeometry.BigFppfOver.transitionIso B S hS G a₁ a₂ (hF i₁) (e i₁) (hF i₂) (e i₂)).hom :=
+  (pullHom'_eq_pullHom (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+      (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e) q _ _
+      (Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS m) hf₁ hf₂ (by subst ha₁; rfl) (by subst ha₂; rfl)).trans
+    (Stacks.AlgebraicGeometry.BigFppfOver.pullHom_eq_transitionIso B S hS G (Stacks.AlgebraicGeometry.BigFppfOver.localComparisonPseudonatural B S hS G) m
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i₁ i₂)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i₁ i₂) ha₁ ha₂ (hF i₁) (e i₁) (hF i₂) (e i₂))
 
 /-- **The cocycle law of the descent datum at the pinned chosen pullbacks.**  The three
 transports along the projections of the threefold fibre product compose.
@@ -281,43 +281,43 @@ isomorphism of Stacks 03DX (1) at the corresponding pair of projections by
 `AlgebraicGeometry.BigFppfOver.pullHom_eq_transitionIso`, and the three compose by
 `AlgebraicGeometry.BigFppfOver.transitionIso_trans`.  The two reductions are performed by
 `Stacks.comp_eq_of_eq`, whose own types are small. -/
-public theorem memberHomCompPin (i₁ i₂ i₃ : I) :
-    pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-          (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e)
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₁
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₂
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₁
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₂ ≫
-        pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-          (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e)
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₂
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₃
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₂
-          (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₃ =
-      pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-        (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e)
-        (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
-        (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₁
-        (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₃
-        (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₁
-        (memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₃ := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberHomCompPin (i₁ i₂ i₃ : I) :
+    pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+          (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₁
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₂
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₁
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₂ ≫
+        pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+          (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₂
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₃
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₂
+          (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₃ =
+      pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+        (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₁
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).p₃
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₁
+        (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X i₁ i₂ i₃).w₃ := by
   exact Stacks.comp_eq_of_eq
-    (pullHom'_pin_eq_transitionIso B S hS X G F hF e
-      (pullback.fst (memberProdSnd B S hS X i₁ i₂) (memberProdFst B S hS X i₂ i₃))
-      (a₁ := memberProd₃Fst B S hS X i₁ i₂ i₃) rfl
-      (a₂ := memberProd₃Mid B S hS X i₁ i₂ i₃) rfl _ _ _)
-    (pullHom'_pin_eq_transitionIso B S hS X G F hF e
-      (pullback.snd (memberProdSnd B S hS X i₁ i₂) (memberProdFst B S hS X i₂ i₃))
-      (a₁ := memberProd₃Mid B S hS X i₁ i₂ i₃) pullback.condition.symm
-      (a₂ := memberProd₃Snd B S hS X i₁ i₂ i₃) rfl _ _ _)
-    (pullHom'_pin_eq_transitionIso B S hS X G F hF e
-      (memberProd₃Outer B S hS X i₁ i₂ i₃)
-      (a₁ := memberProd₃Fst B S hS X i₁ i₂ i₃) (pullback.lift_fst _ _ _)
-      (a₂ := memberProd₃Snd B S hS X i₁ i₂ i₃) (pullback.lift_snd _ _ _) _ _ _)
-    (transitionIso_trans B S hS G (memberProd₃Fst B S hS X i₁ i₂ i₃)
-      (memberProd₃Mid B S hS X i₁ i₂ i₃) (memberProd₃Snd B S hS X i₁ i₂ i₃)
+    (Stacks.AlgebraicGeometry.BigFppfOver.pullHom'_pin_eq_transitionIso B S hS X G F hF e
+      (pullback.fst (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i₁ i₂) (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i₂ i₃))
+      (a₁ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Fst B S hS X i₁ i₂ i₃) rfl
+      (a₂ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Mid B S hS X i₁ i₂ i₃) rfl _ _ _)
+    (Stacks.AlgebraicGeometry.BigFppfOver.pullHom'_pin_eq_transitionIso B S hS X G F hF e
+      (pullback.snd (Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i₁ i₂) (Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i₂ i₃))
+      (a₁ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Mid B S hS X i₁ i₂ i₃) pullback.condition.symm
+      (a₂ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Snd B S hS X i₁ i₂ i₃) rfl _ _ _)
+    (Stacks.AlgebraicGeometry.BigFppfOver.pullHom'_pin_eq_transitionIso B S hS X G F hF e
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Outer B S hS X i₁ i₂ i₃)
+      (a₁ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Fst B S hS X i₁ i₂ i₃) (pullback.lift_fst _ _ _)
+      (a₂ := Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Snd B S hS X i₁ i₂ i₃) (pullback.lift_snd _ _ _) _ _ _)
+    (Stacks.AlgebraicGeometry.BigFppfOver.transitionIso_trans B S hS G (Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Fst B S hS X i₁ i₂ i₃)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Mid B S hS X i₁ i₂ i₃) (Stacks.AlgebraicGeometry.BigFppfOver.memberProd₃Snd B S hS X i₁ i₂ i₃)
       (hF i₁) (e i₁) (hF i₂) (e i₂) (hF i₃) (e i₃))
 
 /-! ### The datum -/
@@ -340,25 +340,25 @@ Its three laws are the three Mathlib lemmas that take the chosen-pullback laws a
 `Stacks.pullHom'_self_of_self` and `Stacks.comp_pullHom'_of_comp`, fed
 `AlgebraicGeometry.BigFppfOver.memberHomSelfPin` and
 `AlgebraicGeometry.BigFppfOver.memberHomCompPin`. -/
-public noncomputable def memberDatum :
-    modulePullbackPseudofunctor.DescentData (memberStructureHom B S hS X) where
-  obj := memberObj B S hS X F
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberDatum :
+    Stacks.AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X) where
+  obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F
   hom _ q _ _ f₁ f₂ hf₁ hf₂ :=
-    pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-      (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e) q f₁ f₂ hf₁ hf₂
+    pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+      (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e) q f₁ f₂ hf₁ hf₂
   pullHom_hom _ _ g q q' hq _ _ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ :=
-    pullHom_pullHom' (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-      (obj' := memberObj B S hS X F) (memberHom B S hS G X F hF e)
+    pullHom_pullHom' (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+      (obj' := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
       g q q' f₁ f₂ gf₁ gf₂ hq hf₁ hf₂ hgf₁ hgf₂
   hom_self _ q _ g hg :=
-    Stacks.pullHom'_self_of_self (sq := memberChosenPullbackPin B S hS X)
-      (obj := memberObj B S hS X F) (memberHom B S hS G X F hF e)
-      (fun i => memberHomSelfPin B S hS X G F hF e i) q g hg
+    Stacks.pullHom'_self_of_self (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X)
+      (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F) (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+      (fun i => Stacks.AlgebraicGeometry.BigFppfOver.memberHomSelfPin B S hS X G F hF e i) q g hg
   hom_comp _ q _ _ _ f₁ f₂ f₃ hf₁ hf₂ hf₃ :=
-    Stacks.comp_pullHom'_of_comp (sq := memberChosenPullbackPin B S hS X)
-      (sq₃ := memberChosenPullback₃Pin B S hS X) (obj := memberObj B S hS X F)
-      (memberHom B S hS G X F hF e)
-      (fun i₁ i₂ i₃ => memberHomCompPin B S hS X G F hF e i₁ i₂ i₃)
+    Stacks.comp_pullHom'_of_comp (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X)
+      (sq₃ := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e)
+      (fun i₁ i₂ i₃ => Stacks.AlgebraicGeometry.BigFppfOver.memberHomCompPin B S hS X G F hF e i₁ i₂ i₃)
       q f₁ f₂ f₃ hf₁ hf₂ hf₃
 
 /-- **The descent datum of Stacks 03DX (1) on the chosen fibre products.**  This is the term
@@ -371,11 +371,11 @@ It is obtained from `AlgebraicGeometry.BigFppfOver.memberDatum` by
 fields by its own tactic proofs at the general level.  Being a function application and not a
 structure instance, it never elaborates a primed field type at these pullbacks, which is what the
 constructor application could not afford. -/
-public noncomputable def memberDatumPrime :
-    modulePullbackPseudofunctor.DescentData' (memberChosenPullbackPin B S hS X)
-      (memberChosenPullback₃Pin B S hS X) :=
-  ofDescentData (memberChosenPullbackPin B S hS X) (memberChosenPullback₃Pin B S hS X)
-    (memberDatum B S hS X G F hF e)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberDatumPrime :
+    Stacks.AlgebraicGeometry.modulePullbackPseudofunctor.DescentData' (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X)
+      (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X) :=
+  ofDescentData (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullback₃Pin B S hS X)
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberDatum B S hS X G F hF e)
 
 /-- **The transitions of the datum are the transition isomorphisms of Stacks 03DX (1)**, at
 every object of the site mapping to two members of the family: if `m : Z ⟶ X i₁ ×_S X i₂` has
@@ -389,27 +389,27 @@ the transport through the chosen fibre product that defines
 `AlgebraicGeometry.BigFppfOver.memberDatum`'s `hom` field introduces nothing, because the chosen
 fibre products are fibre products of the site and every pair of morphisms into two members
 factors through one. -/
-public theorem memberDatum_hom_eq_transitionIso
-    {i₁ i₂ : I} {Z : BigFppfOver B S hS} (m : Z ⟶ memberProd B S hS X i₁ i₂)
-    {a₁ : Z ⟶ X i₁} (ha₁ : m ≫ memberProdFst B S hS X i₁ i₂ = a₁)
-    {a₂ : Z ⟶ X i₂} (ha₂ : m ≫ memberProdSnd B S hS X i₁ i₂ = a₂)
-    (q : objScheme B S hS Z ⟶ S)
-    (hf₁ : objHomOver B S hS a₁ ≫ memberStructureHom B S hS X i₁ = q)
-    (hf₂ : objHomOver B S hS a₂ ≫ memberStructureHom B S hS X i₂ = q) :
-    (memberDatum B S hS X G F hF e).hom q (objHomOver B S hS a₁) (objHomOver B S hS a₂)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberDatum_hom_eq_transitionIso
+    {i₁ i₂ : I} {Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (m : Z ⟶ Stacks.AlgebraicGeometry.BigFppfOver.memberProd B S hS X i₁ i₂)
+    {a₁ : Z ⟶ X i₁} (ha₁ : m ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberProdFst B S hS X i₁ i₂ = a₁)
+    {a₂ : Z ⟶ X i₂} (ha₂ : m ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberProdSnd B S hS X i₁ i₂ = a₂)
+    (q : Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z ⟶ S)
+    (hf₁ : Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₁ ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i₁ = q)
+    (hf₂ : Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₂ ≫ Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X i₂ = q) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberDatum B S hS X G F hF e).hom q (Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₁) (Stacks.AlgebraicGeometry.BigFppfOver.objHomOver B S hS a₂)
         hf₁ hf₂ =
-      (transitionIso B S hS G a₁ a₂ (hF i₁) (e i₁) (hF i₂) (e i₂)).hom :=
-  pullHom'_pin_eq_transitionIso B S hS X G F hF e m ha₁ ha₂ q hf₁ hf₂
+      (Stacks.AlgebraicGeometry.BigFppfOver.transitionIso B S hS G a₁ a₂ (hF i₁) (e i₁) (hF i₂) (e i₂)).hom :=
+  Stacks.AlgebraicGeometry.BigFppfOver.pullHom'_pin_eq_transitionIso B S hS X G F hF e m ha₁ ha₂ q hf₁ hf₂
 
 /-- **The transition of the primed datum over the chosen fibre product of two members is
 `AlgebraicGeometry.BigFppfOver.memberHom`**, the `hom` field
 `StacksFrontier/AlgebraicGeometry/Descent/AssociatedModule/MemberDatumPackaging.lean` pinned for the
 constructor it could not apply.  So passing through the invariant presentation changes the datum
 in no way. -/
-public theorem memberDatumPrime_hom (i j : I) :
-    (memberDatumPrime B S hS X G F hF e).hom i j = memberHom B S hS G X F hF e i j :=
-  pullHom'_p₁_p₂ (sq := memberChosenPullbackPin B S hS X) (obj := memberObj B S hS X F)
-    (memberHom B S hS G X F hF e) i j
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberDatumPrime_hom (i j : I) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberDatumPrime B S hS X G F hF e).hom i j = Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e i j :=
+  pullHom'_p₁_p₂ (sq := Stacks.AlgebraicGeometry.BigFppfOver.memberChosenPullbackPin B S hS X) (obj := Stacks.AlgebraicGeometry.BigFppfOver.memberObj B S hS X F)
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberHom B S hS G X F hF e) i j
 
 /-- **The quasi-coherent descent datum of Stacks 03DX (1).**  The components of
 `AlgebraicGeometry.BigFppfOver.memberDatum` are the local modules of Stacks 03DV, which are
@@ -417,23 +417,23 @@ quasi-coherent by hypothesis, so the datum lies in the full subcategory
 `AlgebraicGeometry.QuasicoherentDescentData` of Stacks 023B on quasi-coherent components.
 
 This is the datum that the effectivity half of Stacks 023T consumes. -/
-public noncomputable def memberQcohDatum :
-    QuasicoherentDescentData (memberStructureHom B S hS X) :=
-  ⟨memberDatum B S hS X G F hF e, fun i => hF i⟩
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum :
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData (Stacks.AlgebraicGeometry.BigFppfOver.memberStructureHom B S hS X) :=
+  ⟨Stacks.AlgebraicGeometry.BigFppfOver.memberDatum B S hS X G F hF e, fun i => hF i⟩
 
 /-- **The components of the quasi-coherent datum are the local modules of Stacks 03DV**
 themselves, with no transport. -/
-public theorem memberQcohDatum_component (i : I) :
-    (memberQcohDatum B S hS X G F hF e).component i = F i := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum_component (i : I) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e).component i = F i := rfl
 
 /-- **The quasi-coherent datum, read on the pinned covering family of `S`.**  The family of
 morphisms of `AlgebraicGeometry.BigFppfOver.memberHypercover` is the pinned family of structure
 morphisms, so this is `AlgebraicGeometry.BigFppfOver.memberQcohDatum` with nothing changed; it is
 the shape in which `AlgebraicGeometry.QuasicoherentDescentData.isEffective_fpqcPrecoverage` —
 the effectivity half of Stacks 023T — asks for a datum. -/
-public noncomputable def memberHypercoverQcohDatum :
-    QuasicoherentDescentData (memberHypercover B S hS X).f :=
-  memberQcohDatum B S hS X G F hF e
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.memberHypercoverQcohDatum :
+    Stacks.AlgebraicGeometry.QuasicoherentDescentData (Stacks.AlgebraicGeometry.BigFppfOver.memberHypercover B S hS X).f :=
+  Stacks.AlgebraicGeometry.BigFppfOver.memberQcohDatum B S hS X G F hF e
 
 end AlgebraicGeometry.BigFppfOver
 

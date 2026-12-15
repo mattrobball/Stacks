@@ -91,11 +91,13 @@ This is the second stage of the proof of Stacks 02ZN, applied in
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -396,7 +398,7 @@ structure MorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : Type u�
   as : 𝒳
 
 /-- `MorPlus p J` is a category, with the classes of locally defined morphisms as morphisms. -/
-instance : Category (p.MorPlus J) where
+instance : Category ((Functor.MorPlus p J)) where
   Hom A B := LocalMor p J A.as B.as
   id A := LocalMor.id p J A.as
   comp := LocalMor.comp
@@ -407,20 +409,20 @@ instance : Category (p.MorPlus J) where
 namespace MorPlus
 
 /-- Every morphism of `MorPlus p J` is the class of a locally defined morphism. -/
-theorem exists_rep {A B : p.MorPlus J} (F : A ⟶ B) :
+theorem exists_rep {A B : (Functor.MorPlus p J)} (F : A ⟶ B) :
     ∃ a : LocalHom p J A.as B.as, a.toLocalMor = F :=
   LocalMor.exists_rep F
 
 /-- The identity of `A` is the class of the identity locally defined morphism. -/
 @[simp]
-theorem id_eq (A : p.MorPlus J) : 𝟙 A = (LocalHom.id p J A.as).toLocalMor := rfl
+theorem id_eq (A : (Functor.MorPlus p J)) : 𝟙 A = (LocalHom.id p J A.as).toLocalMor := rfl
 
 end MorPlus
 
 /-- The structure functor of `MorPlus p J`: an object goes to the image of the object of `𝒳` it
 comes from, and a locally defined morphism to the morphism of the base it lies over. -/
 @[implicit_reducible]
-def morPlusProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : p.MorPlus J ⥤ 𝒮 where
+def morPlusProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : (Functor.MorPlus p J) ⥤ 𝒮 where
   obj A := p.obj A.as
   map F := LocalMor.base F
   map_id _ := rfl
@@ -432,7 +434,7 @@ def morPlusProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : p.MorPlus 
 /-- The functor from `𝒳` to `MorPlus p J`: it is the identity on objects and sends a morphism to
 itself, viewed as a locally defined morphism on the maximal sieve. -/
 @[implicit_reducible]
-def toMorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : 𝒳 ⥤ p.MorPlus J where
+def toMorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : 𝒳 ⥤ (Functor.MorPlus p J) where
   obj x := ⟨x⟩
   map f := (LocalHom.ofHom f).toLocalMor
   map_id x := LocalHom.Rel.toLocalMor_eq
@@ -442,42 +444,42 @@ def toMorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : 𝒳 ⥤ p.M
 
 /-- `toMorPlus` sends an object `x` to `⟨x⟩`. -/
 @[simp]
-theorem toMorPlus_obj (x : 𝒳) : (p.toMorPlus J).obj x = ⟨x⟩ := rfl
+theorem toMorPlus_obj (x : 𝒳) : ((Functor.toMorPlus p J)).obj x = ⟨x⟩ := rfl
 
 /-- `toMorPlus` sends a morphism `f` to the class of `LocalHom.ofHom f`. -/
 @[simp]
 theorem toMorPlus_map {x y : 𝒳} (f : x ⟶ y) :
-    (p.toMorPlus J).map f = (LocalHom.ofHom f).toLocalMor := rfl
+    ((Functor.toMorPlus p J)).map f = (LocalHom.ofHom f).toLocalMor := rfl
 
 /-- `morPlusProj` sends an object `A` to `p.obj A.as`. -/
 @[simp]
-theorem morPlusProj_obj (A : p.MorPlus J) : (p.morPlusProj J).obj A = p.obj A.as := rfl
+theorem morPlusProj_obj (A : (Functor.MorPlus p J)) : ((Functor.morPlusProj p J)).obj A = p.obj A.as := rfl
 
 /-- `morPlusProj` sends the class of `a` to the base morphism of `a`. -/
 @[simp]
-theorem morPlusProj_map_toLocalMor {A B : p.MorPlus J} (a : LocalHom p J A.as B.as) :
-    (p.morPlusProj J).map (a.toLocalMor : A ⟶ B) = a.base := rfl
+theorem morPlusProj_map_toLocalMor {A B : (Functor.MorPlus p J)} (a : LocalHom p J A.as B.as) :
+    ((Functor.morPlusProj p J)).map (a.toLocalMor : A ⟶ B) = a.base := rfl
 
 /-- The class of a locally defined morphism lies over the morphism of the base it is declared to
 lie over. -/
-theorem isHomLift_toLocalMor {A B : p.MorPlus J} (a : LocalHom p J A.as B.as) :
-    (p.morPlusProj J).IsHomLift a.base (a.toLocalMor : A ⟶ B) := by
-  have h : a.base = (p.morPlusProj J).map (a.toLocalMor : A ⟶ B) := rfl
+theorem isHomLift_toLocalMor {A B : (Functor.MorPlus p J)} (a : LocalHom p J A.as B.as) :
+    ((Functor.morPlusProj p J)).IsHomLift a.base (a.toLocalMor : A ⟶ B) := by
+  have h : a.base = ((Functor.morPlusProj p J)).map (a.toLocalMor : A ⟶ B) := rfl
   rw [h]
   infer_instance
 
 /-- The base morphism of a locally defined morphism is the unique morphism of the base that its
 class lies over. -/
-theorem base_eq_of_isHomLift {A B : p.MorPlus J} (a : LocalHom p J A.as B.as)
-    {f : (p.morPlusProj J).obj A ⟶ (p.morPlusProj J).obj B}
-    (hf : (p.morPlusProj J).IsHomLift f (a.toLocalMor : A ⟶ B)) : a.base = f :=
+theorem base_eq_of_isHomLift {A B : (Functor.MorPlus p J)} (a : LocalHom p J A.as B.as)
+    {f : ((Functor.morPlusProj p J)).obj A ⟶ ((Functor.morPlusProj p J)).obj B}
+    (hf : ((Functor.morPlusProj p J)).IsHomLift f (a.toLocalMor : A ⟶ B)) : a.base = f :=
   have := hf
-  (IsHomLift.eq_of_isHomLift (p.morPlusProj J) f (a.toLocalMor : A ⟶ B)).symm
+  (IsHomLift.eq_of_isHomLift ((Functor.morPlusProj p J)) f (a.toLocalMor : A ⟶ B)).symm
 
 /-- `toMorPlus` is *strictly* over the base: no comparison isomorphism is needed. -/
 theorem toMorPlus_comp_morPlusProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) :
-    p.toMorPlus J ⋙ p.morPlusProj J = p :=
-  Functor.ext (fun _ ↦ rfl) fun _ _ f ↦ by
+    (Functor.toMorPlus p J) ⋙ (Functor.morPlusProj p J) = p :=
+  CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ f ↦ by
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
     rfl
 
@@ -502,19 +504,19 @@ to a restriction. -/
 noncomputable def LocalHom.liftMap {w : 𝒳} (ρ : w ⟶ a') (hρ : b.sieve.arrows (p.map ρ)) :
     w ⟶ x :=
   haveI := isHomLift_map_of_base_eq b φ g hbase ρ hρ
-  IsStronglyCartesian.map p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
+  Functor.IsStronglyCartesian.map p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
 
 /-- The factorisation `b.liftMap φ g hbase ρ hρ` lies over `p.map ρ ≫ g`. -/
 instance liftMap_isHomLift {w : 𝒳} (ρ : w ⟶ a') (hρ : b.sieve.arrows (p.map ρ)) :
     p.IsHomLift (p.map ρ ≫ g) (b.liftMap φ g hbase ρ hρ) :=
   haveI := isHomLift_map_of_base_eq b φ g hbase ρ hρ
-  IsStronglyCartesian.map_isHomLift p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
+  Functor.IsStronglyCartesian.map_isHomLift p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
 
 /-- The factorisation, composed with `φ`, is the morphism assigned by `b` to `ρ`. -/
 theorem LocalHom.liftMap_fac {w : 𝒳} (ρ : w ⟶ a') (hρ : b.sieve.arrows (p.map ρ)) :
     b.liftMap φ g hbase ρ hρ ≫ φ = b.map ρ hρ :=
   have := isHomLift_map_of_base_eq b φ g hbase ρ hρ
-  IsStronglyCartesian.fac p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
+  Functor.IsStronglyCartesian.fac p (p.map φ) φ (assoc (p.map ρ) g (p.map φ)).symm (b.map ρ hρ)
 
 /-- The factorisations of the morphisms assigned by `b` are compatible with restriction. -/
 theorem LocalHom.liftMap_precomp {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ a')
@@ -524,7 +526,7 @@ theorem LocalHom.liftMap_precomp {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ a')
     rw [← assoc, ← p.map_comp]
     infer_instance
   have h₂ : p.IsHomLift (p.map χ ≫ p.map ρ ≫ g) (χ ≫ b.liftMap φ g hbase ρ hρ) := inferInstance
-  refine IsStronglyCartesian.ext p (p.map φ) φ (p.map χ ≫ p.map ρ ≫ g) ?_
+  refine Functor.IsStronglyCartesian.ext p (p.map φ) φ (p.map χ ≫ p.map ρ ≫ g) ?_
   rw [assoc, b.liftMap_fac, b.liftMap_fac]
   exact b.map_precomp χ ρ hρ hχρ
 
@@ -567,7 +569,7 @@ theorem LocalHom.rel_lift_of_comp_rel {c : LocalHom p J a' x} (hc : c.base = g)
   have hc₁ : p.IsHomLift (p.map ρ ≫ g) (c.map ρ h₁') := by
     rw [← hc]
     exact c.isHomLift_map ρ h₁'
-  refine IsStronglyCartesian.ext p (p.map φ) φ (p.map ρ ≫ g) ?_
+  refine Functor.IsStronglyCartesian.ext p (p.map φ) φ (p.map ρ ≫ g) ?_
   rw [b.liftMap_fac]
   exact e'
 
@@ -585,7 +587,7 @@ factorisation in `MorPlus p J` is the same uniqueness, applied on a covering sie
 No fibredness hypothesis on `p` is needed. -/
 theorem isStronglyCartesian_toMorPlus_map {R S : 𝒮} (f : R ⟶ S) {x y : 𝒳} (φ : x ⟶ y)
     (hφ : p.IsStronglyCartesian f φ) :
-    (p.morPlusProj J).IsStronglyCartesian f ((p.toMorPlus J).map φ) := by
+    ((Functor.morPlusProj p J)).IsStronglyCartesian f (((Functor.toMorPlus p J)).map φ) := by
   have := hφ
   subst_hom_lift p f φ
   refine
@@ -604,18 +606,18 @@ theorem isStronglyCartesian_toMorPlus_map {R S : 𝒮} (f : R ⟶ S) {x y : 𝒳
 /-- **The structure functor of `MorPlus p J` is fibred** when `p` is: push a strongly cartesian
 lift in `𝒳` forward along `toMorPlus`, which is strongly cartesian by
 `CategoryTheory.Functor.isStronglyCartesian_toMorPlus_map`. -/
-instance isFibered_morPlusProj [p.IsFibered] : (p.morPlusProj J).IsFibered := by
-  refine IsFibered.of_exists_isStronglyCartesian fun A R f ↦ ?_
-  have ha : p.obj A.as = (p.morPlusProj J).obj A := rfl
-  have hcart : p.IsStronglyCartesian f (IsPreFibered.pullbackMap ha f) := inferInstance
-  exact ⟨(p.toMorPlus J).obj (IsPreFibered.pullbackObj ha f),
-    (p.toMorPlus J).map (IsPreFibered.pullbackMap ha f),
+instance isFibered_morPlusProj [p.IsFibered] : ((Functor.morPlusProj p J)).IsFibered := by
+  refine Functor.IsFibered.of_exists_isStronglyCartesian fun A R f ↦ ?_
+  have ha : p.obj A.as = ((Functor.morPlusProj p J)).obj A := rfl
+  have hcart : p.IsStronglyCartesian f (Functor.IsPreFibered.pullbackMap ha f) := inferInstance
+  exact ⟨((Functor.toMorPlus p J)).obj (Functor.IsPreFibered.pullbackObj ha f),
+    ((Functor.toMorPlus p J)).map (Functor.IsPreFibered.pullbackMap ha f),
     isStronglyCartesian_toMorPlus_map f _ hcart⟩
 
 /-- **`toMorPlus` is a 1-morphism of fibred categories over `𝒮`**: it is strictly over the base
 and preserves strongly cartesian morphisms. -/
 theorem isFibredOneMorphism_toMorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) :
-    IsFibredOneMorphism p (p.morPlusProj J) (p.toMorPlus J) where
+    IsFibredOneMorphism p ((Functor.morPlusProj p J)) ((Functor.toMorPlus p J)) where
   comp_eq := toMorPlus_comp_morPlusProj p J
   map_isStronglyCartesian := by
     intro R T f a b φ h
@@ -627,7 +629,7 @@ theorem isFibredOneMorphism_toMorPlus (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopol
 the local injectivity half of the statement that the morphism presheaves of `MorPlus p J` are the
 sheafifications of those of `𝒳`. -/
 theorem toMorPlus_map_eq_iff {x y : 𝒳} (a b : x ⟶ y) :
-    (p.toMorPlus J).map a = (p.toMorPlus J).map b ↔ p.LocallyEqual J a b := by
+    ((Functor.toMorPlus p J)).map a = ((Functor.toMorPlus p J)).map b ↔ (LocallyEqual p J a b) := by
   rw [toMorPlus_map, toMorPlus_map, LocalHom.toLocalMor_eq_iff]
   constructor
   · rintro ⟨hbase, T, hT, hagree⟩
@@ -640,21 +642,21 @@ This is the local surjectivity half of the statement that the morphism presheave
 `MorPlus p J` are the sheafifications of those of `𝒳`. -/
 theorem toMorPlus_map_comp_toLocalMor {x y w : 𝒳} (a : LocalHom p J x y) (ρ : w ⟶ x)
     (hρ : a.sieve.arrows (p.map ρ)) :
-    (p.toMorPlus J).map ρ ≫
-        (a.toLocalMor : (p.toMorPlus J).obj x ⟶ (p.toMorPlus J).obj y) =
-      (p.toMorPlus J).map (a.map ρ hρ) :=
+    ((Functor.toMorPlus p J)).map ρ ≫
+        (a.toLocalMor : ((Functor.toMorPlus p J)).obj x ⟶ ((Functor.toMorPlus p J)).obj y) =
+      ((Functor.toMorPlus p J)).map (a.map ρ hρ) :=
   LocalHom.Rel.toLocalMor_eq (LocalHom.rel_of_agreeOn (by simp [a.map_base ρ hρ])
     fun φ hφ ↦ ⟨hφ.1, hφ.2, a.map_precomp φ ρ hρ (a.mem_sieve_precomp φ ρ hρ)⟩)
 
 /-- **Every morphism of `MorPlus p J` is locally the image of a morphism of `𝒳`.** -/
-theorem exists_covering_toMorPlus_map_comp {A B : p.MorPlus J} (F : A ⟶ B) :
-    ∃ S ∈ J ((p.morPlusProj J).obj A), ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) →
-      ∃ f : w ⟶ B.as, (p.toMorPlus J).map ρ ≫ F = (p.toMorPlus J).map f := by
+theorem exists_covering_toMorPlus_map_comp {A B : (Functor.MorPlus p J)} (F : A ⟶ B) :
+    ∃ S ∈ J (((Functor.morPlusProj p J)).obj A), ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) →
+      ∃ f : w ⟶ B.as, ((Functor.toMorPlus p J)).map ρ ≫ F = ((Functor.toMorPlus p J)).map f := by
   obtain ⟨a, rfl⟩ := MorPlus.exists_rep F
   exact ⟨a.sieve, a.sieve_mem, fun ρ hρ ↦ ⟨a.map ρ hρ, toMorPlus_map_comp_toLocalMor a ρ hρ⟩⟩
 
 /-- `toMorPlus` is essentially surjective, being the identity on objects. -/
-instance essSurj_toMorPlus : (p.toMorPlus J).EssSurj where
+instance essSurj_toMorPlus : ((Functor.toMorPlus p J)).EssSurj where
   mem_essImage A := ⟨A.as, ⟨Iso.refl _⟩⟩
 
 /-- **Clause (2) of Stacks 02ZN for the second stage, with the trivial covering.** Every object of
@@ -663,27 +665,27 @@ the base — indeed `toMorPlus` is the identity on objects, so no covering is ne
 
 This is stated in the shape required by
 `CategoryTheory.Functor.IsFibredOneMorphism.of_fullyFaithful`. -/
-theorem exists_isHomLift_id_iso_toMorPlus_obj (A : p.MorPlus J) :
-    ∃ (x : 𝒳) (e : (p.toMorPlus J).obj x ≅ A),
-      (p.morPlusProj J).IsHomLift (𝟙 ((p.morPlusProj J).obj A)) e.hom :=
+theorem exists_isHomLift_id_iso_toMorPlus_obj (A : (Functor.MorPlus p J)) :
+    ∃ (x : 𝒳) (e : ((Functor.toMorPlus p J)).obj x ≅ A),
+      ((Functor.morPlusProj p J)).IsHomLift (𝟙 (((Functor.morPlusProj p J)).obj A)) e.hom :=
   ⟨A.as, Iso.refl _, IsHomLift.id rfl⟩
 
 /-- If locally equal morphisms of `𝒳` are equal then `toMorPlus` is faithful: a morphism of `𝒳`
 is determined by the locally defined morphism it becomes. -/
 theorem faithful_toMorPlus_of_separated
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b) :
-    (p.toMorPlus J).Faithful where
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b) :
+    ((Functor.toMorPlus p J)).Faithful where
   map_injective h := hsep ((toMorPlus_map_eq_iff _ _).mp h)
 
 /-- Two morphisms of `MorPlus p J` that agree after restriction along a covering sieve are equal,
 when locally equal morphisms of `𝒳` are equal. -/
 private theorem eq_of_forall_toMorPlus_map_comp_eq
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} {F G : A ⟶ B}
-    (hbase : (p.morPlusProj J).map F = (p.morPlusProj J).map G)
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} {F G : A ⟶ B}
+    (hbase : ((Functor.morPlusProj p J)).map F = ((Functor.morPlusProj p J)).map G)
     {S : Sieve (p.obj A.as)} (hS : S ∈ J (p.obj A.as))
     (h : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) →
-      (p.toMorPlus J).map ρ ≫ F = (p.toMorPlus J).map ρ ≫ G) :
+      ((Functor.toMorPlus p J)).map ρ ≫ F = ((Functor.toMorPlus p J)).map ρ ≫ G) :
     F = G := by
   obtain ⟨a, rfl⟩ := MorPlus.exists_rep F
   obtain ⟨b, rfl⟩ := MorPlus.exists_rep G
@@ -702,17 +704,17 @@ first stage of the construction of the stackification, which achieves exactly th
 this is the separatedness half of the sheaf condition for the morphism presheaves of the second
 stage. -/
 theorem locallyEqual_morPlusProj_iff
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} (F G : A ⟶ B) :
-    (p.morPlusProj J).LocallyEqual J F G ↔ F = G := by
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} (F G : A ⟶ B) :
+    (LocallyEqual ((Functor.morPlusProj p J)) J F G) ↔ F = G := by
   refine ⟨fun h ↦ ?_, locallyEqual_of_eq⟩
   obtain ⟨hbase, S, hS, hagree⟩ := h
   exact eq_of_forall_toMorPlus_map_comp_eq hsep hbase hS fun ρ hρ ↦
-    hagree ((p.toMorPlus J).map ρ) hρ
+    hagree (((Functor.toMorPlus p J)).map ρ) hρ
 
 /-- **The construction is non-degenerate.** For the trivial topology, in which only the maximal
 sieve is covering, local equality is equality, so nothing is identified. -/
-instance faithful_toMorPlus_bot : (p.toMorPlus (⊥ : GrothendieckTopology 𝒮)).Faithful :=
+instance faithful_toMorPlus_bot : ((Functor.toMorPlus p (⊥ : GrothendieckTopology 𝒮))).Faithful :=
   faithful_toMorPlus_of_separated fun h ↦ (locallyEqual_bot_iff _ _).mp h
 
 /-- **The construction is non-degenerate.** For the trivial topology, in which only the maximal
@@ -720,7 +722,7 @@ sieve is covering, every locally defined morphism is defined on the maximal siev
 the image of an honest morphism of `𝒳`. Together with
 `CategoryTheory.Functor.faithful_toMorPlus_bot`: adjoining the locally defined morphisms does
 nothing when the topology is trivial, as it must not. -/
-instance full_toMorPlus_bot : (p.toMorPlus (⊥ : GrothendieckTopology 𝒮)).Full where
+instance full_toMorPlus_bot : ((Functor.toMorPlus p (⊥ : GrothendieckTopology 𝒮))).Full where
   map_surjective {x _} F := by
     obtain ⟨a, rfl⟩ := MorPlus.exists_rep F
     have htop : a.sieve = ⊤ := by
@@ -734,17 +736,17 @@ instance full_toMorPlus_bot : (p.toMorPlus (⊥ : GrothendieckTopology 𝒮)).Fu
 /-- `toMorPlus` followed by `morPlusProj` sends a morphism `f` to `p.map f`. -/
 @[simp]
 theorem morPlusProj_map_toMorPlus_map {x y : 𝒳} (f : x ⟶ y) :
-    (p.morPlusProj J).map ((p.toMorPlus J).map f) = p.map f := rfl
+    ((Functor.morPlusProj p J)).map (((Functor.toMorPlus p J)).map f) = p.map f := rfl
 
 /-- **Two morphisms of `MorPlus p J` that agree after restriction along a covering sieve are
 equal**, when locally equal morphisms of `𝒳` are equal. -/
 theorem eq_of_toMorPlus_map_comp_eq
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} {F G : A ⟶ B}
-    (hbase : (p.morPlusProj J).map F = (p.morPlusProj J).map G)
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} {F G : A ⟶ B}
+    (hbase : ((Functor.morPlusProj p J)).map F = ((Functor.morPlusProj p J)).map G)
     {S : Sieve (p.obj A.as)} (hS : S ∈ J (p.obj A.as))
     (h : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) →
-      (p.toMorPlus J).map ρ ≫ F = (p.toMorPlus J).map ρ ≫ G) :
+      ((Functor.toMorPlus p J)).map ρ ≫ F = ((Functor.toMorPlus p J)).map ρ ≫ G) :
     F = G :=
   eq_of_forall_toMorPlus_map_comp_eq hsep hbase hS h
 
@@ -758,35 +760,35 @@ morphisms of `𝒳`, which is what makes it possible to amalgamate it.
 Phrasing membership with an explicit factorisation `p.map ρ = k ≫ g`, rather than with
 `p.map ρ = g` on the nose, is what makes downward closure hold for formal reasons: it is absorbed
 into `k`. This is the same device as in `CategoryTheory.Functor.agreementSieve`. -/
-def gluingSieve {A B : p.MorPlus J} (S : Sieve (p.obj A.as))
-    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B)) :
+def gluingSieve {A B : (Functor.MorPlus p J)} (S : Sieve (p.obj A.as))
+    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B)) :
     Sieve (p.obj A.as) where
   arrows V g := ∀ ⦃w : 𝒳⦄ (ρ : w ⟶ A.as) (k : p.obj w ⟶ V), p.map ρ = k ≫ g →
-    ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), (p.toMorPlus J).map f = H ρ hρ
+    ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), ((Functor.toMorPlus p J)).map f = H ρ hρ
   downward_closed := by
     intro V V' g hg k₀ w ρ k hk
     exact hg ρ (k ≫ k₀) (by rw [hk, assoc])
 
 /-- Membership in the gluing sieve of `H`, unfolded. -/
-theorem mem_gluingSieve_iff {A B : p.MorPlus J} (S : Sieve (p.obj A.as))
-    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B))
+theorem mem_gluingSieve_iff {A B : (Functor.MorPlus p J)} (S : Sieve (p.obj A.as))
+    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B))
     {V : 𝒮} (g : V ⟶ p.obj A.as) :
     (gluingSieve S H).arrows g ↔
       ∀ ⦃w : 𝒳⦄ (ρ : w ⟶ A.as) (k : p.obj w ⟶ V), p.map ρ = k ≫ g →
-        ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), (p.toMorPlus J).map f = H ρ hρ :=
+        ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), ((Functor.toMorPlus p J)).map f = H ρ hρ :=
   Iff.rfl
 
 /-- A morphism whose image lies in the gluing sieve of `H` lies over `S`, and the morphism `H`
 assigns to it is the image of a morphism of `𝒳`. -/
-theorem exists_hom_of_mem_gluingSieve {A B : p.MorPlus J} {S : Sieve (p.obj A.as)}
-    {H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B)}
+theorem exists_hom_of_mem_gluingSieve {A B : (Functor.MorPlus p J)} {S : Sieve (p.obj A.as)}
+    {H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B)}
     {w : 𝒳} {ρ : w ⟶ A.as} (h : (gluingSieve S H).arrows (p.map ρ)) :
-    ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), (p.toMorPlus J).map f = H ρ hρ :=
+    ∃ (hρ : S.arrows (p.map ρ)) (f : w ⟶ B.as), ((Functor.toMorPlus p J)).map f = H ρ hρ :=
   (mem_gluingSieve_iff S H _).mp h ρ (𝟙 _) (id_comp _).symm
 
 /-- The gluing sieve of `H` is contained in the sieve `H` is indexed by. -/
-theorem mem_of_mem_gluingSieve {A B : p.MorPlus J} {S : Sieve (p.obj A.as)}
-    {H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B)}
+theorem mem_of_mem_gluingSieve {A B : (Functor.MorPlus p J)} {S : Sieve (p.obj A.as)}
+    {H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B)}
     {w : 𝒳} {ρ : w ⟶ A.as} (h : (gluingSieve S H).arrows (p.map ρ)) : S.arrows (p.map ρ) := by
   obtain ⟨hρ, f, hf⟩ := exists_hom_of_mem_gluingSieve h
   exact hρ
@@ -800,11 +802,11 @@ by `CategoryTheory.Functor.exists_covering_toMorPlus_map_comp` it is the image o
 `A.as` over a member of `R`, pushed into `V`, factors through `ψ`, and compatibility of the family
 identifies the value there with a restriction of `H ψ`. So the pullback of the gluing sieve along
 each member of `S` is covering, and the local character of the topology finishes the proof. -/
-theorem gluingSieve_mem [p.IsFibered] {A B : p.MorPlus J} {S : Sieve (p.obj A.as)}
+theorem gluingSieve_mem [p.IsFibered] {A B : (Functor.MorPlus p J)} {S : Sieve (p.obj A.as)}
     (hS : S ∈ J (p.obj A.as))
-    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B))
+    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B))
     (Hcomp : ∀ {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ))
-      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = (p.toMorPlus J).map χ ≫ H ρ hρ) :
+      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = ((Functor.toMorPlus p J)).map χ ≫ H ρ hρ) :
     gluingSieve S H ∈ J (p.obj A.as) := by
   have hHcongr : ∀ {w : 𝒳} {ρ₁ ρ₂ : w ⟶ A.as} (h₁ : S.arrows (p.map ρ₁))
       (h₂ : S.arrows (p.map ρ₂)), ρ₁ = ρ₂ → H ρ₁ h₁ = H ρ₂ h₂ := by
@@ -814,8 +816,8 @@ theorem gluingSieve_mem [p.IsFibered] {A B : p.MorPlus J} {S : Sieve (p.obj A.as
   refine J.transitive hS _ fun V g hg ↦ ?_
   -- The chosen strongly cartesian lift of `g`.
   have ha : p.obj A.as = p.obj A.as := rfl
-  have hprj : p.obj (IsPreFibered.pullbackObj ha g) = V := IsPreFibered.pullbackObj_proj ha g
-  set ψ := IsPreFibered.pullbackMap ha g with hψdef
+  have hprj : p.obj (Functor.IsPreFibered.pullbackObj ha g) = V := Functor.IsPreFibered.pullbackObj_proj ha g
+  set ψ := Functor.IsPreFibered.pullbackMap ha g with hψdef
   have hcart : p.IsStronglyCartesian g ψ := inferInstance
   have hmapψ : p.map ψ = eqToHom hprj ≫ g := by
     have := IsHomLift.fac' p g ψ
@@ -825,9 +827,9 @@ theorem gluingSieve_mem [p.IsFibered] {A B : p.MorPlus J} {S : Sieve (p.obj A.as
     exact S.downward_closed hg _
   -- The value of the family at `ψ` is locally the image of a morphism of `𝒳`.
   obtain ⟨R, hR, hRspec⟩ := exists_covering_toMorPlus_map_comp (H ψ hmemS)
-  have hRmem : R ∈ J (p.obj (IsPreFibered.pullbackObj ha g)) := hR
-  have hRspec' : ∀ {w : 𝒳} (σ : w ⟶ IsPreFibered.pullbackObj ha g), R.arrows (p.map σ) →
-      ∃ f : w ⟶ B.as, (p.toMorPlus J).map σ ≫ H ψ hmemS = (p.toMorPlus J).map f := hRspec
+  have hRmem : R ∈ J (p.obj (Functor.IsPreFibered.pullbackObj ha g)) := hR
+  have hRspec' : ∀ {w : 𝒳} (σ : w ⟶ Functor.IsPreFibered.pullbackObj ha g), R.arrows (p.map σ) →
+      ∃ f : w ⟶ B.as, ((Functor.toMorPlus p J)).map σ ≫ H ψ hmemS = ((Functor.toMorPlus p J)).map f := hRspec
   refine J.superset_covering (S := R.pullback (eqToHom hprj.symm)) ?_
     (J.pullback_stable _ hRmem)
   intro V' k hk
@@ -839,8 +841,8 @@ theorem gluingSieve_mem [p.IsFibered] {A B : p.MorPlus J} {S : Sieve (p.obj A.as
     rw [hfac]
     exact S.downward_closed hg _
   -- Factor `ρ` through `ψ`.
-  set σ := IsStronglyCartesian.map p g ψ hfac ρ with hσdef
-  have hσfac : σ ≫ ψ = ρ := IsStronglyCartesian.fac ..
+  set σ := Functor.IsStronglyCartesian.map p g ψ hfac ρ with hσdef
+  have hσfac : σ ≫ ψ = ρ := Functor.IsStronglyCartesian.fac ..
   have hσlift : p.IsHomLift (k₁ ≫ k) σ := inferInstance
   have hmapσ : p.map σ = (k₁ ≫ k) ≫ eqToHom hprj.symm := by
     simpa using IsHomLift.fac' p (k₁ ≫ k) σ
@@ -863,18 +865,18 @@ The two sides are morphisms of `MorPlus p J` which agree after restriction along
 so this is `CategoryTheory.Functor.eq_of_toMorPlus_map_comp_eq`, and it needs the hypothesis that
 locally equal morphisms of `𝒳` are equal. -/
 theorem toMorPlus_map_comp_toLocalMor_eq
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} (u : p.obj A.as ⟶ p.obj B.as) (S : Sieve (p.obj A.as))
-    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B))
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} (u : p.obj A.as ⟶ p.obj B.as) (S : Sieve (p.obj A.as))
+    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B))
     (Hbase : ∀ {w : 𝒳} (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ)),
-      (p.morPlusProj J).map (H ρ hρ) = p.map ρ ≫ u)
+      ((Functor.morPlusProj p J)).map (H ρ hρ) = p.map ρ ≫ u)
     (Hcomp : ∀ {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ))
-      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = (p.toMorPlus J).map χ ≫ H ρ hρ)
+      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = ((Functor.toMorPlus p J)).map χ ≫ H ρ hρ)
     (a : LocalHom p J A.as B.as) (hbase : a.base = u)
     (hmap : ∀ {w : 𝒳} (χ : w ⟶ A.as) (hχ : a.sieve.arrows (p.map χ))
-      (hχS : S.arrows (p.map χ)), (p.toMorPlus J).map (a.map χ hχ) = H χ hχS)
+      (hχS : S.arrows (p.map χ)), ((Functor.toMorPlus p J)).map (a.map χ hχ) = H χ hχS)
     {w : 𝒳} (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ)) :
-    (p.toMorPlus J).map ρ ≫ (a.toLocalMor : A ⟶ B) = H ρ hρ := by
+    ((Functor.toMorPlus p J)).map ρ ≫ (a.toLocalMor : A ⟶ B) = H ρ hρ := by
   refine eq_of_toMorPlus_map_comp_eq hsep ?_ (J.pullback_stable (p.map ρ) a.sieve_mem) ?_
   · rw [Functor.map_comp, morPlusProj_map_toMorPlus_map, morPlusProj_map_toLocalMor, hbase, Hbase]
   · intro w' σ hσ
@@ -884,13 +886,13 @@ theorem toMorPlus_map_comp_toLocalMor_eq
     have hmemS : S.arrows (p.map (σ ≫ ρ)) := by
       rw [p.map_comp]
       exact S.downward_closed hρ _
-    calc (p.toMorPlus J).map σ ≫ (p.toMorPlus J).map ρ ≫ (a.toLocalMor : A ⟶ B)
-        = (p.toMorPlus J).map (σ ≫ ρ) ≫ (a.toLocalMor : A ⟶ B) := by
+    calc ((Functor.toMorPlus p J)).map σ ≫ ((Functor.toMorPlus p J)).map ρ ≫ (a.toLocalMor : A ⟶ B)
+        = ((Functor.toMorPlus p J)).map (σ ≫ ρ) ≫ (a.toLocalMor : A ⟶ B) := by
           rw [Functor.map_comp, assoc]
-      _ = (p.toMorPlus J).map (a.map (σ ≫ ρ) hmem) :=
+      _ = ((Functor.toMorPlus p J)).map (a.map (σ ≫ ρ) hmem) :=
           toMorPlus_map_comp_toLocalMor a (σ ≫ ρ) hmem
       _ = H (σ ≫ ρ) hmemS := hmap (σ ≫ ρ) hmem hmemS
-      _ = (p.toMorPlus J).map σ ≫ H ρ hρ := Hcomp σ ρ hρ hmemS
+      _ = ((Functor.toMorPlus p J)).map σ ≫ H ρ hρ := Hcomp σ ρ hρ hmemS
 
 /-- **A compatible family of morphisms of `MorPlus p J`, indexed by the morphisms of `𝒳` lying
 over a covering sieve and all lying over a single morphism `u` of the base, is the restriction of
@@ -903,35 +905,35 @@ what makes the assignment compatible with restriction, and hence a locally defin
 — is exactly the hypothesis that locally equal morphisms of `𝒳` are equal. Nothing weaker will do:
 two candidate values are only locally equal a priori. -/
 theorem exists_localHom_amalgamation [p.IsFibered]
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} (u : p.obj A.as ⟶ p.obj B.as) {S : Sieve (p.obj A.as)}
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} (u : p.obj A.as ⟶ p.obj B.as) {S : Sieve (p.obj A.as)}
     (hS : S ∈ J (p.obj A.as))
-    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → ((p.toMorPlus J).obj w ⟶ B))
+    (H : ∀ {w : 𝒳} (ρ : w ⟶ A.as), S.arrows (p.map ρ) → (((Functor.toMorPlus p J)).obj w ⟶ B))
     (Hbase : ∀ {w : 𝒳} (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ)),
-      (p.morPlusProj J).map (H ρ hρ) = p.map ρ ≫ u)
+      ((Functor.morPlusProj p J)).map (H ρ hρ) = p.map ρ ≫ u)
     (Hcomp : ∀ {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ))
-      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = (p.toMorPlus J).map χ ≫ H ρ hρ) :
+      (hχρ : S.arrows (p.map (χ ≫ ρ))), H (χ ≫ ρ) hχρ = ((Functor.toMorPlus p J)).map χ ≫ H ρ hρ) :
     ∃ a : LocalHom p J A.as B.as, a.base = u ∧
       ∀ {w : 𝒳} (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ)),
-        (p.toMorPlus J).map ρ ≫ (a.toLocalMor : A ⟶ B) = H ρ hρ := by
+        ((Functor.toMorPlus p J)).map ρ ≫ (a.toLocalMor : A ⟶ B) = H ρ hρ := by
   have hT : gluingSieve S H ∈ J (p.obj A.as) := gluingSieve_mem hS H Hcomp
   have hex : ∀ (w : 𝒳) (ρ : w ⟶ A.as) (hρT : (gluingSieve S H).arrows (p.map ρ)),
-      ∃ f : w ⟶ B.as, (p.toMorPlus J).map f = H ρ (mem_of_mem_gluingSieve hρT) := by
+      ∃ f : w ⟶ B.as, ((Functor.toMorPlus p J)).map f = H ρ (mem_of_mem_gluingSieve hρT) := by
     intro w ρ hρT
     obtain ⟨hρ, f, hf⟩ := exists_hom_of_mem_gluingSieve hρT
     exact ⟨f, hf⟩
   have hval : ∀ (w : 𝒳) (ρ : w ⟶ A.as) (hρT : (gluingSieve S H).arrows (p.map ρ)),
-      (p.toMorPlus J).map (hex w ρ hρT).choose = H ρ (mem_of_mem_gluingSieve hρT) :=
+      ((Functor.toMorPlus p J)).map (hex w ρ hρT).choose = H ρ (mem_of_mem_gluingSieve hρT) :=
     fun w ρ hρT ↦ (hex w ρ hρT).choose_spec
   -- Uniqueness of the chosen morphism: **this is where separatedness of `𝒳` is used.**
   have huniq : ∀ {w : 𝒳} {ρ : w ⟶ A.as} (hρT : (gluingSieve S H).arrows (p.map ρ))
-      (f : w ⟶ B.as), (p.toMorPlus J).map f = H ρ (mem_of_mem_gluingSieve hρT) →
+      (f : w ⟶ B.as), ((Functor.toMorPlus p J)).map f = H ρ (mem_of_mem_gluingSieve hρT) →
       f = (hex w ρ hρT).choose := by
     intro w ρ hρT f hf
     exact hsep ((toMorPlus_map_eq_iff f (hex w ρ hρT).choose).mp (hf.trans (hval w ρ hρT).symm))
   obtain ⟨a, hbase, hmap⟩ : ∃ a : LocalHom p J A.as B.as, a.base = u ∧
       ∀ {w : 𝒳} (χ : w ⟶ A.as) (hχ : a.sieve.arrows (p.map χ)) (hχS : S.arrows (p.map χ)),
-        (p.toMorPlus J).map (a.map χ hχ) = H χ hχS := by
+        ((Functor.toMorPlus p J)).map (a.map χ hχ) = H χ hχS := by
     refine ⟨{ base := u
               sieve := gluingSieve S H
               sieve_mem := hT
@@ -964,42 +966,42 @@ sheaves. Fibredness of `p` is used to lift the members of `S` to morphisms of `�
 `hsep` — which the first stage of the construction of the stackification exists to supply — is
 used twice, to make the amalgamation well defined and to compare it with the given family. -/
 theorem exists_amalgamation_morPlusProj [p.IsFibered]
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    {A B : p.MorPlus J} (u : (p.morPlusProj J).obj A ⟶ (p.morPlusProj J).obj B)
-    {S : Sieve ((p.morPlusProj J).obj A)} (hS : S ∈ J ((p.morPlusProj J).obj A))
-    (F : ∀ {W : p.MorPlus J} (Φ : W ⟶ A), S.arrows ((p.morPlusProj J).map Φ) → (W ⟶ B))
-    (hFbase : ∀ {W : p.MorPlus J} (Φ : W ⟶ A) (hΦ : S.arrows ((p.morPlusProj J).map Φ)),
-      (p.morPlusProj J).map (F Φ hΦ) = (p.morPlusProj J).map Φ ≫ u)
-    (hFcomp : ∀ {W W' : p.MorPlus J} (Ψ : W' ⟶ W) (Φ : W ⟶ A)
-      (hΦ : S.arrows ((p.morPlusProj J).map Φ))
-      (hΨΦ : S.arrows ((p.morPlusProj J).map (Ψ ≫ Φ))), F (Ψ ≫ Φ) hΨΦ = Ψ ≫ F Φ hΦ) :
-    ∃ G : A ⟶ B, (p.morPlusProj J).map G = u ∧
-      ∀ {W : p.MorPlus J} (Φ : W ⟶ A) (hΦ : S.arrows ((p.morPlusProj J).map Φ)),
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    {A B : (Functor.MorPlus p J)} (u : ((Functor.morPlusProj p J)).obj A ⟶ ((Functor.morPlusProj p J)).obj B)
+    {S : Sieve (((Functor.morPlusProj p J)).obj A)} (hS : S ∈ J (((Functor.morPlusProj p J)).obj A))
+    (F : ∀ {W : (Functor.MorPlus p J)} (Φ : W ⟶ A), S.arrows (((Functor.morPlusProj p J)).map Φ) → (W ⟶ B))
+    (hFbase : ∀ {W : (Functor.MorPlus p J)} (Φ : W ⟶ A) (hΦ : S.arrows (((Functor.morPlusProj p J)).map Φ)),
+      ((Functor.morPlusProj p J)).map (F Φ hΦ) = ((Functor.morPlusProj p J)).map Φ ≫ u)
+    (hFcomp : ∀ {W W' : (Functor.MorPlus p J)} (Ψ : W' ⟶ W) (Φ : W ⟶ A)
+      (hΦ : S.arrows (((Functor.morPlusProj p J)).map Φ))
+      (hΨΦ : S.arrows (((Functor.morPlusProj p J)).map (Ψ ≫ Φ))), F (Ψ ≫ Φ) hΨΦ = Ψ ≫ F Φ hΦ) :
+    ∃ G : A ⟶ B, ((Functor.morPlusProj p J)).map G = u ∧
+      ∀ {W : (Functor.MorPlus p J)} (Φ : W ⟶ A) (hΦ : S.arrows (((Functor.morPlusProj p J)).map Φ)),
         Φ ≫ G = F Φ hΦ := by
-  have hFcongr : ∀ {W : p.MorPlus J} {Φ₁ Φ₂ : W ⟶ A} (h : Φ₁ = Φ₂)
-      (h₁ : S.arrows ((p.morPlusProj J).map Φ₁)) (h₂ : S.arrows ((p.morPlusProj J).map Φ₂)),
+  have hFcongr : ∀ {W : (Functor.MorPlus p J)} {Φ₁ Φ₂ : W ⟶ A} (h : Φ₁ = Φ₂)
+      (h₁ : S.arrows (((Functor.morPlusProj p J)).map Φ₁)) (h₂ : S.arrows (((Functor.morPlusProj p J)).map Φ₂)),
       F Φ₁ h₁ = F Φ₂ h₂ := by
     intro W Φ₁ Φ₂ h h₁ h₂
     subst h
     rfl
   have Hbase : ∀ {w : 𝒳} (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ)),
-      (p.morPlusProj J).map (F ((p.toMorPlus J).map ρ) hρ) = p.map ρ ≫ u :=
-    fun ρ hρ ↦ hFbase ((p.toMorPlus J).map ρ) hρ
+      ((Functor.morPlusProj p J)).map (F (((Functor.toMorPlus p J)).map ρ) hρ) = p.map ρ ≫ u :=
+    fun ρ hρ ↦ hFbase (((Functor.toMorPlus p J)).map ρ) hρ
   have Hcomp : ∀ {w w' : 𝒳} (χ : w' ⟶ w) (ρ : w ⟶ A.as) (hρ : S.arrows (p.map ρ))
       (hχρ : S.arrows (p.map (χ ≫ ρ))),
-      F ((p.toMorPlus J).map (χ ≫ ρ)) hχρ =
-        (p.toMorPlus J).map χ ≫ F ((p.toMorPlus J).map ρ) hρ := by
+      F (((Functor.toMorPlus p J)).map (χ ≫ ρ)) hχρ =
+        ((Functor.toMorPlus p J)).map χ ≫ F (((Functor.toMorPlus p J)).map ρ) hρ := by
     intro w w' χ ρ hρ hχρ
-    have h₁ : (p.toMorPlus J).map (χ ≫ ρ) =
-        (p.toMorPlus J).map χ ≫ (p.toMorPlus J).map ρ := (p.toMorPlus J).map_comp χ ρ
-    have h₂ : S.arrows ((p.morPlusProj J).map
-        ((p.toMorPlus J).map χ ≫ (p.toMorPlus J).map ρ)) := by
+    have h₁ : ((Functor.toMorPlus p J)).map (χ ≫ ρ) =
+        ((Functor.toMorPlus p J)).map χ ≫ ((Functor.toMorPlus p J)).map ρ := ((Functor.toMorPlus p J)).map_comp χ ρ
+    have h₂ : S.arrows (((Functor.morPlusProj p J)).map
+        (((Functor.toMorPlus p J)).map χ ≫ ((Functor.toMorPlus p J)).map ρ)) := by
       rw [← h₁]
       exact hχρ
     exact (hFcongr h₁ hχρ h₂).trans
-      (hFcomp ((p.toMorPlus J).map χ) ((p.toMorPlus J).map ρ) hρ h₂)
+      (hFcomp (((Functor.toMorPlus p J)).map χ) (((Functor.toMorPlus p J)).map ρ) hρ h₂)
   obtain ⟨a, hab, ha⟩ := exists_localHom_amalgamation hsep u hS
-    (fun ρ hρ ↦ F ((p.toMorPlus J).map ρ) hρ) Hbase Hcomp
+    (fun ρ hρ ↦ F (((Functor.toMorPlus p J)).map ρ) hρ) Hbase Hcomp
   refine ⟨a.toLocalMor, hab, ?_⟩
   intro W Φ hΦ
   obtain ⟨R, hR, hRspec⟩ := exists_covering_toMorPlus_map_comp Φ
@@ -1007,81 +1009,81 @@ theorem exists_amalgamation_morPlusProj [p.IsFibered]
   · rw [Functor.map_comp, morPlusProj_map_toLocalMor, hab, hFbase]
   · intro w σ hσ
     obtain ⟨f, hf⟩ := hRspec σ hσ
-    have hmap : p.map f = p.map σ ≫ (p.morPlusProj J).map Φ := by
+    have hmap : p.map f = p.map σ ≫ ((Functor.morPlusProj p J)).map Φ := by
       rw [← morPlusProj_map_toMorPlus_map (J := J) f, ← hf, Functor.map_comp,
         morPlusProj_map_toMorPlus_map]
     have hfS : S.arrows (p.map f) := by
       rw [hmap]
       exact S.downward_closed hΦ _
-    have h₂ : S.arrows ((p.morPlusProj J).map ((p.toMorPlus J).map σ ≫ Φ)) := by
+    have h₂ : S.arrows (((Functor.morPlusProj p J)).map (((Functor.toMorPlus p J)).map σ ≫ Φ)) := by
       rw [hf]
       exact hfS
-    calc (p.toMorPlus J).map σ ≫ Φ ≫ (a.toLocalMor : A ⟶ B)
-        = (p.toMorPlus J).map f ≫ (a.toLocalMor : A ⟶ B) := by rw [← assoc, hf]
-      _ = F ((p.toMorPlus J).map f) hfS := ha f hfS
-      _ = F ((p.toMorPlus J).map σ ≫ Φ) h₂ := hFcongr hf.symm hfS h₂
-      _ = (p.toMorPlus J).map σ ≫ F Φ hΦ := hFcomp ((p.toMorPlus J).map σ) Φ hΦ h₂
+    calc ((Functor.toMorPlus p J)).map σ ≫ Φ ≫ (a.toLocalMor : A ⟶ B)
+        = ((Functor.toMorPlus p J)).map f ≫ (a.toLocalMor : A ⟶ B) := by rw [← assoc, hf]
+      _ = F (((Functor.toMorPlus p J)).map f) hfS := ha f hfS
+      _ = F (((Functor.toMorPlus p J)).map σ ≫ Φ) h₂ := hFcongr hf.symm hfS h₂
+      _ = ((Functor.toMorPlus p J)).map σ ≫ F Φ hΦ := hFcomp (((Functor.toMorPlus p J)).map σ) Φ hΦ h₂
 
 /-! ### The second stage of the stackification -/
 
 /-- **The second stage of the construction of the stackification of a fibred category**: the
 locally defined morphisms are adjoined to the separated quotient produced by the first stage. -/
 abbrev StageTwo (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : Type u₂ :=
-  MorPlus (p.morQuotientProj J) J
+  MorPlus ((morQuotientProj p J)) J
 
 /-- The structure functor of the second stage. -/
-abbrev stageTwoProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : p.StageTwo J ⥤ 𝒮 :=
-  morPlusProj (p.morQuotientProj J) J
+abbrev stageTwoProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : (Functor.StageTwo p J) ⥤ 𝒮 :=
+  morPlusProj ((morQuotientProj p J)) J
 
 /-- The 1-morphism from `𝒳` to the second stage: quotient by local equality of morphisms, then
 adjoin the locally defined morphisms. -/
-def toStageTwo (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : 𝒳 ⥤ p.StageTwo J :=
-  p.toMorQuotient J ⋙ toMorPlus (p.morQuotientProj J) J
+def toStageTwo (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) : 𝒳 ⥤ (Functor.StageTwo p J) :=
+  (toMorQuotient p J) ⋙ toMorPlus ((morQuotientProj p J)) J
 
 /-- The 1-morphism to the second stage is *strictly* over the base. -/
 theorem toStageTwo_comp_stageTwoProj (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) :
-    p.toStageTwo J ⋙ p.stageTwoProj J = p := by
+    (Functor.toStageTwo p J) ⋙ (Functor.stageTwoProj p J) = p := by
   rw [toStageTwo, Functor.assoc, toMorPlus_comp_morPlusProj]
   exact CategoryTheory.Quotient.lift_spec _ _ _
 
 /-- **The structure functor of the second stage is fibred.** -/
-instance isFibered_stageTwoProj [p.IsFibered] : (p.stageTwoProj J).IsFibered :=
+instance isFibered_stageTwoProj [p.IsFibered] : ((Functor.stageTwoProj p J)).IsFibered :=
   isFibered_morPlusProj
 
 /-- **The 1-morphism to the second stage is a 1-morphism of fibred categories over `𝒮`.** -/
 theorem isFibredOneMorphism_toStageTwo (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) :
-    IsFibredOneMorphism p (p.stageTwoProj J) (p.toStageTwo J) :=
+    IsFibredOneMorphism p ((Functor.stageTwoProj p J)) ((Functor.toStageTwo p J)) :=
   (isFibredOneMorphism_toMorQuotient p J).comp
-    (isFibredOneMorphism_toMorPlus (p.morQuotientProj J) J)
+    (isFibredOneMorphism_toMorPlus ((morQuotientProj p J)) J)
 
 /-- **Adjoining the locally defined morphisms to the separated quotient is faithful.** Since the
 first stage has already identified the locally equal morphisms, and its output is separated, no
 further identification is made at the second stage. -/
 instance faithful_toMorPlus_morQuotientProj [p.IsFibered] :
-    (toMorPlus (p.morQuotientProj J) J).Faithful :=
+    (toMorPlus ((morQuotientProj p J)) J).Faithful :=
   faithful_toMorPlus_of_separated fun h ↦ (locallyEqual_morQuotientProj_iff _ _).mp h
 
 /-- **The morphism presheaves of the second stage are separated.** -/
-theorem locallyEqual_stageTwoProj_iff [p.IsFibered] {A B : p.StageTwo J} (F G : A ⟶ B) :
-    (p.stageTwoProj J).LocallyEqual J F G ↔ F = G :=
+theorem locallyEqual_stageTwoProj_iff [p.IsFibered] {A B : (Functor.StageTwo p J)} (F G : A ⟶ B) :
+    (LocallyEqual ((Functor.stageTwoProj p J)) J F G) ↔ F = G :=
   locallyEqual_morPlusProj_iff (fun h ↦ (locallyEqual_morQuotientProj_iff _ _).mp h) F G
 
 /-- **The morphism map of the second stage identifies exactly the locally equal morphisms of
 `𝒳`.** Both stages contribute: the first identifies locally equal morphisms outright, and the
 second makes no further identification because the first is separated. -/
 theorem toStageTwo_map_eq_iff [p.IsFibered] {x y : 𝒳} (f g : x ⟶ y) :
-    (p.toStageTwo J).map f = (p.toStageTwo J).map g ↔ p.LocallyEqual J f g := by
+    ((Functor.toStageTwo p J)).map f = ((Functor.toStageTwo p J)).map g ↔ (LocallyEqual p J f g) := by
   rw [toStageTwo, Functor.comp_map, Functor.comp_map, toMorPlus_map_eq_iff]
   exact ⟨locallyEqual_of_locallyEqual_toMorQuotient_map,
     fun h ↦ locallyEqual_of_eq
-      ((CategoryTheory.Quotient.functor_map_eq_iff (p.locallyEqualRel J) f g).mpr h)⟩
+      ((CategoryTheory.Quotient.functor_map_eq_iff ((locallyEqualRel p J)) f g).mpr h)⟩
 
 /-- **Clause (2) of Stacks 02ZN for the second stage, with the trivial covering.** Both stages are
 the identity on objects, so every object of the second stage is in the essential image of
 `toStageTwo` by an isomorphism lying over an identity of the base. -/
-theorem exists_isHomLift_id_iso_toStageTwo_obj (A : p.StageTwo J) :
-    ∃ (x : 𝒳) (e : (p.toStageTwo J).obj x ≅ A),
-      (p.stageTwoProj J).IsHomLift (𝟙 ((p.stageTwoProj J).obj A)) e.hom :=
+theorem exists_isHomLift_id_iso_toStageTwo_obj (A : (Functor.StageTwo p J)) :
+    ∃ (x : 𝒳) (e : ((Functor.toStageTwo p J)).obj x ≅ A),
+      ((Functor.stageTwoProj p J)).IsHomLift (𝟙 (((Functor.stageTwoProj p J)).obj A)) e.hom :=
   ⟨A.as.as, Iso.refl _, IsHomLift.id rfl⟩
 
 /-- **The gluing half of the sheaf condition for the morphism presheaves of the second stage.**
@@ -1091,19 +1093,20 @@ hypothesis that makes it well defined, namely that its own morphism presheaves a
 
 With `CategoryTheory.Functor.locallyEqual_stageTwoProj_iff`, which is the separatedness half, this
 says that the morphism presheaves of the second stage are sheaves. -/
-theorem exists_amalgamation_stageTwoProj [p.IsFibered] {A B : p.StageTwo J}
-    (u : (p.stageTwoProj J).obj A ⟶ (p.stageTwoProj J).obj B)
-    {S : Sieve ((p.stageTwoProj J).obj A)} (hS : S ∈ J ((p.stageTwoProj J).obj A))
-    (F : ∀ {W : p.StageTwo J} (Φ : W ⟶ A), S.arrows ((p.stageTwoProj J).map Φ) → (W ⟶ B))
-    (hFbase : ∀ {W : p.StageTwo J} (Φ : W ⟶ A) (hΦ : S.arrows ((p.stageTwoProj J).map Φ)),
-      (p.stageTwoProj J).map (F Φ hΦ) = (p.stageTwoProj J).map Φ ≫ u)
-    (hFcomp : ∀ {W W' : p.StageTwo J} (Ψ : W' ⟶ W) (Φ : W ⟶ A)
-      (hΦ : S.arrows ((p.stageTwoProj J).map Φ))
-      (hΨΦ : S.arrows ((p.stageTwoProj J).map (Ψ ≫ Φ))), F (Ψ ≫ Φ) hΨΦ = Ψ ≫ F Φ hΦ) :
-    ∃ G : A ⟶ B, (p.stageTwoProj J).map G = u ∧
-      ∀ {W : p.StageTwo J} (Φ : W ⟶ A) (hΦ : S.arrows ((p.stageTwoProj J).map Φ)),
+theorem exists_amalgamation_stageTwoProj [p.IsFibered] {A B : (Functor.StageTwo p J)}
+    (u : ((Functor.stageTwoProj p J)).obj A ⟶ ((Functor.stageTwoProj p J)).obj B)
+    {S : Sieve (((Functor.stageTwoProj p J)).obj A)} (hS : S ∈ J (((Functor.stageTwoProj p J)).obj A))
+    (F : ∀ {W : (Functor.StageTwo p J)} (Φ : W ⟶ A), S.arrows (((Functor.stageTwoProj p J)).map Φ) → (W ⟶ B))
+    (hFbase : ∀ {W : (Functor.StageTwo p J)} (Φ : W ⟶ A) (hΦ : S.arrows (((Functor.stageTwoProj p J)).map Φ)),
+      ((Functor.stageTwoProj p J)).map (F Φ hΦ) = ((Functor.stageTwoProj p J)).map Φ ≫ u)
+    (hFcomp : ∀ {W W' : (Functor.StageTwo p J)} (Ψ : W' ⟶ W) (Φ : W ⟶ A)
+      (hΦ : S.arrows (((Functor.stageTwoProj p J)).map Φ))
+      (hΨΦ : S.arrows (((Functor.stageTwoProj p J)).map (Ψ ≫ Φ))), F (Ψ ≫ Φ) hΨΦ = Ψ ≫ F Φ hΦ) :
+    ∃ G : A ⟶ B, ((Functor.stageTwoProj p J)).map G = u ∧
+      ∀ {W : (Functor.StageTwo p J)} (Φ : W ⟶ A) (hΦ : S.arrows (((Functor.stageTwoProj p J)).map Φ)),
         Φ ≫ G = F Φ hΦ :=
   exists_amalgamation_morPlusProj (fun h ↦ (locallyEqual_morQuotientProj_iff _ _).mp h) u hS F
     hFbase hFcomp
 
 end CategoryTheory.Functor
+end Stacks

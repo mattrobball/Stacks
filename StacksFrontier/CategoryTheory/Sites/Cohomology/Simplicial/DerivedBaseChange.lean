@@ -193,7 +193,7 @@ variable {A B : SimplicialObject (Sheaf J CommRingCat.{u})} (φ : A ⟶ B)
 /-- The change of coefficient rings along `A_• ⟶ B_•`, as a morphism of ringed topoi
 `(Sh(Δ × C), B_•) ⟶ (Sh(Δ × C), A_•)`. -/
 abbrev coefficientChangeHom :=
-  RingedToposSiteHom.coefficientChange.{u, u, u} (simplicialProjectionTopology J)
+  AlgebraicGeometry.RingedToposSiteHom.coefficientChange.{u, u, u} (simplicialProjectionTopology J)
     (commRingSheafMap J φ)
 
 /-- Extension of scalars `- ⊗_{A_•} B_• : Mod(A_•) ⥤ Mod(B_•)`. -/
@@ -210,11 +210,11 @@ abbrev baseChangeAdjunction : baseChange J φ ⊣ restrictScalars J φ :=
 
 /-- Extension of scalars is additive. -/
 instance baseChange_additive : (baseChange J φ).Additive :=
-  RingedToposSiteHom.pullbackTopos_additive (coefficientChangeHom J φ)
+  AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive (coefficientChangeHom J φ)
 
 /-- Restriction of scalars is additive. -/
 instance restrictScalars_additive : (restrictScalars J φ).Additive :=
-  RingedToposSiteHom.pushforwardTopos_additive _
+  AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
 
 /-- Restriction of scalars does not change the underlying abelian sheaf. -/
 def restrictScalarsCompToAbelianIso :
@@ -268,14 +268,14 @@ instance isLeftDerivedFunctor_derivedBaseChange :
 
 /-- **Derived base change is left adjoint to derived restriction of scalars.** -/
 def derivedBaseChangeAdjunction : derivedBaseChange J φ ⊣ derivedRestrictScalars J φ :=
-  (baseChangeAdjunction J φ).derivedMapDerivedCategoryOfResolutions
+  (CategoryTheory.Adjunction.derivedMapDerivedCategoryOfResolutions (baseChangeAdjunction J φ)
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := ⟨SimplexCategory × C, simplicialProjectionTopology J, commRingSheaf J A⟩))
     (fun X => Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat
       (Y := ⟨SimplexCategory × C, simplicialProjectionTopology J, commRingSheaf J A⟩) X)
     (fun s hs hK hM =>
       Stacks.Cohomology.DerivedPullbackOnRingedTopoi.pullbackInvertsQuasiIso_isKFlat
-        (coefficientChangeHom J φ) (Functor.isMorphismOfSites_id _) s hs hK hM)
+        (coefficientChangeHom J φ) (CategoryTheory.Functor.isMorphismOfSites_id _) s hs hK hM))
 
 /-- Derived base change stays a left derived functor after composition with derived restriction
 of scalars: it is computed by K-flat resolutions. -/
@@ -284,7 +284,7 @@ theorem isLeftDerivedFunctor_derivedBaseChange_comp :
       ((DerivedCategory.Qh.associator (derivedBaseChange J φ) (derivedRestrictScalars J φ)).inv ≫
         Functor.whiskerRight (derivedBaseChangeComparisonh J φ) (derivedRestrictScalars J φ))
       (HomotopyCategory.quasiIso (Modules J A) (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions
     (HomotopyCategory.quasiIso (Modules J A) (ComplexShape.up ℤ))
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := ⟨SimplexCategory × C, simplicialProjectionTopology J, commRingSheaf J A⟩))
@@ -292,7 +292,7 @@ theorem isLeftDerivedFunctor_derivedBaseChange_comp :
       (Y := ⟨SimplexCategory × C, simplicialProjectionTopology J, commRingSheaf J A⟩) X)
     _ (fun s hs hK hM =>
       Stacks.Cohomology.DerivedPullbackOnRingedTopoi.pullbackInvertsQuasiIso_isKFlat
-        (coefficientChangeHom J φ) (Functor.isMorphismOfSites_id _) s hs hK hM)
+        (coefficientChangeHom J φ) (CategoryTheory.Functor.isMorphismOfSites_id _) s hs hK hM)
     DerivedCategory.Qh (derivedBaseChange J φ) (derivedBaseChangeComparisonh J φ)
     (derivedRestrictScalars J φ)
 
@@ -302,15 +302,15 @@ theorem derivedBaseChangeAdjunction_unit_fac
     (derivedBaseChangeAdjunction J φ).unit.app (DerivedCategory.Qh.obj M) ≫
         (derivedRestrictScalars J φ).map ((derivedBaseChangeComparisonh J φ).app M) =
       DerivedCategory.Qh.map
-          (((baseChangeAdjunction J φ).mapHomotopyCategoryAdjunction
-            (ComplexShape.up ℤ)).unit.app M) ≫
+          (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (baseChangeAdjunction J φ)
+            (ComplexShape.up ℤ))).unit.app M) ≫
         (restrictScalars J φ).mapDerivedCategoryFactorsh.inv.app
           (((baseChange J φ).mapHomotopyCategory (ComplexShape.up ℤ)).obj M) :=
   have := isLeftDerivedFunctor_derivedBaseChange_comp J φ
-  have := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact (restrictScalars J φ)
-  have := Functor.isRightDerivedFunctor_mapDerivedCategory_comp_of_exact (restrictScalars J φ)
+  have := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact (restrictScalars J φ)
+  have := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_comp_of_exact (restrictScalars J φ)
     (derivedBaseChange J φ)
-  ((baseChangeAdjunction J φ).mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).derivedη_fac_app
+  ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (baseChangeAdjunction J φ) (ComplexShape.up ℤ))).derivedη_fac_app
     (HomotopyCategory.quasiIso (Modules J A) (ComplexShape.up ℤ))
     (derivedBaseChangeComparisonh J φ) (restrictScalars J φ).mapDerivedCategoryFactorsh.inv M
 

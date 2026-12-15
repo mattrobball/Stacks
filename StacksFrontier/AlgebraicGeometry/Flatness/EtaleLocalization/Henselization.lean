@@ -50,15 +50,17 @@ the tensor.
 * [Stacks Project, Tag 0CTU](https://stacks.math.columbia.edu/tag/0CTU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- For a flat local extension carrying the maximal ideal onto the maximal ideal, weak
 association of the maximal ideal is inherited by the base change. -/
@@ -113,13 +115,13 @@ private theorem weaklyAssociatedPrime_map_of_ringEquiv
 
 /-- The prime of `Γ(Spec R, ⊤)` corresponding to a point of `Spec R` is the image of the prime. -/
 private theorem primeIdealOf_top_asIdeal {R : Type u} [CommRing R] (y : PrimeSpectrum R) :
-    ((isAffineOpen_top (Spec (.of R))).primeIdealOf ⟨y, Set.mem_univ _⟩).asIdeal =
-      y.asIdeal.map (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv := by
-  rw [IsAffineOpen.primeIdealOf, (isAffineOpen_top (Spec (.of R))).isoSpec_hom,
-    Scheme.Opens.toSpecΓ_top]
-  change ((Spec (.of R)).isoSpec.hom y).asIdeal = _
-  rw [Scheme.isoSpec_Spec_hom]
-  exact Ideal.comap_symm (f := (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv)
+    ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))).primeIdealOf ⟨y, Set.mem_univ _⟩).asIdeal =
+      y.asIdeal.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv := by
+  rw [AlgebraicGeometry.IsAffineOpen.primeIdealOf, (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))).isoSpec_hom,
+    AlgebraicGeometry.Scheme.Opens.toSpecΓ_top]
+  change ((AlgebraicGeometry.Spec (.of R)).isoSpec.hom y).asIdeal = _
+  rw [AlgebraicGeometry.Scheme.isoSpec_Spec_hom]
+  exact Ideal.comap_symm (f := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv)
 
 /-- Every element of `A ⊗[R] M` for `A` a filtered colimit of `R`-algebras comes from one of
 the stages. -/
@@ -159,14 +161,14 @@ the corresponding maximal ideal remains weakly associated after extension to a h
 a strict henselization. -/
 @[stacks 0CTU]
 theorem weaklyAssociated_tfae_henselization
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] (x : X)
     {Rh Rsh : Type u}
     [CommRing Rh] [IsLocalRing Rh] [Algebra (X.presheaf.stalk x) Rh]
-    [IsHenselization (X.presheaf.stalk x) (ResidueField (X.presheaf.stalk x)) Rh]
+    [IsLocalRing.IsHenselization (X.presheaf.stalk x) (ResidueField (X.presheaf.stalk x)) Rh]
     [CommRing Rsh] [IsLocalRing Rsh] [Algebra (X.presheaf.stalk x) Rsh]
     [Algebra (ResidueField (X.presheaf.stalk x)) (ResidueField Rsh)]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) (ResidueField Rsh)]
-    [IsHenselization (X.presheaf.stalk x) (ResidueField Rsh) Rsh] :
+    [IsLocalRing.IsHenselization (X.presheaf.stalk x) (ResidueField Rsh) Rsh] :
     let F' : PresheafOfModules (X.presheaf ⋙ forget₂ CommRingCat RingCat) := F.val
     let M := ↑(TopCat.Presheaf.stalk F'.presheaf x)
     letI : Module (X.presheaf.stalk x) M := inferInstance
@@ -273,24 +275,24 @@ theorem weaklyAssociated_tfae_henselization
     have hpA : pA.IsPrime := by
       change ((maximalIdeal S).comap (algebraMap A S)).IsPrime
       exact inferInstance
-    let f : Spec (.of A) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R A))
-    have : Etale f := HasRingHomProperty.Spec_iff.mpr
+    let f : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))
+    have : AlgebraicGeometry.Etale f := AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr
       ((RingHom.etale_algebraMap (R := R) (S := A)).2 (hpres j))
     let y : PrimeSpectrum A := ⟨pA, hpA⟩
-    let G : (Spec (.of R)).Modules :=
-      (tilde.functor (CommRingCat.of R)).obj (ModuleCat.of R M)
+    let G : (AlgebraicGeometry.Spec (.of R)).Modules :=
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of R)).obj (ModuleCat.of R M)
     let N : ModuleCat (CommRingCat.of A) :=
       (ModuleCat.extendScalars (algebraMap R A)).obj (ModuleCat.of R M)
     let ePB := (pullbackTildeIso (CommRingCat.of R) (CommRingCat.of A)
       (CommRingCat.ofHom (algebraMap R A))).app (ModuleCat.of R M)
-    have ePB' : ((Scheme.Modules.pullback f).obj G) ≅ (tilde.functor (CommRingCat.of A)).obj N := by
+    have ePB' : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) ≅ (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).obj N := by
       simpa [f, G, N, ModuleCat.extendScalars, ModuleCat.ExtendScalars.obj',
         ModuleCat.RestrictScalars.obj', ModuleCat.of] using ePB
-    let eΓ := (tilde.toTildeΓNatIso (R := CommRingCat.of A)).app N ≪≫
-      asIso ((moduleSpecΓFunctor (R := CommRingCat.of A)).map ePB'.inv)
-    let H := (Scheme.Modules.pullback f).obj G
+    let eΓ := (AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of A)).app N ≪≫
+      asIso ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of A)).map ePB'.inv)
+    let H := (AlgebraicGeometry.Scheme.Modules.pullback f).obj G
     have : H.IsQuasicoherent :=
-      (SheafOfModules.isQuasicoherent (Spec (.of A)).ringCatSheaf).prop_of_iso
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (.of A)).ringCatSheaf).prop_of_iso
         ePB'.symm inferInstance
     let eN : (A ⊗[R] M) ≃ₗ[A] (↑N) := by
       let T := (ModuleCat.restrictScalars (algebraMap R A)).obj (ModuleCat.of A A)
@@ -302,20 +304,20 @@ theorem weaklyAssociated_tfae_henselization
         (LinearEquiv.refl (R := A) (M := A)) (LinearEquiv.refl (R := R) (M := M))
     have hAweak' : IsWeaklyAssociatedPrime A (↑N) pA := by
       simpa [pA] using (LinearEquiv.isWeaklyAssociatedPrime_iff eN _).mp hAweak
-    let Q := (moduleSpecΓFunctor (R := CommRingCat.of A)).obj H
+    let Q := (AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of A)).obj H
     let : Module A Γ(H, ⊤) := Q.isModule
     have hsections : IsWeaklyAssociatedPrime A Γ(H, ⊤) pA :=
       (LinearEquiv.isWeaklyAssociatedPrime_iff eΓ.toLinearEquiv _).mp hAweak'
-    let ρ : A ≃+* Γ(Spec (.of A), ⊤) :=
-      (Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
-    let : Module Γ(Spec (.of A), ⊤) Γ(H, ⊤) := (H.val.obj (.op ⊤)).isModule
-    have hsectionsB : IsWeaklyAssociatedPrime Γ(Spec (.of A), ⊤) Γ(H, ⊤) (pA.map ρ) :=
+    let ρ : A ≃+* Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv
+    let : Module Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(H, ⊤) := (H.val.obj (.op ⊤)).isModule
+    have hsectionsB : IsWeaklyAssociatedPrime Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(H, ⊤) (pA.map ρ) :=
       weaklyAssociatedPrime_map_of_ringEquiv (M := Γ(H, ⊤)) ρ (by intro a m; rfl) hsections
     have hpointA : Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback f).obj G) y := by
-      let hU : IsAffineOpen (⊤ : (Spec (.of A)).Opens) := isAffineOpen_top (Spec (.of A))
-      have hyU : y ∈ (⊤ : (Spec (.of A)).Opens) := Set.mem_univ _
-      have hsections' : IsWeaklyAssociatedPrime Γ(Spec (.of A), ⊤) Γ(H, ⊤)
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) y := by
+      let hU : AlgebraicGeometry.IsAffineOpen (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))
+      have hyU : y ∈ (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := Set.mem_univ _
+      have hsections' : IsWeaklyAssociatedPrime Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(H, ⊤)
           (hU.primeIdealOf ⟨y, hyU⟩).asIdeal := by
         have hp := primeIdealOf_top_asIdeal y
         simpa [hp] using hsectionsB
@@ -334,21 +336,21 @@ theorem weaklyAssociated_tfae_henselization
       exact hmaxR
     rw [hbase] at hpointR
     have hRglobal := (isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint
-      G ⊤ (isAffineOpen_top (Spec (.of R))) xR (Set.mem_univ _)).mpr hpointR
-    let ρR : R ≃+* Γ(Spec (.of R), ⊤) :=
-      (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv
-    let eTop := (tilde.toTildeΓNatIso (R := CommRingCat.of R)).app (ModuleCat.of R M)
+      G ⊤ (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))) xR (Set.mem_univ _)).mpr hpointR
+    let ρR : R ≃+* Γ(AlgebraicGeometry.Spec (.of R), ⊤) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv
+    let eTop := (AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of R)).app (ModuleCat.of R M)
     have hM : IsWeaklyAssociatedPrime R M (maximalIdeal R) := by
       have h := weaklyAssociatedPrime_map_of_ringEquiv (M := Γ(G, ⊤)) ρR.symm
         (by
           intro b m
-          rw [Scheme.Modules.smul_Spec_def (M := G) (U := ⊤)]
+          rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def (M := G) (U := ⊤)]
           congr 1
-          change ((Spec (.of R)).presheaf.map (𝟙 (Opposite.op ⊤))) _ = b
+          change ((AlgebraicGeometry.Spec (.of R)).presheaf.map (𝟙 (Opposite.op ⊤))) _ = b
           rw [CategoryTheory.Functor.map_id_apply]
           change ρR (ρR.symm b) = b
           exact ρR.apply_symm_apply b) hRglobal
-      have hpR : ((isAffineOpen_top (Spec (.of R))).primeIdealOf
+      have hpR : ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))).primeIdealOf
           ⟨xR, Set.mem_univ _⟩).asIdeal = (maximalIdeal R).map ρR :=
         primeIdealOf_top_asIdeal xR
       have h' : IsWeaklyAssociatedPrime R (Γ(G, ⊤)) (maximalIdeal R) := by
@@ -364,3 +366,4 @@ theorem weaklyAssociated_tfae_henselization
 end AlgebraicGeometry
 
 end
+end Stacks

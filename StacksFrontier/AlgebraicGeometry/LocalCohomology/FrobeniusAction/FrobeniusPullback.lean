@@ -50,6 +50,7 @@ Stacks proof by the same Krull argument.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open IsLocalRing
@@ -128,6 +129,7 @@ theorem FrobeniusPullback.nonempty_linearEquiv_self :
 end Pullback
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type u} {M : Type v} [CommRing A] [AddCommGroup M] [Module A M]
 
@@ -262,3 +264,4 @@ theorem free_of_frobeniusPullback_equiv
   obtain ⟨I, hI, hfree⟩ := key k
   exact Module.free_baseChange_of_free_quotient (I := I) fun a ha =>
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.pow_le_pow_right k.le_succ (hI ha))
+end Stacks

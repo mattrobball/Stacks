@@ -125,15 +125,17 @@ Nothing here carries Stacks 081V: one object of the source category is not the t
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`(𝟙_X)_* 𝒪_X` is the initial sheaf of commutative `𝒪_X`-algebras.**  The identity clause of
 Stacks 03G8 at the level of algebras, `AlgebraicGeometry.Space.pushforwardAlgebraIdAlgebraIso`,
@@ -171,3 +173,4 @@ theorem bijective_pushforwardAlgebraMap_mkId (X : AlgebraicSpaces B S hS) (Y : O
 end AlgebraicGeometry.Space
 
 end
+end Stacks

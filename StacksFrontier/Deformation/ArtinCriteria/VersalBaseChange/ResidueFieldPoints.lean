@@ -74,9 +74,10 @@ search see through exactly the definitions named and nothing else.
 
 * [Stacks Project, Tag 0CXM](https://stacks.math.columbia.edu/tag/0CXM)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.BaseChange
 
@@ -109,59 +110,59 @@ attribute [local implicit_reducible]
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
     (AlgebraicGeometry.BigFppfOver B S hS))
 
 /-- The two choices of Cartesian pullback used for the two-Yoneda map are
 canonically isomorphic over the base. -/
 @[implicit_reducible] private def twoYonedaLiftIsoSliceFunctor
     {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (U : C) (x : p.Fiber U) :
-    (Functor.TwoYoneda.liftBased p hp U x).toFunctor ≅ c.sliceFunctor x := by
+    (CategoryTheory.Functor.TwoYoneda.liftBased p hp U x).toFunctor ≅ c.sliceFunctor x := by
   let i (a : Over U) := Functor.IsCartesian.domainUniqueUpToIso p a.hom
-    (c.map a.hom x) (Functor.TwoYoneda.chosenLift p hp U x a).φ
+    (c.map a.hom x) (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a).φ
   refine NatIso.ofComponents i ?_
   intro a b f
   have hmap : p.IsHomLift f.left
-      ((Functor.TwoYoneda.liftBased p hp U x).map f) := by
+      ((CategoryTheory.Functor.TwoYoneda.liftBased p hp U x).map f) := by
     change p.IsHomLift f.left (Functor.IsStronglyCartesian.map p b.hom
-      (Functor.TwoYoneda.chosenLift p hp U x b).φ (Over.w f).symm
-      (Functor.TwoYoneda.chosenLift p hp U x a).φ)
+      (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x b).φ (Over.w f).symm
+      (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a).φ)
     infer_instance
   let := hmap
   apply Functor.IsStronglyCartesian.ext p b.hom (c.map b.hom x) f.left
   simp only [i, Category.assoc, Functor.IsCartesian.domainUniqueUpToIso_hom,
-    Functor.IsCartesian.fac, Functor.ChoiceOfPullbacks.sliceFunctor_map_fac]
+    Functor.IsCartesian.fac, CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac]
   exact Functor.IsStronglyCartesian.fac p b.hom
-    (Functor.TwoYoneda.chosenLift p hp U x b).φ (Over.w f).symm
-    (Functor.TwoYoneda.chosenLift p hp U x a).φ
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x b).φ (Over.w f).symm
+    (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a).φ
 
 private lemma twoYonedaLiftIsoSliceFunctor_vertical
     {C : Type u₁} [Category.{v₁} C] {X : Type u₂} [Category.{v₂} X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (U : C) (x : p.Fiber U) (a : Over U) :
     p.IsHomLift (𝟙 a.left) ((twoYonedaLiftIsoSliceFunctor p hp c U x).hom.app a) := by
   change p.IsHomLift (𝟙 a.left) (Functor.IsCartesian.map p a.hom
-    (c.map a.hom x) (Functor.TwoYoneda.chosenLift p hp U x a).φ)
+    (c.map a.hom x) (CategoryTheory.Functor.TwoYoneda.chosenLift p hp U x a).φ)
   infer_instance
 
 private theorem schemeCutoff_isClosedUnderIsomorphisms
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderIsomorphisms
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) where
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) where
   of_iso {X Y} e h := by
-    change X.size < B.cutoff at h
-    rwa [← Scheme.size_congr e]
+    change (AlgebraicGeometry.Scheme.size X) < B.cutoff at h
+    rwa [← AlgebraicGeometry.Scheme.size_congr e]
 
 private theorem schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
     (B : AlgebraicGeometry.BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
-    rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
-    exact Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
+    rw [AlgebraicGeometry.Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
+    exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
 
 attribute [local instance] schemeCutoff_isClosedUnderIsomorphisms
 
@@ -301,7 +302,7 @@ lemma contains_specResidueField
     B.Contains (Spec (T.residueField t)) := by
   let := ht.1
   let := ht.2
-  exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+  exact AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (T.fromSpecResidueField t) hT
 
 /-- The canonical residue-field representative of a scheme point in the site. -/
@@ -388,12 +389,12 @@ private lemma hasSmoothRepresentative_of_smoothAt
 
 section SiteContainsArtinianSpectrum
 
-open Cardinal
+open _root_.Cardinal
 
 private theorem spec_contains_of_artinianLocal_residueEquiv
     (B : AlgebraicGeometry.BigFppfSite.{u}) {R K : Type u}
     [CommRing R] [IsLocalRing R] [IsArtinianRing R] [CommRing K]
-    (hK : (Spec (.of K)).size < B.cutoff)
+    (hK : (AlgebraicGeometry.Scheme.size (Spec (.of K))) < B.cutoff)
     (e : IsLocalRing.ResidueField R ≃+* K) :
     B.Contains (Spec (.of R)) := by
   -- A module of finite length over a local ring has cardinality at most `max ℵ₀ |k|`.
@@ -445,7 +446,7 @@ private theorem spec_contains_of_artinianLocal_residueEquiv
         exact (Cardinal.mk_le_of_surjective hg).trans hprod
   have hR := hlen ((isArtinianRing_iff_isFiniteLength R).mp inferInstance)
   rw [Cardinal.mk_congr e.toEquiv] at hR
-  exact Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit hK hR
 
 /-- A surjection of local rings induces an isomorphism of residue fields.
@@ -910,3 +911,4 @@ private lemma mapPredeformationCategory_objects
 end Deformation.Artin.BaseChange
 
 end
+end Stacks

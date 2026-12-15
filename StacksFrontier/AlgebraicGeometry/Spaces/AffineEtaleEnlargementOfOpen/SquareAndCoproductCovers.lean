@@ -60,13 +60,15 @@ etaleness on the source of a morphism out of a representable.
 * [Stacks Project, Tag 07ST](https://stacks.math.columbia.edu/tag/07ST)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 /-- The elementary distinguished square produced by an étale chart of a stratum. If an open
@@ -75,7 +77,7 @@ and an étale `f : Y ⟶ A` restricts to an isomorphism over `T`, then the restr
 to an open `Y' ⊆ Y` whose image together with `U` is `W` makes `(U ⊆ W, Y' ⟶ W)` an
 elementary distinguished square. -/
 theorem elementaryDistinguishedSquare_of_etale_neighborhood
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Y' : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
     (hY : AlgebraicGeometry.IsAlgebraicSpace B S hS Y)
@@ -165,7 +167,7 @@ theorem elementaryDistinguishedSquare_of_etale_neighborhood
       rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, ha]
       exact ht)
   have hAι : Mono A.ι := inferInstance
-  let P := pullback T.ι f
+  let P := Limits.pullback T.ι f
   let p : P ⟶ T.toFunctor := pullback.fst T.ι f
   let q : P ⟶ Y := pullback.snd T.ι f
   let l : Z.toFunctor ⟶ P := b ≫ inv p
@@ -245,10 +247,10 @@ theorem elementaryDistinguishedSquare_of_etale_neighborhood
 /-- A family of morphisms of the big fppf site over `S` whose underlying family of schemes
 is an fppf covering generates a covering sieve of the induced topology. -/
 private lemma sieve_mem_of_fppf
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : AlgebraicGeometry.BigFppfOver B S hS} (E : PreZeroHypercover.{u + 1} V)
     (hE : (E.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) :
     E.sieve₀ ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V := by
   let D := E.map (Over.forget (B.obj hS))
   have hD : AlgebraicGeometry.IsFppfCovering ⟨V.left, D⟩ := by
@@ -274,33 +276,33 @@ private lemma sieve_mem_of_fppf
 /-- The empty sieve covers an object of the big fppf site over `S` with empty underlying
 scheme. -/
 private lemma bot_mem_of_isEmpty
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (V : AlgebraicGeometry.BigFppfOver B S hS)
     [IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)] :
     ⊥ ∈ AlgebraicGeometry.BigFppfOver.topology B S hS V := by
   let E : PreZeroHypercover.{u + 1} V :=
     { I₀ := PEmpty, X := PEmpty.elim, f := fun i => i.elim }
   have he : (E.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) := by
-    rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage,
-      Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) := by
+    rw [PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.fppfPrecoverage,
+      AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x => isEmptyElim x, fun i => PEmpty.elim i⟩
   simpa [E, PreZeroHypercover.sieve₀, Sieve.ofArrows, Presieve.ofArrows_of_isEmpty] using
     sieve_mem_of_fppf B S hS E he
 
 
 /-- The images of the two coproduct inclusions of schemes are disjoint. -/
-private theorem coprod_inl_apply_ne_inr_apply {X Y : Scheme.{u}} (x : X) (y : Y) :
+private theorem coprod_inl_apply_ne_inr_apply {X Y : AlgebraicGeometry.Scheme.{u}} (x : X) (y : Y) :
     (coprod.inl : X ⟶ X ⨿ Y) x ≠ (coprod.inr : Y ⟶ X ⨿ Y) y := fun h => by
   have h' : (Sum.inl x : X ⊕ Y) = Sum.inr y :=
-    (coprodMk X Y).injective (by simpa only [coprodMk_inl, coprodMk_inr] using h)
+    (AlgebraicGeometry.coprodMk X Y).injective (by simpa only [AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.coprodMk_inr] using h)
   cases h'
 
 /-- The two inclusions into a coproduct in the big fppf site are monomorphisms, generate a
 covering sieve, and are disjoint: any object mapping to both over the coproduct is covered by
 the empty sieve. -/
 theorem binary_coproduct_cover
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A D E : AlgebraicGeometry.BigFppfOver B S hS} (i : A ⟶ E) (j : D ⟶ E)
     (e : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A ⨿
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj D) ≅
@@ -329,25 +331,25 @@ theorem binary_coproduct_cover
     exact T.mono_of_mono_map inferInstance, ?_, ?_⟩
   · let C : PreZeroHypercover.{u + 1} E :=
       { I₀ := ULift.{u + 1} Bool, X := fun b => K b.down, f := fun b => k b.down }
-    have hC : (C.map T).presieve₀ ∈ Scheme.fppfPrecoverage (T.obj E) := by
-      rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage,
-        Scheme.ofArrows_mem_precoverage_iff]
+    have hC : (C.map T).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (T.obj E) := by
+      rw [PreZeroHypercover.presieve₀, AlgebraicGeometry.Scheme.fppfPrecoverage,
+        AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
       constructor
       · intro x
         obtain ⟨x, rfl⟩ := e.hom.homeomorph.surjective x
-        obtain ⟨x, rfl⟩ := (coprodMk (T.obj A) (T.obj D)).surjective x
+        obtain ⟨x, rfl⟩ := (AlgebraicGeometry.coprodMk (T.obj A) (T.obj D)).surjective x
         cases x with
         | inl a =>
           refine ⟨⟨true⟩, a, ?_⟩
           change T.map i a = _
           rw [← hi]
-          simp only [coprodMk_inl, Scheme.Hom.comp_apply]
+          simp only [AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.Scheme.Hom.comp_apply]
           rfl
         | inr d =>
           refine ⟨⟨false⟩, d, ?_⟩
           change T.map j d = _
           rw [← hj]
-          simp only [coprodMk_inr, Scheme.Hom.comp_apply]
+          simp only [AlgebraicGeometry.coprodMk_inr, AlgebraicGeometry.Scheme.Hom.comp_apply]
           rfl
       · intro ⟨b⟩
         exact (hopen b).2
@@ -368,7 +370,7 @@ theorem binary_coproduct_cover
       rw [← hinc, ← hinc] at heq
       have hh : inc b (T.map a y) = inc c (T.map d y) :=
         e.hom.homeomorph.injective (by
-          simpa only [Scheme.Hom.comp_apply, Scheme.Hom.homeomorph_apply] using heq)
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.homeomorph_apply] using heq)
       cases b <;> cases c
       · exact hbc rfl
       · exact coprod_inl_apply_ne_inr_apply _ _ hh.symm
@@ -380,33 +382,33 @@ theorem binary_coproduct_cover
 /-- An étale morphism out of a representable presheaf is étale as a relative property pulled
 back from schemes. -/
 private theorem relative_etale_of_isEtale
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E : AlgebraicGeometry.BigFppfOver B S hS}
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : yoneda.obj E ⟶ X) (hf : AlgebraicGeometry.Space.IsEtale B S hS f) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : P.IsStableUnderBaseChange := etale_inverseImage_isStableUnderBaseChange B S hS
   have hid : P.presheaf (𝟙 (yoneda.obj E)) := by
     rw [← yoneda.map_id]
     apply MorphismProperty.relative_map
-    change Etale (T.map (𝟙 E))
+    change AlgebraicGeometry.Etale (T.map (𝟙 E))
     rw [T.map_id]
     infer_instance
   simpa using hf E (𝟙 _) hid
 
 /-- A morphism which is étale as a relative property pulled back from schemes is étale. -/
 private theorem isEtale_of_relative_etale
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ X)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f) :
     AlgebraicGeometry.Space.IsEtale B S hS f := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : P.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage T
   let : P.presheaf.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition P
   intro A g hg
@@ -416,7 +418,7 @@ private theorem isEtale_of_relative_etale
 of open immersions covering the representing scheme whose composites with the morphism are
 étale makes the morphism étale. -/
 theorem isEtale_of_scheme_openCover
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {E : AlgebraicGeometry.BigFppfOver B S hS}
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : AlgebraicGeometry.IsAlgebraicSpace B S hS X)
@@ -429,7 +431,7 @@ theorem isEtale_of_scheme_openCover
     (hf : ∀ i, AlgebraicGeometry.Space.IsEtale B S hS (yoneda.map (j i) ≫ f)) :
     AlgebraicGeometry.Space.IsEtale B S hS f := by
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : P.IsStableUnderBaseChange := etale_inverseImage_isStableUnderBaseChange B S hS
   let : HasBinaryProducts (AlgebraicGeometry.BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
@@ -445,7 +447,7 @@ theorem isEtale_of_scheme_openCover
     change IsPullback (yoneda.map (hr.fst' g)) (yoneda.map (hr.snd g)) f g
     rw [Functor.relativelyRepresentable.map_fst']
     exact hr.isPullback g
-  let R' (i : I) := pullback a (j i)
+  let R' (i : I) := Limits.pullback a (j i)
   let r (i : I) : R' i ⟶ R := pullback.fst a (j i)
   let s (i : I) : R' i ⟶ A i := pullback.snd a (j i)
   have hsq (i : I) : IsPullback (yoneda.map (s i)) (yoneda.map (r i))
@@ -460,17 +462,17 @@ theorem isEtale_of_scheme_openCover
     X := fun i => T.obj (R' i)
     f := fun i => T.map (r i)
     mem₀ := by
-      rw [Scheme.presieve₀_mem_precoverage_iff]
+      rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
       refine ⟨?_, hri⟩
       intro x
       obtain ⟨i, y, hy⟩ := hcover (T.map a x)
-      obtain ⟨z, hz, -⟩ := Scheme.exists_preimage_of_isPullback (hsqi i) x y hy.symm
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback (hsqi i) x y hy.symm
       exact ⟨i, z, hz⟩ }
-  change Etale (T.map b)
-  let : HasRingHomProperty (@Etale.{u}) RingHom.Etale := inferInstance
-  let : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  apply IsZariskiLocalAtSource.of_openCover (P := @Etale) C
+  change AlgebraicGeometry.Etale (T.map b)
+  let : AlgebraicGeometry.HasRingHomProperty (@AlgebraicGeometry.Etale.{u}) RingHom.Etale := inferInstance
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  apply AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.Etale) C
   intro i
   have hi := relative_etale_of_isEtale B S hS _ (hf i)
   have hisq : IsPullback (yoneda.map (s i)) (yoneda.map (r i ≫ b))
@@ -483,3 +485,4 @@ theorem isEtale_of_scheme_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

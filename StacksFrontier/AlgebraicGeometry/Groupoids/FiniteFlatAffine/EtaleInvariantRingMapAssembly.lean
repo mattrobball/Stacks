@@ -78,10 +78,11 @@ point of `Spec Λ` lies over `p` by
 groupoid scheme, invariant ring, étale, strict henselization, ind-étale descent, source cover
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -155,8 +156,8 @@ presented by an equation. Stated for abstract schemes so that the rewrite is car
 terms. -/
 private theorem mem_asIdeal_of_appTop_eq {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
     (f : X ⟶ Y) (x : X) {a : Γ(Y, ⊤)} {b : Γ(X, ⊤)} (hab : f.appTop.hom a = b)
-    (hb : b ∈ (X.carrierEquivPrimeSpectrum x).asIdeal) :
-    a ∈ (Y.carrierEquivPrimeSpectrum (f.base x)).asIdeal :=
+    (hb : b ∈ ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum X x)).asIdeal) :
+    a ∈ ((AlgebraicGeometry.Scheme.carrierEquivPrimeSpectrum Y (f.base x))).asIdeal :=
   (mem_comap_iff f x a).mpr (hab ▸ hb)
 
 /-! ### The geometry at a stage -/
@@ -420,3 +421,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

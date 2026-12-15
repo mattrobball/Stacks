@@ -185,12 +185,12 @@ variable (R : Sheaf J CommRingCat.{w})
 
 /-- **The monoidal category structure on sheaves of modules.** -/
 @[instance_reducible]
-def monoidalCategory :
+def _root_.Stacks.Root.SheafOfModules.monoidalCategory :
     MonoidalCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
   letI : MonoidalCategory
       (PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
-  Localization.monoidalCategory
+  Stacks.CategoryTheory.Localization.monoidalCategory
     (monoidalLocalIsomorphisms :=
       Stacks.SheafOfModules.isMonoidal_localIso (𝒪 := R.obj))
     (PresheafOfModules.sheafification
@@ -200,16 +200,16 @@ def monoidalCategory :
     (J.W.inverseImage (PresheafOfModules.toPresheaf
       (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)) (Iso.refl _)
 
-attribute [local instance] monoidalCategory
+attribute [local instance] Stacks.Root.SheafOfModules.monoidalCategory
 
 /-- The monoidal structure on sheaves of modules is braided. -/
 @[instance_reducible]
-def braidedCategory :
+def _root_.Stacks.Root.SheafOfModules.braidedCategory :
     BraidedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
   letI : MonoidalCategory
       (PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
-  Localization.braidedCategory
+  Stacks.CategoryTheory.Localization.braidedCategory
     (monoidalLocalIsomorphisms :=
       Stacks.SheafOfModules.isMonoidal_localIso (𝒪 := R.obj))
     (sourceBraided :=
@@ -223,12 +223,12 @@ def braidedCategory :
 
 /-- The monoidal structure on sheaves of modules is symmetric. -/
 @[instance_reducible]
-def symmetricCategory :
+def _root_.Stacks.Root.SheafOfModules.symmetricCategory :
     SymmetricCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
   letI : MonoidalCategory
       (PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
-  Localization.symmetricCategory
+  Stacks.CategoryTheory.Localization.symmetricCategory
     (monoidalLocalIsomorphisms :=
       Stacks.SheafOfModules.isMonoidal_localIso (𝒪 := R.obj))
     (sourceSymmetric := PresheafOfModulesOfCommRing.symmetricCategory (R := R.obj))
@@ -240,7 +240,7 @@ def symmetricCategory :
       (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)) (Iso.refl _)
 
 /-- Module sheafification is a monoidal functor. -/
-instance sheafification_monoidal :
+instance _root_.Stacks.SheafOfModules.sheafification_monoidal :
     letI : MonoidalCategory
         (PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :=
       PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
@@ -251,7 +251,7 @@ instance sheafification_monoidal :
   letI : MonoidalCategory
       (PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
-  (Localization.coreMonoidal
+  (Stacks.CategoryTheory.Localization.coreMonoidal
     (monoidalLocalIsomorphisms :=
       Stacks.SheafOfModules.isMonoidal_localIso (𝒪 := R.obj))
     (PresheafOfModules.sheafification
@@ -347,7 +347,7 @@ product is the sheafification of the objectwise tensor product and its unit is
 noncomputable def monoidalCategory :
     MonoidalCategory (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       𝒪 h𝒪)) :=
-  Localization.monoidalCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
+  CategoryTheory.Localization.monoidalCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
     (sheafifyUnitIso 𝒪 h𝒪)
 
 attribute [local instance] monoidalCategory
@@ -409,7 +409,7 @@ modules. -/
 noncomputable def braidedCategory :
     BraidedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪
       h𝒪)) :=
-  Localization.braidedCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
+  CategoryTheory.Localization.braidedCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
     (sheafifyUnitIso 𝒪 h𝒪)
 
 /-- The tensor product of sheaves of modules is symmetric. -/
@@ -418,7 +418,7 @@ noncomputable def symmetricCategory :
     letI := braidedCategory 𝒪 h𝒪
     SymmetricCategory (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       𝒪 h𝒪)) :=
-  Localization.symmetricCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
+  CategoryTheory.Localization.symmetricCategory (sheafifyFunctor 𝒪 h𝒪) (localIso (J := J) 𝒪)
     (sheafifyUnitIso 𝒪 h𝒪)
 
 end Stacks.SheafOfModules

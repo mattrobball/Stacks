@@ -35,21 +35,23 @@ nonzero, and it vanishes at a point of `C`; so the degree is positive by part (2
 * [Stacks Project, Tag 0B40](https://stacks.math.columbia.edu/tag/0B40)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Ampleness on a proper curve from a section.** Let `X` be proper over a field `k` with
 `dim X ≤ 1`, `𝓛` an invertible `𝒪_X`-module and `s` a global section of `𝓛` which does not
 vanish at the generic point of any one-dimensional irreducible component of `X` and vanishes at
 some point of each of them. Then `𝓛` is ample. -/
 theorem isAmple_of_mem_nonvanishingLocus_genericPointsOne (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L] (s : Γ(L, ⊤))
@@ -62,13 +64,13 @@ theorem isAmple_of_mem_nonvanishingLocus_genericPointsOne (k : Type u) [Field k]
   have := isIntegral_reducedComponent X ζ
   have := isProper_reducedComponentι_comp k f ζ
   let ι := reducedComponentι X ζ
-  let L' := (Scheme.Modules.pullback ι).obj L
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback ι).obj L
   let s' : Γ(L', ⊤) := pullbackGlobalSections ι L s
   have hNV : ι.base ⁻¹' Stacks.Ample.nonvanishingLocus L s =
       Stacks.Ample.nonvanishingLocus L' s' :=
     Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections ι L s
   have hrange : Set.range ι.base = closure ({ζ.val} : Set X) := by
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     rfl
   obtain ⟨y, hy, hyNV⟩ := hzero ζ.val ζ.property
   obtain ⟨y', rfl⟩ : y ∈ Set.range ι.base := hrange ▸ hy
@@ -89,3 +91,4 @@ theorem isAmple_of_mem_nonvanishingLocus_genericPointsOne (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

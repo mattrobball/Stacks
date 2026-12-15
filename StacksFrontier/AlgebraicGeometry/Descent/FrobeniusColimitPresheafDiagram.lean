@@ -51,31 +51,33 @@ nose.
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open Stacks.Frobenius TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open Stacks.Frobenius _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **The `j`-th power of Frobenius followed by Frobenius is the `j + 1`-st power, read on
 sections.** -/
 lemma frobeniusRingSheafIter_hom_comp_frobeniusRingSheafHom_hom (j : ℕ) :
     (frobeniusRingSheafIter X p hX j).hom ≫ (frobeniusRingSheafHom X p hX).hom =
       (frobeniusRingSheafIter X p hX (j + 1)).hom :=
-  congrArg (fun t : X.ringSheafOnOpens ⟶ X.ringSheafOnOpens ↦ t.hom)
+  congrArg (fun t : (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⟶ (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ↦ t.hom)
     (frobeniusRingSheafIter_comp_frobeniusRingSheafHom X p hX j)
 
-variable (M : PresheafOfModules.{u} X.ringSheafOnOpens.obj)
+variable (M : PresheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj)
 
 /-- **The presheaf of `𝒪_X`-modules `A ⊗_{φ^j, A} M`**: the objectwise extension of scalars of
 `M` along the `j`-th power of Frobenius, read back as a presheaf of `A`-modules. -/
 noncomputable abbrev frobeniusPresheafExtendIter (j : ℕ) :
-    PresheafOfModules.{u} X.ringSheafOnOpens.obj :=
+    PresheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj :=
   Stacks.NoncommChangeOfRings.Presheaf.restrictExtendObj
     (frobeniusRingSheafIter X p hX j).hom M
 
@@ -89,7 +91,7 @@ noncomputable def frobeniusPresheafExtendIterMap (j : ℕ) :
 
 /-- **The sequential diagram `j ↦ A ⊗_{φ^j, A} M` of presheaves of `𝒪_X`-modules.** -/
 noncomputable def frobeniusPresheafDiagram :
-    ℕ ⥤ PresheafOfModules.{u} X.ringSheafOnOpens.obj :=
+    ℕ ⥤ PresheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj :=
   Functor.ofSequence (X := fun j ↦ frobeniusPresheafExtendIter X p hX M j)
     (fun j ↦ frobeniusPresheafExtendIterMap X p hX M j)
 
@@ -169,3 +171,4 @@ lemma frobeniusPresheafCocone_ι_app (n j : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

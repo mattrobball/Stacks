@@ -92,6 +92,7 @@ The Noetherian hypothesis on `R` is used precisely to conclude that the `R`-subm
 N-1 hypothesis on `R[z, z⁻¹]` supplies the finite generating set of `S'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped Polynomial LaurentPolynomial
@@ -911,3 +912,4 @@ theorem N1_iff_N2 (R K : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R]
 end
 end
 end
+end Stacks

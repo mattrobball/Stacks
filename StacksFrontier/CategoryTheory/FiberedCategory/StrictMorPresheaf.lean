@@ -32,27 +32,30 @@ The three ingredients are registered under 02ZA:
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v₁ v₂ u₁ u₂ u₃
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-! ### `Mor(x, y)` is unchanged along an equivalence of fibred categories -/
 
 namespace IsFibredEquivalenceOver
 
-variable {𝒴 : Type u₃} [Category.{v₂} 𝒴] {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {G : 𝒳 ⥤ 𝒴}
+variable {𝒴 : Type u₃} [CategoryTheory.Category.{v₂} 𝒴] {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {G : 𝒳 ⥤ 𝒴}
 
 /-- The underlying functor of an equivalence of fibred categories is an equivalence of
 categories. -/
 lemma isEquivalence (hG : IsFibredEquivalenceOver p q G) : G.IsEquivalence := by
   obtain ⟨H, -, η, -, ε, -⟩ := hG.exists_inverse
-  exact (Equivalence.mk G H η ε).isEquivalence_functor
+  exact (CategoryTheory.Equivalence.mk G H η ε).isEquivalence_functor
 
 /-- On the fibres, an equivalence of fibred categories is full. -/
 lemma fiberFunctor_map_surjective (hG : IsFibredEquivalenceOver p q G) {V : 𝒞}
@@ -61,14 +64,14 @@ lemma fiberFunctor_map_surjective (hG : IsFibredEquivalenceOver p q G) {V : 𝒞
       (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).obj b) :
     ∃ φ : a ⟶ b, (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).map φ = ψ := by
   have := hG.isEquivalence
-  let u : G.obj a.val ⟶ G.obj b.val := Fiber.fiberInclusion.map ψ
+  let u : G.obj a.val ⟶ G.obj b.val := CategoryTheory.Functor.Fiber.fiberInclusion.map ψ
   have hu : q.IsHomLift (𝟙 V) u := ψ.property
   have hψ : q.IsHomLift (𝟙 V) (G.map (G.preimage u)) := by
     rw [G.map_preimage]
     exact hu
   have : p.IsHomLift (𝟙 V) (G.preimage u) :=
     isHomLift_of_isHomLift_map hG.isFibredOneMorphism.comp_eq (𝟙 V) _
-  exact ⟨⟨G.preimage u, this⟩, Fiber.hom_ext (G.map_preimage u)⟩
+  exact ⟨⟨G.preimage u, this⟩, CategoryTheory.Functor.Fiber.hom_ext (G.map_preimage u)⟩
 
 /-- On the fibres, an equivalence of fibred categories is faithful. -/
 lemma fiberFunctor_map_injective (hG : IsFibredEquivalenceOver p q G) {V : 𝒞}
@@ -76,7 +79,7 @@ lemma fiberFunctor_map_injective (hG : IsFibredEquivalenceOver p q G) {V : 𝒞}
     (h : (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).map φ =
       (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).map φ') : φ = φ' := by
   have := hG.isEquivalence
-  exact Fiber.hom_ext (G.map_injective (congrArg Fiber.fiberInclusion.map h))
+  exact CategoryTheory.Functor.Fiber.hom_ext (G.map_injective (congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map h))
 
 variable [p.IsFibered] [q.IsFibered]
 
@@ -86,14 +89,14 @@ then the map of presheaves `Mor(x, y) ⟶ Mor(G x, G y)` of Stacks 042V is an is
 @[stacks 02ZA "Mor(x, y) is unchanged when passing to an equivalent fibred category: the map of \
   042V along an equivalence of fibred categories is an isomorphism of presheaves"]
 theorem isIso_morPresheafMap (hG : IsFibredEquivalenceOver p q G) {U : 𝒞} (a b : p.Fiber U) :
-    IsIso (hG.isFibredOneMorphism.morPresheafMap a b) := by
-  suffices ∀ g, IsIso ((hG.isFibredOneMorphism.morPresheafMap a b).app g) from
-    NatIso.isIso_of_isIso_app _
+    CategoryTheory.IsIso (hG.isFibredOneMorphism.morPresheafMap a b) := by
+  suffices ∀ g, CategoryTheory.IsIso ((hG.isFibredOneMorphism.morPresheafMap a b).app g) from
+    CategoryTheory.NatIso.isIso_of_isIso_app _
   intro g
-  rw [isIso_iff_bijective]
+  rw [CategoryTheory.isIso_iff_bijective]
   refine ⟨fun m m' hmm' => ?_, fun n => ?_⟩
   · simp only [IsFibredOneMorphism.morPresheafMap_app] at hmm'
-    exact hG.fiberFunctor_map_injective ((cancel_mono _).1 ((cancel_epi _).1 hmm'))
+    exact hG.fiberFunctor_map_injective ((CategoryTheory.cancel_mono _).1 ((CategoryTheory.cancel_epi _).1 hmm'))
   · obtain ⟨φ, hφ⟩ := hG.fiberFunctor_map_surjective
       ((hG.isFibredOneMorphism.mapPullbackFiberIso a g.unop.hom).inv ≫ n ≫
         (hG.isFibredOneMorphism.mapPullbackFiberIso b g.unop.hom).hom)
@@ -116,10 +119,10 @@ restriction maps are the functors `F(h)` and need no comparison isomorphisms. -/
 @[stacks 02ZA "Mor(x, y) of a category fibred in groupoids is the strict Mor presheaf of the \
   split model F : 𝒞ᵒᵖ ⥤ Grpd of 004A, whose restriction maps are the functors F(h) with \
   g^* ∘ f^* = (f ∘ g)^* on the nose"]
-noncomputable def morPresheafIsoStrictMorPresheafGrpd (hp : p.IsFiberedInGroupoids)
+noncomputable def morPresheafIsoStrictMorPresheafGrpd (hp : (IsFiberedInGroupoids p))
     (x y : p.Fiber U) :
     morPresheaf p x y ≅
-      strictMorPresheaf (splitPresheafGrpd p hp ⋙ Grpd.forgetToCat)
+      strictMorPresheaf (splitPresheafGrpd p hp ⋙ CategoryTheory.Grpd.forgetToCat)
         (SplitFiber.ofFiber p x) (SplitFiber.ofFiber p y) :=
   morPresheafIsoStrictMorPresheaf p x y
 
@@ -128,3 +131,4 @@ end Split
 end Functor
 
 end CategoryTheory
+end Stacks

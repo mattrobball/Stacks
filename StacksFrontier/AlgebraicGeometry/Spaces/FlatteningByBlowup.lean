@@ -51,15 +51,17 @@ is `AlgebraicGeometry.Space.IsFlatOver` of Stacks 05VV.
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {A X : AlgebraicSpaces B S hS}
 
 /-- An open subspace of an algebraic space, as an algebraic space. -/
@@ -93,7 +95,7 @@ abbrev IsFlatteningBlowup {A' : AlgebraicSpaces B S hS} (f : X ⟶ A)
   IsFinitePresentation B S hS Z.val.ι ∧
     Disjoint (subspacePointSet B S hS A.obj U.val) (subspacePointSet B S hS A.obj Z.val) ∧
     IsBlowupAlong B S hS Z b ∧
-    (strictTransformSheaf B S hS f b (Z.val.preimage b.hom) F).IsFinitePresentationOnSite ∧
+    (SheafOfModules.IsFinitePresentationOnSite (strictTransformSheaf B S hS f b (Z.val.preimage b.hom) F)) ∧
     IsFlatOver B S hS (strictTransformPullback B S hS f b).property
       (strictTransformPullbackToBlowUp B S hS f b).hom
       (strictTransformSheaf B S hS f b (Z.val.preimage b.hom) F)
@@ -108,3 +110,4 @@ theorem IsFlatteningBlowup.isAdmissibleBlowup {A' : AlgebraicSpaces B S hS} {f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

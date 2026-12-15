@@ -31,6 +31,7 @@ affine-open characterization directly.
 * [Stacks Project, Tag 05JP](https://stacks.math.columbia.edu/tag/05JP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry
@@ -38,6 +39,7 @@ open AlgebraicGeometry
 universe u m
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- A sheaf of modules on a scheme is locally projective if its sections on every affine open
 are projective over the ring of functions on that open. -/
@@ -50,3 +52,4 @@ public abbrev IsLocallyProjective {X : Scheme.{u}}
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

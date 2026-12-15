@@ -94,13 +94,15 @@ that the inclusion itself induces and not for the one `K[s]` already carries.
 * [Stacks Project, Tag 0BID](https://stacks.math.columbia.edu/tag/0BID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicExtensionLimit
 
@@ -132,10 +134,10 @@ theorem isField_adjoin (s : Finset Kbar) : IsField (Algebra.adjoin K (s : Set Kb
 
 /-- **`Spec K[s] ⟶ Spec K` is finite**, because `K[s]` is a finite `K`-module. -/
 theorem isFinite_specMap_algebraMap_adjoin (s : Finset Kbar) :
-    IsFinite (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) := by
   have := moduleFinite_adjoin K Kbar s
-  rw [IsFinite.SpecMap_iff]
+  rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
   exact RingHom.finite_algebraMap.mpr inferInstance
 
 end Subextension
@@ -147,35 +149,35 @@ inclusion `K[t] ⊆ K[s]` makes `K[s]` a finite `K[t]`-module, read here by canc
 `Spec K[t] ⟶ Spec K` — which is separated, being a morphism of affine schemes — on the right of
 the finite morphism `Spec K[s] ⟶ Spec K`. -/
 theorem isFinite_specDiagram_map [Algebra.IsAlgebraic K Kbar] {i j : (Finset Kbar)ᵒᵖ}
-    (e : i ⟶ j) : IsFinite ((AdjoinFinset.specDiagram K Kbar).map e) := by
-  have hi : IsFinite ((AdjoinFinset.specToBase K Kbar).app i) :=
+    (e : i ⟶ j) : AlgebraicGeometry.IsFinite ((AdjoinFinset.specDiagram K Kbar).map e) := by
+  have hi : AlgebraicGeometry.IsFinite ((AdjoinFinset.specToBase K Kbar).app i) :=
     isFinite_specMap_algebraMap_adjoin K Kbar i.unop
-  have : IsSeparated ((AdjoinFinset.specToBase K Kbar).app j) :=
-    inferInstanceAs (IsSeparated (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.IsSeparated ((AdjoinFinset.specToBase K Kbar).app j) :=
+    inferInstanceAs (AlgebraicGeometry.IsSeparated (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap K (Algebra.adjoin K (j.unop : Set Kbar))))))
   have hnat : (AdjoinFinset.specDiagram K Kbar).map e ≫ (AdjoinFinset.specToBase K Kbar).app j
       = (AdjoinFinset.specToBase K Kbar).app i := by
     simp
-  have : IsFinite ((AdjoinFinset.specDiagram K Kbar).map e ≫
+  have : AlgebraicGeometry.IsFinite ((AdjoinFinset.specDiagram K Kbar).map e ≫
       (AdjoinFinset.specToBase K Kbar).app j) := by rw [hnat]; exact hi
-  exact IsFinite.of_comp ((AdjoinFinset.specDiagram K Kbar).map e)
+  exact AlgebraicGeometry.IsFinite.of_comp ((AdjoinFinset.specDiagram K Kbar).map e)
     ((AdjoinFinset.specToBase K Kbar).app j)
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
 
 /-- **The transition morphisms of the system `{ X_{K(s)} }` are finite**, being base changes
 along `f` of the finite transitions `Spec K[s] ⟶ Spec K[t]`. -/
 theorem isFinite_bcDiagram_map [Algebra.IsAlgebraic K Kbar] {i j : (Finset Kbar)ᵒᵖ} (e : i ⟶ j) :
-    IsFinite ((AdjoinFinset.bcDiagram K Kbar f).map e) := by
-  change IsFinite (((Over.pullback f).map ((AdjoinFinset.specOverDiagram K Kbar).map e)).left)
+    AlgebraicGeometry.IsFinite ((AdjoinFinset.bcDiagram K Kbar f).map e) := by
+  change AlgebraicGeometry.IsFinite (((Over.pullback f).map ((AdjoinFinset.specOverDiagram K Kbar).map e)).left)
   refine MorphismProperty.overPullbackMap f ((AdjoinFinset.specOverDiagram K Kbar).map e) ?_
-  change IsFinite ((AdjoinFinset.specDiagram K Kbar).map e)
+  change AlgebraicGeometry.IsFinite ((AdjoinFinset.specDiagram K Kbar).map e)
   exact isFinite_specDiagram_map K Kbar e
 
 /-- The transition morphisms of the system `{ X_{K(s)} }` are affine, which is the form in which
 `AlgebraicGeometry.exists_finiteEtale_model` consumes them. -/
 theorem isAffineHom_bcDiagram_map [Algebra.IsAlgebraic K Kbar] {i j : (Finset Kbar)ᵒᵖ}
-    (e : i ⟶ j) : IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) :=
+    (e : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) :=
   have := isFinite_bcDiagram_map K Kbar f e
   inferInstance
 
@@ -185,15 +187,15 @@ theorem isAffineHom_bcDiagram_map [Algebra.IsAlgebraic K Kbar] {i j : (Finset Kb
 projection of the pullback defining the stage; the ascription here is the one place where that
 description of the stage is matched against `AlgebraicGeometry.AdjoinFinset.bcDiagram`. -/
 def stageToBase (i : (Finset Kbar)ᵒᵖ) : (AdjoinFinset.bcDiagram K Kbar f).obj i ⟶ X :=
-  pullback.snd (Spec.map (CommRingCat.ofHom
+  pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap K (Algebra.adjoin K (i.unop : Set Kbar))))) f
 
 /-- **The stage projection `X_{K(s)} ⟶ X` is finite**, being the base change along `f` of the
 finite morphism `Spec K[s] ⟶ Spec K`. -/
 theorem isFinite_stageToBase [Algebra.IsAlgebraic K Kbar] (i : (Finset Kbar)ᵒᵖ) :
-    IsFinite (stageToBase K Kbar f i) := by
+    AlgebraicGeometry.IsFinite (stageToBase K Kbar f i) := by
   have := isFinite_specMap_algebraMap_adjoin K Kbar i.unop
-  exact inferInstanceAs (IsFinite (pullback.snd (Spec.map (CommRingCat.ofHom
+  exact inferInstanceAs (AlgebraicGeometry.IsFinite (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap K (Algebra.adjoin K (i.unop : Set Kbar))))) f))
 
 /-- **The stages of a quasi-compact `X` are quasi-compact**, because the stage projection
@@ -201,14 +203,14 @@ theorem isFinite_stageToBase [Algebra.IsAlgebraic K Kbar] (i : (Finset Kbar)ᵒ�
 theorem compactSpace_bcDiagram_obj [Algebra.IsAlgebraic K Kbar] [CompactSpace X]
     (i : (Finset Kbar)ᵒᵖ) : CompactSpace ((AdjoinFinset.bcDiagram K Kbar f).obj i) :=
   have := isFinite_stageToBase K Kbar f i
-  QuasiCompact.compactSpace_of_compactSpace (stageToBase K Kbar f i)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (stageToBase K Kbar f i)
 
 /-- **The stages of a quasi-separated `X` are quasi-separated**, because the stage projection
 `X_{K(s)} ⟶ X` is finite, hence quasi-separated. -/
 theorem quasiSeparatedSpace_bcDiagram_obj [Algebra.IsAlgebraic K Kbar] [QuasiSeparatedSpace X]
     (i : (Finset Kbar)ᵒᵖ) : QuasiSeparatedSpace ((AdjoinFinset.bcDiagram K Kbar f).obj i) :=
   have := isFinite_stageToBase K Kbar f i
-  quasiSeparatedSpace_of_quasiSeparated (stageToBase K Kbar f i)
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (stageToBase K Kbar f i)
 
 /-! ### Finite étale covers of the base change to the algebraic extension -/
 
@@ -227,8 +229,8 @@ transition morphisms and the stages are discharged by cofilteredness of `(Finset
 @[sga "4½ Arcata 5.2.6" "Clause b)"]
 theorem exists_finiteEtale_model_of_isAlgebraic [Algebra.IsAlgebraic K Kbar] [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (Y : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)) :
-    ∃ (s : Finset Kbar) (B : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom
+    (Y : FiniteEtaleOver (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)) :
+    ∃ (s : Finset Kbar) (B : FiniteEtaleOver (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) f)),
       Nonempty (Y ≅
         (finiteEtaleBaseChange (AdjoinFinset.bcProj K Kbar f (Opposite.op s))).obj B) := by
@@ -237,7 +239,7 @@ theorem exists_finiteEtale_model_of_isAlgebraic [Algebra.IsAlgebraic K Kbar] [Co
   have : ∀ i, QuasiSeparatedSpace ((AdjoinFinset.bcDiagram K Kbar f).obj i) :=
     quasiSeparatedSpace_bcDiagram_obj K Kbar f
   have : ∀ {i j : (Finset Kbar)ᵒᵖ} (e : i ⟶ j),
-      IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) := fun e ↦
+      AlgebraicGeometry.IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) := fun e ↦
     isAffineHom_bcDiagram_map K Kbar f e
   obtain ⟨i, B, hB⟩ := exists_finiteEtale_model (AdjoinFinset.bcDiagram K Kbar f)
     (AdjoinFinset.bcCone K Kbar f) (AdjoinFinset.isLimitBcCone K Kbar f) Y
@@ -250,8 +252,8 @@ scheme finite étale over `X_{Kbar}` is the base change of one finite étale ove
 single finite subset `s` of `Kbar`. -/
 theorem exists_finiteEtale_model_of_isAlgClosure [IsAlgClosure K Kbar] [CompactSpace X]
     [QuasiSeparatedSpace X]
-    (Y : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)) :
-    ∃ (s : Finset Kbar) (B : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom
+    (Y : FiniteEtaleOver (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)) :
+    ∃ (s : Finset Kbar) (B : FiniteEtaleOver (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) f)),
       Nonempty (Y ≅
         (finiteEtaleBaseChange (AdjoinFinset.bcProj K Kbar f (Opposite.op s))).obj B) :=
@@ -263,3 +265,4 @@ end AlgebraicExtensionLimit
 end AlgebraicGeometry
 
 end
+end Stacks

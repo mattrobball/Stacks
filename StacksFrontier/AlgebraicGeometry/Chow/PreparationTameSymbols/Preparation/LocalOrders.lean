@@ -51,7 +51,8 @@ factor drops below the order of `x`.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -733,3 +734,4 @@ private theorem residual_local_order_lt_base_of_unique_degree_one
     (local_order_eq_base_of_unique_degree_one hdim hinj hx hquot q huniq hdegree)
 
 end AlgebraicGeometry
+end Stacks

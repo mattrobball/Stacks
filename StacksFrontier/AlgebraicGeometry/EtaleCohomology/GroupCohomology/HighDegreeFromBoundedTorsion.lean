@@ -124,7 +124,7 @@ theorem mono_rightDerived_map_g (n : ℕ) (h₁ : IsZero ((Q.rightDerived n).obj
   have hse := H.shortExact_mapSequence Q
   have hmono : Mono (HomologicalComplex.homologyMap (H.mapSequence Q).g n) :=
     (ShortComplex.exact_iff_mono _
-      ((h₁.of_iso (H.J₁.isoRightDerivedObj' Q n).symm).eq_of_src _ 0)).1
+      ((h₁.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₁ Q n)).symm).eq_of_src _ 0)).1
       (hse.homology_exact₂ n)
   rw [H.rightDerived_map_g Q n]
   infer_instance
@@ -141,8 +141,8 @@ theorem mono_rightDerived_succ_map_f (n : ℕ) (h₃ : IsZero ((Q.rightDerived n
   have hse := H.shortExact_mapSequence Q
   have hmono : Mono (HomologicalComplex.homologyMap (H.mapSequence Q).f (n + 1)) :=
     (ShortComplex.exact_iff_mono _
-      ((h₃.of_iso (H.J₃.isoRightDerivedObj' Q n).symm).eq_of_src _ 0)).1
-      (hse.homology_exact₁ n (n + 1) (ComplexShape.up_rel_succ n))
+      ((h₃.of_iso ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' H.J₃ Q n)).symm).eq_of_src _ 0)).1
+      (hse.homology_exact₁ n (n + 1) (CategoryTheory.ComplexShape.up_rel_succ n))
   rw [H.rightDerived_map_f Q (n + 1)]
   infer_instance
 

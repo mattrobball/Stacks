@@ -88,7 +88,7 @@ theorem finrank_dvd_of_baseChangeFamily_eq_single (f : X ⟶ S) [LocallyOfFinite
     (g : S' ⟶ S) (t : S') (α : FamilyOfCycles f 0) (P : (pullback.snd f g).fiber t) (m : ℤ)
     [hfin : letI := (g.residueFieldMap t).hom.toAlgebra
       FiniteDimensional (S.residueField (g t)) (S'.residueField t)]
-    (hP : (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
+    (hP : (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition
       t).residueDegree P = 1)
     (h : ∀ x, (baseChangeFamily f g 0 α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) x =
       open Classical in if x = P then m else 0) :
@@ -98,7 +98,7 @@ theorem finrank_dvd_of_baseChangeFamily_eq_single (f : X ⟶ S) [LocallyOfFinite
   set K := S.residueField (g t)
   set L := S'.residueField t
   set d := Module.finrank K L
-  set π := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
+  set π := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
   set sXL := (pullback.snd f g).fiberToSpecResidueField t
   set sY := f.fiberToSpecResidueField (g t)
   set gg := (fieldExtensionBaseChangeSituation K L).g
@@ -167,8 +167,8 @@ theorem residueDegree_restrictedFiberMap_eq_one_of_section {X S P T : Scheme.{u}
     (p : P ⟶ T) (a : P ⟶ X) (g : T ⟶ S) (hw : a ≫ f = p ≫ g) (t : T) (σ : T ⟶ P)
     (hsurj : Function.Surjective ((σ ≫ a).residueFieldMap t)) (Q : p.fiber t)
     (hQ : p.fiberι t Q = σ t) :
-    (restrictedFiberMap f p a g hw t).residueDegree Q = 1 := by
-  set ψ := restrictedFiberMap f p a g hw t
+    (AlgebraicGeometry.restrictedFiberMap f p a g hw t).residueDegree Q = 1 := by
+  set ψ := AlgebraicGeometry.restrictedFiberMap f p a g hw t
   -- the residue map of `a` at `σ t` is surjective
   have ha : Function.Surjective (a.residueFieldMap (σ t)) := by
     intro z
@@ -180,7 +180,7 @@ theorem residueDegree_restrictedFiberMap_eq_one_of_section {X S P T : Scheme.{u}
     obtain ⟨w, rfl⟩ := surjective_residueFieldMap_fiberι p t Q z
     obtain ⟨v, rfl⟩ := ha w
     exact ⟨v, (residueFieldMap_comp_apply (p.fiberι t) a Q v).symm⟩
-  rw [← restrictedFiberMap_fiberι f p a g hw t] at hcomp
+  rw [← AlgebraicGeometry.restrictedFiberMap_fiberι f p a g hw t] at hcomp
   have hψ : Function.Surjective (ψ.residueFieldMap Q) := by
     intro z
     obtain ⟨w, hw⟩ := hcomp z
@@ -203,7 +203,7 @@ theorem mem_genericPoints_of_subsingleton {Z : Type*} [TopologicalSpace Z] [Subs
 with coefficient one, provided `i z` has the relevant relative dimension. -/
 theorem closedSubschemeCycleCoeff_eq_ite_of_subsingleton (C : ChowSituation.{u})
     {Y Z : Scheme.{u}} (q : Y ⟶ C.S) [LocallyOfFiniteType q] (i : Z ⟶ Y) [IsClosedImmersion i]
-    [Subsingleton Z] [IsReduced Z] (z : Z) (k : ℤ)
+    [Subsingleton Z] [AlgebraicGeometry.IsReduced Z] (z : Z) (k : ℤ)
     (hz : relativeDimension C.dimensionFunction q (i z) = k) (x : Y) :
     closedSubschemeCycleCoeff C q i k x = open Classical in if x = i z then 1 else 0 := by
   classical
@@ -243,17 +243,17 @@ theorem familyAssociatedToClosedSubscheme_apply_of_section {P T : Scheme.{u}} (p
     (p.fiberToSpecResidueField t) (fiberClosedImmersion p σ t) ((0 : ℕ) : ℤ) x = _
   set r := T.fromSpecResidueField t
   -- the closed subscheme of the fibre is the spectrum of `κ(t)`
-  let e : pullback σ (p.fiberι t) ≅ Spec (T.residueField t) :=
+  let e : Limits.pullback σ (p.fiberι t) ≅ Spec (T.residueField t) :=
     (pullbackRightPullbackFstIso p r σ ≪≫ pullback.congrHom hσ rfl ≪≫
-      asIso (pullback.snd (𝟙 T) r) : pullback σ (pullback.fst p r) ≅ Spec (T.residueField t))
+      asIso (pullback.snd (𝟙 T) r) : Limits.pullback σ (pullback.fst p r) ≅ Spec (T.residueField t))
   have he' : (pullbackRightPullbackFstIso p r σ).hom ≫ (pullback.congrHom hσ rfl).hom ≫
       pullback.snd (𝟙 T) r = pullback.snd σ (pullback.fst p r) ≫ pullback.snd p r := by
     simp only [pullback.congrHom_hom, pullback.map, pullback.lift_snd, Category.comp_id,
       pullbackRightPullbackFstIso_hom_snd]
   have he : e.hom = fiberClosedImmersion p σ t ≫ p.fiberToSpecResidueField t := he'
-  have : Subsingleton ↥(pullback σ (p.fiberι t)) := e.hom.homeomorph.injective.subsingleton
-  have : IsReduced (pullback σ (p.fiberι t)) := isReduced_of_isOpenImmersion e.hom
-  let z : ↥(pullback σ (p.fiberι t)) := e.inv (Nonempty.some inferInstance)
+  have : Subsingleton ↥(Limits.pullback σ (p.fiberι t)) := e.hom.homeomorph.injective.subsingleton
+  have : AlgebraicGeometry.IsReduced (Limits.pullback σ (p.fiberι t)) := isReduced_of_isOpenImmersion e.hom
+  let z : ↥(Limits.pullback σ (p.fiberι t)) := e.inv (Nonempty.some inferInstance)
   -- the point of the closed subscheme lies over `σ t`
   have hz : p.fiberι t (fiberClosedImmersion p σ t z) = σ t := by
     have h1 : p.fiberι t (fiberClosedImmersion p σ t z) = σ (pullback.fst σ (p.fiberι t) z) := by
@@ -264,7 +264,7 @@ theorem familyAssociatedToClosedSubscheme_apply_of_section {P T : Scheme.{u}} (p
         change (σ ≫ p) _ = _
         rw [hσ]
         rfl
-      rw [← hp, ← h1, Scheme.Hom.apply_fiberι]
+      rw [← hp, ← h1, AlgebraicGeometry.Scheme.Hom.apply_fiberι]
     rw [h1, h2]
   have hdim : relativeDimension (fieldChowSituation (T.residueField t)).dimensionFunction
       (p.fiberToSpecResidueField t) (fiberClosedImmersion p σ t z) = ((0 : ℕ) : ℤ) := by
@@ -298,7 +298,7 @@ private theorem residueFieldMap_specMap_residueFieldIso_inv {C L : Type u} [Comm
   have : t.asIdeal.IsPrime := PrimeSpectrum.isPrime (R := L) t
   set x : PrimeSpectrum C := PrimeSpectrum.comap φ t
   apply (Scheme.Spec.residueFieldIso (.of L) t).commRingCatIsoToRingEquiv.injective
-  have h1 := residueFieldMap_specMap_apply (CommRingCat.ofHom φ) t
+  have h1 := AlgebraicGeometry.residueFieldMap_specMap_apply (CommRingCat.ofHom φ) t
     ((Scheme.Spec.residueFieldIso (.of C) x).inv (algebraMap C x.asIdeal.ResidueField c))
   have h2 : (Scheme.Spec.residueFieldIso (.of C) x).hom ((Scheme.Spec.residueFieldIso (.of C) x).inv
       (algebraMap C x.asIdeal.ResidueField c)) = algebraMap C x.asIdeal.ResidueField c :=
@@ -346,7 +346,7 @@ theorem finrank_dvd_of_baseChangeFamilyOfIsPullback_eq_single (f : X ⟶ S)
     (Q : p.fiber t) (m : ℤ)
     [hfin : letI := (g.residueFieldMap t).hom.toAlgebra
       FiniteDimensional (S.residueField (g t)) (T.residueField t)]
-    (hQ : (restrictedFiberMap f p a g sq.w t).residueDegree Q = 1)
+    (hQ : (AlgebraicGeometry.restrictedFiberMap f p a g sq.w t).residueDegree Q = 1)
     (h : ∀ x, (baseChangeFamilyOfIsPullback f sq 0 α t : AlgebraicCycle (p.fiber t) ℤ) x =
       open Classical in if x = Q then m else 0) :
     letI := (g.residueFieldMap t).hom.toAlgebra
@@ -358,18 +358,18 @@ theorem finrank_dvd_of_baseChangeFamilyOfIsPullback_eq_single (f : X ⟶ S)
     sq.isoPullback_hom_snd (T.fromSpecResidueField t)).flip.isIso_fst_of_isIso
   have hρx (y) : ρ (inv ρ y) = y := Scheme.inv_hom_apply (asIso ρ) y
   have hρx' (y) : inv ρ (ρ y) = y := Scheme.hom_inv_apply (asIso ρ) y
-  have hfac : restrictedFiberMap f p a g sq.w t =
-      ρ ≫ restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t := by
+  have hfac : AlgebraicGeometry.restrictedFiberMap f p a g sq.w t =
+      ρ ≫ AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t := by
     refine pullback.hom_ext (?_ : _ ≫ f.fiberι (g t) = _ ≫ f.fiberι (g t))
         (?_ : _ ≫ f.fiberToSpecResidueField (g t) = _ ≫ f.fiberToSpecResidueField (g t))
-    · rw [Category.assoc, restrictedFiberMap_fiberι, restrictedFiberMap_fiberι,
+    · rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_fiberι, AlgebraicGeometry.restrictedFiberMap_fiberι,
         fiberRestrict_fiberι_assoc, sq.isoPullback_hom_fst]
-    · rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField,
-        restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
+    · rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField,
+        AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField, ← Category.assoc,
         fiberRestrict_fiberToSpecResidueField]
   refine finrank_dvd_of_baseChangeFamily_eq_single f g t α (ρ Q) m ?_ ?_
   · have hc := residueDegree_comp ρ
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) Q
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) Q
     rw [← hfac, hQ, residueDegree_eq_one_of_residueFieldMap_isIso ρ Q inferInstance,
       mul_one] at hc
     exact hc.symm

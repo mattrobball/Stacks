@@ -37,15 +37,17 @@ point represented by that field-valued point are points at which `f` is quasi-fi
 * [Stacks Project, Tag 0ABM](https://stacks.math.columbia.edu/tag/0ABM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre over a field-valued point, on points -/
 
@@ -83,19 +85,19 @@ theorem finite_setOf_isQuasiFiniteAt_of_isQuasiCompactSpace
     {w | IsQuasiFiniteAt B S hS f w}.Finite := by
   obtain ⟨U, a, hUaff, hasurj, haetale⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS W hW).mp hWqc
-  have hap : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hap : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := presheaf_etale_of_isEtale B S hS haetale
   have hmul := isMultiplicative_presheaf_etale B S hS
-  have hbp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) :=
     MorphismProperty.id_mem _ _
   have hcomm : yoneda.map (yoneda.preimage (a ≫ f)) ≫ 𝟙 (yoneda.obj V) = a ≫ f := by
     rw [Category.comp_id, yoneda.map_preimage]
   set g := (BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))
-  have hft : LocallyOfFiniteType g :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType g :=
     hf U V a (𝟙 (yoneda.obj V)) (yoneda.preimage (a ≫ f)) hap hbp hcomm
-  have hUaff' : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
-  have hqc : QuasiCompact g :=
+  have hUaff' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have hqc : AlgebraicGeometry.QuasiCompact g :=
     ⟨fun O _ _ ↦ by
       rcases O.eq_empty_or_nonempty with rfl | ⟨s, hs⟩
       · simp
@@ -142,7 +144,7 @@ theorem finite_setOf_pointsMap_eq_and_isQuasiFiniteAt_of_isPullback
     {x | pointsMap B S hS X f x = p.class B S hS Y ∧
       IsQuasiFiniteAt B S hS f x}.Finite := by
   have hVsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hpr : IsLocallyOfFiniteType B S hS pr :=
     IsLocallyOfFiniteType.of_isPullback B S hS sq hX hY hf
   have hfin := finite_setOf_isQuasiFiniteAt_of_isQuasiCompactSpace B S hS hW hWqc hVsub pr hpr
@@ -159,3 +161,4 @@ theorem finite_setOf_pointsMap_eq_and_isQuasiFiniteAt_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

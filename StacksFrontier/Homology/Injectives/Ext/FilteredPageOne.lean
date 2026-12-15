@@ -68,11 +68,12 @@ is a bare `Nonempty`, so it cannot be used for a naturality argument and is not 
 * [Stacks Project, Tag 0G1Y](https://stacks.math.columbia.edu/tag/0G1Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace FilteredComplexSpectralSequence
 
@@ -84,7 +85,7 @@ def zeroPageGrIso
     ((FilteredComplexSpectralSequence.spectralSequence F.X
       (CochainComplex.filtrationSubobject F)
       (CochainComplex.filtrationSubobject_antitone F)).page 0 le_rfl).X (p, q) ≅
-      ((FilteredObject.gr p).obj F).X (p + q) := by
+      ((CategoryTheory.FilteredObject.gr p).obj F).X (p + q) := by
   let hF : ∀ i n : ℤ,
       CochainComplex.filtrationSubobject F i n =
         Subobject.mk ((F.filtration.ι.app (op i)).f n) := fun _ _ => rfl
@@ -100,7 +101,7 @@ def zeroPageGrIsoAt
     ((FilteredComplexSpectralSequence.spectralSequence F.X
       (CochainComplex.filtrationSubobject F)
       (CochainComplex.filtrationSubobject_antitone F)).page 0 le_rfl).X (p, q) ≅
-      ((FilteredObject.gr p).obj F).X n := by
+      ((CategoryTheory.FilteredObject.gr p).obj F).X n := by
   let hF : ∀ i n : ℤ,
       CochainComplex.filtrationSubobject F i n =
         Subobject.mk ((F.filtration.ι.app (op i)).f n) := fun _ _ => rfl
@@ -145,7 +146,7 @@ private lemma π_comp_zeroPageGrIso
         (CochainComplex.filtrationSubobject F) 0 p (p + q)) ≫
       (zeroPageGrIso F p q).hom =
       zeroPageCyclesLift F p (p + q) ≫
-        (FilteredObject.grMapπ (FilteredObject.succHom p) F).f (p + q) := by
+        (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom p) F).f (p + q) := by
   let hF : ∀ i n : ℤ,
       CochainComplex.filtrationSubobject F i n =
         Subobject.mk ((F.filtration.ι.app (op i)).f n) := fun _ _ => rfl
@@ -163,7 +164,7 @@ lemma zeroPageGrIso_naturality
     FilteredComplexSpectralSequence.pageObjMap f.hom
         (CochainComplex.exists_filtrationSubobject_le f) 0 p (p + q) ≫
       (zeroPageGrIso G p q).hom =
-    (zeroPageGrIso F p q).hom ≫ ((FilteredObject.gr p).map f).f (p + q) := by
+    (zeroPageGrIso F p q).hom ≫ ((CategoryTheory.FilteredObject.gr p).map f).f (p + q) := by
   have hstep : FilteredComplexSpectralSequence.cyclesMap f.hom
       (CochainComplex.exists_filtrationSubobject_le f) 0 p (p + q) ≫
       zeroPageCyclesLift G p (p + q) =
@@ -175,7 +176,7 @@ lemma zeroPageGrIso_naturality
       FilteredComplexSpectralSequence.cyclesMap_arrow, ← zeroPageCyclesLift_comp_ι F,
       Category.assoc]
   have hgrπ := HomologicalComplex.congr_hom
-    (FilteredObject.grMapπ_map (FilteredObject.succHom p) f) (p + q)
+    (CategoryTheory.FilteredObject.grMapπ_map (CategoryTheory.FilteredObject.succHom p) f) (p + q)
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f] at hgrπ
   apply (cancel_epi (Limits.cokernel.π
     (FilteredComplexSpectralSequence.den F.X
@@ -192,7 +193,7 @@ lemma zeroPageGrIsoAt_naturality
     FilteredComplexSpectralSequence.pageObjMap f.hom
         (CochainComplex.exists_filtrationSubobject_le f) 0 p (p + q) ≫
       (zeroPageGrIsoAt G p q n hn).hom =
-    (zeroPageGrIsoAt F p q n hn).hom ≫ ((FilteredObject.gr p).map f).f n := by
+    (zeroPageGrIsoAt F p q n hn).hom ≫ ((CategoryTheory.FilteredObject.gr p).map f).f n := by
   subst n
   simpa [zeroPageGrIsoAt, zeroPageGrIso] using zeroPageGrIso_naturality f p q
 
@@ -205,7 +206,7 @@ def zeroPageScIso
       (CochainComplex.filtrationSubobject F)
       (CochainComplex.filtrationSubobject_antitone F)).page 0 le_rfl).sc'
         (p, q - 1) (p, q) (p, q + 1) ≅
-      ((FilteredObject.gr p).obj F).sc' (p + q - 1) (p + q) (p + q + 1) := by
+      ((CategoryTheory.FilteredObject.gr p).obj F).sc' (p + q - 1) (p + q) (p + q + 1) := by
   let hF : ∀ i n : ℤ,
       CochainComplex.filtrationSubobject F i n =
         Subobject.mk ((F.filtration.ι.app (op i)).f n) := fun _ _ => rfl
@@ -218,7 +219,7 @@ def zeroPageScIso
         (CochainComplex.filtrationSubobject F)
         (CochainComplex.filtrationSubobject_antitone F)).page 0 le_rfl).d
           (p, q) (p, q') ≫ (zeroPageGrIsoAt F p q' n' hn').hom =
-        (zeroPageGrIsoAt F p q n hn).hom ≫ ((FilteredObject.gr p).obj F).d n n' := by
+        (zeroPageGrIsoAt F p q n hn).hom ≫ ((CategoryTheory.FilteredObject.gr p).obj F).d n n' := by
     intro p q n q' n' hn hn' hq'
     subst q'
     subst n
@@ -241,7 +242,7 @@ isomorphism in every bidegree of the first page. -/
 lemma isIso_pageHom_one_f
     {A : Type u} [Category.{v} A] [Abelian A]
     {F G : CochainComplex.Filtered A} (f : F ⟶ G)
-    (hf : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map f)) (p q : ℤ) :
+    (hf : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map f)) (p q : ℤ) :
     IsIso ((FilteredComplexSpectralSequence.pageHom f.hom
     (CochainComplex.exists_filtrationSubobject_le f) 1).f (p, q)) := by
   let hφ := CochainComplex.exists_filtrationSubobject_le f
@@ -255,7 +256,7 @@ lemma isIso_pageHom_one_f
   let m₀ := (HomologicalComplex.shortComplexFunctor' A (ComplexShape.up' ((0, 1) : ℤ × ℤ))
     (p, q - 1) (p, q) (p, q + 1)).map φ₀
   let mGr := (HomologicalComplex.shortComplexFunctor' A (ComplexShape.up ℤ)
-    (p + q - 1) (p + q) (p + q + 1)).map ((FilteredObject.gr p).map f)
+    (p + q - 1) (p + q) (p + q + 1)).map ((CategoryTheory.FilteredObject.gr p).map f)
   let eF := zeroPageScIso F p q
   let eG := zeroPageScIso G p q
   have hdiag : m₀ ≫ eG.hom = eF.hom ≫ mGr := by
@@ -308,7 +309,7 @@ isomorphism on the first page of the induced morphism of spectral sequences. -/
 lemma isIso_filteredSpectralSequenceMap_hom_one
     {A : Type u} [Category.{v} A] [Abelian A]
     {F G : CochainComplex.Filtered A} (f : F ⟶ G)
-    (hf : ∀ p : ℤ, QuasiIso ((FilteredObject.gr p).map f)) :
+    (hf : ∀ p : ℤ, QuasiIso ((CategoryTheory.FilteredObject.gr p).map f)) :
     IsIso ((CochainComplex.filteredSpectralSequenceMap f).hom 1 (by omega)) := by
   let ψ := (CochainComplex.filteredSpectralSequenceMap f).hom 1 (show (0 : ℤ) ≤ 1 by omega)
   have hc (pq : ℤ × ℤ) : IsIso (ψ.f pq) := by
@@ -325,12 +326,13 @@ lemma quasiIso_gr_map
     {F G : CochainComplex.Filtered A} (f : F ⟶ G) (p : ℤ)
     (h : QuasiIso (f.natTrans.app (op p)))
     (h' : QuasiIso (f.natTrans.app (op (p + 1)))) :
-    QuasiIso ((FilteredObject.gr p).map f) :=
+    QuasiIso ((CategoryTheory.FilteredObject.gr p).map f) :=
   HomologicalComplex.HomologySequence.quasiIso_τ₃
-    (FilteredObject.stepShortComplexMap (FilteredObject.succHom p) f)
-    (FilteredObject.stepShortComplex_shortExact _ F)
-    (FilteredObject.stepShortComplex_shortExact _ G) h' h
+    (CategoryTheory.FilteredObject.stepShortComplexMap (CategoryTheory.FilteredObject.succHom p) f)
+    (CategoryTheory.FilteredObject.stepShortComplex_shortExact _ F)
+    (CategoryTheory.FilteredObject.stepShortComplex_shortExact _ G) h' h
 
 end FilteredComplexSpectralSequence
 
 end
+end Stacks

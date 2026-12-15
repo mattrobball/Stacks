@@ -41,11 +41,13 @@ pullbacks of sets.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w' wm z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The functor from the objects over an index `i` to the objects over `D.obj i`, sending
 `t ⟶ i` to the image `D.map t.hom`. It restricts a system to the stage `i`. -/
@@ -88,7 +90,7 @@ forgetful functor from the objects over `i` is initial. -/
 private noncomputable def tailOverCone_map_isLimit
     {C : Type z} [Category.{z'} C]
     {I : Type w} [Category.{w'} I] [IsCofiltered I]
-    (T : C ⥤ Scheme.{u}) (D : I ⥤ C) (c : Cone D)
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) (D : I ⥤ C) (c : Cone D)
     (hc : IsLimit (T.mapCone c)) (i : I) :
     IsLimit ((Over.forget (D.obj i) ⋙ T).mapCone (tailOverCone c i)) := by
   let E := Over.forget i
@@ -111,7 +113,7 @@ private theorem isPullback_subtype_fiber {A B : Type v} (φ : A ⟶ B) (b : B) :
 cofiltered system over an object, then the section fibre over any target section sends that
 system's limit cone to a colimit cocone. -/
 private theorem sectionFiber_colimit_isColimit_of_isPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) [UnivLE.{w, v}]
     (X : BigFppfOver B S hS)
@@ -163,7 +165,7 @@ private theorem sectionFiber_colimit_isColimit_of_isPullback
   let t : PUnit ⟶ G.obj (Opposite.op c.pt.left) := TypeCat.ofHom fun _ =>
     G.map c.pt.hom.op y
   have hu : IsIso u := by
-    let : IsConnected Iᵒᵖ := IsFiltered.isConnected _
+    let : CategoryTheory.IsConnected Iᵒᵖ := IsFiltered.isConnected _
     dsimp [u, U, cU]
     exact (Types.colimitConstPUnitIsoPUnit.{v} Iᵒᵖ).isIso_hom
   let : IsIso u := hu
@@ -235,7 +237,7 @@ private theorem sectionFiber_colimit_isColimit_of_isPullback
 /-- Lifting the values of a section fibre to a larger universe agrees, at each object, with
 the section fibre of the lifted transformation at the lifted section. -/
 private def sectionFiberUliftEquiv
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : G.obj (Opposite.op X)) (Y : (Over X)ᵒᵖ) :
@@ -260,7 +262,7 @@ private def sectionFiberUliftEquiv
 /-- The section fibre of the lifted transformation is isomorphic to the lift of the section
 fibre, naturally in the object. -/
 private def sectionFiberUliftIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : G.obj (Opposite.op X)) :
@@ -287,7 +289,7 @@ private def sectionFiberUliftIso
 /-- Lifting the values commutes with recognizing the comparison cocone of a section fibre as
 a colimit. -/
 private theorem sectionFiber_ulift_isColimit_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : G.obj (Opposite.op X))
@@ -325,7 +327,7 @@ private theorem sectionFiber_ulift_isColimit_iff
 /-- A section fibre is limit preserving exactly when the section fibre of the lifted
 transformation is, since the universe lift preserves and reflects colimits of sets. -/
 private theorem sectionFiber_limitPreserving_ulift_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) (X : BigFppfOver B S hS)
     (y : G.obj (Opposite.op X)) :
@@ -350,7 +352,7 @@ private theorem sectionFiber_limitPreserving_ulift_iff
 
 /-- A transformation is relatively limit preserving exactly when its universe lift is. -/
 private theorem relativelyLimitPreserving_ulift_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) :
     RelativelyLimitPreserving.{u, v, max w w', w'} B S hS a ↔
@@ -369,15 +371,15 @@ private theorem relativelyLimitPreserving_ulift_iff
 /-- The affine-limit criterion in the case where the value universe already contains the
 indexing universe, so that no lift is needed. -/
 private theorem relativelyLimitPreserving_iff_affineLimit_isPullback_ordinary
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) [UnivLE.{max w w', v}] :
     RelativelyLimitPreserving.{u, v, max w w', w'} B S hS a ↔
       ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
         (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
         IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
           IsPullback
             (colimit.desc (D.op ⋙ F) (F.mapCocone c.op))
             (colimMap (Functor.whiskerLeft D.op a))
@@ -405,11 +407,11 @@ private theorem relativelyLimitPreserving_iff_affineLimit_isPullback_ordinary
       have hct := tailOverCone_map_isLimit
         (BigFppfOver.toScheme B S hS) D c hc i
       have hAffineT : ∀ t,
-          IsAffine ((Over.forget (D.obj i) ⋙
+          AlgebraicGeometry.IsAffine ((Over.forget (D.obj i) ⋙
             BigFppfOver.toScheme B S hS).obj (T.obj t)) := by
         intro t
         simpa [T, tailOverFunctor] using hAffine t.left
-      have hAffinePt : IsAffine ((Over.forget (D.obj i) ⋙
+      have hAffinePt : AlgebraicGeometry.IsAffine ((Over.forget (D.obj i) ⋙
           BigFppfOver.toScheme B S hS).obj ct.pt) := by
         simpa [ct, tailOverCone] using hAffineLimit
       simpa [T, ct] using
@@ -562,15 +564,15 @@ private theorem relativelyLimitPreserving_iff_affineLimit_isPullback_ordinary
 preservation of a transformation of presheaves. -/
 @[stacks 06BC]
 public theorem relativelyLimitPreserving_iff_affineLimit_isPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (a : F ⟶ G) :
     RelativelyLimitPreserving.{u, v, max w w', w'} B S hS a ↔
       ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
         (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
         IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-        (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
           let U := CategoryTheory.uliftFunctor.{max w w', v}
           let F' := F ⋙ U
           let G' := G ⋙ U
@@ -587,3 +589,4 @@ public theorem relativelyLimitPreserving_iff_affineLimit_isPullback
           (Functor.whiskerRight a (CategoryTheory.uliftFunctor.{max w w', v})))
 
 end AlgebraicGeometry
+end Stacks

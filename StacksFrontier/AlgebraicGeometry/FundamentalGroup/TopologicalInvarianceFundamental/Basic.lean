@@ -37,8 +37,9 @@ contravariantly to the morphism `Spec (A ⧸ I) ⟶ Spec A`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -219,3 +220,4 @@ public theorem finiteEtaleBaseChange_isEquivalence_of_henselianPair
 end
 
 end AlgebraicGeometry
+end Stacks

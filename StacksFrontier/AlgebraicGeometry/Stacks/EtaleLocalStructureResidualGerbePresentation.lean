@@ -31,16 +31,18 @@ proof on the quotient chart of Stacks 0DU3 directly, in
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0DU5 from the étale local chart.** Let `𝒳` be an algebraic stack which is quasi-DM
 with separated diagonal, and let `x ∈ |𝒳|` be represented by a quasi-compact morphism from the
@@ -70,25 +72,25 @@ theorem
         IsQuasiCompactFieldValuedPoint B S hS 𝒳.val p) :
     ∃ (𝒰 : AlgebraicStacks.{u, w} B S hS) (f : 𝒰 ⟶ 𝒳) (v : AlgebraicStacks.points B S hS 𝒰)
       (G : Stacks.Groupoids.GroupoidScheme S) (hU : B.Contains G.objects.left)
-      (hR : B.Contains G.arrows.left) (hP : B.Contains (pullback G.source G.target).left),
+      (hR : B.Contains G.arrows.left) (hP : B.Contains (Limits.pullback G.source G.target).left),
       AlgebraicStacks.pointsMap B S hS f v = x ∧
       (∃ P : ObjectProperty 𝒰.val.val.obj, IsResidualGerbeAt B S hS 𝒰 v P) ∧
       (∃ Q : ObjectProperty 𝒳.val.val.obj, IsResidualGerbeAt B S hS 𝒳 x Q) ∧
       (∀ (P : ObjectProperty 𝒰.val.val.obj) (Q : ObjectProperty 𝒳.val.val.obj)
         (hv : IsResidualGerbeAt B S hS 𝒰 v P)
         (hx : IsResidualGerbeAt B S hS 𝒳 (AlgebraicStacks.pointsMap B S hS f v) Q),
-        Nonempty (Functor.IsEquivalenceOver
+        Nonempty (CategoryTheory.Functor.IsEquivalenceOver
           (fullSubcategoryAlgebraicStack 𝒰 P hv.2.choose).val.val.p
           (fullSubcategoryAlgebraicStack 𝒳 Q hx.2.choose).val.val.p
-          (CatFiberedInGroupoids.homFunctor
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor
             (residualGerbeMap B S hS f hv.2.choose hx.2.choose
               (map_mem_of_isResidualGerbeAt B S hS f v _ rfl hv hx)).hom))) ∧
       IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧
       IsEtale B S hS f ∧
-      IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
+      AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
       AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.IsFinite G.target.left ∧
-      Flat G.source.left ∧ Flat G.target.left ∧
-      LocallyOfFinitePresentation G.source.left ∧ LocallyOfFinitePresentation G.target.left ∧
+      AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.Flat G.target.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) :=
   exists_etale_affineGroupoid_neighborhood_residualGerbe_of_localStructure B S hS hZ hLS
@@ -99,3 +101,4 @@ theorem
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

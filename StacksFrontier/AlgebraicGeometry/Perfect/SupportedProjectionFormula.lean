@@ -47,7 +47,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula (projectionFormulaMap)
 open Stacks.Cohomology.ProjectionFormulaPerfect (projectionFormulaTransformation)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
-open ExtensionByZeroModules (jStar)
+open _root_.Stacks.ExtensionByZeroModules (jStar)
 
 universe u
 

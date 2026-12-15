@@ -35,6 +35,7 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * `exists_cohomologyTensorDirectImage_iso`: Stacks 0A1M.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -51,20 +52,21 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 section Comparison
 
-variable (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
+variable (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
   (hfqs : IsQuasiSeparated B S hS f.hom) (hY : IsNoetherian B S hS hTop Y.obj)
   (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
   (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E)
@@ -201,7 +203,7 @@ theorem tensorDirectImageShiftedNatTrans_delta
             (shiftFunctorAdd' _ 1 i j h).inv.app
               ((tensorCoefficientFunctor B S hS f E G).obj M₁)) := by
   rw [tensorDirectImageShiftedNatTrans_app, tensorDirectImageShiftedNatTrans_app]
-  exact Functor.shiftedNatTrans_delta_aux _ _ _ _ _ a i j h
+  exact CategoryTheory.Functor.shiftedNatTrans_delta_aux _ _ _ _ _ a i j h
 
 
 section Cohomology
@@ -284,7 +286,7 @@ theorem cohomologyTensorDirectImageComplexNatTrans_app (i : ℤ)
 /-- A quasi-coherent module placed in degree `0` lies in `D_QCoh`. -/
 theorem qcohDerived_Q_single_of_isQuasicoherentOnSite
     (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     QcohDerived B S hS Y (DerivedCategory.Q.obj
       ((HomologicalComplex.single (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
         (ComplexShape.up ℤ) 0).obj F)) := by
@@ -301,7 +303,7 @@ include hG in
 placed in degree `0`. -/
 theorem isIso_cohomologyTensorDirectImageComplexNatTrans_app_single (i : ℤ)
     (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((cohomologyTensorDirectImageComplexNatTrans B S hS hTop f hf hfqs hY E hE G hG i).app
       ((HomologicalComplex.single (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
         (ComplexShape.up ℤ) 0).obj F)) := by
@@ -612,7 +614,7 @@ include hG in
 /-- `cohomologyTensorDirectImageNatTrans` is an isomorphism at every quasi-coherent `ℱ`. -/
 theorem isIso_cohomologyTensorDirectImageNatTrans_app (i : ℤ)
     (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((cohomologyTensorDirectImageNatTrans B S hS hTop f hf hfqs hY E hE G hG i).app F) := by
   have h := isIso_cohomologyTensorDirectImageComplexNatTrans_app_single B S hS hTop f hf hfqs hY
     E hE G hG i F hF
@@ -738,7 +740,7 @@ theorem exists_cohomologyTensorDirectImage_iso :
     ∃ η : ∀ i : ℤ, cohomologyTensorDirectImage B S hS f E G i ⟶
         cohomologyTensorPullbackComplex B S hS f E G i,
       (∀ (i : ℤ) (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)),
-        F.IsQuasicoherentOnSite → IsIso ((η i).app F)) ∧
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsIso ((η i).app F)) ∧
       ∀ {T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))}
         (hT : T.ShortExact) (i j : ℤ) (h : i + 1 = j),
         (forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
@@ -780,3 +782,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

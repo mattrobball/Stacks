@@ -140,7 +140,7 @@ one should be deleted rather than kept beside it.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.ProperSupportPerfection
 
@@ -210,9 +210,9 @@ amplitude is inherited by the restriction to an open subspace
 the same propositions and the tree carries both comparisons. -/
 theorem isPerfect_of_isPseudoCoherent_of_hasFiniteTorDimension
     (E : DerivedCategory (OXMod.{u, u} Y))
-    (hpc : RingedSpace.IsPseudoCoherent (X := Y) E)
+    (hpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y) E)
     (htor : Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension Y E) :
-    RingedSpace.IsPerfect (X := Y) E :=
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := Y) E :=
   (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace E).1
     (Stacks.Cohomology.TorAmplitude.isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension
       E ((Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent' E).2 hpc)
@@ -236,12 +236,12 @@ supremum and [Stacks, Tag 0CYR] applies to it in the form
 `AlgebraicGeometry.isProperOver_iSup`. -/
 theorem exists_isProperOver_of_eventually_empty (s : ℤ → Set X) (a b : ℤ)
     (hvanish : ∀ i : ℤ, i ∉ Set.Icc a b → s i = ∅)
-    (hmem : ∀ i : ℤ, ∃ Z : Closeds X, IsProperOver f Z ∧ s i ⊆ (Z : Set X)) :
-    ∃ T : Closeds X, IsProperOver f T ∧ ∀ i : ℤ, s i ⊆ (T : Set X) := by
+    (hmem : ∀ i : ℤ, ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧ s i ⊆ (Z : Set X)) :
+    ∃ T : Closeds X, AlgebraicGeometry.IsProperOver f T ∧ ∀ i : ℤ, s i ⊆ (T : Set X) := by
   classical
   choose Z hZproper hZsub using hmem
   have hfin : Finite (Set.Icc a b : Set ℤ) := (Set.finite_Icc a b).to_subtype
-  refine ⟨⨆ j : (Set.Icc a b : Set ℤ), Z j, isProperOver_iSup f _ fun j => hZproper j, fun i => ?_⟩
+  refine ⟨⨆ j : (Set.Icc a b : Set ℤ), Z j, AlgebraicGeometry.isProperOver_iSup f _ fun j => hZproper j, fun i => ?_⟩
   by_cases hi : i ∈ Set.Icc a b
   · exact (hZsub i).trans
       (SetLike.coe_subset_coe.mpr (le_iSup (fun j : (Set.Icc a b : Set ℤ) => Z j) ⟨i, hi⟩))
@@ -263,11 +263,11 @@ properness of the support itself; the two agree, and the containment form is wha
 theorem exists_isProperOver_supp_homology
     (hbounded : ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
       Limits.IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))
-    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, IsProperOver f Z ∧
+    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧
       SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆
         (Z : Set X)) :
-    ∃ T : Closeds X, IsProperOver f T ∧ ∀ i : ℤ,
+    ∃ T : Closeds X, AlgebraicGeometry.IsProperOver f T ∧ ∀ i : ℤ,
       SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆
         (T : Set X) := by
@@ -282,8 +282,8 @@ def SuppHomologySubset (T : Closeds X) : Prop :=
   ∀ i : ℤ, SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆ (T : Set X)
 
-variable (D : RingedSpace.CertifiedDerivedSheafTensoring
-    (RingedSpace.inverseImage S.toRingedSpace f.base))
+variable (D : AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+    (AlgebraicGeometry.RingedSpace.inverseImage S.toRingedSpace f.base))
 
 /-- **The conclusion of [Stacks, Tag 08EV] at the `StrictlyPerfect.OXMod` spelling, granted two
 residues.**  Let `S` be a locally Noetherian scheme and `f : X ⟶ S` a morphism locally of finite
@@ -312,22 +312,22 @@ theorem isPerfect_derivedPushforward_of_properSupport [IsLocallyNoetherian S]
     (hbounded : ∃ a b : ℤ, ∀ i : ℤ, i ∉ Set.Icc a b →
       Limits.IsZero ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))
     (hcoherent : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K).IsCoherent)
-    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, IsProperOver f Z ∧
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K)))
+    (hproperSupport : ∀ i : ℤ, ∃ Z : Closeds X, AlgebraicGeometry.IsProperOver f Z ∧
       SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K) ⊆
         (Z : Set X))
-    (hTor : D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj K))
-    (hpushforwardCoherence : ∀ T : Closeds X, IsProperOver f T → SuppHomologySubset K T →
+    (hTor : D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj K))
+    (hpushforwardCoherence : ∀ T : Closeds X, AlgebraicGeometry.IsProperOver f T → SuppHomologySubset K T →
       (∀ i : ℤ,
-        ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K).IsCoherent) →
-      RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
+        (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj K))) →
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
         ((derivedPushforwardOX f).obj K))
-    (hpushforwardTorDimension : ∀ T : Closeds X, IsProperOver f T → SuppHomologySubset K T →
-      D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f).obj K) →
+    (hpushforwardTorDimension : ∀ T : Closeds X, AlgebraicGeometry.IsProperOver f T → SuppHomologySubset K T →
+      D.HasFiniteTorDimension ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f).obj K) →
       Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension S.toRingedSpace
         ((derivedPushforwardOX f).obj K)) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj K) := by
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace) ((derivedPushforwardOX f).obj K) := by
   obtain ⟨T, hTproper, hTsupp⟩ := exists_isProperOver_supp_homology f K hbounded hproperSupport
   exact isPerfect_of_isPseudoCoherent_of_hasFiniteTorDimension _
     (hpushforwardCoherence T hTproper hTsupp hcoherent)

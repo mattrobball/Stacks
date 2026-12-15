@@ -70,31 +70,31 @@ include hA hB hC in
 /-- **`deg([Δ] · [Δ]) = ∫_X Δ^*γ([Δ])`.** By Stacks 0FHR on `X × X`, axiom (C)(c), and
 `γ([Δ]) = Δ_*1` (Stacks 0FHG) with the trace equation of the pushforward. -/
 theorem codimensionDegree_diag_mul_diag_eq_traceProj :
-    ((codimensionDegree (prod X X) (d + d)
-        (codimensionIntersectionProduct k (prod X X).obj.hom d d
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) : ℤ) : F) =
+    ((codimensionDegree (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d)
+        (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom d d
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) : ℤ) : F) =
       W.traceProj X d hX (W.pull (diag X)
-        (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) : W.H (prod X X))) := by
+        (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X))) := by
   set hP := isNonemptyEquidimensional_prod hX hX
   have h0 := trace_cycleClass_eq_codimensionDegree hA hB hC hP
-    (codimensionIntersectionProduct k (prod X X).obj.hom d d
-      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d))
+    (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom d d
+      (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+      (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d))
   rw [← h0]
-  have hm := hC.mul (prod X X) d d (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-    (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-  change W.trace (prod X X) (d + d) hP (W.cycleClass (prod X X) ((d : ℤ) + d) _) = _
+  have hm := hC.mul (WeilCohomology.SmoothProjectiveScheme.prod X X) d d (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+    (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+  change W.trace (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d) hP (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) ((d : ℤ) + d) _) = _
   rw [hm, trace_eq_traceProj]
-  change W.traceProj (prod X X) (d + d) hP
-    (W.twCoord (prod X X) (2 * ((d : ℤ) + d)) ((d : ℤ) + d) _ : W.H (prod X X)) = _
+  change W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d) hP
+    (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * ((d : ℤ) + d)) ((d : ℤ) + d) _ : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) = _
   rw [twCoord_cupTw, coe_cup]
   -- `γ([Δ]) = Δ_*1`, so `γ([Δ])` represents the trace pairing through the diagonal
   have hγ := W.cycleClass_diagonal_eq_pushforward_one hA hB hC hX hP
   have hG := traceProj_pull_diag hA.perfectPairing hX
-    (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d))).property
+    (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d
+      (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d))).property
   rw [hG, hγ]
 
 end Trace
@@ -168,15 +168,15 @@ the coordinates of the twists. -/
 def diagonalKunnethPreimage (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) :
     W.H X ⊗[F] W.H X :=
   (LinearEquiv.ofBijective (W.kunnethMap X X) (hB.kunnethIsomorphism X X)).symm
-    (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) : W.H (prod X X))
+    (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d
+      (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X))
 
 omit [CharZero F] in
 /-- The Künneth image of `x` is `γ([Δ])`. -/
 theorem kunnethMap_diagonalKunnethPreimage :
     W.kunnethMap X X (diagonalKunnethPreimage hB X d) =
-      (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-        (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) : W.H (prod X X)) :=
+      (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d
+        (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) :=
   (LinearEquiv.ofBijective (W.kunnethMap X X) (hB.kunnethIsomorphism X X)).apply_symm_apply _
 
 omit [CharZero F] in
@@ -222,8 +222,8 @@ open scoped Classical in
 theorem traceProj_pull_diag_eq_finsum :
     (Function.support fun i : ℤ ↦ (i.negOnePow : ℤ) * (Module.finrank F (W.grade X i) : ℤ)).Finite ∧
     W.traceProj X d hX (W.pull (diag X)
-        (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) : W.H (prod X X))) =
+        (W.twCoord (WeilCohomology.SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d (W.cycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X))) =
       ((∑ᶠ i : ℤ, (i.negOnePow : ℤ) * (Module.finrank F (W.grade X i) : ℤ) : ℤ) : F) := by
   set x := diagonalKunnethPreimage hB X d
   set f : ℤ → ℤ := fun i ↦ (i.negOnePow : ℤ) * (Module.finrank F (W.grade X i) : ℤ) with hf
@@ -307,14 +307,14 @@ which equals deg(c_d(T_{X/k}) ∩ [X]) for the tangent sheaf T_{X/k} = Hom(Ω_{X
 theorem finsum_negOnePow_finrank_eq_codimensionDegree_diag_mul_diag :
     (Function.support fun i : ℤ ↦ (i.negOnePow : ℤ) * (Module.finrank F (W.grade X i) : ℤ)).Finite ∧
     (∑ᶠ i : ℤ, (i.negOnePow : ℤ) * (Module.finrank F (W.grade X i) : ℤ)) =
-      codimensionDegree (prod X X) (d + d)
-        (codimensionIntersectionProduct k (prod X X).obj.hom d d
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) ∧
-    codimensionDegree (prod X X) (d + d)
-        (codimensionIntersectionProduct k (prod X X).obj.hom d d
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)
-          (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d)) =
+      codimensionDegree (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d)
+        (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom d d
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) ∧
+    codimensionDegree (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d)
+        (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom d d
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)
+          (closedSubschemeClass (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (diag X).hom.left d)) =
       zeroDegree k X.obj.hom (sub_self _)
         (chowCohomologyCap (fieldChowSituation k) (gysinSystemOfInvertible _) X.obj.hom d
           (totalChernOfFiniteLocallyFree (fieldChowSituation k) X.obj.hom (tangentSheaf X) d) d

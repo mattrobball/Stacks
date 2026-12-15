@@ -24,6 +24,7 @@ hypothesis extends to pseudo-coherent `E` (Stacks 0CWH), and Stacks 0CTT applies
   for every perfect `E`, then `K` is pseudo-coherent relative to `A`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -35,7 +36,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading)
 open AlgebraicGeometry.Space.DerivedChow
 
@@ -44,20 +45,21 @@ universe u
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   SmallEtale.instHasSheafifyOver SmallEtale.instWEqualsLocallyBijectiveOver
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- Let `X` be an algebraic space separated and of finite presentation over `A` and
 `K ∈ D_QCoh(𝒪_X)` with `RΓ(X, E ⊗^𝐋 K)` pseudo-coherent over `A` for every perfect `E`. Then `K`
 is pseudo-coherent relative to `A`. -/
 @[stacks 0GFJ]
 theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor_perfect
-    {X : AlgebraicSpaces B (Spec (CommRingCat.of A)) hA}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of A)) hA}
     (hsep : IsSeparated B _ hA (toBase B _ hA X).hom)
     (hfp : IsFinitePresentation B _ hA (toBase B _ hA X).hom)
     (K : DerivedCategory (Modules.{u, u} B _ hA X.obj X.property)) (hK : QcohDerived B _ hA X K)
@@ -70,7 +72,7 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor_pe
     IsRelativelyPseudoCoherent B _ hA X.obj X.property (toBase B _ hA X).hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hfp.1) ⟨K, hK⟩ := by
   obtain ⟨hYqc, hYqs⟩ := isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_yoneda_of_isAffine
-    (B := B) (S := Spec (CommRingCat.of A)) (hS := hA) (U := baseSiteObj B _ hA)
+    (B := B) (S := AlgebraicGeometry.Spec (CommRingCat.of A)) (hS := hA) (U := baseSiteObj B _ hA)
   obtain ⟨hqc, hqs⟩ := qcqs_of_isFinitePresentation B _ hA B.contains_terminal X.property
     (isAlgebraicSpace_yoneda B _ hA _) hYqc hYqs hfp
   obtain ⟨G, hG, hgen⟩ := exists_isPerfect_generator X hqc hqs
@@ -89,3 +91,4 @@ theorem isRelativelyPseudoCoherent_of_isPseudoCoherent_derivedSections_tensor_pe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

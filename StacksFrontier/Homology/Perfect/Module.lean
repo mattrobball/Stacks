@@ -47,7 +47,8 @@ convention; it is canonically isomorphic to the Stacks Project's `M ⊗_A B`.
 * [Stacks Project, Tag 066X](https://stacks.math.columbia.edu/tag/066X)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 open scoped TensorProduct
 
@@ -300,3 +301,4 @@ theorem isPerfectModule_tensorProduct_of_flat
   · exact fun i hi => G.map_isZero (hzero i hi)
 
 end StacksDraft.Perfect
+end Stacks

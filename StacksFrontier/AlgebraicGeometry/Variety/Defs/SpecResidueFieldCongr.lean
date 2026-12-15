@@ -17,23 +17,26 @@ equality of points.
   commutes with `AlgebraicGeometry.Scheme.residueFieldCongr`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transporting the residue field of a point of the spectrum of a field along an equality of
 points is compatible with the canonical identification with that field. -/
 public lemma spec_residueFieldEquiv_congr (k : Type u) [Field k]
-    (x y : Spec (.of k)) [x.asIdeal.IsPrime] [y.asIdeal.IsPrime] (h : x = y) (z : k) :
-    (Scheme.residueFieldCongr h).hom
-        ((Scheme.Spec.residueFieldIso (.of k) x).symm.commRingCatIsoToRingEquiv
+    (x y : AlgebraicGeometry.Spec (.of k)) [x.asIdeal.IsPrime] [y.asIdeal.IsPrime] (h : x = y) (z : k) :
+    (AlgebraicGeometry.Scheme.residueFieldCongr h).hom
+        ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) x).symm.commRingCatIsoToRingEquiv
           (x.asIdeal.algEquivResidueFieldOfField.toRingEquiv z)) =
-      (Scheme.Spec.residueFieldIso (.of k) y).symm.commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) y).symm.commRingCatIsoToRingEquiv
         (y.asIdeal.algEquivResidueFieldOfField.toRingEquiv z) := by
   cases h; rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

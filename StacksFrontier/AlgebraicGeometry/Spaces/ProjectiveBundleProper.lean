@@ -68,42 +68,42 @@ end Stacks.RelativeProj
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
-  (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (E : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) [hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E)]
+  (hfree : Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The chart presentation of the projection of the projective bundle**, at the presenting
 chart `U` of `X`: the base change of `π` along `U ⟶ X` is the relative `Proj` of the symmetric
 algebra of `ℰ|_U`. -/
-def projectiveBundleRelativeProjChart :
-    RelativeProjChart B S hS (projectiveBundleProj E hfree).hom
+def _root_.Stacks.AlgebraicGeometry.Space.projectiveBundleRelativeProjChart :
+    Stacks.AlgebraicGeometry.Space.RelativeProjChart B S hS (Stacks.AlgebraicGeometry.Space.projectiveBundleProj E hfree).hom
       (Stacks.RelativeProj.symmetricSituationOfQuasicoherent
-        (chartScheme (presentationChart (projectiveBundlePresentation X)))
-        (chartBundleModule E (presentationChart (projectiveBundlePresentation X)))) where
-  chart := (SmallEtale.toOver B S hS X.obj).obj (presentationChart (projectiveBundlePresentation X))
-  chartHom := (presentationChart (projectiveBundlePresentation X)).obj.hom
-  chartHom_etale := (presentationChart (projectiveBundlePresentation X)).property
-  chartHom_surjective := surjective_projectiveBundlePresentation X
+        (Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)))
+        (Stacks.AlgebraicGeometry.Space.chartBundleModule E (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)))) where
+  chart := (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))
+  chartHom := (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)).obj.hom
+  chartHom_etale := (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X)).property
+  chartHom_surjective := Stacks.AlgebraicGeometry.Space.surjective_projectiveBundlePresentation X
   baseIso := Iso.refl _
-  proj := (projectiveBundleChartFamily E hfree).site
-    (presentationChart (projectiveBundlePresentation X))
-  projHom := (projectiveBundleChartFamily E hfree).siteToChart
-    (presentationChart (projectiveBundlePresentation X))
+  proj := (Stacks.AlgebraicGeometry.Space.projectiveBundleChartFamily E hfree).site
+    (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))
+  projHom := (Stacks.AlgebraicGeometry.Space.projectiveBundleChartFamily E hfree).siteToChart
+    (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))
   projIso := Iso.refl _
   projHom_comp := (Category.comp_id _).trans (Category.id_comp _).symm
-  projToSpace := projectiveBundleChart E hfree
-  isPullback := isPullback_projectiveBundleProj E hfree
+  projToSpace := Stacks.AlgebraicGeometry.Space.projectiveBundleChart E hfree
+  isPullback := Stacks.AlgebraicGeometry.Space.isPullback_projectiveBundleProj E hfree
 
 /-- **The projection `π : 𝐏(ℰ) ⟶ X` of the projective bundle of a finite locally free module is
 proper.** -/
-theorem isProper_projectiveBundleProj :
-    IsProper B S hS (projectiveBundleProj E hfree).hom := by
-  have := isFiniteLocallyFree_chartBundleModule E hfree
-    (presentationChart (projectiveBundlePresentation X))
-  have : (chartBundleModule E (presentationChart (projectiveBundlePresentation X))).IsFiniteType :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_projectiveBundleProj :
+    Stacks.AlgebraicGeometry.Space.IsProper B S hS (Stacks.AlgebraicGeometry.Space.projectiveBundleProj E hfree).hom := by
+  have := Stacks.AlgebraicGeometry.Space.isFiniteLocallyFree_chartBundleModule E hfree
+    (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))
+  have : (Stacks.AlgebraicGeometry.Space.chartBundleModule E (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.projectiveBundlePresentation X))).IsFiniteType :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree _
-  exact isProper_relativeProj B S hS (projectiveBundle E hfree).property X.property _
-    (projectiveBundleRelativeProjChart E hfree)
+  exact Stacks.AlgebraicGeometry.Space.isProper_relativeProj B S hS (Stacks.AlgebraicGeometry.Space.projectiveBundle E hfree).property X.property _
+    (Stacks.AlgebraicGeometry.Space.projectiveBundleRelativeProjChart E hfree)
     (Stacks.RelativeProj.isDegreeZeroFiniteType_symmetricSituationOfQuasicoherent _ _)
     (Stacks.RelativeProj.isFiniteTypeOverDegreeZero_symmetricSituationOfQuasicoherent _ _)
 

@@ -67,10 +67,11 @@ on the unconditional `AlgebraicGeometry.pseudoCoherent_tfae_three`, and
 * [The Stacks Project, Lemma 36.61.8 (09VF)](https://stacks.math.columbia.edu/tag/09VF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -78,7 +79,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The content of Stacks 09VF and Stacks 09UJ at the structure sheaf: for `f` locally of finite
 type, relative `m`-pseudo-coherence of `𝒪_X` over `S` in the sense of Stacks 09UI holds exactly
@@ -88,11 +89,11 @@ when, for every compatible pair of affine opens `U ⊆ f ⁻¹ᵁ V`, the ring `
 This is the hypothesis of the results below; it is stated as an abbreviation so that they and
 its proof agree on its shape. It is proved, with no hypotheses, as
 `AlgebraicGeometry.relativeStructureSheafComparison`. -/
-public abbrev RelativeStructureSheafComparison {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∀ (hft : LocallyOfFiniteType f) (m : ℤ),
+public abbrev RelativeStructureSheafComparison {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
+  ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ),
     letI := hft
     Scheme.Hom.IsModulePseudoCoherentFrom f (SheafOfModules.unit X.ringCatSheaf) m ↔
-      ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+      ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
         (e : U ≤ f ⁻¹ᵁ V),
         letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
         letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -113,7 +114,7 @@ of the definition of a pseudo-coherent ring map performed in
 public theorem pseudoCoherent_iff_isModulePseudoCoherent_of_relativeComparison
     (hcomp : RelativeStructureSheafComparison f) :
     PseudoCoherent f ↔
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf) := by
   rw [pseudoCoherent_iff_locallyOfFiniteType_and_relative]
@@ -144,23 +145,23 @@ public theorem pseudoCoherent_tfae_of_relativeComparison
     List.TFAE [
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ (V j)),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i, pseudoCoherentOn (V j) (U i)
                 ((le_iSup U i).trans hU.le),
-      ∀ (U : X.Opens), IsAffineOpen U →
-        ∀ (V : S.Opens), IsAffineOpen V →
+      ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+        ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
           ∀ (h : U ≤ f ⁻¹ᵁ V), pseudoCoherentOn V U h,
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf)] := by
   intro pseudoCoherentOn
-  have h23 : (∀ (U : X.Opens), IsAffineOpen U →
-      ∀ (V : S.Opens), IsAffineOpen V →
+  have h23 : (∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U →
+      ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
         ∀ (h : U ≤ f ⁻¹ᵁ V), pseudoCoherentOn V U h) ↔
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         let := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf) := by
     rw [← pseudoCoherent_iff_isModulePseudoCoherent_of_relativeComparison f hcomp,
@@ -173,3 +174,4 @@ public theorem pseudoCoherent_tfae_of_relativeComparison
 end AlgebraicGeometry
 
 end
+end Stacks

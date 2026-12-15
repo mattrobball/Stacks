@@ -58,9 +58,10 @@ The dominating valuation subring is Mathlib's `LocalSubring.exists_le_valuationS
 * [Stacks Project, Tag 0BSQ](https://stacks.math.columbia.edu/tag/0BSQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing Polynomial
+open IsLocalRing _root_.Polynomial
 
 /-- A normal local domain whose fraction field is algebraically closed has algebraically closed
 residue field: a monic polynomial over the residue field lifts to a monic polynomial over the
@@ -128,3 +129,4 @@ theorem IsLocalRing.exists_factor_valuationRing_strictlyHenselian
     IsLocalRing.isAlgClosed_residueField_of_isIntegrallyClosed A K⟩
 
 end
+end Stacks

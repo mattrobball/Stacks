@@ -69,25 +69,27 @@ the curve files already rely on.
 * [Stacks Project, Tag 01VZ](https://stacks.math.columbia.edu/tag/01VZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04L1.** A variety over a field is projective when its structure
 morphism to the spectrum of the field is H-projective, equivalently projective. -/
 @[stacks 04L1 "projective_variety"]
-class IsProjectiveVariety (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop extends IsVariety k f where
+class IsProjectiveVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop extends IsVariety k f where
   /-- The structure morphism of a projective variety is H-projective. -/
   isProjective : IsProjectiveMorphism f
 
 /-- A projective variety is exactly a variety whose structure morphism is H-projective. -/
-theorem isProjectiveVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem isProjectiveVariety_iff (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsProjectiveVariety k f ↔ IsVariety k f ∧ IsProjectiveMorphism f :=
   ⟨fun h => ⟨h.toIsVariety, h.isProjective⟩,
     fun ⟨hv, hp⟩ => { toIsVariety := hv, isProjective := hp }⟩
@@ -96,8 +98,8 @@ theorem isProjectiveVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
 variety, being a projective variety is equivalent to H-projectivity of its structure morphism,
 that is, to `X` being isomorphic over `k` to a closed subscheme of `ℙⁿ_k` for some `n`. -/
 @[simp, stacks 04L1 "projective_variety_closed_subscheme"]
-theorem isProjectiveVariety_iff_isProjectiveMorphism (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
+theorem isProjectiveVariety_iff_isProjectiveMorphism (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
     IsProjectiveVariety k f ↔ IsProjectiveMorphism f := by
   rw [isProjectiveVariety_iff]; exact and_iff_right inferInstance
 
@@ -109,20 +111,20 @@ The source defines the notion by projectivity of the structure morphism and obse
 some `n`, which is the H-projectivity carried by the class. The two agree over the affine base
 `Spec k` by `AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine`. -/
 @[stacks 04L1 "projective_variety_2"]
-theorem isProjectiveVariety_iff_isProjective' (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem isProjectiveVariety_iff_isProjective' (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsProjectiveVariety k f ↔ IsVariety k f ∧ IsProjective f := by
   rw [isProjectiveVariety_iff, isProjective_iff_isProjectiveMorphism_of_isAffine]
 
 /-- For a variety, being a projective variety is equivalent to projectivity of its structure
 morphism. -/
-theorem isProjectiveVariety_iff_isProjective (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
+theorem isProjectiveVariety_iff_isProjective (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
     IsProjectiveVariety k f ↔ IsProjective f := by
   rw [isProjectiveVariety_iff_isProjective']; exact and_iff_right inferInstance
 
 /-- A projective variety is proper, since an H-projective morphism is proper. -/
-instance (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+instance (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [h : IsProjectiveVariety k f] : IsProperVariety k f := by
   have := h.toIsVariety
   have := isProper_of_isProjectiveMorphism f h.isProjective
@@ -131,15 +133,15 @@ instance (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- **Stacks Project, Tag 04L1.** A variety over a field is quasi-projective when its structure
 morphism to the spectrum of the field is quasi-projective. -/
 @[stacks 04L1 "quasi_projective_variety"]
-class IsQuasiProjectiveVariety (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop extends IsVariety k f where
+class IsQuasiProjectiveVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop extends IsVariety k f where
   /-- The structure morphism of a quasi-projective variety is quasi-projective. -/
   isQuasiProjective : IsQuasiProjective f
 
 /-- A quasi-projective variety is exactly a variety whose structure morphism is
 quasi-projective. -/
-theorem isQuasiProjectiveVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem isQuasiProjectiveVariety_iff (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsQuasiProjectiveVariety k f ↔ IsVariety k f ∧ IsQuasiProjective f :=
   ⟨fun h => ⟨h.toIsVariety, h.isQuasiProjective⟩,
     fun ⟨hv, hq⟩ => { toIsVariety := hv, isQuasiProjective := hq }⟩
@@ -147,8 +149,8 @@ theorem isQuasiProjectiveVariety_iff (k : Type u) [Field k] {X : Scheme.{u}}
 /-- For a variety, being a quasi-projective variety is equivalent to quasi-projectivity of its
 structure morphism. -/
 @[simp]
-theorem isQuasiProjectiveVariety_iff_isQuasiProjective (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] :
+theorem isQuasiProjectiveVariety_iff_isQuasiProjective (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k f] :
     IsQuasiProjectiveVariety k f ↔ IsQuasiProjective f := by
   rw [isQuasiProjectiveVariety_iff]; exact and_iff_right inferInstance
 
@@ -159,8 +161,8 @@ whose structure morphism is H-quasi-projective, that is, admits a quasi-compact 
 This is the identification the source records by citing [Stacks, Tag 01VZ]; over the affine base
 `Spec k` it is `AlgebraicGeometry.isQuasiProjective_iff_isHQuasiProjective_of_isAffine`. -/
 @[stacks 04L1 "quasi_projective_variety_locally_closed_subscheme"]
-theorem isQuasiProjectiveVariety_iff_isHQuasiProjective (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) :
+theorem isQuasiProjectiveVariety_iff_isHQuasiProjective (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsQuasiProjectiveVariety k f ↔ IsVariety k f ∧ IsHQuasiProjective f := by
   rw [isQuasiProjectiveVariety_iff, isQuasiProjective_iff_isHQuasiProjective_of_isAffine]
 
@@ -168,8 +170,8 @@ theorem isQuasiProjectiveVariety_iff_isHQuasiProjective (k : Type u) [Field k] {
 quasi-compact immersion into `ℙⁿ_k`.
 
 This is deliberately not an instance; see the implementation notes. -/
-theorem IsProjectiveVariety.isQuasiProjectiveVariety (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [h : IsProjectiveVariety k f] : IsQuasiProjectiveVariety k f where
+theorem IsProjectiveVariety.isQuasiProjectiveVariety (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [h : IsProjectiveVariety k f] : IsQuasiProjectiveVariety k f where
   __ := h.toIsVariety
   isQuasiProjective := Stacks.HProjective.isQuasiProjective_of_isHQuasiProjective f
     h.isProjective.isHQuasiProjective
@@ -177,3 +179,4 @@ theorem IsProjectiveVariety.isQuasiProjectiveVariety (k : Type u) [Field k] {X :
 end AlgebraicGeometry
 
 end
+end Stacks

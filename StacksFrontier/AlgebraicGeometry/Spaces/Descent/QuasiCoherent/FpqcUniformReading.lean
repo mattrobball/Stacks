@@ -55,15 +55,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03MR](https://stacks.math.columbia.edu/tag/03MR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Propagate
 
@@ -195,7 +197,7 @@ theorem mapIso_eq_unreadIso_readN_member {Zk : AlgebraicSpaces B S hS} (ck : Zk 
     (modulePullback B S hS r).mapIso ((modulePullback B S hS q).mapIso Φ) =
       (modulePullback B S hS r).mapIso (unreadIso B S hS N c₁ c₂ q xx yy hqx hqy
         (readN B S hS W w ρ D N ε i j α β xx yy hax hby v hv₁ hv₂)) := by
-  refine Iso.cancel_conj
+  refine CategoryTheory.Iso.cancel_conj
     (pullbackComparison B S hS r q (r ≫ q) rfl ((modulePullback B S hS c₁).obj N))
     (pullbackComparison B S hS r q (r ≫ q) rfl ((modulePullback B S hS c₂).obj N)).symm ?_
   rw [modulePullback_mapIso_mapIso B S hS r q (r ≫ q) rfl Φ,
@@ -223,7 +225,7 @@ The two-leg covering of `A` is `…exists_isFpqcCovering_legPair`, the gluing is
 `…exists_isFpqcCovering_leg`, the two readings being identified there and the faithfulness half
 of Stacks 04W8 carrying that back. -/
 theorem exists_mapIso_eq_unreadIso_readN (hw : IsFpqcCovering B S hS fun i => (w i).hom)
-    (hN : N.IsQuasicoherentOnSite) (hc : c₁ ≫ ρ = c₂ ≫ ρ) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hc : c₁ ≫ ρ = c₂ ≫ ρ) :
     ∃ Φ : (modulePullback B S hS c₁).obj N ≅ (modulePullback B S hS c₂).obj N,
       ∀ (T : AlgebraicSpaces B S hS) (q : T ⟶ A) (i j : I) (α : T ⟶ W i) (β : T ⟶ W j)
         (xx yy : T ⟶ R) (hqx : q ≫ c₁ = xx) (hqy : q ≫ c₂ = yy) (hax : α ≫ w i = xx)
@@ -258,3 +260,4 @@ end Uniform
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

@@ -371,7 +371,7 @@ end Sheafification
 
 section PresheafTensor
 
-open MonoidalCategory PresheafOfModules
+open MonoidalCategory _root_.PresheafOfModules
 
 variable (F : C ⥤ D) (O : Dᵒᵖ ⥤ CommRingCat.{w})
   (M N : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
@@ -616,7 +616,7 @@ end PresheafTensor
 
 section SheafTensor
 
-open MonoidalCategory PresheafOfModules CategoryTheory.Sheaf
+open MonoidalCategory _root_.PresheafOfModules _root_.CategoryTheory.Sheaf
 
 variable (F : C ⥤ D) [F.IsContinuous J K] (O : Sheaf K CommRingCat.{w})
   [K.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -638,23 +638,23 @@ def sheafTensorRestrictionIso :
         MonoidalCategory.tensor
             (PresheafOfModules.{w} ((F.op ⋙ O.obj) ⋙ forget₂ CommRingCat RingCat)) ⋙
           PresheafOfModules.sheafification.{w}
-            (R := (F.sheafPushforwardContinuous RingCat.{w} J K).obj (toRingCat K O)) (𝟙 _) ≅
+            (R := (F.sheafPushforwardContinuous RingCat.{w} J K).obj (CategoryTheory.Sheaf.toRingCat K O)) (𝟙 _) ≅
       MonoidalCategory.tensor (PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat RingCat)) ⋙
-        PresheafOfModules.sheafification.{w} (𝟙 (toRingCat K O).obj) ⋙
+        PresheafOfModules.sheafification.{w} (𝟙 (CategoryTheory.Sheaf.toRingCat K O).obj) ⋙
           SheafOfModules.pushforward.{w} (F := F) (J := J) (K := K) (𝟙 _) :=
   (Functor.isoWhiskerRight (presheafTensorRestrictionIso F O.obj)
         (PresheafOfModules.sheafification.{w}
-          (R := (F.sheafPushforwardContinuous RingCat.{w} J K).obj (toRingCat K O))
+          (R := (F.sheafPushforwardContinuous RingCat.{w} J K).obj (CategoryTheory.Sheaf.toRingCat K O))
           (𝟙 _))).symm ≪≫
     Functor.isoWhiskerLeft
       (MonoidalCategory.tensor (PresheafOfModules.{w} (O.obj ⋙ forget₂ CommRingCat RingCat)))
-      (sheafificationRestrictionIso F (toRingCat K O))
+      (sheafificationRestrictionIso F (CategoryTheory.Sheaf.toRingCat K O))
 
 end SheafTensor
 
 section SheafRestriction
 
-open MonoidalCategory PresheafOfModules CategoryTheory.Sheaf Stacks.SheafOfModules.Tensor
+open MonoidalCategory _root_.PresheafOfModules _root_.CategoryTheory.Sheaf Stacks.SheafOfModules.Tensor
 
 variable (F : C ⥤ D) [F.IsContinuous J K] [F.IsCocontinuous J K] (O : Sheaf K CommRingCat.{w})
   [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]

@@ -73,7 +73,7 @@ def sectionsComplementCechKerEquiv :
     Γ((Scheme.Modules.restrictFunctor (complementZeroLocus A a).ι).obj
         ((tilde.functor (CommRingCat.of A)).obj M),
       (complementZeroLocus A a).ι ⁻¹ᵁ complementZeroLocus A J) ≃+
-      LinearMap.ker (_root_.Cech.cechD g (M : Type u) 1) :=
+      LinearMap.ker (Cech.cechD g (M : Type u) 1) :=
   ((moduleSectionsCongr M (image_preimage_complementZeroLocus hJ)).trans
     ((complementGlobalSectionsEquiv J M).trans
       (kerCechDOneEquivComplementGlobalSections J M g hg).symm)).toAddEquiv
@@ -111,7 +111,7 @@ naturally in `M`: the passage from integer to natural-number indexing followed b
 of the cycles with the kernel. -/
 def extendedCechCyclesOneIsoKer :
     (extendedCechComplex.{0} g M).cycles 1 ≅
-      ModuleCat.of A (LinearMap.ker (_root_.Cech.cechD g (M : Type u) 1)) :=
+      ModuleCat.of A (LinearMap.ker (Cech.cechD g (M : Type u) 1)) :=
   extendedCechCyclesOneIso.{0} g M ≪≫ cechCyclesOneIsoKer g M
 
 /-- The isomorphism `extendedCechCyclesOneIsoKer` is natural in the module: it intertwines the map

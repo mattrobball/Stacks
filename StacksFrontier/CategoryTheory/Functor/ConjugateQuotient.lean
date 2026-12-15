@@ -51,11 +51,13 @@ compares differ by an isomorphism of its target, which leaves the kernel subobje
 `CategoryTheory.Limits.kernelSubobject_comp_mono`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Limits
 
@@ -64,36 +66,37 @@ variable {C : Type*} [Category* C]
 /-- Postcomposing with a monomorphism that identifies the two targets does not change the
 kernel subobject. -/
 theorem kernelSubobject_eq_of_comp_mono [HasZeroMorphisms C] [HasKernels C] {A Q Q' : C}
-    (p : A ⟶ Q) (p' : A ⟶ Q') (i : Q ⟶ Q') [Mono i] (h : p ≫ i = p') :
+    (p : A ⟶ Q) (p' : A ⟶ Q') (i : Q ⟶ Q') [CategoryTheory.Mono i] (h : p ≫ i = p') :
     kernelSubobject p' = kernelSubobject p := by
   rw [← h, kernelSubobject_comp_mono]
 
 /-- **The kernel of the projection onto the quotient by a subobject is that subobject again.**
 Together with surjectivity of the projection this says that the subobjects of an object list
 its quotients once each. -/
-theorem kernelSubobject_cokernel_π [Abelian C] {A : C} (K : Subobject A) :
+theorem kernelSubobject_cokernel_π [CategoryTheory.Abelian C] {A : C} (K : CategoryTheory.Subobject A) :
     kernelSubobject (cokernel.π K.arrow) = K :=
-  (Subobject.mk_eq_mk_of_comm K.arrow (kernel.ι (cokernel.π K.arrow))
+  (CategoryTheory.Subobject.mk_eq_mk_of_comm K.arrow (kernel.ι (cokernel.π K.arrow))
     (Abelian.isoKernelCokernel K.arrow)
-    (Abelian.isoKernelCokernel_hom_comp K.arrow)).symm.trans (Subobject.mk_arrow K)
+    (Abelian.isoKernelCokernel_hom_comp K.arrow)).symm.trans (CategoryTheory.Subobject.mk_arrow K)
 
 /-- Precomposing the target of a cokernel projection with an epimorphism does not change the
 kernel subobject of its composite with `a`. -/
-private theorem kernelSubobject_comp_cokernel_π_eq_of_epi [Abelian C] {X Y Z W : C} (a : W ⟶ Z)
-    (f : X ⟶ Z) (g : Y ⟶ Z) (ε : X ⟶ Y) [Epi ε] (h : ε ≫ g = f) :
+private theorem kernelSubobject_comp_cokernel_π_eq_of_epi [CategoryTheory.Abelian C] {X Y Z W : C} (a : W ⟶ Z)
+    (f : X ⟶ Z) (g : Y ⟶ Z) (ε : X ⟶ Y) [CategoryTheory.Epi ε] (h : ε ≫ g = f) :
     kernelSubobject (a ≫ cokernel.π g) = kernelSubobject (a ≫ cokernel.π f) := by
   refine kernelSubobject_eq_of_comp_mono _ _
     ((cokernelIsoOfEq h.symm).hom ≫ (cokernelEpiComp g ε).hom) ?_
-  rw [Category.assoc, ← Category.assoc (cokernel.π f), π_comp_cokernelIsoOfEq_hom]
+  rw [CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc (cokernel.π f), π_comp_cokernelIsoOfEq_hom]
   simp
 
 end Limits
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₀ : Type*} {D₁ : Type*} {D₂ : Type*}
   [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
-  [Abelian D₀] [Abelian D₁] [Abelian D₂]
+  [CategoryTheory.Abelian D₀] [CategoryTheory.Abelian D₁] [CategoryTheory.Abelian D₂]
 
 section
 
@@ -102,26 +105,26 @@ variable {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂}
 /-- The projection of `P₂ M` onto the image under `L` of the quotient of `P₁ M` by a subobject
 `K`: the image under `L` of the projection onto the quotient, read through the comparison
 `e : P₂ ≅ P₁ ⋙ L` at its source. -/
-noncomputable def conjQuotientProjection (e : P₂ ≅ P₁ ⋙ L) {M : C} (K : Subobject (P₁.obj M)) :
+noncomputable def conjQuotientProjection (e : P₂ ≅ P₁ ⋙ L) {M : C} (K : CategoryTheory.Subobject (P₁.obj M)) :
     P₂.obj M ⟶ L.obj (cokernel K.arrow) :=
   e.hom.app M ≫ L.map (cokernel.π K.arrow)
 
 /-- The conjugate of a quotient is a quotient: the projection onto it is an epimorphism. -/
 instance epi_conjQuotientProjection (e : P₂ ≅ P₁ ⋙ L) [L.PreservesEpimorphisms] {M : C}
-    (K : Subobject (P₁.obj M)) : Epi (conjQuotientProjection e K) := by
+    (K : CategoryTheory.Subobject (P₁.obj M)) : CategoryTheory.Epi (conjQuotientProjection e K) := by
   rw [conjQuotientProjection]
   infer_instance
 
 /-- **The conjugate of a quotient of `P₁ M` by a comparison `e : P₂ ≅ P₁ ⋙ L`**, recorded by
 its kernel: the subobject of `P₂ M` which is the kernel of
 `CategoryTheory.Functor.conjQuotientProjection`. -/
-noncomputable def conjSubobject (e : P₂ ≅ P₁ ⋙ L) {M : C} (K : Subobject (P₁.obj M)) :
-    Subobject (P₂.obj M) :=
+noncomputable def conjSubobject (e : P₂ ≅ P₁ ⋙ L) {M : C} (K : CategoryTheory.Subobject (P₁.obj M)) :
+    CategoryTheory.Subobject (P₂.obj M) :=
   kernelSubobject (conjQuotientProjection e K)
 
 /-- **The quotient by the conjugate subobject is the image under `L` of the quotient.** -/
 noncomputable def conjSubobjectCokernelIso (e : P₂ ≅ P₁ ⋙ L) [L.PreservesEpimorphisms] {M : C}
-    (K : Subobject (P₁.obj M)) :
+    (K : CategoryTheory.Subobject (P₁.obj M)) :
     cokernel (conjSubobject e K).arrow ≅ L.obj (cokernel K.arrow) :=
   Abelian.cokernelKernelSubobjectIso (conjQuotientProjection e K)
 
@@ -129,7 +132,7 @@ noncomputable def conjSubobjectCokernelIso (e : P₂ ≅ P₁ ⋙ L) [L.Preserve
 image under `L` of the quotient, read through
 `CategoryTheory.Functor.conjSubobjectCokernelIso`. -/
 theorem cokernel_π_comp_conjSubobjectCokernelIso_hom (e : P₂ ≅ P₁ ⋙ L)
-    [L.PreservesEpimorphisms] {M : C} (K : Subobject (P₁.obj M)) :
+    [L.PreservesEpimorphisms] {M : C} (K : CategoryTheory.Subobject (P₁.obj M)) :
     cokernel.π (conjSubobject e K).arrow ≫ (conjSubobjectCokernelIso e K).hom =
       conjQuotientProjection e K := by
   dsimp only [conjSubobjectCokernelIso, conjSubobject]
@@ -151,41 +154,41 @@ The two side conditions are explicit arguments rather than instances: a consumer
 sheaves of modules has to supply them by hand, instance search there failing to match either of
 the two `rfl`-equal spellings of the ambient category. -/
 theorem conjSubobject_eq_mk_of_epi (e : P₂ ≅ P₁ ⋙ L) [PreservesFiniteColimits L] {M : C}
-    (K : Subobject (P₁.obj M)) {I : D₂} (m : I ⟶ P₂.obj M) (hm : Mono m)
-    (ε : L.obj (K : D₁) ⟶ I) (he : Epi ε) (hε : ε ≫ m ≫ e.hom.app M = L.map K.arrow) :
-    conjSubobject e K = @Subobject.mk _ _ _ _ m hm := by
+    (K : CategoryTheory.Subobject (P₁.obj M)) {I : D₂} (m : I ⟶ P₂.obj M) (hm : CategoryTheory.Mono m)
+    (ε : L.obj (K : D₁) ⟶ I) (he : CategoryTheory.Epi ε) (hε : ε ≫ m ≫ e.hom.app M = L.map K.arrow) :
+    conjSubobject e K = @CategoryTheory.Subobject.mk _ _ _ _ m hm := by
   dsimp only [conjSubobject, conjQuotientProjection]
   have h1 : kernelSubobject (e.hom.app M ≫ cokernel.π (L.map K.arrow)) =
       kernelSubobject (e.hom.app M ≫ L.map (cokernel.π K.arrow)) := by
-    refine kernelSubobject_eq_of_comp_mono _ _ (PreservesCokernel.iso L K.arrow).hom ?_
-    rw [Category.assoc, PreservesCokernel.π_iso_hom]
+    refine Limits.kernelSubobject_eq_of_comp_mono _ _ (PreservesCokernel.iso L K.arrow).hom ?_
+    rw [CategoryTheory.Category.assoc, PreservesCokernel.π_iso_hom]
   have h2 : kernelSubobject (e.hom.app M ≫ cokernel.π (m ≫ e.hom.app M)) =
       kernelSubobject (e.hom.app M ≫ cokernel.π (L.map K.arrow)) :=
-    kernelSubobject_comp_cokernel_π_eq_of_epi _ _ _ ε hε
+    Limits.kernelSubobject_comp_cokernel_π_eq_of_epi _ _ _ ε hε
   have h3 : kernelSubobject (cokernel.π m) =
       kernelSubobject (e.hom.app M ≫ cokernel.π (m ≫ e.hom.app M)) := by
-    refine kernelSubobject_eq_of_comp_mono _ _ (cokernelCompIsIso (e.hom.app M) m).hom ?_
-    rw [Category.assoc]
+    refine Limits.kernelSubobject_eq_of_comp_mono _ _ (cokernelCompIsIso (e.hom.app M) m).hom ?_
+    rw [CategoryTheory.Category.assoc]
     simp
-  have h4 : kernelSubobject (cokernel.π (Subobject.mk m).arrow) =
+  have h4 : kernelSubobject (cokernel.π (CategoryTheory.Subobject.mk m).arrow) =
       kernelSubobject (cokernel.π m) := by
-    simpa using kernelSubobject_comp_cokernel_π_eq_of_epi (𝟙 _) m (Subobject.mk m).arrow
-      (Subobject.underlyingIso m).inv (Subobject.underlyingIso_arrow m).symm.symm
-  rw [← h1, ← h2, ← h3, ← h4, kernelSubobject_cokernel_π]
+    simpa using Limits.kernelSubobject_comp_cokernel_π_eq_of_epi (𝟙 _) m (CategoryTheory.Subobject.mk m).arrow
+      (CategoryTheory.Subobject.underlyingIso m).inv (CategoryTheory.Subobject.underlyingIso_arrow m).symm.symm
+  rw [← h1, ← h2, ← h3, ← h4, Limits.kernelSubobject_cokernel_π]
 
 end
 
 /-- **The unit law for conjugation of quotients.**  Conjugating by a comparison that is
 whiskering `P` with an isomorphism `𝟭 ≅ L` leaves the subobject unchanged. -/
 theorem conjSubobject_id {P : C ⥤ D₁} {L : D₁ ⥤ D₁} (γ : 𝟭 D₁ ≅ L) (e : P ≅ P ⋙ L)
-    (hfac : e = (rightUnitor P).symm ≪≫ isoWhiskerLeft P γ) {M : C}
-    (K : Subobject (P.obj M)) : conjSubobject e K = K := by
+    (hfac : e = (CategoryTheory.Functor.rightUnitor P).symm ≪≫ CategoryTheory.Functor.isoWhiskerLeft P γ) {M : C}
+    (K : CategoryTheory.Subobject (P.obj M)) : conjSubobject e K = K := by
   subst hfac
-  refine (kernelSubobject_eq_of_comp_mono (cokernel.π K.arrow)
+  refine (Limits.kernelSubobject_eq_of_comp_mono (cokernel.π K.arrow)
     (conjQuotientProjection _ K) (γ.hom.app (cokernel K.arrow)) ?_).trans
-    (kernelSubobject_cokernel_π K)
-  simp only [conjQuotientProjection, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-    isoWhiskerLeft_hom, whiskerLeft_app, rightUnitor_inv_app, Category.id_comp]
+    (Limits.kernelSubobject_cokernel_π K)
+  simp only [conjQuotientProjection, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.NatTrans.comp_app,
+    CategoryTheory.Functor.isoWhiskerLeft_hom, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.rightUnitor_inv_app, CategoryTheory.Category.id_comp]
   exact γ.hom.naturality (cokernel.π K.arrow)
 
 /-- **The composition law for conjugation of quotients.**  If the comparison `c : P₂ ≅ P₀ ⋙ L`
@@ -194,26 +197,26 @@ factors through comparisons `c₁ : P₁ ≅ P₀ ⋙ L₁` and `c₂ : P₂ ≅
 theorem conjSubobject_comp {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂}
     {L₁ : D₀ ⥤ D₁} {L₂ : D₁ ⥤ D₂} {L : D₀ ⥤ D₂} [L₁.PreservesEpimorphisms]
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₂ : P₂ ≅ P₁ ⋙ L₂) (c : P₂ ≅ P₀ ⋙ L) (τ : L ≅ L₁ ⋙ L₂)
-    (hfac : c = (c₂ ≪≫ isoWhiskerRight c₁ L₂ ≪≫ associator P₀ L₁ L₂) ≪≫
-      (isoWhiskerLeft P₀ τ).symm)
-    {M : C} (K : Subobject (P₀.obj M)) :
+    (hfac : c = (c₂ ≪≫ CategoryTheory.Functor.isoWhiskerRight c₁ L₂ ≪≫ CategoryTheory.Functor.associator P₀ L₁ L₂) ≪≫
+      (CategoryTheory.Functor.isoWhiskerLeft P₀ τ).symm)
+    {M : C} (K : CategoryTheory.Subobject (P₀.obj M)) :
     conjSubobject c K = conjSubobject c₂ (conjSubobject c₁ K) := by
   set W : P₂.obj M ⟶ L₂.obj (L₁.obj (cokernel K.arrow)) :=
     c₂.hom.app M ≫ L₂.map (c₁.hom.app M) ≫ L₂.map (L₁.map (cokernel.π K.arrow)) with hW
   have hleft : conjSubobject c K = kernelSubobject W := by
-    refine kernelSubobject_eq_of_comp_mono W (conjQuotientProjection c K)
+    refine Limits.kernelSubobject_eq_of_comp_mono W (conjQuotientProjection c K)
       (τ.inv.app (cokernel K.arrow)) ?_
     subst hfac
-    simp only [conjQuotientProjection, hW, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
-      isoWhiskerRight_hom, whiskerRight_app, isoWhiskerLeft_inv, whiskerLeft_app,
-      associator_hom_app, Category.id_comp, Category.assoc]
+    simp only [conjQuotientProjection, hW, CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.NatTrans.comp_app,
+      CategoryTheory.Functor.isoWhiskerRight_hom, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Functor.isoWhiskerLeft_inv, CategoryTheory.Functor.whiskerLeft_app,
+      CategoryTheory.Functor.associator_hom_app, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc]
     have hnat := τ.inv.naturality (cokernel.π K.arrow)
-    simp only [Functor.comp_map] at hnat
+    simp only [CategoryTheory.Functor.comp_map] at hnat
     rw [hnat]
   have hright : conjSubobject c₂ (conjSubobject c₁ K) = kernelSubobject W := by
-    refine (kernelSubobject_eq_of_comp_mono (conjQuotientProjection c₂ (conjSubobject c₁ K)) W
+    refine (Limits.kernelSubobject_eq_of_comp_mono (conjQuotientProjection c₂ (conjSubobject c₁ K)) W
       (L₂.map (conjSubobjectCokernelIso c₁ K).hom) ?_).symm
-    simp only [conjQuotientProjection, hW, Category.assoc, ← Functor.map_comp]
+    simp only [conjQuotientProjection, hW, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp]
     rw [cokernel_π_comp_conjSubobjectCokernelIso_hom c₁ K]
     simp [conjQuotientProjection]
   rw [hleft, hright]
@@ -223,3 +226,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

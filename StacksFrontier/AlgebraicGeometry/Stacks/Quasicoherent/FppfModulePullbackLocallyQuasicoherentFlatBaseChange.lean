@@ -37,15 +37,17 @@ proved in `StacksFrontier.AlgebraicGeometry.Stacks.Quasicoherent.FlatBaseChangeI
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w t
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0771 part (3)** for the inverse image of sheaves of modules of Stacks 06WE, for a
 1-morphism of categories fibred in groupoids given by a functor `f` with `f ⋙ q = p`, for any
@@ -53,7 +55,7 @@ topology `τ` coarser than the fppf one and at the module universe of the scheme
 theorem isLocallyQuasicoherentWithFlatBaseChange_modulePullback
     {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v} [Category.{w} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq τ hτ))
@@ -61,7 +63,7 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_modulePullback
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((modulePullback.{u, v, w, u, v, w} B S hS p q hp hq f hf τ hτ).obj F).val := by
   subst hf
-  have hfib : (f ⋙ q).IsFibredOneMorphism q f := hq.isFibredOneMorphism rfl
+  have hfib : (CategoryTheory.Functor.IsFibredOneMorphism (f ⋙ q) q f) := hq.isFibredOneMorphism rfl
   exact ⟨isLocallyQuasicoherent_modulePullback B E h S hS q hq f hp hfib F.val hF.1,
     hasFlatBaseChangeProperty_modulePresheafPullback B E h S hS q hq f hp hfib F.val hF.1.1
       hF.2⟩
@@ -79,11 +81,12 @@ theorem locallyQuasicoherentFlatBaseChangeFppfModules_fppfModulePullback
     locallyQuasicoherentFlatBaseChangeFppfModules B E h S hS 𝒳
       ((modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl).obj F) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) B.topology le_rfl).obj F) :=
   isLocallyQuasicoherentWithFlatBaseChange_modulePullback B E h S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     B.topology le_rfl F hF
 
 end AlgebraicGeometry.Stack
+end Stacks

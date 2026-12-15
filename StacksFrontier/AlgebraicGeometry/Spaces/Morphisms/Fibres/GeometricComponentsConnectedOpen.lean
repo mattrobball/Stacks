@@ -37,11 +37,13 @@ inverse image of the corresponding open set of the stage. A general base is cove
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -50,7 +52,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- The locus of points with geometrically reduced fibre and connected geometric fibre of a base
 change `X ×_Y Y' ⟶ Y'` is the inverse image of that of `f : X ⟶ Y` (Stacks 0E09 and 0E1B). -/
-private theorem setOf_geometricallyReduced_and_eq_one_pullback {S : Scheme.{u}}
+private theorem setOf_geometricallyReduced_and_eq_one_pullback {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') :
@@ -69,7 +71,7 @@ private theorem setOf_geometricallyReduced_and_eq_one_pullback {S : Scheme.{u}}
     Function.comp_apply]
 
 /-- The locus is unchanged by precomposing the morphism with an isomorphism of the source. -/
-private theorem setOf_geometricallyReduced_and_eq_one_iso_comp {S : Scheme.{u}}
+private theorem setOf_geometricallyReduced_and_eq_one_iso_comp {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X' ≅ X) (f : X ⟶ Y)
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) :
@@ -84,7 +86,7 @@ private theorem setOf_geometricallyReduced_and_eq_one_iso_comp {S : Scheme.{u}}
 
 /-- **Geometrically reduced and connected fibres form an open set over an affine base.** -/
 theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one_of_isAffine
-    (T : BigFppfOver B integerBase hZ) [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
+    (T : BigFppfOver B integerBase hZ) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj T)]
     (f : X ⟶ yoneda.obj T) (hX : IsAlgebraicSpace B integerBase hZ X)
     (hf : IsProper B integerBase hZ f) (hfl : IsFlat B integerBase hZ f)
     (hfp : IsFinitePresentation B integerBase hZ f) :
@@ -151,3 +153,4 @@ theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one_of_scheme
   · exact ⟨w, by rw [Set.mem_preimage, hw]; exact hy, hw⟩
 
 end AlgebraicGeometry.Space
+end Stacks

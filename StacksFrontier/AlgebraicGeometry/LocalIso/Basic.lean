@@ -209,7 +209,7 @@ theorem stalk_injective_of_kernel_stalk_isZero {F G : SheafOfModules.{u} R}
 coherent module which is injective on the stalk at `x` has a neighbourhood `U` of `x` such that
 its restriction to **every** open `W ≤ U` is a monomorphism. -/
 theorem exists_mono_over_le_of_stalk_injective {F G : SheafOfModules.{u} R}
-    [G.IsFiniteType] [F.IsCoherent] (φ : G ⟶ F) (x : X)
+    [G.IsFiniteType] [(Root.SheafOfModules.IsCoherent F)] (φ : G ⟶ F) (x : X)
     (hx : Function.Injective
       (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val)))) :
@@ -275,7 +275,7 @@ finite-type module sheaf to a coherent module sheaf which is injective on one st
 after restriction to a neighbourhood of that point. -/
 @[stacks 01C0]
 theorem exists_isMono_over_of_stalk_injective {F G : SheafOfModules.{u} R}
-    [G.IsFiniteType] [F.IsCoherent] (φ : G ⟶ F) (x : X)
+    [G.IsFiniteType] [(Root.SheafOfModules.IsCoherent F)] (φ : G ⟶ F) (x : X)
     (hx : Function.Injective
       (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val)))) :
@@ -291,7 +291,7 @@ module sheaf which is an isomorphism on one stalk is an isomorphism after restri
 neighbourhood of that point. -/
 @[stacks 01Y3 "part (4)"]
 theorem exists_isIso_over_of_stalk_isIso {F G : SheafOfModules.{u} R}
-    [F.IsCoherent] [G.IsFiniteType] (φ : G ⟶ F) (x : X)
+    [(Root.SheafOfModules.IsCoherent F)] [G.IsFiniteType] (φ : G ⟶ F) (x : X)
     (hx : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf R.obj).map φ.val))) :
     ∃ U : Opens X, x ∈ U ∧ IsIso (φ.over U) := by
@@ -299,7 +299,7 @@ theorem exists_isIso_over_of_stalk_isIso {F G : SheafOfModules.{u} R}
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val))) :=
     (ConcreteCategory.isIso_iff_bijective _).1 hx
-  have hFft : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hFft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   obtain ⟨U, hxU, hU⟩ := exists_mono_over_le_of_stalk_injective φ x hbij.1
   obtain ⟨V, hxV, hV⟩ := exists_epi_over_le_of_stalk_surjective φ x hbij.2
   have := hU (U ⊓ V) inf_le_left

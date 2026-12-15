@@ -140,27 +140,27 @@ namespace GradedAlgebraRestriction
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.AlgebraicGeometry.ProjRepresentsF1 (classifyingHom classifyingHom_relativeProj_mk)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 section Restrict
 
-variable {r : GradedAlgebraPoints B S hS X} (ρ : GradedAlgebraRestriction r)
+variable {r : Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints B S hS X} (ρ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction r)
 
 /-- **The restriction of a strict-equivalence class of quadruples of degree one** along a
 morphism `τ : T' ⟶ T` of test objects: the class of the restriction
 `AlgebraicGeometry.Space.GradedAlgebraRestriction.quadrupleRestrict` of a representative, which
 is well defined by `strictlyEquivalent_quadrupleRestrict`. -/
-def quadrupleClassRestrict {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X)
+def _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.quadrupleClassRestrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X)
     (f' : yoneda.obj T' ⟶ X) (hf : yoneda.map τ ≫ f = f') :
-    Quotient (Quadruple.setoid (𝟙 ((BigFppfOver.toScheme B S hS).obj T)) (r.algebra T f) 1) →
-      Quotient (Quadruple.setoid (𝟙 ((BigFppfOver.toScheme B S hS).obj T')) (r.algebra T' f') 1) :=
+    _root_.Quotient (Quadruple.setoid (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)) (r.algebra T f) 1) →
+      _root_.Quotient (Quadruple.setoid (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')) (r.algebra T' f') 1) :=
   Quotient.map (ρ.quadrupleRestrict τ f f' hf)
     (fun _ _ h => ρ.strictlyEquivalent_quadrupleRestrict τ f f' hf h)
 
 /-- The restriction along `τ` of the class of a quadruple `P` is the class of the restricted
 quadruple `quadrupleRestrict τ f f' hf P`. -/
-@[simp] theorem quadrupleClassRestrict_mk {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.quadrupleClassRestrict_mk {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ X) (f' : yoneda.obj T' ⟶ X) (hf : yoneda.map τ ≫ f = f')
     (P : r.Quadruples T f 1) :
     ρ.quadrupleClassRestrict τ f f' hf (Quotient.mk _ P) =
@@ -169,39 +169,39 @@ quadruple `quadrupleRestrict τ f f' hf P`. -/
 
 end Restrict
 
-variable {Â : ∀ T : BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
-      SheafGradedAlgebra ((BigFppfOver.toScheme B S hS).obj T)}
-    (ρ : GradedAlgebraRestriction (GradedAlgebraPoints.ofQuasicoherentFamily Â))
+variable {Â : ∀ T : Stacks.AlgebraicGeometry.BigFppfOver B S hS, (yoneda.obj T ⟶ X) →
+      SheafGradedAlgebra ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T)}
+    (ρ : Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction (Stacks.AlgebraicGeometry.Space.GradedAlgebraPoints.ofQuasicoherentFamily Â))
 
 /-- **Restriction of a point of `F` and the classifying morphisms of Tag 01NZ.** For
 `τ : T' ⟶ T` and a class `q` over the identity of `T` for `f^*𝒜`, the classifying morphism of the
 restriction of `q`, followed by the identification `Proj_{T'}((f ∘ τ)^*𝒜) ≅ Proj_{T'}(τ^*(f^*𝒜))`
 and the base-change morphism of Tag 01O3, is `τ` followed by the classifying morphism of `q`. -/
-theorem classifyingMorphism_fibreRestrict {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.classifyingMorphism_fibreRestrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ X)
-    (q : Quot (UnionRel (f := 𝟙 ((BigFppfOver.toScheme B S hS).obj T))
+    (q : Quot (UnionRel (f := 𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
       (A := situationAlgebra (Â T f)))) :
     F.classifyingMorphism (Â T' (yoneda.map τ ≫ f)) ⟨𝟙 _, ρ.fibreRestrict τ f _ rfl q⟩ ≫
         (ρ.restrictProjIso f τ).hom ≫
           Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.baseChangeHom (Â T f)
-            ((BigFppfOver.toScheme B S hS).map τ) =
-      (BigFppfOver.toScheme B S hS).map τ ≫ F.classifyingMorphism (Â T f) ⟨𝟙 _, q⟩ := by
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ ≫ F.classifyingMorphism (Â T f) ⟨𝟙 _, q⟩ := by
   let tr := fun z : F (situationAlgebra (Â T' (yoneda.map τ ≫ f)))
-      ((BigFppfOver.toScheme B S hS).obj T') =>
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T') =>
     F.algebraTransport (unitalHomInverse (ρ.restrict τ f _ rfl) (ρ.isIso_restrict_app τ f _ rfl))
       (isIso_unitalHomInverse_app _ _) z
-  have h3 : F.baseChangeUp ((BigFppfOver.toScheme B S hS).map τ) (situationAlgebra (Â T f))
+  have h3 : F.baseChangeUp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) (situationAlgebra (Â T f))
       (tr ⟨𝟙 _, ρ.fibreRestrict τ f _ rfl q⟩) =
-      F.pullback ((BigFppfOver.toScheme B S hS).map τ) ⟨𝟙 _, q⟩ :=
-    (congrArg (fun z => F.baseChangeUp ((BigFppfOver.toScheme B S hS).map τ)
+      F.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) ⟨𝟙 _, q⟩ :=
+    (congrArg (fun z => F.baseChangeUp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
       (situationAlgebra (Â T f)) (tr z)) (ρ.sigma_fibreRestrict τ f _ rfl q)).trans
-    ((congrArg (F.baseChangeUp ((BigFppfOver.toScheme B S hS).map τ) (situationAlgebra (Â T f)))
+    ((congrArg (F.baseChangeUp ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) (situationAlgebra (Â T f)))
       ((F.algebraTransportEquiv _ _ _).symm_apply_apply _)).trans
       (F.baseChangeUp_baseChangeDownQ _ _ _ _))
   have h1 := F.classifyingMorphism_comp_relativeProjCongr (A₁ := Â T' (yoneda.map τ ≫ f))
-    (A₂ := (Â T f).pullback ((BigFppfOver.toScheme B S hS).map τ))
+    (A₂ := (Â T f).pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ))
     (ρ.restrict τ f _ rfl) (ρ.isIso_restrict_app τ f _ rfl) ⟨𝟙 _, ρ.fibreRestrict τ f _ rfl q⟩
-  have h2 := classifyingMorphism_baseChangeUp (Â T f) ((BigFppfOver.toScheme B S hS).map τ)
+  have h2 := classifyingMorphism_baseChangeUp (Â T f) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ)
     (tr ⟨𝟙 _, ρ.fibreRestrict τ f _ rfl q⟩)
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h1).trans ?_
@@ -213,16 +213,16 @@ theorem classifyingMorphism_fibreRestrict {T T' : BigFppfOver B S hS} (τ : T' �
 morphisms.** The classifying morphism of the restriction along `τ : T' ⟶ T`, followed by the
 identification of the restricted algebras and the base-change morphism of Tag 01O3, is `τ`
 followed by the classifying morphism of the class. -/
-theorem classifyingHom_quadrupleClassRestrict {T T' : BigFppfOver B S hS} (τ : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.GradedAlgebraRestriction.classifyingHom_quadrupleClassRestrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ X)
-    (ξ : Quotient (Quadruple.setoid (𝟙 ((BigFppfOver.toScheme B S hS).obj T))
+    (ξ : _root_.Quotient (Quadruple.setoid (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
       (situationAlgebra (Â T f)) 1)) :
     classifyingHom (Â T' (yoneda.map τ ≫ f)) (relativeProj _)
         ⟨𝟙 _, ρ.quadrupleClassRestrict τ f _ rfl ξ⟩ ≫
         (ρ.restrictProjIso f τ).hom ≫
           Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.baseChangeHom (Â T f)
-            ((BigFppfOver.toScheme B S hS).map τ) =
-      (BigFppfOver.toScheme B S hS).map τ ≫ classifyingHom (Â T f) (relativeProj _) ⟨𝟙 _, ξ⟩ := by
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ ≫ classifyingHom (Â T f) (relativeProj _) ⟨𝟙 _, ξ⟩ := by
   induction ξ using Quotient.ind with
   | _ P =>
     have e1 := classifyingHom_relativeProj_mk (Â T' (yoneda.map τ ≫ f))
@@ -239,13 +239,13 @@ namespace RelativeProjSituation
 
 open Stacks.AlgebraicGeometry.ProjRepresentsF1
 
-variable (s : RelativeProjSituation.{u, m}) (TA : TensorAlgebras.{u})
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m}) (TA : TensorAlgebras.{u})
 
 /-- **The restriction of a class of triples along a morphism of test objects.** A strict
 isomorphism class of pairs `(ℒ, ψ)` for `f^*𝒜` is sent to the class, for `(f ∘ τ)^*𝒜`, of its
 pullback along `τ` read through `(f ∘ τ)^*𝒜 ≅ τ^*(f^*𝒜)`; the operation is computed on the
 quadruple of degree one the class determines (`quadrupleClass`, a bijection). -/
-def f1Restrict {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1Restrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
     (f : yoneda.obj T ⟶ s.space.obj) (f' : yoneda.obj T' ⟶ s.space.obj)
     (hf : yoneda.map τ ≫ f = f') :
     F1 (s.shrink.pointAlgebra T f) TA (𝟙 _) → F1 (s.shrink.pointAlgebra T' f') TA (𝟙 _) :=
@@ -255,7 +255,7 @@ def f1Restrict {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
 
 /-- The class of quadruples determined by the restriction `f1Restrict` of a class `c` is the
 restriction `quadrupleClassRestrict` of the class of quadruples determined by `c`. -/
-theorem quadrupleClass_f1Restrict {T T' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.quadrupleClass_f1Restrict {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (f : yoneda.obj T ⟶ s.space.obj) (f' : yoneda.obj T' ⟶ s.space.obj)
     (hf : yoneda.map τ ≫ f = f') (c : F1 (s.shrink.pointAlgebra T f) TA (𝟙 _)) :
     quadrupleClass (s.shrink.pointAlgebra T' f') TA (𝟙 _) (s.f1Restrict TA τ f f' hf c) =
@@ -267,13 +267,13 @@ theorem quadrupleClass_f1Restrict {T T' : BigFppfOver s.site s.base s.containsBa
 /-- The value at a test object `T` of the functor `F₁` of Stacks 085D: a `T`-point `f` of `X`
 together with a strict isomorphism class of pairs `(ℒ, ψ)` — `ℒ` invertible on `T`,
 `ψ : f^*𝒜 ⟶ ⨁_{n ≥ 0} ℒ^{⊗ n}` a map of graded algebras surjective in degree one. -/
-abbrev F1Triples (T : BigFppfOver s.site s.base s.containsBase) : Type (u + 1) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.F1Triples (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) : Type (u + 1) :=
   Σ f : yoneda.obj T ⟶ s.space.obj, F1 (s.shrink.pointAlgebra T f) TA (𝟙 _)
 
 /-- **The point of `P` classifying a triple.** The degree-one classifying morphism
 `T ⟶ Proj_T(f^*𝒜)` of the triple, a section over `T`, read as a `T`-point of `P` over `f`
 through `Proj_T(f^*𝒜) = T ×_X P` (Stacks 084B). -/
-def f1ToPoint {T : BigFppfOver s.site s.base s.containsBase} (x : s.F1Triples TA T) :
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1ToPoint {T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (x : s.F1Triples TA T) :
     yoneda.obj T ⟶ s.relativeProjFunctor :=
   ((s.relativeProjPoints.pointEquivProjOver T x.1 (𝟙 T)).symm
     ⟨classifyingHom (s.shrink.pointAlgebra T x.1) (relativeProj _)
@@ -283,14 +283,14 @@ def f1ToPoint {T : BigFppfOver s.site s.base s.containsBase} (x : s.F1Triples TA
 
 /-- The point `f1ToPoint` of `P` classifying a triple `(f, ℒ, ψ)` lies over the point `f` of
 `X`. -/
-theorem f1ToPoint_comp_relativeProjπ {T : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1ToPoint_comp_relativeProjπ {T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (x : s.F1Triples TA T) : s.f1ToPoint TA x ≫ s.relativeProjπ = x.1 := by
   refine ((s.relativeProjPoints.pointEquivProjOver T x.1 (𝟙 T)).symm _).property.trans ?_
   rw [CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- The section of `Proj_T(f^*𝒜)` corresponding to the point `f1ToPoint` of a triple is the
 degree-one classifying morphism `classifyingHom` of the triple. -/
-theorem pointEquivProjOver_f1ToPoint {T : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointEquivProjOver_f1ToPoint {T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (x : s.F1Triples TA T) (h : s.f1ToPoint TA x ≫ s.relativeProjπ = yoneda.map (𝟙 T) ≫ x.1) :
     (s.relativeProjPoints.pointEquivProjOver T x.1 (𝟙 T) ⟨s.f1ToPoint TA x, h⟩).val =
       classifyingHom (s.shrink.pointAlgebra T x.1) (relativeProj _)
@@ -300,7 +300,7 @@ theorem pointEquivProjOver_f1ToPoint {T : BigFppfOver s.site s.base s.containsBa
 /-- **The morphism `P ⟶ F₁` is injective on points**, with no hypothesis on `𝒜`: the point of `X`
 is recovered by `π`, the section of `Proj_T(f^*𝒜)` by Stacks 084B, the class of quadruples by
 the injectivity of the degree-one classifying morphism, and the triple by `quadrupleClass`. -/
-theorem f1ToPoint_injective (T : BigFppfOver s.site s.base s.containsBase) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1ToPoint_injective (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) :
     Function.Injective (s.f1ToPoint TA (T := T)) := by
   rintro ⟨f, c⟩ ⟨f', c'⟩ h
   obtain rfl : f = f' := (s.f1ToPoint_comp_relativeProjπ TA ⟨f, c⟩).symm.trans
@@ -316,15 +316,15 @@ theorem f1ToPoint_injective (T : BigFppfOver s.site s.base s.containsBase) :
 `f` and `τ : T' ⟶ T`, the section of `Proj_{T'}((f ∘ τ)^*𝒜)` attached to `u ∘ τ`, followed by the
 comparison morphism `Proj_{T'}((f ∘ τ)^*𝒜) ⟶ Proj_T(f^*𝒜)`, is `τ` followed by the section of
 `Proj_T(f^*𝒜)` attached to `u`. -/
-theorem pointEquivProjOver_comp_projComparison {T T' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.pointEquivProjOver_comp_projComparison {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (f : yoneda.obj T ⟶ s.space.obj)
     (u : {u : yoneda.obj T ⟶ s.relativeProjFunctor // u ≫ s.relativeProjπ = yoneda.map (𝟙 T) ≫ f})
     (hv : (yoneda.map τ ≫ u.val) ≫ s.relativeProjπ = yoneda.map (𝟙 T') ≫ yoneda.map τ ≫ f) :
     (s.relativeProjPoints.pointEquivProjOver T' (yoneda.map τ ≫ f) (𝟙 T')
         ⟨yoneda.map τ ≫ u.val, hv⟩).val ≫
-        (BigFppfOver.toScheme s.site s.base s.containsBase).map
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map
           (s.quadrupleRestriction.projComparison s.shrink.contains_relativeProj_pointAlgebra f τ) =
-      (BigFppfOver.toScheme s.site s.base s.containsBase).map τ ≫
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ ≫
         (s.relativeProjPoints.pointEquivProjOver T f (𝟙 T) u).val := by
   set d := s.relativeProjPoints
   obtain ⟨hsq, hsp, -⟩ := s.isPullback_projComparison f τ
@@ -357,13 +357,13 @@ theorem pointEquivProjOver_comp_projComparison {T T' : BigFppfOver s.site s.base
         _ = yoneda.map (τ ≫ su) ≫ yoneda.map (d.fibreHom T f) := by
             rw [← CategoryTheory.Functor.map_comp, Category.assoc, hsu, Category.comp_id]
   calc (d.pointEquivProjOver T' (yoneda.map τ ≫ f) (𝟙 T') ⟨yoneda.map τ ≫ u.val, hv⟩).val ≫
-        (BigFppfOver.toScheme s.site s.base s.containsBase).map pc
-      = ((BigFppfOver.toScheme s.site s.base s.containsBase).map sv ≫ 𝟙 _) ≫
-        (BigFppfOver.toScheme s.site s.base s.containsBase).map pc := rfl
-    _ = (BigFppfOver.toScheme s.site s.base s.containsBase).map (sv ≫ pc) := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map pc
+      = ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map sv ≫ 𝟙 _) ≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map pc := rfl
+    _ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map (sv ≫ pc) := by
         rw [Category.comp_id, CategoryTheory.Functor.map_comp]
-    _ = (BigFppfOver.toScheme s.site s.base s.containsBase).map τ ≫
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map su ≫ 𝟙 _) := by
+    _ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ ≫
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map su ≫ 𝟙 _) := by
         rw [key, Category.comp_id, CategoryTheory.Functor.map_comp]
     _ = _ := rfl
 
@@ -375,12 +375,12 @@ Stacks 084B is `T' ×_T Proj_T(f^*𝒜)`; their images in `Proj_T(f^*𝒜)` agre
 `pointEquivProjOver_comp_projComparison` for the first and by
 `GradedAlgebraRestriction.classifyingHom_quadrupleClassRestrict` for the second, through the
 identification of the comparison morphism with the base-change morphism of Tag 01O3. -/
-theorem yoneda_map_comp_f1ToPoint {T T' : BigFppfOver s.site s.base s.containsBase}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_comp_f1ToPoint {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase}
     (τ : T' ⟶ T) (f : yoneda.obj T ⟶ s.space.obj) (c : F1 (s.shrink.pointAlgebra T f) TA (𝟙 _)) :
     yoneda.map τ ≫ s.f1ToPoint TA ⟨f, c⟩ =
       s.f1ToPoint TA ⟨yoneda.map τ ≫ f, s.f1Restrict TA τ f _ rfl c⟩ := by
-  set φ := BigFppfOver.toScheme s.site s.base s.containsBase
-  have hπ : ∀ {T : BigFppfOver s.site s.base s.containsBase} (x : s.F1Triples TA T),
+  set φ := Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase
+  have hπ : ∀ {T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (x : s.F1Triples TA T),
       s.f1ToPoint TA x ≫ s.relativeProjπ = yoneda.map (𝟙 T) ≫ x.1 := fun x => by
     rw [s.f1ToPoint_comp_relativeProjπ, CategoryTheory.Functor.map_id, Category.id_comp]
   have hv : (yoneda.map τ ≫ s.f1ToPoint TA ⟨f, c⟩) ≫ s.relativeProjπ =
@@ -418,8 +418,8 @@ on a test object `T` the pairs of a `T`-point `f` of `X` and a strict isomorphis
 
 The functor laws are read off in `P` through the injective natural map `f1ToPoint`, so no
 hypothesis on `𝒜` is needed. -/
-def relativeProjF1Functor :
-    (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type (u + 1) where
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjF1Functor :
+    (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type (u + 1) where
   obj T := s.F1Triples TA T.unop
   map {T T'} τ := TypeCat.ofHom fun x => ⟨yoneda.map τ.unop ≫ x.1,
     s.f1Restrict TA τ.unop x.1 _ rfl x.2⟩
@@ -437,13 +437,13 @@ def relativeProjF1Functor :
     rfl)
 
 /-- The value of `relativeProjF1Functor` at `T` is the type `F1Triples` of triples on `T`. -/
-@[simp] theorem relativeProjF1Functor_obj (T : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ) :
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjF1Functor_obj (T : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ) :
     (s.relativeProjF1Functor TA).obj T = s.F1Triples TA T.unop :=
   rfl
 
 /-- The functor `relativeProjF1Functor` sends a triple `(f, c)` along `τ` to the composite
 point `yoneda.map τ.unop ≫ f` together with the restriction `f1Restrict` of the class `c`. -/
-theorem relativeProjF1Functor_map {T T' : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ}
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.relativeProjF1Functor_map {T T' : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ}
     (τ : T ⟶ T') (f : yoneda.obj T.unop ⟶ s.space.obj)
     (c : F1 (s.shrink.pointAlgebra T.unop f) TA (𝟙 _)) :
     (s.relativeProjF1Functor TA).map τ ⟨f, c⟩ =
@@ -452,7 +452,7 @@ theorem relativeProjF1Functor_map {T T' : (BigFppfOver s.site s.base s.containsB
 
 /-- **The morphism `F₁ ⟶ P` (after lifting the universe of `P`).** A triple `(f, ℒ, ψ)` is sent
 to the point of `P` it classifies, `f1ToPoint`. -/
-def f1ToRelativeProj :
+def _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.f1ToRelativeProj :
     s.relativeProjF1Functor TA ⟶ s.relativeProjFunctor ⋙ uliftFunctor.{u + 1} where
   app T := TypeCat.ofHom fun x => ULift.up (yonedaEquiv (s.f1ToPoint TA x))
   naturality {T T'} τ := TypeCat.homEquiv.injective (funext fun x => by
@@ -463,13 +463,13 @@ def f1ToRelativeProj :
 
 section Generated
 
-variable (hgen : ∀ (T : BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj),
+variable (hgen : ∀ (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj),
   IsGeneratedInDegreeOne (s.shrink.pointAlgebra T f))
 
 /-- Under degree-one generation of the restrictions, the bijection
 `RelativeProjPoints.homEquivF1OfGenerated` at the constructed relative Proj is inverse to the
 classifying map `f1ToPoint`. -/
-theorem homEquivF1OfGenerated_symm_apply (T : BigFppfOver s.site s.base s.containsBase)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.homEquivF1OfGenerated_symm_apply (T : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)
     (x : s.F1Triples TA T) :
     (s.relativeProjPoints.homEquivF1OfGenerated TA hgen T).symm x = s.f1ToPoint TA x :=
   rfl

@@ -39,13 +39,15 @@ No hypothesis on the transition morphisms of `F` is needed: it is monomorphy of 
 not of the transitions, that does the work.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w₄ w₃ w₂ w₁ v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **A morphism out of a filtered colimit of sheaves of sets is a monomorphism as soon as its
 composites with the colimit injections are.**
@@ -116,3 +118,4 @@ theorem mono_colimit_pre_of_mono_transition {C : Type u} [Category.{v} C]
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -89,7 +89,7 @@ formally smooth ([Stacks, Tag 031J]), and so is the stalk map of `f`, which diff
 isomorphism of base rings. -/
 theorem smooth_of_subsingleton_h1Cotangent_stalkMap [LocallyOfFinitePresentation f]
     (hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf)
-      (Scheme.Hom.relativeDifferentials f))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
     (h : ∀ x : X, letI := (f.stalkMap x).hom.toAlgebra
       Subsingleton (Algebra.H1Cotangent (S.presheaf.stalk (f x)) (X.presheaf.stalk x))) :
     Smooth f := by
@@ -115,7 +115,7 @@ theorem smooth_iff_subsingleton_h1Cotangent_stalkMap :
         (∀ x : X, letI := (f.stalkMap x).hom.toAlgebra
           Subsingleton (Algebra.H1Cotangent (S.presheaf.stalk (f x)) (X.presheaf.stalk x))) ∧
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf)
-          (Scheme.Hom.relativeDifferentials f)) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) := by
   refine ⟨fun hf ↦ ⟨inferInstance, subsingleton_h1Cotangent_stalkMap_of_smooth f,
     ((smooth_iff_isZero_homology_negOne_and_isFiniteLocallyFree f).1 hf).2.2⟩, ?_⟩
   rintro ⟨hlfp, hH1, hfree⟩

@@ -72,13 +72,15 @@ properness of `X` nor Stacks Tag 0A49.
 * [Stacks Project, Tag 0BTX](https://stacks.math.columbia.edu/tag/0BTX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Elements acting trivially downstairs lift to base changes of covers -/
 
@@ -88,9 +90,9 @@ change `W ×_B X` is connected. An element of `π₁(X)` mapping to `1` in `π�
 of `π₁(W ×_B X)`: that image is the stabilizer of the canonical point of the geometric fibre of
 `W ×_B X ⟶ X`, and this fibre projects bijectively and equivariantly onto the fibre of `W`, on
 which the element acts trivially. -/
-theorem mem_range_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : Scheme.{u}}
+theorem mem_range_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace B] [ConnectedSpace X] (f : X ⟶ B) (W : FiniteEtaleOver B)
-    [ConnectedSpace ↥(pullback W.hom f)] (t : GeometricPoint (pullback W.hom f))
+    [ConnectedSpace ↥(Limits.pullback W.hom f)] (t : GeometricPoint (Limits.pullback W.hom f))
     (g : EtaleFundamentalGroup X (t.map (pullback.snd W.hom f)))
     (hg : etaleFundamentalGroupMap f (t.map (pullback.snd W.hom f)) g = 1) :
     g ∈ (etaleFundamentalGroupMap (pullback.snd W.hom f) t).toMonoidHom.range := by
@@ -104,12 +106,12 @@ theorem mem_range_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : Sche
 /-- A form of `AlgebraicGeometry.mem_range_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one`
 at a geometric point of `X` only equal to the image of `t`, with the preimage related to the
 given element by a heterogeneous equality. -/
-theorem exists_heq_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : Scheme.{u}}
+theorem exists_heq_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace B] [ConnectedSpace X] (f : X ⟶ B) (W : FiniteEtaleOver B)
-    [ConnectedSpace ↥(pullback W.hom f)] (t : GeometricPoint (pullback W.hom f))
+    [ConnectedSpace ↥(Limits.pullback W.hom f)] (t : GeometricPoint (Limits.pullback W.hom f))
     {z : GeometricPoint X} (hz : t.map (pullback.snd W.hom f) = z)
     (g : EtaleFundamentalGroup X z) (hg : etaleFundamentalGroupMap f z g = 1) :
-    ∃ σ : EtaleFundamentalGroup (pullback W.hom f) t,
+    ∃ σ : EtaleFundamentalGroup (Limits.pullback W.hom f) t,
       HEq (etaleFundamentalGroupMap (pullback.snd W.hom f) t σ) g := by
   subst hz
   obtain ⟨σ, hσ⟩ := mem_range_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one f W t g hg
@@ -118,7 +120,7 @@ theorem exists_heq_etaleFundamentalGroupMap_pullbackSnd_of_map_eq_one {B X : Sch
 /-- Elements of fundamental groups at two equal geometric points with heterogeneously equal
 images under a homomorphism that is injective at every geometric point are heterogeneously
 equal. -/
-theorem heq_of_heq_etaleFundamentalGroupMap {A B : Scheme.{u}} [ConnectedSpace A]
+theorem heq_of_heq_etaleFundamentalGroupMap {A B : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace A]
     [ConnectedSpace B] (p : A ⟶ B)
     (hinj : ∀ a : GeometricPoint A, Function.Injective (etaleFundamentalGroupMap p a))
     {a a' : GeometricPoint A} (ha : a = a') {σ : EtaleFundamentalGroup A a}
@@ -130,7 +132,7 @@ theorem heq_of_heq_etaleFundamentalGroupMap {A B : Scheme.{u}} [ConnectedSpace A
 
 /-- Mapping a geometric point along two morphisms is mapping it along any morphism equal to their
 composite. -/
-theorem GeometricPoint.map_map_of_comp_eq {A B C : Scheme.{u}} (x : GeometricPoint A) (a : A ⟶ B)
+theorem GeometricPoint.map_map_of_comp_eq {A B C : AlgebraicGeometry.Scheme.{u}} (x : GeometricPoint A) (a : A ⟶ B)
     (b : B ⟶ C) {c : A ⟶ C} (h : a ≫ b = c) : (x.map a).map b = x.map c := by
   subst h
   cases x
@@ -141,10 +143,10 @@ schemes with affine transition maps and connected cofinal tail over `i₀`, mapp
 by morphisms injective on fundamental groups. An element of `π₁(X)` with a preimage in the
 fundamental group of every stage of the tail has a preimage in `π₁(c.pt)`. -/
 private theorem exists_heq_etaleFundamentalGroupMap_of_isLimit {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)] (i₀ : I)
-    [∀ j : Over i₀, ConnectedSpace (D.obj j.left)] {X : Scheme.{u}} [ConnectedSpace X]
+    [∀ j : Over i₀, ConnectedSpace (D.obj j.left)] {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace c.pt] (π : ∀ j : Over i₀, D.obj j.left ⟶ X) (p : c.pt ⟶ X)
     (hcπ : ∀ j, c.π.app j.left ≫ π j = p)
     (hDπ : ∀ {i j : Over i₀} (e : i ⟶ j), D.map e.left ≫ π j = π i)
@@ -182,7 +184,7 @@ along `h : X ⟶ Y` keeps every connected finite étale cover of `Y` connected, 
 `π₁(X, x) → π₁(Y, h ∘ x)` is surjective. -/
 @[sga "7 XVIII 6.1.5" "partial"]
 theorem surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange
-    {X Y : Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] (h : X ⟶ Y) (x : GeometricPoint X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] [ConnectedSpace Y] (h : X ⟶ Y) (x : GeometricPoint X)
     (hconn : ∀ V : FiniteEtaleOver Y, PreGaloisCategory.IsConnected V →
       PreGaloisCategory.IsConnected ((finiteEtaleBaseChange h).obj V)) :
     Function.Surjective (etaleFundamentalGroupMap h x) := by
@@ -190,10 +192,10 @@ theorem surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange
   let F := finiteEtaleFiberFintypeFunctor Y (x.map h)
   let F' := finiteEtaleFiberFintypeFunctor X x
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso h x
-  let d := galoisFunctorDataOfFiberIso F F' H t
-  let _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' H t
+  let _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor Y (x.map h)
-  let _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  let _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X x
   let star := finiteEtaleOverTerminal Y
   let star' := finiteEtaleOverTerminal X
@@ -203,7 +205,7 @@ theorem surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange
   have : PreservesFiniteLimits H := hH.1
   have hHs : IsTerminal (H.obj star) := hs.isTerminalObj H star
   have hdsurj : Function.Surjective d.hom :=
-    ((surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 3 1).mp hconn
+    ((CategoryTheory.surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs).out 3 1).mp hconn
   intro ρ
   obtain ⟨σ, hσ⟩ := hdsurj ((autMulEquivEtaleFundamentalGroup Y (x.map h)).symm ρ)
   refine ⟨autMulEquivEtaleFundamentalGroup X x σ, ?_⟩
@@ -214,13 +216,13 @@ theorem surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange
 finite étale cover `V` of the target stays connected after base change, since the projection
 `V ×_Y X ⟶ V` is a homeomorphism; this is the third condition of Stacks 0BN6. -/
 @[sga "1 IX 5.6" "special case"]
-theorem surjective_etaleFundamentalGroupMap_of_universalHomeomorphism {X Y : Scheme.{u}}
+theorem surjective_etaleFundamentalGroupMap_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace Y] (h : X ⟶ Y) [UniversalHomeomorphism h]
     (x : GeometricPoint X) :
     Function.Surjective (etaleFundamentalGroupMap h x) := by
   refine surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange h x
     fun V hV ↦ ?_
-  have hconn : ConnectedSpace ↥(pullback V.hom h) :=
+  have hconn : ConnectedSpace ↥(Limits.pullback V.hom h) :=
     ((Stacks.Etale.isHomeomorph_pullbackFst h V.hom).homeomorph _).connectedSpace_iff.mpr
       (connectedSpace_left_of_isConnected V hV)
   exact @isConnected_of_connectedSpace_left _ ((finiteEtaleBaseChange h).obj V) hconn
@@ -230,23 +232,23 @@ theorem surjective_etaleFundamentalGroupMap_of_universalHomeomorphism {X Y : Sch
 /-- The spectrum maps of a scalar tower of fields `k → L → M` compose. -/
 private theorem specMap_algebraMap_comp_specMap_algebraMap (k L M : Type u) [Field k] [Field L]
     [Field M] [Algebra k L] [Algebra L M] [Algebra k M] [IsScalarTower k L M] :
-    Spec.map (CommRingCat.ofHom (algebraMap L M)) ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) =
-      Spec.map (CommRingCat.ofHom (algebraMap k M)) := by
-  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L M)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k M)) := by
+  simp only [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
 
 /-- The stages of `AlgebraicGeometry.AdjoinFinset.bcDiagram` over a quasi-compact quasi-separated
 scheme are quasi-compact and quasi-separated: they are affine over it. -/
 private theorem AdjoinFinset.compactSpace_and_quasiSeparatedSpace_bcDiagram_obj (k k' : Type u)
-    [CommRing k] [CommRing k'] [Algebra k k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [CommRing k] [CommRing k'] [Algebra k k'] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X] (i : (Finset k')ᵒᵖ) :
     CompactSpace ((bcDiagram k k' f).obj i) ∧ QuasiSeparatedSpace ((bcDiagram k k' f).obj i) := by
-  let s := Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
-  have : IsAffineHom (pullback.snd s f) :=
+  let s := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
+  have : AlgebraicGeometry.IsAffineHom (pullback.snd s f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback s f)
-      (isAffineHom_of_isAffine _)
-  change CompactSpace ↥(pullback s f) ∧ QuasiSeparatedSpace ↥(pullback s f)
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace (pullback.snd s f),
-    quasiSeparatedSpace_of_quasiSeparated (pullback.snd s f)⟩
+      (AlgebraicGeometry.isAffineHom_of_isAffine _)
+  change CompactSpace ↥(Limits.pullback s f) ∧ QuasiSeparatedSpace ↥(Limits.pullback s f)
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.snd s f),
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.snd s f)⟩
 
 section Middle
 
@@ -255,33 +257,33 @@ variable (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω]
 /-- The finite étale cover `Spec k[s]` of `Spec k` attached to a finite subset `s` of a separable
 algebraic extension. -/
 def adjoinFinsetFiniteEtaleOver (K : Type u) [Field K] [Algebra k K] [Algebra.IsSeparable k K]
-    (s : Finset K) : FiniteEtaleOver (Spec (.of k)) :=
+    (s : Finset K) : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) :=
   MorphismProperty.Over.mk ⊤
-    (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K)))))
     (finiteEtale_specMap_algebraMap_adjoin k K s)
 
 /-- The base change `X_{k[s]}` is connected when `X_Ω` is, for `Ω` algebraically closed. -/
 private theorem connectedSpace_pullback_adjoinFinsetFiniteEtaleOver [IsAlgClosed Ω] (K : Type u)
-    [Field K] [Algebra k K] [Algebra.IsSeparable k K] (s : Finset K) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
-    ConnectedSpace ↥(pullback (adjoinFinsetFiniteEtaleOver k K s).hom f) := by
+    [Field K] [Algebra k K] [Algebra.IsSeparable k K] (s : Finset K) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
+    ConnectedSpace ↥(Limits.pullback (adjoinFinsetFiniteEtaleOver k K s).hom f) := by
   have h₁ := (finiteEtale_specMap_algebraMap_adjoin k K s).1
   have h₂ := (finiteEtale_specMap_algebraMap_adjoin k K s).2
   let : Field (Algebra.adjoin k (s : Set K)) := (Subalgebra.isField_of_algebraic _).toField
   exact connectedSpace_pullback_of_connectedSpace_pullback_specMap_algebraMap k Ω f
-    (Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (s : Set K)))))
 
 /-- **The kernel of `π₁(X) → π₁(Spec k)` lies in the image of `π₁(X_{K_s})`**, for `K_s` the
 separable closure of `k` in an algebraically closed extension `Ω` with `X_Ω` connected: the
 preimages of an element of the kernel in the `π₁(X_{k[s]})` glue by Stacks 0BTV. -/
 private theorem exists_heq_etaleFundamentalGroupMap_separableClosure_of_map_eq_one [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
     [ConnectedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    [ConnectedSpace ↥(pullback (Spec.map (CommRingCat.ofHom
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    [ConnectedSpace ↥(Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (separableClosure k Ω)))) f)]
-    (y : GeometricPoint (pullback (Spec.map (CommRingCat.ofHom
+    (y : GeometricPoint (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap k (separableClosure k Ω)))) f))
     {z : GeometricPoint X} (hz : y.map (pullback.snd _ f) = z) (g : EtaleFundamentalGroup X z)
     (hg : etaleFundamentalGroupMap f z g = 1) :
@@ -292,17 +294,17 @@ private theorem exists_heq_etaleFundamentalGroupMap_separableClosure_of_map_eq_o
   have hD := AdjoinFinset.compactSpace_and_quasiSeparatedSpace_bcDiagram_obj k Ks f
   have : ∀ i, CompactSpace (D.obj i) := fun i ↦ (hD i).1
   have : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i ↦ (hD i).2
-  have : ∀ {i j : (Finset Ks)ᵒᵖ} (e : i ⟶ j), IsAffineHom (D.map e) :=
+  have : ∀ {i j : (Finset Ks)ᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e) :=
     fun e ↦ AdjoinFinset.bcDiagram_isAffineHom k Ks f e
-  let W : (Finset Ks)ᵒᵖ → FiniteEtaleOver (Spec (.of k)) :=
+  let W : (Finset Ks)ᵒᵖ → FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) :=
     fun i ↦ adjoinFinsetFiniteEtaleOver k Ks i.unop
-  have hconnI : ∀ i : (Finset Ks)ᵒᵖ, ConnectedSpace ↥(pullback (W i).hom f) := fun i ↦
+  have hconnI : ∀ i : (Finset Ks)ᵒᵖ, ConnectedSpace ↥(Limits.pullback (W i).hom f) := fun i ↦
     connectedSpace_pullback_adjoinFinsetFiniteEtaleOver k Ω Ks i.unop f
   let i₀ : (Finset Ks)ᵒᵖ := Opposite.op ∅
   have hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left) := fun j ↦ hconnI j.left
-  have : ConnectedSpace c.pt := inferInstanceAs (ConnectedSpace ↥(pullback
-    (Spec.map (CommRingCat.ofHom (algebraMap k Ks))) f))
-  let π : ∀ i : (Finset Ks)ᵒᵖ, pullback (W i).hom f ⟶ X := fun i ↦ pullback.snd (W i).hom f
+  have : ConnectedSpace c.pt := inferInstanceAs (ConnectedSpace ↥(Limits.pullback
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ks))) f))
+  let π : ∀ i : (Finset Ks)ᵒᵖ, Limits.pullback (W i).hom f ⟶ X := fun i ↦ pullback.snd (W i).hom f
   have hπ : ∀ i, finiteEtale (π i) := fun i ↦ ((finiteEtaleBaseChange f).obj (W i)).prop
   have hcπ : ∀ i, c.π.app i ≫ π i = pullback.snd _ f := fun i ↦
     AdjoinFinset.bcProj_snd k Ks f i
@@ -320,25 +322,25 @@ private theorem exists_heq_etaleFundamentalGroupMap_separableClosure_of_map_eq_o
 closed algebraic extension `Ω/k` and a quasi-compact quasi-separated scheme `X` over `k` with
 `X_Ω` connected. See the module docstring for the argument. -/
 theorem ker_le_range_etaleFundamentalGroupMap_isAlgClosed [IsAlgClosed Ω]
-    [Algebra.IsAlgebraic k Ω] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X]
+    [Algebra.IsAlgebraic k Ω] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X]
     [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     (etaleFundamentalGroupMap f
-        (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.ker
+        (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.ker
       ≤ (etaleFundamentalGroupMap (pullback.fst f
-          (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom.range := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom.range := by
   let : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
   intro g hg
   rw [MonoidHom.mem_ker] at hg
   let Ks := separableClosure k Ω
-  let sKs := Spec.map (CommRingCat.ofHom (algebraMap k Ks))
-  let sK := Spec.map (CommRingCat.ofHom (algebraMap k Ω))
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap Ks Ω))
+  let sKs := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ks))
+  let sK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))
+  let ι := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ks Ω))
   have hι : ι ≫ sKs = sK := specMap_algebraMap_comp_specMap_algebraMap k Ks Ω
   -- The universal homeomorphism `X_Ω ⟶ X_{K_s}`.
-  let h : pullback f sK ⟶ pullback sKs f :=
+  let h : Limits.pullback f sK ⟶ Limits.pullback sKs f :=
     pullback.lift (pullback.snd f sK ≫ ι) (pullback.fst f sK) (by
       rw [Category.assoc, hι, pullback.condition])
   have hcomp : h ≫ pullback.snd sKs f = pullback.fst f sK := pullback.lift_snd _ _ _
@@ -351,8 +353,8 @@ theorem ker_le_range_etaleFundamentalGroupMap_isAlgClosed [IsAlgClosed Ω]
     exact ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip
       (Stacks.EtaleCohomology.specMap_universalHomeomorphism_of_isPurelyInseparable
         Ks Ω).universally_isHomeomorph⟩
-  have : Surjective h := Stacks.Etale.surjective_of_universalHomeomorphism h
-  have : ConnectedSpace ↥(pullback sKs f) := h.surjective.connectedSpace h.continuous
+  have : AlgebraicGeometry.Surjective h := Stacks.Etale.surjective_of_universalHomeomorphism h
+  have : ConnectedSpace ↥(Limits.pullback sKs f) := h.surjective.connectedSpace h.continuous
   obtain ⟨τ, hτg⟩ := exists_heq_etaleFundamentalGroupMap_separableClosure_of_map_eq_one k Ω f
     (x.map h) (GeometricPoint.map_map_of_comp_eq x h _ hcomp) g hg
   -- Lift along the universal homeomorphism.
@@ -367,15 +369,15 @@ theorem ker_le_range_etaleFundamentalGroupMap_isAlgClosed [IsAlgClosed Ω]
 algebraic extension `Ω/k` and a quasi-compact quasi-separated scheme `X` over `k` with `X_Ω`
 connected, the image of `π₁(X_Ω) → π₁(X)` is the kernel of `π₁(X) → π₁(Spec k)`. -/
 theorem range_etaleFundamentalGroupMap_eq_ker_isAlgClosed [IsAlgClosed Ω]
-    [Algebra.IsAlgebraic k Ω] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X]
+    [Algebra.IsAlgebraic k Ω] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X]
     [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     (etaleFundamentalGroupMap
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom.range =
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom.range =
       (etaleFundamentalGroupMap f (x.map (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.ker := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.ker := by
   let : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
   refine le_antisymm ?_ (ker_le_range_etaleFundamentalGroupMap_isAlgClosed k Ω f x)
   rintro _ ⟨σ, rfl⟩
@@ -402,37 +404,37 @@ quotient map. Both maps are the continuous homomorphisms induced by the projecti
 topologies (`AlgebraicGeometry.etaleFundamentalGroupCompactSpace` and its companions). -/
 @[stacks 0BTX, sga "1 XIII 4.0" "vu = 1", sga "1 XIII 4.4" "special case"]
 theorem topologicalShortExact_etaleFundamentalGroupMap_isAlgClosure (k kbar : Type u) [Field k]
-    [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
     letI : ConnectedSpace ↥X :=
       connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k kbar f
     Function.Injective (etaleFundamentalGroupMap
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x) ∧
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x) ∧
       Topology.IsClosedEmbedding (etaleFundamentalGroupMap
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x) ∧
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x) ∧
       (etaleFundamentalGroupMap
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x).toMonoidHom.range =
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x).toMonoidHom.range =
         (etaleFundamentalGroupMap f
           (x.map (pullback.fst f
-            (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))).toMonoidHom.ker ∧
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))).toMonoidHom.ker ∧
       Function.Surjective (etaleFundamentalGroupMap f
-          (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))) ∧
+          (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))) ∧
       Topology.IsQuotientMap (etaleFundamentalGroupMap f
-          (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))) := by
+          (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))) := by
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k kbar := IsAlgClosure.isAlgebraic
   let : ConnectedSpace ↥X :=
     connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k kbar f
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   have := forall_finite_finiteEtaleFiberFunctor_obj
-    (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   have := forall_finite_finiteEtaleFiberFunctor_obj
-    ((x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f)
+    ((x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f)
   have hinj := injective_etaleFundamentalGroupMap_of_isAlgebraic k kbar f x
   have hsurj := surjective_etaleFundamentalGroupMap_isAlgClosed k kbar f
-    (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   exact ⟨hinj, (map_continuous _).isClosedEmbedding hinj,
     range_etaleFundamentalGroupMap_eq_ker_isAlgClosed k kbar f x, hsurj,
     (map_continuous _).isClosedMap.isQuotientMap (map_continuous _) hsurj⟩
@@ -445,16 +447,16 @@ variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- The spectrum map of a field extension is surjective: its target is a single point. -/
 theorem surjective_specMap_algebraMap_field (k K : Type u) [Field k] [Field K] [Algebra k K] :
-    Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
   ⟨fun _ ↦ ⟨Nonempty.some inferInstance, Subsingleton.elim _ _⟩⟩
 
 /-- A scheme over `k` is connected as soon as some base change of it to a field extension of `k`
 is connected: the projection is a base change of the surjection `Spec K ⟶ Spec k`. -/
-theorem connectedSpace_of_isPullback_specMap_algebraMap {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+theorem connectedSpace_of_isPullback_specMap_algebraMap {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] : ConnectedSpace X := by
-  have : Surjective q := MorphismProperty.of_isPullback (P := @Surjective) hbc.flip
+  have : AlgebraicGeometry.Surjective q := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hbc.flip
     (surjective_specMap_algebraMap_field k K)
   exact q.surjective.connectedSpace q.continuous
 
@@ -463,29 +465,29 @@ theorem connectedSpace_of_isPullback_specMap_algebraMap {X X' : Scheme.{u}}
 `π₁(X') → π₁(Y)` is surjective: by Stacks 0363 a connected finite étale cover of `Y` stays
 connected after base change to `K`. -/
 private theorem surjective_etaleFundamentalGroupMap_of_isPullback_isAlgClosed (kb : Type u)
-    [Field kb] [Algebra kb K] [IsAlgClosed kb] {Y X' : Scheme.{u}} [ConnectedSpace Y]
+    [Field kb] [Algebra kb K] [IsAlgClosed kb] {Y X' : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y]
     [ConnectedSpace X']
-    (p : Y ⟶ Spec (.of kb)) (m : X' ⟶ Y) (fK : X' ⟶ Spec (.of K))
-    (hm : IsPullback m fK p (Spec.map (CommRingCat.ofHom (algebraMap kb K))))
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of kb)) (m : X' ⟶ Y) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hm : IsPullback m fK p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kb K))))
     (x : GeometricPoint X') : Function.Surjective (etaleFundamentalGroupMap m x) := by
   refine surjective_etaleFundamentalGroupMap_of_isConnected_finiteEtaleBaseChange m x
     fun V hV ↦ ?_
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap kb K))
+  let ι := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kb K))
   have : IsSepClosed kb := IsSepClosed.of_isAlgClosed kb
-  have : GeometricallyConnected (V.hom ≫ p) :=
+  have : AlgebraicGeometry.GeometricallyConnected (V.hom ≫ p) :=
     (geometricallyConnected_iff_connectedSpace kb (V.hom ≫ p)).mpr
       (connectedSpace_left_of_isConnected V hV)
   have hpb : IsPullback (pullback.fst V.hom m) (pullback.snd V.hom m ≫ fK) (V.hom ≫ p) ι :=
     (IsPullback.of_hasPullback V.hom m).paste_vert hm
-  have : ConnectedSpace ↥(pullback (V.hom ≫ p) ι) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (f := pullback.snd (V.hom ≫ p) ι)
+  have : ConnectedSpace ↥(Limits.pullback (V.hom ≫ p) ι) :=
+    AlgebraicGeometry.GeometricallyConnected.connectedSpace_of_subsingleton (f := pullback.snd (V.hom ≫ p) ι)
   exact @isConnected_of_connectedSpace_left _ ((finiteEtaleBaseChange m).obj V)
-    ((Scheme.homeoOfIso hpb.isoPullback).connectedSpace_iff.mpr inferInstance)
+    ((AlgebraicGeometry.Scheme.homeoOfIso hpb.isoPullback).connectedSpace_iff.mpr inferInstance)
 
 /-- **Exactness in the middle passes along a surjection on `π₁`.** If `π₁(Y) → π₁(X) → π₁(B)` is
 exact in the middle and `π₁(X') → π₁(Y)` is surjective, then so is `π₁(X') → π₁(X) → π₁(B)` for the
 composite `q = m ≫ r : X' ⟶ X`. -/
-private theorem range_etaleFundamentalGroupMap_eq_ker_of_comp_of_surjective {X' Y X B : Scheme.{u}}
+private theorem range_etaleFundamentalGroupMap_eq_ker_of_comp_of_surjective {X' Y X B : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X'] [ConnectedSpace Y] [ConnectedSpace X] [ConnectedSpace B] (m : X' ⟶ Y)
     (r : Y ⟶ X) (f : X ⟶ B) (q : X' ⟶ X) (hm : m ≫ r = q) (x : GeometricPoint X')
     (hsurj : Function.Surjective (etaleFundamentalGroupMap m x))
@@ -530,9 +532,9 @@ a quasi-compact quasi-separated scheme over `k` and `X'` a base change of `X` to
 pullback square, with `X'` connected. Then the image of `π₁(X') → π₁(X)` is the kernel of
 `π₁(X) → π₁(Spec k)`. -/
 theorem range_etaleFundamentalGroupMap_eq_ker_of_isPullback_isAlgClosed [IsAlgClosed K]
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
-    (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
+    (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X') :
     letI : ConnectedSpace X := connectedSpace_of_isPullback_specMap_algebraMap k K f q fK hbc
     (etaleFundamentalGroupMap q x).toMonoidHom.range =
@@ -541,18 +543,18 @@ theorem range_etaleFundamentalGroupMap_eq_ker_of_isPullback_isAlgClosed [IsAlgCl
   let kb := algebraicClosure k K
   have : IsAlgClosed kb := IsAlgClosure.isAlgClosed k
   have : Algebra.IsAlgebraic k kb := IsAlgClosure.isAlgebraic
-  let sb := Spec.map (CommRingCat.ofHom (algebraMap k kb))
-  let sK := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let ι := Spec.map (CommRingCat.ofHom (algebraMap kb K))
+  let sb := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kb))
+  let sK := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let ι := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap kb K))
   have hι : ι ≫ sb = sK := specMap_algebraMap_comp_specMap_algebraMap k kb K
   -- The comparison morphism `X' ⟶ X_k̄`, a base change of `Spec K ⟶ Spec k̄`.
-  let m : X' ⟶ pullback f sb := pullback.lift q (fK ≫ ι) (by rw [Category.assoc, hι, hbc.w])
+  let m : X' ⟶ Limits.pullback f sb := pullback.lift q (fK ≫ ι) (by rw [Category.assoc, hι, hbc.w])
   have hm : m ≫ pullback.fst f sb = q := pullback.lift_fst _ _ _
   have hleft : IsPullback m fK (pullback.snd f sb) ι := by
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f sb)
     rw [hm, hι]
     exact hbc
-  have : ConnectedSpace ↥(pullback f sb) :=
+  have : ConnectedSpace ↥(Limits.pullback f sb) :=
     connectedSpace_of_isPullback_specMap_algebraMap kb K (pullback.snd f sb) m fK hleft
   have hsurj := surjective_etaleFundamentalGroupMap_of_isPullback_isAlgClosed K kb
     (pullback.snd f sb) m fK hleft x
@@ -563,9 +565,9 @@ theorem range_etaleFundamentalGroupMap_eq_ker_of_isPullback_isAlgClosed [IsAlgCl
 quasi-compact quasi-separated scheme `X` over `k` to any algebraically closed extension `K` of
 `k`, with `X'` connected: it is the kernel of `π₁(X) → π₁(Spec k)`. -/
 theorem normal_range_etaleFundamentalGroupMap_of_isPullback_isAlgClosed [IsAlgClosed K]
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
-    (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    {X X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [CompactSpace X] [QuasiSeparatedSpace X]
+    (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X') :
     letI : ConnectedSpace X := connectedSpace_of_isPullback_specMap_algebraMap k K f q fK hbc
     (etaleFundamentalGroupMap q x).toMonoidHom.range.Normal := by
@@ -578,3 +580,4 @@ end IsPullback
 end AlgebraicGeometry
 
 end
+end Stacks

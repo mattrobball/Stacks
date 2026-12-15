@@ -16,12 +16,13 @@ functor `Hom(K, -)`, and proves the main results: `tensorWithComplexDG`,
 `tensorWithComplexDG_regular` and `tensorWithComplexDG_preservesCoproducts`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open DifferentialGraded DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -1076,3 +1077,5 @@ public theorem tensorWithComplexDG_preservesCoproducts
     |>.preservesColimitsOfShape
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

@@ -37,9 +37,11 @@ which lives in `A`'s universe.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- Extending an ideal along a finite map does not increase the local cohomology cutoff. -/
 private theorem localCohomologyCutoff_map_le
@@ -132,3 +134,4 @@ theorem localCohomologyCutoff_map_eq
   le_antisymm (localCohomologyCutoff_map_le I M hA) (le_localCohomologyCutoff_map I M hA)
 
 end Module
+end Stacks

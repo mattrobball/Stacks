@@ -37,7 +37,7 @@ All in the namespace `Stacks.Cohomology.DerivedPullbackTensor`:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ w₃ u
 
@@ -57,9 +57,9 @@ lemma tensorHom_eq_strict
     (u : A ⟶ A') (v : B ⟶ B') :
     u ⊗ₘ v = @MonoidalCategoryStruct.tensorHom _ _
       (Stacks.PullbackGradedAlgebra.monoidalCategory X).toMonoidalCategoryStruct _ _ _ _ u v :=
-  (tensorHom_def u v).trans ((congrArg₂ (· ≫ ·) (Stacks.RingedSpace.whiskerRight_eq_strict u B)
+  (MonoidalCategory.tensorHom_def u v).trans ((congrArg₂ (· ≫ ·) (Stacks.RingedSpace.whiskerRight_eq_strict u B)
     (Stacks.RingedSpace.whiskerLeft_eq_strict A' v)).trans
-      (@tensorHom_def _ _ (Stacks.PullbackGradedAlgebra.monoidalCategory X) _ _ _ _ u v).symm)
+      (@MonoidalCategory.tensorHom_def _ _ (Stacks.PullbackGradedAlgebra.monoidalCategory X) _ _ _ _ u v).symm)
 
 /-- The unit half of `isMonoidal_modulePullbackComp_hom`, in the spelling of
 `RingedSpaceModuleAdjunction`. -/
@@ -168,7 +168,7 @@ theorem isMonoidal_derivedPullbackCompIsoCanonical_hom_canonical :
         (derivedPullbackCanonicalMonoidal g).toLaxMonoidal
         (derivedPullbackCanonicalMonoidal f).toLaxMonoidal)
       (derivedPullbackCanonicalMonoidal (f ≫ g)).toLaxMonoidal :=
-  @NatTrans.IsMonoidal.reseat_comp _ _ _ _ _ _
+  @CategoryTheory.NatTrans.IsMonoidal.reseat_comp _ _ _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Z.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) _ _ _ _ _ _ _ _ _

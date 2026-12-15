@@ -104,15 +104,15 @@ ringed space, and reading it as `Stacks.DerivedQCoh.IsDQCoh` fits the budget fro
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.Cohomology.OpenSubspace
 open Stacks.Cohomology.PerfectComplexes
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.DerivedQCoh.OpenLift
 

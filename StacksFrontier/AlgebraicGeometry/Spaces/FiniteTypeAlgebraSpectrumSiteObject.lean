@@ -20,27 +20,29 @@ site as an object over `T`; an `A`-algebra map `R ⟶ R'` gives a morphism of th
 * [Stacks Project, Tag 08AW](https://stacks.math.columbia.edu/tag/08AW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- The morphism of schemes `Spec R ⟶ T₀` for an `A`-algebra `R`, `A = Γ(T₀, ⊤)`. -/
 def algebraSpectrumMap (R : Type u) [CommRing R]
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R] :
-    Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj T :=
-  Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R)) ≫
+    AlgebraicGeometry.Spec (.of R) ⟶ (BigFppfOver.toScheme B S hS).obj T :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R)) ≫
     ((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv
 
 /-- The morphism `Spec R ⟶ T₀` is quasi-compact. -/
 instance (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R] :
-    QuasiCompact (algebraSpectrumMap B S hS T R) := by
+    AlgebraicGeometry.QuasiCompact (algebraSpectrumMap B S hS T R) := by
   unfold algebraSpectrumMap
   infer_instance
 
@@ -48,12 +50,12 @@ instance (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj
 type. -/
 instance (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R]
     [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R] :
-    LocallyOfFiniteType (algebraSpectrumMap B S hS T R) := by
+    AlgebraicGeometry.LocallyOfFiniteType (algebraSpectrumMap B S hS T R) := by
   have : (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R).FiniteType :=
     RingHom.finiteType_algebraMap.mpr inferInstance
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R))) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr this
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr this
   unfold algebraSpectrumMap
   infer_instance
 
@@ -72,12 +74,12 @@ variable (R : Type u) [CommRing R] [Algebra Γ((BigFppfOver.toScheme B S hS).obj
 /-- The underlying scheme of `algebraSpectrumOver B S hS T R` is `Spec R`. -/
 @[simp]
 theorem toScheme_obj_algebraSpectrumOver :
-    (BigFppfOver.toScheme B S hS).obj (algebraSpectrumOver B S hS T R) = Spec (.of R) :=
+    (BigFppfOver.toScheme B S hS).obj (algebraSpectrumOver B S hS T R) = AlgebraicGeometry.Spec (.of R) :=
   rfl
 
 /-- The underlying scheme of `algebraSpectrumOver B S hS T R` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraSpectrumOver B S hS T R)) :=
-  inferInstanceAs (IsAffine (Spec (.of R)))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraSpectrumOver B S hS T R)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))
 
 /-- The morphism `Spec R ⟶ T` of the site. -/
 def algebraSpectrumSiteHom : algebraSpectrumOver B S hS T R ⟶ T :=
@@ -91,14 +93,14 @@ def algebraSpectrumSiteMap (R' : Type u) [CommRing R']
     [Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) R']
     (φ : R →ₐ[Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)] R') :
     algebraSpectrumOver B S hS T R' ⟶ algebraSpectrumOver B S hS T R :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom)))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom)))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ (algebraSpectrumMap B S hS T R ≫
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ (algebraSpectrumMap B S hS T R ≫
         B.inclusion.map T.hom) = algebraSpectrumMap B S hS T R' ≫ B.inclusion.map T.hom
       rw [← Category.assoc]
       congr 1
-      rw [algebraSpectrumMap, algebraSpectrumMap, ← Category.assoc, ← Spec.map_comp]
+      rw [algebraSpectrumMap, algebraSpectrumMap, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext x
       exact φ.commutes x)
@@ -112,9 +114,9 @@ theorem algebraSpectrumSiteMap_comp_siteHom (R' : Type u) [CommRing R']
     algebraSpectrumSiteMap B S hS T R R' φ ≫ algebraSpectrumSiteHom B S hS T R =
       algebraSpectrumSiteHom B S hS T R' :=
   Over.OverMorphism.ext (by apply ObjectProperty.hom_ext; exact
-    (show Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ algebraSpectrumMap B S hS T R =
+    (show AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ algebraSpectrumMap B S hS T R =
       algebraSpectrumMap B S hS T R' by
-      rw [algebraSpectrumMap, algebraSpectrumMap, ← Category.assoc, ← Spec.map_comp]
+      rw [algebraSpectrumMap, algebraSpectrumMap, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       congr 2
       ext x
       exact φ.commutes x))
@@ -122,3 +124,4 @@ theorem algebraSpectrumSiteMap_comp_siteHom (R' : Type u) [CommRing R']
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,15 +34,17 @@ isomorphism of the two pointwise groupoid fibrations with the stackification map
 two clauses of Stacks 02ZN transport along an equivalence over the site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The arrow of the image of a morphism of the pointwise presentation under the map of
@@ -110,7 +112,7 @@ theorem quotientPrestackMap_comp {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H) :
     quotientPrestackMap φ ⋙ (quotientPrestack H).p = (quotientPrestack G).p := by
   change (quotientPrestackEquivalence G).inverse ⋙ (quotientPointwiseMap φ).toFunctor ⋙
-    (presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).p = _
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).p = _
   rw [(quotientPointwiseMap φ).w]
   rfl
 
@@ -131,7 +133,7 @@ theorem quotientPrestackMap_comp_eq_id {G H : GroupoidInAlgebraicSpaces C S hS B
 site**, with the inverse induced by the inverse isomorphism and identities as unit and counit. -/
 noncomputable def quotientPrestackMapIsEquivalenceOver {G H : GroupoidInAlgebraicSpaces C S hS B}
     (e : GroupoidInAlgebraicSpaces.Iso G H) :
-    Functor.IsEquivalenceOver (quotientPrestack G).p (quotientPrestack H).p
+    CategoryTheory.Functor.IsEquivalenceOver (quotientPrestack G).p (quotientPrestack H).p
       (quotientPrestackMap e.hom) where
   inv := quotientPrestackMap e.inv
   inv_over := quotientPrestackMap_comp e.inv
@@ -149,7 +151,7 @@ noncomputable def quotientPrestackMapIsEquivalenceOver {G H : GroupoidInAlgebrai
 /-- The map of lifted presentations is a 1-morphism of fibred categories over the site. -/
 theorem isFibredOneMorphism_quotientPrestackMap {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H) :
-    (quotientPrestack G).p.IsFibredOneMorphism (quotientPrestack H).p (quotientPrestackMap φ) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (quotientPrestack G).p (quotientPrestack H).p (quotientPrestackMap φ)) :=
   (isFiberedInGroupoids_quotientPrestack H).isFibredOneMorphism (quotientPrestackMap_comp φ)
 
 /-- **The 1-morphism of Stacks 046Q induced by an isomorphism of groupoids is an equivalence over
@@ -158,19 +160,19 @@ the composite of an equivalence of the lifted presentations with the stackificat
 so it satisfies the recognition criterion of Stacks 02ZN and 02ZP. -/
 theorem nonempty_isEquivalenceOver_quotientMapExtension {G H : GroupoidInAlgebraicSpaces C S hS B}
     (e : GroupoidInAlgebraicSpaces.Iso G H) :
-    Nonempty (Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (quotientStack G).p (quotientStack H).p
       (quotientMapExtension e.hom)) := by
   let J := BigFppfOver.topology C S hS
   have hE := isFibredOneMorphism_quotientPrestackMap e.hom
   have hK := isFibredOneMorphism_toQuotientStack H
   have hclauses :=
-    Functor.Stackification.isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver
+    CategoryTheory.Functor.Stackification.isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver
       hE (quotientPrestackMapIsEquivalenceOver e) hK J (isLocallyBijective_toQuotientStack H)
       (essImage_toQuotientStack H)
-  have hH : (quotientStack G).p.IsFibredOneMorphism (quotientStack H).p
-      (quotientMapExtension e.hom) :=
+  have hH : (CategoryTheory.Functor.IsFibredOneMorphism (quotientStack G).p (quotientStack H).p
+      (quotientMapExtension e.hom)) :=
     (isFiberedInGroupoids_quotientStack H).isFibredOneMorphism (quotientMapExtension_comp e.hom)
-  exact Functor.Stackification.nonempty_isEquivalenceOver_of_natIso
+  exact CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_of_natIso
     (isFibredOneMorphism_toQuotientStack G) hH J (hE.comp hK) (quotientMapExtensionUnit e.hom)
     (quotientMapExtensionUnit_hom_isHomLift e.hom) (isLocallyBijective_toQuotientStack G)
     (essImage_toQuotientStack G) hclauses.1 hclauses.2 (isStack_quotientStack G)
@@ -198,14 +200,15 @@ groupoids in algebraic spaces over `B` induces an equivalence `[G] ≅ [H]` over
 identifies the two structure arrows to `B` of Stacks 044R. -/
 theorem nonempty_equivalenceOver_quotientStackToBase_of_iso
     {G H : GroupoidInAlgebraicSpaces C S hS B} (e : GroupoidInAlgebraicSpaces.Iso G H) :
-    Nonempty (BasedCategory.EquivalenceOver (quotientStackToBase G) (quotientStackToBase H)) := by
+    Nonempty (CategoryTheory.BasedCategory.EquivalenceOver (quotientStackToBase G) (quotientStackToBase H)) := by
   obtain ⟨E⟩ := nonempty_isEquivalenceOver_quotientMapExtension e
-  let eqv : BasedCategory.Equivalence (quotientStack G) (quotientStack H) :=
-    (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-      (quotientMapExtension_comp e.hom) E).toBasedEquivalence
+  let eqv : CategoryTheory.BasedCategory.Equivalence (quotientStack G) (quotientStack H) :=
+    (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
+      (quotientMapExtension_comp e.hom) E))
   exact ⟨{ equiv := eqv
            compIso := eqToIso (quotientStackMap_comp_quotientStackToBase e.hom) }⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

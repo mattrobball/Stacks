@@ -59,7 +59,7 @@ case; every finite ring is isomorphic to one in `Type`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.FilteredDerived
+open CategoryTheory AlgebraicGeometry _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -83,7 +83,7 @@ bounded below complex; RΓ_c(X_k̄, K) through any compactification (one exists 
   sga "4½ Rapport 4.10" "special case",
   sga "4½ Rapport 5.13" "more general"]
 theorem isPerfect_compactSupport_and_sum_stalkTrace_eq_compactSupportLefschetzNumber
-    (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ]
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
     [CharP kbar p] (hcard : Fintype.card k = p ^ q)
@@ -91,8 +91,8 @@ theorem isPerfect_compactSupport_and_sum_stalkTrace_eq_compactSupportLefschetzNu
     (X : B.Scheme) (f : X.obj ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f]
     [QuasiCompact f] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) :
-    Nonempty (CompactificationOf (Over.mk f)) ∧
-      ∀ j : CompactificationOf (Over.mk f),
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) ∧
+      ∀ j : AlgebraicGeometry.CompactificationOf (Over.mk f),
         StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
           (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar K)) ∧
         ∃ (hX : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -104,7 +104,7 @@ theorem isPerfect_compactSupport_and_sum_stalkTrace_eq_compactSupportLefschetzNu
                   (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.val K)) =
             canonicalCompactSupportLefschetzNumber.{u, 0} Λ f j kbar p q hcard K hX := by
   refine ⟨?_, fun j => ?_⟩
-  · obtain ⟨j, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace f
+  · obtain ⟨j, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f
     exact ⟨j⟩
   obtain ⟨hX, hs, heq⟩ := canonicalTraceFormula_of_curves kbar p q hcard
     (directImagePreservesCtf B Λ k hcop)

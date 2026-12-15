@@ -43,9 +43,9 @@ is `Dualizing.tensorComparisonCompatibility_of_kFlat_tail`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -86,13 +86,13 @@ public theorem derivedExtensionScalarsAdjunction_unit_app_tensor_kFlat
           (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L)) =
       (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).hom ≫
         (DerivedCategory.Q.map
-            (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+              (ComplexShape.up ℤ))).unit.app (tensorComplex.{uR, max uR uA uM} K L)) ≫
           (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors.inv.app
               (((ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj (tensorComplex.{uR, max uR uA uM} K L)) ≫
             (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategory.map
-              (inv (comparison.app (tensorComplex.{uR, max uR uA uM} K L)))) ≫
+              (CategoryTheory.inv (comparison.app (tensorComplex.{uR, max uR uA uM} K L)))) ≫
         (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategory.map
           (F.map (derivedTensor_comparison.{uR, max uR uA uM} R K L hL).inv) :=
   derivedExtensionScalarsAdjunction_unit_app_eq_of_model.{uR, uA, uM} f F comparison

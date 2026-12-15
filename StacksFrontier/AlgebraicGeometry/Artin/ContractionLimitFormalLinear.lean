@@ -23,25 +23,27 @@ the open `O` of `S` are unique. In the proof of Stacks 0GI5 this makes the ring 
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
 
 /-- **Maps into an open of the base are unique.** -/
-theorem hom_ext_yoneda_openObj (O : S.Opens) (hOC : B.Contains (O : Scheme.{u}))
+theorem hom_ext_yoneda_openObj (O : S.Opens) (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a b : F ⟶ yoneda.obj (openObj hS O hOC)) : a = b := by
   ext T x
   refine BigFppfOver.map_toScheme_injective B S hS ?_
@@ -50,20 +52,20 @@ theorem hom_ext_yoneda_openObj (O : S.Opens) (hOC : B.Contains (O : Scheme.{u}))
     congrArg (fun k => k.hom) (Over.w (c.app T x))
   exact (cancel_mono O.ι).1 ((h a).trans (h b).symm)
 
-variable (O : S.Opens) [IsAffine (O : Scheme.{u})] (hOC : B.Contains (O : Scheme.{u}))
+variable (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   {DB : QuotientSystem B S hS Bt}
-  (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
+  (ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-      (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
+    DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι)
 
 /-- The morphism `Spec (B ⧸ J) ⟶ O` of a quotient stage. -/
 def stageToOpen (J : WeakIdeals Bt) : stageObj DB J ⟶ openObj hS O hOC :=
   FormalSpace.siteHom B S hS
-    (Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk (OrderDual.ofDual J).val).comp ρ)) ≫
-      (O : Scheme.{u}).isoSpec.inv) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk (OrderDual.ofDual J).val).comp ρ)) ≫
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv) (by
     change _ ≫ O.ι = DB.overS (OrderDual.ofDual J)
     rw [hρ]
     exact Category.assoc _ _ _)
@@ -71,30 +73,30 @@ def stageToOpen (J : WeakIdeals Bt) : stageObj DB J ⟶ openObj hS O hOC :=
 omit [IsTopologicalRing Bt] [IsLinearTopology Bt Bt] in
 /-- On global sections, the morphism `stageToOpen` sends `r ∈ Γ(O, ⊤)` to the image of `ρ r` in
 `B ⧸ J`. -/
-theorem appTop_stageToOpen (J : WeakIdeals Bt) (r : Γ((O : Scheme.{u}), ⊤)) :
+theorem appTop_stageToOpen (J : WeakIdeals Bt) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     ((BigFppfOver.toScheme B S hS).map (stageToOpen O hOC ρ hρ J)).appTop.hom r =
       stageRingHom DB J (ρ r) := by
-  change ((Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk (OrderDual.ofDual J).val).comp ρ)) ≫
-    (O : Scheme.{u}).isoSpec.inv).appTop).hom r = _
+  change ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk (OrderDual.ofDual J).val).comp ρ)) ≫
+    (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv).appTop).hom r = _
   have hiso :
-      (O : Scheme.{u}).isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ((O : Scheme.{u}), ⊤)).inv := by
-    rw [← cancel_mono (Scheme.ΓSpecIso Γ((O : Scheme.{u}), ⊤)).hom, Iso.inv_hom_id,
-      ← Scheme.toSpecΓ_appTop, ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id]
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)).inv := by
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)).hom, Iso.inv_hom_id,
+      ← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, Iso.hom_inv_id]
     rfl
-  rw [Scheme.Hom.comp_appTop, hiso, ← Scheme.ΓSpecIso_inv_naturality]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, hiso, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 /-- `V ⟶ O` as a morphism of the site. -/
-def toOpen {V : BigFppfOver B S hS} (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : Scheme.{u}))
+def toOpen {V : BigFppfOver B S hS} (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : AlgebraicGeometry.Scheme.{u}))
     (hf : f ≫ O.ι = V.hom.hom) : V ⟶ openObj hS O hOC :=
   FormalSpace.siteHom B S hS f hf
 
 include hρ hOC in
 /-- **The ring map of a morphism to `Spf B` is `R`-linear.** -/
-theorem formalRingHom_ρ {X : AlgebraicSpaces B S hS} (hX : IsQuasiCompactSpace B S hS X.obj)
+theorem formalRingHom_ρ {X : AlgebraicSpaces B S hS} (hX : Space.IsQuasiCompactSpace B S hS X.obj)
     (F : sheafifiedULift B S hS X.obj ⟶ formalSpectrum DB) {V : BigFppfOver B S hS}
-    (g : X.obj ⟶ yoneda.obj V) (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : Scheme.{u}))
-    (hf : f ≫ O.ι = V.hom.hom) (r : Γ((O : Scheme.{u}), ⊤)) :
+    (g : X.obj ⟶ yoneda.obj V) (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : AlgebraicGeometry.Scheme.{u}))
+    (hf : f ≫ O.ι = V.hom.hom) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     formalRingHom hB X hX F (ρ r) =
       pullbackRingHom B V (ObjectProperty.homMk g) (f.appTop.hom r) := by
   obtain ⟨J, t, ht⟩ := exists_isStageFactor hB X hX F
@@ -108,7 +110,7 @@ theorem formalRingHom_ρ {X : AlgebraicSpaces B S hS} (hX : IsQuasiCompactSpace 
     (ObjectProperty.homMk m : X ⟶ schemeSpace (openObj hS O hOC)) r) e).trans
       (pullbackRingHom_homMk_comp X g (toOpen O hOC f hf) r)
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {X : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V)
@@ -116,13 +118,13 @@ variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V
   (hZI : ∀ x, x ∈ Z ↔ Space.pointsToScheme B S hS V x ∈
     ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-  (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+  (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
 
 include hρ hOC in
 /-- **The ring map `ψ_F` of the tower ring is `R`-linear.** -/
 theorem towerRingHom_ρ (F : completionSheaf B S hS X.obj (pointsMap B S hS X.obj g ⁻¹' Z) ⟶
-      formalSpectrum DB) (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : Scheme.{u}))
-    (hf : f ≫ O.ι = V.hom.hom) (r : Γ((O : Scheme.{u}), ⊤)) :
+      formalSpectrum DB) (f : (BigFppfOver.toScheme B S hS).obj V ⟶ (O : AlgebraicGeometry.Scheme.{u}))
+    (hf : f ≫ O.ι = V.hom.hom) (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     towerRingHom g hZI hqc hB F (ρ r) =
       towerOf I g (pullbackRingHom B V (spaceHom V g) (f.appTop.hom r)) := by
   refine Subtype.ext (funext fun n => ?_)
@@ -137,3 +139,4 @@ theorem towerRingHom_ρ (F : completionSheaf B S hS X.obj (pointsMap B S hS X.ob
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

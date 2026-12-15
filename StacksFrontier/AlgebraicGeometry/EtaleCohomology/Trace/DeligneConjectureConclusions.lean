@@ -216,7 +216,7 @@ public theorem HasDeligneConclusions.contragredient {Fr : P → G} {p : ℕ} {ι
     have h0 : ((((ρ (Fr x) : GL (Fin r) K) : Matrix (Fin r) (Fin r) K)).charpoly.map ι).coeff 0
         ≠ 0 := by
       rw [coeff_map]
-      exact (map_ne_zero ι).2 (charpoly_coeff_zero_ne_zero _)
+      exact (_root_.map_ne_zero ι).2 (charpoly_coeff_zero_ne_zero _)
     obtain ⟨hz0, hinv⟩ := isRoot_inv_of_isRoot_dualCharpoly hmonic h0 hz
     have h1 := h.norm_eq_one x z⁻¹ hinv
     rwa [norm_inv, inv_eq_one] at h1

@@ -40,31 +40,33 @@ result into `ℱ` as the range of a monomorphism
 * [Stacks Project, Tag 085M](https://stacks.math.columbia.edu/tag/085M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Every local section of a quasi-coherent module lies locally in a finite type quasi-coherent
 submodule**, on an algebraic space with the germ exhaustion property. -/
 theorem exists_sieve_mem_of_finiteTypeGermExhaustion (hX : FiniteTypeGermExhaustion B S hS X)
-    {F : Modules.{u, u} B S hS X.obj X.property} (hF : F.IsQuasicoherentOnSite)
+    {F : Modules.{u, u} B S hS X.obj X.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS X.obj) (s : F.val.obj (op V)) :
     ∃ T : Sieve V, T ∈ SmallEtale.topology B S hS X.obj V ∧
       ∀ ⦃Z : SmallEtale B S hS X.obj⦄ (f : Z ⟶ V), T f →
-        ∃ K : {K : F.Submodule // K.toSheafOfModules.IsQuasicoherentOnSite ∧
+        ∃ K : {K : F.Submodule // (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
             K.toSheafOfModules.IsFiniteType},
           F.val.map f.op s ∈ K.val.obj (op Z) := by
   let T : Sieve V :=
-    { arrows := fun Z f => ∃ K : {K : F.Submodule // K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    { arrows := fun Z f => ∃ K : {K : F.Submodule // (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
           K.toSheafOfModules.IsFiniteType}, F.val.map f.op s ∈ K.val.obj (op Z)
       downward_closed := by
         rintro Z W f ⟨K, hK⟩ h
@@ -87,15 +89,15 @@ theorem exists_sieve_mem_of_finiteTypeGermExhaustion (hX : FiniteTypeGermExhaust
 
 /-- **A section of a quasi-coherent module over an affine chart of a qcqs algebraic space lies in
 a quasi-coherent submodule of finite type.** -/
-theorem exists_finiteType_mem_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteType_mem_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-    {F : Modules.{u, u} B S hS X.obj X.property} (hF : F.IsQuasicoherentOnSite)
+    {F : Modules.{u, u} B S hS X.obj X.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (s : F.val.obj (op V)) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ s ∈ K.obj (op V) := by
-  let ι := {K : F.Submodule // K.toSheafOfModules.IsQuasicoherentOnSite ∧
+  let ι := {K : F.Submodule // (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
     K.toSheafOfModules.IsFiniteType}
   have : Nonempty ι := ⟨⟨⊥, isQuasicoherentOnSite_isFiniteType_bot B S hS⟩⟩
   obtain ⟨T, hT, hTK⟩ := exists_sieve_mem_of_finiteTypeGermExhaustion
@@ -113,14 +115,14 @@ theorem exists_finiteType_mem_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
 quasi-coherent submodule contained in it**, on a qcqs algebraic space: for `𝒩 ⊆ ℱ`
 quasi-coherent and a section `s` of `𝒩` over an affine chart `V` there is a quasi-coherent
 `𝒦 ⊆ 𝒩` of finite type with `s ∈ 𝒦(V)`. -/
-theorem exists_finiteType_le_mem_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteType_le_mem_of_isAffine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {F : Modules.{u, u} B S hS X.obj X.property} {N : F.Submodule}
-    (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
     (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {s : F.val.obj (op V)} (hs : s ∈ N.obj (op V)) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ K ≤ N ∧ s ∈ K.obj (op V) := by
   obtain ⟨K, hKq, hKf, hK⟩ := exists_finiteType_mem_of_isAffine hZ hXqc hXqs
     (F := N.toSheafOfModules) hN V hV ⟨s, hs⟩
@@ -134,3 +136,4 @@ theorem exists_finiteType_le_mem_of_isAffine (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

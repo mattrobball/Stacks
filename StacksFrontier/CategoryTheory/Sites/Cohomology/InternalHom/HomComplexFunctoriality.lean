@@ -63,9 +63,10 @@ definitionally equal, and only the first is found by instance search, which is w
 * [Stacks Project, Tag 0A90](https://stacks.math.columbia.edu/tag/0A90)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe m s u v w
 
@@ -397,3 +398,4 @@ end HomMap
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -39,6 +39,7 @@ has both legs of the form "reduce coefficients twice", along `A → B → B_{\{f
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -108,3 +109,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -96,13 +96,15 @@ so `AlgebraicGeometry.Space.HasQuasiCompactIntersections` takes that condition a
 * [Stacks Project, Tag 0AHS](https://stacks.math.columbia.edu/tag/0AHS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two general facts about diagonals and relocalization -/
 
@@ -171,8 +173,8 @@ private theorem isPullback_diag_yoneda_pullback_prodLift {C : Type w} [Category.
     (isPullback_diag_yoneda_prodLift hpb)
   rwa [← hg] at hpaste
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### Products over the terminal scheme -/
 
@@ -182,12 +184,12 @@ preserves fibre products, and it carries the terminal object of the slice to the
 scheme. -/
 theorem preservesBinaryProducts_toScheme_terminal :
     PreservesLimitsOfShape (Discrete WalkingPair)
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) :=
-  have _ : PreservesLimit (Functor.empty.{0} (BigFppfOver B (⊤_ Scheme.{u}) hZ))
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) :=
-    preservesTerminal_of_iso _ (toSchemeTerminalIso B (⊤_ Scheme.{u}) hZ)
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
+  have _ : PreservesLimit (Functor.empty.{0} (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
+    preservesTerminal_of_iso _ (toSchemeTerminalIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
   have _ : PreservesLimitsOfShape (Discrete.{0} PEmpty)
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) :=
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
     preservesLimitsOfShape_pempty_of_preservesTerminal _
   preservesBinaryProducts_of_preservesTerminal_and_pullbacks _
 
@@ -197,17 +199,17 @@ terminal scheme to be a closed immersion of schemes.** The underlying morphism o
 morphisms of `p` and `q`, so `AlgebraicGeometry.isClosedImmersion_pullbackLift_terminal_iff`
 applies to it. -/
 theorem isClosedImmersion_toScheme_map_prodLift_iff
-    {W U V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
-    [IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)] :
+    {W U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)] :
     _root_.AlgebraicGeometry.IsClosedImmersion
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q)) ↔
-      IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) ∧
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q)) ↔
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W) ∧
         Function.Surjective (globalSectionsTensorLift
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map p)
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map q)) := by
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map p)
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map q)) := by
   have _ := preservesBinaryProducts_toScheme_terminal B hZ
-  set T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+  set T := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   set eAbs : T.obj (U ⨯ V) ≅ pullback (terminal.from (T.obj U)) (terminal.from (T.obj V)) :=
     PreservesLimitPair.iso T U V ≪≫ prodIsoPullback (T.obj U) (T.obj V) with heAbs
   have hfst : eAbs.hom ≫ pullback.fst (terminal.from (T.obj U)) (terminal.from (T.obj V)) =
@@ -242,10 +244,10 @@ affine underlying scheme, and the canonical map `Γ(U, ⊤) ⊗_ℤ Γ(V, ⊤) �
 abbrev HasAffineIntersections (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∀ (U V P : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ X)
     (p : P ⟶ U) (q : P ⟶ V),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
     IsPullback (yoneda.map p) (yoneda.map q) a b →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
       Function.Surjective (globalSectionsTensorLift ((BigFppfOver.toScheme B S hS).map p)
         ((BigFppfOver.toScheme B S hS).map q))
 
@@ -258,20 +260,20 @@ underlying morphisms of schemes. -/
 private theorem exists_isPullback_of_relocalize_isAffine
     (γ : B.obj hS ⟶ B.obj hZ) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
-    (A : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A))
+    (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A))
     (a b : yoneda.obj A ⟶ (relocalizePresheafFunctor γ).obj X) :
     ∃ (U V P : BigFppfOver B S hS) (σ : yoneda.obj U ⟶ X) (τ : yoneda.obj V ⟶ X)
       (p : P ⟶ U) (q : P ⟶ V) (p' q' : (Over.map γ).obj P ⟶ A),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
       IsPullback (yoneda.map p) (yoneda.map q) σ τ ∧
       IsPullback (yoneda.map p') (yoneda.map q') a b ∧
       (Function.Surjective (globalSectionsTensorLift ((BigFppfOver.toScheme B S hS).map p)
           ((BigFppfOver.toScheme B S hS).map q)) →
         Function.Surjective (globalSectionsTensorLift
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map p')
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map q'))) := by
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map p')
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map q'))) := by
   obtain ⟨ψ, hψ, σ, hσ⟩ := exists_eq_relocalizeYonedaFactorIso_comp γ a
   obtain ⟨χ, hχ, τ, hτ⟩ := exists_eq_relocalizeYonedaFactorIso_comp γ b
   have hrep : yoneda.relativelyRepresentable σ :=
@@ -294,11 +296,11 @@ private theorem exists_isPullback_of_relocalize_isAffine
     · simp [← Functor.map_comp]
     · simp [ha]
     · simp [hb]
-  · have hp : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+  · have hp : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
         ((Over.map γ).map (hrep.fst' τ) ≫ (relocalizeFactorIso γ hψ).inv) =
         (BigFppfOver.toScheme B S hS).map (hrep.fst' τ) := by
       simp [relocalizeFactorIso]
-    have hq : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+    have hq : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
         ((Over.map γ).map (hrep.snd τ) ≫ (relocalizeFactorIso γ hχ).inv) =
         (BigFppfOver.toScheme B S hS).map (hrep.snd τ) := by
       simp [relocalizeFactorIso]
@@ -320,13 +322,13 @@ into the closed immersion. -/
 private theorem exists_closedImmersion_prodLift_of_isAffine
     (γ : B.obj hS ⟶ B.obj hZ) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXaff : HasAffineIntersections B S hS X)
-    (A : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A))
+    (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A))
     (a b : yoneda.obj A ⟶ (relocalizePresheafFunctor γ).obj X) :
-    ∃ (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (p q : W ⟶ A),
+    ∃ (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (p q : W ⟶ A),
       IsPullback (yoneda.map p) (yoneda.map q) a b ∧
         _root_.AlgebraicGeometry.IsClosedImmersion
-          ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q)) := by
+          ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q)) := by
   obtain ⟨U, V, P, σ, τ, p, q, p', q', hU, hV, hpb, hpb', hsurj'⟩ :=
     exists_isPullback_of_relocalize_isAffine B S hS hZ γ hX A hA a b
   obtain ⟨hPaff, hsurj⟩ := hXaff U V P σ τ p q hU hV hpb
@@ -347,23 +349,23 @@ question is the further base change of `W ⟶ A ⨯ A` along the diagonal of `A`
 private theorem holdsOnAffineBaseChange_diag_relocalize
     (γ : B.obj hS ⟶ B.obj hZ) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXaff : HasAffineIntersections B S hS X) :
-    HoldsOnAffineBaseChange B (⊤_ Scheme.{u}) hZ
+    HoldsOnAffineBaseChange B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
       (diag ((relocalizePresheafFunctor γ).obj X)) := by
   intro A hA g
   obtain ⟨W, p, q, hpb, hclosed⟩ := exists_closedImmersion_prodLift_of_isAffine B S hS hZ γ hX
     hXaff A hA (g ≫ prod.fst) (g ≫ prod.snd)
   have hsnd : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
         (pullback.snd (prod.lift p q) (diag A))) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback (prod.lift p q) (diag A)).map
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)) hclosed
-  have _ : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A) := hA
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) hclosed
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A) := hA
   exact ⟨pullback (prod.lift p q) (diag A), pullback.snd (prod.lift p q) (diag A), _,
     isPullback_diag_yoneda_pullback_prodLift g hpb,
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
         (pullback.snd (prod.lift p q) (diag A)))).1, hsnd⟩
 
 /-! ### Stacks 0AHS -/
@@ -387,20 +389,20 @@ theorem isAbsolutelySeparated_iff_hasAffineIntersections
     IsAbsolutelySeparated B S hS hZ X ↔ HasAffineIntersections B S hS X := by
   set γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   refine ⟨fun hsep U V P a b p q hU hV hpb ↦ ?_, fun hXaff ↦ ?_⟩
-  · have _ : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  · have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
       ((Over.map γ).obj U)) := hU
-    have _ : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
       ((Over.map γ).obj V)) := hV
     have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
           (prod.lift ((Over.map γ).map p) ((Over.map γ).map q))) :=
       hsep.property _ _ _
         (isPullback_diag_yoneda_prodLift (isPullback_map_relocalize_yoneda γ hpb))
     rwa [isClosedImmersion_toScheme_map_prodLift_iff] at hclosed
   · have hF := isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) γ X hX
-    exact presheaf_of_holdsOnAffineBaseChange_of_isAlgebraicSpace B (⊤_ Scheme.{u}) hZ
+    exact presheaf_of_holdsOnAffineBaseChange_of_isAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       _root_.AlgebraicGeometry.IsClosedImmersion.isZariskiLocalAtTarget hF
-      (isAlgebraicSpace_prod B (⊤_ Scheme.{u}) hZ hF hF)
+      (isAlgebraicSpace_prod B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hF hF)
       (holdsOnAffineBaseChange_diag_relocalize B S hS hZ γ hX hXaff)
 
 /-! ### Quasi-compact intersections -/
@@ -410,21 +412,21 @@ scheme is the absolute product of the two underlying schemes.** The functor to s
 preserves binary products there, and a binary product of schemes is the fibre product over the
 terminal scheme. -/
 private noncomputable def toSchemeProdIsoPullbackTerminal
-    (U V : BigFppfOver B (⊤_ Scheme.{u}) hZ) :
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (U ⨯ V) ≅
-      pullback (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U))
-        (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)) :=
+    (U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (U ⨯ V) ≅
+      pullback (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U))
+        (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)) :=
   have _ := preservesBinaryProducts_toScheme_terminal B hZ
-  PreservesLimitPair.iso (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) U V ≪≫
+  PreservesLimitPair.iso (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) U V ≪≫
     prodIsoPullback _ _
 
 /-- **A product of two objects of the big fppf site over the terminal scheme whose underlying
 schemes are affine has affine underlying scheme.** It is the fibre product of two affine
 schemes over the affine terminal scheme. -/
-theorem isAffine_toScheme_obj_prod {U V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (hU : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)) :
-    IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (U ⨯ V)) :=
+theorem isAffine_toScheme_obj_prod {U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (U ⨯ V)) :=
   have _ := hU
   have _ := hV
   _root_.AlgebraicGeometry.IsAffine.of_isIso (toSchemeProdIsoPullbackTerminal B hZ U V).hom
@@ -434,53 +436,53 @@ schemes are quasi-compact has quasi-compact underlying scheme.** The structure m
 quasi-compact scheme to the affine terminal scheme is quasi-compact, so its base change along
 the structure morphism of the second factor is quasi-compact as well, and a morphism of schemes
 with quasi-compact target has quasi-compact source. -/
-theorem compactSpace_toScheme_obj_prod {U V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (hU : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U))
-    (hV : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)) :
-    CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (U ⨯ V)) := by
-  set T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+theorem compactSpace_toScheme_obj_prod {U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (hU : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U))
+    (hV : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)) :
+    CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (U ⨯ V)) := by
+  set T := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have _ := hU
   have _ := hV
-  have hqc : QuasiCompact (pullback.snd (terminal.from (T.obj U)) (terminal.from (T.obj V))) :=
+  have hqc : AlgebraicGeometry.QuasiCompact (pullback.snd (terminal.from (T.obj U)) (terminal.from (T.obj V))) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _)
-      (_root_.AlgebraicGeometry.quasiCompact_of_compactSpace_of_isAffine
+      (quasiCompact_of_compactSpace_of_isAffine
         (terminal.from (T.obj U)) inferInstance hU)
   have _ : CompactSpace
-      ((pullback (terminal.from (T.obj U)) (terminal.from (T.obj V)) : Scheme.{u}) : Type u) :=
-    QuasiCompact.compactSpace_of_compactSpace
+      ((pullback (terminal.from (T.obj U)) (terminal.from (T.obj V)) : AlgebraicGeometry.Scheme.{u}) : Type u) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (pullback.snd (terminal.from (T.obj U)) (terminal.from (T.obj V)))
-  exact (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso
+  exact (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso
     (toSchemeProdIsoPullbackTerminal B hZ U V))).symm.compactSpace
 
 /-- **A morphism into a product of two quasi-compact objects of the site over the terminal
 scheme has quasi-compact source as soon as it is quasi-compact.** The product has quasi-compact
 underlying scheme by `AlgebraicGeometry.Space.compactSpace_toScheme_obj_prod`. -/
 theorem compactSpace_of_quasiCompact_toScheme_map_prodLift
-    {W U V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
-    (hU : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U))
-    (hV : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V))
-    (h : QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q))) :
-    CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) :=
+    {W U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
+    (hU : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U))
+    (hV : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V))
+    (h : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q))) :
+    CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W) :=
   have _ := compactSpace_toScheme_obj_prod B hZ hU hV
   have _ := h
-  QuasiCompact.compactSpace_of_compactSpace
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q))
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q))
 
 /-- **The criterion for a morphism into a product of two affine objects of the site over the
 terminal scheme to be quasi-compact.** The product has affine underlying scheme, so the
 morphism is quasi-compact exactly when its source is quasi-compact. -/
 theorem quasiCompact_toScheme_map_prodLift_iff
-    {W U V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U))
-    (hV : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V)) :
-    QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q)) ↔
-      CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) :=
+    {W U V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (p : W ⟶ U) (q : W ⟶ V)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V)) :
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q)) ↔
+      CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W) :=
   have haff := isAffine_toScheme_obj_prod B hZ hU hV
   have _ := hU
   have _ := hV
   ⟨compactSpace_of_quasiCompact_toScheme_map_prodLift B hZ p q
-      (Scheme.compactSpace_of_isAffine _) (Scheme.compactSpace_of_isAffine _),
-    fun h ↦ _root_.AlgebraicGeometry.quasiCompact_of_compactSpace_of_isAffine _ haff h⟩
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _),
+    fun h ↦ quasiCompact_of_compactSpace_of_isAffine _ haff h⟩
 
 /-- **The intersection condition of Stacks 0AHR.** For every pair of objects `U`, `V` of the
 big fppf site of `S` whose underlying schemes satisfy `P` and every pair of morphisms
@@ -489,7 +491,7 @@ quasi-compact underlying scheme.
 
 Condition (2) of Stacks 0AHR is this with `P` quasi-compactness of the underlying scheme and
 condition (3) is this with `P` affineness of it. -/
-abbrev HasQuasiCompactIntersections (P : Scheme.{u} → Prop)
+abbrev HasQuasiCompactIntersections (P : AlgebraicGeometry.Scheme.{u} → Prop)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∀ (U V Q : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ X)
     (p : Q ⟶ U) (q : Q ⟶ V),
@@ -512,13 +514,13 @@ so a morphism of schemes from `W` to it is quasi-compact. -/
 private theorem exists_quasiCompact_prodLift_of_isAffine
     (γ : B.obj hS ⟶ B.obj hZ) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
-    (hXqc : HasQuasiCompactIntersections B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X)
-    (A : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A))
+    (hXqc : HasQuasiCompactIntersections B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X)
+    (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A))
     (a b : yoneda.obj A ⟶ (relocalizePresheafFunctor γ).obj X) :
-    ∃ (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (p q : W ⟶ A),
+    ∃ (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (p q : W ⟶ A),
       IsPullback (yoneda.map p) (yoneda.map q) a b ∧
-        QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (prod.lift p q)) := by
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (prod.lift p q)) := by
   obtain ⟨U, V, P, σ, τ, p, q, p', q', hU, hV, hpb, hpb', -⟩ :=
     exists_isPullback_of_relocalize_isAffine B S hS hZ γ hX A hA a b
   exact ⟨_, p', q', hpb', (quasiCompact_toScheme_map_prodLift_iff B hZ _ _ hA hA).2
@@ -536,22 +538,22 @@ question is the further base change of `W ⟶ A ⨯ A` along the diagonal of `A`
 private theorem affineBaseChange_diag_relocalize_quasiCompact
     (γ : B.obj hS ⟶ B.obj hZ) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
-    (hXqc : HasQuasiCompactIntersections B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X)
-    (A : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj A))
+    (hXqc : HasQuasiCompactIntersections B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X)
+    (A : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj A))
     (g : yoneda.obj A ⟶ (relocalizePresheafFunctor γ).obj X ⨯
       (relocalizePresheafFunctor γ).obj X) :
-    ∃ (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (p : W ⟶ A)
+    ∃ (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (p : W ⟶ A)
       (m : yoneda.obj W ⟶ (relocalizePresheafFunctor γ).obj X),
       IsPullback m (yoneda.map p) (diag ((relocalizePresheafFunctor γ).obj X)) g ∧
-        QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map p) := by
+        AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map p) := by
   obtain ⟨W, p, q, hpb, hqc⟩ := exists_quasiCompact_prodLift_of_isAffine B S hS hZ γ hX
     hXqc A hA (g ≫ prod.fst) (g ≫ prod.snd)
   exact ⟨pullback (prod.lift p q) (diag A), pullback.snd (prod.lift p q) (diag A), _,
     isPullback_diag_yoneda_pullback_prodLift g hpb,
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback (prod.lift p q) (diag A)).map
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)) hqc⟩
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) hqc⟩
 
 /-! ### Stacks 0AHR -/
 
@@ -573,15 +575,15 @@ theorem isAbsolutelyQuasiSeparated_tfae (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     List.TFAE
       [ IsAbsolutelyQuasiSeparated B S hS hZ X,
         HasQuasiCompactIntersections B S hS
-          (fun Z : Scheme.{u} ↦ CompactSpace (Z : Type u)) X,
-        HasQuasiCompactIntersections B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X ] := by
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ CompactSpace (Z : Type u)) X,
+        HasQuasiCompactIntersections B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X ] := by
   set γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   tfae_have 1 → 2 := by
     intro hqs U V Q a b p q hU hV hpb
     have hU' : CompactSpace
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj ((Over.map γ).obj U) : Type u) := hU
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj ((Over.map γ).obj U) : Type u) := hU
     have hV' : CompactSpace
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj ((Over.map γ).obj V) : Type u) := hV
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj ((Over.map γ).obj V) : Type u) := hV
     exact compactSpace_of_quasiCompact_toScheme_map_prodLift B hZ ((Over.map γ).map p)
       ((Over.map γ).map q) hU' hV'
       (hqs.property _ _ _
@@ -590,18 +592,19 @@ theorem isAbsolutelyQuasiSeparated_tfae (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     intro h U V Q a b p q hU hV hpb
     have _ := hU
     have _ := hV
-    exact h U V Q a b p q (Scheme.compactSpace_of_isAffine _)
-      (Scheme.compactSpace_of_isAffine _) hpb
+    exact h U V Q a b p q (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _)
+      (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) hpb
   tfae_have 3 → 1 := by
     intro hXqc
     have hF := isAlgebraicSpace_relocalize B (B.obj hS) (B.obj hZ) γ X hX
-    exact presheaf_of_affineBaseChange B (⊤_ Scheme.{u}) hZ
+    exact presheaf_of_affineBaseChange B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (MorphismProperty.IsLocalAtTarget.of_le
-        Scheme.zariskiPrecoverage_le_fppfPrecoverage) hF
-      (isAlgebraicSpace_prod B (⊤_ Scheme.{u}) hZ hF hF)
+        AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage) hF
+      (isAlgebraicSpace_prod B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hF hF)
       fun A hA g ↦ affineBaseChange_diag_relocalize_quasiCompact B S hS hZ γ hX hXqc A hA g
   tfae_finish
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,8 +53,8 @@ the corresponding local equation of `Y`. This file constructs that arrow and che
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -68,7 +68,7 @@ namespace Stacks.LogPoles
 /-- **`dlog v` is closed**: `d (v⁻¹ dv) = d(v⁻¹) ∧ dv = 0`, `d(v⁻¹)` being a multiple of `dv`. -/
 theorem deRhamDifferential_ιMulti_dlogUnit {R B : Type u} [CommRing R] [CommRing B] [Algebra R B]
     (v : Bˣ) :
-    deRhamDifferential (A := R) 1 (exteriorPower.ιMulti B 1 fun _ => dlogUnit R v) = 0 := by
+    KaehlerDifferential.deRhamDifferential (A := R) 1 (exteriorPower.ιMulti B 1 fun _ => dlogUnit R v) = 0 := by
   have hD : KaehlerDifferential.D R B (↑v⁻¹ : B) =
       (-((↑v⁻¹ : B) * (↑v⁻¹ : B))) • KaehlerDifferential.D R B (v : B) := by
     have h := (KaehlerDifferential.D R B).leibniz (↑v⁻¹ : B) (v : B)
@@ -84,7 +84,7 @@ theorem deRhamDifferential_ιMulti_dlogUnit {R B : Type u} [CommRing R] [CommRin
     change _ = (↑v⁻¹ : B) • exteriorPower.ιMulti B 1 fun _ => KaehlerDifferential.D R B (v : B)
     rw [KaehlerDifferential.smul_ιMulti_one]
     rfl
-  rw [key, deRhamDifferential_smul_ιMulti_D]
+  rw [key, KaehlerDifferential.deRhamDifferential_smul_ιMulti_D]
   have h2 : (fun i : Fin 2 => KaehlerDifferential.D R B (![(↑v⁻¹ : B), (v : B)] i)) =
       Function.update (fun _ => KaehlerDifferential.D R B (v : B)) 0
         ((-((↑v⁻¹ : B) * (↑v⁻¹ : B))) • KaehlerDifferential.D R B (v : B)) := by
@@ -109,26 +109,26 @@ variable (D : Situation.{u})
 /-- **The pullback of forms along `π` is multiplicative**: it carries the product of a `p`-form
 and a one-form on `X` to the product of their pullbacks. -/
 theorem gradedWedge_pullbackG (p : ℕ) (U : D.X.Opens)
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
-    (γ : Γ(Scheme.Hom.relativeDifferentialForms D.f (1 : ℤ), U)) :
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U))
+    (γ : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (1 : ℤ), U)) :
     D.gradedWedge p U (D.pullbackG p U β) (D.pullbackG 1 U γ) =
       D.pullbackG (p + 1) U
-        (((Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).app (op U) β γ) :=
-  ((Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
+        (((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).app (op U) β γ) :=
+  ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom D.laurentSpectrumToBase D.f
     (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S)
     ((Category.comp_id (D.laurentSpectrumToBase ≫ D.f)).symm)).map_mul (p : ℤ) 1 (op U) β γ).symm
 
 /-- **The pullback of forms along `π` carries `d b` to `d (π^♯ b)`.** -/
 theorem pullbackG_exactOne (U : D.X.Opens) (b : Γ(D.X, U)) :
-    D.pullbackG 1 U (AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.f)
+    D.pullbackG 1 U (AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
       (op U) b) = D.gradedD U (D.laurentPullbackFunction U b) :=
-  Scheme.Hom.deRhamFormsPushforwardHom_exactOne D.laurentSpectrumToBase D.f
+  AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_exactOne D.laurentSpectrumToBase D.f
     (D.laurentSpectrumToBase ≫ D.f) (𝟙 D.S)
     ((Category.comp_id (D.laurentSpectrumToBase ≫ D.f)).symm) (op U) b
 
 /-- **The pullback of forms along `π` is `𝒪_X`-linear.** -/
 theorem pullbackG_smul (p : ℕ) (U : D.X.Opens) (b : Γ(D.X, U))
-    (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.pullbackG p U (b • β) = b • D.pullbackG p U β :=
   D.pullbackForms_smul p U b β
 
@@ -143,8 +143,8 @@ pullback of `v⁻¹ dv`. -/
 theorem laurentDlog_laurentPullbackUnit (U : D.X.Opens) (v : (Γ(D.X, U))ˣ) :
     D.laurentDlog U (D.laurentPullbackUnit U v) =
       D.pullbackG 1 U ((↑v⁻¹ : Γ(D.X, U)) •
-        (show Γ(Scheme.Hom.relativeDifferentialForms D.f ((1 : ℕ) : ℤ), U) from
-          AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.f) (op U)
+        (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((1 : ℕ) : ℤ), U) from
+          AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) (op U)
             (v : Γ(D.X, U)))) := by
   rw [D.pullbackG_smul, D.pullbackG_exactOne]
   rfl
@@ -155,20 +155,20 @@ private theorem neg_one_pow_smul_neg_one_pow_smul {M : Type*} [AddCommGroup M] (
   rw [smul_smul, ← pow_add, Even.neg_one_pow ⟨p, rfl⟩, one_smul]
 
 private theorem neg_one_pow_formProduct (p : ℕ) (U : D.X.Opens)
-    (β : ((Scheme.Hom.deRhamAlgebras D.f).exteriorPower p).val.obj (op U))
-    (γ : ((Scheme.Hom.deRhamAlgebras D.f).exteriorPower 1).val.obj (op U)) :
-    AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras D.f) p 1 (op U)
+    (β : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exteriorPower p).val.obj (op U))
+    (γ : ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exteriorPower 1).val.obj (op U)) :
+    AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) p 1 (op U)
         (((-1 : ℤ) ^ p) • β) γ =
-      AlgebraicGeometry.SheafOfModules.reindexForm (Scheme.Hom.deRhamAlgebras D.f)
+      AlgebraicGeometry.SheafOfModules.reindexForm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
         (Nat.add_comm 1 p) (op U)
-        (AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras D.f) 1 p (op U)
+        (AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) 1 p (op U)
           γ β) := by
-  have h2 : AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras D.f) p 1
+  have h2 : AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) p 1
       (op U) (((-1 : ℤ) ^ p) • β) γ = ((-1 : ℤ) ^ p) •
-        AlgebraicGeometry.SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras D.f) p 1 (op U)
+        AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) p 1 (op U)
           β γ :=
     congrFun (congrArg DFunLike.coe
-      (map_zsmul (((Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).app (op U))
+      (map_zsmul (((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).app (op U))
         ((-1 : ℤ) ^ p) β)) γ
   rw [h2, AlgebraicGeometry.SheafOfModules.formProduct_comm _ p 1 (op U) β γ, mul_one,
     neg_one_pow_smul_neg_one_pow_smul]
@@ -177,14 +177,14 @@ private theorem neg_one_pow_formProduct (p : ℕ) (U : D.X.Opens)
 normalization of the weight-zero forms, `π^*((-1)^p β) ∧ d log (π^♯ v)` is the pullback of
 `v⁻¹ dv ∧ β`. -/
 theorem gradedWedge_pullbackG_laurentDlog_laurentPullbackUnit (p : ℕ) (U : D.X.Opens)
-    (v : (Γ(D.X, U))ˣ) (β : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
+    (v : (Γ(D.X, U))ˣ) (β : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), U)) :
     D.gradedWedge p U (D.pullbackG p U (((-1 : ℤ) ^ p) • β))
         (D.laurentDlog U (D.laurentPullbackUnit U v)) =
       D.pullbackG (p + 1) U ((↑v⁻¹ : Γ(D.X, U)) •
-        Scheme.Hom.exactWedge D.f p U (v : Γ(D.X, U)) β) := by
+        AlgebraicGeometry.Scheme.Hom.exactWedge D.f p U (v : Γ(D.X, U)) β) := by
   rw [D.laurentDlog_laurentPullbackUnit, D.gradedWedge_pullbackG]
   congr 1
-  exact ((((Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).map_smul_right (op U)
+  exact ((((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.mul (p : ℤ) 1).map_smul_right (op U)
     (show D.X.sheaf.obj.obj (op U) from (↑v⁻¹ : Γ(D.X, U))) (((-1 : ℤ) ^ p) • β) _)).trans
     (congrArg ((show D.X.sheaf.obj.obj (op U) from (↑v⁻¹ : Γ(D.X, U))) • ·)
       (D.neg_one_pow_formProduct p U β _))
@@ -341,7 +341,7 @@ abbrev dlogCoord : Γ(D.gradedAmbient 1, c.U.val) := D.laurentDlog c.U.val c.uni
 /-- **The part pulled back from `X`** of a weight-zero form `x = π^*α + π^*β ∧ d log s` over a
 base chart: the form `α`. -/
 def pullPart (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val)) :
-    Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val) :=
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val) :=
   Classical.choose (c.model.exists_decomposition (D.weightZeroVal_mem (p + 1) x)
     (c.isDlog_laurentDlog c.unit) c.unit_mem)
 
@@ -360,8 +360,8 @@ theorem weightZeroVal_eq_pullPart (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.va
 
 /-- **The decomposition is unique.** -/
 theorem pullPart_eq_of_eq (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val))
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
-    (η : Γ(Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val))
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val))
+    (η : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ), c.U.val))
     (h : D.weightZeroVal (p + 1) x = D.pullbackG (p + 1) c.U.val α +
       D.gradedWedge p c.U.val (D.pullbackG p c.U.val (((-1 : ℤ) ^ p) • η)) c.dlogCoord) :
     c.pullPart p x = α ∧ (D.residueHom p).app c.U.val x = η := by
@@ -400,14 +400,14 @@ theorem pullPart_res (c' : D.BaseChart) (h : c'.U.val ≤ c.U.val) (u : (Γ(D.X,
       (show D.X.ringCatSheaf.obj.obj (op c'.U.val) from (u : Γ(D.X, c'.U.val))) • c'.lineGen)
     (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val)) :
     c'.pullPart p ((D.weightZero (p + 1)).presheaf.map (homOfLE h).op x) =
-      (Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE h).op
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE h).op
           (c.pullPart p x) +
-        (↑u⁻¹ : Γ(D.X, c'.U.val)) • Scheme.Hom.exactWedge D.f p c'.U.val (u : Γ(D.X, c'.U.val))
-          ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
+        (↑u⁻¹ : Γ(D.X, c'.U.val)) • AlgebraicGeometry.Scheme.Hom.exactWedge D.f p c'.U.val (u : Γ(D.X, c'.U.val))
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op
             ((D.residueHom p).app c.U.val x)) := by
   set η := (D.residueHom p).app c.U.val x
   refine (c'.pullPart_eq_of_eq p _ _
-    ((Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op η) ?_).1
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f (p : ℤ)).presheaf.map (homOfLE h).op η) ?_).1
   rw [D.weightZeroVal_map (p + 1) h x, c.weightZeroVal_eq_pullPart, D.map_decomposition p h,
     c.unit_res_eq c' h u hu, D.laurentDlog_mul, D.gradedWedge_add_right, map_zsmul,
     D.gradedWedge_pullbackG_laurentDlog_laurentPullbackUnit, c'.pullbackG_add]
@@ -441,7 +441,7 @@ theorem pullPart_weightZeroD (p : ℕ) (x : Γ(D.weightZero (p + 1), c.U.val)) :
 
 /-- **The decomposition of a form pulled back from `X`**: `π^*α = π^*α + d log s ∧ 0`. -/
 theorem pullPart_pullbackHom (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((p + 1 : ℕ) : ℤ), c.U.val)) :
     c.pullPart p ((D.pullbackHom (p + 1)).app c.U.val α) = α ∧
       (D.residueHom p).app c.U.val ((D.pullbackHom (p + 1)).app c.U.val α) = 0 := by
   refine c.pullPart_eq_of_eq p _ _ _ ?_
@@ -494,22 +494,22 @@ theorem idealTriv_equationAt_res (c' : (idealSituation f I).BaseChart) (h : c'.U
       (show (idealSituation f I).X.ringCatSheaf.obj.obj (op c'.U.val) from (u : Γ(X, c'.U.val))) •
         c'.lineGen) :
     c.idealTriv.equationAt h = (u : Γ(X, c'.U.val)) * c'.idealTriv.equationAt le_rfl := by
-  change Scheme.Hom.negativeTwistSection I c'.U.val (c.idealTriv.basisLE h) =
-    _ * Scheme.Hom.negativeTwistSection I c'.U.val (c'.idealTriv.basisLE le_rfl)
+  change AlgebraicGeometry.Scheme.Hom.negativeTwistSection I c'.U.val (c.idealTriv.basisLE h) =
+    _ * AlgebraicGeometry.Scheme.Hom.negativeTwistSection I c'.U.val (c'.idealTriv.basisLE le_rfl)
   rw [c.idealTriv_basisLE h, c'.idealTriv_basisLE le_rfl]
   have hid : (idealSituation f I).L.val.map (homOfLE (le_refl c'.U.val)).op c'.lineGen =
       c'.lineGen := c'.lineGenAt_id
-  exact (congrArg (Scheme.Hom.negativeTwistSection I c'.U.val) hu).trans
+  exact (congrArg (AlgebraicGeometry.Scheme.Hom.negativeTwistSection I c'.U.val) hu).trans
     ((((Stacks.Divisors.idealInclusion I).val.app (op c'.U.val)).hom.map_smul _ _).trans
       (congrArg (fun z => (u : Γ(X, c'.U.val)) *
-        (show Γ(X, c'.U.val) from Scheme.Hom.negativeTwistSection I c'.U.val z)) hid.symm))
+        (show Γ(X, c'.U.val) from AlgebraicGeometry.Scheme.Hom.negativeTwistSection I c'.U.val z)) hid.symm))
 
 /-- **The upper left morphism of Stacks Tag 0FUQ over a base chart**: the weight-zero form
 `π^*α + d log s ∧ π^*η` goes to the form `α + d log t ∧ η` with a logarithmic pole, `t` the local
 equation of `Y` corresponding to the generator `s` of `𝒪_X(-Y)`. -/
 def toLogPoles (p : ℕ) :
     Γ((idealSituation f I).weightZero (p + 1), c.U.val) →+
-      Γ(Scheme.Hom.logPolesForms f I (p + 1), c.U.val) :=
+      Γ(AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1), c.U.val) :=
   AddMonoidHom.mk' (fun x => c.idealTriv.logPolesChartForm le_rfl (c.pullPart p x)
     (((idealSituation f I).residueHom p).app c.U.val x)) fun x y => by
     rw [c.pullPart_add, map_add]
@@ -525,7 +525,7 @@ theorem toLogPoles_apply (p : ℕ) (x : Γ((idealSituation f I).weightZero (p + 
 theorem toLogPoles_smul (p : ℕ) (r : Γ((idealSituation f I).X, c.U.val))
     (x : Γ((idealSituation f I).weightZero (p + 1), c.U.val)) :
     c.toLogPoles p (r • x) = (show X.ringCatSheaf.obj.obj (op c.U.val) from r) •
-      (show (Scheme.Hom.logPolesForms f I (p + 1)).val.obj (op c.U.val) from c.toLogPoles p x) := by
+      (show (AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1)).val.obj (op c.U.val) from c.toLogPoles p x) := by
   rw [toLogPoles_apply, toLogPoles_apply, c.pullPart_smul, Scheme.Modules.Hom.app_smul]
   exact c.idealTriv.logPolesChartForm_smul le_rfl r _ _
 
@@ -533,15 +533,15 @@ theorem toLogPoles_smul (p : ℕ) (r : Γ((idealSituation f I).X, c.U.val))
 theorem toLogPoles_res (c' : (idealSituation f I).BaseChart) (h : c'.U.val ≤ c.U.val) (p : ℕ)
     (x : Γ((idealSituation f I).weightZero (p + 1), c.U.val)) :
     c'.toLogPoles p (((idealSituation f I).weightZero (p + 1)).presheaf.map (homOfLE h).op x) =
-      (Scheme.Hom.logPolesForms f I (p + 1)).presheaf.map (homOfLE h).op (c.toLogPoles p x) := by
+      (AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1)).presheaf.map (homOfLE h).op (c.toLogPoles p x) := by
   obtain ⟨u, hu⟩ := c.exists_units_lineGen_res c' h
   have hres : ((idealSituation f I).residueHom p).app c'.U.val
       (((idealSituation f I).weightZero (p + 1)).presheaf.map (homOfLE h).op x) =
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.map (homOfLE h).op
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.map (homOfLE h).op
         (((idealSituation f I).residueHom p).app c.U.val x) :=
     PresheafOfModules.naturality_apply ((idealSituation f I).residueHom p).val (homOfLE h).op x
   rw [toLogPoles_apply, toLogPoles_apply, c.pullPart_res c' h u hu, hres]
-  change _ = (Scheme.Hom.logPolesForms f I (p + 1)).val.map (homOfLE h).op _
+  change _ = (AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1)).val.map (homOfLE h).op _
   refine Eq.trans ?_ (c.idealTriv.logPolesChartForm_res le_rfl h _ _).symm
   exact (c.idealTriv.logPolesChartForm_eq_of_equationAt_eq_mul c'.idealTriv (h.trans le_rfl)
     le_rfl (show Γ(X, c'.U.val) from ↑u⁻¹) (show Γ(X, c'.U.val) from ↑u)
@@ -550,19 +550,19 @@ theorem toLogPoles_res (c' : (idealSituation f I).BaseChart) (h : c'.U.val ≤ c
 
 /-- **On forms with no pole the upper left morphism is the inclusion**: `π^*α ↦ α`. -/
 theorem toLogPoles_pullbackHom (p : ℕ)
-    (α : Γ(Scheme.Hom.relativeDifferentialForms f ((p + 1 : ℕ) : ℤ), c.U.val)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((p + 1 : ℕ) : ℤ), c.U.val)) :
     c.toLogPoles p (((idealSituation f I).pullbackHom (p + 1)).app c.U.val α) =
-      (Scheme.Hom.logPolesFormsInclusion f I (p + 1)).app c.U.val α := by
+      (AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I (p + 1)).app c.U.val α := by
   obtain ⟨h1, h2⟩ := c.pullPart_pullbackHom p α
   rw [toLogPoles_apply, h1, h2]
   exact (c.idealTriv.logPolesFormsInclusion_eq_logPolesChartForm le_rfl α).symm
 
 /-- **The upper left morphism commutes with the differentials** over a base chart:
 `d(α + d log t ∧ η) = dα + d log t ∧ (-dη)` on both sides. -/
-theorem toLogPoles_weightZeroD (hlog : f.HasLogPolesDeRhamComplex I) (p : ℕ)
+theorem toLogPoles_weightZeroD (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) (p : ℕ)
     (x : Γ((idealSituation f I).weightZero (p + 1), c.U.val)) :
     c.toLogPoles (p + 1) ((idealSituation f I).weightZeroD (p + 1) c.U.val x) =
-      Scheme.Hom.logD hI hlog (c.toLogPoles p x) := by
+      AlgebraicGeometry.Scheme.Hom.logD hI hlog (c.toLogPoles p x) := by
   obtain ⟨h1, h2⟩ := c.pullPart_weightZeroD p x
   rw [toLogPoles_apply, toLogPoles_apply, h1, h2,
     Stacks.Divisors.IdealTrivialization.logD_logPolesChartForm]
@@ -570,10 +570,10 @@ theorem toLogPoles_weightZeroD (hlog : f.HasLogPolesDeRhamComplex I) (p : ℕ)
 
 /-- **The upper left morphism is compatible with the residues**: the residue of `α + d log t ∧ η`
 is `η|_Y`, the restriction to `Y` of the residue of `π^*α + d log s ∧ π^*η`. -/
-theorem logRes_toLogPoles (hlog : f.HasLogPolesDeRhamComplex I) (p : ℕ)
+theorem logRes_toLogPoles (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) (p : ℕ)
     (x : Γ((idealSituation f I).weightZero (p + 1), c.U.val)) :
-    Scheme.Hom.logRes hI hlog (c.toLogPoles p x) =
-      Scheme.Hom.formRes I.subschemeι (p : ℤ) c.U.val
+    AlgebraicGeometry.Scheme.Hom.logRes hI hlog (c.toLogPoles p x) =
+      AlgebraicGeometry.Scheme.Hom.formRes I.subschemeι (p : ℤ) c.U.val
         (((idealSituation f I).residueHom p).app c.U.val x) := by
   rw [toLogPoles_apply]
   exact Stacks.Divisors.IdealTrivialization.logRes_logPolesChartForm _ hI hlog le_rfl _ _
@@ -583,7 +583,7 @@ end Situation.BaseChart
 /-- There is a morphism `Ω^{p+1}_{L^⋆/S,0} ⟶ Ω^{p+1}_{X/S}(log Y)` agreeing with
 `Stacks.LineBundle.Situation.BaseChart.toLogPoles` over every base chart. -/
 theorem exists_toLogPolesHom (p : ℕ) :
-    ∃ φ : (idealSituation f I).weightZero (p + 1) ⟶ Scheme.Hom.logPolesForms f I (p + 1),
+    ∃ φ : (idealSituation f I).weightZero (p + 1) ⟶ AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1),
       ∀ (c : (idealSituation f I).BaseChart)
         (x : Γ((idealSituation f I).weightZero (p + 1), c.U.val)),
         φ.app c.U.val x = c.toLogPoles p x :=
@@ -597,7 +597,7 @@ in degree `p + 1`: `Ω^{p+1}_{L^⋆/S,0} ⟶ Ω^{p+1}_{X/S}(log Y)` for `L = �
 `π^*α + d log s ∧ π^*η` to `α + d log t ∧ η` over every chart, `t` the local equation of `Y`
 corresponding to the generator `s` of `𝒪_X(-Y)`. -/
 def toLogPolesHom (p : ℕ) :
-    (idealSituation f I).weightZero (p + 1) ⟶ Scheme.Hom.logPolesForms f I (p + 1) :=
+    (idealSituation f I).weightZero (p + 1) ⟶ AlgebraicGeometry.Scheme.Hom.logPolesForms f I (p + 1) :=
   (exists_toLogPolesHom f I p).choose
 
 /-- Over a base chart, `toLogPolesHom` is `Stacks.LineBundle.Situation.BaseChart.toLogPoles`. -/
@@ -609,30 +609,30 @@ theorem toLogPolesHom_app (p : ℕ) (c : (idealSituation f I).BaseChart)
 /-- **The upper left morphism is the identity on forms with no pole.** -/
 theorem pullbackHom_comp_toLogPolesHom (p : ℕ) :
     (idealSituation f I).pullbackHom (p + 1) ≫ toLogPolesHom f I p =
-      Scheme.Hom.logPolesFormsInclusion f I (p + 1) :=
+      AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I (p + 1) :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.hom_ext_of_isBasis
     (B := fun c : (idealSituation f I).BaseChart => c.U.val) (idealSituation f I).isBasis_baseChart
     fun c α => (toLogPolesHom_app f I p c _).trans (c.toLogPoles_pullbackHom p α)
 
 /-- **The upper left morphism is compatible with the residues**: `Res(Φ x) = Res(x)|_Y`. -/
-theorem toLogPolesHom_comp_logResHom (hlog : f.HasLogPolesDeRhamComplex I) (p : ℕ) :
-    toLogPolesHom f I p ≫ Scheme.Hom.logResHom f I hI hlog p =
-      (idealSituation f I).residueHom p ≫ Scheme.Hom.formRestriction I.subschemeι f (p : ℤ) :=
+theorem toLogPolesHom_comp_logResHom (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) (p : ℕ) :
+    toLogPolesHom f I p ≫ AlgebraicGeometry.Scheme.Hom.logResHom f I hI hlog p =
+      (idealSituation f I).residueHom p ≫ AlgebraicGeometry.Scheme.Hom.formRestriction I.subschemeι f (p : ℤ) :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.hom_ext_of_isBasis
     (B := fun c : (idealSituation f I).BaseChart => c.U.val) (idealSituation f I).isBasis_baseChart
-    fun c x => (congrArg (Scheme.Hom.logRes hI hlog) (toLogPolesHom_app f I p c x)).trans
+    fun c x => (congrArg (AlgebraicGeometry.Scheme.Hom.logRes hI hlog) (toLogPolesHom_app f I p c x)).trans
       (c.logRes_toLogPoles hlog p x)
 
 /-- **The upper left morphism commutes with the differentials**, read in abelian sheaves. -/
-theorem weightZeroDAbHom_comp_toLogPolesHom (hlog : f.HasLogPolesDeRhamComplex I) (p : ℕ) :
+theorem weightZeroDAbHom_comp_toLogPolesHom (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) (p : ℕ) :
     (idealSituation f I).weightZeroDAbHom (p + 1) ≫
         (Stacks.Perfect.AbelianFraction.abelianSheaf X).map (toLogPolesHom f I (p + 1)) =
       (Stacks.Perfect.AbelianFraction.abelianSheaf X).map (toLogPolesHom f I p) ≫
-        Scheme.Hom.logDAbHom f I hI hlog (p + 1) :=
+        AlgebraicGeometry.Scheme.Hom.logDAbHom f I hI hlog (p + 1) :=
   (idealSituation f I).abelianSheaf_hom_ext fun c x => by
     change (toLogPolesHom f I (p + 1)).app c.U.val
         ((idealSituation f I).weightZeroD (p + 1) c.U.val x) =
-      Scheme.Hom.logD hI hlog ((toLogPolesHom f I p).app c.U.val x)
+      AlgebraicGeometry.Scheme.Hom.logD hI hlog ((toLogPolesHom f I p).app c.U.val x)
     rw [toLogPolesHom_app, toLogPolesHom_app]
     exact c.toLogPoles_weightZeroD hlog p x
 
@@ -654,29 +654,29 @@ instance isIso_pullbackHom_zero (D : Situation.{u}) : IsIso (D.pullbackHom 0) :=
 /-- The middle arrow of the upper left morphism of Stacks Tag 0FUQ in every degree: in degree
 `0` the identification `Ω^0_{L^⋆/S,0} = Ω^0_{X/S} = Ω^0_{X/S}(log Y)`, in degree `p + 1` the
 morphism `Stacks.LineBundle.toLogPolesHom`. -/
-def toLogPolesF : ∀ n : ℕ, (idealSituation f I).weightZero n ⟶ Scheme.Hom.logPolesForms f I n
+def toLogPolesF : ∀ n : ℕ, (idealSituation f I).weightZero n ⟶ AlgebraicGeometry.Scheme.Hom.logPolesForms f I n
   | 0 => haveI := isIso_pullbackHom_zero (idealSituation f I)
-    inv ((idealSituation f I).pullbackHom 0) ≫ Scheme.Hom.logPolesFormsInclusion f I 0
+    inv ((idealSituation f I).pullbackHom 0) ≫ AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I 0
   | p + 1 => toLogPolesHom f I p
 
 /-- In every degree, `toLogPolesF` is the identity on forms with no pole. -/
 theorem pullbackHom_comp_toLogPolesF (n : ℕ) :
     (idealSituation f I).pullbackHom n ≫ toLogPolesF f I n =
-      Scheme.Hom.logPolesFormsInclusion f I n := by
+      AlgebraicGeometry.Scheme.Hom.logPolesFormsInclusion f I n := by
   cases n with
   | zero =>
     have := isIso_pullbackHom_zero (idealSituation f I)
     exact IsIso.hom_inv_id_assoc _ _
   | succ p => exact pullbackHom_comp_toLogPolesHom f I p
 
-variable (hlog : f.HasLogPolesDeRhamComplex I)
+variable (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I))
 
 /-- In every degree, `toLogPolesF` commutes with the differentials, read in abelian sheaves. -/
 theorem weightZeroDAbHom_comp_toLogPolesF (n : ℕ) :
     (idealSituation f I).weightZeroDAbHom n ≫
         (Stacks.Perfect.AbelianFraction.abelianSheaf X).map (toLogPolesF f I (n + 1)) =
       (Stacks.Perfect.AbelianFraction.abelianSheaf X).map (toLogPolesF f I n) ≫
-        Scheme.Hom.logDAbHom f I hI hlog n := by
+        AlgebraicGeometry.Scheme.Hom.logDAbHom f I hI hlog n := by
   cases n with
   | succ p => exact weightZeroDAbHom_comp_toLogPolesHom f I hlog p
   | zero =>
@@ -686,23 +686,23 @@ theorem weightZeroDAbHom_comp_toLogPolesF (n : ℕ) :
     rw [← cancel_epi ((Stacks.Perfect.AbelianFraction.abelianSheaf X).map
       ((idealSituation f I).pullbackHom 0))]
     have h1 := (idealSituation f I).inclusionMap.comm 0 1
-    rw [(idealSituation f I).weightZeroComplex_d, Scheme.Hom.deRhamAbComplex_d] at h1
-    have h2 := (Scheme.Hom.logInclusionMap f I hI hlog).comm 0 1
-    rw [Scheme.Hom.logDeRhamComplex_d, Scheme.Hom.deRhamAbComplex_d] at h2
+    rw [(idealSituation f I).weightZeroComplex_d, AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d] at h1
+    have h2 := (AlgebraicGeometry.Scheme.Hom.logInclusionMap f I hI hlog).comm 0 1
+    rw [AlgebraicGeometry.Scheme.Hom.logDeRhamComplex_d, AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d] at h2
     have h3 := congrArg (· ≫ (Stacks.Perfect.AbelianFraction.abelianSheaf X).map
       (toLogPolesF f I 1)) h1
     have e : ∀ m, (Stacks.Perfect.AbelianFraction.abelianSheaf X).map
           ((idealSituation f I).pullbackHom m) ≫
         (Stacks.Perfect.AbelianFraction.abelianSheaf X).map (toLogPolesF f I m) =
-        (Scheme.Hom.logInclusionMap f I hI hlog).f m := fun m =>
+        (AlgebraicGeometry.Scheme.Hom.logInclusionMap f I hI hlog).f m := fun m =>
       (Functor.map_comp _ _ _).symm.trans
         (congrArg (Stacks.Perfect.AbelianFraction.abelianSheaf X).map
           (pullbackHom_comp_toLogPolesF f I m))
     refine (Category.assoc _ _ _).symm.trans (h3.trans ?_)
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (Scheme.Hom.deRhamDifferentialAbHom f 0 ≫ ·) (e 1)).trans ?_
+    refine (congrArg (AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom f 0 ≫ ·) (e 1)).trans ?_
     refine h2.symm.trans ?_
-    refine (congrArg (· ≫ Scheme.Hom.logDAbHom f I hI hlog 0) (e 0).symm).trans ?_
+    refine (congrArg (· ≫ AlgebraicGeometry.Scheme.Hom.logDAbHom f I hI hlog 0) (e 0).symm).trans ?_
     exact Category.assoc _ _ _
 
 /-- **The middle arrow of the upper left morphism of short exact sequences of Stacks Tag 0FUQ**,
@@ -710,40 +710,40 @@ as a map of complexes of sheaves of `f^{-1}𝒪_S`-modules
 `Ω^•_{L^⋆/S,0} ⟶ Ω^•_{X/S}(log Y)`, `L = 𝒪_X(-Y)`: the rule
 `ω' + d log s ∧ ω ↦ ω' + d log t ∧ ω` of the source. -/
 def residueToLogPolesMap :
-    (idealSituation f I).weightZeroBaseComplex ⟶ Scheme.Hom.deRhamComplexLogPoles f I hI hlog where
-  f n := (Scheme.Hom.toBaseModules f).map (toLogPolesF f I n)
+    (idealSituation f I).weightZeroBaseComplex ⟶ AlgebraicGeometry.Scheme.Hom.deRhamComplexLogPoles f I hI hlog where
+  f n := (AlgebraicGeometry.Scheme.Hom.toBaseModules f).map (toLogPolesF f I n)
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
-    rw [(idealSituation f I).weightZeroBaseComplex_d, Scheme.Hom.deRhamComplexLogPoles_d]
+    rw [(idealSituation f I).weightZeroBaseComplex_d, AlgebraicGeometry.Scheme.Hom.deRhamComplexLogPoles_d]
     have h := weightZeroDAbHom_comp_toLogPolesF f I hlog i
     refine _root_.SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun W =>
       ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
     exact congrArg (fun φ : (Stacks.Perfect.AbelianFraction.abelianSheaf X).obj
         ((idealSituation f I).weightZero i) ⟶ (Stacks.Perfect.AbelianFraction.abelianSheaf X).obj
-          (Scheme.Hom.logPolesForms f I (i + 1)) => φ.hom.app W x) h.symm
+          (AlgebraicGeometry.Scheme.Hom.logPolesForms f I (i + 1)) => φ.hom.app W x) h.symm
 
 /-- The middle arrow restricts to the identity on `Ω^•_{X/S}`: composed with the inclusion
 `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}` it is the inclusion `Ω^•_{X/S} ⟶ Ω^•_{X/S}(log Y)`. -/
 theorem inclusionBaseMap_comp_residueToLogPolesMap :
     (idealSituation f I).inclusionBaseMap ≫ residueToLogPolesMap f I hlog =
-      Scheme.Hom.deRhamComplexLogPolesInclusion f I hI hlog := by
+      AlgebraicGeometry.Scheme.Hom.deRhamComplexLogPolesInclusion f I hI hlog := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  exact ((Scheme.Hom.toBaseModules f).map_comp _ _).symm.trans
-    (congrArg (Scheme.Hom.toBaseModules f).map (pullbackHom_comp_toLogPolesF f I n))
+  exact ((AlgebraicGeometry.Scheme.Hom.toBaseModules f).map_comp _ _).symm.trans
+    (congrArg (AlgebraicGeometry.Scheme.Hom.toBaseModules f).map (pullbackHom_comp_toLogPolesF f I n))
 
 /-- The middle arrow is compatible with the residues: the log residue of its image is the
 restriction to `Y` of the residue. -/
 theorem residueToLogPolesMap_comp_logResidueBaseMap :
-    residueToLogPolesMap f I hlog ≫ Scheme.Hom.logResidueBaseMap f hI hlog =
+    residueToLogPolesMap f I hlog ≫ AlgebraicGeometry.Scheme.Hom.logResidueBaseMap f hI hlog =
       (idealSituation f I).residueBaseMap ≫
-        CochainComplex.desuspendMap (Scheme.Hom.divisorRestrictionBase f I) := by
+        CochainComplex.desuspendMap (AlgebraicGeometry.Scheme.Hom.divisorRestrictionBase f I) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   cases n with
   | zero => exact (CategoryTheory.Limits.isZero_zero _).eq_of_tgt _ _
   | succ p =>
-    exact ((Scheme.Hom.toBaseModules f).map_comp _ _).symm.trans
-      ((congrArg (Scheme.Hom.toBaseModules f).map (toLogPolesHom_comp_logResHom f I hlog p)).trans
-        ((Scheme.Hom.toBaseModules f).map_comp _ _))
+    exact ((AlgebraicGeometry.Scheme.Hom.toBaseModules f).map_comp _ _).symm.trans
+      ((congrArg (AlgebraicGeometry.Scheme.Hom.toBaseModules f).map (toLogPolesHom_comp_logResHom f I hlog p)).trans
+        ((AlgebraicGeometry.Scheme.Hom.toBaseModules f).map_comp _ _))
 
 /-- **The upper left morphism of short exact sequences of Stacks Tag 0FUQ**, from the shifted
 residue sequence of Tag 0FUF for `L = 𝒪_X(-Y)`,
@@ -753,11 +753,11 @@ Tag 0FMW, `0 → Ω^•_{X/S}[1] → Ω^•_{X/S}(log Y)[1] → Ω^•_{Y/S} →
 `ω' + d log s ∧ ω ↦ ω' + d log t ∧ ω`. -/
 def residueLogPolesMorphism :
     Stacks.ShiftedBoundary.Morphism (idealSituation f I).residueShiftedSequence
-      (Scheme.Hom.logPolesShiftedSequence f hI hlog) (𝟙 _)
-      (Scheme.Hom.divisorRestrictionInt f I) :=
+      (AlgebraicGeometry.Scheme.Hom.logPolesShiftedSequence f hI hlog) (𝟙 _)
+      (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I) :=
   Stacks.ShiftedBoundary.Morphism.ofShortExact (𝟙 _)
     (HomologicalComplex.extendMap (residueToLogPolesMap f I hlog) ComplexShape.embeddingUpNat)
-    (Scheme.Hom.divisorRestrictionInt f I)
+    (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I)
     (by
       refine ((HomologicalComplex.extendMap_comp _ _ _).symm.trans ?_).trans
         (Category.id_comp _).symm
@@ -765,11 +765,11 @@ def residueLogPolesMorphism :
         (inclusionBaseMap_comp_residueToLogPolesMap f I hlog))
     (by
       change HomologicalComplex.extendMap (residueToLogPolesMap f I hlog) _ ≫
-          HomologicalComplex.extendMap (Scheme.Hom.logResidueBaseMap f hI hlog) _ ≫
-            (CochainComplex.desuspendExtendIso (Scheme.Hom.divisorDeRhamBase f I)).hom =
+          HomologicalComplex.extendMap (AlgebraicGeometry.Scheme.Hom.logResidueBaseMap f hI hlog) _ ≫
+            (CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.divisorDeRhamBase f I)).hom =
         (HomologicalComplex.extendMap (idealSituation f I).residueBaseMap _ ≫
-          (CochainComplex.desuspendExtendIso (Scheme.Hom.deRhamComplex f)).hom) ≫
-            (HomologicalComplex.extendMap (Scheme.Hom.divisorRestrictionBase f I) _)⟦(-1 : ℤ)⟧'
+          (CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex f)).hom) ≫
+            (HomologicalComplex.extendMap (AlgebraicGeometry.Scheme.Hom.divisorRestrictionBase f I) _)⟦(-1 : ℤ)⟧'
       rw [Category.assoc, ← CochainComplex.desuspendExtendIso_naturality, ← Category.assoc,
         ← Category.assoc, ← HomologicalComplex.extendMap_comp, ← HomologicalComplex.extendMap_comp,
         residueToLogPolesMap_comp_logResidueBaseMap])
@@ -781,10 +781,10 @@ with the restriction of forms `Ω^•_{X/S} ⟶ Ω^•_{Y/S}`. This is the funct
 maps along `Stacks.LineBundle.residueLogPolesMorphism`, the morphism of short exact sequences of
 the proof. -/
 theorem residueShiftedSequence_boundary_eq
-    [HasDerivedCategory.{w} (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf f))] :
+    [HasDerivedCategory.{w} (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf f))] :
     (idealSituation f I).residueShiftedSequence.boundary =
-      DerivedCategory.Q.map (Scheme.Hom.divisorRestrictionInt f I) ≫
-        (Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary :=
+      DerivedCategory.Q.map (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I) ≫
+        (AlgebraicGeometry.Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary :=
   Stacks.ShiftedBoundary.Morphism.boundary_eq_comp_boundary (residueLogPolesMorphism f I hlog)
 
 end Ideal

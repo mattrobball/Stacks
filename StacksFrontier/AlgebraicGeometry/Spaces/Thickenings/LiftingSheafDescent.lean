@@ -68,13 +68,15 @@ site, `AlgebraicGeometry.Space.SmallEtale.isSheaf_comp_toOver`.
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cancelling a locally surjective morphism -/
 
@@ -115,7 +117,7 @@ end LocallySurjective
 
 /-! ### Descent of a lift along a surjective étale atlas -/
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {B X' Y : AlgebraicSpaces C S hS}
 
 /-- An étale morphism of the big fppf site followed by a morphism to a presheaf which is étale
@@ -128,28 +130,28 @@ uses below are the only ones left in the library, so it lives here as a private 
 03EC is registered in `StacksFrontier/AlgebraicGeometry/Spaces/EtaleCharts.lean`. -/
 private theorem presheaf_etale_comp' {U V : BigFppfOver C S hS}
     {Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (δ : U ⟶ V) (g : yoneda.obj V ⟶ Z)
-    (hδ : Etale ((BigFppfOver.toScheme C S hS).map δ))
+    (hδ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map δ))
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf g) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf (yoneda.map δ ≫ g) :=
   have := isMultiplicative_presheaf_etale C S hS
   MorphismProperty.comp_mem _ _ _
     (presheaf_yoneda_map_of_inverseImage C S hS
-      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})) inferInstance δ hδ) hg
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) inferInstance δ hδ) hg
 
 /-- The chart `R' ⟶ W ⟶ X'` obtained by precomposing a chart `W` with an étale morphism. -/
 private def chartComp (W : SmallEtale C S hS X'.obj) {R' : BigFppfOver C S hS}
-    (δ : R' ⟶ W.obj.left) (hδ : Etale ((BigFppfOver.toScheme C S hS).map δ)) :
+    (δ : R' ⟶ W.obj.left) (hδ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map δ)) :
     SmallEtale C S hS X'.obj :=
   ⟨CostructuredArrow.mk (yoneda.map δ ≫ W.obj.hom),
     presheaf_etale_comp' C S hS δ W.obj.hom hδ W.property⟩
 
 /-- The morphism of charts from `chartComp W δ hδ` to `W` given by `δ`. -/
 private def chartCompHom (W : SmallEtale C S hS X'.obj) {R' : BigFppfOver C S hS}
-    (δ : R' ⟶ W.obj.left) (hδ : Etale ((BigFppfOver.toScheme C S hS).map δ)) :
+    (δ : R' ⟶ W.obj.left) (hδ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map δ)) :
     chartComp C S hS W δ hδ ⟶ W :=
   ObjectProperty.homMk (CostructuredArrow.homMk δ rfl)
 
@@ -165,7 +167,7 @@ construction of a lift over an affine chart is not performed here. -/
 theorem existsUnique_hom_of_isChartLift_atlas (p : X' ⟶ B) (q : Y ⟶ B)
     {X : Subfunctor X'.obj} (a : X.toFunctor ⟶ Y.obj) (U₁ : SmallEtale C S hS X'.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS))) U₁.obj.hom)
     (α : yoneda.obj ((SmallEtale.toOver C S hS X'.obj).obj U₁) ⟶ Y.obj)
     (hα : IsChartLift C S hS p q a U₁ α)
@@ -225,7 +227,7 @@ theorem existsUnique_hom_of_isChartLift_family (p : X' ⟶ B) (q : Y ⟶ B)
       IsPullback (yoneda.map s) (yoneda.map t) U₁.obj.hom U₁.obj.hom →
         yoneda.map s ≫ α U₁ = yoneda.map t ≫ α U₁ := by
     intro R' s t hR
-    have hsEtale : Etale ((BigFppfOver.toScheme C S hS).map s) :=
+    have hsEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map s) :=
       hetale.property b (yoneda.map t) s hR.flip
     exact (hcompat (chartCompHom C S hS U₁ s hsEtale)).trans
       (hcompat (ObjectProperty.homMk (CostructuredArrow.homMk t hR.w.symm) :
@@ -245,9 +247,9 @@ theorem existsUnique_hom_of_isChartLift_family (p : X' ⟶ B) (q : Y ⟶ B)
     have hw : yoneda.map pr ≫ U₁.obj.hom = yoneda.map pq ≫ g := by
       rw [hpr, Functor.relativelyRepresentable.map_fst']
       exact hrep.w g
-    have hqEtale : Etale ((BigFppfOver.toScheme C S hS).map pq) :=
+    have hqEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme C S hS).map pq) :=
       U₁.property.property g (hrep.fst g) (hrep.snd g) (hrep.isPullback g)
-    have hqSurj : Surjective ((BigFppfOver.toScheme C S hS).map pq) :=
+    have hqSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme C S hS).map pq) :=
       hsurj.property g (hrep.fst g) (hrep.snd g) (hrep.isPullback g)
     set Vc := chartComp C S hS W pq hqEtale
     set mW : Vc ⟶ W := chartCompHom C S hS W pq hqEtale
@@ -281,3 +283,4 @@ theorem existsUnique_hom_of_isChartLift_family (p : X' ⟶ B) (q : Y ⟶ B)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

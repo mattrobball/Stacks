@@ -46,11 +46,13 @@ identification `AlgebraicGeometry.pullbackTensorFunctorObjUnitIso`.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,12 +76,12 @@ with `b ≫ U.ι = W.ι ≫ g`, the restriction to `W` of `𝓕 ↦ g^*𝓕 ⊗ 
 This is `AlgebraicGeometry.moduleChartPullbackIso` with the twist taken to be `M|_W` itself and
 the identification the identity; it is the shape
 `AlgebraicGeometry.natIso_eq_of_app_unit_eq_of_iso` asks of the common target. -/
-def moduleAffineChartIso {X Y : Scheme.{u}} (g : Y ≅ X) (M : Y.Modules) {W : Y.Opens}
+def moduleAffineChartIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ≅ X) (M : Y.Modules) {W : Y.Opens}
     {U : X.Opens} (b : W.toScheme ≅ U.toScheme) (hb : b.hom ≫ U.ι = W.ι ≫ g.hom) :
-    pullbackTensorFunctor g.hom M ⋙ Scheme.Modules.restrictFunctor W.ι ≅
-      pullbackTensorFunctor (b.hom ≫ U.ι) (Scheme.Modules.restrict M W.ι) :=
-  Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorIsoPullback W.ι) ≪≫
-    moduleChartPullbackIso g M b (Scheme.Modules.restrict M W.ι) hb.symm (Iso.refl _)
+    pullbackTensorFunctor g.hom M ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι ≅
+      pullbackTensorFunctor (b.hom ≫ U.ι) (AlgebraicGeometry.Scheme.Modules.restrict M W.ι) :=
+  Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι) ≪≫
+    moduleChartPullbackIso g M b (AlgebraicGeometry.Scheme.Modules.restrict M W.ι) hb.symm (Iso.refl _)
 
 /-! ### The two normalised comparisons agree over an affine open -/
 
@@ -93,26 +95,26 @@ comparisons agree at `𝒪_X` because each is the restriction of the canonical, 
 The glued module is `E(𝒪_X)`, not an arbitrary invertible module: that is what makes the
 normalisation hypotheses satisfiable, as recorded in the module documentation of
 `StacksFrontier/AlgebraicGeometry/QuasiCoherent/ReconstructionChartRigidity.lean`. -/
-theorem restrictIsoOfLE_eq_of_app_unit {X Y : Scheme.{u}} [CompactSpace X]
+theorem restrictIsoOfLE_eq_of_app_unit {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (g : Y ≅ X)
     {E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory}
     (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (E.obj (quasicoherentUnit X)).obj)
-    {V₁ V₂ W : Y.Opens} (hW : IsAffineOpen W) (h₁ : W ≤ V₁) (h₂ : W ≤ V₂)
+    {V₁ V₂ W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (h₁ : W ≤ V₁) (h₂ : W ≤ V₂)
     (Θ₁ : (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.restrictFunctor V₁.ι ≅
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V₁.ι ≅
       pullbackTensorFunctor g.hom (E.obj (quasicoherentUnit X)).obj ⋙
-        Scheme.Modules.restrictFunctor V₁.ι)
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V₁.ι)
     (Θ₂ : (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.restrictFunctor V₂.ι ≅
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V₂.ι ≅
       pullbackTensorFunctor g.hom (E.obj (quasicoherentUnit X)).obj ⋙
-        Scheme.Modules.restrictFunctor V₂.ι)
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V₂.ι)
     (hn₁ : Θ₁.hom.app (quasicoherentUnit X) =
-      (Scheme.Modules.restrictFunctor V₁.ι).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V₁.ι).map
         (pullbackTensorFunctorObjUnitIso g.hom (E.obj (quasicoherentUnit X)).obj).inv)
     (hn₂ : Θ₂.hom.app (quasicoherentUnit X) =
-      (Scheme.Modules.restrictFunctor V₂.ι).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor V₂.ι).map
         (pullbackTensorFunctorObjUnitIso g.hom (E.obj (quasicoherentUnit X)).obj).inv) :
     restrictIsoOfLE h₁ Θ₁ = restrictIsoOfLE h₂ Θ₂ := by
   obtain ⟨U, b, hU, hb⟩ := exists_isAffineOpen_schemeIso_comp_eq g W hW
@@ -137,7 +139,7 @@ The agreement over the affine opens is `AlgebraicGeometry.restrictIsoOfLE_eq_of_
 through `Stacks.AlgebraicGeometry.ModuleNatTransGlue.ofRestrict_app_eq_of_restrictIsoOfLE`, and
 the glueing is
 `Stacks.AlgebraicGeometry.ModuleNatTransGlue.exists_natIso_of_restrictIso`. -/
-theorem exists_natIso_of_chartComparison {X Y : Scheme.{u}} [CompactSpace X]
+theorem exists_natIso_of_chartComparison {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (g : Y ≅ X)
     {E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory}
@@ -145,11 +147,11 @@ theorem exists_natIso_of_chartComparison {X Y : Scheme.{u}} [CompactSpace X]
       (E.obj (quasicoherentUnit X)).obj)
     {κ : Type u} {V : κ → Y.Opens} (hVcover : IsOpenCover V)
     (Θ : ∀ i, (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ⋙
-        Scheme.Modules.restrictFunctor (V i).ι ≅
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (V i).ι ≅
       pullbackTensorFunctor g.hom (E.obj (quasicoherentUnit X)).obj ⋙
-        Scheme.Modules.restrictFunctor (V i).ι)
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (V i).ι)
     (hn : ∀ i, (Θ i).hom.app (quasicoherentUnit X) =
-      (Scheme.Modules.restrictFunctor (V i).ι).map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (V i).ι).map
         (pullbackTensorFunctorObjUnitIso g.hom (E.obj (quasicoherentUnit X)).obj).inv) :
     Nonempty (E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ≅
       pullbackTensorFunctor g.hom (E.obj (quasicoherentUnit X)).obj) := by
@@ -162,3 +164,4 @@ theorem exists_natIso_of_chartComparison {X Y : Scheme.{u}} [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

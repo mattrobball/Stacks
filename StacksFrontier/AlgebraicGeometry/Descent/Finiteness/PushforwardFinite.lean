@@ -41,28 +41,30 @@ tower below hold by `rfl`.
 * [Stacks Project, Tag 05B3](https://stacks.math.columbia.edu/tag/05B3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Finiteness of the sections descends along a finite morphism.**  Over an affine open `V`
 of the target the sections of `F` on `f ⁻¹ᵁ V` are a finite module over `Γ(X, f ⁻¹ᵁ V)` as
 soon as the sections of the direct image are a finite module over `Γ(Y, V)`. -/
-private theorem finite_sections_preimage_of_finite_pushforward (f : X ⟶ Y) [IsFinite f]
-    (F : X.Modules) {V : Y.Opens} (hV : IsAffineOpen V)
-    (h : Module.Finite Γ(Y, V) Γ((Scheme.Modules.pushforward f).obj F, V)) :
+private theorem finite_sections_preimage_of_finite_pushforward (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f]
+    (F : X.Modules) {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (h : Module.Finite Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, V)) :
     Module.Finite Γ(X, f ⁻¹ᵁ V) Γ(F, f ⁻¹ᵁ V) := by
   let _ : Algebra Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := (f.app V).hom.toAlgebra
   have : Module.Finite Γ(Y, V) Γ(X, f ⁻¹ᵁ V) := f.finite_app V hV
   let _ : Module Γ(Y, V) Γ(F, f ⁻¹ᵁ V) :=
-    inferInstanceAs (Module Γ(Y, V) Γ((Scheme.Modules.pushforward f).obj F, V))
+    inferInstanceAs (Module Γ(Y, V) Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, V))
   have : IsScalarTower Γ(Y, V) Γ(X, f ⁻¹ᵁ V) Γ(F, f ⁻¹ᵁ V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have : Module.Finite Γ(Y, V) Γ(F, f ⁻¹ᵁ V) := h
@@ -73,29 +75,30 @@ quasi-coherent module along a finite morphism is of finite type, so is the modul
 
 This is the converse of
 `Stacks.AlgebraicGeometry.PushforwardCoherent.isFiniteType_pushforward_of_isFinite`. -/
-theorem isFiniteType_of_pushforward_isFiniteType (f : X ⟶ Y) [IsFinite f] (F : X.Modules)
+theorem isFiniteType_of_pushforward_isFiniteType (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] (F : X.Modules)
     [F.IsQuasicoherent]
-    (h : ((Scheme.Modules.pushforward f).obj F).IsFiniteType) : F.IsFiniteType := by
-  have hW (V : Y.affineOpens) : IsAffineOpen (f ⁻¹ᵁ (V : Y.Opens)) :=
-    IsAffineHom.isAffine_preimage _ V.property
+    (h : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsFiniteType) : F.IsFiniteType := by
+  have hW (V : Y.affineOpens) : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ (V : Y.Opens)) :=
+    AlgebraicGeometry.IsAffineHom.isAffine_preimage _ V.property
   refine CoherentTFAE.isFiniteType_of_cover_isFiniteTildeOn F
     (fun V : Y.affineOpens ↦ f ⁻¹ᵁ (V : Y.Opens))
-    (f.iSup_preimage_eq_top (iSup_affineOpens_eq_top Y)) hW fun V ↦ ?_
+    (f.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top Y)) hW fun V ↦ ?_
   have hsec : Module.Finite Γ(X, f ⁻¹ᵁ (V : Y.Opens)) Γ(F, f ⁻¹ᵁ (V : Y.Opens)) :=
     finite_sections_preimage_of_finite_pushforward f F V.property
-      (CoherentFinite.finite_sections ((Scheme.Modules.pushforward f).obj F) V.property)
+      (CoherentFinite.finite_sections ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) V.property)
   exact CoherentTFAE.isFiniteTildeOn_of_finite_specModule F _ (hW V)
     (Module.Finite.equiv (CoherentFinite.specSectionsEquiv F (hW V)).symm)
 
 /-- A quasi-coherent module on the source of a finite morphism is of finite type if and only if
 its direct image is of finite type. -/
 @[stacks 05B3]
-theorem isFiniteType_iff_pushforward_isFiniteType (f : X ⟶ Y) [IsFinite f] (F : X.Modules)
+theorem isFiniteType_iff_pushforward_isFiniteType (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] (F : X.Modules)
     [F.IsQuasicoherent] :
-    F.IsFiniteType ↔ ((Scheme.Modules.pushforward f).obj F).IsFiniteType :=
+    F.IsFiniteType ↔ ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsFiniteType :=
   ⟨fun _ ↦ PushforwardCoherent.isFiniteType_pushforward_of_isFinite f F,
     isFiniteType_of_pushforward_isFiniteType f F⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,19 +47,21 @@ formalized here.
 * [Stacks Project, Tag 0F76](https://stacks.math.columbia.edu/tag/0F76)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (y : GeometricPoint Y.obj) (hy : B.Contains y.source)
 
@@ -133,3 +135,5 @@ theorem fShriekStalkEquivCompactSections_apply_germ
   exact fShriekStalkToCompactSections_germ B f y hy F N s
 
 end AlgebraicGeometry.SmallEtale
+end
+end Stacks

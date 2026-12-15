@@ -42,15 +42,17 @@ The case used in Stacks 0GDA is that of a complete discrete valuation ring with 
 * [Stacks Project, Tag 0AKY](https://stacks.math.columbia.edu/tag/0AKY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- **Stacks 0AID (5)** for a formal spectrum: the formal spectrum of a Noetherian adic
@@ -76,7 +78,7 @@ theorem isLocallyNoetherian_formalSpectrum [IsNoetherianRing A] (hA : Topologica
     PUnit.{u + 2}, fun _ ↦ formalSpectrum D, fun _ ↦ 𝟙 _, fun _ ↦ haff,
     fun _ ↦ isRepresentableEtale_id B S hS _, ?_,
     fun _ ↦ isNoetherian_formalSpectrum B S hS hA D⟩
-  have : IsSplitEpi (Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 (formalSpectrum D)) :=
+  have : IsSplitEpi (Limits.Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 (formalSpectrum D)) :=
     ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ formalSpectrum D) PUnit.unit, by simp⟩⟩
   exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
 
@@ -94,3 +96,4 @@ theorem isLocallyNoetherian_formalSpectrum_of_isAdicComplete [IsNoetherianRing A
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

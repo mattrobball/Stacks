@@ -39,6 +39,7 @@ leaves implicit.
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
+open scoped _root_.AlgebraicGeometry
 
 variable {X : LTRS.{u}}
 
@@ -85,7 +87,7 @@ theorem kills_of_range_subset (I : IdealSheaf X) {Y : LTRS.{u}} (f : Y ⟶ X) {U
 /-- **Killing an ideal sheaf is local on the source.** A point `f : T → X` of a scheme kills an
 ideal sheaf as soon as its restrictions to the members of an open cover of `T` do: a section of
 `𝒪_T` vanishing on the members of a cover is zero. -/
-theorem kills_of_openCover (I : IdealSheaf X) {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
+theorem kills_of_openCover (I : IdealSheaf X) {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
     {ι : Type*} (W : ι → T.Opens) (hW : iSup W = ⊤)
     (h : ∀ i, I.Kills (schemeToLTRS.map (W i).ι ≫ f)) : I.Kills f := by
   intro V s hs
@@ -109,7 +111,7 @@ def killingPoints {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf 𝔛.obj) :
     exact hφ.comp _
 
 /-- A point `φ : T → 𝔛` lies in `h_ℐ` exactly when it kills `ℐ`. -/
-theorem mem_killingPoints {𝔛 : McQuillanFormalScheme.{u}} {I : IdealSheaf 𝔛.obj} {T : Scheme.{u}}
+theorem mem_killingPoints {𝔛 : McQuillanFormalScheme.{u}} {I : IdealSheaf 𝔛.obj} {T : AlgebraicGeometry.Scheme.{u}}
     (φ : (mcQuillanFormalSchemePoints 𝔛).obj (op T)) :
     φ ∈ (killingPoints I).obj (op T) ↔ I.Kills φ.hom :=
   Iff.rfl
@@ -117,11 +119,11 @@ theorem mem_killingPoints {𝔛 : McQuillanFormalScheme.{u}} {I : IdealSheaf �
 /-- **The points killing an ideal sheaf form a Zariski sheaf**: the functor of points is one, and
 killing an ideal sheaf is local on the source. -/
 theorem isSheaf_killingPoints {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf 𝔛.obj) :
-    Presieve.IsSheaf Scheme.zariskiTopology (killingPoints I).toFunctor := by
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology (killingPoints I).toFunctor := by
   rw [Subfunctor.isSheaf_iff _ (isSheaf_zariskiTopology_mcQuillanFormalSchemePoints 𝔛)]
   intro T φ hφ
-  obtain ⟨𝒰, h𝒰⟩ := Scheme.exists_cover_of_mem_grothendieckTopology hφ
-  have hopen : ∀ j, IsOpenImmersion (𝒰.f j) := fun j => 𝒰.map_prop j
+  obtain ⟨𝒰, h𝒰⟩ := AlgebraicGeometry.Scheme.exists_cover_of_mem_grothendieckTopology hφ
+  have hopen : ∀ j, AlgebraicGeometry.IsOpenImmersion (𝒰.f j) := fun j => 𝒰.map_prop j
   let W : 𝒰.I₀ → T.unop.Opens := fun j => (𝒰.f j).opensRange
   refine kills_of_openCover I φ.hom W
     (iSup_eq_top_of_forall_exists_mem W fun x => by
@@ -129,12 +131,13 @@ theorem isSheaf_killingPoints {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf
       exact ⟨j, ⟨y, hy⟩⟩) fun j => ?_
   have hj : (killingPoints I).sieveOfSection φ (𝒰.f j) := h𝒰 _ _ (Presieve.ofArrows.mk j)
   have := Sieve.downward_closed _ hj
-    (IsOpenImmersion.isoOfRangeEq (W j).ι (𝒰.f j) (W j).range_ι).hom
-  rwa [IsOpenImmersion.isoOfRangeEq_hom_fac (W j).ι (𝒰.f j) (W j).range_ι] at this
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (W j).ι (𝒰.f j) (W j).range_ι).hom
+  rwa [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac (W j).ι (𝒰.f j) (W j).range_ι] at this
 
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace.IdealSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chosen charts -/
 
@@ -171,8 +174,8 @@ noncomputable def chartIdeal {U : Opens X} (hU : IsWeakAffineFormalOpen X U) :
   weakChartIdeal _ hU.chart.admissible hU.chart.iso (I.ideal U) (hI U hU)
 
 /-- The affine scheme `Spec (A/ℐ(U))` attached to a chosen chart `X|_U ≅ Spfw A`. -/
-noncomputable abbrev chartScheme {U : Opens X} (hU : IsWeakAffineFormalOpen X U) : Scheme.{u} :=
-  Spec (spfQuotientOn hU.chart.ring.α (I.chartIdeal hI hU))
+noncomputable abbrev chartScheme {U : Opens X} (hU : IsWeakAffineFormalOpen X U) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (spfQuotientOn hU.chart.ring.α (I.chartIdeal hI hU))
 
 /-- The quotient point `Spec (A/ℐ(U)) → X` of a chosen chart `X|_U ≅ Spfw A`. -/
 noncomputable def chartPoint {U : Opens X} (hU : IsWeakAffineFormalOpen X U) :
@@ -224,7 +227,7 @@ theorem kills_chartPoint (hC : I.IsCutOutOn (IsWeakAffineFormalOpen X)) {U : Ope
 /-- **A point killing `ℐ` and landing in a weak affine formal open `U` factors uniquely through the
 quotient point `Spec (A/ℐ(U)) → X` of the chosen chart.** -/
 theorem existsUnique_chartPoint_factor {U : Opens X} (hU : IsWeakAffineFormalOpen X U)
-    {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X) (hf : Set.range f.toHom.base ⊆ (U : Set X))
+    {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ X) (hf : Set.range f.toHom.base ⊆ (U : Set X))
     (hkill : ∀ t ∈ I.ideal U, (f.toHom.c.app (op U)).val t = 0) :
     ∃! b : T ⟶ I.chartScheme hI hU, schemeToLTRS.map b ≫ I.chartPoint hI hU = f :=
   existsUnique_weakChartPoint_factor _ _ _ _ f hf
@@ -239,18 +242,18 @@ variable {𝔛 : McQuillanFormalScheme.{u}} (I : IdealSheaf 𝔛.obj)
   (hC : I.IsCutOutOn (IsWeakAffineFormalOpen 𝔛.obj))
 
 /-- The points of `h_ℐ` are determined by their underlying morphisms of `LTRS`. -/
-theorem killingPoints_ext {T : Scheme.{u}} {x y : (killingPoints I).toFunctor.obj (op T)}
+theorem killingPoints_ext {T : AlgebraicGeometry.Scheme.{u}} {x y : (killingPoints I).toFunctor.obj (op T)}
     (h : x.val.hom = y.val.hom) : x = y :=
   Subtype.ext (InducedCategory.hom_ext h)
 
 /-- The action of `h_ℐ` on a morphism of schemes is precomposition. -/
-theorem killingPoints_map_hom {T T' : Scheme.{u}} (f : T' ⟶ T)
+theorem killingPoints_map_hom {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T)
     (x : (killingPoints I).toFunctor.obj (op T)) :
     ((killingPoints I).toFunctor.map f.op x).val.hom = schemeToLTRS.map f ≫ x.val.hom :=
   rfl
 
 /-- The Zariski sheaf `h_ℐ`. -/
-noncomputable def killingPointsSheaf : Sheaf Scheme.zariskiTopology.{u} (Type u) :=
+noncomputable def killingPointsSheaf : Sheaf AlgebraicGeometry.Scheme.zariskiTopology.{u} (Type u) :=
   ⟨(killingPoints I).toFunctor, (isSheaf_iff_isSheaf_of_type _ _).mpr (isSheaf_killingPoints I)⟩
 
 /-- The point of `h_ℐ` given by the quotient point of a chosen chart. -/
@@ -264,25 +267,25 @@ noncomputable def chartMap {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen �
   yonedaEquiv.symm (I.chartElement hI hC hU)
 
 /-- The chart map sends `b : T → Spec (A/ℐ(U))` to the composite of `b` with the quotient point. -/
-theorem chartMap_app_hom {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U) {T : Scheme.{u}}
+theorem chartMap_app_hom {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U) {T : AlgebraicGeometry.Scheme.{u}}
     (b : T ⟶ I.chartScheme hI hU) :
     ((I.chartMap hI hC hU).app (op T) b).val.hom = schemeToLTRS.map b ≫ I.chartPoint hI hU :=
   rfl
 
 /-- A morphism `h_T → h_ℐ` acts by precomposition on its own point. -/
-theorem app_hom_eq {T T' : Scheme.{u}} (g : yoneda.obj T ⟶ (killingPoints I).toFunctor)
+theorem app_hom_eq {T T' : AlgebraicGeometry.Scheme.{u}} (g : yoneda.obj T ⟶ (killingPoints I).toFunctor)
     (k : T' ⟶ T) : (g.app (op T') k).val.hom = schemeToLTRS.map k ≫ (yonedaEquiv g).val.hom := by
   rw [show g.app (op T') k = (killingPoints I).toFunctor.map k.op (yonedaEquiv g) by
     rw [yonedaEquiv_naturality, yonedaEquiv_comp, yonedaEquiv_yoneda_map]]
   rfl
 
 /-- The preimage of `U` under a point, as an open of the source scheme. -/
-noncomputable abbrev pointPreimage {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj)
+noncomputable abbrev pointPreimage {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj)
     (U : Opens 𝔛.obj) : T.Opens :=
   (Opens.map f.toHom.base).obj U
 
 /-- The restriction of a point `f` to the preimage of `U` lands in `U`. -/
-theorem range_pointPreimage_subset {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj)
+theorem range_pointPreimage_subset {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj)
     (U : Opens 𝔛.obj) :
     Set.range (schemeToLTRS.map (pointPreimage f U).ι ≫ f).toHom.base ⊆ (U : Set 𝔛.obj) := by
   rintro _ ⟨y, rfl⟩
@@ -291,7 +294,7 @@ theorem range_pointPreimage_subset {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ �
 /-- A point `f : T → 𝔛` killing `ℐ`, restricted to the preimage of a weak affine formal open `U`,
 factors through the quotient point of the chart of `U`. -/
 private theorem exists_pointPreimage_factor {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U)
-    {T : Scheme.{u}} {f : schemeToLTRSObj T ⟶ 𝔛.obj} (hf : I.Kills f) :
+    {T : AlgebraicGeometry.Scheme.{u}} {f : schemeToLTRSObj T ⟶ 𝔛.obj} (hf : I.Kills f) :
     ∃ l : (pointPreimage f U).toScheme ⟶ I.chartScheme hI hU,
       schemeToLTRS.map l ≫ I.chartPoint hI hU = schemeToLTRS.map (pointPreimage f U).ι ≫ f :=
   (I.existsUnique_chartPoint_factor hI hU _ (range_pointPreimage_subset f U)
@@ -302,13 +305,13 @@ point `φ : T → 𝔛` killing `ℐ`, the square with vertices `φ⁻¹(U)`, `S
 is cartesian: a point of `T` together with one of `Spec (A/ℐ(U))` having the same image lands in
 `φ⁻¹(U)`, and the factorisation through the quotient point is unique. -/
 theorem isPullback_chartMap {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U)
-    {T : Scheme.{u}} (g : yoneda.obj T ⟶ (killingPoints I).toFunctor)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : yoneda.obj T ⟶ (killingPoints I).toFunctor)
     (l : (pointPreimage (yonedaEquiv g).val.hom U).toScheme ⟶ I.chartScheme hI hU)
     (hl : schemeToLTRS.map l ≫ I.chartPoint hI hU =
       schemeToLTRS.map (pointPreimage (yonedaEquiv g).val.hom U).ι ≫ (yonedaEquiv g).val.hom) :
     IsPullback (yoneda.map l) (yoneda.map (pointPreimage (yonedaEquiv g).val.hom U).ι)
       (I.chartMap hI hC hU) g := by
-  have hcomp : ∀ {T' : Scheme.{u}} (k : T' ⟶ (pointPreimage (yonedaEquiv g).val.hom U).toScheme),
+  have hcomp : ∀ {T' : AlgebraicGeometry.Scheme.{u}} (k : T' ⟶ (pointPreimage (yonedaEquiv g).val.hom U).toScheme),
       schemeToLTRS.map (k ≫ l) ≫ I.chartPoint hI hU =
         schemeToLTRS.map (k ≫ (pointPreimage (yonedaEquiv g).val.hom U).ι) ≫
           (yonedaEquiv g).val.hom :=
@@ -341,12 +344,12 @@ theorem isPullback_chartMap {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen �
       exact I.range_chartPoint_subset hI hU (Set.mem_range_self _)
     have hyW : Set.range y ⊆ Set.range (pointPreimage (yonedaEquiv g).val.hom U).ι := by
       rintro _ ⟨z, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hyU z
-    refine ⟨IsOpenImmersion.lift _ y hyW, ?_, IsOpenImmersion.lift_fac _ _ _⟩
-    have hkey : schemeToLTRS.map (IsOpenImmersion.lift _ y hyW ≫ l) ≫ I.chartPoint hI hU =
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ y hyW, ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
+    have hkey : schemeToLTRS.map (AlgebraicGeometry.IsOpenImmersion.lift _ y hyW ≫ l) ≫ I.chartPoint hI hU =
         schemeToLTRS.map y ≫ (yonedaEquiv g).val.hom := by
-      rw [hcomp, IsOpenImmersion.lift_fac]
+      rw [hcomp, AlgebraicGeometry.IsOpenImmersion.lift_fac]
     obtain ⟨b, -, huniq⟩ := I.existsUnique_chartPoint_factor hI hU
       (schemeToLTRS.map y ≫ (yonedaEquiv g).val.hom)
       (fun _ ⟨z, hz⟩ => hz ▸
@@ -355,7 +358,7 @@ theorem isPullback_chartMap {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen �
 
 /-- **The chart maps of `h_ℐ` are relatively representable open immersions.** -/
 theorem isOpenImmersion_presheaf_chartMap {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U) :
-    IsOpenImmersion.presheaf (I.chartMap hI hC hU) := by
+    AlgebraicGeometry.IsOpenImmersion.presheaf (I.chartMap hI hC hU) := by
   refine MorphismProperty.relative.of_exists fun T g => ?_
   obtain ⟨l, hl⟩ := I.exists_pointPreimage_factor hI hU (yonedaEquiv g).property
   exact ⟨_, yoneda.map l, (pointPreimage (yonedaEquiv g).val.hom U).ι,
@@ -374,12 +377,12 @@ killing `ℐ` restricts, on the preimage of each weak affine formal open, to a p
 through the quotient point of the chart, and these preimages cover `T`, `𝔛` being covered by weak
 affine formal opens. -/
 theorem isLocallySurjective_sigmaDesc_chartFamily (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology (Sigma.desc (I.chartFamily hI hC)) := by
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology (Sigma.desc (I.chartFamily hI hC)) := by
   refine ⟨fun {T} s => ?_⟩
   choose U hxU hU using (isMcQuillanFormalScheme_iff_forall_isWeakAffineFormalOpen _).mp h𝔛
   let W : T → T.Opens := fun p => pointPreimage s.val.hom (U (s.val.hom.toHom.base p))
-  rw [Scheme.mem_grothendieckTopology_iff]
-  refine ⟨Scheme.Cover.mkOfCovers T (fun p => (W p).toScheme) (fun p => (W p).ι)
+  rw [AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
+  refine ⟨AlgebraicGeometry.Scheme.Cover.mkOfCovers T (fun p => (W p).toScheme) (fun p => (W p).ι)
     (fun p => ⟨p, ⟨p, hxU _⟩, rfl⟩), ?_⟩
   rintro _ _ ⟨p⟩
   obtain ⟨l, hl⟩ := I.exists_pointPreimage_factor hI (hU (s.val.hom.toHom.base p)) s.property
@@ -394,15 +397,15 @@ theorem isLocallySurjective_sigmaDesc_chartFamily (h𝔛 : IsMcQuillanFormalSche
 McQuillan formal scheme `𝔛` killing a weak ideal of definition `ℐ` cut out by its sections over
 the weak affine formal opens, glued from the affine schemes `Spec (A/ℐ(𝔘))` of the charts
 `𝔘 ≅ Spfw A`. -/
-noncomputable def quotientScheme : Scheme.{u} :=
-  (Scheme.LocalRepresentability.glueData (F := I.killingPointsSheaf)
+noncomputable def quotientScheme : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.LocalRepresentability.glueData (F := I.killingPointsSheaf)
     (fun i : ChartIndex 𝔛.obj => I.isOpenImmersion_presheaf_chartMap hI hC i.property)).glued
 
 /-- **The scheme `(𝔛, 𝒪_𝔛/ℐ)` represents the points of `𝔛` killing `ℐ`.** -/
 noncomputable def quotientSchemeRepresentableBy (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
     (killingPoints I).toFunctor.RepresentableBy (I.quotientScheme hI hC) :=
   haveI := I.isLocallySurjective_sigmaDesc_chartFamily hI hC h𝔛
-  Scheme.LocalRepresentability.representableBy (F := I.killingPointsSheaf)
+  AlgebraicGeometry.Scheme.LocalRepresentability.representableBy (F := I.killingPointsSheaf)
     (fun i : ChartIndex 𝔛.obj => I.isOpenImmersion_presheaf_chartMap hI hC i.property)
 
 /-- The morphism `h_{(𝔛, 𝒪_𝔛/ℐ)} → h_𝔛` of Stacks 0AIV: the inclusion of the points killing
@@ -418,7 +421,7 @@ noncomputable def quotientPoint (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
 
 /-- The morphism `h_{(𝔛, 𝒪_𝔛/ℐ)} → h_𝔛` sends `k` to the underlying point of the element of
 `h_ℐ` that `k` represents. -/
-theorem quotientMorphism_app (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : Scheme.{u}}
+theorem quotientMorphism_app (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : AlgebraicGeometry.Scheme.{u}}
     (k : T ⟶ I.quotientScheme hI hC) :
     (I.quotientMorphism hI hC h𝔛).app (op T) k =
       ((I.quotientSchemeRepresentableBy hI hC h𝔛).homEquiv k).val :=
@@ -431,7 +434,7 @@ theorem kills_quotientPoint (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) :
 
 /-- The points of `(𝔛, 𝒪_𝔛/ℐ)` are carried to points of `𝔛` by composition with the morphism
 `(𝔛, 𝒪_𝔛/ℐ) → 𝔛`. -/
-theorem quotientMorphism_app_hom (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : Scheme.{u}}
+theorem quotientMorphism_app_hom (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : AlgebraicGeometry.Scheme.{u}}
     (k : T ⟶ I.quotientScheme hI hC) :
     ((I.quotientMorphism hI hC h𝔛).app (op T) k).hom =
       schemeToLTRS.map k ≫ I.quotientPoint hI hC h𝔛 := by
@@ -439,7 +442,7 @@ theorem quotientMorphism_app_hom (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T :
   rfl
 
 /-- **A point of `𝔛` kills `ℐ` exactly when it factors, uniquely, through `(𝔛, 𝒪_𝔛/ℐ)`.** -/
-theorem existsUnique_quotientPoint_factor (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : Scheme.{u}}
+theorem existsUnique_quotientPoint_factor (h𝔛 : IsMcQuillanFormalScheme 𝔛.obj) {T : AlgebraicGeometry.Scheme.{u}}
     (f : schemeToLTRSObj T ⟶ 𝔛.obj) (hf : I.Kills f) :
     ∃! k : T ⟶ I.quotientScheme hI hC, schemeToLTRS.map k ≫ I.quotientPoint hI hC h𝔛 = f := by
   set e := I.quotientSchemeRepresentableBy hI hC h𝔛
@@ -459,3 +462,4 @@ end LocallyTopologicallyRingedSpace.IdealSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -64,20 +64,22 @@ No `@[stacks]` attribute is claimed: **Stacks 0397** is registered on
 * [Stacks Project, Tag 07NF](https://stacks.math.columbia.edu/tag/07NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An isolated point of a scheme has a zero-dimensional local ring.**  A point whose
 singleton is open admits no proper generalization — an open set meeting `closure {y}` meets
 `{y}` — so it is maximal in the specialization order, and the coheight computing the dimension of
 its local ring is zero. -/
 @[sga "3 VIB 5.2" "For discrete S"]
-theorem ringKrullDim_stalk_eq_zero_of_isIsolatedPoint {X : Scheme.{u}} {x : X}
+theorem ringKrullDim_stalk_eq_zero_of_isIsolatedPoint {X : AlgebraicGeometry.Scheme.{u}} {x : X}
     (hx : IsIsolatedPoint x) : ringKrullDim (X.presheaf.stalk x) = 0 := by
   have hmax : IsMax x := by
     intro y hxy
@@ -87,16 +89,16 @@ theorem ringKrullDim_stalk_eq_zero_of_isIsolatedPoint {X : Scheme.{u}} {x : X}
         (hyx.mem_open hx (Set.mem_singleton x))
       exact hmem
     exact this ▸ le_rfl
-  rw [ringKrullDim_stalk_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   simpa only [WithBot.coe_zero] using
     congrArg (fun d : ℕ∞ => (d : WithBot ℕ∞)) (Order.coheight_eq_zero.mpr hmax)
 
 /-- **The local ring of a fibre of a morphism locally of finite type is Noetherian**, the fibre
 being a locally Noetherian scheme. -/
-theorem isNoetherianRing_fiberStalk_of_locallyOfFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (y : Y) (z : f.fiber y) :
+theorem isNoetherianRing_fiberStalk_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) (z : f.fiber y) :
     IsNoetherianRing ((f.fiber y).presheaf.stalk z) :=
-  have _ : IsLocallyNoetherian (f.fiber y) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
     Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber f y
   inferInstance
 
@@ -104,10 +106,10 @@ theorem isNoetherianRing_fiberStalk_of_locallyOfFiniteType {X Y : Scheme.{u}} (f
 **Stacks 0397** quasi-finiteness at `x` says that the local dimension of the fibre at the
 corresponding point is zero, which in a locally Noetherian scheme means the point is
 isolated. -/
-theorem ringKrullDim_fiberStalk_eq_zero_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) (hx : quasiFiniteAt f x) :
+theorem ringKrullDim_fiberStalk_eq_zero_of_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : quasiFiniteAt f x) :
     ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) = 0 :=
-  have _ : IsLocallyNoetherian (f.fiber (f x)) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) :=
     Stacks.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
   ringKrullDim_stalk_eq_zero_of_isIsolatedPoint
     ((topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint _ _).mp
@@ -120,7 +122,7 @@ the local ring of the fibre with `𝒪_{X, x} / 𝔪_{f x}·𝒪_{X, x}`.
 
 No finiteness hypothesis on `f` is needed, which is what makes this applicable to a morphism
 factoring through a scheme-theoretic fibre. -/
-theorem ringKrullDim_quotient_stalkFibreIdeal_eq_zero_of_isIsolatedPoint {X Y : Scheme.{u}}
+theorem ringKrullDim_quotient_stalkFibreIdeal_eq_zero_of_isIsolatedPoint {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) (hx : IsIsolatedPoint (f.asFiber x)) :
     ringKrullDim ((X.presheaf.stalk x) ⧸
         Ideal.map (f.stalkMap x).hom (maximalIdeal (Y.presheaf.stalk (f x)))) = 0 :=
@@ -132,8 +134,8 @@ This is `AlgebraicGeometry.ringKrullDim_fiberStalk_eq_zero_of_quasiFiniteAt` tra
 `AlgebraicGeometry.quotientStalkEquivFiberStalk`, which identifies the local ring of the fibre
 with `𝒪_{X, x} / 𝔪_{f x}·𝒪_{X, x}`. -/
 @[ega "0 7.4.4" "(i)"]
-theorem ringKrullDim_quotient_stalkFibreIdeal_eq_zero_of_quasiFiniteAt {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) (hx : quasiFiniteAt f x) :
+theorem ringKrullDim_quotient_stalkFibreIdeal_eq_zero_of_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : quasiFiniteAt f x) :
     ringKrullDim ((X.presheaf.stalk x) ⧸
         Ideal.map (f.stalkMap x).hom (maximalIdeal (Y.presheaf.stalk (f x)))) = 0 :=
   ((quotientStalkEquivFiberStalk f x).ringKrullDim).trans
@@ -145,14 +147,14 @@ smooth over the residue field of its base point, hence a regular scheme;
 presentation of the local ring of the fibre, and
 `AlgebraicGeometry.quotientStalkEquivFiberStalk` carries it to the fibre itself. -/
 @[ega "IV 17.5.8" "(iii), special case", sga "1 II 5.3" "special case"]
-theorem isRegularLocalRing_fiberStalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
+theorem isRegularLocalRing_fiberStalk_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (x : X) : IsRegularLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
   have h := isRegularLocalRing_closedFibre_of_smooth f x
   exact IsRegularLocalRing.of_ringEquiv (quotientStalkEquivFiberStalk f x)
 
 /-- **The local ring of a fibre of a smooth morphism is Cohen–Macaulay**, being a regular local
 ring. -/
-theorem isCohenMacaulayLocalRing_fiberStalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
+theorem isCohenMacaulayLocalRing_fiberStalk_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (x : X) :
     letI := isNoetherianRing_fiberStalk_of_locallyOfFiniteType f (f x) (f.asFiber x)
     IsCohenMacaulayLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
@@ -163,3 +165,4 @@ theorem isCohenMacaulayLocalRing_fiberStalk_of_smooth {X Y : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

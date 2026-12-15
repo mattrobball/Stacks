@@ -149,7 +149,7 @@ structure sheaf. -/
 lemma isRetractOfFiniteFree_of_isDirectSummandOfFiniteFree
     {M : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)}
     (hM : IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf O) M) :
-    IsRetractOfFiniteFree (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O))
+    CategoryTheory.IsRetractOfFiniteFree (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O))
       M := by
   obtain ⟨n, i, r, hir⟩ :=
     (isDirectSummandOfFiniteFree_iff_free (Stacks.SheafOfModules.Tensor.ringSheaf O) M).1 hM

@@ -118,9 +118,10 @@ so that one fold is done by `exact` against the goal, which takes its instances 
 * [Stacks Project, Tag 0E2N](https://stacks.math.columbia.edu/tag/0E2N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite Topology TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite Topology TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
@@ -314,3 +315,4 @@ theorem moduleDescendRestrictIso_hom_app_val_app
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

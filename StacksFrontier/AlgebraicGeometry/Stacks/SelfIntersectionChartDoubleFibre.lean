@@ -94,20 +94,22 @@ No `@[stacks]` attribute is claimed: this is a step of **Stacks 06MF**, not a ta
 * [Stacks Project, Tag 06MF](https://stacks.math.columbia.edu/tag/06MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of schemes out of a one-point scheme is locally quasi-finite.** For a morphism
 locally of finite type, local quasi-finiteness is discreteness of every set-theoretic fibre
 (**Stacks 01TH**), and a subset of a space with at most one point is discrete. -/
-theorem locallyQuasiFinite_of_subsingleton_source {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Subsingleton X] [LocallyOfFiniteType f] : LocallyQuasiFinite f := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+theorem locallyQuasiFinite_of_subsingleton_source {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [Subsingleton X] [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.LocallyQuasiFinite f := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   intro y
   rw [isDiscrete_iff_discreteTopology]
   infer_instance
@@ -123,13 +125,13 @@ The morphism factors through `U ×_T Spec κ(u)`. The first factor is the base c
 `b` and to the defining square of `U ×_T Spec κ(u) = (U ×_T U) ×_U Spec κ(u)`; the second is the
 base change of `Spec κ(u) ⟶ T` along `m`, by pasting those same two squares. -/
 theorem locallyQuasiFinite_fiberι_comp_of_isPullback
-    {R U T Wsch : Scheme.{u}} (m : U ⟶ T) (a b : R ⟶ U)
+    {R U T Wsch : AlgebraicGeometry.Scheme.{u}} (m : U ⟶ T) (a b : R ⟶ U)
     {pr₁ pr₂ : Wsch ⟶ U} (hW : IsPullback pr₁ pr₂ m m)
     (e : R ⟶ Wsch) (he₁ : e ≫ pr₁ = a) (he₂ : e ≫ pr₂ = b)
-    (helqf : LocallyQuasiFinite e) (helft : LocallyOfFiniteType e)
-    (u : U) (hvlft : LocallyOfFiniteType (U.fromSpecResidueField u ≫ m)) :
-    LocallyQuasiFinite (b.fiberι u ≫ a) ∧ LocallyOfFiniteType (b.fiberι u ≫ a) := by
-  have hvlqf : LocallyQuasiFinite (U.fromSpecResidueField u ≫ m) := by
+    (helqf : AlgebraicGeometry.LocallyQuasiFinite e) (helft : AlgebraicGeometry.LocallyOfFiniteType e)
+    (u : U) (hvlft : AlgebraicGeometry.LocallyOfFiniteType (U.fromSpecResidueField u ≫ m)) :
+    AlgebraicGeometry.LocallyQuasiFinite (b.fiberι u ≫ a) ∧ AlgebraicGeometry.LocallyOfFiniteType (b.fiberι u ≫ a) := by
+  have hvlqf : AlgebraicGeometry.LocallyQuasiFinite (U.fromSpecResidueField u ≫ m) := by
     have := hvlft
     exact locallyQuasiFinite_of_subsingleton_source _
   have hS2 : IsPullback (pullback.fst pr₂ (U.fromSpecResidueField u))
@@ -179,22 +181,22 @@ which is what
 `AlgebraicGeometry.locallyQuasiFinite_fiberι_comp_of_isPullback` asks of the residue-field point;
 **Stacks 01TH** then converts local quasi-finiteness at `r₀` into isolation in the fibre. -/
 theorem isIsolatedPoint_asFiber_of_locallyQuasiFinite_pair
-    {R U T : Scheme.{u}} (m : U ⟶ T) [LocallyOfFiniteType m]
-    (a b : R ⟶ U) [LocallyOfFiniteType a] (hab : a ≫ m = b ≫ m)
-    (hpair : LocallyQuasiFinite (pullback.lift a b hab : R ⟶ pullback m m))
+    {R U T : AlgebraicGeometry.Scheme.{u}} (m : U ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType m]
+    (a b : R ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType a] (hab : a ≫ m = b ≫ m)
+    (hpair : AlgebraicGeometry.LocallyQuasiFinite (pullback.lift a b hab : R ⟶ Limits.pullback m m))
     (r₀ : R) (hclosed : IsClosed ({b r₀} : Set U)) :
     IsIsolatedPoint ((b.fiberι (b r₀) ≫ a).asFiber (b.asFiber r₀)) := by
-  have he₁ : (pullback.lift a b hab : R ⟶ pullback m m) ≫ pullback.fst m m = a :=
+  have he₁ : (pullback.lift a b hab : R ⟶ Limits.pullback m m) ≫ pullback.fst m m = a :=
     pullback.lift_fst _ _ _
-  have he₂ : (pullback.lift a b hab : R ⟶ pullback m m) ≫ pullback.snd m m = b :=
+  have he₂ : (pullback.lift a b hab : R ⟶ Limits.pullback m m) ≫ pullback.snd m m = b :=
     pullback.lift_snd _ _ _
-  have helft : LocallyOfFiniteType (pullback.lift a b hab : R ⟶ pullback m m) := by
+  have helft : AlgebraicGeometry.LocallyOfFiniteType (pullback.lift a b hab : R ⟶ Limits.pullback m m) := by
     refine LocallyOfFiniteType.of_comp (g := pullback.fst m m) ?_
     rw [he₁]
     infer_instance
-  have _ : IsClosedImmersion (U.fromSpecResidueField (b r₀)) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hclosed
-  have hvlft : LocallyOfFiniteType (U.fromSpecResidueField (b r₀) ≫ m) := inferInstance
+  have _ : AlgebraicGeometry.IsClosedImmersion (U.fromSpecResidueField (b r₀)) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hclosed
+  have hvlft : AlgebraicGeometry.LocallyOfFiniteType (U.fromSpecResidueField (b r₀) ≫ m) := inferInstance
   obtain ⟨hlqf, hlft⟩ := locallyQuasiFinite_fiberι_comp_of_isPullback m a b
     (IsPullback.of_hasPullback m m) (pullback.lift a b hab) he₁ he₂ hpair helft (b r₀) hvlft
   let := hlft
@@ -205,15 +207,15 @@ namespace Stack
 
 universe w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {𝒴₀ : AlgebraicStacks.{u, w} B S hS}
   (q : 𝒴₀ ⟶ schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
   (U : BigFppfOver B S hS) (p : schemeStack.{u, w} B S hS U ⟶ 𝒴₀)
-  (P : Bicategory.TwoCommSq p p)
+  (P : CategoryTheory.Bicategory.TwoCommSq p p)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver P.pt.val.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (R : BigFppfOver B S hS) (c : yoneda.obj R ⟶ F)
 
 /-- **The two legs of a charted self-intersection agree over the field-valued point.** For a
@@ -280,12 +282,12 @@ hence locally of finite type — by `AlgebraicGeometry.Stack.smooth_chartLeg`. -
 theorem isIsolatedPoint_asFiber_chartLeg
     (hq : AlgebraicStacks.IsLocallyQuasiFinite B S hS q)
     (hp : AlgebraicStacks.IsSmooth B S hS p)
-    (hP : Bicategory.IsTwoFibreProduct P)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hF : IsAlgebraicSpace B S hS F)
     (hcet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    (hpair : LocallyQuasiFinite (pullback.lift _ _
+    (hpair : AlgebraicGeometry.LocallyQuasiFinite (pullback.lift _ _
       (toScheme_chartLeg_comp_siteMap_eq B S hS k hk toBase q U p P F eF R c)))
     (r₀ : (BigFppfOver.toScheme B S hS).obj R)
     (hclosed : IsClosed ({(BigFppfOver.toScheme B S hS).map
@@ -301,7 +303,7 @@ theorem isIsolatedPoint_asFiber_chartLeg
           (chartLeg B S hS U p P F eF R c P.snd)).asFiber r₀)) := by
   obtain ⟨hsa, hsb⟩ := smooth_chartLeg B S hS U p P F eF R c hF hcet hp hP
   let := hsa
-  let : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  let : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (siteMap B S hS (p ≫ q))) :=
     locallyOfFiniteType_siteMap_of_isLocallyOfFiniteType B S hS (p ≫ q)
       (AlgebraicStacks.isLocallyOfFiniteType_comp B S hS p q
@@ -315,3 +317,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

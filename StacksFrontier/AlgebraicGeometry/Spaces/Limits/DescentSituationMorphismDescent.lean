@@ -46,18 +46,20 @@ system, and as a situation of Stacks 084W in the sense of
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- The morphism descent system of a morphism over the chosen stage of a descent situation: given
@@ -292,3 +294,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

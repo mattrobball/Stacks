@@ -71,9 +71,11 @@ live in the `Ideal` namespace.
 
 @[expose] public section
 
+namespace Stacks
 universe u vT vM vN vQ
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type u} [CommRing A]
   {T : Type vT} {M : Type vM} {N : Type vN} {Q : Type vQ}
@@ -370,3 +372,4 @@ theorem exists_pow_le_annihilator_ker_and_coker_mapQ_pow_iff (I K : Ideal A)
         (Submodule.mkQ_surjective _) K t ht hT hQ (I ^ (n + 1))
 
 end Ideal
+end Stacks

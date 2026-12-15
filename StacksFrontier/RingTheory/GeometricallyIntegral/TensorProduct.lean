@@ -97,7 +97,7 @@ open TensorProduct
 /-- Let `k` be a field, let `S` be a geometrically integral `k`-algebra and let `R` be a
 `k`-algebra which is an integral domain. Then `R ⊗[k] S` is an integral domain. -/
 @[stacks 09P9]
-public theorem Algebra.IsGeometricallyIntegral.isDomain_tensorProduct (k R S : Type u) [Field k]
+public theorem _root_.Stacks.Algebra.IsGeometricallyIntegral.isDomain_tensorProduct (k R S : Type u) [Field k]
     [CommRing R] [IsDomain R] [Algebra k R] [CommRing S] [Algebra k S]
-    [Algebra.IsGeometricallyIntegral k S] : IsDomain (R ⊗[k] S) :=
+    [Stacks.Algebra.IsGeometricallyIntegral k S] : IsDomain (R ⊗[k] S) :=
   Stacks.GeometricallyIntegral.TensorDomain.solution k R S

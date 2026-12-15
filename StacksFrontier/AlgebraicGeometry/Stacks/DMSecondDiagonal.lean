@@ -89,19 +89,21 @@ is `AlgebraicGeometry.Stack.isSeparated_iff_universallyClosed_diagonals` in
 * [Stacks Project, Tag 0CIT](https://stacks.math.columbia.edu/tag/0CIT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Relative
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces *is unramified* when every algebraic space representing its
@@ -118,9 +120,9 @@ abbrev IsUnramifiedRelative (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsUnramified B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -161,3 +163,4 @@ end Stacks04Z0
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

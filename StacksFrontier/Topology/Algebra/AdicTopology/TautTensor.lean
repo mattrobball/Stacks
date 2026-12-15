@@ -18,14 +18,16 @@ along a continuous homomorphism, computed with the completed tensor product.
 * [Stacks Project, Tag 0GX5](https://stacks.math.columbia.edu/tag/0GX5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section
 
 open Filter
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- An additive map out of a tensor product lands in an additive subgroup on the image of `g ⊗ h`
 as soon as it does on pure tensors. -/
@@ -173,3 +175,4 @@ end
 end RingHom
 
 end
+end Stacks

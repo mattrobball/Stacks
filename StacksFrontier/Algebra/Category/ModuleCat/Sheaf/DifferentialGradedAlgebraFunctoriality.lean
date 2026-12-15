@@ -186,32 +186,32 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
   {M N : SheafOfModules.{w} R}
 
 /-- Evaluation at a fixed local section, read as an additive map in the morphism. -/
-def evalSectionAddHom (U : Cᵒᵖ) (z : M.val.obj U) : (M ⟶ N) →+ N.val.obj U :=
+def _root_.Stacks.SheafOfModules.evalSectionAddHom (U : Cᵒᵖ) (z : M.val.obj U) : (M ⟶ N) →+ N.val.obj U :=
   AddMonoidHom.mk' (fun φ ↦ φ.val.app U z) fun _ _ ↦ rfl
 
 /-- `evalSectionAddHom U z` sends a morphism `φ` to the section `φ.val.app U z`. -/
 @[simp]
-theorem evalSectionAddHom_apply (U : Cᵒᵖ) (z : M.val.obj U) (φ : M ⟶ N) :
-    evalSectionAddHom U z φ = φ.val.app U z :=
+theorem _root_.Stacks.SheafOfModules.evalSectionAddHom_apply (U : Cᵒᵖ) (z : M.val.obj U) (φ : M ⟶ N) :
+    Stacks.SheafOfModules.evalSectionAddHom U z φ = φ.val.app U z :=
   rfl
 
 /-- A sum of morphisms of sheaves of modules acts on local sections as the sum of their
 actions. -/
-theorem add_val_app (φ ψ : M ⟶ N) (U : Cᵒᵖ) (z : M.val.obj U) :
+theorem _root_.Stacks.SheafOfModules.add_val_app (φ ψ : M ⟶ N) (U : Cᵒᵖ) (z : M.val.obj U) :
     (φ + ψ).val.app U z = φ.val.app U z + ψ.val.app U z :=
   rfl
 
 /-- An integer multiple of a morphism of sheaves of modules acts on local sections as that
 multiple of its action. -/
-theorem zsmul_val_app (k : ℤ) (φ : M ⟶ N) (U : Cᵒᵖ) (z : M.val.obj U) :
+theorem _root_.Stacks.SheafOfModules.zsmul_val_app (k : ℤ) (φ : M ⟶ N) (U : Cᵒᵖ) (z : M.val.obj U) :
     (k • φ).val.app U z = k • φ.val.app U z :=
-  map_zsmul (evalSectionAddHom (N := N) U z) k φ
+  map_zsmul (Stacks.SheafOfModules.evalSectionAddHom (N := N) U z) k φ
 
 /-- Transport of a degreewise family of sheaves of modules along an equality of degrees acts on
 local sections as `SheafOfModules.gradedCast`. -/
-theorem eqToHom_val_app (Y : ℤ → SheafOfModules.{w} R) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.eqToHom_val_app (Y : ℤ → SheafOfModules.{w} R) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
     (y : (Y i).val.obj U) :
-    (eqToHom (congrArg Y h)).val.app U y = gradedCast (fun q ↦ (Y q).val.obj U) h y := by
+    (eqToHom (congrArg Y h)).val.app U y = Stacks.SheafOfModules.gradedCast (fun q ↦ (Y q).val.obj U) h y := by
   subst h
   rfl
 
@@ -230,46 +230,46 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (A : GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
   (dd : ∀ n : ℤ, A.piece n ⟶ A.piece (n + 1)) (i j : ℤ)
 
 /-- The first summand of the morphism-level Leibniz rule: differentiate the left factor. -/
-noncomputable def leibnizLeft :
-    (A.piece i ⊗ A.piece j : SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.piece (i + j + 1) :=
-  (dd i ⊗ₘ 𝟙 (A.piece j)) ≫ mulSheaf A (i + 1) j ≫
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.leibnizLeft :
+    (A.piece i ⊗ A.piece j : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.piece (i + j + 1) :=
+  (dd i ⊗ₘ 𝟙 (A.piece j)) ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + 1) j ≫
     eqToHom (congrArg A.piece (add_right_comm i 1 j))
 
 /-- The second summand of the morphism-level Leibniz rule: differentiate the right factor. -/
-noncomputable def leibnizRight :
-    (A.piece i ⊗ A.piece j : SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.piece (i + j + 1) :=
-  (𝟙 (A.piece i) ⊗ₘ dd j) ≫ mulSheaf A i (j + 1) ≫
+noncomputable def _root_.Stacks.SheafOfModules.GradedAlgebra.leibnizRight :
+    (A.piece i ⊗ A.piece j : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.piece (i + j + 1) :=
+  (𝟙 (A.piece i) ⊗ₘ dd j) ≫ Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + 1) ≫
     eqToHom (congrArg A.piece (add_assoc i j 1).symm)
 
 /-- **The morphism-level signed Leibniz rule** for a degreewise family of morphisms `dd` on a
 sheaf of graded algebras: the differential of a product is the product of the differentiated
 left factor with the right factor, plus `(-1)^i` times the product of the left factor with the
 differentiated right factor. -/
-def MulSheafLeibniz : Prop :=
-  mulSheaf A i j ≫ dd (i + j) =
-    leibnizLeft A dd i j + (Int.negOnePow i : ℤ) • leibnizRight A dd i j
+def _root_.Stacks.SheafOfModules.GradedAlgebra.MulSheafLeibniz : Prop :=
+  Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j ≫ dd (i + j) =
+    Stacks.SheafOfModules.GradedAlgebra.leibnizLeft A dd i j + (Int.negOnePow i : ℤ) • Stacks.SheafOfModules.GradedAlgebra.leibnizRight A dd i j
 
 /-- The left-hand side of the morphism-level Leibniz rule on a pure tensor of local
 sections. -/
-theorem mulSheafLeibniz_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U)
     (y : (A.piece j).val.obj U) :
-    (mulSheaf A i j ≫ dd (i + j)).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j ≫ dd (i + j)).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
       (dd (i + j)).val.app U ((A.mul i j).app U x y) :=
-  congrArg ((dd (i + j)).val.app U) (mulSheaf_unit A i j U x y)
+  congrArg ((dd (i + j)).val.app U) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A i j U x y)
 
 /-- A product of pure tensors, followed by a degree transport, acts as the cast of the product. -/
-private theorem eqToHom_mulSheaf_app {a b p : ℤ} (h : a + b = p) (U : Cᵒᵖ)
+private theorem _root_.Stacks.SheafOfModules.GradedAlgebra.eqToHom_mulSheaf_app {a b p : ℤ} (h : a + b = p) (U : Cᵒᵖ)
     (x : (A.piece a).val.obj U) (y : (A.piece b).val.obj U) :
-    (eqToHom (congrArg A.piece h)).val.app U ((mulSheaf A a b).val.app U
-        ((tensorSheafUnit (A.piece a) (A.piece b)).app U (x ⊗ₜ y))) =
-      gradedCast (fun q ↦ (A.piece q).val.obj U) h ((A.mul a b).app U x y) :=
-  (congrArg ((eqToHom (congrArg A.piece h)).val.app U) (mulSheaf_unit A a b U x y)).trans
-    (eqToHom_val_app A.piece h U _)
+    (eqToHom (congrArg A.piece h)).val.app U ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A a b).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece a) (A.piece b)).app U (x ⊗ₜ y))) =
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) h ((A.mul a b).app U x y) :=
+  (congrArg ((eqToHom (congrArg A.piece h)).val.app U) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_unit A a b U x y)).trans
+    (Stacks.SheafOfModules.eqToHom_val_app A.piece h U _)
 
 variable (hO : Presheaf.IsSheaf J
   (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -277,69 +277,69 @@ variable (hO : Presheaf.IsSheaf J
 include hO
 
 /-- The first summand of the morphism-level Leibniz rule on a pure tensor of local sections. -/
-theorem leibnizLeft_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
-    (leibnizLeft A dd i j).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
-      gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.leibnizLeft_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
+    (Stacks.SheafOfModules.GradedAlgebra.leibnizLeft A dd i j).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
         ((A.mul (i + 1) j).app U ((dd i).val.app U x) y) :=
   (congrArg (fun z ↦ (eqToHom (congrArg A.piece (add_right_comm i 1 j))).val.app U
-        ((mulSheaf A (i + 1) j).val.app U z))
+        ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + 1) j).val.app U z))
       (Stacks.TensorSheafWorld.tensorHom_val_app_tensorSheafUnit Osharp hO U (dd i)
         (𝟙 (A.piece j)) x y)).trans
-    (eqToHom_mulSheaf_app A (add_right_comm i 1 j) U ((dd i).val.app U x) y)
+    (Stacks.SheafOfModules.GradedAlgebra.eqToHom_mulSheaf_app A (add_right_comm i 1 j) U ((dd i).val.app U x) y)
 
 /-- The second summand of the morphism-level Leibniz rule on a pure tensor of local
 sections. -/
-theorem leibnizRight_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
-    (leibnizRight A dd i j).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
-      gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.leibnizRight_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
+    (Stacks.SheafOfModules.GradedAlgebra.leibnizRight A dd i j).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
         ((A.mul i (j + 1)).app U x ((dd j).val.app U y)) :=
   (congrArg (fun z ↦ (eqToHom (congrArg A.piece (add_assoc i j 1).symm)).val.app U
-        ((mulSheaf A i (j + 1)).val.app U z))
+        ((Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + 1)).val.app U z))
       (Stacks.TensorSheafWorld.tensorHom_val_app_tensorSheafUnit Osharp hO U
         (𝟙 (A.piece i)) (dd j) x y)).trans
-    (eqToHom_mulSheaf_app A (add_assoc i j 1).symm U x ((dd j).val.app U y))
+    (Stacks.SheafOfModules.GradedAlgebra.eqToHom_mulSheaf_app A (add_assoc i j 1).symm U x ((dd j).val.app U y))
 
 /-- The right-hand side of the morphism-level Leibniz rule on a pure tensor of local
 sections. -/
-theorem leibnizSum_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
-    (leibnizLeft A dd i j + (Int.negOnePow i : ℤ) • leibnizRight A dd i j).val.app U
-        ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
-      gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.leibnizSum_app (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U) :
+    (Stacks.SheafOfModules.GradedAlgebra.leibnizLeft A dd i j + (Int.negOnePow i : ℤ) • Stacks.SheafOfModules.GradedAlgebra.leibnizRight A dd i j).val.app U
+        ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
+      Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
           ((A.mul (i + 1) j).app U ((dd i).val.app U x) y) +
         (Int.negOnePow i : ℤ) •
-          gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
+          Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
             ((A.mul i (j + 1)).app U x ((dd j).val.app U y)) := by
-  have hright : ((Int.negOnePow i : ℤ) • leibnizRight A dd i j).val.app U
-      ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
-        (Int.negOnePow i : ℤ) • gradedCast (fun q ↦ (A.piece q).val.obj U)
+  have hright : ((Int.negOnePow i : ℤ) • Stacks.SheafOfModules.GradedAlgebra.leibnizRight A dd i j).val.app U
+      ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y)) =
+        (Int.negOnePow i : ℤ) • Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U)
           (add_assoc i j 1).symm ((A.mul i (j + 1)).app U x ((dd j).val.app U y)) :=
-    (zsmul_val_app _ _ U _).trans
-      (congrArg (fun t ↦ (Int.negOnePow i : ℤ) • t) (leibnizRight_app A dd i j hO U x y))
-  exact (add_val_app _ _ U _).trans (by rw [leibnizLeft_app A dd i j hO U x y, hright])
+    (Stacks.SheafOfModules.zsmul_val_app _ _ U _).trans
+      (congrArg (fun t ↦ (Int.negOnePow i : ℤ) • t) (Stacks.SheafOfModules.GradedAlgebra.leibnizRight_app A dd i j hO U x y))
+  exact (Stacks.SheafOfModules.add_val_app _ _ U _).trans (by rw [Stacks.SheafOfModules.GradedAlgebra.leibnizLeft_app A dd i j hO U x y, hright])
 
 /-- **The morphism-level signed Leibniz rule holds if and only if the sectionwise one does.**
 The right-hand side is the `leibniz` field of `SheafOfModules.DifferentialGradedAlgebra`; the
 left-hand side is the form an additive lax monoidal functor transports. -/
-theorem mulSheafLeibniz_iff :
-    MulSheafLeibniz A dd i j ↔
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_iff :
+    Stacks.SheafOfModules.GradedAlgebra.MulSheafLeibniz A dd i j ↔
       ∀ (U : Cᵒᵖ) (x : (A.piece i).val.obj U) (y : (A.piece j).val.obj U),
         (dd (i + j)).val.app U ((A.mul i j).app U x y) =
-          gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
+          Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_right_comm i 1 j)
               ((A.mul (i + 1) j).app U ((dd i).val.app U x) y) +
             (Int.negOnePow i : ℤ) •
-              gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
+              Stacks.SheafOfModules.gradedCast (fun q ↦ (A.piece q).val.obj U) (add_assoc i j 1).symm
                 ((A.mul i (j + 1)).app U x ((dd j).val.app U y)) :=
-  ⟨fun h U x y ↦ (mulSheafLeibniz_app A dd i j U x y).symm.trans
+  ⟨fun h U x y ↦ (Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_app A dd i j U x y).symm.trans
       ((congrArg (fun φ : (A.piece i ⊗ A.piece j :
-            SheafOfModules.{w} (toRingCat J Osharp)) ⟶ A.piece (i + j + 1) ↦
-          φ.val.app U ((tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y))) h).trans
-        (leibnizSum_app A dd i j hO U x y)),
-    fun h ↦ PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := A.piece i)
+            SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ A.piece (i + j + 1) ↦
+          φ.val.app U ((Stacks.PresheafOfModules.tensorSheafUnit (A.piece i) (A.piece j)).app U (x ⊗ₜ y))) h).trans
+        (Stacks.SheafOfModules.GradedAlgebra.leibnizSum_app A dd i j hO U x y)),
+    fun h ↦ Stacks.PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := A.piece i)
       (G := A.piece j) (Q := A.piece (i + j + 1)) fun U x y ↦
-        (mulSheafLeibniz_app A dd i j U x y).trans
-          ((h U x y).trans (leibnizSum_app A dd i j hO U x y).symm)⟩
+        (Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_app A dd i j U x y).trans
+          ((h U x y).trans (Stacks.SheafOfModules.GradedAlgebra.leibnizSum_app A dd i j hO U x y).symm)⟩
 
 end Leibniz
 
@@ -358,8 +358,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (F : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-  [F.LaxMonoidal] [F.Additive] (A : GradedAlgebra.{w, w} (toRingCat J Osharp))
+variable (F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp))
+  [F.LaxMonoidal] [F.Additive] (A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
   (dd : ∀ n : ℤ, A.piece n ⟶ A.piece (n + 1)) (i j : ℤ)
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -371,27 +371,27 @@ include hO hP
 omit [F.Additive] in
 /-- The multiplication of the transported sheaf of graded algebras is the transport of the
 multiplication, followed by a degree transport. -/
-theorem mulSheaf_transport_comp_eqToHom {p : ℤ} (h : i + j = p) :
-    mulSheaf (transport F A hO hP) i j ≫
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport_comp_eqToHom {p : ℤ} (h : i + j = p) :
+    Stacks.SheafOfModules.GradedAlgebra.mulSheaf (Stacks.SheafOfModules.GradedAlgebra.transport F A hO hP) i j ≫
         eqToHom (congrArg (fun n ↦ F.obj (A.piece n)) h) =
-      Stacks.MonoidalGraded.mapMul F (mulSheaf A i j ≫ eqToHom (congrArg A.piece h)) :=
-  (congrArg (fun m : (transport F A hO hP).piece i ⊗ (transport F A hO hP).piece j ⟶
-        (transport F A hO hP).piece (i + j) ↦
+      Stacks.MonoidalGraded.mapMul F (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j ≫ eqToHom (congrArg A.piece h)) :=
+  (congrArg (fun m : (Stacks.SheafOfModules.GradedAlgebra.transport F A hO hP).piece i ⊗ (Stacks.SheafOfModules.GradedAlgebra.transport F A hO hP).piece j ⟶
+        (Stacks.SheafOfModules.GradedAlgebra.transport F A hO hP).piece (i + j) ↦
       m ≫ eqToHom (congrArg (fun n ↦ F.obj (A.piece n)) h))
-    (mulSheaf_transport F A hO hP i j)).trans
-    ((congrArg (fun ϑ ↦ Stacks.MonoidalGraded.mapMul F (mulSheaf A i j) ≫ ϑ)
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport F A hO hP i j)).trans
+    ((congrArg (fun ϑ ↦ Stacks.MonoidalGraded.mapMul F (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) ≫ ϑ)
         (eqToHom_map F (congrArg A.piece h)).symm).trans
-      (Stacks.MonoidalGraded.mapMul_comp F (mulSheaf A i j) (eqToHom (congrArg A.piece h))).symm)
+      (Stacks.MonoidalGraded.mapMul_comp F (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) (eqToHom (congrArg A.piece h))).symm)
 
 /-- **An additive lax monoidal functor transports the morphism-level Leibniz rule.** -/
-theorem mulSheafLeibniz_transport (h : MulSheafLeibniz A dd i j) :
-    MulSheafLeibniz (transport F A hO hP) (fun n ↦ F.map (dd n)) i j :=
-  Stacks.MonoidalGraded.mapMul_leibniz F (dd i) (dd j) (mulSheaf A i j) (dd (i + j))
-    (mulSheaf A (i + 1) j ≫ eqToHom (congrArg A.piece (add_right_comm i 1 j)))
-    (mulSheaf A i (j + 1) ≫ eqToHom (congrArg A.piece (add_assoc i j 1).symm))
-    (Int.negOnePow i : ℤ) (mulSheaf_transport F A hO hP i j)
-    (mulSheaf_transport_comp_eqToHom F A (i + 1) j hO hP (add_right_comm i 1 j))
-    (mulSheaf_transport_comp_eqToHom F A i (j + 1) hO hP (add_assoc i j 1).symm) h
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_transport (h : Stacks.SheafOfModules.GradedAlgebra.MulSheafLeibniz A dd i j) :
+    Stacks.SheafOfModules.GradedAlgebra.MulSheafLeibniz (Stacks.SheafOfModules.GradedAlgebra.transport F A hO hP) (fun n ↦ F.map (dd n)) i j :=
+  Stacks.MonoidalGraded.mapMul_leibniz F (dd i) (dd j) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i j) (dd (i + j))
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A (i + 1) j ≫ eqToHom (congrArg A.piece (add_right_comm i 1 j)))
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf A i (j + 1) ≫ eqToHom (congrArg A.piece (add_assoc i j 1).symm))
+    (Int.negOnePow i : ℤ) (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport F A hO hP i j)
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport_comp_eqToHom F A (i + 1) j hO hP (add_right_comm i 1 j))
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf_transport_comp_eqToHom F A i (j + 1) hO hP (add_assoc i j 1).symm) h
 
 end LeibnizTransport
 
@@ -407,14 +407,14 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 
 /-- The homomorphism of underlying sheaves of graded algebras of a homomorphism of sheaves of
 differential graded algebras: forget that it is a morphism of cochain complexes. -/
-def Hom.toGradedAlgebraHom {A B : DifferentialGradedAlgebra.{w, w} R} (φ : A ⟶ B) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.toGradedAlgebraHom {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} R} (φ : A ⟶ B) :
     A.toGradedAlgebra ⟶ B.toGradedAlgebra where
   app n := φ.toHomologicalComplex.f n
   map_mul := φ.map_mul
 
 /-- The degree-`n` component of `φ.toGradedAlgebraHom` is the degree-`n` component of `φ`. -/
 @[simp]
-theorem Hom.toGradedAlgebraHom_app {A B : DifferentialGradedAlgebra.{w, w} R} (φ : A ⟶ B)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.toGradedAlgebraHom_app {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} R} (φ : A ⟶ B)
     (n : ℤ) : φ.toGradedAlgebraHom.app n = φ.toHomologicalComplex.f n :=
   rfl
 
@@ -433,12 +433,12 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 /-- The signed Leibniz rule of a sheaf of differential graded algebras, read at morphism
 level. -/
-theorem mulSheafLeibniz_complex
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.mulSheafLeibniz_complex
     (hO : Presheaf.IsSheaf J
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
-    (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) (i j : ℤ) :
-    GradedAlgebra.MulSheafLeibniz A.toGradedAlgebra (fun n ↦ A.complex.d n (n + 1)) i j :=
-  (GradedAlgebra.mulSheafLeibniz_iff A.toGradedAlgebra (fun n ↦ A.complex.d n (n + 1)) i j
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) (i j : ℤ) :
+    Stacks.SheafOfModules.GradedAlgebra.MulSheafLeibniz A.toGradedAlgebra (fun n ↦ A.complex.d n (n + 1)) i j :=
+  (Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_iff A.toGradedAlgebra (fun n ↦ A.complex.d n (n + 1)) i j
     hO).mpr fun U x y ↦ A.leibniz i j U x y
 
 end Leibniz
@@ -458,7 +458,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (F : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp))
   [F.LaxMonoidal] [F.Additive]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -471,47 +471,47 @@ include hO hP
 functor between categories of sheaves of modules.** Its cochain complex is `F` applied
 degreewise, its multiplication and unit are those of the transported sheaf of graded algebras,
 and its differential is `F(d)`. -/
-noncomputable def transport (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) where
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transport (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) where
   complex := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A.complex
-  mul := (GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul
-  one := (GradedAlgebra.transport F A.toGradedAlgebra hO hP).one
-  mul_assoc := (GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul_assoc
-  one_mul := (GradedAlgebra.transport F A.toGradedAlgebra hO hP).one_mul
-  mul_one := (GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul_one
-  leibniz i j := (GradedAlgebra.mulSheafLeibniz_iff
-    (GradedAlgebra.transport F A.toGradedAlgebra hO hP)
+  mul := (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul
+  one := (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP).one
+  mul_assoc := (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul_assoc
+  one_mul := (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP).one_mul
+  mul_one := (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP).mul_one
+  leibniz i j := (Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_iff
+    (Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP)
       (fun n ↦ F.map (A.complex.d n (n + 1))) i j hP).mp
-    (GradedAlgebra.mulSheafLeibniz_transport F A.toGradedAlgebra
-      (fun n ↦ A.complex.d n (n + 1)) i j hO hP (mulSheafLeibniz_complex hO A i j))
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheafLeibniz_transport F A.toGradedAlgebra
+      (fun n ↦ A.complex.d n (n + 1)) i j hO hP (Stacks.SheafOfModules.DifferentialGradedAlgebra.mulSheafLeibniz_complex hO A i j))
 
 /-- The cochain complex of `F(A)` is `F` applied to the cochain complex of `A` degreewise. -/
-theorem transport_complex (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    (transport F hO hP A).complex =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transport_complex (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP A).complex =
       (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A.complex :=
   rfl
 
 /-- The underlying sheaf of graded algebras of `F(A)` is the transport of the underlying sheaf
 of graded algebras of `A`. -/
-theorem toGradedAlgebra_transport (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    (transport F hO hP A).toGradedAlgebra = GradedAlgebra.transport F A.toGradedAlgebra hO hP :=
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.toGradedAlgebra_transport (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP A).toGradedAlgebra = Stacks.SheafOfModules.GradedAlgebra.transport F A.toGradedAlgebra hO hP :=
   rfl
 
 /-- **The image of a homomorphism of sheaves of differential graded algebras under an additive
 lax monoidal functor.** Degreewise it is `F` applied to the component; it is a morphism of
 cochain complexes because `F` is a functor, and multiplicative because the tensorator of `F` is
 natural. -/
-noncomputable def transportHom {A B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-    (φ : A ⟶ B) : transport F hO hP A ⟶ transport F hO hP B where
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (φ : A ⟶ B) : Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP A ⟶ Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP B where
   toHomologicalComplex :=
     (F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.toHomologicalComplex
-  map_mul := (GradedAlgebra.transportHom F hO hP φ.toGradedAlgebraHom).map_mul
+  map_mul := (Stacks.SheafOfModules.GradedAlgebra.transportHom F hO hP φ.toGradedAlgebraHom).map_mul
 
 /-- The degree-`n` component of `transportHom F hO hP φ` is `F` applied to the degree-`n`
 component of `φ`. -/
 @[simp]
-theorem transportHom_f {A B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)} (φ : A ⟶ B)
-    (n : ℤ) : (transportHom F hO hP φ).toHomologicalComplex.f n =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom_f {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : A ⟶ B)
+    (n : ℤ) : (Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom F hO hP φ).toHomologicalComplex.f n =
       F.map (φ.toHomologicalComplex.f n) :=
   rfl
 
@@ -522,28 +522,28 @@ of the functoriality of sheaves of differential graded algebras: for a morphism 
 pullback, and additive because it is a right adjoint between abelian categories — it is the
 pushforward `A ↦ (f_*A, f_*d)`. -/
 @[stacks 0FRG "part (1): pushforward"]
-noncomputable def pushforwardDifferentialGradedAlgebra :
-    DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp) ⥤
-      DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) where
-  obj A := transport F hO hP A
-  map φ := transportHom F hO hP φ
-  map_id A := Hom.ext fun n ↦ (transportHom_f F hO hP (𝟙 A) n).trans (F.map_id _)
-  map_comp φ ψ := Hom.ext fun n ↦ (transportHom_f F hO hP (φ ≫ ψ) n).trans
-    ((congrArg F.map (comp_f φ ψ n)).trans (F.map_comp _ _))
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) where
+  obj A := Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP A
+  map φ := Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom F hO hP φ
+  map_id A := Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ (Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom_f F hO hP (𝟙 A) n).trans (F.map_id _)
+  map_comp φ ψ := Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ (Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHom_f F hO hP (φ ≫ ψ) n).trans
+    ((congrArg F.map (Stacks.SheafOfModules.DifferentialGradedAlgebra.comp_f φ ψ n)).trans (F.map_comp _ _))
 
 /-- The pushforward of a sheaf of differential graded algebras `A` is `transport F hO hP A`. -/
 @[simp]
-theorem pushforwardDifferentialGradedAlgebra_obj
-    (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    (pushforwardDifferentialGradedAlgebra F hO hP).obj A = transport F hO hP A :=
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra_obj
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra F hO hP).obj A = Stacks.SheafOfModules.DifferentialGradedAlgebra.transport F hO hP A :=
   rfl
 
 /-- The degree-`n` component of the pushforward of a homomorphism `φ` is `F` applied to the
 degree-`n` component of `φ`. -/
 @[simp]
-theorem pushforwardDifferentialGradedAlgebra_map_f
-    {A B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)} (φ : A ⟶ B) (n : ℤ) :
-    ((pushforwardDifferentialGradedAlgebra F hO hP).map φ).toHomologicalComplex.f n =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra_map_f
+    {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (φ : A ⟶ B) (n : ℤ) :
+    ((Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra F hO hP).map φ).toHomologicalComplex.f n =
       F.map (φ.toHomologicalComplex.f n) :=
   rfl
 
@@ -564,7 +564,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp))
+variable (L : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
   [L.Monoidal] [L.Additive]
   (hP : Presheaf.IsSheaf K
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Psharp.obj))
@@ -580,24 +580,24 @@ of the functoriality of sheaves of differential graded algebras: for a morphism 
 because it is a left adjoint between abelian categories — it is the pullback
 `B ↦ (f^*B, f^*d)`. -/
 @[stacks 0FRG "part (2): pullback"]
-noncomputable def pullbackDifferentialGradedAlgebra :
-    DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) ⥤
-      DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp) :=
-  pushforwardDifferentialGradedAlgebra L hP hO
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra L hP hO
 
 /-- The pullback of a sheaf of differential graded algebras `B` is `transport L hP hO B`. -/
 @[simp]
-theorem pullbackDifferentialGradedAlgebra_obj
-    (B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)) :
-    (pullbackDifferentialGradedAlgebra L hP hO).obj B = transport L hP hO B :=
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra_obj
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra L hP hO).obj B = Stacks.SheafOfModules.DifferentialGradedAlgebra.transport L hP hO B :=
   rfl
 
 /-- The degree-`n` component of the pullback of a homomorphism `φ` is `L` applied to the
 degree-`n` component of `φ`. -/
 @[simp]
-theorem pullbackDifferentialGradedAlgebra_map_f
-    {A B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)} (φ : A ⟶ B) (n : ℤ) :
-    ((pullbackDifferentialGradedAlgebra L hP hO).map φ).toHomologicalComplex.f n =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra_map_f
+    {A B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)} (φ : A ⟶ B) (n : ℤ) :
+    ((Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra L hP hO).map φ).toHomologicalComplex.f n =
       L.map (φ.toHomologicalComplex.f n) :=
   rfl
 
@@ -618,8 +618,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (toRingCat J Osharp)}
-  {G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp)}
+variable {L : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
   (adj : L ⊣ G) [L.Monoidal] [G.LaxMonoidal] [adj.IsMonoidal] [L.Additive] [G.Additive]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -628,14 +628,14 @@ variable {L : SheafOfModules.{w} (toRingCat K Psharp) ⥤ SheafOfModules.{w} (to
 
 include hO hP
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+variable {A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The adjoint transpose of a homomorphism of sheaves of differential graded algebras
 `L(B) ⟶ A`**: a homomorphism `B ⟶ G(A)`, given degreewise by the hom-set bijection of the
 adjunction on sheaves of modules. -/
-noncomputable def transportHomForward (φ : transport L hP hO B ⟶ A) :
-    B ⟶ transport G hO hP A where
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward (φ : Stacks.SheafOfModules.DifferentialGradedAlgebra.transport L hP hO B ⟶ A) :
+    B ⟶ Stacks.SheafOfModules.DifferentialGradedAlgebra.transport G hO hP A where
   toHomologicalComplex :=
     { f := fun n ↦ adj.homEquiv (B.complex.X n) (A.complex.X n) (φ.toHomologicalComplex.f n)
       comm' := fun n m hnm ↦
@@ -646,21 +646,21 @@ noncomputable def transportHomForward (φ : transport L hP hO B ⟶ A) :
             (φ.toHomologicalComplex.comm' n m hnm))).trans
           (adj.homEquiv_naturality_left (B.complex.d n m)
             (φ.toHomologicalComplex.f m)) }
-  map_mul := (GradedAlgebra.transportHomForward (A := A.toGradedAlgebra)
+  map_mul := (Stacks.SheafOfModules.GradedAlgebra.transportHomForward (A := A.toGradedAlgebra)
     (B := B.toGradedAlgebra) adj hO hP φ.toGradedAlgebraHom).map_mul
 
 /-- The degree-`n` component of `transportHomForward adj hO hP φ` is the image of the degree-`n`
 component of `φ` under the hom-set bijection of `adj`. -/
 @[simp]
-theorem transportHomForward_f (φ : transport L hP hO B ⟶ A) (n : ℤ) :
-    (transportHomForward adj hO hP φ).toHomologicalComplex.f n =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward_f (φ : Stacks.SheafOfModules.DifferentialGradedAlgebra.transport L hP hO B ⟶ A) (n : ℤ) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward adj hO hP φ).toHomologicalComplex.f n =
       adj.homEquiv (B.complex.X n) (A.complex.X n) (φ.toHomologicalComplex.f n) :=
   rfl
 
 /-- **The adjoint transpose of a homomorphism of sheaves of differential graded algebras
 `B ⟶ G(A)`**: a homomorphism `L(B) ⟶ A`, given degreewise by the inverse hom-set bijection. -/
-noncomputable def transportHomBackward (ψ : B ⟶ transport G hO hP A) :
-    transport L hP hO B ⟶ A where
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward (ψ : B ⟶ Stacks.SheafOfModules.DifferentialGradedAlgebra.transport G hO hP A) :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.transport L hP hO B ⟶ A where
   toHomologicalComplex :=
     { f := fun n ↦ (adj.homEquiv (B.complex.X n) (A.complex.X n)).symm
         (ψ.toHomologicalComplex.f n)
@@ -672,14 +672,14 @@ noncomputable def transportHomBackward (ψ : B ⟶ transport G hO hP A) :
             (ψ.toHomologicalComplex.comm' n m hnm))).trans
           (adj.homEquiv_naturality_left_symm (B.complex.d n m)
             (ψ.toHomologicalComplex.f m)) }
-  map_mul := (GradedAlgebra.transportHomBackward (A := A.toGradedAlgebra)
+  map_mul := (Stacks.SheafOfModules.GradedAlgebra.transportHomBackward (A := A.toGradedAlgebra)
     (B := B.toGradedAlgebra) adj hO hP ψ.toGradedAlgebraHom).map_mul
 
 /-- The degree-`n` component of `transportHomBackward adj hO hP ψ` is the image of the degree-`n`
 component of `ψ` under the inverse hom-set bijection of `adj`. -/
 @[simp]
-theorem transportHomBackward_f (ψ : B ⟶ transport G hO hP A) (n : ℤ) :
-    (transportHomBackward adj hO hP ψ).toHomologicalComplex.f n =
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward_f (ψ : B ⟶ Stacks.SheafOfModules.DifferentialGradedAlgebra.transport G hO hP A) (n : ℤ) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward adj hO hP ψ).toHomologicalComplex.f n =
       (adj.homEquiv (B.complex.X n) (A.complex.X n)).symm (ψ.toHomologicalComplex.f n) :=
   rfl
 
@@ -687,17 +687,17 @@ theorem transportHomBackward_f (ψ : B ⟶ transport G hO hP A) (n : ℤ) :
 bijectively to homomorphisms into `G(A)`.** Degreewise the bijection is the hom-set bijection of
 the adjunction on sheaves of modules; its content is that it matches both the multiplicativity
 and the commutation with the differential on the two sides. -/
-noncomputable def transportHomEquiv (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp))
-    (B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)) :
-    (transport L hP hO B ⟶ A) ≃ (B ⟶ transport G hO hP A) where
-  toFun := transportHomForward adj hO hP
-  invFun := transportHomBackward adj hO hP
-  left_inv φ := Hom.ext fun n ↦ by
-    simp only [transportHomBackward_f, transportHomForward_f]
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomEquiv (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.transport L hP hO B ⟶ A) ≃ (B ⟶ Stacks.SheafOfModules.DifferentialGradedAlgebra.transport G hO hP A) where
+  toFun := Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward adj hO hP
+  invFun := Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward adj hO hP
+  left_inv φ := Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ by
+    simp only [Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward_f, Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward_f]
     exact (adj.homEquiv (B.complex.X n) (A.complex.X n)).symm_apply_apply
       (φ.toHomologicalComplex.f n)
-  right_inv ψ := Hom.ext fun n ↦ by
-    simp only [transportHomForward_f, transportHomBackward_f]
+  right_inv ψ := Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ by
+    simp only [Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomForward_f, Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomBackward_f]
     exact (adj.homEquiv (B.complex.X n) (A.complex.X n)).apply_symm_apply
       (ψ.toHomologicalComplex.f n)
 
@@ -707,23 +707,23 @@ of ringed topoi `(f, f♯)`, homomorphisms `f^*B ⟶ A` correspond to homomorphi
 naturally in both arguments. The two functors are the constructions of parts (1) and (2), not
 functors merely asserted to exist. -/
 @[stacks 0FRG "part (3): adjunction"]
-noncomputable def differentialGradedAlgebraAdjunction :
-    pullbackDifferentialGradedAlgebra L hP hO ⊣ pushforwardDifferentialGradedAlgebra G hO hP :=
+noncomputable def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.differentialGradedAlgebraAdjunction :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra L hP hO ⊣ Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra G hO hP :=
   Adjunction.mkOfHomEquiv
-    { homEquiv := fun B A ↦ transportHomEquiv adj hO hP A B
-      homEquiv_naturality_left_symm := fun β ψ ↦ Hom.ext fun n ↦ by
-        simp only [comp_f, pullbackDifferentialGradedAlgebra_map_f]
+    { homEquiv := fun B A ↦ Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomEquiv adj hO hP A B
+      homEquiv_naturality_left_symm := fun β ψ ↦ Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ by
+        simp only [Stacks.SheafOfModules.DifferentialGradedAlgebra.comp_f, Stacks.SheafOfModules.DifferentialGradedAlgebra.pullbackDifferentialGradedAlgebra_map_f]
         exact adj.homEquiv_naturality_left_symm (β.toHomologicalComplex.f n)
           (ψ.toHomologicalComplex.f n)
-      homEquiv_naturality_right := fun φ α ↦ Hom.ext fun n ↦ by
-        simp only [comp_f, pushforwardDifferentialGradedAlgebra_map_f]
+      homEquiv_naturality_right := fun φ α ↦ Stacks.SheafOfModules.DifferentialGradedAlgebra.Hom.ext fun n ↦ by
+        simp only [Stacks.SheafOfModules.DifferentialGradedAlgebra.comp_f, Stacks.SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra_map_f]
         exact adj.homEquiv_naturality_right (φ.toHomologicalComplex.f n)
           (α.toHomologicalComplex.f n) }
 
 /-- The hom-set bijection of the adjunction is the degreewise adjoint transpose. -/
-theorem differentialGradedAlgebraAdjunction_homEquiv :
-    (differentialGradedAlgebraAdjunction adj hO hP).homEquiv =
-      fun B A ↦ transportHomEquiv adj hO hP A B :=
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.differentialGradedAlgebraAdjunction_homEquiv :
+    (Stacks.SheafOfModules.DifferentialGradedAlgebra.differentialGradedAlgebraAdjunction adj hO hP).homEquiv =
+      fun B A ↦ Stacks.SheafOfModules.DifferentialGradedAlgebra.transportHomEquiv adj hO hP A B :=
   Adjunction.mkOfHomEquiv_homEquiv _
 
 end Adjunction

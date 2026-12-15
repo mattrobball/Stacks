@@ -109,7 +109,7 @@ namespace ProperModel
 proper models and a morphism `ι : K ⟶ R^q j_* F` of abelian sheaves on `Y_étale`, the composite
 `π⁻¹ K ⟶ π⁻¹ R^q j_* F ⟶ R^q j'_* F` of `π⁻¹ ι` with the base change map of the square
 `𝟙 ≫ j = j' ≫ π` vanishes. -/
-def Refinement.Kills {M' M : ProperModel B} (φ : Refinement M' M)
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.Kills {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B} (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {K : Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (ι : K ⟶ ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) : Prop :=
@@ -122,17 +122,17 @@ omit [IsDomain B] in
 `H^p(Y', R^q j'_* F)`: inverse image along `π` on cohomology is natural in the sheaf, so the
 transition map on the image of `H^p(Y, K)` is induced by `π⁻¹ ι` followed by the base change map,
 which is zero. -/
-theorem Refinement.lerayTermMap_sheafHMap_eq_zero_of_kills {M' M : ProperModel B}
-    (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.lerayTermMap_sheafHMap_eq_zero_of_kills {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B}
+    (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (p q : ℕ)
     {K : Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (ι : K ⟶ ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F)
     (h : φ.Kills F q ι) (x : Sheaf.H.{u + 1} K p) :
     φ.lerayTermMap F p q (Sheaf.H.map ι p x) = 0 := by
-  simp only [Refinement.lerayTermMap, AddMonoidHom.comp_apply]
+  simp only [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.lerayTermMap, AddMonoidHom.comp_apply]
   rw [Sheaf.H.map_apply ι, etaleCohomologyRestrictionMap_comp_mk₀.{u, 0, u + 1},
     ← Sheaf.H.map_apply, ← Sheaf.H.map_comp_apply]
-  rw [Refinement.Kills] at h
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.Kills] at h
   rw [h, Sheaf.H.map_apply, Ext.mk₀_zero, Ext.comp_zero]
 
 end ProperModel
